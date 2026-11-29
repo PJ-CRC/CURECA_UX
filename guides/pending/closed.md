@@ -72,6 +72,7 @@
 | TI-IVT-02-T-R06 | Inventory | Inventory Overview (TI-IVT-02-T) | 기준 자료 변경 | 1-1 "투입 트롤리", "회수 트롤리", "검체" | Inbound Trolley, Outbound Trolley, Sample | `glossary/terms.csv` | 반영 완료 (2026-11-27) |
 | TI-IVT-02-T-R07 | Inventory | Inventory Overview (TI-IVT-02-T) | 점검 발견 | 2 툴팁 "all modules . Select" | all modules. Select | 띄어쓰기 | 반영 완료 (2026-11-27) |
 | TI-IVT-02-T-R08 | Inventory | Inventory Overview (TI-IVT-02-T) | 기준 자료 변경 | IA "짝 화면 동일"이 비어 있으나 LI-IVT-02-T와 화면·디스크립션이 같음 | IA `LI-IVT-02-T` 줄의 짝 화면 동일을 Y로 (1단계 요청자 답, 2026-11-27) | `ia/ia-screens.csv` | 반영 완료 (2026-11-27) |
+| LI-IVT-02-T-R04 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | IA "짝 화면 동일"이 비어 있으나 TI-IVT-02-T와 같음 | IA 확인 | `ia/ia-screens.csv` | 반영 완료 (2026-11-27, 앞 작업 TI-IVT-02-T-R08로 IA 201줄 Y. 20261130-최고관리자-inventory 1단계 요청자 답으로 닫음) |
 | TI-IVT-03-T-P-R01 | Inventory | Consumables Item details popup (TI-IVT-03-T-P) | 점검 발견 | 합계 "2,021 (22 rack)" (단위 없음). Run 화면 프레임은 "2,021 ea (22 rack)" | 2,021 ea (22 racks) | 3 표기 방식, LI-IVT-03-T-P Run 프레임 | 반영 완료 (2026-11-27) |
 | TI-IVT-03-T-P-R02 | Inventory | Consumables Item details popup (TI-IVT-03-T-P) | 점검 발견 | 예시 줄에 Inbound Date 값이 없음 (열은 5개, 값은 4개) | 날짜 예시를 넣음 | 화면 글자 | 제외 (2026-11-27, 바꾸지 않음) |
 | TI-IVT-03-T-P-R03 | Inventory | Consumables Item details popup (TI-IVT-03-T-P) | 기준 자료 변경 | 2-1 "DX 서랍식 입고" | Dx 시스템 Storage의 Drawer | `glossary/terms.csv` Drawer, Dx 시스템 | 반영 완료 (2026-11-27) |

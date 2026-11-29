@@ -112,42 +112,41 @@
 | TI-INS-02-T-R06 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | Waste Status | Waste Bin/Bottle Status | `glossary/terms.csv` | 대기 |
 | TI-INS-02-T-R09 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | T-IO S, Account type | T-IOS, User Type | 오타, `glossary/terms.csv` | 대기 |
 | TI-INS-02-T-R10 | Instruments | All Tab (TI-INS-02-T) | 점검 발견 | LNB에 Instrument가 두 번 | 확인 필요 (디자인 화면 기준) | 화면 글자 | 대기 (확인 필요) |
-| LI-IVT-01-T-R01 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 화면 카드 "Comsumable" | Consumable | `glossary/terms.csv` | 대기 |
-| LI-IVT-01-T-R02 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 1-1·1-5 "Empty 및 Insufficient" (화면 카드는 Insufficient, Low) | TI-IVT-01-T 반영 대기 목록 2와 같음 (Empty → Insufficient) | `glossary/status-values.csv 재고 상태`, POL-INV-003 규칙 7 | 대기 |
-| LI-IVT-01-T-R03 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 1 "'Docking' 상태" | Docked | `glossary/status-values.csv` | 대기 |
-| LI-IVT-01-T-R04 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 3-5 툴팁 "Full and Warning status" | Full and Almost Full | `glossary/status-values.csv` | 대기 |
-| LI-IVT-01-T-R05 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 3-4 "Waste Status Icon" | Waste Bin/Bottle Status Icon | `glossary/terms.csv` | 대기 |
-| LI-IVT-01-T-R06 | Inventory | Inventory Summary (LI-IVT-01-T) | 점검 발견 | 1-7 툴팁 취소선이 L-IOS에만 있음 | TI-IVT-01-T와 같은 현재 문구로 맞춤 | TI-IVT-01-T 반영 대기 목록 6 | 대기 |
-| LI-IVT-01-T-R07 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 번호 2 없음, 0 "사용여부가 '사용'인 모듈" | 번호 정리, Enabled인 Module | POL-EQP-009 | 대기 |
+| LI-IVT-01-T-R01 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 화면 카드 "Comsumable" | Consumable | `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R02 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 1-1·1-5 "Empty 및 Insufficient" (화면 카드는 Insufficient, Low) | TI-IVT-01-T 반영 대기 목록 2와 같음 (Empty → Insufficient) | `glossary/status-values.csv 재고 상태`, POL-INV-003 규칙 7 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R03 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 1 "'Docking' 상태" | Docked | `glossary/status-values.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R04 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 3-5 툴팁 "Full and Warning status" | Full and Almost Full | `glossary/status-values.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R05 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 3-4 "Waste Status Icon" | Waste Bin/Bottle Status Icon | `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R06 | Inventory | Inventory Summary (LI-IVT-01-T) | 점검 발견 | 1-7 툴팁 취소선이 L-IOS에만 있음 | TI-IVT-01-T와 같은 현재 문구로 맞춤 | TI-IVT-01-T 반영 대기 목록 6 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R07 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 번호 2 없음, 0 "사용여부가 '사용'인 모듈" | 번호 정리, Enabled인 Module | POL-EQP-009 | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-01-T-R08 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | IA "짝 화면 동일"이 비어 있으나 화면은 같음 | IA 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
-| LI-IVT-02-T-R01 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | Tab 이름 "Reagent" | Reagents | IA | 대기 |
-| LI-IVT-02-T-R02 | Inventory | Inventory Overview (LI-IVT-02-T) | 점검 발견 | 1-2 "데이트 업데이트", 1-3 "차감되지 않는며" | 데이터 업데이트, 차감되지 않으며 | 오타 | 대기 |
-| LI-IVT-02-T-R03 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | 0 "사용여부가 '사용'인 모듈", 1-1 "투입 트롤리", "회수 트롤리", "검체" | Enabled인 Module, Inbound Trolley, Outbound Trolley, Sample | POL-EQP-009, `glossary/terms.csv` | 대기 |
-| LI-IVT-02-T-R04 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | IA "짝 화면 동일"이 비어 있으나 TI-IVT-02-T와 같음 | IA 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
-| LI-IVT-03-T-P-R01 | Inventory | Consumables Item details popup (LI-IVT-03-T-P) | 기준 자료 변경 | 같은 CID 프레임이 두 곳에 있음: Inventory 페이지(Ver 2.1.04, 서보경), Run 페이지(Ver 2.1.11, 정다예) | Inventory 페이지 프레임이 원본. Run 페이지 프레임은 같은 Popup을 Run에서 부른다는 표시이므로 다시 그릴 때 Inventory 원본에 맞춤 | POL-INV-001 규칙 8 | 대기 |
-| LI-IVT-03-T-P-R02 | Inventory | Consumables Item details popup (LI-IVT-03-T-P) | 점검 발견 | 합계 "2,021 (22 rack)" | 2,021 ea (22 racks) | TI-IVT-03-T-P 반영 대기 목록 1 | 대기 |
-| LI-IVT-03-T-P-R03 | Inventory | Consumables Item details popup (LI-IVT-03-T-P) | 기준 자료 변경 | 2-1 "DX 서랍식 입고", "소모품", "바코드" | Dx 시스템 Storage의 Drawer, Consumable, Barcode | `glossary/terms.csv` | 대기 |
-| LI-IVT-03-T-R01 | Inventory | Inventory Consumables (LI-IVT-03-T) | 기준 자료 변경 | 3-7 "클릭 시, [TI-IVT-03-T-P] 팝업 호출" (L-IOS 화면) | LI-IVT-03-T-P | `ia/ia-screens.csv` | 대기 |
-| LI-IVT-03-T-R02 | Inventory | Inventory Consumables (LI-IVT-03-T) | 기준 자료 변경 | 2-6 Insufficient·Low 정의, 1 "sufficient" | TI-IVT-03-T 반영 대기 목록 1·2와 같음 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| LI-IVT-03-T-R03 | Inventory | Inventory Consumables (LI-IVT-03-T) | 다른 화면 파급 | 2-5 첫 문장 Remaining Qty, 노출 조건, 툴팁 Capacity 문구, "차감되지 않는며", 한국어 혼용 | TI-IVT-03-T 반영 대기 목록 3~7과 같음 | TI-IVT-03-T | 대기 |
-| LI-IVT-04-T-P-R01 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 기준 자료 변경 | 프레임 이름과 화면 정보 CID "LI-IVT-04-T" | LI-IVT-04-T-P | `ia/ia-screens.csv` | 대기 |
-| LI-IVT-04-T-P-R02 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 기준 자료 변경 | 같은 CID 프레임이 두 곳에 있음: Inventory 페이지(Ver 2.1.04, 서보경), Run 페이지(Ver 2.1.11, 정다예). 0·2 구성과 2-1 단위 표기가 다름 | LI-IVT-03-T-P 반영 대기 목록 1과 같이 Inventory 원본 기준 | POL-INV-001 규칙 8 | 대기 |
-| LI-IVT-04-T-P-R03 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 점검 발견 | "유효기한", "흡입한 회수", "반응 수T" | Expiration Date, 흡입한 횟수, rxns | TI-IVT-04-T-P 반영 대기 목록 2~4 | 대기 |
-| LI-IVT-04-T-P-R04 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 기준 자료 변경 | 2-1 "DX 서랍식 입고", "해당 소모품의 위치 값" | Dx 시스템 Storage의 Drawer, 해당 Reagent의 위치 값 | `glossary/terms.csv` | 대기 |
-| LI-IVT-04-T-R01 | Inventory | Inventory Reagent (LI-IVT-04-T) | 기준 자료 변경 | 3-7 "클릭 시, [TI-IVT-04-T-P] 팝업 호출" (L-IOS 화면) | LI-IVT-04-T-P | `ia/ia-screens.csv` | 대기 |
-| LI-IVT-04-T-R02 | Inventory | Inventory Reagent (LI-IVT-04-T) | 점검 발견 | PCR Kit 구성 시약 나열 순서가 T-IOS와 다름 | 한 가지 정렬 기준으로 통일 (COMM-4-b) | TI-IVT-04-T 화면 글자 | 대기 |
-| LI-IVT-04-T-R03 | Inventory | Inventory Reagent (LI-IVT-04-T) | 기준 자료 변경 | Reagent에 재고 상태(Sufficient / Low / Insufficient)를 씀 | TI-IVT-04-T 반영 대기 목록 1·2와 같음 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| LI-IVT-04-T-R04 | Inventory | Inventory Reagent (LI-IVT-04-T) | 다른 화면 파급 | 번호 중복, 단위 혼용(rxns, T), "유효기간", "유효기가", 2-5 첫 문장 | TI-IVT-04-T 반영 대기 목록 3~7과 같음 | TI-IVT-04-T | 대기 |
-| LI-IVT-05-T-R01 | Inventory | Waste Bin/Bottle (LI-IVT-05-T) | 기준 자료 변경 | IA 화면 이름 "Waste bin", 화면 "Waste Bin/Bottle" | IA를 Waste Bin/Bottle로 | `ia/ia-screens.csv` | 대기 |
-| LI-IVT-05-T-R02 | Inventory | Waste Bin/Bottle (LI-IVT-05-T) | 다른 화면 파급 | "Waste Status", "Moule(index)", "[3-6]", Waste Bin만 기준으로 한 노출 조건, 한국어 혼용 | TI-IVT-05-T 반영 대기 목록 2~5·8과 같음 | TI-IVT-05-T | 대기 |
-| LI-IVT-05-T-R03 | Inventory | Waste Bin/Bottle (LI-IVT-05-T) | 기준 자료 변경 | 3-3·3-5 Confirm Empty 위치 "Material Setup > Empty Waste Bin" | 비움 처리는 L-IOS Material Setup > Empty Waste Bin에서 함. T-IOS는 관제용이라 비움 기능 없음. Console Mode에서만 제공 | POL-INV-005 규칙 5·6, `policy/client-mode-matrix.csv`, DS-0011 | 대기 |
-| LI-IVT-06-T-R01 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | 최신 영역 프레임이 Ver 0.6 (2026-05-14). TI-IVT-06-T는 Ver 2.1.11 | L-IOS 화면을 T-IOS(Ver 2.1.11) 기준으로 다시 그림 | POL-INV-006 규칙 7 | 대기 |
-| LI-IVT-06-T-R02 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | 2 Usage 기준 "Storage에서 내부 장치로 이동되는 시점" / T-IOS "폐기 시점의 사용 개수" | T-IOS와 같이: Usage는 폐기 때의 사용 개수, 폐기할 때만 기록 | POL-INV-006 규칙 1·2 | 대기 |
-| LI-IVT-06-T-R03 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | 0 Row 기준에 Unit이 없음 | TI-IVT-06-T와 맞춤 | TI-IVT-06-T | 대기 |
-| LI-IVT-06-T-R04 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | Item Type 기본값 "All Item Types" (T-IOS "All") | 하나로 통일 | TI-IVT-06-T | 대기 |
-| LI-IVT-06-T-R05 | Inventory | Inventory Usage History (LI-IVT-06-T) | 점검 발견 | 3 형식 ".CVS" | .CSV | 오타 | 대기 |
-| LI-IVT-06-T-R06 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | 목록 "Reagents", 빈 Usage·Barcode 값, Module과 Unit이 맞지 않는 예시 줄 | TI-IVT-06-T 반영 대기 목록 1~3과 같음 | TI-IVT-06-T | 대기 |
-| LI-IVT-06-T-R07 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| LI-IVT-02-T-R01 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | Tab 이름 "Reagent" | Reagents | IA | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-02-T-R02 | Inventory | Inventory Overview (LI-IVT-02-T) | 점검 발견 | 1-2 "데이트 업데이트", 1-3 "차감되지 않는며" | 데이터 업데이트, 차감되지 않으며 | 오타 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-02-T-R03 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | 0 "사용여부가 '사용'인 모듈", 1-1 "투입 트롤리", "회수 트롤리", "검체" | Enabled인 Module, Inbound Trolley, Outbound Trolley, Sample | POL-EQP-009, `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-03-T-P-R01 | Inventory | Consumables Item details popup (LI-IVT-03-T-P) | 기준 자료 변경 | 같은 CID 프레임이 두 곳에 있음: Inventory 페이지(Ver 2.1.04, 서보경), Run 페이지(Ver 2.1.11, 정다예) | Inventory 페이지 프레임이 원본. Run 페이지 프레임은 같은 Popup을 Run에서 부른다는 표시이므로 다시 그릴 때 Inventory 원본에 맞춤 | POL-INV-001 규칙 8 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-03-T-P-R02 | Inventory | Consumables Item details popup (LI-IVT-03-T-P) | 점검 발견 | 합계 "2,021 (22 rack)" | 2,021 ea (22 racks) | TI-IVT-03-T-P 반영 대기 목록 1 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-03-T-P-R03 | Inventory | Consumables Item details popup (LI-IVT-03-T-P) | 기준 자료 변경 | 2-1 "DX 서랍식 입고", "소모품", "바코드" | Dx 시스템 Storage의 Drawer, Consumable, Barcode | `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-03-T-R01 | Inventory | Inventory Consumables (LI-IVT-03-T) | 기준 자료 변경 | 3-7 "클릭 시, [TI-IVT-03-T-P] 팝업 호출" (L-IOS 화면) | LI-IVT-03-T-P | `ia/ia-screens.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-03-T-R02 | Inventory | Inventory Consumables (LI-IVT-03-T) | 기준 자료 변경 | 2-6 Insufficient·Low 정의, 1 "sufficient" | TI-IVT-03-T 반영 대기 목록 1·2와 같음 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-03-T-R03 | Inventory | Inventory Consumables (LI-IVT-03-T) | 다른 화면 파급 | 2-5 첫 문장 Remaining Qty, 노출 조건, 툴팁 Capacity 문구, "차감되지 않는며", 한국어 혼용 | TI-IVT-03-T 반영 대기 목록 3~7과 같음 | TI-IVT-03-T | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-P-R01 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 기준 자료 변경 | 프레임 이름과 화면 정보 CID "LI-IVT-04-T" | LI-IVT-04-T-P | `ia/ia-screens.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-P-R02 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 기준 자료 변경 | 같은 CID 프레임이 두 곳에 있음: Inventory 페이지(Ver 2.1.04, 서보경), Run 페이지(Ver 2.1.11, 정다예). 0·2 구성과 2-1 단위 표기가 다름 | LI-IVT-03-T-P 반영 대기 목록 1과 같이 Inventory 원본 기준 | POL-INV-001 규칙 8 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-P-R03 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 점검 발견 | "유효기한", "흡입한 회수", "반응 수T" | Expiration Date, 흡입한 횟수, rxns | TI-IVT-04-T-P 반영 대기 목록 2~4 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-P-R04 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 기준 자료 변경 | 2-1 "DX 서랍식 입고", "해당 소모품의 위치 값" | Dx 시스템 Storage의 Drawer, 해당 Reagent의 위치 값 | `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-R01 | Inventory | Inventory Reagent (LI-IVT-04-T) | 기준 자료 변경 | 3-7 "클릭 시, [TI-IVT-04-T-P] 팝업 호출" (L-IOS 화면) | LI-IVT-04-T-P | `ia/ia-screens.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-R02 | Inventory | Inventory Reagent (LI-IVT-04-T) | 점검 발견 | PCR Kit 구성 시약 나열 순서가 T-IOS와 다름 | 한 가지 정렬 기준으로 통일 (COMM-4-b) | TI-IVT-04-T 화면 글자 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-R03 | Inventory | Inventory Reagent (LI-IVT-04-T) | 기준 자료 변경 | Reagent에 재고 상태(Sufficient / Low / Insufficient)를 씀 | TI-IVT-04-T 반영 대기 목록 1·2와 같음 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-R04 | Inventory | Inventory Reagent (LI-IVT-04-T) | 다른 화면 파급 | 번호 중복, 단위 혼용(rxns, T), "유효기간", "유효기가", 2-5 첫 문장 | TI-IVT-04-T 반영 대기 목록 3~7과 같음 | TI-IVT-04-T | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-05-T-R01 | Inventory | Waste Bin/Bottle (LI-IVT-05-T) | 기준 자료 변경 | IA 화면 이름 "Waste bin", 화면 "Waste Bin/Bottle" | IA를 Waste Bin/Bottle로 | `ia/ia-screens.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-05-T-R02 | Inventory | Waste Bin/Bottle (LI-IVT-05-T) | 다른 화면 파급 | "Waste Status", "Moule(index)", "[3-6]", Waste Bin만 기준으로 한 노출 조건, 한국어 혼용 | TI-IVT-05-T 반영 대기 목록 2~5·8과 같음 | TI-IVT-05-T | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-05-T-R03 | Inventory | Waste Bin/Bottle (LI-IVT-05-T) | 기준 자료 변경 | 3-3·3-5 Confirm Empty 위치 "Material Setup > Empty Waste Bin" | 비움 처리는 L-IOS Material Setup > Empty Waste Bin에서 함. T-IOS는 관제용이라 비움 기능 없음. Console Mode에서만 제공 | POL-INV-005 규칙 5·6, `policy/client-mode-matrix.csv`, DS-0011 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R01 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | 최신 영역 프레임이 Ver 0.6 (2026-05-14). TI-IVT-06-T는 Ver 2.1.11 | L-IOS 화면을 T-IOS(Ver 2.1.11) 기준으로 다시 그림 | POL-INV-006 규칙 7 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R02 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | 2 Usage 기준 "Storage에서 내부 장치로 이동되는 시점" / T-IOS "폐기 시점의 사용 개수" | T-IOS와 같이: Usage는 폐기 때의 사용 개수, 폐기할 때만 기록 | POL-INV-006 규칙 1·2 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R03 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | 0 Row 기준에 Unit이 없음 | TI-IVT-06-T와 맞춤 | TI-IVT-06-T | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R04 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | Item Type 기본값 "All Item Types" (T-IOS "All") | 하나로 통일 | TI-IVT-06-T | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R05 | Inventory | Inventory Usage History (LI-IVT-06-T) | 점검 발견 | 3 형식 ".CVS" | .CSV | 오타 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R06 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | 목록 "Reagents", 빈 Usage·Barcode 값, Module과 Unit이 맞지 않는 예시 줄 | TI-IVT-06-T 반영 대기 목록 1~3과 같음 | TI-IVT-06-T | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R07 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 작업 중 (20261130-최고관리자-inventory) |
 | LI-LOG-01-P-R01 | Login | Reset Initial Password (LI-LOG-01-P) | 기준 자료 변경 | 디스크립션의 "LI-PRF-01/Case", "LI-LOG-P", "LI-LOG" | LI-LOG-01-P/Case, LI-LOG-01-P, LI-LOG-01 | `ia/ia-screens.csv` | 작업 중 (20261127-정다예-login) |
 | LI-LOG-01-P-R02 | Login | Reset Initial Password (LI-LOG-01-P) | 기준 자료 변경 | 비밀번호 조건에 "각 문자 유형 최소 1자"가 없음 (TI-LOG-01-P에는 있음) | POL-ACC-006으로 통일 (영문 대문자·소문자·숫자 각 1자 이상, 특수문자는 선택) | POL-ACC-006 | 작업 중 (20261127-정다예-login) |
 | LI-LOG-01-P-R03 | Login | Reset Initial Password (LI-LOG-01-P) | 점검 발견 | 1-3 "1-2에 입력한 값과", [Cancle] | 1-1, [Cancel] | 디스크립션 | 작업 중 (20261127-정다예-login) |
