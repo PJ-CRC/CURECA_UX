@@ -3,7 +3,7 @@
   "kind": "request",
   "team": "cureca",
   "status": "보류",
-  "at": "2026-11-30T20:08:09+09:00",
+  "at": "2026-11-30T20:09:13+09:00",
   "createdAt": "2026-11-30T19:42:38+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,20 +18,20 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3538-16293&t=OAli4FcnreqZfh0m-1",
-  "note": "케이스 3 · 2단계 · 20261130-서보경-dashboard — [Stop] 설명을 반영했습니다. 남은 두 가지만 정해 주시면 3단계로 넘어갑니다.\n\n**[2단계] 반영한 것**\n- POL-EQP-003 정의 「Initializing을 거쳐 Ready」는 그대로: 실제로 멈춘 뒤 초기화가 진행되고 그 과정을 Stop으로 보기로 정한 것\n- Confirm_014 버튼 동작 「Stop 선택 시 → 초기화 진행」 → 「Stop 선택 시 → 중지 진행」으로 카탈로그를 고침 (요청자 답, 변경 확인 C14 맞음)\n- POL-INV-003 · 005 cids에 TI-DAS · LI-DAS 더함, [Run] · [Quick Start]는 버튼 없이 그림\n\n**[질문 대기] 답해 주실 것** — 씨젠 전환표(integrated-state-transitions.csv)에만 있고 POL-EQP-003에 없는 것\nQ8 [Stop]을 Paused에서도 쓸 수 있게 할지 (요청자 확인 9)\n  - 정책서 그대로 (추천)\n    LI-DAS #4-1 [Stop]: Running · Partial Running일 때만 활성 (규칙 3)\n  - Paused 더함\n    LI-DAS #4-1 [Stop]: Running · Partial Running · Paused일 때 활성 (전환표 13), POL-EQP-003 규칙 3 고침\nQ9 Stop 완료 때 Error가 되는 경우를 적을지 (요청자 확인 9)\n  - 정책서 그대로 (추천)\n    LI-DAS #4-1: 완료되면 Ready로 자동 전환하고 Alert_023 (규칙 4)\n  - Error 경우 더함\n    LI-DAS #4-1: 완료 때 Ready가 아닌 Module이 있으면 Error (전환표 22), POL-EQP-003 규칙 4 고침\n\n규칙 점검: 2단계 절차 6 답 반영. 저장소: Alert 카탈로그 Confirm_014, 작업 기록 대조 · 정책 수정 범위 · C14 · 요청자 확인 9 고침\n작업 기준: basis 2026-11-30 19:49 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 2단계 · 20261130-서보경-dashboard — [Stop] 답을 반영했습니다. 하나만 더 정해 주시면 3단계로 넘어갑니다.\n\n**[2단계] 반영한 것**\n- POL-EQP-003 정의 「Initializing을 거쳐 Ready」는 그대로 (실제 초기화 과정을 Stop으로 봄)\n- Alert 카탈로그 Confirm_014 버튼 동작: 「Stop 선택 시 → 초기화 진행」 → 「Stop 선택 시 → 중지 진행」으로 고침\n- DS-0026 결정: [Stop]을 장비 통합 상태가 Paused일 때도 활성 (씨젠 상태 정보 261119 전환 13). POL-EQP-003 규칙 3 · equipment-states.md 3절은 5단계 완료 때 고침, LI-DAS #4-1은 결정대로 그림 (C15)\n- POL-INV-003 · 005 cids에 TI-DAS · LI-DAS 더함, [Run] · [Quick Start]는 버튼 없이 그림\n\n**[질문 대기] 답해 주실 것**\nQ9 Stop 완료 때 Error가 되는 경우를 적을지 (요청자 확인 10)\n  - 정책서 그대로 (추천)\n    LI-DAS #4-1: 완료되면 Ready로 자동 전환하고 Alert_023 (POL-EQP-003 규칙 4)\n  - Error 경우 더함\n    LI-DAS #4-1: 완료 때 Ready가 아닌 Module이 있으면 Error (씨젠 전환 22), POL-EQP-003 규칙 4 고침\n  씨젠 상태 정보 261119 > 장비 통합 상태 처리 조건 22: Stopping에서 Run Stop 완료 신호를 받았을 때 Ready가 아닌 Module이 1개 이상이면 Error\n\n규칙 점검: 2단계 절차 6 답 반영. 저장소: Alert 카탈로그 Confirm_014, DS-0026 만듦(결정), 작업 기록 정책 수정 범위 · C15 · 요청자 확인 9 · 10\n작업 기준: basis 2026-11-30 19:49 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
   "ask": {
-    "q": "[Stop] 규칙 3 · 4(Q8 · Q9)를 어떻게 할까요? 답하시면 3단계로 넘어갑니다.",
+    "q": "Stop 완료 때 Error가 되는 경우(Q9)를 POL-EQP-003에 적을까요? 답하시면 3단계로 넘어갑니다.",
     "options": [
       {
-        "label": "둘 다 정책서 그대로"
+        "label": "정책서 그대로"
       },
       {
-        "label": "둘 다 전환표대로 고침"
+        "label": "Error 경우 더함"
       }
     ],
     "free": true
