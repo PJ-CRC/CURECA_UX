@@ -120,12 +120,12 @@ async function handle(req, res) {
   if ((browser || p.startsWith('/api/accounts') || p === '/api/me/password') && core.authRequired()) {
     const rel0 = p.replace(/^\/+/, '') || 'Common_UX_Guide.html';
     const open = ['Login.html', 'appnav.css', 'appnav.js', 'VERSION'].includes(rel0) || ['/api/alive', '/api/bye'].includes(p) || (p === '/api/setup/launch' && core.needSync()) ||
-      (/\.(css|js|png|jpe?g|svg|ico|woff2?)$/i.test(rel0) && !rel0.startsWith('prototypes/'));
+      (/\.(css|js|png|jpe?g|svg|ico|woff2?)$/i.test(rel0) && !rel0.startsWith('prototypes/') && !rel0.startsWith('.history/prototypes/'));   // 팀에 공유한 프로토타입도 프로토타입 메뉴 권한으로(2026-11-30)
     if (!open) {
       const usr = core.currentUser();
       if (!usr) { if (p.startsWith('/api/')) return sendJson(res, 401, { error: '로그인이 필요합니다.', login: true }); return redirect(res, '/Login.html?next=' + encodeURIComponent(u.pathname + u.search)); }
       const allowed = core.userMenus(usr); let need = null;
-      for (const mm of core.MENUS) { if (mm.pages.includes(rel0) || (mm.key === 'proto' && rel0.startsWith('prototypes/'))) { need = mm.key; break; } }
+      for (const mm of core.MENUS) { if (mm.pages.includes(rel0) || (mm.key === 'proto' && (rel0.startsWith('prototypes/') || rel0.startsWith('.history/prototypes/')))) { need = mm.key; break; } }
       if (API_MENU[p]) need = API_MENU[p];
       if (need && !allowed.includes(need)) { if (p.startsWith('/api/')) return sendJson(res, 403, { error: '이 메뉴를 쓸 권한이 없습니다.' }); return redirect(res, '/' + core.meInfo().first); }
       if (M === 'POST' && browser && API_WRITE[p] && !core.canWrite(req, API_WRITE[p])) return sendJson(res, 403, { error: core.roMsg(API_WRITE[p][0]) });

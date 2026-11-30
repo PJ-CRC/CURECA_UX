@@ -248,6 +248,12 @@ td.usd{font-weight:700}
   var RTYPES = ['Case 1 · 부분 수정', 'Case 2 · 신규 화면', 'Case 3 · 다시 그리기', '질문 · 그 밖'];
   function rtypeOf(u){ if (!u.reqId) return ''; var t = String(u.reqType || '').trim().replace(/^케이스 /, 'Case '); var m = /^(Case [123] · [^·]+?)\s*(·|$)/.exec(t); return m ? m[1] : (t || '(유형 없음)'); }
   function rtypeRank(u){ var t = rtypeOf(u), i = RTYPES.indexOf(t); return !t ? 999 : i >= 0 ? i : t === '(유형 없음)' ? 998 : 500; }
+  /* 작업 이름: 대화 작업(chat)의 예전 기록은 앞에 「채팅: 」이 붙고 80자에서 잘렸다 — 떼고, 잘린 것(80자)은 말줄임표(2026-11-30) */
+  function utext(u){
+    var t = String(u.text || '').trim();
+    if (u.chat) { t = t.replace(/^채팅:\s*/, ''); if (t.length >= 80 && !/…$/.test(t)) t = t.trim() + '…'; }
+    return t;
+  }
   function kindOf(u){
     if (u.reqId) return '요청';
     if (u.chat) return u.chat === 'doc' ? 'UX 문서' : 'Figma 직접 수정';   // 서버가 대화 기록에서 모은 채팅 작업(2026-11-26, chatusage.js)
@@ -420,7 +426,7 @@ td.usd{font-weight:700}
       var proj = u.fileName ? '[' + esc(u.fileName) + '] ' : '';
       return '<tr><td class="date">' + esc(fmt(u.at)) + '</td>' +
         '<td><span class="kind" data-k="' + esc(kindOf(u)) + '">' + (u.reqId ? '요청 ' + esc(u.reqId) : esc(kindOf(u))) + '</span>' + (u.reqId ? '<span class="rtype">' + esc(rtypeOf(u)) + '</span>' : '') + proj + (u.frame ? '<b>' + esc(u.frame) + '</b>' : '') +
-          '<span class="clamp" title="' + esc(u.text) + '">' + esc(u.text) + '</span><span class="sub one-line">API 호출 ' + num(u.calls) + '회 · ' + esc(Object.keys(u.models || {}).join(', ')) + '</span></td>' +
+          '<span class="clamp" title="' + esc(utext(u)) + '">' + esc(utext(u)) + '</span><span class="sub one-line">API 호출 ' + num(u.calls) + '회 · ' + esc(Object.keys(u.models || {}).join(', ')) + '</span></td>' +
         '<td class="who"><span class="one-line" style="display:block">' + esc(name(u)) + '</span><small class="one-line">' + esc(u.pc) + '</small></td>' +
         '<td class="n d" data-k="입력">' + num(u.input) + '</td><td class="n d" data-k="캐시 쓰기">' + num(u.cacheWrite) + '</td><td class="n d" data-k="캐시 읽기">' + num(u.cacheRead) + '</td><td class="n d" data-k="출력">' + num(u.output) + '</td>' +
         '<td class="n" data-k="합계" title="' + num(u.total) + '">' + short(u.total) + '</td><td class="n usd" data-k="금액">' + usd(u.usd) + '</td></tr>';

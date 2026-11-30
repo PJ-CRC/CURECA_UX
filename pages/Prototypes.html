@@ -72,6 +72,21 @@ a.pcard:hover{border-color:var(--accent)}
 .box .hd input{width:180px}
 .box .ls{list-style:none;margin:0;padding:6px;overflow:auto;height:360px}
 .grp{font-size:12px;font-weight:700;color:var(--ink-3);padding:8px 8px 2px}
+/* 프레임 미리보기(2026-11-30): 이름만으로 어떤 화면인지 몰라, 줄마다 [미리보기] → 캡처 그림을 크게 */
+.frrow{display:flex;align-items:center;gap:6px}
+.frrow .fr{flex:1}
+.pv{flex:none;font:inherit;font-size:12px;padding:2px 9px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.pv:hover:not(:disabled){border-color:var(--ink-3);color:var(--ink)}
+.pv:disabled{opacity:.45;cursor:default}
+.pv:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pvbox{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:rgba(10,12,16,.72)}
+.pvbox[hidden]{display:none}
+.pvbar{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#fff;font-size:14px}
+.pvbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvbar button{font:inherit;font-size:13px;padding:4px 12px;border-radius:7px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.pvbar button:disabled{opacity:.35;cursor:default}
+.pvimg{flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:0 16px 16px}
+.pvimg img{max-width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .fr{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:7px;font-size:13.5px;cursor:pointer;min-width:0}
 .fr:hover{background:var(--surface-2)}
 .fr input{flex:none;width:16px;height:16px;margin:0}
@@ -114,7 +129,7 @@ a.pcard:hover{border-color:var(--accent)}
   <header class="app-head">
     <div class="app-head-t">
       <h1>프로토타입</h1>
-      <p>Figma 화면을 골라 Claude에게 동작하는 HTML 프로토타입을 만들게 합니다. 이 PC에만 저장되고, Figma가 바뀌면 Claude가 맞춥니다.</p>
+      <p>Figma 화면을 골라 Claude에게 동작하는 HTML 프로토타입을 만들게 합니다. 이 PC에 저장되고(프로토타입 화면에서 [팀에 공유]하면 같은 팀 사람도 볼 수 있음), Figma가 바뀌면 Claude가 맞춥니다.</p>
     </div>
     <div class="app-head-act w-only"><button class="btn primary" id="newBtn">＋ 새 프로토타입</button></div>
   </header>
@@ -187,11 +202,15 @@ a.pcard:hover{border-color:var(--accent)}
     PROTOS.forEach(function(p){
       var fr = p.frames || [], st = (p.stale || []).length, sj = syncing[p.id], start = fr.filter(function(f){ return f.nodeId === p.start; })[0] || fr[0];
       var th = start && SHOTS[p.fileKey] ? shotUrl(p.fileKey, start.nodeId, SHOTS[p.fileKey]) : '';
-      var chip = sj ? '<span class="chip busy">' + (sj.kind === 'prototype-edit' ? '수정 중' : '맞추는 중') + '</span>' : st ? '<span class="chip warn">갱신 필요 ' + st + '</span>' : '<span class="chip ok">최신</span>';
+      // 팀 공유(2026-11-30): 다른 PC가 공유한 것은 「팀 공유 · 누구」(보기 전용, 지우기 없음), 내가 공유한 것은 「공유함」(공유 뒤 고쳤으면 「다시 공유 필요」)
+      var sh = p.shared, other = sh && !sh.mine;
+      var chip = other ? '<span class="chip">팀 공유 · ' + esc(sh.by || sh.pc) + '</span>' :
+        (sj ? '<span class="chip busy">' + (sj.kind === 'prototype-edit' ? '수정 중' : '맞추는 중') + '</span>' : st ? '<span class="chip warn">갱신 필요 ' + st + '</span>' : '<span class="chip ok">최신</span>') +
+        (sh ? '<span class="chip' + (sh.outdated ? ' warn' : '') + '">' + (sh.outdated ? '다시 공유 필요' : '공유함') + '</span>' : '');
       h += '<div class="pwrap"><a class="pcard" href="Prototype.html?id=' + encodeURIComponent(p.id) + '"><div class="thumb"' + (th ? ' style="background-image:url(&quot;' + esc(th) + '&quot;)"' : '') + '>' + (th ? '' : '미리보기 없음') + '</div><div class="bd">' +
         '<div class="t"><b>' + esc(p.name) + '</b>' + chip + '</div>' +
         '<div class="meta"><span>' + esc(p.fileName || '') + '</span><span>' + scrTxt(fr) + '</span><span>' + esc(p.env || '') + '</span><span>' + esc(fmt(p.updatedAt)) + '</span></div></div></a>' +
-        (sj ? '' : '<button class="pdel w-only" type="button" data-del="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 지우기">지우기</button>') + '</div>';
+        (sj || other ? '' : '<button class="pdel w-only" type="button" data-del="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 지우기">지우기</button>') + '</div>';
     });
     h = h || '<div class="empty">아직 프로토타입이 없습니다. 「＋ 새 프로토타입」으로 화면을 골라 만들기를 요청하세요.</div>';
     if (render.h !== h) { render.h = h; $('grid').innerHTML = h; }   // 5초마다 불러와도 같으면 다시 그리지 않는다(누르는 중인 카드가 바뀌지 않게)
@@ -265,7 +284,8 @@ a.pcard:hover{border-color:var(--accent)}
       h += '<li class="grp">' + ROLE_T[role] + ' · ' + rs.length + '</li>';
       rs.forEach(function(f){
         var on = picked.some(function(p){ return p.nodeId === f[0]; });
-        h += '<li><label class="fr"><input type="checkbox" data-id="' + esc(f[0]) + '" data-name="' + esc(f[1]) + '" data-role="' + role + '"' + (on ? ' checked' : '') + '><span class="nm" title="' + esc(f[1]) + '">' + esc(f[1]) + '</span><small>' + f[2] + '×' + f[3] + '</small></label></li>';
+        h += '<li class="frrow"><label class="fr"><input type="checkbox" data-id="' + esc(f[0]) + '" data-name="' + esc(f[1]) + '" data-role="' + role + '"' + (on ? ' checked' : '') + '><span class="nm" title="' + esc(f[1]) + '">' + esc(f[1]) + '</span><small>' + f[2] + '×' + f[3] + '</small></label>' +
+          '<button type="button" class="pv" data-pv="' + esc(f[0]) + '" data-pvname="' + esc(f[1]) + '"' + (shotUrl(catKey, f[0], SHOTS[catKey]) ? '' : ' disabled title="캡처가 아직 없습니다(Workbench에서 이 프레임을 캡처하면 보입니다)"') + '>미리보기</button></li>';
       });
     });
     $('pList').innerHTML = h || '<li class="grp">맞는 프레임이 없습니다.</li>';
@@ -283,11 +303,49 @@ a.pcard:hover{border-color:var(--accent)}
     $('pSel').innerHTML = picked.length ? picked.map(function(p, i){
       var th = shotUrl(catKey, p.nodeId, SHOTS[catKey]), isS = p.role === 'screen';
       return (i && picked[i - 1].role !== p.role ? '<li class="grp">상태 · 케이스 · 흐름 (참고)</li>' : '') +
-        '<li class="sel"><span class="th"' + (th ? ' style="background-image:url(&quot;' + esc(th) + '&quot;)"' : '') + '></span><span class="nm"><b title="' + esc(p.name) + '">' + esc(p.name) + '</b><small>' + esc(p.nodeId) + (isS ? '' : ' · 참고') + '</small></span>' +
+        '<li class="sel"><span class="th"' + (th ? ' style="background-image:url(&quot;' + esc(th) + '&quot;);cursor:zoom-in" data-pvid="' + esc(p.nodeId) + '" title="크게 보기"' : '') + '></span><span class="nm"><b title="' + esc(p.name) + '">' + esc(p.name) + '</b><small>' + esc(p.nodeId) + (isS ? '' : ' · 참고') + '</small></span>' +
         (isS ? '<label><input type="radio" name="start" data-start="' + esc(p.nodeId) + '"' + (p.nodeId === startId ? ' checked' : '') + '>시작</label>' : '') +
         '<button class="ib" data-rm="' + i + '" aria-label="빼기">×</button></li>';
     }).join('') : '<li class="grp">만들 화면이 없습니다. 왼쪽에서 체크하세요.</li>';
   }
+  /* 미리보기(2026-11-30): 왼쪽 줄의 [미리보기] · 오른쪽 작은 그림을 누르면 캡처를 크게. ← → 로 목록의 앞뒤 화면, Esc · 바깥 누르면 닫기 */
+  var pvList = [], pvAt = 0, pvBox = null, pvBack = null;
+  function pvOpen(list, at){
+    pvList = list; pvAt = at; pvBack = document.activeElement;
+    if (!pvBox) {
+      pvBox = document.createElement('div'); pvBox.className = 'pvbox'; pvBox.setAttribute('role', 'dialog'); pvBox.setAttribute('aria-modal', 'true'); pvBox.setAttribute('aria-label', '화면 미리보기');
+      pvBox.innerHTML = '<div class="pvbar"><b id="pvName"></b><span id="pvPos"></span><button type="button" id="pvPrev" aria-label="앞 화면">←</button><button type="button" id="pvNext" aria-label="다음 화면">→</button><button type="button" id="pvClose">닫기</button></div><div class="pvimg" id="pvImg"></div>';
+      document.body.appendChild(pvBox);
+      pvBox.addEventListener('click', function(e){
+        if (e.target.id === 'pvClose' || e.target === pvBox || e.target.id === 'pvImg') pvClose();
+        else if (e.target.id === 'pvPrev') pvShow(pvAt - 1); else if (e.target.id === 'pvNext') pvShow(pvAt + 1);
+      });
+      document.addEventListener('keydown', function(e){
+        if (!pvBox || pvBox.hidden) return;
+        if (e.key === 'Escape') { e.preventDefault(); pvClose(); } else if (e.key === 'ArrowLeft') pvShow(pvAt - 1); else if (e.key === 'ArrowRight') pvShow(pvAt + 1);
+      });
+    }
+    pvBox.hidden = false; pvShow(at); $('pvClose').focus();
+  }
+  function pvShow(i){
+    if (i < 0 || i >= pvList.length) return; pvAt = i;
+    var it = pvList[i], u = shotUrl(catKey, it.id, SHOTS[catKey]);
+    $('pvName').textContent = it.name; $('pvPos').textContent = (i + 1) + ' / ' + pvList.length;
+    $('pvPrev').disabled = i === 0; $('pvNext').disabled = i === pvList.length - 1;
+    $('pvImg').innerHTML = u ? '<img src="' + esc(u) + '" alt="' + esc(it.name) + ' 캡처">' : '<p style="color:#fff;margin:40px auto">캡처가 아직 없습니다. Workbench에서 이 프레임을 캡처하면 보입니다.</p>';
+  }
+  function pvClose(){ if (pvBox) pvBox.hidden = true; if (pvBack && pvBack.focus) pvBack.focus(); }
+  $('pList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-pv]'); if (!b) return;
+    e.preventDefault();
+    var all = Array.prototype.map.call($('pList').querySelectorAll('[data-pv]:not(:disabled)'), function(x){ return { id: x.dataset.pv, name: x.dataset.pvname }; });
+    pvOpen(all, Math.max(0, all.map(function(x){ return x.id; }).indexOf(b.dataset.pv)));
+  });
+  $('pSel').addEventListener('click', function(e){
+    var t = e.target.closest('.th[data-pvid]'); if (!t) return;
+    var all = picked.filter(function(p){ return shotUrl(catKey, p.nodeId, SHOTS[catKey]); }).map(function(p){ return { id: p.nodeId, name: p.name }; });
+    pvOpen(all, Math.max(0, all.map(function(x){ return x.id; }).indexOf(t.dataset.pvid)));
+  });
   $('pList').addEventListener('change', function(e){
     var c = e.target.closest('input[data-id]'); if (!c) return;
     if (c.checked) {

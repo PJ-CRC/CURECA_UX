@@ -120,7 +120,8 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
       <div class="stale" id="stale" hidden></div>
       <section class="sec"><h2>화면 <span id="scrCount"></span></h2><ul class="scr" id="scr"></ul></section>
       <section class="sec" id="flowSec" hidden><h2>흐름</h2><p class="flow" id="flow"></p></section>
-      <section class="sec w-only">
+      <section class="sec" id="shareSec"><h2>팀 공유</h2><p class="flow" id="shareTxt"></p><div class="row" id="shareAct"></div></section>
+      <section class="sec w-only" id="editSec">
         <h2>수정 요청</h2>
         <textarea id="editText" placeholder="프로토타입에서 고칠 것을 적어 주세요. 예) 저장 후 토스트 문구를 「저장했습니다」로, 목록 행 클릭 시 상세 패널 열기"></textarea>
         <div class="row"><span data-wbm></span><button class="btn primary" id="editBtn">수정 요청</button><span class="msg" id="editMsg"></span></div>
@@ -210,6 +211,15 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
       '</ul><div class="acts"><span data-wbm></span><button class="btn warn w-only" id="syncBtn">선택한 것만 반영</button><button class="btn w-only" id="ignoreBtn">선택한 것 무시</button></div><p class="hint">무시한 화면은 목록에서 빠집니다. 그 화면이 Figma에서 다시 바뀌면 다시 보입니다.</p>' : '';
     if (render.sh !== sh) { render.sh = sh; $('stale').innerHTML = sh; }
     $('flowSec').hidden = !P.text; $('flow').textContent = P.text || '';
+    /* 팀 공유(2026-11-30): 내 것은 [팀에 공유] · [다시 공유] · [공유 해제], 다른 PC가 공유한 것은 보기 전용(수정 요청 · 맞추기 · 지우기 없음) */
+    var sh = P.shared, other = sh && !sh.mine;
+    $('editSec').hidden = !!other; $('delBtn').hidden = !!other; if (other) $('stale').hidden = true;
+    var stx = other ? (sh.by || sh.pc) + '님이 공유한 프로토타입입니다(' + fmt(sh.at) + '). 보기만 할 수 있습니다.'
+      : sh ? fmt(sh.at) + '에 팀에 공유했습니다.' + (sh.outdated ? ' 그 뒤 고친 것이 있어 다시 공유해야 팀에 보입니다.' : ' 같은 팀 사람들의 프로토타입 목록에 보입니다.')
+      : '팀에 공유하면 같은 팀 사람들의 프로토타입 목록에 보기 전용으로 보입니다.';
+    var sact = other ? '' : sh ? '<button class="btn' + (sh.outdated ? ' primary' : '') + ' w-only" type="button" data-share="share">다시 공유</button><button class="btn w-only" type="button" data-share="unshare">공유 해제</button>'
+      : '<button class="btn primary w-only" type="button" data-share="share">팀에 공유</button>';
+    if (render.sx !== stx + sact) { render.sx = stx + sact; $('shareTxt').textContent = stx; $('shareAct').innerHTML = sact; }
     $('figBtn').href = 'https://www.figma.com/design/' + P.fileKey + '/file' + (P.start ? '?node-id=' + P.start.replace(':', '-') : '');
     var js = JOBS.slice(0, 5);
     $('jobSec').hidden = !js.length;
@@ -228,6 +238,14 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
         .then(function(){ toast(ig.length + '개를 무시했습니다'); render.sh = null; load(); }, function(err){ toast('무시하지 못했습니다: ' + err.message); });
     }
   });
+  $('shareAct').addEventListener('click', function(e){
+    var b = e.target.closest('[data-share]'); if (!b || !P) return;
+    var act = b.dataset.share;
+    var go = function(){ b.disabled = true; post('/api/prototypes', { action: act, id: P.id, by: store('cux.user') || '' })
+      .then(function(){ toast(act === 'share' ? '팀에 공유했습니다' : '공유를 해제했습니다'); render.sx = null; load(); }, function(err){ b.disabled = false; toast((act === 'share' ? '공유하지 못했습니다: ' : '해제하지 못했습니다: ') + err.message); }); };
+    if (act === 'unshare') WB.confirm('「' + P.name + '」 공유를 해제할까요?\n같은 팀 사람들의 목록에서 빠집니다. 이 PC의 프로토타입은 그대로입니다.', { ok: '공유 해제' }).then(function(ok){ if (ok) go(); });
+    else go();
+  });
   $('editBtn').addEventListener('click', function(){
     var t = $('editText').value.trim(); if (!t) { $('editMsg').textContent = '고칠 내용을 적어 주세요.'; return; }
     var f = (P.frames || []).filter(function(x){ return x.nodeId === cur; })[0];
@@ -235,7 +253,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
       .then(function(d){ $('editText').value = ''; $('editMsg').textContent = ''; toast(d.job.id + ' 수정을 요청했습니다'); load(); }, function(err){ $('editMsg').textContent = '요청 실패: ' + err.message; });
   });
   $('delBtn').addEventListener('click', function(){
-    WB.confirm('「' + P.name + '」 프로토타입을 지울까요?\n지우면 다시 볼 수 없습니다.', { ok: '지우기', danger: true }).then(function(ok){
+    WB.confirm('「' + P.name + '」 프로토타입을 지울까요?\n지우면 다시 볼 수 없습니다.' + (P.shared && P.shared.mine ? '\n팀에 공유한 것도 함께 내려갑니다.' : ''), { ok: '지우기', danger: true }).then(function(ok){
       if (ok) post('/api/prototypes', { action: 'delete', id: P.id }).then(function(){ location.href = 'Prototypes.html'; }, function(err){ toast('지우지 못했습니다: ' + err.message); });
     });
   });
