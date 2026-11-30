@@ -1,4 +1,4 @@
-| TI-IVT-06-T (그려 둠) / LI-IVT-06-T | 3 | 1 | [4122:5553](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5553) | [4122:5554](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5554) | 그림 (2026-11-30) · 케이스 없음 || TI-IVT-05-T (그려 둠) / LI-IVT-05-T | 3 | 1 | [4122:5233](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5233) | [4122:5234](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5234) | 그림 (2026-11-30) · 케이스 없음 || TI-IVT-04-T-P (그려 둠) / LI-IVT-04-T-P | 3 | 1 | [4122:5091](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5091) | [4122:5092](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5092) | 그림 (2026-11-30) · 케이스 없음 || TI-IVT-04-T (그려 둠) / LI-IVT-04-T | 3 | 1 | [4122:4827](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4827) | [4122:4828](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4828) | 그림 (2026-11-30) · 케이스 없음 || TI-IVT-03-T-P (그려 둠) / LI-IVT-03-T-P | 3 | 1 | [4122:4712](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4712) | [4122:4713](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4713) | 그림 (2026-11-30) · 케이스 없음 || TI-IVT-03-T (그려 둠) / LI-IVT-03-T | 3 | 1 | [4122:4506](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4506) | [4122:4507](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4507) | 그림 (2026-11-30) · 케이스 없음 || TI-IVT-02-T (그려 둠) / LI-IVT-02-T | 3 | 1 | [4122:4207](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4207) | [4122:4208](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4208) | 그림 (2026-11-30) · [LI-IVT-02-T/Case 4122:4422](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4422) || TI-IVT-01-T (그려 둠) / LI-IVT-01-T | 3 | 1 | [4122:3540](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-3540) | [4122:3541](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-3541) | 그림 (2026-11-30) · [LI-IVT-01-T/Case 4122:3969](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-3969) |---
+---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 최고관리자
 menu: Inventory (IVT)
@@ -275,14 +275,14 @@ started: 2026-11-30
 <!-- T는 앞 작업(20261127-최고관리자-inventory, 끝남)에서 그림. 이번 작업은 L만 (요건 목록 T 줄 작업 대상 X) -->
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| TI-IVT-01-T (그려 둠) / LI-IVT-01-T | 3 | 1 | | | |
-| TI-IVT-02-T (그려 둠) / LI-IVT-02-T | 3 | 1 | | | |
-| TI-IVT-03-T (그려 둠) / LI-IVT-03-T | 3 | 1 | | | |
-| TI-IVT-03-T-P (그려 둠) / LI-IVT-03-T-P | 3 | 1 | | | |
-| TI-IVT-04-T (그려 둠) / LI-IVT-04-T | 3 | 1 | | | |
-| TI-IVT-04-T-P (그려 둠) / LI-IVT-04-T-P | 3 | 1 | | | |
-| TI-IVT-05-T (그려 둠) / LI-IVT-05-T | 3 | 1 | | | |
-| TI-IVT-06-T (그려 둠) / LI-IVT-06-T | 3 | 1 | | | |
+| TI-IVT-01-T (그려 둠) / LI-IVT-01-T | 3 | 1 | [4122:3540](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-3540) | [4122:3541](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-3541) | 그림 (2026-11-30) · [LI-IVT-01-T/Case 4122:3969](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-3969) |
+| TI-IVT-02-T (그려 둠) / LI-IVT-02-T | 3 | 1 | [4122:4207](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4207) | [4122:4208](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4208) | 그림 (2026-11-30) · [LI-IVT-02-T/Case 4122:4422](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4422) |
+| TI-IVT-03-T (그려 둠) / LI-IVT-03-T | 3 | 1 | [4122:4506](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4506) | [4122:4507](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4507) | 그림 (2026-11-30) · 케이스 없음 |
+| TI-IVT-03-T-P (그려 둠) / LI-IVT-03-T-P | 3 | 1 | [4122:4712](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4712) | [4122:4713](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4713) | 그림 (2026-11-30) · 케이스 없음 |
+| TI-IVT-04-T (그려 둠) / LI-IVT-04-T | 3 | 1 | [4122:4827](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4827) | [4122:4828](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4828) | 그림 (2026-11-30) · 케이스 없음 |
+| TI-IVT-04-T-P (그려 둠) / LI-IVT-04-T-P | 3 | 1 | [4122:5091](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5091) | [4122:5092](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5092) | 그림 (2026-11-30) · 케이스 없음 |
+| TI-IVT-05-T (그려 둠) / LI-IVT-05-T | 3 | 1 | [4122:5233](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5233) | [4122:5234](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5234) | 그림 (2026-11-30) · 케이스 없음 |
+| TI-IVT-06-T (그려 둠) / LI-IVT-06-T | 3 | 1 | [4122:5553](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5553) | [4122:5554](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5554) | 그림 (2026-11-30) · 케이스 없음 |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
