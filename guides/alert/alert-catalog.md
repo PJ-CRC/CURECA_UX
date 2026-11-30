@@ -61,7 +61,7 @@
 | 2 | 제거된 Alert을 가리킴 | Confirm_029의 「Master는 Alert_045」 (Alert_045는 V2.1.17에서 제거됨). 카탈로그에서는 DS-0012로 이미 뺌 (2026-11-27) |
 | 3 | Main title과 Sub title이 한 줄로 합쳐져 있음 (줄바꿈 없음) | Alert_050, Alert_051. 카탈로그에서는 나눠 적음 |
 | 4 | 등급이 내용과 맞지 않아 보임 | Alert_048 (Done인데 닫으라는 안내) |
-| 5 | 영어 문법 | Alert_019 "The cancel is complete." |
+| 5 | 영어 문법 (2026-11-30 Figma · MD 모두 고침) | Alert_019 "The cancel is complete." → "The cancellation is complete." |
 | 6 | 표기 | 표 머리 "Messeage", 모든 Confirm의 "Secondry button" (Secondary), 한글 칸의 "얼럿" (용어집 표준어는 Alert) |
 
 ## 5. 아직 카탈로그에 없는 것
@@ -93,6 +93,6 @@
 
 - **행 추가:** MS_Alert_034 ~ 041, MS_Confirm_025, 026 (10행).
 - **문구를 Figma 기준으로 바꾼 행 (16행):** MS_Alert_001, 002, 005, 031, 033, 034 ~ 037, MS_Confirm_018 ~ 023, 025. 바꾸기 전 문구는 각 행의 「확인할 점」에 적혀 있습니다.
-- Figma 문구의 문법 오류(`a already scanned`, `the All sections`)는 그대로 옮기고 「확인할 점」에 표시했습니다. Figma 문구가 글자 규칙과 다른 곳(마침표 · 대소문자)은 규칙을 적용한 문구로 적었습니다.
-- Figma의 Alert-ms · Confirm-ms 섹션에는 글자 규칙을 아직 적용하지 않았습니다(작업 페이지가 Alert / Confirm일 때 적용).
+- Figma의 문법 오류(`a already scanned`, `the All sections`, `The delete is complete.`)는 2026-11-30 Figma와 함께 고쳤습니다. Figma 문구가 글자 규칙과 다른 곳(마침표 · 대소문자)은 규칙을 적용한 문구로 적었습니다.
+- Figma의 Alert-ms · Confirm-ms 섹션에도 글자 규칙을 적용했습니다(2026-11-30).
 - MS 카탈로그 총 67행 (MS_Alert 41, MS_Confirm 26).
