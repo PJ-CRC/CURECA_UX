@@ -168,6 +168,101 @@ started: 2026-11-30
 ## 근거
 <!-- 2단계. 틀은 flow/2-evidence.md "작업 기록에 쓰는 것"의 "근거 틀" -->
 
+요건 1은 경로 분기 기준 8 · 강도 「케이스 3 (다시 그리기)」로 읽음(정책 찾는 길 ① ~ ⑤, Alert · Toast 카탈로그 줄, 권한 · 모드 표). 고칠 화면에 `basis`가 없어(To-Be 화면 MD 빈 틀) basis 뒤 바뀐 것 보기는 하지 않음.
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-EQP-001 Hardware Status 구조 | ① cids (TI/LI-INS-01-T · 02-T · 02-01-P) | O | Overview 3-5 Module Status · 범례, All Tab 1 · 3 ~ 6 상태 열 | 단계: 장비 통합 상태 / 장비 모듈 상태 / 검사 장치 상태(Ready · Running · Error) / Unit Type별 상태 / 연결 상태(Connected · Disconnected). 규칙 2 "상태값을 쓸 때는 어느 단계의 상태인지 함께 밝힘", 규칙 4 "연결 상태는 Module과 Device Unit 둘 다 가짐", 규칙 5 Door 여러 개 Module 열림 표시(DS-0018로 고칠 중) |
+| 1 | 정책 | POL-EQP-002 장비 통합 상태 전환 | ① cids | O | LI-INS-01-P 2-1 · 3 (Paused 영향) | 규칙 5 "Run 중이 아닐 때 Door 잠금 해제로 일부 Module만 Paused가 되면 장비 통합 상태는 바뀌지 않음" |
+| 1 | 정책 | POL-EQP-004 Pausing과 Paused | ① cids | O | LI-INS-01-P 0 · 2-1 · 2-5 · 3, LI-INS-02-T 3-1 | 규칙 1 "Door 잠금이 해제되면 그 Module은 Paused (Ready · Not Initialized 때도), Error인 Module은 Error 유지", 규칙 2 "Door가 2개 이상인 Module은 하나라도 해제되면 Paused", 규칙 3 "Running일 때 [Unlock] → Pausing → Paused → 잠금 해제", 규칙 4 "Plate Sealing 해제 시 PCR Setup도 Paused", 규칙 7 "5초 자동 잠금 뒤 Paused 전 상태로" (DS-0017로 고칠 중) |
+| 1 | 정책 | POL-EQP-005 Run-time | ① cids | O | All Tab 1 Run-time, Management 1 Run-time | 규칙 1 ~ 5 (Running 누적, h 단위 분 버림, 저장 시점, 균등 배정). 디스크립션의 「Run-time 집계 정의」는 이 정책 ID로 잇고 줄임 |
+| 1 | 정책 | POL-EQP-008 Door 잠금 해제와 자동 잠금 | ① cids | O | LI-INS-01-P 전체, LI-INS-01-T 6, LI-INS-02-T 3 · 3-1 | 규칙 4 Initializing · Stopping 불가, 규칙 5 Running · Partial Running일 때 Flexible Extraction · PCR Setup · Universal PCR 불가, 규칙 6 Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Plate Sealing 조건부, 규칙 7 Running이면 Pausing 거침, 규칙 8 [Unlock all doors]는 통합 상태 Ready · Error · Paused · Not Initialized일 때만, 규칙 9 Run Start 때 자동 잠금, 규칙 11 열지 않아도 Paused 유지. 규칙 3 「다시 잠그는 기능 없음 · 5초 자동 잠금」은 기존 화면과 다름 → DS-0017 |
+| 1 | 정책 | POL-EQP-009 Management (Enabled 설정) | ① cids | O | Overview 3-2, All Tab Enabled 열, TI/LI-INS-02-01-P | 규칙 1 ~ 3 Module 2대 이상일 때 설정 · 최소 1대 Enabled(Alert_014) · 1대면 Disabled 불가, 규칙 4 같은 Device Unit 2대 이상일 때만 Device Unit별 설정, 규칙 5 Alert_015, 규칙 6 Module Disabled면 Device Unit 자동 Disabled, 규칙 7 통합 상태 · 모듈 상태가 Ready 또는 Not Initialized일 때만 변경(Running이면 Alert_013), 규칙 8 T-IOS Service만 변경, 규칙 9 L-IOS 모두 조회만 |
+| 1 | 정책 | POL-EQP-010 Error Rate | ① cids | O | TI/LI-INS-02-01-P 2 | 정의 (가동 실패 ÷ 총 가동) × 100, 규칙 1 Consumable 부족 · Waste Bin Full 제외, 규칙 5 User Type이 Service일 때만 표시. 예외: 표시 위치 고객 논의(CA-0001) |
+| 1 | 정책 | POL-EVT-001 Event 구분과 표시 | ① cids (TI/LI-INS-01-T · 02-T) | O | Overview 3-6 · 4-1, All Tab 1-3 · 7 | 규칙 5 "보여 주는 Event 개수는 Status가 Open인 Event만", 규칙 6 "한 건만 보여 주는 영역(Event Tooltip)은 Open 중 가장 최근 것" |
+| 1 | 정책 | POL-LOD-001 Trolley 도킹과 교체 | ① cids (LI-INS-01-P) | O | LI-INS-01-P 2-2 (Sample Storage · Consumable Storage Door) | 규칙 2 "Trolley를 넣을 때는 Door Control로 Door 잠금을 풀고 엶", 규칙 11 "Trolley를 빼려면 Door Control에서 [Unlock]하면 도킹을 풂" |
+| 1 | 정책 | POL-COM-002 지원 해상도 | ③ 본문 "1920*1080" | - | | (화면 해상도 일반 규칙이라 디스크립션에 따로 쓰지 않음) |
+| 1 | 기준 자료 | `policy/equipment-states.md` 5절 Door 잠금 해제 | ④ POL-EQP-008 정의 | O | LI-INS-01-P 2-5 · 2-7 · 3 · 케이스 | 통합 상태별 허용(Not Initialized · Ready · Error 허용, Initializing · Stopping 불가, Running · Partial Running · Paused 조건부), 조건부 허용 Module · Door 표, "표에 없는 Module은 Running, Partial Running 중 해제 불가, 화면에 `Cannot unlock while the system is running.`" |
+| 1 | 기준 자료 | `glossary/status-values.csv` | ④ POL-EQP-001 data | O | 모든 상태 열 · 범례 | 연결 상태 Connected / Disconnected, 도어 잠금 Locked / Unlocked, 도어 열림 Open / Closed, 도킹 Docked / Undocked, 폐기함 Available / Almost Full / Full, Storage Type RT / Refrigerator |
+| 1 | 기준 자료 | `glossary/modules.csv` · `module-units.csv` | ④ POL-EQP-005 · 009 data, ⑤ | O | Tab 이름, Module · Unit 예시 | Module 8개 이름 · 순서(Sample Storage, Consumable Storage, Sample Pre-treatment, High-throughput Extraction, Flexible Extraction, PCR Setup, Plate Sealing, Universal PCR), Module마다 Device · Storage · Waste · Door Unit |
+| 1 | 기준 자료 | `policy/modules/` 8개 | ⑤ 화면의 Module | O | LI-INS-01-P Door, All Tab Waste · Door | Sample Pre-treatment Door · Waste가 제조사(로체시스템즈 · 단디메카)에 따라 다르고 설치된 제조사 Unit만 표기, Universal PCR Waste는 Waste Bin 하나 |
+| 1 | 카탈로그 | Alert_004 · Alert_013 · Alert_014 · Alert_015 · Alert_048 · Confirm_008 (`alert/alert-catalog.csv`) | 디스크립션의 Alert ID | O | Overview 1, TI-INS-02-01-P 3, LI-INS-01-P 2-5, LI-INS-02-T 3-1 | Alert_004 `No registered modules available for this type.` · Alert_013 `Changes aren’t allowed while the module is running.` · Alert_014 `At least one module must remain enabled.` · Alert_015 `At least one Device must remain enabled.` · Alert_048 `Please close the door.` (Door Open인 채 [Lock]) · Confirm_008 `Unlock the door?` OK / Cancel (LI-INS-02-T). Alert_L_004 · 문 닫기 Confirm_031은 카탈로그에 없음 |
+| 1 | 카탈로그 | Toast `Changes saved.` (`alert/toast-catalog.csv`) | TI-INS-02-01-P 3 | - | TI-INS-02-01-P 3 | (토스트 카탈로그에 줄 없음 - 3단계에서 카탈로그 줄을 더함, `flow/3-design-case3.md`) |
+| 1 | 권한 · 모드 | `policy/permission-matrix.csv` Instrument 줄 | 0번 User Type 확인 | O | 7개 화면 0 | View · Door Control · Management 조회 Service · Admin · User 모두 O, Error Rate 표시 · Management Enabled 변경 Service만(T-IOS만) |
+| 1 | 권한 · 모드 | `policy/client-mode-matrix.csv` Instrument 줄 | 0번 L-IOS Client Mode 확인 | O | LI-INS-01-T · LI-INS-02-T · LI-INS-02-01-P · LI-INS-01-P 0 | View Main · Console · MS 모두 O, Door Control Main · Console O · MS X |
+| 1 | 논의 대상 | DS-0009 · DS-0010 (종료) | 걸린 화면 LI-INS-01-P | O | LI-INS-01-P | 정책 POL-EQP-004 규칙 1 · POL-EQP-008 규칙 11로 반영됨 |
+| 1 | 논의 대상 | CA-0001 (`old-customer-agenda/agenda.md`, 논의 대상으로 옮기지 않은 고객 논의) | 반영 대기 R03 · R07 | O | TI/LI-INS-02-01-P 2 | Error Rate 표시 위치 미정 - 질문 대기 Q2 |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 근거로 삼는 것 |
+| --- | --- |
+| Overview 2 Prep / Dx 구분, 3-3 Module 이미지, 3-4 View All | 기존 UX 화면설계서만 근거 |
+| All Tab 1 정렬 · 한 페이지 10개 · 1-1 검색 · 1-2 개수, 5 Storage 열, 7 Event History 표기 형식 | 기존 UX 화면설계서만 근거 (페이지네이션 · 빈 목록은 3단계 Common UX) |
+| TI/LI-INS-02-01-P 1-1 Module Type 드롭다운 · 1-2 아코디언 · Serial No. | 기존 UX 화면설계서만 근거 |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 1 · 7개 화면 0 User Type · L-IOS Client Mode | 정책에 있음 | permission-matrix · client-mode-matrix Instrument 줄 = asis 머리말 값 | 3단계 0번에 표 값을 적음. LI-INS-01-T [Door Control]은 MS Mode에서 숨김 → C6 |
+| 1 · LI-INS-01-P · LI-INS-02-T [Lock] 버튼 · 자동 잠금 없음 | 정책을 바꿔야 함 | POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7 (5초 자동 잠금)과 기존 화면 Ver 2.1.17 · Alert_048이 다름 | 정책 수정 범위 1 (DS-0017), 질문 대기 Q4 · Q5 |
+| 1 · TI/LI-INS-02-T 1-4 Door 여러 개 Module | 정책을 바꿔야 함 | POL-EQP-001 규칙 5 · POL-EQP-008 규칙 10이 Sample Pre-treatment만, module-units · POL-EQP-004 규칙 2와 다름 | 정책 수정 범위 2 (DS-0018), 질문 대기 Q6 |
+| 1 · LI-INS-01-P 2-5 잠금 해제 조건 | 기존 화면이 정책과 다름 | POL-EQP-008 규칙 4 ~ 8 · equipment-states 5절 (통합 상태 + 조건부 Module) | C27 |
+| 1 · LI-INS-01-P 0 · 3 Paused 전환 | 기존 화면이 정책과 다름 | POL-EQP-004 규칙 1 · 2, DS-0009 (Error는 Error 유지) | C28 · C29 |
+| 1 · LI-INS-01-P 2-1 열지 않은 경우 | 기존 화면이 정책과 다름 | POL-EQP-008 규칙 11, DS-0010 | C30 |
+| 1 · LI-INS-01-P · LI-INS-02-T 문 닫기 안내 코드 | 기존 화면이 정책과 다름 | Alert_048 (Confirm_031은 Test Order 재전송) | C31 |
+| 1 · LI-INS-01-P `Cannot unlock while the module is running.` | 기존 화면이 정책과 다름 | equipment-states 5절: 조건부 Module은 Running에서 Pausing 거쳐 해제, 불가 Module만 system 문구 | C32 |
+| 1 · LI-INS-02-T 3 · 3-1 [Unlock] | 기존 화면이 정책과 다름 | POL-EQP-008 규칙 2 · 7 (Door Control 흐름), 반영 대기 LI-INS-02-T-R08 | C33, 확인 Confirm 문구는 Q1 |
+| 1 · LI-INS-01-P Running 중 [Unlock] 확인 문구 | 정책에 없음 (카탈로그에 코드 없음) | Confirm_008 `Unlock the door?`와 화면 문구 `Do you want to continue? …`가 다름, 반영 대기 LI-INS-01-P-R04 | 질문 대기 Q1 |
+| 1 · TI-INS-01-T 1 Alert 코드 | 기존 화면이 정책과 다름 | Alert_004 (Alert_L_004 없음) | C1 |
+| 1 · TI/LI-INS-01-T 3-2 · 3-5, LI-INS-01-T 6 | 기존 화면이 정책과 다름 | POL-EQP-009 Enabled 표기, POL-EQP-001 · status-values, POL-EQP-008 | C4 · C5 · C6 |
+| 1 · TI/LI-INS-02-T Connected 상태값, Waste Status, 예시 Unit | 기존 화면이 정책과 다름 | status-values 연결 상태, terms Waste Bin/Bottle Status, module-units | C8 · C11 · C12 · C14 |
+| 1 · TI/LI-INS-02-01-P 2 Error Rate 노출 조건 | 정책에 있음 | POL-EQP-010 규칙 5 (Service만), 기존 Case 있음 | Account Type → User Type은 C9 |
+| 1 · TI/LI-INS-02-01-P 2 Error Rate 위치 | 논의 대상에 이미 있음 | CA-0001 (고객 논의, 미정) | 질문 대기 Q2 |
+| 1 · LI-INS-02-01-P 조회 전용 | 기존 화면이 정책과 다름 (디스크립션에 없음) | POL-EQP-009 규칙 9 | C34 |
+| 1 · TI-INS-02-01-P 변경 권한 · 조건 · 대상 | 기존 화면이 정책과 다름 | POL-EQP-009 규칙 4 · 7 · 8 | C35 · C36 · C37 |
+| 1 · TI-INS-02-01-P Running 아닌 이유로 바꿀 수 없을 때 Alert | 정책에 없음 (Alert 없음) | POL-EQP-009 규칙 7은 Running만 Alert_013 | 질문 대기 Q3 |
+| 1 · All Tab · Overview Event 영역 | 정책에 있음 | POL-EVT-001 규칙 5 · 6 | 정책 ID로 이음 |
+| 1 · All Tab · Management Run-time | 정책에 있음 | POL-EQP-005 | 정책 ID로 이음 |
+| 1 · Plate Sealing Unlock 시 PCR Setup 함께 Paused (LI-INS-01-P 케이스) | 정책에 있음 | POL-EQP-004 규칙 4, POL-EQP-008 예외 | 정책 ID로 이음 |
+| 1 · [Unlock all doors] 활성 조건 | 정책에 있음 | POL-EQP-008 규칙 8 | 정책 ID로 이음 |
+| 1 · Tab 이름 · 순서, Module 이름 띄어쓰기, GNB · LNB, 제목, 열 순서, 범례 순서, 오타 | 기존 화면이 정책과 다름 (기준데이터 · 용어집 · 오타) | modules.csv, terms.csv, 뒤 단계용 확인 항목 9 ~ 15 | C13 · C16 ~ C26 |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 바꿈 | POL-EQP-008 규칙 3, POL-EQP-004 규칙 7, `policy/equipment-states.md` 5절 규칙 마지막 줄 | 다시 잠그는 기능 없음. Door를 닫으면 5초 뒤 자동으로 Locked | Unlocked인 Door는 Door Control의 [Lock]으로 잠근다. 닫아도 자동으로 잠기지 않는다. Door가 Open인 채 [Lock]이면 Alert_048, Unlocked 유지. [Lock]으로 잠기면 Paused 전 상태로 돌아감 (기존 화면 Ver 2.1.17, Alert_048) | DS-0017 |
+| 2 | 바꿈 | POL-EQP-001 규칙 5, POL-EQP-008 규칙 10 | Door가 2개인 Module(Sample Pre-treatment) | Door가 여러 개인 Module(Sample Storage, Door가 여러 개인 제조사의 Sample Pre-treatment). Door 구성은 `glossary/module-units.csv` | DS-0018 |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| Cureca | CURECA | TI-INS-01-T · LI-INS-01-T #0, LI-INS-01-P · TI-INS-02-01-P 디스크립션 | | 2단계 |
+| Account Type, Account type | User Type | TI/LI-INS-02-T #2-1 · #4, TI/LI-INS-02-01-P #2 · 케이스 | | 2단계 |
+| Sevice | Service | TI/LI-INS-02-T #2-1, TI/LI-INS-02-01-P #2 | | 2단계 |
+| TIOS, LIOS, T-IO S | T-IOS, L-IOS | TI/LI-INS-01-T · TI/LI-INS-02-T LNB, TI/LI-INS-02-T #4 | | 2단계 |
+| Unconnected | Disconnected | TI/LI-INS-02-T #1 | | 2단계 |
+| Waste Status | Waste Bin/Bottle Status | TI/LI-INS-02-T 화면 #6 · #6 디스크립션 | | 2단계 |
+| Ht Extraction | High-throughput Extraction | TI/LI-INS-01-T · TI/LI-INS-02-T Tab | | 2단계 |
+| HT Extraction(3) (Event 툴팁 예시) | High-throughput Extraction (3) | TI/LI-INS-01-T #4-1 화면 | | 2단계 |
+| Film Waste Bin (Upper) (Universal PCR) | Waste Bin | TI/LI-INS-02-T #6 화면 예시 | | 2단계 |
+| STAT Storage (Upper), STAT Storage (Lower) | STAT Storage | TI/LI-INS-02-T Storage (반영 대기 R03) | | 2단계 |
+| Door (Left) · Door (Right) (Sample Pre-treatment) | 제조사별: Door (로체시스템즈) / Door (Upper) · Door (Lower) · Door (Rear) (단디메카) | LI-INS-01-P 화면 #2-2 | | 2단계 |
+| 이름(번호) 붙여 씀 (`Universal PCR(2)`, `Liquid Waste Bottle(Upper)` 등) | 이름 (번호) | TI/LI-INS-02-T #1 · #2 · #6 | | 2단계 |
+| 검체, 시약, 소모품, 모듈, 유닛, 저장소, 도어, 서랍, 트롤리, 이벤트 | Sample, Reagent, Consumable, Module, Unit, Storage, Door, Drawer, Trolley, Event | 7개 화면 디스크립션 전반 | | 2단계 |
+| 팝업, 알럿, 토스트, 툴팁, 공통 UX | Popup, Alert, Toast, Tooltip, Common UX | 7개 화면 디스크립션 전반 | | 2단계 |
+| 가동, 구동, RUN (Module 동작을 말할 때) | Run · Running (Run-time 정의 문장은 POL-EQP-005 문장대로) | TI/LI-INS-02-T #1, TI/LI-INS-02-01-P #1 · #2 · #3 | | 2단계 |
+| Module 사용여부, 사용 · 미사용, In Use · Not in Use | Enabled · Disabled | TI/LI-INS-01-T #3-2, TI/LI-INS-02-T #4 | | 2단계 |
+| Enable (열 · 라디오 이름) | Enabled (열), Enable / Disable (라디오 값 그대로) | TI-INS-02-01-P 표 헤더 | | 2단계 |
+| CURECA 구동 상태값 | 장비 통합 상태 | TI-INS-02-01-P #3 | | 2단계 |
+| Module 상태 | 장비 모듈 상태 (POL-EQP-001 규칙 2) | LI-INS-01-P #2-1 · #2-5, TI-INS-02-01-P #3 | | 2단계 |
+| 통합 상태 | 장비 통합 상태 | LI-INS-01-P #0 · #2-7 · #3 | | 2단계 |
+
 ## 설계
 <!-- 3단계. 틀은 flow/3-design.md "남는 것". 질문 대기 · 변경 확인은 이 절이 아니라 아래 표에 적음 -->
 
