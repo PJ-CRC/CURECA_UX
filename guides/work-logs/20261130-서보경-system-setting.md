@@ -1,4 +1,4 @@
----
+2026-11-30 · 알림 → C16 |2026-11-30 · 새 Alert → C14 (문구 · 코드는 Q10) |2026-11-30 · Placeholder → C13 (문구는 Q9) |2026-11-30 · 최근 7일 → C12 |맞음 (2026-11-30) |맞음 (2026-11-30) |맞음 (2026-11-30) |맞음 (2026-11-30) |맞음 (2026-11-30) |맞음 (2026-11-30) |맞음 (2026-11-30) |맞음 (2026-11-30) |---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · System Setting (STN)
@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록(Q1 ~ Q4 · Q8, C1 ~ C7 · C9)을 보여 주고 답을 기다림 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 1 · 절차 공통: 화면 수정 규칙 / 작업 기록 "질문 대기" · "변경 확인" · "설계" 화면별 작업)
+이어서 작업할 곳: 4단계 · 절차 1 답 반영 (Q1 · Q2 · Q3 · Q8 · Q4 T-IOS, C1 ~ C7 · C9 맞음, C12 ~ C16), 남은 질문 Q4 (L-IOS) · Q9 · Q10 답 기다림 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 1 · 절차 공통: 화면 수정 규칙 / 작업 기록 "질문 대기" · "변경 확인" · "설계" 화면별 작업)
 
 ## 요청
 
@@ -232,10 +232,12 @@ started: 2026-11-30
 | Q1 | Log Date Range 처음 들어올 때 기본 기간 (기존 화면에 없음, 화면 예시 7일) | TI-STN-02 · LI-STN-02 #6-1 | | O | |
 | Q2 | Export / Import Location Path가 비어 있을 때 보이는 것 · 처음 값 (기존 화면에 없음) | LI-STN-02 #3 · #3-1 | | - (L-IOS만) | |
 | Q3 | Path에 Windows 경로 형식이 아닌 값을 직접 입력하고 [Save]할 때 안내 (기존 화면은 폴더 선택 때만 Validation, 카탈로그에 Alert 없음) | LI-STN-02 #3-1 · #7 | | - (L-IOS만) | |
-| Q4 | [Export] 실패(경로 없음 · USB 없음 등) 안내 (기존 화면에 없음. L-IOS는 Alert_053 "Export failed." 후보, T-IOS는 브라우저 다운로드라 브라우저가 알림) | TI-STN-02 · LI-STN-02 #6-2 | | O | |
+| Q4 | [Export] 실패(경로 없음 · USB 없음 등) 안내 (기존 화면에 없음. L-IOS는 Alert_053 "Export failed." 후보). T-IOS는 2026-11-30 답 "따로 실패 Alert 주지 않음"(브라우저 다운로드 목록에서 확인) → C15, L-IOS만 남음 | LI-STN-02 #6-2 (TI-STN-02 #6-2는 풀림) | | - (L-IOS만 남음) | |
 | Q5 | T-IOS [Export] 내려받기 방식: 웹 브라우저 다운로드 (요청자 답, POL-SYS-004 규칙 2 · POL-COM-006 규칙 3과 다름) | TI-STN-02 #6-2 | DS-0019 | - (T-IOS만) | 2026-11-30 · DS-0019 결정 (제안 나: T-IOS 모든 Export를 웹 브라우저 다운로드로) |
 | Q6 | L-IOS Language 설정 범위(이 PC만) · 적용 시점(다시 시작, Confirm_032) (정책서에 없음) | LI-STN-02 #1 · #7-2 | DS-0020 | - (L-IOS만) | 2026-11-30 · DS-0020 결정 (제안 가, 7개 언어 설정도 정책에 반영) |
 | Q7 | General 영역 저장 조건(CURECA Status Ready · Not Initialized, Alert_049)과 T-IOS에도 두는지 (정책서에 없음) | LI-STN-02 #7 · #7-3, TI-STN-02 #7 | DS-0021 | O | 2026-11-30 · DS-0021 결정 (제안 가: L-IOS만, TI-STN-02 #7에는 두지 않음) |
+| Q9 | LI-STN-02 3-1 Path Placeholder 문구 (Q2 답으로 생김, 기존 화면 · 정책서 · Common UX에 없음. 안: Enter or select a folder path) | LI-STN-02 #3-1 | | - (L-IOS만) | |
+| Q10 | 새 Alert(직접 입력 Path 형식 오류) 문구 · 코드 (Q3 답으로 생김. 안: Invalid path. / Enter the path in Windows format (e.g., D:BackupConfig). / [OK] → 닫힘 · 저장하지 않음) | LI-STN-02 #3-1 · #7 | | - (L-IOS만) | |
 | Q8 | 0 메뉴 정의에 "백업 · 복원은 서버에서 관리함"을 알릴지 (POL-SYS-004 질문 3) | TI-STN-02 · LI-STN-02 #0 | | O | |
 
 ## 변경 확인
