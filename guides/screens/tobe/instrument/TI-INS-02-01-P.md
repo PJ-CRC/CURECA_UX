@@ -211,4 +211,3 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | Sealer | 케이스 Case 3-1 | |
 | CFX96 | 케이스 Case 3-1 | |
 | Y | 케이스 Case 2-1 | |
-| N | 케이스 Case 2-1 | |
