@@ -211,60 +211,60 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Instrument | 화면 제목 | |
-| Overview | 화면 Tab | |
-| All | 화면 Tab | |
-| Sample Storage | 화면 Tab · 화면 1 | |
-| Consumable Storage | 화면 Tab · 화면 1 | |
-| Sample Pre-treatment | 화면 Tab · 화면 1 | |
-| High-throughput Extraction | 화면 Tab · 화면 1 | |
-| Flexible Extraction | 화면 Tab · 화면 1 | |
-| PCR Setup | 화면 Tab | |
-| Plate Sealing | 화면 Tab | |
-| Universal PCR | 화면 Tab · 화면 1 · 화면 2 | |
-| Module List | 화면 1-2 | |
-| All Modules | 화면 1-1 | |
-| Module | 화면 1 | |
-| Connected | 화면 1 · 화면 4 | |
-| Disconnected | 디스크립션 1 | |
-| Status | 화면 1 · 화면 3 · 화면 4 | |
-| Door | 화면 1 · 화면 3 · 케이스 Case 1-1 | |
-| Enabled | 화면 1 · 화면 4 | |
-| Run-time(h) | 화면 1 | |
-| Event | 화면 1 | |
-| Running | 화면 1 · 화면 4 | |
-| Closed | 화면 1 · 화면 3 · 케이스 Case 1 | |
-| Management | 화면 2-2 | |
+| Instrument | 화면 제목 | LID-EVT-005 |
+| Overview | 화면 Tab | LID-IVT-003 |
+| All | 화면 Tab | LID-EVT-003 |
+| Sample Storage | 화면 Tab · 화면 1 | LID-EVT-048 |
+| Consumable Storage | 화면 Tab · 화면 1 | LID-EVT-049 |
+| Sample Pre-treatment | 화면 Tab · 화면 1 | LID-EVT-050 |
+| High-throughput Extraction | 화면 Tab · 화면 1 | LID-EVT-051 |
+| Flexible Extraction | 화면 Tab · 화면 1 | LID-EVT-052 |
+| PCR Setup | 화면 Tab | LID-SPT-026 |
+| Plate Sealing | 화면 Tab | LID-SPT-032 |
+| Universal PCR | 화면 Tab · 화면 1 · 화면 2 | LID-EVT-053 |
+| Module List | 화면 1-2 | LID-INS-015 |
+| All Modules | 화면 1-1 | LID-INS-051 |
+| Module | 화면 1 | LID-EVT-012 |
+| Connected | 화면 1 · 화면 4 | LID-INS-005 |
+| Disconnected | 디스크립션 1 | LID-INS-006 |
+| Status | 화면 1 · 화면 3 · 화면 4 | LID-INS-016 |
+| Door | 화면 1 · 화면 3 · 케이스 Case 1-1 | LID-INS-011 |
+| Enabled | 화면 1 · 화면 4 | LID-INS-003 |
+| Run-time(h) | 화면 1 | LID-INS-017 |
+| Event | 화면 1 | LID-INS-018 |
+| Running | 화면 1 · 화면 4 | LID-DAS-023 |
+| Closed | 화면 1 · 화면 3 · 케이스 Case 1 | LID-EVT-043 |
+| Management | 화면 2-2 | LID-INS-043 |
 | Lock Status | 화면 3 | |
-| Locked | 화면 3 · 케이스 Case 1 | |
-| Unlocked | 디스크립션 3 | |
-| Unlock | 화면 3-1 · 케이스 Case 1 | |
-| Lock | 디스크립션 3-1 | |
-| Device | 화면 4 | |
-| Unit | 화면 4 · 화면 5 · 화면 6 | |
-| Storage | 화면 5 | |
-| Docking Status | 화면 5 · 화면 6 | |
-| Storage Type | 화면 5 | |
+| Locked | 화면 3 · 케이스 Case 1 | LID-INS-030 |
+| Unlocked | 디스크립션 3 | LID-INS-031 |
+| Unlock | 화면 3-1 · 케이스 Case 1 | LID-INS-013 |
+| Lock | 디스크립션 3-1 | LID-INS-053 |
+| Device | 화면 4 | LID-INS-020 |
+| Unit | 화면 4 · 화면 5 · 화면 6 | LID-EVT-013 |
+| Storage | 화면 5 | LID-INS-021 |
+| Docking Status | 화면 5 · 화면 6 | LID-INS-022 |
+| Storage Type | 화면 5 | LID-INS-023 |
 | Current Temp | 화면 5 | |
 | No item. | 화면 5 · 디스크립션 1 · 디스크립션 7 | |
-| Waste Bin/Bottle | 화면 6 | |
+| Waste Bin/Bottle | 화면 6 | LID-IVT-053 |
 | Waste Bin/Bottle Status | 화면 6 | |
-| Waste Bin | 화면 6 · 케이스 Case 1-2 | |
-| Available | 화면 6 · 케이스 Case 1 | |
-| Event History | 화면 7 | |
-| More | 화면 7-1 | |
-| Description | 화면 7 | |
-| Level | 화면 7 | |
-| Date/Time | 화면 7 | |
-| Error | 화면 7 | |
-| Door (Upper) | 케이스 Case 1-2 | |
-| Door (Lower) | 케이스 Case 1-2 | |
-| Door (Rear) | 케이스 Case 1-2 | |
-| Tip Waste Bin (Upper) | 케이스 Case 1-1 | |
+| Waste Bin | 화면 6 · 케이스 Case 1-2 | LID-IVT-066 |
+| Available | 화면 6 · 케이스 Case 1 | LID-RUN-059 |
+| Event History | 화면 7 | LID-EVT-001 |
+| More | 화면 7-1 | LID-SPT-015 |
+| Description | 화면 7 | LID-EVT-011 |
+| Level | 화면 7 | LID-EVT-014 |
+| Date/Time | 화면 7 | LID-IVT-040 |
+| Error | 화면 7 | LID-EVT-037 |
+| Door (Upper) | 케이스 Case 1-2 | LID-INS-034 |
+| Door (Lower) | 케이스 Case 1-2 | LID-INS-035 |
+| Door (Rear) | 케이스 Case 1-2 | LID-INS-036 |
+| Tip Waste Bin (Upper) | 케이스 Case 1-1 | LID-IVT-069 |
 | Tip Waste Bin (Lower) | 케이스 Case 1-1 | |
 | Film Waste Bin (Upper) | 케이스 Case 1-1 | |
 | Film Waste Bin (Lower) | 케이스 Case 1-1 | |
-| Liquid Waste Bottle (Upper) | 케이스 Case 1 | |
-| Liquid Waste Bottle (Lower) | 케이스 Case 1 | |
-| Waste Bin (Upper) | 케이스 Case 1-2 | |
-| Waste Bin (Lower) | 케이스 Case 1-2 | |
+| Liquid Waste Bottle (Upper) | 케이스 Case 1 | LID-IVT-116 |
+| Liquid Waste Bottle (Lower) | 케이스 Case 1 | LID-IVT-117 |
+| Waste Bin (Upper) | 케이스 Case 1-2 | LID-IVT-147 |
+| Waste Bin (Lower) | 케이스 Case 1-2 | LID-IVT-148 |
