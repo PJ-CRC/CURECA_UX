@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 정다예
 menu: Quick Start (QUK)
 cids: [LI-QUK]
-policies: []
+policies: [POL-SMP-007]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4347-57288 (UX AI TEST 「Quick Start_tobe(작업중)」 페이지)
 test: false
@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 절차 1 ~ 5 끝냄(근거 · 대조 · C1 ~ C14 · Q1 · 용어 목록), 절차 6 질문 2(DS-0023)를 보냄, 답 기다림 (다시 읽을 곳: 2단계 `flow/2-evidence.md` 절차 6 "답을 받은 뒤" · "마침 점검" / 작업 기록 "근거" 대조 · "요청자 확인")
+이어서 작업할 곳: 2단계 · 절차 1 ~ 6 끝냄, DS-0023은 정책서에 반영(요청자 확인 12). 3단계로 넘어갈지(R003 Q15) 답 기다림 (다시 읽을 곳: 2단계 `flow/2-evidence.md` 절차 6 "답을 받은 뒤" · "마침 점검")
 
 ## 요청
 
@@ -124,7 +124,7 @@ started: 2026-11-30
 | 1 | Alert | Confirm_002 (`alert/alert-catalog.csv`) | 디스크립션 #8 | O | LI-QUK #8 [Quick Start] | 조건 「Run 실행 조건이 만족한 상태에서 [Run Start] 선택 시」, 제목 `Run Start.`, OK → Confirm이 닫힌 후 Dashboard로 이동 |
 | 1 | 권한 · 모드 | `policy/permission-matrix.csv` Quick Start 줄 | 0번 User Type 확인 | O | LI-QUK 0번 | Quick Start · All: Service O, Admin O, User O (2026-10-30 결정, 확정) |
 | 1 | 권한 · 모드 | `policy/client-mode-matrix.csv` Quick Start 줄 | 0번 L-IOS Client Mode 확인 | O | LI-QUK 0번 | Quick Start · All: Main Mode O, Console Mode O, MS Mode X |
-| 1 | 논의 대상 | DS-0023 (결정, work 20261130-정다예-run) | `cids`에 LI-QUK | O | LI-QUK #0 노출 조건 | 결정(2026-11-30 정다예): POL-SMP-007 규칙 2에 「Consumable Trolley가 도킹되지 않았거나, 도킹했는데 읽은 Consumable 데이터가 없음」을 더함. 정책서 반영은 Run 작업 완료 때 |
+| 1 | 논의 대상 | DS-0023 (결정, work 20261130-정다예-run) | `cids`에 LI-QUK | O | LI-QUK #0 노출 조건 | 결정(2026-11-30 정다예): POL-SMP-007 규칙 2에 「Consumable Trolley가 도킹되지 않았거나, 도킹했는데 읽은 Consumable 데이터가 없음」을 더함. 2026-11-30 요청자 요청으로 POL-SMP-007 규칙 2에 반영함 |
 | 1 | 논의 대상 | DS-0013 (종료) | POL-INV-002 `cids` 이야기에 LI-QUK가 나옴 | - | | (Item details Popup `cids` 일이라 LI-QUK와 상관없음) |
 | 1 | 논의 대상 | DS-0001 (종료) | client-mode-matrix Quick Start 줄 | - | | (L-IOS Client Mode 이름 바꿈. asis 화면 MD는 이미 `client_mode`) |
 | 1 | 예전 논의 | PD-0003 (`old-pending/`, 대기) | 반영 대기 LI-QUK-R06 | - | | (정해지지 않았는지 확인용. POL-SMP-007 정의 · POL-SMP-008 규칙 3으로 Total · STAT Sample 셈이 정해져 C3으로 그림) |
@@ -141,7 +141,7 @@ started: 2026-11-30
 
 | 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
 | --- | --- | --- | --- |
-| 요건 1 · LI-QUK #0 노출 조건 | 기존 화면이 정책과 다름 (「Run 실행 조건」 내용 없음) + 다른 작업이 반영 중인 결정 | POL-EQP-003 규칙 6, POL-SMP-007 규칙 2 · 7, DS-0023 (결정, Run 작업이 반영 중), 반영 대기 LI-QUK-R12 | C2, 절차 6번 질문 2 |
+| 요건 1 · LI-QUK #0 노출 조건 | 기존 화면이 정책과 다름 (「Run 실행 조건」 내용 없음) | POL-EQP-003 규칙 6, POL-SMP-007 규칙 2 (Consumable Trolley 미감지 포함, DS-0023 2026-11-30 반영) · 7, 반영 대기 LI-QUK-R12 | C2 |
 | 요건 1 · LI-QUK #0 표출 항목 | 기존 화면이 정책과 다름 (디스크립션 정리) | 반영 대기 LI-QUK-R01 (요청자 답) | C1 |
 | 요건 1 · LI-QUK #2 Total · STAT Sample 셈 | 기존 화면이 정책과 다름 (「트롤리에 도킹된」만 적힘) | POL-SMP-007 정의 (Trolley 또는 STAT Storage), POL-SMP-008 정의 · 규칙 3, POL-SMP-005 규칙 1, 반영 대기 LI-QUK-R06 | C3 |
 | 요건 1 · LI-QUK #3 · #4 재고 상태 정의 · Reagent 재고 상태 | 기존 화면이 정책과 다름 (설명 빠짐 · 오타) | POL-INV-003 정의, status-values 재고 상태, 반영 대기 LI-QUK-R02 · R03 · R04 | C4 · C5 · C6 |
@@ -197,7 +197,7 @@ started: 2026-11-30
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | 표출 항목 「검사 대상 검체 수 · 소모품 재고 상태 · 시약 재고 상태 · 시약 유효기한 상태」 | 노출 항목을 1 ~ 6과 맞춤: Sample 수(2) · Consumable 재고 상태(3) · Reagent 재고 상태(4) · 만료 Reagent 안내 문구(4-1) · 적용 Protocol(5) · Waste Bin/Bottle 상태(6) | | LI-QUK #0 | 반영 대기 LI-QUK-R01 (요청자 답 2026-11-30) | L 단독 | - | |
-| C2 | 노출 조건 「Run 실행 조건이 모두 만족할 시, 불만족 시 LI-RUN-P」 | [Quick Start]는 장비 통합 상태가 Ready, Running, Partial Running일 때만 누를 수 있음. 누른 때 Sample 정보 로드 · Consumable Trolley 감지 · Trolley 1층 Tray · 네트워크 연결 · Module Door 닫힘이 모두 만족되면 이 Popup을, 하나라도 아니면 [LI-RUN-P] | | LI-QUK #0 | 반영 대기 LI-QUK-R12 (요청자 답 2026-11-30), POL-EQP-003 규칙 6, POL-SMP-007 규칙 2 · 7, DS-0023 (Consumable Trolley 조건, 2단계 질문 2) | L 단독 | O | |
+| C2 | 노출 조건 「Run 실행 조건이 모두 만족할 시, 불만족 시 LI-RUN-P」 | [Quick Start]는 장비 통합 상태가 Ready, Running, Partial Running일 때만 누를 수 있음. 누른 때 Sample 정보 로드 · Consumable Trolley 감지 · Trolley 1층 Tray · 네트워크 연결 · Module Door 닫힘이 모두 만족되면 이 Popup을, 하나라도 아니면 [LI-RUN-P] | | LI-QUK #0 | 반영 대기 LI-QUK-R12 (요청자 답 2026-11-30), POL-EQP-003 규칙 6, POL-SMP-007 규칙 2 · 7, DS-0023 (Consumable Trolley 조건, 2026-11-30 정책서 반영) | L 단독 | O | |
 | C3 | Total Sample · STAT Sample 「(트롤리에 도킹된)」 | Total Sample = Trolley 또는 STAT Storage로 도킹된 Run 대상 Sample 수(Sample 단위), STAT Sample = 그중 STAT Storage로 넣은 Sample 수 | | LI-QUK #2 | 반영 대기 LI-QUK-R06, POL-SMP-007 정의, POL-SMP-008 정의 · 규칙 3, POL-SMP-005 규칙 1 | L 단독 | O | |
 | C4 | Insufficient 「재고가 0인」, Low 「재고가 부족한」 | 지금 글에 재고 상태 정의를 덧붙임: 재고가 0인(Insufficient: 그 품목을 쓰는 단계에서 Error로 가동 중단), 필요 수량보다 1개 이상 적으나 가동은 가능한(Low) | | LI-QUK #3 · #4 | 반영 대기 LI-QUK-R03 안 1 (요청자 답 2026-11-30), POL-INV-003 정의, status-values 재고 상태 | L 단독 | - | |
 | C5 | Reagent에 재고 상태를 쓰는지 없음 | Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient) | | LI-QUK #4 | 반영 대기 LI-QUK-R04, POL-INV-003 정의 | L 단독 | - | |
@@ -233,13 +233,14 @@ started: 2026-11-30
 | 9 | 2026-11-30 | 1단계 · 절차 5 (6) 다시 물음 (Q11) | LI-QUK-R12 #0 노출 조건 바뀔 글 | LI-QUK #0 | | 추천대로 진행 (2026-11-30, Claude 앱 대화) |
 | 10 | 2026-11-30 | 1단계 · 절차 5 (6) 다시 물음 (Q12) | LI-QUK-R13 패널 경로 값 | LI-QUK 패널 경로 | | 추천대로 진행 (2026-11-30, Claude 앱 대화) |
 | 11 | 2026-11-30 | 1단계 · 절차 5 (6) 다시 물음 (Q13) | LI-QUK-R14 #4-1에 만료 Reagent가 있어도 [Quick Start]를 할 수 있음을 넣을지 | LI-QUK #4-1 | | 추천대로 진행 (2026-11-30, Claude 앱 대화) |
-| 12 | 2026-11-30 | 2단계 · 절차 6 (2) | DS-0023 결정(Consumable Trolley 미감지면 LI-RUN-P)을 Run 작업(20261130-정다예-run)이 반영하는 중 — LI-QUK #0을 새 결정대로 그릴지 / 기다릴지 | LI-QUK #0 | | |
+| 12 | 2026-11-30 | 2단계 · 절차 6 (2) | DS-0023 결정(Consumable Trolley 미감지면 LI-RUN-P)을 Run 작업(20261130-정다예-run)이 반영하는 중 — LI-QUK #0을 새 결정대로 그릴지 / 기다릴지 | LI-QUK #0 | | 질문 대신 정책서에 바로 반영 — 「정책서에 추가해줘」 · 「지금 넣어줘」 (2026-11-30): POL-SMP-007 규칙 2 · consumable-storage 규칙 3에 더함, LI-QUK #0은 정책서대로 그림 |
 
 ## 이 작업의 논의 대상
 <!-- 2 · 3 · 4단계가 논의 대상을 만들거나 결정 줄을 더할 때마다 한 줄. 5단계는 `결정`인 줄을 반영함 (아래 "쓰는 법"의 "이 작업의 논의 대상") -->
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0023 | 결정 | [Run] · [Quick Start] 때 Consumable Trolley 미감지면 LI-RUN-P (Run 작업의 결정) | 반영함 (2026-11-30, 요청자 요청으로 이 작업 2단계에서 POL-SMP-007 규칙 2 · consumable-storage 규칙 3에 반영) |
 
 ## 이 작업이 남긴 것
 
