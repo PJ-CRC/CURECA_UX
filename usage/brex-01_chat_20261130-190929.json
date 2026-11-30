@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261130-190929",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-30T19:09:29+09:00",
+  "from": "2026-11-30T18:50:41+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "@\"C:\\Users\\exroc\\Downloads\\CURECA 소모품 및 시약 정보_261130_암호화 해제.xlsx\" 업데이트 해줘",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 31
+  },
+  "calls": 31,
+  "input": 62,
+  "cacheWrite": 150412,
+  "cacheRead": 4652794,
+  "output": 20095,
+  "total": 4823363,
+  "usd": 2.536
+}
