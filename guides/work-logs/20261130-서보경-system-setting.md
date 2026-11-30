@@ -64,7 +64,7 @@ started: 2026-11-30
 
 | 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
 | --- | --- | --- | --- | --- | --- |
-| POL-COM-006 `cids`의 T-IOS 화면 (TI-EVT-P · TI-TMG-01 · TI-SPT-01 ~ 03 · TI-IVT-06-T · TI-STA-01-01 ~ 08-02 · TI-INF-03-01) | 각 화면 작성자 | 디스크립션 변경 (DS-0019 결정: 제안 나) | 요건 1 · DS-0019 | 2단계 정책 (POL-COM-006 규칙 3) | 완료 때 만듦 |
+| POL-COM-006 `cids`의 T-IOS 화면 (TI-EVT-P · TI-TMG-01 · TI-SPT-01 ~ 03 · TI-IVT-06-T · TI-STA-01-01 ~ 08-02 · TI-INF-03-01) | 각 화면 작성자 | 디스크립션 변경 (DS-0019 결정: 제안 나) | 요건 1 · DS-0019 | 2단계 정책 (POL-COM-006 규칙 3) | 반영 대기 (TI-EVT-P-R08, TI-TMG-01-R09, TI-SPT-01-R10, TI-SPT-02-R08, TI-SPT-03-R07, TI-IVT-06-T-R11, TI-STA-01-01-R07, TI-STA-01-02-R06, TI-STA-02-01-R08, TI-STA-02-02-R05, TI-STA-03-01-R08, TI-STA-03-02-R07, TI-STA-04-01-R10, TI-STA-04-02-R06, TI-STA-05-01-R10, TI-STA-05-02-R06, TI-STA-06-01-R11, TI-STA-06-02-R08, TI-STA-07-01-R13, TI-STA-07-02-R07, TI-STA-08-01-R09, TI-STA-08-02-R06, TI-INF-03-01-R09) |
 
 - 1단계: 글자 · Common UX 번호 · 호출 관계로 찾은 다른 메뉴 화면 없음
 
@@ -324,11 +324,10 @@ started: 2026-11-30
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0019 | 결정 | T-IOS Log [Export]는 웹 브라우저 다운로드 (POL-SYS-004 규칙 2, 범위에 따라 POL-COM-006 규칙 3) | |
-| DS-0020 | 결정 | L-IOS Language 설정 범위 · 적용 시점 (POL-COM-004 규칙 더함) | |
-| DS-0021 | 결정 | System Setting General 저장 조건 (POL-SYS-004 규칙 더함) | |
-
+| DS-0019 | 종료 | T-IOS Log [Export]는 웹 브라우저 다운로드 (POL-SYS-004 규칙 2, 범위에 따라 POL-COM-006 규칙 3) | 정책서 POL-SYS-004 규칙 2 · POL-COM-006 규칙 3 고침, 영향 화면 반영 대기 23개 (2026-11-30) |
+| DS-0020 | 종료 | L-IOS Language 설정 범위 · 적용 시점 (POL-COM-004 규칙 더함) | 정책서 POL-COM-004 규칙 2 고침 · 규칙 5 추가 (2026-11-30) |
+| DS-0021 | 종료 | System Setting General 저장 조건 (POL-SYS-004 규칙 더함) | 정책서 POL-SYS-004 규칙 6 추가 (2026-11-30) |
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
+- 다른 화면의 반영 대기 항목: TI-EVT-P-R08, TI-TMG-01-R09, TI-SPT-01-R10, TI-SPT-02-R08, TI-SPT-03-R07, TI-IVT-06-T-R11, TI-STA-01-01-R07, TI-STA-01-02-R06, TI-STA-02-01-R08, TI-STA-02-02-R05, TI-STA-03-01-R08, TI-STA-03-02-R07, TI-STA-04-01-R10, TI-STA-04-02-R06, TI-STA-05-01-R10, TI-STA-05-02-R06, TI-STA-06-01-R11, TI-STA-06-02-R08, TI-STA-07-01-R13, TI-STA-07-02-R07, TI-STA-08-01-R09, TI-STA-08-02-R06, TI-INF-03-01-R09 (DS-0019, 2026-11-30)
 - 고친 카탈로그 줄: Toast_003 — 새 줄 (`alert/toast-catalog.csv`, TI-STN-02 · LI-STN-02 [Save] 저장 완료) / Confirm_009 — 사용 화면에서 TI-STN-02 뺌 (T-IOS에 Export / Import Location 없음) / Alert_053 — 사용 화면에 LI-STN-02 더함 (Q4 답, 2026-11-30)
