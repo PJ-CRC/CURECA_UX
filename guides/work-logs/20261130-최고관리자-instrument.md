@@ -23,7 +23,7 @@ started: 2026-11-30
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-11-30 | 요청자 확인 (2026-11-30) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
@@ -106,57 +106,61 @@ started: 2026-11-30
 | 14 | 5. 대상 화면에서 찾은 고칠 점: 범례 순서 T `Connected \| Disconnected`, L `Disconnected \| Connected` | TI-INS-01-T #5 · LI-INS-01-T #7 | 3단계 | |
 | 15 | 5. 대상 화면에서 찾은 고칠 점: `hh:dd:ss` → `hh:mm:ss`, `사용되될` → `사용될`, 케이스 `Countiue` → `Continue` | TI-INS-02-T · LI-INS-02-T #7, TI-INS-02-01-P · LI-INS-02-01-P #1, LI-INS-01-P 케이스 | 3단계 | |
 | 16 | 5. 대상 화면에서 찾은 고칠 점: 케이스 "Unlock all doors 사용 가능" Consumable Storage (2)가 Ready인데 `Cannot unlock while the module is running.` (상태와 문구가 맞지 않음) | LI-INS-01-P 케이스 | 3단계 | |
+| 17 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LI-INS-01-P-R04 Running 확인 문구("Do you want to continue? …")와 Confirm_008("Unlock the door?") 중 어느 쪽인지 | LI-INS-01-P #2-5 · 케이스 | 2단계 (`alert/`, POL-EQP-008) | |
+| 18 | 3. 이번에 넣기로 한 `대기 (고객 논의)` 항목: Error Rate 표시 위치 (CA-0001) | TI-INS-02-01-P-R07 · LI-INS-02-01-P-R03, #2 | 2단계 (POL-EQP-010) | |
+| 19 | 3. 이번에 넣기로 한 `대기 (정의 필요)` 항목: Running이 아닌 이유(Error, Paused 등)로 사용 여부를 바꿀 수 없을 때의 알럿 | TI-INS-02-01-P-R06, #3 | 2단계 (POL-EQP-009, `alert/`) | |
+| 20 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LNB에 Instrument가 두 번 | TI-INS-02-T-R10 LNB | 3단계 (공통 LNB로 그림) | |
 
 ## 대상 화면의 반영 대기 항목
 <!-- 1단계 절차 3번 순서 4. 틀은 flow/1-requirements.md "대상 화면의 반영 대기 항목 틀" -->
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R02 | "Cureca 장비의 현황" | CURECA | |
-| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R01 | "Cureca 장비의 현황" | CURECA | |
-| 1 기준데이터 · 용어 · IA 표기 (`alert/alert-catalog.csv`) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R01 | 등록되지 않은 Module Tab 진입 시 "Alert_L_004" | Alert_004 | |
-| 1 기준데이터 · 용어 · IA 표기 (IA) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R03 | 오른쪽 패널의 CID 칸이 "TI-INS-02-T" | TI-INS-01-T | |
-| 1 기준데이터 · 용어 · IA 표기 (`glossary/status-values.csv`) | All Tab (TI-INS-02-T) | TI-INS-02-T-R01 | Connected 상태값 "Connected / Unconnected" | Connected / Disconnected | |
-| 1 기준데이터 · 용어 · IA 표기 (`glossary/status-values.csv`) | All Tab (LI-INS-02-T) | LI-INS-02-T-R01 | Connected 상태값 "Connected / Unconnected" | Connected / Disconnected | |
-| 1 기준데이터 · 용어 · IA 표기 (`glossary/module-units.csv`) | All Tab (TI-INS-02-T) | TI-INS-02-T-R03 | STAT Storage (Upper), STAT Storage (Lower) | STAT Storage | |
-| 1 기준데이터 · 용어 · IA 표기 (`glossary/module-units.csv`) | All Tab (LI-INS-02-T) | LI-INS-02-T-R03 | STAT Storage (Upper), STAT Storage (Lower) | STAT Storage | |
-| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | All Tab (TI-INS-02-T) | TI-INS-02-T-R06 | Waste Status | Waste Bin/Bottle Status | |
-| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | All Tab (LI-INS-02-T) | LI-INS-02-T-R06 | Waste Status | Waste Bin/Bottle Status | |
-| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | All Tab (TI-INS-02-T) | TI-INS-02-T-R09 | T-IO S, Account type | T-IOS, User Type | |
-| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | All Tab (LI-INS-02-T) | LI-INS-02-T-R09 | T-IO S, Account type | T-IOS, User Type | |
-| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R01 | "Account Type의 Sevice일 경우만 노출" | User Type이 Service일 때만 | |
-| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | Management Popup (LI-INS-02-01-P) | LI-INS-02-01-P-R01 | "Account Type의 Sevice일 경우만 노출" | User Type이 Service일 때만 | |
-| 2 정책을 디스크립션에 반영 (POL-EQP-001) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R06 | 3-5 "우측의 Instrument Detail Info page 참고" | 상태값은 `glossary/status-values.csv`와 POL-EQP-001 참조 | |
-| 2 정책을 디스크립션에 반영 (POL-EQP-008) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R04 | 6 "기능 활성화 조건 - 공통 UX 참고 : COMM-3-a" | Door Control 잠금 해제 조건은 POL-EQP-008 참조 | |
-| 2 정책을 디스크립션에 반영 (POL-EQP-008) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R01 | Section 17 메모 "통합 상태가 Ready, Paused, Error 상태일 경우, Unlock all doors 버튼 사용 가능" | 장비 통합 상태가 Ready, Error, Paused, Not Initialized일 때 활성화 (디스크립션 3은 이미 맞음) | |
-| 2 정책을 디스크립션에 반영 (`archive/glossary/review-v0.md`) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R02 | "Locks automatically 5 seconds after the door is closed." / "The door will be automatically locked 5 seconds after it is closed." 두 가지 | 하나로 통일 | |
-| 2 정책을 디스크립션에 반영 (POL-EQP-008) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R06 | Lock 버튼 없음 (다시 잠그는 기능 없음) | 디스크립션에 Door를 닫으면 5초 뒤 자동 잠금, Run Start 때 Unlocked Door 자동 잠금을 정책 ID로 참조 | |
-| 2 정책을 디스크립션에 반영 (POL-EQP-004 규칙 1·2) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R07 | 0·3 "Unlock 1개라도 해당 되면 Module의 상태값은 Paused로 변경됨" | 뜻은 맞음, 이 뜻이 드러나게 문장 정리 | |
-| 2 정책을 디스크립션에 반영 (POL-EQP-008) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R08 | 2-5가 장비 모듈 상태 기준, 0은 통합 상태 기준 | 장비 통합 상태별 허용과 조건부 허용 Module 기준으로 통일 | |
-| 2 정책을 디스크립션에 반영 (DS-0010, POL-EQP-008 규칙 11) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R09 | Run 중 잠금 해제 후 Door를 열지 않은 경우의 동작이 없음 | Run 중 잠금 해제 후 Door를 열지 않아도 Paused 유지 | |
-| 2 정책을 디스크립션에 반영 (DS-0009, POL-EQP-004 규칙 1) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R10 | "Unlock 1개라도 해당 되면 … Paused로 변경됨" | 장비 모듈 상태가 Error인 Module은 잠금을 해제해도 Error 유지 | |
-| 2 정책을 디스크립션에 반영 (POL-EQP-008, `alert/alert-catalog.md` 3절) | All Tab (LI-INS-02-T) | LI-INS-02-T-R08 | 3 "Unlock을 클릭 시,", 3-1 "클릭 시," 문장이 끊김 | [Unlock]을 누르면 Door Control 흐름(POL-EQP-008)으로 정리. Confirm_008 문구 확인 필요 | |
-| 2 정책을 디스크립션에 반영 (POL-EQP-009) | Management Popup (LI-INS-02-01-P) | LI-INS-02-01-P-R02 | 조회 전용임이 디스크립션에 분명하지 않음 | L-IOS는 모든 User Type이 조회만 (Enabled 변경 없음) | |
-| 2 정책을 디스크립션에 반영 (POL-EQP-009, `policy/permission-matrix.csv`) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R03 | Enabled 변경 권한이 화면에 없음 | 변경은 User Type이 Service일 때만, Admin·User는 조회만 | |
-| 2 정책을 디스크립션에 반영 (POL-EQP-009) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R04 | 변경 가능 조건 "CURECA 구동 상태값이 Ready 및 not initialized일 경우" | 장비 통합 상태가 Ready 또는 Not Initialized이고 장비 모듈 상태가 Ready 또는 Not Initialized일 때 | |
-| 2 정책을 디스크립션에 반영 (POL-EQP-009) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R05 | Device Unit 설정 대상이 정해져 있지 않음 | 한 Module 안에 같은 Device Unit이 2대 이상일 때만 Device Unit별로 설정 | |
-| 3 디스크립션 · 화면 글자 정리 (오타) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R05 | Enablde, Dignosctics | Enabled, Diagnostics | |
-| 3 디스크립션 · 화면 글자 정리 (오타) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R03 | Enablde, Dignosctics | Enabled, Diagnostics | |
-| 3 디스크립션 · 화면 글자 정리 (Figma 버전 메모 v2.1.06, POL-EQP-009) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R04 | 3-2가 "Total / In Use / Not in Use" | 화면의 "Enabled n · Total n (Disabled n)"에 맞춤 | |
-| 3 디스크립션 · 화면 글자 정리 (Figma 버전 메모 v2.1.06, POL-EQP-009) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R02 | 3-2가 "Total / In Use / Not in Use" | 화면의 "Enabled n · Total n (Disabled n)"에 맞춤 | |
-| 3 디스크립션 · 화면 글자 정리 (화면 글자와 디스크립션 6) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R05 | Door 버튼 라벨이 화면은 "Door Control", 디스크립션은 "Unlock 버튼" | 하나로 통일 | |
-| 3 디스크립션 · 화면 글자 정리 (같음) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R03 | "Cannot unlock while the module is running." / "Cannot unlock while the system is running." 두 가지 | 쓰임을 구분하거나 하나로 통일 | |
-| 3 디스크립션 · 화면 글자 정리 (오타) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R05 | Ruuning, Lcok | Running, Lock | |
-| 3 디스크립션 · 화면 글자 정리 (이름 (번호) 띄어쓰기) | All Tab (TI-INS-02-T) | TI-INS-02-T-R05 | Liquid Waste Bottle(Upper), Sample Storage(2) 등 | Liquid Waste Bottle (Upper), Sample Storage (2) | |
-| 3 디스크립션 · 화면 글자 정리 (이름 (번호) 띄어쓰기) | All Tab (LI-INS-02-T) | LI-INS-02-T-R05 | Liquid Waste Bottle(Upper), Sample Storage(2) 등 | Liquid Waste Bottle (Upper), Sample Storage (2) | |
-| 3 디스크립션 · 화면 글자 정리 (오타) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R02 | [Cancle], Datail | [Cancel], Detail | |
-| 3 디스크립션 · 화면 글자 정리 (오타) | Management Popup (LI-INS-02-01-P) | LI-INS-02-01-P-R04 | Datail | Detail | |
-| 3 디스크립션 · 화면 글자 정리 (LI-INS-02-01-P) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R08 | 표 헤더 "Enable" | Enabled (L-IOS, All Tab과 같게) | |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (`alert/alert-catalog.md` 3절) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R04 | 확인 문구 "Do you want to continue? Finishing current task, then pausing…" | Confirm_008 ("Unlock the door?")과 다름. 어느 쪽이 맞는지 확인 후 통일 - 대기 (확인 필요) | |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (POL-EQP-010, CA-0001) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R07 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) - 대기 (고객 논의) | |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (POL-EQP-010, CA-0001) | Management Popup (LI-INS-02-01-P) | LI-INS-02-01-P-R03 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) - 대기 (고객 논의) | |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (POL-EQP-009, 헌법 8조) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R06 | Running이 아닌 이유(Error, Paused 등)로 바꿀 수 없을 때의 알럿이 없음 (Alert_013은 running만) | 알럿 정의 필요 - 대기 (정의 필요) | |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (화면 글자) | All Tab (TI-INS-02-T) | TI-INS-02-T-R10 | LNB에 Instrument가 두 번 | 확인 필요 (디자인 화면 기준) - 대기 (확인 필요) | |
+| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R02 | "Cureca 장비의 현황" | CURECA | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R01 | "Cureca 장비의 현황" | CURECA | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (`alert/alert-catalog.csv`) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R01 | 등록되지 않은 Module Tab 진입 시 "Alert_L_004" | Alert_004 | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (IA) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R03 | 오른쪽 패널의 CID 칸이 "TI-INS-02-T" | TI-INS-01-T | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (`glossary/status-values.csv`) | All Tab (TI-INS-02-T) | TI-INS-02-T-R01 | Connected 상태값 "Connected / Unconnected" | Connected / Disconnected | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (`glossary/status-values.csv`) | All Tab (LI-INS-02-T) | LI-INS-02-T-R01 | Connected 상태값 "Connected / Unconnected" | Connected / Disconnected | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (`glossary/module-units.csv`) | All Tab (TI-INS-02-T) | TI-INS-02-T-R03 | STAT Storage (Upper), STAT Storage (Lower) | STAT Storage | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (`glossary/module-units.csv`) | All Tab (LI-INS-02-T) | LI-INS-02-T-R03 | STAT Storage (Upper), STAT Storage (Lower) | STAT Storage | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | All Tab (TI-INS-02-T) | TI-INS-02-T-R06 | Waste Status | Waste Bin/Bottle Status | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | All Tab (LI-INS-02-T) | LI-INS-02-T-R06 | Waste Status | Waste Bin/Bottle Status | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | All Tab (TI-INS-02-T) | TI-INS-02-T-R09 | T-IO S, Account type | T-IOS, User Type | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | All Tab (LI-INS-02-T) | LI-INS-02-T-R09 | T-IO S, Account type | T-IOS, User Type | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R01 | "Account Type의 Sevice일 경우만 노출" | User Type이 Service일 때만 | 반영 |
+| 1 기준데이터 · 용어 · IA 표기 (`glossary/terms.csv`) | Management Popup (LI-INS-02-01-P) | LI-INS-02-01-P-R01 | "Account Type의 Sevice일 경우만 노출" | User Type이 Service일 때만 | 반영 |
+| 2 정책을 디스크립션에 반영 (POL-EQP-001) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R06 | 3-5 "우측의 Instrument Detail Info page 참고" | 상태값은 `glossary/status-values.csv`와 POL-EQP-001 참조 | 반영 |
+| 2 정책을 디스크립션에 반영 (POL-EQP-008) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R04 | 6 "기능 활성화 조건 - 공통 UX 참고 : COMM-3-a" | Door Control 잠금 해제 조건은 POL-EQP-008 참조 | 반영 |
+| 2 정책을 디스크립션에 반영 (POL-EQP-008) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R01 | Section 17 메모 "통합 상태가 Ready, Paused, Error 상태일 경우, Unlock all doors 버튼 사용 가능" | 장비 통합 상태가 Ready, Error, Paused, Not Initialized일 때 활성화 (디스크립션 3은 이미 맞음) | 반영 |
+| 2 정책을 디스크립션에 반영 (`archive/glossary/review-v0.md`) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R02 | "Locks automatically 5 seconds after the door is closed." / "The door will be automatically locked 5 seconds after it is closed." 두 가지 | 하나로 통일 | 반영 |
+| 2 정책을 디스크립션에 반영 (POL-EQP-008) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R06 | Lock 버튼 없음 (다시 잠그는 기능 없음) | 디스크립션에 Door를 닫으면 5초 뒤 자동 잠금, Run Start 때 Unlocked Door 자동 잠금을 정책 ID로 참조 | 반영 |
+| 2 정책을 디스크립션에 반영 (POL-EQP-004 규칙 1·2) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R07 | 0·3 "Unlock 1개라도 해당 되면 Module의 상태값은 Paused로 변경됨" | 뜻은 맞음, 이 뜻이 드러나게 문장 정리 | 반영 |
+| 2 정책을 디스크립션에 반영 (POL-EQP-008) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R08 | 2-5가 장비 모듈 상태 기준, 0은 통합 상태 기준 | 장비 통합 상태별 허용과 조건부 허용 Module 기준으로 통일 | 반영 |
+| 2 정책을 디스크립션에 반영 (DS-0010, POL-EQP-008 규칙 11) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R09 | Run 중 잠금 해제 후 Door를 열지 않은 경우의 동작이 없음 | Run 중 잠금 해제 후 Door를 열지 않아도 Paused 유지 | 반영 |
+| 2 정책을 디스크립션에 반영 (DS-0009, POL-EQP-004 규칙 1) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R10 | "Unlock 1개라도 해당 되면 … Paused로 변경됨" | 장비 모듈 상태가 Error인 Module은 잠금을 해제해도 Error 유지 | 반영 |
+| 2 정책을 디스크립션에 반영 (POL-EQP-008, `alert/alert-catalog.md` 3절) | All Tab (LI-INS-02-T) | LI-INS-02-T-R08 | 3 "Unlock을 클릭 시,", 3-1 "클릭 시," 문장이 끊김 | [Unlock]을 누르면 Door Control 흐름(POL-EQP-008)으로 정리. Confirm_008 문구 확인 필요 | 반영 |
+| 2 정책을 디스크립션에 반영 (POL-EQP-009) | Management Popup (LI-INS-02-01-P) | LI-INS-02-01-P-R02 | 조회 전용임이 디스크립션에 분명하지 않음 | L-IOS는 모든 User Type이 조회만 (Enabled 변경 없음) | 반영 |
+| 2 정책을 디스크립션에 반영 (POL-EQP-009, `policy/permission-matrix.csv`) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R03 | Enabled 변경 권한이 화면에 없음 | 변경은 User Type이 Service일 때만, Admin·User는 조회만 | 반영 |
+| 2 정책을 디스크립션에 반영 (POL-EQP-009) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R04 | 변경 가능 조건 "CURECA 구동 상태값이 Ready 및 not initialized일 경우" | 장비 통합 상태가 Ready 또는 Not Initialized이고 장비 모듈 상태가 Ready 또는 Not Initialized일 때 | 반영 |
+| 2 정책을 디스크립션에 반영 (POL-EQP-009) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R05 | Device Unit 설정 대상이 정해져 있지 않음 | 한 Module 안에 같은 Device Unit이 2대 이상일 때만 Device Unit별로 설정 | 반영 |
+| 3 디스크립션 · 화면 글자 정리 (오타) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R05 | Enablde, Dignosctics | Enabled, Diagnostics | 반영 |
+| 3 디스크립션 · 화면 글자 정리 (오타) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R03 | Enablde, Dignosctics | Enabled, Diagnostics | 반영 |
+| 3 디스크립션 · 화면 글자 정리 (Figma 버전 메모 v2.1.06, POL-EQP-009) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R04 | 3-2가 "Total / In Use / Not in Use" | 화면의 "Enabled n · Total n (Disabled n)"에 맞춤 | 반영 |
+| 3 디스크립션 · 화면 글자 정리 (Figma 버전 메모 v2.1.06, POL-EQP-009) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R02 | 3-2가 "Total / In Use / Not in Use" | 화면의 "Enabled n · Total n (Disabled n)"에 맞춤 | 반영 |
+| 3 디스크립션 · 화면 글자 정리 (화면 글자와 디스크립션 6) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R05 | Door 버튼 라벨이 화면은 "Door Control", 디스크립션은 "Unlock 버튼" | 하나로 통일 | 반영 |
+| 3 디스크립션 · 화면 글자 정리 (같음) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R03 | "Cannot unlock while the module is running." / "Cannot unlock while the system is running." 두 가지 | 쓰임을 구분하거나 하나로 통일 | 반영 |
+| 3 디스크립션 · 화면 글자 정리 (오타) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R05 | Ruuning, Lcok | Running, Lock | 반영 |
+| 3 디스크립션 · 화면 글자 정리 (이름 (번호) 띄어쓰기) | All Tab (TI-INS-02-T) | TI-INS-02-T-R05 | Liquid Waste Bottle(Upper), Sample Storage(2) 등 | Liquid Waste Bottle (Upper), Sample Storage (2) | 반영 |
+| 3 디스크립션 · 화면 글자 정리 (이름 (번호) 띄어쓰기) | All Tab (LI-INS-02-T) | LI-INS-02-T-R05 | Liquid Waste Bottle(Upper), Sample Storage(2) 등 | Liquid Waste Bottle (Upper), Sample Storage (2) | 반영 |
+| 3 디스크립션 · 화면 글자 정리 (오타) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R02 | [Cancle], Datail | [Cancel], Detail | 반영 |
+| 3 디스크립션 · 화면 글자 정리 (오타) | Management Popup (LI-INS-02-01-P) | LI-INS-02-01-P-R04 | Datail | Detail | 반영 |
+| 3 디스크립션 · 화면 글자 정리 (LI-INS-02-01-P) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R08 | 표 헤더 "Enable" | Enabled (L-IOS, All Tab과 같게) | 반영 |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (`alert/alert-catalog.md` 3절) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R04 | 확인 문구 "Do you want to continue? Finishing current task, then pausing…" | Confirm_008 ("Unlock the door?")과 다름. 어느 쪽이 맞는지 확인 후 통일 - 대기 (확인 필요) | 반영 |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (POL-EQP-010, CA-0001) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R07 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) - 대기 (고객 논의) | 반영 |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (POL-EQP-010, CA-0001) | Management Popup (LI-INS-02-01-P) | LI-INS-02-01-P-R03 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) - 대기 (고객 논의) | 반영 |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (POL-EQP-009, 헌법 8조) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R06 | Running이 아닌 이유(Error, Paused 등)로 바꿀 수 없을 때의 알럿이 없음 (Alert_013은 running만) | 알럿 정의 필요 - 대기 (정의 필요) | 반영 |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (화면 글자) | All Tab (TI-INS-02-T) | TI-INS-02-T-R10 | LNB에 Instrument가 두 번 | 확인 필요 (디자인 화면 기준) - 대기 (확인 필요) | 반영 |
 
 - 묶음 2의 LI-INS-01-P-R02 · R06은 "닫고 5초 뒤 자동 잠금" 기준인데 기존 화면(Ver 2.1.17)은 이미 [Lock] 버튼 · 자동 잠금 없음으로 바뀌어 있음. 반영하면 2단계에서 POL-EQP-008과 대조해 정함(뒤 단계용 확인 항목 5)
 - 묶음 4의 TI-INS-02-T-R10은 지금 asis 화면 MD의 LNB에 Instrument가 한 번뿐임. 다시 그릴 때 공통 LNB로 그리면 풀림
@@ -190,11 +194,11 @@ started: 2026-11-30
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 1 (기준데이터 · 용어 · IA 표기, 14개)을 이번에 반영할지 | 「대상 화면의 반영 대기 항목」 묶음 1 | | |
-| 2 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 2 (정책을 디스크립션에 반영, 14개)를 이번에 반영할지 | 「대상 화면의 반영 대기 항목」 묶음 2 | | |
-| 3 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 3 (디스크립션 · 화면 글자 정리, 12개)을 이번에 반영할지 | 「대상 화면의 반영 대기 항목」 묶음 3 | | |
-| 4 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 4 (무엇으로 바꿀지 아직 정해지지 않은 항목, 5개)를 이번에 넣을지 | 「대상 화면의 반영 대기 항목」 묶음 4 | | |
-| 5 | 2026-11-30 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름(1 → 2 → 3 → 4 → 5)대로 진행하고 2단계로 넘어갈지 | 「요건 목록」 요건 1 | | |
+| 1 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 1 (기준데이터 · 용어 · IA 표기, 14개)을 이번에 반영할지 | 「대상 화면의 반영 대기 항목」 묶음 1 | | 추천대로 진행 (2026-11-30) |
+| 2 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 2 (정책을 디스크립션에 반영, 14개)를 이번에 반영할지 | 「대상 화면의 반영 대기 항목」 묶음 2 | | 추천대로 진행 (2026-11-30) |
+| 3 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 3 (디스크립션 · 화면 글자 정리, 12개)을 이번에 반영할지 | 「대상 화면의 반영 대기 항목」 묶음 3 | | 추천대로 진행 (2026-11-30) |
+| 4 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 4 (무엇으로 바꿀지 아직 정해지지 않은 항목, 5개)를 이번에 넣을지 | 「대상 화면의 반영 대기 항목」 묶음 4 | | 추천대로 진행 (2026-11-30) |
+| 5 | 2026-11-30 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름(1 → 2 → 3 → 4 → 5)대로 진행하고 2단계로 넘어갈지 | 「요건 목록」 요건 1 | | 추천대로 진행 (2026-11-30) |
 
 ## 이 작업의 논의 대상
 <!-- 2 · 3 · 4단계가 논의 대상을 만들거나 결정 줄을 더할 때마다 한 줄. 5단계는 `결정`인 줄을 반영함 -->
