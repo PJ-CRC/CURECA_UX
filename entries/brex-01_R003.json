@@ -2,11 +2,11 @@
   "id": "brex-01_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-11-30T16:53:32+09:00",
+  "status": "진행 중",
+  "at": "2026-11-30T16:54:01+09:00",
   "createdAt": "2026-11-30T15:04:42+09:00",
   "by": "서보경",
-  "doneBy": "서보경",
+  "doneBy": "Claude",
   "pc": "BREX_01",
   "reqId": "R003",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,16 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "System Setting메뉴 옮겨줘\n\n이전 작업방: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-573471&t=OAli4FcnreqZfh0m-1",
-  "note": "",
+  "note": "4단계 절차 2 · 검토 질의(취소선 · 빨간 글씨 지움, LI 3-2 예시 · 7-3 · Case 1-2 지움, TI 번호 다시 매김) 반영 중",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "4264:782",
-      "name": "LI-STN-02"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
