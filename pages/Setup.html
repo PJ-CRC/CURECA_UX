@@ -118,7 +118,7 @@ a{color:var(--accent)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 @media (max-width:600px){ .body{padding:0 16px 16px} .step>summary{padding:12px 14px} }
-/* 사용 매뉴얼 · FAQ 보기(같은 화면, 내려받기 없음). 쪽 그림 = docs/manual/p01~p24.jpg (Figma UX-AI-TEST 파일 「메뉴얼 (삭제 X)」 페이지의 「Figma AI Run 사용 매뉴얼 · FAQ」 섹션 2489:42676을 2배로 캡처, 2026-11-27 v0.32 기준) */
+/* 사용 매뉴얼 · FAQ 보기(같은 화면, 내려받기 없음). 쪽 그림 = docs/manual/p01~p25.jpg (Figma UX-AI-TEST 파일 「메뉴얼 (삭제 X)」 페이지의 「Figma AI Run 사용 매뉴얼 · FAQ」 섹션 2489:42676의 P01 ~ P25 프레임을 이름순으로 2배 캡처 · JPEG 품질 70, 2026-11-30 다시 받음 — Figma 매뉴얼을 고치면 그림도 다시 받고 아래 쪽 이름 목록(T)도 맞춘다) */
 .app-head-act{display:flex;align-items:center;gap:10px}
 .man{position:fixed;inset:0;z-index:1000;display:flex;background:rgba(10,12,16,.55)}
 .man[hidden]{display:none}
@@ -701,7 +701,7 @@ a{color:var(--accent)}
 <script>
 /* 사용 매뉴얼 · FAQ: 쪽 그림을 같은 화면에서 넘겨 본다(내려받기 버튼 없음). ← → 쪽 넘김, Esc 닫기, 그림 누르면 크게 */
 (function(){
-  var T = ['표지','목차','시작하기 전에','로그인','상단 메뉴','시작 안내 한눈에','시작 안내 1·2단계','시작 안내 3·4단계','4단계 Figma 토큰','5단계 Claude 앱','5단계 CLI(백그라운드)','6단계 깃허브','Workbench 화면 구성','수정 요청 · 답변','Figma 댓글','UX 문서 · 작업 기준','UX 문서 · 문서 수정','일정/작업','변경 이력','사용량 통계','이용 시 유의사항 1','이용 시 유의사항 2','문제 해결 FAQ 1','문제 해결 FAQ 2'];
+  var T = ['표지','목차','시작하기 전에','로그인','상단 메뉴','시작 안내 한눈에','시작 안내 1·2단계','시작 안내 3·4단계','4단계 Figma 토큰','5단계 Claude 앱','5단계 CLI(백그라운드)','6단계 깃허브','Workbench 화면 구성','Workbench 화면 구성 확대','수정 요청 · 답변','Figma 댓글','UX 문서 · 작업 기준','UX 문서 · 문서 수정','일정/작업','변경 이력','사용량 통계','이용 시 유의사항 1','이용 시 유의사항 2','문제 해결 FAQ 1','문제 해결 FAQ 2'];
   var $m = function(id){ return document.getElementById(id); }, cur = 0, last = null;
   var src = function(i){ return 'docs/manual/p' + (i < 9 ? '0' : '') + (i + 1) + '.jpg'; };
   $m('manToc').innerHTML = T.map(function(t, i){ return '<li><button type="button" data-i="' + i + '"><b>' + (i + 1) + '</b><span>' + t + '</span></button></li>'; }).join('');

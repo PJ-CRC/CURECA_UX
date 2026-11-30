@@ -2449,8 +2449,12 @@ html.embed,html.embed body{overflow:hidden}
     var sg = e.target.closest('[data-scg]'); if (sg) { scOpen[sg.dataset.scg] = !scOpen[sg.dataset.scg]; scTree($('q').value.trim().toLowerCase()); return; }
     var si = e.target.closest('[data-sc]'); if (si) { scShow(si.dataset.sc); return; }
     var tw = e.target.closest('[data-tw]');
-    if (tw) { var g = byId[tw.dataset.tw]; open[g.id] = !tw.classList.contains('open'); tree($('q').value.trim().toLowerCase()); return; }
+    // 같은 제목 묶음(grp-…)은 byId에 없어 예전에는 화살표를 눌러도 오류로 접히지 않았다(2026-11-30 「CID 화면 이름」) — id로 바로 접고 편다
+    if (tw) { open[tw.dataset.tw] = !tw.classList.contains('open'); tree($('q').value.trim().toLowerCase()); return; }
     var b = e.target.closest('[data-id]'); if (!b) return;
+    /* 같은 제목 묶음의 이름: 그 묶음의 파일을 보고 있을 때 한 번 더 누르면 접고 편다(대분류 이름과 같게) */
+    var gid = b.dataset.gopen;
+    if (gid && cur && cur.parent && cur.parent.id === gid && !$('q').value.trim()) { var tg = b.querySelector('.tw'); open[gid] = !(tg && tg.classList.contains('open')); tree(''); return; }
     /* 지금 보고 있는 대분류의 이름을 한 번 더 누르면 접고 펼친다(2026-11-16, 화면 정의서 메뉴처럼). 처음 누를 때는 그 페이지를 열고 펼친다 */
     var s0 = byId[b.dataset.id];
     if (s0 && s0 === cur && !s0.parent && s0.kids && s0.kids.length && !$('q').value.trim()) { open[s0.id] = open[s0.id] === false; tree(''); return; }

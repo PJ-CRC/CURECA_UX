@@ -678,13 +678,13 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     if (fver === null) fver = '';   // 처음엔 버전 전체(2026-11-25)
     if (pv && fver && (pv.list || []).indexOf(fver) < 0) fver = ''; if (pp && fpart && (pp.list || []).indexOf(fpart) < 0) fpart = '';   // 목록에 없어진 값은 풂
     var q = fq.trim().toLowerCase(), filt = !!(q || fcat), edit = canWrite() && !wbs.cached && !wbs.readonly, shown = 0;   // Azure DevOps 표는 읽기만
-    function pickSel(id, all, o, cur){ return o && (o.list || []).length ? '<select id="' + id + '" aria-label="' + all + '로 거르기"><option value="">' + all + ' 전체</option>' + o.list.map(function(x){ return '<option value="' + esc(x) + '"' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>' : ''; }
+    function pickSel(id, all, o, cur){ return o && (o.list || []).length ? '<select id="' + id + '" aria-label="' + all + ' 필터"><option value="">' + all + ' 전체</option>' + o.list.map(function(x){ return '<option value="' + esc(x) + '"' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>' : ''; }
     function val(i, j){ return String((V[i] || [])[j] == null ? '' : V[i][j]); }
     function bg(i, j){ return (BG[i] || [])[j] || ''; }
     var h = head + srcNote(wbs) + (wbs.warn ? '<p class="notice bad">' + esc(wbs.warn) + '</p>' : '') +
       '<div class="bar"><input type="search" id="sq" placeholder="업무 · 담당자 · 메뉴 찾기" value="' + esc(fq) + '" aria-label="일정 찾기">' +
       pickSel('sv', '버전', pv, fver) + pickSel('sp', 'Part', pp, fpart) +
-      '<select id="sc" aria-label="상태로 거르기"><option value="">상태 전체</option><option value="prog">진행 중</option><option value="review">리뷰 중(예정)</option><option value="done">완료</option><option value="etc">그 밖(시작 전 등)</option></select>' +
+      '<select id="sc" aria-label="상태 필터"><option value="">상태 전체</option><option value="prog">진행 중</option><option value="review">리뷰 중(예정)</option><option value="done">완료</option><option value="etc">그 밖(시작 전 등)</option></select>' +
       ((wbs.hr || []).length || (wbs.hc || []).length ? '<label class="hint" style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" id="sg"' + (showG ? ' checked' : '') + '>숨긴 행 · 열 보기</label>' : '') +
       '<span class="sp"></span><span class="hint">' + esc(wbs.name || '') + ' · ' + (edit ? '칸을 누르면 고칠 수 있습니다(드롭다운 칸은 목록에서 고름 · 글 칸은 Enter 저장 · Esc 취소, 수식 칸 제외)' : wbs.azure ? '작업 항목 ' + (wbs.count || 0) + '개 · 보기 전용(고치기는 [원본 열기]에서 DevOps로)' : '보기 전용') +
         (wbs.shared ? ' · <b>팀 공유 사본</b>(' + esc(wbs.shared.by || wbs.shared.pc || '') + ' · ' + esc(new Date(wbs.shared.at).toLocaleString()) + ' 기준, 토큰이 있는 팀원 PC가 30분마다 새로 받습니다)' : wbs.at ? ' · ' + esc(new Date(wbs.at).toLocaleTimeString()) + ' 기준' : '') + (loading.wbs && !sheetFresh.wbs ? ' · <b class="refreshing">' + (isAzure() ? 'DevOps' : '시트') + '에서 새로 받는 중…</b>' : '') + '</span></div>';
@@ -1253,10 +1253,10 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   }
   function planItems(){ return DS || []; }
   function plMatch(i){ return plStat === 'all' ? true : plStat === 'end' ? !i.open : i.open; }
-  /* 탭 숫자 = 탭을 열면 보이는 「진행 중」 목록 수(보기 「진행 중 (N)」과 같음). 처리할 것(1 결정 · 반영할 것, 2 · 3 논의 중)이 있을 때만 빨갛게 */
+  /* 탭 숫자 = 탭을 열면 보이는 「처리할 것」 목록 수(보기 「처리할 것 (N)」과 같음. 2026-11-30 「진행 중」에서 이름 바꿈 — 상태 「결정」 항목도 들어 있어 헷갈렸음). 처리할 것(1 결정 · 반영할 것, 2 · 3 논의 중)이 있을 때만 빨갛게 */
   function planCnt(){
     var L = DS || [], open = L.filter(function(i){ return i.open; }).length, hot = L.filter(function(i){ return i.group === 'g1' || i.group === 'g2' || i.group === 'g3'; }).length;
-    setCnt('decisions', open, hot > 0); var el = $('cnt-decisions'); if (el) el.title = '진행 중 ' + open + '건' + (hot ? ' · 처리할 것(결정 · 반영할 것, 논의 중) ' + hot + '건' : '');
+    setCnt('decisions', open, hot > 0); var el = $('cnt-decisions'); if (el) el.title = '처리할 것 ' + open + '건' + (hot ? ' · 그중 결정 · 반영할 것, 논의 중 ' + hot + '건' : '');
   }
   function dsItemHtml(i, sel){
     return '<button type="button" class="mitem" data-pl="' + esc(i.id) + '"' + (i.id === sel ? ' aria-current="true"' : '') + '><b>' + esc(i.title || i.id) + '</b><span>' + esc(i.id) + (i.decider ? ' · ' + esc(i.decider) : '') + (i.date ? ' · ' + esc(i.date) : '') + '</span>' +
@@ -1272,11 +1272,11 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     if (!nForm && (!planSel || !L.some(function(i){ return i.id === planSel; }))) planSel = L[0] ? L[0].id : '';
     var sel = nForm ? '' : planSel, n = function(f){ return all.filter(f).length; };
     var opt = function(v, label, c){ return '<option value="' + v + '"' + (plStat === v ? ' selected' : '') + '>' + label + ' (' + c + ')</option>'; };
-    var head = '<div class="mhead pvh"><label class="dstat"><span>보기</span><select id="plStat" class="minp" aria-label="목록 거르기">' +
-      opt('open', '진행 중', n(function(i){ return i.open; })) + opt('all', '전체', all.length) + opt('end', '종료', n(function(i){ return !i.open; })) + '</select></label>' +
+    var head = '<div class="mhead pvh"><label class="dstat"><span>보기</span><select id="plStat" class="minp" aria-label="목록 필터">' +
+      opt('open', '처리할 것', n(function(i){ return i.open; })) + opt('all', '전체', all.length) + opt('end', '종료', n(function(i){ return !i.open; })) + '</select></label>' +
       (W ? '<button class="btn sm" type="button" data-dsnew style="margin-left:auto">＋ 새 논의 대상</button>' : '') + '</div>';
     var left = head;
-    if (!L.length) left += '<p class="muted" style="margin:8px">' + (plStat === 'open' ? '진행 중인 논의 대상이 없습니다.' : '항목이 없습니다.') + '</p>';
+    if (!L.length) left += '<p class="muted" style="margin:8px">' + (plStat === 'open' ? '처리할 논의 대상이 없습니다.' : '항목이 없습니다.') + '</p>';
     else if (plStat === 'open') left += DS_GROUPS.map(function(g){
       var gl = L.filter(function(i){ return i.group === g.k; }); if (!gl.length) return '';
       return '<details class="mgrp"' + grpAttr('ds|' + g.k) + '><summary><span title="' + esc(g.about) + '">' + esc(g.label) + '</span><span class="muted">' + gl.length + '</span></summary>' + gl.map(function(i){ return dsItemHtml(i, sel); }).join('') + '</details>';
@@ -1394,7 +1394,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     var n = function(f){ return all.filter(f).length; }, opt = function(v, label, c){ return '<option value="' + v + '"' + (wlStat === v ? ' selected' : '') + '>' + label + ' (' + c + ')</option>'; };
     var stOf = function(w){ return (w.stages && w.stages.length) ? w.stages : WL_ST; };
     var stg = function(w){ var S = stOf(w); return w.stage >= 0 && w.stage < S.length ? S[w.stage] : '끝'; };
-    var left = '<div class="mhead pvh"><label class="dstat"><span>보기</span><select id="wlStat" class="minp" aria-label="작업 기록 거르기">' +
+    var left = '<div class="mhead pvh"><label class="dstat"><span>보기</span><select id="wlStat" class="minp" aria-label="작업 기록 필터">' +
       opt('open', '진행 중', n(function(w){ return w.status !== '끝남' && w.status !== '멈춤'; })) + opt('끝남', '끝남', n(function(w){ return w.status === '끝남'; })) + opt('멈춤', '멈춤', n(function(w){ return w.status === '멈춤'; })) + opt('all', '전체', all.length) + '</select></label></div>' +
       (L.length ? L.map(function(w){
         return '<button type="button" class="mitem" data-wl="' + esc(w.name) + '"' + (w.name === wlSel ? ' aria-current="true"' : '') + '><b>' + esc(w.title || w.name) + '</b><span>' + esc([w.requester, w.menu, w.started].filter(Boolean).join(' · ')) + '</span>' +
