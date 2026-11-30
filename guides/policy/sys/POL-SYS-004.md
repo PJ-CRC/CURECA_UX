@@ -42,7 +42,7 @@ replaced_by:
 
 1. (규칙 5) UI에서 서버 작업으로 바꾼 이유 (보안, 데이터 크기, 장비 상태 제약 등)
 2. (규칙 5) 자동 백업 주기, 서버에서 조회하는 사람(Service만인지)
-3. 화면 MD(TI-STN-02 · LI-STN-02)의 0 "데이터 백업, 복구" 문구는 반영 대기 R01로 지우기로 되어 있음. 이 정책을 디스크립션에 넣어 "서버에서 관리함"을 알릴지
+3. ~~화면 MD(TI-STN-02 · LI-STN-02)의 0 "데이터 백업, 복구" 문구는 반영 대기 R01로 지우기로 되어 있음. 이 정책을 디스크립션에 넣어 "서버에서 관리함"을 알릴지~~ → 풀림 (2026-11-30, 서보경, 작업 20261130-서보경-system-setting Q8): 알림. 두 화면 0번에 "데이터 백업 · 복원은 서버에서 관리하며 이 화면에서 제공하지 않음"을 넣음
 
 ## 근거
 
@@ -59,3 +59,4 @@ replaced_by:
 | | 2026-11-04 | Common UX 참조 번호를 Common UX - PC 기준으로 고침 (COMM-5-j(4/4) → COMM-5-m(2/4)) | `archive/common-ux/common-policy-candidates.md` |
 | | 2026-11-06 | 백업 · 복원은 서버에서 코드로 작업하고 이력은 Log로 서버에서 조회 (규칙 5) | Teams 글 T15 |
 | | 2026-11-12 | 용어 Service Mode → L-IOS Client Mode, TSS Mode → MS Mode, 데이터 경로 `policy/client-mode-matrix.csv` · `policy/client-mode.md` (규칙 뜻은 그대로) | DS-0001 (2026-11-12, 서보경) |
+| | 2026-11-30 | 규칙 2: T-IOS는 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음). 규칙 6 더함: L-IOS General 영역은 Ready · Not Initialized일 때만 저장, 그 밖에는 Alert_049. 질문 3 풀림 | DS-0019 · DS-0021 (2026-11-30, 서보경), 작업 20261130-서보경-system-setting |
