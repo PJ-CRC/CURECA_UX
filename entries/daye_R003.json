@@ -2,8 +2,8 @@
   "id": "daye_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-11-30T19:55:20+09:00",
+  "status": "보류",
+  "at": "2026-11-30T19:58:36+09:00",
   "createdAt": "2026-11-30T19:38:14+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "quick start 옮겨줘\n이전 작업물: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-95160 (Quick Start_asis 페이지)\n(Claude 앱 대화에서 받은 요청을 Workbench 요청으로 등록)",
-  "note": "케이스 3 · 2단계 · 20261130-정다예-quick-start — 1단계 마침(Q10 ~ Q13 추천대로), 2단계 근거 읽는 중\n\n작업 기준: basis 2026-11-30 19:40 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 1 ~ 2단계 · 20261130-정다예-quick-start — 1단계를 마치고(Q10 ~ Q13 추천대로) 2단계 근거 · 대조를 끝냈습니다. 다른 작업이 반영 중인 결정 하나만 골라 주시면 3단계로 넘어갑니다.\n\n**[2단계] 근거 · 분석**\n- 읽은 강도: 요건 1 케이스 3 (다시 그리기) — 정책 POL-EQP-003 · SMP-005 · SMP-007 · SMP-008 · INV-002 ~ 005, Confirm_001 · 002, 권한 · 모드 표\n- 정책 수정 범위: 없음\n- 영향 화면 · 요건 목록에 더한 화면: 없음\n- 0번 User Type · L-IOS Client Mode: 권한 · 모드 표와 같음 (Service · Admin · User / Main · Console)\n\n**[대조] 기존 화면이 정책과 다름 — 3단계에서 기준대로 그림 (4단계에서 확인)**\n- #0 노출 조건: 장비 통합 상태(POL-EQP-003 규칙 6) · LI-RUN-P 조건(POL-SMP-007 규칙 2 · 7)으로 씀 (C2)\n- #0 노출 항목을 1 ~ 6과 맞춤 (C1)\n- #2 Total Sample = Trolley 또는 STAT Storage로 도킹된 Sample, STAT Sample = STAT Storage Sample (POL-SMP-007 정의 · SMP-008 규칙 3, R06 풀림) (C3)\n- #3 · #4 재고 상태 정의 · Reagent도 같은 상태 · 오타 (C4 ~ C6)\n- #4-1 Expiration Date, 만료 Reagent여도 [Quick Start] 가능 (C7)\n- #5 Applied Protocol로만 Run (C8)\n- #6 Full은 만재 센서 기준, 센서 전에는 100% 넘어도 Almost Full (POL-INV-005) (C9), 용어 Waste Bin/Bottle (C10)\n- #7 · #8 Confirm_001 · 002 카탈로그 조건을 [Cancel] · [Quick Start]로 맞춤, 화면은 그대로 (C11 · C12)\n- 패널 경로 LNB > Quick Start (C13)\n- 재고 · Waste 상태와 관계없이 [Quick Start] 가능 (POL-SMP-007 규칙 4) (C14)\n- 질문 대기 1개(Q1 영역 타이틀 「Check waste bin/bottle」 표기)는 3단계에 표시하고 4단계에서 묻습니다\n\n**[질문 대기] 답해 주실 것**\nQ14 DS-0023(Consumable Trolley가 도킹되지 않았거나 데이터가 없으면 LI-RUN-P) 결정을 Run 작업(20261130-정다예-run)이 정책서에 반영하는 중입니다. LI-QUK #0을 어떻게 그릴까요?\n  - 새 결정대로 그림 (추천)\n    LI-QUK #0 조건에 「Consumable Trolley 감지」를 넣어 그림 (변경 확인 C2에 「Run 작업 완료 전 결정을 따름」으로 표시)\n  - 기다림\n    지금 정책서 규칙 2(조건 넷)대로 그리고 질문 대기로 둠\n  Q11 답(R12 안 1)에 이미 이 조건이 들어 있어 맞춰 둔 것입니다\nQ15 3단계(화면 설계)로 넘어갈까요?\n  - 넘어감 (추천)\n  - 멈춤\n\n규칙 점검: 2단계 절차 1 ~ 5를 작업규칙대로 함 (Common UX는 읽지 않음 - 3단계에서 읽음)\n작업 기준: basis 2026-11-30 19:40 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "[2단계] DS-0023을 LI-QUK에 어떻게 그릴지(Q14)와 3단계로 넘어갈지(Q15)를 골라 주세요.",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-11-30T19:48:38+09:00",
