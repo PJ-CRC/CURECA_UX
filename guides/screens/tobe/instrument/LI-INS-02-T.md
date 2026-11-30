@@ -14,7 +14,7 @@ policies: [POL-EQP-001 · DS-0018, POL-EQP-004, POL-EQP-005, POL-EQP-008 · DS-0
 basis:
 basis_versions:
 source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-15
 ---
 # LI-INS-02-T All Tab
 
