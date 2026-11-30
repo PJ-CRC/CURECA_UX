@@ -194,7 +194,7 @@ function protoPageDiff(dir, m, stale) {
   const all = new Set(); for (const p of core.arr(cat.pages)) for (const f of core.arr(p && p.frames)) if (f) all.add(String(f[0]));
   for (const f of core.arr(m.frames)) if (f && !all.has(String(f.nodeId)) && !stale.some((s) => s.nodeId === String(f.nodeId))) stale.push({ nodeId: String(f.nodeId), name: String(f.name || ''), why: '화면 없어짐', at, gone: true });
 }
-on('GET', '/api/prototypes', () => {
+on('GET', '/api/prototypes', ({ T }) => {
   const list = []; let dirs = [];
   try { dirs = fs.readdirSync(C.protoRoot, { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name); } catch (e) { return { items: [] }; }
   const hist = readDirJson(C.histEntries).filter((e) => !core.preReset(e) && e.kind === 'request' && e.status === '완료');
@@ -223,6 +223,18 @@ on('GET', '/api/prototypes', () => {
     const ig = m.ignore && typeof m.ignore === 'object' ? m.ignore : {};
     m.stale = stale.filter((s) => { const g = ig[s.nodeId]; if (!g) return true; if (s.gone) return !g.gone; return !g.at || (tms(s.at) ?? Infinity) > (tms(g.at) ?? -Infinity); });
     m.dir = 'prototypes/' + d; list.push(m);
+  }
+  // 팀에 공유한 프로토타입(2026-11-30): .history/prototypes/{PC}--{id}/ (share.json {srcId, pc, pcSlug, by, team, at}). 같은 팀 것만.
+  //  내 PC가 공유한 것은 내 목록 항목에 shared를 붙이고(따로 보이지 않게), 다른 PC 것은 보기 전용 항목으로 더한다
+  const sroot = path.join(C.histDir, 'prototypes'); let sdirs = [];
+  try { sdirs = fs.readdirSync(sroot, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name); } catch (e) {}
+  for (const sd of sdirs) {
+    const sh = core.readJson(path.join(sroot, sd, 'share.json')), m = core.readJson(path.join(sroot, sd, 'meta.json')); if (!sh || !m) continue;
+    if ((sh.team || 'cureca') !== T.team) continue;
+    const info = { id: sd, by: String(sh.by || ''), pc: String(sh.pc || ''), at: String(sh.at || '') };
+    if (sh.pcSlug === C.pcSlug) { const mine = list.find((x) => x.id === sh.srcId); if (mine) { mine.shared = Object.assign(info, { mine: true, outdated: String(mine.updatedAt || '') > info.at }); continue; } }
+    m.id = 'shared--' + sd; m.dir = '.history/prototypes/' + sd; m.stale = []; m.shared = Object.assign(info, { mine: false }); m.readonly = true;
+    list.push(m);
   }
   return { items: sortDescPS(list, (x) => String(x.updatedAt || '')) };
 });

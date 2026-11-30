@@ -30,7 +30,7 @@
 - 규칙은 CLAUDE.md 「프로그램 · 규칙 파일은 개발 PC에서만 고친다」. 그동안은 배포만 깃 작업 폴더(`release.ps1`)라 개발 PC에서만 됐고, 다른 PC가 프로그램 파일을 고치는 것은 막혀 있지 않았다(그 PC에만 남고 업데이트 때 덮어써짐).
 - 저장: `.history/dev-requests/{YYYYMMDD-HHmmss}-{pcSlug}.json` 한 건에 파일 하나(깃 공유, 여러 PC가 같은 파일을 고치지 않게). 항목 `{id, at, pc, user, os, version, team, from, title, problem, fix, files[], status: 열림|반영함|안 함, reply, doneAt, doneBy}`. 코드는 `node/server/agents.js` 「개발 요청」.
 - API: `POST /api/devreq` 남기기(모든 PC, 보기 전용 PC는 거절), `{action:'set', id, status, reply}` 처리 표시와 `GET /api/devreq` `{items, open}`은 개발 PC(`dev.flag`)만.
-- 화면: 개발 PC 「감시 상태」(`pages/Agents.html`) 맨 위 「개발 요청」 — 열린 것만(「처리한 것도 보기」로 전부), [반영함] · [안 함](이유) · [다시 열기]. 상단 메뉴 「감시 상태」 옆에 열린 수(`appnav.js`).
+- 화면: 개발 PC 「감시 상태」(`pages/Agents.html`) 맨 위 「개발 요청」 — 처리 전(저장 값 `열림`)은 모두, 「처리한 것도 보기」를 켜면 처리한 것(반영함 · 안 함)을 최근 20건씩 [더 보기](2026-11-30). [반영함] · [안 함](이유) · [처리 전으로]. 상단 메뉴 「감시 상태」 옆에 처리 전 수(`appnav.js`).
 - 개발 PC에서 처리할 때: 내용을 확인해 고치고(규칙이면 한 규칙은 한 문서에), 배포한 뒤 「반영함」.
 
 ## 버전 · 배포 (자동 업데이트)

@@ -1168,8 +1168,24 @@ module.exports = function register(on, h) {
   });
 
   // ── POST /api/prototypes {action:'delete', id} — 프로토타입 지우기(prototypes/_trash로 옮김) ──
-  on('POST', '/api/prototypes', async ({ body }) => {
-    const b = await body(); if (b.action !== 'delete' && b.action !== 'ignore') throw new Error('알 수 없는 작업입니다.');
+  on('POST', '/api/prototypes', async ({ body, T }) => {
+    const b = await body();
+    // 팀에 공유 · 다시 공유 · 공유 해제(2026-11-30): 이 PC 프로토타입 폴더를 통째로 .history/prototypes/{PC}--{id}/에 복사(깃으로 같은 팀 PC에 보임, 보기 전용)
+    if (b.action === 'share' || b.action === 'unshare') {
+      const id = nn(b.id); if (!okId(id)) throw new Error('프로토타입을 찾지 못했습니다: ' + id);
+      const sid = C.pcSlug + '--' + id, dst = path.join(C.histDir, 'prototypes', sid);
+      if (b.action === 'unshare') { fs.rmSync(dst, { recursive: true, force: true }); core.syncWant(); return { ok: true }; }
+      const src = path.join(C.protoRoot, id); if (!core.exists(path.join(src, 'meta.json'))) throw new Error('프로토타입을 찾지 못했습니다: ' + id);
+      let size = 0; const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else size += fs.statSync(p).size; } }; walk(src);
+      if (size > 30 * 1024 * 1024) throw new Error(`프로토타입이 너무 큽니다(${Math.round(size / 1048576)}MB, 30MB까지 공유할 수 있음).`);
+      fs.rmSync(dst, { recursive: true, force: true }); fs.mkdirSync(path.dirname(dst), { recursive: true });
+      fs.cpSync(src, dst, { recursive: true });
+      const at = core.now();
+      core.writeJson(path.join(dst, 'share.json'), { id: sid, srcId: id, pc: C.pcName, pcSlug: C.pcSlug, by: core.meName() || nn(b.by) || C.pcName, team: T.team, at });
+      core.syncWant();
+      return { ok: true, id: sid, at };
+    }
+    if (b.action !== 'delete' && b.action !== 'ignore') throw new Error('알 수 없는 작업입니다.');
     const id = nn(b.id); if (!okId(id) || !core.exists(path.join(C.protoRoot, id))) throw new Error('프로토타입을 찾지 못했습니다: ' + id);
     // 갱신 필요 항목 무시(2026-11-13): items [{nodeId, at, add, gone}]
     //  추가됨 → 기준 목록(pageFrames.ids)에 넣어 다시 뜨지 않게, 없어짐 → 계속 무시, 고쳐짐 · 수정 완료 → 그 시각까지 무시(그 뒤에 또 바뀌면 다시 뜸)
@@ -1188,6 +1204,8 @@ module.exports = function register(on, h) {
     }
     const tr = path.join(C.protoRoot, '_trash'); fs.mkdirSync(tr, { recursive: true });
     fs.renameSync(path.join(C.protoRoot, id), path.join(tr, id + '_' + stamp()));
+    // 팀에 공유한 것이면 공유도 내린다(남겨 두면 이 PC에서 해제할 길이 없어짐)
+    const shd = path.join(C.histDir, 'prototypes', C.pcSlug + '--' + id); if (core.exists(shd)) { fs.rmSync(shd, { recursive: true, force: true }); core.syncWant(); }
     return { ok: true };
   });
 

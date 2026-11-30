@@ -123,12 +123,12 @@ async function sweep() {
     }
     if (!s.calls) continue;
     const doc = hit.some((x) => x.j.doc), fig = hit.find((x) => x.j.figma), team = (hit.find((x) => x.j.team) || {}).j;
-    const t0 = hit[0].t.start, t1 = hit[hit.length - 1].t.end, words = nn(hit[0].t.text).replace(/\s+/g, ' ').trim().slice(0, 80);
+    const t0 = hit[0].t.start, t1 = hit[hit.length - 1].t.end, w0 = nn(hit[0].t.text).replace(/\s+/g, ' ').trim(), words = w0.length > 80 ? w0.slice(0, 80).trim() + '…' : w0;   // 앞에 「채팅:」을 붙이지 않고, 길면 말줄임표(2026-11-30)
     const name = usage.pcSlug() + '_chat_' + usage.stamp(t1);
     const e = {
       id: name, kind: 'work', chat: doc ? 'doc' : 'figma', reqId: '', reqType: '', team: (team && team.team) || core.currentTeam() || 'cureca',
       at: usage.iso(t1), from: usage.iso(t0), by: core.meName() || nn(core.readSetup().user), doneBy: 'Claude', pc: usage.pcName(),
-      fileKey: fig ? fig.j.fileKey : '', fileName: '', page: '', frame: '', nodeId: '', text: '채팅: ' + words, turns: hit.length,
+      fileKey: fig ? fig.j.fileKey : '', fileName: '', page: '', frame: '', nodeId: '', text: words, turns: hit.length,
       models, calls: s.calls, input: s.input, cacheWrite: s.cacheWrite, cacheRead: s.cacheRead, output: s.output,
       total: s.input + s.cacheWrite + s.cacheRead + s.output, usd: Math.round(s.usd * 10000) / 10000
     };
