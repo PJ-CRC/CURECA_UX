@@ -28,6 +28,7 @@
 | TI-DAS-R06 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Dashboard Info 페이지"를 참고하라고만 적음 | 정의는 정책 ID로 참조 (Today’s Orders 집계 기준은 SMP·TST 정책, 노출 조건은 INV 정책을 쓸 때 옮김) | 헌법 3조 | 대기 |
 | TI-DAS-R07 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀: High-throughput Extraction(1), PCR Setup(1) | High-throughput Extraction (1) | 이름 (번호) 띄어쓰기 | 대기 |
 | TI-DAS-R08 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Event 툴팁 예시 "ER-0112, 유닛의 상태를 확인해주세요." (한국어) | 영어 화면 문구로 | `old-rules/language-set.md` | 대기 |
+| TI-EVT-P-R08 | Event History | Event History (TI-EVT-P) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | LI-INF-01-P-R01 | Information | Release Notes Popup (LI-INF-01-P) | 기준 자료 변경 | 경로 "Information > Installation information Popup" | Information > Program Info > Release Notes | `ia/ia-screens.csv` | 대기 |
 | LI-INF-01-P-R02 | Information | Release Notes Popup (LI-INF-01-P) | 점검 발견 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 화면 글자 | 대기 |
 | LI-INF-02-P-R01 | Information | Installation information Popup (LI-INF-02-P) | 기준 자료 변경 | 화면 정보 CID "LI-INF-01-P" | LI-INF-02-P | Figma 프레임 이름, `ia/ia-screens.csv` | 대기 |
@@ -50,6 +51,7 @@
 | TI-INF-03-01-R06 | Information | Run Report (TI-INF-03-01) | 점검 발견 | 2-2 "새 탭 PDF 뷰어 호출"과 "TI-INF-03-02 노출"이 함께 있음 | TI-INF-03-02가 PDF 뷰어로 보여 주는 리포트 화면인지 정리 | 디스크립션 | 대기 (확인 필요) |
 | TI-INF-03-01-R07 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-INF-03-01-R08 | Information | Run Report (TI-INF-03-01) | 점검 발견 | 레포트 / 리포트 섞어 씀 | 하나로 통일 | 디스크립션 | 대기 |
+| TI-INF-03-01-R09 | Information | Run Report (TI-INF-03-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-INF-03-02-R01 | Information | Run Report Detail (TI-INF-03-02) | 기준 자료 변경 | IA 화면 이름 "Datail", Figma 화면 이름 "Run Report" | Detail (IA 오타 수정), 화면 이름을 Run Report Detail 등으로 구분 | `ia/ia-screens.csv`, 디스크립션 0 | 대기 |
 | TI-INF-03-02-R02 | Information | Run Report Detail (TI-INF-03-02) | 기준 자료 변경 | User Type별 접근 정의 없음 | TI-INF-03-01과 같이: T-IOS에서만, Service·Admin·User 모두 볼 수 있음 | `policy/permission-matrix.csv` Information > Report, POL-SMP-004 규칙 6 | 대기 |
 | TI-INF-03-02-R03 | Information | Run Report Detail (TI-INF-03-02) | 점검 발견 | 2-3 제목이 2-2와 같은 "Tests by Product Group" | Tests by Process (화면 글자와 같게) | 화면 글자 | 대기 |
@@ -102,6 +104,7 @@
 | LI-IVT-06-T-R05 | Inventory | Inventory Usage History (LI-IVT-06-T) | 점검 발견 | 3 형식 ".CVS" | .CSV | 오타 | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-06-T-R06 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | 목록 "Reagents", 빈 Usage·Barcode 값, Module과 Unit이 맞지 않는 예시 줄 | TI-IVT-06-T 반영 대기 목록 1~3과 같음 | TI-IVT-06-T | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-06-T-R07 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 작업 중 (20261130-최고관리자-inventory) |
+| TI-IVT-06-T-R11 | Inventory | Inventory Usage History (TI-IVT-06-T) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | LI-LOG-01-P-R01 | Login | Reset Initial Password (LI-LOG-01-P) | 기준 자료 변경 | 디스크립션의 "LI-PRF-01/Case", "LI-LOG-P", "LI-LOG" | LI-LOG-01-P/Case, LI-LOG-01-P, LI-LOG-01 | `ia/ia-screens.csv` | 작업 중 (20261127-정다예-login) |
 | LI-LOG-01-P-R03 | Login | Reset Initial Password (LI-LOG-01-P) | 점검 발견 | 1-3 "1-2에 입력한 값과", [Cancle] | 1-1, [Cancel] | 디스크립션 | 작업 중 (20261127-정다예-login) |
 | LI-LOG-01-P-R04 | Login | Reset Initial Password (LI-LOG-01-P) | 기준 자료 변경 | [Cancel]을 누르면 팝업만 닫힘 | 디스크립션에 넣음: 로그인 화면으로 돌아가고, 다음 로그인 때 이 Popup을 다시 보여 줌 | POL-ACC-003 규칙 5 | 작업 중 (20261127-정다예-login) |
@@ -654,6 +657,7 @@
 | TI-SPT-01-R07 | Sample Tracking | Samples (TI-SPT-01) | 기준 자료 변경 | 2-1 Progress "상태 값 : COMM-4-a" (Progress는 단계 진행 표시) | 단계 표시 기준을 검사 단계(`glossary/test-stages.csv`)로 | `glossary/test-stages.csv` | 대기 |
 | TI-SPT-01-R08 | Sample Tracking | Samples (TI-SPT-01) | 기준 자료 변경 | 1-2 Product 목록이 11개로 고정 | 검사 항목 목록 기준 확인 | `glossary/test-items.csv` | 대기 (확인 필요) |
 | TI-SPT-01-R09 | Sample Tracking | Samples (TI-SPT-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-SPT-01-R10 | Sample Tracking | Samples (TI-SPT-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-SPT-02-01-R01 | Sample Tracking | 96-DWP Details (TI-SPT-02-01) | 기준 자료 변경 | 화면 이름 "96-DWP Details", 경로 "Sample Tracking > 96-DWP" | IA 기준 (96-DWP > Details) | `ia/ia-screens.csv` | 대기 |
 | TI-SPT-02-01-R02 | Sample Tracking | 96-DWP Details (TI-SPT-02-01) | 점검 발견 | 2-1 [Select All]이 디스크립션에 있는데 화면 글자에는 [Reset]만 보임 | 화면에 버튼이 있는지 확인 | 화면 글자 | 대기 (확인 필요) |
 | TI-SPT-02-01-R03 | Sample Tracking | 96-DWP Details (TI-SPT-02-01) | 점검 발견 | 2-2 "비선택Unselected", 3 "Sample가" | Unselected, Sample이 | 오타 | 대기 |
@@ -667,6 +671,7 @@
 | TI-SPT-02-R05 | Sample Tracking | 96-DWP (TI-SPT-02) | 기준 자료 변경 | IA 경로 "96 DWP", 화면 "96-DWP" | 96-DWP | `glossary/terms.csv` DWP | 대기 |
 | TI-SPT-02-R06 | Sample Tracking | 96-DWP (TI-SPT-02) | 기준 자료 변경 | 2-1 "Sample Pre-treatment 모듈", "PCR Setup 모듈", Progress "상태 값 : COMM-4-a" | Module 표준어, 단계 표시는 검사 단계 기준 | `glossary/terms.csv`, `glossary/test-stages.csv` | 대기 |
 | TI-SPT-02-R07 | Sample Tracking | 96-DWP (TI-SPT-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-SPT-02-R08 | Sample Tracking | 96-DWP (TI-SPT-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-SPT-03-01-R01 | Sample Tracking | PCR Plate Details (TI-SPT-03-01) | 점검 발견 | 1 "TI-SPT-02-01/Case → Case 1", 3-1 "TI-SPT-02-01/Case → Case 3" (Case 3은 TI-SPT-03-01/Case에만 있음) | TI-SPT-03-01/Case | 케이스 프레임 | 대기 |
 | TI-SPT-03-01-R02 | Sample Tracking | PCR Plate Details (TI-SPT-03-01) | 기준 자료 변경 | 화면 이름 "PCR Plate Details", 경로 "Sample Tracking > PCR Plate" | IA 기준 (PCR Plate > Details) | `ia/ia-screens.csv` | 대기 |
 | TI-SPT-03-01-R03 | Sample Tracking | PCR Plate Details (TI-SPT-03-01) | 기준 자료 변경 | 2-2 검사 항목 범례가 10개로 고정 | Plate에서 검사한 항목만 보이는지, 목록 기준 확인 | `glossary/test-items.csv` | 대기 (확인 필요) |
@@ -681,16 +686,11 @@
 | TI-SPT-03-R04 | Sample Tracking | PCR Plate (TI-SPT-03) | 기준 자료 변경 | 3 [Export]: T-IOS는 엑셀파일, L-IOS는 .CVS·COMM-5-j(4/4). IA는 짝 화면 동일 | 파일 형식은 T-IOS·L-IOS 모두 .csv. 저장 방법만 다름: T-IOS는 OS 파일 탐색기, L-IOS는 경로 저장·USB 저장 Popup (COMM-5-j(4/4)) | POL-COM-006 규칙 1·3·4 | 대기 |
 | TI-SPT-03-R05 | Sample Tracking | PCR Plate (TI-SPT-03) | 점검 발견 | 1-3 Default "Start Date/Time"과 목록 "Start Date" 표기 다름, 2-1 "모듈" | TI-SPT-02 반영 대기 목록 3·6과 같이 | 디스크립션 | 대기 |
 | TI-SPT-03-R06 | Sample Tracking | PCR Plate (TI-SPT-03) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-SPT-03-R07 | Sample Tracking | PCR Plate (TI-SPT-03) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | LI-STN-01-02-R01 | Setting | Extraction Module Usage Setting (LI-STN-01-02) | 기준 자료 변경 | 검사 항목 "RP1A", "Allplex_HPV28" | 검사 항목 UI 표기 | `glossary/test-items.csv` | 대기 |
 | LI-STN-01-04-R01 | Setting | Analyze Breakpoint (LI-STN-01-04) | 점검 발견 | 오른쪽 패널 CID 칸 "LI-STN-01" | LI-STN-01-04 | Figma 프레임 이름 | 대기 |
 | LI-STN-01-R01 | Setting | Policy Setting (LI-STN-01) | 기준 자료 변경 | 3 Analyze Breakpoint → "LI-STN-01-03" | LI-STN-01-04 (IA) | `ia/ia-screens.csv` | 대기 |
 | LI-STN-01-R02 | Setting | Policy Setting (LI-STN-01) | 기준 자료 변경 | Cost Setting 항목이 L-IOS 화면에도 보임 | Cost Setting은 T-IOS만 (POL-TST-001) | 8월 정책서 Policy 공통 정책 | 대기 |
-| LI-STN-02-R01 | Setting | System Setting (LI-STN-02) | 점검 발견 | 0 "데이터 백업, 복구"와 4~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | Figma 취소선, 버전 메모 v2.1.03 | 작업 중 (20261130-서보경-system-setting) |
-| LI-STN-02-R02 | Setting | System Setting (LI-STN-02) | 점검 발견 | Languge, Cureca, Patial Running | Language, CURECA, Partial Running | 오타 | 작업 중 (20261130-서보경-system-setting) |
-| LI-STN-02-R03 | Setting | System Setting (LI-STN-02) | 기준 자료 변경 | Session Timeout 기본 On/Off, 적용 장비 상태 조건이 없음 | 기본 Off, 장비 통합 상태가 Ready·Not Initialized일 때만 적용 | POL-ACC-008 | 작업 중 (20261130-서보경-system-setting) |
-| LI-STN-02-R05 | Setting | System Setting (LI-STN-02) | 점검 발견 | 단위 "분" (한국어) | 영어 표기 | `old-rules/language-set.md` | 작업 중 (20261130-서보경-system-setting) |
-| LI-STN-02-R09 | Setting | System Setting (LI-STN-02) | 기준 자료 변경 | 6-2 [Export] "전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장" | 디스크립션에는 고른 기간의 Log를 내려받는다고만 적음. 파일 형식·구성은 정하지 않음 (Service User Type이 장비 파악에 쓰는 자료, 개발에서 묶어 내보냄) | POL-SYS-004 규칙 2 | 작업 중 (20261130-서보경-system-setting) |
-| LI-STN-02-R10 | Setting | System Setting (LI-STN-02) | 기준 자료 변경 | 1 Language "현재 기준, English만 제공" | 디스크립션에 넣음: 7개 언어(영어, 한국어, 독일어, 포르투갈어, 스페인어, 이탈리아어, 프랑스어) 중 선택, 기본 English. 화면 예시 글자도 Language 목록에 7개 언어 | POL-COM-004 (2026-11-04 7개 언어 정정), 짝 TI-STN-02-R10 | 작업 중 (20261130-서보경-system-setting) |
 | LI-STN-03-01-02-01-R01 | Setting | Protocol Details (LI-STN-03-01-02-01) | 기준 자료 변경 | 오른쪽 패널 CID 칸 "LI-STN-03-01-02" | LI-STN-03-01-02-01 | IA | 대기 |
 | LI-STN-03-01-02-R01 | Setting | Pre-Treatment Protocol Setting (LI-STN-03-01-02) | 기준 자료 변경 | 오른쪽 패널 CID 칸 "LI-STN-03-01-01", 상세 이동 "[LI-STN-03-01-02]" | LI-STN-03-01-02, 상세는 LI-STN-03-01-02-01 | IA | 대기 |
 | LI-STN-03-01-R01 | Setting | Pre-Treatment Protocol (LI-STN-03-01) | 기준 자료 변경 | 상세 이동 "[LI-STN-03-01-01]", 5-2 Usage "[TI-STN-03-01-01] 화면에서" | LI-STN-03-01-02 (IA), T-IOS에서 설정한 값 | IA | 대기 |
@@ -710,13 +710,6 @@
 | TI-STN-01-R04 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 6-2 Allow Protocol Changes Before Test의 뜻이 디스크립션에 없음 | Run 준비의 Check Test Protocol 단계 표시 여부임을 디스크립션에 넣음 | POL-TST-001 규칙 8 | 대기 |
 | TI-STN-01-R05 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 7·8 "Service 계정" | User Type이 Service일 때만 (POL-ACC-001) | `glossary/terms.csv` | 대기 |
 | TI-STN-01-R06 | Setting | Policy Setting (TI-STN-01) | 점검 발견 | 작성자 "BREX", Ver 2.0이나 버전 메모 v2.1.14 있음 | 화면 정보 Ver를 최신으로 | Figma | 대기 |
-| TI-STN-02-R01 | Setting | System Setting (TI-STN-02) | 점검 발견 | 0 "데이터 백업, 복구"와 3~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | Figma 취소선, 버전 메모 v2.1.03 | 작업 중 (20261130-서보경-system-setting) |
-| TI-STN-02-R02 | Setting | System Setting (TI-STN-02) | 기준 자료 변경 | Languge, Seting, Cureca, Patial Running | Language, Setting, CURECA, Partial Running | 오타, `glossary/terms.csv` | 작업 중 (20261130-서보경-system-setting) |
-| TI-STN-02-R03 | Setting | System Setting (TI-STN-02) | 기준 자료 변경 | Session Timeout 기본 On/Off가 없음, Ready·Not Initialized일 때만 적용한다는 조건이 없음 | 기본 Off, 장비 통합 상태가 Ready·Not Initialized일 때만 적용 | POL-ACC-008 | 작업 중 (20261130-서보경-system-setting) |
-| TI-STN-02-R04 | Setting | System Setting (TI-STN-02) | 점검 발견 | "Automatically locks the system after a period of inactivity." (디스크립션은 자동 로그아웃) | 로그아웃 뜻으로 문구 정리 | 디스크립션 2 | 작업 중 (20261130-서보경-system-setting) |
-| TI-STN-02-R06 | Setting | System Setting (TI-STN-02) | 점검 발견 | 단위 "분" (한국어) | min 등 영어 표기 | `old-rules/language-set.md` | 작업 중 (20261130-서보경-system-setting) |
-| TI-STN-02-R07 | Setting | System Setting (TI-STN-02) | 점검 발견 | 6-2 "L only ... USB 저장 팝업" (T-IOS 화면에 L-IOS 동작) | T-IOS 동작만 남김 | 디스크립션 | 작업 중 (20261130-서보경-system-setting) |
-| TI-STN-02-R09 | Setting | System Setting (TI-STN-02) | 기준 자료 변경 | 6-2 [Export] "전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장" | 디스크립션에는 고른 기간의 Log를 내려받는다고만 적음. 파일 형식·구성은 정하지 않음 (Service User Type이 장비 파악에 쓰는 자료, 개발에서 묶어 내보냄) | POL-SYS-004 규칙 2 | 작업 중 (20261130-서보경-system-setting) |
 | TI-STN-03-01-01-R01 | Setting | Pre-Treatment Protocol Modify (TI-STN-03-01-01) | 기준 자료 변경 | [Delete] → Confirm_009 (System Setting에서는 Confirm_009가 로컬 드라이브 경고) | Confirm_009는 "Local Storage Detected"(로컬 드라이브 경고)라 삭제 확인에 맞지 않음. 삭제 확인 알럿 ID로 바꿈 | `alert/alert-catalog.csv` | 대기 |
 | TI-STN-03-01-01-R02 | Setting | Pre-Treatment Protocol Modify (TI-STN-03-01-01) | 기준 자료 변경 | SG protocol 삭제·이름 변경 불가가 디스크립션에 없음 | POL-TST-006 참조 | 8월 정책서 | 대기 |
 | TI-STN-03-01-02-01-M-R01 | Setting | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | 기준 자료 변경 | Process 최대 개수 "N개 (수정 필요)" | 최대 개수 정의 | 헌법 8조 | 대기 (확인 필요) |
@@ -759,11 +752,13 @@
 | TI-STA-01-01-R04 | Statistical Analysis | Test Count - Chart (TI-STA-01-01) | 점검 발견 | 3-3 제목 "데이터 뷰 영역(차트 or 테이블)"인데 Chart 화면 설명만 있음 | 제목 정리 | 디스크립션 | 대기 |
 | TI-STA-01-01-R05 | Statistical Analysis | Test Count - Chart (TI-STA-01-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-STA-01-01-R06 | Statistical Analysis | Test Count - Chart (TI-STA-01-01) | 기준 자료 변경 | 검사 건수 집계 기준이 없음 | 디스크립션에 넣음: 검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈 | POL-STA-004 정의 | 대기 |
+| TI-STA-01-01-R07 | Statistical Analysis | Test Count - Chart (TI-STA-01-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-01-02-R01 | Statistical Analysis | Test Count - Table (TI-STA-01-02) | 기준 자료 변경 | 2-2 "데이터가 0인 경우에도 0으로 노출", 2-3 "데이터가 없을 경우 ‘-’" (0과 데이터 없음의 구분이 적혀 있지 않음) | 디스크립션에 넣음: 실제 값이 0이면 0, 데이터가 없으면 '-'. 화면 예시 글자도 두 경우를 구분해 보여 줌 | POL-STA-003 규칙 6 | 대기 |
 | TI-STA-01-02-R02 | Statistical Analysis | Test Count - Table (TI-STA-01-02) | 점검 발견 | Filter Options(Date Range, Legend, View)와 Export 설명 없음 | TI-STA-01-01 5, 6과 같음을 적음 | 디스크립션 | 대기 |
 | TI-STA-01-02-R03 | Statistical Analysis | Test Count - Table (TI-STA-01-02) | 기준 자료 변경 | Figma 화면 이름 "Test Analytics _ Test Count", IA 이름 "Test Count - Table" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-01-02-R04 | Statistical Analysis | Test Count - Table (TI-STA-01-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-STA-01-02-R05 | Statistical Analysis | Test Count - Table (TI-STA-01-02) | 기준 자료 변경 | 검사 건수 집계 기준이 없음 | 디스크립션에 넣음: 검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈 | POL-STA-004 정의 | 대기 |
+| TI-STA-01-02-R06 | Statistical Analysis | Test Count - Table (TI-STA-01-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-02-01-R01 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 점검 발견 | 6 "Default : Test Count 선택"이 Test Ratio 화면에도 그대로 있음 | 메뉴 진입 기본값(Test Count)인지 화면별 선택 상태인지 구분해 씀 | 디스크립션 | 대기 |
 | TI-STA-02-01-R02 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 점검 발견 | 예시 숫자: Total 100%(368,950)인데 항목 건수 합계가 맞지 않음 (4,830 + 4,060 + …) | 예시 데이터 맞춤 | 화면 글자 | 대기 |
 | TI-STA-02-01-R03 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 점검 발견 | 6-2가 참조하는 Case 4(Legend 유형별)는 TI-STA-01/Case에 있고, TI-STA-02/Case에는 Case 2로 따로 있음 | 참조 케이스 정리 | 케이스 | 대기 |
@@ -771,10 +766,12 @@
 | TI-STA-02-01-R05 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-STA-02-01-R06 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 기준 자료 변경 | 2 비율 표기 "비율%(개별 건수)" | 디스크립션에 넣음: 비율은 반올림한 정수(%), 0% 초과 0.5% 미만은 "<1%", 실제 0건만 0%. 화면 예시 글자도 정수(%)로 | POL-STA-004 규칙 2 | 대기 |
 | TI-STA-02-01-R07 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 기준 자료 변경 | 검사 건수 집계 기준이 없음 | 디스크립션에 넣음: 검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈 | POL-STA-004 정의 | 대기 |
+| TI-STA-02-01-R08 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-02-02-R01 | Statistical Analysis | Test Ratio (%) - Table (TI-STA-02-02) | 기준 자료 변경 | 비율의 소수점 자리수와 반올림 기준이 없음 (예시는 소수점 첫째 자리, Total은 100%) | 디스크립션에 넣음: 비율은 소수점 아래를 반올림한 정수(%). 0%보다 크고 0.5%보다 작으면 "<1%", 실제 0건일 때만 0%. 화면 예시 글자도 정수(%)로 (예: 12%(4,830), <1%(3), 0%(0)). 디스크립션의 "0.0%(0)"은 "0%(0)"으로 | POL-STA-004 규칙 2 | 대기 |
 | TI-STA-02-02-R02 | Statistical Analysis | Test Ratio (%) - Table (TI-STA-02-02) | 기준 자료 변경 | Figma 화면 이름 "Test Analytics _ Test Ratio", IA 이름 "Test Ratio (%) - Table" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-02-02-R03 | Statistical Analysis | Test Ratio (%) - Table (TI-STA-02-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-STA-02-02-R04 | Statistical Analysis | Test Ratio (%) - Table (TI-STA-02-02) | 기준 자료 변경 | 검사 건수 집계 기준이 없음 | 디스크립션에 넣음: 검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈 | POL-STA-004 정의 | 대기 |
+| TI-STA-02-02-R05 | Statistical Analysis | Test Ratio (%) - Table (TI-STA-02-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-03-01-R01 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 기준 자료 변경 | 0 "평균 소요 시간(TAT)", 2 "누적 총 검사 소요 시간 합계", 3-2 "총 소요 시간 합계"가 서로 다름. 화면 예시 5.8 hour / 345,200건은 평균으로 보임 | 디스크립션에 넣음: Test TAT는 합계 지표임. "평균" 문구를 지우고 합계로 씀. 화면 예시 값도 합계로 보여 줌 | POL-STA-004 정의 | 대기 |
 | TI-STA-03-01-R02 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 점검 발견 | 6-2 "Chart 선택 시 누적 막대 그래프로 표출" (TI-STA-02-01에서 복사된 것으로 보임). 3-4는 꺾은선 + 세로 막대 | 3-4와 맞춤 | 디스크립션 | 대기 |
 | TI-STA-03-01-R03 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 점검 발견 | 화면 "Total Test Counts", 디스크립션 "Total Test Count" | Total Test Count | 화면 글자 | 대기 |
@@ -782,12 +779,14 @@
 | TI-STA-03-01-R05 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 기준 자료 변경 | Figma 화면 이름 "Test Analytics _ Test TAT", IA 이름 "Test TAT - Chart" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-03-01-R06 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-STA-03-01-R07 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 기준 자료 변경 | 검사 건수 집계 기준이 없음 | 디스크립션에 넣음: 검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈 | POL-STA-004 정의 | 대기 |
+| TI-STA-03-01-R08 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-03-02-R01 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 기준 자료 변경 | 0 "평균 소요 시간", 2·2-2 "소요 시간 합계"가 다름 (TI-STA-03-01 반영 대기 목록 1과 같음) | 디스크립션에 넣음: Test TAT는 합계 지표임. "평균" 문구를 지우고 합계로 씀. 화면 예시 값도 합계로 보여 줌 | POL-STA-004 정의 | 대기 |
 | TI-STA-03-02-R02 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 점검 발견 | Test TAT 행 예시 값이 2칸만 있음 (8.5, 5.2) | 예시 데이터 채움 | 화면 글자 | 대기 |
 | TI-STA-03-02-R03 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 기준 자료 변경 | Figma 화면 이름 "Test Analytics _ Test TAT", IA 이름 "Test TAT - Table" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-03-02-R04 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-STA-03-02-R05 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 기준 자료 변경 | 검사 건수 집계 기준이 없음 | 디스크립션에 넣음: 검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈 | POL-STA-004 정의 | 대기 |
 | TI-STA-03-02-R06 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 기준 자료 변경 | TAT 시작·끝 시점이 없음 | TI-STA-03-01 반영 대기 목록 4와 같음 (Sample Start ~ End Date/Time의 합계) | POL-STA-004 정의 | 대기 |
+| TI-STA-03-02-R07 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-04-01-R01 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 기준 자료 변경 | 단위가 "(Unit : USD)", 통화 기호 "$" 고정 | 디스크립션에 넣음: 단위와 통화 기호는 Cost Setting에서 고른 통화(KRW, USD, EUR, GBP)를 따름. KRW는 소수점을 보여 주지 않음. 화면 예시 글자도 고른 통화로 | POL-TST-003 규칙 1, POL-STA-004 정의 | 대기 |
 | TI-STA-04-01-R02 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 점검 발견 | 3-3 "선택 항목별 검사 건수 기반의 다중 꺾은선" (TI-STA-01-01에서 복사된 것으로 보임) | 평균 비용 기반 | 디스크립션 | 대기 |
 | TI-STA-04-01-R03 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 점검 발견 | 6-2 "Default : Product 탭 활성화"인데 화면에 Product / Sample Type 탭이 없음 | 탭 문구 지움 | 화면 글자 | 대기 |
@@ -797,11 +796,13 @@
 | TI-STA-04-01-R07 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 기준 자료 변경 | "Policy Setting > Cost Setting 메뉴" | Cost Setting은 Policy Setting 안의 Popup | POL-TST-003 정의 | 대기 |
 | TI-STA-04-01-R08 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 기준 자료 변경 | Figma 화면 이름 "Test Analytics _ Test Cost", 화면 타이틀 "Test Cost (Average)", IA 이름 "Avg. Test Cost - Chart" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-04-01-R09 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-04-01-R10 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-04-02-R01 | Statistical Analysis | Avg. Test Cost - Table (TI-STA-04-02) | 기준 자료 변경 | "(Unit : USD)", "통화 기호 $ 필수", "$0.00" | 디스크립션에 넣음: Cost Setting에서 고른 통화를 따름. KRW는 소수점 없이, 그 밖의 통화는 소수점 둘째 자리까지. 화면 예시 글자도 고른 통화로 | POL-TST-003 규칙 1, POL-STA-004 정의 | 대기 |
 | TI-STA-04-02-R02 | Statistical Analysis | Avg. Test Cost - Table (TI-STA-04-02) | 기준 자료 변경 | Ver 2.0으로 TI-STA-04-01 v2.1.14의 "단가 미설정 검사 항목 제외" 조건이 반영되지 않음 | 디스크립션에 넣음: Table에도 단가가 빠진 검사 항목을 빼고 Legend 칩을 비활성으로 보여 줌 | POL-STA-004 규칙 5 | 대기 |
 | TI-STA-04-02-R03 | Statistical Analysis | Avg. Test Cost - Table (TI-STA-04-02) | 다른 화면 파급 | Total 행 설명 없음 (Count·Ratio Table에는 있음) | 평균 비용 표에 Total 행이 없는 것이 맞는지 확인 | TI-STA-01-02 2-3 | 대기 (확인 필요) |
 | TI-STA-04-02-R04 | Statistical Analysis | Avg. Test Cost - Table (TI-STA-04-02) | 기준 자료 변경 | Figma 화면 이름 "Test Analytics _ Test Cost", IA 이름 "Avg. Test Cost - Table" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-04-02-R05 | Statistical Analysis | Avg. Test Cost - Table (TI-STA-04-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-04-02-R06 | Statistical Analysis | Avg. Test Cost - Table (TI-STA-04-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-05-01-R01 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | IA에서 TI-STA-05는 Test Forecasting인데 Run-time이 TI-STA-05-01·05-02로 그 아래 번호를 씀. 디스크립션 "TI-STA-05_Skeleton"도 같은 번호 | Test Forecasting이 TI-STA-09로 바뀌므로 Run-time CID(TI-STA-05-01·05-02)는 그대로 둠 | `ia/change-requests.md` 2 | 대기 |
 | TI-STA-05-01-R02 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | Figma 경로 "Statistical Analysis > Instrument", IA 경로 "Statistical Analysis > Test Analytics > Instrument Run-time - Chart" | 메뉴 구조는 Statistical Analysis > Test Analytics / Instrument / Inventory / Event (Figma 기준). IA 수정 요청함 | `ia/change-requests.md` 1, POL-STA-001 규칙 1 | 대기 |
 | TI-STA-05-01-R03 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | 산출식 "상태가 Running 중인 시간의 총합"만 있음. 표시 단위(분 버림), 집계 대상(Module, Device) 없음 | POL-EQP-005 규칙 1, 4와 맞춤 | POL-EQP-005 | 대기 |
@@ -811,11 +812,13 @@
 | TI-STA-05-01-R07 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | 2 Segmented Control에 "첫번째 탭" | 첫 번째 항목 (Tab과 Segment Control 구분) | `glossary/terms.csv` Tab | 대기 |
 | TI-STA-05-01-R08 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | Figma 화면 이름 "Statistical Analysis", IA 이름 "Instrument Run-time - Chart" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-05-01-R09 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-05-01-R10 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-05-02-R01 | Statistical Analysis | Instrument Run-time - Table (TI-STA-05-02) | 기준 자료 변경 | TI-STA-05(Test Forecasting)와 CID 계층이 겹침, Figma 경로와 IA 경로가 다름 | TI-STA-05-01 반영 대기 목록 1, 2와 같음 | `ia/change-requests.md` 1·2 | 대기 |
 | TI-STA-05-02-R02 | Statistical Analysis | Instrument Run-time - Table (TI-STA-05-02) | 점검 발견 | Tab, Date Range, Legend, Export 설명 없음 | TI-STA-05-01 1, 2, 4, 5, 6과 같음을 적음 | 디스크립션 | 대기 |
 | TI-STA-05-02-R03 | Statistical Analysis | Instrument Run-time - Table (TI-STA-05-02) | 기준 자료 변경 | 셀 값의 표시 단위(시간, 분 버림)가 없음 | POL-EQP-005 규칙 4와 맞춤 | POL-EQP-005 | 대기 |
 | TI-STA-05-02-R04 | Statistical Analysis | Instrument Run-time - Table (TI-STA-05-02) | 기준 자료 변경 | "Consumable Storage(1)" 등 이름과 번호 붙여 씀 (다른 프레임) | Consumable Storage (1) | `glossary/terms.csv` Module | 대기 |
 | TI-STA-05-02-R05 | Statistical Analysis | Instrument Run-time - Table (TI-STA-05-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-05-02-R06 | Statistical Analysis | Instrument Run-time - Table (TI-STA-05-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-05-R01 | Statistical Analysis | Test Forecasting (TI-STA-05) | 점검 발견 | 화면 "Forcasted Test" | Forecasted Test | 오타 | 대기 |
 | TI-STA-05-R02 | Statistical Analysis | Test Forecasting (TI-STA-05) | 점검 발견 | 1 "오늘 포한" | 오늘 포함 | 오타 | 대기 |
 | TI-STA-05-R03 | Statistical Analysis | Test Forecasting (TI-STA-05) | 기준 자료 변경 | 2 Weeks 선택 시 "15일 미래 데이터 예측" (2주는 14일) | 디스크립션에 넣음: 2 Weeks는 15일 예측이 맞음 (툴팁 "15d" 유지) | POL-STA-005 규칙 7 | 대기 |
@@ -833,6 +836,7 @@
 | TI-STA-06-01-R08 | Statistical Analysis | Instrument Error Rate - Chart (TI-STA-06-01) | 기준 자료 변경 | 차트 범례 "Consumable / Storage(1)" (줄바꿈), "Consumable Storage(1)" | Consumable Storage (1) | `glossary/terms.csv` Module | 대기 |
 | TI-STA-06-01-R09 | Statistical Analysis | Instrument Error Rate - Chart (TI-STA-06-01) | 기준 자료 변경 | "장비 별", "에러율" | Module / Unit, Error Rate | `glossary/terms.csv`, `glossary/glossary.md` "문서 언어" | 대기 |
 | TI-STA-06-01-R10 | Statistical Analysis | Instrument Error Rate - Chart (TI-STA-06-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-06-01-R11 | Statistical Analysis | Instrument Error Rate - Chart (TI-STA-06-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-06-02-R01 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 점검 발견 | 1 "누적 가동 시간 각각 표출" (TI-STA-05-02에서 복사된 것으로 보임) | 누적 Error Rate | 디스크립션 | 대기 |
 | TI-STA-06-02-R02 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 점검 발견 | 2 "가동율 단위 정보 (Unit : %)" | Error Rate 단위 정보 | 디스크립션 | 대기 |
 | TI-STA-06-02-R03 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 기준 자료 변경 | 2-3 Total 행의 계산(비율을 합할 수 없음)이 정의되지 않음 | 디스크립션에 넣음: 표는 선택한 조회 기간 동안 Legend 항목별 누적 Error Rate를 보여 줌. Total 행은 비율을 더하지 않고, 선택한 Module 전체의 실패 횟수 합 ÷ 전체 횟수 합 × 100으로 계산함. 화면 예시 Total 값도 이 방식으로 | POL-STA-006 규칙 9 | 대기 |
@@ -840,6 +844,7 @@
 | TI-STA-06-02-R05 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 기준 자료 변경 | "Consumable Storage(1)" | Consumable Storage (1) | `glossary/terms.csv` Module | 대기 |
 | TI-STA-06-02-R06 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 기준 자료 변경 | TI-STA-05(Test Forecasting)와 CID 계층이 겹침, Figma 경로와 IA 경로가 다름 | TI-STA-05-01 반영 대기 목록 1, 2와 같음 | `ia/change-requests.md` 1·2 | 대기 |
 | TI-STA-06-02-R07 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-06-02-R08 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-07-01-R01 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 기준 자료 변경 | IA 화면 이름 "소모품 및 시약 사용량 - Chart" (한국어), 화면 타이틀 "Usage & Cost Trend", Figma 화면 이름 "Statistical Analysis" | IA 중메뉴 이름을 Inventory로, 화면 이름은 Usage & Cost Trend - Chart로 (Figma 기준). IA 수정 요청함 | `ia/change-requests.md` 3 | 대기 |
 | TI-STA-07-01-R02 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 기준 자료 변경 | Figma 경로 "Statistical Analysis > Inventory", IA는 Test Analytics 아래 | 메뉴 구조는 Statistical Analysis > Test Analytics / Instrument / Inventory / Event (Figma 기준). IA 수정 요청함 | `ia/change-requests.md` 1, POL-STA-001 규칙 1 | 대기 |
 | TI-STA-07-01-R03 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 기준 자료 변경 | "(Unit : USD)" 고정 | Cost Setting에서 고른 통화를 따름 | POL-TST-003 규칙 1 | 대기 |
@@ -852,12 +857,14 @@
 | TI-STA-07-01-R10 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 기준 자료 변경 | "TI-STA-05_Skeleton" 참조 (TI-STA-05는 Test Forecasting) | Skeleton 프레임 CID 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-07-01-R11 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 기준 자료 변경 | "소모품/시약", "첫번째 소모품" | Consumable / Reagent | `glossary/terms.csv` | 대기 |
 | TI-STA-07-01-R12 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-07-01-R13 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-07-02-R01 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 기준 자료 변경 | IA 화면 이름 "소모품 및 시약 사용량 - Table" (한국어) | TI-STA-07-01 반영 대기 목록 1과 같음 (Usage & Cost Trend - Table) | `ia/change-requests.md` 3 | 대기 |
 | TI-STA-07-02-R02 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 다른 화면 파급 | Ver 2.1.03으로 TI-STA-07-01 v2.1.14의 Cost Setting 노출 조건이 반영되지 않음 | Table 화면에도 같은 조건을 적음 | TI-STA-07-01 5 | 대기 |
 | TI-STA-07-02-R03 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 기준 자료 변경 | "(Unit : count, USD)", "$" 고정 | Cost Setting에서 고른 통화를 따름 | POL-TST-003 규칙 1 | 대기 |
 | TI-STA-07-02-R04 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 점검 발견 | Legend, Date Range, Export 설명 없음 | TI-STA-07-01 4, 5, 6과 같음을 적음 | 디스크립션 | 대기 |
 | TI-STA-07-02-R05 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 기준 자료 변경 | "(Unit : count)"인데 값은 "sets(ea)" | TI-STA-07-01 반영 대기 목록 6과 같음 | POL-STA-006 규칙 8 | 대기 |
 | TI-STA-07-02-R06 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-07-02-R07 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-08-01-R01 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 기준 자료 변경 | IA 화면 이름 "Event 통계 - Chart" (한국어), 화면 타이틀 "Event Trend", Figma 화면 이름 "Statistical Analysis" | IA 화면 이름을 Event Trend - Chart로 (Figma 기준). IA 수정 요청함 | `ia/change-requests.md` 4 | 대기 |
 | TI-STA-08-01-R02 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 기준 자료 변경 | Figma 경로 "Statistical Analysis > Event", IA는 Test Analytics 아래 | 메뉴 구조는 Statistical Analysis > Test Analytics / Instrument / Inventory / Event (Figma 기준). IA 수정 요청함 | `ia/change-requests.md` 1, POL-STA-001 규칙 1 | 대기 |
 | TI-STA-08-01-R03 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 기준 자료 변경 | 산출식이 Error·Warning 총합만 있음. Event Level(Error / Warning)로 나눠 보는 필터가 없고, Event Status(Open / Closed)와 무관하게 세는지 적혀 있지 않음 | 디스크립션에 넣음: Event Status(Open, Closed)와 관계없이 세고, Error와 Warning은 나누지 않고 합계로 보여 줌 | POL-STA-006 정의·규칙 5 | 대기 |
@@ -866,11 +873,13 @@
 | TI-STA-08-01-R06 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 기준 자료 변경 | 다른 프레임 "Consumable Storage(1)" | Consumable Storage (1) | `glossary/terms.csv` Module | 대기 |
 | TI-STA-08-01-R07 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 기준 자료 변경 | "TI-STA-05_Skeleton" 참조 (TI-STA-05는 Test Forecasting) | Skeleton 프레임 CID 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-08-01-R08 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-08-01-R09 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-08-02-R01 | Statistical Analysis | Event 통계 - Table (TI-STA-08-02) | 기준 자료 변경 | IA 화면 이름 "Event 통계 - Table" (한국어) | TI-STA-08-01 반영 대기 목록 1과 같음 (Event Trend - Table) | `ia/change-requests.md` 4 | 대기 |
 | TI-STA-08-02-R02 | Statistical Analysis | Event 통계 - Table (TI-STA-08-02) | 기준 자료 변경 | 집계 기준(Event Level·Status, Module 없는 Event) | TI-STA-08-01 반영 대기 목록 3, 4와 같음 | POL-STA-006 정의·규칙 5 | 대기 |
 | TI-STA-08-02-R03 | Statistical Analysis | Event 통계 - Table (TI-STA-08-02) | 점검 발견 | Legend, Date Range, Export 설명 없음 | TI-STA-08-01 4, 5, 6과 같음을 적음 | 디스크립션 | 대기 |
 | TI-STA-08-02-R04 | Statistical Analysis | Event 통계 - Table (TI-STA-08-02) | 기준 자료 변경 | 다른 프레임 "Consumable Storage(1)" | Consumable Storage (1) | `glossary/terms.csv` Module | 대기 |
 | TI-STA-08-02-R05 | Statistical Analysis | Event 통계 - Table (TI-STA-08-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-08-02-R06 | Statistical Analysis | Event 통계 - Table (TI-STA-08-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | LI-TMG-01-R01 | Test Management | Test Order (LI-TMG-01) | 점검 발견 | 4 ".CVS" | .CSV | 오타 | 대기 |
 | LI-TMG-01-R02 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 4 [Import]·[Export]: L-IOS는 ".CVS 파일, COMM-5-j(4/4) 팝업", T-IOS는 "OS 파일함, 엑셀파일". IA는 짝 화면 동일 | Export 파일 형식은 .csv, 저장 방법은 T-IOS OS 파일 탐색기 / L-IOS 경로·USB Popup (POL-COM-006). Import는 .csv와 엑셀을 모두 받음 (고객 논의 CA-0008) | POL-COM-006 규칙 5 | 대기 |
 | LI-TMG-01-R03 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 2-1 Start Date/Time "Prep 장비에서 바코드 찍은 시간" | 어느 Module인지 표준어로 | `glossary/terms.csv` Prep 시스템, Module | 대기 (확인 필요) |
@@ -891,6 +900,7 @@
 | TI-TMG-01-R06 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 2 정의 "응급 서랍을 통해 도킹" | 표준어(STAT Storage, Drawer)로 | `glossary/terms.csv` Drawer, `glossary/module-units.csv` | 대기 |
 | TI-TMG-01-R07 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 2 정의는 "도킹된 상태의 검체 리스트"인데 Status 필터·예시에 Ordered(검사 시작 전)가 있음 | 목록 대상(접수 전체인지, 도킹된 것만인지) 확인 | `glossary/status-values.csv` Sample 상태 | 대기 (확인 필요) |
 | TI-TMG-01-R08 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-TMG-01-R09 | Test Management | Test Order (TI-TMG-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-TMG-02-R01 | Test Management | Test Status (TI-TMG-02) | 점검 발견 | 1·3 케이스 참조가 "LI-TMG-02/Case" | TI-TMG-02/Case | 케이스 프레임 이름 | 대기 |
 | TI-TMG-02-R02 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 1 "Patial Running" | Partial Running | `glossary/terms.csv` | 대기 |
 | TI-TMG-02-R03 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 화면 글자 "Not tested" (디스크립션은 Not Tested) | Not Tested | `glossary/terms.csv` | 대기 |
