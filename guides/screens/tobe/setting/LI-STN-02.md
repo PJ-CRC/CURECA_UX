@@ -11,8 +11,13 @@ author: 서보경
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin]
 policies: [POL-ACC-008, POL-SYS-004 · DS-0021, POL-COM-004 · DS-0020]
-basis:
+basis: 2026-11-30 17:05 · history 7f2c0456f
 basis_versions:
+  rules: CURECA 작업규칙 @2026-11-30 16:57
+  policy: 정책서 @2026-11-30 16:37
+  glossary: 기준데이터 @2026-11-30 14:36
+  screens: 화면 정의서 @2026-11-30 16:54
+  common_ux: Common UX (common-ux/comm-index.md) @2026-11-30 13:19
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4253-11
 ---
@@ -212,31 +217,31 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| System Setting | 화면 제목 | |
-| General | 화면 General 영역 제목 | |
-| Language | 화면 1 · 케이스 Case 1-1 | |
+| System Setting | 화면 제목 | LID-STN-168 |
+| General | 화면 General 영역 제목 | LID-STN-197 |
+| Language | 화면 1 · 케이스 Case 1-1 | LID-STN-170 |
 | Deutsch | 디스크립션 1 · 케이스 Case 1-1 | |
-| English | 화면 1 · 디스크립션 1 | |
+| English | 화면 1 · 디스크립션 1 | LID-STN-171 |
 | Español | 디스크립션 1 | |
 | Français | 디스크립션 1 | |
 | Italiano | 디스크립션 1 | |
 | Português | 디스크립션 1 | |
 | 한국어 | 디스크립션 1 | |
-| Session Timeout | 화면 2 | |
-| On | 화면 2 | |
-| Off | 화면 2 | |
+| Session Timeout | 화면 2 | LID-STN-172 |
+| On | 화면 2 | LID-STN-070 |
+| Off | 화면 2 | LID-STN-071 |
 | {n} min | 화면 2-1 (n = 60) | |
 | *Automatically logs out after a period of inactivity. | 화면 2 안내 문구 · 디스크립션 2 | LID-STN-174 |
-| Export / Import Location | 화면 3 | |
-| Path: | 화면 3-1 | |
+| Export / Import Location | 화면 3 | LID-STN-175 |
+| Path: | 화면 3-1 | LID-STN-176 |
 | Enter or select a folder path | 디스크립션 3-1 (Placeholder) | |
-| *Please configure a network location for importing and exporting files. Saving to local drives (such as C: or D:) is not recommended. | 화면 3 안내 문구 | |
-| Save | 화면 7 · 케이스 Case 1-1 | |
-| Log Management | 화면 6 | |
-| Log Date Range | 화면 6-1 | |
-| Export | 화면 6-2 | |
-| *Export system activity and error logs for the selected period, including device status, test and Event history, inventory usage, detailed error information, and login/logout activity. | 화면 6 안내 문구 | |
-| Settings have been saved. | 케이스 Case 1-1 (Toast_003) | |
+| *Please configure a network location for importing and exporting files. Saving to local drives (such as C: or D:) is not recommended. | 화면 3 안내 문구 | LID-STN-177 |
+| Save | 화면 7 · 케이스 Case 1-1 | LID-STN-022 |
+| Log Management | 화면 6 | LID-STN-185 |
+| Log Date Range | 화면 6-1 | LID-STN-186 |
+| Export | 화면 6-2 | LID-EVT-023 |
+| *Export system activity and error logs for the selected period, including device status, test and Event history, inventory usage, detailed error information, and login/logout activity. | 화면 6 안내 문구 | LID-STN-187 |
+| Settings have been saved. | 케이스 Case 1-1 (Toast_003) | LID-STN-224 |
 | Restart to apply the language? | 케이스 Case 1-1 (Confirm_032) | |
 | The new language will be applied after L-IOS restarts. You can restart now or later. | 케이스 Case 1-1 (Confirm_032) | |
 | Later | 케이스 Case 1-1 (Confirm_032) | |

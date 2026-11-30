@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4195-35118 (UX AI TEST 「System Setting_tobe(작업중)」 페이지)
 test: false
 basis_start: 2026-11-30 15:07 · history b3a00cfc
-basis:
+basis: 2026-11-30 17:05 · history 7f2c0456f
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-11-30 16:57
+  policy: 정책서 @2026-11-30 16:37
+  glossary: 기준데이터 @2026-11-30 14:36
+  screens: 화면 정의서 @2026-11-30 16:54
+  common_ux: Common UX (common-ux/comm-index.md) @2026-11-30 13:19
 started: 2026-11-30
 ---
 # 작업 기록: System Setting 화면을 System Setting_asis 기준으로 System Setting_tobe 페이지에 다시 그림
@@ -26,10 +26,10 @@ started: 2026-11-30
 | 1. 시작 · 요건 정의 | 2026-11-30 | 요청자 확인 (2026-11-30) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-11-30 | 요청자 확인 (2026-11-30) | 논의 대상 DS-0019 · DS-0020 · DS-0021 만듦, Q1 ~ Q8 · C1 ~ C8 |
 | 3. 화면 설계 | 2026-11-30 | 기계 검사 통과 (2026-11-30) | 질문 대기 Q1 ~ Q4 · Q8, 변경 확인 C1 ~ C7 · C9 (C8 · C10 · C11은 3단계에서 맞음) |
-| 4. 수정 · 확인 | | | |
+| 4. 수정 · 확인 | 2026-11-30 | 통과 (2026-11-30) | UX 확정 (2026-11-30) · 내부 검토 반영 (요청자 서보경 R003 답, 고객 UX 검토 없이 확정) · UI 확정 해당 없음 (UI 작업 대상 아님, 케이스 3) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록 모두 반영 · 기계 검사 통과, 절차 2 검토 질의 1 반영함 (C18 ~ C21), UX 확정 여부 · UI 작업 줄 답 기다림 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 2 · 3 / 작업 기록 "질문 대기" · "변경 확인" · "검토 질의" · "요건 목록" 요건 1)
+이어서 작업할 곳: 5단계 · 완료
 
 ## 요청
 
@@ -43,7 +43,7 @@ started: 2026-11-30
 - 요청 상태: 최초
 - 경로 분기 기준 (근거) · 읽는 강도: 8 옮겨 다시 그림 (케이스 3) (요청 글 "옮겨줘", 바꾸는 요건 없음) · 케이스 3 (다시 그리기)
 - 지나가는 단계: 1 → 2 → 3 → 4 → 5
-- UI 작업: 대상 아님 (케이스 3 기본값, 다시 그리며 바뀐 곳이 생기면 4단계 UX 확정 때 다시 정함)
+- UI 작업: 대상 아님 (확정 2026-11-30, 서보경: UX 확정 때 Q2 "대상 아님". 화면 표기 글자는 바뀌었으나 요청자가 대상 아님으로 정함)
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
@@ -274,6 +274,37 @@ started: 2026-11-30
 | 1 | 2026-11-30 | 요청자 (Workbench R003 답) | "취소선들은 삭제해주고, 빨간 글씨도 제거해줘. L-IOS는 3-2에서 「(예, C:\, D:\ 기타 Local Disk 경로)」 이 내역은 제거해도 될거 같아. 7-3내용은 7번에 포함되어 있는 것 같은데, 제거해주면 되고, 밑에 케이스도 제거해줘 / T-IOS는 우선 번호 1번부터 다시 매겨줄래? … 최종적으로 빨간 글씨도 제거해주면 될거 같아" | TI-STN-02 전체 · LI-STN-02 #3-2 · #7 · #7-3 · Case 1-2 | 고침 (C18 · C19 · C20 · C21) | 2026-11-30 |
 
 ## 언어셋
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 변경 | TI-STN-02 화면 1 · LI-STN-02 화면 2 안내 문구 | LID-STN-174 | * Automatically locks the system after a period of inactivity. → *Automatically logs out after a period of inactivity. | O | 없음 |
+| 변경 | TI-STN-02 화면 1-1 · LI-STN-02 화면 2-1 ({n} min) | LID-STN-173 | minutes → min | - (단위) | 없음 |
+| 신규 | LI-STN-02 화면 1 · 케이스 Case 1-1 | LID-STN-170 | Language (기존 화면 Languge) | O | 있음 (LID-STN-170) |
+| 제거 | TI-STN-02 (DB 비고: 필드 레이블) | LID-STN-170 | Language | - (제거) | 있음 |
+| 신규 | LI-STN-02 디스크립션 3-1 (Placeholder) | | Enter or select a folder path | O | 없음 |
+| DB 맞춤 (제거) | TI-STN-02 (DB 비고: Language 옵션 값) | LID-STN-171 | English | - (제거) | 있음 |
+| DB 맞춤 (표기) | LI-STN-02 화면 3 안내 문구 | LID-STN-177 | * Please configure a network location … → *Please configure a network location … (표기 규칙) | O | 있음 |
+| DB 맞춤 (표기) | TI-STN-02 화면 2 · LI-STN-02 화면 6 안내 문구 | LID-STN-187 | * Export system activity … → *Export system activity … (표기 규칙) | O | 있음 |
+| DB 맞춤 (추가) | LI-STN-02 디스크립션 1 (Language 목록) | | Deutsch · Español · Français · Italiano · Português · 한국어 | - (언어 이름은 그 언어 표기 그대로) | 없음 |
+| DB 맞춤 (추가) | LI-STN-02 케이스 Case 1-1 (Confirm_032) | | Restart to apply the language? | O | 없음 |
+| DB 맞춤 (추가) | LI-STN-02 케이스 Case 1-1 (Confirm_032) | | The new language will be applied after L-IOS restarts. You can restart now or later. | O | 없음 |
+| DB 맞춤 (추가) | LI-STN-02 케이스 Case 1-1 (Confirm_032) | | Later | O | 없음 |
+| DB 맞춤 (추가) | LI-STN-02 케이스 Case 1-1 (Confirm_032) | | Restart Now | O | 없음 |
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| *Automatically logs out after a period of inactivity. | txt | *Automatische Abmeldung nach einer Zeit der Inaktivität. | *Termina a sessão automaticamente após um período de inatividade. | *Cierra la sesión automáticamente tras un período de inactividad. | *Disconnette automaticamente dopo un periodo di inattività. | *Déconnexion automatique après une période d'inactivité. | AI 번역 | PT |
+| min | txt | - | - | - | - | - | AI 번역 | - |
+| Enter or select a folder path | txt | Ordnerpfad eingeben oder auswählen | Introduza ou selecione o caminho da pasta | Introduzca o seleccione la ruta de la carpeta | Inserisci o seleziona il percorso della cartella | Saisissez ou sélectionnez le chemin du dossier | AI 번역 | IT |
+| Deutsch · Español · Français · Italiano · Português · 한국어 | txt | - | - | - | - | - | AI 번역 | - |
+| Restart to apply the language? | txt | Neu starten, um die Sprache anzuwenden? | Reiniciar para aplicar o idioma? | ¿Reiniciar para aplicar el idioma? | Riavviare per applicare la lingua? | Redémarrer pour appliquer la langue ? | AI 번역 | DE |
+| The new language will be applied after L-IOS restarts. You can restart now or later. | txt | Die neue Sprache wird nach dem Neustart von L-IOS übernommen. Sie können jetzt oder später neu starten. | O novo idioma será aplicado após o reinício do L-IOS. Pode reiniciar agora ou mais tarde. | El nuevo idioma se aplicará después de reiniciar L-IOS. Puede reiniciar ahora o más tarde. | La nuova lingua verrà applicata dopo il riavvio di L-IOS. Puoi riavviare ora o più tardi. | La nouvelle langue sera appliquée après le redémarrage de L-IOS. Vous pouvez redémarrer maintenant ou plus tard. | AI 번역 | FR |
+| Later | btn | Später | Mais tarde | Más tarde | Più tardi | Plus tard | AI 번역 | PT |
+| Restart Now | btn | Jetzt neu starten | Reiniciar agora | Reiniciar ahora | Riavvia ora | Redémarrer maintenant | AI 번역 | FR |
+
+- UI팀에 넘길 것: 만들지 않음 (요건 1 UI 작업 대상 아님, 케이스 3). 언어셋 DB는 5단계에서 고침
 
 ## 요청자 확인
 

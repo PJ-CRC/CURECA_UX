@@ -11,8 +11,13 @@ author: 서보경
 client_mode: []
 user_type: [Service, Admin]
 policies: [POL-ACC-008, POL-SYS-004 · DS-0019, POL-COM-006 · DS-0019]
-basis:
+basis: 2026-11-30 17:05 · history 7f2c0456f
 basis_versions:
+  rules: CURECA 작업규칙 @2026-11-30 16:57
+  policy: 정책서 @2026-11-30 16:37
+  glossary: 기준데이터 @2026-11-30 14:36
+  screens: 화면 정의서 @2026-11-30 16:54
+  common_ux: Common UX (common-ux/comm-index.md) @2026-11-30 13:19
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4253-6
 ---
@@ -126,15 +131,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| System Setting | 화면 제목 | |
-| General | 화면 General 영역 제목 | |
-| Session Timeout | 화면 1 | |
-| On | 화면 1 | |
-| Off | 화면 1 | |
+| System Setting | 화면 제목 | LID-STN-168 |
+| General | 화면 General 영역 제목 | LID-STN-197 |
+| Session Timeout | 화면 1 | LID-STN-172 |
+| On | 화면 1 | LID-STN-070 |
+| Off | 화면 1 | LID-STN-071 |
 | {n} min | 화면 1-1 (n = 60) | |
 | *Automatically logs out after a period of inactivity. | 화면 1 안내 문구 · 디스크립션 1 | LID-STN-174 |
-| Save | 화면 3 | |
-| Log Management | 화면 2 | |
-| Log Date Range | 화면 2-1 | |
-| Export | 화면 2-2 | |
-| *Export system activity and error logs for the selected period, including device status, test and Event history, inventory usage, detailed error information, and login/logout activity. | 화면 2 안내 문구 | |
+| Save | 화면 3 | LID-STN-022 |
+| Log Management | 화면 2 | LID-STN-185 |
+| Log Date Range | 화면 2-1 | LID-STN-186 |
+| Export | 화면 2-2 | LID-EVT-023 |
+| *Export system activity and error logs for the selected period, including device status, test and Event history, inventory usage, detailed error information, and login/logout activity. | 화면 2 안내 문구 | LID-STN-187 |
