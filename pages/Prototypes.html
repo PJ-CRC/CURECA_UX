@@ -205,7 +205,7 @@ a.pcard:hover{border-color:var(--accent)}
       return Promise.all(Object.keys(keys).filter(function(k){ return !SHOTS[k]; }).map(function(k){ return getJ('projects/' + k + '/shots_meta.json').then(function(m){ SHOTS[k] = m; }, function(){ SHOTS[k] = {}; }); }));
     }).then(render, function(){ setSrv(false); });
   }
-  function setSrv(on){ online = on; $('srv').textContent = on ? '로컬 서버 연결됨' : '서버 없음'; $('srv').className = 'badge ' + (on ? 'on' : 'off'); }
+  function setSrv(on){ online = on; $('srv').textContent = on ? '서버 연결됨' : '서버 없음'; $('srv').className = 'badge ' + (on ? 'on' : 'off'); }
 
   /* ── 새 프로토타입: 페이지를 고르면 화면 목록을 골라 둔다(2026-11-12) ──
      페이지 하나 = 메뉴 하나. 프레임 이름으로 나눠 미리 체크하고, 사람이 확인해 빼거나 더한 뒤 요청한다

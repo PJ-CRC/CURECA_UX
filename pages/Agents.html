@@ -53,6 +53,24 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
 .k-error{color:var(--red)} .k-limit{color:var(--warn)} .k-stop,.k-start{color:var(--ink-2)}
 .empty{padding:28px;text-align:center;color:var(--ink-3)}
 .note{font-size:12.5px;color:var(--ink-3);margin:14px 0 0}
+/* 개발 요청(2026-11-30) */
+.dr{margin:0 0 28px}
+.dr h2,.sec-h{font-size:15px;font-weight:800;color:var(--ink);margin:0}
+.sec-h{margin:0 0 8px}
+.cnt{display:inline-block;min-width:20px;padding:0 7px;margin-left:4px;border-radius:999px;background:var(--red-soft);color:var(--red);font-size:12px;text-align:center}
+.cnt:empty{display:none}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);cursor:pointer}
+.dr-list{display:grid;gap:10px}
+.dr-it{border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface);padding:14px 16px}
+.dr-it.done{opacity:.7}
+.dr-top{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.dr-top b{font-size:14px;flex:1;min-width:200px}
+.dr-meta{font-size:12px;color:var(--ink-3);margin:2px 0 8px}
+.dr-it h3{font-size:12px;font-weight:700;color:var(--ink-3);margin:10px 0 2px}
+.dr-it pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13px/1.6 inherit;font-family:inherit}
+.dr-files{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink-2)}
+.dr-act{display:flex;gap:6px}
+.dr-reply{margin-top:8px;font-size:12.5px;color:var(--ink-2)}
 @media (max-width:560px){ .det li{grid-template-columns:1fr;gap:0} tr.det td{padding-left:16px} }
 @media (prefers-reduced-motion:reduce){ .pc-tg svg{transition:none} }
 </style>
@@ -72,6 +90,12 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
 </nav>
 <main class="app-wrap">
   <header class="app-head"><div class="app-head-t"><h1>감시 상태</h1><p>작업자 PC마다 백그라운드 감시(Claude)가 살아 있는지, 최근 7일의 처리 · 끊김 · 오류를 봅니다. 이 PC(개발 PC)에서만 보입니다.</p></div></header>
+  <section class="dr" aria-labelledby="drH">
+    <div class="bar"><h2 id="drH">개발 요청 <span class="cnt" id="drCnt"></span></h2><span class="sp"></span><label class="chk"><input type="checkbox" id="drAll"> 처리한 것도 보기</label></div>
+    <div id="drList" class="dr-list"><p class="empty">불러오는 중…</p></div>
+    <p class="note">다른 PC의 Claude는 프로그램 · 규칙 파일(node · pages · docs/claude · CLAUDE.md · tools)을 고치지 않고, 고칠 내용을 여기에 남깁니다. 여기서 고치고 배포한 뒤 「반영함」으로 표시하세요.</p>
+  </section>
+  <h2 class="sec-h">PC별 감시</h2>
   <div class="bar"><span id="when" role="status"></span><span class="sp"></span><button class="btn" type="button" id="reload">새로 보기</button></div>
   <div class="tbl-scroll"><table>
     <thead><tr><th scope="col">PC · 작업자</th><th scope="col">감시</th><th scope="col">마지막 소식</th><th scope="col">버전</th><th scope="col">Claude</th><th scope="col">최근 문제</th></tr></thead>
@@ -121,7 +145,7 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
   }
   function load(){
     return fetch('/api/agents', { cache: 'no-store' }).then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || r.status); return d; }); })
-      .then(function(d){ D = d; $('srv').textContent = '로컬 서버 연결됨'; $('srv').className = 'badge on'; render(); })
+      .then(function(d){ D = d; $('srv').textContent = '서버 연결됨'; $('srv').className = 'badge on'; render(); })
       .catch(function(e){ $('rows').innerHTML = '<tr><td colspan="6" class="empty">' + esc(e.message || '불러오지 못했습니다.') + '</td></tr>'; $('when').textContent = ''; });
   }
   $('rows').addEventListener('click', function(e){
@@ -129,8 +153,42 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
     if (OPEN[k]) delete OPEN[k]; else OPEN[k] = 1; render();
     var nb = $('rows').querySelector('.pc-tg[data-pc="' + k + '"]'); if (nb) nb.focus();
   });
-  $('reload').addEventListener('click', load);
-  load(); setInterval(function(){ if (!document.hidden) load(); }, 30000);
+  /* 개발 요청(2026-11-30): 다른 PC Claude가 남긴 「고칠 내용」. 열림이 위, 처리한 것은 고르면 보임 */
+  var DR = [];
+  var DRST = { '열림': 'warn', '반영함': 'ok', '안 함': 'wait' };
+  function drRender(){
+    var all = $('drAll').checked, open = DR.filter(function(x){ return x.status === '열림'; }), L = all ? DR : open;
+    $('drCnt').textContent = open.length ? open.length : '';
+    $('drList').innerHTML = L.length ? L.map(function(x){
+      var done = x.status !== '열림';
+      return '<article class="dr-it' + (done ? ' done' : '') + '"><div class="dr-top"><b>' + esc(x.title) + '</b><span class="st ' + (DRST[x.status] || 'wait') + '">' + esc(x.status) + '</span>' +
+        '<span class="dr-act">' + (done ? '<button class="btn" type="button" data-dr="' + esc(x.id) + '" data-st="열림">다시 열기</button>'
+          : '<button class="btn" type="button" data-dr="' + esc(x.id) + '" data-st="반영함">반영함</button><button class="btn" type="button" data-dr="' + esc(x.id) + '" data-st="안 함">안 함</button>') + '</span></div>' +
+        '<p class="dr-meta">' + esc(x.pc) + ' · ' + esc(x.user || '이름 없음') + ' · ' + (x.os === 'mac' ? '맥' : '윈도우') + ' · v' + esc(x.version || '-') + ' · ' + hm(x.at) + (x.from ? ' · ' + esc(x.from) : '') + '</p>' +
+        (x.problem ? '<h3>문제</h3><pre>' + esc(x.problem) + '</pre>' : '') +
+        (x.fix ? '<h3>고칠 내용</h3><pre>' + esc(x.fix) + '</pre>' : '') +
+        ((x.files || []).length ? '<h3>파일</h3><div class="dr-files">' + x.files.map(esc).join('<br>') + '</div>' : '') +
+        (done ? '<p class="dr-reply">' + esc(x.status) + ' · ' + esc(x.doneBy || '') + ' · ' + hm(x.doneAt) + (x.reply ? ' - ' + esc(x.reply) : '') + '</p>' : '') +
+        '</article>';
+    }).join('') : '<p class="empty">' + (all ? '남긴 개발 요청이 없습니다.' : '열린 개발 요청이 없습니다.') + '</p>';
+  }
+  function drLoad(){
+    return fetch('/api/devreq', { cache: 'no-store' }).then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || r.status); return d; }); })
+      .then(function(d){ DR = d.items || []; drRender(); })
+      .catch(function(e){ $('drList').innerHTML = '<p class="empty">' + esc(e.message || '불러오지 못했습니다.') + '</p>'; });
+  }
+  $('drAll').addEventListener('change', drRender);
+  $('drList').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-dr]'); if (!b) return;
+    var st = b.dataset.st, reply = '';
+    if (st === '안 함') { reply = prompt('안 하는 이유(그 PC 작업자도 봅니다, 비워도 됨)', ''); if (reply === null) return; }
+    b.disabled = true;
+    fetch('/api/devreq', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'set', id: b.dataset.dr, status: st, reply: reply }) })
+      .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || r.status); }); })
+      .then(drLoad).catch(function(err){ alert(err.message); b.disabled = false; });
+  });
+  $('reload').addEventListener('click', function(){ load(); drLoad(); });
+  load(); drLoad(); setInterval(function(){ if (!document.hidden) { load(); drLoad(); } }, 30000);
 })();
 </script>
 <script src="appnav.js" defer></script>

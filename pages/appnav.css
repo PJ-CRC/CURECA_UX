@@ -92,7 +92,8 @@ small{font-size:max(12px,.85em)}
 }
 .appnav{position:sticky;top:0;z-index:40;box-sizing:border-box;flex:none;height:var(--nav-h);margin:0;padding:0 24px;
   display:flex;align-items:center;gap:4px;background:var(--nav-bg);border-bottom:1px solid var(--nav-line);
-  font:14px/1 Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;color:var(--nav-ink);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  font:14px/1 Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;color:var(--nav-ink);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  -webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto}  /* 글자 렌더링 고정: 본문의 antialiased(일정/작업 · UX 문서)를 메뉴가 물려받지 않게, 2026-11-30 */
 .appnav::-webkit-scrollbar{display:none}
 /* 로고: 파란 입체 블록(그림 파일 없이 CSS로) */
 .appnav-brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--nav-ink);margin-right:40px;white-space:nowrap}
@@ -100,6 +101,7 @@ small{font-size:max(12px,.85em)}
 /* 메뉴: 둥근 버튼. 현재 메뉴도 같은 굵기 → 메뉴 위치가 페이지마다 1px도 달라지지 않게 */
 .appnav a{display:flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;font-size:14.5px;font-weight:500;color:var(--nav-ink);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
 .appnav a:hover{background:var(--nav-hover)}
+.appnav a .appnav-n{margin-left:6px;min-width:18px;padding:0 6px;border-radius:999px;background:var(--nav-red-soft);color:var(--nav-red);font-size:11.5px;font-weight:700;line-height:18px;text-align:center}   /* 감시 상태: 열린 개발 요청 수(2026-11-30) */
 .appnav a[aria-current="page"]{background:var(--nav-on);color:var(--nav-accent)}
 .appnav a:focus-visible{outline:2px solid var(--nav-accent);outline-offset:1px}
 .appnav-sp{flex:1;min-width:12px}

@@ -295,7 +295,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
   function load(keep){
     return fetch('/api/accounts', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
       if (d.error) throw new Error(d.error);
-      $('srv').textContent = '로컬 서버 연결됨'; $('srv').className = 'badge on';
+      $('srv').textContent = '서버 연결됨'; $('srv').className = 'badge on';
       /* 메뉴가 1개면 예전 서버가 배열 대신 글자로 보냈다 → 늘 배열로 */
       document.body.classList.toggle('limited', !!d.limited);   // 팀 줄을 그리기 전에(관리 권한만 있으면 팀 버튼 없이)
       TEAMS = [].concat(d.teams || []); TLAB = {}; TEAMS.forEach(function(t, i){ TLAB[t.id] = t.name; TCOL[t.id] = t.color != null ? t.color % 8 : i % 8; }); renderTeams(); fillTeamFilter();

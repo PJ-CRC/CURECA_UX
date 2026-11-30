@@ -75,4 +75,34 @@ function list() {
   for (const f of fs0) { const o = core.readJson(path.join(DIR(), f)); if (o && o.pc) out.push(Object.assign(o, { me: o.slug === C.pcSlug })); }
   return out;
 }
-module.exports = { isDev, report, list };
+
+// ── 개발 요청(2026-11-30) ──
+//  개발 PC(dev.flag)가 아닌 PC의 Claude는 프로그램 · 규칙 파일을 고치지 않고(CLAUDE.md 「프로그램 · 규칙 파일」), 고칠 내용을 여기에 남긴다.
+//  .history/dev-requests/{시각}-{PC}.json 한 건에 파일 하나(여러 PC가 같은 파일을 고치지 않게). 보기 · 처리 표시는 개발 PC 「감시 상태」에서만
+const RDIR = () => path.join(C.histDir, 'dev-requests');
+const RSTATUS = ['열림', '반영함', '안 함'];
+const cut = (v, n) => String(v == null ? '' : v).replace(/\r\n/g, '\n').trim().slice(0, n);
+function reqAdd(b) {
+  const title = cut(b.title, 120); if (!title) throw new Error('title(한 줄 요약)이 필요합니다.');
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  const id = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${C.pcSlug}`;
+  const o = { id, at: core.now(), pc: C.pcName, user: core.meName(), os: C.isMac ? 'mac' : 'windows',
+    version: String(core.readText(path.join(C.root, 'VERSION')) || '').trim(), team: cut(b.team, 40), from: cut(b.from, 40),
+    title, problem: cut(b.problem, 4000), fix: cut(b.fix, 6000), files: core.arr(b.files).map((x) => cut(x, 200)).filter(Boolean).slice(0, 30),
+    status: '열림', reply: '', doneAt: '', doneBy: '' };
+  fs.mkdirSync(RDIR(), { recursive: true }); core.writeJson(path.join(RDIR(), id + '.json'), o); core.syncWant();
+  return o;
+}
+function reqList() {
+  let fs0 = []; try { fs0 = fs.readdirSync(RDIR()).filter((f) => /\.json$/i.test(f)); } catch (e) {}
+  return fs0.map((f) => core.readJson(path.join(RDIR(), f))).filter((o) => o && o.id).sort((x, y) => String(y.at).localeCompare(String(x.at)));
+}
+function reqSet(b) {
+  const id = String(b.id || ''); if (!/^[\w-]+$/.test(id)) throw new Error('id가 맞지 않습니다.');
+  const f = path.join(RDIR(), id + '.json'), o = core.readJson(f); if (!o) throw new Error('없는 요청입니다: ' + id);
+  if (b.status != null) { if (!RSTATUS.includes(b.status)) throw new Error('status는 ' + RSTATUS.join(' · ')); o.status = b.status;
+    o.doneAt = b.status === '열림' ? '' : core.now(); o.doneBy = b.status === '열림' ? '' : (core.meName() || C.pcName); }
+  if (b.reply != null) o.reply = cut(b.reply, 2000);
+  core.writeJson(f, o); core.syncWant(); return o;
+}
+module.exports = { isDev, report, list, reqAdd, reqList, reqSet };

@@ -43,6 +43,7 @@
 - **멈춘 「진행 중」은 10분 뒤 「대기」로**: 서버가 1분마다 보고, 「진행 중」인 요청 · 작업이 **10분 동안 움직임이 없으면**(updatedAt이 그대로이고 백그라운드 에이전트가 지금 그 ID를 처리 중이 아니면) 「대기」로 되돌린다. 그래서 오래 걸리는 처리는 **5분 안팎마다 `update`로 note(지금 하는 일)를 갱신**한다(`status` 없이 note만 — 「진행 중」을 다시 보내면 「이미 진행 중」으로 거절된다). 내가 처리하던 것이 「대기」로 돌아가 있으면 「진행 중」으로 다시 바꾸고 이어 한다. 「완료」(작업은 「실패」도)인 항목을 「진행 중」으로 바꾸면 서버가 「이미 끝난 …」 오류를 돌려준다 — 그 항목은 건너뛴다.
 - **사용량은 서버가 자동으로 남긴다 — Claude는 `POST /api/usage`를 부르지 않는다**: Workbench 요청(R0xx)과 작업(J0xx)은 「진행 중」을 벗어날 때마다(작업은 2026-11-26부터), Claude 앱 대화는 Figma AI Run에 영향을 준 차례만 10분마다(`node/server/chatusage.js`). 제목은 서버가 사용량 통계의 종류 이름으로 붙인다(카테고리 이름 · 연관 항목 찾기 · 고칠 화면 찾기 · 회의록 요약 · 논의 대상 · 프로토타입).
 - **서버로 보내기**: 서버로 JSON을 보낼 때는 **UTF-8 파일로 만들어 `curl --data-binary @파일`**로 보낸다. 명령줄에 한글을 직접 넣으면 윈도우에서 깨진다.
+- **프로그램 · 규칙 파일은 개발 PC에서만 고친다**(2026-11-30): `workbench/dev.flag`가 없는 PC(배포본으로 설치한 PC)에서는 `node/` · `pages/` · `docs/claude/` · `CLAUDE.md` · `tools/` · 실행 스크립트를 고치지 않는다. 고쳐도 그 PC에만 남고 다음 업데이트 때 덮어써진다. 사람이 시켜도 이 사정을 알리고, 고칠 내용은 **개발 요청** `POST /api/devreq` `{title(한 줄), problem(무슨 일이 있었나), fix(어느 파일을 어떻게), files, team, from(요청 · 작업 번호)}`로 남긴다. 개발 PC가 「감시 상태」에서 보고 고쳐 배포한다. 하던 일은 그 PC에서 우회해 이어 한다(임시 스크립트는 `workbench/tmp`). UX 문서 · 요청 · 프로젝트 폴더 같은 작업 데이터는 해당 없다.
 - `.history`는 작업 폴더 저장소와 별개이고 서버가 자동으로 공유(깃 동기화)한다. Claude가 `.history`를 직접 커밋 · 푸시하지 않는다. `.history` 파일을 고칠 때 Edit가 「읽은 뒤 파일이 바뀌었다」고 하면(동기화가 다른 PC 것을 받아 합친 것) 몇 초 뒤 다시 읽어 넣은 줄이 남았는지 확인하고, 없으면 다시 넣는다.
 
 ## 팀
@@ -63,7 +64,9 @@
 
 ## 주의
 
+- **node 위치**: JSON 처리 · 많은 줄 대조 같은 도우미는 node로 한다(python은 없을 수 있다). `node`가 PATH에 없을 수 있으니 없으면 Workbench가 깐 것을 부른다: 윈도우 `%LOCALAPPDATA%\UX_AI_TEST_Workbench\node\{버전}\node.exe`, 맥 `~/Library/Application Support/UX_AI_TEST_Workbench/node/{버전}/bin/node`(감시 세션은 지시에 그 PC의 실제 경로가 온다).
 - PowerShell로 json · js를 쓸 때는 `[IO.File]::WriteAllText(path, text, (New-Object Text.UTF8Encoding $false))`. `Get-Content`/`Set-Content` 기본 인코딩은 한글을 깨뜨린다.
+- **한글이 든 `.ps1`**: 윈도우 PowerShell 5.1은 BOM 없는 UTF-8 `.ps1`을 다른 인코딩으로 읽어 한글이 깨지고 실행이 안 된다. `.ps1`은 UTF-8 **BOM 있게**(`New-Object Text.UTF8Encoding $true`) 저장하고, 한글 처리가 많으면 node(`.js`)로 짠다.
 - `use_figma` 결과로 한글이 많은 텍스트를 그대로 돌려받으면 응답이 잘린다. U+2028(줄 구분자)가 섞인 텍스트는 파싱 오류가 나므로 `split(String.fromCharCode(0x2028))`로 바꿔서 돌려받는다.
 - 화면 디스크립션은 프레임 안 「Frame 1」 패널의 행(Description 인스턴스)이다. 화면 이동은 `[화면 ID] 화면명` 형식으로 적는다.
 - 프로그램 폴더 · 프로젝트 폴더(`projects/{fileKey}/`) 구조와 서버 API는 `docs/claude/dev.md` 「폴더 · 서버 API」.

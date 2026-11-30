@@ -720,6 +720,20 @@ on('GET', '/api/agents', ({ res, sendJson }) => {
   try { ag.report(agentInfo); } catch (e) {}   // 이 PC 것은 지금 값으로
   return { now: core.now(), me: C.pcSlug, items: ag.list() };
 });
+// 개발 요청(2026-11-30): 남기기(add)는 모든 PC, 보기 · 처리 표시(set)는 개발 PC만
+on('GET', '/api/devreq', ({ res, sendJson }) => {
+  const ag = require('./agents');
+  if (!ag.isDev()) return sendJson(res, 404, { error: '이 PC에서는 볼 수 없습니다.' });
+  const items = ag.reqList(); return { items, open: items.filter((x) => x.status === '열림').length };
+});
+on('POST', '/api/devreq', async ({ res, body, sendJson }) => {
+  const ag = require('./agents'), b = (await body()) || {};
+  try {
+    if (b.action === 'set') { if (!ag.isDev()) return sendJson(res, 403, { error: '처리 표시는 개발 PC에서만 합니다.' }); return { ok: true, item: ag.reqSet(b) }; }
+    if (C.readonly) return sendJson(res, 403, { error: '보기 전용 PC입니다.' });
+    return { ok: true, item: ag.reqAdd(b) };
+  } catch (e) { return sendJson(res, 400, { error: e.message }); }
+});
 on('GET', '/api/storage', () => {
   if (!storeVal || Date.now() - storeAt >= 300000) {
     const kinds = {}; let total = 0, files = 0;

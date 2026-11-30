@@ -75,7 +75,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
   var $ = function(id){ return document.getElementById(id); };
   var esc = window.WB.esc;   // 공통(common.js)
   fetch('/api/me', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(m){
-    $('srv').textContent = '로컬 서버 연결됨'; $('srv').className = 'badge on';
+    $('srv').textContent = '서버 연결됨'; $('srv').className = 'badge on';
     if (!m.user) { $('uId').textContent = m.required ? '로그인하지 않음' : '계정 없이 사용 중(계정이 아직 없습니다)'; $('pwForm').querySelectorAll('input,button').forEach(function(x){ x.disabled = true; }); return; }
     $('uId').textContent = m.user.id; $('uIdHidden').value = m.user.id; $('uName').textContent = m.user.name + (m.user.admin ? ' (최고관리자)' : '');
     var lab = {}; m.menus.forEach(function(x){ lab[x.key] = x.label; });

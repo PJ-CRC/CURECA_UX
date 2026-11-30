@@ -8,6 +8,12 @@
 (function(){
   var nav = document.querySelector('.appnav'); if (!nav || location.protocol === 'file:') return;
 
+  /* ── 서버 표시(2026-11-30): 모든 페이지가 같은 글 · 같은 자리. 페이지에 #srv가 없으면 여기서 넣고, 아래 연결 신호로 맞춘다 ── */
+  var srvEl = document.getElementById('srv');
+  (function(){ var right = nav.querySelector('.appnav-right'); if (!srvEl && right) { srvEl = document.createElement('span'); srvEl.className = 'badge'; srvEl.id = 'srv'; srvEl.textContent = '확인 중…'; right.insertBefore(srvEl, right.firstChild); } })();
+  function setSrv(on){ if (!srvEl) return; srvEl.textContent = on ? '서버 연결됨' : '서버 없음'; srvEl.className = 'badge ' + (on ? 'on' : 'off'); }
+  window.WB_SET_SRV = setSrv;
+
   /* 넓은 본문(.app-wrap.wide)의 좌우 여백은 appnav.css에서 창 폭의 비율로 정한다(화면마다 보이는 양이 같게) */
 
   /* ── 버전 · 자동 업데이트 알림 ── */
@@ -157,6 +163,12 @@
       var ag = document.createElement('a'); ag.href = 'Agents.html'; ag.textContent = '감시 상태';
       if (/Agents\.html$/.test(location.pathname)) ag.setAttribute('aria-current', 'page');
       nav.insertBefore(ag, nav.querySelector('.appnav-sp'));
+      /* 열린 개발 요청 수(다른 PC Claude가 남긴 고칠 내용, 2026-11-30) */
+      fetch('/api/devreq', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+        if (!d || !d.open) return;
+        var n = document.createElement('span'); n.className = 'appnav-n'; n.textContent = d.open; n.title = '열린 개발 요청 ' + d.open + '건';
+        ag.appendChild(n); fitNav();
+      }).catch(function(){});
     }
     if (!m || !m.required) return;
     if (!m.user) { location.replace('/Login.html?next=' + encodeURIComponent(location.pathname + location.search + location.hash)); return; }
@@ -263,8 +275,8 @@
   }
   function alive(){
     fetch('/api/alive', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: pageId }), cache: 'no-store' })
-      .then(function(r){ if (!r.ok) throw new Error(); fails = 0; showOff(false); })
-      .catch(function(){ fails++; if (offBar) { var b = offBar.querySelector('button'); if (b) b.textContent = '다시 연결'; } if (fails >= 2) showOff(true); });
+      .then(function(r){ if (!r.ok) throw new Error(); fails = 0; showOff(false); setSrv(true); })
+      .catch(function(){ fails++; if (offBar) { var b = offBar.querySelector('button'); if (b) b.textContent = '다시 연결'; } if (fails >= 2) { showOff(true); setSrv(false); } });
   }
   alive(); setInterval(alive, 20000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) alive(); });
