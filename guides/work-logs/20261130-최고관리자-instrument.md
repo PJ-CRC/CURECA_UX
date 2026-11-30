@@ -161,9 +161,9 @@ started: 2026-11-30
 | 3 디스크립션 · 화면 글자 정리 (오타) | Management Popup (LI-INS-02-01-P) | LI-INS-02-01-P-R04 | Datail | Detail | 반영 |
 | 3 디스크립션 · 화면 글자 정리 (LI-INS-02-01-P) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R08 | 표 헤더 "Enable" | Enabled (L-IOS, All Tab과 같게) | 반영 |
 | 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (`alert/alert-catalog.md` 3절) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R04 | 확인 문구 "Do you want to continue? Finishing current task, then pausing…" | Confirm_008 ("Unlock the door?")과 다름. 어느 쪽이 맞는지 확인 후 통일 - 대기 (확인 필요) | 반영 |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (POL-EQP-010, CA-0001) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R07 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) - 대기 (고객 논의) | 반영 |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (POL-EQP-010, CA-0001) | Management Popup (LI-INS-02-01-P) | LI-INS-02-01-P-R03 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) - 대기 (고객 논의) | 반영 |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (POL-EQP-009, 헌법 8조) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R06 | Running이 아닌 이유(Error, Paused 등)로 바꿀 수 없을 때의 알럿이 없음 (Alert_013은 running만) | 알럿 정의 필요 - 대기 (정의 필요) | 반영 |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (POL-EQP-010, CA-0001) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R07 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) - 대기 (고객 논의) | 제외 (2026-11-30, 바꾸지 않음) |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (POL-EQP-010, CA-0001) | Management Popup (LI-INS-02-01-P) | LI-INS-02-01-P-R03 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) - 대기 (고객 논의) | 제외 (2026-11-30, 바꾸지 않음) |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (POL-EQP-009, 헌법 8조) | Management Popup (TI-INS-02-01-P) | TI-INS-02-01-P-R06 | Running이 아닌 이유(Error, Paused 등)로 바꿀 수 없을 때의 알럿이 없음 (Alert_013은 running만) | 알럿 정의 필요 - 대기 (정의 필요) | 제외 (2026-11-30, 바꾸지 않음) |
 | 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (화면 글자) | All Tab (TI-INS-02-T) | TI-INS-02-T-R10 | LNB에 Instrument가 두 번 | 확인 필요 (디자인 화면 기준) - 대기 (확인 필요) | 반영 |
 
 - 묶음 2의 LI-INS-01-P-R02 · R06은 "닫고 5초 뒤 자동 잠금" 기준인데 기존 화면(Ver 2.1.17)은 이미 [Lock] 버튼 · 자동 잠금 없음으로 바뀌어 있음. 반영하면 2단계에서 POL-EQP-008과 대조해 정함(뒤 단계용 확인 항목 5)
