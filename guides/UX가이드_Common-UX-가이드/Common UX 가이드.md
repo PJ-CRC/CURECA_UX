@@ -128,7 +128,7 @@ L-IOS · T-IOS 화면의 기본 프레임(GNB · LNB · Contents 영역)과 사�
 | 2 | LNB | 2Depth 노출: 각 1Depth의 하위 메뉴 노출 |
 | 2.1 | 1Depth Menu | Dashboard, Material Setup, Test Management, Sample Tracking, Instrument, Inventory, Setting, Run, Quick Start, Information, Exit / Shut Down |
 | 3 | [더보기] 버튼 (Dot 아이콘) | 클릭 시 Profile · Logout 노출 (3 상세) |
-| 4 | 프로그램 종료 버튼 (Shut Down 또는 Exit) | 사용자 유형에 따라 버튼명 · 클릭 시 노출 항목이 다름 (Case 1 · 2). Service 계정: `[Exit]`, 클릭 시 팝업 (4 상세) / Admin · User 계정: `[Shut Down]`, 클릭 시 팝업 `Confirm_020` |
+| 4 | 프로그램 종료 버튼 (Shut Down 또는 Exit) | 사용자 유형에 따라 버튼명 · 클릭 시 노출 항목이 다름 (Case 1 · 2). Service 계정: `[Exit]`, 클릭 시 팝업 (4 상세) / Admin · User 계정: `[Shut Down]`, 클릭 시 팝업 `Confirm_020`. 단, CURECA Status가 Running 또는 Error일 경우 `Alert_051` |
 | 5 | Contents 영역 | 각 페이지의 Contents 노출 |
 
 **L-IOS GNB 표시 예**: LIOS · Running · Instrument · T-IOS · D.A PC · Event(Error 건수 · Warning 건수) · 일시(예: `2026-04-10 11:30`)
@@ -139,7 +139,7 @@ L-IOS · T-IOS 화면의 기본 프레임(GNB · LNB · Contents 영역)과 사�
 
 | Case | 사용자 | 버튼 | 동작 |
 |---|---|---|---|
-| Case 1 | Admin / User | `[Shut Down]` | 시스템 종료만 가능. 클릭 시 팝업 `Confirm_020` |
+| Case 1 | Admin / User | `[Shut Down]` | 시스템 종료만 가능. 클릭 시 팝업 `Confirm_020`. 단, CURECA Status가 Running 또는 Error일 경우 `Alert_051` |
 | Case 2 | Service | `[Exit]` | 프로그램 종료 · 시스템 종료 중 택 1. 클릭 시 「Exit · Choose an option.」 팝업 (4 상세) |
 
 - Case 1 · 2 모두 LNB 1Depth는 Dashboard · Material Setup · Test Management · Sample Tracking · Instrument · Inventory · Setting · Information, 아래쪽 Quick Start · Run · User Name 다음에 종료 버튼(Case 1 `Shut Down` · Case 2 `Exit`)이 온다.
