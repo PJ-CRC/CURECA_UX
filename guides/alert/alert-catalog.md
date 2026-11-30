@@ -45,7 +45,7 @@
 
 | # | 내용 | ID |
 | --- | --- | --- |
-| 1 | 관리 페이지가 같은 번호를 다른 문구에 써서 새 번호로 옮긴 항목. **화면 MD · 언어셋은 아직 예전 번호로 적혀 있어 고쳐야 함** | Alert_052 (예전 048, TI-STN-04-02-T), Alert_053 (예전 049) · Alert_054 (예전 050) (TI-IVT-06-T, LI-IVT-06-T), Alert_055 (예전 047, 쓰는 화면 없음), Confirm_035 (예전 031, TI-STN-08-01) |
+| 1 | 관리 페이지가 같은 번호를 다른 문구에 써서 새 번호로 옮긴 항목. 화면 MD · 언어셋 · 반영 대기 · 정책서의 참조는 새 번호로 고침(2026-11-30). **Figma tobe 페이지는 예전 번호 그대로** | Alert_052 (예전 048, TI-STN-04-02-T), Alert_053 (예전 049) · Alert_054 (예전 050) (TI-IVT-06-T, LI-IVT-06-T), Alert_055 (예전 047, 반영 대기 TI-STN-05-R06 · 정책서 POL-ACC-002), Confirm_035 (예전 031, TI-STN-08-01) |
 | 2 | 관리 페이지에서 삭제됐는데 화면이 아직 부름 | Alert_003 (Event History) |
 | 3 | 화면 안에 적힌 문구가 관리 페이지와 다름 | Confirm_008 (Door Control 화면: "Do you want to continue? Finishing current task, then pausing…", 관리 페이지: "Unlock the door?") |
 | 4 | 관리 페이지에는 있지만 기존 작업방 화면에서 부르지 않음 (사용 화면 "없음") | Alert_017, 019. 둘 다 Confirm 선택 뒤에 따라 나옴(Confirm_010 → Alert_017, Confirm_012 → Alert_019) |
