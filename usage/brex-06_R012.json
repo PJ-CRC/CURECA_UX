@@ -4,7 +4,7 @@
   "reqId": "R012",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-11-27T17:46:01+09:00",
+  "at": "2026-11-30T08:49:48+09:00",
   "from": "2026-11-27T17:26:30+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -16,14 +16,14 @@
   "nodeId": "2489:43434",
   "text": "/impeccable 메뉴얼 점검, 디자인 위주로 점검, 용어도 점검해서 제안해주고\n이미지와 글자가 겹치지 않게",
   "models": {
-    "claude-opus-5-5": 94,
+    "claude-opus-5-5": 136,
     "<synthetic>": 1
   },
-  "calls": 95,
-  "input": 181,
-  "cacheWrite": 354455,
-  "cacheRead": 11342768,
-  "output": 102964,
-  "total": 11800368,
-  "usd": 7.1642
+  "calls": 137,
+  "input": 263,
+  "cacheWrite": 1083236,
+  "cacheRead": 16884656,
+  "output": 122238,
+  "total": 18090393,
+  "usd": 14.4886
 }
