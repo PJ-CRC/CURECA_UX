@@ -221,6 +221,9 @@ started: 2026-11-30
 ### 찾은 것
 - 화면 MD: 2026-11-30 TI-STN-02 · LI-STN-02 To-Be 화면 MD를 asis에서 새로 씀(3-2). 번호는 asis 그대로(TI 0 · 2 · 2-1 · 6 · 6-1 · 6-2 · 7 · 7-1, LI 0 ~ 3-2 · 6 ~ 7-3), TI 1 Language(제거된 요소)는 지움(C9)
 - 규칙에 없어 판단한 곳: asis 화면 MD가 하위 줄 들여쓰기를 잃고 추출돼 있어(모두 1단), 라벨 · 내용 줄로 2단 · 3단을 나눔(내용은 그대로)
+- Figma (2026-11-30): T · L 화면 영역은 Common UX(LNB · GNB · Radio · Dropdown · Calendar · Text Input · Square)로 그림. 6-1 Log Date Range는 원본 크기(221)에서 기간 글자가 말줄임돼 231로 넓히고 6-2 [Export] · 번호 표시를 10 옮김(`공통 3-3` 케이스 3 표 ①). 케이스 Case 1의 Toast · Confirm_032 · Alert_049는 원본의 직접 그린 조각 대신 Common UX `Toast`(Single) · `Popup/Alert`(Confirm · Progress / Alert · Error, 카탈로그 Property)로 그리고 Popup 안 버튼은 Size L, 원본처럼 Dim 없이 조각으로 둠. L-IOS Path 라벨은 원본 글자 `Path:` 그대로(화면 표기 글자 표도 `Path:`)
+- 사용자 확인 라벨: TI · LI 2(C1, C6), LI 3-1(Q2, Q3)은 네 방향 모두 5px 안에서 글자를 가려 번호 표시 오른쪽에 둠(`reference-rules/description.md` 5절)
+- 채우기 작업: 패널 · 라벨 · 목록은 플러그인 채우기(J113 TI, J114 LI). 첫 작업 J111은 글꼴 바꾸기(refont)에서 플러그인 오류로 실패하고 남은 노드를 지움(글꼴은 이미 모두 Inter)
 
 ## 질문 대기
 
