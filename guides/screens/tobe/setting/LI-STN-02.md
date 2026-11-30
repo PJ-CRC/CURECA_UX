@@ -14,7 +14,7 @@ policies: [POL-ACC-008, POL-SYS-004 · DS-0021, POL-COM-004 · DS-0020]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4253-11
 ---
 # LI-STN-02 System Setting
 
