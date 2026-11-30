@@ -35,6 +35,11 @@
       "file": "shots/brex-01_R003-3.jpg",
       "nodeId": "4268:1369",
       "frame": "LI-STN-02/Case"
+    },
+    {
+      "file": "shots/brex-01_R003-4.jpg",
+      "nodeId": "4180:32805",
+      "frame": "Alert 표 (Alert / Confirm)"
     }
   ],
   "images": [],
