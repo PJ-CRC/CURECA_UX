@@ -10,7 +10,7 @@ date: 2026.11.13
 author: 서보경
 client_mode: []
 user_type: [Service, Admin]
-policies: [POL-ACC-008, POL-SYS-004 · DS-0019, POL-COM-006 · DS-0019]
+policies: [POL-ACC-008, POL-SYS-004, POL-COM-006]
 basis: 2026-11-30 17:05 · history 7f2c0456f
 basis_versions:
   rules: CURECA 작업규칙 @2026-11-30 16:57
