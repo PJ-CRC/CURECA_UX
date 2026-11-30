@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261130-184723",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-30T18:47:23+09:00",
+  "from": "2026-11-30T18:12:05+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "높이값은 왜 40px로 그렸는지도 궁금해",
+  "turns": 12,
+  "models": {
+    "claude-opus-5-5": 73
+  },
+  "calls": 73,
+  "input": 182,
+  "cacheWrite": 131423,
+  "cacheRead": 16597188,
+  "output": 60656,
+  "total": 16789449,
+  "usd": 5.5847
+}
