@@ -1398,19 +1398,21 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       opt('open', '진행 중', n(function(w){ return w.status !== '끝남' && w.status !== '멈춤'; })) + opt('끝남', '끝남', n(function(w){ return w.status === '끝남'; })) + opt('멈춤', '멈춤', n(function(w){ return w.status === '멈춤'; })) + opt('all', '전체', all.length) + '</select></label></div>' +
       (L.length ? L.map(function(w){
         return '<button type="button" class="mitem" data-wl="' + esc(w.name) + '"' + (w.name === wlSel ? ' aria-current="true"' : '') + '><b>' + esc(w.title || w.name) + '</b><span>' + esc([w.requester, w.menu, w.started].filter(Boolean).join(' · ')) + '</span>' +
-          '<span class="chips">' + (w.case ? '<span class="pill">' + esc(CASE_N[w.case] || ('Case ' + w.case)) + '</span>' : '') + '<span class="pill ' + (w.status === '끝남' ? 'done' : w.status === '멈춤' ? 'warn' : 'prog') + '">' + esc(w.status === '끝남' ? '끝남' : stg(w)) + '</span>' + (w.test ? '<span class="pill review">테스트</span>' : '') + '</span></button>';
+          '<span class="chips">' + (w.case ? '<span class="pill">' + esc(CASE_N[w.case] || ('Case ' + w.case)) + '</span>' : '') + '<span class="pill ' + (w.status === '끝남' ? 'done' : w.status === '멈춤' ? 'warn' : 'prog') + '">' + esc(w.endStopped ? '끝남 · 멈춘 채' : w.status === '끝남' ? '끝남' : stg(w)) + '</span>' + (w.test ? '<span class="pill review">테스트</span>' : '') + '</span></button>';
       }).join('') : '<p class="muted" style="margin:8px">' + (wlStat === 'open' ? '진행 중인 화면설계 작업이 없습니다. Figma Workbench에서 화면설계를 요청하면 1단계에서 작업 기록이 생깁니다.' : '작업 기록이 없습니다.') + '</p>');
     var w = all.filter(function(x){ return x.name === wlSel; })[0], right;
     if (!w) right = '<div class="wempty"><b>작업 기록이 없습니다</b><p>화면설계 작업 하나에 기록 하나를 둡니다(<code>' + esc(WL.dir || 'work-logs') + '</code>).</p></div>';
     else {
-      var bar = '<ol class="wlbar" aria-label="단계">' + stOf(w).map(function(s, i){ var c = w.stage < 0 || i < w.stage || w.status === '끝남' ? 'done' : i === w.stage ? 'now' : ''; return '<li class="' + c + '"' + (c === 'now' ? ' aria-current="step"' : '') + '>' + esc(s) + '</li>'; }).join('') + '</ol>';
+      // 멈춘 채 끝낸 기록(endStopped)은 멈춘 단계 앞까지만 칠한다(5단계까지 마친 것과 구분)
+      var bar = '<ol class="wlbar" aria-label="단계">' + stOf(w).map(function(s, i){ var c = w.endStopped ? (i < w.stage ? 'done' : '') : w.stage < 0 || i < w.stage || w.status === '끝남' ? 'done' : i === w.stage ? 'now' : ''; return '<li class="' + c + '"' + (c === 'now' ? ' aria-current="step"' : '') + '>' + esc(s) + '</li>'; }).join('') + '</ol>';
       var t = wlText[w.name];
       right = '<div class="mtop"><div style="flex:1"><h3>' + esc(w.title || w.name) + '</h3><p class="matt" style="border:0;padding:0">' + (w.case ? esc(CASE_N[w.case] || '') + ' · ' : '') + '<code>' + esc((WL.dir || 'work-logs') + '/' + w.name + '.md') + '</code></p></div>' +
         '<div class="wlact">' +
         (w.status !== '끝남' && w.status !== '멈춤' ? '<button type="button" class="btn sm w-only" data-wlstop="' + esc(w.name) + '" title="이 작업을 그만둡니다. 반영 대기의 「작업 중」 항목은 「대기」로 돌아가고, 이 작업을 이어 하던 요청도 멈춥니다">멈추기</button>' : '') +
+        (w.status === '멈춤' ? '<button type="button" class="btn sm w-only" data-wlend="' + esc(w.name) + '" title="다시 하지 않고 이 작업을 닫습니다(「끝남」, 5단계는 하지 않음)">끝내기</button>' : '') +
         (w.status === '멈춤' ? '<button type="button" class="btn sm primary w-only" data-wlresume="' + esc(w.name) + '" title="멈춘 작업을 「진행 중」으로 되돌립니다">다시 시작</button>' : '') +
         (w.status === '진행 중' ? '<a class="btn sm primary" href="Figma_Workbench.html" title="Workbench 입력창에서 이 작업 기록을 골라 다음 단계를 요청합니다">Workbench에서 이어 하기</a>' : '') + '</div></div>' + bar +
-        '<dl class="kv" style="margin:14px 0"><dt>지금 단계</dt><dd>' + esc(w.status === '끝남' ? '끝남' : w.status === '멈춤' ? '멈춤 · ' + stg(w) + '에서' : stg(w)) + '</dd>' + (w.status === '멈춤' && w.stopNote ? '<dt>멈춘 이유</dt><dd>' + esc(w.stopNote) + '</dd>' : '') + (w.next && w.status !== '멈춤' ? '<dt>이어서 작업할 곳</dt><dd>' + esc(w.next) + '</dd>' : '') +
+        '<dl class="kv" style="margin:14px 0"><dt>지금 단계</dt><dd>' + esc(w.endStopped ? '끝남 · ' + stg(w) + '에서 멈춘 채 닫음 (' + w.endStopped + ')' : w.status === '끝남' ? '끝남' : w.status === '멈춤' ? '멈춤 · ' + stg(w) + '에서' : stg(w)) + '</dd>' + ((w.status === '멈춤' || w.endStopped) && w.stopNote ? '<dt>멈춘 이유</dt><dd>' + esc(w.stopNote) + '</dd>' : '') + (w.next && w.status !== '멈춤' ? '<dt>이어서 작업할 곳</dt><dd>' + esc(w.next) + '</dd>' : '') +
         '<dt>요청자</dt><dd>' + esc(w.requester || '-') + '</dd><dt>메뉴</dt><dd>' + esc(w.menu || '-') + '</dd><dt>대상 CID</dt><dd>' + (w.cids.length ? w.cids.map(function(c){ return '<span class="chip">' + esc(c) + '</span>'; }).join('') : '-') + '</dd></dl>' +
         '<div class="dbody" id="wlBody">' + (t == null ? '<p class="muted">기록을 읽는 중…</p>' : md(fm(t).body)) + '</div>';
       if (t == null) getText((WL.dir || '.history/guides/work-logs') + '/' + w.name + '.md').then(function(x){ wlText[w.name] = x; if (cur === 'worklogs' && wlSel === w.name) renderWl(); });
@@ -1426,16 +1428,19 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   });
   // 작업 기록 멈추기 · 다시 시작(2026-11-20): 서버가 작업 기록 · 반영 대기 · 이 PC의 열린 요청을 함께 바꾼다(POST /api/worklogs)
   document.addEventListener('click', function(e){
-    var s = e.target.closest('[data-wlstop]'), r = e.target.closest('[data-wlresume]'); if (!s && !r) return;
-    var b = s || r, name = s ? s.dataset.wlstop : r.dataset.wlresume, w = (WL.items || []).filter(function(x){ return x.name === name; })[0] || { title: name };
+    var s = e.target.closest('[data-wlstop]'), r = e.target.closest('[data-wlresume]'), x = e.target.closest('[data-wlend]'); if (!s && !r && !x) return;
+    var b = s || r || x, name = s ? s.dataset.wlstop : r ? r.dataset.wlresume : x.dataset.wlend, w = (WL.items || []).filter(function(y){ return y.name === name; })[0] || { title: name };
     var go = function(body, done){
       b.disabled = true;
-      api('/api/worklogs', body).then(function(j){ wlText[name] = null; delete wlText[name]; return loadWl().then(function(){ if (s) wlStat = '멈춤'; else wlStat = 'open'; wlSel = name; renderWl(); toast(done(j)); }); })
+      api('/api/worklogs', body).then(function(j){ wlText[name] = null; delete wlText[name]; return loadWl().then(function(){ wlStat = s ? '멈춤' : x ? '끝남' : 'open'; wlSel = name; renderWl(); toast(done(j)); }); })
         .catch(function(err){ b.disabled = false; WB.alert(err.message); });
     };
     if (s) WB.prompt('이 작업을 멈출까요?\n「' + (w.title || name) + '」\n멈추면 반영 대기의 「작업 중」 항목은 「대기」로 돌아가고, 이 작업을 이어 하던 요청도 멈춥니다.\n멈추는 이유를 적어 주세요.', '', { ok: '멈추기' }).then(function(v){
       if (v == null) return; v = String(v).trim(); if (!v) { WB.alert('멈추는 이유를 적어 주세요.'); return; }
       go({ action: 'stop', name: name, reason: v }, function(j){ return '작업을 멈췄습니다.' + (j.rows ? ' 반영 대기 ' + j.rows + '건을 「대기」로 되돌렸습니다.' : '') + (j.reqs ? ' 요청 ' + j.reqs + '건을 멈췄습니다.' : ''); });
+    });
+    else if (x) WB.confirm('이 작업을 끝낼까요?\n「' + (w.title || name) + '」\n다시 하지 않고 「끝남」으로 닫습니다. 5단계(완료)는 하지 않은 채로 남고, 작업 기록에 「멈춘 채 끝냄」이 적힙니다.', { ok: '끝내기' }).then(function(ok){
+      if (ok) go({ action: 'end', name: name }, function(){ return '작업을 끝냈습니다(멈춘 채).'; });
     });
     else WB.confirm('이 작업을 다시 시작할까요?\n「' + (w.title || name) + '」\n「진행 중」으로 돌아갑니다. 「대기」로 되돌렸던 반영 대기 항목은 이어 할 때 다시 고릅니다.', { ok: '다시 시작' }).then(function(ok){
       if (ok) go({ action: 'resume', name: name }, function(){ return '작업을 다시 시작했습니다. Workbench에서 이어 하기를 요청하세요.'; });
