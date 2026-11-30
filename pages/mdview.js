@@ -162,11 +162,10 @@
     paras.forEach(function(p){
       p = p.trim(); if (!p) return;
       if (/^[-•·]\s+/.test(p)) { list.push(p.replace(/^[-•·]\s+/, '')); return; }
-      var parts = p.split(/\s+\/\s+/);
-      var head = parts.shift();
-      if (parts.length && /:\s*(.+)$/.test(head)) { var m = head.match(/^(.*?:)\s*(.+)$/); flush(); html += '<p>' + esc(m[1]) + '</p>'; list.push(m[2]); parts.forEach(function(x){ list.push(x); }); flush(); return; }
-      if (parts.length) { flush(); [head].concat(parts).forEach(function(x){ list.push(x); }); flush(); return; }
-      flush(); html += '<p>' + esc(head) + '</p>';
+      // 「 / 」 나누기는 여러 줄 note(mdSlash)와 같은 기준으로: 괄호 · 「」 밖에서만, 셋 이상이고 조각이 6자 이상일 때(2026-11-30 — 「중(A: … / B: … / C: …)」가 괄호 안에서 잘려 목록으로 깨지던 것)
+      var s = mdSlash(p);
+      if (s) { flush(); if (s.head) html += '<p>' + esc(s.head) + '</p>'; s.items.forEach(function(x){ list.push(x); }); flush(); return; }
+      flush(); html += '<p>' + esc(p) + '</p>';
     });
     flush();
     return html;
