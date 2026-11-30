@@ -2,8 +2,8 @@
   "id": "brex-01_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-11-30T15:18:53+09:00",
+  "status": "보류",
+  "at": "2026-11-30T15:24:06+09:00",
   "createdAt": "2026-11-30T15:04:42+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "System Setting메뉴 옮겨줘\n\n이전 작업방: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-573471&t=OAli4FcnreqZfh0m-1",
-  "note": "1단계 답 반영 · 2단계 시작",
+  "note": "케이스 3 · 1 ~ 2단계 · 20261130-서보경-system-setting — [2단계] 근거를 확인해 주세요 (1단계 마침 점검 통과)\n요청 출처: Workbench R003 · 작업이 지나가는 단계: 1 → 2 → 3 → 4 → 5\n\n**1. 요건마다 읽은 강도**\n- 요건 1 (옮겨 다시 그림): 케이스 3 (다시 그리기) — 정책 POL-ACC-008 · POL-SYS-004 · POL-COM-004 · POL-COM-006, 권한 · 모드 표, Alert 카탈로그(Alert_016 · Confirm_009 · 016 · 032 · Alert_049), Toast 카탈로그, 용어집. 바뀐 경로 분기 기준 없음\n\n**2. 대조 결과** (정책에 있음은 뺌)\n\n| 화면 · 요소 | 결과 | 근거 |\n| --- | --- | --- |\n| TI · LI #0 \"데이터 백업, 복구\" | 기존 화면이 정책과 다름 | POL-SYS-004 규칙 4 (R01) |\n| TI · LI #2 Session Timeout 기본값 · 적용 상태 | 기존 화면이 정책과 다름 | POL-ACC-008 규칙 1 · 3 (R03) |\n| TI · LI #2 안내 글 locks → logs out | 기존 화면이 정책과 다름 | POL-ACC-008 (R04 안 1) |\n| TI · LI #2-1 단위 \"분\" | 기존 화면이 정책과 다름 | R06 · R05 |\n| LI #1 \"Languge\", TI · LI \"Cureca\" | 기존 화면이 정책과 다름 | R02 오타 |\n| TI · LI #6-2 \"하나의 파일로 Packaging\" | 기존 화면이 정책과 다름 | POL-SYS-004 규칙 2 (R09) |\n| LI #6-2 T 동작 섞임 · Common UX COMM-5-j(4/4) | 기존 화면이 정책과 다름 | POL-SYS-004 규칙 2 → COMM-5-m(2/4) |\n| TI #6-2 브라우저 다운로드 (요청자 답) | 정책을 바꿔야 함 | POL-SYS-004 규칙 2 · POL-COM-006 규칙 3은 \"T-IOS는 저장 경로 / OS 파일 탐색기\" |\n| LI #1 Language 설정 범위 · 적용 시점, Confirm_032 | 정책에 없음 | asis v2.1.17에만 있음 |\n| LI #7 저장 조건 (Alert_049) | 정책에 없음 | asis v2.1.17에만 있음, TI asis에는 없음 |\n| #7 Save Toast \"Settings have been saved.\" | 정책에 없음 | Toast 카탈로그에 없음 → 3단계에서 카탈로그 줄 더함 |\n\n**3. 정책 수정 범위** (논의 대상 셋을 `논의 중`으로 만듦)\n\n| # | 논의 대상 | 정책 | 변경 후 (안) |\n| --- | --- | --- | --- |\n| 1 | DS-0019 | POL-SYS-004 규칙 2 바꿈 (나면 POL-COM-006 규칙 3도) | T-IOS는 [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음) |\n| 2 | DS-0020 | POL-COM-004 규칙 5 더함 | L-IOS Language는 그 PC의 L-IOS 프로그램에만 적용, [Save] 뒤 다시 시작해야 적용, 저장하면 Confirm_032 |\n| 3 | DS-0021 | POL-SYS-004 규칙 6 더함 | General 영역(Language · Session Timeout · Export / Import Location)은 CURECA Status가 Ready 또는 Not Initialized일 때만 저장, 그 밖에는 Alert_049 · 모두 저장 안 함 |\n\n**4. 영향 화면 (2단계에서 더한 것)**\n- POL-COM-006 `cids`의 T-IOS 화면(Event · Test Management · Sample Tracking · Inventory · Statistical Analysis · Information): DS-0019를 「나」로 정할 때만 디스크립션 변경 — 완료 때 반영 대기로 남김\n\n**5. 2단계에서 요건 목록에 더한 화면** — 없음 (같은 메뉴에서 정책으로 더 찾은 화면 없음)\n\n- 화면에서 물을 것 8개(Q1 ~ Q8)와 변경 확인 8개(C1 ~ C8)는 작업 기록에 두고 4단계에서 한 번에 보여 드립니다\n\n[질문 대기]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\nQ1 DS-0019 T-IOS 브라우저 다운로드를 어디까지 적용할까요?\n  - 나 T-IOS 모든 Export (추천)\n    POL-SYS-004 규칙 2 + POL-COM-006 규칙 3을 바꿈, 다른 메뉴 T-IOS 화면은 완료 때 반영 대기로\n  - 가 System Setting Log만\n    POL-SYS-004 규칙 2만 바꿈\n  - 논의 중으로 둠\n  답 근거: \"T는 web 브라우저 환경이라 브라우저 단위 다운로드\" (1단계 답)\nQ2 DS-0020 L-IOS Language 설정 범위 · 적용 시점을 POL-COM-004에 더할까요?\n  - 이대로 결정 (추천)\n  - 논의 중으로 둠\nQ3 DS-0021 General 저장 조건(Alert_049)을 어디에 둘까요?\n  - 가 L-IOS만 (추천)\n    asis 그대로, POL-SYS-004 규칙 6 더함\n  - 나 T-IOS도\n    TI-STN-02 #7에도 같은 조건 · Alert_049\n  - 논의 중으로 둠\nQ4 3단계(화면 설계)로 넘어갈까요?\n  - 넘어감 (추천)\n  - 고칠 곳 있음\n\n규칙 점검: 2단계 「하지 않는 것」 · 마침 점검 앞까지 지킴 (Common UX는 3단계에서 읽음, 반영 대기 항목 만들지 않음)\n작업 기준: basis 2026-11-30 15:07 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "[2단계] 근거와 정책 수정 범위(Q1 ~ Q3 DS-0019 · DS-0020 · DS-0021)를 확인하고 3단계로 넘어갈지(Q4) 골라 주세요.",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      },
+      {
+        "label": "고칠 곳 있음"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-11-30T15:12:45+09:00",
