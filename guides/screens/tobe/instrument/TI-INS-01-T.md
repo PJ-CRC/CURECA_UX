@@ -153,7 +153,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | Enabled | 화면 3-2 | LID-INS-003 |
 | Total | 화면 3-2 | LID-SPT-023 |
 | Disabled | 화면 3-2 | LID-INS-004 |
-| View All | 화면 3-4 | |
+| View All | 화면 3-4 | LID-INS-060 |
 | Connected | 화면 3-5 · 화면 5 | LID-INS-005 |
 | Status | 화면 3-5 | LID-INS-016 |
 | Door Status | 화면 3-5 | LID-RUN-009 |

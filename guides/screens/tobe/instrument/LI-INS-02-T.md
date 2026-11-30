@@ -240,7 +240,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | Running | 화면 1 · 화면 4 | LID-DAS-023 |
 | Closed | 화면 1 · 화면 3 · 케이스 Case 1 | LID-EVT-043 |
 | Management | 화면 2-2 | LID-INS-043 |
-| Lock Status | 화면 3 | |
+| Lock Status | 화면 3 | LID-INS-063 |
 | Locked | 화면 3 · 케이스 Case 1 | LID-INS-030 |
 | Unlocked | 디스크립션 3 | LID-INS-031 |
 | Unlock | 화면 3-1 · 케이스 Case 1 | LID-INS-013 |
@@ -250,10 +250,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | Storage | 화면 5 | LID-INS-021 |
 | Docking Status | 화면 5 · 화면 6 | LID-INS-022 |
 | Storage Type | 화면 5 | LID-INS-023 |
-| Current Temp | 화면 5 | |
-| No item. | 화면 5 · 디스크립션 1 · 디스크립션 7 | |
+| Current Temp | 화면 5 | LID-INS-064 |
+| No item. | 화면 5 · 디스크립션 1 · 디스크립션 7 | LID-INS-054 |
 | Waste Bin/Bottle | 화면 6 | LID-IVT-053 |
-| Waste Bin/Bottle Status | 화면 6 | |
+| Waste Bin/Bottle Status | 화면 6 | LID-IVT-010 |
 | Waste Bin | 화면 6 · 케이스 Case 1-2 | LID-IVT-066 |
 | Available | 화면 6 · 케이스 Case 1 | LID-RUN-059 |
 | Event History | 화면 7 | LID-EVT-001 |
@@ -266,9 +266,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | Door (Lower) | 케이스 Case 1-2 | LID-INS-035 |
 | Door (Rear) | 케이스 Case 1-2 | LID-INS-036 |
 | Tip Waste Bin (Upper) | 케이스 Case 1-1 | LID-IVT-069 |
-| Tip Waste Bin (Lower) | 케이스 Case 1-1 | |
-| Film Waste Bin (Upper) | 케이스 Case 1-1 | |
-| Film Waste Bin (Lower) | 케이스 Case 1-1 | |
+| Tip Waste Bin (Lower) | 케이스 Case 1-1 | LID-INS-055 |
+| Film Waste Bin (Upper) | 케이스 Case 1-1 | LID-INS-056 |
+| Film Waste Bin (Lower) | 케이스 Case 1-1 | LID-INS-057 |
 | Liquid Waste Bottle (Upper) | 케이스 Case 1 | LID-IVT-116 |
 | Liquid Waste Bottle (Lower) | 케이스 Case 1 | LID-IVT-117 |
 | Waste Bin (Upper) | 케이스 Case 1-2 | LID-IVT-147 |

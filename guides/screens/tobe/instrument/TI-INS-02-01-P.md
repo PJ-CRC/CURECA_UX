@@ -213,6 +213,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | Universal PCR | 디스크립션 1-1 · 케이스 Case 3-1 | LID-EVT-053 |
 | M9600 | 케이스 Case 3-1 | LID-EVT-058 |
 | STARlet | 케이스 Case 3-1 | LID-EVT-059 |
-| Sealer | 케이스 Case 3-1 | |
+| Sealer | 케이스 Case 3-1 | LID-INS-058 |
 | CFX96 | 케이스 Case 3-1 | LID-EVT-060 |
 | Y | 케이스 Case 2-1 | LID-INF-010 |
