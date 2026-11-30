@@ -242,7 +242,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
 
   function load(){
     Promise.all([getJ('/api/prototypes'), getJ('/api/jobs')]).then(function(r){
-      $('srv').textContent = '로컬 서버 연결됨'; $('srv').className = 'badge on';
+      $('srv').textContent = '서버 연결됨'; $('srv').className = 'badge on';
       P = (r[0].items || []).filter(function(p){ return p.id === ID; })[0];
       JOBS = (r[1].items || []).filter(function(j){ return j.proto === ID || (j.kind === 'prototype' && P && j.id === P.jobId); });
       if (!P) { $('pName').textContent = '프로토타입을 찾지 못했습니다'; $('none').hidden = false; $('none').innerHTML = '<b>「' + esc(ID) + '」 프로토타입이 없습니다</b><a href="Prototypes.html">목록으로</a>'; return; }

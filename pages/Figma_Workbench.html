@@ -2473,7 +2473,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   }
   function setSrv(on){
     online = on;
-    $('srv').textContent = on ? '로컬 서버 연결됨' : '서버 없음 · 요청 저장 불가';
+    $('srv').textContent = on ? '서버 연결됨' : '서버 없음';
     $('srv').className = 'badge ' + (on ? 'on' : 'off');
     $('add').disabled = !on;
     if (!on) say('요청을 저장하려면 Figma AI Run 실행 후 http://localhost:8765/Figma_Workbench.html 에서 열어 주세요.', true);

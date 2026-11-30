@@ -493,7 +493,7 @@ button{cursor:pointer}
     fetch('/api/history', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'sync'})})
       .then(function(r){ return r.json(); }).then(setSync).catch(function(){});
   });
-  function setSrv(on){ $('srv').textContent = on ? '로컬 서버 연결됨' : '서버 없음'; $('srv').className = 'badge ' + (on ? 'on' : 'off'); }
+  function setSrv(on){ $('srv').textContent = on ? '서버 연결됨' : '서버 없음'; $('srv').className = 'badge ' + (on ? 'on' : 'off'); }
   load(true);
   setInterval(function(){ if (!document.hidden) load(false); }, 5000);
 })();

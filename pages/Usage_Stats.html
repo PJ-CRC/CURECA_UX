@@ -496,7 +496,7 @@ td.usd{font-weight:700}
       render();
     }).catch(function(){ setSrv(false); if (first) { $('rows').innerHTML = '<tr><td colspan="9" class="empty">서버에 연결할 수 없습니다. 서버를 다시 실행했는지 확인하세요.</td></tr>'; $('users').innerHTML = ''; } });
   }
-  function setSrv(on){ $('srv').textContent = on ? '로컬 서버 연결됨' : '서버 없음'; $('srv').className = 'badge ' + (on ? 'on' : 'off'); }
+  function setSrv(on){ $('srv').textContent = on ? '서버 연결됨' : '서버 없음'; $('srv').className = 'badge ' + (on ? 'on' : 'off'); }
   load(true);
   setInterval(function(){ if (!document.hidden) load(false); }, 10000);
 })();
