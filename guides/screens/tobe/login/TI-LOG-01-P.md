@@ -127,16 +127,16 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Reset Initial Password | 화면 1 · 케이스 Case 1 · Case 2 | |
-| For your account security, please update your initial password. | 화면 1 · 케이스 Case 1 · Case 2 | |
-| New Password | 화면 1-1 · 케이스 Case 1 · Case 2 · Case 3 | |
-| Please enter a valid password | 화면 1-1 | |
-| Confirm New Password | 화면 1-3 · 케이스 Case 1 · Case 2 | |
-| Repeat the password | 화면 1-3 | |
-| Cancel | 화면 3 · 케이스 Case 1 · Case 2 | |
-| Save | 화면 2 · 케이스 Case 1 · Case 2 | |
-| Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 1 | |
-| Passwords do not match. | 케이스 Case 2 | |
+| Reset Initial Password | 화면 1 · 케이스 Case 1 · Case 2 | LID-LOG-011 |
+| For your account security, please update your initial password. | 화면 1 · 케이스 Case 1 · Case 2 | LID-LOG-012 |
+| New Password | 화면 1-1 · 케이스 Case 1 · Case 2 · Case 3 | LID-LOG-013 |
+| Please enter a valid password | 화면 1-1 | LID-LOG-014 |
+| Confirm New Password | 화면 1-3 · 케이스 Case 1 · Case 2 | LID-LOG-020 |
+| Repeat the password | 화면 1-3 | LID-LOG-021 |
+| Cancel | 화면 3 · 케이스 Case 1 · Case 2 | LID-STN-021 |
+| Save | 화면 2 · 케이스 Case 1 · Case 2 | LID-STN-022 |
+| Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 1 | LID-LOG-019 |
+| Passwords do not match. | 케이스 Case 2 | LID-LOG-022 |
 | Password Rules | 케이스 Case 3 | |
 | 8–64 characters are allowed. | 케이스 Case 3 | |
 | Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. | 케이스 Case 3 | |

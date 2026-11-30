@@ -87,8 +87,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Account Locked | 화면 1-1 | |
-| For security purposes, your account has been temporarily locked after 10 failed login attempts. | 화면 1-1 | |
+| Account Locked | 화면 1-1 | LID-LOG-024 |
+| For security purposes, your account has been temporarily locked after 10 failed login attempts. | 화면 1-1 | LID-LOG-025 |
 | Time Remaining Until Unlock | 화면 1-2 | |
-| You can try logging in again once the lock is released. | 화면 1-3 | |
-| OK | 화면 3 | |
+| You can try logging in again once the lock is released. | 화면 1-3 | LID-LOG-027 |
+| OK | 화면 3 | LID-RUN-011 |

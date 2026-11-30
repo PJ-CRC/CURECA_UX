@@ -124,11 +124,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | L-IOS | 화면 1 · 케이스 Case 1-1 | |
-| ID | 화면 2 · 케이스 Case 1-1 | |
-| Please enter your ID | 화면 2 | |
-| Password | 화면 3 · 케이스 Case 1-1 | |
-| Please enter your password | 화면 3 | |
-| Sign In | 화면 4 · 케이스 Case 1-1 | |
-| Shut Down | 화면 5 | |
-| © Seegene Inc. All rights reserved. | 화면 6 | |
-| Invalid ID or password. ({n}/10 attempts) | 케이스 Case 1-1 (n = 1) | |
+| ID | 화면 2 · 케이스 Case 1-1 | LID-LOG-003 |
+| Please enter your ID | 화면 2 | LID-LOG-004 |
+| Password | 화면 3 · 케이스 Case 1-1 | LID-LOG-005 |
+| Please enter your password | 화면 3 | LID-LOG-006 |
+| Sign In | 화면 4 · 케이스 Case 1-1 | LID-LOG-007 |
+| Shut Down | 화면 5 | LID-LOG-028 |
+| © Seegene Inc. All rights reserved. | 화면 6 | LID-LOG-009 |
+| Invalid ID or password. ({n}/10 attempts) | 케이스 Case 1-1 (n = 1) | LID-LOG-010 |
