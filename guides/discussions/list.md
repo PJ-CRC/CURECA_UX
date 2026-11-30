@@ -20,7 +20,9 @@
 
 ## 3. 논의 중 · 내부
 
-없음
+| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [DS-0025](DS-0025.md) | Dashboard의 Inventory Status · Waste Bin/Bottle Status 영역을 재고 · 폐기함 정책 cids에 더함 | 내부 | POL-INV-003, POL-INV-005 | TI-DAS, LI-DAS | 2026-11-30 | 논의 중 |
 
 ## 4. 결정 · 작업 중
 
