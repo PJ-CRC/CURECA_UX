@@ -2,11 +2,11 @@
   "id": "brex-01_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-11-30T15:08:42+09:00",
+  "status": "대기",
+  "at": "2026-11-30T15:12:45+09:00",
   "createdAt": "2026-11-30T15:04:42+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R003",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,25 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "System Setting메뉴 옮겨줘\n\n이전 작업방: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-573471&t=OAli4FcnreqZfh0m-1",
-  "note": "케이스 3 · 1단계 · 20261130-서보경-system-setting — [1단계] 요건 목록을 확인해 주세요\n요청 출처: Workbench R003 (서보경, 2026-11-30) · 작업이 지나가는 단계: 1 → 2 → 3 → 4 → 5\n\n**1. 요건 목록**\n- 요건 1. System Setting 화면을 「System Setting_asis(작업중)」 기준으로 「System Setting_tobe(작업중)」 페이지에 다시 그림\n  - 경로 분기 기준: 8 옮겨 다시 그림 (케이스 3) · 읽는 강도: 케이스 3 (다시 그리기) · UI 작업: 대상 아님 (케이스 3 기본값)\n\n| 대상 화면 | 케이스 | 작업 대상 | 근거 |\n| --- | --- | --- | --- |\n| System Setting (TI-STN-02) | 3 | O | 요청 글 \"System Setting메뉴\" |\n| System Setting (LI-STN-02) | 3 | O | 짝 화면 · 함께 고침 (같은 Session Timeout · Log Management 기능, L-IOS에 Language · Export / Import Location 더 있음) |\n\n**2. 찾았지만 대상 아님**\n- Information (LI-INF): 패널 CID 칸 오기(`LI-STN-02`)일 뿐 System Setting 기능과 상관없음 (LI-INF-R01에 이미 있음)\n\n**3. 영향 화면** — 없음. 옮겨 다시 그리는 요건이라 바뀌는 글자 · Common UX 번호가 없음 (2단계에서 정책으로 다시 찾음)\n\n**4. 대상 화면의 반영 대기 항목** (`대기 (확인 필요)` 없음)\n\n| 묶음 (근거) | 항목 ID | 변경 전 → 변경 후 |\n| --- | --- | --- |\n| 1 오타 · 영어 표기 | TI-STN-02-R02 · LI-STN-02-R02 | Languge, Seting, Cureca, Patial Running → Language, Setting, CURECA, Partial Running |\n| 1 | TI-STN-02-R06 · LI-STN-02-R05 | 단위 \"분\" → 영어 표기 (min 등) |\n| 2 디스크립션 정리 | TI-STN-02-R01 · LI-STN-02-R01 | 0 \"데이터 백업, 복구\" 문구 정리 |\n| 2 | TI-STN-02-R04 | \"Automatically locks the system…\" → 로그아웃 뜻으로 문구 정리 |\n| 2 | TI-STN-02-R07 | 6-2 L-IOS 동작(USB 저장 팝업) → T-IOS 동작만 남김 |\n| 3 정책 반영 (POL-ACC-008) | TI-STN-02-R03 · LI-STN-02-R03 | Session Timeout 기본 Off, 장비 통합 상태가 Ready · Not Initialized일 때만 적용 |\n| 3 (POL-SYS-004 규칙 2) | TI-STN-02-R09 · LI-STN-02-R09 | 6-2 [Export] \"하나의 파일로 Packaging\" → 고른 기간의 Log를 내려받는다고만 적음 |\n| 4 Language 7개 언어 (POL-COM-004) | TI-STN-02-R10 · LI-STN-02-R10 | Language 7개 언어 중 선택, 기본 English |\n\n- 묶음 4 참고: TI-STN-02는 asis v2.1.17에서 Language를 지움(Profile 팝업으로 옮김). LI-STN-02 asis는 이미 7개 언어 · 기본 English\n\n[질문 대기]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\nQ1 반영 대기 묶음 1 (오타 · 영어 표기: TI-STN-02-R02 · R06, LI-STN-02-R02 · R05)을 이번에 반영할까요?\n  - 반영 (추천)\n  - 이번엔 안 함\nQ2 반영 대기 묶음 2 (디스크립션 정리: TI-STN-02-R01 · R04 · R07, LI-STN-02-R01)을 이번에 반영할까요?\n  - 반영 (추천)\n  - 이번엔 안 함\nQ3 반영 대기 묶음 3 (정책 반영: TI-STN-02-R03 · R09, LI-STN-02-R03 · R09)을 이번에 반영할까요?\n  - 반영 (추천)\n  - 이번엔 안 함\nQ4 반영 대기 묶음 4 (Language 7개 언어: TI-STN-02-R10, LI-STN-02-R10)를 어떻게 할까요?\n  - L만 반영 · T 제외 (추천)\n    LI-STN-02-R10 반영, TI-STN-02-R10은 T-IOS에 Language가 없어 제외 (바꾸지 않음)\n  - 둘 다 반영\n  - 이번엔 안 함\n  TI-STN-02는 v2.1.17에서 Language를 지워 R10을 넣을 자리가 없음\nQ5 위 요건 목록과 흐름대로 진행하고 2단계로 넘어갈까요?\n  - 이대로 진행 (추천)\n  - 고칠 곳 있음\n\n규칙 점검: 1단계 「하지 않는 것」 · 마침 점검 앞까지 지킴 (Figma asis 페이지는 열지 않고 asis 화면 MD로만 읽음, To-Be 화면 MD 빈 틀 TI-STN-02 · LI-STN-02 만듦)\n작업 기준: basis 2026-11-30 15:07 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "[1단계] 요건 목록과 반영 대기 묶음(Q1 ~ Q5)을 확인해 주세요. 추천대로면 「추천대로 진행」을 눌러 주세요.",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      },
-      {
-        "label": "고칠 곳 있음"
-      }
-    ],
-    "free": true
-  },
-  "replies": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-11-30T15:12:45+09:00",
+      "by": "서보경",
+      "q": "[1단계] 요건 목록과 반영 대기 묶음(Q1 ~ Q5)을 확인해 주세요. 추천대로면 「추천대로 진행」을 눌러 주세요.",
+      "text": "Q1: 반영\nQ2: 어떻게 반영하겠다는 의미야? L은 특정 저장되는 공통팝업을 띄워야하고, T는 그냥 web브라우저 환경이기 때문에 그냥 바로 브라우저 단위 다운로드 기능이 제공되면 되는거야\nQ3: 반영\nQ4: L만 반영 · T 제외\nQ5: 이대로 진행"
+    }
+  ],
   "raws": [
     {
       "at": "2026-11-30T15:08:50+09:00",
