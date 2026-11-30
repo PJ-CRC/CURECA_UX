@@ -1,0 +1,12 @@
+{
+  "rev": "20261130-171042_daye",
+  "by": "Claude",
+  "at": "2026-11-30T17:10:42+09:00",
+  "note": "COMM-3-a(1/2) 4 프로그램 종료 버튼: Admin · User의 [Shut Down]은 CURECA Status가 Running 또는 Error일 때 Alert_051 (Figma Common UX와 맞춤)",
+  "base": "20261130-131911_daye",
+  "pc": "DAYE",
+  "req": "Login 작업 Q3: 종료 버튼 Running · Error 때 Alert_051 (사용자 제시 2026-11-30)",
+  "jobId": "",
+  "file": "Common UX 가이드.md",
+  "orig": true
+}
