@@ -95,4 +95,5 @@
 - **문구를 Figma 기준으로 바꾼 행 (16행):** MS_Alert_001, 002, 005, 031, 033, 034 ~ 037, MS_Confirm_018 ~ 023, 025. 바꾸기 전 문구는 각 행의 「확인할 점」에 적혀 있습니다.
 - Figma의 문법 오류(`a already scanned`, `the All sections`, `The delete is complete.`)는 2026-11-30 Figma와 함께 고쳤습니다. Figma 문구가 글자 규칙과 다른 곳(마침표 · 대소문자)은 규칙을 적용한 문구로 적었습니다.
 - Figma의 Alert-ms · Confirm-ms 섹션에도 글자 규칙을 적용했습니다(2026-11-30).
-- MS 카탈로그 총 67행 (MS_Alert 41, MS_Confirm 26).
+- **삭제 표시 (28행):** Figma Alert-ms · Confirm-ms 목록에 문구가 없는 행은 「사용 여부」 칸을 새로 만들어 「삭제」로 표시하고 행은 남겼습니다(MS_Alert_004, 011, 014, 015, 017, 020 ~ 022, 029, 030, 032, MS_Confirm_001 ~ 017). 나머지 39행은 「사용」입니다.
+- MS 카탈로그 총 67행 (MS_Alert 41: 사용 30 · 삭제 11, MS_Confirm 26: 사용 9 · 삭제 17).
