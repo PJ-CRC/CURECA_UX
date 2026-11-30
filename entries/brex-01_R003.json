@@ -2,11 +2,11 @@
   "id": "brex-01_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-11-30T15:16:57+09:00",
+  "status": "대기",
+  "at": "2026-11-30T15:18:37+09:00",
   "createdAt": "2026-11-30T15:04:42+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R003",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,24 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "System Setting메뉴 옮겨줘\n\n이전 작업방: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-573471&t=OAli4FcnreqZfh0m-1",
-  "note": "케이스 3 · 1단계 · 20261130-서보경-system-setting — Q2-2 고칠 문구 안을 드립니다. Q2-1과 함께 골라 주세요\n\n**Q2-2 TI-STN-02-R04 — 지금 문구와 근거**\n- 지금 화면 안내 글 (T-IOS · L-IOS 같음, Language ID `LID-STN-174`, 법인 검토 완료 · 7개 언어 번역 있음): `*Automatically locks the system after a period of inactivity.`\n- 어긋나는 곳: 디스크립션 2와 정책 POL-ACC-008은 \"조작이 없으면 자동 로그아웃 → 다시 조작하면 Alert_016 뒤 로그인 화면으로 이동\"인데, 안내 글은 \"시스템을 잠근다(lock)\"라고 씀\n- 고치면 영어 문구가 바뀌어 4단계 언어셋에서 새 번역이 필요함 (바꾸지 않으면 기존 번역 그대로)\n\n| 안 | 문구 |\n| --- | --- |\n| 안 1 (추천) | `*Automatically logs out after a period of inactivity.` |\n| 안 2 | `*Automatically logs you out after a period of inactivity.` |\n| 바꾸지 않음 | `*Automatically locks the system after a period of inactivity.` 그대로 (LID-STN-174 유지) |\n\n[질문 대기]\nQ2-1 TI-STN-02-R01 · LI-STN-02-R01 (0 메뉴 정의 \"시스템 설정 및 데이터 백업, 복구, 로그 추출을 할 수 있는 메뉴\"에서 \"데이터 백업, 복구\"를 지움 — 이 화면에 백업 · 복구 기능이 없음)을 반영할까요?\n  - 반영 (추천)\n  - 이번엔 안 함\n  - 바꾸지 않음\nQ2-2 Session Timeout 안내 글을 어떻게 할까요? (T-IOS · L-IOS 함께)\n  - 안 1 (추천)\n    *Automatically logs out after a period of inactivity.\n  - 안 2\n    *Automatically logs you out after a period of inactivity.\n  - 바꾸지 않음\n    지금 문구 · 번역(LID-STN-174) 그대로\n  - 이번엔 안 함\n  근거: 디스크립션 2 · POL-ACC-008은 자동 로그아웃\n\n규칙 점검: 1단계 마침 점검 전 (반영 대기 항목마다 답을 받아야 넘어감, 근거 없이 고르지 않음)\n작업 기준: basis 2026-11-30 15:07 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q2-1(데이터 백업, 복구 문구 지움)과 Q2-2(Session Timeout 안내 글 안 1 · 안 2 · 바꾸지 않음)를 골라 주세요.",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      },
-      {
-        "label": "고칠 곳 있음"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-11-30T15:12:45+09:00",
@@ -48,6 +37,12 @@
       "by": "서보경",
       "q": "Q2 묶음(디스크립션 정리) 중 Q2-1 · Q2-2만 골라 주세요. TI-STN-02-R07은 답(T는 브라우저 다운로드)대로 반영합니다.",
       "text": "Q2-2 무슨 문구로 고치겠다는 거야?"
+    },
+    {
+      "at": "2026-11-30T15:18:37+09:00",
+      "by": "서보경",
+      "q": "Q2-1(데이터 백업, 복구 문구 지움)과 Q2-2(Session Timeout 안내 글 안 1 · 안 2 · 바꾸지 않음)를 골라 주세요.",
+      "text": "모두 추천대로 진행해줘"
     }
   ],
   "raws": [
