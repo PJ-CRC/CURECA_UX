@@ -1,4 +1,4 @@
-# 반영 대기 목록
+|||||| LNB > Quick Start ("Test Status > Quick Start" 지움, IA는 LNB 메뉴뿐이고 LI-TMG-02에 진입 없음) (2026-11-30 정다예 답) || 작업 중 (20261130-정다예-quick-start) |||||| [Quick Start]는 장비 통합 상태가 Ready, Running, Partial Running일 때만 누를 수 있음(POL-EQP-003 규칙 6). 누른 때 Sample 정보 로드 · Consumable Trolley 감지 · Trolley 1층 Tray · 네트워크 연결 · Module Door 닫힘이 모두 만족되면 이 Popup을, 하나라도 아니면 [LI-RUN-P] Run Notification을 띄움 (2026-11-30 정다예 답) || 작업 중 (20261130-정다예-quick-start) # 반영 대기 목록
 
 > 아직 화면에 반영하지 않은 변경(상태 `대기` · `작업 중`)을 모은 목록입니다. 쓰는 법은 [reference-rules/pending-changes.md](../reference-rules/pending-changes.md)입니다. 반영을 마치거나 제외한 항목은 [closed.md](closed.md)로 옮깁니다. 2026-11-24에 asis 화면 MD의 반영 대기 목록을 모두 옮겨 시작했습니다.
 
