@@ -76,13 +76,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 - 동작
   - 입력된 정보의 유효성 검증 후 비밀번호 변경 실행
   - 단, 유효성 검증에 실패 할 경우 표출 항목 별 안내 문구 노출
-  - 유효성 검증 완료 후 로그인 화면으로 이동 : <span style="color:red">LI-LOG-01</span>
+  - 유효성 검증 완료 후 로그인 화면으로 이동 : <span style="color:red">[LI-LOG-01] Sign In</span>
   - (변경한 비밀번호로 재로그인 진행)
 - 정책 참고 : POL-ACC-003
 
 **3  [<span style="color:red">Cancel</span>] 버튼**
 - 동작
-  - 클릭 시, <span style="color:red">Popup이 닫히고 로그인 화면으로 이동 : LI-LOG-01</span>
+  - 클릭 시, <span style="color:red">Popup이 닫히고 로그인 화면으로 이동 : [LI-LOG-01] Sign In</span>
   - <span style="color:red">다음 로그인 시 이 Popup 다시 노출</span>
 - 정책 참고 : POL-ACC-003
 
