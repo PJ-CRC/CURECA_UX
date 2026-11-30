@@ -271,6 +271,12 @@ started: 2026-11-30
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | Running인 Module의 [Unlock] 확인 Confirm 문구 (기존 화면 `Do you want to continue?` / `Finishing current task, then pausing. …`, Plate Sealing은 PCR Setup 문장 더함 · 카탈로그 Confirm_008 `Unlock the door?`, 반영 대기 LI-INS-01-P-R04) | LI-INS-01-P #2-5 · 케이스, LI-INS-02-T #3-1 | | L-IOS만 | |
+| Q2 | Error Rate 표시 위치 (지금 Management Popup, 8월 정책서는 Instrument Detail의 Module 이름 아래, 고객 논의 CA-0001) | TI-INS-02-01-P #2, LI-INS-02-01-P #2 | (CA-0001) | 같음 | |
+| Q3 | 장비 모듈 상태가 Running이 아닌 이유(Error · Paused · Initializing 등)로 Enabled를 바꿀 수 없을 때의 Alert (Alert_013은 Running만, 반영 대기 TI-INS-02-01-P-R06) | TI-INS-02-01-P #3 | | T-IOS만 | |
+| Q4 | Door 잠금 방식: [Lock] 버튼(기존 화면 Ver 2.1.17) / 닫고 5초 뒤 자동 잠금(정책서) - 기존 화면대로 [Lock]으로 그림 | LI-INS-01-P #0 · #2-5 · #2-6, LI-INS-02-T #3 · #3-1, LI-INS-01-T #6 | DS-0017 | L-IOS만 | |
+| Q5 | [Lock] 안내 문구 하나로 (`Close the door, then press Lock to lock it.` / `Close the door and press Lock. The module will resume once locked.` / `Close the door and press the 'Lock' button to resume the module`) | LI-INS-01-P #2-6 · #2-7 · 케이스 | DS-0017 | L-IOS만 | |
+| Q6 | Door가 여러 개인 Module의 도어 열림 상태 표시 대상 (Sample Pre-treatment만 → Sample Storage · 단디메카 Sample Pre-treatment) | TI-INS-02-T #1-4, LI-INS-02-T #1-4 | DS-0018 | 같음 | |
 
 ## 변경 확인
 <!-- 사용자 확인 목록의 변경 확인이자 이 작업으로 화면에서 바뀐 요소의 목록. 원본은 이 표. 줄은 지우지 않음 -->
