@@ -190,7 +190,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 공통 UX 참고 : COMM-5-c
 
 **5  Capacity Tooltip**
-- 툴팁 내용
+- Tooltip 내용
   - Capacity : Shown only for fixed-capacity storage.
   - Required Qty : Displays the additional quantity required based on current inventory.
   - Status : Status is determined by run availability.
@@ -228,7 +228,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 1-1. Info 아이콘의 툴팁 노출
+#### 1-1. Info 아이콘의 Tooltip 노출
 
 
 ## Alert · Confirm · Toast

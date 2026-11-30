@@ -64,7 +64,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - <span style="color:red">SG protocol</span>(시스템 기본 Protocol) 이름 정보
   - 그 외 : 사용자가 Protocol 생성 시 입력한 Protocol 이름 정보
 - Usage
-  - 사용자가 Applied 설정한 Protocol 표시
+  - 사용자가 Applied 설정한 Protocol 노출
 - Modified By
   - 해당 Protocol의 세부 데이터를 최종으로 수정한 사용자 ID 정보
 - Modified Date/Time
@@ -92,7 +92,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - <span style="color:red">SG protocol</span>(시스템 기본 Protocol) 이름 정보 (고정)
   - 그 외 : 사용자가 Protocol 생성 시 입력한 Protocol 이름 정보
 - Usage
-  - 사용자가 Applied 설정한 Protocol 표시
+  - 사용자가 Applied 설정한 Protocol 노출
 - Modified <span style="color:red">By</span>
   - 해당 Protocol의 세부 데이터를 최종으로 수정한 사용자 ID 정보
 - Modified Date/Time

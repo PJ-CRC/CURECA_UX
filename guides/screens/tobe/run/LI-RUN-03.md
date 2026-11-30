@@ -211,7 +211,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 공통 UX 참고 : COMM-5-c
 
 **5  Capacity Tooltip**
-- 툴팁 내용
+- Tooltip 내용
   - <span style="color:red">Capacity</span> : Shown only for fixed-capacity storage.
   - Required Qty : Displays the additional quantity required based on current inventory.
   - Status : Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock).
