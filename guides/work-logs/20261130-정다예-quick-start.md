@@ -2,7 +2,7 @@
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 정다예
 menu: Quick Start (QUK)
-cids: []
+cids: [LI-QUK]
 policies: []
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4347-57288 (UX AI TEST 「Quick Start_tobe(작업중)」 페이지)
@@ -23,7 +23,7 @@ started: 2026-11-30
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | |
+| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 (진행 중인 20261130-정다예-run은 menu Run · cids LI-RUN-*로 겹치지 않음. LI-RUN-P를 이 화면이 부름) |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
@@ -38,16 +38,65 @@ started: 2026-11-30
 - 공유 파일 없음
 
 ## 요건 목록
-<!-- 1단계 절차 2번(요건 · 대상 화면) · 절차 4번 순서 6(요건마다 경로). 틀은 flow/1-requirements.md "요건 목록 틀": 요건마다 `### 요건 번호. 요건` 묶음, 맨 끝에 작업이 지나가는 단계, 그 아래 "찾았지만 대상 아님" · "영향 화면" -->
+
+### 요건 1. Quick Start 화면을 「Quick Start_asis」 기준으로 「Quick Start_tobe(작업중)」 페이지에 다시 그림
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 8 옮겨 다시 그림 (케이스 3) (요청 글 "옮겨줘", 바꾸는 요건 없음) · 케이스 3 (다시 그리기)
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (케이스 3 기본값, 4단계 UX 확정 때 다시 정함)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Quick Start (LI-QUK) | 3 | O | 요청 글 "quick start" (asis 페이지의 기획 프레임 하나) |
+
+- 짝 화면 없음: L-IOS 단독 (IA에 TI 짝 없음, asis 화면 MD `tl_relation: 단독`)
+- 케이스: `screens/tobe/`에 LI-QUK 화면 MD가 없어 케이스 3. 빈 틀(`templates/screen.md`)로 `screens/tobe/quick-start/LI-QUK.md`를 만듦 (2026-11-30)
+
+작업이 지나가는 단계: 1 → 2 → 3 → 4 → 5
+
+### 찾았지만 대상 아님
+
+| 찾은 화면 (CID) | 찾은 법 (말 · 번호 · CID) | 대상이 아닌 이유 |
+| --- | --- | --- |
+| Run Preparation Popup (LI-RUN-P, tobe) | 호출 관계 (LI-QUK #0 "Run 실행 조건이 불만족 시 LI-RUN-P 팝업 노출") | 이 화면이 부르기만 하고, 이번 작업은 다시 그리기라 부르는 동작이 바뀌지 않음. LI-RUN-P는 진행 중인 작업 20261130-정다예-run의 대상 |
+| Test Status (LI-TMG-02 asis) | 같은 글자 "Quick Start" (Start Date/Time 설명 "Run 또는 Quick Start를 통해 Run Start를 요청한 시점") | 이름만 나옴. 이번 작업으로 바뀌지 않음 |
+
+### 영향 화면
+
+없음 — 호출 관계 · 같은 글자로 찾았으나 다른 메뉴에서 맞춰 고칠 화면이 없음 (LNB의 Quick Start 메뉴는 LNB 글자일 뿐 바뀌지 않음)
 
 ## 읽은 화면
-<!-- 1단계 절차 3번. 틀은 flow/1-requirements.md "읽은 화면 틀" -->
+
+| 화면 (CID) | 읽은 것 (화면 MD / 기획 프레임 / 케이스 프레임 / 호출 화면) | Figma 링크 |
+| --- | --- | --- |
+| Quick Start (LI-QUK) | asis 화면 MD (케이스 절: Case 1 소모품 / 시약 데이터 로딩 중 `LI-QUK/Case`), 호출 Confirm_001 · Confirm_002 · LI-RUN-P (이름 · 여는 곳만) | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-95245 |
+
+- asis 화면 MD에 "asis 추출 빠짐"(링크만 있고 내용이 없는 케이스 · 섹션) 없음
+- Module · Unit 이름 대조 (`glossary/modules.csv` · `module-units.csv`): 화면 · 디스크립션에 Module · Unit 이름이 없음 (#3 · #4 "모듈 하위의 Unit 기준", #6 "모듈별 하위 폐기함"만). 폐기함 표기는 반영 대기 LI-QUK-R08
 
 ## 뒤 단계용 확인 항목(claude)
-<!-- 1단계 절차 4번 순서 3. 요청자에게 보여 주지 않음. 틀은 flow/1-requirements.md "뒤 단계용 확인 항목 틀" -->
+
+| # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
+| --- | --- | --- | --- | --- |
+| 1 | 1. 기능 정의가 안 된 요소: 값을 누를 수 있는지(재고 · 폐기함 수를 눌러 상세로 가는지), 표 안 숫자가 0일 때 모습이 없음 | LI-QUK #3 · #4 · #6 | 3단계 | |
+| 2 | 1. 기능 정의가 안 된 요소: 팝업 닫기 [X]가 화면에 없음. Confirm_001 카탈로그 조건은 "Quick Start 진행 중 [X] 선택 시" (반영 대기 LI-QUK-R10과 같은 곳) | LI-QUK #7 | 2단계 | |
+| 3 | 4. 요청과 기존 화면이 맞지 않는 곳: #8 [Quick Start] → Confirm_002. 카탈로그 Confirm_002 조건은 "[Run Start] 선택 시"만 | LI-QUK #8 | 2단계 | |
+| 4 | 1. 기능 정의가 안 된 요소: Case 1 로딩 중 소모품 · 시약 · Protocol · 폐기함 칸에 무엇을 보여 주는지 (케이스 화면 글자에는 Sample 수 `-`만 있음) | LI-QUK Case 1 | 3단계 | |
 
 ## 대상 화면의 반영 대기 항목
-<!-- 1단계 절차 3번 순서 4. 틀은 flow/1-requirements.md "대상 화면의 반영 대기 항목 틀" -->
+
+| 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
+| --- | --- | --- | --- | --- | --- |
+| 1 용어 · 표기 (`glossary/terms.csv`, 오타) | Quick Start (LI-QUK) | LI-QUK-R02 | 4 "nsufficient" | Insufficient | |
+| 1 용어 · 표기 (`glossary/terms.csv`, 오타) | Quick Start (LI-QUK) | LI-QUK-R05 | 4-1 "유효기한", 버전 메모 "유효기간" | Expiration Date | |
+| 1 용어 · 표기 (`glossary/terms.csv`, 오타) | Quick Start (LI-QUK) | LI-QUK-R08 | 6 "장비 내 waste bin/bottle", "폐기함", 화면 "Check waste bin/bottle" | Waste Bin/Bottle | |
+| 2 재고 상태 (`glossary/status-values.csv 재고 상태`, POL-INV-003) | Quick Start (LI-QUK) | LI-QUK-R04 | 4 Reagent에 재고 상태(Insufficient / Low / Sufficient)를 씀 | 디스크립션에 넣음: Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient)를 씀 | |
+| 2 재고 상태 (`glossary/status-values.csv 재고 상태`, POL-INV-003) | Quick Start (LI-QUK) | LI-QUK-R03 | 3 Insufficient "재고가 0인", Low "재고가 부족한" | TI-IVT-03-T 반영 대기 목록 1과 같이 (정의는 상태값 표, 화면 문구는 예시) — 바뀔 글 안: 묻기 | |
+| 3 정책 (POL-SMP-007 규칙 8) | Quick Start (LI-QUK) | LI-QUK-R07 | 5 Protocol은 Applied 값만 보여 줌. Allow Protocol Changes Before Test가 ON이어도 Quick Start에서는 바꿀 수 없는지 설명 없음 | 디스크립션에 넣음: Quick Start는 Protocol Setting의 Applied Protocol로만 Run함. Allow Protocol Changes Before Test가 On이어도 여기서는 Protocol을 고를 수 없음 | |
+| 4 디스크립션 정리 (점검 발견) | Quick Start (LI-QUK) | LI-QUK-R01 | 0 표출 항목에 Check test protocol(5), Check waste bin/bottle(6)이 빠짐. "시약 유효기한 상태"는 4-1 문구만 남음 | 표출 항목을 1~6과 맞춤 — 바뀔 글 안: 묻기 | |
+| 4 디스크립션 정리 (점검 발견) | Quick Start (LI-QUK) | LI-QUK-R09 | 화면 "SG protocol" | LI-RUN-02-01 반영 대기 목록 6과 같이 통일 — LI-RUN-02-01-R06 값은 `SG protocol`(2026-11-30 정다예 답). 이 화면은 이미 `SG protocol` | |
+| 5 무엇으로 바꿀지 아직 정해지지 않은 항목 | Quick Start (LI-QUK) | LI-QUK-R06 | 2 "(트롤리에 도킹된)" | STAT Storage Sample을 Total Sample·STAT Sample에 어떻게 셈할지 팀 논의 후 정함 (PD-0003, 상태 대기) | |
+| 5 무엇으로 바꿀지 아직 정해지지 않은 항목 | Quick Start (LI-QUK) | LI-QUK-R10 | 7 [Cancel] → Confirm_001. 카탈로그 Confirm_001 조건은 "Quick Start 진행 중 [X] 선택 시" | 조건을 [Cancel]로 맞추거나 [X]를 화면에 둠 | |
 
 ## 근거
 <!-- 2단계. 틀은 flow/2-evidence.md "작업 기록에 쓰는 것"의 "근거 틀" -->
