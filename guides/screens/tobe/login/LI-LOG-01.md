@@ -19,7 +19,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 # LI-LOG-01 Sign In
 
 - T/L 차이: T-IOS에는 종료 버튼이 없고, L-IOS에는 [Shut Down] 버튼(5)이 있음
-- 호출하는 화면: [LI-LOG-01-P] Reset Initial Password (4 [Sign In] → 최초 로그인 · 관리자 비밀번호 재설정 뒤), [LI-LOG-02-P] Account Locked (4 [Sign In] → 인증 실패 누적 10회), Confirm_020 (5 [Shut Down])
+- 호출하는 화면: [LI-LOG-01-P] Reset Initial Password (4 [Sign In] → 최초 로그인 · 관리자 비밀번호 재설정 뒤), [LI-LOG-02-P] Account Locked (4 [Sign In] → 인증 실패 누적 10회), Confirm_020 (5 [Shut Down]), Alert_051 (5 [Shut Down], CURECA Status가 Running 또는 Error일 때)
 - 호출되는 곳: 프로그램 시작, 로그아웃 · Session Timeout 뒤
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -68,6 +68,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 **5  [Shut Down] 버튼**
 - 동작
   - 선택 시, Confirm 노출 : Confirm_020
+  - <span style="color:red">단, CURECA Status가 Running 또는 Error일 경우 Alert 노출 : Alert_051</span>
 - 정책 참고 : POL-ACC-004
 
 **6  Copyright 정보**
@@ -103,6 +104,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
 | 5 | Confirm | Confirm_020 | [Shut Down] 선택 시 | Shut Down 선택 시 → 시스템 종료 / Cancel 선택 시 → 해당 Confirm 닫힘 |
+| 5 | Alert | Alert_051 | [Shut Down] 선택 시 CURECA Status가 Running 또는 Error일 때 | OK 선택 시 → Alert 닫힘 |
 
 ## 화면 예시 글자
 
