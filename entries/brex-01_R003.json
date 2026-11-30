@@ -2,11 +2,11 @@
   "id": "brex-01_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-11-30T16:20:37+09:00",
+  "status": "대기",
+  "at": "2026-11-30T16:28:04+09:00",
   "createdAt": "2026-11-30T15:04:42+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R003",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "System Setting메뉴 옮겨줘\n\n이전 작업방: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-573471&t=OAli4FcnreqZfh0m-1",
-  "note": "케이스 3 · 3 ~ 4단계 · 20261130-서보경-system-setting — 3단계 화면 그리기 · 기계 검사를 마치고 4단계 사용자 확인 목록을 올립니다.\n\n**[3단계] 한 일**\n- TI-STN-02: 화면 영역(Common UX) · 패널 · 사용자 확인 라벨 · 목록을 그림 (케이스 화면 없음)\n- LI-STN-02: T를 복제해 L만의 Language · Export / Import Location · 저장 조건을 더하고, 패널 · 라벨 · 목록과 LI-STN-02/Case(Case 1-1 · 1-2)를 그림\n- 메뉴 단위 표시 · 메뉴 보드 · 차수 보드 높이와 L-IOS 줄 위치를 맞춤, 화면 MD 머리말 figma에 섹션 링크\n- 6-1 Log Date Range는 기간 글자가 말줄임돼 10 넓힘, 케이스의 Toast · Confirm_032 · Alert_049는 Common UX Toast · Popup/Alert로 그림\n- 용어 점검: 남은 표현 없음 / 기계 검사(마침 점검 1 ~ 19): 통과\n- 사용자 확인 목록: 질문 대기 5 · 변경 확인 8\n\n**[질문 대기] 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 추천 |\n| --- | --- | --- | --- | --- |\n| Q1 | TI · LI 6-1 Log Date Range | 처음 들어올 때 기본 기간 (기존 화면에 없음) | 최근 7일 / 오늘 / 비워 둠 | 최근 7일 (화면 예시) |\n| Q2 | LI 3-1 Path | Path가 비어 있을 때 보이는 것 · 처음 값 | Placeholder / 기본 경로 / 고객에게 물음 | |\n| Q3 | LI 3-1 · 7 | Windows 경로 형식이 아닌 값을 직접 입력하고 [Save]할 때 안내 | 새 Alert / 안내 없음 / 고객에게 물음 | |\n| Q4 | TI · LI 6-2 [Export] | [Export] 실패(경로 · USB 없음 등) 안내. T-IOS는 웹 브라우저가 알림 | Alert_053 / 새 Alert / 고객에게 물음 | Alert_053 (L-IOS, Export failed.) |\n| Q8 | TI · LI 0 | 메뉴 정의에 백업 · 복원은 서버에서 관리함을 알릴지 | 알림 / 알리지 않음 | |\n\n**[변경 확인] 맞는지 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 고를 것 |\n| --- | --- | --- | --- | --- |\n| C1 | TI · LI 2 Session Timeout | 기본값 · 적용 상태 없음 | 기본 Off, CURECA Status가 Ready 또는 Not Initialized일 때만 적용 (POL-ACC-008) | 맞음 / 되돌림 |\n| C2 | TI · LI 6-2 [Export] | 전체 로그 Packaging · 폴더 경로 저장 | 고른 기간의 Log를 내려받음, 파일 형식은 적지 않음 (POL-SYS-004) | 맞음 / 되돌림 |\n| C3 | TI 6-2 [Export] | L-IOS Popup · 윈도우 탐색기 동작이 함께 있음 | 웹 브라우저 다운로드로 바로 내려받음 (DS-0019) | 맞음 / 되돌림 |\n| C4 | LI 6-2 [Export] | T-IOS 동작 함께 적음, COMM-5-j(4/4) | L-IOS 동작만, COMM-5-m(2/4) | 맞음 / 되돌림 |\n| C5 | TI · LI 0 | 데이터 백업, 복구, 로그 추출 | \"데이터 백업, 복구\" 지움 (POL-SYS-004) | 맞음 / 되돌림 |\n| C6 | TI · LI 2 안내 글 | *Automatically locks the system … | *Automatically logs out after a period of inactivity. | 맞음 / 되돌림 |\n| C7 | TI · LI 2-1 | 60 분 | 60 min | 맞음 / 되돌림 |\n| C9 | TI 0 | 1 Language (취소선) | 제거된 요소 1개 지움 | 맞음 / 되돌림 |\n\n**[참고]**\n- 3단계에서 확인된 것(반영한 항목): C8 Languge → Language, C10 공통 UX 참고 줄 더함, C11 CURECA · 띄어쓰기 · 오타\n- 기획 진행 표시는 케이스 3이라 asis 값 그대로 둠\n- 사용자 확인 라벨 TI · LI 2, LI 3-1은 네 방향 모두 글자를 가려 규칙대로 번호 오른쪽에 둠\n\n규칙 점검: 3단계 「하지 않는 것」 · 마침 점검(케이스 3 14 ~ 16 포함) 지킴. 화면 나눠 그리기 해당 없음(화면 2개)\n작업 기준: basis_start 2026-11-30 15:07 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
@@ -37,15 +37,7 @@
     }
   ],
   "marks": [],
-  "ask": {
-    "q": "[4단계] 사용자 확인 목록(질문 대기 Q1 ~ Q4 · Q8, 변경 확인 C1 ~ C7 · C9)에 답해 주세요. 고객에게 물을 것은 「고객에게 물음」으로 골라 주세요.",
-    "options": [
-      {
-        "label": "추천대로 진행 · 변경 확인 모두 맞음"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-11-30T15:12:45+09:00",
@@ -70,6 +62,12 @@
       "by": "서보경",
       "q": "[2단계] 근거와 정책 수정 범위(Q1 ~ Q3 DS-0019 · DS-0020 · DS-0021)를 확인하고 3단계로 넘어갈지(Q4) 골라 주세요.",
       "text": "Q1: 나 T-IOS 모든 Export\nQ2: 어 이번에 7개 국어 설정 들어간것 정책에도 반영되어 업데이트외어야해. 반영해줘\nQ3: 가 L-IOS만\nQ4: 넘어감"
+    },
+    {
+      "at": "2026-11-30T16:28:04+09:00",
+      "by": "서보경",
+      "q": "[4단계] 사용자 확인 목록(질문 대기 Q1 ~ Q4 · Q8, 변경 확인 C1 ~ C7 · C9)에 답해 주세요. 고객에게 물을 것은 「고객에게 물음」으로 골라 주세요.",
+      "text": "Q1: 최근 7일\nQ2: Placeholder\nQ3: 새 Alert\nQ4: T는 따로 저장 실패 알럿 주지 않는 것으로 하자. 크롬이나 엣지에서는 보통 다운로드 실패하면 자체 다운로드 기능에서 실패여부 확인 가능하지 않아?\nQ8: 알림\nC1 ~ C7, C9: 맞음"
     }
   ],
   "raws": [
