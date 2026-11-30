@@ -3,7 +3,7 @@
   "kind": "request",
   "team": "cureca",
   "status": "진행 중",
-  "at": "2026-11-30T19:38:22+09:00",
+  "at": "2026-11-30T19:40:40+09:00",
   "createdAt": "2026-11-30T19:38:14+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "quick start 옮겨줘\n이전 작업물: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-95160 (Quick Start_asis 페이지)\n(Claude 앱 대화에서 받은 요청을 Workbench 요청으로 등록)",
-  "note": "작업규칙 읽는 중 (Claude 앱 대화에서 처리)",
+  "note": "케이스 3 · 1단계 · 20261130-정다예-quick-start — 작업 기록을 만들고 요건 · 대상 화면을 짚는 중",
   "shot": "",
   "shots": [],
   "images": [],
@@ -33,7 +33,7 @@
       "cut": false
     }
   ],
-  "work": "",
+  "work": "20261130-정다예-quick-start",
   "handoff": null,
   "uid": "HVT8-R003",
   "case": "",
