@@ -4,7 +4,7 @@
   "reqId": "R003",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-11-30T16:28:41+09:00",
+  "at": "2026-11-30T16:33:09+09:00",
   "from": "2026-11-30T15:05:35+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -16,14 +16,14 @@
   "nodeId": "",
   "text": "System Setting메뉴 옮겨줘\n\n이전 작업방: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-573471&t=OAli4FcnreqZfh0m-1",
   "models": {
-    "claude-opus-5-5": 203,
+    "claude-opus-5-5": 226,
     "<synthetic>": 1
   },
-  "calls": 204,
-  "input": 401,
-  "cacheWrite": 849663,
-  "cacheRead": 38853151,
-  "output": 199636,
-  "total": 39902851,
-  "usd": 18.5623
+  "calls": 227,
+  "input": 446,
+  "cacheWrite": 891897,
+  "cacheRead": 46153478,
+  "output": 221578,
+  "total": 47267399,
+  "usd": 20.7992
 }
