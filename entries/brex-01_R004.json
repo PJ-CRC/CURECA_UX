@@ -2,8 +2,8 @@
   "id": "brex-01_R004",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-11-30T19:52:21+09:00",
+  "status": "진행 중",
+  "at": "2026-11-30T19:54:46+09:00",
   "createdAt": "2026-11-30T19:42:38+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,24 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3538-16293&t=OAli4FcnreqZfh0m-1",
-  "note": "케이스 3 · 1단계 · 20261130-서보경-dashboard — 요건 목록을 정리했습니다. 확인해 주세요.\n작업규칙 CURECA 작업규칙대로 처리: 「옮겨줘」는 asis 원본을 복제하지 않고 Dashboard_tobe에 새 규칙으로 다시 그리는 화면설계(케이스 3, 1 → 2 → 3 → 4 → 5단계)입니다. Figma는 3단계에서 그립니다.\n\n**[1단계] 요건 목록**\n- 요건 1. Dashboard 화면을 「Dashboard_asis(작업중)」 기준으로 「Dashboard_tobe(작업중)」 페이지에 다시 그림 (경로 8 옮겨 다시 그림 · UI 작업 대상 아님)\n  - Dashboard (TI-DAS) · 케이스 3 · O\n  - Dashboard (LI-DAS) · 케이스 3 · O (짝 화면 · 함께 고침, L에 구동 컨트롤러 4-1 · Door 버튼 5-2 더 있음)\n- 참조 프레임 SB_Dashboard Info · 구동 프로세스 섹션은 대상 화면이 아니라 근거로만 읽음\n- 찾았지만 대상 아님: Door Control Popup (LI-INS-01-P), Run 단계 화면 (LI-RUN-P · LI-RUN-01 ~ 04) — Dashboard를 부르거나 이동 곳으로 적었을 뿐 바뀌지 않음\n- 영향 화면: 없음 (글자 · Common UX 번호 · 호출 관계로 찾음)\n- 겹치는 다른 작업: 없음\n\n**[질문 대기] 이번 화면의 반영 대기 항목 · 진행 여부** (번호 정리 TI-DAS-R05 · LI-DAS-R04는 케이스 3 규칙상 빈 번호를 그대로 두므로 제외 처리함)\nQ1 묶음 1 용어 · 표기 반영 (요청자 확인 1)\n  - 반영 (추천)\n    TI-DAS 탭: Empty → Insufficient / TI · LI #4: CURECA 전체 구동 상태 → 장비 통합 상태 / Cureca → CURECA, Lis → LIS / High-throughput Extraction(1) → High-throughput Extraction (1) (PCR Setup(1) 등 같음)\n  - 이번엔 안 함\n  TI-DAS-R01 · R03 · R04 · R07, LI-DAS-R03 · R06 (용어집 · 상태값 · 이름 (번호) 띄어쓰기)\nQ2 TI-DAS Event 툴팁 예시 글 (요청자 확인 2)\n  - 안 1 (추천)\n    TI-DAS #5-2: [HT Extraction(3)] / ER-0112, 유닛의 상태를 확인해주세요. → [High-throughput Extraction (3)] / E0001, Plate Gripper Failure. (LI-DAS와 같게)\n  - 바꾸지 않음\n  - 이번엔 안 함\n  TI-DAS-R08 (화면 문구는 영어)\nQ3 Reagent 수량 표기 (요청자 확인 3)\n  - sets (추천)\n    TI-DAS: 270 rxns (3 sockets) → 270 rxns (3 sets), LI-DAS 그대로\n  - sockets\n    LI-DAS: 270 rxns (3 sets) → 270 rxns (3 sockets), TI-DAS 그대로\n  - 이번엔 안 함\n  TI-DAS-R02 · LI-DAS-R05 (pcr-reagents.csv 수량 단위 rxns/set, Inventory Summary 형식 {n} rxns ({m} sets))\nQ4 LI-DAS 5-2 Door 버튼 이름 (요청자 확인 4)\n  - Door Control (추천)\n    LI-DAS #5-2: 화면 Door control · 디스크립션 [Unlock] → [Door Control] (LI-INS-01-T #6과 같게), 잠금 해제 조건은 POL-EQP-008 참고로 씀\n  - Unlock\n    LI-DAS #5-2: 화면 · 디스크립션 모두 [Unlock]\n  - 이번엔 안 함\n  LI-DAS-R02 · R06 (버튼 대소문자 PD-0001은 아직 결정 전)\nQ5 묶음 5 「Dashboard Info 참고」를 정책 참고로 풀어 씀 (요청자 확인 5)\n  - 반영 (추천)\n    LI-DAS #4-1: [Initialize] · [Stop] 활성 조건 · 동작을 POL-EQP-003대로 쓰고 정책 참고 : POL-EQP-003 / TI · LI #1 · #4: Today's Orders 집계 · 장비 통합 상태를 정책대로 쓰고 정책 ID 참고 (Patial Running → Partial Running)\n  - 이번엔 안 함\n  LI-DAS-R01 · R07, TI-DAS-R06 (헌법 3조)\nQ6 위 요건 목록과 흐름대로 진행하고 2단계로 넘어갈까요 (요청자 확인 6)\n  - 이대로 진행 (추천)\n  - 고칠 곳 있음\n\n규칙 점검: 1단계 「읽지 않는 것」(Figma asis 페이지 · 정책서는 2단계) · 케이스 3 (이행 기간) 지킴. 저장소: 작업 기록 · To-Be 화면 MD 빈 틀 2개 만듦, 반영 대기 2건 제외로 closed.md에 옮김\n작업 기준: basis 2026-11-30 19:49 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "1단계 답 받음(채팅: 추천대로, [View All]은 Dashboard에서 제공하지 않음) · 답 기록 후 2단계 시작\n\n작업 기준: basis 2026-11-30 19:49 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "1단계 요건 목록 확인: Q1 ~ Q6을 골라 주세요(추천대로면 아래 첫 답).",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      },
-      {
-        "label": "고칠 곳 있음"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [],
   "raws": [],
   "work": "20261130-서보경-dashboard",
