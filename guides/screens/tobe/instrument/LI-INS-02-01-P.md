@@ -1,122 +1,161 @@
 ---
 cid: LI-INS-02-01-P
-pair_cid:
-tl_relation:   # 동일 | 권한 차이 | 기능 추가 | 단독
-title:
-path:
-type:          # Page | Popup | Tab
-version:       # X.Y.ZZ. 케이스 1 · 2는 4단계 UX 확정 때 요청자가 정한 값(그 전까지 케이스 1은 기존 Ver, 케이스 2는 비움), 케이스 3은 기존 화면의 Ver 그대로 (reference-rules/description.md 7절 "화면 정보에 적는 값")
-date:          # YYYY.MM.DD. 케이스 3은 기존 화면의 Date 그대로, 케이스 1 · 2는 작성일
-author:        # 케이스 3은 기존 화면 담당자 그대로, 케이스 1 · 2는 요청자
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
+pair_cid: TI-INS-02-01-P
+tl_relation: 기능 추가   # 동일 | 권한 차이 | 기능 추가 | 단독
+title: Management Popup
+path: Instrument > All Tab > Management Popup
+type: Popup          # Page | Popup | Tab
+version: 2.1.18
+date: 2026.11.19
+author: 이상헌
+client_mode: [Main Mode, Console Mode, MS Mode]
+user_type: [Service, Admin, User]
+policies: [POL-EQP-005, POL-EQP-009, POL-EQP-010]
+basis:
+basis_versions:
 source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+figma:
 ---
-# LI-INS-02-01-P 화면 이름
+# LI-INS-02-01-P Management Popup
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
+- T/L 차이: L-IOS는 모든 User Type이 조회만(Enabled Y / N, 3 [OK]), T-IOS(TI-INS-02-01-P)는 User Type이 Service일 때 사용 여부를 바꾸는 설정 Popup
+- 호출하는 화면: 없음 (3 [OK]는 Popup을 닫고 기존 화면 유지)
+- 호출되는 곳: [LI-INS-02-T] All Tab 2-2 [Management]
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
-
-**0  ○○ 화면**
+**0  Management Popup**
 - 정의
-  - 내용
+  - Module 및 Device의 Run-time, Error Rate, Enabled 정보를 확인하는 Popup
+  - <span style="color:red">모든 User Type이 조회만 가능 (Enabled 변경 없음)</span>
 - 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+  - Instrument 메뉴의 <span style="color:red">Detail</span> 페이지에서 [Management] 클릭 시 진입
+- 공통 UX 참고 : COMM-5-m(1/4)
+- 정책 참고 : POL-EQP-009
+- User Type : Service, Admin, User
+- L-IOS Client Mode : Main Mode, Console Mode, MS Mode
 
-**1  ○○ 영역**
-- 정의
-  - 내용
-- 공통 UX 참고 : 
+**1  목록**
+- Serial No. : Module 또는 Device의 제조번호 노출
+  - 제공하지 않을 때 '-' 표기
+  - 실제 설치된 Module 및 Device를 구분하는 값으로 <span style="color:red">사용될</span> 예정
+- Run-time : 아래 내역 참고
+  - Run-time 집계 정의
+    - 1) 집계 대상
+      - Module : 전체
+      - Device : Sample Processing, Sample Aliquoting, M9600, STARlet, Sealer, CFX96
+    - 2) 집계 기준
+      - Module 또는 Device 상태가 Running인 시간의 누적 값
+    - 3) 데이터 저장 및 처리
+      - 제어단에서 누적 Run-time을 집계하여 각 시스템(제어, L-IOS, T-IOS)의 데이터베이스(또는 파일)에 영구 저장 (Running 상태에서 다른 상태로 전환되는 시점에 저장)
+      - Run-time 데이터가 데이터베이스(혹은 파일)에 저장되는 시점에 해당 데이터를 L-IOS로 전송하여 사용자에게 정보 제공 및 유지보수 기반 정보로 활용
+      - Run-time에 기반하여 여러 Module 또는 CFX96 6대에 작업 배정 시, 균등하게 배정하여 특정 Module 또는 Device로의 작업 쏠림 방지
+- 정책 참고 : POL-EQP-005
 
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
+**1-1  Module Type(Dropdown)**
+- Default : 진입 전 Detail 페이지에서 선택된 Module의 Type이 선택된 상태로 진입
 - 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
+  - Sample Storage, Consumable Storage, Sample Pre-treatment, High-throughput Extraction, Flexible Extraction, PCR Setup, Plate Sealing, Universal PCR
+- 정렬 기준 : 위에 적은 순서대로 정렬
+- Module Type을 선택하면 그에 맞는 내용으로 자동 변경
+- 공통 UX 참고 : COMM-5-h(1/2)
 
-**2  ○○ 리스트**
-- 정의 : 
-- 정렬
-  - Default : 
-- 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
-- 동작
-  - 내용
-- 공통 UX 참고 : 
+**1-2  아코디언**
+- Module 안에 Device가 있을 때 아코디언 기능 제공
+- 각각 따로 작동, N개를 동시에 열 수 있는 구조
+- Module 안에 Device가 없을 때 아코디언 기능 미제공
+- 케이스 참고 : LI-INS-02-01-P/Case > Case 1
+- 공통 UX 참고 : COMM-5-a
 
-**3  [버튼 이름] 버튼**
-- 정의
-  - 내용
-- 활성화 조건
-  - 내용
-- 동작
-  - 내용
-- 정책 참고 : 
+**2  Error Rate**
+- <span style="color:red">User Type</span>에 따라 항목 노출
+  - <span style="color:red">User Type이 Service일 때만</span> 노출
+- 1) 집계 대상
+  - Module : 전체
+  - Device : Sample Processing, Sample Aliquoting, M9600, STARlet, Sealer, CFX96
+- 2) 집계 기준
+  - (가동 실패 횟수 / 총 가동 횟수) x 100
+  - 총 가동 횟수 집계 기준
+    - Prep Sample · Consumable 저장 Module : Module에 Trolley가 입고되어 가동이 시작된 시점
+    - Prep Sample 전처리 Module : Module에 Sample이 장착된 Rack이 로딩되어 가동이 시작된 시점
+    - Dx 전체 Module · Device : Module 또는 Device에 Plate가 입고되어 가동이 시작된 시점
+  - 가동 실패 횟수 집계 기준 : 가동이 시작된 뒤(총 가동 횟수 집계 시점 이후), 오류로 가동이 중단된 시점 (단, Consumable 부족이나 Waste Bin Full로 가동이 중단된 것은 집계 제외)
+- 3) 데이터 저장 및 처리
+  - 제어단에서 누적 불량률을 집계하여 각 시스템(제어, L-IOS, T-IOS)의 데이터베이스(또는 파일)에 영구 저장 (가동 중단 발생 시점에 저장)
+  - 불량률 데이터가 데이터베이스(혹은 파일)에 저장되는 시점에 해당 데이터를 L-IOS로 전송하여 사용자(엔지니어)에게 정보 제공 및 유지보수 기반 정보로 활용
+  - 불량률에 기반하여 여러 Module 또는 CFX96 6대에 작업 배정 시, 불량률이 높은 Module 또는 Device로의 배정 우선순위를 낮춤
+- 케이스 참고 : LI-INS-02-01-P/Case > Case 2
+- 정책 참고 : POL-EQP-010
+
+**3  [OK] 버튼**
+- 클릭 시 해당 Popup 닫힘, 기존 진입 화면 유지
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 공통 5 "케이스 화면", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다.
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
+### Case 1. Module에 Device Unit이 없는 Case
 
-### Case 1. 제목
+- 디스크립션 번호 : 1-2
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-- 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
+#### 1-1. Sample Storage
 
-#### 1-1. 조건
+- Module에 Device Unit이 없는 Case
 
-- 설명
+### Case 2. <span style="color:red">User Type</span>별 노출 Case
+
+- 디스크립션 번호 : 2
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 2-1. <span style="color:red">User Type</span>=User or Admin일 경우, Error Rate 미표기
+
+- <span style="color:red">User Type</span>=User or Admin일 경우, Error Rate 미표기
+
+#### 2-2. <span style="color:red">User Type</span>=Service일 경우, Error Rate 표기
+
+- <span style="color:red">User Type</span>=Service일 경우, Error Rate 표기
 
 ## Alert · Confirm · Toast
-
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 공통 1의 4, 케이스 3의 Toast는 flow/3-design-case3.md 3-2). Toast는 버튼 동작을 `-`로 둡니다. -->
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
 
 ## 화면 예시 글자
 
-<!-- 그릴 때 화면에 넣는 예시 값. 상태값 · 단위 · 품목 · 수치는 기준데이터(`glossary/`의 csv) · 정책 기준. 기준이 없으면 만들지 않고 "질문 대기"에 올립니다.
-     디스크립션 번호는 그 요소의 디스크립션 번호. 번호가 없는 요소는 `-`.
-     목록 · 표는 한 페이지 최대 노출 개수만큼 행을 채웁니다. 줄였으면 이유를 적습니다.
-     목록 · 표의 여러 행, 케이스 조각의 값, 지어 쓴 값을 적는 법은 flow/3-design.md 공통 1의 5. -->
-
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| 0 | Popup 제목 | Management | 기존 원본 (Instrument_asis LI-INS-02-01-P 3543:337184) |
+| 1-1 | Module Type | Sample Pre-treatment | 기존 원본, `glossary/modules.csv` |
+| 1 | 열 | Module - Device / Serial No. / Run-time(h) / Enabled | 기존 원본 |
+| 1 | 9행 (Module · Device · Serial No. · Run-time(h) · Enabled) | 기존 원본 9행 그대로 (Sample Pre-treatment (1) · (2) · (3)과 Sample Aliquoting (Upper) · Sample Aliquoting (Lower) · Sample Processing (Lower), A123B123C1234f123 · 9,193 · Y / N) | 기존 원본 (3543:337184), `glossary/module-units.csv` SamplePretreatment |
+| 1-3 | 번호 표시 1-3 | 기존 원본 자리 그대로 (디스크립션 블록 없음, Q7) | 기존 원본 |
+| 3 | 버튼 | OK | 기존 원본 |
+| 1-2 · 2 | Case 1 · 2 조각 | 기존 원본 그대로 | 기존 원본 (3543:337184 case) |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 공통 1의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     글자는 UX가이드 `Common UX 가이드.md` 4장 앞머리 "공통 글자 규칙"(대소문자 · 마침표)을 적용한 표기로 적습니다. 글자는 문구만 적습니다(언어셋 대상은 글자 그 자체). 한 자리에 따로 쓰는 글자가 함께 있으면(영역 이름과 보조 문구 등, 예: `T-IOS Network (Push Mode Only)`) 한 줄로 적지 않고 글자마다 나눠 한 줄씩 적습니다(`T-IOS Network` · `Push Mode Only`). 언어셋 줄과 맞추기 위해서입니다. 라벨 끝의 `:`와, 라벨 뒤에 붙은 값과 그 앞의 `.`를 빼고(`Event Code:` → `Event Code`, `Updated by. {id}` → `Updated by`), Module · Unit · 장비 이름 뒤 번호 `(n)` · `-n`도 뺍니다(`CFX96 (1)` · `CFX96-1` → `CFX96`). 문장 끝 마침표(`No results found.`)는 글자의 일부라 둡니다. 글 안에 값이 들어가는 글(`{n} items`)은 위처럼 `{n}`으로 둡니다.
-     컴포넌트 글 · 값 · 구분자가 한 줄로 이어진 글(예: `10 items of Items 1,112 | Open 20`)은 어느 문구를 적을지 정하지 않았습니다. 이런 글은 정하지 않고 예외 질문(작업 기록 "요청자 확인"에 답을 비운 줄, `flow/README.md` "단계를 지나는 규칙" 9)으로 묻습니다.
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Management | 화면 0 · 케이스 Case 1 · 2 | |
+| Sample Pre-treatment | 화면 1-1 · 화면 1 · 케이스 Case 2-1 | |
+| Module - Device | 화면 1 · 케이스 Case 1 · 2 | |
+| Serial No. | 화면 1 · 케이스 Case 1 · 2 | |
+| Run-time(h) | 화면 1 · 케이스 Case 1 · 2 | |
+| Enabled | 화면 1 · 케이스 Case 1 · 2 | |
+| Error Rate | 케이스 Case 2-2 | |
+| Sample Aliquoting (Upper) | 화면 1 · 케이스 Case 2-1 | |
+| Sample Aliquoting (Lower) | 화면 1 · 케이스 Case 2-1 | |
+| Sample Processing (Lower) | 화면 1 · 케이스 Case 2-1 | |
+| Y | 화면 1 · 케이스 Case 1 · 2 | |
+| N | 화면 1 · 케이스 Case 1 · 2 | |
+| OK | 화면 3 · 케이스 Case 1 · 2 | |
+| Sample Storage | 케이스 Case 1-1 · 2-2 | |
+| Consumable Storage | 디스크립션 1-1 | |
+| High-throughput Extraction | 디스크립션 1-1 | |
+| Flexible Extraction | 디스크립션 1-1 | |
+| PCR Setup | 디스크립션 1-1 | |
+| Plate Sealing | 디스크립션 1-1 | |
+| Universal PCR | 디스크립션 1-1 | |
