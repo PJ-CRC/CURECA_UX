@@ -44,6 +44,8 @@
 | TI-INS-02-T-R08 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | 2-2 "[Enable setting → Management] 버튼 ... 아래 조건 모두 제거 요청" 메모 | 옛 조건은 취소선으로 제거됨. [Management]를 누르면 조건 없이 Popup을 엶 | Figma 취소선, POL-EQP-009 | 제외 (2026-11-04, 취소선) |
 | LI-LOG-01-R03 | Login | Sign in (LI-LOG-01) | 기준 자료 변경 | 로그인 전 [Shut Down]은 모든 사용자에게 보임 | 맞음. 누구나 쓸 수 있음 | POL-ACC-004 규칙 5 | 제외 (2026-11-04, 바꿀 것 칸 참고) |
 | TI-LOG-01-R02 | Login | Sign in (TI-LOG-01) | 기준 자료 변경 | 5 [Exit] 버튼 설명 | Figma에서 취소선으로 제거된 항목. 다시 그릴 때 넣지 않음 | 2026-11-02 사용자 확인, POL-ACC-004 규칙 6 | 제외 (2026-11-04, 바꿀 것 칸 참고) |
+| LI-LOG-01-P-R02 | Login | Reset Initial Password (LI-LOG-01-P) | 기준 자료 변경 | 비밀번호 조건에 "각 문자 유형 최소 1자"가 없음 (TI-LOG-01-P에는 있음) | POL-ACC-006으로 통일 (영문 대문자·소문자·숫자 각 1자 이상, 특수문자는 선택) | POL-ACC-006 | 제외 (2026-11-30, 문자 유형 각 1자 이상은 [Generate] 난수 비밀번호에만 해당 — POL-ACC-006 규칙 4 · 5 · 6 고침) |
+| TI-LOG-01-P-R03 | Login | Reset Initial Password (TI-LOG-01-P) | 기준 자료 변경 | "각 문자 유형을 최소 1자 이상 포함"이 T-IOS에만 있음 (LI-LOG-01-P에는 없음) | POL-ACC-006으로 통일 (영문 대문자·소문자·숫자 각 1자 이상, 특수문자는 선택) | POL-ACC-006 | 제외 (2026-11-30, 문자 유형 각 1자 이상은 [Generate] 난수 비밀번호에만 해당 — POL-ACC-006 규칙 4 · 5 · 6 고침) |
 | LI-TSS-RGE-01-R06 | Material Setup | View Trolley Info (LI-TSS-RGE-01) | 기준 자료 변경 | L-IOS Client Mode 미정 (Material Setup 다른 메뉴는 TSS 또는 Console) | 확인 | `policy/client-mode-matrix.csv` | 반영 완료 (2026-11-12, 연동 변경 · DS-0001) |
 | LI-STN-02-R04 | Setting | System Setting (LI-STN-02) | 기준 자료 변경 | 계정 잠금 해제 시간 설정 항목 없음 | 설정 항목 두지 않음 (잠금 시간 5분 고정) | POL-ACC-007 | 제외 (2026-11-04, 바꿀 것 칸 참고) |
 | LI-STN-02-R08 | Setting | System Setting (LI-STN-02) | 기준 자료 변경 | 1 Language "현재 기준, English만 제공" | 6개 언어(영어, 한국어, 포르투갈어, 스페인어, 이탈리아어, 프랑스어) 중 선택, 기본 English | POL-COM-004 | 제외 (2026-11-04, R10으로 대체) |
