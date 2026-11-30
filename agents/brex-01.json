@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-11-30T18:39:35+09:00",
+  "reportAt": "2026-11-30T18:40:35+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "마지막 처리: PENDING R003 · 컨텍스트 51%",
-  "statusAt": "2026-11-30T18:39:31+09:00",
+  "statusAt": "2026-11-30T18:40:21+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
