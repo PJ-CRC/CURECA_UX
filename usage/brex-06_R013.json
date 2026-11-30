@@ -4,7 +4,7 @@
   "reqId": "R013",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-11-30T09:20:55+09:00",
+  "at": "2026-11-30T09:22:37+09:00",
   "from": "2026-11-30T08:51:32+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -16,13 +16,13 @@
   "nodeId": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-360786&t=BUmQ7tPBfi7XFdpn-1\n이번에는 L-IOS 그려줘",
   "models": {
-    "claude-opus-5-5": 177
+    "claude-opus-5-5": 184
   },
-  "calls": 177,
-  "input": 474,
-  "cacheWrite": 679165,
-  "cacheRead": 42669126,
-  "output": 166638,
-  "total": 43515403,
-  "usd": 17.3018
+  "calls": 184,
+  "input": 489,
+  "cacheWrite": 692616,
+  "cacheRead": 44966985,
+  "output": 173021,
+  "total": 45833111,
+  "usd": 17.9967
 }
