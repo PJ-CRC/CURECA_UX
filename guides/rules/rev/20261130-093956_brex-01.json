@@ -1,0 +1,12 @@
+{
+  "rev": "20261130-093956_brex-01",
+  "by": "Claude",
+  "at": "2026-11-30T09:39:56+09:00",
+  "note": "2절 모양: 요소 가리키기(○○ 영역의 △△(종류))를 더함",
+  "base": "20261127-175152_daye",
+  "pc": "BREX_01",
+  "req": "설명 문장에서 요소를 가리킬 때 「○○ 영역의 △△(종류)」로 쓰기 (R002 검토 질의 3: 「Port Text Input 내 입력값」 → 「Port 영역의 Text Input」)",
+  "jobId": "",
+  "file": "../reference-rules/description.md",
+  "orig": true
+}
