@@ -231,7 +231,7 @@ started: 2026-11-30
 | C11 | Instrument Status 머리에 [+More] · [View All] | [View All]을 제거된 요소로 그림 (빨간 취소선) | View All → 없음 | TI-DAS · LI-DAS #5 | 요청자 확인 7: Dashboard에서 제공하지 않음, Instrument에만 있음 | O | O | |
 | C12 | Waste Bin/Bottle 예시 Waste Bin | Full | High-throughput Extraction(1) | High-throughput Extraction의 Unit 이름 DWP Waste Bin | Waste Bin → DWP Waste Bin (High-throughput Extraction (1) 줄) | TI-DAS · LI-DAS #7, 케이스 | module-units.csv HtExtraction | O | - | |
 | C13 | 시약 예시 5X GI-B(I) MOM … 저장 위치 High-throughput Extraction(1) / MB Storage | Plate Sealing (1) / Cold Storage | High-throughput Extraction(1) / MB Storage → Plate Sealing (1) / Cold Storage (5X GI-B(I) MOM 줄) | TI-DAS · LI-DAS #6 | pcr-reagents.csv 저장 위치 | O | - | |
-| C14 | Confirm_014 [Stop] 선택 시 → 초기화 진행 | [Stop] 선택 시 → 장비 통합 상태 Stopping, Run Stop 완료 신호를 받으면 모든 Module이 Ready면 Ready로 전환하고 Alert_023, Ready가 아닌 Module이 있으면 Error (Initializing은 거치지 않음) |  | LI-DAS #4-1 Alert · Confirm 표 |  13 · 6 · 22, POL-EQP-003 규칙 4, alert-catalog Confirm_014 | L 단독 | - | |
+| C14 | Confirm_014 [Stop] 선택 시 → 초기화 진행 | [Stop] 선택 시 → 장비 통합 상태 Stopping, Run Stop 완료 신호를 받으면 모든 Module이 Ready면 Ready로 전환하고 Alert_023, Ready가 아닌 Module이 있으면 Error (Initializing은 거치지 않음) |  | LI-DAS #4-1 Alert · Confirm 표 | integrated-state-transitions.csv 13 · 6 · 22, POL-EQP-003 규칙 4, alert-catalog Confirm_014 | L 단독 | - | |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
