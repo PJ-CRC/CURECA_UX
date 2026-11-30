@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-11-30T17:59:32+09:00",
+  "reportAt": "2026-11-30T20:21:13+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
-  "version": "0.32.45",
+  "version": "0.32.46",
   "alive": true,
-  "status": "idle",
-  "msg": "요청을 기다리는 중",
-  "statusAt": "2026-11-30T17:59:22+09:00",
+  "status": "working",
+  "msg": "처리 중: PENDING R003",
+  "statusAt": "2026-11-30T20:21:01+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
@@ -225,6 +225,46 @@
     }
   ],
   "turns": [
+    {
+      "at": "2026-11-30T20:04:18+09:00",
+      "what": "PENDING R003",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
+    {
+      "at": "2026-11-30T19:52:37+09:00",
+      "what": "PENDING R005 · 강도 medium",
+      "resume": false,
+      "end": "2026-11-30T19:53:30+09:00",
+      "ok": true,
+      "sec": 52
+    },
+    {
+      "at": "2026-11-30T19:48:54+09:00",
+      "what": "PENDING R003",
+      "resume": false,
+      "end": "2026-11-30T19:52:36+09:00",
+      "ok": true,
+      "sec": 221
+    },
+    {
+      "at": "2026-11-30T19:47:41+09:00",
+      "what": "PENDING R004 · 강도 medium",
+      "resume": false,
+      "end": "2026-11-30T19:48:47+09:00",
+      "ok": true,
+      "sec": 65
+    },
+    {
+      "at": "2026-11-30T19:38:15+09:00",
+      "what": "PENDING R003",
+      "resume": false,
+      "end": "2026-11-30T19:38:51+09:00",
+      "ok": true,
+      "sec": 35
+    },
     {
       "at": "2026-11-27T17:36:33+09:00",
       "what": "PENDING R002 · Claude 5시간 사용량 91%(19:20 초기화) — 중간에 끊길 수 있음",

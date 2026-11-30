@@ -1,18 +1,23 @@
 {
-  "reportAt": "2026-11-30T17:51:14+09:00",
+  "reportAt": "2026-11-30T20:16:13+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
   "os": "windows",
   "version": "0.32.46",
   "alive": true,
-  "status": "idle",
-  "msg": "마지막 처리: PENDING R003 · 컨텍스트 51%",
-  "statusAt": "2026-11-30T17:50:59+09:00",
+  "status": "limit",
+  "msg": "Claude 사용 한도(5시간)가 차 있어 21:00에 다시 시작합니다. 그 사이 요청은 「대기」로 남습니다.",
+  "statusAt": "2026-11-30T20:16:11+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-11-30T18:40:41+09:00",
+      "kind": "limit",
+      "text": "사용 한도가 이미 참 — 21:00까지 쉼: JOBS J122"
+    },
     {
       "at": "2026-11-30T16:08:25+09:00",
       "kind": "limit",

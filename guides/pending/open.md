@@ -13,21 +13,19 @@
 | TI-ADS-R03 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | Not tested | Not Tested | `glossary/status-values.csv` | 대기 |
 | TI-ADS-R04 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 9 "지정된 4개의 상태값" | 장비 모듈 상태 Ready, Running, Paused, Error로 명시 (POL-EQP-001) | POL-EQP-001 | 대기 |
 | TI-ADS-R05 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 10 "사용 여부가 '사용' 상태인 Module" | Enabled인 Module (POL-EQP-009) | POL-EQP-009 | 대기 |
-| LI-DAS-R01 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 4-1 "Dashboard Info 내 [CURECA 구동 컨트롤러] 참고", "공통 UX 참고 : COMM-3-a" | 버튼 활성 조건과 동작은 POL-EQP-003 참조 | POL-EQP-003 | 대기 |
-| LI-DAS-R02 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 5-2 [Unlock] "공통 UX 참고 : COMM-3-a" | 잠금 해제 조건은 POL-EQP-008 참조. 화면 라벨 "Door control"과 디스크립션 "[Unlock] 버튼" 하나로 통일 | POL-EQP-008 | 대기 |
-| LI-DAS-R03 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 4 "CURECA 전체 구동 상태", "Cureca", "Lis" | 장비 통합 상태, CURECA, LIS | `glossary/terms.csv` | 대기 |
-| LI-DAS-R04 | Dashboard | Dashboard (LI-DAS) | 점검 발견 | 번호 2가 없음 (1 다음 3) | 번호 정리 | 디스크립션 | 대기 |
-| LI-DAS-R05 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | "270 rxns (3 sets)" (TI-DAS는 "3 sockets") | Reagent 수량 표기 규칙으로 하나로 통일 | Common UX COMM-4-b | 대기 |
-| LI-DAS-R06 | Dashboard | Dashboard (LI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀, "Door control" 소문자 | High-throughput Extraction (1), 버튼 대소문자는 PD-0001 결정 후 | 이름 (번호) 띄어쓰기, PD-0001 | 대기 |
-| LI-DAS-R07 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | Dashboard Info의 "Patial Running", 화면 정보 칸 비어 있음 | Partial Running. 정책으로 옮긴 뒤 프레임은 정책 ID 참조로 바꿈 | POL-EQP-003 | 대기 |
-| TI-DAS-R01 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | Inventory Status 탭 "Empty \| Low" | Insufficient / Low (디스크립션 6과 LI-DAS는 Insufficient) | `glossary/status-values.csv` 재고 상태 | 대기 |
-| TI-DAS-R02 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "270 rxns (3 sockets)" (LI-DAS는 "3 sets") | Reagent 수량 표기 규칙으로 하나로 통일 | `glossary/glossary.md` 표기 규칙, Common UX COMM-4-b | 대기 |
-| TI-DAS-R03 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | 4 "CURECA 전체 구동 상태", "전체 Cureca 구동 상태 값" | 장비 통합 상태 (POL-EQP-001·002 참조) | `glossary/terms.csv` | 대기 |
-| TI-DAS-R04 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Cureca", "Lis" | CURECA, LIS | `glossary/terms.csv` | 대기 |
-| TI-DAS-R05 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | 번호 2가 없음 (1 다음 3) | 번호 정리 | 디스크립션 | 대기 |
-| TI-DAS-R06 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Dashboard Info 페이지"를 참고하라고만 적음 | 정의는 정책 ID로 참조 (Today’s Orders 집계 기준은 SMP·TST 정책, 노출 조건은 INV 정책을 쓸 때 옮김) | 헌법 3조 | 대기 |
-| TI-DAS-R07 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀: High-throughput Extraction(1), PCR Setup(1) | High-throughput Extraction (1) | 이름 (번호) 띄어쓰기 | 대기 |
-| TI-DAS-R08 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Event 툴팁 예시 "ER-0112, 유닛의 상태를 확인해주세요." (한국어) | 영어 화면 문구로 | `old-rules/language-set.md` | 대기 |
+| LI-DAS-R01 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 4-1 "Dashboard Info 내 [CURECA 구동 컨트롤러] 참고", "공통 UX 참고 : COMM-3-a" | 버튼 활성 조건과 동작은 POL-EQP-003 참조 | POL-EQP-003 | 작업 중 (20261130-서보경-dashboard) |
+| LI-DAS-R02 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 5-2 [Unlock] "공통 UX 참고 : COMM-3-a" | 잠금 해제 조건은 POL-EQP-008 참조. 화면 · 디스크립션 모두 [Door Control] (LI-INS-01-T #6과 같게, 2026-11-30 요청자 답) | POL-EQP-008 | 작업 중 (20261130-서보경-dashboard) |
+| LI-DAS-R03 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 4 "CURECA 전체 구동 상태", "Cureca", "Lis" | 장비 통합 상태, CURECA, LIS | `glossary/terms.csv` | 작업 중 (20261130-서보경-dashboard) |
+| LI-DAS-R05 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | "270 rxns (3 sets)" (TI-DAS는 "3 sockets") | 270 rxns (3 sets) 그대로 (TI-DAS를 sets로 맞춤, 2026-11-30 요청자 답) | Common UX COMM-4-b | 작업 중 (20261130-서보경-dashboard) |
+| LI-DAS-R06 | Dashboard | Dashboard (LI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀, "Door control" 소문자 | High-throughput Extraction (1), 버튼은 Door Control (2026-11-30 요청자 답) | 이름 (번호) 띄어쓰기, PD-0001 | 작업 중 (20261130-서보경-dashboard) |
+| LI-DAS-R07 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | Dashboard Info의 "Patial Running", 화면 정보 칸 비어 있음 | Partial Running. 정책으로 옮긴 뒤 프레임은 정책 ID 참조로 바꿈 | POL-EQP-003 | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R01 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | Inventory Status 탭 "Empty \| Low" | Insufficient / Low (디스크립션 6과 LI-DAS는 Insufficient) | `glossary/status-values.csv` 재고 상태 | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R02 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "270 rxns (3 sockets)" (LI-DAS는 "3 sets") | 270 rxns (3 sets) (LI-DAS와 같게, 2026-11-30 요청자 답) | `glossary/glossary.md` 표기 규칙, Common UX COMM-4-b | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R03 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | 4 "CURECA 전체 구동 상태", "전체 Cureca 구동 상태 값" | 장비 통합 상태 (POL-EQP-001·002 참조) | `glossary/terms.csv` | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R04 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Cureca", "Lis" | CURECA, LIS | `glossary/terms.csv` | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R06 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Dashboard Info 페이지"를 참고하라고만 적음 | 정의는 정책 ID로 참조 (Today’s Orders 집계 기준은 SMP·TST 정책, 노출 조건은 INV 정책을 쓸 때 옮김) | 헌법 3조 | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R07 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀: High-throughput Extraction(1), PCR Setup(1) | High-throughput Extraction (1) | 이름 (번호) 띄어쓰기 | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R08 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Event 툴팁 예시 "ER-0112, 유닛의 상태를 확인해주세요." (한국어) | 영어 화면 문구로: [High-throughput Extraction (3)] / E0001, Plate Gripper Failure. (LI-DAS와 같게, 2026-11-30 요청자 답) | `old-rules/language-set.md` | 작업 중 (20261130-서보경-dashboard) |
 | TI-EVT-P-R08 | Event History | Event History (TI-EVT-P) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | LI-INF-01-P-R01 | Information | Release Notes Popup (LI-INF-01-P) | 기준 자료 변경 | 경로 "Information > Installation information Popup" | Information > Program Info > Release Notes | `ia/ia-screens.csv` | 대기 |
 | LI-INF-01-P-R02 | Information | Release Notes Popup (LI-INF-01-P) | 점검 발견 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 화면 글자 | 대기 |
@@ -511,75 +509,74 @@
 | TI-CPW-02-P-R01 | Profile | Profile (Change Password) (TI-CPW-02-P) | 기준 자료 변경 | 1-2 비밀번호 조건을 화면에 다시 적음 | 정책 ID로 참조 | 헌법 3조 | 대기 |
 | TI-CPW-02-P-R02 | Profile | Profile (Change Password) (TI-CPW-02-P) | 기준 자료 변경 | 화면 이름 "LNB > Profile" | Profile (Change Password) | IA | 대기 |
 | TI-CPW-02-P-R03 | Profile | Profile (Change Password) (TI-CPW-02-P) | 점검 발견 | 비밀번호 규칙 Tooltip(Case)의 제목 "Password rules", 문구 "8–64 characters are allowed" · "Letters (A-Z, a-z), numbers (0-9), and special characters are allowed" · "Case-sensitive" (마침표 없음) | Tooltip 제목 "Password Rules", 문구마다 마침표 (예: "8–64 characters are allowed."). 언어셋 LID-LOG-015 ~ 018이 이미 이 표기 | Common UX 4장 공통 글자 규칙 (원인 TI-LOG-01-P · LI-LOG-01-P, 작업 기록 20261127-정다예-login) | 대기 |
-| LI-QUK-R01 | Quick Start | Quick Start (LI-QUK) | 점검 발견 | 0 표출 항목에 Check test protocol(5), Check waste bin/bottle(6)이 빠짐. "시약 유효기한 상태"는 4-1 문구만 남음 (v2.1.04에서 Under 30 Days 삭제) | 표출 항목을 1~6과 맞춤 | 디스크립션, 버전 메모 | 대기 |
-| LI-QUK-R02 | Quick Start | Quick Start (LI-QUK) | 점검 발견 | 4 "nsufficient" | Insufficient | 오타 | 대기 |
-| LI-QUK-R03 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 3 Insufficient "재고가 0인", Low "재고가 부족한" | TI-IVT-03-T 반영 대기 목록 1과 같이 (정의는 상태값 표, 화면 문구는 예시) | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| LI-QUK-R04 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 4 Reagent에 재고 상태(Insufficient / Low / Sufficient)를 씀 | 디스크립션에 넣음: Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient)를 씀 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| LI-QUK-R05 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 4-1 "유효기한", 버전 메모 "유효기간" | Expiration Date | `glossary/terms.csv` | 대기 |
-| LI-QUK-R06 | Quick Start | Quick Start (LI-QUK) | 점검 발견 | 2 "(트롤리에 도킹된)" | STAT Storage Sample을 Total Sample·STAT Sample에 어떻게 셈할지 팀 논의 후 정함 | PD-0003, LI-RUN-01 2 | 대기 (확인 필요) |
-| LI-QUK-R07 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 5 Protocol은 Applied 값만 보여 줌. Allow Protocol Changes Before Test가 ON이어도 Quick Start에서는 바꿀 수 없는지 설명 없음 | 디스크립션에 넣음: Quick Start는 Protocol Setting의 Applied Protocol로만 Run함. Allow Protocol Changes Before Test가 On이어도 여기서는 Protocol을 고를 수 없음 | POL-SMP-007 규칙 8 | 대기 |
-| LI-QUK-R08 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 6 "장비 내 waste bin/bottle", "폐기함", 화면 "Check waste bin/bottle" | Waste Bin/Bottle | `glossary/terms.csv` | 대기 |
-| LI-QUK-R09 | Quick Start | Quick Start (LI-QUK) | 점검 발견 | 화면 "SG protocol" | LI-RUN-02-01 반영 대기 목록 6과 같이 통일 | 화면 글자 | 대기 |
-| LI-QUK-R10 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 7 [Cancel] → Confirm_001. 카탈로그 Confirm_001 조건은 "Quick Start 진행 중 [X] 선택 시" | 조건을 [Cancel]로 맞추거나 [X]를 화면에 둠 | `alert/alert-catalog.csv` Confirm_001 | 대기 (확인 필요) |
-| LI-QUK-R11 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 8 [Quick Start] → Confirm_002. 카탈로그 조건은 "[Run Start] 선택 시" | 조건에 Quick Start 추가 | `alert/alert-catalog.csv` Confirm_002 | 대기 |
-| LI-QUK-R12 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 0 "Run 실행 조건" 내용이 없음 (LI-RUN-P 항목을 가리키는 것으로 보임) | LI-RUN-P 항목으로 적고, POL-EQP-003 규칙 6(장비 통합 상태)과 함께 적음 | POL-EQP-003 | 대기 |
-| LI-QUK-R13 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 경로 "LNB > Quick Start / Test Status > Quick Start" | IA 경로 Quick Start. Test Status 화면(TI-TMG-02/LI-TMG-02)에 Quick Start 진입이 있는지 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
-| LI-QUK-R14 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 4-1 만료 Reagent 안내 "Expired reagents are discarded or returned unused, depending on the instrument." | LI-RUN-03 반영 대기 목록 13과 같이 문구 유지. 만료 Reagent가 있어도 [Quick Start]를 할 수 있음 | POL-INV-004 규칙 4, POL-SMP-007 규칙 3 | 대기 |
-| LI-RUN-01-R01 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | 0 진입 방법 "[RUN] 버튼", "Run Status > [RUN]" | [Run], 화면 이름 확인 (Test Status 메뉴인지) | `glossary/terms.csv` Run, `ia/ia-screens.csv` | 대기 (확인 필요) |
-| LI-RUN-01-R02 | Run | Run Preparation (LI-RUN-01) | 점검 발견 | 1 "Step 2와 Step 3는 비활성화" (단계는 4개, Check Test Protocol을 쓰면 5개) | 현재 단계 외 모든 단계 비활성 | 화면 글자 | 대기 |
-| LI-RUN-01-R03 | Run | Run Preparation (LI-RUN-01) | 다른 화면 파급 | 7 [Next] → LI-RUN-02 | Check Test Protocol 단계가 보일 때는 LI-RUN-02-01로 이동 (LI-RUN-02-01 0 노출 조건) | LI-RUN-02-01 | 대기 |
-| LI-RUN-01-R04 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | 화면 이름 "Run Preparation"(5개 단계 화면 모두 같음), 단계 이름 "Check samples", IA "Check Run Samples" | 단계별 화면 이름을 IA와 맞춤 | `ia/ia-screens.csv` | 대기 |
-| LI-RUN-01-R05 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | "구동 준비", "검체", "샘플" | Run Preparation, Sample | `glossary/terms.csv` (구동·검체·샘플은 쓰지 않는 표현) | 대기 |
-| LI-RUN-01-R06 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | 0 "Sample 정보 로드 불가 시 Alert_001". 카탈로그의 Alert_001 조건은 "Run 구동 준비 중 Trolley 도킹 해제 및 응급 서랍 장착 해제 시" | 카탈로그 조건 문장으로 통일 | `alert/alert-catalog.csv` | 대기 |
-| LI-RUN-02-01-R01 | Run | Run Preparation (LI-RUN-02-01) | 기준 자료 변경 | CID LI-RUN-02-01은 Check Consumables(LI-RUN-02)의 하위처럼 보이고 IA 순서도 Check Consumables 다음이나, 화면은 Step 2 (Check Consumables 앞) | 단계 순서와 CID·IA 순서를 맞출지 확인 | `ia/ia-screens.csv`, 화면 글자 | 대기 (확인 필요) |
-| LI-RUN-02-01-R02 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 1 "Step 3, Step 4은 비활성화" (단계는 5개) | Step 3 ~ Step 5 비활성 | 화면 글자 | 대기 |
-| LI-RUN-02-01-R03 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 3 Extraction Protocol에 "선택(Default)" 항목이 없음 (2에는 있음) | 2와 같이 Applied Protocol 선택 상태를 적음 | 디스크립션 2 | 대기 |
-| LI-RUN-02-01-R04 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 2-1 "Modified by", 3-1 "Modified ID" | Modified by (화면 글자) | 화면 글자 | 대기 |
-| LI-RUN-02-01-R05 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 2-1 "사용자가 Protocol 시 입력한" | 사용자가 Protocol 생성 시 입력한 (빠진 말로 보임) | 디스크립션 | 대기 |
-| LI-RUN-02-01-R06 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | Protocol Name "Seegene Protocol", 디스크립션 "SG Protocol", 화면 배지 "SG protocol" | 하나로 통일 | 화면 글자 | 대기 |
-| LI-RUN-02-01-R07 | Run | Run Preparation (LI-RUN-02-01) | 기준 자료 변경 | 고른 Protocol이 이번 Run에만 쓰이는지, Protocol Setting의 Applied도 바뀌는지 없음 | 디스크립션에 넣음: 여기서 고른 Protocol은 이번 Run에만 쓰이고, Protocol Setting의 Applied Protocol은 바뀌지 않음 | POL-SMP-007 규칙 5 | 대기 |
-| LI-RUN-02-01-R08 | Run | Run Preparation (LI-RUN-02-01) | 기준 자료 변경 | 2-2 "into the trolley" | Trolley 표기 확인 (문장 안 소문자) | `glossary/terms.csv` Trolley | 대기 (확인 필요) |
-| LI-RUN-02-R01 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 3-7 [Item details] → "LI-RUN-03-P" | LI-IVT-03-T-P (IA에서 Run > Check Consumables의 Item details) | `ia/ia-screens.csv` | 대기 |
-| LI-RUN-02-R02 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 1 "sufficient" | Sufficient | `glossary/status-values.csv` 재고 상태 | 대기 |
-| LI-RUN-02-R03 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 5 Tooltip Status "Low(partial shortage), Insufficient(no stock)" | 재고 상태 정의와 맞춤: Low = 필요 수량 미만이나 장비 가동 가능, Insufficient = 부족하여 가동 중단 | `glossary/status-values.csv` 재고 상태 | 대기 (확인 필요) |
-| LI-RUN-02-R04 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | 7 [Previous] → LI-RUN-01 | Check Test Protocol 단계가 보일 때는 LI-RUN-02-01 | LI-RUN-02-01 노출 조건 | 대기 |
-| LI-RUN-02-R05 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | 2-2·3-5 "차감되지 않는며", "단,장비" | 차감되지 않으며, 단, 장비 | 오타 | 대기 |
-| LI-RUN-02-R06 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 2-2 "소모품/시약 표기 방식"과 2-3 "소모품 표기 방식", "RUN" | 소모품 표기 방식으로 통일, Run | `glossary/terms.csv` Run | 대기 |
-| LI-RUN-02-R07 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | "11 rack", "300 μL Tip Storage(1)" | 11 racks, 300 μL Tip Storage (1) | 복수형, 이름 (번호) 띄어쓰기 | 대기 |
-| LI-RUN-02-R08 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | "소모품", "구동 준비" | Consumable, Run Preparation | `glossary/terms.csv` | 대기 |
-| LI-RUN-02-R09 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | 1 Chip "Default : 모든 탭이 미선택" | 모든 Chip이 미선택 | 디스크립션 (Chip을 탭이라 부름) | 대기 |
-| LI-RUN-02-R10 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | Consumable이 Insufficient·Low일 때 [Run Start]가 되는지 설명 없음 | 디스크립션에 넣음: 재고 상태와 관계없이 다음 단계로 넘어가 [Run Start]를 할 수 있음. 없는 Consumable은 그것을 쓰는 단계에 이르렀을 때 Error가 됨 | POL-SMP-007 규칙 4 | 대기 |
-| LI-RUN-03-R01 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 3-6 [Item details] → "LI-RUN-03-P" | LI-IVT-04-T-P (IA에서 Run > Check Reagents의 Item details) | `ia/ia-screens.csv` | 대기 |
-| LI-RUN-03-R02 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | Reagent에 재고 상태(Insufficient / Low / Sufficient)를 씀 | 디스크립션에 넣음: Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient)를 씀 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| LI-RUN-03-R03 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 1 "sufficient", 화면 "#Nucleic acid extraction", 2-1 "nucleic acid extraction" | Sufficient, Nucleic Acid Extraction | `glossary/status-values.csv`, `glossary/terms.csv` | 대기 |
-| LI-RUN-03-R04 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 수량 단위가 화면 "rxns", 디스크립션 "반응 수T"·"T", 3-5 예시는 "개" | 하나로 통일 | 화면 글자, 디스크립션 | 대기 (확인 필요) |
-| LI-RUN-03-R05 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 3-3 "유효기간" | Expiration Date | `glossary/terms.csv` (유효기간은 쓰지 않는 표현) | 대기 |
-| LI-RUN-03-R06 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 3-3 아래에 번호 없는 "Capacity" 설명 ("해당 화면설계에 없으나") | 번호를 따로 두고 Case1 프레임 참조 | 디스크립션, LI-RUN-03/Case1 | 대기 |
-| LI-RUN-03-R07 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 5 "Capacit" | Capacity | 오타 | 대기 |
-| LI-RUN-03-R08 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 5 Tooltip Status "Low(partial shortage), Insufficient(no stock)" | LI-RUN-02 반영 대기 목록 3과 같이 | `glossary/status-values.csv` 재고 상태 | 대기 |
-| LI-RUN-03-R09 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 2-3·3-4 "소모품", "차감되지 않는며", "단,장비", "RUN" | 시약(Reagent), 차감되지 않으며, 단, 장비, Run | 오타, `glossary/terms.csv` | 대기 |
-| LI-RUN-03-R10 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 2-1 PCR Reagent 목록이 화면 카드에 없음 (예시에는 Pretreatment Reagents와 Kit 2개만) | 화면 예시 글자에 PCR 카드 추가 여부 확인 | 화면 글자 | 대기 (확인 필요) |
-| LI-RUN-03-R11 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 1 Chip "Default : 모든 탭이 미선택" | 모든 Chip이 미선택 | 디스크립션 | 대기 |
-| LI-RUN-03-R12 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | Reagent가 Insufficient·Low이거나 Expiration Date가 지났을 때 [Run Start]가 되는지 설명 없음 | 디스크립션에 넣음: 재고 상태와 Expiration Date와 관계없이 다음 단계로 넘어가 [Run Start]를 할 수 있음. 없는 Reagent는 그것을 쓰는 단계에 이르렀을 때 Error가 됨 | POL-SMP-007 규칙 3·4 | 대기 |
-| LI-RUN-03-R13 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 3-3 만료 Reagent 안내 "Expired reagents are discarded or returned unused, depending on the instrument." | 문구는 정책과 맞으므로 유지: Dx 시스템은 폐기, Prep 시스템은 쓰지 않고 Trolley로 반환 | POL-INV-004 규칙 4, POL-SMP-007 규칙 3 | 대기 |
-| LI-RUN-04-R01 | Run | Run Preparation (LI-RUN-04) | 점검 발견 | 0 "[Step 4/4] Run 실행을 위한 시약 정보 확인 화면" (LI-RUN-03에서 복사) | Waste Bin/Bottle 상태 확인 화면 | 화면 글자 | 대기 |
-| LI-RUN-04-R02 | Run | Run Preparation (LI-RUN-04) | 점검 발견 | 3-3 예외 케이스 "[3-6]" (3-6 없음) | 지움 또는 맞는 번호 | 디스크립션 | 대기 |
-| LI-RUN-04-R03 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | "PlateSealing (1)" | Plate Sealing (1) | `glossary/modules.csv` | 대기 |
-| LI-RUN-04-R04 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 단계 이름 "Check waste bin/bottle", 디스크립션 "폐기함", "폐기물함", "폐기물 함", "Waste Bin" (Liquid Waste Bottle 포함 여부 불분명) | Waste Bin/Bottle로 통일 | `glossary/terms.csv` Waste Bin (폐기물함은 쓰지 않는 표현), 폐기함/폐액통 상태 | 대기 |
-| LI-RUN-04-R05 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 3-3 "Almost Full 상태 (Warning)", "Full 상태 (Error)" | 상태값과 Event 등급을 구분해 적음 (Waste Bin/Bottle Status는 Available / Almost Full / Full) | `glossary/status-values.csv` | 대기 |
-| LI-RUN-04-R06 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 2-2 "최대 수량 대비 현재 폐기 수량", 3-4 "Available·Almost Full은 카운팅, Full은 센서" | 상태값 표의 기준(적재율 70% 미만 / 70% 이상 / 100%)과 같이 적음 | `glossary/status-values.csv` 폐기함/폐액통 상태 | 대기 |
-| LI-RUN-04-R07 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 1 Chip "Default : 모든 탭이 미선택", "구동 준비" | 모든 Chip이 미선택, Run Preparation | 디스크립션, `glossary/terms.csv` | 대기 |
-| LI-RUN-04-R08 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | Full 또는 Almost Full이 있을 때 [Run Start]를 막는지 설명 없음 | 디스크립션에 넣음: Waste Bin/Bottle 상태와 관계없이 [Run Start]를 할 수 있음. Full이면 그 Waste Bin/Bottle을 쓰는 단계에 이르렀을 때 Error가 됨 | POL-SMP-007 규칙 4 | 대기 |
-| LI-RUN-P-R01 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 화면 이름 "Run Preparation Popup", IA "Run Notification" | 하나로 맞춤 | `ia/ia-screens.csv` | 대기 (확인 필요) |
-| LI-RUN-P-R02 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 경로 "LNB > RUN / Dashboard > RUN" | Run (대문자 RUN은 쓰지 않음) | `glossary/terms.csv` Run | 대기 |
-| LI-RUN-P-R03 | Run | Run Preparation Popup (LI-RUN-P) | 점검 발견 | 0 표출 항목에 3(Tray 없음 알림)이 빠짐 | 표출 항목에 Tray 없음 알림 추가 | 디스크립션 3 | 대기 |
-| LI-RUN-P-R04 | Run | Run Preparation Popup (LI-RUN-P) | 점검 발견 | 4 내용 "Loading Error. Check device status and try again." (2와 같은 문장), 화면은 "Please check the network status." | 화면 문구로 통일 | 화면 글자 | 대기 |
-| LI-RUN-P-R05 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 6 [확인] 버튼 | [OK] (화면 글자) | 화면 글자, `glossary/glossary.md` "문서 언어"(화면 항목 이름은 영어) | 대기 |
-| LI-RUN-P-R06 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 4 연결 상태 "온라인 / 오프라인" | 연결 상태 값 Connected / Disconnected와 같은 말로 쓸지 정함 | `glossary/status-values.csv` 연결 상태 | 대기 (확인 필요) |
-| LI-RUN-P-R07 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 5 "문 열림", "장비 도어 개방", "문상태가 Open" | Door, Door 열림 상태 Open / Closed | `glossary/terms.csv` Door (도어·문은 쓰지 않는 표현) | 대기 |
-| LI-RUN-P-R08 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | "Flexible Extraction(3)", "Waste bin" | Flexible Extraction (3), Waste Bin | 이름 (번호) 띄어쓰기, `glossary/terms.csv` | 대기 |
-| LI-RUN-P-R09 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | "Consumables Trolley", "트롤리", "트레이" | Consumable Trolley(화면 글자와 같게), Trolley, Tray | `glossary/terms.csv` | 대기 |
-| LI-RUN-P-R10 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 2와 Alert_001(같은 제목·문구)의 관계가 없음. Alert_001은 Run 구동 준비 중 도킹 해제 때 | 시작 전 확인(이 Popup)과 진행 중 Alert_001을 구분해 적음 | `alert/alert-catalog.csv` Alert_001 | 대기 (확인 필요) |
+| LI-QUK-R01 | Quick Start | Quick Start (LI-QUK) | 점검 발견 | 0 표출 항목에 Check test protocol(5), Check waste bin/bottle(6)이 빠짐. "시약 유효기한 상태"는 4-1 문구만 남음 (v2.1.04에서 Under 30 Days 삭제) | 표출 항목을 1~6과 맞춤 — (2026-11-30 정다예 답): 검사 대상 검체 수(2) · 소모품 재고 상태(3) · 시약 재고 상태(4) · 만료 시약 안내 문구(4-1) · 적용 Protocol(5) · Waste Bin/Bottle 상태(6) | 디스크립션, 버전 메모 | 작업 중 (20261130-정다예-quick-start) |
+| LI-QUK-R02 | Quick Start | Quick Start (LI-QUK) | 점검 발견 | 4 "nsufficient" | Insufficient | 오타 | 작업 중 (20261130-정다예-quick-start) |
+| LI-QUK-R03 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 3 Insufficient "재고가 0인", Low "재고가 부족한" | TI-IVT-03-T 반영 대기 목록 1과 같이 (정의는 상태값 표, 화면 문구는 예시) — 안 1 (2026-11-30 정다예 답): 3 Insufficient "재고가 0인(Insufficient: 그 품목을 쓰는 단계에서 Error로 가동 중단) 소모품 항목 수", Low "필요 수량보다 1개 이상 적으나 가동은 가능한(Low) 소모품 항목 수" (4도 같게) | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 작업 중 (20261130-정다예-quick-start) |
+| LI-QUK-R04 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 4 Reagent에 재고 상태(Insufficient / Low / Sufficient)를 씀 | 디스크립션에 넣음: Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient)를 씀 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 작업 중 (20261130-정다예-quick-start) |
+| LI-QUK-R05 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 4-1 "유효기한", 버전 메모 "유효기간" | Expiration Date | `glossary/terms.csv` | 작업 중 (20261130-정다예-quick-start) |
+| LI-QUK-R06 | Quick Start | Quick Start (LI-QUK) | 점검 발견 | 2 "(트롤리에 도킹된)" | STAT Storage Sample을 Total Sample·STAT Sample에 어떻게 셈할지 팀 논의 후 정함 | PD-0003, LI-RUN-01 2 | 작업 중 (20261130-정다예-quick-start) |
+| LI-QUK-R07 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 5 Protocol은 Applied 값만 보여 줌. Allow Protocol Changes Before Test가 ON이어도 Quick Start에서는 바꿀 수 없는지 설명 없음 | 디스크립션에 넣음: Quick Start는 Protocol Setting의 Applied Protocol로만 Run함. Allow Protocol Changes Before Test가 On이어도 여기서는 Protocol을 고를 수 없음 | POL-SMP-007 규칙 8 | 작업 중 (20261130-정다예-quick-start) |
+| LI-QUK-R08 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 6 "장비 내 waste bin/bottle", "폐기함", 화면 "Check waste bin/bottle" | Waste Bin/Bottle | `glossary/terms.csv` | 작업 중 (20261130-정다예-quick-start) |
+| LI-QUK-R10 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 7 [Cancel] → Confirm_001. 카탈로그 Confirm_001 조건은 "Quick Start 진행 중 [X] 선택 시" | 조건을 [Cancel]로 맞추거나 [X]를 화면에 둠 | `alert/alert-catalog.csv` Confirm_001 | 작업 중 (20261130-정다예-quick-start) |
+| LI-QUK-R11 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 8 [Quick Start] → Confirm_002. 카탈로그 조건은 "[Run Start] 선택 시" | 조건에 Quick Start 추가 | `alert/alert-catalog.csv` Confirm_002 | 작업 중 (20261130-정다예-quick-start) |
+| LI-QUK-R12 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 0 "Run 실행 조건" 내용이 없음 (LI-RUN-P 항목을 가리키는 것으로 보임) | [Quick Start]는 장비 통합 상태가 Ready, Running, Partial Running일 때만 누를 수 있음(POL-EQP-003 규칙 6). 누른 때 Sample 정보 로드 · Consumable Trolley 감지 · Trolley 1층 Tray · 네트워크 연결 · Module Door 닫힘이 모두 만족되면 이 Popup을, 하나라도 아니면 [LI-RUN-P] Run Notification을 띄움 (2026-11-30 정다예 답) | POL-EQP-003 | 작업 중 (20261130-정다예-quick-start) |
+| LI-QUK-R13 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 경로 "LNB > Quick Start / Test Status > Quick Start" | LNB > Quick Start ("Test Status > Quick Start" 지움, IA는 LNB 메뉴뿐이고 LI-TMG-02에 진입 없음) (2026-11-30 정다예 답) | `ia/ia-screens.csv` | 작업 중 (20261130-정다예-quick-start) |
+| LI-QUK-R14 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 4-1 만료 Reagent 안내 "Expired reagents are discarded or returned unused, depending on the instrument." | LI-RUN-03 반영 대기 목록 13과 같이 문구 유지. 만료 Reagent가 있어도 [Quick Start]를 할 수 있음 | POL-INV-004 규칙 4, POL-SMP-007 규칙 3 | 작업 중 (20261130-정다예-quick-start) |
+| LI-RUN-01-R01 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | 0 진입 방법 "[RUN] 버튼", "Run Status > [RUN]" | [Run], 화면 이름 확인 (Test Status 메뉴인지) | `glossary/terms.csv` Run, `ia/ia-screens.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-01-R02 | Run | Run Preparation (LI-RUN-01) | 점검 발견 | 1 "Step 2와 Step 3는 비활성화" (단계는 4개, Check Test Protocol을 쓰면 5개) | 현재 단계 외 모든 단계 비활성 | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-01-R03 | Run | Run Preparation (LI-RUN-01) | 다른 화면 파급 | 7 [Next] → LI-RUN-02 | Check Test Protocol 단계가 보일 때는 LI-RUN-02-01로 이동 (LI-RUN-02-01 0 노출 조건) | LI-RUN-02-01 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-01-R04 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | 화면 이름 "Run Preparation"(5개 단계 화면 모두 같음), 단계 이름 "Check samples", IA "Check Run Samples" | 단계별 화면 이름을 IA와 맞춤 | `ia/ia-screens.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-01-R05 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | "구동 준비", "검체", "샘플" | Run Preparation, Sample | `glossary/terms.csv` (구동·검체·샘플은 쓰지 않는 표현) | 작업 중 (20261130-정다예-run) |
+| LI-RUN-01-R06 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | 0 "Sample 정보 로드 불가 시 Alert_001". 카탈로그의 Alert_001 조건은 "Run 구동 준비 중 Trolley 도킹 해제 및 응급 서랍 장착 해제 시" | 카탈로그 조건 문장으로 통일 | `alert/alert-catalog.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R01 | Run | Run Preparation (LI-RUN-02-01) | 기준 자료 변경 | CID LI-RUN-02-01은 Check Consumables(LI-RUN-02)의 하위처럼 보이고 IA 순서도 Check Consumables 다음이나, 화면은 Step 2 (Check Consumables 앞) | CID · IA 순서는 그대로 두고 단계 순서는 디스크립션에만 적음 (2026-11-30 정다예 답) | `ia/ia-screens.csv`, 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R02 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 1 "Step 3, Step 4은 비활성화" (단계는 5개) | Step 3 ~ Step 5 비활성 | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R03 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 3 Extraction Protocol에 "선택(Default)" 항목이 없음 (2에는 있음) | 2와 같이 Applied Protocol 선택 상태를 적음 | 디스크립션 2 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R04 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 2-1 "Modified by", 3-1 "Modified ID" | Modified by (화면 글자) | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R05 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 2-1 "사용자가 Protocol 시 입력한" | 사용자가 Protocol 생성 시 입력한 (빠진 말로 보임) | 디스크립션 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R06 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | Protocol Name "Seegene Protocol", 디스크립션 "SG Protocol", 화면 배지 "SG protocol" | SG protocol (POL-TST-006, 언어셋 LID-STN-013, 2026-11-30 정다예 답) | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R07 | Run | Run Preparation (LI-RUN-02-01) | 기준 자료 변경 | 고른 Protocol이 이번 Run에만 쓰이는지, Protocol Setting의 Applied도 바뀌는지 없음 | 디스크립션에 넣음: 여기서 고른 Protocol은 이번 Run에만 쓰이고, Protocol Setting의 Applied Protocol은 바뀌지 않음 | POL-SMP-007 규칙 5 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R08 | Run | Run Preparation (LI-RUN-02-01) | 기준 자료 변경 | 2-2 "into the trolley" | Trolley 표기 확인 (문장 안 소문자) | `glossary/terms.csv` Trolley | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R01 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 3-7 [Item details] → "LI-RUN-03-P" | LI-IVT-03-T-P (IA에서 Run > Check Consumables의 Item details) | `ia/ia-screens.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R02 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 1 "sufficient" | Sufficient | `glossary/status-values.csv` 재고 상태 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R03 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 5 Tooltip Status "Low(partial shortage), Insufficient(no stock)" | 재고 상태 정의와 맞춤: Low = 필요 수량 미만이나 장비 가동 가능, Insufficient = 부족하여 가동 중단 | `glossary/status-values.csv` 재고 상태 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R04 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | 7 [Previous] → LI-RUN-01 | Check Test Protocol 단계가 보일 때는 LI-RUN-02-01 | LI-RUN-02-01 노출 조건 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R05 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | 2-2·3-5 "차감되지 않는며", "단,장비" | 차감되지 않으며, 단, 장비 | 오타 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R06 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 2-2 "소모품/시약 표기 방식"과 2-3 "소모품 표기 방식", "RUN" | 소모품 표기 방식으로 통일, Run | `glossary/terms.csv` Run | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R07 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | "11 rack", "300 μL Tip Storage(1)" | 11 racks, 300 μL Tip Storage (1) | 복수형, 이름 (번호) 띄어쓰기 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R08 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | "소모품", "구동 준비" | Consumable, Run Preparation | `glossary/terms.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R09 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | 1 Chip "Default : 모든 탭이 미선택" | 모든 Chip이 미선택 | 디스크립션 (Chip을 탭이라 부름) | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R10 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | Consumable이 Insufficient·Low일 때 [Run Start]가 되는지 설명 없음 | 디스크립션에 넣음: 재고 상태와 관계없이 다음 단계로 넘어가 [Run Start]를 할 수 있음. 없는 Consumable은 그것을 쓰는 단계에 이르렀을 때 Error가 됨 | POL-SMP-007 규칙 4 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R01 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 3-6 [Item details] → "LI-RUN-03-P" | LI-IVT-04-T-P (IA에서 Run > Check Reagents의 Item details) | `ia/ia-screens.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R02 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | Reagent에 재고 상태(Insufficient / Low / Sufficient)를 씀 | 디스크립션에 넣음: Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient)를 씀 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R03 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 1 "sufficient", 화면 "#Nucleic acid extraction", 2-1 "nucleic acid extraction" | Sufficient, Nucleic Acid Extraction | `glossary/status-values.csv`, `glossary/terms.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R04 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 수량 단위가 화면 "rxns", 디스크립션 "반응 수T"·"T", 3-5 예시는 "개" | 하나로 통일 | 화면 글자, 디스크립션 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R05 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 3-3 "유효기간" | Expiration Date | `glossary/terms.csv` (유효기간은 쓰지 않는 표현) | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R06 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 3-3 아래에 번호 없는 "Capacity" 설명 ("해당 화면설계에 없으나") | 번호를 따로 두고 Case1 프레임 참조 | 디스크립션, LI-RUN-03/Case1 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R07 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 5 "Capacit" | Capacity | 오타 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R08 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 5 Tooltip Status "Low(partial shortage), Insufficient(no stock)" | LI-RUN-02 반영 대기 목록 3과 같이 | `glossary/status-values.csv` 재고 상태 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R09 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 2-3·3-4 "소모품", "차감되지 않는며", "단,장비", "RUN" | 시약(Reagent), 차감되지 않으며, 단, 장비, Run | 오타, `glossary/terms.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R10 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 2-1 PCR Reagent 목록이 화면 카드에 없음 (예시에는 Pretreatment Reagents와 Kit 2개만) | 화면 예시 글자에 PCR 카드 추가 여부 확인 | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R11 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 1 Chip "Default : 모든 탭이 미선택" | 모든 Chip이 미선택 | 디스크립션 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R12 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | Reagent가 Insufficient·Low이거나 Expiration Date가 지났을 때 [Run Start]가 되는지 설명 없음 | 디스크립션에 넣음: 재고 상태와 Expiration Date와 관계없이 다음 단계로 넘어가 [Run Start]를 할 수 있음. 없는 Reagent는 그것을 쓰는 단계에 이르렀을 때 Error가 됨 | POL-SMP-007 규칙 3·4 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R13 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 3-3 만료 Reagent 안내 "Expired reagents are discarded or returned unused, depending on the instrument." | 문구는 정책과 맞으므로 유지: Dx 시스템은 폐기, Prep 시스템은 쓰지 않고 Trolley로 반환 | POL-INV-004 규칙 4, POL-SMP-007 규칙 3 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R01 | Run | Run Preparation (LI-RUN-04) | 점검 발견 | 0 "[Step 4/4] Run 실행을 위한 시약 정보 확인 화면" (LI-RUN-03에서 복사) | Waste Bin/Bottle 상태 확인 화면 | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R02 | Run | Run Preparation (LI-RUN-04) | 점검 발견 | 3-3 예외 케이스 "[3-6]" (3-6 없음) | 지움 또는 맞는 번호 | 디스크립션 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R03 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | "PlateSealing (1)" | Plate Sealing (1) | `glossary/modules.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R04 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 단계 이름 "Check waste bin/bottle", 디스크립션 "폐기함", "폐기물함", "폐기물 함", "Waste Bin" (Liquid Waste Bottle 포함 여부 불분명) | Waste Bin/Bottle로 통일 | `glossary/terms.csv` Waste Bin (폐기물함은 쓰지 않는 표현), 폐기함/폐액통 상태 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R05 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 3-3 "Almost Full 상태 (Warning)", "Full 상태 (Error)" | 상태값과 Event 등급을 구분해 적음 (Waste Bin/Bottle Status는 Available / Almost Full / Full) | `glossary/status-values.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R06 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 2-2 "최대 수량 대비 현재 폐기 수량", 3-4 "Available·Almost Full은 카운팅, Full은 센서" | 상태값 표의 기준(적재율 70% 미만 / 70% 이상 / 100%)과 같이 적음 | `glossary/status-values.csv` 폐기함/폐액통 상태 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R07 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 1 Chip "Default : 모든 탭이 미선택", "구동 준비" | 모든 Chip이 미선택, Run Preparation | 디스크립션, `glossary/terms.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R08 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | Full 또는 Almost Full이 있을 때 [Run Start]를 막는지 설명 없음 | 디스크립션에 넣음: Waste Bin/Bottle 상태와 관계없이 [Run Start]를 할 수 있음. Full이면 그 Waste Bin/Bottle을 쓰는 단계에 이르렀을 때 Error가 됨 | POL-SMP-007 규칙 4 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R01 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 화면 이름 "Run Preparation Popup", IA "Run Notification" | Run Notification (IA 이름, 2026-11-30 정다예 답) | `ia/ia-screens.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R02 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 경로 "LNB > RUN / Dashboard > RUN" | Run (대문자 RUN은 쓰지 않음) | `glossary/terms.csv` Run | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R03 | Run | Run Preparation Popup (LI-RUN-P) | 점검 발견 | 0 표출 항목에 3(Tray 없음 알림)이 빠짐 | 표출 항목에 Tray 없음 알림 추가 | 디스크립션 3 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R04 | Run | Run Preparation Popup (LI-RUN-P) | 점검 발견 | 4 내용 "Loading Error. Check device status and try again." (2와 같은 문장), 화면은 "Please check the network status." | 화면 문구로 통일 | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R05 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 6 [확인] 버튼 | [OK] (화면 글자) | 화면 글자, `glossary/glossary.md` "문서 언어"(화면 항목 이름은 영어) | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R06 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 4 연결 상태 "온라인 / 오프라인" | 연결 상태 값 Connected / Disconnected와 같은 말로 쓸지 정함 | `glossary/status-values.csv` 연결 상태 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R07 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 5 "문 열림", "장비 도어 개방", "문상태가 Open" | Door, Door 열림 상태 Open / Closed | `glossary/terms.csv` Door (도어·문은 쓰지 않는 표현) | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R08 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | "Flexible Extraction(3)", "Waste bin" | Flexible Extraction (3), Waste Bin | 이름 (번호) 띄어쓰기, `glossary/terms.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R09 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | "Consumables Trolley", "트롤리", "트레이" | Consumable Trolley(화면 글자와 같게), Trolley, Tray | `glossary/terms.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R10 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 2와 Alert_001(같은 제목·문구)의 관계가 없음. Alert_001은 Run 구동 준비 중 도킹 해제 때 | 시작 전 확인(이 Popup)과 진행 중 Alert_001을 구분해 적음 | `alert/alert-catalog.csv` Alert_001 | 작업 중 (20261130-정다예-run) |
 | LI-SPT-01-01-R01 | Sample Tracking | Samples Details (LI-SPT-01-01) | 다른 화면 파급 | 4 Sample Location 항목 "Trolley ID" (T-IOS는 Trolley Name). IA는 짝 화면 동일 | 하나로 정함 | TI-SPT-01-01 4 | 대기 (확인 필요) |
 | LI-SPT-01-01-R02 | Sample Tracking | Samples Details (LI-SPT-01-01) | 다른 화면 파급 | 4 Socket ID, Socket Position 설명 없음 | T-IOS 원문과 맞춤 | TI-SPT-01-01 4 | 대기 |
 | LI-SPT-01-01-R03 | Sample Tracking | Samples Details (LI-SPT-01-01) | 기준 자료 변경 | 화면 이름 "Samples Details", 디스크립션 "Sample Details" | IA 기준 이름 하나로 | `ia/ia-screens.csv` | 대기 |

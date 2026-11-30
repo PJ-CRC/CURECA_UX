@@ -10,6 +10,8 @@
 
 | ID | 메뉴 | 화면 (CID) | 타입 | 변경 전 | 변경 후 | 근거 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| LI-DAS-R04 | Dashboard | Dashboard (LI-DAS) | 점검 발견 | 번호 2가 없음 (1 다음 3) | 번호 정리 | 디스크립션 | 제외 (2026-11-30, 케이스 3 규칙과 부딪힘: 빈 번호를 그대로 둠) |
+| TI-DAS-R05 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | 번호 2가 없음 (1 다음 3) | 번호 정리 | 디스크립션 | 제외 (2026-11-30, 케이스 3 규칙과 부딪힘: 빈 번호를 그대로 둠) |
 | LI-EVT-01-P-R01 | Event History | Event History Detail (LI-EVT-01-P) | 기준 자료 변경 | Notes "최대 500자 → 300자" | 300자 (500자는 취소선으로 제거됨) | Figma 취소선, POL-EVT-002 | 제외 (2026-11-04, 취소선) |
 | LI-EVT-P-R01 | Event History | Event History (LI-EVT-P) | 점검 발견 | 1·3에 Event Type 옛 값과 새 값이 함께 있음 | 옛 값은 취소선으로 이미 제거됨 | Figma 취소선 | 제외 (2026-11-04, 취소선) |
 | TI-EVT-01-P-R04 | Event History | Event History Detail (TI-EVT-01-P) | 기준 자료 변경 | Effect의 참고 문서 "[SRD] CURECA Prep 및 Dx 장비 Event 정의"가 기준 출처 목록에 없음 | 값은 고객·개발사가 관리하는 문서를 따름. 저장소에 넣지 않음 | POL-EVT-001 규칙 7 | 제외 (2026-11-04, 바꿀 것 칸 참고) |
@@ -213,5 +215,6 @@
 | TI-INS-02-T-R06 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | Waste Status | Waste Bin/Bottle Status | `glossary/terms.csv` | 반영 완료 (2026-11-30) |
 | TI-INS-02-T-R09 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | T-IO S, Account type | T-IOS, User Type | 오타, `glossary/terms.csv` | 반영 완료 (2026-11-30) |
 | TI-INS-02-T-R10 | Instruments | All Tab (TI-INS-02-T) | 점검 발견 | LNB에 Instrument가 두 번 | 확인 필요 (디자인 화면 기준) | 화면 글자 | 반영 완료 (2026-11-30) |
+| LI-QUK-R09 | Quick Start | Quick Start (LI-QUK) | 점검 발견 | 화면 "SG protocol" | LI-RUN-02-01 반영 대기 목록 6과 같이 통일 | 화면 글자 | 제외 (2026-11-30, 바꾸지 않음: 화면이 이미 `SG protocol`이고 LI-RUN-02-01-R06 값도 `SG protocol`, 정다예 답) |
 | AC-ALERT-R01 | Alert / Confirm | Alert / Confirm 페이지 > Alert 섹션 (Alert_051) | 기준 자료 변경 | 표의 Alert_051 줄 Menu (CID) 칸 `Common UX (COMM-3-a(1/2))` | 끝에 `, Login (LI-LOG-01)` 더함 (카탈로그 `alert/alert-catalog.csv` Alert_051 사용 화면에는 이미 LI-LOG-01을 더함) | 작업 기록 20261127-정다예-login (5단계, 이 세션에서 Figma 수정 권한이 거부되어 담당자 확인 · 반영으로 남김). 화면 CID가 없어 ID는 섹션 이름으로 임시로 붙임 | 반영 완료 (2026-11-30) |
 | AC-CONFIRM-R01 | Alert / Confirm | Alert / Confirm 페이지 > Confirm 섹션 (Confirm_020) | 기준 자료 변경 | 표의 Confirm_020 줄 Menu (CID) 칸 `Login (LI-LOG)` · `Common UX (COMM-3-a)` | 첫 줄을 `Login (LI-LOG, LI-LOG-01)`로 (카탈로그 `alert/alert-catalog.csv` Confirm_020 사용 화면에는 이미 LI-LOG-01을 더함) | 작업 기록 20261127-정다예-login (5단계, 이 세션에서 Figma 수정 권한이 거부되어 담당자 확인 · 반영으로 남김). 화면 CID가 없어 ID는 섹션 이름으로 임시로 붙임 | 반영 완료 (2026-11-30) |
