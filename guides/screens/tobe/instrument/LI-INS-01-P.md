@@ -252,11 +252,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | --- | --- | --- | --- |
 | 0 | Popup 제목 | Door Control | 기존 원본 (Instrument_asis LI-INS-01-P 3543:337511) |
 | 1 | Module Type 타이틀 | Sample Storage | 기존 원본, `glossary/modules.csv` |
-| 2 · 2-1 | Module · 상태 | Sample Storage (1) · Paused | 기존 원본 (Module `Sample Pre-treatment (1)` → `Sample Storage (1)`, C43), `glossary/status-values.csv` 장비 모듈 상태 |
+| 2 · 2-1 | Module · 상태 | Sample Storage (1) · Paused | 기존 원본 (Module `Sample Pre-treatment (1)` → `Sample Storage (1)`, C42), `glossary/status-values.csv` 장비 모듈 상태 |
 | 2-2 · 2-3 · 2-5 | Door 2행 | Door (Left) · Open · Lock / Door (Right) · Closed · Unlock | `glossary/module-units.csv` SampleStorage Door, `glossary/status-values.csv` 도어 열림 상태 |
-| 2-6 | 안내 문구 | Close the door, then press Lock to lock it. | 기존 원본 (Q5) |
-| 2-7 | 안내 문구 | Close the door and press the 'Lock' button to resume the module. | 기존 원본 (마침표 C46, Q5) |
-| 3 | 버튼 | Unlock All Doors | 기존 원본 (대소문자 C46) |
+| 2-6 | 안내 문구 | Close the door and press the 'Lock' button to resume the module. | 기존 원본 (마침표 C43, Q5) |
+| 2-7 | 안내 문구 | Close the door, then press Lock to lock it. | 기존 원본 (Q5) |
+| 3 | 버튼 | Unlock All Doors | 기존 원본 (대소문자 C43) |
 | - | 기획 메모 | 예시)안내문구 노출영역 - 자세한 내역은 하단케이스 참고필요 | 기존 원본 |
 | 2-1 · 2-5 · 2-7 | 케이스 조각 | 기존 원본 그대로, 바꾼 값만: Case 3 · 5 · 6 조건부 허용 Module의 `Cannot unlock while the module is running.` 지움 · [Unlock] 활성 (C32) / Case 5 Sample Storage (1) Door (Right) · Sample Pre-treatment (1) · (3) Door의 `Cannot unlock while the system is running.` 지움 · [Unlock] 활성 (C32) / Case 7 `Confirm_031` → `Alert_048` (C31) / Case 8 Sample Pre-treatment (1) · Closed · Unlock: Door / Door (Upper) · Door (Lower) · Door (Rear) | 기존 원본 (3543:337614), `glossary/module-units.csv` SamplePretreatment Door |
 | 2-5 | Case 3 · 4 Confirm | Do you want to continue? / Finishing current task, then pausing. Once paused, the lock will be released and the door can be opened manually. / Cancel · Continue (Case 4: Finishing current task, then pausing. For safety, PCR Setup Module will also pause. Lock will release and door can be opened.) | 기존 원본 (Q1) |
