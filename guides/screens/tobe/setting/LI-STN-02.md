@@ -97,8 +97,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
   - 경로를 직접 <span style="color:red">입력</span> 또는 폴더 경로 선택 기능을 통해 자동 입력 가능
   - 입력 가능한 형식은 Windows 경로 형식을 따름
     - 예: D:\Backup\Config
-  - <span style="color:red">값이 없을 때 Placeholder 노출</span>
-  - <span style="color:red">Windows 경로 형식이 아닌 값을 직접 입력하고 [Save]를 선택하면 Alert 노출, 저장하지 않음</span>
+  - <span style="color:red">값이 없을 때 Placeholder 노출 : Enter or select a folder path</span>
 - 공통 UX 참고 : COMM-5-t
 
 **3-2  [폴더 경로 선택] 버튼**
@@ -150,7 +149,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
   - 설정 변경 후 Save 버튼을 클릭해야 최종적으로 설정이 반영
   - 저장이 완료되면 Toast 노출 : Toast_003
   - Language를 변경하고 저장한 경우, Toast 노출 후 재시작 여부 Confirm 노출 : Confirm_032 (7-2)
-  - <span style="color:red">Path(3-1)가 Windows 경로 형식이 아니면 Alert 노출, 저장하지 않음</span>
   - Language 외 설정만 변경한 경우에는 Toast만 노출(언어 변경하지 않았을 경우 시스템 재시작 Confirm 미노출)
 - 저장 조건
   - CURECA Status가 Ready 또는 Not Initialized일 때만 저장할 수 있음. 그 외 상태(예: Running)에서 [Save]를 선택하면 Alert 노출 : Alert_049 (7-3)
