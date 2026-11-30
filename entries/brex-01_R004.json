@@ -2,8 +2,8 @@
   "id": "brex-01_R004",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-11-30T19:54:46+09:00",
+  "status": "보류",
+  "at": "2026-11-30T19:59:30+09:00",
   "createdAt": "2026-11-30T19:42:38+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,27 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3538-16293&t=OAli4FcnreqZfh0m-1",
-  "note": "1단계 답 받음(채팅: 추천대로, [View All]은 Dashboard에서 제공하지 않음) · 답 기록 후 2단계 시작\n\n작업 기준: basis 2026-11-30 19:49 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 1 ~ 2단계 · 20261130-서보경-dashboard — 1단계 답(추천대로, [View All] 제거)을 반영하고 2단계 근거 대조를 마쳤습니다. 정책 수정 하나만 정해 주시면 3단계(그리기)로 갑니다.\n\n**[2단계] 읽은 강도**\n- 요건 1: 경로 8 · 케이스 3 (다시 그리기) — 정책 11개(POL-SMP-009 · TST-002 · SMP-001 · EQP-001 · 002 · 003 · 008 · EVT-001 · COM-005 · INV-003 · INV-005 등), 권한 · 모드 표, Alert 카탈로그 5줄, 기준데이터\n\n**[2단계] 기존 화면이 정책과 다름** (3단계에서 기준 자료대로 그리고 4단계 사용자 확인 목록에서 확인)\n- TI · LI #6 Inventory Status 노출 조건: 「통합 상태 Running 또는 Trolley Docking」 → 「Trolley 도킹 또는 Run Start 뒤 Batch 진행 중」 (POL-INV-003 규칙 2)\n- LI #4-1 · #5-2: [Initialize] · [Stop] · [Door Control]은 MS Mode에서 보여 주지 않음 (client-mode-matrix)\n- LI Confirm_014 [Stop] 동작: 「초기화 진행」 → 「중단 진행(Stopping), 완료되면 Ready」 (POL-EQP-003 규칙 4)\n- TI · LI #5 [View All] 제거 (요청자 답)\n- 화면 예시: Empty → Insufficient, 3 sockets → 3 sets, Event 툴팁 영어로, Module 이름 (번호) 띄어 씀, HT Extraction의 Waste Bin → DWP Waste Bin, 5X GI-B(I) MOM 저장 위치 → Plate Sealing (1) / Cold Storage\n- 설명 글: 「Dashboard Info 참고」를 정책 ID 참고로 풀어 씀, 장비 통합 상태 · CURECA · LIS 표기\n\n**[2단계] 정책 수정 범위**\n- DS-0025: POL-INV-003 · POL-INV-005 `cids`에 TI-DAS · LI-DAS가 없음. Dashboard 디스크립션은 Inventory Summary와 같은 노출 · 정렬 · 안내 문구를 씀\n\n**[2단계] 영향 화면** — 더한 것 없음. 같은 메뉴에서 더한 화면 없음\n\n**[질문 대기] 답해 주실 것**\nQ7 DS-0025 정책 cids · 규칙에 Dashboard 더하기 (요청자 확인 8)\n  - 안 A 이대로 결정 (추천)\n    POL-INV-003 · 005 cids에 TI-DAS · LI-DAS 더함, 규칙 7 · 8 · 9 「Summary의 …」 → 「Summary와 Dashboard의 …」 (5단계 완료 때 정책서에 반영)\n  - 안 B 이대로 결정\n    cids만 더하고 규칙 문장은 그대로 (Dashboard 디스크립션이 정책 ID로 참고)\n  - 논의 중으로 둠\n    정책서 그대로, 화면은 정책대로 그리고 질문 대기로 표시\n  - 답하신 뒤 3단계(Dashboard_tobe에 그리기)로 바로 넘어갑니다\n\n**[참고]** LI-DAS에 [Run] · [Quick Start]를 둘지(진행 중인 Run 작업이 Dashboard > Run 진입을 적음)는 질문 대기로 두고 기존 화면대로(버튼 없음) 그린 뒤 4단계에서 여쭙습니다.\n\n규칙 점검: 1단계 답 반영 · 마침 점검 기입, 2단계 「읽는 법」 · 케이스 3 강도대로 읽음. 저장소: 작업 기록 근거 절 · Q1 · C1 ~ C14, 논의 대상 DS-0025 만듦, 반영 대기 13건 작업 중으로\n작업 기준: basis 2026-11-30 19:49 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "2단계 정책 수정(DS-0025)을 어떻게 할까요? 답하시면 3단계로 넘어갑니다.",
+    "options": [
+      {
+        "label": "안 A 이대로 결정"
+      },
+      {
+        "label": "안 B 이대로 결정"
+      },
+      {
+        "label": "논의 중으로 둠"
+      }
+    ],
+    "free": true
+  },
   "replies": [],
   "raws": [],
   "work": "20261130-서보경-dashboard",
