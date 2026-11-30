@@ -23,13 +23,13 @@ started: 2026-11-30
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 (진행 중인 20261130-정다예-run은 menu Run · cids LI-RUN-*로 겹치지 않음. LI-RUN-P를 이 화면이 부름) |
+| 1. 시작 · 요건 정의 | 2026-11-30 | 요청자 확인 (2026-11-30) | 겹치는 다른 작업: 없음 (진행 중인 20261130-정다예-run은 menu Run · cids LI-RUN-*로 겹치지 않음. LI-RUN-P를 이 화면이 부름) |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5 답(요청자 확인 1 ~ 7) 반영함(반영 대기 open.md · closed.md R09 제외). 처음 질문에서 빠진 LI-QUK-R11 ~ R14를 요청자 확인 8 ~ 11(Q10 ~ Q13)로 다시 물음, 답 기다림. 답을 받으면 반영 대기 고치고 "단계" 표 1단계 마침 점검 → 2단계 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "대상 화면의 반영 대기 항목" · "요청자 확인")
+이어서 작업할 곳: 2단계 · 처음부터 (1단계 요청자 확인 1 ~ 11 답 반영, 반영 대기 LI-QUK-R01 ~ R08 · R10 ~ R14 작업 중, R09 제외)
 
 ## 요청
 
@@ -99,10 +99,10 @@ started: 2026-11-30
 | 4 디스크립션 정리 (점검 발견) | Quick Start (LI-QUK) | LI-QUK-R09 | 화면 "SG protocol" | LI-RUN-02-01 반영 대기 목록 6과 같이 통일 — LI-RUN-02-01-R06 값은 `SG protocol`(2026-11-30 정다예 답). 이 화면은 이미 `SG protocol` | 제외 (2026-11-30, 바꾸지 않음: 이미 `SG protocol`) (2026-11-30 정다예 답) |
 | 5 무엇으로 바꿀지 아직 정해지지 않은 항목 | Quick Start (LI-QUK) | LI-QUK-R06 | 2 "(트롤리에 도킹된)" | STAT Storage Sample을 Total Sample·STAT Sample에 어떻게 셈할지 팀 논의 후 정함 (PD-0003, 상태 대기) | 반영 (2단계로 넘김) (2026-11-30 정다예 답) |
 | 5 무엇으로 바꿀지 아직 정해지지 않은 항목 | Quick Start (LI-QUK) | LI-QUK-R10 | 7 [Cancel] → Confirm_001. 카탈로그 Confirm_001 조건은 "Quick Start 진행 중 [X] 선택 시" | 조건을 [Cancel]로 맞추거나 [X]를 화면에 둠 | 반영 (2단계로 넘김) (2026-11-30 정다예 답) |
-| 6 1단계 질문에서 빠진 항목 (2026-11-30 추가, 요청자 확인 8 ~ 11) | Quick Start (LI-QUK) | LI-QUK-R11 | 8 [Quick Start] → Confirm_002. 카탈로그 조건은 "[Run Start] 선택 시" | 조건에 Quick Start 추가 | |
-| 6 1단계 질문에서 빠진 항목 (2026-11-30 추가, 요청자 확인 8 ~ 11) | Quick Start (LI-QUK) | LI-QUK-R12 | 0 "Run 실행 조건" 내용이 없음 (LI-RUN-P 항목을 가리키는 것으로 보임) | LI-RUN-P 항목으로 적고, POL-EQP-003 규칙 6(장비 통합 상태)과 함께 적음 — 바뀔 글 안: 묻기 | |
-| 6 1단계 질문에서 빠진 항목 (2026-11-30 추가, 요청자 확인 8 ~ 11) | Quick Start (LI-QUK) | LI-QUK-R13 | 경로 "LNB > Quick Start / Test Status > Quick Start" | IA 경로 Quick Start. Test Status 화면(TI-TMG-02/LI-TMG-02)에 Quick Start 진입이 있는지 확인 (대기 (확인 필요)) — 바뀔 값 안: 묻기 | |
-| 6 1단계 질문에서 빠진 항목 (2026-11-30 추가, 요청자 확인 8 ~ 11) | Quick Start (LI-QUK) | LI-QUK-R14 | 4-1 만료 Reagent 안내 "Expired reagents are discarded or returned unused, depending on the instrument." | LI-RUN-03 반영 대기 목록 13과 같이 문구 유지. 만료 Reagent가 있어도 [Quick Start]를 할 수 있음 | |
+| 6 1단계 질문에서 빠진 항목 (2026-11-30 추가, 요청자 확인 8 ~ 11) | Quick Start (LI-QUK) | LI-QUK-R11 | 8 [Quick Start] → Confirm_002. 카탈로그 조건은 "[Run Start] 선택 시" | 조건에 Quick Start 추가 | 반영 (2026-11-30 정다예 답) |
+| 6 1단계 질문에서 빠진 항목 (2026-11-30 추가, 요청자 확인 8 ~ 11) | Quick Start (LI-QUK) | LI-QUK-R12 | 0 "Run 실행 조건" 내용이 없음 (LI-RUN-P 항목을 가리키는 것으로 보임) | LI-RUN-P 항목으로 적고, POL-EQP-003 규칙 6(장비 통합 상태)과 함께 적음 — 바뀔 글 안: 묻기 | 반영 — 안 1: [Quick Start]는 장비 통합 상태가 Ready, Running, Partial Running일 때만 누를 수 있음(POL-EQP-003 규칙 6). 누른 때 Sample 정보 로드 · Consumable Trolley 감지 · Trolley 1층 Tray · 네트워크 연결 · Module Door 닫힘이 모두 만족되면 이 Popup을, 하나라도 아니면 [LI-RUN-P] Run Notification을 띄움 (2026-11-30 정다예 답) |
+| 6 1단계 질문에서 빠진 항목 (2026-11-30 추가, 요청자 확인 8 ~ 11) | Quick Start (LI-QUK) | LI-QUK-R13 | 경로 "LNB > Quick Start / Test Status > Quick Start" | IA 경로 Quick Start. Test Status 화면(TI-TMG-02/LI-TMG-02)에 Quick Start 진입이 있는지 확인 (대기 (확인 필요)) — 바뀔 값 안: 묻기 | 반영 — LNB > Quick Start ("Test Status > Quick Start" 지움) (2026-11-30 정다예 답) |
+| 6 1단계 질문에서 빠진 항목 (2026-11-30 추가, 요청자 확인 8 ~ 11) | Quick Start (LI-QUK) | LI-QUK-R14 | 4-1 만료 Reagent 안내 "Expired reagents are discarded or returned unused, depending on the instrument." | LI-RUN-03 반영 대기 목록 13과 같이 문구 유지. 만료 Reagent가 있어도 [Quick Start]를 할 수 있음 | 반영 (2026-11-30 정다예 답) |
 
 ## 근거
 <!-- 2단계. 틀은 flow/2-evidence.md "작업 기록에 쓰는 것"의 "근거 틀" -->
@@ -140,10 +140,10 @@ started: 2026-11-30
 | 5 | 2026-11-30 | 1단계 · 절차 5 (6) | 반영 대기 LI-QUK-R09 (이미 `SG protocol`이라 바꾸지 않음 / 이번엔 안 함) | LI-QUK #5 화면 글자 | | 추천대로 진행 (2026-11-30) |
 | 6 | 2026-11-30 | 1단계 · 절차 5 (6) | 반영 대기 묶음 5 `대기 (확인 필요)` LI-QUK-R06 · LI-QUK-R10 반영 여부 | LI-QUK #2 · #7 | | 추천대로 진행 (2026-11-30) |
 | 7 | 2026-11-30 | 1단계 · 절차 5 (7) | 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | LI-QUK | | 추천대로 진행 (2026-11-30) |
-| 8 | 2026-11-30 | 1단계 · 절차 5 (6) 다시 물음 — 처음 질문에서 빠진 반영 대기 (Q10) | LI-QUK-R11 Confirm_002 카탈로그 조건에 [Quick Start]를 더할지 | LI-QUK #8 | | |
-| 9 | 2026-11-30 | 1단계 · 절차 5 (6) 다시 물음 (Q11) | LI-QUK-R12 #0 노출 조건 바뀔 글 | LI-QUK #0 | | |
-| 10 | 2026-11-30 | 1단계 · 절차 5 (6) 다시 물음 (Q12) | LI-QUK-R13 패널 경로 값 | LI-QUK 패널 경로 | | |
-| 11 | 2026-11-30 | 1단계 · 절차 5 (6) 다시 물음 (Q13) | LI-QUK-R14 #4-1에 만료 Reagent가 있어도 [Quick Start]를 할 수 있음을 넣을지 | LI-QUK #4-1 | | |
+| 8 | 2026-11-30 | 1단계 · 절차 5 (6) 다시 물음 — 처음 질문에서 빠진 반영 대기 (Q10) | LI-QUK-R11 Confirm_002 카탈로그 조건에 [Quick Start]를 더할지 | LI-QUK #8 | | 추천대로 진행 (2026-11-30, Claude 앱 대화) |
+| 9 | 2026-11-30 | 1단계 · 절차 5 (6) 다시 물음 (Q11) | LI-QUK-R12 #0 노출 조건 바뀔 글 | LI-QUK #0 | | 추천대로 진행 (2026-11-30, Claude 앱 대화) |
+| 10 | 2026-11-30 | 1단계 · 절차 5 (6) 다시 물음 (Q12) | LI-QUK-R13 패널 경로 값 | LI-QUK 패널 경로 | | 추천대로 진행 (2026-11-30, Claude 앱 대화) |
+| 11 | 2026-11-30 | 1단계 · 절차 5 (6) 다시 물음 (Q13) | LI-QUK-R14 #4-1에 만료 Reagent가 있어도 [Quick Start]를 할 수 있음을 넣을지 | LI-QUK #4-1 | | 추천대로 진행 (2026-11-30, Claude 앱 대화) |
 
 ## 이 작업의 논의 대상
 <!-- 2 · 3 · 4단계가 논의 대상을 만들거나 결정 줄을 더할 때마다 한 줄. 5단계는 `결정`인 줄을 반영함 (아래 "쓰는 법"의 "이 작업의 논의 대상") -->
