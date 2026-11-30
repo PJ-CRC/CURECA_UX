@@ -19,7 +19,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 # LI-LOG-02-P Account Locked
 
 - T/L 차이: 없음
-- 호출하는 화면: [LI-LOG-01] Sign In (2 [X] · 3 [Ok] → Popup이 닫힌 후 로그인 화면 노출)
+- 호출하는 화면: [LI-LOG-01] Sign In (2 [X] · 3 [OK] → Popup이 닫힌 후 로그인 화면 노출)
 - 호출되는 곳: [LI-LOG-01] Sign In 4 [Sign In] (인증 실패 누적 10회)
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -61,7 +61,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 **2  [X] 버튼**
 - 클릭 시, Popup이 닫힌 후 로그인 화면 노출
 
-**3  [<span style="color:red">Ok</span>] 버튼**
+**3  [<span style="color:red">OK</span>] 버튼**
 - 클릭 시, Popup이 닫힌 후 로그인 화면 노출
 
 ## 케이스
@@ -86,4 +86,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 | For security purposes, your account has been temporarily locked after 10 failed login attempts. | 화면 1-1 | |
 | Time Remaining Until Unlock | 화면 1-2 | |
 | You can try logging in again once the lock is released. | 화면 1-3 | |
-| Ok | 화면 3 | |
+| OK | 화면 3 | |
