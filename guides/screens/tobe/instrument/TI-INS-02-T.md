@@ -212,7 +212,7 @@ figma:
 | All Modules | 화면 1-1 | |
 | Module | 화면 1 | |
 | Connected | 화면 1 · 화면 4 | |
-| Disconnected | 화면 1 | |
+| Disconnected | 디스크립션 1 | |
 | Status | 화면 1 · 화면 3 · 화면 4 | |
 | Door | 화면 1 · 화면 3 · 케이스 Case 1-1 | |
 | Enabled | 화면 1 · 화면 4 | |
