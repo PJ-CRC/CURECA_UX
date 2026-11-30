@@ -1,0 +1,12 @@
+{
+  "rev": "20261130-095944_daye",
+  "by": "Claude",
+  "at": "2026-11-30T09:59:44+09:00",
+  "note": "4-c. Text Notation Rules 추가: 대소문자(항목명 · 타이틀 · Placeholder)와 마침표(Popup · Alert · Confirm · 툴팁 · 안내 문구 · Placeholder)",
+  "base": "20261127-165800_daye",
+  "pc": "DAYE",
+  "req": "작성되는 텍스트의 대소문자 · 마침표 규칙을 UX가이드에 추가",
+  "jobId": "",
+  "file": "Common UX 가이드.md",
+  "orig": true
+}

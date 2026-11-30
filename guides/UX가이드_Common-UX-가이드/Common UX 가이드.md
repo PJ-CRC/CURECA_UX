@@ -35,7 +35,7 @@ CURECA의 공통 UX 규칙이다. 화면을 설계하거나 기존 화면을 고
 | 1. Overview | `COMM-1` | `COMM-1-a` Gesture / Input Interaction Guide |
 | 2. Navigation | `COMM-2` | `COMM-2-a` GNB / LNB (기존 SB-2-a), `COMM-2-b` Profile Icon (기존 SB-2-b) |
 | 3. Layout | `COMM-3` | `COMM-3-a` Base Frame Area (1/2 · 2/2) |
-| 4. Writing | `COMM-4` | `COMM-4-a` Data Notation Rules (1/4 ~ 4/4), `COMM-4-b` Data Notation Rules for Consumables and Reagents (1/5 ~ 5/5) |
+| 4. Writing | `COMM-4` | `COMM-4-a` Data Notation Rules (1/4 ~ 4/4), `COMM-4-b` Data Notation Rules for Consumables and Reagents (1/5 ~ 5/5), `COMM-4-c` Text Notation Rules (이 문서에만 있음) |
 | 5. Component | `COMM-5` | `COMM-5-a` ~ `COMM-5-w` 23개 (아래 「5. Component」 번호표) |
 
 ### CID 규칙
@@ -478,6 +478,33 @@ CURECA 장비 전체의 구동 상태값과 구동 컨트롤러, 장비 통합 �
 - **묶음 아이템**: 구성품 수량을 합산하지 않는다(구성품 수량이 모두 같다는 전제).
 - baseUnit이 ea인 아이템(예: Buffer Cartridge Cap)은 `15 ea (3 sets)`처럼 표기한다.
 
+### 4-c. Text Notation Rules · 대소문자 · 마침표
+
+화면에 쓰는 글자의 대소문자와 마침표 규칙을 정의한다. 화면 위 글자, 화면 MD의 화면 표기 글자, 디스크립션이 적는 화면 글자(Placeholder · 타이틀 · 안내 문구 등)에 모두 적용한다(2026-11-30 정함). 이 절은 이 문서에만 있고 Figma Common UX 페이지에는 아직 없다.
+
+**대소문자**
+
+| 종류 | 규칙 | 예 |
+|---|---|---|
+| 테이블에 쓰는 항목명 | 단어마다 첫 글자를 대문자로 | Sample Type |
+| 타이틀 (화면 · Popup 등 제목을 가리키는 글자) | 단어마다 첫 글자를 대문자로 | Reset Initial Password |
+| Placeholder | 문장의 첫 글자만 대문자로 | Please enter your ID |
+
+**마침표**
+
+| 종류 | 규칙 | 예 |
+|---|---|---|
+| Popup(Alert · Confirm 제외)의 메인 문구 | 찍지 않음 | Account Locked |
+| Popup(Alert · Confirm 제외)의 서브 문구 | 찍음 | You can try logging in again once the lock is released. |
+| Alert · Confirm의 메인 · 서브 문구 | 찍음 (메인 · 서브 모두) | This will close the program and shut down the system. |
+| 툴팁 문구 | 찍음 | Case-sensitive. |
+| 안내 문구 | 찍음 | Passwords do not match. |
+| Placeholder | 찍지 않음 | Please enter your password |
+
+- 툴팁 · 안내 문구가 여러 줄이면 줄마다 찍는다.
+- 문구가 `?` 또는 `!`로 끝나면 마침표를 더 찍지 않는다(예: `Shut down?`).
+- 메인 · 서브 구분은 Popup에만 적용한다. 다른 컴포넌트에는 아직 정하지 않았다.
+- 타이틀로 볼지 애매한 글자는 작업자가 판단해 고치고, 바뀐 글자는 사용자 확인 목록(변경 확인)에서 확인받는다.
 ## 5. Component
 
 Figma 목차(COMM-0)에 정의된 컴포넌트 23개(5-a ~ 5-w)의 번호와 상세 규칙이다.
