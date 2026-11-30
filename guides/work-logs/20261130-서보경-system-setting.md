@@ -206,6 +206,12 @@ started: 2026-11-30
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (사각형) | 화면 콘텐츠 영역 바탕 | TI-STN-02 · LI-STN-02 전체 | 기존 화면에서 따옴 | 1701×983 · 모서리 0 · 도형 1 · 글자 0 · 인스턴스 0 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4253-360) |
+| General 영역 바탕 (사각형) | General 영역 틀 | TI-STN-02 (1657×183) · LI-STN-02 (1657×412) | 기존 화면에서 따옴 | T 1657×183 · L 1657×412 · 모서리 0 · 도형 1 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4253-361) |
+| Log Management 영역 바탕 (사각형) | Log Management 영역 틀 | TI-STN-02 · LI-STN-02 6 | 기존 화면에서 따옴 | 1657×156 · 모서리 0 · 도형 1 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4253-362) |
+| 폴더 아이콘 (아이콘) | [폴더 경로 선택] 버튼 아이콘 | LI-STN-02 3-2 | 기존 화면에서 따옴 (Common UX 페이지에 아이콘 컴포넌트 없음) | 24×24 · 흰색 · 인스턴스 1 `File&Folder/Folder_Open_Outlined` (원본과 같은 컴포넌트) | [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4264-1782) |
+| 케이스 초록 띠 · 노란 띠 · 화살표 (띠 · 글자) | 케이스 제목 · 조건 · 흐름 표시 | LI-STN-02/Case Case 1 | 기존 화면에서 따옴 | 초록 띠 60 높이 #C3F286 글자 1 (너비 1920 → 케이스 프레임 2252) · 노란 띠 2개 1647×54 #F2E786 인스턴스 `Type=Text, State=Default` (원본과 같은 컴포넌트) · 화살표 글자 3 (32) | [Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4268-1369) |
+| 케이스 장면 조각 (자른 화면) | Case 1-1 Language · [Save] 장면 | LI-STN-02/Case Case 1-1 | 기존 화면에서 따옴 (원본처럼 새 LI-STN-02 화면을 같은 자리로 잘라 넣음) | Scene 1 540×62 · Scene 2 165×70, 잘린 화면 1개씩 | [Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4268-1369) |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
