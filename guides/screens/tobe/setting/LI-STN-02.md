@@ -19,7 +19,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 # LI-STN-02 System Setting
 
 - T/L 차이: L-IOS에만 1 Language · 3 Export / Import Location · 7 저장 조건(Alert_049) · 7-2 재시작 Confirm(Confirm_032)이 있음. [Export]는 경로 저장 또는 USB 저장 Popup(COMM-5-m(2/4))
-- 호출하는 화면: Alert_016 (2 세션 종료 뒤 조작 → 로그인 화면), Confirm_009 (3-2 로컬 드라이브 경로), Confirm_016 (7-1), Confirm_032 (7-2 재시작 여부), Alert_049 (7-3 저장 불가), Toast_003 (7 저장 완료), 경로 저장 · USB 저장 Popup (6-2, COMM-5-m(2/4))
+- 호출하는 화면: Alert_016 (2 세션 종료 뒤 조작 → 로그인 화면), Confirm_009 (3-2 로컬 드라이브 경로), Confirm_016 (7-1), Confirm_032 (7-2 재시작 여부), Alert_049 (7-3 저장 불가), Toast_003 (7 저장 완료), Alert_053 (6-2 저장 실패), 경로 저장 · USB 저장 Popup (6-2, COMM-5-m(2/4))
 - 호출되는 곳: LNB > Setting > System Setting
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -141,6 +141,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
   - <span style="color:red">~~T-IOS 경우 클릭 시, 윈도우 탐색기가 호출되며, 원하는 경로를 지정할 수 있음~~</span>
   - <span style="color:red">~~전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장~~</span>
   - <span style="color:red">선택한 기간의 Log 파일을 고른 경로 또는 USB에 내려받음</span>
+  - <span style="color:red">파일을 저장하지 못한 경우(경로 없음 · USB 없음 등) Alert 노출 : Alert_053</span>
 - 공통 UX 참고 : COMM-5-c, COMM-5-m(2/4)
 - 정책 참고 : POL-SYS-004
 
@@ -205,6 +206,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | --- | --- | --- | --- | --- |
 | 2 | Alert | Alert_016 | 세션이 종료된 뒤 화면을 다시 조작할 때 | OK 선택 시 → 로그인 페이지(LI-LOG)로 이동 |
 | 3-2 | Confirm | Confirm_009 | 선택한 폴더가 로컬 드라이브 경로일 때 | Confirm 선택 시 → 선택한 경로 적용 / Cancel 선택 시 → 경로 적용 취소 |
+| 6-2 | Alert | Alert_053 | Log 파일을 저장하지 못했을 때 (경로 없음 · USB 없음 등) | OK 선택 시 → Alert 닫힘, 파일 저장 안 됨 |
 | 7 | Toast | Toast_003 | [Save]로 저장이 완료됐을 때 | - |
 | 7 · 7-3 | Alert | Alert_049 | CURECA Status가 Ready 또는 Not Initialized가 아닐 때 [Save] | OK 선택 시 → Alert 닫힘, General 영역의 변경 내용을 모두 저장하지 않고 화면 유지 |
 | 7-1 | Confirm | Confirm_016 | 수정 후 저장하지 않고 페이지 이동 · 메뉴 변경 시 | Leave 선택 시 → 클릭한 메뉴로 이동 / Cancel 선택 시 → 해당 Alert 닫힘 |
@@ -243,6 +245,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | *Automatically logs out after a period of inactivity. | 화면 2 안내 문구 · 디스크립션 2 | LID-STN-174 |
 | Export / Import Location | 화면 3 | |
 | Path: | 화면 3-1 | |
+| Enter or select a folder path | 디스크립션 3-1 (Placeholder) | |
 | *Please configure a network location for importing and exporting files. Saving to local drives (such as C: or D:) is not recommended. | 화면 3 안내 문구 | |
 | Save | 화면 7 · 케이스 Case 1-1 · 1-2 | |
 | Log Management | 화면 6 | |
