@@ -176,7 +176,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | 1 · 1-3 | 9행 (Module · Device · Serial No. · Run-time(h) · Enable / Disable) | Sample Pre-treatment (1) · A123B123C1234f123 · 9,193 · Enable · Disable / Sample Aliquoting (Upper) · A123B123C1234f123 · 9,193 · Enable · Disable / Sample Aliquoting (Lower) · A123B123C1234f123 · 9,193 · Enable · Disable / Sample Pre-treatment (2) · A123B123C1234f123 · 9,193 · Enable · Disable / Sample Aliquoting (Upper) · A123B123C1234f123 · 9,193 · (라디오 없음) / Sample Processing (Lower) · A123B123C1234f123 · 9,193 · (라디오 없음) / Sample Pre-treatment (3) · A123B123C1234f123 · 9,193 · Enable · Disable / Sample Aliquoting (Upper) · A123B123C1234f123 · 9,193 · (라디오 없음) / Sample Processing (Lower) · A123B123C1234f123 · 9,193 · (라디오 없음) | 기존 원본 9행 (같은 Device Unit 1대인 행의 라디오 없음 C37), `glossary/module-units.csv` SamplePretreatment |
 | 3 | 버튼 | Cancel / Save | 기존 원본 (`Cancle` → `Cancel` C24) |
 | 1-2 | Case 1 조각 | 기존 원본 그대로 (Sample Storage (1) · (2) · (3), Cancel C24) | 기존 원본 (3543:318226 case) |
-| 1-3 · 2 · 3 | Case 2-1 조각 | Sample Pre-treatment 목록, Enabled 열 Y / N, OK | 기존 원본 (3543:318226 case), 라디오 대신 Y / N · OK (C35, Q9) |
+| 1-3 · 2 · 3 | Case 2-1 조각 | Sample Pre-treatment 목록, Enabled 열 Y / N, OK | 기존 원본 (3543:318226 case), 라디오 대신 Y / N · OK (C35, Q8) |
 | 2 | Case 2-2 조각 | 기존 원본 그대로 (Sample Storage (1) · (2), Error Rate 8%, Enabled 열 이름 C26) | 기존 원본 (3543:318226 case) |
 | 1 · 1-3 | Case 3 조각 | 기존 원본 그대로, 바꾼 값만: 같은 Device Unit이 1대인 Device 행의 라디오 없음 (Sample Pre-treatment (2) · (3)의 Device, Enabled 열 이름 C26) | 기존 원본 (3543:319005, C37) |
 
