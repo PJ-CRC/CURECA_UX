@@ -36,7 +36,7 @@
 | [Tube Setting](db/setting-tube.md) | 50 | 50 | 0 | STN |
 | [Assay Pack Setting](db/setting-assay-pack.md) | 94 | 94 | 0 | STN |
 | [SMTP Setting](db/setting-smtp.md) | 20 | 20 | 0 | STN |
-| [Instrument](db/instruments.md) | 80 | 72 | 8 | INS |
+| [Instrument](db/instruments.md) | 117 | 95 | 22 | INS |
 | [Statistical Analysis](db/statistical-analysis.md) | 84 | 84 | 0 | STA |
 | [Information](db/information.md) | 81 | 81 | 0 | INF |
 | [Dashboard](db/dashboard.md) | 54 | 45 | 9 | DAS |
