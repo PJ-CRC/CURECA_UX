@@ -10,7 +10,7 @@ date: 2026.11.13
 author: 이상헌
 client_mode: [Main Mode, Console Mode]
 user_type: [Service, Admin, User]
-policies: [POL-EQP-004 · DS-0017, POL-EQP-008 · DS-0017, POL-LOD-001]
+policies: [POL-EQP-004, POL-EQP-008, POL-LOD-001]
 basis: 2026-11-30 16:28 · history 8efc5dad3
 basis_versions:
   rules: CURECA 작업규칙 @2026-11-30 16:01
