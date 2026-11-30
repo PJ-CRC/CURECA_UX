@@ -283,6 +283,43 @@ started: 2026-11-30
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | 등록되지 않은 Module Tab에서 Alert_L_004 | Alert_004 | | TI-INS-01-T #1 | (TI-INS-01-T-R01, alert-catalog.csv) | T-IOS만 (L은 이미 Alert_004) | - | |
+| C2 | 패널 CID 칸 TI-INS-02-T | TI-INS-01-T | | TI-INS-01-T 화면 정보 | (TI-INS-01-T-R03, IA) | T-IOS만 | - | |
+| C3 | "Cureca 장비의 현황" | CURECA | | TI-INS-01-T #0, LI-INS-01-T #0 | (TI-INS-01-T-R02 · LI-INS-01-T-R01, terms.csv) | 같음 | - | |
+| C4 | 3-2 "Total / In Use / Not in Use" | 화면대로 Enabled n · Total n (Disabled n), Disabled는 있을 때만 | | TI-INS-01-T #3-2, LI-INS-01-T #3-2 | (TI-INS-01-T-R04 · LI-INS-01-T-R02, POL-EQP-009) | 같음 | - | |
+| C5 | 3-5 "우측의 Instrument Detail Info page 참고" | 상태값 정의는 status-values.csv와 POL-EQP-001 참조 | | TI-INS-01-T #3-5, LI-INS-01-T #3-5 | (TI-INS-01-T-R06, POL-EQP-001) | 같음 | - | |
+| C6 | 6 활성 조건 "공통 UX 참고 : COMM-3-a", 모든 Mode에 [Door Control] | 잠금 해제 조건은 POL-EQP-008 참조, MS Mode에서는 [Door Control]을 보여 주지 않음 | | LI-INS-01-T #6 | (LI-INS-01-T-R04, POL-EQP-008, client-mode-matrix.csv Door Control MS X) | L-IOS만 | O | |
+| C7 | Door 버튼 라벨 화면 "Door Control", 디스크립션 "Unlock 버튼" | 디스크립션을 화면대로 [Door Control] 버튼으로 | | LI-INS-01-T #6 | (LI-INS-01-T-R05) | L-IOS만 | - | |
+| C8 | Connected 상태값 "Connected / Unconnected" | Connected / Disconnected | | TI-INS-02-T #1, LI-INS-02-T #1 | (TI-INS-02-T-R01 · LI-INS-02-T-R01, status-values.csv 연결 상태) | 같음 | - | |
+| C9 | "Account Type의 Sevice일 경우만 노출" | User Type이 Service일 때만 | | TI-INS-02-01-P #2, LI-INS-02-01-P #2, TI/LI-INS-02-T #2-1 | (TI-INS-02-01-P-R01 · LI-INS-02-01-P-R01, terms.csv, POL-EQP-010 규칙 5) | 같음 | - | |
+| C10 | "T-IO S", "Account type" | T-IOS, User Type | | TI-INS-02-T #4, LI-INS-02-T #4 | (TI-INS-02-T-R09 · LI-INS-02-T-R09, terms.csv) | 같음 | - | |
+| C11 | Sample Pre-treatment Storage 예시 STAT Storage (Upper) · STAT Storage (Lower) | STAT Storage | `STAT Storage (Upper) → STAT Storage` · `STAT Storage (Lower) → STAT Storage` | TI-INS-02-T #5, LI-INS-02-T #5 | (TI-INS-02-T-R03 · LI-INS-02-T-R03, module-units.csv) | 같음 | - | |
+| C12 | 열 이름 Waste Status | Waste Bin/Bottle Status | `Waste Status → Waste Bin/Bottle Status` | TI-INS-02-T #6, LI-INS-02-T #6 | (TI-INS-02-T-R06 · LI-INS-02-T-R06, terms.csv) | 같음 | - | |
+| C13 | 이름과 번호를 붙여 씀 | 이름 (번호) | `Universal PCR(2) → Universal PCR (2)` · `Sample Storage(2) → Sample Storage (2)` · `High-throughput Extraction(2) → High-throughput Extraction (2)` · `Flexible Extraction(2) → Flexible Extraction (2)` · `Liquid Waste Bottle(Upper) → Liquid Waste Bottle (Upper)` | TI-INS-02-T #1 · #2 · #6, LI-INS-02-T #1 · #2 · #6 | (TI-INS-02-T-R05 · LI-INS-02-T-R05, 이름 (번호) 띄어쓰기) | 같음 | - | |
+| C14 | Universal PCR (2)의 Waste Bin/Bottle에 Film Waste Bin (Upper) | Universal PCR의 Unit대로 Waste Bin | `Film Waste Bin (Upper) → Waste Bin` | TI-INS-02-T #6, LI-INS-02-T #6 | (module-units.csv UniversalPcr) | 같음 | - | |
+| C15 | Event 툴팁 예시 `[HT Extraction(3)]` | Module 이름대로 | `HT Extraction(3) → High-throughput Extraction (3)` | TI-INS-01-T #4-1, LI-INS-01-T #4-1 | (modules.csv) | 같음 | - | |
+| C16 | Tab 이름 Ht Extraction | High-throughput Extraction | `Ht Extraction → High-throughput Extraction` | TI/LI-INS-01-T #1, TI/LI-INS-02-T Tab | (modules.csv) | 같음 | - | |
+| C17 | T Overview Tab 순서에서 Consumable Storage가 맨 뒤 | modules.csv 순서대로 Consumable Storage를 Sample Storage 다음에 | | TI-INS-01-T #1 | (modules.csv, 다른 Instrument 화면) | T-IOS만 | O | |
+| C18 | Dignosctics, Enablde | Diagnostics, Enabled | `Dignosctics → Diagnostics` · `Enablde → Enabled` | TI-INS-01-T #2 · #3-2, LI-INS-01-T #2 · #3-2 | (TI-INS-01-T-R05 · LI-INS-01-T-R03, 오타) | 같음 | - | |
+| C19 | T 화면 GNB에 `L-IOS`, L 화면 GNB에 `T-IOS`, LNB 머리 `TIOS` · `LIOS` | 그 화면의 이름(T-IOS · L-IOS) | `L-IOS → T-IOS` (T GNB) · `T-IOS → L-IOS` (L GNB) · `TIOS → T-IOS` · `LIOS → L-IOS` | TI/LI-INS-01-T · TI/LI-INS-02-T GNB · LNB | (terms.csv, 다른 메뉴 To-Be 화면) | 같음 | - | |
+| C20 | L All Tab 제목 Instruments | Instrument (Overview · T와 같게) | `Instruments → Instrument` | LI-INS-02-T 화면 제목 | (TI-INS-02-T · LI-INS-01-T) | L-IOS만 | - | |
+| C21 | Module 목록 열 순서가 T · L이 다르고 줄 값이 열과 맞지 않음 | 디스크립션 1 항목값 순서대로 Module · Connected · Status · Door · Enabled · Run-time(h) · Event로 맞추고 줄마다 값을 열에 맞춤 | | TI-INS-02-T #1, LI-INS-02-T #1 | (디스크립션 1 항목값 순서, TI-INS-02-T 열 순서) | 같음 | O | |
+| C22 | L 범례 순서 Disconnected · Connected | Connected · Disconnected (status-values 순서, T와 같게) | | LI-INS-01-T #7 | (status-values.csv 연결 상태) | L-IOS만 | - | |
+| C23 | Date/Time "hh:dd:ss" | hh:mm:ss | | TI-INS-02-T #7, LI-INS-02-T #7 | (오타) | 같음 | - | |
+| C24 | "사용되될", "Datail", [Cancle] | 사용될, Detail, [Cancel] | `Cancle → Cancel` | TI-INS-02-01-P #0 · #1 · #3, LI-INS-02-01-P #0 · #1 | (TI-INS-02-01-P-R02 · LI-INS-02-01-P-R04, 오타) | 같음 | - | |
+| C25 | "Ruuning", "Lcok", 케이스 "Countiue" | Running, Lock, Continue | | LI-INS-01-P #0 · 케이스 | (LI-INS-01-P-R05, 오타) | L-IOS만 | - | |
+| C26 | Management 표 헤더 Enable | Enabled (L-IOS · All Tab과 같게) | `Enable → Enabled` | TI-INS-02-01-P 표 헤더 | (TI-INS-02-01-P-R08) | T-IOS만 | - | |
+| C27 | 2-5 잠금 해제 조건이 장비 모듈 상태 기준(Ready · Error · Paused 즉시, Running은 Pausing 뒤), 0은 통합 상태 기준 | 장비 통합 상태별 허용(Not Initialized · Ready · Error 허용, Initializing · Stopping 불가, Running · Partial Running · Paused 조건부)과 조건부 허용 Module 표 기준으로 통일, 조건부 Module이 Running이면 Pausing 뒤 해제 | | LI-INS-01-P #0 · #2-5 · #2-7 | (LI-INS-01-P-R08 · R01, POL-EQP-008 규칙 4 ~ 8, equipment-states.md 5절) | L-IOS만 | O | |
+| C28 | 0 · 3 "Unlock 1개라도 해당 되면 Module의 상태값은 Paused로 변경됨" | 장비 통합 상태와 관계없이 Door 잠금이 해제되면 그 Module은 Paused, Door가 여러 개인 Module은 하나라도 해제되면 Paused로 문장 정리 | | LI-INS-01-P #0 · #3 | (LI-INS-01-P-R07, POL-EQP-004 규칙 1 · 2) | L-IOS만 | - | |
+| C29 | Door 잠금 해제 시 모두 Paused | 장비 모듈 상태가 Error인 Module은 잠금을 해제해도 Error 유지 | | LI-INS-01-P #0 · #2-1 · #3 | (LI-INS-01-P-R10, DS-0009, POL-EQP-004 규칙 1) | L-IOS만 | O | |
+| C30 | Run 중 잠금 해제 후 Door를 열지 않은 경우 동작 없음 | 열지 않아도 Paused 유지, Door가 다시 잠겨야 가동을 이어 감 | | LI-INS-01-P #2-1 | (LI-INS-01-P-R09, DS-0010, POL-EQP-008 규칙 11) | L-IOS만 | O | |
+| C31 | Door가 Open인 채 [Lock] 때 Confirm_031 | Alert_048 | | LI-INS-01-P #2-5 · 케이스, LI-INS-02-T #3-1 | (alert-catalog.csv Alert_048, Confirm_031은 Test Order 재전송) | L-IOS만 | - | |
+| C32 | 조건부 허용 Module(Sample Storage, Consumable Storage)에 `Cannot unlock while the module is running.` | 조건부 Module은 Running에서도 [Unlock] 활성(Pausing 흐름), 불가 Module(Flexible Extraction · PCR Setup · Universal PCR)만 `Cannot unlock while the system is running.` | `Cannot unlock while the module is running. → 없음` | LI-INS-01-P #2-7 · 케이스 | (LI-INS-01-P-R03, equipment-states.md 5절) | L-IOS만 | O | |
+| C33 | 3 "Unlock을 클릭 시,", 3-1 [Unlock]이면 늘 Confirm_008 | [Unlock]은 Door Control 흐름(POL-EQP-008)대로: 조건부 Module이 Running이면 확인 Confirm(Q1) 뒤 Pausing, 그 밖에는 바로 해제, 불가 상태면 Disabled | | LI-INS-02-T #3 · #3-1 | (LI-INS-02-T-R08, POL-EQP-008 규칙 2 · 7) | L-IOS만 | O | |
+| C34 | 0 정의 "Run-time, Error Rate, Enabled 정보를 확인" (조회 전용이 분명하지 않음) | L-IOS는 모든 User Type이 조회만 (Enabled 변경 없음)을 0에 씀 | | LI-INS-02-01-P #0 | (LI-INS-02-01-P-R02, POL-EQP-009 규칙 9) | L-IOS만 | - | |
+| C35 | 모든 User Type에 Enable / Disable 라디오 | 변경은 User Type이 Service일 때만, Admin · User는 조회만 (모양은 2단계 질문 4 답대로) | | TI-INS-02-01-P #0 · #1-3 · #3 | (TI-INS-02-01-P-R03, POL-EQP-009 규칙 8, permission-matrix.csv) | T-IOS만 | O | |
+| C36 | 변경 가능 조건 "CURECA 구동 상태값이 Ready 및 not initialized" | 장비 통합 상태가 Ready 또는 Not Initialized이고 장비 모듈 상태가 Ready 또는 Not Initialized일 때 | | TI-INS-02-01-P #3 | (TI-INS-02-01-P-R04, POL-EQP-009 규칙 7) | T-IOS만 | O | |
+| C37 | Device Unit 설정 대상이 정해져 있지 않음 (예시에 Sample Aliquoting · Sample Processing 1대씩에도 라디오) | 한 Module 안에 같은 Device Unit이 2대 이상일 때만 Device Unit별 Enable / Disable | | TI-INS-02-01-P #1-2 · #1-3 · 케이스 | (TI-INS-02-01-P-R05, POL-EQP-009 규칙 4) | T-IOS만 | O | |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
