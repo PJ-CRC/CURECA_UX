@@ -1,4 +1,4 @@
-2026-11-30 · 알림 → C16 |2026-11-30 · 새 Alert → C14 (문구 · 코드는 Q10) |2026-11-30 · Placeholder → C13 (문구는 Q9) |2026-11-30 · 최근 7일 → C12 |맞음 (2026-11-30) |맞음 (2026-11-30) |맞음 (2026-11-30) |맞음 (2026-11-30) |맞음 (2026-11-30) |맞음 (2026-11-30) |맞음 (2026-11-30) |맞음 (2026-11-30) |---
+---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · System Setting (STN)
@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1 답 반영 (Q1 · Q2 · Q3 · Q8 · Q4 T-IOS, C1 ~ C7 · C9 맞음, C12 ~ C16), 남은 질문 Q4 (L-IOS) · Q9 · Q10 답 기다림 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 1 · 절차 공통: 화면 수정 규칙 / 작업 기록 "질문 대기" · "변경 확인" · "설계" 화면별 작업)
+이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록 모두 반영 (Q1 ~ Q4 · Q8 ~ Q10 풀림, C1 ~ C17 확인) · 기계 검사 통과 (2026-11-30), UX 확정 여부 · UI 작업 줄 답 기다림 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 2 · 3 / 작업 기록 "질문 대기" · "변경 확인" · "검토 질의" · "요건 목록" 요건 1)
 
 ## 요청
 
@@ -229,36 +229,37 @@ started: 2026-11-30
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | Log Date Range 처음 들어올 때 기본 기간 (기존 화면에 없음, 화면 예시 7일) | TI-STN-02 · LI-STN-02 #6-1 | | O | |
-| Q2 | Export / Import Location Path가 비어 있을 때 보이는 것 · 처음 값 (기존 화면에 없음) | LI-STN-02 #3 · #3-1 | | - (L-IOS만) | |
-| Q3 | Path에 Windows 경로 형식이 아닌 값을 직접 입력하고 [Save]할 때 안내 (기존 화면은 폴더 선택 때만 Validation, 카탈로그에 Alert 없음) | LI-STN-02 #3-1 · #7 | | - (L-IOS만) | |
-| Q4 | [Export] 실패(경로 없음 · USB 없음 등) 안내 (기존 화면에 없음. L-IOS는 Alert_053 "Export failed." 후보). T-IOS는 2026-11-30 답 "따로 실패 Alert 주지 않음"(브라우저 다운로드 목록에서 확인) → C15, L-IOS만 남음 | LI-STN-02 #6-2 (TI-STN-02 #6-2는 풀림) | | - (L-IOS만 남음) | |
+| Q1 | Log Date Range 처음 들어올 때 기본 기간 (기존 화면에 없음, 화면 예시 7일) | TI-STN-02 · LI-STN-02 #6-1 | | O | 2026-11-30 · 최근 7일 → C12 |
+| Q2 | Export / Import Location Path가 비어 있을 때 보이는 것 · 처음 값 (기존 화면에 없음) | LI-STN-02 #3 · #3-1 | | - (L-IOS만) | 2026-11-30 · Placeholder → C13 (문구는 Q9) |
+| Q3 | Path에 Windows 경로 형식이 아닌 값을 직접 입력하고 [Save]할 때 안내 (기존 화면은 폴더 선택 때만 Validation, 카탈로그에 Alert 없음) | LI-STN-02 #3-1 · #7 | | - (L-IOS만) | 2026-11-30 · 새 Alert → C14 → Q10 답으로 제외 (안내 없음, 저장 막지 않음) |
+| Q4 | [Export] 실패(경로 없음 · USB 없음 등) 안내 (기존 화면에 없음. L-IOS는 Alert_053 "Export failed." 후보). T-IOS는 2026-11-30 답 "따로 실패 Alert 주지 않음"(브라우저 다운로드 목록에서 확인) → C15, L-IOS만 남음 | LI-STN-02 #6-2 (TI-STN-02 #6-2는 풀림) | | - (L-IOS만 남음) | 2026-11-30 · L-IOS Alert_053 → C17 (T-IOS는 안내 없음 → C15) |
 | Q5 | T-IOS [Export] 내려받기 방식: 웹 브라우저 다운로드 (요청자 답, POL-SYS-004 규칙 2 · POL-COM-006 규칙 3과 다름) | TI-STN-02 #6-2 | DS-0019 | - (T-IOS만) | 2026-11-30 · DS-0019 결정 (제안 나: T-IOS 모든 Export를 웹 브라우저 다운로드로) |
 | Q6 | L-IOS Language 설정 범위(이 PC만) · 적용 시점(다시 시작, Confirm_032) (정책서에 없음) | LI-STN-02 #1 · #7-2 | DS-0020 | - (L-IOS만) | 2026-11-30 · DS-0020 결정 (제안 가, 7개 언어 설정도 정책에 반영) |
 | Q7 | General 영역 저장 조건(CURECA Status Ready · Not Initialized, Alert_049)과 T-IOS에도 두는지 (정책서에 없음) | LI-STN-02 #7 · #7-3, TI-STN-02 #7 | DS-0021 | O | 2026-11-30 · DS-0021 결정 (제안 가: L-IOS만, TI-STN-02 #7에는 두지 않음) |
-| Q9 | LI-STN-02 3-1 Path Placeholder 문구 (Q2 답으로 생김, 기존 화면 · 정책서 · Common UX에 없음. 안: Enter or select a folder path) | LI-STN-02 #3-1 | | - (L-IOS만) | |
-| Q10 | 새 Alert(직접 입력 Path 형식 오류) 문구 · 코드 (Q3 답으로 생김. 안: Invalid path. / Enter the path in Windows format (e.g., D:BackupConfig). / [OK] → 닫힘 · 저장하지 않음) | LI-STN-02 #3-1 · #7 | | - (L-IOS만) | |
-| Q8 | 0 메뉴 정의에 "백업 · 복원은 서버에서 관리함"을 알릴지 (POL-SYS-004 질문 3) | TI-STN-02 · LI-STN-02 #0 | | O | |
+| Q9 | LI-STN-02 3-1 Path Placeholder 문구 (Q2 답으로 생김, 기존 화면 · 정책서 · Common UX에 없음. 안: Enter or select a folder path) | LI-STN-02 #3-1 | | - (L-IOS만) | 2026-11-30 · 안대로 (Enter or select a folder path) → C13 |
+| Q10 | 새 Alert(직접 입력 Path 형식 오류) 문구 · 코드 (Q3 답으로 생김. 안: Invalid path. / Enter the path in Windows format (e.g., D:\Backup\Config). / [OK] → 닫힘 · 저장하지 않음) | LI-STN-02 #3-1 · #7 | | - (L-IOS만) | 2026-11-30 · 제외 ("반드시 그럴 필요 없어, 제외", 다른 경로도 저장할 수 있어야 함) → C14 되돌림 |
+| Q8 | 0 메뉴 정의에 "백업 · 복원은 서버에서 관리함"을 알릴지 (POL-SYS-004 질문 3) | TI-STN-02 · LI-STN-02 #0 | | O | 2026-11-30 · 알림 → C16 |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Session Timeout 기본값 · 적용 상태가 없음 | 기본 Off, CURECA Status가 Ready 또는 Not Initialized일 때만 적용 (POL-ACC-008 규칙 1 · 3) | | TI-STN-02 · LI-STN-02 #2 · #2-1 | POL-ACC-008, TI-STN-02-R03 · LI-STN-02-R03 | O | O | |
-| C2 | [Export] "전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장" | 고른 기간의 Log를 내려받음, 파일 형식 · 구성은 적지 않음 (POL-SYS-004 규칙 2) | | TI-STN-02 · LI-STN-02 #6-2 | POL-SYS-004, R09 | O | O | |
-| C3 | T-IOS [Export]에 L-IOS 팝업 동작과 윈도우 탐색기 경로 지정이 함께 있음 | T-IOS 동작만: 웹 브라우저 다운로드로 바로 내려받음 (요청자 답, DS-0019 답 전 Q5) | | TI-STN-02 #6-2 | 요청자 확인 2, TI-STN-02-R07, DS-0019 | - (T-IOS만) | O | |
-| C4 | L-IOS [Export]에 T-IOS 동작이 함께 있음, Common UX 참조 COMM-5-j(4/4) | L-IOS 동작만(경로 저장 또는 USB 저장 Popup), Common UX 참조 COMM-5-m(2/4) (POL-SYS-004 규칙 2) | | LI-STN-02 #6-2 | POL-SYS-004 규칙 2, comm-index COMM-5-m(2/4) | - (L-IOS만) | - | |
-| C5 | 메뉴 정의 "시스템 설정 및 데이터 백업, 복구, 로그 추출" | "데이터 백업, 복구"를 지움 (POL-SYS-004 규칙 4) | | TI-STN-02 · LI-STN-02 #0 | POL-SYS-004 규칙 4, R01 (요청자 확인 6) | O | - | |
-| C6 | Session Timeout 안내 글이 잠금(lock) 뜻 | 자동 로그아웃 뜻으로 (POL-ACC-008 정의 · 규칙 4) | `*Automatically locks the system after a period of inactivity. → *Automatically logs out after a period of inactivity.` | TI-STN-02 · LI-STN-02 #2 (LID-STN-174) | TI-STN-02-R04 (요청자 확인 8 안 1) | O | O | |
-| C7 | 시간 단위 한국어 "분" | 영어 표기 min | `60 분 → 60 min` | TI-STN-02 · LI-STN-02 #2-1 | TI-STN-02-R06 · LI-STN-02-R05 | O | O | |
+| C1 | Session Timeout 기본값 · 적용 상태가 없음 | 기본 Off, CURECA Status가 Ready 또는 Not Initialized일 때만 적용 (POL-ACC-008 규칙 1 · 3) | | TI-STN-02 · LI-STN-02 #2 · #2-1 | POL-ACC-008, TI-STN-02-R03 · LI-STN-02-R03 | O | O | 맞음 (2026-11-30) |
+| C2 | [Export] "전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장" | 고른 기간의 Log를 내려받음, 파일 형식 · 구성은 적지 않음 (POL-SYS-004 규칙 2) | | TI-STN-02 · LI-STN-02 #6-2 | POL-SYS-004, R09 | O | O | 맞음 (2026-11-30) |
+| C3 | T-IOS [Export]에 L-IOS 팝업 동작과 윈도우 탐색기 경로 지정이 함께 있음 | T-IOS 동작만: 웹 브라우저 다운로드로 바로 내려받음 (요청자 답, DS-0019 답 전 Q5) | | TI-STN-02 #6-2 | 요청자 확인 2, TI-STN-02-R07, DS-0019 | - (T-IOS만) | O | 맞음 (2026-11-30) |
+| C4 | L-IOS [Export]에 T-IOS 동작이 함께 있음, Common UX 참조 COMM-5-j(4/4) | L-IOS 동작만(경로 저장 또는 USB 저장 Popup), Common UX 참조 COMM-5-m(2/4) (POL-SYS-004 규칙 2) | | LI-STN-02 #6-2 | POL-SYS-004 규칙 2, comm-index COMM-5-m(2/4) | - (L-IOS만) | - | 맞음 (2026-11-30) |
+| C5 | 메뉴 정의 "시스템 설정 및 데이터 백업, 복구, 로그 추출" | "데이터 백업, 복구"를 지움 (POL-SYS-004 규칙 4) | | TI-STN-02 · LI-STN-02 #0 | POL-SYS-004 규칙 4, R01 (요청자 확인 6) | O | - | 맞음 (2026-11-30) |
+| C6 | Session Timeout 안내 글이 잠금(lock) 뜻 | 자동 로그아웃 뜻으로 (POL-ACC-008 정의 · 규칙 4) | `*Automatically locks the system after a period of inactivity. → *Automatically logs out after a period of inactivity.` | TI-STN-02 · LI-STN-02 #2 (LID-STN-174) | TI-STN-02-R04 (요청자 확인 8 안 1) | O | O | 맞음 (2026-11-30) |
+| C7 | 시간 단위 한국어 "분" | 영어 표기 min | `60 분 → 60 min` | TI-STN-02 · LI-STN-02 #2-1 | TI-STN-02-R06 · LI-STN-02-R05 | O | O | 맞음 (2026-11-30) |
 | C8 | 오타 "Languge" | Language | `Languge → Language` | LI-STN-02 #1 (화면 글자 · 제목) | LI-STN-02-R02 (오타) | - (T-IOS는 Language 없음) | - | 맞음 (오타, 2026-11-30) |
-| C9 | TI-STN-02 1 Language (번호 블록 전체에 취소선, v2.1.17 Profile 팝업으로 옮김) | 제거된 요소 1개 지움 (기존 디스크립션에서 이미 지운 기능) | `Languge → 없음` (기존 원본도 취소선) | TI-STN-02 #0 (사용자 확인 목록 0번 블록, 라벨 없음) | `flow/3-design-case3.md` 3-2 번호 | - (T-IOS만) | - | |
+| C9 | TI-STN-02 1 Language (번호 블록 전체에 취소선, v2.1.17 Profile 팝업으로 옮김) | 제거된 요소 1개 지움 (기존 디스크립션에서 이미 지운 기능) | `Languge → 없음` (기존 원본도 취소선) | TI-STN-02 #0 (사용자 확인 목록 0번 블록, 라벨 없음) | `flow/3-design-case3.md` 3-2 번호 | - (T-IOS만) | - | 맞음 (2026-11-30) |
 | C10 | 영역 · 요소 블록에 Common UX 참고 줄이 없음 | 공통 UX 참고 줄 더함 (COMM-5-q · 5-h(1/2) · 5-d · 5-c · 5-u · 5-m(4/4) · 5-t · 5-m(2/4)) | | TI-STN-02 · LI-STN-02 전체 | `flow/3-design.md` 공통 3-3 "공통 UX 참고", description.md 5절 | O | - | 맞음 (Common UX, 2026-11-30) |
 | C12 | Log Date Range 처음 기간이 없음 | Default : 최근 7일 (오늘 포함) | | TI-STN-02 · LI-STN-02 #6-1 | Q1의 답 | O | O | 맞음 (2026-11-30) |
-| C13 | Path가 비어 있을 때 정의 없음 | 값이 없을 때 Placeholder 노출 (문구는 Q9) | | LI-STN-02 #3-1 | Q2의 답 | - (L-IOS만) | O | 맞음 (2026-11-30) |
-| C14 | 직접 입력한 Path 형식 오류 안내 없음 | [Save] 때 Windows 경로 형식이 아니면 Alert 노출 · 저장하지 않음 (문구 · 코드는 Q10) | | LI-STN-02 #3-1 · #7 | Q3의 답 | - (L-IOS만) | O | 맞음 (2026-11-30) |
+| C13 | Path가 비어 있을 때 정의 없음 | 값이 없을 때 Placeholder 노출 : Enter or select a folder path (Q9) | `없음 → Enter or select a folder path` | LI-STN-02 #3-1 | Q2의 답 | - (L-IOS만) | O | 맞음 (2026-11-30) |
+| C14 | 직접 입력한 Path 형식 오류 안내 없음 | [Save] 때 Windows 경로 형식이 아니면 Alert 노출 · 저장하지 않음 (문구 · 코드는 Q10) | | LI-STN-02 #3-1 · #7 | Q3의 답 | - (L-IOS만) | O | 되돌림 (2026-11-30, Q10 답: 제외) |
 | C15 | T-IOS [Export] 실패 안내 없음 | 별도 Alert 없음, 다운로드 실패는 웹 브라우저 다운로드 목록에서 확인 | | TI-STN-02 #6-2 | Q4의 답 (T-IOS) | - (T-IOS만) | - | 맞음 (2026-11-30) |
 | C16 | 백업 · 복원 안내 없음 | 0 정의에 "데이터 백업 · 복원은 서버에서 관리하며 이 화면에서 제공하지 않음" 더함 | | TI-STN-02 · LI-STN-02 #0 | Q8의 답 | O | - | 맞음 (2026-11-30) |
+| C17 | L-IOS [Export] 실패 안내 없음 | 파일을 저장하지 못한 경우 Alert 노출 : Alert_053 | | LI-STN-02 #6-2 | Q4의 답 | - (L-IOS만) | O | 맞음 (2026-11-30) |
 | C11 | 오타 · 띄어쓰기 | `Cureca → CURECA` · `Session Timeout설정 → Session Timeout 설정` · `직접 입력도 또는 → 직접 입력 또는` | | TI-STN-02 · LI-STN-02 #0 · #2-1, LI-STN-02 #3-1 | 오타 (R02, 뒤 단계용 5 · 6) | O | - | 맞음 (오타, 2026-11-30) |
 
 ## 검토 질의
@@ -290,4 +291,4 @@ started: 2026-11-30
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: Toast_003 — 새 줄 (`alert/toast-catalog.csv`, TI-STN-02 · LI-STN-02 [Save] 저장 완료) / Confirm_009 — 사용 화면에서 TI-STN-02 뺌 (T-IOS에 Export / Import Location 없음)
+- 고친 카탈로그 줄: Toast_003 — 새 줄 (`alert/toast-catalog.csv`, TI-STN-02 · LI-STN-02 [Save] 저장 완료) / Confirm_009 — 사용 화면에서 TI-STN-02 뺌 (T-IOS에 Export / Import Location 없음) / Alert_053 — 사용 화면에 LI-STN-02 더함 (Q4 답, 2026-11-30)
