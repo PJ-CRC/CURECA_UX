@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 MD(TI-STN-02 · LI-STN-02) 다 씀, 카탈로그 고침(Toast_003 · Confirm_009). Figma 그리기부터 (자리 잡기 → T → Case 없음 → L 복제 · Case 1) (다시 읽을 곳: 3단계 `flow/3-design.md` 절차 2 · 공통 3 · 공통 4 · 공통 5 · 하지 않는 것 · 마침 점검, `flow/3-design-case3.md` 3-4 · 공통 규칙에서 케이스 3만 다른 것 · 마침 점검 (케이스 3), `reference-rules/description.md` 5절 · 7절 / 작업 기록 "요건 목록" 요건 1 · "설계" · "질문 대기" · "변경 확인" / 화면 MD `screens/tobe/setting/TI-STN-02.md` · `LI-STN-02.md`)
+이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록(Q1 ~ Q4 · Q8, C1 ~ C7 · C9)을 보여 주고 답을 기다림 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 1 · 절차 공통: 화면 수정 규칙 / 작업 기록 "질문 대기" · "변경 확인" · "설계" 화면별 작업)
 
 ## 요청
 
@@ -201,7 +201,7 @@ started: 2026-11-30
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| System Setting (TI-STN-02 / LI-STN-02) | 3 | 1 | | | |
+| System Setting (TI-STN-02 / LI-STN-02) | 3 | 1 | [TI-STN-02](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4253-6) · [LI-STN-02](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4253-11) | [TI-STN-02](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4253-16) · [LI-STN-02](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4264-782) | 그림 (2026-11-30) · T 케이스 없음 · [LI-STN-02/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4268-1369) Case 1 |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
