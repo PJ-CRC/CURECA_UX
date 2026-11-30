@@ -2,11 +2,11 @@
   "id": "brex-01_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-11-30T16:28:04+09:00",
+  "status": "보류",
+  "at": "2026-11-30T16:28:39+09:00",
   "createdAt": "2026-11-30T15:04:42+09:00",
   "by": "서보경",
-  "doneBy": "서보경",
+  "doneBy": "Claude",
   "pc": "BREX_01",
   "reqId": "R003",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,26 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "System Setting메뉴 옮겨줘\n\n이전 작업방: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-573471&t=OAli4FcnreqZfh0m-1",
-  "note": "",
+  "note": "케이스 3 · 4단계 절차 1 · 20261130-서보경-system-setting — 답을 받아 반영하는 중이고, 답에서 새로 정할 것 3개를 먼저 올립니다.\n\n**[답 반영]** Q1 최근 7일 · Q2 Placeholder · Q3 새 Alert · Q4 T-IOS 안내 없음 · Q8 알림 · C1 ~ C7, C9 맞음 → 화면 MD · Figma에 반영하는 중입니다.\n\n**[Q4 질문에 대한 답]**\n- 네. Chrome · Edge는 다운로드가 실패하면 브라우저 다운로드 목록(오른쪽 위 다운로드 아이콘 · 다운로드 기록)에 「실패 - 네트워크 오류」 · 「실패 - 파일 없음」처럼 실패 상태와 다시 시도를 보여 줍니다. 그래서 T-IOS 6-2에는 별도 Alert을 두지 않고 디스크립션에 「다운로드 실패는 웹 브라우저 다운로드 목록에서 확인」으로 적겠습니다.\n- 다만 L-IOS는 브라우저가 아니라 프로그램이 직접 저장하므로 실패 안내가 따로 필요합니다(아래 Q4).\n\n**[질문 대기] 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 추천 |\n| --- | --- | --- | --- | --- |\n| Q4 | LI 6-2 [Export] | L-IOS [Export] 실패(경로 없음 · USB 없음 등) 안내 | Alert_053 / 새 Alert / 고객에게 물음 | Alert_053 (Export failed., 같은 Export 실패에 이미 씀) |\n| Q9 | LI 3-1 Path | Placeholder 문구 (기존 화면 · 정책서 · Common UX에 없음) | 안: Enter or select a folder path / 고객에게 물음 | 안 (UX가이드 Placeholder 표기) |\n| Q10 | LI 3-1 · 7 | 새 Alert 문구 · 동작: 제목 「Invalid path.」 / 본문 「Enter the path in Windows format (e.g., D:BackupConfig).」 / [OK] → Alert 닫힘, 저장하지 않음 | 안대로 / 고객에게 물음 | 안대로 |\n\n작업 기준: basis_start 2026-11-30 15:07 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "4253:16",
-      "name": "TI-STN-02"
-    },
-    {
-      "nodeId": "4264:782",
-      "name": "LI-STN-02"
-    },
-    {
-      "nodeId": "4268:1369",
-      "name": "LI-STN-02/Case"
-    }
-  ],
+  "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "[4단계] 답에서 새로 정할 것(Q4 L-IOS Export 실패 안내, Q9 Placeholder 문구, Q10 새 Alert 문구)을 골라 주세요. 그동안 받은 답은 화면에 반영해 둡니다.",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-11-30T15:12:45+09:00",
