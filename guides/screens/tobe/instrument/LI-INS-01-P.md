@@ -1,122 +1,304 @@
 ---
 cid: LI-INS-01-P
 pair_cid:
-tl_relation:   # 동일 | 권한 차이 | 기능 추가 | 단독
-title:
-path:
-type:          # Page | Popup | Tab
-version:       # X.Y.ZZ. 케이스 1 · 2는 4단계 UX 확정 때 요청자가 정한 값(그 전까지 케이스 1은 기존 Ver, 케이스 2는 비움), 케이스 3은 기존 화면의 Ver 그대로 (reference-rules/description.md 7절 "화면 정보에 적는 값")
-date:          # YYYY.MM.DD. 케이스 3은 기존 화면의 Date 그대로, 케이스 1 · 2는 작성일
-author:        # 케이스 3은 기존 화면 담당자 그대로, 케이스 1 · 2는 요청자
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
+tl_relation: 단독   # 동일 | 권한 차이 | 기능 추가 | 단독
+title: Door Control Popup
+path: Instrument > Overview Tab > Door Control Popup
+type: Popup          # Page | Popup | Tab
+version: 2.1.17
+date: 2026.11.13
+author: 이상헌
+client_mode: [Main Mode, Console Mode]
+user_type: [Service, Admin, User]
+policies: [POL-EQP-004 · DS-0017, POL-EQP-008 · DS-0017, POL-LOD-001]
+basis:
+basis_versions:
 source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+figma:
 ---
-# LI-INS-01-P 화면 이름
+# LI-INS-01-P Door Control Popup
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
+- T/L 차이: L-IOS 단독 Popup (T-IOS 짝 없음)
+- 호출하는 화면: Confirm_036 · Confirm_037 (2-5 장비 모듈 상태가 Running일 때 [Unlock]), Alert_048 (2-5 Door가 Open인 채 [Lock])
+- 호출되는 곳: [LI-INS-01-T] Overview Tab 6 [Door Control], Dashboard [LI-DAS] 5-2 [Unlock]
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
-
-**0  ○○ 화면**
+**0  Door Control Popup**
 - 정의
-  - 내용
+  - 외부 유리문 잠금 해제를 수행하기 위한 Popup
+  - 같은 Module Type 기준으로 여러 Module의 Door 잠금 해제를 처리하는 구조
+  - 모달 형태로 화면 위에 오버레이되어 노출
 - 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+  - <span style="color:red">장비 통합 상태와 조건부 허용 Module 기준으로 Door 잠금 해제 가능 여부 결정</span>
+  - <span style="color:red">장비 통합 상태와 관계없이 Door 잠금이 해제되면 그 Module은 Paused로 변경</span>
+  - <span style="color:red">Door가 여러 개인 Module은 하나라도 잠금이 해제되면 Paused로 변경</span>
+  - <span style="color:red">장비 모듈 상태가 Error인 Module은 잠금을 해제해도 Error 유지</span>
+  - Door를 닫아도 자동으로 잠기지 않음, [Lock] 버튼을 눌러야 Door가 잠김 (Door 단위)
+- 공통 UX 참고 : COMM-5-m(1/4)
+- 정책 참고 : POL-EQP-004, POL-EQP-008
+- User Type : Service, Admin, User
+- L-IOS Client Mode : Main Mode, Console Mode
 
-**1  ○○ 영역**
-- 정의
-  - 내용
-- 공통 UX 참고 : 
+**1  Module Type 타이틀**
+- 사용자가 선택하여 들어온 Module의 Type명을 Popup 상단에 노출
 
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
-- 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
+**2  Module별 영역**
+- 정의 : 같은 Type에 속하는 Module을 목록 형태로 나열
+- 표기 방식
+  - Module은 index 기준으로 구분하여 개별 영역으로 노출
+  - 일정 개수 이상 나열되어 화면 영역을 넘으면 오른쪽에 스크롤이 생겨 전체 Module 확인 가능
+- 제어 방식 : Door 상태는 Module(index) 단위로 제어
 
-**2  ○○ 리스트**
-- 정의 : 
-- 정렬
-  - Default : 
-- 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
-- 동작
-  - 내용
-- 공통 UX 참고 : 
+**2-1  Module 상태값**
+- 각 Module의 그 시점 상태값 노출
+- 처음 진입 시 사용자가 해당 Module을 클릭하여 들어온 순간의 상태값을 그대로 노출
+- 상태 업데이트
+  - [Unlock] 또는 [Unlock All Doors] 클릭으로 Door가 Unlocked로 바뀌면 Module 상태값도 함께 갱신
+  - Running 상태에서 [Unlock] 클릭 시 Module 상태가 Running에서 Pausing으로 전환
+  - Door 제어 이벤트가 생기면 Module 상태값도 동기화되어 업데이트
+  - [Lock] 클릭으로 Door가 Locked가 되면 Module 상태값도 함께 갱신 (장비 재시작(Running) 흐름을 [Lock] 클릭 기준으로 적용)
+  - <span style="color:red">장비 모듈 상태가 Error인 Module은 잠금을 해제해도 Error 유지</span>
+  - <span style="color:red">Run 중 잠금을 해제한 뒤 Door를 열지 않아도 Paused 유지, Door가 다시 잠겨야 가동을 이어 감</span>
+- 정책 참고 : POL-EQP-004, POL-EQP-008
 
-**3  [버튼 이름] 버튼**
-- 정의
-  - 내용
+**2-2  Door Unit Name**
+- 해당 Module에서 제공되는 Door Unit의 이름 노출
+- Door Unit은 목록형으로 나열, Module이 가진 Door 개수에 따라 노출 개수가 달라짐
+- 데이터 구조
+  - Door 데이터는 고정된 구조가 아니라 Module 정보에 따라 달라짐
+  - 같은 Module Type이라도 제조사별로 Door Unit 개수가 다를 수 있음
+  - Door 데이터는 Module 정의 정보(CURECA 시스템 구성 요소 및 상태 정보 문서 등)를 참고하여 구현
+- 케이스 참고 : LI-INS-01-P/Case > Case 8
+- 정책 참고 : POL-LOD-001
+
+**2-3  Door Status**
+- Door의 열림(Open) / 닫힘(Closed) 상태값 노출
+- 제어 이벤트가 생기면 상태값도 동기화되어 업데이트
+
+**2-4  Door Lock Status 아이콘**
+- Door Unit 옆에 자물쇠 아이콘으로 값 노출
+- Door의 Lock 상태와 아이콘이 실시간으로 연동
+  - Locked 상태 : 닫힌 자물쇠 아이콘
+  - Unlocked 상태 : 열린 자물쇠 아이콘
+
+**2-5  [Unlock] / [Lock] 버튼**
 - 활성화 조건
-  - 내용
+  - <span style="color:red">장비 통합 상태가 Not Initialized · Ready · Error일 때 [Unlock] 활성화, 클릭 시 바로 잠금 해제</span>
+  - <span style="color:red">장비 통합 상태가 Initializing · Stopping일 때 [Unlock] Disabled</span>
+  - <span style="color:red">장비 통합 상태가 Running · Partial Running · Paused일 때 조건부 허용 Module(Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Plate Sealing)만 [Unlock] 활성화</span>
+  - <span style="color:red">그 밖의 Module(Flexible Extraction · PCR Setup · Universal PCR)은 [Unlock] Disabled</span>
 - 동작
-  - 내용
-- 정책 참고 : 
+  - <span style="color:red">조건부 허용 Module의 장비 모듈 상태가 Running일 때</span> [Unlock] 클릭 시 현재 작업을 마무리한 뒤 잠금 해제
+    - [Unlock] 클릭 → Confirm 노출 : Confirm_036 (Plate Sealing은 Confirm_037) → Pausing 상태로 전환 → Paused 상태가 된 뒤 잠금 해제 → Door 열기 가능
+  - 잠금 해제가 불가능한 때 [Unlock] 버튼을 Disabled로 노출
+  - Door가 Unlocked가 되면 버튼이 [Lock]으로 바뀜 (기존 Unlocked Disabled 표기 대신)
+  - [Lock] 버튼 : Lock Status가 Unlocked일 때 노출
+    - 클릭 시 해당 Door를 바로 잠금(Locked), 버튼은 [Unlock]으로 바뀜
+    - [Lock] 버튼은 늘 활성화(Enabled) 상태로 노출 ([Unlock]과 같은 Filled 스타일)
+    - Door가 Open인 상태에서 [Lock] 클릭 시 Alert 노출 : <span style="color:red">Alert_048</span>, [OK] 클릭 시 닫힘 · Door는 Unlocked 유지
+  - 자동 잠금 없음 : Door를 닫아도 잠기지 않으며, [Lock]을 눌러야 잠김
+- 케이스 참고 : LI-INS-01-P/Case > Case 1
+- 케이스 참고 : LI-INS-01-P/Case > Case 2
+- 케이스 참고 : LI-INS-01-P/Case > Case 3
+- 케이스 참고 : LI-INS-01-P/Case > Case 4
+- 케이스 참고 : LI-INS-01-P/Case > Case 7
+- 정책 참고 : POL-EQP-004, POL-EQP-008
+
+**2-6  안내 문구**
+- Door를 닫은 뒤 [Lock] 버튼을 눌러야 잠긴다는 내용을 안내하는 문구
+- 정책 참고 : POL-EQP-008
+
+**2-7  Door Unit 영역 안 안내 문구**
+- 상황별로 Door Unit 영역 하단에 안내 문구 노출
+- <span style="color:red">장비 통합 상태가 Running 또는 Partial Running일 때 [Unlock]이 불가능한 Module(Flexible Extraction · PCR Setup · Universal PCR)</span>
+  - "Cannot unlock while the system is running." 문구 노출
+- 장비 모듈 상태가 Running일 때 사용자가 [Unlock]을 클릭하여 해당 Module이 Pausing 상태로 전환되는 때
+  - "Pausing for door unlocking. Please wait." 문구를 Pausing 전환 시점에 노출
+- 케이스 참고 : LI-INS-01-P/Case > Case 2
+- 케이스 참고 : LI-INS-01-P/Case > Case 3
+- 케이스 참고 : LI-INS-01-P/Case > Case 5
+- 정책 참고 : POL-EQP-008
+
+**3  [Unlock All Doors] 버튼**
+- 활성화 조건
+  - 장비 통합 상태가 Ready · Error · Paused · Not Initialized일 때만 활성화
+  - 그 밖의 상태에서는 Disabled 처리, 클릭 불가
+- 동작
+  - 클릭 시 선택된 Type에 속하는 모든 Module의 Door Lock 상태가 Unlocked로 바뀜
+  - <span style="color:red">Door 잠금이 해제된 Module은 Paused로 전환, 장비 모듈 상태가 Error인 Module은 Error 유지</span>
+  - [Unlock All Doors] 버튼은 클릭 뒤에도 Disabled 처리하지 않고 계속 노출
+- [X] 닫기 버튼
+  - 클릭 시 해당 Popup 닫힘, 기존 진입 화면 유지
+- 케이스 참고 : LI-INS-01-P/Case > Case 5
+- 케이스 참고 : LI-INS-01-P/Case > Case 6
+- 정책 참고 : POL-EQP-004, POL-EQP-008
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 공통 5 "케이스 화면", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다.
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
+### Case 1. Door Control Door Unlock Open 상태값 정의
 
-### Case 1. 제목
+- 디스크립션 번호 : 2-5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-- 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
+#### 1-1. 상태값 정의
 
-#### 1-1. 조건
+- 기존 원본 상태값 정의 그림 그대로
 
-- 설명
+### Case 2. 장비 통합 상태가 Running, Partial Running일 때 Door Unlock이 불가능한 케이스 (= Flexible Extraction, PCR Setup, Universal PCR)
+
+- 디스크립션 번호 : 2-5, 2-7
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 2-1. Universal PCR (2) Running
+
+- Unlock이 불가한 Door는 Unlock 버튼 Disabled 처리되며, 아래에 ‘Cannot unlock while the system is running.’ 문구 표기
+- 변경: [Unlock] 클릭 → Pausing → Paused → 문 닫기 → [Lock] 클릭 → Lock됨 → 장비 재시작(Running) (문을 닫아도 자동 Lock 안 됨)
+
+### Case 3. 장비 통합 상태가 Running, Partial Running일 때 및 장비 모듈 상태가 Running일 때 Button 노출 케이스 (해당 케이스 = Sample Pre-treatment, High-throughput Extraction, Sample Storage, Consumable Storage)
+
+- 디스크립션 번호 : 2-1, 2-5, 2-7
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 3-1. Door (Rear) 문의 Unlock 클릭
+
+- Door (Rear) 문의 Unlock 클릭
+
+#### 3-2. 일시 정지 되는 안내 및 계속 진행할 것인지 묻는 Confirm
+
+- 일시 정지 되는 안내 및 계속 진행할 것인지 묻는 Confirm
+
+#### 3-3. Confirm에서 Continue 선택 시
+
+- Confirm에서 <span style="color:red">Continue</span> 선택 시, 해당 클릭한 Door의 버튼이 Disabled 상태로 변경되며 아래에 메시지 노출
+
+#### 3-4. Paused 완료
+
+- Paused가 완료되면 해당 Door는 Unlocked가 되어 Lock 해제가 되며, 나머지 2개 도어는 이미 Module이 Paused가 된 상태라 disabled된 버튼이 enabled 상태로 변경됨
+
+### Case 4. 장비 통합 상태가 Running이면서 장비 모듈 상태가 Running일 때, 해당 Module과 연관된 Module도 함께 Paused 되는 케이스 (해당 케이스 = Plate Sealing)
+
+- 디스크립션 번호 : 2-5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 4-1. Plate Sealing [Unlock] 클릭 시 Confirm
+
+- 위와 케이스만 같고 Confirm 메시지만 다르게 적용
+- Plate Sealing 내 Cold Storage 접근이 불가하여 PCR Setup Module도 함께 일시정지 됨
+
+### Case 5. 장비 통합 상태가 Running 또는 Partial Running일 경우, Unlock All Doors 버튼 Disabled
+
+- 디스크립션 번호 : 2-7, 3
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 5-1. Sample Storage · Universal PCR · Sample Pre-treatment
+
+- Door Lock Status가 1개라도 Unlocked 상태이면 <span style="color:red">그 Module 상태가</span> Paused로 변경됨.
+
+### Case 6. 장비 통합 상태가 Ready, Paused, Error 상태일 경우, Unlock All Doors 버튼 사용 가능
+
+- 디스크립션 번호 : 3
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 6-1. Consumable Storage
+
+- 장비 통합 상태가 Ready, Paused, Error 상태일 경우, Unlock All Doors 버튼 사용 가능
+
+### Case 7. Door가 Open인 상태에서 [Lock] 클릭 시, 문을 닫아달라는 안내 Alert 노출
+
+- 디스크립션 번호 : 2-5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 7-1. Door가 Open(Unlocked)일 때 [Lock] 클릭
+
+- Door가 Open(Unlocked)일 때 [Lock] 클릭 → 문 닫기 안내 Alert_048
+- [OK] 클릭 시 Alert 닫힘, Door는 Unlocked 그대로
+- 문을 닫은 뒤 [Lock]을 다시 눌러야 잠김
+
+### Case 8. Sample Pre-treatment 제조사별 Door 구성
+
+- 디스크립션 번호 : 2-2
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 요청자
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 8-1. 로체시스템즈 장비
+
+- 상하부 도어가 통합된 형태로 Door 하나 노출
+
+#### 8-2. 단디메카 장비
+
+- 상하부 도어가 분리된 형태로 Door (Upper) · Door (Lower) · Door (Rear) 노출
 
 ## Alert · Confirm · Toast
 
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 공통 1의 4, 케이스 3의 Toast는 flow/3-design-case3.md 3-2). Toast는 버튼 동작을 `-`로 둡니다. -->
-
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
+| 2-5 | Confirm | Confirm_036 | 조건부 허용 Module의 장비 모듈 상태가 Running일 때 [Unlock] 클릭 시 | Continue 선택 시 → Pausing으로 전환 후 Paused가 되면 잠금 해제 / Cancel 선택 시 → Confirm 닫힘 |
+| 2-5 | Confirm | Confirm_037 | Plate Sealing의 장비 모듈 상태가 Running일 때 [Unlock] 클릭 시 | Continue 선택 시 → Plate Sealing · PCR Setup이 Pausing으로 전환 후 Paused가 되면 잠금 해제 / Cancel 선택 시 → Confirm 닫힘 |
+| 2-5 | Alert | Alert_048 | Door가 Open(Unlocked)일 때 [Lock] 클릭 시 | OK 선택 시 → Alert 닫힘 |
 
 ## 화면 예시 글자
 
-<!-- 그릴 때 화면에 넣는 예시 값. 상태값 · 단위 · 품목 · 수치는 기준데이터(`glossary/`의 csv) · 정책 기준. 기준이 없으면 만들지 않고 "질문 대기"에 올립니다.
-     디스크립션 번호는 그 요소의 디스크립션 번호. 번호가 없는 요소는 `-`.
-     목록 · 표는 한 페이지 최대 노출 개수만큼 행을 채웁니다. 줄였으면 이유를 적습니다.
-     목록 · 표의 여러 행, 케이스 조각의 값, 지어 쓴 값을 적는 법은 flow/3-design.md 공통 1의 5. -->
-
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| 0 | Popup 제목 | Door Control | 기존 원본 (Instrument_asis LI-INS-01-P 3543:337511) |
+| 1 | Module Type 타이틀 | Sample Storage | 기존 원본, `glossary/modules.csv` |
+| 2 · 2-1 | Module · 상태 | Sample Storage (1) · Paused | 기존 원본 (Module `Sample Pre-treatment (1)` → `Sample Storage (1)`, C43), `glossary/status-values.csv` 장비 모듈 상태 |
+| 2-2 · 2-3 · 2-5 | Door 2행 | Door (Left) · Open · Lock / Door (Right) · Closed · Unlock | `glossary/module-units.csv` SampleStorage Door, `glossary/status-values.csv` 도어 열림 상태 |
+| 2-6 | 안내 문구 | Close the door, then press Lock to lock it. | 기존 원본 (Q5) |
+| 2-7 | 안내 문구 | Close the door and press the 'Lock' button to resume the module. | 기존 원본 (마침표 C46, Q5) |
+| 3 | 버튼 | Unlock All Doors | 기존 원본 (대소문자 C46) |
+| - | 기획 메모 | 예시)안내문구 노출영역 - 자세한 내역은 하단케이스 참고필요 | 기존 원본 |
+| 2-1 · 2-5 · 2-7 | 케이스 조각 | 기존 원본 그대로, 바꾼 값만: Case 3 · 5 · 6 조건부 허용 Module의 `Cannot unlock while the module is running.` 지움 · [Unlock] 활성 (C32) / Case 5 Sample Storage (1) Door (Right) · Sample Pre-treatment (1) · (3) Door의 `Cannot unlock while the system is running.` 지움 · [Unlock] 활성 (C32) / Case 7 `Confirm_031` → `Alert_048` (C31) / Case 8 Sample Pre-treatment (1) · Closed · Unlock: Door / Door (Upper) · Door (Lower) · Door (Rear) | 기존 원본 (3543:337614), `glossary/module-units.csv` SamplePretreatment Door |
+| 2-5 | Case 3 · 4 Confirm | Do you want to continue? / Finishing current task, then pausing. Once paused, the lock will be released and the door can be opened manually. / Cancel · Continue (Case 4: Finishing current task, then pausing. For safety, PCR Setup Module will also pause. Lock will release and door can be opened.) | 기존 원본 (Q1) |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 공통 1의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     글자는 UX가이드 `Common UX 가이드.md` 4장 앞머리 "공통 글자 규칙"(대소문자 · 마침표)을 적용한 표기로 적습니다. 글자는 문구만 적습니다(언어셋 대상은 글자 그 자체). 한 자리에 따로 쓰는 글자가 함께 있으면(영역 이름과 보조 문구 등, 예: `T-IOS Network (Push Mode Only)`) 한 줄로 적지 않고 글자마다 나눠 한 줄씩 적습니다(`T-IOS Network` · `Push Mode Only`). 언어셋 줄과 맞추기 위해서입니다. 라벨 끝의 `:`와, 라벨 뒤에 붙은 값과 그 앞의 `.`를 빼고(`Event Code:` → `Event Code`, `Updated by. {id}` → `Updated by`), Module · Unit · 장비 이름 뒤 번호 `(n)` · `-n`도 뺍니다(`CFX96 (1)` · `CFX96-1` → `CFX96`). 문장 끝 마침표(`No results found.`)는 글자의 일부라 둡니다. 글 안에 값이 들어가는 글(`{n} items`)은 위처럼 `{n}`으로 둡니다.
-     컴포넌트 글 · 값 · 구분자가 한 줄로 이어진 글(예: `10 items of Items 1,112 | Open 20`)은 어느 문구를 적을지 정하지 않았습니다. 이런 글은 정하지 않고 예외 질문(작업 기록 "요청자 확인"에 답을 비운 줄, `flow/README.md` "단계를 지나는 규칙" 9)으로 묻습니다.
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Door Control | 화면 0 · 케이스 Case 2 ~ 6 | |
+| Sample Storage | 화면 1 · 화면 2 · 케이스 Case 5-1 | |
+| Unlock All Doors | 화면 3 · 케이스 Case 5-1 · 6-1 | |
+| Paused | 화면 2-1 · 케이스 Case 3-4 · 5-1 | |
+| Running | 케이스 Case 2-1 · 3-1 · 5-1 | |
+| Pausing | 케이스 Case 3-3 · 5-1 | |
+| Ready | 케이스 Case 5-1 · 6-1 | |
+| Error | 케이스 Case 5-1 | |
+| Door (Left) | 화면 2-2 · 케이스 Case 5-1 | |
+| Door (Right) | 화면 2-2 · 케이스 Case 5-1 | |
+| Door | 케이스 Case 2-1 · 5-1 · 6-1 · 8-1 | |
+| Door (Upper) | 케이스 Case 3 · 5-1 · 8-2 | |
+| Door (Lower) | 케이스 Case 3 · 5-1 · 8-2 | |
+| Door (Rear) | 케이스 Case 3 · 5-1 · 8-2 | |
+| Open | 화면 2-3 | |
+| Closed | 화면 2-3 · 케이스 Case 2 ~ 8 | |
+| Lock | 화면 2-5 · 케이스 Case 3-4 · 5-1 | |
+| Unlock | 화면 2-5 · 케이스 Case 2 ~ 8 | |
+| Close the door, then press Lock to lock it. | 화면 2-6 · 케이스 Case 6-1 | |
+| Close the door and press the 'Lock' button to resume the module. | 화면 2-7 · 케이스 Case 5-1 · 6-1 | |
+| Cannot unlock while the system is running. | 디스크립션 2-7 · 케이스 Case 2-1 · 3 · 5-1 | |
+| Pausing for door unlocking. Please wait. | 디스크립션 2-7 · 케이스 Case 3-3 · 5-1 | |
+| Close the door and press Lock. The module will resume once locked. | 케이스 Case 3-4 · 5-1 | |
+| Universal PCR | 케이스 Case 2-1 · 5-1 | |
+| Sample Pre-treatment | 케이스 Case 3 · 5-1 · 8 | |
+| Consumable Storage | 케이스 Case 6-1 | |
+| Do you want to continue? | 케이스 Case 3-2 · 4-1 | |
+| Finishing current task, then pausing. | 케이스 Case 3-2 · 4-1 | |
+| Once paused, the lock will be released and the door can be opened manually. | 케이스 Case 3-2 | |
+| For safety, PCR Setup Module will also pause. | 케이스 Case 4-1 | |
+| Lock will release and door can be opened. | 케이스 Case 4-1 | |
+| Cancel | 케이스 Case 3-2 · 4-1 | |
+| Continue | 케이스 Case 3-2 · 4-1 | |
+| Please close the door. | 케이스 Case 7-1 | |
+| The door is open. | 케이스 Case 7-1 | |
+| Close the door, then press Lock again. | 케이스 Case 7-1 | |
+| OK | 케이스 Case 7-1 | |
