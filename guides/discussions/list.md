@@ -26,8 +26,6 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DS-0017](DS-0017.md) | Door는 Door Control의 [Lock]으로 잠그고, 닫아도 자동으로 잠기지 않음 (5초 자동 잠금 없앰) | 내부 | POL-EQP-008, POL-EQP-004 | LI-INS-01-P, LI-INS-02-T, LI-INS-01-T | 2026-11-30 | 결정 |
-| [DS-0018](DS-0018.md) | Door가 여러 개인 Module의 도어 열림 상태 표시 규칙에 Sample Storage를 넣고 Door 구성을 Module-Unit 표에 맞춤 | 내부 | POL-EQP-001, POL-EQP-008 | TI-INS-02-T, LI-INS-02-T | 2026-11-30 | 결정 |
 | [DS-0019](DS-0019.md) | T-IOS의 Log [Export]는 저장 경로를 고르지 않고 웹 브라우저 다운로드로 바로 내려받음 | 내부 | POL-SYS-004, POL-COM-006 | TI-STN-02 | 2026-11-30 | 결정 |
 | [DS-0020](DS-0020.md) | L-IOS Language는 그 PC의 L-IOS 프로그램에만 적용하고, 저장 뒤 다시 시작해야 적용함 (Confirm_032) | 내부 | POL-COM-004 | LI-STN-02 | 2026-11-30 | 결정 |
 | [DS-0021](DS-0021.md) | System Setting General 설정은 CURECA Status가 Ready 또는 Not Initialized일 때만 저장함 (Alert_049) | 내부 | POL-SYS-004, POL-ACC-008, POL-COM-004 | LI-STN-02, TI-STN-02 | 2026-11-30 | 결정 |
@@ -44,6 +42,8 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [DS-0017](DS-0017.md) | Door는 Door Control의 [Lock]으로 잠그고, 닫아도 자동으로 잠기지 않음 (5초 자동 잠금 없앰) | 내부 | POL-EQP-008, POL-EQP-004 | LI-INS-01-P, LI-INS-02-T, LI-INS-01-T, LI-TSS-WBM-P | 2026-11-30 | 종료 |
+| [DS-0018](DS-0018.md) | Door가 여러 개인 Module의 도어 열림 상태 표시 규칙에 Sample Storage를 넣고 Door 구성을 Module-Unit 표에 맞춤 | 내부 | POL-EQP-001, POL-EQP-008 | TI-INS-02-T, LI-INS-02-T | 2026-11-30 | 종료 |
 | [DS-0022](DS-0022.md) | 5단계 완료 때 카탈로그에 더한 Alert · Confirm 줄을 작업 페이지와 상관없이 Alert / Confirm 페이지에 반영함 | 내부 (최고관리자) | - | - | 2026-11-30 | 종료 |
 | [DS-0012](DS-0012.md) | Alert 카탈로그 Confirm_029 · Confirm_030 발생 조건을 POL-TST-008 규칙 6(File details에서 바꾸고 [Save])에 맞춤 | 내부 (최고관리자) | POL-TST-008 | TI-STN-08, TI-STN-08-P | 2026-11-25 | 종료 |
 | [DS-0013](DS-0013.md) | POL-INV-002 cids에 Item details Popup(TI/LI-IVT-03-T-P, TI/LI-IVT-04-T-P)을 더함 | 내부 | POL-INV-002 | TI-IVT-03-T-P, LI-IVT-03-T-P, TI-IVT-04-T-P, LI-IVT-04-T-P | 2026-11-27 | 종료 |
