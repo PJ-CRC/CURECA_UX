@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5번 요건 목록 확인 질문을 보냄(Workbench R003 보류), 답을 기다림 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" / 작업 기록 "요청자 확인" · "대상 화면의 반영 대기 항목")
+이어서 작업할 곳: 1단계 · 절차 5번 답 반영함(요청자 확인 1 ~ 5, 반영 대기 상태 고침). 요청자 확인 6 · 7(TI-STN-02-R01 · LI-STN-02-R01, TI-STN-02-R04)을 다시 물음(Workbench R003 보류), 답 뒤 반영 대기 상태 고치고 1단계 마침 점검 → 2단계 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · 마침 점검 / 작업 기록 "요청자 확인" · "대상 화면의 반영 대기 항목")
 
 ## 요청
 
@@ -87,26 +87,26 @@ started: 2026-11-30
 | 4 | 2. Alert · Confirm 보완 필요 지점: [Export] 실패(경로 없음 · USB 없음 등) 때 안내가 없음 | TI-STN-02 · LI-STN-02 #6-2 | 2단계 | |
 | 5 | 5. 대상 화면에서 찾은 고칠 점: `경로를 직접 입력도 또는` → `경로를 직접 입력 또는` (오타) | LI-STN-02 #3-1 | 3단계 | |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: `Session Timeout설정` → `Session Timeout 설정` (띄어쓰기) | TI-STN-02 · LI-STN-02 #2-1 | 3단계 | |
-| 7 | 5. 대상 화면에서 찾은 고칠 점: T-IOS #6-2에 T 동작(윈도우 탐색기)과 L 동작(경로 저장 · USB 저장 팝업)이 섞여 있음, L-IOS #6-2도 T-IOS 동작을 함께 적음 | TI-STN-02 · LI-STN-02 #6-2 | 3단계 | |
+| 7 | 5. 대상 화면에서 찾은 고칠 점: T-IOS #6-2에 T 동작(윈도우 탐색기)과 L 동작(경로 저장 · USB 저장 팝업)이 섞여 있음, L-IOS #6-2도 T-IOS 동작을 함께 적음. 요청자 답(요청자 확인 2): T-IOS는 웹 브라우저 다운로드로 바로 내려받음, L-IOS는 저장 공통 팝업(COMM-5-j(4/4))을 띄움 → L-IOS #6-2에서 T-IOS 동작을 지움 | TI-STN-02 · LI-STN-02 #6-2 | 3단계 | 요청자 답 (요청자 확인 2) |
 
 ## 대상 화면의 반영 대기 항목
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 오타 · 영어 표기 (오타, `glossary/terms.csv`, `old-rules/language-set.md`) | System Setting (TI-STN-02) | TI-STN-02-R02 | Languge, Seting, Cureca, Patial Running | Language, Setting, CURECA, Partial Running | |
-| 1 | System Setting (LI-STN-02) | LI-STN-02-R02 | Languge, Cureca, Patial Running | Language, CURECA, Partial Running | |
-| 1 | System Setting (TI-STN-02) | TI-STN-02-R06 | 단위 "분" (한국어) | min 등 영어 표기 | |
-| 1 | System Setting (LI-STN-02) | LI-STN-02-R05 | 단위 "분" (한국어) | 영어 표기 | |
+| 1 오타 · 영어 표기 (오타, `glossary/terms.csv`, `old-rules/language-set.md`) | System Setting (TI-STN-02) | TI-STN-02-R02 | Languge, Seting, Cureca, Patial Running | Language, Setting, CURECA, Partial Running | 반영 (2026-11-30, 요청자 확인 1) |
+| 1 | System Setting (LI-STN-02) | LI-STN-02-R02 | Languge, Cureca, Patial Running | Language, CURECA, Partial Running | 반영 (2026-11-30, 요청자 확인 1) |
+| 1 | System Setting (TI-STN-02) | TI-STN-02-R06 | 단위 "분" (한국어) | min 등 영어 표기 | 반영 (2026-11-30, 요청자 확인 1) |
+| 1 | System Setting (LI-STN-02) | LI-STN-02-R05 | 단위 "분" (한국어) | 영어 표기 | 반영 (2026-11-30, 요청자 확인 1) |
 | 2 디스크립션 정리 (Figma 취소선 · 버전 메모 v2.1.03, 디스크립션) | System Setting (TI-STN-02) | TI-STN-02-R01 | 0 "데이터 백업, 복구"와 3~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | |
 | 2 | System Setting (LI-STN-02) | LI-STN-02-R01 | 0 "데이터 백업, 복구"와 4~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | |
 | 2 | System Setting (TI-STN-02) | TI-STN-02-R04 | "Automatically locks the system after a period of inactivity." (디스크립션은 자동 로그아웃) | 로그아웃 뜻으로 문구 정리 | |
-| 2 | System Setting (TI-STN-02) | TI-STN-02-R07 | 6-2 "L only ... USB 저장 팝업" (T-IOS 화면에 L-IOS 동작) | T-IOS 동작만 남김 | |
-| 3 정책 반영 (POL-ACC-008, POL-SYS-004 규칙 2) | System Setting (TI-STN-02) | TI-STN-02-R03 | Session Timeout 기본 On/Off가 없음, Ready·Not Initialized일 때만 적용한다는 조건이 없음 | 기본 Off, 장비 통합 상태가 Ready·Not Initialized일 때만 적용 | |
-| 3 | System Setting (LI-STN-02) | LI-STN-02-R03 | Session Timeout 기본 On/Off, 적용 장비 상태 조건이 없음 | 기본 Off, 장비 통합 상태가 Ready·Not Initialized일 때만 적용 | |
-| 3 | System Setting (TI-STN-02) | TI-STN-02-R09 | 6-2 [Export] "전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장" | 디스크립션에는 고른 기간의 Log를 내려받는다고만 적음. 파일 형식·구성은 정하지 않음 (Service User Type이 장비 파악에 쓰는 자료, 개발에서 묶어 내보냄) | |
-| 3 | System Setting (LI-STN-02) | LI-STN-02-R09 | 6-2 [Export] "전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장" | 디스크립션에는 고른 기간의 Log를 내려받는다고만 적음. 파일 형식·구성은 정하지 않음 (Service User Type이 장비 파악에 쓰는 자료, 개발에서 묶어 내보냄) | |
-| 4 Language 7개 언어 (POL-COM-004, 2026-11-04 7개 언어 정정) | System Setting (TI-STN-02) | TI-STN-02-R10 | 1 Language "현재 기준, English만 제공" | 디스크립션에 넣음: 7개 언어(영어, 한국어, 독일어, 포르투갈어, 스페인어, 이탈리아어, 프랑스어) 중 선택, 기본 English. 화면 예시 글자도 Language 목록에 7개 언어 | |
-| 4 | System Setting (LI-STN-02) | LI-STN-02-R10 | 1 Language "현재 기준, English만 제공" | 디스크립션에 넣음: 7개 언어(영어, 한국어, 독일어, 포르투갈어, 스페인어, 이탈리아어, 프랑스어) 중 선택, 기본 English. 화면 예시 글자도 Language 목록에 7개 언어 | |
+| 2 | System Setting (TI-STN-02) | TI-STN-02-R07 | 6-2 "L only ... USB 저장 팝업" (T-IOS 화면에 L-IOS 동작) | T-IOS 동작만 남김 | 반영 (2026-11-30, 요청자 확인 2: T-IOS는 웹 브라우저 다운로드로 바로 내려받음) |
+| 3 정책 반영 (POL-ACC-008, POL-SYS-004 규칙 2) | System Setting (TI-STN-02) | TI-STN-02-R03 | Session Timeout 기본 On/Off가 없음, Ready·Not Initialized일 때만 적용한다는 조건이 없음 | 기본 Off, 장비 통합 상태가 Ready·Not Initialized일 때만 적용 | 반영 (2026-11-30, 요청자 확인 3) |
+| 3 | System Setting (LI-STN-02) | LI-STN-02-R03 | Session Timeout 기본 On/Off, 적용 장비 상태 조건이 없음 | 기본 Off, 장비 통합 상태가 Ready·Not Initialized일 때만 적용 | 반영 (2026-11-30, 요청자 확인 3) |
+| 3 | System Setting (TI-STN-02) | TI-STN-02-R09 | 6-2 [Export] "전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장" | 디스크립션에는 고른 기간의 Log를 내려받는다고만 적음. 파일 형식·구성은 정하지 않음 (Service User Type이 장비 파악에 쓰는 자료, 개발에서 묶어 내보냄) | 반영 (2026-11-30, 요청자 확인 3) |
+| 3 | System Setting (LI-STN-02) | LI-STN-02-R09 | 6-2 [Export] "전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장" | 디스크립션에는 고른 기간의 Log를 내려받는다고만 적음. 파일 형식·구성은 정하지 않음 (Service User Type이 장비 파악에 쓰는 자료, 개발에서 묶어 내보냄) | 반영 (2026-11-30, 요청자 확인 3) |
+| 4 Language 7개 언어 (POL-COM-004, 2026-11-04 7개 언어 정정) | System Setting (TI-STN-02) | TI-STN-02-R10 | 1 Language "현재 기준, English만 제공" | 디스크립션에 넣음: 7개 언어(영어, 한국어, 독일어, 포르투갈어, 스페인어, 이탈리아어, 프랑스어) 중 선택, 기본 English. 화면 예시 글자도 Language 목록에 7개 언어 | 제외 (2026-11-30, 요청자 확인 4: T-IOS에 Language 없음) |
+| 4 | System Setting (LI-STN-02) | LI-STN-02-R10 | 1 Language "현재 기준, English만 제공" | 디스크립션에 넣음: 7개 언어(영어, 한국어, 독일어, 포르투갈어, 스페인어, 이탈리아어, 프랑스어) 중 선택, 기본 English. 화면 예시 글자도 Language 목록에 7개 언어 | 반영 (2026-11-30, 요청자 확인 4) |
 
 - 대상 화면에 `대기 (확인 필요)` 항목 없음
 - 묶음 4 참고: TI-STN-02는 asis v2.1.17에서 Language(1)를 취소선으로 지움(Profile 팝업으로 옮김). LI-STN-02 asis는 이미 7개 언어 · 기본 English이고 "현재 기준, English만 제공"은 취소선
@@ -133,11 +133,13 @@ started: 2026-11-30
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 1 오타 · 영어 표기 반영 여부 | TI-STN-02-R02 · R06, LI-STN-02-R02 · R05 | | |
-| 2 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 2 디스크립션 정리 반영 여부 | TI-STN-02-R01 · R04 · R07, LI-STN-02-R01 | | |
-| 3 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 3 정책 반영 반영 여부 | TI-STN-02-R03 · R09, LI-STN-02-R03 · R09 | | |
-| 4 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 4 Language 7개 언어 반영 여부 (TI-STN-02는 Language를 지운 화면) | TI-STN-02-R10, LI-STN-02-R10 | | |
-| 5 | 2026-11-30 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행할지 · 2단계로 넘어갈지 | 요건 1 | | |
+| 1 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 1 오타 · 영어 표기 반영 여부 | TI-STN-02-R02 · R06, LI-STN-02-R02 · R05 | | 반영 (2026-11-30) |
+| 2 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 2 디스크립션 정리 반영 여부 | TI-STN-02-R01 · R04 · R07, LI-STN-02-R01 | | 어떻게 반영하는지 물음: "L은 특정 저장되는 공통팝업을 띄워야 하고, T는 web 브라우저 환경이라 바로 브라우저 단위 다운로드 기능이 제공되면 됨" (2026-11-30) → TI-STN-02-R07은 이 답대로 반영, R01 · R04는 요청자 확인 6 · 7로 다시 물음 |
+| 3 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 3 정책 반영 반영 여부 | TI-STN-02-R03 · R09, LI-STN-02-R03 · R09 | | 반영 (2026-11-30) |
+| 4 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 4 Language 7개 언어 반영 여부 (TI-STN-02는 Language를 지운 화면) | TI-STN-02-R10, LI-STN-02-R10 | | L만 반영 · T 제외 (2026-11-30) |
+| 5 | 2026-11-30 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행할지 · 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 (2026-11-30) |
+| 6 | 2026-11-30 | 1단계 · 절차 5 (질문 6, 다시 물음) | 반영 대기 TI-STN-02-R01 · LI-STN-02-R01 (0 메뉴 정의 "데이터 백업, 복구" 지움) 반영 여부 | TI-STN-02-R01, LI-STN-02-R01 | | |
+| 7 | 2026-11-30 | 1단계 · 절차 5 (질문 6, 다시 물음) | 반영 대기 TI-STN-02-R04 (Session Timeout 안내 글을 로그아웃 뜻으로) 반영 여부 | TI-STN-02-R04 | | |
 
 ## 이 작업의 논의 대상
 
