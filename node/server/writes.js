@@ -1616,7 +1616,20 @@ module.exports = function register(on, h) {
         if (Object.prototype.hasOwnProperty.call(b, 'ask')) hit.ask = b.ask;
         else if (b.status && nn(b.status) !== nn(hit.status)) hit.ask = null;
         if (b.status) hit.status = nn(b.status);
-        if (b.note != null) hit.note = nn(b.note);
+        // 작업 기준 줄 지키기(2026-11-30 R014): note를 새로 보내면 앞 note가 통째로 바뀌어 끝의 「작업 기준: …」 줄이 사라졌다
+        //  (「진행 중」으로 바꾸며 보내는 짧은 note, 답을 받아 note가 비워진 뒤 등). 새 note에 그 줄이 없으면 마지막 작업 기준 줄을 끝에 붙인다
+        if (b.note != null) {
+          const basisRe = /^작업 기준:.*$/m;
+          let nt = nn(b.note);
+          const mine = basisRe.exec(nt);
+          if (mine) hit.basisLine = mine[0];
+          else {
+            const last = basisRe.exec(nn(hit.note));
+            const keep = last ? last[0] : nn(hit.basisLine);
+            if (keep && nt.trim()) { nt = nt.replace(/\s+$/, '') + '\n\n' + keep; hit.basisLine = keep; }
+          }
+          hit.note = nt;
+        }
         if (b.text != null && nn(b.text).trim()) hit.text = nn(b.text).trim();
         // 이 요청이 이어 가는 작업 기록 이름(2026-11-18 이어 받기): 다른 PC가 같은 기록을 이어 받으면 서버가 이 요청에 표시한다
         if (b.work != null && /^[^\\/:*?"<>|]{1,120}$/.test(nn(b.work).trim())) hit.work = nn(b.work).trim().replace(/\.md$/i, '');
