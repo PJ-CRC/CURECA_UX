@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · System Setting (STN)
 cids: [TI-STN-02, LI-STN-02]
@@ -27,9 +27,9 @@ started: 2026-11-30
 | 2. 근거 · 분석 | 2026-11-30 | 요청자 확인 (2026-11-30) | 논의 대상 DS-0019 · DS-0020 · DS-0021 만듦, Q1 ~ Q8 · C1 ~ C8 |
 | 3. 화면 설계 | 2026-11-30 | 기계 검사 통과 (2026-11-30) | 질문 대기 Q1 ~ Q4 · Q8, 변경 확인 C1 ~ C7 · C9 (C8 · C10 · C11은 3단계에서 맞음) |
 | 4. 수정 · 확인 | 2026-11-30 | 통과 (2026-11-30) | UX 확정 (2026-11-30) · 내부 검토 반영 (요청자 서보경 R003 답, 고객 UX 검토 없이 확정) · UI 확정 해당 없음 (UI 작업 대상 아님, 케이스 3) |
-| 5. 완료 | | | |
+| 5. 완료 | 2026-11-30 | 통과 (2026-11-30) | 반영 |
 
-이어서 작업할 곳: 5단계 · 완료
+이어서 작업할 곳: 5단계 · 끝남 (2026-11-30)
 
 ## 요청
 
@@ -329,5 +329,7 @@ started: 2026-11-30
 | DS-0021 | 종료 | System Setting General 저장 조건 (POL-SYS-004 규칙 더함) | 정책서 POL-SYS-004 규칙 6 추가 (2026-11-30) |
 ## 이 작업이 남긴 것
 
+- 5단계 (2026-11-30): IA 해당 없음 (새 CID · IA 변경 없음) / 반영 대기: 이 작업 항목 13개 `반영 완료 (2026-11-30)` → `pending/closed.md`, 영향 화면 항목 23개 (DS-0019) / User Type · L-IOS Client Mode 해당 없음 (권한 · 모드 표와 같음) / 정책: POL-SYS-004 규칙 2 · 6, POL-COM-006 규칙 3, POL-COM-004 규칙 2 · 5, DS-0019 · 0020 · 0021 종료 / 언어셋: 변경 2 · 신규 2 (그중 1줄은 원본에 이미 있음) · 제거 1 · DB 맞춤 8 (표기 2 · 제거 1 · 추가 5묶음 = 새 줄 11), 새 ID LID-STN-442 ~ 452 / 화면 변경 이력 1줄 / Alert / Confirm 페이지 Alert_053 Menu (CID) 고침. 이 PC에 `node/ds-list.js`가 없어 `discussions/list.md`는 같은 모양으로 직접 고침
+
 - 다른 화면의 반영 대기 항목: TI-EVT-P-R08, TI-TMG-01-R09, TI-SPT-01-R10, TI-SPT-02-R08, TI-SPT-03-R07, TI-IVT-06-T-R11, TI-STA-01-01-R07, TI-STA-01-02-R06, TI-STA-02-01-R08, TI-STA-02-02-R05, TI-STA-03-01-R08, TI-STA-03-02-R07, TI-STA-04-01-R10, TI-STA-04-02-R06, TI-STA-05-01-R10, TI-STA-05-02-R06, TI-STA-06-01-R11, TI-STA-06-02-R08, TI-STA-07-01-R13, TI-STA-07-02-R07, TI-STA-08-01-R09, TI-STA-08-02-R06, TI-INF-03-01-R09 (DS-0019, 2026-11-30)
-- 고친 카탈로그 줄: Toast_003 — 새 줄 (`alert/toast-catalog.csv`, TI-STN-02 · LI-STN-02 [Save] 저장 완료) / Confirm_009 — 사용 화면에서 TI-STN-02 뺌 (T-IOS에 Export / Import Location 없음) / Alert_053 — 사용 화면에 LI-STN-02 더함 (Q4 답, 2026-11-30)
+- 고친 카탈로그 줄: Toast_003 — 새 줄 (`alert/toast-catalog.csv`, TI-STN-02 · LI-STN-02 [Save] 저장 완료) / Confirm_009 — 사용 화면에서 TI-STN-02 뺌 (T-IOS에 Export / Import Location 없음) · Figma 반영 (2026-11-30, Confirm 표 Menu (CID)에 TI-STN-02가 없어 고칠 것 없음) / Alert_053 — 사용 화면에 LI-STN-02 더함 (Q4 답, 2026-11-30) · Figma 반영 (2026-11-30, Alert / Confirm 페이지 Alert 표 Menu (CID)에 Setting (LI-STN-02))
