@@ -23,9 +23,10 @@ replaced_by:
 ## 규칙
 
 1. 이번 버전은 7개 언어로 운영함.
-2. 언어는 System Setting의 Language에서 고르며 기본값은 English임.
+2. 언어는 System Setting의 Language에서 고르며 기본값은 English임. Language 목록은 7개 언어를 그 언어 이름(Deutsch, English, Español, Français, Italiano, Português, 한국어)으로 오름차순으로 보여 줌.
 3. 화면 문구는 언어셋(`language-set/`)의 7개 언어 문구를 씀. 화면 설계는 영어로 하고, 가장 긴 언어 기준의 화면을 함께 만듦 (`old-rules/language-set.md`).
 4. 화면설계서의 디스크립션에는 다국어 관련 내용(문구별 언어셋 ID, 가장 긴 언어, 언어에 따라 바뀌는 날짜·숫자 표기가 있으면 그 규칙)을 함께 적음.
+5. L-IOS의 Language는 그 PC에 설치된 L-IOS 프로그램에만 적용하며, 같은 장비에 연결된 다른 PC(L-IOS Client Mode별 PC)는 PC마다 따로 설정함. [Save] 뒤 L-IOS 프로그램을 다시 시작해야 적용하고, 저장하면 Confirm_032로 지금 다시 시작할지 물음 (DS-0020).
 
 ## 예외
 
