@@ -184,6 +184,31 @@ started: 2026-11-30
 ## 설계
 <!-- 3단계. 틀은 flow/3-design.md "남는 것". 질문 대기 · 변경 확인은 이 절이 아니라 아래 표에 적음 -->
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| LI-QUK (L 단독) | 3 | 1 | [4367:6](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-6) | [4367:7](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-7) | 그림 · [LI-QUK/Case 4368:113](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4368-113) |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+| Popup 틀 (Dim · Popup 바탕 · 제목 줄 아이콘 · 문구) | Quick Start Popup의 틀과 제목 · 문구 | LI-QUK #0 · #1 | 기존 화면에서 따옴 (팝업 틀은 Common UX에 컴포넌트 없음 COMM-5-m(1/4). 안의 Square는 Common UX Square Outlined · Filled L로 바꿈) | 원본 노드 복제: scrim 1920×1230 (검정), Popup 728×1053 (흰색), 제목 줄 639×30 (Exclude 아이콘 30×30 청록 · Popup/Popup Middle Text Title), 문구 Popup/Popup Middle Text Body 550×22, Contents/Scroll Bar 1 | [4367:10](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-10) |
+| Sample 수 요약 타일 (정보 타일) | Total Sample · STAT Sample 수 | LI-QUK #2 | 기존 화면에서 따옴 | 원본 노드 복제: 250×65 ×2 (모서리 8, 회색 · 분홍), 글 4, 숨은 Checkbox 2 · 아이콘 2 | [4367:10](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-10) |
+| Reagent 재고 카드 (카드) | 제목 · 만료 안내 · 상태별 항목 수 | LI-QUK #4 · #4-1 | 기존 화면에서 따옴 (Card/Table: 맞는 Variant 없음 — 안내 문구 상자를 담을 자리 없음. Card/Table로 바꿀 여지: 제목 · 열 3개 표. 안의 안내 문구 상자는 Common UX Info Box로 바꿈 C18) | 원본 노드 복제: 650×196 (제목 띠 650×40 청록 · 체크 아이콘 1, 본문 650×156 모서리 있음), 표 610×72 머리 1 + 1행 × 3칸 | [4367:54](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-54) |
+| Protocol 카드 (카드) | 제목 · 적용 Protocol | LI-QUK #5 | 기존 화면에서 따옴 (Card/Table: 맞는 Variant 없음 — Square Text Badge를 담을 Cell 없음. Card/Table로 바꿀 여지: 제목 · 열 2개 표) | 원본 노드 복제: 650×152 (제목 띠 650×40 청록 · 체크 아이콘 1, 본문 650×112), 표 610×72 머리 1 + 1행 × 2칸, Square Text Badge 1 | [4367:90](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-90) |
+| 케이스 Popup 조각 (로딩 바탕) | 로딩 중 Popup 모습 | LI-QUK/Case Case 1-1 | 기존 화면에서 따옴 (로딩 표시는 Common UX Basic (Loading) Circular로 바꿈 C19, Square는 Common UX L로 바꿈) | 원본 노드 복제: Popup 728×780, 로딩 바탕 650×436 (모서리 8, #F9F9F9), 타일 250×65 ×2, 제목 줄 · 문구 Popup/Popup Middle Text 2 | [4368:119](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4368-119) |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| Case 1 로딩 중 Consumable · Reagent · Protocol · Waste Bin/Bottle 칸에 보여 줄 것 (뒤 단계용 4) | Common UX COMM-5-k Type 1 Spinner 조건 「로딩 중 해당 영역 값은 '-' 표시, 관련 버튼 비활성」, 기존 원본 케이스(Spinner · Sample 수 `-` · [Quick Start] Disabled). #0 동작 · #8 활성화 조건에 적음 (C17) |
+
+### 찾은 것
+- 기존 원본 케이스 프레임에 노란 띠가 없고 화살표 설명 「Disabled 상태」만 있음 → asis 화면 MD 케이스 조건(소모품 · 시약 데이터를 불러오는 중)을 노란 띠 `1-1.`로, 화살표 설명을 띠 아래 설명 글로 옮김. 케이스 패널은 화면 정보만 있고 디스크립션이 없어(번호 칸 0) 케이스 조각에 번호 표시를 두지 않음
+- 규칙에 없어 판단한 곳: 사용자 확인 라벨은 번호 표시 오른쪽에 두면 카드 제목 글을 가려 왼쪽(Dim 위)에 둠. 질문 대기 · 변경 확인 그룹 (n)은 Item 수로 셈. 차수 보드 값은 asis 보드와 Run_tobe의 값 「2.1 2차」를 씀. 카드 3 · 6을 Card/Table로 바꿔 높이(109)가 원본(152)보다 낮아 아래 요소 자리는 원본대로 둠(`공통 3-2` 높이는 건드리지 않음)
+- 영역 타이틀 「Check waste bin/bottle」은 공통 글자 규칙(타이틀)대로 「Check Waste Bin/Bottle」로 그림(Run 작업 LI-RUN-01 ~ 04와 같음, C15). 2단계 질문 Q1은 그대로 둠
+- 화면 버튼: 기존 Cancel은 Square Outlined XL(높이 48로 줄여 씀), Quick Start는 Square가 아닌 직접 그린 틀(120×48) → 둘 다 Common UX Square L(48)로 그림(`공통 3-9` Popup 안 Square는 L). 높이 · 색이 같아 보이는 것이 바뀌지 않아 변경 확인을 두지 않음
+
 ## 질문 대기
 <!-- 사용자 확인 목록의 질문 대기. 원본은 이 표(화면 MD에는 두지 않음). 2단계(대조에서 나온 것) · 3단계(설계하며 나온 것)가 앞의 다섯 칸으로 줄을 만들고, 4단계가 "풀린 날 · 어떻게"를 채움. 번호 Q1 · Q2 …는 작업 하나에 통번호(2단계부터 이어 매김, T · L에 같은 것은 같은 번호)이고, 사용자 확인 라벨 · Figma 사용자 확인 목록에 같은 번호를 씀. "질문"은 요청자가 정할 것을 명사형으로, 근거는 괄호로(reference-rules/description.md 5절). 정책을 정해야 하는 질문은 논의 대상 ID를 적음. 줄은 지우지 않음 -->
 
