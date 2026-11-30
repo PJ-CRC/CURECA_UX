@@ -10,7 +10,7 @@ version:
 date: 2026-11-02
 sources: [TI-STN-02·LI-STN-02 디스크립션 (Ver 2.1.03)]
 provisional: []
-alerts: [Confirm_009, Confirm_016]
+alerts: [Confirm_009, Confirm_016, Alert_049, Alert_053]
 data: [policy/permission-matrix.csv, policy/client-mode-matrix.csv]
 replaced_by:
 ---
@@ -24,10 +24,11 @@ replaced_by:
 ## 규칙
 
 1. Log 기간은 1일 이상 최대 30일까지 고를 수 있고, 오늘 이후 날짜는 고를 수 없음.
-2. 고른 기간의 Log를 내려받음. 이 파일은 Service User Type이 장비 상태를 파악하는 자료로 쓰며, 파일 형식과 구성은 UX 정책서에서 정하지 않고 개발에서 묶어 내보냄. 그래서 파일 형식 규칙(POL-COM-006)에서 뺌. T-IOS는 저장 경로를 고르고, L-IOS는 경로 저장 또는 USB 저장을 고름 (Common UX COMM-5-m(2/4) Import / Export Popup).
+2. 고른 기간의 Log를 내려받음. 이 파일은 Service User Type이 장비 상태를 파악하는 자료로 쓰며, 파일 형식과 구성은 UX 정책서에서 정하지 않고 개발에서 묶어 내보냄. 그래서 파일 형식 규칙(POL-COM-006)에서 뺌. T-IOS는 [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받고(저장 경로를 고르지 않음), L-IOS는 경로 저장 또는 USB 저장을 고름 (Common UX COMM-5-m(2/4) Import / Export Popup).
 3. L-IOS는 Export·Import 파일의 기본 경로(Export / Import Location)를 설정함. 로컬 드라이브 경로를 고르면 Confirm_009로 권장하지 않음을 알리지만 저장은 막지 않음. 저장 뒤 새 작업부터 적용함.
 4. Data Backup과 Restore from Backup은 v2.1.03에서 화면에서 제거되어 L-IOS · T-IOS 모두 UI로 제공하지 않음.
 5. 백업과 복원은 서버에서 코드로 직접 작업함. 자동 백업과 백업 · 복원 이력은 Log로 남겨 서버에서 조회함 (Teams 글 T15).
+6. L-IOS System Setting의 General 영역(Language, Session Timeout, Export / Import Location)은 CURECA Status가 Ready 또는 Not Initialized일 때만 [Save]로 저장하며, 그 밖의 상태에서는 Alert_049를 보여 주고 General 영역의 변경 내용을 모두 저장하지 않음. T-IOS에는 두지 않음 (DS-0021).
 
 ## 이유
 
