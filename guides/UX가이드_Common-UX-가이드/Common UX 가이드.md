@@ -573,7 +573,7 @@ Common UX 페이지의 **P-Components (PC)**(`1801:15821`, 「CURECA Common UX P
 
 - `⛔️`가 붙은 컴포넌트(Item_Line Tabs · Item_Segment Tabs · Item_Overflow Menu)는 쓰지 않는다.
 - Loading(5-k) · Scroll Bar(5-o) · Search Bar(5-p)는 이 묶음에 따로 된 컴포넌트가 없다. 화면에 쓸 때는 아래 규칙대로 그리고, 작업규칙의 「가이드에 컴포넌트가 없는 요소」로 다룬다(`flow/3-design.md`).
-- **Tab 생성 가이드**(`Tab` 프레임 `1964:30940`): 탭은 오토 레이아웃으로 구성, 최소 2개(Active · Inactive)이고 활성 탭은 반드시 1개. 탭이 콘텐츠 폭보다 길면 오른쪽 끝에 Fade out edges(Scroll Fog)를 최상위 레이어로 둔다. Underline은 하단 Stroke gray400 1px · Padding 8px, Outline은 Padding 8px, 건수는 0이면 미노출 · 1~99 노출. Item은 단독으로 쓰지 않는다.
+- **Tab 생성 가이드**(`Tab` 프레임 `1964:30940`): 탭은 오토 레이아웃으로 구성, 최소 2개(Active · Inactive)이고 활성 탭은 반드시 1개. 탭이 콘텐츠 폭보다 길면 오른쪽 끝에 Fade out edges(Scroll Fog)를 최상위 레이어로 둔다. Underline은 하단 Stroke 2px(Active Gray1000 · Inactive Gray300) · 좌우 Padding 8px, Outline은 Padding 8px, 건수는 0이면 미노출 · 1~99 노출. Item은 단독으로 쓰지 않는다.
 
 ### 5-a. Accordion
 
@@ -1019,6 +1019,7 @@ Import · Export 기능을 고르면 뜨는 위치 선택 팝업을 정의한다
 | Type 4 | Filled Container Tab | M 44px · S 36px | 회색 바탕 안 선택 칸으로 전환. 필요 시 글 앞 아이콘. Default 첫 칸, 하나만 선택 |
 
 - 상태: Inactive(선택 전) · Active(선택됨). 선택 시 그 탭 콘텐츠로 전환.
+- Underline Tab 하단 선: Active Gray1000 2px · Inactive Gray300 2px. 두 상태의 글 위치는 같다(선은 레이아웃에 포함하지 않음).
 
 ### 5-t. Text Field
 
