@@ -64,7 +64,10 @@ started: 2026-11-30
 
 ### 영향 화면
 
+| Run Preparation Popup (LI-RUN-P) · Run 단계 화면 (LI-RUN-01) | 정다예 | 디스크립션 변경 | 요건 1 · Q1 답 ([Run] · [Quick Start]는 Dashboard에 없고 LNB 하단에만 있음) | 2단계 (Q1 답으로 찾음) | 완료 때 만듦 |
+
 - 1단계: 글자 · Common UX 번호 · 호출 관계로 찾은 다른 메뉴 화면 없음
+- 2단계: LI-RUN-P 경로 `LNB > Run / Dashboard > Run`, LI-RUN-01 #0 진입 방법 `Dashboard > [Run] 버튼 선택 시 진입`이 Q1 답과 다름 (Run 작업 `20261130-정다예-run.md` 진행 중이라 완료 때 반영 대기로 알림)
 
 작업이 지나가는 단계: 1 → 2 → 3 → 4 → 5
 
@@ -161,7 +164,7 @@ started: 2026-11-30
 | TI-DAS · LI-DAS #4 장비 통합 상태 | 정책에 있음 | POL-EQP-001 · 002 | C8 · C10 |
 | LI-DAS #4-1 [Initialize] · [Stop] 조건 · 동작 | 정책에 있음 | POL-EQP-003 규칙 1 ~ 5 · 7 (기존 참조 표와 같음) | C9 |
 | LI-DAS #4-1 · #5-2 MS Mode | 기존 화면이 정책과 다름 | client-mode-matrix: Initialize · Stop · Door Control은 MS Mode X, 기존 디스크립션에 Mode 조건 없음 | C7 |
-| LI-DAS [Run] · [Quick Start] | 질문 대기 | 기존 화면에 없음, LI-RUN-01 · LI-RUN-P(진행 중 Run 작업)에 Dashboard > Run, POL-EQP-003은 활성 조건만 정함 | Q1 |
+| LI-DAS [Run] · [Quick Start] | 질문 대기 → 풀림 | 기존 화면에 없음. 요청자 답(2026-11-30): 나중에 제거됨, LNB 하단에만 있음 | Q1 (풀림), LI-RUN-01 · LI-RUN-P는 영향 화면 |
 | LI-DAS #5-2 Door 버튼 | 기존 화면이 정책과 다름 | POL-EQP-008 규칙 2, 요청자 답(요청자 확인 4) | C6 |
 | TI-DAS #5-2 · LI-DAS #5-3 Event 표기 | 정책에 있음 | POL-EVT-001 규칙 5 · 6 | 3단계 정책 ID로 이음 |
 | TI-DAS · LI-DAS #6 Inventory Status 노출 조건 | 기존 화면이 정책과 다름 | 기존 "통합 상태 Running 또는 Inbound Trolley Docking" ↔ POL-INV-003 규칙 2 "Inbound Trolley 도킹 또는 Run Start 뒤 Batch 진행 중" | C1 |
@@ -182,7 +185,7 @@ started: 2026-11-30
 
 | # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 더함 (cids) | POL-INV-003 `cids` · 규칙 7 · 8, POL-INV-005 `cids` · 규칙 9 | `cids`에 TI-DAS · LI-DAS 없음, 규칙은 "Summary의 …"만 | `cids`에 TI-DAS · LI-DAS 더함, 규칙 "Summary와 Dashboard의 …" (안 A) | DS-0025 |
+| 1 | 더함 (cids) | POL-INV-003 `cids`, POL-INV-005 `cids` | `cids`에 TI-DAS · LI-DAS 없음 | `cids`에 TI-DAS · LI-DAS 더함, 규칙 문장은 그대로 (2026-11-30 반영) | DS-0025 (종료: 요청자가 논의 대상 없이 cids만 더하라고 함) |
 
 ### 용어 목록
 
@@ -209,7 +212,7 @@ started: 2026-11-30
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | LI-DAS에 [Run] · [Quick Start] 버튼을 둘지 (기존 화면에 없음. LI-RUN-01 #0 진입 방법 · LI-RUN-P 경로에 Dashboard > Run, POL-EQP-003 규칙 6은 활성 조건만 정함) | LI-DAS #4-1 | | L 단독 | |
+| Q1 | LI-DAS에 [Run] · [Quick Start] 버튼을 둘지 (기존 화면에 없음. LI-RUN-01 #0 진입 방법 · LI-RUN-P 경로에 Dashboard > Run, POL-EQP-003 규칙 6은 활성 조건만 정함) | LI-DAS #4-1 | | L 단독 | 2026-11-30 · 서보경 (2단계 중 답): 두 버튼은 나중에 Dashboard에서 제거됨, LNB 하단에만 있음 → 기존 화면대로 두지 않음. 라벨 · 목록에 두지 않음 |
 
 ## 변경 확인
 
@@ -247,13 +250,13 @@ started: 2026-11-30
 | 5 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 5 (Dashboard Info 참고 → 정책 ID 참고로 풀어 씀) 반영 여부 | LI-DAS-R01 · R07, TI-DAS-R06 | | 반영 (2026-11-30, 채팅: 추천대로) |
 | 6 | 2026-11-30 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 · 2단계로 넘어감 (2026-11-30, 채팅: 추천대로) |
 | 7 | 2026-11-30 | 1단계 · 절차 5 (요청자가 먼저 답함) | Instrument Status 영역의 [View All] 동작 (디스크립션 없음) | TI-DAS · LI-DAS #5 | | Dashboard에서는 제공하지 않는 기능, Instrument에만 있음 (2026-11-30, 서보경 채팅) |
-| 8 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | 정책 수정 범위 1 (DS-0025): 안 A 이대로 결정 / 안 B / 논의 중으로 둠. 3단계로 넘어갈지 함께 | POL-INV-003 · 005, TI-DAS · LI-DAS #6 · #7 | | |
+| 8 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | 정책 수정 범위 1 (DS-0025): 안 A 이대로 결정 / 안 B / 논의 중으로 둠. 3단계로 넘어갈지 함께 | POL-INV-003 · 005, TI-DAS · LI-DAS #6 · #7 | | 논의 대상 없이 현재 정책대로 cids만 더함 (2026-11-30, 서보경 채팅) |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0025 | 논의 중 | Dashboard Inventory Status · Waste Bin/Bottle Status를 POL-INV-003 · 005 cids · 규칙에 더함 | |
+| DS-0025 | 종료 | POL-INV-003 · 005 cids에 TI-DAS · LI-DAS만 더함 (요청자 결정, 논의 대상으로 다루지 않음) | 반영함 (2026-11-30, cids) |
 
 ## 이 작업이 남긴 것
 
