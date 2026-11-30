@@ -16,7 +16,6 @@
 | LI-DAS-R01 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 4-1 "Dashboard Info 내 [CURECA 구동 컨트롤러] 참고", "공통 UX 참고 : COMM-3-a" | 버튼 활성 조건과 동작은 POL-EQP-003 참조 | POL-EQP-003 | 대기 |
 | LI-DAS-R02 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 5-2 [Unlock] "공통 UX 참고 : COMM-3-a" | 잠금 해제 조건은 POL-EQP-008 참조. 화면 라벨 "Door control"과 디스크립션 "[Unlock] 버튼" 하나로 통일 | POL-EQP-008 | 대기 |
 | LI-DAS-R03 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 4 "CURECA 전체 구동 상태", "Cureca", "Lis" | 장비 통합 상태, CURECA, LIS | `glossary/terms.csv` | 대기 |
-| LI-DAS-R04 | Dashboard | Dashboard (LI-DAS) | 점검 발견 | 번호 2가 없음 (1 다음 3) | 번호 정리 | 디스크립션 | 대기 |
 | LI-DAS-R05 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | "270 rxns (3 sets)" (TI-DAS는 "3 sockets") | Reagent 수량 표기 규칙으로 하나로 통일 | Common UX COMM-4-b | 대기 |
 | LI-DAS-R06 | Dashboard | Dashboard (LI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀, "Door control" 소문자 | High-throughput Extraction (1), 버튼 대소문자는 PD-0001 결정 후 | 이름 (번호) 띄어쓰기, PD-0001 | 대기 |
 | LI-DAS-R07 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | Dashboard Info의 "Patial Running", 화면 정보 칸 비어 있음 | Partial Running. 정책으로 옮긴 뒤 프레임은 정책 ID 참조로 바꿈 | POL-EQP-003 | 대기 |
@@ -24,7 +23,6 @@
 | TI-DAS-R02 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "270 rxns (3 sockets)" (LI-DAS는 "3 sets") | Reagent 수량 표기 규칙으로 하나로 통일 | `glossary/glossary.md` 표기 규칙, Common UX COMM-4-b | 대기 |
 | TI-DAS-R03 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | 4 "CURECA 전체 구동 상태", "전체 Cureca 구동 상태 값" | 장비 통합 상태 (POL-EQP-001·002 참조) | `glossary/terms.csv` | 대기 |
 | TI-DAS-R04 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Cureca", "Lis" | CURECA, LIS | `glossary/terms.csv` | 대기 |
-| TI-DAS-R05 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | 번호 2가 없음 (1 다음 3) | 번호 정리 | 디스크립션 | 대기 |
 | TI-DAS-R06 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Dashboard Info 페이지"를 참고하라고만 적음 | 정의는 정책 ID로 참조 (Today’s Orders 집계 기준은 SMP·TST 정책, 노출 조건은 INV 정책을 쓸 때 옮김) | 헌법 3조 | 대기 |
 | TI-DAS-R07 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀: High-throughput Extraction(1), PCR Setup(1) | High-throughput Extraction (1) | 이름 (번호) 띄어쓰기 | 대기 |
 | TI-DAS-R08 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Event 툴팁 예시 "ER-0112, 유닛의 상태를 확인해주세요." (한국어) | 영어 화면 문구로 | `old-rules/language-set.md` | 대기 |
