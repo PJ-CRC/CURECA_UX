@@ -265,33 +265,33 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Door Control | 화면 0 · 케이스 Case 2 ~ 6 | |
-| Sample Storage | 화면 1 · 화면 2 · 케이스 Case 5-1 | |
+| Door Control | 화면 0 · 케이스 Case 2 ~ 6 | LID-INS-007 |
+| Sample Storage | 화면 1 · 화면 2 · 케이스 Case 5-1 | LID-EVT-048 |
 | Unlock All Doors | 화면 3 · 케이스 Case 5-1 · 6-1 | |
-| Paused | 화면 2-1 · 케이스 Case 3-4 · 5-1 | |
-| Running | 케이스 Case 2-1 · 3-1 · 5-1 | |
-| Pausing | 케이스 Case 3-3 · 5-1 | |
-| Ready | 케이스 Case 5-1 · 6-1 | |
-| Error | 케이스 Case 5-1 | |
+| Paused | 화면 2-1 · 케이스 Case 3-4 · 5-1 | LID-DAS-026 |
+| Running | 케이스 Case 2-1 · 3-1 · 5-1 | LID-DAS-023 |
+| Pausing | 케이스 Case 3-3 · 5-1 | LID-INS-029 |
+| Ready | 케이스 Case 5-1 · 6-1 | LID-DAS-022 |
+| Error | 케이스 Case 5-1 | LID-EVT-037 |
 | Door (Left) | 화면 2-2 · 케이스 Case 5-1 | |
 | Door (Right) | 화면 2-2 · 케이스 Case 5-1 | |
-| Door | 케이스 Case 2-1 · 5-1 · 6-1 · 8-1 | |
-| Door (Upper) | 케이스 Case 3 · 5-1 · 8-2 | |
-| Door (Lower) | 케이스 Case 3 · 5-1 · 8-2 | |
-| Door (Rear) | 케이스 Case 3 · 5-1 · 8-2 | |
-| Open | 화면 2-3 | |
-| Closed | 화면 2-3 · 케이스 Case 2 ~ 8 | |
-| Lock | 화면 2-5 · 케이스 Case 3-4 · 5-1 | |
-| Unlock | 화면 2-5 · 케이스 Case 2 ~ 8 | |
+| Door | 케이스 Case 2-1 · 5-1 · 6-1 · 8-1 | LID-INS-011 |
+| Door (Upper) | 케이스 Case 3 · 5-1 · 8-2 | LID-INS-034 |
+| Door (Lower) | 케이스 Case 3 · 5-1 · 8-2 | LID-INS-035 |
+| Door (Rear) | 케이스 Case 3 · 5-1 · 8-2 | LID-INS-036 |
+| Open | 화면 2-3 | LID-EVT-042 |
+| Closed | 화면 2-3 · 케이스 Case 2 ~ 8 | LID-EVT-043 |
+| Lock | 화면 2-5 · 케이스 Case 3-4 · 5-1 | LID-INS-053 |
+| Unlock | 화면 2-5 · 케이스 Case 2 ~ 8 | LID-INS-013 |
 | Close the door and press the 'Lock' button to resume the module. | 화면 2-6 · 2-7 · 케이스 Case 3-4 · 5-1 · 6-1 | |
-| Cannot unlock while the system is running. | 디스크립션 2-7 · 케이스 Case 2-1 · 3 · 5-1 | |
-| Pausing for door unlocking. Please wait. | 디스크립션 2-7 · 케이스 Case 3-3 · 5-1 | |
-| Universal PCR | 케이스 Case 2-1 · 5-1 | |
-| Sample Pre-treatment | 케이스 Case 3 · 5-1 · 8 | |
-| Consumable Storage | 케이스 Case 6-1 | |
+| Cannot unlock while the system is running. | 디스크립션 2-7 · 케이스 Case 2-1 · 3 · 5-1 | LID-INS-040 |
+| Pausing for door unlocking. Please wait. | 디스크립션 2-7 · 케이스 Case 3-3 · 5-1 | LID-INS-041 |
+| Universal PCR | 케이스 Case 2-1 · 5-1 | LID-EVT-053 |
+| Sample Pre-treatment | 케이스 Case 3 · 5-1 · 8 | LID-EVT-050 |
+| Consumable Storage | 케이스 Case 6-1 | LID-EVT-049 |
 | Unlock the door? | 케이스 Case 3-2 · 4-1 | |
-| Cancel | 케이스 Case 3-2 · 4-1 | |
+| Cancel | 케이스 Case 3-2 · 4-1 | LID-STN-021 |
 | Please close the door. | 케이스 Case 7-1 | |
 | The door is open. | 케이스 Case 7-1 | |
 | Close the door, then press Lock again. | 케이스 Case 7-1 | |
-| OK | 케이스 Case 3-2 · 4-1 · 7-1 | |
+| OK | 케이스 Case 3-2 · 4-1 · 7-1 | LID-RUN-011 |

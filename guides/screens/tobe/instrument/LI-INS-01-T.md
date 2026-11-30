@@ -160,32 +160,32 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Instrument | 화면 제목 | |
-| Overview | 화면 1 | |
-| All | 화면 1 | |
-| Sample Storage | 화면 1 · 화면 3-1 | |
-| Consumable Storage | 화면 1 · 화면 3-1 | |
-| Sample Pre-treatment | 화면 1 · 화면 3-1 | |
-| High-throughput Extraction | 화면 1 · 화면 3-1 · 화면 4-1 | |
-| Flexible Extraction | 화면 1 · 화면 3-1 | |
-| PCR Setup | 화면 1 · 화면 3-1 | |
-| Plate Sealing | 화면 1 · 화면 3-1 | |
-| Universal PCR | 화면 1 · 화면 3-1 | |
+| Instrument | 화면 제목 | LID-EVT-005 |
+| Overview | 화면 1 | LID-IVT-003 |
+| All | 화면 1 | LID-EVT-003 |
+| Sample Storage | 화면 1 · 화면 3-1 | LID-EVT-048 |
+| Consumable Storage | 화면 1 · 화면 3-1 | LID-EVT-049 |
+| Sample Pre-treatment | 화면 1 · 화면 3-1 | LID-EVT-050 |
+| High-throughput Extraction | 화면 1 · 화면 3-1 · 화면 4-1 | LID-EVT-051 |
+| Flexible Extraction | 화면 1 · 화면 3-1 | LID-EVT-052 |
+| PCR Setup | 화면 1 · 화면 3-1 | LID-SPT-026 |
+| Plate Sealing | 화면 1 · 화면 3-1 | LID-SPT-032 |
+| Universal PCR | 화면 1 · 화면 3-1 | LID-EVT-053 |
 | Sample Preparation (Prep) System | 화면 2 | |
-| Diagnostics (Dx) System | 화면 2 | |
-| Enabled | 화면 3-2 | |
-| Total | 화면 3-2 | |
-| Disabled | 화면 3-2 | |
+| Diagnostics (Dx) System | 화면 2 | LID-INS-002 |
+| Enabled | 화면 3-2 | LID-INS-003 |
+| Total | 화면 3-2 | LID-SPT-023 |
+| Disabled | 화면 3-2 | LID-INS-004 |
 | View All | 화면 3-4 | |
-| Connected | 화면 3-5 · 화면 7 | |
-| Status | 화면 3-5 | |
-| Door Status | 화면 3-5 | |
-| Open | 화면 3-5 | |
-| Closed | 화면 3-5 | |
-| Event | 화면 3-6 | |
-| Door Control | 화면 6 · 케이스 Case 1-1 | |
-| Disconnected | 화면 7 | |
-| Running | 화면 7 | |
-| Paused | 화면 7 | |
-| Error | 화면 7 | |
-| Ready | 화면 7 | |
+| Connected | 화면 3-5 · 화면 7 | LID-INS-005 |
+| Status | 화면 3-5 | LID-INS-016 |
+| Door Status | 화면 3-5 | LID-RUN-009 |
+| Open | 화면 3-5 | LID-EVT-042 |
+| Closed | 화면 3-5 | LID-EVT-043 |
+| Event | 화면 3-6 | LID-INS-018 |
+| Door Control | 화면 6 · 케이스 Case 1-1 | LID-INS-007 |
+| Disconnected | 화면 7 | LID-INS-006 |
+| Running | 화면 7 | LID-DAS-023 |
+| Paused | 화면 7 | LID-DAS-026 |
+| Error | 화면 7 | LID-EVT-037 |
+| Ready | 화면 7 | LID-DAS-022 |

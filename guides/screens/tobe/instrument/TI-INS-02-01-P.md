@@ -184,30 +184,30 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Management | 화면 0 · 케이스 Case 1 ~ 3 | |
-| Sample Pre-treatment | 화면 1-1 · 화면 1 · 케이스 Case 2-1 · 3-1 | |
-| Module - Device | 화면 1 · 케이스 Case 1 ~ 3 | |
-| Serial No. | 화면 1 · 케이스 Case 1 ~ 3 | |
-| Run-time(h) | 화면 1 · 케이스 Case 1 ~ 3 | |
-| Enabled | 화면 1 · 케이스 Case 1 ~ 3 | |
-| Error Rate | 케이스 Case 2-2 | |
-| Sample Aliquoting (Upper) | 화면 1 · 케이스 Case 3-1 | |
-| Sample Aliquoting (Lower) | 화면 1 · 케이스 Case 3-1 | |
-| Sample Processing (Lower) | 화면 1 · 케이스 Case 3-1 | |
-| Enable | 화면 1-3 · 케이스 Case 1 ~ 3 | |
-| Disable | 화면 1-3 · 케이스 Case 1 ~ 3 | |
-| Cancel | 화면 3 · 케이스 Case 1 · 2-2 · 3-1 | |
-| Save | 화면 3 · 케이스 Case 1 · 2-2 · 3-1 | |
-| OK | 케이스 Case 2-1 | |
-| Sample Storage | 케이스 Case 1-1 · 2-2 · 3-1 | |
-| Consumable Storage | 디스크립션 1-1 · 케이스 Case 3-1 | |
-| High-throughput Extraction | 디스크립션 1-1 · 케이스 Case 3-1 | |
-| Flexible Extraction | 디스크립션 1-1 · 케이스 Case 3-1 | |
-| PCR Setup | 디스크립션 1-1 · 케이스 Case 3-1 | |
-| Plate Sealing | 디스크립션 1-1 · 케이스 Case 3-1 | |
-| Universal PCR | 디스크립션 1-1 · 케이스 Case 3-1 | |
-| M9600 | 케이스 Case 3-1 | |
-| STARlet | 케이스 Case 3-1 | |
+| Management | 화면 0 · 케이스 Case 1 ~ 3 | LID-INS-043 |
+| Sample Pre-treatment | 화면 1-1 · 화면 1 · 케이스 Case 2-1 · 3-1 | LID-EVT-050 |
+| Module - Device | 화면 1 · 케이스 Case 1 ~ 3 | LID-INS-044 |
+| Serial No. | 화면 1 · 케이스 Case 1 ~ 3 | LID-INS-045 |
+| Run-time(h) | 화면 1 · 케이스 Case 1 ~ 3 | LID-INS-017 |
+| Enabled | 화면 1 · 케이스 Case 1 ~ 3 | LID-INS-003 |
+| Error Rate | 케이스 Case 2-2 | LID-INS-019 |
+| Sample Aliquoting (Upper) | 화면 1 · 케이스 Case 3-1 | LID-STA-057 |
+| Sample Aliquoting (Lower) | 화면 1 · 케이스 Case 3-1 | LID-STA-058 |
+| Sample Processing (Lower) | 화면 1 · 케이스 Case 3-1 | LID-STA-059 |
+| Enable | 화면 1-3 · 케이스 Case 1 ~ 3 | LID-INS-046 |
+| Disable | 화면 1-3 · 케이스 Case 1 ~ 3 | LID-INS-047 |
+| Cancel | 화면 3 · 케이스 Case 1 · 2-2 · 3-1 | LID-STN-021 |
+| Save | 화면 3 · 케이스 Case 1 · 2-2 · 3-1 | LID-STN-022 |
+| OK | 케이스 Case 2-1 | LID-RUN-011 |
+| Sample Storage | 케이스 Case 1-1 · 2-2 · 3-1 | LID-EVT-048 |
+| Consumable Storage | 디스크립션 1-1 · 케이스 Case 3-1 | LID-EVT-049 |
+| High-throughput Extraction | 디스크립션 1-1 · 케이스 Case 3-1 | LID-EVT-051 |
+| Flexible Extraction | 디스크립션 1-1 · 케이스 Case 3-1 | LID-EVT-052 |
+| PCR Setup | 디스크립션 1-1 · 케이스 Case 3-1 | LID-SPT-026 |
+| Plate Sealing | 디스크립션 1-1 · 케이스 Case 3-1 | LID-SPT-032 |
+| Universal PCR | 디스크립션 1-1 · 케이스 Case 3-1 | LID-EVT-053 |
+| M9600 | 케이스 Case 3-1 | LID-EVT-058 |
+| STARlet | 케이스 Case 3-1 | LID-EVT-059 |
 | Sealer | 케이스 Case 3-1 | |
-| CFX96 | 케이스 Case 3-1 | |
-| Y | 케이스 Case 2-1 | |
+| CFX96 | 케이스 Case 3-1 | LID-EVT-060 |
+| Y | 케이스 Case 2-1 | LID-INF-010 |
