@@ -146,7 +146,9 @@ async function handle(req, res) {
 }
 
 const server = http.createServer((req, res) => { handle(req, res).catch((e) => { try { sendJson(res, 400, { error: e.message }); } catch (x) {} }); });
-server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `  포트 ${C.port}를 이미 다른 프로그램이 쓰고 있습니다.` : '  서버 오류: ' + e.message); process.exit(1); });
+// 켜 둔 채 업데이트로 다시 띄운 서버(UXAI_RESTART, selfupdate.js)는 예전 서버가 포트를 놓을 때까지 0.25초마다 최대 20초 다시 시도한다
+let portTries = 0;
+server.on('error', (e) => { if (e.code === 'EADDRINUSE' && process.env.UXAI_RESTART && portTries++ < 80) { setTimeout(() => { server.listen(C.port, '127.0.0.1'); if (!server6.listening) try { server6.listen(C.port, '::1'); } catch (x) {} }, 250); return; } console.error(e.code === 'EADDRINUSE' ? `  포트 ${C.port}를 이미 다른 프로그램이 쓰고 있습니다.` : '  서버 오류: ' + e.message); process.exit(1);});
 // 브라우저가 응답 도중 끊어도 서버는 계속(그 연결만 닫힌다)
 server.on('clientError', (err, sock) => { try { sock.destroy(); } catch (e) {} });
 // 내 PC 안에서만(127.0.0.1). localhost가 IPv6(::1)로 먼저 풀리는 브라우저 · 도구도 바로 닿게 ::1에도 같은 서버를 연다(없으면 그냥 넘어감)

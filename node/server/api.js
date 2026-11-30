@@ -1201,5 +1201,6 @@ on('GET', '/api/sheet/data', async ({ q, T, res, send, sendJson }) => {
 const helpers = { pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key) => require('./keys').showTab(key), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, sheetCheck, isStageDoc, setupEnv: () => { envCache = null; return setupEnv(); } };
 require('./figma')(on, helpers);   // Figma 토큰(REST API) — 캡처. writes.js가 요청 완료 때 helpers.figmaAfterDone을 부른다
 require('./writes')(on, helpers);
+require('./selfupdate')(on, helpers);   // 켜 둔 채 업데이트(2026-11-30, 위쪽 메뉴 [지금 업데이트])
 
 module.exports = { helpers, find, routes, testKey, projDir, readProj, keyOf, workKey, azureRefresh, hasAzPat };

@@ -109,6 +109,11 @@ small{font-size:max(12px,.85em)}
 .appnav .badge{font-size:12px;font-weight:600;line-height:1.4;padding:2px 9px;border-radius:999px;background:var(--nav-chip);border:1px solid var(--nav-line);color:var(--nav-ink2);white-space:nowrap}
 .appnav .badge.on{background:var(--nav-ok-soft);color:var(--nav-ok);border-color:transparent}
 .appnav .badge.off{background:var(--nav-red-soft);color:var(--nav-red);border-color:transparent}
+/* 켜 둔 채 업데이트(2026-11-30): 새 버전이 있으면 버전 옆에 [업데이트] 버튼. 누를 때만 업데이트한다 */
+.appnav .appnav-upd{cursor:pointer;font:inherit;font-size:12px;font-weight:700;background:var(--nav-accent);color:#fff;border-color:transparent}
+.appnav .appnav-upd:hover{filter:brightness(1.08)}
+.appnav .appnav-upd:disabled{opacity:.6;cursor:progress}
+.appnav .appnav-upd:focus-visible{outline:2px solid var(--nav-accent);outline-offset:2px}
 .appnav .badge.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}   /* 작업 데이터 0.9GB 넘음(1GB부터 .off) */
 /* Claude 사용 한도: 배경에 사용률 막대, 80% 이상 주황 · 95% 이상 빨강, 오래된 값은 흐리게 */
 .appnav .appnav-usage{position:relative;overflow:hidden;cursor:help;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}

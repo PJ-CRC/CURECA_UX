@@ -42,6 +42,50 @@
     } catch(x){}
   }).catch(function(){});
 
+  /* ── 켜 둔 채 업데이트(2026-11-30): 새 버전이 있으면 버전 옆에 [업데이트 vX] 버튼. 누를 때만 업데이트(서버가 파일을 바꾸고 다시 뜬다).
+        확인은 서버가 10분에 한 번만 실제로 한다(GET /api/update). 열린 화면은 저절로 새로고침하지 않고 끝나면 「새로고침」 알림 ── */
+  var updEl = null, updBusy = false;
+  function note(text, btn){
+    var t = document.getElementById('wbUpdNote');
+    if (!t) { t = document.createElement('div'); t.id = 'wbUpdNote'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#14171c;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25)'; document.body.appendChild(t); }
+    t.textContent = text;
+    if (btn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = '새로고침'; b.style.cssText = 'font:inherit;font-weight:700;background:#fff;color:#14171c;border:0;border-radius:7px;padding:4px 12px;cursor:pointer'; b.onclick = function(){ location.reload(); }; t.appendChild(b); }
+    return t;
+  }
+  function ask(msg){ return window.WB && WB.confirm ? WB.confirm(msg, { ok: '지금 업데이트' }) : Promise.resolve(window.confirm(msg)); }
+  function say(msg){ return window.WB && WB.alert ? WB.alert(msg) : (window.alert(msg), Promise.resolve()); }
+  function drawUpd(u){
+    var right = nav.querySelector('.appnav-right'); if (!right) return;
+    if (!u || u.dev || !u.available) { if (updEl) { updEl.remove(); updEl = null; } return; }
+    if (!updEl) { updEl = document.createElement('button'); updEl.type = 'button'; updEl.className = 'badge appnav-upd'; var v = right.querySelector('.appnav-ver'); right.insertBefore(updEl, v ? v.nextSibling : right.firstChild); updEl.onclick = applyUpd; }
+    updEl.textContent = '업데이트' + (u.latest ? ' v' + u.latest : '');
+    updEl.title = (u.latest ? '새 버전(v' + u.latest + ')이 있습니다. ' : '새 버전이 있습니다. ') + '누르면 지금 업데이트합니다(서버가 몇 초 다시 뜸).' + (u.busy ? '\n지금은 ' + u.busy : '');
+    updEl._u = u;
+  }
+  function checkUpd(force){ if (updBusy) return; fetch('/api/update' + (force ? '?force=1' : ''), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(drawUpd).catch(function(){}); }
+  function applyUpd(){
+    var u = (updEl && updEl._u) || {};
+    ask('지금 업데이트할까요? (v' + (u.current || '') + ' → ' + (u.latest ? 'v' + u.latest : '새 버전') + ')\n\n· 프로그램 파일을 바꾸고 서버를 다시 띄웁니다(몇 초).\n· 그 사이 저장 · 보내기를 누르면 실패할 수 있어 다시 눌러야 합니다.\n· 열린 화면은 끝난 뒤 새로고침하면 반영됩니다.').then(function(ok){
+      if (!ok) return;
+      updBusy = true; if (updEl) { updEl.disabled = true; updEl.textContent = '업데이트 중…'; }
+      note('업데이트하는 중입니다…');
+      fetch('/api/update', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'apply' }) })
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if (j.error) throw new Error(j.error);
+          if (!j.updated) { updBusy = false; note(j.message || '이미 최신 버전입니다.'); setTimeout(function(){ var t = document.getElementById('wbUpdNote'); if (t) t.remove(); }, 5000); checkUpd(true); return; }
+          if (!j.relaunch) { note(j.message); return; }
+          note('새 버전(v' + j.to + ') 파일을 받았습니다. 서버를 다시 띄우는 중…');
+          // 새 서버가 새 버전으로 응답할 때까지 기다린다(최대 60초)
+          var n = 0, wait = function(){ n++; fetch('/VERSION', { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(v){ if (String(v).trim() === j.to) { if (updEl) { updEl.remove(); updEl = null; } note('업데이트했습니다 (v' + j.to + ').', true); } else if (n < 60) setTimeout(wait, 1000); else note('서버가 아직 다시 뜨지 않았습니다. 잠시 뒤 새로고침하거나 Figma AI Run을 다시 실행해 주세요.', true); }).catch(function(){ if (n < 60) setTimeout(wait, 1000); }); };
+          setTimeout(wait, 1500);
+        })
+        .catch(function(e){ updBusy = false; var t = document.getElementById('wbUpdNote'); if (t) t.remove(); if (updEl) { updEl.disabled = false; drawUpd(updEl._u); } say(e.message || '업데이트하지 못했습니다.'); });
+    });
+  }
+  setTimeout(function(){ checkUpd(false); }, 1500);
+  setInterval(function(){ checkUpd(false); }, 10 * 60 * 1000);
+
   /* ── Claude 사용 한도 (이 PC 작업자 본인) ── */
   var usage = null, usageEl = null;
   var LABEL = { '5-hour limit': '5시간 한도', 'Weekly · all models': '주간 (전체 모델)' };

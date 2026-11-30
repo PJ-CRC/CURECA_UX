@@ -518,7 +518,8 @@ async function main() {
     return 'time';
   };
   while (true) {
-    if (exists(STOP)) { try { fs.rmSync(STOP, { force: true }); } catch (e) {} await stopSession('중지'); save('stopped', '중지됨'); log('중지'); process.exit(0); }
+    // 중지 이유(2026-11-30): 중지 파일 내용 「update …」 = 서버가 업데이트로 끄고 곧 다시 켬, 「person …」 = 사람이 [중지]. 예전 서버(날짜만)는 이유 없음
+    if (exists(STOP)) { let why = ''; try { const c = String(fs.readFileSync(STOP, 'utf8') || ''); why = /^update/.test(c) ? '업데이트' : /^person/.test(c) ? '사람' : ''; fs.rmSync(STOP, { force: true }); } catch (e) {} await stopSession('중지'); save('stopped', why === '업데이트' ? '중지됨 (업데이트로 새 코드로 다시 켜는 중)' : why === '사람' ? '중지됨 (사람이 [중지])' : '중지됨'); log('중지' + (why ? ' (' + why + ')' : '')); process.exit(0); }
     if (Date.now() >= nextUsage && Ready !== false) { nextUsage = Date.now() + USAGE_MIN * 60000; await probeUsage(); }
     if (exists(RENEW)) { try { fs.rmSync(RENEW, { force: true }); } catch (e) {} await stopSession('로그인 · Figma 연결 창을 열어 새로 띄움'); Ready = null; nextCheck = 0; }
     if (S && S.ended) await stopSession('세션이 끝나 있음');

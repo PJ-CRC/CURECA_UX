@@ -17,7 +17,7 @@ const HEARTBEAT = 10 * 60 * 1000, DAYS = 7, CAP = 300, TAIL = 2 * 1024 * 1024;
 // 기록 한 줄이 「끊김 · 오류 · 시작 · 중지」면 {kind, text}. 평소 일(처리 시작 · 정상 세션 종료 · 한도 확인)은 빼고 처리 차례는 turns로 따로 본다
 function classify(t) {
   if (/^시작 \(Node pid/.test(t)) return { kind: 'start', text: '감시 시작' };
-  if (/^중지$/.test(t)) return { kind: 'stop', text: '감시 중지' };
+  if (/^중지(?: \((업데이트|사람)\))?$/.test(t)) { const w = /\((업데이트|사람)\)/.exec(t); return { kind: 'stop', text: '감시 중지' + (w ? ' (' + w[1] + ')' : '') }; }   // 이유는 2026-11-30부터
   if (/^세션 종료 \(/.test(t)) {
     if (/처리 끝|분 쉼|질문 답을|다른 요청이 와서|로그인 · Figma 연결 창|사용 한도\)|^세션 종료 \(중지\)/.test(t)) return null;   // 사용 한도는 「사용 한도 — …」 줄로 따로 남음
     return { kind: /사람이 멈춤/.test(t) ? 'stop' : 'error', text: t };
