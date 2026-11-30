@@ -2,8 +2,8 @@
   "id": "daye_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-11-30T20:03:06+09:00",
+  "status": "진행 중",
+  "at": "2026-11-30T20:03:41+09:00",
   "createdAt": "2026-11-30T19:38:14+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,24 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "quick start 옮겨줘\n이전 작업물: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-95160 (Quick Start_asis 페이지)\n(Claude 앱 대화에서 받은 요청을 Workbench 요청으로 등록)",
-  "note": "케이스 3 · 2단계 · 20261130-정다예-quick-start — 2단계를 마쳤습니다. 3단계로 넘어갈지만 골라 주세요.\n\n**[반영함] Q14 대신 정책서에 바로 반영 (요청자 요청, Claude 앱 대화)**\n- POL-SMP-007 규칙 2 · consumable-storage 규칙 3에 「Consumable Trolley가 도킹되지 않았거나, 도킹했는데 읽은 Consumable 데이터가 없음」을 더함 (DS-0023)\n- DS-0023 반영 칸 · Run 작업 기록 「5단계 반영」에 적음 (Run 5단계에서 다시 넣지 않음)\n- LI-QUK #0은 정책서대로 그림 (C2)\n\n**[질문 대기] 답해 주실 것**\nQ15 3단계(화면 설계)로 넘어갈까요?\n  - 넘어감 (추천)\n  - 멈춤\n\n규칙 점검: 다르게 한 것 — DS-0023을 Run 작업 완료 전에 정책서에 반영 (요청자 요청, 헌법 4조 순서와 다름)\n작업 기준: basis 2026-11-30 19:40 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 3단계 · 20261130-정다예-quick-start — Q15 넘어감(Claude 앱 대화), 3단계 문서 읽는 중\n\n작업 기준: basis 2026-11-30 19:40 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "[2단계] 3단계로 넘어갈까요? (Q15)",
-    "options": [
-      {
-        "label": "넘어감"
-      },
-      {
-        "label": "멈춤"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-11-30T19:48:38+09:00",
