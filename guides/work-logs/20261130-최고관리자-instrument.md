@@ -395,6 +395,67 @@ started: 2026-11-30
 ## 언어셋
 <!-- 4단계 절차 4번. 틀은 flow/4-revise-verify.md "언어셋 틀" -->
 
+대조: `projects/etCQFF3CTf1EA6C79d4BBf/tools/langcheck.js` (2026-11-30, 화면 7개 표 245줄). 화면 MD 표의 Language ID는 대조 `있음`인 줄만 채움(`변경` 줄 · 새로 넣을 글자 · 공통 ID는 비움). 공통 글자 규칙으로 훑어 화면이 규칙과 다른 글자는 없음.
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 변경 | TI-INS-02-T · LI-INS-02-T 화면 6 | LID-INS-052 | Waste Status → Waste Bin/Bottle Status | O | 있음 (LID-IVT-010) |
+| 변경 | LI-INS-01-P 화면 3 · 케이스 Case 5-1 · 6-1 | LID-INS-014 | Unlock all doors → Unlock All Doors (표기 규칙) | O | 있음 (LID-INS-014, 표기만 다름) |
+| 변경 | TI-INS-02-T · LI-INS-02-T 화면 5 · 디스크립션 1 · 7 | LID-INS-054 | No item → No item. (표기 규칙) | O | 있음 (LID-INS-054, 표기만 다름) |
+| 변경 (확인 필요) | LI-INS-01-P 화면 2-6 · 2-7 · 케이스 Case 3-4 · 5-1 · 6-1 | | * Close the door and press the 'Lock' button to resume the module → Close the door and press the 'Lock' button to resume the module. | O | 비슷한 글자 있음 (LID-INS-039, 앞 `* ` · 마침표만 다름) → 요청자 확인 11 |
+| 신규 | TI-INS-01-T · LI-INS-01-T 화면 2 (C18 `Dignosctics` → ) | LID-INS-002 | Diagnostics (Dx) System | - (장비 구분 이름, DB 번역 `-`) | 있음 (LID-INS-002) |
+| 신규 | TI-INS-01-T · LI-INS-01-T 화면 3-2 (C18 `Enablde` → ) · TI-INS-02-01-P 표 머리 (C26 `Enable` → , `Enable`은 라디오에 남음) | LID-INS-003 | Enabled | O | 있음 (LID-INS-003) |
+| 신규 | TI-INS-01-T · LI-INS-01-T 화면 1 · 4-1, TI-INS-02-T · LI-INS-02-T Tab (C15 `HT Extraction` · C16 `Ht Extraction` → ) | LID-EVT-051 | High-throughput Extraction | - (Module 이름, 미번역) | 있음 (LID-EVT-051) |
+| 신규 | TI-INS-02-T · LI-INS-02-T 화면 6 (C13 `Liquid Waste Bottle(Upper)` → ) | LID-IVT-116 | Liquid Waste Bottle (Upper) | - (Unit 이름, 미번역) | 있음 (LID-IVT-116) |
+| 신규 | TI-INS-02-T · LI-INS-02-T 화면 6 · 케이스 Case 1-2 (C14 `Film Waste Bin (Upper)` → , 옛 글자는 다른 Module 줄에 남음) | LID-IVT-066 | Waste Bin | - (Unit 이름, 미번역) | 있음 (LID-IVT-066) |
+| 신규 | LI-INS-02-T 화면 제목 (C20 `Instruments` → ) | LID-EVT-005 | Instrument | O | 있음 (LID-EVT-005) |
+| 신규 | TI-INS-02-01-P 화면 3 (C24 `Cancle` → ) | LID-STN-021 | Cancel | O | 있음 (LID-STN-021) |
+| 신규 | LI-INS-01-P 케이스 Case 3-2 · 4-1 (C52) | | Unlock the door? | O | 없음 |
+| 신규 | LI-INS-01-P 케이스 Case 3-2 · 4-1 (C52 `Continue` → ) | LID-RUN-011 | OK | O | 있음 (LID-RUN-011) |
+| 제거 | LI-INS-01-P 디스크립션 2-7 · 케이스 Case 3 · 5 · 6 (C32) | | Cannot unlock while the module is running. | - (제거) | 없음 |
+| 제거 | LI-INS-01-P 케이스 Case 3-2 · 4-1 (C52) | | Do you want to continue? | - (제거) | 없음 |
+| 제거 | LI-INS-01-P 케이스 Case 3-2 · 4-1 (C52) | | Finishing current task, then pausing. | - (제거) | 없음 |
+| 제거 | LI-INS-01-P 케이스 Case 3-2 (C52) | | Once paused, the lock will be released and the door can be opened manually. | - (제거) | 없음 |
+| 제거 | LI-INS-01-P 케이스 Case 4-1 (C52) | | For safety, PCR Setup Module will also pause. | - (제거) | 없음 |
+| 제거 | LI-INS-01-P 케이스 Case 4-1 (C52) | | Lock will release and door can be opened. | - (제거) | 없음 |
+| 제거 | LI-INS-01-P 케이스 Case 3-2 · 4-1 (C52) | | Continue | - (제거) | 없음 |
+| 제거 | LI-INS-01-P 화면 2-7 · 케이스 Case 6-1 (C53, 2-6과 같은 글로) | | Close the door, then press Lock to lock it. | - (제거) | 없음 |
+| 제거 | LI-INS-01-P 케이스 Case 3-4 · 5-1 (C53) | | Close the door and press Lock. The module will resume once locked. | - (제거) | 없음 |
+| 확인 필요 | TI-INS-01-T · LI-INS-01-T 화면 2 (바뀌지 않음) | | Sample Preparation (Prep) System | O | 비슷한 글자 있음 (LID-INS-001 `Sample Pre-treatment (Prep) System`, 단어 다름) → 요청자 확인 12 |
+| DB 맞춤 (CID 추가) | TI-INS-01-T · LI-INS-01-T | LID-EVT-048 · LID-EVT-049 · LID-EVT-050 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 · LID-INS-016 · LID-RUN-009 · LID-INS-018 (L은 LID-INS-007 더함) | 10개 (L 11개) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-INS-01-P | LID-EVT-048 · LID-EVT-053 · LID-EVT-050 · LID-EVT-049 · LID-DAS-023 · LID-DAS-022 · LID-EVT-037 · LID-STN-021 · LID-RUN-011 | 9개 | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-INS-02-T · LI-INS-02-T | LID-EVT-048 · LID-EVT-049 · LID-EVT-050 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 · LID-IVT-069 · LID-IVT-117 · LID-IVT-147 · LID-IVT-148 (L은 LID-INS-030 · LID-INS-031 · LID-INS-013 · LID-INS-053 더함) · 공통 LID-COM-TRM-049 · 050 · 051 | 14개 (L 18개) | DB 그대로 | 있음 · 공통에 있음 |
+| DB 맞춤 (CID 추가) | TI-INS-02-01-P · LI-INS-02-01-P | LID-EVT-048 · LID-EVT-049 · LID-EVT-050 · LID-EVT-051 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 · LID-INS-017 · LID-INS-019 · LID-STA-057 · LID-STA-058 · LID-STA-059 · LID-INF-010 (T는 LID-EVT-058 · LID-EVT-059 · LID-EVT-060 · 공통 LID-COM-TRM-028, L은 LID-INF-011 · LID-INS-003) | T 18개 · L 16개 | DB 그대로 | 있음 · 공통에 있음 |
+| DB 맞춤 (추가) | TI-INS-01-T · LI-INS-01-T 화면 3-4 | | View All | O | 없음 |
+| DB 맞춤 (추가) | LI-INS-01-P 화면 2-2 · 케이스 Case 5-1 | | Door (Left) | - (Unit 이름, Door (Upper) 등과 같이 미번역) | 없음 |
+| DB 맞춤 (추가) | LI-INS-01-P 화면 2-2 · 케이스 Case 5-1 | | Door (Right) | - (Unit 이름, 미번역) | 없음 |
+| DB 맞춤 (추가) | TI-INS-02-T · LI-INS-02-T 화면 3 | | Lock Status | O | 없음 |
+| DB 맞춤 (추가) | TI-INS-02-T · LI-INS-02-T 화면 5 | | Current Temp | O | 없음 |
+| DB 맞춤 (추가) | LI-INS-01-P 케이스 Case 7-1 (Alert_048) | | Please close the door. | O | 없음 |
+| DB 맞춤 (추가) | LI-INS-01-P 케이스 Case 7-1 (Alert_048) | | The door is open. | O | 없음 |
+| DB 맞춤 (추가) | LI-INS-01-P 케이스 Case 7-1 (Alert_048) | | Close the door, then press Lock again. | O | 없음 |
+| DB 맞춤 (제거) | TI-INS-01-T · LI-INS-01-T (DB 비고: Door · Unlock, L은 Door Status 툴팁 - asis에서 취소선) | LID-INS-011 · LID-INS-013 (L은 LID-INS-042 더함) | Door · Unlock (L: Shows door open/close status and provides an Unlock function to open the module door) | - (제거) | 있음 |
+| DB 맞춤 (제거) | LI-INS-01-P (아이콘으로만 보이는 Lock 상태, 쓰지 않는 개수 글, Material Setup Door 안내 줄) | LID-INS-030 · LID-INS-031 · LID-STN-006 · LID-MAS-149 · LID-MAS-420 · LID-MAS-421 · LID-MAS-422 · LID-MAS-150 · LID-MAS-443 · LID-MAS-444 | Locked · Unlocked · Items · QR 안내 · Empty Waste Bin 등 10개 | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-INS-02-T · LI-INS-02-T (상태값 · Storage Type 값처럼 예시 화면에 없는 글자) | LID-INS-032 · LID-INS-033 · LID-DAS-030 · LID-DAS-031 · LID-EVT-038 · LID-INS-024 · LID-INS-025 · LID-INS-026 · LID-INS-019 · LID-INS-004 · LID-DAS-022 · LID-EVT-042 (T는 LID-INS-031 더함) | Docked · Undocked · Full · Almost Full · Warning · RT · Refrigerator · Temp · Error Rate · Disabled · Ready · Open (T: Unlocked) | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-INS-02-01-P · LI-INS-02-01-P (Toast · Alert 문구, L에 없는 라디오) | T: LID-INS-048 / L: LID-INS-046 · LID-INS-049 · LID-INS-050 | T: Changes saved. / L: Enable · This module is not installed on the system. · Data retrieval failed. Check connection and retry. | - (제거) | 있음 |
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Unlock the door? | txt | Door entsperren? | Destravar a door? | ¿Desbloquear la door? | Sbloccare la door? | Déverrouiller la door ? | AI 번역 | FR |
+| View All | btn | Alle anzeigen | Ver tudo | Ver todo | Visualizza tutto | Tout afficher | AI 번역 | IT |
+| Door (Left) | txt | - | - | - | - | - | AI 번역 | - |
+| Door (Right) | txt | - | - | - | - | - | AI 번역 | - |
+| Lock Status | txt | Sperrstatus | Estado de Bloqueio | Estado de Bloqueo | Stato Blocco | État de verrouillage | AI 번역 | FR |
+| Current Temp | txt | Aktuelle Temp. | Temp. Atual | Temp. Actual | Temp. Attuale | Temp. actuelle | AI 번역 | DE |
+| Please close the door. | txt | Bitte schließen Sie die Door. | Feche a door. | Cierre la door. | Chiudi la door. | Veuillez fermer la door. | AI 번역 | DE |
+| The door is open. | txt | Die Door ist offen. | A door está aberta. | La door está abierta. | La door è aperta. | La door est ouverte. | AI 번역 | ES |
+| Close the door, then press Lock again. | txt | Schließen Sie die Door und drücken Sie dann erneut „Sperren“. | Feche a door e prima novamente 'Bloquear'. | Cierre la door y vuelva a pulsar 'Bloquear'. | Chiudi la door e premi di nuovo 'Blocca'. | Fermez la door, puis appuyez à nouveau sur « Verrouiller ». | AI 번역 | DE |
+
+- 번역 표기는 같은 메뉴 줄(LID-INS-041 · LID-INS-039 · LID-INS-053)대로 `door`는 영어로 두고 Lock 버튼은 각 언어의 버튼 이름으로 씀
+- C11 `STAT Storage`는 디스크립션 5의 Unit 목록에만 있고 예시 화면(Storage 표 `No item.`)에 없어 화면 표기 글자가 아님. C42 `Sample Pre-treatment (1) → Sample Storage (1)`은 두 이름 모두 표에 있어 바뀐 글자가 없음
+
 ## 요청자 확인
 <!-- 요청자에게 물은 것을 모두 한 줄씩 적음. 줄은 지우지 않음 -->
 
