@@ -119,7 +119,7 @@
 | LI-IVT-01-T-R05 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 3-4 "Waste Status Icon" | Waste Bin/Bottle Status Icon | `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-01-T-R06 | Inventory | Inventory Summary (LI-IVT-01-T) | 점검 발견 | 1-7 툴팁 취소선이 L-IOS에만 있음 | TI-IVT-01-T와 같은 현재 문구로 맞춤 | TI-IVT-01-T 반영 대기 목록 6 | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-01-T-R07 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 번호 2 없음, 0 "사용여부가 '사용'인 모듈" | 번호 정리, Enabled인 Module | POL-EQP-009 | 작업 중 (20261130-최고관리자-inventory) |
-| LI-IVT-01-T-R08 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | IA "짝 화면 동일"이 비어 있으나 화면은 같음 | IA 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
+| LI-IVT-01-T-R08 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | IA "짝 화면 동일"이 비어 있으나 화면은 같음 | IA `LI-IVT-01-T` 줄의 짝 화면 동일을 Y로 (1단계 요청자 답, 2026-11-30) | `ia/ia-screens.csv` | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-02-T-R01 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | Tab 이름 "Reagent" | Reagents | IA | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-02-T-R02 | Inventory | Inventory Overview (LI-IVT-02-T) | 점검 발견 | 1-2 "데이트 업데이트", 1-3 "차감되지 않는며" | 데이터 업데이트, 차감되지 않으며 | 오타 | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-02-T-R03 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | 0 "사용여부가 '사용'인 모듈", 1-1 "투입 트롤리", "회수 트롤리", "검체" | Enabled인 Module, Inbound Trolley, Outbound Trolley, Sample | POL-EQP-009, `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
