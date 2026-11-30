@@ -49,7 +49,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 **1-2  잠금 해제 잔여 시간 표시**
 - 정의
   - 계정 잠금 해제까지 남은 시간 및 진행 상태 시각화
-- 고정 타이틀 : Time remaining until unlock
+- 고정 타이틀 : <span style="color:red">Time Remaining Until Unlock</span>
 - 시간 표시 : 5분 기준으로 잔여 시간을 역산하여 노출
 - 시각화 : 전체 차단 시간 대비 잔여 시간을 프로그레스 바 형태로 노출
 - 정책 참고 : POL-ACC-007
@@ -84,6 +84,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 | --- | --- | --- |
 | Account Locked | 화면 1-1 | |
 | For security purposes, your account has been temporarily locked after 10 failed login attempts. | 화면 1-1 | |
-| Time remaining until unlock | 화면 1-2 | |
+| Time Remaining Until Unlock | 화면 1-2 | |
 | You can try logging in again once the lock is released. | 화면 1-3 | |
 | Ok | 화면 3 | |

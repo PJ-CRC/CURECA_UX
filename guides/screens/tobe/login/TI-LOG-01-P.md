@@ -116,7 +116,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 | --- | --- | --- | --- |
 | Case 1 | New Password 입력값 · 오류 문구 | •••••••• · Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 기존 원본 TI-LOG-01-P/Case `3538:12136` |
 | Case 2 | Confirm New Password 입력값 · 오류 문구 | •••••••• · Passwords do not match. | 기존 원본 TI-LOG-01-P/Case `3538:12161` |
-| Case 3 | Tooltip 글 | Password rules / 8–64 characters are allowed / Letters (A-Z, a-z), numbers (0-9), and special characters are allowed / Case-sensitive | 기존 원본 TI-LOG-01-P/Case `3538:12109` |
+| Case 3 | Tooltip 글 | Password Rules / 8–64 characters are allowed. / Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. / Case-sensitive. | 기존 원본 TI-LOG-01-P/Case `3538:12109` |
 
 ## 화면 표기 글자
 
@@ -132,7 +132,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 | Save | 화면 2 · 케이스 Case 1 · Case 2 | |
 | Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 1 | |
 | Passwords do not match. | 케이스 Case 2 | |
-| Password rules | 케이스 Case 3 | |
-| 8–64 characters are allowed | 케이스 Case 3 | |
-| Letters (A-Z, a-z), numbers (0-9), and special characters are allowed | 케이스 Case 3 | |
-| Case-sensitive | 케이스 Case 3 | |
+| Password Rules | 케이스 Case 3 | |
+| 8–64 characters are allowed. | 케이스 Case 3 | |
+| Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. | 케이스 Case 3 | |
+| Case-sensitive. | 케이스 Case 3 | |
