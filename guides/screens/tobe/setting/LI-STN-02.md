@@ -238,7 +238,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | {n} min | 화면 2-1 (n = 60) | |
 | *Automatically logs out after a period of inactivity. | 화면 2 안내 문구 · 디스크립션 2 | LID-STN-174 |
 | Export / Import Location | 화면 3 | |
-| Path | 화면 3-1 | |
+| Path: | 화면 3-1 | |
 | *Please configure a network location for importing and exporting files. Saving to local drives (such as C: or D:) is not recommended. | 화면 3 안내 문구 | |
 | Save | 화면 7 · 케이스 Case 1-1 · 1-2 | |
 | Log Management | 화면 6 | |
