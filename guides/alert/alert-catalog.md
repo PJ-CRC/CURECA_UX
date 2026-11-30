@@ -1,6 +1,6 @@
 # Alert·안내 카탈로그
 
-> 상태: v0.4 (2026-11-30). 최신 기준: UX AI TEST 파일의 **Alert / Confirm 페이지**(`3837:3956`, Revision V2.1.17, 2026-11-13). 예전 출처는 Alert 관리 페이지 [2-1. CURECA 기획팀 공유용 Part.2 > Alert / Confirm](https://www.figma.com/design/YJGJKb3YUu0iwGdMq0myjS/2-1.-CURECA_%EA%B8%B0%ED%9A%8D%ED%8C%80-%EA%B3%B5%EC%9C%A0%EC%9A%A9-Part.2-?node-id=317-95954)(V2.1.14, 2026-10-30)입니다. 데이터: [alert-catalog.csv](alert-catalog.csv)
+> 상태: v0.5 (2026-11-30). 최신 기준: UX AI TEST 파일의 **Alert / Confirm 페이지**(`3837:3956`, Revision V2.1.17, 2026-11-13). 예전 출처는 Alert 관리 페이지 [2-1. CURECA 기획팀 공유용 Part.2 > Alert / Confirm](https://www.figma.com/design/YJGJKb3YUu0iwGdMq0myjS/2-1.-CURECA_%EA%B8%B0%ED%9A%8D%ED%8C%80-%EA%B3%B5%EC%9C%A0%EC%9A%A9-Part.2-?node-id=317-95954)(V2.1.14, 2026-10-30)입니다. 데이터: [alert-catalog.csv](alert-catalog.csv)
 
 사용자가 실수할 수 있는 지점에 정책에 정의된 안내와 Alert이 있는지 점검하는 기준 자료입니다(헌법 8조). 문구의 원본은 Alert / Confirm 페이지이며, 이 카탈로그는 그 내용을 옮기고 화면과 맞춰 본 결과입니다.
 
@@ -89,8 +89,10 @@
 
 ## 7. MS 카탈로그 갱신 (2026-11-30)
 
-관리 페이지의 Alert-ms · Confirm-ms 섹션은 V2.1.17 이전 전체 목록을 원래 번호(`Alert_###`)로 보관한 것이라, [alert-catalog-ms.csv](alert-catalog-ms.csv)(`MS_` 번호)와 번호가 직접 이어지지 않습니다. MS 쪽에서 의도적으로 고친 문구(2026-11-03 사용자 답변, Remove 용어 등)를 되돌리지 않도록 덮어쓰지 않고 아래처럼 반영했습니다.
+관리 페이지의 Alert-ms · Confirm-ms 섹션은 V2.1.17 이전 전체 목록을 원래 번호(`Alert_###`)로 보관한 것이라 [alert-catalog-ms.csv](alert-catalog-ms.csv)(`MS_` 번호)와 번호가 직접 이어지지 않습니다. 사용자 요청(2026-11-30)으로 **Figma 문구를 기준**으로 MS 카탈로그를 맞췄습니다.
 
-- **행 추가 (관리 페이지에만 있던 것):** MS_Alert_034 ~ 041, MS_Confirm_025, 026 (10행). 중복 스캔 문구는 관리 페이지의 문법 오류를 정정해 옮겼습니다.
-- **문구가 다른 행 (11행):** 관리 페이지 문구를 「확인할 점」에 적고 본문은 그대로 둠 (MS_Alert_001, 002, 005, 031, 033, MS_Confirm_018 ~ 023).
+- **행 추가:** MS_Alert_034 ~ 041, MS_Confirm_025, 026 (10행).
+- **문구를 Figma 기준으로 바꾼 행 (16행):** MS_Alert_001, 002, 005, 031, 033, 034 ~ 037, MS_Confirm_018 ~ 023, 025. 바꾸기 전 문구는 각 행의 「확인할 점」에 적혀 있습니다.
+- Figma 문구의 문법 오류(`a already scanned`, `the All sections`)는 그대로 옮기고 「확인할 점」에 표시했습니다. Figma 문구가 글자 규칙과 다른 곳(마침표 · 대소문자)은 규칙을 적용한 문구로 적었습니다.
+- Figma의 Alert-ms · Confirm-ms 섹션에는 글자 규칙을 아직 적용하지 않았습니다(작업 페이지가 Alert / Confirm일 때 적용).
 - MS 카탈로그 총 67행 (MS_Alert 41, MS_Confirm 26).
