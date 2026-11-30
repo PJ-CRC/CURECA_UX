@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 설계 시작 (`flow/3-design.md` · `flow/3-design-case3.md` 처음부터)
+이어서 작업할 곳: 3단계 · 화면 MD(TI-STN-02 · LI-STN-02) 다 씀, 카탈로그 고침(Toast_003 · Confirm_009). Figma 그리기부터 (자리 잡기 → T → Case 없음 → L 복제 · Case 1) (다시 읽을 곳: 3단계 `flow/3-design.md` 절차 2 · 공통 3 · 공통 4 · 공통 5 · 하지 않는 것 · 마침 점검, `flow/3-design-case3.md` 3-4 · 공통 규칙에서 케이스 3만 다른 것 · 마침 점검 (케이스 3), `reference-rules/description.md` 5절 · 7절 / 작업 기록 "요건 목록" 요건 1 · "설계" · "질문 대기" · "변경 확인" / 화면 MD `screens/tobe/setting/TI-STN-02.md` · `LI-STN-02.md`)
 
 ## 요청
 
@@ -92,7 +92,7 @@ started: 2026-11-30
 | 5 | 5. 대상 화면에서 찾은 고칠 점: `경로를 직접 입력도 또는` → `경로를 직접 입력 또는` (오타) | LI-STN-02 #3-1 | 3단계 | |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: `Session Timeout설정` → `Session Timeout 설정` (띄어쓰기) | TI-STN-02 · LI-STN-02 #2-1 | 3단계 | |
 | 7 | 5. 대상 화면에서 찾은 고칠 점: T-IOS #6-2에 T 동작(윈도우 탐색기)과 L 동작(경로 저장 · USB 저장 팝업)이 섞여 있음, L-IOS #6-2도 T-IOS 동작을 함께 적음. 요청자 답(요청자 확인 2): T-IOS는 웹 브라우저 다운로드로 바로 내려받음, L-IOS는 저장 공통 팝업(COMM-5-j(4/4))을 띄움 → L-IOS #6-2에서 T-IOS 동작을 지움 | TI-STN-02 · LI-STN-02 #6-2 | 3단계 | 요청자 답 (요청자 확인 2), C3 · C4 |
-| 8 | 5. 대상 화면에서 찾은 고칠 점: Alert 카탈로그 Confirm_009 사용 화면에 TI-STN-02가 있으나 T-IOS에는 Export / Import Location이 없음 (2단계에서 찾음) | TI-STN-02, `alert/alert-catalog.csv` Confirm_009 | 3단계 | 3단계로 (카탈로그 사용 화면 정리) |
+| 8 | 5. 대상 화면에서 찾은 고칠 점: Alert 카탈로그 Confirm_009 사용 화면에 TI-STN-02가 있으나 T-IOS에는 Export / Import Location이 없음 (2단계에서 찾음) | TI-STN-02, `alert/alert-catalog.csv` Confirm_009 | 3단계 | 근거로 풀림 (카탈로그 사용 화면에서 TI-STN-02 뺌, 3단계) |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -198,6 +198,24 @@ started: 2026-11-30
 
 ## 설계
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| System Setting (TI-STN-02 / LI-STN-02) | 3 | 1 | | | |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| Save Toast 코드 (기존 디스크립션에 문구만) | Toast 카탈로그에 없어 Toast_003 새 줄 (`flow/3-design-case3.md` 3-2 "없음") |
+
+### 찾은 것
+- 화면 MD: 2026-11-30 TI-STN-02 · LI-STN-02 To-Be 화면 MD를 asis에서 새로 씀(3-2). 번호는 asis 그대로(TI 0 · 2 · 2-1 · 6 · 6-1 · 6-2 · 7 · 7-1, LI 0 ~ 3-2 · 6 ~ 7-3), TI 1 Language(제거된 요소)는 지움(C9)
+- 규칙에 없어 판단한 곳: asis 화면 MD가 하위 줄 들여쓰기를 잃고 추출돼 있어(모두 1단), 라벨 · 내용 줄로 2단 · 3단을 나눔(내용은 그대로)
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
@@ -222,7 +240,10 @@ started: 2026-11-30
 | C5 | 메뉴 정의 "시스템 설정 및 데이터 백업, 복구, 로그 추출" | "데이터 백업, 복구"를 지움 (POL-SYS-004 규칙 4) | | TI-STN-02 · LI-STN-02 #0 | POL-SYS-004 규칙 4, R01 (요청자 확인 6) | O | - | |
 | C6 | Session Timeout 안내 글이 잠금(lock) 뜻 | 자동 로그아웃 뜻으로 (POL-ACC-008 정의 · 규칙 4) | `*Automatically locks the system after a period of inactivity. → *Automatically logs out after a period of inactivity.` | TI-STN-02 · LI-STN-02 #2 (LID-STN-174) | TI-STN-02-R04 (요청자 확인 8 안 1) | O | O | |
 | C7 | 시간 단위 한국어 "분" | 영어 표기 min | `60 분 → 60 min` | TI-STN-02 · LI-STN-02 #2-1 | TI-STN-02-R06 · LI-STN-02-R05 | O | O | |
-| C8 | 오타 "Languge" | Language | `Languge → Language` | LI-STN-02 #1 (화면 글자 · 제목) | LI-STN-02-R02 (오타) | - (T-IOS는 Language 없음) | - | |
+| C8 | 오타 "Languge" | Language | `Languge → Language` | LI-STN-02 #1 (화면 글자 · 제목) | LI-STN-02-R02 (오타) | - (T-IOS는 Language 없음) | - | 맞음 (오타, 2026-11-30) |
+| C9 | TI-STN-02 1 Language (번호 블록 전체에 취소선, v2.1.17 Profile 팝업으로 옮김) | 제거된 요소 1개 지움 (기존 디스크립션에서 이미 지운 기능) | `Languge → 없음` (기존 원본도 취소선) | TI-STN-02 #0 (사용자 확인 목록 0번 블록, 라벨 없음) | `flow/3-design-case3.md` 3-2 번호 | - (T-IOS만) | - | |
+| C10 | 영역 · 요소 블록에 Common UX 참고 줄이 없음 | 공통 UX 참고 줄 더함 (COMM-5-q · 5-h(1/2) · 5-d · 5-c · 5-u · 5-m(4/4) · 5-t · 5-m(2/4)) | | TI-STN-02 · LI-STN-02 전체 | `flow/3-design.md` 공통 3-3 "공통 UX 참고", description.md 5절 | O | - | 맞음 (Common UX, 2026-11-30) |
+| C11 | 오타 · 띄어쓰기 | `Cureca → CURECA` · `Session Timeout설정 → Session Timeout 설정` · `직접 입력도 또는 → 직접 입력 또는` | | TI-STN-02 · LI-STN-02 #0 · #2-1, LI-STN-02 #3-1 | 오타 (R02, 뒤 단계용 5 · 6) | O | - | 맞음 (오타, 2026-11-30) |
 
 ## 검토 질의
 
@@ -253,4 +274,4 @@ started: 2026-11-30
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 고친 카탈로그 줄: Toast_003 — 새 줄 (`alert/toast-catalog.csv`, TI-STN-02 · LI-STN-02 [Save] 저장 완료) / Confirm_009 — 사용 화면에서 TI-STN-02 뺌 (T-IOS에 Export / Import Location 없음)
