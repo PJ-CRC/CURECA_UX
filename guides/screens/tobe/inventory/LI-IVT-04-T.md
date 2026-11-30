@@ -14,7 +14,7 @@ policies: [POL-INV-001, POL-INV-002, POL-INV-003, POL-INV-004, POL-INV-006, POL-
 basis:         # 화면 기준: 4단계 UX 확정 때 적음
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4827
 ---
 # LI-IVT-04-T Inventory Reagent
 
