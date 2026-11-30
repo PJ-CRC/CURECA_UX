@@ -23,13 +23,13 @@ started: 2026-11-30
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-11-30 | 요청자 확인 (2026-11-30) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5번. 요청자 확인 6(TI-STN-02-R01 · LI-STN-02-R01)과 8(TI-STN-02-R04 문구 안)을 물음(Workbench R003 보류), 답 뒤 반영 대기 상태 고치고 1단계 마침 점검 → 2단계 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · 마침 점검 / 작업 기록 "요청자 확인" · "대상 화면의 반영 대기 항목")
+이어서 작업할 곳: 2단계 · 근거 · 분석 시작 (`flow/2-evidence.md` 처음부터)
 
 ## 요청
 
@@ -97,9 +97,9 @@ started: 2026-11-30
 | 1 | System Setting (LI-STN-02) | LI-STN-02-R02 | Languge, Cureca, Patial Running | Language, CURECA, Partial Running | 반영 (2026-11-30, 요청자 확인 1) |
 | 1 | System Setting (TI-STN-02) | TI-STN-02-R06 | 단위 "분" (한국어) | min 등 영어 표기 | 반영 (2026-11-30, 요청자 확인 1) |
 | 1 | System Setting (LI-STN-02) | LI-STN-02-R05 | 단위 "분" (한국어) | 영어 표기 | 반영 (2026-11-30, 요청자 확인 1) |
-| 2 디스크립션 정리 (Figma 취소선 · 버전 메모 v2.1.03, 디스크립션) | System Setting (TI-STN-02) | TI-STN-02-R01 | 0 "데이터 백업, 복구"와 3~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | |
-| 2 | System Setting (LI-STN-02) | LI-STN-02-R01 | 0 "데이터 백업, 복구"와 4~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | |
-| 2 | System Setting (TI-STN-02) | TI-STN-02-R04 | "Automatically locks the system after a period of inactivity." (디스크립션은 자동 로그아웃) | 로그아웃 뜻으로 문구 정리 | |
+| 2 디스크립션 정리 (Figma 취소선 · 버전 메모 v2.1.03, 디스크립션) | System Setting (TI-STN-02) | TI-STN-02-R01 | 0 "데이터 백업, 복구"와 3~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | 반영 (2026-11-30, 요청자 확인 6) |
+| 2 | System Setting (LI-STN-02) | LI-STN-02-R01 | 0 "데이터 백업, 복구"와 4~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | 반영 (2026-11-30, 요청자 확인 6) |
+| 2 | System Setting (TI-STN-02) | TI-STN-02-R04 | "Automatically locks the system after a period of inactivity." (디스크립션은 자동 로그아웃) | 로그아웃 뜻으로 문구 정리 | 반영 (2026-11-30, 요청자 확인 8: 안 1 `*Automatically logs out after a period of inactivity.`, LI-STN-02 같은 안내 글(LID-STN-174)도 함께 맞춤) |
 | 2 | System Setting (TI-STN-02) | TI-STN-02-R07 | 6-2 "L only ... USB 저장 팝업" (T-IOS 화면에 L-IOS 동작) | T-IOS 동작만 남김 | 반영 (2026-11-30, 요청자 확인 2: T-IOS는 웹 브라우저 다운로드로 바로 내려받음) |
 | 3 정책 반영 (POL-ACC-008, POL-SYS-004 규칙 2) | System Setting (TI-STN-02) | TI-STN-02-R03 | Session Timeout 기본 On/Off가 없음, Ready·Not Initialized일 때만 적용한다는 조건이 없음 | 기본 Off, 장비 통합 상태가 Ready·Not Initialized일 때만 적용 | 반영 (2026-11-30, 요청자 확인 3) |
 | 3 | System Setting (LI-STN-02) | LI-STN-02-R03 | Session Timeout 기본 On/Off, 적용 장비 상태 조건이 없음 | 기본 Off, 장비 통합 상태가 Ready·Not Initialized일 때만 적용 | 반영 (2026-11-30, 요청자 확인 3) |
@@ -138,9 +138,9 @@ started: 2026-11-30
 | 3 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 3 정책 반영 반영 여부 | TI-STN-02-R03 · R09, LI-STN-02-R03 · R09 | | 반영 (2026-11-30) |
 | 4 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 4 Language 7개 언어 반영 여부 (TI-STN-02는 Language를 지운 화면) | TI-STN-02-R10, LI-STN-02-R10 | | L만 반영 · T 제외 (2026-11-30) |
 | 5 | 2026-11-30 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행할지 · 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 (2026-11-30) |
-| 6 | 2026-11-30 | 1단계 · 절차 5 (질문 6, 다시 물음) | 반영 대기 TI-STN-02-R01 · LI-STN-02-R01 (0 메뉴 정의 "데이터 백업, 복구" 지움) 반영 여부 | TI-STN-02-R01, LI-STN-02-R01 | | |
+| 6 | 2026-11-30 | 1단계 · 절차 5 (질문 6, 다시 물음) | 반영 대기 TI-STN-02-R01 · LI-STN-02-R01 (0 메뉴 정의 "데이터 백업, 복구" 지움) 반영 여부 | TI-STN-02-R01, LI-STN-02-R01 | | 반영 (2026-11-30, "모두 추천대로 진행") |
 | 7 | 2026-11-30 | 1단계 · 절차 5 (질문 6, 다시 물음) | 반영 대기 TI-STN-02-R04 (Session Timeout 안내 글을 로그아웃 뜻으로) 반영 여부 | TI-STN-02-R04, LID-STN-174 | | 무슨 문구로 고치는지 물음 (2026-11-30) → 요청자 확인 8로 문구 안을 드리고 다시 물음 |
-| 8 | 2026-11-30 | 1단계 · 절차 5 (질문 6, 다시 물음) | TI-STN-02-R04 문구: 안 1 `*Automatically logs out after a period of inactivity.` / 안 2 `*Automatically logs you out after a period of inactivity.` / 바꾸지 않음 (LID-STN-174 법인 검토 완료 문구 그대로) / 이번엔 안 함. 요청자 확인 6(Q2-1)도 함께 다시 물음 | TI-STN-02 · LI-STN-02 #2 안내 글, LID-STN-174 | | |
+| 8 | 2026-11-30 | 1단계 · 절차 5 (질문 6, 다시 물음) | TI-STN-02-R04 문구: 안 1 `*Automatically logs out after a period of inactivity.` / 안 2 `*Automatically logs you out after a period of inactivity.` / 바꾸지 않음 (LID-STN-174 법인 검토 완료 문구 그대로) / 이번엔 안 함. 요청자 확인 6(Q2-1)도 함께 다시 물음 | TI-STN-02 · LI-STN-02 #2 안내 글, LID-STN-174 | | 안 1 (2026-11-30, "모두 추천대로 진행") |
 
 ## 이 작업의 논의 대상
 

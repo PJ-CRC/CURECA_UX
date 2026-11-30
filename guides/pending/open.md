@@ -731,7 +731,7 @@
 | LI-STN-01-04-R01 | Setting | Analyze Breakpoint (LI-STN-01-04) | 점검 발견 | 오른쪽 패널 CID 칸 "LI-STN-01" | LI-STN-01-04 | Figma 프레임 이름 | 대기 |
 | LI-STN-01-R01 | Setting | Policy Setting (LI-STN-01) | 기준 자료 변경 | 3 Analyze Breakpoint → "LI-STN-01-03" | LI-STN-01-04 (IA) | `ia/ia-screens.csv` | 대기 |
 | LI-STN-01-R02 | Setting | Policy Setting (LI-STN-01) | 기준 자료 변경 | Cost Setting 항목이 L-IOS 화면에도 보임 | Cost Setting은 T-IOS만 (POL-TST-001) | 8월 정책서 Policy 공통 정책 | 대기 |
-| LI-STN-02-R01 | Setting | System Setting (LI-STN-02) | 점검 발견 | 0 "데이터 백업, 복구"와 4~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | Figma 취소선, 버전 메모 v2.1.03 | 대기 |
+| LI-STN-02-R01 | Setting | System Setting (LI-STN-02) | 점검 발견 | 0 "데이터 백업, 복구"와 4~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | Figma 취소선, 버전 메모 v2.1.03 | 작업 중 (20261130-서보경-system-setting) |
 | LI-STN-02-R02 | Setting | System Setting (LI-STN-02) | 점검 발견 | Languge, Cureca, Patial Running | Language, CURECA, Partial Running | 오타 | 작업 중 (20261130-서보경-system-setting) |
 | LI-STN-02-R03 | Setting | System Setting (LI-STN-02) | 기준 자료 변경 | Session Timeout 기본 On/Off, 적용 장비 상태 조건이 없음 | 기본 Off, 장비 통합 상태가 Ready·Not Initialized일 때만 적용 | POL-ACC-008 | 작업 중 (20261130-서보경-system-setting) |
 | LI-STN-02-R05 | Setting | System Setting (LI-STN-02) | 점검 발견 | 단위 "분" (한국어) | 영어 표기 | `old-rules/language-set.md` | 작업 중 (20261130-서보경-system-setting) |
@@ -756,10 +756,10 @@
 | TI-STN-01-R04 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 6-2 Allow Protocol Changes Before Test의 뜻이 디스크립션에 없음 | Run 준비의 Check Test Protocol 단계 표시 여부임을 디스크립션에 넣음 | POL-TST-001 규칙 8 | 대기 |
 | TI-STN-01-R05 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 7·8 "Service 계정" | User Type이 Service일 때만 (POL-ACC-001) | `glossary/terms.csv` | 대기 |
 | TI-STN-01-R06 | Setting | Policy Setting (TI-STN-01) | 점검 발견 | 작성자 "BREX", Ver 2.0이나 버전 메모 v2.1.14 있음 | 화면 정보 Ver를 최신으로 | Figma | 대기 |
-| TI-STN-02-R01 | Setting | System Setting (TI-STN-02) | 점검 발견 | 0 "데이터 백업, 복구"와 3~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | Figma 취소선, 버전 메모 v2.1.03 | 대기 |
+| TI-STN-02-R01 | Setting | System Setting (TI-STN-02) | 점검 발견 | 0 "데이터 백업, 복구"와 3~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | Figma 취소선, 버전 메모 v2.1.03 | 작업 중 (20261130-서보경-system-setting) |
 | TI-STN-02-R02 | Setting | System Setting (TI-STN-02) | 기준 자료 변경 | Languge, Seting, Cureca, Patial Running | Language, Setting, CURECA, Partial Running | 오타, `glossary/terms.csv` | 작업 중 (20261130-서보경-system-setting) |
 | TI-STN-02-R03 | Setting | System Setting (TI-STN-02) | 기준 자료 변경 | Session Timeout 기본 On/Off가 없음, Ready·Not Initialized일 때만 적용한다는 조건이 없음 | 기본 Off, 장비 통합 상태가 Ready·Not Initialized일 때만 적용 | POL-ACC-008 | 작업 중 (20261130-서보경-system-setting) |
-| TI-STN-02-R04 | Setting | System Setting (TI-STN-02) | 점검 발견 | "Automatically locks the system after a period of inactivity." (디스크립션은 자동 로그아웃) | 로그아웃 뜻으로 문구 정리 | 디스크립션 2 | 대기 |
+| TI-STN-02-R04 | Setting | System Setting (TI-STN-02) | 점검 발견 | "Automatically locks the system after a period of inactivity." (디스크립션은 자동 로그아웃) | 로그아웃 뜻으로 문구 정리 | 디스크립션 2 | 작업 중 (20261130-서보경-system-setting) |
 | TI-STN-02-R06 | Setting | System Setting (TI-STN-02) | 점검 발견 | 단위 "분" (한국어) | min 등 영어 표기 | `old-rules/language-set.md` | 작업 중 (20261130-서보경-system-setting) |
 | TI-STN-02-R07 | Setting | System Setting (TI-STN-02) | 점검 발견 | 6-2 "L only ... USB 저장 팝업" (T-IOS 화면에 L-IOS 동작) | T-IOS 동작만 남김 | 디스크립션 | 작업 중 (20261130-서보경-system-setting) |
 | TI-STN-02-R09 | Setting | System Setting (TI-STN-02) | 기준 자료 변경 | 6-2 [Export] "전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장" | 디스크립션에는 고른 기간의 Log를 내려받는다고만 적음. 파일 형식·구성은 정하지 않음 (Service User Type이 장비 파악에 쓰는 자료, 개발에서 묶어 내보냄) | POL-SYS-004 규칙 2 | 작업 중 (20261130-서보경-system-setting) |
