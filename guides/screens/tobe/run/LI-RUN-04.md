@@ -188,7 +188,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 화면 제목 | Run Preparation | 기존 원본 (`Run_asis` LI-RUN-04 `3543:78123`) |
-| - (진행 상태) | 진행 상태 | Step 1 Check Samples / Step 2 Check Consumables / Step 3 Check Reagents / Step 4 Check Waste Bin/Bottle (현재) | 기존 원본, 공통 글자 규칙 |
+| - (진행 상태) | 진행 상태 | STEP 1 Check Samples / STEP 2 Check Consumables / STEP 3 Check Reagents / STEP 4 Check Waste Bin/Bottle (현재) | 기존 원본, 공통 글자 규칙 |
 | 1 | Chip | Full 3 / Almost Full 4 / Available 3 | 기존 원본, `status-values.csv` 폐기함/폐액통 상태 |
 | 2 | 좌측 카드 | 기존 원본 6장 그대로 / PlateSealing (1) → Plate Sealing (1) · PlateSealing (2) → Plate Sealing (2) | 기존 원본, `modules.csv` |
 | 3 | 우측 카드 (Sample Pre-treatment) | 기존 원본 3장 그대로 (Sample Pre-treatment (1) ~ (3), Unit · Fill Level · Status · Last Emptied Date/Time) | 기존 원본, `module-units.csv` (단디메카) |
@@ -198,7 +198,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Run Preparation | 화면 제목 | |
-| Step {n} | 화면 진행 상태 (n = 1 · 2 · 3 · 4) | |
+| STEP {n} | 화면 진행 상태 (n = 1 · 2 · 3 · 4) | |
 | Check Samples | 화면 진행 상태 | |
 | Check Consumables | 화면 진행 상태 | |
 | Check Reagents | 화면 진행 상태 | |

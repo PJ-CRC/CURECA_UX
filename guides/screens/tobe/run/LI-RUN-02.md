@@ -245,7 +245,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 화면 제목 | Run Preparation | 기존 원본 (`Run_asis` LI-RUN-02 `3543:76660`) |
-| 1 (진행 상태) | 진행 상태 | Step 1 Check Samples / Step 2 Check Consumables (현재) / Step 3 Check Reagents / Step 4 Check Waste Bin/Bottle | 기존 원본, 공통 글자 규칙 |
+| 1 (진행 상태) | 진행 상태 | STEP 1 Check Samples / STEP 2 Check Consumables (현재) / STEP 3 Check Reagents / STEP 4 Check Waste Bin/Bottle | 기존 원본, 공통 글자 규칙 |
 | 1 | Chip | Insufficient 4 / Low 3 / Sufficient 2 | 기존 원본, `status-values.csv` 재고 상태 |
 | 2 | 좌측 카드 | 기존 원본 5장 그대로 (Plates · Tips(선택) · Tubes · Sealing Film · Stool Swab). 다른 카드 자리에 겹쳐 남아 있던 Tub 카드는 그리지 않음 | 기존 원본, `consumables.csv` |
 | 3 | 우측 카드 (Tips) | 기존 원본 3장 그대로 (1000 μL Tip · 300 μL Tip · Wide Bore Tip) / 11 rack → 11 racks / 300 μL Tip Storage(1) → 300 μL Tip Storage (1) | 기존 원본, `glossary/glossary.md` 표기 규칙 |
@@ -256,7 +256,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Run Preparation | 화면 제목 | |
-| Step {n} | 화면 진행 상태 (n = 1 · 2 · 3 · 4) | |
+| STEP {n} | 화면 진행 상태 (n = 1 · 2 · 3 · 4) | |
 | Check Samples | 화면 진행 상태 | |
 | Check Consumables | 화면 진행 상태 | |
 | Check Reagents | 화면 진행 상태 | |

@@ -259,7 +259,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 화면 제목 | Run Preparation | 기존 원본 (`Run_asis` LI-RUN-03 `3543:77202`) |
-| - (진행 상태) | 진행 상태 | Step 1 Check Samples / Step 2 Check Consumables / Step 3 Check Reagents (현재) / Step 4 Check Waste Bin/Bottle | 기존 원본, 공통 글자 규칙 |
+| - (진행 상태) | 진행 상태 | STEP 1 Check Samples / STEP 2 Check Consumables / STEP 3 Check Reagents (현재) / STEP 4 Check Waste Bin/Bottle | 기존 원본, 공통 글자 규칙 |
 | 1 | Chip | Insufficient 10 / Low 8 / Sufficient 1 / #Sample Preparation / #Nucleic Acid Extraction / #PCR | 기존 원본, `status-values.csv` 재고 상태 |
 | 2 | 좌측 카드 | 기존 원본 7장 그대로 (Pretreatment Reagents(선택) · STARMag M96 Kit · STARMag Universal Cartridge Kit · Allplex™ GI-Virus Assay · Allplex™ Respiratory Panel 1 · Allplex™ GI-Parasite Assay · Allplex™ GI-Bacteria(II) Assay). 두 번째 Allplex™ GI-Virus Assay 카드와, 다른 카드 자리에 겹쳐 남아 있던 Tub 카드는 그리지 않음 | 기존 원본, `pcr-reagents.csv` |
 | 3 | 우측 카드 (Pretreatment Reagents) | 기존 원본 7장 그대로 (LB Tub (Prep) · PBS Tub · Saline Tub · ASL Standard Tube · PBS Standard Tube · Prelyser Standard Tube · Saline Standard Tube) | 기존 원본 |
@@ -271,7 +271,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Run Preparation | 화면 제목 | |
-| Step {n} | 화면 진행 상태 (n = 1 · 2 · 3 · 4) | |
+| STEP {n} | 화면 진행 상태 (n = 1 · 2 · 3 · 4) | |
 | Check Samples | 화면 진행 상태 | |
 | Check Consumables | 화면 진행 상태 | |
 | Check Reagents | 화면 진행 상태 | |
