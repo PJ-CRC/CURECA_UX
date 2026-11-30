@@ -12,19 +12,19 @@
 
 > Toast Property(등급) 기준 (2026-11-19, MS_Toast_001 ~ 018에서 읽어 냄): **Success** = 하던 일이 정상으로 끝났거나 처리됨을 알림(구성 · 적재 완료, 정상 스캔, 저장 · 적용). **Info** = 순서가 어긋났거나 다른 것을 스캔해 다음에 할 일을 안내함(○○보다 △△를 먼저 스캔, ○○ 외 항목 스캔, 교체됨).
 
-> 글자 규칙 반영 (2026-11-30): UX가이드 4장 「공통 글자 규칙」(문장형, 마침표)을 이 카탈로그의 제목 · 부제에 반영했습니다. 반영한 문구는 관리 페이지와 달라서 「확인할 점」에 이전 문구를 적었고, 6절에 목록이 있습니다. 관리 페이지(Figma)는 아직 바꾸지 않았습니다.
+> 글자 규칙 반영 (2026-11-30): UX가이드 4장 「공통 글자 규칙」(문장형, 마침표)을 이 카탈로그의 제목 · 부제에 반영했습니다. Figma Alert / Confirm 페이지(Alert · Confirm · Alert-ms · Confirm-ms)에도 같은 규칙과 오타 · 문법 수정을 적용해 MD와 문구가 같습니다. 바꾸기 전 문구는 「확인할 점」에 적었고, 6절에 목록이 있습니다.
 
 ## 1. 구성
 
-| 구분 | ID | 사용 | 삭제 | 추가 예정 (관리 페이지 반영 필요) |
-| --- | --- | --- | --- | --- |
-| Alert | 31개 | 23 | Alert_002, 003, 018, 045 | Alert_052 ~ 055 |
-| Confirm | 28개 | 23 | Confirm_004, 005, 011, 017 | Confirm_035 |
+| 구분 | ID | 사용 | 삭제 |
+| --- | --- | --- | --- |
+| Alert | 31개 | 27 (Alert_052 ~ 055 포함) | Alert_002, 003, 018, 045 |
+| Confirm | 28개 | 24 (Confirm_035 포함) | Confirm_004, 005, 011, 017 |
 
 - 관리 페이지 V2.1.17의 Alert(23개) · Confirm(23개)이 모두 「사용」과 같은 수입니다.
 - 한 ID에 발생 조건이 여러 개인 경우가 있어 csv는 63행입니다 (예: Confirm_004, 005는 socket · tray · trolley 3가지).
 - 등급(행 기준): Error 15행, Warning 25행, Progress 14행, Done 9행
-- 「추가 예정」은 우리 화면이 쓰는데 관리 페이지에 없는 항목입니다. 번호가 관리 페이지의 새 항목과 겹쳐 새 번호로 옮겼습니다(3절 1).
+- Alert_052 ~ 055, Confirm_035는 우리 화면이 쓰는 항목으로, 번호가 겹쳐 새 번호로 옮긴 뒤 Figma 페이지에 행을 추가했습니다(3절 1).
 
 ## 2. 칸
 
@@ -32,7 +32,7 @@
 | --- | --- |
 | ID, 종류 | `Alert_###`, `Confirm_###` / Alert, Confirm |
 | 등급 | Error, Warning, Done, Progress (관리 페이지 표기) |
-| 사용 여부 | 사용 / 삭제 (관리 페이지에서 취소선 또는 제거) / 추가 (관리 페이지 반영 필요) |
+| 사용 여부 | 사용 / 삭제 (관리 페이지에서 취소선 또는 제거) |
 | 발생 조건 | 관리 페이지의 케이스 설명 |
 | 제목, 부제 | Main title, Sub title (영어 문구, 글자 규칙 반영) |
 | Primary 버튼, Secondary 버튼 | 버튼 이름 |
@@ -45,7 +45,7 @@
 
 | # | 내용 | ID |
 | --- | --- | --- |
-| 1 | 관리 페이지가 같은 번호를 다른 문구에 써서 새 번호로 옮긴 항목. 화면 MD · 언어셋 · 반영 대기 · 정책서의 참조는 새 번호로 고침(2026-11-30). **Figma tobe 페이지는 예전 번호 그대로** | Alert_052 (예전 048, TI-STN-04-02-T), Alert_053 (예전 049) · Alert_054 (예전 050) (TI-IVT-06-T, LI-IVT-06-T), Alert_055 (예전 047, 반영 대기 TI-STN-05-R06 · 정책서 POL-ACC-002), Confirm_035 (예전 031, TI-STN-08-01) |
+| 1 | 관리 페이지가 같은 번호를 다른 문구에 써서 새 번호로 옮긴 항목. 화면 MD · 언어셋 · 반영 대기 · 정책서의 참조는 새 번호로 고침(2026-11-30). Figma tobe 페이지(Inventory · LIS Setting · Assay Pack)도 새 번호로 고침 | Alert_052 (예전 048, TI-STN-04-02-T), Alert_053 (예전 049) · Alert_054 (예전 050) (TI-IVT-06-T, LI-IVT-06-T), Alert_055 (예전 047, 반영 대기 TI-STN-05-R06 · 정책서 POL-ACC-002), Confirm_035 (예전 031, TI-STN-08-01) |
 | 2 | 관리 페이지에서 삭제됐는데 화면이 아직 부름 | Alert_003 (Event History) |
 | 3 | 화면 안에 적힌 문구가 관리 페이지와 다름 | Confirm_008 (Door Control 화면: "Do you want to continue? Finishing current task, then pausing…", 관리 페이지: "Unlock the door?") |
 | 4 | 관리 페이지에는 있지만 기존 작업방 화면에서 부르지 않음 (사용 화면 "없음") | Alert_019 (Confirm_012 선택 뒤에 따라 나옴). Alert_017도 기존 화면에는 없었으나 tobe 화면 TI-STN-04-01-T · 04-02-T에서 씀(Confirm_010 선택 뒤) |
@@ -61,7 +61,7 @@
 | 2 | 제거된 Alert을 가리킴 | Confirm_029의 「Master는 Alert_045」 (Alert_045는 V2.1.17에서 제거됨). 카탈로그에서는 DS-0012로 이미 뺌 (2026-11-27) |
 | 3 | Main title과 Sub title이 한 줄로 합쳐져 있음 (줄바꿈 없음) | Alert_050, Alert_051. 카탈로그에서는 나눠 적음 |
 | 4 | 등급이 내용과 맞지 않아 보임 | Alert_048 (Done인데 닫으라는 안내) |
-| 5 | 영어 문법 | Alert_019 "The cancel is complete." |
+| 5 | 영어 문법 (2026-11-30 Figma · MD 모두 고침) | Alert_019 "The cancel is complete." → "The cancellation is complete." |
 | 6 | 표기 | 표 머리 "Messeage", 모든 Confirm의 "Secondry button" (Secondary), 한글 칸의 "얼럿" (용어집 표준어는 Alert) |
 
 ## 5. 아직 카탈로그에 없는 것
@@ -85,7 +85,7 @@
 | 마침표만 추가 | Alert_031 · 039 · 040 · 041 · 042 · 047 · 051 · 053 · 054 · 055, Confirm_002 · 028 |
 
 - 고유 명칭이라 그대로 둔 것: `Run Start`, `Stop Run Preparation?`, `Stop the Run?`(Run, Run Preparation은 업무 대상 · 기능 이름)
-- 이전 문구는 각 행의 「확인할 점」에 적혀 있습니다. 관리 페이지(Figma)는 아직 이전 문구입니다.
+- 이전 문구는 각 행의 「확인할 점」에 적혀 있습니다. Figma 페이지에도 같은 문구가 적용됐습니다.
 
 ## 7. MS 카탈로그 갱신 (2026-11-30)
 
@@ -93,6 +93,7 @@
 
 - **행 추가:** MS_Alert_034 ~ 041, MS_Confirm_025, 026 (10행).
 - **문구를 Figma 기준으로 바꾼 행 (16행):** MS_Alert_001, 002, 005, 031, 033, 034 ~ 037, MS_Confirm_018 ~ 023, 025. 바꾸기 전 문구는 각 행의 「확인할 점」에 적혀 있습니다.
-- Figma 문구의 문법 오류(`a already scanned`, `the All sections`)는 그대로 옮기고 「확인할 점」에 표시했습니다. Figma 문구가 글자 규칙과 다른 곳(마침표 · 대소문자)은 규칙을 적용한 문구로 적었습니다.
-- Figma의 Alert-ms · Confirm-ms 섹션에는 글자 규칙을 아직 적용하지 않았습니다(작업 페이지가 Alert / Confirm일 때 적용).
-- MS 카탈로그 총 67행 (MS_Alert 41, MS_Confirm 26).
+- Figma의 문법 오류(`a already scanned`, `the All sections`, `The delete is complete.`)는 2026-11-30 Figma와 함께 고쳤습니다. Figma 문구가 글자 규칙과 다른 곳(마침표 · 대소문자)은 규칙을 적용한 문구로 적었습니다.
+- Figma의 Alert-ms · Confirm-ms 섹션에도 글자 규칙을 적용했습니다(2026-11-30).
+- **삭제 표시 (28행):** Figma Alert-ms · Confirm-ms 목록에 문구가 없는 행은 「사용 여부」 칸을 새로 만들어 「삭제」로 표시하고 행은 남겼습니다(MS_Alert_004, 011, 014, 015, 017, 020 ~ 022, 029, 030, 032, MS_Confirm_001 ~ 017). 나머지 39행은 「사용」입니다.
+- MS 카탈로그 총 67행 (MS_Alert 41: 사용 30 · 삭제 11, MS_Confirm 26: 사용 9 · 삭제 17).

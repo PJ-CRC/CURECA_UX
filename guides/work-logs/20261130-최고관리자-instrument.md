@@ -24,12 +24,12 @@ started: 2026-11-30
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-11-30 | 요청자 확인 (2026-11-30) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | |
+| 2. 근거 · 분석 | 2026-11-30 | 요청자 확인 (2026-11-30) | 정책 수정 범위 2 (DS-0017 · DS-0018 결정), 질문 대기 6 · 변경 확인 39 |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 절차 6 근거 확인 질문을 보냄(요청자 확인 6 ~ 8), 답을 기다림 (다시 읽을 곳: 2단계 `flow/2-evidence.md` 절차 6 "답을 받은 뒤" · 마침 점검 / 작업 기록 "근거" 정책 수정 범위 · "질문 대기" · "변경 확인" · "요청자 확인" · "이 작업의 논의 대상")
+이어서 작업할 곳: 3단계 · 처음부터 (2단계 마침 점검 통과, DS-0017 · DS-0018 결정, 2단계 질문 4 답 「모두 그림」: TI-INS-02-01-P Service / Admin · User, Sample Pre-treatment 제조사별 Door · Waste Bin, LI-INS-01-T MS Mode [Door Control] 숨김을 케이스 화면으로 나눠 그림). 화면 MD 7개 쓰기부터 (다시 읽을 곳: 3단계 `flow/3-design.md` · `flow/3-design-case3.md` 처음부터 / 작업 기록 "요건 목록" · "읽은 화면" · "뒤 단계용 확인 항목(claude)" · "대상 화면의 반영 대기 항목" · "근거" · "질문 대기" · "변경 확인" · "요청자 확인" 7번 · "이 작업의 논의 대상")
 
 ## 요청
 <!-- 1단계 절차 1번. 요청 글 한두 줄과 출처, 공유 파일 (아래 "항목마다 적는 법") -->
@@ -278,9 +278,9 @@ started: 2026-11-30
 | Q1 | Running인 Module의 [Unlock] 확인 Confirm 문구 (기존 화면 `Do you want to continue?` / `Finishing current task, then pausing. …`, Plate Sealing은 PCR Setup 문장 더함 · 카탈로그 Confirm_008 `Unlock the door?`, 반영 대기 LI-INS-01-P-R04) | LI-INS-01-P #2-5 · 케이스, LI-INS-02-T #3-1 | | L-IOS만 | |
 | Q2 | Error Rate 표시 위치 (지금 Management Popup, 8월 정책서는 Instrument Detail의 Module 이름 아래, 고객 논의 CA-0001) | TI-INS-02-01-P #2, LI-INS-02-01-P #2 | (CA-0001) | 같음 | |
 | Q3 | 장비 모듈 상태가 Running이 아닌 이유(Error · Paused · Initializing 등)로 Enabled를 바꿀 수 없을 때의 Alert (Alert_013은 Running만, 반영 대기 TI-INS-02-01-P-R06) | TI-INS-02-01-P #3 | | T-IOS만 | |
-| Q4 | Door 잠금 방식: [Lock] 버튼(기존 화면 Ver 2.1.17) / 닫고 5초 뒤 자동 잠금(정책서) - 기존 화면대로 [Lock]으로 그림 | LI-INS-01-P #0 · #2-5 · #2-6, LI-INS-02-T #3 · #3-1, LI-INS-01-T #6 | DS-0017 | L-IOS만 | |
+| Q4 | Door 잠금 방식: [Lock] 버튼(기존 화면 Ver 2.1.17) / 닫고 5초 뒤 자동 잠금(정책서) - 기존 화면대로 [Lock]으로 그림 | LI-INS-01-P #0 · #2-5 · #2-6, LI-INS-02-T #3 · #3-1, LI-INS-01-T #6 | DS-0017 | L-IOS만 |  2026-11-30 · DS-0017 결정 (요청자 답 "2.1.18 내용을 봐": Ver 2.1.18도 [Lock] 유지) - [Lock]으로 그림 |
 | Q5 | [Lock] 안내 문구 하나로 (`Close the door, then press Lock to lock it.` / `Close the door and press Lock. The module will resume once locked.` / `Close the door and press the 'Lock' button to resume the module`) | LI-INS-01-P #2-6 · #2-7 · 케이스 | DS-0017 | L-IOS만 | |
-| Q6 | Door가 여러 개인 Module의 도어 열림 상태 표시 대상 (Sample Pre-treatment만 → Sample Storage · 단디메카 Sample Pre-treatment) | TI-INS-02-T #1-4, LI-INS-02-T #1-4 | DS-0018 | 같음 | |
+| Q6 | Door가 여러 개인 Module의 도어 열림 상태 표시 대상 (Sample Pre-treatment만 → Sample Storage · 단디메카 Sample Pre-treatment) | TI-INS-02-T #1-4, LI-INS-02-T #1-4 | DS-0018 | 같음 |  2026-11-30 · DS-0018 결정 - C38로 그림 |
 
 ## 변경 확인
 <!-- 사용자 확인 목록의 변경 확인이자 이 작업으로 화면에서 바뀐 요소의 목록. 원본은 이 표. 줄은 지우지 않음 -->
@@ -324,6 +324,8 @@ started: 2026-11-30
 | C35 | 모든 User Type에 Enable / Disable 라디오 | 변경은 User Type이 Service일 때만, Admin · User는 조회만 (모양은 2단계 질문 4 답대로) | | TI-INS-02-01-P #0 · #1-3 · #3 | (TI-INS-02-01-P-R03, POL-EQP-009 규칙 8, permission-matrix.csv) | T-IOS만 | O | |
 | C36 | 변경 가능 조건 "CURECA 구동 상태값이 Ready 및 not initialized" | 장비 통합 상태가 Ready 또는 Not Initialized이고 장비 모듈 상태가 Ready 또는 Not Initialized일 때 | | TI-INS-02-01-P #3 | (TI-INS-02-01-P-R04, POL-EQP-009 규칙 7) | T-IOS만 | O | |
 | C37 | Device Unit 설정 대상이 정해져 있지 않음 (예시에 Sample Aliquoting · Sample Processing 1대씩에도 라디오) | 한 Module 안에 같은 Device Unit이 2대 이상일 때만 Device Unit별 Enable / Disable | | TI-INS-02-01-P #1-2 · #1-3 · 케이스 | (TI-INS-02-01-P-R05, POL-EQP-009 규칙 4) | T-IOS만 | O | |
+| C38 | 1-4 "모듈에 문이 2개일 경우(=Sample Pre-treatment)" | Door가 여러 개인 Module(Sample Storage, Door가 여러 개인 제조사의 Sample Pre-treatment)은 하나라도 열려 있으면 Open, 모두 닫혀 있으면 Closed | | TI-INS-02-T #1-4, LI-INS-02-T #1-4 | (DS-0018 결정 2026-11-30, module-units.csv) | 같음 | - | |
+| C39 | Door 잠금 방식 정의가 정책서(5초 자동 잠금)와 다름 | 기존 화면대로 [Lock]으로 잠그고 자동 잠금 없음, 디스크립션 끝에 POL-EQP-008 · DS-0017을 이음 | | LI-INS-01-P #0 · #2-5 · #2-6, LI-INS-02-T #3 · #3-1, LI-INS-01-T #6 | (DS-0017 결정 2026-11-30, Ver 2.1.18) | L-IOS만 | - | 맞음 (요청자 답, 2026-11-30) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -341,17 +343,17 @@ started: 2026-11-30
 | 3 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 3 (디스크립션 · 화면 글자 정리, 12개)을 이번에 반영할지 | 「대상 화면의 반영 대기 항목」 묶음 3 | | 추천대로 진행 (2026-11-30) |
 | 4 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 4 (무엇으로 바꿀지 아직 정해지지 않은 항목, 5개)를 이번에 넣을지 | 「대상 화면의 반영 대기 항목」 묶음 4 | | 추천대로 진행 (2026-11-30) |
 | 5 | 2026-11-30 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름(1 → 2 → 3 → 4 → 5)대로 진행하고 2단계로 넘어갈지 | 「요건 목록」 요건 1 | | 추천대로 진행 (2026-11-30) |
-| 6 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | 정책 수정 범위 1 (DS-0017 [Lock] 버튼 · 자동 잠금 없음) · 2 (DS-0018 Door 여러 개 Module)를 이대로 결정할지 | POL-EQP-008 · 004 · 001, LI-INS-01-P · LI-INS-02-T | | |
-| 7 | 2026-11-30 | 2단계 · 절차 6 (질문 4) | User Type · 장비사 · L-IOS Client Mode에 따라 화면이 갈리는 곳(TI-INS-02-01-P Service / Admin · User, Sample Pre-treatment 제조사별 Door · Waste Bin, LI-INS-01-T MS Mode [Door Control])을 케이스 화면으로 나눠 그릴지 | TI-INS-02-01-P, LI-INS-01-P, TI/LI-INS-02-T, LI-INS-01-T | | |
-| 8 | 2026-11-30 | 2단계 · 절차 6 (단계 전환) | 3단계로 넘어갈지 | | | |
+| 6 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | 정책 수정 범위 1 (DS-0017 [Lock] 버튼 · 자동 잠금 없음) · 2 (DS-0018 Door 여러 개 Module)를 이대로 결정할지 | POL-EQP-008 · 004 · 001, LI-INS-01-P · LI-INS-02-T | |  DS-0017: "2.1.18 내용을 봐" → Ver 2.1.18 기준 [Lock] 유지로 결정 · DS-0018: 이대로 결정 (2026-11-30) |
+| 7 | 2026-11-30 | 2단계 · 절차 6 (질문 4) | User Type · 장비사 · L-IOS Client Mode에 따라 화면이 갈리는 곳(TI-INS-02-01-P Service / Admin · User, Sample Pre-treatment 제조사별 Door · Waste Bin, LI-INS-01-T MS Mode [Door Control])을 케이스 화면으로 나눠 그릴지 | TI-INS-02-01-P, LI-INS-01-P, TI/LI-INS-02-T, LI-INS-01-T | |  모두 그림 (2026-11-30) |
+| 8 | 2026-11-30 | 2단계 · 절차 6 (단계 전환) | 3단계로 넘어갈지 | | |  넘어감 (2026-11-30) |
 
 ## 이 작업의 논의 대상
 <!-- 2 · 3 · 4단계가 논의 대상을 만들거나 결정 줄을 더할 때마다 한 줄. 5단계는 `결정`인 줄을 반영함 -->
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0017 | 논의 중 | Door는 [Lock]으로 잠그고 자동 잠금 없음 (POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7 바꿈 안) | |
-| DS-0018 | 논의 중 | Door가 여러 개인 Module의 열림 표시 대상을 Module-Unit 표에 맞춤 (POL-EQP-001 규칙 5 · POL-EQP-008 규칙 10 바꿈 안) | |
+| DS-0017 | 결정 | Door는 [Lock]으로 잠그고 자동 잠금 없음 (POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7 바꿈 안) | |
+| DS-0018 | 결정 | Door가 여러 개인 Module의 열림 표시 대상을 Module-Unit 표에 맞춤 (POL-EQP-001 규칙 5 · POL-EQP-008 규칙 10 바꿈 안) | |
 
 ## 이 작업이 남긴 것
 
