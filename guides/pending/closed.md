@@ -43,9 +43,26 @@
 | TI-INS-02-T-R07 | Instruments | All Tab (TI-INS-02-T) | 점검 발견 | 4-1 [Run-time Info], 4-2 [Enable setting] 설명이 남아 있음 | 취소선으로 이미 제거됨 | Figma 취소선 | 제외 (2026-11-04, 취소선) |
 | TI-INS-02-T-R08 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | 2-2 "[Enable setting → Management] 버튼 ... 아래 조건 모두 제거 요청" 메모 | 옛 조건은 취소선으로 제거됨. [Management]를 누르면 조건 없이 Popup을 엶 | Figma 취소선, POL-EQP-009 | 제외 (2026-11-04, 취소선) |
 | LI-LOG-01-R03 | Login | Sign in (LI-LOG-01) | 기준 자료 변경 | 로그인 전 [Shut Down]은 모든 사용자에게 보임 | 맞음. 누구나 쓸 수 있음 | POL-ACC-004 규칙 5 | 제외 (2026-11-04, 바꿀 것 칸 참고) |
+| LI-LOG-01-R01 | Login | Sign in (LI-LOG-01) | 기준 자료 변경 | Figma 프레임 이름·CID 칸 "LI-LOG", 디스크립션의 "LI-LOG-P" | LI-LOG-01, LI-LOG-01-P | `ia/ia-screens.csv` | 반영 완료 (2026-11-30) |
+| LI-LOG-01-R02 | Login | Sign in (LI-LOG-01) | 기준 자료 변경 | ID·비밀번호 조건을 화면에 다시 적음 (최대 길이 없음) | 정책 ID로 참조 | 헌법 3조 | 반영 완료 (2026-11-30) |
 | TI-LOG-01-R02 | Login | Sign in (TI-LOG-01) | 기준 자료 변경 | 5 [Exit] 버튼 설명 | Figma에서 취소선으로 제거된 항목. 다시 그릴 때 넣지 않음 | 2026-11-02 사용자 확인, POL-ACC-004 규칙 6 | 제외 (2026-11-04, 바꿀 것 칸 참고) |
+| TI-LOG-01-R01 | Login | Sign in (TI-LOG-01) | 기준 자료 변경 | Figma 프레임 이름·CID 칸 "TI-LOG", 디스크립션의 "TI-LOG-P" | TI-LOG-01, TI-LOG-01-P | `ia/ia-screens.csv` | 반영 완료 (2026-11-30) |
+| TI-LOG-01-R03 | Login | Sign in (TI-LOG-01) | 기준 자료 변경 | ID·비밀번호 조건을 화면에 다시 적음 (최대 길이 없음) | 정책 ID로 참조 | 헌법 3조 | 반영 완료 (2026-11-30) |
 | LI-LOG-01-P-R02 | Login | Reset Initial Password (LI-LOG-01-P) | 기준 자료 변경 | 비밀번호 조건에 "각 문자 유형 최소 1자"가 없음 (TI-LOG-01-P에는 있음) | POL-ACC-006으로 통일 (영문 대문자·소문자·숫자 각 1자 이상, 특수문자는 선택) | POL-ACC-006 | 제외 (2026-11-30, 문자 유형 각 1자 이상은 [Generate] 난수 비밀번호에만 해당 — POL-ACC-006 규칙 4 · 5 · 6 고침) |
+| LI-LOG-01-P-R01 | Login | Reset Initial Password (LI-LOG-01-P) | 기준 자료 변경 | 디스크립션의 "LI-PRF-01/Case", "LI-LOG-P", "LI-LOG" | LI-LOG-01-P/Case, LI-LOG-01-P, LI-LOG-01 | `ia/ia-screens.csv` | 반영 완료 (2026-11-30) |
+| LI-LOG-01-P-R03 | Login | Reset Initial Password (LI-LOG-01-P) | 점검 발견 | 1-3 "1-2에 입력한 값과", [Cancle] | 1-1, [Cancel] | 디스크립션 | 반영 완료 (2026-11-30) |
+| LI-LOG-01-P-R04 | Login | Reset Initial Password (LI-LOG-01-P) | 기준 자료 변경 | [Cancel]을 누르면 팝업만 닫힘 | 디스크립션에 넣음: 로그인 화면으로 돌아가고, 다음 로그인 때 이 Popup을 다시 보여 줌 | POL-ACC-003 규칙 5 | 반영 완료 (2026-11-30) |
 | TI-LOG-01-P-R03 | Login | Reset Initial Password (TI-LOG-01-P) | 기준 자료 변경 | "각 문자 유형을 최소 1자 이상 포함"이 T-IOS에만 있음 (LI-LOG-01-P에는 없음) | POL-ACC-006으로 통일 (영문 대문자·소문자·숫자 각 1자 이상, 특수문자는 선택) | POL-ACC-006 | 제외 (2026-11-30, 문자 유형 각 1자 이상은 [Generate] 난수 비밀번호에만 해당 — POL-ACC-006 규칙 4 · 5 · 6 고침) |
+| TI-LOG-01-P-R01 | Login | Reset Initial Password (TI-LOG-01-P) | 기준 자료 변경 | 디스크립션의 "TI-LOG-P", "TI-LOG" | TI-LOG-01-P, TI-LOG-01 | `ia/ia-screens.csv` | 반영 완료 (2026-11-30) |
+| TI-LOG-01-P-R02 | Login | Reset Initial Password (TI-LOG-01-P) | 점검 발견 | Placeholder가 디스크립션 "8-64 characters: Letters, numbers, and special characters", 화면 "Please enter a valid password" | Please enter a valid password (화면 글자, LI-LOG-01-P와 같음. 2026-11-27 정다예) | 화면 글자 | 반영 완료 (2026-11-30) |
+| TI-LOG-01-P-R04 | Login | Reset Initial Password (TI-LOG-01-P) | 점검 발견 | 1-3 "1-2에 입력한 값과" (1-2는 툴팁) | 1-1에 입력한 값과 | 디스크립션 | 반영 완료 (2026-11-30) |
+| TI-LOG-01-P-R05 | Login | Reset Initial Password (TI-LOG-01-P) | 점검 발견 | [Cancle] | [Cancel] | 오타 | 반영 완료 (2026-11-30) |
+| TI-LOG-01-P-R06 | Login | Reset Initial Password (TI-LOG-01-P) | 기준 자료 변경 | [Cancel]을 누르면 팝업만 닫힘 | 디스크립션에 넣음: 로그인 화면으로 돌아가고, 다음 로그인 때 이 Popup을 다시 보여 줌 | POL-ACC-003 규칙 5 | 반영 완료 (2026-11-30) |
+| LI-LOG-02-P-R01 | Login | Account Locked (LI-LOG-02-P) | 점검 발견 | 버튼 설명은 [X], [Close], 화면은 [Ok] 하나 | 화면 버튼과 맞춤 | 화면 글자 | 반영 완료 (2026-11-30) |
+| LI-LOG-02-P-R02 | Login | Account Locked (LI-LOG-02-P) | 기준 자료 변경 | "5분 기준으로 역산", "관리자가 설정한 제한 시간" | 잠금 시간은 5분 고정. "관리자가 설정한 제한 시간" 문구는 취소선으로 이미 제거됨. "5분 기준" 표기는 POL-ACC-007 참조로 | POL-ACC-007 | 반영 완료 (2026-11-30) |
+| TI-LOG-02-P-R01 | Login | Account Locked (TI-LOG-02-P) | 점검 발견 | 버튼 설명은 [X], [Close], 화면은 [Ok] 하나 | 화면 버튼과 맞춤 (버전 메모 v2.1.01 "Ok 버튼 추가") | 화면 글자 | 반영 완료 (2026-11-30) |
+| TI-LOG-02-P-R02 | Login | Account Locked (TI-LOG-02-P) | 기준 자료 변경 | 1-2 "5분 기준으로 역산", 1 "관리자가 설정한 제한 시간" | 잠금 시간은 5분 고정. "관리자가 설정한 제한 시간" 문구는 취소선으로 이미 제거됨. "5분 기준" 표기는 POL-ACC-007 참조로 | POL-ACC-007 | 반영 완료 (2026-11-30) |
+| TI-LOG-02-P-R04 | Login | Account Locked (TI-LOG-02-P) | 기준 자료 변경 | 화면 이름 "Account Locked", IA "Temporary Account Locked" | Account Locked (화면 글자. 2026-11-27 정다예) | `ia/ia-screens.csv` | 반영 완료 (2026-11-30) |
 | LI-TSS-RGE-01-R06 | Material Setup | View Trolley Info (LI-TSS-RGE-01) | 기준 자료 변경 | L-IOS Client Mode 미정 (Material Setup 다른 메뉴는 TSS 또는 Console) | 확인 | `policy/client-mode-matrix.csv` | 반영 완료 (2026-11-12, 연동 변경 · DS-0001) |
 | LI-STN-02-R01 | Setting | System Setting (LI-STN-02) | 점검 발견 | 0 "데이터 백업, 복구"와 4~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | Figma 취소선, 버전 메모 v2.1.03 | 반영 완료 (2026-11-30) |
 | LI-STN-02-R02 | Setting | System Setting (LI-STN-02) | 점검 발견 | Languge, Cureca, Patial Running | Language, CURECA, Partial Running | 오타 | 반영 완료 (2026-11-30) |
