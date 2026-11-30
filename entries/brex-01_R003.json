@@ -2,11 +2,11 @@
   "id": "brex-01_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-11-30T16:31:25+09:00",
+  "status": "보류",
+  "at": "2026-11-30T16:33:08+09:00",
   "createdAt": "2026-11-30T15:04:42+09:00",
   "by": "서보경",
-  "doneBy": "서보경",
+  "doneBy": "Claude",
   "pc": "BREX_01",
   "reqId": "R003",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,22 +18,29 @@
   "type": "요청",
   "layout": "",
   "text": "System Setting메뉴 옮겨줘\n\n이전 작업방: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-573471&t=OAli4FcnreqZfh0m-1",
-  "note": "",
+  "note": "케이스 3 · 4단계 절차 1 · 20261130-서보경-system-setting — 마지막 답(Q4 · Q9 · Q10)까지 반영하고 기계 검사를 통과했습니다. 사용자 확인 목록이 모두 풀려 UX 확정 여부를 묻습니다.\n\n**[답 반영]**\n- Q4 Alert_053 → LI 6-2 파일을 저장하지 못한 경우 Alert_053 노출 (C17), 카탈로그 Alert_053 사용 화면에 LI-STN-02 더함\n- Q9 → LI 3-1 Placeholder 문구 「Enter or select a folder path」 (C13), 화면 표기 글자 표에 더함\n- Q10 제외 → 직접 입력 Path 형식 오류 Alert을 넣지 않음. 앞 차례에 더한 3-1 · 7의 Alert 줄을 지움 (C14 되돌림, 저장은 막지 않음)\n- LI 패널 다시 채움 (J117), TI · LI 사용자 확인 라벨 · 목록 모두 지움 (남은 항목 없음)\n- 기계 검사(고친 TI-STN-02 · LI-STN-02): 통과\n\n**[UX 확정] 답해 주실 것**\n사용자 확인 목록과 질의가 모두 풀렸습니다. 위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n| 번호 | 질문 | 고를 것 | 추천 |\n| --- | --- | --- | --- |\n| Q1 | 최종으로 UX 확정을 하시겠습니까? (아직이면 고객 UX 검토 질의를 기다립니다) | UX 확정 / 아직 | |\n| Q2 | 요건 1 UI 작업 줄 (앞에서 아직이면 답하지 않아도 됨). 화면 표기 글자가 바뀜: TI · LI 2 안내 글(C6), 2-1 min(C7), LI 1 Language(C8) | 대상 / 대상 아님 | 대상 (화면 표기 글자 바뀜) |\n\n- 기계 검사는 방금 했고 그 뒤 고친 화면이 없어 「한 번 더 검토」는 묻지 않습니다. 케이스 3이라 Ver은 묻지 않습니다(기존 2.1.17 그대로).\n- 디자인 화면은 읽지 않아, 디자인 화면에서 같은 글자를 쓰는 곳은 보지 못했습니다.\n\n작업 기준: basis_start 2026-11-30 15:07 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [
-    {
-      "nodeId": "4253:16",
-      "name": "TI-STN-02"
-    },
     {
       "nodeId": "4264:782",
       "name": "LI-STN-02"
     }
   ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "[4단계] 사용자 확인 목록이 모두 풀렸습니다. 최종으로 UX 확정을 할지(Q1)와 UI 작업 줄(Q2)을 골라 주세요. 아직이면 고객 UX 검토 질의를 적어 주세요.",
+    "options": [
+      {
+        "label": "UX 확정 · UI 작업 대상"
+      },
+      {
+        "label": "아직 (고객 UX 검토 기다림)"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-11-30T15:12:45+09:00",
