@@ -237,6 +237,11 @@ started: 2026-11-30
 | C12 | [Quick Start] → Confirm_002 (카탈로그 조건에 없음) | 카탈로그 Confirm_002 조건을 「[Run Start] · [Quick Start] 선택 시」로 맞춤, 화면은 그대로 | | LI-QUK #8 | 반영 대기 LI-QUK-R11, POL-SMP-007 규칙 6 | L 단독 | - | |
 | C13 | 경로 「LNB > Quick Start / Test Status > Quick Start」 | LNB > Quick Start | | LI-QUK 패널 경로 | 반영 대기 LI-QUK-R13 (요청자 답 2026-11-30), `ia/ia-screens.csv` | L 단독 | - | |
 | C14 | 재고 상태 · Waste Bin/Bottle 상태에 따라 [Quick Start]가 되는지 없음 | 재고 상태(Insufficient, Low) · Waste Bin/Bottle 상태(Full, Almost Full)와 관계없이 [Quick Start]를 누를 수 있음. 부족 · 가득 찬 항목은 그것을 쓰는 단계에서 Error | | LI-QUK #3 · #4 · #6 · #8 | POL-SMP-007 규칙 4 · 7 | L 단독 | O | |
+| C15 | 화면 글자 대소문자 · 마침표 | 공통 글자 규칙(대소문자 · 마침표) 적용 | Check samples, consumables, and reagents for the run → Check samples, consumables, and reagents for the run. · Check consumables stock → Check Consumables Stock · Check reagent stock → Check Reagent Stock · Check test protocol → Check Test Protocol · Check waste bin/bottle → Check Waste Bin/Bottle | LI-QUK #1 · #3 · #4 · #5 · #6, Case 1-1 | Common UX 4장 공통 글자 규칙 | L 단독 | O | 맞음 (Common UX, 2026-11-30) |
+| C16 | Popup 유형 · 참고 줄 없음 | 0에 Popup 유형(Basic Popup, 하단 [Cancel] · [Quick Start] 버튼), Common UX로 그린 요소에 공통 UX 참고(COMM-5-m(1/4) · COMM-5-e · COMM-5-i · COMM-5-c), 영역마다 정책 참고 줄을 더함. 기존 COMM-4-a → COMM-4-a(4/4) · (3/4) | | LI-QUK #0 · #2 ~ #8 | Common UX COMM-5-m(1/4) · 5-e · 5-i · 5-c, `reference-rules/description.md` 3절 "Common UX가 화면에 맡긴 것" | L 단독 | - | 맞음 (Common UX, 2026-11-30) |
+| C17 | 로딩 중 모습 설명 없음 (기존 케이스 화면에만 있음) | 0 동작에 로딩 중 Spinner · Sample 수 '-' · [Quick Start] 비활성화, 8 활성화 조건에 로딩 중 비활성화, 케이스 참고 줄을 더함 | | LI-QUK #0 · #8, Case 1 | Common UX COMM-5-k Type 1 Spinner, 기존 원본 케이스 (뒤 단계용 4) | L 단독 | - | 맞음 (Common UX, 2026-11-30) |
+| C18 | 4-1 안내 문구 상자 (직접 그린 틀, 연한 청록 바탕 · 테두리) | Common UX Info Box로 그림 (바탕 · 테두리 색 바뀜) | | LI-QUK #4-1 | Common UX COMM-5-i (`flow/3-design-case3.md` 공통 3-3 표 ①) | L 단독 | O | |
+| C19 | Case 1 로딩 표시 (⛔️ Item_Loading, 청록) | Common UX Basic (Loading) Circular Indicator로 그림 (색 바뀜) | | LI-QUK #0 · Case 1-1 | Common UX COMM-5-k Type 1 Spinner | L 단독 | O | |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
