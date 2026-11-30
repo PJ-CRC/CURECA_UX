@@ -230,7 +230,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 #### 1-1. Info 아이콘의 툴팁 노출
 
-- Info 아이콘에 마우스 호버 시 Capacity · Required Qty · Status 설명 툴팁 노출
 
 ## Alert · Confirm · Toast
 
