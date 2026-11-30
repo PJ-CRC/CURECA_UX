@@ -220,21 +220,21 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | System Setting | 화면 제목 | LID-STN-168 |
 | General | 화면 General 영역 제목 | LID-STN-197 |
 | Language | 화면 1 · 케이스 Case 1-1 | LID-STN-170 |
-| Deutsch | 디스크립션 1 · 케이스 Case 1-1 | |
+| Deutsch | 디스크립션 1 · 케이스 Case 1-1 | LID-STN-443 |
 | English | 화면 1 · 디스크립션 1 | LID-STN-171 |
-| Español | 디스크립션 1 | |
-| Français | 디스크립션 1 | |
-| Italiano | 디스크립션 1 | |
-| Português | 디스크립션 1 | |
-| 한국어 | 디스크립션 1 | |
+| Español | 디스크립션 1 | LID-STN-444 |
+| Français | 디스크립션 1 | LID-STN-445 |
+| Italiano | 디스크립션 1 | LID-STN-446 |
+| Português | 디스크립션 1 | LID-STN-447 |
+| 한국어 | 디스크립션 1 | LID-STN-448 |
 | Session Timeout | 화면 2 | LID-STN-172 |
 | On | 화면 2 | LID-STN-070 |
 | Off | 화면 2 | LID-STN-071 |
-| {n} min | 화면 2-1 (n = 60) | |
+| {n} min | 화면 2-1 (n = 60) | LID-STN-173 |
 | *Automatically logs out after a period of inactivity. | 화면 2 안내 문구 · 디스크립션 2 | LID-STN-174 |
 | Export / Import Location | 화면 3 | LID-STN-175 |
 | Path: | 화면 3-1 | LID-STN-176 |
-| Enter or select a folder path | 디스크립션 3-1 (Placeholder) | |
+| Enter or select a folder path | 디스크립션 3-1 (Placeholder) | LID-STN-442 |
 | *Please configure a network location for importing and exporting files. Saving to local drives (such as C: or D:) is not recommended. | 화면 3 안내 문구 | LID-STN-177 |
 | Save | 화면 7 · 케이스 Case 1-1 | LID-STN-022 |
 | Log Management | 화면 6 | LID-STN-185 |
@@ -242,7 +242,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | Export | 화면 6-2 | LID-EVT-023 |
 | *Export system activity and error logs for the selected period, including device status, test and Event history, inventory usage, detailed error information, and login/logout activity. | 화면 6 안내 문구 | LID-STN-187 |
 | Settings have been saved. | 케이스 Case 1-1 (Toast_003) | LID-STN-224 |
-| Restart to apply the language? | 케이스 Case 1-1 (Confirm_032) | |
-| The new language will be applied after L-IOS restarts. You can restart now or later. | 케이스 Case 1-1 (Confirm_032) | |
-| Later | 케이스 Case 1-1 (Confirm_032) | |
-| Restart Now | 케이스 Case 1-1 (Confirm_032) | |
+| Restart to apply the language? | 케이스 Case 1-1 (Confirm_032) | LID-STN-449 |
+| The new language will be applied after L-IOS restarts. You can restart now or later. | 케이스 Case 1-1 (Confirm_032) | LID-STN-450 |
+| Later | 케이스 Case 1-1 (Confirm_032) | LID-STN-451 |
+| Restart Now | 케이스 Case 1-1 (Confirm_032) | LID-STN-452 |

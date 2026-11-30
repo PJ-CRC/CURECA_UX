@@ -136,7 +136,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | Session Timeout | 화면 1 | LID-STN-172 |
 | On | 화면 1 | LID-STN-070 |
 | Off | 화면 1 | LID-STN-071 |
-| {n} min | 화면 1-1 (n = 60) | |
+| {n} min | 화면 1-1 (n = 60) | LID-STN-173 |
 | *Automatically logs out after a period of inactivity. | 화면 1 안내 문구 · 디스크립션 1 | LID-STN-174 |
 | Save | 화면 3 | LID-STN-022 |
 | Log Management | 화면 2 | LID-STN-185 |
