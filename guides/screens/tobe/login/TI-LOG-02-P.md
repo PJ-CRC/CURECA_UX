@@ -37,7 +37,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
   - ~~관리자가 설정한 제한 시간 경과 시 시스템 자동으로 차단 해제~~
   - <span style="color:red">잠금 시간 5분 고정 (설정으로 변경 불가)</span>
   - <span style="color:red">5분 경과 시 잠금 자동 해제</span>
-  - <span style="color:red">잠금 해제 시 Popup에 머물고 있으면 Popup이 자동으로 닫히고 [TI-LOG-01] Sign In 노출</span>
+  - <span style="color:red">잠금 해제 시 Popup에 머물고 있으면 Popup이 자동으로 닫히고 로그인 화면 노출</span>
   - 잠금 해제 시 인증 실패 누적 횟수를 0으로 즉시 초기화
 - 정책 참고 : POL-ACC-007
 
@@ -59,10 +59,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 - 내용 : You can try logging in again once the lock is released.
 
 **2  [X] 버튼**
-- 클릭 시, Popup이 닫힌 후 <span style="color:red">[TI-LOG-01] Sign In 노출</span>
+- 클릭 시, Popup이 닫힌 후 로그인 화면 노출
 
 **3  [<span style="color:red">OK</span>] 버튼**
-- 클릭 시, Popup이 닫힌 후 <span style="color:red">[TI-LOG-01] Sign In 노출</span>
+- 클릭 시, Popup이 닫힌 후 로그인 화면 노출
 
 ## 케이스
 
