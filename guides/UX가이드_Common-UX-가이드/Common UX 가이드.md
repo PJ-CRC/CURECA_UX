@@ -934,6 +934,8 @@ Import · Export 기능을 고르면 뜨는 위치 선택 팝업을 정의한다
 | 진행 | 지금 진행 중인 단계 |
 | 대기 | 아직 진행하지 않은 단계 |
 
+- 선 색: 완료 Gray500 · 진행 Gray1000 · 대기 Gray300 (Horizontal 단계 바와 Vertical 연결선이 같다). Vertical 대기 번호 원도 Gray300.
+
 ### 5-o. Scroll Bar
 
 제한된 영역을 넘는 콘텐츠를 스크롤로 이동하는 방식을 정의한다. (기존 COMM-5-k)
