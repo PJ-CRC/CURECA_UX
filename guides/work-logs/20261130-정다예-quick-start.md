@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 처음부터
+이어서 작업할 곳: 3단계 · LI-QUK 그림(패널 · 라벨 · 목록 채움), 마무리 확인 · 용어 점검 · 마침 점검할 차례 (다시 읽을 곳: 3단계 절차 3 · 4 · "마침 점검", flow/3-design-case3.md "마침 점검 (케이스 3)" / 작업 기록 "설계" · "질문 대기" · "변경 확인")
 
 ## 요청
 
@@ -78,10 +78,10 @@ started: 2026-11-30
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: 값을 누를 수 있는지(재고 · 폐기함 수를 눌러 상세로 가는지), 표 안 숫자가 0일 때 모습이 없음 | LI-QUK #3 · #4 · #6 | 3단계 | |
+| 1 | 1. 기능 정의가 안 된 요소: 값을 누를 수 있는지(재고 · 폐기함 수를 눌러 상세로 가는지), 표 안 숫자가 0일 때 모습이 없음 | LI-QUK #3 · #4 · #6 | 3단계 | Q2 |
 | 2 | 1. 기능 정의가 안 된 요소: 팝업 닫기 [X]가 화면에 없음. Confirm_001 카탈로그 조건은 "Quick Start 진행 중 [X] 선택 시" (반영 대기 LI-QUK-R10과 같은 곳) | LI-QUK #7 | 2단계 | 근거로 풀림 (POL-SMP-007 규칙 6 · 7: [Cancel] → Confirm_001, [X]는 3단계 Common UX Popup대로) · C11 |
 | 3 | 4. 요청과 기존 화면이 맞지 않는 곳: #8 [Quick Start] → Confirm_002. 카탈로그 Confirm_002 조건은 "[Run Start] 선택 시"만 | LI-QUK #8 | 2단계 | 근거로 풀림 (POL-SMP-007 규칙 6) · C12 |
-| 4 | 1. 기능 정의가 안 된 요소: Case 1 로딩 중 소모품 · 시약 · Protocol · 폐기함 칸에 무엇을 보여 주는지 (케이스 화면 글자에는 Sample 수 `-`만 있음) | LI-QUK Case 1 | 3단계 | |
+| 4 | 1. 기능 정의가 안 된 요소: Case 1 로딩 중 소모품 · 시약 · Protocol · 폐기함 칸에 무엇을 보여 주는지 (케이스 화면 글자에는 Sample 수 `-`만 있음) | LI-QUK Case 1 | 3단계 | 근거로 풀림 (COMM-5-k Spinner, 기존 원본 케이스) · C17 |
 | 5 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LI-QUK-R06 STAT Storage Sample을 Total Sample · STAT Sample에 셈하는 법 (PD-0003) | LI-QUK #2 | 2단계 | 근거로 풀림 (POL-SMP-007 정의 · POL-SMP-008 규칙 3) · C3 |
 | 6 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LI-QUK-R10 [Cancel] → Confirm_001, 카탈로그 조건은 [X] (#2와 같은 곳) | LI-QUK #7 | 2단계 | 근거로 풀림 (POL-SMP-007 규칙 6 · 7) · C11 |
 
@@ -127,6 +127,7 @@ started: 2026-11-30
 | 1 | 논의 대상 | DS-0023 (결정, work 20261130-정다예-run) | `cids`에 LI-QUK | O | LI-QUK #0 노출 조건 | 결정(2026-11-30 정다예): POL-SMP-007 규칙 2에 「Consumable Trolley가 도킹되지 않았거나, 도킹했는데 읽은 Consumable 데이터가 없음」을 더함. 2026-11-30 요청자 요청으로 POL-SMP-007 규칙 2에 반영함 |
 | 1 | 논의 대상 | DS-0013 (종료) | POL-INV-002 `cids` 이야기에 LI-QUK가 나옴 | - | | (Item details Popup `cids` 일이라 LI-QUK와 상관없음) |
 | 1 | 논의 대상 | DS-0001 (종료) | client-mode-matrix Quick Start 줄 | - | | (L-IOS Client Mode 이름 바꿈. asis 화면 MD는 이미 `client_mode`) |
+| 1 | Common UX (3단계에서 추가) | `common-ux/comm-index.md` COMM-5-e Card · 5-i Info Box · 5-k Loading · 5-m(1/4) Basic Popup · 5-c Button | 그리는 요소의 컴포넌트 고르기 | O | LI-QUK #0 · #3 · #4-1 · #6 · #7 · #8, Case 1 | Table Card: 제목 띠 · 열 제목 한 줄 · 줄 1~10 · 열 최대 4. Info Box: 안내 문구 상자. Spinner: 로딩 중 값 '-' · 관련 버튼 비활성. Basic Popup: 팝업 틀은 직접 그림, 하단 Square. Popup 안 Square는 L |
 | 1 | 예전 논의 | PD-0003 (`old-pending/`, 대기) | 반영 대기 LI-QUK-R06 | - | | (정해지지 않았는지 확인용. POL-SMP-007 정의 · POL-SMP-008 규칙 3으로 Total · STAT Sample 셈이 정해져 C3으로 그림) |
 
 ### 관련 자료 없는 영역 · 요소
@@ -278,4 +279,4 @@ started: 2026-11-30
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목: (전체 항목 ID)
-- 고친 카탈로그 줄: (코드 · 무엇을 — 새 줄 / 사용 화면 더함 / 등급(Property) 채움, `alert/`)
+- 고친 카탈로그 줄: Confirm_001 — 발생 조건 「Quick Start 진행 중 [X] 선택 시」 → 「Quick Start [Cancel] 선택 시」 (C11) / Confirm_002 — 발생 조건 「[Run Start] 선택 시」 → 「[Run Start] · [Quick Start] 선택 시」 (C12) (`alert/alert-catalog.csv`, 사용 화면에는 이미 LI-QUK 있음)
