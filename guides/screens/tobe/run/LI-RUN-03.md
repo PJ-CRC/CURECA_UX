@@ -244,7 +244,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 #### 1-1. Capacity가 표시되는 경우
 
-- 최대 적재량을 관리하는 Storage(High-throughput Extraction의 EB Storage · WB2 Storage, Consumable Storage의 Trolley)에 Capacity 값 노출
 
 ## Alert · Confirm · Toast
 
