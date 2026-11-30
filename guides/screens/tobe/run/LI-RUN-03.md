@@ -14,7 +14,7 @@ policies: [POL-SMP-007, POL-INV-002, POL-INV-003, POL-INV-004, POL-INV-007]
 basis:         # 화면 기준: 4단계 UX 확정 때 적음
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4321-29625
 ---
 # LI-RUN-03 Check Reagents
 

@@ -14,7 +14,7 @@ policies: [POL-SMP-007 · DS-0023, POL-EQP-003]
 basis:         # 화면 기준: 4단계 UX 확정 때 적음
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4321-29621
 ---
 # LI-RUN-P Run Notification
 

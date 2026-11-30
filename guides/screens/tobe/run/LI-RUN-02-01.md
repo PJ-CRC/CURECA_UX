@@ -14,7 +14,7 @@ policies: [POL-SMP-007, POL-TST-001 · DS-0024, POL-TST-006]
 basis:         # 화면 기준: 4단계 UX 확정 때 적음
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4321-29624
 ---
 # LI-RUN-02-01 Check Test Protocol
 
