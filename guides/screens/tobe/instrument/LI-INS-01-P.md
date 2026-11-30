@@ -19,7 +19,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 # LI-INS-01-P Door Control Popup
 
 - T/L 차이: L-IOS 단독 Popup (T-IOS 짝 없음)
-- 호출하는 화면: Confirm_036 · Confirm_037 (2-5 장비 모듈 상태가 Running일 때 [Unlock]), Alert_048 (2-5 Door가 Open인 채 [Lock])
+- 호출하는 화면: Confirm_008 (2-5 장비 모듈 상태가 Running일 때 [Unlock]), Alert_048 (2-5 Door가 Open인 채 [Lock])
 - 호출되는 곳: [LI-INS-01-T] Overview Tab 6 [Door Control], Dashboard [LI-DAS] 5-2 [Unlock]
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -92,7 +92,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
   - <span style="color:red">그 밖의 Module(Flexible Extraction · PCR Setup · Universal PCR)은 [Unlock] Disabled</span>
 - 동작
   - <span style="color:red">조건부 허용 Module의 장비 모듈 상태가 Running일 때</span> [Unlock] 클릭 시 현재 작업을 마무리한 뒤 잠금 해제
-    - [Unlock] 클릭 → Confirm 노출 : Confirm_036 (Plate Sealing은 Confirm_037) → Pausing 상태로 전환 → Paused 상태가 된 뒤 잠금 해제 → Door 열기 가능
+    - [Unlock] 클릭 → Confirm 노출 : <span style="color:red">Confirm_008</span> → <span style="color:red">OK</span> 선택 시 Pausing 상태로 전환 → Paused 상태가 된 뒤 잠금 해제 → Door 열기 가능
   - 잠금 해제가 불가능한 때 [Unlock] 버튼을 Disabled로 노출
   - Door가 Unlocked가 되면 버튼이 [Lock]으로 바뀜 (기존 Unlocked Disabled 표기 대신)
   - [Lock] 버튼 : Lock Status가 Unlocked일 때 노출
@@ -109,6 +109,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 **2-6  안내 문구**
 - Door를 닫은 뒤 [Lock] 버튼을 눌러야 잠긴다는 내용을 안내하는 문구
+- <span style="color:red">Door Unit 영역 안 [Lock] 안내(2-7 · 케이스)도 같은 문구 "Close the door and press the 'Lock' button to resume the module." 하나로 씀</span>
 - 정책 참고 : POL-EQP-008
 
 **2-7  Door Unit 영역 안 안내 문구**
@@ -171,11 +172,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 #### 3-2. 일시 정지 되는 안내 및 계속 진행할 것인지 묻는 Confirm
 
-- 일시 정지 되는 안내 및 계속 진행할 것인지 묻는 Confirm
+- 잠금 해제를 묻는 Confirm : <span style="color:red">Confirm_008</span>
 
-#### 3-3. Confirm에서 Continue 선택 시
+#### 3-3. Confirm에서 <span style="color:red">OK</span> 선택 시
 
-- Confirm에서 <span style="color:red">Continue</span> 선택 시, 해당 클릭한 Door의 버튼이 Disabled 상태로 변경되며 아래에 메시지 노출
+- Confirm에서 <span style="color:red">OK</span> 선택 시, 해당 클릭한 Door의 버튼이 Disabled 상태로 변경되며 아래에 메시지 노출
 
 #### 3-4. Paused 완료
 
@@ -189,7 +190,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 #### 4-1. Plate Sealing [Unlock] 클릭 시 Confirm
 
-- 위와 케이스만 같고 Confirm 메시지만 다르게 적용
+- 위와 케이스만 같고 <span style="color:red">Confirm도 같은 Confirm_008</span>
 - Plate Sealing 내 Cold Storage 접근이 불가하여 PCR Setup Module도 함께 일시정지 됨
 
 ### Case 5. 장비 통합 상태가 Running 또는 Partial Running일 경우, Unlock All Doors 버튼 Disabled
@@ -242,8 +243,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
-| 2-5 | Confirm | Confirm_036 | 조건부 허용 Module의 장비 모듈 상태가 Running일 때 [Unlock] 클릭 시 | Continue 선택 시 → Pausing으로 전환 후 Paused가 되면 잠금 해제 / Cancel 선택 시 → Confirm 닫힘 |
-| 2-5 | Confirm | Confirm_037 | Plate Sealing의 장비 모듈 상태가 Running일 때 [Unlock] 클릭 시 | Continue 선택 시 → Plate Sealing · PCR Setup이 Pausing으로 전환 후 Paused가 되면 잠금 해제 / Cancel 선택 시 → Confirm 닫힘 |
+| 2-5 | Confirm | Confirm_008 | 조건부 허용 Module의 장비 모듈 상태가 Running일 때 [Unlock] 클릭 시 (Plate Sealing 포함) | OK 선택 시 → Pausing으로 전환 후 Paused가 되면 잠금 해제 (Plate Sealing은 PCR Setup도 함께 Pausing) / Cancel 선택 시 → Confirm 닫힘 |
 | 2-5 | Alert | Alert_048 | Door가 Open(Unlocked)일 때 [Lock] 클릭 시 | OK 선택 시 → Alert 닫힘 |
 
 ## 화면 예시 글자
@@ -254,12 +254,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | 1 | Module Type 타이틀 | Sample Storage | 기존 원본, `glossary/modules.csv` |
 | 2 · 2-1 | Module · 상태 | Sample Storage (1) · Paused | 기존 원본 (Module `Sample Pre-treatment (1)` → `Sample Storage (1)`, C42), `glossary/status-values.csv` 장비 모듈 상태 |
 | 2-2 · 2-3 · 2-5 | Door 2행 | Door (Left) · Open · Lock / Door (Right) · Closed · Unlock | `glossary/module-units.csv` SampleStorage Door, `glossary/status-values.csv` 도어 열림 상태 |
-| 2-6 | 안내 문구 | Close the door and press the 'Lock' button to resume the module. | 기존 원본 (마침표 C43, Q5) |
-| 2-7 | 안내 문구 | Close the door, then press Lock to lock it. | 기존 원본 (Q5) |
+| 2-6 | 안내 문구 | Close the door and press the 'Lock' button to resume the module. | 기존 원본 (마침표 C43, Q5 답 C53) |
+| 2-7 | 안내 문구 | Close the door and press the 'Lock' button to resume the module. | Q5 답 (C53) |
 | 3 | 버튼 | Unlock All Doors | 기존 원본 (대소문자 C43) |
 | - | 기획 메모 | 예시)안내문구 노출영역 - 자세한 내역은 하단케이스 참고필요 | 기존 원본 |
 | 2-1 · 2-5 · 2-7 | 케이스 조각 | 기존 원본 그대로, 바꾼 값만: Case 3 · 5 · 6 조건부 허용 Module의 `Cannot unlock while the module is running.` 지움 · [Unlock] 활성 (C32) / Case 5 Sample Storage (1) Door (Right) · Sample Pre-treatment (1) · (3) Door의 `Cannot unlock while the system is running.` 지움 · [Unlock] 활성 (C32) / Case 7 `Confirm_031` → `Alert_048` (C31) / Case 8 Sample Pre-treatment (1) · Closed · Unlock: Door / Door (Upper) · Door (Lower) · Door (Rear) | 기존 원본 (3543:337614), `glossary/module-units.csv` SamplePretreatment Door |
-| 2-5 | Case 3 · 4 Confirm | Do you want to continue? / Finishing current task, then pausing. Once paused, the lock will be released and the door can be opened manually. / Cancel · Continue (Case 4: Finishing current task, then pausing. For safety, PCR Setup Module will also pause. Lock will release and door can be opened.) | 기존 원본 (Q1) |
+| 2-5 | Case 3 · 4 Confirm | Confirm_008: Unlock the door? / Cancel · OK (Case 3 · 4 같음) | Q1 답 (C52), `alert/alert-catalog.csv` |
 
 ## 화면 표기 글자
 
@@ -283,22 +283,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | Closed | 화면 2-3 · 케이스 Case 2 ~ 8 | |
 | Lock | 화면 2-5 · 케이스 Case 3-4 · 5-1 | |
 | Unlock | 화면 2-5 · 케이스 Case 2 ~ 8 | |
-| Close the door, then press Lock to lock it. | 화면 2-6 · 케이스 Case 6-1 | |
-| Close the door and press the 'Lock' button to resume the module. | 화면 2-7 · 케이스 Case 5-1 · 6-1 | |
+| Close the door and press the 'Lock' button to resume the module. | 화면 2-6 · 2-7 · 케이스 Case 3-4 · 5-1 · 6-1 | |
 | Cannot unlock while the system is running. | 디스크립션 2-7 · 케이스 Case 2-1 · 3 · 5-1 | |
 | Pausing for door unlocking. Please wait. | 디스크립션 2-7 · 케이스 Case 3-3 · 5-1 | |
-| Close the door and press Lock. The module will resume once locked. | 케이스 Case 3-4 · 5-1 | |
 | Universal PCR | 케이스 Case 2-1 · 5-1 | |
 | Sample Pre-treatment | 케이스 Case 3 · 5-1 · 8 | |
 | Consumable Storage | 케이스 Case 6-1 | |
-| Do you want to continue? | 케이스 Case 3-2 · 4-1 | |
-| Finishing current task, then pausing. | 케이스 Case 3-2 · 4-1 | |
-| Once paused, the lock will be released and the door can be opened manually. | 케이스 Case 3-2 | |
-| For safety, PCR Setup Module will also pause. | 케이스 Case 4-1 | |
-| Lock will release and door can be opened. | 케이스 Case 4-1 | |
+| Unlock the door? | 케이스 Case 3-2 · 4-1 | |
 | Cancel | 케이스 Case 3-2 · 4-1 | |
-| Continue | 케이스 Case 3-2 · 4-1 | |
 | Please close the door. | 케이스 Case 7-1 | |
 | The door is open. | 케이스 Case 7-1 | |
 | Close the door, then press Lock again. | 케이스 Case 7-1 | |
-| OK | 케이스 Case 7-1 | |
+| OK | 케이스 Case 3-2 · 4-1 · 7-1 | |

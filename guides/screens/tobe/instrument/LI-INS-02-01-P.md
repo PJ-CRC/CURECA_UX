@@ -131,7 +131,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | 1-1 | Module Type | Sample Pre-treatment | 기존 원본, `glossary/modules.csv` |
 | 1 | 열 | Module - Device / Serial No. / Run-time(h) / Enabled | 기존 원본 |
 | 1 | 9행 (Module · Device · Serial No. · Run-time(h) · Enabled) | 기존 원본 9행 그대로 (Sample Pre-treatment (1) · (2) · (3)과 Sample Aliquoting (Upper) · Sample Aliquoting (Lower) · Sample Processing (Lower), A123B123C1234f123 · 9,193 · Y / N) | 기존 원본 (3543:337184), `glossary/module-units.csv` SamplePretreatment |
-| 1-3 | 번호 표시 1-3 | 기존 원본 자리 그대로 (디스크립션 블록 없음, Q7) | 기존 원본 |
 | 3 | 버튼 | OK | 기존 원본 |
 | 1-2 · 2 | Case 1 · 2 조각 | 기존 원본 그대로 | 기존 원본 (3543:337184 case) |
 
