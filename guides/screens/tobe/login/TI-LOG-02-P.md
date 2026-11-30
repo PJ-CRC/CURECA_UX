@@ -59,10 +59,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 - 내용 : You can try logging in again once the lock is released.
 
 **2  [X] 버튼**
-- 클릭 시, Popup이 닫힌 후 로그인 화면 노출
+- 클릭 시, Popup이 닫힌 후 [TI-LOG-01] Sign In 노출
 
 **3  [<span style="color:red">OK</span>] 버튼**
-- 클릭 시, Popup이 닫힌 후 로그인 화면 노출
+- 클릭 시, Popup이 닫힌 후 [TI-LOG-01] Sign In 노출
 
 ## 케이스
 
