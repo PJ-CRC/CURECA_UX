@@ -155,7 +155,7 @@ figma:
 | 1 | PCR Setup 4행 | 기존 원본 4행 그대로 | 같은 프레임 PCR Setup 열 |
 | 1 | Plate Sealing 12행 | 기존 원본 12행 그대로 | 같은 프레임 Plate Sealing 열 |
 | Case 1-1 · 2-1 | Consumable Storage 열 | 열 제목 Consumable Storage / All, 문구는 기존 원본 그대로 | 기존 원본 Case |
-| Case 3-1 | Consumable Storage (1) 선택 5행 | 96-DWP 3 ea / 1000 μL Tip 288 ea (3 racks) / 300 μL Tip 196 ea (2 racks) / Wide Bore Tip 288 ea (3 racks) / LB DWP 288 rxns (3 DWPs) | 기존 원본 Case, `glossary.md` (T → rxns) |
+| Case 3-1 | Consumable Storage (1) 선택 5행 | 96-DWP 3 ea / LB DWP 288 rxns (3 DWPs) / 1000 μL Tip 288 ea (3 racks) / 300 μL Tip 196 ea (2 racks) / Wide Bore Tip 288 ea (3 racks) | L 기존 원본 Case (LB DWP가 두 번째), `glossary.md` (T → rxns) |
 | Case 3-2 | Plate Sealing All 4행 | Allplex™ HPV28 Detection 300 rxns (3 sets) / Allplex™ PneumoBacter Assay 300 rxns (3 sets) / Allplex™ Respiratory Panel 1 300 rxns (3 sets) / Allplex™ Respiratory Panel 2 300 rxns (3 sets) | 기존 원본 Case, `glossary.md` (T → rxns) |
 
 ## 화면 표기 글자
