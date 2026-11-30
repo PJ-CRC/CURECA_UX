@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | UX 확정 (2026-11-30) · 내부 검토 반영 (요청자가 고객 UX 검토 없이 확정, Workbench R014 답 2026-11-30) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · UX 확정 기입함 (2026-11-30, 내부 검토 반영) · UI 작업 줄 `대상` · basis 기입 · 재설계 후 변경 내역 메모 7개 만듦 (Figma, 기획 진행 표시는 케이스 3이라 그대로). 절차 4 언어셋 대조 · 화면 MD Language ID 채움, 요청자 확인 11 · 12 (비슷한 글자) 답 기다림 - 답대로 언어셋 절을 고친 뒤 UI팀에 넘길 것(`templates/ui-handover.md`, 케이스 3이라 작업 범위 `다시 그리기 (글자만)` · 언어셋 줄만)을 보여 줌 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 4 순서 5 · 6 / 작업 기록 "언어셋" · "요청자 확인" · "요건 목록" 요건 1)
+이어서 작업할 곳: 4단계 · UI팀에 넘길 것을 보여 줌 (2026-11-30), UI팀 작업 · 고객 UI 검토 기다림 (요청자가 "UI 확정됐어"라고 알리면 절차 5) (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 5 · 6 / 작업 기록 "검토 질의" · "언어셋")
 
 ## 요청
 <!-- 1단계 절차 1번. 요청 글 한두 줄과 출처, 공유 파일 (아래 "항목마다 적는 법") -->
@@ -402,7 +402,7 @@ started: 2026-11-30
 | 변경 | TI-INS-02-T · LI-INS-02-T 화면 6 | LID-INS-052 | Waste Status → Waste Bin/Bottle Status | O | 있음 (LID-IVT-010) |
 | 변경 | LI-INS-01-P 화면 3 · 케이스 Case 5-1 · 6-1 | LID-INS-014 | Unlock all doors → Unlock All Doors (표기 규칙) | O | 있음 (LID-INS-014, 표기만 다름) |
 | 변경 | TI-INS-02-T · LI-INS-02-T 화면 5 · 디스크립션 1 · 7 | LID-INS-054 | No item → No item. (표기 규칙) | O | 있음 (LID-INS-054, 표기만 다름) |
-| 변경 (확인 필요) | LI-INS-01-P 화면 2-6 · 2-7 · 케이스 Case 3-4 · 5-1 · 6-1 | | * Close the door and press the 'Lock' button to resume the module → Close the door and press the 'Lock' button to resume the module. | O | 비슷한 글자 있음 (LID-INS-039, 앞 `* ` · 마침표만 다름) → 요청자 확인 11 |
+| 변경 | LI-INS-01-P 화면 2-6 · 2-7 · 케이스 Case 3-4 · 5-1 · 6-1 | LID-INS-039 | * Close the door and press the 'Lock' button to resume the module → Close the door and press the 'Lock' button to resume the module. (표기 규칙, 앞 `* `도 지움 - 요청자 확인 11) | O | 있음 (LID-INS-039, 표기만 다름) |
 | 신규 | TI-INS-01-T · LI-INS-01-T 화면 2 (C18 `Dignosctics` → ) | LID-INS-002 | Diagnostics (Dx) System | - (장비 구분 이름, DB 번역 `-`) | 있음 (LID-INS-002) |
 | 신규 | TI-INS-01-T · LI-INS-01-T 화면 3-2 (C18 `Enablde` → ) · TI-INS-02-01-P 표 머리 (C26 `Enable` → , `Enable`은 라디오에 남음) | LID-INS-003 | Enabled | O | 있음 (LID-INS-003) |
 | 신규 | TI-INS-01-T · LI-INS-01-T 화면 1 · 4-1, TI-INS-02-T · LI-INS-02-T Tab (C15 `HT Extraction` · C16 `Ht Extraction` → ) | LID-EVT-051 | High-throughput Extraction | - (Module 이름, 미번역) | 있음 (LID-EVT-051) |
@@ -421,7 +421,7 @@ started: 2026-11-30
 | 제거 | LI-INS-01-P 케이스 Case 3-2 · 4-1 (C52) | | Continue | - (제거) | 없음 |
 | 제거 | LI-INS-01-P 화면 2-7 · 케이스 Case 6-1 (C53, 2-6과 같은 글로) | | Close the door, then press Lock to lock it. | - (제거) | 없음 |
 | 제거 | LI-INS-01-P 케이스 Case 3-4 · 5-1 (C53) | | Close the door and press Lock. The module will resume once locked. | - (제거) | 없음 |
-| 확인 필요 | TI-INS-01-T · LI-INS-01-T 화면 2 (바뀌지 않음) | | Sample Preparation (Prep) System | O | 비슷한 글자 있음 (LID-INS-001 `Sample Pre-treatment (Prep) System`, 단어 다름) → 요청자 확인 12 |
+| DB 맞춤 (표기) | TI-INS-01-T · LI-INS-01-T 화면 2 (바뀌지 않음) | LID-INS-001 | Sample Pre-treatment (Prep) System → Sample Preparation (Prep) System (단어, 요청자 확인 12에서 같은 글자로 정함) | O | 있음 (LID-INS-001) |
 | DB 맞춤 (CID 추가) | TI-INS-01-T · LI-INS-01-T | LID-EVT-048 · LID-EVT-049 · LID-EVT-050 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 · LID-INS-016 · LID-RUN-009 · LID-INS-018 (L은 LID-INS-007 더함) | 10개 (L 11개) | DB 그대로 | 있음 |
 | DB 맞춤 (CID 추가) | LI-INS-01-P | LID-EVT-048 · LID-EVT-053 · LID-EVT-050 · LID-EVT-049 · LID-DAS-023 · LID-DAS-022 · LID-EVT-037 · LID-STN-021 · LID-RUN-011 | 9개 | DB 그대로 | 있음 |
 | DB 맞춤 (CID 추가) | TI-INS-02-T · LI-INS-02-T | LID-EVT-048 · LID-EVT-049 · LID-EVT-050 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 · LID-IVT-069 · LID-IVT-117 · LID-IVT-147 · LID-IVT-148 (L은 LID-INS-030 · LID-INS-031 · LID-INS-013 · LID-INS-053 더함) · 공통 LID-COM-TRM-049 · 050 · 051 | 14개 (L 18개) | DB 그대로 | 있음 · 공통에 있음 |
@@ -471,8 +471,9 @@ started: 2026-11-30
 | 8 | 2026-11-30 | 2단계 · 절차 6 (단계 전환) | 3단계로 넘어갈지 | | |  넘어감 (2026-11-30) |
 | 9 | 2026-11-30 | 4단계 · 절차 1 순서 4 → 절차 3 (언제) | 사용자 확인 목록과 질의가 모두 풀림 - 최종으로 UX 확정을 할지 (아직이면 고객 UX 검토 기다림). 기계 검사 한 번 더는 절차 1 기계 검사 뒤 고친 화면이 없어 묻지 않음 | 요건 1 | | UX 확정 (2026-11-30) |
 | 10 | 2026-11-30 | 4단계 · 절차 3 순서 3 (UI 작업 줄, 9에서 확정할 때만) | 요건 1 UI 작업 줄을 `대상`으로 (1단계 임시 값 `대상 아님`). 근거: 배치 · 요소가 바뀜 (C21 · C45 · C46 · C47 · C40 · C41 · C48 · C51), 화면 표기 글자가 바뀜 (C11 · C14 · C15 · C19 · C20 · C42 · C52 · C53). 디자인 화면은 읽지 않아 디자인 화면에서 그 글자를 쓰는 곳은 보지 못함. Ver은 케이스 3이라 묻지 않음 | 요건 1, TI/LI-INS-01-T · LI-INS-01-P · TI/LI-INS-02-T · TI/LI-INS-02-01-P | | 대상으로 확인 (2026-11-30) |
-| 11 | 2026-11-30 | 4단계 · 절차 4 순서 3 (예외 - 비슷한 글자) | 화면 `Close the door and press the 'Lock' button to resume the module.`과 언어셋 LID-INS-039 `* Close the door and press the 'Lock' button to resume the module`(앞 `* `와 마침표만 다름)를 같은 글자로 볼지. 같은 글자면 LID-INS-039를 화면 글자로 고치는 `변경`, 다르면 `신규` | LI-INS-01-P 2-6 · 2-7 · 케이스, LID-INS-039 | 언어셋 절 그 줄의 Language ID를 비우고 `변경 (확인 필요)`로 둠 | |
-| 12 | 2026-11-30 | 4단계 · 절차 4 순서 3 (예외 - 비슷한 글자) | 화면 `Sample Preparation (Prep) System`(asis 그대로)과 언어셋 LID-INS-001 `Sample Pre-treatment (Prep) System`(단어 다름)을 같은 글자로 볼지. 용어집 `Prep 시스템` = Sample Preparation Master Control System이라 화면 글자가 맞는 쪽으로 봄(추천: 같은 글자, DB를 화면에 맞춤) | TI-INS-01-T · LI-INS-01-T 2, LID-INS-001 | 언어셋 절 그 줄을 `확인 필요`로, 화면 MD 표 Language ID 비움 | |
+| 11 | 2026-11-30 | 4단계 · 절차 4 순서 3 (예외 - 비슷한 글자) | 화면 `Close the door and press the 'Lock' button to resume the module.`과 언어셋 LID-INS-039 `* Close the door and press the 'Lock' button to resume the module`(앞 `* `와 마침표만 다름)를 같은 글자로 볼지. 같은 글자면 LID-INS-039를 화면 글자로 고치는 `변경`, 다르면 `신규` | LI-INS-01-P 2-6 · 2-7 · 케이스, LID-INS-039 | 언어셋 절 그 줄의 Language ID를 비우고 `변경 (확인 필요)`로 둠 | 같은 글자 (2026-11-30) |
+| 12 | 2026-11-30 | 4단계 · 절차 4 순서 3 (예외 - 비슷한 글자) | 화면 `Sample Preparation (Prep) System`(asis 그대로)과 언어셋 LID-INS-001 `Sample Pre-treatment (Prep) System`(단어 다름)을 같은 글자로 볼지. 용어집 `Prep 시스템` = Sample Preparation Master Control System이라 화면 글자가 맞는 쪽으로 봄(추천: 같은 글자, DB를 화면에 맞춤) | TI-INS-01-T · LI-INS-01-T 2, LID-INS-001 | 언어셋 절 그 줄을 `확인 필요`로, 화면 MD 표 Language ID 비움 | 같은 글자 - 언어셋을 화면에 맞춤 (2026-11-30) |
+| 13 | 2026-11-30 | 4단계 · 절차 4 순서 5 (UI팀에 넘길 것을 보여 줌) | UI팀에 넘길 것(`templates/ui-handover.md`, 케이스 3이라 작업 범위 `다시 그리기 (글자만)` 화면 6개 · 언어셋 줄만)을 보여 줌. UI 확정 · 고객 UI 검토에서 바뀐 것을 기다림 | 요건 1 | | |
 
 ## 이 작업의 논의 대상
 <!-- 2 · 3 · 4단계가 논의 대상을 만들거나 결정 줄을 더할 때마다 한 줄. 5단계는 `결정`인 줄을 반영함 -->

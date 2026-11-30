@@ -148,7 +148,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | PCR Setup | 화면 1 · 화면 3-1 | LID-SPT-026 |
 | Plate Sealing | 화면 1 · 화면 3-1 | LID-SPT-032 |
 | Universal PCR | 화면 1 · 화면 3-1 | LID-EVT-053 |
-| Sample Preparation (Prep) System | 화면 2 | |
+| Sample Preparation (Prep) System | 화면 2 | LID-INS-001 |
 | Diagnostics (Dx) System | 화면 2 | LID-INS-002 |
 | Enabled | 화면 3-2 | LID-INS-003 |
 | Total | 화면 3-2 | LID-SPT-023 |
