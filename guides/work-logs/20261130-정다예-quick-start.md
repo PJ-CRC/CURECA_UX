@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+| 추천대로 진행 (2026-11-30) |undefined| 추천대로 진행 (2026-11-30) |undefined| 추천대로 진행 (2026-11-30) |undefined| 추천대로 진행 (2026-11-30) |undefined| 추천대로 진행 (2026-11-30) |undefined| 추천대로 진행 (2026-11-30) |undefined| 추천대로 진행 (2026-11-30) |undefinedstatus: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 정다예
 menu: Quick Start (QUK)
 cids: [LI-QUK]
@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5 요건 목록 확인 질문(요청자 확인 1 ~ 7)을 보냄, 답 기다림 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "대상 화면의 반영 대기 항목" · "요청자 확인")
+이어서 작업할 곳: 1단계 · 절차 5 답(요청자 확인 1 ~ 7) 반영함(반영 대기 open.md · closed.md R09 제외). 처음 질문에서 빠진 LI-QUK-R11 ~ R14를 요청자 확인 8 ~ 11(Q10 ~ Q13)로 다시 물음, 답 기다림. 답을 받으면 반영 대기 고치고 "단계" 표 1단계 마침 점검 → 2단계 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "대상 화면의 반영 대기 항목" · "요청자 확인")
 
 ## 요청
 
@@ -82,21 +82,27 @@ started: 2026-11-30
 | 2 | 1. 기능 정의가 안 된 요소: 팝업 닫기 [X]가 화면에 없음. Confirm_001 카탈로그 조건은 "Quick Start 진행 중 [X] 선택 시" (반영 대기 LI-QUK-R10과 같은 곳) | LI-QUK #7 | 2단계 | |
 | 3 | 4. 요청과 기존 화면이 맞지 않는 곳: #8 [Quick Start] → Confirm_002. 카탈로그 Confirm_002 조건은 "[Run Start] 선택 시"만 | LI-QUK #8 | 2단계 | |
 | 4 | 1. 기능 정의가 안 된 요소: Case 1 로딩 중 소모품 · 시약 · Protocol · 폐기함 칸에 무엇을 보여 주는지 (케이스 화면 글자에는 Sample 수 `-`만 있음) | LI-QUK Case 1 | 3단계 | |
+| 5 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LI-QUK-R06 STAT Storage Sample을 Total Sample · STAT Sample에 셈하는 법 (PD-0003) | LI-QUK #2 | 2단계 | |
+| 6 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LI-QUK-R10 [Cancel] → Confirm_001, 카탈로그 조건은 [X] (#2와 같은 곳) | LI-QUK #7 | 2단계 | |
 
 ## 대상 화면의 반영 대기 항목
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 용어 · 표기 (`glossary/terms.csv`, 오타) | Quick Start (LI-QUK) | LI-QUK-R02 | 4 "nsufficient" | Insufficient | |
-| 1 용어 · 표기 (`glossary/terms.csv`, 오타) | Quick Start (LI-QUK) | LI-QUK-R05 | 4-1 "유효기한", 버전 메모 "유효기간" | Expiration Date | |
-| 1 용어 · 표기 (`glossary/terms.csv`, 오타) | Quick Start (LI-QUK) | LI-QUK-R08 | 6 "장비 내 waste bin/bottle", "폐기함", 화면 "Check waste bin/bottle" | Waste Bin/Bottle | |
-| 2 재고 상태 (`glossary/status-values.csv 재고 상태`, POL-INV-003) | Quick Start (LI-QUK) | LI-QUK-R04 | 4 Reagent에 재고 상태(Insufficient / Low / Sufficient)를 씀 | 디스크립션에 넣음: Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient)를 씀 | |
-| 2 재고 상태 (`glossary/status-values.csv 재고 상태`, POL-INV-003) | Quick Start (LI-QUK) | LI-QUK-R03 | 3 Insufficient "재고가 0인", Low "재고가 부족한" | TI-IVT-03-T 반영 대기 목록 1과 같이 (정의는 상태값 표, 화면 문구는 예시) — 바뀔 글 안: 묻기 | |
-| 3 정책 (POL-SMP-007 규칙 8) | Quick Start (LI-QUK) | LI-QUK-R07 | 5 Protocol은 Applied 값만 보여 줌. Allow Protocol Changes Before Test가 ON이어도 Quick Start에서는 바꿀 수 없는지 설명 없음 | 디스크립션에 넣음: Quick Start는 Protocol Setting의 Applied Protocol로만 Run함. Allow Protocol Changes Before Test가 On이어도 여기서는 Protocol을 고를 수 없음 | |
-| 4 디스크립션 정리 (점검 발견) | Quick Start (LI-QUK) | LI-QUK-R01 | 0 표출 항목에 Check test protocol(5), Check waste bin/bottle(6)이 빠짐. "시약 유효기한 상태"는 4-1 문구만 남음 | 표출 항목을 1~6과 맞춤 — 바뀔 글 안: 묻기 | |
-| 4 디스크립션 정리 (점검 발견) | Quick Start (LI-QUK) | LI-QUK-R09 | 화면 "SG protocol" | LI-RUN-02-01 반영 대기 목록 6과 같이 통일 — LI-RUN-02-01-R06 값은 `SG protocol`(2026-11-30 정다예 답). 이 화면은 이미 `SG protocol` | |
-| 5 무엇으로 바꿀지 아직 정해지지 않은 항목 | Quick Start (LI-QUK) | LI-QUK-R06 | 2 "(트롤리에 도킹된)" | STAT Storage Sample을 Total Sample·STAT Sample에 어떻게 셈할지 팀 논의 후 정함 (PD-0003, 상태 대기) | |
-| 5 무엇으로 바꿀지 아직 정해지지 않은 항목 | Quick Start (LI-QUK) | LI-QUK-R10 | 7 [Cancel] → Confirm_001. 카탈로그 Confirm_001 조건은 "Quick Start 진행 중 [X] 선택 시" | 조건을 [Cancel]로 맞추거나 [X]를 화면에 둠 | |
+| 1 용어 · 표기 (`glossary/terms.csv`, 오타) | Quick Start (LI-QUK) | LI-QUK-R02 | 4 "nsufficient" | Insufficient | 반영 (2026-11-30 정다예 답) |
+| 1 용어 · 표기 (`glossary/terms.csv`, 오타) | Quick Start (LI-QUK) | LI-QUK-R05 | 4-1 "유효기한", 버전 메모 "유효기간" | Expiration Date | 반영 (2026-11-30 정다예 답) |
+| 1 용어 · 표기 (`glossary/terms.csv`, 오타) | Quick Start (LI-QUK) | LI-QUK-R08 | 6 "장비 내 waste bin/bottle", "폐기함", 화면 "Check waste bin/bottle" | Waste Bin/Bottle | 반영 (2026-11-30 정다예 답) |
+| 2 재고 상태 (`glossary/status-values.csv 재고 상태`, POL-INV-003) | Quick Start (LI-QUK) | LI-QUK-R04 | 4 Reagent에 재고 상태(Insufficient / Low / Sufficient)를 씀 | 디스크립션에 넣음: Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient)를 씀 | 반영 (2026-11-30 정다예 답) |
+| 2 재고 상태 (`glossary/status-values.csv 재고 상태`, POL-INV-003) | Quick Start (LI-QUK) | LI-QUK-R03 | 3 Insufficient "재고가 0인", Low "재고가 부족한" | TI-IVT-03-T 반영 대기 목록 1과 같이 (정의는 상태값 표, 화면 문구는 예시) — 바뀔 글 안: 묻기 | 반영 — 안 1: 3 Insufficient "재고가 0인(Insufficient: 그 품목을 쓰는 단계에서 Error로 가동 중단) 소모품 항목 수", Low "필요 수량보다 1개 이상 적으나 가동은 가능한(Low) 소모품 항목 수" (4도 같게) (2026-11-30 정다예 답) |
+| 3 정책 (POL-SMP-007 규칙 8) | Quick Start (LI-QUK) | LI-QUK-R07 | 5 Protocol은 Applied 값만 보여 줌. Allow Protocol Changes Before Test가 ON이어도 Quick Start에서는 바꿀 수 없는지 설명 없음 | 디스크립션에 넣음: Quick Start는 Protocol Setting의 Applied Protocol로만 Run함. Allow Protocol Changes Before Test가 On이어도 여기서는 Protocol을 고를 수 없음 | 반영 (2026-11-30 정다예 답) |
+| 4 디스크립션 정리 (점검 발견) | Quick Start (LI-QUK) | LI-QUK-R01 | 0 표출 항목에 Check test protocol(5), Check waste bin/bottle(6)이 빠짐. "시약 유효기한 상태"는 4-1 문구만 남음 | 표출 항목을 1~6과 맞춤 — 바뀔 글 안: 묻기 | 반영 — 검사 대상 검체 수(2) · 소모품 재고 상태(3) · 시약 재고 상태(4) · 만료 시약 안내 문구(4-1) · 적용 Protocol(5) · Waste Bin/Bottle 상태(6) (2026-11-30 정다예 답) |
+| 4 디스크립션 정리 (점검 발견) | Quick Start (LI-QUK) | LI-QUK-R09 | 화면 "SG protocol" | LI-RUN-02-01 반영 대기 목록 6과 같이 통일 — LI-RUN-02-01-R06 값은 `SG protocol`(2026-11-30 정다예 답). 이 화면은 이미 `SG protocol` | 제외 (2026-11-30, 바꾸지 않음: 이미 `SG protocol`) (2026-11-30 정다예 답) |
+| 5 무엇으로 바꿀지 아직 정해지지 않은 항목 | Quick Start (LI-QUK) | LI-QUK-R06 | 2 "(트롤리에 도킹된)" | STAT Storage Sample을 Total Sample·STAT Sample에 어떻게 셈할지 팀 논의 후 정함 (PD-0003, 상태 대기) | 반영 (2단계로 넘김) (2026-11-30 정다예 답) |
+| 5 무엇으로 바꿀지 아직 정해지지 않은 항목 | Quick Start (LI-QUK) | LI-QUK-R10 | 7 [Cancel] → Confirm_001. 카탈로그 Confirm_001 조건은 "Quick Start 진행 중 [X] 선택 시" | 조건을 [Cancel]로 맞추거나 [X]를 화면에 둠 | 반영 (2단계로 넘김) (2026-11-30 정다예 답) |
+| 6 1단계 질문에서 빠진 항목 (2026-11-30 추가, 요청자 확인 8 ~ 11) | Quick Start (LI-QUK) | LI-QUK-R11 | 8 [Quick Start] → Confirm_002. 카탈로그 조건은 "[Run Start] 선택 시" | 조건에 Quick Start 추가 | |
+| 6 1단계 질문에서 빠진 항목 (2026-11-30 추가, 요청자 확인 8 ~ 11) | Quick Start (LI-QUK) | LI-QUK-R12 | 0 "Run 실행 조건" 내용이 없음 (LI-RUN-P 항목을 가리키는 것으로 보임) | LI-RUN-P 항목으로 적고, POL-EQP-003 규칙 6(장비 통합 상태)과 함께 적음 — 바뀔 글 안: 묻기 | |
+| 6 1단계 질문에서 빠진 항목 (2026-11-30 추가, 요청자 확인 8 ~ 11) | Quick Start (LI-QUK) | LI-QUK-R13 | 경로 "LNB > Quick Start / Test Status > Quick Start" | IA 경로 Quick Start. Test Status 화면(TI-TMG-02/LI-TMG-02)에 Quick Start 진입이 있는지 확인 (대기 (확인 필요)) — 바뀔 값 안: 묻기 | |
+| 6 1단계 질문에서 빠진 항목 (2026-11-30 추가, 요청자 확인 8 ~ 11) | Quick Start (LI-QUK) | LI-QUK-R14 | 4-1 만료 Reagent 안내 "Expired reagents are discarded or returned unused, depending on the instrument." | LI-RUN-03 반영 대기 목록 13과 같이 문구 유지. 만료 Reagent가 있어도 [Quick Start]를 할 수 있음 | |
 
 ## 근거
 <!-- 2단계. 틀은 flow/2-evidence.md "작업 기록에 쓰는 것"의 "근거 틀" -->
