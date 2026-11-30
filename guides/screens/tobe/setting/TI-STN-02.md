@@ -29,6 +29,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 **0  System Setting 화면**
 - 정의
   - <span style="color:red">CURECA</span> 어플리케이션의 시스템 설정 및 <span style="color:red">~~데이터 백업, 복구,~~</span> 로그 추출을 할 수 있는 메뉴
+- <span style="color:red">백업 · 복원</span>
+  - <span style="color:red">데이터 백업 · 복원은 서버에서 관리하며 이 화면에서 제공하지 않음</span>
 - 진입 방법
   - LNB의 'Setting > System Setting'을 통해 진입
 - User Type : Service, Admin
@@ -77,6 +79,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
   - 1일 이상 기간으로 선택 할 수 있음
   - 최대 30일 선택 가능
   - 오늘 날짜까지 선택 가능하며 미래 날짜는 선택 불가
+- <span style="color:red">Default : 최근 7일 (오늘 포함)</span>
 - 공통 UX 참고 : COMM-5-d
 - 정책 참고 : POL-SYS-004
 
@@ -87,6 +90,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
   - <span style="color:red">~~클릭 시, 윈도우 탐색기가 호출되며, 원하는 경로를 지정할 수 있음~~</span>
   - <span style="color:red">~~전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장~~</span>
   - <span style="color:red">클릭 시, 선택한 기간의 Log 파일을 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 선택하지 않음)</span>
+  - <span style="color:red">다운로드 실패 시 별도 Alert는 없으며, 실패 여부는 웹 브라우저의 다운로드 목록에서 확인</span>
 - 공통 UX 참고 : COMM-5-c
 - 정책 참고 : POL-SYS-004, POL-COM-006
 
