@@ -252,6 +252,11 @@ started: 2026-11-30
 | C8 | 오타 "Languge" | Language | `Languge → Language` | LI-STN-02 #1 (화면 글자 · 제목) | LI-STN-02-R02 (오타) | - (T-IOS는 Language 없음) | - | 맞음 (오타, 2026-11-30) |
 | C9 | TI-STN-02 1 Language (번호 블록 전체에 취소선, v2.1.17 Profile 팝업으로 옮김) | 제거된 요소 1개 지움 (기존 디스크립션에서 이미 지운 기능) | `Languge → 없음` (기존 원본도 취소선) | TI-STN-02 #0 (사용자 확인 목록 0번 블록, 라벨 없음) | `flow/3-design-case3.md` 3-2 번호 | - (T-IOS만) | - | |
 | C10 | 영역 · 요소 블록에 Common UX 참고 줄이 없음 | 공통 UX 참고 줄 더함 (COMM-5-q · 5-h(1/2) · 5-d · 5-c · 5-u · 5-m(4/4) · 5-t · 5-m(2/4)) | | TI-STN-02 · LI-STN-02 전체 | `flow/3-design.md` 공통 3-3 "공통 UX 참고", description.md 5절 | O | - | 맞음 (Common UX, 2026-11-30) |
+| C12 | Log Date Range 처음 기간이 없음 | Default : 최근 7일 (오늘 포함) | | TI-STN-02 · LI-STN-02 #6-1 | Q1의 답 | O | O | 맞음 (2026-11-30) |
+| C13 | Path가 비어 있을 때 정의 없음 | 값이 없을 때 Placeholder 노출 (문구는 Q9) | | LI-STN-02 #3-1 | Q2의 답 | - (L-IOS만) | O | 맞음 (2026-11-30) |
+| C14 | 직접 입력한 Path 형식 오류 안내 없음 | [Save] 때 Windows 경로 형식이 아니면 Alert 노출 · 저장하지 않음 (문구 · 코드는 Q10) | | LI-STN-02 #3-1 · #7 | Q3의 답 | - (L-IOS만) | O | 맞음 (2026-11-30) |
+| C15 | T-IOS [Export] 실패 안내 없음 | 별도 Alert 없음, 다운로드 실패는 웹 브라우저 다운로드 목록에서 확인 | | TI-STN-02 #6-2 | Q4의 답 (T-IOS) | - (T-IOS만) | - | 맞음 (2026-11-30) |
+| C16 | 백업 · 복원 안내 없음 | 0 정의에 "데이터 백업 · 복원은 서버에서 관리하며 이 화면에서 제공하지 않음" 더함 | | TI-STN-02 · LI-STN-02 #0 | Q8의 답 | O | - | 맞음 (2026-11-30) |
 | C11 | 오타 · 띄어쓰기 | `Cureca → CURECA` · `Session Timeout설정 → Session Timeout 설정` · `직접 입력도 또는 → 직접 입력 또는` | | TI-STN-02 · LI-STN-02 #0 · #2-1, LI-STN-02 #3-1 | 오타 (R02, 뒤 단계용 5 · 6) | O | - | 맞음 (오타, 2026-11-30) |
 
 ## 검토 질의
