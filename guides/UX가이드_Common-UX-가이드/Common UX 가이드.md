@@ -214,7 +214,7 @@ L-IOS Client Mode(Main Mode · Console Mode · MS Mode)별 LNB 노출 메뉴와 
 - 타이틀로 볼지 애매한 글자는 작업자가 판단해 고친다.
 ### 4-a. Data Notation Rules (1/4) · 날짜 · 순서 · Module명
 
-날짜 · 시간, 검사 항목 · 검체 유형, 소모품 · 시약, Module명을 화면에 표기하는 형태와 노출 순서를 정의한다.
+화면에 표기하는 글자의 대소문자 · 마침표 공통 규칙과, 날짜 · 시간, 검사 항목 · 검체 유형, 소모품 · 시약, Module명의 표기 형태와 노출 순서를 정의한다.
 
 ![COMM-4-a(1/4)](images/comm-4-a-1.png)
 *COMM-4-a(1/4)*
