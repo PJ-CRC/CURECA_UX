@@ -2,8 +2,8 @@
 cid: TI-LOG-01
 pair_cid: LI-LOG-01
 tl_relation: 기능 추가
-title: Sign in
-path: Sign in
+title: Sign In
+path: Sign In
 type: Page
 version: 2.0
 date: 2026.06.15
@@ -16,7 +16,7 @@ basis_versions:
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4073-6
 ---
-# TI-LOG-01 Sign in
+# TI-LOG-01 Sign In
 
 - T/L 차이: L-IOS에는 [Shut Down] 버튼(LI-LOG-01 5)이 있고, T-IOS에는 종료 버튼이 없음
 - 호출하는 화면: [TI-LOG-01-P] Reset Initial Password (4 [Sign In] → 최초 로그인 · 관리자 비밀번호 재설정 뒤), [TI-LOG-02-P] Account Locked (4 [Sign In] → 인증 실패 누적 10회)
@@ -26,7 +26,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 
 ## 디스크립션
 
-**0  Sign in 화면**
+**0  <span style="color:red">Sign In</span> 화면**
 - User Type : Service, Admin, User
 
 **1  Logo**
