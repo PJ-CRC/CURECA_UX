@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 근거 · 분석 시작
+이어서 작업할 곳: 2단계 · 절차 1 ~ 5 끝냄, 절차 6번 질문 4 · 3단계로 넘어갈지 보냄, 답 기다림 (다시 읽을 곳: `flow/2-evidence.md` 절차 6번 "답을 받은 뒤" · "마침 점검" / 작업 기록 "근거" 대조 · "요청자 확인" 7 · 8번 줄)
 
 ## 요청
 <!-- 1단계 절차 1번. 요청 글 한두 줄과 출처, 공유 파일 (아래 "항목마다 적는 법") -->
@@ -93,20 +93,20 @@ started: 2026-11-30
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: [Refresh]에서 데이터 불러오기에 실패했을 때 동작이 없음 (LI-IVT-02-T 3만 Alert_020) | LI-IVT-01-T #4 · LI-IVT-03-T #4 · LI-IVT-04-T #4 · LI-IVT-05-T #4 | 2단계 (POL-LOD) | |
-| 2 | 1. 기능 정의가 안 된 요소: 검색 [Reset] · [Search], Items 건수, 페이지네이션에 디스크립션이 없음 | LI-IVT-06-T #1 · #2 | 3단계 | |
-| 3 | 1. 기능 정의가 안 된 요소: 목록 · 팝업에 값이 없을 때 무엇을 보여 주는지 없음 | LI-IVT-03-T-P #2 · LI-IVT-04-T-P #2 · LI-IVT-06-T #2 | 3단계 | |
-| 4 | 2. Alert · Confirm 보완 필요 지점: [Export] 저장 실패 · 내보낼 목록이 0건일 때 안내가 없음 | LI-IVT-06-T #3 | 2단계 (POL-COM-006) | |
-| 5 | 5. 대상 화면에서 찾은 고칠 점: Unit 이름이 Module-Unit 표와 다름 `Sample Pre-treatment (1) Tip Waste Bin`, `High-throughput Extraction(1) Waste Bin`, `Plate Sealing(1) Sealer Waste Bin`, `PCR Setup(1) / 300 μL Tip Storage` (TI-IVT-01-T와 같은 값, 앞 작업 C1로 고친 값에 맞춤) | LI-IVT-01-T #1 · #3 화면 글자 | 3단계 (용어 점검) | |
-| 6 | 5. 대상 화면에서 찾은 고칠 점: `Required Qty 250 (3 DWPs)` 단위 없음 → `250 rxns (3 DWPs)`, `150  rxns` 띄어쓰기 두 칸 | LI-IVT-01-T #1-4 화면 글자 | 3단계 | |
-| 7 | 5. 대상 화면에서 찾은 고칠 점: 케이스 "구동 중이 아닐 경우, 'No actions required' 문구 표기"의 제목과 조각 글자(`Shown only if system running or Inbound Trolley docked`)가 다름, 케이스 조각 상태값 `Empty` · `Insufficient`(화면은 Insufficient · Low), `Comsumable`, `Pagenation` → `Pagination` | LI-IVT-01-T 케이스 | 3단계 | |
-| 8 | 5. 대상 화면에서 찾은 고칠 점: L-IOS 화면 GNB에 `T-IOS`가 표기됨 | LI-IVT-01-T · LI-IVT-05-T · LI-IVT-06-T GNB | 3단계 | |
-| 9 | 5. 대상 화면에서 찾은 고칠 점: LNB에 다른 화면에 없는 `Status` 메뉴가 있음 | LI-IVT-03-T · LI-IVT-04-T LNB | 3단계 | |
-| 10 | 5. 대상 화면에서 찾은 고칠 점: 케이스 조각 단위 `288T` · `300T` → `rxns` (COMM-4-b) | LI-IVT-02-T 케이스 | 3단계 | |
-| 11 | 5. 대상 화면에서 찾은 고칠 점: `96 ea  (1 rack)` 띄어쓰기 두 칸, 합계 `2,010rxns  (22 tubes)` 띄어쓰기 | LI-IVT-03-T-P #2-1 · LI-IVT-04-T-P #3 화면 글자 | 3단계 | |
-| 12 | 5. 대상 화면에서 찾은 고칠 점: Module 이름에 번호가 없는 것이 섞임 `Flexible Extraction` · `Universal PCR`, `PlateSealing (1)` 띄어쓰기 | LI-IVT-05-T #2 · #3-1 화면 글자 | 3단계 (용어 점검) | |
-| 13 | 5. 대상 화면에서 찾은 고칠 점: Unit 칸에 Module 이름이 들어간 줄 `Plate Sealing(1) / Plate Sealing`, `PCR Setup(1) / PCR Setup` | LI-IVT-06-T #2 화면 글자 | 3단계 (용어 점검) | |
-| 14 | 5. 대상 화면에서 찾은 고칠 점: 0 "Usage Tab"(Tab 이름은 Usage History), "사용되느" 오타 | LI-IVT-06-T #0 | 3단계 | |
+| 1 | 1. 기능 정의가 안 된 요소: [Refresh]에서 데이터 불러오기에 실패했을 때 동작이 없음 (LI-IVT-02-T 3만 Alert_020) | LI-IVT-01-T #4 · LI-IVT-03-T #4 · LI-IVT-04-T #4 · LI-IVT-05-T #4 | 2단계 (POL-LOD) | 근거로 풀림 (POL-INV-001 규칙 4, Alert_020) · C2 |
+| 2 | 1. 기능 정의가 안 된 요소: 검색 [Reset] · [Search], Items 건수, 페이지네이션에 디스크립션이 없음 | LI-IVT-06-T #1 · #2 | 3단계 | 3단계로 |
+| 3 | 1. 기능 정의가 안 된 요소: 목록 · 팝업에 값이 없을 때 무엇을 보여 주는지 없음 | LI-IVT-03-T-P #2 · LI-IVT-04-T-P #2 · LI-IVT-06-T #2 | 3단계 | 3단계로 |
+| 4 | 2. Alert · Confirm 보완 필요 지점: [Export] 저장 실패 · 내보낼 목록이 0건일 때 안내가 없음 | LI-IVT-06-T #3 | 2단계 (POL-COM-006) | 근거로 풀림 (Alert_049 · Alert_050) · C6 |
+| 5 | 5. 대상 화면에서 찾은 고칠 점: Unit 이름이 Module-Unit 표와 다름 `Sample Pre-treatment (1) Tip Waste Bin`, `High-throughput Extraction(1) Waste Bin`, `Plate Sealing(1) Sealer Waste Bin`, `PCR Setup(1) / 300 μL Tip Storage` (TI-IVT-01-T와 같은 값, 앞 작업 C1로 고친 값에 맞춤) | LI-IVT-01-T #1 · #3 화면 글자 | 3단계 (용어 점검) | C1 |
+| 6 | 5. 대상 화면에서 찾은 고칠 점: `Required Qty 250 (3 DWPs)` 단위 없음 → `250 rxns (3 DWPs)`, `150  rxns` 띄어쓰기 두 칸 | LI-IVT-01-T #1-4 화면 글자 | 3단계 | 3단계로 |
+| 7 | 5. 대상 화면에서 찾은 고칠 점: 케이스 "구동 중이 아닐 경우, 'No actions required' 문구 표기"의 제목과 조각 글자(`Shown only if system running or Inbound Trolley docked`)가 다름, 케이스 조각 상태값 `Empty` · `Insufficient`(화면은 Insufficient · Low), `Comsumable`, `Pagenation` → `Pagination` | LI-IVT-01-T 케이스 | 3단계 | 3단계로 |
+| 8 | 5. 대상 화면에서 찾은 고칠 점: L-IOS 화면 GNB에 `T-IOS`가 표기됨 | LI-IVT-01-T · LI-IVT-05-T · LI-IVT-06-T GNB | 3단계 | 3단계로 |
+| 9 | 5. 대상 화면에서 찾은 고칠 점: LNB에 다른 화면에 없는 `Status` 메뉴가 있음 | LI-IVT-03-T · LI-IVT-04-T LNB | 3단계 | 3단계로 |
+| 10 | 5. 대상 화면에서 찾은 고칠 점: 케이스 조각 단위 `288T` · `300T` → `rxns` (COMM-4-b) | LI-IVT-02-T 케이스 | 3단계 | 3단계로 |
+| 11 | 5. 대상 화면에서 찾은 고칠 점: `96 ea  (1 rack)` 띄어쓰기 두 칸, 합계 `2,010rxns  (22 tubes)` 띄어쓰기 | LI-IVT-03-T-P #2-1 · LI-IVT-04-T-P #3 화면 글자 | 3단계 | 3단계로 |
+| 12 | 5. 대상 화면에서 찾은 고칠 점: Module 이름에 번호가 없는 것이 섞임 `Flexible Extraction` · `Universal PCR`, `PlateSealing (1)` 띄어쓰기 | LI-IVT-05-T #2 · #3-1 화면 글자 | 3단계 (용어 점검) | 3단계로 |
+| 13 | 5. 대상 화면에서 찾은 고칠 점: Unit 칸에 Module 이름이 들어간 줄 `Plate Sealing(1) / Plate Sealing`, `PCR Setup(1) / PCR Setup` | LI-IVT-06-T #2 화면 글자 | 3단계 (용어 점검) | C4 |
+| 14 | 5. 대상 화면에서 찾은 고칠 점: 0 "Usage Tab"(Tab 이름은 Usage History), "사용되느" 오타 | LI-IVT-06-T #0 | 3단계 | 3단계로 |
 
 ## 대상 화면의 반영 대기 항목
 <!-- 1단계 절차 3번 순서 4. 틀은 flow/1-requirements.md "대상 화면의 반영 대기 항목 틀" -->
@@ -276,12 +276,19 @@ started: 2026-11-30
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | Spare Cap(Buffer Cartridge Cap) 위치와 부족 표기 (고객 요청, 결정 전. 지금 정책 · 기존 화면대로 그림) | LI-IVT-04-T #2 · #2-3 | DS-0014 | O (TI-IVT-04-T도 같음, 이번 작업은 L-IOS만) | |
 
 ## 변경 확인
 <!-- 사용자 확인 목록의 변경 확인이자 이 작업으로 화면에서 바뀐 요소의 목록. 원본은 이 표(화면 MD에는 두지 않음). reference-rules/work-log.md "틀"의 주석대로 -->
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | Unit 이름 `High-throughput Extraction(1) Waste Bin` · `Plate Sealing(1) Sealer Waste Bin` · `Sample Pre-treatment (1) Tip Waste Bin` · `PCR Setup(1) / 300 μL Tip Storage` · `WasteBin` | Module-Unit 표의 UI 표기로 (module-units.csv) | Waste Bin → DWP Waste Bin · Sealer Waste Bin → Sealer Waste Bin (1) · Tip Waste Bin → Tip Waste Bin (Upper) · 300 μL Tip Storage → 300 μL Tip Storage (1) · WasteBin → Waste Bin | LI-IVT-01-T #1 · #3 | `glossary/module-units.csv` | - (T-IOS 고치지 않음) | O | |
+| C2 | [Refresh] 불러오기 실패 동작 없음 | 불러오기 실패 때 Alert_020 (POL-INV-001 규칙 4) | | LI-IVT-01-T #4 · LI-IVT-03-T #4 · LI-IVT-04-T #4 · LI-IVT-05-T #4 | POL-INV-001 규칙 4, Alert_020 | - (T-IOS 고치지 않음) | O | |
+| C3 | 1 노출 기준 "통합 상태 Run O / Docking X" | Inbound Trolley 도킹 또는 [Run Start] 뒤 Batch가 끝나기 전이면 보여 줌 (Partial Running · Error여도) (POL-INV-003 규칙 2 · 3-1) | | LI-IVT-01-T #1 | POL-INV-003 규칙 2 · 3-1 | - (T-IOS 고치지 않음) | O | |
+| C4 | 목록 Unit 칸 `Plate Sealing` · `PCR Setup` (Module 이름) | Unit 이름으로 (module-units.csv, POL-INV-006 규칙 2) | Plate Sealing → Cold Storage · PCR Setup → PCR Plate Storage | LI-IVT-06-T #2 | `glossary/module-units.csv`, POL-INV-006 규칙 2 | - (T-IOS 고치지 않음) | O | |
+| C5 | [Export] "COMM-5-j(4/4)", T-IOS 동작 줄 함께 있음 | L-IOS 경로 저장 · USB 저장 선택 Popup (COMM-5-m(2/4)), 기본 경로 Export / Import Location, T-IOS 줄 뺌 (POL-COM-006 규칙 4, POL-SYS-004 규칙 3) | | LI-IVT-06-T #3 | POL-COM-006 규칙 4, POL-SYS-004 규칙 3 | - (T-IOS 고치지 않음) | O | |
+| C6 | [Export] 저장 실패 · 0건 안내 없음 | 저장 실패 Alert_049, 내보낼 목록 0건 Alert_050 (경로 · USB 선택 Popup을 열지 않음) | | LI-IVT-06-T #3 | Alert_049 · Alert_050 | - (T-IOS 고치지 않음) | O | |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -300,6 +307,8 @@ started: 2026-11-30
 | 4 | 2026-11-30 | 1단계 · 절차 5번 질문 6 (묶음 4, 값을 함께 물음) | LI-IVT-02-T-R04: IA `LI-IVT-02-T` 줄(201줄)이 이미 Y라 반영된 것으로 닫을지 / 이번엔 안 함 | LI-IVT-02-T-R04, `ia/ia-screens.csv` 201줄 | | 반영된 것으로 닫음 (2026-11-30) |
 | 5 | 2026-11-30 | 1단계 · 절차 5번 질문 7 | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | 이대로 진행 (2026-11-30) |
 | 6 | 2026-11-30 | 1단계 · 절차 5번 질문 6 (묶음 4, 3번 줄 다시 물음) | LI-IVT-01-T-R08: IA 화면 목록 표의 Inventory Summary L-IOS 줄(LI-IVT-01-T)에도 T-IOS 줄처럼 「짝 화면 동일 = Y」를 채울지 (IA 한 칸만 바뀌고 화면 변경 없음) / 바꾸지 않음 / 이번엔 안 함 | LI-IVT-01-T-R08, `ia/ia-screens.csv` 43 · 200줄 | | Y로 채움 (2026-11-30) |
+| 7 | 2026-11-30 | 2단계 · 절차 6번 질문 4 | Sample Pre-treatment 폐기함 Unit(제조사별)을 케이스 화면으로 나눠 그릴지: 나누지 않음(기본 화면 하나 + 디스크립션 「설치된 제조사의 Unit만 노출」, 추천) / 케이스로 나눔 | LI-IVT-05-T #3-2 · LI-IVT-01-T #3 | | |
+| 8 | 2026-11-30 | 2단계 · 절차 6번 (단계 전환) | 3단계로 넘어갈지 | 요건 1 | | |
 
 ## 이 작업의 논의 대상
 <!-- 2 · 3 · 4단계가 논의 대상을 만들거나 결정 줄을 더할 때마다 한 줄. 5단계는 `결정`인 줄을 반영함 (reference-rules/work-log.md "쓰는 법") -->
