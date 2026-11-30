@@ -23,13 +23,13 @@ started: 2026-11-30
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-11-30 | 요청자 확인 (2026-11-30) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5번 요건 목록 확인 질문 보냄, 답 기다림 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "요청자 확인" · "대상 화면의 반영 대기 항목")
+이어서 작업할 곳: 2단계 · 처음부터
 
 ## 요청
 
@@ -84,7 +84,7 @@ started: 2026-11-30
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: Instrument Status 영역의 [View All]에 디스크립션이 없음 (5-1은 [+More]만) | TI-DAS · LI-DAS #5 | 3단계 질문 대기 | |
+| 1 | 1. 기능 정의가 안 된 요소: Instrument Status 영역의 [View All]에 디스크립션이 없음 (5-1은 [+More]만). 요청자 답(요청자 확인 7): Dashboard에서는 제공하지 않는 기능이고 Instrument에만 있음 → TI-DAS · LI-DAS에서 [View All]을 제거된 요소로 그림 | TI-DAS · LI-DAS #5 | 3단계 (변경 확인) | 요청자 답 (요청자 확인 7) |
 | 2 | 1. 기능 정의가 안 된 요소: Instrument Status 행(Status · Door Status · Event) 값의 뜻이 없고 "Instrument 메뉴와 동일한 구조로 해당 페이지 참고 · 표기되는 정보는 살짝 상이"라고만 적음 | TI-DAS · LI-DAS #5 | 3단계 질문 대기 | |
 | 3 | 1. 기능 정의가 안 된 요소: 4 "CURECA 전체 구동 상태"가 가리키는 [전체 Cureca 구동 상태 값]이 asis 페이지 어디에도 없음 (원본에 없음, 추출 빠짐 아님). 장비 통합 상태 정책(POL-EQP-001 · 002)으로 풀릴 수 있음 | TI-DAS · LI-DAS #4 | 2단계 | |
 | 4 | 1. 기능 정의가 안 된 요소: Today's Orders 값이 0일 때 · 리셋 직후 보이는 것이 없음 | TI-DAS · LI-DAS #1 | 3단계 질문 대기 | |
@@ -97,19 +97,19 @@ started: 2026-11-30
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 용어 · 표기 (`glossary/terms.csv`, `status-values.csv`, 이름 (번호) 띄어쓰기) | Dashboard (TI-DAS) | TI-DAS-R01 | Inventory Status 탭 "Empty \| Low" | Insufficient / Low (디스크립션 6과 LI-DAS는 Insufficient) | |
-| 1 | Dashboard (TI-DAS) | TI-DAS-R03 | 4 "CURECA 전체 구동 상태", "전체 Cureca 구동 상태 값" | 장비 통합 상태 (POL-EQP-001·002 참조) | |
-| 1 | Dashboard (TI-DAS) | TI-DAS-R04 | "Cureca", "Lis" | CURECA, LIS | |
-| 1 | Dashboard (TI-DAS) | TI-DAS-R07 | Module 이름과 번호 붙여 씀: High-throughput Extraction(1), PCR Setup(1) | High-throughput Extraction (1) | |
-| 1 | Dashboard (LI-DAS) | LI-DAS-R03 | 4 "CURECA 전체 구동 상태", "Cureca", "Lis" | 장비 통합 상태, CURECA, LIS | |
-| 1 | Dashboard (LI-DAS) | LI-DAS-R06 | Module 이름과 번호 붙여 씀, "Door control" 소문자 | High-throughput Extraction (1), 버튼 대소문자는 PD-0001 결정 후 | |
-| 2 Event 툴팁 예시 글 (`old-rules/language-set.md`) — 항목으로 꺼내 물음 | Dashboard (TI-DAS) | TI-DAS-R08 | Event 툴팁 예시 "ER-0112, 유닛의 상태를 확인해주세요." (한국어) | 영어 화면 문구로 | |
-| 3 Reagent 수량 표기 (`glossary/glossary.md` 표기 규칙, Common UX COMM-4-b) — 항목으로 꺼내 물음 | Dashboard (TI-DAS) | TI-DAS-R02 | "270 rxns (3 sockets)" (LI-DAS는 "3 sets") | Reagent 수량 표기 규칙으로 하나로 통일 | |
-| 3 | Dashboard (LI-DAS) | LI-DAS-R05 | "270 rxns (3 sets)" (TI-DAS는 "3 sockets") | Reagent 수량 표기 규칙으로 하나로 통일 | |
-| 4 Door 버튼 이름 (POL-EQP-008) — 항목으로 꺼내 물음 | Dashboard (LI-DAS) | LI-DAS-R02 | 5-2 [Unlock] "공통 UX 참고 : COMM-3-a" | 잠금 해제 조건은 POL-EQP-008 참조. 화면 라벨 "Door control"과 디스크립션 "[Unlock] 버튼" 하나로 통일 | |
-| 5 정책 참조로 풀어 씀 (헌법 3조, POL-EQP-003) | Dashboard (LI-DAS) | LI-DAS-R01 | 4-1 "Dashboard Info 내 [CURECA 구동 컨트롤러] 참고", "공통 UX 참고 : COMM-3-a" | 버튼 활성 조건과 동작은 POL-EQP-003 참조 | |
-| 5 | Dashboard (LI-DAS) | LI-DAS-R07 | Dashboard Info의 "Patial Running", 화면 정보 칸 비어 있음 | Partial Running. 정책으로 옮긴 뒤 프레임은 정책 ID 참조로 바꿈 | |
-| 5 | Dashboard (TI-DAS) | TI-DAS-R06 | "Dashboard Info 페이지"를 참고하라고만 적음 | 정의는 정책 ID로 참조 (Today’s Orders 집계 기준은 SMP·TST 정책, 노출 조건은 INV 정책을 쓸 때 옮김) | |
+| 1 용어 · 표기 (`glossary/terms.csv`, `status-values.csv`, 이름 (번호) 띄어쓰기) | Dashboard (TI-DAS) | TI-DAS-R01 | Inventory Status 탭 "Empty \| Low" | Insufficient / Low (디스크립션 6과 LI-DAS는 Insufficient) | 반영 (2026-11-30, 요청자 확인 1) |
+| 1 | Dashboard (TI-DAS) | TI-DAS-R03 | 4 "CURECA 전체 구동 상태", "전체 Cureca 구동 상태 값" | 장비 통합 상태 (POL-EQP-001·002 참조) | 반영 (2026-11-30, 요청자 확인 1) |
+| 1 | Dashboard (TI-DAS) | TI-DAS-R04 | "Cureca", "Lis" | CURECA, LIS | 반영 (2026-11-30, 요청자 확인 1) |
+| 1 | Dashboard (TI-DAS) | TI-DAS-R07 | Module 이름과 번호 붙여 씀: High-throughput Extraction(1), PCR Setup(1) | High-throughput Extraction (1) | 반영 (2026-11-30, 요청자 확인 1) |
+| 1 | Dashboard (LI-DAS) | LI-DAS-R03 | 4 "CURECA 전체 구동 상태", "Cureca", "Lis" | 장비 통합 상태, CURECA, LIS | 반영 (2026-11-30, 요청자 확인 1) |
+| 1 | Dashboard (LI-DAS) | LI-DAS-R06 | Module 이름과 번호 붙여 씀, "Door control" 소문자 | High-throughput Extraction (1), 버튼 대소문자는 PD-0001 결정 후 | 반영 (2026-11-30, 요청자 확인 1 · 4) |
+| 2 Event 툴팁 예시 글 (`old-rules/language-set.md`) — 항목으로 꺼내 물음 | Dashboard (TI-DAS) | TI-DAS-R08 | Event 툴팁 예시 "ER-0112, 유닛의 상태를 확인해주세요." (한국어) | 영어 화면 문구로 | 반영 (2026-11-30, 요청자 확인 2) |
+| 3 Reagent 수량 표기 (`glossary/glossary.md` 표기 규칙, Common UX COMM-4-b) — 항목으로 꺼내 물음 | Dashboard (TI-DAS) | TI-DAS-R02 | "270 rxns (3 sockets)" (LI-DAS는 "3 sets") | Reagent 수량 표기 규칙으로 하나로 통일 | 반영 (2026-11-30, 요청자 확인 3) |
+| 3 | Dashboard (LI-DAS) | LI-DAS-R05 | "270 rxns (3 sets)" (TI-DAS는 "3 sockets") | Reagent 수량 표기 규칙으로 하나로 통일 | 반영 (2026-11-30, 요청자 확인 3) |
+| 4 Door 버튼 이름 (POL-EQP-008) — 항목으로 꺼내 물음 | Dashboard (LI-DAS) | LI-DAS-R02 | 5-2 [Unlock] "공통 UX 참고 : COMM-3-a" | 잠금 해제 조건은 POL-EQP-008 참조. 화면 라벨 "Door control"과 디스크립션 "[Unlock] 버튼" 하나로 통일 | 반영 (2026-11-30, 요청자 확인 4) |
+| 5 정책 참조로 풀어 씀 (헌법 3조, POL-EQP-003) | Dashboard (LI-DAS) | LI-DAS-R01 | 4-1 "Dashboard Info 내 [CURECA 구동 컨트롤러] 참고", "공통 UX 참고 : COMM-3-a" | 버튼 활성 조건과 동작은 POL-EQP-003 참조 | 반영 (2026-11-30, 요청자 확인 5) |
+| 5 | Dashboard (LI-DAS) | LI-DAS-R07 | Dashboard Info의 "Patial Running", 화면 정보 칸 비어 있음 | Partial Running. 정책으로 옮긴 뒤 프레임은 정책 ID 참조로 바꿈 | 반영 (2026-11-30, 요청자 확인 5) |
+| 5 | Dashboard (TI-DAS) | TI-DAS-R06 | "Dashboard Info 페이지"를 참고하라고만 적음 | 정의는 정책 ID로 참조 (Today’s Orders 집계 기준은 SMP·TST 정책, 노출 조건은 INV 정책을 쓸 때 옮김) | 반영 (2026-11-30, 요청자 확인 5) |
 
 - 대상 화면에 `대기 (확인 필요)` 항목 없음
 - 케이스 규칙과 부딪혀 후보에서 뺌: TI-DAS-R05 · LI-DAS-R04 (번호 2가 없음 → 번호 정리. 케이스 3은 빈 번호를 그대로 둠) — `제외 (2026-11-30, 케이스 3 규칙과 부딪힘: 빈 번호를 그대로 둠)`으로 `pending/closed.md`로 옮김
@@ -140,12 +140,13 @@ started: 2026-11-30
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 1 (용어 · 표기) 반영 여부 | TI-DAS-R01 · R03 · R04 · R07, LI-DAS-R03 · R06 | | |
-| 2 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | TI-DAS-R08 Event 툴팁 예시 글: 안 1 `[High-throughput Extraction (3)] / E0001, Plate Gripper Failure.` (LI-DAS와 같게) / 바꾸지 않음 / 이번엔 안 함 | TI-DAS #5-2 | | |
-| 3 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | Reagent 수량 표기: 안 1 `270 rxns (3 sets)` (T · L 같게, `pcr-reagents.csv` 수량 단위 `rxns/set`, TI-IVT-01-T 형식 `{n} rxns ({m} sets)`) / 안 2 `270 rxns (3 sockets)` / 이번엔 안 함 | TI-DAS-R02 · LI-DAS-R05 | | |
-| 4 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | LI-DAS 5-2 버튼 이름: 안 1 `Door Control` (LI-INS-01-T #6과 같게) / 안 2 `Unlock` / 이번엔 안 함. 잠금 해제 조건은 POL-EQP-008 참고로 씀 | LI-DAS-R02 · R06 (대소문자) | | |
-| 5 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 5 (Dashboard Info 참고 → 정책 ID 참고로 풀어 씀) 반영 여부 | LI-DAS-R01 · R07, TI-DAS-R06 | | |
-| 6 | 2026-11-30 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | |
+| 1 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 1 (용어 · 표기) 반영 여부 | TI-DAS-R01 · R03 · R04 · R07, LI-DAS-R03 · R06 | | 반영 (2026-11-30, 채팅: 추천대로) |
+| 2 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | TI-DAS-R08 Event 툴팁 예시 글: 안 1 `[High-throughput Extraction (3)] / E0001, Plate Gripper Failure.` (LI-DAS와 같게) / 바꾸지 않음 / 이번엔 안 함 | TI-DAS #5-2 | | 안 1 (2026-11-30, 채팅: 추천대로) |
+| 3 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | Reagent 수량 표기: 안 1 `270 rxns (3 sets)` (T · L 같게, `pcr-reagents.csv` 수량 단위 `rxns/set`, TI-IVT-01-T 형식 `{n} rxns ({m} sets)`) / 안 2 `270 rxns (3 sockets)` / 이번엔 안 함 | TI-DAS-R02 · LI-DAS-R05 | | sets (2026-11-30, 채팅: 추천대로) |
+| 4 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | LI-DAS 5-2 버튼 이름: 안 1 `Door Control` (LI-INS-01-T #6과 같게) / 안 2 `Unlock` / 이번엔 안 함. 잠금 해제 조건은 POL-EQP-008 참고로 씀 | LI-DAS-R02 · R06 (대소문자) | | Door Control (2026-11-30, 채팅: 추천대로) |
+| 5 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 5 (Dashboard Info 참고 → 정책 ID 참고로 풀어 씀) 반영 여부 | LI-DAS-R01 · R07, TI-DAS-R06 | | 반영 (2026-11-30, 채팅: 추천대로) |
+| 6 | 2026-11-30 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 · 2단계로 넘어감 (2026-11-30, 채팅: 추천대로) |
+| 7 | 2026-11-30 | 1단계 · 절차 5 (요청자가 먼저 답함) | Instrument Status 영역의 [View All] 동작 (디스크립션 없음) | TI-DAS · LI-DAS #5 | | Dashboard에서는 제공하지 않는 기능, Instrument에만 있음 (2026-11-30, 서보경 채팅) |
 
 ## 이 작업의 논의 대상
 
