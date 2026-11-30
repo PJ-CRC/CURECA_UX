@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-11-30T19:41:51+09:00",
+  "reportAt": "2026-11-30T19:42:51+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "마지막 처리: PENDING R003 · 컨텍스트 8%",
-  "statusAt": "2026-11-30T19:41:41+09:00",
+  "statusAt": "2026-11-30T19:42:41+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
