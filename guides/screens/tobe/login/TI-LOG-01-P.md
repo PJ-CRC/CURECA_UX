@@ -137,7 +137,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 | Save | 화면 2 · 케이스 Case 1 · Case 2 | LID-STN-022 |
 | Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 1 | LID-LOG-019 |
 | Passwords do not match. | 케이스 Case 2 | LID-LOG-022 |
-| Password Rules | 케이스 Case 3 | |
-| 8–64 characters are allowed. | 케이스 Case 3 | |
-| Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. | 케이스 Case 3 | |
-| Case-sensitive. | 케이스 Case 3 | |
+| Password Rules | 케이스 Case 3 | LID-LOG-015 |
+| 8–64 characters are allowed. | 케이스 Case 3 | LID-LOG-016 |
+| Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. | 케이스 Case 3 | LID-LOG-017 |
+| Case-sensitive. | 케이스 Case 3 | LID-LOG-018 |
