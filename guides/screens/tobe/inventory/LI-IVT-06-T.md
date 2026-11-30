@@ -78,8 +78,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
   - 클릭 시 경로 저장 또는 USB 저장을 선택하는 Popup 노출
   - <span style="color:red">기본 저장 경로 : System Setting의 Export / Import Location</span>
   - 대상 범위 : 리스트에 노출된 데이터
-  - <span style="color:red">리스트에 내보낼 데이터가 없으면(0건) Alert_050 노출</span>
-  - <span style="color:red">파일 저장에 실패하면 Alert_049 노출</span>
+  - <span style="color:red">리스트에 내보낼 데이터가 없으면(0건) Alert_054 노출</span>
+  - <span style="color:red">파일 저장에 실패하면 Alert_053 노출</span>
 - 포맷 (Format) : <span style="color:red">.csv</span>
 - 공통 UX 참고 : COMM-5-m(2/4)
 - 정책 참고 : POL-COM-006, POL-INV-006, POL-SYS-004
@@ -110,8 +110,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
-| 3 | Alert | Alert_050 | [Export] 리스트에 내보낼 데이터가 없을 때(0건) | OK 선택 시 → 해당 Alert 닫힘, 경로 · USB 선택 Popup 노출 안 함 |
-| 3 | Alert | Alert_049 | [Export] 파일 저장에 실패했을 때 | OK 선택 시 → 해당 Alert 닫힘, 파일 저장 안 됨 |
+| 3 | Alert | Alert_054 | [Export] 리스트에 내보낼 데이터가 없을 때(0건) | OK 선택 시 → 해당 Alert 닫힘, 경로 · USB 선택 Popup 노출 안 함 |
+| 3 | Alert | Alert_053 | [Export] 파일 저장에 실패했을 때 | OK 선택 시 → 해당 Alert 닫힘, 파일 저장 안 됨 |
 
 ## 화면 예시 글자
 
@@ -136,8 +136,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 | Items | 화면 6 | LID-STN-006 |
 | {n} items | 화면 4 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
 | Export | 화면 3 | LID-EVT-023 |
-| No data to export · There is no data in the list to export. · OK | Alert_050 (디스크립션 3) | LID-IVT-152 · LID-IVT-153 · LID-RUN-011 |
-| Export failed · The file could not be saved. Check the save location and try again. · OK | Alert_049 (디스크립션 3) | LID-IVT-154 · LID-IVT-155 · LID-RUN-011 |
+| No data to export · There is no data in the list to export. · OK | Alert_054 (디스크립션 3) | LID-IVT-152 · LID-IVT-153 · LID-RUN-011 |
+| Export failed · The file could not be saved. Check the save location and try again. · OK | Alert_053 (디스크립션 3) | LID-IVT-154 · LID-IVT-155 · LID-RUN-011 |
 | Usage · Module · Unit · Date/Time | 화면 2 컬럼 | LID-IVT-039 · LID-EVT-012 · LID-EVT-013 · LID-IVT-040 |
 | 5X RP2 MOM, Real-time One-step Enzyme, 5X Real-time One-step Buffer · 5X GI-B(I) MOM, EM2, RNase-free Water · PBS Standard Tube · 1000 μL Tip · Empty Standard Tube · PCR Plate · Wide Bore Tip | 화면 2 (품목 이름) | LID-IVT-118, LID-IVT-107, LID-IVT-105 · LID-IVT-119, LID-IVT-112, LID-IVT-108 · LID-IVT-083 · LID-IVT-058 · LID-IVT-071 · LID-SPT-031 · LID-IVT-070 |
 | Plate Sealing · Consumable Storage · PCR Setup | 화면 2 (Module 이름) | LID-SPT-032 · LID-EVT-049 · LID-SPT-026 |

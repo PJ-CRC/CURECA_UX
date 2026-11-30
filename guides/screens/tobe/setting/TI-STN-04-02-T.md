@@ -24,7 +24,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 # TI-STN-04-02-T Code Mapping
 
 - T/L 차이: T-IOS 단독 (IA에 L 짝 없음)
-- 호출하는 화면: [TI-STN-04-01-T] Interface Configuration (탭 → Interface Configuration 탭), Alert_048 (4 같은 LIS Code 확정), Confirm_010 (5 [Save]), Confirm_016 (5 저장하지 않고 이동)
+- 호출하는 화면: [TI-STN-04-01-T] Interface Configuration (탭 → Interface Configuration 탭), Alert_052 (4 같은 LIS Code 확정), Confirm_010 (5 [Save]), Confirm_016 (5 저장하지 않고 이동)
 - 호출되는 곳: [TI-STN-04-01-T] Code Mapping 탭
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -106,7 +106,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
   - 값 입력 후 Done 버튼 클릭 또는 Enter 입력 또는 다른 영역 클릭 시 → 입력값 확정, Edit 모드 종료, 화면은 원래 상태로 복귀
   - 확정한 값은 [Save] 클릭 시 저장
   - 빈 값으로 확정하면 Default 값(최초 설치 시 CURECA 시스템이 관리하는 값)으로 바뀌어 저장
-  - 다른 항목과 같은 LIS Code는 사용 불가, 같은 값으로 확정하면 Alert 노출 : Alert_048 (확정되지 않음)
+  - 다른 항목과 같은 LIS Code는 사용 불가, 같은 값으로 확정하면 Alert 노출 : Alert_052 (확정되지 않음)
 - 취소 처리
   - X 클릭 시 입력값 확정 없이 Edit 모드 종료
 - [4-2] 확정 후 표시
@@ -161,7 +161,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
 | 5 | Confirm | Confirm_010 | [Save] 버튼 클릭 시 | OK 선택 시 → 데이터 저장 & Alert_017 노출 / Close 선택 시 → 해당 Alert 닫힘 |
-| 4 | Alert | Alert_048 | 다른 항목과 같은 LIS Code로 확정 시 | OK 선택 시 → 해당 Alert 닫힘 |
+| 4 | Alert | Alert_052 | 다른 항목과 같은 LIS Code로 확정 시 | OK 선택 시 → 해당 Alert 닫힘 |
 | 5 | Confirm | Confirm_016 | 수정 후 저장하지 않고 다른 페이지로 이동하거나 메뉴 변경 시 | Leave 선택 시 → 클릭한 메뉴로 이동 / Cancel 선택 시 → 해당 Alert 닫힘 |
 
 ## 화면 예시 글자
