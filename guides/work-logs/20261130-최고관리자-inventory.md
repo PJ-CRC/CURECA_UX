@@ -1,4 +1,4 @@
----
+| TI-IVT-06-T (그려 둠) / LI-IVT-06-T | 3 | 1 | [4122:5553](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5553) | [4122:5554](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5554) | 그림 (2026-11-30) · 케이스 없음 || TI-IVT-05-T (그려 둠) / LI-IVT-05-T | 3 | 1 | [4122:5233](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5233) | [4122:5234](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5234) | 그림 (2026-11-30) · 케이스 없음 || TI-IVT-04-T-P (그려 둠) / LI-IVT-04-T-P | 3 | 1 | [4122:5091](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5091) | [4122:5092](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5092) | 그림 (2026-11-30) · 케이스 없음 || TI-IVT-04-T (그려 둠) / LI-IVT-04-T | 3 | 1 | [4122:4827](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4827) | [4122:4828](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4828) | 그림 (2026-11-30) · 케이스 없음 || TI-IVT-03-T-P (그려 둠) / LI-IVT-03-T-P | 3 | 1 | [4122:4712](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4712) | [4122:4713](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4713) | 그림 (2026-11-30) · 케이스 없음 || TI-IVT-03-T (그려 둠) / LI-IVT-03-T | 3 | 1 | [4122:4506](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4506) | [4122:4507](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4507) | 그림 (2026-11-30) · 케이스 없음 || TI-IVT-02-T (그려 둠) / LI-IVT-02-T | 3 | 1 | [4122:4207](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4207) | [4122:4208](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4208) | 그림 (2026-11-30) · [LI-IVT-02-T/Case 4122:4422](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-4422) || TI-IVT-01-T (그려 둠) / LI-IVT-01-T | 3 | 1 | [4122:3540](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-3540) | [4122:3541](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-3541) | 그림 (2026-11-30) · [LI-IVT-01-T/Case 4122:3969](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-3969) |---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 최고관리자
 menu: Inventory (IVT)
@@ -95,7 +95,7 @@ started: 2026-11-30
 | --- | --- | --- | --- | --- |
 | 1 | 1. 기능 정의가 안 된 요소: [Refresh]에서 데이터 불러오기에 실패했을 때 동작이 없음 (LI-IVT-02-T 3만 Alert_020) | LI-IVT-01-T #4 · LI-IVT-03-T #4 · LI-IVT-04-T #4 · LI-IVT-05-T #4 | 2단계 (POL-LOD) | 근거로 풀림 (POL-INV-001 규칙 4, Alert_020) · C2 |
 | 2 | 1. 기능 정의가 안 된 요소: 검색 [Reset] · [Search], Items 건수, 페이지네이션에 디스크립션이 없음 | LI-IVT-06-T #1 · #2 | 3단계 | C24 |
-| 3 | 1. 기능 정의가 안 된 요소: 목록 · 팝업에 값이 없을 때 무엇을 보여 주는지 없음 | LI-IVT-03-T-P #2 · LI-IVT-04-T-P #2 · LI-IVT-06-T #2 | 3단계 | 3단계로 |
+| 3 | 1. 기능 정의가 안 된 요소: 목록 · 팝업에 값이 없을 때 무엇을 보여 주는지 없음 | LI-IVT-03-T-P #2 · LI-IVT-04-T-P #2 · LI-IVT-06-T #2 | 3단계 | 근거로 풀림 (Common UX 빈 목록, COMM-5-g · `flow/3-design.md` 공통 5 종류 5) |
 | 4 | 2. Alert · Confirm 보완 필요 지점: [Export] 저장 실패 · 내보낼 목록이 0건일 때 안내가 없음 | LI-IVT-06-T #3 | 2단계 (POL-COM-006) | 근거로 풀림 (Alert_049 · Alert_050) · C6 |
 | 5 | 5. 대상 화면에서 찾은 고칠 점: Unit 이름이 Module-Unit 표와 다름 `Sample Pre-treatment (1) Tip Waste Bin`, `High-throughput Extraction(1) Waste Bin`, `Plate Sealing(1) Sealer Waste Bin`, `PCR Setup(1) / 300 μL Tip Storage` (TI-IVT-01-T와 같은 값, 앞 작업 C1로 고친 값에 맞춤) | LI-IVT-01-T #1 · #3 화면 글자 | 3단계 (용어 점검) | C1 |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: `Required Qty 250 (3 DWPs)` 단위 없음 → `250 rxns (3 DWPs)`, `150  rxns` 띄어쓰기 두 칸 | LI-IVT-01-T #1-4 화면 글자 | 3단계 | C11 |
@@ -287,10 +287,12 @@ started: 2026-11-30
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| T에서 복제한 요소 전부 (앞 작업 「컴포넌트 없이 그린 요소」 12줄과 같음) | 앞 작업과 같음 | LI-IVT-01-T ~ 06-T (TI와 같은 번호) | 기존 화면에서 따옴 (앞 작업 `20261127-최고관리자-inventory`에서 T 원본으로 따온 것을 흐름 6대로 복제. L 원본(asis LI-IVT) 영역 틀 · 카드 구성이 T 원본과 같음) | 앞 작업 표의 원본 요약과 같음 (복제라 크기 · 줄 · 칸 · 인스턴스 그대로, 04-T PCR 카드 순서만 L 원본대로) | [4122:3540](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-3540) ~ [4122:5553](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-5553) |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
 | --- | --- |
+| 목록 · Popup에 값이 없을 때 모습 (1단계 뒤 단계용 3) | 2 · 2-1 블록이 Common UX Basic Table(COMM-5-g)을 따르고, 빈 목록은 Common UX가 정함(`flow/3-design.md` 공통 5 종류 5) |
 
 ### 찾은 것
 - 화면 MD는 케이스 3 흐름 2 · 6대로 씀: L 원본(asis LI-IVT)이 T 원본과 같은 내용이라, 다 그린 T의 To-Be 화면 MD(`screens/tobe/inventory/TI-IVT-*.md`, 앞 작업 UX 확정본)를 바탕으로 CID · 짝 CID · 호출 CID를 L로, 0번에 L-IOS Client Mode, `client_mode`, basis 비움, L만 다른 곳을 바꿈 (2026-11-30)
@@ -298,6 +300,10 @@ started: 2026-11-30
   - LI-IVT-04-T: PCR 카드 4장을 L 원본 순서(GI-Bacteria(II) · GI-Parasite · GI-Virus · Respiratory Panel 1, 두 번 나온 카드 없음)로
   - LI-IVT-02-T: Case 3-1 Consumable Storage (1) 예시 순서를 L 원본대로(LB DWP 두 번째)
 - 화면 MD의 빨간 글(`<span style="color:red">`)은 T와 같은 변경이라 그대로 둠 (L 원본 = T 원본 내용)
+- 그리기 (2026-11-30, 새 세션): T 섹션 8개를 복제해 섹션 · 프레임 이름 · 글의 TI-IVT를 LI-IVT로, LNB(`System=L-IOS`, Inventory Selected On) · GNB(`System=L-IOS`), 패널 0번에 `L-IOS Client Mode` 줄, 06-T 3 블록(경로 · USB 선택 Popup, 기본 저장 경로 빨강, 공통 UX 참고 COMM-5-m(2/4), POL-SYS-004), 04-T PCR 카드 순서, 02-T Case 3-1 행 순서(LB DWP 두 번째)를 바꿈. T 메모(재설계 후 변경 내역 포함)는 지우고 asis L 메모를 원본 간격대로 옮김. 패널이 길어진 01-T · 03-T · 04-T · 06-T는 기획 프레임 높이를 패널에 맞춤(1768 · 2878 · 3058 · 1104)
+- 기획 진행 표시: asis L 줄 `3543:364034` 「✅ SB-Update : 2026.10.23 (컨펌 완료)」 → `4122:3538` 「검토 완료」로 옮김
+- 규칙에 없어 판단한 곳: 화면 번호 없이 적힌 앞 작업 변경 확인 줄(반영 대기에서 온 것)은 그 줄 「기존 화면」 칸의 번호로 「관련된 곳」을 채움(C27 · C33 · C34 · C38 · C45 · C48 · C53 · C61 ~ C63 · C68 · C70 · C75 · C76 · C82 · C83). 화면 전체 · IA에 걸린 줄(C25 · C71 · C88)은 0번에 둠(라벨 없음). 여러 번호에 걸린 항목은 라벨을 번호마다 두고, 목록 항목은 첫 번호 블록에 한 번만 둠. 케이스에 걸린 줄(C12 · C15 · C16)은 케이스 프레임의 Case 제목 · 노란 띠 글 옆에 라벨, 목록은 본 화면 1번 블록
+- 사용자 확인 라벨 · 목록 그리기 도우미: `projects/etCQFF3CTf1EA6C79d4BBf/tools/review-list.figma.js`
 
 ## 질문 대기
 <!-- 사용자 확인 목록의 질문 대기. 원본은 이 표(화면 MD에는 두지 않음). 2단계(대조에서 나온 것) · 3단계(설계하며 나온 것)가 앞의 다섯 칸으로 줄을 만들고, 4단계가 "풀린 날 · 어떻게"를 채움. 번호 Q1 · Q2 …는 작업 하나에 통번호(2단계부터 이어 매김, T · L에 같은 것은 같은 번호)이고, 사용자 확인 라벨 · Figma 사용자 확인 목록에 같은 번호를 씀. "질문"은 요청자가 정할 것을 명사형으로, 근거는 괄호로(reference-rules/description.md 5절). 정책을 정해야 하는 질문은 논의 대상 ID를 적음. 줄은 지우지 않음 -->
