@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 최고관리자
 menu: Instrument (INS)
 cids: [TI-INS-01-T, LI-INS-01-T, LI-INS-01-P, TI-INS-02-T, LI-INS-02-T, TI-INS-02-01-P, LI-INS-02-01-P]
-policies: []
+policies: [POL-EQP-008, POL-EQP-004, POL-EQP-001]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST (작업방 `Instrument_tobe(작업중)` 페이지)
 test: false
@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 절차 1 ~ 2 근거 읽는 중 (요건 1, 케이스 3 강도)
+이어서 작업할 곳: 2단계 · 절차 6 근거 확인 질문을 보냄(요청자 확인 6 ~ 8), 답을 기다림 (다시 읽을 곳: 2단계 `flow/2-evidence.md` 절차 6 "답을 받은 뒤" · 마침 점검 / 작업 기록 "근거" 정책 수정 범위 · "질문 대기" · "변경 확인" · "요청자 확인" · "이 작업의 논의 대상")
 
 ## 요청
 <!-- 1단계 절차 1번. 요청 글 한두 줄과 출처, 공유 파일 (아래 "항목마다 적는 법") -->
@@ -68,7 +68,11 @@ started: 2026-11-30
 
 ### 영향 화면
 
-없음 (1단계 글자 · Common UX 번호 · 호출 관계로 찾을 바뀌는 것이 없음. 2단계에서 정책으로 찾은 것을 더함)
+| 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
+| --- | --- | --- | --- | --- | --- |
+| Confirm Empty (LI-TSS-WBM-P) | BREX | 확인 필요 | 요건 1 · DS-0017 (Door Control과 같은 UI의 Door 잠금 방식) | 2단계 정책 (POL-EQP-008) | 완료 때 만듦 |
+
+- 1단계 글자 · Common UX 번호 · 호출 관계로는 없음
 
 ## 읽은 화면
 <!-- 1단계 절차 3번. 틀은 flow/1-requirements.md "읽은 화면 틀" -->
@@ -90,26 +94,26 @@ started: 2026-11-30
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: Module 목록 페이지네이션, 검색 결과가 없을 때, Event History가 0건일 때 무엇을 보여 주는지 없음 | TI-INS-02-T · LI-INS-02-T #1 · #1-1 · #7 | 3단계 | |
-| 2 | 1. 기능 정의가 안 된 요소: 화면에 번호 표시 `1-3`이 있으나 디스크립션에 1-3 블록이 없음 | LI-INS-02-01-P #1-3 | 3단계 | |
-| 3 | 2. Alert · Confirm 보완 필요 지점: 사용 여부를 바꾼 뒤 [Cancel]로 닫을 때 묻는지 없음 | TI-INS-02-01-P #3 | 2단계 | |
-| 4 | 2. Alert · Confirm 보완 필요 지점: [Unlock all doors] · Ready 상태 [Unlock]은 확인 없이 바로 잠금 해제(LI-INS-01-P), All Tab [Unlock]은 늘 Confirm_008(LI-INS-02-T) - 두 화면이 다름 | LI-INS-01-P #2-5 · #3, LI-INS-02-T #3-1 | 2단계 | |
-| 5 | 4. 기존 화면과 반영 대기가 맞지 않는 곳: 기존 화면(Ver 2.1.17)은 "자동 잠금 없음, [Lock]을 눌러야 잠김"인데 반영 대기 LI-INS-01-P-R02 · R06은 "닫고 5초 뒤 자동 잠금" 기준 | LI-INS-01-P #0 · #2-5 · #2-6, LI-INS-02-T #3-1 | 2단계 (POL-EQP-008) | |
-| 6 | 5. 대상 화면에서 찾은 고칠 점: 문 닫기 안내 팝업 코드 `Confirm_031` → `Alert_048` (카탈로그 Confirm_031은 Test Order 재전송, 문 닫기 안내는 Alert_048) | LI-INS-01-P #2-5 · 케이스, LI-INS-02-T #3-1 | 3단계 | |
-| 7 | 5. 대상 화면에서 찾은 고칠 점: [Lock] 안내 문구가 세 가지 (`Close the door, then press Lock to lock it.` / `Close the door and press Lock. The module will resume once locked.` / `Close the door and press the 'Lock' button to resume the module`) - 하나로 맞출 값이 정해지지 않음 | LI-INS-01-P #2-6 · #2-7 · 케이스 | 2단계 (POL-EQP-008, 언어셋) | |
-| 8 | 5. 대상 화면에서 찾은 고칠 점: Unit 이름이 Module-Unit 표와 다름 - Universal PCR의 Waste Bin/Bottle에 `Film Waste Bin (Upper)` (Universal PCR Unit은 `Waste Bin`), Sample Pre-treatment (1)의 Door가 `Door (Left)` · `Door (Right)` (Sample Pre-treatment Door는 `Door` 또는 `Door (Upper)` · `(Lower)` · `(Rear)`, Left · Right는 Sample Storage), 1-4 "문이 2개일 경우(=Sample Pre-treatment)" | TI-INS-02-T · LI-INS-02-T #6 · #1-4, LI-INS-01-P #2 화면 글자 | 3단계 (용어 점검) | |
-| 9 | 5. 대상 화면에서 찾은 고칠 점: Tab 이름 `Ht Extraction` → `High-throughput Extraction` (`glossary/modules.csv`), T Overview Tab 순서가 다름(Consumable Storage가 맨 뒤, 다른 화면 · modules.csv는 두 번째) | TI-INS-01-T · LI-INS-01-T · TI-INS-02-T · LI-INS-02-T #1 | 3단계 (용어 점검) | |
-| 10 | 5. 대상 화면에서 찾은 고칠 점: Module 이름 번호 붙여 씀 `Universal PCR(2)` · `Sample Storage(2)` · `High-throughput Extraction(2)` · `Flexible Extraction(2)` → `이름 (n)` | TI-INS-02-T · LI-INS-02-T #1 · #2 화면 글자 | 3단계 | |
-| 11 | 5. 대상 화면에서 찾은 고칠 점: GNB에 다른 쪽 이름 (T 화면 `L-IOS`, L 화면 `T-IOS`), LNB 머리 `TIOS` · `LIOS` | TI-INS-01-T · LI-INS-01-T · TI-INS-02-T · LI-INS-02-T GNB · LNB | 3단계 | |
-| 12 | 5. 대상 화면에서 찾은 고칠 점: L All Tab 제목 `Instruments` → `Instrument` (다른 화면과 같게) | LI-INS-02-T 화면 제목 | 3단계 | |
-| 13 | 5. 대상 화면에서 찾은 고칠 점: Module 목록 열 순서가 T(`… Enabled \| Run-time(h) \| Event`)와 L(`… Enabled \| Event \| Run-time(h)`)이 다르고, 줄 값이 열 수와 맞지 않음(Connected 값 빠짐) | TI-INS-02-T · LI-INS-02-T #1 화면 글자 | 3단계 | |
-| 14 | 5. 대상 화면에서 찾은 고칠 점: 범례 순서 T `Connected \| Disconnected`, L `Disconnected \| Connected` | TI-INS-01-T #5 · LI-INS-01-T #7 | 3단계 | |
-| 15 | 5. 대상 화면에서 찾은 고칠 점: `hh:dd:ss` → `hh:mm:ss`, `사용되될` → `사용될`, 케이스 `Countiue` → `Continue` | TI-INS-02-T · LI-INS-02-T #7, TI-INS-02-01-P · LI-INS-02-01-P #1, LI-INS-01-P 케이스 | 3단계 | |
-| 16 | 5. 대상 화면에서 찾은 고칠 점: 케이스 "Unlock all doors 사용 가능" Consumable Storage (2)가 Ready인데 `Cannot unlock while the module is running.` (상태와 문구가 맞지 않음) | LI-INS-01-P 케이스 | 3단계 | |
-| 17 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LI-INS-01-P-R04 Running 확인 문구("Do you want to continue? …")와 Confirm_008("Unlock the door?") 중 어느 쪽인지 | LI-INS-01-P #2-5 · 케이스 | 2단계 (`alert/`, POL-EQP-008) | |
-| 18 | 3. 이번에 넣기로 한 `대기 (고객 논의)` 항목: Error Rate 표시 위치 (CA-0001) | TI-INS-02-01-P-R07 · LI-INS-02-01-P-R03, #2 | 2단계 (POL-EQP-010) | |
-| 19 | 3. 이번에 넣기로 한 `대기 (정의 필요)` 항목: Running이 아닌 이유(Error, Paused 등)로 사용 여부를 바꿀 수 없을 때의 알럿 | TI-INS-02-01-P-R06, #3 | 2단계 (POL-EQP-009, `alert/`) | |
-| 20 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LNB에 Instrument가 두 번 | TI-INS-02-T-R10 LNB | 3단계 (공통 LNB로 그림) | |
+| 1 | 1. 기능 정의가 안 된 요소: Module 목록 페이지네이션, 검색 결과가 없을 때, Event History가 0건일 때 무엇을 보여 주는지 없음 | TI-INS-02-T · LI-INS-02-T #1 · #1-1 · #7 | 3단계 | 3단계로 |
+| 2 | 1. 기능 정의가 안 된 요소: 화면에 번호 표시 `1-3`이 있으나 디스크립션에 1-3 블록이 없음 | LI-INS-02-01-P #1-3 | 3단계 | 3단계로 |
+| 3 | 2. Alert · Confirm 보완 필요 지점: 사용 여부를 바꾼 뒤 [Cancel]로 닫을 때 묻는지 없음 | TI-INS-02-01-P #3 | 2단계 | 3단계로 (Common UX 편집 중 닫기) |
+| 4 | 2. Alert · Confirm 보완 필요 지점: [Unlock all doors] · Ready 상태 [Unlock]은 확인 없이 바로 잠금 해제(LI-INS-01-P), All Tab [Unlock]은 늘 Confirm_008(LI-INS-02-T) - 두 화면이 다름 | LI-INS-01-P #2-5 · #3, LI-INS-02-T #3-1 | 2단계 | C33 · Q1 |
+| 5 | 4. 기존 화면과 반영 대기가 맞지 않는 곳: 기존 화면(Ver 2.1.17)은 "자동 잠금 없음, [Lock]을 눌러야 잠김"인데 반영 대기 LI-INS-01-P-R02 · R06은 "닫고 5초 뒤 자동 잠금" 기준 | LI-INS-01-P #0 · #2-5 · #2-6, LI-INS-02-T #3-1 | 2단계 (POL-EQP-008) | DS-0017 · Q4 |
+| 6 | 5. 대상 화면에서 찾은 고칠 점: 문 닫기 안내 팝업 코드 `Confirm_031` → `Alert_048` (카탈로그 Confirm_031은 Test Order 재전송, 문 닫기 안내는 Alert_048) | LI-INS-01-P #2-5 · 케이스, LI-INS-02-T #3-1 | 3단계 | C31 |
+| 7 | 5. 대상 화면에서 찾은 고칠 점: [Lock] 안내 문구가 세 가지 (`Close the door, then press Lock to lock it.` / `Close the door and press Lock. The module will resume once locked.` / `Close the door and press the 'Lock' button to resume the module`) - 하나로 맞출 값이 정해지지 않음 | LI-INS-01-P #2-6 · #2-7 · 케이스 | 2단계 (POL-EQP-008, 언어셋) | Q5 |
+| 8 | 5. 대상 화면에서 찾은 고칠 점: Unit 이름이 Module-Unit 표와 다름 - Universal PCR의 Waste Bin/Bottle에 `Film Waste Bin (Upper)` (Universal PCR Unit은 `Waste Bin`), Sample Pre-treatment (1)의 Door가 `Door (Left)` · `Door (Right)` (Sample Pre-treatment Door는 `Door` 또는 `Door (Upper)` · `(Lower)` · `(Rear)`, Left · Right는 Sample Storage), 1-4 "문이 2개일 경우(=Sample Pre-treatment)" | TI-INS-02-T · LI-INS-02-T #6 · #1-4, LI-INS-01-P #2 화면 글자 | 3단계 (용어 점검) | C14 · 2단계 질문 4 (Sample Pre-treatment 제조사별 Door) |
+| 9 | 5. 대상 화면에서 찾은 고칠 점: Tab 이름 `Ht Extraction` → `High-throughput Extraction` (`glossary/modules.csv`), T Overview Tab 순서가 다름(Consumable Storage가 맨 뒤, 다른 화면 · modules.csv는 두 번째) | TI-INS-01-T · LI-INS-01-T · TI-INS-02-T · LI-INS-02-T #1 | 3단계 (용어 점검) | C16 · C17 |
+| 10 | 5. 대상 화면에서 찾은 고칠 점: Module 이름 번호 붙여 씀 `Universal PCR(2)` · `Sample Storage(2)` · `High-throughput Extraction(2)` · `Flexible Extraction(2)` → `이름 (n)` | TI-INS-02-T · LI-INS-02-T #1 · #2 화면 글자 | 3단계 | C13 |
+| 11 | 5. 대상 화면에서 찾은 고칠 점: GNB에 다른 쪽 이름 (T 화면 `L-IOS`, L 화면 `T-IOS`), LNB 머리 `TIOS` · `LIOS` | TI-INS-01-T · LI-INS-01-T · TI-INS-02-T · LI-INS-02-T GNB · LNB | 3단계 | C19 |
+| 12 | 5. 대상 화면에서 찾은 고칠 점: L All Tab 제목 `Instruments` → `Instrument` (다른 화면과 같게) | LI-INS-02-T 화면 제목 | 3단계 | C20 |
+| 13 | 5. 대상 화면에서 찾은 고칠 점: Module 목록 열 순서가 T(`… Enabled \| Run-time(h) \| Event`)와 L(`… Enabled \| Event \| Run-time(h)`)이 다르고, 줄 값이 열 수와 맞지 않음(Connected 값 빠짐) | TI-INS-02-T · LI-INS-02-T #1 화면 글자 | 3단계 | C21 |
+| 14 | 5. 대상 화면에서 찾은 고칠 점: 범례 순서 T `Connected \| Disconnected`, L `Disconnected \| Connected` | TI-INS-01-T #5 · LI-INS-01-T #7 | 3단계 | C22 |
+| 15 | 5. 대상 화면에서 찾은 고칠 점: `hh:dd:ss` → `hh:mm:ss`, `사용되될` → `사용될`, 케이스 `Countiue` → `Continue` | TI-INS-02-T · LI-INS-02-T #7, TI-INS-02-01-P · LI-INS-02-01-P #1, LI-INS-01-P 케이스 | 3단계 | C23 · C24 · C25 |
+| 16 | 5. 대상 화면에서 찾은 고칠 점: 케이스 "Unlock all doors 사용 가능" Consumable Storage (2)가 Ready인데 `Cannot unlock while the module is running.` (상태와 문구가 맞지 않음) | LI-INS-01-P 케이스 | 3단계 | C32 |
+| 17 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LI-INS-01-P-R04 Running 확인 문구("Do you want to continue? …")와 Confirm_008("Unlock the door?") 중 어느 쪽인지 | LI-INS-01-P #2-5 · 케이스 | 2단계 (`alert/`, POL-EQP-008) | Q1 |
+| 18 | 3. 이번에 넣기로 한 `대기 (고객 논의)` 항목: Error Rate 표시 위치 (CA-0001) | TI-INS-02-01-P-R07 · LI-INS-02-01-P-R03, #2 | 2단계 (POL-EQP-010) | Q2 |
+| 19 | 3. 이번에 넣기로 한 `대기 (정의 필요)` 항목: Running이 아닌 이유(Error, Paused 등)로 사용 여부를 바꿀 수 없을 때의 알럿 | TI-INS-02-01-P-R06, #3 | 2단계 (POL-EQP-009, `alert/`) | Q3 |
+| 20 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LNB에 Instrument가 두 번 | TI-INS-02-T-R10 LNB | 3단계 (공통 LNB로 그림) | 3단계로 |
 
 ## 대상 화면의 반영 대기 항목
 <!-- 1단계 절차 3번 순서 4. 틀은 flow/1-requirements.md "대상 화면의 반영 대기 항목 틀" -->
@@ -337,12 +341,17 @@ started: 2026-11-30
 | 3 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 3 (디스크립션 · 화면 글자 정리, 12개)을 이번에 반영할지 | 「대상 화면의 반영 대기 항목」 묶음 3 | | 추천대로 진행 (2026-11-30) |
 | 4 | 2026-11-30 | 1단계 · 절차 5 (질문 6) | 반영 대기 묶음 4 (무엇으로 바꿀지 아직 정해지지 않은 항목, 5개)를 이번에 넣을지 | 「대상 화면의 반영 대기 항목」 묶음 4 | | 추천대로 진행 (2026-11-30) |
 | 5 | 2026-11-30 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름(1 → 2 → 3 → 4 → 5)대로 진행하고 2단계로 넘어갈지 | 「요건 목록」 요건 1 | | 추천대로 진행 (2026-11-30) |
+| 6 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | 정책 수정 범위 1 (DS-0017 [Lock] 버튼 · 자동 잠금 없음) · 2 (DS-0018 Door 여러 개 Module)를 이대로 결정할지 | POL-EQP-008 · 004 · 001, LI-INS-01-P · LI-INS-02-T | | |
+| 7 | 2026-11-30 | 2단계 · 절차 6 (질문 4) | User Type · 장비사 · L-IOS Client Mode에 따라 화면이 갈리는 곳(TI-INS-02-01-P Service / Admin · User, Sample Pre-treatment 제조사별 Door · Waste Bin, LI-INS-01-T MS Mode [Door Control])을 케이스 화면으로 나눠 그릴지 | TI-INS-02-01-P, LI-INS-01-P, TI/LI-INS-02-T, LI-INS-01-T | | |
+| 8 | 2026-11-30 | 2단계 · 절차 6 (단계 전환) | 3단계로 넘어갈지 | | | |
 
 ## 이 작업의 논의 대상
 <!-- 2 · 3 · 4단계가 논의 대상을 만들거나 결정 줄을 더할 때마다 한 줄. 5단계는 `결정`인 줄을 반영함 -->
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0017 | 논의 중 | Door는 [Lock]으로 잠그고 자동 잠금 없음 (POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7 바꿈 안) | |
+| DS-0018 | 논의 중 | Door가 여러 개인 Module의 열림 표시 대상을 Module-Unit 표에 맞춤 (POL-EQP-001 규칙 5 · POL-EQP-008 규칙 10 바꿈 안) | |
 
 ## 이 작업이 남긴 것
 
