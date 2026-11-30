@@ -2,8 +2,8 @@
   "id": "daye_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-11-30T19:52:27+09:00",
+  "status": "진행 중",
+  "at": "2026-11-30T19:53:52+09:00",
   "createdAt": "2026-11-30T19:38:14+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,21 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "quick start 옮겨줘\n이전 작업물: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-95160 (Quick Start_asis 페이지)\n(Claude 앱 대화에서 받은 요청을 Workbench 요청으로 등록)",
-  "note": "케이스 3 · 1단계 · 20261130-정다예-quick-start — Q1 ~ Q9 답(추천대로)을 반영했고, 처음 질문에서 빠진 반영 대기 4개(LI-QUK-R11 ~ R14)를 더 골라 주셔야 2단계로 넘어갑니다.\n\n**[반영함] Q1 ~ Q9 답**\n- 반영 대기 LI-QUK-R01 · R02 · R03(안 1) · R04 · R05 · R07 · R08: 작업 중으로 바꿈\n- LI-QUK-R06 · R10: 작업 중, 2단계에서 근거로 정함\n- LI-QUK-R09: 제외(이미 `SG protocol`) → 끝난 목록(closed.md)으로 옮김\n\n**[질문 대기] 처음 질문에서 빠진 반영 대기 항목**\n지난 차례가 LI-QUK 반영 대기 14개 중 10개만 물었습니다(R11 ~ R14는 2026-11-25부터 목록에 있었음). 1단계 마침 점검(반영 대기마다 반영 / 이번엔 안 함 / 제외)을 통과해야 해서 다시 묻습니다.\nQ10 R11: Alert 카탈로그 Confirm_002 조건 \"[Run Start] 선택 시\" → \"[Run Start] · [Quick Start] 선택 시\" (LI-QUK #8 화면 글은 그대로)\n  - 반영 (추천)\n  - 이번엔 안 함\n  #8 [Quick Start]가 Confirm_002를 띄우는데 카탈로그 조건에 없음\nQ11 R12: LI-QUK #0 노출 조건 바뀔 글\n  - 안 1 (추천)\n    지금: Run 실행 조건이 모두 만족할 시 / 단, 불만족 시 LI-RUN-P 팝업 노출 → 바뀔 글: [Quick Start]는 장비 통합 상태가 Ready, Running, Partial Running일 때만 누를 수 있음(POL-EQP-003 규칙 6). 누른 때 Sample 정보 로드 · Consumable Trolley 감지 · Trolley 1층 Tray · 네트워크 연결 · Module Door 닫힘이 모두 만족되면 이 Popup을, 하나라도 아니면 [LI-RUN-P] Run Notification을 띄움\n  - 바꾸지 않음\n  - 이번엔 안 함\n  LI-RUN-P 항목은 진행 중인 Run 작업(20261130-정다예-run)의 tobe 화면 MD 기준\nQ12 R13: LI-QUK 패널 경로\n  - LNB > Quick Start (추천)\n    \"Test Status > Quick Start\"를 지움. IA에는 LNB 메뉴 하나뿐이고, Test Status(LI-TMG-02) asis에는 Quick Start 진입이 없음(LNB 목록 · Start Date/Time 설명에 이름만 나옴)\n  - 바꾸지 않음\n  - 이번엔 안 함\nQ13 R14: LI-QUK #4-1 만료 Reagent 안내\n  - 반영 (추천)\n    문구 \"Expired reagents are discarded or returned unused, depending on the instrument.\"는 그대로 두고, 설명에 \"만료 Reagent가 있어도 [Quick Start]를 누를 수 있음 (POL-INV-004 규칙 4, POL-SMP-007 규칙 3)\"을 더함\n  - 이번엔 안 함\n\n답을 받으면 반영 대기를 고치고 1단계를 마친 뒤 2단계(근거 · 분석)로 바로 넘어갑니다(Q9 「이대로 진행」).\n\n규칙 점검: 1단계 절차 5 「답을 받은 뒤」대로 함 / 다르게 한 것 — 마침 점검(반영 대기 모두 답)을 통과하지 못해 2단계로 넘어가지 않고 빠진 항목을 다시 물음\n작업 기준: basis 2026-11-30 19:40 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 1 ~ 2단계 · 20261130-정다예-quick-start — Q10 ~ Q13 답(추천대로, Claude 앱 대화) 반영 중\n\n작업 기준: basis 2026-11-30 19:40 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "[1단계] 처음 질문에서 빠진 반영 대기 LI-QUK-R11 ~ R14(Q10 ~ Q13)를 골라 주세요.",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-11-30T19:48:38+09:00",
