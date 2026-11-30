@@ -50,7 +50,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 - 입력 조건
   - <span style="color:red">8자 이상, 64자 이하</span>
   - 영문 <span style="color:red">대문자(A-Z), 영문 소문자(a-z)</span>, 숫자<span style="color:red">(0-9)</span>, 특수 문자(! @ # $ % ^ & * ( ) _ - + = [ ] { } ; ' : " , . < > ? /) <span style="color:red">사용 가능</span>
-  - <span style="color:red">영문 대문자, 영문 소문자, 숫자 각 1자 이상 포함 (특수문자는 선택)</span>
   - 대소문자 구분
 - 유효성 메시지 : <span style="color:red">TI-LOG-01/Case</span> > Case 1
 - 정책 참고 : POL-ACC-006
