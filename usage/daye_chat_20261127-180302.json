@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261127-180302",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-27T18:03:02+09:00",
+  "from": "2026-11-27T17:44:33+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "채팅: * C7 : 확인했어 * C1 : 확인했어 * C16 : 확인했어 * C12 : 확인했어 * C17 : 확인했어",
+  "turns": 5,
+  "models": {
+    "claude-sonnet-5-5": 33
+  },
+  "calls": 33,
+  "input": 78,
+  "cacheWrite": 82841,
+  "cacheRead": 6575336,
+  "output": 27172,
+  "total": 6685427,
+  "usd": 1.9183
+}
