@@ -214,7 +214,7 @@ figma:
 - 툴팁 내용
   - <span style="color:red">Capacity</span> : Shown only for fixed-capacity storage.
   - Required Qty : Displays the additional quantity required based on current inventory.
-  - Status : Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock)
+  - Status : Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock).
 - <span style="color:red">Status 정의</span>
   - <span style="color:red">Sufficient : 잔여 수량이 Run에 필요한 수량 이상</span>
   - <span style="color:red">Low : 잔여 수량이 필요한 수량보다 1개 이상 적으나 지금 Run 계속 가능</span>
@@ -294,6 +294,9 @@ figma:
 | Capacity | 화면 3-7 · 케이스 Case 1-1 | |
 | Expired reagents are discarded or returned unused, depending on the instrument. | 화면 3-3 | |
 | Item Details | 화면 3-6 | |
+| Shown only for fixed-capacity storage. | 디스크립션 5 | |
+| Displays the additional quantity required based on current inventory. | 디스크립션 5 | |
+| Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock). | 디스크립션 5 | |
 | Cancel | 화면 6 | |
 | Previous | 화면 7 | |
 | Next | 화면 8 | |
