@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Dashboard (DAS)
 cids: [TI-DAS, LI-DAS]
-policies: [POL-INV-003, POL-INV-005]
+policies: [POL-INV-003, POL-INV-005, POL-EQP-003]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4195-41590 (UX AI TEST 「Dashboard_tobe(작업중)」 페이지)
 test: false
@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 절차 6 요청자 확인 8 · Q1 답 받음, 요청자 확인 9(POL-EQP-003 Stop) 보냄, 답 기다림 (다시 읽을 곳: 2단계 `flow/2-evidence.md` 절차 6 "답을 받은 뒤" / 작업 기록 "근거" 정책 수정 범위 · "이 작업의 논의 대상" · "요청자 확인")
+이어서 작업할 곳: 2단계 · 절차 6 요청자 확인 8 · Q1 답 받음, 요청자 확인 9 답 받음(DS-0026 결정), 요청자 확인 10(POL-EQP-003 규칙 4) 보냄, 답 기다림 (다시 읽을 곳: 2단계 `flow/2-evidence.md` 절차 6 "답을 받은 뒤" / 작업 기록 "근거" 정책 수정 범위 · "이 작업의 논의 대상" · "요청자 확인")
 
 ## 요청
 
@@ -186,7 +186,8 @@ started: 2026-11-30
 | # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 더함 (cids) | POL-INV-003 `cids`, POL-INV-005 `cids` | `cids`에 TI-DAS · LI-DAS 없음 | `cids`에 TI-DAS · LI-DAS 더함, 규칙 문장은 그대로 (2026-11-30 반영) | DS-0025 (종료: 요청자가 논의 대상 없이 cids만 더하라고 함) |
-| 2 | 바꿈 (확인 중) | POL-EQP-003 규칙 3 · 4 | 규칙 3 「Running 또는 Partial Running일 때만 [Stop] 활성」, 규칙 4 「완료되면 Ready로 자동 전환」 | 씨젠 전환표 13(Paused에서도 Stop) · 22(Ready가 아닌 Module이 있으면 Error)를 더할지 요청자 확인 9. 정의 표 「Initializing을 거쳐 Ready」는 그대로 둠 (2026-11-30, 서보경: 실제 초기화 과정을 Stop으로 보기로 정한 것) | 요청자 확인 9 답 기다림 |
+| 2 | 바꿈 | POL-EQP-003 규칙 3, `policy/equipment-states.md` 3절 Stop 활성 조건 | 「Running 또는 Partial Running일 때만 [Stop] 활성」 | 「Running, Partial Running 또는 Paused일 때만 [Stop] 활성」 (씨젠 상태 정보 261119 전환 13). 정의 표 「Initializing을 거쳐 Ready」는 그대로 (실제 초기화 과정을 Stop으로 봄) | DS-0026 (결정) |
+| 3 | 바꿈 (확인 중) | POL-EQP-003 규칙 4 | 「완료되면 Ready로 자동 전환」 | 완료 때 Ready가 아닌 Module이 있으면 Error (씨젠 전환 22)를 더할지 요청자 확인 10 | 요청자 확인 10 답 기다림 |
 
 ### 용어 목록
 
@@ -233,6 +234,7 @@ started: 2026-11-30
 | C12 | Waste Bin/Bottle 예시 Waste Bin | Full | High-throughput Extraction(1) | High-throughput Extraction의 Unit 이름 DWP Waste Bin | Waste Bin → DWP Waste Bin (High-throughput Extraction (1) 줄) | TI-DAS · LI-DAS #7, 케이스 | module-units.csv HtExtraction | O | - | |
 | C13 | 시약 예시 5X GI-B(I) MOM … 저장 위치 High-throughput Extraction(1) / MB Storage | Plate Sealing (1) / Cold Storage | High-throughput Extraction(1) / MB Storage → Plate Sealing (1) / Cold Storage (5X GI-B(I) MOM 줄) | TI-DAS · LI-DAS #6 | pcr-reagents.csv 저장 위치 | O | - | |
 | C14 | Confirm_014 [Stop] 선택 시 → 초기화 진행 | [Stop] 선택 시 → 중지 진행 (Stop은 실제로 멈춘 뒤 초기화가 진행되고 그 과정을 Stop으로 봄, POL-EQP-003 정의) |  | LI-DAS #4-1 Alert · Confirm 표 | POL-EQP-003 정의, 요청자 답 (2026-11-30), alert-catalog Confirm_014 | L 단독 | - | 맞음 (2026-11-30, 서보경: 「초기화 진행」 → 「중지 진행」으로 써 줘) |
+| C15 | 구동 컨트롤러 [Stop] 클릭 조건 Running, Patial Running / 그 외 비활성 | [Stop]은 장비 통합 상태가 Running, Partial Running, Paused일 때 활성 | | LI-DAS #4-1 | DS-0026 (결정, 씨젠 전환 13), POL-EQP-003 규칙 3 (5단계에 고침) | L 단독 | O | |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -252,12 +254,14 @@ started: 2026-11-30
 | 6 | 2026-11-30 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 · 2단계로 넘어감 (2026-11-30, 채팅: 추천대로) |
 | 7 | 2026-11-30 | 1단계 · 절차 5 (요청자가 먼저 답함) | Instrument Status 영역의 [View All] 동작 (디스크립션 없음) | TI-DAS · LI-DAS #5 | | Dashboard에서는 제공하지 않는 기능, Instrument에만 있음 (2026-11-30, 서보경 채팅) |
 | 8 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | 정책 수정 범위 1 (DS-0025): 안 A 이대로 결정 / 안 B / 논의 중으로 둠. 3단계로 넘어갈지 함께 | POL-INV-003 · 005, TI-DAS · LI-DAS #6 · #7 | | 논의 대상 없이 현재 정책대로 cids만 더함 (2026-11-30, 서보경 채팅) |
-| 9 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | POL-EQP-003 [Stop] 규칙 3 · 4를 씨젠 전환표대로 고칠지 (정의 「Initializing을 거쳐」는 그대로 · Confirm_014는 「중지 진행」으로 고침: 실제 초기화 과정을 Stop으로 봄): 완료 때 Error 경우 더하기, [Stop] 활성에 Paused 더하기 | LI-DAS #4-1, Confirm_014, POL-EQP-003 | | |
+| 9 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | POL-EQP-003 [Stop] 규칙 3 · 4를 씨젠 전환표대로 고칠지 (정의 「Initializing을 거쳐」는 그대로 · Confirm_014는 「중지 진행」으로 고침: 실제 초기화 과정을 Stop으로 봄): 완료 때 Error 경우 더하기, [Stop] 활성에 Paused 더하기 | LI-DAS #4-1, Confirm_014, POL-EQP-003 | | 규칙 3: Paused에서도 [Stop] 활성 (DS-0026 결정). 정의 · Confirm_014는 위 답대로 (2026-11-30, 서보경 채팅) |
+| 10 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | POL-EQP-003 규칙 4에 Stop 완료 때 Ready가 아닌 Module이 있으면 Error (씨젠 전환 22)를 더할지 | LI-DAS #4-1, POL-EQP-003 | | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0026 | 결정 | [Stop]을 Paused일 때도 활성 (POL-EQP-003 규칙 3, equipment-states.md 3절) | |
 | DS-0025 | 종료 | POL-INV-003 · 005 cids에 TI-DAS · LI-DAS만 더함 (요청자 결정, 논의 대상으로 다루지 않음) | 반영함 (2026-11-30, cids) |
 
 ## 이 작업이 남긴 것
