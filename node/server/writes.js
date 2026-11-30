@@ -1077,7 +1077,7 @@ module.exports = function register(on, h) {
   });
   on('GET', '/api/reset', () => { const i = core.resetInfo(); const d = core.readJson(resetDoneFile); return { reset: i || null, done: d || null }; });
 
-  // ── POST /api/worklogs {action: 'stop' | 'resume', name, reason} — 작업 기록 멈추기 · 다시 시작(2026-11-20, 일정/작업 「작업 기록」 탭) ──
+  // ── POST /api/worklogs {action: 'stop' | 'resume' | 'end', name, reason} — 작업 기록 멈추기 · 다시 시작(2026-11-20, 일정/작업 「작업 기록」 탭) ──
   //  규칙 저장소 reference-rules/work-log.md 「작업을 그만두면 status: 멈춤과 이유」 · pending-changes.md 「멈추면 작업 중 항목을 모두 대기로」를 사람이 화면에서 한다.
   //  멈추기: 머리말 status → 멈춤, `이어서 작업할 곳:` 줄 앞에 「멈춤 (날짜 · 누구): 이유」를 넣고 원래 줄은 「(멈추기 전) …」로 남김(Claude가 이어 갈 곳으로 읽지 않게),
   //   그 팀 규칙 저장소의 반영 대기 「작업 중 ({이름})」 → 「대기」, 이 PC의 열린 요청(work = 이름) 중 대기 · 진행 중 · 보류는 사람이 멈춘 것으로(요청은 PC마다라 다른 PC 요청은
@@ -1126,6 +1126,20 @@ module.exports = function register(on, h) {
       }
       core.syncWant();
       return { ok: true, rows, reqs };
+    }
+    // 끝내기(2026-11-30): 멈춘 기록을 다시 하지 않고 닫는다. status → 끝남, 멈춤 줄 아래에 「끝냄 (멈춘 채, 날짜 · 누구)」를 남겨
+    //  5단계까지 마친 기록과 구분한다(목록 · 단계 막대가 멈춘 단계까지만 칠함). 반영 대기 · 요청은 멈출 때 이미 되돌렸으니 그대로
+    if (act === 'end') {
+      if (st !== '멈춤') throw new Error('멈춘 작업 기록만 끝낼 수 있습니다.');
+      setSt('끝남');
+      const line = `끝냄 (멈춘 채, ${day} · ${who}): 다시 하지 않고 닫음. 5단계(완료)는 하지 않았음`;
+      t = t.replace(/(\s*다시 하려면 일정\/작업 「작업 기록」에서 \[다시 시작\])/, '');
+      if (/^멈춤 \([^)]*\):[^\r\n]*$/m.test(t)) t = t.replace(/^(멈춤 \([^)]*\):[^\r\n]*)$/m, `$1\n${line}`);
+      // 멈춤 줄 없이 status만 멈춤인 기록(채팅으로 멈춤 등): 이어 갈 곳 줄 앞에 넣고 그 줄은 「(끝내기 전)」으로 남겨 이어 갈 곳으로 읽히지 않게
+      else if (/^(?:이어서 작업할 곳|다음):/m.test(t)) t = t.replace(/^((?:이어서 작업할 곳|다음):)/m, `${line}\n\n(끝내기 전) $1`);
+      else t = t.replace(/\s*$/, `\n\n${line}\n`);
+      core.writeText(f, t); core.syncWant();
+      return { ok: true };
     }
     if (act === 'resume') {
       if (st !== '멈춤') throw new Error('멈춘 작업 기록만 다시 시작할 수 있습니다.');
