@@ -1,9 +1,9 @@
----
+| 3단계로 || 3단계로 || Q4 || Q3 || Q2 || Q1 |---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · System Setting (STN)
 cids: [TI-STN-02, LI-STN-02]
-policies: []
+policies: [POL-SYS-004, POL-COM-004, POL-COM-006]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4195-35118 (UX AI TEST 「System Setting_tobe(작업중)」 페이지)
 test: false
@@ -24,12 +24,12 @@ started: 2026-11-30
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-11-30 | 요청자 확인 (2026-11-30) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | |
+| 2. 근거 · 분석 | | | 논의 대상 DS-0019 · DS-0020 · DS-0021 만듦, Q1 ~ Q8 · C1 ~ C8 |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 근거 · 분석 시작 (`flow/2-evidence.md` 처음부터)
+이어서 작업할 곳: 2단계 · 절차 1 ~ 5 끝냄, 절차 6 질문 1(정책 수정 범위 DS-0019 · DS-0020 · DS-0021)을 보냄(Workbench R003 보류), 답 기다림 (다시 읽을 곳: 2단계 `flow/2-evidence.md` 절차 6 "답을 받은 뒤" · 마침 점검 / 작업 기록 "근거" 정책 수정 범위 · "질문 대기" Q5 ~ Q7 · "이 작업의 논의 대상")
 
 ## 요청
 
@@ -62,7 +62,11 @@ started: 2026-11-30
 
 ### 영향 화면
 
-없음 (위와 같음. 2단계에서 정책으로 다시 찾음)
+| 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
+| --- | --- | --- | --- | --- | --- |
+| POL-COM-006 `cids`의 T-IOS 화면 (TI-EVT-P · TI-TMG-01 · TI-SPT-01 ~ 03 · TI-IVT-06-T · TI-STA-01-01 ~ 08-02 · TI-INF-03-01) | 각 화면 작성자 | 확인 필요 (DS-0019 제안 나로 정하면 디스크립션 변경) | 요건 1 · DS-0019 | 2단계 정책 (POL-COM-006 규칙 3) | 완료 때 만듦 |
+
+- 1단계: 글자 · Common UX 번호 · 호출 관계로 찾은 다른 메뉴 화면 없음
 
 작업이 지나가는 단계: 1 → 2 → 3 → 4 → 5
 
@@ -87,7 +91,8 @@ started: 2026-11-30
 | 4 | 2. Alert · Confirm 보완 필요 지점: [Export] 실패(경로 없음 · USB 없음 등) 때 안내가 없음 | TI-STN-02 · LI-STN-02 #6-2 | 2단계 | |
 | 5 | 5. 대상 화면에서 찾은 고칠 점: `경로를 직접 입력도 또는` → `경로를 직접 입력 또는` (오타) | LI-STN-02 #3-1 | 3단계 | |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: `Session Timeout설정` → `Session Timeout 설정` (띄어쓰기) | TI-STN-02 · LI-STN-02 #2-1 | 3단계 | |
-| 7 | 5. 대상 화면에서 찾은 고칠 점: T-IOS #6-2에 T 동작(윈도우 탐색기)과 L 동작(경로 저장 · USB 저장 팝업)이 섞여 있음, L-IOS #6-2도 T-IOS 동작을 함께 적음. 요청자 답(요청자 확인 2): T-IOS는 웹 브라우저 다운로드로 바로 내려받음, L-IOS는 저장 공통 팝업(COMM-5-j(4/4))을 띄움 → L-IOS #6-2에서 T-IOS 동작을 지움 | TI-STN-02 · LI-STN-02 #6-2 | 3단계 | 요청자 답 (요청자 확인 2) |
+| 7 | 5. 대상 화면에서 찾은 고칠 점: T-IOS #6-2에 T 동작(윈도우 탐색기)과 L 동작(경로 저장 · USB 저장 팝업)이 섞여 있음, L-IOS #6-2도 T-IOS 동작을 함께 적음. 요청자 답(요청자 확인 2): T-IOS는 웹 브라우저 다운로드로 바로 내려받음, L-IOS는 저장 공통 팝업(COMM-5-j(4/4))을 띄움 → L-IOS #6-2에서 T-IOS 동작을 지움 | TI-STN-02 · LI-STN-02 #6-2 | 3단계 | 요청자 답 (요청자 확인 2), C3 · C4 |
+| 8 | 5. 대상 화면에서 찾은 고칠 점: Alert 카탈로그 Confirm_009 사용 화면에 TI-STN-02가 있으나 T-IOS에는 Export / Import Location이 없음 (2단계에서 찾음) | TI-STN-02, `alert/alert-catalog.csv` Confirm_009 | 3단계 | 3단계로 (카탈로그 사용 화면 정리) |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -113,17 +118,111 @@ started: 2026-11-30
 
 ## 근거
 
+- 요건 1 읽는 강도: 케이스 3 (다시 그리기). 정책 찾는 길 ① ~ ⑤ (① cids: POL-ACC-008 · POL-SYS-004 · POL-COM-004 · `policy/equipment-states.md`, ② 머리말 policies 비어 있음, ③ 디스크립션 · 반영 대기: POL-ACC-008 · POL-SYS-004 · POL-COM-004, ④ POL-COM-006(POL-SYS-004가 가리킴) · `policy/permission-matrix.csv` · `client-mode-matrix.csv` · `language-set/`, ⑤ 화면에 Module 없음). `basis` 없는 화면(케이스 3)이라 basis 뒤 바뀐 것 보기는 하지 않음
+- 논의 대상: 걸린 열린 항목 없음(DS-0001 · DS-0003은 `종료`, System Setting 용어 · L-IOS Client Mode 표를 정함 — 근거에 씀). 이번에 DS-0019 · DS-0020 · DS-0021을 만듦
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-ACC-008 | 정책 `cids`에 TI-STN-02 · LI-STN-02 | O | TI-STN-02 · LI-STN-02 #2 Session Timeout · #2-1 시간 설정 | 규칙 1 "기본값은 Off" · 2 "On일 때 5분 단위로 5~120분, 기본 60분. Off이면 시간 선택 비활성화" · 3 "장비 통합 상태가 Ready 또는 Not Initialized일 때만 적용" · 4 "세션이 끝난 뒤 조작하면 Alert_016, 로그인 화면으로 이동" · 5 "이미 로그인한 세션은 기존 값, 바꾼 뒤 새로 로그인한 세션부터 새 값" · 6 "Service 또는 Admin, L-IOS는 모든 L-IOS Client Mode" |
+| 1 | 정책 | POL-SYS-004 | 정책 `cids`에 TI-STN-02 · LI-STN-02 | O | #0 메뉴 정의 · #3 Export / Import Location (L) · #6 Log Management · #6-1 · #6-2 | 정의 "시스템 Log · 오류 Log" · 규칙 1 "1일 이상 최대 30일, 오늘 이후 날짜는 고를 수 없음" · 2 "고른 기간의 Log를 내려받음. 파일 형식과 구성은 개발에서 묶어 내보냄. T-IOS는 저장 경로를 고르고(→ DS-0019), L-IOS는 경로 저장 또는 USB 저장을 고름 (COMM-5-m(2/4))" · 3 "L-IOS는 Export·Import 기본 경로 설정. 로컬 드라이브면 Confirm_009, 저장은 막지 않음. 저장 뒤 새 작업부터 적용" · 4 "Data Backup과 Restore from Backup은 UI로 제공하지 않음" |
+| 1 | 정책 | POL-COM-004 | 정책 `cids`에 TI-STN-02 · LI-STN-02 | O | LI-STN-02 #1 Language | 규칙 1 "7개 언어로 운영" · 2 "System Setting의 Language에서 고르며 기본값은 English" (설정 범위 · 적용 시점은 DS-0020) |
+| 1 | 정책 | POL-COM-006 | POL-SYS-004가 가리킴 | O | TI-STN-02 #6-2 (DS-0019 답 전까지) | 규칙 3 "T-IOS는 [Export]를 누르면 OS 파일 탐색기에서 저장 경로와 파일 이름을 정함" (Log Export는 형식 규칙에서 뺌) |
+| 1 | 정책 | `policy/equipment-states.md` | `cids`에 TI/LI-STN-02 (Restore from Backup 줄) | - | | (Restore from Backup 제거만 적혀 있어 POL-SYS-004 규칙 4와 같음) |
+| 1 | 기준 자료 | `policy/permission-matrix.csv` | POL-ACC-008 · POL-SYS-004 data, IA Setting > System Setting | O | TI-STN-02 · LI-STN-02 #0 User Type | Setting · System Setting · All: Service O, Admin O, User X (확정) — asis `user_type [Service, Admin]`과 같음 |
+| 1 | 기준 자료 | `policy/client-mode-matrix.csv` | POL-SYS-004 data | O | LI-STN-02 #0 L-IOS Client Mode | Setting · System Setting · All: Main Mode O, Console Mode O, MS Mode O — asis `client_mode`와 같음 |
+| 1 | Alert | Alert_016 (`alert/alert-catalog.csv`) | 디스크립션 #2 | O | #2 | "Session expired. Please sign in again." [OK] → 로그인 페이지(LI-LOG). 사용 화면 LI-STN-02, TI-STN-02 |
+| 1 | Alert | Confirm_009 | 디스크립션 LI #3-2 | O | LI-STN-02 #3-2 | "Local storage detected." / "We recommend using a network location. Continue?" [Confirm] [Cancel]. 사용 화면에 TI-STN-02가 있으나 T-IOS에는 Export / Import Location이 없음 (뒤 단계용 8) |
+| 1 | Alert | Confirm_016 | 디스크립션 #7-1 | O | #7-1 | "Leave without saving?" / "If you leave this page, your changes will be lost." [Leave] [Cancel] |
+| 1 | Alert | Confirm_032 | 디스크립션 LI #7-2 | O | LI-STN-02 #7-2 | "Restart to apply the language?" / "The new language will be applied after L-IOS restarts. You can restart now or later." [Restart Now] [Later] |
+| 1 | Alert | Alert_049 | 디스크립션 LI #7-3 | O | LI-STN-02 #7 · #7-3 | "Settings cannot be saved now." / "Settings can be saved only when CURECA Status is Ready or Not Initialized." [OK] (정책 근거는 DS-0021) |
+| 1 | Alert | Alert_053 | 뒤 단계용 4 (Export 실패) | - | | (Inventory Export 실패 Alert. 쓸지는 Q4) |
+| 1 | Toast | `alert/toast-catalog.csv` | 디스크립션 #7 "Settings have been saved." | - | | (카탈로그에 이 Toast가 없음 → 대조) |
+| 1 | Common UX | COMM-5-m(2/4) (`common-ux/comm-index.md` 줄만) | POL-SYS-004 규칙 2가 가리킴, asis LI #6-2는 예전 번호 COMM-5-j(4/4) | O | LI-STN-02 #6-2 | "페이지 내 Import 또는 Export 기능 선택 시 노출되는 팝업 (Basic Popup Case 3 형태)", 예전 번호 COMM-5-j(4/4). Type 정의는 3단계에서 읽음 |
+| 1 | 언어셋 | `language-set/db/setting-system.md` LID-STN-174 | 반영 대기 TI-STN-02-R04 | O | #2 안내 글 | `* Automatically locks the system after a period of inactivity.` (법인 검토 완료, 7개 언어) → 요청자 답 안 1로 바꿈 (4단계 언어셋에서 새 번역) |
+| 1 | 용어 | `glossary/terms.csv` | 케이스 3 용어 대조 | O | 아래 용어 목록 | 아래 용어 목록 |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 근거로 삼는 것 |
+| --- | --- |
+| #6-1 Log Date Range 처음 들어올 때 기본 기간 | 기존 UX 화면설계서만 근거 (기본값 없음) → Q1 |
+| LI #3 · #3-1 Path가 비어 있을 때 · 기본값 | 기존 UX 화면설계서만 근거 → Q2 |
+| LI #3-1 직접 입력한 Path 형식 오류 안내 | 기존 UX 화면설계서만 근거 (카탈로그에 해당 Alert 없음) → Q3 |
+| #6-2 [Export] 실패 안내 | 기존 UX 화면설계서만 근거 → Q4 |
+| #7 Save Toast "Settings have been saved." | 기존 UX 화면설계서만 근거 (Toast 카탈로그에 없음) → 3단계에서 Toast 카탈로그 줄을 더함 |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| TI · LI #0 User Type · LI L-IOS Client Mode | 정책에 있음 | permission-matrix · client-mode-matrix System Setting All 줄 | 3단계 0번에 정책 ID |
+| TI · LI #0 "데이터 백업, 복구" | 기존 화면이 정책과 다름 | POL-SYS-004 규칙 4, 반영 대기 R01 (요청자 확인 6) | C5 |
+| TI · LI #2 · #2-1 Session Timeout 기본값 · 적용 상태 | 기존 화면이 정책과 다름 | POL-ACC-008 규칙 1 · 3, 반영 대기 R03 | C1 |
+| TI · LI #2 안내 글 "locks the system" | 기존 화면이 정책과 다름 | POL-ACC-008 정의 · 규칙 4 (자동 로그아웃), 반영 대기 TI-STN-02-R04 (요청자 확인 8 안 1) | C6 |
+| TI · LI #2-1 단위 "분" | 기존 화면이 정책과 다름 | 반영 대기 TI-STN-02-R06 · LI-STN-02-R05 (영어 표기) | C7 |
+| LI #1 Language 7개 언어 · 기본 English | 정책에 있음 | POL-COM-004 규칙 1 · 2, 반영 대기 LI-STN-02-R10 (asis에 이미 7개, "English만"은 취소선) | 3단계 정책 ID로 이음 |
+| LI #1 설정 범위 · 적용 시점, #7-2 Confirm_032 | 정책에 없음 | asis v2.1.17 · 카탈로그만 | 정책 수정 범위 2 (DS-0020), Q6 |
+| LI #7 · #7-3 저장 조건 (Alert_049), TI #7 | 정책에 없음 | asis v2.1.17 · 카탈로그만, TI asis에는 없음 | 정책 수정 범위 3 (DS-0021), Q7 |
+| LI #1 "Languge" 화면 글자 · 디스크립션, TI · LI "Cureca" | 기존 화면이 정책과 다름 | 반영 대기 R02 (오타, terms.csv CURECA) | C8 (화면 글자), 디스크립션 오타는 3단계 |
+| TI · LI #6-2 "하나의 파일로 Packaging" | 기존 화면이 정책과 다름 | POL-SYS-004 규칙 2, 반영 대기 R09 | C2 |
+| TI #6-2 T-IOS 동작 | 정책을 바꿔야 함 | 요청자 답(브라우저 다운로드, 요청자 확인 2) ≠ POL-SYS-004 규칙 2 · POL-COM-006 규칙 3, 반영 대기 TI-STN-02-R07 | 정책 수정 범위 1 (DS-0019), C3 |
+| LI #6-2 T-IOS 동작 섞임 · Common UX 번호 COMM-5-j(4/4) | 기존 화면이 정책과 다름 | POL-SYS-004 규칙 2 (L-IOS는 경로 저장 · USB 저장, COMM-5-m(2/4)), comm-index | C4 |
+| TI · LI #6 · #6-1 Log 정의 · 기간 | 정책에 있음 | POL-SYS-004 정의 · 규칙 1 | 3단계 정책 ID로 이음 |
+| LI #3 Export / Import Location · Confirm_009 | 정책에 있음 | POL-SYS-004 규칙 3 | 3단계 정책 ID로 이음 |
+| #7 Save Toast | 정책에 없음 | Toast 카탈로그에 없음 | 3단계 Toast 카탈로그 줄 더함 ("이 작업이 남긴 것") |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 바꿈 | POL-SYS-004 규칙 2 (제안 나면 POL-COM-006 규칙 3도) | T-IOS는 저장 경로를 고름 / OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 | T-IOS는 [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음) | DS-0019 |
+| 2 | 더함 | POL-COM-004 규칙 5 | (없음) | L-IOS Language는 그 PC의 L-IOS 프로그램에만 적용, [Save] 뒤 다시 시작해야 적용, 저장하면 Confirm_032 | DS-0020 |
+| 3 | 더함 | POL-SYS-004 규칙 6 | (없음) | L-IOS(제안 나면 T-IOS도) General 영역은 CURECA Status가 Ready 또는 Not Initialized일 때만 저장, 그 밖에는 Alert_049 · 모두 저장하지 않음 | DS-0021 |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| Cureca | CURECA | TI-STN-02 · LI-STN-02 #0 | | 2단계 |
+| Languge | Language | LI-STN-02 화면 글자 General · #1 제목, TI-STN-02 #1(취소선) | | 2단계 |
+| 검체 | Sample | TI-STN-02 · LI-STN-02 #6 (시스템 로그 예) | | 2단계 |
+| 소모품 | Consumable | TI-STN-02 · LI-STN-02 #6 (시스템 로그 예) | | 2단계 |
+| 이벤트 | Event | TI-STN-02 · LI-STN-02 #6 (시스템 로그 예) | | 2단계 |
+| 팝업 | Popup | TI-STN-02 #2 · #6-2 · #7-1, LI-STN-02 #2 · #6-2 · #7-1 | | 2단계 |
+| Text Field | Text Input | LI-STN-02 #3-1 제목 "Path Text Field" | | 2단계 |
+| 분 | min | TI-STN-02 · LI-STN-02 화면 글자 "60 분" · #2-1 | | 2단계 |
+
+- 화면 글자 LNB 로고 "TIOS" · "LIOS"는 화면 로고라 바꾸지 않음(terms.csv는 문서 표기로 쓸 때만 쓰지 않음). "장비 상태"는 terms.csv에 쓰지 않는 표현으로 없음
+
 ## 설계
 
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | Log Date Range 처음 들어올 때 기본 기간 (기존 화면에 없음, 화면 예시 7일) | TI-STN-02 · LI-STN-02 #6-1 | | O | |
+| Q2 | Export / Import Location Path가 비어 있을 때 보이는 것 · 처음 값 (기존 화면에 없음) | LI-STN-02 #3 · #3-1 | | - (L-IOS만) | |
+| Q3 | Path에 Windows 경로 형식이 아닌 값을 직접 입력하고 [Save]할 때 안내 (기존 화면은 폴더 선택 때만 Validation, 카탈로그에 Alert 없음) | LI-STN-02 #3-1 · #7 | | - (L-IOS만) | |
+| Q4 | [Export] 실패(경로 없음 · USB 없음 등) 안내 (기존 화면에 없음. L-IOS는 Alert_053 "Export failed." 후보, T-IOS는 브라우저 다운로드라 브라우저가 알림) | TI-STN-02 · LI-STN-02 #6-2 | | O | |
+| Q5 | T-IOS [Export] 내려받기 방식: 웹 브라우저 다운로드 (요청자 답, POL-SYS-004 규칙 2 · POL-COM-006 규칙 3과 다름) | TI-STN-02 #6-2 | DS-0019 | - (T-IOS만) | |
+| Q6 | L-IOS Language 설정 범위(이 PC만) · 적용 시점(다시 시작, Confirm_032) (정책서에 없음) | LI-STN-02 #1 · #7-2 | DS-0020 | - (L-IOS만) | |
+| Q7 | General 영역 저장 조건(CURECA Status Ready · Not Initialized, Alert_049)과 T-IOS에도 두는지 (정책서에 없음) | LI-STN-02 #7 · #7-3, TI-STN-02 #7 | DS-0021 | O | |
+| Q8 | 0 메뉴 정의에 "백업 · 복원은 서버에서 관리함"을 알릴지 (POL-SYS-004 질문 3) | TI-STN-02 · LI-STN-02 #0 | | O | |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | Session Timeout 기본값 · 적용 상태가 없음 | 기본 Off, CURECA Status가 Ready 또는 Not Initialized일 때만 적용 (POL-ACC-008 규칙 1 · 3) | | TI-STN-02 · LI-STN-02 #2 · #2-1 | POL-ACC-008, TI-STN-02-R03 · LI-STN-02-R03 | O | O | |
+| C2 | [Export] "전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장" | 고른 기간의 Log를 내려받음, 파일 형식 · 구성은 적지 않음 (POL-SYS-004 규칙 2) | | TI-STN-02 · LI-STN-02 #6-2 | POL-SYS-004, R09 | O | O | |
+| C3 | T-IOS [Export]에 L-IOS 팝업 동작과 윈도우 탐색기 경로 지정이 함께 있음 | T-IOS 동작만: 웹 브라우저 다운로드로 바로 내려받음 (요청자 답, DS-0019 답 전 Q5) | | TI-STN-02 #6-2 | 요청자 확인 2, TI-STN-02-R07, DS-0019 | - (T-IOS만) | O | |
+| C4 | L-IOS [Export]에 T-IOS 동작이 함께 있음, Common UX 참조 COMM-5-j(4/4) | L-IOS 동작만(경로 저장 또는 USB 저장 Popup), Common UX 참조 COMM-5-m(2/4) (POL-SYS-004 규칙 2) | | LI-STN-02 #6-2 | POL-SYS-004 규칙 2, comm-index COMM-5-m(2/4) | - (L-IOS만) | - | |
+| C5 | 메뉴 정의 "시스템 설정 및 데이터 백업, 복구, 로그 추출" | "데이터 백업, 복구"를 지움 (POL-SYS-004 규칙 4) | | TI-STN-02 · LI-STN-02 #0 | POL-SYS-004 규칙 4, R01 (요청자 확인 6) | O | - | |
+| C6 | Session Timeout 안내 글이 잠금(lock) 뜻 | 자동 로그아웃 뜻으로 (POL-ACC-008 정의 · 규칙 4) | `*Automatically locks the system after a period of inactivity. → *Automatically logs out after a period of inactivity.` | TI-STN-02 · LI-STN-02 #2 (LID-STN-174) | TI-STN-02-R04 (요청자 확인 8 안 1) | O | O | |
+| C7 | 시간 단위 한국어 "분" | 영어 표기 min | `60 분 → 60 min` | TI-STN-02 · LI-STN-02 #2-1 | TI-STN-02-R06 · LI-STN-02-R05 | O | O | |
+| C8 | 오타 "Languge" | Language | `Languge → Language` | LI-STN-02 #1 (화면 글자 · 제목) | LI-STN-02-R02 (오타) | - (T-IOS는 Language 없음) | - | |
 
 ## 검토 질의
 
@@ -141,11 +240,15 @@ started: 2026-11-30
 | 6 | 2026-11-30 | 1단계 · 절차 5 (질문 6, 다시 물음) | 반영 대기 TI-STN-02-R01 · LI-STN-02-R01 (0 메뉴 정의 "데이터 백업, 복구" 지움) 반영 여부 | TI-STN-02-R01, LI-STN-02-R01 | | 반영 (2026-11-30, "모두 추천대로 진행") |
 | 7 | 2026-11-30 | 1단계 · 절차 5 (질문 6, 다시 물음) | 반영 대기 TI-STN-02-R04 (Session Timeout 안내 글을 로그아웃 뜻으로) 반영 여부 | TI-STN-02-R04, LID-STN-174 | | 무슨 문구로 고치는지 물음 (2026-11-30) → 요청자 확인 8로 문구 안을 드리고 다시 물음 |
 | 8 | 2026-11-30 | 1단계 · 절차 5 (질문 6, 다시 물음) | TI-STN-02-R04 문구: 안 1 `*Automatically logs out after a period of inactivity.` / 안 2 `*Automatically logs you out after a period of inactivity.` / 바꾸지 않음 (LID-STN-174 법인 검토 완료 문구 그대로) / 이번엔 안 함. 요청자 확인 6(Q2-1)도 함께 다시 물음 | TI-STN-02 · LI-STN-02 #2 안내 글, LID-STN-174 | | 안 1 (2026-11-30, "모두 추천대로 진행") |
+| 9 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | 정책 수정 범위 1 ~ 3 (DS-0019 T-IOS 브라우저 다운로드 범위 가 / 나, DS-0020 Language 범위 · 적용 시점, DS-0021 General 저장 조건 가 / 나)과 3단계로 넘어갈지 | DS-0019 · DS-0020 · DS-0021 | | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0019 | 논의 중 | T-IOS Log [Export]는 웹 브라우저 다운로드 (POL-SYS-004 규칙 2, 범위에 따라 POL-COM-006 규칙 3) | |
+| DS-0020 | 논의 중 | L-IOS Language 설정 범위 · 적용 시점 (POL-COM-004 규칙 더함) | |
+| DS-0021 | 논의 중 | System Setting General 저장 조건 (POL-SYS-004 규칙 더함) | |
 
 ## 이 작업이 남긴 것
 
