@@ -10,7 +10,7 @@ date: 2026.11.19
 author: 이상헌
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin, User]
-policies: [POL-INV-001, POL-INV-006, POL-COM-006, POL-EQP-009]
+policies: [POL-INV-001, POL-INV-006, POL-COM-006, POL-SYS-004, POL-EQP-009]
 basis:         # 화면 기준: 4단계 UX 확정 때 적음
 basis_versions:
 source: tobe
@@ -19,8 +19,8 @@ figma:
 # LI-IVT-06-T Inventory Usage History
 
 - T/L 차이: 화면 같음(LNB 메뉴만 다름)
-- 원본: `Inventory_asis` 페이지 같은 이름 · 같은 Ver 프레임 둘 가운데 아래 프레임(3543:361388, 1단계 요청자 답 2026-11-27)
-- 호출하는 화면: 없음 (3 [Export]는 OS 파일 탐색기로 파일 저장)
+- 원본: `Inventory_asis` 페이지 LI-IVT-06-T 기획 프레임(3543:361064). 반영 대기 LI-IVT-06-T-R01 · R02대로 T-IOS(TI-IVT-06-T, Ver 2.1.11) 기준으로 다시 그림 (POL-INV-006 규칙 7)
+- 호출하는 화면: 경로 저장 · USB 저장 선택 Popup (3 [Export], COMM-5-m(2/4))
 - 호출되는 곳: LNB > Inventory > Usage History Tab, [LI-IVT-01-T] 등 Inventory Tab 구성
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -75,12 +75,14 @@ figma:
 
 **3  [Export] 버튼**
 - 동작
-  - <span style="color:red">클릭 시 OS 파일 탐색기가 호출되어 사용자가 저장 경로 및 파일명을 지정하여 저장</span>
+  - 클릭 시 경로 저장 또는 USB 저장을 선택하는 Popup 노출
+  - <span style="color:red">기본 저장 경로 : System Setting의 Export / Import Location</span>
   - 대상 범위 : 리스트에 노출된 데이터
   - <span style="color:red">리스트에 내보낼 데이터가 없으면(0건) Alert_050 노출</span>
   - <span style="color:red">파일 저장에 실패하면 Alert_049 노출</span>
 - 포맷 (Format) : <span style="color:red">.csv</span>
-- 정책 참고 : POL-COM-006, POL-INV-006
+- 공통 UX 참고 : COMM-5-m(2/4)
+- 정책 참고 : POL-COM-006, POL-INV-006, POL-SYS-004
 
 **4  <span style="color:red">노출 개수(Dropdown)</span>**
 - <span style="color:red">Default : 10 items</span>
@@ -108,7 +110,7 @@ figma:
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
-| 3 | Alert | Alert_050 | [Export] 리스트에 내보낼 데이터가 없을 때(0건) | OK 선택 시 → 해당 Alert 닫힘, OS 파일 탐색기 호출 안 함 |
+| 3 | Alert | Alert_050 | [Export] 리스트에 내보낼 데이터가 없을 때(0건) | OK 선택 시 → 해당 Alert 닫힘, 경로 · USB 선택 Popup 노출 안 함 |
 | 3 | Alert | Alert_049 | [Export] 파일 저장에 실패했을 때 | OK 선택 시 → 해당 Alert 닫힘, 파일 저장 안 됨 |
 
 ## 화면 예시 글자
