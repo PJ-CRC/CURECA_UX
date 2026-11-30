@@ -1,5 +1,5 @@
 ---
-| 추천대로 진행 (2026-11-30) |undefined| 추천대로 진행 (2026-11-30) |undefined| 추천대로 진행 (2026-11-30) |undefined| 추천대로 진행 (2026-11-30) |undefined| 추천대로 진행 (2026-11-30) |undefined| 추천대로 진행 (2026-11-30) |undefined| 추천대로 진행 (2026-11-30) |undefinedstatus: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 정다예
 menu: Quick Start (QUK)
 cids: [LI-QUK]
