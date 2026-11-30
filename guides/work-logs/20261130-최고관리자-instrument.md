@@ -2,7 +2,7 @@
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 최고관리자
 menu: Instrument (INS)
-cids: []
+cids: [TI-INS-01-T, LI-INS-01-T, LI-INS-01-P, TI-INS-02-T, LI-INS-02-T, TI-INS-02-01-P, LI-INS-02-01-P]
 policies: []
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST (작업방 `Instrument_tobe(작업중)` 페이지)
