@@ -141,3 +141,45 @@
 | LI-INS-02-01-P-R03 | Instruments | Management Popup (LI-INS-02-01-P) | 기준 자료 변경 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) | POL-EQP-010 | 제외 (2026-11-30, 바꾸지 않음) |
 | TI-INS-02-01-P-R06 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Module 상태가 Running이 아닌 이유(Error, Paused 등)로 바꿀 수 없을 때의 알럿이 없음. Alert_013은 "while the module is running" | 알럿 정의 필요 | POL-EQP-009, 헌법 8조 | 제외 (2026-11-30, 바꾸지 않음) |
 | TI-INS-02-01-P-R07 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) | POL-EQP-010 | 제외 (2026-11-30, 바꾸지 않음) |
+| LI-INS-01-P-R01 | Instruments | Door Control Popup (LI-INS-01-P) | 기준 자료 변경 | Section 17 메모 "통합 상태가 Ready, Paused, Error 상태일 경우, Unlock all doors 버튼 사용 가능" | 장비 통합 상태가 Ready, Error, Paused, Not Initialized일 때 활성화 (디스크립션 3은 이미 맞음) | POL-EQP-008, 2026-11-02 확인 | 반영 완료 (2026-11-30) |
+| LI-INS-01-P-R02 | Instruments | Door Control Popup (LI-INS-01-P) | 기준 자료 변경 | "Locks automatically 5 seconds after the door is closed." / "The door will be automatically locked 5 seconds after it is closed." 두 가지 | 하나로 통일 | `archive/glossary/review-v0.md` 화면 정정 대상 추가 | 반영 완료 (2026-11-30) |
+| LI-INS-01-P-R03 | Instruments | Door Control Popup (LI-INS-01-P) | 점검 발견 | "Cannot unlock while the module is running." / "Cannot unlock while the system is running." 두 가지 | 쓰임을 구분하거나 하나로 통일 | 같음 | 반영 완료 (2026-11-30) |
+| LI-INS-01-P-R04 | Instruments | Door Control Popup (LI-INS-01-P) | 기준 자료 변경 | 확인 문구 "Do you want to continue? Finishing current task, then pausing…" | 알럿 관리 페이지 Confirm_008 ("Unlock the door?")과 다름. 어느 쪽이 맞는지 확인 후 통일 | `alert/alert-catalog.md` 3절 | 반영 완료 (2026-11-30) |
+| LI-INS-01-P-R05 | Instruments | Door Control Popup (LI-INS-01-P) | 점검 발견 | Ruuning, Lcok | Running, Lock | 오타 | 반영 완료 (2026-11-30) |
+| LI-INS-01-P-R06 | Instruments | Door Control Popup (LI-INS-01-P) | 기준 자료 변경 | Lock 버튼 없음 (다시 잠그는 기능 없음) | 디스크립션에 Door를 닫으면 5초 뒤 자동 잠금, Run Start 때 Unlocked Door 자동 잠금을 정책 ID로 참조 | POL-EQP-008 | 반영 완료 (2026-11-30) |
+| LI-INS-01-P-R07 | Instruments | Door Control Popup (LI-INS-01-P) | 기준 자료 변경 | 0·3 "Unlock 1개라도 해당 되면 Module의 상태값은 Paused로 변경됨" | 뜻은 맞음 (장비 통합 상태와 관계없이 Door 잠금이 해제되면 Paused, Door가 여러 개인 Module은 하나라도 해제되면 Paused). 이 뜻이 드러나게 문장 정리 | POL-EQP-004 규칙 1·2, 2026-11-02 확인 | 반영 완료 (2026-11-30) |
+| LI-INS-01-P-R08 | Instruments | Door Control Popup (LI-INS-01-P) | 기준 자료 변경 | 2-5가 장비 모듈 상태(Ready, Error, Paused) 기준, 0은 통합 상태 기준 | 장비 통합 상태별 허용과 조건부 허용 Module 기준으로 통일 | POL-EQP-008 | 반영 완료 (2026-11-30) |
+| LI-INS-01-P-R09 | Instruments | Door Control Popup (LI-INS-01-P) | 논의 결정 | Run 중 잠금 해제 후 Door를 열지 않은 경우의 동작이 없음 | 디스크립션에 넣음: Run 중 잠금 해제 후 Door를 열지 않아도 Paused 유지 | DS-0010, POL-EQP-008 규칙 11 | 반영 완료 (2026-11-30) |
+| LI-INS-01-P-R10 | Instruments | Door Control Popup (LI-INS-01-P) | 논의 결정 | 디스크립션 "Unlock 1개라도 해당 되면 Module의 상태값은 Paused로 변경됨" | 디스크립션에 넣음: 장비 모듈 상태가 Error인 Module은 잠금을 해제해도 Error 유지 | DS-0009, POL-EQP-004 규칙 1 | 반영 완료 (2026-11-30) |
+| LI-INS-01-T-R01 | Instruments | Overview Tab (LI-INS-01-T) | 기준 자료 변경 | "Cureca 장비의 현황" | CURECA | `glossary/terms.csv` | 반영 완료 (2026-11-30) |
+| LI-INS-01-T-R02 | Instruments | Overview Tab (LI-INS-01-T) | 점검 발견 | 3-2가 "Total / In Use / Not in Use" | 화면(v2.1.06)은 "Enabled n · Total n (Disabled n)". 화면과 POL-EQP-009의 Enabled 표기에 맞춤 | Figma 버전 메모 v2.1.06 | 반영 완료 (2026-11-30) |
+| LI-INS-01-T-R03 | Instruments | Overview Tab (LI-INS-01-T) | 점검 발견 | Enablde, Dignosctics | Enabled, Diagnostics | 오타 | 반영 완료 (2026-11-30) |
+| LI-INS-01-T-R04 | Instruments | Overview Tab (LI-INS-01-T) | 기준 자료 변경 | 6 "기능 활성화 조건 - 공통 UX 참고 : COMM-3-a" | Door Control 잠금 해제 조건은 POL-EQP-008 참조 | POL-EQP-008 | 반영 완료 (2026-11-30) |
+| LI-INS-01-T-R05 | Instruments | Overview Tab (LI-INS-01-T) | 점검 발견 | Door 버튼 라벨이 화면은 "Door Control", 디스크립션은 "Unlock 버튼" | 하나로 통일 | 화면 글자와 디스크립션 6 | 반영 완료 (2026-11-30) |
+| LI-INS-02-01-P-R01 | Instruments | Management Popup (LI-INS-02-01-P) | 기준 자료 변경 | "Account Type의 Sevice일 경우만 노출" | User Type이 Service일 때만 | `glossary/terms.csv` | 반영 완료 (2026-11-30) |
+| LI-INS-02-01-P-R02 | Instruments | Management Popup (LI-INS-02-01-P) | 기준 자료 변경 | 조회 전용임이 디스크립션에 분명하지 않음 | L-IOS는 모든 User Type이 조회만 (Enabled 변경 없음) | POL-EQP-009 | 반영 완료 (2026-11-30) |
+| LI-INS-02-01-P-R04 | Instruments | Management Popup (LI-INS-02-01-P) | 점검 발견 | Datail | Detail | 오타 | 반영 완료 (2026-11-30) |
+| LI-INS-02-T-R01 | Instruments | All Tab (LI-INS-02-T) | 기준 자료 변경 | Connected 항목 상태값 "Connected / Unconnected" | Connected / Disconnected | `glossary/status-values.csv` 연결 상태 | 반영 완료 (2026-11-30) |
+| LI-INS-02-T-R03 | Instruments | All Tab (LI-INS-02-T) | 기준 자료 변경 | Module Details (Sample Pre-treatment): STAT Storage (Upper), STAT Storage (Lower) | STAT Storage | `glossary/module-units.csv`, `archive/glossary/review-v0.md` | 반영 완료 (2026-11-30) |
+| LI-INS-02-T-R05 | Instruments | All Tab (LI-INS-02-T) | 점검 발견 | Liquid Waste Bottle(Upper), Sample Storage(2) 등 이름과 번호 붙여 씀 | Liquid Waste Bottle (Upper), Sample Storage (2) | 이름 (번호) 띄어쓰기 | 반영 완료 (2026-11-30) |
+| LI-INS-02-T-R06 | Instruments | All Tab (LI-INS-02-T) | 기준 자료 변경 | Waste Status | Waste Bin/Bottle Status | `glossary/terms.csv` | 반영 완료 (2026-11-30) |
+| LI-INS-02-T-R08 | Instruments | All Tab (LI-INS-02-T) | 기준 자료 변경 | 3 "Unlock을 클릭 시,", 3-1 "클릭 시," 문장이 끊김 | [Unlock]을 누르면 Door Control 흐름(POL-EQP-008)으로 정리. Confirm_008 문구 확인 필요 | POL-EQP-008, `alert/alert-catalog.md` 3절 | 반영 완료 (2026-11-30) |
+| LI-INS-02-T-R09 | Instruments | All Tab (LI-INS-02-T) | 기준 자료 변경 | T-IO S, Account type | T-IOS, User Type | 오타, `glossary/terms.csv` | 반영 완료 (2026-11-30) |
+| TI-INS-01-T-R01 | Instruments | Overview Tab (TI-INS-01-T) | 기준 자료 변경 | 등록되지 않은 Module Tab 진입 시 "Alert_L_004" | Alert_004 | `alert/alert-catalog.csv`, LI-INS-01-T | 반영 완료 (2026-11-30) |
+| TI-INS-01-T-R02 | Instruments | Overview Tab (TI-INS-01-T) | 기준 자료 변경 | "Cureca 장비의 현황" | CURECA | `glossary/terms.csv` | 반영 완료 (2026-11-30) |
+| TI-INS-01-T-R03 | Instruments | Overview Tab (TI-INS-01-T) | 기준 자료 변경 | 오른쪽 패널의 CID 칸이 "TI-INS-02-T" | TI-INS-01-T | Figma 프레임 이름, IA | 반영 완료 (2026-11-30) |
+| TI-INS-01-T-R04 | Instruments | Overview Tab (TI-INS-01-T) | 점검 발견 | 3-2가 "Total / In Use / Not in Use" | 화면(v2.1.06)은 "Enabled n · Total n (Disabled n)". 디스크립션을 화면과 POL-EQP-009의 Enabled 표기에 맞춤 | Figma 버전 메모 v2.1.06 | 반영 완료 (2026-11-30) |
+| TI-INS-01-T-R05 | Instruments | Overview Tab (TI-INS-01-T) | 점검 발견 | Enablde, Dignosctics | Enabled, Diagnostics | 오타 | 반영 완료 (2026-11-30) |
+| TI-INS-01-T-R06 | Instruments | Overview Tab (TI-INS-01-T) | 기준 자료 변경 | 3-5 "우측의 Instrument Detail Info page 참고" | 상태값은 `glossary/status-values.csv`와 POL-EQP-001 참조 | POL-EQP-001 | 반영 완료 (2026-11-30) |
+| TI-INS-02-01-P-R01 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | "Account Type의 Sevice일 경우만 노출" | User Type이 Service일 때만 | `glossary/terms.csv` | 반영 완료 (2026-11-30) |
+| TI-INS-02-01-P-R02 | Instruments | Management Popup (TI-INS-02-01-P) | 점검 발견 | [Cancle], Datail | [Cancel], Detail | 오타 | 반영 완료 (2026-11-30) |
+| TI-INS-02-01-P-R03 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Enabled 변경 권한이 화면에 없음 | 변경은 User Type이 Service일 때만, Admin·User는 조회만 | POL-EQP-009, `policy/permission-matrix.csv` | 반영 완료 (2026-11-30) |
+| TI-INS-02-01-P-R04 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | 변경 가능 조건 "CURECA 구동 상태값이 Ready 및 not initialized일 경우" | 장비 통합 상태가 Ready 또는 Not Initialized이고 장비 모듈 상태가 Ready 또는 Not Initialized일 때 | POL-EQP-009 | 반영 완료 (2026-11-30) |
+| TI-INS-02-01-P-R05 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Device Unit 설정 대상이 정해져 있지 않음 | 한 Module 안에 같은 Device Unit이 2대 이상일 때만 Device Unit별로 설정 (예: CFX96, Sealer, Sample Processing 2대) | POL-EQP-009 | 반영 완료 (2026-11-30) |
+| TI-INS-02-01-P-R08 | Instruments | Management Popup (TI-INS-02-01-P) | 다른 화면 파급 | 표 헤더 "Enable" | Enabled (L-IOS, All Tab과 같게) | LI-INS-02-01-P | 반영 완료 (2026-11-30) |
+| TI-INS-02-T-R01 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | Connected 항목 상태값 "Connected / Unconnected" | Connected / Disconnected | `glossary/status-values.csv` 연결 상태 | 반영 완료 (2026-11-30) |
+| TI-INS-02-T-R03 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | Module Details (Sample Pre-treatment): STAT Storage (Upper), STAT Storage (Lower) | STAT Storage | `glossary/module-units.csv`, `archive/glossary/review-v0.md` | 반영 완료 (2026-11-30) |
+| TI-INS-02-T-R05 | Instruments | All Tab (TI-INS-02-T) | 점검 발견 | Liquid Waste Bottle(Upper), Sample Storage(2) 등 이름과 번호 붙여 씀 | Liquid Waste Bottle (Upper), Sample Storage (2) | 이름 (번호) 띄어쓰기 | 반영 완료 (2026-11-30) |
+| TI-INS-02-T-R06 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | Waste Status | Waste Bin/Bottle Status | `glossary/terms.csv` | 반영 완료 (2026-11-30) |
+| TI-INS-02-T-R09 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | T-IO S, Account type | T-IOS, User Type | 오타, `glossary/terms.csv` | 반영 완료 (2026-11-30) |
+| TI-INS-02-T-R10 | Instruments | All Tab (TI-INS-02-T) | 점검 발견 | LNB에 Instrument가 두 번 | 확인 필요 (디자인 화면 기준) | 화면 글자 | 반영 완료 (2026-11-30) |
