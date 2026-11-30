@@ -97,3 +97,36 @@
 - Figma의 Alert-ms · Confirm-ms 섹션에도 글자 규칙을 적용했습니다(2026-11-30).
 - **삭제 표시 (28행):** Figma Alert-ms · Confirm-ms 목록에 문구가 없는 행은 「사용 여부」 칸을 새로 만들어 「삭제」로 표시하고 행은 남겼습니다(MS_Alert_004, 011, 014, 015, 017, 020 ~ 022, 029, 030, 032, MS_Confirm_001 ~ 017). 나머지 39행은 「사용」입니다.
 - MS 카탈로그 총 67행 (MS_Alert 41: 사용 30 · 삭제 11, MS_Confirm 26: 사용 9 · 삭제 17).
+
+## 8. MS tobe 작업 인수 메모 (2026-11-30)
+
+MS 화면 tobe는 다른 작업자가 따로 진행합니다. 이 메모 하나로 이어 갈 수 있게 적습니다.
+
+**기준:** Alert / Confirm은 Figma `Alert / Confirm` 페이지가 기준입니다. Figma에서 사라진 항목은 화면에서 쓰지 않는 것이며, 카탈로그에서는 삭제로 표시했습니다(행은 남김).
+
+**바뀐 것 (MS 번호 `MS_Alert_###` · `MS_Confirm_###`는 그대로, 번호를 새로 매기지 않음)**
+- 삭제 표시 28개: MS_Alert_004, 011, 014, 015, 017, 020, 021, 022, 029, 030, 032, MS_Confirm_001 ~ 017. [alert-catalog-ms.csv](alert-catalog-ms.csv)에서 「사용 여부」가 「삭제」입니다. 이 문구들이 Figma 목록에서 빠진 이유와 대체 번호는 어떤 기록에도 없습니다.
+- 문구를 Figma 기준으로 바꾼 16개: MS_Alert_001, 002, 005, 031, 033, 034 ~ 037, MS_Confirm_018 ~ 023, 025. 바꾸기 전 문구는 각 행의 「확인할 점」에 있습니다.
+- 새로 넣은 10개: MS_Alert_034 ~ 041, MS_Confirm_025, 026.
+- 글자 규칙(문장형, 마침표)은 모든 행에 적용돼 있습니다.
+
+**삭제 번호를 아직 부르는 문서 (MS tobe 작업 때 고칠 곳)**
+
+| 문서 | 삭제 번호 |
+| --- | --- |
+| policy/lod/POL-LOD-002 | A004 A015 A029 A030 A032 |
+| policy/lod/POL-LOD-003 | A015 |
+| policy/lod/POL-LOD-004 | A021 A032 |
+| policy/mat/POL-MAT-002 | A032 |
+| policy/mat/POL-MAT-003 | A014, C001 ~ C017 |
+| policy/mat/POL-MAT-005 | A011 A014 |
+| policy/mat/POL-MAT-006 | A011 A014 A015 A017, C001 ~ C008 |
+| policy/mat/POL-MAT-007 | A004 A020 A021 A022, C007 ~ C012 |
+| policy/mat/POL-MAT-008 | A004 A011 A014, C013 ~ C017 |
+| policy/mat/POL-MAT-009 | A004 A032 |
+| policy/mat/POL-MAT-010 | C015 |
+| pending/open.md | A004 A020 A021 A022 A032, C001 C007 C013 C014 C015 C016 C017 |
+
+(A = MS_Alert_0nn, C = MS_Confirm_0nn. 정책서 앞머리 `alerts:` 목록에도 같은 번호가 있습니다. asis 화면 MD(`screens/asis/material-setup/`)는 그대로 둡니다.)
+
+**할 일 순서:** ① MS 화면 tobe를 그릴 때 위 번호를 쓰지 않고 이 카탈로그의 「사용」 행만 씁니다. ② 정책서와 반영 대기 목록의 위 줄은 tobe 작업 때 함께 고칩니다. 삭제 번호를 대체할 번호가 있는지는 기록에 없으니 임의로 정하지 말고 사용자에게 확인합니다.
