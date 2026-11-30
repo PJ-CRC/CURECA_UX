@@ -68,6 +68,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 **5  [Shut Down] 버튼**
 - 동작
   - 선택 시, Confirm 노출 : Confirm_020
+  - <span style="color:red">단, CURECA Status가 Running 또는 Error일 경우 Alert 노출 : Alert_051</span>
 - 정책 참고 : POL-ACC-004
 
 **6  Copyright 정보**
@@ -103,6 +104,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
 | 5 | Confirm | Confirm_020 | [Shut Down] 선택 시 | Shut Down 선택 시 → 시스템 종료 / Cancel 선택 시 → 해당 Confirm 닫힘 |
+| 5 | Alert | Alert_051 | [Shut Down] 선택 시 CURECA Status가 Running 또는 Error일 때 | OK 선택 시 → Alert 닫힘 |
 
 ## 화면 예시 글자
 
