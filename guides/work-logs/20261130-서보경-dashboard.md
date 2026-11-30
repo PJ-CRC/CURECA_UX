@@ -176,7 +176,7 @@ started: 2026-11-30
 | TI-DAS · LI-DAS #5 [View All] | 기존 화면이 정책과 다름 | 요청자 답(요청자 확인 7): Dashboard에서 제공하지 않음 | C11 |
 | TI-DAS · LI-DAS 화면 예시 Waste Bin (High-throughput Extraction) | 기존 화면이 정책과 다름 | module-units.csv: DWP Waste Bin · DWP Film Waste Bin | C12 |
 | TI-DAS · LI-DAS 화면 예시 5X GI-B(I) MOM 저장 위치 | 기존 화면이 정책과 다름 | pcr-reagents.csv: Plate Sealing > Cold Storage | C13 |
-| LI-DAS Confirm_014 [Stop] 동작 | 정책에 있음 (요청자 설명) | 「Stop 선택 시 → 초기화 진행」 = POL-EQP-003 정의 「Initializing을 거쳐 Ready」: 실제로 멈춘 뒤 초기화가 진행되고 그 과정을 Stop으로 봄 (2026-11-30, 서보경) | 카탈로그 그대로 (C14 되돌림) |
+| LI-DAS Confirm_014 [Stop] 동작 | 기존 화면이 정책과 다름 (표기) | 카탈로그 「Stop 선택 시 → 초기화 진행」. Stop 안에 실제 초기화가 포함되나 Stop 과정으로 봄 (POL-EQP-003 정의) → 「중지 진행」으로 씀 (2026-11-30, 서보경) | C14, 카탈로그 줄 고침 (2026-11-30) |
 | TI-DAS · LI-DAS #0 User Type | 정책에 있음 | permission-matrix Dashboard All (Service · Admin · User) = asis | 3단계 #0 |
 | LI-DAS #0 L-IOS Client Mode | 정책에 있음 | client-mode-matrix View: Main · Console · MS = asis | 3단계 #0 |
 | TI-DAS #0 고른 CURECA 기준 | 정책에 있음 | POL-COM-005 규칙 3 · 4 | 3단계 정책 ID로 이음 |
@@ -232,7 +232,7 @@ started: 2026-11-30
 | C11 | Instrument Status 머리에 [+More] · [View All] | [View All]을 제거된 요소로 그림 (빨간 취소선) | View All → 없음 | TI-DAS · LI-DAS #5 | 요청자 확인 7: Dashboard에서 제공하지 않음, Instrument에만 있음 | O | O | |
 | C12 | Waste Bin/Bottle 예시 Waste Bin | Full | High-throughput Extraction(1) | High-throughput Extraction의 Unit 이름 DWP Waste Bin | Waste Bin → DWP Waste Bin (High-throughput Extraction (1) 줄) | TI-DAS · LI-DAS #7, 케이스 | module-units.csv HtExtraction | O | - | |
 | C13 | 시약 예시 5X GI-B(I) MOM … 저장 위치 High-throughput Extraction(1) / MB Storage | Plate Sealing (1) / Cold Storage | High-throughput Extraction(1) / MB Storage → Plate Sealing (1) / Cold Storage (5X GI-B(I) MOM 줄) | TI-DAS · LI-DAS #6 | pcr-reagents.csv 저장 위치 | O | - | |
-| C14 | Confirm_014 [Stop] 선택 시 → 초기화 진행 | [Stop] 선택 시 → 장비 통합 상태 Stopping, Run Stop 완료 신호를 받으면 모든 Module이 Ready면 Ready로 전환하고 Alert_023, Ready가 아닌 Module이 있으면 Error (Initializing은 거치지 않음) |  | LI-DAS #4-1 Alert · Confirm 표 | integrated-state-transitions.csv 13 · 6 · 22, POL-EQP-003 규칙 4, alert-catalog Confirm_014 | L 단독 | - | 되돌림 (2026-11-30, 서보경: Stop은 실제로 멈춘 뒤 초기화가 진행되고 그 과정을 Stop으로 봄. 카탈로그 「Stop 선택 시 → 초기화 진행」이 맞아 그대로 씀) |
+| C14 | Confirm_014 [Stop] 선택 시 → 초기화 진행 | [Stop] 선택 시 → 중지 진행 (Stop은 실제로 멈춘 뒤 초기화가 진행되고 그 과정을 Stop으로 봄, POL-EQP-003 정의) |  | LI-DAS #4-1 Alert · Confirm 표 | POL-EQP-003 정의, 요청자 답 (2026-11-30), alert-catalog Confirm_014 | L 단독 | - | 맞음 (2026-11-30, 서보경: 「초기화 진행」 → 「중지 진행」으로 써 줘) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -252,7 +252,7 @@ started: 2026-11-30
 | 6 | 2026-11-30 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 · 2단계로 넘어감 (2026-11-30, 채팅: 추천대로) |
 | 7 | 2026-11-30 | 1단계 · 절차 5 (요청자가 먼저 답함) | Instrument Status 영역의 [View All] 동작 (디스크립션 없음) | TI-DAS · LI-DAS #5 | | Dashboard에서는 제공하지 않는 기능, Instrument에만 있음 (2026-11-30, 서보경 채팅) |
 | 8 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | 정책 수정 범위 1 (DS-0025): 안 A 이대로 결정 / 안 B / 논의 중으로 둠. 3단계로 넘어갈지 함께 | POL-INV-003 · 005, TI-DAS · LI-DAS #6 · #7 | | 논의 대상 없이 현재 정책대로 cids만 더함 (2026-11-30, 서보경 채팅) |
-| 9 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | POL-EQP-003 [Stop] 규칙 3 · 4를 씨젠 전환표대로 고칠지 (정의 「Initializing을 거쳐」 · Confirm_014는 맞음으로 답함: 실제 초기화 과정을 Stop으로 봄): 완료 때 Error 경우 더하기, [Stop] 활성에 Paused 더하기 | LI-DAS #4-1, Confirm_014, POL-EQP-003 | | |
+| 9 | 2026-11-30 | 2단계 · 절차 6 (질문 1) | POL-EQP-003 [Stop] 규칙 3 · 4를 씨젠 전환표대로 고칠지 (정의 「Initializing을 거쳐」는 그대로 · Confirm_014는 「중지 진행」으로 고침: 실제 초기화 과정을 Stop으로 봄): 완료 때 Error 경우 더하기, [Stop] 활성에 Paused 더하기 | LI-DAS #4-1, Confirm_014, POL-EQP-003 | | |
 
 ## 이 작업의 논의 대상
 
@@ -263,4 +263,4 @@ started: 2026-11-30
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 고친 카탈로그 줄: Confirm_014 · 버튼 동작 「Stop 선택 시 → 초기화 진행」 → 「Stop 선택 시 → 중지 진행」 (2026-11-30, 요청자 답)
