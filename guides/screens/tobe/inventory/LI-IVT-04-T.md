@@ -18,7 +18,7 @@ figma:
 ---
 # LI-IVT-04-T Inventory Reagent
 
-- T/L 차이: 디스크립션 같음. LNB 메뉴와 왼쪽 카드 목록의 PCR 카드 예시만 다름
+- T/L 차이: 디스크립션 같음. LNB 메뉴와 왼쪽 카드 목록의 PCR 카드 예시만 다름 (L은 GI-Bacteria(II) · GI-Parasite · GI-Virus · Respiratory Panel 1 4장)
 - 호출하는 화면: [LI-IVT-04-T-P] Reagent Item details Popup (3-7 [Item details])
 - 호출되는 곳: LNB > Inventory > Reagents Tab, [LI-IVT-01-T] 등 Inventory Tab 구성
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
@@ -221,7 +221,7 @@ figma:
 | - | Tab | Summary / Overview / Consumables / Reagents (선택) / Waste Bin/Bottle / Usage History | POL-INV-001 정의 |
 | 1 | Chip | Insufficient 12 / Low 7 / Sufficient 2 / #Sample Preparation / #Nucleic Acid Extraction / #PCR | 기존 원본, `status-values.csv` 재고 상태 |
 | 2 | 카드 목록 (Pretreatment Reagents · STARMag M96 Kit · STARMag Universal Cartridge Kit) | 기존 원본 그대로 | `Inventory_asis` LI-IVT-04-T 왼쪽 카드 목록 |
-| 2 | PCR 카드 4장 | Allplex™ GI-Virus Assay / Allplex™ Respiratory Panel 1 / Allplex™ GI-Parasite Assay / Allplex™ GI-Bacteria(II) Assay (값은 기존 원본 그대로, 두 번 나온 GI-Virus 카드 하나를 지움) | 기존 원본, 1단계 뒤 단계용 확인 항목 11 |
+| 2 | PCR 카드 4장 | Allplex™ GI-Bacteria(II) Assay / Allplex™ GI-Parasite Assay / Allplex™ GI-Virus Assay / Allplex™ Respiratory Panel 1 (카드 순서 · 값은 L 기존 원본 그대로, 구성 시약 나열 순서는 반영 대기 LI-IVT-04-T-R02대로 TI-IVT-04-T와 같은 기준) | `Inventory_asis` LI-IVT-04-T 왼쪽 카드 목록 |
 | 3 | Pretreatment Reagents 상세 7장 | 기존 원본 그대로 | `Inventory_asis` LI-IVT-04-T 오른쪽 상세 |
 | 3-3 | 만료 안내 | Expired reagents are discarded or returned unused, depending on the instrument. | 기존 원본 |
 
