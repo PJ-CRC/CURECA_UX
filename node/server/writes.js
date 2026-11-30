@@ -1465,7 +1465,7 @@ module.exports = function register(on, h) {
       }
       case 'claude-cli': openClaudeCli(); break;
       case 'agent-start': startAgent(); break;
-      case 'agent-stop': core.writeText(path.join(C.root, 'workbench', '.agent_stop'), new Date().toISOString()); break;
+      case 'agent-stop': fs.rmSync(path.join(C.root, 'workbench', '.agent_restart'), { force: true }); core.writeText(path.join(C.root, 'workbench', '.agent_stop'), 'person ' + new Date().toISOString()); break;   // 사람이 멈춤(에이전트가 「중지 (사람)」으로 기록, 업데이트 다시 켜기 표시도 지움)
       default: throw new Error('알 수 없는 앱: ' + nn(b.app));
     }
     return { ok: true };

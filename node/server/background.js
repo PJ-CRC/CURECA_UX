@@ -63,7 +63,10 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
   // ── 감시 자동 시작(Auto-Watch): 켠 지 5초 뒤, 그 뒤 2분마다. 사용자가 끈 것 · 중지 신호 · 대화형 감시(60초 안)는 건너뛴다 ──
   let watchAt = Date.now() + 5000, watchFirst = true;
   // 떠 있는 에이전트가 예전 코드 · 다른 CLI 경로면(업데이트 · 「경로 저장」 뒤) 처리 중이 아닐 때 끄고 다시 띄운다(2026-11-18 — 서버만 새로 뜨고 에이전트는 예전 것으로 남던 것)
-  let agentRestart = false;
+  //  다시 띄울 표시는 파일(workbench/.agent_restart)에 둔다(2026-11-30 — 메모리에만 두어, 끄는 사이 서버가 다시 뜨면 표시가 사라져
+  //  「사람이 멈춘 것」으로 보고 다시 켜지 않았다: BREX_01 11/30 09:47 업데이트 뒤 감시가 꺼진 채로 남음)
+  const RESTART = path.join(C.root, 'workbench', '.agent_restart');
+  const restartWanted = () => core.exists(RESTART);
   const agentVer = () => { try { return require('crypto').createHash('sha1').update(fs.readFileSync(path.join(C.root, 'node', 'agent.js'))).digest('hex').slice(0, 12); } catch (e) { return ''; } };
   function agentStale(a) {
     if (!a.alive || a.status === 'working' || a.stopping) return false;
@@ -71,21 +74,22 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
     return (a.ver !== v && !!v) || (!!cc && !!a.claude && path.resolve(a.claude).toLowerCase() !== path.resolve(cc).toLowerCase());
   }
   function autoWatch(first) {
-    const s = core.readSetup(); if (s.autoWatch === false && !agentRestart) return;
+    const s = core.readSetup(); if (s.autoWatch === false && !restartWanted()) return;
     const a = h.agentInfo();
     if (a.alive) {
-      if (agentStale(a)) { agentRestart = true; core.writeText(path.join(C.root, 'workbench', '.agent_stop'), new Date().toISOString()); log('백그라운드 감시가 예전 코드 · 다른 Claude Code 경로라 새로 띄웁니다.'); }
+      // 중지 파일 내용 「update …」 = 서버가 업데이트로 끔(에이전트가 「중지 (업데이트)」로 기록). 사람이 [중지]를 누르면 「person …」
+      if (agentStale(a)) { core.writeText(RESTART, new Date().toISOString()); core.writeText(path.join(C.root, 'workbench', '.agent_stop'), 'update ' + new Date().toISOString()); log('백그라운드 감시가 예전 코드 · 다른 Claude Code 경로라 새로 띄웁니다.'); }
       // 다시 띄우는 중이면 2분을 기다리지 않고 5초마다 보다가, 예전 것이 꺼지면 바로 띄운다(2026-11-24 — 꺼지고 다음 확인까지 최대 4분 감시가 비었다)
-      if (agentRestart) watchAt = Date.now() + 5000;
+      if (restartWanted()) watchAt = Date.now() + 5000;
       return;
     }
-    if (agentRestart) { agentRestart = false; try { h.startAgent(); log('백그라운드 감시를 새 코드로 다시 시작했습니다.'); } catch (e) { log('백그라운드 감시 다시 시작 못 함: ' + e.message); } return; }
+    if (restartWanted()) { try { fs.rmSync(RESTART, { force: true }); } catch (e) {} try { h.startAgent(); log('백그라운드 감시를 새 코드로 다시 시작했습니다.'); } catch (e) { log('백그라운드 감시 다시 시작 못 함: ' + e.message); } return; }
     if (s.claudeWay === 'app') return;   // 5단계에서 「Claude 앱」을 고른 PC는 백그라운드를 저절로 띄우지 않는다(앱 Code 탭이 감시, 2026-11-18)
     if (!first && (a.status === 'stopped' || a.stopping)) return;
     if (!first && core.exists(path.join(C.root, 'workbench', '.agent_stop'))) return;
     if (!h.findClaudeCode()) return;
     const hb = core.readJson(path.join(C.root, 'workbench', '.watcher.json')); const age = hb && hb.at ? (Date.now() - Date.parse(hb.at)) / 1000 : null;
-    if (age != null && age < 60) return;
+    if (age != null && age < 60 && a.status !== 'stopped') return;   // 감시 자신이 남긴 소식이므로, 이미 멈춘 감시면 보지 않는다(처음 확인에서 막혀 그 뒤 「멈춤」으로 남던 것)
     try { h.startAgent(); log('요청 감시를 백그라운드로 시작했습니다(창 없음). 상태는 시작 안내 5단계(CLI)에서 봅니다.'); } catch (e) { log('백그라운드 감시 시작 못 함: ' + e.message); }
   }
 
