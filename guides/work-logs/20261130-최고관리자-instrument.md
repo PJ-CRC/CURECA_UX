@@ -26,10 +26,10 @@ started: 2026-11-30
 | 1. 시작 · 요건 정의 | 2026-11-30 | 요청자 확인 (2026-11-30) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-11-30 | 요청자 확인 (2026-11-30) | 정책 수정 범위 2 (DS-0017 · DS-0018 결정), 질문 대기 6 · 변경 확인 39 |
 | 3. 화면 설계 | 2026-11-30 | 기계 검사 통과 (2026-11-30) | 화면 7개 · 케이스 프레임 5개, 질문 대기 9 (미해결 7) · 변경 확인 51 (미해결 34) |
-| 4. 수정 · 확인 | | | UX 확정 (2026-11-30) · 내부 검토 반영 (요청자가 고객 UX 검토 없이 확정, Workbench R014 답 2026-11-30) |
+| 4. 수정 · 확인 | 2026-11-30 | 통과 (2026-11-30) | UX 확정 (2026-11-30) · 내부 검토 반영 (요청자가 고객 UX 검토 없이 확정, Workbench R014 답 2026-11-30) · UI 확정 (2026-11-30, 고객 UI 검토에서 바뀐 것 없음) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · UI팀에 넘길 것을 보여 줌 (2026-11-30), UI팀 작업 · 고객 UI 검토 기다림 (요청자가 "UI 확정됐어"라고 알리면 절차 5) (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 5 · 6 / 작업 기록 "검토 질의" · "언어셋")
+이어서 작업할 곳: 5단계 · 절차 1 최종 확인 보고함 · 절차 2 순서 1 IA (해당 없음) · 2 반영 대기 (42개 반영 완료, LI-TSS-WBM-P-R04 만듦) · 3 User Type · Client Mode (해당 없음) · 4 정책 (DS-0017 · DS-0018 반영 · 종료) · 5 언어셋 · 6 Common UX (하지 않음) · 7 화면 변경 이력 (4줄) · 8 Alert / Confirm 페이지 (3줄) 넣음, 순서 9 요청자 확인 14 (POL-LOD-001 단디메카 자동 잠금) 답 기다림 - 답대로 POL-LOD-001 · sample-storage.md를 고치거나 두고 절차 3 마침 점검 (다시 읽을 곳: 5단계 `flow/5-done.md` 절차 2 순서 9 · 절차 3 · 마침 점검 / 작업 기록 "요청자 확인" · "이 작업의 논의 대상")
 
 ## 요청
 <!-- 1단계 절차 1번. 요청 글 한두 줄과 출처, 공유 파일 (아래 "항목마다 적는 법") -->
@@ -70,7 +70,7 @@ started: 2026-11-30
 
 | 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
 | --- | --- | --- | --- | --- | --- |
-| Confirm Empty (LI-TSS-WBM-P) | BREX | 확인 필요 | 요건 1 · DS-0017 (Door Control과 같은 UI의 Door 잠금 방식) | 2단계 정책 (POL-EQP-008) | 완료 때 만듦 |
+| Confirm Empty (LI-TSS-WBM-P) | BREX | 확인 필요 | 요건 1 · DS-0017 (Door Control과 같은 UI의 Door 잠금 방식) | 2단계 정책 (POL-EQP-008) | 반영 대기 (LI-TSS-WBM-P-R04) |
 
 - 1단계 글자 · Common UX 번호 · 호출 관계로는 없음
 
@@ -454,6 +454,7 @@ started: 2026-11-30
 | Close the door, then press Lock again. | txt | Schließen Sie die Door und drücken Sie dann erneut „Sperren“. | Feche a door e prima novamente 'Bloquear'. | Cierre la door y vuelva a pulsar 'Bloquear'. | Chiudi la door e premi di nuovo 'Blocca'. | Fermez la door, puis appuyez à nouveau sur « Verrouiller ». | AI 번역 | DE |
 
 - 번역 표기는 같은 메뉴 줄(LID-INS-041 · LID-INS-039 · LID-INS-053)대로 `door`는 영어로 두고 Lock 버튼은 각 언어의 버튼 이름으로 씀
+- 5단계 반영 (2026-11-30): 언어셋 원본에 새 줄 13개(LID-INS-055 ~ 067: 공통 참조 4개 Tip Waste Bin (Lower) · Film Waste Bin (Upper) · (Lower) · Sealer와 새로 넣을 줄 9개) · ref 줄 24개 · CID 더함 · 빼기 · 표기 규칙 3줄(LID-INS-014 · 054 · 039) · LID-INS-001 영어 · LID-INS-052 → LID-IVT-010 · 삭제 14줄, `db/history.md` 71줄. 화면 MD 7개 표의 Language ID 모두 채움
 - C11 `STAT Storage`는 디스크립션 5의 Unit 목록에만 있고 예시 화면(Storage 표 `No item.`)에 없어 화면 표기 글자가 아님. C42 `Sample Pre-treatment (1) → Sample Storage (1)`은 두 이름 모두 표에 있어 바뀐 글자가 없음
 
 ## 요청자 확인
@@ -473,17 +474,18 @@ started: 2026-11-30
 | 10 | 2026-11-30 | 4단계 · 절차 3 순서 3 (UI 작업 줄, 9에서 확정할 때만) | 요건 1 UI 작업 줄을 `대상`으로 (1단계 임시 값 `대상 아님`). 근거: 배치 · 요소가 바뀜 (C21 · C45 · C46 · C47 · C40 · C41 · C48 · C51), 화면 표기 글자가 바뀜 (C11 · C14 · C15 · C19 · C20 · C42 · C52 · C53). 디자인 화면은 읽지 않아 디자인 화면에서 그 글자를 쓰는 곳은 보지 못함. Ver은 케이스 3이라 묻지 않음 | 요건 1, TI/LI-INS-01-T · LI-INS-01-P · TI/LI-INS-02-T · TI/LI-INS-02-01-P | | 대상으로 확인 (2026-11-30) |
 | 11 | 2026-11-30 | 4단계 · 절차 4 순서 3 (예외 - 비슷한 글자) | 화면 `Close the door and press the 'Lock' button to resume the module.`과 언어셋 LID-INS-039 `* Close the door and press the 'Lock' button to resume the module`(앞 `* `와 마침표만 다름)를 같은 글자로 볼지. 같은 글자면 LID-INS-039를 화면 글자로 고치는 `변경`, 다르면 `신규` | LI-INS-01-P 2-6 · 2-7 · 케이스, LID-INS-039 | 언어셋 절 그 줄의 Language ID를 비우고 `변경 (확인 필요)`로 둠 | 같은 글자 (2026-11-30) |
 | 12 | 2026-11-30 | 4단계 · 절차 4 순서 3 (예외 - 비슷한 글자) | 화면 `Sample Preparation (Prep) System`(asis 그대로)과 언어셋 LID-INS-001 `Sample Pre-treatment (Prep) System`(단어 다름)을 같은 글자로 볼지. 용어집 `Prep 시스템` = Sample Preparation Master Control System이라 화면 글자가 맞는 쪽으로 봄(추천: 같은 글자, DB를 화면에 맞춤) | TI-INS-01-T · LI-INS-01-T 2, LID-INS-001 | 언어셋 절 그 줄을 `확인 필요`로, 화면 MD 표 Language ID 비움 | 같은 글자 - 언어셋을 화면에 맞춤 (2026-11-30) |
-| 13 | 2026-11-30 | 4단계 · 절차 4 순서 5 (UI팀에 넘길 것을 보여 줌) | UI팀에 넘길 것(`templates/ui-handover.md`, 케이스 3이라 작업 범위 `다시 그리기 (글자만)` 화면 6개 · 언어셋 줄만)을 보여 줌. UI 확정 · 고객 UI 검토에서 바뀐 것을 기다림 | 요건 1 | | |
+| 13 | 2026-11-30 | 4단계 · 절차 4 순서 5 (UI팀에 넘길 것을 보여 줌) | UI팀에 넘길 것(`templates/ui-handover.md`, 케이스 3이라 작업 범위 `다시 그리기 (글자만)` 화면 6개 · 언어셋 줄만)을 보여 줌. UI 확정 · 고객 UI 검토에서 바뀐 것을 기다림 | 요건 1 | | UI 확정됨 - 바뀐 것 없음 (2026-11-30) |
+| 14 | 2026-11-30 | 5단계 · 절차 2 순서 4 (예외 - 문서끼리 부딪침) | POL-LOD-001 규칙 10 · `policy/modules/sample-storage.md` 7은 "단디메카는 유리문을 닫으면 Door가 자동으로 잠기고 Trolley가 도킹됨 (MT-20260828-01)"인데, DS-0017로 고친 POL-EQP-008 규칙 3은 "Door를 닫아도 자동으로 잠기지 않는다". 도킹 때의 자동 잠금을 예외로 둘지, DS-0017대로 고칠지 | POL-LOD-001 · POL-EQP-008, sample-storage.md | POL-LOD-001 · sample-storage.md는 고치지 않고 둠 | |
 
 ## 이 작업의 논의 대상
 <!-- 2 · 3 · 4단계가 논의 대상을 만들거나 결정 줄을 더할 때마다 한 줄. 5단계는 `결정`인 줄을 반영함 -->
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0017 | 결정 | Door는 [Lock]으로 잠그고 자동 잠금 없음 (POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7 바꿈 안) | |
-| DS-0018 | 결정 | Door가 여러 개인 Module의 열림 표시 대상을 Module-Unit 표에 맞춤 (POL-EQP-001 규칙 5 · POL-EQP-008 규칙 10 바꿈 안) | |
+| DS-0017 | 결정 | Door는 [Lock]으로 잠그고 자동 잠금 없음 (POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7 바꿈 안) | 정책서 반영 (POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7 · equipment-states.md 5절), 반영 대기 LI-TSS-WBM-P-R04, 종료 (2026-11-30) |
+| DS-0018 | 결정 | Door가 여러 개인 Module의 열림 표시 대상을 Module-Unit 표에 맞춤 (POL-EQP-001 규칙 5 · POL-EQP-008 규칙 10 바꿈 안) | 정책서 반영 (POL-EQP-001 규칙 5 · POL-EQP-008 규칙 10), 반영 대기 없음, 종료 (2026-11-30) |
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: LI-TSS-WBM-P-R04 (Confirm Empty의 Door Control 프레임, DS-0017)
+- 고친 카탈로그 줄: Alert_004 사용 화면 TI-INS-01-T 더함 · Alert_048 사용 화면 LI-INS-02-T 더함 · Confirm_008 사용 화면 LI-INS-01-P 더함 (`alert/alert-catalog.csv`, Figma 반영 (2026-11-30)) / Toast_003 사용 화면 TI-INS-02-01-P 더함 (`alert/toast-catalog.csv`, Toast는 Alert / Confirm 페이지 대상 아님). 3단계에서 화면 MD에 쓴 코드의 사용 화면을 더하지 않아 5단계에서 맞춤
