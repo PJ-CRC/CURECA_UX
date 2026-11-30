@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261130-112743",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-30T11:27:43+09:00",
+  "from": "2026-11-30T09:27:44+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "채팅: TI-LOG-01-P 이 페이지는 왜 규칙이 적용되지 않았어? 우리 화면 표시랑 사용자 확인 번호랑 정해져있는 픽셀값이 있잖아",
+  "turns": 24,
+  "models": {
+    "claude-sonnet-5-5": 109
+  },
+  "calls": 109,
+  "input": 266,
+  "cacheWrite": 264148,
+  "cacheRead": 50288500,
+  "output": 171550,
+  "total": 50724464,
+  "usd": 12.8303
+}
