@@ -20,11 +20,7 @@
 
 ## 3. 논의 중 · 내부
 
-| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
-| --- | --- | --- | --- | --- | --- | --- |
-| [DS-0019](DS-0019.md) | T-IOS의 Log [Export]는 저장 경로를 고르지 않고 웹 브라우저 다운로드로 바로 내려받음 | 내부 | POL-SYS-004, POL-COM-006 | TI-STN-02 | 2026-11-30 | 논의 중 |
-| [DS-0020](DS-0020.md) | L-IOS Language는 그 PC의 L-IOS 프로그램에만 적용하고, 저장 뒤 다시 시작해야 적용함 (Confirm_032) | 내부 | POL-COM-004 | LI-STN-02 | 2026-11-30 | 논의 중 |
-| [DS-0021](DS-0021.md) | System Setting General 설정은 CURECA Status가 Ready 또는 Not Initialized일 때만 저장함 (Alert_049) | 내부 | POL-SYS-004, POL-ACC-008, POL-COM-004 | LI-STN-02, TI-STN-02 | 2026-11-30 | 논의 중 |
+없음
 
 ## 4. 결정 · 작업 중
 
@@ -32,6 +28,9 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0017](DS-0017.md) | Door는 Door Control의 [Lock]으로 잠그고, 닫아도 자동으로 잠기지 않음 (5초 자동 잠금 없앰) | 내부 | POL-EQP-008, POL-EQP-004 | LI-INS-01-P, LI-INS-02-T, LI-INS-01-T | 2026-11-30 | 결정 |
 | [DS-0018](DS-0018.md) | Door가 여러 개인 Module의 도어 열림 상태 표시 규칙에 Sample Storage를 넣고 Door 구성을 Module-Unit 표에 맞춤 | 내부 | POL-EQP-001, POL-EQP-008 | TI-INS-02-T, LI-INS-02-T | 2026-11-30 | 결정 |
+| [DS-0019](DS-0019.md) | T-IOS의 Log [Export]는 저장 경로를 고르지 않고 웹 브라우저 다운로드로 바로 내려받음 | 내부 | POL-SYS-004, POL-COM-006 | TI-STN-02 | 2026-11-30 | 결정 |
+| [DS-0020](DS-0020.md) | L-IOS Language는 그 PC의 L-IOS 프로그램에만 적용하고, 저장 뒤 다시 시작해야 적용함 (Confirm_032) | 내부 | POL-COM-004 | LI-STN-02 | 2026-11-30 | 결정 |
+| [DS-0021](DS-0021.md) | System Setting General 설정은 CURECA Status가 Ready 또는 Not Initialized일 때만 저장함 (Alert_049) | 내부 | POL-SYS-004, POL-ACC-008, POL-COM-004 | LI-STN-02, TI-STN-02 | 2026-11-30 | 결정 |
 
 ## 5. 보류
 
