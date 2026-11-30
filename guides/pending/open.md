@@ -84,7 +84,6 @@
 | LI-INS-01-T-R05 | Instruments | Overview Tab (LI-INS-01-T) | 점검 발견 | Door 버튼 라벨이 화면은 "Door Control", 디스크립션은 "Unlock 버튼" | 하나로 통일 | 화면 글자와 디스크립션 6 | 작업 중 (20261130-최고관리자-instrument) |
 | LI-INS-02-01-P-R01 | Instruments | Management Popup (LI-INS-02-01-P) | 기준 자료 변경 | "Account Type의 Sevice일 경우만 노출" | User Type이 Service일 때만 | `glossary/terms.csv` | 작업 중 (20261130-최고관리자-instrument) |
 | LI-INS-02-01-P-R02 | Instruments | Management Popup (LI-INS-02-01-P) | 기준 자료 변경 | 조회 전용임이 디스크립션에 분명하지 않음 | L-IOS는 모든 User Type이 조회만 (Enabled 변경 없음) | POL-EQP-009 | 작업 중 (20261130-최고관리자-instrument) |
-| LI-INS-02-01-P-R03 | Instruments | Management Popup (LI-INS-02-01-P) | 기준 자료 변경 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) | POL-EQP-010 | 작업 중 (20261130-최고관리자-instrument) |
 | LI-INS-02-01-P-R04 | Instruments | Management Popup (LI-INS-02-01-P) | 점검 발견 | Datail | Detail | 오타 | 작업 중 (20261130-최고관리자-instrument) |
 | LI-INS-02-T-R01 | Instruments | All Tab (LI-INS-02-T) | 기준 자료 변경 | Connected 항목 상태값 "Connected / Unconnected" | Connected / Disconnected | `glossary/status-values.csv` 연결 상태 | 작업 중 (20261130-최고관리자-instrument) |
 | LI-INS-02-T-R03 | Instruments | All Tab (LI-INS-02-T) | 기준 자료 변경 | Module Details (Sample Pre-treatment): STAT Storage (Upper), STAT Storage (Lower) | STAT Storage | `glossary/module-units.csv`, `archive/glossary/review-v0.md` | 작업 중 (20261130-최고관리자-instrument) |
@@ -103,8 +102,6 @@
 | TI-INS-02-01-P-R03 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Enabled 변경 권한이 화면에 없음 | 변경은 User Type이 Service일 때만, Admin·User는 조회만 | POL-EQP-009, `policy/permission-matrix.csv` | 작업 중 (20261130-최고관리자-instrument) |
 | TI-INS-02-01-P-R04 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | 변경 가능 조건 "CURECA 구동 상태값이 Ready 및 not initialized일 경우" | 장비 통합 상태가 Ready 또는 Not Initialized이고 장비 모듈 상태가 Ready 또는 Not Initialized일 때 | POL-EQP-009 | 작업 중 (20261130-최고관리자-instrument) |
 | TI-INS-02-01-P-R05 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Device Unit 설정 대상이 정해져 있지 않음 | 한 Module 안에 같은 Device Unit이 2대 이상일 때만 Device Unit별로 설정 (예: CFX96, Sealer, Sample Processing 2대) | POL-EQP-009 | 작업 중 (20261130-최고관리자-instrument) |
-| TI-INS-02-01-P-R06 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Module 상태가 Running이 아닌 이유(Error, Paused 등)로 바꿀 수 없을 때의 알럿이 없음. Alert_013은 "while the module is running" | 알럿 정의 필요 | POL-EQP-009, 헌법 8조 | 작업 중 (20261130-최고관리자-instrument) |
-| TI-INS-02-01-P-R07 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) | POL-EQP-010 | 작업 중 (20261130-최고관리자-instrument) |
 | TI-INS-02-01-P-R08 | Instruments | Management Popup (TI-INS-02-01-P) | 다른 화면 파급 | 표 헤더 "Enable" | Enabled (L-IOS, All Tab과 같게) | LI-INS-02-01-P | 작업 중 (20261130-최고관리자-instrument) |
 | TI-INS-02-T-R01 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | Connected 항목 상태값 "Connected / Unconnected" | Connected / Disconnected | `glossary/status-values.csv` 연결 상태 | 작업 중 (20261130-최고관리자-instrument) |
 | TI-INS-02-T-R03 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | Module Details (Sample Pre-treatment): STAT Storage (Upper), STAT Storage (Lower) | STAT Storage | `glossary/module-units.csv`, `archive/glossary/review-v0.md` | 작업 중 (20261130-최고관리자-instrument) |
