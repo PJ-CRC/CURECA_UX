@@ -24,7 +24,10 @@
 
 ## 4. 결정 · 작업 중
 
-없음
+| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [DS-0023](DS-0023.md) | Run 시작 전 확인(LI-RUN-P)에 Consumable Trolley 미감지 조건을 둘지 | 내부 | POL-SMP-007 | LI-RUN-P, LI-QUK | 2026-11-30 | 결정 |
+| [DS-0024](DS-0024.md) | POL-TST-001 규칙 8의 Check Test Protocol 단계 위치(Step 4)와 설정 메뉴 이름(General Setting)을 바로잡음 | 내부 | POL-TST-001, POL-SMP-007 | LI-RUN-02-01 | 2026-11-30 | 결정 |
 
 ## 5. 보류
 
