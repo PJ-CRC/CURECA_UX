@@ -3097,3 +3097,17 @@
 | 2026-11-30 |  | LID-STN-450 | System Setting | LI-STN-02 | 추가 |  | The new language will be applied after L-IOS restarts. You can restart now or later. | 작업 기록 20261130-서보경-system-setting · 5단계 언어셋 반영 (Workbench R003) | Claude (서보경 작업) |
 | 2026-11-30 |  | LID-STN-451 | System Setting | LI-STN-02 | 추가 |  | Later | 작업 기록 20261130-서보경-system-setting · 5단계 언어셋 반영 (Workbench R003) | Claude (서보경 작업) |
 | 2026-11-30 |  | LID-STN-452 | System Setting | LI-STN-02 | 추가 |  | Restart Now | 작업 기록 20261130-서보경-system-setting · 5단계 언어셋 반영 (Workbench R003) | Claude (서보경 작업) |
+| 2026-11-30 |  | LID-LOG-001 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | Sign In | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 (DB 맞춤 (CID 추가) · 신규) | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-003 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | ID | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 (DB 맞춤 (CID 추가) · 신규) | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-004 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | Please enter your ID | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 (DB 맞춤 (CID 추가) · 신규) | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-005 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | Password | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 (DB 맞춤 (CID 추가) · 신규) | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-006 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | Please enter your password | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 (DB 맞춤 (CID 추가) · 신규) | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-007 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | Sign In | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 (DB 맞춤 (CID 추가) · 신규) | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-009 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | © Seegene Inc. All rights reserved. | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 (DB 맞춤 (CID 추가) · 신규) | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-010 | Login | TI-LOG-01/Case / LI-LOG-01/Case | 재사용 추가 |  | Invalid ID or password. (1/10 attempts) | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 (DB 맞춤 (CID 추가) · 신규) | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-028 | Login | LI-LOG-01 | 재사용 추가 |  | Shut Down | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 (DB 맞춤 (CID 추가) · 신규) | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-015 | Login | TI-LOG-01-P / LI-LOG-01-P | 변경 (표기 규칙) | Password rules | Password Rules | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-016 | Login | TI-LOG-01-P / LI-LOG-01-P | 변경 (표기 규칙) | 8–64 characters are allowed | 8–64 characters are allowed. | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-017 | Login | TI-LOG-01-P / LI-LOG-01-P | 변경 (표기 규칙) | Letters (A-Z, a-z), numbers (0-9), and special characters are allowed | Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-018 | Login | TI-LOG-01-P / LI-LOG-01-P | 변경 (표기 규칙) | Case-sensitive | Case-sensitive. | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-11-30 |  | LID-LOG-026 | Login | TI-LOG-02-P / LI-LOG-02-P | 변경 (표기 규칙) | Time remaining until unlock | Time Remaining Until Unlock | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 | Claude (정다예 작업) |
