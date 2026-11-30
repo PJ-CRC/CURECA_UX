@@ -89,8 +89,8 @@ started: 2026-11-30
 | 2 | 1. 기능 정의가 안 된 요소: Export / Import Location Path가 비어 있을 때 보이는 것 · 기본값이 없음 | LI-STN-02 #3 · #3-1 | 3단계 질문 대기 | Q2 |
 | 3 | 2. Alert · Confirm 보완 필요 지점: Path에 Windows 경로 형식이 아닌 값을 직접 입력하고 [Save]할 때 안내가 없음 (#3-2 Validation은 폴더 선택 때만) | LI-STN-02 #3-1 · #7 | 2단계 | Q3 |
 | 4 | 2. Alert · Confirm 보완 필요 지점: [Export] 실패(경로 없음 · USB 없음 등) 때 안내가 없음 | TI-STN-02 · LI-STN-02 #6-2 | 2단계 | Q4 |
-| 5 | 5. 대상 화면에서 찾은 고칠 점: `경로를 직접 입력도 또는` → `경로를 직접 입력 또는` (오타) | LI-STN-02 #3-1 | 3단계 | |
-| 6 | 5. 대상 화면에서 찾은 고칠 점: `Session Timeout설정` → `Session Timeout 설정` (띄어쓰기) | TI-STN-02 · LI-STN-02 #2-1 | 3단계 | |
+| 5 | 5. 대상 화면에서 찾은 고칠 점: `경로를 직접 입력도 또는` → `경로를 직접 입력 또는` (오타) | LI-STN-02 #3-1 | 3단계 | C11 |
+| 6 | 5. 대상 화면에서 찾은 고칠 점: `Session Timeout설정` → `Session Timeout 설정` (띄어쓰기) | TI-STN-02 · LI-STN-02 #2-1 | 3단계 | C11 |
 | 7 | 5. 대상 화면에서 찾은 고칠 점: T-IOS #6-2에 T 동작(윈도우 탐색기)과 L 동작(경로 저장 · USB 저장 팝업)이 섞여 있음, L-IOS #6-2도 T-IOS 동작을 함께 적음. 요청자 답(요청자 확인 2): T-IOS는 웹 브라우저 다운로드로 바로 내려받음, L-IOS는 저장 공통 팝업(COMM-5-j(4/4))을 띄움 → L-IOS #6-2에서 T-IOS 동작을 지움 | TI-STN-02 · LI-STN-02 #6-2 | 3단계 | 요청자 답 (요청자 확인 2), C3 · C4 |
 | 8 | 5. 대상 화면에서 찾은 고칠 점: Alert 카탈로그 Confirm_009 사용 화면에 TI-STN-02가 있으나 T-IOS에는 Export / Import Location이 없음 (2단계에서 찾음) | TI-STN-02, `alert/alert-catalog.csv` Confirm_009 | 3단계 | 근거로 풀림 (카탈로그 사용 화면에서 TI-STN-02 뺌, 3단계) |
 
