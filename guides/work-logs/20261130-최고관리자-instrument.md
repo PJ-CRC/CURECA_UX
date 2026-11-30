@@ -94,9 +94,9 @@ started: 2026-11-30
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: Module 목록 페이지네이션, 검색 결과가 없을 때, Event History가 0건일 때 무엇을 보여 주는지 없음 | TI-INS-02-T · LI-INS-02-T #1 · #1-1 · #7 | 3단계 | 3단계로 |
-| 2 | 1. 기능 정의가 안 된 요소: 화면에 번호 표시 `1-3`이 있으나 디스크립션에 1-3 블록이 없음 | LI-INS-02-01-P #1-3 | 3단계 | 3단계로 |
-| 3 | 2. Alert · Confirm 보완 필요 지점: 사용 여부를 바꾼 뒤 [Cancel]로 닫을 때 묻는지 없음 | TI-INS-02-01-P #3 | 2단계 | 3단계로 (Common UX 편집 중 닫기) |
+| 1 | 1. 기능 정의가 안 된 요소: Module 목록 페이지네이션, 검색 결과가 없을 때, Event History가 0건일 때 무엇을 보여 주는지 없음 | TI-INS-02-T · LI-INS-02-T #1 · #1-1 · #7 | 3단계 | C45 (Common UX Basic Table · Pagination으로 그림, 빈 목록 · 0건은 Common UX 빈 목록) |
+| 2 | 1. 기능 정의가 안 된 요소: 화면에 번호 표시 `1-3`이 있으나 디스크립션에 1-3 블록이 없음 | LI-INS-02-01-P #1-3 | 3단계 | Q7 |
+| 3 | 2. Alert · Confirm 보완 필요 지점: 사용 여부를 바꾼 뒤 [Cancel]로 닫을 때 묻는지 없음 | TI-INS-02-01-P #3 | 2단계 | Q9 |
 | 4 | 2. Alert · Confirm 보완 필요 지점: [Unlock all doors] · Ready 상태 [Unlock]은 확인 없이 바로 잠금 해제(LI-INS-01-P), All Tab [Unlock]은 늘 Confirm_008(LI-INS-02-T) - 두 화면이 다름 | LI-INS-01-P #2-5 · #3, LI-INS-02-T #3-1 | 2단계 | C33 · Q1 |
 | 5 | 4. 기존 화면과 반영 대기가 맞지 않는 곳: 기존 화면(Ver 2.1.17)은 "자동 잠금 없음, [Lock]을 눌러야 잠김"인데 반영 대기 LI-INS-01-P-R02 · R06은 "닫고 5초 뒤 자동 잠금" 기준 | LI-INS-01-P #0 · #2-5 · #2-6, LI-INS-02-T #3-1 | 2단계 (POL-EQP-008) | DS-0017 · Q4 |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: 문 닫기 안내 팝업 코드 `Confirm_031` → `Alert_048` (카탈로그 Confirm_031은 Test Order 재전송, 문 닫기 안내는 Alert_048) | LI-INS-01-P #2-5 · 케이스, LI-INS-02-T #3-1 | 3단계 | C31 |
@@ -113,7 +113,7 @@ started: 2026-11-30
 | 17 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LI-INS-01-P-R04 Running 확인 문구("Do you want to continue? …")와 Confirm_008("Unlock the door?") 중 어느 쪽인지 | LI-INS-01-P #2-5 · 케이스 | 2단계 (`alert/`, POL-EQP-008) | Q1 |
 | 18 | 3. 이번에 넣기로 한 `대기 (고객 논의)` 항목: Error Rate 표시 위치 (CA-0001) | TI-INS-02-01-P-R07 · LI-INS-02-01-P-R03, #2 | 2단계 (POL-EQP-010) | Q2 |
 | 19 | 3. 이번에 넣기로 한 `대기 (정의 필요)` 항목: Running이 아닌 이유(Error, Paused 등)로 사용 여부를 바꿀 수 없을 때의 알럿 | TI-INS-02-01-P-R06, #3 | 2단계 (POL-EQP-009, `alert/`) | Q3 |
-| 20 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LNB에 Instrument가 두 번 | TI-INS-02-T-R10 LNB | 3단계 (공통 LNB로 그림) | 3단계로 |
+| 20 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LNB에 Instrument가 두 번 | TI-INS-02-T-R10 LNB | 3단계 (공통 LNB로 그림) | 3단계 - 공통 LNB(`열린 메뉴` 없음, Instrument 한 번)로 그림, 라벨 없음 |
 
 ## 대상 화면의 반영 대기 항목
 <!-- 1단계 절차 3번 순서 4. 틀은 flow/1-requirements.md "대상 화면의 반영 대기 항목 틀" -->
@@ -274,21 +274,44 @@ started: 2026-11-30
 <!-- 절차 1번 순서 2에서 그릴 T · L 한 쌍마다 줄을 만들어 따른 케이스 · 요건 번호를 채우고, 그 쌍을 다 그리면 공통 3-10에서 섹션 · 기획 프레임 · 상태 · 케이스 프레임 링크를 채웁니다. -->
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| TI-INS-01-T / LI-INS-01-T | 3 | 1 | | | |
-| - / LI-INS-01-P | 3 | 1 | | | |
-| TI-INS-02-T / LI-INS-02-T | 3 | 1 | | | |
-| TI-INS-02-01-P / LI-INS-02-01-P | 3 | 1 | | | |
+| TI-INS-01-T / LI-INS-01-T | 3 | 1 | [4228:6](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-6) / [4228:13](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-13) | [4231:4119](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-4119) / [4232:5604](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-5604) | 그림 (2026-11-30) · T 케이스 없음 / L [4232:16276](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-16276) (Case 1) |
+| - / LI-INS-01-P | 3 | 1 | - / [4228:14](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-14) | - / [4235:16320](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-16320) | 그림 (2026-11-30) · L [4237:5587](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4237-5587) (Case 1 ~ 8) |
+| TI-INS-02-T / LI-INS-02-T | 3 | 1 | [4228:7](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-7) / [4228:15](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-15) | [4231:5715](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5715) / [4235:16516](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-16516) | 그림 (2026-11-30) · T [4235:11800](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-11800) / L [4237:5330](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4237-5330) |
+| TI-INS-02-01-P / LI-INS-02-01-P | 3 | 1 | [4228:8](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-8) / [4228:16](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-16) | [4231:5388](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5388) / [4234:7944](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4234-7944) | 그림 (2026-11-30) · T [4232:7359](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-7359) (Case 1 ~ 3) / L [4235:10598](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-10598) (Case 1 · 2) |
 
 ### 컴포넌트 없이 그린 요소
 <!-- 5단계 완료 때 Common UX 후보 목록으로 올라가는 표(지금은 올리지 않음, flow/5-done.md 절차 2번 순서 6). 요소 이름 뒤 괄호에 종류를 적습니다(예: 새로고침 (아이콘 버튼)). -->
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (사각형) | 화면 · 콘텐츠 바탕 | TI/LI-INS-01-T · TI/LI-INS-02-T | 기존 화면에서 따옴 | INS-01: 1701×983 r0 · 1629×847 r3 / INS-02: 3543:317749 1701×1275 r0, 도형 1 | [4231:4120](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-4120) · [4231:5853](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5853) |
+| 화면 제목 · 목록 제목 · 상세 제목 띠 (글 · 프레임) | 제목 · 개수 · Module 이름과 버튼 자리 | TI/LI-INS-02-T 제목 · #1-2 · #2 | 기존 화면에서 따옴 (상세 제목 띠의 Round 버튼은 Square로) | 3543:317750 글 1 130×34 · 3543:317952 글 1 · 3543:317977 840×39 글 1 프레임 1 | [4231:5854](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5854) · [4232:9158](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-9158) · [4232:9213](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-9213) |
+| 목록 · 상세 영역 바탕 (사각형) | 왼쪽 · 오른쪽 카드 바탕 | TI/LI-INS-02-T #1 · #2 | 기존 화면에서 따옴 (폭은 C45로 바뀜) | 3543:317751 753×799 · 3543:317752 854×1082 | [4231:5855](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5855) · [4231:5856](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5856) |
+| Door · Device · Storage · Waste Bin/Bottle · Event History 표 (머리 띠 + 머리줄 + 줄) | Module 안 Unit 상세 | TI/LI-INS-02-T #3 ~ #7 | 기존 화면에서 따옴 (맞는 Variant 없음: Card/Table은 열 안에 상태 컴포넌트를 담지 못함. Card/Table로 바꿀 여지: 제목 띠 · 열 머리 · 줄) | Door 띠 813×40 머리 3칸 줄 1×3 · Device 머리 4칸 줄 6×4 · Storage 머리 4칸 No item 줄 · Waste 머리 3칸 줄 1 · Event 머리 3칸 줄 4×3 Error 태그 4 (폭 −204, 상태 아이콘은 Status/*) | [4232:9220](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-9220) ~ 9385 |
+| Prep / Dx 장비 구분 띠 (글 띠) | 2 구분 | TI/LI-INS-01-T #2 | 기존 화면에서 따옴 | 464×36 · 834×36, 글 1 | [4231:4123](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-4123) · [4231:4125](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-4125) |
+| Module 카드 (카드 틀 · 제목 · 사용 수 · 이미지 · ! 표시) | 3 · 3-1 · 3-2 · 3-3 | TI/LI-INS-01-T | 기존 화면에서 따옴 | 틀 158×566 r2 (L 607) 8개 · 제목 158×108 r2 글 2 · 이미지 158×293 · ! 34×34 도형 2 | [4231:4138](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-4138) 등 |
+| Module Status 표 (상태 표) | 3-5 · 3-6 (L은 6 포함) | TI/LI-INS-01-T | 기존 화면에서 따옴 (Card/Table로 바꿀 여지: 줄 · 값 부분) | T 122×260 글 13 도형 9 인스턴스 18 (Table/Filled Table Cell · Frame/Instrument_Status · Tag Status) / L 122×300 글 14 인스턴스 19 (Square는 Common UX로) | [4231:4170](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-4170) · [4232:6557](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-6557) |
+| 항목 이름 열 · 범례 (표 열 · 범례 줄) | Connected · Status · Door Status · Event 라벨, 5 · 7 범례 | TI/LI-INS-01-T | 기존 화면에서 따옴 | 열 142×267 (L 309) 글 4 Title 4 · 범례 613×36 글 6 도형 9 Frame/Instrument_Status 13 | [4231:4763](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-4763) · [4231:4776](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-4776) |
+| Dim (바탕 도형) | Popup 뒤 화면을 어둡게 가림 | LI-INS-01-P · TI/LI-INS-02-01-P 0 | 기존 화면에서 따옴 | 1920×1031, #000000 불투명도 0.7, 도형 1 | 각 기획 프레임 안 |
+| Popup 틀 (영역 틀) | Popup 바탕 | LI-INS-01-P 0 · TI/LI-INS-02-01-P 0 | 기존 화면에서 따옴 (COMM-5-m은 PC 컴포넌트 없음) | Door Control 700×477 r10 글 24 도형 15 / Management 1031×704 r10 선 #E2E2E2 그림자 2 제목 Inter Bold 20 | [4235:16323](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-16323) · [4231:5390](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5390) · [4234:7946](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4234-7946) |
+| Door Lock 아이콘 · Door 행 안내 문구 (아이콘 · 안내 줄) | 2-4 · 2-7 | LI-INS-01-P · 케이스 | 기존 화면에서 따옴 (Status/Lock은 글자 칩이라 「자물쇠 아이콘」과 달라 쓰지 않음, 안내 줄은 Info Box로 바꿀 여지) | Interface/Lock_On/Off_Solid 24×24 · 344×33 · 273×33 글 1 벡터 3 | [4235:16323](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-16323) 안 |
+| Module 목록 표 (표, 맞는 Variant 없음: Basic Table · Card/Table에 라디오 · 아코디언 그룹 행 칸 없음) | Module · Device별 Serial No. · Run-time · Enabled | TI/LI-INS-02-01-P 1 · 1-2 · 1-3 | 기존 화면에서 따옴 (Card/Table · Accordion Type=Line으로 바꿀 여지: 열 머리 · 그룹 행 접기) | 976×435, 머리 줄 36 (Table Header 4) + 그룹 3 × (그룹 행 42 + Device 행 44×2), Chevron_Up 3, T 라디오는 Common UX Circle Radio Button | [4231:5402](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5402) · [4234:8145](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4234-8145) |
+| 상태값 정의 표 (이미지) | Case 1 | LI-INS-01-P/Case | 기존 화면에서 따옴 | 1414×356, 이미지 1 | [4237:5587](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4237-5587) 안 |
+| 케이스 조각 (Module 카드 · Popup · 표) | 케이스 화면 조각 | LI-INS-01-P/Case 2 · 3 · 5 · 6 · 8, TI/LI-INS-02-01-P/Case | 기존 화면에서 따옴 (버튼 · 드롭다운 · 라디오 · 닫기는 Common UX로) | 636×145 r10 글 7 · 636×306 r10 글 14 · 700×702 · 700×541 r10 / Management 조각은 원본과 크기 · 줄 수 같음 | [4237:5595](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4237-5595) · [4232:7365](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-7365) · [4235:11453](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-11453) 등 |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
 | --- | --- |
 
 ### 찾은 것
+- 화면 MD를 쓴 앞 차례(사용 한도로 끊김)가 새 번호(Q7 · Q9, C43 · C46 · C47)를 화면 MD에만 적고 이 기록에 옮기지 않았음. 그린 서브에이전트들의 새 줄과 합쳐 Q7 ~ Q9 · C40 ~ C51로 다시 매기고 화면 MD · Figma를 맞춤
+- LI-INS-01-P 화면 예시 글자 2-6 · 2-7 값이 원본 자리와 서로 바뀌어 있어 원본 자리대로 화면 MD를 고침(2-6 = 하단 안내 `…resume the module.`, 2-7 = Door 행 안 `Close the door, then press Lock to lock it.`)
+- TI-INS-02-T · LI-INS-02-T 페이지네이션 예시를 Common UX Number Pagination에 맞춰 `1 ~ 10 (2쪽 선택)`으로, TI-INS-02-01-P 화면 표기 글자의 `N`(Case 2-1 원본 라디오가 모두 Enable이라 화면에 없음)을 지움
+- 원본 LI-INS-01-T 패널에 「Door Status Tooltip (COMM-5-o)」 블록이 있는데 화면 MD에는 없음(지운 것인지 4단계에서 확인)
+- Common UX GNB 변형 글자가 서로 바뀌어 있음(T-IOS (Single) 안 `L-IOS`, L-IOS 안 `T-IOS`) - 인스턴스에서 C19대로 고쳐 그림, Common UX 원본을 고쳐야 함
+- TI 원본 Event 줄에 L용 번호 「6」이 잘못 붙어 있어 그리지 않음 · T 기획 화면(Service, 라디오)에 Error Rate 열이 없음(원본 · 화면 MD대로) · C11 `STAT Storage`가 화면 MD에 없음(4단계 확인)
+- 규칙에 없어 판단한 곳: 라벨이 네 방향 모두 글을 가리는 곳은 오른쪽에 둠(T 1-3, L 3-1은 [Unlock] 글을 가림), 번호 1 라벨은 왼쪽(LNB 위), Case 2-2 Q2는 위쪽. LI-INS-01-P/Case 3 설명은 원본 번호 목록(1. ~ 4.) 대신 화면 MD처럼 글머리로
+- 보드 타이틀 글 상자 폭이 보드 폭 − 260(컴포넌트 안쪽 여백 160 · 100), 차수 보드 `2.1 2차`는 asis 값과 같음(규칙상 요청자 확인 값)
+- 플러그인이 꺼져 있어 채우기 작업 없이 모두 직접 그림. 화면 나눠 그리기: 서브에이전트 3개(A INS-01 T · L · LI-INS-01-P / B INS-02 T · L / C INS-02-01-P T · L), 자리 잡기 · 마무리 정리도 서브에이전트
 
 ## 질문 대기
 <!-- 사용자 확인 목록의 질문 대기. 원본은 이 표(화면 MD에는 두지 않음). 번호 Q1 · Q2 …는 작업 하나에 통번호. 줄은 지우지 않음 -->
@@ -301,38 +324,41 @@ started: 2026-11-30
 | Q4 | Door 잠금 방식: [Lock] 버튼(기존 화면 Ver 2.1.17) / 닫고 5초 뒤 자동 잠금(정책서) - 기존 화면대로 [Lock]으로 그림 | LI-INS-01-P #0 · #2-5 · #2-6, LI-INS-02-T #3 · #3-1, LI-INS-01-T #6 | DS-0017 | L-IOS만 |  2026-11-30 · DS-0017 결정 (요청자 답 "2.1.18 내용을 봐": Ver 2.1.18도 [Lock] 유지) - [Lock]으로 그림 |
 | Q5 | [Lock] 안내 문구 하나로 (`Close the door, then press Lock to lock it.` / `Close the door and press Lock. The module will resume once locked.` / `Close the door and press the 'Lock' button to resume the module`) | LI-INS-01-P #2-6 · #2-7 · 케이스 | DS-0017 | L-IOS만 | |
 | Q6 | Door가 여러 개인 Module의 도어 열림 상태 표시 대상 (Sample Pre-treatment만 → Sample Storage · 단디메카 Sample Pre-treatment) | TI-INS-02-T #1-4, LI-INS-02-T #1-4 | DS-0018 | 같음 |  2026-11-30 · DS-0018 결정 - C38로 그림 |
+| Q7 | 번호 표시 1-3이 가리키는 요소와 디스크립션 (기존 원본에 1-3 블록 없음, 기존 자리 그대로 둠) | LI-INS-02-01-P #1-3 | | L-IOS만 | |
+| Q8 | Admin · User 조회 모양 (라디오 대신 Enabled 값 Y / N과 [OK]로 그림, Case 2-1, L-IOS 화면을 따름) | TI-INS-02-01-P #1-3 · #3 · 케이스 Case 2-1 | | T-IOS만 | |
+| Q9 | 사용 여부를 바꾼 뒤 [Cancel]로 닫을 때 확인 Confirm을 띄울지 (기존 화면 · Common UX에 정의 없음) | TI-INS-02-01-P #3 | | T-IOS만 | |
 
 ## 변경 확인
 <!-- 사용자 확인 목록의 변경 확인이자 이 작업으로 화면에서 바뀐 요소의 목록. 원본은 이 표. 줄은 지우지 않음 -->
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | 등록되지 않은 Module Tab에서 Alert_L_004 | Alert_004 | | TI-INS-01-T #1 | (TI-INS-01-T-R01, alert-catalog.csv) | T-IOS만 (L은 이미 Alert_004) | - | |
-| C2 | 패널 CID 칸 TI-INS-02-T | TI-INS-01-T | | TI-INS-01-T 화면 정보 | (TI-INS-01-T-R03, IA) | T-IOS만 | - | |
-| C3 | "Cureca 장비의 현황" | CURECA | | TI-INS-01-T #0, LI-INS-01-T #0 | (TI-INS-01-T-R02 · LI-INS-01-T-R01, terms.csv) | 같음 | - | |
+| C1 | 등록되지 않은 Module Tab에서 Alert_L_004 | Alert_004 | | TI-INS-01-T #1 | (TI-INS-01-T-R01, alert-catalog.csv) | T-IOS만 (L은 이미 Alert_004) | - | 맞음 (기계 검사, 2026-11-30) |
+| C2 | 패널 CID 칸 TI-INS-02-T | TI-INS-01-T | | TI-INS-01-T 화면 정보 | (TI-INS-01-T-R03, IA) | T-IOS만 | - | 맞음 (기계 검사, 2026-11-30) |
+| C3 | "Cureca 장비의 현황" | CURECA | | TI-INS-01-T #0, LI-INS-01-T #0 | (TI-INS-01-T-R02 · LI-INS-01-T-R01, terms.csv) | 같음 | - | 맞음 (기계 검사, 2026-11-30) |
 | C4 | 3-2 "Total / In Use / Not in Use" | 화면대로 Enabled n · Total n (Disabled n), Disabled는 있을 때만 | | TI-INS-01-T #3-2, LI-INS-01-T #3-2 | (TI-INS-01-T-R04 · LI-INS-01-T-R02, POL-EQP-009) | 같음 | - | |
 | C5 | 3-5 "우측의 Instrument Detail Info page 참고" | 상태값 정의는 status-values.csv와 POL-EQP-001 참조 | | TI-INS-01-T #3-5, LI-INS-01-T #3-5 | (TI-INS-01-T-R06, POL-EQP-001) | 같음 | - | |
 | C6 | 6 활성 조건 "공통 UX 참고 : COMM-3-a", 모든 Mode에 [Door Control] | 잠금 해제 조건은 POL-EQP-008 참조, MS Mode에서는 [Door Control]을 보여 주지 않음 | | LI-INS-01-T #6 | (LI-INS-01-T-R04, POL-EQP-008, client-mode-matrix.csv Door Control MS X) | L-IOS만 | O | |
 | C7 | Door 버튼 라벨 화면 "Door Control", 디스크립션 "Unlock 버튼" | 디스크립션을 화면대로 [Door Control] 버튼으로 | | LI-INS-01-T #6 | (LI-INS-01-T-R05) | L-IOS만 | - | |
-| C8 | Connected 상태값 "Connected / Unconnected" | Connected / Disconnected | | TI-INS-02-T #1, LI-INS-02-T #1 | (TI-INS-02-T-R01 · LI-INS-02-T-R01, status-values.csv 연결 상태) | 같음 | - | |
-| C9 | "Account Type의 Sevice일 경우만 노출" | User Type이 Service일 때만 | | TI-INS-02-01-P #2, LI-INS-02-01-P #2, TI/LI-INS-02-T #2-1 | (TI-INS-02-01-P-R01 · LI-INS-02-01-P-R01, terms.csv, POL-EQP-010 규칙 5) | 같음 | - | |
-| C10 | "T-IO S", "Account type" | T-IOS, User Type | | TI-INS-02-T #4, LI-INS-02-T #4 | (TI-INS-02-T-R09 · LI-INS-02-T-R09, terms.csv) | 같음 | - | |
+| C8 | Connected 상태값 "Connected / Unconnected" | Connected / Disconnected | | TI-INS-02-T #1, LI-INS-02-T #1 | (TI-INS-02-T-R01 · LI-INS-02-T-R01, status-values.csv 연결 상태) | 같음 | - | 맞음 (기계 검사, 2026-11-30) |
+| C9 | "Account Type의 Sevice일 경우만 노출" | User Type이 Service일 때만 | | TI-INS-02-01-P #2, LI-INS-02-01-P #2, TI/LI-INS-02-T #2-1 | (TI-INS-02-01-P-R01 · LI-INS-02-01-P-R01, terms.csv, POL-EQP-010 규칙 5) | 같음 | - | 맞음 (기계 검사, 2026-11-30) |
+| C10 | "T-IO S", "Account type" | T-IOS, User Type | | TI-INS-02-T #4, LI-INS-02-T #4 | (TI-INS-02-T-R09 · LI-INS-02-T-R09, terms.csv) | 같음 | - | 맞음 (기계 검사, 2026-11-30) |
 | C11 | Sample Pre-treatment Storage 예시 STAT Storage (Upper) · STAT Storage (Lower) | STAT Storage | `STAT Storage (Upper) → STAT Storage` · `STAT Storage (Lower) → STAT Storage` | TI-INS-02-T #5, LI-INS-02-T #5 | (TI-INS-02-T-R03 · LI-INS-02-T-R03, module-units.csv) | 같음 | - | |
-| C12 | 열 이름 Waste Status | Waste Bin/Bottle Status | `Waste Status → Waste Bin/Bottle Status` | TI-INS-02-T #6, LI-INS-02-T #6 | (TI-INS-02-T-R06 · LI-INS-02-T-R06, terms.csv) | 같음 | - | |
-| C13 | 이름과 번호를 붙여 씀 | 이름 (번호) | `Universal PCR(2) → Universal PCR (2)` · `Sample Storage(2) → Sample Storage (2)` · `High-throughput Extraction(2) → High-throughput Extraction (2)` · `Flexible Extraction(2) → Flexible Extraction (2)` · `Liquid Waste Bottle(Upper) → Liquid Waste Bottle (Upper)` | TI-INS-02-T #1 · #2 · #6, LI-INS-02-T #1 · #2 · #6 | (TI-INS-02-T-R05 · LI-INS-02-T-R05, 이름 (번호) 띄어쓰기) | 같음 | - | |
+| C12 | 열 이름 Waste Status | Waste Bin/Bottle Status | `Waste Status → Waste Bin/Bottle Status` | TI-INS-02-T #6, LI-INS-02-T #6 | (TI-INS-02-T-R06 · LI-INS-02-T-R06, terms.csv) | 같음 | - | 맞음 (기계 검사, 2026-11-30) |
+| C13 | 이름과 번호를 붙여 씀 | 이름 (번호) | `Universal PCR(2) → Universal PCR (2)` · `Sample Storage(2) → Sample Storage (2)` · `High-throughput Extraction(2) → High-throughput Extraction (2)` · `Flexible Extraction(2) → Flexible Extraction (2)` · `Liquid Waste Bottle(Upper) → Liquid Waste Bottle (Upper)` | TI-INS-02-T #1 · #2 · #6, LI-INS-02-T #1 · #2 · #6 | (TI-INS-02-T-R05 · LI-INS-02-T-R05, 이름 (번호) 띄어쓰기) | 같음 | - | 맞음 (오타, 2026-11-30) |
 | C14 | Universal PCR (2)의 Waste Bin/Bottle에 Film Waste Bin (Upper) | Universal PCR의 Unit대로 Waste Bin | `Film Waste Bin (Upper) → Waste Bin` | TI-INS-02-T #6, LI-INS-02-T #6 | (module-units.csv UniversalPcr) | 같음 | - | |
 | C15 | Event 툴팁 예시 `[HT Extraction(3)]` | Module 이름대로 | `HT Extraction(3) → High-throughput Extraction (3)` | TI-INS-01-T #4-1, LI-INS-01-T #4-1 | (modules.csv) | 같음 | - | |
-| C16 | Tab 이름 Ht Extraction | High-throughput Extraction | `Ht Extraction → High-throughput Extraction` | TI/LI-INS-01-T #1, TI/LI-INS-02-T Tab | (modules.csv) | 같음 | - | |
+| C16 | Tab 이름 Ht Extraction | High-throughput Extraction | `Ht Extraction → High-throughput Extraction` | TI/LI-INS-01-T #1, TI/LI-INS-02-T Tab | (modules.csv) | 같음 | - | 맞음 (기계 검사, 2026-11-30) |
 | C17 | T Overview Tab 순서에서 Consumable Storage가 맨 뒤 | modules.csv 순서대로 Consumable Storage를 Sample Storage 다음에 | | TI-INS-01-T #1 | (modules.csv, 다른 Instrument 화면) | T-IOS만 | O | |
-| C18 | Dignosctics, Enablde | Diagnostics, Enabled | `Dignosctics → Diagnostics` · `Enablde → Enabled` | TI-INS-01-T #2 · #3-2, LI-INS-01-T #2 · #3-2 | (TI-INS-01-T-R05 · LI-INS-01-T-R03, 오타) | 같음 | - | |
+| C18 | Dignosctics, Enablde | Diagnostics, Enabled | `Dignosctics → Diagnostics` · `Enablde → Enabled` | TI-INS-01-T #2 · #3-2, LI-INS-01-T #2 · #3-2 | (TI-INS-01-T-R05 · LI-INS-01-T-R03, 오타) | 같음 | - | 맞음 (오타, 2026-11-30) |
 | C19 | T 화면 GNB에 `L-IOS`, L 화면 GNB에 `T-IOS`, LNB 머리 `TIOS` · `LIOS` | 그 화면의 이름(T-IOS · L-IOS) | `L-IOS → T-IOS` (T GNB) · `T-IOS → L-IOS` (L GNB) · `TIOS → T-IOS` · `LIOS → L-IOS` | TI/LI-INS-01-T · TI/LI-INS-02-T GNB · LNB | (terms.csv, 다른 메뉴 To-Be 화면) | 같음 | - | |
 | C20 | L All Tab 제목 Instruments | Instrument (Overview · T와 같게) | `Instruments → Instrument` | LI-INS-02-T 화면 제목 | (TI-INS-02-T · LI-INS-01-T) | L-IOS만 | - | |
 | C21 | Module 목록 열 순서가 T · L이 다르고 줄 값이 열과 맞지 않음 | 디스크립션 1 항목값 순서대로 Module · Connected · Status · Door · Enabled · Run-time(h) · Event로 맞추고 줄마다 값을 열에 맞춤 | | TI-INS-02-T #1, LI-INS-02-T #1 | (디스크립션 1 항목값 순서, TI-INS-02-T 열 순서) | 같음 | O | |
 | C22 | L 범례 순서 Disconnected · Connected | Connected · Disconnected (status-values 순서, T와 같게) | | LI-INS-01-T #7 | (status-values.csv 연결 상태) | L-IOS만 | - | |
-| C23 | Date/Time "hh:dd:ss" | hh:mm:ss | | TI-INS-02-T #7, LI-INS-02-T #7 | (오타) | 같음 | - | |
-| C24 | "사용되될", "Datail", [Cancle] | 사용될, Detail, [Cancel] | `Cancle → Cancel` | TI-INS-02-01-P #0 · #1 · #3, LI-INS-02-01-P #0 · #1 | (TI-INS-02-01-P-R02 · LI-INS-02-01-P-R04, 오타) | 같음 | - | |
-| C25 | "Ruuning", "Lcok", 케이스 "Countiue" | Running, Lock, Continue | | LI-INS-01-P #0 · 케이스 | (LI-INS-01-P-R05, 오타) | L-IOS만 | - | |
-| C26 | Management 표 헤더 Enable | Enabled (L-IOS · All Tab과 같게) | `Enable → Enabled` | TI-INS-02-01-P 표 헤더 | (TI-INS-02-01-P-R08) | T-IOS만 | - | |
+| C23 | Date/Time "hh:dd:ss" | hh:mm:ss | | TI-INS-02-T #7, LI-INS-02-T #7 | (오타) | 같음 | - | 맞음 (오타, 2026-11-30) |
+| C24 | "사용되될", "Datail", [Cancle] | 사용될, Detail, [Cancel] | `Cancle → Cancel` | TI-INS-02-01-P #0 · #1 · #3, LI-INS-02-01-P #0 · #1 | (TI-INS-02-01-P-R02 · LI-INS-02-01-P-R04, 오타) | 같음 | - | 맞음 (오타, 2026-11-30) |
+| C25 | "Ruuning", "Lcok", 케이스 "Countiue" | Running, Lock, Continue | | LI-INS-01-P #0 · 케이스 | (LI-INS-01-P-R05, 오타) | L-IOS만 | - | 맞음 (오타, 2026-11-30) |
+| C26 | Management 표 헤더 Enable | Enabled (L-IOS · All Tab과 같게) | `Enable → Enabled` | TI-INS-02-01-P 표 헤더 | (TI-INS-02-01-P-R08) | T-IOS만 | - | 맞음 (기계 검사, 2026-11-30) |
 | C27 | 2-5 잠금 해제 조건이 장비 모듈 상태 기준(Ready · Error · Paused 즉시, Running은 Pausing 뒤), 0은 통합 상태 기준 | 장비 통합 상태별 허용(Not Initialized · Ready · Error 허용, Initializing · Stopping 불가, Running · Partial Running · Paused 조건부)과 조건부 허용 Module 표 기준으로 통일, 조건부 Module이 Running이면 Pausing 뒤 해제 | | LI-INS-01-P #0 · #2-5 · #2-7 | (LI-INS-01-P-R08 · R01, POL-EQP-008 규칙 4 ~ 8, equipment-states.md 5절) | L-IOS만 | O | |
 | C28 | 0 · 3 "Unlock 1개라도 해당 되면 Module의 상태값은 Paused로 변경됨" | 장비 통합 상태와 관계없이 Door 잠금이 해제되면 그 Module은 Paused, Door가 여러 개인 Module은 하나라도 해제되면 Paused로 문장 정리 | | LI-INS-01-P #0 · #3 | (LI-INS-01-P-R07, POL-EQP-004 규칙 1 · 2) | L-IOS만 | - | |
 | C29 | Door 잠금 해제 시 모두 Paused | 장비 모듈 상태가 Error인 Module은 잠금을 해제해도 Error 유지 | | LI-INS-01-P #0 · #2-1 · #3 | (LI-INS-01-P-R10, DS-0009, POL-EQP-004 규칙 1) | L-IOS만 | O | |
@@ -346,6 +372,18 @@ started: 2026-11-30
 | C37 | Device Unit 설정 대상이 정해져 있지 않음 (예시에 Sample Aliquoting · Sample Processing 1대씩에도 라디오) | 한 Module 안에 같은 Device Unit이 2대 이상일 때만 Device Unit별 Enable / Disable | | TI-INS-02-01-P #1-2 · #1-3 · 케이스 | (TI-INS-02-01-P-R05, POL-EQP-009 규칙 4) | T-IOS만 | O | |
 | C38 | 1-4 "모듈에 문이 2개일 경우(=Sample Pre-treatment)" | Door가 여러 개인 Module(Sample Storage, Door가 여러 개인 제조사의 Sample Pre-treatment)은 하나라도 열려 있으면 Open, 모두 닫혀 있으면 Closed | | TI-INS-02-T #1-4, LI-INS-02-T #1-4 | (DS-0018 결정 2026-11-30, module-units.csv) | 같음 | - | |
 | C39 | Door 잠금 방식 정의가 정책서(5초 자동 잠금)와 다름 | 기존 화면대로 [Lock]으로 잠그고 자동 잠금 없음, 디스크립션 끝에 POL-EQP-008 · DS-0017을 이음 | | LI-INS-01-P #0 · #2-5 · #2-6, LI-INS-02-T #3 · #3-1, LI-INS-01-T #6 | (DS-0017 결정 2026-11-30, Ver 2.1.18) | L-IOS만 | - | 맞음 (요청자 답, 2026-11-30) |
+| C40 | Tab(Box Tabs) · [View All](Button/Tertiary XSmall) · Event 아이콘(Icon/Alert Error) · Tooltip (기존 컴포넌트) | Common UX Underline Tab · Square Outlined S · Interface/Exclamation_Circle_Solid · Tooltip/Event로 다시 그림 | | TI-INS-01-T · LI-INS-01-T #1 · #3-4 · #4-1 | (COMM-5-s · 5-c · 5-v) | 같음 | O | |
+| C41 | [Unlock all doors] Gray 버튼 · 상태 점과 글자 · Open / Closed 칩 · 하단 안내 줄 · 닫기 X · 케이스 Confirm / Alert (기존 컴포넌트) | Common UX Square Outlined L · Status/Module · Status/Door · Info Box · Interface/Close · Popup/Alert (Warning) | | LI-INS-01-P #2-1 · #2-3 · #2-6 · #3 · 케이스 Case 3 · 4 · 5 · 6 · 7 | (COMM-5-c · 5-j · 5-i · 5-m) | L-IOS만 | O | |
+| C42 | Module 예시 Sample Pre-treatment (1) (Door (Left) · (Right)) | Sample Storage (1) | `Sample Pre-treatment (1) → Sample Storage (1)` | LI-INS-01-P #2 · #2-1 | (module-units.csv - Left · Right는 SampleStorage Door, 뒤 단계용 확인 항목 8) | L-IOS만 | - | |
+| C43 | 대소문자 · 마침표 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Unlock all doors → Unlock All Doors` · `Close the door and press the 'Lock' button to resume the module → Close the door and press the 'Lock' button to resume the module.` | LI-INS-01-P #3 · #2-6 · 케이스 Case 5 · 6 | Common UX 4장 공통 글자 규칙 | L-IOS만 | - | 맞음 (Common UX, 2026-11-30) |
+| C44 | 마침표 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `No item → No item.` | TI-INS-02-T #5, LI-INS-02-T #5 | Common UX 4장 공통 글자 규칙 | 같음 | - | 맞음 (Common UX, 2026-11-30) |
+| C45 | Module 목록이 글 12px 표, 왼쪽 영역 753 · 오른쪽 854 | Common UX Basic Table(Table/Header Cell · Table/Cell 14px · Pagination/Number 1 ~ 10)로 그려 목록 영역을 987로 넓히고, 상세 영역을 650으로 좁혀 오른쪽 표 첫 칸을 줄임 | | TI-INS-02-T #1 · #2, LI-INS-02-T #1 · #2 | (COMM-5-g · 5-l, 원본 폭에 넣으면 글이 잘림) | 같음 | O | |
+| C46 | 상태가 아이콘 · 글 · 숫자 상자 | 상태 컴포넌트(Status/Connection · Module · Door · Device · Lock · Waste Bin · Event Level)로 그림, Event 칸 숫자 상자는 Error 10 · Warning 10으로 | | TI-INS-02-T · LI-INS-02-T #1 · #3 · #4 · #6 · #7 | (COMM-4-a, status-values.csv 컴포넌트 칸) | 같음 | O | |
+| C47 | Segment Tab | Underline Tab | | TI-INS-02-T · LI-INS-02-T Tab (0번 블록, 라벨 없음) | (COMM-5-s) | 같음 | O | |
+| C48 | 검색 Dropdown 48, Round [Management] · [More], L 사각 [Unlock] | Common UX Dropdown · Square Outlined S | | TI-INS-02-T · LI-INS-02-T #1-1 · #2-2 · #7-1, LI-INS-02-T #3-1 | (COMM-5-h · 5-c) | 같음 | O | |
+| C49 | 제거된 요소 2-1 · 4-1 · 4-2 | 제거된 요소 3개 지움 (기존 디스크립션에서 이미 지운 기능) | | TI-INS-02-T #0 | (케이스 3 3-2) | T-IOS만 | - | |
+| C50 | 제거된 요소 2-1 · 4-1 | 제거된 요소 2개 지움 (기존 디스크립션에서 이미 지운 기능) | | LI-INS-02-T #0 | (케이스 3 3-2) | L-IOS만 | - | |
+| C51 | Popup 버튼 Square XL, [Cancel] Gray | Square L, [Cancel] Outlined | | TI-INS-02-01-P #3 · 케이스, LI-INS-02-01-P #3 · 케이스 | (COMM-5-c Square Button · COMM-5-m Basic Popup 케이스 2, 공통 3-9 Popup 안 버튼 Size L) | 같음 (L은 Size만) | O | |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
