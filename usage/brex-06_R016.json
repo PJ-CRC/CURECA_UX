@@ -1,0 +1,28 @@
+{
+  "id": "brex-06_R016",
+  "kind": "request",
+  "reqId": "R016",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-01T15:36:11+09:00",
+  "from": "2026-12-01T15:30:12+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Assay Pack_tobe(완료)",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙 수정된게 있어 \n다시 체크 후 반영해야 할 사항들 반영해줘",
+  "models": {
+    "claude-opus-5-5": 51
+  },
+  "calls": 51,
+  "input": 99,
+  "cacheWrite": 137080,
+  "cacheRead": 5315125,
+  "output": 34891,
+  "total": 5487195,
+  "usd": 2.8579
+}
