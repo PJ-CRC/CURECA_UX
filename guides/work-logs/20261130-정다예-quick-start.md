@@ -300,7 +300,7 @@ started: 2026-11-30
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0023 | 결정 | [Run] · [Quick Start] 때 Consumable Trolley 미감지면 LI-RUN-P (Run 작업의 결정) | 반영함 (2026-11-30, 요청자 요청으로 이 작업 2단계에서 POL-SMP-007 규칙 2 · consumable-storage 규칙 3에 반영) 
+| DS-0023 | 결정 | [Run] · [Quick Start] 때 Consumable Trolley 미감지면 LI-RUN-P (Run 작업의 결정) | 반영함 (2026-11-30, 요청자 요청으로 이 작업 2단계에서 POL-SMP-007 규칙 2 · consumable-storage 규칙 3에 반영) · 종료는 DS-0023 work인 Run 작업(20261130-정다예-run)이 닫을 때 (요청자 확인 20) |
 
 ## 이 작업이 남긴 것
 
