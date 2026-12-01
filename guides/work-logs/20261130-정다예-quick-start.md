@@ -247,6 +247,7 @@ started: 2026-11-30
 | C20 | Consumable · Waste Bin/Bottle 상태 카드 (청록 제목 띠 · 체크 아이콘 · 상태별 열 제목 색, 650×152) | Common UX Card/Table(Item=1, Columns=3)로 그림 (제목 띠 · 열 제목 색 · 체크 아이콘 없어짐, 높이 109) | | LI-QUK #3 · #6 | Common UX COMM-5-e Type 2 Table Card (`flow/3-design-case3.md` 공통 3-3 표 ①, 마침 점검 14) | L 단독 | O | 되돌림 (2026-12-01, Q3의 답 — 기존 카드를 따옴 4404:501 · 4404:550, #3 · #6 `공통 UX 참고`의 COMM-5-e 지움) |
 | C19 | Case 1 로딩 표시 (⛔️ Item_Loading, 청록) | Common UX Basic (Loading) Circular Indicator로 그림 (색 바뀜) | | LI-QUK #0 · Case 1-1 | Common UX COMM-5-k Type 1 Spinner | L 단독 | O | 맞음 (2026-12-01) |
 | C21 | 상태별 항목 수를 눌렀을 때 · 0일 때 표기 없음 | 항목 수가 0이어도 0으로 노출, 항목 수를 선택해도 상세 화면으로 이동하지 않음 | | LI-QUK #3 · #4 · #6 | Q2의 답 | L 단독 | O | 맞음 (2026-12-01) |
+| C22 | 「Total Sample」 · 「STAT Sample」 | 「Total Samples」 · 「STAT Samples」로 고침 (화면 · 케이스 · 디스크립션) | Total Sample → Total Samples · STAT Sample → STAT Samples | LI-QUK #0 · #2, Case 1-1 | 요청자 확인 15의 답 | L 단독 | O | 맞음 (2026-12-01) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -273,7 +274,7 @@ started: 2026-11-30
 | 12 | 2026-11-30 | 2단계 · 절차 6 (2) | DS-0023 결정(Consumable Trolley 미감지면 LI-RUN-P)을 Run 작업(20261130-정다예-run)이 반영하는 중 — LI-QUK #0을 새 결정대로 그릴지 / 기다릴지 | LI-QUK #0 | | 질문 대신 정책서에 바로 반영 — 「정책서에 추가해줘」 · 「지금 넣어줘」 (2026-11-30): POL-SMP-007 규칙 2 · consumable-storage 규칙 3에 더함, LI-QUK #0은 정책서대로 그림 |
 | 13 | 2026-11-30 | 2단계 · 절차 6 (3단계로 넘어갈지) | 3단계로 넘어갈지 (R003 Q15) | LI-QUK | | 넘어감 (2026-11-30, Claude 앱 대화) |
 | 14 | 2026-12-01 | 4단계 · `예외` (절차 4 언어셋 대조를 미리 함) | 같은 글자 「Quick Start」의 한국어 번역이 다름: LID-QUK-001 「빠른 시작」 / LID-COM-MEN-037 「빠른 검사 시작」 — 어느 것으로 할지 (R003 Q3) | LI-QUK #1 · #8 | 정하지 않음 (Language ID 비움) | |
-| 15 | 2026-12-01 | 4단계 · `예외` (절차 4 언어셋 대조를 미리 함) | 비슷한 글자: 화면 「Total Sample」 · 「STAT Sample」 / 언어셋 LID-RUN-017 「Total Samples」 · LID-RUN-018 「STAT Samples」 — 같은 글자로 볼지 (R003 Q4) | LI-QUK #2 · Case 1-1 | 정하지 않음 (Language ID 비움) | |
+| 15 | 2026-12-01 | 4단계 · `예외` (절차 4 언어셋 대조를 미리 함) | 비슷한 글자: 화면 「Total Sample」 · 「STAT Sample」 / 언어셋 LID-RUN-017 「Total Samples」 · LID-RUN-018 「STAT Samples」 — 같은 글자로 볼지 (R003 Q4) | LI-QUK #2 · Case 1-1 | 정하지 않음 (Language ID 비움) | 화면을 Total Samples · STAT Samples로 고침 (2026-12-01, 「워딩이 Total Samples, STAT Samples로 수정되었어」) → C22 |
 | 16 | 2026-12-01 | 4단계 · 절차 3 (언제) | 최종으로 UX 확정을 하시겠습니까? (R003 Q1) | LI-QUK | | |
 | 17 | 2026-12-01 | 4단계 · 절차 3 순서 3 (UI 작업 줄, 함께 물음) | 요건 1 UI 작업 줄: 대상(추천 — C15 화면 표기 글자, C18 Info Box, C19 로딩 표시) / 대상 아님. 디자인 화면은 읽지 않았음을 알림 (R003 Q2) | LI-QUK | | |
 
