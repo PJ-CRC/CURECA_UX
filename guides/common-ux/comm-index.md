@@ -906,7 +906,6 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 
 | COMM | Type | 라벨 | MD 글자 (Figma를 이것으로) | 고친 날 |
 | --- | --- | --- | --- | --- |
-| COMM-5-e | Header Table Card | 조건 | 「필요 시 제목 아래 Tag, 줄 오른쪽 Status 아이콘 사용」 · 「Button 없음 (연관 정보를 이어 보려면 Table Card)」 (컴포넌트 Card/Header Table에 Tag 속성 더함) | 2026-12-01 |
 | COMM-4 (4-a(1/4) 앞) | 공통 글자 규칙 | - | 대소문자 표에 「버튼 글자」 줄(단어마다 첫 글자 대문자, 예 Sign In · Shut Down)과 규칙 한 줄 「약어(ID, LIS, PCR, OK 등)는 전부 대문자로 쓴다」, 「한글 문장에는 적용하지 않는다」 추가 | 2026-11-30 |
 
 ## 컴포넌트 키
