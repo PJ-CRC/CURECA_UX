@@ -35,60 +35,72 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 - 정의
   - Event History의 특정 Event의 상세 정보가 노출되는 화면
 - 동작
-  - Event History 목록에서 특정 Event 클릭 시 진입
-  - 이중 Popup이 아닌, Event Popup 내에서 목록 → 상세로 전환되는 구조
+  - Event History 목록에서 Event 클릭 시 진입 : LI-EVT-P (3)
+  - Event Message의 [View Details] 클릭 시 진입 : LI-EVT-02-P (9)
+  - 별도 Popup이 아닌, Event Popup 안에서 목록 → 상세로 전환
 - User Type : Service, Admin, User
 - L-IOS Client Mode : Main Mode, Console Mode, MS Mode
 
 **1  Event Info**
 - 정의
-  - 선택한 Event의 상세 정보를 확인할 수 있는 영역으로, Event와 관련된 주요 속성 제공
+  - 선택한 Event의 상세 정보 영역
 - 노출 항목
-  - Event ID : Event를 식별하기 위한 고유 키 값으로, Event별로 서로 다른 ID 부여
-  - ㄴ ID 생성 규칙 : Event 생성 시 시스템에서 자동으로 순차 증가되는 고유 ID 부여. 생성된 ID는 중복되지 않으며, Event 식별을 위한 Primary Key로 사용
-  - Event Code : Event의 발생 유형을 구분하는 코드 값(에러 코드와 유사한 개념)
+  - Event ID : Event를 구분하는 고유 번호 (Event 생성 시 시스템이 순차 부여)
   - Type : Event 종류 (Instrument, Inventory, Sample, System)
-  - Description : Event Code에 따라 정의된 Event의 상세 내용 노출
-  - Effect : Event Code에 연계된 Scenario Code의 'description' 내용 노출
-  - ㄴ 연계된 코드가 없는 경우, '-' 노출
-  - ㄴ N개인 경우, 목록형으로 기호를 표기하여 N개 노출
-  - ㄴ 참고 문서명 : [SRD] CURECA Prep 및 Dx 장비 Event 정의
-  - Recommended Action : Event Code에 따라 정의된 조치 방법 노출
-  - Level : Event의 중요도를 나타내며, Error 또는 Warning 값으로 구분
-  - Status : Event 최초 생성 시 Open 상태로 설정되며, 1-2 Toggle로 상태 변경 가능
   - Occurred Date/Time : Event 발생 일시 / 표기 : YYYY-MM-DD hh:mm
-- 정책 참고 : POL-EVT-001
+  - Code : Event의 발생 유형을 구분하는 Event Code
+  - Level : Event 중요도 (Error, Warning)
+  - Status : Event Status 값 (Open, Closed), (1-2) Toggle로 노출
+  - Description : Event Code에 따라 정의된 Event 내용
+    - 값이 없을 경우, '-' 노출
+  - Effect : Event Code에 연계된 Scenario Code의 description
+    - 연계된 코드가 없을 경우, '-' 노출
+    - 2개 이상일 경우, 글머리 기호 목록으로 모두 노출
+    - 참고 문서 : [SRD] CURECA Prep 및 Dx 장비 Event 정의
+  - Recommended Action : Event Code에 따라 정의된 조치 방법
+    - 값이 없을 경우, '-' 노출
+  - Description, Effect, Recommended Action은 내용이 길 경우 줄바꿈하여 모두 노출
+- 정책 참고 : POL-EVT-001, POL-EVT-002
 
 **1-2  Status(Toggle)**
 - 정의
   - Event의 Status(Open / Closed)를 변경하는 Toggle
+- Default : Event 생성 시 Open
 - 활성화 조건
   - L-IOS Client Mode가 Main Mode일 때 활성화
   - 단, 활성화되지 않는 Mode(Console Mode, MS Mode)일 경우 View 모드로 노출
+- 동작
+  - 클릭 시, Open ↔ Closed 변경
+  - 변경 시, (4) Updated Date/Time, Updated by 갱신
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-EVT-002
 
 **2  Instrument Info**
 - 정의
-  - Event가 Instrument에서 발생한 경우, 해당 Instrument의 Module / Unit / Process 정보 노출
-  - Event가 Module 단위에서만 유효한 경우, Unit 값은 '-' 노출
-  - Instrument와 무관한 Event의 경우, Module / Unit / Process 전체 '-' 노출
+  - Event가 발생한 Instrument 정보 영역
+- 노출 항목
+  - Module : Event가 발생한 Module
+  - Unit : Event가 발생한 Unit
+    - Module 단위 Event일 경우, '-' 노출
+  - Process : Event가 발생한 Module이 담당하는 검사 단계 (Sample Preparation, Nucleic Acid Extraction, PCR Setup, Plate Sealing, PCR)
+  - Instrument와 무관한 Event일 경우, Module, Unit, Process 모두 '-' 노출
 - 정책 참고 : POL-EVT-001
 
 **3  Notes**
 - 정의
-  - Resolution Notes 영역은 선택한 Event에 대한 조치 이력을 기록할 수 있는 메모장 역할
+  - 선택한 Event의 조치 기록(Resolution Notes)을 작성하는 영역
 - 기능
-  - Optional : 입력 필수값이 아니며, 사용자가 필요 시 작성 가능
-  - Input Type : 멀티라인 텍스트 박스(Multiline Textarea) 제공, 최대 300자 입력 가능
+  - 필수 입력 아님
+  - 여러 줄 입력, 최대 300자
   - Placeholder : Enter action details
-  - Inline Editing : 텍스트 박스를 클릭하면 활성화 상태로 전환되며, 입력 완료 후 우측에 Save / Cancel 버튼 아이콘 노출
 - 활성화 조건
   - L-IOS Client Mode가 Main Mode일 때 활성화
   - 단, 활성화되지 않는 Mode(Console Mode, MS Mode)일 경우 View 모드로 노출
 - 동작
-  - 저장 시 입력 내용이 해당 Event의 조치 기록으로 등록
-  - 취소 시 입력한 내용 미반영
+  - 텍스트 박스 클릭 시, 편집 상태로 전환되며 우측에 Save · Cancel 아이콘 노출
+  - Save 클릭 시, 입력 내용 저장 후 (4) Updated Date/Time, Updated by 갱신
+  - Cancel 클릭 시, 입력 내용 미반영
+  - 300자 초과 입력 불가
 - 케이스 참고 : LI-EVT-01-P/Case > Case 1
 - 공통 UX 참고 : COMM-5-t
 - 정책 참고 : POL-EVT-002
@@ -97,20 +109,22 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 - 정의
   - Event의 Status 값이나 Resolution Notes가 변경/작성될 경우, 변경 시점과 변경 사용자의 정보를 노출하는 영역
 - 노출 항목
-  - Updated Date : 정보가 변경된 일시 / 표기 : YYYY-MM-DD hh:mm
+  - Updated Date/Time : 정보가 변경된 일시 / 표기 : YYYY-MM-DD hh:mm
   - Updated by : 정보를 변경한 사용자의 로그인 ID
+  - 변경 이력이 없을 경우, 각 값 '-' 노출
 - 정책 참고 : POL-EVT-002
 
 **5  [List] 버튼**
 - 동작
-  - 클릭 시 Event 목록 페이지로 이동
-  - 이전 페이지 유지 : 사용자가 특정 페이지(예: 페이지 3)에서 상세 페이지로 진입한 경우, 이전에 조회하던 페이지(페이지 3)로 복귀
-  - 3 Resolution Notes 입력 중 클릭 시, Confirm 노출 : Confirm_016
+  - 클릭 시, Event 목록으로 전환 : LI-EVT-P
+  - 목록에서 진입한 경우, 이전에 조회하던 검색 조건과 페이지 유지
+  - Event Message에서 진입한 경우, Default 검색 조건의 목록 1페이지 노출
+  - (3) Resolution Notes 입력 중 클릭 시, Confirm 노출 : Confirm_016
 
 **6  닫기**
 - 동작
   - 클릭 시, Event Popup 닫힘
-  - 3 Resolution Notes 입력 중 클릭 시, Confirm 노출 : Confirm_016
+  - (3) Resolution Notes 입력 중 클릭 시, Confirm 노출 : Confirm_016
 
 ## 케이스
 
@@ -122,7 +136,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 #### 1-1. 최초 진입 및 입력된 값이 없을 경우
 
-- Place holder 'Enter action details.' 표기
+- Placeholder 'Enter action details' 표기
 
 #### 1-2. Text box 클릭 시
 
@@ -147,7 +161,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | 1 | Event Info 표 | 기존 원본 그대로 (Event ID 235123 · Type Instrument · Code F180T001 · Level Error · Description Pick Up Fail · Effect 2줄 · Recommended Action) / Occurred Date/Time `2025-09-29 15:57` | 기존 원본 `3543:46640`, COMM-4-a(1/4) 일시 표기 |
 | 1-2 | Status Toggle | Open | 기존 원본 `3543:46640` |
 | 2 | Module · Unit · Process | Flexible Extraction · STARlet · Nucleic Acid Extraction | 기존 원본, 반영 대기 LI-EVT-01-P-R04 (`glossary/modules.csv` · `module-units.csv`), Q4 답 (Module 1대면 번호 표기 안 함) |
-| 3 | Resolution Notes | Enter action details. (placeholder) | 기존 원본 |
+| 3 | Resolution Notes | Enter action details (placeholder) | 기존 원본, Placeholder는 마침표 없음 (UX가이드 4장 공통 글자 규칙) |
 | 4 | Updated Date/Time · Updated by | 2026-09-29 16:01 · ID123423 | 기존 원본, COMM-4-a(1/4) 일시 표기 |
 | 5 | 버튼 | List | 기존 원본 |
 | Case 1-2 | 입력 칸 | 텍스트 입력 중 / 0 /300자 | 기존 원본 `3543:46798` (100자 → 300자, POL-EVT-002) |
@@ -180,7 +194,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Nucleic Acid Extraction | 화면 2 | LID-SPT-025 |
 | Notes | 화면 3 · 케이스 Case 1 | LID-EVT-033 |
 | Resolution Notes | 케이스 Case 1 | LID-EVT-047 |
-| Enter action details. | 화면 3 · 케이스 Case 1-1 | LID-EVT-034 |
+| Enter action details | 화면 3 · 케이스 Case 1-1 | LID-EVT-034 (언어셋은 마침표 있음) |
 | Updated Date/Time. {date} | 화면 4 (date = 2026-09-29 16:01) | LID-EVT-027 |
 | Updated by. {id} | 화면 4 (id = ID123423) | LID-EVT-028 |
 | List | 화면 5 | LID-EVT-036 |
