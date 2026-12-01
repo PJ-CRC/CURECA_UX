@@ -68,7 +68,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 - Default : Event 생성 시 Open
 - 활성화 조건
   - L-IOS Client Mode가 Main Mode일 때 활성화
-  - 단, 활성화되지 않는 Mode(Console Mode, MS Mode)일 경우 View 모드로 노출
+  - Console Mode, MS Mode일 때 비활성화 (현재 Status 값 노출)
 - 동작
   - 클릭 시, Open ↔ Closed 변경
   - 변경 시, (4) Updated Date/Time, Updated by 갱신
@@ -95,7 +95,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Placeholder : Enter action details
 - 활성화 조건
   - L-IOS Client Mode가 Main Mode일 때 활성화
-  - 단, 활성화되지 않는 Mode(Console Mode, MS Mode)일 경우 View 모드로 노출
+  - Console Mode, MS Mode일 때 비활성화 (작성된 내용 노출)
 - 동작
   - 텍스트 박스 클릭 시, 편집 상태로 전환되며 우측에 Save · Cancel 아이콘 노출
   - Save 클릭 시, 입력 내용 저장 후 (4) Updated Date/Time, Updated by 갱신
