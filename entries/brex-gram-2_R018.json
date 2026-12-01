@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R018",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-01T10:45:32+09:00",
+  "status": "보류",
+  "at": "2026-12-01T10:45:56+09:00",
   "createdAt": "2026-12-01T09:49:21+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-538613\n\n위 피그마 링크 참고하여 단계별로 진행해줘.",
-  "note": "케이스 3 · 1단계 · 요청자 답 반영, 다시 물을 것 정리 중\n\n작업 기준: basis 2026-12-01 09:55 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 @원본 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 @원본 · 화면 정의서 화면 정의서 @원본",
+  "note": "케이스 3 · 1단계 · 20261201-하승현-protocol-setting — 답을 받았습니다. Q1 · Q6 · Q7은 다시 여쭙니다(Q12 ~ Q19).\n\n**받은 답 (반영함)**\n- Q2 오타 · 표기: 반영 / Q3 Time (min): 바꾸지 않음 / Q4: 안 1 / Q5: 새 삭제 확인 Confirm 번호를 3단계에서 카탈로그에 더함\n- Q6 정책 반영: TI-STN-03-02-02-M Plate 고정 · TI-STN-03-01-02 Sample Type 14개는 반영, TI-STN-03-01 항목은 아래 Q18로 다시 물음\n- Q8 · Q9 최대 개수: 모름 · 고객 확인 → 3단계에 질문 대기로 그림\n- Q10: IA대로 TI-STN-03-02-01 / Q11: 이대로 진행\n\n**[질문 대기]** Q1 IA와 CID가 다른 곳 — 하나씩 여쭙니다 (지금 글 → IA대로 바꾼 글)\n\nQ12 Protocol Details (LI-STN-03-01-02-01) 패널 CID\n  - IA대로 (추천)\n    패널 CID `LI-STN-03-01-02` → `LI-STN-03-01-02-01` (프레임 이름과 같음. LI-STN-03-01-02는 IA에서 Pre-Treatment Protocol Setting 화면)\n  - 그대로\nQ13 Pre-Treatment Protocol Setting (LI-STN-03-01-02) 패널 CID · #5 상세 이동\n  - IA대로 (추천)\n    패널 CID `LI-STN-03-01-01` → `LI-STN-03-01-02` (LI-STN-03-01-01은 IA에 없음) / #5 `[LI-STN-03-01-02] 팝업 노출` → `[LI-STN-03-01-02-01] 팝업 노출`\n  - 그대로\nQ14 Pre-Treatment Protocol (LI-STN-03-01) #4-5 상세 이동\n  - IA대로 (추천)\n    #4-5 `[LI-STN-03-01-01] 화면으로 이동` → `[LI-STN-03-01-02] 화면으로 이동` (LI-STN-03-01-01은 IA에 없음)\n  - 그대로\nQ15 Pre-Treatment Protocol (LI-STN-03-01) #4-2 Usage (CID는 IA에 있으나 L-IOS 화면이 T-IOS 화면을 가리킴)\n  - T-IOS 표시 (추천)\n    `[TI-STN-03-01-01] 화면에서 [Apply] 버튼 선택 & 저장한 경우, 노출` → `T-IOS [TI-STN-03-01-01] 화면에서 [Apply] 선택 & 저장한 경우, 노출`\n  - 그대로\nQ16 Extraction Protocol Setting (LI-STN-03-02-02) 패널 CID · #1\n  - IA대로 (추천)\n    패널 CID `LI-STN-03-02-01` → `LI-STN-03-02-02` (LI-STN-03-02-01은 IA에 없음) / #1 `[TI-STN-03-01] 화면에서 선택한` → `[LI-STN-03-02] 화면에서 선택한`\n  - 그대로\nQ17 Extraction Protocol Setting (View) (TI-STN-03-02-02-V) #1 · Extraction Protocol (TI-STN-03-02) #4\n  - IA대로 (추천)\n    TI-STN-03-02-02-V #1 `[TI-STN-03-01] 화면에서 선택한` → `[TI-STN-03-02] 화면에서 선택한` / TI-STN-03-02 #4 [Edit] `[TI-STN-03-01-01] 팝업 노출` → `[TI-STN-03-02-01] 팝업 노출`\n  - 그대로\n\n**Q6 다시: TI-STN-03-01 항목 (TI-STN-03-01-R01, POL-TST-006 규칙 3)**\nQ18 Protocol을 바꿀 수 있는 장비 상태 조건. 지금 디스크립션은 상태와 상관없이 누를 수 있게 적혀 있습니다.\n  - 지금: TI-STN-03-01 #4 [Edit] `선택 시 → [TI-STN-03-01-01] 팝업 노출`, #5-5 [Copy] `선택 시 → 바로 아래에 복사본 row 생성` (조건 없음)\n  - 반영하면: #4 [Edit] · #5-5 [Copy]에 `활성화 조건 : 장비 통합 상태가 Not Initialized 또는 Ready일 때. 그 밖의 상태(Running, Partial Running, Stopping, Paused, Error, Initializing)에서는 비활성`을 더함\n  - 반영 · [Modify]까지 (추천)\n    위와 같이, 같은 조건을 TI-STN-03-01-02-01-V #2 [Modify] · TI-STN-03-02-02-V #4 [Modify] · TI-STN-03-02 [Edit] · [Copy]에도 더함\n  - TI-STN-03-01만\n  - 이번엔 안 함\n\n**Q7 다시: SG protocol 표시 (TI-STN-03-01-01, POL-TST-006 규칙 2 \"SG protocol은 수정 · 삭제할 수 없음\")**\nQ19 지금과 안 1의 차이\n  - 지금: #2 [Delete] `목록 1개 이상 선택 시, 활성화` — SG protocol 행에도 체크박스가 있어(화면 체크박스 5개 = SG 포함 5행) SG protocol을 골라 지울 수 있게 적혀 있음. #3-1 Protocol Name 필드는 SG 예외 없이 모든 행이 입력 필드 → SG protocol 이름도 바꿀 수 있게 적혀 있음\n  - 안 1: #2 `SG protocol 행 체크박스 비활성 (선택 불가)`, #3-1 `SG protocol은 이름을 입력 필드 없이 글로 노출 (수정 불가)`을 더함 → SG protocol은 고를 수도, 이름을 바꿀 수도 없음. 다른 행과 [Apply]는 그대로 (TI-STN-03-02-01도 같음)\n  - 안 1 (추천)\n  - 바꾸지 않음\n  - 이번엔 안 함\n\n규칙 점검: 1단계 절차 5 \"답을 받은 뒤\" 지킴. 답이 다시 물어 달라는 것이라 Q12 ~ Q19로 다시 묻고, 답한 것은 작업 기록 · 반영 대기에 적음\n작업 기준: basis 2026-12-01 09:55 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 @원본 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 @원본 · 화면 정의서 화면 정의서 @원본",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "[1단계] Q12 ~ Q19에 답해 주세요 (IA CID · TI-STN-03-01 상태 조건 · SG protocol 표시).",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      },
+      {
+        "label": "고칠 곳 있음"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-01T10:45:04+09:00",
