@@ -3,7 +3,7 @@
   "kind": "request",
   "team": "cureca",
   "status": "보류",
-  "at": "2026-12-01T14:57:25+09:00",
+  "at": "2026-12-01T15:18:07+09:00",
   "createdAt": "2026-11-30T19:42:38+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3538-16293&t=OAli4FcnreqZfh0m-1",
-  "note": "케이스 3 · 4단계 · 20261130-서보경-dashboard — 요청하신 구동 컨트롤러 프로세스를 LI-DAS 케이스 Case 2로 그렸습니다(검토 질의 1). 기계 검사 통과, 남은 질문 대기 · 변경 확인 없음.\n\n**[4단계] 검토 질의 1 — LI-DAS/Case에 Case 2 「구동 컨트롤러 프로세스」 추가 (C21)**\n- 2-1 장비 통합 상태가 Not Initialized일 때 초기화: 구동 컨트롤러([Initialize]만 활성) → Confirm_013 → 초기화 진행 Popup → Alert_021\n- 2-2 장비 통합 상태가 Running, Partial Running, Paused일 때 [Stop]: 구동 컨트롤러([Stop] 활성) → Confirm_014 → 중단 진행 Popup → Alert_023 (Ready가 아닌 Module이 있으면 Error)\n- 2-3 Run이 완료됐을 때: Alert_022\n- 근거: 요청자(기존 원본 Dashboard Info · 구동 프로세스 섹션의 흐름). 흐름도의 [Run] · [Quick Start] 길은 Dashboard에 버튼이 없어 넣지 않음\n- Popup은 Common UX Popup/Alert(Confirm Warning · Alert Done · Alert Progress), 진행 Popup 글자는 카탈로그에 없어 기존 흐름도 글자 그대로\n- 화면 MD: 케이스 Case 2 블록, 4 · 4-1에 「케이스 참고 : LI-DAS/Case > Case 2」, 화면 예시 글자 · 화면 표기 글자(진행 Popup 글자 4개 · Not Initialized) 더함\n\n**이번에 더 고친 것**\n- 취소선 지움(요청자 결정): 화면 MD · Figma 패널에서 빨간 취소선 글을 모두 지움 (TI-DAS 9줄 · LI-DAS 13줄). 작업규칙(제거된 문구는 빨간 취소선)과 다르게 한 것이라 작업 기록 요청자 확인 14에 남김\n- Case 1을 가로로 배치(1-1 | 1-2 한 줄, TI · LI), Case 2 Popup 높이 238로 통일 · 노란 띠 아래 여백 16px\n- LI-DAS 패널 #4 · #4-1에 빠져 있던 「케이스 참고 : LI-DAS/Case > Case 2」 더함 (화면 MD = Figma 전체 대조 일치)\n\n**앞 차례에 반영한 것** — Q10 · Q11 · C1 ~ C19 답, C9 「기능 활성화 조건」 머리 지움, [Door Control] Outlined + 흰 배경, 사용자 확인 라벨 · 목록 지움\n\n**[질문 대기] 답해 주실 것**\n\n| 번호 | 무엇 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- |\n| Q12 | 사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 할까요? (요청자 확인 13) | UX 확정 / 아직 (고객 UX 검토 기다림) | | UX 확정: UI 작업 줄 기입, 재설계 후 변경 내역 메모 만듦, basis 기입 후 언어셋 정리로 · 아직: 고객 질의를 받으면 반영 |\n| Q13 | 요건 1 UI 작업 줄 (UX 확정이면) | 대상 / 대상 아님 | **대상** | 대상: 배치 · 요소([View All] 제거) · 화면 표기 글자(Insufficient · 3 sets · 툴팁 · 이름 (번호) · Door Control · DWP Waste Bin · Cold Storage · Tub)가 바뀜 · 대상 아님: 1단계 임시 값대로 |\n\n규칙 점검: 4단계 절차 2(검토 질의 → 변경 확인 → 화면 MD → Figma) · 3단계 공통 5 케이스 그리는 법 지킴, 기계 검사 3 · 5 · 11 · 20 통과. 언어셋 대조는 미리 찾지 않음\n작업 기준: basis 2026-11-30 19:49 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 4단계 · 20261130-서보경-dashboard — 디스크립션 검토 답을 반영했습니다(TI-DAS 21곳 · LI-DAS 26곳, 화면 MD = Figma 대조 일치). Stop 뒤 Error 안내 Alert와 UX 확정만 남았습니다.\n\n**[4단계] 디스크립션 검토 반영 (변경 확인 C22 ~ C35, 요청자 답이라 맞음)**\n- A: TI #5 「Door 컨트롤」 → 「상태값 확인」, LI #3 참고를 LI-TMG-02로, #1 카운팅 · 리셋 기준을 Test Cut-off Time · Policy Setting > General Setting으로, TI #0 「GNB에서 고른 CURECA 기준」 더함, #5 「살짝 상이」 두 줄 지우고 다른 점(Closed 개수 미표시)만 적음\n- B: #5 Status 상태값 4개 명시, #6 「위 두 조건」 풀어 씀, #6 · #7 정렬 기준 풀어 씀, Completed 표현 통일, LI #4-1 「진행 Popup · 모든 기능 사용 제한」 통일, [More] 이동에 화면 CID 붙임 (B2 색은 쓰지 않음)\n- C-1: Event 표시는 Error Level 최신 1건 우선, 함께 있으면 Error로 표현 — DS-0032 결정(POL-EVT-001 규칙 6, 5단계 반영, Instrument Overview는 영향 화면)\n- C-2: Not Initialized인 동안 [Run Start] · [Quick Start]만 비활성 — DS-0026 결정 줄 더함(POL-EQP-003 규칙 7 · equipment-states.md 2절과 어긋남, 5단계 반영). 다른 메뉴(Policy Setting · System Setting 저장 · Unlock all doors)는 이미 Not Initialized에서 쓸 수 있어 어긋나지 않음\n- C-4: 리스트 줄 수는 UI 화면 정의를 따라 디스크립션에 두지 않음\n- C-5: Orders는 검체 수 — DS-0033 결정, 고객 확인 후속\n\n**[질문 대기] 답해 주실 것**\n\n| 번호 | 무엇 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- |\n| Q14 | C-3 Stop 완료 때 Error로 바뀌면 띄울 Alert (요청자 확인 16). 카탈로그에 맞는 Alert 없음 | 새 Alert 추가 / Alert 없이 상태 표시만 | **새 Alert 추가** | 새 Alert 추가: Alert_056 (Error) 제목 「System stopped with an error.」 부제 「Some modules did not return to Ready. Check the module status in Instrument.」 [OK] 닫힘 — 카탈로그 · LI-DAS #4-1 · Case 2-2에 더함 · 상태 표시만: 지금 그대로 |\n| Q12 | 사용자 확인 목록과 질의가 모두 풀리면 최종으로 UX 확정을 할까요? (요청자 확인 13) | UX 확정 / 아직 (고객 UX 검토 기다림) | | UX 확정: UI 작업 줄 기입, 재설계 후 변경 내역 메모, basis 기입 후 언어셋 정리로 |\n| Q13 | 요건 1 UI 작업 줄 (UX 확정이면) | 대상 / 대상 아님 | **대상** | [View All] 제거 · 화면 표기 글자가 바뀜 |\n\n규칙 점검: 4단계 절차 2(검토 질의 → 변경 확인 → 화면 MD → Figma) 지킴, 정책이 바뀌는 답(C-1 · C-2 · C-5)은 논의 대상 결정으로 남기고 정책서는 5단계에 반영. 취소선 지움은 요청자 결정(작업규칙과 다름)\n작업 기준: basis 2026-11-30 19:49 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
@@ -38,13 +38,13 @@
   ],
   "marks": [],
   "ask": {
-    "q": "사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 할까요? (Q12 · Q13)",
+    "q": "Stop 뒤 Error Alert(Q14)와 UX 확정(Q12 · Q13)을 정해 주세요.",
     "options": [
       {
-        "label": "UX 확정 · UI 작업 대상"
+        "label": "Q14 새 Alert 추가 · 아직 확정 안 함"
       },
       {
-        "label": "아직 (고객 UX 검토 기다림)"
+        "label": "Q14 새 Alert 추가 · UX 확정 · UI 대상"
       }
     ],
     "free": true
