@@ -69,6 +69,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - <span style="color:red">Run이 완료되면 Alert 노출 : Alert_022</span>
 - 공통 UX 참고 : COMM-5-j
 - 정책 참고 : <span style="color:red">POL-EQP-001, POL-EQP-002</span>
+- <span style="color:red">케이스 참고 : LI-DAS/Case > Case 2</span>
 
 **4-1  구동 컨트롤러**
 - 장비를 초기화 또는 중단하는 버튼으로 구성되어 있음
@@ -92,6 +93,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - <span style="color:red">~~기능 활성화 조건~~</span>
   - <span style="color:red">~~공통 UX 참고 : COMM-3-a~~</span>
 - 정책 참고 : <span style="color:red">POL-EQP-003</span>
+- <span style="color:red">케이스 참고 : LI-DAS/Case > Case 2</span>
 
 **5  Instrument Status**
 - 장비 상태 현황을 파악할 수 있는 영역이며 Instrument 메뉴의 Overview Tab과 유사한 형태로 장비의 상태값과 <span style="color:red">Door</span>를 컨트롤할 수 있음
@@ -186,6 +188,30 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 #### 1-2. 표시할 항목이 없을 때
 
+### Case 2. 구동 컨트롤러 프로세스
+
+- 디스크립션 번호 : 4, 4-1
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 요청자 (2026-12-01, 기존 원본 Dashboard Info · 구동 프로세스 섹션의 흐름)
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 2-1. 장비 통합 상태가 Not Initialized일 때 초기화
+
+- 1. 장비 통합 상태가 Not Initialized이면 [Initialize]만 활성화
+- 2. Dashboard 진입 시마다 Confirm 노출 : Confirm_013
+- 3. [Initialize] 선택 시 Initializing으로 전환, 진행 Popup 노출, 모든 기능 사용 제한
+- 4. 초기화 완료 신호를 받으면 Ready로 전환 후 Alert 노출 : Alert_021
+
+#### 2-2. 장비 통합 상태가 Running, Partial Running, Paused일 때 [Stop]
+
+- 1. 장비 통합 상태가 Running, Partial Running, Paused이면 [Stop] 활성화
+- 2. [Stop] 클릭 시 Confirm 노출 : Confirm_014
+- 3. [Stop] 선택 시 Stopping으로 전환, 진행 Popup 노출, 모든 기능 일시 제한
+- 4. Stop 완료 신호를 받으면 모든 Module이 Ready일 때 Ready로 전환 후 Alert 노출 : Alert_023 (Ready가 아닌 Module이 1개 이상이면 Error로 전환)
+
+#### 2-3. Run이 완료됐을 때
+
+- Run이 완료되면 Alert 노출 : Alert_022
+
 ## Alert · Confirm · Toast
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
@@ -214,6 +240,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 7 | Waste Bin/Bottle 리스트 5행 | DWP Waste Bin · Full · High-throughput Extraction (1) / Liquid Waste Bottle · Full · Flexible Extraction (1) / Waste Bin · Full · PCR Setup (1) / Waste Bin · 88% · PCR Setup (2) / Waste Bin · 75% · Flexible Extraction (2) | 기존 원본 5행 (3543:7835), `module-units.csv` (C5 · C12) |
 | Case 1-1 | Inventory Status · Waste Bin/Bottle Status | Insufficient 1 / Low - / MB DWP · High-throughput Extraction (1) / MB Storage · 380 rxns (4 DWPs), Full 2 / Almost Full - / High-throughput Extraction (1) · DWP Waste Bin · Full / PCR Setup (1) · Waste Bin · Full | 기존 원본 케이스 (SB_Dashboard Info 3543:8378), C5 · C12 |
 | Case 1-2 | Inventory Status · Waste Bin/Bottle Status | Insufficient - / Low - / Shown only if system running or Inbound Trolley docked, Full - / Almost Full - / No actions required | 기존 원본 케이스 (3543:8378) |
+| Case 2-1 | 구동 컨트롤러 · Popup | 장비 통합 상태 Not Initialized, [Initialize] 활성 · [Stop] 비활성 / Confirm_013 / 진행 Popup Initialization in Progress · Please wait while the system is being initialized. / Alert_021 | 기존 원본 구동 프로세스 섹션 (3543:7603), `alert-catalog.csv`, POL-EQP-003 |
+| Case 2-2 | 구동 컨트롤러 · Popup | 장비 통합 상태 Running, [Initialize] 비활성 · [Stop] 활성 / Confirm_014 / 진행 Popup Run(Test) is being stopped · System is stopping. Please wait. / Alert_023 | 기존 원본 구동 프로세스 섹션 (3543:7603), `alert-catalog.csv`, DS-0026 |
+| Case 2-3 | Popup | Alert_022 | `alert-catalog.csv` |
 
 ## 화면 표기 글자
 
@@ -226,9 +255,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Completed | 화면 1 | |
 | Test Status | 화면 3 | |
 | More | 화면 3-1 · 5-1 · 6-1 · 7-1 · 케이스 Case 1-1 · 1-2 | |
-| Running | 화면 4 | |
-| Initialize | 화면 4-1 | |
-| Stop | 화면 4-1 | |
+| Running | 화면 4 · 케이스 Case 2-2 | |
+| Not Initialized | 케이스 Case 2-1 | |
+| Initialization in Progress | 케이스 Case 2-1 (진행 Popup) | |
+| Please wait while the system is being initialized. | 케이스 Case 2-1 (진행 Popup) | |
+| Run(Test) is being stopped | 케이스 Case 2-2 (진행 Popup) | |
+| System is stopping. Please wait. | 케이스 Case 2-2 (진행 Popup) | |
+| Initialize | 화면 4-1 · 케이스 Case 2-1 | |
+| Stop | 화면 4-1 · 케이스 Case 2-2 | |
 | Instrument Status | 화면 5 | |
 | Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR | 화면 5 · 5-3 · 6 · 7 · 케이스 (Module 이름) | |
 | Door Control | 화면 5-2 | |

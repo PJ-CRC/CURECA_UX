@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 사용자 확인 목록 반영함 · 기계 검사 통과 (2026-12-01), UX 확정 물음(요청자 확인 13) 답 기다림 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 3 / 작업 기록 "요건 목록" UI 작업 · "변경 확인")
+이어서 작업할 곳: 4단계 · 검토 질의 1(Case 2 추가) 반영 중 — 작업 기록 C21 · 화면 MD 씀, Figma LI-DAS/Case에 Case 2 그리는 중. UX 확정 물음(요청자 확인 13) 답 기다림 (다시 읽을 곳: 4단계 절차 2 · 3 / 작업 기록 "검토 질의" · "변경 확인" C21)
 
 ## 요청
 
@@ -253,6 +253,7 @@ started: 2026-11-30
   - 패널이 길어 기획 프레임 높이를 패널에 맞춤(T 1760 · L 2292, 원본 1424)
   - 업데이트 메모: 원본 메모와 색이 같은 ver Variant(v1.0)로 옮김
   - 반영 대기 · 찾은 고칠 점에서 값이 정해진 변경 확인(C2 · C3 · C4 · C5 · C6 · C8 · C13)은 마침 점검 18대로 라벨 · 목록 없이 `맞음 (기계 검사)`. C3 · C4 · C6은 1단계 요청자 확인 3 · 2 · 4에서 값을 고름
+- Case 2 (4단계 검토 질의 1, 2026-12-01): 근거 요청자. 기존 원본 구동 프로세스 섹션(3543:7603)의 흐름 가운데 지금 디스크립션 4 · 4-1과 같은 길만 그림(진입 시 Confirm_013 → Initialize, [Stop] → Confirm_014, Run 완료 Alert_022). 흐름도의 [Run] · [Quick Start] 길은 Dashboard에 버튼이 없어(Q1) 넣지 않음. 장면은 옆으로 나란히, 설명 글은 장면 순서대로 `1.` ~ `4.`. Popup은 Common UX Popup/Alert(Confirm Warning · Alert Done · Alert Progress), 진행 Popup은 Footer(버튼)를 숨김. 구동 컨트롤러 조각은 기획 프레임의 Status/CURECA · Square L을 복제해 상태만 바꿈(Not Initialized: [Initialize] Enabled · [Stop] Disabled). 번호 표시는 첫 장면(4-1)과 2-3(4)에 붙임
 - 화면 MD 요약과 원본이 다른 곳: 없음
 - 원본 케이스와 디스크립션이 다른 곳: 없음
 
@@ -288,9 +289,14 @@ started: 2026-11-30
 | C18 | [+More] · CURECA 전체 구동 상태 · Event 표기 · [Unlock] 블록에 공통 UX 참고 없음(L 4-1 · 5-2는 COMM-3-a) | [More] (3-1 · 5-1 · 6-1 · 7-1)에 COMM-5-c, 장비 통합 상태(4)에 COMM-5-j, Event 표기(T 5-2 · L 5-3)에 COMM-5-v, [Door Control](L 5-2)에 COMM-5-c를 적음 (Common UX 컴포넌트로 그린 요소) |  | TI-DAS · LI-DAS #3-1 · #4 · #5-1 · #5-2 · #5-3 · #6-1 · #7-1 | 3단계 공통 3-3 「Common UX를 적용한 영역은 공통 UX 참고」 | O | - | 맞음 (Common UX, 2026-12-01) |
 | C19 | 부족 리스트 시약 이름 BB TUB, WB1 TUB, WB2 TUB, WB3 TUB, EB TUB | BB Tub, WB1 Tub, WB2 Tub, WB3 Tub, EB Tub (`consumables.csv` UI 표기) | BB TUB → BB Tub · WB1 TUB → WB1 Tub · WB2 TUB → WB2 Tub · WB3 TUB → WB3 Tub · EB TUB → EB Tub | TI-DAS · LI-DAS #6 | glossary/consumables.csv (3단계 용어 점검) | O | O | 맞음 (2026-12-01) |
 | C20 | #1 값이 0일 때 · 리셋 직후 표기 정의 없음 | 집계된 검체가 없으면 0 노출 | | TI-DAS · LI-DAS #1 | Q3의 답 | O | O | 맞음 (2026-12-01) |
+| C21 | 구동 컨트롤러의 초기화 · 중단 흐름은 기획 프레임 밖 Dashboard Info · 구동 프로세스 섹션(흐름도)에만 있음 | LI-DAS/Case에 Case 2 「구동 컨트롤러 프로세스」를 더함: 2-1 초기화(구동 컨트롤러 → Confirm_013 → 초기화 진행 Popup → Alert_021) · 2-2 중단(구동 컨트롤러 → Confirm_014 → 중단 진행 Popup → Alert_023) · 2-3 Run 완료(Alert_022), 4 · 4-1에 케이스 참고 | 없음 → Not Initialized · Initialization in Progress · Please wait while the system is being initialized. · Run(Test) is being stopped · System is stopping. Please wait. (진행 Popup은 카탈로그에 없어 기존 흐름도 글자) | LI-DAS #4 · #4-1, 케이스 Case 2 | 검토 질의 1 | L 단독 | - | 맞음 (2026-12-01, 요청자 질의대로) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
+
+| 번호 | 받은 날 | 출처 (요청자 · 고객 UX 검토 · 고객 UI 검토) | 질의 | 관련된 곳 (CID · 디스크립션 번호) | 처리 | 처리한 날 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-01 | 요청자 | Dashboard Info(구동 컨트롤러 · 구동 프로세스)를 케이스 형태로, 구동 컨트롤러 프로세스 케이스 하나로 넣어 그림 | LI-DAS #4 · #4-1 | 고침 (C21) | 2026-12-01 |
 
 ## 언어셋
 <!-- 4단계 절차 4번. 틀은 flow/4-revise-verify.md "언어셋 틀" -->
