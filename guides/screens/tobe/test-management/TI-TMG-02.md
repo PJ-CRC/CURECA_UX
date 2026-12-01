@@ -149,7 +149,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 검사 단계별 현재 배치에서 검사 완료한 검사단위 Sample 수 및 백분율 누적 수치 노출
 - 특정 검사 단계에서 Failed된 검사가 있을 경우 다음 단계의 백분율 계산 시 분모에서 제외
 
-### Case 2. 장비 미구동 시 데이터 표출 예시
+### Case 2. 장비 미구동 시 데이터 노출 예시
 
 - 디스크립션 번호 : 1
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
