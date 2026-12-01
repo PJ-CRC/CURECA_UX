@@ -42,18 +42,16 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 **1  검색 영역**
 - 정의
-  - 입력 및 선택 후 [Search] 버튼 클릭 시, 해당되는 값 노출
+  - 입력 및 선택 후 [Search] 버튼 클릭 시, 해당되는 Event 노출
 - Event ID, Code(Text Input)
-  - 정확히 일치하는 값만 노출
+  - 기능 : 입력값과 Event ID 또는 Code가 정확히 일치하는 Event 검색
+  - Default : 빈 값
 - Type(Dropdown)
   - Default : All
   - 드롭다운 리스트 항목 : All, Instrument, Inventory, Sample, System
-  - 정렬 기준 : 위에 적힌 순서대로 노출
 - Module(Dropdown)
-  - Module 유형으로 검색하는 필터
   - Default : All
   - 드롭다운 리스트 항목 : All, Sample Storage, Consumable Storage, Sample Pre-treatment, High-throughput Extraction, Flexible Extraction, PCR Setup, Plate Sealing, Universal PCR
-  - 정렬 기준 : 위에 적힌 순서대로 노출
 - Level(Dropdown)
   - Default : All
   - 드롭다운 리스트 항목 : All, Error, Warning
@@ -61,17 +59,17 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Default : All
   - 드롭다운 리스트 항목 : All, Open, Closed
 - 기간 검색(Period)
-  - Default : 시작일-7일 전 ~ 종료일-Today
-  - 오늘 기준 미래일자는 선택 불가
-  - 기간 선택 정책 : 최대 1년
+  - Default : 최근 7일 (오늘 포함)
+  - 오늘 이후 날짜 선택 불가
+  - 최대 선택 기간 : 1년
 - [Reset] 버튼
-  - 클릭 시, 모두 Default 값으로 초기화
-- 공통 UX 참고 : COMM-5-p, COMM-5-d
+  - 클릭 시, 모든 검색 조건 Default 값으로 초기화
+- 공통 UX 참고 : COMM-5-p, COMM-5-h, COMM-5-d
 
 **2  목록 요약**
 - 노출 항목
-  - Items : 목록에 노출된 총 Event 개수 노출
-  - Open : 목록에 노출된 전체 리스트에서 Status가 Open인 Event 개수의 합 노출
+  - Items : 검색 조건에 해당하는 전체 Event 개수 (모든 페이지 합계)
+  - Open : 그중 Status가 Open인 Event 개수
 - 정책 참고 : POL-EVT-001
 
 **3  목록**
@@ -89,11 +87,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Occurred Date/Time : Event 발생 일시 / 표기 : YYYY-MM-DD hh:mm
   - Status : Open, Closed
 - 동작
-  - 한 페이지에 9 노출 개수 Dropdown에서 선택한 개수만큼 노출
-  - 최초 진입 시, 상단 기간 검색의 Default 기간에 맞춰 오늘 기준 7일 전까지의 데이터만 노출
-  - 텍스트는 1줄까지만 노출 / 데이터 값이 영역을 초과할 경우 '…'으로 노출
-  - '…' 노출 영역에 마우스 오버 시 전체 데이터(추가 정보)를 Tooltip으로 노출
-  - 검색 조건과 일치한 항목이 없을 경우, 'No results found.' 노출
+  - 행 클릭 시, 해당 Event의 Event Detail로 전환 : TI-EVT-01-P
+  - 한 페이지에 (9) 노출 개수 Dropdown에서 선택한 개수만큼 노출
+  - 검색 조건과 일치하는 Event가 없을 경우, 'No results found.' 노출
 - 공통 UX 참고 : COMM-5-g, COMM-5-r, COMM-5-v
 - 정책 참고 : POL-EVT-001
 
@@ -104,9 +100,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 **6  [Export] 버튼**
 - 동작
-  - 클릭 시, 윈도우 탐색기가 호출되며, 원하는 경로를 지정할 수 있음
-- 대상 범위 : 목록에 노출된 전체 리스트
-- 저장 항목 : Detail에서 제공되는 모든 내용
+  - 클릭 시, .csv 파일 다운로드 (저장 위치는 브라우저 설정에 따름)
+- 대상 범위 : 검색 조건에 해당하는 전체 Event (모든 페이지)
+- 저장 항목 : Event ID, Type, Code, Level, Status, Description, Effect, Recommended Action, Module, Unit, Process, Occurred Date/Time, Resolution Notes, Updated Date/Time, Updated by
 - 형식 : .csv
 - 정책 참고 : POL-COM-006
 
@@ -119,9 +115,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 - 공통 UX 참고 : COMM-5-l
 
 **9  노출 개수 Dropdown**
-- 드롭다운 리스트 항목 : 10 items, 30 items, 50 items, 100 items
 - Default : 10 items
-- 선택 시 해당 개수로 목록 즉시 업데이트
+- 드롭다운 리스트 항목 : 10 items, 30 items, 50 items, 100 items
 - 공통 UX 참고 : COMM-5-g
 
 ## 케이스
