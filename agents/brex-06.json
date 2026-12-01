@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-01T14:39:48+09:00",
+  "reportAt": "2026-12-01T14:40:49+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
@@ -7,8 +7,8 @@
   "version": "0.32.49",
   "alive": true,
   "status": "idle",
-  "msg": "준비 확인 중 (Claude 로그인 · Figma 연결)",
-  "statusAt": "2026-12-01T14:39:42+09:00",
+  "msg": "요청을 기다리는 중",
+  "statusAt": "2026-12-01T14:40:43+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -1049,14 +1049,6 @@
       "what": "PENDING R051 · 강도 medium",
       "resume": false,
       "end": "2026-11-24T14:47:09+09:00",
-      "ok": false,
-      "sec": null
-    },
-    {
-      "at": "2026-11-24T14:40:20+09:00",
-      "what": "PENDING R051 · 강도 medium",
-      "resume": false,
-      "end": "2026-11-24T14:44:54+09:00",
       "ok": false,
       "sec": null
     }
