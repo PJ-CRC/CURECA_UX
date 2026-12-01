@@ -45,7 +45,10 @@
     opts[opts.length - 1] = last;
     var rec = /^추천\s*[:：]\s*([^,，]+)/.exec(note), recT = rec ? rec[1].trim() : '';
     if (rec) note = note.slice(rec[0].length).replace(/^\s*[,，]\s*/, '').trim();
-    var items = opts.map(function(o){ var r = recT && (o.indexOf(recT) >= 0 || recT.indexOf(o.replace(/^지금\s*/, '').slice(0, 6)) >= 0); return { t: o, rec: !!r }; });
+    // 추천은 하나만(2026-12-01): 같은 글 → 없으면 어림으로 맞는 것 가운데 가장 긴 값
+    var hit = -1;
+    if (recT) { opts.forEach(function(o, k){ if (o === recT) hit = k; }); if (hit < 0) opts.forEach(function(o, k){ if ((o.indexOf(recT) >= 0 || recT.indexOf(o.replace(/^지금\s*/, '').slice(0, 6)) >= 0) && (hit < 0 || o.length > opts[hit].length)) hit = k; }); }
+    var items = opts.map(function(o, k){ return { t: o, rec: k === hit }; });
     if (recT && !items.some(function(x){ return x.rec; })) note = '추천: ' + recT + (note ? ', ' + note : '');
     return { q: q, opts: items, note: note };
   }
@@ -64,7 +67,10 @@
     var rt = String(rc || '').replace(/\*\*/g, '').replace(/\s*[(（][^()（）]*[)）]\s*$/, '').trim();
     // 변경 확인(C, 2026-11-27): 「맞음 / 되돌림」은 추천이 없으면 「맞음」을 처음 값으로
     if (!rt && nm[1].charAt(0) === 'C' && !opts.some(function(o){ return /^\*\*/.test(o); }) && opts.indexOf('맞음') >= 0) { rt = '맞음'; var cDef = true; }
-    var items = opts.map(function(o){ var b = /^\*\*(.+)\*\*$/.exec(o), t = b ? b[1].trim() : o; return { t: t, rec: !!b || (!!rt && (rt === t || rt.indexOf(t) === 0 || t.indexOf(rt) === 0)) }; });
+    /* 추천 칸과 맞는 값(2026-12-01): 같은 글이 있으면 그것 하나만. 없을 때만 앞부분이 맞는 값 가운데 가장 긴 것 하나 - 「대상 / 대상 아님」에 추천 「대상」이 둘 다 붙던 것 */
+    var ts = opts.map(function(o){ var b = /^\*\*(.+)\*\*$/.exec(o); return { t: b ? b[1].trim() : o, b: !!b }; }), hit = -1;
+    if (rt) { ts.forEach(function(x, k){ if (x.t === rt) hit = k; }); if (hit < 0) ts.forEach(function(x, k){ if ((rt.indexOf(x.t) === 0 || x.t.indexOf(rt) === 0) && (hit < 0 || x.t.length > ts[hit].t.length)) hit = k; }); }
+    var items = ts.map(function(x, k){ return { t: x.t, rec: x.b || k === hit }; });
     return '<div class="qblk qtd' + (nm[1].charAt(0) === 'C' ? ' qc' : '') + '" data-q="' + nm[1] + '"><ul class="qopt">' + items.map(function(o){ return '<li' + (o.rec ? ' class="rec"' : '') + ' data-v="' + esc(o.t) + '">' + mdInline(o.t) + (o.rec && !cDef ? '<span class="recb">추천</span>' : '') + '</li>'; }).join('') + '</ul></div>';
   }
   /* 「Q1 질문」 줄 아래 「  - 값 (추천)」 · 「  - 값」 줄로 쓴 고를 값(requests.md 「note」 형식): j부터 들여쓰기 ind 이상 글머리표 2 ~ 6줄 */
@@ -92,17 +98,28 @@
     var tb = /^\*\*(.+)\*\*$/.exec(t), t0 = tb ? tb[1] : t;   // 「**[4단계] 질문 대기 — …**」처럼 통째로 굵게 쓴 줄도
     var pre = /^\[([^\]\n]{1,24})\]\s*/.exec(t0), rest = pre ? t0.slice(pre[0].length) : t0, am = MD_ACT.exec(rest);
     if (am) return '<p><b class="tag act">' + (pre ? esc(pre[1]) + ' · ' : '') + esc(am[0].replace(/\s+$/, '')) + '</b> ' + mdInline(rest.slice(am[0].length).replace(/^\s+/, '')) + '</p>';
+    // Q 번호를 앞에 내어 쓰는 것은 고를 값이 있는 질문(qBlk)만(2026-12-01): 「[한 일] Q1 답을 받음」처럼 질문을 가리키는 줄까지 「Q1.」로 내어 쓰면 아래 질문 대기 Q1과 헷갈렸다 - 그런 줄은 글 그대로
     var q = /^([A-Z]{1,2}\d{1,3}[.:]?|\d{1,2}\))\s+(.+)$/.exec(t);
+    if (q && /^Q/.test(q[1]) && !qSec) q = null;   // 질문 칸([질문 대기] · 「답해 주실 것」 등 머리표 아래)에서는 고를 값이 없어도 질문이니 내어 쓴다
     if (q) return '<p class="hang"><b class="no">' + esc(mdNo(q[1])) + '</b>' + mdInline(q[2]) + '</p>';
     return '<p>' + mdInline(t) + '</p>';
   }
+  /* qSec: 지금 줄이 질문 칸 아래인지 - 줄 맨 앞 [머리표] · 통째 굵은 줄 · # 제목 · 「질문 대기 …」로 여는 줄이 칸을 바꾼다 */
+  var qSec = false;
+  function secOf(t){
+    var m = /^(?:#{1,4}\s+)?\**\s*(?:\[([^\]\n]{1,40})\]|(질문 대기|변경 확인|확인 필요|요청자 확인|사용자 확인 목록|결정할 것))/.exec(t);
+    if (!m) { var b = /^\*\*([^*]+)\*\*:?$/.exec(t) || /^#{1,4}\s+(.+)$/.exec(t); return b ? /질문|답해|답할|물을/.test(b[1]) : null; }
+    return /질문|답해|답할|물을/.test(m[1] || m[2] || '');
+  }
   function mdView(src){
+    qSec = false;
     var L = String(src || '').replace(/\r/g, '').split('\n'), html = '', para = [], lists = [], i = 0;
     function endPara(){ if (para.length) { html += para.map(mdLine).join(''); para = []; } }
     function endLists(d){ while (lists.length > d) { html += '</li></' + lists.pop().t + '>'; } }
     function endAll(){ endPara(); endLists(0); }
     for (; i < L.length; i++) {
       var l = L[i], t = l.trim();
+      if (!/^\s/.test(l)) { var sc = secOf(t); if (sc !== null) { endPara(); qSec = sc; } }
       if (!t) { endAll(); continue; }
       var hm = /^(#{1,4})\s+(.+)$/.exec(t);
       if (hm) { endAll(); html += '<p class="mh"><b>' + mdInline(hm[2].replace(/\*\*/g, '')) + '</b></p>'; continue; }
@@ -134,7 +151,9 @@
         endLists(d);
         if (lists.length === d && lists[d - 1].t !== tag) endLists(d - 1);
         // 「- Q1 …」 · 「- C3 …」처럼 번호로 시작하는 항목은 글머리표 대신 번호를 앞에 두고 내어 쓴다
-        var qn = /^([A-Z]{1,2}\d{1,3}[.:]?)\s+(.+)$/.exec(lm[3]), qq2 = qn && /^Q/.test(qn[1]) ? mdQ(qn[2]) : null, ql2 = qn && !qq2 && /^Q/.test(qn[1]) ? qLook(L, i + 1, lm[1].replace(/\t/g, '  ').length + 1) : null, liO = qq2 || ql2 ? '<li class="qli">' : qn ? '<li class="qn">' : '<li>';
+        var qn = /^([A-Z]{1,2}\d{1,3}[.:]?)\s+(.+)$/.exec(lm[3]), qq2 = qn && /^Q/.test(qn[1]) ? mdQ(qn[2]) : null, ql2 = qn && !qq2 && /^Q/.test(qn[1]) ? qLook(L, i + 1, lm[1].replace(/\t/g, '  ').length + 1) : null;
+        if (qn && !qq2 && !ql2 && /^Q/.test(qn[1]) && !qSec) qn = null;   // 고를 값 없는 「- Q1 …」은 질문이 아니라 질문을 가리키는 줄 - 번호를 내어 쓰지 않고 보통 글머리표(위 mdLine과 같은 까닭)
+        var liO = qq2 || ql2 ? '<li class="qli">' : qn ? '<li class="qn">' : '<li>';
         if (lists.length === d) html += '</li>' + liO;
         else { html += '<' + tag + '>' + liO; lists.push({ t: tag }); }
         var body = qn ? qn[2] : lm[3], sl = mdSlash(body);

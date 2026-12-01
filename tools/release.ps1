@@ -102,14 +102,14 @@ if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Force $OutDir | Ou
 $top = 'UX_AI_TEST_Workbench'
 foreach ($os in 'Windows', 'Mac') {
   $mac = $os -eq 'Mac'
-  $zip = Join-Path $OutDir "UX_AI_TEST_Workbench_v${Version}_$os.zip"
+  $zipFile = Join-Path $OutDir "UX_AI_TEST_Workbench_v${Version}_$os.zip"
   $items = @($list | Where-Object { -not ($mac -and ($_ -like '*.bat' -or $_ -like '*.ps1')) })
   $extra = @{}
   if ($mac) { $extra['.claude\launch.json'] = $macLaunch }
   # 이 버전이 이미 적용됐다고 적어 둔다(첫 실행 때 다시 받지 않게)
   if ($sha) { $extra['workbench\.update.json'] = $Utf8.GetBytes(([ordered]@{ checkedAt = ''; ok = $true; message = '설치한 버전'; version = $Version; appliedSha = $sha; appliedAt = ''; from = ''; to = '' } | ConvertTo-Json)) }
-  if (Test-Path $zip) { Remove-Item $zip -Force }
-  $fs = [IO.File]::Open($zip, 'Create'); $za = New-Object IO.Compression.ZipArchive($fs, [IO.Compression.ZipArchiveMode]::Create)
+  if (Test-Path $zipFile) { Remove-Item $zipFile -Force }
+  $fs = [IO.File]::Open($zipFile, 'Create'); $za = New-Object IO.Compression.ZipArchive($fs, [IO.Compression.ZipArchiveMode]::Create)
   $names = $items + @($extra.Keys | Where-Object { $items -notcontains $_ })
   foreach ($rel in $names) {
     $e = $za.CreateEntry($top + '/' + ($rel -replace '\\', '/'), [IO.Compression.CompressionLevel]::Optimal)
@@ -122,7 +122,7 @@ foreach ($os in 'Windows', 'Mac') {
   }
   $za.Dispose(); $fs.Dispose()
   # 중앙 디렉터리 고치기: 맥에서 풀 때 실행 권한이 남도록 version made by = Unix(3), 파일 모드(일반 644, 실행 755)
-  $b = [IO.File]::ReadAllBytes($zip)
+  $b = [IO.File]::ReadAllBytes($zipFile)
   $eocd = -1; for ($i = $b.Length - 22; $i -ge 0; $i--) { if ($b[$i] -eq 0x50 -and $b[$i + 1] -eq 0x4b -and $b[$i + 2] -eq 5 -and $b[$i + 3] -eq 6) { $eocd = $i; break } }
   $count = [BitConverter]::ToUInt16($b, $eocd + 10); $p = [int][BitConverter]::ToUInt32($b, $eocd + 16)
   for ($k = 0; $k -lt $count; $k++) {
@@ -133,6 +133,6 @@ foreach ($os in 'Windows', 'Mac') {
     $attr = [BitConverter]::GetBytes([uint32]($mode * 65536)); for ($j = 0; $j -lt 4; $j++) { $b[$p + 38 + $j] = $attr[$j] }
     $p += 46 + $nlen + $xlen + $clen
   }
-  [IO.File]::WriteAllBytes($zip, $b)
-  Write-Host ("  {0}: 파일 {1}개, {2:N1} MB" -f (Split-Path $zip -Leaf), $count, ((Get-Item $zip).Length / 1MB))
+  [IO.File]::WriteAllBytes($zipFile, $b)
+  Write-Host ("  {0}: 파일 {1}개, {2:N1} MB" -f (Split-Path $zipFile -Leaf), $count, ((Get-Item $zipFile).Length / 1MB))
 }

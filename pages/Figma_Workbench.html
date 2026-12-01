@@ -560,25 +560,25 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
 .req .ask .af input{flex:1;min-width:0;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
 .req .ask .af button{padding:5px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer}
 /* 질문마다 골라 한 번에 답하기: 고를 값을 누르면 고름(.sel), 아래 줄의 버튼으로 한 번에 보낸다 */
-.req.qpick .qblk .qopt{list-style:none;margin-left:2.2em;padding-left:0}
-.req.qpick .qblk .qopt>li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:4px 10px 4px 28px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink-2);font-weight:500;cursor:pointer;position:relative}
-.req.qpick .qblk .qopt>li::before{content:"";position:absolute;left:10px;top:50%;width:10px;height:10px;margin-top:-6px;border:1.5px solid var(--ink-3);border-radius:50%}
+/* 고를 값 모양은 줄로 쓴 질문 · 표로 쓴 질문이 같다(2026-12-01): 글자 13px · 칸 높이 · 동그라미 · 추천 표시. 다른 것은 폭뿐 - 줄은 글 길이(최소 200px), 표는 칸 폭 */
+.req.qpick .qblk .qopt{list-style:none;margin:6px 0 0 2.2em;padding-left:0}
+.req.qpick .qblk .qopt>li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;box-sizing:border-box;width:fit-content;min-width:200px;max-width:100%;min-height:30px;margin:0;padding:4px 10px 4px 27px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink-2);font-size:13px;line-height:1.4;font-weight:500;cursor:pointer;position:relative}
+.req.qpick .qblk .qopt>li .recb{flex:none;margin-left:0}
+.req.qpick .qblk .qopt>li .qsub{flex-basis:100%}
+.req.qpick .qblk .qopt>li::before{content:"";position:absolute;left:10px;top:15px;width:10px;height:10px;margin-top:-6px;border:1.5px solid var(--ink-3);border-radius:50%}
 .req.qpick .qblk .qopt>li:hover{border-color:var(--ink-3);color:var(--ink)}
 .req.qpick .qblk .qopt>li.sel{border-color:var(--accent);color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
 .req.qpick .qblk .qopt>li.sel::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
 .req.qpick .qblk .qopt>li+li{margin-top:5px}
 .req.qpick .qblk.qtd .qopt{margin:0;padding:0}
-.req.qpick .qblk.qtd .qopt>li{flex-wrap:nowrap;width:auto;padding:3px 8px 3px 24px;font-size:12.5px;line-height:1.35}
-.req.qpick .qblk.qtd .qopt>li .recb{flex:none}
-.req.qpick .md td:has(>.qtd){min-width:230px}
+.req.qpick .qblk.qtd .qopt>li{width:auto;min-width:0}
+.req.qpick .md td:has(>.qtd){min-width:220px}
 .req.qpick .md td:has(>.qtd.qc){min-width:0;width:1%}
 .req.qpick .qblk.qc .qopt>li{white-space:nowrap}
-.req.qpick .qblk .qin{display:block;box-sizing:border-box;width:100%;max-width:340px;margin-top:5px;padding:4px 9px;border:1px dashed var(--line-2);border-radius:8px;background:var(--surface);font-size:12.5px;color:var(--ink)}
+.req.qpick .qblk .qin{display:block;box-sizing:border-box;width:100%;max-width:340px;min-height:30px;margin-top:5px;padding:4px 10px;border:1px dashed var(--line-2);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
 .req.qpick .qblk:not(.qtd) .qin{margin-left:2.2em;max-width:min(340px,calc(100% - 2.2em))}
 .req.qpick .qblk .qin:focus{outline:none;border-style:solid;border-color:var(--ink-3)}
 .req.qpick .qblk .qin.on{border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
-.req.qpick .qblk.qtd .qopt>li::before{left:8px}
-.req.qpick .qblk.qtd .qopt>li+li{margin-top:4px}
 .req .ask .qpk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px dashed color-mix(in srgb,var(--warn) 38%,transparent);font-size:12.5px;color:var(--ink-2)}
 .req .ask .qpk span{flex:1;min-width:180px}
 .req .ask .qpk b{color:var(--ink)}
