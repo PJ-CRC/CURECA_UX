@@ -215,7 +215,9 @@ async function fillJobs() {
       log('컴포넌트 채우기 처리 중…');
       let r; const t0 = Date.now(), sec = () => Math.round((Date.now() - t0) / 100) / 10;   // 걸린 시간(2026-11-27): 느릴 때 Figma 쪽인지 받기 쪽인지 가리려고
       try { r = await call('fill', { job: { groups: j.groups || [] } }); }
-      catch (e) { await post({ status: '실패', note: '플러그인 오류(만든 것은 지움, ' + sec() + '초): ' + (e.message || e) }); log('컴포넌트 채우기 실패'); continue; }
+      catch (e) {   // 지운 수 · 남은 수는 플러그인 코드가 오류 글에 붙인다(2026-12-01). 안 붙었으면 되돌리기 전에 난 오류라 남은 노드를 확인해야 한다
+        const m = String(e.message || e);
+        await post({ status: '실패', note: '플러그인 오류(' + sec() + '초): ' + m + (/만든 노드/.test(m) ? '' : ' — 만든 노드를 지웠는지 모릅니다. 남은 노드가 있는지 확인하세요') }); log('컴포넌트 채우기 실패'); continue; }
       const pr = r.problems || [], over = pr.filter(p => p.kind === '넘침').length, hit = pr.filter(p => p.kind === '겹침').length, fo = pr.filter(p => p.kind === '글꼴').length;
       const rf = (r.groups || []).reduce((a, g) => a + (g.refont ? g.refont.changed : 0), 0);
       await post({ status: '완료', result: { made: r.made, removed: r.removed, groups: r.groups, problems: pr, sec: sec(), hidden: document.hidden },

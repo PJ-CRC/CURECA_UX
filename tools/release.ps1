@@ -1,16 +1,17 @@
 ﻿# 배포 · 설치 파일 만들기 (관리자 PC, 윈도우)
 #   powershell -ExecutionPolicy Bypass -File tools\release.ps1 -Version 0.1.0 [-Publish]
-#  - VERSION을 고치고, 프로그램 파일 목록으로 설치용 압축 2개를 만든다: dist\UX_AI_TEST_Workbench_v{버전}_Windows.zip · _Mac.zip
+#  - VERSION을 고치고, -Zip이면(또는 -Publish 없이 돌리면) 프로그램 파일 목록으로 설치용 압축 2개를 만든다: dist\UX_AI_TEST_Workbench_v{버전}_Windows.zip · _Mac.zip
+#    2026-11-30부터 배포(-Publish) 때는 압축을 만들지 않는다. 새 사람에게 줄 압축이 필요할 때만 -Zip을 붙인다(요청 시)
 #  - -Publish: 같은 파일을 workbench/git_remote.txt 저장소의 release 브랜치에 올리고 태그 v{버전}을 단다(.release 작업 폴더 사용).
 #    모든 작업자 PC가 다음 실행 때 이 버전으로 자동 업데이트한다(workbench/update.ps1 · update.sh). 사용자가 「배포」를 요청할 때만 쓴다
 #  - 압축에는 이 버전이 이미 적용됐다고 적어 둬(workbench/.update.json) 새로 설치한 PC가 처음 실행할 때 다시 받지 않는다
 #  - 개인 데이터는 빈 상태로 넣는다(수정 요청 목록). 작업 이력(.history) · 설정은 넣지 않는다
-#  - 올리는 곳: 기본은 git_remote.txt. -Remote로 다른 저장소에 올릴 수 있다(저장소를 옮길 때 옛 저장소에 마지막 배포). -NoZip이면 압축은 만들지 않는다
+#  - 올리는 곳: 기본은 git_remote.txt. -Remote로 다른 저장소에 올릴 수 있다(저장소를 옮길 때 옛 저장소에 마지막 배포). -NoZip이면 압축은 만들지 않는다(-Publish만이면 기본으로 만들지 않음)
 #  - PJ-CRC/CURECA_UX는 이 PC의 Deploy key(~/.ssh/config의 Host github-uxai)로 올린다. release · 태그는 보호 규칙(Rulesets)이 있어 Deploy key만 올릴 수 있다
 #  - 원격에 release가 없으면(새 저장소) 예전 이력 없이 새로 시작한다
 #  - 순서: develop에 커밋 · 푸시한 코드로만 배포한다. -Publish는 ① 커밋 안 한 변경이 없고 ② VERSION이 배포 버전과 같고(커밋돼 있어야 함)
 #    ③ 지금 브랜치가 원격보다 앞서 있지 않을 때만 진행한다(아니면 멈춘다). -Publish 없이(압축만) 돌리면 VERSION을 고친다
-param([Parameter(Mandatory = $true)][string]$Version, [switch]$Publish, [string]$OutDir = '', [string]$Remote = '', [switch]$NoZip)
+param([Parameter(Mandatory = $true)][string]$Version, [switch]$Publish, [string]$OutDir = '', [string]$Remote = '', [switch]$NoZip, [switch]$Zip)
 $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "버전 형식: 0.1.0 (받은 값: $Version)" }
 $Src = Split-Path $PSScriptRoot -Parent
@@ -96,7 +97,7 @@ if ($Publish) {
 }
 
 # ── 설치용 압축 (윈도우 · 맥) ──
-if ($NoZip) { return }
+if ($NoZip -or ($Publish -and -not $Zip)) { Write-Host '  설치 압축은 만들지 않았습니다(필요하면 -Zip).'; return }
 if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Force $OutDir | Out-Null }
 $top = 'UX_AI_TEST_Workbench'
 foreach ($os in 'Windows', 'Mac') {

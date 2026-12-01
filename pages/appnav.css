@@ -258,7 +258,7 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .md code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--surface-2);color:var(--ink);overflow-wrap:anywhere}
 .md .mt{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
 .md table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums}
-.md th,.md td{padding:5px 8px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.md th,.md td{padding:5px 8px;text-align:left;vertical-align:top;border-top:1px solid var(--line);overflow-wrap:break-word}   /* .md의 anywhere를 표 칸에서 끔: anywhere는 칸 최소 너비를 글자 하나로 잡아 좁은 칸(번호 「Q16」)이 「Q1 / 6」으로 깨졌다(2026-12-01). break-word는 단어를 지키고 칸을 넘을 때만 끊는다 */
 .md tr:first-child>th,.md tr:first-child>td{border-top:0}
 .md th{font-weight:700;color:var(--ink);background:var(--surface-2);white-space:nowrap}
 .md td+td,.md th+th{border-left:1px solid var(--line)}

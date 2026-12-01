@@ -40,6 +40,13 @@ const KEEP_MIN = 55, KEEP_MAX = 700000;
 // 사용 한도가 거의 찼을 때(2026-11-18): 처리는 막지 않고 알리기만 한다. WARN_PCT 이상이면 Claude에게 「끊길 수 있으니 화면마다 중간 저장」을 알리고,
 //  처리 중 상태 글(시작 안내)과 기록에 사용량을 붙인다 — 중간에 한도에 걸려도 한 일이 남게(R041: 14분 일하고 결과 없이 끝남)
 const WARN_PCT = 80;
+// 사용량이 높을 때 새 세션은 묻고 시작(2026-12-01, 서보경 운영 결정 · R003): 5시간 HOLD_5H% · 주간 HOLD_WEEK% 이상에서 새 세션을 띄워야 하면
+//  띄우기 전에 Workbench에 「Claude 사용량 경고」 알럿(그 차례마다 한 번)을 띄우고 사람이 고르게 한다. [지금 시작](.usage_go)이면 띄우고,
+//  [기다림](.usage_wait) · 답이 없으면(HOLD_ASK_MIN분) 그 차례의 요청은 「보류」 · 작업은 「실패」로 빼고 감시는 다음 요청을 계속 받는다(자동으로 다시 하지 않음).
+//  뺀 것이 있는 창이 초기화되거나 사용량이 내려가면(계정을 바꿈) Workbench가 「다시 요청할 수 있습니다」를 한 번 알린다. 이어 가는 세션(같은 세션에 답 · 이어서 계속)은 해당 없음.
+//  새 세션은 처음 몇 분 규칙 · 작업 기록을 다시 읽어(13만 ~ 21만 토큰) 남은 한도를 먼저 먹었다(R003 81%에서 시작 → 10분 만에 한도)
+const HOLD_5H = 80, HOLD_WEEK = 90;
+const HOLD = path.join(WB, '.usage_hold.json'), GO = path.join(WB, '.usage_go'), WAIT = path.join(WB, '.usage_wait'), HOLD_ASK_MIN = 10;
 const exists = (f) => { try { fs.accessSync(f); return true; } catch (e) { return false; } };
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch (e) { return null; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -186,6 +193,17 @@ function usageNow() {
   const u = readJson(path.join(WB, '.plan_usage.json')); const w = u && Array.isArray(u.windows) ? u.windows : [];
   let top = null;
   for (const x of w) { const r = T(x.resetsAt); if (r && r <= Date.now()) continue; const p = Number(x.percentUsed) || 0; if (!top || p > top.pct) top = { pct: p, label: /^Weekly/.test(x.label) ? '주간' : '5시간', resetsAt: r }; }
+  return top;
+}
+// 새 세션을 미룰 사용량 창: 기준 넘은 창 중 초기화가 가장 늦은 것(초기화 시각을 모르는 창은 기다릴 수 없어 뺀다)
+function holdNeed() {
+  const u = readJson(path.join(WB, '.plan_usage.json')); const w = u && Array.isArray(u.windows) ? u.windows : [];
+  let top = null;
+  for (const x of w) {
+    const r = T(x.resetsAt), wk = /^Weekly/.test(x.label), p = Number(x.percentUsed) || 0;
+    if (!r || r <= Date.now() || p < (wk ? HOLD_WEEK : HOLD_5H) || p >= 100) continue;   // 100%는 아래 「이미 한도가 찼으면」이 쉰다
+    if (!top || r > top.resetsAt) top = { pct: p, label: wk ? '주간' : '5시간', resetsAt: r };
+  }
   return top;
 }
 const hmOf = (t) => { const d = new Date(t), same = d.toDateString() === new Date().toDateString(); return (same ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ') + d.toTimeString().slice(0, 5); };
@@ -496,6 +514,53 @@ function limitUntil(t) {
   return Math.max(d.getTime(), Date.now()) + 60000;
 }
 
+// 사용량이 높으면 새 세션 전에 사람에게 묻는다(위 HOLD_5H). true = 이번 차례는 띄우지 않음(보류 · 실패로 뺌, 또는 중지), false = 띄움
+const holdPut = (o) => { try { fs.writeFileSync(HOLD, JSON.stringify(Object.assign({}, readJson(HOLD) || {}, o)), 'utf8'); } catch (e) {} };
+async function holdAside(ids, u) {
+  const rq = ((readJson(path.join(WB, 'edit_requests.json')) || {}).items || []).filter(Boolean), jb = ((readJson(path.join(WB, 'jobs.json')) || {}).items || []).filter(Boolean);
+  const done = [];
+  for (const id of ids) {
+    const isR = /^R\d+$/.test(id), x = (isR ? rq : jb).find((i) => i.id === id), was = String((x && x.note) || '').trim();
+    const body = { action: 'update', id, status: isR ? '보류' : '실패', by: 'Claude', note: `Claude ${u.label} 사용량이 ${u.pct}%라 처리하지 않았습니다(${hmOf(u.resetsAt)} 초기화). 사용량이 초기화된 뒤 다시 요청하세요.` + (was ? `\n\n(앞 note: ${was.slice(0, 600)})` : '') };
+    try {
+      const r = await fetch(`http://127.0.0.1:${PORT}/api/${isR ? 'requests' : 'jobs'}`, { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify(body) });
+      if (r.ok) done.push(id); else log(`사용량 경고 — ${id} 빼기 실패: ${r.status} ${(await r.text()).slice(0, 160)}`);
+    } catch (e) { log(`사용량 경고 — ${id} 빼기 실패: ${e.message}`); }
+  }
+  return done;
+}
+// 뺀 것이 있는 창이 초기화되었거나 사용량이 내려갔으면 「다시 요청할 수 있음」으로(main이 바퀴마다 부름)
+function holdResumeCheck() {
+  const h = readJson(HOLD); if (!h || h.phase !== 'aside') return;
+  const r = T(h.resetsAt), n = holdNeed();
+  if ((r && Date.now() >= r) || !n) { holdPut({ phase: 'resumed', resumedAt: now() }); log('사용량 초기화(또는 내려감) — 뺀 요청을 다시 요청할 수 있음: ' + (h.aside || []).join(', ')); }
+}
+async function usageGate(out) {
+  const u = holdNeed(); if (!u) return false;
+  const ids = out.match(/\b[RJ]\d{3,}\b/g) || [], hm = hmOf(u.resetsAt), id = u.label + '@' + u.resetsAt + '#' + Date.now();
+  const old = readJson(HOLD) || {}, sameWin = old.win === u.label + '@' + u.resetsAt && old.phase !== 'resumed';
+  try { fs.rmSync(GO, { force: true }); fs.rmSync(WAIT, { force: true }); } catch (e) {}
+  holdPut({ id, win: u.label + '@' + u.resetsAt, phase: 'hold', label: u.label, pct: u.pct, resetsAt: new Date(u.resetsAt).toISOString(), hm, ids, at: now(), aside: sameWin ? (old.aside || []) : [] });
+  save('limit', `Claude ${u.label} 사용량 ${u.pct}%(${hm} 초기화) — Workbench에서 지금 시작할지 고르기를 기다리는 중: ${ids.join(', ')}`);
+  log(`사용량 ${u.label} ${u.pct}% — 새 세션 전에 물음: ${out.split('\n')[0]}`);
+  const until = Date.now() + HOLD_ASK_MIN * 60000;
+  let pick = 'none';
+  while (Date.now() < until) {
+    if (exists(STOP) || exists(RENEW)) { holdPut({ phase: sameWin && (old.aside || []).length ? 'aside' : 'idle' }); return true; }   // 중지 · 로그인 창은 main이 처리
+    if (exists(GO)) { pick = 'go'; break; }
+    if (exists(WAIT)) { pick = 'wait'; break; }
+    await sleep(3000); save(null, null);
+  }
+  try { fs.rmSync(GO, { force: true }); fs.rmSync(WAIT, { force: true }); } catch (e) {}
+  if (pick === 'go') { holdPut({ phase: 'go', goAt: now() }); log('사용량이 높지만 사람이 [지금 시작] — 새 세션을 띄움'); return false; }
+  const put = await holdAside(ids, u), h = readJson(HOLD) || {};
+  holdPut({ phase: 'aside', aside: (h.aside || []).concat(put.filter((x) => (h.aside || []).indexOf(x) < 0)), asideAt: now() });
+  save('idle', `Claude 사용량이 높아 ${put.join(', ') || '요청'}을(를) 처리하지 않았습니다(${pick === 'wait' ? '기다림' : '답 없음'}) — 다른 요청을 기다리는 중`);
+  log(`사용량 경고 — ${pick === 'wait' ? '[기다림]' : HOLD_ASK_MIN + '분 동안 답 없음'}: ${put.join(', ')} 뺌`);
+  return true;
+}
+
+
 async function main() {
   if (!(await single())) process.exit(0);
   // (예전 에이전트 표시도 함께) 다른 에이전트가 이미 돌고 있으면(상태 150초 이내 · 프로세스 살아 있음) 끝낸다
@@ -530,6 +595,7 @@ async function main() {
     save(null, null);
     // 처리 중이 아닐 때 남은 멈춤 표시(이미 끝났거나 다른 세션이 처리하던 요청)는 지운다 — 다음에 같은 ID를 다시 진행할 때 잘못 끊지 않게
     if (exists(CANCEL)) { try { fs.rmSync(CANCEL, { force: true }); } catch (e) {} }
+    holdResumeCheck();
     const out = await watch(60000);
     if (!out) continue;
     // 이미 한도가 찼으면 띄우지 않는다(2026-11-25): 감시를 다시 켠 직후 등, 마지막으로 읽은 사용량이 100%이고 초기화 전이면
@@ -555,6 +621,7 @@ async function main() {
     if (S && S.keep) { if (onlyAnswers(out, S.keep) && S.model === model && S.effort === effort) resume = true; else await stopSession('다른 요청이 와서 새 세션'); }
     if (S && (S.model !== model || S.effort !== effort)) await stopSession('모델 · 강도가 달라 새 세션');
     const cont = resume && S && S.cont; if (S) { S.keep = null; S.cont = false; }
+    if (!S && await usageGate(out)) continue;
     if (!S) startSession(model, effort);
     if (!S) { save('error', 'Claude 세션을 띄우지 못했습니다. 기록: workbench/.agent.log'); await sleep(30000); continue; }
     S.turnIds = out.match(/\b[RJ]\d{3,}\b/g) || [];
