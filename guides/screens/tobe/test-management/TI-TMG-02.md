@@ -216,7 +216,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | STAT | 화면 2-2 · 3-2 | |
 | Completed | 화면 2-2 · 2-3 · 3-2 · 3-3 | |
 | Failed | 화면 2-2 · 2-3 · 3-2 · 3-3 | |
-| Not Tested | 화면 2-2 · 3-2 · 케이스 Case 1 · 2 · 4 | |
+| Not Tested | 화면 2-2 · 3-2 · 케이스 Case 1 · 2 · 3 · 4 | |
 | Sample Preparation | 화면 2-3 · 3-3 | |
 | Nucleic Acid Extraction | 화면 2-3 · 3-3 | |
 | PCR Setup | 화면 2-3 · 3-3 | |
