@@ -1,6 +1,6 @@
 ---
 cid: TI-TMG-01-P
-pair_cid: 
+pair_cid:
 tl_relation: 단독
 title: Resend Results to LIS
 path: Test Management > Test Order > Resend
@@ -8,115 +8,135 @@ type: Popup
 version: 2.1.17
 date: 2026.11.13
 author: 정다예
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
-source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+client_mode: [] # L-IOS 화면만
+user_type: [Service, Admin, User]
+policies: [POL-SMP-002]
+basis:
+basis_versions:
+source: tobe
+figma:
 ---
 # TI-TMG-01-P Resend Results to LIS
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
+- T/L 차이: T-IOS 단독 Popup (IA에 L 짝 없음)
+- 호출하는 화면: Confirm_031 (5 [Resend All]), Alert_047 (5 · 6), [TI-TMG-01] Test Order (6 Alert_047 [OK] 뒤 리스트 갱신)
+- 호출되는 곳: [TI-TMG-01] Test Order 4 [Resend Results]
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
-
-**0  ○○ 화면**
+**0  재전송 대상 선택 Popup**
 - 정의
-  - 내용
-- 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+  - LIS 결과 전송에 실패한 항목을 선택하여 재전송하는 Popup
+- 노출 조건
+  - TI-TMG-01 <span style="color:red">[Resend Results]</span> 버튼 클릭 시
+- 리스트 대상
+  - TI-TMG-01 리스트의 현재 조회 조건 AND Status가 Completed AND LIS Transmission이 Failed인 항목 전체
+  - 조회 조건이 없을 경우(Default), Status가 Completed이고 LIS Transmission이 Failed인 항목 전체
+  - Popup 내 별도 조회 기능 없음
+- <span style="color:red">User Type : Service, Admin, User</span>
 
-**1  ○○ 영역**
-- 정의
-  - 내용
-- 공통 UX 참고 : 
+**1  Popup 문구**
+- 고정 타이틀 및 상세 문구 노출
+  - 타이틀 : Resend Results to LIS
+  - 내용 : The test results below failed to send to the LIS. Select the results to resend.
+- 재전송 대상이 없을 경우 리스트 영역 문구 노출
+  - No failed results to resend.
 
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
-- 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
+**2  재전송 대상 리스트**
+- Items : 재전송 대상 전체 건수
+- Sample ID
+  - T-IOS에서 수신되는 Sample ID 정보
+- Product
+  - T-IOS에서 수신되는 검사 항목 정보
+  - 하나의 검사 항목 단위 정보 노출
+- Sample Type
+  - T-IOS에서 수신되는 Sample 타입 정보
+- Order Date
+  - LIS 접수 일자 정보
+  - 표기 : YYYY-MM-DD
+- Start Date/Time
+  - <span style="color:red">Prep 시스템에서 Sample Barcode를 읽은 시점</span>
+- End Date/Time
+  - L-IOS가 <span style="color:red">D.A PC</span>(결과처리 시스템)로부터 검사 결과를 받은 시점
+- 정렬 : End Date/Time 기준 최신순
+- 정렬 가능한 컬럼 항목 : 없음
+- 공통 UX 참고 : COMM-5-g
+- 정책 참고 : POL-SMP-002
 
-**2  ○○ 리스트**
-- 정의 : 
-- 정렬
-  - Default : 
-- 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
-- 동작
-  - 내용
-- 공통 UX 참고 : 
+**2-1  노출 개수(Dropdown)**
+- Items 옆 단위 보기 UI
+  - 10 / 30 / 50 / 100 Items
+- Default : 10 Items
+- 선택 시 해당 개수로 즉시 갱신, 1페이지로 이동
+- 공통 UX 참고 : COMM-5-g
 
-**3  [버튼 이름] 버튼**
-- 정의
-  - 내용
-- 활성화 조건
-  - 내용
-- 동작
-  - 내용
-- 정책 참고 : 
+**2-2  Checkbox**
+- 개별 선택 : 행 Checkbox 선택/해제
+- 헤더 Checkbox : 현재 페이지 전체 선택, 재선택 시 해제
+- 일부 선택 시 헤더 Checkbox Indeterminate 상태
+- Default : 전체 미선택
+- 공통 UX 참고 : COMM-5-q
+
+**3  페이지네이션**
+- 유형 : Type 1 Number
+- 공통 UX 참고 : COMM-5-l
+
+**4  [Cancel] 버튼**
+- 클릭 시, 재전송 없이 Popup 닫힘
+
+**5  [Resend All] 버튼**
+- 리스트 대상 전체 항목(모든 페이지) 재전송
+- 체크박스 선택 여부와 무관
+- Default : 활성화 (재전송 대상이 없을 경우 비활성화)
+- 클릭 시, Confirm 노출 : Confirm_031
+  - [Resend] 선택 시 → 전체 항목 LIS로 재전송 요청 & Alert 노출 : Alert_047
+  - [Cancel] 선택 시 → Confirm 닫힘, 재전송하지 않음
+
+**6  [Resend Selected] 버튼**
+- 선택한 항목만 재전송
+- Default : 비활성화
+- 활성화 조건 : 1건 이상 선택된 경우
+- 클릭 시, 선택 항목 LIS로 재전송 요청 & Alert 노출 : Alert_047
+  - Alert_047 [OK] 선택 시 → Alert 및 TI-TMG-01-P 닫힘, TI-TMG-01 리스트 갱신
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 공통 5 "케이스 화면", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다.
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
-
-### Case 1. 제목
-
-- 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
-
-#### 1-1. 조건
-
-- 설명
+없음
 
 ## Alert · Confirm · Toast
 
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 공통 1의 4, 케이스 3의 Toast는 flow/3-design-case3.md 3-2). Toast는 버튼 동작을 `-`로 둡니다. -->
-
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
+| 5 | Confirm | Confirm_031 | [Resend All] 선택 시 | Resend 선택 시 → 전체 항목 LIS로 재전송 요청 & Alert_047 노출 / Cancel 선택 시 → 변경 없음 |
+| 5 | Alert | Alert_047 | Confirm_031에서 [Resend] 선택 시 | OK 선택 시 → Alert 닫힘 & TI-TMG-01 리스트 갱신 |
+| 6 | Alert | Alert_047 | [Resend Selected] 선택 시 | OK 선택 시 → Alert 닫힘 & TI-TMG-01 리스트 갱신 |
 
 ## 화면 예시 글자
 
-<!-- 그릴 때 화면에 넣는 예시 값. 상태값 · 단위 · 품목 · 수치는 기준데이터(`glossary/`의 csv) · 정책 기준. 기준이 없으면 만들지 않고 "질문 대기"에 올립니다.
-     디스크립션 번호는 그 요소의 디스크립션 번호. 번호가 없는 요소는 `-`.
-     목록 · 표는 한 페이지 최대 노출 개수만큼 행을 채웁니다. 줄였으면 이유를 적습니다.
-     목록 · 표의 여러 행, 케이스 조각의 값, 지어 쓴 값을 적는 법은 flow/3-design.md 공통 1의 5. -->
-
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| 2 | Items | 98 | 기존 원본 (TI-TMG-01-P `3543:102056`) |
+| 2 | 리스트 행 | 기존 원본 10행 그대로 (Sample ID · Product · Sample Type · Order Date · Start Date/Time · End Date/Time) | 기존 원본 (TI-TMG-01-P `3543:102056`). Product · Sample Type 값은 `glossary/test-items.csv` · `sample-types.csv`에 있음 |
+| 2-1 | 노출 개수 | 10 Items | 기존 원본 |
+| 3 | 페이지 번호 | 1 ~ 10 | 기존 원본 |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 공통 1의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     글자는 UX가이드 `Common UX 가이드.md` 4장 앞머리 "공통 글자 규칙"(대소문자 · 마침표)을 적용한 표기로 적습니다. 글자는 문구만 적습니다(언어셋 대상은 글자 그 자체). 한 자리에 따로 쓰는 글자가 함께 있으면(영역 이름과 보조 문구 등, 예: `T-IOS Network (Push Mode Only)`) 한 줄로 적지 않고 글자마다 나눠 한 줄씩 적습니다(`T-IOS Network` · `Push Mode Only`). 언어셋 줄과 맞추기 위해서입니다. 라벨 끝의 `:`와, 라벨 뒤에 붙은 값과 그 앞의 `.`를 빼고(`Event Code:` → `Event Code`, `Updated by. {id}` → `Updated by`), Module · Unit · 장비 이름 뒤 번호 `(n)` · `-n`도 뺍니다(`CFX96 (1)` · `CFX96-1` → `CFX96`). 문장 끝 마침표(`No results found.`)는 글자의 일부라 둡니다. 글 안에 값이 들어가는 글(`{n} items`)은 위처럼 `{n}`으로 둡니다.
-     컴포넌트 글 · 값 · 구분자가 한 줄로 이어진 글(예: `10 items of Items 1,112 | Open 20`)은 어느 문구를 적을지 정하지 않았습니다. 이런 글은 정하지 않고 예외 질문(작업 기록 "요청자 확인"에 답을 비운 줄, `flow/README.md` "단계를 지나는 규칙" 9)으로 묻습니다.
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Resend Results to LIS | 화면 1 | |
+| The test results below failed to send to the LIS. Select the results to resend. | 화면 1 | |
+| No failed results to resend. | 디스크립션 1 | |
+| Items | 화면 2 | |
+| {n} Items | 화면 2-1 (n = 10 · 30 · 50 · 100) | |
+| Sample ID | 화면 2 | |
+| Product | 화면 2 | |
+| Sample Type | 화면 2 | |
+| Order Date | 화면 2 | |
+| Start Date/Time | 화면 2 | |
+| End Date/Time | 화면 2 | |
+| Cancel | 화면 4 | |
+| Resend All | 화면 5 | |
+| Resend Selected | 화면 6 | |
