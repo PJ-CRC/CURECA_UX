@@ -60,7 +60,7 @@
 | LID-EVT-032 |  | 사용 | 법인 검토 완료 | T/L | title | Instrument Info | 장비 정보 | Geräteinformationen | Informações do Instrumento | Información del Instrumento | Informazioni Strumento | Informations sur l'instrument |  | Popup 영역 타이틀 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-STN-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | Process | 프로세스 | Prozess | Processo | Proceso | Processo | Processus |  | 테이블 구분 값 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-033 |  | 사용 | 법인 검토 완료 | T/L | title | Notes | 메모 | Anmerkungen | Notas | Notas | Note | Notes |  | Popup 영역 타이틀 | Event History | TI-EVT-01-P / LI-EVT-01-P |
-| LID-EVT-034 |  | 사용 | 법인 검토 완료 | L | txt | Enter action details. | 조치 내용을 입력하십시오. | Maßnahmendetails eingeben | Detalhes da ação | Introduzca los detalles de la acción | Dettagli azione | Détails de l'action |  | 플레이스홀더 | Event History | LI-EVT-01-P |
+| LID-EVT-034 |  | 사용 | 법인 검토 완료 | L | txt | Enter action details | 조치 내용을 입력하십시오. | Maßnahmendetails eingeben | Detalhes da ação | Introduzca los detalles de la acción | Dettagli azione | Détails de l'action |  | 플레이스홀더 | Event History | LI-EVT-01-P |
 | LID-EVT-035 |  | 사용 | AI 번역 | L | txt | {n}/{max} Characters | 0/n자 | {n}/{max} Zeichen | {n}/{max} Caracteres | {n}/{max} Caracteres | {n}/{max} Caratteri | {n}/{max} caractères |  | 최대 글자 수 표기 | Event History | LI-EVT-01-P |
 | LID-EVT-036 |  | 사용 | 법인 검토 완료 | T/L | btn | List | 목록 | Liste | Lista | Lista | Elenco | Liste |  | 목록 이동 버튼 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-STN-021 | ref | 삭제 | 법인 검토 완료 | L | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 메모 취소 버튼 | Event History | LI-EVT-01-P |
