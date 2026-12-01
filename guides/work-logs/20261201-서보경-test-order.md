@@ -75,8 +75,8 @@ started: 2026-12-01
 | --- | --- | --- | --- | --- |
 | 1 | 1. 기능 정의가 안 된 요소: 조회 결과가 없을 때 리스트에 무엇을 보여 주는지 없음 | TI-TMG-01 · LI-TMG-01 #2 | 3단계 | |
 | 2 | 1. 기능 정의가 안 된 요소: Canceled · STAT 열의 표기 값(예: 해당이면 무엇, 아니면 `-`)이 없음 (예시 행은 모두 `-`) | TI-TMG-01 · LI-TMG-01 #2-1 | 3단계 | |
-| 3 | 2. Alert · Confirm 보완 필요 지점: [Import]로 검사 오더를 일괄 등록할 때 다시 묻는 Confirm이 없음 | TI-TMG-01 · LI-TMG-01 #4 | 2단계 (Alert 카탈로그 · 정책 대조) | |
-| 4 | 2. Alert · Confirm 보완 필요 지점: [Resend All]은 Confirm_031을 띄우나 [Resend Selected]는 다시 묻지 않고 바로 재전송함 | TI-TMG-01-P #5 · #6 | 2단계 (Alert 카탈로그 · 정책 대조) | |
+| 3 | 2. Alert · Confirm 보완 필요 지점: [Import]로 검사 오더를 일괄 등록할 때 다시 묻는 Confirm이 없음 | TI-TMG-01 · LI-TMG-01 #4 | 2단계 (Alert 카탈로그 · 정책 대조) | Q1 |
+| 4 | 2. Alert · Confirm 보완 필요 지점: [Resend All]은 Confirm_031을 띄우나 [Resend Selected]는 다시 묻지 않고 바로 재전송함 | TI-TMG-01-P #5 · #6 | 2단계 (Alert 카탈로그 · 정책 대조) | 근거로 풀림 (Alert_047 카탈로그: [Resend Selected] 선택 시 바로 Alert_047, Confirm 없음) |
 | 5 | 5. 대상 화면에서 찾은 고칠 점: `D.A.PC` → `D.A PC` (용어집 표준어, D.A.PC는 쓰지 않는 말) | TI-TMG-01 · LI-TMG-01 #2-1 End Date/Time, TI-TMG-01-P #2 End Date/Time | 3단계 | |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: `Sen Results (LIS)` → `Send Results (LIS)` (오타, 화면 글자는 Send Results (LIS)) | TI-TMG-01 #2-1 | 3단계 | |
 | 7 | 5. 대상 화면에서 찾은 고칠 점: 드롭다운 리스트 항목 쉼표 빠짐 `GI-P Allplex HPV28` → `GI-P, Allplex HPV28`, `Thinprep Surepath` → `Thinprep, Surepath` | TI-TMG-01 · LI-TMG-01 #1-2 · #1-3 | 3단계 | |
