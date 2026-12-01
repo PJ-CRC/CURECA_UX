@@ -251,7 +251,7 @@ started: 2026-11-30
   - 구동 컨트롤러(L): 원본 Round 버튼 2개(123×47) → Square Outlined L(123×48). 원본은 두 버튼 모양이 같았으나 장비 통합 상태 Running이라 [Initialize] Disabled · [Stop] Enabled (POL-EQP-003)
   - [Door Control] 8개(L): 글자가 길어져 버튼 너비 98(원본 75). Sample Storage · Consumable Storage · Sample Pre-treatment 버튼을 -5 · -5 · +9px 옮겨 겹침 없앰(배치 넓힘, 버튼 사이 5px 이상)
   - [Door Control] 8개(L) 배경 (4단계, 2026-12-01): 3단계에서 Square Outlined 기본값(배경 없음)으로 그려 회색 카드 위에서 투명하게 보였음. 원본(3543:7951 등)은 Outlined에 흰 배경을 덮어씀 → 요청자 답대로 원본처럼 흰 배경을 깖. Gray는 Common UX COMM-5-c에서 조회 조건 초기화(Reset) 전용이라 쓰지 않음. 같은 모양인 Instrument LI-INS-01-T [Door Control]은 이번에 고치지 않음
-  - Event 아이콘: 원본 Icon/Alert Error(32) → Interface/Exclamation_Circle_Solid(24)를 원본 가운데에 둠
+  - Event 아이콘: 원본 Icon/Alert Error(32) → Interface/Exclamation_Circle_Solid(24)를 원본 가운데에 둠. 3단계에서 색을 칠하지 않아 검정으로 남았던 것을 4단계(2026-12-01, 요청자 지적)에 Common UX COMM-5-v(Error 빨강 · Warning 주황) · Instrument To-Be(TI-INS-01-T Event Icon (Error) · (Warning))와 같게 원본 색으로 칠함: Error 205/50/50(Flexible Extraction 열) · Warning 237/200/50(High-throughput Extraction 열), 이름 Event Icon (Error) · (Warning). TI · LI 같음
   - Instrument Status 값 열 안 점 · Event 숫자는 따온 표 안의 인스턴스라 원본 컴포넌트 그대로 둠(Instrument Overview To-Be TI-INS-01-T와 같음)
   - Test Status 요약은 원본도 그림이라 그대로 따옴. 그림 안 글자는 화면 표기 글자 표에 넣지 않음
   - 따온 요소의 글 상자가 보이지 않는 묶음 틀(Paragraph · Text 틀)보다 넓은 곳은 원본도 같고, 보이는 칸(카드 · 줄 · 요약 칸) 안이라 고치지 않음
