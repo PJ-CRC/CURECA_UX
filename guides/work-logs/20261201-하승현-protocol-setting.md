@@ -240,12 +240,14 @@ started: 2026-12-01
 | 핵산 프로토콜 | Extraction Protocol | TI-STN-03-02 #2-2 · #3, TI-STN-03-02-01 #1, LI-STN-03-02 #3 | | 2단계 |
 | 디폴트 | Default | TI-STN-03-01 · LI-STN-03-01 #1, TI-STN-03-01-01 #2 · #4, TI-STN-03-01-02-01-V #3, M #3 · #3-1 · #3-2 · #3-3 · #3-4 · #3-5 · #4, TI-STN-03-02-02-M #3 | | 2단계 |
 | 공통 UX | Common UX | TI-STN-03-01 #6, LI-STN-03-01 #5, TI-STN-03-02 #6, LI-STN-03-02 #5 | | 2단계 |
-| 검체 | Sample | TI-STN-03-01-02 · LI-STN-03-01-02 #2, TI-STN-03-01-02-01-V #3, M #1 · #3 · #3-3 · #3-5 | | 2단계 |
+| 검체 | Sample | TI-STN-03-01-02 · LI-STN-03-01-02 #2, TI-STN-03-01-02-01-V #3 · #4, M #1 · #3 · #3-3 · #3-5, LI-STN-03-01-02-01 #2 (3단계 용어 점검에서 V #4 · LI #2 제목 · 화면 예시 글자 「검체 항목 정보」, M #1 · #3 · #3-3에 남은 것을 고침) | | 2단계 |
 | 팝업 | Popup | TI-STN-03-01 #4, TI-STN-03-01-01 #4, TI-STN-03-01-02-01-V #1, M #3-5 · #4 · #5, LI-STN-03-01-02 #5, LI-STN-03-01-02-01 #1 | | 2단계 |
 | Raw_stool · eNAT_stool · Fecal_swab | Raw stool · eNAT stool · Fecal swab | 화면 글자 TI-STN-03-01-02 · LI-STN-03-01-02 목록 · #2, TI-STN-03-01-02-01-V · M · LI-STN-03-01-02-01 Information (C5) | | 2단계 |
 | TIP | Tip | 화면 글자 TI-STN-03-02-02-V · M · LI-STN-03-02-02 Plate 8 Name (C3) | | 2단계 |
 | N/A (Plate 5 · 7 Name) | Not Used | 화면 글자 TI-STN-03-02-02-V · M · LI-STN-03-02-02 Plate 5 · 7 Name (C3) | | 2단계 |
 | Not use | Not Used | 화면 글자 TI-STN-03-02-02-V · M · LI-STN-03-02-02 Plate 5 · 7 Action, M 세부정의 ③ Dropdown (1)Not use (C3) | | 2단계 |
+| 체크박스 | Checkbox | TI-STN-03-01-01 · TI-STN-03-02-01 #2 (C2 반영 글) | | 3단계 |
+| 표시 (보여 준다는 뜻) | 노출 | TI-STN-03-01-02 · LI-STN-03-01-02 #3 Protocol Type 정의 | | 3단계 |
 
 - 화면 글자 LNB 로고 "TIOS" · "LIOS"는 화면 로고라 바꾸지 않음. "Main" · "Console"은 머리말 `client_mode` 값(Main Mode · Console Mode)이라 해당 없음. 새 용어 없음(Not Used는 POL-TST-007에 있음)
 
