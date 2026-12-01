@@ -4,7 +4,7 @@
   "reqId": "R003",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-01T10:38:59+09:00",
+  "at": "2026-12-01T10:44:21+09:00",
   "from": "2026-11-30T19:38:22+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -16,13 +16,13 @@
   "nodeId": "",
   "text": "quick start 옮겨줘\n이전 작업물: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-95160 (Quick Start_asis 페이지)\n(Claude 앱 대화에서 받은 요청을 Workbench 요청으로 등록)",
   "models": {
-    "claude-opus-5-5": 272
+    "claude-opus-5-5": 280
   },
-  "calls": 272,
-  "input": 545,
-  "cacheWrite": 1146698,
-  "cacheRead": 53889433,
-  "output": 247600,
-  "total": 55284276,
-  "usd": 24.9057
+  "calls": 280,
+  "input": 562,
+  "cacheWrite": 1160808,
+  "cacheRead": 55537513,
+  "output": 256580,
+  "total": 56955463,
+  "usd": 25.5278
 }
