@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4347-57288 (UX AI TEST 「Quick Start_tobe(작업중)」 페이지)
 test: false
 basis_start: 2026-11-30 19:40 · history 2076a8540
-basis:
+basis: 2026-12-01 11:00 · history 5b3f55d9b
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-01 10:53
+  policy: CURECA 정책서 @2026-11-30 19:08
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-11-26 03:39
+  common_ux: Common UX (common-ux/comm-index.md) @2026-11-30 19:21
 started: 2026-11-30
 ---
 # 작업 기록: Quick Start 화면을 Quick Start_asis 기준으로 Quick Start_tobe 페이지에 다시 그림
@@ -26,7 +26,7 @@ started: 2026-11-30
 | 1. 시작 · 요건 정의 | 2026-11-30 | 요청자 확인 (2026-11-30) | 겹치는 다른 작업: 없음 (진행 중인 20261130-정다예-run은 menu Run · cids LI-RUN-*로 겹치지 않음. LI-RUN-P를 이 화면이 부름) |
 | 2. 근거 · 분석 | 2026-11-30 | 요청자 확인 (2026-11-30) | 정책 수정 범위 없음, DS-0023 정책서 반영(요청자 요청), Q1 · C1 ~ C14 |
 | 3. 화면 설계 | 2026-11-30 | 기계 검사 통과 (2026-11-30) | LI-QUK 화면 MD · Figma 섹션 4367:6 (기획 프레임 · 케이스 프레임), 질문 대기 Q2 · Q3 · 변경 확인 C15 ~ C20 더함, 카탈로그 Confirm_001 · 002 조건 고침 |
-| 4. 수정 · 확인 | | | |
+| 4. 수정 · 확인 | | | UX 확정 (2026-12-01) · 내부 검토 반영 (요청자 정다예 확정, R003 답 2026-12-01), 기계 검사 통과 (2026-12-01, C22 고친 뒤 한 번 더), 업데이트 메모 「재설계 후 변경 내역」 (fill J215) |
 | 5. 완료 | | | |
 
 이어서 작업할 곳: 4단계 · 사용자 확인 목록 반영함 · 기계 검사 통과 (2026-12-01, Figma 사용자 확인 목록 지움), 요청자 확인 15 답으로 Total Samples · STAT Samples 고침 (C22, 2026-12-01), UX 확정하기로 함 · UI 작업 줄 대상 아님 · 요청자 확인 14 답 받음 (2026-12-01), 절차 3 순서 2 기계 검사 한 번 더 할지(요청자 확인 18) 답 기다림 — 답 뒤 순서 4 ~ 8(UX 확정 기입 · 업데이트 메모) (다시 읽을 곳: 4단계 flow/4-revise-verify.md 절차 2 · 3 · 4 / 작업 기록 "요건 목록" · "변경 확인" · "요청자 확인" · "언어셋")
