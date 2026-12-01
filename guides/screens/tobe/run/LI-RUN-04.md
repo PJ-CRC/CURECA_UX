@@ -66,6 +66,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
     - PCR Setup
     - Plate Sealing
     - Universal PCR
+- 공통 UX 참고 : COMM-5-e
 - 정책 참고 : POL-INV-005
 
 **2-1  카드 제목**
@@ -96,6 +97,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - 하위 항목 : 설계서에 정의된 순서 따라 정렬
 - 노출 조건(항목 또는 카드 전체 해당)
   - <span style="color:red">Waste Bin/Bottle</span>이 1개 이상 존재하는 Module 기준 노출
+- 공통 UX 참고 : COMM-5-e
 - 정책 참고 : POL-INV-005
 
 **3-1  Module 개별 카드**

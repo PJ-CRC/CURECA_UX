@@ -65,6 +65,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - Remaining Qty가 1개 이상 존재하거나 Required Qty가 1개 이상 필요한 경우 노출
   - Remaining Qty 및 Required Qty가 모두 0일 경우 해당 항목(Consumable)은 숨김 처리
   - 카드 영역 내 모든 항목이 미노출 조건일 시 카드가 전체 미노출
+- 공통 UX 참고 : COMM-5-e
 - 정책 참고 : POL-SMP-007, POL-INV-003
 
 **2-1  카드 제목**
@@ -123,6 +124,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - Remaining Qty가 1개 이상 존재하거나 Required Qty가 1개 이상 필요한 경우 노출
   - Remaining Qty 및 Required Qty가 모두 0일 경우 해당 항목(Consumable)은 숨김 처리
   - 카드 영역 내 모든 항목이 미노출 조건일 시 카드가 전체 미노출
+- 공통 UX 참고 : COMM-5-e
 - 정책 참고 : POL-INV-002, POL-INV-003
 
 **3-1  Consumable 개별 카드**
