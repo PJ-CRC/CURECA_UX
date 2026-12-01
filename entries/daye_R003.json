@@ -2,8 +2,8 @@
   "id": "daye_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-01T11:02:09+09:00",
+  "status": "보류",
+  "at": "2026-12-01T11:03:30+09:00",
   "createdAt": "2026-11-30T19:38:14+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "quick start 옮겨줘\n이전 작업물: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-95160 (Quick Start_asis 페이지)\n(Claude 앱 대화에서 받은 요청을 Workbench 요청으로 등록)",
-  "note": "4단계 UX 확정 · 언어셋 정리 마침, 5단계 정보 업데이트 중\n\n작업 기준: basis 2026-11-30 19:40 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 4 ~ 5단계 · 20261130-정다예-quick-start — UX 확정을 기입하고 4단계를 닫은 뒤 5단계 정보 업데이트를 했습니다. 걸린 두 가지만 여쭙니다.\n\n**[4단계]**\n- 기계 검사 한 번 더: 통과 (화면 글자 = 화면 MD, 넘침 · 남은 라벨 없음)\n- UX 확정 (2026-12-01) · basis 2026-12-01 11:00 · history 5b3f55d9b (작업 기록 · 화면 MD 머리말)\n- 업데이트 메모 「재설계 후 변경 내역」 만듦 (회색, 옮겨 온 메모 아래, fill J215 · 넘침 0)\n- 언어셋: 변경 5 (표기 규칙) · 신규 2 (Total Samples · STAT Samples, 이미 있는 LID-RUN-017 · 018), 새로 넣을 줄 없음. UI 확정 해당 없음 (UI 작업 줄 대상 아님) → 4단계 통과\n\n**[5단계 최종 확인 · 정보 업데이트]**\n- CID · IA: 해당 없음 (새 CID · 바뀐 IA 없음)\n- 반영 대기: LI-QUK-R01 ~ R08 · R10 ~ R14 (13개) → 반영 완료 (2026-12-01), closed.md로 옮김. 영향 화면 없음\n- User Type · L-IOS Client Mode: 해당 없음 (표 Quick Start 줄 Service · Admin · User / Main · Console Mode와 화면 MD 같음)\n- 정책: 해당 없음 (DS-0023은 2단계에서 정책서에 반영함)\n- 언어셋 원본: LID-QUK-002 · 003 · 004 · LID-RUN-014 · 042 영어 표기 규칙대로 (run.md 원래 줄 포함), LID-QUK-002 번역 끝 마침표, LID-QUK-001 한국어 「빠른 검사 시작」, 항목 이력 6줄\n  - LID-RUN-014 · 042를 쓰는 LI-RUN-01 · 02 · 02-01 · 03은 tobe 화면 MD가 이미 새 표기(Check Test Protocol · Check Waste Bin/Bottle)라 반영 대기를 만들지 않음\n- 화면 변경 이력: LI-QUK 줄 더함 (버전 -, 재설계 후 변경 내역)\n- 끝난 방식: 반영\n\n**[질문 대기] 답해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- | --- |\n| Q1 | Alert / Confirm 페이지 Confirm 표 Confirm_001 · 002 Case 칸 (요청자 확인 19) | 3단계에서 카탈로그 조건을 고쳤는데 Figma 표 Case 칸이 옛 글입니다. Confirm_001 「Quick Start 진행 중 [X] 선택 시」 → 「Quick Start [Cancel] 선택 시」, Confirm_002 「Run 실행 조건이 만족한 상태에서 [Run Start] 선택 시」 → 「… [Run Start] · [Quick Start] 선택 시」. 5단계는 Menu (CID) 칸만 고치게 되어 있어 여쭙니다 (Menu 칸에는 이미 LI-QUK 있음) | 카탈로그대로 고침 / 그대로 둠 | 카탈로그대로 고침 | 카탈로그대로 고침: 두 줄 Case 칸 글만 바꾸고 표를 frames로 남김 · 그대로 둠: 표는 고치지 않음 |\n| Q2 | 논의 대상 DS-0023 (요청자 확인 20) | 이 작업의 논의 대상 표에 결정으로 있으나 DS-0023의 work는 Run 작업(20261130-정다예-run, 진행 중)이고 상태는 결정입니다. 5단계 마침 점검은 종료를 봅니다 | Run 작업이 닫을 때 종료 / 지금 종료 | Run 작업이 닫을 때 종료 | Run 작업이 닫을 때 종료: 이 작업 표에 「Run 작업 몫」으로 적고 닫음 · 지금 종료: DS-0023을 종료로 바꾸고 반영 줄을 적음 |\n\n규칙 점검: 4단계 절차 3 · 4 · 6, 5단계 절차 1 · 2 지킴 (판단이 필요한 두 가지는 업데이트하지 않고 물음)\n작업 기준: basis 2026-12-01 11:00 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "5단계에서 걸린 두 가지(Q1 Confirm 표 Case 칸 · Q2 DS-0023 종료)를 골라 주세요",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-11-30T19:48:38+09:00",
