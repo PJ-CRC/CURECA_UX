@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261201-142045",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T14:20:45+09:00",
+  "from": "2026-12-01T14:09:41+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Event History와 LIS setting(tobe) 그릴 때, 옛날 node로 사용되서 그린 애들 점검 후 다시 우리 rule대로 다시…",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 34
+  },
+  "calls": 34,
+  "input": 74,
+  "cacheWrite": 158948,
+  "cacheRead": 4576684,
+  "output": 41316,
+  "total": 4777022,
+  "usd": 3.0135
+}
