@@ -273,13 +273,13 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Card/Table (Group/List · Card · Accordion · Table · Tab), 속성은 아래 "속성 쓰는 법"
   - Status 레이어의 아이콘: Icon/Inventory Status, 속성 Status(Sufficient / Low / Insufficient / Full / Almost Full / Available)
   - Fill Level 레이어(2열 자리): Card/Fill Level, 속성 Level(Full / Warning / Normal) · Value
-  - 구분선 레이어: Body 안 Row n(2 ~ 10) 바로 앞의 Divider n · Header Row n (처음에 숨김, 속성 없이 레이어 보이기로 켬)
+  - 구분선 레이어: Body 안 Row n(2 ~ 10) 바로 앞의 Divider n · Header Row n, 속성 Divider n(BOOLEAN, 기본 끔)으로 함께 켬
 - **속성 쓰는 법** (MD에만)
   - Title: 카드 제목. 끌 수 없음(늘 보임). 제목 띠 없이 첫 열 제목 자리에 카드 제목을 두는 카드는 Type 3 Header Table Card
   - Item: 줄 수 (조건 "줄 수 1~10")
   - Button: 연관 정보를 팝업이나 다른 화면으로 이어 볼 때 켜고, 아니면 끔
   - Columns: 열 수 (조건 "열 최대 4개"). 묶음마다 열이 다르면 열이 가장 많은 묶음에 맞추고, 그 열이 없는 묶음은 열 제목 · 값 칸을 비움
-  - 구분선: 한 카드의 줄이 묶음으로 나뉘어야 하면(예: 같은 Consumable이 서로 다른 유형의 Storage에 적재됨) 둘째 묶음부터 그 묶음 첫 줄 Row n 앞의 Divider n과 Header Row n을 켜고, Header Row n에 그 묶음의 열 제목을 씀. Item은 모든 묶음의 줄을 합한 수(조건 "줄 수 1~10")
+  - 구분선: 한 카드의 줄이 묶음으로 나뉘어야 하면(예: 같은 Consumable이 서로 다른 유형의 Storage에 적재됨) 둘째 묶음부터 그 묶음 첫 줄이 Row n이면 속성 Divider n을 켜고(Row n 앞에 구분선과 Header Row n이 생김), Header Row n에 그 묶음의 열 제목을 씀. Item은 모든 묶음의 줄을 합한 수(조건 "줄 수 1~10")
   - Tag: 제목 아래에 태그를 보여 줘야 하면 켜고, 아니면 끔. 컴포넌트 안 Header > Title Group > Tag(Square Text Badge)로, 따로 컴포넌트를 찾지 않음
   - Status: 줄마다 상태 아이콘을 보여 줘야 하면 켜고, 아니면 끔. 컴포넌트 안 각 줄의 Status(Icon/Inventory Status)로, 속성 하나로 모든 줄을 함께 켜고 끔
   - Fill Level · Column 2 Value: 2열 값을 채움 정도(%) 막대로 보여 줘야 하면 Fill Level을 켜고 Column 2 Value를 끔. 아니면 기본값(Fill Level 끔 · Column 2 Value 켬). 속성 하나로 모든 줄을 함께 바꿈
