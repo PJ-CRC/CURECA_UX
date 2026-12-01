@@ -905,44 +905,86 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 
 ## 컴포넌트 키
 
-위 표의 "쓰인 컴포넌트"의 원본을 Common UX 페이지에서 찾을 때 쓰는 키입니다(세트가 있으면 세트 키). 이름이 같은 다른 세트는 괄호로 갈랐습니다. 이 키로 라이브러리에서 가져오지 않고, 같은 파일의 원본에서 인스턴스를 만듭니다(`flow/3-design.md` 공통 3-2).
+Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트가 있으면 세트)의 키입니다. 위 표의 "쓰인 컴포넌트"뿐 아니라 다른 컴포넌트 안에 들어가는 부품 · 아이콘도 모두 둡니다(2026-12-01). ⛔️ 표시(사용 중지) · Mobile · SB-Components (기획 공통)는 두지 않습니다. P-Components에 원본을 더하거나 지우면 이 표도 함께 고칩니다. 이름이 같은 다른 세트는 괄호로 갈랐습니다. 이 키로 라이브러리에서 가져오지 않고, 같은 파일의 원본에서 인스턴스를 만듭니다(`flow/3-design.md` 공통 3-2).
 
 | 컴포넌트 | 키 |
 | --- | --- |
 | Accordion | `ae4a0adea5f75f80f3b72ee3fb3f3472ee79dd0b` |
+| Accordion/Content | `717c6a9c13f67c594a1922625bca715a33888d8f` |
+| Arrow/Chevron_Double_Left | `f59d507aec6e3fd3edce2f8bcdacc2f527aef019` |
+| Arrow/Chevron_Double_Right | `986f496893c84bbdb681fa88d27b7bdfe8931da0` |
+| Arrow/Chevron_Down | `175e5b34b4dd8d162f3ee159042913356c9e8292` |
 | Arrow/Chevron_Left | `8d7dceb9838c040a28d5361afbec16c1b9dc3ba5` |
 | Arrow/Chevron_Right | `70455bc729d0c6f8345cde7fa9ef7dbd26284c63` |
+| Arrow/Chevron_Selector_Vertical | `49307e00b1bece303dcfbdec4dba676007bd594d` |
+| Arrow/Chevron_Up | `9c0a408a0048145c538c63d50111cc6438d24f7a` |
+| Arrow/Expand | `e6a3d720ef17fa41f8f3e50102b29be923322fd9` |
+| Arrow/Refresh | `10ec19c20ac9eed91b2d1861663c61d32a294666` |
 | Basic (Button, COMM-5-c) | `9ea0b33d4641a12fd8df62209369f5e9bc2f32c1` |
 | Basic (Loading, COMM-5-k) | `6a4a108e6d44aa9a8fdac06080d6001a65d39bf2` |
+| Basic List | `5a70fb5004d46a4671e4ab683493eead3c0dafe7` |
 | Breadcrumb | `8a5772d424d32f24412ca67e0b1dcd710acbeab4` |
 | Breadcrumb/Item | `36d1273b8245a35ad24336792b00ea741bb7276c` |
+| Calendar/Date Calendar | `10e426b2d0a8616dc6e8d57dc0497db7407f9858` |
 | Calendar/Day | `1e8b6e43fc59881d4645b77718034dc96466e4f6` |
 | Calendar/Month | `2828f215aa248c797440a0b2ebb22fd3c534236e` |
+| Calendar/Month Calendar | `aa535b32f5a69282b382bcfddb110493c616d408` |
 | Calendar/Picker | `225f94600a663717b069e2f40b855dc31e0d51a9` |
 | Calendar/Years&Month Dropdown | `f9edb852bd7dcb3fca249452dd15218bf06abb5f` |
-| Card/List | `3a694e4feb613a712ce4d8e981863c5ce0c2103a` |
-| Card/Table | `5217076acad310d9d648cd4fb7f09b941eb0813f` |
 | Card/Header Table | `29adbe2e777e88881ee23847666ac7ddd61bda94` |
+| Card/List | `3a694e4feb613a712ce4d8e981863c5ce0c2103a` |
+| Card/List Row | `316751836c73bb317b7e5e9ac320c0adbe51a50a` |
+| Card/Table | `5217076acad310d9d648cd4fb7f09b941eb0813f` |
+| Chart&Graphs/Chart_Bar_01 | `ec874e81d15b01b42c08d46282475281bcd429a9` |
 | Checkbox | `b11004a7813ab287566985ea21292364a80bb8bc` |
+| Checkbox List | `3b0a140c5c68e68e031c0add13212f77905009de` |
 | Chip/Anchor | `6f03918faf50300879d528dc40baadc76f473b4d` |
 | Chip/Filter | `ce6ded290f5581c5ccd806da37ac0db2e2bd1886` |
 | Circle Radio Button | `4620042e5f29952059ff5702fe7064bfe5b80326` |
 | Combine Dropdown | `3e4d1bb3fbc6e4b90cb9ec315c9661a4c416a288` |
+| Date&Time/Calendar_Check_Outlined | `772f66abe70e30984f82be65d338e3240b2a09a5` |
+| Date&Time/Calendar_Outlined | `11bbaafc49ba3301eef64b9164f477e46991ccfc` |
 | Date&Time/Clock_Outlined | `e075b7ce59ab11079300f9e9f3b34e9276b939c4` |
+| Description (Group/Document) | `f20f034f92c7bf03bf1219a655a46a8644abfe0b` |
 | Divider | `e04324303b793434d9dc8bc124f71fe1bd384eb2` |
-| Dropdown (COMM-5-h · 5-g · 5-p) | `0e2100bae31a3476a11f0e03c8fbff56e4185279` |
+| Dot Badge | `b0e6383df6f62abdf9ec4dd3f6b3803c4cf6f9e7` |
 | Dropdown (Calendar, COMM-5-d) | `880c14fa05426887a5d0f00863162fd13bd1a079` |
+| Dropdown (COMM-5-h · 5-g · 5-p) | `0e2100bae31a3476a11f0e03c8fbff56e4185279` |
+| Dropdown/Item | `37285ce72af577df6aa04fca7db821c2fa0f1fc0` |
+| Dropdown/List | `cf0d35226c8e1ec16746df1817693fbd5514000a` |
+| Dummy/Icon | `a15d3250409b44c3d63182151cb6d54d7b71a983` |
+| Dummy/Image | `73465eeac64e02337328a18e9b25024e93f26fa2` |
 | Floating Button | `8f9c01dfae1f64d0cc3b519c07ab07dd62c1df2b` |
 | Frame/Instrument_Status Circle Icon | `72bb4b2157f9b9536f5fb92f61b3efe0b2fdcbdc` |
+| GNB/Connection | `8876db38c02cb2517a873c35080a4d64f13ffee0` |
+| GNB/Event Count | `80d7f7e90cfd180a81e91bbd93a8e29123faa056` |
+| Icon/Chevron | `695a6d71eb656da820e9484063af2e530ceb9056` |
+| Icon/Inventory Status | `1b37a99f1563fb0439e2ea18783e13f1bb55ff01` |
 | Icon/Popup Status | `dcbb5474fb2fe37942962a659632603f64480fe7` |
 | Icon/Profile | `d4ddfa3551586d3dff443bb3d31713e5a0a7bd3a` |
 | Info Box | `0eab1f2f3417e485cd1f813e4b74652629ea0187` |
+| Interface/Alarm_Outlined | `7e8a2e861ed7e4d1da7cec66e27553440d7eab20` |
+| Interface/Check | `6d617bed257273f5d14bbe2e5d9961a7ba65d149` |
+| Interface/Check_Circle_Outlined | `d698de4492a103fa67e6ca323782a205dd5fbed9` |
 | Interface/Close | `92b892c149aef8c3b476254e4ff57f4063379438` |
+| Interface/Close_Circle_Outlined | `af82f1f8c74df11d504be73ee1c64e0a6e8289a4` |
+| Interface/Exclamation_Circle_Outlined | `cf7265ee2bdedf614004186b7e36f7dd9c4a3660` |
 | Interface/Exclamation_Circle_Solid | `ebb738cb4e540acf8fd7a3e65f1cc5ce4cdb7e94` |
 | Interface/Eye_Outlined | `bb5a483a406cb514e8fcc81726a2bde2483aac75` |
 | Interface/Eye_Slash_Outlined | `fd0464230caad6d8305751bb24493da34d80f768` |
+| Interface/Filter_Outlined | `632539ad2ab9cc511900e1fa96e549fcbe8daed3` |
 | Interface/Info_Circle_Outlined | `37be85a09a9969299585be067868ad806b22144b` |
+| Interface/Link_Broken | `29fa95a871d80bfd748e73aa4573fd1f0fecd798` |
+| Interface/MenuBar_Triple | `c2cf364ac110b6c2fc2f6406a1c01e7914ae447c` |
+| Interface/Pencil_Outlined | `07205e43084807c5e2f9a3468e0ba746682be239` |
+| Interface/Plus | `e2de508493bfdc9b59dbc4444ac62f922c52a934` |
+| Interface/Search_Outlined | `c0b396070dec932a5be0c7f7f45d2ed51f7ccea0` |
 | layout/spacing | `df36614559f71deb9914b8815f3573943173297a` |
+| LNB/2 Depth | `68b78e2da5bd9bc9454d15e34dacef4b46fd4a39` |
+| LNB/Action Button | `37c7b306833caf954dc1cb0c2afd3061fb1d77a4` |
+| LNB/Footer | `2287e46894532914111ebe2ed406e98def001e5a` |
+| LNB/Header | `2fa558e8808fe09a60ea9a3f3d9ecc2afecea83b` |
+| LNB/Menu | `67f0466e89f7664989f4919aa74fe87d1b835465` |
 | LNB/Profile | `310f4b7cafb7b9eecd3642e568cc55e910e320c7` |
 | Navigation/GNB | `831d0f846eb9bcb6112a43f70ad281ed638ef49e` |
 | Navigation/LNB | `f98964d44a8633a5a4875dc2bb43b0a9ee87f6b1` |
@@ -956,9 +998,12 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 | Progress Step/Horizontal | `75ae79e5730e2ab252fe97a2ec472bb7417d516c` |
 | Progress Step/Horizontal Item | `c3de8f24594bd2d630dc4167f83744c32fe81df5` |
 | Progress Step/Vertical Item | `5d9bdefc09917efa2610fdacefc653e86f923306` |
+| Sort Icon | `18a469f4a7685742f9fab12083267dc3431157d8` |
 | Square | `d3dd288afeecd522d6b16cd97be5c8573a1a4b11` |
 | Square Checkbox | `ed5d500f80c5663697db56dede8b4a96e58cccc2` |
+| Square Text Badge | `805a8429607a33b8836af8faeb002fa6fd0b8499` |
 | Status Base | `6e7f9b81de8b1d3b1c568ae011285fa1db663fc3` |
+| Status Icon Base | `78f6f7c70bfa071f7007c86f6f8cc5cb76d29110` |
 | Status/Batch | `5641ad266eeb14f10c8946974de64ce0364fec77` |
 | Status/Connection | `c099c34e4ba5d638e0597b9062d76119d909667c` |
 | Status/CURECA | `8e454e74bd5a2c58ddafc7fbad541dc32732d24c` |
@@ -972,10 +1017,12 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 | Status/Plate | `2d59bf78a178c5542228c2dfe4e9dd4da6196986` |
 | Status/Sample | `1351159f43f6ab2b50dba8a5108b25ceff435460` |
 | Status/Waste Bin | `7ab18e0c770022302f05ccb662a1a70c017e6c16` |
-| Status Icon Base | `78f6f7c70bfa071f7007c86f6f8cc5cb76d29110` |
 | Tab/Filled Container | `35a3f90e5d489dabfd24443179b6644638ac3884` |
+| Tab/Filled Container Item | `76fdc87f2bf28da8603966805e1872ac3d1f224c` |
 | Tab/Outline | `4f60022888f91f0f2189c9c6dfa1f8f9944f3448` |
+| Tab/Outline Container | `3405f96853058a5ccc4f050a19f0f923fe729f86` |
 | Tab/Outline Container Item | `91c585cdc037ffed58edf082cb31335df3d348ee` |
+| Tab/Square | `2230b4051e07128dc8c7f0fbaf6a49a3e881a040` |
 | Tab/Underline | `8003460720c4408b28d928dc8b26c228ba380aa5` |
 | Table/Cell | `af373ef5755747af8d4cb243a130a0e07117f04c` |
 | Table/Header Cell | `ac29588c12f6139d862dff690e43989cd5ee7dfd` |
