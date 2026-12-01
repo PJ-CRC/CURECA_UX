@@ -208,6 +208,7 @@ started: 2026-12-01
 | 11 | 2026-12-01 | 1단계 · 절차 5 (질문 6, 묶음 6 다시) | #1에 Initializing(Not Initialized / Ready와 같음) · Stopping(Run Stop 시점 수치에서 멈춤) · Paused(Partial Running / Error와 같음) 줄을 넣을지 | LI-TMG-02-R03 · TI-TMG-02-R05, #1 | | 안대로 넣음 (2026-12-01) |
 | 12 | 2026-12-01 | 1단계 · 절차 5 (질문 7 다시) | 요건 목록 · 흐름대로 진행하고 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 (2026-12-01) |
 | 13 | 2026-12-01 | 2단계 · 절차 6 (예외) | 요청자 답(요청자 확인 9: Completed 등은 검체 상태값, 배치 완료는 End Date/Time으로 판단)이 POL-SMP-004 정의 · `glossary/status-values.csv` "검사 배치 완료 상태"(분류 Batch, 씨젠 상태 정보 261119)와 다름 - 정책 · 기준데이터를 고칠지 | POL-SMP-004 정의 · 규칙 4, `glossary/status-values.csv` | Test Status 화면은 규칙 4대로 배치 완료 상태를 넣지 않고 End Date/Time으로 끝남을 보임 (어느 답이든 같음) | |
+| 14 | 2026-12-01 | 2단계 · 절차 6 (단계 전환) | 3단계(화면 설계)로 넘어갈지 | 요건 1 | | |
 
 ## 이 작업의 논의 대상
 
