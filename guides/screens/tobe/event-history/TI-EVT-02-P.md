@@ -86,6 +86,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 - 동작
   - 클릭 시, 지금 보고 있는 메시지 닫힘
   - 여러 개일 경우, 닫은 메시지는 누적 목록과 (11) 총 개수에서 빠지고 다음 메시지 노출
+  - [Close]를 누르지 않은 메시지는 (12) [< >]로 이동해도 누적 목록에 남음
   - Event Status는 변경되지 않음 (Open 유지)
 - 정책 참고 : POL-EVT-003
 

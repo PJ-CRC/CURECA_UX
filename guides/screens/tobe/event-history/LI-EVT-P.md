@@ -110,7 +110,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 **5  [Mark All as Closed] 버튼**
 - 정의
-  - 지금 검색 조건으로 불러온 목록의 모든 페이지에서 Status가 Open인 Event 전체를 Closed로 변경하는 기능
+  - 지금 검색 조건(Event ID, Code 입력값, 기간, Type, Module, Level, Status)으로 불러온 목록의 모든 페이지에서 Status가 Open인 Event 전체를 Closed로 변경하는 기능
 - 활성화 조건
   - 검색 결과에 Status가 Open인 Event가 1건 이상일 때 활성화
   - L-IOS Client Mode가 Main Mode일 때 활성화
