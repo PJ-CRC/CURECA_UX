@@ -2,8 +2,8 @@
   "id": "daye_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-01T10:18:27+09:00",
+  "status": "보류",
+  "at": "2026-12-01T10:21:32+09:00",
   "createdAt": "2026-11-30T19:38:14+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "quick start 옮겨줘\n이전 작업물: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-95160 (Quick Start_asis 페이지)\n(Claude 앱 대화에서 받은 요청을 Workbench 요청으로 등록)",
-  "note": "C3 답 받음 - 작업 기록 확인 후 이어 진행\n\n작업 기준: basis 2026-11-30 19:40 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 4단계 · 20261130-정다예-quick-start — C3 답을 반영하고 남은 변경 확인을 다시 여쭙니다.\n\n**반영한 것**\n- LI-QUK #2 STAT Sample: Total Sample 중 STAT Storage로 넣은 STAT Sample 수 → Total Sample 중 STAT(응급) 상태인 Sample 수 (Total Sample에 포함됨)\n  - 화면 MD · Figma 디스크립션 고침, C3 사용자 확인 라벨 · 목록 항목 지움 (변경 확인 9 → 8)\n  - 정책서 POL-SMP-008 정의(STAT Sample = 응급 Sample)와 맞음, 정책 변경 아님\n\n**[질문 대기] 변경 확인 — 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 근거 | 고를 것 |\n| --- | --- | --- | --- | --- | --- |\n| C9 | LI-QUK #6 Waste Bin/Bottle 상태 | Full 적재율 100%, Almost Full 70% 이상, Available 70% 미만 | Available · Almost Full은 Fill Level 계산값, Full은 만재 센서가 감지한 때(센서가 없으면 계산값 100%). 센서가 감지하지 않으면 100% 이상이어도 Almost Full | POL-INV-005 | **맞음** / 되돌림 |\n| C11 | LI-QUK #7 [Cancel] | [Cancel] → Confirm_001 (카탈로그 조건 「Quick Start 진행 중 [X] 선택 시」) | 화면 그대로, 카탈로그 Confirm_001 조건을 「Quick Start [Cancel] 선택 시」로 맞춤 | 반영 대기 LI-QUK-R10, POL-SMP-007 | **맞음** / 되돌림 |\n| C14 | LI-QUK #3 · #4 · #6 · #8 | 재고 · Waste Bin/Bottle 상태에 따라 [Quick Start]가 되는지 없음 | 재고 상태(Insufficient, Low) · Waste Bin/Bottle 상태(Full, Almost Full)와 관계없이 [Quick Start]를 누를 수 있음. 부족 · 가득 찬 항목은 그것을 쓰는 단계에서 Error | POL-SMP-007 규칙 4 · 7 | **맞음** / 되돌림 |\n| C18 | LI-QUK #4-1 안내 문구 상자 | 직접 그린 틀 (연한 청록 바탕 · 테두리) | Common UX Info Box로 그림 (바탕 · 테두리 색 바뀜) | Common UX COMM-5-i | **맞음** / 되돌림 |\n| C19 | LI-QUK Case 1 로딩 표시 | ⛔️ Item_Loading (청록) | Common UX Basic (Loading) Circular Indicator로 그림 (색 바뀜) | Common UX COMM-5-k | **맞음** / 되돌림 |\n\n규칙 점검: 4단계 절차 1 「답을 받는 대로 고침」 · 「해결 시 처리」 지킴 (기계 검사는 남은 변경 확인을 모두 받은 뒤)\n작업 기준: basis 2026-11-30 19:40 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "남은 변경 확인 C9 · C11 · C14 · C18 · C19가 맞는지 골라 주세요",
+    "options": [
+      {
+        "label": "모두 맞음"
+      },
+      {
+        "label": "추천대로 진행"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-11-30T19:48:38+09:00",
