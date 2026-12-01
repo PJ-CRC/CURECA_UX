@@ -15,8 +15,8 @@
     "docs/claude/dev.md",
     "docs/claude/requests-flow.md"
   ],
-  "status": "열림",
-  "reply": "",
-  "doneAt": "",
-  "doneBy": ""
+  "status": "반영함",
+  "reply": "막지 않고 묻는 방식으로 반영했습니다. 새 세션을 띄워야 하는데 5시간 80% · 주간 90% 이상이면 감시가 띄우지 않고 기다리며, Workbench 모든 화면에 알럿을 한 사용량 창에 한 번 띄웁니다([지금 시작] / [○시까지 기다림]). [지금 시작]이면 바로 띄우고 그 창에서는 다시 묻지 않습니다. 초기화되거나 사용량이 내려가면(계정을 바꿈) 다시 받고 「사용량이 초기화되었습니다」를 한 번 알립니다. 이어 가는 세션(같은 세션에 답 · 이어서 계속)은 해당 없음. 주간 기준은 요청과 달리 90%(사용자 결정). 파일: node/agent.js(HOLD_5H · HOLD_WEEK · usageGate), node/server/api.js(/api/agent/hold), pages/appnav.js, docs/claude/dev.md · requests-flow.md. 다음 배포부터 퍼집니다.",
+  "doneAt": "2026-12-01T09:31:53+09:00",
+  "doneBy": "최고관리자"
 }
