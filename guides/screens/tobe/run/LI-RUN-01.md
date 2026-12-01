@@ -20,7 +20,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 - T/L 차이: L-IOS 단독 화면 (IA에 T 짝 없음). Run Preparation Step 1
 - 호출하는 화면: [LI-RUN-02] 또는 [LI-RUN-02-01] (7 [Next]), Confirm_001 (0 · 6 [Cancel]), Alert_001 (0)
-- 호출되는 곳: LNB > [Run], Dashboard > [Run], Run Status > [Run] (0 진입 방법)
+- 호출되는 곳: LNB > [Run] (0 진입 방법, DS-0030)
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
@@ -34,8 +34,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - <span style="color:red">Run Preparation 진행 중 Trolley 도킹 해제 및 STAT Storage 장착 해제 시</span> Alert 노출 : Alert_001
 - 진입 방법
   - LNB > [<span style="color:red">Run</span>] 버튼 선택 시 진입
-  - Dashboard > [<span style="color:red">Run</span>] 버튼 선택 시 진입
-  - Run Status > [<span style="color:red">Run</span>] 버튼 선택 시 진입
+  - <span style="color:red">~~Dashboard > [Run] 버튼 선택 시 진입~~</span>
+  - <span style="color:red">~~Run Status > [Run] 버튼 선택 시 진입~~</span>
   - <span style="color:red">[Run] 버튼 선택 시 Run 실행 조건을 만족하지 않으면 Popup 노출 : LI-RUN-P</span>
 - User Type : Service, Admin, User
 - L-IOS Client Mode : Main Mode, Console Mode

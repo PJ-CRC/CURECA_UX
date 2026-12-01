@@ -3,7 +3,7 @@ cid: LI-RUN-P
 pair_cid:
 tl_relation: 단독   # 동일 | 권한 차이 | 기능 추가 | 단독
 title: Run Notification
-path: LNB > Run / Dashboard > Run
+path: LNB > Run
 type: Popup          # Page | Popup | Tab
 version: 2.1.17
 date: 2026.11.13
@@ -20,7 +20,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 - T/L 차이: L-IOS 단독 화면 (IA에 T 짝 없음)
 - 호출하는 화면: 없음 (7 [OK] · 8 [X]는 Popup을 닫고 기존 화면 유지)
-- 호출되는 곳: LNB > [Run], Dashboard > [Run], Quick Start
+- 호출되는 곳: LNB > [Run], Quick Start (DS-0030)
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
