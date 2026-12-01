@@ -215,9 +215,9 @@ started: 2026-11-30
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | 영역 타이틀 화면 글자 「Check waste bin/bottle」의 표기 (반영 대기 LI-QUK-R08은 Waste Bin/Bottle, IA · LI-RUN-04 단계 이름은 「Check waste bin/bottle」 그대로) | LI-QUK #6 | | L 단독 | |
-| Q2 | 상태별 항목 수를 눌러 상세로 갈 수 있는지와 수가 0일 때 표기 (기존 원본 · 정책서 · Common UX · 같은 메뉴에 없음, 뒤 단계용 1) | LI-QUK #3 · #4 · #6 | | L 단독 | |
-| Q3 | Card/Table에 맞는 Variant가 없어 Item=1, Columns=3로 그림 (기존 카드의 상태별 열 제목 색 · 제목 띠 체크 아이콘 없음) | LI-QUK #3 · #6 | | L 단독 | |
+| Q1 | 영역 타이틀 화면 글자 「Check waste bin/bottle」의 표기 (반영 대기 LI-QUK-R08은 Waste Bin/Bottle, IA · LI-RUN-04 단계 이름은 「Check waste bin/bottle」 그대로) | LI-QUK #6 | | L 단독 | 2026-12-01 · 「Check Waste Bin/Bottle」로 정함 (지금 그린 대로, 요청 R003 Q16 「이렇게 반영해줘」). 화면 바뀌지 않음 |
+| Q2 | 상태별 항목 수를 눌러 상세로 갈 수 있는지와 수가 0일 때 표기 (기존 원본 · 정책서 · Common UX · 같은 메뉴에 없음, 뒤 단계용 1) | LI-QUK #3 · #4 · #6 | | L 단독 | 2026-12-01 · 항목 수를 눌러 상세로 가는 기능 없음, 영역이 노출되는 한 0일 때도 0 표기 (요청 R003 Q17) → C21 |
+| Q3 | Card/Table에 맞는 Variant가 없어 Item=1, Columns=3로 그림 (기존 카드의 상태별 열 제목 색 · 제목 띠 체크 아이콘 없음) | LI-QUK #3 · #6 | | L 단독 | 2026-12-01 · Check Reagent Stock 영역과 같은 모양으로 (Check Consumables Stock 영역 포함) (요청 R003 Q18) → C20 되돌림 |
 
 ## 변경 확인
 <!-- 사용자 확인 목록의 변경 확인이자 이 작업으로 화면에서 바뀐 요소의 목록. 원본은 이 표(화면 MD에는 두지 않음). 2단계 · 3단계가 앞의 여덟 칸으로 줄을 만들고(오타 · 표기만 고친 줄은 3단계가 "확인한 날 · 답"에 `맞음 (오타, 날짜)`, Common UX · 기존 화면대로 설명을 더한 줄은 `맞음 (Common UX, 날짜)` · `맞음 (기존 화면, 날짜)`, 반영 대기 값을 그대로 쓴 줄은 3단계 마침 점검이 `맞음 (기계 검사, 날짜)`를 적음, reference-rules/description.md 5절), 4단계가 나머지 줄의 "확인한 날 · 답"을 채우고 답 · 검토 질의로 바뀐 줄을 더함. 번호 C1 · C2 …는 질문 대기와 같은 방식. "바꿔 그린 것"은 한 줄 요약, 근거는 괄호, 접두어 없음. "업데이트 메모"는 줄을 만들 때 채움: 보이는 것 · 동작 · 조건이 바뀌었거나 요소가 더해지거나 빠졌으면 O, 문서 정리(말투 · 용어 · 오타 · 번호 · 패널의 화면 정보)면 -(reference-rules/description.md 5절 "업데이트 메모"). "화면 표기 글자 (기존 → 새)"는 화면에 보이는 영어 글자가 바뀐 줄만 문구로 그대로 적음(`Statue → Status`, 새로 넣은 글자 `없음 → No results found.`, 지운 글자 `OPEN → 없음`). 여러 글자가 바뀌면 ` · `로 모두 적고 「등」으로 묶지 않음. 디스크립션 설명 글만 바뀐 줄은 비움. 4단계 언어셋이 이 칸으로 이번에 바뀐 글자를 가림(flow/4-revise-verify.md 절차 4). 줄은 지우지 않음 -->
@@ -242,7 +242,7 @@ started: 2026-11-30
 | C16 | Popup 유형 · 참고 줄 없음 | 0에 Popup 유형(Basic Popup, 하단 [Cancel] · [Quick Start] 버튼), Common UX로 그린 요소에 공통 UX 참고(COMM-5-m(1/4) · COMM-5-e · COMM-5-i · COMM-5-c), 영역마다 정책 참고 줄을 더함. 기존 COMM-4-a → COMM-4-a(4/4) · (3/4) | | LI-QUK #0 · #2 ~ #8 | Common UX COMM-5-m(1/4) · 5-e · 5-i · 5-c, `reference-rules/description.md` 3절 "Common UX가 화면에 맡긴 것" | L 단독 | - | 맞음 (Common UX, 2026-11-30) |
 | C17 | 로딩 중 모습 설명 없음 (기존 케이스 화면에만 있음) | 0 동작에 로딩 중 Spinner · Sample 수 '-' · [Quick Start] 비활성화, 8 활성화 조건에 로딩 중 비활성화, 케이스 참고 줄을 더함 | | LI-QUK #0 · #8, Case 1 | Common UX COMM-5-k Type 1 Spinner, 기존 원본 케이스 (뒤 단계용 4) | L 단독 | - | 맞음 (Common UX, 2026-11-30) |
 | C18 | 4-1 안내 문구 상자 (직접 그린 틀, 연한 청록 바탕 · 테두리) | Common UX Info Box로 그림 (바탕 · 테두리 색 바뀜) | | LI-QUK #4-1 | Common UX COMM-5-i (`flow/3-design-case3.md` 공통 3-3 표 ①) | L 단독 | O | |
-| C20 | Consumable · Waste Bin/Bottle 상태 카드 (청록 제목 띠 · 체크 아이콘 · 상태별 열 제목 색, 650×152) | Common UX Card/Table(Item=1, Columns=3)로 그림 (제목 띠 · 열 제목 색 · 체크 아이콘 없어짐, 높이 109) | | LI-QUK #3 · #6 | Common UX COMM-5-e Type 2 Table Card (`flow/3-design-case3.md` 공통 3-3 표 ①, 마침 점검 14) | L 단독 | O | |
+| C20 | Consumable · Waste Bin/Bottle 상태 카드 (청록 제목 띠 · 체크 아이콘 · 상태별 열 제목 색, 650×152) | Common UX Card/Table(Item=1, Columns=3)로 그림 (제목 띠 · 열 제목 색 · 체크 아이콘 없어짐, 높이 109) | | LI-QUK #3 · #6 | Common UX COMM-5-e Type 2 Table Card (`flow/3-design-case3.md` 공통 3-3 표 ①, 마침 점검 14) | L 단독 | O | 되돌림 (2026-12-01, Q3의 답 — 기존 카드를 따옴 4404:501 · 4404:550, #3 · #6 `공통 UX 참고`의 COMM-5-e 지움) |
 | C19 | Case 1 로딩 표시 (⛔️ Item_Loading, 청록) | Common UX Basic (Loading) Circular Indicator로 그림 (색 바뀜) | | LI-QUK #0 · Case 1-1 | Common UX COMM-5-k Type 1 Spinner | L 단독 | O | |
 
 ## 검토 질의
