@@ -1,0 +1,12 @@
+{
+  "rev": "20261201-153533_daye",
+  "by": "Claude",
+  "at": "2026-12-01T15:35:33+09:00",
+  "note": "3-design 공통 3-2 · 마침 점검 7: Style처럼 쓰임을 가르는 Variant는 comm-index 그 Type의 정의 · 가르는 법을 따름 (기존 화면 모양이 아님)",
+  "base": "20261201-144019_daye",
+  "pc": "DAYE",
+  "req": "Common UX 컴포넌트로 바꿀 때 Style을 기존 화면대로 둔 일(Run [Refresh] · [Item Details])이 다시 생기지 않게, Common UX 기준을 가리키는 줄 추가 - 작업 기록 20261130-정다예-run 대화, 정다예 (2026-12-01)",
+  "jobId": "",
+  "file": "../flow/3-design.md",
+  "orig": true
+}
