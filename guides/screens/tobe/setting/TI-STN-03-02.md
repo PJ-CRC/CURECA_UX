@@ -14,7 +14,7 @@ policies: [POL-TST-006]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-15
 ---
 # TI-STN-03-02 Extraction Protocol
 
