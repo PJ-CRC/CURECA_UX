@@ -189,12 +189,23 @@ started: 2026-12-01
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| TI-TMG-01 / LI-TMG-01 | 3 | 1 | | | |
-| TI-TMG-01-P / - (짝 없음) | 3 | 1 | | | |
+| TI-TMG-01 / LI-TMG-01 | 3 | 1 | [TI-TMG-01](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4531-31587) · [LI-TMG-01](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4531-31593) | [TI-TMG-01](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4537-28970) · [LI-TMG-01](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4585-3023) | 작업 중 · [TI-TMG-01/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4539-1049) · [LI-TMG-01/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4588-2486) |
+| TI-TMG-01-P / - (짝 없음) | 3 | 1 | [TI-TMG-01-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4531-31588) | [TI-TMG-01-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4537-29882) | 작업 중 · 케이스 없음 |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (바탕 도형) | 화면 콘텐츠 바탕 | TI-TMG-01 · LI-TMG-01 #0 | 기존 화면에서 따옴 | 1701×983 · r0 · 도형 1 · 글 0 · 인스턴스 0 (TI y 48 · LI y 49, 원본 Rectangle 39592584) | [TI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4537-28971) · [LI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4585-3024) |
+| 검색 영역 바탕 (영역 틀) | 검색 조건 묶음 바탕 | TI-TMG-01 · LI-TMG-01 #1 | 기존 화면에서 따옴 | TI 1639×120 · LI 1639×68 · r0 · 도형 1 (원본 Rectangle 39592585) | [TI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4537-28972) |
+| 목록 영역 바탕 · 목록 상단 줄 (영역 틀) | 리스트 · 요약 줄 바탕 | TI-TMG-01 · LI-TMG-01 #2 | 기존 화면에서 따옴 | 바탕 TI 1639×706 · LI 1639×746, 상단 줄 1639×56 · r0 · 도형 0 · 글 0 (원본 table/row-base 틀) | [TI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4537-29220) |
+| Items (건수 글) | 조회 건수 표시 | TI-TMG-01 · LI-TMG-01 #2 | 기존 화면에서 따옴 | 75×20 · r0 · 도형 0 · 글 2 · 인스턴스 0 (원본 Frame 77) | [TI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4537-29265) |
+| 검사 오더 정보 요약 (요약 줄 틀) | Total Samples · STAT · Total Products 표시 | TI-TMG-01 · LI-TMG-01 #3 | 기존 화면에서 따옴 | 402×40 · r8 · 1줄 × 3칸 · 도형 2 · 글 6 · 인스턴스 0 (원본 Title 프레임) | [TI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4537-29268) |
+| Canceled Only · STAT Only 글 (Checkbox 옆 글) | Checkbox 이름 | TI-TMG-01 #1-7 · #1-8, LI-TMG-01 #1-6 · #1-7 | 기존 화면에서 따옴 (Checkbox 컴포넌트에 글 칸 없음) | 105×20 · 74×20 · 글 1씩 | [TI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4537-29195) |
+| Product Tag (원격 라이브러리 Tag Status) | 검사 항목 약어 칩 | TI-TMG-01 · LI-TMG-01 #2-1 Product, TI-TMG-01-P #2 | 기존 화면에서 따옴 (원본과 같은 컴포넌트, Common UX에 없음) | 칩 1개 · 글 1 · 행마다 1 (10행) | [TI 목록](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4537-29340) |
+| STAT 점 (원격 라이브러리 Frame/Instrument_Status) | 응급 Sample 표시 | TI-TMG-01 · LI-TMG-01 #2-1 STAT | 기존 화면에서 따옴 (원본과 같은 컴포넌트, Common UX에 없음) | 24×24 · 원 1 · TI 7행 · LI 6행 (L 원본대로) | [LI 목록](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4585-3023) |
+| Popup 틀 · Dim (프레임) | 재전송 대상 선택 Popup 틀 | TI-TMG-01-P #0 | 기존 화면에서 따옴 (Common UX에 Popup 틀 컴포넌트 없음) | Popup 1440×917 · r0 · 도형 27 · 글 83 · 인스턴스 101, Dim 1920×1031 | [TI-TMG-01-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4537-29884) |
+| Sample 상태값 표 (맞는 Variant 없음: Status 칸에 상태 칩과 설명 글이 함께, 여러 줄 셀) | Sample 상태값 · case · Run Flow 표 | LI-TMG-01 Case 2 (#2-1) | 기존 화면에서 따옴 (원본 `3543:97944`). Table/Header Cell · Table/Cell로 바꿀 여지: case · Run Flow 글 칸 | 1567×376 · r0 · 7줄(머리 포함) × 3칸 · 도형 6 · 글 28 · 인스턴스 47 (Table×9, Table/Filled Table Cell×6, Icon×4, Title×4 - 원격 라이브러리 그대로) | [조각 2-1](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4588-2893) |
+| Import / Export Popup (COMM-5-m(2/4), Common UX에 컴포넌트 없음) | 저장 위치 선택 Popup | LI-TMG-01 Case 3 (#4) | 기존 화면에서 따옴 (원본 `3543:97870` · `3543:97907`) | 500×384 · r16 · 도형 13 · 글 6 · 인스턴스 0 (각각) | [조각 3-1](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4588-3134) · [조각 3-2](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4588-3174) |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
@@ -216,6 +227,7 @@ started: 2026-12-01
 | Q2 | 조회 결과가 없을 때 리스트 안내 문구 (Common UX No Data는 문구를 화면에서 정함, 기존 화면에 없음) | TI-TMG-01 · LI-TMG-01 #2 | | O | |
 | Q3 | Canceled · STAT 열에 값이 있을 때의 표기 (기존 디스크립션에 없음, 예시 행은 모두 `-`) | TI-TMG-01 · LI-TMG-01 #2-1 | | O | |
 | Q4 | Sample Type 드롭다운 순서 (Common UX 4-a(1/4)는 검체 유형 풀네임 알파벳 오름차순, 풀네임 자료가 없어 기존 순서로 둠) | TI-TMG-01 · LI-TMG-01 #1-3 | | O | |
+| Q5 | Send Results (LIS) 값 Success · Failed 칩 색 (상태값 표에 없음, Status Base Green · Red로 그림) | TI-TMG-01 #2-1 | | X (TI만) | |
 
 ## 변경 확인
 
