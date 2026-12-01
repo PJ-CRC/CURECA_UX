@@ -116,7 +116,7 @@ figma:
 - 정렬
   - Default : Order Date 기준 최신순(내림차순)
   - Default 조건 동일 시, Sample ID 기준 오름차순
-  - 정렬 가능한 컬럼 항목 : 없음
+  - 정렬 가능한 컬럼 항목 : Order Date, Start Date/Time, End Date/Time, Canceled Date
 - 공통 UX 참고 : COMM-5-g, COMM-5-r
 - 정책 참고 : POL-SMP-001, POL-SMP-005
 
