@@ -85,6 +85,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - Low : <span style="color:red">필요 수량보다 1개 이상 적으나 가동은 가능한(Low)</span> Reagent 항목 수
   - Sufficient : 재고가 충분한 Reagent 항목 수
   - <span style="color:red">재고 상태는 Consumable과 같은 값(Sufficient, Low, Insufficient) 사용</span>
+- <span style="color:red">항목 수가 0이어도 0으로 노출</span>
+- <span style="color:red">항목 수를 선택해도 상세 화면으로 이동하지 않음</span>
 - <span style="color:red">재고 상태(Insufficient, Low)와 관계없이 [Quick Start] 선택 가능</span>
 - 데이터 집계 기준
   - Module 하위의 Unit 기준 카운팅
