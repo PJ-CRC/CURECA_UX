@@ -361,6 +361,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Table/Header Cell · Table/Cell (Group/List · Card · Accordion · Table · Tab)
   - 노출 개수는 Basic Dropdown, 페이지는 Number Pagination, 말줄임은 Ellipsis Tooltip을 씀
   - 노출 개수 드롭다운(T-IOS)은 Items 바로 오른쪽, 같은 줄에 둠(Figma COMM-5-g 예시)
+- **속성 쓰는 법** (MD에만, 2026-12-01 더함)
+  - 표 전체가 아니라 칸마다 고름: 머리 줄 칸은 `Table/Header Cell`(Label, 정렬되는 칸은 Sort 켬), 글자만 있는 칸은 `Table/Cell`(선택된 줄은 State=Selected). 글자만이 아닌 칸(선택 컨트롤 · 뱃지 · 아이콘 · 상태 점 등)만 `flow/3-design.md` 공통 3-3 "요소를 찾는 순서"대로 그림
 - **가르는 법** (MD에만)
   - Table Card ↔ Basic Table: 한 대상에 속한 세부 항목이면 Table Card, 화면의 조회 결과면 Basic Table. 놓인 자리 · 줄 수로 가르지 않음
 
