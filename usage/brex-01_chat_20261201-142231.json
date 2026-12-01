@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261201-142231",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T14:22:31+09:00",
+  "from": "2026-12-01T14:02:36+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "q10은 Instrument 같은 방식으로 카운팅해서 표기하면 되는거야. Q11은 0으로 표기하자. c1. 맞아. c7. 추가해줘 c9. 여기…",
+  "turns": 4,
+  "models": {
+    "claude-opus-5-5": 63
+  },
+  "calls": 63,
+  "input": 136,
+  "cacheWrite": 167810,
+  "cacheRead": 31217088,
+  "output": 83431,
+  "total": 31468465,
+  "usd": 9.2551
+}
