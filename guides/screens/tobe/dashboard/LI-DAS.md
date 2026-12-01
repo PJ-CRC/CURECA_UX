@@ -19,7 +19,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 # LI-DAS Dashboard
 
 - T/L 차이: L-IOS에만 4-1 구동 컨트롤러([Initialize] · [Stop])와 5-2 [Door Control] 버튼이 있어 Event 표기 영역이 5-3. Inventory Status · Waste Bin/Bottle Status · Today's Orders · Test Status는 같음. LNB · GNB 시스템 표시가 다름
-- 호출하는 화면: [TI-TMG-02] Test Status (3-1 [More] → 이동), [LI-INS-01-T] Instrument Overview Tab (5-1 [More] → 이동), [LI-INS-01-P] Door Control Popup (5-2 [Door Control] → Popup), [LI-IVT-01-T] Inventory Summary Tab (6-1 · 7-1 [More] → 이동)
+- 호출하는 화면: [LI-TMG-02] Test Status (3-1 [More] → 이동), [LI-INS-01-T] Instrument Overview Tab (5-1 [More] → 이동), [LI-INS-01-P] Door Control Popup (5-2 [Door Control] → Popup), [LI-IVT-01-T] Inventory Summary Tab (6-1 · 7-1 [More] → 이동)
 - 호출되는 곳: LNB > Dashboard
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -36,25 +36,23 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 **1  Today’s Orders**
 - 노출 항목
-  - Orders : <span style="color:red">LIS</span>를 통해 접수된 Order 수의 총합
+  - Orders : <span style="color:red">LIS를 통해 접수된 검체 수의 총합</span>
   - Pending : 잔여 검체 수량 (Ordered + Not Tested)
   - In Progress : 검사가 진행 중인 검체 수량 (Ready + Running)
-  - Completed : Completed, Failed
+  - Completed : <span style="color:red">검사가 끝난 검체 수량 (Completed + Failed)</span>
   - <span style="color:red">집계된 검체가 없으면 0 노출</span>
-- 카운팅 기준 : 오늘 날짜로 접수된 검사
-  - <span style="color:red">오늘은 마지막 Test Cut-off Time부터 지금까지</span>
-- 리셋 기준 : Policy Setting > Test Cut-off Time에 설정된 마감시간 기준으로 리셋
-  - <span style="color:red">Test Cut-off Time이 되면 Today’s Orders를 새로 셈 (기본값 06:00)</span>
+- 카운팅 기준 : <span style="color:red">마지막 Test Cut-off Time부터 지금까지 접수된 검사</span>
+- 리셋 기준 : <span style="color:red">Test Cut-off Time이 되면 Today’s Orders를 새로 셈 (기본값 06:00, Policy Setting > General Setting에서 설정)</span>
 - 정책 참고 : <span style="color:red">POL-SMP-009, POL-TST-002, POL-SMP-001</span>
 
 **3  Test Status**
 - Test Status 메뉴의 전체 검사 요약 정보 부분과 동일함
-- 해당 메뉴 디스크립션 전체 검사 현황 요약 정보 영역 내역 참고 : TI-TMG-02 (2)
-- 화면 참고 : TI-TMG-02
+- 해당 메뉴 디스크립션 전체 검사 현황 요약 정보 영역 내역 참고 : <span style="color:red">LI-TMG-02 (2)</span>
+- 화면 참고 : <span style="color:red">LI-TMG-02</span>
 
 **3-1  [More] 버튼**
 - 동작
-  - 클릭 시 Test Status 페이지 이동
+  - 클릭 시 <span style="color:red">[LI-TMG-02] </span>Test Status 페이지 이동
 - 공통 UX 참고 : COMM-5-c
 
 **4  <span style="color:red">장비 통합 상태</span>**
@@ -75,13 +73,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - [Initialize] 버튼
     - 활성화 조건 : <span style="color:red">장비 통합 상태가 Not Initialized일 때만 활성화</span>
     - <span style="color:red">장비 통합 상태가 Not Initialized이면 Dashboard 진입 시마다 Confirm 노출 : Confirm_013</span>
-    - <span style="color:red">초기화 관련 메뉴 외 기능은 비활성화</span>
-    - <span style="color:red">클릭 시 장비 통합 상태 Initializing으로 전환, 진행바 노출, 모든 기능 사용 제한</span>
+    - <span style="color:red">Not Initialized인 동안 [Run Start] · [Quick Start]만 비활성화 (Run 구동 불가), 그 외 메뉴 · 기능은 사용 가능</span>
+    - <span style="color:red">클릭 시 장비 통합 상태 Initializing으로 전환, 진행 Popup 노출, 모든 기능 사용 제한</span>
     - <span style="color:red">초기화 완료 신호를 받으면 Ready로 전환 후 Alert 노출 : Alert_021</span>
   - [Stop] 버튼
     - 활성화 조건 : <span style="color:red">장비 통합 상태가 Running, Partial Running, Paused일 때만 활성화</span>
     - <span style="color:red">클릭 시 Confirm 노출 : Confirm_014</span>
-    - <span style="color:red">Confirm에서 [Stop] 선택 시 Stopping으로 전환, 진행바 Popup 노출, 모든 기능 일시 제한</span>
+    - <span style="color:red">Confirm에서 [Stop] 선택 시 Stopping으로 전환, 진행 Popup 노출, 모든 기능 사용 제한</span>
     - <span style="color:red">진행 중인 검사를 중단(폐기)하고 Instrument 전체를 멈춤</span>
     - <span style="color:red">Stop 완료 신호를 받으면 모든 Module이 Ready일 때 Ready로 전환 후 Alert 노출 : Alert_023</span>
     - <span style="color:red">Ready가 아닌 Module이 1개 이상이면 Error로 전환</span>
@@ -92,18 +90,16 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 **5  Instrument Status**
 - 장비 상태 현황을 파악할 수 있는 영역이며 Instrument 메뉴의 Overview Tab과 유사한 형태로 장비의 상태값과 <span style="color:red">Door</span>를 컨트롤할 수 있음
-- Instrument 메뉴와 동일한 구조로 해당 페이지 참고
-  - 표기되는 정보는 살짝 상이함
 - 노출 항목
   - <span style="color:red">Module : Module Type별 열로 구분하여 노출</span>
-  - <span style="color:red">Status : 장비 모듈 상태별 Module 수</span>
-  - <span style="color:red">Door Status : 도어 열림 상태가 Open인 Module 수 (Closed인 Door의 개수는 표시하지 않음)</span>
+  - <span style="color:red">Status : 장비 모듈 상태(Running · Paused · Error · Ready)별 Module 수</span>
+  - <span style="color:red">Door Status : 도어 열림 상태가 Open인 Module 수 (Instrument Overview와 달리 Closed인 Door의 개수는 표시하지 않음)</span>
   - <span style="color:red">Event : Status가 Open인 Event의 Level별(Error · Warning) 개수</span>
 - 정책 참고 : <span style="color:red">POL-EQP-001, POL-EVT-001</span>
 
 **5-1  [More] 버튼**
 - 동작
-  - 클릭 시 Instrument의 Overview Tab으로 페이지 이동
+  - 클릭 시 <span style="color:red">[LI-INS-01-T] </span>Instrument의 Overview Tab으로 페이지 이동
 - 공통 UX 참고 : COMM-5-c
 
 **5-2  <span style="color:red">[Door Control]</span> 버튼**
@@ -120,10 +116,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - Module에서 발생한 장비 Event가 존재할 경우 표시됨
 - 아이콘 표시
   - Event Level에 따라 차등 표현 (Error / Warning)
+  - <span style="color:red">Error · Warning이 함께 있으면 Error로 표현</span>
 - Event Icon
   - 노출 방식 : 아이콘 클릭 시 Tooltip 형식으로 내용이 노출되며, [X] 클릭 시 닫히는 방식
   - 노출 조건 : Event 상태가 Open인 항목이 존재할 경우
-  - 표시 기준 : Open 상태 Event 중 최신 1건 표시됨
+  - 표시 기준 : <span style="color:red">Open 상태 Event 중 Error Level의 최신 1건을 우선 표시, Error가 없으면 Warning의 최신 1건 표시</span>
   - 표기 형식
     - [{Module Name}]
     - {Event Code}, {Event Description}
@@ -135,18 +132,18 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 노출 정책
   - <span style="color:red">Sample Storage의 Inbound Trolley가 Docked 상태이거나, [Run Start] 뒤 진행 중인 Batch가 끝나지 않았으면 부족량 노출</span>
   - <span style="color:red">장비 통합 상태가 Partial Running · Error가 되어도 Batch가 끝나기 전이면 부족량 계속 노출</span>
-  - <span style="color:red">위 두 조건이 모두 아닐 경우</span>
+  - <span style="color:red">Inbound Trolley가 Docked 상태가 아니고 진행 중인 Batch도 없을 경우</span>
     - ‘Shown only if system running or Inbound Trolley docked’
   - <span style="color:red">위 조건에 해당하나 부족한 소모품이나 시약이 없을 경우</span>
     - ‘No actions required’ 표기
 - 정렬 기준
-  - Inventory - Summary Tab의 Inventory Status와 동일하여 해당 페이지 참고
+  - <span style="color:red">Insufficient → Low 순, 같은 상태에서는 부족 수량이 많은 순, 같으면 Name 오름차순 (Inventory Summary Tab과 같음)</span>
 - 케이스 참고 : LI-DAS/Case > Case 1
 - 정책 참고 : <span style="color:red">POL-INV-003</span>
 
 **6-1  [More] 버튼**
 - 동작
-  - 클릭 시 Inventory 메뉴의 Summary Tab으로 이동
+  - 클릭 시 <span style="color:red">[LI-IVT-01-T] </span>Inventory 메뉴의 Summary Tab으로 이동
 - 공통 UX 참고 : COMM-5-c
 
 **7  Waste Bin/Bottle Status**
@@ -154,13 +151,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 노출 기준 : 항시 노출
   - 노출되는 아이템이 없을 경우, ‘No actions required’ 표기
 - 정렬 기준
-  - Inventory - Summary Tab의 Waste Bin/Bottle Status와 동일하여 해당 페이지 참고
+  - <span style="color:red">Full → Almost Full 순, 같은 상태에서는 Fill Level이 높은 순, 같으면 Name 오름차순 (Inventory Summary Tab과 같음)</span>
 - 케이스 참고 : LI-DAS/Case > Case 1
 - 정책 참고 : <span style="color:red">POL-INV-005</span>
 
 **7-1  [More] 버튼**
 - 동작
-  - 클릭 시 Inventory 메뉴의 Summary Tab으로 이동 및 Waste Bin/Bottle 섹션으로 포커싱되어 이동됨
+  - 클릭 시 <span style="color:red">[LI-IVT-01-T] </span>Inventory 메뉴의 Summary Tab으로 이동 및 Waste Bin/Bottle 섹션으로 포커싱되어 이동됨
 - 공통 UX 참고 : COMM-5-c
 
 ## 케이스
@@ -183,7 +180,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 #### 2-1. 장비 통합 상태가 Not Initialized일 때 초기화
 
-- 1. 장비 통합 상태가 Not Initialized이면 [Initialize]만 활성화
+- 1. 장비 통합 상태가 Not Initialized이면 [Initialize] 활성화, [Stop] 비활성화
 - 2. Dashboard 진입 시마다 Confirm 노출 : Confirm_013
 - 3. [Initialize] 선택 시 Initializing으로 전환, 진행 Popup 노출, 모든 기능 사용 제한
 - 4. 초기화 완료 신호를 받으면 Ready로 전환 후 Alert 노출 : Alert_021
@@ -192,7 +189,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 - 1. 장비 통합 상태가 Running, Partial Running, Paused이면 [Stop] 활성화
 - 2. [Stop] 클릭 시 Confirm 노출 : Confirm_014
-- 3. [Stop] 선택 시 Stopping으로 전환, 진행 Popup 노출, 모든 기능 일시 제한
+- 3. [Stop] 선택 시 Stopping으로 전환, 진행 Popup 노출, 모든 기능 사용 제한
 - 4. Stop 완료 신호를 받으면 모든 Module이 Ready일 때 Ready로 전환 후 Alert 노출 : Alert_023 (Ready가 아닌 Module이 1개 이상이면 Error로 전환)
 
 #### 2-3. Run이 완료됐을 때
