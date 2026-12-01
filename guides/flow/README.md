@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 1. 시작 · 요건 정의 | [1-requirements.md](1-requirements.md) | v0.10 |
 | 2. 근거 · 분석 | [2-evidence.md](2-evidence.md) | v0.9 |
-| 3. 화면 설계 | [3-design.md](3-design.md) (케이스 문서 [case1](3-design-case1.md) · [case2](3-design-case2.md) · [case3](3-design-case3.md)) | v0.97 |
+| 3. 화면 설계 | [3-design.md](3-design.md) (케이스 문서 [case1](3-design-case1.md) · [case2](3-design-case2.md) · [case3](3-design-case3.md)) | v0.98 |
 | 4. 수정 · 확인 | [4-revise-verify.md](4-revise-verify.md) | v0.11 |
 | 5. 완료 | [5-done.md](5-done.md) | v0.10 |
 

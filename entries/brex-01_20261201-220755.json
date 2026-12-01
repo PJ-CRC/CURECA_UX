@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261201-220755",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-01T22:07:55+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Event History_tobe(완료)",
+  "frame": "LI-EVT-01-P",
+  "nodeId": "3764:1390",
+  "type": "",
+  "text": "LI-EVT-01-P 번호 표시 1-2 자리 바로잡음",
+  "note": "번호 표시 점검(글자 덮음 · 맨 위 · 세로 고정)에서 LI-EVT-01-P 1-2가 Status Toggle 안의 Open 글자를 덮는 것을 찾아, Toggle 바로 왼쪽으로 옮기고 맨 위 · 세로 고정 위(MIN)로 둠. 나머지 Event History 화면은 문제 없음.",
+  "shot": "shots/brex-01_20261201-220755.jpg"
+}
