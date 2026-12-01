@@ -148,6 +148,9 @@ started: 2026-11-30
 | 1 | Alert | `alert/alert-catalog.csv` Confirm_013 · Confirm_014 · Alert_021 · Alert_022 · Alert_023 | 구동 프로세스 (LI-DAS 참조 섹션)에 나옴 | O | LI-DAS #4 · #4-1 Alert · Confirm 표 | Confirm_013 `System initialization.` / `The system must be initialized before running a test.` [Initialize] [Cancel], Confirm_014 `Stop the Run?` / `All tests in progress will be discarded.` [Stop] [Cancel], Alert_021 `Initialization complete.`, Alert_022 `All tests have been completed.`, Alert_023 `System stopped successfully.`. 사용 화면 칸이 `(Dashboard 구동 프로세스 프레임, CID 없음)` → LI-DAS로 고침(3단계, 고친 카탈로그 줄) |
 | 1 | 논의 대상 | DS-0003 (종료) | 장비 통합 상태 라벨 | O | #4 | 장비 통합 상태의 영문 · 화면 라벨은 CURECA Status |
 | 1 | 논의 대상 | DS-0004 · DS-0009 · DS-0017 · DS-0018 (종료) | list.md 걸린 화면 TI-DAS · LI-DAS | - | | (이름 바꿈은 용어집에 반영됨, Error · Door 규칙은 Door Control Popup · Instrument 쪽. 정책서에 반영돼 있음) |
+| 1 | 화면 | Instrument Overview Tab To-Be 화면 MD `screens/tobe/instrument/TI-INS-01-T.md` 3-5 · 3-6 (3단계에서 추가) | 기존 원본 #5가 「Instrument 메뉴와 동일한 구조로 해당 페이지 참고」 | O | TI-DAS · LI-DAS #5 노출 항목 | 3-5 「Status : 장비 모듈 상태별 Module 수, Door Status : 도어 열림 상태별 Module 수」, 3-6 「Event Status가 Open인 Event만, Error · Warning 수를 따로」 — Dashboard는 Open 개수만(POL-EQP-001 예외). 기존 원본이 「표기 정보는 살짝 상이」라 Q2 |
+| 1 | 기준 자료 | `glossary/consumables.csv` 추출 시약 UI 표기 (3단계에서 추가) | 용어 점검 (화면 예시 품목 이름) | O | TI-DAS · LI-DAS #6 부족 리스트 | `BB Tub` · `WB1 Tub` · `WB2 Tub` · `WB3 Tub` · `EB Tub` (기존 화면 `TUB`) → C19 |
+| 1 | Common UX | `common-ux/comm-index.md` 컴포넌트 고르는 법 · COMM-5-c · 5-e · 5-j · 5-v · 컴포넌트 키 (3단계에서 추가) | 3단계 읽을 것 4 | O | [More] · [Initialize] · [Stop] · [Door Control], #4, #5-2 · 5-3, 카드 · 표 | [More] = Square Outlined (다른 화면으로 이동), 장비 통합 상태 = Text Label Status/CURECA, Event 아이콘 · 툴팁 = Event Tooltip, Header Table Card는 열 최대 4개라 Module 8열 표에 쓰지 않음 |
 
 ### 관련 자료 없는 영역 · 요소
 
@@ -206,6 +209,8 @@ started: 2026-11-30
 | Waste bin/bottle | Waste Bin/Bottle | TI-DAS · LI-DAS #0 · #7 | | 2단계 |
 | Inventory status | Inventory Status | TI-DAS #6 머리 | | 2단계 |
 | 3 sockets | 3 sets | TI-DAS 화면 글자 시약 줄 | | 2단계 |
+| BB TUB, WB1 TUB, WB2 TUB, WB3 TUB, EB TUB | BB Tub, WB1 Tub, WB2 Tub, WB3 Tub, EB Tub (`consumables.csv` UI 표기) | TI-DAS · LI-DAS 화면 글자 #6 부족 리스트 | | 3단계 |
+| Inventory status · Waste bin/bottle · door (디스크립션 설명 글) | Inventory Status · Waste Bin/Bottle · Door | TI-DAS · LI-DAS #0 · #5 · #6 · #7 (C17) | | 3단계 |
 
 ## 설계
 <!-- 3단계. 틀은 flow/3-design.md "남는 것". 질문 대기 · 변경 확인은 이 절이 아니라 아래 표에 적음 -->
