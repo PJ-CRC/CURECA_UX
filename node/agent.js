@@ -33,10 +33,12 @@ const COMPACT = 80, IDLE_MIN = 30, TURN_MIN = 20, USAGE_MIN = 5;
 // 질문을 남긴 세션은 닫지 않고 답을 기다린다(2026-11-18): 「보류」 + 질문(ask)으로 끝난 차례는 세션을 KEEP_MIN분 두고,
 //  답이 와서 같은 요청만 다시 「대기」가 되면 그 세션에 답만 보낸다. 예전에는 답이 1분 만에 와도 새 세션이 규칙 · 작업 기록 · 화면 MD를
 //  처음부터 다시 읽었다(R037 · R038 · R039 모두 두 번씩, 한 번에 7만 ~ 17만 토큰). 55분 = 대화 캐시(1시간) 안.
-//  대화가 KEEP_MAX 토큰보다 크면 두지 않는다(큰 대화를 이어 보내는 값이 다시 읽기보다 커진다)
-// KEEP_MAX(2026-11-26): 이 대화 크기까지는 끊지 않고 같은 세션으로 간다(질문 답 기다림 · 이어서 계속). 넘으면 새 세션(안전선 — 자동 요약 COMPACT 80% 전에)
+//  대화가 KEEP_Q_MAX 토큰보다 크면 두지 않는다(큰 대화를 이어 보내는 값이 다시 읽기보다 커진다)
+// (2026-11-26 KEEP_MAX 70만: 질문 답 기다림 · 이어서 계속을 같은 기준으로 두었다 → 이어서 계속은 CONT_MAX, 질문 답 기다림은 KEEP_Q_MAX로 나눔)
 //  예전 25만은 「끊는 기준 35만 · 45만」보다 낮아 질문을 남긴 세션이 닫혔다(R003 09:24, 29만 → 답 뒤 새 세션 18분)
-const KEEP_MIN = 55, KEEP_MAX = 700000;
+// KEEP_Q_MAX(2026-12-01): 「질문 답 기다림」으로 세션을 둘 때만 쓰는 기준. 넘으면 질문을 남긴 채 세션을 닫고, 답은 새 세션이 받는다
+//  큰 대화를 두고 답을 이어 받으면 답 한 번에도 부를 때마다 그 대화를 다시 읽어(R014 · 33만에서 유지, 평균 27만 · $59, R004 평균 34만) 새 세션 시작 비용(13만 ~ 21만)보다 커졌다
+const KEEP_MIN = 55, KEEP_Q_MAX = 200000;
 // 사용 한도가 거의 찼을 때(2026-11-18): 처리는 막지 않고 알리기만 한다. WARN_PCT 이상이면 Claude에게 「끊길 수 있으니 화면마다 중간 저장」을 알리고,
 //  처리 중 상태 글(시작 안내)과 기록에 사용량을 붙인다 — 중간에 한도에 걸려도 한 일이 남게(R041: 14분 일하고 결과 없이 끝남)
 const WARN_PCT = 80;
@@ -377,7 +379,7 @@ ${out}
 ${details(out)}
 이 대화에서 「보류」 + 질문으로 멈춘 요청에 사람이 답했다(위 replies의 마지막). 이 대화에서 이미 읽은 규칙 문서 · 화면 MD는 바뀌지 않았으면 다시 읽지 말되, 답대로 **다음 단계로 넘어가면 그 단계 문서는 작업규칙대로 처음부터 읽는다**(아직 읽지 않은 문서다 — 작업규칙이 읽으라고 정한 문서 · 범위는 줄이지 않는다). 작업 기록이 있으면 처음부터 읽지 말고 머리말 · 단계 표 · 이어 갈 곳 줄만 다시 읽어 내가 마지막에 쓴 것과 같은지만 본다(다르면 처음부터가 아니라 작업규칙의 「끊긴 작업 이어 가기」대로 — docs/claude/requests-flow.md 「같은 세션에서 이어 갈 때」). 그 답대로 하던 작업을 이어서 처리하라. 답이 「Q1: 값」 · 「Q2: 값」 · 「C1 ~ C3, C5: 맞음」 · 「C4: 되돌림」 줄 여럿이면 사람이 질문 · 변경 확인마다 한 번에 고른 것이다 - 이 차례에 모두 반영하고 질문마다 다시 묻지 않는다. **답을 받은 차례는 빠르게**(requests-flow.md 「답을 받은 차례」): 다음 질문이 있으면 그 질문(「보류」 + ask)부터 먼저 올리고, 답 기록 · 작업 기록 쓰기는 그 뒤에 한 번에 몰아서 한다. 처리 방식(「진행 중」 → 처리 → 「완료」 또는 「보류」 + ask, 캡처, frames, 사용자에게 대화로 묻지 않기, 끝나면 몇 줄 요약)은 앞과 같다.${readHint()}${ctxHint()}${usageHint()}`;
 }
-// 이어서 계속(2026-11-26): Claude가 사람에게 묻지 않고 요청을 「대기」로 돌려 차례를 끝냈는데 대화가 KEEP_MAX 아래면, 새 세션을 띄우지 않고 같은 대화에 이어 보낸다
+// 이어서 계속(2026-11-26): Claude가 사람에게 묻지 않고 요청을 「대기」로 돌려 차례를 끝냈는데 대화가 CONT_MAX 아래면, 새 세션을 띄우지 않고 같은 대화에 이어 보낸다
 function makeCont(out) {
   return `[Workbench 요청 감시 — 이어서 계속]
 ${out}
@@ -664,7 +666,13 @@ async function main() {
     if (/Not logged in|Please run \/login|Invalid API key/.test(r.text)) { await stopSession('로그인 필요'); save('login', 'Claude CLI 로그인이 필요합니다. 시작 안내 5단계(CLI)의 「Claude 로그인 · Figma 연결」을 진행하세요.'); await pause(8); continue; }
     if (r.dead) { await stopSession('응답 없음 · 세션 끊김'); save('error', '처리 중 세션이 끊겨 새로 띄웁니다. 기록: workbench/.agent.log'); continue; }
     const pct = S.win ? Math.round(100 * S.ctx / S.win) : 0, ctx = S.ctx;
-    const wait = r.ok && ctx < KEEP_MAX ? waitingIds(S.turnIds.filter((x) => /^R/.test(x))) : [];
+    const asked = r.ok ? waitingIds(S.turnIds.filter((x) => /^R/.test(x))) : [];
+    const wait = ctx < KEEP_Q_MAX ? asked : [];
+    if (asked.length && !wait.length) {   // 질문을 남겼지만 대화가 커서 두지 않음 — note · 작업 기록은 「보류」 때 이미 쓰여 있어 새 세션이 거기서 잇는다
+      await stopSession(`${asked.join(', ')} 질문 답 기다림 — 대화가 커서(${ctx} 토큰 ≥ ${KEEP_Q_MAX}) 세션을 닫음, 답이 오면 새 세션`, true);
+      save('idle', `${asked.join(', ')} 질문 답을 기다리는 중(대화가 커서 답이 오면 새 세션으로 처리) · 컨텍스트 ${pct}%`);
+      continue;
+    }
     // Figma 연결 · 인증 · 권한 문제로 멈춘 질문은 세션을 두지 않는다(2026-11-27): 떠 있는 세션의 Figma 연결은 사람이 다시 인증해도 새로 맺어지지 않아,
     //  같은 세션에 답을 보내면 또 「인증 필요」였다(11-26 09:45 ~ 09:53 세 번, 1시간 20분 늦어짐). 답은 새 세션(새 연결)이 받는다
     const authHold = wait.filter(authWaiting);
@@ -680,7 +688,7 @@ async function main() {
       save('idle', `${wait.join(', ')} 질문 답을 기다리는 중(${hm}까지 이어서 처리) · 컨텍스트 ${pct}%`);
       continue;
     }
-    // 사람에게 묻지 않고 「대기」로 돌려 끝낸 요청(나눠서 이어 가기): 진척이 있었고 KEEP_MAX 아래면 같은 세션에 「이어서 계속」(한 세션 12번까지)
+    // 사람에게 묻지 않고 「대기」로 돌려 끝낸 요청(나눠서 이어 가기): 진척이 있었고 CONT_MAX 아래면 같은 세션에 「이어서 계속」(한 세션 12번까지)
     const self = prog && ctx < CONT_MAX && S.conts < 12 ? selfSplitIds(S.turnIds.filter((x) => /^R/.test(x))) : [];
     if (self.length) {
       S.conts++; S.keep = self; S.cont = true; S.keepUntil = Date.now() + KEEP_MIN * 60000;

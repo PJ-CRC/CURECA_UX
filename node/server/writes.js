@@ -426,7 +426,8 @@ module.exports = function register(on, h) {
         }
         if (kind === 'guide-check' || kind === 'guide-edit') { nid = ''; if (!GID_RE.test(nn(b.guide)) || !core.exists(path.join(T.guideRoot, nn(b.guide), 'meta.json'))) throw new Error('가이드를 찾지 못했습니다: ' + nn(b.guide)); }
         // 수정 요청에도 참고 파일(2026-11-16): md · csv · 그림 등을 올려 「이 파일 내용으로 바꿔 줘」처럼 맡긴다(만들기와 같은 _tmp → job_files/{작업 ID}/)
-        if (kind === 'guide-edit') srcs = core.arr(b.files).filter((x) => x && /^[0-9a-f]{32}\.[a-z0-9]{1,8}$/.test(nn(x.tmp)) && core.exists(path.join(upTmp, nn(x.tmp)))).slice(0, 10);
+        //  프로토타입 수정 요청에도 붙여넣은 그림(2026-12-01): 화면 캡처 · 참고 그림을 job_files/{작업 ID}/로
+        if (kind === 'guide-edit' || kind === 'prototype-edit') srcs = core.arr(b.files).filter((x) => x && /^[0-9a-f]{32}\.[a-z0-9]{1,8}$/.test(nn(x.tmp)) && core.exists(path.join(upTmp, nn(x.tmp)))).slice(0, 10);
         if (kind === 'guide') {
           key = h.keyOf(b.link); nid = ''; const m = /[?&]node-id=(\d+)[-:](\d+)/.exec(nn(b.link)); if (m) nid = m[1] + ':' + m[2];
           if (!nn(b.name).trim()) throw new Error('이름을 입력해 주세요.');
@@ -464,7 +465,7 @@ module.exports = function register(on, h) {
             status: '대기', note: '', by: nn(b.by), takenBy: '', createdAt: now, updatedAt: now };
           if (kind === 'guide-check') hit.scope = nn(b.scope) === 'spec' ? 'spec' : '';
           if (kind === 'guide-edit' && nn(b.file)) hit.file = nn(b.file);
-          if (kind === 'guide-edit' && srcs.length) hit.files = saveUploads(hit.id, srcs);
+          if ((kind === 'guide-edit' || kind === 'prototype-edit') && srcs.length) hit.files = saveUploads(hit.id, srcs);
           if (kind === 'capture' && b.auto) hit.auto = true;
           if (kind === 'fill') hit.groups = core.arr(b.groups).filter((g) => g && typeof g === 'object');
           if (pickModel(b.model)) hit.model = pickModel(b.model);
@@ -1177,13 +1178,83 @@ module.exports = function register(on, h) {
       if (b.action === 'unshare') { fs.rmSync(dst, { recursive: true, force: true }); core.syncWant(); return { ok: true }; }
       const src = path.join(C.protoRoot, id); if (!core.exists(path.join(src, 'meta.json'))) throw new Error('프로토타입을 찾지 못했습니다: ' + id);
       let size = 0; const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else size += fs.statSync(p).size; } }; walk(src);
-      if (size > 30 * 1024 * 1024) throw new Error(`프로토타입이 너무 큽니다(${Math.round(size / 1048576)}MB, 30MB까지 공유할 수 있음).`);
+      if (size > 100 * 1024 * 1024) throw new Error(`프로토타입이 너무 큽니다(${Math.round(size / 1048576)}MB, 100MB까지 공유할 수 있음).`);   // 2026-12-01: 30MB → 100MB(화면 그림으로 만든 프로토타입이 19MB 안팎이라 합치면 넘음)
       fs.rmSync(dst, { recursive: true, force: true }); fs.mkdirSync(path.dirname(dst), { recursive: true });
       fs.cpSync(src, dst, { recursive: true });
       const at = core.now();
       core.writeJson(path.join(dst, 'share.json'), { id: sid, srcId: id, pc: C.pcName, pcSlug: C.pcSlug, by: core.meName() || nn(b.by) || C.pcName, team: T.team, at });
       core.syncWant();
       return { ok: true, id: sid, at };
+    }
+    // 합치기(2026-12-01, 여러 개 2026-12-01): 프로토타입 여러 개(첫째가 기준)를 새 프로토타입 하나로. 원본은 그대로 둔다
+    //  - 기준 폴더를 통째로 복사(index.html 틀 · 시작 화면 · kit은 기준 것) → 나머지 각각의 화면 · 그림을 차례로 더한다
+    //  - 그림 이름이 이미 있고 내용이 다르면 「{그 프로토타입 짧은id}-이름」으로 바꾸고 그 쪽 화면 파일 안의 참조도 바꾼다
+    //  - 처음 보는 화면은 screens/에, 이미 있는 화면(nodeId)은 먼저 들어온 것을 쓰고 뒤의 것은 merge/{id}/screens/에(참고)
+    //  - 각자의 index.html(그 화면의 상태 · 팝업 · 시뮬레이션 동작)은 merge/{id}/index.html에 둔다 → 이어서 쌓는 prototype-edit 작업에서
+    //    Claude가 그 동작을 index.html로 옮기고 프로토타입 사이 화면 이동을 잇고 merge/를 지운다(meta.merge.pending)
+    //  - 다른 PC가 팀에 공유한 것(shared--…)도 재료로 쓸 수 있다(복사만, 사본은 고치지 않음). 같은 Figma 파일 · 화면별 형식만
+    if (b.action === 'merge') {
+      const dirOf = (x) => { x = nn(x); if (/^shared--/.test(x)) { const sd = x.slice(8); return okId(sd) ? path.join(C.histDir, 'prototypes', sd) : ''; } return okId(x) ? path.join(C.protoRoot, x) : ''; };
+      const ids = Array.from(new Set((Array.isArray(b.ids) ? b.ids : [b.a, b.b]).map(nn).filter(Boolean))).slice(0, 20);
+      if (ids.length < 2) throw new Error('합칠 프로토타입을 두 개 이상 골라 주세요.');
+      const src = ids.map((id) => { const d = dirOf(id), m = d && core.readJson(path.join(d, 'meta.json')); if (!m) throw new Error('프로토타입을 찾지 못했습니다: ' + id); if (m.format !== 'screens') throw new Error(`예전 한 파일 프로토타입은 합칠 수 없습니다(화면별 파일 형식만): ${m.name || id}`); return { id, d, m, key: /^shared--/.test(id) ? id.slice(8) : id }; });
+      const A = src[0], ma = A.m;
+      if (src.some((x) => String(x.m.fileKey || '') !== String(ma.fileKey || ''))) throw new Error('같은 Figma 파일의 프로토타입끼리만 합칠 수 있습니다.');
+      const name = nn(b.name).trim() || src.map((x) => x.m.name).join(' + ').slice(0, 60);
+      const d0 = new Date(), p2 = (x) => String(x).padStart(2, '0'), day = `${d0.getFullYear()}${p2(d0.getMonth() + 1)}${p2(d0.getDate())}`;
+      let nid = '', k = 1; do { nid = `p${day}-m${String(k++).padStart(2, '0')}`; } while (core.exists(path.join(C.protoRoot, nid)));
+      const dst = path.join(C.protoRoot, nid);
+      fs.mkdirSync(C.protoRoot, { recursive: true });
+      fs.cpSync(A.d, dst, { recursive: true });
+      for (const f of ['share.json']) fs.rmSync(path.join(dst, f), { force: true });
+      const imgA = path.join(dst, 'img'), renamed = {}, refs = [];
+      let added = 0, same = 0;
+      for (const B of src.slice(1)) {
+        const bShort = (B.key.split('-').pop() || 'b').replace(/[^A-Za-z0-9]/g, '').slice(0, 12) || 'b';
+        // 그림: 겹치는 이름은 내용이 같으면 그대로, 다르면 이름을 바꿔 둔다
+        const ren = {}, imgB = path.join(B.d, 'img');
+        if (core.exists(imgB)) {
+          fs.mkdirSync(imgA, { recursive: true });
+          for (const f of fs.readdirSync(imgB)) {
+            const s = path.join(imgB, f); if (!fs.statSync(s).isFile()) continue;
+            let to = f; const t = path.join(imgA, f);
+            if (core.exists(t) && !fs.readFileSync(t).equals(fs.readFileSync(s))) { to = bShort + '-' + f; let n = 2; while (core.exists(path.join(imgA, to))) to = bShort + '-' + (n++) + '-' + f; ren[f] = to; }
+            if (!core.exists(path.join(imgA, to))) fs.copyFileSync(s, path.join(imgA, to));
+          }
+        }
+        const fix = (txt) => { for (const [f, to] of Object.entries(ren)) txt = txt.split('img/' + f).join('img/' + to); return txt; };
+        const mref = path.join(dst, 'merge', B.key); fs.mkdirSync(path.join(mref, 'screens'), { recursive: true });
+        const sB = path.join(B.d, 'screens');
+        if (core.exists(sB)) for (const f of fs.readdirSync(sB)) {
+          if (!/\.html$/.test(f)) continue;
+          const txt = fix(fs.readFileSync(path.join(sB, f), 'utf8'));
+          if (core.exists(path.join(dst, 'screens', f))) { fs.writeFileSync(path.join(mref, 'screens', f), txt); same++; }
+          else { fs.mkdirSync(path.join(dst, 'screens'), { recursive: true }); fs.writeFileSync(path.join(dst, 'screens', f), txt); added++; }
+        }
+        if (core.exists(path.join(B.d, 'index.html'))) fs.writeFileSync(path.join(mref, 'index.html'), fix(fs.readFileSync(path.join(B.d, 'index.html'), 'utf8')));
+        if (Object.keys(ren).length) renamed[B.key] = ren;
+        refs.push('merge/' + B.key);
+      }
+      // meta: 기준 + 나머지 화면 · 페이지 목록 · 무시 항목
+      const now = core.now(), m = Object.assign({}, ma), all = src.map((x) => x.m);
+      const fr = [], have = new Set();
+      for (const x of all) for (const f of core.arr(x.frames)) if (f && !have.has(String(f.nodeId))) { fr.push(f); have.add(String(f.nodeId)); }
+      const envs = new Set(); for (const x of all) String(x.env || '').split('+').filter(Boolean).forEach((e) => envs.add(e));
+      const synced = all.map((x) => String(x.syncedAt || '')).filter(Boolean).sort();
+      Object.assign(m, { id: nid, name, frames: fr, env: Array.from(envs).sort().reverse().join('+'), by: core.meName() || nn(b.by) || m.by, jobId: '', createdAt: now, updatedAt: now,
+        syncedAt: synced[0] || '',   // 가장 오래된 것 기준(그 뒤 Figma가 바뀐 화면이 「갱신 필요」로 뜨게)
+        text: all.map((x, i) => x.text ? (i ? '[' + x.name + ']\n' : '') + x.text : '').filter(Boolean).join('\n\n'),
+        merge: { at: now, from: src.map((x) => ({ id: x.id, name: x.m.name })), ref: refs[0], refs, renamed, added, same, pending: true } });
+      if (all.every((x) => x.page && ma.page && x.page.id === ma.page.id)) m.page = ma.page; else delete m.page;
+      const pfs = all.map((x) => x.pageFrames).filter(Boolean);
+      if (pfs.length) {
+        const u = (key) => Array.from(new Set([].concat(...pfs.map((p) => core.arr(p[key])))));
+        m.pageFrames = { at: pfs.map((p) => p.at).filter(Boolean).sort()[0] || now, pages: u('pages'), secs: u('secs'), ids: u('ids') };
+      }
+      m.ignore = Object.assign({}, ...all.slice().reverse().map((x) => x.ignore || {}));
+      delete m.shared; delete m.stale; delete m.dir; delete m.readonly;
+      core.writeJson(path.join(dst, 'meta.json'), m);
+      return { ok: true, id: nid, name, count: src.length, added, same, renamed: Object.values(renamed).reduce((s, r) => s + Object.keys(r).length, 0), refs };
     }
     if (b.action !== 'delete' && b.action !== 'ignore') throw new Error('알 수 없는 작업입니다.');
     const id = nn(b.id); if (!okId(id) || !core.exists(path.join(C.protoRoot, id))) throw new Error('프로토타입을 찾지 못했습니다: ' + id);
