@@ -425,6 +425,7 @@ started: 2026-11-30
 | C96 | Popup 타이틀 `Item details`, 표 항목명 `Location in storage` | 공통 글자 규칙(대소문자 · 마침표) 적용 | Item details → Item Details · Location in storage → Location In Storage | LI-IVT-03-T-P #1 · #2-1 | Common UX 4장 공통 글자 규칙 · 요청자 확인 11 Q1의 답 | O (TI-IVT-03-T-P도 같이 고침, Workbench R017) | O | 맞음 (2026-12-01) |
 | C97 | 타이틀 `Reagents type`, 버튼 `Item details`, Status 툴팁 끝 마침표 없음 | 공통 글자 규칙(대소문자 · 마침표) 적용 | Reagents type → Reagents Type · Item details → Item Details · Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock) → Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock). | LI-IVT-04-T #1 · #2-7 · #3-7 · #5 | Common UX 4장 공통 글자 규칙 · 요청자 확인 11 Q1의 답 | O (TI-IVT-04-T도 같이 고침, Workbench R017) | O | 맞음 (2026-12-01) |
 | C98 | Popup 타이틀 `Item details`, 표 항목명 `Location in storage` | 공통 글자 규칙(대소문자 · 마침표) 적용 | Item details → Item Details · Location in storage → Location In Storage | LI-IVT-04-T-P #1 · #2-1 | Common UX 4장 공통 글자 규칙 · 요청자 확인 11 Q1의 답 | O (TI-IVT-04-T-P도 같이 고침, Workbench R017) | O | 맞음 (2026-12-01) |
+| C99 | 1-7 툴팁 문장 안 `the Run` | 공통 글자 규칙(문장 안 일반 명사 소문자) 적용 | Shows the quantity of consumables required for the Run. → Shows the quantity of consumables required for the run. | LI-IVT-01-T #1-7 | Common UX 4장 공통 글자 규칙 · 요청자 확인 12 Q3의 답 | O (TI-IVT-01-T도 같이 고침, Workbench R017) | O | 맞음 (2026-12-01) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
