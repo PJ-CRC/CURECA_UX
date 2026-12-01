@@ -10,7 +10,7 @@ date: 2026.06.15
 author: 정다예
 client_mode: [Main Mode, Console Mode]
 user_type: [Service, Admin, User]
-policies: [POL-SMP-007, POL-EQP-003, POL-SMP-005, POL-SMP-008, POL-LOD-003]
+policies: [POL-SMP-007 · DS-0031, POL-EQP-003, POL-SMP-005, POL-SMP-008, POL-LOD-003]
 basis:         # 화면 기준: 4단계 UX 확정 때 적음
 basis_versions:
 source: tobe
@@ -37,6 +37,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - <span style="color:red">~~Dashboard > [Run] 버튼 선택 시 진입~~</span>
   - <span style="color:red">~~Run Status > [Run] 버튼 선택 시 진입~~</span>
   - <span style="color:red">[Run] 버튼 선택 시 Run 실행 조건을 만족하지 않으면 Popup 노출 : LI-RUN-P</span>
+  - <span style="color:red">Trolley · STAT Storage에 도킹된 Sample이 없으면 진입 불가, Popup 노출 : LI-RUN-P</span>
 - User Type : Service, Admin, User
 - L-IOS Client Mode : Main Mode, Console Mode
 - 정책 참고 : POL-SMP-007, POL-EQP-003

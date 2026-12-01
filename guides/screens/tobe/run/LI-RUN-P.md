@@ -10,7 +10,7 @@ date: 2026.11.13
 author: 정다예
 client_mode: [Main Mode, Console Mode]
 user_type: [Service, Admin, User]
-policies: [POL-SMP-007 · DS-0023, POL-EQP-003]
+policies: [POL-SMP-007 · DS-0023 · DS-0031, POL-EQP-003]
 basis:         # 화면 기준: 4단계 UX 확정 때 적음
 basis_versions:
 source: tobe
@@ -32,7 +32,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 미노출 조건
   - 모든 항목이 AND 조건으로 만족할 경우 미노출
 - 노출 항목
-  - Sample Data Load Failed 영역
+  - <span style="color:red">Sample Not Detected</span> 영역
   - Consumable Trolley Not Detected 영역
   - <span style="color:red">No Tray Detected On Trolley 1F 영역</span>
   - Network Status 영역
@@ -48,14 +48,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 타이틀 : Notifications Before Run Preparation
 - 내용 : Please check all of the items below and run it again.
 
-**2  Sample Data Load Failed 영역**
+**2  <span style="color:red">Sample Not Detected</span> 영역**
 - 노출 조건
   - <span style="color:red">[Run] · [Quick Start] 버튼 선택 시점 기준</span>
+  - <span style="color:red">Trolley · STAT Storage에 도킹된 Sample이 없는 경우</span>
   - Trolley에 장착된 Sample 정보 로드 실패 시
   - STAT Storage 내 Sample 정보 로드 실패 시
 - 고정 타이틀 및 상세 문구 노출 (데이터 상태에 따른 가변 없음)
-  - 타이틀 : Sample Data Load Failed
-  - 내용 : Loading Error. Check device status and try again.
+  - 타이틀 : <span style="color:red">Sample Not Detected</span>
+  - 내용 : <span style="color:red">No samples are docked or sample data cannot be loaded. Please check and try again.</span>
 - 정책 참고 : POL-SMP-007
 
 **3  Consumable Trolley Not Detected 영역**
@@ -131,7 +132,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | Popup 타이틀 · 내용 | Notifications Before Run Preparation / Please check all of the items below and run it again. | 기존 원본 (`Run_asis` LI-RUN-P `3543:79285`) |
-| 2 ~ 6 | 영역 타이틀 · 내용 | 기존 원본 5영역 그대로 | 기존 원본 `3543:79294` |
+| 2 ~ 6 | 영역 타이틀 · 내용 | 기존 원본 5영역 그대로 · 2 Sample Data Load Failed → Sample Not Detected, Loading Error. Check device status and try again. → No samples are docked or sample data cannot be loaded. Please check and try again. | 기존 원본 `3543:79294` |
 | 5-1 · 5-2 | 네트워크 유형 · 연결 상태 | 기존 원본 1행 그대로 (Instrument Connected · T-IOS Connected · D.A PC Disconnected, 상태 아이콘) | 기존 원본 `3543:79321`, `status-values.csv` 연결 상태 |
 | 6 | Module | 기존 원본 3행 그대로 (High-throughput Extraction / Flexible Extraction (3) / Universal PCR) · Flexible Extraction(3) → Flexible Extraction (3) | 기존 원본 `3543:79350`, `glossary/glossary.md` 표기 규칙 |
 
@@ -141,8 +142,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | --- | --- | --- |
 | Notifications Before Run Preparation | 화면 1 | |
 | Please check all of the items below and run it again. | 화면 1 | |
-| Sample Data Load Failed | 화면 2 | |
-| Loading Error. Check device status and try again. | 화면 2 | |
+| Sample Not Detected | 화면 2 | |
+| No samples are docked or sample data cannot be loaded. Please check and try again. | 화면 2 | |
 | Consumable Trolley Not Detected | 화면 3 | |
 | The trolley is not docked or has no data. Please check and try again. | 화면 3 | |
 | No Tray Detected On Trolley 1F (Consumable Trolley) | 화면 4 | |
