@@ -41,6 +41,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - Pending : 잔여 검체 수량 (Ordered + Not Tested)
   - In Progress : 검사가 진행 중인 검체 수량 (Ready + Running)
   - Completed : Completed, Failed
+  - <span style="color:red">집계된 검체가 없으면 0 노출</span>
 - 카운팅 기준 : 오늘 날짜로 접수된 검사
   - <span style="color:red">오늘은 마지막 Test Cut-off Time부터 지금까지</span>
 - 리셋 기준 : Policy Setting > Test Cut-off Time에 설정된 마감시간 기준으로 리셋
@@ -88,7 +89,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
     - <span style="color:red">Ready가 아닌 Module이 1개 이상이면 Error로 전환</span>
 - 노출 조건
   - <span style="color:red">MS Mode에서는 미노출</span>
-- 기능 활성화 조건
+- <span style="color:red">~~기능 활성화 조건~~</span>
   - <span style="color:red">~~공통 UX 참고 : COMM-3-a~~</span>
 - 정책 참고 : <span style="color:red">POL-EQP-003</span>
 
