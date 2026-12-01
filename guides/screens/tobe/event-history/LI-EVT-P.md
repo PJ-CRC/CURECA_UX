@@ -23,8 +23,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 ---
 # LI-EVT-P Event History
 
-- T/L 차이: L-IOS에만 4 Status Toggle(상태 변경), 5 [Mark all as Closed] 버튼, 6 [Export]의 저장 위치 선택 Popup이 있음. T-IOS에만 9 노출 개수 Dropdown이 있음
-- 호출하는 화면: [LI-EVT-01-P] Event Detail (목록에서 Event 클릭 → 상세로 전환), Confirm_003 (5 [Mark all as Closed]), COMM-5-m(2/4) Import/Export Popup (6 [Export])
+- T/L 차이: L-IOS에만 4 Status Toggle(상태 변경), 5 [Mark All as Closed] 버튼, 6 [Export]의 저장 위치 선택 Popup이 있음. T-IOS에만 9 노출 개수 Dropdown이 있음
+- 호출하는 화면: [LI-EVT-01-P] Event Detail (목록에서 Event 클릭 → 상세로 전환), Confirm_003 (5 [Mark All as Closed]), COMM-5-m(2/4) Import/Export Popup (6 [Export])
 - 호출되는 곳: 상단 Bar `Event` 아이콘, 각 화면의 Event 아이콘
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -72,7 +72,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Items : 검색 조건에 해당하는 전체 Event 개수 (모든 페이지 합계)
   - Open : 그중 Status가 Open인 Event 개수
 - 동작
-  - (4) Toggle 또는 (5) [Mark all as Closed]로 Status 변경 시, Open 개수 즉시 갱신
+  - (4) Toggle 또는 (5) [Mark All as Closed]로 Status 변경 시, Open 개수 즉시 갱신
 - 정책 참고 : POL-EVT-001
 
 **3  목록**
@@ -108,7 +108,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-EVT-002
 
-**5  [Mark all as Closed] 버튼**
+**5  [Mark All as Closed] 버튼**
 - 정의
   - 지금 검색 조건으로 불러온 목록의 모든 페이지에서 Status가 Open인 Event 전체를 Closed로 변경하는 기능
 - 활성화 조건
@@ -142,7 +142,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
-| 5 | Confirm | Confirm_003 | [Mark all as Closed] 버튼 클릭 시 | OK 선택 시 → Confirm이 닫힌 후, 목록 새로고침 / Cancel 선택 시 → 해당 Confirm 닫힘, 기존 작업 화면 유지 |
+| 5 | Confirm | Confirm_003 | [Mark All as Closed] 버튼 클릭 시 | OK 선택 시 → Confirm이 닫힌 후, 목록 새로고침 / Cancel 선택 시 → 해당 Confirm 닫힘, 기존 작업 화면 유지 |
 
 ## 화면 예시 글자
 
@@ -190,7 +190,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Search | 화면 1 | LID-STN-016 |
 | Items | 화면 2 | LID-STN-006 |
 | Export | 화면 6 | LID-EVT-023 |
-| Mark all as Closed | 화면 5 | LID-EVT-024 |
+| Mark All as Closed | 화면 5 | LID-EVT-024 |
 | Code | 화면 3 | LID-EVT-010 |
 | Description | 화면 3 | LID-EVT-011 |
 | Unit | 화면 3 | LID-EVT-013 |
