@@ -4,7 +4,7 @@
   "reqId": "R007",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-01T11:27:22+09:00",
+  "at": "2026-12-01T13:24:23+09:00",
   "from": "2026-12-01T11:25:00+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -16,13 +16,13 @@
   "nodeId": "",
   "text": "사용자 확인 목록 진행하자",
   "models": {
-    "claude-opus-5-5": 22
+    "claude-opus-5-5": 72
   },
-  "calls": 22,
-  "input": 41,
-  "cacheWrite": 133212,
-  "cacheRead": 2183486,
-  "output": 17228,
-  "total": 2333967,
-  "usd": 1.8471
+  "calls": 72,
+  "input": 137,
+  "cacheWrite": 303517,
+  "cacheRead": 8722264,
+  "output": 44874,
+  "total": 9070792,
+  "usd": 5.0706
 }
