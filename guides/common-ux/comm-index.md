@@ -283,7 +283,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **가르는 법** (MD에만)
   - List Card ↔ Table Card: 항목명이 줄마다 왼쪽에 있으면 List Card, 열 제목이 맨 위 한 줄에 있으면 Table Card. 줄 수로 가르지 않음
   - Table Card ↔ Basic Table: 한 대상에 속한 세부 항목이면 Table Card, 화면의 조회 결과면 Basic Table. 놓인 자리 · 줄 수로 가르지 않음
-  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼 · Tag가 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card
+  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼이 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card. Tag는 둘 다 있으니 Tag로 가르지 않음 (2026-12-01)
 
 #### Type 3 Header Table Card
 
@@ -291,8 +291,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 제목 띠 없이 첫 열 제목 자리에 카드 제목을 두고, 한 대상에 속한 세부 항목을 줄마다 비교하는 정보 카드
 - **조건**
   - 줄 수 1~10, 열 최대 4개 (첫 열 넓게)
-  - 필요 시 줄 오른쪽 Status 아이콘 사용
-  - Button · Tag 없음 (연관 정보를 이어 보거나 Tag가 필요하면 Table Card)
+  - 필요 시 제목 아래 Tag, 줄 오른쪽 Status 아이콘 사용
+  - Button 없음 (연관 정보를 이어 보려면 Table Card)
 - **예시**
   - Inventory Consumables(소모품 카드)
 - **컴포넌트** (MD에만)
@@ -303,10 +303,11 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Title: 첫 열 제목 자리의 카드 제목. 끌 수 없음(늘 보임). 단일 품목 카드는 품목 이름(예: Sealing Film)
   - Item: 줄 수 (조건 "줄 수 1~10")
   - Columns: 열 수 (조건 "열 최대 4개"). Status 열은 세지 않음
+  - Tag: 제목 아래에 태그를 보여 줘야 하면 켜고, 아니면 끔. 첫 열 제목 자리의 Title Group > Tag(Square Text Badge)로, 따로 컴포넌트를 찾지 않음 (2026-12-01 더함)
   - Status: 줄마다 상태 아이콘을 보여 줘야 하면 켜고, 아니면 끔. 켜면 맨 위 줄에 "Status" 칸이 함께 생김
   - Fill Level · Column 2 Value: 2열 값을 채움 정도(%) 막대로 보여 줘야 하면 Fill Level을 켜고 Column 2 Value를 끔. 아니면 기본값(Fill Level 끔 · Column 2 Value 켬). 속성 하나로 모든 줄을 함께 바꿈
 - **가르는 법** (MD에만)
-  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼 · Tag가 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card
+  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼이 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card. Tag는 둘 다 있으니 Tag로 가르지 않음 (2026-12-01)
 
 ### COMM-5-f Chips
 
@@ -905,6 +906,7 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 
 | COMM | Type | 라벨 | MD 글자 (Figma를 이것으로) | 고친 날 |
 | --- | --- | --- | --- | --- |
+| COMM-5-e | Header Table Card | 조건 | 「필요 시 제목 아래 Tag, 줄 오른쪽 Status 아이콘 사용」 · 「Button 없음 (연관 정보를 이어 보려면 Table Card)」 (컴포넌트 Card/Header Table에 Tag 속성 더함) | 2026-12-01 |
 | COMM-4 (4-a(1/4) 앞) | 공통 글자 규칙 | - | 대소문자 표에 「버튼 글자」 줄(단어마다 첫 글자 대문자, 예 Sign In · Shut Down)과 규칙 한 줄 「약어(ID, LIS, PCR, OK 등)는 전부 대문자로 쓴다」, 「한글 문장에는 적용하지 않는다」 추가 | 2026-11-30 |
 
 ## 컴포넌트 키
