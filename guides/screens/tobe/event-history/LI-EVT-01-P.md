@@ -164,7 +164,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | 3 | Resolution Notes | Enter action details (placeholder) | 기존 원본, Placeholder는 마침표 없음 (UX가이드 4장 공통 글자 규칙) |
 | 4 | Updated Date/Time · Updated by | 2026-09-29 16:01 · ID123423 | 기존 원본, COMM-4-a(1/4) 일시 표기 |
 | 5 | 버튼 | List | 기존 원본 |
-| Case 1-2 | 입력 칸 | 텍스트 입력 중 / 0 /300자 | 기존 원본 `3543:46798` (100자 → 300자, POL-EVT-002) |
+| Case 1-2 | 입력 칸 | 텍스트 입력 중 / 0/300 Characters | 기존 원본 `3543:46798` (100자 → 300자, POL-EVT-002) |
 | Case 1-3 | 입력 칸 | 텍스트 입력 완료 | 기존 원본 `3543:46798` |
 
 ## 화면 표기 글자
@@ -198,4 +198,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Updated Date/Time. {date} | 화면 4 (date = 2026-09-29 16:01) | LID-EVT-027 |
 | Updated by. {id} | 화면 4 (id = ID123423) | LID-EVT-028 |
 | List | 화면 5 | LID-EVT-036 |
-| {n} /300자 | 케이스 Case 1-2 (n = 0) | LID-EVT-035 |
+| {n}/{max} Characters | 케이스 Case 1-2 (n = 0, max = 300) | LID-EVT-035 |
