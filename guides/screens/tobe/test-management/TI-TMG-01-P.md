@@ -14,7 +14,7 @@ policies: [POL-SMP-002]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4531-31588
 ---
 # TI-TMG-01-P Resend Results to LIS
 
