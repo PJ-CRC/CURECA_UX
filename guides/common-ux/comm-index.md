@@ -910,6 +910,7 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 | 컴포넌트 | 키 |
 | --- | --- |
 | Accordion | `ae4a0adea5f75f80f3b72ee3fb3f3472ee79dd0b` |
+| Arrow/Chevron_Left | `8d7dceb9838c040a28d5361afbec16c1b9dc3ba5` |
 | Arrow/Chevron_Right | `70455bc729d0c6f8345cde7fa9ef7dbd26284c63` |
 | Basic (Button, COMM-5-c) | `9ea0b33d4641a12fd8df62209369f5e9bc2f32c1` |
 | Basic (Loading, COMM-5-k) | `6a4a108e6d44aa9a8fdac06080d6001a65d39bf2` |
