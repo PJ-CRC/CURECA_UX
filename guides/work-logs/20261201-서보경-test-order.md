@@ -89,22 +89,22 @@ started: 2026-12-01
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 오타 · 표기 (화면 글자 · `glossary/terms.csv`) | Test Order (LI-TMG-01) | LI-TMG-01-R01 | 4 ".CVS" | .CSV | |
-| 1 오타 · 표기 (화면 글자 · `glossary/terms.csv`) | Test Order (LI-TMG-01) | LI-TMG-01-R04 | 2 "Test order 리스트", "응급 서랍" | Test Order 리스트, 표준어(STAT Storage, Drawer) | |
-| 1 오타 · 표기 (화면 글자 · `glossary/terms.csv`) | Test Order (TI-TMG-01) | TI-TMG-01-R02 | 2 "Test order 리스트" | Test Order 리스트 | |
-| 1 오타 · 표기 (화면 글자 · `glossary/terms.csv`) | Test Order (TI-TMG-01) | TI-TMG-01-R06 | 2 정의 "응급 서랍을 통해 도킹" | 표준어(STAT Storage, Drawer)로 | |
-| 2 [Import] · [Export] (POL-COM-006 · DS-0019 · CA-0008, 항목으로 꺼내 물음) | Test Order (LI-TMG-01) | LI-TMG-01-R02 | 4 [Import]·[Export]: L-IOS는 ".CVS 파일, COMM-5-j(4/4) 팝업", T-IOS는 "OS 파일함, 엑셀파일". IA는 짝 화면 동일 | Export 파일 형식은 .csv, 저장 방법은 T-IOS OS 파일 탐색기 / L-IOS 경로·USB Popup (POL-COM-006). Import는 .csv와 엑셀을 모두 받음 (고객 논의 CA-0008) | |
-| 2 [Import] · [Export] (POL-COM-006 · DS-0019 · CA-0008, 항목으로 꺼내 물음) | Test Order (LI-TMG-01) | LI-TMG-01-R07 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | |
-| 2 [Import] · [Export] (POL-COM-006 · DS-0019 · CA-0008, 항목으로 꺼내 물음) | Test Order (TI-TMG-01) | TI-TMG-01-R04 | 4 [Import]·[Export]: T-IOS는 "OS 파일함, 엑셀파일", L-IOS는 ".CVS 파일, COMM-5-j(4/4) 팝업". IA는 짝 화면 동일 | Export 파일 형식은 .csv, 저장 방법은 T-IOS OS 파일 탐색기 / L-IOS 경로·USB Popup (POL-COM-006). Import는 .csv와 엑셀을 모두 받음 (고객 논의 CA-0008) | |
-| 2 [Import] · [Export] (POL-COM-006 · DS-0019 · CA-0008, 항목으로 꺼내 물음) | Test Order (TI-TMG-01) | TI-TMG-01-R08 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | |
-| 2 [Import] · [Export] (POL-COM-006 · DS-0019 · CA-0008, 항목으로 꺼내 물음) | Test Order (TI-TMG-01) | TI-TMG-01-R09 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | |
-| 3 T-IOS 화면의 정보 출처 (항목으로 꺼내 물음) | Test Order (TI-TMG-01) | TI-TMG-01-R01 | 0 "T-IOS를 통해 접수 받은 검체 정보", 2-1 "T-IOS에서 수신되는 검체 ID·검사 항목·검체 타입·응급 여부" | T-IOS 기준 출처(LIS 등)로 고쳐 씀 | |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Order (LI-TMG-01) | LI-TMG-01-R03 | 2-1 Start Date/Time "Prep 장비에서 바코드 찍은 시간" | 어느 Module인지 표준어로 | |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Order (TI-TMG-01) | TI-TMG-01-R03 | 2-1 Start Date/Time "Prep 장비에서 바코드 찍은 시간" | 어느 Module(Sample Pre-treatment Module 등)인지 표준어로 | |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Order (LI-TMG-01) | LI-TMG-01-R05 | 1-2 Product 목록이 11개로 고정 | 검사 항목 목록 기준 확인 | |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Order (TI-TMG-01) | TI-TMG-01-R05 | 1-2 Product 목록이 11개 (RP1~STI-12)로 고정 | 검사 항목 목록(30개) 전체인지, Assay Pack에 등록된 것만인지 정함 | |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Order (LI-TMG-01) | LI-TMG-01-R06 | 2 정의는 "도킹된 상태의 검체 리스트"인데 Status에 Ordered가 있음 | 목록 대상 확인 | |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Order (TI-TMG-01) | TI-TMG-01-R07 | 2 정의는 "도킹된 상태의 검체 리스트"인데 Status 필터·예시에 Ordered(검사 시작 전)가 있음 | 목록 대상(접수 전체인지, 도킹된 것만인지) 확인 | |
+| 1 오타 · 표기 (화면 글자 · `glossary/terms.csv`) | Test Order (LI-TMG-01) | LI-TMG-01-R01 | 4 ".CVS" | .CSV | 반영 (2026-12-01) |
+| 1 오타 · 표기 (화면 글자 · `glossary/terms.csv`) | Test Order (LI-TMG-01) | LI-TMG-01-R04 | 2 "Test order 리스트", "응급 서랍" | Test Order 리스트, 응급 서랍 → STAT Storage의 Drawer | 반영 (2026-12-01) |
+| 1 오타 · 표기 (화면 글자 · `glossary/terms.csv`) | Test Order (TI-TMG-01) | TI-TMG-01-R02 | 2 "Test order 리스트" | Test Order 리스트 | 반영 (2026-12-01) |
+| 1 오타 · 표기 (화면 글자 · `glossary/terms.csv`) | Test Order (TI-TMG-01) | TI-TMG-01-R06 | 2 정의 "응급 서랍을 통해 도킹" | 응급 서랍 → STAT Storage의 Drawer | 반영 (2026-12-01) |
+| 2 [Import] · [Export] (POL-COM-006 · DS-0019 · CA-0008, 항목으로 꺼내 물음) | Test Order (LI-TMG-01) | LI-TMG-01-R02 | 4 [Import]·[Export]: L-IOS는 ".CVS 파일, COMM-5-j(4/4) 팝업", T-IOS는 "OS 파일함, 엑셀파일". IA는 짝 화면 동일 | Export 파일 형식은 .csv, 저장 방법은 L-IOS 경로·USB Popup(COMM-5-j(4/4)) 그대로 (POL-COM-006). Import는 .csv와 엑셀을 모두 받음 (고객 논의 CA-0008) (2026-12-01 서보경 답 Q3 · Q4) | 반영 (2026-12-01) |
+| 2 [Import] · [Export] (POL-COM-006 · DS-0019 · CA-0008, 항목으로 꺼내 물음) | Test Order (LI-TMG-01) | LI-TMG-01-R07 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | 반영 (2026-12-01) |
+| 2 [Import] · [Export] (POL-COM-006 · DS-0019 · CA-0008, 항목으로 꺼내 물음) | Test Order (TI-TMG-01) | TI-TMG-01-R04 | 4 [Import]·[Export]: T-IOS는 "OS 파일함, 엑셀파일", L-IOS는 ".CVS 파일, COMM-5-j(4/4) 팝업". IA는 짝 화면 동일 | Export 파일 형식은 .csv, 저장 방법은 T-IOS 웹 브라우저 다운로드 (DS-0019, TI-TMG-01-R09와 같음). Import는 .csv와 엑셀을 모두 받음 (고객 논의 CA-0008) (2026-12-01 서보경 답 Q2 · Q3) | 반영 (2026-12-01) |
+| 2 [Import] · [Export] (POL-COM-006 · DS-0019 · CA-0008, 항목으로 꺼내 물음) | Test Order (TI-TMG-01) | TI-TMG-01-R08 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | 반영 (2026-12-01) |
+| 2 [Import] · [Export] (POL-COM-006 · DS-0019 · CA-0008, 항목으로 꺼내 물음) | Test Order (TI-TMG-01) | TI-TMG-01-R09 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | 반영 (2026-12-01) |
+| 3 T-IOS 화면의 정보 출처 (항목으로 꺼내 물음) | Test Order (TI-TMG-01) | TI-TMG-01-R01 | 0 "T-IOS를 통해 접수 받은 검체 정보", 2-1 "T-IOS에서 수신되는 검체 ID·검사 항목·검체 타입·응급 여부" | #0: LIS에서 접수 받은 검체 정보 / #2-1 Sample ID · Product · Sample Type · STAT: LIS에서 수신되는 … (2026-12-01 서보경 답 Q5) | 반영 (2026-12-01) |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Order (LI-TMG-01) | LI-TMG-01-R03 | 2-1 Start Date/Time "Prep 장비에서 바코드 찍은 시간" | #2-1 Start Date/Time: Prep 시스템에서 검체 바코드를 읽은 시점 (용어집 Prep 시스템, 2026-12-01 서보경 답 Q6) | 반영 (2026-12-01) |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Order (TI-TMG-01) | TI-TMG-01-R03 | 2-1 Start Date/Time "Prep 장비에서 바코드 찍은 시간" | #2-1 Start Date/Time: Prep 시스템에서 검체 바코드를 읽은 시점 (용어집 Prep 시스템, 2026-12-01 서보경 답 Q6) | 반영 (2026-12-01) |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Order (LI-TMG-01) | LI-TMG-01-R05 | 1-2 Product 목록이 11개로 고정 | #1-2 드롭다운 리스트 항목: Assay Pack Setting에서 등록된 검사 항목 목록을 불러옴 (2026-12-01 서보경 답 Q7) | 반영 (2026-12-01) |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Order (TI-TMG-01) | TI-TMG-01-R05 | 1-2 Product 목록이 11개 (RP1~STI-12)로 고정 | #1-2 드롭다운 리스트 항목: Assay Pack Setting에서 등록된 검사 항목 목록을 불러옴 (2026-12-01 서보경 답 Q7) | 반영 (2026-12-01) |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Order (LI-TMG-01) | LI-TMG-01-R06 | 2 정의는 "도킹된 상태의 검체 리스트"인데 Status에 Ordered가 있음 | #2 정의: 검사 접수된 검체 전체 리스트(Ordered 포함, 검사 항목 단위). "도킹된 상태" 글을 고침 (2026-12-01 서보경 답 Q8) | 반영 (2026-12-01) |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Order (TI-TMG-01) | TI-TMG-01-R07 | 2 정의는 "도킹된 상태의 검체 리스트"인데 Status 필터·예시에 Ordered(검사 시작 전)가 있음 | #2 정의: 검사 접수된 검체 전체 리스트(Ordered 포함, 검사 항목 단위). "도킹된 상태" 글을 고침 (2026-12-01 서보경 답 Q8) | 반영 (2026-12-01) |
 
 - TI-TMG-01-P: 반영 대기 항목 없음
 
