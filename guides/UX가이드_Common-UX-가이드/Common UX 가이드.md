@@ -191,7 +191,7 @@ L-IOS Client Mode(Main Mode · Console Mode · MS Mode)별 LNB 노출 메뉴와 
 
 화면에 쓰는 영어 글자의 대소문자와 마침표 규칙이다. 화면 위 글자, 화면 MD의 화면 표기 글자, 디스크립션이 적는 화면 글자(Placeholder · 타이틀 · 안내 문구 등)에 모두 적용한다.
 
-> **적용하지 않는 글자 (먼저 확인):** 기준데이터(`glossary/`)나 이 장의 4-a · 4-b에 표기가 정해진 이름과 값은 이 규칙을 적용하지 않고 정해진 표기 그대로 쓴다. Module · Unit 이름, 장비 · 모듈 · Unit · Sample 등의 상태값, 검사 항목 · 검사 단계 · 검체 타입, 소모품 · 시약 이름, 업무 대상 이름과 용어집 표준어(Sample, Reagent, Instrument 등), 단위가 해당한다. 이런 글자가 타이틀 · 항목명 · 문장 안에 들어 있어도 그 부분은 바꾸지 않는다(예: `Please select Sample Storage`의 `Sample Storage`). 기준 자료와 이 규칙이 다르면 기준 자료를 따른다.
+> **적용하지 않는 글자 (먼저 확인):** 기준데이터(`glossary/`)나 이 장의 4-a · 4-b에 표기가 정해진 이름과 값은 이 규칙을 적용하지 않고 정해진 표기 그대로 쓴다. Module · Unit 이름, 장비 · 모듈 · Unit · Sample 등의 상태값, 검사 항목 · 검사 단계 · 검체 타입, 소모품 · 시약 이름, 업무 대상 이름과 용어집 표준어(Sample, Reagent, Instrument 등), 단위가 해당한다. 이런 글자가 타이틀 · 항목명 · 문장 안에 들어 있어도 그 부분은 바꾸지 않는다(예: `Please select Sample Storage`의 `Sample Storage`). 기준 자료와 이 규칙이 다르면 기준 자료를 따른다. 단, 문장(안내 문구 · Alert · Confirm 문구 · 툴팁. 끝이 `.` · `?` · `!`인 글) 안에 들어간 용어집 표준어 가운데 일반 명사(trolley · tray · sample · instrument · module 등)는 소문자로 쓴다(예: `Please place an empty tray on trolley 1F and try again.`). 기준데이터에 이름으로 정해진 것(시약 · 소모품 이름, Module · Unit 이름, 상태값)과 장치 이름(예: Consumable Trolley), 메뉴 · 화면 · 버튼 이름, 약어는 문장 안에서도 정해진 표기 그대로 쓴다(2026-12-01).
 
 | 종류 | 대소문자 | 예 |
 |---|---|---|
