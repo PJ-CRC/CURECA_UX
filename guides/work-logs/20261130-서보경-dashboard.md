@@ -213,6 +213,48 @@ started: 2026-11-30
 ## 설계
 <!-- 3단계. 틀은 flow/3-design.md "남는 것". 질문 대기 · 변경 확인은 이 절이 아니라 아래 표에 적음 -->
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Dashboard (TI-DAS) · Dashboard (LI-DAS) | 3 | 1 | [TI-DAS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4385-156) · [LI-DAS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4385-162) | [TI-DAS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4385-157) · [LI-DAS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4385-163) | 다 그림 (2026-12-01) · [TI-DAS/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4392-2458) · [LI-DAS/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4395-1864) |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (바탕 도형) | 화면 콘텐츠 바탕 | TI-DAS · LI-DAS - | 기존 화면에서 따옴 (3543:7111 · 7732) | 1701×1027, r0 | 4385:157 · 4385:163 |
+| Today’s Orders 영역 틀 · 제목 · 요약 칸 4개 (영역 틀 · 글 · 정보 칸) | 상태별 검체 수 요약 | TI-DAS · LI-DAS 1 | 기존 화면에서 따옴 (3543:7550 ~ 7576 · 7998 ~ 8024) | 틀 1185×146 r3 / 제목 글 1 / 칸 267×82 · 265×81 · 251×81 · 267×81 r10, 칸마다 글 2 · 자식 1 | 4385:157 · 4385:163 |
+| Test Status 영역 틀 · 제목 · 요약 그림 (영역 틀 · 글 · 그림) | 전체 검사 요약 (TI-TMG-02 요약과 같음) | TI-DAS · LI-DAS 3 | 기존 화면에서 따옴 (3543:7585 ~ 7587 · 8033 ~ 8035) | 틀 1188×273 r5 / 그림 1163×175 r0 (원본도 그림) / 제목 글 1 | 4385:157 · 4385:163 |
+| Instrument Status 영역 틀 · 제목 · Module 머리 열 8개 · Module 그림 8개 (영역 틀 · 글 · 그림) | Module Type별 열 | TI-DAS · LI-DAS 5 | 기존 화면에서 따옴 (3543:7304 · 7329 · 7305 ~ 7324 · 7315 ~ 7319 · 7525 ~ 7527 / L 같은 이름) | 틀 1190×496 r5 / 머리 열 117 · 127 · 128 · 110 · 103 · 110 · 98 · 128 × 432 r2, 열마다 글 1 / 그림 100 · 109 · 109 · 94 · 88 × 203 r1.9, 110 · 68 · 85 × 203 r0 | 4385:157 · 4385:163 |
+| Instrument Status 값 열 8개 · 행 머리 (표, 맞는 Variant 없음: Header Table Card 열 최대 4개, Module 8열) | Status · Door Status · Event 값 | TI-DAS · LI-DAS 5 | 기존 화면에서 따옴 (3543:7330 ~ 7491 · 7514 / L 8059 ~ 8220 · 7956) | 값 열 79×165 (2열 86×165) r0, 열마다 줄 3 · 글 6 · 인스턴스 Frame/Instrument_Status×4 · Table/Filled Table Cell×1 · Tag Status×2 / 행 머리 93×167 줄 3 · 인스턴스 Title×3. Frame/Instrument_Status Circle Icon(점) · Number Badge(Event 수, 색 Variant 없음)로 바꿀 여지: 점 · 숫자 | 4385:157 · 4385:163 |
+| Inventory Status 영역 틀 · 제목 · 요약 칸 2개 · 부족 리스트 줄 5개 (영역 틀 · 글 · 정보 칸) | 부족 Consumable · Reagent 요약 | TI-DAS · LI-DAS 6 | 기존 화면에서 따옴 (3543:7112 ~ 7204 · 7733 ~ 7825) | 틀 432×470 r5 / 요약 칸 193×55 · 189×55 r10, 글 2 · 자식 1 / 줄 395×54 r10, 줄마다 글 4 · 자식 4. Status/Inventory로 바꿀 여지: 요약 칸 상태 이름 | 4385:157 · 4385:163 |
+| Waste Bin/Bottle Status 영역 틀 · 제목 · 요약 칸 2개 · 리스트 (영역 틀 · 글 · 정보 칸) | Full · Almost Full 폐기함 요약 | TI-DAS · LI-DAS 7 | 기존 화면에서 따옴 (3543:7212 ~ 7295 · 7833 ~ 7916) | 틀 432×462 r3 / 요약 칸 189×48 r10, 글 2 · 자식 1 / 리스트 391×327 r0, 줄 5 · 글 15. Status/Waste Bin로 바꿀 여지: Full 표기 | 4385:157 · 4385:163 |
+| 케이스 조각 카드 4개 (Inventory Status · Waste Bin/Bottle Status, 항목 있음 · 없음) | Case 1 조각 | TI-DAS/Case · LI-DAS/Case Case 1-1 · 1-2 | 기존 화면에서 따옴 (SB_Dashboard Info 3543:8244 · 8378) | 틀 432×522 r5 · 432×502 r3 / 요약 칸 193×55 · 189×55 · 189×45 r10 / 줄 395×54 r10 글 4 / 리스트 391×126 줄 2 · 글 6 / 안내 글 432×44 · 432×22 | 4392:2458 · 4395:1864 |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| Door Status에 Closed 개수를 둘지 | POL-EQP-001 예외 「Dashboard는 Closed인 Door의 개수를 표시하지 않음」 |
+| Event 개수에 넣는 Event | POL-EVT-001 규칙 5 「Status가 Open인 Event만 셈」 |
+| 구동 컨트롤러를 장비 통합 상태 Running일 때 어떻게 보일지 | POL-EQP-003 규칙 1 · 3, DS-0026 → [Initialize] 비활성 · [Stop] 활성 |
+
+### 찾은 것
+- 규칙에 없어 판단한 곳
+  - 기존 원본에서 콘텐츠 영역 틀 아래에 가려져 보이지 않던 요소 2개(Icon/Alert Error 1234,570 · [View All] 562,708, T · L 같음)는 그리지 않음. [View All]은 C11대로 디스크립션에 빨간 취소선
+  - 원본 케이스(SB_Dashboard Info)에 Case 번호 · 노란 띠 · 설명 글이 없어 Case 1로 적고, 노란 띠는 조각 모습대로 1-1 「표시할 항목이 있을 때」 · 1-2 「표시할 항목이 없을 때」, 설명 글은 두지 않음. 원본 케이스 제목의 띄어쓰기 두 칸은 한 칸으로(C17)
+  - [More]: 원본 Round(+ More) → Common UX Square Outlined S (Left Icon = Interface/Plus). 모양이 같아 변경 확인을 두지 않음
+  - 장비 통합 상태: 원본 Running 칸(168×50) → Status/CURECA (Running), 너비 168 · 높이 25(컴포넌트 높이 그대로), 원본 세로 가운데에 맞춤
+  - 구동 컨트롤러(L): 원본 Round 버튼 2개(123×47) → Square Outlined L(123×48). 원본은 두 버튼 모양이 같았으나 장비 통합 상태 Running이라 [Initialize] Disabled · [Stop] Enabled (POL-EQP-003)
+  - [Door Control] 8개(L): 글자가 길어져 버튼 너비 98(원본 75). Sample Storage · Consumable Storage · Sample Pre-treatment 버튼을 -5 · -5 · +9px 옮겨 겹침 없앰(배치 넓힘, 버튼 사이 5px 이상)
+  - Event 아이콘: 원본 Icon/Alert Error(32) → Interface/Exclamation_Circle_Solid(24)를 원본 가운데에 둠
+  - Instrument Status 값 열 안 점 · Event 숫자는 따온 표 안의 인스턴스라 원본 컴포넌트 그대로 둠(Instrument Overview To-Be TI-INS-01-T와 같음)
+  - Test Status 요약은 원본도 그림이라 그대로 따옴. 그림 안 글자는 화면 표기 글자 표에 넣지 않음
+  - 따온 요소의 글 상자가 보이지 않는 묶음 틀(Paragraph · Text 틀)보다 넓은 곳은 원본도 같고, 보이는 칸(카드 · 줄 · 요약 칸) 안이라 고치지 않음
+  - 패널이 길어 기획 프레임 높이를 패널에 맞춤(T 1760 · L 2292, 원본 1424)
+  - 업데이트 메모: 원본 메모와 색이 같은 ver Variant(v1.0)로 옮김
+  - 반영 대기 · 찾은 고칠 점에서 값이 정해진 변경 확인(C2 · C3 · C4 · C5 · C6 · C8 · C13)은 마침 점검 18대로 라벨 · 목록 없이 `맞음 (기계 검사)`. C3 · C4 · C6은 1단계 요청자 확인 3 · 2 · 4에서 값을 고름
+- 화면 MD 요약과 원본이 다른 곳: 없음
+- 원본 케이스와 디스크립션이 다른 곳: 없음
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
