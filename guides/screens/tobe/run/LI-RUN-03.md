@@ -53,6 +53,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - 동작
     - 좌측 카드의 카드명 하단에 노출되는 문구(Reagents type)를 기준으로 필터링
     - 사용자가 특정 Reagents type을 선택하면 해당 유형에 속하는 Reagent만 노출
+    - <span style="color:red">Reagents type과 Status를 함께 선택 시 두 조건을 모두 만족하는 항목만 노출</span>
 - 공통 UX 참고 : COMM-5-f
 - 정책 참고 : POL-INV-003
 

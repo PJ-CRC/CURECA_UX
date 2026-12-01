@@ -148,6 +148,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 **3-5  Last Emptied Date/Time**
 - 정의
   - Material Setup > Empty Waste Bin에서 [Confirm Empty] 버튼을 통해 비움 처리를 마지막으로 수행한 시점
+  - <span style="color:red">Instrument 셋팅 뒤 비움 처리를 한 번도 하지 않은 경우 '-' 노출</span>
 - 정책 참고 : POL-INV-005
 
 **4  [Refresh] 버튼**

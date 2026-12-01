@@ -107,7 +107,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - 타이틀 : Door Status
   - 내용 : Please check the door open status of the module.
 - 노출 항목
-  - 시스템에 등록된 Module 이름
+  - <span style="color:red">Door 열림 상태가 Open인 Module 이름</span>
 - 정책 참고 : POL-SMP-007
 
 **7  [<span style="color:red">OK</span>] 버튼**
