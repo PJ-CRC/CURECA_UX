@@ -2,11 +2,11 @@
   "id": "daye_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-01T10:18:12+09:00",
+  "status": "진행 중",
+  "at": "2026-12-01T10:18:27+09:00",
   "createdAt": "2026-11-30T19:38:14+09:00",
   "by": "정다예",
-  "doneBy": "정다예",
+  "doneBy": "Claude",
   "pc": "DAYE",
   "reqId": "R003",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,20 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "quick start 옮겨줘\n이전 작업물: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-95160 (Quick Start_asis 페이지)\n(Claude 앱 대화에서 받은 요청을 Workbench 요청으로 등록)",
-  "note": "",
+  "note": "C3 답 받음 - 작업 기록 확인 후 이어 진행\n\n작업 기준: basis 2026-11-30 19:40 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "4367:7",
-      "name": "LI-QUK"
-    },
-    {
-      "nodeId": "4368:113",
-      "name": "LI-QUK/Case"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
