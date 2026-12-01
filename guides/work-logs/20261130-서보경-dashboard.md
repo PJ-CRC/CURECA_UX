@@ -313,6 +313,7 @@ started: 2026-11-30
 | C34 | #4-1 「초기화 관련 메뉴 외 기능은 비활성화」 | 「Not Initialized인 동안 [Run Start] · [Quick Start]만 비활성화 (Run 구동 불가), 그 외 메뉴 · 기능은 사용 가능」, Case 2-1 설명 1 「[Initialize] 활성화, [Stop] 비활성화」 |  | LI-DAS #4-1, 케이스 Case 2-1 | DS-0026 안 D (결정), 요청자 확인 15 (C-2) | L 단독 | O | 맞음 (2026-12-01, 요청자 답) |
 | C35 | #1 「Orders : LIS를 통해 접수된 Order 수의 총합」 | 「LIS를 통해 접수된 검체 수의 총합」 |  | TI-DAS · LI-DAS #1 | DS-0033 (결정, 고객 후속 확인), 요청자 확인 15 (C-5) | O | O | 맞음 (2026-12-01, 요청자 답) |
 | C36 | Stop 완료 때 Error로 바뀌면 안내 없음 | Error로 전환 후 Alert 노출 : Alert_056 (새 Alert), Case 2-2에 Alert_056 장면 더함 | 없음 → System stopped with an error. · Some modules did not return to Ready. Check the module status in Instrument. · OK | LI-DAS #4-1, 케이스 Case 2-2 | 요청자 확인 16 답, DS-0026 | L 단독 | O | 맞음 (2026-12-01, 요청자 답) |
+| C37 | Event 툴팁 예시 [High-throughput Extraction (3)]가 Error 아이콘이 있는 Flexible Extraction 열에 붙어 있음 (원본 예시 그대로) | 툴팁 예시 Module 이름을 아이콘 열과 맞춤 | [High-throughput Extraction (3)] → [Flexible Extraction (3)] | TI-DAS #5-2 · LI-DAS #5-3 화면 예시 | 요청자 답 (2026-12-01) | O | - | 맞음 (2026-12-01, 요청자 답) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->

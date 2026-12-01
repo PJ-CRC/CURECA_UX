@@ -155,7 +155,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 4 | 장비 통합 상태 | Running | `status-values.csv` 장비 통합 상태, 기존 원본 (3543:7594) |
 | 5 | Module 열 | Sample Storage / Consumable Storage / Sample Pre-treatment / High-throughput Extraction / Flexible Extraction / PCR Setup / Plate Sealing / Universal PCR | `glossary/modules.csv`, 기존 원본 |
 | 5 | Status · Door Status · Event 값 | 기존 원본 8열 그대로 | 기존 원본 (3543:7330 ~ 7491, 3543:7514) |
-| 5-2 | Event Tooltip | [High-throughput Extraction (3)] / E0001, Plate Gripper Failure. | TI-DAS-R08 (C4), Module 이름 (C5) |
+| 5-2 | Event Tooltip | [Flexible Extraction (3)] / E0001, Plate Gripper Failure. | TI-DAS-R08 (C4), Module 이름 (C5) , 아이콘 열과 맞춤 (C37) |
 | 6 | 요약 정보 | Insufficient 3 / Low 3 | `status-values.csv` 재고 상태 (C2) |
 | 6 | 부족 리스트 5행 | MB DWP · High-throughput Extraction (1) / MB Storage · 380 rxns (4 DWPs) / 5X GI-B(I) MOM, EM2, RNase-free Water, GI-B(I) PC · Plate Sealing (1) / Cold Storage · 270 rxns (3 sets) / Empty Standard Tube · Consumable Storage (1) / Trolley · 80 ea (2 racks) / 300 μL Tip · Consumable Storage (1) / Trolley · 75 ea (1 rack) / BB Tub, WB1 Tub, WB2 Tub, WB3 Tub, EB Tub · Flexible Extraction (1) / Buffer Cartridge Storage · 60 rxns (1 set) | 기존 원본 5행 (3543:7114 ~ 7178), `consumables.csv` · `pcr-reagents.csv` (C3 · C5 · C13 · C19) |
 | 7 | 요약 정보 | Full 3 / Almost Full 3 | 기존 원본, `status-values.csv` 폐기함/폐액통 상태 |
