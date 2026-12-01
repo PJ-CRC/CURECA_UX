@@ -101,6 +101,72 @@ started: 2026-12-01
 
 ## 근거
 
+요건 1 · 읽는 강도: 케이스 3 (다시 그리기). basis 없는 화면(케이스 3)이라 basis 뒤 바뀐 것 보기는 하지 않음.
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-SMP-001 | ① cids에 TI-TMG-02 · LI-TMG-02 | O | #2-2 · #3-2 Completed · Failed · Not Tested | 정의: Sample 상태는 Ordered, Ready, Running, Completed, Failed, Not Tested. 규칙 4: Ready였던 Sample이 Prep 시스템에서 검사가 진행되지 못한 채 회수되면 Not Tested |
+| 1 | 정책 | POL-SMP-002 | ① cids, ③ 화면 본문 | O | #3-1 Start · End Date/Time | 정의 Batch: Start = Run 또는 Quick Start에서 [Run Start]를 요청한 시점, End = Batch의 마지막 Sample 결과를 L-IOS가 D.A PC에서 받은 시점. 규칙 4: 일시는 YYYY-MM-DD hh:mm:ss |
+| 1 | 정책 | POL-SMP-004 | ① cids, ③ 화면 본문 · 반영 대기 | O | #3 Batch List · #3-1 Batch ID · Case 1-1 · Case 4 | 정의: Batch = [Run Start] 한 번으로 시작된 검사 묶음, Batch ID = 시스템이 주는 고유 번호. 규칙 1: Batch 카드는 장비 통합 상태가 Running을 시작할 때부터 Ready에 이를 때까지 쌓아 보여 주고, 다음 Running이 시작될 때 지우고 새로 쌓음. 규칙 2: 진행 중인 카드는 Start Date/Time 최신순, 끝난 카드는 그 아래. 규칙 3: 검사 중 STAT Storage에 넣으면 별도 Batch 카드. 규칙 4: 검사 배치 완료 상태는 Test Status 화면에 우선 넣지 않음 |
+| 1 | 정책 | POL-SMP-005 | ① cids, ③ | O | #2-2 · #3-2 수량 | 규칙 2: Test Status는 검사 항목(Product) 단위로 보여 줌 |
+| 1 | 정책 | POL-SMP-008 | ① cids, ③ | O | #2-2 · #3-2 STAT | 정의: STAT Sample = STAT Storage로 넣는 응급 Sample. 규칙 2: STAT Sample은 별도 Batch로 잡힘 |
+| 1 | 정책 | POL-SMP-009 | ① cids, ③ | O | #2-3 · #3-3 Progress (%) | 규칙 3: 단계별 진행률(%) = (완료 + 실패) ÷ 총 검사 수량 × 100. 앞 단계에서 Failed나 Not Tested가 된 검사는 다음 단계의 분모에서 뺌 |
+| 1 | 정책 | POL-TST-002 · POL-COM-005 | ④ POL-SMP-009가 가리킴 | - | | (Today's Orders · Dashboard(All) 규칙이라 Test Status에 쓰이지 않음) |
+| 1 | 기준 자료 | `glossary/status-values.csv` 장비 통합 상태 | ④ POL-SMP-001 · 004 · 009 data, #1 상태값 | O | #1 장비 통합 상태 | Not Initialized / Initializing / Ready / Running / Partial Running / Stopping / Paused / Error (8개) |
+| 1 | 기준 자료 | `glossary/status-values.csv` 검사 배치 완료 상태 | ④ POL-SMP-004 data | O | #3 Batch 카드 (넣지 않음의 근거) | Completed · Failed · Not Tested · Partially Completed · Stopped (분류 Batch). POL-SMP-004 규칙 4로 Test Status에는 넣지 않음 |
+| 1 | 기준 자료 | `policy/equipment-states.md` | #1 장비 통합 상태 (Q11 안의 근거 찾기) | O | #1 Initializing · Stopping · Paused | 2절: Initializing = 초기화 진행, 모든 기능 사용 제한, 완료 시 Ready. Stopping = 사용자 Stop, 전체 장비가 멈춤, 완료 시 Ready. Paused = 가동 중 Paused인 Module이 1대 이상이고 나머지는 Paused 또는 Ready. Test Status에 무엇을 보여 주는지는 없음 |
+| 1 | 기준 자료 | `policy/permission-matrix.csv` Test Management | 0번 User Type 확인 | O | TI · LI #0 User Type | Test Management: Service O · Admin O · User O |
+| 1 | 기준 자료 | `policy/client-mode-matrix.csv` Test Management > Test Status | 0번 L-IOS Client Mode 확인 (LI만) | O | LI #0 L-IOS Client Mode | Main Mode O · Console Mode O · MS Mode O |
+| 1 | 장비 | `policy/modules/` | ⑤ 화면에 Module 이름 없음 (검사 단계 이름만) | - | | (검사 단계 이름은 `glossary/modules.csv` 검사 단계와 같음, Module 문서를 쓸 요소 없음) |
+| 1 | 논의 대상 | DS-0001 · DS-0004 · DS-0005 | 글자로 찾음 (Test Status · POL-SMP-008) | - | | (모두 종료, Test Status에 바꿀 것 없음) |
+| 1 | Alert · Toast | 카탈로그 | 디스크립션에 Alert · Toast 없음 | - | | (조회만 하는 화면) |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 근거로 삼는 것 |
+| --- | --- |
+| TI · LI #1 Initializing · Stopping · Paused 때 화면 | 관련 자료 없음 (equipment-states는 기능 제한만). 요청자 답(요청자 확인 11)의 안대로 그리고 질문 대기 Q1 |
+| TI · LI #2-1 · #3-1 Remaining · Elapsed · Estimated Total Time 표기 | 관련 자료 없음. 기존 UX 화면설계서만 근거 |
+| TI · LI #3 Batch 카드 앵커 (Case 3) · 세로 스크롤 | 관련 자료 없음. 기존 UX 화면설계서만 근거 (Common UX는 3단계) |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 1 · TI · LI #1 "CURECA 구동 상태" · "장비 구동 상태" | 기존 화면이 정책과 다름 | `glossary/terms.csv` 장비 통합 상태, 반영 대기 LI-TMG-02-R02 · TI-TMG-02-R04 | C1 |
+| 1 · TI · LI #1 "Patial Running" | 기존 화면이 정책과 다름 | `glossary/terms.csv` Partial Running, 반영 대기 LI-TMG-02-R01 · TI-TMG-02-R02 | C2 |
+| 1 · TI · LI 화면 글자 "Not tested" (기본 화면 · Case 1 · 2 · 4) | 기존 화면이 정책과 다름 | `glossary/terms.csv` Not Tested, 반영 대기 LI-TMG-02-R01 · TI-TMG-02-R03 | C3 |
+| 1 · TI · LI #3 · Case 1-1 Batch 카드 유지 · 초기화 | 기존 화면이 정책과 다름 (Case 1-1 "Ready가 되면 사라짐") | POL-SMP-004 규칙 1, 요청자 확인 5 안 1 | C4 |
+| 1 · TI · LI #3-1 "D.A.PC" | 기존 화면이 정책과 다름 | `glossary/terms.csv` D.A PC, POL-SMP-002 | C5 |
+| 1 · TI · LI #2-2 · #3-2 Progress 하위 항목 표기 | 기존 화면이 정책과 다름 (두 곳 표기가 다름) | 반영 대기 LI-TMG-02-R05 · TI-TMG-02-R08, 요청자 확인 10 | C6 |
+| 1 · TI #1 · #3 케이스 참조 "LI-TMG-02/Case" | 기존 화면이 정책과 다름 | 반영 대기 TI-TMG-02-R01 | C7 |
+| 1 · TI · LI #1 Initializing · Stopping · Paused | 정책에 없음 (이 화면만의 표시, 논의 대상 만들지 않음) | `policy/equipment-states.md`, 요청자 확인 11 | Q1 |
+| 1 · TI · LI #3 정렬 | 정책에 있음 | POL-SMP-004 규칙 2 | 3단계 정책 ID로 이음 |
+| 1 · TI · LI #3-1 Start · End Date/Time | 정책에 있음 | POL-SMP-002 정의 · 규칙 4 | 3단계 정책 ID로 이음 |
+| 1 · TI · LI #2-2 · #3-2 Product 단위 · STAT | 정책에 있음 | POL-SMP-005 규칙 2, POL-SMP-008 | 3단계 정책 ID로 이음 |
+| 1 · TI · LI #2-3 · #3-3 진행률 | 정책에 있음 | POL-SMP-009 규칙 3 | 3단계 정책 ID로 이음 |
+| 1 · TI · LI #3 검사 배치 완료 상태를 넣지 않음 | 정책에 있음 (규칙 4). 단 요청자 답(요청자 확인 9)은 Completed 등을 검체 상태값으로 보아, POL-SMP-004 정의 · `status-values.csv` 검사 배치 완료 상태(분류 Batch)와 다르게 말함 | POL-SMP-004 정의 · 규칙 4, `glossary/status-values.csv` | 요청자 확인 13 (예외) |
+| 1 · TI · LI #0 User Type · LI L-IOS Client Mode | 정책에 있음 (asis 머리말과 같음) | `policy/permission-matrix.csv`, `policy/client-mode-matrix.csv` | 3단계 0번에 그대로 |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| (없음 - 요청자 확인 13의 답에 따라 생길 수 있음) | | | | | |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| CURECA 구동 상태, 장비 구동 상태 | 장비 통합 상태 | TI · LI #1 | | 2단계 |
+| Patial Running | Partial Running | TI · LI #1 | | 2단계 |
+| Not tested | Not Tested | TI · LI 화면 글자 (기본 화면 · Case 1 · 2 · 4) | | 2단계 |
+| D.A.PC | D.A PC | TI · LI #3-1 | | 2단계 |
+| 검체 | Sample | TI · LI #3-1 End Date/Time · Case 1-1 · 1-2 | | 2단계 |
+| 표출 (항목) | 노출 | TI · LI #2-1 · #2-2 · #2-3 · #3-1 · #3-2 · #3-3 | | 2단계 |
+
 ## 설계
 
 ## 질문 대기
