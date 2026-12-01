@@ -115,10 +115,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - Full : <span style="color:red">만재 센서가 감지한 경우 (센서가 없는 Waste Bin/Bottle은 Fill Level 계산값이 100%인 경우)</span>
   - Almost Full : <span style="color:red">Waste Bin/Bottle</span> Fill Level이 70% 이상인 경우<span style="color:red"> (만재 센서가 감지하지 않으면 계산값이 100% 이상이어도 Almost Full)</span>
   - Available : <span style="color:red">Waste Bin/Bottle</span> Fill Level이 70% 미만인 경우
+- <span style="color:red">항목 수가 0이어도 0으로 노출</span>
+- <span style="color:red">항목 수를 선택해도 상세 화면으로 이동하지 않음</span>
 - <span style="color:red">Waste Bin/Bottle 상태(Full, Almost Full)와 관계없이 [Quick Start] 선택 가능</span>
 - 데이터 집계 기준
   - Module별 하위 <span style="color:red">Waste Bin/Bottle</span> 기준으로 카운팅
-- 공통 UX 참고 : COMM-4-a(3/4)<span style="color:red">, COMM-5-e</span>
+- 공통 UX 참고 : COMM-4-a(3/4)
 - <span style="color:red">정책 참고 : POL-INV-005, POL-SMP-007</span>
 
 **7  [Cancel] 버튼**
