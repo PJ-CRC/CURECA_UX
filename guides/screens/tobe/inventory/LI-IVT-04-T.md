@@ -19,7 +19,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 # LI-IVT-04-T Inventory Reagent
 
 - T/L 차이: 디스크립션 같음. LNB 메뉴와 왼쪽 카드 목록의 PCR 카드 예시만 다름 (L은 GI-Bacteria(II) · GI-Parasite · GI-Virus · Respiratory Panel 1 4장)
-- 호출하는 화면: [LI-IVT-04-T-P] Reagent Item details Popup (3-7 [Item details])
+- 호출하는 화면: [LI-IVT-04-T-P] Reagent Item details Popup (3-7 <span style="color:red">[Item Details]</span>)
 - 호출되는 곳: LNB > Inventory > Reagents Tab, [LI-IVT-01-T] 등 Inventory Tab 구성
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -46,17 +46,17 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 - 기능
   - Status : Insufficient, Low, <span style="color:red">Sufficient</span>
   - 상태값 옆 숫자는 좌측 영역의 Status별 건수 노출
-  - Reagents type : 공정별 <span style="color:red">Reagent</span>를 모아볼 수 있는 기능 제공
+  - <span style="color:red">Reagents Type</span> : 공정별 <span style="color:red">Reagent</span>를 모아볼 수 있는 기능 제공
 - Default : 모든 Chip이 선택되지 않은 상태(전체 데이터 노출)
 - 드롭다운 리스트 항목
-  - Reagents type : <span style="color:red">#Sample Preparation</span>, #Nucleic Acid Extraction, #PCR
+  - <span style="color:red">Reagents Type</span> : <span style="color:red">#Sample Preparation</span>, #Nucleic Acid Extraction, #PCR
 - 동작
   - Chip 클릭 시 선택 상태로 변경, 해당 Status 값에 해당하는 데이터만 필터링하여 노출
   - 동일 Chip 재클릭 시 선택 해제, 필터링 해제되어 전체 데이터 노출
   - 다중 선택 : Chip은 여러 개 동시에 선택 가능하며 선택된 상태값에 해당되는 모든 데이터가 필터링되어 노출
   - 적용 범위 : 좌측 / 우측 영역 모두 동일하게 필터링 적용
   - 우측 영역 규칙 : Status 값에 해당하는 Storage만 필터링되어 노출
-  - Reagents type : 좌측 카드의 카드명 하단에 노출되는 문구(Reagents type)를 기준으로 필터링
+  - <span style="color:red">Reagents Type</span> : 좌측 카드의 카드명 하단에 노출되는 문구(<span style="color:red">Reagents Type</span>)를 기준으로 필터링
 - 공통 UX 참고 : COMM-5-f
 - 정책 참고 : POL-INV-003
 
@@ -125,8 +125,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
   - 예외 처리 : 위의 상황이 아닐 경우 '-'로 노출
 - 정책 참고 : POL-INV-003
 
-**2-7  Reagents type**
-- 상단의 Reagents type 선택에 따라 필터링하여 보여지는 값을 노출하는 영역
+**2-7  Reagents Type**
+- 상단의 <span style="color:red">Reagents Type</span> 선택에 따라 필터링하여 보여지는 값을 노출하는 영역
 - fileType이 "Pretreatment"인 경우 = Sample Preparation 노출
 - fileType이 "Extraction"인 경우 = Nucleic Acid Extraction 노출
 - fileType이 "PCR"인 경우 = PCR 노출
@@ -177,7 +177,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
   - 예외 처리 : 위의 상황이 아닐 경우 '-'로 노출
 - 정책 참고 : POL-INV-003
 
-**3-7  [Item details] 버튼**
+**3-7  [Item Details] 버튼**
 - 정의 : 해당 <span style="color:red">Reagent</span>의 개별 상세 정보를 확인할 수 있는 Popup 호출
 - 동작
   - 클릭 시 Popup 노출 : LI-IVT-04-T-P
@@ -201,7 +201,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 - Tooltip 문구
   - Capacity: Shown only for fixed-capacity storage.
   - Required Qty: Displays the additional quantity required based on current inventory.
-  - Status: Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock)
+  - Status: Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), <span style="color:red">Insufficient(no stock).</span>
 - 공통 UX 참고 : COMM-5-v
 
 ## 케이스
@@ -232,12 +232,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 | Inventory | 화면 제목 | LID-IVT-001 |
 | Summary · Overview · Consumables · Reagents · Waste Bin/Bottle · Usage History | 화면 Tab | LID-IVT-002 · LID-IVT-003 · LID-RUN-044 · LID-SPT-043 · LID-IVT-053 · LID-IVT-004 |
 | Insufficient · Low · Sufficient | 화면 1 · 2-6 | LID-DAS-028 · LID-DAS-029 · LID-RUN-043 |
-| Reagents type | 화면 1 | LID-RUN-049 |
+| Reagents Type | 화면 1 | LID-RUN-049 |
 | #Sample Preparation · #Nucleic Acid Extraction · #PCR | 화면 1 · 2-7 | LID-IVT-144 · LID-IVT-145 · LID-IVT-146 |
 | Refresh | 화면 4 | LID-RUN-033 |
 | Remaining Qty · Required Qty · Status | 화면 2 열 제목 | LID-RUN-030 · LID-RUN-031 · LID-EVT-017 |
 | Location · Capacity | 화면 3 열 제목 | LID-RUN-050 · LID-IVT-022 |
-| Item details | 화면 3-7 | LID-IVT-137 |
+| Item Details | 화면 3-7 | LID-IVT-137 |
 | Pretreatment Reagents · STARMag M96 Kit · STARMag Universal Cartridge Kit · Allplex™ GI-Virus Assay · Allplex™ Respiratory Panel 1 · Allplex™ GI-Parasite Assay · Allplex™ GI-Bacteria(II) Assay | 화면 2-1 카드 제목 | LID-RUN-048 · LID-IVT-101 · LID-IVT-102 · LID-IVT-093 · LID-IVT-096 · LID-IVT-103 · LID-IVT-092 |
 | Sample Preparation · Nucleic Acid Extraction · PCR | 화면 2-7 | LID-SPT-024 · LID-SPT-025 · LID-SPT-033 |
 | LB Tub (Prep) · PBS Tub · Saline Tub · ASL Standard Tube · PBS Standard Tube · Prelyser Standard Tube · Saline Standard Tube · EB DWP · LB DWP · MB DWP · WB1 DWP · WB2 DWP · Spin Tip · BB Tub · EB Tub · WB1 Tub · WB2 Tub · WB3 Tub · LB Tub · MB Tube · PK Tube · Buffer Cartridge Cap · 5X GI-V MOM · 5X Real-time One-step Buffer · GI-V PC · Real-time One-step Enzyme · RNase-free Water · GI-V IC · 5X RP1 MOM · RP1 PC · RP-V IC · 5X GI-P MOM · EM2 · GI-P PC · GI-BP IC · 5X GI-B(II) MOM · GI-B(II) PC | 화면 2-3 · 3-1 (품목 이름) | LID-IVT-080 · LID-IVT-057 · LID-IVT-081 · LID-IVT-082 · LID-IVT-083 · LID-IVT-084 · LID-IVT-085 · LID-IVT-055 · LID-IVT-073 · LID-IVT-054 · LID-IVT-086 · LID-IVT-087 · LID-IVT-088 · LID-IVT-059 · LID-IVT-063 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-079 · LID-MAS-013 · LID-MAS-014 · LID-IVT-129 · LID-IVT-104 · LID-IVT-105 · LID-IVT-106 · LID-IVT-107 · LID-IVT-108 · LID-IVT-075 · LID-IVT-109 · LID-IVT-110 · LID-IVT-077 · LID-IVT-111 · LID-IVT-112 · LID-IVT-113 · LID-IVT-074 · LID-IVT-114 · LID-IVT-115 |
@@ -247,4 +247,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 | Expired reagents are discarded or returned unused, depending on the instrument. | 화면 3-3 | LID-RUN-058 |
 | Capacity · Shown only for fixed-capacity storage. | 디스크립션 5 (Tooltip) | LID-IVT-022 · LID-RUN-052 |
 | Required Qty · Displays the additional quantity required based on current inventory. | 디스크립션 5 (Tooltip) | LID-RUN-031 · LID-RUN-032 |
-| Status · Status is determined by run availability · Sufficient(enough stock) · Low(partial shortage) · Insufficient(no stock) | 디스크립션 5 (Tooltip) | LID-EVT-017 · LID-RUN-053 · LID-IVT-157 · LID-IVT-158 · LID-IVT-159 |
+| Status · Status is determined by run availability · Sufficient(enough stock) · Low(partial shortage) · Insufficient(no stock). | 디스크립션 5 (Tooltip) | LID-EVT-017 · LID-RUN-053 · LID-IVT-157 · LID-IVT-158 · LID-IVT-159 |

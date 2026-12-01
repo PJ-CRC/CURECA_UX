@@ -90,7 +90,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 - 정책 참고 : POL-INV-002
 
 **2  Overview by Module Tooltip**
-- Tooltip 문구 : Displays total inventory aggregated across all <span style="color:red">modules. Select</span> a module to view its individual stock details
+- Tooltip 문구 : Displays total inventory aggregated across all <span style="color:red">modules. Select</span> a module to view its <span style="color:red">individual stock details.</span>
 - 공통 UX 참고 : COMM-5-v
 
 **3  [Refresh] 버튼**
@@ -109,7 +109,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 
 #### 1-1. Consumable Storage에 Docked 상태인 Trolley가 없음
 
-- 'No docked trolleys' 문구 노출
+- '<span style="color:red">No docked trolleys.</span>' 문구 노출
 
 ### Case 2. 등록된 Module이 없을 경우
 
@@ -119,7 +119,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 
 #### 2-1. 그 Module 열에 등록된 Module 없음
 
-- 'No registered modules available' 문구 노출
+- '<span style="color:red">No registered modules available.</span>' 문구 노출
 
 ### Case 3. 입고 종류에 따라 가변형으로 변하는 Storage(대상 : Consumable Storage, Plate Sealing)
 
@@ -179,6 +179,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | PCR Plate · 300 μL Tip (1) · 300 μL Tip (2) | 화면 1 PCR Setup 열 | LID-SPT-031 · LID-IVT-056 |
 | MM Tube · Sealing Film (1) · Sealing Film (2) · Allplex™ GI-Bacteria(I) Assay · Allplex™ GI-Bacteria(II) Assay · Allplex™ GI-Virus Assay · Allplex™ HPV28 Detection · Allplex™ PneumoBacter Assay · Allplex™ Respiratory Panel 1 · Allplex™ Respiratory Panel 2 · Allplex™ Respiratory Panel 3 · Anyplex™ II STI-12 Detection | 화면 1 Plate Sealing 열 · 케이스 Case 3-2 | LID-IVT-089 · LID-IVT-090 · LID-IVT-091 · LID-IVT-092 · LID-IVT-093 · LID-IVT-094 · LID-IVT-095 · LID-IVT-096 · LID-IVT-097 · LID-IVT-098 · LID-IVT-099 |
 | {n} ea · {n} ea ({m} racks) · {n} ea ({m} rack) · {n} rxns ({m} DWPs) · {n} rxns ({m} DWP) · {n} rxns ({m} tubes) · {n} rxns ({m} tube) · {n} rxns ({m} racks) · {n} rxns ({m} rack) · {n} rxns ({m} sets) · {n} ea ({m} sets) · {n} ea ({m} socket) | 화면 1 수량 (n · m = 수량) | LID-IVT-130 · LID-IVT-124 · LID-IVT-126 · LID-IVT-123 · LID-IVT-131 · LID-IVT-132 · LID-IVT-133 · LID-IVT-125 · LID-IVT-134 · LID-IVT-128 · LID-IVT-135 · LID-IVT-136 |
-| Displays total inventory aggregated across all modules. Select a module to view its individual stock details | 디스크립션 2 | LID-IVT-013 |
-| No docked trolleys | 케이스 Case 1-1 | LID-IVT-014 |
-| No registered modules available | 케이스 Case 2-1 | LID-IVT-015 |
+| Displays total inventory aggregated across all modules. Select a module to view its individual stock details. | 디스크립션 2 | LID-IVT-013 |
+| No docked trolleys. | 케이스 Case 1-1 | LID-IVT-014 |
+| No registered modules available. | 케이스 Case 2-1 | LID-IVT-015 |

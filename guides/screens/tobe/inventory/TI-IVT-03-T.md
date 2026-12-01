@@ -24,7 +24,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 # TI-IVT-03-T Inventory Consumables
 
 - T/L 차이: 화면 · 디스크립션 같음. LNB 메뉴만 다름
-- 호출하는 화면: [TI-IVT-03-T-P] Consumables Item details popup (3-7 [Item details])
+- 호출하는 화면: [TI-IVT-03-T-P] Consumables Item details popup (3-7 <span style="color:red">[Item Details]</span>)
 - 호출되는 곳: LNB > Inventory > Consumables Tab, [TI-IVT-01-T] 등 Inventory Tab 구성
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -176,7 +176,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
   - 예외 처리 : 위의 상황이 아닐 경우 '-'로 노출
 - 정책 참고 : POL-INV-003
 
-**3-7  [Item details] 버튼**
+**3-7  [Item Details] 버튼**
 - 정의 : 해당 <span style="color:red">Consumable</span>의 개별 상세 정보를 확인할 수 있는 Popup 호출
 - 동작
   - 클릭 시 Popup 노출 : TI-IVT-03-T-P
@@ -192,7 +192,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 - Tooltip 문구
   - Capacity: Shown only for fixed-capacity storage.
   - Required Qty: Displays the additional quantity required based on current inventory.
-  - Status: Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock)
+  - Status: Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), <span style="color:red">Insufficient(no stock).</span>
 - 공통 UX 참고 : COMM-5-v
 
 ## 케이스
@@ -227,7 +227,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | Refresh | 화면 4 | LID-RUN-033 |
 | Remaining Qty · Required Qty · Status | 화면 2 열 제목 | LID-RUN-030 · LID-RUN-031 · LID-EVT-017 |
 | Location · Capacity | 화면 3 열 제목 | LID-RUN-050 · LID-IVT-022 |
-| Item details | 화면 3-7 | LID-IVT-137 |
+| Item Details | 화면 3-7 | LID-IVT-137 |
 | Plates · Tips · Tubes | 화면 2-1 카드 제목 | LID-RUN-045 · LID-RUN-046 · LID-RUN-047 |
 | 96-DWP · PCR Plate · 1000 μL Tip · 300 μL Tip · Wide Bore Tip · Empty Standard Tube · MM Tube · Sealing Film · Stool Swab | 화면 2-2 · 2-3 · 3-1 (품목 이름) | LID-SPT-020 · LID-SPT-031 · LID-IVT-058 · LID-IVT-056 · LID-IVT-070 · LID-IVT-071 · LID-IVT-089 · LID-IVT-090 · LID-IVT-072 |
 | Consumable Storage · PCR Setup | 화면 3-2 (Module 이름) | LID-EVT-049 · LID-SPT-026 |
@@ -235,4 +235,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | {n} ea · {n} ea ({m} rack) · {n} ea ({m} racks) · {n} ea ({m} socket) · {n} ea ({m} sockets) · {n} DWPs · {n} racks · {n} sets | 화면 2-4 · 2-5 · 3-4 · 3-5 · 3-6 (n · m = 수량) | LID-IVT-130 · LID-IVT-126 · LID-IVT-124 · LID-IVT-136 · LID-IVT-138 · LID-IVT-139 · LID-IVT-140 · LID-IVT-141 |
 | Capacity · Shown only for fixed-capacity storage. | 디스크립션 5 (Tooltip) | LID-IVT-022 · LID-RUN-052 |
 | Required Qty · Displays the additional quantity required based on current inventory. | 디스크립션 5 (Tooltip) | LID-RUN-031 · LID-RUN-032 |
-| Status · Status is determined by run availability · Sufficient(enough stock) · Low(partial shortage) · Insufficient(no stock) | 디스크립션 5 (Tooltip) | LID-EVT-017 · LID-RUN-053 · LID-IVT-157 · LID-IVT-158 · LID-IVT-159 |
+| Status · Status is determined by run availability · Sufficient(enough stock) · Low(partial shortage) · Insufficient(no stock). | 디스크립션 5 (Tooltip) | LID-EVT-017 · LID-RUN-053 · LID-IVT-157 · LID-IVT-158 · LID-IVT-159 |

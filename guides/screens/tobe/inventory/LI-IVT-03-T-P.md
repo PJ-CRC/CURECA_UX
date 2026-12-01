@@ -20,7 +20,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 
 - T/L 차이: Popup · 디스크립션 같음
 - 호출하는 화면: 없음 (5 [Close] · 6 [X] 닫기)
-- 호출되는 곳: [LI-IVT-03-T] Consumables Tab 3-7 [Item details]
+- 호출되는 곳: [LI-IVT-03-T] Consumables Tab 3-7 <span style="color:red">[Item Details]</span>
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
@@ -32,7 +32,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
   - 장비에 입고되어 있는 <span style="color:red">Consumable</span>의 <span style="color:red">Barcode</span> 단위로 목록 생성 : <span style="color:red">Module (Index)</span> + Storage + <span style="color:red">Barcode</span>
   - Buffer 공간에 있는 것도 모두 노출
 - 동작
-  - Inventory > Consumables Tab 내 [Item details] 버튼을 통해 진입
+  - Inventory > Consumables Tab 내 <span style="color:red">[Item Details]</span> 버튼을 통해 진입
 - User Type : Service, Admin, User
 - L-IOS Client Mode : Main Mode, Console Mode, MS Mode
 - 정책 참고 : POL-INV-001, POL-INV-004
@@ -51,7 +51,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 - 컬럼 항목
   - Location : 해당 <span style="color:red">Consumable</span>이 적재되는 '<span style="color:red">Module (Index)</span> > Storage Unit' 기준으로 노출
   - <span style="color:red">Barcode</span> : Material Setup 메뉴에서 <span style="color:red">Consumable</span> 입고 시 찍은 제품의 <span style="color:red">Barcode</span> 노출
-  - Location in storage : 해당 <span style="color:red">Consumable</span>의 위치 값 노출
+  - <span style="color:red">Location In Storage</span> : 해당 <span style="color:red">Consumable</span>의 위치 값 노출
     - Trolley 경우 : Trolley ID / Tray Floor / Position
     - <span style="color:red">Dx 시스템 Storage의 Drawer</span> 경우 : <span style="color:red">Drawer</span> 위치값 단일 노출
   - Inbound Date : Material Setup 메뉴에서 Storage에 <span style="color:red">Consumable</span> 입고한 일자 노출
@@ -101,10 +101,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Item details | 화면 1 위 Popup 제목 | LID-IVT-137 |
+| Item Details | 화면 1 위 Popup 제목 | LID-IVT-137 |
 | 1000 μL Tip | 화면 1 (품목 이름) | LID-IVT-058 |
 | Remaining Qty | 화면 3 · 2-1 | LID-RUN-030 |
-| Location · Barcode · Location in storage · Inbound Date | 화면 2-1 컬럼 | LID-RUN-050 · LID-SPT-018 · LID-IVT-047 · LID-IVT-048 |
+| Location · Barcode · Location In Storage · Inbound Date | 화면 2-1 컬럼 | LID-RUN-050 · LID-SPT-018 · LID-IVT-047 · LID-IVT-048 |
 | Consumable Storage | 화면 2-1 (Module 이름) | LID-EVT-049 |
 | Trolley | 화면 2-1 (Unit 이름) | LID-EVT-056 |
 | {n} ea ({m} rack) · {n} ea ({m} racks) | 화면 2-1 · 3 (n · m = 수량) | LID-IVT-126 · LID-IVT-124 |

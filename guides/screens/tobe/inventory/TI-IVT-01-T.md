@@ -42,15 +42,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 - User Type : Service, Admin, User
 - 정책 참고 : POL-INV-001, POL-EQP-009
 
-**1  Inventory status 영역**
+**1  Inventory Status 영역**
 - 정의
   - 현재 검사 진행 기준으로 검사 완료에 필요한 Consumable 및 Reagent 부족 리스트 노출
 - 노출 조건
   - 항시 노출
   - <span style="color:red">Sample Storage의 Inbound Trolley가 Docked 상태이거나, [Run Start] 뒤 진행 중인 Batch가 끝나지 않았으면 부족 리스트 노출</span>
   - <span style="color:red">장비 통합 상태가 Partial Running · Error가 되어도 Batch가 끝나기 전이면 부족 리스트 계속 노출</span>
-  - <span style="color:red">위 두 조건이 모두 아닐 경우</span> 'Shown only if system running or Inbound Trolley docked' 문구 노출
-  - <span style="color:red">위 조건에 해당하나</span> 부족한 Consumable · Reagent가 없을 경우 'No actions required' 문구 노출
+  - <span style="color:red">위 두 조건이 모두 아닐 경우</span> 'Shown only if system running or <span style="color:red">Inbound Trolley docked.</span>' 문구 노출
+  - <span style="color:red">위 조건에 해당하나</span> 부족한 Consumable · Reagent가 없을 경우 '<span style="color:red">No actions required.</span>' 문구 노출
 - 정렬
   - 상태값 Insufficient, Low 순으로 우선 정렬
   - 동일 상태값 내에서는 부족 수량이 많은 Consumable 또는 Reagent 순으로 정렬
@@ -95,7 +95,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 - 중앙 영역에 {현재 페이지/총 페이지} 노출
 - 공통 UX 참고 : COMM-5-l
 
-**1-7  Inventory status Tooltip**
+**1-7  Inventory Status Tooltip**
 - Tooltip 문구
   - <span style="color:red">~~Shows required items by replenishment priority, visible only when system is running or Inbound Trolley is docked~~</span>
   - <span style="color:red">~~Shows required items by replenishment priority~~</span>
@@ -109,7 +109,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
   - <span style="color:red">각 Module에 설치된 제조사의 Waste Bin/Bottle Unit만 노출</span>
 - 노출 조건
   - 항시 노출
-  - 노출되는 항목이 없을 경우 'No actions required' 문구 노출
+  - 노출되는 항목이 없을 경우 '<span style="color:red">No actions required.</span>' 문구 노출
 - 정렬
   - 상태값 Full 및 Almost Full 순으로 우선 정렬
   - 동일 상태값 내에서는 Fill Level이 높은 순으로 정렬
@@ -153,9 +153,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 
 #### 1-1. 한 섹션에 최대 6개 노출, 6개 이하일 경우 가변형 및 Pagination 제거, 7건 이상일 경우 Pagination 적용(모든 영역 동일)
 
-- 6개 이하인 경우의 Inventory status 영역 (항목 3개)
+- 6개 이하인 경우의 <span style="color:red">Inventory Status</span> 영역 (항목 3개)
 
-### Case 2. 구동 중이 아닐 경우, 'Shown only if system running or Inbound Trolley docked' 문구 노출
+### Case 2. 구동 중이 아닐 경우, 'Shown only if system running or Inbound Trolley docked.' 문구 노출
 
 - 디스크립션 번호 : 1
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
@@ -165,7 +165,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 
 - 요약 정보는 '-'로 노출
 
-### Case 3. 작업해야 할 항목이 없을 경우, 'No actions required' 문구 노출
+### Case 3. 작업해야 할 항목이 없을 경우, 'No actions required.' 문구 노출
 
 - 디스크립션 번호 : 1, 3
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
@@ -193,7 +193,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | 3-1 | 요약 정보 | Full 2 / Almost Full 20 | 기존 원본, `status-values.csv` 폐기함/폐액통 상태 |
 | 3 | Waste Bin/Bottle 리스트 6행 | 1 PCR Setup (1) · Waste Bin · Full / 2 Flexible Extraction (1) · Liquid Waste Bottle · Full / 3 High-throughput Extraction (1) · DWP Waste Bin · 90% / 4 Plate Sealing (1) · Sealer Waste Bin (1) · 85% / 5 Universal PCR (1) · Waste Bin · 75% / 6 Sample Pre-treatment (1) · Tip Waste Bin (Upper) · 71% | 기존 원본 6행, `module-units.csv` |
 | 3 | Pagination | 1/3 | 기존 원본 |
-| Case 1-1 | Inventory status 3행 | 요약 Insufficient 3 (Consumable 3 · Reagent -) / Low 5 (Consumable 3 · Reagent 2), 1 MB DWP … 250 rxns (3 DWPs) / 2 EB DWP … 250 rxns (3 DWPs) / 3 300 μL Tip · PCR Setup (1) / 300 μL Tip Storage (1) · 0 · 100 ea (2 racks) | 기존 원본 Case, `status-values.csv`, `glossary.md` |
+| Case 1-1 | Inventory Status 3행 | 요약 Insufficient 3 (Consumable 3 · Reagent -) / Low 5 (Consumable 3 · Reagent 2), 1 MB DWP … 250 rxns (3 DWPs) / 2 EB DWP … 250 rxns (3 DWPs) / 3 300 μL Tip · PCR Setup (1) / 300 μL Tip Storage (1) · 0 · 100 ea (2 racks) | 기존 원본 Case, `status-values.csv`, `glossary.md` |
 | Case 2-1 | 요약 정보 | Insufficient - (Consumable - · Reagent -) / Low - (Consumable - · Reagent -) | 기존 원본 Case, `status-values.csv` |
 | Case 3-1 | 요약 정보 | Insufficient - / Low - (Consumable - · Reagent -) | 기존 원본 Case, `status-values.csv` |
 
@@ -208,7 +208,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | Reagents | 화면 Tab | LID-SPT-043 |
 | Waste Bin/Bottle | 화면 Tab | LID-IVT-053 |
 | Usage History | 화면 Tab | LID-IVT-004 |
-| Inventory status | 화면 1 | LID-IVT-156 |
+| Inventory Status | 화면 1 | LID-IVT-156 |
 | Refresh | 화면 4 | LID-RUN-033 |
 | Insufficient | 화면 1-1 · 케이스 Case 1-1 · Case 2-1 · Case 3-1 | LID-DAS-028 |
 | Low | 화면 1-1 · 케이스 Case 1-1 · Case 2-1 · Case 3-1 | LID-DAS-029 |
@@ -219,13 +219,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | Waste Bin/Bottle Status | 화면 3 | LID-IVT-010 |
 | Full | 화면 3-1 · 3 리스트 | LID-DAS-030 |
 | Almost Full | 화면 3-1 | LID-DAS-031 |
-| Fill level | 화면 3-3 | LID-RUN-060 |
+| Fill Level | 화면 3-3 | LID-RUN-060 |
 | Next | 화면 1-6 · 3 (Indicator Pagination) | LID-RUN-025 |
-| Shown only if system running or Inbound Trolley docked | 디스크립션 1 · 케이스 Case 2-1 | LID-DAS-009 |
-| No actions required | 디스크립션 1 · 3 · 케이스 Case 3-1 | LID-IVT-009 |
+| Shown only if system running or Inbound Trolley docked. | 디스크립션 1 · 케이스 Case 2-1 | LID-DAS-009 |
+| No actions required. | 디스크립션 1 · 3 · 케이스 Case 3-1 | LID-IVT-009 |
 | Visible only when the system is running or the Inbound Trolley is docked. | 디스크립션 1-7 | LID-IVT-041 |
 | Shows the quantity of consumables required for the Run. | 디스크립션 1-7 | LID-IVT-042 |
-| Shows waste bin/bottle requiring emptying, prioritized by Full and Almost Full status | 디스크립션 3-5 | LID-IVT-011 |
+| Shows waste bin/bottle requiring emptying, prioritized by Full and Almost Full status. | 디스크립션 3-5 | LID-IVT-011 |
 | MB DWP · EB DWP · 300 μL Tip · PBS Tub · 1000 μL Tip · BB Tub · WB1 Tub · WB2 Tub · WB3 Tub · EB Tub · MB Tube | 화면 1-2 (품목 이름) | LID-IVT-054 · LID-IVT-055 · LID-IVT-056 · LID-IVT-057 · LID-IVT-058 · LID-IVT-059 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-063 · LID-MAS-013 |
 | High-throughput Extraction · PCR Setup · Consumable Storage · Flexible Extraction · Plate Sealing · Universal PCR · Sample Pre-treatment | 화면 1-2 · 3-2 (Module 이름) | LID-EVT-051 · LID-SPT-026 · LID-EVT-049 · LID-EVT-052 · LID-SPT-032 · LID-EVT-053 · LID-EVT-050 |
 | MB Storage · EB Storage · 300 μL Tip Storage · Trolley · Buffer Cartridge Storage · Waste Bin · Liquid Waste Bottle · DWP Waste Bin · Sealer Waste Bin · Tip Waste Bin (Upper) | 화면 1-2 · 3-2 (Unit 이름) | LID-IVT-064 · LID-IVT-065 · LID-EVT-064 · LID-EVT-056 · LID-EVT-063 · LID-IVT-066 · LID-IVT-067 · LID-IVT-122 · LID-IVT-068 · LID-IVT-069 |
