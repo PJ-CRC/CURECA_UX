@@ -2,8 +2,8 @@
   "id": "brex-06_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-01T15:26:08+09:00",
+  "status": "완료",
+  "at": "2026-12-01T15:28:35+09:00",
   "createdAt": "2026-12-01T15:08:46+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -18,11 +18,58 @@
   "type": "요청",
   "layout": "",
   "text": "작업규칙 수정된게 있는데 다시 체크 해줘봐",
-  "note": "Q4 답(컴포넌트 없이) 받아 이어서 진행\n\n작업 기준: basis 2026-12-01 15:25 · 작업규칙 CURECA 작업규칙 @수정본(2026-12-01 14:40) · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
-  "shot": "",
-  "shots": [],
+  "note": "R015는 Q4 답대로 Filled Table Cell 148개를 컴포넌트 없는 같은 모양의 요소로 바꿨고, 화면 모양은 그대로입니다.\n\n**고친 것**\n- **바탕 118개:** Module Status 표 · 항목 이름 열 · 범례의 바탕 칸을 일반 프레임(`Cell Background`)으로 바꿨습니다. 크기 · 자리 · 흰 바탕 · 아래 선은 그대로입니다.\n  - TI-INS-01-T 25개 · LI-INS-01-T 25개 · LI-INS-01-T/Case 48개 · TI-INS-02-T 10개 · LI-INS-02-T 10개\n- **글이 든 표 칸 30개:** Device 표(CFX96 · Y)와 Storage 표(No item.) 칸도 같은 컴포넌트라 함께 일반 프레임(`Table Cell`)으로 바꿨습니다. 글 · 글꼴(Inter Medium)은 그대로입니다.\n  - TI-INS-02-T 15개 · LI-INS-02-T 15개\n\n**다시 본 결과**\n- 남은 Filled Table Cell 인스턴스는 0개입니다. 바꾼 148개 모두 크기 · 자리가 바뀌지 않았고, TI-INS-02-T 스크린샷에서도 겹치거나 달라진 곳이 없습니다.\n- 이로써 이번 점검에서 높이를 바꾼 인스턴스는 남지 않았습니다(마침 점검 7).\n\n**[확인 필요]**\n- C1 Q4를 물을 때 148개 모두 내용 없는 바탕이라고 했는데, 30개는 글이 든 표 칸이었습니다. 답하신 대상(148개)대로 모두 바꿨습니다.\n- C2 Instrument는 UI 확정 뒤라 이번 R015에서 바뀐 화면을 UI팀에 알려야 할 수 있습니다.\n- 작업 기록(20261130-최고관리자-instrument)의 「컴포넌트 없이 그린 요소」 표와 「찾은 것」에 남겼습니다. Instrument 작업 자체는 R014의 요청자 확인 15 답을 그대로 기다립니다.\n\n규칙 점검: 공통 3-2(맞는 Variant가 없으면 컴포넌트 없이 · 높이 건드리지 않음) · 마침 점검 7 · 20 지킴. 화면 나눠 그리기 안 함 - 한 번의 스크립트로 같은 일을 함\n작업 기준: basis 2026-12-01 15:25 · 작업규칙 CURECA 작업규칙 @수정본(2026-12-01 14:40) · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "shot": "shots/brex-06_R015.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-06_R015.jpg",
+      "nodeId": "4231:4119",
+      "frame": "TI-INS-01-T"
+    },
+    {
+      "file": "shots/brex-06_R015-2.jpg",
+      "nodeId": "4232:5604",
+      "frame": "LI-INS-01-T"
+    },
+    {
+      "file": "shots/brex-06_R015-3.jpg",
+      "nodeId": "4232:16276",
+      "frame": "LI-INS-01-T/Case"
+    },
+    {
+      "file": "shots/brex-06_R015-4.jpg",
+      "nodeId": "4231:5715",
+      "frame": "TI-INS-02-T"
+    },
+    {
+      "file": "shots/brex-06_R015-5.jpg",
+      "nodeId": "4235:16516",
+      "frame": "LI-INS-02-T"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4231:4119",
+      "name": "TI-INS-01-T"
+    },
+    {
+      "nodeId": "4232:5604",
+      "name": "LI-INS-01-T"
+    },
+    {
+      "nodeId": "4232:16276",
+      "name": "LI-INS-01-T/Case"
+    },
+    {
+      "nodeId": "4231:5715",
+      "name": "TI-INS-02-T"
+    },
+    {
+      "nodeId": "4235:16516",
+      "name": "LI-INS-02-T"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
