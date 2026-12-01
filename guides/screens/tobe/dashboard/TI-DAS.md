@@ -173,20 +173,20 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | In Progress | 화면 1 | |
 | Completed | 화면 1 · 화면 3 (Test Status 요약) | |
 | Test Status | 화면 3 | |
-| Total Batches | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| Remaining Time | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| Elapsed Time | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| Estimated Total Time | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| Progress (Processed / Total) | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| STAT | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| Failed | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| Not Tested | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| Sample Preparation | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| Nucleic Acid Extraction | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| PCR Setup | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| Plate Sealing | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| PCR | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
-| hr · min | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| Total Batches | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| Remaining Time | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| Elapsed Time | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| Estimated Total Time | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| Progress (Processed / Total) | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| STAT | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| Failed | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| Not Tested | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| Sample Preparation | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| Nucleic Acid Extraction | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| PCR Setup | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| Plate Sealing | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| PCR | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
+| hr · min | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | |
 | More | 화면 3-1 · 5-1 · 6-1 · 7-1 · 케이스 Case 1-1 · 1-2 | |
 | Running | 화면 4 · 화면 3 (Test Status 요약) | |
 | Instrument Status | 화면 5 | |
