@@ -180,7 +180,7 @@ started: 2026-12-01
 | 검체 | Sample | TI · LI #0 · #1-1 · #1-3 · #1-7 · #1-8(L #1-6 · #1-7) · #2 · #2-1 · Case 1, TI-TMG-01-P #2 | | 2단계 |
 | 팝업 | Popup | TI · LI #4, TI-TMG-01-P #0 · #5 · #6 | | 2단계 |
 | 표출 (항목 · 값) | 노출 | TI · LI #2-1 · #3 | | 2단계 |
-| Check box, 체크박스 | Checkbox | TI #1-7 · #1-8, LI #1-6 · #1-7, TI-TMG-01-P #2-2 | | 2단계 |
+| Check box, 체크박스 | Checkbox | TI #1-7 · #1-8, LI #1-6 · #1-7, TI-TMG-01-P #2-2 · #5 | | 2단계 |
 | Test order 리스트 | Test Order 리스트 | TI · LI #2 제목 | | 2단계 |
 | .CVS, 엑셀파일, CSV | .csv | LI #4, TI #4 | | 2단계 |
 
@@ -217,6 +217,10 @@ started: 2026-12-01
 - 공통 UX 참고 번호를 새 번호로 바꿈 (변경 확인 없음, 케이스 3 3-3): COMM-5-s → 5-p, 5-f(1/2) · (2/2) → 5-h(1/2), 5-d(1/5) → 5-h(2/2) · 5-d, 5-m → 5-g, 5-i → 5-l, 5-j(4/4) → 5-m(2/4), 상태 값 COMM-4-a → 4-a(4/4). 기존에 참고 줄이 없던 1-1 · 1-7 · 1-8(L 1-6 · 1-7) · TI-TMG-01-P 2 · 2-1 · 2-2에 그 요소의 공통 UX 참고를 적음
 - 규칙에 없어 판단한 곳: TI-TMG-01-P #2 "T-IOS에서 수신되는"은 TI-TMG-01-R01과 같은 문제로 보이나 이 화면에는 반영 대기 항목이 없어 기존대로 둠 (5단계 반영 대기 후보)
 - 기존 원본 확인(3단계, Figma 읽기만): TI · LI-TMG-01 표 머리에 정렬 아이콘 없음, TI-TMG-01-P는 Order Date · Start · End Date/Time 머리에 숨긴 정렬 아이콘만 있음. TI-TMG-01에 노출 개수 Dropdown 없음
+- 3단계 그리기 (2026-12-01, 이어 받은 세션): TI-TMG-01-P 패널 · 라벨(C2 · C3) · 사용자 확인 목록, LI-TMG-01(T 복제 뒤 L 차이: L-IOS LNB · GNB, 검색 한 줄(LIS Transmission 없음), Send Results (LIS) 열 · 노출 개수 Dropdown · [Resend Results] 없음, 열 너비 원본대로, STAT 점 1 ~ 6행) · LI-TMG-01/Case(Case 1은 T 케이스 복제 뒤 STAT 점을 L 원본대로, Case 2 · 3은 L 원본 조각을 따와 Inter로)를 그림. TI-TMG-01/Case가 기획 프레임과 겹쳐(y 2240) 기획 프레임 아래 100px로 옮김
+- LI-TMG-01 화면 MD #2-1에 `케이스 참고 : LI-TMG-01/Case > Case 2` 줄을 더함 (Case 2의 디스크립션 번호가 2-1인데 참고 줄이 없었음, 마침 점검 5)
+- LI-TMG-01 Date(1-4): 원본 너비 403에서 기간 글자가 잘려(Inter) 407로 넓히고 뒤 요소(Status · Checkbox)를 4px 옮김. Case 3 Popup 조각의 설명 글 칸도 Inter 글 폭에 맞춰 넓힘 (공통 3-10)
+- 용어 점검(3단계 절차 3): TI-TMG-01-P #5 "체크박스" → Checkbox. LI-TMG-01 Case 2 조각(따온 표)의 글을 화면 MD 케이스 블록 표기로 맞춤(검체 → Sample, Prep 장비 → Prep 시스템, 바코드 → Barcode)
 - asis 페이지 업데이트 메모 자리 (그릴 때 옮김): TI-TMG-01 옆 `Frame 2095591101` (3543:102227, 230×154, 메모로 보임 - 그릴 때 확인), LI-TMG-01 옆 `ver` 3543:97643 · 3543:98012, TI-TMG-01-P 옆 `ver` 3543:102677. 진행상태-기획 3543:97268 (T 줄) · 3543:98011, 메뉴 보드는 Group 15 / Group 10 근처 - 그릴 때 확인
 
 ## 질문 대기
