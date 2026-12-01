@@ -29,7 +29,7 @@ started: 2026-12-01
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 처음부터
+이어서 작업할 곳: 3단계 그리기부터 · 화면 MD 14개 다 씀(흐름 2 · 3), 자리 잡기(공통 3-1)부터 할 차례 (다시 읽을 곳: 3단계 `flow/3-design.md` 절차 2 · 공통 3 · 공통 4 · 공통 5 · 하지 않는 것 · 마침 점검, `flow/3-design-case3.md` 흐름 3-4 · 공통 규칙에서 케이스 3만 다른 것 · 마침 점검 (케이스 3), `reference-rules/description.md` 5절 · 7절 / 작업 기록 "설계" 화면별 작업 · "질문 대기" · "변경 확인" · "뒤 단계용 확인 항목(claude)")
 
 ## 요청
 
@@ -112,19 +112,19 @@ started: 2026-12-01
 | --- | --- | --- | --- | --- |
 | 1 | 1. 기능 정의가 안 된 요소: Operation conditions의 순서 조정 · 추가 · 삭제 버튼이 버전 메모(v2.1.14)에만 있고 디스크립션에 없음 (카탈로그 Confirm_011 사용 화면에 TI-STN-03-02-02-M) | TI-STN-03-02-02-M #2 | 2단계 (POL-TST-007 · 카탈로그 대조), 못 풀면 3단계 질문 대기 | Q4 |
 | 2 | 1. 기능 정의가 안 된 요소: Protocol setting 검체별 디폴트 값이 "검체 배치롤 엑셀 파일 참고"로만 적혀 있음 (저장소에 없는 자료) | TI-STN-03-01-02-01-M #3 | 2단계 | Q5 |
-| 3 | 1. 기능 정의가 안 된 요소: 검색 [Reset]이 T-IOS Extraction Protocol에만 있고 Pre-Treatment Protocol · L-IOS 두 화면에는 없음 | TI-STN-03-02 #2-2, TI-STN-03-01 · LI-STN-03-01 · LI-STN-03-02 #2 | 3단계 (Common UX 검색 영역) | 3단계로 (Common UX 검색 영역) |
+| 3 | 1. 기능 정의가 안 된 요소: 검색 [Reset]이 T-IOS Extraction Protocol에만 있고 Pre-Treatment Protocol · L-IOS 두 화면에는 없음 | TI-STN-03-02 #2-2, TI-STN-03-01 · LI-STN-03-01 · LI-STN-03-02 #2 | 3단계 (Common UX 검색 영역) | 근거로 풀림 (COMM-5-p: 조회 조건 3개 이상일 때만 Reset, 기존대로 둠) |
 | 4 | 2. Alert · Confirm 보완 필요 지점: Extraction Protocol은 최소 1개인데 Modify에서 모두 골라 [Delete]할 때 안내가 없음. Process도 최소 1개인데 같음 | TI-STN-03-02-01 #2, TI-STN-03-01-02-01-M #3-4 | 2단계 | 근거로 풀림 (POL-TST-006 규칙 2: SG protocol은 지울 수 없어 Protocol은 늘 1개 이상) · Process는 Q6 |
 | 5 | 2. Alert · Confirm 보완 필요 지점: 적용 중인(Applied) Protocol을 [Delete]할 때 어떻게 되는지 없음 | TI-STN-03-01-01 · TI-STN-03-02-01 #2 | 2단계 | DS-0029 · Q3 |
 | 6 | 4. 요청과 기존 화면이 맞지 않는 곳: Mixing time(min) 범위가 화면 머리는 `0.0 ~ 999.9`, 세부정의 필드 정의는 `0 ~ 60` | TI-STN-03-02-02-V · -M · LI-STN-03-02-02 Operation conditions | 2단계 (POL-TST-007) | Q7 |
-| 7 | 5. 대상 화면에서 찾은 고칠 점: L-IOS도 `Tap` → `Tab`, `Pagenation` → `Pagination`, 출력 `yyyy-mm-dd hh-mm-ss` → `YYYY-MM-DD hh:mm:ss` (T-IOS는 반영 대기 TI-STN-03-01-R03 · R04, 답대로 L도 맞춤) | LI-STN-03-01 #1 · #4-4 · #5, LI-STN-03-01-02 #4, TI-STN-03-01-02 #4, TI-STN-03-02 · LI-STN-03-02 #6 · #5 | 3단계 | |
+| 7 | 5. 대상 화면에서 찾은 고칠 점: L-IOS도 `Tap` → `Tab`, `Pagenation` → `Pagination`, 출력 `yyyy-mm-dd hh-mm-ss` → `YYYY-MM-DD hh:mm:ss` (T-IOS는 반영 대기 TI-STN-03-01-R03 · R04, 답대로 L도 맞춤) | LI-STN-03-01 #1 · #4-4 · #5, LI-STN-03-01-02 #4, TI-STN-03-01-02 #4, TI-STN-03-02 · LI-STN-03-02 #6 · #5 | 3단계 | C9 |
 | 8 | 5. 대상 화면에서 찾은 고칠 점: `Not use` → `Not Used` (T-IOS -M은 반영 대기 TI-STN-03-02-02-M-R01) | TI-STN-03-02-02-V · LI-STN-03-02-02 Plate 5 · 7 Action | 3단계 | C3 |
 | 9 | 5. 대상 화면에서 찾은 고칠 점: 검체 타입 표기 `Raw_stool` → `Raw stool`, `eNAT_stool` → `eNAT stool`, `Fecal_swab` → `Fecal swab` (`glossary/sample-types.csv` UI 표기, 밑줄 글은 코드) | TI-STN-03-01-02 · LI-STN-03-01-02 #2, TI-STN-03-01-02-01-V · -M · LI-STN-03-01-02-01 #1 | 3단계 | C5 |
-| 10 | 5. 대상 화면에서 찾은 고칠 점: L-IOS Protocol Type 정의가 체크 · 하이픈(예전 정의)인데 화면은 Standard / Custom (버전 메모 v2.1.17) → T-IOS #3 정의와 같게 Standard / Custom | LI-STN-03-01-02 #3 | 3단계 | |
-| 11 | 5. 대상 화면에서 찾은 고칠 점: L-IOS에 Enhanced 라벨 정의가 없음(화면에는 Surepath (Enhanced)) → T-IOS #2-1 정의를 더함 | LI-STN-03-01-02 #2 | 3단계 | |
-| 12 | 5. 대상 화면에서 찾은 고칠 점: 패널 화면 이름 `Protocol Details` → `Extraction Protocol Setting` | TI-STN-03-02-02-M 패널 | 3단계 | |
-| 13 | 5. 대상 화면에서 찾은 고칠 점: 세부정의 검색 결과 없음 예시 목록 머리가 T-IOS는 `No.` 열, L-IOS는 `Copy` 열(L-IOS에 없는 기능) → 그 화면 목록 머리와 같게 | TI-STN-03-01 · LI-STN-03-01 세부정의 2-3, LI-STN-03-01 정렬 예시 | 3단계 | |
+| 10 | 5. 대상 화면에서 찾은 고칠 점: L-IOS Protocol Type 정의가 체크 · 하이픈(예전 정의)인데 화면은 Standard / Custom (버전 메모 v2.1.17) → T-IOS #3 정의와 같게 Standard / Custom | LI-STN-03-01-02 #3 | 3단계 | C19 |
+| 11 | 5. 대상 화면에서 찾은 고칠 점: L-IOS에 Enhanced 라벨 정의가 없음(화면에는 Surepath (Enhanced)) → T-IOS #2-1 정의를 더함 | LI-STN-03-01-02 #2 | 3단계 | C19 |
+| 12 | 5. 대상 화면에서 찾은 고칠 점: 패널 화면 이름 `Protocol Details` → `Extraction Protocol Setting` | TI-STN-03-02-02-M 패널 | 3단계 | C20 |
+| 13 | 5. 대상 화면에서 찾은 고칠 점: 세부정의 검색 결과 없음 예시 목록 머리가 T-IOS는 `No.` 열, L-IOS는 `Copy` 열(L-IOS에 없는 기능) → 그 화면 목록 머리와 같게 | TI-STN-03-01 · LI-STN-03-01 세부정의 2-3, LI-STN-03-01 정렬 예시 | 3단계 | C21 |
 | 14 | 5. 대상 화면에서 찾은 고칠 점: L-IOS Protocol Details Process 7 `Time (min)` · `1,000 sec` (T-IOS -V는 반영 대기 TI-STN-03-01-02-01-V-R01, 답대로 L도 맞춤) | LI-STN-03-01-02-01 Process setting | 3단계 | 근거로 풀림 (요청자 확인 3 바꾸지 않음 → L-IOS도 그대로) |
-| 15 | 5. 대상 화면에서 찾은 고칠 점: Process guide Input 입력 정의 예시 `Process 4 > 0~60 (min)` (Process 4는 값 없음 N/A) | TI-STN-03-01-02-01-M 세부정의 2 | 3단계 (예시를 값이 있는 Process로) | |
+| 15 | 5. 대상 화면에서 찾은 고칠 점: Process guide Input 입력 정의 예시 `Process 4 > 0~60 (min)` (Process 4는 값 없음 N/A) | TI-STN-03-01-02-01-M 세부정의 2 | 3단계 (예시를 값이 있는 Process로) | C22 |
 | 16 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: Pre-Treatment Protocol Items 최대 개수 (TI-STN-03-01-R02, 요청자 답 모름 · 고객 확인) | TI-STN-03-01 #3 (LI-STN-03-01 #3도 같음) | 2단계 (POL-TST-006), 못 풀면 3단계 질문 대기 | DS-0027 · Q1 |
 | 17 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: Process 최대 개수 (TI-STN-03-01-02-01-M-R01, 요청자 답 모름 · 고객 확인) | TI-STN-03-01-02-01-M #3 | 2단계, 못 풀면 3단계 질문 대기 | DS-0028 · Q2 |
 | 18 | 5. 대상 화면에서 찾은 고칠 점: [Delete] 확인 Confirm_009 → 새 삭제 확인 Confirm 번호 (요청자 확인 5, 3단계에서 카탈로그에 새 줄) | TI-STN-03-01-01 #2 · TI-STN-03-01-02-01-M #3-4 (TI-STN-03-02-01도 같은 정의) | 3단계 | C6 |
@@ -251,6 +251,37 @@ started: 2026-12-01
 
 ## 설계
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Pre-Treatment Protocol (TI-STN-03-01 / LI-STN-03-01) | 3 | 1 | | | |
+| Pre-Treatment Protocol Modify (TI-STN-03-01-01 / 짝 없음) | 3 | 1 | | | |
+| Pre-Treatment Protocol Setting (TI-STN-03-01-02 / LI-STN-03-01-02) | 3 | 1 | | | |
+| Protocol Details (View) (TI-STN-03-01-02-01-V / LI-STN-03-01-02-01) | 3 | 1 | | | |
+| Protocol Details (Modify) (TI-STN-03-01-02-01-M / 짝 없음) | 3 | 1 | | | |
+| Extraction Protocol (TI-STN-03-02 / LI-STN-03-02) | 3 | 1 | | | |
+| Extraction Protocol Modify (TI-STN-03-02-01 / 짝 없음) | 3 | 1 | | | |
+| Extraction Protocol Setting (View) (TI-STN-03-02-02-V / LI-STN-03-02-02) | 3 | 1 | | | |
+| Extraction Protocol Setting (Modify) (TI-STN-03-02-02-M / 짝 없음) | 3 | 1 | | | |
+
+- 화면 MD 14개를 `screens/tobe/setting/`에 새로 씀 (2026-12-01, 흐름 2). Figma는 아직 그리지 않음 (그리기 전 새 세션)
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| 검색 [Reset]이 T-IOS Extraction Protocol에만 있음 (뒤 단계용 3) | Common UX COMM-5-p 조건 "조회 조건이 3개 이상일 경우 Reset 버튼 제공" — 두 화면 모두 조회 조건 2개라 Reset이 꼭 있어야 하지 않음. 기존 원본대로 둠 (TI-STN-03-02만 [Reset]) |
+
+### 찾은 것
+- 원본 세부정의 프레임에 Case 번호가 없어 화면 MD 케이스 절에 나온 순서대로 Case 1부터 매김 (TI-STN-03-01 · LI-STN-03-01 · TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-02-M, TI-STN-03-02 · LI-STN-03-02는 `TI/LI-STN-03-01 / 세부정의` 2-3을 Case 1로)
+- 기존 원본 TI-STN-03-02 #5 · TI-STN-03-02-01 #2 ~ #4 · LI-STN-03-02 #4가 "[TI-STN-03-01] 화면 참고 · 동일"로만 적혀 있어, 가리킨 화면의 정의를 그 화면 번호 아래 하위 번호(5-1 ~ 5-6, 3-1 · 3-2, 4-1 ~ 4-5)로 풀어 씀 (화면마다 완결, C18)
+- 기존 원본 Extraction Protocol Setting(V · L)에 상위 Protocol 정보가 Operation Conditions 오른쪽 위에 한 번 더 있음 — 같은 번호(1)로 보고 화면 예시 글자에 적음
+- 0번 화면 정의는 원본에 없어 POL-TST-006 정의 · 권한 · 모드 표로 씀 (C18)
+- TI-STN-03-01-02-01-M #3 "검체 배치롤 엑셀 파일 참고"는 기존 원문대로 두고 Q5로 물음
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
@@ -279,6 +310,20 @@ started: 2026-12-01
 | C7 | [∧] 한 단계 위(Index + 1) · [∨] 한 단계 아래(Index - 1) | [∧] 한 단계 위(No. - 1) 이동 · [∨] 한 단계 아래(No. + 1) 이동 | | TI-STN-03-01-02-01-M #3-2 | 반영 대기 TI-STN-03-01-02-01-M-R02, 요청자 확인 4 | - (T-IOS만) | - | |
 | C8 | 패널 CID · 이동 CID가 IA와 다름 | IA대로: LI-STN-03-01-02-01 · LI-STN-03-01-02 · LI-STN-03-02-02 · TI-STN-03-02-01 패널 CID, LI-STN-03-01 #4-5 · LI-STN-03-01-02 #5 · LI-STN-03-02-02 #1 · TI-STN-03-02-02-V #1 · TI-STN-03-02 #4 이동, LI-STN-03-01 #4-2 `T-IOS [TI-STN-03-01-01]` | | 위 CID | IA, 반영 대기 묶음 1, 요청자 확인 10 · 12 ~ 17 | O | - | |
 | C9 | Tap · Pagenation · 출력 `yyyy-mm-dd hh-mm-ss` | Tab · Pagination · `YYYY-MM-DD hh:mm:ss` | | TI-STN-03-01 · LI-STN-03-01 #1 · #5-4 / #4-4 · #6 / #5, TI-STN-03-01-02 · LI-STN-03-01-02 #4, TI-STN-03-02 · LI-STN-03-02 #6 / #5 | 반영 대기 TI-STN-03-01-R03 · R04 (요청자 확인 2) | O | - | |
+| C10 | T-IOS 목록에 노출 개수 선택 없음 | 노출 개수(Dropdown) 추가, Default 10 items (10 · 30 · 50 · 100 items) (Common UX Basic Table) | 없음 → {n} items | TI-STN-03-01 · TI-STN-03-02 #3-1 | COMM-5-g Type 1 조건 "T-IOS(웹형): 노출 개수 선택 가능" | - (T-IOS만) | O | |
+| C11 | 탭 모양 (기존 Item_Segment Tabs) | Underline Tab으로 그림 (Common UX Tab, 서로 다른 콘텐츠 영역 전환) | | TI-STN-03-01 · LI-STN-03-01 · TI-STN-03-02 · LI-STN-03-02 #1 | COMM-5-s Type 1 · 가르는 법 | O | O | |
+| C12 | Pre-Treatment Protocol 화면 글자 | 공통 글자 규칙(대소문자 · 마침표) 적용 | Modified by → Modified By | TI-STN-03-01 · LI-STN-03-01 | Common UX 4장 공통 글자 규칙 | O | - | 맞음 (Common UX, 2026-12-01) |
+| C13 | Modify 화면 글자 | 공통 글자 규칙(대소문자 · 마침표) 적용 | Modified by → Modified By | TI-STN-03-01-01 · TI-STN-03-02-01 | Common UX 4장 공통 글자 규칙 | - (T-IOS만) | - | 맞음 (Common UX, 2026-12-01) |
+| C14 | Pre-Treatment Protocol Setting 화면 글자 | 공통 글자 규칙(대소문자 · 마침표) 적용 | Modified by → Modified By | TI-STN-03-01-02 · LI-STN-03-01-02 | Common UX 4장 공통 글자 규칙 | O | - | 맞음 (Common UX, 2026-12-01) |
+| C15 | Protocol Details 화면 글자 | 공통 글자 규칙(대소문자 · 마침표) 적용 | Process guide → Process Guide · Process setting → Process Setting · Modified by → Modified By · g force (RCF) → G Force (RCF) | TI-STN-03-01-02-01-V · M · LI-STN-03-01-02-01 | Common UX 4장 공통 글자 규칙 | O | - | 맞음 (Common UX, 2026-12-01) |
+| C16 | Extraction Protocol 화면 글자 | 공통 글자 규칙(대소문자 · 마침표) 적용 | Enter protocol Name → Enter protocol name · Modified by → Modified By | TI-STN-03-02 · LI-STN-03-02 | Common UX 4장 공통 글자 규칙 | O | - | 맞음 (Common UX, 2026-12-01) |
+| C17 | Extraction Protocol Setting 화면 글자 | 공통 글자 규칙(대소문자 · 마침표) 적용 | Standby state setting conditions → Standby State Setting Conditions · Operation conditions → Operation Conditions · Mixing time(min) → Mixing Time(min) · Mixing speed(rpm) → Mixing Speed(rpm) · Collect time(sec) → Collect Time(sec) · Vapor time(min) → Vapor Time(min) · Modified by → Modified By | TI-STN-03-02-02-V · M · LI-STN-03-02-02 | Common UX 4장 공통 글자 규칙 | O | - | 맞음 (Common UX, 2026-12-01) |
+| C18 | 화면에 보이는데 디스크립션 번호 · 설명이 없던 요소, "[TI-STN-03-01] 참고"로만 적힌 정의 | 번호 · 설명을 더함: 0 화면 정의(모든 화면), Breadcrumb(TI/LI-STN-03-01-02 #7, TI-STN-03-02-02-V #5 · M #5, LI-STN-03-02-02 #4), Items(TI/LI-STN-03-01-02 #6), 상위 Protocol 정보(TI-STN-03-02-02-M #4), 검체 항목 정보 · Process Guide · Process Setting(TI-STN-03-01-02-01-V #4 ~ #6, LI-STN-03-01-02-01 #2 ~ #4), 가리킨 화면 정의를 풀어 씀(TI-STN-03-02 #5-1 ~ #5-6, TI-STN-03-02-01 #3-1 · #3-2, LI-STN-03-02 #4-1 ~ #4-5) | | 위 CID | 기존 화면 (화면에 보이는 요소, 같은 메뉴 화면 정의), POL-TST-006 정의, 권한 · 모드 표 | O | - | 맞음 (기존 화면, 2026-12-01) |
+| C19 | L-IOS Protocol Type 정의가 체크 · 하이픈, Enhanced 라벨 정의 없음 | Protocol Type 정의 Standard / Custom, Enhanced 라벨 노출 조건을 더함 (화면에 이미 있는 것) | | LI-STN-03-01-02 #2-1 · #3 | 기존 화면 (버전 메모 v2.1.17, 화면 글자) | O | - | 맞음 (기존 화면, 2026-12-01) |
+| C20 | 패널 화면 이름 `Protocol Details` | `Extraction Protocol Setting` | | TI-STN-03-02-02-M 패널 | 화면 제목 · IA | - (T-IOS만) | - | 맞음 (오타, 2026-12-01) |
+| C21 | 세부정의 예시 목록 머리 (T `No.` 열 · L `Copy` 열) | 본 화면 목록 머리와 같게 | No. → 없음 (TI-STN-03-01 Case 1) · Copy → 없음 (LI-STN-03-01 Case 1 · 2) | TI-STN-03-01 · LI-STN-03-01 Case 1 · 2 | 기존 화면 (본 화면 목록 머리) | O | - | 맞음 (기존 화면, 2026-12-01) |
+| C22 | Process Guide 입력 예시 "Process 4 > 0~60 (min) > ‘100’ 입력 > ‘60’" (Process 4는 값 없음) | 값이 있는 Process 6 범위로: "Process 6 > Heating Temp. 35 ~ 100 (ºC) > ‘120’ 입력 > ‘100’" | | TI-STN-03-01-02-01-M Case 1 | Process Guide 표 (Process 4 N/A, Process 6 35 ~ 100) | - (T-IOS만) | - | |
+| C23 | 상세 이동 · Enhanced 설정 화면 CID `[TI-STN-03-01-02-01]` | IA대로 `[TI-STN-03-01-02-01-V]`(#5 이동) · `[TI-STN-03-01-02-01-M]`(#2-1 설정 화면) | | TI-STN-03-01-02 #2-1 · #5 | IA (Protocol Details는 -V · -M으로 나뉨) | - (T-IOS만) | - | |
 
 ## 검토 질의
 
@@ -320,4 +365,4 @@ started: 2026-12-01
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 고친 카탈로그 줄: Confirm_036 새 줄 (Protocol · Process 삭제 확인, TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01) / Confirm_010 · Confirm_012 사용 화면에 TI-STN-03-02-01 더함 / Alert_017 사용 화면에 TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01 · TI-STN-03-02-02-M 더함 / Confirm_009 사용 화면에서 TI-STN-03-01-01 · TI-STN-03-01-02-01-M 뺌 (C6) (`alert/alert-catalog.csv`, 2026-12-01)
