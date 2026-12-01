@@ -179,7 +179,7 @@ figma:
 | 3-1 | 노출 개수 | 10 items | Common UX COMM-5-g Default |
 | 5 | 목록 | 기존 원본 10행 그대로 (Seegene Protocol · SG protocol · Applied · - · - / Test Protocol AA ~ II · - · Admin01 ~ 09 · 2026-03-24 10:24:56) | asis TI-STN-03-01 목록 |
 | 6 | Pagination | 기존 원본 그대로 (1 ~ 10) | asis TI-STN-03-01 |
-| Case 1 | 검색 결과 없음 | 기존 원본 그대로 (OAKS · 10000 · Items 0 · No results found.) | asis `TI-STN-03-01 / 세부정의` 2-3 |
+| Case 1 | 검색 결과 없음 | 기존 원본 그대로 (OAKS · 10000 · Items 0 · No results found.), 목록 머리는 본 화면 목록 머리와 같게 (원본 `No.` 열 → Protocol Name · Usage · Modified By · Modified Date/Time · Copy) | asis `TI-STN-03-01 / 세부정의` 2-3 |
 | Case 2 | 정렬 예시 | 기존 원본 그대로 | asis `TI-STN-03-01 / 세부정의` 5 |
 | Case 3 | 복사본 예시 | 기존 원본 그대로 (Seegene Protocol_Copy · Seegene Protocol_Copy (1)) | asis `TI-STN-03-01 / 세부정의` 5-5 |
 
