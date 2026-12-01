@@ -1,0 +1,62 @@
+<!-- LI-TSS-CMP-01 · Select positions to remove (Remove 공통 Popup)
+     모양 = Figma 디자인 340:47448 · 340:47642의 Pop up-Lot 1_partly(680,270 560×540) 값 그대로 HTML.
+     동작 = 화면 정의서 LI-TSS-CMP-01 디스크립션 1 ~ 3(설계서 340:74169), 세부 정의 Group Lots:
+       Universal Cartridge Kit → Tub / MB Tube / PK Tube, PCR Reagent Kit → PCR Box / IC Tube.
+     스캔하지 않은 항목 = Disabled(범례 색 #dee2e7). [Remove] → Confirm(Figma 340:47570 문구 그대로) → OK면 고른 항목 제거 + MS_Alert_033 -->
+<div class="dim"></div>
+<div data-box></div>
+<script>
+(function(){
+  var ICO = {
+    tub: '<svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M27.6132 5.00352C28.1628 5.05559 28.566 5.54375 28.5142 6.09336L27.0741 21.2939C27.0444 21.6074 26.8689 21.8888 26.6002 22.053L12.2004 30.8525C11.8625 31.059 11.4347 31.0469 11.1093 30.8212L5.34887 26.8212C5.1069 26.6532 4.95074 26.3866 4.92308 26.0934L3.48298 10.8238C3.43122 10.274 3.83553 9.78583 4.38532 9.73398C4.93509 9.68224 5.42332 10.0865 5.47517 10.6363L6.871 25.4423L10.6796 28.0868V14.1715C10.6797 13.6193 11.1274 13.1715 11.6796 13.1715C12.2316 13.1718 12.6795 13.6195 12.6796 14.1715V28.2158L25.1301 20.6064L26.5233 5.90586C26.5754 5.35612 27.0635 4.95157 27.6132 5.00352Z" fill="#D3DFF6"/><path d="M22.6393 17.4093C22.6372 17.5276 22.5726 17.6358 22.4695 17.6938L16.2023 21.2198C16.1128 21.2701 16.0023 21.2046 16.0036 21.1019L16.022 19.6452C16.0235 19.5242 16.0905 19.4135 16.1971 19.356L22.4667 15.9747C22.5565 15.9263 22.6652 15.9925 22.6633 16.0945L22.6393 17.4093Z" fill="#D3DFF6"/><path d="M10.9156 16.6667L30.0799 6.70734L21.0846 2L1.91992 11.9584L10.9156 16.6667Z" fill="#438FFB"/><path d="M20.623 1.11364C20.913 0.962975 21.2593 0.963437 21.5488 1.11494L30.5436 5.82197C30.8736 5.99471 31.0804 6.33628 31.0801 6.70869C31.0795 7.08133 30.8717 7.42358 30.541 7.59541L11.377 17.5537C11.087 17.7044 10.742 17.7039 10.4525 17.5524L1.45638 12.8441C1.12634 12.6713 0.919426 12.3299 0.919923 11.9574C0.920475 11.5848 1.1284 11.2438 1.45899 11.072L20.623 1.11364ZM4.08138 11.9613L10.9173 15.5394L27.9173 6.70479L21.0827 3.12666L4.08138 11.9613Z" fill="#D3DFF6"/></svg>',
+    tube: '<svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M23.5756 3.19026C24.8202 3.52392 25.5585 4.80389 25.225 6.04854L24.1898 9.91224C23.9489 10.8106 23.2149 11.4428 22.3572 11.601L18.4161 26.3096C17.7014 28.9769 14.9596 30.5597 12.2923 29.8452C9.62502 29.1305 8.0421 26.3888 8.75681 23.7214L12.698 9.01277C12.0341 8.44703 11.7137 7.53242 11.9544 6.63378L12.9897 2.77008C13.3232 1.52533 14.6035 0.786174 15.8482 1.1197L23.5756 3.19026ZM16.4845 25.7911C15.5147 26.1814 14.4151 26.2728 13.3276 25.9815C12.2404 25.6901 11.3334 25.0617 10.6887 24.2391C10.2598 25.8395 11.2096 27.4845 12.81 27.9133C14.4103 28.3419 16.0554 27.3923 16.4842 25.792L16.4845 25.7911ZM11.7239 20.3754L11.6878 20.5254C11.3551 22.0773 12.2949 23.6342 13.8453 24.0496C15.3956 24.4648 16.988 23.5866 17.4758 22.0763L17.5195 21.9283L20.3665 11.3031L14.5709 9.7502L11.7239 20.3754ZM15.3306 3.05156C15.1527 3.00391 14.9692 3.1099 14.9215 3.28772L13.8862 7.15142C13.8388 7.32914 13.9449 7.51191 14.1227 7.55952L21.8501 9.63008C22.0277 9.67749 22.2102 9.57213 22.2579 9.3946L23.2932 5.5309C23.3408 5.35318 23.2356 5.16989 23.058 5.12211L15.3306 3.05156Z" fill="#D3DFF6"/></svg>',
+    pcr: '<svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M29.4629 4.33398C29.6568 4.33398 29.862 4.33248 30.0371 4.34668C30.1773 4.35808 30.3473 4.38183 30.5264 4.44531L30.708 4.52344L30.8291 4.58984C31.0641 4.73335 31.2625 4.93127 31.4072 5.16602L31.4746 5.28711L31.5527 5.46875C31.6167 5.64764 31.6418 5.81702 31.6533 5.95703C31.6677 6.13215 31.666 6.33832 31.666 6.53125V18.1895C31.666 18.5074 31.6723 18.8302 31.5967 19.1445C31.5352 19.3995 31.4333 19.6439 31.2959 19.8672C31.1263 20.1426 30.8923 20.3666 30.666 20.5918L24.5557 26.6748C24.3294 26.9 24.1049 27.1314 23.8291 27.2998C23.6051 27.4364 23.3596 27.5367 23.1045 27.5977C22.7903 27.6727 22.4678 27.667 22.1475 27.667H2.53613C2.34238 27.667 2.13696 27.6685 1.96191 27.6543C1.77503 27.6391 1.5355 27.6005 1.29102 27.4766C0.961914 27.3096 0.693005 27.0431 0.524414 26.7139C0.399225 26.4692 0.361076 26.2299 0.345703 26.043C0.331348 25.8678 0.333008 25.6617 0.333008 25.4688V22.0166C0.33292 22.0112 0.332031 22.0055 0.332031 22C0.332033 21.9941 0.332906 21.9883 0.333008 21.9824V13.8115C0.333007 13.4934 0.325615 13.17 0.401367 12.8555C0.462891 12.6006 0.564746 12.3561 0.702148 12.1328C0.87175 11.8574 1.10672 11.6344 1.33301 11.4092L7.44336 5.32617C7.66967 5.10094 7.89407 4.86955 8.16992 4.70117C8.39385 4.56461 8.63851 4.4633 8.89355 4.40234C9.20773 4.32732 9.53024 4.33398 9.85059 4.33398H29.4629ZM2.33301 23V25.666C2.39099 25.6665 2.45733 25.667 2.53613 25.667H22.1455V23H2.33301ZM24.1455 13.2334V24.2598L29.2559 19.1748C29.5495 18.8826 29.5763 18.846 29.5928 18.8193C29.6201 18.775 29.6393 18.726 29.6514 18.6758C29.6585 18.646 29.666 18.6009 29.666 18.1895V7.73828L24.1455 13.2334ZM2.33301 21H22.1455V13.8193H2.33301V21ZM9.85059 6.33398C9.43674 6.33399 9.39026 6.34007 9.3584 6.34766C9.30664 6.36004 9.25703 6.38071 9.21191 6.4082C9.18452 6.42492 9.14763 6.45241 8.85449 6.74414L3.75488 11.8193H16.0977L21.584 6.33398H9.85059ZM18.9258 11.8193H22.7314L28.2441 6.33398H24.4121L18.9258 11.8193Z" fill="#D3DFF6"/></svg>',
+    chk: function(c){ return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M18.6379 7.21739C18.9525 6.92466 19.4595 6.92801 19.7698 7.22476C20.0798 7.52148 20.0763 7.99899 19.762 8.29166L10.6377 16.7826C10.3262 17.0725 9.82619 17.0725 9.51468 16.7826L4.2382 11.8719C3.92373 11.5792 3.92013 11.1018 4.23039 10.805C4.54062 10.5084 5.04673 10.5051 5.36127 10.7977L10.0752 15.185L18.6379 7.21739Z" fill="' + c + '"/></svg>'; }
+  };
+  /* 칸 배치(Figma 값). uck: Tub 한 줄 + MB · PK 반 칸 둘, pcr: PCR Box 한 줄 + IC Tube 한 줄 */
+  var LAY = {
+    uck: [['tub', 'Tub', 'tub', 712, 398, 496], ['mb', 'MB Tube', 'tube', 712, 554, 242], ['pk', 'PK Tube', 'tube', 966, 554, 242]],
+    pcr: [['box', 'PCR Box', 'pcr', 712, 398, 496], ['ic', 'IC Tube', 'tube', 712, 554, 496]]
+  };
+  var P = window.RMPOP = window.RMPOP || {};
+  SCR['340:74169'] = { render: function(el, arg){
+    if (arg) { P.k = arg; P.sel = {}; }
+    var k = P.k || 'uck', lay = LAY[k], sel = P.sel;
+    var avail = lay.filter(function(c){ return ST[k][c[0]]; }), nSel = avail.filter(function(c){ return sel[c[0]]; }).length, allOn = avail.length && nSel === avail.length;
+    var t = '<div class="ab" style="left:680px;top:270px;width:560px;height:540px;background:#fff;border-radius:16px;box-shadow:0 6px 14px rgba(0,0,0,.24)"></div>' +
+      '<div class="ab" style="left:712px;top:290px;width:456px;font-size:18px;font-weight:500;line-height:28px;color:#0e1012">Select positions to remove</div>' +
+      /* 1. All 체크박스 */
+      '<button class="ab" data-all style="left:712px;top:356px;width:103px;height:24px;border:0;padding:0;background:none;cursor:pointer;text-align:left">' +
+        '<span class="ab" style="left:0;top:0;width:24px;height:24px;border-radius:4px;' + (allOn ? 'background:#438ffb;border:0' : 'background:#fff;border:1px solid #838c96') + '">' + (allOn ? '<span class="ab" style="left:0;top:0">' + ICO.chk('#fff') + '</span>' : '') + '</span>' +
+        '<span class="ab" style="left:32px;top:1px;font-size:16px;line-height:22px;color:#0e1012;white-space:nowrap">Select All</span></button>' +
+      /* 범례 */
+      '<div class="ab" style="left:903px;top:350px;width:305px;height:36px;background:#f8f8f8;border-radius:8px"></div>' +
+      [[911, 'background:#dee2e7', 'Disabled'], [1005, 'background:#fff;border:1px solid #e4ecfa', 'Unselected'], [1117, 'background:#438ffb', 'Selected']].map(function(l){
+        return '<div class="ab" style="left:' + l[0] + 'px;top:360px;width:16px;height:16px;border-radius:4px;' + l[1] + '"></div><div class="ab" style="left:' + (l[0] + 24) + 'px;top:358px;font-size:14px;line-height:20px;color:#5f666e">' + l[2] + '</div>';
+      }).join('');
+    /* 2. 선택 영역 */
+    lay.forEach(function(c){
+      var on = ST[k][c[0]], s = on && sel[c[0]], x = c[3], y = c[4], w = c[5];
+      var cell = s ? 'background:#438ffb' : on ? 'background:#fff;border:1px solid #e4ecfa' : 'background:#dee2e7';
+      t += '<div class="ab" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:144px;background:#f0f1f3;border-radius:8px"></div>' +
+        '<button class="ab" data-c="' + c[0] + '"' + (on ? '' : ' disabled') + ' style="left:' + (x + 12) + 'px;top:' + (y + 12) + 'px;width:' + (w - 24) + 'px;height:120px;border-radius:8px;padding:0;border:0;' + cell + ';cursor:' + (on ? 'pointer' : 'default') + '">' +
+        '<span class="ab" style="left:20px;top:44px;width:32px;height:32px;' + (on ? '' : 'opacity:.5') + '">' + ICO[c[2]] + '</span>' +
+        '<span class="ab" style="left:60px;top:49px;font-size:16px;font-weight:700;line-height:22px;white-space:nowrap;color:' + (s ? '#fff' : on ? '#3a3f49' : '#838c96') + '">' + c[1] + '</span>' +
+        (on ? '<span class="ab" style="left:' + (w - 24 - 44) + 'px;top:48px;width:24px;height:24px">' + ICO.chk(s ? '#fff' : '#dee2e7') + '</span>' : '') + '</button>';
+    });
+    /* 3. [Close] · [Remove] */
+    t += '<button class="ab" data-close style="left:789px;top:734px;width:235px;height:52px;border:1px solid #0e1012;border-radius:8px;background:#fff;color:#0e1012;font-size:16px;font-weight:700;line-height:22px;cursor:pointer">Close</button>' +
+      '<button class="btn p52" data-remove style="left:1036px;top:734px;width:95px"' + (nSel ? '' : ' disabled') + '>Remove</button>';
+    var b = el.querySelector('[data-box]'); b.innerHTML = t;
+    b.querySelector('[data-all]').onclick = function(){ var v = !allOn; avail.forEach(function(c){ sel[c[0]] = v; }); SCR['340:74169'].render(el); };
+    b.querySelectorAll('[data-c]').forEach(function(x){ x.onclick = function(){ sel[x.dataset.c] = !sel[x.dataset.c]; SCR['340:74169'].render(el); }; });
+    b.querySelector('[data-close]').onclick = function(){ closePop(); };
+    b.querySelector('[data-remove]').onclick = function(){
+      box({ inPopup: true, title: 'Do you want to remove\nthe ' + nSel + ' selected ' + KITS[k].target + '?', btns: [['Cancel', 0], ['OK', 1, function(){
+        avail.forEach(function(c){ if (sel[c[0]]) delete ST[k][c[0]]; });
+        P.sel = {}; closePop(); refresh(); alertMsg('MS_Alert_033');
+      }]] });
+    };
+  } };
+})();
+</script>
