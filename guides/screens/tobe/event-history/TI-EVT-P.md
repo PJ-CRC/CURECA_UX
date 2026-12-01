@@ -23,7 +23,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 ---
 # TI-EVT-P Event History
 
-- T/L 차이: L-IOS(LI-EVT-P)는 4 Status가 Toggle(상태 변경), 5 [Mark all as Closed] 버튼, 6 [Export]가 저장 위치 선택 Popup. T-IOS는 4 Status 값만 노출
+- T/L 차이: L-IOS(LI-EVT-P)는 4 Status가 Toggle(상태 변경), 5 [Mark All as Closed] 버튼, 6 [Export]가 저장 위치 선택 Popup. T-IOS는 4 Status 값만 노출
 - 호출하는 화면: [TI-EVT-01-P] Event Detail (목록에서 Event 클릭 → 상세로 전환)
 - 호출되는 곳: 상단 Bar `Event` 아이콘, 각 화면의 Event 아이콘
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
