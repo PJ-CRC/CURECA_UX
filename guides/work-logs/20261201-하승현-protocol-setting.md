@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 하승현
 menu: Setting · Protocol Setting (STN-03)
 cids: [TI-STN-03-01, TI-STN-03-01-01, TI-STN-03-01-02, TI-STN-03-01-02-01-V, TI-STN-03-01-02-01-M, TI-STN-03-02, TI-STN-03-02-01, TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-01, LI-STN-03-01-02, LI-STN-03-01-02-01, LI-STN-03-02, LI-STN-03-02-02]
-policies: []
+policies: [POL-TST-006, POL-TST-007]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4397-17867 (UX AI TEST 「Protocol Setting_tobe(작업중)」 페이지)
 test: false
@@ -29,7 +29,7 @@ started: 2026-12-01
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 처음부터
+이어서 작업할 곳: 2단계 · 절차 1 ~ 5 끝냄, 절차 6 근거 확인 질문(요청자 확인 20)을 보냄, 답 기다림 (다시 읽을 곳: 2단계 `flow/2-evidence.md` 절차 6 "답을 받은 뒤" · 마침 점검 / 작업 기록 "근거" 정책 수정 범위 · "이 작업의 논의 대상" · "요청자 확인")
 
 ## 요청
 
@@ -110,24 +110,24 @@ started: 2026-12-01
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: Operation conditions의 순서 조정 · 추가 · 삭제 버튼이 버전 메모(v2.1.14)에만 있고 디스크립션에 없음 (카탈로그 Confirm_011 사용 화면에 TI-STN-03-02-02-M) | TI-STN-03-02-02-M #2 | 2단계 (POL-TST-007 · 카탈로그 대조), 못 풀면 3단계 질문 대기 | |
-| 2 | 1. 기능 정의가 안 된 요소: Protocol setting 검체별 디폴트 값이 "검체 배치롤 엑셀 파일 참고"로만 적혀 있음 (저장소에 없는 자료) | TI-STN-03-01-02-01-M #3 | 2단계 | |
-| 3 | 1. 기능 정의가 안 된 요소: 검색 [Reset]이 T-IOS Extraction Protocol에만 있고 Pre-Treatment Protocol · L-IOS 두 화면에는 없음 | TI-STN-03-02 #2-2, TI-STN-03-01 · LI-STN-03-01 · LI-STN-03-02 #2 | 3단계 (Common UX 검색 영역) | |
-| 4 | 2. Alert · Confirm 보완 필요 지점: Extraction Protocol은 최소 1개인데 Modify에서 모두 골라 [Delete]할 때 안내가 없음. Process도 최소 1개인데 같음 | TI-STN-03-02-01 #2, TI-STN-03-01-02-01-M #3-4 | 2단계 | |
-| 5 | 2. Alert · Confirm 보완 필요 지점: 적용 중인(Applied) Protocol을 [Delete]할 때 어떻게 되는지 없음 | TI-STN-03-01-01 · TI-STN-03-02-01 #2 | 2단계 | |
-| 6 | 4. 요청과 기존 화면이 맞지 않는 곳: Mixing time(min) 범위가 화면 머리는 `0.0 ~ 999.9`, 세부정의 필드 정의는 `0 ~ 60` | TI-STN-03-02-02-V · -M · LI-STN-03-02-02 Operation conditions | 2단계 (POL-TST-007) | |
+| 1 | 1. 기능 정의가 안 된 요소: Operation conditions의 순서 조정 · 추가 · 삭제 버튼이 버전 메모(v2.1.14)에만 있고 디스크립션에 없음 (카탈로그 Confirm_011 사용 화면에 TI-STN-03-02-02-M) | TI-STN-03-02-02-M #2 | 2단계 (POL-TST-007 · 카탈로그 대조), 못 풀면 3단계 질문 대기 | Q4 |
+| 2 | 1. 기능 정의가 안 된 요소: Protocol setting 검체별 디폴트 값이 "검체 배치롤 엑셀 파일 참고"로만 적혀 있음 (저장소에 없는 자료) | TI-STN-03-01-02-01-M #3 | 2단계 | Q5 |
+| 3 | 1. 기능 정의가 안 된 요소: 검색 [Reset]이 T-IOS Extraction Protocol에만 있고 Pre-Treatment Protocol · L-IOS 두 화면에는 없음 | TI-STN-03-02 #2-2, TI-STN-03-01 · LI-STN-03-01 · LI-STN-03-02 #2 | 3단계 (Common UX 검색 영역) | 3단계로 (Common UX 검색 영역) |
+| 4 | 2. Alert · Confirm 보완 필요 지점: Extraction Protocol은 최소 1개인데 Modify에서 모두 골라 [Delete]할 때 안내가 없음. Process도 최소 1개인데 같음 | TI-STN-03-02-01 #2, TI-STN-03-01-02-01-M #3-4 | 2단계 | 근거로 풀림 (POL-TST-006 규칙 2: SG protocol은 지울 수 없어 Protocol은 늘 1개 이상) · Process는 Q6 |
+| 5 | 2. Alert · Confirm 보완 필요 지점: 적용 중인(Applied) Protocol을 [Delete]할 때 어떻게 되는지 없음 | TI-STN-03-01-01 · TI-STN-03-02-01 #2 | 2단계 | DS-0029 · Q3 |
+| 6 | 4. 요청과 기존 화면이 맞지 않는 곳: Mixing time(min) 범위가 화면 머리는 `0.0 ~ 999.9`, 세부정의 필드 정의는 `0 ~ 60` | TI-STN-03-02-02-V · -M · LI-STN-03-02-02 Operation conditions | 2단계 (POL-TST-007) | Q7 |
 | 7 | 5. 대상 화면에서 찾은 고칠 점: L-IOS도 `Tap` → `Tab`, `Pagenation` → `Pagination`, 출력 `yyyy-mm-dd hh-mm-ss` → `YYYY-MM-DD hh:mm:ss` (T-IOS는 반영 대기 TI-STN-03-01-R03 · R04, 답대로 L도 맞춤) | LI-STN-03-01 #1 · #4-4 · #5, LI-STN-03-01-02 #4, TI-STN-03-01-02 #4, TI-STN-03-02 · LI-STN-03-02 #6 · #5 | 3단계 | |
-| 8 | 5. 대상 화면에서 찾은 고칠 점: `Not use` → `Not Used` (T-IOS -M은 반영 대기 TI-STN-03-02-02-M-R01) | TI-STN-03-02-02-V · LI-STN-03-02-02 Plate 5 · 7 Action | 3단계 | |
-| 9 | 5. 대상 화면에서 찾은 고칠 점: 검체 타입 표기 `Raw_stool` → `Raw stool`, `eNAT_stool` → `eNAT stool`, `Fecal_swab` → `Fecal swab` (`glossary/sample-types.csv` UI 표기, 밑줄 글은 코드) | TI-STN-03-01-02 · LI-STN-03-01-02 #2, TI-STN-03-01-02-01-V · -M · LI-STN-03-01-02-01 #1 | 3단계 | |
+| 8 | 5. 대상 화면에서 찾은 고칠 점: `Not use` → `Not Used` (T-IOS -M은 반영 대기 TI-STN-03-02-02-M-R01) | TI-STN-03-02-02-V · LI-STN-03-02-02 Plate 5 · 7 Action | 3단계 | C3 |
+| 9 | 5. 대상 화면에서 찾은 고칠 점: 검체 타입 표기 `Raw_stool` → `Raw stool`, `eNAT_stool` → `eNAT stool`, `Fecal_swab` → `Fecal swab` (`glossary/sample-types.csv` UI 표기, 밑줄 글은 코드) | TI-STN-03-01-02 · LI-STN-03-01-02 #2, TI-STN-03-01-02-01-V · -M · LI-STN-03-01-02-01 #1 | 3단계 | C5 |
 | 10 | 5. 대상 화면에서 찾은 고칠 점: L-IOS Protocol Type 정의가 체크 · 하이픈(예전 정의)인데 화면은 Standard / Custom (버전 메모 v2.1.17) → T-IOS #3 정의와 같게 Standard / Custom | LI-STN-03-01-02 #3 | 3단계 | |
 | 11 | 5. 대상 화면에서 찾은 고칠 점: L-IOS에 Enhanced 라벨 정의가 없음(화면에는 Surepath (Enhanced)) → T-IOS #2-1 정의를 더함 | LI-STN-03-01-02 #2 | 3단계 | |
 | 12 | 5. 대상 화면에서 찾은 고칠 점: 패널 화면 이름 `Protocol Details` → `Extraction Protocol Setting` | TI-STN-03-02-02-M 패널 | 3단계 | |
 | 13 | 5. 대상 화면에서 찾은 고칠 점: 세부정의 검색 결과 없음 예시 목록 머리가 T-IOS는 `No.` 열, L-IOS는 `Copy` 열(L-IOS에 없는 기능) → 그 화면 목록 머리와 같게 | TI-STN-03-01 · LI-STN-03-01 세부정의 2-3, LI-STN-03-01 정렬 예시 | 3단계 | |
 | 14 | 5. 대상 화면에서 찾은 고칠 점: L-IOS Protocol Details Process 7 `Time (min)` · `1,000 sec` (T-IOS -V는 반영 대기 TI-STN-03-01-02-01-V-R01, 답대로 L도 맞춤) | LI-STN-03-01-02-01 Process setting | 3단계 | 근거로 풀림 (요청자 확인 3 바꾸지 않음 → L-IOS도 그대로) |
 | 15 | 5. 대상 화면에서 찾은 고칠 점: Process guide Input 입력 정의 예시 `Process 4 > 0~60 (min)` (Process 4는 값 없음 N/A) | TI-STN-03-01-02-01-M 세부정의 2 | 3단계 (예시를 값이 있는 Process로) | |
-| 16 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: Pre-Treatment Protocol Items 최대 개수 (TI-STN-03-01-R02, 요청자 답 모름 · 고객 확인) | TI-STN-03-01 #3 (LI-STN-03-01 #3도 같음) | 2단계 (POL-TST-006), 못 풀면 3단계 질문 대기 | |
-| 17 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: Process 최대 개수 (TI-STN-03-01-02-01-M-R01, 요청자 답 모름 · 고객 확인) | TI-STN-03-01-02-01-M #3 | 2단계, 못 풀면 3단계 질문 대기 | |
-| 18 | 5. 대상 화면에서 찾은 고칠 점: [Delete] 확인 Confirm_009 → 새 삭제 확인 Confirm 번호 (요청자 확인 5, 3단계에서 카탈로그에 새 줄) | TI-STN-03-01-01 #2 · TI-STN-03-01-02-01-M #3-4 (TI-STN-03-02-01도 같은 정의) | 3단계 | |
+| 16 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: Pre-Treatment Protocol Items 최대 개수 (TI-STN-03-01-R02, 요청자 답 모름 · 고객 확인) | TI-STN-03-01 #3 (LI-STN-03-01 #3도 같음) | 2단계 (POL-TST-006), 못 풀면 3단계 질문 대기 | DS-0027 · Q1 |
+| 17 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: Process 최대 개수 (TI-STN-03-01-02-01-M-R01, 요청자 답 모름 · 고객 확인) | TI-STN-03-01-02-01-M #3 | 2단계, 못 풀면 3단계 질문 대기 | DS-0028 · Q2 |
+| 18 | 5. 대상 화면에서 찾은 고칠 점: [Delete] 확인 Confirm_009 → 새 삭제 확인 Confirm 번호 (요청자 확인 5, 3단계에서 카탈로그에 새 줄) | TI-STN-03-01-01 #2 · TI-STN-03-01-02-01-M #3-4 (TI-STN-03-02-01도 같은 정의) | 3단계 | C6 |
 | 19 | 5. 대상 화면에서 찾은 고칠 점: 패널 CID `TI-STN-03-01-01` → `TI-STN-03-02-01` (IA · 프레임 이름, 요청자 확인 10) | TI-STN-03-02-01 패널 | 3단계 | 요청자 답 (요청자 확인 10) |
 
 ## 대상 화면의 반영 대기 항목
@@ -158,17 +158,127 @@ started: 2026-12-01
 
 ## 근거
 
+- 요건 1 읽는 강도: 케이스 3 (다시 그리기). 정책 찾는 길 ① ~ ⑤ (① cids: POL-TST-006(14개 CID 모두) · POL-TST-007(TI-STN-03-02-02-V · -M · LI-STN-03-02-02), ② 머리말 policies 비어 있음, ③ 디스크립션 · 반영 대기: POL-TST-006 · POL-TST-007 · `glossary/sample-types.csv`, ④ POL-TST-001(POL-TST-006 규칙 3이 가리킴) · `policy/permission-matrix.csv`(data) · Confirm_010 · Confirm_012(alerts), ⑤ 화면에 Module 이름 없음 (M9600은 POL-TST-007 정의로 읽음)). `basis` 없는 화면(케이스 3)이라 basis 뒤 바뀐 것 보기는 하지 않음
+- 논의 대상: 걸린 열린 항목 없음(POL-TST-006 · 007을 다루는 DS 없음, DS-0001은 `종료` — L-IOS Client Mode 표). 이번에 DS-0027 · DS-0028 · DS-0029를 만듦
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-TST-006 | 정책 `cids`에 14개 CID 모두 | O | 모든 화면 #0 정의, TI-STN-03-01 · 03-02 #4 [Edit] · [Copy], TI-STN-03-01-01 · 03-02-01 #2 · #3, V 화면 [Modify], L-IOS 화면 #0 | 정의 "Pre-Treatment Protocol: Sample Type별 Pre-Treatment Process 묶음 / Extraction Protocol: Nucleic Acid Extraction(M9600) 조건 묶음 / SG protocol: Seegene이 제공하는 기본 Protocol" · 규칙 1 "추가(복사)·변경·수정·삭제는 T-IOS에서만, L-IOS는 조회만" · 2 "SG protocol과 그 하위 항목은 수정·삭제할 수 없음" · 3 "장비 통합 상태가 Not Initialized 또는 Ready일 때만 … Running, Partial Running, Stopping, Paused, Error, Initializing일 때는 바꿀 수 없음" · 4 "새 Protocol은 [Copy]해서 만들며, 복사본은 원본 바로 아래" · 5 "Protocol Name은 공백 포함 최대 50자, \ / : * ? " < > 불가" · 6 "종류마다 [Apply]한 Protocol 하나가 Applied, 다른 Protocol을 Apply하면 기존 Applied 해제" · 7 "Extraction Protocol은 최소 1개, 최대 25개" · 8 "[Save](Confirm_010), 저장하지 않고 [Cancel]하면 Confirm_012" |
+| 1 | 정책 | POL-TST-007 | 정책 `cids`에 TI-STN-03-02-02-V · -M · LI-STN-03-02-02 | O | Extraction Protocol Setting Standby state setting conditions · Operation conditions | 규칙 1 "Plate 배치는 최초 설정대로 고정, 사용자가 바꿀 수 없음: Plate 1 LB, 2 WB1, 3 WB2, 4 MB, 5 Not Used, 6 EB, 7 Not Used, 8 Tip" · 2 "Plate 8은 Spin Tip 전용" · 3 "Heating 시스템이 있는 Plate는 1, 2, 3, 6번이며 이 Plate에서만 온도를 설정, 나머지는 온도 설정 비활성" · 4 "쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 Not Used" |
+| 1 | 정책 | POL-TST-001 | POL-TST-006 규칙 3이 가리킴 ("POL-TST-001과 같은 조건") | O | 상태 조건 비활성 (Q10) | 규칙 3 "장비 통합 상태가 Not Initialized 또는 Ready일 때만 Policy Setting의 기능 버튼이 활성화됨. 그 밖의 상태에서는 화면 위 안내 배너를 보여 주고 기능 버튼을 비활성화함" (Protocol Setting에도 배너를 보이는지는 Q10) |
+| 1 | 기준 자료 | `policy/permission-matrix.csv` | POL-TST-006 data, IA Setting > Protocol Setting | O | 모든 화면 #0 User Type | Setting · Protocol Setting · All: Service O, Admin O, User X, "T-IOS에서 추가·변경·삭제 / L-IOS는 View" (확정) — asis `user_type [Service, Admin]`과 같음 |
+| 1 | 기준 자료 | `policy/client-mode-matrix.csv` | L-IOS 화면 0번 | O | L-IOS 5개 화면 #0 L-IOS Client Mode | Setting · Protocol Setting · All: Main Mode O, Console Mode O, MS Mode O — asis `client_mode`와 같음 |
+| 1 | 기준 자료 | `glossary/sample-types.csv` | 반영 대기 TI-STN-03-01-02-R01, 화면 Sample Type | O | TI-STN-03-01-02 · LI-STN-03-01-02 #2, Protocol Details #1 | UI 표기 14개 순서: Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen (밑줄 글 `Raw_stool` 등은 코드) |
+| 1 | Alert | Confirm_010 (`alert/alert-catalog.csv`) | 디스크립션 TI-STN-03-01-01 · M · 03-02-02-M [Save], POL-TST-006 alerts | O | 같은 곳 | "Would you like to save?" [OK] [Close]. OK → 저장 & Alert_017 |
+| 1 | Alert | Alert_017 | Confirm_010 버튼 동작 | O | 저장 뒤 | "The save is complete." [OK]. 사용 화면에 Protocol Setting이 없음 → 3단계 카탈로그 사용 화면 더함 |
+| 1 | Alert | Confirm_012 | 디스크립션 [Cancel] 수정 내용 O, POL-TST-006 alerts | O | TI-STN-03-01-01 · M · 03-02-02-M [Cancel] | "Would you like to cancel?" [OK] [Close] (카탈로그 확인할 점: 버튼은 OK인데 동작 설명은 Continue) |
+| 1 | Alert | Alert_019 | Confirm_012 버튼 동작 | - | | ("The cancellation is complete." 사용 화면 없음. Protocol 디스크립션은 Alert_019를 적지 않음) |
+| 1 | Alert | Confirm_009 | 디스크립션 TI-STN-03-01-01 #2 · M #3-4 | - | | ("Local storage detected." 로컬 경로 경고라 삭제 확인에 맞지 않음 → 요청자 확인 5: 새 삭제 확인 Confirm, C6) |
+| 1 | Alert | Confirm_011 | 카탈로그 사용 화면 TI-STN-03-02-02-M | - | | ("Would you like to delete?" 상태 `삭제`(V2.1.17 제거). Operation conditions 삭제 버튼과 함께 Q4) |
+| 1 | Alert | Confirm_033 | 디스크립션 M #3-5 | O | TI-STN-03-01-02-01-M #3-5 | "Continue without saving?" / "Any changes you made will not be saved." [Continue] [Cancel] |
+| 1 | Alert | Confirm_034 | 디스크립션 M #5 Reset | O | TI-STN-03-01-02-01-M #5 | "Reset to default protocol values?" / "This protocol setting will be replaced with the original defaults." [Reset] [Cancel] |
+| 1 | Alert | Alert_050 | 디스크립션 M #3-5 Enhanced | O | TI-STN-03-01-02-01-M #3-5 | "When using the 'Enhanced' protocol, PK and LB buffer addition steps are not included after pre-treatment protocol." / "If necessary, add PK and LB buffer steps to the pre-treatment protocol." [OK] |
+| 1 | Toast | `alert/toast-catalog.csv` | 케이스 3 Toast 문구 | - | | (디스크립션에 Toast 문구 없음, 카탈로그에 STN-03 줄 없음) |
+| 1 | 용어 | `glossary/terms.csv` · `glossary.md` 표기 규칙 | 케이스 3 용어 대조 | O | 아래 용어 목록 | 아래 용어 목록 |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 근거로 삼는 것 |
+| --- | --- |
+| TI-STN-03-01 · LI-STN-03-01 #3 Pre-Treatment Protocol 최대 개수 | 기존 UX 화면설계서만 근거 (최대 없음) → DS-0027 · Q1 |
+| TI-STN-03-01-02-01-M #3 Process 최대 개수 | 기존 UX 화면설계서만 근거 ("N개 (수정 필요)") → DS-0028 · Q2 |
+| TI-STN-03-01-01 · 03-02-01 #2 사용 중(Applied) Protocol 삭제 | 기존 UX 화면설계서만 근거 → DS-0029 · Q3 |
+| TI-STN-03-02-02-M Operation conditions 순서 조정 · 추가 · 삭제 | 버전 메모(v2.1.14)만, 디스크립션 · 화면에 없음 → Q4 |
+| TI-STN-03-01-02-01-M #3 검체별 디폴트 Setting 값 | "검체 배치롤 엑셀 파일"(저장소 · `sources.md`에 없음) → Q5 |
+| TI-STN-03-01-02-01-M #3-4 Process가 1개일 때 [Delete] | 기존 UX 화면설계서만 근거 (최소 1개만 적힘) → Q6 |
+| Operation conditions Mixing time(min) 범위 | 화면 머리 `0.0 ~ 999.9`, 세부정의 `0 ~ 60`이 다름 → Q7 |
+| Operation conditions Temp. (Heating 없는 Plate Step) | POL-TST-007 규칙 3이 Standby Keep Temp에만 분명함 → Q8 |
+| TI-STN-03-02 Extraction Protocol 25개일 때 [Copy] | 기존 UX 화면설계서만 근거 → Q9 |
+| 상태 조건으로 비활성일 때 안내 | POL-TST-001 규칙 3 배너는 Policy Setting 규칙 → Q10 |
+| 그 밖의 요소 (검색 · 목록 · 정렬 · Copy본 명칭 · Apply · Process guide · Enhanced · Reset) | 기존 UX 화면설계서 · POL-TST-006 (위 읽은 자료) |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 모든 화면 #0 User Type · L-IOS #0 L-IOS Client Mode | 정책에 있음 | permission-matrix · client-mode-matrix Protocol Setting All 줄 | 3단계 0번에 정책 ID |
+| L-IOS 5개 화면 조회만 (Edit · Copy · Modify 없음) | 정책에 있음 | POL-TST-006 규칙 1 | 3단계 정책 ID로 이음 |
+| TI-STN-03-01 · 03-02 [Edit] · [Copy], V 화면 [Modify] 상태 조건 | 기존 화면이 정책과 다름 | POL-TST-006 규칙 3, 반영 대기 TI-STN-03-01-R01 (요청자 확인 18) | C1 |
+| TI-STN-03-01-01 · 03-02-01 SG protocol 선택 · 이름 수정 | 기존 화면이 정책과 다름 | POL-TST-006 규칙 2, 반영 대기 TI-STN-03-01-01-R02 (요청자 확인 19) | C2 |
+| V 화면 [Modify] SG protocol 하위 항목 비활성 | 정책에 있음 | POL-TST-006 규칙 2 | 3단계 정책 ID로 이음 |
+| Extraction Protocol Setting Plate 배치 · Plate 5 · 7 · 8 표기 | 기존 화면이 정책과 다름 | POL-TST-007 규칙 1 · 2 · 4, 반영 대기 TI-STN-03-02-02-M-R01 | C3 |
+| Standby Keep Temp. Plate 1 · 2 · 3 · 6만 | 정책에 있음 | POL-TST-007 규칙 3 (세부정의 ② 필드 정의와 같음) | 3단계 정책 ID로 이음 |
+| Pre-Treatment Protocol Setting Sample Type 10개 | 기존 화면이 정책과 다름 | `glossary/sample-types.csv` 14개, 반영 대기 TI-STN-03-01-02-R01 | C4 |
+| Sample Type 표기 `Raw_stool` · `eNAT_stool` · `Fecal_swab` | 기존 화면이 정책과 다름 | `glossary/sample-types.csv` UI 표기 | C5 |
+| [Delete] Confirm_009 | 기존 화면이 정책과 다름 | 카탈로그 Confirm_009는 로컬 경로 경고, 요청자 확인 5 | C6 |
+| M #3-2 순서 변경 Index 방향 | 기존 화면이 정책과 다름 | 반영 대기 TI-STN-03-01-02-01-M-R02 (요청자 확인 4) | C7 |
+| 패널 CID · 이동 CID | 기존 화면이 정책과 다름 | IA, 반영 대기 묶음 1 (요청자 확인 10 · 12 ~ 17) | C8 |
+| Tap · Pagenation · 날짜 출력 형식 | 기존 화면이 정책과 다름 | 반영 대기 TI-STN-03-01-R03 · R04 (요청자 확인 2) | C9 |
+| Copy · Apply · Protocol Name · Save · Cancel | 정책에 있음 | POL-TST-006 규칙 4 · 5 · 6 · 8 | 3단계 정책 ID로 이음 |
+| Extraction 최소 1개 · 최대 25개 | 정책에 있음 | POL-TST-006 규칙 7 | 3단계 정책 ID로 이음 |
+| Pre-Treatment Protocol 최대 개수 | 정책에 없음 | POL-TST-006 규칙 7은 Extraction만 | 정책 수정 범위 1 (DS-0027), Q1 |
+| Process 최대 개수 | 정책에 없음 | POL-TST-006에 없음 | 정책 수정 범위 2 (DS-0028), Q2 |
+| 사용 중 Protocol 삭제 | 정책에 없음 | POL-TST-006 규칙 6은 Apply만 | 정책 수정 범위 3 (DS-0029), Q3 |
+| Alert_017 사용 화면 | 정책에 없음 | 카탈로그 사용 화면에 Protocol Setting 없음 | 3단계 카탈로그 사용 화면 더함 |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 더함 | POL-TST-006 규칙 7 | Extraction Protocol만 최소 1개, 최대 25개 | 안 가: Pre-Treatment Protocol도 최대 25개 / 안 나: 최대 개수를 두지 않음 (요청자 답 고객 확인) | DS-0027 |
+| 2 | 더함 | POL-TST-006 (새 규칙) | (없음) | Sample Type별 Process는 최소 1개, 최대 N개 (값은 고객 확인) | DS-0028 |
+| 3 | 더함 | POL-TST-006 (규칙 2 다음) | (없음) | 안 가: 사용 중(Applied)인 Protocol은 삭제할 수 없음 / 안 나: 지우면 SG protocol이 사용 중이 됨 | DS-0029 |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| 프로토콜 | Protocol | 14개 화면 디스크립션 (#1 · #3 · #5 등 모든 설명 글) | | 2단계 |
+| 전처리 프로토콜 | Pre-Treatment Protocol | TI-STN-03-01 #3, TI-STN-03-01-01 #1, LI-STN-03-01 #3 | | 2단계 |
+| 핵산 프로토콜 | Extraction Protocol | TI-STN-03-02 #2-2 · #3, TI-STN-03-02-01 #1, LI-STN-03-02 #3 | | 2단계 |
+| 디폴트 | Default | TI-STN-03-01 · LI-STN-03-01 #1, TI-STN-03-01-01 #2 · #4, TI-STN-03-01-02-01-V #3, M #3 · #3-1 · #3-2 · #3-3 · #3-4 · #3-5 · #4, TI-STN-03-02-02-M #3 | | 2단계 |
+| 공통 UX | Common UX | TI-STN-03-01 #6, LI-STN-03-01 #5, TI-STN-03-02 #6, LI-STN-03-02 #5 | | 2단계 |
+| 검체 | Sample | TI-STN-03-01-02 · LI-STN-03-01-02 #2, TI-STN-03-01-02-01-V #3, M #1 · #3 · #3-3 · #3-5 | | 2단계 |
+| 팝업 | Popup | TI-STN-03-01 #4, TI-STN-03-01-01 #4, TI-STN-03-01-02-01-V #1, M #3-5 · #4 · #5, LI-STN-03-01-02 #5, LI-STN-03-01-02-01 #1 | | 2단계 |
+| Raw_stool · eNAT_stool · Fecal_swab | Raw stool · eNAT stool · Fecal swab | 화면 글자 TI-STN-03-01-02 · LI-STN-03-01-02 목록 · #2, TI-STN-03-01-02-01-V · M · LI-STN-03-01-02-01 Information (C5) | | 2단계 |
+| TIP | Tip | 화면 글자 TI-STN-03-02-02-V · M · LI-STN-03-02-02 Plate 8 Name (C3) | | 2단계 |
+| N/A (Plate 5 · 7 Name) | Not Used | 화면 글자 TI-STN-03-02-02-V · M · LI-STN-03-02-02 Plate 5 · 7 Name (C3) | | 2단계 |
+| Not use | Not Used | 화면 글자 TI-STN-03-02-02-V · M · LI-STN-03-02-02 Plate 5 · 7 Action, M 세부정의 ③ Dropdown (1)Not use (C3) | | 2단계 |
+
+- 화면 글자 LNB 로고 "TIOS" · "LIOS"는 화면 로고라 바꾸지 않음. "Main" · "Console"은 머리말 `client_mode` 값(Main Mode · Console Mode)이라 해당 없음. 새 용어 없음(Not Used는 POL-TST-007에 있음)
+
 ## 설계
 
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | Pre-Treatment Protocol 최대 개수 (POL-TST-006 규칙 7은 Extraction만, 요청자 답 고객 확인) | TI-STN-03-01 #3 · TI-STN-03-01-01 #1 · LI-STN-03-01 #3 | DS-0027 | O | |
+| Q2 | Sample Type별 Process 최대 개수 (기존 "N개 (수정 필요)", 요청자 답 고객 확인) | TI-STN-03-01-02-01-M #3 · #3-3 | DS-0028 | - (T-IOS만) | |
+| Q3 | 사용 중(Applied)인 Protocol 삭제 가능 여부 (POL-TST-006에 없음) | TI-STN-03-01-01 #2 · TI-STN-03-02-01 #2 | DS-0029 | - (T-IOS만) | |
+| Q4 | Operation conditions 순서 조정 · 추가 · 삭제 버튼 둘지 (버전 메모 v2.1.14에만 있음, 디스크립션 · 화면에 없음, Confirm_011은 카탈로그 `삭제`) | TI-STN-03-02-02-M #2 | | - (T-IOS만) | |
+| Q5 | 검체별 디폴트 Setting 값 (기존 "검체 배치롤 엑셀 파일 참고", 저장소에 없음) | TI-STN-03-01-02-01-M #3 · #3-3 | | - (T-IOS만) | |
+| Q6 | Process가 1개만 남았을 때 [Delete] 동작 (기존 최소 1개만 적힘) | TI-STN-03-01-02-01-M #3-4 | | - (T-IOS만) | |
+| Q7 | Mixing time(min) 범위 (화면 머리 `0.0 ~ 999.9` / 세부정의 `0 ~ 60`) | TI-STN-03-02-02-V · M · LI-STN-03-02-02 Operation conditions | | O | |
+| Q8 | Operation conditions Temp.를 Heating 없는 Plate(4 · 5 · 7 · 8) Step에서도 설정하는지 (POL-TST-007 규칙 3) | TI-STN-03-02-02-M #2 (V · L 보기 값) | | O | |
+| Q9 | Extraction Protocol이 25개일 때 [Copy] 동작 (POL-TST-006 규칙 7) | TI-STN-03-02 목록 [Copy] | | - (T-IOS만) | |
+| Q10 | 장비 통합 상태로 비활성일 때 안내 배너를 보이는지 (POL-TST-001 규칙 3은 Policy Setting 규칙) | TI-STN-03-01 · 03-02 #4 · [Copy], TI-STN-03-01-02-01-V #2, TI-STN-03-02-02-V #4 | | - (T-IOS만) | |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | [Edit] · [Copy] · [Modify]에 장비 상태 조건 없음 | 장비 통합 상태가 Not Initialized · Ready일 때만 활성, 그 밖의 상태는 비활성 (POL-TST-006 규칙 3) | | TI-STN-03-01 #4 · #5-5, TI-STN-03-02 #4 · [Copy], TI-STN-03-01-02-01-V #2, TI-STN-03-02-02-V #4 | POL-TST-006 규칙 3, 반영 대기 TI-STN-03-01-R01 | - (T-IOS만) | O | |
+| C2 | SG protocol도 체크박스로 고르고 이름을 입력 필드로 바꿀 수 있게 적힘 | SG protocol 행 체크박스 비활성 (선택 불가), 이름은 입력 필드 없이 글로 (POL-TST-006 규칙 2) | | TI-STN-03-01-01 · TI-STN-03-02-01 #2 · #3-1 | POL-TST-006 규칙 2, 반영 대기 TI-STN-03-01-01-R02 | - (T-IOS만) | O | |
+| C3 | Plate 배치 고정 설명 없음, Plate 5 · 7 Name `N/A` · Action `Not use`, Plate 8 `TIP` | Plate 배치 고정 · 사용자가 바꿀 수 없음 · Plate 8 Spin Tip 전용을 디스크립션에 넣고, 쓰지 않는 Plate는 Not Used, Plate 8은 Tip (POL-TST-007 규칙 1 · 2 · 4) | N/A → Not Used · Not use → Not Used · TIP → Tip | TI-STN-03-02-02-V · M · LI-STN-03-02-02 Standby state setting conditions, M 세부정의 ③ | POL-TST-007, 반영 대기 TI-STN-03-02-02-M-R01 | O | O | |
+| C4 | Sample Type 10개 | Sample Type 14개, `glossary/sample-types.csv` 순서 | 없음 → Swab · 없음 → Aspirate · 없음 → BAL · 없음 → Cellpreserv | TI-STN-03-01-02 · LI-STN-03-01-02 #2 · 목록 | `glossary/sample-types.csv`, 반영 대기 TI-STN-03-01-02-R01 | O | O | |
+| C5 | Sample Type 밑줄 표기 | UI 표기로 (`glossary/sample-types.csv`) | Raw_stool → Raw stool · eNAT_stool → eNAT stool · Fecal_swab → Fecal swab | TI-STN-03-01-02 · LI-STN-03-01-02 #2, TI-STN-03-01-02-01-V · M · LI-STN-03-01-02-01 Information | `glossary/sample-types.csv` UI 표기 | O | - | |
+| C6 | [Delete] → Confirm_009 (로컬 경로 경고) | 새 삭제 확인 Confirm 번호 (3단계에서 카탈로그에 새 줄) | | TI-STN-03-01-01 #2, TI-STN-03-01-02-01-M #3-4 (TI-STN-03-02-01은 같은 정의) | 카탈로그 Confirm_009, 요청자 확인 5, 반영 대기 TI-STN-03-01-01-R01 · M-R03 | - (T-IOS만) | O | |
+| C7 | [∧] 한 단계 위(Index + 1) · [∨] 한 단계 아래(Index - 1) | [∧] 한 단계 위(No. - 1) 이동 · [∨] 한 단계 아래(No. + 1) 이동 | | TI-STN-03-01-02-01-M #3-2 | 반영 대기 TI-STN-03-01-02-01-M-R02, 요청자 확인 4 | - (T-IOS만) | - | |
+| C8 | 패널 CID · 이동 CID가 IA와 다름 | IA대로: LI-STN-03-01-02-01 · LI-STN-03-01-02 · LI-STN-03-02-02 · TI-STN-03-02-01 패널 CID, LI-STN-03-01 #4-5 · LI-STN-03-01-02 #5 · LI-STN-03-02-02 #1 · TI-STN-03-02-02-V #1 · TI-STN-03-02 #4 이동, LI-STN-03-01 #4-2 `T-IOS [TI-STN-03-01-01]` | | 위 CID | IA, 반영 대기 묶음 1, 요청자 확인 10 · 12 ~ 17 | O | - | |
+| C9 | Tap · Pagenation · 출력 `yyyy-mm-dd hh-mm-ss` | Tab · Pagination · `YYYY-MM-DD hh:mm:ss` | | TI-STN-03-01 · LI-STN-03-01 #1 · #5-4 / #4-4 · #6 / #5, TI-STN-03-01-02 · LI-STN-03-01-02 #4, TI-STN-03-02 · LI-STN-03-02 #6 / #5 | 반영 대기 TI-STN-03-01-R03 · R04 (요청자 확인 2) | O | - | |
 
 ## 검토 질의
 
@@ -197,11 +307,15 @@ started: 2026-12-01
 | 17 | 2026-12-01 | 1단계 · 절차 5 (6, 요청자 확인 1 다시) | TI-STN-03-02-02-V #1 `[TI-STN-03-01]` → `[TI-STN-03-02]`, TI-STN-03-02 #4 `[TI-STN-03-01-01]` → `[TI-STN-03-02-01]`: IA대로 / 그대로 | TI-STN-03-02-02-V-R01 · TI-STN-03-02-R01 | | IA대로 (2026-12-01) |
 | 18 | 2026-12-01 | 1단계 · 절차 5 (6, 요청자 확인 6 다시) | TI-STN-03-01 #4 [Edit] · #5-5 [Copy]에 장비 통합 상태 활성화 조건(Not Initialized · Ready만) 더함: 반영 · [Modify]까지(TI-STN-03-01-02-01-V #2 · TI-STN-03-02-02-V #4 · TI-STN-03-02 [Edit] · [Copy]) / TI-STN-03-01만 / 이번엔 안 함 | TI-STN-03-01-R01 | | 반영 · [Modify]까지 (2026-12-01) |
 | 19 | 2026-12-01 | 1단계 · 절차 5 (6, 요청자 확인 7 다시) | 지금(#2 SG 행도 체크박스로 고를 수 있음 · #3-1 SG 이름도 입력 필드)과 안 1(#2 SG 행 체크박스 비활성 · #3-1 SG 이름은 글로) 차이를 보이고 다시 물음: 안 1 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-03-01-01-R02 | | 안 1 (2026-12-01) |
+| 20 | 2026-12-01 | 2단계 · 절차 6 (1) | 정책 수정 범위 3 (DS-0029 사용 중 Protocol 삭제): 안 가 이대로 결정 / 안 나 이대로 결정 / 논의 중으로 둠. 1 · 2(DS-0027 · DS-0028)는 요청자 답(고객 확인)대로 논의 중. 3단계로 넘어갈지 함께 | DS-0029 · TI-STN-03-01-01 · TI-STN-03-02-01 #2 | | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0027 | 논의 중 | Pre-Treatment Protocol 최대 개수 (고객) | |
+| DS-0028 | 논의 중 | Sample Type별 Process 최대 개수 (고객) | |
+| DS-0029 | 논의 중 | 사용 중(Applied)인 Protocol 삭제 가능 여부 | |
 
 ## 이 작업이 남긴 것
 
