@@ -254,7 +254,7 @@ started: 2026-11-30
   - 패널이 길어 기획 프레임 높이를 패널에 맞춤(T 1760 · L 2292, 원본 1424)
   - 업데이트 메모: 원본 메모와 색이 같은 ver Variant(v1.0)로 옮김
   - 반영 대기 · 찾은 고칠 점에서 값이 정해진 변경 확인(C2 · C3 · C4 · C5 · C6 · C8 · C13)은 마침 점검 18대로 라벨 · 목록 없이 `맞음 (기계 검사)`. C3 · C4 · C6은 1단계 요청자 확인 3 · 2 · 4에서 값을 고름
-- Case 2 (4단계 검토 질의 1, 2026-12-01): 근거 요청자. 기존 원본 구동 프로세스 섹션(3543:7603)의 흐름 가운데 지금 디스크립션 4 · 4-1과 같은 길만 그림(진입 시 Confirm_013 → Initialize, [Stop] → Confirm_014, Run 완료 Alert_022). 흐름도의 [Run] · [Quick Start] 길은 Dashboard에 버튼이 없어(Q1) 넣지 않음. 장면은 옆으로 나란히, 설명 글은 장면 순서대로 `1.` ~ `4.`. Popup은 Common UX Popup/Alert(Confirm Warning · Alert Done · Alert Progress), 진행 Popup은 Footer(버튼)를 숨김. 구동 컨트롤러 조각은 기획 프레임의 Status/CURECA · Square L을 복제해 상태만 바꿈(Not Initialized: [Initialize] Enabled · [Stop] Disabled). 번호 표시는 첫 장면(4-1)과 2-3(4)에 붙임
+- Case 2 (4단계 검토 질의 1, 2026-12-01): 근거 요청자. 기존 원본 구동 프로세스 섹션(3543:7603)의 흐름 가운데 지금 디스크립션 4 · 4-1과 같은 길만 그림(진입 시 Confirm_013 → Initialize, [Stop] → Confirm_014, Run 완료 Alert_022). 흐름도의 [Run] · [Quick Start] 길은 Dashboard에 버튼이 없어(Q1) 넣지 않음. 장면은 옆으로 나란히, 설명 글은 장면 순서대로 `1.` ~ `4.`. Popup은 Common UX Popup/Alert(Confirm Warning · Alert Done · Alert Progress), 진행 Popup은 버튼만 숨겨 Footer 자리를 남기고, 부제가 없는 Alert(021 · 022 · 023)도 부제 자리를 둬 모든 Popup을 컴포넌트 기본 높이 238로 맞춤(처음에 Footer째 숨겨 진행 Popup이 잘렸던 것을 요청자 지적으로 고침). 노란 띠와 설명 글 사이 16px(요청자 지적). 구동 컨트롤러 조각은 기획 프레임의 Status/CURECA · Square L을 복제해 상태만 바꿈(Not Initialized: [Initialize] Enabled · [Stop] Disabled). 번호 표시는 첫 장면(4-1)과 2-3(4)에 붙임
 - 화면 MD 요약과 원본이 다른 곳: 없음
 - 원본 케이스와 디스크립션이 다른 곳: 없음
 
