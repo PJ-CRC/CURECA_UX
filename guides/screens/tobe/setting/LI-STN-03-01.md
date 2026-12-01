@@ -14,7 +14,7 @@ policies: [POL-TST-006]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-19
 ---
 # LI-STN-03-01 Pre-Treatment Protocol
 
