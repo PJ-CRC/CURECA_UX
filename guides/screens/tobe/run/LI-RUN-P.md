@@ -87,6 +87,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 노출 항목
   - 네트워크 유형
   - 연결 상태 (<span style="color:red">Connected / Disconnected</span>)
+- 공통 UX 참고 : COMM-5-g
 - 정책 참고 : POL-SMP-007
 
 **5-1  네트워크 유형**
@@ -108,6 +109,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - 내용 : Please check the door open status of the module.
 - 노출 항목
   - <span style="color:red">Door 열림 상태가 Open인 Module 이름</span>
+- 공통 UX 참고 : COMM-5-g
 - 정책 참고 : POL-SMP-007
 
 **7  [<span style="color:red">OK</span>] 버튼**
