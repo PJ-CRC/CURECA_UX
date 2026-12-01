@@ -1,0 +1,28 @@
+{
+  "id": "brex-01_J122",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T09:45:03+09:00",
+  "from": "2026-12-01T09:43:59+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "논의 대상: DS-0002 (J122)",
+  "models": {
+    "claude-opus-5-5": 5
+  },
+  "calls": 5,
+  "input": 10,
+  "cacheWrite": 17556,
+  "cacheRead": 2601183,
+  "output": 4415,
+  "total": 2623164,
+  "usd": 0.749
+}

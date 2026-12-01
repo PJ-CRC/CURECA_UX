@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261201-165530",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T16:55:30+09:00",
+  "from": "2026-12-01T16:36:07+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "JKSB-R006 이것 3단계 마저 이어서 그려서 마무리하자",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 81
+  },
+  "calls": 81,
+  "input": 166,
+  "cacheWrite": 315082,
+  "cacheRead": 18603644,
+  "output": 110400,
+  "total": 19029292,
+  "usd": 8.45
+}

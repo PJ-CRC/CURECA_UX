@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261201-160919",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T16:09:19+09:00",
+  "from": "2026-12-01T14:09:08+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "* 도킹된 Sample < 여기서의 도킹은 트롤리와 STAT 모두를 얘기하는 거야 * 추천 안으로 수정해줘",
+  "turns": 13,
+  "models": {
+    "claude-opus-5-5": 108
+  },
+  "calls": 108,
+  "input": 242,
+  "cacheWrite": 251725,
+  "cacheRead": 69750597,
+  "output": 110455,
+  "total": 70113019,
+  "usd": 18.174
+}

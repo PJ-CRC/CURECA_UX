@@ -10,7 +10,7 @@ version:
 date: 2026-11-02
 sources: [정책서_2026.08.28 > 로그인/로그아웃 > 계정 생성, TI-STN-05-01-P 디스크립션 (Ver 2.1.03), TI-STN-05-02-P 디스크립션 (Ver 2.1.03), 2026-10-30 사용자 확인, PV-0002]
 provisional: []
-alerts: [Alert_047]
+alerts: [Alert_055]
 data: [policy/permission-matrix.csv]
 replaced_by:
 ---
@@ -33,7 +33,7 @@ replaced_by:
 8. 계정을 만든 뒤 ID는 바꿀 수 없음.
 9. Service 계정은 최소 1개를 남겨야 하며, 모든 Service 계정을 지울 수 없음 (PV-0002).
 10. 자기 계정은 지울 수 없음 (PV-0002).
-11. Account Setting의 [Delete]로 지우려는 계정에 자기 계정이나 마지막 Service 계정이 들어 있으면 Alert_047을 띄우고 지우지 않음 (PV-0002).
+11. Account Setting의 [Delete]로 지우려는 계정에 자기 계정이나 마지막 Service 계정이 들어 있으면 Alert_055를 띄우고 지우지 않음 (PV-0002).
 
 ## 예외
 
@@ -52,3 +52,4 @@ replaced_by:
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 (이전 ID: 팀원 POL-LOG-01) | |
 | | 2026-11-05 | 규칙 9(Service 계정 최소 1개)·10(자기 계정 삭제 불가)·11(Alert_047) 추가. 반영 대기 줄: TI-STN-05-R06, TI-STN-05-01-P-R05, TI-STN-05-03-P-R03 | PV-0002 |
+| | 2026-11-30 | 규칙 11 · alerts의 Alert_047을 Alert_055로 고침. Alert 관리 페이지 V2.1.17이 Alert_047을 다른 문구(Resend requested)에 써서 이 Alert 번호만 바뀜. 정책 내용은 그대로 | Alert 카탈로그 v0.4 |

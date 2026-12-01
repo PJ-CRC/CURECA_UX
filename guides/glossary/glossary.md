@@ -11,8 +11,8 @@
 | [modules.csv](modules.csv) | Module 8종 (코드명, 영문·한글 UI 표기, 검사 단계) |
 | [module-units.csv](module-units.csv) | Module별 Unit 52개 (코드명, 영문·한글 UI 표기, Unit Type, 수량) |
 | [test-stages.csv](test-stages.csv) | 검사 단계 5개와 담당 Module |
-| [consumables.csv](consumables.csv) | Consumable 9개와 Reagent(전처리 6개, 추출 2개 제품의 구성품 14개)의 코드명, UI 표기, 저장 위치, 수량 단위, 장착 형태, 최대 사용 횟수, 품목 그룹, Barcode (씨젠 소모품·시약 261102) |
-| [pcr-reagents.csv](pcr-reagents.csv) | PCR Reagent 30개 제품의 구성품 173개 (구성품 이름, 저장 위치, 수량 단위, 최대 사용 횟수, Barcode, rxns 코드) (씨젠 소모품·시약 261102) |
+| [consumables.csv](consumables.csv) | Consumable 9개와 Reagent(전처리 6개, 추출 2개 제품의 구성품 14개)의 코드명, UI 표기, 저장 위치, 수량 단위, 장착 형태, 최대 사용 횟수, 품목 그룹, Barcode (씨젠 소모품·시약 261130) |
+| [pcr-reagents.csv](pcr-reagents.csv) | PCR Reagent 30개 제품의 구성품 173개 (구성품 이름, 저장 위치, 수량 단위, 최대 사용 횟수, Barcode, rxns 코드) (씨젠 소모품·시약 261130) |
 | [review-v0.md](review-v0.md) | v0 검토표와 결정 근거 |
 
 **품목 표의 용도 (2026-11-03):** `consumables.csv`의 Consumable 행은 Consumable의 기준입니다. Reagent(전처리·추출·PCR)는 실제로 Assay Pack(POL-TST-008, `reference/customer/assay-pack/`)이 정한 구조와 값으로 Instrument에 들어옵니다. 그래서 Reagent 행은 기준으로 쓰지 않고 두 가지로만 씁니다: (1) Assay Pack으로 들어온 Reagent 정보를 검증하는 자료, (2) 화면설계에 넣는 실제 데이터(구성품 이름, 수량 단위, 저장 위치, Barcode 등)

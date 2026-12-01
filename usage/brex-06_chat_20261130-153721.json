@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_chat_20261130-153721",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-30T15:37:21+09:00",
+  "from": "2026-11-30T15:09:50+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "BC4T-R014 이 작업 이어서 해줘",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 34
+  },
+  "calls": 34,
+  "input": 78,
+  "cacheWrite": 300358,
+  "cacheRead": 9601944,
+  "output": 23511,
+  "total": 9925891,
+  "usd": 4.7938
+}

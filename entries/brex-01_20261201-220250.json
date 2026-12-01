@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261201-220250",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-01T22:02:50+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Event History_tobe(완료)",
+  "frame": "TI-EVT-02-P",
+  "nodeId": "3769:1813",
+  "type": "",
+  "text": "Event Message 번호 표시 · 아이콘 바로잡음",
+  "note": "TI · LI-EVT-02-P에서 번호 표시가 요소를 덮거나 엉뚱한 곳에 있고 아이콘 모양이 틀어진 것을 바로잡음.\n- 원인 1: scrim · 1/20 · Close All · < > · 번호 표시의 세로 고정이 SCALE이라, 패널이 길어져 기획 프레임 높이를 늘릴 때 비례로 늘고 밀림. Popup 안 번호는 CENTER라 Popup 틀 높이가 바뀌며 밀림 → 원래 크기 · 위치로 되돌리고 세로 고정을 위(MIN)로 바꿈(6개 프레임)\n- 원인 2: Icon/Popup Status(Common UX 원본 30×30)를 40×40으로 늘려 둬서 X가 왼쪽 위로 치우침 → 원본 크기로 되돌림\n- Popup 틀을 내용 높이에 맞추고(카드가 잘려 보이던 선 없앰) 위치를 원래대로(위 184)\n- 번호 1 ~ 9를 규칙(요소 왼쪽 위 모서리, 글자는 글자 바로 왼쪽)대로 다시 둠, 서로 겹침 없음\n- LI-EVT-01-P scrim 높이 원래대로(948), LI-EVT-P 기획 프레임을 패널에 맞춤",
+  "shot": "shots/brex-01_20261201-220250.jpg"
+}

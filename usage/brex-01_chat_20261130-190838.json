@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261130-190838",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-30T19:08:38+09:00",
+  "from": "2026-11-30T18:50:09+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "이대로 고쳐줘",
+  "turns": 3,
+  "models": {
+    "claude-opus-5-5": 37
+  },
+  "calls": 37,
+  "input": 80,
+  "cacheWrite": 59858,
+  "cacheRead": 8750618,
+  "output": 28655,
+  "total": 8839211,
+  "usd": 2.8024
+}

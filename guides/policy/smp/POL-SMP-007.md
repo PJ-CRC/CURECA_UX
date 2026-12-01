@@ -26,6 +26,7 @@ replaced_by:
 1. Check Test Protocol 단계는 Policy Setting의 Allow Protocol Changes Before Test가 On일 때만 나옴. Off이면 Protocol Setting에서 Apply한 Protocol로 Run함 (POL-TST-001 규칙 8).
 2. [Run]이나 [Quick Start]를 누를 때 아래 중 하나라도 해당하면 Run 준비로 넘어가지 않고 Notifications Before Run Preparation Popup(LI-RUN-P)에 문제 항목을 보여 줌.
    - Trolley 또는 STAT Storage의 Sample 정보 로드 실패
+   - Consumable Trolley가 도킹되지 않았거나, 도킹했는데 읽은 Consumable 데이터가 없음 (DS-0023)
    - 도킹된 Consumable Trolley 1층에 Tray가 없음
    - 네트워크(Instrument, T-IOS, D.A PC) 중 하나라도 오프라인. Instrument는 1대라도 오프라인이면 오프라인
    - Module의 Door(Storage, Waste Bin 문 제외)가 하나라도 Open
@@ -66,3 +67,4 @@ replaced_by:
 | | 2026-11-02 | 만료 Reagent로 Run Start를 막던 제약 없앰, 쓰기 직전 Barcode 확인 후 자동 폐기 (SM2-a) | 사용자 전달 (최신 정책) |
 | | 2026-11-03 | 만료 Reagent 처리를 Dx(폐기)·Prep(Trolley 반환)으로 나눔 (IV4) | 사용자 확인 |
 | | 2026-11-06 | Check Consumables · Check Reagents는 입고된 모든 품목을 보여 줌 (규칙 9), 필요 수량은 진행 중인 Run 포함 · Inventory와 같은 UI와 정책 (규칙 10) | Teams 글 T07, 사용자 확인 |
+| | 2026-11-30 | 규칙 2에 Consumable Trolley 미감지(도킹 안 됨 · 읽은 데이터 없음) 조건을 더함 (기존 화면 LI-RUN-P 3 영역대로). Run 작업 완료 전에 요청자 요청으로 먼저 반영 | DS-0023 (정다예) |

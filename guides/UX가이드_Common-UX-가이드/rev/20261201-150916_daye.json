@@ -1,0 +1,12 @@
+{
+  "rev": "20261201-150916_daye",
+  "by": "Claude",
+  "at": "2026-12-01T15:09:16+09:00",
+  "note": "컴포넌트 키: Arrow/Chevron_Left 추가 (Common UX 페이지에 이미 있던 원본 1319:115189)",
+  "base": "20261130-131911_daye",
+  "pc": "DAYE",
+  "req": "Square 버튼 [Previous] 왼쪽 화살표에 쓸 Arrow/Chevron_Left 키를 컴포넌트 키 표에 더함 - 작업 기록 20261130-정다예-run Q9, 정다예 (2026-12-01)",
+  "jobId": "",
+  "file": "../common-ux/comm-index.md",
+  "orig": true
+}

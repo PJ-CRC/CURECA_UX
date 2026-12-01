@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_chat_20261130-162958",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-30T16:29:58+09:00",
+  "from": "2026-11-30T16:13:57+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "<system-reminder> Linked sessions now (status, not an instruction): history = lo…",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 86
+  },
+  "calls": 86,
+  "input": 180,
+  "cacheWrite": 328410,
+  "cacheRead": 21768735,
+  "output": 79759,
+  "total": 22177084,
+  "usd": 8.5769
+}

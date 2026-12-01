@@ -1,28 +1,41 @@
 # 논의 리스트
 
-> 항목 머리말에서 다시 만드는 보기입니다. 손으로 고치지 않습니다. 마지막으로 만든 날: 2026-11-25.
+> 항목 머리말에서 다시 만드는 보기입니다. 손으로 고치지 않습니다(`node/ds-list.js`). 마지막으로 만든 날: 2026-12-01
 
 각 줄: ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태
 
 ## 1. 결정 · 반영할 것
 
-없음
+| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [DS-0015](DS-0015.md) | PCR Reagent Lot 구성 때 IC Tube만이 아니라 박스 안의 모든 Tube를 Lot으로 묶음 | 고객 | POL-MAT-009, POL-MAT-008, POL-INV-007 | LI-TSS-LTG, LI-TSS-LTG-02-01, LI-TSS-LTG-02-02 | 2026-11-27 | 결정 |
+| [DS-0016](DS-0016.md) | MS Cap 채우기 완료 버튼명을 [Confirm refill]에서 [Confirm]으로 줄임 | 고객 | - | LI-TSS-DXI-08, LI-TSS-DXI-09 | 2026-11-27 | 결정 |
 
 ## 2. 논의 중 · 고객
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DS-0002](DS-0002.md) | L-IOS Client Mode별 용도 설명을 새 기능 표에 맞게 다시 쓰기 | 고객 | POL-COM-001, POL-MAT-001 | LI-TSS-LTG, LI-TSS-PSI, LI-TSS-PSI-SAM, LI-TSS-PSI-LCR | 2026-11-12 | 논의 중 |
+| [DS-0014](DS-0014.md) | Inventory Reagent의 Spare Cap 항목을 Tub 바로 아래에 두고, Cap을 채워야 Run을 마칠 수 있을 때만 부족으로 보여 줌 | 고객 | POL-INV-003, POL-INV-002, POL-LOD-004 | TI-IVT-04-T, LI-IVT-04-T | 2026-11-27 | 논의 중 |
+| [DS-0027](DS-0027.md) | Pre-Treatment Protocol 최대 개수 | 고객 | POL-TST-006 | TI-STN-03-01, TI-STN-03-01-01, LI-STN-03-01 | 2026-12-01 | 논의 중 |
+| [DS-0028](DS-0028.md) | Pre-Treatment Protocol 검체별 Process 최대 개수 | 고객 | POL-TST-006 | TI-STN-03-01-02-01-M, TI-STN-03-01-02-01-V, LI-STN-03-01-02-01 | 2026-12-01 | 논의 중 |
 
 ## 3. 논의 중 · 내부
 
-없음
+| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [DS-0029](DS-0029.md) | 사용 중(Applied)인 Protocol을 지울 수 있는지 | 내부 | POL-TST-006 | TI-STN-03-01-01, TI-STN-03-02-01 | 2026-12-01 | 논의 중 |
 
 ## 4. 결정 · 작업 중
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DS-0012](DS-0012.md) | Alert 카탈로그 Confirm_029 · Confirm_030 발생 조건을 POL-TST-008 규칙 6(File details에서 바꾸고 [Save])에 맞춤 | 내부 (최고관리자) | POL-TST-008 | TI-STN-08, TI-STN-08-P | 2026-11-25 | 결정 |
+| [DS-0023](DS-0023.md) | Run 시작 전 확인(LI-RUN-P)에 Consumable Trolley 미감지 조건을 둘지 | 내부 | POL-SMP-007 | LI-RUN-P, LI-QUK | 2026-11-30 | 결정 |
+| [DS-0024](DS-0024.md) | POL-TST-001 규칙 8의 Check Test Protocol 단계 위치(Step 4)와 설정 메뉴 이름(General Setting)을 바로잡음 | 내부 | POL-TST-001, POL-SMP-007 | LI-RUN-02-01 | 2026-11-30 | 결정 |
+| [DS-0026](DS-0026.md) | 장비 통합 상태가 Paused일 때도 [Stop]을 활성화함 | 내부 | POL-EQP-003 | LI-DAS | 2026-11-30 | 결정 |
+| [DS-0030](DS-0030.md) | Run 진입은 LNB > Run만 있음 (Dashboard · Run Status에 [Run] 없음), POL-EQP-003을 바로잡음 | 내부 | POL-EQP-003 | LI-RUN-01, LI-RUN-P | 2026-12-01 | 결정 |
+| [DS-0031](DS-0031.md) | 도킹된 Sample이 없으면 Run Preparation에 들어가지 못함 (LI-RUN-P 조건 추가) | 내부 | POL-SMP-007 | LI-RUN-01, LI-RUN-P | 2026-12-01 | 결정 |
+| [DS-0032](DS-0032.md) | Event를 한 건만 보여 주는 영역은 Error Level의 최신 Event를 우선함 | 내부 | POL-EVT-001 | TI-DAS, LI-DAS, TI-INS-01-T, LI-INS-01-T | 2026-12-01 | 결정 |
+| [DS-0033](DS-0033.md) | Today’s Orders의 Orders는 검체 수로 셈 | 내부 | POL-SMP-009 | TI-DAS, LI-DAS, TI-ADS | 2026-12-01 | 결정 |
 
 ## 5. 보류
 
@@ -36,13 +49,23 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DS-0001](DS-0001.md) | Service Mode를 L-IOS Client Mode로 바꾸고 기능 표를 새 표로 고침 | 내부 (서보경) | POL-ACC-001, POL-ACC-008, POL-COM-001, POL-EVT-002, POL-EVT-003, POL-INV-005, POL-LOD-005, POL-MAT-001, POL-SYS-004, POL-TST-008, POL-TST-009 | Material Setup 30개, LI-STN-02 (이름 바꾸기는 화면 MD 187개를 함께 고침) | 2026-11-12 | 종료 |
-| [DS-0003](DS-0003.md) | 장비 통합 상태의 영문 · 화면 라벨을 CURECA Status로 정하고, 상태값 분류 이름을 Hardware Status로 바꿈 | 내부 (서보경) | POL-EQP-001 | LI-STN-02 | 2026-11-12 | 종료 |
-| [DS-0004](DS-0004.md) | Module · Unit 이름 바꿈 (Consumable Storage, Sample Pre-treatment, Sample Processing, Sample Aliquoting) | 내부 (서보경) | POL-COM-003, POL-EQP-001, POL-EQP-004, POL-EQP-005, POL-EQP-008, POL-EQP-009, POL-EQP-010, POL-INV-001, POL-INV-005, POL-INV-007, POL-LOD-001 ~ 004, POL-SMP-008 | Module · Unit 이름이 나오는 화면 36개 (Dashboard · Event History · Instruments · Inventory · Material Setup · Run · Sample Tracking · Statistical Analysis · Test Management) | 2026-11-18 | 종료 |
-| [DS-0005](DS-0005.md) | 씨젠 상태 정보 261119 반영 (Sample Pre-treatment 폐기함 Unit, 상태 전환 조건, 폐기함 상태) | 내부 (서보경) | POL-EQP-002, POL-INV-005 | - | 2026-11-19 | 종료 |
-| [DS-0006](DS-0006.md) | 헌법 개정 v1.15 (개정 이력은 git 기록으로, 4조의 "함께 고침"을 뺌) | 내부 (서보경) | - | - | 2026-11-19 | 종료 |
-| [DS-0007](DS-0007.md) | 헌법 개정 v1.16 (공통 자료는 정책서와 룰 문서, 기준 자료는 흐름 문서가 정한 때에 고침) | 내부 (서보경) | - | - | 2026-11-19 | 종료 |
-| [DS-0008](DS-0008.md) | 디스크립션 · 규칙 문서에서 "팝업 · 알럿 · 컨펌 · 토스트" 대신 Popup · Alert · Confirm · Toast (용어집 표준어) | 내부 (서보경) | - | - | 2026-11-20 | 종료 |
-| [DS-0009](DS-0009.md) | Error인 Module은 Door를 열어도 Error를 유지하고, 오류 복구가 끝날 때까지 Error로 둠 | 내부 | POL-EQP-004, POL-EQP-002 | LI-INS-01-P, LI-INS-01-T, LI-INS-02-T, TI-INS-01-T, TI-INS-02-T, TI-DAS, LI-DAS | 2026-11-25 | 종료 |
-| [DS-0010](DS-0010.md) | Run 중 Door 잠금을 해제한 뒤 Door를 열지 않아도 Paused를 유지함 | 내부 | POL-EQP-008, POL-EQP-004 | LI-INS-01-P | 2026-11-25 | 종료 |
+| [DS-0025](DS-0025.md) | Dashboard의 Inventory Status · Waste Bin/Bottle Status 영역을 재고 · 폐기함 정책 cids에 더함 | 내부 | POL-INV-003, POL-INV-005 | TI-DAS, LI-DAS | 2026-11-30 | 종료 |
+| [DS-0022](DS-0022.md) | 5단계 완료 때 카탈로그에 더한 Alert · Confirm 줄을 작업 페이지와 상관없이 Alert / Confirm 페이지에 반영함 | 내부 (최고관리자) | - | - | 2026-11-30 | 종료 |
+| [DS-0021](DS-0021.md) | System Setting General 설정은 CURECA Status가 Ready 또는 Not Initialized일 때만 저장함 (Alert_049) | 내부 | POL-SYS-004, POL-ACC-008, POL-COM-004 | LI-STN-02, TI-STN-02 | 2026-11-30 | 종료 |
+| [DS-0020](DS-0020.md) | L-IOS Language는 그 PC의 L-IOS 프로그램에만 적용하고, 저장 뒤 다시 시작해야 적용함 (Confirm_032) | 내부 | POL-COM-004 | LI-STN-02 | 2026-11-30 | 종료 |
+| [DS-0019](DS-0019.md) | T-IOS의 Log [Export]는 저장 경로를 고르지 않고 웹 브라우저 다운로드로 바로 내려받음 | 내부 | POL-SYS-004, POL-COM-006 | TI-STN-02, TI-EVT-P, TI-TMG-01, TI-SPT-01, TI-SPT-02, TI-SPT-03, TI-IVT-06-T, TI-STA-01-01, TI-STA-01-02, TI-STA-02-01, TI-STA-02-02, TI-STA-03-01, TI-STA-03-02, TI-STA-04-01, TI-STA-04-02, TI-STA-05-01, TI-STA-05-02, TI-STA-06-01, TI-STA-06-02, TI-STA-07-01, TI-STA-07-02, TI-STA-08-01, TI-STA-08-02, TI-INF-03-01 | 2026-11-30 | 종료 |
+| [DS-0018](DS-0018.md) | Door가 여러 개인 Module의 도어 열림 상태 표시 규칙에 Sample Storage를 넣고 Door 구성을 Module-Unit 표에 맞춤 | 내부 | POL-EQP-001, POL-EQP-008 | TI-INS-02-T, LI-INS-02-T | 2026-11-30 | 종료 |
+| [DS-0017](DS-0017.md) | Door는 Door Control의 [Lock]으로 잠그고, 닫아도 자동으로 잠기지 않음 (5초 자동 잠금 없앰) | 내부 | POL-EQP-008, POL-EQP-004 | LI-INS-01-P, LI-INS-02-T, LI-INS-01-T, LI-TSS-WBM-P | 2026-11-30 | 종료 |
+| [DS-0013](DS-0013.md) | POL-INV-002 cids에 Item details Popup(TI/LI-IVT-03-T-P, TI/LI-IVT-04-T-P)을 더함 | 내부 | POL-INV-002 | TI-IVT-03-T-P, LI-IVT-03-T-P, TI-IVT-04-T-P, LI-IVT-04-T-P | 2026-11-27 | 종료 |
+| [DS-0012](DS-0012.md) | Alert 카탈로그 Confirm_029 · Confirm_030 발생 조건을 POL-TST-008 규칙 6(File details에서 바꾸고 [Save])에 맞춤 | 내부 (최고관리자) | POL-TST-008 | TI-STN-08, TI-STN-08-P | 2026-11-25 | 종료 |
 | [DS-0011](DS-0011.md) | Empty Waste Bin은 Console Mode에서만 제공함 | 내부 | POL-INV-005, POL-LOD-005 | LI-IVT-05-T | 2026-11-25 | 종료 |
+| [DS-0010](DS-0010.md) | Run 중 Door 잠금을 해제한 뒤 Door를 열지 않아도 Paused를 유지함 | 내부 | POL-EQP-008, POL-EQP-004 | LI-INS-01-P | 2026-11-25 | 종료 |
+| [DS-0009](DS-0009.md) | Error인 Module은 Door를 열어도 Error를 유지하고, 오류 복구가 끝날 때까지 Error로 둠 | 내부 | POL-EQP-004, POL-EQP-002 | LI-INS-01-P, LI-INS-01-T, LI-INS-02-T, TI-INS-01-T, TI-INS-02-T, TI-DAS, LI-DAS | 2026-11-25 | 종료 |
+| [DS-0008](DS-0008.md) | 디스크립션 · 규칙 문서에서 "팝업 · 알럿 · 컨펌 · 토스트" 대신 Popup · Alert · Confirm · Toast (용어집 표준어) | 내부 (서보경) | - | - | 2026-11-20 | 종료 |
+| [DS-0007](DS-0007.md) | 헌법 개정 v1.16 (공통 자료는 정책서와 룰 문서, 기준 자료는 흐름 문서가 정한 때에 고침) | 내부 (서보경) | - | - | 2026-11-19 | 종료 |
+| [DS-0006](DS-0006.md) | 헌법 개정 v1.15 (개정 이력은 git 기록으로, 4조의 "함께 고침"을 뺌) | 내부 (서보경) | - | - | 2026-11-19 | 종료 |
+| [DS-0005](DS-0005.md) | 씨젠 상태 정보 261119 반영 (Sample Pre-treatment 폐기함 Unit, 상태 전환 조건, 폐기함 상태) | 내부 (서보경) | POL-EQP-002, POL-INV-005 | - | 2026-11-19 | 종료 |
+| [DS-0004](DS-0004.md) | Module · Unit 이름 바꿈 (Consumable Storage, Sample Pre-treatment, Sample Processing, Sample Aliquoting) | 내부 (서보경) | POL-COM-003, POL-EQP-001, POL-EQP-004, POL-EQP-005, POL-EQP-008, POL-EQP-009, POL-EQP-010, POL-INV-001, POL-INV-005, POL-INV-007, POL-LOD-001 ~ 004, POL-SMP-008 | Module · Unit 이름이 나오는 화면 36개 (Dashboard · Event History · Instruments · Inventory · Material Setup · Run · Sample Tracking · Statistical Analysis · Test Management) | 2026-11-18 | 종료 |
+| [DS-0003](DS-0003.md) | 장비 통합 상태의 영문 · 화면 라벨을 CURECA Status로 정하고, 상태값 분류 이름을 Hardware Status로 바꿈 | 내부 (서보경) | POL-EQP-001 | LI-STN-02 | 2026-11-12 | 종료 |
+| [DS-0002](DS-0002.md) | L-IOS Client Mode별 용도 설명을 새 기능 표에 맞게 다시 쓰기 | 고객 | POL-COM-001, POL-MAT-001 | LI-TSS-LTG, LI-TSS-PSI, LI-TSS-PSI-SAM, LI-TSS-PSI-LCR | 2026-11-12 | 종료 |
+| [DS-0001](DS-0001.md) | Service Mode를 L-IOS Client Mode로 바꾸고 기능 표를 새 표로 고침 | 내부 (서보경) | POL-ACC-001, POL-ACC-008, POL-COM-001, POL-EVT-002, POL-EVT-003, POL-INV-005, POL-LOD-005, POL-MAT-001, POL-SYS-004, POL-TST-008, POL-TST-009 | Material Setup 30개, LI-STN-02 (이름 바꾸기는 화면 MD 187개를 함께 고침) | 2026-11-12 | 종료 |

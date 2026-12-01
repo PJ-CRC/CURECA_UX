@@ -35,7 +35,7 @@ replaced_by:
 2. 상태값을 화면이나 문서에 쓸 때는 어느 단계의 상태인지 함께 밝힘. 예: "장비 모듈 상태가 Paused일 때"
 3. 검사 장치 상태 Ready의 코드명은 Idle, UI 표기는 Ready임.
 4. 연결 상태는 Module과 Device Unit 둘 다 가짐.
-5. Door가 2개인 Module(Sample Pre-treatment)의 장비 모듈 도어 열림 상태는 Door가 하나라도 열려 있으면 Open, 모두 닫혀 있으면 Closed로 표시함.
+5. Door가 여러 개인 Module(Sample Storage, Door가 여러 개인 제조사의 Sample Pre-treatment)의 장비 모듈 도어 열림 상태는 Door가 하나라도 열려 있으면 Open, 모두 닫혀 있으면 Closed로 표시함. Door 구성은 `glossary/module-units.csv`를 따름 (DS-0018).
 
 ## 예외
 
@@ -54,3 +54,4 @@ replaced_by:
 | | 2026-11-02 | 최초 작성 (8월 정책서 "CURECA 전체 구동 상태값 정의", "모듈 상태값 정의", "디바이스 상태값 정의"를 씨젠 상태 정보 261021 기준으로 정리) | |
 | | 2026-11-12 | 상태 분류 이름 CURECA Status → Hardware Status로 바꿈 (뜻 그대로). CURECA Status는 장비 통합 상태의 영문 · 화면 라벨로 씀 | DS-0003 |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
+| | 2026-11-30 | 규칙 5: Door가 2개인 Module(Sample Pre-treatment) → Door가 여러 개인 Module(Sample Storage, Door가 여러 개인 제조사의 Sample Pre-treatment), Door 구성은 Module-Unit 표 (작업 기록 20261130-최고관리자-instrument) | DS-0018 |

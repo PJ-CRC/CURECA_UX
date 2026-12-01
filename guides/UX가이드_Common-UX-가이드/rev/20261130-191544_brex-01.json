@@ -1,0 +1,12 @@
+{
+  "rev": "20261130-191544_brex-01",
+  "by": "Claude",
+  "at": "2026-11-30T19:15:44+09:00",
+  "note": "5-s. Tab: Underline 하단 선 Active Gray1000 2px · Inactive Gray300 2px로 고침",
+  "base": "20261130-171453_daye",
+  "pc": "BREX_01",
+  "req": "5-s. Tab: Figma Tab/Underline 컴포넌트에 Inactive 하단 옅은 줄(Gray300 2px)을 더하고 글 위치를 맞춘 것을 가이드에 반영",
+  "jobId": "",
+  "file": "Common UX 가이드.md",
+  "orig": true
+}

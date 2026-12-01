@@ -1,120 +1,192 @@
 ---
 cid: TI-EVT-P
 pair_cid: LI-EVT-P
-tl_relation:   # 동일 | 권한 차이 | 기능 추가 | 단독
+tl_relation: 기능 추가
 title: Event History
-path:
-type:          # Page | Popup | Tab
-version:       # X.Y.ZZ. 케이스 1 · 2는 4단계 UX 확정 때 요청자가 정한 값(그 전까지 케이스 1은 기존 Ver, 케이스 2는 비움), 케이스 3은 기존 화면의 Ver 그대로 (reference-rules/description.md 7절 "화면 정보에 적는 값")
-date:          # YYYY.MM.DD. 케이스 3은 기존 화면의 Date 그대로, 케이스 1 · 2는 작성일
-author:        # 케이스 3은 기존 화면 담당자 그대로, 케이스 1 · 2는 요청자
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
-source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+path: Event History
+type: Popup
+version: 2.1.01
+date: 2026.08.07
+author: 서보경
+client_mode: []
+user_type: [Service, Admin, User]
+policies: [POL-EVT-001, POL-EVT-002, POL-COM-006]
+basis: 2026-11-26 20:00 · history a15b3986
+basis_versions:
+  rules: CURECA 작업규칙 @2026-11-26 14:30
+  policy: 정책서 @2026-11-25 21:21
+  glossary: 기준데이터 @2026-11-26 15:17
+  screens: 화면 정의서 @2026-11-26 03:39
+  common_ux: Common UX (common-ux/comm-index.md) @2026-11-25 16:08
+source: tobe
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3706-1250
 ---
 # TI-EVT-P Event History
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
+- T/L 차이: L-IOS(LI-EVT-P)는 4 Status가 Toggle(상태 변경), 5 [Mark All as Closed] 버튼, 6 [Export]가 저장 위치 선택 Popup. T-IOS는 4 Status 값만 노출
+- 호출하는 화면: [TI-EVT-01-P] Event Detail (목록에서 Event 클릭 → 상세로 전환)
+- 호출되는 곳: 상단 Bar `Event` 아이콘, 각 화면의 Event 아이콘
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
-
-**0  ○○ 화면**
+**0  Event History 화면**
 - 정의
-  - 내용
+  - CURECA Instrument 또는 System에서 이상 상태 발생 시, Error 및 Warning 메시지를 조회하고 관리하는 메뉴
+  - Event 메뉴는 Popup으로 제공
 - 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+  - 상단 Bar의 Event 아이콘 클릭 시 진입
+  - 각 화면(페이지)에 노출된 Event 아이콘을 통해서도 동일하게 진입 가능
+- User Type : Service, Admin, User
 
-**1  ○○ 영역**
+**1  검색 영역**
 - 정의
-  - 내용
-- 공통 UX 참고 : 
+  - 입력 및 선택 후 [Search] 버튼 클릭 시, 해당되는 Event 노출
+- Event ID, Code(Text Input)
+  - 기능 : 입력값과 Event ID 또는 Code가 정확히 일치하는 Event 검색
+  - Default : 빈 값
+- Type(Dropdown)
+  - Default : All
+  - 드롭다운 리스트 항목 : All, Instrument, Inventory, Sample, System
+- Module(Dropdown)
+  - Default : All
+  - 드롭다운 리스트 항목 : All, Sample Storage, Consumable Storage, Sample Pre-treatment, High-throughput Extraction, Flexible Extraction, PCR Setup, Plate Sealing, Universal PCR
+- Level(Dropdown)
+  - Default : All
+  - 드롭다운 리스트 항목 : All, Error, Warning
+- Status(Dropdown)
+  - Default : All
+  - 드롭다운 리스트 항목 : All, Open, Closed
+- 기간 검색(Period)
+  - Default : 최근 7일 (오늘 포함)
+  - 오늘 이후 날짜 선택 불가
+  - 최대 선택 기간 : 1년
+- [Reset] 버튼
+  - 클릭 시, 모든 검색 조건 Default 값으로 초기화
+- 공통 UX 참고 : COMM-5-p, COMM-5-h, COMM-5-d
 
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
-- 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
+**2  목록 요약**
+- 노출 항목
+  - Items : 검색 조건에 해당하는 전체 Event 개수 (모든 페이지 합계)
+  - Open : 그중 Status가 Open인 Event 개수
+- 정책 참고 : POL-EVT-001
 
-**2  ○○ 리스트**
-- 정의 : 
+**3  목록**
+- 정의 : 검색 조건에 해당하는 Event 리스트
 - 정렬
-  - Default : 
+  - Default : Occurred Date/Time 최신순
+  - 정렬 가능한 컬럼 항목 : Occurred Date/Time
 - 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
+  - Type : Event 종류 (Instrument, Inventory, Sample, System)
+  - Code : Event Code
+  - Description : Event Code에 따라 정의된 Event 내용
+  - Module : Event가 발생한 Module / Instrument와 무관한 Event는 '-' 노출
+  - Unit : Event가 발생한 Unit / Module 단위 Event 또는 Instrument와 무관한 Event는 '-' 노출
+  - Level : Error, Warning
+  - Occurred Date/Time : Event 발생 일시 / 표기 : YYYY-MM-DD hh:mm
+  - Status : Open, Closed
 - 동작
-  - 내용
-- 공통 UX 참고 : 
+  - 행 클릭 시, 해당 Event의 Event Detail로 전환 : TI-EVT-01-P
+  - 한 페이지에 (9) 노출 개수 Dropdown에서 선택한 개수만큼 노출
+  - 검색 조건과 일치하는 Event가 없을 경우, 'No results found.' 노출
+- 공통 UX 참고 : COMM-5-g, COMM-5-r, COMM-5-v
+- 정책 참고 : POL-EVT-001
 
-**3  [버튼 이름] 버튼**
+**4  Status - Open/Closed**
 - 정의
-  - 내용
-- 활성화 조건
-  - 내용
+  - Open 또는 Closed 값 노출
+- 정책 참고 : POL-EVT-002
+
+**6  [Export] 버튼**
 - 동작
-  - 내용
-- 정책 참고 : 
+  - 클릭 시, .csv 파일 다운로드 (저장 위치는 브라우저 설정에 따름)
+- 대상 범위 : 검색 조건에 해당하는 전체 Event (모든 페이지)
+- 저장 항목 : Event ID, Type, Code, Level, Status, Description, Effect, Recommended Action, Module, Unit, Process, Occurred Date/Time, Resolution Notes, Updated Date/Time, Updated by
+- 형식 : .csv
+- 정책 참고 : POL-COM-006
+
+**7  닫기**
+- 동작
+  - 클릭 시, Popup 닫힘
+
+**8  페이지네이션**
+- Pagination 유형 : Type 1 Number
+- 공통 UX 참고 : COMM-5-l
+
+**9  노출 개수 Dropdown**
+- Default : 10 items
+- 드롭다운 리스트 항목 : 10 items, 30 items, 50 items, 100 items
+- 공통 UX 참고 : COMM-5-g
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 공통 5 "케이스 화면", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다.
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
-
-### Case 1. 제목
-
-- 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
-
-#### 1-1. 조건
-
-- 설명
+없음 (Case 1 Tooltip 케이스는 요청자 요청으로 지움, 2026-11-26 — 검토 질의 6. Case 번호 1은 다시 쓰지 않음)
 
 ## Alert · Confirm · Toast
 
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 공통 1의 4, 케이스 3의 Toast는 flow/3-design-case3.md 3-2). Toast는 버튼 동작을 `-`로 둡니다. -->
-
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
+| - | - | - | 없음 | - |
 
 ## 화면 예시 글자
 
-<!-- 그릴 때 화면에 넣는 예시 값. 상태값 · 단위 · 품목 · 수치는 기준데이터(`glossary/`의 csv) · 정책 기준. 기준이 없으면 만들지 않고 "질문 대기"에 올립니다.
-     디스크립션 번호는 그 요소의 디스크립션 번호. 번호가 없는 요소는 `-`.
-     목록 · 표는 한 페이지 최대 노출 개수만큼 행을 채웁니다. 줄였으면 이유를 적습니다.
-     목록 · 표의 여러 행, 케이스 조각의 값, 지어 쓴 값을 적는 법은 flow/3-design.md 공통 1의 5. -->
-
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| - | 제목 | Event History | 기존 원본 `3543:47118` |
+| 1 | Event ID, Code 입력 칸 | Event ID, Code (placeholder) | 기존 원본 `3543:47343`, 반영 대기 TI-EVT-P-R05 (Event Id → Event ID) |
+| 1 | Type · Module · Level · Status | All · All · All · All | 기존 원본 `3543:47347` · `47350` · `47354` · `47358` |
+| 1 | 기간 | 2026-03-11 ~ 2026-03-17 | 기존 원본 `3543:47360` |
+| 2 | Items · Open | 1,112 · 20 / 표기 `10 items of Items 1,112 \| Open 20` (9 노출 개수 Dropdown 다음에 `of`, Items와 Open 사이 구분선) | 기존 원본 `3543:47121` (OPEN → Open, `glossary/status-values.csv` Event Status), 검토 질의 11 |
+| 3 | 목록 | 기존 원본 10행 그대로 / 3행 Unit `Sample Processing (Upper)` / 7행 Unit `CFX96 (1)` / 1 ~ 10행 Occurred Date/Time `2025-09-29 15:57` | 기존 원본 `3543:47130`, `glossary/module-units.csv`, COMM-4-a(1/4) 일시 표기 |
+| 3 | Level | Error · Warning (기존 원본 행 그대로) | `glossary/status-values.csv` Event Level (Status/Event Level) |
+| 8 | 페이지 | 1 ~ 10 (2 선택) | 기존 원본 `3543:47127` |
+| 9 | 노출 개수 | 10 items | COMM-5-g Basic Table (Q5 답) |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 공통 1의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Event History | 화면 제목 | LID-EVT-001 |
+| Event ID, Code | 화면 1 | LID-EVT-002 |
+| Type | 화면 1 · 화면 3 | LID-EVT-004 |
+| Module | 화면 1 · 화면 3 | LID-EVT-012 |
+| Level | 화면 1 · 화면 3 | LID-EVT-014 |
+| Status | 화면 1 · 화면 3 | LID-EVT-017 |
+| All | 화면 1 · 디스크립션 1 | LID-EVT-003 |
+| Instrument | 디스크립션 1 · 화면 3 | LID-EVT-005 |
+| Inventory | 디스크립션 1 · 화면 3 | LID-IVT-001 |
+| Sample | 디스크립션 1 | LID-SPT-022 |
+| System | 디스크립션 1 | LID-EVT-009 |
+| Sample Storage | 디스크립션 1 · 화면 3 | LID-EVT-048 |
+| Consumable Storage | 디스크립션 1 · 화면 3 | LID-EVT-049 |
+| Sample Pre-treatment | 디스크립션 1 · 화면 3 | LID-EVT-050 |
+| High-throughput Extraction | 디스크립션 1 · 화면 3 | LID-EVT-051 |
+| Flexible Extraction | 디스크립션 1 · 화면 3 | LID-EVT-052 |
+| PCR Setup | 디스크립션 1 · 화면 3 | LID-SPT-026 |
+| Plate Sealing | 디스크립션 1 | LID-SPT-032 |
+| Universal PCR | 디스크립션 1 · 화면 3 | LID-EVT-053 |
+| Error | 디스크립션 1 · 화면 3 | LID-EVT-037 |
+| Warning | 디스크립션 1 · 화면 3 | LID-EVT-038 |
+| Open | 디스크립션 1 · 화면 2 · 화면 3 | LID-EVT-042 |
+| Closed | 디스크립션 1 · 화면 3 | LID-EVT-043 |
+| Reset | 화면 1 | LID-EVT-022 |
+| Search | 화면 1 | LID-STN-016 |
+| Items | 화면 2 | LID-STN-006 |
+| {n} items | 화면 9 · 디스크립션 9 (n = 10, 30, 50, 100) | |
+| of | 화면 2 (`10 items of Items 1,112`) | |
+| No results found. | 디스크립션 3 | LID-STN-015 |
+| Export | 화면 6 | LID-EVT-023 |
+| Code | 화면 3 | LID-EVT-010 |
+| Description | 화면 3 | LID-EVT-011 |
+| Unit | 화면 3 | LID-EVT-013 |
+| Occurred Date/Time | 화면 3 | LID-EVT-016 |
+| Inbound Trolley | 화면 3 | LID-EVT-054 |
+| Outbound Trolley | 화면 3 | LID-EVT-055 |
+| Trolley | 화면 3 | LID-EVT-056 |
+| Sample Processing (Upper) | 화면 3 | LID-EVT-057 |
+| Spin Tip Storage | 화면 3 | LID-EVT-061 |
+| Buffer Cartridge Storage | 화면 3 | LID-EVT-063 |
+| 300 μL Tip Storage (1) | 화면 3 | LID-EVT-064 |
+| CFX96 (1) | 화면 3 | LID-EVT-060 |
+| MB Tube Storage | 화면 3 | LID-EVT-062 |

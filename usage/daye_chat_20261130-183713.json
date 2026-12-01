@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261130-183713",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-30T18:37:13+09:00",
+  "from": "2026-11-30T18:05:44+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "바꿨어!",
+  "turns": 5,
+  "models": {
+    "claude-opus-5-5": 64
+  },
+  "calls": 64,
+  "input": 142,
+  "cacheWrite": 298924,
+  "cacheRead": 16739842,
+  "output": 95897,
+  "total": 17134805,
+  "usd": 7.6579
+}

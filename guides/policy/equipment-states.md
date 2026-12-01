@@ -87,7 +87,7 @@
 - [Unlock all doors]는 장비 통합 상태가 Ready, Error, Paused, Not Initialized일 때만 활성화됩니다(2026-10-30 확인).
 - Module이 Running일 때 잠금 해제를 요청하면, 진행 중인 작업 단위를 마친 뒤 해제합니다. 그동안 Module 상태는 Pausing입니다.
 - Door 잠금이 해제되면 그 Module은 Paused가 됩니다. 검사 진행 중이 아닐 때도 같고, Door가 여러 개인 Module은 하나라도 해제되면 Paused입니다 (2026-11-02 확인, POL-EQP-004).
-- Door가 닫히고 5초 뒤 자동으로 잠기고, Paused였던 Module은 다시 가동합니다(LI-INS-01-P 안내 문구).
+- Door를 닫아도 자동으로 잠기지 않습니다. Door Control의 [Lock]으로 잠그면 Paused였던 Module은 다시 가동합니다(DS-0017, POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7).
 
 ### Pausing과 Paused (2026-10-30 확인)
 

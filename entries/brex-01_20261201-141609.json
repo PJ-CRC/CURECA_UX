@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261201-141609",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-01T14:16:09+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "LIS Setting_tobe(완료)",
+  "frame": "TI-STN-04-02-T",
+  "nodeId": "3893:21",
+  "type": "",
+  "text": "LIS Setting_tobe 컴포넌트 원본 연결",
+  "note": "예전 방식(키로 가져온 숨은 라이브러리 사본, remote)에 연결된 인스턴스 362개를 Common UX 원본 변형으로 모두 바꿈(swapComponent, 덮어쓴 글 · 크기 유지). 남은 사본 연결 0개.\n- 대상: TI-STN-04-01-T(Case 포함) · TI-STN-04-02-T(Case 포함), 시스템 구분 · 진행상태-기획 · ver\n- GNB · Tab/Outline · Table · Text Input · Dropdown · Square · Basic 버튼 · Description 패널 등",
+  "shot": "shots/brex-01_20261201-141609.jpg"
+}

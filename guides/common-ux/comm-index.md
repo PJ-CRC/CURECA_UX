@@ -20,7 +20,7 @@
 | COMM-2-b | Profile Icon | 사용자 권한별 프로필 아이콘을 정의합니다. | COMM-5-p | Icon/Profile, LNB/Profile | [836:1542](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=836-1542) |
 | COMM-3-a(1/2) | Base Frame Area(1/2) | L-IOS·T-IOS 화면의 기본 프레임(GNB·LNB·Contents 영역)과 사용자 유형에 따른 프로그램 종료 버튼을 정의합니다. | COMM-3-a(1/2) | Navigation/GNB, Navigation/LNB, Interface/Close | [858:1600](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=858-1600) |
 | COMM-3-a(2/2) | Base Frame Area(2/2) | L-IOS 모드(Main·Console·TSS)별 LNB 노출 메뉴와 메뉴 단위 기능 동작 여부를 정의합니다. | COMM-3-a(2/2) | Navigation/LNB | [877:2623](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=877-2623) |
-| COMM-4-a(1/4) | Data Notation Rules(1/4) | 날짜·시간, 검사 항목·검체 유형, 소모품·시약, Module명을 화면에 표기하는 형태와 노출 순서를 정의합니다. | COMM-4-a | (모으지 않음) | [918:2771](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=918-2771) |
+| COMM-4-a(1/4) | Data Notation Rules(1/4) | 화면에 표기하는 글자의 대소문자 · 마침표 공통 규칙과, 날짜·시간, 검사 항목·검체 유형, 소모품·시약, Module명의 표기 형태와 노출 순서를 정의합니다. | COMM-4-a | (모으지 않음) | [918:2771](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=918-2771) |
 | COMM-4-a(2/4) | Data Notation Rules(2/4) | CURECA 장비 전체의 구동 상태값과 구동 컨트롤러, 장비 통합 상태 처리 조건, 도어 잠금 해제 조건을 정의합니다. | COMM-4-a | (모으지 않음) | [918:3839](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=918-3839) |
 | COMM-4-a(3/4) | Data Notation Rules(3/4) | 장비 모듈과 모듈 하위 Unit(Device·Storage·Waste Bin)의 상태값과 Module별 Unit 구성 정보를 정의합니다. | COMM-4-a | (모으지 않음) | [907:2691](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=907-2691) |
 | COMM-4-a(4/4) | Data Notation Rules(4/4) | 검체·Plate·검사 배치의 검사 진행 상태와 재고·시약 만료 상태, 이벤트 정보를 정의합니다. | COMM-4-a | (모으지 않음) | [908:2885](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=908-2885) |
@@ -265,23 +265,26 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **조건**
   - 줄 수 1~10, 열 최대 4개 (첫 열 넓게)
   - 필요 시 제목 아래 Tag, 줄 오른쪽 Status 아이콘 사용
+  - 필요 시 줄을 구분선으로 묶음 지어 나누고, 묶음마다 열 제목 줄을 둠 (2026-12-01 더함)
   - Button은 연관 정보를 팝업이나 다른 화면으로 이어 볼 때만 노출 (없으면 제목만)
 - **예시**
   - Run Preparation(Tips 상세 등)
 - **컴포넌트** (MD에만)
   - Card/Table (Group/List · Card · Accordion · Table · Tab), 속성은 아래 "속성 쓰는 법"
-  - Status 레이어의 아이콘: Icon/Inventory Status, 속성 Status(Sufficient / Low / Insufficient)
+  - Status 레이어의 아이콘: Icon/Inventory Status, 속성 Status(Sufficient / Low / Insufficient / Full / Almost Full / Available)
+  - 구분선 레이어: Body 안 Row n(2 ~ 10) 바로 앞의 Divider n · Header Row n, 속성 Divider n(BOOLEAN, 기본 끔)으로 함께 켬
 - **속성 쓰는 법** (MD에만)
   - Title: 카드 제목. 끌 수 없음(늘 보임). 제목 띠 없이 첫 열 제목 자리에 카드 제목을 두는 카드는 Type 3 Header Table Card
   - Item: 줄 수 (조건 "줄 수 1~10")
   - Button: 연관 정보를 팝업이나 다른 화면으로 이어 볼 때 켜고, 아니면 끔
-  - Columns: 열 수 (조건 "열 최대 4개")
+  - Columns: 열 수 (조건 "열 최대 4개"). 묶음마다 열이 다르면 열이 가장 많은 묶음에 맞추고, 그 열이 없는 묶음은 열 제목 · 값 칸을 비움
+  - 구분선: 한 카드의 줄이 묶음으로 나뉘어야 하면(예: 같은 Consumable이 서로 다른 유형의 Storage에 적재됨) 둘째 묶음부터 그 묶음 첫 줄이 Row n이면 속성 Divider n을 켜고(Row n 앞에 구분선과 Header Row n이 생김), Header Row n에 그 묶음의 열 제목을 씀. Item은 모든 묶음의 줄을 합한 수(조건 "줄 수 1~10")
   - Tag: 제목 아래에 태그를 보여 줘야 하면 켜고, 아니면 끔. 컴포넌트 안 Header > Title Group > Tag(Square Text Badge)로, 따로 컴포넌트를 찾지 않음
   - Status: 줄마다 상태 아이콘을 보여 줘야 하면 켜고, 아니면 끔. 컴포넌트 안 각 줄의 Status(Icon/Inventory Status)로, 속성 하나로 모든 줄을 함께 켜고 끔
 - **가르는 법** (MD에만)
   - List Card ↔ Table Card: 항목명이 줄마다 왼쪽에 있으면 List Card, 열 제목이 맨 위 한 줄에 있으면 Table Card. 줄 수로 가르지 않음
   - Table Card ↔ Basic Table: 한 대상에 속한 세부 항목이면 Table Card, 화면의 조회 결과면 Basic Table. 놓인 자리 · 줄 수로 가르지 않음
-  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼 · Tag가 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card
+  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼이 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card. Tag는 둘 다 있으니 Tag로 가르지 않음 (2026-12-01)
 
 #### Type 3 Header Table Card
 
@@ -289,20 +292,21 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 제목 띠 없이 첫 열 제목 자리에 카드 제목을 두고, 한 대상에 속한 세부 항목을 줄마다 비교하는 정보 카드
 - **조건**
   - 줄 수 1~10, 열 최대 4개 (첫 열 넓게)
-  - 필요 시 줄 오른쪽 Status 아이콘 사용
-  - Button · Tag 없음 (연관 정보를 이어 보거나 Tag가 필요하면 Table Card)
+  - 필요 시 제목 아래 Tag, 줄 오른쪽 Status 아이콘 사용
+  - Button 없음 (연관 정보를 이어 보려면 Table Card)
 - **예시**
   - Inventory Consumables(소모품 카드)
 - **컴포넌트** (MD에만)
   - Card/Header Table (Group/List · Card · Accordion · Table · Tab), 속성은 아래 "속성 쓰는 법"
-  - Status 레이어의 아이콘: Icon/Inventory Status, 속성 Status(Sufficient / Low / Insufficient)
+  - Status 레이어의 아이콘: Icon/Inventory Status, 속성 Status(Sufficient / Low / Insufficient / Full / Almost Full / Available)
 - **속성 쓰는 법** (MD에만)
   - Title: 첫 열 제목 자리의 카드 제목. 끌 수 없음(늘 보임). 단일 품목 카드는 품목 이름(예: Sealing Film)
   - Item: 줄 수 (조건 "줄 수 1~10")
   - Columns: 열 수 (조건 "열 최대 4개"). Status 열은 세지 않음
+  - Tag: 제목 아래에 태그를 보여 줘야 하면 켜고, 아니면 끔. 첫 열 제목 자리의 Title Group > Tag(Square Text Badge)로, 따로 컴포넌트를 찾지 않음 (2026-12-01 더함)
   - Status: 줄마다 상태 아이콘을 보여 줘야 하면 켜고, 아니면 끔. 켜면 맨 위 줄에 "Status" 칸이 함께 생김
 - **가르는 법** (MD에만)
-  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼 · Tag가 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card
+  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼이 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card. Tag는 둘 다 있으니 Tag로 가르지 않음 (2026-12-01)
 
 ### COMM-5-f Chips
 
@@ -357,6 +361,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Table/Header Cell · Table/Cell (Group/List · Card · Accordion · Table · Tab)
   - 노출 개수는 Basic Dropdown, 페이지는 Number Pagination, 말줄임은 Ellipsis Tooltip을 씀
   - 노출 개수 드롭다운(T-IOS)은 Items 바로 오른쪽, 같은 줄에 둠(Figma COMM-5-g 예시)
+- **속성 쓰는 법** (MD에만, 2026-12-01 더함)
+  - 표 전체가 아니라 칸마다 고름: 머리 줄 칸은 `Table/Header Cell`(Label, 정렬되는 칸은 Sort 켬), 글자만 있는 칸은 `Table/Cell`(선택된 줄은 State=Selected). 글자만이 아닌 칸(선택 컨트롤 · 뱃지 · 아이콘 · 상태 점 등)만 `flow/3-design.md` 공통 3-3 "요소를 찾는 순서"대로 그림
 - **가르는 법** (MD에만)
   - Table Card ↔ Basic Table: 한 대상에 속한 세부 항목이면 Table Card, 화면의 조회 결과면 Basic Table. 놓인 자리 · 줄 수로 가르지 않음
 
@@ -901,46 +907,90 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 
 | COMM | Type | 라벨 | MD 글자 (Figma를 이것으로) | 고친 날 |
 | --- | --- | --- | --- | --- |
+| COMM-4 (4-a(1/4) 앞) | 공통 글자 규칙 | - | 대소문자 표에 「버튼 글자」 줄(단어마다 첫 글자 대문자, 예 Sign In · Shut Down)과 규칙 한 줄 「약어(ID, LIS, PCR, OK 등)는 전부 대문자로 쓴다」, 「한글 문장에는 적용하지 않는다」 추가 | 2026-11-30 |
 
 ## 컴포넌트 키
 
-위 표의 "쓰인 컴포넌트"를 인스턴스로 넣을 때 쓰는 키입니다(세트가 있으면 세트 키). 이름이 같은 다른 세트는 괄호로 갈랐습니다.
+Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트가 있으면 세트)의 키입니다. 위 표의 "쓰인 컴포넌트"뿐 아니라 다른 컴포넌트 안에 들어가는 부품 · 아이콘도 모두 둡니다(2026-12-01). ⛔️ 표시(사용 중지) · Mobile · SB-Components (기획 공통)는 두지 않습니다. P-Components에 원본을 더하거나 지우면 이 표도 함께 고칩니다. 이름이 같은 다른 세트는 괄호로 갈랐습니다. 이 키로 라이브러리에서 가져오지 않고, 같은 파일의 원본에서 인스턴스를 만듭니다(`flow/3-design.md` 공통 3-2).
 
 | 컴포넌트 | 키 |
 | --- | --- |
 | Accordion | `ae4a0adea5f75f80f3b72ee3fb3f3472ee79dd0b` |
+| Accordion/Content | `717c6a9c13f67c594a1922625bca715a33888d8f` |
+| Arrow/Chevron_Double_Left | `f59d507aec6e3fd3edce2f8bcdacc2f527aef019` |
+| Arrow/Chevron_Double_Right | `986f496893c84bbdb681fa88d27b7bdfe8931da0` |
+| Arrow/Chevron_Down | `175e5b34b4dd8d162f3ee159042913356c9e8292` |
+| Arrow/Chevron_Left | `8d7dceb9838c040a28d5361afbec16c1b9dc3ba5` |
 | Arrow/Chevron_Right | `70455bc729d0c6f8345cde7fa9ef7dbd26284c63` |
+| Arrow/Chevron_Selector_Vertical | `49307e00b1bece303dcfbdec4dba676007bd594d` |
+| Arrow/Chevron_Up | `9c0a408a0048145c538c63d50111cc6438d24f7a` |
+| Arrow/Expand | `e6a3d720ef17fa41f8f3e50102b29be923322fd9` |
+| Arrow/Refresh | `10ec19c20ac9eed91b2d1861663c61d32a294666` |
 | Basic (Button, COMM-5-c) | `9ea0b33d4641a12fd8df62209369f5e9bc2f32c1` |
 | Basic (Loading, COMM-5-k) | `6a4a108e6d44aa9a8fdac06080d6001a65d39bf2` |
+| Basic List | `5a70fb5004d46a4671e4ab683493eead3c0dafe7` |
 | Breadcrumb | `8a5772d424d32f24412ca67e0b1dcd710acbeab4` |
 | Breadcrumb/Item | `36d1273b8245a35ad24336792b00ea741bb7276c` |
+| Calendar/Date Calendar | `10e426b2d0a8616dc6e8d57dc0497db7407f9858` |
 | Calendar/Day | `1e8b6e43fc59881d4645b77718034dc96466e4f6` |
 | Calendar/Month | `2828f215aa248c797440a0b2ebb22fd3c534236e` |
+| Calendar/Month Calendar | `aa535b32f5a69282b382bcfddb110493c616d408` |
 | Calendar/Picker | `225f94600a663717b069e2f40b855dc31e0d51a9` |
 | Calendar/Years&Month Dropdown | `f9edb852bd7dcb3fca249452dd15218bf06abb5f` |
-| Card/List | `3a694e4feb613a712ce4d8e981863c5ce0c2103a` |
-| Card/Table | `5217076acad310d9d648cd4fb7f09b941eb0813f` |
 | Card/Header Table | `29adbe2e777e88881ee23847666ac7ddd61bda94` |
+| Card/List | `3a694e4feb613a712ce4d8e981863c5ce0c2103a` |
+| Card/List Row | `316751836c73bb317b7e5e9ac320c0adbe51a50a` |
+| Card/Table | `5217076acad310d9d648cd4fb7f09b941eb0813f` |
+| Chart&Graphs/Chart_Bar_01 | `ec874e81d15b01b42c08d46282475281bcd429a9` |
 | Checkbox | `b11004a7813ab287566985ea21292364a80bb8bc` |
+| Checkbox List | `3b0a140c5c68e68e031c0add13212f77905009de` |
 | Chip/Anchor | `6f03918faf50300879d528dc40baadc76f473b4d` |
 | Chip/Filter | `ce6ded290f5581c5ccd806da37ac0db2e2bd1886` |
 | Circle Radio Button | `4620042e5f29952059ff5702fe7064bfe5b80326` |
 | Combine Dropdown | `3e4d1bb3fbc6e4b90cb9ec315c9661a4c416a288` |
+| Date&Time/Calendar_Check_Outlined | `772f66abe70e30984f82be65d338e3240b2a09a5` |
+| Date&Time/Calendar_Outlined | `11bbaafc49ba3301eef64b9164f477e46991ccfc` |
 | Date&Time/Clock_Outlined | `e075b7ce59ab11079300f9e9f3b34e9276b939c4` |
+| Description (Group/Document) | `f20f034f92c7bf03bf1219a655a46a8644abfe0b` |
 | Divider | `e04324303b793434d9dc8bc124f71fe1bd384eb2` |
-| Dropdown (COMM-5-h · 5-g · 5-p) | `0e2100bae31a3476a11f0e03c8fbff56e4185279` |
+| Dot Badge | `b0e6383df6f62abdf9ec4dd3f6b3803c4cf6f9e7` |
 | Dropdown (Calendar, COMM-5-d) | `880c14fa05426887a5d0f00863162fd13bd1a079` |
+| Dropdown (COMM-5-h · 5-g · 5-p) | `0e2100bae31a3476a11f0e03c8fbff56e4185279` |
+| Dropdown/Item | `37285ce72af577df6aa04fca7db821c2fa0f1fc0` |
+| Dropdown/List | `cf0d35226c8e1ec16746df1817693fbd5514000a` |
+| Dummy/Icon | `a15d3250409b44c3d63182151cb6d54d7b71a983` |
+| Dummy/Image | `73465eeac64e02337328a18e9b25024e93f26fa2` |
 | Floating Button | `8f9c01dfae1f64d0cc3b519c07ab07dd62c1df2b` |
 | Frame/Instrument_Status Circle Icon | `72bb4b2157f9b9536f5fb92f61b3efe0b2fdcbdc` |
+| GNB/Connection | `8876db38c02cb2517a873c35080a4d64f13ffee0` |
+| GNB/Event Count | `80d7f7e90cfd180a81e91bbd93a8e29123faa056` |
+| Icon/Chevron | `695a6d71eb656da820e9484063af2e530ceb9056` |
+| Icon/Inventory Status | `1b37a99f1563fb0439e2ea18783e13f1bb55ff01` |
 | Icon/Popup Status | `dcbb5474fb2fe37942962a659632603f64480fe7` |
 | Icon/Profile | `d4ddfa3551586d3dff443bb3d31713e5a0a7bd3a` |
 | Info Box | `0eab1f2f3417e485cd1f813e4b74652629ea0187` |
+| Interface/Alarm_Outlined | `7e8a2e861ed7e4d1da7cec66e27553440d7eab20` |
+| Interface/Check | `6d617bed257273f5d14bbe2e5d9961a7ba65d149` |
+| Interface/Check_Circle_Outlined | `d698de4492a103fa67e6ca323782a205dd5fbed9` |
 | Interface/Close | `92b892c149aef8c3b476254e4ff57f4063379438` |
+| Interface/Close_Circle_Outlined | `af82f1f8c74df11d504be73ee1c64e0a6e8289a4` |
+| Interface/Exclamation_Circle_Outlined | `cf7265ee2bdedf614004186b7e36f7dd9c4a3660` |
 | Interface/Exclamation_Circle_Solid | `ebb738cb4e540acf8fd7a3e65f1cc5ce4cdb7e94` |
 | Interface/Eye_Outlined | `bb5a483a406cb514e8fcc81726a2bde2483aac75` |
 | Interface/Eye_Slash_Outlined | `fd0464230caad6d8305751bb24493da34d80f768` |
+| Interface/Filter_Outlined | `632539ad2ab9cc511900e1fa96e549fcbe8daed3` |
 | Interface/Info_Circle_Outlined | `37be85a09a9969299585be067868ad806b22144b` |
+| Interface/Link_Broken | `29fa95a871d80bfd748e73aa4573fd1f0fecd798` |
+| Interface/MenuBar_Triple | `c2cf364ac110b6c2fc2f6406a1c01e7914ae447c` |
+| Interface/Pencil_Outlined | `07205e43084807c5e2f9a3468e0ba746682be239` |
+| Interface/Plus | `e2de508493bfdc9b59dbc4444ac62f922c52a934` |
+| Interface/Search_Outlined | `c0b396070dec932a5be0c7f7f45d2ed51f7ccea0` |
 | layout/spacing | `df36614559f71deb9914b8815f3573943173297a` |
+| LNB/2 Depth | `68b78e2da5bd9bc9454d15e34dacef4b46fd4a39` |
+| LNB/Action Button | `37c7b306833caf954dc1cb0c2afd3061fb1d77a4` |
+| LNB/Footer | `2287e46894532914111ebe2ed406e98def001e5a` |
+| LNB/Header | `2fa558e8808fe09a60ea9a3f3d9ecc2afecea83b` |
+| LNB/Menu | `67f0466e89f7664989f4919aa74fe87d1b835465` |
 | LNB/Profile | `310f4b7cafb7b9eecd3642e568cc55e910e320c7` |
 | Navigation/GNB | `831d0f846eb9bcb6112a43f70ad281ed638ef49e` |
 | Navigation/LNB | `f98964d44a8633a5a4875dc2bb43b0a9ee87f6b1` |
@@ -954,9 +1004,12 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 | Progress Step/Horizontal | `75ae79e5730e2ab252fe97a2ec472bb7417d516c` |
 | Progress Step/Horizontal Item | `c3de8f24594bd2d630dc4167f83744c32fe81df5` |
 | Progress Step/Vertical Item | `5d9bdefc09917efa2610fdacefc653e86f923306` |
+| Sort Icon | `18a469f4a7685742f9fab12083267dc3431157d8` |
 | Square | `d3dd288afeecd522d6b16cd97be5c8573a1a4b11` |
 | Square Checkbox | `ed5d500f80c5663697db56dede8b4a96e58cccc2` |
+| Square Text Badge | `805a8429607a33b8836af8faeb002fa6fd0b8499` |
 | Status Base | `6e7f9b81de8b1d3b1c568ae011285fa1db663fc3` |
+| Status Icon Base | `78f6f7c70bfa071f7007c86f6f8cc5cb76d29110` |
 | Status/Batch | `5641ad266eeb14f10c8946974de64ce0364fec77` |
 | Status/Connection | `c099c34e4ba5d638e0597b9062d76119d909667c` |
 | Status/CURECA | `8e454e74bd5a2c58ddafc7fbad541dc32732d24c` |
@@ -970,10 +1023,12 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 | Status/Plate | `2d59bf78a178c5542228c2dfe4e9dd4da6196986` |
 | Status/Sample | `1351159f43f6ab2b50dba8a5108b25ceff435460` |
 | Status/Waste Bin | `7ab18e0c770022302f05ccb662a1a70c017e6c16` |
-| Status Icon Base | `78f6f7c70bfa071f7007c86f6f8cc5cb76d29110` |
 | Tab/Filled Container | `35a3f90e5d489dabfd24443179b6644638ac3884` |
+| Tab/Filled Container Item | `76fdc87f2bf28da8603966805e1872ac3d1f224c` |
 | Tab/Outline | `4f60022888f91f0f2189c9c6dfa1f8f9944f3448` |
+| Tab/Outline Container | `3405f96853058a5ccc4f050a19f0f923fe729f86` |
 | Tab/Outline Container Item | `91c585cdc037ffed58edf082cb31335df3d348ee` |
+| Tab/Square | `2230b4051e07128dc8c7f0fbaf6a49a3e881a040` |
 | Tab/Underline | `8003460720c4408b28d928dc8b26c228ba380aa5` |
 | Table/Cell | `af373ef5755747af8d4cb243a130a0e07117f04c` |
 | Table/Header Cell | `ac29588c12f6139d862dff690e43989cd5ee7dfd` |

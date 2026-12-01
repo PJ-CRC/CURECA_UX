@@ -1,0 +1,71 @@
+{
+  "id": "brex-01_R004",
+  "kind": "request",
+  "team": "cureca",
+  "status": "보류",
+  "at": "2026-12-01T20:41:39+09:00",
+  "createdAt": "2026-11-30T19:42:38+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "R004",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Dashboard_tobe(작업중)",
+  "pageId": "4195:41590",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "Dashboard 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3538-16293&t=OAli4FcnreqZfh0m-1",
+  "note": "케이스 3 · 4단계 · 20261130-서보경-dashboard — 작업 페이지가 바뀌어 4단계 절차 4(언어셋 정리)를 시작하지 않고 보류했습니다.\n\n[확인 필요]\n- C1 요청 페이지 「Dashboard_tobe(작업중)」는 지금 보기 전용입니다. 담당자 확인 필요\n  - 지금 작업 페이지(project.json): 「Test Order_tobe(3단계 완료>작업대기)」(4515:32500)\n  - 요청 등록 뒤 작업 페이지가 바뀌어 Dashboard 화면을 고칠 수 없습니다(CLAUDE.md 「범위」)\n\n**이어서 할 일** (작업 페이지를 되돌리면 그대로 이어 감)\n- 4단계 절차 4: 바뀐 화면 표기 글자를 언어셋 원본과 대조해 Language ID 정리\n- 5단계: 정책서(DS-0026 · DS-0032 · DS-0033) · 다른 화면 반영 대기 · IA · 화면 변경 이력 반영 후 닫음\n\n규칙 점검: 작업 페이지가 요청 페이지와 달라 반영하지 않음(requests.md 「요청마다」 0), 작업 기록 · Figma 고치지 않음\n\n작업 기준: basis 2026-12-01 16:32 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "4385:157",
+      "name": "TI-DAS"
+    },
+    {
+      "nodeId": "4385:163",
+      "name": "LI-DAS"
+    },
+    {
+      "nodeId": "4392:2458",
+      "name": "TI-DAS/Case"
+    },
+    {
+      "nodeId": "4395:1864",
+      "name": "LI-DAS/Case"
+    }
+  ],
+  "marks": [],
+  "ask": {
+    "q": "작업 페이지가 「Test Order_tobe(3단계 완료>작업대기)」로 바뀌어 Dashboard 작업을 이어 갈 수 없습니다. Workbench에서 작업 페이지를 「Dashboard_tobe(작업중)」로 되돌린 뒤 답해 주세요.",
+    "options": [
+      {
+        "label": "작업 페이지 되돌림, 이어서 진행"
+      }
+    ],
+    "free": true
+  },
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-01T09:45:14+09:00",
+      "text": "R004는 3단계를 마치고 4단계 질문에서 「보류」로 두었고, J122는 정리안을 써서 「확인 대기」로 올렸습니다.\n\n**R004 · Dashboard 옮기기 (케이스 3, 작업 기록 20261130-서보경-dashboard) → 「보류」**\n- **화면 MD:** `screens/tobe/dashboard/TI-DAS.md` · `LI-DAS.md`를 asis에서 새로 썼습니다. 번호는 그대로이고, 2단계 결정과 반영 대기 항목을 넣었으며, 원본과 달라진 글은 빨간색으로 표시했습니다.\n- **Figma 「Dashboard_tobe(작업중)」:** 메뉴 보드 · 차수 보드, 시스템 구분, 기획 진행 표시, TI-DAS · LI-DAS 섹션(기획 프레임 + 케이스 프레임 Case 1)을 그렸습니다. 패널, 업데이트 메모(asis 그대로), 사용자 확인 라벨 · 목록도 넣었습니다.\n  - Common UX 컴포넌트가 있는 요소(LNB · GNB, [More] 등 버튼, 장비 통합 상태, Event 아이콘 · 툴팁)는 컴포넌트로 그렸습니다.\n  - 나머지 영역 틀 · 카드 · 표는 기존 화면에서 따왔고, 원본 요약 51개를 대조해 모두 같았습니다.\n- **마침 점검:** 기계 검사(1 ~ 20, 케이스 3의 14 ~ 16) 통과로 작업 기록에 적었습니다.\n  - 값이 이미 정해져 있던 변경 확인 C2 · C3 · C4 · C5 · C6 · C8 · C13은 `맞음 (기계 검사)`로 적고 라벨 · 목록에서 뺐습니다.\n  - 3단계에서 C17 · C18 · C19를 더했습니다. C19는 시약 이름 `BB TUB` → `BB Tub` 등 다섯 개로, 기준데이터 표기를 따른 것입니다.\n- **Alert 카탈로그:** Confirm_013 · Confirm_014 · Alert_021 · Alert_022 · Alert_023의 사용 화면을 LI-DAS로 고쳤습니다.\n- **요청자가 답할 것 (Workbench 질문 번호):**\n  - Q10: Instrument Status 행 값의 뜻 (작업 기록 질문 대기 Q2)\n  - Q11: Today’s Orders가 0일 때 · 리셋 직후 표기 (작업 기록 질문 대기 Q3)\n  - 변경 확인 9개: C1 · C7 · C9 · C10 · C11 · C12 · C15 · C16 · C19\n- **판단해 그린 곳 (작업 기록 「찾은 것」에 적음):**\n  - 원본에서 가려져 보이지 않던 아이콘과 [View All]은 그리지 않았습니다.\n  - 원본 케이스에 번호 · 노란 띠가 없어 Case 1 · 1-1 · 1-2로 적었습니다.\n  - [Door Control] 버튼 3개는 글자가 길어져 서로 겹쳐서, 5 ~ 9px 옮겼습니다.\n  - 따온 요소의 글 상자 일부가 보이지 않는 틀보다 넓습니다. 원본도 같고 보이는 칸 안이라 그대로 두었습니다.\n- **플러그인:** 꺼져 있어 패널 · 라벨 · 목록도 use_figma로 직접 그렸습니다. 이때 쓴 `projects/etCQFF3CTf1EA6C79d4BBf/tools/panel-direct.js`를 새로 만들어 README에 한 줄 더했습니다.\n\n**J122 · DS-0002 답변 → 「확인 대기」**\n- **결정 문장:** 「모드별 용도 설명은 다시 논의하지 않음. Common UX COMM-3-a(2/2)와 `client-mode.md` 1 · 2절, `client-mode-matrix.csv`를 기준으로 함」\n- **영향 범위:** 정책서의 `client-mode.md` 0절 안내 줄만 바뀌고, 화면과 반영 대기 항목은 없습니다.\n- **확인 필요:**\n  - C1: DS-0002의 정할 사람이 「고객」으로 되어 있는데 내부 결정으로 닫아도 되는지\n  - C2: 0절 용도 표의 MS Mode 줄이 기능 표와 계속 다른데, 표를 기록으로 남길지(추천) 지울지\n- 파일은 아직 고치지 않았습니다. [확인 · 반영] 때 반영합니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-01T20:41:48+09:00",
+      "text": "R004는 **보류**로 바꿨고, 남은 작업(언어셋 정리와 5단계)은 하지 않았습니다. 요청한 Dashboard 페이지를 지금은 고칠 수 없기 때문입니다.\n\n- **이유:** 요청한 페이지는 「Dashboard_tobe(작업중)」인데, 프로젝트 설정의 작업 페이지는 「Test Order_tobe(3단계 완료>작업대기)」로 바뀌어 있습니다. 요청을 등록한 뒤 작업 페이지가 바뀌면 보류로 두는 것이 규칙입니다. Figma 파일 자체는 정상적으로 열렸습니다.\n- **고친 것:** 작업 기록, Figma, 규칙 문서는 건드리지 않았습니다.\n- **남긴 것:** 요청 기록에 이유와 앞으로 할 일(4단계 절차 4 언어셋 정리 → 5단계)을 적었습니다. 「작업 페이지를 Dashboard_tobe(작업중)로 되돌린 뒤 답해 달라」는 질문도 함께 올렸습니다. 서버에서 상태가 「보류」로 바뀌고 질문이 붙은 것까지 확인했습니다.\n\n**다음에 할 일:** 담당자가 Workbench에서 작업 페이지를 Dashboard로 되돌리고 「작업 페이지 되돌림, 이어서 진행」으로 답하면, 언어셋 정리부터 이어서 합니다.",
+      "cut": false
+    }
+  ],
+  "work": "20261130-서보경-dashboard",
+  "handoff": null,
+  "uid": "JKSB-R004",
+  "case": "",
+  "takeover": null
+}

@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261201-163001",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-01T16:30:01+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Event History_tobe(완료)",
+  "frame": "TI-EVT-P",
+  "nodeId": "3719:6",
+  "type": "",
+  "text": "Event History_tobe 디스크립션 점검 정리",
+  "note": "6개 화면(TI/LI-EVT-P · -01-P · -02-P) 디스크립션을 점검해 화면 정의서 MD와 Figma 패널을 함께 고침(46개 블록).\n- 서로 안 맞던 곳: Event Message 여러 개 노출(겹쳐서 → 하나의 Popup에서 [< >]로 확인), Notes Save · Cancel 아이콘 노출 때, Placeholder 마침표, Level 아이콘, Code · Updated Date/Time 이름\n- 빠진 곳: 행 클릭 → 상세, [View Details] 진입, Toggle 동작, Mark all 활성화 조건, 값이 없을 때 '-', Process(검사 단계), [List] 복귀, [Close] 뒤 동작, [< >] 노출 · 끝 동작\n- 중복 · 형식: Common UX 동작 줄 · 중복 줄 정리, 번호 괄호 표기, ㄴ 하위 줄 → 들여쓴 목록, 라벨 붙임\n- 남김: View 모드 표현(D5)은 요청자 확인 뒤 고침, 언어셋 LID-EVT-034는 마침표 그대로",
+  "shot": "shots/brex-01_20261201-163001.jpg"
+}

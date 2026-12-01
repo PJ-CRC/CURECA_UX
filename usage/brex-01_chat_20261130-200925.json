@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261130-200925",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-30T20:09:25+09:00",
+  "from": "2026-11-30T19:47:28+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "JKSB-R004 작업 진행해줘",
+  "turns": 5,
+  "models": {
+    "claude-opus-5-5": 83
+  },
+  "calls": 83,
+  "input": 182,
+  "cacheWrite": 317261,
+  "cacheRead": 21494655,
+  "output": 93775,
+  "total": 21905873,
+  "usd": 8.7132
+}

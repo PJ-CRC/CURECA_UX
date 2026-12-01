@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261201-165708",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T16:57:08+09:00",
+  "from": "2026-12-01T16:23:54+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "D부분 필요한 것만 답해줄께 2. 최대 글자 수는 굳이 넣을 필요는 없을 거 같아. 5. 이건 다시 풀어서 보자 어떤 말이야? 8. 이건 우리…",
+  "turns": 5,
+  "models": {
+    "claude-opus-5-5": 73
+  },
+  "calls": 73,
+  "input": 156,
+  "cacheWrite": 180783,
+  "cacheRead": 33079182,
+  "output": 99502,
+  "total": 33359623,
+  "usd": 10.0528
+}

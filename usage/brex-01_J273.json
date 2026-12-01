@@ -1,0 +1,28 @@
+{
+  "id": "brex-01_J273",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T09:48:05+09:00",
+  "from": "2026-12-01T09:47:08+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "논의 대상: DS-0002 (J273)",
+  "models": {
+    "claude-opus-5-5": 12
+  },
+  "calls": 12,
+  "input": 23,
+  "cacheWrite": 55706,
+  "cacheRead": 673689,
+  "output": 5575,
+  "total": 734993,
+  "usd": 0.692
+}

@@ -13,41 +13,19 @@
 | TI-ADS-R03 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | Not tested | Not Tested | `glossary/status-values.csv` | 대기 |
 | TI-ADS-R04 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 9 "지정된 4개의 상태값" | 장비 모듈 상태 Ready, Running, Paused, Error로 명시 (POL-EQP-001) | POL-EQP-001 | 대기 |
 | TI-ADS-R05 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 10 "사용 여부가 '사용' 상태인 Module" | Enabled인 Module (POL-EQP-009) | POL-EQP-009 | 대기 |
-| LI-DAS-R01 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 4-1 "Dashboard Info 내 [CURECA 구동 컨트롤러] 참고", "공통 UX 참고 : COMM-3-a" | 버튼 활성 조건과 동작은 POL-EQP-003 참조 | POL-EQP-003 | 대기 |
-| LI-DAS-R02 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 5-2 [Unlock] "공통 UX 참고 : COMM-3-a" | 잠금 해제 조건은 POL-EQP-008 참조. 화면 라벨 "Door control"과 디스크립션 "[Unlock] 버튼" 하나로 통일 | POL-EQP-008 | 대기 |
-| LI-DAS-R03 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 4 "CURECA 전체 구동 상태", "Cureca", "Lis" | 장비 통합 상태, CURECA, LIS | `glossary/terms.csv` | 대기 |
-| LI-DAS-R04 | Dashboard | Dashboard (LI-DAS) | 점검 발견 | 번호 2가 없음 (1 다음 3) | 번호 정리 | 디스크립션 | 대기 |
-| LI-DAS-R05 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | "270 rxns (3 sets)" (TI-DAS는 "3 sockets") | Reagent 수량 표기 규칙으로 하나로 통일 | Common UX COMM-4-b | 대기 |
-| LI-DAS-R06 | Dashboard | Dashboard (LI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀, "Door control" 소문자 | High-throughput Extraction (1), 버튼 대소문자는 PD-0001 결정 후 | 이름 (번호) 띄어쓰기, PD-0001 | 대기 |
-| LI-DAS-R07 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | Dashboard Info의 "Patial Running", 화면 정보 칸 비어 있음 | Partial Running. 정책으로 옮긴 뒤 프레임은 정책 ID 참조로 바꿈 | POL-EQP-003 | 대기 |
-| TI-DAS-R01 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | Inventory Status 탭 "Empty \| Low" | Insufficient / Low (디스크립션 6과 LI-DAS는 Insufficient) | `glossary/status-values.csv` 재고 상태 | 대기 |
-| TI-DAS-R02 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "270 rxns (3 sockets)" (LI-DAS는 "3 sets") | Reagent 수량 표기 규칙으로 하나로 통일 | `glossary/glossary.md` 표기 규칙, Common UX COMM-4-b | 대기 |
-| TI-DAS-R03 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | 4 "CURECA 전체 구동 상태", "전체 Cureca 구동 상태 값" | 장비 통합 상태 (POL-EQP-001·002 참조) | `glossary/terms.csv` | 대기 |
-| TI-DAS-R04 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Cureca", "Lis" | CURECA, LIS | `glossary/terms.csv` | 대기 |
-| TI-DAS-R05 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | 번호 2가 없음 (1 다음 3) | 번호 정리 | 디스크립션 | 대기 |
-| TI-DAS-R06 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Dashboard Info 페이지"를 참고하라고만 적음 | 정의는 정책 ID로 참조 (Today’s Orders 집계 기준은 SMP·TST 정책, 노출 조건은 INV 정책을 쓸 때 옮김) | 헌법 3조 | 대기 |
-| TI-DAS-R07 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀: High-throughput Extraction(1), PCR Setup(1) | High-throughput Extraction (1) | 이름 (번호) 띄어쓰기 | 대기 |
-| TI-DAS-R08 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Event 툴팁 예시 "ER-0112, 유닛의 상태를 확인해주세요." (한국어) | 영어 화면 문구로 | `old-rules/language-set.md` | 대기 |
-| LI-EVT-01-P-R02 | Event History | Event History Detail (LI-EVT-01-P) | 점검 발견 | 6, 7 "닫기" 중복 | 하나로 | 디스크립션 | 작업 중 (20261125-서보경-event-history) |
-| LI-EVT-01-P-R03 | Event History | Event History Detail (LI-EVT-01-P) | 기준 자료 변경 | Status·Notes "공통 UX 참고 : COMM-3-a" | POL-EVT-002 참조 | POL-EVT-002 | 작업 중 (20261125-서보경-event-history) |
-| LI-EVT-01-P-R04 | Event History | Event History Detail (LI-EVT-01-P) | 기준 자료 변경 | Module "FlexibleExtraction", Unit "Starlet" | Flexible Extraction (1), STARlet | `glossary/modules.csv` | 작업 중 (20261125-서보경-event-history) |
-| LI-EVT-02-P-R01 | Event History | Event Message Popup (LI-EVT-02-P) | 기준 자료 변경 | 0 "Main PC, 콘솔용 PC" | L-IOS Client Mode로 표기: Main Mode, Console Mode (MS Mode 제외) | POL-EVT-003, `policy/client-mode.md` | 작업 중 (20261125-서보경-event-history) |
-| LI-EVT-02-P-R02 | Event History | Event Message Popup (LI-EVT-02-P) | 기준 자료 변경 | 3 Type "Instrument, Consumable, Reagent" | Instrument, Inventory, Sample, System | `glossary/status-values.csv` | 작업 중 (20261125-서보경-event-history) |
-| LI-EVT-02-P-R03 | Event History | Event Message Popup (LI-EVT-02-P) | 점검 발견 | Eorrer, warning | Error, Warning | 오타 | 작업 중 (20261125-서보경-event-history) |
-| LI-EVT-P-R02 | Event History | Event History (LI-EVT-P) | 기준 자료 변경 | 5 [Mark all as Closed] 범위 "상태값이 Open인 모든 Events" | 디스크립션에 넣음: 지금 검색 조건으로 불러온 목록의 모든 페이지에서 Open인 Event 전체 | POL-EVT-002 규칙 4 | 작업 중 (20261125-서보경-event-history) |
-| LI-EVT-P-R03 | Event History | Event History (LI-EVT-P) | 기준 자료 변경 | 4 "공통 UX 참고 : COMM-3-a" | Status 변경 가능 조건은 POL-EVT-002 참조 | POL-EVT-002 | 작업 중 (20261125-서보경-event-history) |
-| LI-EVT-P-R04 | Event History | Event History (LI-EVT-P) | 기준 자료 변경 | OPEN, Statue, Cureca | Open, Status, CURECA | `glossary/status-values.csv`, 오타 | 작업 중 (20261125-서보경-event-history) |
-| LI-EVT-P-R06 | Event History | Event History (LI-EVT-P) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 작업 중 (20261125-서보경-event-history) |
-| TI-EVT-01-P-R01 | Event History | Event History Detail (TI-EVT-01-P) | 기준 자료 변경 | Module "FlexibleExtraction", Unit "Starlet" (코드명·소문자) | Flexible Extraction (1), STARlet | `glossary/modules.csv`, `module-units.csv` | 작업 중 (20261125-서보경-event-history) |
-| TI-EVT-01-P-R02 | Event History | Event History Detail (TI-EVT-01-P) | 점검 발견 | 1 "Created Date", 화면 "Occurred Date/Time" | 하나로 통일 | 화면 글자 | 작업 중 (20261125-서보경-event-history) |
-| TI-EVT-01-P-R03 | Event History | Event History Detail (TI-EVT-01-P) | 기준 자료 변경 | T-IOS에서 Status를 바꿀 수 있는지 상세 화면에 없음 (목록 TI-EVT-P 4는 바꿀 수 있음) | POL-EVT-002 참조 | POL-EVT-002 | 작업 중 (20261125-서보경-event-history) |
-| TI-EVT-02-P-R01 | Event History | Event Message Popup (TI-EVT-02-P) | 기준 자료 변경 | 0 "Profile에 추가 예정, 지금은 모두 노출" | Profile > General의 Event notifications(On이면 노출, 기본 On)로 정리 | POL-EVT-003, TI-CPW-01-P (v2.1.11) | 작업 중 (20261125-서보경-event-history) |
-| TI-EVT-02-P-R02 | Event History | Event Message Popup (TI-EVT-02-P) | 기준 자료 변경 | 3 Type "Instrument, Consumable, Reagent" | Instrument, Inventory, Sample, System | `glossary/status-values.csv` | 작업 중 (20261125-서보경-event-history) |
-| TI-EVT-02-P-R03 | Event History | Event Message Popup (TI-EVT-02-P) | 기준 자료 변경 | 8 "Event Detail Popup(LI-EVT-01-P)" | TI-EVT-01-P | IA | 작업 중 (20261125-서보경-event-history) |
-| TI-EVT-02-P-R04 | Event History | Event Message Popup (TI-EVT-02-P) | 점검 발견 | Eorrer, warning, High-throughput Extraction(1) | Error, Warning, High-throughput Extraction (1) | 오타, 이름 (번호) | 작업 중 (20261125-서보경-event-history) |
-| TI-EVT-P-R05 | Event History | Event History (TI-EVT-P) | 점검 발견 | Statue, Cureca, 1 "Event ID, Code" 검색 (화면에 입력 칸 없음) | Status, CURECA, 검색 항목을 화면과 맞춤 | 오타, 화면 글자 | 작업 중 (20261125-서보경-event-history) |
-| TI-EVT-P-R06 | Event History | Event History (TI-EVT-P) | 기준 자료 변경 | 목록 요약 "OPEN", Unit "CFX96-1" | Open, CFX96 (1) | `glossary/status-values.csv`, 이름 (번호) | 작업 중 (20261125-서보경-event-history) |
-| TI-EVT-P-R07 | Event History | Event History (TI-EVT-P) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 작업 중 (20261125-서보경-event-history) |
+| LI-DAS-R01 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 4-1 "Dashboard Info 내 [CURECA 구동 컨트롤러] 참고", "공통 UX 참고 : COMM-3-a" | 버튼 활성 조건과 동작은 POL-EQP-003 참조 | POL-EQP-003 | 작업 중 (20261130-서보경-dashboard) |
+| LI-DAS-R02 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 5-2 [Unlock] "공통 UX 참고 : COMM-3-a" | 잠금 해제 조건은 POL-EQP-008 참조. 화면 · 디스크립션 모두 [Door Control] (LI-INS-01-T #6과 같게, 2026-11-30 요청자 답) | POL-EQP-008 | 작업 중 (20261130-서보경-dashboard) |
+| LI-DAS-R03 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 4 "CURECA 전체 구동 상태", "Cureca", "Lis" | 장비 통합 상태, CURECA, LIS | `glossary/terms.csv` | 작업 중 (20261130-서보경-dashboard) |
+| LI-DAS-R05 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | "270 rxns (3 sets)" (TI-DAS는 "3 sockets") | 270 rxns (3 sets) 그대로 (TI-DAS를 sets로 맞춤, 2026-11-30 요청자 답) | Common UX COMM-4-b | 작업 중 (20261130-서보경-dashboard) |
+| LI-DAS-R06 | Dashboard | Dashboard (LI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀, "Door control" 소문자 | High-throughput Extraction (1), 버튼은 Door Control (2026-11-30 요청자 답) | 이름 (번호) 띄어쓰기, PD-0001 | 작업 중 (20261130-서보경-dashboard) |
+| LI-DAS-R07 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | Dashboard Info의 "Patial Running", 화면 정보 칸 비어 있음 | Partial Running. 정책으로 옮긴 뒤 프레임은 정책 ID 참조로 바꿈 | POL-EQP-003 | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R01 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | Inventory Status 탭 "Empty \| Low" | Insufficient / Low (디스크립션 6과 LI-DAS는 Insufficient) | `glossary/status-values.csv` 재고 상태 | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R02 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "270 rxns (3 sockets)" (LI-DAS는 "3 sets") | 270 rxns (3 sets) (LI-DAS와 같게, 2026-11-30 요청자 답) | `glossary/glossary.md` 표기 규칙, Common UX COMM-4-b | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R03 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | 4 "CURECA 전체 구동 상태", "전체 Cureca 구동 상태 값" | 장비 통합 상태 (POL-EQP-001·002 참조) | `glossary/terms.csv` | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R04 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Cureca", "Lis" | CURECA, LIS | `glossary/terms.csv` | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R06 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Dashboard Info 페이지"를 참고하라고만 적음 | 정의는 정책 ID로 참조 (Today’s Orders 집계 기준은 SMP·TST 정책, 노출 조건은 INV 정책을 쓸 때 옮김) | 헌법 3조 | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R07 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀: High-throughput Extraction(1), PCR Setup(1) | High-throughput Extraction (1) | 이름 (번호) 띄어쓰기 | 작업 중 (20261130-서보경-dashboard) |
+| TI-DAS-R08 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Event 툴팁 예시 "ER-0112, 유닛의 상태를 확인해주세요." (한국어) | 영어 화면 문구로: [High-throughput Extraction (3)] / E0001, Plate Gripper Failure. (LI-DAS와 같게, 2026-11-30 요청자 답) | `old-rules/language-set.md` | 작업 중 (20261130-서보경-dashboard) |
 | LI-INF-01-P-R01 | Information | Release Notes Popup (LI-INF-01-P) | 기준 자료 변경 | 경로 "Information > Installation information Popup" | Information > Program Info > Release Notes | `ia/ia-screens.csv` | 대기 |
 | LI-INF-01-P-R02 | Information | Release Notes Popup (LI-INF-01-P) | 점검 발견 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 화면 글자 | 대기 |
 | LI-INF-02-P-R01 | Information | Installation information Popup (LI-INF-02-P) | 기준 자료 변경 | 화면 정보 CID "LI-INF-01-P" | LI-INF-02-P | Figma 프레임 이름, `ia/ia-screens.csv` | 대기 |
@@ -70,6 +48,7 @@
 | TI-INF-03-01-R06 | Information | Run Report (TI-INF-03-01) | 점검 발견 | 2-2 "새 탭 PDF 뷰어 호출"과 "TI-INF-03-02 노출"이 함께 있음 | TI-INF-03-02가 PDF 뷰어로 보여 주는 리포트 화면인지 정리 | 디스크립션 | 대기 (확인 필요) |
 | TI-INF-03-01-R07 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-INF-03-01-R08 | Information | Run Report (TI-INF-03-01) | 점검 발견 | 레포트 / 리포트 섞어 씀 | 하나로 통일 | 디스크립션 | 대기 |
+| TI-INF-03-01-R09 | Information | Run Report (TI-INF-03-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-INF-03-02-R01 | Information | Run Report Detail (TI-INF-03-02) | 기준 자료 변경 | IA 화면 이름 "Datail", Figma 화면 이름 "Run Report" | Detail (IA 오타 수정), 화면 이름을 Run Report Detail 등으로 구분 | `ia/ia-screens.csv`, 디스크립션 0 | 대기 |
 | TI-INF-03-02-R02 | Information | Run Report Detail (TI-INF-03-02) | 기준 자료 변경 | User Type별 접근 정의 없음 | TI-INF-03-01과 같이: T-IOS에서만, Service·Admin·User 모두 볼 수 있음 | `policy/permission-matrix.csv` Information > Report, POL-SMP-004 규칙 6 | 대기 |
 | TI-INF-03-02-R03 | Information | Run Report Detail (TI-INF-03-02) | 점검 발견 | 2-3 제목이 2-2와 같은 "Tests by Product Group" | Tests by Process (화면 글자와 같게) | 화면 글자 | 대기 |
@@ -87,184 +66,46 @@
 | TI-INF-R03 | Information | Information (TI-INF) | 점검 발견 | 0 진입 방법 "LNB의 ‘Information’" | Information 아래에 Run Report, Program Info, User Manual이 있으므로 "LNB의 Information > Program Info" | 화면 글자 (LNB) | 대기 |
 | TI-INF-R04 | Information | Information (TI-INF) | 기준 자료 변경 | 버튼 "Release Notes", IA "Release Note" | 하나로 통일 | `ia/ia-screens.csv` | 대기 |
 | TI-INF-R05 | Information | Information (TI-INF) | 기준 자료 변경 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
-| LI-INS-01-P-R01 | Instruments | Door Control Popup (LI-INS-01-P) | 기준 자료 변경 | Section 17 메모 "통합 상태가 Ready, Paused, Error 상태일 경우, Unlock all doors 버튼 사용 가능" | 장비 통합 상태가 Ready, Error, Paused, Not Initialized일 때 활성화 (디스크립션 3은 이미 맞음) | POL-EQP-008, 2026-11-02 확인 | 대기 |
-| LI-INS-01-P-R02 | Instruments | Door Control Popup (LI-INS-01-P) | 기준 자료 변경 | "Locks automatically 5 seconds after the door is closed." / "The door will be automatically locked 5 seconds after it is closed." 두 가지 | 하나로 통일 | `archive/glossary/review-v0.md` 화면 정정 대상 추가 | 대기 |
-| LI-INS-01-P-R03 | Instruments | Door Control Popup (LI-INS-01-P) | 점검 발견 | "Cannot unlock while the module is running." / "Cannot unlock while the system is running." 두 가지 | 쓰임을 구분하거나 하나로 통일 | 같음 | 대기 |
-| LI-INS-01-P-R04 | Instruments | Door Control Popup (LI-INS-01-P) | 기준 자료 변경 | 확인 문구 "Do you want to continue? Finishing current task, then pausing…" | 알럿 관리 페이지 Confirm_008 ("Unlock the door?")과 다름. 어느 쪽이 맞는지 확인 후 통일 | `alert/alert-catalog.md` 3절 | 대기 (확인 필요) |
-| LI-INS-01-P-R05 | Instruments | Door Control Popup (LI-INS-01-P) | 점검 발견 | Ruuning, Lcok | Running, Lock | 오타 | 대기 |
-| LI-INS-01-P-R06 | Instruments | Door Control Popup (LI-INS-01-P) | 기준 자료 변경 | Lock 버튼 없음 (다시 잠그는 기능 없음) | 디스크립션에 Door를 닫으면 5초 뒤 자동 잠금, Run Start 때 Unlocked Door 자동 잠금을 정책 ID로 참조 | POL-EQP-008 | 대기 |
-| LI-INS-01-P-R07 | Instruments | Door Control Popup (LI-INS-01-P) | 기준 자료 변경 | 0·3 "Unlock 1개라도 해당 되면 Module의 상태값은 Paused로 변경됨" | 뜻은 맞음 (장비 통합 상태와 관계없이 Door 잠금이 해제되면 Paused, Door가 여러 개인 Module은 하나라도 해제되면 Paused). 이 뜻이 드러나게 문장 정리 | POL-EQP-004 규칙 1·2, 2026-11-02 확인 | 대기 |
-| LI-INS-01-P-R08 | Instruments | Door Control Popup (LI-INS-01-P) | 기준 자료 변경 | 2-5가 장비 모듈 상태(Ready, Error, Paused) 기준, 0은 통합 상태 기준 | 장비 통합 상태별 허용과 조건부 허용 Module 기준으로 통일 | POL-EQP-008 | 대기 |
-| LI-INS-01-P-R09 | Instruments | Door Control Popup (LI-INS-01-P) | 논의 결정 | Run 중 잠금 해제 후 Door를 열지 않은 경우의 동작이 없음 | 디스크립션에 넣음: Run 중 잠금 해제 후 Door를 열지 않아도 Paused 유지 | DS-0010, POL-EQP-008 규칙 11 | 대기 |
-| LI-INS-01-P-R10 | Instruments | Door Control Popup (LI-INS-01-P) | 논의 결정 | 디스크립션 "Unlock 1개라도 해당 되면 Module의 상태값은 Paused로 변경됨" | 디스크립션에 넣음: 장비 모듈 상태가 Error인 Module은 잠금을 해제해도 Error 유지 | DS-0009, POL-EQP-004 규칙 1 | 대기 |
-| LI-INS-01-T-R01 | Instruments | Overview Tab (LI-INS-01-T) | 기준 자료 변경 | "Cureca 장비의 현황" | CURECA | `glossary/terms.csv` | 대기 |
-| LI-INS-01-T-R02 | Instruments | Overview Tab (LI-INS-01-T) | 점검 발견 | 3-2가 "Total / In Use / Not in Use" | 화면(v2.1.06)은 "Enabled n · Total n (Disabled n)". 화면과 POL-EQP-009의 Enabled 표기에 맞춤 | Figma 버전 메모 v2.1.06 | 대기 |
-| LI-INS-01-T-R03 | Instruments | Overview Tab (LI-INS-01-T) | 점검 발견 | Enablde, Dignosctics | Enabled, Diagnostics | 오타 | 대기 |
-| LI-INS-01-T-R04 | Instruments | Overview Tab (LI-INS-01-T) | 기준 자료 변경 | 6 "기능 활성화 조건 - 공통 UX 참고 : COMM-3-a" | Door Control 잠금 해제 조건은 POL-EQP-008 참조 | POL-EQP-008 | 대기 |
-| LI-INS-01-T-R05 | Instruments | Overview Tab (LI-INS-01-T) | 점검 발견 | Door 버튼 라벨이 화면은 "Door Control", 디스크립션은 "Unlock 버튼" | 하나로 통일 | 화면 글자와 디스크립션 6 | 대기 |
-| LI-INS-02-01-P-R01 | Instruments | Management Popup (LI-INS-02-01-P) | 기준 자료 변경 | "Account Type의 Sevice일 경우만 노출" | User Type이 Service일 때만 | `glossary/terms.csv` | 대기 |
-| LI-INS-02-01-P-R02 | Instruments | Management Popup (LI-INS-02-01-P) | 기준 자료 변경 | 조회 전용임이 디스크립션에 분명하지 않음 | L-IOS는 모든 User Type이 조회만 (Enabled 변경 없음) | POL-EQP-009 | 대기 |
-| LI-INS-02-01-P-R03 | Instruments | Management Popup (LI-INS-02-01-P) | 기준 자료 변경 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) | POL-EQP-010 | 대기 (고객 논의) |
-| LI-INS-02-01-P-R04 | Instruments | Management Popup (LI-INS-02-01-P) | 점검 발견 | Datail | Detail | 오타 | 대기 |
-| LI-INS-02-T-R01 | Instruments | All Tab (LI-INS-02-T) | 기준 자료 변경 | Connected 항목 상태값 "Connected / Unconnected" | Connected / Disconnected | `glossary/status-values.csv` 연결 상태 | 대기 |
-| LI-INS-02-T-R03 | Instruments | All Tab (LI-INS-02-T) | 기준 자료 변경 | Module Details (Sample Pre-treatment): STAT Storage (Upper), STAT Storage (Lower) | STAT Storage | `glossary/module-units.csv`, `archive/glossary/review-v0.md` | 대기 |
-| LI-INS-02-T-R05 | Instruments | All Tab (LI-INS-02-T) | 점검 발견 | Liquid Waste Bottle(Upper), Sample Storage(2) 등 이름과 번호 붙여 씀 | Liquid Waste Bottle (Upper), Sample Storage (2) | 이름 (번호) 띄어쓰기 | 대기 |
-| LI-INS-02-T-R06 | Instruments | All Tab (LI-INS-02-T) | 기준 자료 변경 | Waste Status | Waste Bin/Bottle Status | `glossary/terms.csv` | 대기 |
-| LI-INS-02-T-R08 | Instruments | All Tab (LI-INS-02-T) | 기준 자료 변경 | 3 "Unlock을 클릭 시,", 3-1 "클릭 시," 문장이 끊김 | [Unlock]을 누르면 Door Control 흐름(POL-EQP-008)으로 정리. Confirm_008 문구 확인 필요 | POL-EQP-008, `alert/alert-catalog.md` 3절 | 대기 |
-| LI-INS-02-T-R09 | Instruments | All Tab (LI-INS-02-T) | 기준 자료 변경 | T-IO S, Account type | T-IOS, User Type | 오타, `glossary/terms.csv` | 대기 |
-| TI-INS-01-T-R01 | Instruments | Overview Tab (TI-INS-01-T) | 기준 자료 변경 | 등록되지 않은 Module Tab 진입 시 "Alert_L_004" | Alert_004 | `alert/alert-catalog.csv`, LI-INS-01-T | 대기 |
-| TI-INS-01-T-R02 | Instruments | Overview Tab (TI-INS-01-T) | 기준 자료 변경 | "Cureca 장비의 현황" | CURECA | `glossary/terms.csv` | 대기 |
-| TI-INS-01-T-R03 | Instruments | Overview Tab (TI-INS-01-T) | 기준 자료 변경 | 오른쪽 패널의 CID 칸이 "TI-INS-02-T" | TI-INS-01-T | Figma 프레임 이름, IA | 대기 |
-| TI-INS-01-T-R04 | Instruments | Overview Tab (TI-INS-01-T) | 점검 발견 | 3-2가 "Total / In Use / Not in Use" | 화면(v2.1.06)은 "Enabled n · Total n (Disabled n)". 디스크립션을 화면과 POL-EQP-009의 Enabled 표기에 맞춤 | Figma 버전 메모 v2.1.06 | 대기 |
-| TI-INS-01-T-R05 | Instruments | Overview Tab (TI-INS-01-T) | 점검 발견 | Enablde, Dignosctics | Enabled, Diagnostics | 오타 | 대기 |
-| TI-INS-01-T-R06 | Instruments | Overview Tab (TI-INS-01-T) | 기준 자료 변경 | 3-5 "우측의 Instrument Detail Info page 참고" | 상태값은 `glossary/status-values.csv`와 POL-EQP-001 참조 | POL-EQP-001 | 대기 |
-| TI-INS-02-01-P-R01 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | "Account Type의 Sevice일 경우만 노출" | User Type이 Service일 때만 | `glossary/terms.csv` | 대기 |
-| TI-INS-02-01-P-R02 | Instruments | Management Popup (TI-INS-02-01-P) | 점검 발견 | [Cancle], Datail | [Cancel], Detail | 오타 | 대기 |
-| TI-INS-02-01-P-R03 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Enabled 변경 권한이 화면에 없음 | 변경은 User Type이 Service일 때만, Admin·User는 조회만 | POL-EQP-009, `policy/permission-matrix.csv` | 대기 |
-| TI-INS-02-01-P-R04 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | 변경 가능 조건 "CURECA 구동 상태값이 Ready 및 not initialized일 경우" | 장비 통합 상태가 Ready 또는 Not Initialized이고 장비 모듈 상태가 Ready 또는 Not Initialized일 때 | POL-EQP-009 | 대기 |
-| TI-INS-02-01-P-R05 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Device Unit 설정 대상이 정해져 있지 않음 | 한 Module 안에 같은 Device Unit이 2대 이상일 때만 Device Unit별로 설정 (예: CFX96, Sealer, Sample Processing 2대) | POL-EQP-009 | 대기 |
-| TI-INS-02-01-P-R06 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Module 상태가 Running이 아닌 이유(Error, Paused 등)로 바꿀 수 없을 때의 알럿이 없음. Alert_013은 "while the module is running" | 알럿 정의 필요 | POL-EQP-009, 헌법 8조 | 대기 (정의 필요) |
-| TI-INS-02-01-P-R07 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) | POL-EQP-010 | 대기 (고객 논의) |
-| TI-INS-02-01-P-R08 | Instruments | Management Popup (TI-INS-02-01-P) | 다른 화면 파급 | 표 헤더 "Enable" | Enabled (L-IOS, All Tab과 같게) | LI-INS-02-01-P | 대기 |
-| TI-INS-02-T-R01 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | Connected 항목 상태값 "Connected / Unconnected" | Connected / Disconnected | `glossary/status-values.csv` 연결 상태 | 대기 |
-| TI-INS-02-T-R03 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | Module Details (Sample Pre-treatment): STAT Storage (Upper), STAT Storage (Lower) | STAT Storage | `glossary/module-units.csv`, `archive/glossary/review-v0.md` | 대기 |
-| TI-INS-02-T-R05 | Instruments | All Tab (TI-INS-02-T) | 점검 발견 | Liquid Waste Bottle(Upper), Sample Storage(2) 등 이름과 번호 붙여 씀 | Liquid Waste Bottle (Upper), Sample Storage (2) | 이름 (번호) 띄어쓰기 | 대기 |
-| TI-INS-02-T-R06 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | Waste Status | Waste Bin/Bottle Status | `glossary/terms.csv` | 대기 |
-| TI-INS-02-T-R09 | Instruments | All Tab (TI-INS-02-T) | 기준 자료 변경 | T-IO S, Account type | T-IOS, User Type | 오타, `glossary/terms.csv` | 대기 |
-| TI-INS-02-T-R10 | Instruments | All Tab (TI-INS-02-T) | 점검 발견 | LNB에 Instrument가 두 번 | 확인 필요 (디자인 화면 기준) | 화면 글자 | 대기 (확인 필요) |
-| LI-IVT-01-T-R01 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 화면 카드 "Comsumable" | Consumable | `glossary/terms.csv` | 대기 |
-| LI-IVT-01-T-R02 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 1-1·1-5 "Empty 및 Insufficient" (화면 카드는 Insufficient, Low) | TI-IVT-01-T 반영 대기 목록 2와 같음 (Empty → Insufficient) | `glossary/status-values.csv 재고 상태`, POL-INV-003 규칙 7 | 대기 |
-| LI-IVT-01-T-R03 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 1 "'Docking' 상태" | Docked | `glossary/status-values.csv` | 대기 |
-| LI-IVT-01-T-R04 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 3-5 툴팁 "Full and Warning status" | Full and Almost Full | `glossary/status-values.csv` | 대기 |
-| LI-IVT-01-T-R05 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 3-4 "Waste Status Icon" | Waste Bin/Bottle Status Icon | `glossary/terms.csv` | 대기 |
-| LI-IVT-01-T-R06 | Inventory | Inventory Summary (LI-IVT-01-T) | 점검 발견 | 1-7 툴팁 취소선이 L-IOS에만 있음 | TI-IVT-01-T와 같은 현재 문구로 맞춤 | TI-IVT-01-T 반영 대기 목록 6 | 대기 |
-| LI-IVT-01-T-R07 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 번호 2 없음, 0 "사용여부가 '사용'인 모듈" | 번호 정리, Enabled인 Module | POL-EQP-009 | 대기 |
-| LI-IVT-01-T-R08 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | IA "짝 화면 동일"이 비어 있으나 화면은 같음 | IA 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
-| LI-IVT-02-T-R01 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | Tab 이름 "Reagent" | Reagents | IA | 대기 |
-| LI-IVT-02-T-R02 | Inventory | Inventory Overview (LI-IVT-02-T) | 점검 발견 | 1-2 "데이트 업데이트", 1-3 "차감되지 않는며" | 데이터 업데이트, 차감되지 않으며 | 오타 | 대기 |
-| LI-IVT-02-T-R03 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | 0 "사용여부가 '사용'인 모듈", 1-1 "투입 트롤리", "회수 트롤리", "검체" | Enabled인 Module, Inbound Trolley, Outbound Trolley, Sample | POL-EQP-009, `glossary/terms.csv` | 대기 |
-| LI-IVT-02-T-R04 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | IA "짝 화면 동일"이 비어 있으나 TI-IVT-02-T와 같음 | IA 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
-| LI-IVT-03-T-P-R01 | Inventory | Consumables Item details popup (LI-IVT-03-T-P) | 기준 자료 변경 | 같은 CID 프레임이 두 곳에 있음: Inventory 페이지(Ver 2.1.04, 서보경), Run 페이지(Ver 2.1.11, 정다예) | Inventory 페이지 프레임이 원본. Run 페이지 프레임은 같은 Popup을 Run에서 부른다는 표시이므로 다시 그릴 때 Inventory 원본에 맞춤 | POL-INV-001 규칙 8 | 대기 |
-| LI-IVT-03-T-P-R02 | Inventory | Consumables Item details popup (LI-IVT-03-T-P) | 점검 발견 | 합계 "2,021 (22 rack)" | 2,021 ea (22 racks) | TI-IVT-03-T-P 반영 대기 목록 1 | 대기 |
-| LI-IVT-03-T-P-R03 | Inventory | Consumables Item details popup (LI-IVT-03-T-P) | 기준 자료 변경 | 2-1 "DX 서랍식 입고", "소모품", "바코드" | Dx 시스템 Storage의 Drawer, Consumable, Barcode | `glossary/terms.csv` | 대기 |
-| LI-IVT-03-T-R01 | Inventory | Inventory Consumables (LI-IVT-03-T) | 기준 자료 변경 | 3-7 "클릭 시, [TI-IVT-03-T-P] 팝업 호출" (L-IOS 화면) | LI-IVT-03-T-P | `ia/ia-screens.csv` | 대기 |
-| LI-IVT-03-T-R02 | Inventory | Inventory Consumables (LI-IVT-03-T) | 기준 자료 변경 | 2-6 Insufficient·Low 정의, 1 "sufficient" | TI-IVT-03-T 반영 대기 목록 1·2와 같음 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| LI-IVT-03-T-R03 | Inventory | Inventory Consumables (LI-IVT-03-T) | 다른 화면 파급 | 2-5 첫 문장 Remaining Qty, 노출 조건, 툴팁 Capacity 문구, "차감되지 않는며", 한국어 혼용 | TI-IVT-03-T 반영 대기 목록 3~7과 같음 | TI-IVT-03-T | 대기 |
-| LI-IVT-04-T-P-R01 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 기준 자료 변경 | 프레임 이름과 화면 정보 CID "LI-IVT-04-T" | LI-IVT-04-T-P | `ia/ia-screens.csv` | 대기 |
-| LI-IVT-04-T-P-R02 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 기준 자료 변경 | 같은 CID 프레임이 두 곳에 있음: Inventory 페이지(Ver 2.1.04, 서보경), Run 페이지(Ver 2.1.11, 정다예). 0·2 구성과 2-1 단위 표기가 다름 | LI-IVT-03-T-P 반영 대기 목록 1과 같이 Inventory 원본 기준 | POL-INV-001 규칙 8 | 대기 |
-| LI-IVT-04-T-P-R03 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 점검 발견 | "유효기한", "흡입한 회수", "반응 수T" | Expiration Date, 흡입한 횟수, rxns | TI-IVT-04-T-P 반영 대기 목록 2~4 | 대기 |
-| LI-IVT-04-T-P-R04 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 기준 자료 변경 | 2-1 "DX 서랍식 입고", "해당 소모품의 위치 값" | Dx 시스템 Storage의 Drawer, 해당 Reagent의 위치 값 | `glossary/terms.csv` | 대기 |
-| LI-IVT-04-T-R01 | Inventory | Inventory Reagent (LI-IVT-04-T) | 기준 자료 변경 | 3-7 "클릭 시, [TI-IVT-04-T-P] 팝업 호출" (L-IOS 화면) | LI-IVT-04-T-P | `ia/ia-screens.csv` | 대기 |
-| LI-IVT-04-T-R02 | Inventory | Inventory Reagent (LI-IVT-04-T) | 점검 발견 | PCR Kit 구성 시약 나열 순서가 T-IOS와 다름 | 한 가지 정렬 기준으로 통일 (COMM-4-b) | TI-IVT-04-T 화면 글자 | 대기 |
-| LI-IVT-04-T-R03 | Inventory | Inventory Reagent (LI-IVT-04-T) | 기준 자료 변경 | Reagent에 재고 상태(Sufficient / Low / Insufficient)를 씀 | TI-IVT-04-T 반영 대기 목록 1·2와 같음 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| LI-IVT-04-T-R04 | Inventory | Inventory Reagent (LI-IVT-04-T) | 다른 화면 파급 | 번호 중복, 단위 혼용(rxns, T), "유효기간", "유효기가", 2-5 첫 문장 | TI-IVT-04-T 반영 대기 목록 3~7과 같음 | TI-IVT-04-T | 대기 |
-| LI-IVT-05-T-R01 | Inventory | Waste Bin/Bottle (LI-IVT-05-T) | 기준 자료 변경 | IA 화면 이름 "Waste bin", 화면 "Waste Bin/Bottle" | IA를 Waste Bin/Bottle로 | `ia/ia-screens.csv` | 대기 |
-| LI-IVT-05-T-R02 | Inventory | Waste Bin/Bottle (LI-IVT-05-T) | 다른 화면 파급 | "Waste Status", "Moule(index)", "[3-6]", Waste Bin만 기준으로 한 노출 조건, 한국어 혼용 | TI-IVT-05-T 반영 대기 목록 2~5·8과 같음 | TI-IVT-05-T | 대기 |
-| LI-IVT-05-T-R03 | Inventory | Waste Bin/Bottle (LI-IVT-05-T) | 기준 자료 변경 | 3-3·3-5 Confirm Empty 위치 "Material Setup > Empty Waste Bin" | 비움 처리는 L-IOS Material Setup > Empty Waste Bin에서 함. T-IOS는 관제용이라 비움 기능 없음. Console Mode에서만 제공 | POL-INV-005 규칙 5·6, `policy/client-mode-matrix.csv`, DS-0011 | 대기 |
-| LI-IVT-06-T-R01 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | 최신 영역 프레임이 Ver 0.6 (2026-05-14). TI-IVT-06-T는 Ver 2.1.11 | L-IOS 화면을 T-IOS(Ver 2.1.11) 기준으로 다시 그림 | POL-INV-006 규칙 7 | 대기 |
-| LI-IVT-06-T-R02 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | 2 Usage 기준 "Storage에서 내부 장치로 이동되는 시점" / T-IOS "폐기 시점의 사용 개수" | T-IOS와 같이: Usage는 폐기 때의 사용 개수, 폐기할 때만 기록 | POL-INV-006 규칙 1·2 | 대기 |
-| LI-IVT-06-T-R03 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | 0 Row 기준에 Unit이 없음 | TI-IVT-06-T와 맞춤 | TI-IVT-06-T | 대기 |
-| LI-IVT-06-T-R04 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | Item Type 기본값 "All Item Types" (T-IOS "All") | 하나로 통일 | TI-IVT-06-T | 대기 |
-| LI-IVT-06-T-R05 | Inventory | Inventory Usage History (LI-IVT-06-T) | 점검 발견 | 3 형식 ".CVS" | .CSV | 오타 | 대기 |
-| LI-IVT-06-T-R06 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | 목록 "Reagents", 빈 Usage·Barcode 값, Module과 Unit이 맞지 않는 예시 줄 | TI-IVT-06-T 반영 대기 목록 1~3과 같음 | TI-IVT-06-T | 대기 |
-| LI-IVT-06-T-R07 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
-| TI-IVT-01-T-R01 | Inventory | Inventory Summary (TI-IVT-01-T) | 기준 자료 변경 | 화면 카드 "Comsumable" | Consumable | `glossary/terms.csv` | 대기 |
-| TI-IVT-01-T-R02 | Inventory | Inventory Summary (TI-IVT-01-T) | 기준 자료 변경 | 1-1·1-5 "Empty 및 Insufficient" (화면 카드는 Insufficient, Low) | Empty는 예전 값이며 Insufficient로 바뀜. 요약 정보와 Stock Status Icon은 Insufficient·Low로 나눔 (1 정렬 기준과 같음). 1-3 "Empty 상태일 경우 '0'"도 Insufficient로 | `glossary/status-values.csv 재고 상태`, POL-INV-003 규칙 7 | 대기 |
-| TI-IVT-01-T-R03 | Inventory | Inventory Summary (TI-IVT-01-T) | 기준 자료 변경 | 1 "Inbound Trolley Unit이 'Docking' 상태" | Docked | `glossary/status-values.csv` 저장 장치 도킹 상태 | 대기 |
-| TI-IVT-01-T-R04 | Inventory | Inventory Summary (TI-IVT-01-T) | 기준 자료 변경 | 3-5 툴팁 "prioritized by Full and Warning status" | Full and Almost Full (Warning은 Waste Bin/Bottle Status 값이 아님) | `glossary/status-values.csv` | 대기 |
-| TI-IVT-01-T-R05 | Inventory | Inventory Summary (TI-IVT-01-T) | 기준 자료 변경 | 3-4 "Waste Status Icon" | Waste Bin/Bottle Status Icon | `glossary/terms.csv` | 대기 |
-| TI-IVT-01-T-R06 | Inventory | Inventory Summary (TI-IVT-01-T) | 점검 발견 | 1-7 툴팁 문구가 4개 나열됨 (옛 문구와 새 문구가 섞인 것으로 보임) | 현재 문구 하나만 남김 (v2.1.14 "Tooltip 내용 변경"). LI-IVT-01-T에는 앞의 2개에 취소선이 있음 | 버전 메모, LI-IVT-01-T | 대기 |
-| TI-IVT-01-T-R07 | Inventory | Inventory Summary (TI-IVT-01-T) | 점검 발견 | 번호 2 없음 (1 → 3) | 번호 정리 | 디스크립션 | 대기 |
-| TI-IVT-01-T-R08 | Inventory | Inventory Summary (TI-IVT-01-T) | 기준 자료 변경 | 0 "사용여부가 '사용'인 모듈" | Enabled인 Module | POL-EQP-009 | 대기 |
-| TI-IVT-01-T-R09 | Inventory | Inventory Summary (TI-IVT-01-T) | 기준 자료 변경 | 화면 "FlexibleExtraction(1)", "WasteBin", "PCR Setup(1)" 등 | Flexible Extraction (1), Waste Bin, PCR Setup (1) | 이름 (번호) 띄어쓰기, `glossary/terms.csv` | 대기 |
-| TI-IVT-01-T-R10 | Inventory | Inventory Summary (TI-IVT-01-T) | 기준 자료 변경 | 1 "통합 상태 Run O / X" | 장비 통합 상태 Running 여부로 표기 | `glossary/terms.csv` 장비 통합 상태 | 대기 |
-| TI-IVT-01-T-R11 | Inventory | Inventory Summary (TI-IVT-01-T) | 다른 화면 파급 | 3-3 "Waste bin/bottle tab 내 2-3 참고" (Fill Level은 TI-IVT-05-T 3-3) | TI-IVT-05-T 3-3 참고 | TI-IVT-05-T | 대기 |
-| TI-IVT-02-T-R01 | Inventory | Inventory Overview (TI-IVT-02-T) | 기준 자료 변경 | Tab 이름 "Reagent" (다른 Tab 화면은 Reagents) | Reagents | IA, TI-IVT-01-T 화면 글자 | 대기 |
-| TI-IVT-02-T-R02 | Inventory | Inventory Overview (TI-IVT-02-T) | 점검 발견 | 1-2 "데이트 업데이트", 1-3 "차감되지 않는며" | 데이터 업데이트, 차감되지 않으며 | 오타 | 대기 |
-| TI-IVT-02-T-R03 | Inventory | Inventory Overview (TI-IVT-02-T) | 기준 자료 변경 | 0 "사용여부가 '사용'인 모듈" | Enabled인 Module | POL-EQP-009 | 대기 |
-| TI-IVT-02-T-R04 | Inventory | Inventory Overview (TI-IVT-02-T) | 점검 발견 | 1 "아래 Inventory Overview Detail Info 예시 참고하여 작업요청" (CID 없는 프레임을 가리킴) | 케이스 규칙을 디스크립션이나 정책으로 옮김 | `screens/inventory/_menu.md` | 대기 |
-| TI-IVT-02-T-R05 | Inventory | Inventory Overview (TI-IVT-02-T) | 점검 발견 | 화면 "Samples (Test In Progress) 48 ea (1 racks)" | 1 rack | 단수·복수 | 대기 |
-| TI-IVT-02-T-R06 | Inventory | Inventory Overview (TI-IVT-02-T) | 기준 자료 변경 | 1-1 "투입 트롤리", "회수 트롤리", "검체" | Inbound Trolley, Outbound Trolley, Sample | `glossary/terms.csv` | 대기 |
-| TI-IVT-02-T-R07 | Inventory | Inventory Overview (TI-IVT-02-T) | 점검 발견 | 2 툴팁 "all modules . Select" | all modules. Select | 띄어쓰기 | 대기 |
-| TI-IVT-02-T-R08 | Inventory | Inventory Overview (TI-IVT-02-T) | 기준 자료 변경 | IA "짝 화면 동일"이 비어 있으나 LI-IVT-02-T와 화면·디스크립션이 같음 | IA 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
-| TI-IVT-03-T-P-R01 | Inventory | Consumables Item details popup (TI-IVT-03-T-P) | 점검 발견 | 합계 "2,021 (22 rack)" (단위 없음). Run 화면 프레임은 "2,021 ea (22 rack)" | 2,021 ea (22 racks) | 3 표기 방식, LI-IVT-03-T-P Run 프레임 | 대기 |
-| TI-IVT-03-T-P-R02 | Inventory | Consumables Item details popup (TI-IVT-03-T-P) | 점검 발견 | 예시 줄에 Inbound Date 값이 없음 (열은 5개, 값은 4개) | 날짜 예시를 넣음 | 화면 글자 | 대기 |
-| TI-IVT-03-T-P-R03 | Inventory | Consumables Item details popup (TI-IVT-03-T-P) | 기준 자료 변경 | 2-1 "DX 서랍식 입고" | Dx 시스템 Storage의 Drawer | `glossary/terms.csv` Drawer, Dx 시스템 | 대기 |
-| TI-IVT-03-T-P-R04 | Inventory | Consumables Item details popup (TI-IVT-03-T-P) | 기준 자료 변경 | "소모품", "바코드" 한국어 혼용 | Consumable, Barcode | `glossary/terms.csv` | 대기 |
-| TI-IVT-03-T-P-R05 | Inventory | Consumables Item details popup (TI-IVT-03-T-P) | 점검 발견 | 5 [Close]와 6 [X]의 동작이 같은 말을 다르게 씀 | 하나의 문장으로 통일 | 디스크립션 | 대기 |
-| TI-IVT-03-T-R01 | Inventory | Inventory Consumables (TI-IVT-03-T) | 기준 자료 변경 | 2-6 Insufficient "재고가 0인 경우", Low "1개 이상 부족한 경우" | 디스크립션에 넣음: 재고 상태 정의는 상태값 표와 같음. Insufficient = 잔여 수량 0이라 그 품목을 쓰는 단계에서 Error가 생겨 가동이 중단됨, Low = 필요 수량보다 1개 이상 적으나 가동 가능 (예: 1000개 필요, 999개 이하). 화면의 "재고 0", "1개 이상 부족"은 이 정의의 예시로 남김 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| TI-IVT-03-T-R02 | Inventory | Inventory Consumables (TI-IVT-03-T) | 기준 자료 변경 | 1 "sufficient" | Sufficient | `glossary/status-values.csv` | 대기 |
-| TI-IVT-03-T-R03 | Inventory | Inventory Consumables (TI-IVT-03-T) | 점검 발견 | 2-5 Required Qty 절의 첫 문장이 "좌측 영역의 Remaining Qty는…" | 좌측 영역의 Required Qty는… | 디스크립션 | 대기 |
-| TI-IVT-03-T-R04 | Inventory | Inventory Consumables (TI-IVT-03-T) | 기준 자료 변경 | 2-5·2-6·3-6 노출 조건 "검체 트롤리가 도킹된 상태 또는 통합 상태가 Running, Partial Running" / TI-IVT-01-T 1은 "Running이거나 Inbound Trolley Docked" | 디스크립션에 넣음: Required Qty와 Status(Run 대비 재고 상태)는 Inbound Trolley가 도킹되어 있거나, [Run Start] 뒤 진행 중인 Batch가 끝나지 않았으면 보여 줌 (둘 중 하나). Partial Running·Error가 되어도 Batch가 끝나기 전이면 계속 보여 주고, Run 중 Trolley를 분리해도 계속 보여 줌. 그 밖에는 '-' | POL-INV-003 규칙 2·3 | 대기 |
-| TI-IVT-03-T-R05 | Inventory | Inventory Consumables (TI-IVT-03-T) | 점검 발견 | 5 툴팁 "Capacity: Shown only for fixed-capacity storage." / 3-4 Capacity는 장비 셋팅 시 설정된 값 (26.08.20 기준 변경) | 툴팁 문구를 3-4 정의와 맞춤 | 디스크립션 | 대기 |
-| TI-IVT-03-T-R06 | Inventory | Inventory Consumables (TI-IVT-03-T) | 점검 발견 | "단,장비 내 거치 공간에 있는 소모품은 … 차감되지 않는며" (2-4, 3-5) | 차감되지 않으며 | 오타 | 대기 |
-| TI-IVT-03-T-R07 | Inventory | Inventory Consumables (TI-IVT-03-T) | 기준 자료 변경 | "검체 트롤리", "소모품", "저장 장치" 한국어 혼용 | Inbound Trolley, Consumable, Storage | `glossary/terms.csv` | 대기 |
-| TI-IVT-03-T-R08 | Inventory | Inventory Consumables (TI-IVT-03-T) | 점검 발견 | Capacity "11 rack", "300 μL Tip Storage(1)" | 11 racks, 300 μL Tip Storage (1) | 단수·복수, 이름 (번호) 띄어쓰기 | 대기 |
-| TI-IVT-03-T-R09 | Inventory | Inventory Consumables (TI-IVT-03-T) | 점검 발견 | 예시 값 "#Trolley", Tub 수량 "200T (2 racks)" | 실제 Location 예시, rxns 단위 (COMM-4-b) | 화면 글자 | 대기 |
-| TI-IVT-03-T-R10 | Inventory | Inventory Consumables (TI-IVT-03-T) | 기준 자료 변경 | 0 "사용여부가 '사용'인 모듈" | Enabled인 Module | POL-EQP-009 | 대기 |
-| TI-IVT-03-T-R11 | Inventory | Inventory Consumables (TI-IVT-03-T) | 기준 자료 변경 | 2-4 정책 안내 2) "저장 장치로 반환 시 실제 사용 수량을 이력에 기록" | 디스크립션에 넣음: 사용량(Usage History)은 폐기할 때만 기록함. 반환할 때는 Remaining Qty만 줄임 | POL-INV-002 규칙 6, POL-INV-006 규칙 1 | 대기 |
-| TI-IVT-04-T-P-R01 | Inventory | Reagent Item details Popup (TI-IVT-04-T-P) | 기준 자료 변경 | 프레임 이름과 화면 정보 CID "TI-IVT-04-T" | TI-IVT-04-T-P | `ia/ia-screens.csv` | 대기 |
-| TI-IVT-04-T-P-R02 | Inventory | Reagent Item details Popup (TI-IVT-04-T-P) | 기준 자료 변경 | "유효기한", "유효기한이 지난" | Expiration Date, Expired | `glossary/terms.csv` Expiration Date, 시약 만료 상태 | 대기 |
-| TI-IVT-04-T-P-R03 | Inventory | Reagent Item details Popup (TI-IVT-04-T-P) | 점검 발견 | 2-1 Used Counts "흡입한 회수" | 흡입한 횟수 | 오타 | 대기 |
-| TI-IVT-04-T-P-R04 | Inventory | Reagent Item details Popup (TI-IVT-04-T-P) | 기준 자료 변경 | 2-1 Remaining Rxns "남은 반응 수 rxns 표기"와 "표기 방식 : 반응 수T"가 함께 있음 ("T"의 뜻이 없음) | 단위 하나로 (rxns) | 디스크립션, COMM-4-b | 대기 |
-| TI-IVT-04-T-P-R05 | Inventory | Reagent Item details Popup (TI-IVT-04-T-P) | 점검 발견 | 2-1 Location in storage "해당 소모품의 위치 값" (Reagent 화면) | 해당 Reagent의 위치 값 | Consumables Popup에서 복사 | 대기 |
-| TI-IVT-04-T-P-R06 | Inventory | Reagent Item details Popup (TI-IVT-04-T-P) | 기준 자료 변경 | 2-1 "DX 서랍식 입고", "시약", "바코드", "튜브" | Dx 시스템 Storage의 Drawer, Reagent, Barcode, Tube | `glossary/terms.csv` | 대기 |
-| TI-IVT-04-T-P-R07 | Inventory | Reagent Item details Popup (TI-IVT-04-T-P) | 점검 발견 | "2,010rxns  (22 tubes)" | 2,010 rxns (22 tubes) | 띄어쓰기 | 대기 |
-| TI-IVT-04-T-P-R08 | Inventory | Reagent Item details Popup (TI-IVT-04-T-P) | 점검 발견 | 예시 줄에 Inbound Date, Expiration Date 값이 없음 | 날짜 예시를 넣음 | 화면 글자 | 대기 |
-| TI-IVT-04-T-R01 | Inventory | Inventory Reagent (TI-IVT-04-T) | 기준 자료 변경 | Reagent에 재고 상태(Sufficient / Low / Insufficient)를 씀. 상태값 표의 재고 상태 대상은 Consumable뿐이었음 | 디스크립션에 넣음: Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient)를 씀. 상태값 표 대상을 Consumable / Reagent로 고침 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| TI-IVT-04-T-R02 | Inventory | Inventory Reagent (TI-IVT-04-T) | 기준 자료 변경 | 2-6 Insufficient "재고가 0인 경우", Low "1개 이상 부족한 경우", 1 "sufficient" | TI-IVT-03-T 반영 대기 목록 1과 같이, Sufficient | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| TI-IVT-04-T-R03 | Inventory | Inventory Reagent (TI-IVT-04-T) | 점검 발견 | 번호 2-3이 두 번, 2-2 없음. Capacity가 3-3 안에 번호 없이 들어 있고 3-4 없음 | 번호 정리 (Capacity를 3-4로) | 디스크립션 | 대기 |
-| TI-IVT-04-T-R04 | Inventory | Inventory Reagent (TI-IVT-04-T) | 점검 발견 | 2-5 Required Qty 절 첫 문장 "좌측 영역의 Remaining Qty는…", 예외 처리 "검사 진행 중이 아닐 경우" (2-6·3-6은 "위의 상황이 아닐 경우") | Required Qty, 예외 처리 문장 통일 | 디스크립션 | 대기 |
-| TI-IVT-04-T-R05 | Inventory | Inventory Reagent (TI-IVT-04-T) | 점검 발견 | 단위 혼용: 2-5 "10rxns", 3-6 "10T", 화면 "200T (2 racks)" | rxns로 통일 (COMM-4-b) | 디스크립션 | 대기 |
-| TI-IVT-04-T-R06 | Inventory | Inventory Reagent (TI-IVT-04-T) | 점검 발견 | 2-4·3-5 "표기 방식: 0번 디스크립션 참고" (0의 표기 방식은 취소선) | Common UX COMM-4-b 참고 | Figma 취소선 | 대기 |
-| TI-IVT-04-T-R07 | Inventory | Inventory Reagent (TI-IVT-04-T) | 기준 자료 변경 | 3-3 "유효기간", "유효기가 만료" | Expiration Date, Expired | `glossary/terms.csv` Expiration Date, 오타 | 대기 |
-| TI-IVT-04-T-R08 | Inventory | Inventory Reagent (TI-IVT-04-T) | 점검 발견 | Chip "# Sample Preparation"과 "#Nucleic Acid Extraction" 띄어쓰기 다름 | 하나로 통일 | 화면 글자 | 대기 |
-| TI-IVT-04-T-R09 | Inventory | Inventory Reagent (TI-IVT-04-T) | 기준 자료 변경 | "검체 트롤리", "시약", "소모품", "저장 장치", "장비 내 거치 공간(장비가 가져간 소모품 포함)" (Reagent 화면에 소모품) | Inbound Trolley, Reagent, Storage | `glossary/terms.csv` | 대기 |
-| TI-IVT-04-T-R10 | Inventory | Inventory Reagent (TI-IVT-04-T) | 기준 자료 변경 | 2-5·2-6·3-6 노출 조건이 TI-IVT-01-T 1과 다름 (Partial Running 포함 여부) | TI-IVT-03-T 반영 대기 목록 4와 같이 | POL-INV-003 규칙 2·3 | 대기 |
-| TI-IVT-04-T-R11 | Inventory | Inventory Reagent (TI-IVT-04-T) | 점검 발견 | 예시 값 "#Trolley" | 실제 Location 예시 | 화면 글자 | 대기 |
-| TI-IVT-04-T-R12 | Inventory | Inventory Reagent (TI-IVT-04-T) | 기준 자료 변경 | 0 "사용여부가 '사용'인 모듈" | Enabled인 Module | POL-EQP-009 | 대기 |
-| TI-IVT-04-T-R13 | Inventory | Inventory Reagent (TI-IVT-04-T) | 기준 자료 변경 | 2-4 정책 안내 2) 반환 시 이력 기록 | TI-IVT-03-T 반영 대기 목록 (사용량은 폐기할 때만 기록)와 같음 | POL-INV-002 규칙 6, POL-INV-006 규칙 1 | 대기 |
-| TI-IVT-05-T-R01 | Inventory | Waste Bin/Bottle (TI-IVT-05-T) | 기준 자료 변경 | IA 화면 이름 "Waste bin", 화면 "Waste Bin/Bottle" | IA를 Waste Bin/Bottle로 | `ia/ia-screens.csv`, 화면 정보 | 대기 |
-| TI-IVT-05-T-R02 | Inventory | Waste Bin/Bottle (TI-IVT-05-T) | 기준 자료 변경 | 0 "상태 값(Waste Status)" | Waste Bin/Bottle Status | `glossary/terms.csv` | 대기 |
-| TI-IVT-05-T-R03 | Inventory | Waste Bin/Bottle (TI-IVT-05-T) | 점검 발견 | 0 "Moule(index)" | Module (index) | 오타 | 대기 |
-| TI-IVT-05-T-R04 | Inventory | Waste Bin/Bottle (TI-IVT-05-T) | 점검 발견 | 3-3 "[3-6] 최대 개수 도달/초과 후…" (3-6 없음) | 번호 지움 | 디스크립션 | 대기 |
-| TI-IVT-05-T-R05 | Inventory | Waste Bin/Bottle (TI-IVT-05-T) | 기준 자료 변경 | 2·3 "Waste Bin이 존재하지 않는 모듈은 제외", "Waste Bin이 1개이상 존재하는 Module" | Waste Bin/Bottle은 Module마다 가진 Waste Bin과 Liquid Waste Bottle을 함께 부르는 이름이므로 "Waste Bin/Bottle이 있는 Module"로 씀. Unit 칸은 Module별 Unit 이름 그대로 | POL-INV-005 규칙 7, `glossary/module-units.csv` | 대기 |
-| TI-IVT-05-T-R06 | Inventory | Waste Bin/Bottle (TI-IVT-05-T) | 기준 자료 변경 | 3-3 99% 고정 시 Almost Full, Fill Level 70%·100% 기준은 COMM-4-a에만 있음 | 상태값 표 기준(Available 70% 미만, Almost Full 70% 이상, Full 100%)과 99% 제한·센서 규칙을 정책으로 묶음 | `glossary/status-values.csv` | 대기 |
-| TI-IVT-05-T-R07 | Inventory | Waste Bin/Bottle (TI-IVT-05-T) | 점검 발견 | "PlateSealing (2)" | Plate Sealing (2) | 띄어쓰기 | 대기 |
-| TI-IVT-05-T-R08 | Inventory | Waste Bin/Bottle (TI-IVT-05-T) | 기준 자료 변경 | "폐기물함", "폐기함", "폐기물 함", "모듈" 한국어 혼용 | Waste Bin/Bottle, Module | `glossary/terms.csv` | 대기 |
-| TI-IVT-05-T-R09 | Inventory | Waste Bin/Bottle (TI-IVT-05-T) | 점검 발견 | 1 "Default : 모든 탭이 미선택 된 상태" (Chip을 말함) | 모든 Chip이 선택되지 않은 상태 | 디스크립션 | 대기 |
-| TI-IVT-05-T-R10 | Inventory | Waste Bin/Bottle (TI-IVT-05-T) | 기준 자료 변경 | 0 "사용여부가 '사용'인 모듈" | Enabled인 Module | POL-EQP-009 | 대기 |
-| TI-IVT-06-T-R01 | Inventory | Inventory Usage History (TI-IVT-06-T) | 점검 발견 | 목록 Item Type 값 "Reagents" (디스크립션 데이터는 Consumable, Reagent) | Reagent | 디스크립션 1 | 대기 |
-| TI-IVT-06-T-R02 | Inventory | Inventory Usage History (TI-IVT-06-T) | 점검 발견 | Usage 열 값이 예시 줄에 없음, 일부 줄은 Barcode도 없음 | 예시 값 채움 | 화면 글자 | 대기 |
-| TI-IVT-06-T-R03 | Inventory | Inventory Usage History (TI-IVT-06-T) | 기준 자료 변경 | Consumable Storage(1)의 Unit이 "Plate Sealing"인 줄, Plate Sealing(1)의 Unit이 "Trolley"인 줄 | 실제 Module-Unit 조합으로 | `glossary/module-units.csv` | 대기 |
-| TI-IVT-06-T-R04 | Inventory | Inventory Usage History (TI-IVT-06-T) | 점검 발견 | 2 "오늘 기준 7일간의 내용만 목록에 노출" / 1 기간 검색 최대 1년 | 기본 조회 기간이 7일이라는 뜻으로 고침 | 디스크립션 | 대기 |
-| TI-IVT-06-T-R05 | Inventory | Inventory Usage History (TI-IVT-06-T) | 점검 발견 | 3 ".CVS" | .CSV | 오타 | 대기 |
-| TI-IVT-06-T-R06 | Inventory | Inventory Usage History (TI-IVT-06-T) | 기준 자료 변경 | 0 "'Usage Tab'", "사용되느" | Usage History Tab, 사용되는 | 오타, IA | 대기 |
-| TI-IVT-06-T-R07 | Inventory | Inventory Usage History (TI-IVT-06-T) | 점검 발견 | "Plate Sealing(1)", "Consumable Storage(1)" | Plate Sealing (1), Consumable Storage (1) | 이름 (번호) 띄어쓰기 | 대기 |
-| TI-IVT-06-T-R08 | Inventory | Inventory Usage History (TI-IVT-06-T) | 기준 자료 변경 | 0 "사용여부가 '사용'인 모듈", "소모품", "시약" | Enabled인 Module, Consumable, Reagent | POL-EQP-009, `glossary/terms.csv` | 대기 |
-| TI-IVT-06-T-R09 | Inventory | Inventory Usage History (TI-IVT-06-T) | 기준 자료 변경 | 0 이력 기준 "장비가 사용 후 폐기하는 시점" / TI-IVT-03-T 2-4 정책 안내는 "저장 장치로 반환 시"에도 사용 수량을 이력에 기록 | 디스크립션에 넣음: Usage History는 폐기할 때만 기록함 (사용 완료, 최대 사용 횟수 초과, Expiration Date 경과). 반환할 때는 기록하지 않음 | POL-INV-006 규칙 1 | 대기 |
-| TI-IVT-06-T-R10 | Inventory | Inventory Usage History (TI-IVT-06-T) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
-| LI-LOG-01-P-R01 | Login | Reset Initial Password (LI-LOG-01-P) | 기준 자료 변경 | 디스크립션의 "LI-PRF-01/Case", "LI-LOG-P", "LI-LOG" | LI-LOG-01-P/Case, LI-LOG-01-P, LI-LOG-01 | `ia/ia-screens.csv` | 대기 |
-| LI-LOG-01-P-R02 | Login | Reset Initial Password (LI-LOG-01-P) | 기준 자료 변경 | 비밀번호 조건에 "각 문자 유형 최소 1자"가 없음 (TI-LOG-01-P에는 있음) | POL-ACC-006으로 통일 (영문 대문자·소문자·숫자 각 1자 이상, 특수문자는 선택) | POL-ACC-006 | 대기 |
-| LI-LOG-01-P-R03 | Login | Reset Initial Password (LI-LOG-01-P) | 점검 발견 | 1-3 "1-2에 입력한 값과", [Cancle] | 1-1, [Cancel] | 디스크립션 | 대기 |
-| LI-LOG-01-P-R04 | Login | Reset Initial Password (LI-LOG-01-P) | 기준 자료 변경 | [Cancel]을 누르면 팝업만 닫힘 | 디스크립션에 넣음: 로그인 화면으로 돌아가고, 다음 로그인 때 이 Popup을 다시 보여 줌 | POL-ACC-003 규칙 5 | 대기 |
-| LI-LOG-01-R01 | Login | Sign in (LI-LOG-01) | 기준 자료 변경 | Figma 프레임 이름·CID 칸 "LI-LOG", 디스크립션의 "LI-LOG-P" | LI-LOG-01, LI-LOG-01-P | `ia/ia-screens.csv` | 대기 |
-| LI-LOG-01-R02 | Login | Sign in (LI-LOG-01) | 기준 자료 변경 | ID·비밀번호 조건을 화면에 다시 적음 (최대 길이 없음) | 정책 ID로 참조 | 헌법 3조 | 대기 |
-| LI-LOG-02-P-R01 | Login | Account Locked (LI-LOG-02-P) | 점검 발견 | 버튼 설명은 [X], [Close], 화면은 [Ok] 하나 | 화면 버튼과 맞춤 | 화면 글자 | 대기 |
-| LI-LOG-02-P-R02 | Login | Account Locked (LI-LOG-02-P) | 기준 자료 변경 | "5분 기준으로 역산", "관리자가 설정한 제한 시간" | 잠금 시간은 5분 고정. "관리자가 설정한 제한 시간" 문구는 취소선으로 이미 제거됨. "5분 기준" 표기는 POL-ACC-007 참조로 | POL-ACC-007 | 대기 |
-| TI-LOG-01-P-R01 | Login | Reset Initial Password (TI-LOG-01-P) | 기준 자료 변경 | 디스크립션의 "TI-LOG-P", "TI-LOG" | TI-LOG-01-P, TI-LOG-01 | `ia/ia-screens.csv` | 대기 |
-| TI-LOG-01-P-R02 | Login | Reset Initial Password (TI-LOG-01-P) | 점검 발견 | Placeholder가 디스크립션 "8-64 characters: Letters, numbers, and special characters", 화면 "Please enter a valid password" | 하나로 통일 (LI-LOG-01-P 디스크립션은 화면과 같음) | 화면 글자 | 대기 |
-| TI-LOG-01-P-R03 | Login | Reset Initial Password (TI-LOG-01-P) | 기준 자료 변경 | "각 문자 유형을 최소 1자 이상 포함"이 T-IOS에만 있음 (LI-LOG-01-P에는 없음) | POL-ACC-006으로 통일 (영문 대문자·소문자·숫자 각 1자 이상, 특수문자는 선택) | POL-ACC-006 | 대기 |
-| TI-LOG-01-P-R04 | Login | Reset Initial Password (TI-LOG-01-P) | 점검 발견 | 1-3 "1-2에 입력한 값과" (1-2는 툴팁) | 1-1에 입력한 값과 | 디스크립션 | 대기 |
-| TI-LOG-01-P-R05 | Login | Reset Initial Password (TI-LOG-01-P) | 점검 발견 | [Cancle] | [Cancel] | 오타 | 대기 |
-| TI-LOG-01-P-R06 | Login | Reset Initial Password (TI-LOG-01-P) | 기준 자료 변경 | [Cancel]을 누르면 팝업만 닫힘 | 디스크립션에 넣음: 로그인 화면으로 돌아가고, 다음 로그인 때 이 Popup을 다시 보여 줌 | POL-ACC-003 규칙 5 | 대기 |
-| TI-LOG-01-R01 | Login | Sign in (TI-LOG-01) | 기준 자료 변경 | Figma 프레임 이름·CID 칸 "TI-LOG", 디스크립션의 "TI-LOG-P" | TI-LOG-01, TI-LOG-01-P | `ia/ia-screens.csv` | 대기 |
-| TI-LOG-01-R03 | Login | Sign in (TI-LOG-01) | 기준 자료 변경 | ID·비밀번호 조건을 화면에 다시 적음 (최대 길이 없음) | 정책 ID로 참조 | 헌법 3조 | 대기 |
+| LI-IVT-01-T-R01 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 화면 카드 "Comsumable" | Consumable | `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R02 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 1-1·1-5 "Empty 및 Insufficient" (화면 카드는 Insufficient, Low) | TI-IVT-01-T 반영 대기 목록 2와 같음 (Empty → Insufficient) | `glossary/status-values.csv 재고 상태`, POL-INV-003 규칙 7 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R03 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 1 "'Docking' 상태" | Docked | `glossary/status-values.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R04 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 3-5 툴팁 "Full and Warning status" | Full and Almost Full | `glossary/status-values.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R05 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 3-4 "Waste Status Icon" | Waste Bin/Bottle Status Icon | `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R06 | Inventory | Inventory Summary (LI-IVT-01-T) | 점검 발견 | 1-7 툴팁 취소선이 L-IOS에만 있음 | TI-IVT-01-T와 같은 현재 문구로 맞춤 | TI-IVT-01-T 반영 대기 목록 6 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R07 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 번호 2 없음, 0 "사용여부가 '사용'인 모듈" | 번호 정리, Enabled인 Module | POL-EQP-009 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R08 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | IA "짝 화면 동일"이 비어 있으나 화면은 같음 | IA `LI-IVT-01-T` 줄의 짝 화면 동일을 Y로 (1단계 요청자 답, 2026-11-30) | `ia/ia-screens.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R09 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 1-7 Tooltip 문구 "Shows the quantity of consumables required for the Run." (문장 안 일반 명사 Run이 대문자) | 디스크립션에 넣음: "Shows the quantity of consumables required for the run." 화면 표기 글자도 같게 | UX가이드 `Common UX 가이드.md` 4장 공통 글자 규칙 「적용하지 않는 글자」 문장 안 표준어 예외 (2026-12-01, 앞에 the가 와 일반 명사), 짝 항목 TI-IVT-01-T-R12 | 대기 |
+| LI-IVT-02-T-R01 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | Tab 이름 "Reagent" | Reagents | IA | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-02-T-R02 | Inventory | Inventory Overview (LI-IVT-02-T) | 점검 발견 | 1-2 "데이트 업데이트", 1-3 "차감되지 않는며" | 데이터 업데이트, 차감되지 않으며 | 오타 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-02-T-R03 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | 0 "사용여부가 '사용'인 모듈", 1-1 "투입 트롤리", "회수 트롤리", "검체" | Enabled인 Module, Inbound Trolley, Outbound Trolley, Sample | POL-EQP-009, `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-03-T-P-R01 | Inventory | Consumables Item details popup (LI-IVT-03-T-P) | 기준 자료 변경 | 같은 CID 프레임이 두 곳에 있음: Inventory 페이지(Ver 2.1.04, 서보경), Run 페이지(Ver 2.1.11, 정다예) | Inventory 페이지 프레임이 원본. Run 페이지 프레임은 같은 Popup을 Run에서 부른다는 표시이므로 다시 그릴 때 Inventory 원본에 맞춤 | POL-INV-001 규칙 8 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-03-T-P-R02 | Inventory | Consumables Item details popup (LI-IVT-03-T-P) | 점검 발견 | 합계 "2,021 (22 rack)" | 2,021 ea (22 racks) | TI-IVT-03-T-P 반영 대기 목록 1 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-03-T-P-R03 | Inventory | Consumables Item details popup (LI-IVT-03-T-P) | 기준 자료 변경 | 2-1 "DX 서랍식 입고", "소모품", "바코드" | Dx 시스템 Storage의 Drawer, Consumable, Barcode | `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-03-T-R01 | Inventory | Inventory Consumables (LI-IVT-03-T) | 기준 자료 변경 | 3-7 "클릭 시, [TI-IVT-03-T-P] 팝업 호출" (L-IOS 화면) | LI-IVT-03-T-P | `ia/ia-screens.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-03-T-R02 | Inventory | Inventory Consumables (LI-IVT-03-T) | 기준 자료 변경 | 2-6 Insufficient·Low 정의, 1 "sufficient" | TI-IVT-03-T 반영 대기 목록 1·2와 같음 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-03-T-R03 | Inventory | Inventory Consumables (LI-IVT-03-T) | 다른 화면 파급 | 2-5 첫 문장 Remaining Qty, 노출 조건, 툴팁 Capacity 문구, "차감되지 않는며", 한국어 혼용 | TI-IVT-03-T 반영 대기 목록 3~7과 같음 | TI-IVT-03-T | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-P-R01 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 기준 자료 변경 | 프레임 이름과 화면 정보 CID "LI-IVT-04-T" | LI-IVT-04-T-P | `ia/ia-screens.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-P-R02 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 기준 자료 변경 | 같은 CID 프레임이 두 곳에 있음: Inventory 페이지(Ver 2.1.04, 서보경), Run 페이지(Ver 2.1.11, 정다예). 0·2 구성과 2-1 단위 표기가 다름 | LI-IVT-03-T-P 반영 대기 목록 1과 같이 Inventory 원본 기준 | POL-INV-001 규칙 8 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-P-R03 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 점검 발견 | "유효기한", "흡입한 회수", "반응 수T" | Expiration Date, 흡입한 횟수, rxns | TI-IVT-04-T-P 반영 대기 목록 2~4 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-P-R04 | Inventory | Reagent Item details Popup (LI-IVT-04-T-P) | 기준 자료 변경 | 2-1 "DX 서랍식 입고", "해당 소모품의 위치 값" | Dx 시스템 Storage의 Drawer, 해당 Reagent의 위치 값 | `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-R01 | Inventory | Inventory Reagent (LI-IVT-04-T) | 기준 자료 변경 | 3-7 "클릭 시, [TI-IVT-04-T-P] 팝업 호출" (L-IOS 화면) | LI-IVT-04-T-P | `ia/ia-screens.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-R02 | Inventory | Inventory Reagent (LI-IVT-04-T) | 점검 발견 | PCR Kit 구성 시약 나열 순서가 T-IOS와 다름 | 한 가지 정렬 기준으로 통일 (COMM-4-b) | TI-IVT-04-T 화면 글자 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-R03 | Inventory | Inventory Reagent (LI-IVT-04-T) | 기준 자료 변경 | Reagent에 재고 상태(Sufficient / Low / Insufficient)를 씀 | TI-IVT-04-T 반영 대기 목록 1·2와 같음 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-04-T-R04 | Inventory | Inventory Reagent (LI-IVT-04-T) | 다른 화면 파급 | 번호 중복, 단위 혼용(rxns, T), "유효기간", "유효기가", 2-5 첫 문장 | TI-IVT-04-T 반영 대기 목록 3~7과 같음 | TI-IVT-04-T | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-05-T-R01 | Inventory | Waste Bin/Bottle (LI-IVT-05-T) | 기준 자료 변경 | IA 화면 이름 "Waste bin", 화면 "Waste Bin/Bottle" | IA를 Waste Bin/Bottle로 | `ia/ia-screens.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-05-T-R02 | Inventory | Waste Bin/Bottle (LI-IVT-05-T) | 다른 화면 파급 | "Waste Status", "Moule(index)", "[3-6]", Waste Bin만 기준으로 한 노출 조건, 한국어 혼용 | TI-IVT-05-T 반영 대기 목록 2~5·8과 같음 | TI-IVT-05-T | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-05-T-R03 | Inventory | Waste Bin/Bottle (LI-IVT-05-T) | 기준 자료 변경 | 3-3·3-5 Confirm Empty 위치 "Material Setup > Empty Waste Bin" | 비움 처리는 L-IOS Material Setup > Empty Waste Bin에서 함. T-IOS는 관제용이라 비움 기능 없음. Console Mode에서만 제공 | POL-INV-005 규칙 5·6, `policy/client-mode-matrix.csv`, DS-0011 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R01 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | 최신 영역 프레임이 Ver 0.6 (2026-05-14). TI-IVT-06-T는 Ver 2.1.11 | L-IOS 화면을 T-IOS(Ver 2.1.11) 기준으로 다시 그림 | POL-INV-006 규칙 7 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R02 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | 2 Usage 기준 "Storage에서 내부 장치로 이동되는 시점" / T-IOS "폐기 시점의 사용 개수" | T-IOS와 같이: Usage는 폐기 때의 사용 개수, 폐기할 때만 기록 | POL-INV-006 규칙 1·2 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R03 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | 0 Row 기준에 Unit이 없음 | TI-IVT-06-T와 맞춤 | TI-IVT-06-T | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R04 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | Item Type 기본값 "All Item Types" (T-IOS "All") | 하나로 통일 | TI-IVT-06-T | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R05 | Inventory | Inventory Usage History (LI-IVT-06-T) | 점검 발견 | 3 형식 ".CVS" | .CSV | 오타 | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R06 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | 목록 "Reagents", 빈 Usage·Barcode 값, Module과 Unit이 맞지 않는 예시 줄 | TI-IVT-06-T 반영 대기 목록 1~3과 같음 | TI-IVT-06-T | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-06-T-R07 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 작업 중 (20261130-최고관리자-inventory) |
+| TI-IVT-01-T-R12 | Inventory | Inventory Summary (TI-IVT-01-T) | 기준 자료 변경 | 1-7 Tooltip 문구 "Shows the quantity of consumables required for the Run." (문장 안 일반 명사 Run이 대문자) | 디스크립션에 넣음: "Shows the quantity of consumables required for the run." 화면 표기 글자도 같게 | UX가이드 `Common UX 가이드.md` 4장 공통 글자 규칙 「적용하지 않는 글자」 문장 안 표준어 예외 (2026-12-01, 앞에 the가 와 일반 명사), 짝 항목 LI-IVT-01-T-R09 | 대기 |
+| TI-IVT-06-T-R11 | Inventory | Inventory Usage History (TI-IVT-06-T) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-LOG-01-R04 | Login | Sign in (TI-LOG-01) | 점검 발견 | Sign in / Sign In (화면 이름과 버튼) | 대소문자 PD-0001 결정 후 통일 | PD-0001 | 대기 |
-| TI-LOG-02-P-R01 | Login | Account Locked (TI-LOG-02-P) | 점검 발견 | 버튼 설명은 [X], [Close], 화면은 [Ok] 하나 | 화면 버튼과 맞춤 (버전 메모 v2.1.01 "Ok 버튼 추가") | 화면 글자 | 대기 |
-| TI-LOG-02-P-R02 | Login | Account Locked (TI-LOG-02-P) | 기준 자료 변경 | 1-2 "5분 기준으로 역산", 1 "관리자가 설정한 제한 시간" | 잠금 시간은 5분 고정. "관리자가 설정한 제한 시간" 문구는 취소선으로 이미 제거됨. "5분 기준" 표기는 POL-ACC-007 참조로 | POL-ACC-007 | 대기 |
 | TI-LOG-02-P-R03 | Login | Account Locked (TI-LOG-02-P) | 점검 발견 | Ok | OK (대소문자 PD-0001 결정 후) | PD-0001 | 대기 |
-| TI-LOG-02-P-R04 | Login | Account Locked (TI-LOG-02-P) | 기준 자료 변경 | 화면 이름 "Account Locked", IA "Temporary Account Locked" | 하나로 통일 | `ia/ia-screens.csv` | 대기 |
 | LI-TSS-CMP-01-R01 | Material Setup | Select positions to delete (LI-TSS-CMP-01) | 기준 자료 변경 | 화면 이름 "Select positions to remove", 경로 "작성 예정 > Select positions to remove" | IA 이름 "Select positions to delete"와 통일 (Remove로 쓸지 IA를 고칠지) | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | LI-TSS-CMP-01-R02 | Material Setup | Select positions to delete (LI-TSS-CMP-01) | 기준 자료 변경 | 세부 정의 9개 프레임이 "Confirm_006 노출" | MS_Confirm_023 | `alert/alert-catalog-ms.csv` MS_Confirm_023 (이전 ID Confirm_006) | 대기 |
 | LI-TSS-CMP-01-R03 | Material Setup | Select positions to delete (LI-TSS-CMP-01) | 기준 자료 변경 | 세부 정의 Confirm 예시 버튼이 Close/OK와 Close/Remove 두 벌로 겹쳐 있음 | MS_Confirm_023 버튼: Remove / Close | MS_Confirm_023 | 대기 |
@@ -643,6 +484,7 @@
 | LI-TSS-WBM-P-R01 | Material Setup | Confirm Empty (LI-TSS-WBM-P) | 기준 자료 변경 | "Confirm_021" (기존 카탈로그 Confirm Empty, LI-IVT-05-T와 공용). MS 목록의 MS_Confirm_021은 Buffer Cartridge cap refill이라 번호가 겹침 | MS 목록에 Confirm Empty를 둘지, 일반 카탈로그 ID를 쓸지 정함 | `alert/alert-catalog-ms.csv` MS_Confirm_021, `alert/alert-catalog.csv` Confirm_021 | 대기 (확인 필요) |
 | LI-TSS-WBM-P-R02 | Material Setup | Confirm Empty (LI-TSS-WBM-P) | 논의 결정 | 프레임 5050:422892, 5127:123497은 이름이 LI-TSS-WBM-P인데 Door Control Popup 내용 | 디스크립션에 넣음: Waste Bin이 서랍형이 아니라 유리 Door 안에 있는 경우를 위해 Door Control Popup을 둠. Instrument의 Door Control(LI-INS-01-P)과 같은 UI를 쓰되, Waste Bin이 있는 Door만 골라 보여 줌. 별도 CID 여부는 IA 확인 | 2026-11-03 사용자 답변 (MS9 일부) | 대기 |
 | LI-TSS-WBM-P-R03 | Material Setup | Confirm Empty (LI-TSS-WBM-P) | 기준 자료 변경 | 1 드롭다운 목록에 Consumable Storage, Sample Storage 없음. Plate Sealing은 Sealer Waste Bin (1)·(2) | Waste Bin Unit이 있는 Module만 나열하는지 확인 | `glossary/module-units.csv` | 대기 (확인 필요) |
+| LI-TSS-WBM-P-R04 | Material Setup | Confirm Empty (LI-TSS-WBM-P) | 논의 결정 | Door Control Popup 프레임(5050:422892 · 5127:123497) 안내 문구 "* The door will be automatically locked 5 seconds after it is closed.", [Lock] 없음 | Door는 닫아도 자동으로 잠기지 않고 [Lock]으로 잠금. Instrument Door Control(LI-INS-01-P)처럼 Unlocked Door에 [Lock], 안내 문구 "Close the door and press the 'Lock' button to resume the module.", Open인 채 [Lock]이면 Alert_048 | DS-0017, POL-EQP-008 규칙 3 | 대기 |
 | LI-TSS-WBM-P-R04 | Material Setup | Confirm Empty (LI-TSS-WBM-P) | 기준 자료 변경 | 1 "Sample preparation", "Universal Pcr" | Sample Pre-treatment, Universal PCR | `glossary/modules.csv` | 대기 |
 | LI-TSS-WBM-P-R05 | Material Setup | Confirm Empty (LI-TSS-WBM-P) | 기준 자료 변경 | 2·4 "페기함" | Waste Bin (폐기함/폐액통). 리셋 대상 = 적재율 0% | 오타, `glossary/terms.csv` Waste Bin | 대기 |
 | LI-TSS-WBM-P-R06 | Material Setup | Confirm Empty (LI-TSS-WBM-P) | 점검 발견 | 2 Confirm All Empty "활성화된 모든 Confirm Empty 버튼 비활성화" — 버튼 활성 조건(적재율 > 0%?) 정의 없음 | 활성 조건 정의 | 디스크립션 2·4 | 대기 (확인 필요) |
@@ -660,81 +502,69 @@
 | LI-CPW-01-P-R01 | Profile | Profile (General) (LI-CPW-01-P) | 다른 화면 파급 | Email "필수 값 아님" (TI-CPW-01-P에는 없음) | T/L 같게 (ACC 정책) | TI-CPW-01-P | 대기 |
 | LI-CPW-01-P-R02 | Profile | Profile (General) (LI-CPW-01-P) | 점검 발견 | ID 칸 예시 값이 "John Doe" | ID 예시 값으로 | ID 조건 | 대기 |
 | LI-CPW-02-P-R01 | Profile | Profile (Change Password) (LI-CPW-02-P) | 기준 자료 변경 | 비밀번호 조건을 화면에 다시 적음 | 정책 ID로 참조 | 헌법 3조 | 대기 |
+| LI-CPW-02-P-R02 | Profile | Profile (Change Password) (LI-CPW-02-P) | 점검 발견 | 비밀번호 규칙 Tooltip(Case)의 제목 "Password rules", 문구 "8–64 characters are allowed" · "Letters (A-Z, a-z), numbers (0-9), and special characters are allowed" · "Case-sensitive" (마침표 없음) | Tooltip 제목 "Password Rules", 문구마다 마침표 (예: "8–64 characters are allowed."). 언어셋 LID-LOG-015 ~ 018이 이미 이 표기 | Common UX 4장 공통 글자 규칙 (원인 TI-LOG-01-P · LI-LOG-01-P, 작업 기록 20261127-정다예-login) | 대기 |
 | TI-CPW-01-P-R01 | Profile | Profile (General) (TI-CPW-01-P) | 다른 화면 파급 | Email 필수 여부가 없음. LI-CPW-01-P는 "필수 값 아님, 1자 이상 입력 시 검증" | T/L 같게 (ACC 정책) | LI-CPW-01-P | 대기 |
 | TI-CPW-01-P-R02 | Profile | Profile (General) (TI-CPW-01-P) | 점검 발견 | ID 칸 예시 값이 "John Doe" | ID 예시 값으로 (예: user1234) | ID 조건 | 대기 |
 | TI-CPW-01-P-R03 | Profile | Profile (General) (TI-CPW-01-P) | 기준 자료 변경 | 화면 이름 "LNB > Profile" | Profile (General) | IA | 대기 |
 | TI-CPW-01-P-R04 | Profile | Profile (General) (TI-CPW-01-P) | 점검 발견 | 1-4 "1개 권한만 단일 선택" | 둘 중 하나만 선택 | 디스크립션 | 대기 |
 | TI-CPW-02-P-R01 | Profile | Profile (Change Password) (TI-CPW-02-P) | 기준 자료 변경 | 1-2 비밀번호 조건을 화면에 다시 적음 | 정책 ID로 참조 | 헌법 3조 | 대기 |
 | TI-CPW-02-P-R02 | Profile | Profile (Change Password) (TI-CPW-02-P) | 기준 자료 변경 | 화면 이름 "LNB > Profile" | Profile (Change Password) | IA | 대기 |
-| LI-QUK-R01 | Quick Start | Quick Start (LI-QUK) | 점검 발견 | 0 표출 항목에 Check test protocol(5), Check waste bin/bottle(6)이 빠짐. "시약 유효기한 상태"는 4-1 문구만 남음 (v2.1.04에서 Under 30 Days 삭제) | 표출 항목을 1~6과 맞춤 | 디스크립션, 버전 메모 | 대기 |
-| LI-QUK-R02 | Quick Start | Quick Start (LI-QUK) | 점검 발견 | 4 "nsufficient" | Insufficient | 오타 | 대기 |
-| LI-QUK-R03 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 3 Insufficient "재고가 0인", Low "재고가 부족한" | TI-IVT-03-T 반영 대기 목록 1과 같이 (정의는 상태값 표, 화면 문구는 예시) | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| LI-QUK-R04 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 4 Reagent에 재고 상태(Insufficient / Low / Sufficient)를 씀 | 디스크립션에 넣음: Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient)를 씀 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| LI-QUK-R05 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 4-1 "유효기한", 버전 메모 "유효기간" | Expiration Date | `glossary/terms.csv` | 대기 |
-| LI-QUK-R06 | Quick Start | Quick Start (LI-QUK) | 점검 발견 | 2 "(트롤리에 도킹된)" | STAT Storage Sample을 Total Sample·STAT Sample에 어떻게 셈할지 팀 논의 후 정함 | PD-0003, LI-RUN-01 2 | 대기 (확인 필요) |
-| LI-QUK-R07 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 5 Protocol은 Applied 값만 보여 줌. Allow Protocol Changes Before Test가 ON이어도 Quick Start에서는 바꿀 수 없는지 설명 없음 | 디스크립션에 넣음: Quick Start는 Protocol Setting의 Applied Protocol로만 Run함. Allow Protocol Changes Before Test가 On이어도 여기서는 Protocol을 고를 수 없음 | POL-SMP-007 규칙 8 | 대기 |
-| LI-QUK-R08 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 6 "장비 내 waste bin/bottle", "폐기함", 화면 "Check waste bin/bottle" | Waste Bin/Bottle | `glossary/terms.csv` | 대기 |
-| LI-QUK-R09 | Quick Start | Quick Start (LI-QUK) | 점검 발견 | 화면 "SG protocol" | LI-RUN-02-01 반영 대기 목록 6과 같이 통일 | 화면 글자 | 대기 |
-| LI-QUK-R10 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 7 [Cancel] → Confirm_001. 카탈로그 Confirm_001 조건은 "Quick Start 진행 중 [X] 선택 시" | 조건을 [Cancel]로 맞추거나 [X]를 화면에 둠 | `alert/alert-catalog.csv` Confirm_001 | 대기 (확인 필요) |
-| LI-QUK-R11 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 8 [Quick Start] → Confirm_002. 카탈로그 조건은 "[Run Start] 선택 시" | 조건에 Quick Start 추가 | `alert/alert-catalog.csv` Confirm_002 | 대기 |
-| LI-QUK-R12 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 0 "Run 실행 조건" 내용이 없음 (LI-RUN-P 항목을 가리키는 것으로 보임) | LI-RUN-P 항목으로 적고, POL-EQP-003 규칙 6(장비 통합 상태)과 함께 적음 | POL-EQP-003 | 대기 |
-| LI-QUK-R13 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 경로 "LNB > Quick Start / Test Status > Quick Start" | IA 경로 Quick Start. Test Status 화면(TI-TMG-02/LI-TMG-02)에 Quick Start 진입이 있는지 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
-| LI-QUK-R14 | Quick Start | Quick Start (LI-QUK) | 기준 자료 변경 | 4-1 만료 Reagent 안내 "Expired reagents are discarded or returned unused, depending on the instrument." | LI-RUN-03 반영 대기 목록 13과 같이 문구 유지. 만료 Reagent가 있어도 [Quick Start]를 할 수 있음 | POL-INV-004 규칙 4, POL-SMP-007 규칙 3 | 대기 |
-| LI-RUN-01-R01 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | 0 진입 방법 "[RUN] 버튼", "Run Status > [RUN]" | [Run], 화면 이름 확인 (Test Status 메뉴인지) | `glossary/terms.csv` Run, `ia/ia-screens.csv` | 대기 (확인 필요) |
-| LI-RUN-01-R02 | Run | Run Preparation (LI-RUN-01) | 점검 발견 | 1 "Step 2와 Step 3는 비활성화" (단계는 4개, Check Test Protocol을 쓰면 5개) | 현재 단계 외 모든 단계 비활성 | 화면 글자 | 대기 |
-| LI-RUN-01-R03 | Run | Run Preparation (LI-RUN-01) | 다른 화면 파급 | 7 [Next] → LI-RUN-02 | Check Test Protocol 단계가 보일 때는 LI-RUN-02-01로 이동 (LI-RUN-02-01 0 노출 조건) | LI-RUN-02-01 | 대기 |
-| LI-RUN-01-R04 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | 화면 이름 "Run Preparation"(5개 단계 화면 모두 같음), 단계 이름 "Check samples", IA "Check Run Samples" | 단계별 화면 이름을 IA와 맞춤 | `ia/ia-screens.csv` | 대기 |
-| LI-RUN-01-R05 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | "구동 준비", "검체", "샘플" | Run Preparation, Sample | `glossary/terms.csv` (구동·검체·샘플은 쓰지 않는 표현) | 대기 |
-| LI-RUN-01-R06 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | 0 "Sample 정보 로드 불가 시 Alert_001". 카탈로그의 Alert_001 조건은 "Run 구동 준비 중 Trolley 도킹 해제 및 응급 서랍 장착 해제 시" | 카탈로그 조건 문장으로 통일 | `alert/alert-catalog.csv` | 대기 |
-| LI-RUN-02-01-R01 | Run | Run Preparation (LI-RUN-02-01) | 기준 자료 변경 | CID LI-RUN-02-01은 Check Consumables(LI-RUN-02)의 하위처럼 보이고 IA 순서도 Check Consumables 다음이나, 화면은 Step 2 (Check Consumables 앞) | 단계 순서와 CID·IA 순서를 맞출지 확인 | `ia/ia-screens.csv`, 화면 글자 | 대기 (확인 필요) |
-| LI-RUN-02-01-R02 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 1 "Step 3, Step 4은 비활성화" (단계는 5개) | Step 3 ~ Step 5 비활성 | 화면 글자 | 대기 |
-| LI-RUN-02-01-R03 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 3 Extraction Protocol에 "선택(Default)" 항목이 없음 (2에는 있음) | 2와 같이 Applied Protocol 선택 상태를 적음 | 디스크립션 2 | 대기 |
-| LI-RUN-02-01-R04 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 2-1 "Modified by", 3-1 "Modified ID" | Modified by (화면 글자) | 화면 글자 | 대기 |
-| LI-RUN-02-01-R05 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 2-1 "사용자가 Protocol 시 입력한" | 사용자가 Protocol 생성 시 입력한 (빠진 말로 보임) | 디스크립션 | 대기 |
-| LI-RUN-02-01-R06 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | Protocol Name "Seegene Protocol", 디스크립션 "SG Protocol", 화면 배지 "SG protocol" | 하나로 통일 | 화면 글자 | 대기 |
-| LI-RUN-02-01-R07 | Run | Run Preparation (LI-RUN-02-01) | 기준 자료 변경 | 고른 Protocol이 이번 Run에만 쓰이는지, Protocol Setting의 Applied도 바뀌는지 없음 | 디스크립션에 넣음: 여기서 고른 Protocol은 이번 Run에만 쓰이고, Protocol Setting의 Applied Protocol은 바뀌지 않음 | POL-SMP-007 규칙 5 | 대기 |
-| LI-RUN-02-01-R08 | Run | Run Preparation (LI-RUN-02-01) | 기준 자료 변경 | 2-2 "into the trolley" | Trolley 표기 확인 (문장 안 소문자) | `glossary/terms.csv` Trolley | 대기 (확인 필요) |
-| LI-RUN-02-R01 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 3-7 [Item details] → "LI-RUN-03-P" | LI-IVT-03-T-P (IA에서 Run > Check Consumables의 Item details) | `ia/ia-screens.csv` | 대기 |
-| LI-RUN-02-R02 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 1 "sufficient" | Sufficient | `glossary/status-values.csv` 재고 상태 | 대기 |
-| LI-RUN-02-R03 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 5 Tooltip Status "Low(partial shortage), Insufficient(no stock)" | 재고 상태 정의와 맞춤: Low = 필요 수량 미만이나 장비 가동 가능, Insufficient = 부족하여 가동 중단 | `glossary/status-values.csv` 재고 상태 | 대기 (확인 필요) |
-| LI-RUN-02-R04 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | 7 [Previous] → LI-RUN-01 | Check Test Protocol 단계가 보일 때는 LI-RUN-02-01 | LI-RUN-02-01 노출 조건 | 대기 |
-| LI-RUN-02-R05 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | 2-2·3-5 "차감되지 않는며", "단,장비" | 차감되지 않으며, 단, 장비 | 오타 | 대기 |
-| LI-RUN-02-R06 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 2-2 "소모품/시약 표기 방식"과 2-3 "소모품 표기 방식", "RUN" | 소모품 표기 방식으로 통일, Run | `glossary/terms.csv` Run | 대기 |
-| LI-RUN-02-R07 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | "11 rack", "300 μL Tip Storage(1)" | 11 racks, 300 μL Tip Storage (1) | 복수형, 이름 (번호) 띄어쓰기 | 대기 |
-| LI-RUN-02-R08 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | "소모품", "구동 준비" | Consumable, Run Preparation | `glossary/terms.csv` | 대기 |
-| LI-RUN-02-R09 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | 1 Chip "Default : 모든 탭이 미선택" | 모든 Chip이 미선택 | 디스크립션 (Chip을 탭이라 부름) | 대기 |
-| LI-RUN-02-R10 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | Consumable이 Insufficient·Low일 때 [Run Start]가 되는지 설명 없음 | 디스크립션에 넣음: 재고 상태와 관계없이 다음 단계로 넘어가 [Run Start]를 할 수 있음. 없는 Consumable은 그것을 쓰는 단계에 이르렀을 때 Error가 됨 | POL-SMP-007 규칙 4 | 대기 |
-| LI-RUN-03-R01 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 3-6 [Item details] → "LI-RUN-03-P" | LI-IVT-04-T-P (IA에서 Run > Check Reagents의 Item details) | `ia/ia-screens.csv` | 대기 |
-| LI-RUN-03-R02 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | Reagent에 재고 상태(Insufficient / Low / Sufficient)를 씀 | 디스크립션에 넣음: Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient)를 씀 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 대기 |
-| LI-RUN-03-R03 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 1 "sufficient", 화면 "#Nucleic acid extraction", 2-1 "nucleic acid extraction" | Sufficient, Nucleic Acid Extraction | `glossary/status-values.csv`, `glossary/terms.csv` | 대기 |
-| LI-RUN-03-R04 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 수량 단위가 화면 "rxns", 디스크립션 "반응 수T"·"T", 3-5 예시는 "개" | 하나로 통일 | 화면 글자, 디스크립션 | 대기 (확인 필요) |
-| LI-RUN-03-R05 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 3-3 "유효기간" | Expiration Date | `glossary/terms.csv` (유효기간은 쓰지 않는 표현) | 대기 |
-| LI-RUN-03-R06 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 3-3 아래에 번호 없는 "Capacity" 설명 ("해당 화면설계에 없으나") | 번호를 따로 두고 Case1 프레임 참조 | 디스크립션, LI-RUN-03/Case1 | 대기 |
-| LI-RUN-03-R07 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 5 "Capacit" | Capacity | 오타 | 대기 |
-| LI-RUN-03-R08 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 5 Tooltip Status "Low(partial shortage), Insufficient(no stock)" | LI-RUN-02 반영 대기 목록 3과 같이 | `glossary/status-values.csv` 재고 상태 | 대기 |
-| LI-RUN-03-R09 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 2-3·3-4 "소모품", "차감되지 않는며", "단,장비", "RUN" | 시약(Reagent), 차감되지 않으며, 단, 장비, Run | 오타, `glossary/terms.csv` | 대기 |
-| LI-RUN-03-R10 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 2-1 PCR Reagent 목록이 화면 카드에 없음 (예시에는 Pretreatment Reagents와 Kit 2개만) | 화면 예시 글자에 PCR 카드 추가 여부 확인 | 화면 글자 | 대기 (확인 필요) |
-| LI-RUN-03-R11 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 1 Chip "Default : 모든 탭이 미선택" | 모든 Chip이 미선택 | 디스크립션 | 대기 |
-| LI-RUN-03-R12 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | Reagent가 Insufficient·Low이거나 Expiration Date가 지났을 때 [Run Start]가 되는지 설명 없음 | 디스크립션에 넣음: 재고 상태와 Expiration Date와 관계없이 다음 단계로 넘어가 [Run Start]를 할 수 있음. 없는 Reagent는 그것을 쓰는 단계에 이르렀을 때 Error가 됨 | POL-SMP-007 규칙 3·4 | 대기 |
-| LI-RUN-03-R13 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 3-3 만료 Reagent 안내 "Expired reagents are discarded or returned unused, depending on the instrument." | 문구는 정책과 맞으므로 유지: Dx 시스템은 폐기, Prep 시스템은 쓰지 않고 Trolley로 반환 | POL-INV-004 규칙 4, POL-SMP-007 규칙 3 | 대기 |
-| LI-RUN-04-R01 | Run | Run Preparation (LI-RUN-04) | 점검 발견 | 0 "[Step 4/4] Run 실행을 위한 시약 정보 확인 화면" (LI-RUN-03에서 복사) | Waste Bin/Bottle 상태 확인 화면 | 화면 글자 | 대기 |
-| LI-RUN-04-R02 | Run | Run Preparation (LI-RUN-04) | 점검 발견 | 3-3 예외 케이스 "[3-6]" (3-6 없음) | 지움 또는 맞는 번호 | 디스크립션 | 대기 |
-| LI-RUN-04-R03 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | "PlateSealing (1)" | Plate Sealing (1) | `glossary/modules.csv` | 대기 |
-| LI-RUN-04-R04 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 단계 이름 "Check waste bin/bottle", 디스크립션 "폐기함", "폐기물함", "폐기물 함", "Waste Bin" (Liquid Waste Bottle 포함 여부 불분명) | Waste Bin/Bottle로 통일 | `glossary/terms.csv` Waste Bin (폐기물함은 쓰지 않는 표현), 폐기함/폐액통 상태 | 대기 |
-| LI-RUN-04-R05 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 3-3 "Almost Full 상태 (Warning)", "Full 상태 (Error)" | 상태값과 Event 등급을 구분해 적음 (Waste Bin/Bottle Status는 Available / Almost Full / Full) | `glossary/status-values.csv` | 대기 |
-| LI-RUN-04-R06 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 2-2 "최대 수량 대비 현재 폐기 수량", 3-4 "Available·Almost Full은 카운팅, Full은 센서" | 상태값 표의 기준(적재율 70% 미만 / 70% 이상 / 100%)과 같이 적음 | `glossary/status-values.csv` 폐기함/폐액통 상태 | 대기 |
-| LI-RUN-04-R07 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 1 Chip "Default : 모든 탭이 미선택", "구동 준비" | 모든 Chip이 미선택, Run Preparation | 디스크립션, `glossary/terms.csv` | 대기 |
-| LI-RUN-04-R08 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | Full 또는 Almost Full이 있을 때 [Run Start]를 막는지 설명 없음 | 디스크립션에 넣음: Waste Bin/Bottle 상태와 관계없이 [Run Start]를 할 수 있음. Full이면 그 Waste Bin/Bottle을 쓰는 단계에 이르렀을 때 Error가 됨 | POL-SMP-007 규칙 4 | 대기 |
-| LI-RUN-P-R01 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 화면 이름 "Run Preparation Popup", IA "Run Notification" | 하나로 맞춤 | `ia/ia-screens.csv` | 대기 (확인 필요) |
-| LI-RUN-P-R02 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 경로 "LNB > RUN / Dashboard > RUN" | Run (대문자 RUN은 쓰지 않음) | `glossary/terms.csv` Run | 대기 |
-| LI-RUN-P-R03 | Run | Run Preparation Popup (LI-RUN-P) | 점검 발견 | 0 표출 항목에 3(Tray 없음 알림)이 빠짐 | 표출 항목에 Tray 없음 알림 추가 | 디스크립션 3 | 대기 |
-| LI-RUN-P-R04 | Run | Run Preparation Popup (LI-RUN-P) | 점검 발견 | 4 내용 "Loading Error. Check device status and try again." (2와 같은 문장), 화면은 "Please check the network status." | 화면 문구로 통일 | 화면 글자 | 대기 |
-| LI-RUN-P-R05 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 6 [확인] 버튼 | [OK] (화면 글자) | 화면 글자, `glossary/glossary.md` "문서 언어"(화면 항목 이름은 영어) | 대기 |
-| LI-RUN-P-R06 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 4 연결 상태 "온라인 / 오프라인" | 연결 상태 값 Connected / Disconnected와 같은 말로 쓸지 정함 | `glossary/status-values.csv` 연결 상태 | 대기 (확인 필요) |
-| LI-RUN-P-R07 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 5 "문 열림", "장비 도어 개방", "문상태가 Open" | Door, Door 열림 상태 Open / Closed | `glossary/terms.csv` Door (도어·문은 쓰지 않는 표현) | 대기 |
-| LI-RUN-P-R08 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | "Flexible Extraction(3)", "Waste bin" | Flexible Extraction (3), Waste Bin | 이름 (번호) 띄어쓰기, `glossary/terms.csv` | 대기 |
-| LI-RUN-P-R09 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | "Consumables Trolley", "트롤리", "트레이" | Consumable Trolley(화면 글자와 같게), Trolley, Tray | `glossary/terms.csv` | 대기 |
-| LI-RUN-P-R10 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 2와 Alert_001(같은 제목·문구)의 관계가 없음. Alert_001은 Run 구동 준비 중 도킹 해제 때 | 시작 전 확인(이 Popup)과 진행 중 Alert_001을 구분해 적음 | `alert/alert-catalog.csv` Alert_001 | 대기 (확인 필요) |
+| TI-CPW-02-P-R03 | Profile | Profile (Change Password) (TI-CPW-02-P) | 점검 발견 | 비밀번호 규칙 Tooltip(Case)의 제목 "Password rules", 문구 "8–64 characters are allowed" · "Letters (A-Z, a-z), numbers (0-9), and special characters are allowed" · "Case-sensitive" (마침표 없음) | Tooltip 제목 "Password Rules", 문구마다 마침표 (예: "8–64 characters are allowed."). 언어셋 LID-LOG-015 ~ 018이 이미 이 표기 | Common UX 4장 공통 글자 규칙 (원인 TI-LOG-01-P · LI-LOG-01-P, 작업 기록 20261127-정다예-login) | 대기 |
+| LI-RUN-01-R01 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | 0 진입 방법 "[RUN] 버튼", "Run Status > [RUN]" | [Run], 화면 이름 확인 (Test Status 메뉴인지) | `glossary/terms.csv` Run, `ia/ia-screens.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-01-R02 | Run | Run Preparation (LI-RUN-01) | 점검 발견 | 1 "Step 2와 Step 3는 비활성화" (단계는 4개, Check Test Protocol을 쓰면 5개) | 현재 단계 외 모든 단계 비활성 | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-01-R03 | Run | Run Preparation (LI-RUN-01) | 다른 화면 파급 | 7 [Next] → LI-RUN-02 | Check Test Protocol 단계가 보일 때는 LI-RUN-02-01로 이동 (LI-RUN-02-01 0 노출 조건) | LI-RUN-02-01 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-01-R04 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | 화면 이름 "Run Preparation"(5개 단계 화면 모두 같음), 단계 이름 "Check samples", IA "Check Run Samples" | 단계별 화면 이름을 IA와 맞춤 | `ia/ia-screens.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-01-R05 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | "구동 준비", "검체", "샘플" | Run Preparation, Sample | `glossary/terms.csv` (구동·검체·샘플은 쓰지 않는 표현) | 작업 중 (20261130-정다예-run) |
+| LI-RUN-01-R06 | Run | Run Preparation (LI-RUN-01) | 기준 자료 변경 | 0 "Sample 정보 로드 불가 시 Alert_001". 카탈로그의 Alert_001 조건은 "Run 구동 준비 중 Trolley 도킹 해제 및 응급 서랍 장착 해제 시" | 카탈로그 조건 문장으로 통일 | `alert/alert-catalog.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R01 | Run | Run Preparation (LI-RUN-02-01) | 기준 자료 변경 | CID LI-RUN-02-01은 Check Consumables(LI-RUN-02)의 하위처럼 보이고 IA 순서도 Check Consumables 다음이나, 화면은 Step 2 (Check Consumables 앞) | CID · IA 순서는 그대로 두고 단계 순서는 디스크립션에만 적음 (2026-11-30 정다예 답) | `ia/ia-screens.csv`, 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R02 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 1 "Step 3, Step 4은 비활성화" (단계는 5개) | Step 3 ~ Step 5 비활성 | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R03 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 3 Extraction Protocol에 "선택(Default)" 항목이 없음 (2에는 있음) | 2와 같이 Applied Protocol 선택 상태를 적음 | 디스크립션 2 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R04 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 2-1 "Modified by", 3-1 "Modified ID" | Modified by (화면 글자) | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R05 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | 2-1 "사용자가 Protocol 시 입력한" | 사용자가 Protocol 생성 시 입력한 (빠진 말로 보임) | 디스크립션 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R06 | Run | Run Preparation (LI-RUN-02-01) | 점검 발견 | Protocol Name "Seegene Protocol", 디스크립션 "SG Protocol", 화면 배지 "SG protocol" | SG protocol (POL-TST-006, 언어셋 LID-STN-013, 2026-11-30 정다예 답) | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R07 | Run | Run Preparation (LI-RUN-02-01) | 기준 자료 변경 | 고른 Protocol이 이번 Run에만 쓰이는지, Protocol Setting의 Applied도 바뀌는지 없음 | 디스크립션에 넣음: 여기서 고른 Protocol은 이번 Run에만 쓰이고, Protocol Setting의 Applied Protocol은 바뀌지 않음 | POL-SMP-007 규칙 5 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-01-R08 | Run | Run Preparation (LI-RUN-02-01) | 기준 자료 변경 | 2-2 "into the trolley" | Trolley 표기 확인 (문장 안 소문자) | `glossary/terms.csv` Trolley | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R01 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 3-7 [Item details] → "LI-RUN-03-P" | LI-IVT-03-T-P (IA에서 Run > Check Consumables의 Item details) | `ia/ia-screens.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R02 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 1 "sufficient" | Sufficient | `glossary/status-values.csv` 재고 상태 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R03 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 5 Tooltip Status "Low(partial shortage), Insufficient(no stock)" | 재고 상태 정의와 맞춤: Low = 필요 수량 미만이나 장비 가동 가능, Insufficient = 부족하여 가동 중단 | `glossary/status-values.csv` 재고 상태 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R04 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | 7 [Previous] → LI-RUN-01 | Check Test Protocol 단계가 보일 때는 LI-RUN-02-01 | LI-RUN-02-01 노출 조건 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R05 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | 2-2·3-5 "차감되지 않는며", "단,장비" | 차감되지 않으며, 단, 장비 | 오타 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R06 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | 2-2 "소모품/시약 표기 방식"과 2-3 "소모품 표기 방식", "RUN" | 소모품 표기 방식으로 통일, Run | `glossary/terms.csv` Run | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R07 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | "11 rack", "300 μL Tip Storage(1)" | 11 racks, 300 μL Tip Storage (1) | 복수형, 이름 (번호) 띄어쓰기 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R08 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | "소모품", "구동 준비" | Consumable, Run Preparation | `glossary/terms.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R09 | Run | Run Preparation (LI-RUN-02) | 점검 발견 | 1 Chip "Default : 모든 탭이 미선택" | 모든 Chip이 미선택 | 디스크립션 (Chip을 탭이라 부름) | 작업 중 (20261130-정다예-run) |
+| LI-RUN-02-R10 | Run | Run Preparation (LI-RUN-02) | 기준 자료 변경 | Consumable이 Insufficient·Low일 때 [Run Start]가 되는지 설명 없음 | 디스크립션에 넣음: 재고 상태와 관계없이 다음 단계로 넘어가 [Run Start]를 할 수 있음. 없는 Consumable은 그것을 쓰는 단계에 이르렀을 때 Error가 됨 | POL-SMP-007 규칙 4 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R01 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 3-6 [Item details] → "LI-RUN-03-P" | LI-IVT-04-T-P (IA에서 Run > Check Reagents의 Item details) | `ia/ia-screens.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R02 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | Reagent에 재고 상태(Insufficient / Low / Sufficient)를 씀 | 디스크립션에 넣음: Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient)를 씀 | `glossary/status-values.csv 재고 상태`, POL-INV-003 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R03 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 1 "sufficient", 화면 "#Nucleic acid extraction", 2-1 "nucleic acid extraction" | Sufficient, Nucleic Acid Extraction | `glossary/status-values.csv`, `glossary/terms.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R04 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 수량 단위가 화면 "rxns", 디스크립션 "반응 수T"·"T", 3-5 예시는 "개" | 하나로 통일 | 화면 글자, 디스크립션 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R05 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 3-3 "유효기간" | Expiration Date | `glossary/terms.csv` (유효기간은 쓰지 않는 표현) | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R06 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 3-3 아래에 번호 없는 "Capacity" 설명 ("해당 화면설계에 없으나") | 번호를 따로 두고 Case1 프레임 참조 | 디스크립션, LI-RUN-03/Case1 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R07 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 5 "Capacit" | Capacity | 오타 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R08 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 5 Tooltip Status "Low(partial shortage), Insufficient(no stock)" | LI-RUN-02 반영 대기 목록 3과 같이 | `glossary/status-values.csv` 재고 상태 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R09 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 2-3·3-4 "소모품", "차감되지 않는며", "단,장비", "RUN" | 시약(Reagent), 차감되지 않으며, 단, 장비, Run | 오타, `glossary/terms.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R10 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 2-1 PCR Reagent 목록이 화면 카드에 없음 (예시에는 Pretreatment Reagents와 Kit 2개만) | 화면 예시 글자에 PCR 카드 추가 여부 확인 | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R11 | Run | Run Preparation (LI-RUN-03) | 점검 발견 | 1 Chip "Default : 모든 탭이 미선택" | 모든 Chip이 미선택 | 디스크립션 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R12 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | Reagent가 Insufficient·Low이거나 Expiration Date가 지났을 때 [Run Start]가 되는지 설명 없음 | 디스크립션에 넣음: 재고 상태와 Expiration Date와 관계없이 다음 단계로 넘어가 [Run Start]를 할 수 있음. 없는 Reagent는 그것을 쓰는 단계에 이르렀을 때 Error가 됨 | POL-SMP-007 규칙 3·4 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-03-R13 | Run | Run Preparation (LI-RUN-03) | 기준 자료 변경 | 3-3 만료 Reagent 안내 "Expired reagents are discarded or returned unused, depending on the instrument." | 문구는 정책과 맞으므로 유지: Dx 시스템은 폐기, Prep 시스템은 쓰지 않고 Trolley로 반환 | POL-INV-004 규칙 4, POL-SMP-007 규칙 3 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R01 | Run | Run Preparation (LI-RUN-04) | 점검 발견 | 0 "[Step 4/4] Run 실행을 위한 시약 정보 확인 화면" (LI-RUN-03에서 복사) | Waste Bin/Bottle 상태 확인 화면 | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R02 | Run | Run Preparation (LI-RUN-04) | 점검 발견 | 3-3 예외 케이스 "[3-6]" (3-6 없음) | 지움 또는 맞는 번호 | 디스크립션 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R03 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | "PlateSealing (1)" | Plate Sealing (1) | `glossary/modules.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R04 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 단계 이름 "Check waste bin/bottle", 디스크립션 "폐기함", "폐기물함", "폐기물 함", "Waste Bin" (Liquid Waste Bottle 포함 여부 불분명) | Waste Bin/Bottle로 통일 | `glossary/terms.csv` Waste Bin (폐기물함은 쓰지 않는 표현), 폐기함/폐액통 상태 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R05 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 3-3 "Almost Full 상태 (Warning)", "Full 상태 (Error)" | 상태값과 Event 등급을 구분해 적음 (Waste Bin/Bottle Status는 Available / Almost Full / Full) | `glossary/status-values.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R06 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 2-2 "최대 수량 대비 현재 폐기 수량", 3-4 "Available·Almost Full은 카운팅, Full은 센서" | 상태값 표의 기준(적재율 70% 미만 / 70% 이상 / 100%)과 같이 적음 | `glossary/status-values.csv` 폐기함/폐액통 상태 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R07 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | 1 Chip "Default : 모든 탭이 미선택", "구동 준비" | 모든 Chip이 미선택, Run Preparation | 디스크립션, `glossary/terms.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-04-R08 | Run | Run Preparation (LI-RUN-04) | 기준 자료 변경 | Full 또는 Almost Full이 있을 때 [Run Start]를 막는지 설명 없음 | 디스크립션에 넣음: Waste Bin/Bottle 상태와 관계없이 [Run Start]를 할 수 있음. Full이면 그 Waste Bin/Bottle을 쓰는 단계에 이르렀을 때 Error가 됨 | POL-SMP-007 규칙 4 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R01 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 화면 이름 "Run Preparation Popup", IA "Run Notification" | Run Notification (IA 이름, 2026-11-30 정다예 답) | `ia/ia-screens.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R02 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 경로 "LNB > RUN / Dashboard > RUN" | Run (대문자 RUN은 쓰지 않음) | `glossary/terms.csv` Run | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R03 | Run | Run Preparation Popup (LI-RUN-P) | 점검 발견 | 0 표출 항목에 3(Tray 없음 알림)이 빠짐 | 표출 항목에 Tray 없음 알림 추가 | 디스크립션 3 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R04 | Run | Run Preparation Popup (LI-RUN-P) | 점검 발견 | 4 내용 "Loading Error. Check device status and try again." (2와 같은 문장), 화면은 "Please check the network status." | 화면 문구로 통일 | 화면 글자 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R05 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 6 [확인] 버튼 | [OK] (화면 글자) | 화면 글자, `glossary/glossary.md` "문서 언어"(화면 항목 이름은 영어) | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R06 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 4 연결 상태 "온라인 / 오프라인" | 연결 상태 값 Connected / Disconnected와 같은 말로 쓸지 정함 | `glossary/status-values.csv` 연결 상태 | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R07 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 5 "문 열림", "장비 도어 개방", "문상태가 Open" | Door, Door 열림 상태 Open / Closed | `glossary/terms.csv` Door (도어·문은 쓰지 않는 표현) | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R08 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | "Flexible Extraction(3)", "Waste bin" | Flexible Extraction (3), Waste Bin | 이름 (번호) 띄어쓰기, `glossary/terms.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R09 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | "Consumables Trolley", "트롤리", "트레이" | Consumable Trolley(화면 글자와 같게), Trolley, Tray | `glossary/terms.csv` | 작업 중 (20261130-정다예-run) |
+| LI-RUN-P-R10 | Run | Run Preparation Popup (LI-RUN-P) | 기준 자료 변경 | 2와 Alert_001(같은 제목·문구)의 관계가 없음. Alert_001은 Run 구동 준비 중 도킹 해제 때 | 시작 전 확인(이 Popup)과 진행 중 Alert_001을 구분해 적음 | `alert/alert-catalog.csv` Alert_001 | 작업 중 (20261130-정다예-run) |
 | LI-SPT-01-01-R01 | Sample Tracking | Samples Details (LI-SPT-01-01) | 다른 화면 파급 | 4 Sample Location 항목 "Trolley ID" (T-IOS는 Trolley Name). IA는 짝 화면 동일 | 하나로 정함 | TI-SPT-01-01 4 | 대기 (확인 필요) |
 | LI-SPT-01-01-R02 | Sample Tracking | Samples Details (LI-SPT-01-01) | 다른 화면 파급 | 4 Socket ID, Socket Position 설명 없음 | T-IOS 원문과 맞춤 | TI-SPT-01-01 4 | 대기 |
 | LI-SPT-01-01-R03 | Sample Tracking | Samples Details (LI-SPT-01-01) | 기준 자료 변경 | 화면 이름 "Samples Details", 디스크립션 "Sample Details" | IA 기준 이름 하나로 | `ia/ia-screens.csv` | 대기 |
@@ -797,6 +627,7 @@
 | TI-SPT-01-R07 | Sample Tracking | Samples (TI-SPT-01) | 기준 자료 변경 | 2-1 Progress "상태 값 : COMM-4-a" (Progress는 단계 진행 표시) | 단계 표시 기준을 검사 단계(`glossary/test-stages.csv`)로 | `glossary/test-stages.csv` | 대기 |
 | TI-SPT-01-R08 | Sample Tracking | Samples (TI-SPT-01) | 기준 자료 변경 | 1-2 Product 목록이 11개로 고정 | 검사 항목 목록 기준 확인 | `glossary/test-items.csv` | 대기 (확인 필요) |
 | TI-SPT-01-R09 | Sample Tracking | Samples (TI-SPT-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-SPT-01-R10 | Sample Tracking | Samples (TI-SPT-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-SPT-02-01-R01 | Sample Tracking | 96-DWP Details (TI-SPT-02-01) | 기준 자료 변경 | 화면 이름 "96-DWP Details", 경로 "Sample Tracking > 96-DWP" | IA 기준 (96-DWP > Details) | `ia/ia-screens.csv` | 대기 |
 | TI-SPT-02-01-R02 | Sample Tracking | 96-DWP Details (TI-SPT-02-01) | 점검 발견 | 2-1 [Select All]이 디스크립션에 있는데 화면 글자에는 [Reset]만 보임 | 화면에 버튼이 있는지 확인 | 화면 글자 | 대기 (확인 필요) |
 | TI-SPT-02-01-R03 | Sample Tracking | 96-DWP Details (TI-SPT-02-01) | 점검 발견 | 2-2 "비선택Unselected", 3 "Sample가" | Unselected, Sample이 | 오타 | 대기 |
@@ -810,6 +641,7 @@
 | TI-SPT-02-R05 | Sample Tracking | 96-DWP (TI-SPT-02) | 기준 자료 변경 | IA 경로 "96 DWP", 화면 "96-DWP" | 96-DWP | `glossary/terms.csv` DWP | 대기 |
 | TI-SPT-02-R06 | Sample Tracking | 96-DWP (TI-SPT-02) | 기준 자료 변경 | 2-1 "Sample Pre-treatment 모듈", "PCR Setup 모듈", Progress "상태 값 : COMM-4-a" | Module 표준어, 단계 표시는 검사 단계 기준 | `glossary/terms.csv`, `glossary/test-stages.csv` | 대기 |
 | TI-SPT-02-R07 | Sample Tracking | 96-DWP (TI-SPT-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-SPT-02-R08 | Sample Tracking | 96-DWP (TI-SPT-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-SPT-03-01-R01 | Sample Tracking | PCR Plate Details (TI-SPT-03-01) | 점검 발견 | 1 "TI-SPT-02-01/Case → Case 1", 3-1 "TI-SPT-02-01/Case → Case 3" (Case 3은 TI-SPT-03-01/Case에만 있음) | TI-SPT-03-01/Case | 케이스 프레임 | 대기 |
 | TI-SPT-03-01-R02 | Sample Tracking | PCR Plate Details (TI-SPT-03-01) | 기준 자료 변경 | 화면 이름 "PCR Plate Details", 경로 "Sample Tracking > PCR Plate" | IA 기준 (PCR Plate > Details) | `ia/ia-screens.csv` | 대기 |
 | TI-SPT-03-01-R03 | Sample Tracking | PCR Plate Details (TI-SPT-03-01) | 기준 자료 변경 | 2-2 검사 항목 범례가 10개로 고정 | Plate에서 검사한 항목만 보이는지, 목록 기준 확인 | `glossary/test-items.csv` | 대기 (확인 필요) |
@@ -824,20 +656,15 @@
 | TI-SPT-03-R04 | Sample Tracking | PCR Plate (TI-SPT-03) | 기준 자료 변경 | 3 [Export]: T-IOS는 엑셀파일, L-IOS는 .CVS·COMM-5-j(4/4). IA는 짝 화면 동일 | 파일 형식은 T-IOS·L-IOS 모두 .csv. 저장 방법만 다름: T-IOS는 OS 파일 탐색기, L-IOS는 경로 저장·USB 저장 Popup (COMM-5-j(4/4)) | POL-COM-006 규칙 1·3·4 | 대기 |
 | TI-SPT-03-R05 | Sample Tracking | PCR Plate (TI-SPT-03) | 점검 발견 | 1-3 Default "Start Date/Time"과 목록 "Start Date" 표기 다름, 2-1 "모듈" | TI-SPT-02 반영 대기 목록 3·6과 같이 | 디스크립션 | 대기 |
 | TI-SPT-03-R06 | Sample Tracking | PCR Plate (TI-SPT-03) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-SPT-03-R07 | Sample Tracking | PCR Plate (TI-SPT-03) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | LI-STN-01-02-R01 | Setting | Extraction Module Usage Setting (LI-STN-01-02) | 기준 자료 변경 | 검사 항목 "RP1A", "Allplex_HPV28" | 검사 항목 UI 표기 | `glossary/test-items.csv` | 대기 |
 | LI-STN-01-04-R01 | Setting | Analyze Breakpoint (LI-STN-01-04) | 점검 발견 | 오른쪽 패널 CID 칸 "LI-STN-01" | LI-STN-01-04 | Figma 프레임 이름 | 대기 |
 | LI-STN-01-R01 | Setting | Policy Setting (LI-STN-01) | 기준 자료 변경 | 3 Analyze Breakpoint → "LI-STN-01-03" | LI-STN-01-04 (IA) | `ia/ia-screens.csv` | 대기 |
 | LI-STN-01-R02 | Setting | Policy Setting (LI-STN-01) | 기준 자료 변경 | Cost Setting 항목이 L-IOS 화면에도 보임 | Cost Setting은 T-IOS만 (POL-TST-001) | 8월 정책서 Policy 공통 정책 | 대기 |
-| LI-STN-02-R01 | Setting | System Setting (LI-STN-02) | 점검 발견 | 0 "데이터 백업, 복구"와 4~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | Figma 취소선, 버전 메모 v2.1.03 | 대기 |
-| LI-STN-02-R02 | Setting | System Setting (LI-STN-02) | 점검 발견 | Languge, Cureca, Patial Running | Language, CURECA, Partial Running | 오타 | 대기 |
-| LI-STN-02-R03 | Setting | System Setting (LI-STN-02) | 기준 자료 변경 | Session Timeout 기본 On/Off, 적용 장비 상태 조건이 없음 | 기본 Off, 장비 통합 상태가 Ready·Not Initialized일 때만 적용 | POL-ACC-008 | 대기 |
-| LI-STN-02-R05 | Setting | System Setting (LI-STN-02) | 점검 발견 | 단위 "분" (한국어) | 영어 표기 | `old-rules/language-set.md` | 대기 |
-| LI-STN-02-R09 | Setting | System Setting (LI-STN-02) | 기준 자료 변경 | 6-2 [Export] "전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장" | 디스크립션에는 고른 기간의 Log를 내려받는다고만 적음. 파일 형식·구성은 정하지 않음 (Service User Type이 장비 파악에 쓰는 자료, 개발에서 묶어 내보냄) | POL-SYS-004 규칙 2 | 대기 |
-| LI-STN-02-R10 | Setting | System Setting (LI-STN-02) | 기준 자료 변경 | 1 Language "현재 기준, English만 제공" | 디스크립션에 넣음: 7개 언어(영어, 한국어, 독일어, 포르투갈어, 스페인어, 이탈리아어, 프랑스어) 중 선택, 기본 English. 화면 예시 글자도 Language 목록에 7개 언어 | POL-COM-004 (2026-11-04 7개 언어 정정), 짝 TI-STN-02-R10 | 대기 |
-| LI-STN-03-01-02-01-R01 | Setting | Protocol Details (LI-STN-03-01-02-01) | 기준 자료 변경 | 오른쪽 패널 CID 칸 "LI-STN-03-01-02" | LI-STN-03-01-02-01 | IA | 대기 |
-| LI-STN-03-01-02-R01 | Setting | Pre-Treatment Protocol Setting (LI-STN-03-01-02) | 기준 자료 변경 | 오른쪽 패널 CID 칸 "LI-STN-03-01-01", 상세 이동 "[LI-STN-03-01-02]" | LI-STN-03-01-02, 상세는 LI-STN-03-01-02-01 | IA | 대기 |
-| LI-STN-03-01-R01 | Setting | Pre-Treatment Protocol (LI-STN-03-01) | 기준 자료 변경 | 상세 이동 "[LI-STN-03-01-01]", 5-2 Usage "[TI-STN-03-01-01] 화면에서" | LI-STN-03-01-02 (IA), T-IOS에서 설정한 값 | IA | 대기 |
-| LI-STN-03-02-02-R01 | Setting | Extraction Protocol Setting (LI-STN-03-02-02) | 기준 자료 변경 | 오른쪽 패널 CID 칸 "LI-STN-03-02-01", 1 "[TI-STN-03-01]" | LI-STN-03-02-02, LI-STN-03-02 | IA | 대기 |
+| LI-STN-03-01-02-01-R01 | Setting | Protocol Details (LI-STN-03-01-02-01) | 기준 자료 변경 | 오른쪽 패널 CID 칸 "LI-STN-03-01-02" | LI-STN-03-01-02-01 | IA | 작업 중 (20261201-하승현-protocol-setting) |
+| LI-STN-03-01-02-R01 | Setting | Pre-Treatment Protocol Setting (LI-STN-03-01-02) | 기준 자료 변경 | 오른쪽 패널 CID 칸 "LI-STN-03-01-01", 상세 이동 "[LI-STN-03-01-02]" | LI-STN-03-01-02, 상세는 LI-STN-03-01-02-01 | IA | 작업 중 (20261201-하승현-protocol-setting) |
+| LI-STN-03-01-R01 | Setting | Pre-Treatment Protocol (LI-STN-03-01) | 기준 자료 변경 | 상세 이동 "[LI-STN-03-01-01]", 5-2 Usage "[TI-STN-03-01-01] 화면에서" | #4-5 상세 이동 LI-STN-03-01-02 (IA), #4-2 Usage `T-IOS [TI-STN-03-01-01] 화면에서 [Apply] 선택 & 저장한 경우, 노출` (2026-12-01 하승현 답 Q14 · Q15) | IA | 작업 중 (20261201-하승현-protocol-setting) |
+| LI-STN-03-02-02-R01 | Setting | Extraction Protocol Setting (LI-STN-03-02-02) | 기준 자료 변경 | 오른쪽 패널 CID 칸 "LI-STN-03-02-01", 1 "[TI-STN-03-01]" | LI-STN-03-02-02, LI-STN-03-02 | IA | 작업 중 (20261201-하승현-protocol-setting) |
 | TI-STN-01-01-R01 | Setting | Cost Setting (TI-STN-01-01) | 기준 자료 변경 | 300 ㎕ Tip, 1,000 ㎕ Tip | 300 μL Tip, 1000 μL Tip | `glossary/glossary.md` Tip 용량 표기 | 대기 |
 | TI-STN-01-01-R02 | Setting | Cost Setting (TI-STN-01-01) | 기준 자료 변경 | Quantity "24 ea/rack" 등 | Consumable 수량 표기 규칙 `{수량} ea ({n} {단위})` | Common UX COMM-4-b | 대기 |
 | TI-STN-01-01-R03 | Setting | Cost Setting (TI-STN-01-01) | 점검 발견 | Reagents 탭 설명이 없음 (버전 메모 v2.1.14 "시약 목록 Assay pack에 따른 정렬") | Reagents 탭 정의 추가 | Figma 버전 메모 | 대기 |
@@ -853,55 +680,40 @@
 | TI-STN-01-R04 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 6-2 Allow Protocol Changes Before Test의 뜻이 디스크립션에 없음 | Run 준비의 Check Test Protocol 단계 표시 여부임을 디스크립션에 넣음 | POL-TST-001 규칙 8 | 대기 |
 | TI-STN-01-R05 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 7·8 "Service 계정" | User Type이 Service일 때만 (POL-ACC-001) | `glossary/terms.csv` | 대기 |
 | TI-STN-01-R06 | Setting | Policy Setting (TI-STN-01) | 점검 발견 | 작성자 "BREX", Ver 2.0이나 버전 메모 v2.1.14 있음 | 화면 정보 Ver를 최신으로 | Figma | 대기 |
-| TI-STN-02-R01 | Setting | System Setting (TI-STN-02) | 점검 발견 | 0 "데이터 백업, 복구"와 3~5-1 설명이 남아 있음 | 3~5(또는 4~5)는 취소선으로 이미 제거됨. 0의 "데이터 백업, 복구" 문구만 정리 | Figma 취소선, 버전 메모 v2.1.03 | 대기 |
-| TI-STN-02-R02 | Setting | System Setting (TI-STN-02) | 기준 자료 변경 | Languge, Seting, Cureca, Patial Running | Language, Setting, CURECA, Partial Running | 오타, `glossary/terms.csv` | 대기 |
-| TI-STN-02-R03 | Setting | System Setting (TI-STN-02) | 기준 자료 변경 | Session Timeout 기본 On/Off가 없음, Ready·Not Initialized일 때만 적용한다는 조건이 없음 | 기본 Off, 장비 통합 상태가 Ready·Not Initialized일 때만 적용 | POL-ACC-008 | 대기 |
-| TI-STN-02-R04 | Setting | System Setting (TI-STN-02) | 점검 발견 | "Automatically locks the system after a period of inactivity." (디스크립션은 자동 로그아웃) | 로그아웃 뜻으로 문구 정리 | 디스크립션 2 | 대기 |
-| TI-STN-02-R06 | Setting | System Setting (TI-STN-02) | 점검 발견 | 단위 "분" (한국어) | min 등 영어 표기 | `old-rules/language-set.md` | 대기 |
-| TI-STN-02-R07 | Setting | System Setting (TI-STN-02) | 점검 발견 | 6-2 "L only ... USB 저장 팝업" (T-IOS 화면에 L-IOS 동작) | T-IOS 동작만 남김 | 디스크립션 | 대기 |
-| TI-STN-02-R09 | Setting | System Setting (TI-STN-02) | 기준 자료 변경 | 6-2 [Export] "전체 로그를 하나의 파일로 Packaging 하여 지정된 폴더 경로에 저장" | 디스크립션에는 고른 기간의 Log를 내려받는다고만 적음. 파일 형식·구성은 정하지 않음 (Service User Type이 장비 파악에 쓰는 자료, 개발에서 묶어 내보냄) | POL-SYS-004 규칙 2 | 대기 |
-| TI-STN-02-R10 | Setting | System Setting (TI-STN-02) | 기준 자료 변경 | 1 Language "현재 기준, English만 제공" | 디스크립션에 넣음: 7개 언어(영어, 한국어, 독일어, 포르투갈어, 스페인어, 이탈리아어, 프랑스어) 중 선택, 기본 English. 화면 예시 글자도 Language 목록에 7개 언어 | POL-COM-004 (2026-11-04 7개 언어 정정), 짝 LI-STN-02-R10 | 대기 |
-| TI-STN-03-01-01-R01 | Setting | Pre-Treatment Protocol Modify (TI-STN-03-01-01) | 기준 자료 변경 | [Delete] → Confirm_009 (System Setting에서는 Confirm_009가 로컬 드라이브 경고) | Confirm_009는 "Local Storage Detected"(로컬 드라이브 경고)라 삭제 확인에 맞지 않음. 삭제 확인 알럿 ID로 바꿈 | `alert/alert-catalog.csv` | 대기 |
-| TI-STN-03-01-01-R02 | Setting | Pre-Treatment Protocol Modify (TI-STN-03-01-01) | 기준 자료 변경 | SG protocol 삭제·이름 변경 불가가 디스크립션에 없음 | POL-TST-006 참조 | 8월 정책서 | 대기 |
-| TI-STN-03-01-02-01-M-R01 | Setting | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | 기준 자료 변경 | Process 최대 개수 "N개 (수정 필요)" | 최대 개수 정의 | 헌법 8조 | 대기 (확인 필요) |
-| TI-STN-03-01-02-01-M-R02 | Setting | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | 점검 발견 | [∧] "한 단계 위(Index + 1)", [∨] "한 단계 아래(Index - 1)" (번호 방향 반대) | Index 방향 정리 | 디스크립션 | 대기 |
-| TI-STN-03-01-02-01-M-R03 | Setting | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | 기준 자료 변경 | [Delete] → Confirm_009 | Confirm_009는 "Local Storage Detected"(로컬 드라이브 경고)라 삭제 확인에 맞지 않음. 삭제 확인 알럿 ID로 바꿈 | `alert/alert-catalog.csv` | 대기 |
-| TI-STN-03-01-02-01-V-R01 | Setting | Protocol Details (View) (TI-STN-03-01-02-01-V) | 점검 발견 | "Time (min)"에 "1,000 sec" | 단위 통일 | 화면 글자 | 대기 |
-| TI-STN-03-01-02-R01 | Setting | Pre-Treatment Protocol Setting (TI-STN-03-01-02) | 기준 자료 변경 | Sample Type 10개 (Swab, Aspirate, BAL, Cellpreserv가 없음) | 검체 타입 14개 전체로: Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen | `glossary/sample-types.csv`, 2026-11-02 사용자 확인 (T6) | 대기 |
-| TI-STN-03-01-R01 | Setting | Pre-Treatment Protocol (TI-STN-03-01) | 기준 자료 변경 | Protocol을 바꿀 수 있는 상태 조건이 디스크립션에 없음 | 디스크립션에 넣음: 장비 통합 상태가 Not Initialized 또는 Ready일 때만 추가·복사·수정·삭제 가능, 그 밖의 상태에서는 [Edit]·[Copy]·[Modify] 비활성 | POL-TST-006 규칙 3 | 대기 |
-| TI-STN-03-01-R02 | Setting | Pre-Treatment Protocol (TI-STN-03-01) | 다른 화면 파급 | Items 최대 개수가 없음 (Extraction Protocol은 최대 25개) | 최대 개수 확인 | TI-STN-03-02 3 | 대기 (확인 필요) |
-| TI-STN-03-01-R03 | Setting | Pre-Treatment Protocol (TI-STN-03-01) | 점검 발견 | 출력 형식 "yyyy-mm-dd hh-mm-ss" | YYYY-MM-DD hh:mm:ss (다른 화면과 같게) | 디스크립션 | 대기 |
-| TI-STN-03-01-R04 | Setting | Pre-Treatment Protocol (TI-STN-03-01) | 점검 발견 | Tap, Pagenation | Tab, Pagination | 오타 | 대기 |
-| TI-STN-03-02-02-M-R01 | Setting | Extraction Protocol Setting (Modify) (TI-STN-03-02-02-M) | 기준 자료 변경 | Plate 배치 고정, Plate 8 Spin Tip 전용이 디스크립션에 없음 | 디스크립션에 넣음: Plate 1 LB, 2 WB1, 3 WB2, 4 MB, 5 Not Used, 6 EB, 7 Not Used, 8 Tip으로 고정, 사용자가 바꿀 수 없음. 화면 예시의 "Not use"는 Not Used로 | POL-TST-007 | 대기 |
-| TI-STN-03-02-02-V-R01 | Setting | Extraction Protocol Setting (View) (TI-STN-03-02-02-V) | 기준 자료 변경 | 1 "[TI-STN-03-01] 화면에서 선택한" | TI-STN-03-02 | IA | 대기 |
-| TI-STN-03-02-R01 | Setting | Extraction Protocol (TI-STN-03-02) | 기준 자료 변경 | 4 [Edit] → "[TI-STN-03-01-01]" | TI-STN-03-02-01 | IA | 대기 |
-| TI-STN-04-01-T-R01 | Setting | Interface Configuration (TI-STN-04-01-T) | 점검 발견 | 0에 "Default: All / 데이터: All, Error, Warning" (다른 화면에서 복사된 것으로 보임) | 지움 | 디스크립션 | 대기 |
-| TI-STN-04-01-T-R02 | Setting | Interface Configuration (TI-STN-04-01-T) | 점검 발견 | 번호 4가 두 번 (T-IOS Network, LIS Network), 3-1 없음 | 번호 정리 | 디스크립션 | 대기 |
-| TI-STN-04-01-T-R03 | Setting | Interface Configuration (TI-STN-04-01-T) | 점검 발견 | 화면 예시는 Push Mode 선택, 디스크립션 기본값은 Query Mode | 기본 상태 화면을 기본값과 맞춤 | 디스크립션 3 | 대기 |
-| TI-STN-04-01-T-R04 | Setting | Interface Configuration (TI-STN-04-01-T) | 기준 자료 변경 | CURECA가 여러 대일 때(TI-ADS) LIS 설정이 장비마다인지 화면에 없음 | 디스크립션에 넣음: LIS 설정은 상단에서 고른 CURECA마다 | POL-SYS-001 규칙 7, POL-COM-005 | 대기 |
-| TI-STN-04-02-T-R01 | Setting | Code Mapping (TI-STN-04-02-T) | 기준 자료 변경 | Sample Type 이름 예시 (Aspirate, Cary-blair, Cellpreserv 등) | `glossary/sample-types.csv`의 UI 표기와 맞춤 | `glossary/sample-types.csv` | 대기 |
-| TI-STN-04-02-T-R02 | Setting | Code Mapping (TI-STN-04-02-T) | 점검 발견 | 4 Done·Enter로 "입력값 저장 처리"와 5 [Save]로 최종 저장이 섞임 | 행 단위 확정과 [Save] 저장을 구분해 씀 | 디스크립션 | 대기 |
+| TI-STN-03-01-01-R01 | Setting | Pre-Treatment Protocol Modify (TI-STN-03-01-01) | 기준 자료 변경 | [Delete] → Confirm_009 (System Setting에서는 Confirm_009가 로컬 드라이브 경고) | 새 삭제 확인 Confirm 번호 (3단계에서 카탈로그에 새 줄, 2026-12-01 하승현 답 Q5) | `alert/alert-catalog.csv` | 작업 중 (20261201-하승현-protocol-setting) |
+| TI-STN-03-01-01-R02 | Setting | Pre-Treatment Protocol Modify (TI-STN-03-01-01) | 기준 자료 변경 | SG protocol 삭제·이름 변경 불가가 디스크립션에 없음 | #2 SG protocol 행 체크박스 비활성 (선택 불가), #3-1 SG protocol은 이름을 입력 필드 없이 글로 노출 (수정 불가). 다른 행과 [Apply]는 그대로, TI-STN-03-02-01도 같음 (POL-TST-006 규칙 2, 2026-12-01 하승현 답 Q19 안 1) | 8월 정책서 | 작업 중 (20261201-하승현-protocol-setting) |
+| TI-STN-03-01-02-01-M-R01 | Setting | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | 기준 자료 변경 | Process 최대 개수 "N개 (수정 필요)" | 최대 개수 정의 | 헌법 8조 | 작업 중 (20261201-하승현-protocol-setting) |
+| TI-STN-03-01-02-01-M-R02 | Setting | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | 점검 발견 | [∧] "한 단계 위(Index + 1)", [∨] "한 단계 아래(Index - 1)" (번호 방향 반대) | [∧] 한 단계 위(No. - 1) 이동, [∨] 한 단계 아래(No. + 1) 이동 (2026-12-01 하승현 답 Q4 안 1) | 디스크립션 | 작업 중 (20261201-하승현-protocol-setting) |
+| TI-STN-03-01-02-01-M-R03 | Setting | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | 기준 자료 변경 | [Delete] → Confirm_009 | 새 삭제 확인 Confirm 번호 (3단계에서 카탈로그에 새 줄, 2026-12-01 하승현 답 Q5) | `alert/alert-catalog.csv` | 작업 중 (20261201-하승현-protocol-setting) |
+| TI-STN-03-01-02-R01 | Setting | Pre-Treatment Protocol Setting (TI-STN-03-01-02) | 기준 자료 변경 | Sample Type 10개 (Swab, Aspirate, BAL, Cellpreserv가 없음) | 검체 타입 14개 전체로: Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen | `glossary/sample-types.csv`, 2026-11-02 사용자 확인 (T6) | 작업 중 (20261201-하승현-protocol-setting) |
+| TI-STN-03-01-R01 | Setting | Pre-Treatment Protocol (TI-STN-03-01) | 기준 자료 변경 | Protocol을 바꿀 수 있는 상태 조건이 디스크립션에 없음 | 디스크립션에 넣음: 장비 통합 상태가 Not Initialized 또는 Ready일 때만 추가·복사·수정·삭제 가능, 그 밖의 상태(Running, Partial Running, Stopping, Paused, Error, Initializing)에서는 비활성 — TI-STN-03-01 #4 [Edit] · #5-5 [Copy], TI-STN-03-02 [Edit] · [Copy], TI-STN-03-01-02-01-V #2 [Modify], TI-STN-03-02-02-V #4 [Modify] (2026-12-01 하승현 답 Q18 "반영 · [Modify]까지") | POL-TST-006 규칙 3 | 작업 중 (20261201-하승현-protocol-setting) |
+| TI-STN-03-01-R02 | Setting | Pre-Treatment Protocol (TI-STN-03-01) | 다른 화면 파급 | Items 최대 개수가 없음 (Extraction Protocol은 최대 25개) | 최대 개수 확인 | TI-STN-03-02 3 | 작업 중 (20261201-하승현-protocol-setting) |
+| TI-STN-03-01-R03 | Setting | Pre-Treatment Protocol (TI-STN-03-01) | 점검 발견 | 출력 형식 "yyyy-mm-dd hh-mm-ss" | YYYY-MM-DD hh:mm:ss (다른 화면과 같게) | 디스크립션 | 작업 중 (20261201-하승현-protocol-setting) |
+| TI-STN-03-01-R04 | Setting | Pre-Treatment Protocol (TI-STN-03-01) | 점검 발견 | Tap, Pagenation | Tab, Pagination | 오타 | 작업 중 (20261201-하승현-protocol-setting) |
+| TI-STN-03-02-02-M-R01 | Setting | Extraction Protocol Setting (Modify) (TI-STN-03-02-02-M) | 기준 자료 변경 | Plate 배치 고정, Plate 8 Spin Tip 전용이 디스크립션에 없음 | 디스크립션에 넣음: Plate 1 LB, 2 WB1, 3 WB2, 4 MB, 5 Not Used, 6 EB, 7 Not Used, 8 Tip으로 고정, 사용자가 바꿀 수 없음. 화면 예시의 "Not use"는 Not Used로 | POL-TST-007 | 작업 중 (20261201-하승현-protocol-setting) |
+| TI-STN-03-02-02-V-R01 | Setting | Extraction Protocol Setting (View) (TI-STN-03-02-02-V) | 기준 자료 변경 | 1 "[TI-STN-03-01] 화면에서 선택한" | TI-STN-03-02 | IA | 작업 중 (20261201-하승현-protocol-setting) |
+| TI-STN-03-02-R01 | Setting | Extraction Protocol (TI-STN-03-02) | 기준 자료 변경 | 4 [Edit] → "[TI-STN-03-01-01]" | TI-STN-03-02-01 | IA | 작업 중 (20261201-하승현-protocol-setting) |
 | TI-STN-04-02-T-R03 | Setting | Code Mapping (TI-STN-04-02-T) | 기준 자료 변경 | Assay Pack 데이터 키 이름(fileType, sampleTypeInfo 등)을 디스크립션에 직접 적음 | 데이터 정의는 Assay Pack 기준 자료로 옮기고 ID로 참조 | 헌법 3조 | 대기 |
 | TI-STN-05-01-P-R01 | Setting | Create New User (TI-STN-05-01-P) | 기준 자료 변경 | [Generate] 난수 비밀번호는 대문자·소문자·숫자만 필수, 특수문자 없음. 4 비밀번호 조건은 "각 문자 유형 최소 1자" | 지금 [Generate] 조건이 맞음 (특수문자는 필수 아님). 디스크립션은 POL-ACC-006 참조 | POL-ACC-006 | 대기 |
 | TI-STN-05-01-P-R02 | Setting | Create New User (TI-STN-05-01-P) | 기준 자료 변경 | 3 ID 입력 조건에 최대 길이(32자)가 없음. 오류 문구에는 "4-32 characters" | 정책 ID로 참조 (4~32자) | 8월 정책서 아이디 조건 | 대기 |
 | TI-STN-05-01-P-R03 | Setting | Create New User (TI-STN-05-01-P) | 점검 발견 | 3 Placeholder "Please enter your ID", 화면 "Please enter a valid ID" | 하나로 통일 | 화면 글자 | 대기 |
 | TI-STN-05-01-P-R04 | Setting | Create New User (TI-STN-05-01-P) | 점검 발견 | "symbols (_ , -)" | symbols (_, -) | 표기 | 대기 |
 | TI-STN-05-01-P-R05 | Setting | Create New User (TI-STN-05-01-P) | 논의 결정 | 2 User Type 라디오가 User · Admin뿐 | 확인 필요: User Type이 Service인 사용자가 Service 계정을 만들 수 있는지(라디오에 Service를 더하는지), PV-0002 바꾸는 내용 3(Service 계정 최소 1개)과 맞는지. 정해지면 디스크립션에 넣음: 2 User Type 라디오 항목과 Service 항목이 보이는 조건 | PV-0002 영향 화면 (2026-11-05 승인), CA-0003 | 대기 (확인 필요) |
+| TI-STN-05-01-P-R06 | Setting | Create New User (TI-STN-05-01-P) | 점검 발견 | 비밀번호 규칙 Tooltip(Case)의 제목 "Password rules", 문구 "8–64 characters are allowed" · "Letters (A-Z, a-z), numbers (0-9), and special characters are allowed" · "Case-sensitive" (마침표 없음) | Tooltip 제목 "Password Rules", 문구마다 마침표 (예: "8–64 characters are allowed."). 언어셋 LID-LOG-015 ~ 018이 이미 이 표기 | Common UX 4장 공통 글자 규칙 (원인 TI-LOG-01-P · LI-LOG-01-P, 작업 기록 20261127-정다예-login) | 대기 |
 | TI-STN-05-02-P-R01 | Setting | Account Created (TI-STN-05-02-P) | 점검 발견 | 같은 CID 프레임이 2개 (Ver 1.1, Ver 2.1.03) | 옛 프레임 정리 | Figma | 대기 |
 | TI-STN-05-02-P-R02 | Setting | Account Created (TI-STN-05-02-P) | 점검 발견 | 버튼 설명 [확인], [X], 화면은 [OK] 하나 | 화면과 맞춤 | 화면 글자 | 대기 |
 | TI-STN-05-02-P-R03 | Setting | Account Created (TI-STN-05-02-P) | 기준 자료 변경 | 화면 이름 "Account Setting" | Account Created | IA | 대기 |
 | TI-STN-05-03-P-R01 | Setting | User Details (TI-STN-05-03-P) | 논의 결정 | 편집 모드에서 Password를 다시 정했을 때의 동작이 없음 | 디스크립션에 넣음: 그 사용자는 다음 로그인 때 Reset Initial Password Popup으로 비밀번호를 바꿈, SMTP가 연동되어 있고 Email이 있으면 새 비밀번호를 메일로 보냄. Admin은 다른 Admin 계정도 수정 가능(PV-0002) | POL-ACC-003 규칙 6·7, PV-0002 | 대기 |
 | TI-STN-05-03-P-R02 | Setting | User Details (TI-STN-05-03-P) | 다른 화면 파급 | 편집 모드 저장([Save]) 설명이 없음. 목록의 Modified Date/Time은 "팝업 내 [Save]" 시점 | 편집 모드 프레임 내용까지 옮겨 정리 | TI-STN-05 2-1 | 대기 |
 | TI-STN-05-03-P-R03 | Setting | User Details (TI-STN-05-03-P) | 논의 결정 | 수정할 수 있는 계정 범위가 없음. 1 User Type 표출 항목이 User · Admin뿐 | 디스크립션에 넣음: 0 노출 조건 → Admin은 다른 Admin 계정과 User 계정을 열어 수정할 수 있음(Service 계정은 Admin의 목록에 보이지 않음, TI-STN-05-R04). Admin 수정 범위는 R01과 같은 내용. 확인 필요: Service 계정 상세의 User Type 표시(Service), 편집 모드에서 Service 계정의 User Type을 바꿔 Service 계정이 하나도 남지 않게 되는 수정을 막는지(PV-0002 바꾸는 내용 3) | PV-0002 바꾸는 내용 2 · 3 · 4 (2026-11-05 승인), CA-0003, TI-STN-05-03-P-R01 | 대기 (확인 필요) |
+| TI-STN-05-03-P-R04 | Setting | User Details (TI-STN-05-03-P) | 점검 발견 | 비밀번호 규칙 Tooltip(Case)의 제목 "Password rules", 문구 "8–64 characters are allowed" · "Letters (A-Z, a-z), numbers (0-9), and special characters are allowed" · "Case-sensitive" (마침표 없음) | Tooltip 제목 "Password Rules", 문구마다 마침표 (예: "8–64 characters are allowed."). 언어셋 LID-LOG-015 ~ 018이 이미 이 표기 | Common UX 4장 공통 글자 규칙 (원인 TI-LOG-01-P · LI-LOG-01-P, 작업 기록 20261127-정다예-login) | 대기 |
 | TI-STN-05-R01 | Setting | Account Setting (TI-STN-05) | 기준 자료 변경 | 2 "행 클릭 시 계정 상세 팝업 : TI-STN-05-02-P" | TI-STN-05-03-P (User Details). 05-02-P는 Account Created | `ia/ia-screens.csv` | 대기 |
 | TI-STN-05-R04 | Setting | Account Setting (TI-STN-05) | 논의 결정 | 2 User 리스트 정의 "Admin이 생성한 모든 계정 (Admin, User 포함) 리스트", 2-1 User Type 표출 항목 "Admin, User" | 디스크립션에 넣음: 2 정의 → 로그인한 사용자의 User Type이 Admin이면 Service 계정은 목록에서 빼고 Admin · User 계정만 보여 줌. Service이면 모든 계정(Service · Admin · User)을 보여 줌. 2-1 User Type 표출 항목 → Service, Admin, User (Service는 Service로 로그인했을 때만 보임). 화면 예시 글자도 Service로 로그인한 경우 목록에 Service 계정 행을 넣음 | PV-0002 바꾸는 내용 1 · 2 (2026-11-05 승인), CA-0003, POL-ACC-001 | 대기 |
 | TI-STN-05-R05 | Setting | Account Setting (TI-STN-05) | 논의 결정 | 1-2 User Type 드롭다운 항목 "All, Admin, User" | 확인 필요: Service로 로그인했을 때 드롭다운에 Service 항목을 더하는지 (PV-0002는 목록 범위만 정함. 더하면 디스크립션에 넣음: 드롭다운 항목 All, Service, Admin, User — Service는 Service로 로그인했을 때만) | PV-0002 바꾸는 내용 1 · 2 (2026-11-05 승인), TI-STN-05-R04 | 대기 (확인 필요) |
-| TI-STN-05-R06 | Setting | Account Setting (TI-STN-05) | 논의 결정 | 3 [Delete] 동작에 삭제 제한 없음 (Confirm_015에서 Delete 선택 시 바로 삭제) | 디스크립션에 넣음: 3 [Delete] 동작 → 선택한 계정에 자기 계정이 있거나, 지우면 Service 계정이 하나도 남지 않으면 Alert_047(Account cannot be deleted / You cannot delete your own account or the last Service account.)을 보여 주고 지우지 않음. 확인 필요: Alert_047을 Confirm_015 전에 보일지 뒤에 보일지, 여러 개를 골랐을 때 걸리지 않는 계정도 함께 지우지 않는지 | PV-0002 바꾸는 내용 3 · 5 · 6 (2026-11-05 승인), CA-0003, `alert/alert-catalog.csv` Alert_047 | 대기 (확인 필요) |
+| TI-STN-05-R06 | Setting | Account Setting (TI-STN-05) | 논의 결정 | 3 [Delete] 동작에 삭제 제한 없음 (Confirm_015에서 Delete 선택 시 바로 삭제) | 디스크립션에 넣음: 3 [Delete] 동작 → 선택한 계정에 자기 계정이 있거나, 지우면 Service 계정이 하나도 남지 않으면 Alert_055(Account cannot be deleted / You cannot delete your own account or the last Service account.)을 보여 주고 지우지 않음. 확인 필요: Alert_055을 Confirm_015 전에 보일지 뒤에 보일지, 여러 개를 골랐을 때 걸리지 않는 계정도 함께 지우지 않는지 | PV-0002 바꾸는 내용 3 · 5 · 6 (2026-11-05 승인), CA-0003, `alert/alert-catalog.csv` Alert_055 | 대기 (확인 필요) |
 | TI-STN-06-R01 | Setting | SMTP Setting (TI-STN-06) | 점검 발견 | SMTP Server 예시 값이 파일 경로("\\192.168.0.100\data\csv") | 서버 주소 예시로 (예: smtp.example.com) | 화면 | 대기 |
 | TI-STN-06-R02 | Setting | SMTP Setting (TI-STN-06) | 점검 발견 | 5 Use SMTP Feature를 Enable에서 Disable로 바꿔 저장하는 경우 [Save]가 비활성화되어 끌 수 없음 | 팀 논의 후 정함 | PD-0002 | 대기 (팀 논의) |
 | TI-STN-06-R03 | Setting | SMTP Setting (TI-STN-06) | 기준 자료 변경 | 2 "입력 조건 없음" (Port Number 형식) | 숫자만 등 조건 확인 | 헌법 8조 | 대기 (확인 필요) |
-| TI-STN-08-P-R01 | Setting | Assay Pack File Details (TI-STN-08-P) | 기준 자료 변경 | 화면 이름 "Assay Pack Setting", Ver 0.4.0 | Assay Pack File Details (IA "Details"), 2.1.ZZ 체계 | IA | 작업 중 (20261125-최고관리자-assay-pack) |
-| TI-STN-08-R02 | Setting | Assay Pack Setting (TI-STN-08) | 기준 자료 변경 | Import file 팝업 TI-STN-08-01이 IA에 없음 | IA에 추가할지 확인 | `ia/ia-screens.csv` | 작업 중 (20261125-최고관리자-assay-pack) |
 | TI-SVS-01-P-R01 | Setting | Sample Tube Details (TI-SVS-01-P) | 기준 자료 변경 | [Delete] → Confirm_009 | Confirm_009는 "Local Storage Detected"(로컬 드라이브 경고)라 삭제 확인에 맞지 않음. 삭제 확인 알럿 ID로 바꿈 | `alert/alert-catalog.csv` | 대기 |
 | TI-SVS-01-R01 | Setting | Sample Tube Setting (TI-SVS-01) | 기준 자료 변경 | 화면 이름 "Sample tube Setting", IA "Tube Setting" | 하나로 통일 | IA | 대기 |
 | TI-SVS-01-R02 | Setting | Sample Tube Setting (TI-SVS-01) | 기준 자료 변경 | 입력 값 조건(코드 형식, 치수 범위, 중복 여부)이 목록 화면에 없음 | 세부정의·Modify 화면 확인 후 POL-TST-009에 넣음 | 헌법 8조 | 대기 (확인 필요) |
@@ -911,11 +723,13 @@
 | TI-STA-01-01-R04 | Statistical Analysis | Test Count - Chart (TI-STA-01-01) | 점검 발견 | 3-3 제목 "데이터 뷰 영역(차트 or 테이블)"인데 Chart 화면 설명만 있음 | 제목 정리 | 디스크립션 | 대기 |
 | TI-STA-01-01-R05 | Statistical Analysis | Test Count - Chart (TI-STA-01-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-STA-01-01-R06 | Statistical Analysis | Test Count - Chart (TI-STA-01-01) | 기준 자료 변경 | 검사 건수 집계 기준이 없음 | 디스크립션에 넣음: 검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈 | POL-STA-004 정의 | 대기 |
+| TI-STA-01-01-R07 | Statistical Analysis | Test Count - Chart (TI-STA-01-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-01-02-R01 | Statistical Analysis | Test Count - Table (TI-STA-01-02) | 기준 자료 변경 | 2-2 "데이터가 0인 경우에도 0으로 노출", 2-3 "데이터가 없을 경우 ‘-’" (0과 데이터 없음의 구분이 적혀 있지 않음) | 디스크립션에 넣음: 실제 값이 0이면 0, 데이터가 없으면 '-'. 화면 예시 글자도 두 경우를 구분해 보여 줌 | POL-STA-003 규칙 6 | 대기 |
 | TI-STA-01-02-R02 | Statistical Analysis | Test Count - Table (TI-STA-01-02) | 점검 발견 | Filter Options(Date Range, Legend, View)와 Export 설명 없음 | TI-STA-01-01 5, 6과 같음을 적음 | 디스크립션 | 대기 |
 | TI-STA-01-02-R03 | Statistical Analysis | Test Count - Table (TI-STA-01-02) | 기준 자료 변경 | Figma 화면 이름 "Test Analytics _ Test Count", IA 이름 "Test Count - Table" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-01-02-R04 | Statistical Analysis | Test Count - Table (TI-STA-01-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-STA-01-02-R05 | Statistical Analysis | Test Count - Table (TI-STA-01-02) | 기준 자료 변경 | 검사 건수 집계 기준이 없음 | 디스크립션에 넣음: 검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈 | POL-STA-004 정의 | 대기 |
+| TI-STA-01-02-R06 | Statistical Analysis | Test Count - Table (TI-STA-01-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-02-01-R01 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 점검 발견 | 6 "Default : Test Count 선택"이 Test Ratio 화면에도 그대로 있음 | 메뉴 진입 기본값(Test Count)인지 화면별 선택 상태인지 구분해 씀 | 디스크립션 | 대기 |
 | TI-STA-02-01-R02 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 점검 발견 | 예시 숫자: Total 100%(368,950)인데 항목 건수 합계가 맞지 않음 (4,830 + 4,060 + …) | 예시 데이터 맞춤 | 화면 글자 | 대기 |
 | TI-STA-02-01-R03 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 점검 발견 | 6-2가 참조하는 Case 4(Legend 유형별)는 TI-STA-01/Case에 있고, TI-STA-02/Case에는 Case 2로 따로 있음 | 참조 케이스 정리 | 케이스 | 대기 |
@@ -923,10 +737,12 @@
 | TI-STA-02-01-R05 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-STA-02-01-R06 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 기준 자료 변경 | 2 비율 표기 "비율%(개별 건수)" | 디스크립션에 넣음: 비율은 반올림한 정수(%), 0% 초과 0.5% 미만은 "<1%", 실제 0건만 0%. 화면 예시 글자도 정수(%)로 | POL-STA-004 규칙 2 | 대기 |
 | TI-STA-02-01-R07 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 기준 자료 변경 | 검사 건수 집계 기준이 없음 | 디스크립션에 넣음: 검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈 | POL-STA-004 정의 | 대기 |
+| TI-STA-02-01-R08 | Statistical Analysis | Test Ratio (%) - Chart (TI-STA-02-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-02-02-R01 | Statistical Analysis | Test Ratio (%) - Table (TI-STA-02-02) | 기준 자료 변경 | 비율의 소수점 자리수와 반올림 기준이 없음 (예시는 소수점 첫째 자리, Total은 100%) | 디스크립션에 넣음: 비율은 소수점 아래를 반올림한 정수(%). 0%보다 크고 0.5%보다 작으면 "<1%", 실제 0건일 때만 0%. 화면 예시 글자도 정수(%)로 (예: 12%(4,830), <1%(3), 0%(0)). 디스크립션의 "0.0%(0)"은 "0%(0)"으로 | POL-STA-004 규칙 2 | 대기 |
 | TI-STA-02-02-R02 | Statistical Analysis | Test Ratio (%) - Table (TI-STA-02-02) | 기준 자료 변경 | Figma 화면 이름 "Test Analytics _ Test Ratio", IA 이름 "Test Ratio (%) - Table" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-02-02-R03 | Statistical Analysis | Test Ratio (%) - Table (TI-STA-02-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-STA-02-02-R04 | Statistical Analysis | Test Ratio (%) - Table (TI-STA-02-02) | 기준 자료 변경 | 검사 건수 집계 기준이 없음 | 디스크립션에 넣음: 검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈 | POL-STA-004 정의 | 대기 |
+| TI-STA-02-02-R05 | Statistical Analysis | Test Ratio (%) - Table (TI-STA-02-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-03-01-R01 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 기준 자료 변경 | 0 "평균 소요 시간(TAT)", 2 "누적 총 검사 소요 시간 합계", 3-2 "총 소요 시간 합계"가 서로 다름. 화면 예시 5.8 hour / 345,200건은 평균으로 보임 | 디스크립션에 넣음: Test TAT는 합계 지표임. "평균" 문구를 지우고 합계로 씀. 화면 예시 값도 합계로 보여 줌 | POL-STA-004 정의 | 대기 |
 | TI-STA-03-01-R02 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 점검 발견 | 6-2 "Chart 선택 시 누적 막대 그래프로 표출" (TI-STA-02-01에서 복사된 것으로 보임). 3-4는 꺾은선 + 세로 막대 | 3-4와 맞춤 | 디스크립션 | 대기 |
 | TI-STA-03-01-R03 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 점검 발견 | 화면 "Total Test Counts", 디스크립션 "Total Test Count" | Total Test Count | 화면 글자 | 대기 |
@@ -934,12 +750,14 @@
 | TI-STA-03-01-R05 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 기준 자료 변경 | Figma 화면 이름 "Test Analytics _ Test TAT", IA 이름 "Test TAT - Chart" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-03-01-R06 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-STA-03-01-R07 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 기준 자료 변경 | 검사 건수 집계 기준이 없음 | 디스크립션에 넣음: 검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈 | POL-STA-004 정의 | 대기 |
+| TI-STA-03-01-R08 | Statistical Analysis | Test TAT - Chart (TI-STA-03-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-03-02-R01 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 기준 자료 변경 | 0 "평균 소요 시간", 2·2-2 "소요 시간 합계"가 다름 (TI-STA-03-01 반영 대기 목록 1과 같음) | 디스크립션에 넣음: Test TAT는 합계 지표임. "평균" 문구를 지우고 합계로 씀. 화면 예시 값도 합계로 보여 줌 | POL-STA-004 정의 | 대기 |
 | TI-STA-03-02-R02 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 점검 발견 | Test TAT 행 예시 값이 2칸만 있음 (8.5, 5.2) | 예시 데이터 채움 | 화면 글자 | 대기 |
 | TI-STA-03-02-R03 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 기준 자료 변경 | Figma 화면 이름 "Test Analytics _ Test TAT", IA 이름 "Test TAT - Table" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-03-02-R04 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-STA-03-02-R05 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 기준 자료 변경 | 검사 건수 집계 기준이 없음 | 디스크립션에 넣음: 검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈 | POL-STA-004 정의 | 대기 |
 | TI-STA-03-02-R06 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 기준 자료 변경 | TAT 시작·끝 시점이 없음 | TI-STA-03-01 반영 대기 목록 4와 같음 (Sample Start ~ End Date/Time의 합계) | POL-STA-004 정의 | 대기 |
+| TI-STA-03-02-R07 | Statistical Analysis | Test TAT - Table (TI-STA-03-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-04-01-R01 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 기준 자료 변경 | 단위가 "(Unit : USD)", 통화 기호 "$" 고정 | 디스크립션에 넣음: 단위와 통화 기호는 Cost Setting에서 고른 통화(KRW, USD, EUR, GBP)를 따름. KRW는 소수점을 보여 주지 않음. 화면 예시 글자도 고른 통화로 | POL-TST-003 규칙 1, POL-STA-004 정의 | 대기 |
 | TI-STA-04-01-R02 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 점검 발견 | 3-3 "선택 항목별 검사 건수 기반의 다중 꺾은선" (TI-STA-01-01에서 복사된 것으로 보임) | 평균 비용 기반 | 디스크립션 | 대기 |
 | TI-STA-04-01-R03 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 점검 발견 | 6-2 "Default : Product 탭 활성화"인데 화면에 Product / Sample Type 탭이 없음 | 탭 문구 지움 | 화면 글자 | 대기 |
@@ -949,11 +767,13 @@
 | TI-STA-04-01-R07 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 기준 자료 변경 | "Policy Setting > Cost Setting 메뉴" | Cost Setting은 Policy Setting 안의 Popup | POL-TST-003 정의 | 대기 |
 | TI-STA-04-01-R08 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 기준 자료 변경 | Figma 화면 이름 "Test Analytics _ Test Cost", 화면 타이틀 "Test Cost (Average)", IA 이름 "Avg. Test Cost - Chart" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-04-01-R09 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-04-01-R10 | Statistical Analysis | Avg. Test Cost - Chart (TI-STA-04-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-04-02-R01 | Statistical Analysis | Avg. Test Cost - Table (TI-STA-04-02) | 기준 자료 변경 | "(Unit : USD)", "통화 기호 $ 필수", "$0.00" | 디스크립션에 넣음: Cost Setting에서 고른 통화를 따름. KRW는 소수점 없이, 그 밖의 통화는 소수점 둘째 자리까지. 화면 예시 글자도 고른 통화로 | POL-TST-003 규칙 1, POL-STA-004 정의 | 대기 |
 | TI-STA-04-02-R02 | Statistical Analysis | Avg. Test Cost - Table (TI-STA-04-02) | 기준 자료 변경 | Ver 2.0으로 TI-STA-04-01 v2.1.14의 "단가 미설정 검사 항목 제외" 조건이 반영되지 않음 | 디스크립션에 넣음: Table에도 단가가 빠진 검사 항목을 빼고 Legend 칩을 비활성으로 보여 줌 | POL-STA-004 규칙 5 | 대기 |
 | TI-STA-04-02-R03 | Statistical Analysis | Avg. Test Cost - Table (TI-STA-04-02) | 다른 화면 파급 | Total 행 설명 없음 (Count·Ratio Table에는 있음) | 평균 비용 표에 Total 행이 없는 것이 맞는지 확인 | TI-STA-01-02 2-3 | 대기 (확인 필요) |
 | TI-STA-04-02-R04 | Statistical Analysis | Avg. Test Cost - Table (TI-STA-04-02) | 기준 자료 변경 | Figma 화면 이름 "Test Analytics _ Test Cost", IA 이름 "Avg. Test Cost - Table" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-04-02-R05 | Statistical Analysis | Avg. Test Cost - Table (TI-STA-04-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-04-02-R06 | Statistical Analysis | Avg. Test Cost - Table (TI-STA-04-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-05-01-R01 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | IA에서 TI-STA-05는 Test Forecasting인데 Run-time이 TI-STA-05-01·05-02로 그 아래 번호를 씀. 디스크립션 "TI-STA-05_Skeleton"도 같은 번호 | Test Forecasting이 TI-STA-09로 바뀌므로 Run-time CID(TI-STA-05-01·05-02)는 그대로 둠 | `ia/change-requests.md` 2 | 대기 |
 | TI-STA-05-01-R02 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | Figma 경로 "Statistical Analysis > Instrument", IA 경로 "Statistical Analysis > Test Analytics > Instrument Run-time - Chart" | 메뉴 구조는 Statistical Analysis > Test Analytics / Instrument / Inventory / Event (Figma 기준). IA 수정 요청함 | `ia/change-requests.md` 1, POL-STA-001 규칙 1 | 대기 |
 | TI-STA-05-01-R03 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | 산출식 "상태가 Running 중인 시간의 총합"만 있음. 표시 단위(분 버림), 집계 대상(Module, Device) 없음 | POL-EQP-005 규칙 1, 4와 맞춤 | POL-EQP-005 | 대기 |
@@ -963,11 +783,13 @@
 | TI-STA-05-01-R07 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | 2 Segmented Control에 "첫번째 탭" | 첫 번째 항목 (Tab과 Segment Control 구분) | `glossary/terms.csv` Tab | 대기 |
 | TI-STA-05-01-R08 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | Figma 화면 이름 "Statistical Analysis", IA 이름 "Instrument Run-time - Chart" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-05-01-R09 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-05-01-R10 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-05-02-R01 | Statistical Analysis | Instrument Run-time - Table (TI-STA-05-02) | 기준 자료 변경 | TI-STA-05(Test Forecasting)와 CID 계층이 겹침, Figma 경로와 IA 경로가 다름 | TI-STA-05-01 반영 대기 목록 1, 2와 같음 | `ia/change-requests.md` 1·2 | 대기 |
 | TI-STA-05-02-R02 | Statistical Analysis | Instrument Run-time - Table (TI-STA-05-02) | 점검 발견 | Tab, Date Range, Legend, Export 설명 없음 | TI-STA-05-01 1, 2, 4, 5, 6과 같음을 적음 | 디스크립션 | 대기 |
 | TI-STA-05-02-R03 | Statistical Analysis | Instrument Run-time - Table (TI-STA-05-02) | 기준 자료 변경 | 셀 값의 표시 단위(시간, 분 버림)가 없음 | POL-EQP-005 규칙 4와 맞춤 | POL-EQP-005 | 대기 |
 | TI-STA-05-02-R04 | Statistical Analysis | Instrument Run-time - Table (TI-STA-05-02) | 기준 자료 변경 | "Consumable Storage(1)" 등 이름과 번호 붙여 씀 (다른 프레임) | Consumable Storage (1) | `glossary/terms.csv` Module | 대기 |
 | TI-STA-05-02-R05 | Statistical Analysis | Instrument Run-time - Table (TI-STA-05-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-05-02-R06 | Statistical Analysis | Instrument Run-time - Table (TI-STA-05-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-05-R01 | Statistical Analysis | Test Forecasting (TI-STA-05) | 점검 발견 | 화면 "Forcasted Test" | Forecasted Test | 오타 | 대기 |
 | TI-STA-05-R02 | Statistical Analysis | Test Forecasting (TI-STA-05) | 점검 발견 | 1 "오늘 포한" | 오늘 포함 | 오타 | 대기 |
 | TI-STA-05-R03 | Statistical Analysis | Test Forecasting (TI-STA-05) | 기준 자료 변경 | 2 Weeks 선택 시 "15일 미래 데이터 예측" (2주는 14일) | 디스크립션에 넣음: 2 Weeks는 15일 예측이 맞음 (툴팁 "15d" 유지) | POL-STA-005 규칙 7 | 대기 |
@@ -985,6 +807,7 @@
 | TI-STA-06-01-R08 | Statistical Analysis | Instrument Error Rate - Chart (TI-STA-06-01) | 기준 자료 변경 | 차트 범례 "Consumable / Storage(1)" (줄바꿈), "Consumable Storage(1)" | Consumable Storage (1) | `glossary/terms.csv` Module | 대기 |
 | TI-STA-06-01-R09 | Statistical Analysis | Instrument Error Rate - Chart (TI-STA-06-01) | 기준 자료 변경 | "장비 별", "에러율" | Module / Unit, Error Rate | `glossary/terms.csv`, `glossary/glossary.md` "문서 언어" | 대기 |
 | TI-STA-06-01-R10 | Statistical Analysis | Instrument Error Rate - Chart (TI-STA-06-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-06-01-R11 | Statistical Analysis | Instrument Error Rate - Chart (TI-STA-06-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-06-02-R01 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 점검 발견 | 1 "누적 가동 시간 각각 표출" (TI-STA-05-02에서 복사된 것으로 보임) | 누적 Error Rate | 디스크립션 | 대기 |
 | TI-STA-06-02-R02 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 점검 발견 | 2 "가동율 단위 정보 (Unit : %)" | Error Rate 단위 정보 | 디스크립션 | 대기 |
 | TI-STA-06-02-R03 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 기준 자료 변경 | 2-3 Total 행의 계산(비율을 합할 수 없음)이 정의되지 않음 | 디스크립션에 넣음: 표는 선택한 조회 기간 동안 Legend 항목별 누적 Error Rate를 보여 줌. Total 행은 비율을 더하지 않고, 선택한 Module 전체의 실패 횟수 합 ÷ 전체 횟수 합 × 100으로 계산함. 화면 예시 Total 값도 이 방식으로 | POL-STA-006 규칙 9 | 대기 |
@@ -992,6 +815,7 @@
 | TI-STA-06-02-R05 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 기준 자료 변경 | "Consumable Storage(1)" | Consumable Storage (1) | `glossary/terms.csv` Module | 대기 |
 | TI-STA-06-02-R06 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 기준 자료 변경 | TI-STA-05(Test Forecasting)와 CID 계층이 겹침, Figma 경로와 IA 경로가 다름 | TI-STA-05-01 반영 대기 목록 1, 2와 같음 | `ia/change-requests.md` 1·2 | 대기 |
 | TI-STA-06-02-R07 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-06-02-R08 | Statistical Analysis | Instrument Error Rate - Table (TI-STA-06-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-07-01-R01 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 기준 자료 변경 | IA 화면 이름 "소모품 및 시약 사용량 - Chart" (한국어), 화면 타이틀 "Usage & Cost Trend", Figma 화면 이름 "Statistical Analysis" | IA 중메뉴 이름을 Inventory로, 화면 이름은 Usage & Cost Trend - Chart로 (Figma 기준). IA 수정 요청함 | `ia/change-requests.md` 3 | 대기 |
 | TI-STA-07-01-R02 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 기준 자료 변경 | Figma 경로 "Statistical Analysis > Inventory", IA는 Test Analytics 아래 | 메뉴 구조는 Statistical Analysis > Test Analytics / Instrument / Inventory / Event (Figma 기준). IA 수정 요청함 | `ia/change-requests.md` 1, POL-STA-001 규칙 1 | 대기 |
 | TI-STA-07-01-R03 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 기준 자료 변경 | "(Unit : USD)" 고정 | Cost Setting에서 고른 통화를 따름 | POL-TST-003 규칙 1 | 대기 |
@@ -1004,12 +828,14 @@
 | TI-STA-07-01-R10 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 기준 자료 변경 | "TI-STA-05_Skeleton" 참조 (TI-STA-05는 Test Forecasting) | Skeleton 프레임 CID 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-07-01-R11 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 기준 자료 변경 | "소모품/시약", "첫번째 소모품" | Consumable / Reagent | `glossary/terms.csv` | 대기 |
 | TI-STA-07-01-R12 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-07-01-R13 | Statistical Analysis | 소모품 및 시약 사용량 - Chart (TI-STA-07-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-07-02-R01 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 기준 자료 변경 | IA 화면 이름 "소모품 및 시약 사용량 - Table" (한국어) | TI-STA-07-01 반영 대기 목록 1과 같음 (Usage & Cost Trend - Table) | `ia/change-requests.md` 3 | 대기 |
 | TI-STA-07-02-R02 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 다른 화면 파급 | Ver 2.1.03으로 TI-STA-07-01 v2.1.14의 Cost Setting 노출 조건이 반영되지 않음 | Table 화면에도 같은 조건을 적음 | TI-STA-07-01 5 | 대기 |
 | TI-STA-07-02-R03 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 기준 자료 변경 | "(Unit : count, USD)", "$" 고정 | Cost Setting에서 고른 통화를 따름 | POL-TST-003 규칙 1 | 대기 |
 | TI-STA-07-02-R04 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 점검 발견 | Legend, Date Range, Export 설명 없음 | TI-STA-07-01 4, 5, 6과 같음을 적음 | 디스크립션 | 대기 |
 | TI-STA-07-02-R05 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 기준 자료 변경 | "(Unit : count)"인데 값은 "sets(ea)" | TI-STA-07-01 반영 대기 목록 6과 같음 | POL-STA-006 규칙 8 | 대기 |
 | TI-STA-07-02-R06 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-07-02-R07 | Statistical Analysis | 소모품 및 시약 사용량 - Table (TI-STA-07-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-08-01-R01 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 기준 자료 변경 | IA 화면 이름 "Event 통계 - Chart" (한국어), 화면 타이틀 "Event Trend", Figma 화면 이름 "Statistical Analysis" | IA 화면 이름을 Event Trend - Chart로 (Figma 기준). IA 수정 요청함 | `ia/change-requests.md` 4 | 대기 |
 | TI-STA-08-01-R02 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 기준 자료 변경 | Figma 경로 "Statistical Analysis > Event", IA는 Test Analytics 아래 | 메뉴 구조는 Statistical Analysis > Test Analytics / Instrument / Inventory / Event (Figma 기준). IA 수정 요청함 | `ia/change-requests.md` 1, POL-STA-001 규칙 1 | 대기 |
 | TI-STA-08-01-R03 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 기준 자료 변경 | 산출식이 Error·Warning 총합만 있음. Event Level(Error / Warning)로 나눠 보는 필터가 없고, Event Status(Open / Closed)와 무관하게 세는지 적혀 있지 않음 | 디스크립션에 넣음: Event Status(Open, Closed)와 관계없이 세고, Error와 Warning은 나누지 않고 합계로 보여 줌 | POL-STA-006 정의·규칙 5 | 대기 |
@@ -1018,36 +844,39 @@
 | TI-STA-08-01-R06 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 기준 자료 변경 | 다른 프레임 "Consumable Storage(1)" | Consumable Storage (1) | `glossary/terms.csv` Module | 대기 |
 | TI-STA-08-01-R07 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 기준 자료 변경 | "TI-STA-05_Skeleton" 참조 (TI-STA-05는 Test Forecasting) | Skeleton 프레임 CID 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-08-01-R08 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
+| TI-STA-08-01-R09 | Statistical Analysis | Event 통계 - Chart (TI-STA-08-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-STA-08-02-R01 | Statistical Analysis | Event 통계 - Table (TI-STA-08-02) | 기준 자료 변경 | IA 화면 이름 "Event 통계 - Table" (한국어) | TI-STA-08-01 반영 대기 목록 1과 같음 (Event Trend - Table) | `ia/change-requests.md` 4 | 대기 |
 | TI-STA-08-02-R02 | Statistical Analysis | Event 통계 - Table (TI-STA-08-02) | 기준 자료 변경 | 집계 기준(Event Level·Status, Module 없는 Event) | TI-STA-08-01 반영 대기 목록 3, 4와 같음 | POL-STA-006 정의·규칙 5 | 대기 |
 | TI-STA-08-02-R03 | Statistical Analysis | Event 통계 - Table (TI-STA-08-02) | 점검 발견 | Legend, Date Range, Export 설명 없음 | TI-STA-08-01 4, 5, 6과 같음을 적음 | 디스크립션 | 대기 |
 | TI-STA-08-02-R04 | Statistical Analysis | Event 통계 - Table (TI-STA-08-02) | 기준 자료 변경 | 다른 프레임 "Consumable Storage(1)" | Consumable Storage (1) | `glossary/terms.csv` Module | 대기 |
 | TI-STA-08-02-R05 | Statistical Analysis | Event 통계 - Table (TI-STA-08-02) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
-| LI-TMG-01-R01 | Test Management | Test Order (LI-TMG-01) | 점검 발견 | 4 ".CVS" | .CSV | 오타 | 대기 |
-| LI-TMG-01-R02 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 4 [Import]·[Export]: L-IOS는 ".CVS 파일, COMM-5-j(4/4) 팝업", T-IOS는 "OS 파일함, 엑셀파일". IA는 짝 화면 동일 | Export 파일 형식은 .csv, 저장 방법은 T-IOS OS 파일 탐색기 / L-IOS 경로·USB Popup (POL-COM-006). Import는 .csv와 엑셀을 모두 받음 (고객 논의 CA-0008) | POL-COM-006 규칙 5 | 대기 |
-| LI-TMG-01-R03 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 2-1 Start Date/Time "Prep 장비에서 바코드 찍은 시간" | 어느 Module인지 표준어로 | `glossary/terms.csv` Prep 시스템, Module | 대기 (확인 필요) |
-| LI-TMG-01-R04 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 2 "Test order 리스트", "응급 서랍" | Test Order 리스트, 표준어(STAT Storage, Drawer) | 화면 글자, `glossary/terms.csv` | 대기 |
-| LI-TMG-01-R05 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 1-2 Product 목록이 11개로 고정 | 검사 항목 목록 기준 확인 | `glossary/test-items.csv` | 대기 (확인 필요) |
-| LI-TMG-01-R06 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 2 정의는 "도킹된 상태의 검체 리스트"인데 Status에 Ordered가 있음 | 목록 대상 확인 | `glossary/status-values.csv` | 대기 (확인 필요) |
-| LI-TMG-01-R07 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
-| LI-TMG-02-R01 | Test Management | Test Status (LI-TMG-02) | 기준 자료 변경 | 1 "Patial Running", 화면 글자 "Not tested" | Partial Running, Not Tested | `glossary/terms.csv` | 대기 |
-| LI-TMG-02-R02 | Test Management | Test Status (LI-TMG-02) | 기준 자료 변경 | 1 "CURECA 구동 상태", "장비 구동 상태" | 장비 통합 상태 | `glossary/terms.csv` | 대기 |
-| LI-TMG-02-R03 | Test Management | Test Status (LI-TMG-02) | 기준 자료 변경 | 1 상태별 동작에 Initializing, Stopping, Paused 없음 | 장비 통합 상태값 전체 기준으로 정함 | `glossary/status-values.csv` | 대기 (확인 필요) |
-| LI-TMG-02-R04 | Test Management | Test Status (LI-TMG-02) | 점검 발견 | 3 Batch 카드 유지·초기화 시점이 모호함 | 한 문장으로 | TI-TMG-02 반영 대기 목록 6 | 대기 |
-| LI-TMG-02-R05 | Test Management | Test Status (LI-TMG-02) | 점검 발견 | 2-2 "Progress>Total", 3-2 "Progress/Total" 표기 다름 | 하나로 | 디스크립션 | 대기 |
-| TI-TMG-01-R01 | Test Management | Test Order (TI-TMG-01) | 점검 발견 | 0 "T-IOS를 통해 접수 받은 검체 정보", 2-1 "T-IOS에서 수신되는 검체 ID·검사 항목·검체 타입·응급 여부" (T-IOS 화면인데 출처가 T-IOS로 적힘. L-IOS 원문을 그대로 쓴 것으로 보임) | T-IOS 기준 출처(LIS 등)로 고쳐 씀 | 디스크립션 | 대기 |
-| TI-TMG-01-R02 | Test Management | Test Order (TI-TMG-01) | 점검 발견 | 2 "Test order 리스트" | Test Order 리스트 | 화면 글자 | 대기 |
-| TI-TMG-01-R03 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 2-1 Start Date/Time "Prep 장비에서 바코드 찍은 시간" | 어느 Module(Sample Pre-treatment Module 등)인지 표준어로 | `glossary/terms.csv` Prep 시스템, Module | 대기 (확인 필요) |
-| TI-TMG-01-R04 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 4 [Import]·[Export]: T-IOS는 "OS 파일함, 엑셀파일", L-IOS는 ".CVS 파일, COMM-5-j(4/4) 팝업". IA는 짝 화면 동일 | Export 파일 형식은 .csv, 저장 방법은 T-IOS OS 파일 탐색기 / L-IOS 경로·USB Popup (POL-COM-006). Import는 .csv와 엑셀을 모두 받음 (고객 논의 CA-0008) | POL-COM-006 규칙 5 | 대기 |
-| TI-TMG-01-R05 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 1-2 Product 목록이 11개 (RP1~STI-12)로 고정 | 검사 항목 목록(30개) 전체인지, Assay Pack에 등록된 것만인지 정함 | `glossary/test-items.csv` | 대기 (확인 필요) |
-| TI-TMG-01-R06 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 2 정의 "응급 서랍을 통해 도킹" | 표준어(STAT Storage, Drawer)로 | `glossary/terms.csv` Drawer, `glossary/module-units.csv` | 대기 |
-| TI-TMG-01-R07 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 2 정의는 "도킹된 상태의 검체 리스트"인데 Status 필터·예시에 Ordered(검사 시작 전)가 있음 | 목록 대상(접수 전체인지, 도킹된 것만인지) 확인 | `glossary/status-values.csv` Sample 상태 | 대기 (확인 필요) |
-| TI-TMG-01-R08 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
-| TI-TMG-02-R01 | Test Management | Test Status (TI-TMG-02) | 점검 발견 | 1·3 케이스 참조가 "LI-TMG-02/Case" | TI-TMG-02/Case | 케이스 프레임 이름 | 대기 |
-| TI-TMG-02-R02 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 1 "Patial Running" | Partial Running | `glossary/terms.csv` | 대기 |
-| TI-TMG-02-R03 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 화면 글자 "Not tested" (디스크립션은 Not Tested) | Not Tested | `glossary/terms.csv` | 대기 |
-| TI-TMG-02-R04 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 1 "CURECA 구동 상태", "장비 구동 상태" | 장비 통합 상태 | `glossary/terms.csv` 장비 통합 상태 | 대기 |
-| TI-TMG-02-R05 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 1 상태별 동작에 Not Initialized / Ready, Running, Partial Running / Error만 있음 (Initializing, Stopping, Paused 없음) | 장비 통합 상태값 전체 기준으로 정함 | `glossary/status-values.csv` 장비 통합 상태 | 대기 (확인 필요) |
-| TI-TMG-02-R06 | Test Management | Test Status (TI-TMG-02) | 점검 발견 | 3 "Ready 상태 도달 전까지 카드 누적"과 "다음 Running 시작 시 초기화"가 함께 있어 Ready 뒤 카드가 남는지 모호함 (Case 4 "모든 Batch 완료 후 초기화 전") | 카드 유지·초기화 시점을 한 문장으로 | 디스크립션 3, Case 4 | 대기 |
-| TI-TMG-02-R07 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 2-2·3-2에 Completed, Failed, Not Tested (Product 수량) 표시. 검사 배치 완료 상태값은 화면에 없음 | 반영 대기 14대로 배치 완료 상태는 넣지 않음 (지금 화면과 같음) | `policy/policy-backlog.md` 14 | 대기 |
-| TI-TMG-02-R08 | Test Management | Test Status (TI-TMG-02) | 점검 발견 | 2-2 "Progress>Total", 3-2 "Progress/Total" 표기 다름 | 하나로 | 디스크립션 | 대기 |
+| TI-STA-08-02-R06 | Statistical Analysis | Event 통계 - Table (TI-STA-08-02) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
+| LI-TMG-01-R01 | Test Management | Test Order (LI-TMG-01) | 점검 발견 | 4 ".CVS" | .CSV | 오타 | 작업 중 (20261201-서보경-test-order) |
+| LI-TMG-01-R02 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 4 [Import]·[Export]: L-IOS는 ".CVS 파일, COMM-5-j(4/4) 팝업", T-IOS는 "OS 파일함, 엑셀파일". IA는 짝 화면 동일 | Export 파일 형식은 .csv, 저장 방법은 L-IOS 경로·USB Popup(COMM-5-j(4/4)) 그대로 (POL-COM-006). Import는 .csv와 엑셀을 모두 받음 (고객 논의 CA-0008) (2026-12-01 서보경 답 Q3 · Q4) | POL-COM-006 규칙 5 | 작업 중 (20261201-서보경-test-order) |
+| LI-TMG-01-R03 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 2-1 Start Date/Time "Prep 장비에서 바코드 찍은 시간" | #2-1 Start Date/Time: Prep 시스템에서 검체 바코드를 읽은 시점 (용어집 Prep 시스템, 2026-12-01 서보경 답 Q6) | `glossary/terms.csv` Prep 시스템, Module | 작업 중 (20261201-서보경-test-order) |
+| LI-TMG-01-R04 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 2 "Test order 리스트", "응급 서랍" | Test Order 리스트, 응급 서랍 → STAT Storage의 Drawer | 화면 글자, `glossary/terms.csv` | 작업 중 (20261201-서보경-test-order) |
+| LI-TMG-01-R05 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 1-2 Product 목록이 11개로 고정 | #1-2 드롭다운 리스트 항목: Assay Pack Setting에서 등록된 검사 항목 목록을 불러옴 (2026-12-01 서보경 답 Q7) | `glossary/test-items.csv` | 작업 중 (20261201-서보경-test-order) |
+| LI-TMG-01-R06 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 2 정의는 "도킹된 상태의 검체 리스트"인데 Status에 Ordered가 있음 | #2 정의: 검사 접수된 검체 전체 리스트(Ordered 포함, 검사 항목 단위). "도킹된 상태" 글을 고침 (2026-12-01 서보경 답 Q8) | `glossary/status-values.csv` | 작업 중 (20261201-서보경-test-order) |
+| LI-TMG-01-R07 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 작업 중 (20261201-서보경-test-order) |
+| LI-TMG-02-R01 | Test Management | Test Status (LI-TMG-02) | 기준 자료 변경 | 1 "Patial Running", 화면 글자 "Not tested" | Partial Running, Not Tested | `glossary/terms.csv` | 작업 중 (20261201-서보경-test-status) |
+| LI-TMG-02-R02 | Test Management | Test Status (LI-TMG-02) | 기준 자료 변경 | 1 "CURECA 구동 상태", "장비 구동 상태" | 장비 통합 상태 | `glossary/terms.csv` | 작업 중 (20261201-서보경-test-status) |
+| LI-TMG-02-R03 | Test Management | Test Status (LI-TMG-02) | 기준 자료 변경 | 1 상태별 동작에 Initializing, Stopping, Paused 없음 | #1에 줄 더함: Initializing - Not Initialized / Ready와 같음 / Stopping - Run Stop 시점 수치에서 멈춤 / Paused - Partial Running / Error와 같음 (2026-12-01 서보경 답 안대로, 2단계 정책 확인 · 근거 없으면 질문 대기) | `glossary/status-values.csv` | 작업 중 (20261201-서보경-test-status) |
+| LI-TMG-02-R04 | Test Management | Test Status (LI-TMG-02) | 점검 발견 | 3 Batch 카드 유지·초기화 시점이 모호함 | 모든 Batch가 끝나 장비가 Ready가 된 뒤에도 카드를 남겨 두고, 다음 Running이 시작될 때 지운 뒤 새로 쌓음 (Case 4와 같음, Case 1-1 "Ready가 되면 사라짐" 글을 고침) (2026-12-01 서보경 답 안 1) | TI-TMG-02 반영 대기 목록 6 | 작업 중 (20261201-서보경-test-status) |
+| LI-TMG-02-R05 | Test Management | Test Status (LI-TMG-02) | 점검 발견 | 2-2 "Progress>Total", 3-2 "Progress/Total" 표기 다름 | #2-2 · #3-2 같은 글: Progress (Processed / Total) 항목 아래 Processed (검사가 종료된 Product 수량) · Total (검사 대상 Product 수량) · STAT (Total 가운데 응급 상태 Product 수량, Total 뒤 괄호) 하위 줄로 정리 (2026-12-01 서보경 답: 같은 내용이라 같게, 보기 좋게 정리) | 디스크립션 | 작업 중 (20261201-서보경-test-status) |
+| TI-TMG-01-R01 | Test Management | Test Order (TI-TMG-01) | 점검 발견 | 0 "T-IOS를 통해 접수 받은 검체 정보", 2-1 "T-IOS에서 수신되는 검체 ID·검사 항목·검체 타입·응급 여부" (T-IOS 화면인데 출처가 T-IOS로 적힘. L-IOS 원문을 그대로 쓴 것으로 보임) | #0: LIS에서 접수 받은 검체 정보 / #2-1 Sample ID · Product · Sample Type · STAT: LIS에서 수신되는 … (2026-12-01 서보경 답 Q5) | 디스크립션 | 작업 중 (20261201-서보경-test-order) |
+| TI-TMG-01-R02 | Test Management | Test Order (TI-TMG-01) | 점검 발견 | 2 "Test order 리스트" | Test Order 리스트 | 화면 글자 | 작업 중 (20261201-서보경-test-order) |
+| TI-TMG-01-R03 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 2-1 Start Date/Time "Prep 장비에서 바코드 찍은 시간" | #2-1 Start Date/Time: Prep 시스템에서 검체 바코드를 읽은 시점 (용어집 Prep 시스템, 2026-12-01 서보경 답 Q6) | `glossary/terms.csv` Prep 시스템, Module | 작업 중 (20261201-서보경-test-order) |
+| TI-TMG-01-R04 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 4 [Import]·[Export]: T-IOS는 "OS 파일함, 엑셀파일", L-IOS는 ".CVS 파일, COMM-5-j(4/4) 팝업". IA는 짝 화면 동일 | Export 파일 형식은 .csv, 저장 방법은 T-IOS 웹 브라우저 다운로드 (DS-0019, TI-TMG-01-R09와 같음). Import는 .csv와 엑셀을 모두 받음 (고객 논의 CA-0008) (2026-12-01 서보경 답 Q2 · Q3) | POL-COM-006 규칙 5 | 작업 중 (20261201-서보경-test-order) |
+| TI-TMG-01-R05 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 1-2 Product 목록이 11개 (RP1~STI-12)로 고정 | #1-2 드롭다운 리스트 항목: Assay Pack Setting에서 등록된 검사 항목 목록을 불러옴 (2026-12-01 서보경 답 Q7) | `glossary/test-items.csv` | 작업 중 (20261201-서보경-test-order) |
+| TI-TMG-01-R06 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 2 정의 "응급 서랍을 통해 도킹" | 응급 서랍 → STAT Storage의 Drawer | `glossary/terms.csv` Drawer, `glossary/module-units.csv` | 작업 중 (20261201-서보경-test-order) |
+| TI-TMG-01-R07 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 2 정의는 "도킹된 상태의 검체 리스트"인데 Status 필터·예시에 Ordered(검사 시작 전)가 있음 | #2 정의: 검사 접수된 검체 전체 리스트(Ordered 포함, 검사 항목 단위). "도킹된 상태" 글을 고침 (2026-12-01 서보경 답 Q8) | `glossary/status-values.csv` Sample 상태 | 작업 중 (20261201-서보경-test-order) |
+| TI-TMG-01-R08 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 작업 중 (20261201-서보경-test-order) |
+| TI-TMG-01-R09 | Test Management | Test Order (TI-TMG-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 작업 중 (20261201-서보경-test-order) |
+| TI-TMG-02-R01 | Test Management | Test Status (TI-TMG-02) | 점검 발견 | 1·3 케이스 참조가 "LI-TMG-02/Case" | TI-TMG-02/Case | 케이스 프레임 이름 | 작업 중 (20261201-서보경-test-status) |
+| TI-TMG-02-R02 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 1 "Patial Running" | Partial Running | `glossary/terms.csv` | 작업 중 (20261201-서보경-test-status) |
+| TI-TMG-02-R03 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 화면 글자 "Not tested" (디스크립션은 Not Tested) | Not Tested | `glossary/terms.csv` | 작업 중 (20261201-서보경-test-status) |
+| TI-TMG-02-R04 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 1 "CURECA 구동 상태", "장비 구동 상태" | 장비 통합 상태 | `glossary/terms.csv` 장비 통합 상태 | 작업 중 (20261201-서보경-test-status) |
+| TI-TMG-02-R05 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 1 상태별 동작에 Not Initialized / Ready, Running, Partial Running / Error만 있음 (Initializing, Stopping, Paused 없음) | #1에 줄 더함: Initializing - Not Initialized / Ready와 같음 / Stopping - Run Stop 시점 수치에서 멈춤 / Paused - Partial Running / Error와 같음 (2026-12-01 서보경 답 안대로, 2단계 정책 확인 · 근거 없으면 질문 대기) | `glossary/status-values.csv` 장비 통합 상태 | 작업 중 (20261201-서보경-test-status) |
+| TI-TMG-02-R06 | Test Management | Test Status (TI-TMG-02) | 점검 발견 | 3 "Ready 상태 도달 전까지 카드 누적"과 "다음 Running 시작 시 초기화"가 함께 있어 Ready 뒤 카드가 남는지 모호함 (Case 4 "모든 Batch 완료 후 초기화 전") | 모든 Batch가 끝나 장비가 Ready가 된 뒤에도 카드를 남겨 두고, 다음 Running이 시작될 때 지운 뒤 새로 쌓음 (Case 4와 같음, Case 1-1 "Ready가 되면 사라짐" 글을 고침) (2026-12-01 서보경 답 안 1) | 디스크립션 3, Case 4 | 작업 중 (20261201-서보경-test-status) |
+| TI-TMG-02-R07 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 2-2·3-2에 Completed, Failed, Not Tested (Product 수량) 표시. 검사 배치 완료 상태값은 화면에 없음 | 배치 상태값을 넣지 않음. Completed · Failed · Not Tested 등은 검체(Product) 상태값이고, 배치 완료는 End Date/Time(날짜)으로 판단 (2026-12-01 서보경 답) | `policy/policy-backlog.md` 14 | 작업 중 (20261201-서보경-test-status) |
+| TI-TMG-02-R08 | Test Management | Test Status (TI-TMG-02) | 점검 발견 | 2-2 "Progress>Total", 3-2 "Progress/Total" 표기 다름 | #2-2 · #3-2 같은 글: Progress (Processed / Total) 항목 아래 Processed (검사가 종료된 Product 수량) · Total (검사 대상 Product 수량) · STAT (Total 가운데 응급 상태 Product 수량, Total 뒤 괄호) 하위 줄로 정리 (2026-12-01 서보경 답: 같은 내용이라 같게, 보기 좋게 정리) | 디스크립션 | 작업 중 (20261201-서보경-test-status) |

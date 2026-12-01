@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261130-173712",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-30T17:37:12+09:00",
+  "from": "2026-11-30T17:34:07+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "업데이트 메모 사용 규칙 좀 추가하자",
+  "turns": 4,
+  "models": {
+    "claude-sonnet-5-5": 15
+  },
+  "calls": 15,
+  "input": 38,
+  "cacheWrite": 44647,
+  "cacheRead": 1404813,
+  "output": 4488,
+  "total": 1453986,
+  "usd": 0.5045
+}

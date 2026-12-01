@@ -8,7 +8,7 @@ cids: [TI-IVT-04-T, LI-IVT-04-T, TI-IVT-04-T-P, LI-IVT-04-T-P, LI-RUN-03, LI-TSS
 status: 확정
 version:
 date: 2026-11-03
-sources: [정책서_2026.08.28 > 시약/소모품 사용 및 폐기 > 동일 Lot 사용, 씨젠 소모품·시약 261102 > PCR 시약, 2026-11-03 사용자 설명]
+sources: [정책서_2026.08.28 > 시약/소모품 사용 및 폐기 > 동일 Lot 사용, 씨젠 소모품·시약 261130 > PCR 시약, 2026-11-03 사용자 설명]
 provisional: []
 alerts: []
 data: [glossary/pcr-reagents.csv]
@@ -47,7 +47,7 @@ replaced_by:
 
 - 정책서_2026.08.28 "동일 Lot 사용": PCR 시약은 Lot이 서로 일치하는 경우에만 사용 (교차 사용 불가)
 - 2026-11-03 사용자 설명: 한 박스에서 나온 것끼리만 묶어 사용. 원래는 IC도 모든 구성품과 함께 한 Socket에 Set으로 넣었으나, Module 사이 거리 때문에 IC만 Prep 시스템 Trolley로 따로 넣게 됨. MOM은 반드시 Set으로 Cold Storage에 들어감
-- 씨젠 소모품·시약 261102 "PCR 시약": IC는 100 rxns/tube, Consumable Storage > Trolley. 나머지는 100 rxns/set, Plate Sealing > Cold Storage (`glossary/pcr-reagents.csv`)
+- 씨젠 소모품·시약 261130 "PCR 시약": IC는 100 rxns/tube, Consumable Storage > Trolley. 나머지는 100 rxns/set, Plate Sealing > Cold Storage (`glossary/pcr-reagents.csv`)
 - Teams 글 2026-11-06 T08 "PCR 시약 사용 속성" (규칙 5)
 - MT-20260821-01 "DX에서 보낸 PCR과 일치하지 않은 IC가 있을 경우 event message", "PCR 시약 폐기 정책: 0T일 경우만 폐기" (규칙 6 · 7). 2026-11-06 사용자 설명으로 바로잡음
 - 8월 정책서 "PCR Regents 소켓(Socket) 구성 정책"의 "IC는 분리되어 STAT Storage로 입고"는 이전 내역이며 Trolley로 바뀜 (2026-11-03 사용자 확인)
@@ -60,3 +60,4 @@ replaced_by:
 | | 2026-11-06 | 같은 Lot이라도 Tube끼리 섞어 쓰지 않음 (규칙 5) | Teams 글 T08 |
 | | 2026-11-06 | 맞는 IC가 없으면 Error로 멈춤(규칙 6), 0 rxns 자동 폐기 · 남아도 [Remove] 가능(규칙 7) | MT-20260821-01, 사용자 확인 |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
+| | 2026-11-30 | 인용 원본을 씨젠 소모품·시약 261130으로 바꿈 (PCR 시약 내용 같음) | `reference/updates/2026-11-30_소모품·시약.md` |
