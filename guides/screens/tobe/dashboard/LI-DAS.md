@@ -35,7 +35,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - L-IOS Client Mode : Main Mode, Console Mode, MS Mode
 
 **1  Today’s Orders**
-- <span style="color:red">~~Dashboard Info 페이지 내 ‘Sample 상태값’ 참고~~</span>
 - 노출 항목
   - Orders : <span style="color:red">LIS</span>를 통해 접수된 Order 수의 총합
   - Pending : 잔여 검체 수량 (Ordered + Not Tested)
@@ -59,7 +58,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 공통 UX 참고 : COMM-5-c
 
 **4  <span style="color:red">장비 통합 상태</span>**
-- <span style="color:red">~~Dashboard Info 내 정의된 [전체 Cureca 구동 상태 값] 및 [구동 프로세스] 참고~~</span>
 - 정의
   - <span style="color:red">CURECA 전체의 장비 통합 상태 노출</span>
   - <span style="color:red">장비 통합 상태는 장비 모듈 상태들을 모아 정해짐</span>
@@ -74,7 +72,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 **4-1  구동 컨트롤러**
 - 장비를 초기화 또는 중단하는 버튼으로 구성되어 있음
 - 버튼 액션
-  - <span style="color:red">~~Dashboard Info 내 정의된 [CURECA 구동 컨트롤러] 및 [구동 프로세스] 참고하여 구현 필요~~</span>
   - [Initialize] 버튼
     - 활성화 조건 : <span style="color:red">장비 통합 상태가 Not Initialized일 때만 활성화</span>
     - <span style="color:red">장비 통합 상태가 Not Initialized이면 Dashboard 진입 시마다 Confirm 노출 : Confirm_013</span>
@@ -90,8 +87,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
     - <span style="color:red">Ready가 아닌 Module이 1개 이상이면 Error로 전환</span>
 - 노출 조건
   - <span style="color:red">MS Mode에서는 미노출</span>
-- <span style="color:red">~~기능 활성화 조건~~</span>
-  - <span style="color:red">~~공통 UX 참고 : COMM-3-a~~</span>
 - 정책 참고 : <span style="color:red">POL-EQP-003</span>
 - <span style="color:red">케이스 참고 : LI-DAS/Case > Case 2</span>
 
@@ -104,7 +99,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - <span style="color:red">Status : 장비 모듈 상태별 Module 수</span>
   - <span style="color:red">Door Status : 도어 열림 상태가 Open인 Module 수 (Closed인 Door의 개수는 표시하지 않음)</span>
   - <span style="color:red">Event : Status가 Open인 Event의 Level별(Error · Warning) 개수</span>
-- <span style="color:red">~~[View All] 버튼~~</span>
 - 정책 참고 : <span style="color:red">POL-EQP-001, POL-EVT-001</span>
 
 **5-1  [More] 버튼**
@@ -118,7 +112,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 노출 조건
   - <span style="color:red">MS Mode에서는 미노출</span>
 - 기능 활성화 조건
-  - <span style="color:red">~~공통 UX 참고 : COMM-3-a~~</span>
   - <span style="color:red">Door별 잠금 해제 가능 여부는 Door Control Popup에서 적용</span>
 - 공통 UX 참고 : COMM-5-c
 - 정책 참고 : <span style="color:red">POL-EQP-008</span>
@@ -140,18 +133,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 **6  Inventory Status 영역**
 - 구동 시 필요한 소모품 및 시약 정보를 요약해서 보여주는 영역으로 Insufficient 및 Low 상태값의 리스트만 노출됨
 - 노출 정책
-  - <span style="color:red">~~통합 구동상태 또는 Sample Storage의 Storage Unit의 Docking 상태에 따라 표기(OR 조건)~~</span>
   - <span style="color:red">Sample Storage의 Inbound Trolley가 Docked 상태이거나, [Run Start] 뒤 진행 중인 Batch가 끝나지 않았으면 부족량 노출</span>
   - <span style="color:red">장비 통합 상태가 Partial Running · Error가 되어도 Batch가 끝나기 전이면 부족량 계속 노출</span>
-  - <span style="color:red">~~Sample Storage의 ‘Inbound Trolley’ Unit이 ‘Docking’ 상태가 아니면서 통합 상태가 ‘Running’이 아닌 경우~~</span>
   - <span style="color:red">위 두 조건이 모두 아닐 경우</span>
     - ‘Shown only if system running or Inbound Trolley docked’
-  - <span style="color:red">~~통합 상태가 Running이거나 Sample Storage의 ‘Inbound Trolley’ Unit이 ‘Docking’ 상태이나 부족한 소모품이나 시약이 없을 경우~~</span>
   - <span style="color:red">위 조건에 해당하나 부족한 소모품이나 시약이 없을 경우</span>
     - ‘No actions required’ 표기
-  - <span style="color:red">~~통합 상태 Run O / Docking X = 부족량 노출~~</span>
-  - <span style="color:red">~~통합 상태 Run X / Docking O = 부족량 노출~~</span>
-  - <span style="color:red">~~통합 상태 Run X / Docking X = ‘Shown only if system running or Inbound Trolley docked’ 문구 표기~~</span>
 - 정렬 기준
   - Inventory - Summary Tab의 Inventory Status와 동일하여 해당 페이지 참고
 - 케이스 참고 : LI-DAS/Case > Case 1
