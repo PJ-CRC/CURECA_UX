@@ -88,7 +88,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 
 **5  [Resend All] 버튼**
 - 리스트 대상 전체 항목(모든 페이지) 재전송
-- 체크박스 선택 여부와 무관
+- Checkbox 선택 여부와 무관
 - Default : 활성화 (재전송 대상이 없을 경우 비활성화)
 - 클릭 시, Confirm 노출 : Confirm_031
   - [Resend] 선택 시 → 전체 항목 LIS로 재전송 요청 & Alert 노출 : Alert_047
