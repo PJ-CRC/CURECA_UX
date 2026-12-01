@@ -25,11 +25,11 @@ started: 2026-11-30
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-11-30 | 요청자 확인 (2026-11-30) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-11-30 | 요청자 확인 (2026-11-30) | 논의 대상 DS-0025(종료, cids만) · DS-0026(결정) 만듦, Q1(풀림) · C1 ~ C16, 고친 카탈로그 줄 Confirm_014 |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-01 | 기계 검사 통과 (2026-12-01) | 화면 MD 2개 · 섹션 2개(케이스 프레임 포함), Q2 · Q3 · C17 ~ C19 더함, C2 · C3 · C4 · C5 · C6 · C8 · C13 맞음 (기계 검사), 고친 카탈로그 줄 Confirm_013 · 014 · Alert_021 · 022 · 023 (사용 화면 LI-DAS) |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 MD 2개 씀 · 자리 잡음 (CID 2개, 섹션 TI-DAS 4385:156 · LI-DAS 4385:162), TI-DAS부터 그릴 차례 (다시 읽을 곳: 3단계 flow/3-design-case3.md 흐름 · 공통 3 / 작업 기록 "요건 목록" 요건 1 · "설계" 화면별 작업 · "질문 대기" · "변경 확인")
+이어서 작업할 곳: 4단계 · 절차 1번 사용자 확인 목록(질문 대기 Q2 · Q3, 변경 확인 C1 · C7 · C9 · C10 · C11 · C12 · C15 · C16 · C19) 답 기다림 (2026-12-01 Workbench R004 「보류」로 물음)
 
 ## 요청
 
@@ -94,6 +94,8 @@ started: 2026-11-30
 | 5 | 5. 대상 화면에서 찾은 고칠 점: 화면 예시 Waste Bin/Bottle 줄 `Waste Bin | Full | High-throughput Extraction(1)` — `module-units.csv`의 High-throughput Extraction에는 `Waste Bin`이 없고 `DWP Waste Bin` · `DWP Film Waste Bin`만 있음 (케이스 절 예시도 같음) | TI-DAS · LI-DAS #7, 케이스 | 3단계 (용어 점검) | C12 |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: 화면 예시 시약 줄 `5X GI-B(I) MOM … | High-throughput Extraction(1) / MB Storage` — `pcr-reagents.csv` 저장 위치는 `Plate Sealing > Cold Storage` | TI-DAS · LI-DAS #6 | 2단계 (기준데이터 대조) | C13 |
 | 7 | 4. 요청과 기존 화면이 맞지 않는 곳: 진행 중인 Run 작업(`20261130-정다예-run.md`)의 LI-RUN-01 #0 · LI-RUN-P 경로에 "Dashboard > [Run]" 진입이 있으나 기존 LI-DAS에는 [Run] 버튼이 없음. POL-EQP-003의 [Run] 위치(Dashboard · Run · Quick Start)와 함께 대조 | LI-DAS #3 · #4-1 | 2단계 | Q1 |
+| Q2 | Instrument Status 행(Status · Door Status · Event) 값의 뜻 (기존 원본은 Instrument 메뉴 참고 · 「표기되는 정보는 살짝 상이」, Instrument Overview TI-INS-01-T 3-5 · 3-6 정의로 그림) | TI-DAS · LI-DAS #5 | | O | |
+| Q3 | Today’s Orders 값이 0일 때 · 리셋 직후 표기 (기존 원본 · 정책 · Common UX에 정의 없음, 기존 화면대로 숫자만 그림) | TI-DAS · LI-DAS #1 | | O | |
 | 8 | 5. 대상 화면에서 찾은 고칠 점: 디스크립션 머리 `Inventory status 영역`(T #6) / `Inventory Status 영역`(L #6) 대소문자가 다름, `Insufficient  및` 띄어쓰기 두 칸 | TI-DAS #6, LI-DAS #6 | 3단계 | 3단계로 |
 
 ## 대상 화면의 반영 대기 항목
@@ -266,21 +268,24 @@ started: 2026-11-30
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | #6 노출: 장비 통합 상태 Running 또는 Inbound Trolley Docking이면 부족량 노출 | Inbound Trolley가 도킹되어 있거나 [Run Start] 뒤 진행 중인 Batch가 끝나지 않았으면(Partial Running · Error여도) 부족량 노출 (POL-INV-003 규칙 2) |  | TI-DAS · LI-DAS #6 | POL-INV-003 규칙 2 · 8 | O | O | |
-| C2 | Inventory Status 탭 Empty | Low | Insufficient | Low | Empty → Insufficient | TI-DAS #6 | status-values 재고 상태, TI-DAS-R01 | T 단독 | O | |
-| C3 | 시약 줄 270 rxns (3 sockets) | 270 rxns (3 sets) (LI-DAS와 같게) | 270 rxns (3 sockets) → 270 rxns (3 sets) | TI-DAS #6 | glossary.md Reagent 수량 표기, TI-DAS-R02, 요청자 확인 3 | T 단독 | - | |
-| C4 | Event 툴팁 예시 한국어 문구 | LI-DAS와 같은 영어 예시 | [HT Extraction(3)] ER-0112, 유닛의 상태를 확인해주세요. → [High-throughput Extraction (3)] E0001, Plate Gripper Failure. | TI-DAS #5-2 | TI-DAS-R08, 요청자 확인 2 | T 단독 | - | |
-| C5 | 화면 예시 Module 이름과 번호를 붙여 씀, 툴팁 HT Extraction 줄임말 | 이름 (번호) 띄어 씀, Module 이름은 modules.csv UI 표기 | High-throughput Extraction(1) → High-throughput Extraction (1) · Flexible Extraction(1) → Flexible Extraction (1) · Flexible Extraction(2) → Flexible Extraction (2) · PCR Setup(1) → PCR Setup (1) · PCR Setup(2) → PCR Setup (2) · [HT Extraction(3)] → [High-throughput Extraction (3)] | TI-DAS · LI-DAS #5 툴팁 · #6 · #7, 케이스 | 이름 (번호) 띄어쓰기, modules.csv, TI-DAS-R07 · LI-DAS-R06 | O | - | |
-| C6 | Module마다 [Door control], 디스크립션 5-2 [Unlock] 버튼 | 화면 · 디스크립션 모두 [Door Control], 누르면 Door Control Popup(LI-INS-01-P) (LI-INS-01-T #6과 같게) | Door control → Door Control | LI-DAS #5-2 | POL-EQP-008 규칙 2, LI-DAS-R02 · R06, 요청자 확인 4 | L 단독 | - | |
+| C2 | Inventory Status 탭 Empty | Low | Insufficient | Low | Empty → Insufficient | TI-DAS #6 | status-values 재고 상태, TI-DAS-R01 | T 단독 | O | 맞음 (기계 검사, 2026-12-01) |
+| C3 | 시약 줄 270 rxns (3 sockets) | 270 rxns (3 sets) (LI-DAS와 같게) | 270 rxns (3 sockets) → 270 rxns (3 sets) | TI-DAS #6 | glossary.md Reagent 수량 표기, TI-DAS-R02, 요청자 확인 3 | T 단독 | - | 맞음 (기계 검사, 2026-12-01 · 요청자 확인 3 값) |
+| C4 | Event 툴팁 예시 한국어 문구 | LI-DAS와 같은 영어 예시 | [HT Extraction(3)] ER-0112, 유닛의 상태를 확인해주세요. → [High-throughput Extraction (3)] E0001, Plate Gripper Failure. | TI-DAS #5-2 | TI-DAS-R08, 요청자 확인 2 | T 단독 | - | 맞음 (기계 검사, 2026-12-01 · 요청자 확인 2 값) |
+| C5 | 화면 예시 Module 이름과 번호를 붙여 씀, 툴팁 HT Extraction 줄임말 | 이름 (번호) 띄어 씀, Module 이름은 modules.csv UI 표기 | High-throughput Extraction(1) → High-throughput Extraction (1) · Flexible Extraction(1) → Flexible Extraction (1) · Flexible Extraction(2) → Flexible Extraction (2) · PCR Setup(1) → PCR Setup (1) · PCR Setup(2) → PCR Setup (2) · [HT Extraction(3)] → [High-throughput Extraction (3)] | TI-DAS · LI-DAS #5 툴팁 · #6 · #7, 케이스 | 이름 (번호) 띄어쓰기, modules.csv, TI-DAS-R07 · LI-DAS-R06 | O | - | 맞음 (기계 검사, 2026-12-01) |
+| C6 | Module마다 [Door control], 디스크립션 5-2 [Unlock] 버튼 | 화면 · 디스크립션 모두 [Door Control], 누르면 Door Control Popup(LI-INS-01-P) (LI-INS-01-T #6과 같게) | Door control → Door Control | LI-DAS #5-2 | POL-EQP-008 규칙 2, LI-DAS-R02 · R06, 요청자 확인 4 | L 단독 | - | 맞음 (기계 검사, 2026-12-01 · 요청자 확인 4 값) |
 | C7 | #4-1 · #5-2에 L-IOS Client Mode 조건 없음 | [Initialize] · [Stop] · [Door Control]은 MS Mode에서 보여 주지 않음 |  | LI-DAS #4-1 · #5-2 | client-mode-matrix Dashboard Initialize · Stop · Door Control (MS X) | L 단독 | O | |
-| C8 | #4 CURECA 전체 구동 상태, Cureca, Lis | 장비 통합 상태, CURECA, LIS (설명 글) |  | TI-DAS · LI-DAS #0 · #1 · #4 | terms.csv, TI-DAS-R03 · R04 · LI-DAS-R03 | O | - | |
+| C8 | #4 CURECA 전체 구동 상태, Cureca, Lis | 장비 통합 상태, CURECA, LIS (설명 글) |  | TI-DAS · LI-DAS #0 · #1 · #4 | terms.csv, TI-DAS-R03 · R04 · LI-DAS-R03 | O | - | 맞음 (기계 검사, 2026-12-01) |
 | C9 | #4-1 「Dashboard Info 내 [CURECA 구동 컨트롤러] 참고」, 공통 UX 참고 COMM-3-a | [Initialize] · [Stop] 활성 조건 · 동작을 풀어 쓰고 정책 참고 POL-EQP-003 (Patial Running → Partial Running) |  | LI-DAS #4-1 | POL-EQP-003 규칙 1 ~ 5 · 7, LI-DAS-R01 · R07 | L 단독 | - | |
 | C10 | #1 · #4 「Dashboard Info 페이지 참고」 | 집계 기준 · 장비 통합 상태를 풀어 쓰고 정책 참고 POL-SMP-009 · POL-TST-002 · POL-SMP-001 · POL-EQP-001 · 002 |  | TI-DAS · LI-DAS #1 · #4 | 헌법 3조, TI-DAS-R06 | O | - | |
 | C11 | Instrument Status 머리에 [+More] · [View All] | [View All]을 제거된 요소로 그림 (빨간 취소선) | View All → 없음 | TI-DAS · LI-DAS #5 | 요청자 확인 7: Dashboard에서 제공하지 않음, Instrument에만 있음 | O | O | |
 | C12 | Waste Bin/Bottle 예시 Waste Bin | Full | High-throughput Extraction(1) | High-throughput Extraction의 Unit 이름 DWP Waste Bin | Waste Bin → DWP Waste Bin (High-throughput Extraction (1) 줄) | TI-DAS · LI-DAS #7, 케이스 | module-units.csv HtExtraction | O | - | |
-| C13 | 시약 예시 5X GI-B(I) MOM … 저장 위치 High-throughput Extraction(1) / MB Storage | Plate Sealing (1) / Cold Storage | High-throughput Extraction(1) / MB Storage → Plate Sealing (1) / Cold Storage (5X GI-B(I) MOM 줄) | TI-DAS · LI-DAS #6 | pcr-reagents.csv 저장 위치 | O | - | |
+| C13 | 시약 예시 5X GI-B(I) MOM … 저장 위치 High-throughput Extraction(1) / MB Storage | Plate Sealing (1) / Cold Storage | High-throughput Extraction(1) / MB Storage → Plate Sealing (1) / Cold Storage (5X GI-B(I) MOM 줄) | TI-DAS · LI-DAS #6 | pcr-reagents.csv 저장 위치 | O | - | 맞음 (기계 검사, 2026-12-01) |
 | C14 | Confirm_014 [Stop] 선택 시 → 초기화 진행 | [Stop] 선택 시 → 중지 진행 (Stop은 실제로 멈춘 뒤 초기화가 진행되고 그 과정을 Stop으로 봄, POL-EQP-003 정의) |  | LI-DAS #4-1 Alert · Confirm 표 | POL-EQP-003 정의, 요청자 답 (2026-11-30), alert-catalog Confirm_014 | L 단독 | - | 맞음 (2026-11-30, 서보경: 「초기화 진행」 → 「중지 진행」으로 써 줘) |
 | C15 | 구동 컨트롤러 [Stop] 클릭 조건 Running, Patial Running / 그 외 비활성 | [Stop]은 장비 통합 상태가 Running, Partial Running, Paused일 때 활성 | | LI-DAS #4-1 | DS-0026 (결정, 씨젠 전환 13), POL-EQP-003 규칙 3 (5단계에 고침) | L 단독 | O | |
 | C16 | 구동 컨트롤러 [Stop] UX action 완료 시 준비 완료 상태로 자동 전환 | Stop 완료 신호를 받으면 모든 Module이 Ready면 Ready로 전환하고 Alert_023, Ready가 아닌 Module이 있으면 Error로 전환 | | LI-DAS #4-1 | DS-0026 (결정, 씨젠 전환 6 · 22), POL-EQP-003 규칙 4 (5단계에 고침) | L 단독 | O | |
+| C17 | 디스크립션 표기: Inventory status, Insufficient  및(두 칸), Waste bin/bottle, door, (L-IOS Only), 케이스 제목 두 칸 띄어쓰기, 참고 줄 · 번호 가리키기 모양 | Inventory Status, Insufficient 및, Waste Bin/Bottle, Door, (L-IOS Only) 뗌, 한 칸,  ·  모양 (오타 · 표기) |  | TI-DAS · LI-DAS #0 · #3 · #5 · #5-2(L) · #6 · #7, 케이스 Case 1 | 뒤 단계용 확인 항목 8, 용어 목록, description.md 2절 | O | - | 맞음 (오타, 2026-12-01) |
+| C18 | [+More] · CURECA 전체 구동 상태 · Event 표기 · [Unlock] 블록에 공통 UX 참고 없음(L 4-1 · 5-2는 COMM-3-a) | [More] (3-1 · 5-1 · 6-1 · 7-1)에 COMM-5-c, 장비 통합 상태(4)에 COMM-5-j, Event 표기(T 5-2 · L 5-3)에 COMM-5-v, [Door Control](L 5-2)에 COMM-5-c를 적음 (Common UX 컴포넌트로 그린 요소) |  | TI-DAS · LI-DAS #3-1 · #4 · #5-1 · #5-2 · #5-3 · #6-1 · #7-1 | 3단계 공통 3-3 「Common UX를 적용한 영역은 공통 UX 참고」 | O | - | 맞음 (Common UX, 2026-12-01) |
+| C19 | 부족 리스트 시약 이름 BB TUB, WB1 TUB, WB2 TUB, WB3 TUB, EB TUB | BB Tub, WB1 Tub, WB2 Tub, WB3 Tub, EB Tub ( UI 표기) | BB TUB → BB Tub · WB1 TUB → WB1 Tub · WB2 TUB → WB2 Tub · WB3 TUB → WB3 Tub · EB TUB → EB Tub | TI-DAS · LI-DAS #6 | glossary/consumables.csv (3단계 용어 점검) | O | O | |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -313,4 +318,4 @@ started: 2026-11-30
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: Confirm_014 · 버튼 동작 「Stop 선택 시 → 초기화 진행」 → 「Stop 선택 시 → 중지 진행」 (2026-11-30, 요청자 답)
+- 고친 카탈로그 줄: Confirm_014 · 버튼 동작 「Stop 선택 시 → 초기화 진행」 → 「Stop 선택 시 → 중지 진행」 (2026-11-30, 요청자 답) / Confirm_013 · Confirm_014 · Alert_021 · Alert_022 · Alert_023 · 사용 화면 「(Dashboard 구동 프로세스 프레임, CID 없음)」 → LI-DAS (2026-12-01, 3단계)
