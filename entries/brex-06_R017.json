@@ -2,11 +2,11 @@
   "id": "brex-06_R017",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-01T16:31:19+09:00",
+  "status": "대기",
+  "at": "2026-12-01T16:33:01+09:00",
   "createdAt": "2026-12-01T16:12:11+09:00",
   "by": "최고관리자",
-  "doneBy": "Claude",
+  "doneBy": "최고관리자",
   "pc": "BREX_06",
   "reqId": "R017",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "여기도 작업규칙 수정 된 내용 체크해서 반영해줘",
-  "note": "케이스 3 · 4단계 · 20261130-최고관리자-inventory - Q1 답대로 공통 글자 규칙과 다른 글자 9종을 T · L 12개 화면에서 고쳤습니다. Q2는 어느 버튼인지 풀어서 다시 묻습니다.\n\n**[고친 것]** (변경 확인 C93 ~ C98, 화면 · 디스크립션 · 화면 MD 모두)\n- Summary(01-T): `Inventory status` → `Inventory Status` · `Fill level` → `Fill Level` · 3-5 툴팁 끝, 안내 문구 `Shown only if system running or Inbound Trolley docked` · `No actions required` 끝에 마침표\n- Overview(02-T): 툴팁 `... individual stock details` 끝, 케이스 안내 문구 `No docked trolleys` · `No registered modules available` 끝에 마침표\n- Consumables · Reagents(03-T · 04-T): 버튼 `Item details` → `Item Details` · Status 툴팁 끝에 마침표 · (04-T) `Reagents type` → `Reagents Type`\n- Item details Popup(03-T-P · 04-T-P): 타이틀 `Item details` → `Item Details` · 표 항목명 `Location in storage` → `Location In Storage`\n- 디스크립션에서 바뀐 글자는 빨간색으로 표시했습니다. 글이 길어진 곳도 넘침 없습니다.\n\n**[고치지 않은 것]**\n- 옛 업데이트 메모(v2.1.14 · v2.1.18)와 IA 화면 이름(`Consumables Item details popup`, 경로)은 기록 · 이름이라 그대로 두었습니다.\n- 언어셋 DB 맞추기는 4단계 절차 4(UX 확정 뒤)에서 합니다.\n\n**[질문 대기]**\n- Q2 Item details Popup 맨 아래 하나뿐인 **[Close] 버튼**(Consumables · Reagents Popup, T · L 4개)의 Style\n  - Filled 유지 (추천)\n    지금처럼 채운 버튼. Common UX 「버튼이 하나뿐이면 Filled」\n  - Outlined\n    테두리 버튼. Common UX 「닫기 · 취소는 Outlined」\n  두 규칙이 이 버튼에서 갈려 정해 주셔야 합니다.\n- Q3 Summary(01-T) 1-7 툴팁 `Shows the quantity of consumables required for the Run.`의 `the Run`\n  - 규칙대로 고침 (추천)\n    `required for the run.`으로. UX가이드 4장 문장 안 예외의 예시와 같은 글\n  - 그대로 둠\n  Q1 때 빠졌던 것을 다시 보다 찾았습니다.\n\nInventory 작업 자체는 계속 4단계에서 고객 답(Q1 · DS-0014)을 기다립니다.\n\n규칙 점검: 4단계 「화면 수정 규칙」 순서(변경 확인 줄 → 화면 MD → Figma) · 「하지 않는 것」 지킴\n작업 기준: basis 2026-12-01 16:50 · 작업규칙 CURECA 작업규칙 @수정본(2026-12-01 15:35) · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
@@ -73,21 +73,19 @@
     }
   ],
   "marks": [],
-  "ask": {
-    "q": "Q2 · Q3을 골라 주세요 (Item details Popup [Close] Style · 01-T 툴팁 the Run)",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-01T16:26:13+09:00",
       "by": "최고관리자",
       "q": "Q1 · Q2를 골라 주세요 (공통 글자 규칙과 다른 화면 글자 9종 · Item details Popup [Close] Style)",
       "text": "Q1: 규칙대로 고침\nQ2: 어떤거!!"
+    },
+    {
+      "at": "2026-12-01T16:33:01+09:00",
+      "by": "최고관리자",
+      "q": "Q2 · Q3을 골라 주세요 (Item details Popup [Close] Style · 01-T 툴팁 the Run)",
+      "text": "Q2: Filled 유지\nQ3: 규칙대로 고침"
     }
   ],
   "raws": [
