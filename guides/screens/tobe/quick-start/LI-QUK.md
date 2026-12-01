@@ -70,10 +70,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - Insufficient : 재고가 0인<span style="color:red">(Insufficient: 그 품목을 쓰는 단계에서 Error로 가동 중단)</span> Consumable 항목 수
   - Low : <span style="color:red">필요 수량보다 1개 이상 적으나 가동은 가능한(Low)</span> Consumable 항목 수
   - Sufficient : 재고가 충분한 Consumable 항목 수
+- <span style="color:red">항목 수가 0이어도 0으로 노출</span>
+- <span style="color:red">항목 수를 선택해도 상세 화면으로 이동하지 않음</span>
 - <span style="color:red">재고 상태(Insufficient, Low)와 관계없이 [Quick Start] 선택 가능</span>
 - 데이터 집계 기준
   - Module 하위의 Unit 기준 카운팅
-- 공통 UX 참고 : COMM-4-a(4/4)<span style="color:red">, COMM-5-e</span>
+- 공통 UX 참고 : COMM-4-a(4/4)
 - <span style="color:red">정책 참고 : POL-INV-003, POL-SMP-007</span>
 
 **4  Run 실행을 위해 필요한 Reagent 수량 기준 재고 상태 영역**
