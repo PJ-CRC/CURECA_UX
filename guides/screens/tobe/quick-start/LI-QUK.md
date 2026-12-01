@@ -180,22 +180,22 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Quick Start | 화면 1 · 화면 8 · 케이스 Case 1-1 | |
+| Quick Start | 화면 1 · 화면 8 · 케이스 Case 1-1 | LID-QUK-001 |
 | Check samples, consumables, and reagents for the run. | 화면 1 · 케이스 Case 1-1 | |
-| Total Samples | 화면 2 · 케이스 Case 1-1 | |
-| STAT Samples | 화면 2 · 케이스 Case 1-1 | |
+| Total Samples | 화면 2 · 케이스 Case 1-1 | LID-RUN-017 |
+| STAT Samples | 화면 2 · 케이스 Case 1-1 | LID-RUN-018 |
 | Check Consumables Stock | 화면 3 | |
 | Check Reagent Stock | 화면 4 | |
-| Insufficient | 화면 3 · 화면 4 | |
-| Low | 화면 3 · 화면 4 | |
-| Sufficient | 화면 3 · 화면 4 | |
-| Expired reagents are discarded or returned unused, depending on the instrument. | 화면 4-1 · 디스크립션 4-1 | |
+| Insufficient | 화면 3 · 화면 4 | LID-DAS-028 |
+| Low | 화면 3 · 화면 4 | LID-DAS-029 |
+| Sufficient | 화면 3 · 화면 4 | LID-RUN-043 |
+| Expired reagents are discarded or returned unused, depending on the instrument. | 화면 4-1 · 디스크립션 4-1 | LID-RUN-058 |
 | Check Test Protocol | 화면 5 | |
-| Pre-Treatment Protocol | 화면 5 | |
-| Extraction Protocol | 화면 5 | |
-| SG protocol | 화면 5 | |
+| Pre-Treatment Protocol | 화면 5 | LID-STN-002 |
+| Extraction Protocol | 화면 5 | LID-STN-003 |
+| SG protocol | 화면 5 | LID-STN-013 |
 | Check Waste Bin/Bottle | 화면 6 | |
-| Full | 화면 6 | |
-| Almost Full | 화면 6 | |
-| Available | 화면 6 | |
-| Cancel | 화면 7 · 케이스 Case 1-1 | |
+| Full | 화면 6 | LID-DAS-030 |
+| Almost Full | 화면 6 | LID-DAS-031 |
+| Available | 화면 6 | LID-RUN-059 |
+| Cancel | 화면 7 · 케이스 Case 1-1 | LID-STN-021 |
