@@ -2,11 +2,11 @@
   "id": "daye_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-01T10:38:58+09:00",
+  "status": "대기",
+  "at": "2026-12-01T10:43:19+09:00",
   "createdAt": "2026-11-30T19:38:14+09:00",
   "by": "정다예",
-  "doneBy": "Claude",
+  "doneBy": "정다예",
   "pc": "DAYE",
   "reqId": "R003",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,24 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "quick start 옮겨줘\n이전 작업물: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-95160 (Quick Start_asis 페이지)\n(Claude 앱 대화에서 받은 요청을 Workbench 요청으로 등록)",
-  "note": "케이스 3 · 4단계 · 20261130-정다예-quick-start — 사용자 확인 목록이 모두 풀려 기계 검사를 통과했습니다. UX 확정 여부를 여쭙니다.\n\n**[반영한 것]**\n- 변경 확인 C9 · C11 · C14 · C18 · C19: 맞음 (2026-12-01) 기입\n- LI-QUK Figma: C9 · C11 · C14 · C18 라벨 6개와 사용자 확인 목록 프레임 지움 (두 그룹 모두 비어 목록 통째로 지움, C19 라벨은 원래 없었음)\n- 기계 검사 (절차 1 순서 4): 통과 — 디스크립션 화면 MD = Figma, 라벨 · 목록 = 작업 기록, 글자 넘침 · 번호 표시 가림 없음\n- 기획 진행 표시: 케이스 3이라 바꾸지 않음\n\n**[질문 대기] 답해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- | --- |\n| Q1 | LI-QUK | 사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 하시겠습니까? | 확정 / 아직 | | 확정: UX 확정 기입 · 업데이트 메모(재설계 후 변경 내역) 만듦 · 기획 진행 표시는 케이스 3이라 그대로 · 언어셋 정리로 · 아직: 고객 UX 검토 질의를 기다림 |\n| Q2 | LI-QUK UI 작업 줄 (Q1이 아직이면 답하지 않아도 됨) | 요건 1의 UI 작업 줄 (1단계 임시 값 「대상 아님」) | 대상 / 대상 아님 | 대상 | 대상: 화면 표기 글자가 바뀜(C15 — #1 문구 끝 마침표, #3 Check Consumables Stock, #4 Check Reagent Stock, #5 Check Test Protocol, #6 Check Waste Bin/Bottle), #4-1 안내 상자를 Info Box로(C18), Case 1-1 로딩 표시를 Circular Indicator로(C19). 디자인 화면은 읽지 않아 그쪽에서 이 글자를 쓰는 곳은 보지 못함 · 대상 아님: 작업 기록에 바뀐 값과 이유를 적음 |\n| Q3 | LI-QUK #1 · #8 「Quick Start」 (요청자 확인 14) | 같은 글자인데 한국어 번역이 다름: LID-QUK-001 「빠른 시작」 / 공통 LID-COM-MEN-037(LNB 버튼) 「빠른 검사 시작」 (다른 언어는 같음) | LID-QUK-001 그대로 / 공통에 맞춤 | LID-QUK-001 그대로 | LID-QUK-001 그대로: 이 화면 CID 줄(법인 검토 완료)을 씀 · 공통에 맞춤: 5단계에서 LID-QUK-001 한국어를 「빠른 검사 시작」으로 |\n| Q4 | LI-QUK #2 「Total Sample」 · 「STAT Sample」 (요청자 확인 15) | 비슷한 글자: 언어셋 LID-RUN-017 「Total Samples」 · LID-RUN-018 「STAT Samples」(CID에 LI-QUK 있음, Run · Sample Tracking도 씀). 같은 글자로 볼까요? | 화면을 Samples로 / 언어셋 줄을 Sample로 / 다른 글자 | | 화면을 Samples로: UX 확정 뒤 고칠 때대로 #2 · Case 1-1 화면 글자 고침 · 언어셋 줄을 Sample로: 5단계에서 두 줄 영어를 고침(다른 화면도 바뀜) · 다른 글자: 새 줄로 넣음 |\n\n- 기계 검사 한 번 더: 절차 1 기계 검사 뒤로 고친 화면이 없어 묻지 않음 · Ver: 케이스 3이라 묻지 않음\n- Q3 · Q4는 절차 4 언어셋 대조에서 물을 것을 미리 찾은 것(대소문자 · 마침표만 다른 5줄은 공통 글자 규칙대로 화면에 맞춤, 묻지 않음)\n\n규칙 점검: 4단계 절차 1 「답을 받는 대로 고침」 · 「해결 시 처리」 · 기계 검사 지킴\n작업 기준: basis 2026-11-30 19:40 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "UX 확정 여부(Q1)와 UI 작업 줄 · 언어셋 질문(Q2 ~ Q4)을 골라 주세요. 고객 UX 검토를 기다리면 Q1 「아직」",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      },
-      {
-        "label": "아직 - 고객 UX 검토 기다림"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-11-30T19:48:38+09:00",
@@ -60,6 +49,12 @@
       "by": "정다예",
       "q": "남은 변경 확인 C9 · C11 · C14 · C18 · C19가 맞는지 골라 주세요",
       "text": "C9, C11, C14, C18 ~ C19: 맞음"
+    },
+    {
+      "at": "2026-12-01T10:43:19+09:00",
+      "by": "정다예",
+      "q": "UX 확정 여부(Q1)와 UI 작업 줄 · 언어셋 질문(Q2 ~ Q4)을 골라 주세요. 고객 UX 검토를 기다리면 Q1 「아직」",
+      "text": "추가적으로 수정되어야할게 있어 Total Sample, STAT Sample > 이 워딩이 Total Samples, STAT Samples 으로 수정되었어"
     }
   ],
   "raws": [
