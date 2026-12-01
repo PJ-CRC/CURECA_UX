@@ -57,7 +57,7 @@ started: 2026-11-30
 | Reagent Item details Popup (LI-IVT-04-T-P) | 3 | O | |
 | Waste Bin/Bottle (LI-IVT-05-T) | 3 | O | |
 | Inventory Usage History (LI-IVT-06-T) | 3 | O | |
-| Inventory Summary (TI-IVT-01-T) 등 T-IOS 8개 | 1 | X | 짝 화면 · 고치지 않음 (요청 글: L-IOS만. 앞 작업 `20261127-최고관리자-inventory`에서 다시 그림) |
+| Inventory Summary (TI-IVT-01-T) 등 T-IOS 8개 | 1 | X | 짝 화면 · 고치지 않음 (요청 글: L-IOS만. 앞 작업 `20261127-최고관리자-inventory`에서 다시 그림). 예외: 작업규칙 수정본 점검(Workbench R017, 2026-12-01)은 요청 글 「여기도」대로 T · L을 함께 고침(C93 ~ C98의 공통 글자 규칙 포함) |
 
 - 대상 화면은 요청 글 "이번에는 L-IOS"와 링크(`Inventory_asis(진행중)` 페이지)를 IA의 Inventory 메뉴(`LI-IVT-…`) L-IOS 화면 8개 모두로 읽었습니다(IA `ia/ia-screens.csv` 200 ~ 207줄). 8개 모두 `screens/tobe/`에 화면 MD가 없어 케이스 3입니다(케이스 3 순서 4대로 빈 틀을 만듦).
 - 함께 걸리는 다른 화면: 해당 없음 (옮겨 다시 그리는 요건이라 바뀌는 글자 · Common UX 규칙 · 호출 동작이 없음)
