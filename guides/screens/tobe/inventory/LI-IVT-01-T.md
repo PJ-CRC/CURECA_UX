@@ -96,7 +96,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
   - <span style="color:red">~~Shows required items by replenishment priority, visible only when system is running or Inbound Trolley is docked~~</span>
   - <span style="color:red">~~Shows required items by replenishment priority~~</span>
   - Visible only when the system is running or the Inbound Trolley is docked.
-  - Shows the quantity of consumables required for the Run.
+  - Shows the quantity of consumables required for <span style="color:red">the run.</span>
 - 공통 UX 참고 : COMM-5-v
 
 **3  Waste Bin/Bottle Status 영역**
@@ -220,7 +220,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 | Shown only if system running or Inbound Trolley docked. | 디스크립션 1 · 케이스 Case 2-1 | LID-DAS-009 |
 | No actions required. | 디스크립션 1 · 3 · 케이스 Case 3-1 | LID-IVT-009 |
 | Visible only when the system is running or the Inbound Trolley is docked. | 디스크립션 1-7 | LID-IVT-041 |
-| Shows the quantity of consumables required for the Run. | 디스크립션 1-7 | LID-IVT-042 |
+| Shows the quantity of consumables required for the run. | 디스크립션 1-7 | LID-IVT-042 |
 | Shows waste bin/bottle requiring emptying, prioritized by Full and Almost Full status. | 디스크립션 3-5 | LID-IVT-011 |
 | MB DWP · EB DWP · 300 μL Tip · PBS Tub · 1000 μL Tip · BB Tub · WB1 Tub · WB2 Tub · WB3 Tub · EB Tub · MB Tube | 화면 1-2 (품목 이름) | LID-IVT-054 · LID-IVT-055 · LID-IVT-056 · LID-IVT-057 · LID-IVT-058 · LID-IVT-059 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-063 · LID-MAS-013 |
 | High-throughput Extraction · PCR Setup · Consumable Storage · Flexible Extraction · Plate Sealing · Universal PCR · Sample Pre-treatment | 화면 1-2 · 3-2 (Module 이름) | LID-EVT-051 · LID-SPT-026 · LID-EVT-049 · LID-EVT-052 · LID-SPT-032 · LID-EVT-053 · LID-EVT-050 |
