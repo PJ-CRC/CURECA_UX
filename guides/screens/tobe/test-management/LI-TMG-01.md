@@ -141,6 +141,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
   - T-IOS에서 수신되는 Sample 응급 여/부 상태 정보
 - 정책 참고 : POL-SMP-002, POL-SMP-006, POL-SMP-008
 - 케이스 참고 : LI-TMG-01/Case > Case 1
+- 케이스 참고 : LI-TMG-01/Case > Case 2
 
 **3  검사 오더 정보 요약**
 - 동작
