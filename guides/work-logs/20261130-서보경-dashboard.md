@@ -247,8 +247,8 @@ started: 2026-11-30
   - 기존 원본에서 콘텐츠 영역 틀 아래에 가려져 보이지 않던 요소 2개(Icon/Alert Error 1234,570 · [View All] 562,708, T · L 같음)는 그리지 않음. [View All]은 C11대로 디스크립션에 빨간 취소선
   - 원본 케이스(SB_Dashboard Info)에 Case 번호 · 노란 띠 · 설명 글이 없어 Case 1로 적고, 노란 띠는 조각 모습대로 1-1 「표시할 항목이 있을 때」 · 1-2 「표시할 항목이 없을 때」, 설명 글은 두지 않음. 원본 케이스 제목의 띄어쓰기 두 칸은 한 칸으로(C17)
   - [More]: 원본 Round(+ More) → Common UX Square Outlined S (Left Icon = Interface/Plus). 모양이 같아 변경 확인을 두지 않음
-  - 장비 통합 상태: 원본 Running 칸(168×50) → Status/CURECA (Running), 너비 168 · 높이 25(컴포넌트 높이 그대로), 원본 세로 가운데에 맞춤
-  - 구동 컨트롤러(L): 원본 Round 버튼 2개(123×47) → Square Outlined L(123×48). 원본은 두 버튼 모양이 같았으나 장비 통합 상태 Running이라 [Initialize] Disabled · [Stop] Enabled (POL-EQP-003)
+  - 장비 통합 상태: 원본 Running 칸(168×50) → Status/CURECA (Running), 너비 168 · 높이 25(컴포넌트 높이 그대로), 원본 세로 가운데에 맞춤 → 4단계(2026-12-01, 요청자 지적): 너비를 글자에 맞춤(63), [Initialize] 왼쪽 16에 두고 [More] · 버튼과 세로 가운데를 맞춤(TI는 버튼이 없어 같은 오른쪽 끝 1418에 둠). 번호 표시 4 · 4-1도 함께 옮김. Case 2 구동 컨트롤러 조각도 같게(조각 301×72 · 269×72, 옆 장면 · 노란 띠 너비를 당김)
+  - 구동 컨트롤러(L): 원본 Round 버튼 2개(123×47) → Square Outlined L(123×48) → 4단계(2026-12-01, 요청자 지적) Square Outlined S(71×32, 두 버튼 같은 너비, 사이 8)로 줄임. 원본은 두 버튼 모양이 같았으나 장비 통합 상태 Running이라 [Initialize] Disabled · [Stop] Enabled (POL-EQP-003)
   - [Door Control] 8개(L): 글자가 길어져 버튼 너비 98(원본 75). Sample Storage · Consumable Storage · Sample Pre-treatment 버튼을 -5 · -5 · +9px 옮겨 겹침 없앰(배치 넓힘, 버튼 사이 5px 이상)
   - [Door Control] 8개(L) 배경 (4단계, 2026-12-01): 3단계에서 Square Outlined 기본값(배경 없음)으로 그려 회색 카드 위에서 투명하게 보였음. 원본(3543:7951 등)은 Outlined에 흰 배경을 덮어씀 → 요청자 답대로 원본처럼 흰 배경을 깖. Gray는 Common UX COMM-5-c에서 조회 조건 초기화(Reset) 전용이라 쓰지 않음. 같은 모양인 Instrument LI-INS-01-T [Door Control]은 이번에 고치지 않음
   - Event 아이콘: 원본 Icon/Alert Error(32) → Interface/Exclamation_Circle_Solid(24)를 원본 가운데에 둠. 3단계에서 색을 칠하지 않아 검정으로 남았던 것을 4단계(2026-12-01, 요청자 지적)에 Common UX COMM-5-v(Error 빨강 · Warning 주황) · Instrument To-Be(TI-INS-01-T Event Icon (Error) · (Warning))와 같게 원본 색으로 칠함: Error 205/50/50(Flexible Extraction 열) · Warning 237/200/50(High-throughput Extraction 열), 이름 Event Icon (Error) · (Warning). TI · LI 같음
