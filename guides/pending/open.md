@@ -75,6 +75,7 @@
 | LI-IVT-01-T-R06 | Inventory | Inventory Summary (LI-IVT-01-T) | 점검 발견 | 1-7 툴팁 취소선이 L-IOS에만 있음 | TI-IVT-01-T와 같은 현재 문구로 맞춤 | TI-IVT-01-T 반영 대기 목록 6 | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-01-T-R07 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 번호 2 없음, 0 "사용여부가 '사용'인 모듈" | 번호 정리, Enabled인 Module | POL-EQP-009 | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-01-T-R08 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | IA "짝 화면 동일"이 비어 있으나 화면은 같음 | IA `LI-IVT-01-T` 줄의 짝 화면 동일을 Y로 (1단계 요청자 답, 2026-11-30) | `ia/ia-screens.csv` | 작업 중 (20261130-최고관리자-inventory) |
+| LI-IVT-01-T-R09 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 1-7 Tooltip 문구 "Shows the quantity of consumables required for the Run." (문장 안 일반 명사 Run이 대문자) | 디스크립션에 넣음: "Shows the quantity of consumables required for the run." 화면 표기 글자도 같게 | UX가이드 `Common UX 가이드.md` 4장 공통 글자 규칙 「적용하지 않는 글자」 문장 안 표준어 예외 (2026-12-01, 앞에 the가 와 일반 명사), 짝 항목 TI-IVT-01-T-R12 | 대기 |
 | LI-IVT-02-T-R01 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | Tab 이름 "Reagent" | Reagents | IA | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-02-T-R02 | Inventory | Inventory Overview (LI-IVT-02-T) | 점검 발견 | 1-2 "데이트 업데이트", 1-3 "차감되지 않는며" | 데이터 업데이트, 차감되지 않으며 | 오타 | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-02-T-R03 | Inventory | Inventory Overview (LI-IVT-02-T) | 기준 자료 변경 | 0 "사용여부가 '사용'인 모듈", 1-1 "투입 트롤리", "회수 트롤리", "검체" | Enabled인 Module, Inbound Trolley, Outbound Trolley, Sample | POL-EQP-009, `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
@@ -102,6 +103,7 @@
 | LI-IVT-06-T-R05 | Inventory | Inventory Usage History (LI-IVT-06-T) | 점검 발견 | 3 형식 ".CVS" | .CSV | 오타 | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-06-T-R06 | Inventory | Inventory Usage History (LI-IVT-06-T) | 다른 화면 파급 | 목록 "Reagents", 빈 Usage·Barcode 값, Module과 Unit이 맞지 않는 예시 줄 | TI-IVT-06-T 반영 대기 목록 1~3과 같음 | TI-IVT-06-T | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-06-T-R07 | Inventory | Inventory Usage History (LI-IVT-06-T) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 작업 중 (20261130-최고관리자-inventory) |
+| TI-IVT-01-T-R12 | Inventory | Inventory Summary (TI-IVT-01-T) | 기준 자료 변경 | 1-7 Tooltip 문구 "Shows the quantity of consumables required for the Run." (문장 안 일반 명사 Run이 대문자) | 디스크립션에 넣음: "Shows the quantity of consumables required for the run." 화면 표기 글자도 같게 | UX가이드 `Common UX 가이드.md` 4장 공통 글자 규칙 「적용하지 않는 글자」 문장 안 표준어 예외 (2026-12-01, 앞에 the가 와 일반 명사), 짝 항목 LI-IVT-01-T-R09 | 대기 |
 | TI-IVT-06-T-R11 | Inventory | Inventory Usage History (TI-IVT-06-T) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | TI-LOG-01-R04 | Login | Sign in (TI-LOG-01) | 점검 발견 | Sign in / Sign In (화면 이름과 버튼) | 대소문자 PD-0001 결정 후 통일 | PD-0001 | 대기 |
 | TI-LOG-02-P-R03 | Login | Account Locked (TI-LOG-02-P) | 점검 발견 | Ok | OK (대소문자 PD-0001 결정 후) | PD-0001 | 대기 |
