@@ -2,11 +2,11 @@
   "id": "daye_R003",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-11-30T20:21:27+09:00",
+  "status": "대기",
+  "at": "2026-12-01T09:47:41+09:00",
   "createdAt": "2026-11-30T19:38:14+09:00",
   "by": "정다예",
-  "doneBy": "Claude",
+  "doneBy": "정다예",
   "pc": "DAYE",
   "reqId": "R003",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,30 +18,25 @@
   "type": "요청",
   "layout": "",
   "text": "quick start 옮겨줘\n이전 작업물: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-95160 (Quick Start_asis 페이지)\n(Claude 앱 대화에서 받은 요청을 Workbench 요청으로 등록)",
-  "note": "케이스 3 · 3단계 → 4단계 절차 1 · 20261130-정다예-quick-start — Quick Start(LI-QUK)를 「Quick Start_tobe(작업중)」에 다시 그렸습니다. 사용자 확인 목록의 답을 골라 주세요.\n\n**[3단계에서 한 일]**\n- 화면 MD: screens/tobe/quick-start/LI-QUK.md (디스크립션 0 ~ 8 · 케이스 1 · Confirm 2 · 화면 표기 글자 19줄)\n- Figma: 섹션 LI-QUK (기획 프레임 · LI-QUK/Case · 업데이트 메모 2 · 사용자 확인 목록), 시스템 구분 L-IOS - 2.1 · 기획 진행 표시(asis 그대로 검토 완료 2026.08.24) · 메뉴 보드 Quick Start · 차수 보드 2.1 2차\n- 카드 3 · 6은 Common UX Card/Table, 4-1 안내는 Info Box, 버튼은 Square L, 케이스 로딩은 Spinner로 그림. Popup 틀 · Sample 타일 · 카드 4 · 5는 기존 화면에서 따옴\n- 카탈로그: Confirm_001 조건 「Quick Start [Cancel] 선택 시」, Confirm_002 조건 「[Run Start] · [Quick Start] 선택 시」\n- 마침 점검(기계 검사) 통과. 사용자 확인 목록: 질문 대기 3 · 변경 확인 7\n\n**[질문 대기] 답을 정해 주실 것** (작업 기록 Q1 ~ Q3 = 이 요청 Q16 ~ Q18)\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- | --- |\n| Q16 | LI-QUK #6 (작업 기록 Q1) | 영역 타이틀 표기 | Check Waste Bin/Bottle / Check waste bin/bottle | Check Waste Bin/Bottle | Check Waste Bin/Bottle: 지금 그대로 (공통 글자 규칙 · Run 화면과 같음) · Check waste bin/bottle: #6 타이틀 「Check Waste Bin/Bottle → Check waste bin/bottle」 |\n| Q17 | LI-QUK #3 · #4 · #6 (작업 기록 Q2) | 상태별 항목 수를 눌러 이동하는지와 0일 때 표기 (기존 원본 · 정책서 · Common UX에 없음) | 누르지 않음 · 0 노출 / 고객에게 물음 | | 누르지 않음 · 0 노출: #3 · #4 · #6에 「항목 수는 선택해도 이동 없음, 0개면 0 노출」 줄 추가 · 고객에게 물음: 라벨 남기고 고객 UX 검토에서 받음 |\n| Q18 | LI-QUK #3 · #6 (작업 기록 Q3) | Card/Table에 맞는 Variant가 없어 Item=1, Columns=3로 그림 | Card/Table 그대로 / 기존 카드 모양 | Card/Table 그대로 | Card/Table 그대로: 지금 그대로 (Common UX 컴포넌트 우선) · 기존 카드 모양: #3 · #6을 기존 카드(청록 제목 띠 · 체크 아이콘 · 색 열 제목)로 따와 그림, C20 되돌림 |\n\n**[변경 확인] 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 근거 | 고를 것 |\n| --- | --- | --- | --- | --- | --- |\n| C3 | LI-QUK #2 | Total · STAT Sample 「(트롤리에 도킹된)」 | Trolley 또는 STAT Storage로 도킹된 Run 대상 Sample 수 / 그중 STAT Storage Sample 수 | POL-SMP-007 · 008 · 005 | 맞음 / 되돌림 |\n| C9 | LI-QUK #6 | Full 「적재율 100%」 | Full = 만재 센서 감지(센서 없으면 100%), 감지 전엔 100% 이상도 Almost Full | POL-INV-005 | 맞음 / 되돌림 |\n| C11 | LI-QUK #7 | Confirm_001 조건 「Quick Start 진행 중 [X]」 | 조건을 「Quick Start [Cancel]」로 맞춤 (화면 그대로) | POL-SMP-007 | 맞음 / 되돌림 |\n| C14 | LI-QUK #3 · #4 · #6 · #8 | 재고 · Waste 상태와 [Quick Start] 관계 없음 | 상태와 관계없이 [Quick Start] 선택 가능, 부족 · 가득 찬 항목은 그 단계에서 Error | POL-SMP-007 | 맞음 / 되돌림 |\n| C18 | LI-QUK #4-1 | 직접 그린 안내 상자 (연한 청록) | Common UX Info Box (바탕 · 테두리 색 바뀜) | COMM-5-i | 맞음 / 되돌림 |\n| C19 | LI-QUK Case 1 | 로딩 표시 (청록) | Common UX Spinner (색 바뀜) | COMM-5-k | 맞음 / 되돌림 |\n| C20 | LI-QUK #3 · #6 | 청록 제목 띠 · 체크 아이콘 · 색 열 제목 카드 (높이 152) | Common UX Card/Table (높이 109) | COMM-5-e | 맞음 / 되돌림 |\n\n**[반영한 항목]** (3단계에서 확인됨 — 이상한 줄만 번호로 알려 주세요)\n- C1 #0 노출 항목 → (2) ~ (6) 여섯 항목으로 맞춤\n- C2 #0 노출 조건 → 장비 통합 상태 · Run 실행 조건 다섯 가지, 불만족 시 LI-RUN-P\n- C4 · C5 · C6 #3 · #4 재고 상태 정의 덧붙임 · Reagent도 같은 재고 상태 · nsufficient → Insufficient\n- C7 #4-1 유효기한 → Expiration Date, 만료 Reagent가 있어도 [Quick Start] 가능\n- C8 #5 Applied Protocol로만 Run, Protocol 선택 불가\n- C10 #6 waste bin/bottle · 폐기함 → Waste Bin/Bottle\n- C12 Confirm_002 조건에 [Quick Start] 더함 / C13 경로 → LNB > Quick Start\n- C15 공통 글자 규칙: 문구 끝 마침표 · 영역 타이틀 대소문자 / C16 Popup 유형 · 공통 UX · 정책 참고 줄 / C17 로딩 중 설명(Spinner · '-' · 비활성)\n\n[확인 필요] Figma 「Quick Start_tobe(작업중)」 섹션 LI-QUK에서 라벨(Q · C)과 사용자 확인 목록으로도 볼 수 있습니다.\n\n규칙 점검: 3단계 「하지 않는 것」 · 마침 점검(1 ~ 20) 지킴. 다르게 한 것 — 사용자 확인 목록은 블록 여러 개를 채우기 작업으로 만들 수 없어 use_figma로 템플릿을 복제해 채움(패널 · 라벨 · 프레임 높이는 채우기 작업 J213)\n작업 기준: basis 2026-11-30 19:40 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "사용자 확인 목록(Q16 ~ Q18 · 변경 확인 C3 · C9 · C11 · C14 · C18 · C19 · C20)의 답을 골라 주세요",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      },
-      {
-        "label": "모두 맞음 · Q17 고객에게 물음"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-11-30T19:48:38+09:00",
       "by": "정다예",
       "q": "[1단계] 요건 목록과 반영 대기 항목(Q1 ~ Q9)을 골라 주세요.",
       "text": "추천대로 진행"
+    },
+    {
+      "at": "2026-12-01T09:47:41+09:00",
+      "by": "정다예",
+      "q": "사용자 확인 목록(Q16 ~ Q18 · 변경 확인 C3 · C9 · C11 · C14 · C18 · C19 · C20)의 답을 골라 주세요",
+      "text": "(요청자 정다예가 Claude 앱 대화에서 답함 — 작업 기록 Q1 ~ Q3 번호로 답해서 이 요청 번호로 옮겨 적음)\nQ16: Check Waste Bin/Bottle (「이렇게 반영해줘」)\nQ17: 상태별 항목 수를 눌러 상세로 가는 기능은 별도로 없음. 0일 때 표기 — 해당 영역이 노출되는 한 0일 때도 표기\nQ18: Check Reagent Stock 영역과 동일한 형태로 수정 필요 (Check Consumables Stock 영역 포함)\n변경 확인 C3 · C9 · C11 · C14 · C18 · C19 · C20: 이번 답에 없음"
     }
   ],
   "raws": [
