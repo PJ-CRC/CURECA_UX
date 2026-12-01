@@ -35,54 +35,65 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 - 정의
   - Event History의 특정 Event의 상세 정보가 노출되는 화면
 - 동작
-  - Event History 목록에서 특정 Event 클릭 시 진입
-  - 이중 Popup이 아닌, Event Popup 내에서 목록 → 상세로 전환되는 구조
+  - Event History 목록에서 Event 클릭 시 진입 : TI-EVT-P (3)
+  - Event Message의 [View Details] 클릭 시 진입 : TI-EVT-02-P (9)
+  - 별도 Popup이 아닌, Event Popup 안에서 목록 → 상세로 전환
 - User Type : Service, Admin, User
 
 **1  Event Info**
 - 정의
-  - 선택한 Event의 상세 정보를 확인할 수 있는 영역으로, Event와 관련된 주요 속성 제공
+  - 선택한 Event의 상세 정보 영역
 - 노출 항목
-  - Event ID : Event를 식별하기 위한 고유 키 값으로, Event별로 서로 다른 ID 부여
-  - ㄴ ID 생성 규칙 : Event 생성 시 시스템에서 자동으로 순차 증가되는 고유 ID 부여. 생성된 ID는 중복되지 않으며, Event 식별을 위한 Primary Key로 사용
-  - Event Code : Event의 발생 유형을 구분하는 코드 값(에러 코드와 유사한 개념)
+  - Event ID : Event를 구분하는 고유 번호 (Event 생성 시 시스템이 순차 부여)
   - Type : Event 종류 (Instrument, Inventory, Sample, System)
-  - Description : Event Code에 따라 정의된 Event의 상세 내용 노출
-  - Effect : Event Code에 연계된 Scenario Code의 'description' 내용 노출
-  - ㄴ 연계된 코드가 없는 경우, '-' 노출
-  - ㄴ N개인 경우, 목록형으로 기호를 표기하여 N개 노출
-  - ㄴ 참고 문서명 : [SRD] CURECA Prep 및 Dx 장비 Event 정의
-  - Recommended Action : Event Code에 따라 정의된 조치 방법 노출
-  - Level : Event의 중요도를 나타내며, Error 또는 Warning 값으로 구분
-  - Status : Event Status 값인 Open 또는 Closed 노출 (상태 변경 불가)
   - Occurred Date/Time : Event 발생 일시 / 표기 : YYYY-MM-DD hh:mm
+  - Code : Event의 발생 유형을 구분하는 Event Code
+  - Level : Event 중요도 (Error, Warning)
+  - Status : Event Status 값 (Open, Closed)
+  - Description : Event Code에 따라 정의된 Event 내용
+    - 값이 없을 경우, '-' 노출
+  - Effect : Event Code에 연계된 Scenario Code의 description
+    - 연계된 코드가 없을 경우, '-' 노출
+    - 2개 이상일 경우, 글머리 기호 목록으로 모두 노출
+    - 참고 문서 : [SRD] CURECA Prep 및 Dx 장비 Event 정의
+  - Recommended Action : Event Code에 따라 정의된 조치 방법
+    - 값이 없을 경우, '-' 노출
+  - Description, Effect, Recommended Action은 내용이 길 경우 줄바꿈하여 모두 노출
 - 정책 참고 : POL-EVT-001, POL-EVT-002
 
 **2  Instrument Info**
 - 정의
-  - Event가 Instrument에서 발생한 경우, 해당 Instrument의 Module / Unit / Process 정보 노출
-  - Event가 Module 단위에서만 유효한 경우, Unit 값은 '-' 노출
-  - Instrument와 무관한 Event의 경우, Module / Unit / Process 전체 '-' 노출
+  - Event가 발생한 Instrument 정보 영역
+- 노출 항목
+  - Module : Event가 발생한 Module
+  - Unit : Event가 발생한 Unit
+    - Module 단위 Event일 경우, '-' 노출
+  - Process : Event가 발생한 Module이 담당하는 검사 단계 (Sample Preparation, Nucleic Acid Extraction, PCR Setup, Plate Sealing, PCR)
+  - Instrument와 무관한 Event일 경우, Module, Unit, Process 모두 '-' 노출
 - 정책 참고 : POL-EVT-001
 
 **3  Notes**
 - 정의
-  - Resolution Notes 읽기 전용(Read only) 영역
-  - 영역은 늘 노출, 작성된 Resolution Notes가 있을 경우 그 내용 노출
+  - 선택한 Event의 조치 기록(Resolution Notes)을 보여 주는 읽기 전용 영역
+- 노출 항목
+  - 작성된 Resolution Notes가 있을 경우, 그 내용 노출
+  - 없을 경우, 빈 칸 노출
 - 정책 참고 : POL-EVT-002
 
 **4  Updated Date/Time, Updated by**
 - 정의
   - Event의 Status 값이나 Resolution Notes가 변경/작성될 경우, 변경 시점과 변경 사용자의 정보를 노출하는 영역
 - 노출 항목
-  - Updated Date : 정보가 변경된 일시
+  - Updated Date/Time : 정보가 변경된 일시 / 표기 : YYYY-MM-DD hh:mm
   - Updated by : 정보를 변경한 사용자의 로그인 ID
+  - 변경 이력이 없을 경우, 각 값 '-' 노출
 - 정책 참고 : POL-EVT-002
 
 **5  [List] 버튼**
 - 동작
-  - 클릭 시 Event 목록 페이지로 이동
-  - 이전 페이지 유지 : 사용자가 특정 페이지(예: 페이지 3)에서 상세 페이지로 진입한 경우, 이전에 조회하던 페이지(페이지 3)로 복귀
+  - 클릭 시, Event 목록으로 전환 : TI-EVT-P
+  - 목록에서 진입한 경우, 이전에 조회하던 검색 조건과 페이지 유지
+  - Event Message에서 진입한 경우, Default 검색 조건의 목록 1페이지 노출
 
 **6  닫기**
 - 동작
