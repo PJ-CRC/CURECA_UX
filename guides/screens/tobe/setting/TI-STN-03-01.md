@@ -1,122 +1,205 @@
 ---
-cid:
-pair_cid:
-tl_relation:   # 동일 | 권한 차이 | 기능 추가 | 단독
-title:
-path:
-type:          # Page | Popup | Tab
-version:       # X.Y.ZZ. 케이스 1 · 2는 4단계 UX 확정 때 요청자가 정한 값(그 전까지 케이스 1은 기존 Ver, 케이스 2는 비움), 케이스 3은 기존 화면의 Ver 그대로 (reference-rules/description.md 7절 "화면 정보에 적는 값")
-date:          # YYYY.MM.DD. 케이스 3은 기존 화면의 Date 그대로, 케이스 1 · 2는 작성일
-author:        # 케이스 3은 기존 화면 담당자 그대로, 케이스 1 · 2는 요청자
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
-source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+cid: TI-STN-03-01
+pair_cid: LI-STN-03-01
+tl_relation: 기능 추가
+title: Pre-Treatment Protocol
+path: Protocol Setting > Pre-Treatment Protocol
+type: Page
+version: 2.0
+date: 2026.06.15
+author: BREX
+client_mode: []
+user_type: [Service, Admin]
+policies: [POL-TST-006]
+basis:
+basis_versions:
+source: tobe
+figma:
 ---
-# CID 화면 이름
+# TI-STN-03-01 Pre-Treatment Protocol
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
+- T/L 차이: T-IOS에만 노출 개수(Dropdown)(3-1), [Edit] 버튼(4), 목록 [Copy] 버튼(5-5)이 있음
+- 호출하는 화면: [TI-STN-03-02] Extraction Protocol (1 탭), [TI-STN-03-01-01] Pre-Treatment Protocol Modify (4 [Edit]), [TI-STN-03-01-02] Pre-Treatment Protocol Setting (5-6 상세 화면 이동)
+- 호출되는 곳: LNB > Setting > Protocol Setting (기본 탭)
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
-
-**0  ○○ 화면**
+**0  Pre-Treatment Protocol 화면**
 - 정의
-  - 내용
+  - Sample Type별 Pre-Treatment Process 묶음(Protocol)을 조회 · 복사 · 수정하는 화면
+  - Seegene이 제공하는 기본 Protocol(SG protocol)과 사용자가 복사해 만든 Protocol 목록 노출
+- User Type : Service, Admin
+- 정책 참고 : POL-TST-006
+
+**1  Tab 메뉴**
+- Default : Pre-Treatment Protocol 탭 선택, [TI-STN-03-01] 화면 노출
+- Extraction Protocol 탭
+  - 선택 시 [TI-STN-03-02] 화면으로 이동
+- 공통 UX 참고 : COMM-5-s
+
+**2  검색 영역**
+- 정의 : 검색 조건에 따라 목록 내 Protocol을 필터링하여 조회하는 영역
+- 공통 UX 참고 : COMM-5-p
+
+**2-1  검색 필드**
+- Protocol Name(Text Input), Modified By(Text Input)
+- 정의 : 각 검색 필드 조건을 AND 조건으로 결합한 결과 노출
+
+**2-2  [Search] 버튼**
 - 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+  - 선택 시 입력한 검색어를 포함하는 항목 조회(Like 검색)
+  - 검색 조건과 일치하는 항목이 없으면 검색 결과 없음 노출
+- 케이스 참고 : TI-STN-03-01/Case > Case 1
 
-**1  ○○ 영역**
-- 정의
-  - 내용
-- 공통 UX 참고 : 
+**3  Items 개수**
+- 정의 : Pre-Treatment Protocol 모든 항목 개수 총합 출력
+- 공통 UX 참고 : COMM-5-g
 
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
+**3-1  노출 개수(Dropdown)**
+- Default : 10 items
 - 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
+  - 10 items, 30 items, 50 items, 100 items
+- 공통 UX 참고 : COMM-5-g
 
-**2  ○○ 리스트**
-- 정의 : 
-- 정렬
-  - Default : 
-- 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
-- 동작
-  - 내용
-- 공통 UX 참고 : 
-
-**3  [버튼 이름] 버튼**
-- 정의
-  - 내용
+**4  [Edit] 버튼**
 - 활성화 조건
-  - 내용
+  - 장비 통합 상태가 Not Initialized 또는 Ready일 때 활성화
+  - 장비 통합 상태가 Running, Partial Running, Stopping, Paused, Error, Initializing일 때 비활성화
 - 동작
-  - 내용
-- 정책 참고 : 
+  - 선택 시 Popup 노출 : TI-STN-03-01-01
+- 정책 참고 : POL-TST-006
+
+**5  목록**
+- 정의 : Pre-Treatment Protocol 항목 모두 노출
+- 정렬
+  - (1) SG protocol 최상단 고정
+  - (2) 사용 중(Applied)인 Protocol
+  - (3) (1), (2) 외 Modified Date/Time 내림차순
+- 공통 UX 참고 : COMM-5-g
+- 케이스 참고 : TI-STN-03-01/Case > Case 2
+
+**5-1  Protocol Name**
+- 정의 : 사용자가 입력한 Protocol명 노출
+- SG protocol 배지
+  - 노출 조건 : Seegene에서 제공하는 기본 Protocol인 경우 노출
+
+**5-2  Usage**
+- 정의 : 해당 Protocol 사용 여부 노출
+- 사용 시 : Applied 플래그 노출
+  - [TI-STN-03-01-01] 화면에서 [Apply] 버튼 선택 후 저장한 경우 노출
+- 미사용 시 : 하이픈(-) 노출
+
+**5-3  Modified By**
+- 정의 : 해당 Protocol의 마지막 편집자 ID 노출
+  - 최초 생성 시 생성한 ID 노출
+  - SG protocol은 하이픈(-) 노출
+
+**5-4  Modified Date/Time**
+- 정의 : 해당 Protocol의 마지막 편집 일자 노출
+  - 최초 생성 시 생성 일자 노출
+  - SG protocol은 하이픈(-) 노출
+- 표기 : YYYY-MM-DD hh:mm:ss
+
+**5-5  [Copy] 버튼**
+- 활성화 조건
+  - 장비 통합 상태가 Not Initialized 또는 Ready일 때 활성화
+  - 장비 통합 상태가 Running, Partial Running, Stopping, Paused, Error, Initializing일 때 비활성화
+- 동작
+  - 선택 시 해당 행 바로 아래(Index + 1)에 복사본 행 생성
+  - 생성된 행은 목록에 바로 반영
+- 정책 참고 : POL-TST-006
+- 케이스 참고 : TI-STN-03-01/Case > Case 3
+
+**5-6  상세 화면 이동 버튼**
+- 동작
+  - 선택 시 [TI-STN-03-01-02] 화면으로 이동
+
+**6  Pagination**
+- 유형 : Type 1 Number Pagination
+- 공통 UX 참고 : COMM-5-l
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 공통 5 "케이스 화면", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다.
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
+### Case 1. 검색 결과 없음 정의
 
-### Case 1. 제목
+- 디스크립션 번호 : 2-2
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-- 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
+#### 1-1. 검색 결과 없음
 
-#### 1-1. 조건
+- Protocol Name 검색 조건 & Modified By 검색 조건과 일치한 항목이 없을 경우, 검색 결과 없음 노출
 
-- 설명
+### Case 2. 목록 정렬 정의
+
+- 디스크립션 번호 : 5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 2-1. SG protocol = 적용 Protocol
+
+- 아래 순번에 따라 목록을 정렬함
+  - (1) SG protocol 최상단 위치 고정
+  - (2) 적용하고 있는 Protocol
+  - (3) (1), (2) 외 Modified Date/Time 내림차순
+
+#### 2-2. SG protocol ≠ 적용 Protocol
+
+- SG protocol 다음에 적용하고 있는 Protocol(Test Protocol BB) 노출
+
+### Case 3. Copy본 명칭 정의
+
+- 디스크립션 번호 : 5-5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 3-1. 복사본 명칭
+
+- 기본 정의 : 기존 Protocol명 + 언더바(_) + Copy
+- 중복 처리 : 동일 명칭 복사본이 존재하는 경우, 명칭 맨 뒤 (N) 형식으로 순번 부여 및 구분
+  - N은 1부터 시작하는 정수
+    - 2차 복제 : Seegene Protocol_Copy(1)
+    - 3차 복제 : Seegene Protocol_Copy(2)
 
 ## Alert · Confirm · Toast
-
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 공통 1의 4, 케이스 3의 Toast는 flow/3-design-case3.md 3-2). Toast는 버튼 동작을 `-`로 둡니다. -->
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
 
-## 화면 예시 글자
+- 없음
 
-<!-- 그릴 때 화면에 넣는 예시 값. 상태값 · 단위 · 품목 · 수치는 기준데이터(`glossary/`의 csv) · 정책 기준. 기준이 없으면 만들지 않고 "질문 대기"에 올립니다.
-     디스크립션 번호는 그 요소의 디스크립션 번호. 번호가 없는 요소는 `-`.
-     목록 · 표는 한 페이지 최대 노출 개수만큼 행을 채웁니다. 줄였으면 이유를 적습니다.
-     목록 · 표의 여러 행, 케이스 조각의 값, 지어 쓴 값을 적는 법은 flow/3-design.md 공통 1의 5. -->
+## 화면 예시 글자
 
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| 2-1 | 검색 필드 Placeholder | Enter protocol name / Enter modified by | 기존 원본 (asis TI-STN-03-01 검색 영역) |
+| 3 | Items | 1,000 | 기존 원본 |
+| 3-1 | 노출 개수 | 10 items | Common UX COMM-5-g Default |
+| 5 | 목록 | 기존 원본 10행 그대로 (Seegene Protocol · SG protocol · Applied · - · - / Test Protocol AA ~ II · - · Admin01 ~ 09 · 2026-03-24 10:24:56) | asis TI-STN-03-01 목록 |
+| 6 | Pagination | 기존 원본 그대로 (1 ~ 10) | asis TI-STN-03-01 |
+| Case 1 | 검색 결과 없음 | 기존 원본 그대로 (OAKS · 10000 · Items 0 · No results found.) | asis `TI-STN-03-01 / 세부정의` 2-3 |
+| Case 2 | 정렬 예시 | 기존 원본 그대로 | asis `TI-STN-03-01 / 세부정의` 5 |
+| Case 3 | 복사본 예시 | 기존 원본 그대로 (Seegene Protocol_Copy · Seegene Protocol_Copy (1)) | asis `TI-STN-03-01 / 세부정의` 5-5 |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 공통 1의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     글자는 UX가이드 `Common UX 가이드.md` 4장 앞머리 "공통 글자 규칙"(대소문자 · 마침표)을 적용한 표기로 적습니다. 글자는 문구만 적습니다(언어셋 대상은 글자 그 자체). 한 자리에 따로 쓰는 글자가 함께 있으면(영역 이름과 보조 문구 등, 예: `T-IOS Network (Push Mode Only)`) 한 줄로 적지 않고 글자마다 나눠 한 줄씩 적습니다(`T-IOS Network` · `Push Mode Only`). 언어셋 줄과 맞추기 위해서입니다. 라벨 끝의 `:`와, 라벨 뒤에 붙은 값과 그 앞의 `.`를 빼고(`Event Code:` → `Event Code`, `Updated by. {id}` → `Updated by`), Module · Unit · 장비 이름 뒤 번호 `(n)` · `-n`도 뺍니다(`CFX96 (1)` · `CFX96-1` → `CFX96`). 문장 끝 마침표(`No results found.`)는 글자의 일부라 둡니다. 글 안에 값이 들어가는 글(`{n} items`)은 위처럼 `{n}`으로 둡니다.
-     컴포넌트 글 · 값 · 구분자가 한 줄로 이어진 글(예: `10 items of Items 1,112 | Open 20`)은 어느 문구를 적을지 정하지 않았습니다. 이런 글은 정하지 않고 예외 질문(작업 기록 "요청자 확인"에 답을 비운 줄, `flow/README.md` "단계를 지나는 규칙" 9)으로 묻습니다.
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Pre-Treatment Protocol | 화면 1 | |
+| Extraction Protocol | 화면 1 | |
+| Protocol Name | 화면 2-1 · 5-1 | |
+| Enter protocol name | 화면 2-1 | |
+| Modified By | 화면 2-1 · 5-3 | |
+| Enter modified by | 화면 2-1 | |
+| Search | 화면 2-2 | |
+| Items | 화면 3 | |
+| {n} items | 화면 3-1 (n = 10 · 30 · 50 · 100) | |
+| Edit | 화면 4 | |
+| Usage | 화면 5-2 | |
+| Modified Date/Time | 화면 5-4 | |
+| Copy | 화면 5-5 | |
+| SG protocol | 화면 5-1 | |
+| Applied | 화면 5-2 | |
+| No results found. | 케이스 Case 1-1 | |
