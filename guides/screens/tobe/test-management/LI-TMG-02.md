@@ -196,7 +196,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | --- | --- | --- | --- |
 | 1 | 장비 통합 상태 | Running | `glossary/status-values.csv` 장비 통합 상태, 기존 원본 (3543:117342) |
 | 2-1 · 2-2 · 2-3 | 전체 요약 | 기존 원본 그대로 (Total Batches 3 · Remaining Time 07 : 04 · 57% · 7 hr 51 min · 14 hr 55 min · 2,011 / 3,721 (STAT 96) · Completed 1,532 · Failed 42 · Not Tested 437, 단계 5개 값) | 기존 원본 (3543:117342). 단계 이름 `glossary/test-stages.csv` |
-| 3 · 3-1 · 3-2 · 3-3 | Batch 카드 | 기존 원본 3행 그대로 (BAT-2026-0901-003 · 002 · 001 순서). 001 카드 Completed 1532 → 1,532 | 기존 원본 (3543:117342) |
+| 3 · 3-1 · 3-2 · 3-3 | Batch 카드 | 기존 원본 3행 그대로 (BAT-2026-0901-003 · 002 · 001 순서). 003 카드 Completed 1532 → 1,532 | 기존 원본 (3543:117342) |
 | Case 1 ~ 4 | 케이스 조각 | 기존 원본 그대로. Not tested → Not Tested, Completed 1532 → 1,532 | 기존 원본 (3543:117852) |
 
 ## 화면 표기 글자
