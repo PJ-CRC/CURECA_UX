@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-01T11:11:37+09:00",
+  "reportAt": "2026-12-01T11:12:37+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
   "version": "0.32.48",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: PENDING R006 · 강도 medium",
-  "statusAt": "2026-12-01T11:11:32+09:00",
+  "status": "idle",
+  "msg": "마지막 처리: PENDING R006 · 컨텍스트 8%",
+  "statusAt": "2026-12-01T11:12:34+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
@@ -124,9 +124,9 @@
       "at": "2026-12-01T11:10:21+09:00",
       "what": "PENDING R006 · 강도 medium",
       "resume": false,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-01T11:11:44+09:00",
+      "ok": true,
+      "sec": 83
     },
     {
       "at": "2026-12-01T11:06:29+09:00",
