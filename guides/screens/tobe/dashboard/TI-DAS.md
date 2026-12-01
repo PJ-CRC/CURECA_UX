@@ -11,8 +11,13 @@ author: 서보경
 client_mode: []
 user_type: [Service, Admin, User]
 policies: [POL-COM-005, POL-SMP-009, POL-TST-002, POL-SMP-001, POL-EQP-001, POL-EQP-002, POL-EVT-001, POL-INV-003, POL-INV-005]
-basis:
+basis: 2026-12-01 16:32 · history d512a6016
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-01 15:35
+  policy: 정책서 @2026-11-30 19:08
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-11-26 03:39
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-01 16:32
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4385-156
 ---
