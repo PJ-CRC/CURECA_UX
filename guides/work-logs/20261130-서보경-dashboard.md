@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Dashboard (DAS)
 cids: [TI-DAS, LI-DAS]
-policies: [POL-INV-003, POL-INV-005, POL-EQP-003]
+policies: [POL-INV-003, POL-INV-005, POL-EQP-003, POL-EVT-001, POL-SMP-009]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4195-41590 (UX AI TEST 「Dashboard_tobe(작업중)」 페이지)
 test: false
@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 사용자 확인 목록 · 검토 질의 1(Case 2 추가) 반영함 · 기계 검사 통과 (2026-12-01), UX 확정 물음(요청자 확인 13) 답 기다림 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 3 / 작업 기록 "요건 목록" UI 작업 · "변경 확인")
+이어서 작업할 곳: 4단계 · 디스크립션 검토 답(요청자 확인 15) 반영 중 — 작업 기록 C22 ~ C35 · DS-0032 · DS-0033 · DS-0026 안 D 씀, 화면 MD → Figma 패널 고치는 중. 요청자 확인 16(Stop 뒤 Error Alert) · 13(UX 확정) 답 기다림 (다시 읽을 곳: 4단계 절차 2 · 3 / 작업 기록 "변경 확인" C22 ~ C35)
 
 ## 요청
 
@@ -66,6 +66,8 @@ started: 2026-11-30
 
 | Run Preparation Popup (LI-RUN-P) · Run 단계 화면 (LI-RUN-01) | 정다예 | 디스크립션 변경 | 요건 1 · Q1 답 ([Run] · [Quick Start]는 Dashboard에 없고 LNB 하단에만 있음) | 2단계 (Q1 답으로 찾음) | 완료 때 만듦 |
 
+| Instrument Overview Tab (TI-INS-01-T · LI-INS-01-T) | 최고관리자 | 디스크립션 변경 | DS-0032 (Event 한 건 표시는 Error 최신 우선) | 4단계 정책 (POL-EVT-001 규칙 6) | 완료 때 만듦 |
+| Dashboard(All) (TI-ADS) | 각 화면 작성자 | 디스크립션 변경 | DS-0033 (Orders는 검체 수) | 4단계 정책 (POL-SMP-009) | 완료 때 만듦 |
 - 1단계: 글자 · Common UX 번호 · 호출 관계로 찾은 다른 메뉴 화면 없음
 - 2단계: LI-RUN-P 경로 `LNB > Run / Dashboard > Run`, LI-RUN-01 #0 진입 방법 `Dashboard > [Run] 버튼 선택 시 진입`이 Q1 답과 다름 (Run 작업 `20261130-정다예-run.md` 진행 중이라 완료 때 반영 대기로 알림)
 
@@ -294,6 +296,20 @@ started: 2026-11-30
 | C19 | 부족 리스트 시약 이름 BB TUB, WB1 TUB, WB2 TUB, WB3 TUB, EB TUB | BB Tub, WB1 Tub, WB2 Tub, WB3 Tub, EB Tub (`consumables.csv` UI 표기) | BB TUB → BB Tub · WB1 TUB → WB1 Tub · WB2 TUB → WB2 Tub · WB3 TUB → WB3 Tub · EB TUB → EB Tub | TI-DAS · LI-DAS #6 | glossary/consumables.csv (3단계 용어 점검) | O | O | 맞음 (2026-12-01) |
 | C20 | #1 값이 0일 때 · 리셋 직후 표기 정의 없음 | 집계된 검체가 없으면 0 노출 | | TI-DAS · LI-DAS #1 | Q3의 답 | O | O | 맞음 (2026-12-01) |
 | C21 | 구동 컨트롤러의 초기화 · 중단 흐름은 기획 프레임 밖 Dashboard Info · 구동 프로세스 섹션(흐름도)에만 있음 | LI-DAS/Case에 Case 2 「구동 컨트롤러 프로세스」를 더함: 2-1 초기화(구동 컨트롤러 → Confirm_013 → 초기화 진행 Popup → Alert_021) · 2-2 중단(구동 컨트롤러 → Confirm_014 → 중단 진행 Popup → Alert_023) · 2-3 Run 완료(Alert_022), 4 · 4-1에 케이스 참고 | 없음 → Not Initialized · Initialization in Progress · Please wait while the system is being initialized. · Run(Test) is being stopped · System is stopping. Please wait. (진행 Popup은 카탈로그에 없어 기존 흐름도 글자) | LI-DAS #4 · #4-1, 케이스 Case 2 | 검토 질의 1 | L 단독 | - | 맞음 (2026-12-01, 요청자 질의대로) |
+| C22 | #5 「장비의 상태값과 Door를 컨트롤할 수 있음」 | 「장비의 상태값을 확인할 수 있음」 (T-IOS에는 Door Control 없음) |  | TI-DAS #5 | 요청자 확인 15 (A1) | T 단독 | - | 맞음 (2026-12-01, 요청자 답) |
+| C23 | #3 참고 · 화면 참고 TI-TMG-02 | LI-TMG-02 |  | LI-DAS #3 | 요청자 확인 15 (A2) | L 단독 | - | 맞음 (2026-12-01, 요청자 답) |
+| C24 | #1 카운팅 기준 「오늘 날짜로 접수된 검사」 · 리셋 기준 「Policy Setting > Test Cut-off Time」 | 카운팅 기준 「마지막 Test Cut-off Time부터 지금까지 접수된 검사」, 리셋 기준 「Test Cut-off Time이 되면 새로 셈 (기본값 06:00, Policy Setting > General Setting에서 설정)」, 겹친 줄 합침 |  | TI-DAS · LI-DAS #1 | POL-TST-002 규칙 1 · 3, 요청자 확인 15 (A3 · A4) | O | - | 맞음 (2026-12-01, 요청자 답) |
+| C25 | #0 정책 참고 POL-COM-005만 있음 | 「GNB에서 고른 CURECA 기준으로 데이터 노출」 더함 |  | TI-DAS #0 | POL-COM-005 규칙 3, 요청자 확인 15 (A5) | T 단독 | - | 맞음 (2026-12-01, 요청자 답) |
+| C26 | #5 「Instrument 메뉴와 동일한 구조로 해당 페이지 참고 / 표기되는 정보는 살짝 상이함」 | 두 줄 지우고 Door Status 줄에 「Instrument Overview와 달리 Closed인 Door의 개수는 표시하지 않음」 |  | TI-DAS · LI-DAS #5 | 요청자 확인 15 (A6) | O | - | 맞음 (2026-12-01, 요청자 답) |
+| C27 | #5 Status 「장비 모듈 상태별 Module 수」 | 「장비 모듈 상태(Running · Paused · Error · Ready)별 Module 수」 |  | TI-DAS · LI-DAS #5 | TI-INS-01-T 3-5, 요청자 확인 15 (B1) | O | - | 맞음 (2026-12-01, 요청자 답) |
+| C28 | #6 「위 두 조건이 모두 아닐 경우」 | 「Inbound Trolley가 Docked 상태가 아니고 진행 중인 Batch도 없을 경우」 |  | TI-DAS · LI-DAS #6 | 요청자 확인 15 (B3) | O | - | 맞음 (2026-12-01, 요청자 답) |
+| C29 | #6 · #7 정렬 기준 「Summary Tab과 동일하여 해당 페이지 참고」 | 정렬 기준을 풀어 씀 (#6 Insufficient → Low · 부족 수량 많은 순 · Name 오름차순, #7 Full → Almost Full · Fill Level 높은 순 · Name 오름차순) |  | TI-DAS · LI-DAS #6 · #7 | POL-INV-003 규칙 7, POL-INV-005 규칙 9, 요청자 확인 15 (B4) | O | - | 맞음 (2026-12-01, 요청자 답) |
+| C30 | #1 「Completed : Completed, Failed」 | 「Completed : 검사가 끝난 검체 수량 (Completed + Failed)」 |  | TI-DAS · LI-DAS #1 | 요청자 확인 15 (B5) | O | - | 맞음 (2026-12-01, 요청자 답) |
+| C31 | #4-1 「진행바 노출」 · 「진행바 Popup 노출 · 모든 기능 일시 제한」 | 「진행 Popup 노출, 모든 기능 사용 제한」으로 통일 (Case 2-2 설명도) |  | LI-DAS #4-1, 케이스 Case 2-2 | 요청자 확인 15 (B6) | L 단독 | - | 맞음 (2026-12-01, 요청자 답) |
+| C32 | #3-1 · #5-1 · #6-1 · #7-1 이동할 화면 CID 없음 | [TI-TMG-02] · [TI-INS-01-T] · [TI-IVT-01-T] (L은 LI-) 붙임 |  | TI-DAS · LI-DAS #3-1 · #5-1 · #6-1 · #7-1 | 요청자 확인 15 (B7) | O | - | 맞음 (2026-12-01, 요청자 답) |
+| C33 | #5-2(T) · #5-3(L) 표시 기준 「Open 상태 Event 중 최신 1건」 | Error Level의 최신 1건 우선, 없으면 Warning 최신 1건. 함께 있으면 Error로 표현 |  | TI-DAS #5-2 · LI-DAS #5-3 | DS-0032 (결정), 요청자 확인 15 (C-1) | O | O | 맞음 (2026-12-01, 요청자 답) |
+| C34 | #4-1 「초기화 관련 메뉴 외 기능은 비활성화」 | 「Not Initialized인 동안 [Run Start] · [Quick Start]만 비활성화 (Run 구동 불가), 그 외 메뉴 · 기능은 사용 가능」, Case 2-1 설명 1 「[Initialize] 활성화, [Stop] 비활성화」 |  | LI-DAS #4-1, 케이스 Case 2-1 | DS-0026 안 D (결정), 요청자 확인 15 (C-2) | L 단독 | O | 맞음 (2026-12-01, 요청자 답) |
+| C35 | #1 「Orders : LIS를 통해 접수된 Order 수의 총합」 | 「LIS를 통해 접수된 검체 수의 총합」 |  | TI-DAS · LI-DAS #1 | DS-0033 (결정, 고객 후속 확인), 요청자 확인 15 (C-5) | O | O | 맞음 (2026-12-01, 요청자 답) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -323,12 +339,16 @@ started: 2026-11-30
 | 12 | 2026-12-01 | 4단계 · 절차 1 (예외) | C7 「추가해줘」의 뜻: 케이스 프레임(L-IOS Client Mode별)도 추가 / 디스크립션만 (맞음) | LI-DAS #4-1 · #5-2 | | 디스크립션만 (맞음) (2026-12-01, 서보경) |
 | 13 | 2026-12-01 | 4단계 · 절차 3 (언제) | 사용자 확인 목록과 질의가 모두 풀림 → 최종으로 UX 확정을 할지, 하면 UI 작업 줄(요건 1: 대상 제안) 확인 | 요건 1 | | |
 | 14 | 2026-12-01 | 4단계 · 검토 질의 (예외) | 「취소선들은 모두 제거해 줘」: 이번 작업에서 지운 문구의 빨간 취소선 글(TI-DAS 9줄 · LI-DAS 13줄)을 지울지 — 작업규칙(케이스 3 · description.md 7절)은 빨간 취소선으로 남김 | TI-DAS #1 · #4 · #5 · #6, LI-DAS #1 · #4 · #4-1 · #5 · #5-2 · #6 | | 이 화면에서 모두 지움 (2026-12-01, 서보경. 작업규칙과 다르게 함 — 요청자 결정) |
+| 15 | 2026-12-01 | 4단계 · 검토 질의 (예외) | 디스크립션 검토(요청자 요청)에서 찾은 명료하지 않은 곳 18곳: A1 ~ A6 · B1 ~ B7 고칠 안, C-1 Event 우선 · C-2 초기화 관련 메뉴 · C-3 Stop 뒤 Error 안내 · C-4 리스트 줄 수 · C-5 Orders 단위 | TI-DAS · LI-DAS #0 · #1 · #3 · #3-1 · #4-1 · #5 · #5-1 · #5-2 · #5-3 · #6 · #6-1 · #7 · #7-1 | | A 모두 · B1 · B3 ~ B7 제안대로, B2 그대로(색은 쓰지 않음). C-1 Error 중 최신 건 최우선(DS-0032), C-2 Run Start · Quick Start만 비활성(DS-0026 안 D), C-3 Alert 하나 추천해 달라(요청자 확인 16), C-4 UI 화면에 정의돼 있어 디스크립션에 두지 않음, C-5 검체 수로 정리 · 고객 확인 예정(DS-0033) (2026-12-01, 서보경) |
+| 16 | 2026-12-01 | 4단계 · 검토 질의 (예외) | Stop 완료 때 Error로 바뀌면 띄울 Alert 추천: 새 Alert (Error) 제목 「System stopped with an error.」 부제 「Some modules did not return to Ready. Check the module status in Instrument.」 [OK] | LI-DAS #4-1, alert-catalog | 디스크립션에 「Ready가 아닌 Module이 1개 이상이면 Error로 전환」까지만 둠 | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0026 | 결정 | [Stop]을 Paused일 때도 활성, 완료 때 Ready가 아닌 Module이 있으면 Error (POL-EQP-003 규칙 3 · 4, equipment-states.md 3절) | |
+| DS-0026 | 결정 | [Stop]을 Paused일 때도 활성, 완료 때 Ready가 아닌 Module이 있으면 Error (POL-EQP-003 규칙 3 · 4, equipment-states.md 3절), Not Initialized일 때는 Run · Quick Start만 비활성 (POL-EQP-003 규칙 7) | |
+| DS-0032 | 결정 | Event 한 건 표시 영역은 Error Level 최신 건 우선 (POL-EVT-001 규칙 6) | |
+| DS-0033 | 결정 | Orders는 검체 수로 셈 (POL-SMP-009, 고객 후속 확인) | |
 | DS-0025 | 종료 | POL-INV-003 · 005 cids에 TI-DAS · LI-DAS만 더함 (요청자 결정, 논의 대상으로 다루지 않음) | 반영함 (2026-11-30, cids) |
 
 ## 이 작업이 남긴 것

@@ -34,6 +34,8 @@
 | [DS-0026](DS-0026.md) | 장비 통합 상태가 Paused일 때도 [Stop]을 활성화함 | 내부 | POL-EQP-003 | LI-DAS | 2026-11-30 | 결정 |
 | [DS-0030](DS-0030.md) | Run 진입은 LNB > Run만 있음 (Dashboard · Run Status에 [Run] 없음), POL-EQP-003을 바로잡음 | 내부 | POL-EQP-003 | LI-RUN-01, LI-RUN-P | 2026-12-01 | 결정 |
 | [DS-0031](DS-0031.md) | 도킹된 Sample이 없으면 Run Preparation에 들어가지 못함 (LI-RUN-P 조건 추가) | 내부 | POL-SMP-007 | LI-RUN-01, LI-RUN-P | 2026-12-01 | 결정 |
+| [DS-0032](DS-0032.md) | Event를 한 건만 보여 주는 영역은 Error Level의 최신 Event를 우선함 | 내부 | POL-EVT-001 | TI-DAS, LI-DAS, TI-INS-01-T, LI-INS-01-T | 2026-12-01 | 결정 |
+| [DS-0033](DS-0033.md) | Today’s Orders의 Orders는 검체 수로 셈 | 내부 | POL-SMP-009 | TI-DAS, LI-DAS, TI-ADS | 2026-12-01 | 결정 |
 
 ## 5. 보류
 
