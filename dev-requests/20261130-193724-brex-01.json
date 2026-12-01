@@ -15,8 +15,8 @@
     "docs/claude/jobs.md",
     "figma_plugin/code.js"
   ],
-  "status": "열림",
-  "reply": "",
-  "doneAt": "",
-  "doneBy": ""
+  "status": "반영함",
+  "reply": "1) requests.md 「컴포넌트 메모」: 메모에 원본 노드 ID(같은 파일) / 키(다른 파일 라이브러리만)를 적게 바꾸고, 같은 파일 컴포넌트는 키로 불러오지 않고 getNodeByIdAsync → createInstance(기존은 swapComponent)로 만든다는 줄을 더했습니다. 2) 같은 곳에 「완료」 전 확인(remote 사본에 연결된 인스턴스는 원본으로 swapComponent)을 더했고, jobs.md 「fill」 component 설명에도 같은 원칙을 적었습니다. 3) 플러그인 fillComp: 40자 키를 받으면 먼저 파일 안에서 key가 같은 로컬(remote:false) 컴포넌트 · 세트를 찾아 쓰고, 없을 때만 import…ByKeyAsync. 4) 점검 기능은 이번에 만들지 않았습니다. 이미 생긴 사본(LIS Setting_tobe 탭 4개 · Policy Setting_tobe(test) · samples_tobe 탭 12개)은 그대로이니 그 PC에서 원본으로 바꿔 주세요. 1 ~ 3은 다음 배포부터 퍼집니다.",
+  "doneAt": "2026-12-01T09:06:32+09:00",
+  "doneBy": "최고관리자"
 }
