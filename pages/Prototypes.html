@@ -106,6 +106,16 @@ a.pcard:hover{border-color:var(--accent)}
 .msg{font-size:13px;color:var(--ink-3)}
 .msg.bad{color:var(--red)}
 .hint{font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
+/* 합치기 목록(2026-12-01): 체크박스로 여러 개 고르고, 고른 것 중 하나를 ◉ 기준으로 */
+.box .mg-ls{height:auto;max-height:320px}
+.mgr{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:7px;font-size:13.5px;min-width:0}
+.mgr:hover{background:var(--surface-2)}
+.mgr.off{opacity:.45}
+.mgr label.ck{flex:1;display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer}
+.mgr input{flex:none;width:16px;height:16px;margin:0}
+.mgr .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mgr small{flex:none;color:var(--ink-3);font-size:12px}
+.mgr label.base{flex:none;font-size:12px;color:var(--ink-2);display:flex;align-items:center;gap:3px;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:8px 16px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 </style>
@@ -131,8 +141,26 @@ a.pcard:hover{border-color:var(--accent)}
       <h1>프로토타입</h1>
       <p>Figma 화면을 골라 Claude에게 동작하는 HTML 프로토타입을 만들게 합니다. 이 PC에 저장되고(프로토타입 화면에서 [팀에 공유]하면 같은 팀 사람도 볼 수 있음), Figma가 바뀌면 Claude가 맞춥니다.</p>
     </div>
-    <div class="app-head-act w-only"><button class="btn primary" id="newBtn">＋ 새 프로토타입</button></div>
+    <div class="app-head-act w-only"><button class="btn" id="mgBtn">합치기</button><button class="btn primary" id="newBtn">＋ 새 프로토타입</button></div>
   </header>
+
+  <section class="new" id="mgPane" hidden aria-label="프로토타입 합치기">
+    <h2>프로토타입 합치기</h2>
+    <p class="sub">고른 프로토타입들을 새 프로토타입 하나로 합칩니다(원본은 그대로). 기준 프로토타입의 틀(위 · 왼쪽 메뉴)과 시작 화면에 나머지 화면을 더하고, 이어서 Claude가 나머지 화면의 동작(팝업 · 상태)을 옮기고 프로토타입 사이 화면 이동을 잇습니다. 같은 Figma 파일의 프로토타입끼리만 됩니다.</p>
+    <div class="box" style="margin-bottom:12px">
+      <div class="hd">합칠 프로토타입 <span id="mgCount" class="chip">0</span><span class="sp"></span><span style="font-weight:400;color:var(--ink-3);font-size:12px">◉ 기준(틀 · 시작 화면)</span></div>
+      <ul class="ls mg-ls" id="mgList"></ul>
+    </div>
+    <div class="frow">
+      <label class="f">새 이름<input id="mgName" maxlength="60" placeholder="비우면 「고른 이름 + 이름 …」"></label>
+    </div>
+    <label class="f" style="margin-bottom:12px">잇는 흐름 (선택 - 비우면 Claude가 화면 디스크립션 · 작업 기준 문서로 잇습니다)<textarea id="mgFlow" placeholder="예)&#10;- 목록 화면 [상세] → 다른 쪽 상세 화면"></textarea></label>
+    <div class="acts">
+      <button class="btn primary" id="mgSubmit">합치기 요청</button>
+      <button class="btn" id="mgCancel" type="button">닫기</button>
+      <span class="msg" id="mgMsg"></span>
+    </div>
+  </section>
 
   <section class="new" id="newPane" hidden aria-label="새 프로토타입">
     <h2>새 프로토타입</h2>
@@ -394,6 +422,59 @@ a.pcard:hover{border-color:var(--accent)}
         openNew(false); load();
       }).catch(function(e){ msg.textContent = '요청 실패: ' + e.message; })
       .then(function(){ $('pSubmit').disabled = false; });
+  });
+
+  /* ── 합치기(2026-12-01): 서버가 파일을 합쳐 새 프로토타입을 만들고(merge) → 이어서 prototype-edit로 Claude가 다른 쪽 동작 옮기기 · 흐름 잇기 ──
+     화면별 형식만, 합칠 것은 기준과 같은 Figma 파일만(팀 공유 사본도 재료로 됨) */
+  /* 체크박스로 여러 개 고르기(2026-12-01): 처음 고른 것과 같은 Figma 파일만 고를 수 있고, 고른 것 중 하나가 ◉ 기준(처음엔 처음 고른 것) */
+  var mgPick = [], mgBase = '';
+  function mgOk(p){ return p && p.format === 'screens'; }
+  function mgFill(){
+    var list = PROTOS.filter(mgOk);
+    mgPick = mgPick.filter(function(id){ return list.some(function(p){ return p.id === id; }); });
+    if (mgPick.indexOf(mgBase) < 0) mgBase = mgPick[0] || '';
+    var first = list.filter(function(p){ return p.id === mgPick[0]; })[0], key = first ? first.fileKey : '';
+    $('mgList').innerHTML = list.map(function(p){
+      var on = mgPick.indexOf(p.id) >= 0, off = key && p.fileKey !== key;
+      return '<li class="mgr' + (off ? ' off' : '') + '"><label class="ck"' + (off ? ' title="다른 Figma 파일이라 함께 합칠 수 없습니다"' : '') + '><input type="checkbox" data-mg="' + esc(p.id) + '"' + (on ? ' checked' : '') + (off ? ' disabled' : '') + '>' +
+        '<span class="nm" title="' + esc(p.name) + '">' + esc(p.name) + '</span><small>' + scrTxt(p.frames) + ' · ' + esc(p.fileName || '') + (p.shared && !p.shared.mine ? ' · 팀 공유 ' + esc(p.shared.by || p.shared.pc) : '') + '</small></label>' +
+        (on ? '<label class="base"><input type="radio" name="mgBase" data-base="' + esc(p.id) + '"' + (p.id === mgBase ? ' checked' : '') + '>기준</label>' : '') + '</li>';
+    }).join('') || '<li class="grp">합칠 수 있는 프로토타입이 없습니다(화면별 형식만).</li>';
+    $('mgCount').textContent = mgPick.length;
+    $('mgSubmit').disabled = mgPick.length < 2;
+  }
+  $('mgList').addEventListener('change', function(e){
+    var c = e.target.closest('input[data-mg]'), r = e.target.closest('input[data-base]');
+    if (c) { if (c.checked) { if (mgPick.indexOf(c.dataset.mg) < 0) mgPick.push(c.dataset.mg); } else mgPick = mgPick.filter(function(id){ return id !== c.dataset.mg; }); mgFill(); }
+    if (r) mgBase = r.dataset.base;
+  });
+  function openMg(on){
+    $('mgPane').hidden = !on; $('mgBtn').disabled = on;
+    if (on) { openNew(false); mgPick = []; mgBase = ''; mgFill(); $('mgMsg').textContent = ''; }
+  }
+  $('mgBtn').addEventListener('click', function(){ openMg(true); });
+  $('mgCancel').addEventListener('click', function(){ openMg(false); });
+  $('newBtn').addEventListener('click', function(){ openMg(false); });
+  $('mgSubmit').addEventListener('click', function(){
+    var msg = $('mgMsg'); msg.className = 'msg bad';
+    if (!online) { msg.textContent = '서버가 꺼져 있어 요청할 수 없습니다.'; return; }
+    if (mgPick.length < 2) { msg.textContent = '합칠 프로토타입을 두 개 이상 골라 주세요.'; return; }
+    var ids = [mgBase].concat(mgPick.filter(function(id){ return id !== mgBase; }));
+    var ps = ids.map(function(id){ return PROTOS.filter(function(p){ return p.id === id; })[0]; }), pa = ps[0], rest = ps.slice(1);
+    var post = function(u, body){ return fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); return d; }); };
+    $('mgSubmit').disabled = true; msg.className = 'msg'; msg.textContent = '합치는 중…';
+    post('/api/prototypes', { action: 'merge', ids: ids, name: $('mgName').value.trim(), by: who() }).then(function(d){
+      var flow = $('mgFlow').value.trim(), names = rest.map(function(p){ return '「' + p.name + '」'; }).join(' · ');
+      var text = '[합치기] 「' + pa.name + '」(기준) + ' + names + '을 합친 프로토타입입니다.\n' +
+        '- meta.merge.refs 폴더들(merge/{id})의 index.html(' + names + ' 화면의 상태 · 팝업 · 시뮬레이션 동작)을 index.html로 옮겨, 더한 화면이 원래처럼 동작하게 해 주세요.\n' +
+        '- 프로토타입 사이 화면 이동을 화면 디스크립션 · 작업 기준 문서대로 잇고, 이은 흐름을 note에 줄마다 적어 주세요.\n' +
+        '- 끝나면 merge 폴더를 지우고 meta.merge.pending을 지웁니다.' + (flow ? '\n\n잇는 흐름(요청한 사람):\n' + flow : '');
+      return post('/api/jobs', { action: 'add', kind: 'prototype-edit', proto: d.id, fileKey: pa.fileKey, name: d.name, text: text, frames: [], by: who() }).then(function(j){
+        toast('「' + d.name + '」을 만들고 ' + j.job.id + ' 흐름 잇기를 요청했습니다');
+        $('mgName').value = ''; $('mgFlow').value = ''; msg.textContent = ''; openMg(false); load();
+      }, function(e){ msg.className = 'msg bad'; msg.textContent = '합친 프로토타입은 만들었지만 흐름 잇기 요청을 못 했습니다(' + e.message + '). 그 프로토타입 화면에서 「수정 요청」으로 맡겨 주세요.'; load(); });
+    }).catch(function(e){ msg.className = 'msg bad'; msg.textContent = '합치지 못했습니다: ' + e.message; })
+      .then(function(){ $('mgSubmit').disabled = false; });
   });
 
   load();

@@ -55,6 +55,27 @@ button{cursor:pointer}
 .scr .st{flex:none;font-size:12px;color:var(--ink-3)}
 .scr .wn{flex:none;width:7px;height:7px;border-radius:50%;background:var(--warn)}
 .flow{font-size:12.5px;color:var(--ink-2);white-space:pre-wrap;background:var(--surface-2);border-radius:8px;padding:8px 10px;margin:0}
+/* 화면 목록 아코디언(2026-12-01): 「화면」 머리를 누르면 접힘, 화면 ID 묶음(LI-TSS-PSI-SAM 등)도 따로 접힘. 접은 것은 이 브라우저에 기억 */
+.acch,.grph{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;padding:2px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.acch:focus-visible,.grph:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.ar{flex:none;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;transition:transform .15s}
+[aria-expanded="false"]>.ar{transform:rotate(-90deg)}
+.acc .scr[hidden]{display:none}
+.scr .g{margin:2px 0}
+.grph{padding:5px 8px;border-radius:7px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.grph:hover{background:var(--surface-2)}
+.grph .cnt{margin-left:auto;font-weight:400;color:var(--ink-3)}
+.scr .g>ul{list-style:none;margin:0;padding:0 0 0 10px}
+.scr .g>ul[hidden]{display:none}
+/* 수정 요청 그림(2026-12-01): 붙여넣기 · 끌어다 놓기 */
+.atts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.atts[hidden]{display:none}
+.att{position:relative;width:72px;height:54px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2) center/cover no-repeat}
+.att button{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:12px;line-height:1;padding:0;cursor:pointer}
+.att button:hover{border-color:var(--red);color:var(--red)}
+.ehint{margin:6px 0 0;font-size:12px;color:var(--ink-3)}
+.lnk{border:0;background:none;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline}
+#editSec.drop textarea{outline:2px dashed var(--accent);outline-offset:-1px}
 textarea{width:100%;min-height:80px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 10px;font-size:13.5px}
 textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
 .btn{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-size:13px;font-weight:600;white-space:nowrap}
@@ -118,12 +139,14 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
     </div>
     <div class="sb">
       <div class="stale" id="stale" hidden></div>
-      <section class="sec"><h2>화면 <span id="scrCount"></span></h2><ul class="scr" id="scr"></ul></section>
+      <section class="sec acc" id="scrSec"><h2><button type="button" class="acch" id="scrToggle" aria-expanded="true" aria-controls="scr"><span class="ar" aria-hidden="true"></span>화면 <span id="scrCount"></span></button></h2><ul class="scr" id="scr"></ul></section>
       <section class="sec" id="flowSec" hidden><h2>흐름</h2><p class="flow" id="flow"></p></section>
       <section class="sec" id="shareSec"><h2>팀 공유</h2><p class="flow" id="shareTxt"></p><div class="row" id="shareAct"></div></section>
       <section class="sec w-only" id="editSec">
         <h2>수정 요청</h2>
         <textarea id="editText" placeholder="프로토타입에서 고칠 것을 적어 주세요. 예) 저장 후 토스트 문구를 「저장했습니다」로, 목록 행 클릭 시 상세 패널 열기"></textarea>
+        <div class="atts" id="editAtts" hidden></div>
+        <p class="ehint">그림은 Ctrl+V로 붙여넣거나 끌어다 놓으세요(최대 10장). <button type="button" class="lnk" id="attAdd">그림 고르기</button><input type="file" id="attFile" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden></p>
         <div class="row"><span data-wbm></span><button class="btn primary" id="editBtn">수정 요청</button><span class="msg" id="editMsg"></span></div>
       </section>
       <section class="sec" id="jobSec" hidden><h2>이 프로토타입 작업</h2><ul class="jobs" id="jobs"></ul></section>
@@ -183,19 +206,40 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
 
   function renderScr(){
     if (!P) return;
+    if (!renderScr.acc) { renderScr.acc = 1; accApply(); }
     var key = cur + '|' + JSON.stringify(P.stale || []) + '|' + (P.frames || []).length;
     if (renderScr.key === key) return; renderScr.key = key;
     var stale = {}; (P.stale || []).forEach(function(s){ stale[s.nodeId] = s; });
     var scr = (P.frames || []).filter(function(f){ return f.role !== 'ref'; });   // ref(상태 · 케이스 · 흐름 참고)는 화면 파일이 없다
     $('scrCount').textContent = scr.length + '개';
-    $('scr').innerHTML = scr.map(function(f, i){
+    var row = function(f, i){
       return '<li><button data-id="' + esc(f.nodeId) + '" class="' + (f.nodeId === cur ? 'on' : '') + '" title="' + esc(f.page + ' · ' + f.nodeId) + '"><span class="no">' + (i + 1) + '</span><span class="nm">' + esc(f.name) + '</span>' +
         (f.nodeId === P.start ? '<span class="st">시작</span>' : '') + (stale[f.nodeId] ? '<span class="wn" title="Figma가 바뀜"></span>' : '') + '</button></li>';
+    };
+    /* 화면 ID 묶음: 이름에서 상태 꼬리(_Toast · (Remove) 등)와 끝 번호(-01-03)를 뗀 것(LI-TSS-PSI-SAM-01-03_Default → LI-TSS-PSI-SAM).
+       묶음이 하나뿐이면 묶지 않는다. 지금 화면이 든 묶음은 늘 펼친다 */
+    var groups = [], gi = {};
+    scr.forEach(function(f, i){ var k = grpOf(f.name); if (!(k in gi)) { gi[k] = groups.length; groups.push({ k: k, rows: [] }); } groups[gi[k]].rows.push(row(f, i)); if (f.nodeId === cur) groups[gi[k]].cur = true; });
+    $('scr').innerHTML = groups.length < 2 ? groups.map(function(g){ return g.rows.join(''); }).join('') : groups.map(function(g){
+      var open = g.cur || !accClosed('g:' + g.k);
+      return '<li class="g"><button type="button" class="grph" data-g="' + esc(g.k) + '" aria-expanded="' + open + '"><span class="ar" aria-hidden="true"></span>' + esc(g.k) + '<span class="cnt">' + g.rows.length + '</span></button><ul' + (open ? '' : ' hidden') + '>' + g.rows.join('') + '</ul></li>';
     }).join('');
     var f = (P.frames || []).filter(function(x){ return x.nodeId === cur; })[0];
     $('vTitle').innerHTML = '<b>' + esc(P.name) + '</b>' + (f ? ' · ' + esc(f.name) : '');
   }
-  $('scr').addEventListener('click', function(e){ var b = e.target.closest('button[data-id]'); if (b) show(b.dataset.id); });
+  $('scr').addEventListener('click', function(e){
+    var g = e.target.closest('button[data-g]');
+    if (g) { var open = g.getAttribute('aria-expanded') !== 'true'; g.setAttribute('aria-expanded', open); g.nextElementSibling.hidden = !open; accSet('g:' + g.dataset.g, !open); return; }
+    var b = e.target.closest('button[data-id]'); if (b) show(b.dataset.id);
+  });
+  /* 아코디언 접힘 기억(이 브라우저, 프로토타입마다) */
+  function grpOf(nm){ var s = String(nm || '').replace(/\s*\(.*$/, '').replace(/[_ ].*$/, ''); while (/-\d+$/.test(s)) s = s.replace(/-\d+$/, ''); return s || '기타'; }
+  function accKey(){ return 'proto.acc.' + (P ? P.id : ''); }
+  function accGet(){ try { return JSON.parse(store(accKey()) || '{}') || {}; } catch (e) { return {}; } }
+  function accClosed(k){ return !!accGet()[k]; }
+  function accSet(k, closed){ var a = accGet(); if (closed) a[k] = 1; else delete a[k]; try { store(accKey(), JSON.stringify(a)); } catch (e) {} }
+  function accApply(){ var closed = accClosed('scr'); $('scrToggle').setAttribute('aria-expanded', !closed); $('scr').hidden = closed; }
+  $('scrToggle').addEventListener('click', function(){ var closed = this.getAttribute('aria-expanded') === 'true'; accSet('scr', closed); accApply(); });
 
   function render(){
     document.title = P.name + ' · 프로토타입';
@@ -246,11 +290,61 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
     if (act === 'unshare') WB.confirm('「' + P.name + '」 공유를 해제할까요?\n같은 팀 사람들의 목록에서 빠집니다. 이 PC의 프로토타입은 그대로입니다.', { ok: '공유 해제' }).then(function(ok){ if (ok) go(); });
     else go();
   });
+  /* 수정 요청 그림(2026-12-01): Ctrl+V 붙여넣기 · 끌어다 놓기 · [그림 고르기]. 요청할 때 /api/upload로 올리고 작업의 files로 넘긴다(job_files/{작업 ID}/) */
+  var atts = [], ATT_MAX = 10, ATT_EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp' };
+  function addAtts(list){
+    var n = 0;
+    Array.prototype.forEach.call(list || [], function(f){
+      var ext = ATT_EXT[f.type]; if (!ext) return;
+      if (atts.length >= ATT_MAX) { n = -1; return; }
+      if (f.size >= 20 * 1024 * 1024) { toast('그림은 하나에 20MB 미만만 붙일 수 있습니다'); return; }
+      atts.push({ file: f, ext: ext, url: URL.createObjectURL(f) }); n++;
+    });
+    if (n < 0) toast('그림은 ' + ATT_MAX + '장까지 붙일 수 있습니다');
+    renderAtts();
+  }
+  function renderAtts(){
+    $('editAtts').hidden = !atts.length;
+    $('editAtts').innerHTML = atts.map(function(a, i){ return '<span class="att" style="background-image:url(&quot;' + a.url + '&quot;)" title="' + esc(a.file.name || ('그림 ' + (i + 1))) + '"><button type="button" data-rm="' + i + '" aria-label="그림 ' + (i + 1) + ' 빼기">×</button></span>'; }).join('');
+  }
+  $('editAtts').addEventListener('click', function(e){ var b = e.target.closest('button[data-rm]'); if (!b) return; var a = atts.splice(+b.dataset.rm, 1)[0]; if (a) URL.revokeObjectURL(a.url); renderAtts(); });
+  $('attAdd').addEventListener('click', function(){ $('attFile').click(); });
+  $('attFile').addEventListener('change', function(){ addAtts(this.files); this.value = ''; });
+  $('editText').addEventListener('paste', function(e){
+    var fs = Array.prototype.filter.call((e.clipboardData && e.clipboardData.files) || [], function(f){ return ATT_EXT[f.type]; });
+    if (fs.length) { e.preventDefault(); addAtts(fs); }
+  });
+  (function(){
+    var sec = $('editSec'), depth = 0;
+    function hasFiles(e){ return e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0; }
+    sec.addEventListener('dragenter', function(e){ if (!hasFiles(e)) return; e.preventDefault(); depth++; sec.classList.add('drop'); });
+    sec.addEventListener('dragover', function(e){ if (hasFiles(e)) e.preventDefault(); });
+    sec.addEventListener('dragleave', function(){ if (--depth <= 0) { depth = 0; sec.classList.remove('drop'); } });
+    sec.addEventListener('drop', function(e){ if (!hasFiles(e)) return; e.preventDefault(); depth = 0; sec.classList.remove('drop'); addAtts(e.dataTransfer.files); });
+  })();
+  function uploadAtts(){
+    var out = [];
+    return atts.reduce(function(p, a, i){
+      return p.then(function(){
+        $('editMsg').textContent = '그림 올리는 중 ' + (i + 1) + ' / ' + atts.length + '…';
+        var nm = (a.file.name && !/^image\.\w+$/i.test(a.file.name)) ? a.file.name : '그림' + (i + 1) + '.' + a.ext;
+        if (!/\.\w+$/.test(nm)) nm += '.' + a.ext;
+        return fetch('/api/upload?name=' + encodeURIComponent(nm), { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: a.file })
+          .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); out.push({ tmp: d.tmp, name: d.name || nm }); });
+      });
+    }, Promise.resolve()).then(function(){ return out; });
+  }
   $('editBtn').addEventListener('click', function(){
     var t = $('editText').value.trim(); if (!t) { $('editMsg').textContent = '고칠 내용을 적어 주세요.'; return; }
-    var f = (P.frames || []).filter(function(x){ return x.nodeId === cur; })[0];
-    post('/api/jobs', { action: 'add', kind: 'prototype-edit', fileKey: P.fileKey, proto: P.id, name: P.name + (f ? ' · ' + f.name : ''), text: t, frames: f ? [f] : [], by: store('cux.user') || '' })
-      .then(function(d){ $('editText').value = ''; $('editMsg').textContent = ''; toast(d.job.id + ' 수정을 요청했습니다'); load(); }, function(err){ $('editMsg').textContent = '요청 실패: ' + err.message; });
+    var f = (P.frames || []).filter(function(x){ return x.nodeId === cur; })[0], btn = this;
+    btn.disabled = true;
+    uploadAtts().then(function(files){
+      $('editMsg').textContent = '';
+      return post('/api/jobs', { action: 'add', kind: 'prototype-edit', fileKey: P.fileKey, proto: P.id, name: P.name + (f ? ' · ' + f.name : ''), text: t, frames: f ? [f] : [], files: files, by: store('cux.user') || '' });
+    }).then(function(d){
+      $('editText').value = ''; $('editMsg').textContent = ''; atts.forEach(function(a){ URL.revokeObjectURL(a.url); }); atts = []; renderAtts();
+      toast(d.job.id + ' 수정을 요청했습니다' + ((d.job.files || []).length ? '(그림 ' + d.job.files.length + '장)' : '')); load();
+    }, function(err){ $('editMsg').textContent = '요청 실패: ' + err.message; }).then(function(){ btn.disabled = false; });
   });
   $('delBtn').addEventListener('click', function(){
     WB.confirm('「' + P.name + '」 프로토타입을 지울까요?\n지우면 다시 볼 수 없습니다.' + (P.shared && P.shared.mine ? '\n팀에 공유한 것도 함께 내려갑니다.' : ''), { ok: '지우기', danger: true }).then(function(ok){
