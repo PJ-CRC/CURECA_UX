@@ -14,7 +14,7 @@ policies: [POL-EQP-003, POL-SMP-007, POL-SMP-005, POL-SMP-008, POL-INV-003, POL-
 basis:         # 화면 기준: 4단계 UX 확정 때 적음
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-6
 ---
 # LI-QUK Quick Start
 

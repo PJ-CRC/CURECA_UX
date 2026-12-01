@@ -16,8 +16,8 @@
     "docs/claude/jobs.md",
     "docs/claude/requests.md"
   ],
-  "status": "열림",
-  "reply": "",
-  "doneAt": "",
-  "doneBy": ""
+  "status": "반영함",
+  "reply": "1) node/ds-list.js는 v0.32.46 배포본에 이미 들어 있습니다(그 PC가 v0.32.44였음). 업데이트하면 생깁니다. 2) 채우기 refont의 건너뛰기 검사를 getMainComponentAsync로 바꾸고 글마다 try 안에서 하게 했습니다. 3) fit · refont 대상과 글꼴을 옛 노드를 지우기 전에 미리 확인하고, 실패하면 만든 노드를 다 지운 뒤 지운 수 · 남은 수(남은 id)를 오류 글에 붙입니다. 플러그인 note의 「만든 것은 지움」 고정 문구를 없앴습니다. jobs.md 「fill」에 실패 때 남은 노드 확인 줄을 더했습니다. 4) requests.md 「바뀐 곳만 Edit으로」 아래에 스크립트 바꾸기 규칙(먼저 다 찾고 하나라도 없으면 쓰지 않음, 자리는 표 머리 · CID로)을 더했습니다. 2 ~ 4는 다음 배포부터 퍼집니다.",
+  "doneAt": "2026-12-01T09:04:31+09:00",
+  "doneBy": "최고관리자"
 }

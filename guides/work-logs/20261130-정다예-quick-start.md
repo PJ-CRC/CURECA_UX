@@ -1,4 +1,4 @@
----
+--- 맞음 (기계 검사, 2026-11-30) 맞음 (기계 검사, 2026-11-30) 맞음 (기계 검사, 2026-11-30) 맞음 (기계 검사, 2026-11-30) 맞음 (기계 검사, 2026-11-30) 맞음 (기계 검사, 2026-11-30) 맞음 (기계 검사, 2026-11-30) 맞음 (기계 검사, 2026-11-30) 맞음 (기계 검사, 2026-11-30) |||||||||
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 정다예
 menu: Quick Start (QUK)
@@ -25,11 +25,11 @@ started: 2026-11-30
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-11-30 | 요청자 확인 (2026-11-30) | 겹치는 다른 작업: 없음 (진행 중인 20261130-정다예-run은 menu Run · cids LI-RUN-*로 겹치지 않음. LI-RUN-P를 이 화면이 부름) |
 | 2. 근거 · 분석 | 2026-11-30 | 요청자 확인 (2026-11-30) | 정책 수정 범위 없음, DS-0023 정책서 반영(요청자 요청), Q1 · C1 ~ C14 |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-11-30 | 기계 검사 통과 (2026-11-30) | LI-QUK 화면 MD · Figma 섹션 4367:6 (기획 프레임 · 케이스 프레임), 질문 대기 Q2 · Q3 · 변경 확인 C15 ~ C20 더함, 카탈로그 Confirm_001 · 002 조건 고침 |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 처음부터
+이어서 작업할 곳: 4단계 · 절차 1번 사용자 확인 목록 답 받을 차례 (질문 대기 Q1 ~ Q3, 변경 확인 C3 · C9 · C11 · C14 · C18 · C19 · C20) (다시 읽을 곳: 4단계 flow/4-revise-verify.md 절차 1 · "절차 공통: 화면 수정 규칙" / 작업 기록 "질문 대기" · "변경 확인")
 
 ## 요청
 
@@ -78,10 +78,10 @@ started: 2026-11-30
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: 값을 누를 수 있는지(재고 · 폐기함 수를 눌러 상세로 가는지), 표 안 숫자가 0일 때 모습이 없음 | LI-QUK #3 · #4 · #6 | 3단계 | |
+| 1 | 1. 기능 정의가 안 된 요소: 값을 누를 수 있는지(재고 · 폐기함 수를 눌러 상세로 가는지), 표 안 숫자가 0일 때 모습이 없음 | LI-QUK #3 · #4 · #6 | 3단계 | Q2 |
 | 2 | 1. 기능 정의가 안 된 요소: 팝업 닫기 [X]가 화면에 없음. Confirm_001 카탈로그 조건은 "Quick Start 진행 중 [X] 선택 시" (반영 대기 LI-QUK-R10과 같은 곳) | LI-QUK #7 | 2단계 | 근거로 풀림 (POL-SMP-007 규칙 6 · 7: [Cancel] → Confirm_001, [X]는 3단계 Common UX Popup대로) · C11 |
 | 3 | 4. 요청과 기존 화면이 맞지 않는 곳: #8 [Quick Start] → Confirm_002. 카탈로그 Confirm_002 조건은 "[Run Start] 선택 시"만 | LI-QUK #8 | 2단계 | 근거로 풀림 (POL-SMP-007 규칙 6) · C12 |
-| 4 | 1. 기능 정의가 안 된 요소: Case 1 로딩 중 소모품 · 시약 · Protocol · 폐기함 칸에 무엇을 보여 주는지 (케이스 화면 글자에는 Sample 수 `-`만 있음) | LI-QUK Case 1 | 3단계 | |
+| 4 | 1. 기능 정의가 안 된 요소: Case 1 로딩 중 소모품 · 시약 · Protocol · 폐기함 칸에 무엇을 보여 주는지 (케이스 화면 글자에는 Sample 수 `-`만 있음) | LI-QUK Case 1 | 3단계 | 근거로 풀림 (COMM-5-k Spinner, 기존 원본 케이스) · C17 |
 | 5 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LI-QUK-R06 STAT Storage Sample을 Total Sample · STAT Sample에 셈하는 법 (PD-0003) | LI-QUK #2 | 2단계 | 근거로 풀림 (POL-SMP-007 정의 · POL-SMP-008 규칙 3) · C3 |
 | 6 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: LI-QUK-R10 [Cancel] → Confirm_001, 카탈로그 조건은 [X] (#2와 같은 곳) | LI-QUK #7 | 2단계 | 근거로 풀림 (POL-SMP-007 규칙 6 · 7) · C11 |
 
@@ -127,6 +127,7 @@ started: 2026-11-30
 | 1 | 논의 대상 | DS-0023 (결정, work 20261130-정다예-run) | `cids`에 LI-QUK | O | LI-QUK #0 노출 조건 | 결정(2026-11-30 정다예): POL-SMP-007 규칙 2에 「Consumable Trolley가 도킹되지 않았거나, 도킹했는데 읽은 Consumable 데이터가 없음」을 더함. 2026-11-30 요청자 요청으로 POL-SMP-007 규칙 2에 반영함 |
 | 1 | 논의 대상 | DS-0013 (종료) | POL-INV-002 `cids` 이야기에 LI-QUK가 나옴 | - | | (Item details Popup `cids` 일이라 LI-QUK와 상관없음) |
 | 1 | 논의 대상 | DS-0001 (종료) | client-mode-matrix Quick Start 줄 | - | | (L-IOS Client Mode 이름 바꿈. asis 화면 MD는 이미 `client_mode`) |
+| 1 | Common UX (3단계에서 추가) | `common-ux/comm-index.md` COMM-5-e Card · 5-i Info Box · 5-k Loading · 5-m(1/4) Basic Popup · 5-c Button | 그리는 요소의 컴포넌트 고르기 | O | LI-QUK #0 · #3 · #4-1 · #6 · #7 · #8, Case 1 | Table Card: 제목 띠 · 열 제목 한 줄 · 줄 1~10 · 열 최대 4. Info Box: 안내 문구 상자. Spinner: 로딩 중 값 '-' · 관련 버튼 비활성. Basic Popup: 팝업 틀은 직접 그림, 하단 Square. Popup 안 Square는 L |
 | 1 | 예전 논의 | PD-0003 (`old-pending/`, 대기) | 반영 대기 LI-QUK-R06 | - | | (정해지지 않았는지 확인용. POL-SMP-007 정의 · POL-SMP-008 규칙 3으로 Total · STAT Sample 셈이 정해져 C3으로 그림) |
 
 ### 관련 자료 없는 영역 · 요소
@@ -184,32 +185,65 @@ started: 2026-11-30
 ## 설계
 <!-- 3단계. 틀은 flow/3-design.md "남는 것". 질문 대기 · 변경 확인은 이 절이 아니라 아래 표에 적음 -->
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| LI-QUK (L 단독) | 3 | 1 | [4367:6](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-6) | [4367:7](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-7) | 그림 · [LI-QUK/Case 4368:113](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4368-113) |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+| Popup 틀 (Dim · Popup 바탕 · 제목 줄 아이콘 · 문구) | Quick Start Popup의 틀과 제목 · 문구 | LI-QUK #0 · #1 | 기존 화면에서 따옴 (팝업 틀은 Common UX에 컴포넌트 없음 COMM-5-m(1/4). 안의 Square는 Common UX Square Outlined · Filled L로 바꿈) | 원본 노드 복제: scrim 1920×1230 (검정), Popup 728×1053 (흰색), 제목 줄 639×30 (Exclude 아이콘 30×30 청록 · Popup/Popup Middle Text Title), 문구 Popup/Popup Middle Text Body 550×22, Contents/Scroll Bar 1 | [4367:10](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-10) |
+| Sample 수 요약 타일 (정보 타일) | Total Sample · STAT Sample 수 | LI-QUK #2 | 기존 화면에서 따옴 | 원본 노드 복제: 250×65 ×2 (모서리 8, 회색 · 분홍), 글 4, 숨은 Checkbox 2 · 아이콘 2 | [4367:10](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-10) |
+| Reagent 재고 카드 (카드) | 제목 · 만료 안내 · 상태별 항목 수 | LI-QUK #4 · #4-1 | 기존 화면에서 따옴 (Card/Table: 맞는 Variant 없음 — 안내 문구 상자를 담을 자리 없음. Card/Table로 바꿀 여지: 제목 · 열 3개 표. 안의 안내 문구 상자는 Common UX Info Box로 바꿈 C18) | 원본 노드 복제: 650×196, 제목 띠 650×40 (청록, 체크 아이콘 1, 글 1), 본문 650×156 (안내 문구 상자 610×34 → Info Box, 표 610×72 머리 1 + 1행 × 3칸, 글 6). 원본 안 번호 표시 4-1은 기획 프레임 맨 위 레이어로 옮김 | [4367:54](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-54) |
+| Protocol 카드 (카드) | 제목 · 적용 Protocol | LI-QUK #5 | 기존 화면에서 따옴 (Card/Table: 맞는 Variant 없음 — Square Text Badge를 담을 Cell 없음. Card/Table로 바꿀 여지: 제목 · 열 2개 표) | 원본 노드 복제: 650×152 (제목 띠 650×40 청록 · 체크 아이콘 1, 본문 650×112), 표 610×72 머리 1 + 1행 × 2칸, Square Text Badge 1 | [4367:90](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-90) |
+| 케이스 Popup 조각 (로딩 바탕) | 로딩 중 Popup 모습 | LI-QUK/Case Case 1-1 | 기존 화면에서 따옴 (로딩 표시는 Common UX Basic (Loading) Circular로 바꿈 C19, Square는 Common UX L로 바꿈) | 원본 노드 복제: Popup 728×780, 로딩 바탕 650×436 (모서리 8, #F9F9F9), 타일 250×65 ×2, 제목 줄 · 문구 Popup/Popup Middle Text 2 | [4368:119](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4368-119) |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| Case 1 로딩 중 Consumable · Reagent · Protocol · Waste Bin/Bottle 칸에 보여 줄 것 (뒤 단계용 4) | Common UX COMM-5-k Type 1 Spinner 조건 「로딩 중 해당 영역 값은 '-' 표시, 관련 버튼 비활성」, 기존 원본 케이스(Spinner · Sample 수 `-` · [Quick Start] Disabled). #0 동작 · #8 활성화 조건에 적음 (C17) |
+
+### 찾은 것
+- 기존 원본 케이스 프레임에 노란 띠가 없고 화살표 설명 「Disabled 상태」만 있음 → asis 화면 MD 케이스 조건(소모품 · 시약 데이터를 불러오는 중)을 노란 띠 `1-1.`로, 화살표 설명을 띠 아래 설명 글로 옮김. 케이스 패널은 화면 정보만 있고 디스크립션이 없어(번호 칸 0) 케이스 조각에 번호 표시를 두지 않음
+- 규칙에 없어 판단한 곳: 사용자 확인 라벨은 번호 표시 오른쪽에 두면 카드 제목 글을 가려 왼쪽(Dim 위)에 둠. 질문 대기 · 변경 확인 그룹 (n)은 Item 수로 셈. 차수 보드 값은 asis 보드와 Run_tobe의 값 「2.1 2차」를 씀. 카드 3 · 6을 Card/Table로 바꿔 높이(109)가 원본(152)보다 낮아 아래 요소 자리는 원본대로 둠(`공통 3-2` 높이는 건드리지 않음)
+- 영역 타이틀 「Check waste bin/bottle」은 공통 글자 규칙(타이틀)대로 「Check Waste Bin/Bottle」로 그림(Run 작업 LI-RUN-01 ~ 04와 같음, C15). 2단계 질문 Q1은 그대로 둠
+- 화면 버튼: 기존 Cancel은 Square Outlined XL(높이 48로 줄여 씀), Quick Start는 Square가 아닌 직접 그린 틀(120×48) → 둘 다 Common UX Square L(48)로 그림(`공통 3-9` Popup 안 Square는 L). 높이 · 색이 같아 보이는 것이 바뀌지 않아 변경 확인을 두지 않음
+
 ## 질문 대기
 <!-- 사용자 확인 목록의 질문 대기. 원본은 이 표(화면 MD에는 두지 않음). 2단계(대조에서 나온 것) · 3단계(설계하며 나온 것)가 앞의 다섯 칸으로 줄을 만들고, 4단계가 "풀린 날 · 어떻게"를 채움. 번호 Q1 · Q2 …는 작업 하나에 통번호(2단계부터 이어 매김, T · L에 같은 것은 같은 번호)이고, 사용자 확인 라벨 · Figma 사용자 확인 목록에 같은 번호를 씀. "질문"은 요청자가 정할 것을 명사형으로, 근거는 괄호로(reference-rules/description.md 5절). 정책을 정해야 하는 질문은 논의 대상 ID를 적음. 줄은 지우지 않음 -->
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
 | Q1 | 영역 타이틀 화면 글자 「Check waste bin/bottle」의 표기 (반영 대기 LI-QUK-R08은 Waste Bin/Bottle, IA · LI-RUN-04 단계 이름은 「Check waste bin/bottle」 그대로) | LI-QUK #6 | | L 단독 | |
+| Q2 | 상태별 항목 수를 눌러 상세로 갈 수 있는지와 수가 0일 때 표기 (기존 원본 · 정책서 · Common UX · 같은 메뉴에 없음, 뒤 단계용 1) | LI-QUK #3 · #4 · #6 | | L 단독 | |
+| Q3 | Card/Table에 맞는 Variant가 없어 Item=1, Columns=3로 그림 (기존 카드의 상태별 열 제목 색 · 제목 띠 체크 아이콘 없음) | LI-QUK #3 · #6 | | L 단독 | |
 
 ## 변경 확인
 <!-- 사용자 확인 목록의 변경 확인이자 이 작업으로 화면에서 바뀐 요소의 목록. 원본은 이 표(화면 MD에는 두지 않음). 2단계 · 3단계가 앞의 여덟 칸으로 줄을 만들고(오타 · 표기만 고친 줄은 3단계가 "확인한 날 · 답"에 `맞음 (오타, 날짜)`, Common UX · 기존 화면대로 설명을 더한 줄은 `맞음 (Common UX, 날짜)` · `맞음 (기존 화면, 날짜)`, 반영 대기 값을 그대로 쓴 줄은 3단계 마침 점검이 `맞음 (기계 검사, 날짜)`를 적음, reference-rules/description.md 5절), 4단계가 나머지 줄의 "확인한 날 · 답"을 채우고 답 · 검토 질의로 바뀐 줄을 더함. 번호 C1 · C2 …는 질문 대기와 같은 방식. "바꿔 그린 것"은 한 줄 요약, 근거는 괄호, 접두어 없음. "업데이트 메모"는 줄을 만들 때 채움: 보이는 것 · 동작 · 조건이 바뀌었거나 요소가 더해지거나 빠졌으면 O, 문서 정리(말투 · 용어 · 오타 · 번호 · 패널의 화면 정보)면 -(reference-rules/description.md 5절 "업데이트 메모"). "화면 표기 글자 (기존 → 새)"는 화면에 보이는 영어 글자가 바뀐 줄만 문구로 그대로 적음(`Statue → Status`, 새로 넣은 글자 `없음 → No results found.`, 지운 글자 `OPEN → 없음`). 여러 글자가 바뀌면 ` · `로 모두 적고 「등」으로 묶지 않음. 디스크립션 설명 글만 바뀐 줄은 비움. 4단계 언어셋이 이 칸으로 이번에 바뀐 글자를 가림(flow/4-revise-verify.md 절차 4). 줄은 지우지 않음 -->
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | 표출 항목 「검사 대상 검체 수 · 소모품 재고 상태 · 시약 재고 상태 · 시약 유효기한 상태」 | 노출 항목을 1 ~ 6과 맞춤: Sample 수(2) · Consumable 재고 상태(3) · Reagent 재고 상태(4) · 만료 Reagent 안내 문구(4-1) · 적용 Protocol(5) · Waste Bin/Bottle 상태(6) | | LI-QUK #0 | 반영 대기 LI-QUK-R01 (요청자 답 2026-11-30) | L 단독 | - | |
-| C2 | 노출 조건 「Run 실행 조건이 모두 만족할 시, 불만족 시 LI-RUN-P」 | [Quick Start]는 장비 통합 상태가 Ready, Running, Partial Running일 때만 누를 수 있음. 누른 때 Sample 정보 로드 · Consumable Trolley 감지 · Trolley 1층 Tray · 네트워크 연결 · Module Door 닫힘이 모두 만족되면 이 Popup을, 하나라도 아니면 [LI-RUN-P] | | LI-QUK #0 | 반영 대기 LI-QUK-R12 (요청자 답 2026-11-30), POL-EQP-003 규칙 6, POL-SMP-007 규칙 2 · 7, DS-0023 (Consumable Trolley 조건, 2026-11-30 정책서 반영) | L 단독 | O | |
+| C1 | 표출 항목 「검사 대상 검체 수 · 소모품 재고 상태 · 시약 재고 상태 · 시약 유효기한 상태」 | 노출 항목을 1 ~ 6과 맞춤: Sample 수(2) · Consumable 재고 상태(3) · Reagent 재고 상태(4) · 만료 Reagent 안내 문구(4-1) · 적용 Protocol(5) · Waste Bin/Bottle 상태(6) | | LI-QUK #0 | 반영 대기 LI-QUK-R01 (요청자 답 2026-11-30) | L 단독 | - | 맞음 (기계 검사, 2026-11-30) |
+| C2 | 노출 조건 「Run 실행 조건이 모두 만족할 시, 불만족 시 LI-RUN-P」 | [Quick Start]는 장비 통합 상태가 Ready, Running, Partial Running일 때만 누를 수 있음. 누른 때 Sample 정보 로드 · Consumable Trolley 감지 · Trolley 1층 Tray · 네트워크 연결 · Module Door 닫힘이 모두 만족되면 이 Popup을, 하나라도 아니면 [LI-RUN-P] | | LI-QUK #0 | 반영 대기 LI-QUK-R12 (요청자 답 2026-11-30), POL-EQP-003 규칙 6, POL-SMP-007 규칙 2 · 7, DS-0023 (Consumable Trolley 조건, 2026-11-30 정책서 반영) | L 단독 | O | 맞음 (기계 검사, 2026-11-30) |
 | C3 | Total Sample · STAT Sample 「(트롤리에 도킹된)」 | Total Sample = Trolley 또는 STAT Storage로 도킹된 Run 대상 Sample 수(Sample 단위), STAT Sample = 그중 STAT Storage로 넣은 Sample 수 | | LI-QUK #2 | 반영 대기 LI-QUK-R06, POL-SMP-007 정의, POL-SMP-008 정의 · 규칙 3, POL-SMP-005 규칙 1 | L 단독 | O | |
-| C4 | Insufficient 「재고가 0인」, Low 「재고가 부족한」 | 지금 글에 재고 상태 정의를 덧붙임: 재고가 0인(Insufficient: 그 품목을 쓰는 단계에서 Error로 가동 중단), 필요 수량보다 1개 이상 적으나 가동은 가능한(Low) | | LI-QUK #3 · #4 | 반영 대기 LI-QUK-R03 안 1 (요청자 답 2026-11-30), POL-INV-003 정의, status-values 재고 상태 | L 단독 | - | |
-| C5 | Reagent에 재고 상태를 쓰는지 없음 | Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient) | | LI-QUK #4 | 반영 대기 LI-QUK-R04, POL-INV-003 정의 | L 단독 | - | |
-| C6 | 「nsufficient」 | Insufficient (오타) | | LI-QUK #4 | 반영 대기 LI-QUK-R02 | L 단독 | - | |
-| C7 | 4-1 「유효기한」, 만료 Reagent가 있을 때 [Quick Start]가 되는지 없음 | Expiration Date로 씀. 문구는 그대로, 만료 Reagent가 있어도 [Quick Start]를 누를 수 있음(Instrument가 쓰기 직전 확인해 Dx 폐기 · Prep 반환) | | LI-QUK #4-1 | 반영 대기 LI-QUK-R05 · R14, POL-INV-004 규칙 4, POL-SMP-007 규칙 3 | L 단독 | O | |
-| C8 | Protocol은 Applied 값만 보여 줌, 고를 수 있는지 없음 | Quick Start는 Protocol Setting의 Applied Protocol로만 Run함. Allow Protocol Changes Before Test가 On이어도 여기서는 Protocol을 고를 수 없음 | | LI-QUK #5 | 반영 대기 LI-QUK-R07, POL-SMP-007 규칙 8 | L 단독 | O | |
+| C4 | Insufficient 「재고가 0인」, Low 「재고가 부족한」 | 지금 글에 재고 상태 정의를 덧붙임: 재고가 0인(Insufficient: 그 품목을 쓰는 단계에서 Error로 가동 중단), 필요 수량보다 1개 이상 적으나 가동은 가능한(Low) | | LI-QUK #3 · #4 | 반영 대기 LI-QUK-R03 안 1 (요청자 답 2026-11-30), POL-INV-003 정의, status-values 재고 상태 | L 단독 | - | 맞음 (기계 검사, 2026-11-30) |
+| C5 | Reagent에 재고 상태를 쓰는지 없음 | Reagent도 Consumable과 같은 재고 상태(Sufficient, Low, Insufficient) | | LI-QUK #4 | 반영 대기 LI-QUK-R04, POL-INV-003 정의 | L 단독 | - | 맞음 (기계 검사, 2026-11-30) |
+| C6 | 「nsufficient」 | Insufficient (오타) | | LI-QUK #4 | 반영 대기 LI-QUK-R02 | L 단독 | - | 맞음 (오타, 2026-11-30) |
+| C7 | 4-1 「유효기한」, 만료 Reagent가 있을 때 [Quick Start]가 되는지 없음 | Expiration Date로 씀. 문구는 그대로, 만료 Reagent가 있어도 [Quick Start]를 누를 수 있음(Instrument가 쓰기 직전 확인해 Dx 폐기 · Prep 반환) | | LI-QUK #4-1 | 반영 대기 LI-QUK-R05 · R14, POL-INV-004 규칙 4, POL-SMP-007 규칙 3 | L 단독 | O | 맞음 (기계 검사, 2026-11-30) |
+| C8 | Protocol은 Applied 값만 보여 줌, 고를 수 있는지 없음 | Quick Start는 Protocol Setting의 Applied Protocol로만 Run함. Allow Protocol Changes Before Test가 On이어도 여기서는 Protocol을 고를 수 없음 | | LI-QUK #5 | 반영 대기 LI-QUK-R07, POL-SMP-007 규칙 8 | L 단독 | O | 맞음 (기계 검사, 2026-11-30) |
 | C9 | Full 「적재율이 100%인 경우」, Almost Full 「70% 이상」, Available 「70% 미만」 | Waste Bin/Bottle Status 정의대로: Available · Almost Full은 Fill Level 계산값, Full은 만재 센서가 감지한 때(센서가 없으면 계산값 100%). 센서가 감지하지 않으면 100% 이상이어도 Almost Full | | LI-QUK #6 | POL-INV-005 정의 · 규칙 1 ~ 4, status-values 폐기함/폐액통 상태 | L 단독 | O | |
-| C10 | 「장비 내 waste bin/bottle」, 「폐기함/폐액통」, 「폐기함」 | Waste Bin/Bottle (디스크립션 설명 글) | | LI-QUK #6 | 반영 대기 LI-QUK-R08, `glossary/terms.csv` | L 단독 | - | |
+| C10 | 「장비 내 waste bin/bottle」, 「폐기함/폐액통」, 「폐기함」 | Waste Bin/Bottle (디스크립션 설명 글) | | LI-QUK #6 | 반영 대기 LI-QUK-R08, `glossary/terms.csv` | L 단독 | - | 맞음 (기계 검사, 2026-11-30) |
 | C11 | [Cancel] → Confirm_001 (카탈로그 조건은 「Quick Start 진행 중 [X] 선택 시」) | [Cancel] → Confirm_001 그대로, 카탈로그 Confirm_001 조건을 「Quick Start [Cancel] 선택 시」로 맞춤 | | LI-QUK #7 | 반영 대기 LI-QUK-R10, POL-SMP-007 규칙 6 · 7 | L 단독 | - | |
-| C12 | [Quick Start] → Confirm_002 (카탈로그 조건에 없음) | 카탈로그 Confirm_002 조건을 「[Run Start] · [Quick Start] 선택 시」로 맞춤, 화면은 그대로 | | LI-QUK #8 | 반영 대기 LI-QUK-R11, POL-SMP-007 규칙 6 | L 단독 | - | |
-| C13 | 경로 「LNB > Quick Start / Test Status > Quick Start」 | LNB > Quick Start | | LI-QUK 패널 경로 | 반영 대기 LI-QUK-R13 (요청자 답 2026-11-30), `ia/ia-screens.csv` | L 단독 | - | |
+| C12 | [Quick Start] → Confirm_002 (카탈로그 조건에 없음) | 카탈로그 Confirm_002 조건을 「[Run Start] · [Quick Start] 선택 시」로 맞춤, 화면은 그대로 | | LI-QUK #8 | 반영 대기 LI-QUK-R11, POL-SMP-007 규칙 6 | L 단독 | - | 맞음 (기계 검사, 2026-11-30) |
+| C13 | 경로 「LNB > Quick Start / Test Status > Quick Start」 | LNB > Quick Start | | LI-QUK 패널 경로 | 반영 대기 LI-QUK-R13 (요청자 답 2026-11-30), `ia/ia-screens.csv` | L 단독 | - | 맞음 (기계 검사, 2026-11-30) |
 | C14 | 재고 상태 · Waste Bin/Bottle 상태에 따라 [Quick Start]가 되는지 없음 | 재고 상태(Insufficient, Low) · Waste Bin/Bottle 상태(Full, Almost Full)와 관계없이 [Quick Start]를 누를 수 있음. 부족 · 가득 찬 항목은 그것을 쓰는 단계에서 Error | | LI-QUK #3 · #4 · #6 · #8 | POL-SMP-007 규칙 4 · 7 | L 단독 | O | |
+| C15 | 화면 글자 대소문자 · 마침표 | 공통 글자 규칙(대소문자 · 마침표) 적용 | Check samples, consumables, and reagents for the run → Check samples, consumables, and reagents for the run. · Check consumables stock → Check Consumables Stock · Check reagent stock → Check Reagent Stock · Check test protocol → Check Test Protocol · Check waste bin/bottle → Check Waste Bin/Bottle | LI-QUK #1 · #3 · #4 · #5 · #6, Case 1-1 | Common UX 4장 공통 글자 규칙 | L 단독 | O | 맞음 (Common UX, 2026-11-30) |
+| C16 | Popup 유형 · 참고 줄 없음 | 0에 Popup 유형(Basic Popup, 하단 [Cancel] · [Quick Start] 버튼), Common UX로 그린 요소에 공통 UX 참고(COMM-5-m(1/4) · COMM-5-e · COMM-5-i · COMM-5-c), 영역마다 정책 참고 줄을 더함. 기존 COMM-4-a → COMM-4-a(4/4) · (3/4) | | LI-QUK #0 · #2 ~ #8 | Common UX COMM-5-m(1/4) · 5-e · 5-i · 5-c, `reference-rules/description.md` 3절 "Common UX가 화면에 맡긴 것" | L 단독 | - | 맞음 (Common UX, 2026-11-30) |
+| C17 | 로딩 중 모습 설명 없음 (기존 케이스 화면에만 있음) | 0 동작에 로딩 중 Spinner · Sample 수 '-' · [Quick Start] 비활성화, 8 활성화 조건에 로딩 중 비활성화, 케이스 참고 줄을 더함 | | LI-QUK #0 · #8, Case 1 | Common UX COMM-5-k Type 1 Spinner, 기존 원본 케이스 (뒤 단계용 4) | L 단독 | - | 맞음 (Common UX, 2026-11-30) |
+| C18 | 4-1 안내 문구 상자 (직접 그린 틀, 연한 청록 바탕 · 테두리) | Common UX Info Box로 그림 (바탕 · 테두리 색 바뀜) | | LI-QUK #4-1 | Common UX COMM-5-i (`flow/3-design-case3.md` 공통 3-3 표 ①) | L 단독 | O | |
+| C20 | Consumable · Waste Bin/Bottle 상태 카드 (청록 제목 띠 · 체크 아이콘 · 상태별 열 제목 색, 650×152) | Common UX Card/Table(Item=1, Columns=3)로 그림 (제목 띠 · 열 제목 색 · 체크 아이콘 없어짐, 높이 109) | | LI-QUK #3 · #6 | Common UX COMM-5-e Type 2 Table Card (`flow/3-design-case3.md` 공통 3-3 표 ①, 마침 점검 14) | L 단독 | O | |
+| C19 | Case 1 로딩 표시 (⛔️ Item_Loading, 청록) | Common UX Basic (Loading) Circular Indicator로 그림 (색 바뀜) | | LI-QUK #0 · Case 1-1 | Common UX COMM-5-k Type 1 Spinner | L 단독 | O | |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -246,4 +280,4 @@ started: 2026-11-30
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목: (전체 항목 ID)
-- 고친 카탈로그 줄: (코드 · 무엇을 — 새 줄 / 사용 화면 더함 / 등급(Property) 채움, `alert/`)
+- 고친 카탈로그 줄: Confirm_001 — 발생 조건 「Quick Start 진행 중 [X] 선택 시」 → 「Quick Start [Cancel] 선택 시」 (C11) / Confirm_002 — 발생 조건 「[Run Start] 선택 시」 → 「[Run Start] · [Quick Start] 선택 시」 (C12) (`alert/alert-catalog.csv`, 사용 화면에는 이미 LI-QUK 있음)
