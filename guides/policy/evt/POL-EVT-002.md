@@ -49,3 +49,4 @@ replaced_by:
 | | 2026-11-02 | 최초 작성 | |
 | | 2026-11-02 | T-IOS는 Status 변경 없음(취소선 확인), [Mark all as Closed] 규칙 추가 | |
 | | 2026-11-12 | 용어 Service Mode → L-IOS Client Mode, TSS Mode → MS Mode, 데이터 경로 `policy/client-mode-matrix.csv` · `policy/client-mode.md` (규칙 뜻은 그대로) | DS-0001 (2026-11-12, 서보경) |
+| | 2026-12-01 | 버튼 이름 표기 [Mark all as Closed] → [Mark All as Closed] (Common UX 4장 버튼 글자 규칙, 규칙 뜻은 그대로) | 요청자 결정 (2026-12-01, 서보경) |
