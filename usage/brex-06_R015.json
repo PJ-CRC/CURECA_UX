@@ -4,7 +4,7 @@
   "reqId": "R015",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-01T15:16:33+09:00",
+  "at": "2026-12-01T15:24:30+09:00",
   "from": "2026-12-01T15:09:03+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -16,13 +16,13 @@
   "nodeId": "",
   "text": "작업규칙 수정된게 있는데 다시 체크 해줘봐",
   "models": {
-    "claude-opus-5-5": 31
+    "claude-opus-5-5": 55
   },
-  "calls": 31,
-  "input": 64,
-  "cacheWrite": 145737,
-  "cacheRead": 3153712,
-  "output": 25875,
-  "total": 3325388,
-  "usd": 2.3144
+  "calls": 55,
+  "input": 112,
+  "cacheWrite": 208549,
+  "cacheRead": 7986243,
+  "output": 58258,
+  "total": 8253162,
+  "usd": 4.4312
 }
