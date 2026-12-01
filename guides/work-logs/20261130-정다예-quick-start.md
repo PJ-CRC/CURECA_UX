@@ -197,6 +197,8 @@ started: 2026-11-30
 | Sample 수 요약 타일 (정보 타일) | Total Sample · STAT Sample 수 | LI-QUK #2 | 기존 화면에서 따옴 | 원본 노드 복제: 250×65 ×2 (모서리 8, 회색 · 분홍), 글 4, 숨은 Checkbox 2 · 아이콘 2 | [4367:10](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-10) |
 | Reagent 재고 카드 (카드) | 제목 · 만료 안내 · 상태별 항목 수 | LI-QUK #4 · #4-1 | 기존 화면에서 따옴 (Card/Table: 맞는 Variant 없음 — 안내 문구 상자를 담을 자리 없음. Card/Table로 바꿀 여지: 제목 · 열 3개 표. 안의 안내 문구 상자는 Common UX Info Box로 바꿈 C18) | 원본 노드 복제: 650×196, 제목 띠 650×40 (청록, 체크 아이콘 1, 글 1), 본문 650×156 (안내 문구 상자 610×34 → Info Box, 표 610×72 머리 1 + 1행 × 3칸, 글 6). 원본 안 번호 표시 4-1은 기획 프레임 맨 위 레이어로 옮김 | [4367:54](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-54) |
 | Protocol 카드 (카드) | 제목 · 적용 Protocol | LI-QUK #5 | 기존 화면에서 따옴 (Card/Table: 맞는 Variant 없음 — Square Text Badge를 담을 Cell 없음. Card/Table로 바꿀 여지: 제목 · 열 2개 표) | 원본 노드 복제: 650×152 (제목 띠 650×40 청록 · 체크 아이콘 1, 본문 650×112), 표 610×72 머리 1 + 1행 × 2칸, Square Text Badge 1 | [4367:90](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4367-90) |
+| Consumable 재고 카드 (카드) | 제목 · 상태별 항목 수 | LI-QUK #3 | 기존 화면에서 따옴 (4단계 Q3의 답으로 Card/Table에서 되돌림 C20. Card/Table: 맞는 Variant 없음 — 제목 띠 체크 아이콘 · 열 제목 색을 담을 자리 없음. Card/Table로 바꿀 여지: 제목 · 열 3개 표) | 원본 노드 복제 (`3543:95380`): 650×152, 제목 띠 650×40 (청록, 체크 아이콘 1, 글 1 — Pretendard라 Inter 글로 바꿔 넣음), 본문 650×112, 표 610×72 머리 1 + 1행 × 3칸, FRAME 20 · GROUP 1 · ELLIPSE 1 · 인스턴스 8 (Interface/Check · Table · Table/Filled Table Cell · Contents/Scroll Bar) | [4404:501](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4404-501) |
+| Waste Bin/Bottle 상태 카드 (카드) | 제목 · 상태별 수 | LI-QUK #6 | 기존 화면에서 따옴 (위 Consumable 재고 카드와 같음, C20 되돌림) | 원본 노드 복제 (`3543:95412`): 650×152, 제목 띠 650×40 (청록, 체크 아이콘 1, 글 1 — Inter 글로 바꿔 넣음), 본문 650×112, 표 610×72 머리 1 + 1행 × 3칸, FRAME 20 · GROUP 1 · ELLIPSE 1 · 인스턴스 8 | [4404:550](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4404-550) |
 | 케이스 Popup 조각 (로딩 바탕) | 로딩 중 Popup 모습 | LI-QUK/Case Case 1-1 | 기존 화면에서 따옴 (로딩 표시는 Common UX Basic (Loading) Circular로 바꿈 C19, Square는 Common UX L로 바꿈) | 원본 노드 복제: Popup 728×780, 로딩 바탕 650×436 (모서리 8, #F9F9F9), 타일 250×65 ×2, 제목 줄 · 문구 Popup/Popup Middle Text 2 | [4368:119](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4368-119) |
 
 ### 근거로 풀린 것
@@ -244,6 +246,7 @@ started: 2026-11-30
 | C18 | 4-1 안내 문구 상자 (직접 그린 틀, 연한 청록 바탕 · 테두리) | Common UX Info Box로 그림 (바탕 · 테두리 색 바뀜) | | LI-QUK #4-1 | Common UX COMM-5-i (`flow/3-design-case3.md` 공통 3-3 표 ①) | L 단독 | O | |
 | C20 | Consumable · Waste Bin/Bottle 상태 카드 (청록 제목 띠 · 체크 아이콘 · 상태별 열 제목 색, 650×152) | Common UX Card/Table(Item=1, Columns=3)로 그림 (제목 띠 · 열 제목 색 · 체크 아이콘 없어짐, 높이 109) | | LI-QUK #3 · #6 | Common UX COMM-5-e Type 2 Table Card (`flow/3-design-case3.md` 공통 3-3 표 ①, 마침 점검 14) | L 단독 | O | 되돌림 (2026-12-01, Q3의 답 — 기존 카드를 따옴 4404:501 · 4404:550, #3 · #6 `공통 UX 참고`의 COMM-5-e 지움) |
 | C19 | Case 1 로딩 표시 (⛔️ Item_Loading, 청록) | Common UX Basic (Loading) Circular Indicator로 그림 (색 바뀜) | | LI-QUK #0 · Case 1-1 | Common UX COMM-5-k Type 1 Spinner | L 단독 | O | |
+| C21 | 상태별 항목 수를 눌렀을 때 · 0일 때 표기 없음 | 항목 수가 0이어도 0으로 노출, 항목 수를 선택해도 상세 화면으로 이동하지 않음 | | LI-QUK #3 · #4 · #6 | Q2의 답 | L 단독 | O | 맞음 (2026-12-01) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
