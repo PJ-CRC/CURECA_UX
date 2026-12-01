@@ -254,6 +254,7 @@ started: 2026-11-30
   - Event 아이콘: 원본 Icon/Alert Error(32) → Interface/Exclamation_Circle_Solid(24)를 원본 가운데에 둠. 3단계에서 색을 칠하지 않아 검정으로 남았던 것을 4단계(2026-12-01, 요청자 지적)에 Common UX COMM-5-v(Error 빨강 · Warning 주황) · Instrument To-Be(TI-INS-01-T Event Icon (Error) · (Warning))와 같게 원본 색으로 칠함: Error 205/50/50(Flexible Extraction 열) · Warning 237/200/50(High-throughput Extraction 열), 이름 Event Icon (Error) · (Warning). TI · LI 같음
   - Instrument Status 값 열 안 점 · Event 숫자는 따온 표 안의 인스턴스라 원본 컴포넌트 그대로 둠(Instrument Overview To-Be TI-INS-01-T와 같음)
   - Test Status 요약은 원본도 그림이라 그대로 따옴. 그림 안 글자는 화면 표기 글자 표에 넣지 않음 → 4단계(2026-12-01, 요청자 지적 · C38): 그림 대신 Test Status To-Be 요약 카드(TotalBatchCard T 4478:26078 · L 4483:28502)를 복제해 0.722배로 그림. 글자는 화면 표기 글자 표에 넣음
+  - Test Status · Instrument Status 여백 (4단계, 2026-12-01, 요청자 지적 · 답): 요약 카드는 단계 칸 안 진행바 · 글이 고정 너비라 좁혀 다시 배치할 수 없어(1350에서 31 ~ 37px 넘침) 원본 배치를 영역 안 너비 1154에 맞춰 0.717배(1154×168)로 그림. Test Status 영역을 위 12 · 머리 줄 32(세로 가운데 맞춤) · 사이 12 · 카드 · 아래 16으로 줄여 273 → 240. 남은 33px은 요청자 답대로 Instrument Status에 줌(33 위로 올리고 33 늘림, 제목 줄과 표 사이 +16 · 아래 여백 +17). 왼쪽 열 아래 끝 1015 그대로, 번호 표시는 요소를 따라 옮김. TI · LI 같음
   - 따온 요소의 글 상자가 보이지 않는 묶음 틀(Paragraph · Text 틀)보다 넓은 곳은 원본도 같고, 보이는 칸(카드 · 줄 · 요약 칸) 안이라 고치지 않음
   - 패널이 길어 기획 프레임 높이를 패널에 맞춤(T 1760 · L 2292, 원본 1424)
   - 업데이트 메모: 원본 메모와 색이 같은 ver Variant(v1.0)로 옮김
