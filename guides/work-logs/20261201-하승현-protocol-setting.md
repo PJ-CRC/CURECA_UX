@@ -130,24 +130,24 @@ started: 2026-12-01
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 IA CID 맞춤 (IA) | Protocol Details (LI-STN-03-01-02-01) | LI-STN-03-01-02-01-R01 | 오른쪽 패널 CID 칸 "LI-STN-03-01-02" | LI-STN-03-01-02-01 | |
-| 1 | Pre-Treatment Protocol Setting (LI-STN-03-01-02) | LI-STN-03-01-02-R01 | 오른쪽 패널 CID 칸 "LI-STN-03-01-01", 상세 이동 "[LI-STN-03-01-02]" | LI-STN-03-01-02, 상세는 LI-STN-03-01-02-01 | |
-| 1 | Pre-Treatment Protocol (LI-STN-03-01) | LI-STN-03-01-R01 | 상세 이동 "[LI-STN-03-01-01]", 5-2 Usage "[TI-STN-03-01-01] 화면에서" | LI-STN-03-01-02 (IA), T-IOS에서 설정한 값 | |
-| 1 | Extraction Protocol Setting (LI-STN-03-02-02) | LI-STN-03-02-02-R01 | 오른쪽 패널 CID 칸 "LI-STN-03-02-01", 1 "[TI-STN-03-01]" | LI-STN-03-02-02, LI-STN-03-02 | |
-| 1 | Extraction Protocol Setting (View) (TI-STN-03-02-02-V) | TI-STN-03-02-02-V-R01 | 1 "[TI-STN-03-01] 화면에서 선택한" | TI-STN-03-02 | |
-| 1 | Extraction Protocol (TI-STN-03-02) | TI-STN-03-02-R01 | 4 [Edit] → "[TI-STN-03-01-01]" | TI-STN-03-02-01 | |
-| 2 오타 · 표기 (오타, 다른 화면 날짜 형식) | Pre-Treatment Protocol (TI-STN-03-01) | TI-STN-03-01-R03 | 출력 형식 "yyyy-mm-dd hh-mm-ss" | YYYY-MM-DD hh:mm:ss (다른 화면과 같게) | |
-| 2 | Pre-Treatment Protocol (TI-STN-03-01) | TI-STN-03-01-R04 | Tap, Pagenation | Tab, Pagination | |
-| 3 정책 반영 (POL-TST-006 규칙 3, POL-TST-007, `glossary/sample-types.csv`) | Pre-Treatment Protocol (TI-STN-03-01) | TI-STN-03-01-R01 | Protocol을 바꿀 수 있는 상태 조건이 디스크립션에 없음 | 디스크립션에 넣음: 장비 통합 상태가 Not Initialized 또는 Ready일 때만 추가·복사·수정·삭제 가능, 그 밖의 상태에서는 [Edit]·[Copy]·[Modify] 비활성 | |
-| 3 | Extraction Protocol Setting (Modify) (TI-STN-03-02-02-M) | TI-STN-03-02-02-M-R01 | Plate 배치 고정, Plate 8 Spin Tip 전용이 디스크립션에 없음 | 디스크립션에 넣음: Plate 1 LB, 2 WB1, 3 WB2, 4 MB, 5 Not Used, 6 EB, 7 Not Used, 8 Tip으로 고정, 사용자가 바꿀 수 없음. 화면 예시의 "Not use"는 Not Used로 | |
-| 3 | Pre-Treatment Protocol Setting (TI-STN-03-01-02) | TI-STN-03-01-02-R01 | Sample Type 10개 (Swab, Aspirate, BAL, Cellpreserv가 없음) | 검체 타입 14개 전체로: Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen | |
-| 항목으로 물음 (변경 후가 바뀔 글이 아님) | Protocol Details (View) (TI-STN-03-01-02-01-V) | TI-STN-03-01-02-01-V-R01 | "Time (min)"에 "1,000 sec" | 단위 통일 → 요청자 확인 3으로 물음 | |
-| 항목으로 물음 | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | TI-STN-03-01-02-01-M-R02 | [∧] "한 단계 위(Index + 1)", [∨] "한 단계 아래(Index - 1)" (번호 방향 반대) | Index 방향 정리 → 요청자 확인 4로 물음 | |
-| 항목으로 물음 | Pre-Treatment Protocol Modify (TI-STN-03-01-01) | TI-STN-03-01-01-R01 | [Delete] → Confirm_009 (System Setting에서는 Confirm_009가 로컬 드라이브 경고) | 삭제 확인 알럿 ID로 바꿈 → 요청자 확인 5로 물음 | |
-| 항목으로 물음 | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | TI-STN-03-01-02-01-M-R03 | [Delete] → Confirm_009 | 삭제 확인 알럿 ID로 바꿈 → 요청자 확인 5로 물음 | |
-| 항목으로 물음 | Pre-Treatment Protocol Modify (TI-STN-03-01-01) | TI-STN-03-01-01-R02 | SG protocol 삭제·이름 변경 불가가 디스크립션에 없음 | POL-TST-006 참조 → 요청자 확인 7로 물음 | |
-| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (`대기 (확인 필요)`) | Pre-Treatment Protocol (TI-STN-03-01) | TI-STN-03-01-R02 | Items 최대 개수가 없음 (Extraction Protocol은 최대 25개) | 최대 개수 확인 → 요청자 확인 8로 값을 함께 물음 | |
-| 4 | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | TI-STN-03-01-02-01-M-R01 | Process 최대 개수 "N개 (수정 필요)" | 최대 개수 정의 → 요청자 확인 9로 값을 함께 물음 | |
+| 1 IA CID 맞춤 (IA) | Protocol Details (LI-STN-03-01-02-01) | LI-STN-03-01-02-01-R01 | 오른쪽 패널 CID 칸 "LI-STN-03-01-02" | LI-STN-03-01-02-01 | 다시 물음 (2026-12-01 Q1 답 "IA와 다르면 다시 물어봐 줘" → 요청자 확인 12) |
+| 1 | Pre-Treatment Protocol Setting (LI-STN-03-01-02) | LI-STN-03-01-02-R01 | 오른쪽 패널 CID 칸 "LI-STN-03-01-01", 상세 이동 "[LI-STN-03-01-02]" | LI-STN-03-01-02, 상세는 LI-STN-03-01-02-01 | 다시 물음 (요청자 확인 13) |
+| 1 | Pre-Treatment Protocol (LI-STN-03-01) | LI-STN-03-01-R01 | 상세 이동 "[LI-STN-03-01-01]", 5-2 Usage "[TI-STN-03-01-01] 화면에서" | LI-STN-03-01-02 (IA), T-IOS에서 설정한 값 | 다시 물음 (요청자 확인 14 · 15) |
+| 1 | Extraction Protocol Setting (LI-STN-03-02-02) | LI-STN-03-02-02-R01 | 오른쪽 패널 CID 칸 "LI-STN-03-02-01", 1 "[TI-STN-03-01]" | LI-STN-03-02-02, LI-STN-03-02 | 다시 물음 (요청자 확인 16) |
+| 1 | Extraction Protocol Setting (View) (TI-STN-03-02-02-V) | TI-STN-03-02-02-V-R01 | 1 "[TI-STN-03-01] 화면에서 선택한" | TI-STN-03-02 | 다시 물음 (요청자 확인 17) |
+| 1 | Extraction Protocol (TI-STN-03-02) | TI-STN-03-02-R01 | 4 [Edit] → "[TI-STN-03-01-01]" | TI-STN-03-02-01 | 다시 물음 (요청자 확인 17) |
+| 2 오타 · 표기 (오타, 다른 화면 날짜 형식) | Pre-Treatment Protocol (TI-STN-03-01) | TI-STN-03-01-R03 | 출력 형식 "yyyy-mm-dd hh-mm-ss" | YYYY-MM-DD hh:mm:ss (다른 화면과 같게) | 반영 (2026-12-01, 요청자 확인 2) |
+| 2 | Pre-Treatment Protocol (TI-STN-03-01) | TI-STN-03-01-R04 | Tap, Pagenation | Tab, Pagination | 반영 (2026-12-01, 요청자 확인 2) |
+| 3 정책 반영 (POL-TST-006 규칙 3, POL-TST-007, `glossary/sample-types.csv`) | Pre-Treatment Protocol (TI-STN-03-01) | TI-STN-03-01-R01 | Protocol을 바꿀 수 있는 상태 조건이 디스크립션에 없음 | 디스크립션에 넣음: 장비 통합 상태가 Not Initialized 또는 Ready일 때만 추가·복사·수정·삭제 가능, 그 밖의 상태에서는 [Edit]·[Copy]·[Modify] 비활성 | 다시 물음 (Q6 답 "어느 항목인지 다시" → 요청자 확인 18) |
+| 3 | Extraction Protocol Setting (Modify) (TI-STN-03-02-02-M) | TI-STN-03-02-02-M-R01 | Plate 배치 고정, Plate 8 Spin Tip 전용이 디스크립션에 없음 | 디스크립션에 넣음: Plate 1 LB, 2 WB1, 3 WB2, 4 MB, 5 Not Used, 6 EB, 7 Not Used, 8 Tip으로 고정, 사용자가 바꿀 수 없음. 화면 예시의 "Not use"는 Not Used로 | 반영 (2026-12-01, 요청자 확인 6) |
+| 3 | Pre-Treatment Protocol Setting (TI-STN-03-01-02) | TI-STN-03-01-02-R01 | Sample Type 10개 (Swab, Aspirate, BAL, Cellpreserv가 없음) | 검체 타입 14개 전체로: Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen | 반영 (2026-12-01, 요청자 확인 6) |
+| 항목으로 물음 (변경 후가 바뀔 글이 아님) | Protocol Details (View) (TI-STN-03-01-02-01-V) | TI-STN-03-01-02-01-V-R01 | "Time (min)"에 "1,000 sec" | 단위 통일 → 요청자 확인 3으로 물음 | 제외 (2026-12-01, 바꾸지 않음: 요청자 확인 3) |
+| 항목으로 물음 | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | TI-STN-03-01-02-01-M-R02 | [∧] "한 단계 위(Index + 1)", [∨] "한 단계 아래(Index - 1)" (번호 방향 반대) | Index 방향 정리 → 요청자 확인 4로 물음 | 반영 (2026-12-01, 요청자 확인 4 안 1: [∧] 한 단계 위(No. - 1) 이동, [∨] 한 단계 아래(No. + 1) 이동) |
+| 항목으로 물음 | Pre-Treatment Protocol Modify (TI-STN-03-01-01) | TI-STN-03-01-01-R01 | [Delete] → Confirm_009 (System Setting에서는 Confirm_009가 로컬 드라이브 경고) | 삭제 확인 알럿 ID로 바꿈 → 요청자 확인 5로 물음 | 반영 (2026-12-01, 요청자 확인 5: 새 삭제 확인 Confirm 번호, 3단계에서 카탈로그에 새 줄) |
+| 항목으로 물음 | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | TI-STN-03-01-02-01-M-R03 | [Delete] → Confirm_009 | 삭제 확인 알럿 ID로 바꿈 → 요청자 확인 5로 물음 | 반영 (2026-12-01, 요청자 확인 5: 새 삭제 확인 Confirm 번호, 3단계에서 카탈로그에 새 줄) |
+| 항목으로 물음 | Pre-Treatment Protocol Modify (TI-STN-03-01-01) | TI-STN-03-01-01-R02 | SG protocol 삭제·이름 변경 불가가 디스크립션에 없음 | POL-TST-006 참조 → 요청자 확인 7로 물음 | 다시 물음 (Q7 답 "지금과 안 1의 차이" → 요청자 확인 19) |
+| 4 무엇으로 바꿀지 아직 정해지지 않은 항목 (`대기 (확인 필요)`) | Pre-Treatment Protocol (TI-STN-03-01) | TI-STN-03-01-R02 | Items 최대 개수가 없음 (Extraction Protocol은 최대 25개) | 최대 개수 확인 → 요청자 확인 8로 값을 함께 물음 | 반영 (2026-12-01, 요청자 확인 8: 모름 · 고객 확인 → 3단계 질문 대기) |
+| 4 | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | TI-STN-03-01-02-01-M-R01 | Process 최대 개수 "N개 (수정 필요)" | 최대 개수 정의 → 요청자 확인 9로 값을 함께 물음 | 반영 (2026-12-01, 요청자 확인 9: 모름 · 고객 확인 → 3단계 질문 대기) |
 
 - 케이스 3 규칙과 부딪혀 뺀 항목 없음
 - Alert 코드 참고: 카탈로그 Confirm_009 = `Local storage detected.`(로컬 경로 경고), 삭제 확인 Confirm_011 `Would you like to delete?`는 카탈로그 상태 `삭제`, 다른 메뉴 삭제 확인은 Confirm_015 · Confirm_026 (`Delete the selected files?` 모양)
