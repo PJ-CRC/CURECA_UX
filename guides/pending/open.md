@@ -871,10 +871,10 @@
 | LI-TMG-01-R05 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 1-2 Product 목록이 11개로 고정 | 검사 항목 목록 기준 확인 | `glossary/test-items.csv` | 대기 (확인 필요) |
 | LI-TMG-01-R06 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | 2 정의는 "도킹된 상태의 검체 리스트"인데 Status에 Ordered가 있음 | 목록 대상 확인 | `glossary/status-values.csv` | 대기 (확인 필요) |
 | LI-TMG-01-R07 | Test Management | Test Order (LI-TMG-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
-| LI-TMG-02-R01 | Test Management | Test Status (LI-TMG-02) | 기준 자료 변경 | 1 "Patial Running", 화면 글자 "Not tested" | Partial Running, Not Tested | `glossary/terms.csv` | 대기 |
-| LI-TMG-02-R02 | Test Management | Test Status (LI-TMG-02) | 기준 자료 변경 | 1 "CURECA 구동 상태", "장비 구동 상태" | 장비 통합 상태 | `glossary/terms.csv` | 대기 |
+| LI-TMG-02-R01 | Test Management | Test Status (LI-TMG-02) | 기준 자료 변경 | 1 "Patial Running", 화면 글자 "Not tested" | Partial Running, Not Tested | `glossary/terms.csv` | 작업 중 (20261201-서보경-test-status) |
+| LI-TMG-02-R02 | Test Management | Test Status (LI-TMG-02) | 기준 자료 변경 | 1 "CURECA 구동 상태", "장비 구동 상태" | 장비 통합 상태 | `glossary/terms.csv` | 작업 중 (20261201-서보경-test-status) |
 | LI-TMG-02-R03 | Test Management | Test Status (LI-TMG-02) | 기준 자료 변경 | 1 상태별 동작에 Initializing, Stopping, Paused 없음 | 장비 통합 상태값 전체 기준으로 정함 | `glossary/status-values.csv` | 대기 (확인 필요) |
-| LI-TMG-02-R04 | Test Management | Test Status (LI-TMG-02) | 점검 발견 | 3 Batch 카드 유지·초기화 시점이 모호함 | 한 문장으로 | TI-TMG-02 반영 대기 목록 6 | 대기 |
+| LI-TMG-02-R04 | Test Management | Test Status (LI-TMG-02) | 점검 발견 | 3 Batch 카드 유지·초기화 시점이 모호함 | 모든 Batch가 끝나 장비가 Ready가 된 뒤에도 카드를 남겨 두고, 다음 Running이 시작될 때 지운 뒤 새로 쌓음 (Case 4와 같음, Case 1-1 "Ready가 되면 사라짐" 글을 고침) (2026-12-01 서보경 답 안 1) | TI-TMG-02 반영 대기 목록 6 | 작업 중 (20261201-서보경-test-status) |
 | LI-TMG-02-R05 | Test Management | Test Status (LI-TMG-02) | 점검 발견 | 2-2 "Progress>Total", 3-2 "Progress/Total" 표기 다름 | 하나로 | 디스크립션 | 대기 |
 | TI-TMG-01-R01 | Test Management | Test Order (TI-TMG-01) | 점검 발견 | 0 "T-IOS를 통해 접수 받은 검체 정보", 2-1 "T-IOS에서 수신되는 검체 ID·검사 항목·검체 타입·응급 여부" (T-IOS 화면인데 출처가 T-IOS로 적힘. L-IOS 원문을 그대로 쓴 것으로 보임) | T-IOS 기준 출처(LIS 등)로 고쳐 씀 | 디스크립션 | 대기 |
 | TI-TMG-01-R02 | Test Management | Test Order (TI-TMG-01) | 점검 발견 | 2 "Test order 리스트" | Test Order 리스트 | 화면 글자 | 대기 |
@@ -885,11 +885,11 @@
 | TI-TMG-01-R07 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | 2 정의는 "도킹된 상태의 검체 리스트"인데 Status 필터·예시에 Ordered(검사 시작 전)가 있음 | 목록 대상(접수 전체인지, 도킹된 것만인지) 확인 | `glossary/status-values.csv` Sample 상태 | 대기 (확인 필요) |
 | TI-TMG-01-R08 | Test Management | Test Order (TI-TMG-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-TMG-01-R09 | Test Management | Test Order (TI-TMG-01) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
-| TI-TMG-02-R01 | Test Management | Test Status (TI-TMG-02) | 점검 발견 | 1·3 케이스 참조가 "LI-TMG-02/Case" | TI-TMG-02/Case | 케이스 프레임 이름 | 대기 |
-| TI-TMG-02-R02 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 1 "Patial Running" | Partial Running | `glossary/terms.csv` | 대기 |
-| TI-TMG-02-R03 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 화면 글자 "Not tested" (디스크립션은 Not Tested) | Not Tested | `glossary/terms.csv` | 대기 |
-| TI-TMG-02-R04 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 1 "CURECA 구동 상태", "장비 구동 상태" | 장비 통합 상태 | `glossary/terms.csv` 장비 통합 상태 | 대기 |
+| TI-TMG-02-R01 | Test Management | Test Status (TI-TMG-02) | 점검 발견 | 1·3 케이스 참조가 "LI-TMG-02/Case" | TI-TMG-02/Case | 케이스 프레임 이름 | 작업 중 (20261201-서보경-test-status) |
+| TI-TMG-02-R02 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 1 "Patial Running" | Partial Running | `glossary/terms.csv` | 작업 중 (20261201-서보경-test-status) |
+| TI-TMG-02-R03 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 화면 글자 "Not tested" (디스크립션은 Not Tested) | Not Tested | `glossary/terms.csv` | 작업 중 (20261201-서보경-test-status) |
+| TI-TMG-02-R04 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 1 "CURECA 구동 상태", "장비 구동 상태" | 장비 통합 상태 | `glossary/terms.csv` 장비 통합 상태 | 작업 중 (20261201-서보경-test-status) |
 | TI-TMG-02-R05 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 1 상태별 동작에 Not Initialized / Ready, Running, Partial Running / Error만 있음 (Initializing, Stopping, Paused 없음) | 장비 통합 상태값 전체 기준으로 정함 | `glossary/status-values.csv` 장비 통합 상태 | 대기 (확인 필요) |
-| TI-TMG-02-R06 | Test Management | Test Status (TI-TMG-02) | 점검 발견 | 3 "Ready 상태 도달 전까지 카드 누적"과 "다음 Running 시작 시 초기화"가 함께 있어 Ready 뒤 카드가 남는지 모호함 (Case 4 "모든 Batch 완료 후 초기화 전") | 카드 유지·초기화 시점을 한 문장으로 | 디스크립션 3, Case 4 | 대기 |
+| TI-TMG-02-R06 | Test Management | Test Status (TI-TMG-02) | 점검 발견 | 3 "Ready 상태 도달 전까지 카드 누적"과 "다음 Running 시작 시 초기화"가 함께 있어 Ready 뒤 카드가 남는지 모호함 (Case 4 "모든 Batch 완료 후 초기화 전") | 모든 Batch가 끝나 장비가 Ready가 된 뒤에도 카드를 남겨 두고, 다음 Running이 시작될 때 지운 뒤 새로 쌓음 (Case 4와 같음, Case 1-1 "Ready가 되면 사라짐" 글을 고침) (2026-12-01 서보경 답 안 1) | 디스크립션 3, Case 4 | 작업 중 (20261201-서보경-test-status) |
 | TI-TMG-02-R07 | Test Management | Test Status (TI-TMG-02) | 기준 자료 변경 | 2-2·3-2에 Completed, Failed, Not Tested (Product 수량) 표시. 검사 배치 완료 상태값은 화면에 없음 | 반영 대기 14대로 배치 완료 상태는 넣지 않음 (지금 화면과 같음) | `policy/policy-backlog.md` 14 | 대기 |
 | TI-TMG-02-R08 | Test Management | Test Status (TI-TMG-02) | 점검 발견 | 2-2 "Progress>Total", 3-2 "Progress/Total" 표기 다름 | 하나로 | 디스크립션 | 대기 |
