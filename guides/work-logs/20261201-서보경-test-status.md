@@ -24,12 +24,12 @@ started: 2026-12-01
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-01 | 요청자 확인 (2026-12-01) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | |
+| 2. 근거 · 분석 | 2026-12-01 | 요청자 확인 (2026-12-01) | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 절차 1 ~ 5 끝냄, 절차 6 요청자 확인 13 물음(Workbench R005 보류), 답 기다림 (다시 읽을 곳: `flow/2-evidence.md` 절차 6 "답을 받은 뒤" · 마침 점검 / 작업 기록 "근거" 대조 · "요청자 확인")
+이어서 작업할 곳: 3단계 · 처음부터 (2단계 요청자 확인 2026-12-01 끝남)
 
 ## 요청
 
@@ -77,7 +77,7 @@ started: 2026-12-01
 | 3 | 5. 대상 화면에서 찾은 고칠 점: `D.A.PC` → `D.A PC` (용어집 표준어, D.A.PC는 쓰지 않는 말) | TI-TMG-02 · LI-TMG-02 #3-1 End Date/Time | 3단계 | C5 |
 | 4 | 5. 대상 화면에서 찾은 고칠 점: Case 1-1 "장비가 Ready상태가 될 때까지 노출 이후 해당 페이지에서 사라짐"과 #3 · Case 4 "다음 Running 시작 시 초기화"가 다름 (반영 대기 LI-TMG-02-R04 · TI-TMG-02-R06과 같은 것, 요청자 확인 5의 답으로 고침) | TI-TMG-02 · LI-TMG-02 #3 · Case 1-1 · Case 4 | 3단계 | C4 (근거로 풀림: POL-SMP-004 규칙 1) |
 | 5 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: #1 Initializing · Stopping · Paused 때 화면 (안: Initializing = Not Initialized / Ready와 같음, Stopping = Run Stop 시점 수치에서 멈춤, Paused = Partial Running / Error와 같음) | TI-TMG-02-R05 · LI-TMG-02-R03, #1 | 2단계 (정책 · 상태값으로 근거 찾음, 없으면 3단계 질문 대기) | Q1 |
-| 6 | 4. 요청과 기존 자료가 맞지 않는 곳: `policy/policy-backlog.md` 14 · POL-SMP-004 규칙 4는 Completed · Failed · Not Tested · Partially Completed · Stopped를 "검사 배치 완료 상태"라 부르나, 요청자는 검체 상태값이고 배치 완료는 End Date/Time으로 판단한다고 답함 (요청자 확인 9) | TI-TMG-02 · LI-TMG-02 #2-2 · #3-1 · #3-2 | 2단계 (정책 대조, 정책서 표현이 다르면 논의 대상) | 요청자 확인 13 |
+| 6 | 4. 요청과 기존 자료가 맞지 않는 곳: `policy/policy-backlog.md` 14 · POL-SMP-004 규칙 4는 Completed · Failed · Not Tested · Partially Completed · Stopped를 "검사 배치 완료 상태"라 부르나, 요청자는 검체 상태값이고 배치 완료는 End Date/Time으로 판단한다고 답함 (요청자 확인 9) | TI-TMG-02 · LI-TMG-02 #2-2 · #3-1 · #3-2 | 2단계 (정책 대조, 정책서 표현이 다르면 논의 대상) | 요청자 확인 13 (그대로 둠, 2026-12-01) |
 
 - Module · Unit 이름 대조(케이스 3 순서 6): 단계 이름 Sample Preparation · Nucleic Acid Extraction · PCR Setup · Plate Sealing · PCR은 `glossary/modules.csv` 검사 단계와 같음. 다른 Module · Unit 이름 없음
 
@@ -154,7 +154,7 @@ started: 2026-12-01
 
 | # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
 | --- | --- | --- | --- | --- | --- |
-| (없음 - 요청자 확인 13의 답에 따라 생길 수 있음) | | | | | |
+| (없음 - 요청자 확인 13 답: 그대로 둠) | | | | | |
 
 **용어 목록**
 
@@ -207,8 +207,8 @@ started: 2026-12-01
 | 10 | 2026-12-01 | 1단계 · 절차 5 (질문 6, 묶음 4 항목 다시) | Progress 하위 항목 표기: 안 1 `Progress (Processed / Total)` 아래 Processed · Total · STAT / 안 2 `>`로 맞춤 | LI-TMG-02-R05 · TI-TMG-02-R08, #2-2 · #3-2 | | 안 1 - #2-2 · #3-2 같은 글로, 보기 좋게 정리 (2026-12-01) |
 | 11 | 2026-12-01 | 1단계 · 절차 5 (질문 6, 묶음 6 다시) | #1에 Initializing(Not Initialized / Ready와 같음) · Stopping(Run Stop 시점 수치에서 멈춤) · Paused(Partial Running / Error와 같음) 줄을 넣을지 | LI-TMG-02-R03 · TI-TMG-02-R05, #1 | | 안대로 넣음 (2026-12-01) |
 | 12 | 2026-12-01 | 1단계 · 절차 5 (질문 7 다시) | 요건 목록 · 흐름대로 진행하고 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 (2026-12-01) |
-| 13 | 2026-12-01 | 2단계 · 절차 6 (예외) | 요청자 답(요청자 확인 9: Completed 등은 검체 상태값, 배치 완료는 End Date/Time으로 판단)이 POL-SMP-004 정의 · `glossary/status-values.csv` "검사 배치 완료 상태"(분류 Batch, 씨젠 상태 정보 261119)와 다름 - 정책 · 기준데이터를 고칠지 | POL-SMP-004 정의 · 규칙 4, `glossary/status-values.csv` | Test Status 화면은 규칙 4대로 배치 완료 상태를 넣지 않고 End Date/Time으로 끝남을 보임 (어느 답이든 같음) | |
-| 14 | 2026-12-01 | 2단계 · 절차 6 (단계 전환) | 3단계(화면 설계)로 넘어갈지 | 요건 1 | | |
+| 13 | 2026-12-01 | 2단계 · 절차 6 (예외) | 요청자 답(요청자 확인 9: Completed 등은 검체 상태값, 배치 완료는 End Date/Time으로 판단)이 POL-SMP-004 정의 · `glossary/status-values.csv` "검사 배치 완료 상태"(분류 Batch, 씨젠 상태 정보 261119)와 다름 - 정책 · 기준데이터를 고칠지 | POL-SMP-004 정의 · 규칙 4, `glossary/status-values.csv` | Test Status 화면은 규칙 4대로 배치 완료 상태를 넣지 않고 End Date/Time으로 끝남을 보임 (어느 답이든 같음) | 그대로 둠 (추천대로, 2026-12-01) |
+| 14 | 2026-12-01 | 2단계 · 절차 6 (단계 전환) | 3단계(화면 설계)로 넘어갈지 | 요건 1 | | 넘어감 (추천대로, 2026-12-01) |
 
 ## 이 작업의 논의 대상
 
