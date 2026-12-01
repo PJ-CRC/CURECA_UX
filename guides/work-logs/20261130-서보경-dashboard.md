@@ -312,6 +312,7 @@ started: 2026-11-30
 | C33 | #5-2(T) · #5-3(L) 표시 기준 「Open 상태 Event 중 최신 1건」 | Error Level의 최신 1건 우선, 없으면 Warning 최신 1건. 함께 있으면 Error로 표현 |  | TI-DAS #5-2 · LI-DAS #5-3 | DS-0032 (결정), 요청자 확인 15 (C-1) | O | O | 맞음 (2026-12-01, 요청자 답) |
 | C34 | #4-1 「초기화 관련 메뉴 외 기능은 비활성화」 | 「Not Initialized인 동안 [Run Start] · [Quick Start]만 비활성화 (Run 구동 불가), 그 외 메뉴 · 기능은 사용 가능」, Case 2-1 설명 1 「[Initialize] 활성화, [Stop] 비활성화」 |  | LI-DAS #4-1, 케이스 Case 2-1 | DS-0026 안 D (결정), 요청자 확인 15 (C-2) | L 단독 | O | 맞음 (2026-12-01, 요청자 답) |
 | C35 | #1 「Orders : LIS를 통해 접수된 Order 수의 총합」 | 「LIS를 통해 접수된 검체 수의 총합」 |  | TI-DAS · LI-DAS #1 | DS-0033 (결정, 고객 후속 확인), 요청자 확인 15 (C-5) | O | O | 맞음 (2026-12-01, 요청자 답) |
+| C36 | Stop 완료 때 Error로 바뀌면 안내 없음 | Error로 전환 후 Alert 노출 : Alert_056 (새 Alert), Case 2-2에 Alert_056 장면 더함 | 없음 → System stopped with an error. · Some modules did not return to Ready. Check the module status in Instrument. · OK | LI-DAS #4-1, 케이스 Case 2-2 | 요청자 확인 16 답, DS-0026 | L 단독 | O | 맞음 (2026-12-01, 요청자 답) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -342,7 +343,7 @@ started: 2026-11-30
 | 13 | 2026-12-01 | 4단계 · 절차 3 (언제) | 사용자 확인 목록과 질의가 모두 풀림 → 최종으로 UX 확정을 할지, 하면 UI 작업 줄(요건 1: 대상 제안) 확인 | 요건 1 | | |
 | 14 | 2026-12-01 | 4단계 · 검토 질의 (예외) | 「취소선들은 모두 제거해 줘」: 이번 작업에서 지운 문구의 빨간 취소선 글(TI-DAS 9줄 · LI-DAS 13줄)을 지울지 — 작업규칙(케이스 3 · description.md 7절)은 빨간 취소선으로 남김 | TI-DAS #1 · #4 · #5 · #6, LI-DAS #1 · #4 · #4-1 · #5 · #5-2 · #6 | | 이 화면에서 모두 지움 (2026-12-01, 서보경. 작업규칙과 다르게 함 — 요청자 결정) |
 | 15 | 2026-12-01 | 4단계 · 검토 질의 (예외) | 디스크립션 검토(요청자 요청)에서 찾은 명료하지 않은 곳 18곳: A1 ~ A6 · B1 ~ B7 고칠 안, C-1 Event 우선 · C-2 초기화 관련 메뉴 · C-3 Stop 뒤 Error 안내 · C-4 리스트 줄 수 · C-5 Orders 단위 | TI-DAS · LI-DAS #0 · #1 · #3 · #3-1 · #4-1 · #5 · #5-1 · #5-2 · #5-3 · #6 · #6-1 · #7 · #7-1 | | A 모두 · B1 · B3 ~ B7 제안대로, B2 그대로(색은 쓰지 않음). C-1 Error 중 최신 건 최우선(DS-0032), C-2 Run Start · Quick Start만 비활성(DS-0026 안 D), C-3 Alert 하나 추천해 달라(요청자 확인 16), C-4 UI 화면에 정의돼 있어 디스크립션에 두지 않음, C-5 검체 수로 정리 · 고객 확인 예정(DS-0033) (2026-12-01, 서보경) |
-| 16 | 2026-12-01 | 4단계 · 검토 질의 (예외) | Stop 완료 때 Error로 바뀌면 띄울 Alert 추천: 새 Alert (Error) 제목 「System stopped with an error.」 부제 「Some modules did not return to Ready. Check the module status in Instrument.」 [OK] | LI-DAS #4-1, alert-catalog | 디스크립션에 「Ready가 아닌 Module이 1개 이상이면 Error로 전환」까지만 둠 | |
+| 16 | 2026-12-01 | 4단계 · 검토 질의 (예외) | Stop 완료 때 Error로 바뀌면 띄울 Alert 추천: 새 Alert (Error) 제목 「System stopped with an error.」 부제 「Some modules did not return to Ready. Check the module status in Instrument.」 [OK] | LI-DAS #4-1, alert-catalog | 디스크립션에 「Ready가 아닌 Module이 1개 이상이면 Error로 전환」까지만 둠 | 새 Alert 추가 (2026-12-01, 서보경) → Alert_056, C36 |
 
 ## 이 작업의 논의 대상
 
@@ -356,4 +357,4 @@ started: 2026-11-30
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: Confirm_014 · 버튼 동작 「Stop 선택 시 → 초기화 진행」 → 「Stop 선택 시 → 중지 진행」 (2026-11-30, 요청자 답) / Confirm_013 · Confirm_014 · Alert_021 · Alert_022 · Alert_023 · 사용 화면 「(Dashboard 구동 프로세스 프레임, CID 없음)」 → LI-DAS (2026-12-01, 3단계)
+- 고친 카탈로그 줄: Confirm_014 · 버튼 동작 「Stop 선택 시 → 초기화 진행」 → 「Stop 선택 시 → 중지 진행」 (2026-11-30, 요청자 답) / Confirm_013 · Confirm_014 · Alert_021 · Alert_022 · Alert_023 · 사용 화면 「(Dashboard 구동 프로세스 프레임, CID 없음)」 → LI-DAS (2026-12-01, 3단계) · Alert_056 새 줄 (Stop 완료 때 Error, 2026-12-01, 요청자 확인 16)
