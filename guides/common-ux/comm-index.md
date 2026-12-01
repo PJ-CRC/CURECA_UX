@@ -272,7 +272,6 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **컴포넌트** (MD에만)
   - Card/Table (Group/List · Card · Accordion · Table · Tab), 속성은 아래 "속성 쓰는 법"
   - Status 레이어의 아이콘: Icon/Inventory Status, 속성 Status(Sufficient / Low / Insufficient / Full / Almost Full / Available)
-  - Fill Level 레이어(2열 자리): Card/Fill Level, 속성 Level(Full / Warning / Normal) · Value
   - 구분선 레이어: Body 안 Row n(2 ~ 10) 바로 앞의 Divider n · Header Row n, 속성 Divider n(BOOLEAN, 기본 끔)으로 함께 켬
 - **속성 쓰는 법** (MD에만)
   - Title: 카드 제목. 끌 수 없음(늘 보임). 제목 띠 없이 첫 열 제목 자리에 카드 제목을 두는 카드는 Type 3 Header Table Card
@@ -282,7 +281,6 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 구분선: 한 카드의 줄이 묶음으로 나뉘어야 하면(예: 같은 Consumable이 서로 다른 유형의 Storage에 적재됨) 둘째 묶음부터 그 묶음 첫 줄이 Row n이면 속성 Divider n을 켜고(Row n 앞에 구분선과 Header Row n이 생김), Header Row n에 그 묶음의 열 제목을 씀. Item은 모든 묶음의 줄을 합한 수(조건 "줄 수 1~10")
   - Tag: 제목 아래에 태그를 보여 줘야 하면 켜고, 아니면 끔. 컴포넌트 안 Header > Title Group > Tag(Square Text Badge)로, 따로 컴포넌트를 찾지 않음
   - Status: 줄마다 상태 아이콘을 보여 줘야 하면 켜고, 아니면 끔. 컴포넌트 안 각 줄의 Status(Icon/Inventory Status)로, 속성 하나로 모든 줄을 함께 켜고 끔
-  - Fill Level · Column 2 Value: 2열 값을 채움 정도(%) 막대로 보여 줘야 하면 Fill Level을 켜고 Column 2 Value를 끔. 아니면 기본값(Fill Level 끔 · Column 2 Value 켬). 속성 하나로 모든 줄을 함께 바꿈
 - **가르는 법** (MD에만)
   - List Card ↔ Table Card: 항목명이 줄마다 왼쪽에 있으면 List Card, 열 제목이 맨 위 한 줄에 있으면 Table Card. 줄 수로 가르지 않음
   - Table Card ↔ Basic Table: 한 대상에 속한 세부 항목이면 Table Card, 화면의 조회 결과면 Basic Table. 놓인 자리 · 줄 수로 가르지 않음
@@ -301,14 +299,12 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **컴포넌트** (MD에만)
   - Card/Header Table (Group/List · Card · Accordion · Table · Tab), 속성은 아래 "속성 쓰는 법"
   - Status 레이어의 아이콘: Icon/Inventory Status, 속성 Status(Sufficient / Low / Insufficient / Full / Almost Full / Available)
-  - Fill Level 레이어(2열 자리): Card/Fill Level, 속성 Level(Full / Warning / Normal) · Value
 - **속성 쓰는 법** (MD에만)
   - Title: 첫 열 제목 자리의 카드 제목. 끌 수 없음(늘 보임). 단일 품목 카드는 품목 이름(예: Sealing Film)
   - Item: 줄 수 (조건 "줄 수 1~10")
   - Columns: 열 수 (조건 "열 최대 4개"). Status 열은 세지 않음
   - Tag: 제목 아래에 태그를 보여 줘야 하면 켜고, 아니면 끔. 첫 열 제목 자리의 Title Group > Tag(Square Text Badge)로, 따로 컴포넌트를 찾지 않음 (2026-12-01 더함)
   - Status: 줄마다 상태 아이콘을 보여 줘야 하면 켜고, 아니면 끔. 켜면 맨 위 줄에 "Status" 칸이 함께 생김
-  - Fill Level · Column 2 Value: 2열 값을 채움 정도(%) 막대로 보여 줘야 하면 Fill Level을 켜고 Column 2 Value를 끔. 아니면 기본값(Fill Level 끔 · Column 2 Value 켬). 속성 하나로 모든 줄을 함께 바꿈
 - **가르는 법** (MD에만)
   - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼이 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card. Tag는 둘 다 있으니 Tag로 가르지 않음 (2026-12-01)
 
@@ -939,7 +935,6 @@ Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트�
 | Calendar/Month Calendar | `aa535b32f5a69282b382bcfddb110493c616d408` |
 | Calendar/Picker | `225f94600a663717b069e2f40b855dc31e0d51a9` |
 | Calendar/Years&Month Dropdown | `f9edb852bd7dcb3fca249452dd15218bf06abb5f` |
-| Card/Fill Level | `b3e72c8f4b01b7179a93e7128393f4a58543b91b` |
 | Card/Header Table | `29adbe2e777e88881ee23847666ac7ddd61bda94` |
 | Card/List | `3a694e4feb613a712ce4d8e981863c5ce0c2103a` |
 | Card/List Row | `316751836c73bb317b7e5e9ac320c0adbe51a50a` |
