@@ -43,7 +43,7 @@
   }).catch(function(){});
 
   /* ── 켜 둔 채 업데이트(2026-11-30): 새 버전이 있으면 버전 옆에 [업데이트 vX] 버튼. 누를 때만 업데이트(서버가 파일을 바꾸고 다시 뜬다).
-        확인은 서버가 10분에 한 번만 실제로 한다(GET /api/update). 열린 화면은 저절로 새로고침하지 않고 끝나면 「새로고침」 알림 ── */
+        화면은 5분마다 · 탭으로 돌아올 때 묻고, 서버는 3분에 한 번까지만 실제로 확인한다(GET /api/update). 열린 화면은 저절로 새로고침하지 않고 끝나면 「새로고침」 알림 ── */
   var updEl = null, updBusy = false;
   function note(text, btn){
     var t = document.getElementById('wbUpdNote');
@@ -90,7 +90,10 @@
     });
   }
   setTimeout(function(){ checkUpd(false); }, 1500);
-  setInterval(function(){ checkUpd(false); }, 10 * 60 * 1000);
+  // 5분마다 + 탭으로 돌아올 때 묻는다(2026-12-01, 예전 10분). 서버가 3분 안에 확인한 답을 쓰므로 자주 물어도 가볍다
+  setInterval(function(){ if (!document.hidden) checkUpd(false); }, 5 * 60 * 1000);
+  var updSeen = Date.now();
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && Date.now() - updSeen > 60000) { updSeen = Date.now(); checkUpd(false); } });
 
   /* ── Claude 사용 한도 (이 PC 작업자 본인) ── */
   var usage = null, usageEl = null;

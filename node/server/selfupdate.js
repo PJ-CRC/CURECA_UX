@@ -1,7 +1,7 @@
 'use strict';
 // 켜 둔 채 업데이트(2026-11-30): 새 버전이 배포됐는지 확인하고, 사람이 위쪽 메뉴의 [지금 업데이트]를 누르면
 //  실행할 때와 같은 스크립트(workbench/update.ps1 · update.sh)로 프로그램 파일을 바꾼 뒤 서버를 같은 설정으로 다시 띄운다.
-//  - 저절로 업데이트하지 않는다(사람이 누를 때만). 확인은 화면이 물을 때 10분에 한 번(git ls-remote, 받는 것 없음)
+//  - 저절로 업데이트하지 않는다(사람이 누를 때만). 확인은 화면이 물을 때 3분에 한 번까지(git ls-remote, 받는 것 없음)
 //  - Claude가 요청 · 작업을 처리하는 중(감시 working · 「진행 중」 요청 · 작업)이면 하지 않는다
 //  - 깃 작업 폴더(개발용, .git 있음)는 하지 않는다(update 스크립트도 건너뛴다)
 //  - 감시(에이전트)는 서버가 예전 코드를 알아보고 새 코드로 다시 켠다(background.js 「.agent_restart」)
@@ -14,7 +14,8 @@ const { C } = core;
 
 const STAT = () => path.join(C.root, 'workbench', '.update.json');
 const U = () => path.join(C.root, '.update');
-const EVERY = 10 * 60 * 1000;
+// 실제 확인(git ls-remote, 받는 것 없음)은 3분에 한 번까지(2026-12-01: 10분이면 막 최신으로 맞춘 PC는 배포 뒤 화면 간격과 겹쳐 버튼이 최대 20분 늦게 떴다)
+const EVERY = 3 * 60 * 1000;
 let cache = null, checking = null, applying = false;
 
 const isDev = () => core.exists(path.join(C.root, '.git'));
