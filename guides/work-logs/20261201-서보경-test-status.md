@@ -29,7 +29,7 @@ started: 2026-12-01
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 처음부터 (2단계 요청자 확인 2026-12-01 끝남)
+이어서 작업할 곳: 3단계 · 화면 MD 두 개(TI-TMG-02 · LI-TMG-02) 다 씀, Figma 자리 잡기부터 그릴 차례 (다시 읽을 곳: 3단계 `flow/3-design.md` 절차 2 · 공통 3 · 공통 4 · 공통 5 · "절차 공통: 하지 않는 것" · 마침 점검, `flow/3-design-case3.md` 전체, `reference-rules/description.md` 5 · 7절 / 작업 기록 "설계" 화면별 작업 · "질문 대기" · "변경 확인", 화면 MD `screens/tobe/test-management/`)
 
 ## 요청
 
@@ -72,8 +72,8 @@ started: 2026-12-01
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: Remaining Time 표기 `07 : 04`의 형식(시 : 분)과 Elapsed · Estimated Total Time `hr min` 표기 규칙이 디스크립션에 없음 | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | 3단계 | 3단계로 |
-| 2 | 5. 대상 화면에서 찾은 고칠 점: `Completed 1532` → `Completed 1,532` (다른 수량은 천 단위 쉼표) | TI-TMG-02 · LI-TMG-02 Batch 카드 · Case 1-1 | 3단계 | 3단계로 |
+| 1 | 1. 기능 정의가 안 된 요소: Remaining Time 표기 `07 : 04`의 형식(시 : 분)과 Elapsed · Estimated Total Time `hr min` 표기 규칙이 디스크립션에 없음 | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | 3단계 | Q2 |
+| 2 | 5. 대상 화면에서 찾은 고칠 점: `Completed 1532` → `Completed 1,532` (다른 수량은 천 단위 쉼표) | TI-TMG-02 · LI-TMG-02 Batch 카드 · Case 1-1 | 3단계 | C8 |
 | 3 | 5. 대상 화면에서 찾은 고칠 점: `D.A.PC` → `D.A PC` (용어집 표준어, D.A.PC는 쓰지 않는 말) | TI-TMG-02 · LI-TMG-02 #3-1 End Date/Time | 3단계 | C5 |
 | 4 | 5. 대상 화면에서 찾은 고칠 점: Case 1-1 "장비가 Ready상태가 될 때까지 노출 이후 해당 페이지에서 사라짐"과 #3 · Case 4 "다음 Running 시작 시 초기화"가 다름 (반영 대기 LI-TMG-02-R04 · TI-TMG-02-R06과 같은 것, 요청자 확인 5의 답으로 고침) | TI-TMG-02 · LI-TMG-02 #3 · Case 1-1 · Case 4 | 3단계 | C4 (근거로 풀림: POL-SMP-004 규칙 1) |
 | 5 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: #1 Initializing · Stopping · Paused 때 화면 (안: Initializing = Not Initialized / Ready와 같음, Stopping = Run Stop 시점 수치에서 멈춤, Paused = Partial Running / Error와 같음) | TI-TMG-02-R05 · LI-TMG-02-R03, #1 | 2단계 (정책 · 상태값으로 근거 찾음, 없으면 3단계 질문 대기) | Q1 |
@@ -169,11 +169,30 @@ started: 2026-12-01
 
 ## 설계
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Test Status (TI-TMG-02 / LI-TMG-02) | 3 | 1 | | | |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| Batch 카드 유지 · 초기화 시점 (뒤 단계용 4) | POL-SMP-004 규칙 1, 요청자 확인 5 |
+
+### 찾은 것
+- 화면 MD 3-2: 기존 참고 줄(`참고 예시 : …`, `(참고 : …)`, `상태값 : COMM-4-a`)을 `케이스 참고` · `공통 UX 참고` 줄로 옮김(모양만). Case 2 원본 케이스 패널에 디스크립션이 없어 노란 띠 설명을 비워 둠. Case 3 케이스 패널 1번 내용을 Case 3-1 노란 띠 설명에 더함(`flow/3-design-case3.md` 공통 5)
+- 용어 목록대로 디스크립션의 검체 → Sample, 표출 → 노출로 씀(변경 확인 없음, 디스크립션 설명 글만)
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
 | Q1 | 장비 통합 상태가 Initializing · Stopping · Paused일 때 Test Status 표시 (안: Initializing은 Not Initialized / Ready와 같음, Stopping은 Run Stop 시점 수치에서 멈춤, Paused는 Partial Running / Error와 같음. 요청자 확인 11, 정책 · equipment-states에 없음) | TI-TMG-02 · LI-TMG-02 #1 | | O | |
+| Q2 | Remaining Time `07 : 04` · Elapsed · Estimated Total Time `hr min` 표기 형식 (기존 디스크립션에 형식 없음, 기존 화면대로 그림) | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | | O | |
 
 ## 변경 확인
 
@@ -186,6 +205,7 @@ started: 2026-12-01
 | C5 | D.A.PC | D.A PC로 씀 (용어집) | | TI-TMG-02 · LI-TMG-02 #3-1 | `glossary/terms.csv`, POL-SMP-002 | O | - | |
 | C6 | #2-2 Progress>Total · #3-2 Progress/Total 등 표기 다름 | 두 곳 같은 글: Progress (Processed / Total) 아래 Processed · Total · STAT 하위 줄 | | TI-TMG-02 · LI-TMG-02 #2-2 · #3-2 | 반영 대기 LI-TMG-02-R05 · TI-TMG-02-R08 (요청자 답 안 1) | O | - | |
 | C7 | 케이스 참조 LI-TMG-02/Case | TI-TMG-02/Case로 씀 | | TI-TMG-02 #1 · #3 | 반영 대기 TI-TMG-02-R01 | X (TI만) | - | |
+| C8 | Completed 1532 | 천 단위 쉼표 (다른 수량과 같게) | 1532 → 1,532 | TI-TMG-02 · LI-TMG-02 #3-2 Batch 카드 · Case 1-1 | 뒤 단계용 확인 항목 2 (표기) | O | - | 맞음 (오타, 2026-12-01) |
 
 ## 검토 질의
 
