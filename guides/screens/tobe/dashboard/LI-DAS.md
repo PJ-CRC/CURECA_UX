@@ -82,7 +82,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
     - <span style="color:red">Confirm에서 [Stop] 선택 시 Stopping으로 전환, 진행 Popup 노출, 모든 기능 사용 제한</span>
     - <span style="color:red">진행 중인 검사를 중단(폐기)하고 Instrument 전체를 멈춤</span>
     - <span style="color:red">Stop 완료 신호를 받으면 모든 Module이 Ready일 때 Ready로 전환 후 Alert 노출 : Alert_023</span>
-    - <span style="color:red">Ready가 아닌 Module이 1개 이상이면 Error로 전환</span>
+    - <span style="color:red">Ready가 아닌 Module이 1개 이상이면 Error로 전환 후 Alert 노출 : Alert_056</span>
 - 노출 조건
   - <span style="color:red">MS Mode에서는 미노출</span>
 - 정책 참고 : <span style="color:red">POL-EQP-003</span>
@@ -190,7 +190,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 1. 장비 통합 상태가 Running, Partial Running, Paused이면 [Stop] 활성화
 - 2. [Stop] 클릭 시 Confirm 노출 : Confirm_014
 - 3. [Stop] 선택 시 Stopping으로 전환, 진행 Popup 노출, 모든 기능 사용 제한
-- 4. Stop 완료 신호를 받으면 모든 Module이 Ready일 때 Ready로 전환 후 Alert 노출 : Alert_023 (Ready가 아닌 Module이 1개 이상이면 Error로 전환)
+- 4. Stop 완료 신호를 받으면 모든 Module이 Ready일 때 Ready로 전환 후 Alert 노출 : Alert_023 (Ready가 아닌 Module이 1개 이상이면 Error로 전환 후 Alert 노출 : Alert_056)
 
 #### 2-3. Run이 완료됐을 때
 
@@ -205,6 +205,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 4-1 | Alert | Alert_021 | 초기화가 완료됐을 때 | OK 선택 시 → 해당 Alert 닫힘 |
 | 4-1 | Confirm | Confirm_014 | [Stop] 클릭 시 | Stop 선택 시 → 중지 진행 / Cancel 선택 시 → 해당 Alert 닫힘 |
 | 4-1 | Alert | Alert_023 | Stop이 완료돼 Ready로 바뀌었을 때 | OK 선택 시 → 해당 Alert 닫힘 |
+| 4-1 | Alert | Alert_056 | Stop 완료 때 Ready가 아닌 Module이 있어 Error로 바뀌었을 때 | OK 선택 시 → 해당 Alert 닫힘 |
 
 ## 화면 예시 글자
 
@@ -225,7 +226,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Case 1-1 | Inventory Status · Waste Bin/Bottle Status | Insufficient 1 / Low - / MB DWP · High-throughput Extraction (1) / MB Storage · 380 rxns (4 DWPs), Full 2 / Almost Full - / High-throughput Extraction (1) · DWP Waste Bin · Full / PCR Setup (1) · Waste Bin · Full | 기존 원본 케이스 (SB_Dashboard Info 3543:8378), C5 · C12 |
 | Case 1-2 | Inventory Status · Waste Bin/Bottle Status | Insufficient - / Low - / Shown only if system running or Inbound Trolley docked, Full - / Almost Full - / No actions required | 기존 원본 케이스 (3543:8378) |
 | Case 2-1 | 구동 컨트롤러 · Popup | 장비 통합 상태 Not Initialized, [Initialize] 활성 · [Stop] 비활성 / Confirm_013 / 진행 Popup Initialization in Progress · Please wait while the system is being initialized. / Alert_021 | 기존 원본 구동 프로세스 섹션 (3543:7603), `alert-catalog.csv`, POL-EQP-003 |
-| Case 2-2 | 구동 컨트롤러 · Popup | 장비 통합 상태 Running, [Initialize] 비활성 · [Stop] 활성 / Confirm_014 / 진행 Popup Run(Test) is being stopped · System is stopping. Please wait. / Alert_023 | 기존 원본 구동 프로세스 섹션 (3543:7603), `alert-catalog.csv`, DS-0026 |
+| Case 2-2 | 구동 컨트롤러 · Popup | 장비 통합 상태 Running, [Initialize] 비활성 · [Stop] 활성 / Confirm_014 / 진행 Popup Run(Test) is being stopped · System is stopping. Please wait. / Alert_023 · Alert_056 | 기존 원본 구동 프로세스 섹션 (3543:7603), `alert-catalog.csv`, DS-0026 |
 | Case 2-3 | Popup | Alert_022 | `alert-catalog.csv` |
 
 ## 화면 표기 글자
