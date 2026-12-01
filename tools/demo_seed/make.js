@@ -1,7 +1,7 @@
-// 체험판 예시 데이터 만들기(2026-12-01) - 가상 제품 「ParkOps 주차 관리 콘솔」
+// 체험판 예시 데이터 만들기(2026-12-01) - 가상 제품 「Brex 주차 관리 콘솔」
 //   node tools/demo_seed/make.js   (release.ps1 -Demo가 압축 전에 부른다)
 //   → tools/demo_seed/files/ 아래에 설치 폴더 기준 경로로 쓴다(.history/… · prototypes/…). release.ps1 -Demo가 그대로 넣는다
-//   UX 문서 원본 = guides_base/(체험판 서버에서 「기본 템플릿으로 시작」으로 만든 5개) + 아래에서 ParkOps 내용을 채움
+//   UX 문서 원본 = guides_base/(체험판 서버에서 「기본 템플릿으로 시작」으로 만든 5개) + 아래에서 Brex 내용을 채움
 //   날짜는 만드는 날 기준 며칠 전으로 잡는다(사용량 통계 기본 보기 「이번 주」 · 변경 이력에 최근 것으로 보이게)
 //   회사 · 실제 제품 데이터는 쓰지 않는다
 const fs = require('fs'), path = require('path');
@@ -22,23 +22,23 @@ const dow = (KST(0).getUTCDay() + 6) % 7;   // 월 0 … 일 6
 const DAY = (k) => Math.max(0, Math.min(dow, 4) - k);   // k = 0(가장 옛것) … 4(가장 최근) → 며칠 전
 const W = (rel, s) => { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, typeof s === 'string' ? s : JSON.stringify(s, null, 2) + '\n'); };
 const BOM = '﻿';
-const KEY = 'DEMOparkOps00000000000', FNAME = 'ParkOps 체험', PAGE = '주차 현황(작업중)', PC = 'DEMO-PC', PCID = 'demo-pc', BY = '최고관리자';
-const BASIS = (d) => `작업 기준: basis ${d} · 작업규칙 ParkOps 작업규칙 @원본 · 정책서 ParkOps 정책서 · UX가이드 ParkOps UX 가이드 (UX가이드_ParkOps-UX-가이드) · 기준데이터 ParkOps 기준데이터 · 화면 정의서 ParkOps 화면 정의서`;
+const KEY = 'DEMObrex00000000000000', FNAME = 'Brex 체험', PAGE = '주차 현황(작업중)', PC = 'DEMO-PC', PCID = 'demo-pc', BY = '최고관리자';
+const BASIS = (d) => `작업 기준: basis ${d} · 작업규칙 Brex 작업규칙 @원본 · 정책서 Brex 정책서 · UX가이드 Brex UX 가이드 (UX가이드_Brex-UX-가이드) · 기준데이터 Brex 기준데이터 · 화면 정의서 Brex 화면 정의서`;
 
-// ── 1. UX 문서: 기본 템플릿 사본 + ParkOps 내용 일부 ──
+// ── 1. UX 문서: 기본 템플릿 사본 + Brex 내용 일부 ──
 for (const d of fs.readdirSync(SRC)) {
   const sd = path.join(SRC, d); if (!fs.statSync(sd).isDirectory()) continue;
   for (const f of fs.readdirSync(sd)) W(`.history/guides/${d}/${f}`, fs.readFileSync(path.join(sd, f), 'utf8'));
 }
 const G = (id) => `.history/guides/${id}`;
 const addFiles = (id, names) => { const p = path.join(OUT, G(id), 'meta.json'), m = JSON.parse(fs.readFileSync(p, 'utf8')); for (const n of names) if (!m.files.includes(n)) m.files.push(n); m.scope = '체험판 예시'; fs.writeFileSync(p, JSON.stringify(m, null, 2) + '\n'); };
-const ovPath = path.join(OUT, G('UX가이드_ParkOps-UX-가이드'), '1. 개요.md');
+const ovPath = path.join(OUT, G('UX가이드_Brex-UX-가이드'), '1. 개요.md');
 fs.writeFileSync(ovPath, fs.readFileSync(ovPath, 'utf8')
-  .replace('| 제품 | `※ 정할 것` |', '| 제품 | ParkOps 주차 관리 콘솔 (체험판 예시 - 가상 제품) |')
+  .replace('| 제품 | `※ 정할 것` |', '| 제품 | Brex 주차 관리 콘솔 (체험판 예시 - 가상 제품) |')
   .replace('| 플랫폼 | `※ 정할 것` PC / 태블릿 / 모바일 |', '| 플랫폼 | PC 웹 (관리자 콘솔) |')
   .replace('| 기준 해상도 | `※ 정할 것` (예: 1920 × 1080) |', '| 기준 해상도 | 1440 × 900 |')
   .replace('| 글꼴 | `※ 정할 것` (예: Pretendard) |', '| 글꼴 | Pretendard |'));
-W(`${G('기준데이터_ParkOps-기준데이터')}/terms.csv`, BOM + [
+W(`${G('기준데이터_Brex-기준데이터')}/terms.csv`, BOM + [
   '분류,표준어,영문·화면 라벨,정의,값,쓰지 않는 표현,구분해야 하는 말,근거,상태,쓰는 곳',
   `주차,주차면,Parking Space,차 한 대를 세우는 칸,,주차칸 · 자리,주차장,기획 회의 ${md(DAY(0))},확정,PK-DSH-01`,
   `주차,주차장,Parking Lot,주차면이 모인 시설 하나,,주차 구역,주차면,기획 회의 ${md(DAY(0))},확정,PK-DSH-01`,
@@ -46,22 +46,22 @@ W(`${G('기준데이터_ParkOps-기준데이터')}/terms.csv`, BOM + [
   '정산,정산 대기,Pending Payment,출차했지만 요금을 내지 않은 건,,미정산 · 미납,,POL-FEE-001,확정,PK-DSH-01',
   `정산,무료 시간,Free Time,요금을 받지 않는 처음 시간,30분,무료 주차,,요금 회의 ${md(DAY(3))},확정,PK-DSH-01-P`,
   '차량,차량 번호,Plate Number,번호판 글자,예: 12가 3456,차번 · 번호판,,,확정,PK-DSH-01-P'].join('\n') + '\n');
-W(`${G('기준데이터_ParkOps-기준데이터')}/status-values.csv`, BOM + [
+W(`${G('기준데이터_Brex-기준데이터')}/status-values.csv`, BOM + [
   '분류,레벨,대상,코드명,UI 표기 (영문),UI 표기 (한글),설명,근거',
   '주차면,1,주차면,EMPTY,Empty,빈 자리,차가 없음,POL-PRK-001',
   '주차면,1,주차면,PARKED,Parked,주차 중,차가 있고 정산 전,POL-PRK-001',
   '주차면,1,주차면,RESERVED,Reserved,예약,예약 시각 30분 전부터,POL-PRK-001',
   '주차면,1,주차면,BLOCKED,Blocked,사용 중지,점검 · 공사로 막음,POL-PRK-001'].join('\n') + '\n');
-W(`${G('기준데이터_ParkOps-기준데이터')}/ia-screens.csv`, BOM + [
+W(`${G('기준데이터_Brex-기준데이터')}/ia-screens.csv`, BOM + [
   '앱,Lv.1,Lv.2,Lv.3,Type,CID,짝 CID,비고',
-  'ParkOps,로그인,,,Page,PK-LGN-01,,',
-  'ParkOps,주차 현황,,,Page,PK-DSH-01,,',
-  'ParkOps,주차 현황,차량 상세,,Popup,PK-DSH-01-P,,차량 번호를 누르면'].join('\n') + '\n');
-W(`${G('기준데이터_ParkOps-기준데이터')}/alert-catalog.csv`, BOM + [
+  'Brex,로그인,,,Page,PK-LGN-01,,',
+  'Brex,주차 현황,,,Page,PK-DSH-01,,',
+  'Brex,주차 현황,차량 상세,,Popup,PK-DSH-01-P,,차량 번호를 누르면'].join('\n') + '\n');
+W(`${G('기준데이터_Brex-기준데이터')}/alert-catalog.csv`, BOM + [
   'ID,종류,등급,사용 여부,발생 조건,제목 (Main title),부제 (Sub title),Primary 버튼,Secondary 버튼,버튼 동작,사용 화면 (CID),확인할 점',
   'Alert_001,Alert,Warning,사용,아이디 · 비밀번호가 틀렸을 때,Login failed.,Check your ID and password.,OK,,OK: 닫기,PK-LGN-01,',
   'Confirm_001,Confirm,Warning,사용,[출차 처리]를 눌렀을 때,Check out this vehicle?,The fee will be charged now.,Check Out,Cancel,Check Out: 정산 후 닫기 · Cancel: 닫기,PK-DSH-01-P,'].join('\n') + '\n');
-W(`${G('정책서_ParkOps-정책서')}/6. 요금 · 정산.md`, `---
+W(`${G('정책서_Brex-정책서')}/6. 요금 · 정산.md`, `---
 id: POL-FEE-001
 title: 주차 요금 · 무료 시간
 summary: 처음 30분은 무료, 이후 10분마다 요금
@@ -97,7 +97,7 @@ alerts: [Confirm_001]
 | 1.0 | ${ymd(DAY(0) + 7, '.')} | 처음 씀 (무료 15분) | 기획 회의 ${md(DAY(0) + 7)} |
 | 1.1 | ${ymd(DAY(3), '.')} | 무료 시간 15분 → 30분 | 요금 정책 회의 ${md(DAY(3))} |
 `);
-addFiles('정책서_ParkOps-정책서', ['6. 요금 · 정산.md']);
+addFiles('정책서_Brex-정책서', ['6. 요금 · 정산.md']);
 const scr = (cid, title, p, type, body) => `---
 cid: ${cid}
 title: ${title}
@@ -114,7 +114,7 @@ figma:
 
 ${body}
 `;
-W(`${G('화면정의서_ParkOps-화면-정의서')}/PK-LGN-01 로그인.md`, scr('PK-LGN-01', '로그인', '로그인', 'Page', `## 디스크립션
+W(`${G('화면정의서_Brex-화면-정의서')}/PK-LGN-01 로그인.md`, scr('PK-LGN-01', '로그인', '로그인', 'Page', `## 디스크립션
 
 0  로그인 화면
  ● 정의
@@ -129,7 +129,7 @@ W(`${G('화면정의서_ParkOps-화면-정의서')}/PK-LGN-01 로그인.md`, scr
   - 틀리면 Alert_001
   - 맞으면 [PK-DSH-01] 주차 현황으로 이동
 `));
-W(`${G('화면정의서_ParkOps-화면-정의서')}/PK-DSH-01 주차 현황.md`, scr('PK-DSH-01', '주차 현황', '주차 현황', 'Page', `- 호출하는 화면: [PK-LGN-01] 로그인 → 이 화면
+W(`${G('화면정의서_Brex-화면-정의서')}/PK-DSH-01 주차 현황.md`, scr('PK-DSH-01', '주차 현황', '주차 현황', 'Page', `- 호출하는 화면: [PK-LGN-01] 로그인 → 이 화면
 
 ## 디스크립션
 
@@ -147,7 +147,7 @@ W(`${G('화면정의서_ParkOps-화면-정의서')}/PK-DSH-01 주차 현황.md`,
   - 차량 번호를 누르면 [PK-DSH-01-P] 차량 상세
   - 상태 표기는 기준데이터 status-values (빈 자리 · 주차 중 · 예약 · 사용 중지)
 `));
-W(`${G('화면정의서_ParkOps-화면-정의서')}/PK-DSH-01-P 차량 상세.md`, scr('PK-DSH-01-P', '차량 상세', '주차 현황 > 차량 상세', 'Popup', `- 호출하는 화면: [PK-DSH-01] 주차 현황 → 이 화면 (차량 번호를 누름)
+W(`${G('화면정의서_Brex-화면-정의서')}/PK-DSH-01-P 차량 상세.md`, scr('PK-DSH-01-P', '차량 상세', '주차 현황 > 차량 상세', 'Popup', `- 호출하는 화면: [PK-DSH-01] 주차 현황 → 이 화면 (차량 번호를 누름)
 
 ## 디스크립션
 
@@ -163,7 +163,7 @@ W(`${G('화면정의서_ParkOps-화면-정의서')}/PK-DSH-01-P 차량 상세.md
  ● 규칙
   - Confirm_001로 묻고, Check Out이면 정산 후 닫음
 `));
-addFiles('화면정의서_ParkOps-화면-정의서', ['PK-LGN-01 로그인.md', 'PK-DSH-01 주차 현황.md', 'PK-DSH-01-P 차량 상세.md']);
+addFiles('화면정의서_Brex-화면-정의서', ['PK-LGN-01 로그인.md', 'PK-DSH-01 주차 현황.md', 'PK-DSH-01-P 차량 상세.md']);
 
 // ── 2. 변경 이력(요청) · 사용량 ──
 const base = { kind: 'request', team: 'cureca', doneBy: 'Claude', pc: PC, fileKey: KEY, fileName: FNAME, page: PAGE, pageId: '1:2', type: '요청', layout: '', shot: '', shots: [], images: [], marks: [], ask: null, replies: [], raws: [] };
@@ -199,7 +199,7 @@ for (const r of reqs) {
     text: r.text, models: { 'claude-opus-5-5': calls }, calls, input: calls * 3, cacheWrite, cacheRead, output, total: calls * 3 + cacheWrite + cacheRead + output, usd });
 }
 W(`.history/usage/${PCID}_J001.json`, { id: `${PCID}_J001`, kind: 'work', reqId: '', reqType: '', team: 'cureca', at: ago(DAY(4), '15:10'), from: ago(DAY(4), '14:30'), by: BY, doneBy: 'Claude', pc: PC,
-  fileKey: KEY, fileName: FNAME, page: '', frame: '', nodeId: '', text: '프로토타입: ParkOps 주차 현황 (J001)', models: { 'claude-opus-5-5': 38 }, calls: 38, input: 114, cacheWrite: 70000, cacheRead: 1100000, output: 26000, total: 1196114, usd: 1.86 });
+  fileKey: KEY, fileName: FNAME, page: '', frame: '', nodeId: '', text: '프로토타입: Brex 주차 현황 (J001)', models: { 'claude-opus-5-5': 38 }, calls: 38, input: 114, cacheWrite: 70000, cacheRead: 1100000, output: 26000, total: 1196114, usd: 1.86 });
 
 // ── 3. 회의록 ──
 W('.history/minutes/m20261124-demo01.md', `---
@@ -242,7 +242,7 @@ summary: 무료 시간 15분 → 30분
 // ── 4. 프로토타입(이 PC 것, 화면별 형식) ──
 const PID = 'p20261128-j001', PD = `prototypes/${PID}`;
 const frames = [{ nodeId: '10:100', name: 'PK-LGN-01', page: PAGE }, { nodeId: '20:200', name: 'PK-DSH-01', page: PAGE }, { nodeId: '30:300', name: 'PK-DSH-01-P', page: PAGE }];
-W(`${PD}/meta.json`, { id: PID, name: 'ParkOps 주차 현황', fileKey: KEY, fileName: FNAME, env: '', start: '10:100', frames,
+W(`${PD}/meta.json`, { id: PID, name: 'Brex 주차 현황', fileKey: KEY, fileName: FNAME, env: '', start: '10:100', frames,
   text: '로그인 → 주차 현황 → 차량 번호를 누르면 차량 상세 팝업, [출차 처리]는 확인 창을 띄우고 목록에서 빈 자리로 바꿔줘 (체험판 예시)',
   entry: 'index.html', format: 'screens', width: 1440, height: 900, by: BY, jobId: 'J001', createdAt: ago(DAY(4), '14:30'), updatedAt: NOW_ISO, syncedAt: NOW_ISO });
 W(`${PD}/index.html`, fs.readFileSync(path.join(__dirname, 'proto_index.html'), 'utf8'));

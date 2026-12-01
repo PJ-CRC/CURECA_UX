@@ -86,7 +86,9 @@ if ($Demo) {
   if (Test-Path $seed) { Get-ChildItem -LiteralPath $seed -Recurse -File -Force | ForEach-Object { $override[$_.FullName.Substring($seed.Length + 1)] = [IO.File]::ReadAllBytes($_.FullName) } }
   foreach ($k in @($override.Keys)) { if (-not $list.Contains($k)) { $list.Add($k) } }
   # 글자 바꾸기(순서대로): 회사 저장소 · 팀 · 사람 이름, PC별 설정 폴더 이름
-  $demoRep = @(@('PJ-CRC/CURECA_UX', 'example-org/DEMO_UX'), @('PJ-CRC', 'example-org'), @('sh94-hub', 'example-user'), @('CURECA', 'DEMO'), @('STAgora', 'SAMPLE'), @('서보경', '작업자'), @('UX_AI_TEST_Workbench', 'UX_AI_TEST_Workbench_Demo'))
+  $demoRep = @(@('PJ-CRC/CURECA_UX', 'example-org/DEMO_UX'), @('PJ-CRC', 'example-org'), @('sh94-hub', 'example-user'), @('CURECA', 'DEMO'), @('STAgora', 'SAMPLE'), @('서보경', '작업자'), @('UX_AI_TEST_Workbench', 'UX_AI_TEST_Workbench_Demo'),
+    # 포트 8766 · 플러그인 이름(2026-12-01): 같은 PC에서 실제 Workbench(8765)와 동시에 켜도 서로 끄거나 엉키지 않게(Figma AI Run 체험판.bat)
+    @('8765', '8766'), @('"name": "Common UX Sync"', '"name": "Common UX Sync (체험판)"'), @('common-ux-color-sync-local', 'common-ux-color-sync-local-demo'))
 }
 $strict = New-Object Text.UTF8Encoding($false, $true)
 # 체험판 글자 바꾸기: 글 파일(UTF-8로 읽히는 것)만, BOM은 그대로
@@ -96,6 +98,16 @@ function Demo-Bytes($rel, [byte[]]$b) {
   try { $t = $strict.GetString($b, $(if ($bom) { 3 } else { 0 }), $b.Length - $(if ($bom) { 3 } else { 0 })) } catch { return $b }
   $o = $t; foreach ($p in $demoRep) { $o = $o.Replace($p[0], $p[1]) }
   if ($o -ceq $t) { return $b }
+  $nb = $Utf8.GetBytes($o); if ($bom) { $nb = [byte[]](0xEF, 0xBB, 0xBF) + $nb }
+  return [byte[]]$nb
+}
+# 체험판 전용 줄 빼기(2026-12-01): 체험판은 배포하지 않는다. 「DEMO-ONLY」가 든 줄은 배포(release 브랜치) · 일반 설치 압축에서 빼고, -Demo 압축에만 남긴다
+function Strip-Demo($rel, [byte[]]$b) {
+  if ($Demo -or $rel -notmatch '\.(md|html?|js|css|ps1|sh|pl|json|txt)$') { return $b }
+  $bom = $b.Length -ge 3 -and $b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF
+  try { $t = $strict.GetString($b, $(if ($bom) { 3 } else { 0 }), $b.Length - $(if ($bom) { 3 } else { 0 })) } catch { return $b }
+  if ($t.IndexOf('DEMO-ONLY') -lt 0) { return $b }
+  $o = (($t -split "`n") | Where-Object { $_ -notmatch 'DEMO-ONLY' }) -join "`n"
   $nb = $Utf8.GetBytes($o); if ($bom) { $nb = [byte[]](0xEF, 0xBB, 0xBF) + $nb }
   return [byte[]]$nb
 }
@@ -122,7 +134,7 @@ if ($Publish) {
   foreach ($rel in $list) {
     $dst = Join-Path $R $rel; $dir = Split-Path $dst -Parent
     if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force $dir | Out-Null }
-    if ($override.ContainsKey($rel)) { [IO.File]::WriteAllBytes($dst, $override[$rel]) } else { Copy-Item -LiteralPath (Join-Path $Src $rel) -Destination $dst -Force }
+    $b = if ($override.ContainsKey($rel)) { $override[$rel] } else { [IO.File]::ReadAllBytes((Join-Path $Src $rel)) }; [IO.File]::WriteAllBytes($dst, (Strip-Demo $rel $b))
   }
   G -C $R add -A . | Out-Null
   foreach ($rel in $list) { if (Is-Exec $rel) { G -C $R update-index --chmod=+x -- ($rel -replace '\\', '/') | Out-Null } }
@@ -161,7 +173,7 @@ foreach ($os in 'Windows', 'Mac') {
     if ($extra.ContainsKey($rel)) { $b = $extra[$rel] }
     elseif ($override.ContainsKey($rel)) { $b = $override[$rel] }
     else { $b = [IO.File]::ReadAllBytes((Join-Path $Src $rel)) }
-    $b = Demo-Bytes $rel $b; $out.Write($b, 0, $b.Length)
+    $b = Strip-Demo $rel (Demo-Bytes $rel $b); $out.Write($b, 0, $b.Length)
     $out.Dispose()
   }
   $za.Dispose(); $fs.Dispose()

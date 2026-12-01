@@ -1,0 +1,4 @@
+﻿앱,Lv.1,Lv.2,Lv.3,Type,CID,짝 CID,비고
+Brex,로그인,,,Page,PK-LGN-01,,
+Brex,주차 현황,,,Page,PK-DSH-01,,
+Brex,주차 현황,차량 상세,,Popup,PK-DSH-01-P,,차량 번호를 누르면
