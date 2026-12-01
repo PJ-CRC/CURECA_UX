@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-01T21:53:58+09:00",
+  "reportAt": "2026-12-01T21:54:58+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "figma",
   "msg": "Figma 연결이 안 되어 있습니다(Figma 연결 실패). 시작 안내 5단계(CLI) 「Claude 로그인 · Figma 연결」 창에서 /mcp → figma → Authenticate를 하세요. 요청은 연결될 때까지 「대기」로 둡니다.",
-  "statusAt": "2026-12-01T21:53:56+09:00",
+  "statusAt": "2026-12-01T21:54:56+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
