@@ -26,7 +26,6 @@
 | TI-DAS-R06 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Dashboard Info 페이지"를 참고하라고만 적음 | 정의는 정책 ID로 참조 (Today’s Orders 집계 기준은 SMP·TST 정책, 노출 조건은 INV 정책을 쓸 때 옮김) | 헌법 3조 | 작업 중 (20261130-서보경-dashboard) |
 | TI-DAS-R07 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀: High-throughput Extraction(1), PCR Setup(1) | High-throughput Extraction (1) | 이름 (번호) 띄어쓰기 | 작업 중 (20261130-서보경-dashboard) |
 | TI-DAS-R08 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Event 툴팁 예시 "ER-0112, 유닛의 상태를 확인해주세요." (한국어) | 영어 화면 문구로: [High-throughput Extraction (3)] / E0001, Plate Gripper Failure. (LI-DAS와 같게, 2026-11-30 요청자 답) | `old-rules/language-set.md` | 작업 중 (20261130-서보경-dashboard) |
-| TI-EVT-P-R08 | Event History | Event History (TI-EVT-P) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
 | LI-INF-01-P-R01 | Information | Release Notes Popup (LI-INF-01-P) | 기준 자료 변경 | 경로 "Information > Installation information Popup" | Information > Program Info > Release Notes | `ia/ia-screens.csv` | 대기 |
 | LI-INF-01-P-R02 | Information | Release Notes Popup (LI-INF-01-P) | 점검 발견 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 화면 글자 | 대기 |
 | LI-INF-02-P-R01 | Information | Installation information Popup (LI-INF-02-P) | 기준 자료 변경 | 화면 정보 CID "LI-INF-01-P" | LI-INF-02-P | Figma 프레임 이름, `ia/ia-screens.csv` | 대기 |
