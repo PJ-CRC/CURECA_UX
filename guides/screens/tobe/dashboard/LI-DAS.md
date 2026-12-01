@@ -14,7 +14,7 @@ policies: [POL-SMP-009, POL-TST-002, POL-SMP-001, POL-EQP-001, POL-EQP-002, POL-
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4385-162
 ---
 # LI-DAS Dashboard
 
