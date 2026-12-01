@@ -2,8 +2,8 @@
   "id": "brex-01_R004",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-01T14:02:51+09:00",
+  "status": "보류",
+  "at": "2026-12-01T14:09:27+09:00",
   "createdAt": "2026-11-30T19:42:38+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,33 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3538-16293&t=OAli4FcnreqZfh0m-1",
-  "note": "4단계 · 사용자 확인 목록 답 받음(채팅) · 화면 MD · Figma 고치는 중\n\n작업 기준: basis 2026-11-30 19:49 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 4단계 · 20261130-서보경-dashboard — 사용자 확인 목록 답(채팅)을 모두 반영하고 기계 검사를 통과했습니다. 남은 질문 대기 · 변경 확인은 없습니다.\n\n**[4단계] 반영한 것**\n- Q10(작업 기록 Q2) Instrument와 같은 방식으로 셈해 표기 → #5 노출 항목 그린 대로 (화면 바뀜 없음)\n- Q11(작업 기록 Q3) 0으로 표기 → TI-DAS · LI-DAS #1에 「집계된 검체가 없으면 0 노출」 더함 (C20)\n- C1 · C7 · C10 · C11 · C12 · C15 · C16 · C19 맞음 (C7은 디스크립션 노출 조건만, 케이스 프레임 없음 / C12는 DWP Waste Bin 예시 그대로)\n- C9 맞음 + LI-DAS #4-1에 남아 있던 「기능 활성화 조건」 머리를 빨간 취소선으로 지움\n- LI-DAS [Door Control] 8개: 배경 없는 Outlined(투명하게 보임) → 원본처럼 Outlined + 흰 배경\n- Figma: 사용자 확인 라벨 16개 · 사용자 확인 목록 2개 지움, 기획 프레임 높이를 패널에 맞춤(T 1772 · L 2304)\n- 작업 기록: 「뒤 단계용 확인 항목」 표에 잘못 들어가 있던 질문 대기 Q2 · Q3 줄을 「질문 대기」 표로 옮김\n\n**[질문 대기] 답해 주실 것**\n\n| 번호 | 무엇 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- |\n| Q12 | 사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 할까요? (요청자 확인 13) | UX 확정 / 아직 (고객 UX 검토 기다림) | | UX 확정: UI 작업 줄 기입, 재설계 후 변경 내역 메모 만듦, basis 기입 후 언어셋 정리로 · 아직: 고객 질의를 받으면 반영 |\n| Q13 | 요건 1 UI 작업 줄 (UX 확정이면) | 대상 / 대상 아님 | **대상** | 대상: 배치 · 요소([View All] 제거) · 화면 표기 글자(Insufficient · 3 sets · 툴팁 · 이름 (번호) · Door Control · DWP Waste Bin · Cold Storage · Tub)가 바뀜 · 대상 아님: 1단계 임시 값대로 |\n\n- 케이스 3이라 Ver은 묻지 않습니다(기존 Ver 2.1.14 그대로). 디자인 화면(1280)은 읽지 않아 그쪽에서 같은 글자를 쓰는 곳은 보지 못했습니다.\n\n규칙 점검: 4단계 절차 1 순서 3 · 4 지킴(기록 → 화면 MD → Figma, 기계 검사 3 · 6 · 11 · 20 통과), 케이스 3이라 기획 진행 표시는 바꾸지 않음. 언어셋 대조(절차 4)는 미리 찾지 않음\n작업 기준: basis 2026-11-30 19:49 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4385:157",
+      "name": "TI-DAS"
+    },
+    {
+      "nodeId": "4385:163",
+      "name": "LI-DAS"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 할까요? (Q12 · Q13)",
+    "options": [
+      {
+        "label": "UX 확정 · UI 작업 대상"
+      },
+      {
+        "label": "아직 (고객 UX 검토 기다림)"
+      }
+    ],
+    "free": true
+  },
   "replies": [],
   "raws": [
     {
