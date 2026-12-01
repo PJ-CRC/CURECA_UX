@@ -52,6 +52,12 @@
     if (btn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = '새로고침'; b.style.cssText = 'font:inherit;font-weight:700;background:#fff;color:#14171c;border:0;border-radius:7px;padding:4px 12px;cursor:pointer'; b.onclick = function(){ location.reload(); }; t.appendChild(b); }
     return t;
   }
+  /* 업데이트가 끝나면 새로고침 안내는 화면 가운데 팝업으로(2026-12-01, 예전에는 아래쪽 띠라 눈에 덜 띄었다) */
+  function reloadAsk(msg){
+    var t = document.getElementById('wbUpdNote'); if (t) t.remove();
+    if (!(window.WB && WB.confirm)) { note(msg, true); return; }
+    WB.confirm(msg, { ok: '새로고침', cancel: '나중에' }).then(function(ok){ if (ok) location.reload(); else note('새로고침하면 새 버전 화면이 보입니다.', true); });
+  }
   function ask(msg){ return window.WB && WB.confirm ? WB.confirm(msg, { ok: '지금 업데이트' }) : Promise.resolve(window.confirm(msg)); }
   function say(msg){ return window.WB && WB.alert ? WB.alert(msg) : (window.alert(msg), Promise.resolve()); }
   function drawUpd(u){
@@ -77,7 +83,7 @@
           if (!j.relaunch) { note(j.message); return; }
           note('새 버전(v' + j.to + ') 파일을 받았습니다. 서버를 다시 띄우는 중…');
           // 새 서버가 새 버전으로 응답할 때까지 기다린다(최대 60초)
-          var n = 0, wait = function(){ n++; fetch('/VERSION', { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(v){ if (String(v).trim() === j.to) { if (updEl) { updEl.remove(); updEl = null; } note('업데이트했습니다 (v' + j.to + ').', true); } else if (n < 60) setTimeout(wait, 1000); else note('서버가 아직 다시 뜨지 않았습니다. 잠시 뒤 새로고침하거나 Figma AI Run을 다시 실행해 주세요.', true); }).catch(function(){ if (n < 60) setTimeout(wait, 1000); }); };
+          var n = 0, wait = function(){ n++; fetch('/VERSION', { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(v){ if (String(v).trim() === j.to) { if (updEl) { updEl.remove(); updEl = null; } reloadAsk('업데이트했습니다 (v' + j.to + ')\n새로고침하면 새 버전 화면이 보입니다.'); } else if (n < 60) setTimeout(wait, 1000); else reloadAsk('서버가 아직 다시 뜨지 않았습니다\n잠시 뒤 새로고침하거나 Figma AI Run을 다시 실행해 주세요.'); }).catch(function(){ if (n < 60) setTimeout(wait, 1000); }); };
           setTimeout(wait, 1500);
         })
         .catch(function(e){ updBusy = false; var t = document.getElementById('wbUpdNote'); if (t) t.remove(); if (updEl) { updEl.disabled = false; drawUpd(updEl._u); } say(e.message || '업데이트하지 못했습니다.'); });

@@ -247,6 +247,16 @@ button.pill{cursor:pointer;font:inherit;font-size:12.5px;font-weight:600}
 .seg2.on{background:var(--accent-soft);color:var(--accent)}
 .propose{margin-top:16px;padding:14px 16px;border:2px solid var(--accent);border-radius:12px;background:var(--surface)}
 .propose h4{margin:0 0 4px;font-size:15px;font-weight:800}
+.md-ed{margin:-4px 0 12px}
+.md-ed .toastui-editor-defaultUI{border-color:var(--line);border-radius:10px;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.md-ed .toastui-editor-contents{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:14px}
+.sent{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.sent.bad{border-color:var(--warn,#d97706)}
+.sent h4{margin:0 0 4px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sent-meta{margin:0 0 8px;font-size:12.5px;color:var(--ink-3)}
+.sent-a{white-space:pre-wrap;overflow-wrap:break-word;font-size:14px;line-height:1.65;color:var(--ink);padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.sent-why{margin-top:10px;font-size:13.5px}
+.sent-why>b{display:block;margin-bottom:4px}
 .dbody{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
 /* 문서 안 표(tidyTables): 머리 한 줄 · 번호/날짜 가운데 한 줄 · 짧은 칸 한 줄 · 긴 칸 여러 줄 */
 .dbody .tbl-wrap{overflow-x:auto;margin:8px 0}
@@ -1056,6 +1066,34 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   // ## 절 나누기: {제목: [줄]}
   function secsOf(t){ var o = { _: [] }, cur = '_'; String(t || '').split(/\r?\n/).forEach(function(l){ var h = /^##\s+(.+?)\s*$/.exec(l); if (h) { cur = h[1]; o[cur] = []; } else o[cur].push(l); }); return o; }
   function kvTable(lines){ var o = {}; mdTable(lines).rows.forEach(function(r){ if (r[0]) o[r[0]] = r[1] || ''; }); return o; }
+  /* 회의록 내용 편집기(2026-12-01): UX 문서 [직접 수정]과 같은 Toast UI Editor 3.2.2를 처음 쓸 때만 불러온다. 저장은 지금처럼 마크다운 글(textarea 값)이고,
+     편집기가 바뀔 때마다 그 글을 textarea에 넣는다(다시 그려도 쓰던 글 유지 · 저장 코드는 그대로). 못 불러오면(인터넷 없음) 글 칸 그대로 쓴다 */
+  var tuiP = null;
+  function loadTui(){
+    if (window.toastui && toastui.Editor) return Promise.resolve();
+    if (tuiP) return tuiP;
+    var V = 'https://uicdn.toast.com/editor/3.2.2/';
+    function css(h){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); }
+    function js(s){ return new Promise(function(ok, no){ var e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
+    css(V + 'toastui-editor.min.css');
+    tuiP = js(V + 'toastui-editor-all.min.js').then(function(){ return js(V + 'i18n/ko-kr.min.js').catch(function(){}); }).catch(function(e){ tuiP = null; throw e; });
+    return tuiP;
+  }
+  // 「[주제]」 줄은 회의록 목록의 주제가 되므로, 편집기가 대괄호 앞에 붙이는 역슬래시를 떼어 원래 글처럼 둔다
+  function tuiMd(ed){ return String(ed.getMarkdown() || '').replace(/\\([\[\]])/g, '$1'); }
+  function mdEditor(id, h){
+    var ta = $(id); if (!ta || ta._ed) return; ta._ed = true;
+    loadTui().then(function(){
+      if (!document.contains(ta)) return;
+      var lab = ta.closest('label'), box = document.createElement('div'); box.className = 'md-ed';
+      (lab || ta).parentNode.insertBefore(box, (lab || ta).nextSibling);
+      var ed = new toastui.Editor({ el: box, height: h || '420px', initialEditType: 'wysiwyg', previewStyle: 'tab', hideModeSwitch: false, usageStatistics: false, language: 'ko-KR',
+        initialValue: ta.value, placeholder: ta.placeholder, autofocus: false,
+        toolbarItems: [['heading', 'bold', 'italic', 'strike'], ['hr', 'quote'], ['ul', 'ol', 'task', 'indent', 'outdent'], ['table', 'link']] });
+      ta.hidden = true; ta.style.display = 'none'; ta._tui = ed;   // .mform textarea{display:block}이 hidden을 이겨서 style로도 숨긴다
+      ed.on('change', function(){ ta.value = tuiMd(ed); });
+    }).catch(function(){ ta._ed = false; });
+  }
   function md(t){ if (!window.marked) return '<div class="mtext">' + esc(t) + '</div>'; return '<div class="mdv">' + marked.parse(String(t || ''), { breaks: false }) + '</div>'; }
   if (window.marked) marked.use({ renderer: { html: function(h){ return esc(typeof h === 'string' ? h : h && h.text); } } });
   function today(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -1075,7 +1113,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   }
   function jobState(id){
     var j = pjobs[id]; if (!j) return '';
-    if (j.status === '대기' || j.status === '진행 중') return '<span class="pill prog">Claude가 처리 중' + (j.status === '대기' ? '(대기)' : '') + '</span>';
+    if (j.status === '대기' || j.status === '진행 중') return '<span class="pill prog">' + (j.status === '대기' ? 'Claude 처리 대기' : 'Claude 처리 중') + '</span>';
     if (j.status === '실패' || j.status === '보류') return '<span class="pill warn" title="' + esc(j.note || '') + '">Claude ' + esc(j.status) + '</span>';
     return '';
   }
@@ -1210,7 +1248,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
         '</tbody></table></div>';
     }
     var keep = document.activeElement && document.activeElement.id === 'blq';
-    el.innerHTML = h + '<div class="mgrid"><aside class="card mlist" aria-label="작업 대기 화면">' + left + '</aside><section class="card mright">' + right + '</section></div>';
+    mlKeep(el); el.innerHTML = h + '<div class="mgrid"><aside class="card mlist" aria-label="작업 대기 화면">' + left + '</aside><section class="card mright">' + right + '</section></div>';
     linkIds(el.querySelector('.tbl-wrap'));
     if (keep) { var qi = $('blq'); qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
   }
@@ -1262,6 +1300,8 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     return '<button type="button" class="mitem" data-pl="' + esc(i.id) + '"' + (i.id === sel ? ' aria-current="true"' : '') + '><b>' + esc(i.title || i.id) + '</b><span>' + esc(i.id) + (i.decider ? ' · ' + esc(i.decider) : '') + (i.date ? ' · ' + esc(i.date) : '') + '</span>' +
       '<span class="chips">' + stPill(i.status) + (i.work && i.status === '결정' ? '<span class="pill review" title="작업 기록 ' + esc(i.work) + '">작업 중</span>' : '') + (i.follow ? '<span class="pill warn" title="' + esc(i.follow) + '">후속 확인</span>' : '') + jobState(i.id) + '</span></button>';
   }
+  /* 왼쪽 목록을 다시 그려도 스크롤 자리를 지킨다(2026-12-01): 아래쪽 항목을 누르면 목록이 맨 위로 돌아가던 것. 그리기가 끝난 뒤(같은 차례) 되돌린다 */
+  function mlKeep(el){ var o = el && el.querySelector('.mlist'); if (!o) return; var t = o.scrollTop; Promise.resolve().then(function(){ var n = el.querySelector('.mlist'); if (n) n.scrollTop = t; }); }
   function renderPlan(){
     var el = $('body-decisions'); if (!el) return;
     if (!DS) { el.innerHTML = '<p class="muted">논의 대상을 읽는 중…</p>'; return; }
@@ -1299,6 +1339,15 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
           (x.work ? '<dt>작업 기록</dt><dd><a href="?tab=worklogs&amp;w=' + encodeURIComponent(x.work) + '" data-wlgo="' + esc(x.work) + '">' + esc(x.work) + '</a></dd>' : '') +
           (x.oldIds.length ? '<dt>옛 ID</dt><dd>' + esc(x.oldIds.join(', ')) + '</dd>' : '') +
           (x.follow ? '<dt>후속 확인</dt><dd>' + esc(x.follow) + '</dd>' : '') + '</dl>';
+        /* 보낸 답(2026-12-01): 정리안이 나오기 전(대기 · 처리 중)이나 Claude가 보류 · 실패로 끝냈을 때, 보낸 답과 그 이유를 글로 보인다(예전에는 표시 하나뿐이고 이유는 마우스를 올려야 보였다) */
+        if (j && /^answer/.test(j.sub || '') && (busy || j.status === '보류' || j.status === '실패')) {
+          var jp = j.plan || {}, apl = j.sub === 'answer-apply', stTxt = j.status === '대기' ? '처리 대기' : j.status === '진행 중' ? (apl ? '반영하는 중' : '정리안 만드는 중') : j.status;
+          right += '<section class="sent' + (busy ? '' : ' bad') + '"><h4>' + (apl ? '확인한 정리안' : jp.apply ? '보낸 반영 정리안 요청' : '보낸 답') + ' <span class="pill ' + (busy ? 'prog' : 'warn') + '">Claude ' + esc(stTxt) + '</span></h4>' +
+            '<p class="sent-meta">' + esc([jp.by || j.by, jp.date, jp.basis ? '근거 ' + jp.basis : '', j.id].filter(Boolean).join(' · ')) + '</p>' +
+            (jp.answer ? '<div class="sent-a">' + esc(jp.answer) + '</div>' : (jp.apply ? '<p class="muted" style="margin:0">5절 맨 아래 결정대로 정리안을 만듭니다.</p>' : '')) +
+            (!busy && j.note ? '<div class="sent-why"><b>Claude ' + esc(j.status) + ' 이유</b>' + md(j.note) + '</div>' : '') +
+            (busy ? '<p class="muted" style="margin:8px 0 0;font-size:12.5px">' + (apl ? '반영이 끝나면 이 항목의 결정 · 반영 칸이 바뀝니다.' : '정리안이 나오면 여기서 확인 · 반영합니다. 보통 몇 분 걸립니다.') + '</p>' : '') + '</section>';
+        }
         if (confirmWait) right += '<section class="propose"><h4>Claude 정리안 · 확인해 주세요</h4><p class="muted" style="margin:0 0 8px;font-size:13px">확인하면 이 항목의 결정 · 반영 칸과 정책서 · 영향 화면의 반영 대기 목록을 이대로 고칩니다(reference-rules/discussions.md).</p>' + md(j.note || '') +
           (W ? '<div class="macts"><span data-wbm></span><button class="btn" type="button" data-dre>다시 답하기</button><button class="btn primary" type="button" data-dok>확인 · 반영</button></div>' : '') + '</section>';
         if (dForm) right += '<form class="mform" id="dF" style="margin-top:16px"><h3>' + (dForm.apply ? '반영 정리안' : '답변하기') + '</h3>' +
@@ -1309,7 +1358,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
         right += '<div class="dbody">' + md(x.body.replace(/^#\s+.*\n/, '')) + '</div>';
       }
     }
-    el.innerHTML = '<div class="mgrid"><aside class="card mlist" aria-label="논의 대상 목록">' + left + '</aside><section class="card mright">' + right + '</section></div>';
+    mlKeep(el); el.innerHTML = '<div class="mgrid"><aside class="card mlist" aria-label="논의 대상 목록">' + left + '</aside><section class="card mright">' + right + '</section></div>';
     linkIds(el.querySelector('.dbody'));
   }
   function nFormHtml(){
@@ -1417,7 +1466,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
         '<div class="dbody" id="wlBody">' + (t == null ? '<p class="muted">기록을 읽는 중…</p>' : md(fm(t).body)) + '</div>';
       if (t == null) getText((WL.dir || '.history/guides/work-logs') + '/' + w.name + '.md').then(function(x){ wlText[w.name] = x; if (cur === 'worklogs' && wlSel === w.name) renderWl(); });
     }
-    el.innerHTML = '<div class="mgrid"><aside class="card mlist" aria-label="작업 기록 목록">' + left + '</aside><section class="card mright">' + right + '</section></div>';
+    mlKeep(el); el.innerHTML = '<div class="mgrid"><aside class="card mlist" aria-label="작업 기록 목록">' + left + '</aside><section class="card mright">' + right + '</section></div>';
     linkIds(el.querySelector('.dbody'));
   }
   document.addEventListener('change', function(e){ if (e.target.id === 'wlStat') { wlStat = e.target.value; wlSel = ''; renderWl(); var s = $('wlStat'); if (s) s.focus(); } });
@@ -1564,7 +1613,9 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     }).join(' · ');
   }
   function mbody(t){
-    // 「## 소제목」은 소제목, 나머지는 줄 그대로
+    // 편집기(2026-12-01)로 쓴 굵게 · 목록 · 표가 기호로 보이지 않게 마크다운으로 그린다. 줄바꿈은 쓴 그대로(예전 글은 줄마다 쓴 것이라 breaks)
+    if (window.marked && String(t || '').trim()) return '<div class="mdv mbody-md">' + marked.parse(String(t), { breaks: true }) + '</div>';
+    // (marked를 못 불러왔을 때) 「## 소제목」은 소제목, 나머지는 줄 그대로
     var out = '', buf = [];
     function flush(){ if (buf.length) { out += '<div class="mtext">' + esc(buf.join('\n').replace(/^\n+|\n+$/g, '')) + '</div>'; buf = []; } }
     String(t || '').split('\n').forEach(function(l){ var h = /^#{1,4}\s+(.+)$/.exec(l); if (h) { flush(); out += '<h4>' + esc(h[1]) + '</h4>'; } else buf.push(l); });
@@ -1624,9 +1675,10 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
           notesHtml(m, W) + relHtml(m, W) +
           '<p class="mmeta">' + esc(m.by || '') + ' 등록' + (m.updatedBy && m.updatedAt !== m.createdAt ? ' · ' + esc(m.updatedBy) + ' ' + esc(String(m.updatedAt).slice(0, 16).replace('T', ' ')) + ' 수정' : '') + ' · .history/minutes/' + esc(m.id) + '.md</p></div>';
     }
-    el.innerHTML = '<div class="mgrid"><aside class="card mlist" aria-label="회의록 목록">' + left + '</aside><section class="card mright">' + right + '</section></div>';
+    mlKeep(el); el.innerHTML = '<div class="mgrid"><aside class="card mlist" aria-label="회의록 목록">' + left + '</aside><section class="card mright">' + right + '</section></div>';
     linkIds(el.querySelector('.mview'));   // 정리본 · 작성분 안의 PV · PD · CA · 정책 · 화면 ID를 링크로
-    if (medit) { var f = $('mTitle'); if (f && !medit.focused) { (medit.id ? f : $('mDate')).focus(); medit.focused = true; } }
+    if (medit) { var f = $('mTitle'); if (f && !medit.focused) { (medit.id ? f : $('mDate')).focus(); medit.focused = true; } mdEditor('mBody', '460px'); }
+    mdEditor('nText', '320px');
   }
   /* 각자 작성: 참석자마다 자기 내용을 쓴다(.history/minutes/{id}.notes/{작성자}.md). 내 것만 고친다 */
   function noteTime(t){ return String(t || '').slice(5, 16).replace('T', ' ').replace('-', '/'); }
@@ -1642,7 +1694,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     N.forEach(function(n){
       if (n.authorId === minMe && nedit === m.id) return;
       h += '<article class="note' + (n.authorId === minMe ? ' mine' : '') + '"><header><b>' + esc(n.author || n.authorId) + '</b><span class="muted">' + esc(noteTime(n.updatedAt)) + '</span>' +
-        (W && n.authorId === minMe ? '<button class="btn sm" type="button" data-nedit>수정</button>' : '') + '</header><div class="mtext">' + esc(n.body) + '</div></article>';
+        (W && n.authorId === minMe ? '<button class="btn sm" type="button" data-nedit>수정</button>' : '') + '</header>' + (mbody(n.body) || '<div class="mtext"></div>') + '</article>';
     });
     return h + '</div>';
   }
@@ -1675,6 +1727,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     var b = e.target.closest('[data-mins],[data-mext]'); if (!b) return;
     if (b.dataset.mins) {   // 커서 자리(없으면 끝)에 [ID 제목] 주제 줄을 넣는다
       var ta = $('mBody'); if (!ta) return;
+      if (ta._tui) { ta._tui.focus(); ta._tui.insertText('[' + b.dataset.mins + ']\n- '); ta.value = tuiMd(ta._tui); return; }   // 편집기를 쓰는 중이면 그 커서 자리에
       var v = ta.value, at = ta.selectionStart != null ? ta.selectionStart : v.length, pre = v.slice(0, at), post = v.slice(at);
       var ins = (pre && !/\n\n$/.test(pre) ? (/\n$/.test(pre) ? '\n' : '\n\n') : '') + '[' + b.dataset.mins + ']\n- ';
       ta.value = pre + ins + (post && !/^\n/.test(post) ? '\n' : '') + post; ta.focus(); ta.selectionStart = ta.selectionEnd = (pre + ins).length;

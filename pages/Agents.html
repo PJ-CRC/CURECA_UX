@@ -63,7 +63,13 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
 .dr-list{display:grid;gap:10px}
 .dr-it{border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface);padding:14px 16px}
 .dr-it.done{opacity:.7}
-.dr-more{justify-self:center;margin-top:4px}
+.dr-list .pager{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:4px;flex-wrap:wrap}
+.dr-list .pager button{min-width:34px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:13px;cursor:pointer}
+.dr-list .pager button:hover:not(:disabled){border-color:var(--accent)}
+.dr-list .pager button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff);font-weight:700}
+:root[data-theme="dark"] .dr-list .pager button.on{color:#0f1115}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dr-list .pager button.on{color:#0f1115}}
+.dr-list .pager button:disabled{opacity:.35;cursor:default}
 .dr-list .empty{border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface);margin:0}   /* 빈 목록도 흰 상자 안에(2026-11-30, 항목 상자와 같은 모양) */
 .dr-top{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .dr-top b{font-size:14px;flex:1;min-width:200px}
@@ -156,12 +162,15 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
     var nb = $('rows').querySelector('.pc-tg[data-pc="' + k + '"]'); if (nb) nb.focus();
   });
   /* 개발 요청(2026-11-30): 다른 PC Claude가 남긴 「고칠 내용」. 처리 전이 위, 처리한 것은 고르면 보임 */
-  //  처리 전(저장 값 「열림」)은 모두, 처리한 것(반영함 · 안 함)은 「처리한 것도 보기」에서 최근 20건씩 [더 보기](2026-11-30). 화면 이름은 「처리 전」(저장 값은 그대로 — 예전 버전 PC와 같게)
-  var DR = [], DR_STEP = 20, drMore = DR_STEP;
+  //  처리 전(저장 값 「열림」)이 위, 처리한 것(반영함 · 안 함)은 「처리한 것도 보기」에서. 한 쪽에 5건씩 페이지로 넘김(2026-12-01, 예전에는 처리 전을 다 펼치고 처리한 것은 [더 보기]).
+  //  화면 이름은 「처리 전」(저장 값은 그대로 — 예전 버전 PC와 같게)
+  var DR = [], DR_PER = 5, drPage = 1;
   var DRST = { '열림': 'warn', '반영함': 'ok', '안 함': 'wait' }, DRNAME = { '열림': '처리 전' };
   function drRender(){
     var all = $('drAll').checked, open = DR.filter(function(x){ return x.status === '열림'; }), done0 = DR.filter(function(x){ return x.status !== '열림'; });
-    var L = all ? open.concat(done0.slice(0, drMore)) : open, rest = all ? Math.max(0, done0.length - drMore) : 0;
+    var A = all ? open.concat(done0) : open, pages = Math.max(1, Math.ceil(A.length / DR_PER));
+    if (drPage > pages) drPage = pages; if (drPage < 1) drPage = 1;
+    var L = A.slice((drPage - 1) * DR_PER, drPage * DR_PER);
     $('drCnt').textContent = open.length ? open.length : '';
     $('drList').innerHTML = (L.length ? L.map(function(x){
       var done = x.status !== '열림';
@@ -175,16 +184,18 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
         (done ? '<p class="dr-reply">' + esc(x.status) + ' · ' + esc(x.doneBy || '') + ' · ' + hm(x.doneAt) + (x.reply ? ' - ' + esc(x.reply) : '') + '</p>' : '') +
         '</article>';
     }).join('') : '<p class="empty">' + (all ? '남긴 개발 요청이 없습니다.' : '처리할 개발 요청이 없습니다.') + '</p>') +
-      (rest ? '<button class="btn dr-more" type="button" data-drmore>처리한 것 더 보기 (남은 ' + rest + '건)</button>' : '');
+      (pages > 1 ? '<nav class="pager" aria-label="개발 요청 페이지"><button type="button" data-drp="' + (drPage - 1) + '"' + (drPage === 1 ? ' disabled' : '') + ' aria-label="이전">‹</button>' +
+        Array.from({ length: pages }, function(_, i){ var p = i + 1; return '<button type="button" data-drp="' + p + '"' + (p === drPage ? ' class="on" aria-current="page"' : '') + '>' + p + '</button>'; }).join('') +
+        '<button type="button" data-drp="' + (drPage + 1) + '"' + (drPage === pages ? ' disabled' : '') + ' aria-label="다음">›</button></nav>' : '');
   }
   function drLoad(){
     return fetch('/api/devreq', { cache: 'no-store' }).then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || r.status); return d; }); })
       .then(function(d){ DR = d.items || []; drRender(); })
       .catch(function(e){ $('drList').innerHTML = '<p class="empty">' + esc(e.message || '불러오지 못했습니다.') + '</p>'; });
   }
-  $('drAll').addEventListener('change', function(){ drMore = DR_STEP; drRender(); });
+  $('drAll').addEventListener('change', function(){ drPage = 1; drRender(); });
   $('drList').addEventListener('click', function(e){
-    if (e.target.closest('[data-drmore]')) { drMore += DR_STEP; drRender(); return; }
+    var pg = e.target.closest('[data-drp]'); if (pg) { if (pg.disabled) return; drPage = +pg.dataset.drp; drRender(); $('drH').scrollIntoView({ block: 'nearest' }); return; }
     var b = e.target.closest('button[data-dr]'); if (!b) return;
     var st = b.dataset.st, reply = '';
     if (st === '안 함') { reply = prompt('안 하는 이유(그 PC 작업자도 봅니다, 비워도 됨)', ''); if (reply === null) return; }
