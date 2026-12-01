@@ -2,11 +2,11 @@
   "id": "brex-06_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-01T15:24:29+09:00",
+  "status": "대기",
+  "at": "2026-12-01T15:25:55+09:00",
   "createdAt": "2026-12-01T15:08:46+09:00",
   "by": "최고관리자",
-  "doneBy": "Claude",
+  "doneBy": "최고관리자",
   "pc": "BREX_06",
   "reqId": "R015",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,27 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "작업규칙 수정된게 있는데 다시 체크 해줘봐",
-  "note": "Q2 · Q3 답대로 고쳤습니다. 표 셀 가운데 내용 없이 바탕으로 쓰인 Filled Table Cell 148개는 원본 높이로 하면 화면이 깨져 고치지 않고 여쭙니다.\n\n**고친 곳**\n- 번호 표시 3개를 맨 위 레이어로 (자리 · 모양 그대로): https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-6038 · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-16484 · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-16502\n- Square 버튼 34개 30 → 48 (원본 Size L 높이)\n  - LI-INS-01-P Door Control Popup이 36 커져 Popup 높이 477 → 513, 번호 표시 2-6 · 2-7을 밀려 내려간 요소에 맞춤: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-16323\n  - LI-INS-01-P/Case Popup 조각이 커져 케이스 간격을 60으로 되맞춤(Case 3 · 4 · 6 · 7 아래로), 케이스 프레임 5670 → 5994, 섹션 · 메뉴 보드 · 차수 보드 아래 끝을 함께 늘림: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4237-5587\n- Dropdown 8개: 손으로 정한 높이 32를 풀어 컴포넌트대로(라벨 숨김이라 38): https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5394 · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4234-7950 외 케이스 6개\n- 아이콘 13개 원본 24로 (가운데 그대로): Event 아이콘 https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5215 · Close https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4234-8276 외\n- Table Header 12개: 고정 높이를 풀어 컴포넌트대로 (33 그대로)\n- Module Table (TI · LI-INS-02-T): Header Cell 43 → 36, Cell 63 → 54, 표가 97 줄어 Pagination을 올리고 바탕 카드 높이 799 → 702, 표 안 번호 표시를 행에 맞춤: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5878 · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-16534\n\n**다시 본 마침 점검**\n- 7 (인스턴스 높이): 남은 것은 아래 Q4의 Filled Table Cell 148개뿐\n- 20 (번호 표시 맨 위): 13개 프레임 모두 통과\n- 11 · 16 (넘침 · 배치): Door Control Popup · 케이스 조각 · Module Table · Dropdown을 스크린샷으로 봄, 겹침 없음\n\n[질문 대기]\n| Q | 질문 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- |\n| Q4 | 내용 없이 바탕으로 쓰인 Filled Table Cell 148개를 어떻게 할까요? | 컴포넌트 없이 / 원본 높이로 / 그대로 | **컴포넌트 없이** | 컴포넌트 없이: 맞는 높이의 Variant가 없어(모두 56) 공통 3-2대로 컴포넌트를 쓰지 않는 요소로 보고 같은 모양의 그림으로 바꿔 작업 기록 「컴포넌트 없이 그린 요소」에 남김 (화면 모양은 그대로) · 원본 높이로: 모두 56으로 하고 카드 · 표를 다시 배치 (상태 요약 카드 8칸 · 시약 표가 크게 바뀜) · 그대로: 고치지 않고 마침 점검 7 예외로 작업 기록에 남김 |\n\n  Q4 위치: TI-INS-01-T 상태 요약 카드 https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-4170 · LI-INS-01-T https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-6557 · LI-INS-01-T/Case https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-16282 · TI-INS-02-T 시약 표 https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-9259 · LI-INS-02-T https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-16703\n\n[참고]\n- 화면이 바뀌었으니 UI팀에 알려 주세요 (Instrument는 UI 확정 뒤 5단계).\n\n규칙 점검: 3단계 공통 3-2 「높이는 건드리지 않음」 · 마침 점검 7 · 11 · 16 · 20 지킴 / 화면 나눠 그리기 안 함 - 고친 곳이 프레임마다 몇 개라 한 세션이 빠름\n작업 기준: basis 2026-12-01 15:25 · 작업규칙 CURECA 작업규칙 @수정본(2026-12-01 14:40) · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q4를 골라 주세요 (바탕으로 쓰인 Filled Table Cell 148개)",
-    "options": [
-      {
-        "label": "컴포넌트 없이 (추천)"
-      },
-      {
-        "label": "원본 높이로"
-      },
-      {
-        "label": "그대로"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-01T15:10:14+09:00",
@@ -57,6 +43,12 @@
       "by": "최고관리자",
       "q": "링크로 위치를 확인하신 뒤 Q2 · Q3을 골라 주세요 (번호 표시 맨 위 · 인스턴스 높이)",
       "text": "추천대로 진행"
+    },
+    {
+      "at": "2026-12-01T15:25:55+09:00",
+      "by": "최고관리자",
+      "q": "Q4를 골라 주세요 (바탕으로 쓰인 Filled Table Cell 148개)",
+      "text": "Q4: 컴포넌트 없이"
     }
   ],
   "raws": [
