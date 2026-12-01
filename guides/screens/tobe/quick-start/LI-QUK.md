@@ -61,7 +61,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 **2  Run 대상 Sample 수 영역**
 - 노출 항목
   - Total Sample : <span style="color:red">Trolley 또는 STAT Storage로 도킹된 Run 대상 Sample 수 (Sample 단위)</span>
-  - STAT Sample : <span style="color:red">Total Sample 중 STAT Storage로 넣은 STAT Sample 수</span>
+  - STAT Sample : <span style="color:red">Total Sample 중 STAT(응급) 상태인 Sample 수 (Total Sample에 포함됨)</span>
 - <span style="color:red">정책 참고 : POL-SMP-007, POL-SMP-008, POL-SMP-005</span>
 
 **3  Run 실행을 위해 필요한 Consumable 수량 기준 재고 상태 영역**
