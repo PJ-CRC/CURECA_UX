@@ -11,9 +11,13 @@
 #  - 원격에 release가 없으면(새 저장소) 예전 이력 없이 새로 시작한다
 #  - 순서: develop에 커밋 · 푸시한 코드로만 배포한다. -Publish는 ① 커밋 안 한 변경이 없고 ② VERSION이 배포 버전과 같고(커밋돼 있어야 함)
 #    ③ 지금 브랜치가 원격보다 앞서 있지 않을 때만 진행한다(아니면 멈춘다). -Publish 없이(압축만) 돌리면 VERSION을 고친다
-param([Parameter(Mandatory = $true)][string]$Version, [switch]$Publish, [string]$OutDir = '', [string]$Remote = '', [switch]$NoZip, [switch]$Zip)
+#  - -Demo(2026-12-01): 외부에 줄 체험판 압축만 만든다(dist\UX_AI_TEST_Workbench_Demo_v{버전}_Windows.zip · _Mac.zip). 배포 · VERSION은 건드리지 않는다
+#    깃 동기화 · 깃허브 연결 · 자동 업데이트 없음(git_remote.txt 빼고 workbench/demo.flag), PC별 설정 폴더도 따로(UX_AI_TEST_Workbench_Demo — 같은 PC의 실제 Workbench와 섞이지 않게)
+#    회사 · 사람 이름은 글자를 바꿔 넣고(CURECA → DEMO 등, 아래 $demoRep), 변경 이력 · 릴리즈 노트는 체험판 안내로. 최고관리자 계정은 -DemoUser · -DemoPw(기본 brex / 1234)
+param([Parameter(Mandatory = $true)][string]$Version, [switch]$Publish, [string]$OutDir = '', [string]$Remote = '', [switch]$NoZip, [switch]$Zip, [switch]$Demo, [string]$DemoUser = 'brex', [string]$DemoPw = '1234')
 $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "버전 형식: 0.1.0 (받은 값: $Version)" }
+if ($Demo -and $Publish) { throw '-Demo는 압축만 만듭니다. -Publish와 함께 쓰지 않습니다.' }
 $Src = Split-Path $PSScriptRoot -Parent
 if (-not $OutDir) { $OutDir = Join-Path $Src 'dist' }
 $Utf8 = New-Object Text.UTF8Encoding $false
@@ -33,7 +37,7 @@ if ($Publish) {
   if ($ahead -ne '0') { throw "$br 에 푸시하지 않은 커밋이 $ahead 개 있습니다. 먼저 푸시한 뒤 배포하세요." }
   Write-Host "  $br $(G -C $Src rev-parse --short HEAD) (원격과 같음)으로 배포합니다."
   $ErrorActionPreference = 'Stop'
-} else {
+} elseif (-not $Demo) {
   [IO.File]::WriteAllText((Join-Path $Src 'VERSION'), "$Version`n", $Utf8)
 }
 
@@ -56,6 +60,45 @@ $readme = [IO.File]::ReadAllText((Join-Path $Src 'README.md'), $Utf8) -replace '
 $override = @{ 'workbench\edit_requests.json' = $Utf8.GetBytes('{"version":1,"items":[]}'); 'README.md' = $Utf8.GetBytes($readme) }
 foreach ($rel in $list) { if (-not $override.ContainsKey($rel) -and -not (Test-Path -LiteralPath (Join-Path $Src $rel))) { throw "없는 파일: $rel" } }
 $macLaunch = $Utf8.GetBytes("{`n  `"version`": `"0.0.1`",`n  `"configurations`": [`n    {`n      `"name`": `"guide-sync`",`n      `"runtimeExecutable`": `"perl`",`n      `"runtimeArgs`": [`"guide_server_mac.pl`", `"8765`"],`n      `"port`": 8765`n    }`n  ]`n}`n")
+
+# ── 체험판(-Demo): 뺄 파일 · 바꿔 넣을 파일 · 글자 바꾸기 ──
+$demoRep = @()
+if ($Demo) {
+  foreach ($x in 'workbench\git_remote.txt', 'docs\Workbench_Setup_Other_PC.md') { [void]$list.Remove($x) }
+  $now = (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss') + '+09:00'
+  # 최고관리자 계정: 서버와 같은 PBKDF2-SHA256(100000회, 32바이트, base64) - 원문은 넣지 않는다
+  $salt = New-Object byte[] 16; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($salt)
+  $kdf = New-Object Security.Cryptography.Rfc2898DeriveBytes($Utf8.GetBytes($DemoPw), $salt, 100000, [Security.Cryptography.HashAlgorithmName]::SHA256)
+  $acct = [ordered]@{ id = $DemoUser; name = '최고관리자'; admin = $true; active = $true; createdAt = $now; createdBy = ''; salt = [Convert]::ToBase64String($salt); iter = 100000; hash = [Convert]::ToBase64String($kdf.GetBytes(32)); pwAt = $now; updatedAt = $now }
+  $override[".history\accounts\$DemoUser.json"] = $Utf8.GetBytes(($acct | ConvertTo-Json))
+  $override['workbench\demo.flag'] = $Utf8.GetBytes("체험판(tools\release.ps1 -Demo, $now): 깃 동기화 · 깃허브 연결 · 자동 업데이트를 하지 않는다`n")
+  $override['Common_UX_Changelog.md'] = $Utf8.GetBytes("# 변경 이력`n`n체험판에는 예전 변경 기록이 없습니다. 「변경 이력」 메뉴에 이 PC에서 한 작업이 쌓입니다.`n")
+  $override['RELEASE_NOTES.md'] = $Utf8.GetBytes("# Workbench 체험판 v$Version`n`n기능을 둘러보기 위한 체험판입니다.`n`n- 작업 이력은 이 PC에만 저장합니다(깃 공유 없음).`n- 자동 업데이트가 없습니다. 새 체험판은 새 압축으로 받습니다.`n- 처음 로그인: 아이디 $DemoUser (비밀번호는 받은 안내 참고). 로그인 뒤 「내 정보」에서 비밀번호를 바꿀 수 있습니다.`n")
+  $override['README.md'] = $Utf8.GetBytes("# Figma AI Run · Workbench 체험판 v$Version`n`nFigma 파일을 프로젝트 단위로 다루는 Workbench(수정 요청 · Claude 반영 · 캡처 · 작업 이력 · UX 문서 · 프로토타입)의 체험판입니다.`n`n## 시작하기`n`n1. 압축을 풀고 윈도우는 ``Figma AI Run.bat``, 맥은 ``Figma AI Run.app``을 실행합니다.`n2. 열린 브라우저에서 로그인합니다(아이디 $DemoUser).`n3. 「시작 안내」 1 ~ 5단계(이름 · Figma 설치 · 작업할 Figma 링크 · Figma 연결 · Claude 연결)를 따라 합니다.`n`n## 체험판에서 다른 점`n`n- 작업 이력은 이 PC에만 저장합니다(깃허브 공유 · 연결 없음).`n- 자동 업데이트가 없습니다.`n- 실제로 Figma를 고치려면 본인 Figma 계정(작업 파일 편집 권한)과 Claude Code(Claude 계정)가 필요합니다.`n")
+  # 예시 데이터(가상 제품 ParkOps - UX 문서 · 변경 이력 · 사용량 · 회의록 · 프로토타입): tools\demo_seed\files\ 아래를 설치 폴더 같은 경로로(만드는 법 tools\demo_seed\make.js)
+  #  만들 때마다 날짜를 오늘 기준으로 다시 잡는다(node: PATH, 없으면 Workbench가 깐 것)
+  $nodeExe = (Get-Command node -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+  if (-not $nodeExe) { $nodeExe = Get-ChildItem (Join-Path $env:LOCALAPPDATA 'UX_AI_TEST_Workbench\node') -Recurse -Filter node.exe -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName }
+  if (-not $nodeExe) { throw '예시 데이터를 만들 node를 찾지 못했습니다.' }
+  & $nodeExe (Join-Path $Src 'tools\demo_seed\make.js') | Out-Null
+  if ($LASTEXITCODE) { throw '예시 데이터 만들기(tools\demo_seed\make.js)가 실패했습니다.' }
+  $seed = Join-Path $Src 'tools\demo_seed\files'
+  if (Test-Path $seed) { Get-ChildItem -LiteralPath $seed -Recurse -File -Force | ForEach-Object { $override[$_.FullName.Substring($seed.Length + 1)] = [IO.File]::ReadAllBytes($_.FullName) } }
+  foreach ($k in @($override.Keys)) { if (-not $list.Contains($k)) { $list.Add($k) } }
+  # 글자 바꾸기(순서대로): 회사 저장소 · 팀 · 사람 이름, PC별 설정 폴더 이름
+  $demoRep = @(@('PJ-CRC/CURECA_UX', 'example-org/DEMO_UX'), @('PJ-CRC', 'example-org'), @('sh94-hub', 'example-user'), @('CURECA', 'DEMO'), @('STAgora', 'SAMPLE'), @('서보경', '작업자'), @('UX_AI_TEST_Workbench', 'UX_AI_TEST_Workbench_Demo'))
+}
+$strict = New-Object Text.UTF8Encoding($false, $true)
+# 체험판 글자 바꾸기: 글 파일(UTF-8로 읽히는 것)만, BOM은 그대로
+function Demo-Bytes($rel, [byte[]]$b) {
+  if (-not $demoRep.Count -or $rel -notmatch '\.(md|html?|js|css|ps1|sh|pl|bat|command|json|txt|gs|plist|csv|ya?ml)$') { return $b }
+  $bom = $b.Length -ge 3 -and $b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF
+  try { $t = $strict.GetString($b, $(if ($bom) { 3 } else { 0 }), $b.Length - $(if ($bom) { 3 } else { 0 })) } catch { return $b }
+  $o = $t; foreach ($p in $demoRep) { $o = $o.Replace($p[0], $p[1]) }
+  if ($o -ceq $t) { return $b }
+  $nb = $Utf8.GetBytes($o); if ($bom) { $nb = [byte[]](0xEF, 0xBB, 0xBF) + $nb }
+  return [byte[]]$nb
+}
 function Is-Exec($rel) { $r = $rel -replace '\\', '/'; return ($r -like '*.command' -or $r -like '*.pl' -or $r -like '*.sh' -or $r -like '*/Contents/MacOS/*') }
 
 # ── release 브랜치에 올리기 ──
@@ -97,12 +140,12 @@ if ($Publish) {
 }
 
 # ── 설치용 압축 (윈도우 · 맥) ──
-if ($NoZip -or ($Publish -and -not $Zip)) { Write-Host '  설치 압축은 만들지 않았습니다(필요하면 -Zip).'; return }
+if (-not $Demo -and ($NoZip -or ($Publish -and -not $Zip))) { Write-Host '  설치 압축은 만들지 않았습니다(필요하면 -Zip).'; return }
 if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Force $OutDir | Out-Null }
-$top = 'UX_AI_TEST_Workbench'
+$top = 'UX_AI_TEST_Workbench'; $tag = ''; if ($Demo) { $top = 'UX_AI_TEST_Workbench_Demo'; $tag = '_Demo' }
 foreach ($os in 'Windows', 'Mac') {
   $mac = $os -eq 'Mac'
-  $zipFile = Join-Path $OutDir "UX_AI_TEST_Workbench_v${Version}_$os.zip"
+  $zipFile = Join-Path $OutDir "UX_AI_TEST_Workbench${tag}_v${Version}_$os.zip"
   $items = @($list | Where-Object { -not ($mac -and ($_ -like '*.bat' -or $_ -like '*.ps1')) })
   $extra = @{}
   if ($mac) { $extra['.claude\launch.json'] = $macLaunch }
@@ -115,9 +158,10 @@ foreach ($os in 'Windows', 'Mac') {
     $e = $za.CreateEntry($top + '/' + ($rel -replace '\\', '/'), [IO.Compression.CompressionLevel]::Optimal)
     $e.LastWriteTime = Get-Date
     $out = $e.Open()
-    if ($extra.ContainsKey($rel)) { $b = $extra[$rel]; $out.Write($b, 0, $b.Length) }
-    elseif ($override.ContainsKey($rel)) { $b = $override[$rel]; $out.Write($b, 0, $b.Length) }
-    else { $in = [IO.File]::OpenRead((Join-Path $Src $rel)); $in.CopyTo($out); $in.Dispose() }
+    if ($extra.ContainsKey($rel)) { $b = $extra[$rel] }
+    elseif ($override.ContainsKey($rel)) { $b = $override[$rel] }
+    else { $b = [IO.File]::ReadAllBytes((Join-Path $Src $rel)) }
+    $b = Demo-Bytes $rel $b; $out.Write($b, 0, $b.Length)
     $out.Dispose()
   }
   $za.Dispose(); $fs.Dispose()

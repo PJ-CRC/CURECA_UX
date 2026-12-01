@@ -1,0 +1,33 @@
+{
+  "id": "화면정의서_ParkOps-화면-정의서",
+  "kind": "spec",
+  "title": "ParkOps 화면 정의서",
+  "summary": "기본 템플릿으로 시작한 화면 정의서. 개요(구성 · 상태) · 메뉴 템플릿 · 화면 템플릿(디스크립션 · 케이스 · 변경 확인 · 질문 대기 · 반영 대기). 화면마다 템플릿을 복사해 더합니다.",
+  "link": "",
+  "fileKey": "",
+  "fileName": "",
+  "scope": "체험판 예시",
+  "frames": 0,
+  "sources": [],
+  "by": "최고관리자",
+  "request": "기본 템플릿으로 시작",
+  "jobId": "",
+  "team": "cureca",
+  "createdAt": "2026-12-01T17:06:28+09:00",
+  "updatedAt": "2026-12-01T17:06:28+09:00",
+  "format": "files",
+  "filesDir": "",
+  "folderList": true,
+  "files": [
+    "1. 화면 정의서 개요.md",
+    "2. 메뉴 템플릿.md",
+    "3. 화면 템플릿.md",
+    "PK-LGN-01 로그인.md",
+    "PK-DSH-01 주차 현황.md",
+    "PK-DSH-01-P 차량 상세.md"
+  ],
+  "fromTemplate": {
+    "kind": "spec",
+    "at": "2026-12-01T17:06:28+09:00"
+  }
+}

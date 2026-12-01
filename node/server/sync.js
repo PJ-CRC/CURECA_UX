@@ -113,8 +113,9 @@ async function pullMerge(id) {
 }
 
 async function syncOnce() {
-  if (!hasGit()) done(false, C.isMac ? 'git(개발자 도구)이 설치돼 있지 않아 이 PC에만 저장합니다.' : 'git이 설치돼 있지 않아 이 PC에만 저장합니다.', true);
   for (const d of [H(), path.join(H(), 'entries'), path.join(H(), 'shots')]) fs.mkdirSync(d, { recursive: true });
+  if (C.demo) done(true, '체험판: 작업 이력을 이 PC에만 저장합니다(공유하지 않음).', true);   // C.demo: workbench/demo.flag
+  if (!hasGit()) done(false, C.isMac ? 'git(개발자 도구)이 설치돼 있지 않아 이 PC에만 저장합니다.' : 'git이 설치돼 있지 않아 이 PC에만 저장합니다.', true);
   let url = String(core.readText(path.join(WB(), 'git_remote.txt')) || '').trim();
   if (!url) { const o = await git(['remote', 'get-url', 'origin'], { cwd: C.root }); url = o.code ? '' : o.out.trim(); }
   if (!url) done(false, '공유할 깃 저장소 주소가 없어 이 PC에만 저장합니다. (workbench/git_remote.txt)', true);

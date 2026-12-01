@@ -67,3 +67,6 @@ workbench/.agent_ctx.json
 workbench/dev.flag
 workbench/.agent_win.json
 workbench/.chat_usage.json
+
+# 체험판 예시 데이터(release.ps1 -Demo가 만들 때마다 다시 만듦)
+tools/demo_seed/files/

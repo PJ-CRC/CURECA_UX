@@ -1,0 +1,5 @@
+﻿분류,레벨,대상,코드명,UI 표기 (영문),UI 표기 (한글),설명,근거
+주차면,1,주차면,EMPTY,Empty,빈 자리,차가 없음,POL-PRK-001
+주차면,1,주차면,PARKED,Parked,주차 중,차가 있고 정산 전,POL-PRK-001
+주차면,1,주차면,RESERVED,Reserved,예약,예약 시각 30분 전부터,POL-PRK-001
+주차면,1,주차면,BLOCKED,Blocked,사용 중지,점검 · 공사로 막음,POL-PRK-001

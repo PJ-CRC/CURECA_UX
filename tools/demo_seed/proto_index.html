@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParkOps 주차 현황 · 프로토타입 (체험판 예시)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 체험판 예시 프로토타입: 가상 제품 ParkOps(1440 × 900). 화면 = PK-LGN-01 · PK-DSH-01 · PK-DSH-01-P(팝업) */
+html,body{margin:0;background:#1f232a}
+body{font-family:Pretendard,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;color:#1b2230}
+#fit{position:relative;width:1440px;height:900px;transform-origin:0 0}
+#app{position:absolute;inset:0;overflow:hidden;background:#f3f5f9}
+button{font:inherit;cursor:pointer}
+.scr{position:absolute;inset:0;display:none}
+.scr.on{display:block}
+/* 로그인 */
+#s-login{background:linear-gradient(135deg,#0f3d63,#14608f)}
+.lg{position:absolute;left:50%;top:50%;width:400px;transform:translate(-50%,-50%);background:#fff;border-radius:16px;padding:40px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:#0f3d63}
+.logo i{width:34px;height:34px;border-radius:9px;background:#14608f;color:#fff;font-style:normal;display:grid;place-items:center;font-size:18px}
+.lg p{margin:8px 0 28px;color:#6b7686;font-size:14px}
+.lg label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+.lg input{width:100%;box-sizing:border-box;height:46px;border:1px solid #d5dbe4;border-radius:8px;padding:0 14px;font:inherit;font-size:15px}
+.lg input:focus{outline:2px solid #14608f;border-color:transparent}
+.pri{background:#14608f;color:#fff;border:0;border-radius:8px;height:48px;font-weight:700;font-size:15px}
+.pri:disabled{background:#b8c3d1;cursor:default}
+.lg .pri{width:100%;margin-top:26px}
+.err{color:#c62f2f;font-size:13px;margin-top:10px;min-height:18px}
+/* 대시보드 */
+.top{height:64px;background:#fff;border-bottom:1px solid #e3e7ee;display:flex;align-items:center;padding:0 28px;gap:28px}
+.top .logo{font-size:18px}.top .logo i{width:28px;height:28px;font-size:15px}
+.top nav{display:flex;gap:6px}
+.top nav span{padding:8px 14px;border-radius:8px;font-size:14px;color:#5b6676}
+.top nav span.on{background:#e8f1f8;color:#14608f;font-weight:700}
+.top .me{margin-left:auto;font-size:13px;color:#5b6676}
+.body{padding:28px 32px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:#6b7686;font-size:14px;margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:24px}
+.card{background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:20px 22px}
+.card .k{font-size:13px;color:#6b7686;font-weight:600}
+.card .v{font-size:34px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+.card .d{font-size:12.5px;color:#8a94a3;margin-top:4px}
+.bar{height:8px;border-radius:99px;background:#e8edf3;margin-top:12px;overflow:hidden}.bar b{display:block;height:100%;background:#14608f;border-radius:99px}
+.tbl{background:#fff;border:1px solid #e3e7ee;border-radius:12px;overflow:hidden}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{background:#f6f8fb;text-align:left;font-size:12.5px;color:#5b6676;padding:12px 18px;font-weight:700}
+.tbl td{padding:13px 18px;border-top:1px solid #eef1f5;font-variant-numeric:tabular-nums}
+.plate{color:#14608f;font-weight:700;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
+.st{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.st.parked{background:#e3effa;color:#14608f}.st.empty{background:#e6f5ec;color:#22834a}.st.blocked{background:#eceef2;color:#6b7686}.st.pending{background:#fdf0dc;color:#a45b00}
+/* 팝업 */
+.dim{position:absolute;inset:0;background:rgba(15,23,35,.55)}
+.pop{position:absolute;left:50%;top:50%;width:560px;transform:translate(-50%,-50%);background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.pop .hd{display:flex;align-items:center;padding:20px 24px;border-bottom:1px solid #eef1f5}
+.pop .hd b{font-size:18px}.pop .x{margin-left:auto;border:0;background:none;font-size:22px;color:#6b7686}
+.pop dl{display:grid;grid-template-columns:140px 1fr;margin:0;padding:18px 24px;row-gap:12px;font-size:15px}
+.pop dt{color:#6b7686}.pop dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.fee{margin:0 24px;padding:14px 16px;border-radius:10px;background:#f3f7fb;font-size:13px;color:#4c5869}
+.pop .ft{display:flex;justify-content:flex-end;gap:8px;padding:18px 24px}
+.sec{height:44px;padding:0 18px;border:1px solid #d5dbe4;border-radius:8px;background:#fff;font-weight:600}
+.pop .pri{height:44px;padding:0 20px}
+.cf{width:420px;text-align:center;padding:28px 28px 22px}
+.cf b{display:block;font-size:18px;margin-bottom:6px}.cf p{margin:0 0 20px;color:#6b7686;font-size:14px}
+.cf .ft{justify-content:center;padding:0}
+.toast{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);background:#1b2230;color:#fff;padding:12px 20px;border-radius:10px;font-size:14px}
+.hint{position:fixed;right:12px;bottom:12px;background:#14171c;color:#cfd5de;font:12.5px/1.5 Pretendard,sans-serif;padding:10px 12px;border-radius:10px;max-width:260px}
+</style>
+</head>
+<body>
+<div id="fit"><div id="app">
+  <!-- PK-LGN-01 로그인 -->
+  <section class="scr" id="s-login" data-id="10:100">
+    <form class="lg" id="lgForm" autocomplete="off">
+      <div class="logo"><i>P</i>ParkOps</div>
+      <p>주차 관리 콘솔에 로그인하세요.</p>
+      <label for="uid">아이디</label><input id="uid" placeholder="예) admin">
+      <label for="upw">비밀번호</label><input id="upw" type="password" placeholder="아무 글자나 넣어도 됩니다">
+      <button class="pri" id="lgBtn" disabled>Log in</button>
+      <div class="err" id="lgErr"></div>
+    </form>
+  </section>
+  <!-- PK-DSH-01 주차 현황 -->
+  <section class="scr" id="s-dash" data-id="20:200">
+    <div class="top"><div class="logo"><i>P</i>ParkOps</div><nav><span class="on">주차 현황</span><span>정산</span><span>설정</span></nav><span class="me">강남 1주차장 · 관리자</span></div>
+    <div class="body">
+      <h1>주차 현황</h1><p class="sub">강남 1주차장 · 전체 120면 · 방금 갱신</p>
+      <div class="cards">
+        <div class="card"><div class="k">이용률</div><div class="v" id="occ">-</div><div class="bar"><b id="occBar"></b></div></div>
+        <div class="card"><div class="k">빈 자리</div><div class="v" id="empty">-</div><div class="d">예약 제외</div></div>
+        <div class="card"><div class="k">정산 대기</div><div class="v" id="pend">-</div><div class="d">출차 뒤 요금을 내지 않은 건</div></div>
+      </div>
+      <div class="tbl"><table><thead><tr><th>주차면</th><th>차량 번호</th><th>상태</th><th>입차 시각</th><th>주차 시간</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+  </section>
+  <div id="pop"></div>
+</div></div>
+<div class="hint">체험판 예시 프로토타입입니다. 로그인 → 주차 현황 → 차량 번호를 눌러 보세요.</div>
+<script>
+var W = 1440, H = 900;
+function fit(){ var s = Math.min(1, window.innerWidth / W); var f = document.getElementById('fit'); f.style.transform = 'scale(' + s + ')'; document.body.style.height = (H * s) + 'px'; }
+window.addEventListener('resize', fit); fit();
+var $ = function(id){ return document.getElementById(id); };
+/* 데이터(가상): 주차면 · 차량 · 상태(기준데이터 status-values) */
+/* 입차 시각은 지금 기준 몇 분 전(열 때마다 지금 시각으로 보인다) */
+var NOW = new Date();
+var SP = [
+  ['A-01', '12가 3456', 'parked', 78], ['A-02', '', 'empty', 0], ['A-03', '34나 7788', 'parked', 23],
+  ['A-04', '56다 1020', 'pending', 235], ['B-01', '', 'blocked', 0], ['B-02', '78라 4411', 'parked', 302]
+];
+var LBL = { parked: '주차 중', empty: '빈 자리', blocked: '사용 중지', pending: '정산 대기' };
+function mins(m){ return m; }
+function p2(x){ return (x < 10 ? '0' : '') + x; }
+function inAt(m, full){ var d = new Date(NOW.getTime() - m * 60000); return (full ? d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' : '') + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+function dur(m){ return Math.floor(m / 60) + '시간 ' + (m % 60) + '분'; }
+/* POL-FEE-001 v1.1: 처음 30분 무료, 이후 10분마다 1,000원 */
+function fee(m){ return m <= 30 ? 0 : Math.ceil((m - 30) / 10) * 1000; }
+function draw(){
+  var total = 120, parked = 86 + SP.filter(function(s){ return s[2] === 'parked'; }).length, empty = total - parked - 3;
+  $('occ').textContent = Math.round(parked / total * 100) + '%'; $('occBar').style.width = Math.round(parked / total * 100) + '%';
+  $('empty').textContent = empty + '면'; $('pend').textContent = SP.filter(function(s){ return s[2] === 'pending'; }).length + '건';
+  $('rows').innerHTML = SP.map(function(s, i){
+    var m = s[3] ? mins(s[3]) : 0;
+    return '<tr><td>' + s[0] + '</td><td>' + (s[1] ? '<button class="plate" data-i="' + i + '">' + s[1] + '</button>' : '-') + '</td><td><span class="st ' + s[2] + '">' + LBL[s[2]] + '</span></td><td>' + (s[3] ? inAt(s[3]) : '-') + '</td><td>' + (s[3] ? dur(m) : '-') + '</td></tr>';
+  }).join('');
+}
+var cur = '';
+function tell(id){ try { history.replaceState(null, '', '#s=' + id.replace(':', '-')); } catch (e) {} try { parent.postMessage({ type: 'proto-screen', nodeId: id, width: W, height: H }, '*'); } catch (e) {} }
+function show(id, i){
+  cur = id;
+  $('s-login').classList.toggle('on', id === '10:100');
+  $('s-dash').classList.toggle('on', id !== '10:100');
+  $('pop').innerHTML = '';
+  if (id !== '10:100') draw();
+  if (id === '30:300') detail(i == null ? 0 : i);
+  tell(id);
+}
+function detail(i){
+  var s = SP[i], m = mins(s[3]), f = fee(m);
+  $('pop').innerHTML = '<div class="dim" data-close></div><div class="pop" role="dialog" aria-label="차량 상세"><div class="hd"><b>차량 상세 · ' + s[1] + '</b><button class="x" data-close aria-label="닫기">×</button></div>' +
+    '<dl><dt>주차면</dt><dd>' + s[0] + '</dd><dt>입차 시각</dt><dd>' + inAt(s[3], true) + '</dd><dt>주차 시간</dt><dd>' + dur(m) + '</dd><dt>지금 요금</dt><dd>' + f.toLocaleString() + '원</dd></dl>' +
+    '<div class="fee">First 30 min free · 이후 10분마다 1,000원 (POL-FEE-001)</div>' +
+    '<div class="ft"><button class="sec" data-close>닫기</button><button class="pri" data-out="' + i + '">출차 처리</button></div></div>';
+}
+function confirmOut(i){
+  var box = document.createElement('div'); box.innerHTML = '<div class="dim"></div><div class="pop cf"><b>Check out this vehicle?</b><p>The fee will be charged now.</p><div class="ft"><button class="sec" data-cancel>Cancel</button><button class="pri" data-ok="' + i + '">Check Out</button></div></div>';
+  $('pop').appendChild(box);
+}
+$('lgForm').addEventListener('input', function(){ $('lgBtn').disabled = !($('uid').value.trim() && $('upw').value); $('lgErr').textContent = ''; });
+$('lgForm').addEventListener('submit', function(e){ e.preventDefault(); show('20:200'); });
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if (t.closest('.plate')) { show('30:300', +t.closest('.plate').dataset.i); return; }
+  if (t.closest('[data-close]')) { show('20:200'); return; }
+  if (t.closest('[data-out]')) { confirmOut(+t.closest('[data-out]').dataset.out); return; }
+  if (t.closest('[data-cancel]')) { var c = $('pop').lastChild; if (c) c.remove(); return; }
+  if (t.closest('[data-ok]')) {
+    var i = +t.closest('[data-ok]').dataset.ok; SP[i] = [SP[i][0], '', 'empty', 0];
+    show('20:200'); var to = document.createElement('div'); to.className = 'toast'; to.textContent = '출차 처리했습니다.'; $('app').appendChild(to); setTimeout(function(){ to.remove(); }, 1800);
+  }
+});
+var hm = /s=(\d+-\d+)/.exec(location.hash);
+show(hm ? hm[1].replace('-', ':') : '10:100');
+</script>
+</body>
+</html>

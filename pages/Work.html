@@ -446,10 +446,11 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   var TABS = [
     { k: 'schedule', label: '일정', about: '' },
     { k: 'weekly', label: '주간 진행 현황', about: '' },
-    { k: 'backlog', label: '화면설계서 작업대기', about: '화면설계서의 반영 대기 목록 중 아직 화면에 반영하지 않은 것을 메뉴 · 화면별로 봅니다.' },
     { k: 'minutes', label: '회의록', about: '회의록을 봅니다.' },
     { k: 'decisions', label: '논의 대상', about: '정책 · 화면에서 정해야 할 것을 한 리스트로 봅니다(규칙 저장소 discussions/).' },
-    { k: 'worklogs', label: '작업 기록', about: '화면설계 작업의 단계(1 ~ 5단계) 진행과 이어서 작업할 곳을 봅니다(규칙 저장소 work-logs/).' }
+    { k: 'worklogs', label: '작업 기록', about: '화면설계 작업의 단계(1 ~ 5단계) 진행과 이어서 작업할 곳을 봅니다(규칙 저장소 work-logs/).' },
+    // 화면설계서 작업대기는 맨 끝(2026-12-01, 작업 기록 옆)
+    { k: 'backlog', label: '화면설계서 작업대기', about: '화면설계서의 반영 대기 목록 중 아직 화면에 반영하지 않은 것을 메뉴 · 화면별로 봅니다.' }
   ];
   $('tabs').innerHTML = TABS.map(function(t, i){
     return '<button type="button" role="tab" id="tab-' + t.k + '" data-tab="' + t.k + '" aria-controls="panel-' + t.k + '" aria-selected="' + (i ? 'false' : 'true') + '"' + (i ? ' tabindex="-1"' : '') + '>' + esc(t.label) + '<span class="cnt" id="cnt-' + t.k + '"></span></button>';
