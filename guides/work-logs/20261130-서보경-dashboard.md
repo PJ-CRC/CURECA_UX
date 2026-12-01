@@ -64,10 +64,12 @@ started: 2026-11-30
 
 ### 영향 화면
 
+| 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
+| --- | --- | --- | --- | --- | --- |
 | Run Preparation Popup (LI-RUN-P) · Run 단계 화면 (LI-RUN-01) | 정다예 | 디스크립션 변경 | 요건 1 · Q1 답 ([Run] · [Quick Start]는 Dashboard에 없고 LNB 하단에만 있음) | 2단계 (Q1 답으로 찾음) | 완료 때 만듦 |
-
 | Instrument Overview Tab (TI-INS-01-T · LI-INS-01-T) | 최고관리자 | 디스크립션 변경 | DS-0032 (Event 한 건 표시는 Error 최신 우선) | 4단계 정책 (POL-EVT-001 규칙 6) | 완료 때 만듦 |
 | Dashboard(All) (TI-ADS) | 각 화면 작성자 | 디스크립션 변경 | DS-0033 (Orders는 검체 수) | 4단계 정책 (POL-SMP-009) | 완료 때 만듦 |
+
 - 1단계: 글자 · Common UX 번호 · 호출 관계로 찾은 다른 메뉴 화면 없음
 - 2단계: LI-RUN-P 경로 `LNB > Run / Dashboard > Run`, LI-RUN-01 #0 진입 방법 `Dashboard > [Run] 버튼 선택 시 진입`이 Q1 답과 다름 (Run 작업 `20261130-정다예-run.md` 진행 중이라 완료 때 반영 대기로 알림)
 
