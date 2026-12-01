@@ -23,13 +23,13 @@ started: 2026-12-01
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-12-01 | 요청자 확인 (2026-12-01) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5번 답 일부 반영(요청자 확인 2 · 3 · 5), 요청자 확인 9 ~ 12를 다시 물음(Workbench R005 보류), 답 기다림 (다시 읽을 곳: `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "요청자 확인" · "대상 화면의 반영 대기 항목")
+이어서 작업할 곳: 2단계 · 처음부터 (1단계 요청자 확인 2026-12-01 끝남)
 
 ## 요청
 
@@ -76,6 +76,8 @@ started: 2026-12-01
 | 2 | 5. 대상 화면에서 찾은 고칠 점: `Completed 1532` → `Completed 1,532` (다른 수량은 천 단위 쉼표) | TI-TMG-02 · LI-TMG-02 Batch 카드 · Case 1-1 | 3단계 | |
 | 3 | 5. 대상 화면에서 찾은 고칠 점: `D.A.PC` → `D.A PC` (용어집 표준어, D.A.PC는 쓰지 않는 말) | TI-TMG-02 · LI-TMG-02 #3-1 End Date/Time | 3단계 | |
 | 4 | 5. 대상 화면에서 찾은 고칠 점: Case 1-1 "장비가 Ready상태가 될 때까지 노출 이후 해당 페이지에서 사라짐"과 #3 · Case 4 "다음 Running 시작 시 초기화"가 다름 (반영 대기 LI-TMG-02-R04 · TI-TMG-02-R06과 같은 것, 요청자 확인 5의 답으로 고침) | TI-TMG-02 · LI-TMG-02 #3 · Case 1-1 · Case 4 | 3단계 | |
+| 5 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: #1 Initializing · Stopping · Paused 때 화면 (안: Initializing = Not Initialized / Ready와 같음, Stopping = Run Stop 시점 수치에서 멈춤, Paused = Partial Running / Error와 같음) | TI-TMG-02-R05 · LI-TMG-02-R03, #1 | 2단계 (정책 · 상태값으로 근거 찾음, 없으면 3단계 질문 대기) | |
+| 6 | 4. 요청과 기존 자료가 맞지 않는 곳: `policy/policy-backlog.md` 14 · POL-SMP-004 규칙 4는 Completed · Failed · Not Tested · Partially Completed · Stopped를 "검사 배치 완료 상태"라 부르나, 요청자는 검체 상태값이고 배치 완료는 End Date/Time으로 판단한다고 답함 (요청자 확인 9) | TI-TMG-02 · LI-TMG-02 #2-2 · #3-1 · #3-2 | 2단계 (정책 대조, 정책서 표현이 다르면 논의 대상) | |
 
 - Module · Unit 이름 대조(케이스 3 순서 6): 단계 이름 Sample Preparation · Nucleic Acid Extraction · PCR Setup · Plate Sealing · PCR은 `glossary/modules.csv` 검사 단계와 같음. 다른 Module · Unit 이름 없음
 
@@ -91,11 +93,11 @@ started: 2026-12-01
 | 2 케이스 참조 (케이스 프레임 이름) | Test Status (TI-TMG-02) | TI-TMG-02-R01 | 1·3 케이스 참조가 "LI-TMG-02/Case" | TI-TMG-02/Case | 반영 (2026-12-01) |
 | 3 Batch 카드 유지 시점 (항목으로 꺼내 물음) | Test Status (LI-TMG-02) | LI-TMG-02-R04 | 3 Batch 카드 유지·초기화 시점이 모호함 | 모든 Batch가 끝나 장비가 Ready가 된 뒤에도 카드를 남겨 두고, 다음 Running이 시작될 때 지운 뒤 새로 쌓음 (Case 4와 같음, Case 1-1 "Ready가 되면 사라짐" 글을 고침) | 반영 · 안 1 (2026-12-01) |
 | 3 Batch 카드 유지 시점 (항목으로 꺼내 물음) | Test Status (TI-TMG-02) | TI-TMG-02-R06 | 3 "Ready 상태 도달 전까지 카드 누적"과 "다음 Running 시작 시 초기화"가 함께 있어 Ready 뒤 카드가 남는지 모호함 (Case 4) | 모든 Batch가 끝나 장비가 Ready가 된 뒤에도 카드를 남겨 두고, 다음 Running이 시작될 때 지운 뒤 새로 쌓음 (Case 4와 같음, Case 1-1 "Ready가 되면 사라짐" 글을 고침) | 반영 · 안 1 (2026-12-01) |
-| 4 Progress 표기 (항목으로 꺼내 물음) | Test Status (LI-TMG-02) | LI-TMG-02-R05 | 2-2 "Progress>Total", 3-2 "Progress/Total" 표기 다름 | 하나로 (안: 요청자 확인 6) | |
-| 4 Progress 표기 (항목으로 꺼내 물음) | Test Status (TI-TMG-02) | TI-TMG-02-R08 | 2-2 "Progress>Total", 3-2 "Progress/Total" 표기 다름 | 하나로 (안: 요청자 확인 6) | |
-| 5 정책 반영 대기 14 (`policy/policy-backlog.md` 14) | Test Status (TI-TMG-02) | TI-TMG-02-R07 | 2-2·3-2에 Completed, Failed, Not Tested (Product 수량) 표시. 검사 배치 완료 상태값은 화면에 없음 | 반영 대기 14대로 배치 완료 상태는 넣지 않음 (지금 화면과 같음) | |
-| 6 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Status (LI-TMG-02) | LI-TMG-02-R03 | 1 상태별 동작에 Initializing, Stopping, Paused 없음 | 장비 통합 상태값 전체 기준으로 정함 | |
-| 6 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Status (TI-TMG-02) | TI-TMG-02-R05 | 1 상태별 동작에 Not Initialized / Ready, Running, Partial Running / Error만 있음 (Initializing, Stopping, Paused 없음) | 장비 통합 상태값 전체 기준으로 정함 | |
+| 4 Progress 표기 (항목으로 꺼내 물음) | Test Status (LI-TMG-02) | LI-TMG-02-R05 | 2-2 "Progress>Total", 3-2 "Progress/Total" 표기 다름 | #2-2 · #3-2 같은 글: Progress (Processed / Total) 항목 아래 Processed (검사가 종료된 Product 수량) · Total (검사 대상 Product 수량) · STAT (Total 가운데 응급 상태 Product 수량, Total 뒤 괄호) 하위 줄로 정리 (2026-12-01 서보경 답: 같은 내용이라 같게, 보기 좋게 정리) | 반영 · 안 1 (2026-12-01) |
+| 4 Progress 표기 (항목으로 꺼내 물음) | Test Status (TI-TMG-02) | TI-TMG-02-R08 | 2-2 "Progress>Total", 3-2 "Progress/Total" 표기 다름 | #2-2 · #3-2 같은 글: Progress (Processed / Total) 항목 아래 Processed (검사가 종료된 Product 수량) · Total (검사 대상 Product 수량) · STAT (Total 가운데 응급 상태 Product 수량, Total 뒤 괄호) 하위 줄로 정리 (2026-12-01 서보경 답: 같은 내용이라 같게, 보기 좋게 정리) | 반영 · 안 1 (2026-12-01) |
+| 5 정책 반영 대기 14 (`policy/policy-backlog.md` 14) | Test Status (TI-TMG-02) | TI-TMG-02-R07 | 2-2·3-2에 Completed, Failed, Not Tested (Product 수량) 표시. 검사 배치 완료 상태값은 화면에 없음 | 배치 상태값을 넣지 않음. Completed · Failed · Not Tested 등은 검체(Product) 상태값이고, 배치 완료는 End Date/Time(날짜)으로 판단 (2026-12-01 서보경 답) | 반영 (2026-12-01) |
+| 6 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Status (LI-TMG-02) | LI-TMG-02-R03 | 1 상태별 동작에 Initializing, Stopping, Paused 없음 | #1에 줄 더함: Initializing - Not Initialized / Ready와 같음 / Stopping - Run Stop 시점 수치에서 멈춤 / Paused - Partial Running / Error와 같음 (2026-12-01 서보경 답 안대로, 2단계 정책 확인 · 근거 없으면 질문 대기) | 반영 (2026-12-01) |
+| 6 무엇으로 바꿀지 아직 정해지지 않은 항목 | Test Status (TI-TMG-02) | TI-TMG-02-R05 | 1 상태별 동작에 Not Initialized / Ready, Running, Partial Running / Error만 있음 (Initializing, Stopping, Paused 없음) | #1에 줄 더함: Initializing - Not Initialized / Ready와 같음 / Stopping - Run Stop 시점 수치에서 멈춤 / Paused - Partial Running / Error와 같음 (2026-12-01 서보경 답 안대로, 2단계 정책 확인 · 근거 없으면 질문 대기) | 반영 (2026-12-01) |
 
 ## 근거
 
@@ -127,10 +129,10 @@ started: 2026-12-01
 | 6 | 2026-12-01 | 1단계 · 절차 5 (질문 6, 묶음 4 항목) | Progress 하위 항목 표기 | LI-TMG-02-R05 · TI-TMG-02-R08, #2-2 · #3-2 | | 예시 다시 정리 요청 → 요청자 확인 10으로 다시 물음 (2026-12-01) |
 | 7 | 2026-12-01 | 1단계 · 절차 5 (질문 6, 묶음 6) | 정해지지 않은 항목(상태별 동작) 반영할지 | LI-TMG-02-R03 · TI-TMG-02-R05 | | 설명 요청 → 요청자 확인 11로 다시 물음 (2026-12-01) |
 | 8 | 2026-12-01 | 1단계 · 절차 5 (질문 7) | 요건 목록 · 흐름대로 진행하고 2단계로 넘어갈지 | 요건 1 | | 추가 답변 받고 확인 → 요청자 확인 12로 다시 물음 (2026-12-01) |
-| 9 | 2026-12-01 | 1단계 · 절차 5 (질문 6, 묶음 5 다시) | 배치 완료 상태값을 Test Status에 넣지 않는 정책(넣자는 것이 아님) 반영할지 | TI-TMG-02-R07 | | |
-| 10 | 2026-12-01 | 1단계 · 절차 5 (질문 6, 묶음 4 항목 다시) | Progress 하위 항목 표기: 안 1 `Progress (Processed / Total)` 아래 Processed · Total · STAT / 안 2 `>`로 맞춤 | LI-TMG-02-R05 · TI-TMG-02-R08, #2-2 · #3-2 | | |
-| 11 | 2026-12-01 | 1단계 · 절차 5 (질문 6, 묶음 6 다시) | #1에 Initializing(Not Initialized / Ready와 같음) · Stopping(Run Stop 시점 수치에서 멈춤) · Paused(Partial Running / Error와 같음) 줄을 넣을지 | LI-TMG-02-R03 · TI-TMG-02-R05, #1 | | |
-| 12 | 2026-12-01 | 1단계 · 절차 5 (질문 7 다시) | 요건 목록 · 흐름대로 진행하고 2단계로 넘어갈지 | 요건 1 | | |
+| 9 | 2026-12-01 | 1단계 · 절차 5 (질문 6, 묶음 5 다시) | 배치 완료 상태값을 Test Status에 넣지 않는 정책(넣자는 것이 아님) 반영할지 | TI-TMG-02-R07 | | 반영 - 배치 상태값을 넣지 않음, 배치 완료는 End Date/Time으로 판단 (Completed 등은 검체 상태값) (2026-12-01) |
+| 10 | 2026-12-01 | 1단계 · 절차 5 (질문 6, 묶음 4 항목 다시) | Progress 하위 항목 표기: 안 1 `Progress (Processed / Total)` 아래 Processed · Total · STAT / 안 2 `>`로 맞춤 | LI-TMG-02-R05 · TI-TMG-02-R08, #2-2 · #3-2 | | 안 1 - #2-2 · #3-2 같은 글로, 보기 좋게 정리 (2026-12-01) |
+| 11 | 2026-12-01 | 1단계 · 절차 5 (질문 6, 묶음 6 다시) | #1에 Initializing(Not Initialized / Ready와 같음) · Stopping(Run Stop 시점 수치에서 멈춤) · Paused(Partial Running / Error와 같음) 줄을 넣을지 | LI-TMG-02-R03 · TI-TMG-02-R05, #1 | | 안대로 넣음 (2026-12-01) |
+| 12 | 2026-12-01 | 1단계 · 절차 5 (질문 7 다시) | 요건 목록 · 흐름대로 진행하고 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 (2026-12-01) |
 
 ## 이 작업의 논의 대상
 
