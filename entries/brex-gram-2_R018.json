@@ -2,11 +2,11 @@
   "id": "brex-gram-2_R018",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-01T10:23:15+09:00",
+  "status": "대기",
+  "at": "2026-12-01T10:45:04+09:00",
   "createdAt": "2026-12-01T09:49:21+09:00",
   "by": "하승현",
-  "doneBy": "Claude",
+  "doneBy": "하승현",
   "pc": "BREX_GRAM_2",
   "reqId": "R018",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,25 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-538613\n\n위 피그마 링크 참고하여 단계별로 진행해줘.",
-  "note": "케이스 3 · 1단계 · 20261201-하승현-protocol-setting — 요건 목록을 정리했습니다. 확인해 주세요.\n\n**[1단계] 요건 목록을 확인해 주세요**\n- 작업 기록 20261201-하승현-protocol-setting · 출처 Workbench R018 · 지나가는 단계 1 → 2 → 3 → 4 → 5\n\n**1. 요건 목록**\n- 요건 1. Protocol Setting 화면을 「Protocol Setting_asis」 기준으로 「Protocol Setting_tobe(작업중)」 페이지에 다시 그림\n  - 경로 분기 기준 8 옮겨 다시 그림 (케이스 3) · UI 작업 대상 아님 (4단계에서 다시 정함)\n  - 대상 화면 14개 모두 케이스 3 · 작업 대상 O (To-Be 화면 MD 없음, tobe 페이지 비어 있음)\n  - T-IOS: TI-STN-03-01 · 03-01-01 · 03-01-02 · 03-01-02-01-V · 03-01-02-01-M · 03-02 · 03-02-01 · 03-02-02-V · 03-02-02-M\n  - L-IOS (짝 화면 · 함께 고침, 요청 글이 메뉴 전체): LI-STN-03-01 · 03-01-02 · 03-01-02-01 · 03-02 · 03-02-02\n- 겹치는 다른 작업: 없음\n\n**2. 찾았지만 대상 아님**\n- Protocol Info (TI/LI-SPT-01-02 · 01-03): Protocol Setting CID를 참고로 가리킬 뿐 바뀌지 않음 (CID 오기는 그 화면 반영 대기에 이미 있음)\n\n**3. 영향 화면** — 없음. 글자 · Common UX 번호 · 호출 관계로 찾았으나 맞춰 고칠 다른 메뉴 화면 없음\n\n**4. 대상 화면의 반영 대기 항목 (18개)** — 아래 Q1 ~ Q9로 물음\n\n**[질문 대기]** 위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ1 묶음 1 IA CID 맞춤 6개 (LI-STN-03-01-02-01 · LI-STN-03-01-02 패널 CID, LI-STN-03-01 상세 이동 → LI-STN-03-01-02, LI-STN-03-02-02 패널 CID · #1 → LI-STN-03-02, TI-STN-03-02-02-V #1 → TI-STN-03-02, TI-STN-03-02 #4 [Edit] → TI-STN-03-02-01)\n  - 반영 (추천)\n  - 이번엔 안 함\nQ2 묶음 2 오타 · 표기 (TI-STN-03-01: `Tap, Pagenation` → `Tab, Pagination`, `yyyy-mm-dd hh-mm-ss` → `YYYY-MM-DD hh:mm:ss`. L-IOS 같은 글도 함께 맞춤)\n  - 반영 (추천)\n  - 이번엔 안 함\nQ3 TI-STN-03-01-02-01-V Process 7 `Time (min)` · `1,000 sec` (단위가 다름)\n  - 안 1 (추천)\n    `Time (min)` → `Incubation Time (sec)`, 값 `1,000 sec` 그대로 (Modify 화면 · Process guide와 같게, LI-STN-03-01-02-01도 함께)\n  - 바꾸지 않음\n  - 이번엔 안 함\nQ4 TI-STN-03-01-02-01-M #3-2 순서 변경 번호 방향 (지금 [∧] 위(Index + 1) · [∨] 아래(Index - 1)로 반대)\n  - 안 1 (추천)\n    `[∧] 한 단계 위(No. - 1) 이동` · `[∨] 한 단계 아래(No. + 1) 이동`\n  - 바꾸지 않음\n  - 이번엔 안 함\nQ5 [Delete] 확인 Confirm 코드 (TI-STN-03-01-01 #2 · TI-STN-03-01-02-01-M #3-4가 Confirm_009 = 로컬 경로 경고 `Local storage detected.`)\n  - 안 1 (추천)\n    새 삭제 확인 Confirm을 3단계에서 카탈로그에 더함 (다른 메뉴 Confirm_026 `Delete the selected files?` 모양)\n  - 안 2\n    Confirm_011 `Would you like to delete?` 다시 씀 (카탈로그 상태 `삭제`)\n  - 이번엔 안 함\nQ6 묶음 3 정책 반영 (TI-STN-03-01: Not Initialized · Ready일 때만 추가 · 복사 · 수정 · 삭제, 그 밖엔 [Edit] · [Copy] · [Modify] 비활성 / TI-STN-03-02-02-M: Plate 배치 고정 LB · WB1 · WB2 · MB · Not Used · EB · Not Used · Tip / TI-STN-03-01-02: Sample Type 10개 → 14개)\n  - 반영 (추천)\n  - 이번엔 안 함\nQ7 SG protocol 삭제 · 이름 변경 불가 (TI-STN-03-01-01, POL-TST-006 규칙 2)\n  - 안 1 (추천)\n    #2: SG protocol 행 체크박스 비활성 / #3-1: SG protocol 이름은 입력 필드 없이 글로 보임 (TI-STN-03-02-01도 같음)\n  - 바꾸지 않음\n  - 이번엔 안 함\nQ8 Pre-Treatment Protocol Items 최대 개수 (TI-STN-03-01, 지금 없음. Extraction은 최대 25개)\n  - 25개\n  - 제한 없음\n  - 모름 · 고객 확인 (추천)\n    3단계에 질문 대기로 그림\n  - 이번엔 안 함\nQ9 Protocol Details Process 최대 개수 (TI-STN-03-01-02-01-M #3, 지금 \"N개 (수정 필요)\")\n  - 직접 적음\n  - 모름 · 고객 확인 (추천)\n    3단계에 질문 대기로 그림\n  - 이번엔 안 함\nQ10 TI-STN-03-02-01 패널 CID `TI-STN-03-01-01` (IA와 다름)\n  - IA대로 TI-STN-03-02-01 (추천)\n  - 그대로\nQ11 위 요건 목록과 흐름대로 진행할까요? (진행하면 2단계로 넘어갑니다)\n  - 이대로 진행 (추천)\n  - 고칠 곳 있음\n\n규칙 점검: 1단계 절차 1 ~ 4 · 케이스 3 (이행 기간) 지킴(asis 화면 MD로만 읽음, To-Be 화면 MD 14개 빈 틀 만듦). Figma는 읽기만 함\n작업 기준: basis 2026-12-01 09:55 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 @원본 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 @원본 · 화면 정의서 화면 정의서 @원본",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "[1단계] 요건 목록과 반영 대기 항목 Q1 ~ Q11에 답해 주세요.",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      },
-      {
-        "label": "고칠 곳 있음"
-      }
-    ],
-    "free": true
-  },
-  "replies": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-01T10:45:04+09:00",
+      "by": "하승현",
+      "q": "[1단계] 요건 목록과 반영 대기 항목 Q1 ~ Q11에 답해 주세요.",
+      "text": "Q1: IA와 CID가 다를 경우, 다시 물어봐줘.\nQ2: 반영\nQ3: 바꾸지 않음\nQ4: 안 1\nQ5: 신규 Confirm 번호 부여 필요.\nQ6: 딴 건 반영해주는데, 'TI-STN-03-01' 여기 이 항목은 정확히 어느 항목인지 다시 말해줘.\nQ7: 이거 지금 버전과 '안1' 버전과 뭐가 다른 건지 말해줘.\nQ8: 모름 · 고객 확인\nQ9: 모름 · 고객 확인\nQ10: IA대로 TI-STN-03-02-01\nQ11: 이대로 진행"
+    }
+  ],
   "raws": [
     {
       "at": "2026-12-01T10:23:23+09:00",
