@@ -323,6 +323,32 @@
       .catch(function(){ fails++; if (offBar) { var b = offBar.querySelector('button'); if (b) b.textContent = '다시 연결'; } if (fails >= 2) { showOff(true); setSrv(false); } });
   }
   alive(); setInterval(alive, 20000);
+
+  /* ── Claude 사용량 경고(2026-12-01): 감시가 5시간 80% · 주간 90% 이상에서 새 세션을 띄우기 전에 묻는다(node/agent.js usageGate).
+     차례마다(id) 한 번 알럿 → [지금 시작]이면 띄움, [기다림](Esc)이면 그 요청을 「보류」로 빼고 감시는 다음 요청을 받는다(감시는 10분 답이 없으면 기다림으로 봄).
+     뺀 것이 있는 창이 초기화되면 「다시 요청할 수 있습니다」를 한 번. 본 것은 이 브라우저에 적어 다른 탭 · 다시 열기에도 다시 안 띄움 ── */
+  var holdBusy = false;
+  function holdCheck(){
+    if (holdBusy || document.hidden || !window.WB || !WB.confirm) return;
+    fetch('/api/agent/hold', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      var h = d && d.hold; if (!h || !h.id) return;
+      if (h.phase === 'hold' && WB.store('wb.hold.seen') !== h.id) {
+        WB.store('wb.hold.seen', h.id); holdBusy = true;
+        /* 버튼: 왼쪽 [지금 시작] · 오른쪽(권장) [○○까지 기다림]. Esc도 기다림 */
+        WB.confirm('Claude 사용량 경고\n' + h.label + ' 사용량이 ' + h.pct + '%입니다. (' + h.hm + ' 초기화)\n작업을 진행하면 처리 중 한도에 걸려 끊길 수 있습니다.\n사용량 초기화 후 진행하는 걸 권장드립니다.',
+          { ok: h.hm + '까지 기다림', cancel: '지금 시작', escOk: true })
+          .then(function(wait){
+            return fetch('/api/agent/hold', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: wait ? 'wait' : 'go', id: h.id }) })
+              .then(function(r){ return r.json(); }).then(function(x){ if (x && x.error) return WB.alert('반영하지 못했습니다\n' + x.error); });
+          }).then(function(){ holdBusy = false; }, function(){ holdBusy = false; });
+      } else if (h.phase === 'resumed' && (h.aside || []).length && WB.store('wb.hold.done') !== h.win && Date.now() - Date.parse(h.resumedAt || 0) < 3600000) {
+        WB.store('wb.hold.done', h.win); holdBusy = true;
+        WB.alert('Claude 사용량이 초기화되었습니다\n사용량이 높아 처리하지 않은 요청을 다시 요청할 수 있습니다.\n대상: ' + h.aside.join(', ')).then(function(){ holdBusy = false; });
+      }
+    }).catch(function(){});
+  }
+  holdCheck(); setInterval(holdCheck, 5000);   // 감시가 고르기를 기다리는 동안 바로 뜨게(이 PC 서버라 가벼움)
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) holdCheck(); });
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) alive(); });
   window.addEventListener('online', alive);
   window.addEventListener('focus', alive);

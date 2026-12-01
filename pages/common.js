@@ -133,7 +133,7 @@
       var yes = function(){ close(kind === 'prompt' ? inp.value : kind === 'confirm' ? true : undefined); };
       var no = function(){ close(kind === 'prompt' ? null : kind === 'confirm' ? false : undefined); };
       function key(e){
-        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); no(); }
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (o.escOk) yes(); else no(); }   // escOk: 오른쪽(권장) 버튼이 안전한 쪽일 때 Esc도 그쪽(사용량 경고 「기다림」)
         else if (e.key === 'Enter' && e.target === inp) { e.preventDefault(); yes(); }
         else if (e.key === 'Tab') {   // 포커스가 팝업 밖으로 나가지 않게
           var f = Array.prototype.slice.call(ov.querySelectorAll('input,button')), i = f.indexOf(document.activeElement);

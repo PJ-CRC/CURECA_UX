@@ -642,6 +642,18 @@ on('GET', '/api/agent/live', () => {
   const a = agentInfo(), w = a.alive && a.status === 'working';
   return { now: core.now(), alive: a.alive, working: w, ids: w ? a.ids : [], act: w ? a.act : '', tool: w ? a.tool : '' };
 });
+// 사용량이 높아 새 처리를 미룸(2026-12-01, node/agent.js HOLD_5H · HOLD_WEEK): Workbench가 알럿(한 사용량 창에 한 번)과 초기화 안내를 띄운다
+//  GET → {hold: workbench/.usage_hold.json | null}(감시가 꺼져 있으면 null), POST {action:'go' | 'wait', id} → 감시에 [지금 시작](.usage_go) · [기다림](.usage_wait)
+on('GET', '/api/agent/hold', () => {
+  const a = agentInfo(), h = core.readJson(path.join(C.root, 'workbench', '.usage_hold.json'));
+  return { now: core.now(), hold: a.alive && h && h.id ? h : null };
+});
+on('POST', '/api/agent/hold', async ({ res, body, sendJson }) => {
+  const b = (await body()) || {}, h = core.readJson(path.join(C.root, 'workbench', '.usage_hold.json'));
+  if (b.action !== 'go' && b.action !== 'wait') return sendJson(res, 400, { error: 'action은 go · wait' });
+  if (!h || h.phase !== 'hold' || (b.id && b.id !== h.id)) return sendJson(res, 409, { error: '고를 처리가 없습니다(이미 골랐거나 시간이 지나 「보류」로 뺐습니다).' });
+  core.writeText(path.join(C.root, 'workbench', b.action === 'go' ? '.usage_go' : '.usage_wait'), new Date().toISOString()); return { ok: true };
+});
 let envCache = null, envAt = 0;
 function setupEnv() {
   // 환경 정보는 15초 저장해 두고 쓰되, 요청 감시 상태(agent)는 늘 새로 본다(2026-11-16: 서버가 켜진 직후 「감시 꺼짐」이 15초 남아 [감시 시작]을 누르면 「이미 실행 중」이 나왔다)

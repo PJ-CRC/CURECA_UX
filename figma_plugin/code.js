@@ -189,7 +189,13 @@ async function fillComp(cache, ref, variant) {
   let c = cache[ref];
   if (!c) {
     if (/^\d+:\d+$/.test(ref)) c = await figma.getNodeByIdAsync(ref);
-    else if (/^[0-9a-f]{40}$/i.test(ref)) { try { c = await figma.importComponentSetByKeyAsync(ref); } catch (e) { c = await figma.importComponentByKeyAsync(ref); } }
+    else if (/^[0-9a-f]{40}$/i.test(ref)) {
+      // 같은 파일에 원본(remote:false)이 있으면 그것을 쓴다 — 같은 파일 컴포넌트를 키로 불러오면 페이지 없는 숨은 라이브러리 사본(remote:true)이 생겨
+      // 원본을 고쳐도 따라오지 않는다(2026-11-30 BREX_01 · R002 Tab/Underline). 없을 때만 다른 파일 라이브러리에서 불러온다
+      await figma.loadAllPagesAsync();
+      c = figma.root.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).find(n => n.key === ref && !n.remote) || null;
+      if (!c) { try { c = await figma.importComponentSetByKeyAsync(ref); } catch (e) { c = await figma.importComponentByKeyAsync(ref); } }
+    }
     if (!c || !/^(COMPONENT|COMPONENT_SET)$/.test(c.type)) throw new Error('컴포넌트를 찾지 못했습니다: ' + ref);
     cache[ref] = c;
   }
@@ -336,9 +342,24 @@ async function fillJob(job) {
         if (horiz) x = near && side === 'left' ? x - inst.width - gap : x + inst.width + gap; else y = near && side === 'top' ? y - inst.height - gap : y + inst.height + gap;
       }
     }
+    // fit · refont 대상과 글꼴은 여기서 미리 확인한다 — 뒤(clear 다음)에서 실패하면 옛 노드는 이미 지워져 되돌리지 못한다(2026-12-01, R003 J111)
+    for (const f of g.fit || []) { const n = await resolve(f.node); if (!n || !onWork(n) || !('resize' in n) || !('children' in n)) throw new Error('크기를 맞출 노드를 찾지 못했습니다: ' + f.node); }
+    if (g.refont && g.refont.node) {
+      const n = await resolve(g.refont.node); if (!n || !onWork(n) || !('findAll' in n)) throw new Error('글꼴을 바꿀 노드를 찾지 못했습니다: ' + g.refont.node);
+      const fam = String(g.refont.family || 'Inter');
+      if (!(await figma.listAvailableFontsAsync()).some(f => f.fontName.family === fam)) throw new Error('이 PC에 글꼴이 없습니다: ' + fam);
+      if (g.refont.skipName) new RegExp(g.refont.skipName);
+    }
     done.push({ gi, g, parent, auto, made });
   }
-  } catch (e) { for (const n of all) { try { if (!n.removed) n.remove(); } catch (x) {} } throw e; }
+  } catch (e) {
+    // 되돌리기: 이번에 만든 노드를 모두 지우고, 지운 수 · 남은 수를 그대로 알린다(「지웠다」는 실제로 0개 남았을 때만)
+    const top = all.filter(n => !all.some(p => p !== n && (() => { for (let q = n.parent; q; q = q.parent) if (q === p) return true; return false; })()));
+    let del = 0; const left = [];
+    for (const n of top) { try { if (!n.removed) n.remove(); } catch (x) {} if (n.removed) del++; else left.push(n.id); }
+    const msg = String(e && e.message || e) + (left.length ? ` — 만든 노드 ${top.length}개 중 ${del}개만 지웠고 ${left.length}개가 남았습니다: ${left.slice(0, 20).join(', ')}` : ` — 만든 노드 ${top.length}개를 모두 지웠습니다(남은 것 0개)`);
+    const err = new Error(msg); err.rollback = { made: top.length, removed: del, left }; throw err;
+  }
   for (const { gi, g, parent, auto, made } of done) {
     const gr = { ids: made.map(n => n.id), removed: 0 };
     for (const id of g.clear || []) { const n = await figma.getNodeByIdAsync(String(id)); if (n && !n.removed) { n.remove(); gr.removed++; } }
@@ -360,12 +381,12 @@ async function fillJob(job) {
       if (!styles.length) throw new Error('이 PC에 글꼴이 없습니다: ' + fam);
       const pick = st => styles.find(s => norm(s) === norm(st)) || styles.find(s => norm(s) === 'regular') || styles[0];
       const skipRe = g.refont.skipName ? new RegExp(g.refont.skipName) : null;
-      const skipped = t => { for (let p = t.parent; p && p !== n.parent; p = p.parent) if (p.type === 'INSTANCE') { if (g.refont.skipInstances) return true; const mc = p.mainComponent, nm = mc ? (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent.name : mc.name) : ''; if (skipRe && skipRe.test(nm)) return true; } return false; };
+      const skipped = async t => { for (let p = t.parent; p && p !== n.parent; p = p.parent) if (p.type === 'INSTANCE') { if (g.refont.skipInstances) return true; if (!skipRe) continue; const mc = await p.getMainComponentAsync(), nm = mc ? (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent.name : mc.name) : ''; if (skipRe && skipRe.test(nm)) return true; } return false; };
       const loaded = {}; const load = async f => { const k = f.family + '|' + f.style; if (!loaded[k]) loaded[k] = figma.loadFontAsync(f); return loaded[k]; };
       let changed = 0;
       for (const t of n.findAll(x => x.type === 'TEXT')) {
-        if (skipped(t)) continue;
         try {
+          if (await skipped(t)) continue;
           const segs = t.getStyledTextSegments(['fontName']);
           if (segs.every(s => s.fontName.family === fam)) continue;
           for (const s of segs) { if (s.fontName.family === fam) continue; await load(s.fontName); const to = { family: fam, style: pick(s.fontName.style) }; await load(to); t.setRangeFontName(s.start, s.end, to); }
