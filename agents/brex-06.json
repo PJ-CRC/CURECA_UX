@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-01T13:08:58+09:00",
+  "reportAt": "2026-12-01T13:09:58+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
   "os": "windows",
   "version": "0.32.49",
   "alive": true,
-  "status": "idle",
-  "msg": "마지막 처리: JOBS J395 · 컨텍스트 7%",
-  "statusAt": "2026-12-01T13:08:46+09:00",
+  "status": "working",
+  "msg": "처리 중: PENDING R014 · 강도 medium",
+  "statusAt": "2026-12-01T13:09:53+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -330,6 +330,14 @@
     }
   ],
   "turns": [
+    {
+      "at": "2026-12-01T13:09:30+09:00",
+      "what": "PENDING R014 · 강도 medium",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
     {
       "at": "2026-12-01T10:02:52+09:00",
       "what": "JOBS J395 · 강도 medium",
