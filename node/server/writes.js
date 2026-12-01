@@ -1546,6 +1546,7 @@ module.exports = function register(on, h) {
         break;
       }
       case 'git-login': {
+        if (C.demo) throw new Error('체험판은 깃허브에 연결하지 않습니다. 작업 이력은 이 PC에만 저장됩니다.');
         if (loginProc && loginProc.exitCode == null) throw new Error('깃허브 연결 창이 이미 열려 있습니다.');
         const env = Object.assign({}, process.env, { WB_USER: nn(core.readSetup().user) });
         if (C.isMac) spawn('osascript', ['-e', `tell application "Terminal" to do script "bash '${path.join(C.root, 'workbench', 'github_login.sh')}'"`, '-e', 'tell application "Terminal" to activate'], { detached: true, stdio: 'ignore', env }).unref();

@@ -48,6 +48,7 @@
      - release 브랜치에 올리고 태그 `v{버전}`을 단다. **설치용 압축은 만들지 않는다**(2026-11-30 사용자 결정) - 새 사람에게 줄 압축이 필요하다고 할 때만 `-Zip`을 붙여 `dist\UX_AI_TEST_Workbench_v{버전}_Windows.zip` · `_Mac.zip`을 만든다.
   4. 버전 규칙: 고침은 끝자리(0.1.0 → 0.1.1), 기능 추가는 가운데(0.1.x → 0.2.0). 이미 배포한 버전은 다시 쓸 수 없다.
 - 새 사람에게는 요청을 받아 그 버전으로 압축을 만들어 준다(`tools\release.ps1 -Version {지금 버전} -Zip`, VERSION이 같으면 압축만 만든다). 이미 쓰는 사람은 다시 실행하거나 [업데이트] 버튼으로 바뀐다.
+- **외부 체험판**(2026-12-01, 요청 시): `tools\release.ps1 -Version {지금 버전} -Demo [-DemoUser brex -DemoPw …]` → `dist\UX_AI_TEST_Workbench_Demo_v{버전}_Windows.zip` · `_Mac.zip`. VERSION · 배포는 건드리지 않는다. `workbench/git_remote.txt`를 빼고 `workbench/demo.flag`를 넣어(서버 `C.demo`) 깃 동기화 · 깃허브 연결 · 자동 업데이트가 없고(시작 안내 6단계도 숨김), PC별 설정 폴더는 `UX_AI_TEST_Workbench_Demo`라 같은 PC의 실제 Workbench와 섞이지 않는다. 회사 · 사람 이름은 글자를 바꿔 넣고(`$demoRep`: CURECA → DEMO 등), 변경 이력 · 릴리즈 노트 · README는 체험판 안내, 최고관리자 계정 하나(`.history/accounts`)와 예시 데이터(가상 제품 ParkOps - UX 문서 5개 · 변경 이력 5건 · 사용량 · 회의록 2건 · 프로토타입 1개)를 넣는다. 예시 데이터는 `tools/demo_seed/make.js`가 압축 만들 때마다 날짜를 그날 기준으로 다시 만든다(`files/`는 깃에 넣지 않음, UX 문서 원본은 `guides_base/`). 매뉴얼 그림(`docs/manual` · `docs/introduction`)은 그림이라 바뀌지 않는다.
 
 ## 계정 · 메뉴 권한
 
