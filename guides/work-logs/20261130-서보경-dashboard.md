@@ -210,8 +210,6 @@ started: 2026-11-30
 | Inventory status | Inventory Status | TI-DAS #6 머리 | | 2단계 |
 | 3 sockets | 3 sets | TI-DAS 화면 글자 시약 줄 | | 2단계 |
 | BB TUB, WB1 TUB, WB2 TUB, WB3 TUB, EB TUB | BB Tub, WB1 Tub, WB2 Tub, WB3 Tub, EB Tub (`consumables.csv` UI 표기) | TI-DAS · LI-DAS 화면 글자 #6 부족 리스트 | | 3단계 |
-| Inventory status · Waste bin/bottle · door (디스크립션 설명 글) | Inventory Status · Waste Bin/Bottle · Door | TI-DAS · LI-DAS #0 · #5 · #6 · #7 (C17) | | 3단계 |
-
 ## 설계
 <!-- 3단계. 틀은 flow/3-design.md "남는 것". 질문 대기 · 변경 확인은 이 절이 아니라 아래 표에 적음 -->
 
