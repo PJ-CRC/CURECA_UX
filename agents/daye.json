@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-01T11:09:35+09:00",
+  "reportAt": "2026-12-01T11:10:36+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
   "version": "0.32.48",
   "alive": true,
-  "status": "idle",
-  "msg": "마지막 처리: PENDING R003 · 컨텍스트 32%",
-  "statusAt": "2026-12-01T11:09:24+09:00",
+  "status": "working",
+  "msg": "처리 중: PENDING R006 · 강도 medium",
+  "statusAt": "2026-12-01T11:10:33+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
@@ -122,14 +122,17 @@
       "at": "2026-11-24T11:11:37+09:00",
       "kind": "error",
       "text": "준비 확인: CLI 로그인 안 됨"
-    },
-    {
-      "at": "2026-11-24T11:09:37+09:00",
-      "kind": "error",
-      "text": "준비 확인: CLI 로그인 안 됨"
     }
   ],
   "turns": [
+    {
+      "at": "2026-12-01T11:10:21+09:00",
+      "what": "PENDING R006 · 강도 medium",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
     {
       "at": "2026-12-01T11:06:29+09:00",
       "what": "PENDING R003",
