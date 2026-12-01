@@ -41,7 +41,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 **1  Run Preparation 진행 상태(Progress Bar)**
 - 진행 상태 노출
-  - <span style="color:red">현재 단계(Step 2)까지 인디케이터 활성화 상태, Step 3 ~ Step 5는 비활성화 상태</span>
+  - <span style="color:red">Check Test Protocol 단계가 노출된 5단계 화면 (Check Test Protocol은 Step 2)</span>
+  - <span style="color:red">Check Test Protocol 단계 노출 여부는 Setting에서 결정 (Policy Setting의 Allow Protocol Changes Before Test)</span>
   - 단순 인디케이터 방식으로 인터랙션 불가
 - 공통 UX 참고 : COMM-5-n
 - 정책 참고 : POL-SMP-007
