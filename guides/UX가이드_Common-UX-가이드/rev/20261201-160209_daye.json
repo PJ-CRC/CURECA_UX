@@ -1,0 +1,12 @@
+{
+  "rev": "20261201-160209_daye",
+  "by": "Claude",
+  "at": "2026-12-01T16:02:09+09:00",
+  "note": "컴포넌트 키: 새 원본 Card/Fill Level 키 추가",
+  "base": "20261201-152010_daye",
+  "pc": "DAYE",
+  "req": "Run LI-RUN-04 카드를 Card/Table · Header Table로 그릴 수 있게 Fill Level 칸 컴포넌트 추가 (Icon/Inventory Status에 Full · Almost Full · Available Variant 추가) - 작업 기록 20261130-정다예-run 대화, 정다예 (2026-12-01)",
+  "jobId": "",
+  "file": "../common-ux/comm-index.md",
+  "orig": true
+}

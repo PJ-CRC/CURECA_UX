@@ -931,6 +931,7 @@ Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트�
 | Calendar/Month Calendar | `aa535b32f5a69282b382bcfddb110493c616d408` |
 | Calendar/Picker | `225f94600a663717b069e2f40b855dc31e0d51a9` |
 | Calendar/Years&Month Dropdown | `f9edb852bd7dcb3fca249452dd15218bf06abb5f` |
+| Card/Fill Level | `b3e72c8f4b01b7179a93e7128393f4a58543b91b` |
 | Card/Header Table | `29adbe2e777e88881ee23847666ac7ddd61bda94` |
 | Card/List | `3a694e4feb613a712ce4d8e981863c5ce0c2103a` |
 | Card/List Row | `316751836c73bb317b7e5e9ac320c0adbe51a50a` |
