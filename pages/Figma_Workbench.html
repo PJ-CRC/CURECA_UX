@@ -86,6 +86,8 @@ button{cursor:pointer}
 .tbtn{height:28px;min-width:28px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
 .tbtn:hover{border-color:var(--accent)}
 a.tbtn{color:var(--ink-2);text-decoration:none}
+.vbar .pg-back{flex:none;margin-right:8px;font-weight:600;color:var(--prog);border-color:var(--prog);background:var(--prog-soft)}   /* 파랑(공통 --prog, 다크 모드 값 있음) — 검정 도구 버튼과 구분(2026-12-01) */
+.vbar .pg-back:hover{border-color:var(--prog);filter:brightness(.96)}
 .tbtn.on{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:700}
 .tbtn:disabled{opacity:.4;cursor:default}
 .zoomv{font:12px "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-3);min-width:42px;text-align:center}
@@ -705,6 +707,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       </div>
     </div>
     <div class="vbar">
+      <button class="tbtn pg-back" id="pgBack" type="button" title="이 프레임이 있는 페이지 전체 보기로 돌아갑니다" hidden>‹ 페이지 전체</button>
       <div class="crumb" id="crumb"></div>
       <div class="tools">
         <!-- 권한에 따라 숨는 버튼(w-only)은 맨 왼쪽에: 숨어도 나머지 도구 자리가 움직이지 않는다 -->
@@ -1068,7 +1071,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       if (!PG) { $('zoomv').textContent = '-'; return; }
       if (fit === 'w') zoom = Math.max(0.002, sw / PG.w);
       else if (fit === 'a') zoom = Math.max(0.002, Math.min(sw / PG.w, (sh - 24) / PG.h));
-      layoutPage(); renderPins();
+      layoutPage(); if (fit) pgHome(); renderPins();
       $('zoomv').textContent = (zoom < 0.1 ? (Math.round(zoom * 1000) / 10) : Math.round(zoom * 100)) + '%';
       $('fitW').classList.toggle('on', fit === 'w'); $('fitA').classList.toggle('on', fit === 'a');
       return;
@@ -1125,10 +1128,20 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     }).join('');
     layoutPage();
   }
+  // 페이지 전체 보기의 처음 자리: 둘레 여백을 건너 캔버스 위쪽이 보이게. 캔버스가 보기 창보다 좁으면 가로 가운데, 넓으면 왼쪽부터
+  function pgHome(){
+    if (!PG || PG.mx == null) return;
+    var cw = PG.w * zoom, W = stage.clientWidth;
+    stage.scrollLeft = cw < W - 16 ? PG.mx + cw / 2 - W / 2 : PG.mx - 8;
+    stage.scrollTop = PG.my - 24;
+  }
   function layoutPage(){
     if (!PG) return;
     var c = $('pgCanvas'), z = zoom, kids = c.children;
     c.style.width = Math.ceil(PG.w * z) + 'px'; c.style.height = Math.ceil(PG.h * z) + 'px';
+    // 둘레 여백(2026-12-01): 캔버스 둘레에 보기 창 절반만큼 빈 자리를 두어, 프레임이 작을 때도 끌어서 가운데로 옮길 수 있게(예전에는 8px라 왼쪽에 붙은 채 움직이지 않았다)
+    PG.mx = Math.round(stage.clientWidth * 0.5); PG.my = Math.round(stage.clientHeight * 0.5);
+    c.style.margin = PG.my + 'px ' + PG.mx + 'px';
     PG.list.forEach(function(p, i){
       var f = kids[i * 2], n = kids[i * 2 + 1]; if (!f || !n) return;
       var L = (p.x - PG.x0) * z, T = (p.y - PG.y0) * z, W = Math.max(2, p.w * z);
@@ -1139,6 +1152,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   function renderViewer(){
     var p = cur, inPage = navList(p.d1), lv = live || liveOnce;
     $('capBtn').disabled = general; $('prev').disabled = general; $('next').disabled = general;
+    $('pgBack').hidden = general || !!p.empty;
     if (general) {
       $('crumb').innerHTML = '<span class="c1">' + esc(FILE.name) + ' ›</span><b>' + esc(p.page) + '</b><span class="c1">· 페이지 전체</span><code>' + esc(p.pageId) + '</code>';
       stage.classList.toggle('is-page', !lv); $('pgCanvas').hidden = lv;
@@ -1151,7 +1165,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       if (lv && $('live').getAttribute('src') !== pgUrl) $('live').src = pgUrl;
       if (!lv) { $('live').removeAttribute('src'); renderPage(); } else { $('pgCanvas').innerHTML = ''; PG = null; }
       stage.scrollTop = 0; stage.scrollLeft = 0;
-      applyZoom();
+      applyZoom(); pgHome();
       return;
     }
     stage.classList.remove('is-page'); $('pgCanvas').hidden = true; $('pgCanvas').innerHTML = ''; PG = null;
@@ -1943,7 +1957,10 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   }
   /* 페이지 전체 보기에서 프레임을 누르면(끌어서 옮긴 것이 아니면) 그 프레임만 본다 */
   var panMoved = false;
-  $('pgCanvas').addEventListener('click', function(e){ var f = e.target.closest('.pf[data-id]'); if (!f || panMoved) return; go(f.dataset.id); });
+  $('pgCanvas').addEventListener('click', function(e){ var f = e.target.closest('.pf[data-id]'); if (!f || panMoved) return; pgBackAt = viewAnchor(); go(f.dataset.id); });
+  /* 페이지 전체로 돌아가기(2026-12-01): 프레임을 보다가 그 페이지 전체 보기로. 페이지 전체에서 프레임을 눌러 왔으면 그때 보던 확대 · 자리로 돌아간다 */
+  var pgBackAt = null;
+  $('pgBack').onclick = function(){ if (!cur || general) return; var a = pgBackAt; go(cur.id, true, true); if (a && PG && PG.id === a.id) restoreAnchor(a); };
   /* 드래그로 이동 */
   (function(){
     var sx, sy, sl, st, on = false;
