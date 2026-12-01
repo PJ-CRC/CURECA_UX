@@ -172,11 +172,19 @@ started: 2026-12-01
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| Test Status (TI-TMG-02 / LI-TMG-02) | 3 | 1 | | | |
+| Test Status (TI-TMG-02 / LI-TMG-02) | 3 | 1 | T https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4478-26062 · L https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4478-26067 | T https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4478-26072 · L https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4483-28496 | T https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4479-370 · L https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4483-28987 |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (바탕 도형) | 화면 콘텐츠 바탕 | TI-TMG-02 · LI-TMG-02 - | 기존 화면에서 따옴 (3543:120738 · 117346) | 사각형 1701×1129, 모서리 0, 도형 1, 글자 0 · 인스턴스 0 | 4478:26073 · L 같은 자리 |
+| 화면 제목 (글) | Test Status 제목 | TI-TMG-02 · LI-TMG-02 - | 기존 화면에서 따옴 (3543:120756 · 117366) | 글 상자 134×34, 글자 1 | 4478:26074 · L 같은 자리 |
+| 검사 현황 콘텐츠: 전체 요약 카드 · Batch List · Batch 카드 3개 (영역 틀 · 정보 칸 · 진행 막대) | 전체 요약 · Batch별 현황 | TI-TMG-02 · LI-TMG-02 2 · 2-1 · 2-2 · 2-3 · 3 · 3-1 · 3-2 · 3-3 | 기존 화면에서 따옴 (3543:120758 · 117368). 맞는 Common UX 카드 없음(Card/List · Table · Header Table은 진행 막대 · 요약 칸 · 단계 열을 담지 못함). Card/List로 바꿀 여지: Batch 기본 정보의 항목명 · 값(Start · End Date/Time) | 프레임 1647×973, 모서리 0, 글자 178, 도형 35, 인스턴스 Arrow/Chevron_Right 19 · Contents/Scroll Bar 1. Arrow/Chevron_Right는 이 파일 Common UX 원본(1319:115223)으로 바꿈, Contents/Scroll Bar는 이 파일에 원본이 없어 그대로 | 4478:26075 · L 같은 자리 (Batch 카드 003 · 002 · 001 순서) |
+| 영역 표시 점선 사각형 6개 (영역 틀) | 2-1 · 2-2 · 2-3 · 3-1 · 3-2 · 3-3 영역 표시 | TI-TMG-02 · LI-TMG-02 2-1 ~ 3-3 | 기존 화면에서 따옴 (3543:121227 ~ 121234) | 사각형 1284×95 · 1284×111 · 273×216 · 273×178 · 1266×65 · 1266×97, 도형 6 | 4478:26544 ~ 26549 · L 같은 자리 |
+| 케이스 조각: Batch 카드 2개 (정보 칸) | Case 1-1 · 1-2 | TI-TMG-02/Case · LI-TMG-02/Case Case 1 | 기존 화면에서 따옴 (3543:119321 · 119443) | 프레임 1607×190 2개, 모서리 0, 글자 45 · 45, 인스턴스 Arrow/Chevron_Right 4 · 5 (원본 컴포넌트로 바꿈) | 4479:376 · 4479:501 · L 같은 자리 |
+| 케이스 조각: 장비 미구동 화면 2개 (화면 조각) | Case 2-1 · 2-2 | TI-TMG-02/Case · LI-TMG-02/Case Case 2 | 기존 화면에서 따옴 (3543:119565 · 119665) | 그룹 902×484 2개, 글자 44, 인스턴스 Label/Status/Round 1 · Arrow/Chevron_Right 5 · Square 1. Label/Status/Round는 Common UX Status/CURECA(Ready · Not Initialized, 같은 너비)로, Arrow · Square는 이 파일 원본으로 바꿈 | 4479:629 · 4479:729 · L 같은 자리 |
+| 케이스 조각: Batch 카드 앵커 화면 (화면 조각) | Case 3-1 | TI-TMG-02/Case · LI-TMG-02/Case Case 3 | 기존 화면에서 따옴 (3543:119786) | 프레임 1169×691, 글자 178, 인스턴스 Arrow/Chevron_Right 19 · Square 5 · Contents/Scroll Bar 1 · Description Number 1 (Arrow · Square 원본으로 바꿈) | 4479:834 · L 같은 자리 |
+| 케이스 조각: 모든 Batch 완료 화면 (화면 조각) | Case 4-1 | TI-TMG-02/Case · LI-TMG-02/Case Case 4 | 기존 화면에서 따옴 (3543:120263) | 그룹 1150×763, 글자 179, 인스턴스 Frame 1 · Label/Status/Round 1 · Arrow/Chevron_Right 16 · Contents/Scroll Bar 1 · Description Number 1 (Label → Status/CURECA Ready, Arrow 원본으로 바꿈, Frame은 이 파일에 원본이 없어 그대로) | 4479:1316 · L 같은 자리 |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
