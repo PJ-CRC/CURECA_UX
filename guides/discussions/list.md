@@ -32,6 +32,7 @@
 | [DS-0023](DS-0023.md) | Run 시작 전 확인(LI-RUN-P)에 Consumable Trolley 미감지 조건을 둘지 | 내부 | POL-SMP-007 | LI-RUN-P, LI-QUK | 2026-11-30 | 결정 |
 | [DS-0024](DS-0024.md) | POL-TST-001 규칙 8의 Check Test Protocol 단계 위치(Step 4)와 설정 메뉴 이름(General Setting)을 바로잡음 | 내부 | POL-TST-001, POL-SMP-007 | LI-RUN-02-01 | 2026-11-30 | 결정 |
 | [DS-0026](DS-0026.md) | 장비 통합 상태가 Paused일 때도 [Stop]을 활성화함 | 내부 | POL-EQP-003 | LI-DAS | 2026-11-30 | 결정 |
+| [DS-0030](DS-0030.md) | Run 진입은 LNB > Run만 있음 (Dashboard · Run Status에 [Run] 없음), POL-EQP-003을 바로잡음 | 내부 | POL-EQP-003 | LI-RUN-01, LI-RUN-P | 2026-12-01 | 결정 |
 
 ## 5. 보류
 
