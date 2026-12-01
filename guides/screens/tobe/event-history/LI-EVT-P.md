@@ -101,7 +101,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Event의 Status 값을 변경하는 기능
 - 활성화 조건
   - L-IOS Client Mode가 Main Mode일 때 활성화
-  - 단, 활성화되지 않는 Mode(Console Mode, MS Mode)일 경우 View 모드로 노출
+  - Console Mode, MS Mode일 때 비활성화 (현재 Status 값 노출)
 - 동작
   - Event 최초 생성 시, Open으로 등록되며 클릭 시 Closed로 변경
   - 재클릭 시, Closed에서 Open으로 변경 가능
