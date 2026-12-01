@@ -227,7 +227,7 @@ started: 2026-11-30
 | --- | --- | --- | --- | --- | --- |
 | 콘텐츠 영역 바탕 (바탕 도형) | 화면 콘텐츠 바탕 | TI-DAS · LI-DAS - | 기존 화면에서 따옴 (3543:7111 · 7732) | 1701×1027, r0 | 4385:157 · 4385:163 |
 | Today’s Orders 영역 틀 · 제목 · 요약 칸 4개 (영역 틀 · 글 · 정보 칸) | 상태별 검체 수 요약 | TI-DAS · LI-DAS 1 | 기존 화면에서 따옴 (3543:7550 ~ 7576 · 7998 ~ 8024) | 틀 1185×146 r3 / 제목 글 1 / 칸 267×82 · 265×81 · 251×81 · 267×81 r10, 칸마다 글 2 · 자식 1 | 4385:157 · 4385:163 |
-| Test Status 영역 틀 · 제목 · 요약 그림 (영역 틀 · 글 · 그림) | 전체 검사 요약 (TI-TMG-02 요약과 같음) | TI-DAS · LI-DAS 3 | 기존 화면에서 따옴 (3543:7585 ~ 7587 · 8033 ~ 8035) | 틀 1188×273 r5 / 그림 1163×175 r0 (원본도 그림) / 제목 글 1 | 4385:157 · 4385:163 |
+| Test Status 영역 틀 · 제목 · 요약 그림 (영역 틀 · 글 · 그림) | 전체 검사 요약 (TI-TMG-02 요약과 같음) | TI-DAS · LI-DAS 3 | 기존 화면에서 따옴 (3543:7585 ~ 7587 · 8033 ~ 8035) | 틀 1188×273 r5 / 그림 1163×175 r0 (원본도 그림) / 제목 글 1 | 4385:157 · 4385:163 (4단계: 요약 그림은 Test Status To-Be TotalBatchCard 복제로 바꿈, C38) |
 | Instrument Status 영역 틀 · 제목 · Module 머리 열 8개 · Module 그림 8개 (영역 틀 · 글 · 그림) | Module Type별 열 | TI-DAS · LI-DAS 5 | 기존 화면에서 따옴 (3543:7304 · 7329 · 7305 ~ 7324 · 7315 ~ 7319 · 7525 ~ 7527 / L 같은 이름) | 틀 1190×496 r5 / 머리 열 117 · 127 · 128 · 110 · 103 · 110 · 98 · 128 × 432 r2, 열마다 글 1 / 그림 100 · 109 · 109 · 94 · 88 × 203 r1.9, 110 · 68 · 85 × 203 r0 | 4385:157 · 4385:163 |
 | Instrument Status 값 열 8개 · 행 머리 (표, 맞는 Variant 없음: Header Table Card 열 최대 4개, Module 8열) | Status · Door Status · Event 값 | TI-DAS · LI-DAS 5 | 기존 화면에서 따옴 (3543:7330 ~ 7491 · 7514 / L 8059 ~ 8220 · 7956) | 값 열 79×165 (2열 86×165) r0, 열마다 줄 3 · 글 6 · 인스턴스 Frame/Instrument_Status×4 · Table/Filled Table Cell×1 · Tag Status×2 / 행 머리 93×167 줄 3 · 인스턴스 Title×3. Frame/Instrument_Status Circle Icon(점) · Number Badge(Event 수, 색 Variant 없음)로 바꿀 여지: 점 · 숫자 | 4385:157 · 4385:163 |
 | Inventory Status 영역 틀 · 제목 · 요약 칸 2개 · 부족 리스트 줄 5개 (영역 틀 · 글 · 정보 칸) | 부족 Consumable · Reagent 요약 | TI-DAS · LI-DAS 6 | 기존 화면에서 따옴 (3543:7112 ~ 7204 · 7733 ~ 7825) | 틀 432×470 r5 / 요약 칸 193×55 · 189×55 r10, 글 2 · 자식 1 / 줄 395×54 r10, 줄마다 글 4 · 자식 4. Status/Inventory로 바꿀 여지: 요약 칸 상태 이름 | 4385:157 · 4385:163 |
@@ -253,7 +253,7 @@ started: 2026-11-30
   - [Door Control] 8개(L) 배경 (4단계, 2026-12-01): 3단계에서 Square Outlined 기본값(배경 없음)으로 그려 회색 카드 위에서 투명하게 보였음. 원본(3543:7951 등)은 Outlined에 흰 배경을 덮어씀 → 요청자 답대로 원본처럼 흰 배경을 깖. Gray는 Common UX COMM-5-c에서 조회 조건 초기화(Reset) 전용이라 쓰지 않음. 같은 모양인 Instrument LI-INS-01-T [Door Control]은 이번에 고치지 않음
   - Event 아이콘: 원본 Icon/Alert Error(32) → Interface/Exclamation_Circle_Solid(24)를 원본 가운데에 둠. 3단계에서 색을 칠하지 않아 검정으로 남았던 것을 4단계(2026-12-01, 요청자 지적)에 Common UX COMM-5-v(Error 빨강 · Warning 주황) · Instrument To-Be(TI-INS-01-T Event Icon (Error) · (Warning))와 같게 원본 색으로 칠함: Error 205/50/50(Flexible Extraction 열) · Warning 237/200/50(High-throughput Extraction 열), 이름 Event Icon (Error) · (Warning). TI · LI 같음
   - Instrument Status 값 열 안 점 · Event 숫자는 따온 표 안의 인스턴스라 원본 컴포넌트 그대로 둠(Instrument Overview To-Be TI-INS-01-T와 같음)
-  - Test Status 요약은 원본도 그림이라 그대로 따옴. 그림 안 글자는 화면 표기 글자 표에 넣지 않음
+  - Test Status 요약은 원본도 그림이라 그대로 따옴. 그림 안 글자는 화면 표기 글자 표에 넣지 않음 → 4단계(2026-12-01, 요청자 지적 · C38): 그림 대신 Test Status To-Be 요약 카드(TotalBatchCard T 4478:26078 · L 4483:28502)를 복제해 0.722배로 그림. 글자는 화면 표기 글자 표에 넣음
   - 따온 요소의 글 상자가 보이지 않는 묶음 틀(Paragraph · Text 틀)보다 넓은 곳은 원본도 같고, 보이는 칸(카드 · 줄 · 요약 칸) 안이라 고치지 않음
   - 패널이 길어 기획 프레임 높이를 패널에 맞춤(T 1760 · L 2292, 원본 1424)
   - 업데이트 메모: 원본 메모와 색이 같은 ver Variant(v1.0)로 옮김
@@ -314,6 +314,7 @@ started: 2026-11-30
 | C35 | #1 「Orders : LIS를 통해 접수된 Order 수의 총합」 | 「LIS를 통해 접수된 검체 수의 총합」 |  | TI-DAS · LI-DAS #1 | DS-0033 (결정, 고객 후속 확인), 요청자 확인 15 (C-5) | O | O | 맞음 (2026-12-01, 요청자 답) |
 | C36 | Stop 완료 때 Error로 바뀌면 안내 없음 | Error로 전환 후 Alert 노출 : Alert_056 (새 Alert), Case 2-2에 Alert_056 장면 더함 | 없음 → System stopped with an error. · Some modules did not return to Ready. Check the module status in Instrument. · OK | LI-DAS #4-1, 케이스 Case 2-2 | 요청자 확인 16 답, DS-0026 | L 단독 | O | 맞음 (2026-12-01, 요청자 답) |
 | C37 | Event 툴팁 예시 [High-throughput Extraction (3)]가 Error 아이콘이 있는 Flexible Extraction 열에 붙어 있음 (원본 예시 그대로) | 툴팁 예시 Module 이름을 아이콘 열과 맞춤 | [High-throughput Extraction (3)] → [Flexible Extraction (3)] | TI-DAS #5-2 · LI-DAS #5-3 화면 예시 | 요청자 답 (2026-12-01) | O | - | 맞음 (2026-12-01, 요청자 답) |
+| C38 | #3 Test Status 요약이 기존 원본 그림(이미지 1163×175) | Test Status To-Be(TI-TMG-02 · LI-TMG-02)의 요약 카드(TotalBatchCard)를 복제해 너비에 맞춰 0.722배(1163×170)로 실제 요소로 그림. 값은 Test Status To-Be 값 | 그림 안 글자 → 실제 글자: Total Batches · Remaining Time · Elapsed Time · Estimated Total Time · Progress (Processed / Total) · STAT · Completed · Failed · Not Tested · Sample Preparation · Nucleic Acid Extraction · PCR Setup · Plate Sealing · PCR · Running · hr · min (그림의 Total Batches 5 → 3, Not tested → Not Tested) | TI-DAS · LI-DAS #3 | 요청자 답 (2026-12-01) | O | - | 맞음 (2026-12-01, 요청자 답) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->

@@ -151,7 +151,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | Today’s Orders | Orders 16,560 / Pending 16,560 / In Progress 16,560 / Completed 16,560 | 기존 원본 (Dashboard_asis TI-DAS 3543:7552 · 7560 · 7576 · 7568) |
-| 3 | Test Status 요약 | 기존 원본 그대로 (요약 그림) | 기존 원본 (3543:7586) |
+| 3 | Test Status 요약 | Total Batches : 3 / Remaining Time 07 : 04 (57%) / Elapsed Time 7 hr 51 min / Estimated Total Time 14 hr 55 min / Progress (Processed / Total) 2,011 / 3,721 (STAT 96) / Completed 1,532 / Failed 42 / Not Tested 437 / Sample Preparation 100% · Nucleic Acid Extraction 95% · PCR Setup 70% · Plate Sealing 58% · PCR 41% (단계마다 Running · Completed · Failed 수) | Test Status To-Be TI-TMG-02 요약 (TotalBatchCard 4478:26078), C38 |
 | 4 | 장비 통합 상태 | Running | `status-values.csv` 장비 통합 상태, 기존 원본 (3543:7594) |
 | 5 | Module 열 | Sample Storage / Consumable Storage / Sample Pre-treatment / High-throughput Extraction / Flexible Extraction / PCR Setup / Plate Sealing / Universal PCR | `glossary/modules.csv`, 기존 원본 |
 | 5 | Status · Door Status · Event 값 | 기존 원본 8열 그대로 | 기존 원본 (3543:7330 ~ 7491, 3543:7514) |
@@ -171,10 +171,24 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Orders | 화면 1 | |
 | Pending | 화면 1 | |
 | In Progress | 화면 1 | |
-| Completed | 화면 1 | |
+| Completed | 화면 1 · 화면 3 (Test Status 요약) | |
 | Test Status | 화면 3 | |
+| Total Batches | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| Remaining Time | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| Elapsed Time | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| Estimated Total Time | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| Progress (Processed / Total) | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| STAT | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| Failed | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| Not Tested | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| Sample Preparation | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| Nucleic Acid Extraction | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| PCR Setup | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| Plate Sealing | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| PCR | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
+| hr · min | 화면 3 (Test Status 요약, TI-TMG-02과 같음) | |
 | More | 화면 3-1 · 5-1 · 6-1 · 7-1 · 케이스 Case 1-1 · 1-2 | |
-| Running | 화면 4 | |
+| Running | 화면 4 · 화면 3 (Test Status 요약) | |
 | Instrument Status | 화면 5 | |
 | Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR | 화면 5 · 5-2 · 6 · 7 · 케이스 (Module 이름) | |
 | Status | 화면 5 | |
