@@ -31,7 +31,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - [Step 1/4] Run 실행을 위한 Sample 정보 확인 화면
 - 동작
   - 페이지 이탈 시(LNB 메뉴 선택 등) Confirm 노출 : Confirm_001
-  - <span style="color:red">Run Preparation 진행 중 Trolley 도킹 해제 및 STAT Storage 장착 해제 시</span> Alert 노출 : Alert_001
+  - <span style="color:red">Run Preparation 진행 중 Sample 정보를 읽지 못한 경우 (예: Trolley 도킹 해제, STAT Storage 장착 해제)</span> Alert 노출 : Alert_001
 - 진입 방법
   - LNB > [<span style="color:red">Run</span>] 버튼 선택 시 진입
   - <span style="color:red">~~Dashboard > [Run] 버튼 선택 시 진입~~</span>
@@ -44,8 +44,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 **1  Run Preparation 진행 상태(Progress Bar)**
 - 진행 상태 노출
-  - <span style="color:red">현재 단계(Step 1) 인디케이터만 활성화 상태, 그 외 단계는 비활성화 상태</span>
-  - <span style="color:red">단계는 4개, Check Test Protocol 단계가 노출될 경우 5개</span>
+  - <span style="color:red">Check Test Protocol 단계 노출 여부에 따라 Step 순서가 달라짐 (미노출 시 4단계, 노출 시 5단계)</span>
+  - <span style="color:red">Check Test Protocol 단계 노출 여부는 Setting에서 결정 (Policy Setting의 Allow Protocol Changes Before Test)</span>
   - 단순 인디케이터 방식으로 인터랙션 불가
 - 공통 UX 참고 : COMM-5-n
 - 정책 참고 : POL-SMP-007
@@ -145,7 +145,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
 | 0 | Confirm | Confirm_001 | 페이지 이탈 시(LNB 메뉴 선택 등) | OK 선택 시 → Confirm이 닫힌 후, Dashboard로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘, 기존 작업 화면 유지 |
-| 0 | Alert | Alert_001 | Run Preparation 진행 중 Trolley 도킹 해제 및 STAT Storage 장착 해제 시 | OK 선택 시 → Alert이 닫힌 후, Dashboard로 이동 |
+| 0 | Alert | Alert_001 | Run Preparation 진행 중 Sample 정보를 읽지 못한 경우 (예: Trolley 도킹 해제, STAT Storage 장착 해제) | OK 선택 시 → Alert이 닫힌 후, Dashboard로 이동 |
 | 6 | Confirm | Confirm_001 | [Cancel] 클릭 시 | OK 선택 시 → Confirm이 닫힌 후, Dashboard로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘, 기존 작업 화면 유지 |
 
 ## 화면 예시 글자
