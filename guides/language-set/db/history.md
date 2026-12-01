@@ -3111,3 +3111,9 @@
 | 2026-11-30 |  | LID-LOG-017 | Login | TI-LOG-01-P / LI-LOG-01-P | 변경 (표기 규칙) | Letters (A-Z, a-z), numbers (0-9), and special characters are allowed | Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 | Claude (정다예 작업) |
 | 2026-11-30 |  | LID-LOG-018 | Login | TI-LOG-01-P / LI-LOG-01-P | 변경 (표기 규칙) | Case-sensitive | Case-sensitive. | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 | Claude (정다예 작업) |
 | 2026-11-30 |  | LID-LOG-026 | Login | TI-LOG-02-P / LI-LOG-02-P | 변경 (표기 규칙) | Time remaining until unlock | Time Remaining Until Unlock | 작업 기록 20261127-정다예-login · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-01 |  | LID-QUK-002 | Quick Start | LI-QUK | 변경 (표기 규칙) | Check samples, consumables, and reagents for the run | Check samples, consumables, and reagents for the run. | 작업 기록 20261130-정다예-quick-start · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-01 |  | LID-QUK-003 | Quick Start | LI-QUK | 변경 (표기 규칙) | Check consumables stock | Check Consumables Stock | 작업 기록 20261130-정다예-quick-start · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-01 |  | LID-QUK-004 | Quick Start | LI-QUK | 변경 (표기 규칙) | Check reagent stock | Check Reagent Stock | 작업 기록 20261130-정다예-quick-start · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-01 |  | LID-RUN-014 | Run / Quick Start | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-QUK | 변경 (표기 규칙) | Check test protocol | Check Test Protocol | 작업 기록 20261130-정다예-quick-start · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-01 |  | LID-RUN-042 | Run / Quick Start | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-QUK | 변경 (표기 규칙) | Check waste bin/bottle | Check Waste Bin/Bottle | 작업 기록 20261130-정다예-quick-start · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-01 |  | LID-QUK-001 | Quick Start | LI-QUK | 번역 수정 (Korean) | 빠른 시작 | 빠른 검사 시작 (공통 LID-COM-MEN-037과 같게, 요청자 확인 14) | 작업 기록 20261130-정다예-quick-start · 5단계 언어셋 반영 | Claude (정다예 작업) |
