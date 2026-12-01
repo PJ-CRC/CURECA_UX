@@ -88,15 +88,15 @@ started: 2026-11-30
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
 | 1 | 1. 기능 정의가 안 된 요소: Instrument Status 영역의 [View All]에 디스크립션이 없음 (5-1은 [+More]만). 요청자 답(요청자 확인 7): Dashboard에서는 제공하지 않는 기능이고 Instrument에만 있음 → TI-DAS · LI-DAS에서 [View All]을 제거된 요소로 그림 | TI-DAS · LI-DAS #5 | 3단계 (변경 확인) | 요청자 답 (요청자 확인 7) |
-| 2 | 1. 기능 정의가 안 된 요소: Instrument Status 행(Status · Door Status · Event) 값의 뜻이 없고 "Instrument 메뉴와 동일한 구조로 해당 페이지 참고 · 표기되는 정보는 살짝 상이"라고만 적음 | TI-DAS · LI-DAS #5 | 3단계 질문 대기 | 3단계로 |
+| 2 | 1. 기능 정의가 안 된 요소: Instrument Status 행(Status · Door Status · Event) 값의 뜻이 없고 "Instrument 메뉴와 동일한 구조로 해당 페이지 참고 · 표기되는 정보는 살짝 상이"라고만 적음 | TI-DAS · LI-DAS #5 | 3단계 질문 대기 | Q2 |
 | 3 | 1. 기능 정의가 안 된 요소: 4 "CURECA 전체 구동 상태"가 가리키는 [전체 Cureca 구동 상태 값]이 asis 페이지 어디에도 없음 (원본에 없음, 추출 빠짐 아님). 장비 통합 상태 정책(POL-EQP-001 · 002)으로 풀릴 수 있음 | TI-DAS · LI-DAS #4 | 2단계 | 근거로 풀림 (POL-EQP-001 정의 표 · POL-EQP-002, DS-0003 CURECA Status) |
-| 4 | 1. 기능 정의가 안 된 요소: Today's Orders 값이 0일 때 · 리셋 직후 보이는 것이 없음 | TI-DAS · LI-DAS #1 | 3단계 질문 대기 | 3단계로 |
+| 4 | 1. 기능 정의가 안 된 요소: Today's Orders 값이 0일 때 · 리셋 직후 보이는 것이 없음 | TI-DAS · LI-DAS #1 | 3단계 질문 대기 | Q3 |
 | 5 | 5. 대상 화면에서 찾은 고칠 점: 화면 예시 Waste Bin/Bottle 줄 `Waste Bin | Full | High-throughput Extraction(1)` — `module-units.csv`의 High-throughput Extraction에는 `Waste Bin`이 없고 `DWP Waste Bin` · `DWP Film Waste Bin`만 있음 (케이스 절 예시도 같음) | TI-DAS · LI-DAS #7, 케이스 | 3단계 (용어 점검) | C12 |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: 화면 예시 시약 줄 `5X GI-B(I) MOM … | High-throughput Extraction(1) / MB Storage` — `pcr-reagents.csv` 저장 위치는 `Plate Sealing > Cold Storage` | TI-DAS · LI-DAS #6 | 2단계 (기준데이터 대조) | C13 |
 | 7 | 4. 요청과 기존 화면이 맞지 않는 곳: 진행 중인 Run 작업(`20261130-정다예-run.md`)의 LI-RUN-01 #0 · LI-RUN-P 경로에 "Dashboard > [Run]" 진입이 있으나 기존 LI-DAS에는 [Run] 버튼이 없음. POL-EQP-003의 [Run] 위치(Dashboard · Run · Quick Start)와 함께 대조 | LI-DAS #3 · #4-1 | 2단계 | Q1 |
 | Q2 | Instrument Status 행(Status · Door Status · Event) 값의 뜻 (기존 원본은 Instrument 메뉴 참고 · 「표기되는 정보는 살짝 상이」, Instrument Overview TI-INS-01-T 3-5 · 3-6 정의로 그림) | TI-DAS · LI-DAS #5 | | O | |
 | Q3 | Today’s Orders 값이 0일 때 · 리셋 직후 표기 (기존 원본 · 정책 · Common UX에 정의 없음, 기존 화면대로 숫자만 그림) | TI-DAS · LI-DAS #1 | | O | |
-| 8 | 5. 대상 화면에서 찾은 고칠 점: 디스크립션 머리 `Inventory status 영역`(T #6) / `Inventory Status 영역`(L #6) 대소문자가 다름, `Insufficient  및` 띄어쓰기 두 칸 | TI-DAS #6, LI-DAS #6 | 3단계 | 3단계로 |
+| 8 | 5. 대상 화면에서 찾은 고칠 점: 디스크립션 머리 `Inventory status 영역`(T #6) / `Inventory Status 영역`(L #6) 대소문자가 다름, `Insufficient  및` 띄어쓰기 두 칸 | TI-DAS #6, LI-DAS #6 | 3단계 | C17 |
 
 ## 대상 화면의 반영 대기 항목
 
