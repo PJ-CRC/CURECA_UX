@@ -45,7 +45,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - <span style="color:red">(6) Waste Bin/Bottle 상태</span>
 - <span style="color:red">동작</span>
   - <span style="color:red">Consumable · Reagent 데이터 로딩 중 (3) ~ (6) 영역 자리에 Spinner 노출</span>
-  - <span style="color:red">로딩 중 Total Sample · STAT Sample 값 '-' 노출, [Quick Start] 버튼 비활성화</span>
+  - <span style="color:red">로딩 중 Total Samples · STAT Samples 값 '-' 노출, [Quick Start] 버튼 비활성화</span>
 - <span style="color:red">Popup 유형 : Basic Popup (하단 [Cancel] · [Quick Start] 버튼)</span>
 - User Type : Service, Admin, User
 - L-IOS Client Mode : Main Mode, Console Mode
@@ -60,8 +60,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 **2  Run 대상 Sample 수 영역**
 - 노출 항목
-  - Total Sample : <span style="color:red">Trolley 또는 STAT Storage로 도킹된 Run 대상 Sample 수 (Sample 단위)</span>
-  - STAT Sample : <span style="color:red">Total Sample 중 STAT(응급) 상태인 Sample 수 (Total Sample에 포함됨)</span>
+  - Total Sample<span style="color:red">s</span> : <span style="color:red">Trolley 또는 STAT Storage로 도킹된 Run 대상 Sample 수 (Sample 단위)</span>
+  - STAT Sample<span style="color:red">s</span> : <span style="color:red">Total Samples 중 STAT(응급) 상태인 Sample 수 (Total Samples에 포함됨)</span>
 - <span style="color:red">정책 참고 : POL-SMP-007, POL-SMP-008, POL-SMP-005</span>
 
 **3  Run 실행을 위해 필요한 Consumable 수량 기준 재고 상태 영역**
@@ -163,7 +163,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | Popup 타이틀 · 내용 | Quick Start / Check samples, consumables, and reagents for the run. | 기존 원본 (`Quick Start_asis` LI-QUK `3543:95273`), 마침표는 공통 글자 규칙 |
-| 2 | Total Sample · STAT Sample | 1,500 / 20 | 기존 원본 `3543:95285` · `3543:95301` |
+| 2 | Total Samples · STAT Samples | 1,500 / 20 | 기존 원본 `3543:95285` · `3543:95301` |
 | 3 | 재고 상태별 항목 수 | Insufficient 10 / Low 20 / Sufficient 50 | 기존 원본 `3543:95380`, `status-values.csv` 재고 상태 |
 | 4 · 4-1 | 재고 상태별 항목 수 · 안내 문구 | Insufficient 2 / Low 30 / Sufficient 70, Expired reagents are discarded or returned unused, depending on the instrument. | 기존 원본 `3543:95317`, `status-values.csv` 재고 상태 |
 | 5 | Protocol | Pre-Treatment Protocol: Test Protocol AA (SG protocol) / Extraction Protocol: Test Protocol BB | 기존 원본 `3543:95353` |
@@ -177,8 +177,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | --- | --- | --- |
 | Quick Start | 화면 1 · 화면 8 · 케이스 Case 1-1 | |
 | Check samples, consumables, and reagents for the run. | 화면 1 · 케이스 Case 1-1 | |
-| Total Sample | 화면 2 · 케이스 Case 1-1 | |
-| STAT Sample | 화면 2 · 케이스 Case 1-1 | |
+| Total Samples | 화면 2 · 케이스 Case 1-1 | |
+| STAT Samples | 화면 2 · 케이스 Case 1-1 | |
 | Check Consumables Stock | 화면 3 | |
 | Check Reagent Stock | 화면 4 | |
 | Insufficient | 화면 3 · 화면 4 | |
