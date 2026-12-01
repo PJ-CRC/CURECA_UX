@@ -29,7 +29,7 @@ started: 2026-12-01
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 MD 두 개(TI-TMG-02 · LI-TMG-02) 다 씀, Figma 자리 잡기부터 그릴 차례 (다시 읽을 곳: 3단계 `flow/3-design.md` 절차 2 · 공통 3 · 공통 4 · 공통 5 · "절차 공통: 하지 않는 것" · 마침 점검, `flow/3-design-case3.md` 전체, `reference-rules/description.md` 5 · 7절 / 작업 기록 "설계" 화면별 작업 · "질문 대기" · "변경 확인", 화면 MD `screens/tobe/test-management/`)
+이어서 작업할 곳: 3단계 · 자리 잡음 (CID 2개, `Test Status_tobe(작업중)-bk` 페이지: 메뉴 단위 표시 · 메뉴 보드 · 차수 보드 · 빈 섹션 TI-TMG-02 4478:26062 · LI-TMG-02 4478:26067), TI-TMG-02부터 그릴 차례 (다시 읽을 곳: 3단계 `flow/3-design-case3.md` 흐름 · 공통 3 / 작업 기록 "요건 목록" 요건 1 · "설계" 화면별 작업 · "질문 대기" · "변경 확인")
 
 ## 요청
 
