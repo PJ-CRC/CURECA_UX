@@ -194,6 +194,14 @@ started: 2026-12-01
 ### 찾은 것
 - 화면 MD 3-2: 기존 참고 줄(`참고 예시 : …`, `(참고 : …)`, `상태값 : COMM-4-a`)을 `케이스 참고` · `공통 UX 참고` 줄로 옮김(모양만). Case 2 원본 케이스 패널에 디스크립션이 없어 노란 띠 설명을 비워 둠. Case 3 케이스 패널 1번 내용을 Case 3-1 노란 띠 설명에 더함(`flow/3-design-case3.md` 공통 5)
 - 용어 목록대로 디스크립션의 검체 → Sample, 표출 → 노출로 씀(변경 확인 없음, 디스크립션 설명 글만)
+- 그리는 곳: 요청 때 페이지 `Test Status_tobe(작업중)`가 `Test Status_tobe(작업중)-bk`로 이름이 바뀌어 있어 물음 → 「-bk 페이지에 그대로 그리기」(서보경, 2026-12-01 14:52). 페이지 이름이 `{메뉴}_tobe` 꼴이 아님
+- 장비 통합 상태 표시: 원본 Label/Status/Round(Running) → Common UX Status/CURECA (Running), 너비 110(원본) · 높이 25(컴포넌트 그대로), 원본 세로 가운데. GNB · LNB는 Common UX Navigation/GNB · LNB T-IOS (Single) · L-IOS, 열린 메뉴 Test Management, Test Status Selected On(Dashboard 작업과 같은 System 값)
+- 원본 기획 프레임 안의 빈 프레임(3543:120735, 프레임 밖 2113,3101)과 크기 0 그룹(3543:120736, 프레임 밖 -1225,1256 Icon 1개)은 화면에 보이지 않는 찌꺼기라 옮기지 않음. 케이스 프레임의 같은 빈 프레임 2개도 옮기지 않음
+- 원본 케이스 프레임은 Case 3 · 4에 노란 띠가 없고 Case 1 · 2만 노란 띠(Table 인스턴스)가 있음. 화면 MD 케이스 블록대로 3-1 · 4-1 노란 띠를 둠. 원본 케이스 패널(Case 3 패널 1번)은 옮기지 않고 3-1 설명에 더함(화면 MD와 같음)
+- 차수 보드 값은 요청자에게 받지 않아 원본 차수 보드 · 시스템 구분 글(`2.1 2차`)대로 `2.1 2차`로 둠. 기획 진행 표시는 원본 `✅ SB-Update : 2026.04.28 (컨펌 완료)` → `검토 완료`로 옮김
+- L 화면: 원본 L의 Batch 카드 순서가 003 · 002 · 001이라 복제한 T에서 카드 순서만 바꿈(글자 · 수는 T와 같음, 원본 대조로 확인). LI 화면 MD 화면 예시 글자 표의 「001 카드 Completed 1532」는 1532가 003 카드에 있어 「003 카드」로 고침
+- 화면 예시 글자 표(Case 1 ~ 4)대로 Case 3 · 4 조각의 Completed 1532도 1,532로 고침(C8 관련된 곳에 더함), Case 3 조각에도 Not tested가 있어 Not Tested로 고침(C3 관련된 곳에 더함)
+- 케이스 3 마무리 확인: 따온 요소 9개 · 점선 사각형 6개의 크기 · 모서리 · 글자 수가 원본과 같음. 인스턴스 안쪽 도형 · 글자 수만 다른데, 원격 사본을 이 파일 원본 컴포넌트(Arrow/Chevron_Right · Square · Status/CURECA)로 바꾼 데서 생김
 
 ## 질문 대기
 
@@ -208,7 +216,7 @@ started: 2026-12-01
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | CURECA 구동 상태, 장비 구동 상태 | 장비 통합 상태로 씀 (용어집) | | TI-TMG-02 · LI-TMG-02 #1 | `glossary/terms.csv`, 반영 대기 LI-TMG-02-R02 · TI-TMG-02-R04 | O | - | |
 | C2 | Patial Running | Partial Running으로 씀 (용어집) | | TI-TMG-02 · LI-TMG-02 #1 | `glossary/terms.csv`, 반영 대기 LI-TMG-02-R01 · TI-TMG-02-R02 | O | - | |
-| C3 | 화면 글자 Not tested | Not Tested로 씀 (용어집) | Not tested → Not Tested | TI-TMG-02 · LI-TMG-02 #2-2 · #3-2 · Case 1 · 2 · 4 | `glossary/terms.csv`, 반영 대기 LI-TMG-02-R01 · TI-TMG-02-R03 | O | - | |
+| C3 | 화면 글자 Not tested | Not Tested로 씀 (용어집) | Not tested → Not Tested | TI-TMG-02 · LI-TMG-02 #2-2 · #3-2 · Case 1 · 2 · 3 · 4 | `glossary/terms.csv`, 반영 대기 LI-TMG-02-R01 · TI-TMG-02-R03 | O | - | |
 | C4 | Case 1-1 "Ready가 될 때까지 노출 이후 사라짐" | 모든 Batch가 끝나 Ready가 된 뒤에도 카드를 남겨 두고 다음 Running 시작 때 지움 (POL-SMP-004 규칙 1) | | TI-TMG-02 · LI-TMG-02 #3 · Case 1-1 · Case 4 | POL-SMP-004 규칙 1, 반영 대기 LI-TMG-02-R04 · TI-TMG-02-R06 (요청자 답 안 1) | O | O | |
 | C5 | D.A.PC | D.A PC로 씀 (용어집) | | TI-TMG-02 · LI-TMG-02 #3-1 | `glossary/terms.csv`, POL-SMP-002 | O | - | |
 | C6 | #2-2 Progress>Total · #3-2 Progress/Total 등 표기 다름 | 두 곳 같은 글: Progress (Processed / Total) 아래 Processed · Total · STAT 하위 줄 | | TI-TMG-02 · LI-TMG-02 #2-2 · #3-2 | 반영 대기 LI-TMG-02-R05 · TI-TMG-02-R08 (요청자 답 안 1) | O | - | |
