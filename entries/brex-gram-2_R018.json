@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R018",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-01T11:05:23+09:00",
+  "status": "보류",
+  "at": "2026-12-01T11:11:26+09:00",
   "createdAt": "2026-12-01T09:49:21+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,13 +18,27 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-538613\n\n위 피그마 링크 참고하여 단계별로 진행해줘.",
-  "note": "케이스 3 · 2단계 · 근거 읽는 중 (1단계 마침 점검 통과)\n\n작업 기준: basis 2026-12-01 09:55 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 @원본 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 @원본 · 화면 정의서 화면 정의서 @원본",
+  "note": "케이스 3 · 1 ~ 2단계 · 20261201-하승현-protocol-setting — 1단계를 마치고 2단계 근거 대조를 했습니다. 정책 수정 범위 하나만 확인해 주세요.\n\n**[2단계] 근거를 확인해 주세요**\n- 1단계: Q12 ~ Q19 답대로 반영 대기 17개를 「작업 중」으로, 1개(TI-STN-03-01-02-01-V-R01)는 「제외」. 마침 점검 통과\n- 요건 1 읽는 강도: 케이스 3 (다시 그리기) — POL-TST-006 · POL-TST-007 · POL-TST-001(규칙 3) · 권한 · 모드 표 · Alert 카탈로그 · 검체 타입 표 · 용어집\n\n**1. 대조 — 기존 화면이 정책과 다름 (3단계에서 고쳐 그림, 4단계에서 변경 확인)**\n- C1 [Edit] · [Copy] · [Modify]: 장비 통합 상태 Not Initialized · Ready일 때만 활성 (POL-TST-006 규칙 3)\n- C2 Modify 팝업: SG protocol 체크박스 비활성 · 이름은 글로 (규칙 2)\n- C3 Extraction Protocol Setting: Plate 배치 고정 설명, `N/A` · `Not use` → `Not Used`, `TIP` → `Tip` (POL-TST-007)\n- C4 Sample Type 10개 → 14개 / C5 `Raw_stool` · `eNAT_stool` · `Fecal_swab` → `Raw stool` · `eNAT stool` · `Fecal swab` (검체 타입 표, L-IOS 화면도)\n- C6 [Delete] Confirm_009 → 새 삭제 확인 Confirm / C7 순서 변경 방향 / C8 IA CID / C9 Tab · Pagination · 날짜 형식\n- User Type · L-IOS Client Mode는 권한 · 모드 표와 같음\n\n**2. 대조 — 정책에 없음 → 정책 수정 범위 (논의 대상)**\n- 1 DS-0027 Pre-Treatment Protocol 최대 개수 — 요청자 답(고객 확인)대로 논의 중, 3단계 질문 대기 Q1\n- 2 DS-0028 Sample Type별 Process 최대 개수 — 요청자 답(고객 확인)대로 논의 중, 질문 대기 Q2\n- 3 DS-0029 사용 중(Applied)인 Protocol을 지울 수 있는지 — 아래 Q20\n\n**3. 영향 화면 (2단계에서 더한 것)** — 없음. POL-TST-006 · 007의 `cids`가 모두 이 작업 화면\n- 3단계에서 질문 대기로 그릴 것: Q3 ~ Q10 (Operation conditions 추가 · 삭제 버튼, 검체별 디폴트 값, Process 1개 남았을 때 삭제, Mixing time 범위, Heating 없는 Plate 온도, 25개일 때 Copy, 상태 안내 배너) — 4단계에서 여쭙니다\n\n**[질문 대기]** 위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ20 DS-0029 사용 중(Applied)인 Protocol 삭제 (TI-STN-03-01-01 · TI-STN-03-02-01 #2, 지금은 사용 중 Protocol도 골라 지울 수 있게 적힘)\n  - 안 가 (추천)\n    사용 중인 Protocol은 지울 수 없음 — 그 행 체크박스 비활성. 다른 Protocol을 Apply한 뒤 지움\n  - 안 나\n    지울 수 있고, 지우면 SG protocol이 사용 중(Applied)이 됨\n  - 논의 중으로 둠\n    3단계에 질문 대기로 그림\n  답하시면 3단계(화면 설계)로 넘어갑니다.\n\n규칙 점검: 1단계 절차 5 \"답을 받은 뒤\" · 마침 점검, 2단계 절차 1 ~ 5 지킴(Common UX는 3단계에서 읽음). Figma는 고치지 않음\n작업 기준: basis 2026-12-01 09:55 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 @원본 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 @원본 · 화면 정의서 화면 정의서 @원본",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "[2단계] Q20 DS-0029 사용 중인 Protocol 삭제를 골라 주세요. 답하시면 3단계로 넘어갑니다.",
+    "options": [
+      {
+        "label": "안 가"
+      },
+      {
+        "label": "안 나"
+      },
+      {
+        "label": "논의 중으로 둠"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-01T10:45:04+09:00",
