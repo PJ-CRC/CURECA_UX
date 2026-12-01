@@ -3117,3 +3117,4 @@
 | 2026-12-01 |  | LID-RUN-014 | Run / Quick Start | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-QUK | 변경 (표기 규칙) | Check test protocol | Check Test Protocol | 작업 기록 20261130-정다예-quick-start · 5단계 언어셋 반영 | Claude (정다예 작업) |
 | 2026-12-01 |  | LID-RUN-042 | Run / Quick Start | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-QUK | 변경 (표기 규칙) | Check waste bin/bottle | Check Waste Bin/Bottle | 작업 기록 20261130-정다예-quick-start · 5단계 언어셋 반영 | Claude (정다예 작업) |
 | 2026-12-01 |  | LID-QUK-001 | Quick Start | LI-QUK | 번역 수정 (Korean) | 빠른 시작 | 빠른 검사 시작 (공통 LID-COM-MEN-037과 같게, 요청자 확인 14) | 작업 기록 20261130-정다예-quick-start · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-01 |  | LID-EVT-034 | Event History | LI-EVT-01-P | 변경 (표기 규칙) | Enter action details. | Enter action details | Placeholder는 마침표 없음 (UX가이드 4장 공통 글자 규칙) · Event History 디스크립션 점검 (2026-12-01 채팅) | Claude (서보경 요청) |
