@@ -110,17 +110,103 @@ started: 2026-12-01
 
 ## 근거
 
+요건 1 · 읽는 강도: 케이스 3 (다시 그리기). basis 없는 화면(케이스 3)이라 basis 뒤 바뀐 것 보기는 하지 않음.
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-SMP-001 | ① cids에 TI-TMG-01 · LI-TMG-01, ③ 화면 MD 관련 정책 | O | TI · LI #1-5 Status · #2-1 Status · Case 1 · LI Sample 상태값 표 | 정의: Sample 상태는 Ordered, Ready, Running, Completed, Failed, Not Tested. 로딩 = Prep 시스템이 Sample Barcode를 읽는 것. 규칙 1: LIS에서 오더를 받으면 Ordered. 규칙 2: Trolley 도킹(또는 STAT Storage) 뒤 [Run Start]를 누르면 Ordered가 모두 Ready. 규칙 3: 로딩되어 진행되면 Running, 정상 끝 Completed, 실패 Failed. 규칙 4: Ready였던 Sample이 Prep 시스템에서 진행되지 못한 채 회수되면 Not Tested (Barcode 훼손 · Socket 위치 Barcode 불일치). 규칙 6: [Run Start] 뒤 Run이 중단되어 Prep 시스템에 들어가지 못한 채 Trolley가 도킹 해제되면 다시 Ordered. 규칙 7: Failed 결과는 LIS로 보내지 않음 |
+| 1 | 정책 | POL-SMP-002 | ① cids, ③ | O | TI · LI #2-1 Order Date · Start · End Date/Time · Canceled Date, TI-TMG-01-P #2 | 정의 Sample 단위(Test Order): Start = Prep 쪽에서 Sample Barcode를 읽은 시점, End = L-IOS가 D.A PC에서 그 검사 결과를 받은 시점. 규칙 1: Order Date · Canceled Date는 LIS에서 오더를 받은 일자 · 취소된 일자. 규칙 4: 일시는 YYYY-MM-DD hh:mm:ss |
+| 1 | 정책 | POL-SMP-003 | ① cids, ③ | - | | (재검사 절차 규칙이라 Test Order 화면 요소에 쓰이지 않음) |
+| 1 | 정책 | POL-SMP-005 | ① cids, ③ | O | TI · LI #0 · #2 (검사 항목 단위 리스트), #3 Total Products | 정의: Product 단위 = Sample 하나의 검사 항목 하나를 한 줄로 셈. 규칙 2: Test Order는 Product 단위로 보여 줌 |
+| 1 | 정책 | POL-SMP-006 | ① cids, ③ | O | TI · LI #2-1 Canceled · Canceled Date · Case 1-3 | 규칙 1: 검사가 시작된 뒤 오더가 취소되어도 검사를 끝까지 진행함. 규칙 2: 진행 중이어도 오더가 취소된 시점에 취소 여부와 Canceled Date를 보여 줌 |
+| 1 | 정책 | POL-SMP-008 | ① cids, ③ | O | TI · LI #3 STAT · #1 STAT Only · #2-1 STAT | 정의: STAT Sample = STAT Storage로 넣는 응급 Sample. 규칙 3: Test Order와 Run 준비 화면은 Total Sample과 함께 STAT Sample 수를 따로 보여 줌 |
+| 1 | 정책 | POL-COM-006 | ① cids, ③ · 반영 대기 R02 · R04 · R07 · R08 · R09 | O | TI · LI #4 [Import] · [Export] | 규칙 1: 내보내는 파일은 모두 .csv ("엑셀파일", ".CVS", CSV는 .csv로 씀). 규칙 3: T-IOS는 [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음), 저장 위치는 브라우저 설정 (DS-0019). 규칙 4: L-IOS는 [Export]를 누르면 경로 저장 또는 USB 저장을 고르는 Popup (Common UX COMM-5-m(2/4) Import / Export Popup), 기본 경로는 System Setting의 Export / Import Location. 표: Test Management TI · LI-TMG-01 = Test Order 목록. 규칙 5: Test Order의 [Import]는 .csv와 엑셀 파일을 모두 받음. 예외: Import 형식은 고객과 다시 정함 (CA-0008) |
+| 1 | 정책 | POL-TST-010 | ① cids | O | TI · LI #1-2 Product · #1-3 Sample Type · 예시 값 | 규칙 1: 검사 항목 · 검체 타입은 Assay Pack(Master, PCR 파일)에서 받아 보여 줌. 화면설계서의 예시 값도 이 실제 값(`glossary/test-items.csv`, `glossary/sample-types.csv`)을 씀 (요청자 답 Q7 "Assay Pack Setting에서 등록된 검사 항목 목록"과 같은 방향) |
+| 1 | 기준 자료 | `glossary/status-values.csv` Sample 상태 | ④ POL-SMP-001 data | O | TI · LI #1-5 드롭다운 · #2-1 Status · LI Sample 상태값 표 | 순서: Ordered (Gray) · Ready (Blue) · Running (Green) · Completed (Navy) · Failed (Red) · Not Tested (Orange), 컴포넌트 Status/Sample |
+| 1 | 기준 자료 | `glossary/test-items.csv` | ④ POL-TST-010 data | O | TI · LI #1-2 · 예시 행 Product, TI-TMG-01-P 예시 | 검사 항목 30종 (UI 표기 RP1 · RP2 · RP3 · PB · … · GI-B1 · GI-B2 · GI-P · Allplex HPV28 · STI-12 · …). 기존 예시 값은 모두 목록에 있음 |
+| 1 | 기준 자료 | `glossary/sample-types.csv` | ④ POL-TST-010 data | O | TI · LI #1-3 드롭다운 · 예시 행 Sample Type | 14종: Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen (기존 #1-3 목록과 같음, 쉼표만 빠짐) |
+| 1 | Alert · Toast | `alert/alert-catalog.csv` Alert_031 | 디스크립션 #4 | O | TI · LI #4 [Import] | Alert_031 Error · "Invalid file format." / "The file format is incorrect. Please check the file and try again using the provided template." · OK 선택 시 Alert 닫힘. 사용 화면 LI-TMG-01, TI-TMG-01 |
+| 1 | Alert · Toast | `alert/alert-catalog.csv` Confirm_031 | 디스크립션 TI-TMG-01-P #5 | O | TI-TMG-01-P #5 [Resend All] | Confirm_031 Progress · "Resend all test results?" / "All {N} test results will be resent to LIS." · Resend → 전체 항목 LIS로 재전송 요청 & Alert_047 / Cancel → 변경 없음 |
+| 1 | Alert · Toast | `alert/alert-catalog.csv` Alert_047 | 디스크립션 TI-TMG-01-P #5 · #6 | O | TI-TMG-01-P #5 · #6 | Alert_047 Done · "Resend requested." / "The test results have been sent to LIS for resending." · 조건: [Resend Selected] 선택 / Confirm_031에서 [Resend] 선택 · OK → Alert 닫힘 & TI-TMG-01 리스트 갱신 |
+| 1 | 기준 자료 | `policy/permission-matrix.csv` Test Management | 0번 User Type 확인 | O | TI · LI #0, TI-TMG-01-P #0 (Popup은 속한 메뉴 줄) | Test Management: Service O · Admin O · User O |
+| 1 | 기준 자료 | `policy/client-mode-matrix.csv` Test Management > Test Order | 0번 L-IOS Client Mode 확인 (LI만) | O | LI #0 | Main Mode O · Console Mode O · MS Mode O |
+| 1 | 장비 | `policy/modules/` | ⑤ 화면에 Module 이름 없음 (Prep 시스템은 System 용어) | - | | (Module 문서를 쓸 요소 없음) |
+| 1 | 논의 대상 | DS-0019 | 글자로 찾음 (TI-TMG-01 cids) | O | TI #4 [Export] | 종료: T-IOS [Export]는 웹 브라우저 다운로드로 바로 내려받음 (POL-COM-006 규칙 3에 반영됨) |
+| 1 | 논의 대상 | DS-0001 · DS-0004 · DS-0008 | 글자로 찾음 (Test Order · cids) | - | | (모두 종료. DS-0008 "팝업 → Popup"은 용어 목록으로 씀) |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 근거로 삼는 것 |
+| --- | --- |
+| TI · LI #1-1 Sample ID 입력 · #1-4 Date · #1-6/#1-7 · #1-7/#1-8 Canceled Only · STAT Only · #5 페이지네이션 | 관련 자료 없음. 기존 UX 화면설계서만 근거 (Common UX는 3단계) |
+| TI #1-6 LIS Transmission · #2-1 Send Results (LIS), TI-TMG-01-P 전체(리스트 대상 · 정렬 · 버튼) | 관련 자료 없음 (LIS 재전송 정책 없음, Alert · Confirm 카탈로그만 있음). 기존 UX 화면설계서만 근거 |
+| TI · LI #2 정렬 · #3 요약 지표(Total Samples · Total Products) | 관련 자료 없음 (POL-SMP-005 · 008은 단위 · STAT 수만). 기존 UX 화면설계서만 근거 |
+| TI · LI #2 목록 대상 (접수된 검체 전체) | 요청자 답 Q8 (2026-12-01). POL-SMP-001 규칙 1(LIS 오더 접수 = Ordered)과 맞음 |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 1 · TI · LI #1-5 Status 드롭다운 순서 "All, Ordered, Ready, Not Tested, Running, Completed, Failed" | 기존 화면이 정책과 다름 | `glossary/status-values.csv` Sample 상태 순서 (Not Tested 맨 끝) | C1 |
+| 1 · TI · LI #2-1 · TI-TMG-01-P #2 "D.A.PC" | 기존 화면이 정책과 다름 | `glossary/terms.csv` D.A PC, POL-SMP-002 | C2 |
+| 1 · TI · LI #2-1 · TI-TMG-01-P #2 Start Date/Time "Prep 장비에서 바코드 찍은 시간 시점" | 기존 화면이 정책과 다름 | POL-SMP-002 정의, `glossary/terms.csv` Prep 시스템, 반영 대기 R03 (요청자 답 Q6) | C3 |
+| 1 · TI · LI #2 "Test order 리스트", "응급 서랍" | 기존 화면이 정책과 다름 | `glossary/terms.csv` Drawer, 반영 대기 TI-R02 · R06 · LI-R04 | C4 |
+| 1 · TI · LI #2 정의 "도킹된 상태의 검체 리스트" | 기존 화면이 정책과 다름 | 반영 대기 TI-R07 · LI-R06 (요청자 답 Q8), POL-SMP-001 규칙 1 | C5 |
+| 1 · TI #0 · #2-1 "T-IOS를 통해 / T-IOS에서 수신되는" | 기존 화면이 정책과 다름 | 반영 대기 TI-R01 (요청자 답 Q5), POL-SMP-001 규칙 1 · POL-SMP-002 규칙 1 (LIS에서 받음) | C6 |
+| 1 · TI · LI #4 [Import] 형식 "CSV" · ".CVS" | 기존 화면이 정책과 다름 | POL-COM-006 규칙 5, 반영 대기 TI-R04 · LI-R02 (요청자 답 Q3) | C7 |
+| 1 · TI #4 [Export] "윈도우 탐색기가 호출되며 경로 지정" | 기존 화면이 정책과 다름 | POL-COM-006 규칙 1 · 3, DS-0019, 반영 대기 TI-R04 · R08 · R09 (요청자 답 Q2) | C8 |
+| 1 · LI #4 [Import] · [Export] ".CVS", Export 형식 | 기존 화면이 정책과 다름 | POL-COM-006 규칙 1 · 4, 반영 대기 LI-R01 · R02 · R07 (요청자 답 Q4). Common UX 번호는 정책이 COMM-5-m(2/4), 기존 화면은 COMM-5-j(4/4) - 3단계에서 comm-index로 확인 | C9 |
+| 1 · TI · LI #1-2 Product 목록 11개 고정 | 기존 화면이 정책과 다름 | POL-TST-010 규칙 1, 반영 대기 TI-R05 · LI-R05 (요청자 답 Q7) | C10 |
+| 1 · TI-TMG-01-P #0 User Type 없음 (머리말 user_type 비어 있음) | 기존 화면이 정책과 다름 | `policy/permission-matrix.csv` Test Management (Service · Admin · User) | C11 |
+| 1 · TI · LI #0 User Type · LI L-IOS Client Mode | 정책에 있음 | 권한 · 모드 표와 asis 머리말 값이 같음 | 3단계에서 0번에 적음 |
+| 1 · TI · LI #4 [Import] 일괄 등록 전 Confirm | 정책에 없음 (카탈로그에 해당 Confirm 없음) | 뒤 단계용 확인 항목 3 | Q1 (화면에서 물음, 정책을 바꾸는 일은 아님) |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| (없음 - 요청자 답 Q2 · Q3 · Q7 · Q8이 POL-COM-006 · POL-TST-010 · POL-SMP-001과 같은 방향. Q1은 화면 질문 대기로 둠) | | | | | |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| D.A.PC | D.A PC | TI · LI #2-1 End Date/Time, TI-TMG-01-P #2 | | 2단계 |
+| Prep 장비 | Prep 시스템 | TI · LI #2-1 Start Date/Time · Case 1-1 · LI Sample 상태값 표, TI-TMG-01-P #2 | | 2단계 |
+| 바코드 | Barcode | TI · LI #2-1 · Case 1-1 · Case 패널 2 · LI Sample 상태값 표, TI-TMG-01-P #2 | | 2단계 |
+| 응급 서랍 | STAT Storage의 Drawer | TI · LI #2 정의 | | 2단계 |
+| 검체 | Sample | TI · LI #0 · #1-1 · #1-3 · #1-7 · #1-8(L #1-6 · #1-7) · #2 · #2-1 · Case 1, TI-TMG-01-P #2 | | 2단계 |
+| 팝업 | Popup | TI · LI #4, TI-TMG-01-P #0 · #5 · #6 | | 2단계 |
+| 표출 (항목 · 값) | 노출 | TI · LI #2-1 · #3 | | 2단계 |
+| Check box, 체크박스 | Checkbox | TI #1-7 · #1-8, LI #1-6 · #1-7, TI-TMG-01-P #2-2 | | 2단계 |
+| Test order 리스트 | Test Order 리스트 | TI · LI #2 제목 | | 2단계 |
+| .CVS, 엑셀파일, CSV | .csv | LI #4, TI #4 | | 2단계 |
+
 ## 설계
 
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | [Import]로 파일을 고른 뒤 검사 오더를 일괄 등록하기 전에 다시 묻는 Confirm을 둘지 (Alert 카탈로그에 해당 Confirm 없음) | TI-TMG-01 · LI-TMG-01 #4 | | O | |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | Status 드롭다운 All, Ordered, Ready, Not Tested, Running, Completed, Failed | 상태값 표 순서 All, Ordered, Ready, Running, Completed, Failed, Not Tested로 씀 (status-values.csv) | | TI-TMG-01 · LI-TMG-01 #1-5 | `glossary/status-values.csv` Sample 상태 | O | O | |
+| C2 | D.A.PC | D.A PC로 씀 (용어집) | | TI-TMG-01 · LI-TMG-01 #2-1, TI-TMG-01-P #2 | `glossary/terms.csv` D.A PC | O | - | |
+| C3 | Start Date/Time "Prep 장비에서 바코드 찍은 시간 시점" | Prep 시스템에서 Sample Barcode를 읽은 시점으로 씀 (POL-SMP-002) | | TI-TMG-01 · LI-TMG-01 #2-1, TI-TMG-01-P #2 | POL-SMP-002 정의, 반영 대기 LI-TMG-01-R03 · TI-TMG-01-R03 (요청자 답 Q6) | O | - | |
+| C4 | #2 "Test order 리스트", "응급 서랍" | Test Order 리스트, STAT Storage의 Drawer로 씀 (용어집) | | TI-TMG-01 · LI-TMG-01 #2 | `glossary/terms.csv`, 반영 대기 LI-TMG-01-R04 · TI-TMG-01-R02 · R06 | O | - | |
+| C5 | #2 정의 "도킹된 상태의 검체 리스트" | 검사 접수된 Sample 전체 리스트(Ordered 포함, 검사 항목 단위)로 씀 | | TI-TMG-01 · LI-TMG-01 #2 | 반영 대기 LI-TMG-01-R06 · TI-TMG-01-R07 (요청자 답 Q8), POL-SMP-001 규칙 1 | O | O | |
+| C6 | #0 "T-IOS를 통해 접수 받은", #2-1 "T-IOS에서 수신되는" | LIS에서 접수 · 수신되는 정보로 씀 | | TI-TMG-01 #0 · #2-1 | 반영 대기 TI-TMG-01-R01 (요청자 답 Q5) | X (TI만) | O | |
+| C7 | [Import] 형식 CSV (L은 .CVS) | .csv와 엑셀 파일을 모두 받음 (POL-COM-006 규칙 5) | | TI-TMG-01 · LI-TMG-01 #4 | POL-COM-006 규칙 5, 반영 대기 TI-TMG-01-R04 · LI-TMG-01-R02 (요청자 답 Q3) | O | O | |
+| C8 | [Export] 윈도우 탐색기로 경로 지정 | 웹 브라우저 다운로드로 바로 내려받음(저장 경로 고르지 않음), 파일 형식 .csv (POL-COM-006 규칙 1 · 3) | | TI-TMG-01 #4 | POL-COM-006 규칙 1 · 3, DS-0019, 반영 대기 TI-TMG-01-R04 · R08 · R09 (요청자 답 Q2) | X (TI만) | O | |
+| C9 | [Import] · [Export] ".CVS", Export 형식 없음 | 파일 형식 .csv, [Export]는 경로 · USB 저장 Popup 그대로 (POL-COM-006 규칙 1 · 4) | | LI-TMG-01 #4 | POL-COM-006 규칙 1 · 4, 반영 대기 LI-TMG-01-R01 · R02 · R07 (요청자 답 Q4) | X (LI만) | - | |
+| C10 | #1-2 Product 드롭다운 목록 11개 고정 | Assay Pack Setting에서 등록된 검사 항목 목록을 불러옴 (POL-TST-010 규칙 1) | | TI-TMG-01 · LI-TMG-01 #1-2 | POL-TST-010 규칙 1, 반영 대기 TI-TMG-01-R05 · LI-TMG-01-R05 (요청자 답 Q7) | O | O | |
+| C11 | #0 User Type 없음 | User Type : Service, Admin, User (Test Management 메뉴 줄) | | TI-TMG-01-P #0 | `policy/permission-matrix.csv` Test Management | X (TI 단독) | - | |
 
 ## 검토 질의
 
