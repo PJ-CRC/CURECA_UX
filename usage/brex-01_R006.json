@@ -1,0 +1,28 @@
+{
+  "id": "brex-01_R006",
+  "kind": "request",
+  "reqId": "R006",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-01T15:36:49+09:00",
+  "from": "2026-12-01T15:33:49+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Test Order_tobe(작업중-bk)",
+  "frame": "",
+  "nodeId": "",
+  "text": "Test Order 메뉴 옮겨줘\n이전 asis 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-97051&t=OAli4FcnreqZfh0m-1",
+  "models": {
+    "claude-opus-5-5": 25
+  },
+  "calls": 25,
+  "input": 47,
+  "cacheWrite": 166065,
+  "cacheRead": 2827884,
+  "output": 22426,
+  "total": 3016422,
+  "usd": 2.3428
+}
