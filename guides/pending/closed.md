@@ -199,6 +199,7 @@
 | TI-STN-04-01-T-R04 | Setting | Interface Configuration (TI-STN-04-01-T) | 기준 자료 변경 | CURECA가 여러 대일 때(TI-ADS) LIS 설정이 장비마다인지 화면에 없음 | 디스크립션에 넣음: LIS 설정은 상단에서 고른 CURECA마다 | POL-SYS-001 규칙 7, POL-COM-005 | 반영 완료 (2026-11-27) |
 | TI-STN-04-02-T-R01 | Setting | Code Mapping (TI-STN-04-02-T) | 기준 자료 변경 | Sample Type 이름 예시 (Aspirate, Cary-blair, Cellpreserv 등) | `glossary/sample-types.csv`의 UI 표기와 맞춤 | `glossary/sample-types.csv` | 반영 완료 (2026-11-27) |
 | TI-STN-04-02-T-R02 | Setting | Code Mapping (TI-STN-04-02-T) | 점검 발견 | 4 Done·Enter로 "입력값 저장 처리"와 5 [Save]로 최종 저장이 섞임 | 행 단위 확정과 [Save] 저장을 구분해 씀 | 디스크립션 | 반영 완료 (2026-11-27) |
+| TI-STN-04-02-T-R03 | Setting | Code Mapping (TI-STN-04-02-T) | 기준 자료 변경 | Assay Pack 데이터 키 이름(fileType, sampleTypeInfo 등)을 디스크립션에 직접 적음 | 데이터 정의는 Assay Pack 기준 자료로 옮기고 ID로 참조 | 헌법 3조 | 반영 완료 (2026-12-02, 디스크립션 점검: 데이터 키 이름 대신 POL-SYS-002 말로 씀) |
 | LI-INS-02-01-P-R03 | Instruments | Management Popup (LI-INS-02-01-P) | 기준 자료 변경 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) | POL-EQP-010 | 제외 (2026-11-30, 바꾸지 않음) |
 | TI-INS-02-01-P-R06 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Module 상태가 Running이 아닌 이유(Error, Paused 등)로 바꿀 수 없을 때의 알럿이 없음. Alert_013은 "while the module is running" | 알럿 정의 필요 | POL-EQP-009, 헌법 8조 | 제외 (2026-11-30, 바꾸지 않음) |
 | TI-INS-02-01-P-R07 | Instruments | Management Popup (TI-INS-02-01-P) | 기준 자료 변경 | Error Rate 표시 위치 | 고객 논의 중(CA-0001) | POL-EQP-010 | 제외 (2026-11-30, 바꾸지 않음) |
