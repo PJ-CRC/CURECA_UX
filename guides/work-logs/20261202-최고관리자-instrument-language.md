@@ -29,7 +29,7 @@ started: 2026-12-02
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5번 질문(요청자 확인 1 ~ 13) 답 기다림. 답 받으면 "답을 받은 뒤" 1 ~ 3 (요청자 확인 표 답 채우기 · 반영 대기 상태 고침 · 마침 점검) 뒤 2단계로 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "대상 화면의 반영 대기 항목" · "요청자 확인")
+이어서 작업할 곳: 1단계 · 절차 5번 요청자 확인 12 · 13은 답 받음(2026-12-02), 1 ~ 11(UI 확정 글자) 답이 빠져 화면 글자를 함께 보이고 다시 물음 - 답 기다림. 답 받으면 "답을 받은 뒤" 1 ~ 3 (요청자 확인 표 답 채우기 · 반영 대기 상태 고침 · 마침 점검) 뒤 2단계로 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "대상 화면의 반영 대기 항목" · "요청자 확인")
 
 ## 요청
 
@@ -107,8 +107,8 @@ started: 2026-12-02
 | 1 언어셋 줄 확인 (같음) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R08 | `Sample Preparation (Prep) System` (LID-INS-001) · `View All` (LID-INS-060) | UI 확정 글자와 맞춤 (1단계에서 받음) | |
 | 1 언어셋 줄 확인 (같음) | All Tab (LI-INS-02-T) | LI-INS-02-T-R10 | `Waste Bin (Upper)` (LID-IVT-147) · `Waste Bin (Lower)` (LID-IVT-148) · `Lock Status` (LID-INS-063) · `Current Temp` (LID-INS-064) | UI 확정 글자와 맞춤 (1단계에서 받음) | |
 | 1 언어셋 줄 확인 (같음) | All Tab (TI-INS-02-T) | TI-INS-02-T-R11 | `Waste Bin (Upper)` (LID-IVT-147) · `Waste Bin (Lower)` (LID-IVT-148) · `Lock Status` (LID-INS-063) · `Current Temp` (LID-INS-064) | UI 확정 글자와 맞춤 (1단계에서 받음) | |
-| 2 논의 결정 DS-0032 (POL-EVT-001 규칙 6) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R06 | 4-1 Event Tooltip "표시 기준 : Open 상태 Event 중 최신 1건 노출" | 디스크립션에 넣음: 표시 기준 : Open 상태 Event 중 Error Level의 최신 1건을 우선 노출(Error가 없으면 Warning의 최신 1건), 아이콘도 그 Event의 Level로 표현 | |
-| 2 논의 결정 DS-0032 (같음) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R07 | (같음) | (같음) | |
+| 2 논의 결정 DS-0032 (POL-EVT-001 규칙 6) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R06 | 4-1 Event Tooltip "표시 기준 : Open 상태 Event 중 최신 1건 노출" | 디스크립션에 넣음: 표시 기준 : Open 상태 Event 중 Error Level의 최신 1건을 우선 노출(Error가 없으면 Warning의 최신 1건), 아이콘도 그 Event의 Level로 표현 | 이번엔 안 함 (2026-12-02, 요청자 확인 12) |
+| 2 논의 결정 DS-0032 (같음) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R07 | (같음) | (같음) | 이번엔 안 함 (2026-12-02, 요청자 확인 12) |
 
 ## 근거
 
@@ -143,8 +143,8 @@ started: 2026-12-02
 | 9 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Waste Bin (Lower)의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T Case 1-2 · LID-IVT-148 | | |
 | 10 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Lock Status의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T #3 · LID-INS-063 | | |
 | 11 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Current Temp의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T #5 · LID-INS-064 | | |
-| 12 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | 묶음 2 (DS-0032 Event Tooltip 표시 기준, LI-INS-01-T-R06 · TI-INS-01-T-R07) 반영 / 이번엔 안 함 | LI-INS-01-T · TI-INS-01-T #4-1 | | |
-| 13 | 2026-12-02 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 | | | |
+| 12 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | 묶음 2 (DS-0032 Event Tooltip 표시 기준, LI-INS-01-T-R06 · TI-INS-01-T-R07) 반영 / 이번엔 안 함 | LI-INS-01-T · TI-INS-01-T #4-1 | | 이번엔 안 함 (2026-12-02) |
+| 13 | 2026-12-02 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 | | | 이대로 진행 (2026-12-02) |
 
 ## 이 작업의 논의 대상
 
