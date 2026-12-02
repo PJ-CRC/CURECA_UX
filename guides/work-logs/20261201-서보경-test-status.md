@@ -223,6 +223,7 @@ started: 2026-12-01
 | C6 | #2-2 Progress>Total · #3-2 Progress/Total 등 표기 다름 | 두 곳 같은 글: Progress (Processed / Total) 아래 Processed · Total · STAT 하위 줄 | | TI-TMG-02 · LI-TMG-02 #2-2 · #3-2 | 반영 대기 LI-TMG-02-R05 · TI-TMG-02-R08 (요청자 답 안 1) | O | - | 맞음 (2026-12-02) |
 | C7 | 케이스 참조 LI-TMG-02/Case | TI-TMG-02/Case로 씀 | | TI-TMG-02 #1 · #3 | 반영 대기 TI-TMG-02-R01 | X (TI만) | - | 맞음 (2026-12-02) |
 | C8 | Completed 1532 | 천 단위 쉼표 (다른 수량과 같게) | 1532 → 1,532 | TI-TMG-02 · LI-TMG-02 #3-2 Batch 카드 · Case 1-1 · Case 3 · Case 4 | 뒤 단계용 확인 항목 2 (표기) | O | - | 맞음 (오타, 2026-12-01) |
+| C9 | #1 장비 통합 상태별 표시에 Initializing · Stopping · Paused 줄 없음 | Initializing = Not Initialized / Ready와 같음, Paused = Partial Running / Error와 같음, Stopping = Run Stop 시점 수치 · 상태 멈춤 줄 | | TI-TMG-02 · LI-TMG-02 #1 | Q1의 답 | O | O | 맞음 (2026-12-02) |
 
 ## 검토 질의
 
