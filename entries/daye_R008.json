@@ -2,11 +2,11 @@
   "id": "daye_R008",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-02T12:31:44+09:00",
+  "status": "대기",
+  "at": "2026-12-02T12:33:30+09:00",
   "createdAt": "2026-12-02T11:03:02+09:00",
   "by": "정다예",
-  "doneBy": "Claude",
+  "doneBy": "정다예",
   "pc": "DAYE",
   "reqId": "R008",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,27 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "이부분 작업할꺼야",
-  "note": "케이스 3 · 4단계 · 20261201-서보경-test-status · 질문(언어셋의 Remaining Time)에 답함. 화면 · 기록은 바꾸지 않음\n\n**언어셋 DB의 Remaining Time** (`language-set/db/test-management.md`)\n- **LID-TMG-024 `Remaining Time`** · 사용 · 법인 검토 완료 · T/L · 비고 「전체 Batch 기준 잔여 검사 시간」 · CID TI-TMG-02 / LI-TMG-02\n  - KO 남은 시간 · DE Verbleibende Zeit · PT Tempo Restante · ES Tiempo Restante · IT Tempo Rimanente · FR Temps restant\n  - 같은 ID를 Dashboard(TI-DAS / LI-DAS) · Dashboard (All)(TI-ADS)에서도 ref로 씀\n- **LID-TMG-025 `Remaining`** · 사용 · 법인 검토 완료 · T/L · 비고 「Batch별 잔여 검사 시간」 · CID TI-TMG-02 / LI-TMG-02\n  - KO 남음 · DE Verbleibend · PT Restante · ES Restante · IT Rimanente · FR Restant\n\n**화면과의 관계**\n- 화면 2-1(전체 요약)의 `Remaining Time` = LID-TMG-024와 같음(화면 MD Language ID 채움)\n- 화면 3-1(Batch 카드)도 `Remaining Time`으로 그려져 있음. 언어셋은 Batch 카드용으로 `Remaining`(LID-TMG-025)을 따로 두었음 → 요청자 확인 20 답(화면 그대로)대로 Batch 카드도 LID-TMG-024를 쓰고, LID-TMG-025는 5단계에서 이 화면 CID를 빼는 줄(DB 맞춤 (제거))로 둠. Start · End(LID-TMG-032 · 033)도 같음\n- Batch 카드를 언어셋대로 `Remaining`으로 바꾸고 싶으면 답에 적어 주세요(UX 확정 뒤 고칠 때 순서로 화면 · 언어셋 절 · UI팀에 넘길 것을 다시 고침)\n\n규칙 점검: 질문 답만 함 - 4단계 「하지 않는 것」 지킴\n\n작업 기준: basis 2026-12-02 11:47 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "언어셋의 Remaining Time을 note에 정리했습니다. UI팀 작업 · 고객 UI 검토를 기다립니다. UI 확정되면 알려 주시고, Batch 카드 글자를 언어셋대로 바꾸려면 적어 주세요.",
-    "options": [
-      {
-        "label": "UI 확정됨 - 바뀐 것 없음"
-      },
-      {
-        "label": "UI 확정됨 - 바뀐 것 아래 적음"
-      },
-      {
-        "label": "Batch 카드를 Remaining · Start · End로 바꿈"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-02T11:06:16+09:00",
@@ -81,6 +67,12 @@
       "by": "정다예",
       "q": "UI팀에 넘길 것을 보여 드렸습니다. UI팀 작업 · 고객 UI 검토를 기다립니다. UI 확정되면 알려 주시고, 고객 UI 검토에서 바뀐 것이 있으면 적어 주세요.",
       "text": "언어셋에 Remaining Time 이 어떻게 되어있어?"
+    },
+    {
+      "at": "2026-12-02T12:33:30+09:00",
+      "by": "정다예",
+      "q": "언어셋의 Remaining Time을 note에 정리했습니다. UI팀 작업 · 고객 UI 검토를 기다립니다. UI 확정되면 알려 주시고, Batch 카드 글자를 언어셋대로 바꾸려면 적어 주세요.",
+      "text": "화면 3-1(Batch 카드)도 Remaining Time으로 그려져 있는데, 언어셋은 Batch 카드용으로 Remaining(LID-TMG-025) < 이부분 언어셋에 있는 기준으로 수정해줘"
     }
   ],
   "raws": [
