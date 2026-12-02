@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261202-201914",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T20:19:14+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "Iconography",
+  "nodeId": "4864:19367",
+  "type": "",
+  "text": "Common UX 페이지의 Iconography 보기용 틀 삭제",
+  "note": "아이콘 원본 983개를 P-Components > Group/Icon(2009:29955)으로 옮긴 뒤 남은 Iconography 틀(4864:19367)을 통째로 지움. 안에 원본 컴포넌트 0개, 보기용 인스턴스 1,124개(모두 Group/Icon 원본을 가리킴)와 「Component Guide & History」 카드만 있었음. 지운 뒤 Group/Icon 원본 983개 그대로 확인.",
+  "shot": "shots/daye_20261202-201914.jpg"
+}
