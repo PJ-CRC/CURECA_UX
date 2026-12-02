@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | 2026-12-02 | 통과 (2026-12-02) | UX 확정 (2026-12-02, 다시 확정 · 처음 2026-12-01, 기계 검사 통과 2026-12-02) · 내부 검토 반영 (요청자 서보경 확정, 고객 UX 검토 없이) · UI 확정 해당 없음 (UI 작업 대상 아님, 요청자) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 5단계 · 처음부터 (4단계 마침 점검 통과 2026-12-02. 다시 읽을 곳: `flow/5-done.md` 처음부터 / 작업 기록 "언어셋" · "이 작업의 논의 대상" · "대상 화면의 반영 대기 항목" · "변경 확인")
+이어서 작업할 곳: 5단계 · 절차 1 최종 확인 보고함 · 절차 2 순서 1 IA (해당 없음: 새 CID 없음) · 2 반영 대기 (13개 반영 완료, 새 TI-INS-01-T-R07 · LI-INS-01-T-R06) · 3 User Type · Mode (해당 없음: 표와 같음) · 4 정책 (DS-0026 · 0032 · 0033 반영 · 종료, list.md 다시 만듦) · 5 언어셋 (원본 반영 · 화면 MD ID 채움) · 7 화면 변경 이력 (2줄) · 8 Alert / Confirm (Alert_056 줄 더함) 넣음. 순서 9 요청자 확인 24 · 25 답 기다림 → 답대로 (25 고침이면 Figma Confirm_014 Note 고치고 「고친 카탈로그 줄」에 Figma 반영) 한 뒤 절차 3 (다시 읽을 곳: `flow/5-done.md` 절차 2 순서 9 · 절차 3 · 마침 점검 / 작업 기록 "요청자 확인")
 
 ## 요청
 
@@ -66,9 +66,9 @@ started: 2026-11-30
 
 | 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
 | --- | --- | --- | --- | --- | --- |
-| Run Preparation Popup (LI-RUN-P) · Run 단계 화면 (LI-RUN-01) | 정다예 | 디스크립션 변경 | 요건 1 · Q1 답 ([Run] · [Quick Start]는 Dashboard에 없고 LNB 하단에만 있음) | 2단계 (Q1 답으로 찾음) | 완료 때 만듦 |
-| Instrument Overview Tab (TI-INS-01-T · LI-INS-01-T) | 최고관리자 | 디스크립션 변경 | DS-0032 (Event 한 건 표시는 Error 최신 우선) | 4단계 정책 (POL-EVT-001 규칙 6) | 완료 때 만듦 |
-| Dashboard(All) (TI-ADS) | 각 화면 작성자 | 디스크립션 변경 | DS-0033 (Orders는 검체 수) | 4단계 정책 (POL-SMP-009) | 완료 때 만듦 |
+| Run Preparation Popup (LI-RUN-P) · Run 단계 화면 (LI-RUN-01) | 정다예 | 디스크립션 변경 | 요건 1 · Q1 답 ([Run] · [Quick Start]는 Dashboard에 없고 LNB 하단에만 있음) | 2단계 (Q1 답으로 찾음) | 반영 대기 안 만듦 (Run 작업 20261130-정다예-run에서 이미 반영: LI-RUN-01 #0 진입 방법 취소선, LI-RUN-P 경로에 Dashboard 없음, 2026-12-02 확인) |
+| Instrument Overview Tab (TI-INS-01-T · LI-INS-01-T) | 최고관리자 | 디스크립션 변경 | DS-0032 (Event 한 건 표시는 Error 최신 우선) | 4단계 정책 (POL-EVT-001 규칙 6) | 반영 대기 (TI-INS-01-T-R07 · LI-INS-01-T-R06), 그 화면은 Instrument 작업에서 UI 확정까지 마침 → 요청자 확인 24 |
+| Dashboard(All) (TI-ADS) | 각 화면 작성자 | 디스크립션 변경 | DS-0033 (Orders는 검체 수) | 4단계 정책 (POL-SMP-009) | 반영 대기 안 만듦 (TI-ADS #2 · #5는 「장비 Dashboard의 Today’s Orders와 동일」로만 적어 바뀌는 문구 없음, 2026-12-02 확인) |
 
 - 1단계: 글자 · Common UX 번호 · 호출 관계로 찾은 다른 메뉴 화면 없음
 - 2단계: LI-RUN-P 경로 `LNB > Run / Dashboard > Run`, LI-RUN-01 #0 진입 방법 `Dashboard > [Run] 버튼 선택 시 진입`이 Q1 답과 다름 (Run 작업 `20261130-정다예-run.md` 진행 중이라 완료 때 반영 대기로 알림)
@@ -403,17 +403,19 @@ started: 2026-11-30
 | 21 | 2026-12-02 | 4단계 · 절차 4 (공통 글자 규칙과 다른 화면 글자) | 규칙대로 고칠지: `Shown only if system running or Inbound Trolley docked` → 끝에 `.` (안내 문구 마침표, 디스크립션 6 · 케이스 Case 1-2) / `No actions required` → `No actions required.` (안내 문구, 디스크립션 6 · 7 · 케이스 Case 1-2) / `Run(Test) is being stopped` → `Run(Test) Is Being Stopped` (Popup 메인 = 타이틀 대소문자, 케이스 Case 2-2). 규칙대로 고침 (추천) / 그대로 | TI-DAS · LI-DAS, LID-DAS-009 · LID-IVT-009 | 화면 · 언어셋 그대로 | 규칙대로 고침 (2026-12-02, 서보경 — 추천값) → C39 → 다시 물어 같은 답 「규칙대로 고침」 (2026-12-02, 서보경 `Q21:` 답) |
 | 22 | 2026-12-02 | 4단계 · 절차 4 (DB 맞춤 제거 여부) | 언어셋 DB의 Dashboard 상태값 줄(Initializing · Ready · Stopping · Partial Running · Paused · Error, TI-DAS는 Not Initialized도)은 화면 4 장비 통합 상태 · 5 장비 모듈 상태 값으로 나오지만 화면 MD 표에는 예시 Running만 있음: 표에 더하고 CID 남김 (추천) / DB 맞춤 (제거) | TI-DAS · LI-DAS 화면 4 · 5 | 언어셋 그대로 | 표에 더하고 CID 남김 (2026-12-02, 서보경 — 추천값) → 다시 물어 같은 답 「표에 더함」 (2026-12-02, 서보경 `Q22:` 답) |
 | 23 | 2026-12-02 | 4단계 · 절차 3 (UX 확정 뒤에 고칠 때) | UX 확정 뒤 C39 (요청자 확인 21) · 검토 질의 2로 고침 → 사용자 확인 목록 · 질의가 모두 풀림. 최종으로 UX 확정을 다시 할지, 하면 기계 검사를 한 번 더 할지 | TI-DAS · LI-DAS | | 확정 · 기계 검사 (2026-12-02, 서보경 `Q23:` 답. C40 맞음과 함께) → 기계 검사 통과 (2026-12-02) |
+| 24 | 2026-12-02 | 5단계 · 절차 1 순서 2 (UI 확정을 마친 영향 화면) | DS-0032 반영 대기 TI-INS-01-T-R07 · LI-INS-01-T-R06: Instrument 작업(20261130-최고관리자-instrument)이 UI 확정까지 마친 화면이라 어떻게 둘지. 대기로 둠 (추천) / Instrument 작업에 넣음 | TI-INS-01-T · LI-INS-01-T 4-1 | 반영 대기 `대기` | |
+| 25 | 2026-12-02 | 5단계 · 절차 2 순서 8 (있던 줄의 다른 칸) | Alert / Confirm 페이지 Confirm_014 Note 「Stop 선택 시 → 초기화 진행」을 카탈로그 「중지 진행」으로 고칠지. 고침 (추천) / 그대로 | Confirm_014 (Figma 4180:33368) | Figma 표 그대로 | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0026 | 결정 | [Stop]을 Paused일 때도 활성, 완료 때 Ready가 아닌 Module이 있으면 Error (POL-EQP-003 규칙 3 · 4, equipment-states.md 3절), Not Initialized일 때는 Run · Quick Start만 비활성 (POL-EQP-003 규칙 7) | |
-| DS-0032 | 결정 | Event 한 건 표시 영역은 Error Level 최신 건 우선 (POL-EVT-001 규칙 6) | |
-| DS-0033 | 결정 | Orders는 검체 수로 셈 (POL-SMP-009, 고객 후속 확인) | |
+| DS-0026 | 종료 | [Stop]을 Paused일 때도 활성, 완료 때 Ready가 아닌 Module이 있으면 Error (POL-EQP-003 규칙 3 · 4, equipment-states.md 3절), Not Initialized일 때는 Run · Quick Start만 비활성 (POL-EQP-003 규칙 7) | 반영함 (2026-12-02, POL-EQP-003 규칙 3 · 4 · 7, equipment-states.md) · 종료 |
+| DS-0032 | 종료 | Event 한 건 표시 영역은 Error Level 최신 건 우선 (POL-EVT-001 규칙 6) | 반영함 (2026-12-02, POL-EVT-001 규칙 6, 반영 대기 TI-INS-01-T-R07 · LI-INS-01-T-R06) · 종료 |
+| DS-0033 | 종료 | Orders는 검체 수로 셈 (POL-SMP-009, 고객 후속 확인) | 반영함 (2026-12-02, POL-SMP-009 Orders 줄) · 종료 (후속 확인 필요 줄 남음) |
 | DS-0025 | 종료 | POL-INV-003 · 005 cids에 TI-DAS · LI-DAS만 더함 (요청자 결정, 논의 대상으로 다루지 않음) | 반영함 (2026-11-30, cids) |
 
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: Confirm_014 · 버튼 동작 「Stop 선택 시 → 초기화 진행」 → 「Stop 선택 시 → 중지 진행」 (2026-11-30, 요청자 답) / Confirm_013 · Confirm_014 · Alert_021 · Alert_022 · Alert_023 · 사용 화면 「(Dashboard 구동 프로세스 프레임, CID 없음)」 → LI-DAS (2026-12-01, 3단계) · Alert_056 새 줄 (Stop 완료 때 Error, 2026-12-01, 요청자 확인 16)
+- 고친 카탈로그 줄: Confirm_014 · 버튼 동작 「Stop 선택 시 → 초기화 진행」 → 「Stop 선택 시 → 중지 진행」 (2026-11-30, 요청자 답) / Confirm_013 · Confirm_014 · Alert_021 · Alert_022 · Alert_023 · 사용 화면 「(Dashboard 구동 프로세스 프레임, CID 없음)」 → LI-DAS (2026-12-01, 3단계) · Alert_056 새 줄 (Stop 완료 때 Error, 2026-12-01, 요청자 확인 16) — Figma 반영 (2026-12-02): Alert_056 새 줄 · Confirm_013 · 014 · Alert_021 ~ 023 사용 화면은 이미 LI-DAS 있음. Confirm_014 Note 「초기화 진행」은 요청자 확인 25 답 기다림
