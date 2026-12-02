@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). Event History 화면 재설계 반영 (2026-11-26, 20261125-서보경-event-history). 행 85개, 사용 71개 · 삭제 14개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). Event History 화면 재설계 반영 (2026-11-26, 20261125-서보경-event-history). 행 85개, 사용 70개 · 삭제 15개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@
 | LID-EVT-039 |  | 사용 | 법인 검토 완료 | T/L | btn | Close | 닫기 | Schließen | Fechar | Cerrar | Chiudi | Fermer | LID-COM-BTN-009 | 닫기 버튼 | Event History | TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-040 |  | 사용 | 법인 검토 완료 | T/L | btn | View Details | 상세 보기 | Details anzeigen | Ver Detalhes | Ver Detalles | Visualizza Dettagli | Voir les détails |  | 상세 보기 버튼 | Event History | TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-046 |  | 사용 | AI 번역 | T/L | btn | Close All |  | Alle schließen | Fechar Tudo | Cerrar Todo | Chiudi Tutto | Tout fermer |  | 전체 닫기 버튼 | Event History | TI-EVT-02-P / LI-EVT-02-P |
-| LID-EVT-047 |  | 사용 | AI 번역 | T/L | title | Resolution Notes |  | Lösungsnotizen | Notas de Resolução | Notas de Resolución | Note di Risoluzione | Notes de résolution |  | Popup 영역 타이틀 | Event History | TI-EVT-01-P / LI-EVT-01-P |
+| LID-EVT-047 |  | 삭제 | AI 번역 | T/L | title | Resolution Notes |  | Lösungsnotizen | Notas de Resolução | Notas de Resolución | Note di Risoluzione | Notes de résolution |  | Popup 영역 타이틀 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-STN-015 | ref | 사용 | 법인 검토 완료 | T/L | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 검색 결과 없음 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-SPT-025 | ref | 사용 | 법인 검토 완료 | T/L | txt | Nucleic Acid Extraction | - | - | - | - | - | - | LID-COM-TRM-002 | 검사 단계명 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-SPT-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | PCR Setup | - | - | - | - | - | - | LID-COM-TRM-003 | 검사 단계명 (Event 목록 Module) | Event History | TI-EVT-P / LI-EVT-P |
@@ -100,3 +100,4 @@
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 53칸 채움(그중 공통 글자로 3칸) (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-11-26 | Event History 화면 재설계(케이스 3) 언어셋 반영: 새 줄 22개(LID-EVT-047 ~ 064 · ref 4개), CID 더함 6줄, 삭제 7줄 (`db/history.md` 항목 이력 2026-11-26 줄) | 작업 기록 20261125-서보경-event-history 5단계 (서보경) |
+| 2026-12-02 | Event Detail 화면 글자 Resolution Notes → Notes (UI 확정 글자) 반영: LID-EVT-047 삭제, TI-EVT-01-P · LI-EVT-01-P는 LID-EVT-033 Notes를 씀 (`db/history.md` 항목 이력 2026-12-02 줄) | 작업 기록 20261202-서보경-event-history 5단계 (서보경) |
