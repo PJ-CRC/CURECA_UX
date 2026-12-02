@@ -280,3 +280,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | End Date/Time | 화면 2 | |
 | Canceled | 화면 2 | |
 | Send Results (LIS) | 화면 2 | |
+| No results found. | 디스크립션 2 | |

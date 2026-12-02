@@ -138,8 +138,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
   - 표기 : YYYY-MM-DD
 - Canceled
   - LIS에서 수신되는 Sample 오더 취소 여/부 정보
+  - <span style="color:red">취소된 경우 Canceled 아이콘, 아닌 경우 '-' 노출</span>
 - STAT
   - T-IOS에서 수신되는 Sample 응급 여/부 상태 정보
+  - <span style="color:red">응급 Sample인 경우 STAT 점, 아닌 경우 빈 칸 노출</span>
 - 정책 참고 : POL-SMP-002, POL-SMP-006, POL-SMP-008
 - 케이스 참고 : LI-TMG-01/Case > Case 1
 - 케이스 참고 : LI-TMG-01/Case > Case 2
@@ -283,6 +285,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | Start Date/Time | 화면 2 | |
 | End Date/Time | 화면 2 | |
 | Canceled | 화면 2 | |
+| No results found. | 디스크립션 2 | |
 | Run Flow | 케이스 Case 2-1 | |
 | Select Import Source | 케이스 Case 3-1 | |
 | Choose where you want to load your file from | 케이스 Case 3-1 | |
