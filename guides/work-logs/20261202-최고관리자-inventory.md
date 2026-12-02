@@ -189,7 +189,7 @@ started: 2026-12-02
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | T-IOS [Export]가 웹 브라우저 다운로드로 바뀌어(POL-COM-006 규칙 3), 파일 저장 실패 Alert_053 "Export failed. / The file could not be saved. Check the save location and try again."을 그대로 둘지. 기존: 저장 실패 시 Alert_053. 비교: System Setting Log [Export](TI-STN-02 #2-2)는 "다운로드 실패 시 별도 Alert 없음, 웹 브라우저 다운로드 목록에서 확인". 먼저 그림: 기존 (Alert_053 그대로) | TI-IVT-06-T #3, Alert · Confirm · Toast 표 Alert_053 | | 다름 (L-IOS는 경로 · USB 저장 Popup이라 Alert_053 그대로) | |
+| Q1 | T-IOS [Export]가 웹 브라우저 다운로드로 바뀌어(POL-COM-006 규칙 3), 파일 저장 실패 Alert_053 "Export failed. / The file could not be saved. Check the save location and try again."을 그대로 둘지. 기존: 저장 실패 시 Alert_053. 비교: System Setting Log [Export](TI-STN-02 #2-2)는 "다운로드 실패 시 별도 Alert 없음, 웹 브라우저 다운로드 목록에서 확인". 먼저 그림: 기존 (Alert_053 그대로) | TI-IVT-06-T #3, Alert · Confirm · Toast 표 Alert_053 | | 다름 (L-IOS는 경로 · USB 저장 Popup이라 Alert_053 그대로) | 2026-12-02 · Alert_053 유지 (요청자 답, 그린 대로라 화면 바뀌지 않음. 사용자 확인 라벨 · 목록 지움) |
 
 ## 변경 확인
 
