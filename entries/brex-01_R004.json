@@ -2,8 +2,8 @@
   "id": "brex-01_R004",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-02T09:42:41+09:00",
+  "status": "보류",
+  "at": "2026-12-02T09:44:19+09:00",
   "createdAt": "2026-11-30T19:42:38+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3538-16293&t=OAli4FcnreqZfh0m-1",
-  "note": "Elapsed Time · Estimated Total Time · hr 언어셋 DB 다시 확인 중\n\n작업 기준: basis 2026-12-01 16:32 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "4단계 · 20261130-서보경-dashboard · 언어셋 DB를 다시 확인했습니다. 말씀대로 Test Status 글자이고, Dashboard는 Test Status 줄을 따르게 바꿨습니다(Q17 ~ Q20).\n\n**[DB 다시 확인]**\n- `Elapsed Time` · `Estimated Total Time` · `hr` · `min` · `Progress`는 Test Status To-Be 화면(LI-TMG-02 화면 MD 「화면 표기 글자」) 글자인데, 언어셋 DB의 Test Status(TI-TMG-02 · LI-TMG-02) 줄은 아직 옛 글자입니다: `Elapsed` LID-TMG-026 · `Estimated Total` LID-TMG-027 · `00h 00m` LID-TMG-028. `Progress` · `hr` · `min` 줄은 Test Status에 없습니다(`Processed` LID-DAS-017 · `Total` LID-SPT-023은 있음).\n- DB 전체에 `Elapsed Time` · `Estimated Total Time`은 Dashboard의 `삭제` 줄(LID-DAS-003 · 004)뿐이고, `hr` 줄은 없습니다.\n- 그래서 이 글자들은 Test Status 언어셋에서 고칠 일입니다. Test Status 작업(20261201-서보경-test-status)은 아직 4단계 언어셋 정리 전이라, 거기서 정하도록 그 작업 기록에 넘겼습니다.\n\n**[고친 것] Q17 ~ Q20: Test Status 줄을 따름**\n- 작업 기록 언어셋 표: 새 줄(Elapsed Time · Estimated Total Time · hr) · CID 추가(min LID-STN-173 · Progress LID-SPT-003) · CID 빼기(LID-TMG-026 ~ 028)를 모두 지움 → 「Test Status 줄을 따름」 한 줄로\n- TI-DAS · LI-DAS 화면 MD Language ID: Elapsed Time · Estimated Total Time · hr · min · Progress → `Test Status 언어셋을 따름 (LI-TMG-02 작업)`, Processed LID-DAS-017 · Total LID-SPT-023은 그대로\n- Test Status 작업 기록 「뒤 단계용 확인 항목」에 한 줄: 언어셋 정리 때 이 5글자를 Test Status 줄로 맞추고, Dashboard(TI-DAS · LI-DAS)도 같은 줄을 씀\n- Figma는 바뀌지 않음(화면 글자 그대로)\n\n**[질문 대기] 답해 주실 것** (Q21 · Q22는 앞 차례 추천값으로 반영돼 있음 — 다르면 고르세요)\n\n| Q | 물은 것 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- |\n| C1 | Q17 ~ Q20을 위처럼 「Test Status 줄을 따름」으로 정리 | 맞음 / 되돌림 | **맞음** | 맞음: 지금 그대로 · 되돌림: 바꿀 곳을 적어 주세요 |\n| Q21 | 공통 글자 규칙(UX가이드 4장)대로 고칠지: 디스크립션 6 · 케이스 1-2 `Shown only if system running or Inbound Trolley docked` → 끝에 `.` / 디스크립션 6 · 7 · 케이스 1-2 `No actions required` → `No actions required.` / LI-DAS 케이스 2-2 Popup `Run(Test) is being stopped` → `Run(Test) Is Being Stopped` | 규칙대로 고침 / 그대로 | **규칙대로 고침** | 규칙대로 고침: 지금 Figma 그대로(C39) · 그대로: Figma 3곳 되돌리고 C39 지움 |\n| Q22 | 언어셋의 Dashboard 상태값 줄(Initializing · Ready · Stopping · Partial Running · Paused · Error, TI-DAS는 Not Initialized도)은 화면 4 · 5 값으로 나오는데 화면 MD 표에는 예시 Running만 있었음 | 표에 더함 / CID 뺌 | **표에 더함** | 표에 더함: 화면 MD 표에 상태값 줄 둠, 언어셋 CID 그대로(지금 상태) · CID 뺌: 그 줄들에서 TI-DAS · LI-DAS 뺌 |\n| Q23 | 위를 맞춘 뒤 UX 다시 확정할지 | 확정 · 기계 검사 / 확정만 / 아직 | **확정 · 기계 검사** | 확정 · 기계 검사: UX 확정 날짜를 고치고 고친 화면 기계 검사 뒤 4단계 절차 6부터 · 확정만: 검사 없이 절차 6 · 아직: 더 고칠 곳을 적어 주세요 |\n\n규칙 점검: 이번 차례 4단계 「하지 않는 것」 지킴(다른 메뉴 언어셋 줄은 고치지 않고 그 작업 기록에 넘김)\n작업 기준: basis 2026-12-01 16:32 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "C1 · Q21 ~ Q23에 답해 주세요(Q17 ~ Q20은 「Test Status 줄을 따름」으로 정리함)",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      },
+      {
+        "label": "표에 답 적음"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-02T09:23:23+09:00",
@@ -53,11 +64,6 @@
   ],
   "raws": [
     {
-      "at": "2026-12-01T09:45:14+09:00",
-      "text": "R004는 3단계를 마치고 4단계 질문에서 「보류」로 두었고, J122는 정리안을 써서 「확인 대기」로 올렸습니다.\n\n**R004 · Dashboard 옮기기 (케이스 3, 작업 기록 20261130-서보경-dashboard) → 「보류」**\n- **화면 MD:** `screens/tobe/dashboard/TI-DAS.md` · `LI-DAS.md`를 asis에서 새로 썼습니다. 번호는 그대로이고, 2단계 결정과 반영 대기 항목을 넣었으며, 원본과 달라진 글은 빨간색으로 표시했습니다.\n- **Figma 「Dashboard_tobe(작업중)」:** 메뉴 보드 · 차수 보드, 시스템 구분, 기획 진행 표시, TI-DAS · LI-DAS 섹션(기획 프레임 + 케이스 프레임 Case 1)을 그렸습니다. 패널, 업데이트 메모(asis 그대로), 사용자 확인 라벨 · 목록도 넣었습니다.\n  - Common UX 컴포넌트가 있는 요소(LNB · GNB, [More] 등 버튼, 장비 통합 상태, Event 아이콘 · 툴팁)는 컴포넌트로 그렸습니다.\n  - 나머지 영역 틀 · 카드 · 표는 기존 화면에서 따왔고, 원본 요약 51개를 대조해 모두 같았습니다.\n- **마침 점검:** 기계 검사(1 ~ 20, 케이스 3의 14 ~ 16) 통과로 작업 기록에 적었습니다.\n  - 값이 이미 정해져 있던 변경 확인 C2 · C3 · C4 · C5 · C6 · C8 · C13은 `맞음 (기계 검사)`로 적고 라벨 · 목록에서 뺐습니다.\n  - 3단계에서 C17 · C18 · C19를 더했습니다. C19는 시약 이름 `BB TUB` → `BB Tub` 등 다섯 개로, 기준데이터 표기를 따른 것입니다.\n- **Alert 카탈로그:** Confirm_013 · Confirm_014 · Alert_021 · Alert_022 · Alert_023의 사용 화면을 LI-DAS로 고쳤습니다.\n- **요청자가 답할 것 (Workbench 질문 번호):**\n  - Q10: Instrument Status 행 값의 뜻 (작업 기록 질문 대기 Q2)\n  - Q11: Today’s Orders가 0일 때 · 리셋 직후 표기 (작업 기록 질문 대기 Q3)\n  - 변경 확인 9개: C1 · C7 · C9 · C10 · C11 · C12 · C15 · C16 · C19\n- **판단해 그린 곳 (작업 기록 「찾은 것」에 적음):**\n  - 원본에서 가려져 보이지 않던 아이콘과 [View All]은 그리지 않았습니다.\n  - 원본 케이스에 번호 · 노란 띠가 없어 Case 1 · 1-1 · 1-2로 적었습니다.\n  - [Door Control] 버튼 3개는 글자가 길어져 서로 겹쳐서, 5 ~ 9px 옮겼습니다.\n  - 따온 요소의 글 상자 일부가 보이지 않는 틀보다 넓습니다. 원본도 같고 보이는 칸 안이라 그대로 두었습니다.\n- **플러그인:** 꺼져 있어 패널 · 라벨 · 목록도 use_figma로 직접 그렸습니다. 이때 쓴 `projects/etCQFF3CTf1EA6C79d4BBf/tools/panel-direct.js`를 새로 만들어 README에 한 줄 더했습니다.\n\n**J122 · DS-0002 답변 → 「확인 대기」**\n- **결정 문장:** 「모드별 용도 설명은 다시 논의하지 않음. Common UX COMM-3-a(2/2)와 `client-mode.md` 1 · 2절, `client-mode-matrix.csv`를 기준으로 함」\n- **영향 범위:** 정책서의 `client-mode.md` 0절 안내 줄만 바뀌고, 화면과 반영 대기 항목은 없습니다.\n- **확인 필요:**\n  - C1: DS-0002의 정할 사람이 「고객」으로 되어 있는데 내부 결정으로 닫아도 되는지\n  - C2: 0절 용도 표의 MS Mode 줄이 기능 표와 계속 다른데, 표를 기록으로 남길지(추천) 지울지\n- 파일은 아직 고치지 않았습니다. [확인 · 반영] 때 반영합니다.",
-      "cut": false
-    },
-    {
       "at": "2026-12-01T20:41:48+09:00",
       "text": "R004는 **보류**로 바꿨고, 남은 작업(언어셋 정리와 5단계)은 하지 않았습니다. 요청한 Dashboard 페이지를 지금은 고칠 수 없기 때문입니다.\n\n- **이유:** 요청한 페이지는 「Dashboard_tobe(작업중)」인데, 프로젝트 설정의 작업 페이지는 「Test Order_tobe(3단계 완료>작업대기)」로 바뀌어 있습니다. 요청을 등록한 뒤 작업 페이지가 바뀌면 보류로 두는 것이 규칙입니다. Figma 파일 자체는 정상적으로 열렸습니다.\n- **고친 것:** 작업 기록, Figma, 규칙 문서는 건드리지 않았습니다.\n- **남긴 것:** 요청 기록에 이유와 앞으로 할 일(4단계 절차 4 언어셋 정리 → 5단계)을 적었습니다. 「작업 페이지를 Dashboard_tobe(작업중)로 되돌린 뒤 답해 달라」는 질문도 함께 올렸습니다. 서버에서 상태가 「보류」로 바뀌고 질문이 붙은 것까지 확인했습니다.\n\n**다음에 할 일:** 담당자가 Workbench에서 작업 페이지를 Dashboard로 되돌리고 「작업 페이지 되돌림, 이어서 진행」으로 답하면, 언어셋 정리부터 이어서 합니다.",
       "cut": false
@@ -75,6 +81,11 @@
     {
       "at": "2026-12-02T09:41:56+09:00",
       "text": "R004는 요청자 질문에 답하고 Q17 ~ Q23을 다시 묻는 질문을 올려 「보류」로 두었습니다. 이번 차례에는 Figma · 화면 MD · 언어셋을 고치지 않았습니다.\n\n**요청자 질문에 대한 답**\n- 「DB 맞춤 (CID 추가)」는 요청자가 짐작한 뜻이 맞습니다. 다른 메뉴에 이미 있는 언어셋 줄의 CID 칸에 TI-DAS · LI-DAS만 더하는 것이고, 새 줄이나 새 번역은 만들지 않습니다. 예로는 `min`(LID-STN-173), `Progress`(LID-SPT-003)가 있습니다.\n- #3 Test Status 요약은 Test Status 화면을 그대로 쓴 것입니다. 언어셋에서도 Dashboard는 이미 Test Status 줄을 같이 쓰고 있습니다: LID-TMG-026 · 027 · 028, LID-DAS-017, LID-SPT-023.\n- 그래서 앞 차례 추천(새 줄을 만들고 Test Status 줄에서 Dashboard CID 빼기)은 Dashboard를 Test Status와 갈라 놓는 잘못된 추천이었습니다. Q17 ~ Q20의 새 추천은 「Test Status 줄 그대로」입니다.\n- 참고로 Test Status 화면 글자(`Elapsed Time`, `7 hr 51 min`)와 Test Status 언어셋(`Elapsed`, `00h 00m`, Progress 줄 없음)부터 서로 다릅니다. 이건 Test Status 쪽에서 맞출 일이라 note에도 적었습니다.\n\n**규칙과 어긋난 것**\n- 앞 차례에 답이 오지 않았는데 Q17 ~ Q22를 추천값으로 반영해 버렸습니다. 작업규칙대로라면 답을 받을 때까지 고치지 않고 두어야 했습니다. note의 「규칙 점검」 줄에 적었습니다.\n- 그때 고친 것은 아직 그대로입니다: 작업 기록 언어셋 표, 화면 MD Language ID, Figma C39 글자 3곳(마침표 2곳, `Run(Test) Is Being Stopped`). 답을 받으면 그대로 두거나 되돌립니다.\n\n**작업 기록에 적은 것** (`20261130-서보경-dashboard`)\n- 검토 질의 3줄을 더했습니다.\n- 요청자 확인 17 ~ 22에 「다시 물음」을 표시했습니다.\n- 「이어서 작업할 곳」 줄을 고쳤습니다: 답을 받으면 먼저 Q17 ~ Q22 답대로 언어셋 · 화면 MD를 맞추고(Q21이 「그대로」면 Figma 글자도 되돌림), 그 뒤 Q23(UX 다시 확정)으로 갑니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-02T09:44:29+09:00",
+      "text": "I checked the language set DB again: the requester is right that those words belong to Test Status. R004 is back in 「보류」, waiting on C1 and Q21 ~ Q23.\n\n**What the DB shows**\n- The Test Status To-Be screen shows `Elapsed Time`, `Estimated Total Time`, `hr`, `min` and `Progress`.\n- The Test Status rows in the language set still have the old words: `Elapsed` (LID-TMG-026), `Estimated Total` (027) and `00h 00m` (028). There are no `Progress`, `hr` or `min` rows for Test Status.\n- Across the whole DB, `Elapsed Time` and `Estimated Total Time` appear only in deleted Dashboard rows (LID-DAS-003 · 004), and there is no `hr` row.\n\n**What I changed for Q17 ~ Q20: Dashboard now follows the Test Status rows**\n- **Dashboard work log (20261130-서보경-dashboard):** I removed the earlier changes made on the default answers: the new rows (Elapsed Time · Estimated Total Time · hr), the added CIDs (min LID-STN-173 · Progress LID-SPT-003), and removing Dashboard's CID from LID-TMG-026 ~ 028. One row now says 「Test Status 줄을 따름」. I also logged the requester's message as review question 4, marked 17 ~ 20 as answered, and updated the 「이어서 작업할 곳」 line.\n- **TI-DAS · LI-DAS screen MDs:** the Language ID for those five words now says to follow the Test Status language set. Processed (LID-DAS-017) and Total (LID-SPT-023) stay as they were.\n- **Test Status work log (20261201-서보경-test-status):** I added a row to 「뒤 단계용 확인 항목」 so these words get fixed as Test Status rows during its language-set step, and any new rows also get TI-DAS · LI-DAS in the CID column.\n- I did not change Figma; the screen text stays the same.\n\n**Questions left in R004**\n- **C1:** is the Q17 ~ Q20 cleanup above right?\n- **Q21:** keep the punctuation and capitalization fixes? Right now they are applied from the default answer. If the answer is no, I'll undo the 3 text changes in Figma.\n- **Q22:** add the status-value rows to the screen MD table, or remove the Dashboard CID from those rows?\n- **Q23:** after that, confirm UX again, with or without the automated check (기계 검사)?",
       "cut": false
     }
   ],
