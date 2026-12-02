@@ -39,7 +39,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=47
 
 **2  버전**
 - 현재 설치된 버전 표기
-- <span style="color:red">표기 예 : V2.0.00</span>
 
 **3  [Release Notes] 버튼**
 - 동작
@@ -68,7 +67,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=47
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | 로고 | LIOS (로고) | 기존 원본 LI-INF `3543:499930` |
-| 2 | 버전 | V2.0.00 | Q1 답 (2026-12-02, 요청자) |
+| 2 | 버전 | V1.01.005 | 기존 원본 LI-INF `3543:499930` (Q1 답 다시 받음, 검토 질의 2, 2026-12-02) |
 | 5 | Program Purpose 제목 · 부제 · 본문 | 기존 원본 3줄 그대로 | 기존 원본 LI-INF `3543:499930` |
 
 ## 화면 표기 글자
