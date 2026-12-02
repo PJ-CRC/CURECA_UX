@@ -330,6 +330,47 @@ started: 2026-11-30
 ## 언어셋
 <!-- 4단계 절차 4번. 틀은 flow/4-revise-verify.md "언어셋 틀" -->
 
+- 2026-12-02 정리. 기준: `language-set/db/dashboard.md`에서 CID가 TI-DAS · LI-DAS인 `사용` 줄. 공통 영역(LNB Shut Down · Admin · User, LID-EVT-005 Instrument 연결 상태)은 보지 않음
+- Alert_056(C36) 글자는 화면 MD 표에 없고 Alert · Confirm 글자는 언어셋 메뉴 파일에 두지 않아 대상 아님(`alert/` 카탈로그)
+- 진행 Popup 4줄은 `LID-DAS-010 ~ 013`이 `삭제`(v0.05, 하승현)로만 있어 대조 `없음`. 새로 넣을 줄의 번역은 그 삭제 줄의 번역을 옮김(검증 상태는 규칙대로 `AI 번역`)
+- `Door`(LID-INS-011)는 언어셋 v0.05에서 Dashboard 버튼을 `Door Control` → `Door`로 바꾼 줄이나, 화면은 요청자 확인 4대로 `Door Control`
+- 요청자 확인 17 ~ 22에 답이 비어 있는 줄은 답을 받은 뒤 이 표를 고침
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 변경 | TI-DAS 화면 6 · 케이스 Case 1-1 · 1-2 (C2) | LID-MAS-462 (기준 밖, Material Setup) | Empty → Insufficient | O | 있음 (LID-DAS-028) |
+| 신규 | LI-DAS 케이스 Case 2-1 (C21) | LID-DAS-020 | Not Initialized | O | 있음 |
+| 신규 | LI-DAS 케이스 Case 2-1 (진행 Popup, C21) | | Initialization in Progress | O | 없음 |
+| 신규 | LI-DAS 케이스 Case 2-1 (진행 Popup, C21) | | Please wait while the system is being initialized. | O | 없음 |
+| 신규 | LI-DAS 케이스 Case 2-2 (진행 Popup, C21) | | Run(Test) is being stopped | O | 없음 (표기는 요청자 확인 21) |
+| 신규 | LI-DAS 케이스 Case 2-2 (진행 Popup, C21) | | System is stopping. Please wait. | O | 없음 |
+| 신규 | LI-DAS 화면 5-2 (C6, 기존 Door control) | LID-INS-007 | Door Control | O | 있음 (Instrument) |
+| 신규 | TI-DAS · LI-DAS 화면 6 · 케이스 Case 1-1 (품목 이름, C19 기존 BB TUB 등) | LID-IVT-059 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-063 | BB Tub · WB1 Tub · WB2 Tub · WB3 Tub · EB Tub | - (품목 이름, 공통 미번역) | 있음 (Inventory) |
+| 신규 | TI-DAS · LI-DAS 화면 6 (Unit 이름, C13) | LID-IVT-120 | Cold Storage | - (Unit 이름, 공통 미번역) | 있음 (Inventory) |
+| 신규 | TI-DAS · LI-DAS 화면 7 · 케이스 Case 1-1 (Unit 이름, C12) | LID-IVT-122 | DWP Waste Bin | - (Unit 이름) | 있음 (Inventory) |
+| 신규 | TI-DAS 화면 6 (수량 단위, C3 기존 sockets) | | sets | - (단위, 공통 미번역) | 공통에 있음 (LID-COM-TRM-167) |
+| 제거 | TI-DAS · LI-DAS (asis 화면 5 [View All], C11) | LID-INS-060 | View All | - (제거) | 있음 (Instrument, CID에 이 화면 없음 → 5단계 할 일 없음) |
+| DB 맞춤 (CID 추가) | TI-DAS · LI-DAS | LID-INS-016 · LID-RUN-009 · LID-EVT-048 · LID-EVT-049 · LID-EVT-050 · LID-EVT-051 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 · LID-SPT-024 · LID-SPT-025 · LID-SPT-033 · LID-IVT-054 · LID-IVT-119 · LID-IVT-112 · LID-IVT-108 · LID-IVT-071 · LID-IVT-056 · LID-IVT-064 · LID-EVT-056 · LID-EVT-063 · LID-IVT-067 · LID-IVT-066 | 24개 (Status · Door Status, Module 이름 8, 검사 단계 3, 품목 6, Unit 5) | DB 그대로 | 있음 |
+| DB 맞춤 (추가) | TI-DAS · LI-DAS 화면 6 (품목 이름) | | GI-B(I) PC | - (품목 이름, 공통 미번역) | 공통에 있음 (LID-COM-TRM-126) |
+| DB 맞춤 (추가) | TI-DAS · LI-DAS 화면 6 (수량 단위) | | rxns · DWPs · ea · racks · rack · set | - (단위, 공통 미번역) | 공통에 있음 (LID-COM-TRM-173 · 163 · 174 · 161 · 160 · 166) |
+| DB 맞춤 (추가) | LI-DAS 화면 6 (수량 단위, 기존 화면도 sets) | | sets | - (단위, 공통 미번역) | 공통에 있음 (LID-COM-TRM-167) |
+| DB 맞춤 (제거) | LI-DAS (DB 비고: Door Control Popup 버튼) | LID-INS-011 | Door | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-DAS · LI-DAS (DB 비고: 문 상태) | LID-EVT-043 | Closed | - (제거) | 있음 (Closed Door 개수는 표시하지 않음, POL-EQP-001 예외) |
+| (요청자 확인 17) | TI-DAS · LI-DAS 화면 3 | | Elapsed Time | O | 없음. 비슷한 글자 Elapsed (LID-TMG-026, DB 기준 줄) |
+| (요청자 확인 18) | TI-DAS · LI-DAS 화면 3 | | Estimated Total Time | O | 없음. 비슷한 글자 Estimated Total (LID-TMG-027, DB 기준 줄) |
+| (요청자 확인 19) | TI-DAS · LI-DAS 화면 3 | | hr · min | - (단위) | hr 없음 · min 있음 (LID-STN-173). DB 기준 줄 00h 00m (LID-TMG-028) |
+| (요청자 확인 20) | TI-DAS · LI-DAS 화면 3 | | Progress (Processed / Total) | O | 한 줄로 이어진 글. Progress 있음 (LID-SPT-003) · Processed (LID-DAS-017) · Total (LID-SPT-023)은 DB 기준 줄 |
+| (요청자 확인 22) | TI-DAS · LI-DAS 화면 4 · 5 (상태값) | LID-DAS-021 · 022 · 024 · 025 · 026 · LID-EVT-037 (TI-DAS는 LID-DAS-020도) | Initializing · Ready · Stopping · Partial Running · Paused · Error (· Not Initialized) | O | 있음 (CID에 이 화면 있음, 화면 MD 표에는 예시 Running만) |
+
+**새로 넣을 줄** (언어셋 DB 대조가 `없음`이고 `제거`가 아닌 줄만)
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Initialization in Progress | alt-txt | Initialisierung läuft | Inicialização em Andamento | Inicialización en Curso | Inizializzazione in Corso | Initialisation en cours | AI 번역 (LID-DAS-010 삭제 줄 번역) | PT |
+| Please wait while the system is being initialized. | alt-txt | Bitte warten, während das System initialisiert wird. | Aguarde enquanto o sistema é inicializado. | Espere mientras se inicializa el sistema. | Attendere durante l'inizializzazione del sistema. | Veuillez patienter pendant l'initialisation du système. | AI 번역 (LID-DAS-011 삭제 줄 번역) | FR |
+| Run(Test) is being stopped | alt-txt | Run(Test) wird gestoppt | Run(Test) está sendo interrompido | Run(Prueba) se está deteniendo | Run(Test) in fase di arresto | Le Run (Test) est en cours d'arrêt | AI 번역 (LID-DAS-012 삭제 줄 번역) | FR |
+| System is stopping. Please wait. | alt-txt | System wird gestoppt. Bitte warten. | O sistema está a parar. Aguarde. | El sistema se está deteniendo. Espere. | Il sistema si sta arrestando. Attendere. | Le système est en cours d'arrêt. Veuillez patienter. | AI 번역 (LID-DAS-013 삭제 줄 번역) | FR |
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
