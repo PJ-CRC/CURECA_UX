@@ -33,100 +33,97 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 
 **0  Code Mapping 화면**
 - 정의
-  - T-IOS only
-  - LIS에서 전달되는 외부 코드와 우리 시스템 코드 간 매핑을 정의하는 메뉴
+  - LIS 연동 때 CURECA의 항목과 LIS Code를 대응시키는 기준을 정하는 메뉴
   - CURECA가 여러 대 설치된 경우, Top Navigation에서 선택한 CURECA의 Code Mapping 화면 (한 대만 설치된 경우 해당 없음)
-- 진입 방법
-  - LNB의 ‘Setting > LIS Setting’을 통해 진입
-- 데이터 관련 정의
-  - Sample Type Code
-    - Assay Pack Master 파일(fileType: Master)의 검체 타입 목록(sampleTypeId · sampleTypeName · sampleTypeCode)이 관리 항목
-    - 화면에는 sampleTypeName 노출, LIS Sample Type Code 기본값은 sampleTypeCode
-  - Test Code
-    - Assay Pack PCR 파일(fileType: PCR)의 시약 기본 정보 중 검사 항목(testItemCode · testItemName)이 관리 항목
-    - 화면에는 testItemName 노출, LIS Test Code 기본값은 testItemCode
-  - Target Code Case
-    - Assay Pack PCR 파일 중 isTestTargetSelectable이 true인 검사 항목만 관리 항목
-    - 그 검사 항목의 testTargetNames가 2 Depth 항목으로 제공되어 관리됨
+  - Code Type별 관리 항목 (Assay Pack에서 받음)
+    - Sample Type Code : Assay Pack 공통 정보의 Sample Type
+    - Test Code : Assay Pack PCR 정보의 검사 항목
+    - Target Code : Target을 고를 수 있는 검사 항목과 그 Target (2 Depth)
+  - 화면에는 코드 대신 UI 표기 이름(Sample Type 이름, 검사 항목 이름, Target 이름) 노출
   - Assay Pack이 바뀌면 관리 항목도 바뀜
-  - 파라미터 기준 : 씨젠 Assay Pack 명세 R06 (2026-10-26)
+- 동작
+  - LIS Setting의 Code Mapping 탭 클릭 시 진입 : TI-STN-04-01-T
 - User Type : Service, Admin
 - 정책 참고 : POL-SYS-002, POL-COM-005, POL-TST-010
 
 **1  Code Type - 좌측 영역**
-- 진입 시 첫 번째 항목이 Default로 선택되어 표기
-- 정렬 : 오름차순
-- 특정 항목 클릭 시 우측에 관련된 내역 표기
+- 정의
+  - 관리하는 Code Type 목록 (Sample Type Code, Target Code, Test Code)
+- Default : 진입 시 첫 번째 항목 선택
+- 정렬 : 이름 오름차순
+- 동작
+  - 항목 클릭 시, 오른쪽에 그 Code Type의 목록 노출
 - 공통 UX 참고 : COMM-5-s
 
 **1-1  관리 항목수 표시 영역**
-- 표기 기준
-  - 해당 Type이 관리하는 항목의 총 개수 표시 (예: Sample Type Code라면 등록된 Sample Type 항목 수 표기)
-- Depth 구조 처리
-  - 구조가 단일 Depth일 경우 → 전체 항목 개수를 그대로 표시
-  - 구조가 다중 Depth일 경우(Target Code 등) → 1 Depth의 항목 개수까지만 표시 (하위 Depth의 세부 항목은 합산하지 않음)
+- 노출 항목
+  - 그 Code Type이 관리하는 항목 수 (예: Sample Type Code는 Sample Type 수)
+  - Depth 구조(Target Code)는 1 Depth 항목 수만 셈 (2 Depth Target은 합산하지 않음)
 
 **2  우측 영역 (단일 구조)**
-- 각 항목에 대응되는 LIS Code를 입력할 수 있으며, 입력된 코드는 LIS 연동 시 매핑 기준으로 사용
-- LIS Code 영역 Default
-  - 최초 설치 시 CURECA 시스템이 관리하는 값이 자동으로 입력(pre-filled)되어 있으며 필요에 따라 수정하여 사용
-- 정렬 : 오름차순
-- 목록 전체 노출 (Pagination 없음)
+- 정의
+  - 항목마다 대응되는 LIS Code를 입력하는 목록. 입력한 LIS Code는 LIS 연동 때 대응 기준으로 씀
+- Default : LIS Code는 처음 설치 시 CURECA가 관리하는 값으로 채워져 있으며, 필요하면 수정
+- 정렬 : UI 표기 이름 기준 오름차순
 - 컬럼 항목
   - No. : 목록 순번
   - Sample Type Name · Product Name · Target Code : 항목의 UI 표기 이름
   - LIS Sample Type Code · LIS Test Code · LIS Target Code : 그 항목에 대응되는 LIS Code
+- 노출 항목
+  - Items : 목록에 보이는 항목 수 (검색하면 검색 결과 수)
+- 목록 전체 노출 (Pagination 없음)
 - 공통 UX 참고 : COMM-5-g
 - 정책 참고 : POL-SYS-002, POL-TST-010
 
 **2-1  검색 영역**
-- 검색 대상
-  - Sample Type Name 또는 LIS Sample Type Code를 기준으로 검색 가능
-- 검색 결과
-  - 입력된 키워드와 일치하는 항목이 필터링되어 표기
-  - 코드 매핑 화면에서 해당 항목만 리스트에 노출
+- 기능
+  - Code Type마다 이름 또는 LIS Code로 목록을 거름
+    - Sample Type Code : Sample Type Name 또는 LIS Sample Type Code (Placeholder : Sample type or LIS code)
+    - Test Code : Product Name 또는 LIS Test Code (Placeholder : Test or LIS code)
+    - Target Code : Products 목록은 Product Name 또는 코드 (Placeholder : Product name or code), Target Codes 목록은 Target Code 또는 LIS Target Code (Placeholder : Target or LIS code)
+- 동작
+  - 입력하는 즉시, 입력값을 포함하는 항목만 목록에 노출 (부분 일치)
   - 일치하는 항목이 없으면 목록에 문구 노출 : No results found.
 - 공통 UX 참고 : COMM-5-t
 - 케이스 참고 : TI-STN-04-02-T/Case > Case 3
 
-**2-2  System Code 기입 영역**
-- 실제 System Code가 아닌 UI 표기명으로 표기
+**2-2  항목 이름 열**
+- 정의
+  - CURECA 코드가 아닌 UI 표기 이름 노출
 
 **3  우측 영역 (Depth 구조)**
-- Depth 구조가 있는 경우 좌측에는 설정 화면이, 우측에는 해당 Depth에서 관리하는 항목 노출
-- 진입 시 첫 번째 항목이 Default로 선택되어 표기
-- 우측 및 좌측 항목 정렬 : 오름차순
-- 특정 항목 클릭 시 우측에 관련된 내역 표기
+- 정의
+  - Depth 구조인 Code Type(Target Code)의 목록: 왼쪽 Products(1 Depth), 오른쪽 선택한 Product의 Target Codes(2 Depth)
+- Default : 진입 시 첫 번째 Product 선택
+- 정렬 : 두 목록 모두 이름 오름차순
+- 노출 항목
+  - Products 행의 {n} targets : 그 Product의 Target 수
+- 동작
+  - Product 클릭 시, 오른쪽에 그 Product의 Target Codes 노출
 - 케이스 참고 : TI-STN-04-02-T/Case > Case 1
 
 **4  수정 기능 - [Edit] 버튼**
-- 진입 동작
-  - Edit 클릭 시 해당 항목이 [4-1] Text Input으로 전환되어 Edit 모드 진입
-- 입력 및 확정 처리
-  - 값 입력 후 Done 버튼 클릭 또는 Enter 입력 또는 다른 영역 클릭 시 → 입력값 확정, Edit 모드 종료, 화면은 원래 상태로 복귀
+- 동작
+  - [Edit] 클릭 시, 그 항목이 (4-1) Text Input으로 바뀌며 Edit 모드 진입
+  - Done 클릭, Enter 입력, 다른 영역 클릭 시 입력값 확정 후 Edit 모드 종료
+  - X 클릭 시, 확정 없이 Edit 모드 종료
   - 확정한 값은 [Save] 클릭 시 저장
-  - 빈 값으로 확정하면 Default 값(최초 설치 시 CURECA 시스템이 관리하는 값)으로 바뀌어 저장
-  - 다른 항목과 같은 LIS Code는 사용 불가, 같은 값으로 확정하면 Alert 노출 : Alert_052 (확정되지 않음)
-- 취소 처리
-  - X 클릭 시 입력값 확정 없이 Edit 모드 종료
-- [4-2] 확정 후 표시
-  - 수정된 항목은 색으로 변경 내역 강조 (색은 UI에서 정함)
-  - 단, 이전 값과 동일한 값을 입력한 경우에는 변경사항 없음으로 처리되어 색상 표시가 되지 않음
+  - 빈 값으로 확정하면 Default 값(처음 설치 시 CURECA가 관리하는 값)으로 바뀌어 저장
+  - 다른 항목과 같은 LIS Code로 확정하면 Alert 노출 : Alert_052 (확정되지 않음)
+  - 확정한 항목은 (4-2) 색으로 변경 내역 강조 (색은 UI에서 정함)
+  - 이전 값과 같은 값으로 확정하면 변경 없음으로 보고 강조하지 않음
 - 공통 UX 참고 : COMM-5-t
 - 정책 참고 : POL-SYS-002
 
 **5  [Save] 버튼**
-- 버튼 활성화 조건
-  - 최소 1건이라도 수정된 내역이 있으면 버튼 활성화
-  - 수정된 내역이 없으면 버튼 비활성화
-- 버튼 클릭 시 동작
-  - Confirm 노출 : Confirm_010
-- 저장되지 않은 변경사항 안내 및 확인 요청
-- 페이지 이동/메뉴 변경 시 동작
-  - 수정 후 저장하지 않고 다른 페이지로 이동하거나 메뉴를 변경할 경우 Confirm 노출 : Confirm_016
-- 저장 후 상태 갱신
-  - 저장 완료 시 수정 내역이 반영되고 버튼은 다시 비활성화 상태로 전환
-- 해당 영역 고정되어 항시 노출(스크롤 영역X)
+- 활성화 조건
+  - 최소 1건이라도 수정된 내역이 있으면 활성화
+  - 수정된 내역이 없으면 비활성화
+- 동작
+  - 클릭 시, Confirm 노출 : Confirm_010
+  - 저장 완료 시 수정 내역이 반영되고 버튼은 비활성화로 전환
+  - 수정 후 저장하지 않고 페이지 이동, 메뉴 변경, Interface Configuration 탭 이동 시 Confirm 노출 : Confirm_016 (수정 사항이 있을 때만)
+- 목록을 스크롤해도 [Save] 영역은 늘 노출
 - 공통 UX 참고 : COMM-5-c
 - 정책 참고 : POL-SYS-002
 
