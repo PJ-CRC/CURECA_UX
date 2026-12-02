@@ -25,11 +25,11 @@ started: 2026-12-02
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-02 | 요청자 확인 2026-12-02 | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-02 | 물을 것 없음 | |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-02 | 기계 검사 통과 (2026-12-02) | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 처음부터
+이어서 작업할 곳: 4단계 · 절차 1번 (사용자 확인 목록 없음 - C1은 기계 검사로 맞음)
 
 ## 요청
 
@@ -155,6 +155,28 @@ started: 2026-12-02
 
 ## 설계
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| All Tab (TI-INS-02-T / LI-INS-02-T) | 1 | 1 | T https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-7 · L https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-15 | T https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5715 · L https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-16516 (복제본 T 4831-5371 · L 4831-4993) | 케이스 프레임 고치지 않음 (Case 1-2 Waste Bin 글자 현재 유지) |
+| Overview Tab (TI-INS-01-T / LI-INS-01-T) | 1 | 1 | T https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-6 · L https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-13 | 고치지 않음 - 바뀌는 글자 없음 (요청자 확인 6 · 7 현재 유지) | - |
+| Door Control Popup (- / LI-INS-01-P) | 1 | 1 · 2 | L https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-14 | 고치지 않음 - 바뀌는 글자 없음 (요청자 확인 1 ~ 5, Door (Left) · (Right)는 언어셋만 5단계) | - |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+| 없음 (글자만 고침) | | | | | |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| 없음 | |
+
+### 찾은 것
+- 규칙에 없어 판단한 곳: 복제본 자리 - 원본 아래 200px는 케이스 프레임과 겹쳐, 케이스 프레임 아래 200px에 두고 섹션 높이를 늘림 (T 섹션 아래 끝 6253, L-IOS 시스템 구분 표시 y 9060과 겹치지 않음). 4단계 끝에 지울 때 섹션 높이를 되돌림
+- 화면 MD에 남아 있던 직전 빨간 표시(LI 17 · TI 12곳)를 검정으로 되돌림. Figma 패널에는 빨간 글이 없었음(화면 Error 글자만 빨강)
+- 기획 진행 표시(T · L)를  2026.12.02로, 패널 화면 정보 Date 2026.12.02 · 작성자 최고관리자 (Ver은 UX 확정 때)
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
@@ -164,7 +186,7 @@ started: 2026-12-02
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | #5 Storage 표 머리 `Current Temp` | `Current Temp.` | Current Temp → Current Temp. | LI-INS-02-T · TI-INS-02-T #5 | 요청자 확인 11 (2026-12-02), 언어셋 DB 법인 검토 완료 줄 `Temp.` 표기 (LID-STN-064 · 054 · 036), 반영 대기 LI-INS-02-T-R10 · TI-INS-02-T-R11 | 같음 | | |
+| C1 | #5 Storage 표 머리 `Current Temp` | `Current Temp.` | Current Temp → Current Temp. | LI-INS-02-T · TI-INS-02-T #5 | 요청자 확인 11 (2026-12-02), 언어셋 DB 법인 검토 완료 줄 `Temp.` 표기 (LID-STN-064 · 054 · 036), 반영 대기 LI-INS-02-T-R10 · TI-INS-02-T-R11 | 같음 | O | 맞음 (기계 검사, 2026-12-02) |
 
 ## 검토 질의
 
