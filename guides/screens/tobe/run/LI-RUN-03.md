@@ -222,7 +222,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - Tooltip 내용
   - <span style="color:red">Capacity</span> : Shown only for fixed-capacity storage.
   - Required Qty : Displays the additional quantity required based on current inventory.
-  - Status : Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock).
+  - Status : Status is determined by run availability.
+    - Sufficient (enough stock).
+    - Low (partial shortage).
+    - Insufficient (no stock).
 - <span style="color:red">Status 정의</span>
   - <span style="color:red">Sufficient : 잔여 수량이 Run에 필요한 수량 이상</span>
   - <span style="color:red">Low : 잔여 수량이 필요한 수량보다 1개 이상 적으나 지금 Run 계속 가능</span>
@@ -304,7 +307,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Item Details | 화면 3-6 | |
 | Shown only for fixed-capacity storage. | 디스크립션 5 | LID-RUN-052 |
 | Displays the additional quantity required based on current inventory. | 디스크립션 5 | LID-RUN-032 |
-| Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock). | 디스크립션 5 | |
+| Status is determined by run availability. | 디스크립션 5 | LID-RUN-053 |
+| Sufficient (enough stock). | 디스크립션 5 | |
+| Low (partial shortage). | 디스크립션 5 | |
+| Insufficient (no stock). | 디스크립션 5 | |
 | Cancel | 화면 6 | LID-STN-021 |
 | Previous | 화면 7 | LID-RUN-027 |
 | Next | 화면 8 | LID-RUN-025 |
