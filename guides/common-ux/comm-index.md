@@ -701,6 +701,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 상태 이름 표시가 필요할 경우 토글 안에 상태 글자 표시(Basic+Label)
 - **컴포넌트** (MD에만)
   - Toggle Switch (Group/Input · Selection), 속성 Style(Basic / Basic+Label) · Size(S / M / L)
+- **가르는 법** (MD에만)
+  - 크기는 M을 씀
 
 ### COMM-5-r Sorting
 
