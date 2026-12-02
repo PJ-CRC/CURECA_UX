@@ -26,8 +26,8 @@
 | LID-STN-268 |  | 사용 | AI 번역 | T | txt | None |  | Keine | Nenhum | Ninguno | Nessuno | Aucun |  | Query Mode 때 Port 표시값 | LIS Setting | TI-STN-04-01-T |
 | LID-STN-206 |  | 사용 | AI 번역 | T | title | LIS Network | LIS 네트워크 | LIS-Netzwerk | Rede LIS | Red LIS | Rete LIS | Réseau LIS |  | 영역 타이틀 | LIS Setting | TI-STN-04-01-T |
 | LID-STN-207 |  | 사용 | 법인 검토 완료 | T | txt | Host Address (IP) | 호스트 주소 (IP) | Host-Adresse (IP) | Endereço do Host (IP) | Dirección del Host (IP) | Indirizzo Host (IP) | Adresse hôte (IP) |  | 필드 레이블 | LIS Setting | TI-STN-04-01-T |
-| LID-STN-208 |  | 사용 | AI 번역 | T | txt | Enter IP Address | IP 주소를 입력하세요 | IP-Adresse eingeben | Insira o Endereço IP | Introduzca la Dirección IP | Inserisci Indirizzo IP | Saisissez l'adresse IP |  | 플레이스홀더 | LIS Setting | TI-STN-04-01-T |
-| LID-STN-269 |  | 사용 | AI 번역 | T | txt | Enter Port |  | Port eingeben | Insira a Porta | Introduzca el Puerto | Inserisci Porta | Saisissez le port |  | Port 플레이스홀더 | LIS Setting | TI-STN-04-01-T |
+| LID-STN-208 |  | 사용 | AI 번역 | T | txt | Enter IP address | IP 주소를 입력하세요 | IP-Adresse eingeben | Insira o Endereço IP | Introduzca la Dirección IP | Inserisci Indirizzo IP | Saisissez l'adresse IP |  | 플레이스홀더 | LIS Setting | TI-STN-04-01-T |
+| LID-STN-269 |  | 사용 | AI 번역 | T | txt | Enter port |  | Port eingeben | Insira a Porta | Introduzca el Puerto | Inserisci Porta | Saisissez le port |  | Port 플레이스홀더 | LIS Setting | TI-STN-04-01-T |
 | LID-STN-209 |  | 삭제 | 법인 검토 완료 | T | title | Get Test Orders |  | Testaufträge abrufen | Obter Pedidos de Teste | Obtener Solicitudes de Prueba | Ottieni Ordini Test | Obtenir les commandes de test |  | Rest API 방식 제거 | LIS Setting | TI-STN-04-01-T |
 | LID-STN-210 |  | 삭제 | 법인 검토 완료 | T | txt | URL |  | - | - | - | - | - |  | Rest API 방식 제거 | LIS Setting | TI-STN-04-01-T |
 | LID-STN-211 |  | 삭제 | 법인 검토 완료 | T | title | Send Test Results |  | Testergebnisse senden | Enviar Resultados de Teste | Enviar Resultados de Prueba | Invia Risultati Test | Envoyer les résultats de test |  | Rest API 방식 제거 | LIS Setting | TI-STN-04-01-T |
