@@ -169,12 +169,30 @@ started: 2026-12-02
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| Dashboard(All) (TI-ADS) · 짝 없음 | 3 | 1 | | | |
-| Edit Display Name Popup (TI-ADS-P) · 짝 없음 | 3 | 1 | | | |
+| Dashboard(All) (TI-ADS) · 짝 없음 | 3 | 1 | [TI-ADS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4902-6) | [TI-ADS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4906-190) | 다 그림 (2026-12-02) · [TI-ADS/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4908-692) |
+| Edit Display Name Popup (TI-ADS-P) · 짝 없음 | 3 | 1 | [TI-ADS-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4902-7) | [TI-ADS-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4910-692) | 다 그림 (2026-12-02) · 케이스 없음 |
+
+- 그리기 메모: 메뉴 보드 `Dashboard(All)`(asis 보드에서 옮김) · 차수 보드 `2.1 2차`(asis 보드와 같은 값, 공통 4 모양) · 시스템 구분 `T-IOS - 2.1` · 기획 진행 표시 `검토 완료`, `✅ SB-Update : 2026.10.23 (검토 완료)`(asis `컨펌 완료`를 새 이름으로). 두 화면 모두 T-IOS 단독이라 L-IOS 줄 없음. 패널은 플러그인 꺼짐(`plugins` 0)이라 `tools/panel-direct.js` 줄 목록으로 직접 그림
+- Common UX로 그린 것: Navigation/LNB(T-IOS (Multi), 열린 메뉴 없음, All Dashboard Selected) · Navigation/GNB(T-IOS (Multi), CURECA (1)) · Square Outlined S [Enter] ×3 (C14) · Floating Button Expand (#11) · Interface/Pencil_Outlined ×3 (C17) · TI-ADS-P Text Input(Top · M · Complete, Counter 26 / 30, C16) · Square Outlined L [Cancel] · Filled L [Save] (Popup 버튼 L, 원본 Cancel은 XL - C16 줄에 함께 적지 않고 크기 높이는 48로 같음)
+- 따온 요소 안 인스턴스: 원격 사본을 Common UX 원본으로 바꿈 - Divider (Vertical ×6 · Horizontal ×3), layout/spacing 8 ×3, Status/Type=Running → Status/CURECA Running ×3 (C15, 옆 글 Running 지움), Status/Type=Error → Status Icon Base Error · Red ×3, Status/Type=Warning → Status Icon Base Warning · Orange ×3 (색은 원본 아이콘 색에 맞춰 고름 - 규칙에 없어 판단), Description Number는 SB-Components 원본으로
+- 글꼴: 따온 요소의 Pretendard 글 9곳을 Inter로(같은 굵기)
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (사각형) | 화면 콘텐츠 바탕 - 데이터 없는 틀 | TI-ADS (번호 없음) | 기존 화면에서 따옴 | 1701×1339, 모서리 0, 도형 1 · 글자 0 · 인스턴스 0 (`3543:39821`) | [TI-ADS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4906-190) |
+| 총 Today’s Orders 영역 (영역 틀 · 제목 · 요약 칸 4개) | 상태별 검체 수 합계 - Common UX에 없음 (가로로 놓인 상태별 수 칸. List Card(COMM-5-e)는 줄마다 항목명 · 값을 세로로 쌓아 담지 못함) | TI-ADS #2 | 기존 화면에서 따옴 | 1644×82, 제목 틀 1(글 1) + 칸 4 (362×52, 칸마다 글 2 · 아이콘 1), 인스턴스 0 (`3543:40439`) | [TI-ADS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4906-190) |
+| 장비 카드 바탕 3개 (사각형) | 장비 카드 바탕 - 데이터 없는 틀 | TI-ADS #3 ~ #12 | 기존 화면에서 따옴 | 534×1095 · 535×1095 · 534×1095, 도형 1씩 (`3543:39842` · `40041` · `40240`) | [TI-ADS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4906-190) |
+| 장비 카드 이름 (글자 3) | 카드 제목 - Common UX에 없음 (카드 제목 글자, comm-index에 Type 없음) | TI-ADS #3 | 기존 화면에서 따옴 | 글자 1씩 (`CURECA 1, Main building 2F` 239×23 · `CURECA 2, R&D building 5F` 231×23 · `CURECA #3` → `CURECA (3)` 139×23) | [TI-ADS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4906-190) |
+| Error · Warning 개수 (틀 3) | 카드 머리 Error · Warning 수 - Number Label로 바꿀 여지: 개수 숫자 (Number Badge는 색 Variant 없음) | TI-ADS #12 | 기존 화면에서 따옴 | 130×20, 칸 2(아이콘 1 · 글 1) + 구분선 1, 인스턴스 3 (Status Error · Warning → Status Icon Base, Divider) (`3543:39969` · `40168` · `40367`) | [TI-ADS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4906-190) |
+| Today’s Orders 카드 3개 (정보 칸) | 카드별 상태별 검체 수 - Common UX에 없음 (가로 4칸 수 요약, List Card는 세로 줄) | TI-ADS #5 | 기존 화면에서 따옴 | 466×113, 칸 4 × 글 2 (`3543:39844` · `40043` · `40242`) | [TI-ADS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4906-190) |
+| Test Status 카드 3개 (영역 틀 · 도넛 그림 · 요약) | 전체 배치 진행 요약 - Common UX에 없음 (진행률 도넛 · 집계, Progress Bar(COMM-5-n)는 단계 표시라 맞지 않음) | TI-ADS #6 | 기존 화면에서 따옴 | 466×381, 제목 줄(글 1 · 상태 1) + 본문 418×290 (도넛 · 글 14 · 구분선 3 · 간격 1), 인스턴스 Status/CURECA 1(C15) · Divider 3 · layout/spacing 1 (`3543:39900` · `40099` · `40298`) | [TI-ADS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4906-190) |
+| Inventory Status · Waste Bin/Bottle Status 카드 6개 (정보 칸) | 부족 재고 · 폐기함 상태 수 - List Card로 바꿀 여지: 항목명 · 값 2줄 (원본은 상태 색 글자 · 수 동그라미라 List Card 값 칸에 색 · 동그라미를 담지 못함) | TI-ADS #7 · #8 | 기존 화면에서 따옴 | 226×159, 제목 1 + 줄 2 (줄마다 글 2 · 동그라미 1) (`3543:39977` · `39992` · `40176` · `40191` · `40375` · `40390`) | [TI-ADS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4906-190) |
+| Instrument Status 카드 3개 (정보 칸) | Module 상태별 수 - Dot Label로 바꿀 여지: 점 (Frame/Instrument_Status Circle Icon Variant에 Ready · Paused 이름 없음) | TI-ADS #9 | 기존 화면에서 따옴 | 466×87, 제목 1 + 칸 4 (91×25, 점 1 · 글 2) (`3543:39866` · `40065` · `40264`) | [TI-ADS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4906-190) |
+| Instrument Info 카드 3개 (정보 칸) | Module Type별 Enabled 수 - List Card로 바꿀 여지: 항목명 · 값 (원본은 한 줄에 2쌍 × 4줄, List Card는 한 줄 1쌍이라 8줄로 바뀜) | TI-ADS #10 | 기존 화면에서 따옴 | 466×185, 제목 줄(글 2) + 줄 4 × 칸 2 (157×21, 칸마다 글 2) (`3543:40008` · `40207` · `40406`) | [TI-ADS](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4906-190) |
+| 전체 화면 조각 (프레임) | Case 1-1 전체 화면 모습 - 요청자 요청 (asis 이미지), 안은 본 화면 콘텐츠 요소를 복제해 LNB · GNB 없이 놓고 Floating Button Close를 우측 하단에 둠 | TI-ADS/Case Case 1-1 | 신규로 만듦 (요청자 요청) | - | [TI-ADS/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4908-692) |
+| Dim (사각형) | Popup 뒤 화면을 가림 - 데이터 없는 틀 | TI-ADS-P (번호 없음) | 기존 화면에서 따옴 | 1919×819, #000 (원본 그대로 화면 높이보다 짧음), 도형 1 (`3543:39237`) | [TI-ADS-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4910-692) |
+| Popup 틀 · 제목 · 안내 문구 (프레임 · 글자) | Popup 바탕과 제목 - COMM-5-m Popup 틀은 PC 컴포넌트 없음(데이터 없는 틀), Popup/Popup Middle Text는 Common UX 원본이 없어 떼어 냄(components.md 2026-12-01 요청자 결정과 같게) | TI-ADS-P #0 | 기존 화면에서 따옴 | 528×369, 제목 틀 576×28(글 1) · 안내 글 455×22, 안의 입력란 · 버튼은 Common UX로 바꿔 넣음 (`3543:39238`) | [TI-ADS-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4910-692) |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |

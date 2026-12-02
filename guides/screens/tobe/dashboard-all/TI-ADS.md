@@ -14,7 +14,7 @@ policies: [POL-COM-005, POL-SMP-009, POL-TST-002, POL-EQP-001, POL-EQP-009]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4902-6
 ---
 # TI-ADS Dashboard(All)
 
