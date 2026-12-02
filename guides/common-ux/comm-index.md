@@ -934,21 +934,12 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 
 ## 컴포넌트 키
 
-Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트가 있으면 세트)의 키입니다. 위 표의 "쓰인 컴포넌트"뿐 아니라 다른 컴포넌트 안에 들어가는 부품 · 아이콘도 모두 둡니다(2026-12-01). ⛔️ 표시(사용 중지) · Mobile · SB-Components (기획 공통)는 두지 않습니다. P-Components에 원본을 더하거나 지우면 이 표도 함께 고칩니다. 이름이 같은 다른 세트는 괄호로 갈랐습니다. 이 키로 라이브러리에서 가져오지 않고, 같은 파일의 원본에서 인스턴스를 만듭니다(`flow/3-design.md` 공통 3-2).
+Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트가 있으면 세트)의 키입니다. 위 표의 "쓰인 컴포넌트"뿐 아니라 다른 컴포넌트 안에 들어가는 부품도 모두 둡니다(2026-12-01). 아이콘(Group/Icon)은 두지 않고 레이어 이름으로 찾으므로, 아이콘을 더할 때는 이름이 겹치지 않게 합니다. ⛔️ 표시(사용 중지) · Mobile · SB-Components (기획 공통)는 두지 않습니다. P-Components에 원본을 더하거나 지우면 이 표도 함께 고칩니다. 이름이 같은 다른 세트는 괄호로 갈랐습니다. 이 키로 라이브러리에서 가져오지 않고, 같은 파일의 원본에서 인스턴스를 만듭니다(`flow/3-design.md` 공통 3-2).
 
 | 컴포넌트 | 키 |
 | --- | --- |
 | Accordion | `ae4a0adea5f75f80f3b72ee3fb3f3472ee79dd0b` |
 | Accordion/Content | `717c6a9c13f67c594a1922625bca715a33888d8f` |
-| Arrow/Chevron_Double_Left | `f59d507aec6e3fd3edce2f8bcdacc2f527aef019` |
-| Arrow/Chevron_Double_Right | `986f496893c84bbdb681fa88d27b7bdfe8931da0` |
-| Arrow/Chevron_Down | `175e5b34b4dd8d162f3ee159042913356c9e8292` |
-| Arrow/Chevron_Left | `8d7dceb9838c040a28d5361afbec16c1b9dc3ba5` |
-| Arrow/Chevron_Right | `70455bc729d0c6f8345cde7fa9ef7dbd26284c63` |
-| Arrow/Chevron_Selector_Vertical | `49307e00b1bece303dcfbdec4dba676007bd594d` |
-| Arrow/Chevron_Up | `9c0a408a0048145c538c63d50111cc6438d24f7a` |
-| Arrow/Expand | `e6a3d720ef17fa41f8f3e50102b29be923322fd9` |
-| Arrow/Refresh | `10ec19c20ac9eed91b2d1861663c61d32a294666` |
 | Basic (Button, COMM-5-c) | `9ea0b33d4641a12fd8df62209369f5e9bc2f32c1` |
 | Basic (Loading, COMM-5-k) | `6a4a108e6d44aa9a8fdac06080d6001a65d39bf2` |
 | Basic List | `5a70fb5004d46a4671e4ab683493eead3c0dafe7` |
@@ -964,16 +955,12 @@ Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트�
 | Card/List | `3a694e4feb613a712ce4d8e981863c5ce0c2103a` |
 | Card/List Row | `316751836c73bb317b7e5e9ac320c0adbe51a50a` |
 | Card/Table | `5217076acad310d9d648cd4fb7f09b941eb0813f` |
-| Chart&Graphs/Chart_Bar_01 | `ec874e81d15b01b42c08d46282475281bcd429a9` |
 | Checkbox | `b11004a7813ab287566985ea21292364a80bb8bc` |
 | Checkbox List | `3b0a140c5c68e68e031c0add13212f77905009de` |
 | Chip/Anchor | `6f03918faf50300879d528dc40baadc76f473b4d` |
 | Chip/Filter | `ce6ded290f5581c5ccd806da37ac0db2e2bd1886` |
 | Circle Radio Button | `4620042e5f29952059ff5702fe7064bfe5b80326` |
 | Combine Dropdown | `3e4d1bb3fbc6e4b90cb9ec315c9661a4c416a288` |
-| Date&Time/Calendar_Check_Outlined | `772f66abe70e30984f82be65d338e3240b2a09a5` |
-| Date&Time/Calendar_Outlined | `11bbaafc49ba3301eef64b9164f477e46991ccfc` |
-| Date&Time/Clock_Outlined | `e075b7ce59ab11079300f9e9f3b34e9276b939c4` |
 | Description (Group/Document) | `f20f034f92c7bf03bf1219a655a46a8644abfe0b` |
 | Divider | `e04324303b793434d9dc8bc124f71fe1bd384eb2` |
 | Dot Badge | `b0e6383df6f62abdf9ec4dd3f6b3803c4cf6f9e7` |
@@ -981,8 +968,6 @@ Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트�
 | Dropdown (COMM-5-h · 5-g · 5-p) | `0e2100bae31a3476a11f0e03c8fbff56e4185279` |
 | Dropdown/Item | `37285ce72af577df6aa04fca7db821c2fa0f1fc0` |
 | Dropdown/List | `cf0d35226c8e1ec16746df1817693fbd5514000a` |
-| Dummy/Icon | `a15d3250409b44c3d63182151cb6d54d7b71a983` |
-| Dummy/Image | `73465eeac64e02337328a18e9b25024e93f26fa2` |
 | Floating Button | `8f9c01dfae1f64d0cc3b519c07ab07dd62c1df2b` |
 | Frame/Instrument_Status Circle Icon | `72bb4b2157f9b9536f5fb92f61b3efe0b2fdcbdc` |
 | GNB/Connection | `8876db38c02cb2517a873c35080a4d64f13ffee0` |
@@ -992,22 +977,6 @@ Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트�
 | Icon/Popup Status | `dcbb5474fb2fe37942962a659632603f64480fe7` |
 | Icon/Profile | `d4ddfa3551586d3dff443bb3d31713e5a0a7bd3a` |
 | Info Box | `0eab1f2f3417e485cd1f813e4b74652629ea0187` |
-| Interface/Alarm_Outlined | `7e8a2e861ed7e4d1da7cec66e27553440d7eab20` |
-| Interface/Check | `6d617bed257273f5d14bbe2e5d9961a7ba65d149` |
-| Interface/Check_Circle_Outlined | `d698de4492a103fa67e6ca323782a205dd5fbed9` |
-| Interface/Close | `92b892c149aef8c3b476254e4ff57f4063379438` |
-| Interface/Close_Circle_Outlined | `af82f1f8c74df11d504be73ee1c64e0a6e8289a4` |
-| Interface/Exclamation_Circle_Outlined | `cf7265ee2bdedf614004186b7e36f7dd9c4a3660` |
-| Interface/Exclamation_Circle_Solid | `ebb738cb4e540acf8fd7a3e65f1cc5ce4cdb7e94` |
-| Interface/Eye_Outlined | `bb5a483a406cb514e8fcc81726a2bde2483aac75` |
-| Interface/Eye_Slash_Outlined | `fd0464230caad6d8305751bb24493da34d80f768` |
-| Interface/Filter_Outlined | `632539ad2ab9cc511900e1fa96e549fcbe8daed3` |
-| Interface/Info_Circle_Outlined | `37be85a09a9969299585be067868ad806b22144b` |
-| Interface/Link_Broken | `29fa95a871d80bfd748e73aa4573fd1f0fecd798` |
-| Interface/MenuBar_Triple | `c2cf364ac110b6c2fc2f6406a1c01e7914ae447c` |
-| Interface/Pencil_Outlined | `07205e43084807c5e2f9a3468e0ba746682be239` |
-| Interface/Plus | `e2de508493bfdc9b59dbc4444ac62f922c52a934` |
-| Interface/Search_Outlined | `c0b396070dec932a5be0c7f7f45d2ed51f7ccea0` |
 | layout/spacing | `df36614559f71deb9914b8815f3573943173297a` |
 | LNB/2 Depth | `68b78e2da5bd9bc9454d15e34dacef4b46fd4a39` |
 | LNB/Action Button | `37c7b306833caf954dc1cb0c2afd3061fb1d77a4` |
@@ -1063,4 +1032,5 @@ Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트�
 | Tooltip/Event | `3068fda1081df3c6c03e976bfdfef6995d5d997a` |
 | Tooltip/Table | `1f1bc0166eb2db9b7acaadc4e8a5c57df24c9738` |
 | Underline | `12b7d013b09292294d78fd89ed1594ac2cc6eaab` |
+| 아이콘 (P-Components > Group/Icon, 983개) | 표에 두지 않음. Common UX 페이지 Group/Icon(`2009:29955`)에서 레이어 이름으로 찾음 |
 
