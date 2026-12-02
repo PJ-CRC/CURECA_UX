@@ -91,25 +91,25 @@ started: 2026-12-02
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 IA 경로 · CID 맞춤 (`ia/ia-screens.csv`) | Release Notes Popup (LI-INF-01-P) | LI-INF-01-P-R01 | 경로 "Information > Installation information Popup" | Information > Program Info > Release Notes | |
-| 1 IA 경로 · CID 맞춤 (`ia/ia-screens.csv`) | Release Notes Popup (TI-INF-01-P) | TI-INF-01-P-R01 | 경로 "Information > Installation information Popup" | Information > Program Info > Release Notes | |
-| 1 IA 경로 · CID 맞춤 (`ia/ia-screens.csv`) | Installation information Popup (LI-INF-02-P) | LI-INF-02-P-R01 | 화면 정보 CID "LI-INF-01-P" | LI-INF-02-P | |
-| 1 IA 경로 · CID 맞춤 (`ia/ia-screens.csv`) | Information (LI-INF) | LI-INF-R03 | 0 진입 방법 "LNB의 ‘Information’" | LNB의 Information > Program Info | |
-| 1 IA 경로 · CID 맞춤 (`ia/ia-screens.csv`) | Information (TI-INF) | TI-INF-R03 | 0 진입 방법 "LNB의 ‘Information’" | "LNB의 Information > Program Info" | |
-| 2 용어 표기 (`glossary/terms.csv`) | Information (LI-INF) | LI-INF-R02 | 0 "Cureca 프로그램" | CURECA | |
-| 2 용어 표기 (`glossary/terms.csv`) | Information (TI-INF) | TI-INF-R01 | 0 "Cureca 프로그램" | CURECA | |
-| 3 [OK] · [X] 버튼 동작 (화면 글자) | Release Notes Popup (LI-INF-01-P) | LI-INF-01-P-R02 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | |
-| 3 [OK] · [X] 버튼 동작 (화면 글자) | Release Notes Popup (TI-INF-01-P) | TI-INF-01-P-R03 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | |
-| 3 [OK] · [X] 버튼 동작 (화면 글자) | Installation information Popup (TI-INF-02-P) | TI-INF-02-P-R01 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | |
-| 3 [OK] · [X] 버튼 동작 (화면 글자) | Installation information Popup (LI-INF-02-P) | LI-INF-02-P-R02 | [OK], [X] 버튼 동작 설명 없음, Language·Data reset 기준 시점 | TI-INF-02-P 반영 대기 목록 1~3과 같이 | |
-| 4 LI-INF 화면 정보 (항목으로 꺼내 물음) | Information (LI-INF) | LI-INF-R01 | 화면 정보 CID "LI-STN-02", 경로 "Information", Ver 1.0 (TI-INF는 2.0) | LI-INF, Information > Program Info, 버전 확인 | |
-| 5 Release Notes 이름 (항목으로 꺼내 물음) | Release Notes Popup (TI-INF-01-P) | TI-INF-01-P-R02 | "Release Notes"(화면), "Release Note"(IA) | 하나로 통일 | |
-| 5 Release Notes 이름 (항목으로 꺼내 물음) | Information (TI-INF) | TI-INF-R04 | 버튼 "Release Notes", IA "Release Note" | 하나로 통일 | |
-| 6 Data reset 기준 시점 (항목으로 꺼내 물음) | Installation information Popup (TI-INF-02-P) | TI-INF-02-P-R03 | 4 Data reset이 최초 설치 때 값인지, 업데이트 때 값인지 (1은 최신 업데이트 일시) | 기준 시점을 1과 맞춤 | |
-| 7 무엇으로 바꿀지 아직 정해지지 않은 항목 | Information (TI-INF) | TI-INF-R02 | 화면 이름 "Information", IA 화면 이름 "Program Info" | 하나로 맞춤 | |
-| 7 무엇으로 바꿀지 아직 정해지지 않은 항목 | Information (TI-INF) | TI-INF-R05 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | |
-| 7 무엇으로 바꿀지 아직 정해지지 않은 항목 | Information (LI-INF) | LI-INF-R04 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | |
-| 7 무엇으로 바꿀지 아직 정해지지 않은 항목 | Installation information Popup (TI-INF-02-P) | TI-INF-02-P-R02 | 3 Language "최초 설치 시 선택한 언어" | 설치 후 언어를 바꿀 수 있으면 현재 언어인지 설치 시 언어인지 정함 | |
+| 1 IA 경로 · CID 맞춤 (`ia/ia-screens.csv`) | Release Notes Popup (LI-INF-01-P) | LI-INF-01-P-R01 | 경로 "Information > Installation information Popup" | Information > Program Info > Release Notes | 반영 (Q1) |
+| 1 IA 경로 · CID 맞춤 (`ia/ia-screens.csv`) | Release Notes Popup (TI-INF-01-P) | TI-INF-01-P-R01 | 경로 "Information > Installation information Popup" | Information > Program Info > Release Notes | 반영 (Q1) |
+| 1 IA 경로 · CID 맞춤 (`ia/ia-screens.csv`) | Installation information Popup (LI-INF-02-P) | LI-INF-02-P-R01 | 화면 정보 CID "LI-INF-01-P" | LI-INF-02-P | 반영 (Q1) |
+| 1 IA 경로 · CID 맞춤 (`ia/ia-screens.csv`) | Information (LI-INF) | LI-INF-R03 | 0 진입 방법 "LNB의 ‘Information’" | LNB의 Information > Program Info | 반영 (Q1) |
+| 1 IA 경로 · CID 맞춤 (`ia/ia-screens.csv`) | Information (TI-INF) | TI-INF-R03 | 0 진입 방법 "LNB의 ‘Information’" | "LNB의 Information > Program Info" | 반영 (Q1) |
+| 2 용어 표기 (`glossary/terms.csv`) | Information (LI-INF) | LI-INF-R02 | 0 "Cureca 프로그램" | CURECA | 반영 (Q2) |
+| 2 용어 표기 (`glossary/terms.csv`) | Information (TI-INF) | TI-INF-R01 | 0 "Cureca 프로그램" | CURECA | 반영 (Q2) |
+| 3 [OK] · [X] 버튼 동작 (화면 글자) | Release Notes Popup (LI-INF-01-P) | LI-INF-01-P-R02 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 반영 (Q3) |
+| 3 [OK] · [X] 버튼 동작 (화면 글자) | Release Notes Popup (TI-INF-01-P) | TI-INF-01-P-R03 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 반영 (Q3) |
+| 3 [OK] · [X] 버튼 동작 (화면 글자) | Installation information Popup (TI-INF-02-P) | TI-INF-02-P-R01 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 반영 (Q3) |
+| 3 [OK] · [X] 버튼 동작 (화면 글자) | Installation information Popup (LI-INF-02-P) | LI-INF-02-P-R02 | [OK], [X] 버튼 동작 설명 없음, Language·Data reset 기준 시점 | TI-INF-02-P 반영 대기 목록 1~3과 같이 | 반영 (Q3, Language는 Q9 · Data reset은 Q6 답을 따름) |
+| 4 LI-INF 화면 정보 (항목으로 꺼내 물음) | Information (LI-INF) | LI-INF-R01 | 화면 정보 CID "LI-STN-02", 경로 "Information", Ver 1.0 (TI-INF는 2.0) | LI-INF, Information > Program Info, 버전 확인 | 반영 (Q4, Ver 1.0 그대로) |
+| 5 Release Notes 이름 (항목으로 꺼내 물음) | Release Notes Popup (TI-INF-01-P) | TI-INF-01-P-R02 | "Release Notes"(화면), "Release Note"(IA) | 하나로 통일 | 반영 (Q5, Release Notes) |
+| 5 Release Notes 이름 (항목으로 꺼내 물음) | Information (TI-INF) | TI-INF-R04 | 버튼 "Release Notes", IA "Release Note" | 하나로 통일 | 반영 (Q5, Release Notes) |
+| 6 Data reset 기준 시점 (항목으로 꺼내 물음) | Installation information Popup (TI-INF-02-P) | TI-INF-02-P-R03 | 4 Data reset이 최초 설치 때 값인지, 업데이트 때 값인지 (1은 최신 업데이트 일시) | 기준 시점을 1과 맞춤 | Q6 다시 물음 (요청자가 Data reset이 무엇인지 되물음, 2026-12-02) |
+| 7 무엇으로 바꿀지 아직 정해지지 않은 항목 | Information (TI-INF) | TI-INF-R02 | 화면 이름 "Information", IA 화면 이름 "Program Info" | 하나로 맞춤 | 반영 (Q7, Program Info) |
+| 7 무엇으로 바꿀지 아직 정해지지 않은 항목 | Information (TI-INF) | TI-INF-R05 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | 이번엔 안 함 (Q8) |
+| 7 무엇으로 바꿀지 아직 정해지지 않은 항목 | Information (LI-INF) | LI-INF-R04 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | 이번엔 안 함 (Q8) |
+| 7 무엇으로 바꿀지 아직 정해지지 않은 항목 | Installation information Popup (TI-INF-02-P) | TI-INF-02-P-R02 | 3 Language "최초 설치 시 선택한 언어" | 설치 후 언어를 바꿀 수 있으면 현재 언어인지 설치 시 언어인지 정함 | 제외 (Q9, 바꾸지 않음: 최초 설치 때 언어 그대로, 고객 결정) |
 
 ## 근거
 <!-- 2단계. 틀은 flow/2-evidence.md "작업 기록에 쓰는 것"의 "근거 틀" -->
