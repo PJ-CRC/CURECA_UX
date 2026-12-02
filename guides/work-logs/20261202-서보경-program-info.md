@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남              # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Information · Program Info
 cids: [TI-INF, LI-INF, TI-INF-01-P, LI-INF-01-P, TI-INF-02-P, LI-INF-02-P]
@@ -27,9 +27,9 @@ started: 2026-12-02
 | 2. 근거 · 분석 | 2026-12-02 | 물을 것 없음 | 정책 수정 범위 없음 · 영향 화면 없음 |
 | 3. 화면 설계 | 2026-12-02 | 기계 검사 통과 (2026-12-02) | 섹션 6개 (T · L), 화면 MD 6개, 질문 대기 1 · 변경 확인 4 남음 |
 | 4. 수정 · 확인 | 2026-12-02 | 통과 (2026-12-02) | UI 확정 해당 없음 (요건 1 UI 작업 줄 대상 아님 - 요청자 확인 8, 케이스 3), UX 확정 (2026-12-02) · 내부 검토 반영 (요청자 서보경이 R008 Q1 「밑에거(Q3 · Q4 · Q5) 다하고 확정」, 고객 검토 없음), 기계 검사 한 번 더 통과 (2026-12-02, TI-INF · LI-INF - 검토 질의 2 · C15 뒤), 재설계 후 변경 내역 메모 4개 (TI-INF 4856:3884 · LI-INF 4856:3886 · TI-INF-02-P 4856:3888 · LI-INF-02-P 4856:3890) |
-| 5. 완료 | | | |
+| 5. 완료 | 2026-12-02 | 통과 (2026-12-02) | 반영 |
 
-이어서 작업할 곳: 5단계 · 완료 (4단계: 요청자 확인 9 답 「3줄 그대로」 반영 - 화면 MD 표 본문 세 줄 · LID-INF-005 ~ 007, UI 확정 해당 없음, 절차 6 마침 점검 통과 2026-12-02)
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-02)
 
 (4단계 때 줄) 4단계 · 절차 1 사용자 확인 목록 반영함 · 기계 검사 통과, 그 뒤 검토 질의 2로 TI-INF · LI-INF #2 버전을 V1.01.005로 되돌림(C13 되돌림), 요청자 확인 8 UI 작업 줄 = 대상 아님 받음, 요청자 확인 7 · 9 · 10 · 11(UX 확정 · Program Purpose 본문 3줄 · 기계 검사 한 번 더 · 제목 · 부제 마침표) → Q4 검토함 · Q5 DB 글자로(C15) 반영, 기계 검사 통과, UX 확정 기입 (2026-12-02), 업데이트 메모 4개, 절차 4 언어셋 대조함 - 요청자 확인 9(Program Purpose 본문: 언어셋 3줄 그대로 / 한 줄로 합침) 답 기다림(R008 Q3). 답 받으면 "언어셋" 절 본문 줄 · 화면 MD Language ID를 정하고, UI 작업 대상 아님이라 UI 확정 해당 없음으로 절차 6(마침 점검)부터 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 4 순서 5 · 절차 6 · 마침 점검 / 작업 기록 "요청자 확인" · "언어셋")
 
@@ -261,7 +261,7 @@ started: 2026-12-02
 
 | 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
 | --- | --- | --- | --- | --- | --- |
-| 신규 | TI-INF · LI-INF 화면 제목 (C14, 기존 Information은 공통 LID-COM-MEN-033에만 있음) | | Program Info | O | 없음 |
+| 신규 | TI-INF · LI-INF 화면 제목 (C14, 기존 Information은 공통 LID-COM-MEN-033에만 있음) | | Program Info | O | 없음 (5단계에서 LID-INF-049로 넣음) |
 | 변경 | TI-INF · LI-INF 화면 4, TI-INF-02-P · LI-INF-02-P 화면 제목 (C10 · C11) | LID-INF-002 | Installation information → Installation Information (표기 규칙) | O | 있음 (LID-INF-002, 표기 규칙) |
 | 변경 | TI-INF-02-P · LI-INF-02-P 화면 4 (C11) | LID-INF-009 | Data reset → Data Reset (표기 규칙) | O | 있음 (LID-INF-009, 표기 규칙) |
 | 신규 | TI-INF · LI-INF 화면 5 제목 (C15, 마침표 없던 글자는 언어셋에 없음) | LID-INF-003 | Re-Architecting High-Multiplex Laboratories. | O | 있음 |
@@ -298,7 +298,20 @@ started: 2026-12-02
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
 
+## 5단계 정보 업데이트 (2026-12-02)
+
+| 순서 | 넣은 것 |
+| --- | --- |
+| 1 IA | `ia/ia-screens.csv` T · L Lv.3 Release Note → Release Notes, Installation information → Installation Information (`ia/change-requests.md` 19 · 20, 반영 2026-12-02) |
+| 2 반영 대기 | 작업 중 15개 → 반영 완료 (2026-12-02), `pending/closed.md`로 옮김. 이번엔 안 함 TI-INF-R05 · LI-INF-R04는 `대기` 그대로 |
+| 3 User Type · L-IOS Client Mode | 해당 없음 (권한 · 모드 표 Information > Program Info 값이 화면 MD 머리말과 같음) |
+| 4 정책 | 해당 없음 (이 작업의 논의 대상 없음) |
+| 5 언어셋 | 신규 LID-INF-049 Program Info (AI 번역) · 변경 (표기 규칙) LID-INF-002 Installation Information · LID-INF-009 Data Reset, `db/history.md` 3줄. 화면 MD Language ID 채움 (TI-INF · LI-INF · TI-INF-02-P · LI-INF-02-P) |
+| 7 화면 변경 이력 | `screen-history.md` 3줄 (TI-INF · LI-INF / TI-INF-01-P · LI-INF-01-P / TI-INF-02-P · LI-INF-02-P) |
+| 8 Alert · Confirm 페이지 | 해당 없음 (고친 카탈로그 줄 없음) |
+| 9 모아 둔 질문 | 없음 |
+
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: 없음 (영향 화면 없음, 언어셋 표기 규칙 줄 LID-INF-002 · 009를 쓰는 화면이 모두 이 작업 화면)
+- 고친 카탈로그 줄: 없음
