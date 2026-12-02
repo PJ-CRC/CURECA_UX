@@ -723,6 +723,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **가르는 법** (MD에만, 네 Type 함께)
   - 같은 화면 안에서 서로 다른 콘텐츠 영역으로 바꾸면 Underline Tab(가로)이나 Outline Tab(세로로 나열, 탭 오른쪽에 항목 건수 · 화살표). 같은 데이터의 보기 방식을 바꾸면 Container Tab(Type 1 조건)
   - Outline Container Tab ↔ Filled Container Tab: 쓰는 때는 같고 모양만 다름(테두리 칸 / 회색 바탕)
+  - 크기는 M을 씀
 
 #### Type 1 Underline Tab
 
