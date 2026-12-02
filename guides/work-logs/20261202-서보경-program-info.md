@@ -23,7 +23,7 @@ started: 2026-12-02
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-12-02 | 요청자 확인 (2026-12-02) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
@@ -101,7 +101,7 @@ started: 2026-12-02
 | 3 [OK] · [X] 버튼 동작 (화면 글자) | Release Notes Popup (LI-INF-01-P) | LI-INF-01-P-R02 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 반영 (Q3) |
 | 3 [OK] · [X] 버튼 동작 (화면 글자) | Release Notes Popup (TI-INF-01-P) | TI-INF-01-P-R03 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 반영 (Q3) |
 | 3 [OK] · [X] 버튼 동작 (화면 글자) | Installation information Popup (TI-INF-02-P) | TI-INF-02-P-R01 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 반영 (Q3) |
-| 3 [OK] · [X] 버튼 동작 (화면 글자) | Installation information Popup (LI-INF-02-P) | LI-INF-02-P-R02 | [OK], [X] 버튼 동작 설명 없음, Language·Data reset 기준 시점 | TI-INF-02-P 반영 대기 목록 1~3과 같이 | 반영 (Q3, Language는 Q9 · Data reset은 Q6 답을 따름) |
+| 3 [OK] · [X] 버튼 동작 (화면 글자) | Installation information Popup (LI-INF-02-P) | LI-INF-02-P-R02 | [OK], [X] 버튼 동작 설명 없음, Language·Data reset 기준 시점 | TI-INF-02-P 반영 대기 목록 1~3과 같이 | 반영 (Q3, Language는 Q9 · Data reset은 Q6 답을 따름: 둘 다 최초 설치 때 값 그대로) |
 | 4 LI-INF 화면 정보 (항목으로 꺼내 물음) | Information (LI-INF) | LI-INF-R01 | 화면 정보 CID "LI-STN-02", 경로 "Information", Ver 1.0 (TI-INF는 2.0) | LI-INF, Information > Program Info, 버전 확인 | 반영 (Q4, Ver 1.0 그대로) |
 | 5 Release Notes 이름 (항목으로 꺼내 물음) | Release Notes Popup (TI-INF-01-P) | TI-INF-01-P-R02 | "Release Notes"(화면), "Release Note"(IA) | 하나로 통일 | 반영 (Q5, Release Notes) |
 | 5 Release Notes 이름 (항목으로 꺼내 물음) | Information (TI-INF) | TI-INF-R04 | 버튼 "Release Notes", IA "Release Note" | 하나로 통일 | 반영 (Q5, Release Notes) |
@@ -140,8 +140,8 @@ started: 2026-12-02
 | 1 | 2026-12-02 | 1단계 · 절차 5 (질문 6, 묶음 1 ~ 3) | 반영 대기 묶음 1 IA 경로 · CID 맞춤 · 묶음 2 용어 표기 · 묶음 3 [OK] · [X] 버튼 동작을 반영할지 (R008 Q1 ~ Q3) | LI-INF-01-P-R01 · R02, TI-INF-01-P-R01 · R03, LI-INF-02-P-R01 · R02, TI-INF-02-P-R01, LI-INF-R02 · R03, TI-INF-R01 · R03 | | Q1 · Q2 · Q3 모두 반영 (2026-12-02) |
 | 2 | 2026-12-02 | 1단계 · 절차 5 (질문 6, 묶음 4 ~ 7 항목) | LI-INF 화면 정보 Ver · Release Notes 이름 · Data reset 기준 시점 · 화면 이름 · Manual 메뉴 · Language 값을 어떻게 할지 (R008 Q4 ~ Q9) | LI-INF-R01 · R04, TI-INF-01-P-R02, TI-INF-R02 · R04 · R05, TI-INF-02-P-R02 · R03 | | Q4 1.0 그대로 · Q5 Release Notes · Q6 되물음 (Data reset이 어디 있는지, 무슨 말인지 → 4번 줄로 다시 물음) · Q7 Program Info · Q8 이번엔 안 함 · Q9 최초 설치 때 언어만 남김 (고객 결정) (2026-12-02) |
 | 3 | 2026-12-02 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께, R008 Q10) | 요건 1 | | 고칠 곳 있음 - 고칠 곳은 적지 않음 (→ 5번 줄로 다시 물음) (2026-12-02) |
-| 4 | 2026-12-02 | 1단계 · 절차 5 (질문 6 다시, R008 Q6) | Installation information #4 Data reset(「최초 설치 시, 데이터 초기화 여부에 Y/N 선택한 정보 표기」)의 기준 시점: 최초 설치 / 최신 설치 · 업데이트 / 이번엔 안 함 - 항목 설명을 붙여 다시 물음 | TI-INF-02-P-R03, TI-INF-02-P · LI-INF-02-P #4 | | |
-| 5 | 2026-12-02 | 1단계 · 절차 5 (질문 7 다시, R008 Q10) | 「고칠 곳 있음」의 고칠 곳이 Q6뿐인지, 다른 곳이 있는지 | 요건 1 | | |
+| 4 | 2026-12-02 | 1단계 · 절차 5 (질문 6 다시, R008 Q6) | Installation information #4 Data reset(「최초 설치 시, 데이터 초기화 여부에 Y/N 선택한 정보 표기」)의 기준 시점: 최초 설치 / 최신 설치 · 업데이트 / 이번엔 안 함 - 항목 설명을 붙여 다시 물음 | TI-INF-02-P-R03, TI-INF-02-P · LI-INF-02-P #4 | | 1 · 2 일시 · 버전은 최신 설치 버전 기준, 4 Data reset은 최초 설치 때 선택한 내역 → 지금 디스크립션 그대로, TI-INF-02-P-R03 제외 (2026-12-02) |
+| 5 | 2026-12-02 | 1단계 · 절차 5 (질문 7 다시, R008 Q10) | 「고칠 곳 있음」의 고칠 곳이 Q6뿐인지, 다른 곳이 있는지 | 요건 1 | | Q6만 → 요건 목록 · 흐름 그대로 진행 (2026-12-02) |
 
 ## 이 작업의 논의 대상
 
