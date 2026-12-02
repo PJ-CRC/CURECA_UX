@@ -2,8 +2,8 @@
   "id": "brex-01_R008",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-02T13:16:19+09:00",
+  "status": "보류",
+  "at": "2026-12-02T13:17:35+09:00",
   "createdAt": "2026-12-02T11:09:55+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 작업페이지로 요청했던 'JKSB-R007' 이거 다시 여기 작업페이지로 해줘",
-  "note": "1단계 답(Q1 ~ Q10) 반영 중\n\n작업 기준: basis 2026-12-02 11:11 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 1단계 · 20261202-서보경-program-info — Q1 ~ Q5 · Q7 ~ Q9 답을 받아 반영합니다. Q6 설명과 Q10 「고칠 곳」만 다시 확인해 주세요.\n\n**받은 답 (반영함)**\n- Q1 IA 경로 · CID 맞춤: 반영\n- Q2 용어 표기 (CURECA 프로그램): 반영\n- Q3 [OK] · [X] 버튼 동작: 반영\n- Q4 LI-INF Ver: 1.0 그대로 (CID LI-INF · 경로 Information > Program Info는 고침)\n- Q5 Release Notes 이름: Release Notes (IA는 5단계에 고침)\n- Q7 화면 이름: Program Info\n- Q8 LNB Manual: 이번엔 안 함 (대기로 둠)\n- Q9 Language: 최초 설치 때 언어 그대로 (고객 결정) — #3 「최초 설치 시 선택한 언어 표기」를 바꾸지 않고, 반영 대기 TI-INF-02-P-R02는 제외로 닫음\n\n**[질문 대기] Q6 설명 — 「Data reset」은 이런 항목입니다**\n- 화면: Installation information Popup (TI-INF-02-P · LI-INF-02-P), Program Info 화면의 [Installation information]을 누르면 뜨는 팝업\n- 팝업 글자: Date/Time 2026-04-05 11:22:33 · Version V1.01.005 · Language English · **Data reset Y**\n- #4 Data reset 디스크립션: 「최초 설치 시, 데이터 초기화 여부에 Y/N 선택한 정보 표기」 (설치할 때 기존 데이터를 지우고 설치했는지 Y/N)\n- 반영 대기 TI-INF-02-P-R03: #1 Date/Time은 「설치 일시 또는 업데이트 했을 경우, 최신 업데이트일시」인데 #4는 「최초 설치 시」라 기준 시점이 달라, 업데이트할 때 초기화를 고르면 무엇을 보이는지 정해 달라는 항목입니다\n\n| 번호 | 물을 것 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- |\n| Q6 | Installation information #4 Data reset 기준 시점 (TI-INF-02-P-R03) | 최초 설치 / 최신 설치 · 업데이트 / 이번엔 안 함 | 최초 설치 | 최초 설치: #4 글 그대로, 항목은 제외로 닫음 (Q9 Language와 같은 기준) · 최신 설치 · 업데이트: TI · LI-INF-02-P #4 → 「최신 설치 또는 업데이트 때 데이터 초기화 여부에 Y/N 선택한 정보 표기」 · 이번엔 안 함: 글 그대로, 항목은 대기로 둠 |\n| Q10 | 「고칠 곳 있음」의 고칠 곳 | Q6만 / 다른 곳 있음 | Q6만 | Q6만: Q6 답을 반영하고 2단계(근거 · 분석)로 넘어감 · 다른 곳 있음: 고칠 곳을 적어 주시면 요건 목록을 고친 뒤 다시 보여 드림 |\n\n규칙 점검: 1단계 절차 5 「답을 받은 뒤」대로 받은 답을 작업 기록 · 반영 대기 목록에 반영 중, 마침 점검은 Q6 · Q10 답을 받은 뒤\n작업 기준: basis 2026-12-02 11:11 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "[1단계] Q6 Data reset 설명을 보고 기준 시점을 골라 주시고, Q10 「고칠 곳」이 Q6 말고 더 있으면 적어 주세요.",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      },
+      {
+        "label": "다른 고칠 곳 있음"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-02T13:15:59+09:00",
