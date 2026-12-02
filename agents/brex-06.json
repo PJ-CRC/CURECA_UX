@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-02T16:42:04+09:00",
+  "reportAt": "2026-12-02T16:43:04+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
   "os": "windows",
   "version": "0.32.55",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: PENDING R019 · 강도 medium",
-  "statusAt": "2026-12-02T16:42:00+09:00",
+  "status": "idle",
+  "msg": "마지막 처리: PENDING R019 · 컨텍스트 22%",
+  "statusAt": "2026-12-02T16:42:57+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -369,9 +369,9 @@
       "at": "2026-12-02T16:38:19+09:00",
       "what": "PENDING R019 · 강도 medium",
       "resume": true,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-02T16:42:35+09:00",
+      "ok": true,
+      "sec": 255
     },
     {
       "at": "2026-12-02T16:35:10+09:00",
@@ -1146,14 +1146,6 @@
       "what": "PENDING R001 · 강도 medium",
       "resume": false,
       "end": "2026-11-25T16:43:53+09:00",
-      "ok": true,
-      "sec": 40
-    },
-    {
-      "at": "2026-11-25T16:42:30+09:00",
-      "what": "PENDING R001 · 강도 medium",
-      "resume": true,
-      "end": "2026-11-25T16:43:10+09:00",
       "ok": true,
       "sec": 40
     }
