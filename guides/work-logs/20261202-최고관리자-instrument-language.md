@@ -24,12 +24,12 @@ started: 2026-12-02
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-02 | 요청자 확인 2026-12-02 | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | |
+| 2. 근거 · 분석 | 2026-12-02 | 물을 것 없음 | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 처음부터
+이어서 작업할 곳: 3단계 · 처음부터
 
 ## 요청
 
@@ -97,8 +97,8 @@ started: 2026-12-02
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 언어셋 DB는 LID-INS-065 · 066 · 067을 따로 둔 줄인데 Alert 카탈로그는 Alert_048 부제를 `The door is open. Close the door, then press Lock again.` 한 문장으로 둠. UI 글자가 다르면 카탈로그 · Alert 페이지와 함께 맞출지 | LI-INS-01-P Case 7-1, Alert_048 | 2단계 | |
-| 2 | 5. 대상 화면에서 찾은 고칠 점: UI 글자가 지금 글자와 다르면 디스크립션 안 같은 말(Lock Status: LI-INS-01-P #2-4 · #2-5, LI-INS-02-T · TI-INS-02-T #3 · #3-1 / Current Temp: LI-INS-02-T · TI-INS-02-T #5 / Prep System: #2)도 함께 맞춤 | LI-INS-01-P · LI-INS-02-T · TI-INS-02-T · LI-INS-01-T · TI-INS-01-T | 3단계 | |
+| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 언어셋 DB는 LID-INS-065 · 066 · 067을 따로 둔 줄인데 Alert 카탈로그는 Alert_048 부제를 `The door is open. Close the door, then press Lock again.` 한 문장으로 둠. UI 글자가 다르면 카탈로그 · Alert 페이지와 함께 맞출지 | LI-INS-01-P Case 7-1, Alert_048 | 2단계 | 근거로 풀림 (요청자 확인 3 ~ 5 현재 유지 - Alert_048 글자를 바꾸지 않아 카탈로그 · Alert 페이지를 맞출 일 없음) |
+| 2 | 5. 대상 화면에서 찾은 고칠 점: UI 글자가 지금 글자와 다르면 디스크립션 안 같은 말(Lock Status: LI-INS-01-P #2-4 · #2-5, LI-INS-02-T · TI-INS-02-T #3 · #3-1 / Current Temp: LI-INS-02-T · TI-INS-02-T #5 / Prep System: #2)도 함께 맞춤 | LI-INS-01-P · LI-INS-02-T · TI-INS-02-T · LI-INS-01-T · TI-INS-01-T | 3단계 | 3단계로 (바뀌는 글자는 Current Temp 하나 - LI-INS-02-T · TI-INS-02-T 디스크립션 5 설명 글, C1) |
 
 ## 대상 화면의 반영 대기 항목
 
