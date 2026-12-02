@@ -34,6 +34,7 @@ replaced_by:
 5. [Stop]은 일부 Module이 아니라 Instrument 전체를 멈춤.
 6. 장비 통합 상태가 Ready, Running, Partial Running일 때만 [Run]과 [Quick Start]는 활성화됨.
 7. 장비 통합 상태가 Not Initialized일 때는 초기화 필요 안내 Popup을 표시하고, [Run]과 [Quick Start]만 비활성화됨(Run 구동 불가). 그 외 메뉴 · 기능은 사용할 수 있음.
+8. Run 진입 방법은 LNB > Run만 있음. Dashboard · Run Status에서 [Run]으로 들어가는 길은 없음 (DS-0030).
 
 ## 예외
 
@@ -50,3 +51,4 @@ replaced_by:
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 | |
 | | 2026-12-02 | 규칙 3 [Stop] 활성에 Paused 더함 (씨젠 상태 정보 261119 전환 13), 규칙 4 완료 때 Ready가 아닌 Module이 있으면 Error (전환 6 · 22), 규칙 7 Not Initialized일 때 [Run] · [Quick Start]만 비활성 | DS-0026 (작업 기록 20261130-서보경-dashboard) |
+| | 2026-12-02 | 규칙 8 더함: Run 진입은 LNB > Run만 (Dashboard · Run Status에 [Run] 없음) | DS-0030 (작업 기록 20261130-정다예-run) |
