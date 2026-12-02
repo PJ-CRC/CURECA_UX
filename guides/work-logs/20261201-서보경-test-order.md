@@ -1,4 +1,4 @@
----
+맞음 (2026-12-02) |맞음 (2026-12-02) |맞음 (2026-12-02) |맞음 (2026-12-02) |맞음 (2026-12-02) |맞음 (2026-12-02) |맞음 (2026-12-02) |맞음 (2026-12-02) |맞음 (2026-12-02) |맞음 (2026-12-02) |맞음 (2026-12-02) |맞음 (2026-12-02) |2026-12-02 · Green · Red 그대로 (정다예) |2026-12-02 · 지금 표기가 풀네임, 표기 알파벳순 → C17 (정다예) |2026-12-02 · 그린 대로 → C19 (정다예) |2026-12-02 · No results found. → C18 (정다예) |2026-12-02 · 두지 않음 - 기존 화면대로 (정다예) |---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Test Management · Test Order
@@ -222,6 +222,7 @@ started: 2026-12-01
 - LI-TMG-01 화면 MD #2-1에 `케이스 참고 : LI-TMG-01/Case > Case 2` 줄을 더함 (Case 2의 디스크립션 번호가 2-1인데 참고 줄이 없었음, 마침 점검 5)
 - LI-TMG-01 Date(1-4): 원본 너비 403에서 기간 글자가 잘려(Inter) 407로 넓히고 뒤 요소(Status · Checkbox)를 4px 옮김. Case 3 Popup 조각의 설명 글 칸도 Inter 글 폭에 맞춰 넓힘 (공통 3-10)
 - 용어 점검(3단계 절차 3): TI-TMG-01-P #5 "체크박스" → Checkbox. LI-TMG-01 Case 2 조각(따온 표)의 글을 화면 MD 케이스 블록 표기로 맞춤(검체 → Sample, Prep 장비 → Prep 시스템, 바코드 → Barcode)
+- 4단계 절차 1 (2026-12-02, 정다예 답 HVT8-R011): TI-TMG-01 화면 MD #2 「정렬 가능한 컬럼 항목 : Order Date, Start Date/Time, End Date/Time, Canceled Date」가 C13(없음 · 기존 화면에 정렬 아이콘 없음)과 달라 C13대로 「없음」으로 고침(LI · TI-TMG-01-P는 이미 없음). Q2는 다른 tobe 화면처럼 디스크립션 줄로만 적음(No Data 케이스 프레임은 더하지 않음). 화면 MD를 변경 확인 줄보다 먼저 고침(같은 차례 안)
 - asis 페이지 업데이트 메모 자리 (그릴 때 옮김): TI-TMG-01 옆 `Frame 2095591101` (3543:102227, 230×154, 메모로 보임 - 그릴 때 확인), LI-TMG-01 옆 `ver` 3543:97643 · 3543:98012, TI-TMG-01-P 옆 `ver` 3543:102677. 진행상태-기획 3543:97268 (T 줄) · 3543:98011, 메뉴 보드는 Group 15 / Group 10 근처 - 그릴 때 확인
 
 ## 질문 대기
@@ -254,6 +255,9 @@ started: 2026-12-01
 | C14 | 페이지네이션 유형 없음 | 유형 : Type 1 Number (기존 화면 Number Pagination) | | TI-TMG-01 · LI-TMG-01 #5, TI-TMG-01-P #3 | 기존 화면, Common UX COMM-5-l | O | - | 맞음 (기존 화면, 2026-12-01) |
 | C15 | "Sen Results (LIS)", "[Resend] 버튼", "Thinprep Surepath" | Send Results (LIS), [Resend Results] 버튼, Thinprep, Surepath (오타 · 쉼표) | | TI-TMG-01 #2-1 · #1-3, LI-TMG-01 #1-3, TI-TMG-01-P #0 | 화면 글자 · `glossary/sample-types.csv` | O | - | 맞음 (오타, 2026-12-01) |
 | C16 | LI-TMG-01/Case의 번호 없는 두 조각 (Sample 상태값 표, Import/Export Popup) | Case 2. Sample 상태값 · Case 3. Import / Export 기능 선택 시 노출 Popup으로 번호를 붙임 (끝 번호 다음 번호) | | LI-TMG-01 Case 2 · Case 3 (#2-1 · #4 케이스 참고) | 케이스 3 3-2 번호 규칙 | X (LI만) | - | |
+| C17 | #1-3 Sample Type 드롭다운 All, Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen | All 다음 알파벳 오름차순 (Aspirate ~ Urine) | | TI-TMG-01 · LI-TMG-01 #1-3 | Q4의 답 | O | O | 맞음 (2026-12-02) |
+| C18 | #2 조회 결과가 없을 때 안내 없음 | 'No results found.' 노출 (디스크립션) | 없음 → No results found. | TI-TMG-01 · LI-TMG-01 #2 | Q2의 답 | O | O | 맞음 (2026-12-02) |
+| C19 | #2-1 Canceled · STAT 값 표기 설명 없음 | Canceled 아이콘 / '-', STAT 점 / 빈 칸으로 적음 (그린 대로) | | TI-TMG-01 · LI-TMG-01 #2-1 | Q3의 답 | O | - | 맞음 (2026-12-02) |
 
 ## 검토 질의
 
@@ -272,8 +276,7 @@ started: 2026-12-01
 | 7 | 2026-12-01 | 1단계 · 절차 5 (질문 6) | 묶음 4 #1-2 Product 목록: 검사 항목 목록 전체(`glossary/test-items.csv` 30개) / Assay Pack에 등록된 것만 / 모름 - 3단계 질문 대기 / 이번엔 안 함 | LI-TMG-01-R05, TI-TMG-01-R05 #1-2 | | assay pack setting 통해 등록된 검사 항목 리스트를 불러온다고 정의 (2026-12-01) |
 | 8 | 2026-12-01 | 1단계 · 절차 5 (질문 6) | 묶음 4 #2 목록 대상: 접수된 검체 전체(Ordered 포함, 정의 글 고침) / 도킹된 검체만(Ordered 뺌) / 모름 - 3단계 질문 대기 / 이번엔 안 함 | LI-TMG-01-R06, TI-TMG-01-R07 #2 | | 접수된 검체 전체 (2026-12-01) |
 | 9 | 2026-12-01 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | 이대로 진행 (2026-12-01) |
-| 10 | 2026-12-01 | 3단계 · 예외 | 노출 개수 Dropdown 글자를 화면 표기 글자로 `{n} Items`로 적을지 (Common UX 예시는 `10 items`, 기존 Popup은 `10 Items`. 컴포넌트 글 · 값이 한 줄로 이어진 글이라 틀이 정하지 않음) | TI-TMG-01 #2-2, TI-TMG-01-P #2-1 | 기존 Popup대로 `{n} Items`로 적음 | |
-
+| 10 | 2026-12-01 | 3단계 · 예외 | 노출 개수 Dropdown 글자를 화면 표기 글자로 `{n} Items`로 적을지 (Common UX 예시는 `10 items`, 기존 Popup은 `10 Items`. 컴포넌트 글 · 값이 한 줄로 이어진 글이라 틀이 정하지 않음) | TI-TMG-01 #2-2, TI-TMG-01-P #2-1 | 기존 Popup대로 `{n} Items`로 적음 | {n} Items 그대로 (2026-12-02, 정다예) |
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
