@@ -209,7 +209,7 @@ started: 2026-12-01
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
 | Q1 | 장비 통합 상태가 Initializing · Stopping · Paused일 때 Test Status 표시 (안: Initializing은 Not Initialized / Ready와 같음, Stopping은 Run Stop 시점 수치에서 멈춤, Paused는 Partial Running / Error와 같음. 요청자 확인 11, 정책 · equipment-states에 없음) | TI-TMG-02 · LI-TMG-02 #1 | | O | 2026-12-02 · 안대로 (정다예) → C9 |
-| Q2 | Remaining Time `07 : 04` · Elapsed · Estimated Total Time `hr min` 표기 형식 (기존 디스크립션에 형식 없음, 기존 화면대로 그림) | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | | O | 2026-12-02 · 기존대로 (정다예, 화면 그대로) |
+| Q2 | Remaining Time `07 : 04` · Elapsed · Estimated Total Time `hr min` 표기 형식 (기존 디스크립션에 형식 없음, 기존 화면대로 그림) | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | | O | 2026-12-02 · 기존대로 (정다예, 화면 그대로). hr · min 표기는 뒤에 요청자 확인 16 답(2026-12-02)으로 `00h 00m` 꼴로 바뀜 → C10 |
 
 ## 변경 확인
 
@@ -224,6 +224,7 @@ started: 2026-12-01
 | C7 | 케이스 참조 LI-TMG-02/Case | TI-TMG-02/Case로 씀 | | TI-TMG-02 #1 · #3 | 반영 대기 TI-TMG-02-R01 | X (TI만) | - | 맞음 (2026-12-02) |
 | C8 | Completed 1532 | 천 단위 쉼표 (다른 수량과 같게) | 1532 → 1,532 | TI-TMG-02 · LI-TMG-02 #3-2 Batch 카드 · Case 1-1 · Case 3 · Case 4 | 뒤 단계용 확인 항목 2 (표기) | O | - | 맞음 (오타, 2026-12-01) |
 | C9 | #1 장비 통합 상태별 표시에 Initializing · Stopping · Paused 줄 없음 | Initializing = Not Initialized / Ready와 같음, Paused = Partial Running / Error와 같음, Stopping = Run Stop 시점 수치 · 상태 멈춤 줄 | | TI-TMG-02 · LI-TMG-02 #1 | Q1의 답 | O | O | 맞음 (2026-12-02) |
+| C10 | #2-1 · #3-1 Elapsed Time · Estimated Total Time, 시간 값 `7 hr 51 min` 꼴 | 언어셋 글자로 씀: Elapsed · Estimated Total, 시간 값 `07h 51m` 꼴 (Case 조각 포함) | Elapsed Time → Elapsed · Estimated Total Time → Estimated Total · 7 hr 51 min → 07h 51m · 14 hr 55 min → 14h 55m | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 · Case 1 · 3 · 4 | 요청자 확인 16의 답 (LID-TMG-026 · 027 · 028) | O | O | 맞음 (2026-12-02) |
 
 ## 검토 질의
 
