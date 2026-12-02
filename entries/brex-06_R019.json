@@ -2,11 +2,11 @@
   "id": "brex-06_R019",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-02T16:27:02+09:00",
+  "status": "대기",
+  "at": "2026-12-02T16:27:41+09:00",
   "createdAt": "2026-12-02T16:14:50+09:00",
   "by": "최고관리자",
-  "doneBy": "Claude",
+  "doneBy": "최고관리자",
   "pc": "BREX_06",
   "reqId": "R019",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "이거 체크해서 반영",
-  "note": "케이스 1 · 1단계 · 20261202-최고관리자-inventory - Q1 · Q23 ~ Q26 답을 받았고, Q2 ~ Q22 답이 빠져 있어 다시 여쭙니다\n\n**[답변] `{n} rxns ({m} racks)` (LID-IVT-125)는 지금 이렇게 되어 있나요?**\n- 네. 세 곳 모두 같은 형식입니다\n  - 언어셋 DB `language-set/db/inventory.md` LID-IVT-125 English: `{n} rxns ({m} racks)` (검증 상태 AI 번역, 2026-11-27 작업 20261127-최고관리자-inventory에서 추가)\n  - 화면 MD TI-IVT-01-T · 02-T · 04-T 「화면 표기 글자」 표: `{n} rxns ({m} racks)`\n  - Figma `Inventory_tobe(작업중)` 화면 글자는 수가 들어간 예시: TI-IVT-01-T `200 rxns (2 racks)`, 04-T `300 rxns (3 racks)`, 02-T `300 rxns` + 줄바꿈 + `(3 racks)`\n- Q1 답(지금 글자가 맞음)대로 LID-IVT-125는 바꾸지 않고 5단계에서 반영 완료(근거 UI와 같음)로 닫습니다\n\n**[받은 답]**\n- Q1 지금 글자가 맞음 / Q23 · Q24 · Q25 반영 / Q26 이대로 진행\n\n**[질문 대기] 답해 주실 것**\nQ2 ~ Q22 답이 오지 않았습니다. 빠진 답은 추천값으로 정하지 않으므로 Language ID마다 골라 주세요. UI 글자가 다르면 답 칸에 `Q3: Buffer Cartridge Cap (UI 글자)`처럼 적어 주세요. 답을 받으면 1단계를 마치고 2단계로 넘어갑니다.\n\n| 번호 | 화면 (CID) #번호: 지금 글자 (Language ID) | 고를 것 |\n| --- | --- | --- |\n| Q2 | TI-IVT-01-T #1-3, 04-T #2-4: `{n} rxns ({m} set)` (LID-IVT-127) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q3 | TI-IVT-02-T #1, 04-T #2-3: `Buffer Cartridge Cap` (LID-IVT-129) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q4 | TI-IVT-02-T #1, 03-T #2-4 · 3-5: `{n} ea` (LID-IVT-130) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q5 | TI-IVT-02-T #1, 04-T #3-5: `{n} rxns ({m} DWP)` (LID-IVT-131) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q6 | TI-IVT-02-T #1, 04-T #3-5: `{n} rxns ({m} tube)` (LID-IVT-133) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q7 | TI-IVT-02-T #1, 04-T #3-5: `{n} rxns ({m} rack)` (LID-IVT-134) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q8 | TI-IVT-02-T #1, 04-T #2-4: `{n} ea ({m} sets)` (LID-IVT-135) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q9 | TI-IVT-02-T #1, 03-T #3-5: `{n} ea ({m} socket)` (LID-IVT-136) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q10 | TI-IVT-03-T #3-7 · 04-T #3-7 버튼, 03-T-P · 04-T-P Popup 제목: `Item Details` (LID-IVT-137) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q11 | TI-IVT-03-T #3-5: `{n} ea ({m} sockets)` (LID-IVT-138) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q12 | TI-IVT-03-T #3-4, 04-T #3-8: `{n} DWPs` (LID-IVT-139) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q13 | TI-IVT-03-T #3-4, 04-T #3-8: `{n} sets` (LID-IVT-141) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q14 | TI-IVT-04-T-P #2-1 Remaining Rxns: `{n} rxns` (LID-IVT-142) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q15 | TI-IVT-04-T-P #2-1 Used Counts: `{n}/{m}` (LID-IVT-143) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q16 | TI-IVT-04-T #1 Reagents Type: `#Nucleic Acid Extraction` (LID-IVT-145) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q17 | TI-IVT-04-T #1 Reagents Type: `#PCR` (LID-IVT-146) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q18 | TI-IVT-05-T #3-2: `Waste Bin (Upper)` (LID-IVT-147) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q19 | TI-IVT-05-T #3-2: `Waste Bin (Lower)` (LID-IVT-148) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q20 | TI-IVT-05-T #3-3 Fill Level: `{n}%` (LID-IVT-149) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q21 | TI-IVT-06-T #1 검색 영역: `Module-Unit` (LID-IVT-150) | 지금 글자가 맞음 / UI 글자 적음 |\n| Q22 | TI-IVT-06-T #4 노출 개수: `{n} items` (LID-IVT-151) | 지금 글자가 맞음 / UI 글자 적음 |\n\n규칙 점검: 1단계 절차 5 「답을 받은 뒤」 - 빠진 Q2 ~ Q22를 추천값으로 정하지 않고 다시 물음, 언어셋 줄 확인은 안을 만들지 않음\n작업 기준: basis 2026-12-02 16:17 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 (glossary) · 화면 정의서 (screens)",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [
@@ -26,21 +26,19 @@
   ],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q2 ~ Q22 언어셋 글자(UI 확정 글자)를 골라 주세요. UI 글자가 다르면 그 번호에 글자를 적어 주세요",
-    "options": [
-      {
-        "label": "Q2 ~ Q22 모두 지금 글자가 맞음"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-02T16:25:28+09:00",
       "by": "최고관리자",
       "q": "Q1 ~ Q22 언어셋 글자(UI 확정 글자)와 Q23 ~ Q26을 골라 주세요. UI 글자가 다르면 그 번호에 글자를 적어 주세요",
       "text": "Q1: 지금 글자가 맞음\nQ23: 반영\nQ24: 반영\nQ25: 반영\nQ26: 이대로 진행\n{n} rxns ({m} racks) 지금 이렇게 작성되어 있다는거지??\n언어셋 DB도 그렇고"
+    },
+    {
+      "at": "2026-12-02T16:27:41+09:00",
+      "by": "최고관리자",
+      "q": "Q2 ~ Q22 언어셋 글자(UI 확정 글자)를 골라 주세요. UI 글자가 다르면 그 번호에 글자를 적어 주세요",
+      "text": "Q2 ~ Q22 모두 지금 글자가 맞음"
     }
   ],
   "raws": [
