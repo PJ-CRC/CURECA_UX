@@ -4,15 +4,15 @@
 
 | ID | 메뉴 | 화면 (CID) | 타입 | 변경 전 | 변경 후 | 근거 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TI-ADS-P-R01 | Dashboard(All) | Edit Display Name Popup (TI-ADS-P) | 점검 발견 | 화면 이름 "Edit Display Nam Popup" | Edit Display Name Popup | 오타 | 대기 |
-| TI-ADS-P-R02 | Dashboard(All) | Edit Display Name Popup (TI-ADS-P) | 점검 발견 | "Change how this instruments appears on your dashboard." | this instrument | 영어 문법 | 대기 |
-| TI-ADS-P-R03 | Dashboard(All) | Edit Display Name Popup (TI-ADS-P) | 점검 발견 | 값이 입력돼 있는데 글자 수가 "0 / 30" | 입력 글자 수와 맞춤 | 화면 | 대기 |
-| TI-ADS-P-R04 | Dashboard(All) | Edit Display Name Popup (TI-ADS-P) | 기준 자료 변경 | Display Name 규칙(최대 30자, 빈 값 허용 여부, 누가 바꿀 수 있는지)이 정책에 없음 | 정책 필요 여부 확인 | 헌법 8조 | 대기 (확인 필요) |
-| TI-ADS-R01 | Dashboard(All) | Dashboard(All) (TI-ADS) | 점검 발견 | 0 "최대 3개 장비까지 보여지는 구조이며" 문장이 끊김 | 문장 완성 (3대를 넘으면 어떻게 보이는지 확인) | 디스크립션 | 대기 (확인 필요) |
-| TI-ADS-R02 | Dashboard(All) | Dashboard(All) (TI-ADS) | 점검 발견 | 장비명 형식이 디스크립션은 "CURECA (Index)", 화면은 "CURECA(1)", "CURECA #3" | CURECA (1) 형식으로 통일 | 이름 (번호) 띄어쓰기 | 대기 |
-| TI-ADS-R03 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | Not tested | Not Tested | `glossary/status-values.csv` | 대기 |
-| TI-ADS-R04 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 9 "지정된 4개의 상태값" | 장비 모듈 상태 Ready, Running, Paused, Error로 명시 (POL-EQP-001) | POL-EQP-001 | 대기 |
-| TI-ADS-R05 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 10 "사용 여부가 '사용' 상태인 Module" | Enabled인 Module (POL-EQP-009) | POL-EQP-009 | 대기 |
+| TI-ADS-P-R01 | Dashboard(All) | Edit Display Name Popup (TI-ADS-P) | 점검 발견 | 화면 이름 "Edit Display Nam Popup" | Edit Display Name Popup | 오타 | 작업 중 (20261202-서보경-dashboard-all) |
+| TI-ADS-P-R02 | Dashboard(All) | Edit Display Name Popup (TI-ADS-P) | 점검 발견 | "Change how this instruments appears on your dashboard." | Change how this instrument appears on your dashboard. | 영어 문법 | 작업 중 (20261202-서보경-dashboard-all) |
+| TI-ADS-P-R03 | Dashboard(All) | Edit Display Name Popup (TI-ADS-P) | 점검 발견 | 값이 입력돼 있는데 글자 수가 "0 / 30" | 26 / 30 (입력 글자 수와 맞춤) | 화면 | 작업 중 (20261202-서보경-dashboard-all) |
+| TI-ADS-P-R04 | Dashboard(All) | Edit Display Name Popup (TI-ADS-P) | 기준 자료 변경 | Display Name 규칙(최대 30자, 빈 값 허용 여부, 누가 바꿀 수 있는지)이 정책에 없음 | #1에 「최대 30자. 비우고 저장하면 Display Name을 지우고 CURECA (Index)로 보임」, User Type 기존 그대로 (POL-COM-005 정의, 정책서는 고치지 않음) | 헌법 8조 | 작업 중 (20261202-서보경-dashboard-all) |
+| TI-ADS-R01 | Dashboard(All) | Dashboard(All) (TI-ADS) | 점검 발견 | 0 "최대 3개 장비까지 보여지는 구조이며" 문장이 끊김 | 0에 「CURECA를 2대 이상 설치한 고객에게만 보이는 메뉴. 설치한 CURECA(최대 3대)를 장비 카드로 나란히 보여 줌」 (POL-COM-005) | 디스크립션 | 작업 중 (20261202-서보경-dashboard-all) |
+| TI-ADS-R02 | Dashboard(All) | Dashboard(All) (TI-ADS) | 점검 발견 | 장비명 형식이 디스크립션은 "CURECA (Index)", 화면은 "CURECA(1)", "CURECA #3" | GNB CURECA (1), 세 번째 카드 CURECA (3), 디스크립션 #1 CURECA (Index) 그대로 | 이름 (번호) 띄어쓰기 | 작업 중 (20261202-서보경-dashboard-all) |
+| TI-ADS-R03 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | Not tested | Not Tested | `glossary/status-values.csv` | 작업 중 (20261202-서보경-dashboard-all) |
+| TI-ADS-R04 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 9 "지정된 4개의 상태값" | 9 「Module 상태 Ready · Running · Paused · Error 4개만 표시」 (POL-EQP-001) | POL-EQP-001 | 작업 중 (20261202-서보경-dashboard-all) |
+| TI-ADS-R05 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 10 "사용 여부가 '사용' 상태인 Module" | 10 「Enabled인 Module」 (POL-EQP-009) | POL-EQP-009 | 작업 중 (20261202-서보경-dashboard-all) |
 | LI-INF-R04 | Information | Information (LI-INF) | 기준 자료 변경 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-INF-03-01-R01 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | 화면 이름 "Run Report", 경로 "Information > Run Report" | IA는 "Report" (Information > Report). 어느 쪽으로 맞출지 정함 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-INF-03-01-R02 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | User Type별 접근 정의 없음 | 디스크립션에 넣음: T-IOS에서만 보이는 메뉴이며, Service·Admin·User 모두 볼 수 있음 | `policy/permission-matrix.csv` Information > Report, POL-SMP-004 규칙 6 | 대기 |
