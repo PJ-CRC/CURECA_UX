@@ -116,7 +116,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 - 정렬
   - Default : Order Date 기준 최신순(내림차순)
   - Default 조건 동일 시, Sample ID 기준 오름차순
-  - 정렬 가능한 컬럼 항목 : Order Date, Start Date/Time, End Date/Time, Canceled Date
+  - 정렬 가능한 컬럼 항목 : 없음
+- <span style="color:red">검색 조건과 일치하는 Sample이 없을 경우, 'No results found.' 노출</span>
 - 공통 UX 참고 : COMM-5-g, COMM-5-r
 - 정책 참고 : POL-SMP-001, POL-SMP-005
 
@@ -144,8 +145,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
   - 표기 : YYYY-MM-DD
 - Canceled
   - LIS에서 수신되는 Sample 오더 취소 여/부 정보
+  - <span style="color:red">취소된 경우 Canceled 아이콘, 아닌 경우 '-' 노출</span>
 - STAT
   - <span style="color:red">LIS에서</span> 수신되는 Sample 응급 여/부 상태 정보
+  - <span style="color:red">응급 Sample인 경우 STAT 점, 아닌 경우 빈 칸 노출</span>
 - <span style="color:red">Send</span> Results (LIS)
   - LIS 검사 결과 전송 성공 여부 정보
   - 노출 값 : Success, Failed (칩 형태 노출)

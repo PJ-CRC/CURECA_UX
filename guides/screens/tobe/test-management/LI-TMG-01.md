@@ -110,6 +110,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
   - Default : Order Date 기준 최신순(내림차순)
   - Default 조건 동일 시, Sample ID 기준 오름차순
   - 정렬 가능한 컬럼 항목 : 없음
+- <span style="color:red">검색 조건과 일치하는 Sample이 없을 경우, 'No results found.' 노출</span>
 - 공통 UX 참고 : COMM-5-g, COMM-5-r
 - 정책 참고 : POL-SMP-001, POL-SMP-005
 
