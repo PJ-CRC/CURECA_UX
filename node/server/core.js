@@ -11,8 +11,6 @@ function init(o) {
   Object.assign(C, o);
   const R = C.root;
   C.isMac = process.platform === 'darwin';
-  // 체험판(2026-12-01, tools/release.ps1 -Demo): workbench/demo.flag가 있으면 깃 동기화 · 깃허브 연결 · 자동 업데이트를 하지 않고 이 PC에만 저장한다
-  C.demo = fs.existsSync(path.join(R, 'workbench', 'demo.flag'));
   C.setupDir = o.setupDir || (C.isMac ? path.join(os.homedir(), 'Library', 'Application Support', 'UX_AI_TEST_Workbench')
     : path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'UX_AI_TEST_Workbench'));
   C.setupFile = path.join(C.setupDir, 'setup.json');

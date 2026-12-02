@@ -1497,7 +1497,12 @@ module.exports = function register(on, h) {
     };
     cli(['mcp', 'list'], (o) => { if (!/^(claude\.ai )?figma/mi.test(o)) cli(['mcp', 'add', '--transport', 'http', '--scope', 'user', 'figma', 'https://mcp.figma.com/mcp'], (o2) => console.log(`  [${core.now()}] Figma MCP 등록: ` + String(o2).replace(/\s+/g, ' ').slice(0, 160))); });
     if (C.isMac) spawn('osascript', ['-e', `tell application "Terminal" to do script "cd '${C.root}' && '${cc}'"`, '-e', 'tell application "Terminal" to activate'], { detached: true, stdio: 'ignore' }).unref();
-    else openWin('Claude 로그인 · Figma 연결', 'powershell', ['-NoExit', '-Command', `& '${String(cc).replace(/'/g, "''")}'`]);
+    else {
+      // 창을 닫으면 감시가 바로 다시 확인하게(2026-12-02): 창을 연 순간 확인하면 아직 로그인 전이라 「안 됨」 → 2분 뒤에야 다시 봐서,
+      //  로그인하고 창을 닫아도 연결이 안 된 것처럼 보이고 창을 한 번 더 띄워야 했다. .agent_recheck = 세션은 그대로, 준비 확인만 다시
+      const lp = openWin('Claude 로그인 · Figma 연결', 'powershell', ['-NoExit', '-Command', `& '${String(cc).replace(/'/g, "''")}'`], { wait: true });
+      lp.on('exit', () => { try { core.writeText(path.join(C.root, 'workbench', '.agent_recheck'), new Date().toISOString()); } catch (e) {} });
+    }
     try { core.writeText(path.join(C.root, 'workbench', '.agent_renew'), new Date().toISOString()); } catch (e) {}
   }
   on('POST', /^\/api\/setup(\/launch)?$/, async ({ req, body, res, send }) => {
@@ -1546,7 +1551,6 @@ module.exports = function register(on, h) {
         break;
       }
       case 'git-login': {
-        if (C.demo) throw new Error('체험판은 깃허브에 연결하지 않습니다. 작업 이력은 이 PC에만 저장됩니다.');
         if (loginProc && loginProc.exitCode == null) throw new Error('깃허브 연결 창이 이미 열려 있습니다.');
         const env = Object.assign({}, process.env, { WB_USER: nn(core.readSetup().user) });
         if (C.isMac) spawn('osascript', ['-e', `tell application "Terminal" to do script "bash '${path.join(C.root, 'workbench', 'github_login.sh')}'"`, '-e', 'tell application "Terminal" to activate'], { detached: true, stdio: 'ignore', env }).unref();

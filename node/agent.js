@@ -23,7 +23,7 @@ const { spawn } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..'), WB = path.join(ROOT, 'workbench');
 const W = process.platform === 'win32';
-const STATE = path.join(WB, '.agent.json'), STOP = path.join(WB, '.agent_stop'), LOGF = path.join(WB, '.agent.log'), RENEW = path.join(WB, '.agent_renew');
+const STATE = path.join(WB, '.agent.json'), STOP = path.join(WB, '.agent_stop'), LOGF = path.join(WB, '.agent.log'), RENEW = path.join(WB, '.agent_renew'), RECHECK = path.join(WB, '.agent_recheck');
 // 사람이 Workbench · 변경 이력에서 「멈추기」를 누른 요청 ID(한 줄에 하나, 서버가 씀). 처리 중인 차례에 그 ID가 있으면 그 세션만 끊는다(2026-11-16)
 const CANCEL = path.join(WB, '.agent_cancel');
 const cancelIds = () => { try { return fs.readFileSync(CANCEL, 'utf8').split(/\s+/).filter(Boolean); } catch (e) { return []; } };
@@ -217,13 +217,16 @@ function usageHint() {
 async function probeUsage() {
   let dir = path.join(os.tmpdir(), 'uxai_usage_probe'); try { fs.mkdirSync(dir, { recursive: true }); } catch (e) { dir = ROOT; }
   const o = await runCli(['-p', '.', '--model', 'haiku', '--output-format', 'stream-json', '--verbose', '--tools', '', '--system-prompt', 'Reply with one dot.', '--strict-mcp-config', '--max-turns', '1', '--no-session-persistence'], 60, dir);
-  for (const l of o.split(/\r?\n/)) { if (!l.includes('"rate_limit_event"')) continue; try { const m = JSON.parse(l); if (m.rate_limit_info && m.rate_limit_info.unifiedWindows) { saveUsage(m.rate_limit_info); return true; } } catch (e) {} }
+  for (const l of o.split(/\r?\n/)) { if (!l.includes('"rate_limit_event"')) continue; try { const m = JSON.parse(l); if (m.rate_limit_info && m.rate_limit_info.unifiedWindows) { loginBad = false; saveUsage(m.rate_limit_info); return true; } } catch (e) {} }
+  if (LOGIN_RE.test(o)) { loginBad = true; if (!S) save('login', LOGIN_MSG); log('한도 확인: 로그인 안 됨 · 만료 — ' + o.replace(/\s+/g, ' ').slice(0, 160)); return 'login'; }
   log('한도 확인: 사용률을 받지 못함 ' + o.replace(/\s+/g, ' ').slice(0, 160)); return false;
 }
 // 처리 전 준비 확인(토큰 안 씀)
 async function checkReady() {
   const a = await runCli(['auth', 'status'], 30);
   if (/"loggedIn"\s*:\s*false/.test(a)) { save('login', 'Claude Code CLI에 로그인되어 있지 않습니다. 시작 안내 5단계(CLI) 「Claude 로그인 · Figma 연결」 창에서 /login을 하세요.'); log('준비 확인: CLI 로그인 안 됨'); return false; }
+  // 만료를 본 뒤에는 짧은 질문(가장 싼 모델)으로 로그인이 정말 풀렸는지 본다
+  if (loginBad) { if (Date.now() - loginProbeAt < 60000) return false; loginProbeAt = Date.now(); if ((await probeUsage()) === 'login') { log('준비 확인: CLI 로그인 만료 그대로'); return false; } }
   const m = await runCli(['mcp', 'list'], 90);
   const lines = m.split(/\r?\n/).filter((l) => /^\s*(claude\.ai )?figma\b[^:]*:/i.test(l));
   if (lines.some((l) => /Connected/.test(l))) { log('준비 확인: 로그인 · Figma 연결됨'); return true; }
@@ -265,6 +268,15 @@ function startSession(model, effort) {
   S = s; log(`세션 시작 (claude pid ${p.pid}${model ? ', 모델 ' + model : ''}${effort ? ', 강도 ' + effort : ''})`); return true;
 }
 let Ready = null, nextCheck = 0;
+// 로그인 안 됨 · 만료(2026-12-02): 「Failed to authenticate: OAuth session expired and could not be refreshed」를 몰라 같은 요청을 세 번 띄웠다가
+//  「같은 요청이 처리되지 않아 10분 쉽니다」로 보였다(R013). 이 문구가 오면 「로그인 필요」로 알리고, 다시 로그인될 때까지 요청을 띄우지 않는다
+const LOGIN_RE = /Not logged in|Please run \/login|Invalid API key|Failed to authenticate|OAuth (?:session|token)[^\n]{0,30}expired|could not be refreshed|authentication_error/i;
+const LOGIN_MSG = 'Claude CLI 로그인이 만료됐거나 되어 있지 않습니다. 시작 안내 5단계(CLI)의 「Claude 로그인 · Figma 연결」에서 /login으로 다시 로그인하세요. 그동안 요청은 「대기」로 둡니다.';
+let loginBad = false, loginProbeAt = 0;
+// 로그인 창(시작 안내 5단계)을 연 뒤 10분은 준비 확인을 2분이 아니라 20초마다(2026-12-02): 로그인하고 창을 닫았는데 2분 동안 연결 안 됨으로 보여
+//  창을 한 번 더 띄워야 했다. 윈도우는 창을 닫으면 서버가 .agent_recheck를 써서 바로 다시 본다(맥은 닫힘을 몰라 20초 확인으로 따라잡음)
+let fastUntil = 0;
+const checkGap = () => (Date.now() < fastUntil ? 20000 : 120000);   // true = 로그인 문제를 봄 - 준비 확인(checkReady) 때 짧은 질문으로 정말 풀렸는지 본다(auth status는 만료여도 loggedIn: true일 수 있음)
 async function stopSession(why, keepReady) {
   if (!S) return; const p = S.p;
   try { p.stdin.end(); } catch (e) {}
@@ -386,6 +398,13 @@ ${out}
 ${details(out)}
 (질문을 먼저 올리고 기록하던 사이 사람이 답했으면 위 replies의 마지막이 새 답이다 — 그 답대로 이어 간다.)
 방금 이 대화에서 「대기」로 돌려 둔 요청을 같은 대화에서 이어 간다. 새 세션이 아니니 규칙 문서 · 작업 기록 · 화면 MD를 다시 읽지 말고, 「진행 중」으로 바꾼 뒤 멈춘 곳부터 바로 이어라. 작업규칙이 사람에게 묻는 곳(「보류」 + ask)이나 끝까지 멈추지 않는다(requests-flow.md 「끊지 않고 이어 가기」). 처리 방식은 앞과 같다.${readHint()}${ctxHint()}${usageHint()}`;
+}
+// 뒤에서 도는 서브에이전트를 두고 끝낸 차례인지(답변 글로 본다): 「서브에이전트 4개가 나눠 그리는 중」 · 「끝나면 알림이 오니 그때 이어서」 등
+const BG_RE = /(서브에이전트|하위 에이전트|subagent)[^\n]{0,80}(그리는 중|진행 중|돌리는 중|작업 중|처리 중|기다리)|끝나면 (알림|결과)[^\n]{0,20}(오|받)|알림이 오(면|니)/i;
+function makeBgWait(out) {
+  return `[Workbench 요청 감시 — 서브에이전트 결과 받기]
+${out}
+방금 차례를 서브에이전트가 아직 도는 채로 끝냈다. 감시는 차례가 끝나면 세션을 닫고, 그러면 서브에이전트도 함께 꺼져 그리던 것이 사라진다(docs/claude/requests-figma.md 「결과를 받을 때까지 같은 차례에서 기다린다」). 지금 이 차례 안에서 서브에이전트 결과를 모두 받아라 - 이미 끝났으면 그 결과로, 아직이면 끝날 때까지 기다려서. 결과를 받을 수 없으면(이미 꺼졌으면) 섹션마다 그려진 것을 먼저 보고, 남은 화면만 \`run_in_background\` 없이 Agent로 다시 맡겨 결과를 받는다. 결과를 받은 뒤 작업규칙대로(작업 기록 · note · 마침 점검) 이어서 처리하고, 이 차례도 서브에이전트 결과 없이 끝내지 않는다.${ctxHint()}${usageHint()}`;
 }
 // 차례가 끝난 뒤 그 차례의 요청 중 「보류」 + 질문(ask)으로 답을 기다리는 것(겹침 대기는 빼고)
 // 요청 · 작업의 지금 note · status(차례 앞뒤로 견줘 진척을 본다)
@@ -578,7 +597,7 @@ async function main() {
   const pauseUntil = async (t, early) => {
     let probe = Date.now() + USAGE_MIN * 60000;
     while (Date.now() < t) {
-      if (exists(STOP)) return 'stop'; if (exists(RENEW)) return 'renew';
+      if (exists(STOP)) return 'stop'; if (exists(RENEW)) return 'renew'; if (exists(RECHECK)) return 'recheck';
       await sleep(Math.max(1000, Math.min(15000, t - Date.now()))); save(null, null);
       if (early && Date.now() >= probe) { const at = Date.now(); probe = at + USAGE_MIN * 60000; if ((await probeUsage()) && limitOver(at)) return 'over'; }
     }
@@ -587,13 +606,15 @@ async function main() {
   while (true) {
     // 중지 이유(2026-11-30): 중지 파일 내용 「update …」 = 서버가 업데이트로 끄고 곧 다시 켬, 「person …」 = 사람이 [중지]. 예전 서버(날짜만)는 이유 없음
     if (exists(STOP)) { let why = ''; try { const c = String(fs.readFileSync(STOP, 'utf8') || ''); why = /^update/.test(c) ? '업데이트' : /^person/.test(c) ? '사람' : ''; fs.rmSync(STOP, { force: true }); } catch (e) {} await stopSession('중지'); save('stopped', why === '업데이트' ? '중지됨 (업데이트로 새 코드로 다시 켜는 중)' : why === '사람' ? '중지됨 (사람이 [중지])' : '중지됨'); log('중지' + (why ? ' (' + why + ')' : '')); process.exit(0); }
-    if (Date.now() >= nextUsage && Ready !== false) { nextUsage = Date.now() + USAGE_MIN * 60000; await probeUsage(); }
-    if (exists(RENEW)) { try { fs.rmSync(RENEW, { force: true }); } catch (e) {} await stopSession('로그인 · Figma 연결 창을 열어 새로 띄움'); Ready = null; nextCheck = 0; }
+    if (Date.now() >= nextUsage && Ready !== false) { nextUsage = Date.now() + USAGE_MIN * 60000; if ((await probeUsage()) === 'login' && !S) { Ready = false; nextCheck = Date.now() + 5 * 60000; } }
+    if (exists(RENEW)) { try { fs.rmSync(RENEW, { force: true }); } catch (e) {} await stopSession('로그인 · Figma 연결 창을 열어 새로 띄움'); Ready = null; nextCheck = 0; fastUntil = Date.now() + 10 * 60000; }
+    // 로그인 창을 닫음: 세션은 그대로 두고, 아직 준비가 안 됐으면 바로 다시 확인
+    if (exists(RECHECK)) { try { fs.rmSync(RECHECK, { force: true }); } catch (e) {} if (Ready !== true) { nextCheck = 0; loginProbeAt = 0; log('로그인 · Figma 연결 창을 닫음 — 준비 다시 확인'); } }
     if (S && S.ended) await stopSession('세션이 끝나 있음');
     else if (S && S.keep && Date.now() >= S.keepUntil) { await stopSession(`질문 답을 ${KEEP_MIN}분 기다림 — 답이 오면 새 세션`); save('idle', '요청을 기다리는 중'); }
     else if (S && !S.keep && S.turns > 0 && Date.now() - S.last >= IDLE_MIN * 60000) await stopSession(`${IDLE_MIN}분 쉼`);
-    if (!S && Ready !== true && Date.now() >= nextCheck) { Ready = await checkReady(); nextCheck = Date.now() + 120000; if (Ready) save('idle', '요청을 기다리는 중'); }
-    if (Ready === false) { await pause(8); continue; }
+    if (!S && Ready !== true && Date.now() >= nextCheck) { Ready = await checkReady(); nextCheck = Date.now() + checkGap(); if (Ready) save('idle', '요청을 기다리는 중'); }
+    if (Ready === false) { await pauseUntil(Math.max(Date.now() + 5000, nextCheck), false); continue; }   // 다음 준비 확인까지(창을 연 뒤 10분은 20초, 그 밖 2분) · 창을 닫으면(.agent_recheck) 바로
     save(null, null);
     // 처리 중이 아닐 때 남은 멈춤 표시(이미 끝났거나 다른 세션이 처리하던 요청)는 지운다 — 다음에 같은 ID를 다시 진행할 때 잘못 끊지 않게
     if (exists(CANCEL)) { try { fs.rmSync(CANCEL, { force: true }); } catch (e) {} }
@@ -608,7 +629,7 @@ async function main() {
         const ld = new Date(u0.resetsAt), hm = ld.toTimeString().slice(0, 5);
         save('limit', `Claude 사용 한도(${u0.label})가 차 있어 ${hm}에 다시 시작합니다. 그 사이 요청은 「대기」로 남습니다.`); log(`사용 한도가 이미 참 — ${hm}까지 쉼: ${out.split('\n')[0]}`);
         const why = await pauseUntil(u0.resetsAt + 60000, u0.label === '5시간');
-        if (why === 'stop' || why === 'renew') continue;
+        if (why === 'stop' || why === 'renew' || why === 'recheck') continue;
         nextUsage = Date.now() + USAGE_MIN * 60000; save('idle', '사용 한도가 풀려 요청을 기다리는 중'); log('사용 한도 풀림 — 다시 받음' + (why === 'over' ? ' (사용량 확인)' : ''));
         continue;
       }
@@ -631,9 +652,18 @@ async function main() {
     St.ids = S.turnIds.slice(); St.act = now(); St.tool = '';
     const mTxt = (model ? ' · 모델 ' + model : '') + (effort ? ' · 강도 ' + effort : '');
     save('working', '처리 중: ' + out.split('\n').join(' · ') + mTxt + usTxt); log((cont ? '처리 시작(같은 세션에 이어서 계속): ' : resume ? '처리 시작(같은 세션에 답 보냄): ' : '처리 시작: ') + out + mTxt + usTxt);
-    const r = await sendTurn((cont ? makeCont(out) : resume ? makeResume(out) : makePrompt(out)) + await pluginHint(out));
+    let r = await sendTurn((cont ? makeCont(out) : resume ? makeResume(out) : makePrompt(out)) + await pluginHint(out));
     log(`처리 끝 (ok ${r.ok}${r.ms ? ', ' + Math.round(r.ms / 1000) + '초' : ''})\n${r.text}`);
     if (r.ok && !r.cancelled && !r.dead) await saveRaw(S.turnIds || [], r.text);
+    // 뒤에서 도는 서브에이전트를 두고 끝낸 차례(2026-12-02, WBAH-R018): 세션을 닫으면 서브에이전트도 꺼져 그리던 것이 사라지고
+    //  다음 세션이 처음부터 다시 맡겼다(네 번, $62). 닫지 않고 같은 세션에 「결과를 받아 이어서」를 보낸다(한 차례에 3번까지)
+    for (let bw = 0; bw < 3 && S && r.ok && !r.cancelled && !r.dead && BG_RE.test(r.text); bw++) {
+      log(`서브에이전트가 뒤에서 도는 채로 차례가 끝남 — 세션을 닫지 않고 결과를 받아 이어서 하라고 보냄 (${bw + 1}/3)`);
+      save('working', '처리 중: ' + out.split('\n').join(' · ') + ' · 서브에이전트 결과 기다림' + mTxt + usTxt);
+      r = await sendTurn(makeBgWait(out));
+      log(`처리 끝 (ok ${r.ok}${r.ms ? ', ' + Math.round(r.ms / 1000) + '초' : ''}, 서브에이전트 기다림)\n${r.text}`);
+      if (r.ok && !r.cancelled && !r.dead) await saveRaw(S.turnIds || [], r.text);
+    }
     // 진척이 있었으면 「반복」으로 세지 않는다(2026-11-20): 「나눠서 이어 가기」(requests-flow.md)로 일을 하고 「대기」로 돌린 요청은
     //  같은 「PENDING R0xx」로 다시 오는데, 4번째에 「같은 요청이 처리되지 않아 10분 쉼」에 걸렸다(R043). 이 차례에 요청 note가 바뀌었으면 진척으로 본다
     const prog = r.ok && !r.cancelled && !r.dead && progressed(S.turnIds || [], turnStart);
@@ -660,10 +690,11 @@ async function main() {
       last = ''; repeat = 0;
       // 5시간 한도일 때만 사용량 확인으로 일찍 끝낸다(주간 · 모델별 한도 · API 429는 두 창으로 알 수 없어 시각까지)
       const why = await pauseUntil(Math.max(lim, Date.now() + 60000), /5-hour|five.hour/i.test(r.text));
-      if (why === 'stop' || why === 'renew') continue;   // 중지 · 로그인 창: 위에서 처리(「풀림」이라고 하지 않음)
+      if (why === 'stop' || why === 'renew' || why === 'recheck') continue;   // 중지 · 로그인 창: 위에서 처리(「풀림」이라고 하지 않음)
       nextUsage = Date.now() + USAGE_MIN * 60000; save('idle', '사용 한도가 풀려 요청을 기다리는 중'); log('사용 한도 풀림 — 다시 받음' + (why === 'over' ? ' (사용량 확인)' : '')); continue;
     }
-    if (/Not logged in|Please run \/login|Invalid API key/.test(r.text)) { await stopSession('로그인 필요'); save('login', 'Claude CLI 로그인이 필요합니다. 시작 안내 5단계(CLI)의 「Claude 로그인 · Figma 연결」을 진행하세요.'); await pause(8); continue; }
+    // 로그인 안 됨 · 만료: 같은 요청을 다시 띄우지 않고(반복 실패로 세지 않음) 5분마다 · 로그인 창을 연 뒤 준비 확인으로 풀렸는지 본다
+    if (!r.ok && LOGIN_RE.test(r.text)) { await stopSession('로그인 필요', true); loginBad = true; Ready = false; nextCheck = Date.now() + 5 * 60000; last = ''; repeat = 0; save('login', LOGIN_MSG); log('로그인 안 됨 · 만료 — 다시 로그인될 때까지 요청을 띄우지 않음'); continue; }
     if (r.dead) { await stopSession('응답 없음 · 세션 끊김'); save('error', '처리 중 세션이 끊겨 새로 띄웁니다. 기록: workbench/.agent.log'); continue; }
     const pct = S.win ? Math.round(100 * S.ctx / S.win) : 0, ctx = S.ctx;
     const asked = r.ok ? waitingIds(S.turnIds.filter((x) => /^R/.test(x))) : [];
