@@ -29,7 +29,7 @@ started: 2026-12-02
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5 요건 목록 확인 질문을 보냄(요청자 확인 1 ~ 3), 답 기다림. 답 받으면 절차 5 "답을 받은 뒤"부터 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5 · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "대상 화면의 반영 대기 항목" · "요청자 확인")
+이어서 작업할 곳: 1단계 · 절차 5 · Q1 · Q23 ~ Q26 답 받아 적음(묶음 2 ~ 4 반영 대기 6개는 `작업 중`으로 바꿈), Q2 ~ Q22 답이 빠져 다시 물음(요청자 확인 4). Q2 ~ Q22 답 받으면 묶음 1 마지막 칸을 채우고 절차 5 "답을 받은 뒤" 2 · 3부터(1단계 마침 점검 → 2단계) (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5 · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "대상 화면의 반영 대기 항목" · "요청자 확인")
 
 ## 요청
 <!-- 1단계 절차 1번. 요청 글 한두 줄과 출처, 공유 파일 (아래 "항목마다 적는 법") -->
@@ -108,12 +108,12 @@ started: 2026-12-02
 | 1 언어셋 줄 확인 | Reagent Item details Popup (TI-IVT-04-T-P) | TI-IVT-04-T-P-R10 | `Item Details` (LID-IVT-137) · `{n} rxns` (LID-IVT-142) · `{n}/{m}` (LID-IVT-143) | UI 확정 글자와 맞춤 | |
 | 1 언어셋 줄 확인 | Waste Bin/Bottle (TI-IVT-05-T) | TI-IVT-05-T-R11 | `Waste Bin (Upper)` (LID-IVT-147) · `Waste Bin (Lower)` (LID-IVT-148) · `{n}%` (LID-IVT-149) | UI 확정 글자와 맞춤 | |
 | 1 언어셋 줄 확인 | Inventory Usage History (TI-IVT-06-T) | TI-IVT-06-T-R12 | `{n} items` (LID-IVT-151) · `Module-Unit` (LID-IVT-150) | UI 확정 글자와 맞춤 | |
-| 2 표기 기준 (Common UX 4장 공통 글자 규칙, 작업 기록 20261130-정다예-run) | Inventory Consumables (TI-IVT-03-T) | TI-IVT-03-T-R12 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (화면 MD · Figma에 이미 Item Details) | |
-| 2 표기 기준 | Consumables Item details popup (TI-IVT-03-T-P) | TI-IVT-03-T-P-R06 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (이미 Item Details) | |
-| 2 표기 기준 | Inventory Reagent (TI-IVT-04-T) | TI-IVT-04-T-R14 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (이미 Item Details) | |
-| 2 표기 기준 | Reagent Item details Popup (TI-IVT-04-T-P) | TI-IVT-04-T-P-R09 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (이미 Item Details) | |
-| 3 표기 기준 (UX가이드 4장 공통 글자 규칙 「적용하지 않는 글자」, 짝 LI-IVT-01-T-R09) | Inventory Summary (TI-IVT-01-T) | TI-IVT-01-T-R12 | 1-7 Tooltip 문구 "… required for the Run." | "… required for the run." (화면 MD 1-7에 이미 the run.) | |
-| 4 논의 결정 (DS-0019 (원인 TI-STN-02), POL-COM-006) | Inventory Usage History (TI-IVT-06-T) | TI-IVT-06-T-R11 | #3 [Export]: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | |
+| 2 표기 기준 (Common UX 4장 공통 글자 규칙, 작업 기록 20261130-정다예-run) | Inventory Consumables (TI-IVT-03-T) | TI-IVT-03-T-R12 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (화면 MD · Figma에 이미 Item Details) | 반영 (2026-12-02, 요청자 Q23 ~ Q25) |
+| 2 표기 기준 | Consumables Item details popup (TI-IVT-03-T-P) | TI-IVT-03-T-P-R06 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (이미 Item Details) | 반영 (2026-12-02, 요청자 Q23 ~ Q25) |
+| 2 표기 기준 | Inventory Reagent (TI-IVT-04-T) | TI-IVT-04-T-R14 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (이미 Item Details) | 반영 (2026-12-02, 요청자 Q23 ~ Q25) |
+| 2 표기 기준 | Reagent Item details Popup (TI-IVT-04-T-P) | TI-IVT-04-T-P-R09 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (이미 Item Details) | 반영 (2026-12-02, 요청자 Q23 ~ Q25) |
+| 3 표기 기준 (UX가이드 4장 공통 글자 규칙 「적용하지 않는 글자」, 짝 LI-IVT-01-T-R09) | Inventory Summary (TI-IVT-01-T) | TI-IVT-01-T-R12 | 1-7 Tooltip 문구 "… required for the Run." | "… required for the run." (화면 MD 1-7에 이미 the run.) | 반영 (2026-12-02, 요청자 Q23 ~ Q25) |
+| 4 논의 결정 (DS-0019 (원인 TI-STN-02), POL-COM-006) | Inventory Usage History (TI-IVT-06-T) | TI-IVT-06-T-R11 | #3 [Export]: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | 반영 (2026-12-02, 요청자 Q23 ~ Q25) |
 
 ## 근거
 <!-- 2단계. 틀은 flow/2-evidence.md "작업 기록에 쓰는 것"의 "근거 틀" -->
@@ -139,9 +139,10 @@ started: 2026-12-02
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-12-02 | 1단계 · 절차 5 (질문 6, 언어셋 줄 확인 묶음 1) | Q1 ~ Q22 Language ID마다 UI 확정 글자 (UI 확정 글자를 적어 주세요 / 지금 글자가 맞음) | 묶음 1 항목 8개, LID-IVT-125 ~ 151 | | |
-| 2 | 2026-12-02 | 1단계 · 절차 5 (질문 6, 묶음 2 ~ 4) | Q23 ~ Q25 묶음 2 (Item Details 4개) · 묶음 3 (the run.) · 묶음 4 ([Export] 브라우저 다운로드) 반영 / 이번엔 안 함 | TI-IVT-03-T-R12 · 03-T-P-R06 · 04-T-R14 · 04-T-P-R09 · 01-T-R12 · 06-T-R11 | | |
-| 3 | 2026-12-02 | 1단계 · 절차 5 (질문 7) | Q26 위 요건 목록과 흐름대로 진행 (2단계로 넘어감) | 요건 1 | | |
+| 1 | 2026-12-02 | 1단계 · 절차 5 (질문 6, 언어셋 줄 확인 묶음 1) | Q1 ~ Q22 Language ID마다 UI 확정 글자 (UI 확정 글자를 적어 주세요 / 지금 글자가 맞음) | 묶음 1 항목 8개, LID-IVT-125 ~ 151 | | Q1 (LID-IVT-125): 지금 글자가 맞음 (2026-12-02). 요청자가 "`{n} rxns ({m} racks)` 지금 이렇게 작성되어 있다는 거지? 언어셋 DB도"라고 물음 → 언어셋 DB · 화면 MD `{n} rxns ({m} racks)`, Figma 예시 `200 rxns (2 racks)`로 같다고 답함. Q2 ~ Q22 답 없음 → 4번에서 다시 물음 |
+| 2 | 2026-12-02 | 1단계 · 절차 5 (질문 6, 묶음 2 ~ 4) | Q23 ~ Q25 묶음 2 (Item Details 4개) · 묶음 3 (the run.) · 묶음 4 ([Export] 브라우저 다운로드) 반영 / 이번엔 안 함 | TI-IVT-03-T-R12 · 03-T-P-R06 · 04-T-R14 · 04-T-P-R09 · 01-T-R12 · 06-T-R11 | | Q23 · Q24 · Q25 반영 (2026-12-02) |
+| 3 | 2026-12-02 | 1단계 · 절차 5 (질문 7) | Q26 위 요건 목록과 흐름대로 진행 (2단계로 넘어감) | 요건 1 | | 이대로 진행 (2026-12-02) |
+| 4 | 2026-12-02 | 1단계 · 절차 5 (질문 6, 1번에서 빠진 답) | Q2 ~ Q22 Language ID마다 UI 확정 글자 (UI 확정 글자를 적어 주세요 / 지금 글자가 맞음) - 빠진 답은 추천값으로 정하지 않고 다시 물음 | 묶음 1, LID-IVT-127 ~ 151 | | |
 
 ## 이 작업의 논의 대상
 
