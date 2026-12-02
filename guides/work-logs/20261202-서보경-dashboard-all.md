@@ -73,10 +73,10 @@ started: 2026-12-02
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: #9 Instrument Status · #10 Instrument Info에서 값이 0인 칸을 화면은 `-`로 보임 - 디스크립션에 0일 때 표기가 없음 | TI-ADS #9 · #10 | 3단계 | 3단계로 |
-| 2 | 1. 기능 정의가 안 된 요소: 장비 카드의 순서(Index 순인지)가 디스크립션에 없음 | TI-ADS #1 · 장비 카드 | 3단계 | 3단계로 |
+| 1 | 1. 기능 정의가 안 된 요소: #9 Instrument Status · #10 Instrument Info에서 값이 0인 칸을 화면은 `-`로 보임 - 디스크립션에 0일 때 표기가 없음 | TI-ADS #9 · #10 | 3단계 | C11 |
+| 2 | 1. 기능 정의가 안 된 요소: 장비 카드의 순서(Index 순인지)가 디스크립션에 없음 | TI-ADS #1 · 장비 카드 | 3단계 | Q3 |
 | 3 | 2. Alert · Confirm 보완 필요 지점: 이름을 바꾼 뒤 [Cancel]을 누르면 묻지 않고 닫힘("변경사항 저장되지 않음") - 다시 묻는 Confirm이 디스크립션에 없음 | TI-ADS-P #2 | 2단계 (Alert 카탈로그 · 정책 대조) | Q1 |
-| 4 | 1. 기능 정의가 안 된 요소: #11 [전체화면 보기]의 전체 화면 모양(「하단 이미지 참조」)이 asis 화면 MD에 없음. 요청자가 asis 페이지에 이미지를 갖다 둠(UI 확정 뒤 UX 미반영분, 요청자 확인 5) - 3단계에서 그 이미지를 읽고 전체 화면 모드와 우측 상단 [X] 닫기 버튼을 보이는 케이스 하나를 만듦 (근거: 요청자) | TI-ADS #11 | 3단계 (케이스) | 3단계로 (케이스, 근거: 요청자) |
+| 4 | 1. 기능 정의가 안 된 요소: #11 [전체화면 보기]의 전체 화면 모양(「하단 이미지 참조」)이 asis 화면 MD에 없음. 요청자가 asis 페이지에 이미지를 갖다 둠(UI 확정 뒤 UX 미반영분, 요청자 확인 5) - 3단계에서 그 이미지를 읽고 전체 화면 모드와 우측 상단 [X] 닫기 버튼을 보이는 케이스 하나를 만듦 (근거: 요청자) | TI-ADS #11 | 3단계 (케이스) | C10 (TI-ADS/Case Case 1, 근거: 요청자) |
 
 - Module · Unit 이름 대조(케이스 3 순서 6): TI-ADS #10 Instrument Info의 Module 이름 8개(Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR) 모두 `glossary/modules.csv`에 있음
 
@@ -165,12 +165,34 @@ started: 2026-12-02
 
 ## 설계
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Dashboard(All) (TI-ADS) · 짝 없음 | 3 | 1 | | | |
+| Edit Display Name Popup (TI-ADS-P) · 짝 없음 | 3 | 1 | | | |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| #9 · #10 값이 0인 칸 표기 (뒤 단계용 확인 항목 1) | 기존 화면에 '-'로 보임 → C11 |
+| #11 [X] 버튼 페이드인 · 페이드아웃 | COMM-5-c Type 4 Expand Button 조건 (요청자 이미지 설명 글과 같음) → `공통 UX 참고`로만 적음 |
+
+### 찾은 것
+- 화면 MD 요약과 원본이 다른 곳: 요청자가 asis 페이지에 둔 전체 화면 이미지(`4887:21335`)는 모니터 목업 안의 UI 디자인 그림이고 [X]가 우측 하단 Floating Button임 (기존 디스크립션은 우측 상단) → C10
+- 규칙에 없어 판단한 곳: 3단계 시작 때 tobe 화면 MD 두 개가 이미 채워져 있었음(앞 세션이 기록 없이 씀, 2026-12-02 20:35). 결과물 기준으로 이어 씀. 용어 목록대로 바꾼 글(최초 진입 시 → Default, 팝업 → Popup)은 변경 확인이 아니라서 빨간 표시를 지움(`flow/3-design-case3.md` 3-2)
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
 | Q1 | 이름을 고친 뒤 [Cancel]을 누를 때 다시 묻는 Confirm (기존: 묻지 않고 닫힘, 변경사항 저장 안 됨 / Alert 카탈로그에 팝업용 Confirm 없음 - Confirm_007 · 016은 메뉴 이탈용) 먼저 그림: 기존 | Edit Display Name Popup (TI-ADS-P) #2 | | 단독 | |
 | Q2 | 0번 User Type (권한 표 `permission-matrix.csv`에 Dashboard(All) 줄 없음. 기존 화면 Service · Admin · User, TI-ADS-P 이름 바꾸기는 1단계 Q8 답으로 기존 그대로) 먼저 그림: 기존 | Dashboard(All) (TI-ADS) #0 · Edit Display Name Popup (TI-ADS-P) #0 | | 단독 | |
+| Q3 | 장비 카드 노출 순서 (기존 디스크립션에 없음, 기존 화면은 CURECA 1 · 2 · (3) 순서로 보여 Index 오름차순으로 씀 · 정책 POL-COM-005에 순서 없음) 먼저 그림: 기존 화면 | Dashboard(All) (TI-ADS) #0 | | 단독 | |
+| Q4 | 장비 카드 머리 Error · Warning 개수가 무엇을 세는지 (기존 디스크립션에 번호 · 설명 없음 - 번호 (12)를 새로 붙이고 화면에 보이는 것만 씀) 먼저 그림: 기존 화면 | Dashboard(All) (TI-ADS) #12 | | 단독 | |
 
 ## 변경 확인
 
@@ -185,6 +207,10 @@ started: 2026-12-02
 | C7 | 안내 문구 `Change how this instruments appears on your dashboard.` | `this instrument` (반영 대기 TI-ADS-P-R02) | Change how this instruments appears on your dashboard. → Change how this instrument appears on your dashboard. | TI-ADS-P 안내 문구 | 영어 문법, 1단계 Q2 | 단독 | - | |
 | C8 | #1 값이 있는데 글자 수 `0 / 30` | `26 / 30` (입력값 「CURECA 1, Main building 2F」 26자, 반영 대기 TI-ADS-P-R03) | | TI-ADS-P #1 | COMM-5-t 글자 수 제한 표기, 1단계 Q3 | 단독 | - | |
 | C9 | #1 「최대 30자까지 입력 가능」만 있음 | #1에 「최대 30자. 비우고 저장하면 Display Name을 지우고 CURECA (Index)로 보임」, 바꿀 수 있는 User Type은 기존 그대로 (반영 대기 TI-ADS-P-R04) | | TI-ADS-P #1 | POL-COM-005 정의, COMM-5-t, 1단계 Q8 | 단독 | O | |
+| C10 | #11 「전체 화면 모드에서는 우측 상단의 [X] 버튼」, 전체 화면 모양은 「하단 이미지 참조」(이미지 없음) | [X] 위치 우측 상단 → 우측 하단 Floating Button, 전체 화면 모습을 Case 1로 그림 (요청자가 asis 페이지에 둔 이미지 · COMM-5-c Type 4 Expand Button) | | TI-ADS #11 · TI-ADS/Case Case 1 | 요청자 (2026-12-02 이미지, 요청자 확인 5), COMM-5-c Type 4 | 단독 | O | |
+| C11 | #9 · #10 값이 0인 칸 표기 정의 없음 (화면은 '-') | #9 · #10에 「집계 값이 0이면 '-' 노출」 | | TI-ADS #9 · #10 | 기존 화면 (뒤 단계용 확인 항목 1) | 단독 | - | 맞음 (기존 화면, 2026-12-02) |
+| C12 | 장비 카드 머리 Error · Warning 개수에 번호 · 디스크립션 없음 | 번호 (12) Error · Warning 개수 추가, 화면에 보이는 것만 씀 | | TI-ADS #12 | 기존 화면 (`reference-rules/description.md` 4절 "빠짐없이") | 단독 | - | 맞음 (기존 화면, 2026-12-02) |
+| C13 | #11 · TI-ADS-P #0 · #1에 `공통 UX 참고` 없음 | `공통 UX 참고 : COMM-5-c` (#11) · `COMM-5-m` (TI-ADS-P #0) · `COMM-5-t` (TI-ADS-P #1) 추가 | | TI-ADS #11, TI-ADS-P #0 · #1 | Common UX (`flow/3-design.md` 공통 3-3) | 단독 | - | 맞음 (Common UX, 2026-12-02) |
 
 ## 검토 질의
 
