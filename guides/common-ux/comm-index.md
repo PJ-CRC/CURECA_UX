@@ -374,9 +374,10 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 노출 개수는 Basic Dropdown, 페이지는 Number Pagination, 말줄임은 Ellipsis Tooltip을 씀
   - 노출 개수 드롭다운(T-IOS)은 Items 바로 오른쪽, 같은 줄에 둠(Figma COMM-5-g 예시)
 - **속성 쓰는 법** (MD에만, 2026-12-01 더함)
-  - 표 전체가 아니라 칸마다 고름: 머리 줄 칸은 `Table/Header Cell`(Label, 정렬되는 칸은 Sort 켬), 글자만 있는 칸은 `Table/Cell`(선택된 줄은 State=Selected). 글자만이 아닌 칸(선택 컨트롤 · 뱃지 · 아이콘 · 상태 점 등)만 `flow/3-design.md` 공통 3-3 "요소를 찾는 순서"대로 그림
+  - 표 전체가 아니라 칸마다 고름: 머리 줄 칸은 `Table/Header Cell`(Label, 정렬되는 칸은 Sort 켬), 글자만 있는 칸은 `Table/Cell`(선택된 줄은 State=Selected). 머리 칸과 그 열의 칸은 같은 Align으로 둠. 글자만이 아닌 칸(선택 컨트롤 · 뱃지 · 아이콘 · 상태 점 등)만 `flow/3-design.md` 공통 3-3 "요소를 찾는 순서"대로 그림
 - **가르는 법** (MD에만)
   - Table Card ↔ Basic Table: 한 대상에 속한 세부 항목이면 Table Card, 화면의 조회 결과면 Basic Table. 놓인 자리 · 줄 수로 가르지 않음
+  - Align: 레이아웃 구조 가이드(`docs/layout_structures/Layout_Structure.html`) 「테이블 텍스트 정렬」을 따름
 
 #### No Data (Type 1 아래 케이스)
 
@@ -1023,7 +1024,7 @@ Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트�
 | Tab/Square | `2230b4051e07128dc8c7f0fbaf6a49a3e881a040` |
 | Tab/Underline | `8003460720c4408b28d928dc8b26c228ba380aa5` |
 | Table/Cell | `af373ef5755747af8d4cb243a130a0e07117f04c` |
-| Table/Header Cell | `ac29588c12f6139d862dff690e43989cd5ee7dfd` |
+| Table/Header Cell | `9f37a310edb179a435cfba2b5734e0c069db4517` |
 | Text Input | `9314d69b874280288ccc1da8ada82d4933d19fa7` |
 | Text Input/Inline | `89ba3c60a525b12030cedc6a989fbf5fd04975b3` |
 | Toast | `6ba4228e244dbf460a8b0130a2f80412041e76b7` |
