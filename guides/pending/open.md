@@ -13,18 +13,7 @@
 | TI-ADS-R03 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | Not tested | Not Tested | `glossary/status-values.csv` | 대기 |
 | TI-ADS-R04 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 9 "지정된 4개의 상태값" | 장비 모듈 상태 Ready, Running, Paused, Error로 명시 (POL-EQP-001) | POL-EQP-001 | 대기 |
 | TI-ADS-R05 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 10 "사용 여부가 '사용' 상태인 Module" | Enabled인 Module (POL-EQP-009) | POL-EQP-009 | 대기 |
-| LI-INF-01-P-R01 | Information | Release Notes Popup (LI-INF-01-P) | 기준 자료 변경 | 경로 "Information > Installation information Popup" | Information > Program Info > Release Notes | `ia/ia-screens.csv` | 작업 중 (20261202-서보경-program-info) |
-| LI-INF-01-P-R02 | Information | Release Notes Popup (LI-INF-01-P) | 점검 발견 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 화면 글자 | 작업 중 (20261202-서보경-program-info) |
-| LI-INF-02-P-R01 | Information | Installation information Popup (LI-INF-02-P) | 기준 자료 변경 | 화면 정보 CID "LI-INF-01-P" | LI-INF-02-P | Figma 프레임 이름, `ia/ia-screens.csv` | 작업 중 (20261202-서보경-program-info) |
-| LI-INF-02-P-R02 | Information | Installation information Popup (LI-INF-02-P) | 다른 화면 파급 | [OK], [X] 버튼 동작 설명 없음, Language·Data reset 기준 시점 | TI-INF-02-P 반영 대기 목록 1~3과 같이 | TI-INF-02-P | 작업 중 (20261202-서보경-program-info) |
-| LI-INF-R01 | Information | Information (LI-INF) | 기준 자료 변경 | 화면 정보 CID "LI-STN-02", 경로 "Information", Ver 1.0 (TI-INF는 2.0) | LI-INF, Information > Program Info (Ver 1.0 그대로, 요청자 답 2026-12-02) | `ia/ia-screens.csv`, Figma 프레임 이름 | 작업 중 (20261202-서보경-program-info) |
-| LI-INF-R02 | Information | Information (LI-INF) | 기준 자료 변경 | 0 "Cureca 프로그램" | CURECA | `glossary/terms.csv` | 작업 중 (20261202-서보경-program-info) |
-| LI-INF-R03 | Information | Information (LI-INF) | 점검 발견 | 0 진입 방법 "LNB의 ‘Information’" | LNB의 Information > Program Info | 화면 글자 (LNB) | 작업 중 (20261202-서보경-program-info) |
 | LI-INF-R04 | Information | Information (LI-INF) | 기준 자료 변경 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
-| TI-INF-01-P-R01 | Information | Release Notes Popup (TI-INF-01-P) | 기준 자료 변경 | 경로 "Information > Installation information Popup" | Information > Program Info > Release Notes | `ia/ia-screens.csv` | 작업 중 (20261202-서보경-program-info) |
-| TI-INF-01-P-R02 | Information | Release Notes Popup (TI-INF-01-P) | 기준 자료 변경 | "Release Notes"(화면), "Release Note"(IA) | Release Notes (화면 그대로, IA를 5단계에 Release Notes로 고침, 요청자 답 2026-12-02) | `ia/ia-screens.csv` | 작업 중 (20261202-서보경-program-info) |
-| TI-INF-01-P-R03 | Information | Release Notes Popup (TI-INF-01-P) | 점검 발견 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 화면 글자 | 작업 중 (20261202-서보경-program-info) |
-| TI-INF-02-P-R01 | Information | Installation information Popup (TI-INF-02-P) | 점검 발견 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 화면 글자 | 작업 중 (20261202-서보경-program-info) |
 | TI-INF-03-01-R01 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | 화면 이름 "Run Report", 경로 "Information > Run Report" | IA는 "Report" (Information > Report). 어느 쪽으로 맞출지 정함 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-INF-03-01-R02 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | User Type별 접근 정의 없음 | 디스크립션에 넣음: T-IOS에서만 보이는 메뉴이며, Service·Admin·User 모두 볼 수 있음 | `policy/permission-matrix.csv` Information > Report, POL-SMP-004 규칙 6 | 대기 |
 | TI-INF-03-01-R03 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | 1-2 "검사 상태를 단일 선택" | 검사 배치 완료 상태 (값은 상태값 표와 같음) | `glossary/status-values.csv` 검사 배치 완료 상태 | 대기 |
@@ -46,10 +35,6 @@
 | TI-INF-03-02-R10 | Information | Run Report Detail (TI-INF-03-02) | 점검 발견 | 1-2 SW 버전 4종이 어떤 시스템인지 디스크립션에 없음 (화면은 T-IOS, L-IOS, CFX96, SG Viewer) | 4종을 디스크립션에 적음 | 화면 글자 | 대기 |
 | TI-INF-03-02-R11 | Information | Run Report Detail (TI-INF-03-02) | 점검 발견 | 2-1 Samples Total "Trolley에 적재되어 검사된 전체 검체 수" | STAT Storage Sample 포함 여부를 팀 논의 후 정함 | PD-0003 | 대기 (확인 필요) |
 | TI-INF-03-02-R12 | Information | Run Report Detail (TI-INF-03-02) | 기준 자료 변경 | 4-3 Run-time Current Run "h · m", Cumulative "h" 표기. Instruments Run-time은 h만 | Run-time 표기를 POL-EQP-005와 맞춤 | POL-EQP-005 | 대기 |
-| TI-INF-R01 | Information | Information (TI-INF) | 기준 자료 변경 | 0 "Cureca 프로그램" | CURECA | `glossary/terms.csv` | 작업 중 (20261202-서보경-program-info) |
-| TI-INF-R02 | Information | Information (TI-INF) | 기준 자료 변경 | 화면 이름 "Information", IA 화면 이름 "Program Info" | Program Info (화면 정보 Title · 0 메뉴 정의, 요청자 답 2026-12-02) | `ia/ia-screens.csv` | 작업 중 (20261202-서보경-program-info) |
-| TI-INF-R03 | Information | Information (TI-INF) | 점검 발견 | 0 진입 방법 "LNB의 ‘Information’" | Information 아래에 Run Report, Program Info, User Manual이 있으므로 "LNB의 Information > Program Info" | 화면 글자 (LNB) | 작업 중 (20261202-서보경-program-info) |
-| TI-INF-R04 | Information | Information (TI-INF) | 기준 자료 변경 | 버튼 "Release Notes", IA "Release Note" | Release Notes (화면 그대로, IA를 5단계에 Release Notes로 고침, 요청자 답 2026-12-02) | `ia/ia-screens.csv` | 작업 중 (20261202-서보경-program-info) |
 | TI-INF-R05 | Information | Information (TI-INF) | 기준 자료 변경 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | LI-INS-01-T-R06 | Instruments | Overview Tab (LI-INS-01-T) | 논의 결정 | 4-1 Event Tooltip "표시 기준 : Open 상태 Event 중 최신 1건 노출" | 디스크립션에 넣음: 표시 기준 : Open 상태 Event 중 Error Level의 최신 1건을 우선 노출(Error가 없으면 Warning의 최신 1건), 아이콘도 그 Event의 Level로 표현 | DS-0032 (원인 TI-DAS · LI-DAS), POL-EVT-001 규칙 6, 짝 TI-INS-01-T-R07 | 대기 |
 | TI-INS-01-T-R07 | Instruments | Overview Tab (TI-INS-01-T) | 논의 결정 | 4-1 Event Tooltip "표시 기준 : Open 상태 Event 중 최신 1건 노출" | 디스크립션에 넣음: 표시 기준 : Open 상태 Event 중 Error Level의 최신 1건을 우선 노출(Error가 없으면 Warning의 최신 1건), 아이콘도 그 Event의 Level로 표현 | DS-0032 (원인 TI-DAS · LI-DAS), POL-EVT-001 규칙 6, 짝 LI-INS-01-T-R06 | 대기 |

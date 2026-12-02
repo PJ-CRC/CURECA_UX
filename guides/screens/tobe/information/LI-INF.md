@@ -79,9 +79,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=47
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Program Info | 화면 제목 | |
+| Program Info | 화면 제목 | LID-INF-049 |
 | Release Notes | 화면 3 | LID-INF-001 |
-| Installation Information | 화면 4 | |
+| Installation Information | 화면 4 | LID-INF-002 |
 | Re-Architecting High-Multiplex Laboratories. | 화면 5 | LID-INF-003 |
 | From managing instruments to operating a laboratory that runs itself. | 화면 5 | LID-INF-004 |
 | CURECA™ establishes a new foundation for high-multiplex laboratories. Moving beyond conventional automation, it integrates Seegene’s advanced multiplex technology into a unified, modular system architecture. | 화면 5 본문 (1/3, 화면은 한 덩어리 글) | LID-INF-005 |
