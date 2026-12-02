@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Test Management · Test Status
 cids: [TI-TMG-02, LI-TMG-02]
@@ -289,5 +289,6 @@ started: 2026-12-01
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: 없음 (영향 화면 없음)
+- 고친 카탈로그 줄: 없음
+- 5단계 정보 업데이트 (2026-12-02, 정다예가 R008로 이어 받음): IA 해당 없음 (새 CID · 바뀐 IA 없음) · 반영 대기 LI-TMG-02-R01 ~ R05 · TI-TMG-02-R01 ~ R08 반영 완료 (closed.md로 옮김) · User Type · L-IOS Client Mode 해당 없음 (권한 · 모드 표와 같음) · 정책 해당 없음 (논의 대상 없음) · 언어셋 test-management.md 재사용 줄 7 · CID 추가 2 · 삭제 2 · ID 변경 기록 1, 화면 MD Language ID 9줄 채움 (Progress · 검사 단계 이름 5 · Start Date/Time · End Date/Time · 00h 00m) · 화면 변경 이력 1줄 (TI-TMG-02 · LI-TMG-02) · Alert / Confirm 해당 없음
