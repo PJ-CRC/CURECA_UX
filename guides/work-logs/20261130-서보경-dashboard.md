@@ -336,7 +336,8 @@ started: 2026-11-30
 - Alert_056(C36) 글자는 화면 MD 표에 없고 Alert · Confirm 글자는 언어셋 메뉴 파일에 두지 않아 대상 아님(`alert/` 카탈로그)
 - 진행 Popup 4줄은 `LID-DAS-010 ~ 013`이 `삭제`(v0.05, 하승현)로만 있어 대조 `없음`. 새로 넣을 줄의 번역은 그 삭제 줄의 번역을 옮김(검증 상태는 규칙대로 `AI 번역`)
 - `Door`(LID-INS-011)는 언어셋 v0.05에서 Dashboard 버튼을 `Door Control` → `Door`로 바꾼 줄이나, 화면은 요청자 확인 4대로 `Door Control`
-- 요청자 확인 17 ~ 22에 답이 비어 있는 줄은 답을 받은 뒤 이 표를 고침
+- 요청자 확인 17 ~ 22 답대로 고침 (2026-12-02): 17 · 18 · 19 다른 글자(새 줄, Elapsed · Estimated Total · 00h 00m은 CID 뺌), 20 나눔(Progress · Processed · Total), 21 규칙대로 고침(C39, 화면 · 디스크립션 글자 고침), 22 화면 MD 표에 상태값 줄 더함(DB 그대로라 이 표에 옮기지 않음)
+- Elapsed Time · Estimated Total Time의 번역은 같은 글자의 `삭제` 줄(LID-DAS-003 · 004, 법인 검토 완료) 번역을 옮김(검증 상태는 규칙대로 `AI 번역`)
 
 | 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
 | --- | --- | --- | --- | --- | --- |
@@ -344,7 +345,7 @@ started: 2026-11-30
 | 신규 | LI-DAS 케이스 Case 2-1 (C21) | LID-DAS-020 | Not Initialized | O | 있음 |
 | 신규 | LI-DAS 케이스 Case 2-1 (진행 Popup, C21) | | Initialization in Progress | O | 없음 |
 | 신규 | LI-DAS 케이스 Case 2-1 (진행 Popup, C21) | | Please wait while the system is being initialized. | O | 없음 |
-| 신규 | LI-DAS 케이스 Case 2-2 (진행 Popup, C21) | | Run(Test) is being stopped | O | 없음 (표기는 요청자 확인 21) |
+| 신규 | LI-DAS 케이스 Case 2-2 (진행 Popup, C21 · C39) | | Run(Test) Is Being Stopped | O | 없음 (표기는 요청자 확인 21 → 타이틀 대소문자) |
 | 신규 | LI-DAS 케이스 Case 2-2 (진행 Popup, C21) | | System is stopping. Please wait. | O | 없음 |
 | 신규 | LI-DAS 화면 5-2 (C6, 기존 Door control) | LID-INS-007 | Door Control | O | 있음 (Instrument) |
 | 신규 | TI-DAS · LI-DAS 화면 6 · 케이스 Case 1-1 (품목 이름, C19 기존 BB TUB 등) | LID-IVT-059 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-063 | BB Tub · WB1 Tub · WB2 Tub · WB3 Tub · EB Tub | - (품목 이름, 공통 미번역) | 있음 (Inventory) |
@@ -372,7 +373,7 @@ started: 2026-11-30
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Initialization in Progress | alt-txt | Initialisierung läuft | Inicialização em Andamento | Inicialización en Curso | Inizializzazione in Corso | Initialisation en cours | AI 번역 (LID-DAS-010 삭제 줄 번역) | PT |
 | Please wait while the system is being initialized. | alt-txt | Bitte warten, während das System initialisiert wird. | Aguarde enquanto o sistema é inicializado. | Espere mientras se inicializa el sistema. | Attendere durante l'inizializzazione del sistema. | Veuillez patienter pendant l'initialisation du système. | AI 번역 (LID-DAS-011 삭제 줄 번역) | FR |
-| Run(Test) is being stopped | alt-txt | Run(Test) wird gestoppt | Run(Test) está sendo interrompido | Run(Prueba) se está deteniendo | Run(Test) in fase di arresto | Le Run (Test) est en cours d'arrêt | AI 번역 (LID-DAS-012 삭제 줄 번역) | FR |
+| Run(Test) Is Being Stopped | alt-txt | Run(Test) wird gestoppt | Run(Test) está sendo interrompido | Run(Prueba) se está deteniendo | Run(Test) in fase di arresto | Le Run (Test) est en cours d'arrêt | AI 번역 (LID-DAS-012 삭제 줄 번역) | FR |
 | System is stopping. Please wait. | alt-txt | System wird gestoppt. Bitte warten. | O sistema está a parar. Aguarde. | El sistema se está deteniendo. Espere. | Il sistema si sta arrestando. Attendere. | Le système est en cours d'arrêt. Veuillez patienter. | AI 번역 (LID-DAS-013 삭제 줄 번역) | FR |
 
 ## 요청자 확인
