@@ -39,15 +39,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 **1  CURECA 전환**
 - 설치된 CURECA 장비 목록을 선택할 수 있는 영역
 - Default : 첫 번째 인덱스의 CURECA 장비
-- 장비명은 "CURECA (Index)" 형식으로 표시됨
+- 장비명은 "CURECA (Index)" 형식으로 노출
 - 정책 참고 : POL-COM-005
 
 **2  총 Today’s Orders**
-- 각 CURECA 장비의 Today’s Orders를 합산하여 표시
+- 각 CURECA 장비의 Today’s Orders를 합산하여 노출
 - 정책 참고 : POL-SMP-009, POL-TST-002
 
 **3  Display Name**
-- CURECA 장비에 표시할 이름(Display Name)을 설정할 수 있음
+- CURECA 장비에 노출할 이름(Display Name)을 설정할 수 있음
 - 수정 아이콘 클릭 시 Popup 노출 : TI-ADS-P
 - Display Name 수정 가능
 - 정책 참고 : POL-COM-005
@@ -58,38 +58,38 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 - 정책 참고 : POL-COM-005
 
 **5  Today’s Orders**
-- 해당 CURECA 장비의 Today’s Orders 정보를 요약하여 표시
-- 표시 기준 및 상태값은 장비 Dashboard의 Today’s Orders와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
+- 해당 CURECA 장비의 Today’s Orders 정보를 요약하여 노출
+- 노출 기준 및 상태값은 장비 Dashboard의 Today’s Orders와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
 - 정책 참고 : POL-SMP-009, POL-TST-002
 
 **6  Test Status**
-- 해당 CURECA 장비의 Test Status 정보를 요약하여 표시
-- 배치별 개별 정보가 아닌 전체 배치에 대한 집계 결과를 표시
-- 표시 기준 및 상태값은 장비 Dashboard의 Test Status와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
+- 해당 CURECA 장비의 Test Status 정보를 요약하여 노출
+- 배치별 개별 정보가 아닌 전체 배치에 대한 집계 결과를 노출
+- 노출 기준 및 상태값은 장비 Dashboard의 Test Status와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
 - 정책 참고 : POL-SMP-009
 
 **7  Inventory Status**
-- 해당 CURECA 장비의 Inventory Status 정보를 요약하여 표시
-- 표시 기준 및 상태값은 장비 Dashboard의 Inventory Status와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
+- 해당 CURECA 장비의 Inventory Status 정보를 요약하여 노출
+- 노출 기준 및 상태값은 장비 Dashboard의 Inventory Status와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
 
 **8  Waste Bin/Bottle Status**
-- 해당 CURECA 장비의 Waste Bin/Bottle 상태 정보를 요약하여 표시
-- 해당 값은 CURECA 장비 Dashboard에 표시되는 Waste Bin/Bottle Status와 동일한 기준으로 제공됨 (상세 내용은 해당 화면 참조)
+- 해당 CURECA 장비의 Waste Bin/Bottle 상태 정보를 요약하여 노출
+- 해당 값은 CURECA 장비 Dashboard에 노출되는 Waste Bin/Bottle Status와 동일한 기준으로 제공됨 (상세 내용은 해당 화면 참조)
 
 **9  Instrument Status**
 - <span style="color:red">~~지정된 4개의 상태값만 표시하며, 각 상태값에 해당하는 Module 수를 집계하여 표시~~</span>
-- <span style="color:red">장비 모듈 상태 Ready, Running, Paused, Error 4개만 표시</span>
-- 각 상태값에 해당하는 Module 수를 집계하여 표시
+- <span style="color:red">장비 모듈 상태 Ready, Running, Paused, Error 4개만 노출</span>
+- 각 상태값에 해당하는 Module 수를 집계하여 노출
 - <span style="color:red">집계 값이 0이면 '-' 노출</span>
 - 정책 참고 : POL-EQP-001
 
 **10  Instrument Info**
-- 해당 CURECA 장비에 등록된 Module 중 <span style="color:red">~~사용 여부가 '사용' 상태인~~</span> <span style="color:red">Enabled인</span> Module의 수를 Type별로 집계하여 표시
+- 해당 CURECA 장비에 등록된 Module 중 <span style="color:red">~~사용 여부가 '사용' 상태인~~</span> <span style="color:red">Enabled인</span> Module의 수를 Type별로 집계하여 노출
 - <span style="color:red">집계 값이 0이면 '-' 노출</span>
 - 정책 참고 : POL-EQP-009
 
 **11  [전체화면 보기] 버튼**
-- 클릭 시 콘텐츠 영역이 전체 화면으로 확대되어 표시됨 <span style="color:red">~~(상세 UI는 하단 이미지 참조)~~</span>
+- 클릭 시 콘텐츠 영역이 전체 화면으로 확대되어 노출 <span style="color:red">~~(상세 UI는 하단 이미지 참조)~~</span>
 - 전체 화면 모드에서는 <span style="color:red">~~우측 상단의~~</span> <span style="color:red">우측 하단의</span> [X] 버튼을 통해 기존 화면으로 복귀 가능
 - <span style="color:red">공통 UX 참고 : COMM-5-c</span>
 - <span style="color:red">케이스 참고 : TI-ADS/Case > Case 1</span>
