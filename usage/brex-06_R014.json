@@ -4,7 +4,7 @@
   "reqId": "R014",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-01T13:10:39+09:00",
+  "at": "2026-12-02T10:53:06+09:00",
   "from": "2026-11-30T14:40:11+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -16,14 +16,14 @@
   "nodeId": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-317000&t=BUmQ7tPBfi7XFdpn-1\nInstrument 다시 그려줘",
   "models": {
-    "claude-opus-5-5": 547,
+    "claude-opus-5-5": 564,
     "<synthetic>": 1
   },
-  "calls": 548,
-  "input": 1115,
-  "cacheWrite": 2500221,
-  "cacheRead": 146269236,
-  "output": 696534,
-  "total": 149467106,
-  "usd": 59.3498
+  "calls": 565,
+  "input": 1148,
+  "cacheWrite": 2592310,
+  "cacheRead": 147377836,
+  "output": 703734,
+  "total": 150675028,
+  "usd": 60.4524
 }
