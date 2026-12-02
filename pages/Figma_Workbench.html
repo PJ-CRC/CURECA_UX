@@ -556,13 +556,13 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
 .req .ask .opt:hover{border-color:var(--ink-3);color:var(--ink)}
 .req .ask .opt.del{border-color:var(--red);color:var(--red)}
 .req .ask .opt:disabled,.req .ask .af button:disabled{opacity:.5;cursor:default}
-.req .ask .af{display:flex;gap:6px;margin-top:7px}
-.req .ask .af input{flex:1;min-width:0;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
+.req .ask .af{display:flex;align-items:flex-end;gap:6px;margin-top:7px}
+.req .ask .af textarea{flex:1;min-width:0;box-sizing:border-box;min-height:30px;max-height:180px;resize:none;overflow-y:auto;font-family:inherit;line-height:1.45;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
 .req .ask .af button{padding:5px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer}
 /* 질문마다 골라 한 번에 답하기: 고를 값을 누르면 고름(.sel), 아래 줄의 버튼으로 한 번에 보낸다 */
-/* 고를 값 모양은 줄로 쓴 질문 · 표로 쓴 질문이 같다(2026-12-01): 글자 13px · 칸 높이 · 동그라미 · 추천 표시. 다른 것은 폭뿐 - 줄은 글 길이(최소 200px), 표는 칸 폭 */
+/* 고를 값 모양은 줄로 쓴 질문 · 표로 쓴 질문이 같다(2026-12-01): 글자 13px · 칸 높이 · 동그라미 · 추천 표시. 고를 값 · 직접 입력 칸은 늘 쓸 수 있는 폭을 다 채워 모두 같은 폭(2026-12-02, 줄은 질문 아래 폭 · 표는 칸 폭) */
 .req.qpick .qblk .qopt{list-style:none;margin:6px 0 0 2.2em;padding-left:0}
-.req.qpick .qblk .qopt>li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;box-sizing:border-box;width:fit-content;min-width:200px;max-width:100%;min-height:30px;margin:0;padding:4px 10px 4px 27px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink-2);font-size:13px;line-height:1.4;font-weight:500;cursor:pointer;position:relative}
+.req.qpick .qblk .qopt>li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;box-sizing:border-box;width:100%;min-height:30px;margin:0;padding:4px 10px 4px 27px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink-2);font-size:13px;line-height:1.4;font-weight:500;cursor:pointer;position:relative}
 .req.qpick .qblk .qopt>li .recb{flex:none;margin-left:0}
 .req.qpick .qblk .qopt>li .qsub{flex-basis:100%}
 .req.qpick .qblk .qopt>li::before{content:"";position:absolute;left:10px;top:15px;width:10px;height:10px;margin-top:-6px;border:1.5px solid var(--ink-3);border-radius:50%}
@@ -571,12 +571,12 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
 .req.qpick .qblk .qopt>li.sel::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
 .req.qpick .qblk .qopt>li+li{margin-top:5px}
 .req.qpick .qblk.qtd .qopt{margin:0;padding:0}
-.req.qpick .qblk.qtd .qopt>li{width:auto;min-width:0}
+.req.qpick .qblk.qtd .qopt>li{min-width:0}
 .req.qpick .md td:has(>.qtd){min-width:220px}
 .req.qpick .md td:has(>.qtd.qc){min-width:0;width:1%}
 .req.qpick .qblk.qc .qopt>li{white-space:nowrap}
-.req.qpick .qblk .qin{display:block;box-sizing:border-box;width:100%;max-width:340px;min-height:30px;margin-top:5px;padding:4px 10px;border:1px dashed var(--line-2);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
-.req.qpick .qblk:not(.qtd) .qin{margin-left:2.2em;max-width:min(340px,calc(100% - 2.2em))}
+.req.qpick .qblk .qin{display:block;box-sizing:border-box;resize:none;overflow-y:auto;max-height:180px;font-family:inherit;line-height:1.4;width:100%;min-height:30px;margin-top:5px;padding:4px 10px;border:1px dashed var(--line-2);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
+.req.qpick .qblk:not(.qtd) .qin{margin-left:2.2em;width:calc(100% - 2.2em)}
 .req.qpick .qblk .qin:focus{outline:none;border-style:solid;border-color:var(--ink-3)}
 .req.qpick .qblk .qin.on{border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
 .req .ask .qpk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px dashed color-mix(in srgb,var(--warn) 38%,transparent);font-size:12.5px;color:var(--ink-2)}
@@ -2152,8 +2152,8 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       var ks = qKeys(li), box = li.querySelector('.ask'); if (!ks.length || !box) return;
       li.classList.add('qpick');
       ks.forEach(function(k){ var b = li.querySelector('.qblk[data-q="' + k + '"]'), u = b && b.querySelector('.qopt'); if (!u || k.charAt(0) === 'C') return;   // 변경 확인(C)은 맞음 / 되돌림만 - 직접 입력 칸 없음(덧붙일 말은 아래 답 칸)
-        var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'qin w-only'; inp.dataset.qin = k; inp.dataset.qid = id; inp.placeholder = '직접 입력'; inp.setAttribute('aria-label', k + ' 답 직접 입력'); inp.value = (qtyped[id] || {})[k] || '';
-        u.parentNode.insertBefore(inp, u.nextSibling); });
+        var inp = document.createElement('textarea'); inp.rows = 1; inp.className = 'qin w-only'; inp.dataset.qin = k; inp.dataset.qid = id; inp.placeholder = '직접 입력 (Shift+Enter 줄 바꿈)'; inp.setAttribute('aria-label', k + ' 답 직접 입력'); inp.value = (qtyped[id] || {})[k] || '';
+        u.parentNode.insertBefore(inp, u.nextSibling); if (inp.value) taFit(inp); });
       if (!picks[id]) { picks[id] = {}; ks.forEach(function(k){ var o = li.querySelector('.qblk[data-q="' + k + '"] .qopt>li.rec[data-v]'); if (o) picks[id][k] = o.dataset.v; }); }
       var bar = document.createElement('div'); bar.className = 'qpk w-only';
       bar.innerHTML = '<span>질문마다 답을 눌러 고르세요(처음엔 추천, 변경 확인은 맞음). 고른 답 <b class="qn"></b></span><button type="button" data-qsend="' + esc(id) + '">고른 답 한 번에 보내기</button>';
@@ -2161,13 +2161,15 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       qMark(li, id);
     });
   }
+  // 여러 줄 답 칸 높이를 글에 맞춘다(최대 180px, 넘으면 스크롤)
+  function taFit(t){ t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 180) + 'px'; }
   function qSend(id, btn){
     var li = btn.closest('li.req'), ks = qKeys(li), p = picks[id] || {}, d = String(drafts[id] || '').trim();
     var miss = ks.filter(function(k){ return qVal(id, k) == null; });
     if (miss.length && !d) { say(miss.join(', ') + '은(는) 아직 고르지 않았습니다. 고르거나 아래 칸에 직접 적어 주세요.', true); return; }
     // 변경 확인(C)은 같은 답끼리 묶어 한 줄로(「C1 ~ C3, C5 ~ C39: 맞음」) - 39줄을 그대로 보내지 않게
     var got = ks.filter(function(k){ return qVal(id, k) != null; }), lines = [], cg = {}, co = [];
-    got.forEach(function(k){ if (k.charAt(0) !== 'C') { lines.push(k + ': ' + qVal(id, k)); return; } var v = qVal(id, k); if (!cg[v]) { cg[v] = []; co.push(v); } cg[v].push(+k.slice(1)); });
+    got.forEach(function(k){ if (k.charAt(0) !== 'C') { lines.push(k + ': ' + String(qVal(id, k)).replace(/\n/g, '\n  ')); return; } var v = qVal(id, k); if (!cg[v]) { cg[v] = []; co.push(v); } cg[v].push(+k.slice(1)); });
     co.forEach(function(v){ var ns = cg[v].sort(function(a, b){ return a - b; }), rs = [], s = ns[0], e = ns[0];
       for (var x = 1; x <= ns.length; x++) { if (ns[x] === e + 1) { e = ns[x]; continue; } rs.push(s === e ? 'C' + s : 'C' + s + ' ~ C' + e); s = e = ns[x]; }
       lines.push(rs.join(', ') + ': ' + v); });
@@ -2187,7 +2189,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     }).join('');
     var free = r.ask.free !== false;
     return h + '<div class="ask" data-ask-id="' + esc(r.id) + '"><div class="aq">' + mdView(r.ask.q) + '</div>' + (opts ? '<div class="opts w-only">' + opts + '</div>' : '') +
-      (free ? '<div class="af w-only"><input type="text" placeholder="직접 답하기 (Enter로 보내기)" aria-label="' + esc(r.id) + ' 질문에 답하기" data-draft="' + esc(r.id) + '" value="' + esc(drafts[r.id] || '') + '"><button type="button" data-send="' + esc(r.id) + '">보내기</button></div>' : '') + '</div>';
+      (free ? '<div class="af w-only"><textarea rows="1" placeholder="직접 답하기 (Enter 보내기 · Shift+Enter 줄 바꿈)" aria-label="' + esc(r.id) + ' 질문에 답하기" data-draft="' + esc(r.id) + '">' + esc(drafts[r.id] || '') + '</textarea><button type="button" data-send="' + esc(r.id) + '">보내기</button></div>' : '') + '</div>';
   }
   function answer(id, text, resolve, btn){
     if (!online) { say('로컬 서버가 꺼져 있어 보낼 수 없습니다. Figma AI Run을 실행해 주세요.', true); return Promise.resolve(); }
@@ -2280,6 +2282,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     if (qFocus) { var qe = $('reqs').querySelector('.qin[data-qid="' + qFocus[0] + '"][data-qin="' + qFocus[1] + '"]'); if (qe) { qe.focus(); qe.setSelectionRange(qe.value.length, qe.value.length); } }
     /* 답을 입력하던 칸은 다시 그린 뒤에도 커서를 그대로 */
     if (typing) { var el = $('reqs').querySelector('[data-draft="' + typing + '"]'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+    Array.prototype.forEach.call($('reqs').querySelectorAll('.af textarea, textarea.qin'), function(t){ if (t.value) taFit(t); });   // 다시 그린 뒤에도 여러 줄 답 칸 높이 유지
   }
   function post(body){
     body.by = who();
@@ -2434,11 +2437,11 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     if (!t) { say('답을 입력해 주세요.', true); var inp = $('reqs').querySelector('[data-draft="' + id + '"]'); if (inp) inp.focus(); return; }
     answer(id, t, false, btn);
   }
-  $('reqs').addEventListener('input', function(e){ var d = e.target.closest('[data-draft]'); if (d) drafts[d.dataset.draft] = d.value;
+  $('reqs').addEventListener('input', function(e){ if (e.target.matches('.af textarea, textarea.qin')) taFit(e.target); var d = e.target.closest('[data-draft]'); if (d) drafts[d.dataset.draft] = d.value;
     var qi = e.target.closest('.qin[data-qin]'); if (qi) { (qtyped[qi.dataset.qid] = qtyped[qi.dataset.qid] || {})[qi.dataset.qin] = qi.value; qMark(qi.closest('li.req'), qi.dataset.qid); } });
   $('reqs').addEventListener('keydown', function(e){
-    var qi = e.target.closest('.qin[data-qin]'); if (qi && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); var qb = qi.closest('li.req').querySelector('[data-qsend]'); if (qb) qSend(qi.dataset.qid, qb); return; }
-    var d = e.target.closest('[data-draft]'); if (!d || e.key !== 'Enter' || e.isComposing) return;
+    var qi = e.target.closest('.qin[data-qin]'); if (qi && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); var qb = qi.closest('li.req').querySelector('[data-qsend]'); if (qb) qSend(qi.dataset.qid, qb); return; }
+    var d = e.target.closest('[data-draft]'); if (!d || e.key !== 'Enter' || e.shiftKey || e.isComposing) return;   // Shift+Enter = 줄 바꿈(2026-12-02)
     e.preventDefault(); sendDraft(d.dataset.draft, d.parentNode.querySelector('[data-send]'));
   });
   function syncFilter(){ Array.prototype.forEach.call($('rfilter').children, function(b){ b.classList.toggle('on', b.dataset.f === filter); }); }

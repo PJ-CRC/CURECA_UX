@@ -41,7 +41,9 @@ module.exports = function start(h) {
 
   // ── 윈도우 바로가기(Ensure-Shortcuts): 설치 폴더 · 바탕 화면에 아이콘 붙은 「Figma AI Run」(누르면 Figma AI Run.bat) ──
   //  시험용으로 띄운 서버(환경 변수 WB_NO_SHORTCUT=1)는 건드리지 않는다 — 바탕 화면 바로가기가 시험 폴더를 가리키게 바뀌던 일(2026-11-11)
-  if (process.platform === 'win32' && process.env.WB_NO_SHORTCUT !== '1') {
+  let noLnk = process.env.WB_NO_SHORTCUT === '1';
+  if (C.demo) noLnk = true;   // DEMO-ONLY 체험판은 바로가기를 만들지 않는다(2026-12-02: 같은 PC의 실제 Workbench 바탕 화면 바로가기를 체험판으로 덮어쓰던 일)
+  if (process.platform === 'win32' && !noLnk) {
     const bat = path.join(C.root, 'Figma AI Run.bat'), ico = path.join(C.root, 'tools', 'app_icon', 'FigmaAIRun.ico');
     if (core.exists(bat) && core.exists(ico)) {
       const ps = `$sh = New-Object -ComObject WScript.Shell; $places = @($env:WB_ROOT); try { $d = [Environment]::GetFolderPath('Desktop'); if ($d) { $places += $d } } catch {}
