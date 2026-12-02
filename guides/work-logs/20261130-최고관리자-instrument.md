@@ -29,7 +29,7 @@ started: 2026-11-30
 | 4. 수정 · 확인 | 2026-11-30 | 통과 (2026-11-30) | UX 확정 (2026-11-30) · 내부 검토 반영 (요청자가 고객 UX 검토 없이 확정, Workbench R014 답 2026-11-30) · UI 확정 (2026-11-30, 고객 UI 검토에서 바뀐 것 없음) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 5단계 · 절차 1 최종 확인 보고함 · 절차 2 순서 1 IA (해당 없음) · 2 반영 대기 (42개 반영 완료, LI-TSS-WBM-P-R04 만듦) · 3 User Type · Client Mode (해당 없음) · 4 정책 (DS-0017 · DS-0018 반영 · 종료) · 5 언어셋 · 6 Common UX (하지 않음) · 7 화면 변경 이력 (4줄) · 8 Alert / Confirm 페이지 (3줄) 넣음, 순서 9 요청자 확인 14 (POL-LOD-001 단디메카 자동 잠금) 되물음에 설명하고 15로 다시 물음 - 15 답 알아볼 수 없어 16으로 다시 물음 (2026-12-02) - 답 기다림 - 답대로 POL-LOD-001 · sample-storage.md를 고치거나 두고 절차 3 마침 점검 (다시 읽을 곳: 5단계 `flow/5-done.md` 절차 2 순서 9 · 절차 3 · 마침 점검 / 작업 기록 "요청자 확인" · "이 작업의 논의 대상")
+이어서 작업할 곳: 5단계 · 절차 1 최종 확인 보고함 · 절차 2 순서 1 IA (해당 없음) · 2 반영 대기 (42개 반영 완료, LI-TSS-WBM-P-R10 만듦) · 3 User Type · Client Mode (해당 없음) · 4 정책 (DS-0017 · DS-0018 반영 · 종료) · 5 언어셋 · 6 Common UX (하지 않음) · 7 화면 변경 이력 (4줄) · 8 Alert / Confirm 페이지 (3줄) 넣음, 순서 9 요청자 확인 14 (POL-LOD-001 단디메카 자동 잠금) 되물음에 설명하고 15로 다시 물음 - 15 답 알아볼 수 없어 16으로 다시 물음 (2026-12-02) - 답 기다림 - 답대로 POL-LOD-001 · sample-storage.md를 고치거나 두고 절차 3 마침 점검 (다시 읽을 곳: 5단계 `flow/5-done.md` 절차 2 순서 9 · 절차 3 · 마침 점검 / 작업 기록 "요청자 확인" · "이 작업의 논의 대상")
 
 ## 요청
 <!-- 1단계 절차 1번. 요청 글 한두 줄과 출처, 공유 파일 (아래 "항목마다 적는 법") -->
@@ -70,7 +70,7 @@ started: 2026-11-30
 
 | 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
 | --- | --- | --- | --- | --- | --- |
-| Confirm Empty (LI-TSS-WBM-P) | BREX | 확인 필요 | 요건 1 · DS-0017 (Door Control과 같은 UI의 Door 잠금 방식) | 2단계 정책 (POL-EQP-008) | 반영 대기 (LI-TSS-WBM-P-R04) |
+| Confirm Empty (LI-TSS-WBM-P) | BREX | 확인 필요 | 요건 1 · DS-0017 (Door Control과 같은 UI의 Door 잠금 방식) | 2단계 정책 (POL-EQP-008) | 반영 대기 (LI-TSS-WBM-P-R10) |
 
 - 1단계 글자 · Common UX 번호 · 호출 관계로는 없음
 
@@ -487,10 +487,10 @@ started: 2026-11-30
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0017 | 결정 | Door는 [Lock]으로 잠그고 자동 잠금 없음 (POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7 바꿈 안) | 정책서 반영 (POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7 · equipment-states.md 5절), 반영 대기 LI-TSS-WBM-P-R04, 종료 (2026-11-30) |
+| DS-0017 | 결정 | Door는 [Lock]으로 잠그고 자동 잠금 없음 (POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7 바꿈 안) | 정책서 반영 (POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7 · equipment-states.md 5절), 반영 대기 LI-TSS-WBM-P-R10, 종료 (2026-11-30) |
 | DS-0018 | 결정 | Door가 여러 개인 Module의 열림 표시 대상을 Module-Unit 표에 맞춤 (POL-EQP-001 규칙 5 · POL-EQP-008 규칙 10 바꿈 안) | 정책서 반영 (POL-EQP-001 규칙 5 · POL-EQP-008 규칙 10), 반영 대기 없음, 종료 (2026-11-30) |
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목: LI-TSS-WBM-P-R04 (Confirm Empty의 Door Control 프레임, DS-0017)
+- 다른 화면의 반영 대기 항목: LI-TSS-WBM-P-R10 (Confirm Empty의 Door Control 프레임, DS-0017)
 - 고친 카탈로그 줄: Alert_004 사용 화면 TI-INS-01-T 더함 · Alert_048 사용 화면 LI-INS-02-T 더함 · Confirm_008 사용 화면 LI-INS-01-P 더함 (`alert/alert-catalog.csv`, Figma 반영 (2026-11-30)) / Toast_003 사용 화면 TI-INS-02-01-P 더함 (`alert/toast-catalog.csv`, Toast는 Alert / Confirm 페이지 대상 아님). 3단계에서 화면 MD에 쓴 코드의 사용 화면을 더하지 않아 5단계에서 맞춤
