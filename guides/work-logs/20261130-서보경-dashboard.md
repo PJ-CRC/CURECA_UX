@@ -319,6 +319,7 @@ started: 2026-11-30
 | C36 | Stop 완료 때 Error로 바뀌면 안내 없음 | Error로 전환 후 Alert 노출 : Alert_056 (새 Alert), Case 2-2에 Alert_056 장면 더함 | 없음 → System stopped with an error. · Some modules did not return to Ready. Check the module status in Instrument. · OK | LI-DAS #4-1, 케이스 Case 2-2 | 요청자 확인 16 답, DS-0026 | L 단독 | O | 맞음 (2026-12-01, 요청자 답) |
 | C37 | Event 툴팁 예시 [High-throughput Extraction (3)]가 Error 아이콘이 있는 Flexible Extraction 열에 붙어 있음 (원본 예시 그대로) | 툴팁 예시 Module 이름을 아이콘 열과 맞춤 | [High-throughput Extraction (3)] → [Flexible Extraction (3)] | TI-DAS #5-2 · LI-DAS #5-3 화면 예시 | 요청자 답 (2026-12-01) | O | - | 맞음 (2026-12-01, 요청자 답) |
 | C38 | #3 Test Status 요약이 기존 원본 그림(이미지 1163×175) | Test Status To-Be(TI-TMG-02 · LI-TMG-02)의 요약 카드(TotalBatchCard)를 복제해 너비에 맞춰 0.722배(1163×170)로 실제 요소로 그림. 값은 Test Status To-Be 값 | 그림 안 글자 → 실제 글자: Total Batches · Remaining Time · Elapsed Time · Estimated Total Time · Progress (Processed / Total) · STAT · Completed · Failed · Not Tested · Sample Preparation · Nucleic Acid Extraction · PCR Setup · Plate Sealing · PCR · Running · hr · min (그림의 Total Batches 5 → 3, Not tested → Not Tested) | TI-DAS · LI-DAS #3 | 요청자 답 (2026-12-01) | O | - | 맞음 (2026-12-01, 요청자 답) |
+| C39 | 안내 문구 마침표 없음, 진행 Popup 메인 문장 대소문자 | 공통 글자 규칙대로: 안내 문구 끝 마침표, Popup 메인은 타이틀 대소문자 | Shown only if system running or Inbound Trolley docked → Shown only if system running or Inbound Trolley docked. · No actions required → No actions required. · Run(Test) is being stopped → Run(Test) Is Being Stopped (LI-DAS만) | TI-DAS · LI-DAS 디스크립션 6 · 7, 케이스 Case 1-2 · LI-DAS 케이스 Case 2-2 | 요청자 확인 21의 답 (UX가이드 4장 공통 글자 규칙) | O | O | 맞음 (2026-12-02, 요청자 답) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -326,6 +327,7 @@ started: 2026-11-30
 | 번호 | 받은 날 | 출처 (요청자 · 고객 UX 검토 · 고객 UI 검토) | 질의 | 관련된 곳 (CID · 디스크립션 번호) | 처리 | 처리한 날 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-01 | 요청자 | Dashboard Info(구동 컨트롤러 · 구동 프로세스)를 케이스 형태로, 구동 컨트롤러 프로세스 케이스 하나로 넣어 그림 | LI-DAS #4 · #4-1 | 고침 (C21) | 2026-12-01 |
+| 2 | 2026-12-02 | 요청자 | 「디스크립션 문구 빨간색 제거해줘」: 바뀐 글 표시(빨간 글씨)를 지움 | TI-DAS · LI-DAS 디스크립션 패널 전체 | 고침 (글자 색만, 화면 바뀜 없어 변경 확인 줄 없음. 빨간 글 → 검정, 참고 코드는 파란색. 화면 MD의 빨간 태그도 뗌. 이 뒤에 고치는 글자도 검정 — 작업규칙 `reference-rules/description.md` 7절 「바뀐 글 표시」와 다르게 함, 요청자 결정) | 2026-12-02 |
 
 ## 언어셋
 <!-- 4단계 절차 4번. 틀은 flow/4-revise-verify.md "언어셋 틀" -->
