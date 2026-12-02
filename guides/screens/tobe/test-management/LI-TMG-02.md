@@ -106,7 +106,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - Start Date/Time : Run 또는 Quick Start를 통해 Run Start를 요청한 시점
   - End Date/Time : Batch에 포함된 Sample 중, 최종 Sample의 검사 결과가 <span style="color:red">D.A PC</span> 시스템으로부터 수신 완료된 시점
   - Progress : 해당 Batch 기준 검사 진행률
-  - Remaining Time : 해당 Batch 기준 잔여 검사 시간
+  - <span style="color:red">Remaining</span> : 해당 Batch 기준 잔여 검사 시간
   - <span style="color:red">Elapsed</span> : 해당 Batch 기준 누적 검사 시간
   - <span style="color:red">Estimated Total</span> : 해당 Batch 기준 총 예상 소요 시간
 - 정책 참고 : POL-SMP-002, POL-SMP-004
@@ -201,8 +201,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | --- | --- | --- | --- |
 | 1 | 장비 통합 상태 | Running | `glossary/status-values.csv` 장비 통합 상태, 기존 원본 (3543:117342) |
 | 2-1 · 2-2 · 2-3 | 전체 요약 | 기존 원본 그대로 (Total Batches 3 · Remaining Time 07 : 04 · 57% · 07h 51m · 14h 55m · 2,011 / 3,721 (STAT 96) · Completed 1,532 · Failed 42 · Not Tested 437, 단계 5개 값) | 기존 원본 (3543:117342). 단계 이름 `glossary/test-stages.csv` |
-| 3 · 3-1 · 3-2 · 3-3 | Batch 카드 | 기존 원본 3행 그대로 (BAT-2026-0901-003 · 002 · 001 순서). 003 카드 Completed 1532 → 1,532. 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16) | 기존 원본 (3543:117342) |
-| Case 1 ~ 4 | 케이스 조각 | 기존 원본 그대로. Not tested → Not Tested, Completed 1532 → 1,532, Elapsed Time → Elapsed, Estimated Total Time → Estimated Total, 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), Case 2 빈 시간 값 `- min` → `-` (요청자 확인 19) | 기존 원본 (3543:117852) |
+| 3 · 3-1 · 3-2 · 3-3 | Batch 카드 | 기존 원본 3행 그대로 (BAT-2026-0901-003 · 002 · 001 순서). 003 카드 Completed 1532 → 1,532. 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), 항목명 Remaining Time → Remaining (검토 질의 1) | 기존 원본 (3543:117342) |
+| Case 1 ~ 4 | 케이스 조각 | 기존 원본 그대로. Not tested → Not Tested, Completed 1532 → 1,532, Elapsed Time → Elapsed, Estimated Total Time → Estimated Total, 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), Case 2 빈 시간 값 `- min` → `-` (요청자 확인 19), Batch 카드 Remaining Time → Remaining (검토 질의 1) | 기존 원본 (3543:117852) |
 
 ## 화면 표기 글자
 
@@ -214,7 +214,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Ready | 케이스 Case 2-1 · Case 4 (상태값) | LID-DAS-022 |
 | Not Initialized | 케이스 Case 2-2 (상태값) | LID-DAS-020 |
 | Total Batches | 화면 2-1 | LID-TMG-023 |
-| Remaining Time | 화면 2-1 · 3-1 | LID-TMG-024 |
+| Remaining Time | 화면 2-1 | LID-TMG-024 |
+| Remaining | 화면 3-1 · 케이스 Case 1 · 3 · 4 | LID-TMG-025 |
 | Elapsed | 화면 2-1 · 3-1 | LID-TMG-026 |
 | Estimated Total | 화면 2-1 · 3-1 | LID-TMG-027 |
 | Progress | 화면 2-1 · 2-2 · 3-1 · 3-2 | |
