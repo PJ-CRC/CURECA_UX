@@ -2,8 +2,8 @@
   "id": "daye_R008",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-02T11:42:50+09:00",
+  "status": "보류",
+  "at": "2026-12-02T11:43:20+09:00",
   "createdAt": "2026-12-02T11:03:02+09:00",
   "by": "정다예",
   "doneBy": "정다예",
@@ -18,28 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "이부분 작업할꺼야",
-  "note": "",
+  "note": "멈춤 — 정다예가 11:43에 멈췄습니다. 그때까지 Figma에 반영된 것은 그대로입니다. 다시 하려면 「다시 진행」을 누르세요.",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "4478:26072",
-      "name": "TI-TMG-02"
-    },
-    {
-      "nodeId": "4479:370",
-      "name": "TI-TMG-02/Case"
-    },
-    {
-      "nodeId": "4483:28496",
-      "name": "LI-TMG-02"
-    },
-    {
-      "nodeId": "4483:28987",
-      "name": "LI-TMG-02/Case"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
