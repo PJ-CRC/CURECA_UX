@@ -3213,3 +3213,15 @@
 | 2026-12-02 |  | LID-RUN-063 | Run | LI-RUN-P | 추가 |  | Consumable Trolley Not Detected | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
 | 2026-12-02 |  | LID-RUN-064 | Run | LI-RUN-P | 추가 |  | The trolley is not docked or has no data. Please check and try again. | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
 | 2026-12-02 |  | LID-SPT-015 | Run | LI-RUN-02 / LI-RUN-03 | 삭제 | More |  | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-TMG-004 | Test Management | TI-TMG-02 / LI-TMG-02 | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-02 |  | LID-TMG-005 | Test Management | TI-TMG-02 / LI-TMG-02 | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-02 |  | LID-TMG-032 | Test Management | TI-TMG-02 / LI-TMG-02 | 삭제 | Start |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 (DB 맞춤 (제거), 화면은 Start Date/Time · End Date/Time) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-02 |  | LID-TMG-033 | Test Management | TI-TMG-02 / LI-TMG-02 | 삭제 | End |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 (DB 맞춤 (제거), 화면은 Start Date/Time · End Date/Time) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-02 |  | ref: LID-SPT-003 | Test Management | TI-TMG-02 / LI-TMG-02 | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-02 |  | ref: LID-SPT-024 | Test Management | TI-TMG-02 / LI-TMG-02 | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-02 |  | ref: LID-SPT-025 | Test Management | TI-TMG-02 / LI-TMG-02 | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-02 |  | ref: LID-SPT-026 | Test Management | TI-TMG-02 / LI-TMG-02 | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-02 |  | ref: LID-SPT-032 | Test Management | TI-TMG-02 / LI-TMG-02 | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-02 |  | ref: LID-SPT-033 | Test Management | TI-TMG-02 / LI-TMG-02 | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-02 |  | ref: LID-DAS-023 | Test Management | TI-TMG-02 / LI-TMG-02 | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-02 |  | LID-TMG-028 | Test Management | TI-TMG-02 / LI-TMG-02 | 변경 (ID 변경) | hr · min (LID-STN-173) | 00h 00m | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 (CID는 이미 있음) | Claude (서보경 작업, 정다예 이어 받음) |

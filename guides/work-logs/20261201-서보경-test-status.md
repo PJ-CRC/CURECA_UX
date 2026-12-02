@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Test Management · Test Status
 cids: [TI-TMG-02, LI-TMG-02]
@@ -26,10 +26,10 @@ started: 2026-12-01
 | 1. 시작 · 요건 정의 | 2026-12-01 | 요청자 확인 (2026-12-01) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-01 | 요청자 확인 (2026-12-01) | |
 | 3. 화면 설계 | 2026-12-01 | 기계 검사 통과 (2026-12-01) | |
-| 4. 수정 · 확인 | | | UX 확정 (2026-12-02) |
-| 5. 완료 | | | |
+| 4. 수정 · 확인 | 2026-12-02 | 통과 (2026-12-02) | UX 확정 (2026-12-02, 검토 질의 1 뒤 다시 확정 - 요청자 확인 22) · UI 확정 (2026-12-02, 고객 UI 검토에서 바뀐 것 없음 - 요청자 확인 24) |
+| 5. 완료 | 2026-12-02 | 통과 (2026-12-02) | 반영 |
 
-이어서 작업할 곳: 4단계 · UX 확정 기입함(2026-12-02, basis 적음), 요청자 확인 16 답으로 C10 더하고 화면 MD 고침 → Figma C10 글자 고치기 · 업데이트 메모(재설계 후 변경 내역: C4 · C9 · C10) 만들기가 남음, 그 뒤 절차 4 언어셋 정리. R008에서 요청자 확인 17(Running 번역 줄) · 18(UI 작업 줄 다시)을 묻고 답 기다림 (2026-12-02 정다예가 R008로 이어 받음) (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 3 · 4 / 작업 기록 "요건 목록" · "변경 확인" · "요청자 확인" · "언어셋")
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-02)
 
 ## 요청
 
@@ -42,7 +42,7 @@ started: 2026-12-01
 - 요청 상태: 최초
 - 경로 분기 기준 (근거) · 읽는 강도: 8 옮겨 다시 그림 (케이스 3) · 케이스 3 (다시 그리기)
 - 지나가는 단계: 1 → 2 → 3 → 4 → 5
-- UI 작업: 대상 아님 (2026-12-02, 정다예, UX 확정 때 확인) - 요청자 확인 16 답으로 화면 표기 글자가 바뀌어 요청자 확인 18로 다시 물음
+- UI 작업: 대상 (2026-12-02, 정다예, 요청자 확인 18) · ~~대상 아님 (2026-12-02, 정다예, UX 확정 때 확인)~~ 바뀜 (2026-12-02, 정다예, 요청자 확인 16 답(C10)으로 화면 표기 글자 Elapsed · Estimated Total · 시간 값 꼴이 바뀜)
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
@@ -224,11 +224,34 @@ started: 2026-12-01
 | C7 | 케이스 참조 LI-TMG-02/Case | TI-TMG-02/Case로 씀 | | TI-TMG-02 #1 · #3 | 반영 대기 TI-TMG-02-R01 | X (TI만) | - | 맞음 (2026-12-02) |
 | C8 | Completed 1532 | 천 단위 쉼표 (다른 수량과 같게) | 1532 → 1,532 | TI-TMG-02 · LI-TMG-02 #3-2 Batch 카드 · Case 1-1 · Case 3 · Case 4 | 뒤 단계용 확인 항목 2 (표기) | O | - | 맞음 (오타, 2026-12-01) |
 | C9 | #1 장비 통합 상태별 표시에 Initializing · Stopping · Paused 줄 없음 | Initializing = Not Initialized / Ready와 같음, Paused = Partial Running / Error와 같음, Stopping = Run Stop 시점 수치 · 상태 멈춤 줄 | | TI-TMG-02 · LI-TMG-02 #1 | Q1의 답 | O | O | 맞음 (2026-12-02) |
-| C10 | #2-1 · #3-1 Elapsed Time · Estimated Total Time, 시간 값 `7 hr 51 min` 꼴 | 언어셋 글자로 씀: Elapsed · Estimated Total, 시간 값 `07h 51m` 꼴 (Case 조각 포함) | Elapsed Time → Elapsed · Estimated Total Time → Estimated Total · 7 hr 51 min → 07h 51m · 14 hr 55 min → 14h 55m | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 · Case 1 · 2 · 3 · 4 (Case 2 값 `- min`은 요청자 확인 19 답 기다림) | 요청자 확인 16의 답 (LID-TMG-026 · 027 · 028) | O | O | 맞음 (2026-12-02) |
+| C10 | #2-1 · #3-1 Elapsed Time · Estimated Total Time, 시간 값 `7 hr 51 min` 꼴 | 언어셋 글자로 씀: Elapsed · Estimated Total, 시간 값 `07h 51m` 꼴 (Case 조각 포함), Case 2 빈 시간 값 `-` | Elapsed Time → Elapsed · Estimated Total Time → Estimated Total · 7 hr 51 min → 07h 51m · 14 hr 55 min → 14h 55m · - min → - | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 · Case 1 · 2 · 3 · 4 | 요청자 확인 16의 답 (LID-TMG-026 · 027 · 028), Case 2 빈 값은 요청자 확인 19의 답 | O | O | 맞음 (2026-12-02) |
+| C11 | #3-1 Batch 카드 항목명 Remaining Time | 언어셋 Batch별 글자로 씀: Remaining (Batch 카드 · Case 조각 포함. #2-1 전체 요약은 Remaining Time 그대로) | Remaining Time → Remaining | TI-TMG-02 · LI-TMG-02 #3-1 · Case 1 · 3 · 4 | 검토 질의 1 (LID-TMG-025) | O | O | 맞음 (2026-12-02) |
 
 ## 검토 질의
 
+| 번호 | 받은 날 | 출처 (요청자 · 고객 UX 검토 · 고객 UI 검토) | 질의 | 관련된 곳 (CID · 디스크립션 번호) | 처리 | 처리한 날 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-02 | 요청자 (정다예, R008) | #3-1 Batch 카드 항목명 Remaining Time을 언어셋 기준 Remaining(LID-TMG-025, Batch별 잔여 검사 시간)으로 고침 (요청자 확인 20 답 「화면 그대로」를 Remaining만 바꿈. Start · End는 그대로) | TI-TMG-02 · LI-TMG-02 #3-1 | 고침 (C11) | 2026-12-02 |
+
 ## 언어셋
+
+<!-- 4단계 절차 4 순서 1 ~ 4 (2026-12-02). T · L 화면 표기 글자 표가 같아 한 줄로 합침. 공통 글자 규칙(UX가이드 4장)과 다른 글자 없음 -->
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-TMG-02 · LI-TMG-02 화면 2-2 · 3-2 · 케이스 Case 1 · 2 · 3 · 4 (C3, 기존 Not tested는 DB에 없음) | LID-DAS-019 | Not Tested | O | 있음 |
+| 신규 | TI-TMG-02 · LI-TMG-02 화면 2-1 · 3-1 (C10, 기존 Elapsed Time은 DB에서 삭제된 줄뿐) | LID-TMG-026 | Elapsed | O | 있음 |
+| 신규 | TI-TMG-02 · LI-TMG-02 화면 2-1 · 3-1 (C10, 기존 Estimated Total Time은 DB에서 삭제된 줄뿐) | LID-TMG-027 | Estimated Total | O | 있음 |
+| 변경 | TI-TMG-02 · LI-TMG-02 화면 2-1 · 3-1 (C10, 시간 값 꼴). 기존 hr은 DB에 없음, min은 기준 밖(System Setting)에 있음. Case 2 `- min`은 `-`로 바뀌어(요청자 확인 19) min이 화면에 남지 않음 | LID-STN-173 | hr · min → 00h 00m | O | 있음 (LID-TMG-028) |
+| DB 맞춤 (CID 추가) | TI-TMG-02 · LI-TMG-02 | LID-SPT-003 · LID-SPT-024 · LID-SPT-025 · LID-SPT-026 · LID-SPT-032 · LID-SPT-033 · LID-TMG-004 · LID-TMG-005 | 8개 (Progress · 검사 단계 이름 5개 · Start Date/Time · End Date/Time) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-TMG-02 · LI-TMG-02 화면 1 (장비 통합 상태 값, 요청자 확인 17) | LID-DAS-023 | 1개 (Running - 장비 통합 상태 줄, 참조 시트 LID-COM-SCD-015. 화면 2-3 · 3-3 단계별 진행 Running은 LID-TMG-038 그대로) | DB 그대로 | 있음 |
+| 신규 | TI-TMG-02 · LI-TMG-02 화면 3-1 · 케이스 Case 1 · 3 · 4 (C11, 기존 Remaining Time은 화면 2-1에 남아 `신규`) | LID-TMG-025 | Remaining | O | 있음 |
+| DB 맞춤 (제거) | TI-TMG-02 · LI-TMG-02 (DB 비고: 일자 정보 · 일자 정보) | LID-TMG-032 · LID-TMG-033 | Start · End (화면은 Start Date/Time · End Date/Time 그대로 - 요청자 확인 20) | - (제거) | 있음 |
+
+- 바뀌지 않아 ID만 채울 줄(화면 MD 표): Test Status LID-TMG-022 · Ready LID-DAS-022 · Not Initialized LID-DAS-020 · Total Batches LID-TMG-023 · Remaining Time LID-TMG-024 · Processed LID-DAS-017 · Total LID-SPT-023 · STAT LID-RUN-024 · Completed LID-TMG-039 · Failed LID-DAS-018 · Batch List LID-TMG-030 · Batch ({n}) LID-TMG-031 · There are no tests in progress. LID-TMG-034, 신규 · 있음 줄의 Elapsed · Estimated Total · Not Tested도 이 화면 줄이라 ID를 채움. Running은 요청자 확인 17 답(장비 상태 줄)으로 화면 MD 표를 두 줄로 나눔: 화면 1 상태값 LID-DAS-023(다른 메뉴 Dashboard 줄, 참조 LID-COM-SCD-015 · 가동 중) · 화면 2-3 · 3-3 단계별 진행 LID-TMG-038(이 화면 줄 · 검사 중)
+- LID-TMG-001 Test Order는 LNB 글자라 보지 않음
+
+**새로 넣을 줄**: 없음 (대조가 모두 `있음`)
 
 ## 요청자 확인
 
@@ -250,9 +273,14 @@ started: 2026-12-01
 | 14 | 2026-12-01 | 2단계 · 절차 6 (단계 전환) | 3단계(화면 설계)로 넘어갈지 | 요건 1 | | 넘어감 (추천대로, 2026-12-01) |
 | 15 | 2026-12-02 | 4단계 · 절차 1 (예외, 이어 가기 순서 6) | basis_start 뒤 바뀐 `policy/equipment-states.md`(DS-0026: Stopping 완료 때 Ready가 아닌 Module이 있으면 Error, Paused에서 Stop 가능)를 이번 작업에 넣을지 (추천: 넣지 않음 - #1이 Ready · Error 표시를 이미 다루고 Q1 안의 Stopping 표시는 바뀌지 않음). POL-SMP-009 변경(DS-0033, Dashboard Orders)은 Test Status 진행률과 상관없어 해당 없음 | TI-TMG-02 · LI-TMG-02 #1 | 화면 그대로 | 넣지 않음 (2026-12-02, 정다예) |
 | 16 | 2026-12-02 | 4단계 · 절차 4 (예외, UX 확정 질문과 함께 미리 물음) | 비슷한 글자를 같은 글자로 볼지: `Elapsed Time` ↔ `Elapsed` (LID-TMG-026), `Estimated Total Time` ↔ `Estimated Total` (LID-TMG-027), `hr` · `min` ↔ `00h 00m` (LID-TMG-028). 추천 다른 글자 (Q2 답 기존대로) | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | 언어셋 정리 전이라 둔 것 없음 | 언어셋 기준으로 화면 수정 (2026-12-02, 정다예) → C10 |
-| 17 | 2026-12-02 | 4단계 · 절차 4 (예외, UX 확정 질문과 함께 미리 물음) | #1 장비 통합 상태 `Running`이 같은 글자인데 번역이 다름: 이 화면 줄 LID-TMG-038 (검체 상태 · 검사 중) ↔ 공통 LID-COM-SCD-015 (장비구동상태 · 가동 중). 추천 장비 상태 줄 | TI-TMG-02 · LI-TMG-02 #1 | 언어셋 정리 전이라 둔 것 없음 | 설명 요청 (2026-12-02) → 같은 번호로 자세히 다시 물음 (R008 Q1, 2026-12-02) |
-| 18 | 2026-12-02 | 4단계 · 절차 3 순서 3 (예외, UI 작업 줄 다시) | UI 작업 줄: 앞 답 「대상 아님」(2026-12-02)은 화면 글자가 바뀌지 않는다는 전제였고, 요청자 확인 16 답(C10)으로 화면 표기 글자가 바뀌어 표상 「대상」. 추천 대상 | 요건 1 · TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | 요건 목록 UI 작업 줄 「대상 아님」(앞 답) | |
-| 19 | 2026-12-02 | 4단계 · 절차 3 UX 확정 뒤 고칠 때 (예외) | 요청자 확인 16 답(시간 값 `00h 00m` 꼴)으로 고칠 때 Case 2(장비 미구동) Elapsed · Estimated Total 값 `- min`의 표기 (언어셋에 빈 값 꼴 없음). 추천 `-` | TI-TMG-02/Case · LI-TMG-02/Case Case 2-1 · 2-2 | Figma `- min` 그대로 | |
+| 17 | 2026-12-02 | 4단계 · 절차 4 (예외, UX 확정 질문과 함께 미리 물음) | #1 장비 통합 상태 `Running`이 같은 글자인데 번역이 다름: 이 화면 줄 LID-TMG-038 (검체 상태 · 검사 중) ↔ 공통 LID-COM-SCD-015 (장비구동상태 · 가동 중). 추천 장비 상태 줄 | TI-TMG-02 · LI-TMG-02 #1 | 언어셋 정리 전이라 둔 것 없음 | 설명 요청 (2026-12-02) → 같은 번호로 자세히 다시 물음 (R008 Q1, 2026-12-02). 「언어셋에 반영한다는 이야기인지」 되물음 → 화면은 그대로이고 언어셋 줄 · 화면 MD Language ID만 정하는 것이라 답하고 다시 물음 (2026-12-02) → 장비 상태 줄 (추천대로, 2026-12-02, 정다예) - 화면 1 Running = LID-DAS-023(참조 LID-COM-SCD-015), 화면 2-3 · 3-3 단계별 진행 Running은 LID-TMG-038 그대로 |
+| 18 | 2026-12-02 | 4단계 · 절차 3 순서 3 (예외, UI 작업 줄 다시) | UI 작업 줄: 앞 답 「대상 아님」(2026-12-02)은 화면 글자가 바뀌지 않는다는 전제였고, 요청자 확인 16 답(C10)으로 화면 표기 글자가 바뀌어 표상 「대상」. 추천 대상 | 요건 1 · TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | 요건 목록 UI 작업 줄 「대상 아님」(앞 답) | 대상 (추천대로, 2026-12-02, 정다예) |
+| 19 | 2026-12-02 | 4단계 · 절차 3 UX 확정 뒤 고칠 때 (예외) | 요청자 확인 16 답(시간 값 `00h 00m` 꼴)으로 고칠 때 Case 2(장비 미구동) Elapsed · Estimated Total 값 `- min`의 표기 (언어셋에 빈 값 꼴 없음). 추천 `-` | TI-TMG-02/Case · LI-TMG-02/Case Case 2-1 · 2-2 | Figma `- min` 그대로 | `-` (추천대로, 2026-12-02, 정다예) → C10 |
+| 20 | 2026-12-02 | 4단계 · 절차 4 (예외, 언어셋 대조) | #3-1 Batch 카드 항목명이 언어셋 이 화면 줄과 다름: 화면 `Remaining Time` · `Start Date/Time` · `End Date/Time` ↔ DB `Remaining` (LID-TMG-025, Batch별 잔여 검사 시간) · `Start` (LID-TMG-032) · `End` (LID-TMG-033). 규칙대로면 화면 그대로 · DB 맞춤 (제거)(같은 글자가 LID-TMG-024 · 004 · 005에 있음), 요청자 확인 16 답과 같게 하면 화면을 언어셋대로 고침. 추천 화면 그대로 | TI-TMG-02 · LI-TMG-02 #3-1 | 언어셋 절 DB 맞춤 (제거) 줄로 둠, 화면 그대로 | 화면 그대로 (추천대로, 2026-12-02, 정다예). Remaining만 언어셋 기준으로 고치기로 바꿈 (2026-12-02, 정다예) → 검토 질의 1 · C11 |
+| 21 | 2026-12-02 | 4단계 · 절차 4 (UI팀에 넘길 것을 보여 줌) | UI팀에 넘길 것(`templates/ui-handover.md`)을 보여 줌: 작업 범위 TI-TMG-02 / LI-TMG-02 다시 그리기 (글자만), 언어셋 4줄(신규 Not Tested · Elapsed · Estimated Total, 변경 hr · min → 00h 00m) | 요청 R008 | | 보여 줌 (2026-12-02) - UI팀 작업 · 고객 UI 검토 기다림 |
+| 22 | 2026-12-02 | 4단계 · 절차 3 UX 확정 뒤 고칠 때 (R008 Q1 · Q2) | 검토 질의 1(C11)로 고친 뒤 최종으로 UX 확정을 할지 · 기계 검사를 한 번 더 할지 (추천 UX 확정 · 하지 않음 - 글자 1개만 바뀜) | 요건 1 · TI-TMG-02 · LI-TMG-02 #3-1 | | UX 확정 · 기계 검사 하지 않음 (추천대로, 2026-12-02, 정다예) |
+| 23 | 2026-12-02 | 4단계 · 절차 3 UX 확정 뒤 고칠 때 (UI팀에 넘길 것을 다시 보여 줌) | 바뀐 화면 표기 글자만 `templates/ui-handover.md`로 보여 줌: 작업 범위 TI-TMG-02 / LI-TMG-02 다시 그리기 (글자만), 언어셋 1줄(신규 Remaining LID-TMG-025, 가장 긴 언어 DE Verbleibend) | 요청 R008 | | 보여 줌 (2026-12-02) - UI팀 작업 · 고객 UI 검토 기다림 |
+| 24 | 2026-12-02 | 4단계 · 절차 5 (UI 확정) | UI 확정 여부와 고객 UI 검토에서 바뀐 것 | 요청 R008 | | UI 확정됨 - 바뀐 것 없음 (2026-12-02, 정다예) |
 
 ## 이 작업의 논의 대상
 
@@ -261,5 +289,6 @@ started: 2026-12-01
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: 없음 (영향 화면 없음)
+- 고친 카탈로그 줄: 없음
+- 5단계 정보 업데이트 (2026-12-02, 정다예가 R008로 이어 받음): IA 해당 없음 (새 CID · 바뀐 IA 없음) · 반영 대기 LI-TMG-02-R01 ~ R05 · TI-TMG-02-R01 ~ R08 반영 완료 (closed.md로 옮김) · User Type · L-IOS Client Mode 해당 없음 (권한 · 모드 표와 같음) · 정책 해당 없음 (논의 대상 없음) · 언어셋 test-management.md 재사용 줄 7 · CID 추가 2 · 삭제 2 · ID 변경 기록 1, 화면 MD Language ID 9줄 채움 (Progress · 검사 단계 이름 5 · Start Date/Time · End Date/Time · 00h 00m) · 화면 변경 이력 1줄 (TI-TMG-02 · LI-TMG-02) · Alert / Confirm 해당 없음
