@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-02T19:25:30+09:00",
+  "reportAt": "2026-12-02T19:26:31+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
   "os": "windows",
   "version": "0.32.56",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: PENDING R010 · 강도 medium",
-  "statusAt": "2026-12-02T19:25:27+09:00",
+  "status": "idle",
+  "msg": "마지막 처리: PENDING R010 · 컨텍스트 21%",
+  "statusAt": "2026-12-02T19:26:24+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
@@ -284,9 +284,9 @@
       "at": "2026-12-02T19:21:06+09:00",
       "what": "PENDING R010 · 강도 medium",
       "resume": false,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-02T19:26:14+09:00",
+      "ok": true,
+      "sec": 306
     },
     {
       "at": "2026-12-02T19:11:09+09:00",
