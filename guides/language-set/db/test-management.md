@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 63개, 사용 59개 · 삭제 4개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 70개, 사용 64개 · 삭제 6개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -17,8 +17,8 @@
 | LID-TMG-002 |  | 사용 | 법인 검토 완료 | T/L | txt | Date | 날짜 | Datum | Data | Fecha | Data | Date |  | 필터 레이블 | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-RUN-020 | ref | 사용 | 법인 검토 완료 | T/L | txt | Order Date | 오더 날짜 | Bestelldatum | Data do Pedido | Fecha de Solicitud | Data Ordine | Date de commande |  | 일자 옵션 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-TMG-003 |  | 사용 | 법인 검토 완료 | T/L | txt | Canceled Date | 취소 일자 | Stornierungsdatum | Data de Cancelamento | Fecha de Cancelación | Data di Annullamento | Date d'annulation |  | 일자 옵션 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 |
-| LID-TMG-004 |  | 사용 | 법인 검토 완료 | T/L | txt | Start Date/Time | 시작 일시 | Startdatum/-zeit | Data/Hora de Início | Fecha/Hora de Inicio | Data/Ora di Inizio | Date/heure de début |  | 일자 옵션 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 |
-| LID-TMG-005 |  | 사용 | 법인 검토 완료 | T/L | txt | End Date/Time | 종료 일시 | Enddatum/-zeit | Data/Hora de Término | Fecha/Hora de Fin | Data/Ora di Fine | Date/heure de fin |  | 일자 옵션 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 |
+| LID-TMG-004 |  | 사용 | 법인 검토 완료 | T/L | txt | Start Date/Time | 시작 일시 | Startdatum/-zeit | Data/Hora de Início | Fecha/Hora de Inicio | Data/Ora di Inizio | Date/heure de début |  | 일자 옵션 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 / TI-TMG-02 / LI-TMG-02 |
+| LID-TMG-005 |  | 사용 | 법인 검토 완료 | T/L | txt | End Date/Time | 종료 일시 | Enddatum/-zeit | Data/Hora de Término | Fecha/Hora de Fin | Data/Ora di Fine | Date/heure de fin |  | 일자 옵션 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 / TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-006 |  | 사용 | 법인 검토 완료 | T/L | txt | Canceled | 취소됨 | Storniert | Cancelado | Cancelado | Annullato | Annulé |  | 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-TMG-008 |  | 삭제 | 법인 검토 완료 | T/L | txt | All Products |  | Alle Produkte | Todos os Produtos | Todos los Productos | Tutti i Prodotti | Tous les produits |  | All로 통일 | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-TMG-009 |  | 삭제 | 법인 검토 완료 | T/L | txt | All Sample Types |  | Alle Probentypen | Todos os Tipos de Amostra | Todos los Tipos de Muestra | Tutti i Tipi di Campione | Tous les types d'échantillon |  | All로 통일 | Test Management | TI-TMG-01 / LI-TMG-01 |
@@ -64,11 +64,18 @@
 | LID-SPT-023 | ref | 사용 | AI 번역 | T/L | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 검사 대상 항목 수량 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-030 |  | 사용 | 법인 검토 완료 | T/L | txt | Batch List | Batch 목록 | Batch-Liste | Lista de Batches | Lista de Batches | Elenco Batch | Liste des batchs |  | 영역 타이틀 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-031 |  | 사용 | 법인 검토 완료 | T/L | txt | Batch | - | - | - | - | - | - |  | 검사 수행 단위 | Test Management | TI-TMG-02 / LI-TMG-02 |
-| LID-TMG-032 |  | 사용 | 법인 검토 완료 | T/L | txt | Start | 시작 | Start | Início | Inicio | Inizio | Début |  | 일자 정보 | Test Management | TI-TMG-02 / LI-TMG-02 |
-| LID-TMG-033 |  | 사용 | 법인 검토 완료 | T/L | txt | End | 종료 | Ende | Fim | Fin | Fine | Fin |  | 일자 정보 | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-TMG-032 |  | 삭제 | 법인 검토 완료 | T/L | txt | Start | 시작 | Start | Início | Inicio | Inizio | Début |  | 일자 정보 | Test Management |  |
+| LID-TMG-033 |  | 삭제 | 법인 검토 완료 | T/L | txt | End | 종료 | Ende | Fim | Fin | Fine | Fin |  | 일자 정보 | Test Management |  |
 | LID-TMG-034 |  | 사용 | 법인 검토 완료 | T/L | txt | There are no tests in progress. | 진행 중인 검사가 없습니다. | Es sind keine Tests in Bearbeitung. | Não há testes em andamento. | No hay pruebas en curso. | Nessun test in corso. | Aucun test en cours. |  | 안내 문구 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-DAS-022 | ref | 사용 | AI 번역 | T/L | txt | Ready | 준비 완료 | Bereit | Disponivel | Listo | Pronto | Prêt | LID-COM-SCD-014 | CURECA 구동 상태 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-DAS-020 | ref | 사용 | AI 번역 | T/L | txt | Not Initialized | 초기화 필요 | Nicht initialisiert | Não Inicializado | No Inicializado | Non Inizializzato | Non initialisé | LID-COM-SCD-012 | CURECA 구동 상태 | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-SPT-003 | ref | 사용 | 법인 검토 완료 | T/L | txt | Progress | 진행률 | Fortschritt | Progresso | Progreso | Avanzamento | Progression |  | 테이블 컬럼 값 / 탭 명 | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-SPT-024 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample Preparation | - | - | - | - | - | - | LID-COM-TRM-001 | 검사 단계명 | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-SPT-025 | ref | 사용 | 법인 검토 완료 | T/L | txt | Nucleic Acid Extraction | - | - | - | - | - | - | LID-COM-TRM-002 | 검사 단계명 | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-SPT-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | PCR Setup | - | - | - | - | - | - | LID-COM-TRM-003 | 검사 단계명 | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-SPT-032 | ref | 사용 | 법인 검토 완료 | T/L | txt | Plate Sealing | - | - | - | - | - | - | LID-COM-TRM-004 | 검사 단계명 | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-SPT-033 | ref | 사용 | 법인 검토 완료 | T/L | txt | PCR | - | - | - | - | - | - | LID-COM-TRM-005 | 검사 단계명 | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-DAS-023 | ref | 사용 | AI 번역 | T/L | txt | Running | 가동 중 | Läuft | Em Execução | En Ejecución | In Esecuzione | En cours | LID-COM-SCD-015 | CURECA 구동 상태 | Test Management | TI-TMG-02 / LI-TMG-02 |
 
 ## 변경 이력
 
@@ -77,3 +84,4 @@
 | 2026-11-17 | 언어셋 v0.05 엑셀 목록 시트에서 옮겨 원본으로 만듦 | 사용자 요청 (서보경) |
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 54칸 채움(그중 공통 글자로 9칸), 번역 수정 1칸 (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
+| 2026-12-02 | 화면설계 5단계 반영: 재사용 줄 7개(LID-SPT-003 · 024 · 025 · 026 · 032 · 033 · LID-DAS-023), CID 추가 2줄(LID-TMG-004 · 005), 삭제 2줄(LID-TMG-032 · 033), ID 변경 1줄(LID-TMG-028) (`db/history.md` 항목 이력 2026-12-02 줄) | 작업 기록 20261201-서보경-test-status, Workbench R008 (정다예) |
