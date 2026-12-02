@@ -13,19 +13,6 @@
 | TI-ADS-R03 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | Not tested | Not Tested | `glossary/status-values.csv` | 대기 |
 | TI-ADS-R04 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 9 "지정된 4개의 상태값" | 장비 모듈 상태 Ready, Running, Paused, Error로 명시 (POL-EQP-001) | POL-EQP-001 | 대기 |
 | TI-ADS-R05 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 10 "사용 여부가 '사용' 상태인 Module" | Enabled인 Module (POL-EQP-009) | POL-EQP-009 | 대기 |
-| LI-DAS-R01 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 4-1 "Dashboard Info 내 [CURECA 구동 컨트롤러] 참고", "공통 UX 참고 : COMM-3-a" | 버튼 활성 조건과 동작은 POL-EQP-003 참조 | POL-EQP-003 | 작업 중 (20261130-서보경-dashboard) |
-| LI-DAS-R02 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 5-2 [Unlock] "공통 UX 참고 : COMM-3-a" | 잠금 해제 조건은 POL-EQP-008 참조. 화면 · 디스크립션 모두 [Door Control] (LI-INS-01-T #6과 같게, 2026-11-30 요청자 답) | POL-EQP-008 | 작업 중 (20261130-서보경-dashboard) |
-| LI-DAS-R03 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | 4 "CURECA 전체 구동 상태", "Cureca", "Lis" | 장비 통합 상태, CURECA, LIS | `glossary/terms.csv` | 작업 중 (20261130-서보경-dashboard) |
-| LI-DAS-R05 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | "270 rxns (3 sets)" (TI-DAS는 "3 sockets") | 270 rxns (3 sets) 그대로 (TI-DAS를 sets로 맞춤, 2026-11-30 요청자 답) | Common UX COMM-4-b | 작업 중 (20261130-서보경-dashboard) |
-| LI-DAS-R06 | Dashboard | Dashboard (LI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀, "Door control" 소문자 | High-throughput Extraction (1), 버튼은 Door Control (2026-11-30 요청자 답) | 이름 (번호) 띄어쓰기, PD-0001 | 작업 중 (20261130-서보경-dashboard) |
-| LI-DAS-R07 | Dashboard | Dashboard (LI-DAS) | 기준 자료 변경 | Dashboard Info의 "Patial Running", 화면 정보 칸 비어 있음 | Partial Running. 정책으로 옮긴 뒤 프레임은 정책 ID 참조로 바꿈 | POL-EQP-003 | 작업 중 (20261130-서보경-dashboard) |
-| TI-DAS-R01 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | Inventory Status 탭 "Empty \| Low" | Insufficient / Low (디스크립션 6과 LI-DAS는 Insufficient) | `glossary/status-values.csv` 재고 상태 | 작업 중 (20261130-서보경-dashboard) |
-| TI-DAS-R02 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "270 rxns (3 sockets)" (LI-DAS는 "3 sets") | 270 rxns (3 sets) (LI-DAS와 같게, 2026-11-30 요청자 답) | `glossary/glossary.md` 표기 규칙, Common UX COMM-4-b | 작업 중 (20261130-서보경-dashboard) |
-| TI-DAS-R03 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | 4 "CURECA 전체 구동 상태", "전체 Cureca 구동 상태 값" | 장비 통합 상태 (POL-EQP-001·002 참조) | `glossary/terms.csv` | 작업 중 (20261130-서보경-dashboard) |
-| TI-DAS-R04 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Cureca", "Lis" | CURECA, LIS | `glossary/terms.csv` | 작업 중 (20261130-서보경-dashboard) |
-| TI-DAS-R06 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Dashboard Info 페이지"를 참고하라고만 적음 | 정의는 정책 ID로 참조 (Today’s Orders 집계 기준은 SMP·TST 정책, 노출 조건은 INV 정책을 쓸 때 옮김) | 헌법 3조 | 작업 중 (20261130-서보경-dashboard) |
-| TI-DAS-R07 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀: High-throughput Extraction(1), PCR Setup(1) | High-throughput Extraction (1) | 이름 (번호) 띄어쓰기 | 작업 중 (20261130-서보경-dashboard) |
-| TI-DAS-R08 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Event 툴팁 예시 "ER-0112, 유닛의 상태를 확인해주세요." (한국어) | 영어 화면 문구로: [High-throughput Extraction (3)] / E0001, Plate Gripper Failure. (LI-DAS와 같게, 2026-11-30 요청자 답) | `old-rules/language-set.md` | 작업 중 (20261130-서보경-dashboard) |
 | LI-INF-01-P-R01 | Information | Release Notes Popup (LI-INF-01-P) | 기준 자료 변경 | 경로 "Information > Installation information Popup" | Information > Program Info > Release Notes | `ia/ia-screens.csv` | 대기 |
 | LI-INF-01-P-R02 | Information | Release Notes Popup (LI-INF-01-P) | 점검 발견 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 화면 글자 | 대기 |
 | LI-INF-02-P-R01 | Information | Installation information Popup (LI-INF-02-P) | 기준 자료 변경 | 화면 정보 CID "LI-INF-01-P" | LI-INF-02-P | Figma 프레임 이름, `ia/ia-screens.csv` | 대기 |
@@ -66,6 +53,8 @@
 | TI-INF-R03 | Information | Information (TI-INF) | 점검 발견 | 0 진입 방법 "LNB의 ‘Information’" | Information 아래에 Run Report, Program Info, User Manual이 있으므로 "LNB의 Information > Program Info" | 화면 글자 (LNB) | 대기 |
 | TI-INF-R04 | Information | Information (TI-INF) | 기준 자료 변경 | 버튼 "Release Notes", IA "Release Note" | 하나로 통일 | `ia/ia-screens.csv` | 대기 |
 | TI-INF-R05 | Information | Information (TI-INF) | 기준 자료 변경 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
+| LI-INS-01-T-R06 | Instruments | Overview Tab (LI-INS-01-T) | 논의 결정 | 4-1 Event Tooltip "표시 기준 : Open 상태 Event 중 최신 1건 노출" | 디스크립션에 넣음: 표시 기준 : Open 상태 Event 중 Error Level의 최신 1건을 우선 노출(Error가 없으면 Warning의 최신 1건), 아이콘도 그 Event의 Level로 표현 | DS-0032 (원인 TI-DAS · LI-DAS), POL-EVT-001 규칙 6, 짝 TI-INS-01-T-R07 | 대기 |
+| TI-INS-01-T-R07 | Instruments | Overview Tab (TI-INS-01-T) | 논의 결정 | 4-1 Event Tooltip "표시 기준 : Open 상태 Event 중 최신 1건 노출" | 디스크립션에 넣음: 표시 기준 : Open 상태 Event 중 Error Level의 최신 1건을 우선 노출(Error가 없으면 Warning의 최신 1건), 아이콘도 그 Event의 Level로 표현 | DS-0032 (원인 TI-DAS · LI-DAS), POL-EVT-001 규칙 6, 짝 LI-INS-01-T-R06 | 대기 |
 | LI-IVT-01-T-R01 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 화면 카드 "Comsumable" | Consumable | `glossary/terms.csv` | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-01-T-R02 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 1-1·1-5 "Empty 및 Insufficient" (화면 카드는 Insufficient, Low) | TI-IVT-01-T 반영 대기 목록 2와 같음 (Empty → Insufficient) | `glossary/status-values.csv 재고 상태`, POL-INV-003 규칙 7 | 작업 중 (20261130-최고관리자-inventory) |
 | LI-IVT-01-T-R03 | Inventory | Inventory Summary (LI-IVT-01-T) | 기준 자료 변경 | 1 "'Docking' 상태" | Docked | `glossary/status-values.csv` | 작업 중 (20261130-최고관리자-inventory) |
