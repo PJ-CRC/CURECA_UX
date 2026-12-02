@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261202-214130",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T21:41:30+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Protocol Setting_tobe(작업중)",
+  "frame": "TI-STN-03-02-02-V 외 1개",
+  "nodeId": "4675:2176",
+  "type": "",
+  "text": "표 칸 정렬을 Align=Center로 옮김",
+  "note": "TI-STN-03-02-02-V · LI-STN-03-02-02: 칸 정렬로 가운데에 두었던 Table/Cell 96곳을 Align=Center로 바꿈. 보이는 모양은 같음.",
+  "shot": ""
+}
