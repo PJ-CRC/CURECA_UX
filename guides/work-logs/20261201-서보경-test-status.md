@@ -225,6 +225,7 @@ started: 2026-12-01
 | C8 | Completed 1532 | 천 단위 쉼표 (다른 수량과 같게) | 1532 → 1,532 | TI-TMG-02 · LI-TMG-02 #3-2 Batch 카드 · Case 1-1 · Case 3 · Case 4 | 뒤 단계용 확인 항목 2 (표기) | O | - | 맞음 (오타, 2026-12-01) |
 | C9 | #1 장비 통합 상태별 표시에 Initializing · Stopping · Paused 줄 없음 | Initializing = Not Initialized / Ready와 같음, Paused = Partial Running / Error와 같음, Stopping = Run Stop 시점 수치 · 상태 멈춤 줄 | | TI-TMG-02 · LI-TMG-02 #1 | Q1의 답 | O | O | 맞음 (2026-12-02) |
 | C10 | #2-1 · #3-1 Elapsed Time · Estimated Total Time, 시간 값 `7 hr 51 min` 꼴 | 언어셋 글자로 씀: Elapsed · Estimated Total, 시간 값 `07h 51m` 꼴 (Case 조각 포함), Case 2 빈 시간 값 `-` | Elapsed Time → Elapsed · Estimated Total Time → Estimated Total · 7 hr 51 min → 07h 51m · 14 hr 55 min → 14h 55m · - min → - | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 · Case 1 · 2 · 3 · 4 | 요청자 확인 16의 답 (LID-TMG-026 · 027 · 028), Case 2 빈 값은 요청자 확인 19의 답 | O | O | 맞음 (2026-12-02) |
+| C11 | #3-1 Batch 카드 항목명 Remaining Time | 언어셋 Batch별 글자로 씀: Remaining (Batch 카드 · Case 조각 포함. #2-1 전체 요약은 Remaining Time 그대로) | Remaining Time → Remaining | TI-TMG-02 · LI-TMG-02 #3-1 · Case 1 · 3 · 4 | 검토 질의 1 (LID-TMG-025) | O | O | 맞음 (2026-12-02) |
 
 ## 검토 질의
 
