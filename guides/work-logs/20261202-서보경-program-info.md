@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4710-30361 (작업방 `Program Info_tobe(작업중)` 페이지)
 test: false
 basis_start: 2026-12-02 11:11 · history 4e0011637
-basis:
+basis: 2026-12-02 19:47 · history ce813e50c
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-02 19:20
+  policy: CURECA 정책서 @2026-12-02 10:53
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-12-02 19:46
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 19:42
 started: 2026-12-02
 ---
 # 작업 기록: Program Info 메뉴를 asis에서 tobe로 옮겨 다시 그림 (케이스 3)
@@ -265,10 +265,10 @@ started: 2026-12-02
 | 4 | 2026-12-02 | 1단계 · 절차 5 (질문 6 다시, R008 Q6) | Installation information #4 Data reset(「최초 설치 시, 데이터 초기화 여부에 Y/N 선택한 정보 표기」)의 기준 시점: 최초 설치 / 최신 설치 · 업데이트 / 이번엔 안 함 - 항목 설명을 붙여 다시 물음 | TI-INF-02-P-R03, TI-INF-02-P · LI-INF-02-P #4 | | 1 · 2 일시 · 버전은 최신 설치 버전 기준, 4 Data reset은 최초 설치 때 선택한 내역 → 지금 디스크립션 그대로, TI-INF-02-P-R03 제외 (2026-12-02) |
 | 5 | 2026-12-02 | 1단계 · 절차 5 (질문 7 다시, R008 Q10) | 「고칠 곳 있음」의 고칠 곳이 Q6뿐인지, 다른 곳이 있는지 | 요건 1 | | Q6만 → 요건 목록 · 흐름 그대로 진행 (2026-12-02) |
 | 6 | 2026-12-02 | 3단계 · 예외 | Common UX `Navigation/LNB` `System=L-IOS, 열린 메뉴=Information` 변형에 IA(L-IOS Information 아래 Program Info만)에 없는 하위 메뉴 `Sub menu`가 있음 - 변형을 고칠지(공통 3-2 LNB: 화면에서 고치지 않고 Common UX 변형을 고침, 작업 페이지 밖이라 Claude는 못 고침) | LI-INF LNB | 화면에서 Program Info만 Selected = On, Sub menu는 Off로 둠 | 지금대로 둠 - Common UX 변형은 고치지 않고, 화면은 Program Info만 Selected = On · Sub menu Off 그대로 (R008 Q11, 2026-12-02) |
-| 7 | 2026-12-02 | 4단계 · 절차 3 (UX 확정, R008 Q1) | 사용자 확인 목록과 질의가 모두 풀렸으니 최종으로 UX 확정을 할지 (기계 검사 한 번 더는 절차 1 기계 검사 뒤 고친 화면이 없어 묻지 않음) | 요건 1 · 6개 화면 | | 답 없음 - 검토 질의 2로 화면을 고쳐 다시 물음 (R008 Q1, 2026-12-02) |
+| 7 | 2026-12-02 | 4단계 · 절차 3 (UX 확정, R008 Q1) | 사용자 확인 목록과 질의가 모두 풀렸으니 최종으로 UX 확정을 할지 (기계 검사 한 번 더는 절차 1 기계 검사 뒤 고친 화면이 없어 묻지 않음) | 요건 1 · 6개 화면 | | 답 없음 - 검토 질의 2로 화면을 고쳐 다시 물음 → 「밑에거 다하고 확정」 - Q4 · Q5 반영 뒤 UX 확정 (R008 Q1, 2026-12-02) |
 | 8 | 2026-12-02 | 4단계 · 절차 3 순서 3 (UI 작업 줄, R008 Q2) | 요건 1 UI 작업 줄: 대상 (추천 - 화면 표기 글자 바뀜: 화면 제목 Information → Program Info, Installation information → Installation Information, Data reset → Data Reset) / 대상 아님. Ver은 케이스 3이라 묻지 않음 | 요건 1 · TI-INF · LI-INF 화면 제목 · #4, TI-INF-02-P · LI-INF-02-P 제목 · #4 | | 대상 아님 (2026-12-02) - UX 확정 때 요건 목록 UI 작업 줄에 적음 |
 | 9 | 2026-12-02 | 4단계 · 예외 (절차 4 언어셋 대조를 미리 찾음, R008 Q3) | #5 Program Purpose 본문이 화면은 한 덩어리 글, 언어셋은 같은 글 3줄(LID-INF-005 · 006 · 007, 법인 검토 완료): 3줄로 나눔 (추천) / 한 줄로 합침 | TI-INF · LI-INF #5 · LID-INF-005 · 006 · 007 | 화면 MD 화면 표기 글자 표에 한 줄 그대로, Language ID 비움 | 「어떤 단어인지 확인해 줘」 → 화면 글과 언어셋 3줄을 나란히 두고 다시 물음 (R008 Q3, 2026-12-02) |
-| 10 | 2026-12-02 | 4단계 · 절차 3 순서 2 (기계 검사 한 번 더, R008 Q4) | UX 확정이면 기계 검사를 한 번 더 할지 - 절차 1 기계 검사 뒤 TI-INF · LI-INF #2를 고침(검토 질의 2) | TI-INF · LI-INF | | |
+| 10 | 2026-12-02 | 4단계 · 절차 3 순서 2 (기계 검사 한 번 더, R008 Q4) | UX 확정이면 기계 검사를 한 번 더 할지 - 절차 1 기계 검사 뒤 TI-INF · LI-INF #2를 고침(검토 질의 2) | TI-INF · LI-INF | | 검토함 → TI-INF · LI-INF 기계 검사 통과 (3 · 6 · 11 · 19 · 20 · 22, 2026-12-02) |
 | 11 | 2026-12-02 | 4단계 · 예외 (절차 4 언어셋 대조를 미리 찾음, R008 Q5) | #5 Program Purpose 제목 · 부제가 화면은 마침표 없음, 언어셋은 마침표 있음(LID-INF-003 · 004, 법인 검토 완료). 공통 글자 규칙에 이 종류의 마침표 규칙 없음 | TI-INF · LI-INF #5 · LID-INF-003 · 004 | 화면 그대로(마침표 없음), Language ID 비움 | DB 글자로 - 화면 제목 · 부제 끝에 마침표 더함 (→ C15, R008 Q5, 2026-12-02) |
 
 ## 이 작업의 논의 대상
