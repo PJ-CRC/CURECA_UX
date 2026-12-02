@@ -42,7 +42,7 @@ started: 2026-12-01
 - 요청 상태: 최초
 - 경로 분기 기준 (근거) · 읽는 강도: 8 옮겨 다시 그림 (케이스 3) · 케이스 3 (다시 그리기)
 - 지나가는 단계: 1 → 2 → 3 → 4 → 5
-- UI 작업: 대상 아님 (2026-12-02, 정다예, UX 확정 때 확인) - 요청자 확인 16 답으로 화면 표기 글자가 바뀌어 요청자 확인 18로 다시 물음
+- UI 작업: 대상 (2026-12-02, 정다예, 요청자 확인 18) · ~~대상 아님 (2026-12-02, 정다예, UX 확정 때 확인)~~ 바뀜 (2026-12-02, 정다예, 요청자 확인 16 답(C10)으로 화면 표기 글자 Elapsed · Estimated Total · 시간 값 꼴이 바뀜)
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
@@ -224,7 +224,7 @@ started: 2026-12-01
 | C7 | 케이스 참조 LI-TMG-02/Case | TI-TMG-02/Case로 씀 | | TI-TMG-02 #1 · #3 | 반영 대기 TI-TMG-02-R01 | X (TI만) | - | 맞음 (2026-12-02) |
 | C8 | Completed 1532 | 천 단위 쉼표 (다른 수량과 같게) | 1532 → 1,532 | TI-TMG-02 · LI-TMG-02 #3-2 Batch 카드 · Case 1-1 · Case 3 · Case 4 | 뒤 단계용 확인 항목 2 (표기) | O | - | 맞음 (오타, 2026-12-01) |
 | C9 | #1 장비 통합 상태별 표시에 Initializing · Stopping · Paused 줄 없음 | Initializing = Not Initialized / Ready와 같음, Paused = Partial Running / Error와 같음, Stopping = Run Stop 시점 수치 · 상태 멈춤 줄 | | TI-TMG-02 · LI-TMG-02 #1 | Q1의 답 | O | O | 맞음 (2026-12-02) |
-| C10 | #2-1 · #3-1 Elapsed Time · Estimated Total Time, 시간 값 `7 hr 51 min` 꼴 | 언어셋 글자로 씀: Elapsed · Estimated Total, 시간 값 `07h 51m` 꼴 (Case 조각 포함) | Elapsed Time → Elapsed · Estimated Total Time → Estimated Total · 7 hr 51 min → 07h 51m · 14 hr 55 min → 14h 55m | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 · Case 1 · 2 · 3 · 4 (Case 2 값 `- min`은 요청자 확인 19 답 기다림) | 요청자 확인 16의 답 (LID-TMG-026 · 027 · 028) | O | O | 맞음 (2026-12-02) |
+| C10 | #2-1 · #3-1 Elapsed Time · Estimated Total Time, 시간 값 `7 hr 51 min` 꼴 | 언어셋 글자로 씀: Elapsed · Estimated Total, 시간 값 `07h 51m` 꼴 (Case 조각 포함), Case 2 빈 시간 값 `-` | Elapsed Time → Elapsed · Estimated Total Time → Estimated Total · 7 hr 51 min → 07h 51m · 14 hr 55 min → 14h 55m · - min → - | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 · Case 1 · 2 · 3 · 4 | 요청자 확인 16의 답 (LID-TMG-026 · 027 · 028), Case 2 빈 값은 요청자 확인 19의 답 | O | O | 맞음 (2026-12-02) |
 
 ## 검토 질의
 
@@ -237,7 +237,7 @@ started: 2026-12-01
 | 신규 | TI-TMG-02 · LI-TMG-02 화면 2-2 · 3-2 · 케이스 Case 1 · 2 · 3 · 4 (C3, 기존 Not tested는 DB에 없음) | LID-DAS-019 | Not Tested | O | 있음 |
 | 신규 | TI-TMG-02 · LI-TMG-02 화면 2-1 · 3-1 (C10, 기존 Elapsed Time은 DB에서 삭제된 줄뿐) | LID-TMG-026 | Elapsed | O | 있음 |
 | 신규 | TI-TMG-02 · LI-TMG-02 화면 2-1 · 3-1 (C10, 기존 Estimated Total Time은 DB에서 삭제된 줄뿐) | LID-TMG-027 | Estimated Total | O | 있음 |
-| 변경 | TI-TMG-02 · LI-TMG-02 화면 2-1 · 3-1 (C10, 시간 값 꼴). 기존 hr은 DB에 없음, min은 기준 밖(System Setting)에 있음. Case 2 `- min`이 남으면(요청자 확인 19) `신규`로 바뀜 | LID-STN-173 | hr · min → 00h 00m | O | 있음 (LID-TMG-028) |
+| 변경 | TI-TMG-02 · LI-TMG-02 화면 2-1 · 3-1 (C10, 시간 값 꼴). 기존 hr은 DB에 없음, min은 기준 밖(System Setting)에 있음. Case 2 `- min`은 `-`로 바뀌어(요청자 확인 19) min이 화면에 남지 않음 | LID-STN-173 | hr · min → 00h 00m | O | 있음 (LID-TMG-028) |
 | DB 맞춤 (CID 추가) | TI-TMG-02 · LI-TMG-02 | LID-SPT-003 · LID-SPT-024 · LID-SPT-025 · LID-SPT-026 · LID-SPT-032 · LID-SPT-033 · LID-TMG-004 · LID-TMG-005 | 8개 (Progress · 검사 단계 이름 5개 · Start Date/Time · End Date/Time) | DB 그대로 | 있음 |
 | DB 맞춤 (제거) | TI-TMG-02 · LI-TMG-02 (DB 비고: Batch별 잔여 검사 시간 · 일자 정보 · 일자 정보) | LID-TMG-025 · LID-TMG-032 · LID-TMG-033 | Remaining · Start · End (화면은 Remaining Time · Start Date/Time · End Date/Time - 요청자 확인 20 답 기다림) | - (제거) | 있음 |
 
