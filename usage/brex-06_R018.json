@@ -4,7 +4,7 @@
   "reqId": "R018",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-02T11:03:09+09:00",
+  "at": "2026-12-02T11:05:32+09:00",
   "from": "2026-12-02T10:59:17+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -16,13 +16,13 @@
   "nodeId": "",
   "text": "디스크립션 한 번 체크 더 해줘봐",
   "models": {
-    "claude-opus-5-5": 31
+    "claude-opus-5-5": 33
   },
-  "calls": 31,
-  "input": 59,
-  "cacheWrite": 126150,
-  "cacheRead": 3067043,
-  "output": 22298,
-  "total": 3215550,
-  "usd": 2.0688
+  "calls": 33,
+  "input": 65,
+  "cacheWrite": 131174,
+  "cacheRead": 3361819,
+  "output": 24807,
+  "total": 3517865,
+  "usd": 2.2182
 }
