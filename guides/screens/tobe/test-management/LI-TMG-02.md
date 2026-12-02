@@ -208,29 +208,29 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Test Status | 화면 제목 | |
+| Test Status | 화면 제목 | LID-TMG-022 |
 | Running | 화면 1 (상태값) · 화면 2-3 · 3-3 | |
-| Ready | 케이스 Case 2-1 · Case 4 (상태값) | |
-| Not Initialized | 케이스 Case 2-2 (상태값) | |
-| Total Batches | 화면 2-1 | |
-| Remaining Time | 화면 2-1 · 3-1 | |
-| Elapsed | 화면 2-1 · 3-1 | |
-| Estimated Total | 화면 2-1 · 3-1 | |
+| Ready | 케이스 Case 2-1 · Case 4 (상태값) | LID-DAS-022 |
+| Not Initialized | 케이스 Case 2-2 (상태값) | LID-DAS-020 |
+| Total Batches | 화면 2-1 | LID-TMG-023 |
+| Remaining Time | 화면 2-1 · 3-1 | LID-TMG-024 |
+| Elapsed | 화면 2-1 · 3-1 | LID-TMG-026 |
+| Estimated Total | 화면 2-1 · 3-1 | LID-TMG-027 |
 | Progress | 화면 2-1 · 2-2 · 3-1 · 3-2 | |
-| Processed | 화면 2-2 · 3-2 | |
-| Total | 화면 2-2 · 3-2 | |
-| STAT | 화면 2-2 · 3-2 | |
-| Completed | 화면 2-2 · 2-3 · 3-2 · 3-3 | |
-| Failed | 화면 2-2 · 2-3 · 3-2 · 3-3 | |
-| Not Tested | 화면 2-2 · 3-2 · 케이스 Case 1 · 2 · 3 · 4 | |
+| Processed | 화면 2-2 · 3-2 | LID-DAS-017 |
+| Total | 화면 2-2 · 3-2 | LID-SPT-023 |
+| STAT | 화면 2-2 · 3-2 | LID-RUN-024 |
+| Completed | 화면 2-2 · 2-3 · 3-2 · 3-3 | LID-TMG-039 |
+| Failed | 화면 2-2 · 2-3 · 3-2 · 3-3 | LID-DAS-018 |
+| Not Tested | 화면 2-2 · 3-2 · 케이스 Case 1 · 2 · 3 · 4 | LID-DAS-019 |
 | Sample Preparation | 화면 2-3 · 3-3 | |
 | Nucleic Acid Extraction | 화면 2-3 · 3-3 | |
 | PCR Setup | 화면 2-3 · 3-3 | |
 | Plate Sealing | 화면 2-3 · 3-3 | |
 | PCR | 화면 2-3 · 3-3 | |
-| Batch List | 화면 3 | |
+| Batch List | 화면 3 | LID-TMG-030 |
 | Start Date/Time | 화면 3-1 | |
 | End Date/Time | 화면 3-1 | |
 | 00h 00m | 화면 2-1 · 3-1 (시간 값 꼴) | |
-| Batch ({n}) | 케이스 Case 3 (n = 1 ~ 5) | |
-| There are no tests in progress. | 케이스 Case 2 | |
+| Batch ({n}) | 케이스 Case 3 (n = 1 ~ 5) | LID-TMG-031 |
+| There are no tests in progress. | 케이스 Case 2 | LID-TMG-034 |
