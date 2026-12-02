@@ -23,13 +23,13 @@ started: 2026-12-02
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-12-02 | 요청자 확인 (2026-12-02) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5번 요건 목록 확인 질문(요청자 확인 1 ~ 4) 보냄, 답 기다림 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "요청자 확인" · "대상 화면의 반영 대기 항목")
+이어서 작업할 곳: 2단계 · 처음부터
 
 ## 요청
 
@@ -88,22 +88,92 @@ started: 2026-12-02
 | 2 | 1. 기능 정의가 안 된 요소: [Verify] 성공 문구(`User ID and Password verified successfully.`)가 User ID · Password를 다시 바꾸면 사라지는지, 처음 들어왔을 때 보이는지가 없음 | TI-STN-06 #3-1 | 3단계 질문 대기 | |
 | 3 | 1. 기능 정의가 안 된 요소: Authentication Status가 Disable일 때 User ID · Password 칸이 비활성인지 없음 (케이스는 Use SMTP Feature Disable일 때 Password · Verify만 `Disabled 상태`) | TI-STN-06 #3 · Case 1 (Disable) | 3단계 질문 대기 | |
 | 4 | 2. Alert · Confirm 보완 필요 지점: 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 나갈 때 묻는지 없음 | TI-STN-06 #5 | 2단계 | |
+| 7 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: TI-STN-06-R03 Port Number 입력 조건 (요청자 확인 3 "반영") | TI-STN-06 #2 | 2단계 | |
+| 8 | 3. 이번에 넣기로 한 항목: TI-STN-06-R02 Use SMTP Feature를 Disable로 바꿨을 때 저장 방식 (PD-0002 팀 논의, 요청자 확인 2 "3단계 질문 대기") | TI-STN-06 #1 · #5 | 3단계 질문 대기 | |
 | 5 | 5. 대상 화면에서 찾은 고칠 점: 케이스 프레임 맨 위 항목 이름 `Use SMTP Settings` → `Use SMTP Feature` (기획 화면 · 디스크립션 1과 다름) | TI-STN-06/Case Case 1 (Disable) | 3단계 | |
+| 9 | 3. 이번에 넣기로 한 항목: TI-STN-06-R01 SMTP Server 예시 값을 무엇으로 바꿀지 (요청자 확인 1 "3단계에서 질문할 수 있게", 안: `smtp.example.com` / `192.168.0.100` / 바꾸지 않음) | TI-STN-06 #2 | 3단계 질문 대기 | |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: 원본 케이스 프레임에 `Case 1.`이 두 번 있음 (SMTP 계정 불일치 · SMTP 사용 여부 Disable). 번호를 어떻게 둘지는 3단계 케이스 3 규칙대로 | TI-STN-06/Case | 3단계 | |
 
 ## 대상 화면의 반영 대기 항목
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 화면 예시 값 (화면) | SMTP Setting (TI-STN-06) | TI-STN-06-R01 | SMTP Server 예시 값이 파일 경로("\\192.168.0.100\data\csv") | 서버 주소 예시로 (예: smtp.example.com) | |
-| 2 Disable 저장 방식 (PD-0002, POL-SYS-003 규칙 4) | SMTP Setting (TI-STN-06) | TI-STN-06-R02 | 5 Use SMTP Feature를 Enable에서 Disable로 바꿔 저장하는 경우 [Save]가 비활성화되어 끌 수 없음 | 팀 논의 후 정함 | |
-| 3 무엇으로 바꿀지 아직 정해지지 않은 항목 (헌법 8조) | SMTP Setting (TI-STN-06) | TI-STN-06-R03 | 2 "입력 조건 없음" (Port Number 형식) | 숫자만 등 조건 확인 | |
+| 1 화면 예시 값 (화면) | SMTP Setting (TI-STN-06) | TI-STN-06-R01 | SMTP Server 예시 값이 파일 경로("\\192.168.0.100\data\csv") | 서버 주소 예시로 (예: smtp.example.com) | 반영 (2026-12-02, 요청자 확인 1: 3단계 질문 대기로 그림) |
+| 2 Disable 저장 방식 (PD-0002, POL-SYS-003 규칙 4) | SMTP Setting (TI-STN-06) | TI-STN-06-R02 | 5 Use SMTP Feature를 Enable에서 Disable로 바꿔 저장하는 경우 [Save]가 비활성화되어 끌 수 없음 | 팀 논의 후 정함 | 반영 (2026-12-02, 요청자 확인 2: 3단계 질문 대기로 그림) |
+| 3 무엇으로 바꿀지 아직 정해지지 않은 항목 (헌법 8조) | SMTP Setting (TI-STN-06) | TI-STN-06-R03 | 2 "입력 조건 없음" (Port Number 형식) | 숫자만 등 조건 확인 | 반영 (2026-12-02, 요청자 확인 3) |
 
 - 묶음 1 · 2는 "변경 후"에 바뀔 글 · 동작이 정해져 있지 않아 항목으로 꺼내 안을 붙여 물음(요청자 확인 1 · 2)
 - 묶음 3(`대기 (확인 필요)`)은 정책 · 기준데이터로 풀릴 수 있어, "반영"이면 2단계로 넘김(요청자 확인 3)
 
 ## 근거
 <!-- 2단계. 틀은 flow/2-evidence.md "작업 기록에 쓰는 것"의 "근거 틀" -->
+
+- 요건 1 읽는 강도: 케이스 3 (다시 그리기). 정책 찾는 길 ① ~ ⑤: ① 정책 `cids`에 TI-STN-06 → POL-SYS-003 / ② asis 머리말 `policies` 비어 있음 / ③ 본문 · 반영 대기 줄 → POL-SYS-003 · POL-ACC-002 · PD-0002 / ④ POL-SYS-003이 가리킴 → POL-ACC-002, `policy/permission-matrix.csv` / ⑤ 화면에 Module 없음
+- 논의 대상: `discussions/`에 POL-SYS-003 · POL-ACC-002 · TI-STN-06이 걸린 항목 없음. 옛 협의 대기 `old-pending/PD-0002.md`(상태 대기, 결과 없음)만 걸림(정해지지 않았는지 확인용으로 읽음)
+- asis 화면 MD에 `basis` 없음 → basis 뒤 바뀐 정책 확인 해당 없음
+- L-IOS Client Mode: T-IOS 단독 화면이라 `client-mode-matrix.csv` 해당 없음
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-SYS-003 SMTP 연동 | 정책 `cids`에 TI-STN-06이 있음 | O | SMTP Setting (TI-STN-06) 0 · 1 · 3 · 3-1 · 4 · 5 | 정의: "계정 생성·정보 수정 때 안내 메일을 보내기 위한 메일 서버 연동 설정 (T-IOS 전용)" / 규칙 1: "Use SMTP Feature의 기본값은 Disable임. Disable이면 안내 메일을 보내지 않음" / 규칙 2: "Authentication Status의 기본값은 Disable이며, Enable일 때 User ID와 Password를 [Verify]로 확인함" / 규칙 3: "Security Method는 None, STARTTLS, SSL/TLS 중 하나이며 기본값은 None임" / 규칙 4: "Use SMTP Feature가 Enable이고 바뀐 값이 있을 때 [Save]가 활성화됨. 인증이 맞지 않으면 저장할 수 없음. Disable로 바꿨을 때의 저장 방식은 팀 논의 중 (PD-0002)" / 규칙 5: "설정은 User Type이 Service 또는 Admin일 때 바꿀 수 있음" |
+| 1 | 정책 | POL-ACC-002 계정 생성 | POL-SYS-003 규칙 1이 가리킴, asis 화면 MD "관련 정책" | O | SMTP Setting (TI-STN-06) 0 정의 | 규칙 7: "SMTP가 연동되어 있고 Email을 입력했으면 임시 비밀번호를 그 이메일로 보냄. SMTP가 연동되지 않았거나 Email이 없거나 메일 전송에 실패하면 다른 안내를 보여 줌" |
+| 1 | 정책 | POL-SYS-002 | Alert 카탈로그 Confirm_016을 쓰는 같은 Setting 메뉴 정책 (뒤 단계용 확인 항목 4를 찾다 읽음) | - | | (TI-STN-06에 걸린 정책이 아님. Q2 질문의 참고로만 씀: 규칙 5 "고친 내용은 [Save]를 눌러야 반영되며, 저장하지 않고 화면을 떠나면 Confirm_016을 보여 줌") |
+| 1 | 기준데이터 | `policy/permission-matrix.csv` Setting · SMTP Setting · All 줄 | POL-SYS-003 `data`, IA Lv.2 SMTP Setting | O | SMTP Setting (TI-STN-06) 0 User Type | Service O · Admin O · User X, 제품 제한 "T-IOS만" (2026-10-30 결정, 확정). asis `user_type: [Service, Admin]`과 같음 |
+| 1 | Alert | Confirm_010 (`alert/alert-catalog.csv`) | 디스크립션 5 · POL-SYS-003 `alerts`, 사용 화면에 TI-STN-06 있음 | O | SMTP Setting (TI-STN-06) 5 [Save] | Confirm · Progress, "Would you like to save?", OK / Close. "OK 선택 시 → 데이터 저장 & Alert_017 노출 / Close 선택 시 → 해당 Alert 닫힘" |
+| 1 | Alert | Alert_017 (`alert/alert-catalog.csv`) | Confirm_010 버튼 동작이 가리킴 | O | SMTP Setting (TI-STN-06) 5 [Save] → Confirm_010 OK 뒤 | Alert · Done, "The save is complete.", OK. "OK 선택 시 → 해당 Alert 닫힘" (사용 화면 칸에 TI-STN-06이 없음 → 5단계 카탈로그 정리 때 더함) |
+| 1 | Alert | Confirm_016 (`alert/alert-catalog.csv`) | 뒤 단계용 확인 항목 4 (저장하지 않고 메뉴 이탈) | O | SMTP Setting (TI-STN-06) Q2 답이 "넣음"이면 | Confirm · Warning, 발생 조건 "수정한 내역을 저장하지 않고 메뉴를 이탈할 경우", "Leave without saving?" / "If you leave this page, your changes will be lost.", Leave / Cancel. "Leave 선택 시 → 클릭한 메뉴로 이동 / Cancel 선택 시 → 해당 Alert 닫힘" |
+| 1 | 논의 대상 | PD-0002 (`old-pending/PD-0002.md`, 대기) | 반영 대기 TI-STN-06-R02 · POL-SYS-003 규칙 4 | O | SMTP Setting (TI-STN-06) 1 · 5 | 정해지지 않음 → Q1. 안 (가) "Disable로 바꾸는 순간 자동 저장해 SMTP를 끔" / (나) "Disable로 바꾼 것도 변경으로 보고 [Save]를 활성화해 저장" |
+| 1 | Common UX | COMM-5-t Type 1 Box Input | 정책 · 기준데이터가 없는 입력 칸 (SMTP Server · Port Number · User ID) | O | SMTP Setting (TI-STN-06) 2 · 3 | 조건: "필요 시 글자 수 제한 표기(byte)와 함께 사용, Max 값은 SB 정의" · "오류 메시지는 SB 정의" · "검증이 필요한 필드는 검증 완료 후 다시 선택 시 입력값 초기화 가능(화면별 SB 정의)" / 동작: 입력 필드 "선택 시 Focused, 입력 시 Typing, 입력 후 다른 곳 선택 시 Complete", 지우기 버튼 "선택 시 입력값 삭제" |
+| 1 | Common UX | COMM-5-t Password Input | 정책 · 기준데이터가 없는 Password 칸 (뒤 단계용 확인 항목 1) | O | SMTP Setting (TI-STN-06) 3 Password | 조건: "입력값은 마스킹(●) 처리, 보기 버튼과 함께 사용" · "보기 버튼은 상시 노출" · "글자 수 Max 값은 SB 정의" / 동작: 보기 버튼 "선택 시 입력값 표시 · 다시 선택 시 마스킹" |
+| 1 | Common UX | COMM-5-w Type 1 Input Validation | Port Number 입력 조건 (반영 대기 R03) | O | SMTP Setting (TI-STN-06) 2 Port Number | 조건: "검사 항목: 미입력, 숫자/문자 구분, 입력 형식" · "오류 시 Error 상태 표시(필수) + 오류 메시지 노출(선택)" |
+| 1 | Common UX | COMM-5-w Type 2 API Validation | [Verify] 결과 안내 (정책에 표시 방식 없음) | O | SMTP Setting (TI-STN-06) 3-1 [Verify] | 조건: "결과 성공: 완료 토스트 메시지 노출 (COMM-5-u Toast)" · "결과 오류: Alert, Confirm 등 오류에 따른 결과 메시지 노출 (COMM-5-m Popup)" → 기존과 달라 Q3 |
+| 1 | 기준데이터 | `glossary/terms.csv` · `glossary/glossary.md` 표기 규칙 | 용어 대조 (절차 5번 순서 3) | O | 아래 "용어 목록" | 아래 "용어 목록" |
+| 1 | 기준데이터 | `glossary/status-values.csv` · `module-units.csv` | 용어 대조 | - | | (화면에 상태값 · Module · Unit 이름 없음) |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 없는 것 (정책 / 기준데이터) | Common UX Type (COMM 번호 / 없음) | 2단계 처리 (C 번호 · Q 번호 / 3단계 요소 결정으로) |
+| --- | --- | --- | --- |
+| SMTP Setting (TI-STN-06) #2 SMTP Server 입력 칸 | 정책 · 기준데이터 (입력 조건 · 예시 값) | COMM-5-t Type 1 Box Input | 3단계 요소 결정으로 (예시 값은 뒤 단계용 확인 항목 9 → 3단계 질문 대기) |
+| SMTP Setting (TI-STN-06) #2 Port Number 입력 칸 | 정책 · 기준데이터 (입력 조건) | COMM-5-t Type 1 Box Input, COMM-5-w Type 1 Input Validation | Q4 |
+| SMTP Setting (TI-STN-06) #3 User ID 입력 칸 | 정책 · 기준데이터 (입력 조건) | COMM-5-t Type 1 Box Input | 3단계 요소 결정으로 |
+| SMTP Setting (TI-STN-06) #3 Password 입력 칸 · 보기 버튼 | 정책 · 기준데이터 | COMM-5-t Password Input | 3단계 요소 결정으로 (보기 버튼 동작은 Common UX 조건대로, 뒤 단계용 확인 항목 1 근거로 풀림) |
+| SMTP Setting (TI-STN-06) #3-1 [Verify] 결과 안내 | 정책 (POL-SYS-003 규칙 2는 [Verify]로 확인함만 정함, 결과 표시 방식 없음) | COMM-5-w Type 2 API Validation | Q3 |
+| SMTP Setting (TI-STN-06) #5 저장하지 않고 화면을 떠날 때 | 정책 (POL-SYS-003에 없음, Alert 카탈로그에 Confirm_016은 있음) | 없음 | Q2 |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 요건 1 · TI-STN-06 #0 정의 · User Type | 정책에 있음 | POL-SYS-003 정의 · 규칙 5, POL-ACC-002 규칙 7, permission-matrix SMTP Setting 줄 (asis `user_type` 같음) | 3단계에서 정책 ID로 이음 |
+| 요건 1 · TI-STN-06 #1 Use SMTP Feature (기본 Disable, 단일 선택) | 정책에 있음 | POL-SYS-003 규칙 1 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · TI-STN-06 #1 · #5 Disable로 바꿨을 때 저장 방식 | 논의 대상에 이미 있음 | PD-0002 (대기, 결정 없음), POL-SYS-003 규칙 4, 반영 대기 TI-STN-06-R02 | Q1 |
+| 요건 1 · TI-STN-06 #2 Port Number 입력 조건 | 정책에 없음 (이 화면만 바뀜, 논의 대상 만들지 않고 질문 대기로) | 반영 대기 TI-STN-06-R03, COMM-5-w Type 1 | Q4 |
+| 요건 1 · TI-STN-06 #3 Authentication Status (기본 Disable) · [Verify] 활성 조건 | 정책에 있음 | POL-SYS-003 규칙 2 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · TI-STN-06 #3-1 [Verify] 결과를 화면 안 문구로 보임 | 기존 화면이 Common UX와 다름 (사용자가 받는 응답이 바뀜) | COMM-5-w Type 2 (성공 Toast, 오류 Alert · Confirm) | Q3 (먼저 그림: 기존) |
+| 요건 1 · TI-STN-06 #3 Password 보기 버튼 | 같음 (기존 Eye_Slash 아이콘 · Common UX 보기 버튼 상시 노출) | COMM-5-t Password Input | 줄 없음, 위 "설계에 쓸 규칙" |
+| 요건 1 · TI-STN-06 #4 Security Method (None · STARTTLS · SSL/TLS, 기본 None) | 정책에 있음 | POL-SYS-003 규칙 3 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · TI-STN-06 #5 [Save] 활성 조건 · Confirm_010 | 정책에 있음 | POL-SYS-003 규칙 4, Confirm_010 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · TI-STN-06 #5 Confirm_010 OK 뒤 Alert_017 | 기존 화면이 정책과 다름 (디스크립션에 저장 완료 Alert이 없음) | Alert 카탈로그 Confirm_010 버튼 동작 "데이터 저장 & Alert_017 노출" | C1 |
+| 요건 1 · TI-STN-06 #5 저장하지 않고 화면을 떠날 때 | 정책에 없음 (이 화면만 바뀜, 질문 대기로) | Alert 카탈로그 Confirm_016, 같은 Setting 메뉴 POL-SYS-002 규칙 5 | Q2 (먼저 그림: 기존, Confirm 없음) |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 없음 | | | | | |
+
+- Q2 · Q4는 TI-STN-06 한 화면만 바뀌는 것이라 논의 대상을 만들지 않고 질문 대기로 둠(`reference-rules/discussions.md` 4절). 답에 따라 POL-SYS-003에 규칙을 더해야 하면 그때 논의 대상으로 올림
+- Alert_017 사용 화면 칸에 TI-STN-06을 더하는 것은 기준 자료 정리라 5단계에서 함
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| 팝업 (노출) | Confirm 노출 (Popup 줄: 뜨는 것은 컴포넌트 이름으로) | TI-STN-06 #5 "선택 시 팝업 노출 : Confirm_010" | | 2단계 |
+| TIOS | T-IOS | TI-STN-06 화면 글자 (LNB 위 제품 이름) | LNB는 공통 영역이라 이 화면 디스크립션 · 표기 대상 아님. 3단계에서 LNB를 공통 컴포넌트로 그리면 그대로 따름 | 2단계 |
 
 ## 설계
 <!-- 3단계. 틀은 flow/3-design.md "남는 것". 질문 대기 · 변경 확인은 이 절이 아니라 아래 표에 적음 -->
@@ -112,11 +182,16 @@ started: 2026-12-02
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | Use SMTP Feature를 Enable에서 Disable로 바꿨을 때 저장 방식 (기존: Disable이면 [Save] 비활성이라 끌 수 없음 / 안 (가) Disable로 바꾸는 순간 자동 저장 / 안 (나) Disable도 변경으로 보고 [Save] 활성화, PD-0002 · POL-SYS-003 규칙 4 · 반영 대기 TI-STN-06-R02). 먼저 그림: 기존 | TI-STN-06 #1 · #5 | PD-0002 (`old-pending`, 대기) | 해당 없음 (T-IOS 단독) | |
+| Q2 | 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 떠날 때 Confirm_016(Leave without saving?) 노출 여부 (기존: 디스크립션에 없음 / 같은 Setting 메뉴 POL-SYS-002 규칙 5는 Confirm_016을 보여 줌). 먼저 그림: 기존 | TI-STN-06 #5 | | 해당 없음 (T-IOS 단독) | |
+| Q3 | [Verify] 결과 안내 방식 (기존: SMTP Authentication 아래 문구로 성공 "User ID and Password verified successfully." · 실패 "Invalid User ID or Password. Please check and try again." / Common UX COMM-5-w Type 2: 성공은 완료 Toast, 오류는 Alert · Confirm). 먼저 그림: 기존 | TI-STN-06 #3-1 · Case 1 (계정 불일치) | | 해당 없음 (T-IOS 단독) | |
+| Q4 | Port Number 입력 조건 (기존: "입력 조건 없음" / 안: 숫자만, 1 ~ 65535, 어긋나면 Error 상태 (COMM-5-w Type 1), 반영 대기 TI-STN-06-R03). 먼저 그림: 기존 | TI-STN-06 #2 | | 해당 없음 (T-IOS 단독) | |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | [Save] → Confirm_010만 적힘 | Confirm_010 OK 뒤 Alert_017(The save is complete.) 노출을 디스크립션에 적음 | | TI-STN-06 #5 | (Alert 카탈로그 Confirm_010 버튼 동작) | 해당 없음 (T-IOS 단독) | O | |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -128,10 +203,10 @@ started: 2026-12-02
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-06-R01: SMTP Server 예시 값을 무엇으로 바꿀지 (안 1 `smtp.example.com` / 안 2 `192.168.0.100` / 바꾸지 않음 / 이번엔 안 함) | TI-STN-06 #2 | | |
-| 2 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-06-R02 (PD-0002): Use SMTP Feature를 Disable로 바꿨을 때 저장 방식 ((나) Disable도 변경으로 보고 [Save] 활성화 / (가) Disable로 바꾸는 순간 자동 저장 / 반영 (3단계 질문 대기로 그림) / 이번엔 안 함) | TI-STN-06 #1 · #5 | | |
-| 3 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-06-R03 (`대기 (확인 필요)`): Port Number 입력 조건을 이번에 정할지 (반영 / 이번엔 안 함) | TI-STN-06 #2 | | |
-| 4 | 2026-12-02 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 (이대로 진행 / 고칠 곳 있음) | | | |
+| 1 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-06-R01: SMTP Server 예시 값을 무엇으로 바꿀지 (안 1 `smtp.example.com` / 안 2 `192.168.0.100` / 바꾸지 않음 / 이번엔 안 함) | TI-STN-06 #2 | | 2026-12-02 서보경: 값 대신 추천 이유를 물음 → 이유(파일 경로 모양이라 오해 소지, `smtp.example.com`은 R01 "변경 후"의 예 · 문서 예시용 도메인)를 알리고 다시 물음 → 2026-12-02 서보경: 반영 (3단계 질문 대기로 그림, "3단계에서 질문할 수 있게") |
+| 2 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-06-R02 (PD-0002): Use SMTP Feature를 Disable로 바꿨을 때 저장 방식 ((나) Disable도 변경으로 보고 [Save] 활성화 / (가) Disable로 바꾸는 순간 자동 저장 / 반영 (3단계 질문 대기로 그림) / 이번엔 안 함) | TI-STN-06 #1 · #5 | | 3단계 질문 대기 (2026-12-02) |
+| 3 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-06-R03 (`대기 (확인 필요)`): Port Number 입력 조건을 이번에 정할지 (반영 / 이번엔 안 함) | TI-STN-06 #2 | | 반영 (2026-12-02) |
+| 4 | 2026-12-02 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 (이대로 진행 / 고칠 곳 있음) | | | 이대로 진행 (2026-12-02) |
 
 ## 이 작업의 논의 대상
 
