@@ -69,10 +69,10 @@ started: 2026-12-02
 
 | 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
 | --- | --- | --- | --- | --- | --- |
-| Instrument 화면 (TI-INS-02-T · LI-INS-02-T) | | 확인 필요 (UI 글자가 다르면 화면 변경) | 요건 1 (LID-IVT-147 · 148 Waste Bin (Upper)/(Lower)) | 1단계 글자 · Language ID | 완료 때 만듦 (이미 그 화면의 언어셋 줄 확인 항목이 있으면 겹침으로 처리) |
-| Run 화면 (LI-RUN-02 · LI-RUN-03) | | 확인 필요 | 요건 1 (LID-IVT-137 · 144 ~ 146) | 1단계 글자 · Language ID | 완료 때 만듦 |
-| Assay Pack Setting 화면 (TI-STN-08 · LI-STN-08 · TI-STN-08-P) | | 확인 필요 | 요건 1 (LID-IVT-151 {n} items) | 1단계 글자 · Language ID | 완료 때 만듦 |
-| Inventory L-IOS 화면 (LI-IVT-01-T ~ LI-IVT-06-T) | 최고관리자 | 확인 필요 | 요건 1 (같은 Language ID) | 1단계 글자 · Language ID | 진행 중인 작업 20261130-최고관리자-inventory에서 맞춤 (완료 때 확인) |
+| Instrument 화면 (TI-INS-02-T · LI-INS-02-T) | | 확인 필요 (UI 글자가 다르면 화면 변경) | 요건 1 (LID-IVT-147 · 148 Waste Bin (Upper)/(Lower)) | 1단계 글자 · Language ID | 만들지 않음 (2026-12-02): 요청자 답 Q1 ~ Q22로 LID-IVT-147 · 148이 UI와 같아 바뀌는 글자 없음. 그 화면의 언어셋 줄 확인 항목 TI-INS-02-T-R11 · LI-INS-02-T-R10은 그 화면 작업에서 확인 |
+| Run 화면 (LI-RUN-02 · LI-RUN-03) | | 확인 필요 | 요건 1 (LID-IVT-137 · 144 ~ 146) | 1단계 글자 · Language ID | 만들지 않음 (2026-12-02): 요청자 답으로 UI와 같아 바뀌는 글자 없음 |
+| Assay Pack Setting 화면 (TI-STN-08 · LI-STN-08 · TI-STN-08-P) | | 확인 필요 | 요건 1 (LID-IVT-151 {n} items) | 1단계 글자 · Language ID | 만들지 않음 (2026-12-02): 요청자 답으로 UI와 같아 바뀌는 글자 없음 |
+| Inventory L-IOS 화면 (LI-IVT-01-T ~ LI-IVT-06-T) | 최고관리자 | 확인 필요 | 요건 1 (같은 Language ID) | 1단계 글자 · Language ID | 해당 없음 (2026-12-02): 같은 Language ID 글자가 UI와 같아 바뀌지 않음, L-IOS 화면은 진행 중인 작업 20261130-최고관리자-inventory가 맡음 |
 
 ## 읽은 화면
 <!-- 1단계 절차 3번. 틀은 flow/1-requirements.md "읽은 화면 틀" -->
@@ -100,20 +100,20 @@ started: 2026-12-02
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 언어셋 줄 확인 (점검 발견 R004 평가) | Inventory Summary (TI-IVT-01-T) | TI-IVT-01-T-R13 | `{n} rxns ({m} racks)` (LID-IVT-125) · `{n} rxns ({m} set)` (LID-IVT-127) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 (지금 글자가 맞음, 5단계에서 반영 완료 · 근거 UI와 같음) |
-| 1 언어셋 줄 확인 | Inventory Overview (TI-IVT-02-T) | TI-IVT-02-T-R09 | `Buffer Cartridge Cap` (LID-IVT-129) · `{n} ea` (LID-IVT-130) · `{n} ea ({m} socket)` (LID-IVT-136) · `{n} ea ({m} sets)` (LID-IVT-135) · `{n} rxns ({m} racks)` (LID-IVT-125) · `{n} rxns ({m} rack)` (LID-IVT-134) · `{n} rxns ({m} DWP)` (LID-IVT-131) · `{n} rxns ({m} tube)` (LID-IVT-133) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 (지금 글자가 맞음, 5단계에서 반영 완료 · 근거 UI와 같음) |
-| 1 언어셋 줄 확인 | Inventory Consumables (TI-IVT-03-T) | TI-IVT-03-T-R13 | `Item Details` (LID-IVT-137) · `{n} ea` (LID-IVT-130) · `{n} ea ({m} socket)` (LID-IVT-136) · `{n} ea ({m} sockets)` (LID-IVT-138) · `{n} DWPs` (LID-IVT-139) · `{n} sets` (LID-IVT-141) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 (지금 글자가 맞음, 5단계에서 반영 완료 · 근거 UI와 같음) |
-| 1 언어셋 줄 확인 | Consumables Item details popup (TI-IVT-03-T-P) | TI-IVT-03-T-P-R07 | `Item Details` (LID-IVT-137) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 (지금 글자가 맞음, 5단계에서 반영 완료 · 근거 UI와 같음) |
-| 1 언어셋 줄 확인 | Inventory Reagent (TI-IVT-04-T) | TI-IVT-04-T-R15 | `Item Details` (LID-IVT-137) · `Buffer Cartridge Cap` (LID-IVT-129) · `#Nucleic Acid Extraction` (LID-IVT-145) · `#PCR` (LID-IVT-146) · `{n} ea ({m} sets)` (LID-IVT-135) · `{n} rxns ({m} racks)` (LID-IVT-125) · `{n} rxns ({m} rack)` (LID-IVT-134) · `{n} rxns ({m} set)` (LID-IVT-127) · `{n} rxns ({m} DWP)` (LID-IVT-131) · `{n} rxns ({m} tube)` (LID-IVT-133) · `{n} DWPs` (LID-IVT-139) · `{n} sets` (LID-IVT-141) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 (지금 글자가 맞음, 5단계에서 반영 완료 · 근거 UI와 같음) |
-| 1 언어셋 줄 확인 | Reagent Item details Popup (TI-IVT-04-T-P) | TI-IVT-04-T-P-R10 | `Item Details` (LID-IVT-137) · `{n} rxns` (LID-IVT-142) · `{n}/{m}` (LID-IVT-143) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 (지금 글자가 맞음, 5단계에서 반영 완료 · 근거 UI와 같음) |
-| 1 언어셋 줄 확인 | Waste Bin/Bottle (TI-IVT-05-T) | TI-IVT-05-T-R11 | `Waste Bin (Upper)` (LID-IVT-147) · `Waste Bin (Lower)` (LID-IVT-148) · `{n}%` (LID-IVT-149) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 (지금 글자가 맞음, 5단계에서 반영 완료 · 근거 UI와 같음) |
-| 1 언어셋 줄 확인 | Inventory Usage History (TI-IVT-06-T) | TI-IVT-06-T-R12 | `{n} items` (LID-IVT-151) · `Module-Unit` (LID-IVT-150) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 (지금 글자가 맞음, 5단계에서 반영 완료 · 근거 UI와 같음) |
-| 2 표기 기준 (Common UX 4장 공통 글자 규칙, 작업 기록 20261130-정다예-run) | Inventory Consumables (TI-IVT-03-T) | TI-IVT-03-T-R12 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (화면 MD · Figma에 이미 Item Details) | 반영 (2026-12-02, 요청자 Q23 ~ Q25) |
-| 2 표기 기준 | Consumables Item details popup (TI-IVT-03-T-P) | TI-IVT-03-T-P-R06 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (이미 Item Details) | 반영 (2026-12-02, 요청자 Q23 ~ Q25) |
-| 2 표기 기준 | Inventory Reagent (TI-IVT-04-T) | TI-IVT-04-T-R14 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (이미 Item Details) | 반영 (2026-12-02, 요청자 Q23 ~ Q25) |
-| 2 표기 기준 | Reagent Item details Popup (TI-IVT-04-T-P) | TI-IVT-04-T-P-R09 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (이미 Item Details) | 반영 (2026-12-02, 요청자 Q23 ~ Q25) |
-| 3 표기 기준 (UX가이드 4장 공통 글자 규칙 「적용하지 않는 글자」, 짝 LI-IVT-01-T-R09) | Inventory Summary (TI-IVT-01-T) | TI-IVT-01-T-R12 | 1-7 Tooltip 문구 "… required for the Run." | "… required for the run." (화면 MD 1-7에 이미 the run.) | 반영 (2026-12-02, 요청자 Q23 ~ Q25) |
-| 4 논의 결정 (DS-0019 (원인 TI-STN-02), POL-COM-006) | Inventory Usage History (TI-IVT-06-T) | TI-IVT-06-T-R11 | #3 [Export]: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | 반영 (2026-12-02, 요청자 Q23 ~ Q25) |
+| 1 언어셋 줄 확인 (점검 발견 R004 평가) | Inventory Summary (TI-IVT-01-T) | TI-IVT-01-T-R13 | `{n} rxns ({m} racks)` (LID-IVT-125) · `{n} rxns ({m} set)` (LID-IVT-127) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 완료 (2026-12-02, UI와 같음 - 요청자 답) |
+| 1 언어셋 줄 확인 | Inventory Overview (TI-IVT-02-T) | TI-IVT-02-T-R09 | `Buffer Cartridge Cap` (LID-IVT-129) · `{n} ea` (LID-IVT-130) · `{n} ea ({m} socket)` (LID-IVT-136) · `{n} ea ({m} sets)` (LID-IVT-135) · `{n} rxns ({m} racks)` (LID-IVT-125) · `{n} rxns ({m} rack)` (LID-IVT-134) · `{n} rxns ({m} DWP)` (LID-IVT-131) · `{n} rxns ({m} tube)` (LID-IVT-133) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 완료 (2026-12-02, UI와 같음 - 요청자 답) |
+| 1 언어셋 줄 확인 | Inventory Consumables (TI-IVT-03-T) | TI-IVT-03-T-R13 | `Item Details` (LID-IVT-137) · `{n} ea` (LID-IVT-130) · `{n} ea ({m} socket)` (LID-IVT-136) · `{n} ea ({m} sockets)` (LID-IVT-138) · `{n} DWPs` (LID-IVT-139) · `{n} sets` (LID-IVT-141) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 완료 (2026-12-02, UI와 같음 - 요청자 답) |
+| 1 언어셋 줄 확인 | Consumables Item details popup (TI-IVT-03-T-P) | TI-IVT-03-T-P-R07 | `Item Details` (LID-IVT-137) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 완료 (2026-12-02, UI와 같음 - 요청자 답) |
+| 1 언어셋 줄 확인 | Inventory Reagent (TI-IVT-04-T) | TI-IVT-04-T-R15 | `Item Details` (LID-IVT-137) · `Buffer Cartridge Cap` (LID-IVT-129) · `#Nucleic Acid Extraction` (LID-IVT-145) · `#PCR` (LID-IVT-146) · `{n} ea ({m} sets)` (LID-IVT-135) · `{n} rxns ({m} racks)` (LID-IVT-125) · `{n} rxns ({m} rack)` (LID-IVT-134) · `{n} rxns ({m} set)` (LID-IVT-127) · `{n} rxns ({m} DWP)` (LID-IVT-131) · `{n} rxns ({m} tube)` (LID-IVT-133) · `{n} DWPs` (LID-IVT-139) · `{n} sets` (LID-IVT-141) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 완료 (2026-12-02, UI와 같음 - 요청자 답) |
+| 1 언어셋 줄 확인 | Reagent Item details Popup (TI-IVT-04-T-P) | TI-IVT-04-T-P-R10 | `Item Details` (LID-IVT-137) · `{n} rxns` (LID-IVT-142) · `{n}/{m}` (LID-IVT-143) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 완료 (2026-12-02, UI와 같음 - 요청자 답) |
+| 1 언어셋 줄 확인 | Waste Bin/Bottle (TI-IVT-05-T) | TI-IVT-05-T-R11 | `Waste Bin (Upper)` (LID-IVT-147) · `Waste Bin (Lower)` (LID-IVT-148) · `{n}%` (LID-IVT-149) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 완료 (2026-12-02, UI와 같음 - 요청자 답) |
+| 1 언어셋 줄 확인 | Inventory Usage History (TI-IVT-06-T) | TI-IVT-06-T-R12 | `{n} items` (LID-IVT-151) · `Module-Unit` (LID-IVT-150) | UI와 같음 - 지금 글자 그대로 (요청자 답 2026-12-02) | 반영 완료 (2026-12-02, UI와 같음 - 요청자 답) |
+| 2 표기 기준 (Common UX 4장 공통 글자 규칙, 작업 기록 20261130-정다예-run) | Inventory Consumables (TI-IVT-03-T) | TI-IVT-03-T-R12 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (화면 MD · Figma에 이미 Item Details) | 반영 완료 (2026-12-02) |
+| 2 표기 기준 | Consumables Item details popup (TI-IVT-03-T-P) | TI-IVT-03-T-P-R06 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (이미 Item Details) | 반영 완료 (2026-12-02) |
+| 2 표기 기준 | Inventory Reagent (TI-IVT-04-T) | TI-IVT-04-T-R14 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (이미 Item Details) | 반영 완료 (2026-12-02) |
+| 2 표기 기준 | Reagent Item details Popup (TI-IVT-04-T-P) | TI-IVT-04-T-P-R09 | 화면 글자 "Item details" (LID-IVT-137) | Item Details (이미 Item Details) | 반영 완료 (2026-12-02) |
+| 3 표기 기준 (UX가이드 4장 공통 글자 규칙 「적용하지 않는 글자」, 짝 LI-IVT-01-T-R09) | Inventory Summary (TI-IVT-01-T) | TI-IVT-01-T-R12 | 1-7 Tooltip 문구 "… required for the Run." | "… required for the run." (화면 MD 1-7에 이미 the run.) | 반영 완료 (2026-12-02) |
+| 4 논의 결정 (DS-0019 (원인 TI-STN-02), POL-COM-006) | Inventory Usage History (TI-IVT-06-T) | TI-IVT-06-T-R11 | #3 [Export]: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | 반영 완료 (2026-12-02) |
 
 ## 근거
 <!-- 2단계. 틀은 flow/2-evidence.md "작업 기록에 쓰는 것"의 "근거 틀" -->
@@ -203,6 +203,8 @@ started: 2026-12-02
 
 ## 언어셋
 
+해당 없음 (화면 표기 글자가 바뀌지 않음). 고친 화면 TI-IVT-06-T의 "화면 표기 글자" 표 15줄을 언어셋 DB와 대조함(2026-12-02): 글자 · Language ID · CID 모두 같아 `DB 맞춤` 줄도 없음. 공통 글자 규칙과 다른 글자 없음
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
@@ -219,5 +221,8 @@ started: 2026-12-02
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: 없음 (영향 화면 4곳 모두 바뀌는 글자가 없어 만들지 않음)
+- 고친 카탈로그 줄: 없음
+- 반영 대기 14개 `반영 완료 (2026-12-02)` → `pending/closed.md` (묶음 1 8개는 근거 UI와 같음)
+- 화면 변경 이력: `screen-history.md` 2.1.18 TI-IVT-06-T 한 줄
+- Figma: TI-IVT-06-T 업데이트 메모 `v2.1.18 update` (4782:7538, 같은 Ver 메모와 같은 색 v0.6), 기획 진행 표시 T-IOS `검토 완료` 2026.12.02, `TI-IVT-06-T-복제본` 지우고 섹션 높이 1279로 맞춤
