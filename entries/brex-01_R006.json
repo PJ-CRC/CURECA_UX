@@ -45,18 +45,7 @@
     }
   ],
   "marks": [],
-  "ask": {
-    "q": "[4단계] 질문 대기 Q1 ~ Q6와 변경 확인 C1 ~ C12 · C16을 골라 주세요 (추천대로면 아래 버튼)",
-    "options": [
-      {
-        "label": "추천대로 · 변경 확인 모두 맞음"
-      },
-      {
-        "label": "고객에게 물을 것 있음"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-01T15:46:06+09:00",
@@ -78,7 +67,14 @@
     }
   ],
   "work": "20261201-서보경-test-order",
-  "handoff": null,
+  "handoff": {
+    "by": "정다예",
+    "pc": "DAYE",
+    "req": "R011",
+    "uid": "HVT8-R011",
+    "status": "보류",
+    "at": "2026-12-02T13:06:10+09:00"
+  },
   "uid": "JKSB-R006",
   "case": "",
   "takeover": null
