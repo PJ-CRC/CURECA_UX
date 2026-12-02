@@ -157,7 +157,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 2-1 · 2-2 | Sample 정보 요약 | Total Samples 500 / STAT Samples 200 | 기존 원본 `3543:76469` · `3543:76478` |
 | 3 | 검색 영역 | Sample ID / Order Date / Select a date / STAT Only / Reset / Search | 기존 원본 `3543:76515`, 공통 글자 규칙 (Placeholder) |
 | 4 | Items | Items 500 | 기존 원본 `3543:76465` |
-| 4-1 | 리스트 | 기존 원본 9행 그대로 (AA0005001 ~ AA0005009). 10행 중 9행만 그림: 10행이면 리스트가 페이지네이션 · 버튼 자리(y 889)를 넘음 | 기존 원본 `3543:76539` |
+| 4-1 | 리스트 | 기존 원본 9행 그대로 (AA0005001 ~ AA0005009) / 10행: AA0005010 / STI-12 / Urine / 2026-03-07 / STAT 없음 (L-IOS 노출 개수 10개 고정, Common UX Table/Cell 높이 48로 10행이 화면 안에 들어감) | 기존 원본 `3543:76539`, 10행 Product `test-items.csv` · Sample Type `sample-types.csv` · Sample ID · Order Date 지어 씀 |
 | 5 | 페이지네이션 | 1 ~ 10 | 기존 원본 `3543:76631` |
 
 ## 화면 표기 글자
