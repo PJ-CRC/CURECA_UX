@@ -224,7 +224,7 @@ started: 2026-12-01
 | C7 | 케이스 참조 LI-TMG-02/Case | TI-TMG-02/Case로 씀 | | TI-TMG-02 #1 · #3 | 반영 대기 TI-TMG-02-R01 | X (TI만) | - | 맞음 (2026-12-02) |
 | C8 | Completed 1532 | 천 단위 쉼표 (다른 수량과 같게) | 1532 → 1,532 | TI-TMG-02 · LI-TMG-02 #3-2 Batch 카드 · Case 1-1 · Case 3 · Case 4 | 뒤 단계용 확인 항목 2 (표기) | O | - | 맞음 (오타, 2026-12-01) |
 | C9 | #1 장비 통합 상태별 표시에 Initializing · Stopping · Paused 줄 없음 | Initializing = Not Initialized / Ready와 같음, Paused = Partial Running / Error와 같음, Stopping = Run Stop 시점 수치 · 상태 멈춤 줄 | | TI-TMG-02 · LI-TMG-02 #1 | Q1의 답 | O | O | 맞음 (2026-12-02) |
-| C10 | #2-1 · #3-1 Elapsed Time · Estimated Total Time, 시간 값 `7 hr 51 min` 꼴 | 언어셋 글자로 씀: Elapsed · Estimated Total, 시간 값 `07h 51m` 꼴 (Case 조각 포함) | Elapsed Time → Elapsed · Estimated Total Time → Estimated Total · 7 hr 51 min → 07h 51m · 14 hr 55 min → 14h 55m | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 · Case 1 · 3 · 4 | 요청자 확인 16의 답 (LID-TMG-026 · 027 · 028) | O | O | 맞음 (2026-12-02) |
+| C10 | #2-1 · #3-1 Elapsed Time · Estimated Total Time, 시간 값 `7 hr 51 min` 꼴 | 언어셋 글자로 씀: Elapsed · Estimated Total, 시간 값 `07h 51m` 꼴 (Case 조각 포함) | Elapsed Time → Elapsed · Estimated Total Time → Estimated Total · 7 hr 51 min → 07h 51m · 14 hr 55 min → 14h 55m | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 · Case 1 · 2 · 3 · 4 (Case 2 값 `- min`은 요청자 확인 19 답 기다림) | 요청자 확인 16의 답 (LID-TMG-026 · 027 · 028) | O | O | 맞음 (2026-12-02) |
 
 ## 검토 질의
 
@@ -252,6 +252,7 @@ started: 2026-12-01
 | 16 | 2026-12-02 | 4단계 · 절차 4 (예외, UX 확정 질문과 함께 미리 물음) | 비슷한 글자를 같은 글자로 볼지: `Elapsed Time` ↔ `Elapsed` (LID-TMG-026), `Estimated Total Time` ↔ `Estimated Total` (LID-TMG-027), `hr` · `min` ↔ `00h 00m` (LID-TMG-028). 추천 다른 글자 (Q2 답 기존대로) | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | 언어셋 정리 전이라 둔 것 없음 | 언어셋 기준으로 화면 수정 (2026-12-02, 정다예) → C10 |
 | 17 | 2026-12-02 | 4단계 · 절차 4 (예외, UX 확정 질문과 함께 미리 물음) | #1 장비 통합 상태 `Running`이 같은 글자인데 번역이 다름: 이 화면 줄 LID-TMG-038 (검체 상태 · 검사 중) ↔ 공통 LID-COM-SCD-015 (장비구동상태 · 가동 중). 추천 장비 상태 줄 | TI-TMG-02 · LI-TMG-02 #1 | 언어셋 정리 전이라 둔 것 없음 | 설명 요청 (2026-12-02) → 같은 번호로 자세히 다시 물음 (R008 Q1, 2026-12-02) |
 | 18 | 2026-12-02 | 4단계 · 절차 3 순서 3 (예외, UI 작업 줄 다시) | UI 작업 줄: 앞 답 「대상 아님」(2026-12-02)은 화면 글자가 바뀌지 않는다는 전제였고, 요청자 확인 16 답(C10)으로 화면 표기 글자가 바뀌어 표상 「대상」. 추천 대상 | 요건 1 · TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | 요건 목록 UI 작업 줄 「대상 아님」(앞 답) | |
+| 19 | 2026-12-02 | 4단계 · 절차 3 UX 확정 뒤 고칠 때 (예외) | 요청자 확인 16 답(시간 값 `00h 00m` 꼴)으로 고칠 때 Case 2(장비 미구동) Elapsed · Estimated Total 값 `- min`의 표기 (언어셋에 빈 값 꼴 없음). 추천 `-` | TI-TMG-02/Case · LI-TMG-02/Case Case 2-1 · 2-2 | Figma `- min` 그대로 | |
 
 ## 이 작업의 논의 대상
 
