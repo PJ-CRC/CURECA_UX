@@ -230,6 +230,22 @@ started: 2026-12-01
 
 ## 언어셋
 
+<!-- 4단계 절차 4 순서 1 ~ 4 (2026-12-02). T · L 화면 표기 글자 표가 같아 한 줄로 합침. 공통 글자 규칙(UX가이드 4장)과 다른 글자 없음 -->
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-TMG-02 · LI-TMG-02 화면 2-2 · 3-2 · 케이스 Case 1 · 2 · 3 · 4 (C3, 기존 Not tested는 DB에 없음) | LID-DAS-019 | Not Tested | O | 있음 |
+| 신규 | TI-TMG-02 · LI-TMG-02 화면 2-1 · 3-1 (C10, 기존 Elapsed Time은 DB에서 삭제된 줄뿐) | LID-TMG-026 | Elapsed | O | 있음 |
+| 신규 | TI-TMG-02 · LI-TMG-02 화면 2-1 · 3-1 (C10, 기존 Estimated Total Time은 DB에서 삭제된 줄뿐) | LID-TMG-027 | Estimated Total | O | 있음 |
+| 변경 | TI-TMG-02 · LI-TMG-02 화면 2-1 · 3-1 (C10, 시간 값 꼴). 기존 hr은 DB에 없음, min은 기준 밖(System Setting)에 있음. Case 2 `- min`이 남으면(요청자 확인 19) `신규`로 바뀜 | LID-STN-173 | hr · min → 00h 00m | O | 있음 (LID-TMG-028) |
+| DB 맞춤 (CID 추가) | TI-TMG-02 · LI-TMG-02 | LID-SPT-003 · LID-SPT-024 · LID-SPT-025 · LID-SPT-026 · LID-SPT-032 · LID-SPT-033 · LID-TMG-004 · LID-TMG-005 | 8개 (Progress · 검사 단계 이름 5개 · Start Date/Time · End Date/Time) | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | TI-TMG-02 · LI-TMG-02 (DB 비고: Batch별 잔여 검사 시간 · 일자 정보 · 일자 정보) | LID-TMG-025 · LID-TMG-032 · LID-TMG-033 | Remaining · Start · End (화면은 Remaining Time · Start Date/Time · End Date/Time - 요청자 확인 20 답 기다림) | - (제거) | 있음 |
+
+- 바뀌지 않아 ID만 채울 줄(화면 MD 표): Test Status LID-TMG-022 · Ready LID-DAS-022 · Not Initialized LID-DAS-020 · Total Batches LID-TMG-023 · Remaining Time LID-TMG-024 · Processed LID-DAS-017 · Total LID-SPT-023 · STAT LID-RUN-024 · Completed LID-TMG-039 · Failed LID-DAS-018 · Batch List LID-TMG-030 · Batch ({n}) LID-TMG-031 · There are no tests in progress. LID-TMG-034, 신규 · 있음 줄의 Elapsed · Estimated Total · Not Tested도 이 화면 줄이라 ID를 채움. Running은 요청자 확인 17 답 뒤에 채움
+- LID-TMG-001 Test Order는 LNB 글자라 보지 않음
+
+**새로 넣을 줄**: 없음 (대조가 모두 `있음`)
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
