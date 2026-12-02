@@ -10,7 +10,7 @@ date: 2026.10.30
 author: 서보경
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin, User]
-policies: [POL-SMP-009 · DS-0033, POL-TST-002, POL-SMP-001, POL-EQP-001, POL-EQP-002, POL-EQP-003 · DS-0026, POL-EQP-008, POL-EVT-001 · DS-0032, POL-INV-003, POL-INV-005]
+policies: [POL-SMP-009, POL-TST-002, POL-SMP-001, POL-EQP-001, POL-EQP-002, POL-EQP-003, POL-EQP-008, POL-EVT-001, POL-INV-003, POL-INV-005]
 basis: 2026-12-01 16:32 · history d512a6016
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-01 15:35

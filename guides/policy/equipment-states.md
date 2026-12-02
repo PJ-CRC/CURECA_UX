@@ -22,12 +22,12 @@
 
 | 상태 | 언제 | 화면 동작 |
 | --- | --- | --- |
-| Not Initialized | 전원 인가 후 초기화가 완료되지 않음 | 초기화 필요 안내 Popup. 초기화 관련 메뉴만 접근 가능(그 외 메뉴 비활성화). 초기화 완료 후 정상 이용 |
+| Not Initialized | 전원 인가 후 초기화가 완료되지 않음 | 초기화 필요 안내 Popup. [Run] · [Quick Start]만 비활성(Run 구동 불가), 그 외 메뉴 · 기능은 사용 가능(DS-0026). 초기화 완료 후 정상 이용 |
 | Initializing | 초기화 프로세스 실행 | 초기화 진행 상태를 로딩/진행바로 표시. 모든 기능 사용 제한. 완료 시 자동으로 Ready로 전환하고 완료 안내 |
 | Ready | 초기화, 중지 완료 또는 작업 종료 후 | 모든 기능 사용 가능. 작업 시작(검사 등) 버튼 활성화 |
 | Running | 작업(검사) 시작 | 중지(Stop) 기능 제공 |
 | Partial Running | Run 중에 Running 또는 Pausing인 Module이 1대 이상이면서, Ready · Running · Pausing이 아닌 Module(Paused · Error 등)이 1대 이상 | Run은 계속되지만 확인이 필요한 Module이 있다는 신호. 모두 정상으로 동작하는 것이 아니므로 사용자가 해당 Module을 확인해야 함. 중지(Stop) 기능 제공 (2026-10-30 확인) |
-| Stopping | 사용자가 Stop 버튼을 누름. 일부 Module이 아니라 전체 장비가 멈춤 | 중지 진행 상태를 Popup의 로딩/진행바로 표시. 모든 기능 일시 제한. 완료 시 Ready로 자동 전환하고 안내 |
+| Stopping | 사용자가 Stop 버튼을 누름. 일부 Module이 아니라 전체 장비가 멈춤 | 중지 진행 상태를 Popup의 로딩/진행바로 표시. 모든 기능 일시 제한. 완료 시 모든 Module이 Ready면 Ready로 자동 전환하고 안내, Ready가 아닌 Module이 1개 이상이면 Error(DS-0026) |
 | Paused | 가동 중 Paused인 Module이 1대 이상이고, 나머지 Module은 모두 Paused 또는 Ready | 사용자가 Door 잠금을 해제했거나, 열려 있는 서랍형 Storage에 Module이 접근해야 해서 멈춘 상태. 장비 고장이 아니므로 Error가 아님 (5절 "Pausing과 Paused") |
 | Error | Module 상태에 따라 (4절) | 상황별로 다름 |
 
@@ -36,7 +36,7 @@
 | 버튼 | 하는 일 | 활성 조건 | 화면 동작 |
 | --- | --- | --- | --- |
 | Initialize | 장비 초기화 | Not Initialized | 초기화 진행바 표시, 모든 기능 사용 제한, 완료 시 Ready로 전환하고 안내 |
-| Stop | 진행 중인 검사를 중단(폐기)하고 Initializing을 거쳐 Ready로 전환 | Running, Partial Running. 그 외 비활성 | 중지 진행바 Popup, 모든 기능 일시 제한, 완료 시 Ready로 자동 전환하고 안내 |
+| Stop | 진행 중인 검사를 중단(폐기)하고 Initializing을 거쳐 Ready로 전환 | Running, Partial Running, Paused(DS-0026). 그 외 비활성 | 중지 진행바 Popup, 모든 기능 일시 제한, 완료 시 모든 Module이 Ready면 Ready로 자동 전환하고 안내, Ready가 아닌 Module이 1개 이상이면 Error(DS-0026) |
 | Run | 검사 실행 | Ready, Running, Partial Running | Run Preparation 페이지로 이동 |
 | Quick Start | Run Preparation 3~4단계 대신 요약 Popup 하나만 확인하고 검사 실행 | Ready, Running, Partial Running | Quick Start Popup |
 
