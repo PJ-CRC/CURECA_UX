@@ -359,6 +359,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 
 - **컴포넌트** (MD에만)
   - Table/Header Cell · Table/Cell (Group/List · Card · Accordion · Table · Tab)
+  - 높이: Table/Header Cell 36, Table/Cell 48 (L-IOS 노출 개수 10개가 1920×1080 안에 들어가게, 2026-12-02 54 → 48)
   - 노출 개수는 Basic Dropdown, 페이지는 Number Pagination, 말줄임은 Ellipsis Tooltip을 씀
   - 노출 개수 드롭다운(T-IOS)은 Items 바로 오른쪽, 같은 줄에 둠(Figma COMM-5-g 예시)
 - **속성 쓰는 법** (MD에만, 2026-12-01 더함)
