@@ -11,8 +11,13 @@ author: 서보경
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin, User]
 policies: []
-basis:
+basis: 2026-12-02 19:47 · history ce813e50c
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-02 19:20
+  policy: CURECA 정책서 @2026-12-02 10:53
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-12-02 19:46
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 19:42
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15871
 ---
@@ -67,16 +72,18 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=47
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | 로고 | LIOS (로고) | 기존 원본 LI-INF `3543:499930` |
-| 2 | 버전 | V1.01.005 | 기존 원본 LI-INF `3543:499930` |
+| 2 | 버전 | V1.01.005 | 기존 원본 LI-INF `3543:499930` (Q1 답 다시 받음, 검토 질의 2, 2026-12-02) |
 | 5 | Program Purpose 제목 · 부제 · 본문 | 기존 원본 3줄 그대로 | 기존 원본 LI-INF `3543:499930` |
 
 ## 화면 표기 글자
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Information | 화면 제목 | |
-| Release Notes | 화면 3 | |
-| Installation Information | 화면 4 | |
-| Re-Architecting High-Multiplex Laboratories | 화면 5 | |
-| From managing instruments to operating a laboratory that runs itself | 화면 5 | |
-| CURECA™ establishes a new foundation for high-multiplex laboratories. Moving beyond conventional automation, it integrates Seegene’s advanced multiplex technology into a unified, modular system architecture. By connecting sample preparation, extraction, and PCR into one seamless workflow, CURECA™ simplifies laboratory operation procedures while enabling scalable expansion through modular additions. Designed for evolving laboratory demands, CURECA™ ensures rapid process optimization and sustainable long-term scalability. | 화면 5 | |
+| Program Info | 화면 제목 | LID-INF-049 |
+| Release Notes | 화면 3 | LID-INF-001 |
+| Installation Information | 화면 4 | LID-INF-002 |
+| Re-Architecting High-Multiplex Laboratories. | 화면 5 | LID-INF-003 |
+| From managing instruments to operating a laboratory that runs itself. | 화면 5 | LID-INF-004 |
+| CURECA™ establishes a new foundation for high-multiplex laboratories. Moving beyond conventional automation, it integrates Seegene’s advanced multiplex technology into a unified, modular system architecture. | 화면 5 본문 (1/3, 화면은 한 덩어리 글) | LID-INF-005 |
+| By connecting sample preparation, extraction, and PCR into one seamless workflow, CURECA™ simplifies laboratory operation procedures while enabling scalable expansion through modular additions. | 화면 5 본문 (2/3, 화면은 한 덩어리 글) | LID-INF-006 |
+| Designed for evolving laboratory demands, CURECA™ ensures rapid process optimization and sustainable long-term scalability. | 화면 5 본문 (3/3, 화면은 한 덩어리 글) | LID-INF-007 |

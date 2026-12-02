@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261202-183909",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T18:39:09+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "COMM-5-m(1/4)",
+  "nodeId": "1276:7531",
+  "type": "",
+  "text": "COMM-5-m(1/4) Basic Popup 예시 하단 버튼 Size L로",
+  "note": "Basic Popup 예시 Case 1 · Case 2의 하단 버튼 [Close] · [Cancel] · [Save]를 Square Size S(32)에서 L(48)로 바꿈 (comm-index COMM-5-c Square Button 가르는 법 「Popup 하단 버튼 줄: L」). Popup이 커져 X 버튼이 8px 위로 옮겨져, Case 1의 X 강조 원(UX/Tap)과 Marker 1도 8px 위로 옮김.",
+  "shot": "shots/daye_20261202-183909.jpg"
+}

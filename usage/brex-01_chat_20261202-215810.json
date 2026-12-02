@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261202-215810",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T21:58:10+09:00",
+  "from": "2026-12-02T21:52:27+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Task (from the session that started this one): Background (from the session that…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 35
+  },
+  "calls": 35,
+  "input": 70,
+  "cacheWrite": 226449,
+  "cacheRead": 6444878,
+  "output": 38407,
+  "total": 6709804,
+  "usd": 3.869
+}

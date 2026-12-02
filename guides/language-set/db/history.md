@@ -3232,3 +3232,8 @@
 | 2026-12-02 |  | LID-COM-TRM-230 | 공통 |  | 추가 |  | Door (Right) | 작업 기록 20261202-최고관리자-instrument-language · 5단계 언어셋 반영 (Workbench R021) (요청자 확인 2 - 공통 용어로 추가) | Claude (최고관리자 작업) |
 | 2026-12-02 |  | LID-INS-061 | Instrument | LI-INS-01-P | 변경 | Door (Left) | Door (Left) | 작업 기록 20261202-최고관리자-instrument-language · 5단계 언어셋 반영 (Workbench R021) (글자 그대로, 공통 LID-COM-TRM-229 참조로 바꿈) | Claude (최고관리자 작업) |
 | 2026-12-02 |  | LID-INS-062 | Instrument | LI-INS-01-P | 변경 | Door (Right) | Door (Right) | 작업 기록 20261202-최고관리자-instrument-language · 5단계 언어셋 반영 (Workbench R021) (글자 그대로, 공통 LID-COM-TRM-230 참조로 바꿈) | Claude (최고관리자 작업) |
+| 2026-12-02 |  | LID-EVT-033 | Event History | TI-EVT-01-P / LI-EVT-01-P | 변경 (ID 변경) | Resolution Notes (LID-EVT-047) | Notes | 작업 기록 20261202-서보경-event-history · 5단계 언어셋 반영 (Workbench R010) (UI 확정 글자 Notes, 반영 대기 LI-EVT-01-P-R05 · TI-EVT-01-P-R05, CID는 이미 있음) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-EVT-047 | Event History | TI-EVT-01-P / LI-EVT-01-P | 삭제 | Resolution Notes |  | 작업 기록 20261202-서보경-event-history · 5단계 언어셋 반영 (Workbench R010) (쓰는 화면이 남지 않음, 새 ID LID-EVT-033) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-INF-049 | Information | TI-INF / LI-INF | 추가 |  | Program Info | 작업 기록 20261202-서보경-program-info · 5단계 언어셋 반영 (Workbench R008) (화면 제목, C14) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-INF-002 | Information | TI-INF / LI-INF / TI-INF-02-P / LI-INF-02-P | 변경 (표기 규칙) | Installation information | Installation Information | 작업 기록 20261202-서보경-program-info · 5단계 언어셋 반영 (Workbench R008) (C10 · C11) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-INF-009 | Information | TI-INF-02-P / LI-INF-02-P | 변경 (표기 규칙) | Data reset | Data Reset | 작업 기록 20261202-서보경-program-info · 5단계 언어셋 반영 (Workbench R008) (C11) | Claude (서보경 작업) |

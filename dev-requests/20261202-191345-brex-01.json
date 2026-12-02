@@ -1,0 +1,23 @@
+{
+  "id": "20261202-191345-brex-01",
+  "at": "2026-12-02T19:13:45+09:00",
+  "pc": "BREX_01",
+  "user": "서보경",
+  "os": "windows",
+  "version": "0.32.56",
+  "team": "cureca",
+  "from": "팀원 작업 기록 평가 (질문 규칙 충돌, 2026-12-02)",
+  "title": "Workbench 질문 Q 번호 규칙이 requests.md와 requests-flow.md에서 반대 · 단계 질문 Q1이 질문 대기 Q1과 겹침",
+  "problem": "1) docs/claude/requests.md 4 「note」는 「번호는 그 요청에서 앞서 물은 번호와 겹치지 않게 잇는다(2026-11-30 R014) - 앞 차례에 Q1 ~ Q9를 물었으면 다음 질문은 Q10부터」라고 하고, docs/claude/requests-flow.md 「묻는 곳」은 「질문 번호는 작업 기록 번호 그대로(2026-12-01, HVT8-R003) … 같은 요청에서 앞서 물은 Q 번호와 겹쳐도 이어 매기지 않는다」라고 해 서로 반대다. 앞 규칙이 지워지지 않고 남아 있어 세션마다 다르게 매긴다(Quick Start R003은 작업 기록 Q1 ~ Q3을 note에서 Q15 ~ Q18로 매김, Test Status R008 · Program Info R008도 요청 번호와 작업 기록 번호가 따로 감). 2) requests-flow.md는 「작업 기록 표가 없는 질문(단계마다 정해진 확인 등)은 이번 ask 안에서 Q1부터」라고 해, 같은 ask에 질문 대기 Q1(작업 기록)과 단계 질문 Q1(UX 확정 · UI 작업 줄 등)이 함께 나가면 번호가 겹친다. 답이 `Q1: 값` 줄로 오므로 어느 질문의 답인지 갈리지 않는다. (2026-12-02 서보경 · 팀원 작업 기록 9건 평가에서 찾음)",
+  "fix": "1) requests.md 4 「note」의 「번호는 … 겹치지 않게 잇는다(2026-11-30 R014) - … Q10부터(…)」 문장을 지우고 requests-flow.md 「질문 번호는 작업 기록 번호 그대로」 한 곳만 남긴다(requests.md는 그쪽을 가리키기만). 2) 작업 기록 표가 없는 질문의 번호가 같은 ask의 질문 대기 Q 번호와 겹치지 않게 정한다. 예: 단계 질문 · 예외 질문은 작업 기록 「요청자 확인」 표의 # 번호를 쓰고 머리를 따로 둠(예 `A12`, Workbench mdview.js · qKeys가 Q · C처럼 고르게 읽도록), 또는 같은 ask에 질문 대기가 있으면 단계 질문은 그 가장 큰 Q 번호 다음부터. 3) 참고: CURECA 작업규칙에 질문 모양이 한곳으로 모였다(.history/guides/reference-rules/work-log.md 「요청자에게 보여 주는 법」 「묻는 모양」, 2026-12-02). 추천은 근거가 있을 때만 `(추천)` · 추천 칸으로 두고 없으면 두지 않는다 - Workbench는 추천이 없으면 미리 골라 두지 않으니 지금 동작과 맞다. requests.md의 note 형식 설명에서 질문 내용(무엇을 보여 줄지)은 팀 작업규칙을 따른다는 한 줄을 두면 겹치지 않는다.",
+  "files": [
+    "docs/claude/requests.md",
+    "docs/claude/requests-flow.md",
+    "pages/mdview.js",
+    "pages/Figma_Workbench.html"
+  ],
+  "status": "열림",
+  "reply": "",
+  "doneAt": "",
+  "doneBy": ""
+}
