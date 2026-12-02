@@ -338,7 +338,7 @@ started: 2026-11-30
 - 진행 Popup 4줄은 `LID-DAS-010 ~ 013`이 `삭제`(v0.05, 하승현)로만 있어 대조 `없음`. 새로 넣을 줄의 번역은 그 삭제 줄의 번역을 옮김(검증 상태는 규칙대로 `AI 번역`)
 - `Door`(LID-INS-011)는 언어셋 v0.05에서 Dashboard 버튼을 `Door Control` → `Door`로 바꾼 줄이나, 화면은 요청자 확인 4대로 `Door Control`
 - 요청자 확인 17 ~ 22 답대로 고침 (2026-12-02): 17 · 18 · 19 다른 글자(새 줄, Elapsed · Estimated Total · 00h 00m은 CID 뺌), 20 나눔(Progress · Processed · Total), 21 규칙대로 고침(C39, 화면 · 디스크립션 글자 고침), 22 화면 MD 표에 상태값 줄 더함(DB 그대로라 이 표에 옮기지 않음) → 추천값으로 본 것이라 요청자가 아니라고 함(검토 질의 3), 다시 묻는 중. Test Status 요약은 Test Status 화면을 그대로 쓰므로 언어셋도 Test Status 줄(LID-TMG-026 · 027 · 028 · LID-DAS-017 · LID-SPT-023, Dashboard ref 이미 있음)을 그대로 쓰는 것이 새 추천
-- Elapsed Time · Estimated Total Time의 번역은 같은 글자의 `삭제` 줄(LID-DAS-003 · 004, 법인 검토 완료) 번역을 옮김(검증 상태는 규칙대로 `AI 번역`)
+- 요청자 확인 17 ~ 20 다시 받은 답 (2026-12-02, 검토 질의 4): Test Status 요약 글자는 Test Status에 있어야 하는 글자 → Dashboard는 Test Status 언어셋 줄을 따름. 앞 차례의 새 줄(Elapsed Time · Estimated Total Time · hr) · CID 추가(min LID-STN-173 · Progress LID-SPT-003) · CID 빼기(LID-TMG-026 ~ 028)는 지움
 
 | 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
 | --- | --- | --- | --- | --- | --- |
@@ -360,11 +360,7 @@ started: 2026-11-30
 | DB 맞춤 (추가) | LI-DAS 화면 6 (수량 단위, 기존 화면도 sets) | | sets | - (단위, 공통 미번역) | 공통에 있음 (LID-COM-TRM-167) |
 | DB 맞춤 (제거) | LI-DAS (DB 비고: Door Control Popup 버튼) | LID-INS-011 | Door | - (제거) | 있음 |
 | DB 맞춤 (제거) | TI-DAS · LI-DAS (DB 비고: 문 상태) | LID-EVT-043 | Closed | - (제거) | 있음 (Closed Door 개수는 표시하지 않음, POL-EQP-001 예외) |
-| DB 맞춤 (추가) | TI-DAS · LI-DAS 화면 3 (Test Status 요약, 요청자 확인 17) | | Elapsed Time | O | 없음 (LID-DAS-003은 `삭제`) |
-| DB 맞춤 (추가) | TI-DAS · LI-DAS 화면 3 (Test Status 요약, 요청자 확인 18) | | Estimated Total Time | O | 없음 (LID-DAS-004는 `삭제`) |
-| DB 맞춤 (추가) | TI-DAS · LI-DAS 화면 3 (Test Status 요약, 요청자 확인 19) | | hr | - (단위) | 없음 |
-| DB 맞춤 (CID 추가) | TI-DAS · LI-DAS 화면 3 (요청자 확인 19 · 20) | LID-STN-173 · LID-SPT-003 | 2개 (min, Progress) | DB 그대로 | 있음 (Setting System · Sample Tracking) |
-| DB 맞춤 (제거) | TI-DAS · LI-DAS (DB 비고 없음 · 누적 검사 시간 · 총 예상 소요 시간 · 소요 시간, 요청자 확인 17 ~ 19) | LID-TMG-026 · LID-TMG-027 · LID-TMG-028 | Elapsed · Estimated Total · 00h 00m | - (제거) | 있음 (화면은 Elapsed Time · Estimated Total Time · hr · min) |
+| Test Status 줄을 따름 | TI-DAS · LI-DAS 화면 3 (Test Status 요약, 요청자 확인 17 ~ 20) | LID-TMG-026 · LID-TMG-027 · LID-TMG-028 (Dashboard ref 이미 있음) · LID-DAS-017 · LID-SPT-023 | Elapsed Time · Estimated Total Time · hr · min · Progress · Processed · Total | - (Test Status 언어셋에서 정함) | Test Status 줄은 옛 글자(Elapsed · Estimated Total · 00h 00m), Progress · hr · min 줄 없음 → Test Status 작업(20261201-서보경-test-status) 언어셋 정리에서 맞춤. Dashboard는 새 줄 · CID 추가 · CID 빼기 없음 |
 | 변경 | TI-DAS · LI-DAS 디스크립션 6 · 케이스 Case 1-2 (C39) | LID-DAS-009 | Shown only if system running or Inbound Trolley docked → Shown only if system running or Inbound Trolley docked. (표기 규칙) | O | 있음 (LID-DAS-009, 표기 규칙: 5단계에 그 줄 영어 · 번역 문장 끝 마침표만 고침) |
 | 변경 | TI-DAS · LI-DAS 디스크립션 6 · 7 · 케이스 Case 1-2 (C39) | LID-IVT-009 | No actions required → No actions required. (표기 규칙) | O | 있음 (LID-IVT-009, 표기 규칙: 같음. 같은 ID를 쓰는 TI-IVT-01-T · LI-IVT-01-T는 5단계에 반영 대기로 남김) |
 
@@ -375,9 +371,6 @@ started: 2026-11-30
 | Initialization in Progress | alt-txt | Initialisierung läuft | Inicialização em Andamento | Inicialización en Curso | Inizializzazione in Corso | Initialisation en cours | AI 번역 (LID-DAS-010 삭제 줄 번역) | PT |
 | Please wait while the system is being initialized. | alt-txt | Bitte warten, während das System initialisiert wird. | Aguarde enquanto o sistema é inicializado. | Espere mientras se inicializa el sistema. | Attendere durante l'inizializzazione del sistema. | Veuillez patienter pendant l'initialisation du système. | AI 번역 (LID-DAS-011 삭제 줄 번역) | FR |
 | Run(Test) Is Being Stopped | alt-txt | Run(Test) wird gestoppt | Run(Test) está sendo interrompido | Run(Prueba) se está deteniendo | Run(Test) in fase di arresto | Le Run (Test) est en cours d'arrêt | AI 번역 (LID-DAS-012 삭제 줄 번역) | FR |
-| Elapsed Time | txt | Verstrichene Zeit | Tempo Decorrido | Tiempo Transcurrido | Tempo Trascorso | Temps écoulé | AI 번역 (LID-DAS-003 삭제 줄 번역) | ES |
-| Estimated Total Time | txt | Geschätzte Gesamtzeit | Tempo Total Estimado | Tiempo Total Estimado | Tempo Totale Stimato | Temps total estimé | AI 번역 (LID-DAS-004 삭제 줄 번역) | ES |
-| hr | txt | - | - | - | - | - | AI 번역 | - |
 | System is stopping. Please wait. | alt-txt | System wird gestoppt. Bitte warten. | O sistema está a parar. Aguarde. | El sistema se está deteniendo. Espere. | Il sistema si sta arrestando. Attendere. | Le système est en cours d'arrêt. Veuillez patienter. | AI 번역 (LID-DAS-013 삭제 줄 번역) | FR |
 
 ## 요청자 확인
