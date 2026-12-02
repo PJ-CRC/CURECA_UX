@@ -24,7 +24,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 # TI-STN-04-02-T Code Mapping
 
 - T/L 차이: T-IOS 단독 (IA에 L 짝 없음)
-- 호출하는 화면: [TI-STN-04-01-T] Interface Configuration (탭 → Interface Configuration 탭), Alert_052 (4 같은 LIS Code 확정), Confirm_010 (5 [Save]), Confirm_016 (5 저장하지 않고 이동)
+- 호출하는 화면: [TI-STN-04-01-T] Interface Configuration (탭 → Interface Configuration 탭), Alert_052 (4 같은 LIS Code 확정), Confirm_010 (5 [Save]), Confirm_016 (5 수정 후 저장하지 않고 이동 · 탭 이동)
 - 호출되는 곳: [TI-STN-04-01-T] Code Mapping 탭
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -159,7 +159,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 | --- | --- | --- | --- | --- |
 | 5 | Confirm | Confirm_010 | [Save] 버튼 클릭 시 | OK 선택 시 → 데이터 저장 & Alert_017 노출 / Close 선택 시 → 해당 Alert 닫힘 |
 | 4 | Alert | Alert_052 | 다른 항목과 같은 LIS Code로 확정 시 | OK 선택 시 → 해당 Alert 닫힘 |
-| 5 | Confirm | Confirm_016 | 수정 후 저장하지 않고 다른 페이지로 이동하거나 메뉴 변경 시 | Leave 선택 시 → 클릭한 메뉴로 이동 / Cancel 선택 시 → 해당 Alert 닫힘 |
+| 5 | Confirm | Confirm_016 | 수정 후 저장하지 않고 페이지 이동, 메뉴 변경, Interface Configuration 탭 이동 시 (수정 사항이 있을 때만) | Leave 선택 시 → 클릭한 메뉴로 이동 / Cancel 선택 시 → 해당 Alert 닫힘 |
 
 ## 화면 예시 글자
 
@@ -186,7 +186,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 | Test Code | 화면 1 · 케이스 Case 2 | LID-STN-213 |
 | Sample type or LIS code | 화면 2-1 | LID-STN-271 |
 | No results found. | 디스크립션 2-1 | LID-STN-015 |
-| {n} Items | 화면 2 · 케이스 Case 1 · 2 · 3 (n = 14 · 7 · 30 · 1) | LID-STN-006 |
+| Items | 화면 2 · 케이스 Case 1 · 2 · 3 (뒤에 수 14 · 7 · 30 · 1) | LID-STN-006 |
 | No. | 화면 2 · 케이스 Case 1 · 2 · 3 | LID-STN-146 |
 | Sample Type Name | 화면 2 | LID-STN-216 |
 | LIS Sample Type Code | 화면 2 | LID-STN-217 |
