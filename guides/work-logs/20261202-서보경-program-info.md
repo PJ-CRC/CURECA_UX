@@ -132,6 +132,7 @@ started: 2026-12-02
 | 1 | 용어 | `glossary/terms.csv` · `glossary/glossary.md` 표기 규칙 · `status-values.csv` · `module-units.csv` | asis 화면 MD 전체 대조 | O | 아래 용어 목록대로 | CURECA "장비 이름. 항상 대문자" / Popup "디스크립션에서 뜨는 것을 말할 때도 컴포넌트 이름으로 씀(Popup 노출)" / T-IOS · L-IOS "TIOS; LIOS (문서 표기로 쓸 때)"만 쓰지 않음. 상태값 · Module · Unit 이름 없음 |
 | 1 | IA | `ia/ia-screens.csv` | 화면 이름 · 경로 · 짝 CID | O | 대상 6개 화면 화면 정보 | Information > Program Info (TI-INF · LI-INF), > Release Note (→ Release Notes, R008 Q5), > Installation information. 짝 CID TI ↔ LI |
 | 1 | UX가이드 (3단계에서 추가) | `Common UX 가이드.md` 4장 공통 글자 규칙 · 4-a (1/4) 날짜 · 시간 | 화면 글자 · Date/Time 표기 (3단계 읽을 것 7) | O | 대상 6개 화면 글자, Installation Information Popup (TI-INF-02-P · LI-INF-02-P) #1 | 공통 글자 규칙: 타이틀 · 버튼 글자는 단어마다 첫 글자 대문자 (C10 · C11) / 4-a: 년 · 월 · 일 · 시각 `YYYY-MM-DD hh:mm` (C8) |
+| 1 | Common UX (3단계에서 추가) | `common-ux/comm-index.md` 컴포넌트 고르는 법 · COMM-5-c Type 1 · 2 · COMM-5-m(1/4) 컴포넌트 · COMM-5-e Type 1 List Card | Program Info #3 · #4 버튼, Popup [X] · [OK], Installation Information 항목 줄 (그리기 요소 고르기) | O | Program Info (TI-INF · LI-INF) #3 · #4, 4개 Popup [X] · [OK] · #1 ~ #4 | Text Button 가르는 법: "누르면 다른 곳(화면 · 팝업 · 문서)으로 가면 Underline" / Popup: 팝업 틀 PC 컴포넌트 없음, 닫기 X Interface/Close, 하단 Square / List Card: "카드 제목 끌 수 없음" → 제목 없는 Popup 줄은 기존 화면에서 따옴 |
 
 **관련 자료 없는 영역 · 요소**
 
