@@ -29,7 +29,7 @@ started: 2026-12-02
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록(Q1 · C2 · C4 · C8 · C9)과 요청자 확인 6을 보여 줌(R008), 답 받으면 절차 1 순서 3 반영부터 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 공통 · 절차 1 / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인" · "설계" 컴포넌트 없이 그린 요소)
+이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록 반영함(Q1 → C13, C2 · C4 · C8 · C9 맞음, 검토 질의 1 → C14, 요청자 확인 6 지금대로) · 기계 검사 통과, 절차 3 UX 확정 물음(R008) - 답 받으면 절차 3 순서 2부터 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 3 · 4 / 작업 기록 "요건 목록" · "변경 확인" · "언어셋")
 
 ## 요청
 
@@ -211,7 +211,7 @@ started: 2026-12-02
 - Program Purpose 부제 `From managing instruments to operating a laboratory that runs itself`: 마침표 없는 부제라 타이틀처럼 보고 공통 글자 규칙으로 고치지 않음(규칙에 없어 판단, Common UX 4장 "타이틀로 볼지 애매한 글자는 작업자가 판단")
 - Release Notes 버전별 내용 · Installation Information 값(V1.01.005 · English · Y)은 예시 데이터라 화면 표기 글자 표에 넣지 않음
 - 0 블록 제목은 원문 `메뉴 정의` 대신 틀 모양 `○○ 화면` · `○○ Popup`으로, 버튼 블록 제목은 `[버튼 이름] 버튼` 모양으로 씀(모양만 바꿈)
-- (3단계 그리기) 화면 제목 `Information`은 그대로 둠: TI-INF-R02 변경 후가 「화면 정보 Title · 0 메뉴 정의」만이라 화면 글자는 바꾸지 않음. 화면 MD "화면 표기 글자" 표에 빠져 있던 `Information` (화면 제목) 줄을 더함 (TI-INF · LI-INF)
+- (3단계 그리기) ~~화면 제목 `Information`은 그대로 둠~~ 바뀜 (12-02, 서보경, 검토 질의 1: 화면 제목도 바뀐 메뉴 이름으로 → `Program Info`, C14): TI-INF-R02 변경 후가 「화면 정보 Title · 0 메뉴 정의」만이라 화면 글자는 바꾸지 않음. 화면 MD "화면 표기 글자" 표에 빠져 있던 `Information` (화면 제목) 줄을 더함 (TI-INF · LI-INF)
 - (3단계 그리기) #3 · #4는 원본에서 글자 한 줄(`Release Notes   Installation information`)이던 것을 Common UX Text Button Underline M 두 개로 그림(COMM-5-c Type 2 가르는 법: 누르면 Popup으로 감 → Underline, 원본 글자 15 → 가까운 M 16). [OK]는 Square Filled L (공통 3-9, 원본 XL)
 - (3단계 그리기) 번호 표시 자리: 원본 자리에서 글자 영역을 덮는 #2 · #3 · #4 · #5(TI-INF · LI-INF), Popup #2(스크롤) · X 번호는 마침 점검 22대로 가리키는 요소 옆을 벗어나지 않게 글자 밖으로 옮김. TI-INF-02-P · LI-INF-02-P #3 C9 라벨은 네 방향 모두 5px 안에서 글자를 가려 규칙대로 오른쪽에 둠
 - (3단계 그리기) 원본에서 따온 글 상자(Popup 제목 · 항목명)가 칸보다 커서 공통 3-10대로 글 상자만 칸에 맞춤(보이는 글자 그대로)
@@ -229,20 +229,26 @@ started: 2026-12-02
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | TI-INF 화면 이름 "Information" | Program Info (화면 정보 화면 · 0 블록 제목, Popup 0 진입 방법 "Program Info 내") | | TI-INF #0 · 화면 정보, TI-INF-01-P · TI-INF-02-P #0 | TI-INF-R02 (요청자 확인 2, R008 Q7) | - (LI-INF는 C2) | - | 맞음 (기계 검사, 2026-12-02) |
-| C2 | LI-INF 화면 이름 "Information" | Program Info (IA 화면 이름, TI-INF와 같게) | | LI-INF #0 · 화면 정보, LI-INF-01-P · LI-INF-02-P #0 | `ia/ia-screens.csv` LI-INF "Program Info", R008 Q7 답 (TI-INF-R02) - LI-INF 반영 대기 항목은 없어 3단계에서 맞춤 | - (L만) | - | |
+| C2 | LI-INF 화면 이름 "Information" | Program Info (IA 화면 이름, TI-INF와 같게) | | LI-INF #0 · 화면 정보, LI-INF-01-P · LI-INF-02-P #0 | `ia/ia-screens.csv` LI-INF "Program Info", R008 Q7 답 (TI-INF-R02) - LI-INF 반영 대기 항목은 없어 3단계에서 맞춤 | - (L만) | - | 맞음 (2026-12-02) |
 | C3 | 패널 화면 정보: TI-INF 경로 "Information > Program", LI-INF CID "LI-STN-02" · 경로 "Information", TI-INF-01-P · LI-INF-01-P 경로 "Information > Installation information Popup", LI-INF-02-P CID "LI-INF-01-P" | TI-INF · LI-INF 경로 Information > Program Info, LI-INF CID LI-INF (Ver 1.0 그대로), TI-INF-01-P · LI-INF-01-P 경로 Information > Program Info > Release Notes, LI-INF-02-P CID LI-INF-02-P | | 화면 정보 (TI-INF · LI-INF · TI-INF-01-P · LI-INF-01-P · LI-INF-02-P) | LI-INF-R01 · TI-INF-01-P-R01 · LI-INF-01-P-R01 · LI-INF-02-P-R01, 뒤 단계용 확인 항목 3 | O | - | 맞음 (기계 검사, 2026-12-02) |
-| C4 | Installation information Popup 경로 "Information > Installation information Popup" | Information > Program Info > Installation Information (IA 경로) | | TI-INF-02-P · LI-INF-02-P 화면 정보 | `ia/ia-screens.csv` (3단계에서 찾음, 반영 대기 항목 없음) | O | - | |
+| C4 | Installation information Popup 경로 "Information > Installation information Popup" | Information > Program Info > Installation Information (IA 경로) | | TI-INF-02-P · LI-INF-02-P 화면 정보 | `ia/ia-screens.csv` (3단계에서 찾음, 반영 대기 항목 없음) | O | - | 맞음 (2026-12-02) |
 | C5 | 0 정의 "Cureca 프로그램", 진입 방법 "LNB의 ‘Information’" | CURECA 프로그램, LNB의 Information > Program Info를 통해 진입 | | TI-INF · LI-INF #0 | TI-INF-R01 · R03, LI-INF-R02 · R03 | O | - | 맞음 (기계 검사, 2026-12-02) |
 | C6 | [X] · [OK] 버튼 번호 · 동작 없음 | [X] · [OK] 버튼 번호 더함, 동작: 클릭 시 Popup 닫힘 | | TI-INF-01-P · LI-INF-01-P #3 · #4, TI-INF-02-P · LI-INF-02-P #5 · #6 | TI-INF-01-P-R03 · LI-INF-01-P-R02 · TI-INF-02-P-R01 · LI-INF-02-P-R02 | O | - | 맞음 (기계 검사, 2026-12-02) |
 | C7 | Release Notes 정렬 정의 없음 | 정렬 Default : 버전 최신순(내림차순) (기존 화면 목록 순서) | | TI-INF-01-P · LI-INF-01-P #1 | 기존 화면 (뒤 단계용 확인 항목 1) | O | - | 맞음 (기존 화면, 2026-12-02) |
-| C8 | Date/Time 값 "2026-04-05 11:22:33" (표기 정의 없음) | 표기 : YYYY-MM-DD hh:mm (값 2026-04-05 11:22) | | TI-INF-02-P · LI-INF-02-P #1 | COMM-4-a(1/4) 날짜 · 시간 `YYYY-MM-DD hh:mm` (UX가이드 4-a, 3단계에서 읽음) | O | O | |
-| C9 | Language 값 표기 정의 없음 | 표기 : 언어 이름 (Deutsch, English, Español, Français, Italiano, Português, 한국어), 정책 참고 POL-COM-004 | | TI-INF-02-P · LI-INF-02-P #3 | POL-COM-004 규칙 2, R008 Q9 (최초 설치 때 언어) | O | - | |
+| C8 | Date/Time 값 "2026-04-05 11:22:33" (표기 정의 없음) | 표기 : YYYY-MM-DD hh:mm (값 2026-04-05 11:22) | | TI-INF-02-P · LI-INF-02-P #1 | COMM-4-a(1/4) 날짜 · 시간 `YYYY-MM-DD hh:mm` (UX가이드 4-a, 3단계에서 읽음) | O | O | 맞음 (2026-12-02) |
+| C9 | Language 값 표기 정의 없음 | 표기 : 언어 이름 (Deutsch, English, Español, Français, Italiano, Português, 한국어), 정책 참고 POL-COM-004 | | TI-INF-02-P · LI-INF-02-P #3 | POL-COM-004 규칙 2, R008 Q9 (최초 설치 때 언어) | O | - | 맞음 (2026-12-02) |
 | C10 | Program Info 버튼 글자 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Installation information → Installation Information` | TI-INF · LI-INF #4 | Common UX 4장 공통 글자 규칙 | O | O | 맞음 (Common UX, 2026-12-02) |
 | C11 | Installation information Popup 제목 · 항목 글자 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Installation information → Installation Information` · `Data reset → Data Reset` | TI-INF-02-P · LI-INF-02-P 화면 제목 · #0 · #4 | Common UX 4장 공통 글자 규칙 | O | O | 맞음 (Common UX, 2026-12-02) |
 | C12 | 영역 · 요소 블록에 Common UX 참고 줄이 없음 | 공통 UX 참고 줄 더함 (COMM-5-c · COMM-5-m(1/4) · COMM-4-a(1/4)) | | 대상 6개 화면 | `flow/3-design.md` 공통 3-3 "공통 UX 참고" | O | - | 맞음 (Common UX, 2026-12-02) |
+| C13 | 버전 예시 `V1.01.005` (표기 형식 정의 없음) | 버전 `V2.0.00`, 디스크립션에 「표기 예 : V2.0.00」 더함 | | TI-INF · LI-INF #2 | Q1의 답 | O | O | 맞음 (2026-12-02) |
+| C14 | 화면 제목 `Information` | 화면 제목 `Program Info` (바뀐 메뉴 이름) | `Information → Program Info` | TI-INF · LI-INF 화면 제목 (번호 없음) | 검토 질의 1 | O | O | 맞음 (2026-12-02) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
+
+| 번호 | 받은 날 | 출처 (요청자 · 고객 UX 검토 · 고객 UI 검토) | 질의 | 관련된 곳 (CID · 디스크립션 번호) | 처리 | 처리한 날 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-02 | 요청자 (R008) | 화면 제목 `Information`(화면 왼쪽 위 메뉴 제목)도 바뀐 메뉴 이름으로 | TI-INF · LI-INF 화면 제목 | 고침 (C14) | 2026-12-02 |
 
 ## 언어셋
 <!-- 4단계 절차 4번. 틀은 flow/4-revise-verify.md "언어셋 틀" -->
@@ -256,7 +262,7 @@ started: 2026-12-02
 | 3 | 2026-12-02 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께, R008 Q10) | 요건 1 | | 고칠 곳 있음 - 고칠 곳은 적지 않음 (→ 5번 줄로 다시 물음) (2026-12-02) |
 | 4 | 2026-12-02 | 1단계 · 절차 5 (질문 6 다시, R008 Q6) | Installation information #4 Data reset(「최초 설치 시, 데이터 초기화 여부에 Y/N 선택한 정보 표기」)의 기준 시점: 최초 설치 / 최신 설치 · 업데이트 / 이번엔 안 함 - 항목 설명을 붙여 다시 물음 | TI-INF-02-P-R03, TI-INF-02-P · LI-INF-02-P #4 | | 1 · 2 일시 · 버전은 최신 설치 버전 기준, 4 Data reset은 최초 설치 때 선택한 내역 → 지금 디스크립션 그대로, TI-INF-02-P-R03 제외 (2026-12-02) |
 | 5 | 2026-12-02 | 1단계 · 절차 5 (질문 7 다시, R008 Q10) | 「고칠 곳 있음」의 고칠 곳이 Q6뿐인지, 다른 곳이 있는지 | 요건 1 | | Q6만 → 요건 목록 · 흐름 그대로 진행 (2026-12-02) |
-| 6 | 2026-12-02 | 3단계 · 예외 | Common UX `Navigation/LNB` `System=L-IOS, 열린 메뉴=Information` 변형에 IA(L-IOS Information 아래 Program Info만)에 없는 하위 메뉴 `Sub menu`가 있음 - 변형을 고칠지(공통 3-2 LNB: 화면에서 고치지 않고 Common UX 변형을 고침, 작업 페이지 밖이라 Claude는 못 고침) | LI-INF LNB | 화면에서 Program Info만 Selected = On, Sub menu는 Off로 둠 | |
+| 6 | 2026-12-02 | 3단계 · 예외 | Common UX `Navigation/LNB` `System=L-IOS, 열린 메뉴=Information` 변형에 IA(L-IOS Information 아래 Program Info만)에 없는 하위 메뉴 `Sub menu`가 있음 - 변형을 고칠지(공통 3-2 LNB: 화면에서 고치지 않고 Common UX 변형을 고침, 작업 페이지 밖이라 Claude는 못 고침) | LI-INF LNB | 화면에서 Program Info만 Selected = On, Sub menu는 Off로 둠 | 지금대로 둠 - Common UX 변형은 고치지 않고, 화면은 Program Info만 Selected = On · Sub menu Off 그대로 (R008 Q11, 2026-12-02) |
 
 ## 이 작업의 논의 대상
 
