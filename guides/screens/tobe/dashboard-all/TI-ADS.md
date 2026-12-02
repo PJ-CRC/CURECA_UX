@@ -32,13 +32,13 @@ figma:
   - <span style="color:red">~~최대 3개 장비까지 보여지는 구조이며~~</span>
   - <span style="color:red">CURECA를 2대 이상 설치한 고객에게만 보이는 메뉴</span>
   - <span style="color:red">설치한 CURECA(최대 3대)를 장비 카드로 나란히 보여 줌</span>
+  - 장비 카드 노출 순서 : Index 오름차순 (왼쪽부터)
 - User Type : Service, Admin, User
 - 정책 참고 : POL-COM-005
 
 **1  CURECA 전환**
 - 설치된 CURECA 장비 목록을 선택할 수 있는 영역
-- <span style="color:red">~~최초 진입 시 첫 번째 인덱스의 CURECA 장비가 기본 선택됨~~</span>
-- <span style="color:red">Default : 첫 번째 인덱스의 CURECA 장비</span>
+- Default : 첫 번째 인덱스의 CURECA 장비
 - 장비명은 "CURECA (Index)" 형식으로 표시됨
 - 정책 참고 : POL-COM-005
 
@@ -80,16 +80,22 @@ figma:
 - <span style="color:red">~~지정된 4개의 상태값만 표시하며, 각 상태값에 해당하는 Module 수를 집계하여 표시~~</span>
 - <span style="color:red">장비 모듈 상태 Ready, Running, Paused, Error 4개만 표시</span>
 - 각 상태값에 해당하는 Module 수를 집계하여 표시
+- <span style="color:red">집계 값이 0이면 '-' 노출</span>
 - 정책 참고 : POL-EQP-001
 
 **10  Instrument Info**
 - 해당 CURECA 장비에 등록된 Module 중 <span style="color:red">~~사용 여부가 '사용' 상태인~~</span> <span style="color:red">Enabled인</span> Module의 수를 Type별로 집계하여 표시
+- <span style="color:red">집계 값이 0이면 '-' 노출</span>
 - 정책 참고 : POL-EQP-009
 
 **11  [전체화면 보기] 버튼**
 - 클릭 시 콘텐츠 영역이 전체 화면으로 확대되어 표시됨 <span style="color:red">~~(상세 UI는 하단 이미지 참조)~~</span>
-- 전체 화면 모드에서는 우측 상단의 [X] 버튼을 통해 기존 화면으로 복귀 가능
+- 전체 화면 모드에서는 <span style="color:red">~~우측 상단의~~</span> <span style="color:red">우측 하단의</span> [X] 버튼을 통해 기존 화면으로 복귀 가능
+- <span style="color:red">공통 UX 참고 : COMM-5-c</span>
 - <span style="color:red">케이스 참고 : TI-ADS/Case > Case 1</span>
+
+**12  Error · Warning 개수**
+- <span style="color:red">해당 CURECA 장비의 Error 개수 · Warning 개수 노출</span>
 
 ## 케이스
 
@@ -102,7 +108,8 @@ figma:
 #### 1-1. [전체화면 보기] 버튼 클릭 시
 
 - 콘텐츠 영역이 전체 화면으로 확대되어 노출
-- 우측 상단 [X] 버튼 클릭 시 기존 화면으로 복귀
+- (11) 우측 하단 [X] 버튼 클릭 시 기존 화면으로 복귀
+- 마우스 커서 이동 시 [X] 버튼 페이드인 노출, 움직임이 없으면 페이드아웃 미노출
 
 ## Alert · Confirm · Toast
 
@@ -122,6 +129,8 @@ figma:
 | 7 | Inventory Status (세 카드 같음) | Insufficient 3 · Low 3 | 기존 원본 그대로 (`glossary/status-values.csv` 재고 상태) |
 | 8 | Waste Bin/Bottle Status (세 카드 같음) | Full 3 · Almost Full 3 | 기존 원본 그대로 (`glossary/status-values.csv` 폐기함/폐액통 상태) |
 | 9 | Instrument Status Ready · Running · Paused · Error | 카드 1 `- 7 1 1` / 카드 2 `1 3 - -` / 카드 3 `1 3 - -` | 기존 원본 그대로 (`glossary/status-values.csv` 장비 모듈 상태) |
+| 12 | Error · Warning 개수 (세 카드 같음) | Error 0 · Warning 1 | 기존 원본 그대로 |
+| 11 | 전체 화면 (Case 1-1) | 장비 카드 3개 · Today’s Orders 값은 본 화면과 같음 | 기존 원본 그대로 (본 화면 값) |
 | 10 | Instrument Info Module 8개 (Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR) | 카드 1 `1 1 2 3 - 1 1 6` / 카드 2 `1 1 1 1 1 1 1 1` / 카드 3 `1 1 3 2 2 2 1 7` | 기존 원본 그대로, Module 이름은 `glossary/modules.csv` |
 
 ## 화면 표기 글자

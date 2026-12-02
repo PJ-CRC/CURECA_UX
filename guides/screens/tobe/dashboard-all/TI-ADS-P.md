@@ -27,7 +27,7 @@ figma:
 ## 디스크립션
 
 **0  메뉴**
-- CURECA 전체 장비의 표기명을 수정하는 <span style="color:red">~~팝업이다.~~</span> <span style="color:red">Popup</span>
+- CURECA 전체 장비의 표기명을 수정하는 Popup
 - User Type : Service, Admin, User
 - <span style="color:red">공통 UX 참고 : COMM-5-m</span>
 
@@ -38,10 +38,10 @@ figma:
 - <span style="color:red">정책 참고 : POL-COM-005</span>
 
 **2  [Cancel] 버튼**
-- 클릭 시, 해당 <span style="color:red">~~팝업~~</span> <span style="color:red">Popup</span> 닫히며, 변경사항 저장되지 않음.
+- 클릭 시, 해당 Popup 닫히며, 변경사항 저장되지 않음.
 
 **3  [Save] 버튼**
-- 변경된 내역 저장되며, <span style="color:red">~~팝업~~</span> <span style="color:red">Popup</span> 닫힘
+- 변경된 내역 저장되며, Popup 닫힘
 
 ## 케이스
 
