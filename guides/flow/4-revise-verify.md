@@ -96,9 +96,9 @@
 
    **질문 대기 — 답을 정해 주실 것**
 
-   | 번호 | 화면 · 위치 | 질문 | 고를 것 | 추천 |
-   | --- | --- | --- | --- | --- |
-   | Q5 | Details 4 Sample Location | Trolley Name과 Trolley ID 중 무엇으로 통일할지 | Name / ID | ID (Inventory 화면이 ID) |
+   | 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 추천 |
+   | --- | --- | --- | --- | --- | --- |
+   | Q5 | Details #4 Sample Location | Trolley Name과 Trolley ID 중 무엇으로 통일할지 | Name / ID | Name: 지금 그린 대로 (Trolley 이름) · ID: Trolley 이름 → Trolley ID | ID (Inventory 화면이 ID) |
 
    **변경 확인 — 맞는지만 봐 주실 것**
 
