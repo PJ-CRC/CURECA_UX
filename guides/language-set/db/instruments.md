@@ -116,10 +116,10 @@
 | LID-INS-058 |  | 사용 | 법인 검토 완료 | T | txt | Sealer |  | - | - | - | - | - | LID-COM-TRM-028 |  | Instrument | TI-INS-02-01-P |
 | LID-INS-059 |  | 사용 | AI 번역 | L | txt | Unlock the door? |  | Door entsperren? | Destravar a door? | ¿Desbloquear la door? | Sbloccare la door? | Déverrouiller la door ? |  |  | Instrument | LI-INS-01-P |
 | LID-INS-060 |  | 사용 | AI 번역 | T/L | btn | View All |  | Alle anzeigen | Ver tudo | Ver todo | Visualizza tutto | Tout afficher |  |  | Instrument | TI-INS-01-T / LI-INS-01-T |
-| LID-INS-061 |  | 사용 | AI 번역 | L | txt | Door (Left) |  | - | - | - | - | - |  |  | Instrument | LI-INS-01-P |
-| LID-INS-062 |  | 사용 | AI 번역 | L | txt | Door (Right) |  | - | - | - | - | - |  |  | Instrument | LI-INS-01-P |
+| LID-INS-061 |  | 사용 | AI 번역 | L | txt | Door (Left) |  | - | - | - | - | - | LID-COM-TRM-229 | 디바이스 Door | Instrument | LI-INS-01-P |
+| LID-INS-062 |  | 사용 | AI 번역 | L | txt | Door (Right) |  | - | - | - | - | - | LID-COM-TRM-230 | 디바이스 Door | Instrument | LI-INS-01-P |
 | LID-INS-063 |  | 사용 | AI 번역 | T/L | txt | Lock Status |  | Sperrstatus | Estado de Bloqueio | Estado de Bloqueo | Stato Blocco | État de verrouillage |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
-| LID-INS-064 |  | 사용 | AI 번역 | T/L | txt | Current Temp |  | Aktuelle Temp. | Temp. Atual | Temp. Actual | Temp. Attuale | Temp. actuelle |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-INS-064 |  | 사용 | AI 번역 | T/L | txt | Current Temp. |  | Aktuelle Temp. | Temp. Atual | Temp. Actual | Temp. Attuale | Temp. actuelle |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-065 |  | 사용 | AI 번역 | L | txt | Please close the door. |  | Bitte schließen Sie die Door. | Feche a door. | Cierre la door. | Chiudi la door. | Veuillez fermer la door. |  |  | Instrument | LI-INS-01-P |
 | LID-INS-066 |  | 사용 | AI 번역 | L | txt | The door is open. |  | Die Door ist offen. | A door está aberta. | La door está abierta. | La door è aperta. | La door est ouverte. |  |  | Instrument | LI-INS-01-P |
 | LID-INS-067 |  | 사용 | AI 번역 | L | txt | Close the door, then press Lock again. |  | Schließen Sie die Door und drücken Sie dann erneut „Sperren“. | Feche a door e prima novamente 'Bloquear'. | Cierre la door y vuelva a pulsar 'Bloquear'. | Chiudi la door e premi di nuovo 'Blocca'. | Fermez la door, puis appuyez à nouveau sur « Verrouiller ». |  |  | Instrument | LI-INS-01-P |

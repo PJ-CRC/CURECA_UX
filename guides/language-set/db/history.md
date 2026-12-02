@@ -3227,3 +3227,8 @@
 | 2026-12-02 |  | LID-TMG-028 | Test Management | TI-TMG-02 / LI-TMG-02 | 변경 (ID 변경) | hr · min (LID-STN-173) | 00h 00m | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 (CID는 이미 있음) | Claude (서보경 작업, 정다예 이어 받음) |
 | 2026-12-02 |  | LID-STN-208 | LIS Setting | TI-STN-04-01-T | 변경 (표기 규칙) | Enter IP Address | Enter IP address | Placeholder는 첫 글자만 대문자, 약어 IP는 대문자 (UX가이드 4장 공통 글자 규칙) · LIS Setting 디스크립션 점검 (2026-12-02 채팅) | Claude (서보경 요청) |
 | 2026-12-02 |  | LID-STN-269 | LIS Setting | TI-STN-04-01-T | 변경 (표기 규칙) | Enter Port | Enter port | Placeholder는 첫 글자만 대문자 (UX가이드 4장 공통 글자 규칙) · LIS Setting 디스크립션 점검 (2026-12-02 채팅) | Claude (서보경 요청) |
+| 2026-12-02 |  | LID-INS-064 | Instrument | TI-INS-02-T / LI-INS-02-T | 변경 | Current Temp | Current Temp. | 작업 기록 20261202-최고관리자-instrument-language · 5단계 언어셋 반영 (Workbench R021) (요청자 확인 11, 법인 검토 완료 줄의 Temp. 표기) | Claude (최고관리자 작업) |
+| 2026-12-02 |  | LID-COM-TRM-229 | 공통 |  | 추가 |  | Door (Left) | 작업 기록 20261202-최고관리자-instrument-language · 5단계 언어셋 반영 (Workbench R021) (요청자 확인 1 - 공통 용어로 추가) | Claude (최고관리자 작업) |
+| 2026-12-02 |  | LID-COM-TRM-230 | 공통 |  | 추가 |  | Door (Right) | 작업 기록 20261202-최고관리자-instrument-language · 5단계 언어셋 반영 (Workbench R021) (요청자 확인 2 - 공통 용어로 추가) | Claude (최고관리자 작업) |
+| 2026-12-02 |  | LID-INS-061 | Instrument | LI-INS-01-P | 변경 | Door (Left) | Door (Left) | 작업 기록 20261202-최고관리자-instrument-language · 5단계 언어셋 반영 (Workbench R021) (글자 그대로, 공통 LID-COM-TRM-229 참조로 바꿈) | Claude (최고관리자 작업) |
+| 2026-12-02 |  | LID-INS-062 | Instrument | LI-INS-01-P | 변경 | Door (Right) | Door (Right) | 작업 기록 20261202-최고관리자-instrument-language · 5단계 언어셋 반영 (Workbench R021) (글자 그대로, 공통 LID-COM-TRM-230 참조로 바꿈) | Claude (최고관리자 작업) |
