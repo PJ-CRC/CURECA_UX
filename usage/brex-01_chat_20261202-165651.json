@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261202-165651",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T16:56:51+09:00",
+  "from": "2026-12-02T16:55:48+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "이거 말하는거야? 이게 사실 존재하는 것이 맞고 이 상태값이 명시적으로 쓰이는 곳은 런리포트에 쓰이고 Test status에는 사용되지 않아.…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 8
+  },
+  "calls": 8,
+  "input": 18,
+  "cacheWrite": 15732,
+  "cacheRead": 5774052,
+  "output": 6786,
+  "total": 5796588,
+  "usd": 1.4165
+}
