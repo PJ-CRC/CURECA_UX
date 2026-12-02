@@ -27,7 +27,6 @@
 | TI-INF-01-P-R02 | Information | Release Notes Popup (TI-INF-01-P) | 기준 자료 변경 | "Release Notes"(화면), "Release Note"(IA) | Release Notes (화면 그대로, IA를 5단계에 Release Notes로 고침, 요청자 답 2026-12-02) | `ia/ia-screens.csv` | 작업 중 (20261202-서보경-program-info) |
 | TI-INF-01-P-R03 | Information | Release Notes Popup (TI-INF-01-P) | 점검 발견 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 화면 글자 | 작업 중 (20261202-서보경-program-info) |
 | TI-INF-02-P-R01 | Information | Installation information Popup (TI-INF-02-P) | 점검 발견 | [OK], [X] 버튼 동작 설명 없음 | 버튼 동작 추가 (팝업 닫힘) | 화면 글자 | 작업 중 (20261202-서보경-program-info) |
-| TI-INF-02-P-R03 | Information | Installation information Popup (TI-INF-02-P) | 점검 발견 | 4 Data reset이 최초 설치 때 값인지, 업데이트 때 값인지 (1은 최신 업데이트 일시) | 기준 시점을 1과 맞춤 | 디스크립션 1, 4 | 대기 |
 | TI-INF-03-01-R01 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | 화면 이름 "Run Report", 경로 "Information > Run Report" | IA는 "Report" (Information > Report). 어느 쪽으로 맞출지 정함 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-INF-03-01-R02 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | User Type별 접근 정의 없음 | 디스크립션에 넣음: T-IOS에서만 보이는 메뉴이며, Service·Admin·User 모두 볼 수 있음 | `policy/permission-matrix.csv` Information > Report, POL-SMP-004 규칙 6 | 대기 |
 | TI-INF-03-01-R03 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | 1-2 "검사 상태를 단일 선택" | 검사 배치 완료 상태 (값은 상태값 표와 같음) | `glossary/status-values.csv` 검사 배치 완료 상태 | 대기 |
