@@ -2,11 +2,11 @@
   "id": "brex-01_R004",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-02T09:44:19+09:00",
+  "status": "대기",
+  "at": "2026-12-02T10:00:14+09:00",
   "createdAt": "2026-11-30T19:42:38+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R004",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,24 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3538-16293&t=OAli4FcnreqZfh0m-1",
-  "note": "4단계 · 20261130-서보경-dashboard · 언어셋 DB를 다시 확인했습니다. 말씀대로 Test Status 글자이고, Dashboard는 Test Status 줄을 따르게 바꿨습니다(Q17 ~ Q20).\n\n**[DB 다시 확인]**\n- `Elapsed Time` · `Estimated Total Time` · `hr` · `min` · `Progress`는 Test Status To-Be 화면(LI-TMG-02 화면 MD 「화면 표기 글자」) 글자인데, 언어셋 DB의 Test Status(TI-TMG-02 · LI-TMG-02) 줄은 아직 옛 글자입니다: `Elapsed` LID-TMG-026 · `Estimated Total` LID-TMG-027 · `00h 00m` LID-TMG-028. `Progress` · `hr` · `min` 줄은 Test Status에 없습니다(`Processed` LID-DAS-017 · `Total` LID-SPT-023은 있음).\n- DB 전체에 `Elapsed Time` · `Estimated Total Time`은 Dashboard의 `삭제` 줄(LID-DAS-003 · 004)뿐이고, `hr` 줄은 없습니다.\n- 그래서 이 글자들은 Test Status 언어셋에서 고칠 일입니다. Test Status 작업(20261201-서보경-test-status)은 아직 4단계 언어셋 정리 전이라, 거기서 정하도록 그 작업 기록에 넘겼습니다.\n\n**[고친 것] Q17 ~ Q20: Test Status 줄을 따름**\n- 작업 기록 언어셋 표: 새 줄(Elapsed Time · Estimated Total Time · hr) · CID 추가(min LID-STN-173 · Progress LID-SPT-003) · CID 빼기(LID-TMG-026 ~ 028)를 모두 지움 → 「Test Status 줄을 따름」 한 줄로\n- TI-DAS · LI-DAS 화면 MD Language ID: Elapsed Time · Estimated Total Time · hr · min · Progress → `Test Status 언어셋을 따름 (LI-TMG-02 작업)`, Processed LID-DAS-017 · Total LID-SPT-023은 그대로\n- Test Status 작업 기록 「뒤 단계용 확인 항목」에 한 줄: 언어셋 정리 때 이 5글자를 Test Status 줄로 맞추고, Dashboard(TI-DAS · LI-DAS)도 같은 줄을 씀\n- Figma는 바뀌지 않음(화면 글자 그대로)\n\n**[질문 대기] 답해 주실 것** (Q21 · Q22는 앞 차례 추천값으로 반영돼 있음 — 다르면 고르세요)\n\n| Q | 물은 것 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- |\n| C1 | Q17 ~ Q20을 위처럼 「Test Status 줄을 따름」으로 정리 | 맞음 / 되돌림 | **맞음** | 맞음: 지금 그대로 · 되돌림: 바꿀 곳을 적어 주세요 |\n| Q21 | 공통 글자 규칙(UX가이드 4장)대로 고칠지: 디스크립션 6 · 케이스 1-2 `Shown only if system running or Inbound Trolley docked` → 끝에 `.` / 디스크립션 6 · 7 · 케이스 1-2 `No actions required` → `No actions required.` / LI-DAS 케이스 2-2 Popup `Run(Test) is being stopped` → `Run(Test) Is Being Stopped` | 규칙대로 고침 / 그대로 | **규칙대로 고침** | 규칙대로 고침: 지금 Figma 그대로(C39) · 그대로: Figma 3곳 되돌리고 C39 지움 |\n| Q22 | 언어셋의 Dashboard 상태값 줄(Initializing · Ready · Stopping · Partial Running · Paused · Error, TI-DAS는 Not Initialized도)은 화면 4 · 5 값으로 나오는데 화면 MD 표에는 예시 Running만 있었음 | 표에 더함 / CID 뺌 | **표에 더함** | 표에 더함: 화면 MD 표에 상태값 줄 둠, 언어셋 CID 그대로(지금 상태) · CID 뺌: 그 줄들에서 TI-DAS · LI-DAS 뺌 |\n| Q23 | 위를 맞춘 뒤 UX 다시 확정할지 | 확정 · 기계 검사 / 확정만 / 아직 | **확정 · 기계 검사** | 확정 · 기계 검사: UX 확정 날짜를 고치고 고친 화면 기계 검사 뒤 4단계 절차 6부터 · 확정만: 검사 없이 절차 6 · 아직: 더 고칠 곳을 적어 주세요 |\n\n규칙 점검: 이번 차례 4단계 「하지 않는 것」 지킴(다른 메뉴 언어셋 줄은 고치지 않고 그 작업 기록에 넘김)\n작업 기준: basis 2026-12-01 16:32 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "C1 · Q21 ~ Q23에 답해 주세요(Q17 ~ Q20은 「Test Status 줄을 따름」으로 정리함)",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      },
-      {
-        "label": "표에 답 적음"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-02T09:23:23+09:00",
@@ -60,6 +49,12 @@
       "by": "서보경",
       "q": "Q17 ~ Q23에 답해 주세요. Q17 ~ Q20은 「Test Status 줄 그대로」(새 줄 · CID 빼기 없음)를 새로 권합니다",
       "text": "언어셋에 없는 글자를 새 줄로 넣는 것입니다(앞 차례 추천: Elapsed Time · Estimated Total Time · hr). -> 이거 자체가 Test Status에 있어야하는 글자야 언어셋DB 다시 확인해줘"
+    },
+    {
+      "at": "2026-12-02T10:00:14+09:00",
+      "by": "서보경",
+      "q": "C1 · Q21 ~ Q23에 답해 주세요(Q17 ~ Q20은 「Test Status 줄을 따름」으로 정리함)",
+      "text": "방금 대답한거 \"Elapsed Time · Estimated Total Time · hr · min · Progress\" 이런것들 언어셋 DB가 맞고, 이게 UX에 반영이 안되어있던 부분이라, 신규 추가가 아니라. 해당 단어가 맞음이야. 신규 추가해주는거 다시 제거해주고, Test Status DB에 있는 단어와 맞춰서 추가해주면 될거 같아. 이해했니?"
     }
   ],
   "raws": [
