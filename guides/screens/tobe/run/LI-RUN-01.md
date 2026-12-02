@@ -171,15 +171,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | --- | --- | --- |
 | Run Preparation | 화면 제목 | LID-RUN-012 |
 | STEP {n} | 화면 1 (n = 1 · 2 · 3 · 4) | LID-STN-063 |
-| Check Samples | 화면 1 | |
-| Check Consumables | 화면 1 | |
-| Check Reagents | 화면 1 | |
-| Check Waste Bin/Bottle | 화면 1 | |
+| Check Samples | 화면 1 | LID-RUN-013 |
+| Check Consumables | 화면 1 | LID-RUN-015 |
+| Check Reagents | 화면 1 | LID-RUN-016 |
+| Check Waste Bin/Bottle | 화면 1 | LID-RUN-042 |
 | Total Samples | 화면 2-1 | LID-RUN-017 |
 | STAT Samples | 화면 2-2 | LID-RUN-018 |
 | Sample ID | 화면 3-1 · 4-1 | LID-RUN-019 |
 | Order Date | 화면 3-2 · 4-1 | LID-RUN-020 |
-| Select a date | 화면 3-2 | |
+| Select a date | 화면 3-2 | LID-RUN-021 |
 | STAT Only | 화면 3-3 | LID-RUN-022 |
 | Reset | 화면 3-4 | LID-EVT-022 |
 | Search | 화면 3-5 | LID-STN-016 |

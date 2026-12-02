@@ -263,10 +263,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | --- | --- | --- |
 | Run Preparation | 화면 제목 | LID-RUN-012 |
 | STEP {n} | 화면 진행 상태 (n = 1 · 2 · 3 · 4) | LID-STN-063 |
-| Check Samples | 화면 진행 상태 | |
-| Check Consumables | 화면 진행 상태 | |
-| Check Reagents | 화면 진행 상태 | |
-| Check Waste Bin/Bottle | 화면 진행 상태 | |
+| Check Samples | 화면 진행 상태 | LID-RUN-013 |
+| Check Consumables | 화면 진행 상태 | LID-RUN-015 |
+| Check Reagents | 화면 진행 상태 | LID-RUN-016 |
+| Check Waste Bin/Bottle | 화면 진행 상태 | LID-RUN-042 |
 | Status | 화면 1 | LID-EVT-017 |
 | Insufficient | 화면 1 · 2-4 | LID-DAS-028 |
 | Low | 화면 1 · 2-4 | LID-DAS-029 |
@@ -281,13 +281,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Required Qty | 화면 2-3 · 3-6 | LID-RUN-031 |
 | Location | 화면 3-2 | LID-RUN-050 |
 | Capacity | 화면 3-4 | LID-IVT-022 |
-| Item Details | 화면 3-7 | |
+| Item Details | 화면 3-7 | LID-IVT-137 |
 | Shown only for fixed-capacity storage. | 케이스 Case 1-1 | LID-RUN-052 |
 | Displays the additional quantity required based on current inventory. | 케이스 Case 1-1 | LID-RUN-032 |
 | Status is determined by run availability. | 케이스 Case 1-1 | LID-RUN-053 |
-| Sufficient (enough stock). | 케이스 Case 1-1 | |
-| Low (partial shortage). | 케이스 Case 1-1 | |
-| Insufficient (no stock). | 케이스 Case 1-1 | |
+| Sufficient (enough stock). | 케이스 Case 1-1 | LID-RUN-054 |
+| Low (partial shortage). | 케이스 Case 1-1 | LID-RUN-055 |
+| Insufficient (no stock). | 케이스 Case 1-1 | LID-RUN-056 |
 | Cancel | 화면 6 | LID-STN-021 |
 | Previous | 화면 7 | LID-RUN-027 |
 | Next | 화면 8 | LID-RUN-025 |

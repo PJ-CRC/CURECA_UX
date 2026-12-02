@@ -149,10 +149,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | --- | --- | --- |
 | Notifications Before Run Preparation | 화면 1 | LID-RUN-001 |
 | Please check all of the items below and run it again. | 화면 1 | LID-RUN-002 |
-| Sample Not Detected | 화면 2 | |
-| No samples are docked or sample data cannot be loaded. Please check and try again. | 화면 2 | |
-| Consumable Trolley Not Detected | 화면 3 | |
-| The trolley is not docked or has no data. Please check and try again. | 화면 3 | |
+| Sample Not Detected | 화면 2 | LID-RUN-003 |
+| No samples are docked or sample data cannot be loaded. Please check and try again. | 화면 2 | LID-RUN-004 |
+| Consumable Trolley Not Detected | 화면 3 | LID-RUN-063 |
+| The trolley is not docked or has no data. Please check and try again. | 화면 3 | LID-RUN-064 |
 | No Tray Detected On Trolley 1F (Consumable Trolley) | 화면 4 | LID-RUN-040 |
 | Please place an empty tray on trolley 1F and try again. | 화면 4 | LID-RUN-041 |
 | Network Status | 화면 5 | LID-RUN-005 |

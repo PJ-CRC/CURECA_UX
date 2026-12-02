@@ -144,18 +144,18 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | --- | --- | --- |
 | Run Preparation | 화면 제목 | LID-RUN-012 |
 | STEP {n} | 화면 1 (n = 1 ~ 5) | LID-STN-063 |
-| Check Samples | 화면 1 | |
-| Check Test Protocol | 화면 1 | |
-| Check Consumables | 화면 1 | |
-| Check Reagents | 화면 1 | |
-| Check Waste Bin/Bottle | 화면 1 | |
+| Check Samples | 화면 1 | LID-RUN-013 |
+| Check Test Protocol | 화면 1 | LID-RUN-014 |
+| Check Consumables | 화면 1 | LID-RUN-015 |
+| Check Reagents | 화면 1 | LID-RUN-016 |
+| Check Waste Bin/Bottle | 화면 1 | LID-RUN-042 |
 | Pre-Treatment Protocol | 화면 2 | LID-STN-002 |
 | Extraction Protocol | 화면 3 | LID-STN-003 |
 | Items | 화면 2 · 3 | LID-STN-006 |
 | Please load any additional consumables resulting from the protocol change into the trolley. | 화면 2-2 | LID-RUN-026 |
 | Protocol Name | 화면 2-1 · 3-1 | LID-STN-007 |
 | Usage | 화면 2-1 · 3-1 | LID-STN-008 |
-| Modified By | 화면 2-1 · 3-1 | |
+| Modified By | 화면 2-1 · 3-1 | LID-STN-009 |
 | Modified Date/Time | 화면 2-1 · 3-1 | LID-STN-010 |
 | SG protocol | 화면 2-1 · 3-1 (Protocol Name · Badge) | LID-STN-013 |
 | Applied | 화면 2-1 · 3-1 | LID-STN-014 |

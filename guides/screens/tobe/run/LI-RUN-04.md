@@ -207,10 +207,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | --- | --- | --- |
 | Run Preparation | 화면 제목 | LID-RUN-012 |
 | STEP {n} | 화면 진행 상태 (n = 1 · 2 · 3 · 4) | LID-STN-063 |
-| Check Samples | 화면 진행 상태 | |
-| Check Consumables | 화면 진행 상태 | |
-| Check Reagents | 화면 진행 상태 | |
-| Check Waste Bin/Bottle | 화면 진행 상태 | |
+| Check Samples | 화면 진행 상태 | LID-RUN-013 |
+| Check Consumables | 화면 진행 상태 | LID-RUN-015 |
+| Check Reagents | 화면 진행 상태 | LID-RUN-016 |
+| Check Waste Bin/Bottle | 화면 진행 상태 | LID-RUN-042 |
 | Status | 화면 1 | LID-EVT-017 |
 | Full | 화면 1 · 2-2 · 3-4 | LID-DAS-030 |
 | Almost Full | 화면 1 · 2-2 · 3-4 | LID-DAS-031 |
