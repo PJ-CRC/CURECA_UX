@@ -2,8 +2,8 @@
   "id": "brex-01_R009",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-02T16:58:20+09:00",
+  "status": "보류",
+  "at": "2026-12-02T17:00:41+09:00",
   "createdAt": "2026-12-02T16:57:44+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,16 +18,27 @@
   "type": "요청",
   "layout": "",
   "text": "SMTP setting 메뉴 옮겨주되, 2단계까지하고 멈춰줘\n\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-595084&t=IZQQjTvEOD02fTit-1",
-  "note": "작업규칙(CURECA) 읽고 1단계 시작",
+  "note": "케이스 3 · 1단계 · 20261202-서보경-smtp-setting — 요건 목록을 정리했습니다. 확인해 주시면 2단계(근거 · 분석)까지 하고 멈춥니다.\n\n**[1단계] 요건 목록을 확인해 주세요**\n\n**1. 요건 목록**\n- 요건 1. SMTP Setting 화면을 「SMTP Setting_asis(작업중)」 기준으로 「SMTP Setting_tobe(작업중)」 페이지에 다시 그림\n  - 경로: 8 옮겨 다시 그림 (케이스 3) · 지나가는 단계 1 → 2 → 3 → 4 → 5 (이번 요청은 2단계까지) · UI 작업: 대상 아님 (케이스 3 기본, 4단계에서 다시 정함)\n  - 대상 화면: SMTP Setting (TI-STN-06) · 케이스 3 · 작업 대상 O (짝 화면 없음, T-IOS 단독)\n\n**2. 찾았지만 대상 아님**\n- Create New User (TI-STN-05-01-P) · Account Created (TI-STN-05-02-P) · User Details (TI-STN-05-03-P): SMTP 설정 여부로 안내 문구 · 팝업 케이스를 나눌 뿐, 옮겨 다시 그려도 바뀌지 않음\n\n**3. 영향 화면** — 없음. 같은 글자 · Common UX 번호 · 호출 관계로 찾았으나 다른 메뉴에서 맞춰 고칠 화면 없음 (2단계에서 정책으로 다시 찾음)\n\n**4. 대상 화면의 반영 대기 항목** — TI-STN-06-R01 · R02 · R03 (아래 Q1 ~ Q3)\n\n[질문 대기]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ1 반영 대기 TI-STN-06-R01: SMTP Setting (TI-STN-06) #2 SMTP Server 예시 값을 무엇으로 바꿀까요?\n  - smtp.example.com (추천)\n    TI-STN-06 #2 SMTP Server: \\\\192.168.0.100\\data\\csv → smtp.example.com\n  - 192.168.0.100\n    TI-STN-06 #2 SMTP Server: \\\\192.168.0.100\\data\\csv → 192.168.0.100\n  - 바꾸지 않음\n  - 이번엔 안 함\n  지금 예시 값이 파일 경로 모양이라 서버 주소 예시로 바꾸자는 항목입니다.\nQ2 반영 대기 TI-STN-06-R02 (PD-0002): Use SMTP Feature를 Enable에서 Disable로 바꿨을 때 어떻게 저장할까요?\n  - (나) Save 활성화 (추천)\n    TI-STN-06 #5 [Save]: Disable로 바꾼 것도 변경으로 보고 [Save] 활성화 → Confirm_010으로 저장\n  - (가) 자동 저장\n    TI-STN-06 #1: Disable로 바꾸는 순간 바로 저장해 SMTP를 끔\n  - 3단계 질문 대기\n    정하지 않고 반영해 3단계에서 질문 대기로 그림\n  - 이번엔 안 함\n  지금 디스크립션은 Disable이면 [Save] 비활성화라 끌 방법이 없습니다(POL-SYS-003 규칙 4도 팀 논의 중).\nQ3 반영 대기 TI-STN-06-R03 (무엇으로 바꿀지 아직 정해지지 않은 항목): TI-STN-06 #2 Port Number 입력 조건(지금 \"입력 조건 없음\")을 이번에 정할까요?\n  - 반영 (추천)\n    2단계에서 정책 · 기준데이터로 찾아 정하고, 없으면 3단계 질문 대기로 그림\n  - 이번엔 안 함\nQ4 위 요건 목록과 흐름대로 진행하고 2단계로 넘어갈까요?\n  - 이대로 진행 (추천)\n  - 고칠 곳 있음\n\n규칙 점검: 1단계 절차 1 ~ 5와 「하지 않는 것」 지킴 (Figma asis 페이지는 열지 않고 asis 화면 MD로만 읽음, To-Be 화면 MD 빈 틀 만듦)\n작업 기준: basis 2026-12-02 16:59 · 작업규칙 rules @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "[1단계] 요건 목록과 Q1 ~ Q4를 확인해 주세요. 추천대로면 「추천대로 진행」을 눌러 주세요.",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      },
+      {
+        "label": "고칠 곳 있음"
+      }
+    ],
+    "free": true
+  },
   "replies": [],
   "raws": [],
-  "work": "",
+  "work": "20261202-서보경-smtp-setting",
   "handoff": null,
   "uid": "JKSB-R009",
   "case": "",
