@@ -2,8 +2,8 @@
   "id": "daye_R008",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-02T12:38:55+09:00",
+  "status": "보류",
+  "at": "2026-12-02T12:39:58+09:00",
   "createdAt": "2026-12-02T11:03:02+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "이부분 작업할꺼야",
-  "note": "Q1 · Q2 추천대로 답 받음 - 작업 기록 이어 읽는 중\n\n작업 기준: basis 2026-12-02 11:47 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "케이스 3 · 4단계 · 20261201-서보경-test-status · UX 다시 확정(2026-12-02) · 기계 검사 하지 않음, 바뀐 글자(Remaining)만 UI팀에 넘길 것으로 보여 드림\n\n**반영한 답**\n- Q1 UX 확정 → 작업 기록 4단계 「남긴 것」 UX 확정 (2026-12-02, 검토 질의 1 뒤 다시 확정)\n- Q2 기계 검사 하지 않음\n- Ver은 다시 묻지 않음(같은 작업), 케이스 3이라 기획 진행 표시는 바꾸지 않음\n\n**UI팀에 넘길 것** (바뀐 화면 표기 글자만, 아래 블록을 복사해 UI팀에 넘겨 주세요)\n\n```text\n[UX → UI 전달] Test Management · Test Status · Test Status 메뉴를 asis에서 tobe로 옮겨 다시 그림 (추가 변경)\nUX 확정: 2026-12-02 (검토 질의 1 반영 뒤 다시 확정)\n요청자: 서보경\n\n■ 1. 작업 범위 (UI 작업 대상)\n• TI-TMG-02 / LI-TMG-02 · Test Status · 다시 그리기 (글자만) · v2.1.14 · Batch 카드 항목명 Remaining Time → Remaining · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4478-26062\n\n■ 2. 변경 정보 (화면마다)\n없음\n\n■ 3. 언어셋 (바뀐 화면 표기 글자)\n• 신규 · TI-TMG-02 · LI-TMG-02 화면 3-1 · 케이스 Case 1 · 3 · 4 (Batch 카드) · Remaining · LID-TMG-025 · 가장 긴 언어 DE: Verbleibend\n  DE Verbleibend · PT Restante · ES Restante · IT Rimanente · FR Restant\n검증 상태: AI 번역 0줄 (모두 법인 검토 완료)\n\n■ 4. 새로 그린 요소 (Common UX에 없어 UX에서 새로 그림)\n없음\n\n■ 5. 상태별 화면 (상태마다 모습이 다른 것)\n없음\n\n■ 6. Alert · Toast (새로 생기거나 바뀐 것)\n없음\n```\n\n- 화면 2-1 전체 요약의 Remaining Time(LID-TMG-024)은 그대로입니다\n- 앞서 넘긴 4줄(Not Tested · Elapsed · Estimated Total · 00h 00m)은 바뀌지 않았습니다\n\n[질문 대기] UI팀 작업 · 고객 UI 검토를 기다립니다\n\n규칙 점검: 4단계 절차 3 「UX 확정 뒤에 고칠 때」(다시 확정 → 바뀐 화면 표기 글자만 ui-handover 양식) · 「하지 않는 것」 지킴. Figma는 고치지 않음\n\n작업 기준: basis 2026-12-02 11:47 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "바뀐 글자(Remaining)만 UI팀에 넘길 것을 보여 드렸습니다. UI팀 작업 · 고객 UI 검토를 기다립니다. UI 확정되면 알려 주시고, 고객 UI 검토에서 바뀐 것이 있으면 적어 주세요.",
+    "options": [
+      {
+        "label": "UI 확정됨 - 바뀐 것 없음"
+      },
+      {
+        "label": "UI 확정됨 - 바뀐 것 적음"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-02T11:06:16+09:00",
