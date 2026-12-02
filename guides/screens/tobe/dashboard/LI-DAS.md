@@ -246,9 +246,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Test Status | 화면 3 | LID-TMG-022 |
 | Total Batches | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-TMG-023 |
 | Remaining Time | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-TMG-024 |
-| Elapsed Time | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
-| Estimated Total Time | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
-| Progress (Processed / Total) | 화면 3 (Test Status 요약, LI-TMG-02와 같음. Progress · Processed · Total로 나눔) | LID-SPT-003 · LID-DAS-017 · LID-SPT-023 |
+| Elapsed Time | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | Test Status 언어셋을 따름 (LI-TMG-02 · 작업 기록 20261201-서보경-test-status 언어셋에서 정함) |
+| Estimated Total Time | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | Test Status 언어셋을 따름 (LI-TMG-02 · 작업 기록 20261201-서보경-test-status 언어셋에서 정함) |
+| Progress (Processed / Total) | 화면 3 (Test Status 요약, LI-TMG-02와 같음. Progress · Processed · Total로 나눔) | Progress: Test Status 언어셋을 따름 (LI-TMG-02 · 작업 기록 20261201-서보경-test-status 언어셋에서 정함) · LID-DAS-017 · LID-SPT-023 |
 | STAT | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-RUN-024 |
 | Failed | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-DAS-018 |
 | Not Tested | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-DAS-019 |
@@ -257,7 +257,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | PCR Setup | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-SPT-026 |
 | Plate Sealing | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-SPT-032 |
 | PCR | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-SPT-033 |
-| hr · min | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | (hr는 5단계) · LID-STN-173 |
+| hr · min | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | Test Status 언어셋을 따름 (LI-TMG-02 · 작업 기록 20261201-서보경-test-status 언어셋에서 정함) |
 | More | 화면 3-1 · 5-1 · 6-1 · 7-1 · 케이스 Case 1-1 · 1-2 | LID-SPT-015 |
 | Running | 화면 4 · 케이스 Case 2-2 · 화면 3 (Test Status 요약) | LID-DAS-023 |
 | Not Initialized | 케이스 Case 2-1 · 화면 4 (장비 통합 상태 값) | LID-DAS-020 |
