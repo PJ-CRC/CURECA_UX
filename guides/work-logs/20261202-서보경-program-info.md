@@ -79,9 +79,9 @@ started: 2026-12-02
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: Release Notes 버전 목록의 정렬 순서가 디스크립션에 없음 (화면은 최신 버전 V1.01.005가 맨 위) | TI-INF-01-P · LI-INF-01-P #1 | 3단계 | |
-| 2 | 1. 기능 정의가 안 된 요소: #2 버전 표기 형식(`V1.01.005`)과 #5 Program Purpose 문구의 출처(고정 문구인지)가 디스크립션에 없음 | TI-INF · LI-INF #2 · #5 | 3단계 | |
-| 3 | 5. 대상 화면에서 찾은 고칠 점: 패널 경로 `Information > Program` (TI-INF) · `Information` (LI-INF) → IA 경로 `Information > Program Info` | TI-INF · LI-INF 화면 정보 | 3단계 | |
+| 1 | 1. 기능 정의가 안 된 요소: Release Notes 버전 목록의 정렬 순서가 디스크립션에 없음 (화면은 최신 버전 V1.01.005가 맨 위) | TI-INF-01-P · LI-INF-01-P #1 | 3단계 | C7 |
+| 2 | 1. 기능 정의가 안 된 요소: #2 버전 표기 형식(`V1.01.005`)과 #5 Program Purpose 문구의 출처(고정 문구인지)가 디스크립션에 없음 | TI-INF · LI-INF #2 · #5 | 3단계 | Q1 (#2 버전 표기 형식) · 근거로 풀림 (#5 기존 디스크립션 "현재 화면기준으로 문구 적용") |
+| 3 | 5. 대상 화면에서 찾은 고칠 점: 패널 경로 `Information > Program` (TI-INF) · `Information` (LI-INF) → IA 경로 `Information > Program Info` | TI-INF · LI-INF 화면 정보 | 3단계 | C3 |
 | 4 | 5. 대상 화면에서 찾은 고칠 점: 로고 옆 글자 `TIOS` · `LIOS` → `T-IOS` · `L-IOS` (용어집 표준어인지 2단계 용어 대조에서 확인) | TI-INF · LI-INF #1 · LNB | 2단계 (용어 대조) | 근거로 풀림 (`glossary/terms.csv` T-IOS / L-IOS: TIOS · LIOS는 문서 표기로 쓸 때만 쓰지 않음 - 로고 화면 글자는 바꾸지 않음, 용어 목록) |
 | 5 | 4. 요청과 기존 화면이 맞지 않는 곳: Installation information #3 Language "최초 설치 시 선택한 언어"와 System Setting의 Language 변경(POL-COM-004 규칙 2 · 5) - 설치 뒤 언어를 바꿀 수 있으면 무엇을 보이는지 (반영 대기 TI-INF-02-P-R02) | TI-INF-02-P · LI-INF-02-P #3 | 2단계 (정책 대조, 못 풀면 3단계 질문 대기) | 1단계 요청자 답으로 풀림 (R008 Q9: 최초 설치 때 언어 그대로, 고객 결정, 2026-12-02) |
 
@@ -131,6 +131,7 @@ started: 2026-12-02
 | 1 | Common UX | `common-ux/comm-index.md` COMM-5-c Button | Program Info #3 · #4 버튼, Popup [OK] | - | | 조건 줄 없음(Style · 크기 · 가르는 법은 모양 · 컴포넌트라 3단계 몫) |
 | 1 | 용어 | `glossary/terms.csv` · `glossary/glossary.md` 표기 규칙 · `status-values.csv` · `module-units.csv` | asis 화면 MD 전체 대조 | O | 아래 용어 목록대로 | CURECA "장비 이름. 항상 대문자" / Popup "디스크립션에서 뜨는 것을 말할 때도 컴포넌트 이름으로 씀(Popup 노출)" / T-IOS · L-IOS "TIOS; LIOS (문서 표기로 쓸 때)"만 쓰지 않음. 상태값 · Module · Unit 이름 없음 |
 | 1 | IA | `ia/ia-screens.csv` | 화면 이름 · 경로 · 짝 CID | O | 대상 6개 화면 화면 정보 | Information > Program Info (TI-INF · LI-INF), > Release Note (→ Release Notes, R008 Q5), > Installation information. 짝 CID TI ↔ LI |
+| 1 | UX가이드 (3단계에서 추가) | `Common UX 가이드.md` 4장 공통 글자 규칙 · 4-a (1/4) 날짜 · 시간 | 화면 글자 · Date/Time 표기 (3단계 읽을 것 7) | O | 대상 6개 화면 글자, Installation Information Popup (TI-INF-02-P · LI-INF-02-P) #1 | 공통 글자 규칙: 타이틀 · 버튼 글자는 단어마다 첫 글자 대문자 (C10 · C11) / 4-a: 년 · 월 · 일 · 시각 `YYYY-MM-DD hh:mm` (C8) |
 
 **관련 자료 없는 영역 · 요소**
 
@@ -154,7 +155,11 @@ started: 2026-12-02
 | 요건 1 · Installation information Popup (TI-INF-02-P · LI-INF-02-P) #3 Language | 정책에 있음 | POL-COM-004 규칙 2 (언어 이름), 값의 기준 시점은 R008 Q9 (최초 설치 때 언어, 고객 결정) | 3단계에서 디스크립션 끝에 POL-COM-004 |
 | 요건 1 · Release Notes Popup · Installation information Popup 틀 · 스크롤 | Common UX 동작과 같음 | COMM-5-m(1/4) 조건 | 줄 만들지 않음 (설계에 쓸 규칙에 옮김) |
 
-- 기존 화면이 정책과 다른 곳 · 정책에 없음 · 정책을 바꿔야 함: 없음
+| 요건 1 · Installation Information Popup (TI-INF-02-P · LI-INF-02-P) #1 Date/Time (3단계에서 추가) | 기존 화면이 정책과 다름 | COMM-4-a(1/4) `YYYY-MM-DD hh:mm` (기존 `2026-04-05 11:22:33`) | C8 |
+| 요건 1 · Installation Information Popup (TI-INF-02-P · LI-INF-02-P) 화면 정보 경로 (3단계에서 추가) | 기존 화면이 정책과 다름 | `ia/ia-screens.csv` Information > Program Info > Installation information | C4 |
+| 요건 1 · Program Info (LI-INF) 화면 이름 (3단계에서 추가) | 기존 화면이 정책과 다름 | `ia/ia-screens.csv` LI-INF Program Info | C2 |
+
+- 2단계에서는 기존 화면이 정책과 다른 곳 · 정책에 없음 · 정책을 바꿔야 함이 없었음. 위 (3단계에서 추가) 줄은 3단계에서 UX가이드 4장 · IA를 더 읽어 찾음
 
 **정책 수정 범위**
 
