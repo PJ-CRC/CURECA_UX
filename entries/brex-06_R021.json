@@ -71,6 +71,11 @@
       "at": "2026-12-02T17:56:47+09:00",
       "text": "R021은 다시 「보류」로 두었습니다. Q1 ~ Q11은 여전히 답을 기다리고 있습니다.\n\n- **바꾼 것:** 요청자 답(「수정안 | 현재로 구분해서 알려달라」)대로 질문을 표로 다시 올렸습니다. 칸은 「Q | 화면 위치 | 현재 | 수정안 | 고를 것」입니다.\n- **수정안 칸은 비워 두었습니다:** 작업규칙상 언어셋 줄 확인 항목은 Claude가 안을 만들지 않습니다. UI 글자가 지금과 다르면 요청자가 `Q번호: UI 글자`로 적은 글자가 수정안이 됩니다. 수정안을 Claude가 만들어 보이기를 원하면 고를 수 있게 「Claude가 수정안 만들기」 답을 넣었습니다. 이건 작업규칙과 다른 방법이라, 그 답을 고를 때만 합니다.\n- **작업 기록:** `이어서 작업할 곳:` 줄을 고쳤습니다. Figma와 반영 대기 목록은 아직 고치지 않았습니다.",
       "cut": false
+    },
+    {
+      "at": "2026-12-02T17:58:57+09:00",
+      "text": "R021 is back in 「보류」. The requester said to compare with the language set DB, so I checked all 11 screen texts against `language-set/db/` and re-asked Q1 ~ Q11 as a 「현재 | 수정안」 table.\n\n**What the comparison found**\n- All 11 already have a row in the language set DB with exactly the same text. Every one of those rows is 「AI 번역」 (made from the UX screen text in R014), so none has been through 법인 검토.\n- I only filled 수정안 where the DB has a 「법인 검토 완료」 row or an earlier source text that differs from the current text:\n  - **Q5**: `Close the door and check the lock.` (LID-MAS-156)\n  - **Q6**: `Sample Pre-treatment (Prep) System` (the v0.06 source text)\n  - **Q11**: `Current Temp.` - the 「법인 검토 완료」 rows all write it as `Temp.`, e.g. `Temp.(˚C)`\n- The other 8 have no differing DB text, so 수정안 is 「-」 (keep the current text).\n\n**Recommendation**: 수정안 only for Q11; keep the current text for the other 10. The requester picks 현재 유지 / 수정안 / UI 글자 적음 for each Q.\n\n**Where things stand**\n- Q12 and Q13 were answered earlier, and their answers are recorded in the work log.\n- I updated the work log's `이어서 작업할 곳:` line.\n- Figma and the pending-changes list are still unchanged.\n\nThe rule says Claude doesn't propose text for these language-set items. I only used DB text as 수정안 because the requester asked for the DB comparison, and the Q11 수정안 adds the `Temp.` form the DB uses.",
+      "cut": false
     }
   ],
   "work": "20261202-최고관리자-instrument-language",
