@@ -2,8 +2,8 @@
   "id": "brex-01_R008",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-02T19:45:55+09:00",
+  "status": "보류",
+  "at": "2026-12-02T19:50:19+09:00",
   "createdAt": "2026-12-02T11:09:55+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,41 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 작업페이지로 요청했던 'JKSB-R007' 이거 다시 여기 작업페이지로 해줘",
-  "note": "4단계 · Q5 제목 · 부제 마침표 반영, 기계 검사, UX 확정 이어 하는 중\n\n작업 기준: basis 2026-12-02 16:40 · 작업규칙 rules @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 4단계 · 20261202-서보경-program-info · Q4 · Q5 반영 뒤 UX 확정, 언어셋 대조까지 함 - 본문 언어셋(Q3)만 남음\n\n**고친 곳**\n- Program Info (TI-INF · LI-INF) #5 제목 · 부제: 끝에 마침표 더함 (Q5 DB 글자로, C15)\n  - Re-Architecting High-Multiplex Laboratories → Re-Architecting High-Multiplex Laboratories.\n  - From managing instruments … runs itself → … runs itself.\n- 기계 검사 한 번 더 (Q4): TI-INF · LI-INF 통과\n- UX 확정 (2026-12-02) · 내부 검토 반영 (Q1 「밑에거 다하고 확정」)\n- 재설계 후 변경 내역 메모 4개 (회색, 패널 오른쪽)\n  - Program Info (TI-INF · LI-INF): 화면 제목 Information → Program Info / (4) Installation Information / (5) 제목 · 부제 마침표\n  - Installation Information Popup (TI-INF-02-P · LI-INF-02-P): Popup 제목 / (1) Date/Time 초 표기 제거 / (4) Data Reset\n- 언어셋 대조: 바뀌지 않은 글자 7개 ID를 채움, Installation Information Popup 표에 빠져 있던 Data Reset 값 Y · N을 더함\n\n**언어셋 (5단계에서 언어셋 DB에 반영)**\n- 새로 넣음: Program Info (화면 제목, AI 번역)\n- 표기 맞춤: Installation information → Installation Information (LID-INF-002), Data reset → Data Reset (LID-INF-009)\n- 이미 있음: 제목 · 부제 (LID-INF-003 · 004)\n- UI팀에 넘길 것: 없음 (UI 작업 대상 아님)\n\n**[질문 대기] Program Purpose 본문**\n\n두 답 모두 **화면은 지금처럼 한 덩어리 글 그대로**입니다. 바뀌는 것은 개발이 이 글을 언어셋에서 어떻게 가져오는지뿐입니다.\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 추천 |\n| --- | --- | --- | --- | --- | --- |\n| Q3 | Program Info (TI-INF · LI-INF) #5 본문 | 화면 글 한 덩어리를 언어셋에서 어떻게 가져올지 (언어셋에는 같은 글이 세 문장으로 나뉘어 LID-INF-005 · 006 · 007, 모두 법인 검토 완료) | 3줄 그대로 / 한 줄로 합침 | 3줄 그대로: 언어셋은 그대로, 화면 MD에 세 ID를 이어 적음(개발이 세 줄을 이어 보여 줌), 번역은 검토 완료본 그대로 · 한 줄로 합침: 언어셋에 세 문장을 합친 새 줄을 만들고 세 줄은 이 화면에서 뺌, 번역은 새로 붙여(AI 번역) 법인 검토를 다시 받아야 함 | 3줄 그대로 (검토 완료 번역을 그대로 씀) |\n\n답을 받으면 4단계를 닫고(UI 확정 해당 없음) 5단계 완료로 넘어갑니다.\n\n규칙 점검: 4단계 절차 1 ~ 4의 「하지 않는 것」 지킴 - 언어셋 DB는 고치지 않음(5단계 몫), 업데이트 메모는 채우기 작업(플러그인)으로 만듦\n\n작업 기준: basis 2026-12-02 16:40 · 작업규칙 rules @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4788:15878",
+      "name": "TI-INF"
+    },
+    {
+      "nodeId": "4790:1240",
+      "name": "LI-INF"
+    },
+    {
+      "nodeId": "4791:720",
+      "name": "TI-INF-02-P"
+    },
+    {
+      "nodeId": "4791:1209",
+      "name": "LI-INF-02-P"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Program Purpose 본문(Q3)을 언어셋에서 어떻게 가져올지 골라 주세요. 화면은 어느 쪽이든 한 덩어리 그대로입니다.",
+    "options": [
+      {
+        "label": "Q3: 3줄 그대로"
+      },
+      {
+        "label": "Q3: 한 줄로 합침"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-02T13:15:59+09:00",
