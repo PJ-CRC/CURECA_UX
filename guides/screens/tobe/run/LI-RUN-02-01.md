@@ -11,8 +11,13 @@ author: 정다예
 client_mode: [Main Mode, Console Mode]
 user_type: [Service, Admin, User]
 policies: [POL-SMP-007, POL-TST-001 · DS-0024, POL-TST-006]
-basis:         # 화면 기준: 4단계 UX 확정 때 적음
+basis: 2026-12-02 09:55 · history 6b5d1b196
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-02 09:44
+  policy: CURECA 정책서 @2026-12-01 16:54
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-12-02 09:44
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 09:09
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4321-29624
 ---
