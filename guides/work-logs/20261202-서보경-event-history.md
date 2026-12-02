@@ -123,6 +123,29 @@ started: 2026-12-02
 
 ## 설계
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Event Detail (TI-EVT-01-P / LI-EVT-01-P) | 1 | 1 | T https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3706-1251 · L https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3706-1258 | T https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3756-1924 · L https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3764-1390 (복제본 T 4848:1368 · L 4848:1470) | 고침 (패널 #3 · #4 (L은 #5 · #6도) 빨간 `Notes`, T #3 Notes 머리 칸 `Resolution Notes` → `Notes`, 화면 정보 Date 2026.12.02) · L 케이스 프레임 https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3764-1765 (Case 1 제목 · 조각 1-1 ~ 1-3 머리 칸 `Notes`), T 케이스 없음 |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+| 없음 (요소를 더하지 않음, 글자만 바꿈) | | | | | |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+
+### 찾은 것
+- 화면 MD 요약과 원본이 다른 곳: 1단계 "읽은 화면"에는 TI-EVT-01-P 기획 프레임에 `Resolution Notes`가 없다고 적었으나, Figma TI 기획 프레임 Notes 영역의 표 머리 칸(Table/Header Cell)이 `Resolution Notes`였음 (화면 MD "화면 표기 글자" 화면 3 줄과 맞음). C1 범위(TI #3)대로 `Notes`로 바꿈. L 기획 프레임 머리 칸은 이미 `Notes`, L 케이스 조각 1-1 ~ 1-3 머리 칸은 `Resolution Notes`였어 `Notes`로 바꿈
+- 화면 MD 요약과 원본이 다른 곳: TI-EVT-01-P 기획 프레임 Notes 입력칸 안에 `FlexibleExtraction` 글 노드(3756:2014)가 남아 있음(칸 밖으로 잘려 화면에는 보이지 않음). 이번 요건 범위가 아니라 고치지 않음
+- 규칙에 없어 판단한 곳: 반영 대기 R05의 "변경 후"는 1단계에서 요청자가 UI 확정 글자 `Notes`를 적어 값이 정해졌으므로 "바꿀 값이 그대로 적혀 있음"으로 보고 C1을 기계 검사로 확인함(사용자 확인 라벨 · 목록 두지 않음, `reference-rules/description.md` 5절 "변경 확인" 표)
+- 규칙에 없어 판단한 곳: 화면 MD 머리 요약 줄(T/L 차이)의 `Resolution Notes`도 `Notes`로 맞춤(디스크립션이 아니라 바뀐 글 표시 없음). 케이스 제목 · Alert · Confirm · Toast 표 · 화면 예시 글자도 바뀐 글 표시 없이 고침(빨간 표시는 패널 디스크립션만). 화면 표기 글자 표의 `Resolution Notes` (LID-EVT-047) 줄은 없어진 글자라 지움(케이스 1 "공통 1의 9")
+- 규칙에 없어 판단한 곳: 복제본 자리 - L은 원본 아래 200px가 케이스 프레임과 겹쳐 케이스 프레임 아래 200px에 둠, T는 기획 프레임 아래 200px. 섹션 높이를 늘림(T 3706:1251 2628 · L 3706:1258 4532), 메뉴 보드 · 차수 보드 높이를 L 줄 맨 아래 섹션 아래 끝에 맞춤(9740 → 10602). T 줄 아래 끝(3848)과 L-IOS 시스템 구분 표시(4850) 사이가 2000px보다 좁아졌으나 겹치지 않아 L 줄은 옮기지 않음(복제본은 4단계 끝에 지우고 섹션 · 보드 높이를 되돌림, 20261202-최고관리자-instrument-language와 같은 처리)
+- 직전 버전의 빨간 표시: 두 원본 패널에 빨간 글씨 · 빨간 취소선 없음(되돌릴 것 없음). L 케이스 1-1 설명 글의 빨간 `Enter action details`는 패널이 아니라 그대로 둠
+- 기획 진행 표시: T-IOS · L-IOS 모두 `작업 중` · `SB-Update : 2026.12.02 (작업 중)`으로 바꿈(전 `검토 완료` 2026.08.05 · 2026.08.07)
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
@@ -132,7 +155,7 @@ started: 2026-12-02
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | 화면 표기 글자 `Resolution Notes` (LID-EVT-047): LI-EVT-01-P 케이스 Case 1 제목 · TI-EVT-01-P #3, 디스크립션 설명 글의 Resolution Notes | `Notes` (LID-EVT-033)로 맞춤, 디스크립션 설명 글도 Notes로 | Resolution Notes → Notes | LI-EVT-01-P 케이스 Case 1 · #3 · #4 · #5 · #6 · TI-EVT-01-P #3 · #4 | UI 확정 글자 (요청자 확인 1 · 2, 2026-12-02), 반영 대기 LI-EVT-01-P-R05 · TI-EVT-01-P-R05 | O | - | |
+| C1 | 화면 표기 글자 `Resolution Notes` (LID-EVT-047): LI-EVT-01-P 케이스 Case 1 제목 · TI-EVT-01-P #3, 디스크립션 설명 글의 Resolution Notes | `Notes` (LID-EVT-033)로 맞춤, 디스크립션 설명 글도 Notes로 | Resolution Notes → Notes | LI-EVT-01-P 케이스 Case 1 · #3 · #4 · #5 · #6 · TI-EVT-01-P #3 · #4 | UI 확정 글자 (요청자 확인 1 · 2, 2026-12-02), 반영 대기 LI-EVT-01-P-R05 · TI-EVT-01-P-R05 | O | - | 맞음 (기계 검사, 2026-12-02) |
 
 ## 검토 질의
 
