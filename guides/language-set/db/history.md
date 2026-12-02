@@ -3225,3 +3225,5 @@
 | 2026-12-02 |  | ref: LID-SPT-033 | Test Management | TI-TMG-02 / LI-TMG-02 | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
 | 2026-12-02 |  | ref: LID-DAS-023 | Test Management | TI-TMG-02 / LI-TMG-02 | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
 | 2026-12-02 |  | LID-TMG-028 | Test Management | TI-TMG-02 / LI-TMG-02 | 변경 (ID 변경) | hr · min (LID-STN-173) | 00h 00m | 작업 기록 20261201-서보경-test-status · 5단계 언어셋 반영 (CID는 이미 있음) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-02 |  | LID-STN-208 | LIS Setting | TI-STN-04-01-T | 변경 (표기 규칙) | Enter IP Address | Enter IP address | Placeholder는 첫 글자만 대문자, 약어 IP는 대문자 (UX가이드 4장 공통 글자 규칙) · LIS Setting 디스크립션 점검 (2026-12-02 채팅) | Claude (서보경 요청) |
+| 2026-12-02 |  | LID-STN-269 | LIS Setting | TI-STN-04-01-T | 변경 (표기 규칙) | Enter Port | Enter port | Placeholder는 첫 글자만 대문자 (UX가이드 4장 공통 글자 규칙) · LIS Setting 디스크립션 점검 (2026-12-02 채팅) | Claude (서보경 요청) |

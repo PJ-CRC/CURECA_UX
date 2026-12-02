@@ -663,7 +663,6 @@
 | TI-STN-03-02-02-V-R01 | Setting | Extraction Protocol Setting (View) (TI-STN-03-02-02-V) | 기준 자료 변경 | 1 "[TI-STN-03-01] 화면에서 선택한" | TI-STN-03-02 | IA | 작업 중 (20261201-하승현-protocol-setting) |
 | TI-STN-03-02-02-V-R02 | Setting | Extraction Protocol Setting (TI-STN-03-02-02-V) | 점검 발견 | 화면 글자 "Step" (LID-STN-063) | STEP (Run 진행 상태와 같은 글자, 요청자 확인 5 — Setting Protocol 담당 작업자가 맞춤) | Common UX 4장 공통 글자 규칙 (작업 기록 20261130-정다예-run 5단계 언어셋 반영) | 대기 |
 | TI-STN-03-02-R01 | Setting | Extraction Protocol (TI-STN-03-02) | 기준 자료 변경 | 4 [Edit] → "[TI-STN-03-01-01]" | TI-STN-03-02-01 | IA | 작업 중 (20261201-하승현-protocol-setting) |
-| TI-STN-04-02-T-R03 | Setting | Code Mapping (TI-STN-04-02-T) | 기준 자료 변경 | Assay Pack 데이터 키 이름(fileType, sampleTypeInfo 등)을 디스크립션에 직접 적음 | 데이터 정의는 Assay Pack 기준 자료로 옮기고 ID로 참조 | 헌법 3조 | 대기 |
 | TI-STN-05-01-P-R01 | Setting | Create New User (TI-STN-05-01-P) | 기준 자료 변경 | [Generate] 난수 비밀번호는 대문자·소문자·숫자만 필수, 특수문자 없음. 4 비밀번호 조건은 "각 문자 유형 최소 1자" | 지금 [Generate] 조건이 맞음 (특수문자는 필수 아님). 디스크립션은 POL-ACC-006 참조 | POL-ACC-006 | 대기 |
 | TI-STN-05-01-P-R02 | Setting | Create New User (TI-STN-05-01-P) | 기준 자료 변경 | 3 ID 입력 조건에 최대 길이(32자)가 없음. 오류 문구에는 "4-32 characters" | 정책 ID로 참조 (4~32자) | 8월 정책서 아이디 조건 | 대기 |
 | TI-STN-05-01-P-R03 | Setting | Create New User (TI-STN-05-01-P) | 점검 발견 | 3 Placeholder "Please enter your ID", 화면 "Please enter a valid ID" | 하나로 통일 | 화면 글자 | 대기 |
