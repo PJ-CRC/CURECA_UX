@@ -2,8 +2,8 @@
   "id": "daye_R011",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-02T13:02:47+09:00",
+  "status": "보류",
+  "at": "2026-12-02T13:06:10+09:00",
   "createdAt": "2026-12-02T13:02:06+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,16 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "사용자 확인 목록 해결할꺼야",
-  "note": "작업규칙 · 작업 기록 확인 중(사용자 확인 목록 해결)",
+  "note": "케이스 3 · 4단계 절차 1 · 20261201-서보경-test-order - 사용자 확인 목록을 보여 드립니다. 답을 주시면 답대로 화면 MD → Figma를 고칩니다 · 서보경의 작업 이어 받음\n\n**[4단계] 사용자 확인 목록을 확인해 주세요**\n작업 기록 20261201-서보경-test-order · 요청 출처 Workbench R006 (서보경, 2026-12-01) · 지나가는 단계 1 ~ 5 (지금 4단계)\n\n[확인한 것]\n- 3단계 마침 점검: 기계 검사 통과 (2026-12-01)\n- Figma 라벨 · 사용자 확인 목록이 작업 기록과 같음 (TI-TMG-01 · LI-TMG-01 · TI-TMG-01-P 섹션 확인)\n- 시작 기준(2026-12-01 15:34) 뒤 바뀐 정책 · 기준데이터 중 이 화면에 걸린 것 없음, 새 반영 대기 항목 없음\n\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n**[질문 대기] 질문 대기 - 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- | --- |\n| Q1 | TI-TMG-01 · LI-TMG-01 #4 [Import] | 파일을 고른 뒤 검사 오더를 일괄 등록하기 전에 다시 묻는 Confirm을 둘지 (Alert 카탈로그에 해당 Confirm 없음) | 두지 않음 / Confirm 둠 | 두지 않음 (기존 화면에 없음) | 두지 않음: 화면 그대로 · Confirm 둠: #4 [Import] 파일 선택 뒤 새 Confirm \"Do you want to register test orders from the selected file?\" [Cancel] [OK] (OK → 일괄 등록), Alert 카탈로그에 새 줄 |\n| Q2 | TI-TMG-01 · LI-TMG-01 #2 리스트 | 조회 결과가 없을 때 리스트 안내 문구 (기존 화면에 없음) | No results found. / 다른 문구 | No results found. (다른 tobe 화면 24곳이 같은 문구) | No results found.: #2 리스트 No Data 칸 없음 → \"No results found.\" 디스크립션 · No Data 케이스 추가 · 다른 문구: 적어 주신 글로 같은 자리 |\n| Q3 | TI-TMG-01 · LI-TMG-01 #2-1 Canceled · STAT | 값이 있을 때의 표기 (기존 디스크립션에 없음) | 그린 대로 / 다른 표기 | 그린 대로 (기존 원본 행) | 그린 대로: #2-1 Canceled \"취소 건은 Canceled 아이콘, 아니면 '-'\" · STAT \"응급 Sample은 STAT 점, 아니면 빈 칸\"을 디스크립션에 더함 (화면 그림은 그대로) · 다른 표기: 적어 주신 대로 디스크립션 · 리스트 행 고침 |\n| Q4 | TI-TMG-01 · LI-TMG-01 #1-3 Sample Type | 드롭다운 순서 (Common UX 4-a(1/4)는 풀네임 알파벳 오름차순인데 풀네임 자료 없음) | 기존 순서 / 표기 알파벳순 | | 기존 순서: 그대로 (All, Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen) · 표기 알파벳순: #1-3 목록 → All, Aspirate, BAL, Cary-blair, Cellpreserv, eNAT stool, Fecal swab, Raw stool, Saliva, Semen, Sputum, Surepath, Swab, Thinprep, Urine |\n| Q5 | TI-TMG-01 #2-1 Send Results (LIS) (TI만) | Success · Failed 칩 색 (상태값 표에 없음) | Green · Red / 다른 색 | | Green · Red: 그대로 (Status Base Green · Red) · 다른 색: 적어 주신 색으로 리스트 칩 고침 |\n\n**[질문 대기] 모아 둔 질문**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- | --- |\n| Q10 | TI-TMG-01 #2-2 · TI-TMG-01-P #2-1 노출 개수 (요청자 확인 10) | Dropdown 글자를 화면 표기 글자로 무엇으로 적을지 (Common UX 예시는 10 items) | {n} Items / {n} items | {n} Items (기존 Popup이 10 Items) | {n} Items: 그대로 · {n} items: 화면 표기 글자 · 디스크립션 · Figma 10 Items → 10 items |\n\n**[확인 필요] 변경 확인 - 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 근거 | 고를 것 |\n| --- | --- | --- | --- | --- | --- |\n| C1 | TI · LI-TMG-01 #1-5 Status | All, Ordered, Ready, Not Tested, Running, Completed, Failed | All, Ordered, Ready, Running, Completed, Failed, Not Tested | 상태값 표 순서 (status-values.csv) | 맞음 / 되돌림 |\n| C2 | TI · LI-TMG-01 #2-1, TI-TMG-01-P #2 | D.A.PC | D.A PC | 용어집 | 맞음 / 되돌림 |\n| C3 | TI · LI-TMG-01 #2-1, TI-TMG-01-P #2 Start Date/Time | Prep 장비에서 바코드 찍은 시간 시점 | Prep 시스템에서 Sample Barcode를 읽은 시점 | POL-SMP-002, 반영 대기 R03 (요청자 확인 6) | 맞음 / 되돌림 |\n| C4 | TI · LI-TMG-01 #2 | Test order 리스트, 응급 서랍 | Test Order 리스트 (응급 서랍 글은 C5로 없어짐) | 용어집, 반영 대기 | 맞음 / 되돌림 |\n| C5 | TI · LI-TMG-01 #2 정의 | 도킹된 상태의 검체 리스트 | 검사 접수된 Sample 전체 리스트(검사 항목 단위) | 반영 대기 R06 · R07 (요청자 확인 8), POL-SMP-001 | 맞음 / 되돌림 |\n| C6 | TI-TMG-01 #0 · #2-1 (TI만) | T-IOS를 통해 접수 받은 / T-IOS에서 수신되는 | LIS에서 접수 · 수신되는 | 반영 대기 TI-TMG-01-R01 (요청자 확인 5) | 맞음 / 되돌림 |\n| C7 | TI · LI-TMG-01 #4 [Import] | 형식 CSV (L은 .CVS) | .csv와 엑셀 파일 모두 받음 | POL-COM-006 규칙 5 (요청자 확인 3) | 맞음 / 되돌림 |\n| C8 | TI-TMG-01 #4 [Export] (TI만) | 윈도우 탐색기로 경로 지정 | 웹 브라우저 다운로드로 바로 내려받음, .csv | POL-COM-006 규칙 1 · 3, DS-0019 (요청자 확인 2) | 맞음 / 되돌림 |\n| C9 | LI-TMG-01 #4 (LI만) | .CVS, Export 형식 없음 | .csv, [Export]는 경로 · USB 저장 Popup 그대로 | POL-COM-006 규칙 1 · 4 (요청자 확인 4) | 맞음 / 되돌림 |\n| C10 | TI · LI-TMG-01 #1-2 Product | 드롭다운 목록 11개 고정 | Assay Pack Setting에 등록된 검사 항목을 불러옴, 약어 알파벳 오름차순 | POL-TST-010 규칙 1 (요청자 확인 7) | 맞음 / 되돌림 |\n| C11 | TI-TMG-01-P #0 (TI만) | User Type 없음 | User Type : Service, Admin, User | permission-matrix.csv Test Management | 맞음 / 되돌림 |\n| C12 | TI-TMG-01 #2-2 (TI만) | 노출 개수 Dropdown 없음 | 노출 개수 Dropdown 추가 (Default 10 Items) | Common UX COMM-5-g | 맞음 / 되돌림 |\n| C16 | LI-TMG-01/Case (LI만) | 번호 없는 두 조각 | Case 2. Sample 상태값 · Case 3. Import / Export 기능 선택 시 노출 Popup | 케이스 3 번호 규칙 | 맞음 / 되돌림 |\n\n**반영한 항목** (3단계에서 확인됨 - 이상한 줄만 번호로 짚어 주세요)\n\n| 번호 | 기존 | 바꿔 그린 것 |\n| --- | --- | --- |\n| C13 | 정렬 가능한 컬럼 정의 없음 | 정렬 가능한 컬럼 항목 : 없음 (기존 화면에 정렬 아이콘 없음) |\n| C14 | 페이지네이션 유형 없음 | 유형 : Type 1 Number |\n| C15 | Sen Results (LIS), [Resend] 버튼, Thinprep Surepath | Send Results (LIS), [Resend Results] 버튼, Thinprep, Surepath |\n\n[참고]\n- 반영한 항목 C13: 화면 MD TI-TMG-01 #2에는 \"정렬 가능한 컬럼 항목 : Order Date, Start Date/Time, End Date/Time, Canceled Date\"로 적혀 있어 작업 기록 C13(없음)과 다릅니다. 답 반영 때 함께 맞추겠습니다\n- 작업 기록 머리말 basis_versions rules 칸에 섞여 들어간 글자를 비웠습니다 (UX 확정 때 채우는 칸)\n\n규칙 점검: 4단계 절차 1 순서 1 · 2까지, 답을 받기 전이라 화면 MD · Figma를 고치지 않음\n작업 기준: basis 2026-12-02 13:05 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "사용자 확인 목록(Q1 ~ Q5 · Q10, C1 ~ C12 · C16)에 답해 주세요. 반영한 항목 C13 ~ C15는 이상한 줄만 짚어 주세요",
+    "options": [
+      {
+        "label": "추천대로 진행 · C 모두 맞음"
+      }
+    ],
+    "free": true
+  },
   "replies": [],
   "raws": [],
-  "work": "",
+  "work": "20261201-서보경-test-order",
   "handoff": null,
   "uid": "HVT8-R011",
   "case": "",
