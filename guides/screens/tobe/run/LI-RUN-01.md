@@ -169,23 +169,23 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Run Preparation | 화면 제목 | |
+| Run Preparation | 화면 제목 | LID-RUN-012 |
 | STEP {n} | 화면 1 (n = 1 · 2 · 3 · 4) | |
 | Check Samples | 화면 1 | |
 | Check Consumables | 화면 1 | |
 | Check Reagents | 화면 1 | |
 | Check Waste Bin/Bottle | 화면 1 | |
-| Total Samples | 화면 2-1 | |
-| STAT Samples | 화면 2-2 | |
-| Sample ID | 화면 3-1 · 4-1 | |
-| Order Date | 화면 3-2 · 4-1 | |
+| Total Samples | 화면 2-1 | LID-RUN-017 |
+| STAT Samples | 화면 2-2 | LID-RUN-018 |
+| Sample ID | 화면 3-1 · 4-1 | LID-RUN-019 |
+| Order Date | 화면 3-2 · 4-1 | LID-RUN-020 |
 | Select a date | 화면 3-2 | |
-| STAT Only | 화면 3-3 | |
-| Reset | 화면 3-4 | |
-| Search | 화면 3-5 | |
-| Items | 화면 4 | |
-| Product | 화면 4-1 | |
-| Sample Type | 화면 4-1 | |
-| STAT | 화면 4-1 | |
-| Cancel | 화면 6 | |
-| Next | 화면 7 | |
+| STAT Only | 화면 3-3 | LID-RUN-022 |
+| Reset | 화면 3-4 | LID-EVT-022 |
+| Search | 화면 3-5 | LID-STN-016 |
+| Items | 화면 4 | LID-STN-006 |
+| Product | 화면 4-1 | LID-RUN-023 |
+| Sample Type | 화면 4-1 | LID-STN-023 |
+| STAT | 화면 4-1 | LID-RUN-024 |
+| Cancel | 화면 6 | LID-STN-021 |
+| Next | 화면 7 | LID-RUN-025 |

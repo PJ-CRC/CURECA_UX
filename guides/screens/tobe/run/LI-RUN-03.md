@@ -277,33 +277,34 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Run Preparation | 화면 제목 | |
+| Run Preparation | 화면 제목 | LID-RUN-012 |
 | STEP {n} | 화면 진행 상태 (n = 1 · 2 · 3 · 4) | |
 | Check Samples | 화면 진행 상태 | |
 | Check Consumables | 화면 진행 상태 | |
 | Check Reagents | 화면 진행 상태 | |
 | Check Waste Bin/Bottle | 화면 진행 상태 | |
-| Status | 화면 1 | |
-| Insufficient | 화면 1 · 2-5 | |
-| Low | 화면 1 · 2-5 | |
-| Sufficient | 화면 1 · 2-5 | |
-| Reagents type | 화면 1 | |
-| #Sample Preparation | 화면 1 | |
-| #Nucleic Acid Extraction | 화면 1 | |
-| #PCR | 화면 1 | |
-| Refresh | 화면 4 | |
-| Sample Preparation | 화면 2-1 | |
-| Nucleic Acid Extraction | 화면 2-1 | |
-| PCR | 화면 2-1 | |
-| Remaining Qty | 화면 2-3 · 3-4 | |
-| Required Qty | 화면 2-4 · 3-5 | |
-| Location | 화면 3-2 | |
-| Capacity | 화면 3-7 · 케이스 Case 1-1 | |
-| Expired reagents are discarded or returned unused, depending on the instrument. | 화면 3-3 | |
+| Status | 화면 1 | LID-EVT-017 |
+| Insufficient | 화면 1 · 2-5 | LID-DAS-028 |
+| Low | 화면 1 · 2-5 | LID-DAS-029 |
+| Sufficient | 화면 1 · 2-5 | LID-RUN-043 |
+| Reagents type | 화면 1 | LID-RUN-049 |
+| #Sample Preparation | 화면 1 | LID-IVT-144 |
+| #Nucleic Acid Extraction | 화면 1 | LID-IVT-145 |
+| #PCR | 화면 1 | LID-IVT-146 |
+| Refresh | 화면 4 | LID-RUN-033 |
+| Pretreatment Reagents | 화면 2-1 | LID-RUN-048 |
+| Sample Preparation | 화면 2-1 | LID-SPT-024 |
+| Nucleic Acid Extraction | 화면 2-1 | LID-SPT-025 |
+| PCR | 화면 2-1 | LID-SPT-033 |
+| Remaining Qty | 화면 2-3 · 3-4 | LID-RUN-030 |
+| Required Qty | 화면 2-4 · 3-5 | LID-RUN-031 |
+| Location | 화면 3-2 | LID-RUN-050 |
+| Capacity | 화면 3-7 · 케이스 Case 1-1 | LID-IVT-022 |
+| Expired reagents are discarded or returned unused, depending on the instrument. | 화면 3-3 | LID-RUN-058 |
 | Item Details | 화면 3-6 | |
-| Shown only for fixed-capacity storage. | 디스크립션 5 | |
-| Displays the additional quantity required based on current inventory. | 디스크립션 5 | |
+| Shown only for fixed-capacity storage. | 디스크립션 5 | LID-RUN-052 |
+| Displays the additional quantity required based on current inventory. | 디스크립션 5 | LID-RUN-032 |
 | Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock). | 디스크립션 5 | |
-| Cancel | 화면 6 | |
-| Previous | 화면 7 | |
-| Next | 화면 8 | |
+| Cancel | 화면 6 | LID-STN-021 |
+| Previous | 화면 7 | LID-RUN-027 |
+| Next | 화면 8 | LID-RUN-025 |

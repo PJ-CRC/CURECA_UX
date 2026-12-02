@@ -205,28 +205,28 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Run Preparation | 화면 제목 | |
+| Run Preparation | 화면 제목 | LID-RUN-012 |
 | STEP {n} | 화면 진행 상태 (n = 1 · 2 · 3 · 4) | |
 | Check Samples | 화면 진행 상태 | |
 | Check Consumables | 화면 진행 상태 | |
 | Check Reagents | 화면 진행 상태 | |
 | Check Waste Bin/Bottle | 화면 진행 상태 | |
-| Status | 화면 1 | |
-| Full | 화면 1 · 2-2 · 3-4 | |
-| Almost Full | 화면 1 · 2-2 · 3-4 | |
-| Available | 화면 1 · 2-2 · 3-4 | |
-| Refresh | 화면 4 | |
-| Sample Pre-treatment | 화면 2-1 · 3-1 | |
-| High-throughput Extraction | 화면 2-1 | |
-| Flexible Extraction | 화면 2-1 | |
-| PCR Setup | 화면 2-1 | |
-| Plate Sealing | 화면 2-1 | |
-| Universal PCR | 화면 2-1 | |
-| Unit | 화면 3-2 | |
-| Waste Bin | 화면 3-2 | |
-| Liquid Waste Bottle | 화면 3-2 | |
-| Fill Level(%) | 화면 3-3 | |
-| Last Emptied Date/Time | 화면 3-5 | |
-| Cancel | 화면 5 | |
-| Previous | 화면 6 | |
-| Run Start | 화면 7 | |
+| Status | 화면 1 | LID-EVT-017 |
+| Full | 화면 1 · 2-2 · 3-4 | LID-DAS-030 |
+| Almost Full | 화면 1 · 2-2 · 3-4 | LID-DAS-031 |
+| Available | 화면 1 · 2-2 · 3-4 | LID-RUN-059 |
+| Refresh | 화면 4 | LID-RUN-033 |
+| Sample Pre-treatment | 화면 2-1 · 3-1 | LID-EVT-050 |
+| High-throughput Extraction | 화면 2-1 | LID-EVT-051 |
+| Flexible Extraction | 화면 2-1 | LID-EVT-052 |
+| PCR Setup | 화면 2-1 | LID-SPT-026 |
+| Plate Sealing | 화면 2-1 | LID-SPT-032 |
+| Universal PCR | 화면 2-1 | LID-EVT-053 |
+| Unit | 화면 3-2 | LID-EVT-013 |
+| Waste Bin | 화면 3-2 | LID-IVT-066 |
+| Liquid Waste Bottle | 화면 3-2 | LID-IVT-067 |
+| Fill Level(%) | 화면 3-3 | LID-RUN-060 |
+| Last Emptied Date/Time | 화면 3-5 | LID-IVT-031 |
+| Cancel | 화면 5 | LID-STN-021 |
+| Previous | 화면 6 | LID-RUN-027 |
+| Run Start | 화면 7 | LID-RUN-039 |

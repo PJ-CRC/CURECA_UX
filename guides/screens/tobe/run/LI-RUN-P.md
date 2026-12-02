@@ -147,23 +147,23 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Notifications Before Run Preparation | 화면 1 | |
-| Please check all of the items below and run it again. | 화면 1 | |
+| Notifications Before Run Preparation | 화면 1 | LID-RUN-001 |
+| Please check all of the items below and run it again. | 화면 1 | LID-RUN-002 |
 | Sample Not Detected | 화면 2 | |
 | No samples are docked or sample data cannot be loaded. Please check and try again. | 화면 2 | |
 | Consumable Trolley Not Detected | 화면 3 | |
 | The trolley is not docked or has no data. Please check and try again. | 화면 3 | |
-| No Tray Detected On Trolley 1F (Consumable Trolley) | 화면 4 | |
-| Please place an empty tray on trolley 1F and try again. | 화면 4 | |
-| Network Status | 화면 5 | |
-| Please check the network status. | 화면 5 | |
-| Instrument | 화면 5-1 | |
-| T-IOS | 화면 5-1 | |
-| D.A PC | 화면 5-1 | |
-| Door Status | 화면 6 | |
-| Please check the door open status of the module. | 화면 6 | |
-| Module | 화면 6 (표 머리) | |
-| High-throughput Extraction | 화면 6 | |
-| Flexible Extraction | 화면 6 | |
-| Universal PCR | 화면 6 | |
-| OK | 화면 7 | |
+| No Tray Detected On Trolley 1F (Consumable Trolley) | 화면 4 | LID-RUN-040 |
+| Please place an empty tray on trolley 1F and try again. | 화면 4 | LID-RUN-041 |
+| Network Status | 화면 5 | LID-RUN-005 |
+| Please check the network status. | 화면 5 | LID-RUN-006 |
+| Instrument | 화면 5-1 | LID-EVT-005 |
+| T-IOS | 화면 5-1 | LID-RUN-007 |
+| D.A PC | 화면 5-1 | LID-RUN-008 |
+| Door Status | 화면 6 | LID-RUN-009 |
+| Please check the door open status of the module. | 화면 6 | LID-RUN-010 |
+| Module | 화면 6 (표 머리) | LID-EVT-012 |
+| High-throughput Extraction | 화면 6 | LID-EVT-051 |
+| Flexible Extraction | 화면 6 | LID-EVT-052 |
+| Universal PCR | 화면 6 | LID-EVT-053 |
+| OK | 화면 7 | LID-RUN-011 |
