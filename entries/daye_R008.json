@@ -2,11 +2,11 @@
   "id": "daye_R008",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-02T11:35:08+09:00",
+  "status": "대기",
+  "at": "2026-12-02T11:37:09+09:00",
   "createdAt": "2026-12-02T11:03:02+09:00",
   "by": "정다예",
-  "doneBy": "Claude",
+  "doneBy": "정다예",
   "pc": "DAYE",
   "reqId": "R008",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,24 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "이부분 작업할꺼야",
-  "note": "케이스 3 · 4단계 · 20261201-서보경-test-status — C6 바뀐 곳을 글 그대로 다시 보여 드리고, 사용자 확인 목록 답을 기다립니다 · 서보경의 작업 이어 받음\n\n**[4단계] 사용자 확인 목록을 확인해 주세요**\n\n**C6에서 바뀐 곳 (설명)**\n- 바뀐 것은 **디스크립션 패널 글**뿐입니다. 화면 표기(`2,011 / 3,721 (STAT 96)`, Batch 카드 `437 / 1,248 (STAT 50)` 등)는 그대로라 업데이트 메모에는 넣지 않습니다(-).\n- Test Status (TI-TMG-02 · LI-TMG-02) **#2-2 전체 Product 검사 상태별 현황** 노출 항목\n  - 지금(asis): `Progress>Total : 검사 대상 Product 수량` / `Progress>Total>STAT : 검사 대상 중 응급 상태 Product 수량` / `Progress>Processed : 검사가 종료된 Product 수량`\n  - 바뀐 글(tobe): `Progress (Processed / Total) : 검사 대상 Product 가운데 검사가 종료된 수량 / 전체 수량` 아래 하위 줄 `Processed : 검사가 종료된 Product 수량` · `Total : 검사 대상 Product 수량` · `STAT : Total 가운데 응급 상태 Product 수량 (Total 뒤 괄호에 표기)`\n- **#3-2 Batch 카드 Product 검사 상태별 현황** 노출 항목\n  - 지금(asis): `Progress/Total : …` / `Progress/Total/STAT : …` / `Progress/Processed : …` (#2-2와 구분 기호가 `>` · `/`로 다름)\n  - 바뀐 글(tobe): #2-2와 같은 네 줄\n- 까닭: 반영 대기 LI-TMG-02-R05 · TI-TMG-02-R08(두 곳 표기가 다름), 1단계 요청자 확인 10에서 서보경이 고른 안 1(두 곳 같은 글로, 화면 항목 이름 `Progress (Processed / Total)` 순서대로 정리)\n- 맞음: 위 바뀐 글 그대로 둠 / 되돌림: #2-2는 `Progress>…`, #3-2는 `Progress/…` 예전 글로 되돌림\n\n**질문 대기 — 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- | --- |\n| Q1 | TI · LI-TMG-02 #1 장비 통합 상태 | Initializing · Stopping · Paused일 때 Test Status 표시 | 안대로 / 고객에게 물음 | **안대로** | 안대로: #1에 Initializing = Not Initialized · Ready와 같음, Stopping = Run Stop 시점 수치에서 멈춤, Paused = Partial Running · Error와 같음 줄을 확정(질문 대기 라벨 지움) · 고객에게 물음: 라벨 남기고 논의 대상으로 올림 |\n| Q2 | TI · LI-TMG-02 #2-1 · #3-1 시간 | Remaining Time `07 : 04` · Elapsed · Estimated Total Time `hr min` 표기 형식 | 기존대로 / 고객에게 물음 | **기존대로** | 기존대로: 지금 그린 표기 그대로 확정 · 고객에게 물음: 라벨 남기고 논의 대상으로 올림 |\n| Q3 | TI · LI-TMG-02 #1 (요청자 확인 15) | basis_start 뒤 바뀐 `policy/equipment-states.md`(DS-0026: Stopping 완료 때 Ready가 아닌 Module이 있으면 Error, Paused에서 Stop 가능)를 이번 작업에 넣을지 | 넣지 않음 / 넣음 | **넣지 않음** | 넣지 않음: 화면 그대로(#1이 Ready · Error 표시를 이미 다루고 Q1 안의 Stopping 표시는 바뀌지 않음) · 넣음: #1 디스크립션에 DS-0026 내용(Stopping 완료 때 Ready가 아닌 Module이 있으면 Error)을 반영 |\n\n**변경 확인 — 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 근거 | 고를 것 |\n| --- | --- | --- | --- | --- | --- |\n| C1 | TI · LI-TMG-02 #1 | CURECA 구동 상태, 장비 구동 상태 | 장비 통합 상태 | 용어집, 반영 대기 LI-TMG-02-R02 · TI-TMG-02-R04 | **맞음** / 되돌림 |\n| C2 | TI · LI-TMG-02 #1 | Patial Running | Partial Running | 용어집, 반영 대기 LI-TMG-02-R01 · TI-TMG-02-R02 | **맞음** / 되돌림 |\n| C3 | TI · LI-TMG-02 #2-2 · #3-2 · Case 1 ~ 4 | 화면 글자 Not tested | Not Tested | 용어집, 반영 대기 LI-TMG-02-R01 · TI-TMG-02-R03 | **맞음** / 되돌림 |\n| C4 | TI · LI-TMG-02 #3 · Case 1-1 · Case 4 | Case 1-1 \"Ready가 될 때까지 노출 이후 사라짐\" | 모든 Batch가 끝나 Ready가 된 뒤에도 카드를 남겨 두고 다음 Running 시작 때 지움 | POL-SMP-004 규칙 1, 반영 대기 LI-TMG-02-R04 · TI-TMG-02-R06 | **맞음** / 되돌림 |\n| C5 | TI · LI-TMG-02 #3-1 | D.A.PC | D.A PC | 용어집, POL-SMP-002 | **맞음** / 되돌림 |\n| C6 | TI · LI-TMG-02 #2-2 · #3-2 디스크립션 | #2-2 `Progress>Total` · `Progress>Total>STAT` · `Progress>Processed`, #3-2 `Progress/Total` · `Progress/Total/STAT` · `Progress/Processed` | 두 곳 같은 글: `Progress (Processed / Total)` 아래 Processed · Total · STAT 하위 줄 (위 설명) | 반영 대기 LI-TMG-02-R05 · TI-TMG-02-R08, 요청자 확인 10 안 1 | **맞음** / 되돌림 |\n| C7 | TI-TMG-02 #1 · #3 | 케이스 참조 LI-TMG-02/Case | TI-TMG-02/Case | 반영 대기 TI-TMG-02-R01 | **맞음** / 되돌림 |\n\n**3단계에서 확인된 변경 (고르지 않음)**\n- C8 Batch 카드 · Case 1-1 · 3 · 4: Completed 1532 → 1,532 (천 단위 쉼표, 맞음 오타)\n\n[질문 대기] 위 내용에서 바꿀 곳이 있으면 말씀해 주세요. 답을 받으면 변경 확인 줄 → 화면 MD → Figma 순서로 고칩니다.\n\n규칙 점검: 이번에 한 4단계 절차 1의 「하지 않는 것」 · 순서 지킴(답이 없어 아직 고친 곳 없음)\n작업 기준: basis 2026-12-02 11:10 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "[4단계] C6 바뀐 곳을 글 그대로 다시 적었습니다. 사용자 확인 목록 Q1 ~ Q3 · C1 ~ C7을 골라 주세요(추천대로면 아래 선택).",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      },
-      {
-        "label": "C6 되돌림, 나머지 추천대로"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-02T11:06:16+09:00",
@@ -48,6 +37,12 @@
       "by": "정다예",
       "q": "[4단계] 사용자 확인 목록 Q1 ~ Q3 · C1 ~ C7을 골라 주세요(추천대로면 아래 선택).",
       "text": "C6은 어느 부분이 수정되었다는지 모르겠어"
+    },
+    {
+      "at": "2026-12-02T11:37:09+09:00",
+      "by": "정다예",
+      "q": "[4단계] C6 바뀐 곳을 글 그대로 다시 적었습니다. 사용자 확인 목록 Q1 ~ Q3 · C1 ~ C7을 골라 주세요(추천대로면 아래 선택).",
+      "text": "Q1: 안대로\nQ2: 기존대로\nQ3: 넣지 않음\nC1 ~ C7: 맞음"
     }
   ],
   "raws": [
