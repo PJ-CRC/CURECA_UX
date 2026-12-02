@@ -238,51 +238,51 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Today’s Orders | 화면 1 | |
-| Orders | 화면 1 | |
-| Pending | 화면 1 | |
-| In Progress | 화면 1 | |
-| Completed | 화면 1 · 화면 3 (Test Status 요약) | |
-| Test Status | 화면 3 | |
-| Total Batches | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
-| Remaining Time | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
+| Today’s Orders | 화면 1 | LID-DAS-001 |
+| Orders | 화면 1 | LID-DAS-002 |
+| Pending | 화면 1 | LID-DAS-014 |
+| In Progress | 화면 1 | LID-DAS-015 |
+| Completed | 화면 1 · 화면 3 (Test Status 요약) | LID-DAS-016 |
+| Test Status | 화면 3 | LID-TMG-022 |
+| Total Batches | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-TMG-023 |
+| Remaining Time | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-TMG-024 |
 | Elapsed Time | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
 | Estimated Total Time | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
 | Progress (Processed / Total) | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
-| STAT | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
-| Failed | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
-| Not Tested | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
-| Sample Preparation | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
-| Nucleic Acid Extraction | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
-| PCR Setup | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
-| Plate Sealing | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
-| PCR | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
+| STAT | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-RUN-024 |
+| Failed | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-DAS-018 |
+| Not Tested | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-DAS-019 |
+| Sample Preparation | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-SPT-024 |
+| Nucleic Acid Extraction | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-SPT-025 |
+| PCR Setup | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-SPT-026 |
+| Plate Sealing | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-SPT-032 |
+| PCR | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-SPT-033 |
 | hr · min | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | |
-| More | 화면 3-1 · 5-1 · 6-1 · 7-1 · 케이스 Case 1-1 · 1-2 | |
-| Running | 화면 4 · 케이스 Case 2-2 · 화면 3 (Test Status 요약) | |
-| Not Initialized | 케이스 Case 2-1 | |
+| More | 화면 3-1 · 5-1 · 6-1 · 7-1 · 케이스 Case 1-1 · 1-2 | LID-SPT-015 |
+| Running | 화면 4 · 케이스 Case 2-2 · 화면 3 (Test Status 요약) | LID-DAS-023 |
+| Not Initialized | 케이스 Case 2-1 | LID-DAS-020 |
 | Initialization in Progress | 케이스 Case 2-1 (진행 Popup) | |
 | Please wait while the system is being initialized. | 케이스 Case 2-1 (진행 Popup) | |
 | Run(Test) is being stopped | 케이스 Case 2-2 (진행 Popup) | |
 | System is stopping. Please wait. | 케이스 Case 2-2 (진행 Popup) | |
-| Initialize | 화면 4-1 · 케이스 Case 2-1 | |
-| Stop | 화면 4-1 · 케이스 Case 2-2 | |
-| Instrument Status | 화면 5 | |
-| Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR | 화면 5 · 5-3 · 6 · 7 · 케이스 (Module 이름) | |
-| Door Control | 화면 5-2 | |
-| Status | 화면 5 | |
-| Door Status | 화면 5 | |
-| Event | 화면 5 | |
-| Open | 화면 5 | |
-| Inventory Status | 화면 6 · 케이스 Case 1-1 · 1-2 | |
-| Insufficient | 화면 6 · 케이스 Case 1-1 · 1-2 | |
-| Low | 화면 6 · 케이스 Case 1-1 · 1-2 | |
-| Required Qty | 화면 6 · 케이스 Case 1-1 | |
-| MB DWP · 5X GI-B(I) MOM · EM2 · RNase-free Water · GI-B(I) PC · Empty Standard Tube · 300 μL Tip · BB Tub · WB1 Tub · WB2 Tub · WB3 Tub · EB Tub | 화면 6 · 케이스 Case 1-1 (품목 이름) | |
-| MB Storage · Cold Storage · Trolley · Buffer Cartridge Storage · DWP Waste Bin · Liquid Waste Bottle · Waste Bin | 화면 6 · 7 · 케이스 Case 1-1 (Unit 이름) | |
+| Initialize | 화면 4-1 · 케이스 Case 2-1 | LID-DAS-006 |
+| Stop | 화면 4-1 · 케이스 Case 2-2 | LID-DAS-007 |
+| Instrument Status | 화면 5 | LID-DAS-008 |
+| Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR | 화면 5 · 5-3 · 6 · 7 · 케이스 (Module 이름) | LID-EVT-048 · LID-EVT-049 · LID-EVT-050 · LID-EVT-051 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 |
+| Door Control | 화면 5-2 | LID-INS-007 |
+| Status | 화면 5 | LID-INS-016 |
+| Door Status | 화면 5 | LID-RUN-009 |
+| Event | 화면 5 | LID-INS-018 |
+| Open | 화면 5 | LID-EVT-042 |
+| Inventory Status | 화면 6 · 케이스 Case 1-1 · 1-2 | LID-DAS-027 |
+| Insufficient | 화면 6 · 케이스 Case 1-1 · 1-2 | LID-DAS-028 |
+| Low | 화면 6 · 케이스 Case 1-1 · 1-2 | LID-DAS-029 |
+| Required Qty | 화면 6 · 케이스 Case 1-1 | LID-RUN-031 |
+| MB DWP · 5X GI-B(I) MOM · EM2 · RNase-free Water · GI-B(I) PC · Empty Standard Tube · 300 μL Tip · BB Tub · WB1 Tub · WB2 Tub · WB3 Tub · EB Tub | 화면 6 · 케이스 Case 1-1 (품목 이름) | LID-IVT-054 · LID-IVT-119 · LID-IVT-112 · LID-IVT-108 · (GI-B(I) PC는 5단계) · LID-IVT-071 · LID-IVT-056 · LID-IVT-059 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-063 |
+| MB Storage · Cold Storage · Trolley · Buffer Cartridge Storage · DWP Waste Bin · Liquid Waste Bottle · Waste Bin | 화면 6 · 7 · 케이스 Case 1-1 (Unit 이름) | LID-IVT-064 · LID-IVT-120 · LID-EVT-056 · LID-EVT-063 · LID-IVT-122 · LID-IVT-067 · LID-IVT-066 |
 | {n} rxns ({m} DWPs) · {n} rxns ({m} sets) · {n} ea ({m} racks) · {n} ea ({m} rack) · {n} rxns ({m} set) | 화면 6 · 케이스 Case 1-1 (n · m = 수량) | |
-| Waste Bin/Bottle Status | 화면 7 · 케이스 Case 1-1 · 1-2 | |
-| Full | 화면 7 · 케이스 Case 1-1 · 1-2 | |
-| Almost Full | 화면 7 · 케이스 Case 1-1 · 1-2 | |
-| Shown only if system running or Inbound Trolley docked | 디스크립션 6 · 케이스 Case 1-2 | |
-| No actions required | 디스크립션 6 · 7 · 케이스 Case 1-2 | |
+| Waste Bin/Bottle Status | 화면 7 · 케이스 Case 1-1 · 1-2 | LID-IVT-010 |
+| Full | 화면 7 · 케이스 Case 1-1 · 1-2 | LID-DAS-030 |
+| Almost Full | 화면 7 · 케이스 Case 1-1 · 1-2 | LID-DAS-031 |
+| Shown only if system running or Inbound Trolley docked | 디스크립션 6 · 케이스 Case 1-2 | LID-DAS-009 |
+| No actions required | 디스크립션 6 · 7 · 케이스 Case 1-2 | LID-IVT-009 |
