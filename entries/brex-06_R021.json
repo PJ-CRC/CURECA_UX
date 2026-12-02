@@ -2,8 +2,8 @@
   "id": "brex-06_R021",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-02T18:10:41+09:00",
+  "status": "완료",
+  "at": "2026-12-02T18:27:53+09:00",
   "createdAt": "2026-12-02T17:47:41+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -18,11 +18,31 @@
   "type": "화면설계 작업 · 1단계 시작",
   "layout": "",
   "text": "화면설계서 작업대기 · Instruments · LI-INS-01-P 외 4화면의 반영 대기 5항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n\nLI-INS-01-P Door Control Popup\n- LI-INS-01-P-R11 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Door (Left)` (LID-INS-061) · `Door (Right)` (LID-INS-062) · `Please close the door.` (LID-INS-065) · `The door is open.` (LID-INS-066) · `Close the door, then press Lock again.` (LID-INS-067) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261130-최고관리자-instrument)\n\nLI-INS-01-T Overview Tab\n- LI-INS-01-T-R07 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Sample Preparation (Prep) System` (LID-INS-001, 언어셋 DB 단어를 화면 글자에 맞춰 바꾼 줄 (요청자 확인으로 바꿈, 예전 DB `Sample Pre-treatment (Prep) System`)) · `View All` (LID-INS-060) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261130-최고관리자-instrument, 짝 TI-INS-01-T-R08)\n\nLI-INS-02-T All Tab\n- LI-INS-02-T-R10 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Waste Bin (Upper)` (LID-IVT-147) · `Waste Bin (Lower)` (LID-IVT-148) · `Lock Status` (LID-INS-063) · `Current Temp` (LID-INS-064) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261127-최고관리자-inventory · 20261130-최고관리자-instrument, 짝 TI-INS-02-T-R11)\n\nTI-INS-01-T Overview Tab\n- TI-INS-01-T-R08 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Sample Preparation (Prep) System` (LID-INS-001, 언어셋 DB 단어를 화면 글자에 맞춰 바꾼 줄 (요청자 확인으로 바꿈, 예전 DB `Sample Pre-treatment (Prep) System`)) · `View All` (LID-INS-060) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261130-최고관리자-instrument, 짝 LI-INS-01-T-R07)\n\nTI-INS-02-T All Tab\n- TI-INS-02-T-R11 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Waste Bin (Upper)` (LID-IVT-147) · `Waste Bin (Lower)` (LID-IVT-148) · `Lock Status` (LID-INS-063) · `Current Temp` (LID-INS-064) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261127-최고관리자-inventory · 20261130-최고관리자-instrument, 짝 LI-INS-02-T-R10)",
-  "note": "3단계 마침(All Tab T · L Current Temp. 반영, 기계 검사 통과), 4단계 문서 읽는 중\n\n작업 기준: basis 2026-12-02 17:49 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
-  "shot": "",
-  "shots": [],
+  "note": "케이스 1 · 4 ~ 5단계 · 20261202-최고관리자-instrument-language - UI 확정을 적고 5단계 반영을 마쳐 작업 기록을 닫았습니다 (끝난 방식: 반영).\n\n**4단계 마무리**\n- UI 확정 (2026-12-02, 고객 UI 검토에서 바뀐 것 없음)\n- All Tab (TI-INS-02-T · LI-INS-02-T): `-복제본` 프레임 두 개를 지우고 섹션 높이를 되돌림\n\n**5단계 반영**\n- 반영 대기: LI-INS-01-P-R11 · LI-INS-01-T-R07 · TI-INS-01-T-R08 · LI-INS-02-T-R10 · TI-INS-02-T-R11을 `반영 완료 (2026-12-02)`로 바꿔 `pending/closed.md`로 옮김\n- 언어셋 DB:\n  - LID-INS-064 English `Current Temp` → `Current Temp.`\n  - 공통 용어 `LID-COM-TRM-229` Door (Left) · `LID-COM-TRM-230` Door (Right)를 Door (Rear) 줄 옆에 더하고, LID-INS-061 · 062가 그 줄을 참조 시트로 가리키게 함 (화면 글자 그대로)\n  - `db/history.md`에 5줄\n- 화면 변경 이력: v2.1.18 · Instrument / All 한 줄 (`(5) Storage 표 머리 Current Temp → Current Temp.로 변경`)\n- IA · User Type · L-IOS Client Mode · 정책서 · Alert / Confirm 페이지: 해당 없음 (새 CID · 권한 · 정책 · Alert 글자가 바뀌지 않음)\n- 영향 화면 3개 (TI-IVT-05-T · LI-IVT-05-T · LI-RUN-04): UI 글자와 같아 바뀌지 않음, 반영 대기 항목 만들지 않음\n\n규칙 점검: 4단계 절차 5 · 6, 5단계 절차 1 ~ 3의 「하지 않는 것」 · 마침 점검 지킴. 그린 화면 없음 (복제본 지우기만)\n작업 기준: basis 2026-12-02 18:18 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "shot": "shots/brex-06_R021.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-06_R021.jpg",
+      "nodeId": "4231:5715",
+      "frame": "TI-INS-02-T"
+    },
+    {
+      "file": "shots/brex-06_R021-2.jpg",
+      "nodeId": "4235:16516",
+      "frame": "LI-INS-02-T"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4231:5715",
+      "name": "TI-INS-02-T"
+    },
+    {
+      "nodeId": "4235:16516",
+      "name": "LI-INS-02-T"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
@@ -61,14 +81,21 @@
       "by": "최고관리자",
       "q": "Q3: Alert_048 제목 `Please close the door.`의 UI 글자를 `Q3: 글자`로 적거나 「현재 유지」를 골라 주세요.",
       "text": "Q3: 현재 유지"
+    },
+    {
+      "at": "2026-12-02T18:12:14+09:00",
+      "by": "최고관리자",
+      "q": "Q1 UX 확정 여부, Q2 UI 작업 줄, Q3 이번 작업의 Ver을 골라 주세요.",
+      "text": "Q1: UX 확정\nQ2: 요건 1 대상 · 요건 2 대상 아님\nQ3: 버전 변경 없음"
+    },
+    {
+      "at": "2026-12-02T18:20:55+09:00",
+      "by": "최고관리자",
+      "q": "UI팀 작업 · 고객 UI 검토를 기다립니다. UI가 확정되면 알려 주세요(고객 UI 검토에서 바뀐 글자 · 요소가 있으면 함께 적어 주세요).",
+      "text": "UI 확정됨 - 바뀐 것 없음"
     }
   ],
   "raws": [
-    {
-      "at": "2026-12-02T17:54:10+09:00",
-      "text": "R021은 아직 1단계에 있고, Q1 ~ Q11 답을 다시 기다리는 「보류」 상태로 두었습니다.\n\n**받은 답 반영**\n- Q12 「이번엔 안 함」: DS-0032 묶음(LI-INS-01-T-R06 · TI-INS-01-T-R07)은 반영 대기에 「대기」 그대로 둡니다. 작업 기록에도 「이번엔 안 함」으로 적었습니다.\n- Q13 「이대로 진행」: 작업 기록 「요청자 확인」 표에 답을 채웠습니다.\n\n**다시 물은 것 (Q1 ~ Q11)**\n- 답에 UI 확정 글자(Q1 ~ Q11)가 빠져 있었습니다. 규칙대로 추천값으로 정하지 않고 다시 물었습니다.\n- 요청자가 「화면글자도 같이 보여줘」라고 해서 질문마다 화면 글자를 붙였습니다. 화면 위치(예: LI-INS-01-P #2-2 Door 2행 「Door (Left) · Open · Lock」)와 화면에 그려진 글자를 적었습니다.\n- Alert_048은 화면에서 두 문장이 부제 한 줄로 들어가 있어, Q4 · Q5에 그 점을 따로 적었습니다.\n- 다섯 화면의 Figma 링크도 함께 넣었습니다.\n\n**작업 기록 `20261202-최고관리자-instrument-language`**\n- `이어서 작업할 곳:` 줄을 「Q1 ~ Q11 답 기다림」으로 고쳤습니다.\n\nFigma와 반영 대기 목록은 아직 고치지 않았습니다. Q1 ~ Q11 답이 오면 반영 대기 상태를 고치고 1단계 마침 점검을 한 뒤 2단계로 넘어갑니다.",
-      "cut": false
-    },
     {
       "at": "2026-12-02T17:56:47+09:00",
       "text": "R021은 다시 「보류」로 두었습니다. Q1 ~ Q11은 여전히 답을 기다리고 있습니다.\n\n- **바꾼 것:** 요청자 답(「수정안 | 현재로 구분해서 알려달라」)대로 질문을 표로 다시 올렸습니다. 칸은 「Q | 화면 위치 | 현재 | 수정안 | 고를 것」입니다.\n- **수정안 칸은 비워 두었습니다:** 작업규칙상 언어셋 줄 확인 항목은 Claude가 안을 만들지 않습니다. UI 글자가 지금과 다르면 요청자가 `Q번호: UI 글자`로 적은 글자가 수정안이 됩니다. 수정안을 Claude가 만들어 보이기를 원하면 고를 수 있게 「Claude가 수정안 만들기」 답을 넣었습니다. 이건 작업규칙과 다른 방법이라, 그 답을 고를 때만 합니다.\n- **작업 기록:** `이어서 작업할 곳:` 줄을 고쳤습니다. Figma와 반영 대기 목록은 아직 고치지 않았습니다.",
@@ -87,6 +114,11 @@
     {
       "at": "2026-12-02T18:05:36+09:00",
       "text": "R021 is back in 「보류」. Only Q3 is still unanswered.\n\n- **Q1 · Q2 (공통 용어로 추가):** recorded in the work log. In 5단계, `Door (Left)` · `Door (Right)` get added as common term rows next to Door (Upper) · (Lower) · (Rear) (LID-COM-TRM-016 ~ 018). The existing rows LID-INS-061 · 062 will then refer to those common rows. The screen text stays the same.\n- **The requester asked 「언어셋 DB에 있다는거야?」:** I answered in the note. Yes, both rows are already in `language-set/db/instruments.md`. They were added on 2026-11-30 in R014's 5단계 from the UX screen text. That's why they are marked 「AI 번역」, have no 법인 검토, and the other language columns are empty.\n- **Q3:** asked again. The requester picked 「UI 글자 적음」 for the Alert_048 title `Please close the door.` but didn't send the text. They can send it as `Q3: 글자`, or choose 「현재 유지」.\n\nI updated the work log's 「요청자 확인」 table and `이어서 작업할 곳:` line. Figma and the pending-changes list are still unchanged. Once Q3 is answered, I update the pending-changes list, do the 1단계 마침 점검, and move to 2단계.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-02T18:11:58+09:00",
+      "text": "R021 has moved through 1단계 to 3단계 and is now in 「보류」 waiting for the 4단계 UX 확정 answer. The only screen text that changed is `Current Temp` → `Current Temp.` on the All Tab screens.\n\n**1단계**\n- Recorded the Q3 answer (현재 유지). All of Q1 ~ Q13 are now answered, and the 1단계 마침 점검 is recorded in the work log.\n- The 5 pending-change items were set to 「작업 중」 in `pending/open.md`.\n- 요건 2 (Alert_048 text) changes no text, so it skips 2 ~ 4단계 and goes straight to 5단계.\n\n**2단계**\n- Filled the 근거 section of the work log. There was nothing to ask: no policy changes and no new terms.\n- Made one change-check row, C1, for `Current Temp` → `Current Temp.`.\n\n**3단계** (All Tab, TI-INS-02-T · LI-INS-02-T)\n- **Screen MDs:** reverted last version's red marks, then changed `Current Temp.` in red in three places: the #5 description line, the 화면 예시 글자 table and the 화면 표기 글자 table. Date is now 2026.12.02 and 작성자 is 최고관리자.\n- **Figma:** made a `-복제본` copy of each frame before editing, changed the Storage table header, and updated the panel line and the panel's screen info.\n  - The copy could not go 200px below the original without overlapping the Case frame. I put it 200px below the Case frame instead and made the section taller. This is noted in the work log; the section height goes back when the copies are deleted at the end of 4단계.\n- The 기획 진행 표시 is now `검토 중` (2026.12.02) on both rows. The 기계 검사 passed, and C1 is recorded as 맞음.\n- LI-INS-01-P, LI-INS-01-T and TI-INS-01-T have no text changes, so I did not touch them. Adding `Door (Left)` · `Door (Right)` as common term rows happens in 5단계.\n\n**Waiting on (asked as a table in the note)**\n- **Q1:** confirm UX 확정 now, or wait for the customer UX review.\n- **Q2:** UI 작업 줄. I recommend 요건 1 `대상` (a screen text changed) and 요건 2 `대상 아님`.\n- **Q3:** Ver for the All Tab screens (currently 2.1.18). I offered 2.1.19 as an option, without recommending it.\n\nThe work log's `이어서 작업할 곳:` line is updated, and Q1 ~ Q3 are recorded as rows 14 ~ 16 in its 「요청자 확인」 table.",
       "cut": false
     }
   ],
