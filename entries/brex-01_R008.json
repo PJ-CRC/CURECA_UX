@@ -2,11 +2,11 @@
   "id": "brex-01_R008",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-02T19:45:35+09:00",
+  "status": "진행 중",
+  "at": "2026-12-02T19:45:55+09:00",
   "createdAt": "2026-12-02T11:09:55+09:00",
   "by": "서보경",
-  "doneBy": "서보경",
+  "doneBy": "Claude",
   "pc": "BREX_01",
   "reqId": "R008",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,20 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 작업페이지로 요청했던 'JKSB-R007' 이거 다시 여기 작업페이지로 해줘",
-  "note": "",
+  "note": "4단계 · Q5 제목 · 부제 마침표 반영, 기계 검사, UX 확정 이어 하는 중\n\n작업 기준: basis 2026-12-02 16:40 · 작업규칙 rules @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "4788:15878",
-      "name": "TI-INF"
-    },
-    {
-      "nodeId": "4790:1240",
-      "name": "LI-INF"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
