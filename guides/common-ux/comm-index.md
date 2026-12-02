@@ -392,11 +392,12 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **조건**
   - 목록은 5개 높이까지 노출, 넘칠 경우 스크롤
   - 선택한 값이 필드보다 길 경우 말줄임(…) 표시
-  - 라벨 위치 · 크기는 Box Input(COMM-5-t)과 같음
+  - 라벨은 필드 왼쪽(Default), 필요 시 SB마다 필드 위
 - **컴포넌트** (MD에만)
   - Dropdown (Group/Input · Selection), 속성 Type=Basic · Size(L / M) · Label Position(Top / Left)
 - **가르는 법** (MD에만)
   - "컴포넌트 고르는 법" 1. 값을 고름을 봄
+  - 크기 · 라벨 위치는 Box Input(COMM-5-t)의 가르는 법과 같음
 
 #### Type 2 Multi-Select Dropdown (5-h(1/2))
 
@@ -773,8 +774,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 필요 시 글자 수 제한 표기(byte)와 함께 사용, Max 값은 SB 정의
   - 오류 메시지는 SB 정의
   - 검증이 필요한 필드는 검증 완료 후 다시 선택 시 입력값 초기화 가능(화면별 SB 정의)
-  - 크기 L 48 · M 38. M을 씀
-  - 라벨은 필드 왼쪽(Default). Popup 안에서 입력란을 위아래로 쌓은 폼만 필드 위 (검색 영역의 조회 조건은 Popup 안이어도 왼쪽)
+  - 크기 L 48 · M 38
+  - 라벨은 필드 왼쪽(Default), 필요 시 SB마다 필드 위
 - **번호 · 영역 · 동작**
 
   | 번호 | 영역 | 동작 |
@@ -784,6 +785,9 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 
 - **컴포넌트** (MD에만)
   - Text Input (Group/Input · Selection), 속성 Password=Off · Size(L / M) · Label Position(Top / Left)
+- **가르는 법** (MD에만)
+  - 크기는 M을 씀
+  - 라벨을 필드 위에 두는 것은 Popup 안에서 입력란을 위아래로 쌓은 폼만. 검색 영역의 조회 조건은 Popup 안이어도 왼쪽
 
 #### Password Input (Box Input · Case)
 
@@ -916,6 +920,8 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 | COMM | Type | 라벨 | MD 글자 (Figma를 이것으로) | 고친 날 |
 | --- | --- | --- | --- | --- |
 | COMM-4 (4-a(1/4) 앞) | 공통 글자 규칙 | - | 대소문자 표에 「버튼 글자」 줄(단어마다 첫 글자 대문자, 예 Sign In · Shut Down)과 규칙 한 줄 「약어(ID, LIS, PCR, OK 등)는 전부 대문자로 쓴다」, 「한글 문장에는 적용하지 않는다」 추가 | 2026-11-30 |
+| COMM-5-t | Type 1 Box Input | 조건 | 「라벨은 필드 왼쪽(Default), 필요 시 필드 위」를 「라벨은 필드 왼쪽(Default), 필요 시 SB마다 필드 위」로 | 2026-12-02 |
+| COMM-5-h | Type 1 Basic Dropdown | 조건 | 「라벨은 필드 왼쪽(Default), 필요 시 필드 위」를 「라벨은 필드 왼쪽(Default), 필요 시 SB마다 필드 위」로 | 2026-12-02 |
 
 ## 컴포넌트 키
 
