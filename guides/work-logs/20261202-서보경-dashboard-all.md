@@ -29,7 +29,7 @@ started: 2026-12-02
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5 요건 목록 확인 질문을 보냄(Workbench JKSB-R012 Q1 ~ Q11), 답 기다림. 답 받으면 절차 5 "답을 받은 뒤"부터 - 요청자 확인 1 ~ 4 답 채우기 · 반영 대기 목록 고치기 · 마침 점검 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" · 마침 점검 / 작업 기록 "대상 화면의 반영 대기 항목" · "요청자 확인")
+이어서 작업할 곳: 1단계 · 절차 5 Q1 ~ Q9 답 반영함(반영 대기 9개 작업 중, 변경 후 채움), Q10 · Q11 빠져 다시 물음(요청자 확인 5) - 답 기다림. 답 받으면 Q10이 추출이면 asis 페이지에서 TI-ADS #11 하단 이미지를 찾아 asis 화면 MD 참조 섹션에 더하고, 마침 점검 → 단계 표 1단계 기입 → 2단계 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5 "답을 받은 뒤" · 케이스 3 (이행 기간) · 마침 점검 / 작업 기록 "요청자 확인")
 
 ## 요청
 
@@ -83,15 +83,15 @@ started: 2026-12-02
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 점검 발견 (오타 · 문법 · 화면) | Edit Display Name Popup (TI-ADS-P) | TI-ADS-P-R01 | 화면 이름 "Edit Display Nam Popup" | Edit Display Name Popup | |
-| 1 점검 발견 (오타 · 문법 · 화면) | Edit Display Name Popup (TI-ADS-P) | TI-ADS-P-R02 | "Change how this instruments appears on your dashboard." | this instrument | |
-| 1 점검 발견 (오타 · 문법 · 화면) | Edit Display Name Popup (TI-ADS-P) | TI-ADS-P-R03 | 값이 입력돼 있는데 글자 수가 "0 / 30" | 입력 글자 수와 맞춤 | |
-| 1 점검 발견 (오타 · 문법 · 화면) | Dashboard(All) (TI-ADS) | TI-ADS-R02 | 장비명 형식이 디스크립션은 "CURECA (Index)", 화면은 "CURECA(1)", "CURECA #3" | CURECA (1) 형식으로 통일 | |
-| 2 기준 자료 변경 (`glossary/status-values.csv` · 정책) | Dashboard(All) (TI-ADS) | TI-ADS-R03 | Not tested | Not Tested | |
-| 2 기준 자료 변경 (`glossary/status-values.csv` · 정책) | Dashboard(All) (TI-ADS) | TI-ADS-R04 | 9 "지정된 4개의 상태값" | 장비 모듈 상태 Ready, Running, Paused, Error로 명시 (POL-EQP-001) | |
-| 2 기준 자료 변경 (`glossary/status-values.csv` · 정책) | Dashboard(All) (TI-ADS) | TI-ADS-R05 | 10 "사용 여부가 '사용' 상태인 Module" | Enabled인 Module (POL-EQP-009) | |
-| 3 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Edit Display Name Popup (TI-ADS-P) | TI-ADS-P-R04 | Display Name 규칙(최대 30자, 빈 값 허용 여부, 누가 바꿀 수 있는지)이 정책에 없음 | 정책 필요 여부 확인 | |
-| 3 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Dashboard(All) (TI-ADS) | TI-ADS-R01 | 0 "최대 3개 장비까지 보여지는 구조이며" 문장이 끊김 | 문장 완성 (3대를 넘으면 어떻게 보이는지 확인) | |
+| 1 점검 발견 (오타 · 문법 · 화면) | Edit Display Name Popup (TI-ADS-P) | TI-ADS-P-R01 | 화면 이름 "Edit Display Nam Popup" | Edit Display Name Popup | 반영 (Q1, 안대로, 2026-12-02) |
+| 1 점검 발견 (오타 · 문법 · 화면) | Edit Display Name Popup (TI-ADS-P) | TI-ADS-P-R02 | "Change how this instruments appears on your dashboard." | this instrument | 반영 (Q2, 안대로, 2026-12-02) |
+| 1 점검 발견 (오타 · 문법 · 화면) | Edit Display Name Popup (TI-ADS-P) | TI-ADS-P-R03 | 값이 입력돼 있는데 글자 수가 "0 / 30" | 26 / 30 | 반영 (Q3, 안대로, 2026-12-02) |
+| 1 점검 발견 (오타 · 문법 · 화면) | Dashboard(All) (TI-ADS) | TI-ADS-R02 | 장비명 형식이 디스크립션은 "CURECA (Index)", 화면은 "CURECA(1)", "CURECA #3" | GNB CURECA (1), 세 번째 카드 CURECA (3), 디스크립션 #1 그대로 | 반영 (Q4, 안대로, 2026-12-02) |
+| 2 기준 자료 변경 (`glossary/status-values.csv` · 정책) | Dashboard(All) (TI-ADS) | TI-ADS-R03 | Not tested | Not Tested | 반영 (Q5, 안대로, 2026-12-02) |
+| 2 기준 자료 변경 (`glossary/status-values.csv` · 정책) | Dashboard(All) (TI-ADS) | TI-ADS-R04 | 9 "지정된 4개의 상태값" | 9 「Module 상태 Ready · Running · Paused · Error 4개만 표시」 | 반영 (Q6, 안대로, 2026-12-02) |
+| 2 기준 자료 변경 (`glossary/status-values.csv` · 정책) | Dashboard(All) (TI-ADS) | TI-ADS-R05 | 10 "사용 여부가 '사용' 상태인 Module" | 10 「Enabled인 Module」 | 반영 (Q7, 안대로, 2026-12-02) |
+| 3 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Edit Display Name Popup (TI-ADS-P) | TI-ADS-P-R04 | Display Name 규칙(최대 30자, 빈 값 허용 여부, 누가 바꿀 수 있는지)이 정책에 없음 | #1에 「최대 30자. 비우고 저장하면 Display Name을 지우고 CURECA (Index)로 보임」, User Type 기존 그대로 (정책서는 고치지 않음) | 반영 (Q8, 안대로, 2026-12-02) |
+| 3 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Dashboard(All) (TI-ADS) | TI-ADS-R01 | 0 "최대 3개 장비까지 보여지는 구조이며" 문장이 끊김 | 0에 「CURECA를 2대 이상 설치한 고객에게만 보이는 메뉴. 설치한 CURECA(최대 3대)를 장비 카드로 나란히 보여 줌」 | 반영 (Q9, 안대로, 2026-12-02) |
 
 - 묶음 3의 Claude 안 (절차 5 질문 6으로 물음):
   - TI-ADS-P-R04: #1 Display Name에 「최대 30자. 비우고 저장하면 Display Name을 지우고 `CURECA (Index)`로 보임」을 적음, 바꿀 수 있는 User Type은 기존 화면 그대로(Service · Admin · User). 근거: POL-COM-005 정의(이름은 "CURECA (Index)" 또는 사용자가 정한 Display Name) · 기존 디스크립션 #1(최대 30자). 정책서에 따로 규칙을 만들지는 않음
@@ -119,10 +119,11 @@ started: 2026-12-02
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-12-02 | 1단계 · 절차 5 (질문 6, 묶음 1 · 2 항목, R012 Q1 ~ Q7) | 반영 대기 항목마다 바뀔 글을 넣을지: 화면 이름 오타 · 안내 문구 문법 · 글자 수 표시 · 장비명 형식 · Not Tested · #9 상태값 4개 · #10 Enabled | TI-ADS-P-R01 · R02 · R03, TI-ADS-R02 · R03 · R04 · R05 | | |
-| 2 | 2026-12-02 | 1단계 · 절차 5 (질문 6, 묶음 3 Claude 안, R012 Q8 · Q9) | Display Name 규칙 · #0 끊긴 문장의 Claude 안을 넣을지 | TI-ADS-P-R04, TI-ADS-R01 | | |
-| 3 | 2026-12-02 | 1단계 · 절차 4 (asis 추출 빠짐, R012 Q10) | TI-ADS #11 [전체화면 보기] 디스크립션이 가리키는 「하단 이미지」가 asis 화면 MD에 없음 - 추출해 더할지 | TI-ADS #11 | | |
-| 4 | 2026-12-02 | 1단계 · 절차 5 (질문 7, R012 Q11) | 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | |
+| 1 | 2026-12-02 | 1단계 · 절차 5 (질문 6, 묶음 1 · 2 항목, R012 Q1 ~ Q7) | 반영 대기 항목마다 바뀔 글을 넣을지: 화면 이름 오타 · 안내 문구 문법 · 글자 수 표시 · 장비명 형식 · Not Tested · #9 상태값 4개 · #10 Enabled | TI-ADS-P-R01 · R02 · R03, TI-ADS-R02 · R03 · R04 · R05 | | Q1 ~ Q7 모두 안대로 넣음 (2026-12-02) |
+| 2 | 2026-12-02 | 1단계 · 절차 5 (질문 6, 묶음 3 Claude 안, R012 Q8 · Q9) | Display Name 규칙 · #0 끊긴 문장의 Claude 안을 넣을지 | TI-ADS-P-R04, TI-ADS-R01 | | Q8 · Q9 안대로 넣음 (2026-12-02) |
+| 3 | 2026-12-02 | 1단계 · 절차 4 (asis 추출 빠짐, R012 Q10) | TI-ADS #11 [전체화면 보기] 디스크립션이 가리키는 「하단 이미지」가 asis 화면 MD에 없음 - 추출해 더할지 | TI-ADS #11 | | 답 없음 (Q10 빠짐) → 다시 물음 (2026-12-02) |
+| 4 | 2026-12-02 | 1단계 · 절차 5 (질문 7, R012 Q11) | 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | 답 없음 (Q11 빠짐) → 다시 물음 (2026-12-02) |
+| 5 | 2026-12-02 | 1단계 · 절차 4 · 5 (3 · 4번 줄 다시, R012 Q10 · Q11) | 3번 줄(asis 이미지 추출) · 4번 줄(요건 목록대로 진행, 2단계로)을 다시 물음 | TI-ADS #11, 요건 1 | | |
 
 ## 이 작업의 논의 대상
 
