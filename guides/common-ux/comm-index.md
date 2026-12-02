@@ -199,6 +199,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Size는 놓인 곳으로 고름: 표의 줄 안(Table/Cell 옆 · 안) 버튼은 S, 그 밖은 M
   - 누르면 다른 곳(화면 · 팝업 · 문서)으로 가면 Underline, 그 자리에서 작업이 실행되면 Basic
   - Square Button ↔ Text Button: 버튼이 하나뿐이면 Square Button Filled(예: 혼자 놓인 Refresh)
+  - Basic은 아이콘을 켜서 씀(끄면 일반 글자와 구분되지 않음). 어떤 아이콘인지는 작업규칙의 아이콘 고르는 법을 따름
 
 #### Type 3 Floating Button - Top Button
 
