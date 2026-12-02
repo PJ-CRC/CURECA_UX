@@ -2,8 +2,8 @@
   "id": "brex-01_R010",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-02T19:24:36+09:00",
+  "status": "완료",
+  "at": "2026-12-02T19:25:58+09:00",
   "createdAt": "2026-12-02T17:09:08+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,11 +18,49 @@
   "type": "화면설계 작업 · 1단계 시작",
   "layout": "",
   "text": "화면설계서 작업대기 · Event History · LI-EVT-01-P 외 1화면의 반영 대기 2항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n\nLI-EVT-01-P Event Detail\n- LI-EVT-01-P-R05 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Resolution Notes` (LID-EVT-047) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261125-서보경-event-history, 짝 TI-EVT-01-P-R05)\n\nTI-EVT-01-P Event Detail\n- TI-EVT-01-P-R05 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Resolution Notes` (LID-EVT-047) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261125-서보경-event-history, 짝 LI-EVT-01-P-R05)",
-  "note": "4단계 UX 확정 · UI 확정 해당 없음 기입, 복제본 정리 끝 → 5단계 정보 업데이트 중\n\n작업 기준: basis 2026-12-02 17:19 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens))",
-  "shot": "",
-  "shots": [],
+  "note": "케이스 1 · 4 ~ 5단계 · 20261202-서보경-event-history: UX 확정 뒤 언어셋 정리 · 완료 단계를 마치고 작업 기록을 닫았습니다 (반영).\n\n**4단계**\n- UX 확정 (2026-12-02, 내부 검토 반영) · UI 작업 줄 대상 아님 → UI 확정 해당 없음\n- Ver 2.1.14 그대로 (답대로, 화면 MD · 패널 화면 정보 바꾸지 않음), 업데이트 메모 없음 (C1 메모 `-`)\n- 화면 MD 두 개 · 작업 기록 머리말에 `basis` 적음\n- 기획 진행 표시 T-IOS · L-IOS: `검토 완료` · `SB-Update : 2026.12.02 (검토 완료)`\n- 언어셋: 변경 1줄 `Resolution Notes → Notes` (LID-EVT-047, DB 대조 있음 LID-EVT-033). 공통 글자 규칙 · DB 맞춤 대상 없음\n- 복제본 T · L 지움, 섹션 높이를 내용 + 100으로 (T 1314 · L 2820), 메뉴 · 차수 보드 높이를 L 줄 아래 끝에 맞춤 (8890)\n\n**5단계**\n- 반영 대기 LI-EVT-01-P-R05 · TI-EVT-01-P-R05 → 반영 완료, closed.md로 옮김\n- 언어셋 원본: LID-EVT-047 `삭제`, 두 화면은 LID-EVT-033 `Notes`를 씀 (항목 이력 2줄)\n- 화면 변경 이력: 2.1.14 · LI-EVT-01-P / TI-EVT-01-P 한 줄\n- IA · User Type / L-IOS Client Mode · 정책 · Alert / Confirm 페이지: 해당 없음\n\n[참고]\n- 반영 대기의 「언어셋 줄 English를 UI 글자로 고침」은 같은 글자 Notes(LID-EVT-033, 법인 검토 완료)가 이미 있어, 언어셋 규칙대로 LID-EVT-047을 고치지 않고 삭제로 둠\n- Closed · Warning(LID-EVT-043 · 038)은 화면 표기 글자 표에 없지만 Status · Level 값이라 언어셋 DB에 그대로 둠\n- 보드 높이는 작업 전 9740이었는데 L 줄 아래 끝과 맞지 않던 값이라 규칙대로 8890으로 맞춤\n\n규칙 점검: 4단계 절차 3 · 4 · 6, 5단계 절차 1 ~ 3의 「하지 않는 것」 · 마침 점검 지킴\n작업 기준: basis 2026-12-02 19:22 · 작업규칙 CURECA 작업규칙 @수정본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "shot": "shots/brex-01_R010.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-01_R010.jpg",
+      "nodeId": "3706:1258",
+      "frame": "LI-EVT-01-P"
+    },
+    {
+      "file": "shots/brex-01_R010-2.jpg",
+      "nodeId": "3706:1251",
+      "frame": "TI-EVT-01-P"
+    },
+    {
+      "file": "shots/brex-01_R010-3.jpg",
+      "nodeId": "3706:1248",
+      "frame": "진행상태-기획 (T-IOS)"
+    },
+    {
+      "file": "shots/brex-01_R010-4.jpg",
+      "nodeId": "3706:1255",
+      "frame": "진행상태-기획 (L-IOS)"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "3706:1258",
+      "name": "LI-EVT-01-P"
+    },
+    {
+      "nodeId": "3706:1251",
+      "name": "TI-EVT-01-P"
+    },
+    {
+      "nodeId": "3706:1248",
+      "name": "진행상태-기획 (T-IOS)"
+    },
+    {
+      "nodeId": "3706:1255",
+      "name": "진행상태-기획 (L-IOS)"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
