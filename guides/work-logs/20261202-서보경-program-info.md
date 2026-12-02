@@ -82,7 +82,7 @@ started: 2026-12-02
 | 1 | 1. 기능 정의가 안 된 요소: Release Notes 버전 목록의 정렬 순서가 디스크립션에 없음 (화면은 최신 버전 V1.01.005가 맨 위) | TI-INF-01-P · LI-INF-01-P #1 | 3단계 | |
 | 2 | 1. 기능 정의가 안 된 요소: #2 버전 표기 형식(`V1.01.005`)과 #5 Program Purpose 문구의 출처(고정 문구인지)가 디스크립션에 없음 | TI-INF · LI-INF #2 · #5 | 3단계 | |
 | 3 | 5. 대상 화면에서 찾은 고칠 점: 패널 경로 `Information > Program` (TI-INF) · `Information` (LI-INF) → IA 경로 `Information > Program Info` | TI-INF · LI-INF 화면 정보 | 3단계 | |
-| 4 | 5. 대상 화면에서 찾은 고칠 점: 로고 옆 글자 `TIOS` · `LIOS` → `T-IOS` · `L-IOS` (용어집 표준어인지 2단계 용어 대조에서 확인) | TI-INF · LI-INF #1 · LNB | 2단계 (용어 대조) | |
+| 4 | 5. 대상 화면에서 찾은 고칠 점: 로고 옆 글자 `TIOS` · `LIOS` → `T-IOS` · `L-IOS` (용어집 표준어인지 2단계 용어 대조에서 확인) | TI-INF · LI-INF #1 · LNB | 2단계 (용어 대조) | 근거로 풀림 (`glossary/terms.csv` T-IOS / L-IOS: TIOS · LIOS는 문서 표기로 쓸 때만 쓰지 않음 - 로고 화면 글자는 바꾸지 않음, 용어 목록) |
 | 5 | 4. 요청과 기존 화면이 맞지 않는 곳: Installation information #3 Language "최초 설치 시 선택한 언어"와 System Setting의 Language 변경(POL-COM-004 규칙 2 · 5) - 설치 뒤 언어를 바꿀 수 있으면 무엇을 보이는지 (반영 대기 TI-INF-02-P-R02) | TI-INF-02-P · LI-INF-02-P #3 | 2단계 (정책 대조, 못 풀면 3단계 질문 대기) | 1단계 요청자 답으로 풀림 (R008 Q9: 최초 설치 때 언어 그대로, 고객 결정, 2026-12-02) |
 
 - Module · Unit 이름 대조(케이스 3 순서 6): 대상 화면에 Module · Unit 이름 없음
@@ -113,6 +113,60 @@ started: 2026-12-02
 
 ## 근거
 <!-- 2단계. 틀은 flow/2-evidence.md "작업 기록에 쓰는 것"의 "근거 틀" -->
+
+요건 1 (경로 분기 기준 8 · 케이스 3 다시 그리기)만 2단계를 지나감. 읽은 강도: 케이스 3 (다시 그리기) 그대로. 대상 화면에 `basis`가 없어(To-Be 화면 MD 빈 틀) basis 뒤 바뀐 정책은 보지 않음.
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | 정책 찾는 길 ① ~ ③ (`policy/` 머리말 `cids` · 화면 MD 머리말 `policies` · 본문 · 반영 대기 줄) | 대상 6개 CID를 찾음 | - | | 대상 CID가 걸린 정책 없음. `cids`에 INF가 있는 POL-COM-006 · POL-SMP-002 · POL-SMP-004는 Run Report (TI-INF-03-01 · TI-INF-03-02)만이라 이 작업 화면이 아님. 화면 MD `policies: []`, 본문 · 반영 대기 줄에 정책 ID 없음 |
+| 1 | 정책 | POL-COM-004 (다국어) | 뒤 단계용 확인 항목 5 · 반영 대기 TI-INF-02-P-R02 (Language)가 가리킴 | O | Installation information Popup (TI-INF-02-P · LI-INF-02-P) #3 Language, 대상 6개 화면 디스크립션 | 규칙 2: "Language 목록은 7개 언어를 그 언어 이름(Deutsch, English, Español, Français, Italiano, Português, 한국어)으로 오름차순으로 보여 줌" - #3 값은 이 가운데 최초 설치 때 고른 언어 그대로 (R008 Q9 고객 결정) / 규칙 4: "화면설계서의 디스크립션에는 다국어 관련 내용(문구별 언어셋 ID, 가장 긴 언어, 언어에 따라 바뀌는 날짜·숫자 표기가 있으면 그 규칙)을 함께 적음" |
+| 1 | 정책 | ⑤ 장비 (`policy/modules/`) | 화면에 나오는 Module | - | | 대상 화면에 Module 없음 |
+| 1 | 권한 표 | `policy/permission-matrix.csv` Information > Program Info | IA Lv.1 · Lv.2 = Information · Program Info (Popup은 속한 메뉴 줄) | O | 대상 6개 화면 0번 User Type | `Information,Program Info,All,O,O,O` → Service · Admin · User 모두 (asis 머리말 `user_type`과 같음) |
+| 1 | 모드 표 | `policy/client-mode-matrix.csv` Information > Program Info | 같은 줄 (L-IOS 화면만) | O | Program Info (LI-INF) · Release Notes Popup (LI-INF-01-P) · Installation information Popup (LI-INF-02-P) 0번 L-IOS Client Mode | `Information,Program Info,,,All,O,O,O` → Main Mode · Console Mode · MS Mode 모두 (asis 머리말 `client_mode`와 같음) |
+| 1 | Alert · Toast | `alert/alert-catalog.csv` · `alert/toast-catalog.csv` | 디스크립션의 Alert ID · Toast 문구 | - | | 디스크립션에 Alert ID · Toast 문구 없음 |
+| 1 | 논의 대상 | `discussions/list.md` | 대상 CID · 걸린 정책 | - | | 대상 CID가 걸린 논의 대상 없음 (DS-0004 · DS-0019는 TI-INF-03-xx). DS-0020 (POL-COM-004, 종료)은 System Setting Language 저장 · 재시작 규칙이라 이 화면에 쓰이지 않음 |
+| 1 | Common UX | `common-ux/comm-index.md` COMM-5-m(1/4) Basic Popup 조건 | 정책 · 기준데이터 없는 요소 (Popup 틀 · 스크롤 · 버튼 영역) | O | Release Notes Popup (TI-INF-01-P · LI-INF-01-P) 틀 · #2 스크롤, Installation information Popup (TI-INF-02-P · LI-INF-02-P) 틀 | 조건: "필요 시 BG Dim 처리" · "화면 가운데 배치" · "버튼 영역은 스크롤과 무관하게 항상 노출" · "목록이 팝업 높이를 넘을 경우 스크롤 노출" (기존 화면 동작과 같음) |
+| 1 | Common UX | `common-ux/comm-index.md` COMM-5-c Button | Program Info #3 · #4 버튼, Popup [OK] | - | | 조건 줄 없음(Style · 크기 · 가르는 법은 모양 · 컴포넌트라 3단계 몫) |
+| 1 | 용어 | `glossary/terms.csv` · `glossary/glossary.md` 표기 규칙 · `status-values.csv` · `module-units.csv` | asis 화면 MD 전체 대조 | O | 아래 용어 목록대로 | CURECA "장비 이름. 항상 대문자" / Popup "디스크립션에서 뜨는 것을 말할 때도 컴포넌트 이름으로 씀(Popup 노출)" / T-IOS · L-IOS "TIOS; LIOS (문서 표기로 쓸 때)"만 쓰지 않음. 상태값 · Module · Unit 이름 없음 |
+| 1 | IA | `ia/ia-screens.csv` | 화면 이름 · 경로 · 짝 CID | O | 대상 6개 화면 화면 정보 | Information > Program Info (TI-INF · LI-INF), > Release Note (→ Release Notes, R008 Q5), > Installation information. 짝 CID TI ↔ LI |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 없는 것 (정책 / 기준데이터) | Common UX Type (COMM 번호 / 없음) | 2단계 처리 (C 번호 · Q 번호 / 3단계 요소 결정으로) |
+| --- | --- | --- | --- |
+| Program Info (TI-INF · LI-INF) #1 로고 영역 | 정책 · 기준데이터 | 없음 | 3단계 요소 결정으로 |
+| Program Info (TI-INF · LI-INF) #2 버전 | 정책 · 기준데이터 (버전 표기 형식) | 없음 | 3단계 요소 결정으로 (뒤 단계용 확인 항목 2) |
+| Program Info (TI-INF · LI-INF) #3 Release Notes · #4 Installation information 버튼 | 정책 | COMM-5-c (조건 줄 없음) | 3단계 요소 결정으로 |
+| Program Info (TI-INF · LI-INF) #5 Program Purpose | 정책 · 기준데이터 (문구 출처) | 없음 | 3단계 요소 결정으로 (뒤 단계용 확인 항목 2) |
+| Release Notes Popup (TI-INF-01-P · LI-INF-01-P) #1 내용 (버전별 목록) | 정책 · 기준데이터 (정렬 순서) | COMM-5-m(1/4) (조건 같음) | 3단계 요소 결정으로 (뒤 단계용 확인 항목 1) |
+| Release Notes Popup (TI-INF-01-P · LI-INF-01-P) #2 스크롤 · [OK] · [X] | 정책 | COMM-5-m(1/4) (조건 같음) | 3단계 요소 결정으로 |
+| Installation information Popup (TI-INF-02-P · LI-INF-02-P) #1 Date/Time | 정책 · 기준데이터 (날짜 · 시간 표기) | COMM-4-a(1/4) Data Notation Rules (comm-index에 조건 줄 없음, Figma 918:2771) | 3단계 요소 결정으로 |
+| Installation information Popup (TI-INF-02-P · LI-INF-02-P) #2 Version · #4 Data reset · [OK] · [X] | 정책 · 기준데이터 | COMM-5-m(1/4) (Popup 틀만, 조건 같음) | 3단계 요소 결정으로 |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 요건 1 · 대상 6개 화면 · 0번 User Type | 정책에 있음 | `policy/permission-matrix.csv` Information > Program Info | 3단계에서 0번에 Service · Admin · User |
+| 요건 1 · LI-INF · LI-INF-01-P · LI-INF-02-P · 0번 L-IOS Client Mode | 정책에 있음 | `policy/client-mode-matrix.csv` Information > Program Info | 3단계에서 0번에 Main Mode · Console Mode · MS Mode |
+| 요건 1 · Installation information Popup (TI-INF-02-P · LI-INF-02-P) #3 Language | 정책에 있음 | POL-COM-004 규칙 2 (언어 이름), 값의 기준 시점은 R008 Q9 (최초 설치 때 언어, 고객 결정) | 3단계에서 디스크립션 끝에 POL-COM-004 |
+| 요건 1 · Release Notes Popup · Installation information Popup 틀 · 스크롤 | Common UX 동작과 같음 | COMM-5-m(1/4) 조건 | 줄 만들지 않음 (설계에 쓸 규칙에 옮김) |
+
+- 기존 화면이 정책과 다른 곳 · 정책에 없음 · 정책을 바꿔야 함: 없음
+
+**정책 수정 범위**
+
+없음
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| Cureca (프로그램) | CURECA | Program Info (TI-INF · LI-INF) #0 (반영 대기 TI-INF-R01 · LI-INF-R02와 같음) | | 2단계 |
+| 팝업 | Popup | Program Info (TI-INF · LI-INF) #3 · #4, Release Notes Popup (TI-INF-01-P · LI-INF-01-P) #0, Installation information Popup (TI-INF-02-P · LI-INF-02-P) #0 (디스크립션 글만) | | 2단계 |
+| TIOS · LIOS | 바꾸지 않음 (LNB 로고 화면 글자. terms.csv는 문서 표기로 쓸 때만 쓰지 않음 - 20261130-서보경-system-setting과 같게) | Program Info (TI-INF · LI-INF) LNB 로고 · #1 로고 영역 | | 2단계 |
 
 ## 설계
 <!-- 3단계. 틀은 flow/3-design.md "남는 것". 질문 대기 · 변경 확인은 이 절이 아니라 아래 표에 적음 -->
