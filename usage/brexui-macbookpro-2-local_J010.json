@@ -1,0 +1,28 @@
+{
+  "id": "brexui-macbookpro-2-local_J010",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-02T13:20:35+09:00",
+  "from": "2026-12-02T13:20:20+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 5. 작업 유형 (J010)",
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 6,
+  "cacheWrite": 2336,
+  "cacheRead": 337063,
+  "output": 1538,
+  "total": 340943,
+  "usd": 0.1169
+}
