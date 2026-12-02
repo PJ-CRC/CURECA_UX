@@ -2435,6 +2435,8 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   function sendDraft(id, btn){
     var t = String(drafts[id] || '').trim();
     if (!t) { say('답을 입력해 주세요.', true); var inp = $('reqs').querySelector('[data-draft="' + id + '"]'); if (inp) inp.focus(); return; }
+    // 고를 질문(Q · C)이 있으면 화면에 골라 둔 값도 「Q1: 값」 줄로 함께 보낸다(2026-12-02 R004: 글만 가서 Claude가 추천값으로 반영함)
+    var li = btn && btn.closest('li.req'); if (li && qKeys(li).length) { qSend(id, btn); return; }
     answer(id, t, false, btn);
   }
   $('reqs').addEventListener('input', function(e){ if (e.target.matches('.af textarea, textarea.qin')) taFit(e.target); var d = e.target.closest('[data-draft]'); if (d) drafts[d.dataset.draft] = d.value;
