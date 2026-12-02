@@ -255,6 +255,26 @@ started: 2026-12-02
 ## 언어셋
 <!-- 4단계 절차 4번. 틀은 flow/4-revise-verify.md "언어셋 틀" -->
 
+절차 4 (2026-12-02, UX 확정 뒤). 6개 화면 MD "화면 표기 글자" 표를 공통 글자 규칙으로 훑고 언어셋 DB와 대조함. 바뀌지 않은 글자(Release Notes · OK · Date/Time · Version · Language)는 ID만 채움. TI-INF-02-P · LI-INF-02-P 표에 빠져 있던 Data Reset 값 Y · N을 더하고 ID를 채움(LID-INF-010 · 011, 언어셋 DB에 이 CID가 있음).
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-INF · LI-INF 화면 제목 (C14, 기존 Information은 공통 LID-COM-MEN-033에만 있음) | | Program Info | O | 없음 |
+| 변경 | TI-INF · LI-INF 화면 4, TI-INF-02-P · LI-INF-02-P 화면 제목 (C10 · C11) | LID-INF-002 | Installation information → Installation Information (표기 규칙) | O | 있음 (LID-INF-002, 표기 규칙) |
+| 변경 | TI-INF-02-P · LI-INF-02-P 화면 4 (C11) | LID-INF-009 | Data reset → Data Reset (표기 규칙) | O | 있음 (LID-INF-009, 표기 규칙) |
+| 신규 | TI-INF · LI-INF 화면 5 제목 (C15, 마침표 없던 글자는 언어셋에 없음) | LID-INF-003 | Re-Architecting High-Multiplex Laboratories. | O | 있음 |
+| 신규 | TI-INF · LI-INF 화면 5 부제 (C15) | LID-INF-004 | From managing instruments to operating a laboratory that runs itself. | O | 있음 |
+| 정하지 않음 | TI-INF · LI-INF 화면 5 본문 (요청자 확인 9 답 기다림) | | CURECA™ establishes … long-term scalability. (한 덩어리 = LID-INF-005 · 006 · 007 세 줄을 이은 글) | O | 있음 (세 줄로 나뉨, 요청자 확인 9) |
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Program Info | title | Programminfo | Informações do programa | Información del programa | Informazioni sul programma | Informations sur le programme | AI 번역 | FR |
+
+- 공통 글자 규칙으로 언어셋 2줄의 표기를 화면에 맞춤: LID-INF-002 · LID-INF-009 (5단계에서 고침)
+- UI팀에 넘길 것: 만들지 않음 - UI 작업 줄 `대상 아님` (요청자 확인 8)
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
