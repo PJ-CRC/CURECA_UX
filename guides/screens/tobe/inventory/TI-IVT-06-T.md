@@ -6,8 +6,8 @@ title: Inventory Usage History
 path: Inventory > Usage History Tab
 type: Tab          # Page | Popup | Tab
 version: 2.1.18
-date: 2026.11.19
-author: 이상헌
+date: 2026.12.02
+author: 최고관리자
 client_mode: []
 user_type: [Service, Admin, User]
 policies: [POL-INV-001, POL-INV-006, POL-COM-006, POL-EQP-009]
@@ -25,7 +25,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 
 - T/L 차이: 화면 같음(LNB 메뉴만 다름)
 - 원본: `Inventory_asis` 페이지 같은 이름 · 같은 Ver 프레임 둘 가운데 아래 프레임(3543:361388, 1단계 요청자 답 2026-11-27)
-- 호출하는 화면: 없음 (3 [Export]는 OS 파일 탐색기로 파일 저장)
+- 호출하는 화면: 없음 (3 [Export]는 웹 브라우저 다운로드로 파일을 바로 내려받음)
 - 호출되는 곳: LNB > Inventory > Usage History Tab, [TI-IVT-01-T] 등 Inventory Tab 구성
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -34,12 +34,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 
 **0  Inventory Usage History 화면**
 - 정의
-  - <span style="color:red">CURECA</span> 장비의 Storage에 <span style="color:red">사용되는 Consumable</span> 또는 <span style="color:red">Reagent</span>의 사용 이력을 확인하는 화면
-  - <span style="color:red">Enabled인 Module</span> 대상으로만 노출
+  - CURECA 장비의 Storage에 사용되는 Consumable 또는 Reagent의 사용 이력을 확인하는 화면
+  - Enabled인 Module 대상으로만 노출
   - 장비가 사용 후 폐기하는 시점 기준으로 이력 관리
   - Unit + Barcode + Usage + Date/Time 기준 Row 생성
 - 동작
-  - LNB의 Inventory > <span style="color:red">Usage History Tab</span>을 통해 진입
+  - LNB의 Inventory > Usage History Tab을 통해 진입
 - User Type : Service, Admin, User
 - 정책 참고 : POL-INV-001, POL-INV-006, POL-EQP-009
 
@@ -65,44 +65,44 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 - 정렬
   - Default : Date/Time 기준 최신순(내림차순)
 - 노출 조건
-  - <span style="color:red">조회 기간(기본 오늘 기준 7일) 내의 이력만 목록에 노출</span>
+  - 조회 기간(기본 오늘 기준 7일) 내의 이력만 목록에 노출
 - 컬럼 항목
   - Item Type : Consumable 또는 Reagent로 노출
-  - Name : <span style="color:red">Consumable</span> 이름 또는 <span style="color:red">Reagent</span> 이름 노출
+  - Name : Consumable 이름 또는 Reagent 이름 노출
   - Barcode : 항목의 Barcode 노출
   - Usage : 폐기 시점의 사용 개수 노출
-  - Module : 해당 <span style="color:red">Consumable</span>을 저장하는 Module 이름 노출
-  - Unit : 해당 <span style="color:red">Consumable</span>을 저장했던 Storage Unit 이름 노출
+  - Module : 해당 Consumable을 저장하는 Module 이름 노출
+  - Unit : 해당 Consumable을 저장했던 Storage Unit 이름 노출
   - Date/Time : 폐기 시점 노출 (시스템 기준)
 - 공통 UX 참고 : COMM-5-g
 - 정책 참고 : POL-INV-006
 
 **3  [Export] 버튼**
 - 동작
-  - <span style="color:red">클릭 시 OS 파일 탐색기가 호출되어 사용자가 저장 경로 및 파일명을 지정하여 저장</span>
+  - <span style="color:red">클릭 시 웹 브라우저 다운로드로 파일을 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 웹 브라우저 설정을 따름)</span>
   - 대상 범위 : 리스트에 노출된 데이터
-  - <span style="color:red">리스트에 내보낼 데이터가 없으면(0건) Alert_054 노출</span>
-  - <span style="color:red">파일 저장에 실패하면 Alert_053 노출</span>
-- 포맷 (Format) : <span style="color:red">.csv</span>
+  - 리스트에 내보낼 데이터가 없으면(0건) Alert_054 노출
+  - 파일 저장에 실패하면 Alert_053 노출
+- 포맷 (Format) : .csv
 - 정책 참고 : POL-COM-006, POL-INV-006
 
-**4  <span style="color:red">노출 개수(Dropdown)</span>**
-- <span style="color:red">Default : 10 items</span>
-- <span style="color:red">드롭다운 리스트 항목 : 10 items, 30 items, 50 items, 100 items</span>
-- <span style="color:red">공통 UX 참고 : COMM-5-g</span>
+**4  노출 개수(Dropdown)**
+- Default : 10 items
+- 드롭다운 리스트 항목 : 10 items, 30 items, 50 items, 100 items
+- 공통 UX 참고 : COMM-5-g
 
-**5  <span style="color:red">[Reset] · [Search] 버튼</span>**
-- <span style="color:red">[Reset] : 검색 조건을 Default로 초기화</span>
-- <span style="color:red">[Search] : 입력한 검색 조건으로 목록 조회</span>
-- <span style="color:red">공통 UX 참고 : COMM-5-p</span>
+**5  [Reset] · [Search] 버튼**
+- [Reset] : 검색 조건을 Default로 초기화
+- [Search] : 입력한 검색 조건으로 목록 조회
+- 공통 UX 참고 : COMM-5-p
 
-**6  <span style="color:red">Items</span>**
-- <span style="color:red">현재 리스트에 로드된 데이터 개수 노출</span>
-- <span style="color:red">공통 UX 참고 : COMM-5-g</span>
+**6  Items**
+- 현재 리스트에 로드된 데이터 개수 노출
+- 공통 UX 참고 : COMM-5-g
 
-**7  <span style="color:red">페이지네이션</span>**
-- <span style="color:red">Pagination 유형 : Type 1 Number</span>
-- <span style="color:red">공통 UX 참고 : COMM-5-l</span>
+**7  페이지네이션**
+- Pagination 유형 : Type 1 Number
+- 공통 UX 참고 : COMM-5-l
 
 ## 케이스
 
