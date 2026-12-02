@@ -3119,3 +3119,54 @@
 | 2026-12-01 |  | LID-QUK-001 | Quick Start | LI-QUK | 번역 수정 (Korean) | 빠른 시작 | 빠른 검사 시작 (공통 LID-COM-MEN-037과 같게, 요청자 확인 14) | 작업 기록 20261130-정다예-quick-start · 5단계 언어셋 반영 | Claude (정다예 작업) |
 | 2026-12-01 |  | LID-EVT-034 | Event History | LI-EVT-01-P | 변경 (표기 규칙) | Enter action details. | Enter action details | Placeholder는 마침표 없음 (UX가이드 4장 공통 글자 규칙) · Event History 디스크립션 점검 (2026-12-01 채팅) | Claude (서보경 요청) |
 | 2026-12-01 |  | LID-EVT-024 | Event History | LI-EVT-P | 변경 (표기 규칙) | Mark all as Closed | Mark All as Closed | Common UX 4장 버튼 글자 규칙(as만 소문자, 요청자 결정) · Event History 정책 점검 (2026-12-01 채팅) | Claude (서보경 요청) |
+| 2026-12-02 |  | ref: LID-INS-016 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Status | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-RUN-009 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Door Status | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-EVT-048 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Sample Storage | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-EVT-049 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Consumable Storage | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-EVT-050 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Sample Pre-treatment | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-EVT-051 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | High-throughput Extraction | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-EVT-052 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Flexible Extraction | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-SPT-026 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | PCR Setup | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-SPT-032 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Plate Sealing | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-EVT-053 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Universal PCR | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-SPT-024 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Sample Preparation | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-SPT-025 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Nucleic Acid Extraction | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-SPT-033 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | PCR | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-054 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | MB DWP | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-119 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | 5X GI-B(I) MOM | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-112 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | EM2 | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-108 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | RNase-free Water | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-071 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Empty Standard Tube | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-056 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | 300 μL Tip | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-064 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | MB Storage | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-EVT-056 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Trolley | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-EVT-063 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Buffer Cartridge Storage | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-067 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Liquid Waste Bottle | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-066 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Waste Bin | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-059 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | BB Tub | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-060 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | WB1 Tub | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-061 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | WB2 Tub | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-062 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | WB3 Tub | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-063 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | EB Tub | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-120 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | Cold Storage | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-122 | Dashboard | TI-DAS / LI-DAS | 재사용 추가 |  | DWP Waste Bin | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 재사용 추가 |  | Door Control (삭제 → 사용) | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-INS-011 | Dashboard | LI-DAS | 삭제 | Door |  | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-EVT-043 | Dashboard | TI-DAS / LI-DAS | 삭제 | Closed |  | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-009 | Dashboard | TI-DAS / LI-DAS | 변경 (표기 규칙) | Shown only if system running or Inbound Trolley docked | Shown only if system running or Inbound Trolley docked. | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-DAS-009 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 변경 (표기 규칙) | Shown only if system running or Inbound Trolley docked | Shown only if system running or Inbound Trolley docked. | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | ref: LID-IVT-009 | Dashboard | TI-DAS / LI-DAS | 변경 (표기 규칙) | No actions required | No actions required. | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-IVT-009 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 변경 (표기 규칙) | No actions required | No actions required. | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-032 | Dashboard | LI-DAS | 추가 |  | Initialization in Progress | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-033 | Dashboard | LI-DAS | 추가 |  | Please wait while the system is being initialized. | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-034 | Dashboard | LI-DAS | 추가 |  | Run(Test) Is Being Stopped | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-035 | Dashboard | LI-DAS | 추가 |  | System is stopping. Please wait. | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-036 | Dashboard | TI-DAS / LI-DAS | 추가 |  | GI-B(I) PC | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-037 | Dashboard | TI-DAS / LI-DAS | 추가 |  | rxns | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-038 | Dashboard | TI-DAS / LI-DAS | 추가 |  | DWPs | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-039 | Dashboard | TI-DAS / LI-DAS | 추가 |  | sets | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-040 | Dashboard | TI-DAS / LI-DAS | 추가 |  | ea | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-041 | Dashboard | TI-DAS / LI-DAS | 추가 |  | racks | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-042 | Dashboard | TI-DAS / LI-DAS | 추가 |  | rack | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-043 | Dashboard | TI-DAS / LI-DAS | 추가 |  | set | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-DAS-028 | Dashboard | TI-DAS | 변경 (ID 변경) | Empty (LID-MAS-462, 기준 밖) | Insufficient | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
