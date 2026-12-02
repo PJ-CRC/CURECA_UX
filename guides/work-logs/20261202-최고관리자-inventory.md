@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 최고관리자
 menu: Inventory (IVT)
 cids: [TI-IVT-01-T, TI-IVT-02-T, TI-IVT-03-T, TI-IVT-03-T-P, TI-IVT-04-T, TI-IVT-04-T-P, TI-IVT-05-T, TI-IVT-06-T]
@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST (작업방 `Inventory_tobe(작업중)` 페이지)
 test: false
 basis_start: 2026-12-02 16:17 · history 244bea21f
-basis:
+basis: 2026-12-02 16:40 · history 7831eb82d
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-02 13:23
+  policy: CURECA 정책서 @2026-12-02 10:53
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-12-02 16:37
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 09:09
 started: 2026-12-02
 ---
 # 작업 기록: Inventory T-IOS 화면의 반영 대기(언어셋 줄 확인 항목)를 확인해 반영
