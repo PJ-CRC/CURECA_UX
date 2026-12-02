@@ -237,6 +237,7 @@ started: 2026-12-02
 | C14 | #4 [Enter] 둥근 글자 버튼 (원본 틀 97×27) | Square Button Outlined S (너비 97, 높이 32) | | TI-ADS #4 | COMM-5-c Type 1 (카드 머리의 다른 화면 이동 → Outlined · S) | 단독 | - | |
 | C15 | #6 Test Status 머리 Running 아이콘 + 글 | 상태 Text Label (Status/CURECA Running) 하나로 | | TI-ADS #6 | COMM-5-j Type 2, `glossary/status-values.csv` 장비 통합 상태 | 단독 | - | |
 | C16 | TI-ADS-P #1 입력란 (프레임, 글자 수 표시 입력란 오른쪽 아래 글) | Text Input (Label Top · Size M · Complete, 글자 수 표시는 컴포넌트 Counter 자리 = 입력란 아래) | | TI-ADS-P #1 | COMM-5-t Type 1 Box Input | 단독 | - | |
+| C18 | 카드 1만 블록 위치가 어긋남 (Test Status y 355 · Inventory · Waste Bin/Bottle 757 · Instrument Status 936, 카드 2 · 3은 370 · 764 · 938), 카드 3 Inventory Status 높이 162 (나머지 159) | 카드 1의 세 블록을 카드 2 · 3 자리로 내림(+15 · +7 · +2, 번호 표시 (6) ~ (9) · 라벨 C15도 함께), 카드 3 Inventory 높이 159 - 본 화면과 Case 1-1 조각 모두 | | TI-ADS #6 ~ #9 · TI-ADS/Case Case 1-1 | 요청자 (2026-12-02 채팅 「맞춰줘」, 원본의 어긋남) | 단독 | - | 맞음 (2026-12-02) |
 | C17 | #3 수정 아이콘 12×12 | Interface/Pencil_Outlined 원본 크기 | | TI-ADS #3 | Common UX 아이콘 (`flow/3-design.md` 마침 점검 7 - 아이콘은 원본 크기) | 단독 | - | |
 
 ## 검토 질의
