@@ -10,7 +10,7 @@ date: 2026.11.13
 author: 정다예
 client_mode: [Main Mode, Console Mode]
 user_type: [Service, Admin, User]
-policies: [POL-SMP-007 · DS-0023 · DS-0031, POL-EQP-003]
+policies: [POL-SMP-007, POL-EQP-003]
 basis: 2026-12-02 09:55 · history 6b5d1b196
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-02 09:44
