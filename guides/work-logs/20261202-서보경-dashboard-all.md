@@ -100,6 +100,69 @@ started: 2026-12-02
 
 ## 근거
 
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-COM-005 여러 대 CURECA 운영 | ① 정책 `cids`에 TI-ADS · TI-ADS-P | O | TI-ADS #0 · #1 · #3 · #4, TI-ADS-P #1 | 정의: 한 고객이 여러 대(최대 3대)를 설치 · CURECA 이름은 "CURECA (Index)" 또는 사용자가 정한 Display Name / 규칙 1: CURECA를 2대 이상 설치한 고객에게만 보임 / 규칙 2: 설치한 CURECA를 한 화면에 모아 요약해 보여 줌 (화면에는 최대 3대) / 규칙 4: [Enter]를 누르면 그 CURECA의 Dashboard로 이동하고 상단 CURECA 선택도 그 장비로 바뀜 |
+| 1 | 정책 | POL-SMP-009 Today’s Orders와 검사 진행률 | ① 정책 `cids`에 TI-ADS | O | TI-ADS #2 총 Today’s Orders · #5 Today’s Orders · #6 Test Status | 정의: Orders = LIS로 받은 검체 수의 합, Pending = Ordered + Not Tested, In Progress = Ready + Running, Completed = Completed + Failed / 규칙 2: 총 Today’s Orders는 각 CURECA의 Today’s Orders를 더한 값 / 규칙 3: 진행률(%) = (완료 + 실패) ÷ 총 검사 수량 × 100 |
+| 1 | 정책 | POL-TST-002 Test Cut-off Time | ① 정책 `cids`에 TI-ADS | O | TI-ADS #2 · #5 | 규칙 3: Today’s Orders의 "오늘"은 마지막 Test Cut-off Time부터 지금까지 |
+| 1 | 정책 | POL-EQP-001 Hardware Status 구조 | ① 정책 `cids`에 TI-ADS · ③ 반영 대기 TI-ADS-R04 | O | TI-ADS #9 Instrument Status | 정의 표: 장비 모듈 상태 Not Initialized / Initializing / Ready / Running / Stopping / Pausing / Paused / Error - #9는 그 가운데 Ready · Running · Paused · Error 4개만 셈 (1단계 Q6 답) / 규칙 2: 어느 단계의 상태인지 함께 밝힘 ("장비 모듈 상태") |
+| 1 | 정책 | POL-EQP-009 Management (Enabled 설정) | ① 정책 `cids`에 TI-ADS · ③ 반영 대기 TI-ADS-R05 | O | TI-ADS #10 Instrument Info | 정의: Enabled = Module의 사용 여부 - #10은 Enabled인 Module 수를 Type별로 셈 |
+| 1 | 정책 | POL-EQP-002 | ④ POL-EQP-001 규칙 1이 가리킴 | - | | (장비 통합 상태를 정하는 규칙이라 Module 수를 세는 #9에 쓰이지 않음) |
+| 1 | 장비 | `policy/modules/` 8개 (sample-storage · consumable-storage · sample-pretreatment · ht-extraction · flexible-extraction · pcr-setup · plate-sealing · universal-pcr) | ⑤ #10에 나오는 Module | - | | (관련 정책이 각 Module의 동작 규칙이라 Module 수만 보여 주는 #10에 쓰이지 않음. 이름은 modules.csv와 같음) |
+| 1 | 기준데이터 | `glossary/status-values.csv` | ④ POL-EQP-001 · POL-SMP-009 `data` | O | TI-ADS #6 · #7 · #8 · #9 | Sample 상태 UI 표기 Not Tested / 재고 상태 Low · Insufficient / 폐기함/폐액통 상태 Almost Full · Full / 장비 모듈 상태 Ready · Running · Paused · Error |
+| 1 | 기준데이터 | `glossary/modules.csv` | #10 Module 이름 대조 | O | TI-ADS #10 | Module UI 표기 8개 그대로 (Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR) |
+| 1 | 권한 표 | `policy/permission-matrix.csv` | 0번 User Type 확인 (케이스 3) | - | | (Menu (1) `Dashboard(All)` 줄이 없음 → Q2) |
+| 1 | Alert 카탈로그 | `alert/alert-catalog.csv` | 뒤 단계용 확인 항목 3 (TI-ADS-P [Cancel]) | - | | (Popup에서 고친 뒤 [Cancel]에 묻는 Confirm 없음. Confirm_007 · 016은 메뉴 이탈, Confirm_035는 Assay Pack Import 전용 → Q1) |
+| 1 | 논의 대상 | DS-0033 Orders는 검체 수로 셈 | `cids`에 TI-ADS | O | TI-ADS #2 · #5 | 종료 · 결정 (2026-12-01, 서보경): Orders는 LIS로 받은 검체 수 (고객 확인 전 내부 결정). TI-ADS #2 · #5는 「장비 Dashboard의 Today’s Orders와 동일」로 적어 바뀌는 문구 없음 |
+| 1 | Common UX | COMM-5-t Text Field Type 1 Box Input (조건 줄) | TI-ADS-P #1 Display Name 필드 (정책 · 기준데이터에 입력 규칙 없음) | O | TI-ADS-P #1 | 글자 수 제한 표기와 함께 사용, Max 값은 SB 정의 (= 30자) · 오류 메시지는 SB 정의 · 라벨은 Popup 안에서 입력란을 쌓은 폼이면 필드 위 |
+| 1 | Common UX | COMM-5-m Popup Type 1 Basic Popup (조건 줄) | TI-ADS-P 팝업 (정책 · 기준데이터에 팝업 규칙 없음) | O | TI-ADS-P | BG Dim · 화면 가운데 · 버튼 영역 항상 노출 · 케이스 2 입력 후 저장: 하단 취소(Outlined) + 저장(Filled) |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 없는 것 (정책 / 기준데이터) | Common UX Type (COMM 번호 / 없음) | 2단계 처리 (C 번호 · Q 번호 / 3단계 요소 결정으로) |
+| --- | --- | --- | --- |
+| Dashboard(All) (TI-ADS) #11 [전체화면 보기] · 전체 화면 모드 | 정책 · 기준데이터 | 없음 | 3단계 요소 결정으로 (요청자가 asis 페이지에 둔 이미지로 케이스 하나, 뒤 단계용 확인 항목 4) |
+| Dashboard(All) (TI-ADS) #9 · #10 값이 0인 칸 표기 | 정책 · 기준데이터 | 없음 | 3단계 요소 결정으로 (뒤 단계용 확인 항목 1) |
+| Dashboard(All) (TI-ADS) 장비 카드 순서 | 정책 (POL-COM-005에 Index만 있고 순서 없음) | 없음 | 3단계 요소 결정으로 (뒤 단계용 확인 항목 2) |
+| Edit Display Name Popup (TI-ADS-P) #1 입력 규칙 | 정책 · 기준데이터 | COMM-5-t Box Input | C9 (1단계 Q8 답) |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 1 · TI-ADS #0 메뉴 정의 | 기존 화면이 정책과 다름 (문장이 끊김) | POL-COM-005 정의 · 규칙 1 · 2, 반영 대기 TI-ADS-R01 (Q9) | C1 |
+| 1 · TI-ADS #1 · GNB · 장비 카드 장비 이름 | 기존 화면이 정책과 다름 | POL-COM-005 정의 "CURECA (Index)", 반영 대기 TI-ADS-R02 (Q4) | C2 |
+| 1 · TI-ADS #2 · #5 Today’s Orders | 정책에 있음 | POL-SMP-009 정의 · 규칙 2, POL-TST-002 규칙 3, DS-0033 | 3단계에서 정책 ID로 이음 |
+| 1 · TI-ADS #4 [Enter] | 정책에 있음 | POL-COM-005 규칙 4 | 3단계에서 정책 ID로 이음 |
+| 1 · TI-ADS #6 Test Status `Not tested` | 기존 화면이 정책과 다름 | `status-values.csv` Not Tested, 반영 대기 TI-ADS-R03 (Q5) | C3 |
+| 1 · TI-ADS #6 진행률 | 정책에 있음 | POL-SMP-009 규칙 3 | 3단계에서 정책 ID로 이음 |
+| 1 · TI-ADS #7 · #8 상태값 | 정책에 있음 (기준데이터와 같음) | `status-values.csv` | - |
+| 1 · TI-ADS #9 Instrument Status | 기존 화면이 정책과 다름 (「지정된 4개」만 적힘) | POL-EQP-001, 반영 대기 TI-ADS-R04 (Q6) | C4 |
+| 1 · TI-ADS #10 Instrument Info | 기존 화면이 정책과 다름 (「'사용' 상태」) | POL-EQP-009 정의 Enabled, 반영 대기 TI-ADS-R05 (Q7) | C5 |
+| 1 · TI-ADS-P 화면 이름 | 기존 화면이 정책과 다름 (오타) | 반영 대기 TI-ADS-P-R01 (Q1) | C6 |
+| 1 · TI-ADS-P 안내 문구 | 기존 화면이 정책과 다름 (문법) | 반영 대기 TI-ADS-P-R02 (Q2) | C7 |
+| 1 · TI-ADS-P #1 글자 수 표시 | 기존 화면이 정책과 다름 (값과 글자 수가 안 맞음) | 반영 대기 TI-ADS-P-R03 (Q3), COMM-5-t 글자 수 제한 표기 | C8 |
+| 1 · TI-ADS-P #1 Display Name 규칙 | 정책에 없음 → 1단계 Q8 답으로 디스크립션에만 적음 (정책서는 고치지 않음, 요청자 답) | POL-COM-005 정의, 반영 대기 TI-ADS-P-R04 (Q8) | C9 |
+| 1 · TI-ADS-P 팝업 · 버튼 | Common UX와 같음 | COMM-5-m 케이스 2 | - |
+| 1 · TI-ADS · TI-ADS-P 0번 User Type | 권한 표에 Dashboard(All) 줄 없음 | `permission-matrix.csv` | Q2 |
+| 1 · TI-ADS-P #2 [Cancel] 다시 묻기 | Alert 카탈로그에 없음 | `alert-catalog.csv` | Q1 |
+
+**정책 수정 범위**
+
+없음 - TI-ADS-P Display Name 규칙은 1단계 Q8 답(정책서는 고치지 않음)대로 디스크립션에만 적음. 권한 표 Dashboard(All) 줄은 Q2 답을 받은 뒤 5단계에서 맞춤(템플릿 `user_type` 주석)
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| Not tested | Not Tested | TI-ADS #6 Test Status (화면 글자) | | 2단계 |
+| 최초 진입 시 (Default를 뜻함) | Default | TI-ADS #1 "최초 진입 시 첫 번째 인덱스의 CURECA 장비가 기본 선택됨" | | 2단계 |
+| 사용 여부가 '사용' 상태 | Enabled | TI-ADS #10 | | 2단계 |
+| CURECA(1) · CURECA #3 | CURECA (1) · CURECA (3) | TI-ADS GNB · 세 번째 장비 카드 | | 2단계 |
+| TIOS (LNB 로고) | 그대로 (로고 화면 글자, `terms.csv` T-IOS: TIOS는 문서 표기로 쓸 때만 쓰지 않음) | TI-ADS LNB | | 2단계 |
+
 ## 설계
 
 ## 질문 대기
