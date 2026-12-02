@@ -114,6 +114,45 @@ started: 2026-12-02
 
 ## 근거
 
+- 2단계를 지나가는 요건: 요건 1 (가볍게, 경로 분기 기준 1). 요건 2는 지나가는 단계가 1 → 5로 바뀌어 읽지 않음.
+- 화면 `basis` 2026-11-30 16:28 (history 8efc5dad3) 뒤로 바뀐 정책 · 기준데이터: POL-EQP-001 · 008 · `equipment-states.md` 자동 잠금 문장 (DS-0017, 20261130 작업이 반영) · glossary.md 등 - 화면 글자(Unit 이름 · 표 머리)에 걸린 것 없음
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 언어셋 | `language-set/db/instruments.md` LID-INS-064 · `language-set/db/` 법인 검토 완료 줄 LID-STN-064 · 054 · 036 | 바뀌는 글자 Current Temp의 언어셋 줄과 같은 말 표기 | O | All Tab (LI-INS-02-T · TI-INS-02-T) #5 Storage 표 머리 | LID-STN-064 `Temp.(˚C)` · LID-STN-054 `Keep Temp.(˚C)` · LID-STN-036 `Heating Temp. (ºC)` → Temp는 마침표로 줄임. 요청자 확인 11로 `Current Temp.` |
+| 1 | 기준데이터 | `glossary/module-units.csv` SampleStorage LeftDoor · RightDoor, SamplePretreatment UpperWasteBin · LowerWasteBin | Door (Left) · (Right) · Waste Bin (Upper) · (Lower) UI 표기 | O | LI-INS-01-P #2-2 · Case 5-1, LI-INS-02-T · TI-INS-02-T Case 1-2 | UI 표기 `Door (Left)` · `Door (Right)` · `Waste Bin (Upper)` · `Waste Bin (Lower)` - 화면 글자와 같음, 바꾸지 않음 |
+| 1 | 용어집 | `glossary/terms.csv` · `glossary/glossary.md` | 바뀌는 말이 표준어인지 | - | | (Temp · Lock Status · View All을 정한 줄 없음 - 표준어 대상 아님) |
+| 1 | 논의 대상 | DS-0018 (종료) | Door (Left) · (Right)가 나옴 | - | | (Door 구성 · 열림 상태 표시 규칙이라 글자 표기와 상관없음) |
+| 1 | 정책 | POL-EQP-008 · POL-EQP-001 · `policy/equipment-states.md` (basis 뒤 바뀜) | LI-INS-01-P Door 동작 | - | | (자동 잠금 동작 문장이 바뀐 것이라 화면 글자 표기와 상관없음) |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 없는 것 (정책 / 기준데이터) | Common UX Type (COMM 번호 / 없음) | 2단계 처리 (C 번호 · Q 번호 / 3단계 요소 결정으로) |
+| --- | --- | --- | --- |
+| 없음 - 바뀌는 요소(#5 Storage 표 머리)는 언어셋 DB로, 바꾸지 않는 글자는 요청자 확인 1 ~ 10으로 정함 | | | |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 요건 1 · All Tab (LI-INS-02-T · TI-INS-02-T) #5 Storage 표 머리 `Current Temp` | 기존 화면이 정책과 다름 | 언어셋 DB 법인 검토 완료 줄의 `Temp.` 표기, 요청자 확인 11 | 변경 확인 C1 → 3단계에서 `Current Temp.`로 그림 |
+| 요건 1 · Door Control Popup (LI-INS-01-P) Door (Left) · Door (Right) | 정책에 있음 | `glossary/module-units.csv` UI 표기와 같음 | 화면 그대로. 언어셋 공통 용어 줄 추가는 5단계 (요청자 확인 1 · 2) |
+| 요건 1 · 나머지 글자 (Sample Preparation (Prep) System · View All · Waste Bin (Upper) · (Lower) · Lock Status) | 정책에 있음 (바꾸지 않음) | 요청자 확인 6 ~ 10 현재 유지 (UI와 같음), Waste Bin은 module-units.csv UI 표기와 같음 | 화면 그대로, 5단계에서 반영 완료 (UI와 같음) |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 없음 - 글자 표기만 바뀌고 정책 규칙은 바뀌지 않음 (언어셋은 기준 자료라 5단계에서 고침) | | | | | |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| Current Temp | Current Temp. | LI-INS-02-T · TI-INS-02-T #5 Storage 표 머리 · 디스크립션 5 설명 글 `Current Temp :` | 새 용어 아님 (언어셋 표기, 요청자 확인 11) | 2단계 |
+
 ## 설계
 
 ## 질문 대기
@@ -125,6 +164,7 @@ started: 2026-12-02
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | #5 Storage 표 머리 `Current Temp` | `Current Temp.` | Current Temp → Current Temp. | LI-INS-02-T · TI-INS-02-T #5 | 요청자 확인 11 (2026-12-02), 언어셋 DB 법인 검토 완료 줄 `Temp.` 표기 (LID-STN-064 · 054 · 036), 반영 대기 LI-INS-02-T-R10 · TI-INS-02-T-R11 | 같음 | | |
 
 ## 검토 질의
 
