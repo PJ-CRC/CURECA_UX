@@ -242,6 +242,7 @@ started: 2026-12-02
 | C12 | 영역 · 요소 블록에 Common UX 참고 줄이 없음 | 공통 UX 참고 줄 더함 (COMM-5-c · COMM-5-m(1/4) · COMM-4-a(1/4)) | | 대상 6개 화면 | `flow/3-design.md` 공통 3-3 "공통 UX 참고" | O | - | 맞음 (Common UX, 2026-12-02) |
 | C13 | 버전 예시 `V1.01.005` (표기 형식 정의 없음) | 버전 `V2.0.00`, 디스크립션에 「표기 예 : V2.0.00」 더함 | | TI-INF · LI-INF #2 | Q1의 답 | O | O | 되돌림 (2026-12-02, 검토 질의 2 - 기존 V1.01.005, 표기 예 줄 지움) |
 | C14 | 화면 제목 `Information` | 화면 제목 `Program Info` (바뀐 메뉴 이름) | `Information → Program Info` | TI-INF · LI-INF 화면 제목 (번호 없음) | 검토 질의 1 | O | O | 맞음 (2026-12-02) |
+| C15 | Program Purpose 제목 · 부제 끝에 마침표 없음 | 끝에 마침표 더함 (언어셋 DB 글자대로) | `Re-Architecting High-Multiplex Laboratories → Re-Architecting High-Multiplex Laboratories.` · `From managing instruments to operating a laboratory that runs itself → From managing instruments to operating a laboratory that runs itself.` | TI-INF · LI-INF #5 | 요청자 확인 11의 답 (R008 Q5 DB 글자로) | O | O | 맞음 (2026-12-02) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -268,7 +269,7 @@ started: 2026-12-02
 | 8 | 2026-12-02 | 4단계 · 절차 3 순서 3 (UI 작업 줄, R008 Q2) | 요건 1 UI 작업 줄: 대상 (추천 - 화면 표기 글자 바뀜: 화면 제목 Information → Program Info, Installation information → Installation Information, Data reset → Data Reset) / 대상 아님. Ver은 케이스 3이라 묻지 않음 | 요건 1 · TI-INF · LI-INF 화면 제목 · #4, TI-INF-02-P · LI-INF-02-P 제목 · #4 | | 대상 아님 (2026-12-02) - UX 확정 때 요건 목록 UI 작업 줄에 적음 |
 | 9 | 2026-12-02 | 4단계 · 예외 (절차 4 언어셋 대조를 미리 찾음, R008 Q3) | #5 Program Purpose 본문이 화면은 한 덩어리 글, 언어셋은 같은 글 3줄(LID-INF-005 · 006 · 007, 법인 검토 완료): 3줄로 나눔 (추천) / 한 줄로 합침 | TI-INF · LI-INF #5 · LID-INF-005 · 006 · 007 | 화면 MD 화면 표기 글자 표에 한 줄 그대로, Language ID 비움 | 「어떤 단어인지 확인해 줘」 → 화면 글과 언어셋 3줄을 나란히 두고 다시 물음 (R008 Q3, 2026-12-02) |
 | 10 | 2026-12-02 | 4단계 · 절차 3 순서 2 (기계 검사 한 번 더, R008 Q4) | UX 확정이면 기계 검사를 한 번 더 할지 - 절차 1 기계 검사 뒤 TI-INF · LI-INF #2를 고침(검토 질의 2) | TI-INF · LI-INF | | |
-| 11 | 2026-12-02 | 4단계 · 예외 (절차 4 언어셋 대조를 미리 찾음, R008 Q5) | #5 Program Purpose 제목 · 부제가 화면은 마침표 없음, 언어셋은 마침표 있음(LID-INF-003 · 004, 법인 검토 완료). 공통 글자 규칙에 이 종류의 마침표 규칙 없음 | TI-INF · LI-INF #5 · LID-INF-003 · 004 | 화면 그대로(마침표 없음), Language ID 비움 | |
+| 11 | 2026-12-02 | 4단계 · 예외 (절차 4 언어셋 대조를 미리 찾음, R008 Q5) | #5 Program Purpose 제목 · 부제가 화면은 마침표 없음, 언어셋은 마침표 있음(LID-INF-003 · 004, 법인 검토 완료). 공통 글자 규칙에 이 종류의 마침표 규칙 없음 | TI-INF · LI-INF #5 · LID-INF-003 · 004 | 화면 그대로(마침표 없음), Language ID 비움 | DB 글자로 - 화면 제목 · 부제 끝에 마침표 더함 (→ C15, R008 Q5, 2026-12-02) |
 
 ## 이 작업의 논의 대상
 

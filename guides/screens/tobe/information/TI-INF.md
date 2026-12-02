@@ -76,6 +76,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=47
 | Program Info | 화면 제목 | |
 | Release Notes | 화면 3 | |
 | Installation Information | 화면 4 | |
-| Re-Architecting High-Multiplex Laboratories | 화면 5 | |
-| From managing instruments to operating a laboratory that runs itself | 화면 5 | |
+| Re-Architecting High-Multiplex Laboratories. | 화면 5 | |
+| From managing instruments to operating a laboratory that runs itself. | 화면 5 | |
 | CURECA™ establishes a new foundation for high-multiplex laboratories. Moving beyond conventional automation, it integrates Seegene’s advanced multiplex technology into a unified, modular system architecture. By connecting sample preparation, extraction, and PCR into one seamless workflow, CURECA™ simplifies laboratory operation procedures while enabling scalable expansion through modular additions. Designed for evolving laboratory demands, CURECA™ ensures rapid process optimization and sustainable long-term scalability. | 화면 5 | |
