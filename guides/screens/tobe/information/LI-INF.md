@@ -14,7 +14,7 @@ policies: []
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15871
 ---
 # LI-INF Program Info
 
@@ -74,6 +74,7 @@ figma:
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Information | 화면 제목 | |
 | Release Notes | 화면 3 | |
 | Installation Information | 화면 4 | |
 | Re-Architecting High-Multiplex Laboratories | 화면 5 | |

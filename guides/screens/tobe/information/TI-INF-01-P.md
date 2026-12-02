@@ -14,7 +14,7 @@ policies: []
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15865
 ---
 # TI-INF-01-P Release Notes Popup
 
