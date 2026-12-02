@@ -217,7 +217,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | Today’s Orders | Orders 16,560 / Pending 16,560 / In Progress 16,560 / Completed 16,560 | 기존 원본 (Dashboard_asis LI-DAS 3543:8000 · 8008 · 8024 · 8016) |
-| 3 | Test Status 요약 | Total Batches : 3 / Remaining Time 07 : 04 (57%) / Elapsed Time 7 hr 51 min / Estimated Total Time 14 hr 55 min / Progress (Processed / Total) 2,011 / 3,721 (STAT 96) / Completed 1,532 / Failed 42 / Not Tested 437 / Sample Preparation 100% · Nucleic Acid Extraction 95% · PCR Setup 70% · Plate Sealing 58% · PCR 41% (단계마다 Running · Completed · Failed 수) | Test Status To-Be LI-TMG-02 요약 (TotalBatchCard 4483:28502), C38 |
+| 3 | Test Status 요약 | Total Batches : 3 / Remaining Time 07 : 04 (57%) / Elapsed 07h 51m / Estimated Total 14h 55m / Processed / Total 2,011 / 3,721 (STAT 96) / Completed 1,532 / Failed 42 / Not Tested 437 / Sample Preparation 100% · Nucleic Acid Extraction 95% · PCR Setup 70% · Plate Sealing 58% · PCR 41% (단계마다 Running · Completed · Failed 수) | Test Status To-Be LI-TMG-02 요약 (TotalBatchCard 4483:28502), C38 |
 | 4 | 장비 통합 상태 | Running | `status-values.csv` 장비 통합 상태, 기존 원본 (3543:8049) |
 | 4-1 | 구동 컨트롤러 | [Initialize] 비활성 · [Stop] 활성 (장비 통합 상태 Running) | 기존 원본 (3543:8042), POL-EQP-003 |
 | 5 | Module 열 | Sample Storage / Consumable Storage / Sample Pre-treatment / High-throughput Extraction / Flexible Extraction / PCR Setup / Plate Sealing / Universal PCR | `glossary/modules.csv`, 기존 원본 |
@@ -246,9 +246,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Test Status | 화면 3 | LID-TMG-022 |
 | Total Batches | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-TMG-023 |
 | Remaining Time | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-TMG-024 |
-| Elapsed Time | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | Test Status 언어셋을 따름 (LI-TMG-02 · 작업 기록 20261201-서보경-test-status 언어셋에서 정함) |
-| Estimated Total Time | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | Test Status 언어셋을 따름 (LI-TMG-02 · 작업 기록 20261201-서보경-test-status 언어셋에서 정함) |
-| Progress (Processed / Total) | 화면 3 (Test Status 요약, LI-TMG-02와 같음. Progress · Processed · Total로 나눔) | Progress: Test Status 언어셋을 따름 (LI-TMG-02 · 작업 기록 20261201-서보경-test-status 언어셋에서 정함) · LID-DAS-017 · LID-SPT-023 |
+| Elapsed | 화면 3 (Test Status 요약, 언어셋 Test Status 단어, C40) | LID-TMG-026 |
+| Estimated Total | 화면 3 (Test Status 요약, 언어셋 Test Status 단어, C40) | LID-TMG-027 |
+| Processed / Total | 화면 3 (Test Status 요약, 언어셋 Test Status 단어, C40. Processed · Total로 나눔) | LID-DAS-017 · LID-SPT-023 |
 | STAT | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-RUN-024 |
 | Failed | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-DAS-018 |
 | Not Tested | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-DAS-019 |
@@ -257,7 +257,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | PCR Setup | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-SPT-026 |
 | Plate Sealing | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-SPT-032 |
 | PCR | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | LID-SPT-033 |
-| hr · min | 화면 3 (Test Status 요약, LI-TMG-02와 같음) | Test Status 언어셋을 따름 (LI-TMG-02 · 작업 기록 20261201-서보경-test-status 언어셋에서 정함) |
+| 00h 00m | 화면 3 (Test Status 요약 시간, 언어셋 Test Status 단어, C40) | LID-TMG-028 |
 | More | 화면 3-1 · 5-1 · 6-1 · 7-1 · 케이스 Case 1-1 · 1-2 | LID-SPT-015 |
 | Running | 화면 4 · 케이스 Case 2-2 · 화면 3 (Test Status 요약) | LID-DAS-023 |
 | Not Initialized | 케이스 Case 2-1 · 화면 4 (장비 통합 상태 값) | LID-DAS-020 |
