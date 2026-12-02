@@ -358,11 +358,13 @@ started: 2026-11-30
 | DB 맞춤 (추가) | LI-DAS 화면 6 (수량 단위, 기존 화면도 sets) | | sets | - (단위, 공통 미번역) | 공통에 있음 (LID-COM-TRM-167) |
 | DB 맞춤 (제거) | LI-DAS (DB 비고: Door Control Popup 버튼) | LID-INS-011 | Door | - (제거) | 있음 |
 | DB 맞춤 (제거) | TI-DAS · LI-DAS (DB 비고: 문 상태) | LID-EVT-043 | Closed | - (제거) | 있음 (Closed Door 개수는 표시하지 않음, POL-EQP-001 예외) |
-| (요청자 확인 17) | TI-DAS · LI-DAS 화면 3 | | Elapsed Time | O | 없음. 비슷한 글자 Elapsed (LID-TMG-026, DB 기준 줄) |
-| (요청자 확인 18) | TI-DAS · LI-DAS 화면 3 | | Estimated Total Time | O | 없음. 비슷한 글자 Estimated Total (LID-TMG-027, DB 기준 줄) |
-| (요청자 확인 19) | TI-DAS · LI-DAS 화면 3 | | hr · min | - (단위) | hr 없음 · min 있음 (LID-STN-173). DB 기준 줄 00h 00m (LID-TMG-028) |
-| (요청자 확인 20) | TI-DAS · LI-DAS 화면 3 | | Progress (Processed / Total) | O | 한 줄로 이어진 글. Progress 있음 (LID-SPT-003) · Processed (LID-DAS-017) · Total (LID-SPT-023)은 DB 기준 줄 |
-| (요청자 확인 22) | TI-DAS · LI-DAS 화면 4 · 5 (상태값) | LID-DAS-021 · 022 · 024 · 025 · 026 · LID-EVT-037 (TI-DAS는 LID-DAS-020도) | Initializing · Ready · Stopping · Partial Running · Paused · Error (· Not Initialized) | O | 있음 (CID에 이 화면 있음, 화면 MD 표에는 예시 Running만) |
+| DB 맞춤 (추가) | TI-DAS · LI-DAS 화면 3 (Test Status 요약, 요청자 확인 17) | | Elapsed Time | O | 없음 (LID-DAS-003은 `삭제`) |
+| DB 맞춤 (추가) | TI-DAS · LI-DAS 화면 3 (Test Status 요약, 요청자 확인 18) | | Estimated Total Time | O | 없음 (LID-DAS-004는 `삭제`) |
+| DB 맞춤 (추가) | TI-DAS · LI-DAS 화면 3 (Test Status 요약, 요청자 확인 19) | | hr | - (단위) | 없음 |
+| DB 맞춤 (CID 추가) | TI-DAS · LI-DAS 화면 3 (요청자 확인 19 · 20) | LID-STN-173 · LID-SPT-003 | 2개 (min, Progress) | DB 그대로 | 있음 (Setting System · Sample Tracking) |
+| DB 맞춤 (제거) | TI-DAS · LI-DAS (DB 비고 없음 · 누적 검사 시간 · 총 예상 소요 시간 · 소요 시간, 요청자 확인 17 ~ 19) | LID-TMG-026 · LID-TMG-027 · LID-TMG-028 | Elapsed · Estimated Total · 00h 00m | - (제거) | 있음 (화면은 Elapsed Time · Estimated Total Time · hr · min) |
+| 변경 | TI-DAS · LI-DAS 디스크립션 6 · 케이스 Case 1-2 (C39) | LID-DAS-009 | Shown only if system running or Inbound Trolley docked → Shown only if system running or Inbound Trolley docked. (표기 규칙) | O | 있음 (LID-DAS-009, 표기 규칙: 5단계에 그 줄 영어 · 번역 문장 끝 마침표만 고침) |
+| 변경 | TI-DAS · LI-DAS 디스크립션 6 · 7 · 케이스 Case 1-2 (C39) | LID-IVT-009 | No actions required → No actions required. (표기 규칙) | O | 있음 (LID-IVT-009, 표기 규칙: 같음. 같은 ID를 쓰는 TI-IVT-01-T · LI-IVT-01-T는 5단계에 반영 대기로 남김) |
 
 **새로 넣을 줄** (언어셋 DB 대조가 `없음`이고 `제거`가 아닌 줄만)
 
