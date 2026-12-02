@@ -61,7 +61,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
   - Sample 타입을 다중 선택하여 데이터 조회
 - Default : All
 - 드롭다운 리스트 항목
-  - All, Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen
+  - All, <span style="color:red">Aspirate, BAL, Cary-blair, Cellpreserv, eNAT stool, Fecal swab, Raw stool, Saliva, Semen, Sputum, Surepath, Swab, Thinprep, Urine</span>
 - 공통 UX 참고 : COMM-5-h(1/2)
 - 정책 참고 : POL-TST-010
 
