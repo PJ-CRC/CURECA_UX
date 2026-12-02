@@ -2,11 +2,11 @@
   "id": "brex-06_R021",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-02T18:03:20+09:00",
+  "status": "보류",
+  "at": "2026-12-02T18:03:43+09:00",
   "createdAt": "2026-12-02T17:47:41+09:00",
   "by": "최고관리자",
-  "doneBy": "최고관리자",
+  "doneBy": "Claude",
   "pc": "BREX_06",
   "reqId": "R021",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,13 +18,24 @@
   "type": "화면설계 작업 · 1단계 시작",
   "layout": "",
   "text": "화면설계서 작업대기 · Instruments · LI-INS-01-P 외 4화면의 반영 대기 5항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n\nLI-INS-01-P Door Control Popup\n- LI-INS-01-P-R11 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Door (Left)` (LID-INS-061) · `Door (Right)` (LID-INS-062) · `Please close the door.` (LID-INS-065) · `The door is open.` (LID-INS-066) · `Close the door, then press Lock again.` (LID-INS-067) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261130-최고관리자-instrument)\n\nLI-INS-01-T Overview Tab\n- LI-INS-01-T-R07 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Sample Preparation (Prep) System` (LID-INS-001, 언어셋 DB 단어를 화면 글자에 맞춰 바꾼 줄 (요청자 확인으로 바꿈, 예전 DB `Sample Pre-treatment (Prep) System`)) · `View All` (LID-INS-060) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261130-최고관리자-instrument, 짝 TI-INS-01-T-R08)\n\nLI-INS-02-T All Tab\n- LI-INS-02-T-R10 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Waste Bin (Upper)` (LID-IVT-147) · `Waste Bin (Lower)` (LID-IVT-148) · `Lock Status` (LID-INS-063) · `Current Temp` (LID-INS-064) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261127-최고관리자-inventory · 20261130-최고관리자-instrument, 짝 TI-INS-02-T-R11)\n\nTI-INS-01-T Overview Tab\n- TI-INS-01-T-R08 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Sample Preparation (Prep) System` (LID-INS-001, 언어셋 DB 단어를 화면 글자에 맞춰 바꾼 줄 (요청자 확인으로 바꿈, 예전 DB `Sample Pre-treatment (Prep) System`)) · `View All` (LID-INS-060) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261130-최고관리자-instrument, 짝 LI-INS-01-T-R07)\n\nTI-INS-02-T All Tab\n- TI-INS-02-T-R11 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Waste Bin (Upper)` (LID-IVT-147) · `Waste Bin (Lower)` (LID-IVT-148) · `Lock Status` (LID-INS-063) · `Current Temp` (LID-INS-064) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261127-최고관리자-inventory · 20261130-최고관리자-instrument, 짝 LI-INS-02-T-R10)",
-  "note": "",
+  "note": "케이스 1 · 1단계 · 20261202-최고관리자-instrument-language - Q4 ~ Q11 답을 받았고, Q1 · Q2 답의 뜻과 Q3 UI 글자가 빠져 그것만 다시 묻습니다.\n\n**받은 답**\n- Q4 ~ Q10 현재 유지: The door is open. · Close the door, then press Lock again. · Sample Preparation (Prep) System · View All · Waste Bin (Upper) · Waste Bin (Lower) · Lock Status 그대로\n- Q11 수정안: All Tab (LI-INS-02-T · TI-INS-02-T) #5 Storage 표 머리 `Current Temp` → `Current Temp.` (언어셋 줄 LID-INS-064 English도 5단계에서 고침)\n\n**[질문 대기] Q1 · Q2 · Q3**\n\n| Q | 화면 위치 | 현재 | 물을 것 | 고를 것 | 답마다 하는 일 | 추천 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Q1 | LI-INS-01-P #2-2 Door 2행 · Case 5-1 | Door (Left) (LID-INS-061) | 「언어셋에 추가」의 뜻 - 이 글자는 이미 언어셋 DB에 있음 | 공통 용어로 추가 / 지금 줄 그대로 | 공통 용어로 추가: Door (Upper) · (Lower) · (Rear)가 있는 공통 용어 줄(LID-COM-TRM-016 ~ 018) 옆에 이 글자를 공통 줄로 더하고 LID-INS-061는 그 줄을 쓰는 ref로 바꿈(5단계), 화면 글자는 그대로 · 지금 줄 그대로: LID-INS-061는 이미 언어셋 DB에 있음(Instrument, AI 번역) - 화면 · 언어셋 그대로 | 공통 용어로 추가 |\n| Q2 | LI-INS-01-P #2-2 Door 2행 · Case 5-1 | Door (Right) (LID-INS-062) | Q1과 같음 | 공통 용어로 추가 / 지금 줄 그대로 | 공통 용어로 추가: Door (Upper) · (Lower) · (Rear)가 있는 공통 용어 줄(LID-COM-TRM-016 ~ 018) 옆에 이 글자를 공통 줄로 더하고 LID-INS-062는 그 줄을 쓰는 ref로 바꿈(5단계), 화면 글자는 그대로 · 지금 줄 그대로: LID-INS-062는 이미 언어셋 DB에 있음(Instrument, AI 번역) - 화면 · 언어셋 그대로 | 공통 용어로 추가 |\n| Q3 | LI-INS-01-P Case 7-1 Alert_048 제목 | Please close the door. (LID-INS-065) | 「UI 글자 적음」을 고르셨는데 글자가 오지 않음 - UI에 보이는 글자 | UI 글자 적음 | 입력 칸에 `Q3: UI 글자`로 적으면 Alert_048 제목 · 카탈로그 · 화면 글자를 그 글자로 고침(언어셋 줄 English는 5단계) | - |\n\n- Q1 · Q2 추천 근거: 같은 뜻의 Door (Upper) · (Lower) · (Rear)가 공통 용어 줄에 있어, Left · Right도 같은 곳에 두면 다른 메뉴가 다시 쓸 수 있음. 「언어셋에 추가」를 다른 뜻으로 쓰셨으면 입력 칸에 적어 주세요.\n\n규칙 점검: 받은 답은 그대로, 고르지 않은 값(Q1 · Q2 「언어셋에 추가」)과 빠진 글자(Q3)는 추천값으로 정하지 않고 다시 물음\n작업 기준: basis 2026-12-02 17:49 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q1 · Q2 「언어셋에 추가」의 뜻을 골라 주시고, Q3는 UI 글자를 `Q3: 글자`로 적어 주세요.",
+    "options": [
+      {
+        "label": "Q1 · Q2 공통 용어로 추가"
+      },
+      {
+        "label": "Q1 · Q2 지금 줄 그대로"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-02T17:51:47+09:00",
