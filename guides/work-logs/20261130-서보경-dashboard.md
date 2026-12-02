@@ -337,7 +337,7 @@ started: 2026-11-30
 - Alert_056(C36) 글자는 화면 MD 표에 없고 Alert · Confirm 글자는 언어셋 메뉴 파일에 두지 않아 대상 아님(`alert/` 카탈로그)
 - 진행 Popup 4줄은 `LID-DAS-010 ~ 013`이 `삭제`(v0.05, 하승현)로만 있어 대조 `없음`. 새로 넣을 줄의 번역은 그 삭제 줄의 번역을 옮김(검증 상태는 규칙대로 `AI 번역`)
 - `Door`(LID-INS-011)는 언어셋 v0.05에서 Dashboard 버튼을 `Door Control` → `Door`로 바꾼 줄이나, 화면은 요청자 확인 4대로 `Door Control`
-- 요청자 확인 17 ~ 22 답대로 고침 (2026-12-02): 17 · 18 · 19 다른 글자(새 줄, Elapsed · Estimated Total · 00h 00m은 CID 뺌), 20 나눔(Progress · Processed · Total), 21 규칙대로 고침(C39, 화면 · 디스크립션 글자 고침), 22 화면 MD 표에 상태값 줄 더함(DB 그대로라 이 표에 옮기지 않음)
+- 요청자 확인 17 ~ 22 답대로 고침 (2026-12-02): 17 · 18 · 19 다른 글자(새 줄, Elapsed · Estimated Total · 00h 00m은 CID 뺌), 20 나눔(Progress · Processed · Total), 21 규칙대로 고침(C39, 화면 · 디스크립션 글자 고침), 22 화면 MD 표에 상태값 줄 더함(DB 그대로라 이 표에 옮기지 않음) → 추천값으로 본 것이라 요청자가 아니라고 함(검토 질의 3), 다시 묻는 중. Test Status 요약은 Test Status 화면을 그대로 쓰므로 언어셋도 Test Status 줄(LID-TMG-026 · 027 · 028 · LID-DAS-017 · LID-SPT-023, Dashboard ref 이미 있음)을 그대로 쓰는 것이 새 추천
 - Elapsed Time · Estimated Total Time의 번역은 같은 글자의 `삭제` 줄(LID-DAS-003 · 004, 법인 검토 완료) 번역을 옮김(검증 상태는 규칙대로 `AI 번역`)
 
 | 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
