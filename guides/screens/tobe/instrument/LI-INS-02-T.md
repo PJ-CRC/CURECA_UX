@@ -6,8 +6,8 @@ title: All Tab
 path: Instrument > All Tab
 type: Tab          # Page | Popup | Tab
 version: 2.1.18
-date: 2026.11.19
-author: 이상헌
+date: 2026.12.02
+author: 최고관리자
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin, User]
 policies: [POL-EQP-001, POL-EQP-004, POL-EQP-005, POL-EQP-008, POL-EQP-009, POL-EVT-001]
@@ -33,8 +33,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 **0  All Tab 화면**
 - 정의
-  - <span style="color:red">전체 장비 정보를 목록 형태로 제공하는 화면</span>
-  - <span style="color:red">Module 목록에서 고른 Module의 Unit 단위 상세 정보 제공</span>
+  - 전체 장비 정보를 목록 형태로 제공하는 화면
+  - Module 목록에서 고른 Module의 Unit 단위 상세 정보 제공
 - User Type : Service, Admin, User
 - L-IOS Client Mode : Main Mode, Console Mode, MS Mode
 
@@ -43,9 +43,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 - 정렬 : Module Name 기준 오름차순
 - 처음 진입 시 첫 번째 Unit이 선택된 상태로 노출
 - 컬럼 항목
-  - <span style="color:red">Module · Connected · Status · Door · Enabled · Run-time(h) · Event 순서로 노출</span>
+  - Module · Connected · Status · Door · Enabled · Run-time(h) · Event 순서로 노출
   - Connected : Module의 연결 상태 노출
-    - 상태값 : Connected / <span style="color:red">Disconnected</span>
+    - 상태값 : Connected / Disconnected
   - Status : Module의 작동 상태 노출
     - 상세 정의는 Common UX 기준 따름
   - ~~Enable~~ → Enabled : 장비의 사용 여부 값 표기
@@ -63,8 +63,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
         - 제어단에서 누적 Run-time을 집계하여 각 시스템(제어, L-IOS, T-IOS)의 데이터베이스(또는 파일)에 영구 저장 (Running 상태에서 다른 상태로 전환되는 시점에 저장)
         - Run-time 데이터가 데이터베이스(혹은 파일)에 저장되는 시점에 해당 데이터를 L-IOS로 전송하여 사용자에게 정보 제공 및 유지보수 기반 정보로 활용
         - Run-time에 기반하여 여러 Module 또는 CFX96 6대에 작업 배정 시, 균등하게 배정하여 특정 Module 또는 Device로의 작업 쏠림 방지
-- <span style="color:red">페이지네이션 : Type 1 Number</span>
-- <span style="color:red">데이터가 없을 때 목록 영역에 No item. 문구 노출</span>
+- 페이지네이션 : Type 1 Number
+- 데이터가 없을 때 목록 영역에 No item. 문구 노출
 - 공통 UX 참고 : COMM-5-g
 - 공통 UX 참고 : COMM-5-l
 - 정책 참고 : POL-EQP-001
@@ -93,9 +93,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 **1-4  Door 상태값 표기**
 - 열림 : Open / 닫힘 : Closed
-- <span style="color:red">Door가 여러 개인 Module(Sample Storage, Door가 여러 개인 제조사의 Sample Pre-treatment)</span>
+- Door가 여러 개인 Module(Sample Storage, Door가 여러 개인 제조사의 Sample Pre-treatment)
   - 하나라도 열려 있을 때 : Open
-  - <span style="color:red">모두</span> 닫혀 있을 때 : Closed
+  - 모두 닫혀 있을 때 : Closed
 - 정책 참고 : POL-EQP-001
 
 **2  Module Details(오른쪽 영역)**
@@ -114,14 +114,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 **3-1  [Unlock] / [Lock] 버튼**
 - [Unlock] 클릭 시
-  - <span style="color:red">Door Control과 같은 흐름으로 잠금 해제</span>
-  - <span style="color:red">조건부 허용 Module의 장비 모듈 상태가 Running이면 Confirm 노출 : Confirm_008, 확인 뒤 Pausing → Paused가 되면 잠금 해제</span>
-  - <span style="color:red">그 밖에 잠금 해제가 가능한 때는 바로 잠금 해제</span>
-  - <span style="color:red">잠금 해제가 불가능한 때는 [Unlock] Disabled</span>
+  - Door Control과 같은 흐름으로 잠금 해제
+  - 조건부 허용 Module의 장비 모듈 상태가 Running이면 Confirm 노출 : Confirm_008, 확인 뒤 Pausing → Paused가 되면 잠금 해제
+  - 그 밖에 잠금 해제가 가능한 때는 바로 잠금 해제
+  - 잠금 해제가 불가능한 때는 [Unlock] Disabled
 - [Lock] 클릭 시 (Lock Status = Unlocked일 때)
   - 바로 잠금 → Lock Status Locked, 버튼은 [Unlock]으로 바뀜
   - [Lock] 버튼은 늘 활성화(Enabled) 상태로 노출
-  - Door가 Open이면 [Lock] 클릭 시 Alert 노출 : <span style="color:red">Alert_048</span>
+  - Door가 Open이면 [Lock] 클릭 시 Alert 노출 : Alert_048
 - 화면 참고 : LI-INS-01-P
 - 정책 참고 : POL-EQP-004
 - 정책 참고 : POL-EQP-008
@@ -134,7 +134,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 - ~~Enable~~ → Enabled
   - 해당 없을 때 '-' 표기
   - 상태값 : 사용(Enabled) = Y, 사용 안 함(Disabled) = N
-  - <span style="color:red">T-IOS</span>에서 사용 여부 설정 가능
+  - T-IOS에서 사용 여부 설정 가능
 - 화면 참고 : TI-INS-02-01-P
 - 공통 UX 참고 : COMM-4-a(3/4)
 
@@ -144,7 +144,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 - Docking Status : Trolley 단위로 입고하는 Unit일 때 상태 노출
   - Sample · Consumable · Reagent 투입 구역 Trolley 또는 Drawer의 열림 / 닫힘 상태 노출
 - Storage Type : 상온 저장소 여부 및 냉장 저장소 여부 노출
-- Current Temp : Storage Type이 Refrigerator일 때 해당 냉장 장치의 현재 온도 노출
+- <span style="color:red">Current Temp.</span> : Storage Type이 Refrigerator일 때 해당 냉장 장치의 현재 온도 노출
 - 공통 UX 참고 : COMM-4-a(3/4)
 
 **6  Waste**
@@ -152,7 +152,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 - Unit : Waste Bin/Bottle 장비명 노출
 - Docking Status : Waste Bin 문의 열림 / 닫힘 상태 노출
   - Docking Status가 없는 것은 '-'로 표기
-- <span style="color:red">Waste Bin/Bottle Status</span> : Waste Bin 폐기물 양 상태값 노출
+- Waste Bin/Bottle Status : Waste Bin 폐기물 양 상태값 노출
 - 케이스 참고 : LI-INS-02-T/Case > Case 1
 - 공통 UX 참고 : COMM-4-a(3/4)
 
@@ -160,9 +160,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 - 선택된 장비의 Event 내역을 확인하는 영역
 - 발생 시간 기준 최신순으로 Status가 Open인 Event 최대 4건 노출
 - Date/Time 표기 방법
-  - 오늘일 때 : <span style="color:red">hh:mm:ss</span>(시:분:초)
+  - 오늘일 때 : hh:mm:ss(시:분:초)
   - 오늘 이전일 때 : mm-dd(월-일)
-- <span style="color:red">Event가 없을 때 목록 영역에 No item. 문구 노출</span>
+- Event가 없을 때 목록 영역에 No item. 문구 노출
 - 정책 참고 : POL-EVT-001
 
 **7-1  [More] 버튼**
@@ -207,7 +207,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | 2 | 상세 제목 · 버튼 | Universal PCR (2) / Management | 기존 원본 (C13) |
 | 3 | Door 표 | Door · Status · Lock Status / Door · Closed · Locked · Unlock | 기존 원본, `glossary/module-units.csv` UniversalPcr Door |
 | 4 | Device 표 | Unit · Connected · Status · Enabled / CFX96 (1) · Connected · Running · Y / CFX96 (2) · Connected · Running · Y / CFX96 (3) · - · - · N / CFX96 (4) · Connected · Running · Y / CFX96 (5) · Connected · Running · Y / CFX96 (6) · Connected · Running · Y | 기존 원본 6행 그대로 |
-| 5 | Storage 표 | Unit · Docking Status · Storage Type · Current Temp / No item. | 기존 원본 (마침표 C44) |
+| 5 | Storage 표 | Unit · Docking Status · Storage Type · <span style="color:red">Current Temp.</span> / No item. | 기존 원본 (마침표 C44), Current Temp. 요청자 확인 (C1) |
 | 6 | Waste Bin/Bottle 표 | Unit · Docking Status · Waste Bin/Bottle Status / Waste Bin · - · Available | 기존 원본 (C12 · C14), `glossary/module-units.csv` UniversalPcr WasteBin, `glossary/status-values.csv` 폐기함 |
 | 7 | Event History 표 | Description · Level · Date/Time / Pick up fail · Error · 15:57:20 (3행) / Pick up fail · Error · 04-09 | 기존 원본 4행 그대로 |
 | 3 · 6 | Case 1 조각 (Door 표 · Waste Bin/Bottle 표) | 1-1 Door · Closed · Locked · Unlock / Tip Waste Bin (Upper) · Tip Waste Bin (Lower) · Film Waste Bin (Upper) · Film Waste Bin (Lower) · Liquid Waste Bottle (Upper) · Liquid Waste Bottle (Lower) · - · Available / 1-2 Door (Upper) · Door (Lower) · Door (Rear) · Closed · Locked · Unlock / Waste Bin (Upper) · Waste Bin (Lower) · Liquid Waste Bottle (Upper) · Liquid Waste Bottle (Lower) · - · Available | `glossary/module-units.csv` SamplePretreatment, `glossary/status-values.csv` |
@@ -250,7 +250,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | Storage | 화면 5 | LID-INS-021 |
 | Docking Status | 화면 5 · 화면 6 | LID-INS-022 |
 | Storage Type | 화면 5 | LID-INS-023 |
-| Current Temp | 화면 5 | LID-INS-064 |
+| Current Temp. | 화면 5 | LID-INS-064 |
 | No item. | 화면 5 · 디스크립션 1 · 디스크립션 7 | LID-INS-054 |
 | Waste Bin/Bottle | 화면 6 | LID-IVT-053 |
 | Waste Bin/Bottle Status | 화면 6 | LID-IVT-010 |
