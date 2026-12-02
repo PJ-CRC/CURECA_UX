@@ -171,15 +171,52 @@ started: 2026-12-02
 ## 설계
 <!-- 3단계. 틀은 flow/3-design.md "남는 것". 질문 대기 · 변경 확인은 이 절이 아니라 아래 표에 적음 -->
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Program Info (TI-INF · LI-INF) | 3 | 1 | | | 케이스 없음 |
+| Release Notes Popup (TI-INF-01-P · LI-INF-01-P) | 3 | 1 | | | 케이스 없음 |
+| Installation Information Popup (TI-INF-02-P · LI-INF-02-P) | 3 | 1 | | | 케이스 없음 |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| Program Purpose (5) 문구의 출처 (뒤 단계용 확인 항목 2) | 기존 디스크립션 "프로그램 소개 영역으로 현재 화면기준으로 문구 적용" - 화면 문구 그대로 쓰는 영역. 디스크립션 원문 그대로 둠 |
+| Release Notes 정렬 순서 (뒤 단계용 확인 항목 1) | 기존 화면 목록이 V1.01.005 → V1.01.001 (최신 버전이 위) → 정렬 Default 버전 최신순(내림차순)으로 적음 (C7) |
+| LNB 로고 · 로고 영역 `TIOS` · `LIOS` (뒤 단계용 확인 항목 4) | 용어 목록 - 로고 화면 글자라 그대로 |
+
+### 찾은 것
+- Installation Information: IA(`ia/ia-screens.csv`) 화면 이름은 `Installation information`(소문자 i). 화면 글자 · 제목은 Common UX 4장 공통 글자 규칙(타이틀 · 버튼 단어마다 첫 글자 대문자)으로 `Installation Information`, 패널 화면 이름 · 경로도 화면 글자에 맞춤 (C4 · C10 · C11)
+- Program Purpose 부제 `From managing instruments to operating a laboratory that runs itself`: 마침표 없는 부제라 타이틀처럼 보고 공통 글자 규칙으로 고치지 않음(규칙에 없어 판단, Common UX 4장 "타이틀로 볼지 애매한 글자는 작업자가 판단")
+- Release Notes 버전별 내용 · Installation Information 값(V1.01.005 · English · Y)은 예시 데이터라 화면 표기 글자 표에 넣지 않음
+- 0 블록 제목은 원문 `메뉴 정의` 대신 틀 모양 `○○ 화면` · `○○ Popup`으로, 버튼 블록 제목은 `[버튼 이름] 버튼` 모양으로 씀(모양만 바꿈)
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | 버전 표기 형식 (기존 화면 예시 `V1.01.005`뿐, 자리 규칙 정의 없음 - 기존 화면대로 그림) | TI-INF · LI-INF #2 (뒤 단계용 확인 항목 2) | | O | |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | TI-INF 화면 이름 "Information" | Program Info (화면 정보 화면 · 0 블록 제목, Popup 0 진입 방법 "Program Info 내") | | TI-INF #0 · 화면 정보, TI-INF-01-P · TI-INF-02-P #0 | TI-INF-R02 (요청자 확인 2, R008 Q7) | - (LI-INF는 C2) | - | |
+| C2 | LI-INF 화면 이름 "Information" | Program Info (IA 화면 이름, TI-INF와 같게) | | LI-INF #0 · 화면 정보, LI-INF-01-P · LI-INF-02-P #0 | `ia/ia-screens.csv` LI-INF "Program Info", R008 Q7 답 (TI-INF-R02) - LI-INF 반영 대기 항목은 없어 3단계에서 맞춤 | - (L만) | - | |
+| C3 | 패널 화면 정보: TI-INF 경로 "Information > Program", LI-INF CID "LI-STN-02" · 경로 "Information", TI-INF-01-P · LI-INF-01-P 경로 "Information > Installation information Popup", LI-INF-02-P CID "LI-INF-01-P" | TI-INF · LI-INF 경로 Information > Program Info, LI-INF CID LI-INF (Ver 1.0 그대로), TI-INF-01-P · LI-INF-01-P 경로 Information > Program Info > Release Notes, LI-INF-02-P CID LI-INF-02-P | | 화면 정보 (TI-INF · LI-INF · TI-INF-01-P · LI-INF-01-P · LI-INF-02-P) | LI-INF-R01 · TI-INF-01-P-R01 · LI-INF-01-P-R01 · LI-INF-02-P-R01, 뒤 단계용 확인 항목 3 | O | - | |
+| C4 | Installation information Popup 경로 "Information > Installation information Popup" | Information > Program Info > Installation Information (IA 경로) | | TI-INF-02-P · LI-INF-02-P 화면 정보 | `ia/ia-screens.csv` (3단계에서 찾음, 반영 대기 항목 없음) | O | - | |
+| C5 | 0 정의 "Cureca 프로그램", 진입 방법 "LNB의 ‘Information’" | CURECA 프로그램, LNB의 Information > Program Info를 통해 진입 | | TI-INF · LI-INF #0 | TI-INF-R01 · R03, LI-INF-R02 · R03 | O | - | |
+| C6 | [X] · [OK] 버튼 번호 · 동작 없음 | [X] · [OK] 버튼 번호 더함, 동작: 클릭 시 Popup 닫힘 | | TI-INF-01-P · LI-INF-01-P #3 · #4, TI-INF-02-P · LI-INF-02-P #5 · #6 | TI-INF-01-P-R03 · LI-INF-01-P-R02 · TI-INF-02-P-R01 · LI-INF-02-P-R02 | O | - | |
+| C7 | Release Notes 정렬 정의 없음 | 정렬 Default : 버전 최신순(내림차순) (기존 화면 목록 순서) | | TI-INF-01-P · LI-INF-01-P #1 | 기존 화면 (뒤 단계용 확인 항목 1) | O | - | 맞음 (기존 화면, 2026-12-02) |
+| C8 | Date/Time 값 "2026-04-05 11:22:33" (표기 정의 없음) | 표기 : YYYY-MM-DD hh:mm (값 2026-04-05 11:22) | | TI-INF-02-P · LI-INF-02-P #1 | COMM-4-a(1/4) 날짜 · 시간 `YYYY-MM-DD hh:mm` (UX가이드 4-a, 3단계에서 읽음) | O | O | |
+| C9 | Language 값 표기 정의 없음 | 표기 : 언어 이름 (Deutsch, English, Español, Français, Italiano, Português, 한국어), 정책 참고 POL-COM-004 | | TI-INF-02-P · LI-INF-02-P #3 | POL-COM-004 규칙 2, R008 Q9 (최초 설치 때 언어) | O | - | |
+| C10 | Program Info 버튼 글자 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Installation information → Installation Information` | TI-INF · LI-INF #4 | Common UX 4장 공통 글자 규칙 | O | O | 맞음 (Common UX, 2026-12-02) |
+| C11 | Installation information Popup 제목 · 항목 글자 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Installation information → Installation Information` · `Data reset → Data Reset` | TI-INF-02-P · LI-INF-02-P 화면 제목 · #0 · #4 | Common UX 4장 공통 글자 규칙 | O | O | 맞음 (Common UX, 2026-12-02) |
+| C12 | 영역 · 요소 블록에 Common UX 참고 줄이 없음 | 공통 UX 참고 줄 더함 (COMM-5-c · COMM-5-m(1/4) · COMM-4-a(1/4)) | | 대상 6개 화면 | `flow/3-design.md` 공통 3-3 "공통 UX 참고" | O | - | 맞음 (Common UX, 2026-12-02) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
