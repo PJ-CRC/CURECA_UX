@@ -272,6 +272,32 @@ started: 2026-12-01
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (사각형, 데이터 없는 틀) | 화면 바탕 | TI/LI-STN-03-01 · TI/LI-STN-03-01-02 · TI/LI-STN-03-02 · TI-STN-03-02-02-V · M · LI-STN-03-02-02 | 기존 화면에서 따옴 | 1701×988 (상세 978), 모서리 0, `#E9EDF4` (TI-STN-03-02-02-M은 Text Input 높이로 1071) | 4673:6887 |
+| 화면 제목 · 팝업 제목 · 섹션 제목 글 (글자, Common UX에 없음 (화면 제목 글자)) | 화면 · 영역 이름 | 모든 화면 | 기존 화면에서 따옴 | 글 1 (Inter Bold 24 / 섹션 제목 줄 1559×39 글 3) | 4673:6888 |
+| 검색 영역 바탕 (틀, 데이터 없는 틀) | 조회 조건 틀 | TI/LI-STN-03-01 · 03-02 #2, Case 1 조각 | 기존 화면에서 따옴 | 1639×68, 모서리 0, 안은 Common UX 입력 2 · 버튼 | 4673:6894 |
+| Items 줄 (틀 + 글, Common UX에 없음 (COMM-5-g Items 글자 컴포넌트 없음)) | 항목 개수 · [Delete] 자리 | TI/LI-STN-03-01 · 03-02 #3, TI-STN-03-01-01 · TI-STN-03-02-01 #1, TI/LI-STN-03-01-02 #6, Case 조각 | 기존 화면에서 따옴 | 1639×56 (Popup 1520×56 선 1), 글 2 + Square 1 | 4673:6924 · 4754:7213 · 4754:6907 |
+| 목록 영역 바탕 (틀, 데이터 없는 틀) | 목록 · Pagination 틀 | TI/LI 목록 화면 · TI/LI-STN-03-01-02 | 기존 화면에서 따옴 | 1639×710 (03-02는 700, 03-01-02는 774), 흰색, 표 1 + Pagination 1 | 4673:6951 · 4754:6911 |
+| Protocol Name 칸 (칸, Table/Cell은 글자만 — SG protocol 뱃지 · Text Input/Inline) | 이름 + SG 뱃지 / 이름 수정 | TI/LI-STN-03-01 · 03-02 목록 1행, TI-STN-03-01-01 · TI-STN-03-02-01 #3 · #3-1, Case 조각 | 기존 화면에서 따옴 | 374×60, Title(Size=13 Body) 1 + Square Text Badge(Lined) 1 (행 높이는 Table/Cell 48에 맞춤) | 4673:7182 · 4754:7279 |
+| Usage 칸 (칸, Table/Cell은 글자만 — Applied 뱃지 · [Apply] 버튼. Common UX에 없음 (COMM-5-j Type 2는 상태값 — Applied는 `glossary/status-values.csv`에 없음)) | 사용 여부 | 목록 화면 #5-2 · #4-2, Modify #3-2, Case 조각 | 기존 화면에서 따옴 | 250×60 (Popup 355), Square Text Badge(Black) 1 | 4673:7185 · 4754:7303 |
+| Copy 칸 (칸, Table/Cell은 글자만 — Copy 아이콘) | 복사 | TI-STN-03-01 · TI-STN-03-02 #5-5, TI-STN-03-01 Case 3 | 기존 화면에서 따옴 | 336×60, File&Folder/Copy_Outlined 1 | 4673:7191 |
+| 상세 이동 칸 (칸, Table/Cell은 글자만 — 화살표 아이콘) | 상세 화면 이동 | TI/LI 목록 · TI/LI-STN-03-01-02 #5, Case 조각 | 기존 화면에서 따옴 | Table(Type=Icon) 80×60 (03-01-02 63×68) > Icon KB-A-right 16 | 4673:7194 · 4754:6912 안 |
+| 선택 칸 (칸, Table/Cell은 글자만 — Square Checkbox) | 행 선택 | TI-STN-03-01-01 · TI-STN-03-02-01 #2 · #3 | 기존 화면에서 따옴 | 80×60, Square Checkbox 1 | 4675:29288 · 4754:7202 안 |
+| Protocol Type 칸 (칸, Table/Cell은 글자만 — 뱃지. Common UX에 없음 (COMM-5-j Type 2는 상태값 — Standard · Custom은 상태값이 아님)) | Standard / Custom 표시 | TI/LI-STN-03-01-02 #3 | 기존 화면에서 따옴 | Label/Status/Square (Partially Completed = Standard, Ordered = Custom) 1 | 4754:6912 안 |
+| Surepath Sample Type 칸 (칸, Table/Cell은 글자만 — Enhanced 라벨) | 검체 이름 + Enhanced 라벨 | TI/LI-STN-03-01-02 #2 · #2-1 | 기존 화면에서 따옴 | Title(Size=13 Body) 1 + Label/Default 1 | 4754:7131 |
+| 상위 Protocol 정보 줄 (항목 묶음, Common UX에 없음 (COMM-5-e Card: 가로 항목 3쌍 Variant 없음)) | 상위 Protocol 이름 · 수정자 · 날짜 | TI/LI-STN-03-01-02 #1, TI-STN-03-02-02-V #1 · M #4, LI-STN-03-02-02 #1 | 기존 화면에서 따옴 | 929×68, 3칸 × 2줄, 선 2, Title 6 (+ 숨긴 Square Text Badge 1) | 4754:6881 · 4675:2344 |
+| Dim (사각형, 데이터 없는 틀) | 뒤 화면 가림 | TI-STN-03-01-01 · TI-STN-03-02-01 · TI-STN-03-01-02-01-V · M · LI-STN-03-01-02-01 | 기존 화면에서 따옴 | 검정 0.7 (원본 scrim 1701×1026 → 화면 전체 1920×높이, 공통 3-9 Dim만 깔기) | 4675:16019 |
+| Popup 틀 (틀, Common UX에 없음 (COMM-5-m PC Popup 틀 컴포넌트 없음)) | Popup 판 | 위 Popup 5화면 | 기존 화면에서 따옴 | 1600 폭, 모서리 20, 여백 24/40/40/40, 흰색 (Modify는 행 48로 높이 613) | 4754:7204 · 4675:16020 |
+| 탭 · 닫기 줄 틀 (틀, 데이터 없는 틀) | Common UX Tab/Underline · Interface/Close를 담는 틀 | TI/LI 목록 · Modify | 기존 화면에서 따옴 | Box Tabs 355×48 / Popup 머리 1600×72 (안은 Common UX ①) | 4673:6889 |
+| Sample 정보 카드 (카드, Common UX에 없음 (COMM-5-e Card: 항목명 위 · 값 아래 3쌍 가로 Variant 없음)) | Sample Type · Modified By · Date | TI-STN-03-01-02-01-V #4 · M #1 · LI-STN-03-01-02-01 #2 | 기존 화면에서 따옴 | 728×110, 카드 728×74 모서리 6, 틀 5 · 글 7 | 4675:16024 |
+| Process Guide 목록 (카드 목록, Common UX에 없음 (COMM-5-n Vertical Step은 진행 표시라 해당 없음)) | Process 1 ~ 8 범위 안내 | TI-STN-03-01-02-01-V #5 · M #2 · LI #3 | 기존 화면에서 따옴 | 728×650, 카드 8 (모서리 6), 틀 31 · 글 31 | 4675:16037 |
+| Process Setting 보기 전환 (전환 버튼, Common UX에 없음 — 기존 원본 전환 모양. Tab/Filled Container로 바꿀 여지: Default · Enhanced 두 칸 보기 전환) | Default / Enhanced 보기 전환 | TI-STN-03-01-02-01-V #6 · M #3 | 기존 화면에서 따옴 | 159×30 모서리 4, 칸 2 (68×24 · 83×24), ViewMode 아이콘 2 + 글 2 | 4675:16107 · 4675:27568 |
+| Process Setting 목록 (카드 목록, Common UX에 없음 (No. + 단계 카드)) | Process 5행 설정 | TI-STN-03-01-02-01-V #6 · M #3 · LI #4 | 기존 화면에서 따옴 | 725×566, 5행 (No. 글 + 카드 623 모서리 6), 틀 31 · 글 28 (M은 Radio · Dropdown ①로 카드 97/58/135) | 4675:16114 |
+| 스크롤 막대 · 세로 구분선 (데이터 없는 틀) | 스크롤 · 단 구분 | Popup 본문 3곳 | 기존 화면에서 따옴 | Contents/Scroll Bar 10×509 · Line 739 | 4675:16100 · 4675:16101 |
+| Plate 카드 8개 (카드, Common UX에 없음 (COMM-5-e Card: Plate 칸 + 항목 4개 가로 Variant 없음)) | Plate별 대기 조건 | TI-STN-03-02-02-V #2 · M #1 · LI-STN-03-02-02 #2 | 기존 화면에서 따옴 | 528×77 모서리 6, Plate 칸 60×76 + 항목 110×54 4개 (글 2씩) (M은 Text Input으로 590×88) | 4675:2374 |
+| Operation Conditions 머리 줄 (칸, Table/Header Cell은 높이 36이라 2줄 머리 글(50)을 못 담음) | 표 머리 | TI-STN-03-02-02-V · M · LI-STN-03-02-02 #3 / #2 | 기존 화면에서 따옴 | 1013×50, 118×50 8칸 (M 941×50) | 4675:2496 |
+| Operation Conditions 입력 칸 (칸, Table/Cell은 글자만 — Text Input · Dropdown) | Step 값 입력 | TI-STN-03-02-02-M #2 (3 ~ 8열) | 기존 화면에서 따옴 | 941×68 행 (1 · 2열은 Table/Cell, 행 48로 맞춤 2026-12-02) | 4675:28229 |
+| 순서 이동 화살표 (아이콘, Common UX에 없음 (comm-index에 순서 이동 Type 없음)) | Step 순서 이동 | TI-STN-03-02-02-M #2 | 기존 화면에서 따옴 | Arrow/Chevron Up · Down 24×24 2 | 4675:28217 |
+| 케이스 조각 바탕 · 조각 안 표 (데이터 없는 틀 / 표, 위아래로 합친 칸이 있어 Table/Cell에 담지 못함) | 조각 판 · Process Guide · 필드 정의 표 | 케이스 프레임 6개 | 기존 화면에서 따옴 | 조각 바탕 사각형 1 (`#E9EDF4`), Process Guide 표 957×836 9줄×5칸 글 51 · 필드 정의 표 700 폭 3줄×3칸 · Operation 표 669×456 7줄×4칸 | 4675:24923 · 4754:5290 · 4754:7516 · 4754:7641 |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
