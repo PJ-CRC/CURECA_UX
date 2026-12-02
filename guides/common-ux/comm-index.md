@@ -327,6 +327,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **컴포넌트** (MD에만)
   - Chip/Filter (Group/Button · Chip), 속성 Size(L / S) · Show Icon
 - **가르는 법** (MD에만)
+  - 크기는 S를 씀
   - "컴포넌트 고르는 법" 1. 값을 고름을 봄
   - Filter Chip ↔ Anchor Chip: 고른 칩의 콘텐츠만 걸러 보여 주면 Filter Chip, 목록 안의 카드 위치로 이동하면 Anchor Chip
 
@@ -340,6 +341,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **컴포넌트** (MD에만)
   - Chip/Anchor (Group/Button · Chip), 속성 Size(L / S)
 - **가르는 법** (MD에만)
+  - 크기는 S를 씀
   - Filter Chip ↔ Anchor Chip: 고른 칩의 콘텐츠만 걸러 보여 주면 Filter Chip, 목록 안의 카드 위치로 이동하면 Anchor Chip
 
 ### COMM-5-g Data Table
