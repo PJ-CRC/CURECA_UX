@@ -2,11 +2,11 @@
   "id": "daye_R008",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-02T11:07:35+09:00",
+  "status": "대기",
+  "at": "2026-12-02T11:33:24+09:00",
   "createdAt": "2026-12-02T11:03:02+09:00",
   "by": "정다예",
-  "doneBy": "Claude",
+  "doneBy": "정다예",
   "pc": "DAYE",
   "reqId": "R008",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,27 +18,25 @@
   "type": "요청",
   "layout": "",
   "text": "이부분 작업할꺼야",
-  "note": "케이스 3 · 4단계 · 20261201-서보경-test-status - 사용자 확인 목록을 보여 드리고 답을 기다립니다 · 서보경의 작업 이어 받음\n\n**[4단계] 사용자 확인 목록을 확인해 주세요**\n작업 기록 20261201-서보경-test-status · 요청 R005(서보경) → R008(정다예 이어 받음) · 1 ~ 5단계 (1 ~ 3단계 끝남)\n\n**[확인한 것]**\n- 3단계 마침 점검: 기계 검사 통과 (2026-12-01)\n- 작업 시작(2026-12-01 10:19) 뒤 바뀐 문서\n  - `policy/equipment-states.md` (DS-0026): Stopping 완료 때 Ready가 아닌 Module이 있으면 Error, Paused에서도 Stop 가능 → 아래 Q3\n  - POL-SMP-009 (DS-0033): Dashboard Orders를 검체 수로 셈 - Test Status 진행률 규칙은 그대로라 해당 없음\n  - 대상 화면의 새 반영 대기 항목: 없음\n\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n**[질문 대기] 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- | --- |\n| Q1 | TI-TMG-02 · LI-TMG-02 #1 | 장비 통합 상태가 Initializing · Stopping · Paused일 때 Test Status 표시 (안: Initializing = Not Initialized / Ready와 같음, Stopping = Run Stop 시점 수치에서 멈춤, Paused = Partial Running / Error와 같음) | 안대로 / 고객에게 물음 | 안대로 (요청자 확인 11 답) | 안대로: #1의 세 줄을 그대로 두고 Q1 라벨 지움 · 고객에게 물음: 라벨을 남기고 논의 대상으로 올림 |\n| Q2 | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | Remaining Time `07 : 04` · Elapsed · Estimated Total Time `hr min` 표기 형식 (기존 디스크립션에 형식 없음) | 기존대로 / 고객에게 물음 | 기존대로 (기존 화면) | 기존대로: 지금 그린 형식 그대로 두고 Q2 라벨 지움 · 고객에게 물음: 라벨을 남기고 논의 대상으로 올림 |\n| Q3 | TI-TMG-02 · LI-TMG-02 #1 (요청자 확인 15) | equipment-states 변경(DS-0026: Stopping 뒤 Error로 갈 수 있음, Paused에서 Stop 가능)을 이번 작업에 넣을지 | 넣지 않음 / 넣음 | 넣지 않음 (#1이 Ready · Error 표시를 이미 다루고, Q1 안의 Stopping 표시는 바뀌지 않음) | 넣지 않음: 화면 그대로 · 넣음: #1 Stopping 줄 끝에 「완료 뒤 Ready 또는 Error」를 더함(변경 확인 줄 더함) |\n\n**[변경 확인] 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 근거 | 고를 것 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- | --- | --- |\n| C1 | TI-TMG-02 · LI-TMG-02 #1 | CURECA 구동 상태, 장비 구동 상태 | 장비 통합 상태 | 용어집 | 맞음 / 되돌림 | 되돌림: #1 장비 통합 상태 → CURECA 구동 상태 · 장비 구동 상태 |\n| C2 | TI-TMG-02 · LI-TMG-02 #1 | Patial Running | Partial Running | 용어집 | 맞음 / 되돌림 | 되돌림: #1 Partial Running → Patial Running |\n| C3 | TI-TMG-02 · LI-TMG-02 #2-2 · #3-2 · Case 1 ~ 4 | 화면 글자 Not tested | Not Tested | 용어집 | 맞음 / 되돌림 | 되돌림: 화면 글자 Not Tested → Not tested |\n| C4 | TI-TMG-02 · LI-TMG-02 #3 · Case 1-1 · Case 4 | Case 1-1 「Ready가 될 때까지 노출 이후 사라짐」 | 모든 Batch가 끝나 Ready가 된 뒤에도 카드를 남겨 두고 다음 Running 시작 때 지움 | POL-SMP-004 규칙 1, 요청자 답 안 1 | 맞음 / 되돌림 | 되돌림: #3 · Case 1-1 글을 「Ready가 될 때까지 노출 이후 사라짐」으로 |\n| C5 | TI-TMG-02 · LI-TMG-02 #3-1 | D.A.PC | D.A PC | 용어집 · POL-SMP-002 | 맞음 / 되돌림 | 되돌림: #3-1 D.A PC → D.A.PC |\n| C6 | TI-TMG-02 · LI-TMG-02 #2-2 · #3-2 | #2-2 Progress>Total · #3-2 Progress/Total | 두 곳 같은 글: Progress (Processed / Total) 아래 Processed · Total · STAT 하위 줄 | 요청자 답 안 1 | 맞음 / 되돌림 | 되돌림: #2-2 Progress>Total · #3-2 Progress/Total 기존 글로 |\n| C7 | TI-TMG-02 #1 · #3 (TI만) | 케이스 참조 LI-TMG-02/Case | TI-TMG-02/Case | 반영 대기 TI-TMG-02-R01 | 맞음 / 되돌림 | 되돌림: TI-TMG-02 #1 · #3 TI-TMG-02/Case → LI-TMG-02/Case |\n\n**[반영한 항목] (고르지 않음, 이상한 줄만 짚어 주세요)**\n\n| 번호 | 기존 | 바꿔 그린 것 |\n| --- | --- | --- |\n| C8 | Completed 1532 | 1,532 (천 단위 쉼표, 오타) |\n\n규칙 점검: 4단계 절차 1 순서 1 · 2까지 함, Figma · 화면 MD는 답을 받은 뒤 고침\n작업 기준: basis 2026-12-02 11:10 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "[4단계] 사용자 확인 목록 Q1 ~ Q3 · C1 ~ C7을 골라 주세요(추천대로면 아래 선택).",
-    "options": [
-      {
-        "label": "추천대로 진행 (Q 추천 · C 모두 맞음)"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-02T11:06:16+09:00",
       "by": "정다예",
       "q": "이 페이지(Test Status TI-TMG-02 · LI-TMG-02)에서 무엇을 할까요? 새 작업이면 고칠 내용을 적어 주세요.",
       "text": "서보경 작업 이어 받기(4단계부터)"
+    },
+    {
+      "at": "2026-12-02T11:33:24+09:00",
+      "by": "정다예",
+      "q": "[4단계] 사용자 확인 목록 Q1 ~ Q3 · C1 ~ C7을 골라 주세요(추천대로면 아래 선택).",
+      "text": "C6은 어느 부분이 수정되었다는지 모르겠어"
     }
   ],
   "raws": [
