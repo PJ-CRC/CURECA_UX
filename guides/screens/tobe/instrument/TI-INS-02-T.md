@@ -11,13 +11,13 @@ author: 최고관리자
 client_mode: []
 user_type: [Service, Admin, User]
 policies: [POL-EQP-001, POL-EQP-005, POL-EQP-009, POL-EVT-001]
-basis: 2026-11-30 16:28 · history 8efc5dad3
+basis: 2026-12-02 18:18 · history fcfac953d
 basis_versions:
-  rules: CURECA 작업규칙 @2026-11-30 16:01
-  policy: CURECA 정책서 @2026-11-30 16:20
-  glossary: 기준데이터 @2026-11-30 14:36
-  screens: 화면 정의서 @2026-11-30 16:26
-  common_ux: Common UX (common-ux/comm-index.md) @2026-11-30 13:19
+  rules: CURECA 작업규칙 @2026-12-02 13:23
+  policy: CURECA 정책서 @2026-12-02 10:53
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-12-02 18:08
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 09:09
 source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-7
 ---
