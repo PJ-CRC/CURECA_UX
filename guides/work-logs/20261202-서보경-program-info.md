@@ -29,7 +29,7 @@ started: 2026-12-02
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 처음부터 (2단계 마침 - 물을 것 없음, 2026-12-02)
+이어서 작업할 곳: 3단계 · 화면 MD 6개 씀(`screens/tobe/information/`), 그리기부터 - 자리 잡기(공통 3-1, `Program Info_tobe(작업중)` 4710:30361) → TI-INF / LI-INF → TI-INF-01-P / LI-INF-01-P → TI-INF-02-P / LI-INF-02-P (다시 읽을 곳: 3단계 `flow/3-design.md` 공통 3 · 공통 4 · `flow/3-design-case3.md` 흐름 3-4 · 공통 규칙에서 케이스 3만 다른 것 / 작업 기록 "설계" · "질문 대기" · "변경 확인" / 화면 MD 6개)
 
 ## 요청
 
@@ -154,7 +154,6 @@ started: 2026-12-02
 | 요건 1 · LI-INF · LI-INF-01-P · LI-INF-02-P · 0번 L-IOS Client Mode | 정책에 있음 | `policy/client-mode-matrix.csv` Information > Program Info | 3단계에서 0번에 Main Mode · Console Mode · MS Mode |
 | 요건 1 · Installation information Popup (TI-INF-02-P · LI-INF-02-P) #3 Language | 정책에 있음 | POL-COM-004 규칙 2 (언어 이름), 값의 기준 시점은 R008 Q9 (최초 설치 때 언어, 고객 결정) | 3단계에서 디스크립션 끝에 POL-COM-004 |
 | 요건 1 · Release Notes Popup · Installation information Popup 틀 · 스크롤 | Common UX 동작과 같음 | COMM-5-m(1/4) 조건 | 줄 만들지 않음 (설계에 쓸 규칙에 옮김) |
-
 | 요건 1 · Installation Information Popup (TI-INF-02-P · LI-INF-02-P) #1 Date/Time (3단계에서 추가) | 기존 화면이 정책과 다름 | COMM-4-a(1/4) `YYYY-MM-DD hh:mm` (기존 `2026-04-05 11:22:33`) | C8 |
 | 요건 1 · Installation Information Popup (TI-INF-02-P · LI-INF-02-P) 화면 정보 경로 (3단계에서 추가) | 기존 화면이 정책과 다름 | `ia/ia-screens.csv` Information > Program Info > Installation information | C4 |
 | 요건 1 · Program Info (LI-INF) 화면 이름 (3단계에서 추가) | 기존 화면이 정책과 다름 | `ia/ia-screens.csv` LI-INF Program Info | C2 |
