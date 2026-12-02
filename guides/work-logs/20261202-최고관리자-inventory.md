@@ -158,6 +158,33 @@ started: 2026-12-02
 ## 설계
 <!-- 3단계. 틀은 flow/3-design.md "남는 것". 질문 대기 · 변경 확인은 이 절이 아니라 아래 표에 적음 -->
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Inventory Usage History (TI-IVT-06-T) / L 고치지 않음 (짝 X) | 1 | 1 (반영 대기 묶음 1 · 4) | [TI-IVT-06-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7494) | [TI-IVT-06-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3934-2) (복제본 [4776:6967](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4776-6967)) | 고침 (#3 디스크립션 · 화면 정보 Date · 작성자, 직전 버전 빨간 표시 되돌림, Q1 라벨 · 사용자 확인 목록 [4776:7582](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4776-7582)) · 케이스 없음 |
+| Inventory Summary (TI-IVT-01-T) | 1 | 1 (묶음 1 · 3) | [TI-IVT-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7487) | 같음 | 고칠 것 없음 - 언어셋 글자 UI와 같음, 1-7 Tooltip `the run.`은 화면 MD · Figma 패널에 이미 있음 |
+| Inventory Overview (TI-IVT-02-T) | 1 | 1 (묶음 1) | [TI-IVT-02-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7488) | 같음 | 고칠 것 없음 - 언어셋 글자 UI와 같음 |
+| Inventory Consumables (TI-IVT-03-T) | 1 | 1 (묶음 1 · 2) | [TI-IVT-03-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7489) | 같음 | 고칠 것 없음 - 언어셋 글자 UI와 같음, 버튼 글자 이미 `Item Details` |
+| Consumables Item details popup (TI-IVT-03-T-P) | 1 | 1 (묶음 1 · 2) | [TI-IVT-03-T-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7490) | 같음 | 고칠 것 없음 - Popup 제목 이미 `Item Details` |
+| Inventory Reagent (TI-IVT-04-T) | 1 | 1 (묶음 1 · 2) | [TI-IVT-04-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7491) | 같음 | 고칠 것 없음 - 언어셋 글자 UI와 같음, 버튼 글자 이미 `Item Details` |
+| Reagent Item details Popup (TI-IVT-04-T-P) | 1 | 1 (묶음 1 · 2) | [TI-IVT-04-T-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7492) | 같음 | 고칠 것 없음 - Popup 제목 이미 `Item Details` |
+| Waste Bin/Bottle (TI-IVT-05-T) | 1 | 1 (묶음 1) | [TI-IVT-05-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7493) | 같음 | 고칠 것 없음 - 언어셋 글자 UI와 같음 |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+| 없음 | | | | | |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| 뒤 단계용 확인 항목 1: TI-IVT-06-T 머리 "호출하는 화면" 줄의 OS 파일 탐색기 | 반영 대기 R11 · POL-COM-006 규칙 3 - 머리 줄을 "웹 브라우저 다운로드로 파일을 바로 내려받음"으로 고침 |
+
+### 찾은 것
+- TI-IVT-06-T "Alert · Confirm · Toast" 표 Alert_054 버튼 동작 "OS 파일 탐색기 호출 안 함"은 카탈로그(`alert/alert-catalog.csv`) 문구를 옮긴 것이라 그대로 둠. 카탈로그 줄은 L-IOS(LI-IVT-06-T)도 같이 써 이번에 고치지 않고, Q1 답과 함께 정리할 것으로 남김(Q1 질문에 적음)
+- 반영 대기 묶음 2 · 3(Item Details 4개, the run.)은 이미 화면 MD · Figma에 반영돼 있어 고치지 않음. 5단계에서 `반영 완료`로 닫음
+- 케이스 1 1-2 · 1-4대로 TI-IVT-06-T 화면 MD 빨간 태그 28개와 패널 빨간 글 17곳을 검정으로 되돌리고 코드(Alert_053 · Alert_054 등)는 파란색으로 둠. GNB 컴포넌트 안 빨간 글(Error 3)은 화면 요소라 건드리지 않음
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
