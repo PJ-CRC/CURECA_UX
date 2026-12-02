@@ -3170,3 +3170,46 @@
 | 2026-12-02 |  | LID-DAS-042 | Dashboard | TI-DAS / LI-DAS | 추가 |  | rack | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
 | 2026-12-02 |  | LID-DAS-043 | Dashboard | TI-DAS / LI-DAS | 추가 |  | set | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
 | 2026-12-02 |  | LID-DAS-028 | Dashboard | TI-DAS | 변경 (ID 변경) | Empty (LID-MAS-462, 기준 밖) | Insufficient | 작업 기록 20261130-서보경-dashboard · 5단계 언어셋 반영 (Workbench R004) | Claude (서보경 작업) |
+| 2026-12-02 |  | LID-RUN-013 | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Check samples | Check Samples | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-015 | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Check consumables | Check Consumables | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-016 | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Check reagents | Check Reagents | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-021 | Event History / Run | LI-RUN-01 | 변경 (표기 규칙) | Select a Date | Select a date | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-STN-009 | Run / Sample Tracking / Protocol Setting | TI-STN-03-01 / LI-STN-03-01 / TI-STN-03-02 / LI-STN-03-02 / TI-STN-03-01-01 / TI-STN-03-02-01 / TI-STN-03-01-02 / LI-STN-03-01-02 / TI-STN-03-01-02-01-V / TI-STN-03-01-02-01-M / LI-STN-03-01-02-01 / TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 | 변경 (표기 규칙) | Modified by | Modified By | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-IVT-137 | Inventory | TI-IVT-03-T / TI-IVT-03-T-P / TI-IVT-04-T / TI-IVT-04-T-P | 변경 (표기 규칙) | Item details | Item Details | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-STN-063 | Material Setup / Sample Tracking / Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 | 변경 (표기 규칙) | Step | STEP | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-054 | Inventory / Run | LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Sufficient (enough stock) | Sufficient (enough stock). | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-055 | Inventory / Run | LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Low (partial shortage) | Low (partial shortage). | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-056 | Inventory / Run | LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Insufficient (no stock) | Insufficient (no stock). | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-003 | Run | LI-RUN-P | 변경 | Sample Data Load Failed | Sample Not Detected | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-004 | Run | LI-RUN-P | 변경 | Loading Error. Check device status and try again. | No samples are docked or sample data cannot be loaded. Please check and try again. | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-013 | Run | LI-RUN-04 | 재사용 추가 |  | Check Samples | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-015 | Run | LI-RUN-04 | 재사용 추가 |  | Check Consumables | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-016 | Run | LI-RUN-04 | 재사용 추가 |  | Check Reagents | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-042 | Run | LI-RUN-04 | 재사용 추가 |  | Check Waste Bin/Bottle | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-012 | Run | LI-RUN-04 | 재사용 추가 |  | Run Preparation | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-033 | Run | LI-RUN-04 | 재사용 추가 |  | Refresh | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-027 | Run | LI-RUN-04 | 재사용 추가 |  | Previous | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-EVT-017 | Run | LI-RUN-04 | 재사용 추가 |  | Status | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-STN-021 | Run | LI-RUN-04 | 재사용 추가 |  | Cancel | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-025 | Run | LI-RUN-03 | 재사용 추가 |  | Next | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-IVT-137 | Run | LI-RUN-02 / LI-RUN-03 | 재사용 추가 |  | Item Details | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-STN-063 | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 | 재사용 추가 |  | STEP | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-IVT-145 | Run | LI-RUN-03 | 재사용 추가 |  | #Nucleic Acid Extraction | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-IVT-144 | Run | LI-RUN-03 | 재사용 추가 |  | #Sample Preparation | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-IVT-146 | Run | LI-RUN-03 | 재사용 추가 |  | #PCR | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-SPT-024 | Run | LI-RUN-03 | 재사용 추가 |  | Sample Preparation | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-SPT-025 | Run | LI-RUN-03 | 재사용 추가 |  | Nucleic Acid Extraction | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-SPT-033 | Run | LI-RUN-03 | 재사용 추가 |  | PCR | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-IVT-090 | Run | LI-RUN-02 | 재사용 추가 |  | Sealing Film | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-IVT-072 | Run | LI-RUN-02 | 재사용 추가 |  | Stool Swab | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-EVT-050 | Run | LI-RUN-04 | 재사용 추가 |  | Sample Pre-treatment | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-EVT-051 | Run | LI-RUN-P / LI-RUN-04 | 재사용 추가 |  | High-throughput Extraction | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-EVT-052 | Run | LI-RUN-P / LI-RUN-04 | 재사용 추가 |  | Flexible Extraction | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-EVT-053 | Run | LI-RUN-P / LI-RUN-04 | 재사용 추가 |  | Universal PCR | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-SPT-026 | Run | LI-RUN-04 | 재사용 추가 |  | PCR Setup | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-SPT-032 | Run | LI-RUN-04 | 재사용 추가 |  | Plate Sealing | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-IVT-066 | Run | LI-RUN-04 | 재사용 추가 |  | Waste Bin | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-IVT-067 | Run | LI-RUN-04 | 재사용 추가 |  | Liquid Waste Bottle | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-063 | Run | LI-RUN-P | 추가 |  | Consumable Trolley Not Detected | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-RUN-064 | Run | LI-RUN-P | 추가 |  | The trolley is not docked or has no data. Please check and try again. | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |
+| 2026-12-02 |  | LID-SPT-015 | Run | LI-RUN-02 / LI-RUN-03 | 삭제 | More |  | 작업 기록 20261130-정다예-run · 5단계 언어셋 반영 | Claude (정다예 작업) |

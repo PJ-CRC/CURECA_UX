@@ -38,7 +38,7 @@
 | LID-STN-016 | ref | 사용 | 법인 검토 완료 | T/L | btn | Search | 검색 | Suchen | Pesquisar | Buscar | Cerca | Rechercher | LID-COM-BTN-002 | 검색 버튼 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-023 |  | 사용 | 법인 검토 완료 | T/L | btn | Export | 내보내기 | Exportieren | Exportar | Exportar | Esporta | Exporter | LID-COM-BTN-003 | 내보내기 버튼 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-024 |  | 사용 | AI 번역 | L | btn | Mark All as Closed | 종료 처리 | Alle als geschlossen markieren | Marcar Todos como Fechados | Marcar Todos como Cerrados | Segna Tutti come Chiusi | Tout marquer comme fermé |  | 일괄 Closed 처리 버튼 | Event History | LI-EVT-P |
-| LID-RUN-021 | ref | 사용 | AI 번역 | T/L | txt | Select a Date | 날짜 선택 | Datum auswählen | Selecione uma data | Seleccione una fecha | Seleziona una data | Sélectionner une date |  | 캘린더 타이틀 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-RUN-021 | ref | 사용 | AI 번역 | T/L | txt | Select a date | 날짜 선택 | Datum auswählen | Selecione uma data | Seleccione una fecha | Seleziona una data | Sélectionner une date |  | 캘린더 타이틀 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-STA-015 | ref | 사용 | AI 번역 | T/L | txt | Sun | 일 | So | Dom | Dom | Dom | Dim |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-STA-009 | ref | 사용 | AI 번역 | T/L | txt | Mon | 월 | Mo | Seg | Lun | Lun | Lun |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-STA-010 | ref | 사용 | AI 번역 | T/L | txt | Tue | 화 | Di | Ter | Mar | Mar | Mar |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
