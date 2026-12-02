@@ -24,12 +24,12 @@ started: 2026-12-02
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-02 | 요청자 확인 (2026-12-02) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | |
+| 2. 근거 · 분석 | 2026-12-02 | 물을 것 없음 | 정책 수정 범위 없음 · 영향 화면 없음 · 질문 대기 Q1 · Q2 · 변경 확인 C1 ~ C9 |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 처음부터 (1단계 마침 점검 통과 2026-12-02)
+이어서 작업할 곳: 3단계 · 처음부터 (2단계 마침 점검 통과 2026-12-02, 물을 것 없음)
 
 ## 요청
 
@@ -73,10 +73,10 @@ started: 2026-12-02
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: #9 Instrument Status · #10 Instrument Info에서 값이 0인 칸을 화면은 `-`로 보임 - 디스크립션에 0일 때 표기가 없음 | TI-ADS #9 · #10 | 3단계 | |
-| 2 | 1. 기능 정의가 안 된 요소: 장비 카드의 순서(Index 순인지)가 디스크립션에 없음 | TI-ADS #1 · 장비 카드 | 3단계 | |
-| 3 | 2. Alert · Confirm 보완 필요 지점: 이름을 바꾼 뒤 [Cancel]을 누르면 묻지 않고 닫힘("변경사항 저장되지 않음") - 다시 묻는 Confirm이 디스크립션에 없음 | TI-ADS-P #2 | 2단계 (Alert 카탈로그 · 정책 대조) | |
-| 4 | 1. 기능 정의가 안 된 요소: #11 [전체화면 보기]의 전체 화면 모양(「하단 이미지 참조」)이 asis 화면 MD에 없음. 요청자가 asis 페이지에 이미지를 갖다 둠(UI 확정 뒤 UX 미반영분, 요청자 확인 5) - 3단계에서 그 이미지를 읽고 전체 화면 모드와 우측 상단 [X] 닫기 버튼을 보이는 케이스 하나를 만듦 (근거: 요청자) | TI-ADS #11 | 3단계 (케이스) | |
+| 1 | 1. 기능 정의가 안 된 요소: #9 Instrument Status · #10 Instrument Info에서 값이 0인 칸을 화면은 `-`로 보임 - 디스크립션에 0일 때 표기가 없음 | TI-ADS #9 · #10 | 3단계 | 3단계로 |
+| 2 | 1. 기능 정의가 안 된 요소: 장비 카드의 순서(Index 순인지)가 디스크립션에 없음 | TI-ADS #1 · 장비 카드 | 3단계 | 3단계로 |
+| 3 | 2. Alert · Confirm 보완 필요 지점: 이름을 바꾼 뒤 [Cancel]을 누르면 묻지 않고 닫힘("변경사항 저장되지 않음") - 다시 묻는 Confirm이 디스크립션에 없음 | TI-ADS-P #2 | 2단계 (Alert 카탈로그 · 정책 대조) | Q1 |
+| 4 | 1. 기능 정의가 안 된 요소: #11 [전체화면 보기]의 전체 화면 모양(「하단 이미지 참조」)이 asis 화면 MD에 없음. 요청자가 asis 페이지에 이미지를 갖다 둠(UI 확정 뒤 UX 미반영분, 요청자 확인 5) - 3단계에서 그 이미지를 읽고 전체 화면 모드와 우측 상단 [X] 닫기 버튼을 보이는 케이스 하나를 만듦 (근거: 요청자) | TI-ADS #11 | 3단계 (케이스) | 3단계로 (케이스, 근거: 요청자) |
 
 - Module · Unit 이름 대조(케이스 3 순서 6): TI-ADS #10 Instrument Info의 Module 이름 8개(Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR) 모두 `glossary/modules.csv`에 있음
 
@@ -169,11 +169,22 @@ started: 2026-12-02
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | 이름을 고친 뒤 [Cancel]을 누를 때 다시 묻는 Confirm (기존: 묻지 않고 닫힘, 변경사항 저장 안 됨 / Alert 카탈로그에 팝업용 Confirm 없음 - Confirm_007 · 016은 메뉴 이탈용) 먼저 그림: 기존 | Edit Display Name Popup (TI-ADS-P) #2 | | 단독 | |
+| Q2 | 0번 User Type (권한 표 `permission-matrix.csv`에 Dashboard(All) 줄 없음. 기존 화면 Service · Admin · User, TI-ADS-P 이름 바꾸기는 1단계 Q8 답으로 기존 그대로) 먼저 그림: 기존 | Dashboard(All) (TI-ADS) #0 · Edit Display Name Popup (TI-ADS-P) #0 | | 단독 | |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | #0 「최대 3개 장비까지 보여지는 구조이며」(끊긴 문장) | #0에 「CURECA를 2대 이상 설치한 고객에게만 보이는 메뉴. 설치한 CURECA(최대 3대)를 장비 카드로 나란히 보여 줌」 (POL-COM-005, 반영 대기 TI-ADS-R01) | | TI-ADS #0 | POL-COM-005 정의 · 규칙 1 · 2, 1단계 Q9 | 단독 | - | |
+| C2 | GNB `CURECA(1)`, 세 번째 장비 카드 `CURECA #3` | `CURECA (1)` · `CURECA (3)`, 디스크립션 #1 "CURECA (Index)" 그대로 (반영 대기 TI-ADS-R02) | CURECA(1) → CURECA (1) · CURECA #3 → CURECA (3) | TI-ADS GNB · #1 · 장비 카드 | POL-COM-005 정의, 1단계 Q4 | 단독 | - | |
+| C3 | Test Status `Not tested` | `Not Tested` (반영 대기 TI-ADS-R03) | Not tested → Not Tested | TI-ADS #6 | `status-values.csv`, 1단계 Q5 | 단독 | - | |
+| C4 | #9 「지정된 4개의 상태값만 표시」 | 「장비 모듈 상태 Ready · Running · Paused · Error 4개만 표시」 (반영 대기 TI-ADS-R04) | | TI-ADS #9 | POL-EQP-001, 1단계 Q6 | 단독 | - | |
+| C5 | #10 「사용 여부가 '사용' 상태인 Module」 | 「Enabled인 Module」 (반영 대기 TI-ADS-R05) | | TI-ADS #10 | POL-EQP-009, 1단계 Q7 | 단독 | - | |
+| C6 | 화면 정보 화면 이름 `Edit Display Nam Popup` | `Edit Display Name Popup` (반영 대기 TI-ADS-P-R01) | | TI-ADS-P 화면 정보 | 오타, 1단계 Q1 | 단독 | - | |
+| C7 | 안내 문구 `Change how this instruments appears on your dashboard.` | `this instrument` (반영 대기 TI-ADS-P-R02) | Change how this instruments appears on your dashboard. → Change how this instrument appears on your dashboard. | TI-ADS-P 안내 문구 | 영어 문법, 1단계 Q2 | 단독 | - | |
+| C8 | #1 값이 있는데 글자 수 `0 / 30` | `26 / 30` (입력값 「CURECA 1, Main building 2F」 26자, 반영 대기 TI-ADS-P-R03) | | TI-ADS-P #1 | COMM-5-t 글자 수 제한 표기, 1단계 Q3 | 단독 | - | |
+| C9 | #1 「최대 30자까지 입력 가능」만 있음 | #1에 「최대 30자. 비우고 저장하면 Display Name을 지우고 CURECA (Index)로 보임」, 바꿀 수 있는 User Type은 기존 그대로 (반영 대기 TI-ADS-P-R04) | | TI-ADS-P #1 | POL-COM-005 정의, COMM-5-t, 1단계 Q8 | 단독 | O | |
 
 ## 검토 질의
 
