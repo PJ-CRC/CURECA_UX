@@ -310,6 +310,16 @@ started: 2026-12-01
 - 기존 원본 Extraction Protocol Setting(V · L)에 상위 Protocol 정보가 Operation Conditions 오른쪽 위에 한 번 더 있음 — 같은 번호(1)로 보고 화면 예시 글자에 적음
 - 0번 화면 정의는 원본에 없어 POL-TST-006 정의 · 권한 · 모드 표로 씀 (C18)
 - TI-STN-03-01-02-01-M #3 "검체 배치롤 엑셀 파일 참고"는 기존 원문대로 두고 Q5로 물음
+- 그리기 (2026-12-01 ~ 12-02): 서브에이전트로 나눠 그림. 앞 세션 서브에이전트가 남긴 결과가 끊겨 사라져, 그린 화면을 읽어 "컴포넌트 없이 그린 요소" 표를 다시 만듦 (2026-12-02)
+- 목록 행 높이: 기존 원본 60 · 68 → Common UX Table/Cell 높이 48 (공통 3-2 높이는 건드리지 않음). 같은 줄에서 따온 칸(상세 이동 · 선택 · 뱃지 칸)도 48로 맞춤. 표 · Popup 높이가 그만큼 줄어 Popup 안 스크롤 막대가 없어진 곳(TI-STN-03-02-01 · Protocol Details 바깥 막대)은 공통 3-9(Popup은 내용을 모두 보여 줌)로 둠
+- LI-STN-03-01 · LI-STN-03-02 목록의 원본 Copy 열 자리(L-IOS에는 Copy 없음)는 머리 · 칸 모두 빈 Table/Header Cell · Table/Cell로 둠 (원본 열 자리 그대로, 2026-12-02 빈 틀을 Table/Cell로 바꿈)
+- TI-STN-03-02-02-V · LI-STN-03-02-02 원본의 둘째 상위 Protocol 정보 줄(Operation Conditions 오른쪽 위, 3543:539202 · 3543:541177)은 원본에서 콘텐츠 틀에 가려 보이지 않아 그리지 않음 (화면 예시 글자 1 "오른쪽 위에도 같은 값"은 원본 레이어 기준 — 4단계에서 화면 MD 정리)
+- TI-STN-03-01-01 Case 1 원본 조각: "Items 3"인데 행은 2개 — 기존 원본 그대로 옮김. [Save]는 디스크립션 Default 비활성이나 원본 화면은 활성 모양 — 원본 그대로 (TI-STN-03-02-01도 같음)
+- TI-STN-03-01-01 · TI-STN-03-02-01 Case 조각의 [Delete]는 Popup 안 Square Size L (공통 3-9), 원본 S
+- TI-STN-03-01-02-01-M Case 2 · 3 조각은 tobe 기획 프레임 Process Setting을 복제해 3행만 남김 (원본 조각 머리에 없던 [Reset] · Default | Enhanced가 보임, 버튼 상태는 원본대로). TI-STN-03-02-02-M Case 1-2 Plate 행은 tobe Plate 1 행을 복제해 이름만 `Plate N`
+- TI-STN-03-02-02-M Case 1-2 조각의 번호 표시 1 · 2 · 3은 원본 조각에 있던 그대로 옮김(케이스 안 ① · ② · ③ 정의를 가리킴)
+- L-IOS LNB(`Navigation/LNB` 열린 메뉴 = Setting) 하위 메뉴에 Protocol Setting이 없고 `Sub menu`가 선택돼 있음 (IA L-IOS Setting Lv.2에는 Protocol Setting 있음). 공통 3-2대로면 Common UX 변형을 고쳐야 하나 Common UX 페이지는 이 요청에서 보기 전용이라 고치지 않음 → 요청자 확인 21
+- 기계 검사에서 고친 것 (2026-12-02): TI-STN-03-02-02-M Plate 이름 글 상자(폭 14 ~ 31, 줄바꿈)를 글에 맞춤 · Plate 5 Name `N/A` → `Not Used`(화면 예시 글자 1) · Action Dropdown 110 → 120(`Not Used` 말줄임), Operation Conditions 1 · 2열 글 칸을 Table/Cell로(행 68 → 48), TI/LI-STN-03-01-02 기획 프레임 높이 1026 → 1031(LNB 1031), 섹션 TI-STN-03-01-02-01-V · LI-STN-03-01-02-01 높이 1280(아래 여백 100), L-IOS 줄을 T-IOS 가장 긴 섹션 아래 2000px로 옮김, 메뉴 보드 · 차수 보드 높이 11369, TI-STN-03-02-02-M/Case 번호 3을 「Action」 글 왼쪽으로
 
 ## 질문 대기
 
