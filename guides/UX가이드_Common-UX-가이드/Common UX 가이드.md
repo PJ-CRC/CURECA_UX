@@ -745,7 +745,7 @@ Common UX 페이지의 **P-Components (PC)**(`1801:15821`, 「CURECA Common UX P
 | Read Only | 값 확인만, 변경 불가 |
 | Disabled | 선택 불가 |
 
-- 크기(높이): L 48px · M 38px. 라벨은 필드 왼쪽(Default), 필요 시 위.
+- 크기 · 라벨 위치는 Box Input(5-t)과 같다.
 
 **Type 1 · Basic Dropdown** — 옵션 하나를 고른다. 목록은 5개 높이까지, 넘치면 스크롤. 값이 필드보다 길면 말줄임(…).
 
