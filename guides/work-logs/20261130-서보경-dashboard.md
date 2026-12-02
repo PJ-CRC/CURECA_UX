@@ -374,6 +374,9 @@ started: 2026-11-30
 | Initialization in Progress | alt-txt | Initialisierung läuft | Inicialização em Andamento | Inicialización en Curso | Inizializzazione in Corso | Initialisation en cours | AI 번역 (LID-DAS-010 삭제 줄 번역) | PT |
 | Please wait while the system is being initialized. | alt-txt | Bitte warten, während das System initialisiert wird. | Aguarde enquanto o sistema é inicializado. | Espere mientras se inicializa el sistema. | Attendere durante l'inizializzazione del sistema. | Veuillez patienter pendant l'initialisation du système. | AI 번역 (LID-DAS-011 삭제 줄 번역) | FR |
 | Run(Test) Is Being Stopped | alt-txt | Run(Test) wird gestoppt | Run(Test) está sendo interrompido | Run(Prueba) se está deteniendo | Run(Test) in fase di arresto | Le Run (Test) est en cours d'arrêt | AI 번역 (LID-DAS-012 삭제 줄 번역) | FR |
+| Elapsed Time | txt | Verstrichene Zeit | Tempo Decorrido | Tiempo Transcurrido | Tempo Trascorso | Temps écoulé | AI 번역 (LID-DAS-003 삭제 줄 번역) | ES |
+| Estimated Total Time | txt | Geschätzte Gesamtzeit | Tempo Total Estimado | Tiempo Total Estimado | Tempo Totale Stimato | Temps total estimé | AI 번역 (LID-DAS-004 삭제 줄 번역) | ES |
+| hr | txt | - | - | - | - | - | AI 번역 | - |
 | System is stopping. Please wait. | alt-txt | System wird gestoppt. Bitte warten. | O sistema está a parar. Aguarde. | El sistema se está deteniendo. Espere. | Il sistema si sta arrestando. Attendere. | Le système est en cours d'arrêt. Veuillez patienter. | AI 번역 (LID-DAS-013 삭제 줄 번역) | FR |
 
 ## 요청자 확인
