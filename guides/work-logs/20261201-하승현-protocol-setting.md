@@ -25,11 +25,11 @@ started: 2026-12-01
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-01 | 요청자 확인 (2026-12-01) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-01 | 요청자 확인 (2026-12-01) | 논의 대상 DS-0027 · DS-0028 · DS-0029 만듦 (모두 논의 중), Q1 ~ Q10 · C1 ~ C9 |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-02 | 기계 검사 통과 (2026-12-02) | 화면 MD 14개 · Figma 섹션 14개 (케이스 프레임 6개), Confirm_036, 사용자 확인 목록 질문 대기 10 · 변경 확인 13 |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 자리 잡음 (CID 14개, 섹션 4442:10 ~ 4442:23, 아래 "설계" 화면별 작업 아래 줄), 2026-12-01 처음 나눠 그리던 세션이 끊겨 섹션 14개가 모두 비어 있음을 확인(13:10경), 두 번째 세션(서브에이전트 4개)도 끊겨 섹션 14개가 다시 모두 비어 있음을 확인(2026-12-02), 세 번째 세션에서 서브에이전트 4개로 나눠 그리다 사용 한도로 끊김 → 2026-12-02 14:35 확인: 섹션 11개 그려짐(기획 프레임 · 케이스 프레임 · 사용자 확인 목록), 빈 섹션 TI-STN-03-01-01 · TI-STN-03-01-02 · LI-STN-03-01-02, 케이스 프레임 없음 TI-STN-03-01-02-01-M(Case 1 ~ 3) · TI-STN-03-02-02-M(Case 1 · 2). 네 번째 세션에서 서브에이전트 3개(E TI-STN-03-01-01, F TI/LI-STN-03-01-02, G 위 두 케이스 프레임)로 그리는 중 — 끊겼으면 각 섹션에 그려진 것을 보고 빈 섹션부터 T · L 한 쌍씩 그릴 차례 (다시 읽을 곳: 3단계 `flow/3-design.md` 절차 2 · 공통 3 · 공통 4 · 공통 5 · 하지 않는 것 · 마침 점검, `flow/3-design-case3.md` 흐름 3-4 · 공통 규칙에서 케이스 3만 다른 것 · 마침 점검 (케이스 3), `reference-rules/description.md` 5절 · 7절 / 작업 기록 "설계" 화면별 작업 · "질문 대기" · "변경 확인" · "뒤 단계용 확인 항목(claude)")
+이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록을 보여 줌 (2026-12-02, Workbench 「보류」로 질문 대기 Q1 ~ Q10 · 변경 확인 C1 ~ C11 · C22 · C23 · 요청자 확인 21을 물음), 답 받으면 절차 1 순서 3부터 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 공통 · 절차 1 · 「하지 않는 것」 · 마침 점검, `reference-rules/description.md` 5절 「해결 시 처리」 / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인" · "설계" 화면별 작업)
 
 ## 요청
 
@@ -256,15 +256,15 @@ started: 2026-12-01
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| Pre-Treatment Protocol (TI-STN-03-01 / LI-STN-03-01) | 3 | 1 | | | |
-| Pre-Treatment Protocol Modify (TI-STN-03-01-01 / 짝 없음) | 3 | 1 | | | |
-| Pre-Treatment Protocol Setting (TI-STN-03-01-02 / LI-STN-03-01-02) | 3 | 1 | | | |
-| Protocol Details (View) (TI-STN-03-01-02-01-V / LI-STN-03-01-02-01) | 3 | 1 | | | |
-| Protocol Details (Modify) (TI-STN-03-01-02-01-M / 짝 없음) | 3 | 1 | | | |
-| Extraction Protocol (TI-STN-03-02 / LI-STN-03-02) | 3 | 1 | | | |
-| Extraction Protocol Modify (TI-STN-03-02-01 / 짝 없음) | 3 | 1 | | | |
-| Extraction Protocol Setting (View) (TI-STN-03-02-02-V / LI-STN-03-02-02) | 3 | 1 | | | |
-| Extraction Protocol Setting (Modify) (TI-STN-03-02-02-M / 짝 없음) | 3 | 1 | | | |
+| Pre-Treatment Protocol (TI-STN-03-01 / LI-STN-03-01) | 3 | 1 | [4442:10](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-10) · [4442:19](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-19) | [4673:6726](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4673-6726) · [4675:26493](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-26493) | Case [4675:24916](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-24916) · [4675:26658](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-26658) |
+| Pre-Treatment Protocol Modify (TI-STN-03-01-01 / 짝 없음) | 3 | 1 | [4442:11](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-11) | [4754:7202](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4754-7202) | Case [4754:6581](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4754-6581) |
+| Pre-Treatment Protocol Setting (TI-STN-03-01-02 / LI-STN-03-01-02) | 3 | 1 | [4442:12](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-12) · [4442:20](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-20) | [4754:6709](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4754-6709) · [4755:7502](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4755-7502) | - |
+| Protocol Details (View) (TI-STN-03-01-02-01-V / LI-STN-03-01-02-01) | 3 | 1 | [4442:13](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-13) · [4442:21](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-21) | [4675:16018](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-16018) · [4675:24605](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-24605) | - |
+| Protocol Details (Modify) (TI-STN-03-01-02-01-M / 짝 없음) | 3 | 1 | [4442:14](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-14) | [4675:27481](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-27481) | Case [4754:5282](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4754-5282) |
+| Extraction Protocol (TI-STN-03-02 / LI-STN-03-02) | 3 | 1 | [4442:15](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-15) · [4442:22](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-22) | [4673:6200](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4673-6200) · [4675:23337](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-23337) | Case [4675:16677](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-16677) · [4675:23506](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-23506) |
+| Extraction Protocol Modify (TI-STN-03-02-01 / 짝 없음) | 3 | 1 | [4442:16](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-16) | [4675:29261](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-29261) | - |
+| Extraction Protocol Setting (View) (TI-STN-03-02-02-V / LI-STN-03-02-02) | 3 | 1 | [4442:17](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-17) · [4442:23](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-23) | [4675:2176](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-2176) · [4675:25356](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-25356) | - |
+| Extraction Protocol Setting (Modify) (TI-STN-03-02-02-M / 짝 없음) | 3 | 1 | [4442:18](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-18) | [4675:27849](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-27849) | Case [4754:7462](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4754-7462) |
 
 - 화면 MD 14개를 `screens/tobe/setting/`에 새로 씀 (2026-12-01, 흐름 2). Figma는 아직 그리지 않음 (그리기 전 새 세션)
 - 자리 잡음 (2026-12-01, 새 세션): 시스템 구분 T `4442:2` 「T-IOS - 2.1」 · L `4442:6` 「L-IOS - 2.1」, 기획 진행 표시 T `4442:4` · L `4442:8` 「✅ SB-Update : 2026.05.08 (검토 완료)」(asis `3543:540810` · `3543:541887` 「컨펌 완료」에서 옮김), 메뉴 보드 `4442:24` 「Protocol Setting」(asis 보드) · 차수 보드 `4442:26` 「2.1 2차」. 섹션: TI-STN-03-01 `4442:10` · TI-STN-03-01-01 `4442:11` · TI-STN-03-01-02 `4442:12` · TI-STN-03-01-02-01-V `4442:13` · TI-STN-03-01-02-01-M `4442:14` · TI-STN-03-02 `4442:15` · TI-STN-03-02-01 `4442:16` · TI-STN-03-02-02-V `4442:17` · TI-STN-03-02-02-M `4442:18` / LI-STN-03-01 `4442:19` · LI-STN-03-01-02 `4442:20` · LI-STN-03-01-02-01 `4442:21` · LI-STN-03-02 `4442:22` · LI-STN-03-02-02 `4442:23` (L은 짝 T 아래, 짝 없는 자리는 비움). 섹션 높이는 임시, 다 그린 뒤 맞춤
@@ -272,6 +272,32 @@ started: 2026-12-01
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (사각형, 데이터 없는 틀) | 화면 바탕 | TI/LI-STN-03-01 · TI/LI-STN-03-01-02 · TI/LI-STN-03-02 · TI-STN-03-02-02-V · M · LI-STN-03-02-02 | 기존 화면에서 따옴 | 1701×988 (상세 978), 모서리 0, `#E9EDF4` (TI-STN-03-02-02-M은 Text Input 높이로 1071) | 4673:6887 |
+| 화면 제목 · 팝업 제목 · 섹션 제목 글 (글자, Common UX에 없음 (화면 제목 글자)) | 화면 · 영역 이름 | 모든 화면 | 기존 화면에서 따옴 | 글 1 (Inter Bold 24 / 섹션 제목 줄 1559×39 글 3) | 4673:6888 |
+| 검색 영역 바탕 (틀, 데이터 없는 틀) | 조회 조건 틀 | TI/LI-STN-03-01 · 03-02 #2, Case 1 조각 | 기존 화면에서 따옴 | 1639×68, 모서리 0, 안은 Common UX 입력 2 · 버튼 | 4673:6894 |
+| Items 줄 (틀 + 글, Common UX에 없음 (COMM-5-g Items 글자 컴포넌트 없음)) | 항목 개수 · [Delete] 자리 | TI/LI-STN-03-01 · 03-02 #3, TI-STN-03-01-01 · TI-STN-03-02-01 #1, TI/LI-STN-03-01-02 #6, Case 조각 | 기존 화면에서 따옴 | 1639×56 (Popup 1520×56 선 1), 글 2 + Square 1 | 4673:6924 · 4754:7213 · 4754:6907 |
+| 목록 영역 바탕 (틀, 데이터 없는 틀) | 목록 · Pagination 틀 | TI/LI 목록 화면 · TI/LI-STN-03-01-02 | 기존 화면에서 따옴 | 1639×710 (03-02는 700, 03-01-02는 774), 흰색, 표 1 + Pagination 1 | 4673:6951 · 4754:6911 |
+| Protocol Name 칸 (칸, Table/Cell은 글자만 — SG protocol 뱃지 · Text Input/Inline) | 이름 + SG 뱃지 / 이름 수정 | TI/LI-STN-03-01 · 03-02 목록 1행, TI-STN-03-01-01 · TI-STN-03-02-01 #3 · #3-1, Case 조각 | 기존 화면에서 따옴 | 374×60, Title(Size=13 Body) 1 + Square Text Badge(Lined) 1 (행 높이는 Table/Cell 48에 맞춤) | 4673:7182 · 4754:7279 |
+| Usage 칸 (칸, Table/Cell은 글자만 — Applied 뱃지 · [Apply] 버튼. Common UX에 없음 (COMM-5-j Type 2는 상태값 — Applied는 `glossary/status-values.csv`에 없음)) | 사용 여부 | 목록 화면 #5-2 · #4-2, Modify #3-2, Case 조각 | 기존 화면에서 따옴 | 250×60 (Popup 355), Square Text Badge(Black) 1 | 4673:7185 · 4754:7303 |
+| Copy 칸 (칸, Table/Cell은 글자만 — Copy 아이콘) | 복사 | TI-STN-03-01 · TI-STN-03-02 #5-5, TI-STN-03-01 Case 3 | 기존 화면에서 따옴 | 336×60, File&Folder/Copy_Outlined 1 | 4673:7191 |
+| 상세 이동 칸 (칸, Table/Cell은 글자만 — 화살표 아이콘) | 상세 화면 이동 | TI/LI 목록 · TI/LI-STN-03-01-02 #5, Case 조각 | 기존 화면에서 따옴 | Table(Type=Icon) 80×60 (03-01-02 63×68) > Icon KB-A-right 16 | 4673:7194 · 4754:6912 안 |
+| 선택 칸 (칸, Table/Cell은 글자만 — Square Checkbox) | 행 선택 | TI-STN-03-01-01 · TI-STN-03-02-01 #2 · #3 | 기존 화면에서 따옴 | 80×60, Square Checkbox 1 | 4675:29288 · 4754:7202 안 |
+| Protocol Type 칸 (칸, Table/Cell은 글자만 — 뱃지. Common UX에 없음 (COMM-5-j Type 2는 상태값 — Standard · Custom은 상태값이 아님)) | Standard / Custom 표시 | TI/LI-STN-03-01-02 #3 | 기존 화면에서 따옴 | Label/Status/Square (Partially Completed = Standard, Ordered = Custom) 1 | 4754:6912 안 |
+| Surepath Sample Type 칸 (칸, Table/Cell은 글자만 — Enhanced 라벨) | 검체 이름 + Enhanced 라벨 | TI/LI-STN-03-01-02 #2 · #2-1 | 기존 화면에서 따옴 | Title(Size=13 Body) 1 + Label/Default 1 | 4754:7131 |
+| 상위 Protocol 정보 줄 (항목 묶음, Common UX에 없음 (COMM-5-e Card: 가로 항목 3쌍 Variant 없음)) | 상위 Protocol 이름 · 수정자 · 날짜 | TI/LI-STN-03-01-02 #1, TI-STN-03-02-02-V #1 · M #4, LI-STN-03-02-02 #1 | 기존 화면에서 따옴 | 929×68, 3칸 × 2줄, 선 2, Title 6 (+ 숨긴 Square Text Badge 1) | 4754:6881 · 4675:2344 |
+| Dim (사각형, 데이터 없는 틀) | 뒤 화면 가림 | TI-STN-03-01-01 · TI-STN-03-02-01 · TI-STN-03-01-02-01-V · M · LI-STN-03-01-02-01 | 기존 화면에서 따옴 | 검정 0.7 (원본 scrim 1701×1026 → 화면 전체 1920×높이, 공통 3-9 Dim만 깔기) | 4675:16019 |
+| Popup 틀 (틀, Common UX에 없음 (COMM-5-m PC Popup 틀 컴포넌트 없음)) | Popup 판 | 위 Popup 5화면 | 기존 화면에서 따옴 | 1600 폭, 모서리 20, 여백 24/40/40/40, 흰색 (Modify는 행 48로 높이 613) | 4754:7204 · 4675:16020 |
+| 탭 · 닫기 줄 틀 (틀, 데이터 없는 틀) | Common UX Tab/Underline · Interface/Close를 담는 틀 | TI/LI 목록 · Modify | 기존 화면에서 따옴 | Box Tabs 355×48 / Popup 머리 1600×72 (안은 Common UX ①) | 4673:6889 |
+| Sample 정보 카드 (카드, Common UX에 없음 (COMM-5-e Card: 항목명 위 · 값 아래 3쌍 가로 Variant 없음)) | Sample Type · Modified By · Date | TI-STN-03-01-02-01-V #4 · M #1 · LI-STN-03-01-02-01 #2 | 기존 화면에서 따옴 | 728×110, 카드 728×74 모서리 6, 틀 5 · 글 7 | 4675:16024 |
+| Process Guide 목록 (카드 목록, Common UX에 없음 (COMM-5-n Vertical Step은 진행 표시라 해당 없음)) | Process 1 ~ 8 범위 안내 | TI-STN-03-01-02-01-V #5 · M #2 · LI #3 | 기존 화면에서 따옴 | 728×650, 카드 8 (모서리 6), 틀 31 · 글 31 | 4675:16037 |
+| Process Setting 보기 전환 (전환 버튼, Common UX에 없음 — 기존 원본 전환 모양. Tab/Filled Container로 바꿀 여지: Default · Enhanced 두 칸 보기 전환) | Default / Enhanced 보기 전환 | TI-STN-03-01-02-01-V #6 · M #3 | 기존 화면에서 따옴 | 159×30 모서리 4, 칸 2 (68×24 · 83×24), ViewMode 아이콘 2 + 글 2 | 4675:16107 · 4675:27568 |
+| Process Setting 목록 (카드 목록, Common UX에 없음 (No. + 단계 카드)) | Process 5행 설정 | TI-STN-03-01-02-01-V #6 · M #3 · LI #4 | 기존 화면에서 따옴 | 725×566, 5행 (No. 글 + 카드 623 모서리 6), 틀 31 · 글 28 (M은 Radio · Dropdown ①로 카드 97/58/135) | 4675:16114 |
+| 스크롤 막대 · 세로 구분선 (데이터 없는 틀) | 스크롤 · 단 구분 | Popup 본문 3곳 | 기존 화면에서 따옴 | Contents/Scroll Bar 10×509 · Line 739 | 4675:16100 · 4675:16101 |
+| Plate 카드 8개 (카드, Common UX에 없음 (COMM-5-e Card: Plate 칸 + 항목 4개 가로 Variant 없음)) | Plate별 대기 조건 | TI-STN-03-02-02-V #2 · M #1 · LI-STN-03-02-02 #2 | 기존 화면에서 따옴 | 528×77 모서리 6, Plate 칸 60×76 + 항목 110×54 4개 (글 2씩) (M은 Text Input으로 590×88) | 4675:2374 |
+| Operation Conditions 머리 줄 (칸, Table/Header Cell은 높이 36이라 2줄 머리 글(50)을 못 담음) | 표 머리 | TI-STN-03-02-02-V · M · LI-STN-03-02-02 #3 / #2 | 기존 화면에서 따옴 | 1013×50, 118×50 8칸 (M 941×50) | 4675:2496 |
+| Operation Conditions 입력 칸 (칸, Table/Cell은 글자만 — Text Input · Dropdown) | Step 값 입력 | TI-STN-03-02-02-M #2 (3 ~ 8열) | 기존 화면에서 따옴 | 941×68 행 (1 · 2열은 Table/Cell, 행 48로 맞춤 2026-12-02) | 4675:28229 |
+| 순서 이동 화살표 (아이콘, Common UX에 없음 (comm-index에 순서 이동 Type 없음)) | Step 순서 이동 | TI-STN-03-02-02-M #2 | 기존 화면에서 따옴 | Arrow/Chevron Up · Down 24×24 2 | 4675:28217 |
+| 케이스 조각 바탕 · 조각 안 표 (데이터 없는 틀 / 표, 위아래로 합친 칸이 있어 Table/Cell에 담지 못함) | 조각 판 · Process Guide · 필드 정의 표 | 케이스 프레임 6개 | 기존 화면에서 따옴 | 조각 바탕 사각형 1 (`#E9EDF4`), Process Guide 표 957×836 9줄×5칸 글 51 · 필드 정의 표 700 폭 3줄×3칸 · Operation 표 669×456 7줄×4칸 | 4675:24923 · 4754:5290 · 4754:7516 · 4754:7641 |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
@@ -284,6 +310,16 @@ started: 2026-12-01
 - 기존 원본 Extraction Protocol Setting(V · L)에 상위 Protocol 정보가 Operation Conditions 오른쪽 위에 한 번 더 있음 — 같은 번호(1)로 보고 화면 예시 글자에 적음
 - 0번 화면 정의는 원본에 없어 POL-TST-006 정의 · 권한 · 모드 표로 씀 (C18)
 - TI-STN-03-01-02-01-M #3 "검체 배치롤 엑셀 파일 참고"는 기존 원문대로 두고 Q5로 물음
+- 그리기 (2026-12-01 ~ 12-02): 서브에이전트로 나눠 그림. 앞 세션 서브에이전트가 남긴 결과가 끊겨 사라져, 그린 화면을 읽어 "컴포넌트 없이 그린 요소" 표를 다시 만듦 (2026-12-02)
+- 목록 행 높이: 기존 원본 60 · 68 → Common UX Table/Cell 높이 48 (공통 3-2 높이는 건드리지 않음). 같은 줄에서 따온 칸(상세 이동 · 선택 · 뱃지 칸)도 48로 맞춤. 표 · Popup 높이가 그만큼 줄어 Popup 안 스크롤 막대가 없어진 곳(TI-STN-03-02-01 · Protocol Details 바깥 막대)은 공통 3-9(Popup은 내용을 모두 보여 줌)로 둠
+- LI-STN-03-01 · LI-STN-03-02 목록의 원본 Copy 열 자리(L-IOS에는 Copy 없음)는 머리 · 칸 모두 빈 Table/Header Cell · Table/Cell로 둠 (원본 열 자리 그대로, 2026-12-02 빈 틀을 Table/Cell로 바꿈)
+- TI-STN-03-02-02-V · LI-STN-03-02-02 원본의 둘째 상위 Protocol 정보 줄(Operation Conditions 오른쪽 위, 3543:539202 · 3543:541177)은 원본에서 콘텐츠 틀에 가려 보이지 않아 그리지 않음 (화면 예시 글자 1 "오른쪽 위에도 같은 값"은 원본 레이어 기준 — 4단계에서 화면 MD 정리)
+- TI-STN-03-01-01 Case 1 원본 조각: "Items 3"인데 행은 2개 — 기존 원본 그대로 옮김. [Save]는 디스크립션 Default 비활성이나 원본 화면은 활성 모양 — 원본 그대로 (TI-STN-03-02-01도 같음)
+- TI-STN-03-01-01 · TI-STN-03-02-01 Case 조각의 [Delete]는 Popup 안 Square Size L (공통 3-9), 원본 S
+- TI-STN-03-01-02-01-M Case 2 · 3 조각은 tobe 기획 프레임 Process Setting을 복제해 3행만 남김 (원본 조각 머리에 없던 [Reset] · Default | Enhanced가 보임, 버튼 상태는 원본대로). TI-STN-03-02-02-M Case 1-2 Plate 행은 tobe Plate 1 행을 복제해 이름만 `Plate N`
+- TI-STN-03-02-02-M Case 1-2 조각의 번호 표시 1 · 2 · 3은 원본 조각에 있던 그대로 옮김(케이스 안 ① · ② · ③ 정의를 가리킴)
+- L-IOS LNB(`Navigation/LNB` 열린 메뉴 = Setting) 하위 메뉴에 Protocol Setting이 없고 `Sub menu`가 선택돼 있음 (IA L-IOS Setting Lv.2에는 Protocol Setting 있음). 공통 3-2대로면 Common UX 변형을 고쳐야 하나 Common UX 페이지는 이 요청에서 보기 전용이라 고치지 않음 → 요청자 확인 21
+- 기계 검사에서 고친 것 (2026-12-02): TI-STN-03-02-02-M Plate 이름 글 상자(폭 14 ~ 31, 줄바꿈)를 글에 맞춤 · Plate 5 Name `N/A` → `Not Used`(화면 예시 글자 1) · Action Dropdown 110 → 120(`Not Used` 말줄임), Operation Conditions 1 · 2열 글 칸을 Table/Cell로(행 68 → 48), TI/LI-STN-03-01-02 기획 프레임 높이 1026 → 1031(LNB 1031), 섹션 TI-STN-03-01-02-01-V · LI-STN-03-01-02-01 높이 1280(아래 여백 100), L-IOS 줄을 T-IOS 가장 긴 섹션 아래 2000px로 옮김, 메뉴 보드 · 차수 보드 높이 11369, TI-STN-03-02-02-M/Case 번호 3을 「Action」 글 왼쪽으로
 
 ## 질문 대기
 
@@ -356,6 +392,7 @@ started: 2026-12-01
 | 18 | 2026-12-01 | 1단계 · 절차 5 (6, 요청자 확인 6 다시) | TI-STN-03-01 #4 [Edit] · #5-5 [Copy]에 장비 통합 상태 활성화 조건(Not Initialized · Ready만) 더함: 반영 · [Modify]까지(TI-STN-03-01-02-01-V #2 · TI-STN-03-02-02-V #4 · TI-STN-03-02 [Edit] · [Copy]) / TI-STN-03-01만 / 이번엔 안 함 | TI-STN-03-01-R01 | | 반영 · [Modify]까지 (2026-12-01) |
 | 19 | 2026-12-01 | 1단계 · 절차 5 (6, 요청자 확인 7 다시) | 지금(#2 SG 행도 체크박스로 고를 수 있음 · #3-1 SG 이름도 입력 필드)과 안 1(#2 SG 행 체크박스 비활성 · #3-1 SG 이름은 글로) 차이를 보이고 다시 물음: 안 1 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-03-01-01-R02 | | 안 1 (2026-12-01) |
 | 20 | 2026-12-01 | 2단계 · 절차 6 (1) | 정책 수정 범위 3 (DS-0029 사용 중 Protocol 삭제): 안 가 이대로 결정 / 안 나 이대로 결정 / 논의 중으로 둠. 1 · 2(DS-0027 · DS-0028)는 요청자 답(고객 확인)대로 논의 중. 3단계로 넘어갈지 함께 | DS-0029 · TI-STN-03-01-01 · TI-STN-03-02-01 #2 | | 논의 중으로 둠 (2026-12-01) — DS-0029 논의 중, 3단계 질문 대기 Q3 |
+| 21 | 2026-12-02 | 3단계 · 공통 3-2 (예외) | L-IOS LNB(`Navigation/LNB` 열린 메뉴 = Setting) 하위 메뉴가 IA와 다름(Protocol Setting 없음 · `Sub menu`) — Common UX 변형 고침을 Common UX 담당에게 맡길지 | LI-STN-03-01 · LI-STN-03-01-02 · LI-STN-03-01-02-01 · LI-STN-03-02 · LI-STN-03-02-02 LNB | Common UX 변형 그대로 둠 (화면에서 고치지 않음) | |
 
 ## 이 작업의 논의 대상
 

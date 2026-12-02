@@ -4,7 +4,7 @@
   "reqId": "R018",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-02T09:51:53+09:00",
+  "at": "2026-12-02T15:05:43+09:00",
   "from": "2026-12-01T09:49:42+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -16,14 +16,14 @@
   "nodeId": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-538613\n\n위 피그마 링크 참고하여 단계별로 진행해줘.",
   "models": {
-    "claude-opus-5-5": 709,
+    "claude-opus-5-5": 924,
     "<synthetic>": 10
   },
-  "calls": 719,
-  "input": 1403,
-  "cacheWrite": 4583326,
-  "cacheRead": 109953486,
-  "output": 681103,
-  "total": 115219318,
-  "usd": 62.6501
+  "calls": 934,
+  "input": 1820,
+  "cacheWrite": 5589826,
+  "cacheRead": 141564869,
+  "output": 951829,
+  "total": 148108344,
+  "usd": 80.2205
 }
