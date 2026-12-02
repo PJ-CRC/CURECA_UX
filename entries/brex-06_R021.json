@@ -76,11 +76,6 @@
   ],
   "raws": [
     {
-      "at": "2026-12-02T17:54:10+09:00",
-      "text": "R021은 아직 1단계에 있고, Q1 ~ Q11 답을 다시 기다리는 「보류」 상태로 두었습니다.\n\n**받은 답 반영**\n- Q12 「이번엔 안 함」: DS-0032 묶음(LI-INS-01-T-R06 · TI-INS-01-T-R07)은 반영 대기에 「대기」 그대로 둡니다. 작업 기록에도 「이번엔 안 함」으로 적었습니다.\n- Q13 「이대로 진행」: 작업 기록 「요청자 확인」 표에 답을 채웠습니다.\n\n**다시 물은 것 (Q1 ~ Q11)**\n- 답에 UI 확정 글자(Q1 ~ Q11)가 빠져 있었습니다. 규칙대로 추천값으로 정하지 않고 다시 물었습니다.\n- 요청자가 「화면글자도 같이 보여줘」라고 해서 질문마다 화면 글자를 붙였습니다. 화면 위치(예: LI-INS-01-P #2-2 Door 2행 「Door (Left) · Open · Lock」)와 화면에 그려진 글자를 적었습니다.\n- Alert_048은 화면에서 두 문장이 부제 한 줄로 들어가 있어, Q4 · Q5에 그 점을 따로 적었습니다.\n- 다섯 화면의 Figma 링크도 함께 넣었습니다.\n\n**작업 기록 `20261202-최고관리자-instrument-language`**\n- `이어서 작업할 곳:` 줄을 「Q1 ~ Q11 답 기다림」으로 고쳤습니다.\n\nFigma와 반영 대기 목록은 아직 고치지 않았습니다. Q1 ~ Q11 답이 오면 반영 대기 상태를 고치고 1단계 마침 점검을 한 뒤 2단계로 넘어갑니다.",
-      "cut": false
-    },
-    {
       "at": "2026-12-02T17:56:47+09:00",
       "text": "R021은 다시 「보류」로 두었습니다. Q1 ~ Q11은 여전히 답을 기다리고 있습니다.\n\n- **바꾼 것:** 요청자 답(「수정안 | 현재로 구분해서 알려달라」)대로 질문을 표로 다시 올렸습니다. 칸은 「Q | 화면 위치 | 현재 | 수정안 | 고를 것」입니다.\n- **수정안 칸은 비워 두었습니다:** 작업규칙상 언어셋 줄 확인 항목은 Claude가 안을 만들지 않습니다. UI 글자가 지금과 다르면 요청자가 `Q번호: UI 글자`로 적은 글자가 수정안이 됩니다. 수정안을 Claude가 만들어 보이기를 원하면 고를 수 있게 「Claude가 수정안 만들기」 답을 넣었습니다. 이건 작업규칙과 다른 방법이라, 그 답을 고를 때만 합니다.\n- **작업 기록:** `이어서 작업할 곳:` 줄을 고쳤습니다. Figma와 반영 대기 목록은 아직 고치지 않았습니다.",
       "cut": false
@@ -98,6 +93,11 @@
     {
       "at": "2026-12-02T18:05:36+09:00",
       "text": "R021 is back in 「보류」. Only Q3 is still unanswered.\n\n- **Q1 · Q2 (공통 용어로 추가):** recorded in the work log. In 5단계, `Door (Left)` · `Door (Right)` get added as common term rows next to Door (Upper) · (Lower) · (Rear) (LID-COM-TRM-016 ~ 018). The existing rows LID-INS-061 · 062 will then refer to those common rows. The screen text stays the same.\n- **The requester asked 「언어셋 DB에 있다는거야?」:** I answered in the note. Yes, both rows are already in `language-set/db/instruments.md`. They were added on 2026-11-30 in R014's 5단계 from the UX screen text. That's why they are marked 「AI 번역」, have no 법인 검토, and the other language columns are empty.\n- **Q3:** asked again. The requester picked 「UI 글자 적음」 for the Alert_048 title `Please close the door.` but didn't send the text. They can send it as `Q3: 글자`, or choose 「현재 유지」.\n\nI updated the work log's 「요청자 확인」 table and `이어서 작업할 곳:` line. Figma and the pending-changes list are still unchanged. Once Q3 is answered, I update the pending-changes list, do the 1단계 마침 점검, and move to 2단계.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-02T18:11:58+09:00",
+      "text": "R021 has moved through 1단계 to 3단계 and is now in 「보류」 waiting for the 4단계 UX 확정 answer. The only screen text that changed is `Current Temp` → `Current Temp.` on the All Tab screens.\n\n**1단계**\n- Recorded the Q3 answer (현재 유지). All of Q1 ~ Q13 are now answered, and the 1단계 마침 점검 is recorded in the work log.\n- The 5 pending-change items were set to 「작업 중」 in `pending/open.md`.\n- 요건 2 (Alert_048 text) changes no text, so it skips 2 ~ 4단계 and goes straight to 5단계.\n\n**2단계**\n- Filled the 근거 section of the work log. There was nothing to ask: no policy changes and no new terms.\n- Made one change-check row, C1, for `Current Temp` → `Current Temp.`.\n\n**3단계** (All Tab, TI-INS-02-T · LI-INS-02-T)\n- **Screen MDs:** reverted last version's red marks, then changed `Current Temp.` in red in three places: the #5 description line, the 화면 예시 글자 table and the 화면 표기 글자 table. Date is now 2026.12.02 and 작성자 is 최고관리자.\n- **Figma:** made a `-복제본` copy of each frame before editing, changed the Storage table header, and updated the panel line and the panel's screen info.\n  - The copy could not go 200px below the original without overlapping the Case frame. I put it 200px below the Case frame instead and made the section taller. This is noted in the work log; the section height goes back when the copies are deleted at the end of 4단계.\n- The 기획 진행 표시 is now `검토 중` (2026.12.02) on both rows. The 기계 검사 passed, and C1 is recorded as 맞음.\n- LI-INS-01-P, LI-INS-01-T and TI-INS-01-T have no text changes, so I did not touch them. Adding `Door (Left)` · `Door (Right)` as common term rows happens in 5단계.\n\n**Waiting on (asked as a table in the note)**\n- **Q1:** confirm UX 확정 now, or wait for the customer UX review.\n- **Q2:** UI 작업 줄. I recommend 요건 1 `대상` (a screen text changed) and 요건 2 `대상 아님`.\n- **Q3:** Ver for the All Tab screens (currently 2.1.18). I offered 2.1.19 as an option, without recommending it.\n\nThe work log's `이어서 작업할 곳:` line is updated, and Q1 ~ Q3 are recorded as rows 14 ~ 16 in its 「요청자 확인」 table.",
       "cut": false
     }
   ],
