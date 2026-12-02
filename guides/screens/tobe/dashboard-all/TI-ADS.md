@@ -129,9 +129,9 @@ figma:
 | 7 | Inventory Status (세 카드 같음) | Insufficient 3 · Low 3 | 기존 원본 그대로 (`glossary/status-values.csv` 재고 상태) |
 | 8 | Waste Bin/Bottle Status (세 카드 같음) | Full 3 · Almost Full 3 | 기존 원본 그대로 (`glossary/status-values.csv` 폐기함/폐액통 상태) |
 | 9 | Instrument Status Ready · Running · Paused · Error | 카드 1 `- 7 1 1` / 카드 2 `1 3 - -` / 카드 3 `1 3 - -` | 기존 원본 그대로 (`glossary/status-values.csv` 장비 모듈 상태) |
-| 12 | Error · Warning 개수 (세 카드 같음) | Error 0 · Warning 1 | 기존 원본 그대로 |
-| 11 | 전체 화면 (Case 1-1) | 장비 카드 3개 · Today’s Orders 값은 본 화면과 같음 | 기존 원본 그대로 (본 화면 값) |
 | 10 | Instrument Info Module 8개 (Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR) | 카드 1 `1 1 2 3 - 1 1 6` / 카드 2 `1 1 1 1 1 1 1 1` / 카드 3 `1 1 3 2 2 2 1 7` | 기존 원본 그대로, Module 이름은 `glossary/modules.csv` |
+| 11 | 전체 화면 (Case 1-1) | 장비 카드 3개 · Today’s Orders 값은 본 화면과 같음 | 기존 원본 그대로 (본 화면 값) |
+| 12 | Error · Warning 개수 (세 카드 같음) | Error 0 · Warning 1 | 기존 원본 그대로 |
 
 ## 화면 표기 글자
 
