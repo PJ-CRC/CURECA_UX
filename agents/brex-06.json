@@ -1,18 +1,23 @@
 {
-  "reportAt": "2026-12-03T08:31:27+09:00",
+  "reportAt": "2026-12-03T08:32:26+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
   "os": "windows",
   "version": "0.32.57",
   "alive": true,
-  "status": "idle",
-  "msg": "사용 한도가 풀려 요청을 기다리는 중",
-  "statusAt": "2026-12-03T08:31:20+09:00",
+  "status": "figma",
+  "msg": "Figma 연결이 안 되어 있습니다(Figma MCP가 등록되어 있지 않음). 시작 안내 5단계(CLI) 「Claude 로그인 · Figma 연결」 창에서 /mcp → figma → Authenticate를 하세요. 요청은 연결될 때까지 「대기」로 둡니다.",
+  "statusAt": "2026-12-03T08:32:12+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-03T08:31:27+09:00",
+      "kind": "error",
+      "text": "준비 확인: Figma MCP가 등록되어 있지 않음"
+    },
     {
       "at": "2026-12-03T06:12:02+09:00",
       "kind": "limit",
