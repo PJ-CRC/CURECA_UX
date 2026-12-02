@@ -14,7 +14,7 @@ policies: [POL-COM-004]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15866
 ---
 # TI-INF-02-P Installation Information Popup
 
