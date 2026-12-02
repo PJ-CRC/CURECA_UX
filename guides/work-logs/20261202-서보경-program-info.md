@@ -178,13 +178,25 @@ started: 2026-12-02
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| Program Info (TI-INF · LI-INF) | 3 | 1 | | | 케이스 없음 |
-| Release Notes Popup (TI-INF-01-P · LI-INF-01-P) | 3 | 1 | | | 케이스 없음 |
-| Installation Information Popup (TI-INF-02-P · LI-INF-02-P) | 3 | 1 | | | 케이스 없음 |
+| Program Info (TI-INF · LI-INF) | 3 | 1 | [TI-INF](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15864) · [LI-INF](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15871) | [TI-INF](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15878) · [LI-INF](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4790-1240) | 케이스 없음 |
+| Release Notes Popup (TI-INF-01-P · LI-INF-01-P) | 3 | 1 | [TI-INF-01-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15865) · [LI-INF-01-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15872) | [TI-INF-01-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4791-670) · [LI-INF-01-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4791-1092) | 케이스 없음 |
+| Installation Information Popup (TI-INF-02-P · LI-INF-02-P) | 3 | 1 | [TI-INF-02-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15866) · [LI-INF-02-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15873) | [TI-INF-02-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4791-720) · [LI-INF-02-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4791-1209) | 케이스 없음 |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (사각형) | 화면 콘텐츠 영역 바탕 - 데이터 없는 틀 | TI-INF · LI-INF (번호 없음) | 기존 화면에서 따옴 | 1701×983, 모서리 0, 도형 1 · 글자 0 · 인스턴스 0 (TI-INF `3543:499850`) | [TI-INF](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15879) |
+| 화면 제목 Information (글자) | 화면 제목 - Common UX에 없음 (화면 제목 그냥 글자, comm-index에 Type 없음) | TI-INF · LI-INF (번호 없음) | 기존 화면에서 따옴 | 글자 1 (`Information`), 160×39 (`3543:499851`) | [TI-INF](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15880) |
+| 로고 영역 바탕 (사각형) | 로고 · 버전 · 소개 글을 놓는 흰 바탕 - 데이터 없는 틀 | TI-INF · LI-INF #1 ~ #5 | 기존 화면에서 따옴 | 697×697, 모서리 0, 도형 1 (`3543:499852`) | [TI-INF](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15881) |
+| CURECA 로고 (벡터 그룹) | CURECA 로고 · TIOS / LIOS 표시 - Common UX에 없음 (로고 그림, comm-index에 Type 없음) | TI-INF · LI-INF #1 | 기존 화면에서 따옴 | 296×76 그룹, 벡터 그룹 2 + 표시 틀 1(54×24, 글자 1 `TIOS` / `LIOS`), 인스턴스 0 (T `3543:499855`, L는 LI-INF 원본 로고 그룹) | [TI-INF](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15882) |
+| 버전 글 (글자) | 설치된 버전 표기 - Common UX에 없음 (글자) | TI-INF · LI-INF #2 | 기존 화면에서 따옴 | 글자 1 (`V1.01.005`), 123×23 (`3543:499853`) | [TI-INF](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15899) |
+| Program Purpose 제목 · 부제 · 본문 (글자 3) | 프로그램 소개 글 - Common UX에 없음 (글자) | TI-INF · LI-INF #5 | 기존 화면에서 따옴 | 글자 3 (제목 420×23 · 부제 그룹 536×22 · 본문 556×176), 인스턴스 0 (`3543:499877` · `3543:499879` · `3543:499878`) | [TI-INF](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15900) |
+| Dim (프레임 + 사각형) | Popup 뒤 화면을 가림 - 데이터 없는 틀 | TI-INF-01-P · LI-INF-01-P · TI-INF-02-P · LI-INF-02-P (번호 없음) | 기존 화면에서 따옴 | 1920×1031 프레임(#171717 20%) + scrim 사각형 1, 글자 0 (`3543:499759` · `3543:499784`) | [TI-INF-01-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4791-670) |
+| Popup 틀 (프레임) | Popup 바탕 · 테두리 - COMM-5-m(1/4) 팝업 틀은 PC 컴포넌트 없음(데이터 없는 틀). 안의 닫기 X · [OK]는 Common UX(Interface/Close · Square Filled L)로 바꿔 넣음 | TI-INF-01-P · LI-INF-01-P (651×774), TI-INF-02-P · LI-INF-02-P (498×329) | 기존 화면에서 따옴 | 흰 바탕 · 테두리 #D6DBE1 1, 모서리 0. 01-P: 제목 줄 1(제목 + Interface/Close) · 스크롤 막대 1 · Square 1 · 번호 2 / 02-P: 제목 줄 1 · 항목 줄 4 · Square 1 · 번호 4 (`3543:499761` · `3543:499786`) | [TI-INF-02-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4791-723) |
+| Popup 제목 (Popup/Popup Middle Text 떼어 낸 프레임 · 글자) | Popup 제목 - Common UX에 없음 (Popup 제목 글자, 원본 컴포넌트가 Common UX에 없어 떼어 냄 - components.md 2026-12-01 요청자 결정과 같게) | 4개 Popup 화면 제목 | 기존 화면에서 따옴 | 542×28(01-P) · 384×28(02-P) 프레임, 글자 1 (`Release Notes` / `Installation information`), Inter 28 | [TI-INF-01-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4791-673) |
+| 스크롤 막대 (프레임) | 내용 영역 스크롤 표시 - 데이터 없는 틀 (COMM-5-o는 컴포넌트 없음) | TI-INF-01-P · LI-INF-01-P #2 | 기존 화면에서 따옴 | 7×188, 모서리 4, #A2ADC1 · 테두리 흰색 1 (`3543:499765`) | [TI-INF-01-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4791-673) |
+| Release Notes 버전별 내용 (글자) | 버전별 변경 내역 - Common UX에 없음 (글머리 글 목록, comm-index 「정보를 보여 줌」에 맞는 Type 없음) | TI-INF-01-P · LI-INF-01-P #1 | 기존 화면에서 따옴 | 글자 1, 572×567, Inter 15, 버전 5개 글머리 (`3543:499779`, 원본은 Popup 밖 같은 자리 → Popup 안으로 옮겨 넣음) | [TI-INF-01-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4791-673) |
+| 설치 정보 줄 (프레임 4줄 × 2칸) | 항목명 · 값 줄 - Card/List로 바꿀 여지: 항목명 · 값 2열 줄. List Card(COMM-5-e Type 1)는 카드 제목 칸이 늘 보여(Title 끌 수 없음) 제목 없는 Popup 안 줄 4개를 그대로 담지 못함 | TI-INF-02-P · LI-INF-02-P #1 ~ #4 | 기존 화면에서 따옴 | 346×120, 줄 4 × 칸 2, 글자 8, 인스턴스 0 (`3543:499790`) | [TI-INF-02-P](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4791-723) |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
