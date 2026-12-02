@@ -247,7 +247,9 @@ started: 2026-12-01
 | 12 | 2026-12-01 | 1단계 · 절차 5 (질문 7 다시) | 요건 목록 · 흐름대로 진행하고 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 (2026-12-01) |
 | 13 | 2026-12-01 | 2단계 · 절차 6 (예외) | 요청자 답(요청자 확인 9: Completed 등은 검체 상태값, 배치 완료는 End Date/Time으로 판단)이 POL-SMP-004 정의 · `glossary/status-values.csv` "검사 배치 완료 상태"(분류 Batch, 씨젠 상태 정보 261119)와 다름 - 정책 · 기준데이터를 고칠지 | POL-SMP-004 정의 · 규칙 4, `glossary/status-values.csv` | Test Status 화면은 규칙 4대로 배치 완료 상태를 넣지 않고 End Date/Time으로 끝남을 보임 (어느 답이든 같음) | 그대로 둠 (추천대로, 2026-12-01) |
 | 14 | 2026-12-01 | 2단계 · 절차 6 (단계 전환) | 3단계(화면 설계)로 넘어갈지 | 요건 1 | | 넘어감 (추천대로, 2026-12-01) |
-| 15 | 2026-12-02 | 4단계 · 절차 1 (예외, 이어 가기 순서 6) | basis_start 뒤 바뀐 `policy/equipment-states.md`(DS-0026: Stopping 완료 때 Ready가 아닌 Module이 있으면 Error, Paused에서 Stop 가능)를 이번 작업에 넣을지 (추천: 넣지 않음 - #1이 Ready · Error 표시를 이미 다루고 Q1 안의 Stopping 표시는 바뀌지 않음). POL-SMP-009 변경(DS-0033, Dashboard Orders)은 Test Status 진행률과 상관없어 해당 없음 | TI-TMG-02 · LI-TMG-02 #1 | 화면 그대로 | |
+| 15 | 2026-12-02 | 4단계 · 절차 1 (예외, 이어 가기 순서 6) | basis_start 뒤 바뀐 `policy/equipment-states.md`(DS-0026: Stopping 완료 때 Ready가 아닌 Module이 있으면 Error, Paused에서 Stop 가능)를 이번 작업에 넣을지 (추천: 넣지 않음 - #1이 Ready · Error 표시를 이미 다루고 Q1 안의 Stopping 표시는 바뀌지 않음). POL-SMP-009 변경(DS-0033, Dashboard Orders)은 Test Status 진행률과 상관없어 해당 없음 | TI-TMG-02 · LI-TMG-02 #1 | 화면 그대로 | 넣지 않음 (2026-12-02, 정다예) |
+| 16 | 2026-12-02 | 4단계 · 절차 4 (예외, UX 확정 질문과 함께 미리 물음) | 비슷한 글자를 같은 글자로 볼지: `Elapsed Time` ↔ `Elapsed` (LID-TMG-026), `Estimated Total Time` ↔ `Estimated Total` (LID-TMG-027), `hr` · `min` ↔ `00h 00m` (LID-TMG-028). 추천 다른 글자 (Q2 답 기존대로) | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | 언어셋 정리 전이라 둔 것 없음 | |
+| 17 | 2026-12-02 | 4단계 · 절차 4 (예외, UX 확정 질문과 함께 미리 물음) | #1 장비 통합 상태 `Running`이 같은 글자인데 번역이 다름: 이 화면 줄 LID-TMG-038 (검체 상태 · 검사 중) ↔ 공통 LID-COM-SCD-015 (장비구동상태 · 가동 중). 추천 장비 상태 줄 | TI-TMG-02 · LI-TMG-02 #1 | 언어셋 정리 전이라 둔 것 없음 | |
 
 ## 이 작업의 논의 대상
 
