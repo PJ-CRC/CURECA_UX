@@ -2,11 +2,11 @@
   "id": "brex-01_R009",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-02T17:02:20+09:00",
+  "status": "보류",
+  "at": "2026-12-02T17:02:42+09:00",
   "createdAt": "2026-12-02T16:57:44+09:00",
   "by": "서보경",
-  "doneBy": "서보경",
+  "doneBy": "Claude",
   "pc": "BREX_01",
   "reqId": "R009",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,13 +18,30 @@
   "type": "요청",
   "layout": "",
   "text": "SMTP setting 메뉴 옮겨주되, 2단계까지하고 멈춰줘\n\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-595084&t=IZQQjTvEOD02fTit-1",
-  "note": "",
+  "note": "케이스 3 · 1단계 · 20261202-서보경-smtp-setting — Q2 ~ Q4 답을 받았습니다. Q1만 남아 1단계를 마치지 못했습니다. Q1 답을 주시면 바로 2단계로 넘어갑니다.\n\n**받은 답**\n- Q2 TI-STN-06-R02: 3단계 질문 대기 (반영, 3단계에서 질문 대기로 그림)\n- Q3 TI-STN-06-R03: 반영 (2단계에서 정책 · 기준데이터로 찾음)\n- Q4: 이대로 진행\n\n**Q1 추천 이유**\n- 지금 예시 값 `\\\\192.168.0.100\\data\\csv`는 공유 폴더 경로(파일 위치) 모양입니다. SMTP Server 칸에는 메일 서버 주소(호스트 이름이나 IP)가 들어가서, 이 값을 보면 개발 · UI 쪽에서 폴더 경로를 넣는 칸으로 오해할 수 있습니다.\n- `smtp.example.com`은 반영 대기 TI-STN-06-R01 \"변경 후\"에 이미 예로 적혀 있던 값입니다. 실제로 쓰는 메일 서버 주소 모양(smtp.회사도메인)이고, `example.com`은 문서 예시용으로 정해 둔 도메인이라 실제 회사 서버로 오해받지 않습니다.\n- `192.168.0.100`은 기존 예시의 IP를 그대로 살리는 안입니다. 내부망 메일 서버를 IP로 넣는 경우를 보여 주지만, 외부 메일 서비스(Gmail · Outlook 등)는 보통 호스트 이름으로 넣어 첫째 안을 추천했습니다.\n- 어느 쪽이든 바뀌는 것은 화면 예시 글자뿐이고, 디스크립션 · 동작은 그대로입니다.\n\n[질문 대기]\nQ1 반영 대기 TI-STN-06-R01: SMTP Setting (TI-STN-06) #2 SMTP Server 예시 값을 무엇으로 바꿀까요?\n  - smtp.example.com (추천)\n    TI-STN-06 #2 SMTP Server: \\\\192.168.0.100\\data\\csv → smtp.example.com\n  - 192.168.0.100\n    TI-STN-06 #2 SMTP Server: \\\\192.168.0.100\\data\\csv → 192.168.0.100\n  - 바꾸지 않음\n  - 이번엔 안 함\n  지금 예시 값이 파일 경로 모양이라 서버 주소 예시로 바꾸자는 항목입니다.\n\n규칙 점검: 1단계 절차 5 「답을 받은 뒤」 지킴 (Q1 답 전이라 1단계 마침 점검 · 2단계 시작 안 함)\n작업 기준: basis 2026-12-02 16:59 · 작업규칙 rules @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "[1단계] Q1(SMTP Server 예시 값)만 골라 주세요. 고르시면 2단계로 넘어갑니다.",
+    "options": [
+      {
+        "label": "Q1: smtp.example.com"
+      },
+      {
+        "label": "Q1: 192.168.0.100"
+      },
+      {
+        "label": "Q1: 바꾸지 않음"
+      },
+      {
+        "label": "Q1: 이번엔 안 함"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-02T17:02:20+09:00",
