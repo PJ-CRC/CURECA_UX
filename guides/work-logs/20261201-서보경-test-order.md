@@ -229,32 +229,32 @@ started: 2026-12-01
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | [Import]로 파일을 고른 뒤 검사 오더를 일괄 등록하기 전에 다시 묻는 Confirm을 둘지 (Alert 카탈로그에 해당 Confirm 없음) | TI-TMG-01 · LI-TMG-01 #4 | | O | |
-| Q2 | 조회 결과가 없을 때 리스트 안내 문구 (Common UX No Data는 문구를 화면에서 정함, 기존 화면에 없음) | TI-TMG-01 · LI-TMG-01 #2 | | O | |
-| Q3 | Canceled · STAT 열에 값이 있을 때의 표기 (기존 디스크립션에 없음, 예시 행은 모두 `-`) | TI-TMG-01 · LI-TMG-01 #2-1 | | O | |
-| Q4 | Sample Type 드롭다운 순서 (Common UX 4-a(1/4)는 검체 유형 풀네임 알파벳 오름차순, 풀네임 자료가 없어 기존 순서로 둠) | TI-TMG-01 · LI-TMG-01 #1-3 | | O | |
-| Q5 | Send Results (LIS) 값 Success · Failed 칩 색 (상태값 표에 없음, Status Base Green · Red로 그림) | TI-TMG-01 #2-1 | | X (TI만) | |
+| Q1 | [Import]로 파일을 고른 뒤 검사 오더를 일괄 등록하기 전에 다시 묻는 Confirm을 둘지 (Alert 카탈로그에 해당 Confirm 없음) | TI-TMG-01 · LI-TMG-01 #4 | | O | 2026-12-02 · 두지 않음 - 기존 화면대로 (정다예) |
+| Q2 | 조회 결과가 없을 때 리스트 안내 문구 (Common UX No Data는 문구를 화면에서 정함, 기존 화면에 없음) | TI-TMG-01 · LI-TMG-01 #2 | | O | 2026-12-02 · No results found. → C18 (정다예) |
+| Q3 | Canceled · STAT 열에 값이 있을 때의 표기 (기존 디스크립션에 없음, 예시 행은 모두 `-`) | TI-TMG-01 · LI-TMG-01 #2-1 | | O | 2026-12-02 · 그린 대로 → C19 (정다예) |
+| Q4 | Sample Type 드롭다운 순서 (Common UX 4-a(1/4)는 검체 유형 풀네임 알파벳 오름차순, 풀네임 자료가 없어 기존 순서로 둠) | TI-TMG-01 · LI-TMG-01 #1-3 | | O | 2026-12-02 · 지금 표기가 풀네임, 표기 알파벳순 → C17 (정다예) |
+| Q5 | Send Results (LIS) 값 Success · Failed 칩 색 (상태값 표에 없음, Status Base Green · Red로 그림) | TI-TMG-01 #2-1 | | X (TI만) | 2026-12-02 · Green · Red 그대로 (정다예) |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Status 드롭다운 All, Ordered, Ready, Not Tested, Running, Completed, Failed | 상태값 표 순서 All, Ordered, Ready, Running, Completed, Failed, Not Tested로 씀 (status-values.csv) | | TI-TMG-01 · LI-TMG-01 #1-5 | `glossary/status-values.csv` Sample 상태 | O | O | |
-| C2 | D.A.PC | D.A PC로 씀 (용어집) | | TI-TMG-01 · LI-TMG-01 #2-1, TI-TMG-01-P #2 | `glossary/terms.csv` D.A PC | O | - | |
-| C3 | Start Date/Time "Prep 장비에서 바코드 찍은 시간 시점" | Prep 시스템에서 Sample Barcode를 읽은 시점으로 씀 (POL-SMP-002) | | TI-TMG-01 · LI-TMG-01 #2-1, TI-TMG-01-P #2 | POL-SMP-002 정의, 반영 대기 LI-TMG-01-R03 · TI-TMG-01-R03 (요청자 답 Q6) | O | - | |
-| C4 | #2 "Test order 리스트", "응급 서랍" | Test Order 리스트로 씀 ("응급 서랍" 글은 C5로 정의 문장이 바뀌어 없어짐) | | TI-TMG-01 · LI-TMG-01 #2 | `glossary/terms.csv`, 반영 대기 LI-TMG-01-R04 · TI-TMG-01-R02 · R06 | O | - | |
-| C5 | #2 정의 "도킹된 상태의 검체 리스트" | 검사 접수된 Sample 전체 리스트(Ordered 포함, 검사 항목 단위)로 씀 | | TI-TMG-01 · LI-TMG-01 #2 | 반영 대기 LI-TMG-01-R06 · TI-TMG-01-R07 (요청자 답 Q8), POL-SMP-001 규칙 1 | O | O | |
-| C6 | #0 "T-IOS를 통해 접수 받은", #2-1 "T-IOS에서 수신되는" | LIS에서 접수 · 수신되는 정보로 씀 | | TI-TMG-01 #0 · #2-1 | 반영 대기 TI-TMG-01-R01 (요청자 답 Q5) | X (TI만) | O | |
+| C1 | Status 드롭다운 All, Ordered, Ready, Not Tested, Running, Completed, Failed | 상태값 표 순서 All, Ordered, Ready, Running, Completed, Failed, Not Tested로 씀 (status-values.csv) | | TI-TMG-01 · LI-TMG-01 #1-5 | `glossary/status-values.csv` Sample 상태 | O | O | 맞음 (2026-12-02) |
+| C2 | D.A.PC | D.A PC로 씀 (용어집) | | TI-TMG-01 · LI-TMG-01 #2-1, TI-TMG-01-P #2 | `glossary/terms.csv` D.A PC | O | - | 맞음 (2026-12-02) |
+| C3 | Start Date/Time "Prep 장비에서 바코드 찍은 시간 시점" | Prep 시스템에서 Sample Barcode를 읽은 시점으로 씀 (POL-SMP-002) | | TI-TMG-01 · LI-TMG-01 #2-1, TI-TMG-01-P #2 | POL-SMP-002 정의, 반영 대기 LI-TMG-01-R03 · TI-TMG-01-R03 (요청자 답 Q6) | O | - | 맞음 (2026-12-02) |
+| C4 | #2 "Test order 리스트", "응급 서랍" | Test Order 리스트로 씀 ("응급 서랍" 글은 C5로 정의 문장이 바뀌어 없어짐) | | TI-TMG-01 · LI-TMG-01 #2 | `glossary/terms.csv`, 반영 대기 LI-TMG-01-R04 · TI-TMG-01-R02 · R06 | O | - | 맞음 (2026-12-02) |
+| C5 | #2 정의 "도킹된 상태의 검체 리스트" | 검사 접수된 Sample 전체 리스트(Ordered 포함, 검사 항목 단위)로 씀 | | TI-TMG-01 · LI-TMG-01 #2 | 반영 대기 LI-TMG-01-R06 · TI-TMG-01-R07 (요청자 답 Q8), POL-SMP-001 규칙 1 | O | O | 맞음 (2026-12-02) |
+| C6 | #0 "T-IOS를 통해 접수 받은", #2-1 "T-IOS에서 수신되는" | LIS에서 접수 · 수신되는 정보로 씀 | | TI-TMG-01 #0 · #2-1 | 반영 대기 TI-TMG-01-R01 (요청자 답 Q5) | X (TI만) | O | 맞음 (2026-12-02) |
 | C7 | [Import] 형식 CSV (L은 .CVS) | .csv와 엑셀 파일을 모두 받음 (POL-COM-006 규칙 5) | | TI-TMG-01 · LI-TMG-01 #4 | POL-COM-006 규칙 5, 반영 대기 TI-TMG-01-R04 · LI-TMG-01-R02 (요청자 답 Q3) | O | O | |
-| C8 | [Export] 윈도우 탐색기로 경로 지정 | 웹 브라우저 다운로드로 바로 내려받음(저장 경로 고르지 않음), 파일 형식 .csv (POL-COM-006 규칙 1 · 3) | | TI-TMG-01 #4 | POL-COM-006 규칙 1 · 3, DS-0019, 반영 대기 TI-TMG-01-R04 · R08 · R09 (요청자 답 Q2) | X (TI만) | O | |
-| C9 | [Import] · [Export] ".CVS", Export 형식 없음 | 파일 형식 .csv, [Export]는 경로 · USB 저장 Popup 그대로 (POL-COM-006 규칙 1 · 4) | | LI-TMG-01 #4 | POL-COM-006 규칙 1 · 4, 반영 대기 LI-TMG-01-R01 · R02 · R07 (요청자 답 Q4) | X (LI만) | - | |
-| C10 | #1-2 Product 드롭다운 목록 11개 고정 | Assay Pack Setting에서 등록된 검사 항목 목록을 불러옴, 검사 항목 약어 알파벳 오름차순 (POL-TST-010 규칙 1, Common UX 4-a(1/4)) | | TI-TMG-01 · LI-TMG-01 #1-2 | POL-TST-010 규칙 1, 반영 대기 TI-TMG-01-R05 · LI-TMG-01-R05 (요청자 답 Q7) | O | O | |
-| C11 | #0 User Type 없음 | User Type : Service, Admin, User (Test Management 메뉴 줄) | | TI-TMG-01-P #0 | `policy/permission-matrix.csv` Test Management | X (TI 단독) | - | |
-| C12 | 노출 개수 Dropdown 없음 | 2-2 노출 개수 Dropdown 추가 (Common UX Basic Table, T-IOS는 노출 개수 선택) | 없음 → {n} Items | TI-TMG-01 #2-2 | Common UX COMM-5-g | X (TI만) | O | |
+| C8 | [Export] 윈도우 탐색기로 경로 지정 | 웹 브라우저 다운로드로 바로 내려받음(저장 경로 고르지 않음), 파일 형식 .csv (POL-COM-006 규칙 1 · 3) | | TI-TMG-01 #4 | POL-COM-006 규칙 1 · 3, DS-0019, 반영 대기 TI-TMG-01-R04 · R08 · R09 (요청자 답 Q2) | X (TI만) | O | 맞음 (2026-12-02) |
+| C9 | [Import] · [Export] ".CVS", Export 형식 없음 | 파일 형식 .csv, [Export]는 경로 · USB 저장 Popup 그대로 (POL-COM-006 규칙 1 · 4) | | LI-TMG-01 #4 | POL-COM-006 규칙 1 · 4, 반영 대기 LI-TMG-01-R01 · R02 · R07 (요청자 답 Q4) | X (LI만) | - | 맞음 (2026-12-02) |
+| C10 | #1-2 Product 드롭다운 목록 11개 고정 | Assay Pack Setting에서 등록된 검사 항목 목록을 불러옴, 검사 항목 약어 알파벳 오름차순 (POL-TST-010 규칙 1, Common UX 4-a(1/4)) | | TI-TMG-01 · LI-TMG-01 #1-2 | POL-TST-010 규칙 1, 반영 대기 TI-TMG-01-R05 · LI-TMG-01-R05 (요청자 답 Q7) | O | O | 맞음 (2026-12-02) |
+| C11 | #0 User Type 없음 | User Type : Service, Admin, User (Test Management 메뉴 줄) | | TI-TMG-01-P #0 | `policy/permission-matrix.csv` Test Management | X (TI 단독) | - | 맞음 (2026-12-02) |
+| C12 | 노출 개수 Dropdown 없음 | 2-2 노출 개수 Dropdown 추가 (Common UX Basic Table, T-IOS는 노출 개수 선택) | 없음 → {n} Items | TI-TMG-01 #2-2 | Common UX COMM-5-g | X (TI만) | O | 맞음 (2026-12-02) |
 | C13 | 정렬 가능한 컬럼 정의 없음 | 정렬 가능한 컬럼 항목 : 없음 (기존 화면에 정렬 아이콘 없음) | | TI-TMG-01 · LI-TMG-01 #2, TI-TMG-01-P #2 | 기존 화면 (3단계 Figma 확인) | O | - | 맞음 (기존 화면, 2026-12-01) |
 | C14 | 페이지네이션 유형 없음 | 유형 : Type 1 Number (기존 화면 Number Pagination) | | TI-TMG-01 · LI-TMG-01 #5, TI-TMG-01-P #3 | 기존 화면, Common UX COMM-5-l | O | - | 맞음 (기존 화면, 2026-12-01) |
 | C15 | "Sen Results (LIS)", "[Resend] 버튼", "Thinprep Surepath" | Send Results (LIS), [Resend Results] 버튼, Thinprep, Surepath (오타 · 쉼표) | | TI-TMG-01 #2-1 · #1-3, LI-TMG-01 #1-3, TI-TMG-01-P #0 | 화면 글자 · `glossary/sample-types.csv` | O | - | 맞음 (오타, 2026-12-01) |
-| C16 | LI-TMG-01/Case의 번호 없는 두 조각 (Sample 상태값 표, Import/Export Popup) | Case 2. Sample 상태값 · Case 3. Import / Export 기능 선택 시 노출 Popup으로 번호를 붙임 (끝 번호 다음 번호) | | LI-TMG-01 Case 2 · Case 3 (#2-1 · #4 케이스 참고) | 케이스 3 3-2 번호 규칙 | X (LI만) | - | |
+| C16 | LI-TMG-01/Case의 번호 없는 두 조각 (Sample 상태값 표, Import/Export Popup) | Case 2. Sample 상태값 · Case 3. Import / Export 기능 선택 시 노출 Popup으로 번호를 붙임 (끝 번호 다음 번호) | | LI-TMG-01 Case 2 · Case 3 (#2-1 · #4 케이스 참고) | 케이스 3 3-2 번호 규칙 | X (LI만) | - | 맞음 (2026-12-02) |
 | C17 | #1-3 Sample Type 드롭다운 All, Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen | All 다음 알파벳 오름차순 (Aspirate ~ Urine) | | TI-TMG-01 · LI-TMG-01 #1-3 | Q4의 답 | O | O | 맞음 (2026-12-02) |
 | C18 | #2 조회 결과가 없을 때 안내 없음 | 'No results found.' 노출 (디스크립션) | 없음 → No results found. | TI-TMG-01 · LI-TMG-01 #2 | Q2의 답 | O | O | 맞음 (2026-12-02) |
 | C19 | #2-1 Canceled · STAT 값 표기 설명 없음 | Canceled 아이콘 / '-', STAT 점 / 빈 칸으로 적음 (그린 대로) | | TI-TMG-01 · LI-TMG-01 #2-1 | Q3의 답 | O | - | 맞음 (2026-12-02) |
