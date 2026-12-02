@@ -208,20 +208,20 @@ started: 2026-12-01
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | 장비 통합 상태가 Initializing · Stopping · Paused일 때 Test Status 표시 (안: Initializing은 Not Initialized / Ready와 같음, Stopping은 Run Stop 시점 수치에서 멈춤, Paused는 Partial Running / Error와 같음. 요청자 확인 11, 정책 · equipment-states에 없음) | TI-TMG-02 · LI-TMG-02 #1 | | O | |
-| Q2 | Remaining Time `07 : 04` · Elapsed · Estimated Total Time `hr min` 표기 형식 (기존 디스크립션에 형식 없음, 기존 화면대로 그림) | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | | O | |
+| Q1 | 장비 통합 상태가 Initializing · Stopping · Paused일 때 Test Status 표시 (안: Initializing은 Not Initialized / Ready와 같음, Stopping은 Run Stop 시점 수치에서 멈춤, Paused는 Partial Running / Error와 같음. 요청자 확인 11, 정책 · equipment-states에 없음) | TI-TMG-02 · LI-TMG-02 #1 | | O | 2026-12-02 · 안대로 (정다예) → C9 |
+| Q2 | Remaining Time `07 : 04` · Elapsed · Estimated Total Time `hr min` 표기 형식 (기존 디스크립션에 형식 없음, 기존 화면대로 그림) | TI-TMG-02 · LI-TMG-02 #2-1 · #3-1 | | O | 2026-12-02 · 기존대로 (정다예, 화면 그대로) |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | CURECA 구동 상태, 장비 구동 상태 | 장비 통합 상태로 씀 (용어집) | | TI-TMG-02 · LI-TMG-02 #1 | `glossary/terms.csv`, 반영 대기 LI-TMG-02-R02 · TI-TMG-02-R04 | O | - | |
-| C2 | Patial Running | Partial Running으로 씀 (용어집) | | TI-TMG-02 · LI-TMG-02 #1 | `glossary/terms.csv`, 반영 대기 LI-TMG-02-R01 · TI-TMG-02-R02 | O | - | |
-| C3 | 화면 글자 Not tested | Not Tested로 씀 (용어집) | Not tested → Not Tested | TI-TMG-02 · LI-TMG-02 #2-2 · #3-2 · Case 1 · 2 · 3 · 4 | `glossary/terms.csv`, 반영 대기 LI-TMG-02-R01 · TI-TMG-02-R03 | O | - | |
-| C4 | Case 1-1 "Ready가 될 때까지 노출 이후 사라짐" | 모든 Batch가 끝나 Ready가 된 뒤에도 카드를 남겨 두고 다음 Running 시작 때 지움 (POL-SMP-004 규칙 1) | | TI-TMG-02 · LI-TMG-02 #3 · Case 1-1 · Case 4 | POL-SMP-004 규칙 1, 반영 대기 LI-TMG-02-R04 · TI-TMG-02-R06 (요청자 답 안 1) | O | O | |
-| C5 | D.A.PC | D.A PC로 씀 (용어집) | | TI-TMG-02 · LI-TMG-02 #3-1 | `glossary/terms.csv`, POL-SMP-002 | O | - | |
-| C6 | #2-2 Progress>Total · #3-2 Progress/Total 등 표기 다름 | 두 곳 같은 글: Progress (Processed / Total) 아래 Processed · Total · STAT 하위 줄 | | TI-TMG-02 · LI-TMG-02 #2-2 · #3-2 | 반영 대기 LI-TMG-02-R05 · TI-TMG-02-R08 (요청자 답 안 1) | O | - | |
-| C7 | 케이스 참조 LI-TMG-02/Case | TI-TMG-02/Case로 씀 | | TI-TMG-02 #1 · #3 | 반영 대기 TI-TMG-02-R01 | X (TI만) | - | |
+| C1 | CURECA 구동 상태, 장비 구동 상태 | 장비 통합 상태로 씀 (용어집) | | TI-TMG-02 · LI-TMG-02 #1 | `glossary/terms.csv`, 반영 대기 LI-TMG-02-R02 · TI-TMG-02-R04 | O | - | 맞음 (2026-12-02) |
+| C2 | Patial Running | Partial Running으로 씀 (용어집) | | TI-TMG-02 · LI-TMG-02 #1 | `glossary/terms.csv`, 반영 대기 LI-TMG-02-R01 · TI-TMG-02-R02 | O | - | 맞음 (2026-12-02) |
+| C3 | 화면 글자 Not tested | Not Tested로 씀 (용어집) | Not tested → Not Tested | TI-TMG-02 · LI-TMG-02 #2-2 · #3-2 · Case 1 · 2 · 3 · 4 | `glossary/terms.csv`, 반영 대기 LI-TMG-02-R01 · TI-TMG-02-R03 | O | - | 맞음 (2026-12-02) |
+| C4 | Case 1-1 "Ready가 될 때까지 노출 이후 사라짐" | 모든 Batch가 끝나 Ready가 된 뒤에도 카드를 남겨 두고 다음 Running 시작 때 지움 (POL-SMP-004 규칙 1) | | TI-TMG-02 · LI-TMG-02 #3 · Case 1-1 · Case 4 | POL-SMP-004 규칙 1, 반영 대기 LI-TMG-02-R04 · TI-TMG-02-R06 (요청자 답 안 1) | O | O | 맞음 (2026-12-02) |
+| C5 | D.A.PC | D.A PC로 씀 (용어집) | | TI-TMG-02 · LI-TMG-02 #3-1 | `glossary/terms.csv`, POL-SMP-002 | O | - | 맞음 (2026-12-02) |
+| C6 | #2-2 Progress>Total · #3-2 Progress/Total 등 표기 다름 | 두 곳 같은 글: Progress (Processed / Total) 아래 Processed · Total · STAT 하위 줄 | | TI-TMG-02 · LI-TMG-02 #2-2 · #3-2 | 반영 대기 LI-TMG-02-R05 · TI-TMG-02-R08 (요청자 답 안 1) | O | - | 맞음 (2026-12-02) |
+| C7 | 케이스 참조 LI-TMG-02/Case | TI-TMG-02/Case로 씀 | | TI-TMG-02 #1 · #3 | 반영 대기 TI-TMG-02-R01 | X (TI만) | - | 맞음 (2026-12-02) |
 | C8 | Completed 1532 | 천 단위 쉼표 (다른 수량과 같게) | 1532 → 1,532 | TI-TMG-02 · LI-TMG-02 #3-2 Batch 카드 · Case 1-1 · Case 3 · Case 4 | 뒤 단계용 확인 항목 2 (표기) | O | - | 맞음 (오타, 2026-12-01) |
 
 ## 검토 질의
