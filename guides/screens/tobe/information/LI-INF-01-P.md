@@ -76,5 +76,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=47
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Release Notes | 화면 제목 | |
-| OK | 화면 4 | |
+| Release Notes | 화면 제목 | LID-INF-001 |
+| OK | 화면 4 | LID-RUN-011 |

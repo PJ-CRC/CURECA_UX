@@ -86,8 +86,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=47
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Installation Information | 화면 제목 | |
-| Date/Time | 화면 1 | |
-| Version | 화면 2 | |
-| Language | 화면 3 | |
+| Date/Time | 화면 1 | LID-IVT-040 |
+| Version | 화면 2 | LID-INF-008 |
+| Language | 화면 3 | LID-STN-170 |
 | Data Reset | 화면 4 | |
-| OK | 화면 6 | |
+| OK | 화면 6 | LID-RUN-011 |
+| Y | 화면 4 값 | LID-INF-010 |
+| N | 디스크립션 4 값 | LID-INF-011 |
