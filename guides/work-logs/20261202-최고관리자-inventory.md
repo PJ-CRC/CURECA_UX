@@ -118,6 +118,43 @@ started: 2026-12-02
 ## 근거
 <!-- 2단계. 틀은 flow/2-evidence.md "작업 기록에 쓰는 것"의 "근거 틀" -->
 
+요건 1은 1단계 답으로 언어셋 줄 확인 22개(LID-IVT-125 ~ 151)가 모두 `지금 글자가 맞음`(UI와 같음)이라 화면 글자가 바뀌지 않음. 이번 작업에서 화면을 고치는 것은 1단계에서 반영으로 고른 반영 대기 묶음 2 ~ 4뿐. 고칠 화면 `basis` 2026-11-27 15:53(c133247fe) 뒤 바뀐 정책 가운데 요건 1(글자 확인)과 묶음 2 ~ 4에 걸린 것은 POL-COM-006 규칙 3(DS-0019, 묶음 4가 이미 그 반영 대기 항목)뿐 - 요건 목록에 더할 것 없음.
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 언어셋 | `language-set/db/inventory.md` LID-IVT-125 ~ 151 | 언어셋 줄 확인 항목의 Language ID | - | | (요청자 답 Q1 ~ Q22 모두 UI와 같음 - 글자를 바꾸지 않음. 5단계에서 반영 대기 묶음 1을 `반영 완료`, 근거 `UI와 같음`) |
+| 1 (묶음 4) | 정책 | POL-COM-006 | 정책 `cids`에 TI-IVT-06-T, 반영 대기 TI-IVT-06-T-R11 근거 | O | Inventory Usage History (TI-IVT-06-T) #3 [Export] · 머리 "호출하는 화면" · Alert · Confirm · Toast 표 Alert_054 버튼 동작 | 규칙 3: "T-IOS는 [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음). 저장 위치는 브라우저 설정을 따름 (DS-0019)." 규칙 1: 내보내는 파일은 .csv |
+| 1 (묶음 4) | 논의 대상 | DS-0019 (종료) | 반영 대기 TI-IVT-06-T-R11 근거, `cids`에 TI-IVT-06-T | O | TI-IVT-06-T #3 | 결정(2026-11-30, 서보경): 제안 나 - T-IOS의 모든 Export를 웹 브라우저 다운로드로. 다른 작업(20261130-서보경-system-setting)은 끝났고 정책서 반영됨 |
+| 1 (묶음 4) | Alert 카탈로그 | `alert/alert-catalog.csv` Alert_053 · Alert_054 | TI-IVT-06-T #3 디스크립션의 Alert | O | TI-IVT-06-T #3 · Alert · Confirm · Toast 표 | Alert_054 "No data to export." (0건). Alert_053 "Export failed. / The file could not be saved. Check the save location and try again." - 브라우저 다운로드에서 쓸지는 질문 대기 Q1 |
+| 1 (묶음 4) | 화면 MD (다른 메뉴) | `screens/tobe/setting/TI-STN-02.md` #2-2 | DS-0019 원인 화면, 같은 규칙을 먼저 반영 | - | | (다른 화면이라 근거로 쓰지 않고 Q1 질문에 비교로만 적음: "다운로드 실패 시 별도 Alert는 없으며, 실패 여부는 웹 브라우저의 다운로드 목록에서 확인") |
+| 1 (묶음 2) | UX가이드 | Common UX 4장 공통 글자 규칙 (반영 대기 TI-IVT-03-T-R12 등 근거) | 묶음 2 Item Details | O | TI-IVT-03-T · 03-T-P · 04-T · 04-T-P `Item Details` | 화면 MD · Figma 화면 글자가 이미 `Item Details` (1단계 읽은 화면) - 3단계에서 Figma만 확인, 5단계에서 `반영 완료` |
+| 1 (묶음 3) | UX가이드 | Common UX 4장 공통 글자 규칙 「적용하지 않는 글자」 (반영 대기 TI-IVT-01-T-R12 근거) | 묶음 3 the run. | O | Inventory Summary (TI-IVT-01-T) #1-7 Tooltip | 문장 안 일반 명사 run은 소문자: "Shows the quantity of consumables required for the run." 화면 MD 1-7에 이미 the run. - 3단계에서 Figma 화면 글자 확인 |
+
+**관련 자료 없는 영역 · 요소**
+
+없음
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 요건 1 · TI-IVT-06-T #3 [Export] 동작 (반영 대기 R11) | 기존 화면이 정책과 다름 | POL-COM-006 규칙 3 (DS-0019) | 반영 대기 R11 "변경 후" 값 그대로라 변경 확인 줄 없이 3단계에서 고침(`work-rules.md` "늘 지키는 것": 반영 대기에 적힌 값 그대로는 라벨 · 목록 없이 작업 기록에만) |
+| 요건 1 · TI-IVT-06-T #3 Alert_053 (파일 저장 실패) | 정책에 없음 (브라우저 다운로드에서 저장 실패 Alert을 쓸지 정책 · 카탈로그에 없음) | POL-COM-006 규칙 3, Alert_053 문구 "Check the save location" | 질문 대기 Q1 (먼저 그림: 기존 - Alert_053 그대로) |
+| 요건 1 · 묶음 1 언어셋 22개 | 정책에 있음 (UI 확정 글자와 같음) | 요청자 답 Q1 ~ Q22 | 고치지 않음 |
+| 요건 1 · 묶음 2 · 3 | 정책에 있음 (이미 화면 MD에 반영) | Common UX 4장 공통 글자 규칙 | 3단계에서 Figma 글자만 확인 |
+
+**정책 수정 범위**
+
+없음
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| 없음 | | 바뀌는 화면 글자 없음 (TI-IVT-06-T #3 디스크립션 설명 글만 바뀜, `terms.csv`에 걸리는 말 없음) | | 2단계 |
+
 ## 설계
 <!-- 3단계. 틀은 flow/3-design.md "남는 것". 질문 대기 · 변경 확인은 이 절이 아니라 아래 표에 적음 -->
 
@@ -125,6 +162,7 @@ started: 2026-12-02
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | T-IOS [Export]가 웹 브라우저 다운로드로 바뀌어(POL-COM-006 규칙 3), 파일 저장 실패 Alert_053 "Export failed. / The file could not be saved. Check the save location and try again."을 그대로 둘지. 기존: 저장 실패 시 Alert_053. 비교: System Setting Log [Export](TI-STN-02 #2-2)는 "다운로드 실패 시 별도 Alert 없음, 웹 브라우저 다운로드 목록에서 확인". 먼저 그림: 기존 (Alert_053 그대로) | TI-IVT-06-T #3, Alert · Confirm · Toast 표 Alert_053 | | 다름 (L-IOS는 경로 · USB 저장 Popup이라 Alert_053 그대로) | |
 
 ## 변경 확인
 
