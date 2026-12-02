@@ -19,8 +19,14 @@
   "layout": "",
   "text": "Dashboard 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3538-16293&t=OAli4FcnreqZfh0m-1",
   "note": "케이스 3 · 5단계 · 20261130-서보경-dashboard — Q24 · Q25 답을 반영하고 작업 기록을 닫았습니다 (끝남, 반영).\n\n**이번에 한 것**\n- 반영 대기 TI-INS-01-T-R07 · LI-INS-01-T-R06: `대기` 그대로 둠 (Q24)\n- Alert / Confirm 페이지 Confirm 표 Confirm_014 Note: 「Stop 선택 시 → 초기화 진행」 → 「Stop 선택 시 → 중지 진행」 (Q25)\n- 작업 기록: 요청자 확인 24 · 25 답 기입, 고친 카탈로그 줄 Figma 반영, 5단계 통과 · `status: 끝남`\n\n**마침 점검 (5단계)**\n- 1 ~ 4단계 마침 점검 칸 채워짐 · IA 해당 없음 (새 CID 없음) · User Type · Mode 해당 없음\n- 반영 대기: `작업 중` 없음, 이 작업 15줄 (반영 완료 13 · 제외 2) 모두 closed.md에 있음, 영향 화면 처리 칸 채워짐\n- 논의 대상 DS-0025 · 0026 · 0032 · 0033 모두 종료\n- 언어셋 반영 · 화면 MD Language ID 모두 채워짐 (TI-DAS · LI-DAS)\n- 화면 변경 이력 2줄 · 카탈로그 줄 모두 Figma 반영 · 요청자 확인 빈 답 없음\n\n규칙 점검: 5단계 절차 2 순서 9 · 절차 3의 「하지 않는 것」 · 마침 점검 지킴\n작업 기준: basis 2026-12-01 16:32 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
-  "shot": "",
-  "shots": [],
+  "shot": "shots/brex-01_R004.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-01_R004.jpg",
+      "nodeId": "4180:33206",
+      "frame": "Confirm 표 (Alert / Confirm)"
+    }
+  ],
   "images": [],
   "frames": [
     {
