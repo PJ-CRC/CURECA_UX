@@ -2,11 +2,11 @@
   "id": "brex-01_R012",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-02T20:09:43+09:00",
+  "status": "대기",
+  "at": "2026-12-02T20:26:27+09:00",
   "createdAt": "2026-12-02T20:06:04+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R012",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,22 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "dashboard(all) 메뉴 옮겨줘\n\n이전 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-39155&t=IZQQjTvEOD02fTit-1",
-  "note": "**[1단계] 요건 목록을 확인해 주세요**\n케이스 3 · 1단계 · 작업 기록 20261202-서보경-dashboard-all · 요청 JKSB-R012 · 지나가는 단계 1 → 2 → 3 → 4 → 5\n`Dashboard-all_asis` 페이지의 기존 화면 2개를 `Dashboard-all_tobe(작업중)`에 새 규칙 · Common UX로 다시 그리는 작업으로 봤습니다(Program Info · Test Status 「메뉴 옮겨줘」와 같음).\n\n**1. 요건 목록**\n- 요건 1. Dashboard(All) 메뉴의 기존 화면을 `Dashboard-all_tobe`에 다시 그림 (케이스 3, 옮겨 다시 그림)\n  - Dashboard(All) (TI-ADS) · 작업 대상 O\n  - Edit Display Name Popup (TI-ADS-P) · 작업 대상 O\n  - 짝 화면 없음 (둘 다 T-IOS 전용 화면)\n  - UI팀 작업: 대상 아님으로 두고 UX 확정 때 다시 정함\n\n**2. 찾았지만 대상 아님** — 없음. 바꾸는 글자 · Common UX 규칙이 없고, [Enter]로 가는 Dashboard (TI-DAS)는 바뀌는 동작이 없음\n**3. 영향 화면** — 없음. 2단계에서 정책으로 찾으면 더함\n\n**4. 이번 화면의 반영 대기 항목** — 아래 Q1 ~ Q9로 항목마다 고릅니다\n\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n**답해 주실 것**\nQ1 Edit Display Name Popup (TI-ADS-P) 화면 정보 화면 이름: Edit Display Nam Popup → Edit Display Name Popup (TI-ADS-P-R01, 오타)\n  - 안대로 넣음 (추천)\n  - 바꾸지 않음\n  - 이번엔 안 함\n  오타라 고칠 글이 정해져 있음\nQ2 Edit Display Name Popup (TI-ADS-P) 안내 문구: Change how this instruments appears on your dashboard. → Change how this instrument appears on your dashboard. (TI-ADS-P-R02, 영어 문법)\n  - 안대로 넣음 (추천)\n  - 바꾸지 않음\n  - 이번엔 안 함\n  this 뒤는 단수\nQ3 Edit Display Name Popup (TI-ADS-P) #1 글자 수 표시: 값 「CURECA 1, Main building 2F」가 있는데 0 / 30 → 26 / 30 (TI-ADS-P-R03)\n  - 안대로 넣음 (추천)\n  - 바꾸지 않음\n  - 이번엔 안 함\n  입력된 26자와 맞춤\nQ4 Dashboard(All) (TI-ADS) 장비 이름: GNB CURECA(1) → CURECA (1), 세 번째 장비 카드 CURECA #3 → CURECA (3). 디스크립션 #1 「CURECA (Index)」는 그대로 (TI-ADS-R02)\n  - 안대로 넣음 (추천)\n  - 바꾸지 않음\n  - 이번엔 안 함\n  POL-COM-005 정의: 이름은 「CURECA (Index)」 또는 사용자가 정한 Display Name\nQ5 Dashboard(All) (TI-ADS) #6 Test Status: Not tested → Not Tested (TI-ADS-R03)\n  - 안대로 넣음 (추천)\n  - 바꾸지 않음\n  - 이번엔 안 함\n  기준데이터 상태값 표기(status-values.csv)\nQ6 Dashboard(All) (TI-ADS) #9 디스크립션: 「지정된 4개의 상태값만 표시」 → 「Module 상태 Ready · Running · Paused · Error 4개만 표시」 (TI-ADS-R04, 화면은 그대로)\n  - 안대로 넣음 (추천)\n  - 바꾸지 않음\n  - 이번엔 안 함\n  POL-EQP-001\nQ7 Dashboard(All) (TI-ADS) #10 디스크립션: 「사용 여부가 '사용' 상태인 Module」 → 「Enabled인 Module」 (TI-ADS-R05, 화면은 그대로)\n  - 안대로 넣음 (추천)\n  - 바꾸지 않음\n  - 이번엔 안 함\n  POL-EQP-009\nQ8 Edit Display Name Popup (TI-ADS-P) #1 Display Name 규칙 (TI-ADS-P-R04, 정책서에 따로 정의 없음 - Claude 안): 디스크립션에 「최대 30자. 비우고 저장하면 Display Name을 지우고 CURECA (Index)로 보임」을 더함, 바꿀 수 있는 User Type은 기존 그대로(Service · Admin · User). 정책서는 고치지 않음\n  - 안대로 넣음 (추천)\n  - 직접 적음\n  - 바꾸지 않음\n  - 이번엔 안 함\n  POL-COM-005 정의(이름이 없으면 CURECA (Index)) · 기존 #1(최대 30자)\nQ9 Dashboard(All) (TI-ADS) #0 끊긴 문장 「최대 3개 장비까지 보여지는 구조이며」 (TI-ADS-R01, Claude 안) → 「CURECA를 2대 이상 설치한 고객에게만 보이는 메뉴. 설치한 CURECA(최대 3대)를 장비 카드로 나란히 보여 줌」\n  - 안대로 넣음 (추천)\n  - 직접 적음\n  - 바꾸지 않음\n  - 이번엔 안 함\n  POL-COM-005 정의(최대 3대 설치) · 규칙 1 · 2 - 3대를 넘는 경우는 없음\nQ10 Dashboard(All) (TI-ADS) #11 [전체화면 보기] 디스크립션이 「상세 UI는 하단 이미지 참조」라고 하는데, 미리 옮겨 둔 asis 화면 정의서(화면 MD)에 그 이미지 내용이 없음\n  - Claude가 추출해 더함 (추천)\n    - asis 페이지에서 그 이미지를 찾아 asis 화면 MD 「참조 섹션」에 더하고 다시 그릴 때 근거로 씀\n  - 이미지 없이 진행\n    - #11은 지금 디스크립션 글만으로 그림\n  작업규칙: 디스크립션이 가리키는 섹션은 asis 추출 때 옮겨 두게 돼 있음\nQ11 위 요건 목록과 흐름대로 진행할까요? (진행이면 2단계 근거 · 분석으로 넘어감)\n  - 이대로 진행\n  - 고칠 곳 있음\n\n[확인 필요]\n- 그 밖에 읽다 찾은 것(값이 0일 때 `-` 표기, 장비 카드 순서, 이름 바꾼 뒤 [Cancel] 때 다시 묻는지)은 2 · 3단계에서 처리합니다.\n규칙 점검: 1단계 절차 1 ~ 5 순서대로 함, 케이스 3이라 asis Figma 페이지는 열지 않고 asis 화면 MD만 읽음, 1단계 「하지 않는 것」 · 묻는 모양 지킴. To-Be 화면 MD 빈 틀 2개(screens/tobe/dashboard-all) 만듦\n작업 기준: basis 2026-12-02 20:08 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "1단계 요건 목록 확인: Q1 ~ Q11을 골라 주세요 (반영 대기 항목 Q1 ~ Q9, asis 추출 Q10, 진행 Q11)",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      }
-    ],
-    "free": true
-  },
-  "replies": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-02T20:26:27+09:00",
+      "by": "서보경",
+      "q": "1단계 요건 목록 확인: Q1 ~ Q11을 골라 주세요 (반영 대기 항목 Q1 ~ Q9, asis 추출 Q10, 진행 Q11)",
+      "text": "Q1: 안대로 넣음\nQ2: 안대로 넣음\nQ3: 안대로 넣음\nQ4: 안대로 넣음\nQ5: 안대로 넣음\nQ6: 안대로 넣음\nQ7: 안대로 넣음\nQ8: 안대로 넣음\nQ9: 안대로 넣음"
+    }
+  ],
   "raws": [
     {
       "at": "2026-12-02T20:09:53+09:00",
