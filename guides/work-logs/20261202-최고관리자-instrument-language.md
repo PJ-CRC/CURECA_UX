@@ -1,4 +1,4 @@
-수정안 `Current Temp.` (2026-12-02, 언어셋 DB 법인 검토 완료 줄 `Temp.` 표기 LID-STN-064 등) |현재 유지 (2026-12-02) |현재 유지 (2026-12-02) |현재 유지 (2026-12-02) |현재 유지 (2026-12-02) |현재 유지 (2026-12-02) |현재 유지 (2026-12-02) |현재 유지 (2026-12-02) |공통 용어로 추가 (2026-12-02) - 5단계에서 공통 용어 줄(Door (Upper) · (Lower) · (Rear) LID-COM-TRM-016 ~ 018 옆)에 더하고 LID-INS-062는 ref로, 화면 글자 그대로 |공통 용어로 추가 (2026-12-02) - 5단계에서 공통 용어 줄(Door (Upper) · (Lower) · (Rear) LID-COM-TRM-016 ~ 018 옆)에 더하고 LID-INS-061은 ref로, 화면 글자 그대로 |---
+---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 최고관리자
 menu: Instrument (INS)
@@ -196,17 +196,17 @@ started: 2026-12-02
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Door (Left)의 UI 확정 글자 | LI-INS-01-P #2-2 · Case 5-1 · LID-INS-061 | | |
-| 2 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Door (Right)의 UI 확정 글자 | LI-INS-01-P #2-2 · Case 5-1 · LID-INS-062 | | |
+| 1 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Door (Left)의 UI 확정 글자 | LI-INS-01-P #2-2 · Case 5-1 · LID-INS-061 | | 공통 용어로 추가 (2026-12-02) - 5단계에서 공통 용어 줄(Door (Upper) · (Lower) · (Rear) LID-COM-TRM-016 ~ 018 옆)에 더하고 LID-INS-061는 ref로, 화면 글자 그대로 |
+| 2 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Door (Right)의 UI 확정 글자 | LI-INS-01-P #2-2 · Case 5-1 · LID-INS-062 | | 공통 용어로 추가 (2026-12-02) - 5단계에서 공통 용어 줄(Door (Upper) · (Lower) · (Rear) LID-COM-TRM-016 ~ 018 옆)에 더하고 LID-INS-062는 ref로, 화면 글자 그대로 |
 | 3 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Please close the door.의 UI 확정 글자 (Alert_048 제목) | LI-INS-01-P Case 7-1 · LID-INS-065 | | 현재 유지 (2026-12-02, 앞 답 「UI 글자 적음」은 글자 없이 와 다시 물음) |
-| 4 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | The door is open.의 UI 확정 글자 (Alert_048 부제 앞) | LI-INS-01-P Case 7-1 · LID-INS-066 | | |
-| 5 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Close the door, then press Lock again.의 UI 확정 글자 (Alert_048 부제 뒤) | LI-INS-01-P Case 7-1 · LID-INS-067 | | |
-| 6 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Sample Preparation (Prep) System의 UI 확정 글자 | LI-INS-01-T · TI-INS-01-T #2 · LID-INS-001 | | |
-| 7 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | View All의 UI 확정 글자 | LI-INS-01-T · TI-INS-01-T #3-4 · LID-INS-060 | | |
-| 8 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Waste Bin (Upper)의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T Case 1-2 · LID-IVT-147 | | |
-| 9 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Waste Bin (Lower)의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T Case 1-2 · LID-IVT-148 | | |
-| 10 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Lock Status의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T #3 · LID-INS-063 | | |
-| 11 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Current Temp의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T #5 · LID-INS-064 | | |
+| 4 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | The door is open.의 UI 확정 글자 (Alert_048 부제 앞) | LI-INS-01-P Case 7-1 · LID-INS-066 | | 현재 유지 (2026-12-02) |
+| 5 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Close the door, then press Lock again.의 UI 확정 글자 (Alert_048 부제 뒤) | LI-INS-01-P Case 7-1 · LID-INS-067 | | 현재 유지 (2026-12-02) |
+| 6 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Sample Preparation (Prep) System의 UI 확정 글자 | LI-INS-01-T · TI-INS-01-T #2 · LID-INS-001 | | 현재 유지 (2026-12-02) |
+| 7 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | View All의 UI 확정 글자 | LI-INS-01-T · TI-INS-01-T #3-4 · LID-INS-060 | | 현재 유지 (2026-12-02) |
+| 8 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Waste Bin (Upper)의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T Case 1-2 · LID-IVT-147 | | 현재 유지 (2026-12-02) |
+| 9 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Waste Bin (Lower)의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T Case 1-2 · LID-IVT-148 | | 현재 유지 (2026-12-02) |
+| 10 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Lock Status의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T #3 · LID-INS-063 | | 현재 유지 (2026-12-02) |
+| 11 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Current Temp의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T #5 · LID-INS-064 | | 수정안 `Current Temp.` (2026-12-02, 언어셋 DB 법인 검토 완료 줄 `Temp.` 표기 LID-STN-064 등) |
 | 12 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | 묶음 2 (DS-0032 Event Tooltip 표시 기준, LI-INS-01-T-R06 · TI-INS-01-T-R07) 반영 / 이번엔 안 함 | LI-INS-01-T · TI-INS-01-T #4-1 | | 이번엔 안 함 (2026-12-02) |
 | 13 | 2026-12-02 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 | | | 이대로 진행 (2026-12-02) |
 | 14 | 2026-12-02 | 4단계 · 절차 3 (Q1) | 최종으로 UX 확정을 할지 (사용자 확인 목록 미해결 없음, 3단계 기계 검사 뒤 고친 화면 없어 기계 검사 다시 묻지 않음) | | | |
