@@ -88,6 +88,8 @@ started: 2026-12-02
 | 2 | 1. 기능 정의가 안 된 요소: [Verify] 성공 문구(`User ID and Password verified successfully.`)가 User ID · Password를 다시 바꾸면 사라지는지, 처음 들어왔을 때 보이는지가 없음 | TI-STN-06 #3-1 | 3단계 질문 대기 | |
 | 3 | 1. 기능 정의가 안 된 요소: Authentication Status가 Disable일 때 User ID · Password 칸이 비활성인지 없음 (케이스는 Use SMTP Feature Disable일 때 Password · Verify만 `Disabled 상태`) | TI-STN-06 #3 · Case 1 (Disable) | 3단계 질문 대기 | |
 | 4 | 2. Alert · Confirm 보완 필요 지점: 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 나갈 때 묻는지 없음 | TI-STN-06 #5 | 2단계 | |
+| 7 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: TI-STN-06-R03 Port Number 입력 조건 (요청자 확인 3 "반영") | TI-STN-06 #2 | 2단계 | |
+| 8 | 3. 이번에 넣기로 한 항목: TI-STN-06-R02 Use SMTP Feature를 Disable로 바꿨을 때 저장 방식 (PD-0002 팀 논의, 요청자 확인 2 "3단계 질문 대기") | TI-STN-06 #1 · #5 | 3단계 질문 대기 | |
 | 5 | 5. 대상 화면에서 찾은 고칠 점: 케이스 프레임 맨 위 항목 이름 `Use SMTP Settings` → `Use SMTP Feature` (기획 화면 · 디스크립션 1과 다름) | TI-STN-06/Case Case 1 (Disable) | 3단계 | |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: 원본 케이스 프레임에 `Case 1.`이 두 번 있음 (SMTP 계정 불일치 · SMTP 사용 여부 Disable). 번호를 어떻게 둘지는 3단계 케이스 3 규칙대로 | TI-STN-06/Case | 3단계 | |
 
@@ -96,8 +98,8 @@ started: 2026-12-02
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
 | 1 화면 예시 값 (화면) | SMTP Setting (TI-STN-06) | TI-STN-06-R01 | SMTP Server 예시 값이 파일 경로("\\192.168.0.100\data\csv") | 서버 주소 예시로 (예: smtp.example.com) | |
-| 2 Disable 저장 방식 (PD-0002, POL-SYS-003 규칙 4) | SMTP Setting (TI-STN-06) | TI-STN-06-R02 | 5 Use SMTP Feature를 Enable에서 Disable로 바꿔 저장하는 경우 [Save]가 비활성화되어 끌 수 없음 | 팀 논의 후 정함 | |
-| 3 무엇으로 바꿀지 아직 정해지지 않은 항목 (헌법 8조) | SMTP Setting (TI-STN-06) | TI-STN-06-R03 | 2 "입력 조건 없음" (Port Number 형식) | 숫자만 등 조건 확인 | |
+| 2 Disable 저장 방식 (PD-0002, POL-SYS-003 규칙 4) | SMTP Setting (TI-STN-06) | TI-STN-06-R02 | 5 Use SMTP Feature를 Enable에서 Disable로 바꿔 저장하는 경우 [Save]가 비활성화되어 끌 수 없음 | 팀 논의 후 정함 | 반영 (2026-12-02, 요청자 확인 2: 3단계 질문 대기로 그림) |
+| 3 무엇으로 바꿀지 아직 정해지지 않은 항목 (헌법 8조) | SMTP Setting (TI-STN-06) | TI-STN-06-R03 | 2 "입력 조건 없음" (Port Number 형식) | 숫자만 등 조건 확인 | 반영 (2026-12-02, 요청자 확인 3) |
 
 - 묶음 1 · 2는 "변경 후"에 바뀔 글 · 동작이 정해져 있지 않아 항목으로 꺼내 안을 붙여 물음(요청자 확인 1 · 2)
 - 묶음 3(`대기 (확인 필요)`)은 정책 · 기준데이터로 풀릴 수 있어, "반영"이면 2단계로 넘김(요청자 확인 3)
