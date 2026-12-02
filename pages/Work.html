@@ -268,6 +268,19 @@ button.pill{cursor:pointer;font:inherit;font-size:12.5px;font-weight:600}
 .dbody .tbl-wrap td.c-long{min-width:7em;word-break:keep-all;overflow-wrap:anywhere}
 .dbody .tbl-wrap td.c-xlong{min-width:12em;word-break:keep-all;overflow-wrap:anywhere}
 .mright .kv dd{font-weight:500}
+/* 이어서 작업할 곳: 문장마다 줄 · 이은 일은 아래 목록 · 다시 읽을 곳 따로(2026-12-02) */
+.kv dd.nxd{line-height:1.6}
+.kv .nx{margin:0;padding-left:1.1em;list-style:square}
+.kv .nx>li+li{margin-top:6px}
+.kv .nx>li::marker{color:var(--ink-3)}
+.kv .nx ul{margin:3px 0 0;padding-left:1.1em;list-style:"–  ";color:var(--ink-2)}
+.kv .nx ul>li+li{margin-top:2px}
+.kv .nx-ar{color:var(--ink-3);font-weight:400}
+.kv .nx-re{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2)}
+.kv .nxd code{font-size:.9em;padding:0 4px;border-radius:4px;background:var(--surface);border:1px solid var(--line)}
+.wl-flash{animation:wlflash 1.8s ease-out}
+@keyframes wlflash{0%,40%{background:color-mix(in srgb,var(--warn) 22%,transparent)}100%{background:transparent}}
+.kv .nx-re b{color:var(--ink-3);font-weight:600;margin-right:6px}
 .msec{display:flex;align-items:center;gap:8px;margin:20px 0 8px;min-height:32px}   /* 요약 정리 · 내 내용 작성 버튼이 숨어도 높이가 같게 */
 .msec h4{margin:0 !important;flex:1;font-size:15px;font-weight:800}
 .msec h4 .muted{font-weight:600;font-size:13px;margin-left:4px}
@@ -1096,7 +1109,8 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     }).catch(function(){ ta._ed = false; });
   }
   function md(t){ if (!window.marked) return '<div class="mtext">' + esc(t) + '</div>'; return '<div class="mdv">' + marked.parse(String(t || ''), { breaks: false }) + '</div>'; }
-  if (window.marked) marked.use({ renderer: { html: function(h){ return esc(typeof h === 'string' ? h : h && h.text); } } });
+  // 문서 속 HTML은 글자로 보인다. 다만 주석(<!-- 쓰는 법 메모 -->)은 사람이 볼 것이 아니라 숨긴다(2026-12-02, 작업 기록 「요청자 확인」 위에 보이던 것)
+  if (window.marked) marked.use({ renderer: { html: function(h){ var s = typeof h === 'string' ? h : h && h.text; return /^\s*<!--[\s\S]*?-->\s*$/.test(s || '') ? '' : esc(s); } } });
   function today(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function stPill(s){ s = String(s || ''); var c = /승인 대기|^대기|협의 대기|논의 전/.test(s) ? 'warn' : /^승인|반영 완료|결정|합의/.test(s) ? 'done' : /반려|기각/.test(s) ? 'bad' : /논의 중|보류/.test(s) ? 'prog' : ''; return '<span class="pill ' + c + '">' + esc(s || '-') + '</span>'; }
 
@@ -1360,7 +1374,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       }
     }
     mlKeep(el); el.innerHTML = '<div class="mgrid"><aside class="card mlist" aria-label="논의 대상 목록">' + left + '</aside><section class="card mright">' + right + '</section></div>';
-    linkIds(el.querySelector('.dbody'));
+    linkIds(el.querySelector('.dbody')); if (GDOC) linkFiles(el.querySelector('.dbody'));
   }
   function nFormHtml(){
     var f = nForm;
@@ -1383,14 +1397,17 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       var mm = (mlist || []).filter(function(x){ return x.id === id; })[0];
       return mm ? '<a class="idl" href="?tab=minutes&amp;m=' + id + '" data-mopen="' + id + '" title="회의록에서 보기 (' + id + ')">' + esc(String(mm.date || '').slice(0, 10) + ' ' + mm.title) + '</a>' : id;
     }
-    if (/^POL-/.test(id)) return '<a class="idl" href="UX_Guide.html?g=policy#' + id + '" title="정책서에서 보기">' + id + '</a>';
+    // 반영 대기 항목(「LI-TSS-WBM-P-R04」처럼 화면 CID 뒤 -R번호, 2026-12-02) → 화면설계서 작업대기의 그 화면
+    var rq = /^(.+)-R\d{2,}$/.exec(id);
+    if (rq && /^(TI|LI|MI|TL)-/.test(id)) return '<a class="idl" href="?tab=backlog&amp;s=' + encodeURIComponent(rq[1]) + '" title="화면설계서 작업대기에서 보기 (' + rq[1] + ')">' + id + '</a>';
+    if (/^POL-/.test(id)) return '<a class="idl" href="UX_Guide.html?g=' + encodeURIComponent((GDOC && GDOC.policy) || 'policy') + '#' + id + '" title="정책서에서 보기">' + id + '</a>';
     if (/^DS-/.test(id)) return '<a class="idl" href="#" data-goid="' + id + '" title="논의 대상에서 보기">' + id + '</a>';
     if (/^(CA|PD|PV)-/.test(id)) {
       var base = id.replace(/-[A-Z]$/, ''), to = (DS || []).filter(function(x){ return x.oldIds.indexOf(base) >= 0 || x.oldIds.indexOf(id) >= 0; })[0];
       return to ? '<a class="idl" href="#" data-goid="' + to.id + '" title="' + esc(id + ' → ' + to.id + ' (논의 대상)') + '">' + id + '</a>' : id;
     }
     var known = !BL || BL.screens.some(function(s){ return s.cid === id; });
-    return known ? '<a class="idl" href="UX_Guide.html?g=screens#' + id + '" title="화면 정의서에서 보기">' + id + '</a>' : id;
+    return known ? '<a class="idl" href="UX_Guide.html?g=' + encodeURIComponent((GDOC && GDOC.spec) || 'screens') + '#' + id + '" title="화면 정의서에서 보기">' + id + '</a>' : id;
   }
   /* 문서 안 표 정리(2026-11-18, 작업 기록 · 논의 대상): 내용이 바뀌어도 같은 구조로 보이게 칸마다 성격을 보고 모양을 정한다.
      - 머리 칸은 늘 한 줄. 표가 넓어지면 표만 옆으로 밀린다(.tbl-wrap)
@@ -1413,6 +1430,78 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       }
     });
   }
+  /* 글 안의 UX 문서 파일 이름을 링크로(2026-12-02, 작업 기록 「이어서 작업할 곳」 · 「다시 읽을 곳」): 「flow/5-done.md」 → 작업규칙 문서의 그 파일,
+     「sample-storage.md」 → 정책서의 modules/sample-storage.md. 문서 목록(/api/guides)의 fileList로 찾고, 같은 이름이 여럿이면 이 PC에서 적용한 문서 것을 먼저 */
+  var GDOC = null, gdocLoading = null;
+  function loadGdoc(){
+    if (GDOC) return Promise.resolve(GDOC);
+    if (!gdocLoading) gdocLoading = api('/api/guides').then(function(g){
+      var ap = g.applied || {}, k = Object.keys(ap)[0], docs = (k && ap[k].docs) || {}, mine = {};
+      Object.keys(docs).forEach(function(c){ if (docs[c] && docs[c].id) mine[docs[c].id] = 1; });
+      var files = {};
+      (g.items || []).forEach(function(it){ (it.fileList || []).forEach(function(f){
+        var p = String(f.path || ''); if (!/\.(md|csv)$/i.test(p)) return;
+        var href = 'UX_Guide.html?g=' + encodeURIComponent(it.id) + '#f=' + encodeURIComponent(p);
+        var full = p.replace(/^(\.\.\/)+/, ''), base = full.replace(/^.*\//, '');
+        [full, base].forEach(function(key){ var o = files[key]; if (!o || (!o.mine && mine[it.id])) files[key] = { href: href, mine: !!mine[it.id], doc: it.title || it.id }; });
+      }); });
+      GDOC = { files: files, policy: docs.policy && docs.policy.id, spec: docs.spec && docs.spec.id };
+      return GDOC;
+    }).catch(function(){ GDOC = { files: {} }; return GDOC; });
+    return gdocLoading;
+  }
+  var FILE_RE = /(?:[\w.-]+\/)*[\w.-]+\.(?:md|csv)\b/g;
+  function fileLink(t){ if (!GDOC) return null; var k = String(t).replace(/^\.?\//, ''), o = GDOC.files[k] || GDOC.files[k.replace(/^.*\//, '')]; return o ? o : null; }
+  function linkFiles(root){
+    if (!root || !GDOC) return;
+    // `파일` (code) 통째로
+    root.querySelectorAll('code').forEach(function(c){ if (c.closest('a')) return; var o = fileLink(c.textContent.trim()); if (!o) return; var a = document.createElement('a'); a.className = 'idl'; a.href = o.href; a.title = o.doc + '에서 보기'; c.parentNode.insertBefore(a, c); a.appendChild(c); });
+    // 글 속 파일 이름
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function(n){ return n.parentNode.closest('a,button,input,textarea,select,code,h3') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), list = [];
+    while (w.nextNode()) { FILE_RE.lastIndex = 0; if (FILE_RE.test(w.currentNode.nodeValue)) list.push(w.currentNode); }
+    list.forEach(function(n){ var hit = false, h = esc(n.nodeValue).replace(FILE_RE, function(m){ var o = fileLink(m); if (!o) return m; hit = true; return '<a class="idl" href="' + o.href + '" title="' + esc(o.doc) + '에서 보기">' + m + '</a>'; }); if (!hit) return; var s = document.createElement('span'); s.innerHTML = h; n.parentNode.replaceChild(s, n); });
+  }
+  /* 작업 기록 요약 칸 → 아래 본문으로 이동(2026-12-02): 「요청자 확인 14」 · 「15로 다시 물음」 → 본문 「요청자 확인」 표의 14 · 15번 줄,
+     「질문 대기 Q1」 · 「변경 확인 C99」 → 그 표의 그 줄, 「질문 대기」 · 「요청자 확인」처럼 본문 절 이름을 「」로 쓴 것 → 그 절.
+     본문에 그 줄 · 절이 있을 때만 건다(눌렀을 때 그 자리로 내려가 잠깐 표시) */
+  function wlAnchors(body){
+    var secs = {}, rows = {}, cur = '';
+    Array.prototype.forEach.call(body.querySelectorAll('h1,h2,h3,h4,table'), function(n){
+      if (n.tagName !== 'TABLE') { cur = n.textContent.trim(); if (cur) { n.id = n.id || 'wls-' + cur; secs[cur] = n.id; } return; }
+      if (!cur) return;
+      Array.prototype.forEach.call(n.tBodies.length ? n.tBodies[0].rows : [], function(tr){
+        var k = (tr.cells[0] && tr.cells[0].textContent || '').trim(); if (!/^[A-Z]?\d{1,4}$/.test(k)) return;
+        var id = 'wlr-' + cur + '-' + k; tr.id = id; rows[cur + '|' + k] = id;
+      });
+    });
+    return { secs: secs, rows: rows };
+  }
+  function linkWlRefs(kv, body){
+    if (!kv || !body) return;
+    var A = wlAnchors(body), sec = function(name){ return Object.keys(A.secs).filter(function(s){ return s === name || s.indexOf(name) === 0; })[0]; };
+    var row = function(name, k){ var s = sec(name); return s && A.rows[s + '|' + k]; };
+    var RE = /(요청자 확인|질문 대기|변경 확인)\s*([QC]?\d{1,4})|(\d{1,4})로 다시 물음|「([^」\n]{2,20})」|"([^"\n]{2,20})"/g;
+    var w = document.createTreeWalker(kv, NodeFilter.SHOW_TEXT, { acceptNode: function(n){ return n.parentNode.closest('a,button,code') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), list = [];
+    while (w.nextNode()) { RE.lastIndex = 0; if (RE.test(w.currentNode.nodeValue)) list.push(w.currentNode); }
+    list.forEach(function(n){
+      // 원문에서 찾고 조각마다 esc(「"」가 esc로 &quot;가 되면 못 찾음)
+      var hit = false, h = '', last = 0, src = n.nodeValue; RE.lastIndex = 0;
+      src.replace(RE, function(m, nm, k, again, q, q2, at){
+        q = q || q2;
+        var to = nm ? row(nm, k) : again ? row('요청자 확인', again) : (q && sec(q) ? A.secs[sec(q)] : null);
+        h += esc(src.slice(last, at)); last = at + m.length;
+        if (!to) { h += esc(m); return m; } hit = true;
+        h += '<a class="idl" href="#' + esc(to) + '" data-wljump="' + esc(to) + '" title="아래 작업 기록에서 보기">' + esc(m) + '</a>'; return m;
+      });
+      h += esc(src.slice(last));
+      if (!hit) return; var s = document.createElement('span'); s.innerHTML = h; n.parentNode.replaceChild(s, n);
+    });
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-wljump]'); if (!a) return; e.preventDefault();
+    var t = document.getElementById(a.dataset.wljump); if (!t) return;
+    t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.remove('wl-flash'); void t.offsetWidth; t.classList.add('wl-flash');
+  });
   function linkIds(root){
     if (!root) return;
     tidyTables(root);
@@ -1435,6 +1524,34 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       .catch(function(){ WL = WL || { items: [] }; });
   }
   function wlMatch(w){ return wlStat === 'all' ? true : wlStat === 'open' ? w.status !== '끝남' && w.status !== '멈춤' : w.status === wlStat; }
+  /* 「이어서 작업할 곳」 읽기 쉽게(2026-12-02): 한 문단으로 길게 오던 것을 문장마다 줄로, 문장 안 「, 」로 이은 일은 아래 목록으로,
+     「 - 」(그래서)는 →, 끝의 「(다시 읽을 곳: …)」은 따로 한 줄. 괄호 · 「」 안의 마침표 · 쉼표에서는 자르지 않는다 */
+  function topSplit(s, re){
+    var out = [], cur = '', dep = 0;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if ('(（「『['.indexOf(ch) >= 0) dep++; else if (')）」』]'.indexOf(ch) >= 0 && dep > 0) dep--;
+      if (!dep) { var m = re.exec(s.slice(i)); if (m && m.index === 0) { out.push(cur); cur = ''; i += m[0].length - 1; continue; } }
+      cur += ch;
+    }
+    out.push(cur);
+    return out.map(function(x){ return x.trim(); }).filter(Boolean);
+  }
+  function nextHtml(s){
+    s = String(s || '').trim(); var re = '';
+    var m = /\s*[(（]\s*다시 읽을 곳\s*[:：]\s*([^()（）]*)[)）]\s*$/.exec(s);
+    if (m) { re = m[1].trim(); s = s.slice(0, m.index).trim(); }
+    var code = function(t){ return esc(t).replace(/`([^`]+)`/g, '<code>$1</code>'); };
+    var arrow = function(t){ return code(t).replace(/ - /g, ' <span class="nx-ar">→</span> '); };
+    var sents = topSplit(s, /^\.\s+/).map(function(x){ return x.replace(/\.$/, ''); });
+    var h = '<ul class="nx">' + sents.map(function(st){
+      // 「, 」와 번호 붙은 단계(「 · 절차 2 …」 · 「 · 순서 3 …」 · 「 · 4 정책 …」)에서 나눈다 - 마침표 없이 「 · 1 … · 2 …」로만 이어 쓴 기록도 줄로(2026-12-02)
+      var parts = topSplit(st, /^(?:,\s+|\s·\s(?=(?:절차|순서|단계)?\s?\d{1,2}\s))/);
+      if (parts.length < 3) return '<li>' + arrow(st) + '</li>';
+      return '<li>' + arrow(parts[0]) + '<ul>' + parts.slice(1).map(function(p){ return '<li>' + arrow(p) + '</li>'; }).join('') + '</ul></li>';
+    }).join('') + '</ul>';
+    return h + (re ? '<div class="nx-re"><b>다시 읽을 곳</b> ' + code(re) + '</div>' : '');
+  }
   function renderWl(){
     var el = $('body-worklogs'); if (!el) return;
     if (!WL) { el.innerHTML = '<p class="muted">작업 기록을 읽는 중…</p>'; return; }
@@ -1462,13 +1579,15 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
         (w.status === '멈춤' ? '<button type="button" class="btn sm w-only" data-wlend="' + esc(w.name) + '" title="다시 하지 않고 이 작업을 닫습니다(「끝남」, 5단계는 하지 않음)">끝내기</button>' : '') +
         (w.status === '멈춤' ? '<button type="button" class="btn sm primary w-only" data-wlresume="' + esc(w.name) + '" title="멈춘 작업을 「진행 중」으로 되돌립니다">다시 시작</button>' : '') +
         (w.status === '진행 중' ? '<a class="btn sm primary" href="Figma_Workbench.html" title="Workbench 입력창에서 이 작업 기록을 골라 다음 단계를 요청합니다">Workbench에서 이어 하기</a>' : '') + '</div></div>' + bar +
-        '<dl class="kv" style="margin:14px 0"><dt>지금 단계</dt><dd>' + esc(w.endStopped ? '끝남 · ' + stg(w) + '에서 멈춘 채 닫음 (' + w.endStopped + ')' : w.status === '끝남' ? '끝남' : w.status === '멈춤' ? '멈춤 · ' + stg(w) + '에서' : stg(w)) + '</dd>' + ((w.status === '멈춤' || w.endStopped) && w.stopNote ? '<dt>멈춘 이유</dt><dd>' + esc(w.stopNote) + '</dd>' : '') + (w.next && w.status !== '멈춤' ? '<dt>이어서 작업할 곳</dt><dd>' + esc(w.next) + '</dd>' : '') +
+        '<dl class="kv" style="margin:14px 0"><dt>지금 단계</dt><dd>' + esc(w.endStopped ? '끝남 · ' + stg(w) + '에서 멈춘 채 닫음 (' + w.endStopped + ')' : w.status === '끝남' ? '끝남' : w.status === '멈춤' ? '멈춤 · ' + stg(w) + '에서' : stg(w)) + '</dd>' + ((w.status === '멈춤' || w.endStopped) && w.stopNote ? '<dt>멈춘 이유</dt><dd>' + esc(w.stopNote) + '</dd>' : '') + (w.next && w.status !== '멈춤' ? '<dt>이어서 작업할 곳</dt><dd class="nxd">' + nextHtml(w.next) + '</dd>' : '') +
         '<dt>요청자</dt><dd>' + esc(w.requester || '-') + '</dd><dt>메뉴</dt><dd>' + esc(w.menu || '-') + '</dd><dt>대상 CID</dt><dd>' + (w.cids.length ? w.cids.map(function(c){ return '<span class="chip">' + esc(c) + '</span>'; }).join('') : '-') + '</dd></dl>' +
         '<div class="dbody" id="wlBody">' + (t == null ? '<p class="muted">기록을 읽는 중…</p>' : md(fm(t).body)) + '</div>';
       if (t == null) getText((WL.dir || '.history/guides/work-logs') + '/' + w.name + '.md').then(function(x){ wlText[w.name] = x; if (cur === 'worklogs' && wlSel === w.name) renderWl(); });
     }
     mlKeep(el); el.innerHTML = '<div class="mgrid"><aside class="card mlist" aria-label="작업 기록 목록">' + left + '</aside><section class="card mright">' + right + '</section></div>';
-    linkIds(el.querySelector('.dbody'));
+    linkIds(el.querySelector('.dbody')); linkWlRefs(el.querySelector('.mright .kv dd.nxd'), el.querySelector('#wlBody')); linkIds(el.querySelector('.mright .kv'));
+    // 파일 이름 링크(2026-12-02): 문서 목록을 처음 읽는 동안은 링크 없이 그리고, 읽고 나면 다시 그린다
+    if (GDOC) linkFiles(el.querySelector('.mright')); else loadGdoc().then(function(){ if (cur === 'worklogs') renderWl(); });
   }
   document.addEventListener('change', function(e){ if (e.target.id === 'wlStat') { wlStat = e.target.value; wlSel = ''; renderWl(); var s = $('wlStat'); if (s) s.focus(); } });
   document.addEventListener('click', function(e){
