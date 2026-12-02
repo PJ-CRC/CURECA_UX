@@ -2,11 +2,11 @@
   "id": "brex-01_R010",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-02T17:20:23+09:00",
+  "status": "대기",
+  "at": "2026-12-02T17:46:59+09:00",
   "createdAt": "2026-12-02T17:09:08+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R010",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,30 +18,25 @@
   "type": "화면설계 작업 · 1단계 시작",
   "layout": "",
   "text": "화면설계서 작업대기 · Event History · LI-EVT-01-P 외 1화면의 반영 대기 2항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n\nLI-EVT-01-P Event Detail\n- LI-EVT-01-P-R05 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Resolution Notes` (LID-EVT-047) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261125-서보경-event-history, 짝 TI-EVT-01-P-R05)\n\nTI-EVT-01-P Event Detail\n- TI-EVT-01-P-R05 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Resolution Notes` (LID-EVT-047) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261125-서보경-event-history, 짝 LI-EVT-01-P-R05)",
-  "note": "케이스 1 · 1단계 · 20261202-서보경-event-history — 요건 목록을 정리했습니다. 반영 대기 2항목의 UI 확정 글자를 알려 주세요.\n\n**[1단계] 요건 목록을 확인해 주세요**\n작업 기록 20261202-서보경-event-history · 출처: 반영 대기 LI-EVT-01-P-R05 · TI-EVT-01-P-R05 (점검 발견 R004 평가) · 지나가는 단계 1 → 2 → 3 → 4 → 5\n\n**1. 요건 목록**\n- 요건 1. Event Detail의 `Resolution Notes` (LID-EVT-047) 화면 글자를 UI 확정 글자와 맞춤\n  - 경로: 1 글자 · 표기만 · 가볍게 / UI 작업: 대상 아님\n  - Event Detail (LI-EVT-01-P) · 케이스 1 · 작업 대상 O\n  - Event Detail (TI-EVT-01-P) · 케이스 1 · 작업 대상 O\n- 두 화면 모두 「지금 글자가 맞음」이면 2 ~ 4단계는 해당 없음으로 지나가고 5단계에서 반영 대기를 닫습니다.\n\n**2. 찾았지만 대상 아님**\n- Event History (LI-EVT-P) · (TI-EVT-P): 같은 글자 `Resolution Notes`가 Export 저장 항목 목록에만 있음 (화면 표기 글자가 아님, LID-EVT-047 사용 화면은 Event Detail 둘뿐)\n\n**3. 영향 화면** — 없음. 같은 글자로 찾았으나 다른 메뉴에서 맞춰 고칠 화면이 없음\n\n**4. 대상 화면의 반영 대기 항목** (언어셋 줄 확인 — 아래 Q1 · Q2)\n- 참고: 지금 두 기획 프레임에 보이는 영역 이름은 `Notes` (LID-EVT-033)이고, `Resolution Notes`는 LI-EVT-01-P 케이스 제목(Case 1. Resolution Notes - Inline edit)에만 있습니다.\n\n**[질문 대기] 답해 주실 것**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ1 Event Detail (LI-EVT-01-P) 케이스 Case 1: `Resolution Notes` (LID-EVT-047)의 UI 확정 글자\n  - 지금 글자가 맞음\n    - LI-EVT-01-P-R05를 5단계에서 반영 완료 (UI와 같음)\n  - UI 글자 직접 적음\n    - 적은 글자로 화면 글자를 고치고 5단계에서 언어셋 English도 고침\nQ2 Event Detail (TI-EVT-01-P) #3: `Resolution Notes` (LID-EVT-047)의 UI 확정 글자\n  - 지금 글자가 맞음\n    - TI-EVT-01-P-R05를 5단계에서 반영 완료 (UI와 같음)\n  - UI 글자 직접 적음\n    - 적은 글자로 화면 글자를 고치고 5단계에서 언어셋 English도 고침\nQ3 위 요건 목록과 흐름대로 진행하고 2단계로 넘어갈까요\n  - 이대로 진행 (추천)\n  - 고칠 곳 있음\n\n규칙 점검: 1단계 「하지 않는 것」 지킴 (안을 만들지 않고 UI 확정 글자를 물음) · 마침 점검은 답을 받은 뒤\n작업 기준: basis 2026-12-02 17:19 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "[1단계] Q1 · Q2에 UI 확정 글자를(같으면 「지금 글자가 맞음」), Q3에 진행 여부를 골라 주세요.",
-    "options": [
-      {
-        "label": "Q1 · Q2 지금 글자가 맞음, 이대로 진행"
-      },
-      {
-        "label": "UI 글자를 적어 보냄"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-02T17:18:56+09:00",
       "by": "서보경",
       "q": "Event Detail 두 화면이 보기 전용 페이지(Event History_tobe(완료))에 있습니다. 어떻게 할까요?",
       "text": "작업 페이지를 Event History_tobe(완료)로 바꿈, 이어서 진행"
+    },
+    {
+      "at": "2026-12-02T17:46:59+09:00",
+      "by": "서보경",
+      "q": "[1단계] Q1 · Q2에 UI 확정 글자를(같으면 「지금 글자가 맞음」), Q3에 진행 여부를 골라 주세요.",
+      "text": "Resolution Notes -> Notes 가 맞아. Notes로 변경해줘"
     }
   ],
   "raws": [
