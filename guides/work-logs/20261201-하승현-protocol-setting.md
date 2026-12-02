@@ -328,13 +328,14 @@ started: 2026-12-01
 | Q1 | Pre-Treatment Protocol 최대 개수 (POL-TST-006 규칙 7은 Extraction만, 요청자 답 고객 확인) | TI-STN-03-01 #3 · TI-STN-03-01-01 #1 · LI-STN-03-01 #3 | DS-0027 | O | |
 | Q2 | Sample Type별 Process 최대 개수 (기존 "N개 (수정 필요)", 요청자 답 고객 확인) | TI-STN-03-01-02-01-M #3 · #3-3 | DS-0028 | - (T-IOS만) | |
 | Q3 | 사용 중(Applied)인 Protocol 삭제 가능 여부 (POL-TST-006에 없음) | TI-STN-03-01-01 #2 · TI-STN-03-02-01 #2 | DS-0029 | - (T-IOS만) | |
-| Q4 | Operation conditions 순서 조정 · 추가 · 삭제 버튼 둘지 (버전 메모 v2.1.14에만 있음, 디스크립션 · 화면에 없음, Confirm_011은 카탈로그 `삭제`) | TI-STN-03-02-02-M #2 | | - (T-IOS만) | |
-| Q5 | 검체별 디폴트 Setting 값 (기존 "검체 배치롤 엑셀 파일 참고", 저장소에 없음) | TI-STN-03-01-02-01-M #3 · #3-3 | | - (T-IOS만) | |
-| Q6 | Process가 1개만 남았을 때 [Delete] 동작 (기존 최소 1개만 적힘) | TI-STN-03-01-02-01-M #3-4 | | - (T-IOS만) | |
-| Q7 | Mixing time(min) 범위 (화면 머리 `0.0 ~ 999.9` / 세부정의 `0 ~ 60`) | TI-STN-03-02-02-V · M · LI-STN-03-02-02 Operation conditions | | O | |
-| Q8 | Operation conditions Temp.를 Heating 없는 Plate(4 · 5 · 7 · 8) Step에서도 설정하는지 (POL-TST-007 규칙 3) | TI-STN-03-02-02-M #2 (V · L 보기 값) | | O | |
-| Q9 | Extraction Protocol이 25개일 때 [Copy] 동작 (POL-TST-006 규칙 7) | TI-STN-03-02 목록 [Copy] | | - (T-IOS만) | |
-| Q10 | 장비 통합 상태로 비활성일 때 안내 배너를 보이는지 (POL-TST-001 규칙 3은 Policy Setting 규칙) | TI-STN-03-01 · 03-02 #4 · [Copy], TI-STN-03-01-02-01-V #2, TI-STN-03-02-02-V #4 | | - (T-IOS만) | |
+| Q4 | Operation conditions 순서 조정 · 추가 · 삭제 버튼 둘지 (버전 메모 v2.1.14에만 있음, 디스크립션 · 화면에 없음, Confirm_011은 카탈로그 `삭제`) | TI-STN-03-02-02-M #2 | | - (T-IOS만) | 두지 않음 (2026-12-02) — 화면 그대로 |
+| Q5 | 검체별 디폴트 Setting 값 (기존 "검체 배치롤 엑셀 파일 참고", 저장소에 없음) | TI-STN-03-01-02-01-M #3 · #3-3 | | - (T-IOS만) | 개발사에 공유되어 있음 (2026-12-02) — 기존 문구 그대로 |
+| Q6 | Process가 1개만 남았을 때 [Delete] 동작 (기존 최소 1개만 적힘) | TI-STN-03-01-02-01-M #3-4 | | - (T-IOS만) | 비활성 (2026-12-02) → C24 |
+| Q7 | Mixing time(min) 범위 (화면 머리 `0.0 ~ 999.9` / 세부정의 `0 ~ 60`) | TI-STN-03-02-02-V · M · LI-STN-03-02-02 Operation conditions | | O | 0 ~ 60 (2026-12-02) → C25 |
+| Q8 | Operation conditions Temp.를 Heating 없는 Plate(4 · 5 · 7 · 8) Step에서도 설정하는지 (POL-TST-007 규칙 3) | TI-STN-03-02-02-M #2 (V · L 보기 값) | | O | Heating Plate만 (2026-12-02) → C26 |
+| Q9 | Extraction Protocol이 25개일 때 [Copy] 동작 (POL-TST-006 규칙 7) | TI-STN-03-02 목록 [Copy] | | - (T-IOS만) | Alert 노출 (2026-12-02) → C27, Alert 코드 · 문구는 Q11 |
+| Q10 | 장비 통합 상태로 비활성일 때 안내 배너를 보이는지 (POL-TST-001 규칙 3은 Policy Setting 규칙) | TI-STN-03-01 · 03-02 #4 · [Copy], TI-STN-03-01-02-01-V #2, TI-STN-03-02-02-V #4 | | - (T-IOS만) | 보이지 않음 (2026-12-02) — 화면 그대로 |
+| Q11 | Extraction Protocol이 25개일 때 [Copy] 선택 시 띄울 Alert 코드 · 문구 (Q9 답 Alert 노출, 카탈로그에 맞는 Alert 없음) | TI-STN-03-02 #5-5 | | - (T-IOS만) | |
 
 ## 변경 확인
 
