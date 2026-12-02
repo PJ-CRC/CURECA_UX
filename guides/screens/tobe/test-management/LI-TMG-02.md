@@ -54,8 +54,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - Total Batches : 하단 Batch List에 노출되고 있는 Batch 개수
   - Progress : 전체 Batch 기준 검사 진행률
   - Remaining Time : 전체 Batch 기준 잔여 검사 시간
-  - Elapsed Time : 전체 Batch 기준 누적 검사 시간
-  - Estimated Total Time : 전체 Batch 기준 총 예상 소요 시간
+  - <span style="color:red">Elapsed</span> : 전체 Batch 기준 누적 검사 시간
+  - <span style="color:red">Estimated Total</span> : 전체 Batch 기준 총 예상 소요 시간
 
 **2-2  전체 Product 검사 상태별 현황 정보 영역**
 - 정의
@@ -102,8 +102,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - End Date/Time : Batch에 포함된 Sample 중, 최종 Sample의 검사 결과가 <span style="color:red">D.A PC</span> 시스템으로부터 수신 완료된 시점
   - Progress : 해당 Batch 기준 검사 진행률
   - Remaining Time : 해당 Batch 기준 잔여 검사 시간
-  - Elapsed Time : 해당 Batch 기준 누적 검사 시간
-  - Estimated Total Time : 해당 Batch 기준 총 예상 소요 시간
+  - <span style="color:red">Elapsed</span> : 해당 Batch 기준 누적 검사 시간
+  - <span style="color:red">Estimated Total</span> : 해당 Batch 기준 총 예상 소요 시간
 - 정책 참고 : POL-SMP-002, POL-SMP-004
 
 **3-2  Product 검사 상태별 현황 정보 영역**
@@ -195,9 +195,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | 장비 통합 상태 | Running | `glossary/status-values.csv` 장비 통합 상태, 기존 원본 (3543:117342) |
-| 2-1 · 2-2 · 2-3 | 전체 요약 | 기존 원본 그대로 (Total Batches 3 · Remaining Time 07 : 04 · 57% · 7 hr 51 min · 14 hr 55 min · 2,011 / 3,721 (STAT 96) · Completed 1,532 · Failed 42 · Not Tested 437, 단계 5개 값) | 기존 원본 (3543:117342). 단계 이름 `glossary/test-stages.csv` |
-| 3 · 3-1 · 3-2 · 3-3 | Batch 카드 | 기존 원본 3행 그대로 (BAT-2026-0901-003 · 002 · 001 순서). 003 카드 Completed 1532 → 1,532 | 기존 원본 (3543:117342) |
-| Case 1 ~ 4 | 케이스 조각 | 기존 원본 그대로. Not tested → Not Tested, Completed 1532 → 1,532 | 기존 원본 (3543:117852) |
+| 2-1 · 2-2 · 2-3 | 전체 요약 | 기존 원본 그대로 (Total Batches 3 · Remaining Time 07 : 04 · 57% · 07h 51m · 14h 55m · 2,011 / 3,721 (STAT 96) · Completed 1,532 · Failed 42 · Not Tested 437, 단계 5개 값) | 기존 원본 (3543:117342). 단계 이름 `glossary/test-stages.csv` |
+| 3 · 3-1 · 3-2 · 3-3 | Batch 카드 | 기존 원본 3행 그대로 (BAT-2026-0901-003 · 002 · 001 순서). 003 카드 Completed 1532 → 1,532. 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16) | 기존 원본 (3543:117342) |
+| Case 1 ~ 4 | 케이스 조각 | 기존 원본 그대로. Not tested → Not Tested, Completed 1532 → 1,532, Elapsed Time → Elapsed, Estimated Total Time → Estimated Total, 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16) | 기존 원본 (3543:117852) |
 
 ## 화면 표기 글자
 
@@ -209,8 +209,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Not Initialized | 케이스 Case 2-2 (상태값) | |
 | Total Batches | 화면 2-1 | |
 | Remaining Time | 화면 2-1 · 3-1 | |
-| Elapsed Time | 화면 2-1 · 3-1 | |
-| Estimated Total Time | 화면 2-1 · 3-1 | |
+| Elapsed | 화면 2-1 · 3-1 | |
+| Estimated Total | 화면 2-1 · 3-1 | |
 | Progress | 화면 2-1 · 2-2 · 3-1 · 3-2 | |
 | Processed | 화면 2-2 · 3-2 | |
 | Total | 화면 2-2 · 3-2 | |
@@ -226,7 +226,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Batch List | 화면 3 | |
 | Start Date/Time | 화면 3-1 | |
 | End Date/Time | 화면 3-1 | |
-| hr | 화면 2-1 · 3-1 | |
-| min | 화면 2-1 · 3-1 | |
+| 00h 00m | 화면 2-1 · 3-1 (시간 값 꼴) | |
 | Batch ({n}) | 케이스 Case 3 (n = 1 ~ 5) | |
 | There are no tests in progress. | 케이스 Case 2 | |
