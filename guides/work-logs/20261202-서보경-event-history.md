@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Event History (EVT)
 cids: [LI-EVT-01-P, TI-EVT-01-P]
@@ -193,5 +193,21 @@ started: 2026-12-02
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: 없음 (영향 화면 없음)
+- 고친 카탈로그 줄: 없음
+
+**5단계 (2026-12-02)**
+
+| 절차 · 순서 | 결과 |
+| --- | --- |
+| 1-1 이 작업의 논의 대상 | 없음 (`work`에 이 작업 기록 이름이 적힌 논의 대상 없음) |
+| 1-2 · 2-2 반영 대기 | LI-EVT-01-P-R05 · TI-EVT-01-P-R05 `반영 완료 (2026-12-02)`, `pending/closed.md`로 옮김. 영향 화면 없음 |
+| 1-3 · 2-1 IA | 해당 없음 (새 CID · 바뀐 IA 내용 없음) |
+| 1-4 · 2-3 User Type · L-IOS Client Mode | 해당 없음 (화면 MD `user_type` · `client_mode`와 `policy/permission-matrix.csv` · `client-mode-matrix.csv` Event History 줄이 같음) |
+| 2-4 정책 | 해당 없음 (결정 없음) |
+| 1-5 · 2-5 언어셋 | 변경 1줄: LID-EVT-047 `Resolution Notes` 상태 `삭제` (쓰는 화면이 남지 않음), LID-EVT-033 `Notes`에 `변경 (ID 변경)` 이력 (CID는 이미 있음). 화면 MD Language ID는 이미 LID-EVT-033. `db/event-history.md` 머리 개수 · 변경 이력, `db/history.md` 항목 이력 2줄. 반영 대기 "변경 후"의 "언어셋 줄 English를 UI 글자로 고침"은 같은 글자가 LID-EVT-033에 이미 있어 `language-set/README.md` "화면설계 흐름에서 반영하는 법"(`변경` — `있음`)대로 두 ID로 두지 않음 |
+| 2-6 Common UX | 하지 않음 (규칙대로) |
+| 2-7 화면 변경 이력 | 2.1.14 · 2026-12-02 · LI-EVT-01-P / TI-EVT-01-P 한 줄 |
+| 2-8 Alert · Confirm 페이지 | 해당 없음 (고친 카탈로그 줄 없음) |
+| 2-9 모아 둔 질문 | 없음 |
+| 1-6 끝난 방식 | 반영 |
