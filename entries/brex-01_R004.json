@@ -2,11 +2,11 @@
   "id": "brex-01_R004",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-02T09:29:39+09:00",
+  "status": "대기",
+  "at": "2026-12-02T09:32:34+09:00",
   "createdAt": "2026-11-30T19:42:38+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R004",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,27 +18,25 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3538-16293&t=OAli4FcnreqZfh0m-1",
-  "note": "케이스 3 · 4단계 · 20261130-서보경-dashboard — 언어셋을 정리했고 비슷한 글자 · 표기 규칙 질문 6개에 답을 기다립니다.\n\n**한 일**\n- 작업 페이지 「Dashboard_tobe(작업중)」로 되돌린 것 확인, 이어서 진행\n- 언어셋 DB 대조: 작업 기록 「언어셋」 절에 신규 11줄 · 변경 1줄(Empty → Insufficient) · 제거 1줄(View All) · DB 맞춤(CID 추가 24개 · 추가 3줄 · 제거 2줄: Door · Closed), 새로 넣을 줄 4개(진행 Popup 글자, 지워진 LID-DAS-010 ~ 013 번역을 옮김)\n- 화면 MD TI-DAS · LI-DAS 「화면 표기 글자」 표에 Language ID 채움(질문 걸린 줄 · 5단계에 채울 줄 빼고)\n- UI 작업 대상 아님이라 UI팀에 넘길 것은 만들지 않음\n\n**[질문 대기]**\nQ17 화면 3 `Elapsed Time`과 언어셋 `Elapsed`(LID-TMG-026)\n  - 다른 글자 (추천)\n    새 줄로 넣음. 화면과 Test Status To-Be가 Elapsed Time\n  - 같은 글자\n    LID-TMG-026을 씀\nQ18 화면 3 `Estimated Total Time`과 언어셋 `Estimated Total`(LID-TMG-027)\n  - 다른 글자 (추천)\n  - 같은 글자\nQ19 화면 3 시간 단위 `hr · min`과 언어셋 `00h 00m`(LID-TMG-028)\n  - 다른 글자 (추천)\n    hr 새 줄 · min은 LID-STN-173, 00h 00m은 이 화면 CID를 뺌\n  - 같은 글자\nQ20 화면 3 `Progress (Processed / Total)`을 어느 문구로 볼지\n  - 나눔 (추천)\n    Progress (LID-SPT-003) · Processed (LID-DAS-017) · Total (LID-SPT-023), TI-TMG-02 표도 나눔\n  - 한 글자\n    새 줄 하나로\nQ21 공통 글자 규칙과 다른 화면 글자 3개를 규칙대로 고칠지: `Shown only if system running or Inbound Trolley docked` → 끝에 `.` (안내 문구) / `No actions required` → `No actions required.` (안내 문구) / `Run(Test) is being stopped` → `Run(Test) Is Being Stopped` (Popup 메인 = 타이틀)\n  - 규칙대로 고침 (추천)\n    화면 · 화면 MD를 고치고 언어셋은 표기 규칙 변경으로 둠\n  - 그대로\nQ22 언어셋 Dashboard 상태값 줄(Initializing · Ready · Stopping · Partial Running · Paused · Error)은 화면 4 · 5 값으로 나오지만 화면 MD 표에는 예시 Running만 있음\n  - 표에 더함 (추천)\n    화면 MD 표에 상태값 줄을 더하고 언어셋 CID를 남김\n  - DB에서 뺌\n    DB 맞춤 (제거)\n\n[참고]\n- Alert_056 글자는 Alert 카탈로그 소관이라 언어셋 대상 아님\n- `Door`(LID-INS-011)는 언어셋 v0.05가 Dashboard 버튼을 Door로 바꾼 줄이지만 화면은 요청자 확인 4대로 Door Control → DB 맞춤 (제거)\n\n규칙 점검: 4단계 절차 4 순서 1 ~ 4 · 「작업 기록에 쓰는 것」 지킴. 질문은 순서 5에서 모아 물음\n\n작업 기준: basis 2026-12-01 16:32 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "언어셋 정리에서 나온 Q17 ~ Q22에 답해 주세요(추천대로면 「추천대로 진행」).",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-02T09:23:23+09:00",
       "by": "서보경",
       "q": "작업 페이지가 「Test Order_tobe(3단계 완료>작업대기)」로 바뀌어 Dashboard 작업을 이어 갈 수 없습니다. Workbench에서 작업 페이지를 「Dashboard_tobe(작업중)」로 되돌린 뒤 답해 주세요.",
       "text": "작업 페이지 되돌림, 이어서 진행"
+    },
+    {
+      "at": "2026-12-02T09:32:34+09:00",
+      "by": "서보경",
+      "q": "언어셋 정리에서 나온 Q17 ~ Q22에 답해 주세요(추천대로면 「추천대로 진행」).",
+      "text": "고른 답 확인해주고, 그리고 디스크립션 문구 빨간색 제거해줘"
     }
   ],
   "raws": [
