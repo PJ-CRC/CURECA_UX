@@ -129,8 +129,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | --- | --- | --- | --- |
 | - | 화면 제목 | Run Preparation | 기존 원본 (`Run_asis` LI-RUN-02-01 `3543:78975`) |
 | 1 | 진행 상태 | STEP 1 Check Samples / STEP 2 Check Test Protocol (현재) / STEP 3 Check Consumables / STEP 4 Check Reagents / STEP 5 Check Waste Bin/Bottle | 기존 원본, 공통 글자 규칙 |
-| 2 · 2-1 | Pre-Treatment 리스트 | 기존 원본 9행 그대로 (첫 행 Protocol Name만 Seegene Protocol → SG protocol, Applied · 선택) | 기존 원본, POL-TST-006 정의 |
-| 3 · 3-1 | Extraction 리스트 | 기존 원본 9행 그대로 (첫 행 Protocol Name만 Seegene Protocol → SG protocol, 둘째 행 Extraction Test Protocol AA Applied · 선택) | 기존 원본, POL-TST-006 정의 |
+| 2 · 2-1 | Pre-Treatment 리스트 | 기존 원본 9행 그대로 (첫 행 Protocol Name만 Seegene Protocol → SG protocol, Applied · 선택) / 10행: Pre-Treatment Test Protocol II / - / Admin03 / 2026-03-24 10:24:56 (L-IOS 노출 개수 10개 고정) | 기존 원본, POL-TST-006 정의, 10행 지어 씀 (COMM-5-g) |
+| 3 · 3-1 | Extraction 리스트 | 기존 원본 9행 그대로 (첫 행 Protocol Name만 Seegene Protocol → SG protocol, 둘째 행 Extraction Test Protocol AA Applied · 선택) / 10행: Extraction Test Protocol II / - / Admin05 / 2026-03-24 10:24:56 (L-IOS 노출 개수 10개 고정) | 기존 원본, POL-TST-006 정의, 10행 지어 씀 (COMM-5-g) |
 | 2 · 3 | Items | Items 26 | 기존 원본 |
 
 ## 화면 표기 글자
