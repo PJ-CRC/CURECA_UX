@@ -2,11 +2,11 @@
   "id": "brex-01_R004",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-02T09:39:31+09:00",
+  "status": "진행 중",
+  "at": "2026-12-02T09:39:42+09:00",
   "createdAt": "2026-11-30T19:42:38+09:00",
   "by": "서보경",
-  "doneBy": "서보경",
+  "doneBy": "Claude",
   "pc": "BREX_01",
   "reqId": "R004",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,28 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3538-16293&t=OAli4FcnreqZfh0m-1",
-  "note": "",
+  "note": "Q17 ~ Q22 언어셋 질문 답(요청자 질의) 확인 중\n\n작업 기준: basis 2026-12-01 16:32 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "4385:157",
-      "name": "TI-DAS"
-    },
-    {
-      "nodeId": "4385:163",
-      "name": "LI-DAS"
-    },
-    {
-      "nodeId": "4392:2458",
-      "name": "TI-DAS/Case"
-    },
-    {
-      "nodeId": "4395:1864",
-      "name": "LI-DAS/Case"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
