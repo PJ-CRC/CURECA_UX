@@ -170,7 +170,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Run Preparation | 화면 제목 | LID-RUN-012 |
-| STEP {n} | 화면 1 (n = 1 · 2 · 3 · 4) | |
+| STEP {n} | 화면 1 (n = 1 · 2 · 3 · 4) | LID-STN-063 |
 | Check Samples | 화면 1 | |
 | Check Consumables | 화면 1 | |
 | Check Reagents | 화면 1 | |
