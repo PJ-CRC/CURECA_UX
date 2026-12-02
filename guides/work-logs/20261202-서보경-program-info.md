@@ -105,7 +105,7 @@ started: 2026-12-02
 | 4 LI-INF 화면 정보 (항목으로 꺼내 물음) | Information (LI-INF) | LI-INF-R01 | 화면 정보 CID "LI-STN-02", 경로 "Information", Ver 1.0 (TI-INF는 2.0) | LI-INF, Information > Program Info, 버전 확인 | 반영 (Q4, Ver 1.0 그대로) |
 | 5 Release Notes 이름 (항목으로 꺼내 물음) | Release Notes Popup (TI-INF-01-P) | TI-INF-01-P-R02 | "Release Notes"(화면), "Release Note"(IA) | 하나로 통일 | 반영 (Q5, Release Notes) |
 | 5 Release Notes 이름 (항목으로 꺼내 물음) | Information (TI-INF) | TI-INF-R04 | 버튼 "Release Notes", IA "Release Note" | 하나로 통일 | 반영 (Q5, Release Notes) |
-| 6 Data reset 기준 시점 (항목으로 꺼내 물음) | Installation information Popup (TI-INF-02-P) | TI-INF-02-P-R03 | 4 Data reset이 최초 설치 때 값인지, 업데이트 때 값인지 (1은 최신 업데이트 일시) | 기준 시점을 1과 맞춤 | Q6 다시 물음 (요청자가 Data reset이 무엇인지 되물음, 2026-12-02) |
+| 6 Data reset 기준 시점 (항목으로 꺼내 물음) | Installation information Popup (TI-INF-02-P) | TI-INF-02-P-R03 | 4 Data reset이 최초 설치 때 값인지, 업데이트 때 값인지 (1은 최신 업데이트 일시) | 기준 시점을 1과 맞춤 | 제외 (Q6, 바꾸지 않음: 1 · 2 설치 일시 · 버전은 최신 설치 기준, 4 Data reset은 최초 설치 때 선택한 값 - 지금 디스크립션 그대로) |
 | 7 무엇으로 바꿀지 아직 정해지지 않은 항목 | Information (TI-INF) | TI-INF-R02 | 화면 이름 "Information", IA 화면 이름 "Program Info" | 하나로 맞춤 | 반영 (Q7, Program Info) |
 | 7 무엇으로 바꿀지 아직 정해지지 않은 항목 | Information (TI-INF) | TI-INF-R05 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | 이번엔 안 함 (Q8) |
 | 7 무엇으로 바꿀지 아직 정해지지 않은 항목 | Information (LI-INF) | LI-INF-R04 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | 이번엔 안 함 (Q8) |
