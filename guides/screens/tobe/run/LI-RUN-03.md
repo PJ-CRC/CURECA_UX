@@ -32,7 +32,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - 단, Check Test Protocol 단계가 노출될 경우 Step 4로 노출
 - 동작
   - 페이지 이탈 시(LNB 메뉴 선택 등) Confirm 노출 : Confirm_001
-  - <span style="color:red">Run Preparation 진행 중 Trolley 도킹 해제 및 STAT Storage 장착 해제 시</span> Alert 노출 : Alert_001
+  - <span style="color:red">Run Preparation 진행 중 Sample 정보를 읽지 못한 경우 (예: Trolley 도킹 해제, STAT Storage 장착 해제)</span> Alert 노출 : Alert_001
 - User Type : Service, Admin, User
 - L-IOS Client Mode : Main Mode, Console Mode
 - 정책 참고 : POL-SMP-007
@@ -253,7 +253,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
 | 0 | Confirm | Confirm_001 | 페이지 이탈 시(LNB 메뉴 선택 등) | OK 선택 시 → Confirm이 닫힌 후, Dashboard로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘, 기존 작업 화면 유지 |
-| 0 | Alert | Alert_001 | Run Preparation 진행 중 Trolley 도킹 해제 및 STAT Storage 장착 해제 시 | OK 선택 시 → Alert이 닫힌 후, Dashboard로 이동 |
+| 0 | Alert | Alert_001 | Run Preparation 진행 중 Sample 정보를 읽지 못한 경우 (예: Trolley 도킹 해제, STAT Storage 장착 해제) | OK 선택 시 → Alert이 닫힌 후, Dashboard로 이동 |
 | 6 | Confirm | Confirm_001 | [Cancel] 클릭 시 | OK 선택 시 → Confirm이 닫힌 후, Dashboard로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘, 기존 작업 화면 유지 |
 
 ## 화면 예시 글자
