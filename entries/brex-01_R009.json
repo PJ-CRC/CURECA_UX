@@ -2,8 +2,8 @@
   "id": "brex-01_R009",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-02T17:03:49+09:00",
+  "status": "보류",
+  "at": "2026-12-02T17:08:33+09:00",
   "createdAt": "2026-12-02T16:57:44+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "SMTP setting 메뉴 옮겨주되, 2단계까지하고 멈춰줘\n\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-595084&t=IZQQjTvEOD02fTit-1",
-  "note": "1단계 Q1 답(3단계 질문으로) 반영 · 2단계 진행 준비\n\n작업 기준: basis 2026-12-02 16:59 · 작업규칙 rules @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 1 ~ 2단계 · 20261202-서보경-smtp-setting — 1단계를 마치고 2단계(근거 · 분석)까지 했습니다. 요청대로 3단계 전에 멈췄습니다.\n\n**1단계 마무리**\n- 요청자 확인 1 (TI-STN-06-R01 SMTP Server 예시 값): 반영 (3단계 질문 대기로 그림). 반영 대기 R01을 `작업 중`으로 바꿈\n- 1단계 마침 점검 통과\n\n**2단계 결과**\n- 읽은 근거: POL-SYS-003 (SMTP 연동), POL-ACC-002 규칙 7, 권한 표 SMTP Setting 줄 (Service · Admin, T-IOS만), Alert Confirm_010 · Alert_017 · Confirm_016, PD-0002, Common UX COMM-5-t · COMM-5-w\n- 정책 수정 범위: 없음 (논의 대상 새로 만들지 않음)\n- 영향 화면: 2단계에서 더한 것 없음\n- 기존 화면이 기준과 다른 곳: C1 [Save] → Confirm_010 OK 뒤 Alert_017(The save is complete.)을 디스크립션에 적음 (Alert 카탈로그)\n\n**[질문 대기] 3단계에서 그림에 표시하고 4단계에서 답을 받을 것**\n- Q1 Use SMTP Feature를 Disable로 바꿨을 때 저장 방식 (PD-0002)\n- Q2 저장하지 않고 다른 메뉴로 떠날 때 Confirm_016 노출 여부\n- Q3 [Verify] 결과 안내: 기존 화면 안 문구 / Common UX는 성공 Toast · 오류 Alert\n- Q4 Port Number 입력 조건 (안: 숫자만, 1 ~ 65535)\n- 그 밖에 3단계 질문 대기로 넘긴 것: SMTP Server 예시 값(R01), [Verify] 문구가 사라지는 때, Authentication Disable일 때 User ID · Password 칸\n\n규칙 점검: 1 · 2단계의 마침 점검 지킴. 2단계는 물을 것이 없어 원래 바로 3단계로 넘어가지만, 요청 글 「2단계까지하고 멈춰줘」대로 멈춤\n\n작업 기준: basis 2026-12-02 16:59 · 작업규칙 rules @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "요청대로 2단계(근거 · 분석)까지 마치고 멈췄습니다. 3단계(화면 설계)를 이어서 할까요?",
+    "options": [
+      {
+        "label": "3단계 진행"
+      },
+      {
+        "label": "여기서 멈춤"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-02T17:02:20+09:00",
