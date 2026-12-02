@@ -204,6 +204,7 @@ table.sh td textarea{width:100%;min-width:140px;min-height:30px;padding:4px 6px;
 .mitem[aria-current="true"]{background:var(--accent-soft)}
 .mitem b{display:block;font-size:14px;font-weight:700;line-height:1.45}
 .mitem span{display:block;font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mitem b .bln{font-style:normal;font-weight:400;font-size:12.5px;color:var(--ink-3);margin-left:6px;white-space:nowrap}
 .mitem b .mnc{display:inline-block;font-style:normal;font-weight:500;font-size:11.5px;line-height:1.5;color:var(--ink-3);background:var(--surface-2);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
 .mitem[aria-current="true"] b .mnc{background:var(--surface)}
 .mitem:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -1238,7 +1239,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     var left = '<div class="mhead"><input type="search" id="blq" class="minp" placeholder="CID · 화면 이름 · 항목 ID 찾기" value="' + esc(blQ) + '" aria-label="화면 · 항목 찾기"></div>' +
       shownG.map(function(g){
         var gw = 0, gd = 0; g.vis.forEach(function(s){ gw += s.wait.length; gd += s.doing.length; });
-        return '<button type="button" class="mitem" data-bl="' + esc(g.name) + '"' + (g.name === blSel ? ' aria-current="true"' : '') + '><b>' + esc(g.name) + '</b><span>화면 ' + g.vis.length + '개' + (g.owner ? ' · ' + esc(g.owner) : '') + '</span><span class="chips">' + (gw ? '<span class="pill warn">대기 ' + gw + '</span>' : '') + (gd ? '<span class="pill prog">작업 중 ' + gd + '</span>' : '') + '</span></button>';
+        return '<button type="button" class="mitem" data-bl="' + esc(g.name) + '"' + (g.name === blSel ? ' aria-current="true"' : '') + '><b>' + esc(g.name) + '<i class="bln">(화면 ' + g.vis.length + '개)</i></b>' + (g.owner ? '<span>' + esc(g.owner) + '</span>' : '') + '<span class="chips">' + (gw ? '<span class="pill warn">대기 ' + gw + '</span>' : '') + (gd ? '<span class="pill prog">작업 중 ' + gd + '</span>' : '') + '</span></button>';
       }).join('') + (!act.length ? '<p class="muted" style="margin:8px">반영 대기 항목이 없습니다.</p>' : !shownG.length ? '<p class="muted" style="margin:8px">「' + esc(blQ.trim()) + '」에 맞는 화면이 없습니다.</p>' : '');
     var G = shownG.filter(function(g){ return g.name === blSel; })[0], right;
     if (!G) right = '<div class="wempty"><b>고칠 화면이 없습니다</b></div>';
@@ -1266,7 +1267,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
           return '<tr data-blcid="' + esc(s.cid) + '"' + '' + ' title="' + esc(s.cid + ' ' + (s.title || '')) + '">' + (W ? '<td>' + (can ? '<input type="checkbox" class="blpick" value="' + esc(s.cid + '|' + r.n) + '" aria-label="' + esc(r.n) + ' 고르기">' : '') + '</td>' : '') +
             // ID → 그 화면의 화면 정의서(메뉴 표라 화면마다 머리 버튼이 없어서)
             '<td class="bid"><a class="idl" href="UX_Guide.html?g=' + encodeURIComponent(BLDOC || 'screens') + '#' + encodeURIComponent(s.cid) + '" title="' + esc(s.cid) + ' 화면 정의서에서 보기">' + esc(r.n) + '</a></td><td class="nw">' + esc(r.kind) + '</td><td>' + esc(r.now) + '</td><td>' + esc(r.to) + '</td><td>' + esc(r.why) + '</td><td class="nw">' + stPill(r.st) +
-            (rq ? '<br><a class="pill ' + (rq.status === '완료' ? 'done' : rq.status === '보류' ? 'warn' : 'prog') + '" href="Figma_Workbench.html?p=' + encodeURIComponent(rq.fileKey || '') + '" title="Workbench 수정 요청">' + esc(rq.id) + ' ' + esc(rq.status) + '</a>' : '') + '</td></tr>';
+            (rq ? '<br><a class="pill ' + (rq.status === '완료' ? 'done' : rq.status === '보류' ? 'warn' : 'prog') + '" href="' + esc(wbLink(rq.fileKey, rq.nodeId)) + '" title="Workbench에서 이 요청 보기(그 화면이 있는 페이지)">' + esc(rq.id) + ' ' + esc(rq.status) + '</a>' : '') + '</td></tr>';
         }).join('') : '<tr><td colspan="7" class="muted">맞는 항목이 없습니다.</td></tr>') +
         '</tbody></table></div>';
     }
@@ -1651,16 +1652,34 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     if (sel.some(function(x){ var f = figOf(x.s.figma); return !f || f.key !== fig.key; })) { WB.alert('고른 화면들의 Figma 파일이 서로 달라 한 요청으로 만들 수 없습니다. 파일마다 나눠 골라 주세요.'); return; }
     var nRows = 0; sel.forEach(function(x){ nRows += x.rows.length; });
     var s = sel[0].s, scrName = sel.length > 1 ? s.cid + ' 외 ' + (sel.length - 1) + '화면' : s.cid + (s.title ? ' ' + s.title : '');
+    // 고른 화면이 있는 Figma 페이지(catalog: 프레임 [id, 이름, …, 섹션 이름, 섹션 id] - 화면 정의서 figma: 링크는 섹션 id). 작업 페이지가 아니면 바꾸고 요청할지 묻는다(2026-12-02)
+    var cat = await api('/api/catalog?key=' + encodeURIComponent(fig.key)).catch(function(){ return null; });
+    var pgOf = function(node){ return ((cat && cat.pages) || []).filter(function(p){ return (p.frames || []).some(function(f){ return f && (f[0] === node || f[7] === node); }); })[0] || null; };
+    var pgs = []; sel.forEach(function(x){ var p = pgOf(figOf(x.s.figma).node); x.pg = p; if (p && pgs.indexOf(p) < 0) pgs.push(p); });
+    if (pgs.length > 1) { WB.alert('고른 화면들이 서로 다른 Figma 페이지에 있습니다.\n' + sel.map(function(x){ return x.s.cid + ' → ' + (x.pg ? x.pg.name : '?'); }).join('\n') + '\n\n요청은 작업 페이지 하나에서만 진행되니 페이지마다 나눠 골라 주세요.'); return; }
+    var pg = pgs[0] || null, edPg = ((cat && cat.pages) || []).filter(function(p){ return p.editable; })[0] || null, change = !!(pg && !pg.editable);
+    if (change) {
+      // 지금 작업 페이지의 대기 · 진행 중 요청(바꾸면 처리할 때 「보류」가 된다)
+      var rq = await api('/api/requests').catch(function(){ return { items: [] }; });
+      var busy = (rq.items || []).filter(function(q){ if (q.fileKey !== fig.key || !/^(대기|진행 중)$/.test(q.status)) return false; var qp = q.nodeId ? pgOf(q.nodeId) : null; return qp ? qp === edPg : !!(edPg && q.page === edPg.name); });
+      if (!(await WB.confirm('「' + pg.name + '」는 지금 작업 페이지가 아닙니다.\n작업 페이지를 이 페이지로 바꾸고 요청할까요?\n\n지금 작업 페이지: ' + (edPg ? edPg.name : '없음') + ' (바꾸면 보기 전용)' +
+        (busy.length ? '\n그 페이지의 대기 · 진행 중 요청 ' + busy.length + '건(' + busy.map(function(q){ return q.id; }).join(', ') + ')은 처리할 때 「보류」가 됩니다.' : '') +
+        '\n\n' + scrName + '의 ' + nRows + '항목으로 화면설계 작업을 등록합니다.', { ok: '바꾸고 요청' }))) return;
+    } else if (!(await WB.confirm('화면설계 작업을 요청할까요?\n' + scrName + '의 ' + nRows + '항목으로 새 작업을 등록합니다.', { ok: '요청' }))) return;
     var text = '화면설계서 작업대기 · ' + (s.menuName ? s.menuName + ' · ' : '') + scrName + '의 반영 대기 ' + nRows + '항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n' +
       sel.map(function(x){ return (sel.length > 1 ? '\n' + x.s.cid + ' ' + (x.s.title || '') + '\n' : '') + x.rows.map(function(r){ return '- ' + r.n + ' [' + r.kind + '] 변경 전: ' + r.now + ' → 변경 후: ' + r.to + (r.why ? ' (근거: ' + r.why + ')' : ''); }).join('\n'); }).join('\n');
-    if (!(await WB.confirm('화면설계 작업을 요청할까요?\n' + scrName + '의 ' + nRows + '항목으로 새 작업을 등록합니다.', { ok: '요청' }))) return;
     b.disabled = true;
     var fixRows = []; sel.forEach(function(x){ x.rows.forEach(function(r){ fixRows.push({ doc: BLDOC, file: x.s.src || x.s.path, n: r.n, cid: x.s.cid }); }); });
-    api('/api/requests', { action: 'add', fileKey: fig.key, fileName: '', nodeId: fig.node, frame: scrName, page: '', editable: true, type: '화면설계 작업 · 1단계 시작', work: '', stage: 0, priority: '보통', layout: '', text: text, by: myName,
-      fixRows: fixRows })
-      .then(function(j){ return loadFixReqs().then(function(){ renderBacklog(); var id = j && j.items && j.items[0] && j.items[0].id; toast((id ? id + ' ' : '') + '화면설계 작업을 요청했습니다. Workbench · 변경 이력에서 진행을 볼 수 있습니다.'); }); })
+    (change ? api('/api/projects', { action: 'editable', key: fig.key, pageId: pg.id }) : Promise.resolve())
+      .then(function(){ return api('/api/requests', { action: 'add', fileKey: fig.key, fileName: '', nodeId: fig.node, frame: scrName, page: pg ? pg.name : '', editable: true, type: '화면설계 작업 · 1단계 시작', work: '', stage: 0, priority: '보통', layout: '', text: text, by: myName,
+        fixRows: fixRows }); })
+      .then(function(j){ return loadFixReqs().then(async function(){ renderBacklog(); var id = j && j.items && j.items[0] && j.items[0].id;
+        // 만든 요청은 Workbench에서 그 화면이 있는 페이지(페이지 전체 보기)의 「이 페이지」 목록에 보인다
+        if (await WB.confirm((id ? id + ' ' : '') + '화면설계 작업을 요청했습니다' + (change ? '(작업 페이지: ' + pg.name + ')' : '') + '.\nWorkbench에서 진행을 볼까요?', { ok: 'Workbench에서 보기', cancel: '닫기' })) location.href = wbLink(fig.key, fig.node); }); })
       .catch(function(err){ b.disabled = false; WB.alert('요청을 만들지 못했습니다.\n' + err.message); });
   });
+  // Workbench에서 그 노드(섹션 · 프레임)가 있는 페이지를 페이지 전체 보기로
+  function wbLink(key, node){ return 'Figma_Workbench.html?p=' + encodeURIComponent(key || '') + (node ? '&pg=1#' + String(node).replace(':', '-') : ''); }
   document.addEventListener('click', async function(e){
     var b = e.target.closest('[data-bl],[data-blk],[data-pl],[data-dsnew],[data-dscancel],[data-dans],[data-dapply],[data-dcancel],[data-dre],[data-dok],[data-dmin]'); if (!b) return;
     var d = b.dataset;

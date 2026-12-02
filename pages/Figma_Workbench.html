@@ -770,9 +770,9 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     if ((m = name.match(/^(Revision history|SB-List|SB-\d-[a-z]|M-RUN|M-Components|Example|시안)/))) return m[1];
     return name;
   }
-  var pages = [], byId = {};
+  var pages = [], byId = {}, bySec = {};   // bySec[섹션 id] = 그 섹션 첫 프레임(화면 정의서 figma: 링크 · 작업대기 요청의 nodeId는 섹션 id, 2026-12-02)
   function build(cat){
-  CAT = cat; pages = []; byId = {};
+  CAT = cat; pages = []; byId = {}; bySec = {};
   var seen = {};
   CAT.pages.forEach(function(pg){
     var frames = (pg.frames || []).slice();
@@ -790,7 +790,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       pages.push(o);
     });
   });
-  pages.forEach(function(p){ byId[p.id] = p; });
+  pages.forEach(function(p){ byId[p.id] = p; if (p.secId && !bySec[p.secId]) bySec[p.secId] = p; });
   }
   build(CAT);
 
@@ -2246,10 +2246,10 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     /* 페이지 전체면 「이 페이지」 = 이 Figma 페이지의 요청(페이지 전체 요청 + 이 페이지 프레임의 요청). 예전 일반 질문(page 없음)은 작업 페이지 것으로 본다 */
     var inPg = function(r){
       if (sent(r)) return r.from.nodeId ? !!(byId[r.from.nodeId] && byId[r.from.nodeId].d1 === cur.d1) : r.from.pageId ? r.from.pageId === cur.pageId : r.from.page === cur.page;
-      if (r.nodeId) return !!(byId[r.nodeId] && byId[r.nodeId].d1 === cur.d1) || (r.frames || []).some(function(f){ return byId[f.nodeId] && byId[f.nodeId].d1 === cur.d1; });
+      if (r.nodeId) { var nf = byId[r.nodeId] || bySec[r.nodeId]; if (nf && nf.d1 === cur.d1) return true; } if (r.nodeId) return (r.frames || []).some(function(f){ return byId[f.nodeId] && byId[f.nodeId].d1 === cur.d1; });
       return reqPg(r, { id: cur.pageId, name: cur.page, editable: cur.editable });
     };
-    var list = filter === 'here' ? items.filter(function(r){ return general ? inPg(r) : sent(r) ? r.from.nodeId === cur.id : (r.nodeId === cur.id || (r.frames || []).some(function(f){ return f.nodeId === cur.id; })); })
+    var list = filter === 'here' ? items.filter(function(r){ return general ? inPg(r) : sent(r) ? r.from.nodeId === cur.id : (r.nodeId === cur.id || (!!cur.secId && r.nodeId === cur.secId) || (r.frames || []).some(function(f){ return f.nodeId === cur.id; })); })
              : items.slice().sort(function(a, b){ return String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')); }).slice(0, 10);
     $('rcount').textContent = filter === 'here' ? (general ? '이 페이지 ' : '이 프레임 ') + list.length + '건' : '최근 ' + list.length + '건';
     var hb = $('rfilter').querySelector('[data-f="here"]'); if (hb) hb.textContent = general ? '이 페이지' : '이 프레임';
@@ -2506,7 +2506,9 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   /* 시작: 시작 안내에 넣은 Figma 링크의 파일을 연다 */
   var parseFig = window.WB.parseFig;   // 공통(common.js): Figma 링크 → {key, node}
   function start(){
-    var h = location.hash.slice(1).replace('-', ':');
+    var h = location.hash.slice(1).replace('-', ':'); if (!byId[h] && bySec[h]) h = bySec[h].id;
+    // ?pg=1: 주소의 #노드가 있는 페이지를 페이지 전체 보기로(작업대기 · 요청 안내 링크, 2026-12-02)
+    var asPg = new URLSearchParams(location.search).get('pg') === '1';
     var ed = pages.filter(function(x){ return x.editable; });
     /* 처음 보는 프레임: 작업 링크가 가리키는 프레임 → 그 링크의 페이지(수정 가능 페이지) 첫 프레임 */
     var home = byId[FILE.node] || ed[0] || pages[0];
@@ -2517,7 +2519,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     if (!byId[h] && !byId[saved] && (emptyPg(saved) || (edEmpty && !byId[FILE.node]))) { selectEmpty(emptyPg(saved) ? saved : edEmpty); loadComments(true); return; }
     if (!home) { showWaiting(); return; }
     /* 기본은 페이지 전체(주소에 프레임 #이 있거나 지난번에 프레임을 보고 있었으면 그 프레임) */
-    if (byId[h]) go(h, false);
+    if (byId[h]) go(h, false, asPg);
     else go(byId[saved] ? saved : home.id, false, store('wb.mode.' + FILE.key) !== 'frame');
     if (live) $('cap').textContent = capText(cur);
     loadComments(true);   // Figma 댓글(토큰이 있을 때만 버튼이 보인다)
@@ -2586,7 +2588,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       return true;
     }).catch(function(){ if (first) showWaiting(); return false; });
   }
-  window.addEventListener('hashchange', function(){ var id = location.hash.slice(1).replace('-', ':'); if (byId[id] && cur && (id !== cur.id || general)) go(id, false); });
+  window.addEventListener('hashchange', function(){ var id = location.hash.slice(1).replace('-', ':'); if (!byId[id] && bySec[id]) id = bySec[id].id; if (byId[id] && cur && (id !== cur.id || general)) go(id, false); });
   /* ── 프로젝트 탭: 열어 둔 프로젝트 목록(wb.tabs)은 이 브라우저의 모든 창이 같이 쓰고, 보고 있는 프로젝트는 창마다 주소(?p=)로 정한다 ── */
   var PROJ = [], TABS = [], TEAMP = [];   // TEAMP: 지금 팀의 팀 프로젝트(계정 관리에서 정한 순서, 서버가 이 PC에 등록해 둠)
   function projOf(k){ return PROJ.filter(function(p){ return p.key === k; })[0]; }
