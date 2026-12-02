@@ -10,7 +10,7 @@ test: false
 basis_start: 2026-12-01 15:34 · history dec14ca57
 basis:
 basis_versions:
-  rules:Q2 |Q3 |C2 |C15 |C15 (1-3), C10 (1-2 목록을 바꿈) |C15 |C3 |
+  rules:
   policy:
   glossary:
   screens:
