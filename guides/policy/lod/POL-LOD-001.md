@@ -70,3 +70,4 @@ Event Message는 Instrument와 개발사가 만들고, CURECA 화면은 받은 �
 | | 2026-11-06 | Inbound Trolley는 Sample이 남아 있으면 도킹 해제 불가, 비면 Run 중에도 해제 가능 (규칙 6 · 7). 규칙 번호 다시 매김 | MT-20261026-01, 사용자 확인 |
 | | 2026-11-06 | 제조사별 도킹(규칙 10), 도킹 해제는 Door 상태로(규칙 11), 도킹된 Trolley 스캔 알럿(규칙 12, 추가 예정), 관련 Event 참고 | MT-20260828-01, MT-20261021-01, MT-20261105-01 |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
+| | 2026-12-02 | 규칙 10: 단디메카 "유리문을 닫으면 Door가 자동으로 잠기고 Trolley가 도킹됨" → "유리문을 닫으면 Trolley가 자동으로 도킹됨. Door는 [Lock]으로 잠금, Run은 잠긴 뒤 이어서 진행" (DS-0017과 맞춤, 작업 기록 20261130-최고관리자-instrument 요청자 확인 16) | DS-0017, 요청자 확인 (최고관리자, 2026-12-02) |

@@ -24,7 +24,7 @@ Sample을 담은 Trolley를 받아 Prep 시스템에 넣고, 처리한 Sample을
 4. 그래서 Inbound Trolley 1F에는 Tray를 두지 않고, Outbound Trolley 1F에는 빈 Tray를 둠 (POL-LOD-001 규칙 8)
 5. 가동 중 Door (Left) · (Right)는 Trolley 교체를 위해 조건부로 열 수 있음 (`policy/equipment-states.md` 5절)
 6. Sample Rack이 1개라도 남아 있으면 Tray · Trolley 값이 리셋되지 않고 사용 중으로 봄 (`policy/policy-backlog.md` 13번 상세)
-7. 도킹 방식이 제조사마다 다름: 단디메카는 센서로 확인하고 유리문을 닫으면 자동으로 잠기고 도킹되며 진행하던 Run을 이어 감. 로체시스템즈는 QR 스캔 후 유리문을 닫고 걸쇠를 걸어 도킹함. 도킹 해제는 Door Control [Unlock]으로 함 (POL-LOD-001 규칙 10 · 11)
+7. 도킹 방식이 제조사마다 다름: 단디메카는 센서로 확인하고 유리문을 닫으면 자동으로 도킹됨. Door는 자동으로 잠기지 않고 Door Control [Lock]으로 잠그며, 잠긴 뒤 진행하던 Run을 이어 감 (POL-EQP-008 규칙 3 · POL-EQP-004 규칙 7). 로체시스템즈는 QR 스캔 후 유리문을 닫고 걸쇠를 걸어 도킹함. 도킹 해제는 Door Control [Unlock]으로 함 (POL-LOD-001 규칙 10 · 11)
 8. 단디메카 장비는 Sample Storage에 냉장 Buffer 4칸이 있고, 로체시스템즈 장비는 Buffer 공간이 없음 (MT-20260820-01)
 9. 장비는 Inbound Trolley의 Rack을 꽂힌 순서대로 가져가지 않고, 알고리즘으로 정한 최적 순서에 맞춰 가져감 (MT-20260827-01, 2026-11-06 사용자 설명)
 10. 참고 Event: [Run Start] 뒤 회수 Trolley의 Door를 연 기록이 없으면 Warning Event가 생김 (POL-LOD-001 참고)
