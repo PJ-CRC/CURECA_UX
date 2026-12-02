@@ -2,8 +2,8 @@
   "id": "brex-01_R008",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-02T19:40:19+09:00",
+  "status": "보류",
+  "at": "2026-12-02T19:41:54+09:00",
   "createdAt": "2026-12-02T11:09:55+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,30 @@
   "type": "요청",
   "layout": "",
   "text": "Dashboard 작업페이지로 요청했던 'JKSB-R007' 이거 다시 여기 작업페이지로 해줘",
-  "note": "4단계 · 버전 표기 V1.01.005로 되돌리기(화면 MD · Figma) · Q3 글자 대조 준비 중\n\n작업 기준: basis 2026-12-02 16:40 · 작업규칙 rules @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 4단계 · 20261202-서보경-program-info · 버전 표기를 V1.01.005로 되돌리고 남은 확인을 다시 올림\n\n**고친 곳**\n- Program Info (TI-INF · LI-INF) #2 버전: V2.0.00 → V1.01.005 (기존 화면대로), 디스크립션의 「표기 예 : V2.0.00」 줄 지움 (검토 질의 2, C13 되돌림)\n- UI 작업 줄: 대상 아님으로 받음 (UX 확정 때 요건 목록에 적음)\n- 작업 기록 첫 줄에 섞여 있던 깨진 글(「맞음 (기계 검사 …) |」 4개)을 지움\n\n**[질문 대기] 화면 글자와 언어셋 글자 (Q3 · Q5)**\n\n| 화면 · 자리 | 화면 글자 | 언어셋 DB 글자 (Language ID · 검증 상태) |\n| --- | --- | --- |\n| Program Info (TI-INF · LI-INF) #5 제목 | Re-Architecting High-Multiplex Laboratories | Re-Architecting High-Multiplex Laboratories**.** (LID-INF-003 · 법인 검토 완료) |\n| Program Info (TI-INF · LI-INF) #5 부제 | From managing instruments to operating a laboratory that runs itself | From managing instruments to operating a laboratory that runs itself**.** (LID-INF-004 · 법인 검토 완료) |\n| Program Info (TI-INF · LI-INF) #5 본문 | 한 덩어리 글 (아래 세 문장이 이어짐, 글자는 같음) | 1) CURECA™ establishes a new foundation … modular system architecture. (LID-INF-005) / 2) By connecting sample preparation, extraction, and PCR … modular additions. (LID-INF-006) / 3) Designed for evolving laboratory demands, … long-term scalability. (LID-INF-007), 모두 법인 검토 완료 |\n\n**답해 주실 것**\n\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 추천 |\n| --- | --- | --- | --- | --- | --- |\n| Q1 | Program Info 메뉴 6개 화면 | 사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 할까요? | 확정 / 아직 | 확정: UX 확정 날짜를 적고 언어셋 정리로 넘어감 · 아직: 고객 UX 검토를 기다림 | |\n| Q4 | Program Info (TI-INF · LI-INF) | 기계 검사 뒤 #2 버전을 고쳤습니다. 기계 검사를 한 번 더 할까요? (Q1이 아직이면 답하지 않아도 됨) | 검토함 / 하지 않음 | 검토함: 두 화면만 다시 검사한 뒤 확정 · 하지 않음: 바로 확정 | 검토함 (글자 한 줄만 바뀌어 빨리 끝남) |\n| Q3 | Program Info (TI-INF · LI-INF) #5 본문 | 화면은 한 덩어리 글, 언어셋은 같은 글을 세 줄로 나눠 둠 (위 표 3번째 줄) | 3줄로 나눔 / 한 줄로 합침 | 3줄로 나눔: 화면은 그대로, 화면 표기 글자 표를 3줄로 나눠 LID-INF-005 · 006 · 007을 그대로 씀 · 한 줄로 합침: 화면은 그대로, 언어셋에 한 줄을 새로 넣고 번역을 다시 붙임(AI 번역, 법인 검토 필요) | 3줄로 나눔 (글자가 같고 법인 검토 완료 번역을 그대로 씀) |\n| Q5 | Program Info (TI-INF · LI-INF) #5 제목 · 부제 | 화면은 끝에 마침표 없음, 언어셋은 마침표 있음 (위 표 1 · 2번째 줄). 공통 글자 규칙에 이 글자 종류의 마침표 규칙이 없음 | 화면 글자로 / DB 글자로 / 직접 적음 | 화면 글자로: 화면 그대로, 언어셋 두 줄의 마침표를 뺌 · DB 글자로: 화면 제목 · 부제 끝에 마침표를 더함 · 직접 적음: 적어 주신 글자로 맞춤 | |\n\n규칙 점검: 4단계 절차 1 · 2 · 3의 「하지 않는 것」 지킴 - Q1(UX 확정) 답이 없어 확정하지 않음, 언어셋 DB는 고치지 않음(5단계 몫)\n\n작업 기준: basis 2026-12-02 16:40 · 작업규칙 rules @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4788:15878",
+      "name": "TI-INF"
+    },
+    {
+      "nodeId": "4790:1240",
+      "name": "LI-INF"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "UX 확정(Q1) · 기계 검사 한 번 더(Q4) · Program Purpose 본문(Q3) · 제목 · 부제 마침표(Q5)를 표에서 골라 주세요.",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-02T13:15:59+09:00",
