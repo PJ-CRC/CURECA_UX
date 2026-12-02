@@ -177,6 +177,13 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Square (Group/Button · Chip), 속성 Style(Filled / Gray / Outlined) · Size(XL / L / M / S)
 - **가르는 법** (MD에만)
   - Filled는 한 버튼 묶음에 하나(주요 작업)만 씀. 취소 · 닫기 · 이동은 Outlined, 조회 조건 초기화(Reset)는 Gray
+  - Size는 버튼이 놓인 곳으로 고름. 위에서부터 처음 맞는 줄을 따름
+    - 검색 영역(COMM-5-p)의 [Search] · [Reset]: M
+    - Popup 하단 버튼 줄: L
+    - 화면 하단 버튼 줄(단계 이동 · 실행): L
+    - 영역 · 카드 · 목록 머리의 작은 작업(View All · More · Export 등): S
+    - 표 칸(Table/Cell) 안 버튼: S
+    - 어디에도 들지 않으면 가장 가까운 줄로 그리고 질문 대기
 
 #### Type 2 Text Button
 
