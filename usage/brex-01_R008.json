@@ -4,7 +4,7 @@
   "reqId": "R008",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-02T19:41:56+09:00",
+  "at": "2026-12-02T19:50:21+09:00",
   "from": "2026-12-02T11:10:15+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -16,13 +16,13 @@
   "nodeId": "",
   "text": "Dashboard 작업페이지로 요청했던 'JKSB-R007' 이거 다시 여기 작업페이지로 해줘",
   "models": {
-    "claude-opus-5-5": 313
+    "claude-opus-5-5": 353
   },
-  "calls": 313,
-  "input": 601,
-  "cacheWrite": 1717027,
-  "cacheRead": 58919743,
-  "output": 260235,
-  "total": 60897606,
-  "usd": 30.7273
+  "calls": 353,
+  "input": 679,
+  "cacheWrite": 1796928,
+  "cacheRead": 69021692,
+  "output": 295262,
+  "total": 71114561,
+  "usd": 34.0877
 }
