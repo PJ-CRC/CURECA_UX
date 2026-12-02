@@ -1,0 +1,28 @@
+{
+  "id": "brex-06_R020",
+  "kind": "request",
+  "reqId": "R020",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-02T16:45:06+09:00",
+  "from": "2026-12-02T16:43:59+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Instrument_tobe(완료)",
+  "frame": "",
+  "nodeId": "",
+  "text": "이 부분 한 번 체크해줘",
+  "models": {
+    "claude-opus-5-5": 19
+  },
+  "calls": 19,
+  "input": 39,
+  "cacheWrite": 57464,
+  "cacheRead": 1124932,
+  "output": 8335,
+  "total": 1190770,
+  "usd": 0.8516
+}
