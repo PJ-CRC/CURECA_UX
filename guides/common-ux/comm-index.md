@@ -843,6 +843,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Main + Sub Text 2줄: 조치 가이드·부연 설명이 필요할 때
 - **컴포넌트** (MD에만)
   - Toast (Group/Overlay · Popup), 속성 Type(Single / Double) · Icon
+- **가르는 법** (MD에만)
+  - Type은 조건의 줄 수로: Main Text 1줄이면 Single, Main + Sub Text 2줄이면 Double
 
 ### COMM-5-v Tool Tip
 
