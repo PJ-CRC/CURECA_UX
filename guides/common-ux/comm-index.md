@@ -392,7 +392,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **조건**
   - 목록은 5개 높이까지 노출, 넘칠 경우 스크롤
   - 선택한 값이 필드보다 길 경우 말줄임(…) 표시
-  - 라벨은 필드 왼쪽(Default), 필요 시 필드 위
+  - 라벨 위치 · 크기는 Box Input(COMM-5-t)과 같음
 - **컴포넌트** (MD에만)
   - Dropdown (Group/Input · Selection), 속성 Type=Basic · Size(L / M) · Label Position(Top / Left)
 - **가르는 법** (MD에만)
@@ -773,8 +773,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 필요 시 글자 수 제한 표기(byte)와 함께 사용, Max 값은 SB 정의
   - 오류 메시지는 SB 정의
   - 검증이 필요한 필드는 검증 완료 후 다시 선택 시 입력값 초기화 가능(화면별 SB 정의)
-  - 크기 L 48 · M 38
-  - 라벨은 필드 왼쪽(Default), 필요 시 필드 위
+  - 크기 L 48 · M 38. M을 씀
+  - 라벨은 필드 왼쪽(Default). Popup 안에서 입력란을 위아래로 쌓은 폼만 필드 위 (검색 영역의 조회 조건은 Popup 안이어도 왼쪽)
 - **번호 · 영역 · 동작**
 
   | 번호 | 영역 | 동작 |
@@ -802,7 +802,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   | 3 | 지우기 버튼 | 선택 시 입력값 삭제 |
 
 - **컴포넌트** (MD에만)
-  - Text Input (Group/Input · Selection), 속성 Password=On. 보기 버튼은 Interface/Eye_Outlined · Interface/Eye_Slash_Outlined
+  - Text Input (Group/Input · Selection), 속성 Password=On · Size(L / M). 보기 버튼은 Interface/Eye_Outlined · Interface/Eye_Slash_Outlined
 
 #### Type 2 Inline Input
 
