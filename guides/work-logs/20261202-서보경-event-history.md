@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3577-18413 (Event History_tobe(완료))
 test: false
 basis_start: 2026-12-02 17:19 · history 138dad96f
-basis:
+basis: 2026-12-02 19:22 · history d26b6f284
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-02 19:20
+  policy: 정책서 @2026-12-02 10:53
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-12-02 19:15
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 19:18
 started: 2026-12-02
 ---
 # 작업 기록: Event Detail의 `Resolution Notes` (LID-EVT-047) 글자를 UI 확정 글자와 맞춤
