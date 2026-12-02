@@ -204,6 +204,8 @@ table.sh td textarea{width:100%;min-width:140px;min-height:30px;padding:4px 6px;
 .mitem[aria-current="true"]{background:var(--accent-soft)}
 .mitem b{display:block;font-size:14px;font-weight:700;line-height:1.45}
 .mitem span{display:block;font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mitem b .mnc{display:inline-block;font-style:normal;font-weight:500;font-size:11.5px;line-height:1.5;color:var(--ink-3);background:var(--surface-2);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.mitem[aria-current="true"] b .mnc{background:var(--surface)}
 .mitem:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .mright{padding:24px 28px;min-height:360px}
 .mtop{display:flex;align-items:flex-start;gap:8px}
@@ -1152,7 +1154,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     return ' data-g="' + esc(key) + '"' + (on ? ' open' : '');
   }
   document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.classList && d.classList.contains('mgrp') && d.dataset.g) { var k = d.dataset.g; if (d.open) { delete SHUT[k]; OPEN[k] = 1; } else { SHUT[k] = 1; delete OPEN[k]; } } }, true);
-  var BL = null, blUrl = (function(){ try { return new URL(location.href).searchParams.get('s') || ''; } catch(x){ return ''; } })(), blSel = (function(){ try { return new URL(location.href).searchParams.get('s') || ''; } catch(x){ return ''; } })(), blAll = false, blKind = '', blQ = '';
+  var BL = null, blUrl = (function(){ try { return new URL(location.href).searchParams.get('s') || ''; } catch(x){ return ''; } })(), blSel = (function(){ try { return new URL(location.href).searchParams.get('s') || ''; } catch(x){ return ''; } })(), blAll = false, blKind = '', blQ = '', blHi = '', blHiGo = false;
   function loadBacklog(){
     // 반영 대기 목록이 규칙 저장소 pending/open.md 한 파일이면(2026-11-24 CURECA부터) 서버 /api/backlog가 화면(CID)마다 묶어 준 것을 쓴다(src 있음).
     //  없으면 예전처럼 화면 정의서 파일마다 「## 반영 대기 목록」 절을 읽는다
@@ -1218,46 +1220,52 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     var act = S.filter(function(s){ return s.wait.length || s.doing.length; }), mg = {};
     act.forEach(function(s){ (mg[s.menuName] = mg[s.menuName] || { name: s.menuName, owner: s.owner, list: [], n: 0 }).list.push(s); mg[s.menuName].n += s.wait.length + s.doing.length; });
     var groups = Object.keys(mg).map(function(k){ return mg[k]; }).sort(function(a, b){ return b.n - a.n; });
-    groups.forEach(function(g){ g.list.sort(function(a, b){ return b.wait.length - a.wait.length; }); });
-    /* 왼쪽 목록 = 대기 · 작업 중이 있는 화면 중 찾기에 맞는 것. 메뉴 숫자 · 고른 화면도 이 목록 기준(목록에 없는 화면이 오른쪽에 남지 않게) */
-    var vis = function(s){ return !q || (s.cid + ' ' + s.title).toLowerCase().indexOf(q) >= 0; };
-    var shownScr = []; groups.forEach(function(g){ g.vis = g.list.filter(vis); shownScr = shownScr.concat(g.vis); });
-    if (!blSel || !shownScr.some(function(s){ return s.cid === blSel; })) blSel = shownScr.length ? shownScr[0].cid : '';
+    groups.forEach(function(g){ g.list.sort(function(a, b){ return a.cid < b.cid ? -1 : a.cid > b.cid ? 1 : 0; }); });
+    /* 왼쪽 목록 = 메뉴만(2026-12-02 - 화면마다 나누지 않고 메뉴 하나에 그 메뉴 화면들의 항목을 한 표로, 화면은 표의 ID로 구분).
+       찾기는 CID · 화면 이름 · 항목 ID에 맞는 화면이 있는 메뉴만 남기고, 오른쪽 표도 맞는 화면 · 항목만 */
+    var hit = function(s){ return !q || (s.cid + ' ' + s.title).toLowerCase().indexOf(q) >= 0 || s.rows.some(function(r){ return String(r.n).toLowerCase().indexOf(q) >= 0; }); };
+    groups.forEach(function(g){ g.vis = g.list.filter(hit); });
+    var shownG = groups.filter(function(g){ return g.vis.length; });
+    // 다른 탭의 링크(?tab=backlog&s=CID)로 오면 그 화면의 메뉴를 열고 그 화면 줄로 스크롤(한 번만)
+    if (blUrl) { var us = act.filter(function(s){ return s.cid === blUrl; })[0]; if (us) { blSel = us.menuName; blHi = us.cid; blHiGo = true; } blUrl = ''; }
+    if (!blSel || !shownG.some(function(g){ return g.name === blSel; })) blSel = shownG.length ? shownG[0].name : '';
     var h = (BLTITLE ? '<p class="hint" style="margin:0 0 10px">기준 화면 정의서 · ' + esc(BLTITLE) + '</p>' : '') + '<div class="stats">' +
       '<div class="stat"><div class="l">반영 대기</div><div class="v">' + waitN.toLocaleString() + '</div><div class="s">상태가 「대기」인 항목</div></div>' +
       '<div class="stat"><div class="l">작업 중</div><div class="v">' + doingN + '</div><div class="s">진행 중인 화면설계 작업이 고른 항목</div></div>' +
       '<div class="stat"><div class="l">작업 대기 화면</div><div class="v">' + act.length + '</div><div class="s">전체 화면 ' + S.length + '개</div></div>' +
       '<div class="stat"><div class="l">메뉴</div><div class="v">' + groups.length + '</div></div></div>' +
       '<p class="rule">반영 대기 목록 = 내 작업 밖의 다른 화면에 반영해야 하는 변경을 남겨 둔 것입니다(' + (BL && BL.screens.some(function(x){ return x.src; }) ? '규칙 저장소 pending/open.md' : '그 화면의 화면 MD') + '). 화면설계 작업의 1단계에서 「이번에 반영」으로 고르면 「작업 중」, 5단계(완료) 때 「반영 완료」가 됩니다.</p>';
-    var left = '<div class="mhead"><input type="search" id="blq" class="minp" placeholder="CID · 화면 이름 찾기" value="' + esc(blQ) + '" aria-label="화면 찾기"></div>' +
-      groups.map(function(g){
-        var list = g.vis; if (!list.length) return '';
-        var gw = 0, gd = 0; list.forEach(function(s){ gw += s.wait.length; gd += s.doing.length; });
-        return '<details class="mgrp"' + grpAttr('bl|' + g.name, (blQ.trim() !== '') || (!!blUrl && list.some(function(s){ return s.cid === blUrl; }))) + '><summary><span>' + esc(g.name) + '</span><span class="muted" title="대기 ' + gw + ' · 작업 중 ' + gd + '">' + (gw + gd) + '</span></summary>' +
-          list.map(function(s){ return '<button type="button" class="mitem" data-bl="' + esc(s.cid) + '"' + (s.cid === blSel ? ' aria-current="true"' : '') + '><b>' + esc(s.cid) + '</b><span>' + esc(s.title || '') + '</span><span class="chips">' + (s.wait.length ? '<span class="pill warn">대기 ' + s.wait.length + '</span>' : '') + (s.doing.length ? '<span class="pill prog">작업 중 ' + s.doing.length + '</span>' : '') + (s.author ? '<span class="pill">' + esc(s.author) + '</span>' : '') + '</span></button>'; }).join('') + '</details>';
-      }).join('') + (!act.length ? '<p class="muted" style="margin:8px">반영 대기 항목이 없습니다.</p>' : !shownScr.length ? '<p class="muted" style="margin:8px">「' + esc(blQ.trim()) + '」에 맞는 화면이 없습니다.</p>' : '');
-    var s = S.filter(function(x){ return x.cid === blSel; })[0], right;
-    if (!s) right = '<div class="wempty"><b>고칠 화면이 없습니다</b></div>';
+    var left = '<div class="mhead"><input type="search" id="blq" class="minp" placeholder="CID · 화면 이름 · 항목 ID 찾기" value="' + esc(blQ) + '" aria-label="화면 · 항목 찾기"></div>' +
+      shownG.map(function(g){
+        var gw = 0, gd = 0; g.vis.forEach(function(s){ gw += s.wait.length; gd += s.doing.length; });
+        return '<button type="button" class="mitem" data-bl="' + esc(g.name) + '"' + (g.name === blSel ? ' aria-current="true"' : '') + '><b>' + esc(g.name) + '</b><span>화면 ' + g.vis.length + '개' + (g.owner ? ' · ' + esc(g.owner) : '') + '</span><span class="chips">' + (gw ? '<span class="pill warn">대기 ' + gw + '</span>' : '') + (gd ? '<span class="pill prog">작업 중 ' + gd + '</span>' : '') + '</span></button>';
+      }).join('') + (!act.length ? '<p class="muted" style="margin:8px">반영 대기 항목이 없습니다.</p>' : !shownG.length ? '<p class="muted" style="margin:8px">「' + esc(blQ.trim()) + '」에 맞는 화면이 없습니다.</p>' : '');
+    var G = shownG.filter(function(g){ return g.name === blSel; })[0], right;
+    if (!G) right = '<div class="wempty"><b>고칠 화면이 없습니다</b></div>';
     else {
+      // 메뉴 한 표: 화면(CID 순)마다 줄을 이어 붙인다. 찾기가 항목 ID에 맞으면 그 줄만, CID · 화면 이름에 맞으면 그 화면 줄 모두
+      var scrHit = function(s){ return !q || (s.cid + ' ' + s.title).toLowerCase().indexOf(q) >= 0; };
+      var all = []; G.vis.forEach(function(s){ s.rows.forEach(function(r){ if ((blAll || /^(대기|작업 중|반영 중)/.test(r.st)) && (scrHit(s) || String(r.n).toLowerCase().indexOf(q) >= 0)) all.push({ s: s, r: r }); }); });
       // 타입별 개수는 지금 보이는 항목 기준(「반영 완료 · 제외도 보기」를 끄면 대기 · 작업 중만 센다). 고른 타입이 없어지면 「전체」로
-      var shown = s.rows.filter(function(r){ return blAll || /^(대기|작업 중|반영 중)/.test(r.st); });
-      var kinds = {}; shown.forEach(function(r){ if (r.kind) kinds[r.kind] = (kinds[r.kind] || 0) + 1; });
+      var kinds = {}; all.forEach(function(x){ if (x.r.kind) kinds[x.r.kind] = (kinds[x.r.kind] || 0) + 1; });
       if (blKind && !kinds[blKind]) blKind = '';
-      var W = canWrite(), fig = figOf(s.figma);
-      var rows = shown.filter(function(r){ return !blKind || r.kind === blKind; });
-      right = '<div class="mtop"><h3>' + esc(s.cid) + ' ' + esc(s.title || '') + '</h3>' +
-        '<a class="btn sm" href="UX_Guide.html?g=screens#' + encodeURIComponent(s.cid) + '" target="_blank" rel="noopener">화면 정의서에서 보기</a></div>' +
-        '<p class="matt">' + esc(s.menuName) + (s.author ? ' · 작성자 ' + esc(s.author) : '') + ' · 대기 ' + s.wait.length + ' · 작업 중 ' + s.doing.length + ' / 전체 ' + s.rows.length + '항목 · <code>screens/' + esc(s.path) + '</code>' + (s.rev ? ' · 수정본 ' + esc(s.rev) : '') + '</p>' +
+      var W = canWrite(), rows = all.filter(function(x){ return !blKind || x.r.kind === blKind; });
+      var gw = 0, gd = 0, gt = 0, au = []; G.vis.forEach(function(s){ gw += s.wait.length; gd += s.doing.length; gt += s.rows.length; if (s.author && au.indexOf(s.author) < 0) au.push(s.author); });
+      var anyFig = G.vis.some(function(s){ return s.wait.length && figOf(s.figma); });
+      right = '<div class="mtop"><h3>' + esc(G.name) + '</h3>' +
+        '<a class="btn sm" href="UX_Guide.html?g=' + encodeURIComponent(BLDOC || 'screens') + '">화면 정의서에서 보기</a></div>' +
+        '<p class="matt">화면 ' + G.vis.length + '개' + (au.length ? ' · 작성자 ' + esc(au.join(', ')) : '') + ' · 대기 ' + gw + ' · 작업 중 ' + gd + ' / 전체 ' + gt + '항목</p>' +
         '<div class="bar" style="margin-top:12px"><label class="hint" style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" id="blAll"' + (blAll ? ' checked' : '') + '>반영 완료 · 제외도 보기</label>' +
-        '<span class="sp"></span>' + ['<button type="button" class="pill' + (blKind ? '' : ' on') + '" data-blk="">전체 ' + shown.length + '</button>'].concat(Object.keys(kinds).map(function(k){ return '<button type="button" class="pill' + (blKind === k ? ' on' : '') + '" data-blk="' + esc(k) + '">' + esc(k) + ' ' + kinds[k] + '</button>'; })).join('') + '</div>' +
-        // 대기 항목을 골라 화면설계 작업(케이스 1 부분 수정)으로 요청(이미 요청한 항목은 요청 번호 · 상태를 보여 주고 고를 수 없다)
-        (W && s.wait.length ? '<div class="blreq"><span class="muted" id="blPickN">고른 항목 0</span>' + (fig ? '' : '<span class="pill warn">이 화면에 Figma 링크(figma:)가 없어 요청을 만들 수 없습니다</span>') +
-          '<span data-wbm="bare"></span><button class="btn sm primary" type="button" data-blreq' + (fig ? '' : ' disabled') + ' title="Case 1(부분 수정) 새 작업으로 Workbench에 요청합니다. 1단계에서 이 항목들을 「이번에 반영」으로 고릅니다">고른 항목으로 화면설계 작업(Case 1) 요청</button></div>' : '') +
+        '<span class="sp"></span>' + ['<button type="button" class="pill' + (blKind ? '' : ' on') + '" data-blk="">전체 ' + all.length + '</button>'].concat(Object.keys(kinds).map(function(k){ return '<button type="button" class="pill' + (blKind === k ? ' on' : '') + '" data-blk="' + esc(k) + '">' + esc(k) + ' ' + kinds[k] + '</button>'; })).join('') + '</div>' +
+        // 대기 항목을 골라 화면설계 작업(케이스 1 부분 수정)으로 요청(이미 요청한 항목은 요청 번호 · 상태를 보여 주고 고를 수 없다). 여러 화면을 함께 골라도 요청 하나
+        (W && gw ? '<div class="blreq"><span class="muted" id="blPickN">고른 항목 0</span>' + (anyFig ? '' : '<span class="pill warn">이 메뉴 화면에 Figma 링크(figma:)가 없어 요청을 만들 수 없습니다</span>') +
+          '<span data-wbm="bare"></span><button class="btn sm primary" type="button" data-blreq' + (anyFig ? '' : ' disabled') + ' title="Case 1(부분 수정) 새 작업으로 Workbench에 요청합니다. 1단계에서 이 항목들을 「이번에 반영」으로 고릅니다">고른 항목으로 화면설계 작업(Case 1) 요청</button></div>' : '') +
         '<div class="tbl-wrap"><table class="t"><thead><tr>' + (W ? '<th style="width:34px"><input type="checkbox" id="blPickAll" aria-label="요청 안 한 대기 항목 모두 고르기"></th>' : '') + '<th class="bid">ID</th><th>타입</th><th>변경 전</th><th>변경 후</th><th>근거</th><th>상태</th></tr></thead><tbody>' +
-        (rows.length ? rows.map(function(r){
-          var rq = fixReq[fixKey(s, r)], can = W && /^대기/.test(r.st) && !(rq && /^(대기|진행 중|보류)$/.test(rq.status));
-          return '<tr>' + (W ? '<td>' + (can ? '<input type="checkbox" class="blpick" value="' + esc(r.n) + '" aria-label="' + esc(r.n) + ' 고르기">' : '') + '</td>' : '') +
-            '<td class="bid">' + esc(r.n) + '</td><td class="nw">' + esc(r.kind) + '</td><td>' + esc(r.now) + '</td><td>' + esc(r.to) + '</td><td>' + esc(r.why) + '</td><td class="nw">' + stPill(r.st) +
+        (rows.length ? rows.map(function(x){
+          var s = x.s, r = x.r, rq = fixReq[fixKey(s, r)], can = W && /^대기/.test(r.st) && !(rq && /^(대기|진행 중|보류)$/.test(rq.status)) && !!figOf(s.figma);
+          return '<tr data-blcid="' + esc(s.cid) + '"' + '' + ' title="' + esc(s.cid + ' ' + (s.title || '')) + '">' + (W ? '<td>' + (can ? '<input type="checkbox" class="blpick" value="' + esc(s.cid + '|' + r.n) + '" aria-label="' + esc(r.n) + ' 고르기">' : '') + '</td>' : '') +
+            // ID → 그 화면의 화면 정의서(메뉴 표라 화면마다 머리 버튼이 없어서)
+            '<td class="bid"><a class="idl" href="UX_Guide.html?g=' + encodeURIComponent(BLDOC || 'screens') + '#' + encodeURIComponent(s.cid) + '" title="' + esc(s.cid) + ' 화면 정의서에서 보기">' + esc(r.n) + '</a></td><td class="nw">' + esc(r.kind) + '</td><td>' + esc(r.now) + '</td><td>' + esc(r.to) + '</td><td>' + esc(r.why) + '</td><td class="nw">' + stPill(r.st) +
             (rq ? '<br><a class="pill ' + (rq.status === '완료' ? 'done' : rq.status === '보류' ? 'warn' : 'prog') + '" href="Figma_Workbench.html?p=' + encodeURIComponent(rq.fileKey || '') + '" title="Workbench 수정 요청">' + esc(rq.id) + ' ' + esc(rq.status) + '</a>' : '') + '</td></tr>';
         }).join('') : '<tr><td colspan="7" class="muted">맞는 항목이 없습니다.</td></tr>') +
         '</tbody></table></div>';
@@ -1265,6 +1273,10 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     var keep = document.activeElement && document.activeElement.id === 'blq';
     mlKeep(el); el.innerHTML = h + '<div class="mgrid"><aside class="card mlist" aria-label="작업 대기 화면">' + left + '</aside><section class="card mright">' + right + '</section></div>';
     linkIds(el.querySelector('.tbl-wrap'));
+    // 같은 탭(작업대기)을 가리키는 반영 대기 항목 링크는 빼고 글자로 둔다(2026-12-02)
+    el.querySelectorAll('.tbl-wrap a.idl[href^="?tab=backlog"]').forEach(function(a){ a.replaceWith(document.createTextNode(a.textContent)); });
+    // 다른 탭 링크로 왔으면 그 화면 첫 줄로 스크롤만(색 표시 없음), 한 번만
+    if (blHiGo) { var hr = el.querySelector('tr[data-blcid="' + blHi + '"]'); if (hr) { blHiGo = false; setTimeout(function(){ hr.scrollIntoView({ block: 'center' }); }, 0); } }
     if (keep) { var qi = $('blq'); qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
   }
 
@@ -1628,23 +1640,31 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   //  케이스는 팀 작업규칙이 1단계에서 정한다(2026-11-25 — 예전엔 case:'1'을 붙였음. 시스템이 팀 흐름을 정하지 않게)
   document.addEventListener('click', async function(e){
     var b = e.target.closest('[data-blreq]'); if (!b) return;
-    var s = BL && BL.screens.filter(function(x){ return x.cid === blSel; })[0], fig = s && figOf(s.figma); if (!s || !fig) return;
-    var picks = Array.prototype.map.call(document.querySelectorAll('.blpick:checked'), function(c){ return c.value; });
+    // 메뉴 표에서 고른 항목(값 = 「CID|항목 ID」). 여러 화면을 골라도 요청 하나 - 노드는 첫 화면, 화면 목록은 글에(2026-12-02 메뉴별 작업대기)
+    var picks = Array.prototype.map.call(document.querySelectorAll('.blpick:checked'), function(c){ var i = c.value.indexOf('|'); return { cid: c.value.slice(0, i), n: c.value.slice(i + 1) }; });
     if (!picks.length) { WB.alert('반영할 항목을 골라 주세요.'); return; }
-    var rows = s.rows.filter(function(r){ return picks.indexOf(r.n) >= 0; });
-    var text = '화면설계서 작업대기 · ' + s.cid + ' ' + (s.title || '') + '의 반영 대기 ' + rows.length + '항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n' +
-      rows.map(function(r){ return '- ' + r.n + ' [' + r.kind + '] 변경 전: ' + r.now + ' → 변경 후: ' + r.to + (r.why ? ' (근거: ' + r.why + ')' : ''); }).join('\n');
-    if (!(await WB.confirm('화면설계 작업을 요청할까요?\n' + s.cid + ' 화면의 ' + rows.length + '항목으로 새 작업을 등록합니다.', { ok: '요청' }))) return;
+    var sel = [];   // [{s, rows}] 화면 순서대로
+    picks.forEach(function(p){ var s = BL && BL.screens.filter(function(x){ return x.cid === p.cid; })[0], r = s && s.rows.filter(function(y){ return y.n === p.n; })[0]; if (!r) return;
+      var g = sel.filter(function(x){ return x.s === s; })[0]; if (!g) { g = { s: s, rows: [] }; sel.push(g); } g.rows.push(r); });
+    if (!sel.length) return;
+    var fig = figOf(sel[0].s.figma); if (!fig) return;
+    if (sel.some(function(x){ var f = figOf(x.s.figma); return !f || f.key !== fig.key; })) { WB.alert('고른 화면들의 Figma 파일이 서로 달라 한 요청으로 만들 수 없습니다. 파일마다 나눠 골라 주세요.'); return; }
+    var nRows = 0; sel.forEach(function(x){ nRows += x.rows.length; });
+    var s = sel[0].s, scrName = sel.length > 1 ? s.cid + ' 외 ' + (sel.length - 1) + '화면' : s.cid + (s.title ? ' ' + s.title : '');
+    var text = '화면설계서 작업대기 · ' + (s.menuName ? s.menuName + ' · ' : '') + scrName + '의 반영 대기 ' + nRows + '항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n' +
+      sel.map(function(x){ return (sel.length > 1 ? '\n' + x.s.cid + ' ' + (x.s.title || '') + '\n' : '') + x.rows.map(function(r){ return '- ' + r.n + ' [' + r.kind + '] 변경 전: ' + r.now + ' → 변경 후: ' + r.to + (r.why ? ' (근거: ' + r.why + ')' : ''); }).join('\n'); }).join('\n');
+    if (!(await WB.confirm('화면설계 작업을 요청할까요?\n' + scrName + '의 ' + nRows + '항목으로 새 작업을 등록합니다.', { ok: '요청' }))) return;
     b.disabled = true;
-    api('/api/requests', { action: 'add', fileKey: fig.key, fileName: '', nodeId: fig.node, frame: s.cid + (s.title ? ' ' + s.title : ''), page: '', editable: true, type: '화면설계 작업 · 1단계 시작', work: '', stage: 0, priority: '보통', layout: '', text: text, by: myName,
-      fixRows: rows.map(function(r){ return { doc: BLDOC, file: s.src || s.path, n: r.n, cid: s.cid }; }) })
+    var fixRows = []; sel.forEach(function(x){ x.rows.forEach(function(r){ fixRows.push({ doc: BLDOC, file: x.s.src || x.s.path, n: r.n, cid: x.s.cid }); }); });
+    api('/api/requests', { action: 'add', fileKey: fig.key, fileName: '', nodeId: fig.node, frame: scrName, page: '', editable: true, type: '화면설계 작업 · 1단계 시작', work: '', stage: 0, priority: '보통', layout: '', text: text, by: myName,
+      fixRows: fixRows })
       .then(function(j){ return loadFixReqs().then(function(){ renderBacklog(); var id = j && j.items && j.items[0] && j.items[0].id; toast((id ? id + ' ' : '') + '화면설계 작업을 요청했습니다. Workbench · 변경 이력에서 진행을 볼 수 있습니다.'); }); })
       .catch(function(err){ b.disabled = false; WB.alert('요청을 만들지 못했습니다.\n' + err.message); });
   });
   document.addEventListener('click', async function(e){
     var b = e.target.closest('[data-bl],[data-blk],[data-pl],[data-dsnew],[data-dscancel],[data-dans],[data-dapply],[data-dcancel],[data-dre],[data-dok],[data-dmin]'); if (!b) return;
     var d = b.dataset;
-    if (d.bl != null) { blSel = d.bl; blKind = ''; return renderBacklog(); }
+    if (d.bl != null) { blSel = d.bl; blKind = ''; blHi = ''; return renderBacklog(); }
     if (d.blk != null) { blKind = d.blk; return renderBacklog(); }
     if (d.pl != null) { if ((dForm || nForm) && !(await WB.confirm('쓰던 내용을 버리고 이동할까요?', { ok: '이동', danger: true }))) return; planSel = d.pl; nForm = null; dForm = null; return renderPlan(); }
     if (b.hasAttribute('data-dsnew')) { nForm = { title: '', question: '', decider: '내부', from: '회의', policies: '', cids: '', basis: '' }; dForm = null; return renderPlan(); }
@@ -1721,13 +1741,21 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     var d = /^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}:\d{2}))?/.exec(s || ''); if (!d) return esc(s);
     return d[1] + '-' + d[2] + '-' + d[3] + '(' + WD[new Date(+d[1], +d[2] - 1, +d[3]).getDay()] + ')' + (d[4] ? ' ' + d[4] : '');
   }
-  // 목록 두 번째 줄: 본문의 [주제] 들, 없으면 참석 요약(「씨젠 2명 · 브렉스 4명」)
+  // 목록 두 번째 줄: 본문의 주제 들(2026-12-02 - 「[주제]」 · 굵게 쓴 「**[주제]**」, 없으면 「## 제목」, 주제 이름은 그대로 · 길면 말줄임), 없으면 참석 요약(「씨젠 2명 · 브렉스 4명」).
+  // 쓴 사람(등록자 + 각자 작성)은 제목 끝 작은 표시(mnc)로 - 「작성자 - 정다예」 · 「작성자 - 서보경 외 1명」, 시트에서 옮긴 최고관리자는 뺀다(2026-12-02)
+  function mauth(m){
+    var ns = [];
+    [m.by].concat((m.notes || []).map(function(n){ return n.author || n.authorId; })).forEach(function(n){ n = String(n || '').trim(); if (n && n !== '최고관리자' && n !== 'Claude' && ns.indexOf(n) < 0) ns.push(n); });
+    if (!ns.length) return '';
+    return '<i class="mnc" title="' + esc(ns.join(' · ')) + '">작성자 - ' + esc(ns[0] + (ns.length > 1 ? ' 외 ' + (ns.length - 1) + '명' : '')) + '</i>';
+  }
   function msub(m){
-    var tp = [], seen = {};
-    String(m.body || '').split('\n').forEach(function(l){ var x = /^\s*\[([^\]]{1,30})\]/.exec(l); if (x && !seen[x[1]] && tp.length < 5) { seen[x[1]] = 1; tp.push(x[1].trim()); } });
-    var nc = (m.notes || []).length ? '작성 ' + m.notes.length + '명 · ' : '';
-    if (tp.length) return nc + tp.join(', ');
-    if (nc) return nc + (m.summary ? '요약 정리됨' : '요약 전');
+    var tp = [], seen = {}, ls = String(m.body || '').split('\n');
+    function add(t){ t = String(t).replace(/\*\*|__/g, '').trim(); if (t && !seen[t] && tp.length < 5) { seen[t] = 1; tp.push(t); } }
+    ls.forEach(function(l){ var x = /^\s*(?:#{1,4}\s+)?(?:\*\*|__)?\s*\[([^\]]{1,40})\]/.exec(l); if (x) add(x[1]); });
+    if (!tp.length) ls.forEach(function(l){ var x = /^#{2,4}\s+(.{1,40}?)\s*#*\s*$/.exec(l); if (x) add(x[1]); });
+    if (tp.length) return tp.join(', ');
+    if ((m.notes || []).length) return m.summary ? '요약 정리됨' : '요약 전';
     return String(m.attendees || '').split(' / ').map(function(g){
       var x = /^([^-:]+?)\s*[-:]\s*(.+)$/.exec(g); return x ? x[1].trim() + ' ' + x[2].split(',').filter(function(s){ return s.trim(); }).length + '명' : g;
     }).join(' · ');
@@ -1769,7 +1797,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
         var y = k.slice(0, 4), mo = +k.slice(5, 7);
         return '<details class="mgrp"' + grpAttr('mt|' + k, ranged || k === (function(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); })(new Date())) + '><summary><span>' + (y === thisY ? '' : y + '년 ') + mo + '월</span><span class="muted">' + gm[k].length + '</span></summary>' +
           gm[k].map(function(m){
-            return '<button type="button" class="mitem" data-mid="' + esc(m.id) + '"' + (m.id === msel && !(medit && !medit.id) ? ' aria-current="true"' : '') + '><b>' + fmtWhen(m.date) + ' · ' + esc(m.title) + '</b><span>' + esc(msub(m)) + '</span></button>';
+            return '<button type="button" class="mitem" data-mid="' + esc(m.id) + '"' + (m.id === msel && !(medit && !medit.id) ? ' aria-current="true"' : '') + '><b>' + fmtWhen(m.date) + ' · ' + esc(m.title) + mauth(m) + '</b><span>' + esc(msub(m)) + '</span></button>';
           }).join('') + '</details>';
       }).join('') : '<p class="muted" style="margin:8px 4px">' + (ranged ? '이 기간에 회의록이 없습니다.' : '아직 작성한 회의록이 없습니다.') + '</p>');
     // 오른쪽: 보기 · 작성 · 수정
