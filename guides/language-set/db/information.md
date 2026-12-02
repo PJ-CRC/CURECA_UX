@@ -2,12 +2,12 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 81개, 사용 81개 · 삭제 0개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 82개, 사용 82개 · 삭제 0개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | LID-INF-001 |  | 사용 | 법인 검토 완료 | T/L | title | Release Notes |  | Versionshinweise | Notas de Versão | Notas de la Versión | Note di Rilascio | Notes de version |  | 메뉴 버튼 및 Popup 타이틀 | Information | TI-INF / LI-INF / TI-INF-01-P / LI-INF-01-P |
-| LID-INF-002 |  | 사용 | 법인 검토 완료 | T/L | title | Installation information |  | Installationsinformationen | Informações de Instalação | Información de Instalación | Informazioni di Installazione | Informations d'installation |  | 메뉴 버튼 및 Popup 타이틀 | Information | TI-INF / LI-INF / TI-INF-02-P / LI-INF-02-P |
+| LID-INF-002 |  | 사용 | 법인 검토 완료 | T/L | title | Installation Information |  | Installationsinformationen | Informações de Instalação | Información de Instalación | Informazioni di Installazione | Informations d'installation |  | 메뉴 버튼 및 Popup 타이틀 | Information | TI-INF / LI-INF / TI-INF-02-P / LI-INF-02-P |
 | LID-INF-003 |  | 사용 | 법인 검토 완료 | T/L | txt | Re-Architecting High-Multiplex Laboratories. |  | Neuausrichtung hochmultiplexer Labore | Reestruturando Laboratórios de Alto Multiplex | Reestructurando Laboratorios de alta multiplexación | Riprogettazione dei Laboratori ad Alto Multiplex | Repenser les laboratoires à haut niveau de multiplexage |  | 소개 타이틀 | Information | TI-INF / LI-INF |
 | LID-INF-004 |  | 사용 | 법인 검토 완료 | T/L | txt | From managing instruments to operating a laboratory that runs itself. |  | Von der Gerätesteuerung zum selbstlaufenden Labor | Da gestão de instrumentos a um laboratório que opera por si só | De gestionar instrumentos a operar un laboratorio que funciona por sí mismo | Dalla gestione degli strumenti a un laboratorio che si gestisce da solo | De la gestion des instruments à un laboratoire autonome |  | 소개 부제 | Information | TI-INF / LI-INF |
 | LID-INF-005 |  | 사용 | 법인 검토 완료 | T/L | txt | CURECA™ establishes a new foundation for high-multiplex laboratories. Moving beyond conventional automation, it integrates Seegene’s advanced multiplex technology into a unified, modular system architecture. |  | CURECA™ schafft eine neue Grundlage für hochmultiplexe Labore. Über die konventionelle Automatisierung hinaus integriert es Seegenes fortschrittliche Multiplex-Technologie in eine einheitliche, modulare Systemarchitektur. | O CURECA™ estabelece uma nova base para laboratórios de alto multiplex. Indo além da automatização convencional, integra a tecnologia multiplex avançada da Seegene em uma arquitetura de sistema unificada e modular. | CURECA™ establece una nueva base para laboratorios de alto multiplexación. Más allá de la automatización convencional, integra la tecnología multiplex avanzada de Seegene en una arquitectura de sistema unificada y modular. | CURECA™ stabilisce una nuova base per i laboratori ad alto multiplex. Andando oltre l'automazione convenzionale, integra la tecnologia multiplex avanzata di Seegene in un'architettura di sistema unificata e modulare. | CURECA™ établit un nouveau fondement pour les laboratoires à haut niveau de multiplexage. Au-delà de l'automatisation conventionnelle, il intègre la technologie multiplex avancée de Seegene dans une architecture système unifiée et modulaire. |  | 소개 본문 1 | Information | TI-INF / LI-INF |
@@ -17,7 +17,7 @@
 | LID-IVT-040 | ref | 사용 | 법인 검토 완료 | T/L | txt | Date/Time | 날짜/시간 | Datum/Zeit | Data/Hora | Fecha/Hora | Data/Ora | Date/heure |  | 설치 일시 항목 | Information | TI-INF-02-P / LI-INF-02-P |
 | LID-INF-008 |  | 사용 | 법인 검토 완료 | T/L | txt | Version |  | Version | Versão | Versión | Versione | Version |  | 버전 항목 | Information | TI-INF-02-P / LI-INF-02-P |
 | LID-STN-170 | ref | 사용 | 법인 검토 완료 | T/L | txt | Language | 언어 | Sprache | Idioma | Idioma | Lingua | Langue |  | 언어 항목 | Information | TI-INF-02-P / LI-INF-02-P |
-| LID-INF-009 |  | 사용 | 법인 검토 완료 | T/L | txt | Data reset |  | Datenzurücksetzung | Redefinição de Dados | Restablecimiento de Datos | Ripristino Dati | Réinitialisation des données |  | 데이터 초기화 항목 | Information | TI-INF-02-P / LI-INF-02-P |
+| LID-INF-009 |  | 사용 | 법인 검토 완료 | T/L | txt | Data Reset |  | Datenzurücksetzung | Redefinição de Dados | Restablecimiento de Datos | Ripristino Dati | Réinitialisation des données |  | 데이터 초기화 항목 | Information | TI-INF-02-P / LI-INF-02-P |
 | LID-INF-010 |  | 사용 | AI 번역 | T/L | txt | Y | - | - | - | - | - | - | LID-COM-SCD-052 | Data reset 값 | Information | TI-INF-02-P / LI-INF-02-P |
 | LID-INF-011 |  | 사용 | AI 번역 | T/L | txt | N | - | - | - | - | - | - | LID-COM-SCD-053 | Data reset 값 | Information | TI-INF-02-P / LI-INF-02-P |
 | LID-INF-012 |  | 사용 | AI 번역 | T | title | Run Report |  | Laufbericht | Relatório da Corrida | Informe del Run | Report Run | Rapport de run | LID-COM-MEN-034 | Information 하위 메뉴 | Information | TI-INF-03-01 |
@@ -87,6 +87,7 @@
 | LID-INF-046 |  | 사용 | AI 번역 | T | txt | Instrument Events |  | Geräteereignisse | Eventos do Instrumento | Eventos del Instrumento | Eventi Strumento | Événements de l'instrument |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-047 |  | 사용 | AI 번역 | T | txt | 00h |  | 00h | 00h | 00h | 00h | 00h |  | 누적 시간 표기 | Information | TI-INF-03-02 |
 | LID-INF-048 |  | 사용 | AI 번역 | T | txt | No error events occurred. |  | Es sind keine Fehlerereignisse aufgetreten. | Não ocorreram eventos de erro. | No se produjeron eventos de error. | Non si sono verificati eventi di errore. | Aucun événement d'erreur ne s'est produit. |  | Error 0건 빈 화면 문구 | Information | TI-INF-03-02/Case1 |
+| LID-INF-049 |  | 사용 | AI 번역 | T/L | title | Program Info |  | Programminfo | Informações do programa | Información del programa | Informazioni sul programma | Informations sur le programme |  | 화면 제목 | Information | TI-INF / LI-INF |
 
 ## 변경 이력
 
