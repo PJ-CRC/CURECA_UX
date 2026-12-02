@@ -84,12 +84,12 @@ started: 2026-12-02
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: Password 칸의 눈 아이콘(Interface/Eye_Slash_Outlined) 동작(보이기 · 숨기기)이 디스크립션에 없음 | TI-STN-06 #3 | 3단계 질문 대기 | |
+| 1 | 1. 기능 정의가 안 된 요소: Password 칸의 눈 아이콘(Interface/Eye_Slash_Outlined) 동작(보이기 · 숨기기)이 디스크립션에 없음 | TI-STN-06 #3 | 3단계 질문 대기 | 근거로 풀림 (COMM-5-t Password Input: 보기 버튼 상시 노출, 선택 시 표시 · 다시 선택 시 마스킹) |
 | 2 | 1. 기능 정의가 안 된 요소: [Verify] 성공 문구(`User ID and Password verified successfully.`)가 User ID · Password를 다시 바꾸면 사라지는지, 처음 들어왔을 때 보이는지가 없음 | TI-STN-06 #3-1 | 3단계 질문 대기 | |
 | 3 | 1. 기능 정의가 안 된 요소: Authentication Status가 Disable일 때 User ID · Password 칸이 비활성인지 없음 (케이스는 Use SMTP Feature Disable일 때 Password · Verify만 `Disabled 상태`) | TI-STN-06 #3 · Case 1 (Disable) | 3단계 질문 대기 | |
-| 4 | 2. Alert · Confirm 보완 필요 지점: 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 나갈 때 묻는지 없음 | TI-STN-06 #5 | 2단계 | |
-| 7 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: TI-STN-06-R03 Port Number 입력 조건 (요청자 확인 3 "반영") | TI-STN-06 #2 | 2단계 | |
-| 8 | 3. 이번에 넣기로 한 항목: TI-STN-06-R02 Use SMTP Feature를 Disable로 바꿨을 때 저장 방식 (PD-0002 팀 논의, 요청자 확인 2 "3단계 질문 대기") | TI-STN-06 #1 · #5 | 3단계 질문 대기 | |
+| 4 | 2. Alert · Confirm 보완 필요 지점: 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 나갈 때 묻는지 없음 | TI-STN-06 #5 | 2단계 | Q2 |
+| 7 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: TI-STN-06-R03 Port Number 입력 조건 (요청자 확인 3 "반영") | TI-STN-06 #2 | 2단계 | Q4 |
+| 8 | 3. 이번에 넣기로 한 항목: TI-STN-06-R02 Use SMTP Feature를 Disable로 바꿨을 때 저장 방식 (PD-0002 팀 논의, 요청자 확인 2 "3단계 질문 대기") | TI-STN-06 #1 · #5 | 3단계 질문 대기 | Q1 |
 | 5 | 5. 대상 화면에서 찾은 고칠 점: 케이스 프레임 맨 위 항목 이름 `Use SMTP Settings` → `Use SMTP Feature` (기획 화면 · 디스크립션 1과 다름) | TI-STN-06/Case Case 1 (Disable) | 3단계 | |
 | 9 | 3. 이번에 넣기로 한 항목: TI-STN-06-R01 SMTP Server 예시 값을 무엇으로 바꿀지 (요청자 확인 1 "3단계에서 질문할 수 있게", 안: `smtp.example.com` / `192.168.0.100` / 바꾸지 않음) | TI-STN-06 #2 | 3단계 질문 대기 | |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: 원본 케이스 프레임에 `Case 1.`이 두 번 있음 (SMTP 계정 불일치 · SMTP 사용 여부 Disable). 번호를 어떻게 둘지는 3단계 케이스 3 규칙대로 | TI-STN-06/Case | 3단계 | |
