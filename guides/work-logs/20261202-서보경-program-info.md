@@ -210,6 +210,12 @@ started: 2026-12-02
 - Program Purpose 부제 `From managing instruments to operating a laboratory that runs itself`: 마침표 없는 부제라 타이틀처럼 보고 공통 글자 규칙으로 고치지 않음(규칙에 없어 판단, Common UX 4장 "타이틀로 볼지 애매한 글자는 작업자가 판단")
 - Release Notes 버전별 내용 · Installation Information 값(V1.01.005 · English · Y)은 예시 데이터라 화면 표기 글자 표에 넣지 않음
 - 0 블록 제목은 원문 `메뉴 정의` 대신 틀 모양 `○○ 화면` · `○○ Popup`으로, 버튼 블록 제목은 `[버튼 이름] 버튼` 모양으로 씀(모양만 바꿈)
+- (3단계 그리기) 화면 제목 `Information`은 그대로 둠: TI-INF-R02 변경 후가 「화면 정보 Title · 0 메뉴 정의」만이라 화면 글자는 바꾸지 않음. 화면 MD "화면 표기 글자" 표에 빠져 있던 `Information` (화면 제목) 줄을 더함 (TI-INF · LI-INF)
+- (3단계 그리기) #3 · #4는 원본에서 글자 한 줄(`Release Notes   Installation information`)이던 것을 Common UX Text Button Underline M 두 개로 그림(COMM-5-c Type 2 가르는 법: 누르면 Popup으로 감 → Underline, 원본 글자 15 → 가까운 M 16). [OK]는 Square Filled L (공통 3-9, 원본 XL)
+- (3단계 그리기) 번호 표시 자리: 원본 자리에서 글자 영역을 덮는 #2 · #3 · #4 · #5(TI-INF · LI-INF), Popup #2(스크롤) · X 번호는 마침 점검 22대로 가리키는 요소 옆을 벗어나지 않게 글자 밖으로 옮김. TI-INF-02-P · LI-INF-02-P #3 C9 라벨은 네 방향 모두 5px 안에서 글자를 가려 규칙대로 오른쪽에 둠
+- (3단계 그리기) 원본에서 따온 글 상자(Popup 제목 · 항목명)가 칸보다 커서 공통 3-10대로 글 상자만 칸에 맞춤(보이는 글자 그대로)
+- (3단계 그리기) L-IOS LNB `열린 메뉴=Information` 변형에 IA에 없는 하위 메뉴 `Sub menu`가 있음(Selected = On). 화면에서는 Program Info만 On, Sub menu는 Off로 둠. 변형 고치는 일은 요청자 확인 6
+- (3단계 그리기) 변경 확인 C1 · C3 · C5 · C6은 반영 대기 · 찾은 고칠 점의 "변경 후" 값이 그대로 적힌 항목이라 마침 점검 18 기계 검사로 확인(`맞음 (기계 검사)`), 사용자 확인 라벨 · 목록 없음
 
 ## 질문 대기
 
