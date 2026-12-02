@@ -52,7 +52,7 @@
 | 칸 · 항목 하나를 부품으로 쌓아 그리는 컴포넌트(`Table/Header Cell` · `Table/Cell`, `Breadcrumb/Item`, `Calendar/Day` · `Calendar/Month`, `Pagination/Page Number`, `Progress Step/Horizontal Item`, `Tab/Outline Container Item`) | 요소 전체가 아니라 **칸 · 항목마다** 위 판단을 함. 담을 수 있는 칸은 그 부품으로, 못 담는 칸만 케이스 결정표대로. 못 담는 칸 안의 버튼 · 뱃지 · 아이콘 · 선택 컨트롤도 Common UX에 있으면 그것을 씀. "컴포넌트 없이 그린 요소" 표에는 못 담는 칸과 그 데이터만 이유로 적음(예: `Protocol 표 Radio 칸 · Usage 뱃지 칸 (Table/Cell은 글자만)`) | P6 |
 | 이름이 같은 컴포넌트가 있음 | 이름만으로 바꾸지 않음. `common-ux/comm-index.md` 그 Type의 정의 · 가르는 법에 맞을 때만 씀 (예: 장비 상태가 아닌 STAT 점은 COMM-5-j Type 4 Dot Label이 아님) | P6 |
 
-- **Variant 고르기:** 데이터를 빠짐없이 담을 수 있는 것 가운데 가장 맞는 것. Style처럼 쓰임을 가르는 Variant는 `common-ux/comm-index.md` 그 Type의 "정의" · "가르는 법"을 따름(기존 화면 모양이 아님). (P4 · P6)
+- **Variant 고르기:** 데이터를 빠짐없이 담을 수 있는 것 가운데 가장 맞는 것. Style처럼 쓰임을 가르는 Variant는 `common-ux/comm-index.md` 그 Type의 "정의" · "가르는 법"을 따름. (P4 · P6)
 - 컴포넌트 없이 그린 요소는 어디서 가져왔는지 작업 기록 "컴포넌트 없이 그린 요소" 표에 남깁니다(값은 케이스 결정표). (P8)
 
 ### 3-2. 질문 대기 · 변경 확인 · 기록
