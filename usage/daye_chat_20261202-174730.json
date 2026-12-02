@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261202-174730",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T17:47:30+09:00",
+  "from": "2026-12-02T15:59:21+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "다시 쓸꺼니까 원본이 바뀌는건 상관 없을 것 같아 그냥 다시쓰는 부분이 다 써졌을때 지금 버전 이후의 원본과 비교해서 추가된 내용 중 새로 쓰는…",
+  "turns": 11,
+  "models": {
+    "claude-opus-5-5": 68
+  },
+  "calls": 68,
+  "input": 162,
+  "cacheWrite": 282640,
+  "cacheRead": 24763232,
+  "output": 169455,
+  "total": 25215489,
+  "usd": 10.6035
+}
