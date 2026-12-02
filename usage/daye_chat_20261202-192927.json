@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261202-192927",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T19:29:27+09:00",
+  "from": "2026-12-02T19:07:53+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "1번과 같은 문장을 반복해서 쓰는게 효율적이야?",
+  "turns": 11,
+  "models": {
+    "claude-opus-5-5": 45
+  },
+  "calls": 45,
+  "input": 116,
+  "cacheWrite": 58518,
+  "cacheRead": 31035590,
+  "output": 41695,
+  "total": 31135919,
+  "usd": 7.5096
+}
