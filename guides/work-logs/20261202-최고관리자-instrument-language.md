@@ -1,0 +1,157 @@
+---
+status: 진행 중            # 진행 중 | 끝남 | 멈춤
+requester: 최고관리자
+menu: Instrument (INS)
+cids: [LI-INS-01-P, LI-INS-01-T, TI-INS-01-T, LI-INS-02-T, TI-INS-02-T]
+policies: []
+cid_system:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4138-20732 (작업방 `Instrument_tobe(완료)` 페이지)
+test: false
+basis_start: 2026-12-02 17:49 · history 38066258c
+basis:
+basis_versions:
+  rules:
+  policy:
+  glossary:
+  screens:
+  common_ux:
+started: 2026-12-02
+---
+# 작업 기록: Instruments 화면 글자 가운데 AI 번역 언어셋 줄을 UI 확정 글자와 맞춤 (반영 대기 5항목)
+
+## 단계
+
+| 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
+| --- | --- | --- | --- |
+| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 2. 근거 · 분석 | | | |
+| 3. 화면 설계 | | | |
+| 4. 수정 · 확인 | | | |
+| 5. 완료 | | | |
+
+이어서 작업할 곳: 1단계 · 절차 5번 질문(요청자 확인 1 ~ 13) 답 기다림. 답 받으면 "답을 받은 뒤" 1 ~ 3 (요청자 확인 표 답 채우기 · 반영 대기 상태 고침 · 마침 점검) 뒤 2단계로 (다시 읽을 곳: 1단계 `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "대상 화면의 반영 대기 항목" · "요청자 확인")
+
+## 요청
+
+- Workbench 요청 R021 (2026-12-02, 최고관리자): 화면설계서 작업대기 · Instruments · LI-INS-01-P 외 4화면의 반영 대기 5항목(LI-INS-01-P-R11 · LI-INS-01-T-R07 · LI-INS-02-T-R10 · TI-INS-01-T-R08 · TI-INS-02-T-R11)을 반영하는 화면설계 작업. 1단계에서 이 항목들을 「이번에 반영」으로 고름.
+- 출처: 반영 대기 항목 근거 = 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261130-최고관리자-instrument · 20261127-최고관리자-inventory
+- 공유 파일 없음
+
+## 요건 목록
+
+### 요건 1. 화면 글자 가운데 AI 번역 언어셋 줄(Door (Left) · Door (Right) · Sample Preparation (Prep) System · View All · Waste Bin (Upper) · Waste Bin (Lower) · Lock Status · Current Temp)을 UI 확정 글자와 맞춤
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 1 글자 · 표기만 (UI 확정 글자와 같으면 그대로, 다르면 화면 글자와 언어셋 줄 English만 바뀜. 정책과 상관없음) · 가볍게
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (UI 확정 글자에 UX 화면을 맞춤)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Door Control Popup (LI-INS-01-P) | 1 | O | |
+| Overview Tab (LI-INS-01-T) | 1 | O | |
+| Overview Tab (TI-INS-01-T) | 1 | O | |
+| All Tab (LI-INS-02-T) | 1 | O | |
+| All Tab (TI-INS-02-T) | 1 | O | |
+
+### 요건 2. Alert_048 문구(Please close the door. · The door is open. · Close the door, then press Lock again.)를 UI 확정 글자와 맞춤
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 4 장비 · Alert · 권한 · 상태값에 닿음 (글자만 바뀌지만 Alert_048 문구라 `alert/alert-catalog.csv`와 이어짐, 애매하면 무거운 쪽) · 정책 전부 + 장비 · Alert · 권한
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (UI 확정 글자에 UX 화면을 맞춤)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Door Control Popup (LI-INS-01-P) | 1 | O | |
+
+작업이 지나가는 단계: 1 → 2 → 3 → 4 → 5
+
+### 찾았지만 대상 아님
+
+| 찾은 화면 (CID) | 찾은 법 (말 · 번호 · CID) | 대상이 아닌 이유 |
+| --- | --- | --- |
+| All Tab (LI-INS-02-T) | 호출 관계 Alert_048 (#3-1) | 디스크립션 3-1 · Alert 표에 코드 Alert_048만 적혀 있고 Alert 문구는 그리지 않음 (요건 2의 글자가 화면에 없음). 요건 1로는 대상 |
+
+### 영향 화면
+<!-- 처리: 완료 때 만듦. UI 확정 글자가 지금 글자와 다를 때만 맞춰 고칠 화면 -->
+
+| 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
+| --- | --- | --- | --- | --- | --- |
+| Waste Bin/Bottle (TI-IVT-05-T) | | 확인 필요 (Waste Bin (Upper) · (Lower) UI 글자가 다를 때만 화면 변경) | 요건 1 (LID-IVT-147 · 148) | 1단계 글자 · 화면 예시 글자 3 · 화면 표기 글자 3-2 | 완료 때 만듦 |
+| Waste Bin/Bottle (LI-IVT-05-T) | | 확인 필요 (같음) | 요건 1 (LID-IVT-147 · 148) | 1단계 글자 · 디스크립션 3-2 · 화면 예시 글자 3 | 완료 때 만듦 |
+| Check waste bin/bottle (LI-RUN-04) | | 확인 필요 (디스크립션 Unit 이름 목록, UI 글자가 다를 때만) | 요건 1 (Waste Bin (Upper) · (Lower)) | 1단계 글자 · 디스크립션 (단디메카 Unit 목록) | 완료 때 만듦 |
+
+## 읽은 화면
+
+| 화면 (CID) | 읽은 것 (화면 MD / 기획 프레임 / 케이스 프레임 / 호출 화면) | Figma 링크 |
+| --- | --- | --- |
+| Door Control Popup (LI-INS-01-P) | 화면 MD (tobe), 기획 프레임 · 케이스 프레임 `LI-INS-01-P/Case` 글자 (Door (Left) · Door (Right) · Please close the door. 있음. The door is open. · Close the door, then press Lock again.은 같은 글자로 된 텍스트 없음 - Alert_048 부제 한 줄로 들어 있는지 3단계에서 봄) | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-14 |
+| Overview Tab (LI-INS-01-T) | 화면 MD (tobe), 기획 프레임 글자 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-13 |
+| Overview Tab (TI-INS-01-T) | 화면 MD (tobe), 기획 프레임 글자 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-6 |
+| All Tab (LI-INS-02-T) | 화면 MD (tobe), 기획 프레임 · 케이스 프레임 `LI-INS-02-T/Case` 글자 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-15 |
+| All Tab (TI-INS-02-T) | 화면 MD (tobe), 기획 프레임 · 케이스 프레임 `TI-INS-02-T/Case` 글자 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-7 |
+| Alert_048 (호출 화면) | `alert/alert-catalog.csv` 줄 (제목 Please close the door. / 부제 The door is open. Close the door, then press Lock again. / 사용 화면 LI-INS-01-P, LI-INS-02-T) | |
+
+## 뒤 단계용 확인 항목(claude)
+
+| # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
+| --- | --- | --- | --- | --- |
+| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 언어셋 DB는 LID-INS-065 · 066 · 067을 따로 둔 줄인데 Alert 카탈로그는 Alert_048 부제를 `The door is open. Close the door, then press Lock again.` 한 문장으로 둠. UI 글자가 다르면 카탈로그 · Alert 페이지와 함께 맞출지 | LI-INS-01-P Case 7-1, Alert_048 | 2단계 | |
+| 2 | 5. 대상 화면에서 찾은 고칠 점: UI 글자가 지금 글자와 다르면 디스크립션 안 같은 말(Lock Status: LI-INS-01-P #2-4 · #2-5, LI-INS-02-T · TI-INS-02-T #3 · #3-1 / Current Temp: LI-INS-02-T · TI-INS-02-T #5 / Prep System: #2)도 함께 맞춤 | LI-INS-01-P · LI-INS-02-T · TI-INS-02-T · LI-INS-01-T · TI-INS-01-T | 3단계 | |
+
+## 대상 화면의 반영 대기 항목
+
+| 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
+| --- | --- | --- | --- | --- | --- |
+| 1 언어셋 줄 확인 (점검 발견 R004 평가, 2026-12-02) | Door Control Popup (LI-INS-01-P) | LI-INS-01-P-R11 | `Door (Left)` (LID-INS-061) · `Door (Right)` (LID-INS-062) · `Please close the door.` (LID-INS-065) · `The door is open.` (LID-INS-066) · `Close the door, then press Lock again.` (LID-INS-067) | UI 확정 글자와 맞춤 (1단계에서 받음) | |
+| 1 언어셋 줄 확인 (같음) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R07 | `Sample Preparation (Prep) System` (LID-INS-001) · `View All` (LID-INS-060) | UI 확정 글자와 맞춤 (1단계에서 받음) | |
+| 1 언어셋 줄 확인 (같음) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R08 | `Sample Preparation (Prep) System` (LID-INS-001) · `View All` (LID-INS-060) | UI 확정 글자와 맞춤 (1단계에서 받음) | |
+| 1 언어셋 줄 확인 (같음) | All Tab (LI-INS-02-T) | LI-INS-02-T-R10 | `Waste Bin (Upper)` (LID-IVT-147) · `Waste Bin (Lower)` (LID-IVT-148) · `Lock Status` (LID-INS-063) · `Current Temp` (LID-INS-064) | UI 확정 글자와 맞춤 (1단계에서 받음) | |
+| 1 언어셋 줄 확인 (같음) | All Tab (TI-INS-02-T) | TI-INS-02-T-R11 | `Waste Bin (Upper)` (LID-IVT-147) · `Waste Bin (Lower)` (LID-IVT-148) · `Lock Status` (LID-INS-063) · `Current Temp` (LID-INS-064) | UI 확정 글자와 맞춤 (1단계에서 받음) | |
+| 2 논의 결정 DS-0032 (POL-EVT-001 규칙 6) | Overview Tab (LI-INS-01-T) | LI-INS-01-T-R06 | 4-1 Event Tooltip "표시 기준 : Open 상태 Event 중 최신 1건 노출" | 디스크립션에 넣음: 표시 기준 : Open 상태 Event 중 Error Level의 최신 1건을 우선 노출(Error가 없으면 Warning의 최신 1건), 아이콘도 그 Event의 Level로 표현 | |
+| 2 논의 결정 DS-0032 (같음) | Overview Tab (TI-INS-01-T) | TI-INS-01-T-R07 | (같음) | (같음) | |
+
+## 근거
+
+## 설계
+
+## 질문 대기
+
+| 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
+| --- | --- | --- | --- | --- | --- |
+
+## 변경 확인
+
+| 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+## 검토 질의
+
+## 언어셋
+
+## 요청자 확인
+
+| # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Door (Left)의 UI 확정 글자 | LI-INS-01-P #2-2 · Case 5-1 · LID-INS-061 | | |
+| 2 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Door (Right)의 UI 확정 글자 | LI-INS-01-P #2-2 · Case 5-1 · LID-INS-062 | | |
+| 3 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Please close the door.의 UI 확정 글자 (Alert_048 제목) | LI-INS-01-P Case 7-1 · LID-INS-065 | | |
+| 4 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | The door is open.의 UI 확정 글자 (Alert_048 부제 앞) | LI-INS-01-P Case 7-1 · LID-INS-066 | | |
+| 5 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Close the door, then press Lock again.의 UI 확정 글자 (Alert_048 부제 뒤) | LI-INS-01-P Case 7-1 · LID-INS-067 | | |
+| 6 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Sample Preparation (Prep) System의 UI 확정 글자 | LI-INS-01-T · TI-INS-01-T #2 · LID-INS-001 | | |
+| 7 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | View All의 UI 확정 글자 | LI-INS-01-T · TI-INS-01-T #3-4 · LID-INS-060 | | |
+| 8 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Waste Bin (Upper)의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T Case 1-2 · LID-IVT-147 | | |
+| 9 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Waste Bin (Lower)의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T Case 1-2 · LID-IVT-148 | | |
+| 10 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Lock Status의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T #3 · LID-INS-063 | | |
+| 11 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | Current Temp의 UI 확정 글자 | LI-INS-02-T · TI-INS-02-T #5 · LID-INS-064 | | |
+| 12 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | 묶음 2 (DS-0032 Event Tooltip 표시 기준, LI-INS-01-T-R06 · TI-INS-01-T-R07) 반영 / 이번엔 안 함 | LI-INS-01-T · TI-INS-01-T #4-1 | | |
+| 13 | 2026-12-02 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 | | | |
+
+## 이 작업의 논의 대상
+
+| 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
+| --- | --- | --- | --- |
+
+## 이 작업이 남긴 것
+
+- 다른 화면의 반영 대기 항목:
+- 고친 카탈로그 줄:
