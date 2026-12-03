@@ -141,7 +141,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Pre-Treatment Protocol | 화면 1 | LID-STN-002 |
 | Extraction Protocol | 화면 1 | LID-STN-003 |
 | Protocol Name | 화면 2-1 · 4-1 | LID-STN-007 |
-| Enter protocol name | 화면 2-1 | |
+| Enter protocol name | 화면 2-1 | LID-STN-004 |
 | Modified By | 화면 2-1 · 4-3 | LID-STN-009 |
 | Enter modified by | 화면 2-1 | LID-STN-005 |
 | Search | 화면 2-2 | LID-STN-016 |
