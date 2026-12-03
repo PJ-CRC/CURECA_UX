@@ -2,6 +2,8 @@
 
 > 이 문서는 `CLAUDE.md`에서 나눈 것이다. `CLAUDE.md`의 범위 · 공통 규칙(팀 · 중복 처리 금지 · 사용량 · UTF-8 전송 · 주의)을 함께 따른다. 다른 종류의 일이 이어지면 `CLAUDE.md` 「작업별 문서」 표의 그 문서를 읽는다.
 
+작업 note는 `jobs.md` 「note 쓰는 법」대로 쓴다(첫 줄 결과 · 머리표 덩어리 · 보류면 질문 모양).
+
 - **프로토타입 (이 PC에, `prototypes/{id}/`, 깃으로 공유하지 않음. 사람이 [팀에 공유]하면 사본만 `.history/prototypes/{PC}--{id}/`(+ `share.json`)로 같은 팀에 보기 전용으로 보이고 [다시 공유] · [공유 해제] · 지우면 함께 내림, 2026-11-30 — Claude는 사본을 고치지 않는다)**: 「프로토타입」 메뉴(`Prototypes.html`)에서 화면을 골라 요청하면 쌓인다. **Figma는 읽기만 한다**(보기 전용 페이지 화면도 된다). 보기는 `Prototype.html?id={id}`.
   - **만드는 규칙(동작형 HTML)**
     - `meta.json`: `{id, name, fileKey, fileName, page:{id, name}(페이지 단위 요청이면), env(T-IOS|L-IOS|T-IOS+L-IOS), start(시작 nodeId), frames:[{nodeId, name, page, role(ref면)}], text(흐름 설명), entry:'index.html', format:'screens', width, height, by, jobId, createdAt, updatedAt, syncedAt}`. `syncedAt`은 Figma와 맞춘 시각. 서버는 이보다 늦게 **Figma에서 고쳐진** 화면(플러그인이 고친 뒤 올린 캡처의 `editAt`)과 **완료한 요청이 실제로 고친** 화면(이력의 `frames`, 없으면 요청 프레임)을 「갱신 필요」로 본다. 캡처를 다시 받은 것(캡처 받기 · 자동 캡처 · Claude 캡처)만으로는 뜨지 않는다.

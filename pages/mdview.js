@@ -54,8 +54,9 @@
   }
   function mdQHtml(no, qq){
     return '<p class="hang qh"><b class="no">' + esc(mdNo(no)) + '</b>' + mdInline(qq.q) + '</p>' +
-      '<ul class="qopt">' + qq.opts.map(function(o){ return '<li' + (o.rec ? ' class="rec"' : '') + ' data-v="' + esc(o.t) + '">' + mdInline(o.t) + (o.rec ? '<span class="recb">추천</span>' : '') + (o.sub ? ' <span class="qsub">' + mdInline(o.sub) + '</span>' : '') + '</li>'; }).join('') + '</ul>' +
-      (qq.note ? '<p class="qnote">' + mdInline(qq.note) + '</p>' : '');
+      '<ul class="qopt">' + qq.opts.map(function(o){ return '<li' + (o.rec ? ' class="rec"' : '') + ' data-v="' + esc(o.t) + '">' + mdInline(o.t) + (o.rec ? '<span class="recb">추천</span>' : '') + (o.sub ? ' <span class="qsub">' + mdInline(o.sub) + '</span>' : '') + (o.why ? ' <span class="qsub qwhy">추천 이유: ' + mdInline(o.why) + '</span>' : '') + '</li>'; }).join('') + '</ul>' +
+      (qq.note ? '<p class="qnote">' + mdInline(qq.note) + '</p>' : '') +
+      (qq.basis ? '<p class="qbasis">' + mdInline(qq.basis) + '</p>' : '');
   }
   /* 질문 묶음(2026-11-27): data-q(Q1 …) · 선택지 data-v - Workbench가 질문마다 골라 한 번에 답하게 쓴다 */
   function qBlk(no, qq){ return '<div class="qblk" data-q="Q' + String(no).replace(/\D/g, '') + '">' + mdQHtml(no, qq) + '</div>'; }
@@ -87,8 +88,8 @@
     return { n: j - j0, opts: opts.map(function(o, k){
       var rm = /\s*[(（]\s*추천\s*(?:[,，:：]\s*([^()（）]*))?[)）]\s*$/.exec(o), sub = '';
       if (rm) { sub = (rm[1] || '').trim(); o = o.slice(0, rm.index).trim(); }
-      if (subs[k]) sub = sub ? sub + ' - ' + subs[k] : subs[k];
-      return { t: o, rec: !!rm, sub: sub };
+      // 추천 이유(「(추천, 이유)」)와 값 아래 설명 줄(「고르면: …」)은 따로 보인다(2026-12-03)
+      return { t: o, rec: !!rm, why: sub, sub: subs[k] || '' };
     }) };
   }
   function mdLine(t){
@@ -139,9 +140,13 @@
       }
       var qp = !lists.length && /^(Q\d{1,3}[.:]?)\s+(.+)$/.exec(t), ql = qp && !mdQ(qp[2]) ? qLook(L, i + 1, 0) : null;
       if (ql) {   // 「Q1 질문」 줄 + 고를 값 줄(+ 들여 쓴 근거 한 줄)
-        endAll(); i += ql.n; var qnote = '';
-        if (i + 1 < L.length && /^\s{2,}\S/.test(L[i + 1]) && !/^\s*([-*•·]|\d+[.)])\s/.test(L[i + 1])) qnote = L[++i].trim();
-        html += qBlk(qp[1], { q: qp[2], opts: ql.opts, note: qnote }); continue;
+        endAll(); i += ql.n; var qnote = '', qbasis = '';
+        /* 값 줄 아래 2칸 들여 쓴 줄(2026-12-03 여러 줄): 「근거: …」는 맨 끝 작은 글씨(qbasis), 그 밖은 왜 묻는지(qnote, 카드에서는 질문 바로 아래에 보임) */
+        while (i + 1 < L.length && /^\s{2,}\S/.test(L[i + 1]) && !/^\s*([-*•·]|\d+[.)])\s/.test(L[i + 1])) {
+          var nl = L[++i].trim();
+          if (/^근거\s*[:：]/.test(nl)) qbasis = qbasis ? qbasis + ' ' + nl.replace(/^근거\s*[:：]\s*/, '') : nl; else qnote = qnote ? qnote + ' ' + nl : nl;
+        }
+        html += qBlk(qp[1], { q: qp[2], opts: ql.opts, note: qnote, basis: qbasis }); continue;
       }
       var lm = /^(\s*)([-*•·]|\d+[.)])\s+(.*)$/.exec(l);
       if (lm) {
@@ -189,5 +194,86 @@
     flush();
     return html;
   }
-  window.WBMD = { view: mdView, note: noteHtml, inline: mdInline };
+  /* 질문 카드(2026-12-03): 고를 질문(qblk)이 있는 답변은 「요약 → 답해 주실 것(카드) → 나머지(접음)」로 다시 배치한다.
+     - 덩어리: 머리표 줄([한 일] · **[질문 대기]** · # 제목 등)마다 끊는다. 머리표 앞은 요약
+     - 질문이 든 덩어리는 카드로, 표로 쓴 질문(「| Q | … | 고를 것 | 답마다 하는 일 |」)은 줄마다 카드로 풀어 「답마다 하는 일」을 각 고를 값 아래 「고르면: …」로
+     - 나머지 덩어리는 「자세히」 안으로, 「규칙 점검:」 · 「작업 기준:」 줄은 맨 끝 「규칙 점검 · 작업 기준」 안으로
+     질문이 없는 답변은 그대로 둔다. qblk(data-q) · li[data-v]는 그대로 옮겨 Workbench의 고르기(qDecorate)가 그대로 동작한다 */
+  function isHead(el){
+    if (!el || el.nodeType !== 1) return false;
+    if (el.matches('p.mh')) return true;
+    if (el.tagName === 'P' && el.firstElementChild && el.firstElementChild.matches('b.tag') && el.firstElementChild === el.firstChild) return true;
+    if (el.tagName === 'P' && el.children.length === 1 && el.firstElementChild.tagName === 'B' && el.textContent.trim() === el.firstElementChild.textContent.trim()) return true;
+    if (el.tagName === 'P' && el.firstElementChild && el.firstElementChild.tagName === 'B' && el.firstElementChild === el.firstChild && /^\[[^\]]{1,24}\]/.test(el.firstElementChild.textContent.trim())) return true;   // 「**[언어셋]** (설명)」 · 「**[질문 대기] 답을 정해 주실 것** (…)」
+    return false;
+  }
+  function headText(el){ return el.textContent.replace(/[\[\]]/g, '').replace(/\s*[·—-]\s*$/, '').trim().slice(0, 30); }
+  function tableCards(tbl){
+    var rows = [].slice.call(tbl.rows); if (rows.length < 2) return null;
+    var hs = [].slice.call(rows[0].cells).map(function(c){ return c.textContent.trim(); });
+    var ci = -1, ai = -1, qi = -1, ri = -1;
+    hs.forEach(function(h, x){ if (/고를/.test(h)) ci = x; if (/답마다|하는 일/.test(h)) ai = x; if (qi < 0 && /^질문/.test(h)) qi = x; if (/추천/.test(h)) ri = x; });
+    var out = [], any = false;
+    rows.slice(1).forEach(function(tr){
+      var cs = [].slice.call(tr.cells), qb = tr.querySelector('.qblk');
+      if (!qb) { out.push(null); return; }
+      any = true;
+      var card = document.createElement('div'); card.className = 'qcard-row';
+      var no = cs[0] ? cs[0].textContent.trim() : '', ti = qi;
+      if (ti < 0) cs.forEach(function(c, x){ if (ti < 0 && x > 0 && x !== ci && x !== ai && x !== ri && c.textContent.trim()) ti = x; });   // 「질문」 칸이 없으면 첫 설명 칸을 제목으로
+      var title = ti >= 0 && cs[ti] ? cs[ti].innerHTML : '';
+      var h = document.createElement('p'); h.className = 'hang qh'; h.innerHTML = '<b class="no">' + esc(no.replace(/[.:]$/, '')) + '.</b>' + (title || '');
+      qb.insertBefore(h, qb.firstChild);
+      var meta = document.createElement('dl'); meta.className = 'qmeta';
+      cs.forEach(function(c, x){ if (x === 0 || x === ci || x === ai || x === ti || x === ri || !c.textContent.trim()) return; meta.innerHTML += '<dt>' + esc(hs[x] || '') + '</dt><dd>' + c.innerHTML + '</dd>'; });
+      if (meta.innerHTML) qb.insertBefore(meta, h.nextSibling);
+      if (ai >= 0 && cs[ai]) {   // 「값: 설명 · 값: 설명」 → 고를 값마다 「고르면: 설명」
+        var txt = cs[ai].textContent, lis = [].slice.call(qb.querySelectorAll('.qopt > li[data-v]'));
+        var pos = lis.map(function(li){ var v = li.getAttribute('data-v'), k = txt.indexOf(v + ':'); if (k < 0) k = txt.indexOf(v + ' :'); return { li: li, k: k, v: v }; }).filter(function(p){ return p.k >= 0; }).sort(function(a, b){ return a.k - b.k; });
+        pos.forEach(function(p, n){ var end = n + 1 < pos.length ? pos[n + 1].k : txt.length, d = txt.slice(p.k + p.v.length, end).replace(/^\s*:\s*/, '').replace(/[\s·]+$/, '').trim();
+          if (d) { var s = document.createElement('span'); s.className = 'qsub'; s.textContent = '고르면: ' + d; p.li.appendChild(s); } });
+        if (!pos.length && txt.trim()) { var pn = document.createElement('p'); pn.className = 'qnote'; pn.textContent = txt.trim(); qb.appendChild(pn); }
+      }
+      card.appendChild(qb); out.push(card);
+    });
+    return any ? out : null;
+  }
+  function cardHtml(html){
+    if (!/class="qblk/.test(html)) return html;
+    var box = document.createElement('div'); box.innerHTML = html;
+    var md = box.querySelector('.md'); if (!md) return html;
+    var kids = [].slice.call(md.children), secs = [], cur = { head: null, els: [] };
+    kids.forEach(function(el){ if (isHead(el)) { secs.push(cur); cur = { head: el, els: [] }; } else cur.els.push(el); });
+    secs.push(cur);
+    var lead = secs.shift(), qs = [], rest = [], tail = [];
+    // 요약 덩어리 끝의 규칙 점검 · 작업 기준 줄, 다른 덩어리 끝의 같은 줄도 맨 끝으로
+    var pull = function(s){ s.els = s.els.filter(function(el){ if (el.tagName === 'P' && /^(규칙 점검|작업 기준)\s*[:：]/.test(el.textContent.trim())) { tail.push(el); return false; } return true; }); };
+    pull(lead); secs.forEach(pull);
+    secs.forEach(function(s){ (s.els.some(function(el){ return el.querySelector && (el.matches('.qblk') || el.querySelector('.qblk')); }) ? qs : rest).push(s); });
+    if (!qs.length) return html;
+    var n = 0, cardEls = [];
+    qs.forEach(function(s){
+      s.els.forEach(function(el){
+        var t = el.matches('div.mt') ? el.querySelector('table') : null, tc = t ? tableCards(t) : null;
+        if (tc) { tc.forEach(function(c, k){ if (c) { cardEls.push(c); n++; } else { var tr = t.rows[k + 1]; if (tr) { var p = document.createElement('p'); p.textContent = tr.textContent.trim(); cardEls.push(p); } } }); return; }
+        n += el.matches('.qblk') ? 1 : el.querySelectorAll('.qblk').length;
+        cardEls.push(el);
+      });
+    });
+    var out = document.createElement('div'); out.className = 'md mdc';
+    lead.els.forEach(function(el){ out.appendChild(el); });
+    var card = document.createElement('section'); card.className = 'qcard';
+    card.innerHTML = '<p class="qcard-h">답해 주실 것' + (n ? ' ' + n : '') + '</p>';
+    cardEls.forEach(function(el){ card.appendChild(el); });
+    out.appendChild(card);
+    if (rest.length) {
+      var d = document.createElement('details'); d.className = 'nrest';
+      d.innerHTML = '<summary>' + esc(rest.map(function(s){ return s.head ? headText(s.head) : ''; }).filter(Boolean).join(' · ') || '자세히') + '</summary>';
+      rest.forEach(function(s){ if (s.head) d.appendChild(s.head); s.els.forEach(function(el){ d.appendChild(el); }); });
+      out.appendChild(d);
+    }
+    if (tail.length) { var d2 = document.createElement('details'); d2.className = 'nrest ntail'; d2.innerHTML = '<summary>규칙 점검 · 작업 기준</summary>'; tail.forEach(function(el){ d2.appendChild(el); }); out.appendChild(d2); }
+    return out.outerHTML;
+  }
+  window.WBMD = { view: mdView, note: noteHtml, inline: mdInline, card: cardHtml };
 })();

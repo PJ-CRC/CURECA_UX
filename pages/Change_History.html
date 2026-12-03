@@ -321,7 +321,7 @@ button{cursor:pointer}
       h += '<p class="close-bar w-only"><button type="button" class="btn-close" ' + (r.rid ? 'data-close="' + esc(r.rid) + '"' : 'data-rclose="' + esc(r.entry) + '"') + '>종료 처리</button>' +
         '<span class="none">더 하지 않고 「완료」로 닫습니다. 이어 가던 작업 기록은 그대로 둡니다.</span></p>';
     }
-    h += '<h3>Claude 답변</h3>' + (r.note ? '<div class="ans">' + window.WBMD.note(r.note) + '</div>' : '<p class="none">아직 답변이 없습니다.</p>');
+    h += '<h3>Claude 답변</h3>' + (r.note ? '<div class="ans">' + (r.status === '보류' ? window.WBMD.card(window.WBMD.note(r.note)) : window.WBMD.note(r.note)) + '</div>' : '<p class="none">아직 답변이 없습니다.</p>');
     var rawMd = function(s){ return esc(s).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<code>$1</code>'); };   // 원래 답변의 **굵게** · `코드`만 모양으로(나머지는 글 그대로)
     /* 「자세히」(2026-11-18): Claude가 그 차례에 남긴 원래 답변 전체(최근 것이 위). Workbench와 같은 값 */
     var RL = (r.raws || []).filter(function(x){ return x && x.text; });

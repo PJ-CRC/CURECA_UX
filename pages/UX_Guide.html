@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="appnav.css">
 <script src="common.js"></script>
+<script src="mdview.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script>window.WB && WB.guardMarked && WB.guardMarked();</script>
 <script src="wbcalc.js"></script>
@@ -387,6 +388,44 @@ html.doc-ro .dedit{display:none!important}
 .fix{background:var(--surface);border:1px solid var(--warn);border-radius:12px;padding:14px 18px;margin:0 0 16px;box-shadow:var(--shadow)}
 .fix h3{margin:0 0 4px;font-size:15px}
 .fix p{margin:4px 0;font-size:13.5px;color:var(--ink-2)}
+/* 작업 답변 서식(2026-12-03, mdview.js): 줄마다 띄우고 질문은 카드로 */
+.fix .jnote{margin:8px 0 4px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.fix .jnote-h{display:block;margin-bottom:2px;font-size:12.5px;color:var(--ink-3)}
+.fix .jnote .md p{margin:3px 0}
+/* 답변 글의 목록은 연관 항목 목록(.fix ul · li - 칸 · 체크 상자)과 다르다: 그 규칙을 풀고 보통 글머리표로 */
+.fix .jnote ul,.fix .jnote ol{list-style:disc;margin:4px 0 4px 1.3em;padding:0;border:0;border-radius:0;max-height:none;overflow:visible}
+.fix .jnote ol{list-style:decimal}
+.fix .jnote ul ul{list-style:circle}
+.fix .jnote li{display:list-item;padding:0;border:0;gap:0;font-size:inherit}
+.fix .jnote li b{display:inline}
+.fix .jnote ul.qopt{list-style:none;margin:10px 0 0;padding:0}
+.fix .jnote .qcard ul.qopt>li{display:block;padding:8px 10px;border:1px solid var(--line-2);border-radius:8px}
+/* 고르기(qPickUx): 누를 수 있는 값 · 고른 값 · 직접 입력 · 보내기 줄 */
+.fix .jnote .qblk.pick .qopt>li[data-v]{cursor:pointer;position:relative;padding-left:32px}
+.fix .jnote .qblk.pick .qopt>li[data-v]::before{content:"";position:absolute;left:11px;top:11px;width:13px;height:13px;border:1.5px solid var(--line-2);border-radius:50%;background:var(--surface)}
+.fix .jnote .qblk.pick .qopt>li[data-v]:hover{border-color:var(--ink-3)}
+.fix .jnote .qblk.pick .qopt>li.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.fix .jnote .qblk.pick .qopt>li.sel::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
+.fix .jnote .qin-ux{order:4;width:100%;box-sizing:border-box;margin-top:6px;height:32px;padding:0 10px;border:1px dashed var(--line-2);border-radius:8px;background:var(--surface);font:inherit;font-size:13px;color:var(--ink)}
+.fix .jnote .qin-ux:focus{outline:none;border-style:solid;border-color:var(--ink-3)}
+.fix .qpk-ux{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-2);font-size:13px;color:var(--ink-2)}
+.fix .qpk-ux .qpk-n{flex:1}
+/* 수정 칸 카드 묶음(fixOrder) · [문서 수정] 고르는 목록(2026-12-03) */
+.fixw.other>.fix{opacity:.92}
+.fixw-h{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:12.5px;color:var(--ink-3)}
+.fixw-h span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fixw-h b{color:var(--ink-2)}
+.fixw-h .btn.sm{padding:3px 10px;font-size:12.5px}
+.edit-menu{position:absolute;z-index:1000;min-width:260px;max-width:min(420px,calc(100vw - 16px));padding:6px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.edit-menu .em-h{margin:0;padding:6px 14px 8px;font-size:12.5px;font-weight:700;color:var(--ink-3);border-bottom:1px solid var(--line)}
+.edit-menu .em-it{display:block;width:100%;padding:8px 14px;border:0;background:none;text-align:left;font:inherit;cursor:pointer;color:var(--ink)}
+.edit-menu .em-it:hover,.edit-menu .em-it:focus-visible{background:var(--surface-2);outline:none}
+.edit-menu .em-it.cur{border-left:3px solid var(--accent);padding-left:11px}
+.edit-menu .em-n{display:block;font-size:13.5px;font-weight:600}
+.edit-menu .em-s{display:block;margin-top:1px;font-size:12px;color:var(--ink-3)}
+.fix.held{border-width:2px}
+.fix .jnote-hint{margin-top:10px;font-size:12.5px;color:var(--ink-3)}
+.fix .jnote-hint .btn.sm{margin-left:6px;padding:3px 10px;font-size:12.5px}
 .fix .steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px;font-size:12px}
 .fix .steps span{padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink-3)}
 .fix .steps span.on{background:var(--warn-soft);color:var(--warn);font-weight:700}
@@ -2310,14 +2349,18 @@ html.embed,html.embed body{overflow:hidden}
       /* UX가이드는 내 작업 기준일 때만, 다른 카테고리(작업규칙 · 정책서 · 기준데이터 · 화면 정의서)는 늘 「연관 항목 찾기」로 이어진다 */
       var mine = appliedKeys().length > 0, spec = isDocKind(meta.kind), h = '';
       var DOC = kindName(meta.kind);
-      edits.forEach(function(j){
+      /* 카드마다 대상 항목(2026-12-03): 카드 하나를 그린 뒤 그 HTML을 data-file · data-name 묶음으로 감싼다 → fixOrder가 지금 항목 카드를 위로, 다른 항목 카드에 「이 항목 보기」 */
+      var wrapAt = function(j, h0){ h = h.slice(0, h0) + '<div class="fixw" data-file="' + esc(j.file || '') + '" data-name="' + esc(j.name || '') + '" data-jid="' + esc(j.id) + '">' + h.slice(h0) + '</div>'; };
+      edits.forEach(function(j){ var h0 = h.length; editCard(j); if (h.length > h0) wrapAt(j, h0); });
+      jobs.forEach(function(j){ var h0 = h.length; checkCard(j); if (h.length > h0) wrapAt(j, h0); });
+      function editCard(j){
         var what = '「' + (j.name || '') + '」 ' + (j.text || '');
         if (j.status === '대기' || j.status === '진행 중') {
           h += '<section class="fix"><h3>' + DOC + ' 수정 요청 · ' + (j.status === '대기' ? '대기' : 'Claude가 고치는 중') + '</h3>' + steps(1) + '<p>' + esc(what) + '</p>' + stopBtn(j) + '</section>';
         } else if (j.status === '완료') {
           var next = spec || mine;
           h += '<section class="fix" id="fix"><h3>' + (j.direct ? DOC + ' 직접 수정을 저장했습니다' : 'Claude가 ' + DOC + ' 수정을 마쳤습니다') + (spec ? ' — 연관된 화면 · 문서도 고쳐야 할 수 있습니다' : mine ? ' — 이미 작업한 화면도 고쳐야 할 수 있습니다' : '') + '</h3>' + steps(next ? 2 : 1) +
-            '<p>요청: ' + esc(what) + '</p>' + (j.note ? '<p>고친 내용: ' + esc(j.note) + '</p>' : '') +
+            '<p>요청: ' + esc(what) + '</p>' + (j.note ? '<div class="jnote"><b class="jnote-h">고친 내용</b>' + noteMd(j.note) + '</div>' : '') +
             (spec
               ? '<p>Claude가 바뀐 내용과 연관된 곳을 찾아 목록을 만듭니다: ' + (meta.fileKey ? '<b>' + esc(names[meta.fileKey] || meta.fileName || meta.fileKey.slice(0, 6)) + '</b> 수정 가능 페이지의 화면 · ' : '') + '같은 내용을 쓰는 다른 UX 문서 항목 · 프로토타입. 무엇을 어떻게 고칠지 보고 반영할 것만 고르면 됩니다(아직 아무것도 고치지 않습니다).</p>' +
                 '<div class="act"><span data-wbm></span><button type="button" class="btn pri" data-check="' + j.id + '">연관 항목 찾기 요청</button><button type="button" class="btn" data-done="' + j.id + '">나중에</button></div>'
@@ -2326,10 +2369,14 @@ html.embed,html.embed body{overflow:hidden}
                 '<div class="act"><span data-wbm></span><button type="button" class="btn pri" data-check="' + j.id + '">고칠 화면 찾기 요청</button><button type="button" class="btn" data-done="' + j.id + '">나중에</button></div>'
               : '<div class="act"><button type="button" class="btn" data-done="' + j.id + '">확인</button></div>') + '</section>';
         } else {
-          h += '<section class="fix"><h3>가이드 수정 요청 · ' + esc(j.status) + '</h3><p>요청: ' + esc(what) + '</p><p>' + esc(j.note || '') + '</p><div class="act"><button type="button" class="btn" data-done="' + j.id + '">닫기</button></div></section>';
+          var held = j.status === '보류';
+          h += '<section class="fix' + (held ? ' held' : '') + '"' + (held ? ' data-hjob="' + esc(j.id) + '"' : '') + '><h3>' + DOC + ' 수정 요청 · ' + esc(j.status) + (held ? ' — 정해 주실 것이 있어 멈췄습니다' : '') + '</h3><p>요청: ' + esc(what) + '</p><div class="jnote">' + noteMd(j.note || '', held) + '</div>' +
+            (held ? '<div class="qpk-ux" hidden><span class="qpk-n"></span><button type="button" class="btn pri sm" data-qsend="' + esc(j.id) + '">고른 답 보내기</button></div>' +
+              '<p class="jnote-hint">고른 답을 보내면 Claude가 이 작업을 이어서 고칩니다. 길게 쓰려면 <button type="button" class="btn sm" data-reply="' + j.id + '">답 쓰기</button>(아래 수정 요청 칸에 「' + esc(j.id) + ' 이어서 - 」를 넣음)</p>' : '') +
+            '<div class="act"><button type="button" class="btn" data-done="' + j.id + '">닫기</button></div></section>';
         }
-      });
-      jobs.forEach(function(j){
+      }
+      function checkCard(j){
         var sp = j.scope === 'spec', file = j.fileKey ? names[j.fileKey] || j.fileKey.slice(0, 6) : '';
         var where = sp ? '연관 항목' : '고칠 화면', head = (file ? file + ' · ' : '') + where;
         if (j.status === '대기' || j.status === '진행 중') {
@@ -2337,7 +2384,7 @@ html.embed,html.embed body{overflow:hidden}
         } else if (j.status === '완료') {
           var items = j.items || [];
           if (!items.length) {
-            h += '<section class="fix"><h3>' + esc(head) + '이 없습니다</h3>' + steps(3) + '<p>' + esc(j.note || '바뀐 내용과 연관된 곳을 찾지 못했습니다.') + '</p><div class="act"><button type="button" class="btn" data-skip="' + j.id + '">확인</button></div></section>';
+            h += '<section class="fix"><h3>' + esc(head) + '이 없습니다</h3>' + steps(3) + '<div class="jnote">' + noteMd(j.note || '바뀐 내용과 연관된 곳을 찾지 못했습니다.') + '</div><div class="act"><button type="button" class="btn" data-skip="' + j.id + '">확인</button></div></section>';
             return;
           }
           var ed = editPage[j.fileKey] || '';
@@ -2350,15 +2397,17 @@ html.embed,html.embed body{overflow:hidden}
             }).join('') + '</ul>' +
             '<div class="act"><span data-wbm></span><button type="button" class="btn pri" data-apply="' + j.id + '">선택한 ' + (sp ? '항목' : '화면') + ' 수정 요청</button><button type="button" class="btn" data-skip="' + j.id + '">반영하지 않음</button></div></section>';
         } else {
-          h += '<section class="fix"><h3>' + esc(head) + ' 찾기 ' + esc(j.status) + '</h3><p>' + esc(j.note || '') + '</p><div class="act"><button type="button" class="btn" data-skip="' + j.id + '">닫기</button></div></section>';
+          h += '<section class="fix"><h3>' + esc(head) + ' 찾기 ' + esc(j.status) + '</h3><div class="jnote">' + noteMd(j.note || '', j.status === '보류') + '</div><div class="act"><button type="button" class="btn" data-skip="' + j.id + '">닫기</button></div></section>';
         }
-      });
+      }
       /* 10초마다 다시 읽어도 내용이 같으면 그대로 둔다(다시 그리면 결과 패널 스크롤 · 고른 체크가 처음으로 돌아가 흔들려 보였다) */
       var fx = $('fixes');
       if (fx.dataset.h !== h) {
         var keep = fx.scrollTop, checks = {};
         Array.prototype.forEach.call(fx.querySelectorAll('input[type=checkbox]'), function(c){ checks[c.id] = c.checked; });
         fx.innerHTML = h; fx.dataset.h = h; fx.scrollTop = keep;
+        qPickUx(fx);   // 보류 작업의 질문 카드: 고르기 · 직접 입력 · 고른 답 보내기(2026-12-03)
+        fixOrder();    // 지금 항목 카드 먼저 · 다른 항목 카드에 「이 항목 보기」
         Array.prototype.forEach.call(fx.querySelectorAll('input[type=checkbox]'), function(c){ if (c.id in checks && !c.disabled) c.checked = checks[c.id]; });
       }
       rqBadge(); rqList();
@@ -2470,6 +2519,7 @@ html.embed,html.embed body{overflow:hidden}
   }
   function askSet(){
     var t = askTarget(); if (typeof rqList === 'function' && rqOn) rqList();
+    fixOrder();   // 항목을 바꾸면 수정 칸 카드 순서 · 「다른 항목」 표시도 다시(2026-12-03)
     $('askTarget').textContent = t ? t.name : '항목을 고르세요';
     $('ask').setAttribute('aria-disabled', t ? 'false' : 'true');
     $('askText').placeholder = t ? '「' + t.name + '」에서 무엇을 어떻게 고칠지 적어 주세요.\n예) 3조 2항의 표현을 「…」로 바꿔 줘' : '왼쪽 목록에서 고칠 항목을 고르세요.';
@@ -2495,7 +2545,60 @@ html.embed,html.embed body{overflow:hidden}
     if (rqOn) { rqList.done = 0; rqList(); fixes(); setTimeout(function(){ $('askText').focus(); }, 0); }
     fit();
   }
-  $('editBtn').onclick = function(){ rqOpen(!rqOn); };
+  /* [문서 수정 n]을 눌러 열 때(2026-12-03): 진행 중 · 확인할 수정이 있으면 그 수정의 항목(파일)으로 먼저 간다 - 다른 항목을 보던 중이면
+     결과 카드는 보이는데 본문은 엉뚱한 항목이라 헷갈렸다. 여럿이면 보류 → 진행 중 → 대기 → 그 밖, 같으면 최근 것 */
+  function editTarget(){
+    var rank = { '보류': 0, '진행 중': 1, '대기': 2 };
+    var L = edits.concat(jobs).filter(function(j){ return j && j.file; });
+    L.sort(function(a, b){ var ra = a.status in rank ? rank[a.status] : 3, rb = b.status in rank ? rank[b.status] : 3; return ra - rb || String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')); });
+    return L[0] || null;
+  }
+  /* 그 파일의 항목으로 간다(화면 정의서는 CID, 그 밖은 목차 항목). 이미 보고 있으면 false */
+  function goFile(file){
+    var t = askTarget(); if (!file || (t && t.file === file)) return false;
+    if (SC) { var cid = Object.keys(SC.byCid).filter(function(c){ return SC.byCid[c].file === file; })[0]; if (cid) { scShow(cid); return true; } return false; }
+    var sid = Object.keys(byId).filter(function(k){ return byId[k].file === file; })[0]; if (sid) { show(sid); return true; }
+    return false;
+  }
+  function goEditTarget(){ var j = editTarget(); return !!j && goFile(j.file); }
+  /* 수정 칸 카드 순서 · 표시(2026-12-03): 지금 보는 항목의 카드를 위로, 다른 항목 카드는 「다른 항목 · 이름」 머리와 [이 항목 보기] */
+  function fixOrder(){
+    var fx = $('fixes'); if (!fx) return;
+    var t = askTarget(), curF = t ? t.file : '', ws = Array.prototype.slice.call(fx.querySelectorAll(':scope > .fixw'));
+    ws.sort(function(a, b){ return (a.dataset.file === curF ? 0 : 1) - (b.dataset.file === curF ? 0 : 1); }).forEach(function(w){ fx.appendChild(w); });
+    ws.forEach(function(w){
+      var other = !!w.dataset.file && w.dataset.file !== curF, tag = w.querySelector(':scope > .fixw-h');
+      w.classList.toggle('other', other);
+      if (other && !tag) { tag = document.createElement('div'); tag.className = 'fixw-h'; tag.innerHTML = '<span>다른 항목 · <b></b></span><button type="button" class="btn sm" data-gofile>이 항목 보기</button>'; tag.querySelector('b').textContent = w.dataset.name || w.dataset.file; tag.querySelector('button').dataset.gofile = w.dataset.file; w.insertBefore(tag, w.firstChild); }
+      if (!other && tag) tag.remove();
+    });
+  }
+  document.addEventListener('click', function(e){
+    var g = e.target.closest('[data-gofile]'); if (!g) return;
+    var f = g.dataset.gofile; closeEditMenu();
+    goFile(f); setTimeout(function(){ if (!rqOn) rqOpen(true); fixOrder(); var w = $('fixes').querySelector('.fixw[data-file="' + (window.CSS && CSS.escape ? CSS.escape(f) : f) + '"]'); if (w) w.scrollIntoView({ block: 'nearest' }); }, 60);
+  });
+  /* [문서 수정 n]: 수정이 서로 다른 항목 2곳 이상이면 고르는 목록, 한 곳이면 그 항목으로 바로 */
+  function closeEditMenu(){ var m = document.getElementById('editMenu'); if (m) m.remove(); }
+  document.addEventListener('click', function(e){ var m = document.getElementById('editMenu'); if (m && !m.contains(e.target) && !e.target.closest('#editBtn')) m.remove(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeEditMenu(); });
+  $('editBtn').onclick = function(){
+    if (document.getElementById('editMenu')) { closeEditMenu(); return; }
+    if (rqOn) { rqOpen(false); return; }
+    var rank = { '보류': 0, '진행 중': 1, '대기': 2 }, by = {};
+    edits.concat(jobs).forEach(function(j){ if (!j || !j.file) return; var o = by[j.file] || (by[j.file] = { file: j.file, name: j.name || j.file, n: 0, best: 9, st: '' }); o.n++; var r = j.status in rank ? rank[j.status] : 3; if (r < o.best) { o.best = r; o.st = j.status; } });
+    var L = Object.keys(by).map(function(k){ return by[k]; }).sort(function(a, b){ return a.best - b.best; });
+    if (L.length < 2) { if (goEditTarget()) { setTimeout(function(){ rqOpen(true); fixOrder(); var f = $('fixes').querySelector('section.fix'); if (f) f.scrollIntoView({ block: 'nearest' }); }, 60); return; } rqOpen(true); return; }
+    var t = askTarget(), m = document.createElement('div'); m.id = 'editMenu'; m.className = 'edit-menu'; m.setAttribute('role', 'menu');
+    m.innerHTML = '<p class="em-h">수정 중인 항목 ' + L.length + '곳</p>';
+    L.forEach(function(o){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'em-it' + (t && t.file === o.file ? ' cur' : ''); b.dataset.gofile = o.file; b.setAttribute('role', 'menuitem');
+      b.innerHTML = '<span class="em-n"></span><span class="em-s"></span>'; b.querySelector('.em-n').textContent = o.name; b.querySelector('.em-s').textContent = o.st + (o.n > 1 ? ' 외 ' + (o.n - 1) + '건' : '') + (t && t.file === o.file ? ' · 지금 보는 항목' : '');
+      m.appendChild(b);
+    });
+    document.body.appendChild(m);
+    var r = $('editBtn').getBoundingClientRect(); m.style.top = (r.bottom + 6 + window.scrollY) + 'px'; m.style.left = Math.max(8, Math.min(r.right - m.offsetWidth, window.innerWidth - m.offsetWidth - 8)) + 'px';
+  };
   $('rqClose').onclick = function(){ rqOpen(false); };
   $('rq').addEventListener('click', function(e){ var b = e.target.closest('[data-rf]'); if (!b) return; rqF = b.dataset.rf; Array.prototype.forEach.call($('rq').querySelectorAll('[data-rf]'), function(x){ x.classList.toggle('on', x === b); }); rqList.done = 0; rqList(); });
   /* 지난 수정 요청(이 문서의 guide-edit, 진행 칸에 없는 것): 요청 글과 Claude 답(note). 「이 항목」은 지금 보는 항목 이름으로 거른다 */
@@ -2517,6 +2620,65 @@ html.embed,html.embed body{overflow:hidden}
     if (atEnd || !rqList.done) { body.scrollTop = body.scrollHeight; rqList.done = 1; }
   }
   /* Claude 답(note)을 마크다운으로: 줄바꿈은 그대로, 글 속 HTML은 글자로 */
+  /* 작업 답변(2026-12-03): Workbench와 같은 서식(mdview.js) - 줄 · 글머리표 · 표 · 질문(Q1 + 고를 값). 보류면 질문 카드로(요약 → 답해 주실 것 → 나머지 접음) */
+  function noteMd(t, held){
+    if (!window.WBMD) return '<p>' + esc(t || '') + '</p>';
+    var h = window.WBMD.note(String(t || ''));
+    return held ? window.WBMD.card(h) : h;
+  }
+  /* 보류 작업 질문 고르기(2026-12-03): Workbench 요청처럼 질문 카드의 값을 눌러 고르고(처음엔 추천), 직접 입력도 받아
+     [고른 답 보내기] → 같은 문서 · 같은 파일에 guide-edit 「J0xx 이어서 - Q1: 값 …」을 쌓고, 앞 작업은 「확인」(답함)으로 닫는다.
+     Claude는 그 요청을 받으면 앞 작업 note를 읽고 이어서 고친다(docs/claude/jobs.md 「note 쓰는 법」). 10초마다 다시 그려도 고른 것은 남는다 */
+  var uxPicks = {}, uxTyped = {};
+  function qPickUx(root){
+    Array.prototype.forEach.call(root.querySelectorAll('section.fix.held[data-hjob]'), function(sec){
+      var jid = sec.dataset.hjob, bar = sec.querySelector('.qpk-ux');
+      var qbs = Array.prototype.filter.call(sec.querySelectorAll('.qcard .qblk[data-q]'), function(b){ return b.querySelector('.qopt>li[data-v]'); });
+      if (!qbs.length || !bar) return;
+      var P = uxPicks[jid] || (uxPicks[jid] = {}), T = uxTyped[jid] || (uxTyped[jid] = {});
+      qbs.forEach(function(b){
+        var k = b.dataset.q; b.classList.add('pick');
+        if (!(k in P)) { var r = b.querySelector('.qopt>li.rec[data-v]'); P[k] = r ? r.dataset.v : null; }
+        if (!b.querySelector('.qin-ux')) { var t = document.createElement('input'); t.type = 'text'; t.className = 'qin-ux'; t.dataset.q = k; t.dataset.job = jid; t.placeholder = '직접 입력 (고른 값 대신 이 글을 보냄)'; t.value = T[k] || ''; b.appendChild(t); }
+      });
+      bar.hidden = false; qMarkUx(sec);
+    });
+  }
+  function qMarkUx(sec){
+    var jid = sec.dataset.hjob, P = uxPicks[jid] || {}, T = uxTyped[jid] || {}, n = 0, all = 0;
+    Array.prototype.forEach.call(sec.querySelectorAll('.qblk.pick'), function(b){
+      var k = b.dataset.q, typed = String(T[k] || '').trim(); all++;
+      Array.prototype.forEach.call(b.querySelectorAll('.qopt>li[data-v]'), function(li){ li.classList.toggle('sel', !typed && P[k] === li.dataset.v); });
+      if (typed || P[k]) n++;
+    });
+    var c = sec.querySelector('.qpk-n'); if (c) c.textContent = '고른 답 ' + n + ' / ' + all;
+  }
+  document.addEventListener('click', function(e){
+    var li = e.target.closest('.fix.held .qblk.pick .qopt>li[data-v]');
+    if (li) { var sec = li.closest('section.fix.held'), k = li.closest('.qblk').dataset.q, P = uxPicks[sec.dataset.hjob]; P[k] = P[k] === li.dataset.v ? null : li.dataset.v; (uxTyped[sec.dataset.hjob] || {})[k] = ''; var inp = li.closest('.qblk').querySelector('.qin-ux'); if (inp) inp.value = ''; qMarkUx(sec); return; }
+    var sb = e.target.closest('[data-qsend]'); if (!sb) return;
+    var sec2 = sb.closest('section.fix.held'), jid = sb.dataset.qsend, P2 = uxPicks[jid] || {}, T2 = uxTyped[jid] || {}, lines = [], miss = [];
+    Array.prototype.forEach.call(sec2.querySelectorAll('.qblk.pick'), function(b){ var k = b.dataset.q, v = String(T2[k] || '').trim() || P2[k]; if (v) lines.push(k + ': ' + v); else miss.push(k); });
+    if (miss.length) { WB.alert('아직 고르지 않은 질문이 있습니다\n' + miss.join(' · ') + ' 답을 고르거나 적어 주세요.'); return; }
+    var j = edits.filter(function(x){ return x.id === jid; })[0]; if (!j) return;
+    var text = jid + ' 이어서 - ' + lines.join(' / ');
+    sb.disabled = true;
+    post('/api/jobs', { action: 'add', kind: 'guide-edit', guide: id, fileKey: j.fileKey || '', name: j.name, text: text, by: user(), file: j.file || '' })
+      .then(function(){ return post('/api/jobs', { action: 'update', id: jid, status: '확인', note: (j.note || '') + '\n\n(답함 · ' + (user() || '') + ': ' + lines.join(' / ') + ')' }); })
+      .then(function(){ delete uxPicks[jid]; delete uxTyped[jid]; fixes(); toast(jid + ' 답을 보냈습니다. Claude가 이어서 고치면 여기에 결과가 나옵니다.'); })
+      .catch(function(x){ sb.disabled = false; WB.alert('보내지 못했습니다\n' + (x.message || '')); });
+  });
+  document.addEventListener('input', function(e){
+    var t = e.target.closest && e.target.closest('.qin-ux'); if (!t) return;
+    (uxTyped[t.dataset.job] || (uxTyped[t.dataset.job] = {}))[t.dataset.q] = t.value; qMarkUx(t.closest('section.fix.held'));
+  });
+  /* 보류 작업의 [답 쓰기]: 아래 수정 요청 칸에 「J0xx 이어서 - 」를 넣고 그 칸으로 */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-reply]'); if (!b) return;
+    var ta = $('askText'); if (!ta) return;
+    if (!/이어서/.test(ta.value)) ta.value = b.dataset.reply + ' 이어서 - ' + ta.value;
+    ta.scrollIntoView({ block: 'center', behavior: WB.sb() }); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  });
   function aiHtml(t){ try { return marked.parse(String(t).replace(/</g, '&lt;').replace(/~/g, '\\~'), { breaks: true }); } catch(x){ return esc(t).replace(/\n/g, '<br>'); } }
   /* 할 일 수(진행 중 · 결과 확인 대기)를 [문서 수정]에 표시 */
   function rqBadge(){ var n = edits.length + jobs.length, nb = $('editNb'); if (!nb) return; nb.textContent = n; nb.hidden = !n; nb.title = n ? '진행 중이거나 확인할 수정 ' + n + '건' : ''; }
