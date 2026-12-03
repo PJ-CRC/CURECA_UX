@@ -2,11 +2,11 @@
   "id": "brex-01_R012",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-03T13:01:47+09:00",
+  "status": "대기",
+  "at": "2026-12-03T13:03:25+09:00",
   "createdAt": "2026-12-02T20:06:04+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R012",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "dashboard(all) 메뉴 옮겨줘\n\n이전 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-39155&t=IZQQjTvEOD02fTit-1",
-  "note": "케이스 3 · 4단계 · 20261202-서보경-dashboard-all - 검토 질의 5(#12 Error · Warning 개수)를 반영했습니다\n**[고친 곳]**\n- Dashboard(All) (TI-ADS) #12 Error · Warning 개수 (C28)\n  - (변경 전) 해당 CURECA Instrument에서 상태가 Open인 Event의 Error 개수 · Warning 개수 노출\n  - (변경 후) 해당 CURECA 전체(장비 통합) 기준으로 상태가 Open인 Event의 Error 개수 · Warning 개수 노출 (Module별 개수가 아님)\n  - 둘째 줄 「해당 CURECA를 선택해 들어가면 상단 GNB의 Error · Warning 개수와 같음」은 그대로\n- 화면 MD(TI-ADS.md) → Figma 패널 순서로 고침. 작업 기록 검토 질의 5, 변경 확인 C28 기입\n\n**[참고]**\n- 「장비 통합」은 기준데이터의 상태값 묶음 「장비 통합 상태 (CURECA 전체)」와 같은 말로 씀\n- 앞서 물은 Q11 · Q12는 답 대신 질의가 와서 Q13 · Q14로 다시 묻습니다. 사용자 확인 목록과 검토 질의 1 ~ 5가 모두 풀렸습니다\n\n**[질문 대기]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ13 Dashboard(All) 작업을 최종으로 UX 확정할지\n  - UX 확정\n    업데이트 메모(재설계 후 변경 내역)를 만들고 화면 기준을 적은 뒤 언어셋 정리로 넘어감\n  - 아직\n    고객 UX 검토를 더 기다림\nQ14 UX 확정이면 기계 검사를 한 번 더 할지 (Q13이 아직이면 답하지 않아도 됨)\n  - 검토함\n    지난 기계 검사 뒤로 고친 TI-ADS · TI-ADS/Case(C22 ~ C28)를 다시 검사함\n  - 하지 않음\n    검사 없이 UX 확정을 기입함\n  UI 작업 줄은 앞서 받은 답 「대상 아님」을 쓰고, 케이스 3이라 Ver은 묻지 않습니다\n\n규칙 점검: 4단계 절차 2의 「변경 확인 줄 → 화면 MD → Figma」 순서 · 「하지 않는 것」 지킴\n\n작업 기준: basis 2026-12-03 10:54 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
@@ -29,21 +29,7 @@
     }
   ],
   "marks": [],
-  "ask": {
-    "q": "사용자 확인 목록과 질의가 모두 풀렸습니다. Q13 · Q14를 골라 주세요 (Q13 UX 확정, Q14 기계 검사 한 번 더). 질의가 더 있으면 적어 주세요",
-    "options": [
-      {
-        "label": "Q13: UX 확정 · Q14: 검토함"
-      },
-      {
-        "label": "Q13: UX 확정 · Q14: 하지 않음"
-      },
-      {
-        "label": "Q13: 아직"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-02T20:26:27+09:00",
@@ -86,6 +72,12 @@
       "by": "서보경",
       "q": "사용자 확인 목록과 질의가 모두 풀렸습니다. Q11 · Q12를 골라 주세요 (Q11 UX 확정, Q12 기계 검사 한 번 더). 질의가 더 있으면 적어 주세요",
       "text": "12번 CURECA 통합 장비의 에러와 워닝개수야. 이거 Instrumnet라고 쓰니깐 모듈들의 워닝값으로 느껴져"
+    },
+    {
+      "at": "2026-12-03T13:03:25+09:00",
+      "by": "서보경",
+      "q": "사용자 확인 목록과 질의가 모두 풀렸습니다. Q13 · Q14를 골라 주세요 (Q13 UX 확정, Q14 기계 검사 한 번 더). 질의가 더 있으면 적어 주세요",
+      "text": "디스크립션 빨간색 제거 해줘"
     }
   ],
   "raws": [
