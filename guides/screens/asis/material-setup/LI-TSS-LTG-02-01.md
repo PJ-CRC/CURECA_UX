@@ -24,7 +24,7 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-260285
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Group PCR Reagent Kit Step 1 (화면 글자는 PCR Box 스캔 단계, 패널의 화면 이름은 Scan the IC Tube 그대로)
 - 관련 정책: POL-INV-007 (`cids`에 있음), POL-MAT-002, POL-MAT-004, POL-MAT-009
 - 호출하는 화면: LI-TSS-LTG-02-02 (스캔 정상 · Next), MS_Confirm_024, MS_Confirm_030, MS_Alert_001, MS_Alert_003
-- 다른 프레임: 같은 페이지의 `LI-TSS-LTG-02-02` 프레임([365:260035](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-260035))의 패널 CID도 `LI-TSS-LTG-02-01`(화면 이름 Scan the IC Tube)이나 내용은 PCR Box 구성품(Reagent tubes) 스캔 화면이고 [Done] → [LI-TSS-LTG-02-03]으로 이어짐. 어느 화면 MD로 둘지 정해지지 않아 이 파일에 옮기지 않음
+- 다른 프레임: 없음. 같은 페이지의 `LI-TSS-LTG-02-02` 프레임(365:260035, 패널 CID는 02-01)은 PCR Box 구성품 스캔 화면이라 LI-TSS-LTG-02-02로, Lot 확인 프레임(365:260455)은 LI-TSS-LTG-02-03으로 옮김(2026-12-03 결정)
 - 취소선(제거됨): 「#」 스캔 가능 항목의 ", IC Tube", 1 정상 (1-1) · ㄴ CMP-01 Remove 줄, 오류 Case 1 중복 스캔(MS_Alert_002) · Case 3 폐기(MS_Alert_004) · Case 5 IC Tube 없는 PCR Box(MS_Alert_006)
 - 디스크립션이 가리키지 않는 섹션: `LTG 플로우 (Group Lots)` ([365:259217](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-259217))
 
