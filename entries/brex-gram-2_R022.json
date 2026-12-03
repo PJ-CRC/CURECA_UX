@@ -2,11 +2,11 @@
   "id": "brex-gram-2_R022",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-03T10:28:16+09:00",
+  "status": "진행 중",
+  "at": "2026-12-03T10:28:57+09:00",
   "createdAt": "2026-12-03T10:15:12+09:00",
   "by": "하승현",
-  "doneBy": "하승현",
+  "doneBy": "Claude",
   "pc": "BREX_GRAM_2",
   "reqId": "R022",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,36 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "Q1~3 답변.\n\nQ1. 최대 개수 제한 없음\nQ2. 최대 개수 제한 없음\nQ3. 사용 중인 프로토콜 삭제 안 됨, 다른 프로토콜로 수정한 뒤, Apply 할 수 있도록 수정. Applied 처리된 Row는 체크박스 비활성화(선택할 수 없음)",
-  "note": "",
+  "note": "4단계 · 요청자 확인 23 ~ 25 답(UX 확정 · 기계 검사 · UI 작업 대상) 반영 중\n\n작업 기준: basis 2026-12-01 09:55 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 @원본 · UX가이드 Common UX 가이드 (UX가이드_Common) · 기준데이터 없음 · 화면 정의서 없음",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "4673:6726",
-      "name": "TI-STN-03-01"
-    },
-    {
-      "nodeId": "4675:26493",
-      "name": "LI-STN-03-01"
-    },
-    {
-      "nodeId": "4754:7202",
-      "name": "TI-STN-03-01-01"
-    },
-    {
-      "nodeId": "4755:6581",
-      "name": "TI-STN-03-01-01/Case"
-    },
-    {
-      "nodeId": "4675:27481",
-      "name": "TI-STN-03-01-02-01-M"
-    },
-    {
-      "nodeId": "4675:29261",
-      "name": "TI-STN-03-02-01"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
