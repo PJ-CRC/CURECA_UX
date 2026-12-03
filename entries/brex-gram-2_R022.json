@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R022",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-03T14:08:08+09:00",
+  "status": "보류",
+  "at": "2026-12-03T14:09:20+09:00",
   "createdAt": "2026-12-03T10:15:12+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "Q1~3 답변.\n\nQ1. 최대 개수 제한 없음\nQ2. 최대 개수 제한 없음\nQ3. 사용 중인 프로토콜 삭제 안 됨, 다른 프로토콜로 수정한 뒤, Apply 할 수 있도록 수정. Applied 처리된 Row는 체크박스 비활성화(선택할 수 없음)",
-  "note": "Q28 뺌 반영 — Confirm_009 사용 화면 고침, 마침 점검\n\n작업 기준: basis 2026-12-03 10:32 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의 (screens)",
+  "note": "케이스 3 · 5단계 · 20261201-하승현-protocol-setting — Q28 뺌 반영함. 마침 점검에서 언어셋 표기가 앞 작업과 부딪쳐 하나 더 묻습니다.\n\n**한 일**\n- Alert / Confirm 페이지: Confirm_009 줄 Menu (CID) `Setting (LI-STN-02, TI-STN-03-01-01, TI-STN-03-01-02-01-M, TI-SVS-01-P)` → `Setting (LI-STN-02, TI-SVS-01-P)`\n\n**[질문 대기]**\nQ29 `LID-STN-063` 표기를 무엇으로 둘지 (Protocol Setting Step 열 · Run 진행 상태 `STEP {n}` · Material Setup이 같이 쓰는 줄)\n  - Step\n    지금 언어셋 그대로 (이 작업 5단계에서 STEP → Step으로 바꿈). Run · Material Setup · Sample Tracking 화면에 STEP → Step 반영 대기 32개 그대로 두고, 이 작업 화면의 Step → STEP 반영 대기 3개(LI-STN-03-02-02-R02 · TI-STN-03-02-02-V-R02 · TI-STN-03-02-02-M-R02)는 제외로 닫음\n  - STEP\n    Run 작업(20261130-정다예-run) 요청자 확인 5대로 언어셋을 STEP으로 되돌리고, 이 작업이 만든 반영 대기 32개는 제외로 닫음. 이 작업 화면의 반영 대기 3개는 대기로 둠 (화면은 UI 확정 그대로)\n  Run 작업이 2026-12-02 「같은 글자, Setting Protocol 쪽은 담당 작업자가 적용」으로 STEP으로 바꿨는데, 이 작업 5단계(앞 세션)가 묻지 않고 Step으로 되돌렸습니다. 5단계는 문서끼리 부딪치면 묻게 정해 담당자께 확인합니다.\n\n답을 받으면 그대로 반영한 뒤 마침 점검을 마치고 작업 기록을 닫습니다.\n\n규칙 점검: 다르게 한 것 — 앞 세션이 5단계 언어셋 순서에서 Run 작업 결정과 부딪치는 LID-STN-063을 묻지 않고 바꿈 → 이번에 요청자 확인 29로 물음\n작업 기준: basis 2026-12-03 10:32 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q29(LID-STN-063 표기 Step / STEP)를 골라 주세요. 답대로 반영하고 작업 기록을 닫습니다.",
+    "options": [
+      {
+        "label": "Q29: Step"
+      },
+      {
+        "label": "Q29: STEP"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-03T10:28:16+09:00",

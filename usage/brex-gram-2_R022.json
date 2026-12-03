@@ -4,7 +4,7 @@
   "reqId": "R022",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-03T14:03:10+09:00",
+  "at": "2026-12-03T14:09:21+09:00",
   "from": "2026-12-03T10:16:14+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -16,14 +16,14 @@
   "nodeId": "",
   "text": "Q1~3 답변.\n\nQ1. 최대 개수 제한 없음\nQ2. 최대 개수 제한 없음\nQ3. 사용 중인 프로토콜 삭제 안 됨, 다른 프로토콜로 수정한 뒤, Apply 할 수 있도록 수정. Applied 처리된 Row는 체크박스 비활성화(선택할 수 없음)",
   "models": {
-    "claude-opus-5-5": 198,
+    "claude-opus-5-5": 208,
     "<synthetic>": 1
   },
-  "calls": 199,
-  "input": 380,
-  "cacheWrite": 874999,
-  "cacheRead": 30914268,
-  "output": 181287,
-  "total": 31970934,
-  "usd": 16.8101
+  "calls": 209,
+  "input": 398,
+  "cacheWrite": 898466,
+  "cacheRead": 32207964,
+  "output": 189177,
+  "total": 33296005,
+  "usd": 17.4145
 }
