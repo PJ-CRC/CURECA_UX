@@ -2,10 +2,43 @@
   "jobId": "J1113",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-03T17:14:45+09:00",
-  "status": "진행 중",
-  "note": "연관 항목 찾는 중",
+  "at": "2026-12-03T17:14:50+09:00",
+  "status": "완료",
+  "note": "연관 항목 4개를 찾았습니다(화면 0 · 문서 2 · 프로토타입 2).\n\n[찾은 것]\n- 기준데이터 ia-screens.csv: RGE-02 이름 「tray section」 → 「tray slot」\n- 기준데이터 언어셋 Material Setup: RGE-02 handling guide 「To use available …」 5개 · rxns 툴팁 문구가 없음\n- 프로토타입 Material Setup: RGE-01 스캔 목록에 MS_Alert_001 없음 (340:237521), RGE-02에 PK/IC remaining 툴팁 없음 (340:237591)\n\n[참고]\n- 화면: 작업에 fileKey가 없어 Figma 화면은 찾지 않음\n- 이미 맞는 곳: alert-catalog-ms.csv MS_Alert_001 사용 화면에 RGE, 언어셋 RGE-02 단계 제목 · Tray slot · Selectable · are 문구 · Note, POL-MAT-001 View Trolley Info 줄, UX가이드 LNB(View Trolley Info)\n- 수정 작업(J1112) note의 확인거리(F8 칸, RGE-02 LNB에 Empty Waste Bin 없음)는 항목으로 넣지 않음",
   "scope": "spec",
   "fileKey": "",
-  "items": []
+  "items": [
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../ia/ia-screens.csv",
+      "change": "LI-TSS-RGE-02 행 이름이 「Check the trolley floor and tray section」입니다. 새 화면 정의서 · 언어셋(LID-MAS-453)은 「Check the trolley floor and tray slot」이니 section → slot으로 맞춥니다."
+    },
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../language-set/db/material-setup.md",
+      "change": "LI-TSS-RGE-02 새 세부정의의 handling guide 팝업 문구 「To use available {PK/IC Tube · Standard Tubes · DWP · Tip/Swab · Tub}, click [Delete] on the tray loading guide screen.」 5개와 (3-3) PK/IC remaining 툴팁 「{N} rxns」가 언어셋 RGE-02 묶음에 없습니다. 실제 노출 문구인지 확인해 더합니다(겹친 레이어 문구 「The available PK/IC Tubes are displayed on the screen.」 · 「Reconfigure the socket …」는 예전에도 빠져 있었음)."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:237521",
+      "frame": "LI-TSS-RGE-01",
+      "change": "스캔 목록이 「소모품 Trolley 스캔 → RGE-02」 하나뿐입니다. 새 화면 정의서대로 그 밖 코드(검체 Trolley · 빈 Trolley 포함) 스캔 → MS_Alert_001을 더합니다."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:237591",
+      "frame": "LI-TSS-RGE-02",
+      "change": "새 (3-3) PK/IC remaining 툴팁이 없습니다. PK/IC Tube를 고르면 Usable 시약 중 slot 오름차순 첫 칸에 툴팁(예: 100 rxns)을 보이고, 다른 칸을 고르면 그 칸으로 옮기게 더합니다(그림이 없으면 note에 남김)."
+    }
+  ]
 }
