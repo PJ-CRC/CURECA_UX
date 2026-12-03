@@ -192,8 +192,6 @@ started: 2026-11-25
 | 1 · LI-EVT-01-P 3 Notes 입력 중 닫기 · List | 정책에 없음 (Confirm) | POL-EVT-002 규칙 5는 취소만 정함, Confirm_007 · 016은 메뉴 이탈용 | Q2 |
 | 1 · TI-EVT-P · LI-EVT-P · 상세 일시 표기 | 정해지지 않음 | 공통 정책 없음 (POL-SMP-002 규칙 4는 Sample 화면만) | 3단계 Common UX 확인, 없으면 Q |
 | 1 · 6개 화면 Module 표기의 번호 `(1)` 유무 (T 목록은 번호 없음) | 정해지지 않음 | glossary.md 위치 표기 `Module (Index)`, 기존 화면 T · L이 다름 | Q4 |
-| Q5 | 목록에 데이터가 없을 때 문구 (Common UX Basic Table No Data가 화면에 맡김, 기존 원본 · 정책 · 같은 메뉴에 없음) | TI-EVT-P · LI-EVT-P #3 | | 같음 | |
-| Q6 | Event Message에 Common UX Event Stacked Popup의 썸네일 목록(5개씩, 위 · 아래 버튼)을 둘지 (기존 화면에 없음, 두면 동작이 달라져 기존대로 그림) | TI-EVT-02-P · LI-EVT-02-P 0 | | 같음 | |
 
 **정책 수정 범위**
 
@@ -261,6 +259,9 @@ started: 2026-11-25
 | Q2 | Resolution Notes 입력 중 닫기 · List를 누를 때 Confirm 여부 (POL-EVT-002 규칙 5는 Cancel만 정함, 메뉴 이탈용 Confirm_007 · 016 있음) | LI-EVT-01-P #3 · #5 · #6 | | L만 | |
 | Q3 | Event Message의 L-IOS Client Mode (POL-EVT-003 규칙 1 Main · Console / client-mode-matrix에 Event Message 줄 없음) | LI-EVT-02-P 0 · 머리말 `client_mode` | | L만 | |
 | Q4 | Module 이름 뒤 번호 `(1)` 표기 여부 (T 목록은 없음 · L 목록 · 상세 · Message는 있음, glossary.md `Module (Index)`) | TI-EVT-P · LI-EVT-P #3, TI · LI-EVT-01-P #2, TI · LI-EVT-02-P #7 | | 같음 | |
+| Q5 | 목록에 데이터가 없을 때 문구 (Common UX Basic Table No Data가 화면에 맡김, 기존 원본 · 정책 · 같은 메뉴에 없음) | TI-EVT-P · LI-EVT-P #3 | | 같음 | |
+| Q6 | Event Message에 Common UX Event Stacked Popup의 썸네일 목록(5개씩, 위 · 아래 버튼)을 둘지 (기존 화면에 없음, 두면 동작이 달라져 기존대로 그림) | TI-EVT-02-P · LI-EVT-02-P 0 | | 같음 | |
+
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
