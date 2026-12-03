@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-03T16:10:43+09:00",
+  "reportAt": "2026-12-03T16:11:44+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "working",
   "msg": "처리 중: PENDING R025 · 강도 medium",
-  "statusAt": "2026-12-03T16:10:34+09:00",
+  "statusAt": "2026-12-03T16:11:38+09:00",
   "claude": "따로 설치",
   "claudeWay": "",
   "autoWatch": true,
@@ -657,14 +657,6 @@
       "end": "2026-11-26T16:23:04+09:00",
       "ok": true,
       "sec": 245
-    },
-    {
-      "at": "2026-11-26T16:11:04+09:00",
-      "what": "PENDING R002 · 강도 medium",
-      "resume": true,
-      "end": "2026-11-26T16:11:32+09:00",
-      "ok": true,
-      "sec": 28
     }
   ]
 }
