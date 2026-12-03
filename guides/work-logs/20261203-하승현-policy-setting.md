@@ -281,8 +281,12 @@ started: 2026-12-03
 | Q1 | 통화를 바꿀 때 이미 입력한 Cost 값의 처리 (환산 / 숫자 그대로 두고 통화 표시만 바꿈) (POL-TST-003 규칙 1은 "모든 단가 표시에 반영"만). 먼저 그림: 기존 (원문 "선택 값으로 출력 변경 & 통화 모두 반영") | TI-STN-01-01 #1 | | - (T 단독) | |
 | Q2 | 고른 날에 진행한 검사가 없을 때 Comparison Simulation에 보여 줄 것 (POL-TST-004 규칙 4 · 기존 원본에 없음). 먼저 그림: 기존 (빈 날 케이스 없음) | TI-STN-01-03 #2 · #3 | | - (T 단독) | |
 | Q3 | Cost Setting · Extraction Module Usage Setting에서 값을 바꾼 뒤 [Apply] 없이 [Close]로 닫을 때 다시 물을지 (Alert 카탈로그에 팝업 닫기용 Confirm 없음, 메뉴 이탈용 Confirm_016은 있음). 먼저 그림: 기존 (바로 닫힘) | TI-STN-01-01 #5, TI-STN-01-02 #2 | | - (T만 설정) | |
-| Q4 | Analyze Breakpoint의 Breakpoint 계산 방식과 그래프 표시 항목(축 · 범례 · Breakpoint 표시) 정의 (POL-TST-004 규칙 3 · 예외 "계산 방식은 화면에 정의가 없음", 반영 대기 TI-STN-01-04-R01). 먼저 그림: 기존 그래프 + 규칙 3 문장 | TI-STN-01-04 #1 · LI-STN-01-04 #1 | | O | |
+| Q4 | Analyze Breakpoint의 Breakpoint 계산 방식과 그래프 표시 항목(축 · 범례 · Breakpoint 표시) 정의 (POL-TST-004 규칙 3 · 예외 "계산 방식은 화면에 정의가 없음", 반영 대기 TI-STN-01-04-R01). 먼저 그림: 기존 그래프 + 규칙 3 문장 | TI-STN-01-04 #3 · LI-STN-01-04 #4 (3단계에서 그래프 번호를 더해 옮김) | | O | |
 | Q5 | L-IOS Policy Setting에서 Cost Setting을 하지 않았을 때 Analyze Breakpoint를 누르면 보여 줄 것 (POL-TST-003 규칙 5 · Alert_046 사용 화면은 TI-STN-01만). 먼저 그림: 기존 (바로 팝업) | LI-STN-01 #3 | | - (T는 Alert_046) | |
+| Q6 | Prioritize TAT Reduction 설명 글을 하나로 맞출지 (Policy Setting은 `… prioritizing High-throughput Extraction`, Comparison Simulation은 끝에 `for device allocation.`이 더 있음, 뒤 단계용 확인 항목 7). 먼저 그림: 기존 각각 | TI-STN-01 #4, LI-STN-01 #6, TI-STN-01-03 #3 | | O | |
+| Q7 | Checkbox 해제 Case 그림의 열 순서 (Case는 Flexible Extraction 먼저, 본 화면은 High-throughput Extraction 먼저, 뒤 단계용 확인 항목 8). 먼저 그림: 기존 원본 순서 | TI-STN-01-02 Case 1 | | - (T 단독) | |
+| Q8 | Analyze Breakpoint 닫기 버튼 글자를 하나로 맞출지 (T [OK] · L [Close], 같은 닫기 동작, 뒤 단계용 확인 항목 12). 먼저 그림: 기존 각각 | TI-STN-01-04 #1, LI-STN-01-04 #2 | | O | |
+| Q9 | Reagents 목록 예시 9 · 10행 표기 (`STARMag Universal Cartridge Kit 96 rxns/set`은 기준데이터에 구성품만 `96 rxns/tub`으로 있음, `Allplex_GI-B1_Assay`는 코드명이고 UI 표기는 `Allplex™ GI-Bacteria(I) Assay`). 먼저 그림: 기존 | TI-STN-01-01 Case 1 | | - (T 단독) | |
 
 ## 변경 확인
 
@@ -293,7 +297,7 @@ started: 2026-12-03
 | C3 | Allow Protocol Changes Before Test 화면 예시 Off (디스크립션은 On) | 화면 예시 토글 On (기본 On) | | TI-STN-01 #6-2, LI-STN-01 #6-2 | POL-TST-001 규칙 8 | O | O | |
 | C4 | 안내 글 Run Preparation Step 4를 건너뜀 | Run Preparation Step 2(Check Test Protocol)를 건너뜀 | ‘Run Preparation Step. 4’ will be skipped. → ‘Run Preparation Step. 2’ will be skipped. | TI-STN-01 #6-2, LI-STN-01 #6-2 | POL-TST-001 규칙 8, DS-0024 | O | O | |
 | C5 | 저장하지 않고 다른 메뉴로 나갈 때 정의 없음 | 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 나가면 Confirm_016 노출 | | TI-STN-01 #9 | Alert 카탈로그 Confirm_016 (System Setting · LIS Setting과 같게) | - (T만 설정) | O | |
-| C6 | 검사 항목 예시 RP1A · Allplex_HPV28 | 검사 항목 UI 표기 | RP1A → RP1 · Allplex_HPV28 → Allplex HPV28 | LI-STN-01-02 #1 | `glossary/test-items.csv`, 반영 대기 LI-STN-01-02-R01 | O | - | |
+| C6 | 검사 항목 예시 RP1A · Allplex_HPV28 | 검사 항목 UI 표기 | RP1A → RP1 · Allplex_HPV28 → Allplex HPV28 | LI-STN-01-02 #1, TI-STN-01-02 Case 1 | `glossary/test-items.csv`, 반영 대기 LI-STN-01-02-R01 | O | - | |
 | C7 | 검사 항목 예시 RB · HPV28 | 검사 항목 UI 표기 | RB → PB · HPV28 → Allplex HPV28 | TI-STN-01-03 #2 | `glossary/test-items.csv`, 반영 대기 TI-STN-01-03-R01 | - (T 단독) | - | |
 | C8 | Tip 이름 300 ㎕ Tip · 1,000 ㎕ Tip | μL 표기 | 300 ㎕ Tip → 300 μL Tip · 1,000 ㎕ Tip → 1000 μL Tip | TI-STN-01-01 #3 | `glossary/glossary.md` 표기 규칙, 반영 대기 TI-STN-01-01-R01 | - (T 단독) | - | |
 | C9 | Quantity `{수량} ea/{단위}`, MM Tube 14 ea/rack | Consumable 수량 표기 `{수량} ea ({n} {단위})`, MM Tube 단위 socket | 24 ea/rack → 24 ea (1 rack) · 48 ea/rack → 48 ea (1 rack) · 14 ea/rack → 14 ea (1 socket) · 96 ea/rack → 96 ea (1 rack) | TI-STN-01-01 #3 | `glossary/glossary.md` 표기 규칙, `glossary/consumables.csv`, 반영 대기 TI-STN-01-01-R02 · R04 | - (T 단독) | - | |
