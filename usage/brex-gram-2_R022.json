@@ -1,0 +1,28 @@
+{
+  "id": "brex-gram-2_R022",
+  "kind": "request",
+  "reqId": "R022",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-03T10:21:11+09:00",
+  "from": "2026-12-03T10:16:14+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Protocol Setting_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "Q1~3 답변.\n\nQ1. 최대 개수 제한 없음\nQ2. 최대 개수 제한 없음\nQ3. 사용 중인 프로토콜 삭제 안 됨, 다른 프로토콜로 수정한 뒤, Apply 할 수 있도록 수정. Applied 처리된 Row는 체크박스 비활성화(선택할 수 없음)",
+  "models": {
+    "claude-opus-5-5": 38
+  },
+  "calls": 38,
+  "input": 71,
+  "cacheWrite": 229385,
+  "cacheRead": 5942276,
+  "output": 32844,
+  "total": 6204576,
+  "usd": 3.6807
+}
