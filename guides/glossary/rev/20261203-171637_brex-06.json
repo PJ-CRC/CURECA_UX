@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-171637_brex-06",
+  "by": "Claude",
+  "at": "2026-12-03T17:16:37+09:00",
+  "note": "7. MS 카탈로그: MS_Confirm_025는 WBM-P · 028은 DXI-03이 부름으로 고침",
+  "base": "20261203-160827_daye",
+  "pc": "BREX_06",
+  "req": "../alert/alert-catalog.md: [화면 정의서 반영] 「화면 정의서」 화면 정의서 수정(「LI-TSS-WBM Empty Waste Bin」 AS IS 화면 정의서 3개(LI-TSS-WBM · WBM-P는 다시 씀, LI-INS-01-P는 Empty Waste Bin 프레임만 더함)를 MS_Empty Waste Bin 페이지 프레임 원문대로 고쳤습니다.\n\n[고친 것]\n- WBM · WBM-P 공통: figma 링크를 예전 파일(kI8nm6…)에서 이 페이지 프레임으로 바꾸고 figma_region 뺌, 머리 문장을 「작업방 MS_Empty Waste Bin 페이지, 2026-12-03」으로, 화면 글자에 GNB · LNB 실제 글, 사용 컴포넌트에 GNB · LNB 컴포넌트까지, 화면 글자 「waste bin」 → 「Waste Bin」 · 「Universal Pcr」 → 「Universal PCR」\n- LI-TSS-WBM: 1 QR 스캔을 새 원문대로(토스트 → MS_Toast_017, 오류 Case 1 storage QR 외 코드 → MS_Alert_001 추가, Case 2 Alert_034 → MS_Alert_026, Case 3 열린 상태에서 다른 storage QR → MS_Alert_027 추가), 호출하는 화면에 새 Toast · Alert, 다른 프레임(맞춤형_단디메카)을 365:270515로(Unlock 2 · QR 5). path는 그대로 두고 패널 경로 「TSS > Empty Waste Bin」은 설명 줄에 (365:270298)\n- LI-TSS-WBM-P: path를 패널대로 「Empty Waste Bin > Confirm Empty」, 1 드롭다운 모듈 이름(Sample Pre-treatment · Universal PCR), 2 · 4 Confirm_021 → MS_Confirm_025 · 「페기함」 → 「폐기함」 · 「저장 실패 시 MS_Alert_032」 추가, 세부정의 프레임의 MS_Confirm_025 팝업 문구(Confirm Waste Bin/Bottle emptied? · Fill level will reset to 0% · Cancel | OK) 추가 (365:270740, 세부 365:271645)\n- LI-TSS-WBM-P의 예전 「다른 프레임」(Door Control 팝업 2개)과 그 디스크립션은 이 페이지에서 프레임 이름이 LI-INS-01-P라 LI-INS-01-P로 옮김\n- LI-INS-01-P(instrument): 주 프레임 · 본문은 그대로 두고, 다른 프레임 줄과 「Empty Waste Bin 진입 (다른 프레임)」 절(로체 · 단디메카 프레임 표, 화면 글자, 사용 컴포넌트, 디스크립션 # · 1 원문)을 끝에 더함 (365:271034 · 365:271341)\n\n[참고]\n- 그대로 둔 것: client_mode · user_type · policies · 관련 정책, 버전 · 날짜 · 버전 메모(원문과 같음)\n- 원문 그대로 옮겨 확인이 필요해 보이는 곳: Door control 프레임 안내 문구가 「닫고 5초 후 자동 Lock」(LI-INS-01-P 본문은 [Lock]을 눌러야 잠김으로 바뀜). inventory LI-IVT-05-T 문서는 Confirm_021을 WBM-P와 공용으로 적고 있으나 화면 정의서 범위 밖 메뉴라 고치지 않음\n- 반영 대기 줄은 더하지 않음(화면 정의서 수정이라 해당 없음). 화면 정의서만 고쳤고 Figma는 읽기만 함\n- 수정본 3개(20261203-170830_brex-06 · -2, 20261203-170831_brex-06). revFrom · revTo는 요청 파일 LI-TSS-WBM 기준)에 맞게 고쳐 주세요. 「7. MS 카탈로그」의 「MS_Alert_034 ~ 041, MS_Confirm_025, 028을 부르는 다른 문서는 없습니다」가 이제 맞지 않습니다. 새 LI-TSS-WBM-P 2 · 4가 MS_Confirm_025를 부르니 이 문장에서 MS_Confirm_025를 빼고 「WBM-P가 부름」으로 고칩니다(alert-catalog-ms.csv의 사용 화면 칸은 이미 WBM-P).",
+  "jobId": "J1117",
+  "file": "../alert/alert-catalog.md",
+  "orig": true
+}

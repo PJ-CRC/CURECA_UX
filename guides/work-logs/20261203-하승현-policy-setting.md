@@ -29,7 +29,7 @@ started: 2026-12-03
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 절차 1 ~ 5 끝냄(근거 · 대조 · 질문 대기 Q1 ~ Q5 · 변경 확인 C1 ~ C9 · 용어 목록), 절차 6 질문(요청자 확인 21 · 22)을 보냄. 답을 받으면 절차 6 "답을 받은 뒤"부터 (다시 읽을 곳: `flow/2-evidence.md` 절차 6 · 마침 점검 / 작업 기록 "요청자 확인" 21 · 22)
+이어서 작업할 곳: 3단계 · 화면 MD 8개 씀 · 자리 잡음 (CID 8개 섹션 `5082:6` ~ `5082:17`, 메뉴 단위 표시 · 보드), 화면 나눠 그리는 중(서브에이전트 4개, 결과 `workbench/tmp/sub/R025/`) (다시 읽을 곳: 3단계 flow/3-design-case3.md 흐름 · flow/3-design.md 공통 3 / 작업 기록 "설계" 화면별 작업 · 컴포넌트 없이 그린 요소 · "질문 대기" · "변경 확인")
 
 ## 요청
 
@@ -246,6 +246,34 @@ started: 2026-12-03
 
 ## 설계
 
+### 화면별 작업
+<!-- 절차 1번 순서 2에서 그릴 T · L 한 쌍마다 줄을 만들어 따른 케이스 · 요건 번호를 채우고, 그 쌍을 다 그리면 공통 3-10에서 섹션 · 기획 프레임 · 상태 · 케이스 프레임 링크를 채웁니다. -->
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| TI-STN-01 / LI-STN-01 | 3 | 1 | T `5082:6` · L `5082:15` | | |
+| TI-STN-01-01 / (짝 없음) | 3 | 1 | T `5082:7` | | |
+| TI-STN-01-02 / LI-STN-01-02 | 3 | 1 | T `5082:8` · L `5082:16` | | |
+| TI-STN-01-03 / (짝 없음) | 3 | 1 | T `5082:9` | | |
+| TI-STN-01-04 / LI-STN-01-04 | 3 | 1 | T `5082:10` · L `5082:17` | | |
+
+### 컴포넌트 없이 그린 요소
+<!-- 5단계 완료 때 Common UX 후보 목록으로 올라가는 표(지금은 올리지 않음, flow/5-done.md 절차 2번 순서 6). 요소 이름 뒤 괄호에 종류를 적습니다(예: 새로고침 (아이콘 버튼)). -->
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| 추출 장치 Default (asis 표가 이미지라 글자로 읽히지 않음) | `glossary/test-items.csv` M9600 · STARlet 칸 (POL-TST-005 정의) |
+
+### 찾은 것
+- 기존 원본의 `세부정의` 프레임(TI-STN-01 · TI-STN-01-01 · TI-STN-01-02)에는 Case 번호가 없어 원본 순서대로 Case 1부터 매김. TI-STN-01-02 세부정의는 위쪽(체크박스 해제) = Case 1, 아래쪽(M9600 / STARlet Default 표, 이미지 2장) = Case 2
+- TI-STN-01-01 세부정의 프레임의 패널 번호 1 ~ 3 내용은 Case 1 노란 띠 설명으로 옮김(케이스 3 공통 5 "패널 · 버전"). 반영 대기 TI-STN-01-01-R03(Reagents 탭 정의를 디스크립션에)은 새 번호를 만들지 않고 (2) 탭 블록 아래에 씀(Reagents 목록은 케이스에만 보임)
+- 사용자 확인 라벨이 붙을 번호가 없던 곳: LI-STN-01은 기존 디스크립션이 1 ~ 5뿐이라 화면에 보이는 영역에 6 ~ 8-2를 더함(C23), Analyze Breakpoint는 [OK] / [Close]와 제목만 번호가 있어 Optimal samples count · 그래프 · 안내 문구에 번호를 더함(C24). Q4 라벨은 그래프 번호(TI-STN-01-04 (3) · LI-STN-01-04 (4))에 둠
+- Comparison Simulation (1) Simulation Type은 선택지가 Order Date 하나뿐이지만 기존 원본대로 Dropdown으로 그림(뒤 단계용 확인 항목 3, 3단계 요소 결정)
+- 검사 항목 목록(Extraction Module Usage Setting)은 30개 중 보이는 10행 + 스크롤로 그림(기존 원본도 10행 + 스크롤 막대)
+- 차수 보드 타이틀은 기존 asis 보드 값 `2.1 2차`로 둠 → 요청자 확인 23
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
@@ -253,8 +281,12 @@ started: 2026-12-03
 | Q1 | 통화를 바꿀 때 이미 입력한 Cost 값의 처리 (환산 / 숫자 그대로 두고 통화 표시만 바꿈) (POL-TST-003 규칙 1은 "모든 단가 표시에 반영"만). 먼저 그림: 기존 (원문 "선택 값으로 출력 변경 & 통화 모두 반영") | TI-STN-01-01 #1 | | - (T 단독) | |
 | Q2 | 고른 날에 진행한 검사가 없을 때 Comparison Simulation에 보여 줄 것 (POL-TST-004 규칙 4 · 기존 원본에 없음). 먼저 그림: 기존 (빈 날 케이스 없음) | TI-STN-01-03 #2 · #3 | | - (T 단독) | |
 | Q3 | Cost Setting · Extraction Module Usage Setting에서 값을 바꾼 뒤 [Apply] 없이 [Close]로 닫을 때 다시 물을지 (Alert 카탈로그에 팝업 닫기용 Confirm 없음, 메뉴 이탈용 Confirm_016은 있음). 먼저 그림: 기존 (바로 닫힘) | TI-STN-01-01 #5, TI-STN-01-02 #2 | | - (T만 설정) | |
-| Q4 | Analyze Breakpoint의 Breakpoint 계산 방식과 그래프 표시 항목(축 · 범례 · Breakpoint 표시) 정의 (POL-TST-004 규칙 3 · 예외 "계산 방식은 화면에 정의가 없음", 반영 대기 TI-STN-01-04-R01). 먼저 그림: 기존 그래프 + 규칙 3 문장 | TI-STN-01-04 #1 · LI-STN-01-04 #1 | | O | |
+| Q4 | Analyze Breakpoint의 Breakpoint 계산 방식과 그래프 표시 항목(축 · 범례 · Breakpoint 표시) 정의 (POL-TST-004 규칙 3 · 예외 "계산 방식은 화면에 정의가 없음", 반영 대기 TI-STN-01-04-R01). 먼저 그림: 기존 그래프 + 규칙 3 문장 | TI-STN-01-04 #3 · LI-STN-01-04 #4 (3단계에서 그래프 번호를 더해 옮김) | | O | |
 | Q5 | L-IOS Policy Setting에서 Cost Setting을 하지 않았을 때 Analyze Breakpoint를 누르면 보여 줄 것 (POL-TST-003 규칙 5 · Alert_046 사용 화면은 TI-STN-01만). 먼저 그림: 기존 (바로 팝업) | LI-STN-01 #3 | | - (T는 Alert_046) | |
+| Q6 | Prioritize TAT Reduction 설명 글을 하나로 맞출지 (Policy Setting은 `… prioritizing High-throughput Extraction`, Comparison Simulation은 끝에 `for device allocation.`이 더 있음, 뒤 단계용 확인 항목 7). 먼저 그림: 기존 각각 | TI-STN-01 #4, LI-STN-01 #6, TI-STN-01-03 #3 | | O | |
+| Q7 | Checkbox 해제 Case 그림의 열 순서 (Case는 Flexible Extraction 먼저, 본 화면은 High-throughput Extraction 먼저, 뒤 단계용 확인 항목 8). 먼저 그림: 기존 원본 순서 | TI-STN-01-02 Case 1 | | - (T 단독) | |
+| Q8 | Analyze Breakpoint 닫기 버튼 글자를 하나로 맞출지 (T [OK] · L [Close], 같은 닫기 동작, 뒤 단계용 확인 항목 12). 먼저 그림: 기존 각각 | TI-STN-01-04 #1, LI-STN-01-04 #2 | | O | |
+| Q9 | Reagents 목록 예시 9 · 10행 표기 (`STARMag Universal Cartridge Kit 96 rxns/set`은 기준데이터에 구성품만 `96 rxns/tub`으로 있음, `Allplex_GI-B1_Assay`는 코드명이고 UI 표기는 `Allplex™ GI-Bacteria(I) Assay`). 먼저 그림: 기존 | TI-STN-01-01 Case 1 | | - (T 단독) | |
 
 ## 변경 확인
 
@@ -265,10 +297,31 @@ started: 2026-12-03
 | C3 | Allow Protocol Changes Before Test 화면 예시 Off (디스크립션은 On) | 화면 예시 토글 On (기본 On) | | TI-STN-01 #6-2, LI-STN-01 #6-2 | POL-TST-001 규칙 8 | O | O | |
 | C4 | 안내 글 Run Preparation Step 4를 건너뜀 | Run Preparation Step 2(Check Test Protocol)를 건너뜀 | ‘Run Preparation Step. 4’ will be skipped. → ‘Run Preparation Step. 2’ will be skipped. | TI-STN-01 #6-2, LI-STN-01 #6-2 | POL-TST-001 규칙 8, DS-0024 | O | O | |
 | C5 | 저장하지 않고 다른 메뉴로 나갈 때 정의 없음 | 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 나가면 Confirm_016 노출 | | TI-STN-01 #9 | Alert 카탈로그 Confirm_016 (System Setting · LIS Setting과 같게) | - (T만 설정) | O | |
-| C6 | 검사 항목 예시 RP1A · Allplex_HPV28 | 검사 항목 UI 표기 | RP1A → RP1 · Allplex_HPV28 → Allplex HPV28 | LI-STN-01-02 #1 | `glossary/test-items.csv`, 반영 대기 LI-STN-01-02-R01 | O | - | |
+| C6 | 검사 항목 예시 RP1A · Allplex_HPV28 | 검사 항목 UI 표기 | RP1A → RP1 · Allplex_HPV28 → Allplex HPV28 | LI-STN-01-02 #1, TI-STN-01-02 Case 1 | `glossary/test-items.csv`, 반영 대기 LI-STN-01-02-R01 | O | - | |
 | C7 | 검사 항목 예시 RB · HPV28 | 검사 항목 UI 표기 | RB → PB · HPV28 → Allplex HPV28 | TI-STN-01-03 #2 | `glossary/test-items.csv`, 반영 대기 TI-STN-01-03-R01 | - (T 단독) | - | |
 | C8 | Tip 이름 300 ㎕ Tip · 1,000 ㎕ Tip | μL 표기 | 300 ㎕ Tip → 300 μL Tip · 1,000 ㎕ Tip → 1000 μL Tip | TI-STN-01-01 #3 | `glossary/glossary.md` 표기 규칙, 반영 대기 TI-STN-01-01-R01 | - (T 단독) | - | |
 | C9 | Quantity `{수량} ea/{단위}`, MM Tube 14 ea/rack | Consumable 수량 표기 `{수량} ea ({n} {단위})`, MM Tube 단위 socket | 24 ea/rack → 24 ea (1 rack) · 48 ea/rack → 48 ea (1 rack) · 14 ea/rack → 14 ea (1 socket) · 96 ea/rack → 96 ea (1 rack) | TI-STN-01-01 #3 | `glossary/glossary.md` 표기 규칙, `glossary/consumables.csv`, 반영 대기 TI-STN-01-01-R02 · R04 | - (T 단독) | - | |
+| C10 | 검사 항목 예시 10개(RP1 ~ STI-12 일부), Default 표는 이미지 | 검사 항목 30개 전체(보이는 10행 + 스크롤), Default를 디스크립션에 씀: Flexible Extraction 모두 선택 · High-throughput Extraction은 M9600 X 12개 미선택 | RP1A → RP1 · … 목록 10행: RP1 / RP2 / RP3 / PB / SARS2 / SC2FabR / RVM / GI-V / GI-B1 / GI-B2 | TI-STN-01-02 #1, LI-STN-01-02 #1 | `glossary/test-items.csv` M9600 · STARlet 칸, 반영 대기 TI-STN-01-02-R02 (방향 + 자료로 값 정해짐) | O | O | |
+| C11 | 패널 화면 이름 Device Usage Setting | Extraction Module Usage Setting | | TI-STN-01-02 0 (패널) | 반영 대기 TI-STN-01-02-R01 | - (T만) | - | |
+| C12 | #3 이동 `[LI-STN-01-03]` | `LI-STN-01-04` | | LI-STN-01 #3 | 반영 대기 LI-STN-01-R01 | - (L만) | - | |
+| C13 | 패널 CID `LI-STN-01` | `LI-STN-01-04` | | LI-STN-01-04 0 (패널) | 반영 대기 LI-STN-01-04-R01 | - (L만) | - | |
+| C14 | #1 `장비 상태` | `장비 통합 상태` | | TI-STN-01 #1 | 반영 대기 TI-STN-01-R01, POL-TST-001 | - (T만) | - | |
+| C15 | #6-1 `세부정의 참고` | 시 · 분 Min/Max 값과 자동 조정을 디스크립션에 풀어 씀 | | TI-STN-01 #6-1 | 반영 대기 TI-STN-01-R02, 기존 원본 TI-STN-01 / 세부정의 | - (T만) | - | |
+| C16 | #5 선택지 없음 | 노출 항목 Cyclic-CMTA · End Point-CMTA (설명 함께) | | TI-STN-01 #5 | 반영 대기 TI-STN-01-R03, 기존 화면 글자 | - (T만) | - | |
+| C17 | #6-2 Off일 때 뜻 없음 | Off이면 Check Test Protocol 단계(Run Preparation Step 2)를 건너뛰고 Apply한 Protocol 적용 | | TI-STN-01 #6-2, LI-STN-01 #8-2 | 반영 대기 TI-STN-01-R04, POL-TST-001 규칙 8 | O | - | |
+| C18 | `Service 계정으로 로그인 시` · `그 외 계정` | `User Type이 Service일 때` · `그 밖의 User Type일 때` | | TI-STN-01 #7 · #8, LI-STN-01 #4 · #5 | 반영 대기 TI-STN-01-R05, POL-ACC-001 | O | - | |
+| C19 | Reagents 탭 설명 없음 | (2) 탭 블록 아래에 Reagents 목록 노출 · 출력 · 정렬 · Cost · [Apply] 조건을 씀 | | TI-STN-01-01 #2 | 반영 대기 TI-STN-01-01-R03, 기존 원본 TI-STN-01-01 / 세부정의 패널 | - (T 단독) | - | |
+| C20 | `얼럿 배너` | `Alert 배너` | | TI-STN-01-02 #1 · #1-1, Case 1 | 반영 대기 TI-STN-01-02-R03, 용어 목록 | - (T만) | - | |
+| C21 | 안내 문구 `as the number of samples increase` | `increases` (문법) | as the number of samples increase → as the number of samples increases | TI-STN-01-04 #4, LI-STN-01-04 #5 | 뒤 단계용 확인 항목 8 (오타) | O | O | |
+| C22 | Reagents 예시 ASL Standard Tube · `100 rxns/rack` · LB Tub `96 rxns/rack` | 기준데이터 품목 · 수량 단위 | ASL Standard Tube → Prelyser Standard Tube · PBS Tub / Saline Tub / LB Tub (Prep) 100 rxns/rack → 100 rxns/set · LB Tub 96 rxns/rack → 96 rxns/tub | TI-STN-01-01 Case 1 | `glossary/consumables.csv`, 뒤 단계용 확인 항목 10 (방향 + 자료로 값 정해짐) | - (T 단독) | O | |
+| C23 | LI-STN-01 디스크립션 1 ~ 5만 (추출 장치 할당 정책 · PCR Protocol · General Setting 영역에 번호 없음) | 번호 6 · 7 · 8 · 8-1 · 8-2와 설명을 더함 | | LI-STN-01 #6 ~ #8-2 | 기존 화면에 보이는 영역 (description.md 4절 빠짐없이) | - (L만) | - | |
+| C24 | Analyze Breakpoint 번호가 [OK] / [Close] · 제목뿐 | Optimal samples count · Breakpoint 그래프 · 안내 문구에 번호와 설명을 더함 | | TI-STN-01-04 #2 ~ #4, LI-STN-01-04 #3 ~ #5 | 기존 화면에 보이는 요소, POL-TST-004 규칙 3 | O | - | |
+| C25 | `노출, 출력, 정렬 정의 T-IOS와 동일` | 노출 · 출력 · 정렬 · Default를 L 디스크립션에 풀어 씀 | | LI-STN-01-02 #1 | description.md 4절 화면마다 완결, POL-TST-005 | - (L만) | - | |
+| C26 | Consumables 목록 컬럼 설명 없음 | 컬럼 항목(No. · Product Name · Quantity · Usage · Cost per Package)을 씀 | | TI-STN-01-01 #3 | description.md 3절 "Common UX가 화면에 맡긴 것", 기존 화면 글자 | - (T 단독) | - | |
+| C27 | `… "Not Initialized" or "Ready"` · `… HPV products` | 공통 글자 규칙(대소문자 · 마침표) 적용 | Policy settings are only available when the instrument status is "Not Initialized" or "Ready" → Policy settings are only available when the instrument status is "Not Initialized" or "Ready". · Select the PCR protocol type to be applied to Anyplex II STI, HPV products → Select the PCR protocol type to be applied to Anyplex II STI, HPV products. | TI-STN-01 #1 · #5 | Common UX 4장 공통 글자 규칙 | - (T만) | O | |
+| C28 | `… in the T-IOS` · `… HPV products` | 공통 글자 규칙(대소문자 · 마침표) 적용 | You can configure the following settings in the T-IOS → You can configure the following settings in the T-IOS. · Select the PCR protocol type to be applied to Anyplex II STI, HPV products → Select the PCR protocol type to be applied to Anyplex II STI, HPV products. | LI-STN-01 #1 · #7 | Common UX 4장 공통 글자 규칙 | - (L만) | O | |
+| C29 | `Extraction module availability` | 공통 글자 규칙(대소문자 · 마침표) 적용 | Extraction module availability → Extraction Module Availability | TI-STN-01-02 #1, Case 1 | Common UX 4장 공통 글자 규칙 | - (T만) | O | |
+| C30 | `Extraction module availability` | 공통 글자 규칙(대소문자 · 마침표) 적용 | Extraction module availability → Extraction Module Availability | LI-STN-01-02 #1 | Common UX 4장 공통 글자 규칙 | - (L만) | O | |
 
 ## 검토 질의
 
@@ -300,6 +353,7 @@ started: 2026-12-03
 | 20 | 2026-12-03 | 1단계 · 절차 5 (7) | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | 이대로 진행 (2026-12-03) |
 | 21 | 2026-12-03 | 2단계 · 절차 6 (4) | Policy Setting (TI-STN-01 #7 · #8, LI-STN-01 #4 · #5)은 User Type에 따라 화면이 달라짐(Service만 NC/PC Dispensing Order · Sample Dispensing Options 영역이 보임). Admin이 볼 때 화면을 케이스 화면으로 따로 그릴지: 그림 / 그리지 않음 | TI-STN-01 #7 · #8, LI-STN-01 #4 · #5 | | 그림 (2026-12-03) |
 | 22 | 2026-12-03 | 2단계 · 절차 6 (단계 전환) | 2단계를 마치고 3단계(화면 설계)로 넘어갈지 | 요건 1 | | 이대로 진행 (2026-12-03) |
+| 23 | 2026-12-03 | 3단계 · 예외 | 차수 보드 타이틀(릴리즈 차수). 작업규칙 공통 4는 요청자가 알려 주는 값인데 받은 값이 없음 | Policy Setting_tobe 차수 보드 | 기존 asis 보드 값 `2.1 2차`로 그림 | |
 
 ## 이 작업의 논의 대상
 
