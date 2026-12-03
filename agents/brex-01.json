@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-03T09:22:40+09:00",
+  "reportAt": "2026-12-03T09:23:41+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "login",
   "msg": "Claude CLI 로그인이 만료됐거나 되어 있지 않습니다. 시작 안내 5단계(CLI)의 「Claude 로그인 · Figma 연결」에서 /login으로 다시 로그인하세요. 그동안 요청은 「대기」로 둡니다.",
-  "statusAt": "2026-12-03T09:22:26+09:00",
+  "statusAt": "2026-12-03T09:23:26+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
