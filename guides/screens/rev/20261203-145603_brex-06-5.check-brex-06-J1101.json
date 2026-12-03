@@ -2,9 +2,9 @@
   "jobId": "J1101",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-03T16:55:52+09:00",
-  "status": "완료",
-  "note": "화면 정의서 7개(LI-TSS-PSI Prepare Carrier) 수정의 연관 항목을 찾았습니다 - 화면 0 · 문서 1 · 프로토타입 1.\n\n[찾은 것]\n- 정책서 POL-MAT-007 규칙 1: Select Trolley 목록 조건이 「Run Start 전」이라 새 PSI-01 「회수 trolley 반환 전」과 다름\n- 프로토타입 Material Setup: Page 13 PKI-02 ~ 04에 스캔 오류 · Confirm 목록이 없음(새 정의서는 MS_Confirm_026 · 027 · MS_Alert_001 등을 적음) (p20261201-m01)\n\n[참고]\n- 화면: fileKey가 없어 Figma 화면은 찾지 않았습니다(반영 대기 줄도 이번 수정에는 없음).\n- 맞는 것으로 본 문서: POL-MAT-002(메뉴 이탈 MS_Confirm_024), POL-MAT-008 규칙 11(MS_Confirm_026 · 027), 언어셋 Material Setup(LID-MAS-115 · 116 · 122 · 127 · 264가 새 글과 같음), alert-catalog(PKI-02 ~ 04 새 뜻 이미 적음).\n- 고치지 않고 둔 차이: PKI-03 오류 Case 순서(만료 → 폐기 → 가득 참 → 재스캔 → Lot 미구성)가 POL-MAT-008 규칙 5 판단 순서와 다르지만 디스크립션은 판단 순서가 아니라 목록이라 정책을 따름. PKI-03에서 「Remove는 변경 예정으로 기록, [Done] 시 반영」 줄이 빠졌지만 POL-MAT-004 규칙 4는 공통 정책이라 그대로.\n- 반영 대기 목록(pending/open.md)의 이 화면 줄 중 새 원문에서 이미 풀린 것: PSI-01-R02(Loading OK 버튼 없어짐), PSI-01-R04(노출 조건 바뀜), PKI-01-R05 · PKI-02-R08 · PKI-03-R08(MS_Confirm_024 디스크립션에 들어감), PKI-03-R05(tray → socket), PKI-04-R03(on on). PKI-02-R04는 새 원문에 MS_Alert_001이 들어가 사용자 답변 MS4와 다름. 반영 대기 목록은 UX 문서 항목이 아니라 목록에 넣지 않았습니다 - 화면설계서 작업대기에서 정리가 필요합니다.",
+  "at": "2026-12-03T16:56:53+09:00",
+  "status": "반영",
+  "note": "수정 요청 1건 등록: J1102",
   "scope": "spec",
   "fileKey": "",
   "items": [
