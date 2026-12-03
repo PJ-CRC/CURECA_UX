@@ -4,7 +4,7 @@
   "reqId": "R012",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-03T13:43:05+09:00",
+  "at": "2026-12-03T13:47:56+09:00",
   "from": "2026-12-02T20:06:36+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -16,22 +16,21 @@
   "nodeId": "",
   "text": "dashboard(all) 메뉴 옮겨줘\n\n이전 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-39155&t=IZQQjTvEOD02fTit-1",
   "models": {
-    "claude-opus-5-5": 347,
-    "<synthetic>": 1
+    "claude-opus-5-5": 386,
+    "<synthetic>": 2
   },
-  "calls": 348,
-  "input": 691,
-  "cacheWrite": 1524472,
-  "cacheRead": 61808016,
-  "output": 332048,
-  "total": 63665227,
-  "usd": 31.2011,
-  "workMin": 56.5,
+  "calls": 388,
+  "input": 766,
+  "cacheWrite": 1678374,
+  "cacheRead": 66138393,
+  "output": 356225,
+  "total": 68173758,
+  "usd": 33.7822,
+  "workMin": 59.8,
   "stats": {
-    "sessions": 1,
-    "sizeCloses": 0,
-    "limits": 0,
+    "sessions": 2,
+    "sizeCloses": 1,
+    "limits": 1,
     "errors": 0
-  },
-  "screens": 3
+  }
 }
