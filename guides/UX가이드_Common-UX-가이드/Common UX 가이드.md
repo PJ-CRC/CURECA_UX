@@ -211,9 +211,8 @@ L-IOS Client Mode(Main Mode · Console Mode · MS Mode)별 LNB 노출 메뉴와 
 
 - 툴팁 · 안내 문구가 여러 줄이면 줄마다 찍는다.
 - 문구가 `?` 또는 `!`로 끝나면 마침표를 더 찍지 않는다(예: `Shut down?`).
-- 약어(`IP` · `ID` · `LIS` · `PCR` 등)는 대소문자 규칙과 상관없이 늘 대문자로 쓴다(예: Placeholder `Enter IP address`).
+- 약어(`IP` · `ID` · `LIS` · `PCR` · `OK` 등)는 대소문자 규칙과 상관없이 늘 대문자로 쓴다. 단어마다 첫 글자 규칙보다 우선한다(예: Placeholder `Enter IP address`).
 - 메인 · 서브 구분은 Popup에만 적용한다. 다른 컴포넌트에는 아직 정하지 않았다.
-- 약어(ID, LIS, PCR, OK 등)는 전부 대문자로 쓴다. 위 규칙의 「단어마다 첫 글자」보다 우선한다.
 - 한글 문장(디스크립션 설명 글 등)에는 적용하지 않는다. 영어 화면 글자만 대상이다.
 - 타이틀로 볼지 애매한 글자는 작업자가 판단해 고친다.
 ### 4-a. Data Notation Rules (1/4) · 날짜 · 순서 · Module명
