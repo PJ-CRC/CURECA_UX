@@ -96,7 +96,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 - <span style="color:red">케이스 참고 : TI-ADS/Case > Case 1</span>
 
 **12  Error · Warning 개수**
-- <span style="color:red">해당 CURECA Instrument에서 상태가 Open인 Event의 Error 개수 · Warning 개수 노출</span>
+- <span style="color:red">해당 CURECA 전체(장비 통합) 기준으로 상태가 Open인 Event의 Error 개수 · Warning 개수 노출 (Module별 개수가 아님)</span>
 - <span style="color:red">해당 CURECA를 선택해 들어가면 상단 GNB의 Error · Warning 개수와 같음</span>
 
 ## 케이스
