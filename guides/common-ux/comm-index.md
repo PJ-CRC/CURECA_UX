@@ -703,7 +703,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **형태**
   - Basic·Basic+Label 두 가지 형태 제공
 - **조건**
-  - 상태 이름 표시가 필요할 경우 토글 안에 상태 글자 표시(Basic+Label)
+  - 데이터의 상태값(예 Event Status Open / Closed)을 바꾸는 토글은 토글 안에 지금 상태값 표시(Basic+Label), 설정처럼 기능을 켜고 끄는 토글(예 System Setting의 허용 여부)은 Basic
 - **컴포넌트** (MD에만)
   - Toggle Switch (Group/Input · Selection), 속성 Style(Basic / Basic+Label) · Size(S / M / L)
 - **가르는 법** (MD에만)
@@ -933,6 +933,7 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 | COMM-5-t | Type 1 Box Input | 조건 | 「라벨은 필드 왼쪽(Default), 필요 시 필드 위」를 「라벨은 필드 왼쪽(Default), 필요 시 SB마다 필드 위」로 | 2026-12-02 |
 | COMM-5-h | Type 1 Basic Dropdown | 조건 | 「라벨은 필드 왼쪽(Default), 필요 시 필드 위」를 「라벨은 필드 왼쪽(Default), 필요 시 SB마다 필드 위」로 | 2026-12-02 |
 | COMM-5-t | Type 1 Box Input | 조건 | 「필드 크기는 입력할 데이터 길이에 맞게 (너무 길거나 짧지 않게)」 끝에 「. 배치(영역 · 열 너비)가 정해진 화면은 그 배치에 맞춤」 더함 | 2026-12-03 |
+| COMM-5-q | Type 3 Switch | 조건 | 「상태 이름 표시가 필요할 경우 토글 안에 상태 글자 표시(Basic+Label)」를 「데이터의 상태값(예 Event Status Open / Closed)을 바꾸는 토글은 토글 안에 지금 상태값 표시(Basic+Label), 설정처럼 기능을 켜고 끄는 토글(예 System Setting의 허용 여부)은 Basic」로 | 2026-12-03 |
 
 ## 컴포넌트 키
 
