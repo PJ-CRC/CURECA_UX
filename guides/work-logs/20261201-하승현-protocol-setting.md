@@ -419,9 +419,9 @@ started: 2026-12-01
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0027 | 논의 중 | Pre-Treatment Protocol 최대 개수 (고객) | |
-| DS-0028 | 논의 중 | Sample Type별 Process 최대 개수 (고객) | |
-| DS-0029 | 논의 중 | 사용 중(Applied)인 Protocol 삭제 가능 여부 | |
+| DS-0027 | 결정 (2026-12-03) | Pre-Treatment Protocol 최대 개수 (고객) — 제한 없음 | |
+| DS-0028 | 결정 (2026-12-03) | Sample Type별 Process 최대 개수 (고객) — 제한 없음 | |
+| DS-0029 | 결정 (2026-12-03) | 사용 중(Applied)인 Protocol 삭제 가능 여부 — 삭제 불가, 다른 Protocol Apply 뒤 삭제 (안 가) | |
 
 ## 이 작업이 남긴 것
 
