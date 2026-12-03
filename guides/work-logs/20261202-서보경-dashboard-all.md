@@ -212,8 +212,8 @@ started: 2026-12-02
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | 이름을 고친 뒤 [Cancel]을 누를 때 다시 묻는 Confirm (기존: 묻지 않고 닫힘, 변경사항 저장 안 됨 / Alert 카탈로그에 팝업용 Confirm 없음 - Confirm_007 · 016은 메뉴 이탈용) 먼저 그림: 기존 | Edit Display Name Popup (TI-ADS-P) #2 | | 단독 | |
-| Q2 | 0번 User Type (권한 표 `permission-matrix.csv`에 Dashboard(All) 줄 없음. 기존 화면 Service · Admin · User, TI-ADS-P 이름 바꾸기는 1단계 Q8 답으로 기존 그대로) 먼저 그림: 기존 | Dashboard(All) (TI-ADS) #0 · Edit Display Name Popup (TI-ADS-P) #0 | | 단독 | |
+| Q1 | 이름을 고친 뒤 [Cancel]을 누를 때 다시 묻는 Confirm (기존: 묻지 않고 닫힘, 변경사항 저장 안 됨 / Alert 카탈로그에 팝업용 Confirm 없음 - Confirm_007 · 016은 메뉴 이탈용) 먼저 그림: 기존 | Edit Display Name Popup (TI-ADS-P) #2 | | 단독 | 2026-12-03 · 기존대로 묻지 않고 닫음 (화면 바뀌지 않음) |
+| Q2 | 0번 User Type (권한 표 `permission-matrix.csv`에 Dashboard(All) 줄 없음. 기존 화면 Service · Admin · User, TI-ADS-P 이름 바꾸기는 1단계 Q8 답으로 기존 그대로) 먼저 그림: 기존 | Dashboard(All) (TI-ADS) #0 · Edit Display Name Popup (TI-ADS-P) #0 | | 단독 | 2026-12-03 · 기존대로 Service · Admin · User (화면 바뀌지 않음, 권한 표는 5단계에서 맞춤) |
 | Q3 | 장비 카드 노출 순서 (기존 디스크립션에 없음, 기존 화면은 CURECA 1 · 2 · (3) 순서로 보여 Index 오름차순으로 씀 · 정책 POL-COM-005에 순서 없음) 먼저 그림: 기존 화면 | Dashboard(All) (TI-ADS) #0 | | 단독 | |
 | Q4 | 장비 카드 머리 Error · Warning 개수가 무엇을 세는지 (기존 디스크립션에 번호 · 설명 없음 - 번호 (12)를 새로 붙이고 화면에 보이는 것만 씀) 먼저 그림: 기존 화면 | Dashboard(All) (TI-ADS) #12 | | 단독 | |
 
