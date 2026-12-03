@@ -1,0 +1,35 @@
+{
+  "id": "daye_R012",
+  "kind": "request",
+  "reqId": "R012",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-03T18:49:46+09:00",
+  "from": "2026-12-03T18:49:21+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "96-DWP_asis(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "2단계 진행",
+  "models": {
+    "claude-opus-5-5": 17
+  },
+  "calls": 17,
+  "input": 34,
+  "cacheWrite": 103126,
+  "cacheRead": 1268773,
+  "output": 7340,
+  "total": 1379273,
+  "usd": 1.2257,
+  "workMin": 0.4,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
