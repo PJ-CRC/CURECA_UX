@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-03T15:48:20+09:00",
+  "reportAt": "2026-12-03T15:49:20+09:00",
   "pc": "Mocaui-MacBookPro.local",
   "slug": "mocaui-macbookpro-local",
   "user": "김목화",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "login",
   "msg": "Claude Code CLI에 로그인되어 있지 않습니다. 시작 안내 5단계(CLI) 「Claude 로그인 · Figma 연결」 창에서 /login을 하세요.",
-  "statusAt": "2026-12-03T15:48:14+09:00",
+  "statusAt": "2026-12-03T15:49:14+09:00",
   "claude": "앱 내장",
   "claudeWay": "",
   "autoWatch": true,
