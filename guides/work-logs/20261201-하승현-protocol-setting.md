@@ -430,8 +430,8 @@ started: 2026-12-01
 | DB 맞춤 (추가) | TI-STN-03-01-02-01-M 케이스 Case 1-1 |  | Input | O | 없음 |
 | DB 맞춤 (추가) | TI-STN-03-01-02-01-M 케이스 Case 1-1 |  | Min/Max Value | O | 없음 |
 | DB 맞춤 (추가) | TI-STN-03-01-02-01-M 케이스 Case 1-1 |  | Parameter Value | O | 없음 |
-| 신규 | TI-STN-03-01-02-01-M 케이스 Case 1-1 (C32, 요청자 확인 26 규칙대로 — 기존 `Process name`은 언어셋 DB에 없음) |  | Process Name | O | 없음 |
-| 신규 | TI-STN-03-01-02-01-M 케이스 Case 1-1 (C32, 요청자 확인 26 규칙대로 — 기존 `Process number`은 언어셋 DB에 없음) |  | Process Number | O | 없음 |
+| 신규 | TI-STN-03-01-02-01-M 케이스 Case 1-1 (C32, 요청자 확인 26 규칙대로 — 기존 `Process name`도 언어셋 DB에 없음) |  | Process Name | O | 없음 |
+| 신규 | TI-STN-03-01-02-01-M 케이스 Case 1-1 (C32, 요청자 확인 26 규칙대로 — 기존 `Process number`는 언어셋 DB에 없음) |  | Process Number | O | 없음 |
 | DB 맞춤 (추가) | TI-STN-03-01-02-01-M 화면 3 |  | sec | - (단위) | 없음 |
 | DB 맞춤 (추가) | TI-STN-03-01-02-01-M 화면 3-5 · TI-STN-03-01-02-01-V 화면 3 |  | Default | O | 없음 |
 | DB 맞춤 (추가) | TI-STN-03-02-01 화면 제목 |  | Extraction Protocol Modify | O | 없음 |
