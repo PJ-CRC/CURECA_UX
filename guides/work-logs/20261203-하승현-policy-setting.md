@@ -23,13 +23,13 @@ started: 2026-12-03
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-12-03 | 요청자 확인 (2026-12-03) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5 요건 목록 확인 질문을 보냄(요청자 확인 1 ~ 20), 답을 받으면 절차 5 "답을 받은 뒤"부터 (다시 읽을 곳: `flow/1-requirements.md` 절차 5 · "대상 화면의 반영 대기 항목 틀"의 "답을 받은 뒤" / 작업 기록 "요청자 확인" · "대상 화면의 반영 대기 항목")
+이어서 작업할 곳: 2단계 · 근거 · 분석 시작 (1단계 답 Q1 ~ Q20 받음, 2026-12-03)
 
 ## 요청
 
@@ -110,6 +110,7 @@ started: 2026-12-03
 | 10 | 5. 대상 화면에서 찾은 고칠 점: Reagents 예시 품목이 기준데이터와 다름 — `ASL Standard Tube`는 `glossary/consumables.csv`에 없고 `Prelyser Standard Tube`가 빠짐, 수량 단위 `PBS Tub 100 rxns/rack` · `Saline Tub 100 rxns/rack` · `LB Tub (Prep) 100 rxns/rack` → `/set`, `LB Tub 96 rxns/rack` → `96 rxns/tub` | TI-STN-01-01 세부정의 Reagents 목록 | 3단계 (화면 예시 글자를 기준데이터로) | |
 | 11 | 1. 기능 정의가 안 된 요소: 추출 장치 디폴트(M9600 / STARlet) 표가 asis에서 추출되지 않음 → `glossary/test-items.csv` M9600 · STARlet 칸으로 디폴트를 정하고, High-throughput · Flexible Extraction과 M9600 · STARlet 짝은 기준데이터로 확인 | TI-STN-01-02 세부정의 · #1 | 2단계 (기준데이터) | |
 | 12 | 5. 대상 화면에서 찾은 고칠 점: Analyze Breakpoint 버튼이 T [OK] · L [Close]로 다름 (닫기만 하는 같은 동작) | TI-STN-01-04 #1 · LI-STN-01-04 #2 | 3단계 (Common UX 팝업 버튼) | |
+| 13 | 3. 반영 대기 TI-STN-01-04-R01이 `대기 (확인 필요)` (1단계 답 Q19 반영): Breakpoint 계산 방식 · 그래프 표시 항목 정의 | TI-STN-01-04 #1 · LI-STN-01-04 | 2단계 (POL-TST-004로 안), 못 풀면 3단계 질문 대기 | |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -160,26 +161,26 @@ started: 2026-12-03
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-12-03 | 1단계 · 절차 5 (6) | Extraction Module Usage Setting (TI-STN-01-02) 패널 화면 이름 `Device Usage Setting` → `Extraction Module Usage Setting`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-02-R01 | | |
-| 2 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (LI-STN-01) #3 Analyze Breakpoint 이동 `[LI-STN-01-03]` → `[LI-STN-01-04]`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | LI-STN-01-R01 | | |
-| 3 | 2026-12-03 | 1단계 · 절차 5 (6) | Analyze Breakpoint (LI-STN-01-04) 패널 CID `LI-STN-01` → `LI-STN-01-04`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | LI-STN-01-04-R01 | | |
-| 4 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (LI-STN-01) Cost Setting은 T-IOS만: 이미 없음 · 반영 완료로 닫음 / 이번엔 안 함 | LI-STN-01-R02 | | |
-| 5 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) #1 `장비 상태` → `장비 통합 상태`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R01 | | |
-| 6 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) #6-1 `세부정의 참고` → 시 · 분 입력 범위 규칙을 디스크립션에 풀어 쓰고 POL-TST-002 참고: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R02 | | |
-| 7 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) #5 선택지 Cyclic-CMTA · End Point-CMTA를 디스크립션에 넣음: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R03 | | |
-| 8 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) #6-2 뜻(Off면 Run 준비의 Check Test Protocol 단계를 건너뛰고 Protocol Setting에서 Apply한 Protocol 적용) 넣음: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R04 | | |
-| 9 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) #7 · #8 `Service 계정으로 로그인 시` → `User Type이 Service일 때`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R05 | | |
-| 10 | 2026-12-03 | 1단계 · 절차 5 (6) | Cost Setting (TI-STN-01-01) `300 ㎕ Tip` · `1,000 ㎕ Tip` → `300 μL Tip` · `1000 μL Tip`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-01-R01 | | |
-| 11 | 2026-12-03 | 1단계 · 절차 5 (6) | Cost Setting (TI-STN-01-01) Quantity `96 ea/rack` → `96 ea (1 rack)` 모양: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-01-R02 | | |
-| 12 | 2026-12-03 | 1단계 · 절차 5 (6) | Cost Setting (TI-STN-01-01) Reagents 탭 정의(세부정의 프레임의 목록 · Cost · 버튼 정의)를 디스크립션에 넣음: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-01-R03 | | |
-| 13 | 2026-12-03 | 1단계 · 절차 5 (6) | Cost Setting (TI-STN-01-01) Consumables 품목을 기준데이터 9개대로(이름 같음, MM Tube `14 ea/rack` → `14 ea/socket`): 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-01-R04 | | |
-| 14 | 2026-12-03 | 1단계 · 절차 5 (6) | Extraction Module Usage Setting (LI-STN-01-02) 검사 항목 `RP1A` · `Allplex_HPV28` → `RP1` · `Allplex HPV28`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | LI-STN-01-02-R01 | | |
-| 15 | 2026-12-03 | 1단계 · 절차 5 (6) | Comparison Simulation (TI-STN-01-03) 검사 항목 `RB` · `HPV28` → `PB` · `Allplex HPV28`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-03-R01 | | |
-| 16 | 2026-12-03 | 1단계 · 절차 5 (6) | Extraction Module Usage Setting (TI-STN-01-02) 검사 항목 30개 전체 · 기본 체크는 기준데이터의 M9600 · STARlet 칸대로: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-02-R02 | | |
-| 17 | 2026-12-03 | 1단계 · 절차 5 (6) | Extraction Module Usage Setting (TI-STN-01-02) #1 `얼럿 배너` → `Alert 배너`(문구 ID는 2단계 카탈로그에서 찾음): 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-02-R03 | | |
-| 18 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) 패널 Ver · 작성자(지금 Ver 2.0 · BREX): 3단계에서 asis 버전 메모를 보고 맞춤 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R06 | | |
-| 19 | 2026-12-03 | 1단계 · 절차 5 (6) | Analyze Breakpoint (TI-STN-01-04) Breakpoint 계산 방식 · 그래프 표시 항목 정의: 반영(2단계 POL-TST-004로 안, 없으면 3단계 질문 대기) / 이번엔 안 함 | TI-STN-01-04-R01 | | |
-| 20 | 2026-12-03 | 1단계 · 절차 5 (7) | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | |
+| 1 | 2026-12-03 | 1단계 · 절차 5 (6) | Extraction Module Usage Setting (TI-STN-01-02) 패널 화면 이름 `Device Usage Setting` → `Extraction Module Usage Setting`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-02-R01 | |안대로 넣음 (2026-12-03) |
+| 2 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (LI-STN-01) #3 Analyze Breakpoint 이동 `[LI-STN-01-03]` → `[LI-STN-01-04]`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | LI-STN-01-R01 | |안대로 넣음 (2026-12-03) |
+| 3 | 2026-12-03 | 1단계 · 절차 5 (6) | Analyze Breakpoint (LI-STN-01-04) 패널 CID `LI-STN-01` → `LI-STN-01-04`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | LI-STN-01-04-R01 | |안대로 넣음 (2026-12-03) |
+| 4 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (LI-STN-01) Cost Setting은 T-IOS만: 이미 없음 · 반영 완료로 닫음 / 이번엔 안 함 | LI-STN-01-R02 | |이미 없음 · 반영 완료로 닫음 (2026-12-03) |
+| 5 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) #1 `장비 상태` → `장비 통합 상태`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R01 | |안대로 넣음 (2026-12-03) |
+| 6 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) #6-1 `세부정의 참고` → 시 · 분 입력 범위 규칙을 디스크립션에 풀어 쓰고 POL-TST-002 참고: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R02 | |안대로 넣음 (2026-12-03) |
+| 7 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) #5 선택지 Cyclic-CMTA · End Point-CMTA를 디스크립션에 넣음: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R03 | |안대로 넣음 (2026-12-03) |
+| 8 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) #6-2 뜻(Off면 Run 준비의 Check Test Protocol 단계를 건너뛰고 Protocol Setting에서 Apply한 Protocol 적용) 넣음: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R04 | |안대로 넣음 (2026-12-03) |
+| 9 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) #7 · #8 `Service 계정으로 로그인 시` → `User Type이 Service일 때`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R05 | |안대로 넣음 (2026-12-03) |
+| 10 | 2026-12-03 | 1단계 · 절차 5 (6) | Cost Setting (TI-STN-01-01) `300 ㎕ Tip` · `1,000 ㎕ Tip` → `300 μL Tip` · `1000 μL Tip`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-01-R01 | |안대로 넣음 (2026-12-03) |
+| 11 | 2026-12-03 | 1단계 · 절차 5 (6) | Cost Setting (TI-STN-01-01) Quantity `96 ea/rack` → `96 ea (1 rack)` 모양: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-01-R02 | |안대로 넣음 (2026-12-03) |
+| 12 | 2026-12-03 | 1단계 · 절차 5 (6) | Cost Setting (TI-STN-01-01) Reagents 탭 정의(세부정의 프레임의 목록 · Cost · 버튼 정의)를 디스크립션에 넣음: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-01-R03 | |안대로 넣음 (2026-12-03) |
+| 13 | 2026-12-03 | 1단계 · 절차 5 (6) | Cost Setting (TI-STN-01-01) Consumables 품목을 기준데이터 9개대로(이름 같음, MM Tube `14 ea/rack` → `14 ea/socket`): 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-01-R04 | |안대로 넣음 (2026-12-03) |
+| 14 | 2026-12-03 | 1단계 · 절차 5 (6) | Extraction Module Usage Setting (LI-STN-01-02) 검사 항목 `RP1A` · `Allplex_HPV28` → `RP1` · `Allplex HPV28`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | LI-STN-01-02-R01 | |안대로 넣음 (2026-12-03) |
+| 15 | 2026-12-03 | 1단계 · 절차 5 (6) | Comparison Simulation (TI-STN-01-03) 검사 항목 `RB` · `HPV28` → `PB` · `Allplex HPV28`: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-03-R01 | |안대로 넣음 (2026-12-03) |
+| 16 | 2026-12-03 | 1단계 · 절차 5 (6) | Extraction Module Usage Setting (TI-STN-01-02) 검사 항목 30개 전체 · 기본 체크는 기준데이터의 M9600 · STARlet 칸대로: 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-02-R02 | |안대로 넣음 (2026-12-03) |
+| 17 | 2026-12-03 | 1단계 · 절차 5 (6) | Extraction Module Usage Setting (TI-STN-01-02) #1 `얼럿 배너` → `Alert 배너`(문구 ID는 2단계 카탈로그에서 찾음): 안대로 넣음 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-02-R03 | |안대로 넣음 (2026-12-03) |
+| 18 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) 패널 Ver · 작성자(지금 Ver 2.0 · BREX): 3단계에서 asis 버전 메모를 보고 맞춤 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R06 | |바꾸지 않음 (2026-12-03) |
+| 19 | 2026-12-03 | 1단계 · 절차 5 (6) | Analyze Breakpoint (TI-STN-01-04) Breakpoint 계산 방식 · 그래프 표시 항목 정의: 반영(2단계 POL-TST-004로 안, 없으면 3단계 질문 대기) / 이번엔 안 함 | TI-STN-01-04-R01 | |반영 (2026-12-03) |
+| 20 | 2026-12-03 | 1단계 · 절차 5 (7) | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | |이대로 진행 (2026-12-03) |
 
 ## 이 작업의 논의 대상
 
