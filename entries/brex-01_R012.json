@@ -2,11 +2,11 @@
   "id": "brex-01_R012",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-03T13:05:42+09:00",
+  "status": "대기",
+  "at": "2026-12-03T13:10:25+09:00",
   "createdAt": "2026-12-02T20:06:04+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R012",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,27 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "dashboard(all) 메뉴 옮겨줘\n\n이전 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-39155&t=IZQQjTvEOD02fTit-1",
-  "note": "케이스 3 · 4단계 · 20261202-서보경-dashboard-all - 검토 질의 7(용어집에서 CURECA 전체를 부르는 말)을 확인했습니다\n**[답]**\n- 아니요. 용어집에 「CURECA Instrument」라는 말은 없고, 그렇게 쓰기로 정한 적도 없습니다\n- 용어집(glossary/terms.csv)에 있는 것\n  - **Instrument**: 「CURECA 장비 또는 그 메뉴」, 쓰지 않는 표현 「장비」(장비 통합 상태 제외) - 2026-10-30 결정 (review-v0 Q1)\n  - **CURECA**: 「장비 이름. 항상 대문자」 - 2026-10-30 결정\n  - **장비 통합 상태 (CURECA Status)**: 「CURECA 전체의 상태」 - 상태값 3단계 중 가장 위\n- 디스크립션의 「CURECA Instrument」는 요청자 확인 6의 답(「장비」 → Instrument, C21)대로 Claude가 「CURECA 장비」를 바꿔 쓴 것입니다\n\n**[바꿀 곳 - Dashboard(All) (TI-ADS) 디스크립션 13곳]**\n- #0 정의 · #1 (2곳) · #2 · #3 · #4 (2곳) · #5 · #6 · #7 · #8 (2곳) · #10\n- 예: #6 「해당 CURECA Instrument의 Test Status 정보를 요약하여 노출」\n- Edit Display Name Popup (TI-ADS-P)에는 없음\n\n**[질문 대기]**\nQ17 Dashboard(All) (TI-ADS) 디스크립션에서 CURECA 전체를 부르는 말\n  - CURECA로\n    #6: 해당 CURECA의 Test Status 정보를 요약하여 노출 · #4: 클릭 시 해당 CURECA의 Dashboard 메뉴로 이동 (13곳 모두 「CURECA Instrument」 → 「CURECA」, #8 「CURECA Instrument Dashboard」 → 「CURECA Dashboard」)\n  - 지금 그대로\n    #6: 해당 CURECA Instrument의 Test Status 정보를 요약하여 노출\n  - 논의 대상으로\n    용어집에 CURECA 전체를 부르는 말을 정하는 논의 대상을 올리고, 결정될 때까지 지금 그대로 둠\n  근거: 용어집 CURECA = 장비 이름, Instrument = CURECA 장비 (어느 쪽도 「CURECA Instrument」를 정하지 않음). 화면에 보이는 글자는 바뀌지 않음\n\n규칙 점검: 4단계 절차 2 - 어떤 질의인지 분명하지 않아 처리를 비우고 요청자 확인 17로 물음 (「단계를 지나는 규칙」 9)\n\n작업 기준: basis 2026-12-03 10:54 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "용어집에 「CURECA Instrument」는 없습니다 (Instrument = CURECA 장비, CURECA = 장비 이름). Q17 디스크립션에서 CURECA 전체를 부르는 말을 골라 주세요",
-    "options": [
-      {
-        "label": "Q17: CURECA로"
-      },
-      {
-        "label": "Q17: 지금 그대로"
-      },
-      {
-        "label": "Q17: 논의 대상으로"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-02T20:26:27+09:00",
@@ -93,6 +79,12 @@
       "by": "서보경",
       "q": "사용자 확인 목록과 질의가 모두 풀렸습니다. Q15 · Q16을 골라 주세요 (Q15 UX 확정, Q16 기계 검사 한 번 더). 질의가 더 있으면 적어 주세요",
       "text": "용어집에서 우리가 CURECA 장비  전체를 지칭하는 말을 CURECA Instrument라고 하기로 했니?"
+    },
+    {
+      "at": "2026-12-03T13:10:25+09:00",
+      "by": "서보경",
+      "q": "용어집에 「CURECA Instrument」는 없습니다 (Instrument = CURECA 장비, CURECA = 장비 이름). Q17 디스크립션에서 CURECA 전체를 부르는 말을 골라 주세요",
+      "text": "전체 장비 시스템이 하나로 묶여서 CURECA 장비를 총칭하는 말을 쓸때는 'CURECA 통합 장비' 라고 우선 지칭하자 여기 디스크립션에서 이런 의미로 쓰이는곳 찾아서 변경해줘"
     }
   ],
   "raws": [
