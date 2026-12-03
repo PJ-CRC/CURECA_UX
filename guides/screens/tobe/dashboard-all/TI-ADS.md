@@ -29,9 +29,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 **0  Dashboard(All) 화면**
 - 정의
   - CURECA Instrument를 여러 개 설치할 경우 보여지는 메뉴이다. 각 Instrument의 통합 상태가 요약되어 보여진다.
-  - <span style="color:red">CURECA를 2대 이상 설치한 고객에게만 보이는 메뉴</span>
-  - <span style="color:red">설치한 CURECA(최대 3대)를 Instrument 카드로 나란히 보여 줌</span>
-  - <span style="color:red">Instrument 카드 노출 순서 : CURECA Index 순서 (왼쪽부터 오름차순)</span>
+  - CURECA를 2대 이상 설치한 고객에게만 보이는 메뉴
+  - 설치한 CURECA(최대 3대)를 Instrument 카드로 나란히 보여 줌
+  - Instrument 카드 노출 순서 : CURECA Index 순서 (왼쪽부터 오름차순)
 - User Type : Service, Admin, User
 - 정책 참고 : POL-COM-005
 
@@ -76,28 +76,28 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 - 해당 값은 CURECA Instrument Dashboard에 노출되는 Waste Bin/Bottle Status와 동일한 기준으로 제공됨 (상세 내용은 해당 화면 참조)
 
 **9  Instrument Status**
-- <span style="color:red">Instrument Status&Info 영역(Instrument Status · Instrument Info를 한 영역으로 묶음)의 위쪽 테두리 틀 안에 노출</span>
-- <span style="color:red">장비 모듈 상태 Ready, Running, Paused, Error 4개만 노출</span>
+- Instrument Status&Info 영역(Instrument Status · Instrument Info를 한 영역으로 묶음)의 위쪽 테두리 틀 안에 노출
+- 장비 모듈 상태 Ready, Running, Paused, Error 4개만 노출
 - 각 상태값에 해당하는 Module 수를 집계하여 노출
-- <span style="color:red">집계 값이 0이면 '-' 노출</span>
+- 집계 값이 0이면 '-' 노출
 - 정책 참고 : POL-EQP-001
 
 **10  Instrument Info**
-- <span style="color:red">Instrument Status&Info 영역 아래쪽에 노출</span>
-- <span style="color:red">영역 타이틀 오른쪽에 단위 (Instrument Unit : ea) 노출</span>
-- 해당 CURECA Instrument에 등록된 Module 중 <span style="color:red">Enabled인</span> Module의 수를 Type별로 집계하여 노출
-- <span style="color:red">집계 값이 0이면 '-' 노출</span>
+- Instrument Status&Info 영역 아래쪽에 노출
+- 영역 타이틀 오른쪽에 단위 (Instrument Unit : ea) 노출
+- 해당 CURECA Instrument에 등록된 Module 중 Enabled인 Module의 수를 Type별로 집계하여 노출
+- 집계 값이 0이면 '-' 노출
 - 정책 참고 : POL-EQP-009
 
 **11  [전체화면 보기] 버튼**
-- <span style="color:red">클릭 시 브라우저 전체 화면 모드로 전환, LNB · GNB 없이 콘텐츠 영역(총 Today’s Orders · Instrument 카드)만 화면 전체에 맞춰 노출</span>
-- <span style="color:red">전체 화면에서 우측 하단 [X] 버튼 클릭 시 전체 화면 모드를 끝내고 기존 화면으로 복귀</span>
-- <span style="color:red">공통 UX 참고 : COMM-5-c</span>
-- <span style="color:red">케이스 참고 : TI-ADS/Case > Case 1</span>
+- 클릭 시 브라우저 전체 화면 모드로 전환, LNB · GNB 없이 콘텐츠 영역(총 Today’s Orders · Instrument 카드)만 화면 전체에 맞춰 노출
+- 전체 화면에서 우측 하단 [X] 버튼 클릭 시 전체 화면 모드를 끝내고 기존 화면으로 복귀
+- 공통 UX 참고 : COMM-5-c
+- 케이스 참고 : TI-ADS/Case > Case 1
 
 **12  Error · Warning 개수**
-- <span style="color:red">해당 CURECA 전체(장비 통합) 기준으로 상태가 Open인 Event의 Error 개수 · Warning 개수 노출 (Module별 개수가 아님)</span>
-- <span style="color:red">해당 CURECA를 선택해 들어가면 상단 GNB의 Error · Warning 개수와 같음</span>
+- 해당 CURECA 전체(장비 통합) 기준으로 상태가 Open인 Event의 Error 개수 · Warning 개수 노출 (Module별 개수가 아님)
+- 해당 CURECA를 선택해 들어가면 상단 GNB의 Error · Warning 개수와 같음
 
 ## 케이스
 
@@ -109,8 +109,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 
 #### 1-1. [전체화면 보기] 버튼 클릭 시
 
-- <span style="color:red">브라우저 전체 화면 모드로 전환, LNB · GNB 없이 콘텐츠 영역(총 Today’s Orders · Instrument 카드)만 화면 전체에 맞춰 노출</span>
-- (11) 우측 하단 [X] 버튼 클릭 시 <span style="color:red">전체 화면 모드를 끝내고</span> 기존 화면으로 복귀
+- 브라우저 전체 화면 모드로 전환, LNB · GNB 없이 콘텐츠 영역(총 Today’s Orders · Instrument 카드)만 화면 전체에 맞춰 노출
+- (11) 우측 하단 [X] 버튼 클릭 시 전체 화면 모드를 끝내고 기존 화면으로 복귀
 - 마우스 커서 이동 시 [X] 버튼 페이드인 노출, 움직임이 없으면 페이드아웃 미노출
 
 ## Alert · Confirm · Toast
