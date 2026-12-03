@@ -371,6 +371,7 @@ started: 2026-12-01
 | C25 | Operation Conditions 머리 Mixing Time(min) 범위 `0.0 ~ 999.9` | `0 ~ 60` | | TI-STN-03-02-02-V · M · LI-STN-03-02-02 #3 · #2 머리, 화면 예시 글자 3 | Q7의 답 | O | O | 맞음 (2026-12-02) |
 | C26 | Operation Conditions Temp.를 모든 Step에서 설정 · 노출 (Plate 4 Step 1 · 6 값 `0`) | Heating Plate(1 · 2 · 3 · 6) Step만 Temp. 설정 · 노출, 나머지 Plate Step은 N/A (Step 1 · 6 `0` → `N/A`), 디스크립션 #2 · Case 2-2에 더함 | | TI-STN-03-02-02-V #3 · M #2 · Case 2-2 · LI-STN-03-02-02 #3 | Q8의 답 | O | O | 맞음 (2026-12-02) |
 | C27 | [Copy] 25개일 때 동작 정의 없음 | Protocol이 25개(최대)일 때 [Copy] 선택 시 Alert 노출 (Alert 코드 · 문구는 Q11) | | TI-STN-03-02 #5-5 | Q9의 답 | - (T-IOS만) | O | 맞음 (2026-12-02) |
+| C28 | [Copy] 25개일 때 Alert 코드 · 문구 없음 | Alert_057 (Warning) 노출: Maximum number of protocols reached. / You can save up to 25 protocols. Delete a protocol and try again. / OK (닫힘, 목록 유지). `alert/alert-catalog.csv`에 새 줄 | | TI-STN-03-02 #5-5 | Q11의 답 | - (T-IOS만) | O | 맞음 (2026-12-03) |
 
 ## 검토 질의
 
