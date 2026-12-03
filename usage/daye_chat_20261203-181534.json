@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261203-181534",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T18:15:34+09:00",
+  "from": "2026-12-03T16:07:14+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "(가) B 그대로",
+  "turns": 28,
+  "models": {
+    "claude-opus-5-5": 364
+  },
+  "calls": 364,
+  "input": 790,
+  "cacheWrite": 993359,
+  "cacheRead": 87825760,
+  "output": 364235,
+  "total": 89184144,
+  "usd": 32.7999
+}
