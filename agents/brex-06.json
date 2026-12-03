@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-03T17:17:18+09:00",
+  "reportAt": "2026-12-03T17:18:19+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
@@ -7,8 +7,8 @@
   "version": "0.33.3",
   "alive": true,
   "status": "working",
-  "msg": "처리 중: JOBS J1117,J1116,J1115 · 강도 medium",
-  "statusAt": "2026-12-03T17:17:16+09:00",
+  "msg": "처리 중: JOBS J1120,J1119,J1118 · 강도 medium",
+  "statusAt": "2026-12-03T17:18:18+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -351,12 +351,20 @@
   ],
   "turns": [
     {
-      "at": "2026-12-03T17:15:48+09:00",
-      "what": "JOBS J1117,J1116,J1115 · 강도 medium",
+      "at": "2026-12-03T17:18:13+09:00",
+      "what": "JOBS J1120,J1119,J1118 · 강도 medium",
       "resume": false,
       "end": "",
       "ok": null,
       "sec": null
+    },
+    {
+      "at": "2026-12-03T17:15:48+09:00",
+      "what": "JOBS J1117,J1116,J1115 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-03T17:18:06+09:00",
+      "ok": true,
+      "sec": 137
     },
     {
       "at": "2026-12-03T17:12:19+09:00",
