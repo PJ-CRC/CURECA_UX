@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-03T17:00:10+09:00",
+  "reportAt": "2026-12-03T17:01:11+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "working",
   "msg": "처리 중: JOBS J1109,J1108,J1107,J1106,J1105,J1104,J1103 · 강도 medium",
-  "statusAt": "2026-12-03T17:00:05+09:00",
+  "statusAt": "2026-12-03T17:01:05+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -1093,14 +1093,6 @@
       "end": "2026-11-26T17:05:45+09:00",
       "ok": true,
       "sec": 95
-    },
-    {
-      "at": "2026-11-26T17:00:25+09:00",
-      "what": "PENDING R005 · 강도 medium",
-      "resume": false,
-      "end": "2026-11-26T17:01:45+09:00",
-      "ok": true,
-      "sec": 78
     }
   ]
 }
