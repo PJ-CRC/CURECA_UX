@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R018",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-03T09:07:24+09:00",
+  "status": "보류",
+  "at": "2026-12-03T09:13:53+09:00",
   "createdAt": "2026-12-01T09:49:21+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,13 +18,49 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-538613\n\n위 피그마 링크 참고하여 단계별로 진행해줘.",
-  "note": "4단계 Q1 ~ Q10 · Q21 · C 답 반영 이어 함\n\n작업 기준: basis 2026-12-01 09:55 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 @원본 · UX가이드 Common UX 가이드 (UX가이드_Common) · 기준데이터 없음 · 화면 정의서 없음)",
+  "note": "케이스 3 · 4단계 · 20261201-하승현-protocol-setting — 사용자 확인 목록 답(Q4 ~ Q10 · C)을 화면에 반영하고 기계 검사를 통과했습니다. Q11 · Q22 답과 고객 UX 검토를 기다립니다.\n\n**[반영]**\n- Protocol Details (Modify) (TI-STN-03-01-02-01-M) #3-4 [Delete]: Process가 1개만 남았을 때 비활성화 (C24, Q6의 답)\n- Extraction Protocol Setting (View · Modify) (TI-STN-03-02-02-V · M) · L-IOS (LI-STN-03-02-02) Operation Conditions: Mixing Time 범위 0.0 ~ 999.9 → 0 ~ 60 (C25), Temp.는 Heating Plate(1 · 2 · 3 · 6) Step만 · Step 1 · 6 (Plate 4) `0` → `N/A` (C26, Modify Case 2-2 표에도 더함)\n- Extraction Protocol (TI-STN-03-02) #5-5 [Copy]: Protocol이 25개일 때 Alert 노출 (C27, Alert 코드 · 문구는 Q11)\n- Q4 · Q5 · Q10은 지금 화면 그대로, Q1 · Q2 · Q3은 고객에게 물음으로 라벨 · 목록을 남김 (DS-0027 · DS-0028 · DS-0029 논의 중)\n- 사용자 확인 라벨 · 목록: 풀린 항목을 지우고 Q1 · Q2 · Q3 · Q11만 남김\n\n**[기계 검사에서 고친 것]**\n- 패널이 길어진 TI-STN-03-01-02-01-M · TI-STN-03-02 기획 프레임 높이 +12 (섹션 · L-IOS 줄 · 보드 함께)\n- Plate 이름 · N/A · 날짜 글 상자를 칸 폭에 맞춤 (Extraction Protocol Setting V · M · L · Case)\n- Common UX `Table/Cell`의 Align=Center · Right 변형은 글이 Text 속성에 연결돼 있지 않아 「Text」로 보였음 → TI-STN-03-02-02-V · LI-STN-03-02-02 표 칸 96개 글을 값으로 직접 맞춤 (컴포넌트는 Common UX 페이지라 고치지 않음 → Q22)\n\n**[질문 대기]** (위 내용에서 바꿀 곳이 있으면 말씀해 주세요)\n\nQ11 Extraction Protocol (TI-STN-03-02) #5-5 [Copy] — Protocol 25개일 때 띄울 Alert\n  - 새 Alert 안대로\n    Alert_057 (Warning) 제목: Maximum number of protocols reached. · 부제: You can save up to 25 protocols. Delete a protocol and try again. · 버튼: OK (선택 시 Alert 닫힘, 목록 유지)\n  - 지금 그대로\n    #5-5: Protocol이 최대 개수(25개)일 때 선택 시 Alert 노출 (코드 · 문구 없음)\n  - 직접 적음\n  근거: Alert 카탈로그에 최대 개수 안내 Alert이 없음. 안의 문구는 Claude가 지은 것이라 추천을 두지 않음\n\nQ22 Common UX `Table/Cell` Align=Center · Right 변형 6개의 글 연결 (요청자 확인 22)\n  - Common UX 담당에게 맡김\n    컴포넌트는 그대로, 이 작업 화면은 인스턴스 글을 직접 맞춘 채 둠\n  - 이번엔 안 함\n    아무에게도 넘기지 않음 (다른 화면에서 Center · Right 칸을 쓰면 다시 「Text」로 보일 수 있음)\n\n**[기다림]**\n- 고객 UX 검토: 질의가 있으면 적어 주세요. Q1 · Q2 · Q3 고객 답도 함께 받습니다.\n\n규칙 점검: 4단계 절차 1 「하지 않는 것」 · 기계 검사 지킴. 기획 진행 표시는 케이스 3이라 바꾸지 않음. 화면 나눠 그리기 안 함 - 화면마다 고칠 곳이 적어 한 세션이 빠름\n\n작업 기준: basis 2026-12-01 09:55 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 @원본 · UX가이드 Common UX 가이드 (UX가이드_Common) · 기준데이터 없음 · 화면 정의서 없음)",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4675:27481",
+      "name": "TI-STN-03-01-02-01-M"
+    },
+    {
+      "nodeId": "4673:6200",
+      "name": "TI-STN-03-02"
+    },
+    {
+      "nodeId": "4675:2176",
+      "name": "TI-STN-03-02-02-V"
+    },
+    {
+      "nodeId": "4675:27849",
+      "name": "TI-STN-03-02-02-M"
+    },
+    {
+      "nodeId": "4754:7462",
+      "name": "TI-STN-03-02-02-M/Case"
+    },
+    {
+      "nodeId": "4675:25356",
+      "name": "LI-STN-03-02-02"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q11 · Q22에 답해 주시고, 고객 UX 검토를 기다립니다(질의나 Q1 ~ Q3 고객 답을 적어 주세요).",
+    "options": [
+      {
+        "label": "질의 없음 - UX 확정으로"
+      },
+      {
+        "label": "고객 질의 적음"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-01T10:45:04+09:00",
