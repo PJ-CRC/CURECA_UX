@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-03T10:31:46+09:00",
+  "reportAt": "2026-12-03T10:32:49+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
@@ -7,12 +7,22 @@
   "version": "0.32.59",
   "alive": true,
   "status": "idle",
-  "msg": "요청을 기다리는 중",
-  "statusAt": "2026-12-03T10:31:42+09:00",
+  "msg": "준비 확인 중 (Claude 로그인 · Figma 연결)",
+  "statusAt": "2026-12-03T10:32:39+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-03T10:32:39+09:00",
+      "kind": "start",
+      "text": "감시 시작"
+    },
+    {
+      "at": "2026-12-03T10:32:22+09:00",
+      "kind": "stop",
+      "text": "감시 중지 (업데이트)"
+    },
     {
       "at": "2026-12-03T10:30:57+09:00",
       "kind": "start",
@@ -523,7 +533,7 @@
     },
     {
       "at": "2026-12-02T10:53:19+09:00",
-      "what": "처리 시작(같은 세션에 이어서 계속): PENDING R014 · 강도 medium",
+      "what": "PENDING R014 · 강도 medium",
       "resume": true,
       "end": "2026-12-02T10:55:51+09:00",
       "ok": true,
@@ -899,7 +909,7 @@
     },
     {
       "at": "2026-11-27T11:03:41+09:00",
-      "what": "처리 시작(같은 세션에 이어서 계속): PENDING R009 · 강도 medium",
+      "what": "PENDING R009 · 강도 medium",
       "resume": true,
       "end": "2026-11-27T11:04:12+09:00",
       "ok": true,
@@ -907,7 +917,7 @@
     },
     {
       "at": "2026-11-27T11:03:05+09:00",
-      "what": "처리 시작(같은 세션에 이어서 계속): PENDING R009 · 강도 medium",
+      "what": "PENDING R009 · 강도 medium",
       "resume": true,
       "end": "2026-11-27T11:03:41+09:00",
       "ok": true,
@@ -915,7 +925,7 @@
     },
     {
       "at": "2026-11-27T10:59:30+09:00",
-      "what": "처리 시작(같은 세션에 이어서 계속): PENDING R009 · 강도 medium",
+      "what": "PENDING R009 · 강도 medium",
       "resume": true,
       "end": "2026-11-27T11:03:05+09:00",
       "ok": true,
@@ -923,7 +933,7 @@
     },
     {
       "at": "2026-11-27T10:34:59+09:00",
-      "what": "처리 시작(같은 세션에 이어서 계속): PENDING R009 · 강도 medium",
+      "what": "PENDING R009 · 강도 medium",
       "resume": true,
       "end": "2026-11-27T10:59:24+09:00",
       "ok": true,
@@ -931,7 +941,7 @@
     },
     {
       "at": "2026-11-27T10:22:40+09:00",
-      "what": "처리 시작(같은 세션에 이어서 계속): PENDING R009 · 강도 medium",
+      "what": "PENDING R009 · 강도 medium",
       "resume": true,
       "end": "2026-11-27T10:34:53+09:00",
       "ok": true,
