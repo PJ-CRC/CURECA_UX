@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R018",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-03T09:20:33+09:00",
+  "status": "보류",
+  "at": "2026-12-03T09:22:09+09:00",
   "createdAt": "2026-12-01T09:49:21+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,13 +18,29 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-538613\n\n위 피그마 링크 참고하여 단계별로 진행해줘.",
-  "note": "Q11 답(새 Alert 안) 반영 중: 카탈로getAlert_057 · 화면 MD · 작업 기록 고침, Figma 패널 #5-5 고치는 중\n\n작업 기준: basis 2026-12-01 09:55 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 @원본 · UX가이드 Common UX 가이드 (UX가이드_Common) · 기준데이터 없음 · 화면 정의서 없음)",
+  "note": "케이스 3 · 4단계 · 20261201-하승현-protocol-setting — Q11 · Q22 답을 반영하고 기계 검사를 통과했습니다. 요청자가 답할 항목은 모두 풀렸고, 고객 UX 검토를 기다립니다.\n\n**[반영]**\n- Extraction Protocol (TI-STN-03-02) #5-5 [Copy]: Protocol이 25개일 때 Alert 노출 → `Alert 노출 : Alert_057` (C28, Q11의 답)\n  - Alert 카탈로그 새 줄 Alert_057 (Warning): Maximum number of protocols reached. / You can save up to 25 protocols. Delete a protocol and try again. / OK (닫힘, 목록 유지)\n  - 화면 MD 「Alert · Confirm · Toast」 표 · 호출하는 화면 줄에 더함\n- Q11 사용자 확인 라벨 · 사용자 확인 목록을 지움 (이 화면에 남은 항목이 없어 목록 프레임도 지움)\n- 패널 글이 한 줄 늘어 기획 프레임 높이 +12 (케이스 프레임 · 섹션 함께)\n- Q22 (요청자 확인 22): Common UX 담당에게 맡김으로 기록 — `Table/Cell` Center · Right 변형은 그대로, 이 작업 화면은 직접 맞춘 글 그대로 둠\n\n**[기계 검사]**\n- TI-STN-03-02 다시 검사 통과 (Alert 코드 표 · 화면 MD = 패널 · 라벨/목록 1:1 · 패널 높이 · 섹션 여백)\n\n**[기다림]**\n- 고객 UX 검토: 질의가 있으면 적어 주세요.\n- Q1 Pre-Treatment Protocol 최대 개수 (DS-0027) · Q2 Sample Type별 Process 최대 개수 (DS-0028) · Q3 사용 중 Protocol 삭제 (DS-0029)는 고객 답을 기다림 (라벨 · 목록 남김)\n- 세 질문이 풀리고 질의가 없으면 UX 확정 여부를 묻습니다.\n\n규칙 점검: 4단계 절차 1 순서 3 · 4 「해결 시 처리」 · 기계 검사 지킴. 기획 진행 표시는 케이스 3이라 바꾸지 않음. 화면 나눠 그리기 해당 없음 - 고친 화면 1개\n\n작업 기준: basis 2026-12-01 09:55 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 @원본 · UX가이드 Common UX 가이드 (UX가이드_Common) · 기준데이터 없음 · 화면 정의서 없음",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4673:6200",
+      "name": "TI-STN-03-02"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "고객 UX 검토를 기다립니다. 질의나 Q1 ~ Q3 고객 답을 적어 주세요.",
+    "options": [
+      {
+        "label": "질의 없음 - UX 확정으로"
+      },
+      {
+        "label": "고객 질의 적음"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-01T10:45:04+09:00",
