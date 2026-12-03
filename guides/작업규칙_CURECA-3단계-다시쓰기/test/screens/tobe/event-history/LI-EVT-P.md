@@ -28,8 +28,8 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 
 **0  Event History 화면**
 - 정의
-  - CURECA Instrument 또는 System에서 이상 상태 발생 시, Error 및 Warning 메시지를 조회하고 관리하는 메뉴
-  - Event 메뉴는 Popup으로 제공
+  - <span style="color:red">CURECA Instrument</span> 또는 <span style="color:red">System</span>에서 이상 상태 발생 시, Error 및 Warning 메시지를 조회하고 관리하는 메뉴
+  - Event 메뉴는 <span style="color:red">Popup</span>으로 제공
 - 진입 방법
   - 상단 Bar의 Event 아이콘 클릭 시 진입
   - 각 화면(페이지)에 노출된 Event 아이콘 클릭 시에도 동일하게 진입
@@ -41,7 +41,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 - 입력 및 선택 후 [Search] 버튼 클릭 시, 해당되는 값 노출
 - Event ID, Code : 정확히 일치하는 값만 노출
 - Type (Event Type)
-  - Default : All / 데이터 : All, Instrument, Inventory, Sample, System
+  - <span style="color:red">Default : All</span> / 데이터 : All, Instrument, Inventory, Sample, System
   - 정렬 기준 : 위에 적힌 순서대로 노출
 - Module
   - Module의 타입으로 검색하는 필터
@@ -71,12 +71,12 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 - 정렬
   - Default : Occurred Date/Time 기준 최신순(내림차순)
   - 최초 진입 시, 상단 기간 검색의 Default 기간에 맞춰서 오늘 기준 7일 전까지의 데이터만 노출
-  - 정렬 가능한 컬럼 항목 : Occurred Date/Time
+  - <span style="color:red">정렬 가능한 컬럼 항목 : Occurred Date/Time</span>
 - 텍스트는 1줄까지만 노출 / 데이터 값이 영역을 초과할 경우 '…'으로 노출
-  - '…' 노출 영역에 마우스 오버 시 전체 데이터(추가 정보) Tooltip으로 노출
+  - '…' 노출 영역에 마우스 오버 시 전체 데이터(추가 정보) <span style="color:red">Tooltip</span>으로 노출
 - 컬럼 항목
   - Type : Instrument, Inventory, Sample, System
-  - Occurred Date/Time : YYYY-MM-DD hh:mm
+  - Occurred Date/Time : <span style="color:red">YYYY-MM-DD hh:mm</span>
 - 동작
   - 행 클릭 시 상세 노출 : LI-EVT-01-P
 - 공통 UX 참고 : COMM-5-g
@@ -85,35 +85,35 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 - 공통 UX 참고 : COMM-5-j
 - 케이스 참고 : LI-EVT-P/Case > Case 1
 
-**3-1  페이지네이션**
-- Pagination 유형 : Type 1 Number
-- 공통 UX 참고 : COMM-5-l
+**3-1  <span style="color:red">페이지네이션</span>**
+- <span style="color:red">Pagination 유형 : Type 1 Number</span>
+- <span style="color:red">공통 UX 참고 : COMM-5-l</span>
 
 **4  Status - Open/Closed Toggle**
 - Event의 Status 상태값을 변경하는 기능
 - Event 최초 생성 시, Open으로 등록되며 클릭 시 Closed로 상태값 변경
 - 재클릭 시, Closed에서 Open으로 변경 가능
 - 기능 활성화 조건
-  - Main Mode에서만 변경 가능
-  - Console Mode · MS Mode는 조회만 가능
+  - <span style="color:red">Main Mode에서만 변경 가능</span>
+  - <span style="color:red">Console Mode · MS Mode는 조회만 가능</span>
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-EVT-002
 
-**5  [Mark All As Closed] 버튼**
-- 지금 검색 조건(기간, Type, Module, Level, Status)으로 불러온 목록의 모든 페이지에서 상태값이 Open인 Event 전체를 Closed로 변경하는 기능
+**5  [<span style="color:red">Mark All As Closed</span>] 버튼**
+- <span style="color:red">지금 검색 조건(기간, Type, Module, Level, Status)으로 불러온 목록의 모든 페이지에서 상태값이 Open인 Event 전체를 Closed로 변경하는 기능</span>
 - 클릭 시, Confirm 노출 : Confirm_003
 - 정책 참고 : POL-EVT-002
 
 **6  [Export] 버튼**
-- 클릭 시, 경로 저장 또는 USB 저장 선택하는 Popup 노출 : COMM-5-m(2/4)
-  - 기본 경로 : System Setting의 Export / Import Location
+- 클릭 시, 경로 저장 또는 USB 저장 선택하는 Popup 노출 : <span style="color:red">COMM-5-m(2/4)</span>
+  - <span style="color:red">기본 경로 : System Setting의 Export / Import Location</span>
 - 대상 범위 : 목록에 노출된 전체 리스트
 - 저장 항목 : Detail에서 제공되는 모든 내용
-- 형식 : .csv
+- 형식 : <span style="color:red">.csv</span>
 - 정책 참고 : POL-COM-006
 
 **7  닫기**
-- 클릭 시, Popup 닫힘
+- 클릭 시, <span style="color:red">Popup</span> 닫힘
 
 ## 케이스
 
