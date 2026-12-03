@@ -328,9 +328,9 @@ started: 2026-12-01
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | Pre-Treatment Protocol 최대 개수 (POL-TST-006 규칙 7은 Extraction만, 요청자 답 고객 확인) | TI-STN-03-01 #3 · TI-STN-03-01-01 #1 · LI-STN-03-01 #3 | DS-0027 | O | |
-| Q2 | Sample Type별 Process 최대 개수 (기존 "N개 (수정 필요)", 요청자 답 고객 확인) | TI-STN-03-01-02-01-M #3 · #3-3 | DS-0028 | - (T-IOS만) | |
-| Q3 | 사용 중(Applied)인 Protocol 삭제 가능 여부 (POL-TST-006에 없음) | TI-STN-03-01-01 #2 · TI-STN-03-02-01 #2 | DS-0029 | - (T-IOS만) | |
+| Q1 | Pre-Treatment Protocol 최대 개수 (POL-TST-006 규칙 7은 Extraction만, 요청자 답 고객 확인) | TI-STN-03-01 #3 · TI-STN-03-01-01 #1 · LI-STN-03-01 #3 | DS-0027 | O | 제한 없음 (2026-12-03, 고객 UX 검토 · 검토 질의 3) → C29 |
+| Q2 | Sample Type별 Process 최대 개수 (기존 "N개 (수정 필요)", 요청자 답 고객 확인) | TI-STN-03-01-02-01-M #3 · #3-3 | DS-0028 | - (T-IOS만) | 제한 없음 (2026-12-03, 고객 UX 검토 · 검토 질의 4) → C30 |
+| Q3 | 사용 중(Applied)인 Protocol 삭제 가능 여부 (POL-TST-006에 없음) | TI-STN-03-01-01 #2 · TI-STN-03-02-01 #2 | DS-0029 | - (T-IOS만) | 삭제 불가 · Applied 행 체크박스 비활성화 (2026-12-03, 고객 UX 검토 · 검토 질의 5) → C31 |
 | Q4 | Operation conditions 순서 조정 · 추가 · 삭제 버튼 둘지 (버전 메모 v2.1.14에만 있음, 디스크립션 · 화면에 없음, Confirm_011은 카탈로그 `삭제`) | TI-STN-03-02-02-M #2 | | - (T-IOS만) | 두지 않음 (2026-12-02) — 화면 그대로 |
 | Q5 | 검체별 디폴트 Setting 값 (기존 "검체 배치롤 엑셀 파일 참고", 저장소에 없음) | TI-STN-03-01-02-01-M #3 · #3-3 | | - (T-IOS만) | 개발사에 공유되어 있음 (2026-12-02) — 기존 문구 그대로 |
 | Q6 | Process가 1개만 남았을 때 [Delete] 동작 (기존 최소 1개만 적힘) | TI-STN-03-01-02-01-M #3-4 | | - (T-IOS만) | 비활성 (2026-12-02) → C24 |
@@ -372,6 +372,9 @@ started: 2026-12-01
 | C26 | Operation Conditions Temp.를 모든 Step에서 설정 · 노출 (Plate 4 Step 1 · 6 값 `0`) | Heating Plate(1 · 2 · 3 · 6) Step만 Temp. 설정 · 노출, 나머지 Plate Step은 N/A (Step 1 · 6 `0` → `N/A`), 디스크립션 #2 · Case 2-2에 더함 | | TI-STN-03-02-02-V #3 · M #2 · Case 2-2 · LI-STN-03-02-02 #3 | Q8의 답 | O | O | 맞음 (2026-12-02) |
 | C27 | [Copy] 25개일 때 동작 정의 없음 | Protocol이 25개(최대)일 때 [Copy] 선택 시 Alert 노출 (Alert 코드 · 문구는 Q11) | | TI-STN-03-02 #5-5 | Q9의 답 | - (T-IOS만) | O | 맞음 (2026-12-02) |
 | C28 | [Copy] 25개일 때 Alert 코드 · 문구 없음 | Alert_057 (Warning) 노출: Maximum number of protocols reached. / You can save up to 25 protocols. Delete a protocol and try again. / OK (닫힘, 목록 유지). `alert/alert-catalog.csv`에 새 줄 | | TI-STN-03-02 #5-5 | Q11의 답 | - (T-IOS만) | O | 맞음 (2026-12-03) |
+| C29 | Pre-Treatment Protocol Items 최대 개수 정의 없음 | Items 최대 개수 제한 없음을 디스크립션에 더함 | | TI-STN-03-01 #3 · TI-STN-03-01-01 #1 · LI-STN-03-01 #3 | Q1의 답 (검토 질의 3) | O | O | 맞음 (2026-12-03) |
+| C30 | Process Setting 목록 최대 `N개` | 최대 제한 없음 | | TI-STN-03-01-02-01-M #3 | Q2의 답 (검토 질의 4) | - (T-IOS만) | O | 맞음 (2026-12-03) |
+| C31 | 사용 중(Applied)인 Protocol도 체크박스로 골라 [Delete] 가능 | Applied 행 Checkbox 비활성화 (선택 불가). 사용 중인 Protocol은 삭제할 수 없고, 다른 Protocol을 Apply한 뒤 삭제 | | TI-STN-03-01-01 #2 · TI-STN-03-02-01 #2 (목록 Applied 행 체크박스) | Q3의 답 (검토 질의 5) | - (T-IOS만) | O | 맞음 (2026-12-03) |
 
 ## 검토 질의
 
@@ -379,6 +382,9 @@ started: 2026-12-01
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-02 | 요청자 (R019) | 새 삭제 확인 Confirm_036 제목을 `Would you like to delete?`로 | Confirm_036 (TI-STN-03-01-01 #2 · TI-STN-03-01-02-01-M #3-4 · TI-STN-03-02-01 #2) | 고침 (`alert/alert-catalog.csv` Confirm_036 제목. 화면 MD · 패널은 코드만 적어 바뀌지 않음) | 2026-12-02 |
 | 2 | 2026-12-02 | 요청자 (R019) | C18 ~ C21을 확인할 수 없음 | C18 ~ C21 | 반영 안 함 (3단계에서 확인된 변경이라 Figma 사용자 확인 목록에 두지 않음, 작업 기록 "변경 확인" 표에만 있음 — Workbench 보고에 내용을 다시 보임, Claude) | 2026-12-02 |
+| 3 | 2026-12-03 | 고객 UX 검토 (요청자 하승현 전달, R022) | Q1 답: Pre-Treatment Protocol 최대 개수 제한 없음 | TI-STN-03-01 #3 · TI-STN-03-01-01 #1 · LI-STN-03-01 #3 (DS-0027) | 고침 (C29), DS-0027 결정 | 2026-12-03 |
+| 4 | 2026-12-03 | 고객 UX 검토 (요청자 하승현 전달, R022) | Q2 답: Sample Type별 Process 최대 개수 제한 없음 | TI-STN-03-01-02-01-M #3 (DS-0028) | 고침 (C30), DS-0028 결정 | 2026-12-03 |
+| 5 | 2026-12-03 | 고객 UX 검토 (요청자 하승현 전달, R022) | Q3 답: 사용 중인 Protocol은 삭제 안 됨. 다른 Protocol로 바꿔 Apply한 뒤 삭제. Applied 행은 체크박스 비활성화(선택 불가) | TI-STN-03-01-01 #2 · TI-STN-03-02-01 #2 (DS-0029) | 고침 (C31), DS-0029 결정 (안 가) | 2026-12-03 |
 
 ## 언어셋
 
