@@ -167,3 +167,20 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 | Pick Up Fail | 화면 3 | |
 | Open the door | 화면 3 | |
 | Consumables are low. Please check and refill. | 화면 3 · 케이스 Case 1-1 | |
+| Sample Storage | 디스크립션 1 · 화면 3 | |
+| Consumable Storage | 디스크립션 1 · 화면 3 | |
+| Sample Pre-treatment | 디스크립션 1 · 화면 3 | |
+| High-throughput Extraction | 디스크립션 1 · 화면 3 | |
+| Flexible Extraction | 디스크립션 1 · 화면 3 | |
+| PCR Setup | 디스크립션 1 · 화면 3 | |
+| Universal PCR | 디스크립션 1 · 화면 3 | |
+| Plate Sealing | 디스크립션 1 | |
+| Inbound Trolley | 화면 3 | |
+| Trolley | 화면 3 | |
+| Sample Processing (Upper) | 화면 3 | |
+| Spin Tip Storage | 화면 3 | |
+| Buffer Cartridge Storage | 화면 3 | |
+| 300 μL Tip Storage | 화면 3 | |
+| CFX96 | 화면 3 | |
+| Outbound Trolley | 화면 3 | |
+| MB Tube Storage | 화면 3 | |
