@@ -18,7 +18,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 ---
 # LI-EVT-P Event History
 
-- T/L 차이: L-IOS에만 4 Status Toggle(상태 변경), 5 [Mark all as Closed] 버튼, 6 [Export]의 Import/Export Popup이 있음. 노출 개수 Dropdown 없음(L-IOS 노출 개수 고정). 목록 Module 이름 뒤 번호 `(1)` 있음(Q4)
+- T/L 차이: L-IOS에만 4 Status Toggle(상태 변경), 5 [Mark All As Closed] 버튼, 6 [Export]의 Import/Export Popup이 있음. 노출 개수 Dropdown 없음(L-IOS 노출 개수 고정). 목록 Module 이름 뒤 번호 `(1)` 있음(Q4)
 - 호출하는 화면: [LI-EVT-01-P] Event Detail (목록 행 클릭 → 상세), Confirm_003 (5), COMM-5-m(2/4) Import/Export Popup (6)
 - 호출되는 곳: 상단 Bar Event 아이콘, 각 화면의 Event 아이콘
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
@@ -99,7 +99,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-EVT-002
 
-**5  [Mark all as Closed] 버튼**
+**5  [Mark All As Closed] 버튼**
 - 지금 검색 조건(기간, Type, Module, Level, Status)으로 불러온 목록의 모든 페이지에서 상태값이 Open인 Event 전체를 Closed로 변경하는 기능
 - 클릭 시, Confirm 노출 : Confirm_003
 - 정책 참고 : POL-EVT-002
@@ -129,7 +129,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
-| 5 | Confirm | Confirm_003 | [Mark all as Closed] 버튼 클릭 시 | OK → Confirm이 닫힌 후 목록 새로고침 / Cancel → Confirm 닫힘, 기존 작업 화면 유지 |
+| 5 | Confirm | Confirm_003 | [Mark All As Closed] 버튼 클릭 시 | OK → Confirm이 닫힌 후 목록 새로고침 / Cancel → Confirm 닫힘, 기존 작업 화면 유지 |
 
 ## 화면 예시 글자
 
@@ -146,7 +146,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Event History | 화면 제목 | |
-| Event ID, Code | 화면 1 | |
+| Event ID, code | 화면 1 | |
 | Type | 화면 1 · 화면 3 | |
 | Module | 화면 1 · 화면 3 | |
 | Level | 화면 1 · 화면 3 | |
@@ -164,7 +164,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 | Search | 화면 1 | |
 | Items | 화면 2 | |
 | Export | 화면 6 | |
-| Mark All as Closed | 화면 5 | |
+| Mark All As Closed | 화면 5 | |
 | Code | 화면 3 | |
 | Description | 화면 3 | |
 | Unit | 화면 3 | |

@@ -141,7 +141,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Event History | 화면 제목 | |
-| Event ID, Code | 화면 1 | |
+| Event ID, code | 화면 1 | |
 | Type | 화면 1 · 화면 3 | |
 | Module | 화면 1 · 화면 3 | |
 | Level | 화면 1 · 화면 3 | |
