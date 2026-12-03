@@ -30,7 +30,7 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-315639
 | 흐름 | 프레임 | [Skip] 이동 | [Select] 이동 | 그 밖의 차이 |
 | --- | --- | --- | --- | --- |
 | Load PK/IC Tubes | 주 프레임 365:315639 | PKI-02 | PKI-01 | |
-| Load PCR Reagents | [8073:398051](https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/?node-id=8073-398051) (예전 파일) | ~~LCR-01-02~~ LPR-02 | ~~LCR-01-01~~ LPR-01 | 1 출력에 "No." 추가 (화면에는 No. 열 없음). 예전 문구 그대로: 1 노출 조건 "검체 구성이 완료된 trolley & 'Run start' 전인 경우 노출", 1-1 정의에 "(마지막 [Done] 기준, Trolley 수정 시 갱신)"을 괄호로, 2 Skip에 "(필요 목록·수량 제한 없이 스캔 가능)", 로딩 팝업에 OK 버튼, 취소선 있음 |
+| Load PCR Reagents | [365:325748](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-325748) (작업방 `MS_Prepare Carrier(Load PCR Reagents)` 페이지, 2026-12-03) | LPR-02 | LPR-01 | 이동 대상 외에 주 프레임과 같음 |
 | Load Consumables and Reagents | [365:295031](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-295031) (작업방 `MS_Prepare Carrier(Load consumables and reagents into trolley)` 페이지, 2026-12-03) | LCR-01-02 | LCR-01-01 | 이동 대상 외에 주 프레임과 같음 |
 
 ## 기존 화면
