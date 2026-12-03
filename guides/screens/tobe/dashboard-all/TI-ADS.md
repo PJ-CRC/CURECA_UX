@@ -77,8 +77,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 - 해당 값은 CURECA Instrument Dashboard에 노출되는 Waste Bin/Bottle Status와 동일한 기준으로 제공됨 (상세 내용은 해당 화면 참조)
 
 **9  Instrument Status**
-- <span style="color:red">Instrument Status · Instrument Info를 한 영역으로 묶어 노출 (영역 타이틀 Instrument Status&Info, 타이틀 오른쪽에 단위 (Instrument Unit : ea))</span>
-- <span style="color:red">영역 위쪽 틀 안에 노출</span>
+- <span style="color:red">Instrument Status&Info 영역(Instrument Status · Instrument Info를 한 영역으로 묶음)의 위쪽 테두리 틀 안에 노출</span>
 - <span style="color:red">~~지정된 4개의 상태값만 표시하며, 각 상태값에 해당하는 Module 수를 집계하여 표시~~</span>
 - <span style="color:red">장비 모듈 상태 Ready, Running, Paused, Error 4개만 노출</span>
 - 각 상태값에 해당하는 Module 수를 집계하여 노출
@@ -87,13 +86,16 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 
 **10  Instrument Info**
 - <span style="color:red">Instrument Status&Info 영역 아래쪽에 노출</span>
+- <span style="color:red">영역 타이틀 오른쪽에 단위 (Instrument Unit : ea) 노출</span>
 - 해당 CURECA Instrument에 등록된 Module 중 <span style="color:red">~~사용 여부가 '사용' 상태인~~</span> <span style="color:red">Enabled인</span> Module의 수를 Type별로 집계하여 노출
 - <span style="color:red">집계 값이 0이면 '-' 노출</span>
 - 정책 참고 : POL-EQP-009
 
 **11  [전체화면 보기] 버튼**
-- 클릭 시 콘텐츠 영역이 전체 화면으로 확대되어 노출 <span style="color:red">~~(상세 UI는 하단 이미지 참조)~~</span>
-- 전체 화면 모드에서는 <span style="color:red">~~우측 상단의~~</span> <span style="color:red">우측 하단의</span> [X] 버튼을 통해 기존 화면으로 복귀 가능
+- <span style="color:red">~~클릭 시 콘텐츠 영역이 전체 화면으로 확대되어 노출 (상세 UI는 하단 이미지 참조)~~</span>
+- <span style="color:red">클릭 시 브라우저 전체 화면 모드로 전환, LNB · GNB 없이 콘텐츠 영역(총 Today’s Orders · Instrument 카드)만 화면 전체에 맞춰 노출</span>
+- <span style="color:red">~~전체 화면 모드에서는 우측 상단의 [X] 버튼을 통해 기존 화면으로 복귀 가능~~</span>
+- <span style="color:red">전체 화면에서 우측 하단 [X] 버튼 클릭 시 전체 화면 모드를 끝내고 기존 화면으로 복귀</span>
 - <span style="color:red">공통 UX 참고 : COMM-5-c</span>
 - <span style="color:red">케이스 참고 : TI-ADS/Case > Case 1</span>
 
@@ -106,13 +108,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 ### Case 1. 전체 화면 보기
 
 - 디스크립션 번호 : 11
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 요청자 (2026-12-02, UI 확정 뒤 UX에 반영하지 않은 전체 화면 모습. 요청자가 `Dashboard-all_asis` 페이지에 둔 이미지대로 그림)
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 요청자 (2026-12-02, UI 확정 뒤 UX에 반영하지 않은 전체 화면 모습. 요청자가 `Dashboard-all_asis` 페이지에 둔 이미지대로 그림. 2026-12-03 요청자 검토 질의로 브라우저 전체 화면 모드처럼 1920×1080을 콘텐츠가 채우게 다시 그림)
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
 #### 1-1. [전체화면 보기] 버튼 클릭 시
 
-- 콘텐츠 영역이 전체 화면으로 확대되어 노출
-- (11) 우측 하단 [X] 버튼 클릭 시 기존 화면으로 복귀
+- <span style="color:red">브라우저 전체 화면 모드로 전환, LNB · GNB 없이 콘텐츠 영역(총 Today’s Orders · Instrument 카드)만 화면 전체에 맞춰 노출</span>
+- (11) 우측 하단 [X] 버튼 클릭 시 <span style="color:red">전체 화면 모드를 끝내고</span> 기존 화면으로 복귀
 - 마우스 커서 이동 시 [X] 버튼 페이드인 노출, 움직임이 없으면 페이드아웃 미노출
 
 ## Alert · Confirm · Toast
