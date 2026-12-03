@@ -2,9 +2,9 @@
   "jobId": "J1099",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-03T14:45:14+09:00",
-  "status": "완료",
-  "note": "LCR 화면 정의서 수정과 다른 곳 8건(문서 7 · 프로토타입 1)을 찾았습니다. 문서 · Figma는 고치지 않았습니다.\n\n[찾은 것]\n- 기준데이터 alert-catalog-ms.csv: MS_Confirm_026 뜻이 다름(Waste Bin) · MS_Confirm_027 없음 · MS_Alert_001/020 확인할 점 · 「삭제」 ID를 LCR이 아직 부름 · MS_Confirm_023/Alert_033 문구\n- 기준데이터 toast-catalog-ms.csv: MS_Toast_003 「Skip이면 M 미노출」\n- 기준데이터 ia-screens.csv: LCR-01-01 · 01-03 · 01-04 · CMP-01 화면 이름\n- 기준데이터 언어셋 material-setup.md: LCR-01-03-01 버튼 OK ↔ Remove(확인 필요)\n- 정책서 POL-MAT-007: 규칙 1 · 3 · 7 · 9 · 예외(Alert_020 빠짐, Confirm_026 · 027, 필요 수량 초과 허용)\n- 정책서 POL-MAT-003: Consumable Tray 흐름의 새 Confirm 026 · 027\n- 정책서 POL-MAT-005: 규칙 7 MS_Alert_001 적용 화면\n- 프로토타입 Material Setup: LCR 화면이 Page 12 예전 프레임 그림 (p20261201-m01)\n\n[참고]\n- fileKey가 없어 화면(Figma) 후보는 찾지 않음. 화면 정의서 다른 문서(LI-TSS-PSI · PSI-01 · CMP-01)는 이번 수정에 포함되었거나 LCR 흐름과 맞아 넣지 않음\n- 정책 쪽 차이는 정해지지 않았으면 고르기 전에 논의 대상으로 올려야 함(헌법 4조)",
+  "at": "2026-12-03T16:57:05+09:00",
+  "status": "반영",
+  "note": "수정 요청 7건 등록: J1103, J1104, J1105, J1106, J1107, J1108, J1109",
   "scope": "spec",
   "fileKey": "",
   "items": [
