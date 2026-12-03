@@ -29,7 +29,7 @@ started: 2026-12-03
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 근거 · 분석 시작 (1단계 답 Q1 ~ Q20 받음, 2026-12-03)
+이어서 작업할 곳: 2단계 · 절차 1 ~ 5 끝냄(근거 · 대조 · 질문 대기 Q1 ~ Q5 · 변경 확인 C1 ~ C9 · 용어 목록), 절차 6 질문(요청자 확인 21 · 22)을 보냄. 답을 받으면 절차 6 "답을 받은 뒤"부터 (다시 읽을 곳: `flow/2-evidence.md` 절차 6 · 마침 점검 / 작업 기록 "요청자 확인" 21 · 22)
 
 ## 요청
 
@@ -98,19 +98,19 @@ started: 2026-12-03
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: 통화를 바꾸면 이미 입력한 Cost 값이 환산되는지 · 그대로인지 없음 | TI-STN-01-01 #1 | 2단계 (POL-TST-003), 못 풀면 3단계 질문 대기 | |
-| 2 | 1. 기능 정의가 안 된 요소: 장비 상태가 Not Initialized · Ready가 아닐 때 비활성 범위가 ② ~ ⑦이라 ⑧ Sample Dispensing Options · ⑨ [Save]가 빠짐 | TI-STN-01 #1 · #8 · #9 | 2단계 (POL-TST-001) | |
-| 3 | 1. 기능 정의가 안 된 요소: Comparison Simulation의 Simulation Type이 Order Date 하나뿐인데 선택 요소처럼 그려짐, 고른 날에 검사가 없을 때 무엇을 보여 주는지 없음 | TI-STN-01-03 #1 · #2 · #3 | 2단계 (POL-TST-004), 못 풀면 3단계 질문 대기 | |
-| 4 | 2. Alert · Confirm 보완 필요 지점: 값을 바꾼 뒤 저장하지 않고 다른 메뉴로 나가거나 팝업을 [Close]로 닫을 때 다시 묻는 Confirm이 없음 | TI-STN-01 #9, TI-STN-01-01 #5, TI-STN-01-02 #2 | 2단계 (Alert 카탈로그 · 정책) | |
-| 5 | 4. 요청과 기존 화면이 맞지 않는 곳: Allow Protocol Changes Before Test 디폴트가 디스크립션은 On, 화면은 Off | TI-STN-01 #6-2 (LI-STN-01 화면도 Off) | 2단계 (POL-TST-001 규칙 8) | |
-| 6 | 4. 요청과 기존 화면이 맞지 않는 곳: Setting count 범위 1 ~ 94가 정책과 같은지 | TI-STN-01 #4-2 | 2단계 (POL-TST-003 · POL-TST-004) | |
-| 7 | 5. 대상 화면에서 찾은 고칠 점: Prioritize TAT Reduction 설명이 Policy Setting은 `Minimize turnaround time by prioritizing High-throughput Extraction`, Comparison Simulation은 끝에 `for device allocation.`이 더 있음 | TI-STN-01 · LI-STN-01 #4, TI-STN-01-03 #3 | 3단계 (같은 글로 맞춤, 언어셋 대조는 4단계) | |
-| 8 | 5. 대상 화면에서 찾은 고칠 점: 세부정의 체크박스 해제 Case 표 머리 순서가 `Flexible Extraction | High-throughput Extraction`(본 화면은 High-throughput 먼저), Analyze Breakpoint 안내 `as the number of samples increase` → `increases` (문법) | TI-STN-01-02 세부정의, TI-STN-01-04 · LI-STN-01-04 안내 | 3단계 | |
-| 9 | 5. 대상 화면에서 찾은 고칠 점: MM Tube 수량 단위 `14 ea/rack` → `14 ea/socket` (`glossary/consumables.csv`) | TI-STN-01-01 #3 | 3단계 (반영 대기 TI-STN-01-01-R04 답과 함께) | |
-| 10 | 5. 대상 화면에서 찾은 고칠 점: Reagents 예시 품목이 기준데이터와 다름 — `ASL Standard Tube`는 `glossary/consumables.csv`에 없고 `Prelyser Standard Tube`가 빠짐, 수량 단위 `PBS Tub 100 rxns/rack` · `Saline Tub 100 rxns/rack` · `LB Tub (Prep) 100 rxns/rack` → `/set`, `LB Tub 96 rxns/rack` → `96 rxns/tub` | TI-STN-01-01 세부정의 Reagents 목록 | 3단계 (화면 예시 글자를 기준데이터로) | |
-| 11 | 1. 기능 정의가 안 된 요소: 추출 장치 디폴트(M9600 / STARlet) 표가 asis에서 추출되지 않음 → `glossary/test-items.csv` M9600 · STARlet 칸으로 디폴트를 정하고, High-throughput · Flexible Extraction과 M9600 · STARlet 짝은 기준데이터로 확인 | TI-STN-01-02 세부정의 · #1 | 2단계 (기준데이터) | |
-| 12 | 5. 대상 화면에서 찾은 고칠 점: Analyze Breakpoint 버튼이 T [OK] · L [Close]로 다름 (닫기만 하는 같은 동작) | TI-STN-01-04 #1 · LI-STN-01-04 #2 | 3단계 (Common UX 팝업 버튼) | |
-| 13 | 3. 반영 대기 TI-STN-01-04-R01이 `대기 (확인 필요)` (1단계 답 Q19 반영): Breakpoint 계산 방식 · 그래프 표시 항목 정의 | TI-STN-01-04 #1 · LI-STN-01-04 | 2단계 (POL-TST-004로 안), 못 풀면 3단계 질문 대기 | |
+| 1 | 1. 기능 정의가 안 된 요소: 통화를 바꾸면 이미 입력한 Cost 값이 환산되는지 · 그대로인지 없음 | TI-STN-01-01 #1 | 2단계 (POL-TST-003), 못 풀면 3단계 질문 대기 | Q1 |
+| 2 | 1. 기능 정의가 안 된 요소: 장비 상태가 Not Initialized · Ready가 아닐 때 비활성 범위가 ② ~ ⑦이라 ⑧ Sample Dispensing Options · ⑨ [Save]가 빠짐 | TI-STN-01 #1 · #8 · #9 | 2단계 (POL-TST-001) | C2 · C1 (근거로 풀림: POL-TST-001 규칙 3 기능 버튼 모두) |
+| 3 | 1. 기능 정의가 안 된 요소: Comparison Simulation의 Simulation Type이 Order Date 하나뿐인데 선택 요소처럼 그려짐, 고른 날에 검사가 없을 때 무엇을 보여 주는지 없음 | TI-STN-01-03 #1 · #2 · #3 | 2단계 (POL-TST-004), 못 풀면 3단계 질문 대기 | Q2 (빈 날) · Simulation Type 표시는 3단계로 |
+| 4 | 2. Alert · Confirm 보완 필요 지점: 값을 바꾼 뒤 저장하지 않고 다른 메뉴로 나가거나 팝업을 [Close]로 닫을 때 다시 묻는 Confirm이 없음 | TI-STN-01 #9, TI-STN-01-01 #5, TI-STN-01-02 #2 | 2단계 (Alert 카탈로그 · 정책) | C5 (Confirm_016) · Q3 (팝업 [Close]) |
+| 5 | 4. 요청과 기존 화면이 맞지 않는 곳: Allow Protocol Changes Before Test 디폴트가 디스크립션은 On, 화면은 Off | TI-STN-01 #6-2 (LI-STN-01 화면도 Off) | 2단계 (POL-TST-001 규칙 8) | C3 (근거로 풀림: POL-TST-001 규칙 8 기본 On) |
+| 6 | 4. 요청과 기존 화면이 맞지 않는 곳: Setting count 범위 1 ~ 94가 정책과 같은지 | TI-STN-01 #4-2 | 2단계 (POL-TST-003 · POL-TST-004) | 근거로 풀림 (POL-TST-004 규칙 2: 1~94) |
+| 7 | 5. 대상 화면에서 찾은 고칠 점: Prioritize TAT Reduction 설명이 Policy Setting은 `Minimize turnaround time by prioritizing High-throughput Extraction`, Comparison Simulation은 끝에 `for device allocation.`이 더 있음 | TI-STN-01 · LI-STN-01 #4, TI-STN-01-03 #3 | 3단계 (같은 글로 맞춤, 언어셋 대조는 4단계) | 3단계로 |
+| 8 | 5. 대상 화면에서 찾은 고칠 점: 세부정의 체크박스 해제 Case 표 머리 순서가 `Flexible Extraction | High-throughput Extraction`(본 화면은 High-throughput 먼저), Analyze Breakpoint 안내 `as the number of samples increase` → `increases` (문법) | TI-STN-01-02 세부정의, TI-STN-01-04 · LI-STN-01-04 안내 | 3단계 | 3단계로 |
+| 9 | 5. 대상 화면에서 찾은 고칠 점: MM Tube 수량 단위 `14 ea/rack` → `14 ea/socket` (`glossary/consumables.csv`) | TI-STN-01-01 #3 | 3단계 (반영 대기 TI-STN-01-01-R04 답과 함께) | 근거로 풀림 (`glossary/consumables.csv` 14 ea/socket, 답 Q13) · C9 |
+| 10 | 5. 대상 화면에서 찾은 고칠 점: Reagents 예시 품목이 기준데이터와 다름 — `ASL Standard Tube`는 `glossary/consumables.csv`에 없고 `Prelyser Standard Tube`가 빠짐, 수량 단위 `PBS Tub 100 rxns/rack` · `Saline Tub 100 rxns/rack` · `LB Tub (Prep) 100 rxns/rack` → `/set`, `LB Tub 96 rxns/rack` → `96 rxns/tub` | TI-STN-01-01 세부정의 Reagents 목록 | 3단계 (화면 예시 글자를 기준데이터로) | 3단계로 |
+| 11 | 1. 기능 정의가 안 된 요소: 추출 장치 디폴트(M9600 / STARlet) 표가 asis에서 추출되지 않음 → `glossary/test-items.csv` M9600 · STARlet 칸으로 디폴트를 정하고, High-throughput · Flexible Extraction과 M9600 · STARlet 짝은 기준데이터로 확인 | TI-STN-01-02 세부정의 · #1 | 2단계 (기준데이터) | 근거로 풀림 (`glossary/test-items.csv` M9600 · STARlet 칸, POL-TST-005 정의: High-throughput Extraction = M9600 · Flexible Extraction = STARlet) |
+| 12 | 5. 대상 화면에서 찾은 고칠 점: Analyze Breakpoint 버튼이 T [OK] · L [Close]로 다름 (닫기만 하는 같은 동작) | TI-STN-01-04 #1 · LI-STN-01-04 #2 | 3단계 (Common UX 팝업 버튼) | 3단계로 |
+| 13 | 3. 반영 대기 TI-STN-01-04-R01이 `대기 (확인 필요)` (1단계 답 Q19 반영): Breakpoint 계산 방식 · 그래프 표시 항목 정의 | TI-STN-01-04 #1 · LI-STN-01-04 | 2단계 (POL-TST-004로 안), 못 풀면 3단계 질문 대기 | Q4 |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -298,6 +298,8 @@ started: 2026-12-03
 | 18 | 2026-12-03 | 1단계 · 절차 5 (6) | Policy Setting (TI-STN-01) 패널 Ver · 작성자(지금 Ver 2.0 · BREX): 3단계에서 asis 버전 메모를 보고 맞춤 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-01-R06 | | 바꾸지 않음 (2026-12-03) |
 | 19 | 2026-12-03 | 1단계 · 절차 5 (6) | Analyze Breakpoint (TI-STN-01-04) Breakpoint 계산 방식 · 그래프 표시 항목 정의: 반영(2단계 POL-TST-004로 안, 없으면 3단계 질문 대기) / 이번엔 안 함 | TI-STN-01-04-R01 | | 반영 (2026-12-03) |
 | 20 | 2026-12-03 | 1단계 · 절차 5 (7) | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | 이대로 진행 (2026-12-03) |
+| 21 | 2026-12-03 | 2단계 · 절차 6 (4) | Policy Setting (TI-STN-01 #7 · #8, LI-STN-01 #4 · #5)은 User Type에 따라 화면이 달라짐(Service만 NC/PC Dispensing Order · Sample Dispensing Options 영역이 보임). Admin이 볼 때 화면을 케이스 화면으로 따로 그릴지: 그림 / 그리지 않음 | TI-STN-01 #7 · #8, LI-STN-01 #4 · #5 | | |
+| 22 | 2026-12-03 | 2단계 · 절차 6 (단계 전환) | 2단계를 마치고 3단계(화면 설계)로 넘어갈지 | 요건 1 | | |
 
 ## 이 작업의 논의 대상
 
