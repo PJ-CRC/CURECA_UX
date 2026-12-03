@@ -2,8 +2,8 @@
   "id": "brex-01_R012",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-03T13:03:31+09:00",
+  "status": "보류",
+  "at": "2026-12-03T13:04:26+09:00",
   "createdAt": "2026-12-02T20:06:04+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,40 @@
   "type": "요청",
   "layout": "",
   "text": "dashboard(all) 메뉴 옮겨줘\n\n이전 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-39155&t=IZQQjTvEOD02fTit-1",
-  "note": "4단계 · 검토 질의 6(디스크립션 빨간색을 검정으로) 반영 중\n\n작업 기준: basis 2026-12-03 10:54 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 4단계 · 20261202-서보경-dashboard-all - 검토 질의 6(디스크립션 빨간색 지움)을 반영했습니다\n**[고친 곳]**\n- 디스크립션의 빨간 글을 검정(행의 기본 글색)으로 바꿈 - 글 내용은 그대로 (C29)\n  - Dashboard(All) (TI-ADS) #0 · #9 · #10 · #11 · #12\n  - TI-ADS/Case Case 1-1 설명 글\n  - Edit Display Name Popup (TI-ADS-P) #0 · #1\n- 화면 영역의 빨간 글(GNB Error 개수 · STAT · 0 등 UI 상태색)은 디스크립션이 아니라 그대로 둠\n- 화면 MD(TI-ADS.md · TI-ADS-P.md)의 빨간 표시를 지운 뒤 Figma 패널을 고침. 작업 기록 검토 질의 6, 변경 확인 C29 기입\n\n**[참고]**\n- 작업규칙(케이스 3 「바뀐 글 표시」)과 다르게 한 것이라 같은 주제의 논의 대상 DS-0036(논의 중) 논의 기록에 남겼습니다 (취소선 지움과 합쳐 제안 C 「케이스 3은 바뀐 글 표시를 하지 않음」과 같은 모양)\n- 앞서 물은 Q13 · Q14는 답 대신 질의가 와서 Q15 · Q16으로 다시 묻습니다. 사용자 확인 목록과 검토 질의 1 ~ 6이 모두 풀렸습니다\n\n**[질문 대기]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ15 Dashboard(All) 작업을 최종으로 UX 확정할지\n  - UX 확정\n    업데이트 메모(재설계 후 변경 내역)를 만들고 화면 기준을 적은 뒤 언어셋 정리로 넘어감\n  - 아직\n    고객 UX 검토를 더 기다림\nQ16 UX 확정이면 기계 검사를 한 번 더 할지 (Q15가 아직이면 답하지 않아도 됨)\n  - 검토함\n    지난 기계 검사 뒤로 고친 TI-ADS · TI-ADS/Case · TI-ADS-P(C22 ~ C29)를 다시 검사함\n  - 하지 않음\n    검사 없이 UX 확정을 기입함\n  UI 작업 줄은 앞서 받은 답 「대상 아님」을 쓰고, 케이스 3이라 Ver은 묻지 않습니다\n\n규칙 점검: 다르게 한 것 — 디스크립션 빨간색 지움(요청대로, 작업규칙 케이스 3 「바뀐 글 표시」와 다름 · DS-0036에 남김). 그 밖 4단계 절차 2 순서 지킴\n\n작업 기준: basis 2026-12-03 10:54 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4906:190",
+      "name": "TI-ADS"
+    },
+    {
+      "nodeId": "4908:692",
+      "name": "TI-ADS/Case"
+    },
+    {
+      "nodeId": "4910:692",
+      "name": "TI-ADS-P"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "사용자 확인 목록과 질의가 모두 풀렸습니다. Q15 · Q16을 골라 주세요 (Q15 UX 확정, Q16 기계 검사 한 번 더). 질의가 더 있으면 적어 주세요",
+    "options": [
+      {
+        "label": "Q15: UX 확정 · Q16: 검토함"
+      },
+      {
+        "label": "Q15: UX 확정 · Q16: 하지 않음"
+      },
+      {
+        "label": "Q15: 아직"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-02T20:26:27+09:00",
