@@ -280,11 +280,11 @@ started: 2026-12-02
 | 변경 | TI-ADS 화면 9 · 10 | LID-DAS-008 · LID-EVT-032 (기준 밖: Dashboard TI-DAS · Event History TI-EVT-01-P) | Instrument Status · Instrument Info → Instrument Status&Info (C22) | O | 있음 (LID-DAS-036) |
 | 변경 | TI-ADS 화면 10 ((Instrument Unit : ea)) | LID-EVT-013 (기준 밖: Event History 등 Unit) | Unit → Instrument Unit (C23, 기존 (Unit: ea)) | O | 있음 (LID-DAS-037) |
 | DB 맞춤 (CID 추가) | TI-ADS 화면 10 | LID-EVT-048 · LID-EVT-049 · LID-EVT-050 · LID-EVT-051 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 (Dashboard 메뉴 파일) | 8개 (Module 이름) | DB 그대로 | 있음 |
-| (요청자 확인 21) | TI-ADS 화면 6 Elapsed · Estimated Total 값 | LID-TMG-028 | 화면 7 h 51 m ↔ DB 00h 00m (띄어쓰기 다름, 화면 표기 글자 표에 줄 없음) | | 요청자 확인 21 답 뒤 적음 |
+| 신규 | TI-ADS 화면 6 (Elapsed · Estimated Total 값) | LID-TMG-028 | 00h 00m (C32, 기존 7 h 51 m 표기는 언어셋 DB에 없음 - 요청자 확인 21 「DB 글자로」, 화면 표기 글자 표에 줄 더함) | O | 있음 |
 
 **새로 넣을 줄**: 없음 (모든 줄이 언어셋 DB에 있음)
 
-- 바뀌지 않은 37줄(TI-ADS 33, Module 이름 8개 포함 · TI-ADS-P 4)과 신규 2줄은 화면 MD 표에 Language ID를 채움, 변경 2줄은 5단계에서 채움. C2(CURECA 이름 표기)는 장비 이름 · 값이라 화면 표기 글자 표에 없음
+- 바뀌지 않은 37줄(TI-ADS 33, Module 이름 8개 포함 · TI-ADS-P 4)과 신규 3줄(LID-TMG-028은 요청자 확인 21 답 뒤 더함)은 화면 MD 표에 Language ID를 채움, 변경 2줄은 5단계에서 채움. C2(CURECA 이름 표기)는 장비 이름 · 값이라 화면 표기 글자 표에 없음
 - UI팀에 넘길 것: 만들지 않음 (요건 1이 케이스 3이고 UI 작업 줄 「대상 아님」, 절차 4 순서 5)
 
 ## 요청자 확인
