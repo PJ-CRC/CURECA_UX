@@ -141,6 +141,109 @@ started: 2026-12-03
 
 ## 근거
 
+- 요건 1 읽는 강도: 케이스 3 (다시 그리기), 경로 분기 기준 8 그대로 (2026-12-03, 정책 찾는 길 ① ~ ⑤로 읽음. 더 무거운 기준으로 바뀐 것 없음)
+- 고칠 화면에 `basis` 없음(To-Be 화면 MD가 빈 틀) → basis 뒤 바뀐 정책 확인은 하지 않음
+- 걸린 논의 대상: DS-0024 (종료, POL-TST-001 규칙 8을 Policy Setting · Run Preparation Step 2로 고침 — 정책서에 반영됨), DS-0026 (종료, Not Initialized일 때 [Run] · [Quick Start]만 비활성 — POL-TST-001 규칙 3과 부딪히지 않음), DS-0001 (종료, L-IOS Client Mode 표). `논의 중` · `보류` 없음
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-TST-001 Policy Setting 공통 | ① 정책 `cids`에 8개 화면 모두 있음 | O | Policy Setting (TI-STN-01 · LI-STN-01) 배너 · 기능 버튼 · #5 · #6-2 · #7 · #8 · [Save], Cost Setting 노출 | 규칙 1 "Policy Setting은 T-IOS에서만 설정·변경함. L-IOS는 같은 항목을 조회만 함." / 규칙 2 "Cost Setting은 T-IOS에만 보임." / 규칙 3 "장비 통합 상태가 Not Initialized 또는 Ready일 때만 Policy Setting의 기능 버튼이 활성화됨. 그 밖의 상태에서는 화면 위 안내 배너를 보여 주고 기능 버튼을 비활성화함." / 규칙 4 "User Type이 Service일 때만 NC/PC Dispensing Order와 Sample Dispensing Options 영역을 보여 줌. Admin은 그 두 영역을 뺀 모든 항목을 봄" / 규칙 5 "NC/PC Dispensing Order 기본값은 NC-PC, Sample Dispensing Options 기본값은 96-DWP" / 규칙 6 "바꾼 값은 [Save]를 눌러 Confirm_010을 거쳐 저장함." / 규칙 7 "PCR Protocol … Cyclic-CMTA(High-Purity Magnetic Bead Extraction)와 End Point-CMTA(Target-Specific Magnetic Bead Extraction) 중에서 고르며, 기본값은 Cyclic-CMTA" / 규칙 8 "Allow Protocol Changes Before Test(기본 On) … Off이면 Protocol Setting에서 Apply한 Protocol을 그대로 쓰고 그 단계(Run Preparation Step 2)를 건너뜀" |
+| 1 | 정책 | POL-TST-002 Test Cut-off Time | ① `cids`에 TI-STN-01 · LI-STN-01 | O | Policy Setting #6-1 Test Cut-off Time | 규칙 1 "기본값은 06:00이며 Policy Setting > General Setting에서 바꿈." / 규칙 2 "Test Cut-off Time이 되면 전날 오더 집계를 마감하고, Dashboard의 Today's Orders를 새 주기로 바꿈." (입력 범위는 정책에 없음 → 답 Q6대로 기존 세부정의의 시 · 분 범위를 풀어 씀) |
+| 1 | 정책 | POL-TST-003 Cost Setting | ① `cids`에 TI-STN-01 · TI-STN-01-01 · TI-STN-01-03 · TI-STN-01-04 | O | Cost Setting (TI-STN-01-01) #1 ~ #5 · Reagents 탭, Policy Setting #4-3 | 규칙 1 "통화는 KRW, USD, EUR, GBP 중 하나이며 기본값은 USD임. 통화를 바꾸면 모든 단가 표시에 반영함." / 규칙 2 "품목마다 Usage를 켜야 단가를 입력할 수 있음. 단가는 0 이상의 숫자이며 소수점을 허용함." / 규칙 3 "Usage를 켠 품목이 1개 이상이고 단가가 비어 있지 않을 때 [Apply]로 저장함." / 규칙 4 "입력한 단가는 Analyze Breakpoint, Comparison Simulation, Statistical Analysis의 Test Cost 계산에 씀." / 규칙 5 "Cost Setting을 하지 않은 상태에서 Analyze Breakpoint를 누르면 Alert_046을 보여 줌." |
+| 1 | 정책 | POL-TST-004 추출 장치 할당 정책 | ① `cids`에 TI-STN-01 · LI-STN-01 · TI-STN-01-03 · TI-STN-01-04 · LI-STN-01-04 | O | Policy Setting #4 · #4-2, Comparison Simulation (TI-STN-01-03), Analyze Breakpoint (TI-STN-01-04 · LI-STN-01-04) | 정의: Prioritize Cost Reduction "Sample 수가 입력한 기준(Setting count) 이상이면 High-throughput Extraction, 미만이면 Flexible Extraction을 먼저 씀", Prioritize TAT Reduction "High-throughput Extraction을 먼저 써서 TAT를 줄임" / 규칙 1 "기본값은 Prioritize Cost Reduction" / 규칙 2 "Setting count는 1~94 사이 정수이며, 1보다 작게 넣으면 1, 94보다 크게 넣으면 94로 바꿈." / 규칙 3 "Analyze Breakpoint는 Cost Setting의 단가로 계산한 최적 Sample 수(Breakpoint)를 보여 줌." / 규칙 4 "Comparison Simulation은 오늘부터 최대 3개월 전까지의 날짜 하나를 골라, 그날 진행한 검사로 두 정책의 Total Cost와 Total TAT를 비교해 보여 줌. 오늘을 고르면 조회한 시점까지의 검사로 계산함." / 예외 "Breakpoint 계산 방식은 화면에 정의가 없음" → Q4 |
+| 1 | 정책 | POL-TST-005 Extraction Module Usage Setting | ① `cids`에 TI-STN-01 · TI-STN-01-02 · LI-STN-01-02 | O | Extraction Module Usage Setting (TI-STN-01-02 · LI-STN-01-02) | 정의 "High-throughput Extraction(M9600)과 Flexible Extraction(STARlet)", "검사 항목 목록과 기본값은 `glossary/test-items.csv`의 M9600·STARlet 칸이 기준" / 규칙 1 "Assay Pack에 있는 모든 검사 항목을 보여 줌." / 규칙 3 "검사 항목마다 최소 1개의 추출 Module은 사용으로 둬야 함. 마지막 하나를 끄려고 하면 끄지 않고 안내 배너를 보여 줌." / 규칙 4 "T-IOS에서만 바꾸며, L-IOS는 조회만 함." |
+| 1 | 정책 | POL-TST-010 검사 항목과 조합 검사 | ① `cids`에 TI-STN-01-02 | O | Extraction Module Usage Setting · Comparison Simulation 검사 항목 예시 | 규칙 1 "화면설계서의 예시 값도 이 실제 값(`glossary/test-items.csv` …)을 씀." / 규칙 5 "검사 항목별 추출 장치 사용 가능 여부는 POL-TST-005를 따름." |
+| 1 | 정책 | POL-ACC-001 User Type과 권한 | ④ POL-TST-001 규칙 4가 가리킴 | O | Policy Setting #7 · #8 (TI-STN-01 · LI-STN-01) | 규칙 5 "User Type이 Service일 때만 쓸 수 있는 기능: … Policy Setting의 NC/PC Dispensing Order·Sample Dispensing Options 영역" |
+| 1 | 기준 자료 | `policy/permission-matrix.csv` Setting > Policy Setting 줄 | ④ POL-TST-001 · POL-ACC-001 `data`, 0번 User Type 확인 | O | 8개 화면 0번 User Type | All: Service O · Admin O · User X (T-IOS에서 설정·변경 / L-IOS는 View) / NC/PC Dispensing Order 영역 · Sample Dispensing Options 영역: Service만 / Cost Setting: Service O · Admin O · User X, T-IOS만. asis `user_type` [Service, Admin]과 같음 |
+| 1 | 기준 자료 | `policy/client-mode-matrix.csv` Setting > Policy Setting 줄 | ④ POL-ACC-001 `data`, 0번 L-IOS Client Mode 확인 (L-IOS 화면만) | O | LI-STN-01 · LI-STN-01-02 · LI-STN-01-04 0번 | All: Main Mode O · Console Mode O · MS Mode O. asis `client_mode`와 같음 |
+| 1 | 기준 자료 | `glossary/test-items.csv` | ④ POL-TST-005 · POL-TST-010 `data` | O | Extraction Module Usage Setting 목록 · 기본 체크, Comparison Simulation 검사 항목 | 검사 항목 30개 UI 표기 순서대로. M9600(High-throughput Extraction) X인 항목: PB · Allplex HPV28 · Allplex HPV HR · Anyplex II HPV HR · STI-12 · STI-EA · GU · VS · CGMT · BV plus · STI-EAQ · STI-7e (STARlet은 30개 모두 O) |
+| 1 | 기준 자료 | `glossary/consumables.csv` | ③ 반영 대기 TI-STN-01-01-R04 · 답 Q13 | O | Cost Setting Consumables · Reagents 예시 | Consumable 9개: Wide Bore Tip 96 ea/rack · 1000 μL Tip 96 ea/rack · 300 μL Tip 96 ea/rack · Empty Standard Tube 48 ea/rack · MM Tube 14 ea/socket · PCR Plate 1 ea · Sealing Film 기본값 100 ea · 96-DWP 1 ea · Stool Swab 24 ea/rack. Reagent(전처리) PBS · Saline · Prelyser Standard Tube 48 rxns/rack, PBS · Saline · LB Tub (Prep) 100 rxns/set, STARMag M96 Kit 96 rxns/DWP, STARMag Universal Cartridge Kit LB Tub 96 rxns/tub |
+| 1 | 기준 자료 | `glossary/glossary.md` 표기 규칙 | ③ 반영 대기 TI-STN-01-01-R01 · R02 | O | Cost Setting Quantity · Tip 이름 | "Consumable 수량: `{수량} ea ({n} {단위})`. 낱개 입고는 `{수량} ea`" / "Reagent 수량: `{quantity} {baseUnit} ({n} {packagingUnit})`" / "μL이 들어간 모든 이름은 숫자와 μL 사이를 띄어 씀" / "단위는 1개면 단수, 2개 이상이면 뒤에 s" |
+| 1 | 기준 자료 | `glossary/status-values.csv` 장비 통합 상태 | ③ 반영 대기 TI-STN-01-R01 | O | Policy Setting #1 배너 · 비활성 조건 | 장비 통합 상태 UI 표기: Not Initialized · Initializing · Ready · Running · Partial Running · Stopping · Paused · Error |
+| 1 | Alert | `alert/alert-catalog.csv` Alert_046 | 디스크립션 #4-3에 나옴 | O | Policy Setting (TI-STN-01) #4-3 | Alert · Error. "Cost setting is required to analyze the breakpoint." / "Enter the prices of consumables and reagents in [Cost setting]." / OK 선택 시 → 닫힘, 데이터 반영 없음. 사용 화면 TI-STN-01 |
+| 1 | Alert | `alert/alert-catalog.csv` Confirm_010 · Alert_017 | 디스크립션 #9 · TI-STN-01-01 #5 · TI-STN-01-02 #2에 나옴 | O | Policy Setting [Save], Cost Setting · Extraction Module Usage Setting [Apply] | Confirm_010 Confirm · Progress "Would you like to save?" OK · Close, "OK 선택 시 → 데이터 저장 & Alert_017 노출 / Close 선택 시 → 해당 Alert 닫힘" (사용 화면에 TI-STN-01 · TI-STN-01-01 · TI-STN-01-02 있음). Alert_017 Done "The save is complete." OK — 사용 화면에 이 세 화면이 없음 → 5단계에서 카탈로그 사용 화면에 더함 |
+| 1 | Alert | `alert/alert-catalog.csv` Confirm_016 | 뒤 단계용 확인 항목 4 (저장하지 않고 나갈 때) | O | Policy Setting (TI-STN-01) 메뉴 이탈 | Confirm_016 "수정한 내역을 저장하지 않고 메뉴를 이탈할 경우" "Leave without saving?" (사용 화면 LI-STN-02 · TI-STN-02 · TI-STN-04-01-T · TI-STN-04-02-T 등 같은 Setting 메뉴) → C5 |
+| 1 | Alert | `alert/toast-catalog.csv` | 디스크립션에 Toast 없음 | - | | (Policy Setting은 Confirm_010 → Alert_017. System Setting의 Toast_003은 다른 화면) |
+| 1 | 장비 | `policy/modules/ht-extraction.md` · `flexible-extraction.md` | ⑤ 화면에 High-throughput Extraction · Flexible Extraction이 나옴 | O | Extraction Module Usage Setting 머리, Analyze Breakpoint 범례, Policy Setting #4 | High-throughput Extraction = M9600 (96-DWP 단위, Sample이 많을 때), Flexible Extraction = STARlet (Cartridge 방식, Sample이 적을 때). 관련 정책 POL-TST-004 · 005 |
+| 1 | 논의 대상 | DS-0024 | ③ POL-TST-001 규칙 8 | O | Policy Setting #6-2 안내 글 | 종료. Check Test Protocol 단계는 Run Preparation Step 2, 설정 위치는 Policy Setting (→ C4) |
+| 1 | 논의 대상 | DS-0026 · DS-0001 | POL-TST-001 규칙 3 · client-mode 표 | - | | (종료. 규칙 3 · 화면과 부딪히지 않음) |
+| 1 | Common UX | COMM-5-m Popup Type 1 · 3 | 정책 · 기준데이터가 없는 팝업 닫기 동작 | O | Cost Setting · Extraction Module Usage Setting [Close], Comparison Simulation · Analyze Breakpoint 버튼 | Basic Popup "케이스 1 단순 정보 전달: 우측 상단 X + 하단 닫기 1개(Filled)" / "케이스 2 입력 · 선택 후 저장: 하단 취소(Outlined) + 저장(Filled)" / Confirm "결과 안내가 필요할 경우 OK 선택 후 Alert 노출" |
+| 1 | Common UX | COMM-5-w Validation Check | 정책에 없는 입력 검사 (Cost · Setting count · Test Cut-off Time) | - | | (입력 범위는 정책 · 답 Q6로 정해짐. Error 상태 표시는 3단계 컴포넌트 몫) |
+| 1 | Common UX | COMM-5-c Button | [Save] 활성 조건 | - | | (Button Type 정의에 활성 조건이 없음) |
+| 1 | Common UX | COMM-5-d Calendar | Comparison Simulation #1-1 | - | | (날짜 범위는 POL-TST-004 규칙 4. Common UX Date Calendar는 기간 선택만 있어 단일 날짜 컴포넌트는 3단계에서 고름) |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 없는 것 (정책 / 기준데이터) | Common UX Type (COMM 번호 / 없음) | 2단계 처리 (C 번호 · Q 번호 / 3단계 요소 결정으로) |
+| --- | --- | --- | --- |
+| Policy Setting (TI-STN-01) #9 [Save] 활성 조건 | 정책 (규칙 6은 저장 경로만) | 없음 (COMM-5-c에 활성 조건 없음) | 3단계 요소 결정으로 |
+| Policy Setting (TI-STN-01) 저장하지 않고 다른 메뉴로 나감 | 정책 (Alert 카탈로그에는 Confirm_016 있음) | 없음 | C5 |
+| Cost Setting (TI-STN-01-01) · Extraction Module Usage Setting (TI-STN-01-02) 값을 바꾼 뒤 [Close] | 정책 · Alert 카탈로그 (팝업 닫기용 Confirm 없음) | COMM-5-m Type 1 | Q3 |
+| Cost Setting (TI-STN-01-01) #2 Consumables / Reagents 탭 | 정책 | COMM-5-s Tab | 3단계 요소 결정으로 |
+| Comparison Simulation (TI-STN-01-03) #1 Simulation Type 표시 | 정책 (Order Date 하나뿐) | 없음 | 3단계 요소 결정으로 |
+| Comparison Simulation (TI-STN-01-03) 고른 날에 진행한 검사가 없을 때 | 정책 | 없음 | Q2 |
+| Analyze Breakpoint (TI-STN-01-04 · LI-STN-01-04) 그래프 계산 방식 · 표시 항목 | 정책 (POL-TST-004 예외) | 없음 | Q4 |
+| Policy Setting (LI-STN-01) #3 Analyze Breakpoint, Cost Setting을 하지 않았을 때 | 정책 · Alert 카탈로그 (Alert_046 사용 화면은 TI-STN-01만) | 없음 | Q5 |
+| Extraction Module Usage Setting (TI-STN-01-02) #1-1 Alert 배너 문구 ID | Alert 카탈로그 (배너 줄이 없음) | 없음 | 3단계 요소 결정으로 (문구는 기존 화면 글자) |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| Policy Setting (TI-STN-01) #1 배너 노출 "디폴트 : 항상 노출" | 기존 화면이 정책과 다름 | POL-TST-001 규칙 3 (그 밖의 상태에서 배너) | C1 |
+| Policy Setting (TI-STN-01) #1 비활성 범위 ② ~ ⑦ (⑧ · ⑨ 빠짐) | 기존 화면이 정책과 다름 | POL-TST-001 규칙 3 (기능 버튼 모두) | C2 |
+| Policy Setting (TI-STN-01) #1 "장비 상태" | 정책에 있음 | POL-TST-001 규칙 3, 반영 대기 TI-STN-01-R01 (답 Q5) | 3단계 디스크립션에 POL-TST-001 |
+| Policy Setting (TI-STN-01 · LI-STN-01) #6-2 기본값: 디스크립션 On · 화면 Off | 기존 화면이 정책과 다름 | POL-TST-001 규칙 8 (기본 On) | C3 |
+| Policy Setting (TI-STN-01 · LI-STN-01) #6-2 안내 글 'Run Preparation Step. 4' | 기존 화면이 정책과 다름 | POL-TST-001 규칙 8 (Run Preparation Step 2), DS-0024 | C4 |
+| Policy Setting (TI-STN-01) 저장하지 않고 메뉴 이탈 | 기존 화면이 정책과 다름 (Alert 카탈로그) | Confirm_016 (같은 Setting 메뉴 System Setting · LIS Setting) | C5 |
+| Policy Setting (TI-STN-01) #4-2 Setting count 1 ~ 94 | 정책에 있음 | POL-TST-004 규칙 2 | 3단계 디스크립션에 POL-TST-004 |
+| Policy Setting (TI-STN-01) #4-3 Cost Setting 미설정 → Alert_046 | 정책에 있음 | POL-TST-003 규칙 5, Alert_046 | 3단계 그대로 |
+| Policy Setting (TI-STN-01) #5 · #7 · #8 · #9 | 정책에 있음 | POL-TST-001 규칙 4 ~ 7, POL-ACC-001 규칙 5, Confirm_010 | 3단계 디스크립션에 정책 ID |
+| Policy Setting (TI-STN-01) #6-1 Test Cut-off Time 기본값 · 입력 범위 | 정책에 있음 (기본값) · 입력 범위는 답 Q6 | POL-TST-002 규칙 1 | 3단계 디스크립션에 POL-TST-002 |
+| Cost Setting (TI-STN-01-01) #1 통화를 바꿀 때 입력한 Cost 값 | 정책에 없음 (환산 여부) | POL-TST-003 규칙 1 ("모든 단가 표시에 반영"만) | Q1 |
+| Cost Setting (TI-STN-01-01) #4 · #5 Usage · Cost · [Apply] | 정책에 있음 | POL-TST-003 규칙 2 · 3 | 3단계 디스크립션에 POL-TST-003 |
+| Cost Setting (TI-STN-01-01) Tip 이름 · Quantity 표기 · MM Tube | 기존 화면이 정책과 다름 (기준데이터) | `glossary/glossary.md` 표기 규칙, `glossary/consumables.csv`, 반영 대기 R01 · R02 · R04 | C8 · C9 |
+| Extraction Module Usage Setting (TI-STN-01-02) 기본 체크 (asis 표 추출 빠짐) | 정책에 있음 | POL-TST-005 정의 · 규칙 2, `glossary/test-items.csv` M9600 · STARlet 칸 | 3단계 그 칸대로 |
+| Extraction Module Usage Setting (TI-STN-01-02) #1 마지막 체크 해제 | 정책에 있음 | POL-TST-005 규칙 3 | 3단계 디스크립션에 POL-TST-005 |
+| Extraction Module Usage Setting (LI-STN-01-02) 검사 항목 `RP1A` · `Allplex_HPV28` | 기존 화면이 정책과 다름 (기준데이터) | `glossary/test-items.csv`, 반영 대기 LI-STN-01-02-R01 (답 Q14) | C6 |
+| Comparison Simulation (TI-STN-01-03) 날짜 범위 · 계산 | 정책에 있음 | POL-TST-004 규칙 4 | 3단계 디스크립션에 POL-TST-004 |
+| Comparison Simulation (TI-STN-01-03) 검사 항목 `RB` · `HPV28` | 기존 화면이 정책과 다름 (기준데이터) | `glossary/test-items.csv`, 반영 대기 TI-STN-01-03-R01 (답 Q15) | C7 |
+| Comparison Simulation (TI-STN-01-03) 빈 날 | 정책에 없음 | POL-TST-004 규칙 4 | Q2 |
+| Analyze Breakpoint (TI-STN-01-04 · LI-STN-01-04) 계산 방식 · 표시 항목 | 정책에 없음 | POL-TST-004 규칙 3 · 예외, 반영 대기 TI-STN-01-04-R01 (답 Q19) | Q4 |
+| 8개 화면 0번 User Type · L-IOS Client Mode | 정책에 있음 (asis 값과 같음) | `policy/permission-matrix.csv`, `policy/client-mode-matrix.csv` | 3단계 0번 그대로 |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 없음 | | | | | |
+
+- 정책을 바꾸거나 더할 곳 없음. Breakpoint 계산 방식(Q4) · 통화 환산(Q1) · 빈 날(Q2)은 화면에서 물을 것이라 질문 대기로 둠. 답이 정책을 바꾸면 4단계에서 논의 대상으로 올림
+- 기준 자료 고칠 것 (5단계): Alert 카탈로그 Alert_017 사용 화면에 TI-STN-01 · TI-STN-01-01 · TI-STN-01-02 더함, Confirm_016 사용 화면에 TI-STN-01 더함 (C5 답이 맞음이면)
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| Service 계정으로 로그인 시 · 그 외 계정 | User Type이 Service일 때 · 그 밖의 User Type | TI-STN-01 #7 · #8, LI-STN-01 #4 · #5 | | 2단계 |
+| 장비 상태 | 장비 통합 상태 | TI-STN-01 #1 | | 2단계 |
+| 핵산 추출 장비 · 추출 장비 | 추출 Module (High-throughput Extraction · Flexible Extraction) | TI-STN-01-02 세부정의 (디폴트 Setting 정의 · 체크박스 해제 Case 제목) | | 2단계 |
+| 핵산 추출 | Nucleic Acid Extraction | TI-STN-01-02 세부정의 | | 2단계 |
+| 시약 · 전처리, 추출, PCR 시약 | Reagent · Sample Preparation, Nucleic Acid Extraction, PCR Reagent | TI-STN-01-01 세부정의 #1, TI-STN-01-02 세부정의 | | 2단계 |
+| 변경 이벤트 | 값 변경 (Event는 장비 Event를 뜻해 쓰지 않음) | TI-STN-01 #9, TI-STN-01-02 #2 | | 2단계 |
+| 팝업 | Popup | TI-STN-01 #2 · #3 · #4-1 · #4-3, TI-STN-01-01 #5 · 세부정의 #3, TI-STN-01-02 #1 · #2, TI-STN-01-03 #4, TI-STN-01-04 #1, LI-STN-01 #2 · #3, LI-STN-01-02 #2, LI-STN-01-04 #2 | | 2단계 |
+| 디폴트 · 기본값 | Default | TI-STN-01 #1 · #4 · #5 · #6-1 · #6-2 · #7 · #8 · #9, TI-STN-01-01 #1 · #2 · #4 · 세부정의 #2, TI-STN-01-02 #1 · #2 · 세부정의, TI-STN-01-03 #1, LI-STN-01 #4 · #5 | | 2단계 |
+| 체크박스 | Checkbox | TI-STN-01-02 #1 · 세부정의, LI-STN-01-02 | | 2단계 |
+| 얼럿 배너 | Alert 배너 | TI-STN-01-02 #1 (1-1) | | 2단계 |
+| 공통 UX | Common UX | TI-STN-01-03 #1-1 | | 2단계 |
+| 300 ㎕ Tip · 1,000 ㎕ Tip | 300 μL Tip · 1000 μL Tip | TI-STN-01-01 #3 화면 글자 | | 2단계 |
+| RP1A · Allplex_HPV28 | RP1 · Allplex HPV28 | LI-STN-01-02 화면 글자, TI-STN-01-02 세부정의 | | 2단계 |
+| RB · HPV28 | PB · Allplex HPV28 | TI-STN-01-03 #2 화면 글자 | | 2단계 |
+| Device Usage Setting | Extraction Module Usage Setting | TI-STN-01-02 패널 화면 이름 · path | | 2단계 |
+| TIOS · LIOS | T-IOS · L-IOS | 8개 화면 LNB 머리 (Navigation/LNB 컴포넌트 글자라 3단계에서 고치지 않음) | | 2단계 |
+
 ## 설계
 
 ## 질문 대기
