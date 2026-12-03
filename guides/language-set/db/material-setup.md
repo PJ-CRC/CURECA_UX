@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 419개, 사용 390개 · 삭제 29개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). LI-TSS-RGE-02 툴팁 반영 (2026-12-03, J1119). 행 420개, 사용 390개 · 삭제 30개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -415,6 +415,7 @@
 | LID-MAS-472 |  | 사용 | AI 번역 | L | txt | Not Used |  | Nicht verwendet | Não utilizado | No usado | Non utilizzato | Non utilisé |  | Standard Tube 상태값 | Material Setup | LI-TSS-RGE-02 |
 | LID-MAS-473 |  | 사용 | AI 번역 | L | txt | Remaining PK/IC Tubes are available for use. |  | Die verbleibenden PK/IC Tubes können verwendet werden. | Os PK/IC Tubes restantes estão disponíveis para utilização. | Los PK/IC Tubes restantes están disponibles para su uso. | I PK/IC Tube rimanenti sono disponibili per l'uso. | Les PK/IC Tubes restants sont disponibles. |  | 가이드 텍스트 | Material Setup | LI-TSS-RGE-02 |
 | LID-MAS-474 |  | 사용 | AI 번역 | L | txt | * Note: Select a usable reagent to view remaining rxns count. |  | * Hinweis: Wählen Sie ein verwendbares Reagenz aus, um die Anzahl verbleibender Rxns anzuzeigen. | * Nota: Selecione um reagente utilizável para ver o número de rxns restantes. | * Nota: Seleccione un reactivo utilizable para ver el número de rxns restantes. | * Nota: seleziona un reagente utilizzabile per visualizzare il numero di rxns rimanenti. | * Remarque : sélectionnez un réactif utilisable pour afficher le nombre de rxns restantes. |  | PK/IC Tube 안내 노트 | Material Setup | LI-TSS-RGE-02 |
+| LID-IVT-142 | ref | 사용 | AI 번역 | L | txt | {n} rxns |  | - | - | - | - | - |  | PK/IC remaining 툴팁 (수량 · 단위 미번역) | Material Setup | LI-TSS-RGE-02 |
 | LID-MAS-475 |  | 사용 | AI 번역 | L | txt | Reload an available PK/IC Tube. |  | Ein verfügbares PK/IC Tube erneut laden. | Recarregue um PK/IC Tube disponível. | Vuelva a cargar un PK/IC Tube disponible. | Ricarica un PK/IC Tube disponibile. | Rechargez un PK/IC Tube disponible. |  | 가이드 텍스트 | Material Setup | LI-TSS-RGE-02 |
 | LID-MAS-476 |  | 사용 | AI 번역 | L | txt | Remaining Standard Tubes are available for use. |  | Die verbleibenden Standard Tubes können verwendet werden. | Os Standard Tubes restantes estão disponíveis para utilização. | Los Standard Tubes restantes están disponibles para su uso. | Gli Standard Tube rimanenti sono disponibili per l'uso. | Les Standard Tubes restants sont disponibles. |  | 가이드 텍스트 | Material Setup | LI-TSS-RGE-02 |
 | LID-MAS-477 |  | 사용 | AI 번역 | L | txt | Reload an available Standard Tube. |  | Ein verfügbares Standard Tube erneut laden. | Recarregue um Standard Tube disponível. | Vuelva a cargar un Standard Tube disponible. | Ricarica uno Standard Tube disponibile. | Rechargez un Standard Tube disponible. |  | 가이드 텍스트 | Material Setup | LI-TSS-RGE-02 |
