@@ -320,6 +320,9 @@ started: 2026-12-01
 - TI-STN-03-02-02-M Case 1-2 조각의 번호 표시 1 · 2 · 3은 원본 조각에 있던 그대로 옮김(케이스 안 ① · ② · ③ 정의를 가리킴)
 - L-IOS LNB(`Navigation/LNB` 열린 메뉴 = Setting) 하위 메뉴에 Protocol Setting이 없고 `Sub menu`가 선택돼 있음 (IA L-IOS Setting Lv.2에는 Protocol Setting 있음). 공통 3-2대로면 Common UX 변형을 고쳐야 하나 Common UX 페이지는 이 요청에서 보기 전용이라 고치지 않음 → 요청자 확인 21
 - 기계 검사에서 고친 것 (2026-12-02): TI-STN-03-02-02-M Plate 이름 글 상자(폭 14 ~ 31, 줄바꿈)를 글에 맞춤 · Plate 5 Name `N/A` → `Not Used`(화면 예시 글자 1) · Action Dropdown 110 → 120(`Not Used` 말줄임), Operation Conditions 1 · 2열 글 칸을 Table/Cell로(행 68 → 48), TI/LI-STN-03-01-02 기획 프레임 높이 1026 → 1031(LNB 1031), 섹션 TI-STN-03-01-02-01-V · LI-STN-03-01-02-01 높이 1280(아래 여백 100), L-IOS 줄을 T-IOS 가장 긴 섹션 아래 2000px로 옮김, 메뉴 보드 · 차수 보드 높이 11369, TI-STN-03-02-02-M/Case 번호 3을 「Action」 글 왼쪽으로
+- 4단계 절차 1 반영 (2026-12-03, R018): 화면 MD는 앞 세션에서 고쳐져 있었음(C24 ~ C27). Figma 사용자 확인 라벨 · 목록은 Q1 · Q2 · Q3 · Q11만 남아 있음(확인). 더 고친 것: TI-STN-03-02-02-M Case 2-2 필드 정의 표 · 글의 Temp. 줄에 C26 빨간 글 `(Plate 1 ~ 3, Plate 6 Step만. 나머지 Plate Step은 N/A)` 더함, TI-STN-03-02-02-M Step 1 · 6 Temp. 입력칸 → `N/A` Table/Cell(C26), 화면 MD TI-STN-03-02-02-V · LI-STN-03-02-02 화면 예시 글자 1의 「오른쪽 위에도 같은 값」 정리(원본에서 가려진 둘째 정보 줄은 그리지 않음)
+- 기계 검사에서 고친 것 (2026-12-03): 패널이 길어진 TI-STN-03-01-02-01-M 기획 프레임 1158 → 1170 · TI-STN-03-02 1434 → 1446(Case 프레임 · 섹션 높이 함께 +12, L-IOS 줄 +12, 메뉴 · 차수 보드 11381), TI-STN-03-02-02-V · M · LI-STN-03-02-02 · M/Case의 Plate 이름 · N/A 글 상자를 칸 폭에 맞춤, 상위 Protocol 정보 날짜 · Case 표 Title 인스턴스를 칸 폭(FILL)으로
+- Common UX `Table/Cell`의 `Align=Center` · `Align=Right` 변형 6개(4916:13623 ~ 4916:13633)는 글이 Text 속성에 연결돼 있지 않아 화면에 「Text」로 보임 → TI-STN-03-02-02-V · LI-STN-03-02-02 Operation Conditions 표 칸 96개의 글을 속성 값으로 직접 맞춤(2026-12-03). Common UX 페이지는 이 요청에서 보기 전용이라 컴포넌트는 고치지 않음 — Common UX 담당 확인 필요(요청자 확인 22)
 
 ## 질문 대기
 
