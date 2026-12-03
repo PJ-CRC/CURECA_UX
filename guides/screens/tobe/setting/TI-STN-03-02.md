@@ -19,7 +19,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 # TI-STN-03-02 Extraction Protocol
 
 - T/L 차이: T-IOS에만 검색 [Reset](2-2), 노출 개수(Dropdown)(3-1), [Edit](4), 목록 [Copy](5-5)가 있음
-- 호출하는 화면: [TI-STN-03-01] Pre-Treatment Protocol (1 탭), [TI-STN-03-02-01] Extraction Protocol Modify (4 [Edit]), [TI-STN-03-02-02-V] Extraction Protocol Setting (5-6 상세 화면 이동)
+- 호출하는 화면: [TI-STN-03-01] Pre-Treatment Protocol (1 탭), [TI-STN-03-02-01] Extraction Protocol Modify (4 [Edit]), [TI-STN-03-02-02-V] Extraction Protocol Setting (5-6 상세 화면 이동), Alert_057 (5-5 [Copy] 25개일 때)
 - 호출되는 곳: [TI-STN-03-01] 1 Extraction Protocol 탭
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -116,7 +116,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - 선택 시 해당 행 바로 아래(Index + 1)에 복사본 행 생성
   - 생성된 행은 목록에 바로 반영
   - 복사본 명칭 : 기존 Protocol명 + 언더바(_) + Copy, 동일 명칭 복사본이 있으면 맨 뒤 (N) 순번 부여(N은 1부터)
-  - <span style="color:red">Protocol이 최대 개수(25개)일 때 선택 시 Alert 노출</span>
+  - <span style="color:red">Protocol이 최대 개수(25개)일 때 선택 시 Alert 노출 : Alert_057</span>
 - 정책 참고 : POL-TST-006
 
 **5-6  상세 화면 이동 버튼**
@@ -143,8 +143,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
-
-- 없음
+| 5-5 | Alert | Alert_057 | Protocol이 최대 개수(25개)일 때 [Copy] 선택 시 | OK 선택 시 → 해당 Alert 닫힘, 목록 유지 |
 
 ## 화면 예시 글자
 
