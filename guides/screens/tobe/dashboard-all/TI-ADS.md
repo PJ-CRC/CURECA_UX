@@ -168,11 +168,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 | Waste Bin/Bottle Status | 화면 8 | LID-IVT-010 |
 | Full | 화면 8 | LID-DAS-030 |
 | Almost Full | 화면 8 | LID-DAS-031 |
-| Instrument Status&Info | 화면 9 · 10 | |
+| Instrument Status&Info | 화면 9 · 10 | LID-DAS-036 |
 | Ready | 화면 9 | LID-DAS-022 |
 | Paused | 화면 9 | LID-DAS-026 |
 | Error | 화면 9 | LID-EVT-037 |
-| Instrument Unit | 화면 10 ((Instrument Unit : ea)) | |
+| Instrument Unit | 화면 10 ((Instrument Unit : ea)) | LID-DAS-037 |
 | Sample Storage | 화면 10 | LID-EVT-048 |
 | Consumable Storage | 화면 10 | LID-EVT-049 |
 | Sample Pre-treatment | 화면 10 | LID-EVT-050 |
