@@ -11,8 +11,13 @@ author: BREX
 client_mode: []
 user_type: [Service, Admin]
 policies: [POL-TST-006]
-basis:
+basis: 2026-12-03 10:32 · history f088a7ab5
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-02 22:04
+  policy: CURECA 정책서 @2026-11-30 19:08
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-11-26 03:39
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 21:47
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-15
 ---

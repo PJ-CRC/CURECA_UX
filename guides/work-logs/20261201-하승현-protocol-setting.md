@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4397-17867 (UX AI TEST 「Protocol Setting_tobe(작업중)」 페이지)
 test: false
 basis_start: 2026-12-01 09:55 · history bd7b041cd
-basis:
+basis: 2026-12-03 10:32 · history f088a7ab5
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-02 22:04
+  policy: CURECA 정책서 @2026-11-30 19:08
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-11-26 03:39
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 21:47
 started: 2026-12-01
 ---
 # 작업 기록: Protocol Setting 화면을 Protocol Setting_asis 기준으로 Protocol Setting_tobe 페이지에 다시 그림
@@ -26,7 +26,7 @@ started: 2026-12-01
 | 1. 시작 · 요건 정의 | 2026-12-01 | 요청자 확인 (2026-12-01) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-01 | 요청자 확인 (2026-12-01) | 논의 대상 DS-0027 · DS-0028 · DS-0029 만듦 (모두 논의 중), Q1 ~ Q10 · C1 ~ C9 |
 | 3. 화면 설계 | 2026-12-02 | 기계 검사 통과 (2026-12-02) | 화면 MD 14개 · Figma 섹션 14개 (케이스 프레임 6개), Confirm_036, 사용자 확인 목록 질문 대기 10 · 변경 확인 13 |
-| 4. 수정 · 확인 | | | |
+| 4. 수정 · 확인 | | | UX 확정 (2026-12-03) |
 | 5. 완료 | | | |
 
 이어서 작업할 곳: 4단계 · 검토 질의 3 ~ 5 반영함 (2026-12-03, R022 Q1 ~ Q3 고객 답 → C29 ~ C31, DS-0027 ~ DS-0029 결정), 사용자 확인 목록 · 검토 질의 미해결 없음. 요청자 확인 23 ~ 25 (UX 확정 · 기계 검사 한 번 더 · UI 작업 줄) 답 기다림 — 답 받으면 4단계 절차 3 순서 2부터 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 3 · 4 / 작업 기록 "요청자 확인" · "변경 확인" · "요건 목록")
