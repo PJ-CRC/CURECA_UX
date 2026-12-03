@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-160827_daye",
+  "by": "Claude",
+  "at": "2026-12-03T16:08:27+09:00",
+  "note": "alert-catalog.md: 7절을 2026-12-03 MS 다시 정리로 바꾸고 8절 인수 메모 뺌, 머리말의 Alert-ms · Confirm-ms 언급 뺌",
+  "base": "alert-catalog.md",
+  "pc": "DAYE",
+  "req": "../alert/alert-catalog.md: 채팅 요청 — Figma에 새로 올린 MS Alert · Confirm · Toast 섹션으로 MS 카탈로그를 다시 정리 (예전 Alert-ms · Confirm-ms는 잘못된 파일)",
+  "jobId": "",
+  "file": "../alert/alert-catalog.md",
+  "orig": true
+}

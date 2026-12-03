@@ -12,7 +12,7 @@
 
 > Toast Property(등급) 기준 (2026-11-19, MS_Toast_001 ~ 018에서 읽어 냄): **Success** = 하던 일이 정상으로 끝났거나 처리됨을 알림(구성 · 적재 완료, 정상 스캔, 저장 · 적용). **Info** = 순서가 어긋났거나 다른 것을 스캔해 다음에 할 일을 안내함(○○보다 △△를 먼저 스캔, ○○ 외 항목 스캔, 교체됨).
 
-> 글자 규칙 반영 (2026-11-30): UX가이드 4장 「공통 글자 규칙」(문장형, 마침표)을 이 카탈로그의 제목 · 부제에 반영했습니다. Figma Alert / Confirm 페이지(Alert · Confirm · Alert-ms · Confirm-ms)에도 같은 규칙과 오타 · 문법 수정을 적용해 MD와 문구가 같습니다. 바꾸기 전 문구는 「확인할 점」에 적었고, 6절에 목록이 있습니다.
+> 글자 규칙 반영 (2026-11-30): UX가이드 4장 「공통 글자 규칙」(문장형, 마침표)을 이 카탈로그의 제목 · 부제에 반영했습니다. Figma Alert / Confirm 페이지(Alert · Confirm)에도 같은 규칙과 오타 · 문법 수정을 적용해 MD와 문구가 같습니다. 바꾸기 전 문구는 「확인할 점」에 적었고, 6절에 목록이 있습니다.
 
 ## 1. 구성
 
@@ -87,46 +87,25 @@
 - 고유 명칭이라 그대로 둔 것: `Run Start`, `Stop Run Preparation?`, `Stop the Run?`(Run, Run Preparation은 업무 대상 · 기능 이름)
 - 이전 문구는 각 행의 「확인할 점」에 적혀 있습니다. Figma 페이지에도 같은 문구가 적용됐습니다.
 
-## 7. MS 카탈로그 갱신 (2026-11-30)
+## 7. MS 카탈로그 (2026-12-03 다시 정리)
 
-관리 페이지의 Alert-ms · Confirm-ms 섹션은 V2.1.17 이전 전체 목록을 원래 번호(`Alert_###`)로 보관한 것이라 [alert-catalog-ms.csv](alert-catalog-ms.csv)(`MS_` 번호)와 번호가 직접 이어지지 않습니다. 사용자 요청(2026-11-30)으로 **Figma 문구를 기준**으로 MS 카탈로그를 맞췄습니다.
+기준은 Figma Alert / Confirm 페이지의 **MS Alert (Material Setup)** · **MS Confirm (Material Setup)** · **MS Toast (Material Setup)** 섹션(2026-12-03 업로드)입니다. 예전 Alert-ms · Confirm-ms 섹션은 잘못된 자료여서 페이지에서 빠졌고, 그 섹션에 맞췄던 2026-11-30 갱신(행 추가 · 문구 변경 · 삭제 표시)은 모두 버렸습니다.
 
-- **행 추가:** MS_Alert_034 ~ 041, MS_Confirm_025, 026 (10행).
-- **문구를 Figma 기준으로 바꾼 행 (16행):** MS_Alert_001, 002, 005, 031, 033, 034 ~ 037, MS_Confirm_018 ~ 023, 025. 바꾸기 전 문구는 각 행의 「확인할 점」에 적혀 있습니다.
-- Figma의 문법 오류(`a already scanned`, `the All sections`, `The delete is complete.`)는 2026-11-30 Figma와 함께 고쳤습니다. Figma 문구가 글자 규칙과 다른 곳(마침표 · 대소문자)은 규칙을 적용한 문구로 적었습니다.
-- Figma의 Alert-ms · Confirm-ms 섹션에도 글자 규칙을 적용했습니다(2026-11-30).
-- **삭제 표시 (28행):** Figma Alert-ms · Confirm-ms 목록에 문구가 없는 행은 「사용 여부」 칸을 새로 만들어 「삭제」로 표시하고 행은 남겼습니다(MS_Alert_004, 011, 014, 015, 017, 020 ~ 022, 029, 030, 032, MS_Confirm_001 ~ 017). 나머지 39행은 「사용」입니다.
-- MS 카탈로그 총 67행 (MS_Alert 41: 사용 30 · 삭제 11, MS_Confirm 26: 사용 9 · 삭제 17).
+- [alert-catalog-ms.csv](alert-catalog-ms.csv)는 새 섹션 그대로 다시 썼습니다. MS_Alert 34개(사용 32 · 삭제 2), MS_Confirm 28개(모두 사용), 총 62행입니다.
+- 「삭제」는 Figma에서 취소선 · 「사용 안 함」인 MS_Alert_020, 025입니다. 그 이유(필요 수량 초과 적재 허용, 유효기간이 달라도 적재 가능)는 각 행의 「확인할 점」에 있습니다.
+- 「이전 ID」 칸은 뺐습니다(옛 섹션 번호와 이은 칸이라 쓸 곳이 없음). 칸 안 줄바꿈은 「 / 」로 이었습니다.
+- [toast-catalog-ms.csv](toast-catalog-ms.csv)는 MS Toast 섹션과 18행 모두 같아 그대로 둡니다.
 
-## 8. MS tobe 작업 인수 메모 (2026-11-30)
+**옛 카탈로그와 달라진 번호**
 
-MS 화면 tobe는 다른 작업자가 따로 진행합니다. 이 메모 하나로 이어 갈 수 있게 적습니다.
-
-**기준:** Alert / Confirm은 Figma `Alert / Confirm` 페이지가 기준입니다. Figma에서 사라진 항목은 화면에서 쓰지 않는 것이며, 카탈로그에서는 삭제로 표시했습니다(행은 남김).
-
-**바뀐 것 (MS 번호 `MS_Alert_###` · `MS_Confirm_###`는 그대로, 번호를 새로 매기지 않음)**
-- 삭제 표시 28개: MS_Alert_004, 011, 014, 015, 017, 020, 021, 022, 029, 030, 032, MS_Confirm_001 ~ 017. [alert-catalog-ms.csv](alert-catalog-ms.csv)에서 「사용 여부」가 「삭제」입니다. 이 문구들이 Figma 목록에서 빠진 이유와 대체 번호는 어떤 기록에도 없습니다.
-- 문구를 Figma 기준으로 바꾼 16개: MS_Alert_001, 002, 005, 031, 033, 034 ~ 037, MS_Confirm_018 ~ 023, 025. 바꾸기 전 문구는 각 행의 「확인할 점」에 있습니다.
-- 새로 넣은 10개: MS_Alert_034 ~ 041, MS_Confirm_025, 026.
-- 글자 규칙(문장형, 마침표)은 모든 행에 적용돼 있습니다.
-
-**삭제 번호를 아직 부르는 문서 (MS tobe 작업 때 고칠 곳)**
-
-| 문서 | 삭제 번호 |
+| 구분 | 번호 |
 | --- | --- |
-| policy/lod/POL-LOD-002 | A004 A015 A029 A030 A032 |
-| policy/lod/POL-LOD-003 | A015 |
-| policy/lod/POL-LOD-004 | A021 A032 |
-| policy/mat/POL-MAT-002 | A032 |
-| policy/mat/POL-MAT-003 | A014, C001 ~ C017 |
-| policy/mat/POL-MAT-005 | A011 A014 |
-| policy/mat/POL-MAT-006 | A011 A014 A015 A017, C001 ~ C008 |
-| policy/mat/POL-MAT-007 | A004 A020 A021 A022, C007 ~ C012 |
-| policy/mat/POL-MAT-008 | A004 A011 A014, C013 ~ C017 |
-| policy/mat/POL-MAT-009 | A004 A032 |
-| policy/mat/POL-MAT-010 | C015 |
-| pending/open.md | A004 A020 A021 A022 A032, C001 C007 C013 C014 C015 C016 C017 |
+| 뜻이 바뀐 번호 | MS_Alert_034 (Sample 중복 스캔 → Apply 안 한 필름 수 저장 안 됨), MS_Confirm_025 (전체 섹션 삭제 → Waste Bin/Bottle 비움 확인), MS_Confirm_026 (Waste Bin/Bottle 비움 확인 → 다른 Trolley로 다시 지정) |
+| 없어진 번호 | MS_Alert_035 ~ 041 |
+| 새 번호 | MS_Confirm_027, 028 |
+| 삭제 → 사용 | MS_Alert_004, 011, 014, 015, 017, 021, 022, 029, 030, 032, MS_Confirm_001 ~ 017 |
+| 사용 → 삭제 | MS_Alert_025 |
+| 제목 문구가 바뀐 번호 | MS_Alert_004, 006, 009, 020 ~ 022, 033, MS_Confirm_002, 003, 006, 009 ~ 017, 022, 023 (specimen → sample, consumable/reagent → consumable or reagent, Tube · Box 대문자, delete → remove 등) |
 
-(A = MS_Alert_0nn, C = MS_Confirm_0nn. 정책서 앞머리 `alerts:` 목록에도 같은 번호가 있습니다. asis 화면 MD(`screens/asis/material-setup/`)는 그대로 둡니다.)
-
-**할 일 순서:** ① MS 화면 tobe를 그릴 때 위 번호를 쓰지 않고 이 카탈로그의 「사용」 행만 씁니다. ② 정책서와 반영 대기 목록의 위 줄은 tobe 작업 때 함께 고칩니다. 삭제 번호를 대체할 번호가 있는지는 기록에 없으니 임의로 정하지 말고 사용자에게 확인합니다.
+- MS_Confirm_026(뜻이 바뀜) · 027(새 번호)을 부르는 화면 MD(LCR-01-02 · 01-03 · 01-03-01 · 01-04, PKI-02 · 03 · 04)는 이미 새 뜻으로 적혀 있습니다. MS_Alert_034 ~ 041, MS_Confirm_025, 028을 부르는 다른 문서는 없습니다.
+- 예전 8절(삭제 번호를 부르는 정책서 · 반영 대기 목록)은 그 번호가 다시 「사용」이 되어 뺐습니다.
