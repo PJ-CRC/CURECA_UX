@@ -2,11 +2,11 @@
   "id": "brex-01_R012",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-03T13:25:12+09:00",
+  "status": "대기",
+  "at": "2026-12-03T13:38:32+09:00",
   "createdAt": "2026-12-02T20:06:04+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R012",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "dashboard(all) 메뉴 옮겨줘\n\n이전 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-39155&t=IZQQjTvEOD02fTit-1",
-  "note": "케이스 3 · 4단계 · 20261202-서보경-dashboard-all — 검토 질의 7(Q17 답)을 반영했습니다: 「CURECA 통합 장비」를 용어집 후보로 올리고 디스크립션 19곳을 바꿈\n\n**[고친 곳]** (C30, 글색은 C29대로 검정)\n- 용어집 `glossary/terms.csv`: 「CURECA 통합 장비」 줄 더함 (상태 후보, 쓰지 않는 표현: CURECA Instrument · CURECA 전체(장비 통합) · CURECA 전체 Instrument)\n- Dashboard(All) (TI-ADS) #0 · #1 · #2 · #3 · #4 · #5 · #6 · #7 · #8 · #10 · #12: (변경 전) CURECA Instrument → (변경 후) CURECA 통합 장비\n  - #0 「각 Instrument의 통합 상태」 → 「각 CURECA 통합 장비의 통합 상태」\n  - #1 「Instrument 이름은 \"CURECA (Index)\"」 → 「CURECA 통합 장비 이름은 …」\n  - #4 「선택한 Instrument로」 → 「선택한 CURECA 통합 장비로」\n  - #5 · #6 · #7 「Instrument Dashboard의」 → 「CURECA 통합 장비 Dashboard의」, #8 「CURECA Instrument Dashboard에」 → 「CURECA 통합 장비의 Dashboard에」\n  - #12 「CURECA 전체(장비 통합) 기준」 → 「CURECA 통합 장비 기준」\n- Edit Display Name Popup (TI-ADS-P) #0: 「CURECA 전체 Instrument의 표기명」 → 「CURECA 통합 장비의 표기명」\n- 화면 MD(TI-ADS · TI-ADS-P)도 같게 고침\n- 바꾸지 않은 것: 화면 라벨(Instrument Status&Info · Instrument Status · Instrument Info · Instrument Unit), 카드 이름 「Instrument 카드」(#0 · #11 · TI-ADS/Case Case 1-1) → Q18\n\n**[질문 대기]**\n\nQ18 Dashboard(All) (TI-ADS) #0 · #11 · TI-ADS/Case Case 1-1 카드 이름 「Instrument 카드」\n  - 지금 그대로\n    #0: 설치한 CURECA(최대 3대)를 Instrument 카드로 나란히 보여 줌 · #11 · Case 1-1: 콘텐츠 영역(총 Today’s Orders · Instrument 카드)\n  - 카드도 바꿈\n    #0: 설치한 CURECA(최대 3대)를 CURECA 통합 장비 카드로 나란히 보여 줌 · #11 · Case 1-1: 콘텐츠 영역(총 Today’s Orders · CURECA 통합 장비 카드)\n  카드 하나가 CURECA 한 대를 보여 주는 것이라 같은 뜻일 수 있으나, 화면 요소 이름이라 바꾸지 않고 여쭙니다\n\nQ19 사용자 확인 목록과 검토 질의 1 ~ 7이 모두 풀림 - 최종으로 UX 확정을 할지 (Q18이 「카드도 바꿈」이면 고친 뒤 다시 여쭈니 답하지 않아도 됨)\n  - 확정\n    4단계 UX 확정을 기입하고 언어셋 정리(절차 4)로 넘어감\n  - 아직\n    고객 UX 검토 · 질의를 더 기다림\n\nQ20 UX 확정이면 C22 ~ C30으로 고친 화면(TI-ADS · TI-ADS/Case · TI-ADS-P)에 기계 검사를 한 번 더 할지 (Q19가 「아직」이면 답하지 않아도 됨)\n  - 검토함\n    고친 화면에 3단계 마침 점검의 기계 검사를 하고, 더해진 질문이 없으면 UX 확정 기입\n  - 하지 않음\n    기계 검사 없이 UX 확정 기입\n  UI 작업 줄은 요청자 확인 8 답 「대상 아님」, 케이스 3이라 Ver은 묻지 않음\n\n규칙 점검: 4단계 절차 2 「하지 않는 것」 · 수정 순서(변경 확인 줄 → 화면 MD → Figma) 지킴. 다르게 한 것 — 새로 쓴 글을 빨간색으로 두지 않음(검토 질의 6 요청자 요청 C29대로 이 작업 화면은 검정)\n작업 기준: basis 2026-12-03 13:20 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
@@ -33,18 +33,7 @@
     }
   ],
   "marks": [],
-  "ask": {
-    "q": "검토 질의 7을 반영했습니다. Q18(카드 이름) · Q19(UX 확정) · Q20(기계 검사 한 번 더)을 골라 주세요. 질의가 더 있으면 적어 주세요",
-    "options": [
-      {
-        "label": "Q18 지금 그대로 · UX 확정 · 기계 검사 함"
-      },
-      {
-        "label": "아직 - 고객 검토 기다림"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-02T20:26:27+09:00",
@@ -105,6 +94,12 @@
       "by": "서보경",
       "q": "용어집에 「CURECA Instrument」는 없습니다 (Instrument = CURECA 장비, CURECA = 장비 이름). Q17 디스크립션에서 CURECA 전체를 부르는 말을 골라 주세요",
       "text": "전체 장비 시스템이 하나로 묶여서 CURECA 장비를 총칭하는 말을 쓸때는 'CURECA 통합 장비' 라고 우선 지칭하자 여기 디스크립션에서 이런 의미로 쓰이는곳 찾아서 변경해줘"
+    },
+    {
+      "at": "2026-12-03T13:38:32+09:00",
+      "by": "서보경",
+      "q": "검토 질의 7을 반영했습니다. Q18(카드 이름) · Q19(UX 확정) · Q20(기계 검사 한 번 더)을 골라 주세요. 질의가 더 있으면 적어 주세요",
+      "text": "Q18: 카드도 바꿈\nQ19: 확정\nQ20: 검토함"
     }
   ],
   "raws": [
