@@ -93,7 +93,7 @@
 | LID-IVT-031 | ref | 사용 | AI 번역 | L | txt | Last Emptied Date/Time | 마지막 비움 일시 | Letztes Leerungsdatum/-zeit | Data/Hora do Último Esvaziamento | Fecha/Hora del Último Vaciado | Data/Ora Ultimo Svuotamento | Date/heure de la dernière vidange |  | 테이블 컬럼 값 | Run | LI-RUN-04 |
 | LID-RUN-039 |  | 사용 | 법인 검토 완료 | L | btn | Run Start | 실행 시작 | Lauf starten | Iniciar Corrida | Iniciar Run | Avvia Run | Démarrer le run |  | Run 실행 버튼 | Run | LI-RUN-04 |
 | LID-IVT-137 | ref | 사용 | AI 번역 | L | title | Item Details |  | Artikeldetails | Detalhes do item | Detalles del artículo | Dettagli articolo | Détails de l'article |  | Item Details 버튼 | Run | LI-RUN-02 / LI-RUN-03 |
-| LID-STN-063 | ref | 사용 | 법인 검토 완료 | L | txt | Step | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 진행 상태 Step 번호 (STEP {n}) | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 |
+| LID-STN-063 | ref | 사용 | 법인 검토 완료 | L | txt | STEP | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 진행 상태 Step 번호 (STEP {n}) | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 |
 | LID-IVT-145 | ref | 사용 | AI 번역 | L | txt | #Nucleic Acid Extraction |  | - | - | - | - | - |  | Reagents type Chip | Run | LI-RUN-03 |
 | LID-IVT-144 | ref | 사용 | AI 번역 | L | txt | #Sample Preparation |  | - | - | - | - | - |  | Reagents type Chip | Run | LI-RUN-03 |
 | LID-IVT-146 | ref | 사용 | AI 번역 | L | txt | #PCR |  | - | - | - | - | - |  | Reagents type Chip | Run | LI-RUN-03 |

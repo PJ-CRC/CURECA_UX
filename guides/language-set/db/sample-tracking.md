@@ -98,7 +98,7 @@
 | LID-STN-058 | ref | 사용 | AI 번역 | T/L | txt | For. U/D | 정방향 상/하 | Vorwärts Auf/Ab | Avanço Cima/Baixo | Avance Arriba/Abajo | Avanti Su/Giù | Avant Haut/Bas | LID-COM-TRM-204 | 설정 값 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 |
 | LID-STN-061 | ref | 사용 | AI 번역 | T/L | txt | N/A | - | - | - | - | - | - |  | 설정 값 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 |
 | LID-STN-062 | ref | 사용 | AI 번역 | T/L | title | Operation Conditions | 동작 조건 | Betriebsbedingungen | Condições de Operação | Condiciones de Operación | Condizioni Operative | Conditions de fonctionnement |  | 영역 타이틀 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 |
-| LID-STN-063 | ref | 사용 | AI 번역 | T/L | txt | Step | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 테이블 컬럼 값 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 |
+| LID-STN-063 | ref | 사용 | AI 번역 | T/L | txt | STEP | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 테이블 컬럼 값 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 |
 | LID-STN-064 | ref | 사용 | AI 번역 | T/L | txt | Temp.(˚C) | 온도 (℃) | Temp.(°C) | Temp.(°C) | Temp.(°C) | Temp.(°C) | Temp.(°C) | LID-COM-TRM-209 | 테이블 컬럼 값 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 |
 | LID-STN-065 | ref | 사용 | AI 번역 | T/L | txt | Mixing Time(min) | 혼합 시간 (min) | Mixing Zeit (min) | Mixing Tempo (min) | Mixing Tiempo (min) | Tempo di miscelazione (min) | Mixing Temps (min) | LID-COM-TRM-210 | 테이블 컬럼 값 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 |
 | LID-STN-066 | ref | 사용 | AI 번역 | T/L | txt | Mixing Speed(rpm) | 혼합 속도 (rpm) | Mixing Geschwindigkeit (rpm) | Mixing Velocidade (rpm) | Mixing Velocidad (rpm) | Velocità di miscelazione (rpm) | Mixing Vitesse (rpm) | LID-COM-TRM-211 | 테이블 컬럼 값 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 |

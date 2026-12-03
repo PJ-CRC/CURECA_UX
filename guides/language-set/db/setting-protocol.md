@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), 화면설계 5단계 반영 (2026-12-03, R022). 행 111개, 사용 109개 · 삭제 2개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), 화면설계 5단계 반영 (2026-12-03, R022). 행 112개, 사용 110개 · 삭제 2개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -73,7 +73,7 @@
 | LID-STN-060 |  | 사용 | 법인 검토 완료 | T/L | txt | Rev. U/D | 역방향 상/하 | Rückwärts Auf/Ab | Retrocesso Cima/Baixo | Retroceso Arriba/Abajo | Indietro Su/Giù | Arrière Haut/Bas | LID-COM-TRM-206 | Action 옵션 값 | Protocol Setting | TI-STN-03-02-02-M |
 | LID-STN-061 |  | 사용 | 법인 검토 완료 | T/L | txt | N/A | - | - | - | - | - | - |  | Action 값 없음 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-062 |  | 사용 | 법인 검토 완료 | T/L | txt | Operation Conditions | 동작 조건 | Betriebsbedingungen | Condições de Operação | Condiciones de Operación | Condizioni Operative | Conditions de fonctionnement |  | Popup 영역 타이틀 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
-| LID-STN-063 |  | 사용 | 법인 검토 완료 | T/L | txt | Step | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
+| LID-STN-063 |  | 사용 | 법인 검토 완료 | T/L | txt | STEP | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 (Protocol Setting 화면은 LID-STN-483, 2026-12-03 요청자 확인 29) | Protocol Setting |  |
 | LID-STN-064 |  | 사용 | 법인 검토 완료 | T/L | txt | Temp.(˚C) | 온도 (℃) | Temp.(°C) | Temp.(°C) | Temp.(°C) | Temp.(°C) | Temp.(°C) | LID-COM-TRM-209 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-065 |  | 사용 | 법인 검토 완료 | T/L | txt | Mixing Time(min) | 혼합 시간 (min) | Mixing Zeit (min) | Mixing Tempo (min) | Mixing Tiempo (min) | Tempo di miscelazione (min) | Mixing Temps (min) | LID-COM-TRM-210 |  | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-066 |  | 사용 | 법인 검토 완료 | T/L | txt | Mixing Speed(rpm) | 혼합 속도 (rpm) | Mixing Geschwindigkeit (rpm) | Mixing Velocidade (rpm) | Mixing Velocidad (rpm) | Velocità di miscelazione (rpm) | Mixing Vitesse (rpm) | LID-COM-TRM-211 |  | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
@@ -116,6 +116,7 @@
 | LID-STN-481 |  | 사용 | 법인 검토 완료 | T/L | btn | Information | 정보 | Informationen | Informações | Información | Informazioni | Informations | LID-COM-MEN-033 | 화면 2 / 화면 1 / 화면 4 | Protocol Setting | LI-STN-03-01-02-01 / TI-STN-03-01-02-01-M / TI-STN-03-01-02-01-V |
 | LID-STN-146 | ref | 사용 | 법인 검토 완료 | T/L | txt | No. | 번호 | Nr. | N.º | N.º | N. | N° |  | 테이블 컬럼 값 | Protocol Setting | LI-STN-03-01-02-01 / TI-STN-03-01-02-01-M / TI-STN-03-01-02-01-V |
 | LID-STN-482 |  | 사용 | 법인 검토 완료 | T/L | noun | MB | - | - | - | - | - | - | LID-COM-TRM-195 | 화면 2 (Plate Name) / 화면 1 (Plate Name) | Protocol Setting | LI-STN-03-02-02 / TI-STN-03-02-02-M / TI-STN-03-02-02-V |
+| LID-STN-483 |  | 사용 | 법인 검토 완료 | T/L | txt | Step | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-EVT-022 | ref | 사용 | 법인 검토 완료 | T | btn | Reset | 초기화 | Zurücksetzen | Redefinir | Restablecer | Reimposta | Réinitialiser | LID-COM-BTN-001 | 초기화 버튼 | Protocol Setting | TI-STN-03-01-02-01-M / TI-STN-03-02 |
 
 ## 변경 이력
