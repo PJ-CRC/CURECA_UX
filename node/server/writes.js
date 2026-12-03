@@ -151,6 +151,23 @@ module.exports = function register(on, h) {
     // 고유 ID가 없는 예전 요청에 붙인다(2026-11-27, 한 번)
     for (const x of items) if (!x.uid && x.id) { x.uid = core.pcCode() + '-' + x.id; changed = true; }
     const save = () => { if (changed) { r.items = items; r.version = (parseInt(r.version, 10) || 0) + 1; core.writeJson(C.reqFile, r); } };
+    // 0) 다른 PC에서 보낸 답(2026-12-03, 「답할 것」 · 변경 이력): .history/answers/{이 PC slug}_{요청 ID}_{시각}.json을 「답하기」와 같게 반영하고 answers/done/으로 옮긴다
+    const ad = path.join(C.histDir, 'answers');
+    let afs = []; try { afs = fs.readdirSync(ad).filter((n) => n.endsWith('.json') && n.startsWith(C.pcSlug + '_')).sort(); } catch (e) {}
+    for (const n of afs) {
+      const f = path.join(ad, n), a = core.readJson(f);
+      const done = (why) => { try { const o = Object.assign({}, a || {}, { result: why, doneAt: core.now() }); fs.mkdirSync(path.join(ad, 'done'), { recursive: true }); core.writeJson(path.join(ad, 'done', n), o); fs.rmSync(f, { force: true }); core.syncWant(); } catch (e) {} };
+      if (!a || a.to !== C.pcSlug || !nn(a.text).trim()) { done('형식이 맞지 않음'); continue; }
+      const x = items.find((i) => i.id === nn(a.reqId));
+      if (!x) { done('요청 없음'); continue; }
+      // 종료 처리(close)는 보류 · 대기 · 멈춘 요청도 닫는다. 답은 「보류」(멈추지 않은)만
+      if (a.close ? !['보류', '대기'].includes(nn(x.status)) : (nn(x.status) !== '보류' || x.stopped)) { done(`「${nn(x.status)}」라 반영하지 않음`); continue; }
+      x.replies = core.arr(x.replies).filter(Boolean).concat([{ at: core.now(), by: nn(a.by), q: x.ask ? nn(x.ask.q) : nn(x.note), text: nn(a.text).trim(), from: nn(a.pc), close: !!a.close || undefined }]);
+      x.ask = null;
+      if (a.close) { x.status = '완료'; x.stopped = null; x.note = `종료 처리 — 더 하지 않고 닫았습니다 (${nn(a.by) || '사람'} · ${nn(a.pc)}${nn(a.text).replace(/^종료 처리( - )?/, '') ? ' · ' + nn(a.text).replace(/^종료 처리( - )?/, '') : ''}).` + (nn(x.note) ? '\n\n' + nn(x.note) : ''); }
+      else if (a.resolve) x.status = '완료'; else { x.status = '대기'; x.note = ''; }
+      x.updatedAt = core.now(); x.updatedBy = nn(a.by); histFromRequest(x); changed = true; done('반영');
+    }
     const open = items.filter((x) => !x.stopped && (nn(x.status) === '보류' || nn(x.status) === '대기'));
     if (!open.length) return save();
     let names = []; try { names = fs.readdirSync(C.histEntries).filter((n) => n.endsWith('.json') && !n.startsWith(C.pcSlug + '_')); } catch (e) { return save(); }
@@ -257,11 +274,11 @@ module.exports = function register(on, h) {
 
   // ── POST /api/jobs {action: add | take | update} — 작업 대기열(캡처 · 목록 · UX 문서 · 프로토타입 · 회의록 · 일정/작업 · 글 수정) ──
   const upTmp = path.join(C.root, 'workbench', 'job_files', '_tmp'), upDir = path.join(C.root, 'workbench', 'job_files');
-  const jobMenu = (k) => (['guide', 'guide-edit', 'guide-check'].includes(k) ? 'guide' : ['minutes', 'plan'].includes(k) ? 'plan' : /^prototype/.test(k) ? 'proto' : 'workbench');
+  const jobMenu = (k) => (['guide', 'guide-edit', 'guide-check'].includes(k) ? 'guide' : ['minutes', 'plan', 'weekly'].includes(k) ? 'plan' : /^prototype/.test(k) ? 'proto' : 'workbench');
   // (플러그인이 켜졌는지는 GET /api/jobs의 plugins[fileKey] — 창이 뒤에 있으면 1분에 한 번쯤 물으므로 Claude는 180초 안이면 켜진 것으로 본다)
   // fill(컴포넌트 채우기, 2026-11-24): Claude가 정한 행 데이터(컴포넌트 · 변형 · 글 · 글 꾸밈)를 플러그인이 인스턴스로 만들어 채운다. 모든 팀 공용 —
   //  어떤 컴포넌트를 어디에 채울지는 데이터로 오고(팀 작업규칙이 정함), 프로그램은 특정 팀의 패널 모양을 모른다. 감시(JOBS)에는 나오지 않는다(plugin 몫)
-  const KINDS = ['capture', 'catalog', 'guide', 'guide-check', 'guide-edit', 'text', 'fill', 'prototype', 'prototype-edit', 'prototype-sync', 'minutes', 'plan', 'transfer'];
+  const KINDS = ['capture', 'catalog', 'guide', 'guide-check', 'guide-edit', 'text', 'fill', 'prototype', 'prototype-edit', 'prototype-sync', 'minutes', 'plan', 'transfer', 'weekly'];
   /* fill 데이터 모양 미리 보기(2026-11-27): 모양이 틀린 작업은 플러그인이 받아 몇 분 뒤에야 「실패」였다(R009 J288 · rows가 배열이 아님 등).
      Figma 없이 알 수 있는 것만 바로 돌려준다 — 배열 자리 · 앞 그룹 참조(@n) · 글 값 모양. 이름 경로가 실제로 있는지는 플러그인이 본다 */
   function fillShape(groups) {
@@ -347,7 +364,7 @@ module.exports = function register(on, h) {
 
   // 작업 사용량(2026-11-26): Claude가 처리하는 작업만(캡처 · 목록 · 채우기 · 글 · 옮기기는 Figma API · 플러그인이 한다 — Claude 사용량이 없다)
   //  제목은 사용량 통계가 종류를 나누는 말(CLAUDE.md 「사용량」): 카테고리 이름 · 연관 항목 찾기 · 고칠 화면 찾기 · 회의록 요약 · 논의 대상 · 프로토타입
-  const CLAUDE_JOBS = ['guide', 'guide-edit', 'guide-check', 'minutes', 'plan', 'prototype', 'prototype-edit', 'prototype-sync'];
+  const CLAUDE_JOBS = ['guide', 'guide-edit', 'guide-check', 'minutes', 'plan', 'prototype', 'prototype-edit', 'prototype-sync', 'weekly'];
   const CAT = { guide: 'UX가이드', rule: '작업규칙', policy: '정책서', data: '기준데이터', spec: '화면 정의서' };
   function jobTitle(j, T) {
     const k = nn(j.kind), meta = j.guide ? core.readJson(path.join(T.guideRoot, nn(j.guide), 'meta.json')) || {} : {};
@@ -358,6 +375,7 @@ module.exports = function register(on, h) {
     else if (k === 'minutes') { kind = '회의록 요약'; name = name || nn(j.minute); }
     else if (k === 'plan') { kind = '논의 대상'; name = nn(j.target) || nn(j.sub); }
     else if (/^prototype/.test(k)) { kind = '프로토타입'; name = name || nn(j.proto); }
+    else if (k === 'weekly') { kind = '주간 요약'; name = nn(j.week); }
     return `${kind}: ${name || k} (${j.id})`;
   }
   function jobUsage(j, T) {
@@ -451,10 +469,16 @@ module.exports = function register(on, h) {
           if (nn(b.sub) === 'pv-decide' && !core.canApprove(req, 'pv')) throw new Error('임시 정책 승인 · 반려 권한이 없습니다. 최고관리자에게 「승인 권한 · 임시 정책 승인 · 반려」를 요청하세요.');
           if (nn(b.sub) === 'pv-decide') hit = items.find((x) => x.kind === 'plan' && x.target === nn(b.target) && x.sub === 'pv-decide' && ['대기', '진행 중'].includes(x.status)) || null;
         }
-        const specNoFile = !key && ((kind === 'guide-check' && nn(b.scope) === 'spec') || ['guide-edit', 'guide', 'minutes', 'plan'].includes(kind));
+        // 주간 변경 요약(2026-12-03): 그 주 월요일(week)마다 하나. 이미 대기 · 진행 중이면 그것을 돌려준다
+        if (kind === 'weekly') {
+          nid = ''; key = '';
+          if (!/^d{4}-d{2}-d{2}$/.test(nn(b.week))) throw new Error('week(그 주 월요일 YYYY-MM-DD)가 필요합니다.');
+          hit = items.find((x) => x.kind === 'weekly' && x.week === nn(b.week) && core.itemTeam(x) === T.team && ['대기', '진행 중'].includes(x.status)) || null;
+        }
+        const specNoFile = !key && ((kind === 'guide-check' && nn(b.scope) === 'spec') || ['guide-edit', 'guide', 'minutes', 'plan', 'weekly'].includes(kind));
         if (!h.testKey(key) && !specNoFile) throw new Error(kind === 'guide' ? 'Figma 링크 형식이 아닙니다.' : '잘못된 파일 키입니다.');
         if ((kind === 'capture' || kind === 'text' || kind === 'fill') && !/^\d+:\d+$/.test(nid)) throw new Error('잘못된 nodeId: ' + nid);
-        if (!['guide', 'guide-check', 'guide-edit', 'text', 'fill', 'transfer', 'prototype', 'prototype-edit', 'prototype-sync', 'minutes', 'plan'].includes(kind)) hit = items.find((x) => x.kind === kind && x.fileKey === key && x.nodeId === nid && ['대기', '진행 중'].includes(x.status)) || null;
+        if (!['guide', 'guide-check', 'guide-edit', 'text', 'fill', 'transfer', 'prototype', 'prototype-edit', 'prototype-sync', 'minutes', 'plan', 'weekly'].includes(kind)) hit = items.find((x) => x.kind === kind && x.fileKey === key && x.nodeId === nid && ['대기', '진행 중'].includes(x.status)) || null;
         if (kind === 'prototype-sync') hit = items.find((x) => x.kind === kind && x.proto === nn(b.proto) && x.status === '대기') || null;
         // 바뀐 것 확인은 같은 ① → ② 짝에 하나만(2026-11-18 — 여러 번 눌러 같은 확인이 겹쳐 돌다 Figma 연결 오류로 실패하던 것). 이미 대기 · 진행 중이면 그것을 돌려준다
         if (kind === 'transfer' && xfer && xfer.mode === 'check') hit = items.find((x) => x && x.kind === 'transfer' && x.mode === 'check' && x.from && x.to && x.from.key === xfer.from.key && x.to.key === xfer.to.key && ['대기', '진행 중'].includes(x.status)) || null;
@@ -478,6 +502,7 @@ module.exports = function register(on, h) {
           else if (xfer) { Object.assign(hit, xfer, { phase: 'read', note: (xfer.from.name || '보내는 파일') + '을(를) Figma에서 열고 플러그인을 켜면 옮기기 시작' });
             if (!hit.name) hit.name = (xfer.from.nodeIds.length ? xfer.from.nodeIds.length + '개 프레임' : xfer.from.page + ' 페이지') + ' → ' + (xfer.to.name || '다음 단계'); }
           if (kind === 'minutes') { hit.minute = nn(b.minute); if (mmode) hit.mode = mmode; }
+          if (kind === 'weekly') { hit.week = nn(b.week); hit.name = hit.name || nn(b.week) + ' 주'; }
           if (kind === 'plan') { hit.sub = nn(b.sub); hit.target = nn(b.target); hit.plan = b.plan === undefined ? null : b.plan; }
           if (kind === 'guide') { hit.docKind = ['spec', 'rule', 'policy', 'data'].includes(nn(b.docKind)) ? nn(b.docKind) : ''; hit.files = saveUploads(hit.id, srcs); }
           if (/^prototype/.test(kind)) {
@@ -1117,7 +1142,7 @@ module.exports = function register(on, h) {
       if (r && Array.isArray(r.items)) {
         for (const it of r.items) {
           if (!it || nn(it.work) !== name || it.stopped || !['대기', '진행 중', '보류'].includes(nn(it.status)) || core.itemTeam(it) !== T.team) continue;
-          const prev = nn(it.status); if (prev === '진행 중' && it.startedAt) h.closeRun(it, now);
+          const prev = nn(it.status); if (prev === '진행 중' && it.startedAt) { h.closeRun(it, now); h.startUsage(it.id); }   // 멈춘 구간도 사용량에(2026-12-03)
           it.status = '보류'; it.ask = null; it.stopped = { by: who, at: now, was: prev };
           it.note = `멈춤 — ${who}가 작업 기록 「${name}」을 멈췄습니다(${why}). 다시 하려면 작업 기록을 [다시 시작]한 뒤 「다시 진행」을 누르세요.`;
           it.updatedAt = now; it.updatedBy = who; histFromRequest(it); reqs++;
@@ -1654,6 +1679,7 @@ module.exports = function register(on, h) {
         if (imgs.length) it.images = imgs;
         if (pickModel(b.model)) it.model = pickModel(b.model);
         if (pickEffort(b.effort)) it.effort = pickEffort(b.effort);
+        if (b.planFirst) it.planFirst = true;   // 계획 먼저(2026-12-03): 고치기 전에 계획 · 예상 비용을 보이고 「진행」을 받는다(requests-more.md 「큰 요청 계획 먼저」)
         // 화면설계 케이스(1 부분 수정 · 2 신규 · 3 다시 그리기, 규칙 저장소 flow/)와 이어 갈 작업 기록(work-logs/{work}.md, 비면 0단계부터 새 작업)
         if (['1', '2', '3'].includes(nn(b.case))) { it.case = nn(b.case); it.work = /^[^\\/:*?"<>|]{1,120}$/.test(nn(b.work)) ? nn(b.work) : ''; if (b.stage != null && b.stage !== '') it.stage = parseInt(b.stage, 10); }
         // 수정할 부분 표시(Workbench에서 캡처 위에 그린 사각형): Figma 프레임 좌표 {n, x, y, w, h}, att = 그 부분을 잘라 낸 첨부의 순번(images, 1부터), shotAt = 그때 캡처 시각
@@ -1717,6 +1743,17 @@ module.exports = function register(on, h) {
         if (!wasDone && nn(hit.status) === '완료' && core.arr(hit.frames).length && h.figmaAfterDone) { try { h.figmaAfterDone(nn(hit.fileKey) || h.workKey(), hit.frames, nn(hit.id)); } catch (e) {} }
         histFromRequest(hit); break;
       }
+      // 종료 처리(2026-12-03): 사람이 「보류」 · 「대기」 요청을 답 없이 닫는다(더 하지 않음). 답 기록에 「종료 처리 - 이유」, 이어 가던 작업 기록은 그대로 둔다
+      case 'close': {
+        const hit = find(), prev = nn(hit.status);
+        if (!['보류', '대기'].includes(prev)) throw new Error(`「${prev}」인 요청은 종료 처리할 수 없습니다(보류 · 대기만, 진행 중이면 먼저 멈추세요).`);
+        const why = nn(b.reason).trim().slice(0, 500);
+        hit.replies = core.arr(hit.replies).filter(Boolean).concat([{ at: now, by: nn(b.by), q: hit.ask ? nn(hit.ask.q) : '', text: '종료 처리' + (why ? ' - ' + why : ''), close: true }]);
+        hit.ask = null; hit.stopped = null; hit.status = '완료';
+        hit.note = `종료 처리 — 더 하지 않고 닫았습니다 (${nn(b.by) || '사람'}${why ? ' · ' + why : ''}).` + (nn(hit.note) ? '\n\n' + nn(hit.note) : '');
+        hit.updatedAt = now; if (b.by) hit.updatedBy = nn(b.by);
+        histFromRequest(hit); break;
+      }
       case 'answer': {
         const hit = find(); const txt = nn(b.text).trim(); if (!txt) throw new Error('답을 고르거나 입력해 주세요.');
         const qq = hit.ask ? nn(hit.ask.q) : nn(hit.note);
@@ -1735,6 +1772,18 @@ module.exports = function register(on, h) {
           const hit = items.find((i) => i.id === id); if (!hit) continue;
           hit.raws = core.arr(hit.raws).filter(Boolean).concat([{ at: now, text: txt.slice(0, 20000), cut: txt.length > 20000 }]).slice(-5);
           histFromRequest(hit);
+        }
+        break;
+      }
+      // 감시가 센 일(2026-12-03): 새 세션으로 처리 시작(session) · 큰 대화로 세션을 닫음(sizeClose) · 사용 한도(limit) · 오류 응답(error)을
+      //  요청마다 stats에 더한다. 사용량 기록(usage.js)이 그대로 옮겨 적는다. 상태 · 변경 시각은 바꾸지 않는다
+      case 'agentEvent': {
+        const k = { session: 'sessions', sizeClose: 'sizeCloses', limit: 'limits', error: 'errors' }[nn(b.kind)];
+        if (!k) throw new Error('kind는 session · sizeClose · limit · error');
+        for (const id of core.arr(b.ids).map(nn).filter((x) => /^R\d+$/.test(x))) {
+          const hit = items.find((i) => i.id === id); if (!hit) continue;
+          hit.stats = Object.assign({ sessions: 0, sizeCloses: 0, limits: 0, errors: 0 }, hit.stats || {});
+          hit.stats[k]++;
         }
         break;
       }

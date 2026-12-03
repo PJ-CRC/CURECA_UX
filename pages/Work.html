@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="appnav.css">
 <script src="common.js"></script>
+<script src="mdview.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script>window.WB && WB.guardMarked && WB.guardMarked();</script>
 <style>
@@ -113,6 +114,11 @@ table.t td.nw{white-space:nowrap}
 .sub{margin:18px 0 8px;font-size:14px;font-weight:800}
 .sub:first-child{margin-top:0}
 ul.list{margin:0;padding-left:18px}
+.wsum .stats{margin-bottom:10px}
+.wsum-d summary{cursor:pointer;font-weight:600;font-size:13.5px;margin:4px 0 8px}
+.wsum-d h4.sub{margin:12px 0 6px}
+.wsum-rep{border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--surface-2);font-size:13.5px;line-height:1.6}
+.wsum-act{margin:12px 0 0}
 ul.list li{margin:2px 0}
 /* 회의 · 차주 */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -957,6 +963,48 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     }
     return { items: out };
   }
+  /* 이번 주 변경 요약(2026-12-03): 서버가 모은 끝난 요청 · 작업 기록 · 화면 변경 · 언어셋 · 정책서(GET /api/weekly, Claude 안 씀) + [보고용 글 만들기](작업 kind weekly) */
+  var wsum = {}, wsumBusy = {};
+  function wsumLoad(key){
+    if (wsumBusy[key]) return; wsumBusy[key] = 1;
+    api('/api/weekly?week=' + key).then(function(d){ wsum[key] = d; }, function(e){ wsum[key] = { error: e.message }; })
+      .then(function(){ wsumBusy[key] = 0; if (cur === 'weekly' && ymd(week) === key) renderWeekly(); });
+  }
+  function wsumHtml(mon){
+    var key = ymd(mon), d = wsum[key];
+    if (!d) { wsumLoad(key); return '<section class="card"><h3>이번 주 변경 요약</h3><p class="muted" style="margin:0">모으는 중…</p></section>'; }
+    if (d.error) return '<section class="card"><h3>이번 주 변경 요약</h3><p class="muted" style="margin:0">불러오지 못했습니다: ' + esc(d.error) + '</p></section>';
+    var n = d.requests.length + d.workLogs.length + d.screens.length + d.language.length + d.policy.length, li = function(a, f){ return a.length ? '<ul class="list">' + a.map(f).join('') + '</ul>' : '<p class="muted" style="margin:0">없음</p>'; };
+    var jb = d.job && (d.job.status === '대기' || d.job.status === '진행 중');
+    var h = '<section class="card wsum"><h3>이번 주 변경 요약<small>' + esc(d.from) + ' – ' + esc(d.to) + ' · 변경 이력 · 작업 기록 · 언어셋 · 정책서에서 모음</small></h3>' +
+      '<div class="stats">' +
+      '<div class="stat"><div class="l">끝난 요청</div><div class="v">' + d.requests.length + '</div></div>' +
+      '<div class="stat"><div class="l">끝난 작업 기록</div><div class="v">' + d.workLogs.length + '</div></div>' +
+      '<div class="stat"><div class="l">화면 변경</div><div class="v">' + d.screens.length + '</div></div>' +
+      '<div class="stat"><div class="l">언어셋 · 정책서</div><div class="v">' + d.language.length + ' · ' + d.policy.length + '</div><div class="s">남은 보류 ' + d.holds + '건</div></div></div>';
+    if (n) {
+      h += '<details class="wsum-d"><summary>자세히 보기</summary>' +
+        '<h4 class="sub">화면 변경</h4>' + li(d.screens, function(x){ return '<li><span class="chip">' + esc(x.ver) + '</span>' + esc(x.menu) + ' · ' + esc(x.change) + (x.cids ? ' <span class="muted">(' + esc(x.cids) + ' · ' + esc(x.by) + ')</span>' : '') + '</li>'; }) +
+        '<h4 class="sub">끝난 작업 기록</h4>' + li(d.workLogs, function(x){ return '<li>' + esc(x.title || x.name) + ' <span class="muted">(' + esc(x.by) + ' · ' + esc(x.done) + ')</span></li>'; }) +
+        '<h4 class="sub">끝난 요청</h4>' + li(d.requests, function(x){ return '<li><span class="chip">' + esc(x.uid) + '</span>' + esc(x.frame || x.page) + ' · ' + esc(x.line) + ' <span class="muted">(' + esc(x.by) + ')</span></li>'; }) +
+        '<h4 class="sub">언어셋</h4>' + li(d.language.slice(0, 40), function(x){ return '<li><span class="chip">' + esc(x.key) + '</span>' + esc(x.kind) + ' · ' + esc(x.before ? x.before + ' → ' : '') + esc(x.after) + '</li>'; }) + (d.language.length > 40 ? '<p class="muted">외 ' + (d.language.length - 40) + '줄</p>' : '') +
+        '<h4 class="sub">정책서</h4>' + li(d.policy, function(x){ return '<li>' + esc(x) + '</li>'; }) + '</details>';
+    }
+    if (d.report) h += '<h4 class="sub">보고용 글</h4><div class="wsum-rep">' + (window.WBMD && WBMD.note ? WBMD.note(d.report) : '<pre>' + esc(d.report) + '</pre>') + '</div>';
+    h += '<p class="wsum-act">' + (jb ? '<span class="muted">보고용 글을 만드는 중입니다(' + esc(d.job.id) + ' · ' + esc(d.job.status) + '). 끝나면 여기 보입니다.</span>' :
+      (n ? '<button class="btn sm w-only" type="button" data-wsum-make="' + esc(key) + '">' + (d.report ? '보고용 글 다시 만들기' : '보고용 글 만들기') + '</button>' : '<span class="muted">이번 주에 바뀐 것이 없습니다.</span>') +
+      (d.report ? ' <button class="btn sm" type="button" data-wsum-copy="' + esc(key) + '">글 복사</button>' : '')) + '</p></section>';
+    return h;
+  }
+  document.addEventListener('click', function(e){
+    var mk = e.target.closest('[data-wsum-make]'), cp = e.target.closest('[data-wsum-copy]');
+    if (mk) { var k = mk.dataset.wsumMake; mk.disabled = true;
+      api('/api/jobs', { action: 'add', kind: 'weekly', week: k, name: k + ' 주', by: myName }).then(function(){ toast('보고용 글 만들기를 요청했습니다. 백그라운드 Claude가 처리합니다.'); delete wsum[k]; renderWeekly(); })
+        .catch(function(er){ mk.disabled = false; WB.alert('요청하지 못했습니다\n' + er.message); }); }
+    if (cp) { var r = (wsum[cp.dataset.wsumCopy] || {}).report || ''; if (navigator.clipboard) navigator.clipboard.writeText(r).then(function(){ toast('보고용 글을 복사했습니다.'); }); }
+  });
+  /* 만드는 중이면 30초마다 다시 봄 */
+  setInterval(function(){ if (cur !== 'weekly' || document.hidden) return; var k = ymd(week), d = wsum[k]; if (d && d.job && (d.job.status === '대기' || d.job.status === '진행 중')) { delete wsum[k]; renderWeekly(); } }, 30000);
   function renderWeekly(){
     var el = $('body-weekly'); if (!el) return;
     var mon = week, sun = addD(mon, 6), nmon = addD(mon, 7), thisWeek = +mon === +monday(new Date());
@@ -979,6 +1027,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       '<div class="stat"><div class="l">리뷰 중(예정)</div><div class="v">' + n.review + '</div></div>' +
       '<div class="stat"><div class="l">완료</div><div class="v">' + n.done + '</div></div></div>' +
       '<p class="rule">시트 한 줄이 한 건입니다. 위 숫자의 업무 상태는 UX 완료 · UI 완료(또는 작업필요X)면 완료, UX만 완료면 진행 중, 그 밖에는 UX 상태(시트에 업무 상태 열이 있으면 그 값). 시작 전 등은 총에만 들어갑니다. 아래 내역에는 UX · UI 상태를 따로 보입니다.</p>';
+    h += wsumHtml(mon);
     // 이번 주 마감 업무 내역: 시트에 UX · UI 상태 열이 있으면 따로 보인다(업무 완료는 둘 다 완료일 때 — 위 숫자 카드 기준)
     // 담당자도 시트에 UX · UI 담당 열이 따로 있으면(한 칸짜리 담당자 열이 없을 때) 나눠 보인다
     var split = W && (W.cols.uxStatus >= 0 || W.cols.uiStatus >= 0) && W.cols.status < 0;

@@ -111,6 +111,10 @@ button{cursor:pointer}
 .dt .ask .opt.del{border-color:var(--red);color:var(--red)}
 .dt .ask button:disabled{opacity:.5;cursor:default}
 .dt .ask .af{display:flex;gap:8px;margin-top:9px}
+.dt .close-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+.dt .close-bar .btn-close{padding:6px 14px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:600;cursor:pointer}
+.dt .close-bar .btn-close:hover{border-color:var(--red);color:var(--red)}
+.dt .close-bar .none{font-size:12.5px}
 .dt .ask .af input{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13.5px;color:var(--ink)}
 .dt .ask .af button{padding:7px 14px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer}
 .dt .none{color:var(--ink-3)}
@@ -300,8 +304,22 @@ button{cursor:pointer}
         var opts = (r.ask.options || []).map(function(o, i){ return '<button type="button" class="opt' + (o.action === 'delete' ? ' del' : '') + '" data-ask="' + esc(r.rid) + '" data-i="' + i + '">' + esc(o.label) + '</button>'; }).join('');
         if (opts) h += '<div class="opts w-only">' + opts + '</div>';
         if (r.ask.free !== false) h += '<div class="af w-only"><input type="text" placeholder="직접 답하기 (Enter로 보내기)" aria-label="질문에 답하기" data-draft="' + esc(r.rid) + '" value="' + esc(drafts[r.rid] || '') + '"><button type="button" data-send="' + esc(r.rid) + '">보내기</button></div>';
+      } else if (r.isReq && r.entry) {
+        /* 다른 PC 요청에 답하기(2026-12-03): 답은 .history/answers로 가고, 그 PC 서버가 1분마다 가져가 반영한다 */
+        if (sentE[r.entry]) h += '<p class="none">답을 보냈습니다. ' + esc(r.pc || '그 PC') + '의 Figma AI Run이 켜져 있으면 1 ~ 2분 안에 전해집니다.</p>';
+        else {
+          var ropts = (r.ask.options || []).map(function(o, i){ return o.action === 'delete' ? '' : '<button type="button" class="opt" data-rask="' + esc(r.entry) + '" data-i="' + i + '">' + esc(o.label) + '</button>'; }).join('');
+          if (ropts) h += '<div class="opts w-only">' + ropts + '</div>';
+          if (r.ask.free !== false) h += '<div class="af w-only"><input type="text" placeholder="직접 답하기 (Enter로 보내기)" aria-label="질문에 답하기" data-rdraft="' + esc(r.entry) + '" value="' + esc(drafts['e:' + r.entry] || '') + '"><button type="button" data-rsend="' + esc(r.entry) + '">보내기</button></div>';
+          h += '<p class="none">다른 PC(' + esc(r.pc || '') + ')의 요청입니다. 답은 그 PC의 Figma AI Run이 켜져 있을 때 1 ~ 2분 안에 전해집니다. 이 PC에서 이어 하려면 아래 「이어서 진행」.</p>';
+        }
       } else h += '<p class="none">다른 PC(' + esc(r.pc || '') + ')의 요청이라 그 PC에서 답하거나, 아래 「이어서 진행」으로 이 PC에서 이어 받을 수 있습니다.</p>';
       h += '</div>';
+    }
+    /* 종료 처리(2026-12-03): 「보류」 · 「대기」 요청을 답 없이 닫는다. 이 PC 요청은 바로, 다른 PC 요청은 답처럼 그 PC로 보낸다 */
+    if (r.isReq !== false && (r.rid || r.entry) && (r.status === '보류' || r.status === '대기') && !sentE[r.entry]) {
+      h += '<p class="close-bar w-only"><button type="button" class="btn-close" ' + (r.rid ? 'data-close="' + esc(r.rid) + '"' : 'data-rclose="' + esc(r.entry) + '"') + '>종료 처리</button>' +
+        '<span class="none">더 하지 않고 「완료」로 닫습니다. 이어 가던 작업 기록은 그대로 둡니다.</span></p>';
     }
     h += '<h3>Claude 답변</h3>' + (r.note ? '<div class="ans">' + window.WBMD.note(r.note) + '</div>' : '<p class="none">아직 답변이 없습니다.</p>');
     var rawMd = function(s){ return esc(s).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<code>$1</code>'); };   // 원래 답변의 **굵게** · `코드`만 모양으로(나머지는 글 그대로)
@@ -371,7 +389,13 @@ button{cursor:pointer}
     if (!wide.matches && open) { var n = $('rows').querySelector('button.it.on'); if (n) n.scrollIntoView({block:'nearest'}); }
   });
   /* 다시 진행 · 질문에 답하기: 넓은 화면은 오른쪽 상세, 좁은 화면은 목록 안 상세에 버튼이 있다 */
-  var drafts = {};
+  var drafts = {}, sentE = {};
+  function remoteAnswer(entry, text, resolve, b){
+    if (b) b.disabled = true;
+    return fetch('/api/answers', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({entry:entry, text:text, resolve:!!resolve, by:me()})})
+      .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); sentE[entry] = 1; delete drafts['e:' + entry]; render(); })
+      .catch(function(err){ if (b) b.disabled = false; WB.alert('답 보내기 실패\n' + err.message); });
+  }
   function me(){ return window.WB_ME && window.WB_ME.user ? window.WB_ME.user.name : ''; }
   function reqPost(body){
     body.by = me();
@@ -426,6 +450,22 @@ button{cursor:pointer}
       return;
     }
     var s = e.target.closest('[data-send]'); if (s) { sendDraft(s.dataset.send, s); return; }
+    var cl = e.target.closest('[data-close],[data-rclose]');
+    if (cl) {
+      var lid = cl.dataset.close, rid2 = cl.dataset.rclose;
+      var why = await WB.prompt('종료 처리\n' + (lid || rid2) + ' 요청을 더 하지 않고 「완료」로 닫습니다. 이유를 적어 주세요(비워도 됩니다).', '', { ok: '종료 처리' });
+      if (why === null) return;
+      cl.disabled = true;
+      (lid ? reqPost({action:'close', id:lid, reason:why}).then(function(){ done(); })
+        : fetch('/api/answers', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({entry:rid2, close:true, reason:why, by:me()})})
+            .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); sentE[rid2] = 1; render(); }))
+        .catch(function(err){ cl.disabled = false; WB.alert('종료 처리하지 못했습니다\n' + err.message); });
+      return;
+    }
+    var rs = e.target.closest('[data-rsend]');
+    if (rs) { var rt = String(drafts['e:' + rs.dataset.rsend] || '').trim(); if (!rt) { WB.alert('답을 입력해 주세요.'); return; } remoteAnswer(rs.dataset.rsend, rt, false, rs); return; }
+    var ro = e.target.closest('[data-rask]');
+    if (ro) { var rr = rows.filter(function(x){ return x.entry === ro.dataset.rask && x.ask; })[0], rop = rr && (rr.ask.options || [])[+ro.dataset.i]; if (rop) remoteAnswer(ro.dataset.rask, rop.label, rop.action === 'done', ro); return; }
     var o = e.target.closest('[data-ask]'); if (!o) return;
     var rid = o.dataset.ask, row = rows.filter(function(x){ return x.rid === rid && x.ask; })[0];
     var opt = row && (row.ask.options || [])[+o.dataset.i]; if (!opt) return;
@@ -440,8 +480,10 @@ button{cursor:pointer}
     }
     answer(rid, opt.label, opt.action === 'done', o);
   });
-  document.addEventListener('input', function(e){ var d = e.target.closest('[data-draft]'); if (d) drafts[d.dataset.draft] = d.value; });
+  document.addEventListener('input', function(e){ var d = e.target.closest('[data-draft]'); if (d) drafts[d.dataset.draft] = d.value; var rd = e.target.closest('[data-rdraft]'); if (rd) drafts['e:' + rd.dataset.rdraft] = rd.value; });
   document.addEventListener('keydown', function(e){
+    var rd = e.target.closest && e.target.closest('[data-rdraft]');
+    if (rd && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); var rt2 = String(drafts['e:' + rd.dataset.rdraft] || '').trim(); if (rt2) remoteAnswer(rd.dataset.rdraft, rt2, false, rd.parentNode.querySelector('[data-rsend]')); return; }
     var d = e.target.closest && e.target.closest('[data-draft]'); if (!d || e.key !== 'Enter' || e.isComposing) return;
     e.preventDefault(); sendDraft(d.dataset.draft, d.parentNode.querySelector('[data-send]'));
   });
@@ -463,6 +505,7 @@ button{cursor:pointer}
   $('frameSel').addEventListener('change', function(){ frameF = this.value; reset(); });
   (wide.addEventListener ? wide.addEventListener.bind(wide, 'change') : wide.addListener.bind(wide))(function(){ render(); });
 
+  var GO = new URLSearchParams(location.search).get('entry') || '';   // 「답할 것」에서 열 때(2026-12-03)
   function load(first){
     if (location.protocol === 'file:') { setSrv(false); $('rows').innerHTML = '<li class="empty">Figma AI Run 실행 후 http://localhost:8765/Change_History.html 에서 열어 주세요.</li>'; return; }
     Promise.all([
@@ -473,7 +516,9 @@ button{cursor:pointer}
       /* 팀(v0.13.0): 「내 작업 요청」도 지금 보는 팀 것만(예전 요청 = CURECA). 이력은 서버가 이미 그 팀 것만 준다 */
       if (d[1].team) d[0].items = (d[0].items || []).filter(function(r){ return (r.team || 'cureca') === d[1].team; });
       var s = d[0].version + '/' + (d[1].items || []).map(function(h){ return h.id + h.at + h.note + (h.raws || []).length + h.shot + (h.shots || []).length; }).join('|');
-      if (s !== sig) { sig = s; rows = build(d[0], d[1]); fillSelects(); render(); }
+      if (s !== sig) { sig = s; rows = build(d[0], d[1]); fillSelects();
+        if (first && GO) { var gr = rows.filter(function(x){ return x.entry === GO || (x.rid && GO === (d[1].pcSlug || '') + '_' + x.rid); })[0]; if (gr) { q = gr.uid || gr.badge.replace(/^\S+ /, ''); $('q').value = q; sel = gr.key; open = !wide.matches; } GO = ''; }
+        render(); }
     }).catch(function(){ setSrv(false); if (first) $('rows').innerHTML = '<li class="empty">서버에 연결할 수 없습니다.</li>'; });
   }
   /* 깃 동기화 상태: 받고 올리는 중 · 마지막 결과 */

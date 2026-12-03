@@ -64,7 +64,7 @@ function serveStatic(res, rel) {
 // 메뉴별 API(읽기 권한 확인) · 쓰기 API(쓰기 권한 확인) — 기존 서버의 $api · $wmap과 같게
 const API_MENU = { '/api/usage': 'usage', '/api/prototypes': 'proto', '/api/accounts': 'accounts', '/api/sheet': 'plan', '/api/sheet/data': 'plan', '/api/minutes': 'plan',
   '/api/plan/files': 'plan', '/api/guides/gitlog': 'guide', '/api/guides/gitfile': 'guide' };
-const API_WRITE = { '/api/requests': ['workbench', 'history', 'guide', 'plan'], '/api/attach': ['workbench'], '/api/projects': ['workbench'], '/api/catalog': ['workbench'],
+const API_WRITE = { '/api/requests': ['workbench', 'history', 'guide', 'plan'], '/api/answers': ['workbench', 'history'], '/api/attach': ['workbench'], '/api/projects': ['workbench'], '/api/catalog': ['workbench'],
   '/api/shots': ['workbench'], '/api/figma': ['workbench'], '/api/upload': ['guide'], '/api/prototypes': ['proto'], '/api/sheet': ['plan'], '/api/minutes': ['plan'], '/api/worklogs': ['plan'], '/api/transfer': ['workbench'] };
 
 async function handle(req, res) {

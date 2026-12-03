@@ -16,6 +16,7 @@ workbench/.plan_usage.json
 # 백그라운드 Claude 에이전트 상태 · 기록(PC마다)
 workbench/.agent.json
 workbench/.usage_hold.json
+workbench/notice_read.json
 workbench/.usage_go
 workbench/.usage_wait
 workbench/.agent_stop

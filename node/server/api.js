@@ -149,6 +149,20 @@ on('GET', '/api/usage', ({ T }) => {
   for (const u of items) { if (u.reqId && !u.reqType) { const id = String(u.id), e = core.readJson(path.join(C.histEntries, id + '.json')) || core.readJson(path.join(C.histEntries, id.replace(/^([^_]+)_/, '$1-local_') + '.json')); u.reqType = e && e.type ? String(e.type) : ''; } }
   return { pc: C.pcName, pcSlug: C.pcSlug, pricing: core.readJson(path.join(C.root, 'workbench', 'pricing.json')), items };
 });
+/* 예상 비용(2026-12-03): GET /api/usage/estimate?screens=&case= → 화면당 비용 · 처리 시간 중간값 × 화면 수(이 팀 기록).
+   기록에 screens(고친 프레임 수) · workMin이 있는 요청만 쓴다(12-03부터 쌓임). 같은 케이스가 5건 미만이면 케이스를 가리지 않고, 그래도 5건 미만이면 기본값
+   (12-03 분석: 다시 그리기(케이스 3) 화면당 약 $6.5, 그 밖 약 $3, 화면당 약 15분 - 거친 값이라 「기록 부족」으로 알린다) */
+on('GET', '/api/usage/estimate', ({ q, T }) => {
+  const screens = Math.max(1, Math.min(200, parseInt(q.get('screens'), 10) || 1)), cs = String(q.get('case') || '');
+  const med = (a) => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  const all = readDirJson(C.histUsage).filter((u) => core.itemTeam(u) === T.team && u.reqId && +u.screens > 0 && +u.usd > 0);
+  let base = cs ? all.filter((u) => String(u.case || '') === cs) : all, by = cs ? 'case' : 'all';
+  if (base.length < 5) { base = all; by = 'all'; }
+  let usdPer, minPer, src;
+  if (base.length >= 5) { usdPer = med(base.map((u) => u.usd / u.screens)); minPer = med(base.filter((u) => u.workMin != null).map((u) => u.workMin / u.screens)) || 15; src = by === 'case' ? `케이스 ${cs} 기록 ${base.length}건` : `이 팀 기록 ${base.length}건`; }
+  else { usdPer = cs === '3' ? 6.5 : 3; minPer = 15; src = '기록 부족 - 기본값(12-03 분석)'; }
+  return { screens, case: cs, usdPerScreen: Math.round(usdPer * 100) / 100, usd: Math.round(usdPer * screens), minutes: Math.round(minPer * screens), basis: src, samples: base.length };
+});
 
 // ── 프로토타입(이 PC에만) + 갱신 필요(stale): 맞춘 뒤(syncedAt) Figma에서 고쳐진 프레임(editAt) · 완료 요청이 실제로 고친 프레임 ──
 // PowerShell Sort-Object -Descending과 같은 순서: 큰 값이 먼저, 값이 같으면 원래(폴더) 순서 그대로(안정 정렬)
@@ -746,6 +760,11 @@ on('GET', '/api/agents', ({ res, sendJson }) => {
   try { ag.report(agentInfo); } catch (e) {}   // 이 PC 것은 지금 값으로
   return { now: core.now(), me: C.pcSlug, items: ag.list() };
 });
+on('POST', '/api/agents', async ({ res, body, sendJson }) => {
+  const ag = require('./agents'), b = (await body()) || {};
+  if (!ag.isDev()) return sendJson(res, 403, { error: '개발 PC에서만 합니다.' });
+  try { if (b.action === 'hide') return { ok: ag.hide(b.slug) }; return sendJson(res, 400, { error: 'action은 hide' }); } catch (e) { return sendJson(res, 400, { error: e.message }); }
+});
 // 개발 요청(2026-11-30): 남기기(add)는 모든 PC, 보기 · 처리 표시(set)는 개발 PC만
 on('GET', '/api/devreq', ({ res, sendJson }) => {
   const ag = require('./agents');
@@ -760,6 +779,61 @@ on('POST', '/api/devreq', async ({ res, body, sendJson }) => {
     return { ok: true, item: ag.reqAdd(b) };
   } catch (e) { return sendJson(res, 400, { error: e.message }); }
 });
+// 주간 변경 요약(2026-12-03, weekly.js): ?week=그 주 아무 날(YYYY-MM-DD, 없으면 이번 주)
+on('GET', '/api/weekly', ({ q, T }) => require('./weekly').data(T, String(q.get('week') || '')));
+/* 답할 것(2026-12-03): 내가 낸 요청 가운데 「보류」 + 질문(ask)으로 내 답을 기다리는 것. 이 PC 요청 + 다른 PC 요청(.history/entries, 30일 안)
+   다른 PC 요청에 보낸 답(.history/answers)이 아직 그 PC에 반영되지 않았으면 sent:true */
+function myName() { const u = core.meInfo().user; return u ? String(u.name || '') : String(core.meName() || ''); }
+on('GET', '/api/asks', () => {
+  const me = myName(), teams = core.myTeams().map((t) => String(t).toLowerCase()), out = [];
+  const okTeam = (x) => !teams.length || teams.includes(String(core.itemTeam(x)).toLowerCase());
+  const loc = core.arr((core.readJson(C.reqFile) || {}).items).filter(Boolean);
+  for (const x of loc) if (String(x.status) === '보류' && x.ask && !x.stopped && (!me || String(x.author || '') === me) && okTeam(x))
+    out.push({ local: true, entry: C.pcSlug + '_' + x.id, uid: String(x.uid || x.id), reqId: String(x.id), pc: C.pcName, frame: String(x.frame || ''), page: String(x.page || ''), q: String((x.ask && x.ask.q) || ''), at: String(x.updatedAt || '') });
+  let pend = []; try { pend = fs.readdirSync(path.join(C.histDir, 'answers')).filter((n) => n.endsWith('.json')); } catch (e) {}
+  const since = Date.now() - 30 * 86400000;
+  let names = []; try { names = fs.readdirSync(C.histEntries).filter((n) => n.endsWith('.json') && !n.startsWith(C.pcSlug + '_')); } catch (e) {}
+  for (const n of names) {
+    const e = core.readJson(path.join(C.histEntries, n));
+    if (!e || e.kind !== 'request' || String(e.status) !== '보류' || !e.ask || core.preReset(e) || (Date.parse(e.at) || 0) < since) continue;
+    if ((me && String(e.by || '') !== me) || !okTeam(e)) continue;
+    const slug = String(e.id || n.replace(/\.json$/, '')).split('_')[0];
+    out.push({ local: false, entry: String(e.id || n.replace(/\.json$/, '')), uid: String(e.uid || e.reqId), reqId: String(e.reqId || ''), slug, pc: String(e.pc || slug), frame: String(e.frame || ''), page: String(e.page || ''),
+      q: String((e.ask && e.ask.q) || ''), at: String(e.at || ''), sent: pend.some((p) => p.startsWith(slug + '_' + e.reqId + '_')) });
+  }
+  out.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  return { items: out };
+});
+// 다른 PC 요청에 답하기(2026-12-03): 그 PC가 1분마다(writes.js handoffTick) 가져가 「답하기」와 같게 반영한다
+on('POST', '/api/answers', async ({ res, body, sendJson }) => {
+  // close:true = 종료 처리(그 PC가 보류 · 대기 요청을 「완료」로 닫음, 글은 「종료 처리 - 이유」)
+  const b = (await body()) || {}, id = String(b.entry || ''), close = !!b.close, why = String(b.reason || '').trim().slice(0, 500);
+  const txt = close ? '종료 처리' + (why ? ' - ' + why : '') : String(b.text || '').trim();
+  if (!/^[a-z0-9-]+_R\d+$/.test(id)) return sendJson(res, 400, { error: 'entry가 맞지 않습니다.' });
+  if (!txt) return sendJson(res, 400, { error: '답을 고르거나 입력해 주세요.' });
+  const slug = id.split('_')[0]; if (slug === C.pcSlug) return sendJson(res, 400, { error: '이 PC 요청은 Workbench에서 답합니다.' });
+  const e = core.readJson(path.join(C.histEntries, id + '.json'));
+  if (!e || (close ? !['보류', '대기'].includes(String(e.status)) : (String(e.status) !== '보류' || !e.ask))) return sendJson(res, 400, { error: close ? '보류 · 대기인 요청만 종료 처리할 수 있습니다.' : '질문을 기다리는 요청이 아닙니다(이미 답했거나 바뀌었을 수 있습니다).' });
+  const d = new Date(), p = (n) => String(n).padStart(2, '0'), ts = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+  const a = { to: slug, reqId: String(e.reqId), entry: id, text: txt.slice(0, 8000), resolve: close || !!b.resolve, close, by: String(b.by || myName() || C.pcName), pc: C.pcName, at: core.now() };
+  const dir = path.join(C.histDir, 'answers'); fs.mkdirSync(dir, { recursive: true });
+  core.writeJson(path.join(dir, `${slug}_${e.reqId}_${ts}.json`), a); core.syncWant();
+  return { ok: true, sent: a };
+});
+// 알림(2026-12-03, notices.js): 이 PC 로그인 사용자에게 온 것 · 읽음 표시
+on('GET', '/api/notices', () => require('./notices').mine());
+on('POST', '/api/notices', async ({ res, body, sendJson }) => {
+  const b = (await body()) || {};
+  if (b.action === 'read') return { ok: true, read: require('./notices').markRead(b.ids) };
+  // 메시지 보내기(2026-12-03): {action:'send', to(이름 | '*' = 지금 팀 전체), body}
+  if (b.action === 'send') {
+    if (C.readonly) return sendJson(res, 403, { error: '보기 전용 PC입니다.' });
+    try { return { ok: true, item: require('./notices').send(b) }; } catch (e) { return sendJson(res, 400, { error: e.message }); }
+  }
+  return sendJson(res, 400, { error: 'action은 read · send' });
+}, { readSafe: true });
+on('GET', '/api/notices/people', () => ({ items: require('./notices').people(), team: core.currentTeam() }));
+on('GET', '/api/notices/sent', () => ({ items: require('./notices').sent() }));   // 내 정보 「보낸 메시지」
 on('GET', '/api/storage', () => {
   if (!storeVal || Date.now() - storeAt >= 300000) {
     const kinds = {}; let total = 0, files = 0;
