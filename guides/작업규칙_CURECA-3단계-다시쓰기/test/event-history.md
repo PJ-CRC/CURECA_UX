@@ -97,22 +97,6 @@ started: 2026-11-25
 | 13 | 5. 대상 화면에서 찾은 고칠 점: Effect · Recommended Action 줄 순서가 T와 L 디스크립션에서 다름 | TI-EVT-01-P · LI-EVT-01-P #1 | 3단계 | 근거로 풀림 (POL-EVT-001 정의 순서 · 화면 글자 T · L 같음: Effect → Recommended Action) · C10 |
 | 14 | 5. 대상 화면에서 찾은 고칠 점: Resolution Notes 최대 글자 수가 디스크립션 300자, 케이스 그림 `0 /100자`로 다름 | LI-EVT-01-P #3, 케이스 프레임 | 3단계 | 근거로 풀림 (POL-EVT-002 규칙 5: 최대 300자) · C11 |
 | 15 | 5. 대상 화면에서 찾은 고칠 점: placeholder `Enter action details.`와 케이스 설명 글 `Enter action Details.`의 대소문자가 다름 | LI-EVT-01-P #3, 케이스 프레임 | 3단계 | C12 |
-| C13 | 일시 표기 `2025-09-29 15:57:00` · `15:57:03` · `16:01:13` | `YYYY-MM-DD hh:mm` (`2025-09-29 15:57` · `2026-09-29 16:01`) | TI-EVT-P · LI-EVT-P #3, LI-EVT-01-P #1 · #4 | COMM-4-a(1/4) 날짜 · 시간 | 같음 | O | |
-| C14 | (없음) | 노출 개수 Dropdown 추가 (Default 10 items) | TI-EVT-P #2-1 | COMM-5-g Basic Table (T-IOS 노출 개수 선택) | T만 | O | |
-| C15 | 페이지 번호에 번호 · 설명 없음 | 3-1 페이지네이션 (Type 1 Number) 번호 · 정의 · 공통 UX 참고 적음 | TI-EVT-P · LI-EVT-P #3-1 | COMM-5-l | 같음 | - | 맞음 (Common UX, 2026-12-03) |
-| C16 | 정렬되는 칸 정의 없음 (화면에 Occurred Date/Time 정렬 아이콘) | 정렬 가능한 컬럼 항목 : Occurred Date/Time 적음 | TI-EVT-P · LI-EVT-P #3 | 기존 화면 (정렬 아이콘), COMM-5-r | 같음 | - | 맞음 (기존 화면, 2026-12-03) |
-| C17 | 제거된 요소 (5 Mark as Closed · 5-1) · 4 취소선 문구 3줄 | 제거된 요소 2개 · 문구 3개 지움 (기존 디스크립션에서 이미 지운 기능) | TI-EVT-P 0 | 기존 원본 취소선 (케이스 3 결정표 3-2) | T만 | - | |
-| C18 | 1 · 3 취소선 문구 (예전 Type 목록) | 제거된 요소 0개 · 문구 2개 지움 (기존 디스크립션에서 이미 지운 기능) | LI-EVT-P 0 | 기존 원본 취소선 (케이스 3 결정표 3-2) | L만 | - | |
-| C19 | 공통 글자 규칙 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용: Event ID, Code → Event ID, code | TI-EVT-P | Common UX 4장 공통 글자 규칙 | T만 | - | 맞음 (Common UX, 2026-12-03) |
-| C20 | 공통 글자 규칙 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용: Event ID, Code → Event ID, code · Mark all as Closed → Mark All As Closed | LI-EVT-P | Common UX 4장 공통 글자 규칙 | L만 | - | 맞음 (Common UX, 2026-12-03) |
-| C21 | 화면 번호 표시 1-2(Status Toggle)에 디스크립션 블록 없음 | 1-2 Status(Toggle) 블록 적음 | LI-EVT-01-P #1-2 | 기존 화면 (번호 표시 1-2) | L만 | - | 맞음 (기존 화면, 2026-12-03) |
-| C22 | `Created Date` | `Occurred Date/Time` | TI-EVT-01-P #1 | POL-EVT-001 정의 (반영 대기 TI-EVT-01-P-R02) | T만 | - | |
-| C23 | 디스크립션 6 · 7 둘 다 「닫기」 | 7 지우고 6 하나로 | LI-EVT-01-P #6 | 반영 대기 LI-EVT-01-P-R02 (화면 번호 표시는 6까지) | L만 | - | |
-| C24 | 기능 활성화 조건 `공통 UX 참고 : COMM-3-a` | Main Mode에서만 변경 · 작성 가능, Console Mode · MS Mode는 조회만 | LI-EVT-P #4, LI-EVT-01-P #1-2 · #3 | POL-EVT-002 (반영 대기 LI-EVT-P-R03 · LI-EVT-01-P-R03) | L만 | O | |
-| C25 | Status 변경 가능 여부 없음 | Status `변경 불가` 적음 | TI-EVT-01-P #1 | POL-EVT-002 (반영 대기 TI-EVT-01-P-R03) | T만 | - | |
-| C26 | Notes `Read only 영역으로 L-IOS에서 작성했을 경우, 노출됨` | `Read only 영역, 작성된 Resolution Notes가 있을 경우 노출` | TI-EVT-01-P #3 | `reference-rules/description.md` 4절 화면마다 완결 (상대 플랫폼을 가리키지 않음) | T만 | - | |
-| C27 | 오타 · 표기 (Statue · Cureca · OPEN · Eorrer · warning) | Status · CURECA · Open · Error · Warning | TI-EVT-P · LI-EVT-P #1 · #2, TI-EVT-02-P · LI-EVT-02-P #1 | 반영 대기 TI-EVT-P-R05 · TI-EVT-P-R06 · LI-EVT-P-R04 · TI-EVT-02-P-R04 · LI-EVT-02-P-R03 | 같음 | - | 맞음 (오타, 2026-12-03) |
-| C28 | 반영 대기 "변경 후" 값 그대로: CFX96-1 · FlexibleExtraction · Starlet · Mark all 범위 · Event notifications · Main PC/콘솔용 PC · .csv · Event Detail Popup(LI-EVT-01-P) | CFX96 (1) · Flexible Extraction (1) · STARlet · 지금 검색 조건 목록 모든 페이지의 Open 전체 · Profile > General Event notifications (기본 On) · L-IOS Client Mode Main Mode, Console Mode · .csv · TI-EVT-01-P | TI-EVT-P #3 · #6, LI-EVT-P #5 · #6, TI-EVT-01-P · LI-EVT-01-P #2, TI-EVT-02-P 0 · #9, LI-EVT-02-P 0 | 반영 대기 TI-EVT-P-R06 · TI-EVT-P-R07 · LI-EVT-P-R02 · LI-EVT-P-R06 · TI-EVT-01-P-R01 · LI-EVT-01-P-R04 · TI-EVT-02-P-R01 · LI-EVT-02-P-R01 · TI-EVT-02-P-R03 | 같음 | O | |
 | 16 | 5. 대상 화면에서 찾은 고칠 점: 케이스 툴팁 예시 글 `refill.Consumables` 띄어쓰기 빠짐 → `refill. Consumables` | TI-EVT-P · LI-EVT-P 케이스 프레임 | 3단계 | C12 |
 
 ## 대상 화면의 반영 대기 항목
@@ -293,6 +277,22 @@ started: 2026-11-25
 | C10 | 디스크립션 Recommended Action → Effect 순서 | Effect → Recommended Action | LI-EVT-01-P #1 | POL-EVT-001 정의 순서 · 화면 글자 | L만 | - | |
 | C11 | 케이스 `0 /100자` | `0 /300자` | LI-EVT-01-P 케이스 | POL-EVT-002 규칙 5 | L만 | O | |
 | C12 | `Enter action Details.` · `refill.Consumables` | `Enter action details.` · `refill. Consumables` | LI-EVT-01-P 케이스, TI · LI-EVT-P 케이스 | 오타 | 같음 | - | |
+| C13 | 일시 표기 `2025-09-29 15:57:00` · `15:57:03` · `16:01:13` | `YYYY-MM-DD hh:mm` (`2025-09-29 15:57` · `2026-09-29 16:01`) | TI-EVT-P · LI-EVT-P #3, LI-EVT-01-P #1 · #4 | COMM-4-a(1/4) 날짜 · 시간 | 같음 | O | |
+| C14 | (없음) | 노출 개수 Dropdown 추가 (Default 10 items) | TI-EVT-P #2-1 | COMM-5-g Basic Table (T-IOS 노출 개수 선택) | T만 | O | |
+| C15 | 페이지 번호에 번호 · 설명 없음 | 3-1 페이지네이션 (Type 1 Number) 번호 · 정의 · 공통 UX 참고 적음 | TI-EVT-P · LI-EVT-P #3-1 | COMM-5-l | 같음 | - | 맞음 (Common UX, 2026-12-03) |
+| C16 | 정렬되는 칸 정의 없음 (화면에 Occurred Date/Time 정렬 아이콘) | 정렬 가능한 컬럼 항목 : Occurred Date/Time 적음 | TI-EVT-P · LI-EVT-P #3 | 기존 화면 (정렬 아이콘), COMM-5-r | 같음 | - | 맞음 (기존 화면, 2026-12-03) |
+| C17 | 제거된 요소 (5 Mark as Closed · 5-1) · 4 취소선 문구 3줄 | 제거된 요소 2개 · 문구 3개 지움 (기존 디스크립션에서 이미 지운 기능) | TI-EVT-P 0 | 기존 원본 취소선 (케이스 3 결정표 3-2) | T만 | - | |
+| C18 | 1 · 3 취소선 문구 (예전 Type 목록) | 제거된 요소 0개 · 문구 2개 지움 (기존 디스크립션에서 이미 지운 기능) | LI-EVT-P 0 | 기존 원본 취소선 (케이스 3 결정표 3-2) | L만 | - | |
+| C19 | 공통 글자 규칙 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용: Event ID, Code → Event ID, code | TI-EVT-P | Common UX 4장 공통 글자 규칙 | T만 | - | 맞음 (Common UX, 2026-12-03) |
+| C20 | 공통 글자 규칙 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용: Event ID, Code → Event ID, code · Mark all as Closed → Mark All As Closed | LI-EVT-P | Common UX 4장 공통 글자 규칙 | L만 | - | 맞음 (Common UX, 2026-12-03) |
+| C21 | 화면 번호 표시 1-2(Status Toggle)에 디스크립션 블록 없음 | 1-2 Status(Toggle) 블록 적음 | LI-EVT-01-P #1-2 | 기존 화면 (번호 표시 1-2) | L만 | - | 맞음 (기존 화면, 2026-12-03) |
+| C22 | `Created Date` | `Occurred Date/Time` | TI-EVT-01-P #1 | POL-EVT-001 정의 (반영 대기 TI-EVT-01-P-R02) | T만 | - | |
+| C23 | 디스크립션 6 · 7 둘 다 「닫기」 | 7 지우고 6 하나로 | LI-EVT-01-P #6 | 반영 대기 LI-EVT-01-P-R02 (화면 번호 표시는 6까지) | L만 | - | |
+| C24 | 기능 활성화 조건 `공통 UX 참고 : COMM-3-a` | Main Mode에서만 변경 · 작성 가능, Console Mode · MS Mode는 조회만 | LI-EVT-P #4, LI-EVT-01-P #1-2 · #3 | POL-EVT-002 (반영 대기 LI-EVT-P-R03 · LI-EVT-01-P-R03) | L만 | O | |
+| C25 | Status 변경 가능 여부 없음 | Status `변경 불가` 적음 | TI-EVT-01-P #1 | POL-EVT-002 (반영 대기 TI-EVT-01-P-R03) | T만 | - | |
+| C26 | Notes `Read only 영역으로 L-IOS에서 작성했을 경우, 노출됨` | `Read only 영역, 작성된 Resolution Notes가 있을 경우 노출` | TI-EVT-01-P #3 | `reference-rules/description.md` 4절 화면마다 완결 (상대 플랫폼을 가리키지 않음) | T만 | - | |
+| C27 | 오타 · 표기 (Statue · Cureca · OPEN · Eorrer · warning) | Status · CURECA · Open · Error · Warning | TI-EVT-P · LI-EVT-P #1 · #2, TI-EVT-02-P · LI-EVT-02-P #1 | 반영 대기 TI-EVT-P-R05 · TI-EVT-P-R06 · LI-EVT-P-R04 · TI-EVT-02-P-R04 · LI-EVT-02-P-R03 | 같음 | - | 맞음 (오타, 2026-12-03) |
+| C28 | 반영 대기 "변경 후" 값 그대로: CFX96-1 · FlexibleExtraction · Starlet · Mark all 범위 · Event notifications · Main PC/콘솔용 PC · .csv · Event Detail Popup(LI-EVT-01-P) | CFX96 (1) · Flexible Extraction (1) · STARlet · 지금 검색 조건 목록 모든 페이지의 Open 전체 · Profile > General Event notifications (기본 On) · L-IOS Client Mode Main Mode, Console Mode · .csv · TI-EVT-01-P | TI-EVT-P #3 · #6, LI-EVT-P #5 · #6, TI-EVT-01-P · LI-EVT-01-P #2, TI-EVT-02-P 0 · #9, LI-EVT-02-P 0 | 반영 대기 TI-EVT-P-R06 · TI-EVT-P-R07 · LI-EVT-P-R02 · LI-EVT-P-R06 · TI-EVT-01-P-R01 · LI-EVT-01-P-R04 · TI-EVT-02-P-R01 · LI-EVT-02-P-R01 · TI-EVT-02-P-R03 | 같음 | O | |
 ## 검토 질의
 
 ## 언어셋
