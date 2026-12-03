@@ -241,14 +241,26 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 | Total Samples | 화면 1-1 | |
 | STAT Samples | 화면 1-1 | |
 | Reagent | 화면 1-1 | |
+| STARMag M96 Kit | 화면 1-1 · 케이스 Case 1 | |
+| STARMag Universal Cartridge Kit | 케이스 Case 1 | |
 | Barcode | 화면 1-1 | |
 | Module | 케이스 Case 1 | |
+| Sample Pre-treatment | 케이스 Case 1 | |
+| High-throughput Extraction | 케이스 Case 1 | |
+| PCR Setup | 케이스 Case 1 | |
 | Start Date/Time | 화면 (왼쪽 리스트) · 케이스 Case 1 | |
 | End Date/Time | 화면 (왼쪽 리스트) · 케이스 Case 1 | |
 | Well No. | 화면 3-1 | |
 | Sample ID | 화면 3-1 | |
 | Product | 화면 3-1 | |
 | Sample Type | 화면 3-1 | |
+| RP1 | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
+| RP2 | 화면 3 · 케이스 Case 2 | |
+| RP3 | 화면 3 · 케이스 Case 2 | |
+| PB | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
+| Saliva | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
+| Aspirate | 화면 3 · 케이스 Case 2 | |
+| Sputum | 화면 3 · 케이스 Case 2 | |
 | Please select a sample from the Plate. | 디스크립션 3 · 케이스 Case 2 | LID-SPT-030 |
 | Unselected | 케이스 Case 2 | |
 | Selected | 케이스 Case 2 | |
