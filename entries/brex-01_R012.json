@@ -2,11 +2,11 @@
   "id": "brex-01_R012",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-03T13:43:49+09:00",
+  "status": "진행 중",
+  "at": "2026-12-03T13:44:35+09:00",
   "createdAt": "2026-12-02T20:06:04+09:00",
   "by": "서보경",
-  "doneBy": "서보경",
+  "doneBy": "Claude",
   "pc": "BREX_01",
   "reqId": "R012",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,24 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "dashboard(all) 메뉴 옮겨줘\n\n이전 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-39155&t=IZQQjTvEOD02fTit-1",
-  "note": "",
+  "note": "Q21 답(시간 값 DB 글자) 반영 - 언어셋 · UX 화면 맞추기 중\n\n작업 기준: basis 2026-12-03 13:41 · 작업규칙 rules @2026-12-02 22:04 · 정책서 policy @2026-12-03 10:57 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary @2026-12-03 13:30 · 화면 정의서 screens @2026-12-03 13:38",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "4906:190",
-      "name": "TI-ADS"
-    },
-    {
-      "nodeId": "4908:692",
-      "name": "TI-ADS/Case"
-    },
-    {
-      "nodeId": "4910:692",
-      "name": "TI-ADS-P"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
