@@ -1,18 +1,28 @@
 {
-  "reportAt": "2026-12-03T17:20:11+09:00",
+  "reportAt": "2026-12-03T17:21:11+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
   "os": "windows",
   "version": "0.33.2",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: PENDING R025 · 강도 medium",
-  "statusAt": "2026-12-03T17:20:09+09:00",
+  "status": "limit",
+  "msg": "Claude 사용 한도에 걸려 19:01에 다시 시작합니다. 그 사이 요청은 「대기」로 남습니다.",
+  "statusAt": "2026-12-03T17:21:01+09:00",
   "claude": "따로 설치",
   "claudeWay": "",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-03T17:21:01+09:00",
+      "kind": "limit",
+      "text": "사용 한도 — 19:01까지 쉼: PENDING R025 (「대기」로 돌림: R025)"
+    },
+    {
+      "at": "2026-12-03T17:21:00+09:00",
+      "kind": "error",
+      "text": "오류 응답으로 끝남 (ok false, 894초)"
+    },
     {
       "at": "2026-12-03T17:03:15+09:00",
       "kind": "error",
@@ -214,9 +224,9 @@
       "at": "2026-12-03T17:06:00+09:00",
       "what": "PENDING R025 · 강도 medium",
       "resume": false,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-03T17:21:00+09:00",
+      "ok": false,
+      "sec": 894
     },
     {
       "at": "2026-12-03T16:54:25+09:00",
