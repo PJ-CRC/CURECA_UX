@@ -5,8 +5,8 @@ menu: Event History (EVT)
 cids: [TI-EVT-P, LI-EVT-P, TI-EVT-01-P, LI-EVT-01-P, TI-EVT-02-P, LI-EVT-02-P]
 policies: []            # 2단계: 고칠 정책 없음 (2026-11-26)
 cid_system:
-figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3577-18413
-test: false
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5029-241188   # 시험: daye_re 페이지. asis = daye_re2 페이지
+test: true            # 3단계 새 판 시험 (테스트 1, 2026-12-03). 원본: work-logs/20261125-서보경-event-history.md @ history f873fb633 (3단계 시작 직전)
 basis_start: 2026-11-25 21:17 · history 5ec517c7
 basis:
 basis_versions:
