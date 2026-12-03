@@ -147,9 +147,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
       - Start Date/Time : <span style="color:red">그 단계의 Module이 96-DWP를 넘겨받아 Barcode를 읽은 시점</span>
       - End Date/Time : <span style="color:red">그 단계 작업이 끝나 96-DWP가 Module에서 나온 시점</span>
 
-#### 1-1. Plate에 사용된 시약이 N개일 경우
+#### 1-1. Plate에 사용된 <span style="color:red">Reagent</span>가 N개일 경우
 
-- 1-1. Plate에 사용된 시약이 N개일 경우
+- 1-1. Plate에 사용된 <span style="color:red">Reagent</span>가 N개일 경우
   - 정의
     - Plate에 사용된 <span style="color:red">Reagent의 Lot이</span> N개일 경우 <span style="color:red">Barcode</span>만 추가 노출
     - <span style="color:red">단, 해당 케이스는 STARMag Universal Cartridge Kit 에만 해당 (STARMag M96 Kit은 Lot가 무조건 1개로 적용)</span>
