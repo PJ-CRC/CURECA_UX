@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261203-154031",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T15:40:31+09:00",
+  "from": "2026-12-03T14:43:04+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "이것만 잠깐 시험해보고 넘어갈까? 중요한 문제라 그래",
+  "turns": 17,
+  "models": {
+    "claude-opus-5-5": 82
+  },
+  "calls": 82,
+  "input": 204,
+  "cacheWrite": 127933,
+  "cacheRead": 65977571,
+  "output": 74910,
+  "total": 66180618,
+  "usd": 15.718
+}
