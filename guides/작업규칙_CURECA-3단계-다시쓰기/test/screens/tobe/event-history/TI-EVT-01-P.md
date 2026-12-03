@@ -30,7 +30,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 - Event History의 특정 Event 상세 정보가 노출되는 화면
 - 진입 방법
   - Event History 목록에서 특정 Event 클릭 시 진입
-    - 이중 Popup이 아닌, Event Popup 내에서 목록 → 상세로 전환되는 구조
+    - 이중 <span style="color:red">Popup</span>이 아닌, Event <span style="color:red">Popup</span> 내에서 목록 → 상세로 전환되는 구조
 - User Type : Service, Admin, User
 
 **1  Event Info**
@@ -46,21 +46,21 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
   - 참고 문서명 : [SRD] CURECA Prep 및 Dx 장비 Event 정의
 - Recommended Action : Event Code에 따라 정의된 조치 방법 노출
 - Level : Event의 중요도를 나타내며, Error 또는 Warning 값으로 구분
-- Status : Event Status 값인 Open 또는 Closed 노출, 변경 불가
-- Occurred Date/Time : Event 발생 일시
+- Status : Event Status 값인 Open 또는 Closed 노출, <span style="color:red">변경 불가</span>
+- <span style="color:red">Occurred Date/Time : Event 발생 일시</span>
   - 표기 : YYYY-MM-DD hh:mm
 - 공통 UX 참고 : COMM-5-j
 - 정책 참고 : POL-EVT-001
 - 정책 참고 : POL-EVT-002
 
 **2  Instrument Info**
-- Event가 Instrument에서 발생한 경우, 해당 Instrument의 Module / Unit / Process 정보 노출
+- Event가 <span style="color:red">Instrument</span>에서 발생한 경우, 해당 <span style="color:red">Instrument</span>의 Module / Unit / Process 정보 노출
 - Event가 Module 단위에서만 유효한 경우, Unit 값은 '-' 노출
-- Instrument와 무관한 Event의 경우, Module / Unit / Process 전체를 '-' 노출
+- <span style="color:red">Instrument</span>와 무관한 Event의 경우, Module / Unit / Process 전체를 '-' 노출
 - 정책 참고 : POL-EVT-001
 
 **3  Notes**
-- Read only 영역, 작성된 Resolution Notes가 있을 경우 노출
+- <span style="color:red">Read only 영역, 작성된 Resolution Notes가 있을 경우 노출</span>
 - 정책 참고 : POL-EVT-002
 
 **4  Updated Date/Time, Updated by**
@@ -75,7 +75,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
   - 이전 페이지 유지 : 사용자가 특정 페이지(예: 페이지 3)에서 상세 페이지로 진입한 경우, 이전에 조회하던 페이지(페이지 3)로 복귀
 
 **6  닫기**
-- 클릭 시, Event Popup 닫힘
+- 클릭 시, Event <span style="color:red">Popup</span> 닫힘
 
 ## 케이스
 
