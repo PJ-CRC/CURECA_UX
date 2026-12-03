@@ -25,6 +25,15 @@
 | TI-DAS-R06 | Dashboard | Dashboard (TI-DAS) | 기준 자료 변경 | "Dashboard Info 페이지"를 참고하라고만 적음 | 정의는 정책 ID로 참조 (Today’s Orders 집계 기준은 SMP·TST 정책, 노출 조건은 INV 정책을 쓸 때 옮김) | 헌법 3조 | 반영 완료 (2026-12-02) |
 | TI-DAS-R07 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Module 이름과 번호 붙여 씀: High-throughput Extraction(1), PCR Setup(1) | High-throughput Extraction (1) | 이름 (번호) 띄어쓰기 | 반영 완료 (2026-12-02) |
 | TI-DAS-R08 | Dashboard | Dashboard (TI-DAS) | 점검 발견 | Event 툴팁 예시 "ER-0112, 유닛의 상태를 확인해주세요." (한국어) | 영어 화면 문구로: [High-throughput Extraction (3)] / E0001, Plate Gripper Failure. (LI-DAS와 같게, 2026-11-30 요청자 답) | `old-rules/language-set.md` | 반영 완료 (2026-12-02) |
+| TI-ADS-R01 | Dashboard(All) | Dashboard(All) (TI-ADS) | 점검 발견 | 0 "최대 3개 장비까지 보여지는 구조이며" 문장이 끊김 | 0에 「CURECA를 2대 이상 설치한 고객에게만 보이는 메뉴. 설치한 CURECA(최대 3대)를 장비 카드로 나란히 보여 줌」 (POL-COM-005) | 디스크립션 | 반영 완료 (2026-12-03) |
+| TI-ADS-R02 | Dashboard(All) | Dashboard(All) (TI-ADS) | 점검 발견 | 장비명 형식이 디스크립션은 "CURECA (Index)", 화면은 "CURECA(1)", "CURECA #3" | GNB CURECA (1), 세 번째 카드 CURECA (3), 디스크립션 #1 CURECA (Index) 그대로 | 이름 (번호) 띄어쓰기 | 반영 완료 (2026-12-03) |
+| TI-ADS-R03 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | Not tested | Not Tested | `glossary/status-values.csv` | 반영 완료 (2026-12-03) |
+| TI-ADS-R04 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 9 "지정된 4개의 상태값" | 9 「Module 상태 Ready · Running · Paused · Error 4개만 표시」 (POL-EQP-001) | POL-EQP-001 | 반영 완료 (2026-12-03) |
+| TI-ADS-R05 | Dashboard(All) | Dashboard(All) (TI-ADS) | 기준 자료 변경 | 10 "사용 여부가 '사용' 상태인 Module" | 10 「Enabled인 Module」 (POL-EQP-009) | POL-EQP-009 | 반영 완료 (2026-12-03) |
+| TI-ADS-P-R01 | Dashboard(All) | Edit Display Name Popup (TI-ADS-P) | 점검 발견 | 화면 이름 "Edit Display Nam Popup" | Edit Display Name Popup | 오타 | 반영 완료 (2026-12-03) |
+| TI-ADS-P-R02 | Dashboard(All) | Edit Display Name Popup (TI-ADS-P) | 점검 발견 | "Change how this instruments appears on your dashboard." | Change how this instrument appears on your dashboard. | 영어 문법 | 반영 완료 (2026-12-03) |
+| TI-ADS-P-R03 | Dashboard(All) | Edit Display Name Popup (TI-ADS-P) | 점검 발견 | 값이 입력돼 있는데 글자 수가 "0 / 30" | 26 / 30 (입력 글자 수와 맞춤) | 화면 | 반영 완료 (2026-12-03) |
+| TI-ADS-P-R04 | Dashboard(All) | Edit Display Name Popup (TI-ADS-P) | 기준 자료 변경 | Display Name 규칙(최대 30자, 빈 값 허용 여부, 누가 바꿀 수 있는지)이 정책에 없음 | #1에 「최대 30자. 비우고 저장하면 Display Name을 지우고 CURECA (Index)로 보임」, User Type 기존 그대로 (POL-COM-005 정의, 정책서는 고치지 않음) | 헌법 8조 | 반영 완료 (2026-12-03) |
 | LI-EVT-01-P-R01 | Event History | Event History Detail (LI-EVT-01-P) | 기준 자료 변경 | Notes "최대 500자 → 300자" | 300자 (500자는 취소선으로 제거됨) | Figma 취소선, POL-EVT-002 | 제외 (2026-11-04, 취소선) |
 | LI-EVT-P-R01 | Event History | Event History (LI-EVT-P) | 점검 발견 | 1·3에 Event Type 옛 값과 새 값이 함께 있음 | 옛 값은 취소선으로 이미 제거됨 | Figma 취소선 | 제외 (2026-11-04, 취소선) |
 | TI-EVT-01-P-R04 | Event History | Event History Detail (TI-EVT-01-P) | 기준 자료 변경 | Effect의 참고 문서 "[SRD] CURECA Prep 및 Dx 장비 Event 정의"가 기준 출처 목록에 없음 | 값은 고객·개발사가 관리하는 문서를 따름. 저장소에 넣지 않음 | POL-EVT-001 규칙 7 | 제외 (2026-11-04, 바꿀 것 칸 참고) |
