@@ -14,7 +14,7 @@ policies: [POL-SMP-002, POL-SMP-005, POL-SMP-010, POL-COM-006]
 basis: 2026-12-03 19:17 · history c7bcf26f4
 basis_versions: rules @2026-12-03 (3단계는 작업규칙_CURECA-3단계-다시쓰기 step3 · step3-case3, 요청자 지정) · policy · glossary · screens · common_ux @basis 시각
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5142-4
 ---
 # LI-SPT-02 96-DWP
 
