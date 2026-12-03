@@ -28,8 +28,8 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 
 **0  Event History 화면**
 - 정의
-  - CURECA Instrument 또는 System에서 이상 상태 발생 시, Error 및 Warning 메시지를 조회하고 관리하는 메뉴
-  - Event 메뉴는 Popup으로 제공
+  - <span style="color:red">CURECA Instrument</span> 또는 <span style="color:red">System</span>에서 이상 상태 발생 시, Error 및 Warning 메시지를 조회하고 관리하는 메뉴
+  - Event 메뉴는 <span style="color:red">Popup</span>으로 제공
 - 진입 방법
   - 상단 Bar의 Event 아이콘 클릭 시 진입
   - 각 화면(페이지)에 노출된 Event 아이콘 클릭 시에도 동일하게 진입
@@ -40,7 +40,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 - 입력 및 선택 후 [Search] 버튼 클릭 시, 해당되는 값 노출
 - Event ID, Code : 정확히 일치하는 값만 노출
 - Type (Event Type)
-  - Default : All / 데이터 : All, Instrument, Inventory, Sample, System
+  - <span style="color:red">Default : All</span> / 데이터 : All, Instrument, Inventory, Sample, System
   - 정렬 기준 : 위에 적힌 순서대로 노출
 - Module
   - Module의 타입으로 검색하는 필터
@@ -65,23 +65,23 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 - Total Event : 목록에 노출된 총 Event 개수 노출
 - Open : 목록에 노출된 전체 리스트에서 Status가 Open인 값의 개수 총합 노출
 
-**2-1  노출 개수(Dropdown)**
-- Default : 10 items
-- 드롭다운 리스트 항목
-  - 10 items, 30 items, 50 items, 100 items
-- 공통 UX 참고 : COMM-5-g
+**2-1  <span style="color:red">노출 개수(Dropdown)</span>**
+- <span style="color:red">Default : 10 items</span>
+- <span style="color:red">드롭다운 리스트 항목</span>
+  - <span style="color:red">10 items, 30 items, 50 items, 100 items</span>
+- <span style="color:red">공통 UX 참고 : COMM-5-g</span>
 
 **3  목록**
 - 한 페이지에 최대 10개 노출
 - 정렬
   - Default : Occurred Date/Time 기준 최신순(내림차순)
   - 최초 진입 시, 상단 기간 검색의 Default 기간에 맞춰서 오늘 기준 7일 전까지의 데이터만 노출
-  - 정렬 가능한 컬럼 항목 : Occurred Date/Time
+  - <span style="color:red">정렬 가능한 컬럼 항목 : Occurred Date/Time</span>
 - 텍스트는 1줄까지만 노출 / 데이터 값이 영역을 초과할 경우 '…'으로 노출
-  - '…' 노출 영역에 마우스 오버 시 전체 데이터(추가 정보) Tooltip으로 노출
+  - '…' 노출 영역에 마우스 오버 시 전체 데이터(추가 정보) <span style="color:red">Tooltip</span>으로 노출
 - 컬럼 항목
   - Type : Instrument, Inventory, Sample, System
-  - Occurred Date/Time : YYYY-MM-DD hh:mm
+  - Occurred Date/Time : <span style="color:red">YYYY-MM-DD hh:mm</span>
 - 동작
   - 행 클릭 시 상세 노출 : TI-EVT-01-P
 - 공통 UX 참고 : COMM-5-g
@@ -90,9 +90,9 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 - 공통 UX 참고 : COMM-5-j
 - 케이스 참고 : TI-EVT-P/Case > Case 1
 
-**3-1  페이지네이션**
-- Pagination 유형 : Type 1 Number
-- 공통 UX 참고 : COMM-5-l
+**3-1  <span style="color:red">페이지네이션</span>**
+- <span style="color:red">Pagination 유형 : Type 1 Number</span>
+- <span style="color:red">공통 UX 참고 : COMM-5-l</span>
 
 **4  Status - Open/Closed**
 - Open 또는 Closed 값 노출
@@ -102,11 +102,11 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 - 클릭 시, 윈도우 탐색기가 호출되며, 원하는 경로 지정 가능
 - 대상 범위 : 목록에 노출된 전체 리스트
 - 저장 항목 : Detail에서 제공되는 모든 내용
-- 형식 : .csv
+- 형식 : <span style="color:red">.csv</span>
 - 정책 참고 : POL-COM-006
 
 **7  닫기**
-- 클릭 시, Popup 닫힘
+- 클릭 시, <span style="color:red">Popup</span> 닫힘
 
 ## 케이스
 
