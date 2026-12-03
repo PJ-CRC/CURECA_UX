@@ -154,6 +154,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Protocol Setting | 화면 제목 | |
 | Pre-Treatment Protocol | 화면 1 | |
 | Extraction Protocol | 화면 1 | |
 | Protocol Name | 화면 2-1 · 4-1 | |
