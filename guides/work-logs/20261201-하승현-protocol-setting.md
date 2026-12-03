@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남               # 진행 중 | 끝남 | 멈춤
 requester: 하승현
 menu: Setting · Protocol Setting (STN-03)
 cids: [TI-STN-03-01, TI-STN-03-01-01, TI-STN-03-01-02, TI-STN-03-01-02-01-V, TI-STN-03-01-02-01-M, TI-STN-03-02, TI-STN-03-02-01, TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-01, LI-STN-03-01-02, LI-STN-03-01-02-01, LI-STN-03-02, LI-STN-03-02-02]
@@ -27,9 +27,9 @@ started: 2026-12-01
 | 2. 근거 · 분석 | 2026-12-01 | 요청자 확인 (2026-12-01) | 논의 대상 DS-0027 · DS-0028 · DS-0029 만듦 (모두 논의 중), Q1 ~ Q10 · C1 ~ C9 |
 | 3. 화면 설계 | 2026-12-02 | 기계 검사 통과 (2026-12-02) | 화면 MD 14개 · Figma 섹션 14개 (케이스 프레임 6개), Confirm_036, 사용자 확인 목록 질문 대기 10 · 변경 확인 13 |
 | 4. 수정 · 확인 | 2026-12-03 | 통과 (2026-12-03) | UX 확정 (2026-12-03) · UI 확정 (2026-12-03) · UI 확정 뒤 요청자 확인 26 답으로 C32 고침 (표 머리 글자 2개, UI팀에 넘길 것은 R022 보고에 그 두 줄만) |
-| 5. 완료 | | | |
+| 5. 완료 | 2026-12-03 | 통과 (2026-12-03) | 반영 |
 
-이어서 작업할 곳: 5단계 · 절차 1 최종 확인 모음 (R022 보고에 냄: 새 CID · IA 변경 없음, 권한 · 모드 표와 화면 MD 같음, 논의 대상 3개 결정, 반영 대기 17개, 끝난 방식 반영), 절차 2 순서 1 IA 해당 없음 · 2 반영 대기 17개 `반영 완료 (2026-12-03)`로 closed.md에 옮김 · 3 User Type 해당 없음 · 4 정책 (POL-TST-006 규칙 7 고침 · 9 · 10 추가, DS-0027 ~ 29 종료) · 5 언어셋 (setting-protocol.md 새 줄 30 LID-STN-453 ~ 482 · ref 5, 표기 규칙 9 ID, CID 정리, history.md 46줄, 화면 MD 14개 ID 채움, 다른 화면 표기 규칙 반영 대기 32개) · 6 Common UX 해당 없음 · 7 화면 변경 이력 9줄 넣음 · 8 Alert / Confirm 페이지 (Confirm_036 · Alert_057 새 줄, Confirm_010 · 012 · Alert_017 사용 화면 표에 있음 확인, Confirm_009 CID 빼기는 요청자 확인 28에 걸림) · 9 요청자 확인 28 뺌 → Confirm_009 고침 · 절차 3 마침 점검 중 (단계 표 · IA 해당 없음 · 반영 대기 작업 중 0 · closed 17 · 영향 화면 없음 · DS-0027 ~ 29 종료 · 화면 변경 이력 · Alert / Confirm 통과), LID-STN-063 Step / STEP이 Run 작업과 부딪쳐 요청자 확인 29 물음, 답 기다림 — 답 받으면 Step: 이 작업 화면 반영 대기 3개(R02) `제외`로 closed.md / STEP: 언어셋 LID-STN-063 Step → STEP(setting-protocol.md · run.md · material-setup.md · sample-tracking.md의 LID-STN-063 줄 · history.md 줄) · 반영 대기 32개 `제외`로 closed.md, 그 뒤 "이 작업이 남긴 것" 채우고 닫음 (다시 읽을 곳: 5단계 절차 3 / 작업 기록 "요청자 확인" 29 · "이 작업이 남긴 것")
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-03)
 
 ## 요청
 
@@ -449,7 +449,7 @@ started: 2026-12-01
 | DB 맞춤 (CID 추가) | LI-STN-03-01-02-01 화면 4 (n = 1 ~ 5) · TI-STN-03-01-02-01-M 화면 3 (n = 1 ~ 5) · TI-STN-03-01-02-01-V 화면 6 (n = 1 ~ 5) |  | No. {n} | DB 그대로 | 있음 (LID-STN-146) |
 | DB 맞춤 (CID 추가) | LI-STN-03-02-02 화면 2 (Plate Name) · TI-STN-03-02-02-M 화면 1 (Plate Name) · TI-STN-03-02-02-V 화면 2 (Plate Name) |  | MB | DB 그대로 | 공통에 있음 (LID-COM-TRM-195) |
 | DB 맞춤 (CID 추가) | TI-STN-03-01-02-01-M 화면 5 · TI-STN-03-02 화면 2-2 |  | Reset | DB 그대로 | 있음 (LID-EVT-022) |
-| DB 맞춤 (표기) | LI-STN-03-02-02 화면 3 · TI-STN-03-02-02-M 화면 2 · TI-STN-03-02-02-V 화면 3 | LID-STN-063 | STEP → Step (표기 규칙) | O | 있음 (LID-STN-063) |
+| DB 맞춤 (표기) | LI-STN-03-02-02 화면 3 · TI-STN-03-02-02-M 화면 2 · TI-STN-03-02-02-V 화면 3 | LID-STN-063 | STEP → Step (표기 규칙) | O | 있음 (LID-STN-063) — 5단계 요청자 확인 29로 바뀜: LID-STN-063은 STEP (Run 작업 결정대로), 이 작업 화면 Step은 새 줄 LID-STN-483 (2026-12-03) |
 | DB 맞춤 (제거) | LI-STN-03-01 상세 보기 / 테이블 컬럼 값 · LI-STN-03-01-02 상세 보기 / 테이블 컬럼 값 · LI-STN-03-02 상세 보기 / 테이블 컬럼 값 · TI-STN-03-01 상세 보기 / 테이블 컬럼 값 · TI-STN-03-01-02 상세 보기 / 테이블 컬럼 값 · TI-STN-03-02 상세 보기 / 테이블 컬럼 값 | LID-STN-012 | Details | DB 그대로 | 있음 |
 | DB 맞춤 (제거) | LI-STN-03-01-02 씨젠 프로토콜 배지 · TI-STN-03-01-02 씨젠 프로토콜 배지 | LID-STN-013 | SG protocol | DB 그대로 | 있음 |
 | DB 맞춤 (제거) | LI-STN-03-01-02 탭 명 / 상세 화면 타이틀 · TI-STN-03-01-02 탭 명 / 상세 화면 타이틀 | LID-STN-002 | Pre-Treatment Protocol | DB 그대로 | 있음 |
@@ -509,7 +509,7 @@ started: 2026-12-01
 | 26 | 2026-12-03 | 4단계 · 절차 4 순서 1 (예외, 공통 글자 규칙과 다른 화면 글자) | Protocol Details (Modify) (TI-STN-03-01-02-01-M) 케이스 Case 1-1 필드 정의 표 머리 `Process number` · `Process name` — 표 항목명은 단어마다 첫 글자 대문자(UX가이드 4장 공통 글자 규칙): 규칙대로 (`Process Number` · `Process Name`) / 화면 글자로 (지금 그대로) / 직접 적음 | TI-STN-03-01-02-01-M 케이스 Case 1-1 · Language ID 없음 (새로 넣을 줄) | 화면 그대로 · 언어셋 "새로 넣을 줄"에 지금 글자로 둠 | 규칙대로 (2026-12-03, R022) — C32로 고침, 언어셋 두 줄 `신규` `Process Number` · `Process Name` |
 | 27 | 2026-12-03 | 4단계 · 절차 4 순서 5 | UI팀에 넘길 것을 보여 줌 (`templates/ui-handover.md`, 케이스 3 — 작업 범위 · 언어셋만) | 요건 1 · 14화면 | | 보여 줌 (2026-12-03, R022) — UI 확정됨, 바뀐 것 없음 (2026-12-03, R022) |
 | 28 | 2026-12-03 | 5단계 · 절차 2 순서 8 (Alert / Confirm 페이지) | Confirm_009 줄 Menu (CID) 칸 `Setting (LI-STN-02, TI-STN-03-01-01, TI-STN-03-01-02-01-M, TI-SVS-01-P)`에서 이 작업 CID 둘을 뺄지 — 카탈로그는 C6으로 뺐으나 5단계 고치는 범위는 「CID 더하기」만 정함: 뺌 (카탈로그대로) / 그대로 | Confirm_009 (`4180:33300`) · TI-STN-03-01-01 · TI-STN-03-01-02-01-M | Figma 표 그대로 둠 | 뺌 (2026-12-03, R022) — Confirm_009 Menu 칸 `Setting (LI-STN-02, TI-SVS-01-P)`로 고침 |
-| 29 | 2026-12-03 | 5단계 · 절차 3 마침 점검 (예외, 문서끼리 부딪침) | `LID-STN-063` 표기: 작업 기록 20261130-정다예-run 요청자 확인 5(2026-12-02)로 STEP이 됐고 이 작업 화면에 Step → STEP 반영 대기 3개(LI-STN-03-02-02-R02 · TI-STN-03-02-02-V-R02 · TI-STN-03-02-02-M-R02, 대기)가 있는데, 이 작업 5단계 순서 5(앞 세션)가 묻지 않고 STEP → Step으로 되돌리고 다른 화면에 STEP → Step 반영 대기 32개를 만듦: Step (지금대로, 이 작업 화면 반영 대기 3개 제외) / STEP (언어셋 되돌림, 반영 대기 32개 제외, 3개는 대기로 둠) | LID-STN-063 · LI-STN-03-02-02 · TI-STN-03-02-02-V · TI-STN-03-02-02-M · 반영 대기 32개 (pending/open.md LI-RUN · LI-TSS · SPT) | 언어셋 · 반영 대기 지금 그대로 둠 | |
+| 29 | 2026-12-03 | 5단계 · 절차 3 마침 점검 (예외, 문서끼리 부딪침) | `LID-STN-063` 표기: 작업 기록 20261130-정다예-run 요청자 확인 5(2026-12-02)로 STEP이 됐고 이 작업 화면에 Step → STEP 반영 대기 3개(LI-STN-03-02-02-R02 · TI-STN-03-02-02-V-R02 · TI-STN-03-02-02-M-R02, 대기)가 있는데, 이 작업 5단계 순서 5(앞 세션)가 묻지 않고 STEP → Step으로 되돌리고 다른 화면에 STEP → Step 반영 대기 32개를 만듦: Step (지금대로, 이 작업 화면 반영 대기 3개 제외) / STEP (언어셋 되돌림, 반영 대기 32개 제외, 3개는 대기로 둠) | LID-STN-063 · LI-STN-03-02-02 · TI-STN-03-02-02-V · TI-STN-03-02-02-M · 반영 대기 32개 (pending/open.md LI-RUN · LI-TSS · SPT) | 언어셋 · 반영 대기 지금 그대로 둠 | STEP, Protocol Setting 화면 Step은 컬럼 구분 값이라 그대로 · 반영 대기로 두지 않음 (2026-12-03, R022) → LID-STN-063 STEP (ref 줄 11개 함께) · 세 화면 Step은 LID-STN-483 새 줄 · 화면 MD 3개 ID 바꿈, 반영 대기 STEP → Step 29개 · 이 작업 화면 Step → STEP 3개 제외로 closed.md, TI-SPT-01-02-R06 · LI-SPT-01-02-R05에서 STEP 부분 뺌 |
 
 ## 이 작업의 논의 대상
 
@@ -521,5 +521,5 @@ started: 2026-12-01
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
+- 다른 화면의 반영 대기 항목 (2026-12-03, 3개, 근거 Common UX 4장 공통 글자 규칙 · 언어셋 표기 규칙 줄): TI-SPT-01-02-R06 · LI-SPT-01-02-R05 (Standby State Setting Conditions · Operation Conditions), LI-TSS-RGE-02-R11 (Not Used). STEP → Step 29개는 요청자 확인 29로 제외 (2026-12-03)
 - 고친 카탈로그 줄: Confirm_036 새 줄 (Protocol · Process 삭제 확인, TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01) / Confirm_010 · Confirm_012 사용 화면에 TI-STN-03-02-01 더함 / Alert_017 사용 화면에 TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01 · TI-STN-03-02-02-M 더함 / Confirm_009 사용 화면에서 TI-STN-03-01-01 · TI-STN-03-01-02-01-M 뺌 (C6) (`alert/alert-catalog.csv`, 2026-12-01) / Alert_057 새 줄 (Extraction Protocol 25개일 때 [Copy], TI-STN-03-02, Q11 · C28, 2026-12-03) — Confirm_036 · Alert_057 새 줄, Confirm_010 · Confirm_012 · Alert_017 사용 화면 Figma 반영 (2026-12-03, 끊긴 앞 세션이 넣어 둔 것을 표에서 확인) / Confirm_009 사용 화면에서 두 CID 뺌 Figma 반영 (2026-12-03, 요청자 확인 28)
