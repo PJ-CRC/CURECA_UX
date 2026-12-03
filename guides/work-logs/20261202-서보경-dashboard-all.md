@@ -254,6 +254,7 @@ started: 2026-12-02
 | C28 | #12 「해당 CURECA Instrument에서 상태가 Open인 Event의 Error 개수 · Warning 개수 노출」 (C20 · C21에서 「Instrument」로 씀) | #12 「해당 CURECA 전체(장비 통합) 기준으로 상태가 Open인 Event의 Error 개수 · Warning 개수 노출 (Module별 개수가 아님)」 | | TI-ADS #12 | 검토 질의 5 | 단독 | - | 맞음 (2026-12-03) |
 | C29 | 디스크립션의 빨간 글 (변경 확인 · 질문 대기의 답으로 바뀐 글: TI-ADS #0 · #9 · #10 · #11 · #12 · TI-ADS/Case Case 1-1 설명, TI-ADS-P #0 · #1) | 빨간색을 검정(행의 기본 글색)으로 바꿈 - 글은 그대로 | | TI-ADS #0 · #9 ~ #12 · TI-ADS/Case Case 1-1 · TI-ADS-P #0 · #1 | 검토 질의 6 | 단독 | - | 맞음 (2026-12-03) |
 | C30 | 디스크립션에서 CURECA 한 대(여러 Module을 묶은 장비 전체)를 부르는 말: 「CURECA Instrument」 · 「각 Instrument」 · 「선택한 Instrument」 · 「Instrument 이름」 · 「(CURECA) Instrument Dashboard」 · #12 「CURECA 전체(장비 통합)」 · TI-ADS-P 「CURECA 전체 Instrument」 | 「CURECA 통합 장비」(「Instrument Dashboard의」 → 「CURECA 통합 장비 Dashboard의」, 「CURECA Instrument Dashboard에」 → 「CURECA 통합 장비의 Dashboard에」). 화면 라벨(Instrument Status&Info · Instrument Status · Instrument Info · Instrument Unit)과 카드 이름 「Instrument 카드」는 그대로. 글색은 C29대로 검정 | | TI-ADS #0 · #1 · #2 · #3 · #4 · #5 · #6 · #7 · #8 · #10 · #12, TI-ADS-P #0 | 요청자 확인 17의 답, `glossary/terms.csv` CURECA 통합 장비 | 단독 | - | 맞음 (2026-12-03) |
+| C31 | 디스크립션의 카드 이름 「Instrument 카드」 (C30에서 그대로 둠) | 「CURECA 통합 장비 카드」 (화면 MD 「화면에 넣은 값」 표의 같은 말도) | | TI-ADS #0 · #11 · TI-ADS/Case Case 1-1 | 요청자 확인 18의 답 | 단독 | - | 맞음 (2026-12-03) |
 
 ## 검토 질의
 

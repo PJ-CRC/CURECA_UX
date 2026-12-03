@@ -30,8 +30,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 - 정의
   - CURECA 통합 장비를 여러 개 설치할 경우 보여지는 메뉴이다. 각 CURECA 통합 장비의 통합 상태가 요약되어 보여진다.
   - CURECA를 2대 이상 설치한 고객에게만 보이는 메뉴
-  - 설치한 CURECA(최대 3대)를 Instrument 카드로 나란히 보여 줌
-  - Instrument 카드 노출 순서 : CURECA Index 순서 (왼쪽부터 오름차순)
+  - 설치한 CURECA(최대 3대)를 CURECA 통합 장비 카드로 나란히 보여 줌
+  - CURECA 통합 장비 카드 노출 순서 : CURECA Index 순서 (왼쪽부터 오름차순)
 - User Type : Service, Admin, User
 - 정책 참고 : POL-COM-005
 
@@ -90,7 +90,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 - 정책 참고 : POL-EQP-009
 
 **11  [전체화면 보기] 버튼**
-- 클릭 시 브라우저 전체 화면 모드로 전환, LNB · GNB 없이 콘텐츠 영역(총 Today’s Orders · Instrument 카드)만 화면 전체에 맞춰 노출
+- 클릭 시 브라우저 전체 화면 모드로 전환, LNB · GNB 없이 콘텐츠 영역(총 Today’s Orders · CURECA 통합 장비 카드)만 화면 전체에 맞춰 노출
 - 전체 화면에서 우측 하단 [X] 버튼 클릭 시 전체 화면 모드를 끝내고 기존 화면으로 복귀
 - 공통 UX 참고 : COMM-5-c
 - 케이스 참고 : TI-ADS/Case > Case 1
@@ -109,7 +109,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 
 #### 1-1. [전체화면 보기] 버튼 클릭 시
 
-- 브라우저 전체 화면 모드로 전환, LNB · GNB 없이 콘텐츠 영역(총 Today’s Orders · Instrument 카드)만 화면 전체에 맞춰 노출
+- 브라우저 전체 화면 모드로 전환, LNB · GNB 없이 콘텐츠 영역(총 Today’s Orders · CURECA 통합 장비 카드)만 화면 전체에 맞춰 노출
 - (11) 우측 하단 [X] 버튼 클릭 시 전체 화면 모드를 끝내고 기존 화면으로 복귀
 - 마우스 커서 이동 시 [X] 버튼 페이드인 노출, 움직임이 없으면 페이드아웃 미노출
 
@@ -125,14 +125,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 | --- | --- | --- | --- |
 | 1 | GNB CURECA 선택 | CURECA (1) | POL-COM-005 정의, 반영 대기 TI-ADS-R02 (기존 원본 CURECA(1)) |
 | 2 | 총 Today’s Orders | Orders 16,560 · Pending 16,560 · In Progress 16,560 · Completed 16,560 | 기존 원본 그대로 (`Dashboard-all_asis` TI-ADS 3543:39820) |
-| 3 | Instrument 카드 머리 (왼쪽부터) | CURECA 1, Main building 2F · CURECA 2, R&D building 5F · CURECA (3) | 기존 원본 그대로, 세 번째만 반영 대기 TI-ADS-R02 (기존 CURECA #3) |
+| 3 | CURECA 통합 장비 카드 머리 (왼쪽부터) | CURECA 1, Main building 2F · CURECA 2, R&D building 5F · CURECA (3) | 기존 원본 그대로, 세 번째만 반영 대기 TI-ADS-R02 (기존 CURECA #3) |
 | 5 | Today’s Orders (세 카드 같음) | Orders 16,560 · Pending 16,560 · In Progress 16,560 · Completed 16,560 | 기존 원본 그대로 |
 | 6 | Test Status (세 카드 같음) | Running · Total Batches 5 · 57 % · Remaining Time 07:04 · Elapsed 7 h 51 m · Estimated Total 14 h 55 m · Processed 2,011 · Completed 1,532 · Failed 42 · Total 3,721 · STAT 96 · Not Tested 437 | 기존 원본 그대로, Not Tested는 `glossary/status-values.csv` (기존 Not tested) |
 | 7 | Inventory Status (세 카드 같음) | Insufficient 3 · Low 3 | 기존 원본 그대로 (`glossary/status-values.csv` 재고 상태) |
 | 8 | Waste Bin/Bottle Status (세 카드 같음) | Full 3 · Almost Full 3 | 기존 원본 그대로 (`glossary/status-values.csv` 폐기함/폐액통 상태) |
 | 9 | Instrument Status&Info 장비 모듈 상태 Ready · Running · Paused · Error | 카드 1 `- 7 1 1` / 카드 2 `1 3 - -` / 카드 3 `1 3 - -` | 기존 원본 그대로 (`glossary/status-values.csv` 장비 모듈 상태) |
 | 10 | Instrument Status&Info Module 8개 (Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR) | 카드 1 `1 1 2 3 - 1 1 6` / 카드 2 `1 1 1 1 1 1 1 1` / 카드 3 `1 1 3 2 2 2 1 7` | 기존 원본 그대로, Module 이름은 `glossary/modules.csv` |
-| 11 | 전체 화면 (Case 1-1) | Instrument 카드 3개 · Today’s Orders 값은 본 화면과 같음 | 기존 원본 그대로 (본 화면 값) |
+| 11 | 전체 화면 (Case 1-1) | CURECA 통합 장비 카드 3개 · Today’s Orders 값은 본 화면과 같음 | 기존 원본 그대로 (본 화면 값) |
 | 12 | Error · Warning 개수 (세 카드 같음) | Error 0 · Warning 1 | 기존 원본 그대로 |
 
 ## 화면 표기 글자
