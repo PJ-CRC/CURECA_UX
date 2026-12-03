@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-03T13:54:31+09:00",
+  "reportAt": "2026-12-03T13:55:31+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
   "os": "windows",
   "version": "0.33.1",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: JOBS J1086 · 강도 medium",
-  "statusAt": "2026-12-03T13:54:24+09:00",
+  "status": "idle",
+  "msg": "마지막 처리: JOBS J1086 · 컨텍스트 15%",
+  "statusAt": "2026-12-03T13:55:27+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -364,9 +364,9 @@
       "at": "2026-12-03T13:49:02+09:00",
       "what": "JOBS J1086 · 강도 medium",
       "resume": false,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-03T13:54:49+09:00",
+      "ok": true,
+      "sec": 346
     },
     {
       "at": "2026-12-03T13:47:48+09:00",
