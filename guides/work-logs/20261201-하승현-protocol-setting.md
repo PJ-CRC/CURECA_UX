@@ -390,6 +390,92 @@ started: 2026-12-01
 
 ## 언어셋
 
+- 4단계 절차 4 (2026-12-03, R022). 화면 MD 14개의 "화면 표기 글자" 표를 언어셋 DB(메뉴 파일 · 공통 파일)와 대어 봄. 공통 영역(LNB · GNB)과 사용자 데이터(Protocol 이름 · 수정자 · 날짜)는 보지 않음
+- 대조하다 화면에 있는데 표에 빠진 글자를 찾아 화면 MD 표에 더함(3단계 마침 점검 3 누락, Figma 화면 글자로 확인): TI/LI-STN-03-01 · TI/LI-STN-03-02 화면 제목 `Protocol Setting`, TI/LI-STN-03-01-02 Sample Type 목록 14개, Protocol Details 3화면 Sample Type 값 `Raw stool`, Extraction Protocol Setting 3화면 Plate Name `LB` · `WB1` · `WB2` · `MB` · `EB`
+- 같은 글자로 본 것(문구로 대어 보기): `Process {n}` = Process (LID-STN-026), `Plate {n}` = Plate (LID-STN-045), `Time (min)` = Time (LID-STN-261), `Heating Temp.` · `Incubation Time` 줄 = 단위 붙은 화면 글자, `{N} of {M} Items` (LID-EVT-044) = Items
+- 화면 MD 표 Language ID 241칸 채움(바뀌지 않은 줄 · 대조 `있음`인 `신규` · `DB 맞춤 (CID 추가)` · `DB 맞춤 (표기)` 줄. `변경` 줄과 공통 ID만 있는 줄은 비움)
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-STN-03-01 화면 3-1 (n = 10 · 30 · 50 · 100) · TI-STN-03-02 화면 3-1 (n = 10 · 30 · 50 · 100) (C10) |  | {n} items | O | 있음 (LID-IVT-151) |
+| 신규 | LI-STN-03-01 화면 2-1 · 4-3 · LI-STN-03-01-02 화면 1 · 목록 머리 · LI-STN-03-01-02-01 화면 2 · LI-STN-03-02 화면 2-1 · 4-3 · LI-STN-03-02-02 화면 1 · TI-STN-03-01 화면 2-1 · 5-3 · TI-STN-03-01-01 화면 3 · TI-STN-03-01-02 화면 1 · 목록 머리 · TI-STN-03-01-02-01-M 화면 1 · TI-STN-03-01-02-01-V 화면 4 · TI-STN-03-02 화면 2-1 · 5-3 · TI-STN-03-02-01 화면 3 · TI-STN-03-02-02-M 화면 4 · TI-STN-03-02-02-V 화면 1 (C12~C17) |  | Modified By | O | 있음 (LID-STN-009) |
+| 신규 | LI-STN-03-02-02 화면 3 · TI-STN-03-02-02-M 화면 2 · TI-STN-03-02-02-V 화면 3 (C17) |  | Collect Time(sec) | O | 있음 (LID-STN-067) |
+| 신규 | LI-STN-03-02-02 화면 3 · TI-STN-03-02-02-M 화면 2 · TI-STN-03-02-02-V 화면 3 (C17) |  | Mixing Speed(rpm) | O | 있음 (LID-STN-066) |
+| 신규 | LI-STN-03-02-02 화면 3 · TI-STN-03-02-02-M 화면 2 · TI-STN-03-02-02-V 화면 3 (C17) |  | Mixing Time(min) | O | 있음 (LID-STN-065) |
+| 신규 | LI-STN-03-02-02 화면 3 · TI-STN-03-02-02-M 화면 2 · TI-STN-03-02-02-V 화면 3 (C17) |  | Vapor Time(min) | O | 있음 (LID-STN-068) |
+| 신규 | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) (C4) |  | Aspirate | - (고유명사, 공통 `미번역`) | 공통에 있음 (LID-COM-TRM-065) |
+| 신규 | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) (C4) |  | BAL | - (고유명사, 공통 `미번역`) | 공통에 있음 (LID-COM-TRM-066) |
+| 신규 | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) (C4) |  | Cellpreserv | - (고유명사, 공통 `미번역`) | 공통에 있음 (LID-COM-TRM-075) |
+| 신규 | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) (C4) |  | Swab | - (고유명사, 공통 `미번역`) | 공통에 있음 (LID-COM-TRM-064) |
+| 신규 | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) (C5) |  | Fecal swab | - (고유명사, 공통 `미번역`) | 공통에 있음 (LID-COM-TRM-072) |
+| 신규 | LI-STN-03-01-02 화면 2 (Sample Type 목록) · LI-STN-03-01-02-01 화면 2 (Sample Type 값) · TI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02-01-M 화면 1 (Sample Type 값) · TI-STN-03-01-02-01-V 화면 4 (Sample Type 값) (C5) |  | Raw stool | - (고유명사, 공통 `미번역`) | 공통에 있음 (LID-COM-TRM-069) |
+| 신규 | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) (C5) |  | eNAT stool | - (고유명사, 공통 `미번역`) | 공통에 있음 (LID-COM-TRM-071) |
+| 변경 | LI-STN-03-01-02-01 화면 3 · TI-STN-03-01-02-01-M 화면 2 · TI-STN-03-01-02-01-V 화면 5 (C15) | LID-STN-025 | Process guide → Process Guide (표기 규칙) | O | 있음 (LID-STN-025) |
+| 변경 | LI-STN-03-01-02-01 화면 3 · TI-STN-03-01-02-01-M 화면 2 · TI-STN-03-01-02-01-V 화면 5 (C15) | LID-STN-031 | g force (RCF) → G Force (RCF) (표기 규칙) | O | 있음 (LID-STN-031) |
+| 변경 | LI-STN-03-01-02-01 화면 4 · TI-STN-03-01-02-01-M 화면 3 · TI-STN-03-01-02-01-V 화면 6 (C15) | LID-STN-040 | Process setting → Process Setting (표기 규칙) | O | 있음 (LID-STN-040) |
+| 변경 | LI-STN-03-01 화면 2-1 · LI-STN-03-02 화면 2-1 · TI-STN-03-01 화면 2-1 · TI-STN-03-02 화면 2-1 (C16) | LID-STN-004 | Enter protocol Name → Enter protocol name (표기 규칙) | O | 있음 (LID-STN-004) |
+| 변경 | LI-STN-03-02-02 화면 2 · TI-STN-03-02-02-M 화면 1 · TI-STN-03-02-02-V 화면 2 (C17) | LID-STN-043 | Standby state setting conditions → Standby State Setting Conditions (표기 규칙) | O | 있음 (LID-STN-043) |
+| 변경 | LI-STN-03-02-02 화면 3 · TI-STN-03-02-02-M 화면 2 · TI-STN-03-02-02-V 화면 3 (C17) | LID-STN-062 | Operation conditions → Operation Conditions (표기 규칙) | O | 있음 (LID-STN-062) |
+| 변경 | LI-STN-03-02-02 화면 2 · TI-STN-03-02-02-M 화면 1 · TI-STN-03-02-02-V 화면 2 (C3) | LID-STN-052 | TIP → Tip (표기 규칙) | O | 있음 (LID-STN-052) |
+| 변경 | LI-STN-03-02-02 화면 2 · TI-STN-03-02-02-M 화면 1 · 디스크립션 1 · 케이스 Case 1-2 · TI-STN-03-02-02-V 화면 2 (C3) | LID-STN-056 | Not use → Not Used | O | 있음 (LID-MAS-472 `Not used`, 표기 규칙: 5단계에 그 줄 영어를 Not Used로. 같은 ID를 쓰는 LI-TSS-RGE-02는 5단계에 반영 대기로 남김) |
+| 제거 | TI-STN-03-01 케이스 Case 1 (C21) | | No. | - (제거) | 없음 (이 화면 CID인 줄 없음 — 5단계 할 일 없음) |
+| 제거 | LI-STN-03-01 케이스 Case 1 · 2 (C21) | | Copy | - (제거) | 있음 (LID-STN-011, CID 칸에 LI-STN-03-01 없음 — 5단계 할 일 없음) |
+| DB 맞춤 (추가) | LI-STN-03-01-02 화면 2-1 · TI-STN-03-01-02 화면 2-1 · TI-STN-03-01-02-01-M 화면 3-5 · TI-STN-03-01-02-01-V 화면 3 |  | Enhanced | O | 없음 |
+| DB 맞춤 (추가) | LI-STN-03-01-02 화면 3 · TI-STN-03-01-02 화면 3 |  | Standard | O | 없음 |
+| DB 맞춤 (추가) | LI-STN-03-01-02 화면 제목 · TI-STN-03-01-02 화면 제목 |  | Pre-Treatment Protocol Setting | O | 없음 |
+| DB 맞춤 (추가) | LI-STN-03-02-02 화면 제목 · TI-STN-03-02-02-M 화면 제목 · TI-STN-03-02-02-V 화면 제목 |  | Extraction Protocol Setting | O | 없음 |
+| DB 맞춤 (추가) | TI-STN-03-01-01 화면 제목 |  | Pre-Treatment Protocol Modify | O | 없음 |
+| DB 맞춤 (추가) | TI-STN-03-01-02-01-M 케이스 Case 1-1 |  | Form Type | O | 없음 |
+| DB 맞춤 (추가) | TI-STN-03-01-02-01-M 케이스 Case 1-1 |  | Input | O | 없음 |
+| DB 맞춤 (추가) | TI-STN-03-01-02-01-M 케이스 Case 1-1 |  | Min/Max Value | O | 없음 |
+| DB 맞춤 (추가) | TI-STN-03-01-02-01-M 케이스 Case 1-1 |  | Parameter Value | O | 없음 |
+| DB 맞춤 (추가) | TI-STN-03-01-02-01-M 케이스 Case 1-1 |  | Process name | O | 없음 |
+| DB 맞춤 (추가) | TI-STN-03-01-02-01-M 케이스 Case 1-1 |  | Process number | O | 없음 |
+| DB 맞춤 (추가) | TI-STN-03-01-02-01-M 화면 3 |  | sec | - (단위) | 없음 |
+| DB 맞춤 (추가) | TI-STN-03-01-02-01-M 화면 3-5 · TI-STN-03-01-02-01-V 화면 3 |  | Default | O | 없음 |
+| DB 맞춤 (추가) | TI-STN-03-02-01 화면 제목 |  | Extraction Protocol Modify | O | 없음 |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02 화면 1 · LI-STN-03-02-02 화면 1 · TI-STN-03-01-02 화면 1 · TI-STN-03-02-02-M 화면 4 · TI-STN-03-02-02-V 화면 1 |  | Protocol Name | DB 그대로 | 있음 (LID-STN-007) |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) |  | Cary-blair | DB 그대로 | 공통에 있음 (LID-COM-TRM-070) |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) |  | Saliva | DB 그대로 | 공통에 있음 (LID-COM-TRM-067) |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) |  | Semen | DB 그대로 | 공통에 있음 (LID-COM-TRM-077) |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) |  | Sputum | DB 그대로 | 공통에 있음 (LID-COM-TRM-068) |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) |  | Surepath | DB 그대로 | 공통에 있음 (LID-COM-TRM-074) |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) |  | Thinprep | DB 그대로 | 공통에 있음 (LID-COM-TRM-073) |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02 화면 2 (Sample Type 목록) · TI-STN-03-01-02 화면 2 (Sample Type 목록) |  | Urine | DB 그대로 | 공통에 있음 (LID-COM-TRM-076) |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02 화면 3 · TI-STN-03-01-02 화면 3 |  | Custom | DB 그대로 | 있음 (LID-STN-343) |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02 화면 7 · LI-STN-03-02-02 화면 4 · TI-STN-03-01-02 화면 7 · TI-STN-03-02-02-M 화면 5 · TI-STN-03-02-02-V 화면 5 |  | Protocol Setting | DB 그대로 | 있음 (LID-STN-001) |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02-01 화면 2 · TI-STN-03-01-02-01-M 화면 1 · TI-STN-03-01-02-01-V 화면 4 |  | Information | DB 그대로 | 공통에 있음 (LID-COM-MEN-033) |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02-01 화면 4 (n = 1 ~ 5) · TI-STN-03-01-02-01-M 화면 3 (n = 1 ~ 5) · TI-STN-03-01-02-01-V 화면 6 (n = 1 ~ 5) |  | No. {n} | DB 그대로 | 있음 (LID-STN-146) |
+| DB 맞춤 (CID 추가) | LI-STN-03-02-02 화면 2 (Plate Name) · TI-STN-03-02-02-M 화면 1 (Plate Name) · TI-STN-03-02-02-V 화면 2 (Plate Name) |  | MB | DB 그대로 | 공통에 있음 (LID-COM-TRM-195) |
+| DB 맞춤 (CID 추가) | TI-STN-03-01-02-01-M 화면 5 · TI-STN-03-02 화면 2-2 |  | Reset | DB 그대로 | 있음 (LID-EVT-022) |
+| DB 맞춤 (표기) | LI-STN-03-02-02 화면 3 · TI-STN-03-02-02-M 화면 2 · TI-STN-03-02-02-V 화면 3 | LID-STN-063 | STEP → Step (표기 규칙) | O | 있음 (LID-STN-063) |
+| DB 맞춤 (제거) | LI-STN-03-01 상세 보기 / 테이블 컬럼 값 · LI-STN-03-01-02 상세 보기 / 테이블 컬럼 값 · LI-STN-03-02 상세 보기 / 테이블 컬럼 값 · TI-STN-03-01 상세 보기 / 테이블 컬럼 값 · TI-STN-03-01-02 상세 보기 / 테이블 컬럼 값 · TI-STN-03-02 상세 보기 / 테이블 컬럼 값 | LID-STN-012 | Details | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | LI-STN-03-01-02 씨젠 프로토콜 배지 · TI-STN-03-01-02 씨젠 프로토콜 배지 | LID-STN-013 | SG protocol | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | LI-STN-03-01-02 탭 명 / 상세 화면 타이틀 · TI-STN-03-01-02 탭 명 / 상세 화면 타이틀 | LID-STN-002 | Pre-Treatment Protocol | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | LI-STN-03-02-02 Action 옵션 값 · TI-STN-03-02-02-V Action 옵션 값 | LID-STN-057 | For. | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | LI-STN-03-02-02 Action 옵션 값 · TI-STN-03-02-02-V Action 옵션 값 | LID-STN-059 | Rev. | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | LI-STN-03-02-02 Action 옵션 값 · TI-STN-03-02-02-V Action 옵션 값 | LID-STN-060 | Rev. U/D | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | LI-STN-03-02-02 Pause 옵션 값 · TI-STN-03-02-02-V Pause 옵션 값 | LID-STN-070 | On | DB 그대로 | 있음 |
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Pre-Treatment Protocol Setting | title | Vorbehandlungsprotokoll-Einstellungen | Configuração do Protocolo de Pré-tratamento | Configuración del Protocolo de Pretratamiento | Impostazioni Protocollo di Pretrattamento | Paramètres du protocole de prétraitement | AI 번역 | ES |
+| Pre-Treatment Protocol Modify | title | Vorbehandlungsprotokoll ändern | Modificar Protocolo de Pré-tratamento | Modificar Protocolo de Pretratamiento | Modifica Protocollo di Pretrattamento | Modifier le protocole de prétraitement | AI 번역 | FR |
+| Extraction Protocol Setting | title | Extraktionsprotokoll-Einstellungen | Configuração do Protocolo de Extração | Configuración del Protocolo de Extracción | Impostazioni Protocollo di Estrazione | Paramètres du protocole d'extraction | AI 번역 | ES |
+| Extraction Protocol Modify | title | Extraktionsprotokoll ändern | Modificar Protocolo de Extração | Modificar Protocolo de Extracción | Modifica Protocollo di Estrazione | Modifier le protocole d'extraction | AI 번역 | FR |
+| Standard | txt | Standard | Padrão | Estándar | Standard | Standard | AI 번역 | DE |
+| Enhanced | txt | Erweitert | Avançado | Mejorado | Avanzato | Amélioré | AI 번역 | DE |
+| Default | btn | Standard | Padrão | Predeterminado | Predefinito | Par défaut | AI 번역 | ES |
+| sec | txt | - | - | - | - | - | AI 번역 | - |
+| Process number (요청자 확인 26 답 뒤 확정) | title | Prozessnummer | Número do Processo | Número de Proceso | Numero Processo | Numéro de processus | AI 번역 | FR |
+| Process name (요청자 확인 26 답 뒤 확정) | title | Prozessname | Nome do Processo | Nombre del Proceso | Nome Processo | Nom du processus | AI 번역 | ES |
+| Parameter Value | title | Parameterwert | Valor do Parâmetro | Valor del Parámetro | Valore Parametro | Valeur du paramètre | AI 번역 | FR |
+| Min/Max Value | title | Min./Max.-Wert | Valor Mín./Máx. | Valor Mín./Máx. | Valore Min./Max. | Valeur Min./Max. | AI 번역 | IT |
+| Form Type | title | Formulartyp | Tipo de Formulário | Tipo de Formulario | Tipo di Modulo | Type de formulaire | AI 번역 | PT |
+| Input | txt | Eingabe | Entrada | Entrada | Inserimento | Saisie | AI 번역 | IT |
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
