@@ -34,7 +34,7 @@ function readLog() {
   for (const line of s.split(/\r?\n/)) {
     const m = /^\[([^\]]+)\] (.*)$/.exec(line); if (!m) continue;
     const at = m[1], t = m[2].trim();
-    if (/^처리 시작/.test(t)) { open = { at, what: t.replace(/^처리 시작(\(같은 세션에 답 보냄\))?: /, '').slice(0, 120), resume: /같은 세션/.test(t) }; continue; }
+    if (/^처리 시작/.test(t)) { open = { at, what: t.replace(/^처리 시작(\(같은 세션에 (답 보냄|이어서 계속)\))?: /, '').slice(0, 120), resume: /같은 세션/.test(t) }; continue; }
     const e = /^처리 끝 \(ok (true|false)(?:, (\d+)초)?/.exec(t);
     if (e && open) { turns.push(Object.assign(open, { end: at, ok: e[1] === 'true', sec: e[2] ? parseInt(e[2], 10) : null })); open = null; }
     const c = classify(t); if (c) events.push({ at, kind: c.kind, text: c.text.slice(0, 200) });
@@ -76,6 +76,42 @@ function list() {
   return out;
 }
 
+// 목록에서 빼기(2026-12-03, 개발 PC): 안 쓰는 PC 파일을 .history/agents/old/로 옮긴다(list는 그 폴더를 읽지 않는다). 그 PC가 다시 보고하면 목록에 돌아온다
+function hide(slug) {
+  slug = String(slug || ''); if (!/^[\w-]+$/.test(slug)) throw new Error('slug가 맞지 않습니다.');
+  if (slug === C.pcSlug) throw new Error('이 PC는 뺄 수 없습니다.');
+  const f = path.join(DIR(), slug + '.json'); if (!core.exists(f)) throw new Error('없는 PC입니다: ' + slug);
+  const od = path.join(DIR(), 'old'); fs.mkdirSync(od, { recursive: true }); fs.renameSync(f, path.join(od, slug + '.json')); core.syncWant();
+  return true;
+}
+/* 알림 만들기(2026-12-03, 개발 PC에서 1분마다 background.js): 공유 알림(notices.js)
+   - 버전이 이 PC보다 패치 5개 이상 뒤진 PC → 그 작업자에게 「Workbench 업데이트 필요」(버전마다 한 번)
+   - 서버는 켜져 있는데(15분 안에 보고) 감시가 로그인 필요 · 꺼짐(dead)으로 1시간 넘게 머문 PC → 관리자에게(같은 상태가 이어지는 동안 한 번) */
+const vnum = (v) => String(v || '').split('.').map((n) => parseInt(n, 10) || 0);
+function patchGap(a, b) { const x = vnum(a), y = vnum(b); if (x[0] !== y[0] || x[1] !== y[1]) return (y[0] - x[0]) * 1000 + (y[1] - x[1]) * 100; return y[2] - x[2]; }
+const badSince = {};
+function noticeTick() {
+  if (!isDev() || C.readonly) return;
+  const nt = require('./notices'), mine = String(core.readText(path.join(C.root, 'VERSION')) || '').trim(), now = Date.now();
+  for (const x of list()) {
+    if (x.me) continue;
+    const age = now - (Date.parse(x.reportAt) || 0);
+    if (mine && x.version && x.user && age < 14 * 86400000 && patchGap(x.version, mine) >= 5) {
+      nt.add({ key: `ver:${x.slug}:${x.version}`, to: x.user, kind: 'update', title: 'Workbench 업데이트가 필요합니다',
+        body: `${x.pc}의 Workbench가 v${x.version}입니다(최신 v${mine}). 위쪽 메뉴의 [업데이트]를 누르거나 Figma AI Run을 다시 실행하세요.` });
+    }
+    // 멈춘 때부터 잰다: 감시는 로그인 확인을 5분마다 다시 해 statusAt이 계속 바뀌므로, 이 서버가 처음 본 시각을 기억한다(서버를 다시 켜면 다시 잼)
+    const bad = age < 15 * 60000 && (x.status === 'login' || x.status === 'dead');
+    if (!bad) { delete badSince[x.slug]; continue; }
+    if (!badSince[x.slug] || badSince[x.slug].st !== x.status) badSince[x.slug] = { st: x.status, at: now, key: `agent:${x.slug}:${x.status}:${core.now()}` };
+    const since = now - badSince[x.slug].at;
+    if (since > 3600000) {
+      nt.add({ key: badSince[x.slug].key, to: 'admin', kind: 'agent', link: 'Agents.html',
+        title: `${x.user || x.pc} PC 감시가 멈춰 있습니다`, body: `${x.pc} · ${x.status === 'login' ? 'Claude 로그인 필요' : '감시 꺼짐'} · ${Math.round(since / 3600000)}시간째. 그 PC로 온 요청은 「대기」로 남습니다.` });
+    }
+  }
+}
+
 // ── 개발 요청(2026-11-30) ──
 //  개발 PC(dev.flag)가 아닌 PC의 Claude는 프로그램 · 규칙 파일을 고치지 않고(CLAUDE.md 「프로그램 · 규칙 파일」), 고칠 내용을 여기에 남긴다.
 //  .history/dev-requests/{시각}-{PC}.json 한 건에 파일 하나(여러 PC가 같은 파일을 고치지 않게). 보기 · 처리 표시는 개발 PC 「감시 상태」에서만
@@ -105,4 +141,4 @@ function reqSet(b) {
   if (b.reply != null) o.reply = cut(b.reply, 2000);
   core.writeJson(f, o); core.syncWant(); return o;
 }
-module.exports = { isDev, report, list, reqAdd, reqList, reqSet };
+module.exports = { isDev, report, list, hide, noticeTick, reqAdd, reqList, reqSet };

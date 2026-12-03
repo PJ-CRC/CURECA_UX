@@ -277,3 +277,46 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .md .recb{display:inline-block;margin-left:8px;padding:0 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:11px;font-weight:700;line-height:18px;vertical-align:1px}
 .md .qnote{margin:5px 0 0 2.6em;font-size:12.5px;line-height:1.55;color:var(--ink-3)}
 .md .qblk+.qblk,.md li.qli+li.qli,.md>.qblk+p.hang,.md>p.hang+.qblk{margin-top:14px}
+
+/* 알림(2026-12-03, appnav.js wbBells): 팀 앞 종 아이콘 버튼(계정 · 팀 버튼과 같은 40px), 오른쪽 위에 숫자(답할 것 + 읽지 않은 알림), 누르면 목록 창 */
+.appnav-bells{display:inline-flex}
+.appnav-bells button{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--nav-btn-line);border-radius:9px;background:var(--nav-bg);color:var(--nav-ink2);cursor:pointer}
+.appnav-bells button:hover{border-color:var(--nav-accent);color:var(--nav-ink)}
+.appnav-bells button:focus-visible{outline:2px solid var(--nav-accent);outline-offset:2px}
+.appnav-bells .cnt{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--nav-red);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box}
+.appnav-bells .cnt[hidden]{display:none}
+.appnav.nav-c3 .appnav-bells button{width:34px;height:34px}
+.appnav-pop{position:absolute;z-index:1000;width:min(380px,calc(100vw - 16px));max-height:min(480px,70vh);display:flex;flex-direction:column;background:var(--nav-bg);border:1px solid var(--nav-line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.appnav-pop .hd+.ls+.hd{border-top:1px solid var(--nav-line)}
+.appnav-pop .it.ask .t::before{content:"답할 것";display:inline-block;margin-right:6px;padding:0 6px;border-radius:999px;background:var(--nav-red-soft);color:var(--nav-red);font-size:11px;font-weight:700;line-height:17px;vertical-align:1px}
+.appnav-pop .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--nav-line);font-size:13.5px;color:var(--nav-ink)}
+.appnav-pop .hd button{border:1px solid var(--nav-line);background:var(--nav-chip);color:var(--nav-ink2);border-radius:7px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer}
+.appnav-pop .ls{overflow:auto;padding:4px 0;min-height:0;max-height:44vh}
+.appnav-pop .it{display:block;padding:8px 14px;text-decoration:none;color:var(--nav-ink);border-left:3px solid transparent}
+.appnav-pop .it:hover{background:var(--nav-chip)}
+.appnav-pop .it.new{border-left-color:var(--nav-red)}
+.appnav-pop .it .t{display:block;font-size:13px;font-weight:600;line-height:1.45}
+.appnav-pop .it .s{display:block;margin-top:2px;font-size:12px;line-height:1.45;color:var(--nav-ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appnav-pop .em{margin:0;padding:16px 14px;font-size:13px;color:var(--nav-ink3)}
+/* 알림 창 메시지(2026-12-03): 위 [메시지 보내기], 쓰는 칸, 받은 메시지 글 전체 · [답장] */
+.appnav-pop .tp{display:flex;justify-content:flex-end;padding:8px 14px 0}
+.appnav-pop .tp button,.appnav-pop .rp,.appnav-pop .cmp .cx{border:1px solid var(--nav-line);background:var(--nav-chip);color:var(--nav-ink2);border-radius:7px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.appnav-pop .tp button:hover,.appnav-pop .rp:hover{border-color:var(--nav-accent);color:var(--nav-ink)}
+.appnav-pop .cmp{display:flex;flex-direction:column;gap:8px;margin:8px 14px 4px;padding:10px;border:1px solid var(--nav-line);border-radius:8px;background:var(--nav-chip)}
+.appnav-pop .cmp label{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--nav-ink2)}
+.appnav-pop .cmp select{flex:1;height:30px;border:1px solid var(--nav-line);border-radius:6px;background:var(--nav-bg);color:var(--nav-ink);font:inherit;font-size:13px;padding:0 6px}
+.appnav-pop .cmp textarea{resize:vertical;min-height:60px;border:1px solid var(--nav-line);border-radius:6px;background:var(--nav-bg);color:var(--nav-ink);font:inherit;font-size:13px;line-height:1.5;padding:6px 8px}
+.appnav-pop .cmp .cb{display:flex;align-items:center;gap:6px}
+.appnav-pop .cmp .msg{flex:1;font-size:12px;color:var(--nav-ink3)}
+.appnav-pop .cmp .cs{border:1px solid var(--nav-accent);background:var(--nav-accent);color:var(--on-accent);border-radius:7px;padding:3px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.appnav-pop .it.msg{cursor:default}
+.appnav-pop .it.msg .b{display:block;margin-top:3px;font-size:12.5px;line-height:1.5;color:var(--nav-ink2);white-space:pre-wrap;word-break:break-word}
+.appnav-pop .it.msg .s{white-space:normal}
+.appnav-pop .it.msg .rp{margin-left:6px;padding:1px 8px}
+/* 페이지 CSS가 위쪽 메뉴 · 알림 창에 새지 않게(2026-12-03): 내 정보 등 페이지의 전역 label · select · textarea 규칙이
+   팀 라벨(「팀」이 위로 뜸)과 메시지 쓰는 칸에 걸렸다. 표시(display)는 화면 폭 규칙(.lb 숨김)이 정하므로 건드리지 않는다 */
+.appnav .appnav-team .lb{flex-direction:row;position:static;margin:0;padding:0;max-width:none;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit;cursor:default}
+.appnav-pop label,.appnav-pop .cmp label{flex-direction:row;position:static;margin:0;padding:0;max-width:none;min-height:0;font-weight:400;line-height:1.4;cursor:default}
+.appnav-pop select,.appnav-pop textarea,.appnav-pop button{margin:0;max-width:none;box-shadow:none;letter-spacing:normal}
+.appnav-pop .cmp select{width:auto;min-width:0}
+.appnav-pop .cmp textarea{width:100%;height:auto;box-sizing:border-box}

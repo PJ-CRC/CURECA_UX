@@ -34,6 +34,21 @@
 - 화면: 개발 PC 「감시 상태」(`pages/Agents.html`) 맨 위 「개발 요청」 — 처리 전(저장 값 `열림`)은 모두, 「처리한 것도 보기」를 켜면 처리한 것(반영함 · 안 함)을 최근 20건씩 [더 보기](2026-11-30). [반영함] · [안 함](이유) · [처리 전으로]. 상단 메뉴 「감시 상태」 옆에 처리 전 수(`appnav.js`).
 - 개발 PC에서 처리할 때: 내용을 확인해 고치고(규칙이면 한 규칙은 한 문서에), 배포한 뒤 「반영함」.
 
+## 알림 · 답할 것 · 감시 횟수 · PC 정리 · 계획 먼저 · 주간 요약 (2026-12-03)
+
+- **알림**(`node/server/notices.js`): 공유 저장소 `.history/notices/{시각}-{PC}-{n}.json` `{id, at, to(사용자 이름 | 'admin' | '*'), team, kind, title, body, link, from, key}`(한 건에 파일 하나, 30일 지나면 목록에서 뺌). `key`가 같은 알림은 다시 만들지 않는다. 읽음은 PC마다 `workbench/notice_read.json`. `GET /api/notices` = 이 PC 로그인 사용자 것 `{items, unread}`, `POST {action:'read', ids}`. 서버 안에서 `notices.add()`.
+  - 화면(`pages/appnav.js` `wbBells`): 위쪽 메뉴 팀 앞 종 아이콘 버튼(계정 버튼과 같은 크기, 오른쪽 위 숫자 = 답할 것 + 읽지 않은 알림). 누르면 목록 창 - 위 「답할 것」, 아래 「알림」. 60초마다(탭이 보일 때) · 탭으로 돌아오면. 하루 처음 열 때 읽지 않은 알림이 있으면 한 번 알린다(`WB.store('wb.bell.day')`).
+  - 만드는 곳: 개발 PC가 1분마다(`agents.noticeTick`, background.js) - 이 PC보다 패치 5개 이상 뒤진 PC의 작업자에게 「업데이트 필요」(버전마다 한 번), 서버는 켜져 있는데 감시가 로그인 필요 · 꺼짐으로 1시간 넘은 PC는 관리자에게. 금요일 16시 뒤 처음 켜진 서버가 팀마다 주간 요약 알림(`weekly.tick`).
+- **메시지**: 알림 창 [메시지 보내기] → 받는 사람(같은 팀 계정 이름 · 「우리 팀 전체」 = `'*'` + 지금 팀) · 글(1,000자) → `POST /api/notices {action:'send', to, body}` → 알림 `kind:'message'`(제목 「{보낸 사람}님의 메시지」). 받는 사람 목록 `GET /api/notices/people`(나와 팀이 겹치는 쓰는 계정). 받은 메시지는 글 전체와 [답장]. 내가 보낸 메시지는 내 알림에 보이지 않고, 내 정보(`Account.html`) 「보낸 메시지」에 최근 30일이 보인다(`GET /api/notices/sent`, 받는 사람 · 시각 · 글, 한 쪽 5건 · 넘으면 페이지 번호). 받는 사람이 읽었는지는 받는 PC에만 남아 보이지 않는다. 이력 공유(깃)로 전해져 받는 PC에 1 ~ 2분 걸린다.
+- **종료 처리**: 「보류」 · 「대기」 요청을 사람이 답 없이 「완료」로 닫는다(Workbench 요청 목록 · 변경 이력 [종료 처리], 이유는 적어도 되고 비워도 됨). 이 PC 요청 `POST /api/requests {action:'close', id, reason}` → 답 기록에 「종료 처리 - 이유」(`close:true`), note 맨 위에 「종료 처리 — …」, 멈춤 표시도 지움. 다른 PC 요청은 `POST /api/answers {entry, close:true, reason}`로 보내 그 PC가 같게 닫는다. 이어 가던 작업 기록은 그대로 둔다(작업 기록을 닫으려면 일정/작업 › 작업 기록 [끝내기]).
+- **답할 것**: `GET /api/asks` = 내가 낸 요청 가운데 「보류」 + 질문인 것(이 PC 요청 + 다른 PC의 `.history/entries`, 30일 안). 누르면 변경 이력(`Change_History.html?entry={PC}_{R}`)에서 답한다.
+  - **다른 PC 요청에 답하기**: `POST /api/answers {entry, text, resolve}` → `.history/answers/{그 PC slug}_{R}_{시각}.json`. 그 PC 서버가 1분마다(`writes.js` `handoffTick` 0번) 자기 앞으로 온 답을 「답하기」와 같게 반영(replies · 「대기」)하고 `answers/done/`으로 옮긴다(결과 `result`). 그 PC 서버가 꺼져 있으면 켤 때까지 기다린다. 변경 이력은 보낸 뒤 「답을 보냈습니다」를 보인다.
+- **감시 횟수 · 처리 시간**: 감시(`agent.js` `agentEv`)가 새 세션으로 처리 시작(`session`) · 큰 대화로 닫음(`sizeClose`) · 사용 한도(`limit`) · 오류 응답(`error`)마다 `POST /api/requests {action:'agentEvent', ids, kind}` → 요청 `stats {sessions, sizeCloses, limits, errors}`. 사용량 기록(`usage.js`)에 `workMin`(「진행 중」 구간 합, 분) · `stats` · `screens`(고친 프레임 수) · `case`를 더한다. 사용량 통계 「처리 · 특이사항」 칸이 이것으로 처리 시간과 특이사항($50 넘음 · 한도 2번 이상 · 새 세션 3번 이상 · 큰 대화로 닫음 · 오류 · 같은 화면 이틀 안 다시 요청)을 보인다. 작업 기록을 멈춰 「진행 중」이 끝난 요청도 사용량을 남긴다.
+- **PC 정리**(감시 상태): 14일 넘게 소식 없는 PC는 기본으로 숨김(「오래된 PC도 보기」). 펼쳐서 [목록에서 빼기] → `POST /api/agents {action:'hide', slug}`(개발 PC만) → `.history/agents/old/`로 옮김. 그 PC가 다시 보고하면 돌아온다. 패치 5개 이상 뒤진 버전은 빨갛게 「n단계 뒤」.
+- **계획 먼저**: 요청 창 「계획 먼저」 → 요청 `planFirst:true`(감시가 요청 내용에 넣어 보냄). 규칙은 `requests-more.md` 「큰 요청 계획 먼저」. 예상 비용 `GET /api/usage/estimate?team=&screens=&case=` → `{usd, minutes, usdPerScreen, basis, samples}`(이 팀 사용량 기록의 화면당 중간값, 5건 미만이면 기본값 케이스 3 $6.5 · 그 밖 $3 · 화면당 15분).
+- **주간 요약**: `GET /api/weekly?team=&week=`(`weekly.js`), 화면 · 작업 `weekly`는 `plan.md` 「주간 변경 요약」.
+- **서브에이전트 결과 파일**: `workbench/tmp/sub/{요청 ID}/{CID}.json`(`requests-figma.md` 「결과는 파일에도 남기게 한다」). 감시가 「서브에이전트 결과 받기」를 보낼 때 이 폴더부터 읽으라고 한다.
+
 ## 버전 · 배포 (자동 업데이트)
 
 - 지금 버전은 `VERSION`(예: `0.1.0`). 상단 메뉴에 `v0.1.0`으로 보인다.

@@ -33,6 +33,18 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
 .msg{font-size:13px}
 .msg.bad{color:var(--red)} .msg.ok{color:var(--ok)}
 .hint{font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
+/* 보낸 메시지(2026-12-03) */
+.sent-h{margin-bottom:6px} .sent-h h2{margin:0} .sent-h .sp{flex:1}
+.sent-h .cnt{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.btn.sm{height:30px;padding:0 12px;font-size:13px}
+.sent{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sent li{padding:10px 2px;border-bottom:1px solid var(--line)}
+.sent .h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
+.sent .to{font-weight:700;color:var(--ink)}
+.sent .b{margin-top:3px;white-space:pre-wrap;word-break:break-word;font-size:13.5px;line-height:1.55}
+.pager{display:flex;gap:4px;justify-content:center;margin-top:12px}
+.pager button{min-width:30px;height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:13px;cursor:pointer}
+.pager button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 </style>
 </head>
 <body>
@@ -58,6 +70,12 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
       <dt>사용 메뉴</dt><dd><div class="chips" id="uMenus"></div></dd>
     </dl>
   </section>
+  <section class="card" aria-labelledby="sentH">
+    <div class="row sent-h"><h2 id="sentH">보낸 메시지 <span class="cnt" id="sentCnt"></span></h2><span class="sp"></span><button class="btn sm" type="button" id="sentReload">새로 보기</button></div>
+    <p class="hint">위쪽 메뉴 종 아이콘(알림)의 [메시지 보내기]로 보낸 것입니다. 최근 30일. 받는 사람이 읽었는지는 받는 PC에만 남아 여기서는 보이지 않습니다.</p>
+    <div id="sentList"><p class="hint">불러오는 중…</p></div>
+    <nav class="pager" id="sentPager" aria-label="보낸 메시지 페이지"></nav>
+  </section>
   <section class="card">
     <h2>비밀번호 변경</h2>
     <p class="hint">8자 이상. 바꾸면 다른 PC에서는 다시 로그인해야 합니다(이 PC는 그대로 유지).</p>
@@ -81,6 +99,26 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
     var lab = {}; m.menus.forEach(function(x){ lab[x.key] = x.label; });
     $('uMenus').innerHTML = m.user.menus.map(function(k){ return '<span class="chip">' + esc(lab[k] || k) + '</span>'; }).join('');
   }).catch(function(){ $('srv').textContent = '서버 없음'; $('srv').className = 'badge off'; });
+  /* 보낸 메시지(2026-12-03): GET /api/notices/sent, 한 쪽에 5건(넘으면 페이지 번호) */
+  var SENT = [], sPage = 1, PER = 5;
+  function fmtAt(t){ var d = new Date(t); if (isNaN(d)) return esc(t || ''); var p = function(n){ return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function renderSent(){
+    $('sentCnt').textContent = SENT.length ? SENT.length + '건' : '';
+    if (!SENT.length) { $('sentList').innerHTML = '<p class="hint" style="margin:0">보낸 메시지가 없습니다.</p>'; $('sentPager').innerHTML = ''; return; }
+    var pages = Math.max(1, Math.ceil(SENT.length / PER)); if (sPage > pages) sPage = pages;
+    $('sentList').innerHTML = '<ul class="sent">' + SENT.slice((sPage - 1) * PER, sPage * PER).map(function(x){
+      return '<li><div class="h"><span class="to">받는 사람 · ' + esc(x.to === '*' ? '팀 전체' + (x.team ? ' (' + x.team + ')' : '') : x.to) + '</span><time>' + fmtAt(x.at) + '</time></div><div class="b">' + esc(x.body) + '</div></li>';
+    }).join('') + '</ul>';
+    var h = ''; for (var i = 1; i <= pages && pages > 1; i++) h += '<button type="button" data-sp="' + i + '"' + (i === sPage ? ' class="on" aria-current="page"' : '') + '>' + i + '</button>';
+    $('sentPager').innerHTML = h;
+  }
+  function loadSent(){
+    fetch('/api/notices/sent', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : { items: [] }; })
+      .then(function(d){ SENT = d.items || []; renderSent(); }).catch(function(){ $('sentList').innerHTML = '<p class="hint" style="margin:0">불러오지 못했습니다.</p>'; });
+  }
+  $('sentReload').addEventListener('click', loadSent);
+  $('sentPager').addEventListener('click', function(e){ var b = e.target.closest('[data-sp]'); if (!b) return; sPage = +b.dataset.sp; renderSent(); });
+  loadSent();
   $('pwForm').addEventListener('submit', function(e){
     e.preventDefault(); var msg = $('pwMsg'); msg.className = 'msg bad';
     if ($('nw').value !== $('nw2').value) { msg.textContent = '새 비밀번호가 서로 다릅니다.'; return; }

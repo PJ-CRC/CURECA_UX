@@ -114,6 +114,15 @@ async function record(o) {
     models, calls: s.calls, input: s.input, cacheWrite: s.cacheWrite, cacheRead: s.cacheRead, output: s.output,
     total: s.input + s.cacheWrite + s.cacheRead + s.output, usd: Math.round(s.usd * 10000) / 10000
   };
+  /* 실제 처리 시간 · 감시가 센 일(2026-12-03): from ~ at은 「보류」로 기다린 시간까지 들어 있어 작업 시간을 비교할 수 없었다.
+     workMin = 「진행 중」 구간(runs) 합(분), stats = 새 세션 · 큰 대화로 닫음 · 한도 · 오류 횟수(감시가 agentEvent로 요청에 쌓음),
+     screens = 고친 프레임 수, case = 요청의 케이스(예상 비용 /api/usage/estimate가 쓴다) */
+  e.workMin = Math.round(wins.reduce((a, w) => a + Math.max(0, w[1] - w[0]), 0) / 6000) / 10;
+  if (r) {
+    if (r.stats) e.stats = r.stats;
+    const fr = core.arr(r.frames).length; if (fr) e.screens = fr;
+    if (r.case) e.case = nn(r.case);
+  }
   core.writeJson(path.join(C.histUsage, name + '.json'), e);
   core.syncWant();
   return `USAGE ${name} calls=${e.calls} input=${e.input} cacheWrite=${e.cacheWrite} cacheRead=${e.cacheRead} output=${e.output} usd=${e.usd}`;

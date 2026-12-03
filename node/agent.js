@@ -102,6 +102,13 @@ async function saveRaw(ids, text) {
     if (!r.ok) log('원래 답변 저장 실패: ' + r.status + ' ' + (await r.text()).slice(0, 160));
   } catch (e) { log('원래 답변 저장 실패: ' + e.message); }
 }
+// 감시가 센 일(2026-12-03): 새 세션으로 처리 시작 · 큰 대화로 닫음 · 사용 한도 · 오류 응답을 요청마다 서버에 더한다 → 사용량 기록 stats(usage.js)
+//  기다리지 않고, 실패해도 감시는 그대로
+function agentEv(ids, kind) {
+  const rq = (ids || []).filter((x) => /^R\d+$/.test(x)); if (!rq.length) return;
+  fetch(`http://127.0.0.1:${PORT}/api/requests`, { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify({ action: 'agentEvent', ids: rq, kind }) })
+    .then((r) => { if (!r.ok) log('감시 횟수 기록 실패: ' + r.status); }).catch(() => {});
+}
 // 사용 한도로 끊긴 차례의 요청 · 작업을 「대기」로 돌린다(2026-11-23): 「진행 중」으로 두면 한도가 풀린 뒤 새 세션이
 //  「이미 진행 중」으로 거절당해 사람이 멈춤 → 다시 진행을 눌러야 이어졌다. 「대기」면 다음 감시 차례에 그대로 다시 받아
 //  작업 기록의 이어 갈 곳부터 이어 간다. 사람이 멈춘 것 · 질문을 남긴 「보류」 · 끝난 것은 건드리지 않는다
@@ -386,7 +393,7 @@ function details(out) {
     for (const id of rq) {
       const r = items.find((x) => x.id === id); if (!r) continue;
       const o = { id: r.id, team: r.team || 'cureca', status: r.status, priority: r.priority, fileKey: r.fileKey, fileName: r.fileName, page: r.page, nodeId: r.nodeId, frame: r.frame, editable: r.editable,
-        author: r.author, createdAt: r.createdAt, text: cut(r.text, 3000), layout: r.layout || undefined, case: r.case || undefined, work: r.work || undefined, from: r.from || undefined,
+        author: r.author, createdAt: r.createdAt, text: cut(r.text, 3000), layout: r.layout || undefined, case: r.case || undefined, work: r.work || undefined, from: r.from || undefined, planFirst: r.planFirst || undefined,
         images: (r.images || []).length ? r.images.map((m) => Object.assign({ file: m.file, name: m.name }, m.text ? { text: m.text } : {})) : undefined,   // text: Office 첨부에서 서버가 뽑아 둔 글(이것을 읽는다)
         marks: (r.marks || []).length ? r.marks : undefined, shotAt: r.shotAt || undefined, fixRows: (r.fixRows || []).length ? r.fixRows : undefined,
         replies: (r.replies || []).length ? r.replies.slice(-3).map((x) => ({ at: x.at, by: x.by, q: cut(x.q, 400), text: cut(x.text, 1500) })) : undefined,
@@ -428,7 +435,7 @@ const BG_RE = /(서브에이전트|하위 에이전트|subagent)[^\n]{0,80}(그�
 function makeBgWait(out) {
   return `[Workbench 요청 감시 — 서브에이전트 결과 받기]
 ${out}
-방금 차례를 서브에이전트가 아직 도는 채로 끝냈다. 감시는 차례가 끝나면 세션을 닫고, 그러면 서브에이전트도 함께 꺼져 그리던 것이 사라진다(docs/claude/requests-figma.md 「결과를 받을 때까지 같은 차례에서 기다린다」). 지금 이 차례 안에서 서브에이전트 결과를 모두 받아라 - 이미 끝났으면 그 결과로, 아직이면 끝날 때까지 기다려서. 결과를 받을 수 없으면(이미 꺼졌으면) 섹션마다 그려진 것을 먼저 보고, 남은 화면만 \`run_in_background\` 없이 Agent로 다시 맡겨 결과를 받는다. 결과를 받은 뒤 작업규칙대로(작업 기록 · note · 마침 점검) 이어서 처리하고, 이 차례도 서브에이전트 결과 없이 끝내지 않는다.${ctxHint()}${usageHint()}`;
+방금 차례를 서브에이전트가 아직 도는 채로 끝냈다. 감시는 차례가 끝나면 세션을 닫고, 그러면 서브에이전트도 함께 꺼져 그리던 것이 사라진다(docs/claude/requests-figma.md 「결과를 받을 때까지 같은 차례에서 기다린다」). 지금 이 차례 안에서 서브에이전트 결과를 모두 받아라 - 이미 끝났으면 그 결과로, 아직이면 끝날 때까지 기다려서. 결과를 받을 수 없으면(이미 꺼졌으면) workbench/tmp/sub/{요청 ID}/의 결과 파일을 읽고 섹션마다 그려진 것을 먼저 보고, 남은 화면만 \`run_in_background\` 없이 Agent로 다시 맡겨 결과를 받는다. 결과를 받은 뒤 작업규칙대로(작업 기록 · note · 마침 점검) 이어서 처리하고, 이 차례도 서브에이전트 결과 없이 끝내지 않는다.${ctxHint()}${usageHint()}`;
 }
 // 차례가 끝난 뒤 그 차례의 요청 중 「보류」 + 질문(ask)으로 답을 기다리는 것(겹침 대기는 빼고)
 // 요청 · 작업의 지금 note · status(차례 앞뒤로 견줘 진척을 본다)
@@ -470,7 +477,7 @@ function makePrompt(out) {
   return `[Workbench 요청 감시 결과]
 ${out}
 ${details(out)}
-먼저 규칙 문서를 Read로 읽어라(읽지 않고 처리하지 마라): PENDING · RESUME(요청 R0xx)이면 docs/claude/requests.md, JOBS(작업 J0xx)이면 아래 작업 내용의 kind를 보고(GET /api/jobs를 다시 부르지 않는다) CLAUDE.md 「작업별 문서」 표의 문서(guide · guide-edit · guide-check = docs/claude/ux-docs.md, prototype* = docs/claude/prototype.md, minutes · plan = docs/claude/plan.md, 그 밖 = docs/claude/jobs.md). 그 문서와 CLAUDE.md 규칙대로 위 항목만 처리하라. 너는 창 없이 떠 있는 백그라운드 Claude이고 사용자는 이 대화를 보지 않는다(기록은 한국어).
+먼저 규칙 문서를 Read로 읽어라(읽지 않고 처리하지 마라): PENDING · RESUME(요청 R0xx)이면 docs/claude/requests.md, JOBS(작업 J0xx)이면 아래 작업 내용의 kind를 보고(GET /api/jobs를 다시 부르지 않는다) CLAUDE.md 「작업별 문서」 표의 문서(guide · guide-edit · guide-check = docs/claude/ux-docs.md, prototype* = docs/claude/prototype.md, minutes · plan · weekly = docs/claude/plan.md, 그 밖 = docs/claude/jobs.md). 그 문서와 CLAUDE.md 규칙대로 위 항목만 처리하라. 너는 창 없이 떠 있는 백그라운드 Claude이고 사용자는 이 대화를 보지 않는다(기록은 한국어).
 - 그 팀 작업규칙(UX 문서)이 정한 읽을 문서 · 절차 · 순서 · 마침 점검 · 「하지 않는 것」을 그대로 따른다. 토큰을 아끼는 규칙은 작업규칙이 정하지 않은 곳에만 쓰고, 더 싸다고 작업규칙과 다른 방법(지름길)으로 바꾸지 마라.
 - 앞서 이 대화에서 처리한 요청과 섞지 마라. 요청 · 작업 내용은 위에 있으니 다시 조회하지 말고, 상태를 바꿀 때(「진행 중」 등) 서버 응답으로 지금 상태를 확인한다. 이 PC에는 python이 없을 수 있으니 JSON은 node로 다룬다. node는 PATH에 없을 수 있으니 이 경로로 부른다: "${process.execPath.replace(/\\/g, '/')}"(2026-11-30).
 - 감시는 하지 마라(백그라운드 에이전트가 처리 뒤 다시 감시한다).
@@ -672,6 +679,7 @@ async function main() {
     if (!S) startSession(model, effort);
     if (!S) { save('error', 'Claude 세션을 띄우지 못했습니다. 기록: workbench/.agent.log'); await sleep(30000); continue; }
     S.turnIds = out.match(/\b[RJ]\d{3,}\b/g) || [];
+    if (!S.turns) agentEv(S.turnIds, 'session');
     const turnStart = noteSnap(S.turnIds);
     St.ids = S.turnIds.slice(); St.act = now(); St.tool = '';
     const mTxt = (model ? ' · 모델 ' + model : '') + (effort ? ' · 강도 ' + effort : '');
@@ -705,6 +713,7 @@ async function main() {
     // 사용 한도(5시간 · 주간)에 걸림: 풀리는 시각까지 다시 띄우지 않는다(2026-11-16 — 예전에는 3번 실패 후 10분마다 헛되이 다시 띄우며 「확인 필요」로만 보였다)
     //  실패한 차례만 본다(2026-11-17 — 정상 답에 「rate limit」(Figma API 한도 등)이란 말만 있어도 30분 쉬던 것)
     const lim = !r.ok && /hit your .{0,20}limit|usage limit|limit reached|rate limit/i.test(r.text) ? limitUntil(r.text) : 0;
+    if (!r.ok && !r.cancelled) agentEv((S && S.turnIds) || [], lim ? 'limit' : 'error');
     if (lim) {
       const lids = (S && S.turnIds) || [];
       await stopSession('사용 한도');
@@ -724,6 +733,7 @@ async function main() {
     const asked = r.ok ? waitingIds(S.turnIds.filter((x) => /^R/.test(x))) : [];
     const wait = ctx < KEEP_Q_MAX ? asked : [];
     if (asked.length && !wait.length) {   // 질문을 남겼지만 대화가 커서 두지 않음 — note · 작업 기록은 「보류」 때 이미 쓰여 있어 새 세션이 거기서 잇는다
+      agentEv(asked, 'sizeClose');
       await stopSession(`${asked.join(', ')} 질문 답 기다림 — 대화가 커서(${ctx} 토큰 ≥ ${KEEP_Q_MAX}) 세션을 닫음, 답이 오면 새 세션`, true);
       save('idle', `${asked.join(', ')} 질문 답을 기다리는 중(대화가 커서 답이 오면 새 세션으로 처리) · 컨텍스트 ${pct}%`);
       continue;

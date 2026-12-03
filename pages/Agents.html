@@ -104,7 +104,7 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
     <p class="note">다른 PC의 Claude는 프로그램 · 규칙 파일(node · pages · docs/claude · CLAUDE.md · tools)을 고치지 않고, 고칠 내용을 여기에 남깁니다. 여기서 고치고 배포한 뒤 「반영함」으로 표시하세요.</p>
   </section>
   <h2 class="sec-h">PC별 감시</h2>
-  <div class="bar"><span id="when" role="status"></span><span class="sp"></span><button class="btn" type="button" id="reload">새로 보기</button></div>
+  <div class="bar"><span id="when" role="status"></span><span class="sp"></span><label class="chk"><input type="checkbox" id="showOld"> 오래된 PC도 보기 <span id="oldCnt"></span></label><button class="btn" type="button" id="reload">새로 보기</button></div>
   <div class="tbl-scroll"><table>
     <thead><tr><th scope="col">PC · 작업자</th><th scope="col">감시</th><th scope="col">마지막 소식</th><th scope="col">버전</th><th scope="col">Claude</th><th scope="col">최근 문제</th></tr></thead>
     <tbody id="rows"><tr><td colspan="6" class="empty">불러오는 중…</td></tr></tbody>
@@ -121,21 +121,27 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
   function sec(t){ var x = Date.parse(t || ''); return isNaN(x) ? null : Math.round((Date.now() - x) / 1000); }
   function ago(s){ if (s == null) return '-'; if (s < 60) return '방금'; if (s < 3600) return Math.floor(s / 60) + '분 전'; if (s < 86400) return Math.floor(s / 3600) + '시간 전'; return Math.floor(s / 86400) + '일 전'; }
   function hm(t){ var d = new Date(t); if (isNaN(d)) return esc(t || ''); var p = function(n){ return (n < 10 ? '0' : '') + n; }; return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  var OLD = 14 * 86400;
+  /* 패치 몇 단계 뒤인지(가운데 · 앞 자리가 다르면 100 이상 = 많이 뒤처짐) - 서버 agents.js patchGap과 같은 셈 */
+  function vgap(a, b){ a = String(a || '').split('.').map(Number); b = String(b || '').split('.').map(Number); if ((a[0] || 0) !== (b[0] || 0) || (a[1] || 0) !== (b[1] || 0)) return ((b[0] || 0) - (a[0] || 0)) * 1000 + ((b[1] || 0) - (a[1] || 0)) * 100; return (b[2] || 0) - (a[2] || 0); }
   function vcmp(a, b){ a = String(a || '').split('.').map(Number); b = String(b || '').split('.').map(Number); for (var i = 0; i < 3; i++) { if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) - (b[i] || 0); } return 0; }
   function render(){
     if (!D) return;
     var mine = (D.items.filter(function(x){ return x.me; })[0] || {}).version || '';
-    var L = D.items.slice().sort(function(a, b){ return (b.me ? 1 : 0) - (a.me ? 1 : 0) || String(a.pc).localeCompare(String(b.pc)); });
+    /* 오래된 PC(2026-12-03): 14일 넘게 소식 없는 PC는 기본으로 숨긴다(「오래된 PC도 보기」로 보임). 펼쳐서 [목록에서 빼기]로 공유 목록에서 뺄 수 있다 */
+    var showOld = $('showOld').checked, oldN = D.items.filter(function(x){ return !x.me && (sec(x.reportAt) || 0) > OLD; }).length;
+    $('oldCnt').textContent = oldN ? '(' + oldN + ')' : '';
+    var L = D.items.filter(function(x){ return showOld || x.me || (sec(x.reportAt) || 0) <= OLD; }).sort(function(a, b){ return (b.me ? 1 : 0) - (a.me ? 1 : 0) || String(a.pc).localeCompare(String(b.pc)); });
     $('rows').innerHTML = L.length ? L.map(function(x){
       var age = sec(x.reportAt), stale = age != null && age > STALE, st = ST[x.status] || ['알 수 없음', 'wait'], op = !!OPEN[x.slug];
       var stHtml = stale ? '<span class="st wait">알 수 없음</span><span class="sub">서버 꺼짐 · 공유 끊김</span>' : '<span class="st ' + st[1] + '">' + esc(st[0]) + '</span>' + (x.autoWatch === false ? '<span class="sub">자동 시작 끔</span>' : '');
       var er = (x.events || []).filter(function(e){ return e.kind === 'error' || e.kind === 'limit'; })[0];
-      var older = mine && x.version && vcmp(x.version, mine) < 0;
+      var older = mine && x.version && vcmp(x.version, mine) < 0, gap = older ? vgap(x.version, mine) : 0;
       var cl = x.claudeWay === 'app' ? '앱' : 'CLI';   // 시작 안내 5단계에서 고른 연결 방법(앱 Code 탭 · CLI 백그라운드)
       var row = '<tr><td><button type="button" class="pc-tg" data-pc="' + esc(x.slug) + '" aria-expanded="' + op + '" aria-controls="d-' + esc(x.slug) + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg><span><b>' + esc(x.pc) + (x.me ? '<span class="me">이 PC</span>' : '') + '</b><small>' + esc(x.user || '이름 없음') + ' · ' + (x.os === 'mac' ? '맥' : '윈도우') + '</small></span></button></td>' +
         '<td class="nw">' + stHtml + '</td>' +
         '<td class="nw"' + (stale ? ' style="color:var(--warn)"' : '') + '>' + ago(age) + '<span class="sub">' + hm(x.reportAt) + '</span></td>' +
-        '<td class="nw">' + (older ? '<span class="old" title="이 PC(' + esc(mine) + ')보다 예전 버전">' + esc(x.version) + '</span>' : esc(x.version || '-')) + '</td>' +
+        '<td class="nw">' + (older ? '<span class="old" title="이 PC(' + esc(mine) + ')보다 예전 버전">' + esc(x.version) + '</span>' + (gap >= 5 ? '<span class="sub" style="color:var(--red)">' + (gap >= 100 ? '많이 뒤처짐' : gap + '단계 뒤') + ' · 업데이트 알림 보냄</span>' : '') : esc(x.version || '-')) + '</td>' +
         '<td class="nw">' + esc(cl) + '</td>' +
         '<td>' + (er ? '<span class="prob">' + esc(er.text) + '</span><span class="sub">' + hm(er.at) + '</span>' : '<span class="none">없음</span>') + '</td></tr>';
       if (op) {
@@ -145,6 +151,7 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
           '<h3>지금 상태 글</h3><p class="msg">' + esc(x.msg || '-') + (x.statusAt ? ' <span class="sub">' + hm(x.statusAt) + ' 기준</span>' : '') + '</p>' +
           '<h3>최근 7일 처리 ' + (x.turns || []).length + '건</h3>' + (tu ? '<ol>' + tu + '</ol>' : '<p class="msg none">기록 없음</p>') +
           '<h3>끊김 · 오류 · 시작 · 중지 (최근 7일 ' + (x.events || []).length + '건)</h3>' + (ev ? '<ol>' + ev + '</ol>' : '<p class="msg none">기록 없음</p>') +
+          (x.me ? '' : '<p class="msg"><button type="button" class="btn" data-hide="' + esc(x.slug) + '">목록에서 빼기</button> <span class="sub">안 쓰는 PC를 공유 목록에서 뺍니다. 그 PC가 다시 켜져 보고하면 돌아옵니다.</span></p>') +
           '</div></td></tr>';
       }
       return row;
@@ -156,7 +163,19 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
       .then(function(d){ D = d; $('srv').textContent = '서버 연결됨'; $('srv').className = 'badge on'; render(); })
       .catch(function(e){ $('rows').innerHTML = '<tr><td colspan="6" class="empty">' + esc(e.message || '불러오지 못했습니다.') + '</td></tr>'; $('when').textContent = ''; });
   }
+  $('showOld').addEventListener('change', render);
   $('rows').addEventListener('click', function(e){
+    var hb = e.target.closest('[data-hide]');
+    if (hb) {
+      var sl = hb.dataset.hide;
+      WB.confirm('목록에서 빼기\n' + sl + ' PC를 감시 상태 목록에서 뺄까요? 그 PC가 다시 켜져 보고하면 다시 보입니다.', { ok: '빼기' }).then(function(ok){
+        if (!ok) return;
+        fetch('/api/agents', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'hide', slug: sl }) })
+          .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); delete OPEN[sl]; load(); })
+          .catch(function(er){ WB.alert('빼지 못했습니다\n' + er.message); });
+      });
+      return;
+    }
     var b = e.target.closest('.pc-tg'); if (!b) return; var k = b.dataset.pc;
     if (OPEN[k]) delete OPEN[k]; else OPEN[k] = 1; render();
     var nb = $('rows').querySelector('.pc-tg[data-pc="' + k + '"]'); if (nb) nb.focus();

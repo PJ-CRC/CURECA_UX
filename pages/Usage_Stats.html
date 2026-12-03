@@ -109,7 +109,7 @@ th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px soli
 th{font-weight:700;white-space:nowrap;font-size:12.5px;color:var(--ink-2);border-bottom-color:var(--ink-3)}
 th.n,td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr:last-child td{border-bottom:0}
-col.c-date{width:140px} col.c-who{width:96px} col.c-n{width:96px} col.c-usd{width:84px} col.c-d{width:92px}
+col.c-date{width:140px} col.c-who{width:96px} col.c-n{width:96px} col.c-usd{width:84px} col.c-d{width:92px} col.c-ops{width:150px}
 table:not(.det) .d{display:none}
 table.det{min-width:1120px}
 td.date{white-space:nowrap;color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -120,6 +120,9 @@ td .sub{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}
 td.usd{font-weight:700}
 .kind{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--ok-soft);color:var(--ok);margin-right:6px;vertical-align:1px}
 /* 요청 유형(케이스 1 · 2 · 3 · 질문, 예전 기록은 일반 · 텍스트 수정 …): 종류 표시 옆에 테두리만 */
+td.ops{font-size:12px;color:var(--ink-2);line-height:1.5}
+td.ops .fl{display:inline-block;margin:2px 4px 0 0;padding:0 6px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-weight:600;white-space:nowrap}
+td.ops .fl.r{background:var(--red-soft);color:var(--red)}
 .rtype{display:inline-block;font-size:12px;font-weight:600;padding:0 6px;border:1px solid var(--line);border-radius:4px;color:var(--ink-2);margin-right:6px;vertical-align:1px}
 /* 종류별 색: 요청 = 초록(기본), UX 문서 · 연관 항목 = 파랑, 회의록 · 논의 대상 = 주황, 그 밖 = 회색 */
 .kind[data-k="UX 문서"],.kind[data-k="연관 항목"]{background:var(--accent-soft);color:var(--accent)}
@@ -218,9 +221,9 @@ td.usd{font-weight:700}
       </div>
       <div class="tbl">
         <table id="jobTbl">
-          <colgroup><col class="c-date"><col><col class="c-who"><col class="c-d d"><col class="c-d d"><col class="c-d d"><col class="c-d d"><col class="c-n"><col class="c-usd"></colgroup>
-          <thead><tr><th>완료 일시</th><th>작업</th><th>작업자</th><th class="n d">입력</th><th class="n d">캐시 쓰기</th><th class="n d">캐시 읽기</th><th class="n d">출력</th><th class="n">합계 토큰</th><th class="n">금액 환산</th></tr></thead>
-          <tbody id="rows"><tr><td colspan="9" class="empty">불러오는 중…</td></tr></tbody>
+          <colgroup><col class="c-date"><col><col class="c-who"><col class="c-d d"><col class="c-d d"><col class="c-d d"><col class="c-d d"><col class="c-n"><col class="c-usd"><col class="c-ops"></colgroup>
+          <thead><tr><th>완료 일시</th><th>작업</th><th>작업자</th><th class="n d">입력</th><th class="n d">캐시 쓰기</th><th class="n d">캐시 읽기</th><th class="n d">출력</th><th class="n">합계 토큰</th><th class="n">금액 환산</th><th title="실제 처리 시간(「진행 중」 구간 합) · 감시가 센 새 세션 · 한도 · 오류, 특이사항">처리 · 특이사항</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="10" class="empty">불러오는 중…</td></tr></tbody>
         </table>
       </div>
       <nav class="pager" id="pager" aria-label="페이지"></nav>
@@ -238,6 +241,23 @@ td.usd{font-weight:700}
   function num(n){ return (n || 0).toLocaleString('ko-KR'); }
   /* 큰 수는 만 · 억 단위로 */
   function short(n){ n = n || 0; return n >= 1e8 ? (n / 1e8).toFixed(2) + '억' : n >= 1e4 ? (n / 1e4).toFixed(1) + '만' : num(n); }
+  /* 처리 · 특이사항(2026-12-03): 실제 처리 시간(workMin = 「진행 중」 구간 합), 감시가 센 새 세션 · 큰 대화로 닫음 · 한도 · 오류(stats),
+     특이사항 = $50 넘음 · 한도 2번 이상 · 새 세션 3번 이상 · 오류 · 같은 화면을 이틀 안에 다시 요청. 2026-12-03 전 기록에는 처리 시간 · 횟수가 없다 */
+  function opsHtml(u, all){
+    var st = u.stats || {}, h = [], fl = [];
+    if (u.workMin != null) h.push('처리 ' + (u.workMin >= 60 ? Math.floor(u.workMin / 60) + '시간 ' + Math.round(u.workMin % 60) + '분' : Math.round(u.workMin) + '분'));
+    if (st.sessions) h.push('세션 ' + st.sessions);
+    if ((+u.usd || 0) >= 50) fl.push(['r', '$50 넘음']);
+    if ((st.limits || 0) >= 2) fl.push(['r', '한도 ' + st.limits + '번']); else if (st.limits) fl.push(['', '한도 ' + st.limits + '번']);
+    if ((st.sessions || 0) >= 3) fl.push(['', '새 세션 ' + st.sessions + '번']);
+    if (st.sizeCloses) fl.push(['', '큰 대화로 닫음 ' + st.sizeCloses]);
+    if (st.errors) fl.push(['', '오류 ' + st.errors]);
+    if (u.reqId && u.frame && u.fileKey) {
+      var t = Date.parse(u.at) || 0, again = all.some(function(x){ return x !== u && x.reqId && x.fileKey === u.fileKey && x.frame === u.frame && (Date.parse(x.at) || 0) < t && t - (Date.parse(x.at) || 0) < 2 * 86400000; });
+      if (again) fl.push(['', '이틀 안 다시 요청']);
+    }
+    return (h.length ? esc(h.join(' · ')) : (u.reqId ? '<span class="sub">기록 없음</span>' : '')) + (fl.length ? '<br>' + fl.map(function(f){ return '<span class="fl' + (f[0] ? ' ' + f[0] : '') + '">' + esc(f[1]) + '</span>'; }).join('') : '');
+  }
   function usd(v){ v = v || 0; return '$' + (v >= 100 ? v.toFixed(0) : v >= 1 ? v.toFixed(2) : v.toFixed(3)); }
   function name(u){ return u.by || '(이름 없음)'; }
 
@@ -429,8 +449,8 @@ td.usd{font-weight:700}
           '<span class="clamp" title="' + esc(utext(u)) + '">' + esc(utext(u)) + '</span><span class="sub one-line">API 호출 ' + num(u.calls) + '회 · ' + esc(Object.keys(u.models || {}).join(', ')) + '</span></td>' +
         '<td class="who"><span class="one-line" style="display:block">' + esc(name(u)) + '</span><small class="one-line">' + esc(u.pc) + '</small></td>' +
         '<td class="n d" data-k="입력">' + num(u.input) + '</td><td class="n d" data-k="캐시 쓰기">' + num(u.cacheWrite) + '</td><td class="n d" data-k="캐시 읽기">' + num(u.cacheRead) + '</td><td class="n d" data-k="출력">' + num(u.output) + '</td>' +
-        '<td class="n" data-k="합계" title="' + num(u.total) + '">' + short(u.total) + '</td><td class="n usd" data-k="금액">' + usd(u.usd) + '</td></tr>';
-    }).join('') : '<tr><td colspan="9" class="empty">이 기간에 기록된 작업이 없습니다.</td></tr>';
+        '<td class="n" data-k="합계" title="' + num(u.total) + '">' + short(u.total) + '</td><td class="n usd" data-k="금액">' + usd(u.usd) + '</td><td class="ops" data-k="처리">' + opsHtml(u, list) + '</td></tr>';
+    }).join('') : '<tr><td colspan="10" class="empty">이 기간에 기록된 작업이 없습니다.</td></tr>';
 
     /* 페이지네이션: 10페이지 단위 블록 (COMM-5-i 규칙) */
     var start = Math.floor((page - 1) / BLOCK) * BLOCK + 1, end = Math.min(pages, start + BLOCK - 1), h = '';
@@ -490,7 +510,7 @@ td.usd{font-weight:700}
   $('dayChart').addEventListener('mouseleave', function(){ $('tip').hidden = true; });
 
   function load(first){
-    if (location.protocol === 'file:') { setSrv(false); $('rows').innerHTML = '<tr><td colspan="9" class="empty">Figma AI Run 실행 후 http://localhost:8765/Usage_Stats.html 에서 열어 주세요.</td></tr>'; $('users').innerHTML = ''; return; }
+    if (location.protocol === 'file:') { setSrv(false); $('rows').innerHTML = '<tr><td colspan="10" class="empty">Figma AI Run 실행 후 http://localhost:8765/Usage_Stats.html 에서 열어 주세요.</td></tr>'; $('users').innerHTML = ''; return; }
     fetch('/api/usage', {cache:'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
       setSrv(true);
       var s = (d.items || []).map(function(u){ return u.id + u.at + u.total; }).join('|');
@@ -500,7 +520,7 @@ td.usd{font-weight:700}
       items.slice().reverse().forEach(function(u){ var n = name(u); if (!(n in wcolor)) wcolor[n] = Object.keys(wcolor).length; });
       fillTypes();
       render();
-    }).catch(function(){ setSrv(false); if (first) { $('rows').innerHTML = '<tr><td colspan="9" class="empty">서버에 연결할 수 없습니다. 서버를 다시 실행했는지 확인하세요.</td></tr>'; $('users').innerHTML = ''; } });
+    }).catch(function(){ setSrv(false); if (first) { $('rows').innerHTML = '<tr><td colspan="10" class="empty">서버에 연결할 수 없습니다. 서버를 다시 실행했는지 확인하세요.</td></tr>'; $('users').innerHTML = ''; } });
   }
   function setSrv(on){ $('srv').textContent = on ? '서버 연결됨' : '서버 없음'; $('srv').className = 'badge ' + (on ? 'on' : 'off'); }
   load(true);

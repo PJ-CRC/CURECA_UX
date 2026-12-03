@@ -186,6 +186,8 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
     }
     // 채팅 작업 사용량(2026-11-26): 10분마다 Claude 앱 대화 중 Figma AI Run에 영향을 준 차례만 사용량으로 남긴다(chatusage.js)
     if (Date.now() >= chatAt && !chatBusy) { chatAt = Date.now() + 10 * 60000; chatBusy = true; require('./chatusage').sweep().catch((e) => errLog('채팅 사용량', e)).then(() => { chatBusy = false; }); }
-    if (Date.now() >= agAt) { agAt = Date.now() + 60000; try { require('./agents').report(h.agentInfo); } catch (e) { errLog('감시 상태 남기기', e); } }   // PC별 감시 상태 → .history/agents(2026-11-19)
+    if (Date.now() >= agAt) { agAt = Date.now() + 60000; try { require('./agents').report(h.agentInfo); } catch (e) { errLog('감시 상태 남기기', e); }   // PC별 감시 상태 → .history/agents(2026-11-19)
+      try { require('./agents').noticeTick(); } catch (e) { errLog('감시 알림', e); }   // 개발 PC: 업데이트 필요 · 감시 멈춤 알림(2026-12-03)
+      try { require('./weekly').tick(); } catch (e) { errLog('주간 요약 알림', e); } }   // 금요일 16시 뒤: 팀마다 주간 요약 알림 한 번(2026-12-03)
   }, 1000);
 };
