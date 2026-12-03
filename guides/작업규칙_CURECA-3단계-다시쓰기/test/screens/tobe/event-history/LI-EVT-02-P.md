@@ -131,3 +131,5 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 | Unit | 화면 7 | |
 | Close | 화면 8 | |
 | View Details | 화면 9 | |
+| High-throughput Extraction | 화면 7 | |
+| M9600 | 화면 7 | |
