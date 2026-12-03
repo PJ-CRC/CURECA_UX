@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R022",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-03T14:26:37+09:00",
+  "status": "완료",
+  "at": "2026-12-03T14:28:38+09:00",
   "createdAt": "2026-12-03T10:15:12+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,11 +18,20 @@
   "type": "요청",
   "layout": "",
   "text": "Q1~3 답변.\n\nQ1. 최대 개수 제한 없음\nQ2. 최대 개수 제한 없음\nQ3. 사용 중인 프로토콜 삭제 안 됨, 다른 프로토콜로 수정한 뒤, Apply 할 수 있도록 수정. Applied 처리된 Row는 체크박스 비활성화(선택할 수 없음)",
-  "note": "Q29 답 반영 — LID-STN-063 STEP, Protocol Setting Step 유지\n\n작업 기준: basis 2026-12-03 10:32 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의 (screens)",
+  "note": "케이스 3 · 1 ~ 5단계 · 20261201-하승현-protocol-setting — 5단계를 마치고 작업 기록을 닫았습니다 (끝난 방식: 반영).\n\n**이번 차례에 고친 곳**\n- Alert / Confirm 페이지: Confirm_009 Menu (CID) → `Setting (LI-STN-02, TI-SVS-01-P)` (Q28)\n- 언어셋: `LID-STN-063` Step → **STEP** (Run · Material Setup · Sample Tracking, ref 줄 11개 함께) / Protocol Setting 테이블 컬럼 값 Step은 새 줄 `LID-STN-483`으로 나눔 (Q29)\n- 화면 MD: LI-STN-03-02-02 · TI-STN-03-02-02-V · TI-STN-03-02-02-M 「화면 표기 글자」 Step → LID-STN-483\n- 반영 대기: STEP → Step 29개 · 이 작업 화면 Step → STEP 3개 제외로 closed.md, TI-SPT-01-02-R06 · LI-SPT-01-02-R05에서 STEP 부분만 뺌\n\n**5단계 정보 업데이트 전체**\n| 순서 | 결과 |\n| --- | --- |\n| IA | 해당 없음 (새 CID · IA 변경 없음) |\n| 반영 대기 | 17개 반영 완료로 closed.md |\n| User Type · L-IOS Client Mode | 해당 없음 (표와 화면 MD 같음) |\n| 정책 | POL-TST-006 규칙 7 고침 · 9 · 10 추가, DS-0027 ~ 0029 종료 |\n| 언어셋 | 새 줄 31 (LID-STN-453 ~ 483) · 표기 규칙 반영, history.md 기록 |\n| 화면 변경 이력 | 9줄 (14화면) |\n| Alert / Confirm 페이지 | Confirm_036 · Alert_057 새 줄, Confirm_010 · 012 · Alert_017 사용 화면 더함, Confirm_009 사용 화면 뺌 |\n\n**남긴 것**\n- 다른 화면의 반영 대기 3개: TI-SPT-01-02-R06 · LI-SPT-01-02-R05 (Standby State Setting Conditions · Operation Conditions), LI-TSS-RGE-02-R11 (Not Used)\n\n규칙 점검: 5단계 「하지 않는 것」 · 마침 점검 지킴 (앞 세션이 묻지 않고 바꾼 LID-STN-063은 요청자 확인 29로 바로잡음)\n작업 기준: basis 2026-12-03 10:32 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4180:33206",
+      "name": "Confirm"
+    },
+    {
+      "nodeId": "4180:32805",
+      "name": "Alert"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
