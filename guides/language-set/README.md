@@ -40,7 +40,7 @@
 | [Statistical Analysis](db/statistical-analysis.md) | 84 | 84 | 0 | STA |
 | [Information](db/information.md) | 81 | 81 | 0 | INF |
 | [Dashboard](db/dashboard.md) | 54 | 45 | 9 | DAS |
-| [Dashboard (All)](db/dashboard-all.md) | 39 | 39 | 0 | DAS |
+| [Dashboard (All)](db/dashboard-all.md) | 47 | 47 | 0 | DAS |
 | [Material Setup](db/material-setup.md) | 419 | 390 | 29 | IVT, MAS |
 
 ## 칸
