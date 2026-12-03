@@ -41,7 +41,7 @@ replaced_by:
 
 ## 예시 (2026-12-03 사용자 제공 배치 예시)
 
-Sample 300개. DWP는 1열 A~H, 2열 A~H 순서로 채움.
+종합검사 예시(2026-12-03 사용자 제공)의 Sample 300개를 이 규칙으로 배치한 것임. Swab · Saliva · Sputum(RP · PB), Raw stool · Fecal swab(GI)은 M9600, Urine · Thinprep(STI-EA · HPV28), SurePath(HPV28)는 STARlet으로 감. DWP는 1열 A~H, 2열 A~H 순서로 채움.
 
 | DWP | 넣은 Sample | 수 |
 | --- | --- | --- |
@@ -52,6 +52,7 @@ Sample 300개. DWP는 1열 A~H, 2열 A~H 순서로 채움.
 
 - 한 DWP에 여러 Sample type이 함께 들어감.
 - 마지막 DWP는 다 차지 않을 수 있음.
+- DWP에 놓이는 순서는 Sample Trolley에 적재한 순서(사용자가 질환 → Sample type → Tube type 순으로 분류해 적재)를 장치별로 나눈 순서와 같음.
 
 ## 참고
 
@@ -63,7 +64,7 @@ Sample 300개. DWP는 1열 A~H, 2열 A~H 순서로 채움.
 1. 「제품군」이 검사군(POL-TST-010)과 같은 뜻인지
 2. Cost 우선의 기준 64가 기본값인지 (POL-TST-004에는 Setting count 1~94만 있고 기본값이 없음)
 3. STARlet DWP에서 비우는 2칸(예시 G12 · H12)을 무엇에 쓰는지
-4. 배치 예시에서 Sample type을 놓는 순서가 Sample Trolley의 Rack 순서인지, 다른 기준인지
+4. ~~배치 예시에서 Sample type을 놓는 순서의 기준~~ → Sample Trolley 적재 순서를 장치별로 나눈 순서 (예시, 2026-12-03 사용자 확인)
 
 ## 예외
 
@@ -72,7 +73,7 @@ Sample 300개. DWP는 1열 A~H, 2열 A~H 순서로 채움.
 ## 근거
 
 - 2026-12-03 사용자 제공 「DWP 배치 룰 (기본)」 표 1 ~ 5 (규칙 1 ~ 5)
-- 2026-12-03 사용자 제공 DWP 배치 예시 (예시)
+- 2026-12-03 사용자 제공 DWP 배치 예시 (예시). 같은 날 제공한 종합검사 예시(Sample type별 의뢰 검사 · Tube type · Sample Tray 배치)를 따라 만든 것임 (사용자 확인)
 - 규칙 6: 2026-12-03 사용자 요청 (MS 검체 적재 메뉴와 정책 연계)
 
 ## 변경 이력
@@ -80,3 +81,4 @@ Sample 300개. DWP는 1열 A~H, 2열 A~H 순서로 채움.
 | 버전 | 날짜 | 내용 | 근거 (PD, PV, CR, ADR) |
 | --- | --- | --- | --- |
 | | 2026-12-03 | 최초 작성 | 사용자 제공 DWP 배치 룰 (기본) · 배치 예시 |
+| | 2026-12-03 | 예시의 출처(종합검사 예시)와 DWP 놓는 순서를 적음, 질문 4 답 | 사용자 확인 |
