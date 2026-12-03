@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-03T17:35:29+09:00",
+  "reportAt": "2026-12-03T17:36:29+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "limit",
   "msg": "Claude 5시간 사용량 83%(21:10 초기화) — Workbench에서 지금 시작할지 고르기를 기다리는 중: J1121",
-  "statusAt": "2026-12-03T17:35:27+09:00",
+  "statusAt": "2026-12-03T17:36:27+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
