@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R025",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-03T16:07:25+09:00",
+  "status": "보류",
+  "at": "2026-12-03T16:11:39+09:00",
   "createdAt": "2026-12-03T16:06:50+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,16 +18,27 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-522140\n\n위 링크, 작업 페이지에 작업 진행해줘.",
-  "note": "작업규칙 확인 · Policy Setting_asis 페이지 읽는 중",
+  "note": "케이스 3 · 1단계 · 20261203-하승현-policy-setting — Policy Setting 8화면을 asis에서 tobe로 다시 그리는 요건 목록을 정리했습니다. 아래 질문에 답해 주시면 2단계로 넘어갑니다.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 함께 적어 주세요. Q1 ~ Q19는 이 화면들에 쌓여 있던 반영 대기 항목입니다.\n\nQ1 Extraction Module Usage Setting 팝업의 패널 화면 이름을 IA 이름으로 바꿀까요?\n  - 안대로 넣음 (추천, IA 이름과 같게)\n      고르면: 패널 화면 이름 Extraction Module Usage Setting\n  - 바꾸지 않음\n      고르면: 패널 화면 이름 Device Usage Setting (팝업 제목은 이미 Extraction Module Usage Setting)\n  - 이번엔 안 함\n  근거: TI-STN-01-02-R01 · IA\n\nQ2 L-IOS Policy Setting에서 Analyze Breakpoint를 누를 때 여는 팝업 번호를 IA대로 고칠까요?\n  - 안대로 넣음 (추천, IA의 Analyze Breakpoint 번호)\n      고르면: #3 선택 시 → [LI-STN-01-04] 팝업\n  - 바꾸지 않음\n      고르면: #3 선택 시 → [LI-STN-01-03] 팝업 (IA에 없는 번호)\n  - 이번엔 안 함\n  근거: LI-STN-01-R01 · LI-STN-01 #3\n\nQ3 L-IOS Analyze Breakpoint 팝업의 패널 CID를 프레임 이름대로 고칠까요?\n  - 안대로 넣음 (추천, 프레임 이름 · IA와 같게)\n      고르면: 패널 CID LI-STN-01-04\n  - 바꾸지 않음\n      고르면: 패널 CID LI-STN-01 (부모 화면 번호)\n  - 이번엔 안 함\n  근거: LI-STN-01-04-R01\n\nQ4 「L-IOS Policy Setting에 Cost Setting이 보인다」는 항목을 닫을까요?\n  - 이미 없음 · 반영 완료로 닫음 (추천, 지금 L-IOS 화면에 Cost Setting이 없음)\n      고르면: 화면은 그대로, 반영 대기 항목만 닫습니다.\n  - 이번엔 안 함\n      고르면: 항목을 그대로 둡니다.\n  근거: LI-STN-01-R02 · POL-TST-001\n\nQ5 T-IOS Policy Setting 배너 설명의 상태 이름을 정확히 쓸까요?\n  - 안대로 넣음\n      고르면: #1 장비 통합 상태가 Not Initialized 또는 Ready가 아니면 ② ~ ⑦ 비활성\n  - 바꾸지 않음\n      고르면: #1 장비 상태 ≠ ‘Not Initialized’ or ‘Ready’인 경우 …\n  - 이번엔 안 함\n  근거: TI-STN-01-R01 · POL-TST-001 · 기준데이터 상태 단계\n\nQ6 Test Cut-off Time 입력 규칙을 디스크립션에 직접 적을까요?\n  - 안대로 넣음\n      고르면: #6-1에 「시 00 ~ 23 (24는 00, 25 이상은 23), 분 00 ~ 59 (60 이상은 59)」를 적고 POL-TST-002 참고를 붙입니다.\n  - 바꾸지 않음\n      고르면: #6-1 「세부정의 참고」 (세부정의 프레임에만 규칙이 있음)\n  - 이번엔 안 함\n  근거: TI-STN-01-R02 · TI-STN-01 세부정의\n\nQ7 PCR Protocol Setting의 고를 수 있는 값을 디스크립션에 적을까요?\n  - 안대로 넣음\n      고르면: #5 선택지: Cyclic-CMTA / End Point-CMTA, 디폴트 Cyclic-CMTA\n  - 바꾸지 않음\n      고르면: #5 디폴트 Cyclic-CMTA만\n  - 이번엔 안 함\n  근거: TI-STN-01-R03 · POL-TST-001 규칙 7\n\nQ8 Allow Protocol Changes Before Test가 무엇을 바꾸는지 디스크립션에 적을까요?\n  - 안대로 넣음\n      고르면: #6-2 「Off면 Run 준비의 Check Test Protocol 단계를 건너뛰고 Protocol Setting에서 Apply한 Protocol을 적용」\n  - 바꾸지 않음\n      고르면: #6-2 디폴트 · 토글 동작만\n  - 이번엔 안 함\n  근거: TI-STN-01-R04 · POL-TST-001 규칙 8\n\nQ9 NC/PC Dispensing Order · Sample Dispensing Options가 보이는 조건을 사용자 유형 이름으로 쓸까요?\n  - 안대로 넣음\n      고르면: #7 · #8 User Type이 Service일 때만 노출\n  - 바꾸지 않음\n      고르면: #7 · #8 Service 계정으로 로그인 시 노출\n  - 이번엔 안 함\n  근거: TI-STN-01-R05 · POL-ACC-001 (L-IOS #4 · #5도 같게)\n\nQ10 Cost Setting의 Tip 이름 표기를 기준데이터대로 바꿀까요?\n  - 안대로 넣음 (추천, 기준데이터 UI 표기)\n      고르면: 300 μL Tip · 1000 μL Tip\n  - 바꾸지 않음\n      고르면: 300 ㎕ Tip · 1,000 ㎕ Tip\n  - 이번엔 안 함\n  근거: TI-STN-01-01-R01 · glossary/consumables.csv\n\nQ11 Cost Setting의 Quantity 표기를 Common UX 수량 표기로 바꿀까요?\n  - 안대로 넣음\n      고르면: 96 ea (1 rack) · 24 ea (1 rack) · 1 ea\n  - 바꾸지 않음\n      고르면: 96 ea/rack · 24 ea/rack · 1 ea\n  - 이번엔 안 함\n  Common UX 표기는 재고 수량 기준이라, 한 포장 단위를 보이는 이 화면에 맞는지는 판단이 필요합니다.\n  근거: TI-STN-01-01-R02 · COMM-4-b(5/5)\n\nQ12 Cost Setting의 Reagents 탭 설명을 디스크립션에 넣을까요?\n  - 안대로 넣음 (추천, 세부정의 프레임에 이미 정의가 있음)\n      고르면: 세부정의 프레임의 Reagents 목록(Assay pack의 전처리 · 추출 · PCR 시약 모두) · Cost · 버튼 정의를 #2 탭 아래로 옮깁니다.\n  - 바꾸지 않음\n      고르면: Reagents 정의는 세부정의 프레임에만 둡니다.\n  - 이번엔 안 함\n  근거: TI-STN-01-01-R03\n\nQ13 Cost Setting Consumables 품목을 기준데이터 소모품 목록에 맞출까요?\n  - 안대로 넣음 (추천, 품목 9개 이름은 같고 단위 하나만 다름)\n      고르면: 품목 9개 그대로, MM Tube 14 ea/rack → 14 ea/socket\n  - 바꾸지 않음\n      고르면: MM Tube 14 ea/rack\n  - 이번엔 안 함\n  근거: TI-STN-01-01-R04 · glossary/consumables.csv\n\nQ14 L-IOS Extraction Module Usage Setting의 검사 항목 이름을 기준데이터 UI 표기로 바꿀까요?\n  - 안대로 넣음 (추천, T-IOS와 같은 표기)\n      고르면: RP1 · Allplex HPV28\n  - 바꾸지 않음\n      고르면: RP1A · Allplex_HPV28\n  - 이번엔 안 함\n  근거: LI-STN-01-02-R01 · glossary/test-items.csv\n\nQ15 Comparison Simulation의 검사 항목 이름을 기준데이터 UI 표기로 바꿀까요?\n  - 안대로 넣음 (추천, RB는 없는 검사 항목)\n      고르면: PB · Allplex HPV28\n  - 바꾸지 않음\n      고르면: RB · HPV28\n  - 이번엔 안 함\n  근거: TI-STN-01-03-R01 · glossary/test-items.csv\n\nQ16 Extraction Module Usage Setting 표를 기준데이터 검사 항목 전체로 그릴까요?\n  - 안대로 넣음\n      고르면: 검사 항목 30개 모두, 처음 체크는 기준데이터의 M9600 · STARlet 칸대로 (지금은 10개 예시)\n  - 바꾸지 않음\n      고르면: 지금 예시 10개 (RP1 ~ STI-12)\n  - 이번엔 안 함\n  근거: TI-STN-01-02-R02 · glossary/test-items.csv\n\nQ17 Extraction Module Usage Setting 디스크립션의 「얼럿 배너」를 표준 용어로 바꿀까요?\n  - 안대로 넣음\n      고르면: #1-1 Alert 배너 (문구 코드는 2단계에서 Alert 카탈로그로 찾음)\n  - 바꾸지 않음\n      고르면: #1-1 얼럿 배너\n  - 이번엔 안 함\n  근거: TI-STN-01-02-R03 · glossary/terms.csv\n\nQ18 T-IOS Policy Setting 패널 Ver · 작성자(지금 Ver 2.0 · BREX)를 어떻게 할까요?\n  - 3단계에서 버전 메모를 보고 맞춤\n      고르면: asis 페이지의 버전 메모(v2.1.14 등)를 읽고 패널 Ver · 작성자를 그 값으로 적습니다.\n  - 바꾸지 않음\n      고르면: Ver 2.0 · BREX\n  - 이번엔 안 함\n  근거: TI-STN-01-R06\n\nQ19 Analyze Breakpoint의 Breakpoint 계산 방식 · 그래프 항목 설명을 이번에 채울까요? (정책 · 기준 자료에 정해진 글이 없어 Claude가 안을 만들 항목입니다)\n  - 반영\n      고르면: 2단계에서 POL-TST-004로 안을 만들고, 정해진 것이 없으면 3단계 질문으로 둡니다.\n  - 이번엔 안 함\n      고르면: #1 [OK] 버튼 설명만 둡니다.\n  근거: TI-STN-01-04-R01 · 정의 없음\n\nQ20 아래 요건 목록과 흐름대로 진행할까요?\n  - 이대로 진행\n      고르면: 답을 반영하고 2단계(정책 · Alert · 기준데이터 대조)로 넘어갑니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 요건 목록을 고친 뒤 다시 확인받습니다.\n  예상 비용 · 시간: 약 $52 · 120분 (8화면 × $6.5, 기록 부족 - 기본값). 1 ~ 5단계 전체 기준입니다.\n\n[요건 목록]\n- 요건 1. Policy Setting 화면을 「Policy Setting_asis」 기준으로 「Policy Setting_tobe(작업중)」 페이지에 다시 그림\n  - 케이스 3 (옮겨 다시 그림) · 지나가는 단계 1 → 2 → 3 → 4 → 5 · UI 작업: 대상 아님 (4단계 UX 확정 때 다시 정함)\n- 대상 화면 8개 (모두 작업 대상)\n  - T-IOS: Policy Setting (TI-STN-01) · Cost Setting (TI-STN-01-01, T만) · Extraction Module Usage Setting (TI-STN-01-02) · Comparison Simulation (TI-STN-01-03, T만) · Analyze Breakpoint (TI-STN-01-04)\n  - L-IOS 짝 화면 함께 고침: Policy Setting (LI-STN-01) · Extraction Module Usage Setting (LI-STN-01-02) · Analyze Breakpoint (LI-STN-01-04)\n- 찾았지만 대상 아님: Dashboard (TI-DAS · LI-DAS), Run 준비 (LI-RUN-01 · LI-RUN-02-01), Quick Start (LI-QUK) — Policy Setting 값(Test Cut-off Time · Allow Protocol Changes Before Test)을 가리킬 뿐 이번 작업으로 바뀌지 않음\n- 영향 화면: 없음 — 같은 글자 · Common UX 번호 · 호출 관계로 찾았으나 다른 메뉴에서 맞춰 고칠 화면 없음\n- 겹치는 다른 작업: 없음\n\n[한 일]\n- 작업 기록 work-logs/20261203-하승현-policy-setting.md 만듦\n- asis 화면 MD 8개 읽음, 반영 대기 항목 19개 옮김(위 Q1 ~ Q19)\n- screens/tobe/setting/에 8개 화면 MD 빈 틀 만듦\n- Figma 「Policy Setting_tobe(작업중)」 페이지는 비어 있음 (아직 그리지 않음)\n\n규칙 점검: 1단계의 「하지 않는 것」 · 절차 지킴 (케이스 3이라 Figma asis 페이지는 열지 않고 asis 화면 MD로 읽음, 큰 요청 계획은 Q20에 예상 비용으로 붙임)\n작업 기준: basis 2026-12-03 16:09 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q1 ~ Q20에 답해 주세요 (요건 목록 확인 · 반영 대기 항목)",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      },
+      {
+        "label": "고칠 곳 있음"
+      }
+    ],
+    "free": true
+  },
   "replies": [],
   "raws": [],
-  "work": "",
+  "work": "20261203-하승현-policy-setting",
   "handoff": null,
   "uid": "WBAH-R025",
   "case": "",
