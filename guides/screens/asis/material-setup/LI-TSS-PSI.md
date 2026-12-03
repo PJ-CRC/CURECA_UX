@@ -3,7 +3,7 @@ cid: LI-TSS-PSI
 pair_cid:
 tl_relation: 단독
 title: Prepare Carrier
-path: Material Setup > Prepare Carrier
+path: TSS > Prepare Carrier
 type: Page
 version: 2.0
 date: 2026-06-15
@@ -15,30 +15,32 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/?node-id=8073-397634
-figma_region: SH2-MS 얼럿 수정 테스트 (2026-11-03 기준)
+figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-276875
 ---
 # LI-TSS-PSI Prepare Carrier
 
-> 기존 화면(기존 작업방 SH2-MS-얼럿 수정 테스트 페이지, Ver 2.0)을 2026-11-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다. 다시 그릴 때는 `old-rules/screen-spec.md`를 따릅니다.
+> 기존 화면(작업방 `MS_Prepare Carrier(Load Samples into Trolley)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
+- 패널의 경로 칸은 「TSS > Prepare Carrier」 (TSS는 Material Setup의 CID 약어라 path는 그대로 둠)
 - L-IOS 전용. L-IOS Client Mode: Console Mode, MS Mode (Prepare Carrier 안에서 Console Mode는 Load Consumables and Reagents into Trolley · Load PK/IC Tubes · Load PCR Reagents · Load MM Tubes를, MS Mode는 Load Samples into Trolley만 씀)
 - 관련 정책: POL-MAT-001, POL-MAT-008, POL-MAT-010
 - 호출하는 화면: LI-TSS-PSI-SAM, LI-TSS-PSI-LCR, LI-TSS-PSI-01 (Load PK/IC Tubes, Load PCR Reagents), "LI-TSS-PSI-LMM" (IA에 없는 CID, IA 첫 화면은 LI-TSS-PSI-LMM-01)
-- 다른 프레임: [8073:397931](https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/?node-id=8073-397931) (Load PCR Reagents 흐름), [8073:397511](https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/?node-id=8073-397511) (Load MM Tubes 흐름). 세 프레임의 글자·디스크립션이 같음. 주 프레임은 Load PK/IC Tubes 흐름
+- 다른 프레임: 없음 (이 페이지에는 LI-TSS-PSI 프레임이 하나. 예전 작업방에는 Load PK/IC Tubes · Load PCR Reagents · Load MM Tubes 흐름마다 글자 · 디스크립션이 같은 프레임이 셋 있었음)
 
 ## 기존 화면
 
 ### 화면 글자
 
-- (GNB·LNB는 L-IOS 공통, `_menu.md` 참고)
+- (GNB) Network Status | Instrument | T-IOS | D.A PC | Running | Event | Error | 3 | Warning | 2 | 2026-04-10 11:30
+- (LNB) LIOS | Dashboard | Equipment | RUN | Sample | Material Setup | Group Lots | Prepare Carrier | Load Materials | Setting | Contact us | Terms & Conditions | Keira Knightley
+- Prepare Carrier
 - Select a guide for setting up materials into the carrier
 - (이미지 버튼) Samples | Consumable and Reagent | Load PK/IC Tubes | PCR reagents | MM Tube
 - (버튼 이름) Load Samples into Trolley | Load Consumables and Reagents into Trolley | Load PK/IC Tubes | Load PCR Reagents | Load MM Tubes
 
 ### 사용 컴포넌트
 
-Description Number (6), Frame (1)
+Arrow/Chevron_Down (8), Icon/Sample (6), Description Number (6), Frame (1), Arrow/Chevron_Up (1), Interface/Lock_Off_Outlined (1), profile (1), Layout/Align_Right_05_Solid (1)
 
 ### 디스크립션 (원문)
 
