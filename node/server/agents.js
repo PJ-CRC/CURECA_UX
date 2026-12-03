@@ -72,7 +72,8 @@ function report(agentInfo) {
 function list() {
   const out = [];
   let fs0 = []; try { fs0 = fs.readdirSync(DIR()).filter((f) => /\.json$/i.test(f)); } catch (e) {}
-  for (const f of fs0) { const o = core.readJson(path.join(DIR(), f)); if (o && o.pc) out.push(Object.assign(o, { me: o.slug === C.pcSlug })); }
+  const mine = String(core.readText(path.join(C.root, 'VERSION')) || '').trim();
+  for (const f of fs0) { const o = core.readJson(path.join(DIR(), f)); if (o && o.pc) out.push(Object.assign(o, { me: o.slug === C.pcSlug, behind: minorGap(o.version, mine) })); }
   return out;
 }
 
@@ -88,7 +89,15 @@ function hide(slug) {
    - 버전이 이 PC보다 패치 5개 이상 뒤진 PC → 그 작업자에게 「Workbench 업데이트 필요」(버전마다 한 번)
    - 서버는 켜져 있는데(15분 안에 보고) 감시가 로그인 필요 · 꺼짐(dead)으로 1시간 넘게 머문 PC → 관리자에게(같은 상태가 이어지는 동안 한 번) */
 const vnum = (v) => String(v || '').split('.').map((n) => parseInt(n, 10) || 0);
-function patchGap(a, b) { const x = vnum(a), y = vnum(b); if (x[0] !== y[0] || x[1] !== y[1]) return (y[0] - x[0]) * 1000 + (y[1] - x[1]) * 100; return y[2] - x[2]; }
+const vcmp = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+/* 버전 차이(2026-12-03, 사용자 결정): 가운데 자리 차이로 센다(0.32.x → 0.33.0 = 1, 0.29.x = 4). 앞자리가 다르면 그 차이 × 100.
+   같은 가운데 자리 안 끝자리 차이는 0(「업데이트 있음」만, 화면은 vcmp로 표시). 업데이트 알림 · 빨간 강조는 2 이상 */
+function minorGap(a, b) {
+  if (!a || !b || vcmp(a, b) >= 0) return 0;
+  const x = vnum(a), y = vnum(b);
+  return x[0] !== y[0] ? (y[0] - x[0]) * 100 : (y[1] || 0) - (x[1] || 0);
+}
+const NOTICE_GAP = 2;
 const badSince = {};
 function noticeTick() {
   if (!isDev() || C.readonly) return;
@@ -96,7 +105,7 @@ function noticeTick() {
   for (const x of list()) {
     if (x.me) continue;
     const age = now - (Date.parse(x.reportAt) || 0);
-    if (mine && x.version && x.user && age < 14 * 86400000 && patchGap(x.version, mine) >= 5) {
+    if (mine && x.version && x.user && age < 14 * 86400000 && minorGap(x.version, mine) >= NOTICE_GAP) {
       nt.add({ key: `ver:${x.slug}:${x.version}`, to: x.user, kind: 'update', title: 'Workbench 업데이트가 필요합니다',
         body: `${x.pc}의 Workbench가 v${x.version}입니다(최신 v${mine}). 위쪽 메뉴의 [업데이트]를 누르거나 Figma AI Run을 다시 실행하세요.` });
     }
