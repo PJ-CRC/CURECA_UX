@@ -1,10 +1,10 @@
 {
-  "reportAt": "2026-12-03T09:48:17+09:00",
+  "reportAt": "2026-12-03T10:22:42+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
   "os": "windows",
-  "version": "0.32.58",
+  "version": "0.32.59",
   "alive": false,
   "status": "dead",
   "msg": "Claude Code CLI에 로그인되어 있지 않습니다. 시작 안내 5단계(CLI) 「Claude 로그인 · Figma 연결」 창에서 /login을 하세요.",
@@ -1116,30 +1116,6 @@
       "end": "2026-11-26T10:55:22+09:00",
       "ok": true,
       "sec": 22
-    },
-    {
-      "at": "2026-11-26T09:55:20+09:00",
-      "what": "PENDING R001 · 강도 medium",
-      "resume": false,
-      "end": "2026-11-26T09:55:42+09:00",
-      "ok": true,
-      "sec": 21
-    },
-    {
-      "at": "2026-11-26T09:53:55+09:00",
-      "what": "PENDING R001 · 강도 medium",
-      "resume": false,
-      "end": "2026-11-26T09:54:17+09:00",
-      "ok": true,
-      "sec": 22
-    },
-    {
-      "at": "2026-11-26T09:53:14+09:00",
-      "what": "PENDING R001 · 강도 medium",
-      "resume": true,
-      "end": "2026-11-26T09:53:54+09:00",
-      "ok": true,
-      "sec": 40
     }
   ]
 }
