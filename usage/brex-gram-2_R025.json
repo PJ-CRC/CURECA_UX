@@ -1,0 +1,35 @@
+{
+  "id": "brex-gram-2_R025",
+  "kind": "request",
+  "reqId": "R025",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-03T16:11:40+09:00",
+  "from": "2026-12-03T16:07:25+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Policy Setting_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-522140\n\n위 링크, 작업 페이지에 작업 진행해줘.",
+  "models": {
+    "claude-opus-5-5": 28
+  },
+  "calls": 28,
+  "input": 56,
+  "cacheWrite": 207685,
+  "cacheRead": 3592064,
+  "output": 33175,
+  "total": 3832980,
+  "usd": 3.0436,
+  "workMin": 4.2,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
