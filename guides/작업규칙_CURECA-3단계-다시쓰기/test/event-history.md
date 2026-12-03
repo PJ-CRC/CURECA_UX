@@ -29,7 +29,7 @@ started: 2026-11-25
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 MD 모두 씀, TI-EVT-P부터 그릴 차례 (다시 읽을 곳: 케이스 파일 흐름 · step3.md 4-4)
+이어서 작업할 곳: 3단계 · Event History 쌍 그림 끝, TI-EVT-01-P 그릴 차례 (다시 읽을 곳: 케이스 파일 4-4 · 4-6, step3.md 4-4)
 
 ## 요청
 
@@ -234,13 +234,16 @@ started: 2026-11-25
 <!-- 4-2에서 그릴 T · L 한 쌍마다 줄을 만들어 따른 케이스 · 요건 번호를 채우고, 그 쌍을 다 그리면 4-4의 14에서 섹션 · 기획 프레임 · 상태 · 케이스 프레임 링크를 채웁니다. -->
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| Event History (TI-EVT-P / LI-EVT-P) | 3 | 1 | | | |
+| Event History (TI-EVT-P / LI-EVT-P) | 3 | 1 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5087-2) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5100-774) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5087-3) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5100-775) | 그림 끝 (테스트 1) · [T Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5098-535) · [L Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5100-980) |
 | Event Detail (TI-EVT-01-P / LI-EVT-01-P) | 3 | 1 | | | |
 | Event Message (TI-EVT-02-P / LI-EVT-02-P) | 3 | 1 | | | |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 검색 영역 틀 (Frame) | 검색 입력 · 드롭다운 · 버튼을 담는 테두리 | TI-EVT-P · LI-EVT-P 1 | 기존 화면에서 따옴 | 1423 × 72(자동 배치로 64), 모서리 4, 테두리 #DDDDDD 1, 안쪽 여백 12 / 16, 간격 10, 인스턴스 9 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5087-2) |
+| 목록 틀 (Rectangle) | 목록 · 페이지네이션을 두르는 테두리 | TI-EVT-P · LI-EVT-P 3 | 기존 화면에서 따옴 | 1427 × 600(원본) → 내용 높이에 맞춤, 모서리 3, 테두리 #DEE2E7 1 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5087-2) |
+| 목록 요약 (Text 묶음) | Items · 개수 · 구분선 · Open · 개수 | TI-EVT-P · LI-EVT-P 2 | 기존 화면에서 따옴 | 글 4개 14px, 구분선 22 × 0.82 (불투명 20%), 간격 5 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5087-2) |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
