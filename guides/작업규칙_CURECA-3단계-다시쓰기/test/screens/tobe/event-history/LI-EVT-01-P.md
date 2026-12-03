@@ -125,7 +125,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 | 3 | Notes | Placeholder `Enter action details.` | 기존 원본 LI-EVT-01-P (C12) |
 | 4 | Updated | Updated Date/Time. 2026-09-29 16:01 / Updated by. ID123423 | 기존 원본 (C13) |
 | Case 1-2 | Notes 글자 수 | 0 /300자 | POL-EVT-002 (C11) |
-| Case 1-2 · Case 1-3 | Notes 입력 예 | Pick up failure confirmed | 기존 원본 케이스 |
+| Case 1-2 · Case 1-3 | Notes 입력 예 | Pick up failure confirmed | 테스트 그림에서 넣음 — 기존 원본은 1-2 Placeholder · 1-3 `텍스트 입력 완료` (마침 점검 걸림, 정할 것) |
 
 ## 화면 표기 글자
 
