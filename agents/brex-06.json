@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-03T13:55:31+09:00",
+  "reportAt": "2026-12-03T13:56:32+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "마지막 처리: JOBS J1086 · 컨텍스트 15%",
-  "statusAt": "2026-12-03T13:55:27+09:00",
+  "statusAt": "2026-12-03T13:56:28+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
