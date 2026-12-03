@@ -32,7 +32,7 @@ figma_region: SH2-MS 얼럿 수정 테스트 (2026-11-03 기준)
 | --- | --- | --- | --- | --- |
 | Load PK/IC Tubes | 주 프레임 8073:397754 | ~~LCR-01-02~~ PKI-02 | ~~LCR-01-01~~ PKI-01 | |
 | Load PCR Reagents | [8073:398051](https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/?node-id=8073-398051) | ~~LCR-01-02~~ LPR-02 | ~~LCR-01-01~~ LPR-01 | 1 출력에 "No." 추가 (화면에는 No. 열 없음) |
-| Load Consumables and Reagents | [8011:129297](https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/?node-id=8011-129297) | LCR-01-02 | LCR-01-01 | 2 Skip "필요 수량 미노출 ㄴ 모든 소모품/시약 스캔 가능"으로 적음. 1-1 "마지막 [Done] 기준, 수정 시 갱신"을 하위 줄로 적음 |
+| Load Consumables and Reagents | [365:295031](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-295031) (작업방 `MS_Prepare Carrier(Load consumables and reagents into trolley)` 페이지, 2026-12-03) | LCR-01-02 | LCR-01-01 | 1 노출 조건 "검체 구성이 완료된 trolley & 검체 trolley 마지막 socket이 회수 trolley 반환 전인 경우 노출"(주 프레임은 'Run start' 전). 2 Skip은 "필요 수량 미노출"만 적음. 1-1 "마지막 [Done] 기준, Trolley 수정 시 갱신"을 하위 줄로 적음. 로딩 팝업 라벨 "(3-1) [Select] 버튼 선택 시, 로딩 팝업". 취소선 없음 |
 
 ## 기존 화면
 

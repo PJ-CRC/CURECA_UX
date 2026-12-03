@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-144136_brex-06-2",
+  "by": "Claude",
+  "at": "2026-12-03T14:41:36+09:00",
+  "note": "LI-TSS-CMP-01: 주 프레임(LCR-02) · LCR-01-03 줄을 새 페이지 프레임 · 세부 정의로, MS_Confirm_023 · MS_Alert_033 줄, #. 팝업 줄, 2 Trolley 1F 취소선 빠짐",
+  "base": "20261203-143121_brex-06",
+  "pc": "BREX_06",
+  "req": "LI-TSS-CMP-01: 이 페이지 기준으로 해당되는 화면 정의서들 전부 수정해줘(AS IS만 해당)\n(화면 정의서만!)\n\n그리고 어떻게 수정했는지 정리해서 알려주고\n(Figma: MS_Prepare Carrier(Load consumables and reagents into trolley) 페이지 365:258188)",
+  "jobId": "J1098",
+  "file": "asis/material-setup/LI-TSS-CMP-01.md",
+  "orig": true
+}

@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-144135_brex-06-4",
+  "by": "Claude",
+  "at": "2026-12-03T14:41:35+09:00",
+  "note": "LI-TSS-PSI-LCR-01-03: 제목 Load materials, #. 스캔 가능 항목 추가, 1 Toast ID(MS_Toast_003 · 009 · 018) · 정상 Case 3(MS_Confirm_027) · 오류 Case 1~4로 다시 정리(MS_Alert_001 · 020 · 016 일부 · 취소선 빠짐), 2 표기 규칙(06/05 · NN/-) · Remove 차감, 세부 정의 노드 · Toast 정의",
+  "base": "LI-TSS-PSI-LCR-01-03.md",
+  "pc": "BREX_06",
+  "req": "LI-TSS-PSI-LCR-01-03: 이 페이지 기준으로 해당되는 화면 정의서들 전부 수정해줘(AS IS만 해당)\n(화면 정의서만!)\n\n그리고 어떻게 수정했는지 정리해서 알려주고\n(Figma: MS_Prepare Carrier(Load consumables and reagents into trolley) 페이지 365:258188)",
+  "jobId": "J1098",
+  "file": "asis/material-setup/LI-TSS-PSI-LCR-01-03.md",
+  "orig": true
+}
