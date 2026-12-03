@@ -508,6 +508,7 @@ started: 2026-12-01
 | 25 | 2026-12-03 | 4단계 · 절차 3 순서 3 | 요건 1 UI 작업 줄: 대상 (배치 · 요소 바뀜 C10 · C11 · C26 · C31, 화면 표기 글자 바뀜 C3 · C4 · C5 · C12 ~ C17) / 대상 아님 (1단계 임시 값). Ver은 케이스 3만이라 묻지 않음 | 요건 1 | | 대상 (2026-12-03) |
 | 26 | 2026-12-03 | 4단계 · 절차 4 순서 1 (예외, 공통 글자 규칙과 다른 화면 글자) | Protocol Details (Modify) (TI-STN-03-01-02-01-M) 케이스 Case 1-1 필드 정의 표 머리 `Process number` · `Process name` — 표 항목명은 단어마다 첫 글자 대문자(UX가이드 4장 공통 글자 규칙): 규칙대로 (`Process Number` · `Process Name`) / 화면 글자로 (지금 그대로) / 직접 적음 | TI-STN-03-01-02-01-M 케이스 Case 1-1 · Language ID 없음 (새로 넣을 줄) | 화면 그대로 · 언어셋 "새로 넣을 줄"에 지금 글자로 둠 | 규칙대로 (2026-12-03, R022) — C32로 고침, 언어셋 두 줄 `신규` `Process Number` · `Process Name` |
 | 27 | 2026-12-03 | 4단계 · 절차 4 순서 5 | UI팀에 넘길 것을 보여 줌 (`templates/ui-handover.md`, 케이스 3 — 작업 범위 · 언어셋만) | 요건 1 · 14화면 | | 보여 줌 (2026-12-03, R022) — UI 확정됨, 바뀐 것 없음 (2026-12-03, R022) |
+| 28 | 2026-12-03 | 5단계 · 절차 2 순서 8 (Alert / Confirm 페이지) | Confirm_009 줄 Menu (CID) 칸 `Setting (LI-STN-02, TI-STN-03-01-01, TI-STN-03-01-02-01-M, TI-SVS-01-P)`에서 이 작업 CID 둘을 뺄지 — 카탈로그는 C6으로 뺐으나 5단계 고치는 범위는 「CID 더하기」만 정함: 뺌 (카탈로그대로) / 그대로 | Confirm_009 (`4180:33300`) · TI-STN-03-01-01 · TI-STN-03-01-02-01-M | Figma 표 그대로 둠 | |
 
 ## 이 작업의 논의 대상
 
@@ -520,4 +521,4 @@ started: 2026-12-01
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: Confirm_036 새 줄 (Protocol · Process 삭제 확인, TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01) / Confirm_010 · Confirm_012 사용 화면에 TI-STN-03-02-01 더함 / Alert_017 사용 화면에 TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01 · TI-STN-03-02-02-M 더함 / Confirm_009 사용 화면에서 TI-STN-03-01-01 · TI-STN-03-01-02-01-M 뺌 (C6) (`alert/alert-catalog.csv`, 2026-12-01) / Alert_057 새 줄 (Extraction Protocol 25개일 때 [Copy], TI-STN-03-02, Q11 · C28, 2026-12-03)
+- 고친 카탈로그 줄: Confirm_036 새 줄 (Protocol · Process 삭제 확인, TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01) / Confirm_010 · Confirm_012 사용 화면에 TI-STN-03-02-01 더함 / Alert_017 사용 화면에 TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01 · TI-STN-03-02-02-M 더함 / Confirm_009 사용 화면에서 TI-STN-03-01-01 · TI-STN-03-01-02-01-M 뺌 (C6) (`alert/alert-catalog.csv`, 2026-12-01) / Alert_057 새 줄 (Extraction Protocol 25개일 때 [Copy], TI-STN-03-02, Q11 · C28, 2026-12-03) — Confirm_036 · Alert_057 새 줄, Confirm_010 · Confirm_012 · Alert_017 사용 화면 Figma 반영 (2026-12-03, 끊긴 앞 세션이 넣어 둔 것을 표에서 확인) / Confirm_009 뺌은 요청자 확인 28 답 기다림
