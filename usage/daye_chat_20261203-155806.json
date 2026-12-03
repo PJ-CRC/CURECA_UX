@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261203-155806",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T15:58:06+09:00",
+  "from": "2026-12-03T15:55:01+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "둘다 그렇게 진행해줘 그리고 Common MD 먼저 수정하고 그거에 따라 피그마에 그려야되는거 알지?",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 16
+  },
+  "calls": 16,
+  "input": 34,
+  "cacheWrite": 23017,
+  "cacheRead": 14689759,
+  "output": 17676,
+  "total": 14730486,
+  "usd": 3.4757
+}
