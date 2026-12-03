@@ -143,7 +143,7 @@ const WINF = path.join(WB, '.agent_win.json');
 let WIN = Number((readJson(WINF) || {}).win) || 0;
 // 창 크기를 아직 모르면(새 PC 첫 세션) 「모름」 대신 100만으로(2026-11-27): 모른다고 하면 Claude가 20만으로 짐작해 스스로 끊을 수 있다. 지금 쓰는 모델은 100만
 function ctxHint() { return `
-- 대화 크기: 지금 약 ${Math.round(((S && S.ctx) || 0) / 10000)}만 토큰, 창 크기 ${WIN ? Math.round(WIN / 10000) + '만' : '100만(이 PC에서 아직 재지 않아 기본값)'}. 끊는 기준은 docs/claude/requests-flow.md 「끊지 않고 이어 가기」뿐이다(창 크기로 따로 끊지 않는다).`; }
+- 대화 크기: 지금 약 ${Math.round(((S && S.ctx) || 0) / 10000)}만 토큰, 창 크기 ${WIN ? Math.round(WIN / 10000) + '만' : '100만(이 PC에서 아직 재지 않아 기본값)'}. 단계 문서가 있는 작업규칙에서 끊는 곳은 묻는 곳 · 끝과, 대화가 클 때 셋(60만 이상 · 그리기 전 30만 이상 · 묻는 곳 없이 단계를 넘어갈 때 40만 이상)뿐이다 - 그 기준에 닿을 때만 docs/claude/requests-more.md 「대화가 클 때 끊기」를 읽는다(창 크기로 따로 끊지 않는다).`; }
 let ctxSavedAt = 0;
 function saveCtx() {
   if (!S || Date.now() - ctxSavedAt < 5000) return; ctxSavedAt = Date.now();
@@ -211,7 +211,7 @@ function holdNeed() {
 const hmOf = (t) => { const d = new Date(t), same = d.toDateString() === new Date().toDateString(); return (same ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ') + d.toTimeString().slice(0, 5); };
 function usageHint() {
   const u = usageNow(); if (!u || u.pct < WARN_PCT) return '';
-  return `\n- 지금 Claude 사용량이 ${u.label} ${u.pct}%${u.resetsAt ? '(' + hmOf(u.resetsAt) + ' 초기화)' : ''}라 처리 중 한도에 걸려 끊길 수 있다. 끊겨도 한 일이 남게: 화면(프레임) · 파일 하나를 끝낼 때마다 작업 기록의 이어 갈 곳 줄(CURECA는 「이어서 작업할 곳:」)과 요청 note(update)를 먼저 고친다. 사용량이 높다는 이유로 대상 중간에 끊지 않는다(끊는 곳은 docs/claude/requests-flow.md 「끊지 않고 이어 가기」). 기록을 화면마다 고쳐 두면 한도에 걸려 끊겨도 다음 세션이 거기서 이어 간다(docs/claude/requests-flow.md 「끊겨도 한 일이 남게」).`;
+  return `\n- 지금 Claude 사용량이 ${u.label} ${u.pct}%${u.resetsAt ? '(' + hmOf(u.resetsAt) + ' 초기화)' : ''}라 처리 중 한도에 걸려 끊길 수 있다. 끊겨도 한 일이 남게: 화면(프레임) · 파일 하나를 끝낼 때마다 작업 기록의 이어 갈 곳 줄(CURECA는 「이어서 작업할 곳:」)과 요청 note(update)를 먼저 고친다. 사용량이 높다는 이유로 대상 중간에 끊지 않는다(끊는 곳은 docs/claude/requests-flow.md 「끊지 않고 이어 가기」). 기록을 화면마다 고쳐 두면 한도에 걸려 끊겨도 다음 세션이 거기서 이어 간다(docs/claude/requests-more.md 「끊겨도 한 일이 남게」).`;
 }
 // 요청이 없을 때도 5분마다: 아주 짧은 질문(가장 싼 모델 · 도구 없음)을 보내 rate_limit_event를 읽는다. CLAUDE.md를 읽지 않게 임시 폴더에서
 async function probeUsage() {
@@ -294,10 +294,25 @@ function nextLine(ms) {
     S.waiters.push(w); t = setTimeout(() => { const i = S.waiters.indexOf(w); if (i >= 0) S.waiters.splice(i, 1); res(null); }, ms);
   });
 }
+/* 읽은 문서 기록(2026-12-03): 차례마다 Claude가 Read · MCP 리소스로 읽은 것과 그 글자 수를 기록에 한 줄로 남긴다.
+   새 세션 시작이 13 ~ 15만 토큰이라 질문을 남긴 세션이 KEEP_Q_MAX를 넘어 닫히던 것(R021 200,050) - 어느 문서가 크게 먹는지 보고 줄이려고.
+   글자 수는 도구 결과 길이(Read는 줄 번호 포함)라 토큰과 같지 않다 - 문서끼리 비교용 */
+function rdKey(x) {
+  const i = (x && x.input) || {};
+  if (x.name === 'Read' && i.file_path) { const r = path.relative(ROOT, path.resolve(ROOT, String(i.file_path))); return (r.startsWith('..') ? String(i.file_path) : r.replace(/\\/g, '/')) + (i.offset != null || i.limit != null ? ' (일부)' : ''); }
+  if (/ReadMcpResource/.test(x.name) && i.uri) return String(i.uri);
+  return '';
+}
+function rdLog(rd, ctx0, fresh) {
+  if (!rd.size) return;
+  const ls = [...rd.entries()].sort((a, b) => b[1] - a[1]), tot = ls.reduce((s, x) => s + x[1], 0);
+  log(`읽은 문서(${fresh ? '새 세션 첫 차례' : '이어 간 차례'}, ${ls.length}개 · ${tot}자 · 컨텍스트 ${ctx0} → ${S.ctx || 0}): ` + ls.slice(0, 12).map(([k, n]) => `${k} ${n}`).join(' · ') + (ls.length > 12 ? ` 외 ${ls.length - 12}개` : ''));
+}
 async function sendTurn(text) {
   const p = S.p;
   try { p.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content: text } }) + '\n'); } catch (e) { return { ok: false, dead: true, text: '보내기 실패: ' + e.message }; }
   let until = Date.now() + TURN_MIN * 60000, out = '', started = false, tick = Date.now();
+  const rd = new Map(), rdPend = new Map(), ctx0 = S.ctx || 0, fresh = !S.turns;   // 이 차례에 읽은 문서(rdLog)
   while (true) {
     const l = await nextLine(15000);
     { const gap = Date.now() - tick; if (gap > 60000) until += gap - 15000; tick = Date.now(); }   // 절전에서 깨어남: 멈춘 동안은 「응답 없음」으로 세지 않는다(2026-11-18)
@@ -325,14 +340,23 @@ async function sendTurn(text) {
           const R = S.read || (S.read = new Map()), k = String(x.input.file_path), part = x.name === 'Read' && (x.input.offset != null || x.input.limit != null);
           if (!R.has(k) || R.get(k)) R.set(k, part);   // 한 번이라도 통째로 읽거나 쓰면 「일부」가 아니다
         }
+        for (const x of tus) { const k = rdKey(x); if (k) rdPend.set(x.id, k); }
       }
-      else St.tool = '';
+      else {
+        St.tool = '';
+        for (const c of ((m.message && m.message.content) || [])) if (c && c.type === 'tool_result' && rdPend.has(c.tool_use_id)) {
+          const k = rdPend.get(c.tool_use_id); rdPend.delete(c.tool_use_id);
+          const n = typeof c.content === 'string' ? c.content.length : (Array.isArray(c.content) ? c.content.reduce((s, b) => s + (b && typeof b.text === 'string' ? b.text.length : 0), 0) : 0);
+          rd.set(k, (rd.get(k) || 0) + n);
+        }
+      }
       if (Date.now() - savedAt >= 5000) save(null, null);
     }
     if (m.type === 'result') {
       S.turns++; S.last = Date.now();
       if (m.modelUsage) for (const k of Object.keys(m.modelUsage)) if (m.modelUsage[k] && m.modelUsage[k].contextWindow) S.win = Number(m.modelUsage[k].contextWindow);
       if (S.win && S.win !== WIN) { WIN = S.win; try { fs.writeFileSync(WINF, JSON.stringify({ win: WIN, at: now() }), 'utf8'); } catch (e) {} }
+      rdLog(rd, ctx0, fresh);
       return { ok: !m.is_error, dead: false, text: String(m.result == null ? '' : m.result), ms: m.duration_ms };
     }
   }
