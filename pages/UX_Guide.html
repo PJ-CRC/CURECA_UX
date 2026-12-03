@@ -261,6 +261,12 @@ html.embed.fitted,html.embed.fitted body{overflow:hidden}
 :root{--sc-warn:var(--warn);--sc-warn-soft:var(--warn-soft)}
 
 
+.sc-grp>.node{position:sticky;top:-8px;z-index:1;box-shadow:0 1px 0 var(--line)}
+.sc-grp>.node[aria-expanded="false"]{box-shadow:none}
+/* 다른 문서 목차도 펼친 묶음 이름은 목록을 내려도 위에 붙어 있게(2026-12-03) */
+.tree>li[aria-expanded="true"]>.node{position:sticky;top:-8px;z-index:1;box-shadow:0 1px 0 var(--line)}
+.tree>li[aria-expanded="true"]>.node:not(:hover):not(.cur){background:var(--surface)}
+.sc-grp>.node:not(:hover){background:var(--surface)}
 .sc-grp>.node .sc-cnt{margin-left:auto;color:var(--ink-3);font-size:12.5px;font-weight:600}
 /* AS IS · To Be 탭(2026-11-26, CURECA 화면 정의서): 목록에 그 단계의 메뉴만 */
 .sc-tabs{display:flex;gap:4px;margin-top:10px;padding:3px;border-radius:9px;background:var(--surface-2)}
@@ -391,6 +397,12 @@ html.doc-ro .dedit{display:none!important}
 /* 작업 답변 서식(2026-12-03, mdview.js): 줄마다 띄우고 질문은 카드로 */
 .fix .jnote{margin:8px 0 4px;font-size:13.5px;line-height:1.6;color:var(--ink)}
 .fix .jnote-h{display:block;margin-bottom:2px;font-size:12.5px;color:var(--ink-3)}
+.fix .jreq{margin:8px 0;font-size:13.5px;line-height:1.6;color:var(--ink-2);overflow-wrap:anywhere}
+.fix .jreq a{color:var(--accent)}
+.fix .jmore>summary{cursor:pointer;font-size:13px;color:var(--ink-2);margin:2px 0}
+.fix .jmore>summary:hover{color:var(--ink)}
+.fix .jmore[open]>summary{margin-bottom:6px}
+.fix .jhelp{font-size:12.5px;color:var(--ink-3)}
 .fix .jnote .md p{margin:3px 0}
 /* 답변 글의 목록은 연관 항목 목록(.fix ul · li - 칸 · 체크 상자)과 다르다: 그 규칙을 풀고 보통 글머리표로 */
 .fix .jnote ul,.fix .jnote ol{list-style:disc;margin:4px 0 4px 1.3em;padding:0;border:0;border-radius:0;max-height:none;overflow:visible}
@@ -436,6 +448,12 @@ html.doc-ro .dedit{display:none!important}
 .fix li input{margin-top:3px}
 .fix li b{display:block}
 .fix li small{display:block;color:var(--ink-3);font-size:12px}
+/* 연관 항목의 고칠 내용(2026-12-03): 길면 두 줄만 보이고 [더 보기]로 펼친다(글 덩어리라 읽기 어려웠다) */
+.fix li .chg{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;color:var(--ink-2);line-height:1.55}
+.fix li .chg.open{display:block}
+.fix .jreq .chg{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fix .jreq .chg.open{display:block}
+.fix li .chg-more,.fix .jreq .chg-more{margin-top:2px;padding:0;border:0;background:none;font:inherit;font-size:12.5px;color:var(--accent);cursor:pointer}
 /* 연관 항목 종류 표시: 화면 파랑 · 문서 보라 · 프로토타입 초록 */
 .kd{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;padding:0 6px;border-radius:999px;vertical-align:1px}
 .kd-screen{background:var(--accent-soft);color:var(--accent)}
@@ -877,7 +895,7 @@ html.embed,html.embed body{overflow:hidden}
       }
       FILES = FILEMAP = null;
       return Promise.all([metaP, fetch(g.mdPath || base + 'guide.md', { cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.text(); })]);
-    }).then(function(d){ meta = d[0]; head(meta); fit(); delShow(); if (d[2]) return pendLoad().then(function(){ scBuild(d[2]); fixes(); }); build(d[1], keepSec); fixes(); itemDates(); }, function(){ fail('이 가이드를 찾지 못했습니다: ' + id); });
+    }).then(function(d){ meta = d[0]; head(meta); fit(); delShow(); if (d[2]) return pendLoad().then(function(){ scBuild(d[2]); fixes(); }); build(d[1], keepSec); fixes(); itemDates(); }, function(e){ if (e) console.error('UX 문서 불러오기 실패', e); fail('이 가이드를 찾지 못했습니다: ' + id); });
   }
   /* 권한: 「UX 문서 · 쓰기」가 없으면 보기만 — 수정 요청 버튼 · 수정 반영 안내(연관 항목 찾기 등)를 숨긴다(서버도 막는다) */
   fetch('/api/me', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(m){
@@ -1611,7 +1629,7 @@ html.embed,html.embed body{overflow:hidden}
 
   /* ── 화면 정의서(meta.view 'screens'): 메뉴 폴더마다 CID 화면설계서(머리말 + 본문 + 반영 대기 목록), 메뉴 정보는 _menu.md ──
      왼쪽 = 메뉴별 화면 목록(표시: 반영 대기 수 · 기준 기록 전), 오른쪽 = 화면 정보(기준 basis) · 반영 대기 목록 · 설계 내용 (새 흐름 2026-11-12: 임시 정책 없앰) */
-  var SC = null, scCur = '', scOpen = {}, scKind = '', PVST = {};
+  var SC = null, scCur = '', scOpen = {}, scQShut = {}, scKind = '', PVST = {};   // scQShut: 검색 중 접은 묶음(검색하면 맞는 묶음을 다 펼치되, 눌러 접을 수 있게 - 2026-12-03)
   function listOf(v){ v = String(v || '').trim().replace(/^\[|\]$/g, ''); return v ? v.split(',').map(function(x){ return x.trim(); }).filter(Boolean) : []; }
   function fmObj(fm){ var o = {}; (fm || []).forEach(function(r){ o[r[0]] = r[1]; }); return o; }
   function uniq(a){ var s = {}; return a.filter(function(x){ if (!x || s[x]) return false; s[x] = 1; return true; }); }
@@ -1706,7 +1724,7 @@ html.embed,html.embed body{overflow:hidden}
       if (stages.length && mn.stage !== scStage) return;
       var list = mn.screens.filter(function(s){ return scHit(s, mn, q); });
       if (q && !list.length) return;
-      var open = q ? true : !!scOpen[mn.key];
+      var open = q ? !scQShut[mn.key] : !!scOpen[mn.key];
       h += '<li class="sc-grp"><button type="button" class="node grp" data-scg="' + esc(mn.key) + '" aria-expanded="' + open + '"><span class="tw' + (open ? ' open' : '') + '">▸</span><span class="lbl">' + esc(mn.name) + '</span><span class="sc-cnt">' + list.length + '</span></button>';
       if (open) h += '<ul class="sc-list">' + list.map(function(s){
         return '<li><button type="button" class="sc-it' + (s.id === scCur ? ' cur' : '') + '" data-sc="' + esc(s.id) + '"><b>' + esc(s.o.title || s.cid) + scEnv(s.cid) + (s.stage === 'tobe' && !stages.length ? ' <em class="sc-chip">To-Be</em>' : '') + '</b><span>' + esc(s.cid) + '</span>' + (scChips(s) ? '<i>' + scChips(s) + '</i>' : '') + '</button></li>';
@@ -1866,7 +1884,7 @@ html.embed,html.embed body{overflow:hidden}
     secs.filter(function(s){ return s.level <= 1 && !s.hideTop; }).forEach(function(g){
       if (g.dupGroup) {   // 같은 제목 묶음(목차에만): 제목 하나 + 파일마다 아래 항목. 제목을 누르면 첫 파일을 보인다
         var G2 = g.dupGroup, gk = G2.kids.filter(hit); if (!gk.length && !(q && G2.label.toLowerCase().indexOf(q) >= 0)) return;
-        var gOpen = q ? true : open[G2.id] !== false && (open[G2.id] || (cur && cur.parent === G2));
+        var gOpen = q ? !scQShut[G2.id] : open[G2.id] !== false && (open[G2.id] || (cur && cur.parent === G2));
         h += '<li role="treeitem" aria-expanded="' + !!gOpen + '"><button type="button" class="node grp" data-id="' + G2.kids[0].id + '" data-gopen="' + G2.id + '">' +
           '<span class="tw' + (gOpen ? ' open' : '') + '" data-tw="' + G2.id + '">▸</span><span class="lbl">' + label(G2.label) + '</span></button>';
         if (gOpen) h += '<ul role="group">' + (q ? gk : G2.kids).map(function(k){ return '<li role="treeitem"><button type="button" class="node' + (cur === k ? ' cur' : '') + '" data-id="' + k.id + '"><span class="tw none"></span><span class="lbl">' + label(k.label) + '</span></button></li>'; }).join('') + '</ul>';
@@ -1875,7 +1893,7 @@ html.embed,html.embed body{overflow:hidden}
       if (g.navParent) return;   // 목차에서 다른 대분류 아래에 보이는 하위 문서(케이스 문서 등)는 그 아래에서 그린다
       var all = (g.kids || []).concat(g.navKids || []), kids = all.filter(hit);
       if (!(hit(g) || kids.length)) return;
-      var isOpen = q ? true : open[g.id] !== false && (open[g.id] || (cur && (cur === g || cur.parent === g || cur.navParent === g)));
+      var isOpen = q ? !scQShut[g.id] : open[g.id] !== false && (open[g.id] || (cur && (cur === g || cur.parent === g || cur.navParent === g)));
       h += '<li role="treeitem" aria-expanded="' + (all.length ? !!isOpen : 'false') + '">' +
         '<button type="button" class="node' + (g.level ? ' grp' : '') + (cur === g ? ' cur' : '') + '" data-id="' + g.id + '">' +
         '<span class="tw' + (all.length ? (isOpen ? ' open' : '') : ' none') + '" data-tw="' + g.id + '">▸</span><span class="lbl">' + label(g.label) + sysBadge(g) + '</span></button>';
@@ -2350,17 +2368,16 @@ html.embed,html.embed body{overflow:hidden}
       var mine = appliedKeys().length > 0, spec = isDocKind(meta.kind), h = '';
       var DOC = kindName(meta.kind);
       /* 카드마다 대상 항목(2026-12-03): 카드 하나를 그린 뒤 그 HTML을 data-file · data-name 묶음으로 감싼다 → fixOrder가 지금 항목 카드를 위로, 다른 항목 카드에 「이 항목 보기」 */
-      var wrapAt = function(j, h0){ h = h.slice(0, h0) + '<div class="fixw" data-file="' + esc(j.file || '') + '" data-name="' + esc(j.name || '') + '" data-jid="' + esc(j.id) + '">' + h.slice(h0) + '</div>'; };
+      var wrapAt = function(j, h0){ h = h.slice(0, h0) + '<div class="fixw" data-file="' + esc(jobFile(j)) + '" data-name="' + esc((j.file ? j.name : '') || fileTitle(jobFile(j))) + '" data-jid="' + esc(j.id) + '">' + h.slice(h0) + '</div>'; };
       edits.forEach(function(j){ var h0 = h.length; editCard(j); if (h.length > h0) wrapAt(j, h0); });
       jobs.forEach(function(j){ var h0 = h.length; checkCard(j); if (h.length > h0) wrapAt(j, h0); });
       function editCard(j){
-        var what = '「' + (j.name || '') + '」 ' + (j.text || '');
         if (j.status === '대기' || j.status === '진행 중') {
-          h += '<section class="fix"><h3>' + DOC + ' 수정 요청 · ' + (j.status === '대기' ? '대기' : 'Claude가 고치는 중') + '</h3>' + steps(1) + '<p>' + esc(what) + '</p>' + stopBtn(j) + '</section>';
+          h += '<section class="fix"><h3>' + DOC + ' 수정 요청 · ' + (j.status === '대기' ? '대기' : 'Claude가 고치는 중') + '</h3>' + steps(1) + reqHtml(j) + stopBtn(j) + '</section>';
         } else if (j.status === '완료') {
           var next = spec || mine;
           h += '<section class="fix" id="fix"><h3>' + (j.direct ? DOC + ' 직접 수정을 저장했습니다' : 'Claude가 ' + DOC + ' 수정을 마쳤습니다') + (spec ? ' — 연관된 화면 · 문서도 고쳐야 할 수 있습니다' : mine ? ' — 이미 작업한 화면도 고쳐야 할 수 있습니다' : '') + '</h3>' + steps(next ? 2 : 1) +
-            '<p>요청: ' + esc(what) + '</p>' + (j.note ? '<div class="jnote"><b class="jnote-h">고친 내용</b>' + noteMd(j.note) + '</div>' : '') +
+            reqHtml(j) + (j.note ? '<div class="jnote"><b class="jnote-h">고친 내용</b>' + noteMd(j.note) + '</div>' : '') +
             (spec
               ? '<p>Claude가 바뀐 내용과 연관된 곳을 찾아 목록을 만듭니다: ' + (meta.fileKey ? '<b>' + esc(names[meta.fileKey] || meta.fileName || meta.fileKey.slice(0, 6)) + '</b> 수정 가능 페이지의 화면 · ' : '') + '같은 내용을 쓰는 다른 UX 문서 항목 · 프로토타입. 무엇을 어떻게 고칠지 보고 반영할 것만 고르면 됩니다(아직 아무것도 고치지 않습니다).</p>' +
                 '<div class="act"><span data-wbm></span><button type="button" class="btn pri" data-check="' + j.id + '">연관 항목 찾기 요청</button><button type="button" class="btn" data-done="' + j.id + '">나중에</button></div>'
@@ -2370,7 +2387,7 @@ html.embed,html.embed body{overflow:hidden}
               : '<div class="act"><button type="button" class="btn" data-done="' + j.id + '">확인</button></div>') + '</section>';
         } else {
           var held = j.status === '보류';
-          h += '<section class="fix' + (held ? ' held' : '') + '"' + (held ? ' data-hjob="' + esc(j.id) + '"' : '') + '><h3>' + DOC + ' 수정 요청 · ' + esc(j.status) + (held ? ' — 정해 주실 것이 있어 멈췄습니다' : '') + '</h3><p>요청: ' + esc(what) + '</p><div class="jnote">' + noteMd(j.note || '', held) + '</div>' +
+          h += '<section class="fix' + (held ? ' held' : '') + '"' + (held ? ' data-hjob="' + esc(j.id) + '"' : '') + '><h3>' + DOC + ' 수정 요청 · ' + esc(j.status) + (held ? ' — 정해 주실 것이 있어 멈췄습니다' : '') + '</h3>' + reqHtml(j) + '<div class="jnote">' + noteMd(j.note || '', held) + '</div>' +
             (held ? '<div class="qpk-ux" hidden><span class="qpk-n"></span><button type="button" class="btn pri sm" data-qsend="' + esc(j.id) + '">고른 답 보내기</button></div>' +
               '<p class="jnote-hint">고른 답을 보내면 Claude가 이 작업을 이어서 고칩니다. 길게 쓰려면 <button type="button" class="btn sm" data-reply="' + j.id + '">답 쓰기</button>(아래 수정 요청 칸에 「' + esc(j.id) + ' 이어서 - 」를 넣음)</p>' : '') +
             '<div class="act"><button type="button" class="btn" data-done="' + j.id + '">닫기</button></div></section>';
@@ -2380,7 +2397,7 @@ html.embed,html.embed body{overflow:hidden}
         var sp = j.scope === 'spec', file = j.fileKey ? names[j.fileKey] || j.fileKey.slice(0, 6) : '';
         var where = sp ? '연관 항목' : '고칠 화면', head = (file ? file + ' · ' : '') + where;
         if (j.status === '대기' || j.status === '진행 중') {
-          h += '<section class="fix"><h3>' + esc(head) + '을 찾는 중</h3>' + steps(2) + '<p>' + esc(j.note || 'Claude가 바뀐 내용(' + (j.text || '') + ')과 ' + (sp ? '연관된 화면 · 문서 · 프로토타입' : '다른 화면') + '을 찾고 있습니다. 끝나면 여기에 목록이 나옵니다.') + '</p>' + stopBtn(j) + '</section>';
+          h += '<section class="fix"><h3>' + esc(head) + '을 찾는 중</h3>' + steps(2) + (j.note ? '<div class="jnote">' + noteMd(j.note) + '</div>' : '<p>Claude가 바뀐 내용과 ' + (sp ? '연관된 화면 · 문서 · 프로토타입' : '다른 화면') + '을 찾고 있습니다. 끝나면 여기에 목록이 나옵니다.</p>') + changeHtml(j) + stopBtn(j) + '</section>';
         } else if (j.status === '완료') {
           var items = j.items || [];
           if (!items.length) {
@@ -2389,11 +2406,11 @@ html.embed,html.embed body{overflow:hidden}
           }
           var ed = editPage[j.fileKey] || '';
           h += '<section class="fix" data-job="' + j.id + '"><h3>' + esc(head) + ' ' + items.length + '개 — 반영할지 골라 주세요</h3>' + steps(3) +
-            '<p>바뀐 내용: ' + esc(j.text || '') + '. 반영할 항목을 고르고 [선택한 항목 수정 요청]을 누르면 화면은 Workbench 수정 요청, 문서는 그 문서의 수정 요청, 프로토타입은 프로토타입 수정 요청으로 등록되고 요청 감시 중인 Claude가 차례로 반영합니다.</p>' +
+            changeHtml(j) + (j.note ? '<div class="jnote"><b class="jnote-h">찾은 결과</b>' + noteMd(j.note) + '</div>' : '') + '<p class="jhelp">반영할 항목을 고르고 [선택한 항목 수정 요청]을 누르면 화면은 Workbench 수정 요청, 문서는 그 문서의 수정 요청, 프로토타입은 프로토타입 수정 요청으로 등록되고 요청 감시 중인 Claude가 차례로 반영합니다.</p>' +
             '<ul>' + items.map(function(it, i){
               var t = itemType(it), hd = itemHead(it), ro = t === 'screen' && ed && it.page && it.page !== ed;
               return '<li><input type="checkbox" id="fx' + j.id + i + '" data-i="' + i + '"' + (ro ? ' disabled' : ' checked') + '><label for="fx' + j.id + i + '"><b>' + (sp ? '<span class="kd kd-' + t + '">' + KIND[t] + '</span> ' : '') + esc(hd.title) + '</b>' +
-                '<small>' + esc(hd.sub + (ro ? ' · 보기 전용 페이지라 반영할 수 없음' : '')) + '</small>' + esc(it.change || '') + '</label></li>';
+                '<small>' + esc(hd.sub + (ro ? ' · 보기 전용 페이지라 반영할 수 없음' : '')) + '</small>' + (it.change ? '<span class="chg">' + esc(it.change) + '</span>' + (String(it.change).length > 110 ? '<button type="button" class="chg-more">더 보기</button>' : '') : '') + '</label></li>';
             }).join('') + '</ul>' +
             '<div class="act"><span data-wbm></span><button type="button" class="btn pri" data-apply="' + j.id + '">선택한 ' + (sp ? '항목' : '화면') + ' 수정 요청</button><button type="button" class="btn" data-skip="' + j.id + '">반영하지 않음</button></div></section>';
         } else {
@@ -2495,11 +2512,11 @@ html.embed,html.embed body{overflow:hidden}
     }
   });
   $('tree').addEventListener('click', function(e){
-    var sg = e.target.closest('[data-scg]'); if (sg) { scOpen[sg.dataset.scg] = !scOpen[sg.dataset.scg]; scTree($('q').value.trim().toLowerCase()); return; }
+    var sg = e.target.closest('[data-scg]'); if (sg) { var qv = $('q').value.trim(), k = sg.dataset.scg; if (qv) scQShut[k] = !scQShut[k]; else scOpen[k] = !scOpen[k]; scTree($('q').value.trim().toLowerCase()); return; }
     var si = e.target.closest('[data-sc]'); if (si) { scShow(si.dataset.sc); return; }
     var tw = e.target.closest('[data-tw]');
     // 같은 제목 묶음(grp-…)은 byId에 없어 예전에는 화살표를 눌러도 오류로 접히지 않았다(2026-11-30 「CID 화면 이름」) — id로 바로 접고 편다
-    if (tw) { open[tw.dataset.tw] = !tw.classList.contains('open'); tree($('q').value.trim().toLowerCase()); return; }
+    if (tw) { if ($('q').value.trim()) scQShut[tw.dataset.tw] = tw.classList.contains('open'); else open[tw.dataset.tw] = !tw.classList.contains('open'); tree($('q').value.trim().toLowerCase()); return; }
     var b = e.target.closest('[data-id]'); if (!b) return;
     /* 같은 제목 묶음의 이름: 그 묶음의 파일을 보고 있을 때 한 번 더 누르면 접고 편다(대분류 이름과 같게) */
     var gid = b.dataset.gopen;
@@ -2547,20 +2564,54 @@ html.embed,html.embed body{overflow:hidden}
   }
   /* [문서 수정 n]을 눌러 열 때(2026-12-03): 진행 중 · 확인할 수정이 있으면 그 수정의 항목(파일)으로 먼저 간다 - 다른 항목을 보던 중이면
      결과 카드는 보이는데 본문은 엉뚱한 항목이라 헷갈렸다. 여럿이면 보류 → 진행 중 → 대기 → 그 밖, 같으면 최근 것 */
+  /* 작업의 대상 파일(2026-12-03): file이 없는 작업(연관 항목 찾기 guide-check · 이름만 있는 수정)은 revFrom(파일 이름) → 이름 · 요청 글 「…」의 CID → 목차 항목 이름 순으로 찾는다 */
+  function jobFile(j){
+    if (!j) return '';
+    if (j.file) return j.file;
+    var files = SC ? Object.keys(SC.byCid).map(function(c){ return SC.byCid[c].file; }) : Object.keys(byId).map(function(k){ return byId[k].file; }).filter(Boolean);
+    var rf = String(j.revFrom || '').split('/').pop();
+    if (rf && /\.\w+$/.test(rf)) { var m = files.filter(function(f){ return f.split('/').pop() === rf; }); if (m.length) return m[0]; }
+    var src = String(j.name || '') + ' ' + ((String(j.text || '').match(/「([^」]+)」/) || [])[1] || '');
+    if (SC) { var cs = src.match(CID_RE) || []; for (var i = 0; i < cs.length; i++) { var sc = SC.byCid[cs[i]] || SC.byCid['tobe:' + cs[i]]; if (sc) return sc.file; } return ''; }
+    var nm = String(j.name || '').trim(), nb = nm.split('/').pop(), hit = Object.keys(byId).filter(function(k){ return byId[k].file && String(byId[k].label || '').trim() === nm; })[0] ||
+      Object.keys(byId).filter(function(k){ var f = byId[k].file; return f && (f === nm || f.split('/').pop() === nb || String(byId[k].label || '').trim() === nb); })[0];
+    return hit ? byId[hit].file : '';
+  }
+  /* 파일의 보이는 이름: 화면 정의서는 「CID 제목」, 그 밖은 목차 이름, 없으면 파일 이름 */
+  function fileTitle(f){
+    if (!f) return '';
+    if (SC) { var c = Object.keys(SC.byCid).filter(function(k){ return SC.byCid[k].file === f; })[0]; if (c) return SC.byCid[c].cid + ' ' + (SC.byCid[c].o.title || ''); }
+    else { var k = Object.keys(byId).filter(function(x){ return byId[x].file === f; })[0]; if (k) return String(byId[k].label || ''); }
+    return f.split('/').pop().replace(/\.md$/, '');
+  }
+  /* 목록에 보일 상태: 끝난 연관 항목 찾기는 「반영 여부 선택」, 끝난 수정은 「결과 확인」 */
+  function jobSt(j){ return j.status === '완료' ? (j.kind === 'guide-check' ? ((j.items || []).length ? '반영 여부 선택' : '결과 확인') : '결과 확인') : j.status; }
   function editTarget(){
     var rank = { '보류': 0, '진행 중': 1, '대기': 2 };
-    var L = edits.concat(jobs).filter(function(j){ return j && j.file; });
+    var L = edits.concat(jobs).filter(function(j){ return j && jobFile(j); });
     L.sort(function(a, b){ var ra = a.status in rank ? rank[a.status] : 3, rb = b.status in rank ? rank[b.status] : 3; return ra - rb || String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')); });
     return L[0] || null;
   }
   /* 그 파일의 항목으로 간다(화면 정의서는 CID, 그 밖은 목차 항목). 이미 보고 있으면 false */
+  /* 이미 보고 있어도 목차에서 그 항목이 보이게 한다(검색에 가려졌으면 검색을 비우고, 묶음을 펼치고, 가운데로 스크롤) - 2026-12-03 */
   function goFile(file){
-    var t = askTarget(); if (!file || (t && t.file === file)) return false;
-    if (SC) { var cid = Object.keys(SC.byCid).filter(function(c){ return SC.byCid[c].file === file; })[0]; if (cid) { scShow(cid); return true; } return false; }
-    var sid = Object.keys(byId).filter(function(k){ return byId[k].file === file; })[0]; if (sid) { show(sid); return true; }
-    return false;
+    if (!file) return false;
+    var t = askTarget(), same = !!(t && t.file === file), sel;
+    if (SC) {
+      var cid = Object.keys(SC.byCid).filter(function(c){ return SC.byCid[c].file === file; })[0]; if (!cid) return false;
+      if (!same) scShow(cid); scOpen[SC.byCid[cid].menu] = true; sel = '.sc-it[data-sc="' + cid + '"]';
+    } else {
+      var sid = Object.keys(byId).filter(function(k){ return byId[k].file === file; })[0]; if (!sid) return false;
+      if (!same) show(sid); sel = '.node[data-id="' + sid + '"]';
+    }
+    setTimeout(function(){
+      if (!$('tree').querySelector(sel) && $('q').value) { $('q').value = ''; scQShut = {}; tree(''); }
+      else tree($('q').value.trim().toLowerCase());
+      var it = $('tree').querySelector(sel); if (it) it.scrollIntoView({ block: 'center' });
+    }, 0);
+    return true;
   }
-  function goEditTarget(){ var j = editTarget(); return !!j && goFile(j.file); }
+  function goEditTarget(){ var j = editTarget(); return !!j && goFile(jobFile(j)); }
   /* 수정 칸 카드 순서 · 표시(2026-12-03): 지금 보는 항목의 카드를 위로, 다른 항목 카드는 「다른 항목 · 이름」 머리와 [이 항목 보기] */
   function fixOrder(){
     var fx = $('fixes'); if (!fx) return;
@@ -2573,6 +2624,7 @@ html.embed,html.embed body{overflow:hidden}
       if (!other && tag) tag.remove();
     });
   }
+  document.addEventListener('click', function(e){ var b = e.target.closest('.chg-more'); if (!b) return; e.preventDefault(); var c = b.previousElementSibling, on = !c.classList.contains('open'); c.classList.toggle('open', on); b.textContent = on ? '접기' : '더 보기'; });
   document.addEventListener('click', function(e){
     var g = e.target.closest('[data-gofile]'); if (!g) return;
     var f = g.dataset.gofile; closeEditMenu();
@@ -2586,7 +2638,7 @@ html.embed,html.embed body{overflow:hidden}
     if (document.getElementById('editMenu')) { closeEditMenu(); return; }
     if (rqOn) { rqOpen(false); return; }
     var rank = { '보류': 0, '진행 중': 1, '대기': 2 }, by = {};
-    edits.concat(jobs).forEach(function(j){ if (!j || !j.file) return; var o = by[j.file] || (by[j.file] = { file: j.file, name: j.name || j.file, n: 0, best: 9, st: '' }); o.n++; var r = j.status in rank ? rank[j.status] : 3; if (r < o.best) { o.best = r; o.st = j.status; } });
+    edits.concat(jobs).forEach(function(j){ var jf = jobFile(j); if (!jf) return; var o = by[jf] || (by[jf] = { file: jf, name: (j.file ? j.name : '') || fileTitle(jf), n: 0, best: 9, st: '' }); o.n++; var r = j.status in rank ? rank[j.status] : 3; if (r < o.best) { o.best = r; o.st = jobSt(j); } });
     var L = Object.keys(by).map(function(k){ return by[k]; }).sort(function(a, b){ return a.best - b.best; });
     if (L.length < 2) { if (goEditTarget()) { setTimeout(function(){ rqOpen(true); fixOrder(); var f = $('fixes').querySelector('section.fix'); if (f) f.scrollIntoView({ block: 'nearest' }); }, 60); return; } rqOpen(true); return; }
     var t = askTarget(), m = document.createElement('div'); m.id = 'editMenu'; m.className = 'edit-menu'; m.setAttribute('role', 'menu');
@@ -2612,7 +2664,7 @@ html.embed,html.embed body{overflow:hidden}
     var body = $('rqBody'), atEnd = body.scrollHeight - body.scrollTop - body.clientHeight < 40;
     $('rqList').innerHTML = L.length ? L.slice(-40).map(function(j){
       var st = j.status === '확인' ? '완료' : j.status;
-      return '<li class="turn"><div class="you">' + (rqF === 'all' && j.name ? '<span class="tg">' + esc(j.name) + '</span>' : '') + esc(j.text || '') + '</div>' +
+      return '<li class="turn"><div class="you">' + (rqF === 'all' && j.name ? '<span class="tg">' + esc(j.name) + '</span>' : '') + reqText(j.text) + '</div>' +
         '<div class="meta">' + esc([j.by, when(j.createdAt || j.updatedAt).slice(5), j.id, st].filter(Boolean).join(' · ')) + '</div>' +
         (j.note ? '<div class="ai">' + aiHtml(j.note) + '</div>' : '<div class="ai wait">' + esc(st === '완료' ? '(답 없음)' : st) + '</div>') + '</li>';
     }).join('') : ($('fixes').innerHTML ? '' : '<li class="rq-empty" style="border:0;padding:0">' + (rqF === 'item' ? '이 항목에 지난 수정 요청이 없습니다. 아래에 고칠 내용을 적어 보내면 Claude가 고치고 여기에 답이 나옵니다.' : '이 문서에 지난 수정 요청이 없습니다.') + '</li>');
@@ -2621,6 +2673,18 @@ html.embed,html.embed body{overflow:hidden}
   }
   /* Claude 답(note)을 마크다운으로: 줄바꿈은 그대로, 글 속 HTML은 글자로 */
   /* 작업 답변(2026-12-03): Workbench와 같은 서식(mdview.js) - 줄 · 글머리표 · 표 · 질문(Q1 + 고를 값). 보류면 질문 카드로(요약 → 답해 주실 것 → 나머지 접음) */
+  /* 요청 글(2026-12-03): 줄바꿈은 그대로, 긴 주소는 「Figma 링크」 · 「링크」로 줄여 보인다(주소가 몇 줄씩 차지해 읽기 어려웠다) */
+  function reqText(t){ return esc(String(t || '').trim()).replace(/https?:\/\/[^\s<]+/g, function(u){ return '<a href="' + u + '" target="_blank" rel="noopener">' + (/figma\.com/.test(u) ? 'Figma 링크' : '링크') + '</a>'; }).replace(/\n{2,}/g, '\n').replace(/\n/g, '<br>'); }
+  function reqHtml(j){
+    var t = reqText(j.text), long = String(j.text || '').length > 220 || String(j.text || '').split('\n').length > 4;
+    return '<div class="jreq"><b class="jnote-h">요청' + (j.name ? ' · ' + esc(j.name) : '') + '</b><div class="chg">' + t + '</div>' + (long ? '<button type="button" class="chg-more">더 보기</button>' : '') + '</div>';
+  }
+  /* 연관 항목 찾기의 「바뀐 내용」(앞 수정의 답 전체): 머리(「항목」)만 보이고 내용은 서식대로 접어 둔다 */
+  function changeHtml(j){
+    var t = String(j.text || '').trim(), heads = [], m;
+    while ((m = /^「([^」]*)」\s*/.exec(t))) { heads.push(m[1]); t = t.slice(m[0].length); }
+    return '<div class="jnote"><b class="jnote-h">바뀐 내용' + (heads.length ? ' · ' + esc(heads[0]) : '') + '</b>' + (t ? '<details class="jmore"><summary>무엇을 고쳤는지 보기</summary>' + noteMd(t) + '</details>' : '') + '</div>';
+  }
   function noteMd(t, held){
     if (!window.WBMD) return '<p>' + esc(t || '') + '</p>';
     var h = window.WBMD.note(String(t || ''));
@@ -2679,7 +2743,7 @@ html.embed,html.embed body{overflow:hidden}
     if (!/이어서/.test(ta.value)) ta.value = b.dataset.reply + ' 이어서 - ' + ta.value;
     ta.scrollIntoView({ block: 'center', behavior: WB.sb() }); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
   });
-  function aiHtml(t){ try { return marked.parse(String(t).replace(/</g, '&lt;').replace(/~/g, '\\~'), { breaks: true }); } catch(x){ return esc(t).replace(/\n/g, '<br>'); } }
+  function aiHtml(t){ if (window.WBMD) return noteMd(t); try { return marked.parse(String(t).replace(/</g, '&lt;').replace(/~/g, '\\~'), { breaks: true }); } catch(x){ return esc(t).replace(/\n/g, '<br>'); } }
   /* 할 일 수(진행 중 · 결과 확인 대기)를 [문서 수정]에 표시 */
   function rqBadge(){ var n = edits.length + jobs.length, nb = $('editNb'); if (!nb) return; nb.textContent = n; nb.hidden = !n; nb.title = n ? '진행 중이거나 확인할 수정 ' + n + '건' : ''; }
   ['revBox'].forEach(function(pid){
@@ -2697,7 +2761,7 @@ html.embed,html.embed body{overflow:hidden}
     $('lbImg').src = im.src; $('lbCap').textContent = im.alt || ''; $('lb').classList.add('on');
   });
   /* 검색: 제목 · 내용에 글자가 있는 항목만 트리에 남긴다 */
-  $('q').addEventListener('input', function(){ tree(this.value.trim().toLowerCase()); });
+  $('q').addEventListener('input', function(){ scQShut = {}; tree(this.value.trim().toLowerCase()); });
   $('tocBtn').onclick = function(){ var f = $('side').classList.toggle('fold'); this.setAttribute('aria-expanded', String(!f)); };
   window.addEventListener('hashchange', function(){ var h = decodeURIComponent(location.hash.slice(1)); if (SC) { h = scFind(h); if (SC.byCid[h] && h !== scCur) scShow(h); return; } h = findSec(h); if (byId[h] && byId[h] !== cur) show(h); });
   /* 주소 #… 로 항목 열기: #s3(항목 번호) · #f=com/POL-COM-001.md(파일) · #POL-COM-001(정책 · 항목 ID) · 화면 정의서는 #LI-INS-01-P(CID) */
