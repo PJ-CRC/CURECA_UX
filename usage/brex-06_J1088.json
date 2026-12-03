@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1088",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T14:13:12+09:00",
+  "from": "2026-12-03T14:10:56+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "화면 정의서: LI-TSS-LTG Group Lots (J1088)",
+  "models": {
+    "claude-opus-5-5": 24
+  },
+  "calls": 24,
+  "input": 48,
+  "cacheWrite": 85483,
+  "cacheRead": 1750143,
+  "output": 15751,
+  "total": 1851425,
+  "usd": 1.3491,
+  "workMin": 2.2
+}
