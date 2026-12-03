@@ -87,7 +87,7 @@
 
 ### 4-6. L 화면
 
-다 그린 T를 복제한 뒤 L 화면 MD대로 다른 점만 바꿉니다: LNB · GNB를 L-IOS로, CID · 호출 화면 CID를 L로, 0번에 L-IOS Client Mode 소제목, L만의 차이.
+다 그린 T 섹션(Case 프레임 포함)을 복제한 뒤 L 화면 MD대로 다른 점을 바꿉니다: LNB · GNB를 L-IOS로, CID · 호출 화면 CID를 L로, 0번에 L-IOS Client Mode 소제목, L만의 차이, 사용자 확인 라벨 · 목록.
 
 ## 5. 점검 (케이스 2)
 
