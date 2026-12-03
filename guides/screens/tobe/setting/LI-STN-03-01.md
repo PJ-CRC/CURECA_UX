@@ -56,6 +56,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 **3  Items 개수**
 - 정의 : Pre-Treatment Protocol 모든 항목 개수 총합 출력
+- <span style="color:red">최대 개수 : 제한 없음</span>
 - 공통 UX 참고 : COMM-5-g
 
 **4  목록**
