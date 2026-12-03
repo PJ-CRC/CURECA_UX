@@ -107,5 +107,5 @@
 | 사용 → 삭제 | MS_Alert_025 |
 | 제목 문구가 바뀐 번호 | MS_Alert_004, 006, 009, 020 ~ 022, 033, MS_Confirm_002, 003, 006, 009 ~ 017, 022, 023 (specimen → sample, consumable/reagent → consumable or reagent, Tube · Box 대문자, delete → remove 등) |
 
-- MS_Confirm_026(뜻이 바뀜) · 027(새 번호)을 부르는 화면 MD(LCR-01-02 · 01-03 · 01-03-01 · 01-04, PKI-02 · 03 · 04)는 이미 새 뜻으로 적혀 있습니다. MS_Alert_034 ~ 041, MS_Confirm_025, 028을 부르는 다른 문서는 없습니다.
+- MS_Confirm_026(뜻이 바뀜) · 027(새 번호)을 부르는 화면 MD(LCR-01-02 · 01-03 · 01-03-01 · 01-04, PKI-02 · 03 · 04)는 이미 새 뜻으로 적혀 있습니다. MS_Confirm_025는 LI-TSS-WBM-P(Waste Bin/Bottle 비움 확인), MS_Confirm_028은 LI-TSS-DXI-03(Remove)이 부릅니다. MS_Alert_034 ~ 041을 부르는 다른 문서는 없습니다.
 - 예전 8절(삭제 번호를 부르는 정책서 · 반영 대기 목록)은 그 번호가 다시 「사용」이 되어 뺐습니다.
