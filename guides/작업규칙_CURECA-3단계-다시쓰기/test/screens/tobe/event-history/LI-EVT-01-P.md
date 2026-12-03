@@ -103,7 +103,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 1-1. 최초 진입 및 입력된 값이 없을 경우, Placeholder 'Enter action details.' 표기
+#### 1-1. 최초 진입 및 입력된 값이 없을 경우, Placeholder 'Enter action details' 표기
 
 #### 1-2. Text box 클릭 시, 영역 활성화 되며 우측에 Cancel 및 Save Icon 노출
 
@@ -122,7 +122,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 | --- | --- | --- | --- |
 | 1 | Event Info | 기존 원본 그대로 / Occurred Date/Time `2025-09-29 15:57` | 기존 원본 LI-EVT-01-P (C13) |
 | 2 | Instrument Info | Module `Flexible Extraction (1)` / Unit `STARlet` / Process Nucleic Acid Extraction | modules.csv · module-units.csv (반영 대기 LI-EVT-01-P-R04) |
-| 3 | Notes | Placeholder `Enter action details.` | 기존 원본 LI-EVT-01-P (C12) |
+| 3 | Notes | Placeholder `Enter action details` | 기존 원본 LI-EVT-01-P (C12) |
 | 4 | Updated | Updated Date/Time. 2026-09-29 16:01 / Updated by. ID123423 | 기존 원본 (C13) |
 | Case 1-2 | Notes 글자 수 | 0 /300자 | POL-EVT-002 (C11) |
 | Case 1-2 · Case 1-3 | Notes 입력 예 | Pick up failure confirmed | 테스트 그림에서 넣음 — 기존 원본은 1-2 Placeholder · 1-3 `텍스트 입력 완료` (마침 점검 걸림, 정할 것) |
@@ -160,7 +160,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 | Nucleic Acid Extraction | 화면 2 | |
 | Notes | 화면 3 | |
 | Resolution Notes | 케이스 Case 1-1 · Case 1-2 · Case 1-3 | |
-| Enter action details. | 화면 3 · 케이스 Case 1-1 | |
+| Enter action details | 화면 3 · 케이스 Case 1-1 | |
 | List | 화면 5 | |
 | Flexible Extraction | 화면 2 | |
 | STARlet | 화면 2 | |
