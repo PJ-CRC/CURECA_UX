@@ -77,6 +77,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 - 해당 값은 CURECA Instrument Dashboard에 노출되는 Waste Bin/Bottle Status와 동일한 기준으로 제공됨 (상세 내용은 해당 화면 참조)
 
 **9  Instrument Status**
+- <span style="color:red">Instrument Status · Instrument Info를 한 영역으로 묶어 노출 (영역 타이틀 Instrument Status&Info, 타이틀 오른쪽에 단위 (Instrument Unit : ea))</span>
+- <span style="color:red">영역 위쪽 틀 안에 노출</span>
 - <span style="color:red">~~지정된 4개의 상태값만 표시하며, 각 상태값에 해당하는 Module 수를 집계하여 표시~~</span>
 - <span style="color:red">장비 모듈 상태 Ready, Running, Paused, Error 4개만 노출</span>
 - 각 상태값에 해당하는 Module 수를 집계하여 노출
@@ -84,6 +86,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 - 정책 참고 : POL-EQP-001
 
 **10  Instrument Info**
+- <span style="color:red">Instrument Status&Info 영역 아래쪽에 노출</span>
 - 해당 CURECA Instrument에 등록된 Module 중 <span style="color:red">~~사용 여부가 '사용' 상태인~~</span> <span style="color:red">Enabled인</span> Module의 수를 Type별로 집계하여 노출
 - <span style="color:red">집계 값이 0이면 '-' 노출</span>
 - 정책 참고 : POL-EQP-009
@@ -129,8 +132,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 | 6 | Test Status (세 카드 같음) | Running · Total Batches 5 · 57 % · Remaining Time 07:04 · Elapsed 7 h 51 m · Estimated Total 14 h 55 m · Processed 2,011 · Completed 1,532 · Failed 42 · Total 3,721 · STAT 96 · Not Tested 437 | 기존 원본 그대로, Not Tested는 `glossary/status-values.csv` (기존 Not tested) |
 | 7 | Inventory Status (세 카드 같음) | Insufficient 3 · Low 3 | 기존 원본 그대로 (`glossary/status-values.csv` 재고 상태) |
 | 8 | Waste Bin/Bottle Status (세 카드 같음) | Full 3 · Almost Full 3 | 기존 원본 그대로 (`glossary/status-values.csv` 폐기함/폐액통 상태) |
-| 9 | Instrument Status Ready · Running · Paused · Error | 카드 1 `- 7 1 1` / 카드 2 `1 3 - -` / 카드 3 `1 3 - -` | 기존 원본 그대로 (`glossary/status-values.csv` 장비 모듈 상태) |
-| 10 | Instrument Info Module 8개 (Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR) | 카드 1 `1 1 2 3 - 1 1 6` / 카드 2 `1 1 1 1 1 1 1 1` / 카드 3 `1 1 3 2 2 2 1 7` | 기존 원본 그대로, Module 이름은 `glossary/modules.csv` |
+| 9 | Instrument Status&Info 장비 모듈 상태 Ready · Running · Paused · Error | 카드 1 `- 7 1 1` / 카드 2 `1 3 - -` / 카드 3 `1 3 - -` | 기존 원본 그대로 (`glossary/status-values.csv` 장비 모듈 상태) |
+| 10 | Instrument Status&Info Module 8개 (Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR) | 카드 1 `1 1 2 3 - 1 1 6` / 카드 2 `1 1 1 1 1 1 1 1` / 카드 3 `1 1 3 2 2 2 1 7` | 기존 원본 그대로, Module 이름은 `glossary/modules.csv` |
 | 11 | 전체 화면 (Case 1-1) | Instrument 카드 3개 · Today’s Orders 값은 본 화면과 같음 | 기존 원본 그대로 (본 화면 값) |
 | 12 | Error · Warning 개수 (세 카드 같음) | Error 0 · Warning 1 | 기존 원본 그대로 |
 
@@ -161,12 +164,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 | Waste Bin/Bottle Status | 화면 8 | |
 | Full | 화면 8 | |
 | Almost Full | 화면 8 | |
-| Instrument Status | 화면 9 | |
+| Instrument Status&Info | 화면 9 · 10 | |
 | Ready | 화면 9 | |
 | Paused | 화면 9 | |
 | Error | 화면 9 | |
-| Instrument Info | 화면 10 | |
-| Unit | 화면 10 (Unit: ea) | |
+| Instrument Unit | 화면 10 ((Instrument Unit : ea)) | |
 | Sample Storage | 화면 10 | |
 | Consumable Storage | 화면 10 | |
 | Sample Pre-treatment | 화면 10 | |
