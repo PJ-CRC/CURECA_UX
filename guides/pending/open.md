@@ -591,25 +591,23 @@
 | TI-SPT-03-R05 | Sample Tracking | PCR Plate (TI-SPT-03) | 점검 발견 | 1-3 Default "Start Date/Time"과 목록 "Start Date" 표기 다름, 2-1 "모듈" | TI-SPT-02 반영 대기 목록 3·6과 같이 | 디스크립션 | 대기 |
 | TI-SPT-03-R06 | Sample Tracking | PCR Plate (TI-SPT-03) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
 | TI-SPT-03-R07 | Sample Tracking | PCR Plate (TI-SPT-03) | 논의 결정 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | DS-0019 (원인 TI-STN-02), POL-COM-006 | 대기 |
-| LI-STN-01-02-R01 | Setting | Extraction Module Usage Setting (LI-STN-01-02) | 기준 자료 변경 | 검사 항목 "RP1A", "Allplex_HPV28" | 검사 항목 UI 표기 | `glossary/test-items.csv` | 대기 |
-| LI-STN-01-04-R01 | Setting | Analyze Breakpoint (LI-STN-01-04) | 점검 발견 | 오른쪽 패널 CID 칸 "LI-STN-01" | LI-STN-01-04 | Figma 프레임 이름 | 대기 |
-| LI-STN-01-R01 | Setting | Policy Setting (LI-STN-01) | 기준 자료 변경 | 3 Analyze Breakpoint → "LI-STN-01-03" | LI-STN-01-04 (IA) | `ia/ia-screens.csv` | 대기 |
-| LI-STN-01-R02 | Setting | Policy Setting (LI-STN-01) | 기준 자료 변경 | Cost Setting 항목이 L-IOS 화면에도 보임 | Cost Setting은 T-IOS만 (POL-TST-001) | 8월 정책서 Policy 공통 정책 | 대기 |
-| TI-STN-01-01-R01 | Setting | Cost Setting (TI-STN-01-01) | 기준 자료 변경 | 300 ㎕ Tip, 1,000 ㎕ Tip | 300 μL Tip, 1000 μL Tip | `glossary/glossary.md` Tip 용량 표기 | 대기 |
-| TI-STN-01-01-R02 | Setting | Cost Setting (TI-STN-01-01) | 기준 자료 변경 | Quantity "24 ea/rack" 등 | Consumable 수량 표기 규칙 `{수량} ea ({n} {단위})` | Common UX COMM-4-b | 대기 |
-| TI-STN-01-01-R03 | Setting | Cost Setting (TI-STN-01-01) | 점검 발견 | Reagents 탭 설명이 없음 (버전 메모 v2.1.14 "시약 목록 Assay pack에 따른 정렬") | Reagents 탭 정의 추가 | Figma 버전 메모 | 대기 |
-| TI-STN-01-01-R04 | Setting | Cost Setting (TI-STN-01-01) | 점검 발견 | Consumable 품목은 씨젠 소모품·시약 새 버전 기준 | 새 버전 반영 후 확인 | `archive/background/worklist.md` | 대기 |
-| TI-STN-01-02-R01 | Setting | Extraction Module Usage Setting (TI-STN-01-02) | 기준 자료 변경 | 화면 이름 "Device Usage Setting" | Extraction Module Usage Setting (IA) | IA | 대기 |
-| TI-STN-01-02-R02 | Setting | Extraction Module Usage Setting (TI-STN-01-02) | 기준 자료 변경 | 검사 항목 예시가 RP1~GI-P 일부 | 검사 항목은 `glossary/test-items.csv` 30개 기준. 기본값은 씨젠 검사 항목 261102의 추출 장치 매핑(M9600, STARlet) | `glossary/test-items.csv`, 반영 대기 추가할 것 10 | 대기 |
-| TI-STN-01-02-R03 | Setting | Extraction Module Usage Setting (TI-STN-01-02) | 기준 자료 변경 | "얼럿 배너" | Alert 배너 (문구 ID 확인) | `glossary/terms.csv` | 대기 |
-| TI-STN-01-03-R01 | Setting | Comparison Simulation (TI-STN-01-03) | 기준 자료 변경 | 검사 항목 "RB", "HPV28" | PB, 검사 항목 UI 표기 | `glossary/test-items.csv` | 대기 |
-| TI-STN-01-04-R01 | Setting | Analyze Breakpoint (TI-STN-01-04) | 기준 자료 변경 | [OK]만 설명. Breakpoint 계산 방식과 표시 항목 설명이 없음 | POL-TST-004 참조, 계산 방식 정의 필요 | 헌법 8조 | 대기 (확인 필요) |
-| TI-STN-01-R01 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 1 "장비 상태 ≠ Not Initialized or Ready" | 장비 통합 상태로 명시 (POL-TST-001) | `glossary/glossary.md` 상태 단계 | 대기 |
-| TI-STN-01-R02 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 6-1 Test Cut-off Time "세부정의 참고" (세부 정의가 화면에 없음) | POL-TST-002 참조 | POL-TST-002 | 대기 |
-| TI-STN-01-R03 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 5 PCR Protocol Setting 선택지가 디스크립션에 없음 (기본값만) | 선택지 Cyclic-CMTA, End Point-CMTA를 디스크립션에 넣음 | POL-TST-001 규칙 7 | 대기 |
-| TI-STN-01-R04 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 6-2 Allow Protocol Changes Before Test의 뜻이 디스크립션에 없음 | Run 준비의 Check Test Protocol 단계 표시 여부임을 디스크립션에 넣음 | POL-TST-001 규칙 8 | 대기 |
-| TI-STN-01-R05 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 7·8 "Service 계정" | User Type이 Service일 때만 (POL-ACC-001) | `glossary/terms.csv` | 대기 |
-| TI-STN-01-R06 | Setting | Policy Setting (TI-STN-01) | 점검 발견 | 작성자 "BREX", Ver 2.0이나 버전 메모 v2.1.14 있음 | 화면 정보 Ver를 최신으로 | Figma | 대기 |
+| LI-STN-01-02-R01 | Setting | Extraction Module Usage Setting (LI-STN-01-02) | 기준 자료 변경 | 검사 항목 "RP1A", "Allplex_HPV28" | 검사 항목 `RP1` · `Allplex HPV28` (2026-12-03 하승현 답 Q14) | `glossary/test-items.csv` | 작업 중 (20261203-하승현-policy-setting) |
+| LI-STN-01-04-R01 | Setting | Analyze Breakpoint (LI-STN-01-04) | 점검 발견 | 오른쪽 패널 CID 칸 "LI-STN-01" | 패널 CID `LI-STN-01-04` (2026-12-03 하승현 답 Q3) | Figma 프레임 이름 | 작업 중 (20261203-하승현-policy-setting) |
+| LI-STN-01-R01 | Setting | Policy Setting (LI-STN-01) | 기준 자료 변경 | 3 Analyze Breakpoint → "LI-STN-01-03" | #3 Analyze Breakpoint 이동 `[LI-STN-01-04]` (IA) (2026-12-03 하승현 답 Q2) | `ia/ia-screens.csv` | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-01-R01 | Setting | Cost Setting (TI-STN-01-01) | 기준 자료 변경 | 300 ㎕ Tip, 1,000 ㎕ Tip | `300 μL Tip` · `1000 μL Tip` (2026-12-03 하승현 답 Q10) | `glossary/glossary.md` Tip 용량 표기 | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-01-R02 | Setting | Cost Setting (TI-STN-01-01) | 기준 자료 변경 | Quantity "24 ea/rack" 등 | Quantity `{수량} ea ({n} {단위})` 모양 (예: `96 ea (1 rack)`) (2026-12-03 하승현 답 Q11) | Common UX COMM-4-b | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-01-R03 | Setting | Cost Setting (TI-STN-01-01) | 점검 발견 | Reagents 탭 설명이 없음 (버전 메모 v2.1.14 "시약 목록 Assay pack에 따른 정렬") | 디스크립션에 넣음: Reagents 탭 정의 (세부정의 프레임의 목록 · Cost · 버튼 정의) (2026-12-03 하승현 답 Q12) | Figma 버전 메모 | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-01-R04 | Setting | Cost Setting (TI-STN-01-01) | 점검 발견 | Consumable 품목은 씨젠 소모품·시약 새 버전 기준 | Consumables 품목을 `glossary/consumables.csv` 9개대로 (이름 같음), MM Tube `14 ea/rack` → `14 ea/socket` (2026-12-03 하승현 답 Q13) | `archive/background/worklist.md` | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-02-R01 | Setting | Extraction Module Usage Setting (TI-STN-01-02) | 기준 자료 변경 | 화면 이름 "Device Usage Setting" | 패널 화면 이름 `Extraction Module Usage Setting` (IA) (2026-12-03 하승현 답 Q1) | IA | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-02-R02 | Setting | Extraction Module Usage Setting (TI-STN-01-02) | 기준 자료 변경 | 검사 항목 예시가 RP1~GI-P 일부 | 검사 항목 `glossary/test-items.csv` 30개 전체, 기본 체크는 그 파일의 M9600 · STARlet 칸대로 (2026-12-03 하승현 답 Q16) | `glossary/test-items.csv`, 반영 대기 추가할 것 10 | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-02-R03 | Setting | Extraction Module Usage Setting (TI-STN-01-02) | 기준 자료 변경 | "얼럿 배너" | #1 `Alert 배너` (문구 ID는 2단계 Alert 카탈로그에서 찾음) (2026-12-03 하승현 답 Q17) | `glossary/terms.csv` | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-03-R01 | Setting | Comparison Simulation (TI-STN-01-03) | 기준 자료 변경 | 검사 항목 "RB", "HPV28" | 검사 항목 `PB` · `Allplex HPV28` (2026-12-03 하승현 답 Q15) | `glossary/test-items.csv` | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-04-R01 | Setting | Analyze Breakpoint (TI-STN-01-04) | 기준 자료 변경 | [OK]만 설명. Breakpoint 계산 방식과 표시 항목 설명이 없음 | POL-TST-004 참조, 계산 방식 정의 필요 | 헌법 8조 | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-R01 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 1 "장비 상태 ≠ Not Initialized or Ready" | #1 `장비 상태` → `장비 통합 상태` (POL-TST-001) (2026-12-03 하승현 답 Q5) | `glossary/glossary.md` 상태 단계 | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-R02 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 6-1 Test Cut-off Time "세부정의 참고" (세부 정의가 화면에 없음) | 디스크립션에 넣음: #6-1 시 · 분 입력 범위 규칙을 풀어 쓰고 POL-TST-002 참고 (2026-12-03 하승현 답 Q6) | POL-TST-002 | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-R03 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 5 PCR Protocol Setting 선택지가 디스크립션에 없음 (기본값만) | 디스크립션에 넣음: #5 선택지 Cyclic-CMTA, End Point-CMTA (2026-12-03 하승현 답 Q7) | POL-TST-001 규칙 7 | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-R04 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 6-2 Allow Protocol Changes Before Test의 뜻이 디스크립션에 없음 | 디스크립션에 넣음: #6-2 Off면 Run 준비의 Check Test Protocol 단계를 건너뛰고 Protocol Setting에서 Apply한 Protocol 적용 (2026-12-03 하승현 답 Q8) | POL-TST-001 규칙 8 | 작업 중 (20261203-하승현-policy-setting) |
+| TI-STN-01-R05 | Setting | Policy Setting (TI-STN-01) | 기준 자료 변경 | 7·8 "Service 계정" | #7 · #8 `User Type이 Service일 때` (POL-ACC-001) (2026-12-03 하승현 답 Q9) | `glossary/terms.csv` | 작업 중 (20261203-하승현-policy-setting) |
 | TI-STN-05-01-P-R01 | Setting | Create New User (TI-STN-05-01-P) | 기준 자료 변경 | [Generate] 난수 비밀번호는 대문자·소문자·숫자만 필수, 특수문자 없음. 4 비밀번호 조건은 "각 문자 유형 최소 1자" | 지금 [Generate] 조건이 맞음 (특수문자는 필수 아님). 디스크립션은 POL-ACC-006 참조 | POL-ACC-006 | 대기 |
 | TI-STN-05-01-P-R02 | Setting | Create New User (TI-STN-05-01-P) | 기준 자료 변경 | 3 ID 입력 조건에 최대 길이(32자)가 없음. 오류 문구에는 "4-32 characters" | 정책 ID로 참조 (4~32자) | 8월 정책서 아이디 조건 | 대기 |
 | TI-STN-05-01-P-R03 | Setting | Create New User (TI-STN-05-01-P) | 점검 발견 | 3 Placeholder "Please enter your ID", 화면 "Please enter a valid ID" | 하나로 통일 | 화면 글자 | 대기 |

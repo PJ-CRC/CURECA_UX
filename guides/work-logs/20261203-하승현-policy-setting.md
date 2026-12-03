@@ -115,25 +115,25 @@ started: 2026-12-03
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 IA CID · 화면 이름 맞춤 (IA) | Extraction Module Usage Setting (TI-STN-01-02) | TI-STN-01-02-R01 | 화면 이름 "Device Usage Setting" | Extraction Module Usage Setting (IA) | |
-| 1 | Policy Setting (LI-STN-01) | LI-STN-01-R01 | 3 Analyze Breakpoint → "LI-STN-01-03" | LI-STN-01-04 (IA) | |
-| 1 | Analyze Breakpoint (LI-STN-01-04) | LI-STN-01-04-R01 | 오른쪽 패널 CID 칸 "LI-STN-01" | LI-STN-01-04 | |
-| 2 정책 반영 (8월 정책서 · POL-TST-001 · POL-TST-002 · POL-ACC-001) | Policy Setting (LI-STN-01) | LI-STN-01-R02 | Cost Setting 항목이 L-IOS 화면에도 보임 | Cost Setting은 T-IOS만 (POL-TST-001) | |
-| 2 | Policy Setting (TI-STN-01) | TI-STN-01-R01 | 1 "장비 상태 ≠ Not Initialized or Ready" | 장비 통합 상태로 명시 (POL-TST-001) | |
-| 2 | Policy Setting (TI-STN-01) | TI-STN-01-R02 | 6-1 Test Cut-off Time "세부정의 참고" (세부 정의가 화면에 없음) | POL-TST-002 참조 | |
-| 2 | Policy Setting (TI-STN-01) | TI-STN-01-R03 | 5 PCR Protocol Setting 선택지가 디스크립션에 없음 (기본값만) | 선택지 Cyclic-CMTA, End Point-CMTA를 디스크립션에 넣음 | |
-| 2 | Policy Setting (TI-STN-01) | TI-STN-01-R04 | 6-2 Allow Protocol Changes Before Test의 뜻이 디스크립션에 없음 | Run 준비의 Check Test Protocol 단계 표시 여부임을 디스크립션에 넣음 | |
-| 2 | Policy Setting (TI-STN-01) | TI-STN-01-R05 | 7·8 "Service 계정" | User Type이 Service일 때만 (POL-ACC-001) | |
-| 3 기준데이터 · Common UX 표기 (`glossary/` · COMM-4-b · `glossary/terms.csv`) | Cost Setting (TI-STN-01-01) | TI-STN-01-01-R01 | 300 ㎕ Tip, 1,000 ㎕ Tip | 300 μL Tip, 1000 μL Tip | |
-| 3 | Cost Setting (TI-STN-01-01) | TI-STN-01-01-R02 | Quantity "24 ea/rack" 등 | Consumable 수량 표기 규칙 `{수량} ea ({n} {단위})` | |
-| 3 | Extraction Module Usage Setting (LI-STN-01-02) | LI-STN-01-02-R01 | 검사 항목 "RP1A", "Allplex_HPV28" | 검사 항목 UI 표기 | |
-| 3 | Comparison Simulation (TI-STN-01-03) | TI-STN-01-03-R01 | 검사 항목 "RB", "HPV28" | PB, 검사 항목 UI 표기 | |
-| 3 | Extraction Module Usage Setting (TI-STN-01-02) | TI-STN-01-02-R02 | 검사 항목 예시가 RP1~GI-P 일부 | 검사 항목은 `glossary/test-items.csv` 30개 기준. 기본값은 씨젠 검사 항목 261102의 추출 장치 매핑(M9600, STARlet) | |
-| 3 | Extraction Module Usage Setting (TI-STN-01-02) | TI-STN-01-02-R03 | "얼럿 배너" | Alert 배너 (문구 ID 확인) | |
-| 4 점검 발견 (Figma 버전 메모 · `archive/background/worklist.md`) | Cost Setting (TI-STN-01-01) | TI-STN-01-01-R03 | Reagents 탭 설명이 없음 (버전 메모 v2.1.14 "시약 목록 Assay pack에 따른 정렬") | Reagents 탭 정의 추가 | |
-| 4 | Cost Setting (TI-STN-01-01) | TI-STN-01-01-R04 | Consumable 품목은 씨젠 소모품·시약 새 버전 기준 | 새 버전 반영 후 확인 | |
-| 4 | Policy Setting (TI-STN-01) | TI-STN-01-R06 | 작성자 "BREX", Ver 2.0이나 버전 메모 v2.1.14 있음 | 화면 정보 Ver를 최신으로 | |
-| 5 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Analyze Breakpoint (TI-STN-01-04) | TI-STN-01-04-R01 | [OK]만 설명. Breakpoint 계산 방식과 표시 항목 설명이 없음 | POL-TST-004 참조, 계산 방식 정의 필요 | |
+| 1 IA CID · 화면 이름 맞춤 (IA) | Extraction Module Usage Setting (TI-STN-01-02) | TI-STN-01-02-R01 | 화면 이름 "Device Usage Setting" | 패널 화면 이름 `Extraction Module Usage Setting` (IA) | 반영 (안대로 · 답 Q1) |
+| 1 | Policy Setting (LI-STN-01) | LI-STN-01-R01 | 3 Analyze Breakpoint → "LI-STN-01-03" | #3 Analyze Breakpoint 이동 `[LI-STN-01-04]` (IA) | 반영 (안대로 · 답 Q2) |
+| 1 | Analyze Breakpoint (LI-STN-01-04) | LI-STN-01-04-R01 | 오른쪽 패널 CID 칸 "LI-STN-01" | 패널 CID `LI-STN-01-04` | 반영 (안대로 · 답 Q3) |
+| 2 정책 반영 (8월 정책서 · POL-TST-001 · POL-TST-002 · POL-ACC-001) | Policy Setting (LI-STN-01) | LI-STN-01-R02 | Cost Setting 항목이 L-IOS 화면에도 보임 | Cost Setting은 T-IOS만 (POL-TST-001) | 반영 완료 (2026-12-03, 이미 없음 · 답 Q4) |
+| 2 | Policy Setting (TI-STN-01) | TI-STN-01-R01 | 1 "장비 상태 ≠ Not Initialized or Ready" | #1 `장비 상태` → `장비 통합 상태` (POL-TST-001) | 반영 (안대로 · 답 Q5) |
+| 2 | Policy Setting (TI-STN-01) | TI-STN-01-R02 | 6-1 Test Cut-off Time "세부정의 참고" (세부 정의가 화면에 없음) | 디스크립션에 넣음: #6-1 시 · 분 입력 범위 규칙을 풀어 쓰고 POL-TST-002 참고 | 반영 (안대로 · 답 Q6) |
+| 2 | Policy Setting (TI-STN-01) | TI-STN-01-R03 | 5 PCR Protocol Setting 선택지가 디스크립션에 없음 (기본값만) | 디스크립션에 넣음: #5 선택지 Cyclic-CMTA, End Point-CMTA | 반영 (안대로 · 답 Q7) |
+| 2 | Policy Setting (TI-STN-01) | TI-STN-01-R04 | 6-2 Allow Protocol Changes Before Test의 뜻이 디스크립션에 없음 | 디스크립션에 넣음: #6-2 Off면 Run 준비의 Check Test Protocol 단계를 건너뛰고 Protocol Setting에서 Apply한 Protocol 적용 | 반영 (안대로 · 답 Q8) |
+| 2 | Policy Setting (TI-STN-01) | TI-STN-01-R05 | 7·8 "Service 계정" | #7 · #8 `User Type이 Service일 때` (POL-ACC-001) | 반영 (안대로 · 답 Q9) |
+| 3 기준데이터 · Common UX 표기 (`glossary/` · COMM-4-b · `glossary/terms.csv`) | Cost Setting (TI-STN-01-01) | TI-STN-01-01-R01 | 300 ㎕ Tip, 1,000 ㎕ Tip | `300 μL Tip` · `1000 μL Tip` | 반영 (안대로 · 답 Q10) |
+| 3 | Cost Setting (TI-STN-01-01) | TI-STN-01-01-R02 | Quantity "24 ea/rack" 등 | Quantity `{수량} ea ({n} {단위})` 모양 (예: `96 ea (1 rack)`) | 반영 (안대로 · 답 Q11) |
+| 3 | Extraction Module Usage Setting (LI-STN-01-02) | LI-STN-01-02-R01 | 검사 항목 "RP1A", "Allplex_HPV28" | 검사 항목 `RP1` · `Allplex HPV28` | 반영 (안대로 · 답 Q14) |
+| 3 | Comparison Simulation (TI-STN-01-03) | TI-STN-01-03-R01 | 검사 항목 "RB", "HPV28" | 검사 항목 `PB` · `Allplex HPV28` | 반영 (안대로 · 답 Q15) |
+| 3 | Extraction Module Usage Setting (TI-STN-01-02) | TI-STN-01-02-R02 | 검사 항목 예시가 RP1~GI-P 일부 | 검사 항목 `glossary/test-items.csv` 30개 전체, 기본 체크는 그 파일의 M9600 · STARlet 칸대로 | 반영 (안대로 · 답 Q16) |
+| 3 | Extraction Module Usage Setting (TI-STN-01-02) | TI-STN-01-02-R03 | "얼럿 배너" | #1 `Alert 배너` (문구 ID는 2단계 Alert 카탈로그에서 찾음) | 반영 (안대로 · 답 Q17) |
+| 4 점검 발견 (Figma 버전 메모 · `archive/background/worklist.md`) | Cost Setting (TI-STN-01-01) | TI-STN-01-01-R03 | Reagents 탭 설명이 없음 (버전 메모 v2.1.14 "시약 목록 Assay pack에 따른 정렬") | 디스크립션에 넣음: Reagents 탭 정의 (세부정의 프레임의 목록 · Cost · 버튼 정의) | 반영 (안대로 · 답 Q12) |
+| 4 | Cost Setting (TI-STN-01-01) | TI-STN-01-01-R04 | Consumable 품목은 씨젠 소모품·시약 새 버전 기준 | Consumables 품목을 `glossary/consumables.csv` 9개대로 (이름 같음), MM Tube `14 ea/rack` → `14 ea/socket` | 반영 (안대로 · 답 Q13) |
+| 4 | Policy Setting (TI-STN-01) | TI-STN-01-R06 | 작성자 "BREX", Ver 2.0이나 버전 메모 v2.1.14 있음 | 화면 정보 Ver를 최신으로 | 제외 (2026-12-03, 바꾸지 않음 · 답 Q18) |
+| 5 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Analyze Breakpoint (TI-STN-01-04) | TI-STN-01-04-R01 | [OK]만 설명. Breakpoint 계산 방식과 표시 항목 설명이 없음 | POL-TST-004 참조, 계산 방식 정의 필요 | 반영 (답 Q19) |
 
 - 케이스 3 규칙과 부딪혀 뺀 항목 없음
 - LI-STN-01-R02: asis 화면 MD(LI-STN-01) 화면 글자에 Cost Setting이 없음(T/L 차이 줄에도 "L에는 Cost Setting · Compare · [Save]가 없고") → 요청자 확인 4로 닫을지 물음
