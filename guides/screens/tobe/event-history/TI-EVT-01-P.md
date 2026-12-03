@@ -6,24 +6,24 @@ title: Event Detail
 path: Event History > Event Detail
 type: Popup
 version: 2.1.14
-date: 2026.10.30
+date: 2026.12.02
 author: 서보경
 client_mode: []
 user_type: [Service, Admin, User]
 policies: [POL-EVT-001, POL-EVT-002]
-basis: 2026-11-26 20:00 · history a15b3986
+basis: 2026-12-02 19:22 · history d26b6f284
 basis_versions:
-  rules: CURECA 작업규칙 @2026-11-26 14:30
-  policy: 정책서 @2026-11-25 21:21
-  glossary: 기준데이터 @2026-11-26 15:17
-  screens: 화면 정의서 @2026-11-26 03:39
-  common_ux: Common UX (common-ux/comm-index.md) @2026-11-25 16:08
+  rules: CURECA 작업규칙 @2026-12-02 19:20
+  policy: 정책서 @2026-12-02 10:53
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-12-02 19:15
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 19:18
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3706-1251
 ---
 # TI-EVT-01-P Event Detail
 
-- T/L 차이: L-IOS(LI-EVT-01-P)는 1-2 Status Toggle(상태 변경)과 3 Resolution Notes 입력이 있음. T-IOS는 Status 값만 노출하고 Notes는 읽기 전용
+- T/L 차이: L-IOS(LI-EVT-01-P)는 1-2 Status Toggle(상태 변경)과 3 Notes 입력이 있음. T-IOS는 Status 값만 노출하고 Notes는 읽기 전용
 - 호출하는 화면: [TI-EVT-P] Event History 목록 (5 [List] 버튼)
 - 호출되는 곳: [TI-EVT-P] Event History 목록에서 Event 클릭, [TI-EVT-02-P] Event Message의 [View Details]
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
@@ -74,15 +74,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 **3  Notes**
 - 정의
-  - 선택한 Event의 조치 기록(Resolution Notes)을 보여 주는 읽기 전용 영역
+  - 선택한 Event의 조치 기록(<span style="color:red">Notes</span>)을 보여 주는 읽기 전용 영역
 - 노출 항목
-  - 작성된 Resolution Notes가 있을 경우, 그 내용 노출
+  - 작성된 <span style="color:red">Notes</span>가 있을 경우, 그 내용 노출
   - 없을 경우, 빈 칸 노출
 - 정책 참고 : POL-EVT-002
 
 **4  Updated Date/Time, Updated by**
 - 정의
-  - Event의 Status 값이나 Resolution Notes가 변경/작성될 경우, 변경 시점과 변경 사용자의 정보를 노출하는 영역
+  - Event의 Status 값이나 <span style="color:red">Notes</span>가 변경/작성될 경우, 변경 시점과 변경 사용자의 정보를 노출하는 영역
 - 노출 항목
   - Updated Date/Time : 정보가 변경된 일시 / 표기 : YYYY-MM-DD hh:mm
   - Updated by : 정보를 변경한 사용자의 로그인 ID
@@ -116,7 +116,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | - | 제목 | Event History | 기존 원본 `3543:47431` |
 | 1 | Event Info 표 | 기존 원본 그대로 (Event ID 235123 · Type Instrument · Occurred Date/Time 2025-09-29 15:57 · Code F180T001 · Level Error · Status Open · Description Pick Up Fail · Effect 2줄 · Recommended Action) | 기존 원본 `3543:47436` |
 | 2 | Module · Unit · Process | Flexible Extraction · STARlet · Nucleic Acid Extraction | 기존 원본 `3543:47488`, 반영 대기 TI-EVT-01-P-R01 (`glossary/modules.csv` · `module-units.csv`), Q4 답 (Module 1대면 번호 표기 안 함) |
-| 3 | Resolution Notes | (빈 칸) | 기존 원본 `3543:47506` |
+| 3 | Notes | (빈 칸) | 기존 원본 `3543:47506` |
 | 4 | Updated Date/Time · Updated by | 2026-09-29 16:01 · ID123423 | 기존 원본 `3543:47483` |
 | 5 | 버튼 | List | 기존 원본 `3543:47519` |
 
@@ -146,7 +146,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | STARlet | 화면 2 | LID-EVT-059 |
 | Nucleic Acid Extraction | 화면 2 | LID-SPT-025 |
 | Notes | 화면 3 | LID-EVT-033 |
-| Resolution Notes | 화면 3 | LID-EVT-047 |
 | Updated Date/Time. {date} | 화면 4 (date = 2026-09-29 16:01) | LID-EVT-027 |
 | Updated by. {id} | 화면 4 (id = ID123423) | LID-EVT-028 |
 | List | 화면 5 | LID-EVT-036 |

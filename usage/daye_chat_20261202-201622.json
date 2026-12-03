@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261202-201622",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T20:16:22+09:00",
+  "from": "2026-12-02T19:30:22+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "「.history/guides/작업규칙_CURECA-3단계-다시쓰기/_인계.md 읽고, 6절 기억은 네 메모리에 옮긴 다음, 4절 남은 일 1번…",
+  "turns": 12,
+  "models": {
+    "claude-opus-5-5": 122
+  },
+  "calls": 122,
+  "input": 270,
+  "cacheWrite": 287180,
+  "cacheRead": 26624129,
+  "output": 113941,
+  "total": 27025520,
+  "usd": 9.9022
+}

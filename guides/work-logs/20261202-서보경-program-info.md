@@ -1,5 +1,5 @@
-맞음 (기계 검사, 2026-12-02) |맞음 (기계 검사, 2026-12-02) |맞음 (기계 검사, 2026-12-02) |맞음 (기계 검사, 2026-12-02) |---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+---
+status: 끝남              # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Information · Program Info
 cids: [TI-INF, LI-INF, TI-INF-01-P, LI-INF-01-P, TI-INF-02-P, LI-INF-02-P]
@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4710-30361 (작업방 `Program Info_tobe(작업중)` 페이지)
 test: false
 basis_start: 2026-12-02 11:11 · history 4e0011637
-basis:
+basis: 2026-12-02 19:47 · history ce813e50c
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-02 19:20
+  policy: CURECA 정책서 @2026-12-02 10:53
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-12-02 19:46
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 19:42
 started: 2026-12-02
 ---
 # 작업 기록: Program Info 메뉴를 asis에서 tobe로 옮겨 다시 그림 (케이스 3)
@@ -26,10 +26,12 @@ started: 2026-12-02
 | 1. 시작 · 요건 정의 | 2026-12-02 | 요청자 확인 (2026-12-02) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-02 | 물을 것 없음 | 정책 수정 범위 없음 · 영향 화면 없음 |
 | 3. 화면 설계 | 2026-12-02 | 기계 검사 통과 (2026-12-02) | 섹션 6개 (T · L), 화면 MD 6개, 질문 대기 1 · 변경 확인 4 남음 |
-| 4. 수정 · 확인 | | | |
-| 5. 완료 | | | |
+| 4. 수정 · 확인 | 2026-12-02 | 통과 (2026-12-02) | UI 확정 해당 없음 (요건 1 UI 작업 줄 대상 아님 - 요청자 확인 8, 케이스 3), UX 확정 (2026-12-02) · 내부 검토 반영 (요청자 서보경이 R008 Q1 「밑에거(Q3 · Q4 · Q5) 다하고 확정」, 고객 검토 없음), 기계 검사 한 번 더 통과 (2026-12-02, TI-INF · LI-INF - 검토 질의 2 · C15 뒤), 재설계 후 변경 내역 메모 4개 (TI-INF 4856:3884 · LI-INF 4856:3886 · TI-INF-02-P 4856:3888 · LI-INF-02-P 4856:3890) |
+| 5. 완료 | 2026-12-02 | 통과 (2026-12-02) | 반영 |
 
-이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록(Q1 · C2 · C4 · C8 · C9)과 요청자 확인 6을 보여 줌(R008), 답 받으면 절차 1 순서 3 반영부터 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 공통 · 절차 1 / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인" · "설계" 컴포넌트 없이 그린 요소)
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-02)
+
+(4단계 때 줄) 4단계 · 절차 1 사용자 확인 목록 반영함 · 기계 검사 통과, 그 뒤 검토 질의 2로 TI-INF · LI-INF #2 버전을 V1.01.005로 되돌림(C13 되돌림), 요청자 확인 8 UI 작업 줄 = 대상 아님 받음, 요청자 확인 7 · 9 · 10 · 11(UX 확정 · Program Purpose 본문 3줄 · 기계 검사 한 번 더 · 제목 · 부제 마침표) → Q4 검토함 · Q5 DB 글자로(C15) 반영, 기계 검사 통과, UX 확정 기입 (2026-12-02), 업데이트 메모 4개, 절차 4 언어셋 대조함 - 요청자 확인 9(Program Purpose 본문: 언어셋 3줄 그대로 / 한 줄로 합침) 답 기다림(R008 Q3). 답 받으면 "언어셋" 절 본문 줄 · 화면 MD Language ID를 정하고, UI 작업 대상 아님이라 UI 확정 해당 없음으로 절차 6(마침 점검)부터 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 4 순서 5 · 절차 6 · 마침 점검 / 작업 기록 "요청자 확인" · "언어셋")
 
 ## 요청
 
@@ -43,7 +45,7 @@ started: 2026-12-02
 - 요청 상태: 최초
 - 경로 분기 기준 (근거) · 읽는 강도: 8 옮겨 다시 그림 (케이스 3) · 케이스 3 (다시 그리기)
 - 지나가는 단계: 1 → 2 → 3 → 4 → 5
-- UI 작업: 대상 아님 (케이스 3 기본값, 4단계 UX 확정 때 다시 정함)
+- UI 작업: 대상 아님 (2026-12-02 UX 확정 때 요청자 서보경 확인, 요청자 확인 8 - 화면 표기 글자는 바뀜: 화면 제목 · Installation Information · Data Reset · Program Purpose 제목 · 부제 마침표)
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
@@ -211,7 +213,7 @@ started: 2026-12-02
 - Program Purpose 부제 `From managing instruments to operating a laboratory that runs itself`: 마침표 없는 부제라 타이틀처럼 보고 공통 글자 규칙으로 고치지 않음(규칙에 없어 판단, Common UX 4장 "타이틀로 볼지 애매한 글자는 작업자가 판단")
 - Release Notes 버전별 내용 · Installation Information 값(V1.01.005 · English · Y)은 예시 데이터라 화면 표기 글자 표에 넣지 않음
 - 0 블록 제목은 원문 `메뉴 정의` 대신 틀 모양 `○○ 화면` · `○○ Popup`으로, 버튼 블록 제목은 `[버튼 이름] 버튼` 모양으로 씀(모양만 바꿈)
-- (3단계 그리기) 화면 제목 `Information`은 그대로 둠: TI-INF-R02 변경 후가 「화면 정보 Title · 0 메뉴 정의」만이라 화면 글자는 바꾸지 않음. 화면 MD "화면 표기 글자" 표에 빠져 있던 `Information` (화면 제목) 줄을 더함 (TI-INF · LI-INF)
+- (3단계 그리기) ~~화면 제목 `Information`은 그대로 둠~~ 바뀜 (12-02, 서보경, 검토 질의 1: 화면 제목도 바뀐 메뉴 이름으로 → `Program Info`, C14): TI-INF-R02 변경 후가 「화면 정보 Title · 0 메뉴 정의」만이라 화면 글자는 바꾸지 않음. 화면 MD "화면 표기 글자" 표에 빠져 있던 `Information` (화면 제목) 줄을 더함 (TI-INF · LI-INF)
 - (3단계 그리기) #3 · #4는 원본에서 글자 한 줄(`Release Notes   Installation information`)이던 것을 Common UX Text Button Underline M 두 개로 그림(COMM-5-c Type 2 가르는 법: 누르면 Popup으로 감 → Underline, 원본 글자 15 → 가까운 M 16). [OK]는 Square Filled L (공통 3-9, 원본 XL)
 - (3단계 그리기) 번호 표시 자리: 원본 자리에서 글자 영역을 덮는 #2 · #3 · #4 · #5(TI-INF · LI-INF), Popup #2(스크롤) · X 번호는 마침 점검 22대로 가리키는 요소 옆을 벗어나지 않게 글자 밖으로 옮김. TI-INF-02-P · LI-INF-02-P #3 C9 라벨은 네 방향 모두 5px 안에서 글자를 가려 규칙대로 오른쪽에 둠
 - (3단계 그리기) 원본에서 따온 글 상자(Popup 제목 · 항목명)가 칸보다 커서 공통 3-10대로 글 상자만 칸에 맞춤(보이는 글자 그대로)
@@ -222,30 +224,58 @@ started: 2026-12-02
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | 버전 표기 형식 (기존 화면 예시 `V1.01.005`뿐, 자리 규칙 정의 없음 - 기존 화면대로 그림) | TI-INF · LI-INF #2 (뒤 단계용 확인 항목 2) | | O | |
+| Q1 | 버전 표기 형식 (기존 화면 예시 `V1.01.005`뿐, 자리 규칙 정의 없음 - 기존 화면대로 그림) | TI-INF · LI-INF #2 (뒤 단계용 확인 항목 2) | | O | 2026-12-02 · 요청자 답 「버전 2.0.00으로」 → 화면 버전 V2.0.00, 디스크립션 표기 예 더함 (→ C13) → 요청자가 다시 「우리 Ver이 아니라 화면 표기, V1.01.005로」 (검토 질의 2) → 기존 화면대로 V1.01.005, 표기 예 줄 지움 (C13 되돌림) |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | TI-INF 화면 이름 "Information" | Program Info (화면 정보 화면 · 0 블록 제목, Popup 0 진입 방법 "Program Info 내") | | TI-INF #0 · 화면 정보, TI-INF-01-P · TI-INF-02-P #0 | TI-INF-R02 (요청자 확인 2, R008 Q7) | - (LI-INF는 C2) | - | 맞음 (기계 검사, 2026-12-02) |
-| C2 | LI-INF 화면 이름 "Information" | Program Info (IA 화면 이름, TI-INF와 같게) | | LI-INF #0 · 화면 정보, LI-INF-01-P · LI-INF-02-P #0 | `ia/ia-screens.csv` LI-INF "Program Info", R008 Q7 답 (TI-INF-R02) - LI-INF 반영 대기 항목은 없어 3단계에서 맞춤 | - (L만) | - | |
+| C2 | LI-INF 화면 이름 "Information" | Program Info (IA 화면 이름, TI-INF와 같게) | | LI-INF #0 · 화면 정보, LI-INF-01-P · LI-INF-02-P #0 | `ia/ia-screens.csv` LI-INF "Program Info", R008 Q7 답 (TI-INF-R02) - LI-INF 반영 대기 항목은 없어 3단계에서 맞춤 | - (L만) | - | 맞음 (2026-12-02) |
 | C3 | 패널 화면 정보: TI-INF 경로 "Information > Program", LI-INF CID "LI-STN-02" · 경로 "Information", TI-INF-01-P · LI-INF-01-P 경로 "Information > Installation information Popup", LI-INF-02-P CID "LI-INF-01-P" | TI-INF · LI-INF 경로 Information > Program Info, LI-INF CID LI-INF (Ver 1.0 그대로), TI-INF-01-P · LI-INF-01-P 경로 Information > Program Info > Release Notes, LI-INF-02-P CID LI-INF-02-P | | 화면 정보 (TI-INF · LI-INF · TI-INF-01-P · LI-INF-01-P · LI-INF-02-P) | LI-INF-R01 · TI-INF-01-P-R01 · LI-INF-01-P-R01 · LI-INF-02-P-R01, 뒤 단계용 확인 항목 3 | O | - | 맞음 (기계 검사, 2026-12-02) |
-| C4 | Installation information Popup 경로 "Information > Installation information Popup" | Information > Program Info > Installation Information (IA 경로) | | TI-INF-02-P · LI-INF-02-P 화면 정보 | `ia/ia-screens.csv` (3단계에서 찾음, 반영 대기 항목 없음) | O | - | |
+| C4 | Installation information Popup 경로 "Information > Installation information Popup" | Information > Program Info > Installation Information (IA 경로) | | TI-INF-02-P · LI-INF-02-P 화면 정보 | `ia/ia-screens.csv` (3단계에서 찾음, 반영 대기 항목 없음) | O | - | 맞음 (2026-12-02) |
 | C5 | 0 정의 "Cureca 프로그램", 진입 방법 "LNB의 ‘Information’" | CURECA 프로그램, LNB의 Information > Program Info를 통해 진입 | | TI-INF · LI-INF #0 | TI-INF-R01 · R03, LI-INF-R02 · R03 | O | - | 맞음 (기계 검사, 2026-12-02) |
 | C6 | [X] · [OK] 버튼 번호 · 동작 없음 | [X] · [OK] 버튼 번호 더함, 동작: 클릭 시 Popup 닫힘 | | TI-INF-01-P · LI-INF-01-P #3 · #4, TI-INF-02-P · LI-INF-02-P #5 · #6 | TI-INF-01-P-R03 · LI-INF-01-P-R02 · TI-INF-02-P-R01 · LI-INF-02-P-R02 | O | - | 맞음 (기계 검사, 2026-12-02) |
 | C7 | Release Notes 정렬 정의 없음 | 정렬 Default : 버전 최신순(내림차순) (기존 화면 목록 순서) | | TI-INF-01-P · LI-INF-01-P #1 | 기존 화면 (뒤 단계용 확인 항목 1) | O | - | 맞음 (기존 화면, 2026-12-02) |
-| C8 | Date/Time 값 "2026-04-05 11:22:33" (표기 정의 없음) | 표기 : YYYY-MM-DD hh:mm (값 2026-04-05 11:22) | | TI-INF-02-P · LI-INF-02-P #1 | COMM-4-a(1/4) 날짜 · 시간 `YYYY-MM-DD hh:mm` (UX가이드 4-a, 3단계에서 읽음) | O | O | |
-| C9 | Language 값 표기 정의 없음 | 표기 : 언어 이름 (Deutsch, English, Español, Français, Italiano, Português, 한국어), 정책 참고 POL-COM-004 | | TI-INF-02-P · LI-INF-02-P #3 | POL-COM-004 규칙 2, R008 Q9 (최초 설치 때 언어) | O | - | |
+| C8 | Date/Time 값 "2026-04-05 11:22:33" (표기 정의 없음) | 표기 : YYYY-MM-DD hh:mm (값 2026-04-05 11:22) | | TI-INF-02-P · LI-INF-02-P #1 | COMM-4-a(1/4) 날짜 · 시간 `YYYY-MM-DD hh:mm` (UX가이드 4-a, 3단계에서 읽음) | O | O | 맞음 (2026-12-02) |
+| C9 | Language 값 표기 정의 없음 | 표기 : 언어 이름 (Deutsch, English, Español, Français, Italiano, Português, 한국어), 정책 참고 POL-COM-004 | | TI-INF-02-P · LI-INF-02-P #3 | POL-COM-004 규칙 2, R008 Q9 (최초 설치 때 언어) | O | - | 맞음 (2026-12-02) |
 | C10 | Program Info 버튼 글자 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Installation information → Installation Information` | TI-INF · LI-INF #4 | Common UX 4장 공통 글자 규칙 | O | O | 맞음 (Common UX, 2026-12-02) |
 | C11 | Installation information Popup 제목 · 항목 글자 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Installation information → Installation Information` · `Data reset → Data Reset` | TI-INF-02-P · LI-INF-02-P 화면 제목 · #0 · #4 | Common UX 4장 공통 글자 규칙 | O | O | 맞음 (Common UX, 2026-12-02) |
 | C12 | 영역 · 요소 블록에 Common UX 참고 줄이 없음 | 공통 UX 참고 줄 더함 (COMM-5-c · COMM-5-m(1/4) · COMM-4-a(1/4)) | | 대상 6개 화면 | `flow/3-design.md` 공통 3-3 "공통 UX 참고" | O | - | 맞음 (Common UX, 2026-12-02) |
+| C13 | 버전 예시 `V1.01.005` (표기 형식 정의 없음) | 버전 `V2.0.00`, 디스크립션에 「표기 예 : V2.0.00」 더함 | | TI-INF · LI-INF #2 | Q1의 답 | O | O | 되돌림 (2026-12-02, 검토 질의 2 - 기존 V1.01.005, 표기 예 줄 지움) |
+| C14 | 화면 제목 `Information` | 화면 제목 `Program Info` (바뀐 메뉴 이름) | `Information → Program Info` | TI-INF · LI-INF 화면 제목 (번호 없음) | 검토 질의 1 | O | O | 맞음 (2026-12-02) |
+| C15 | Program Purpose 제목 · 부제 끝에 마침표 없음 | 끝에 마침표 더함 (언어셋 DB 글자대로) | `Re-Architecting High-Multiplex Laboratories → Re-Architecting High-Multiplex Laboratories.` · `From managing instruments to operating a laboratory that runs itself → From managing instruments to operating a laboratory that runs itself.` | TI-INF · LI-INF #5 | 요청자 확인 11의 답 (R008 Q5 DB 글자로) | O | O | 맞음 (2026-12-02) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
 
+| 번호 | 받은 날 | 출처 (요청자 · 고객 UX 검토 · 고객 UI 검토) | 질의 | 관련된 곳 (CID · 디스크립션 번호) | 처리 | 처리한 날 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-02 | 요청자 (R008) | 화면 제목 `Information`(화면 왼쪽 위 메뉴 제목)도 바뀐 메뉴 이름으로 | TI-INF · LI-INF 화면 제목 | 고침 (C14) | 2026-12-02 |
+| 2 | 2026-12-02 | 요청자 (R008) | 버전은 우리 Ver이 아니라 화면 표기이니 V1.01.005로 다시 | TI-INF · LI-INF #2 | 고침 (C13 되돌림 - 화면 V1.01.005, 디스크립션 표기 예 줄 지움) | 2026-12-02 |
+
 ## 언어셋
 <!-- 4단계 절차 4번. 틀은 flow/4-revise-verify.md "언어셋 틀" -->
+
+절차 4 (2026-12-02, UX 확정 뒤). 6개 화면 MD "화면 표기 글자" 표를 공통 글자 규칙으로 훑고 언어셋 DB와 대조함. 바뀌지 않은 글자(Release Notes · OK · Date/Time · Version · Language)는 ID만 채움. TI-INF-02-P · LI-INF-02-P 표에 빠져 있던 Data Reset 값 Y · N을 더하고 ID를 채움(LID-INF-010 · 011, 언어셋 DB에 이 CID가 있음).
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-INF · LI-INF 화면 제목 (C14, 기존 Information은 공통 LID-COM-MEN-033에만 있음) | | Program Info | O | 없음 (5단계에서 LID-INF-049로 넣음) |
+| 변경 | TI-INF · LI-INF 화면 4, TI-INF-02-P · LI-INF-02-P 화면 제목 (C10 · C11) | LID-INF-002 | Installation information → Installation Information (표기 규칙) | O | 있음 (LID-INF-002, 표기 규칙) |
+| 변경 | TI-INF-02-P · LI-INF-02-P 화면 4 (C11) | LID-INF-009 | Data reset → Data Reset (표기 규칙) | O | 있음 (LID-INF-009, 표기 규칙) |
+| 신규 | TI-INF · LI-INF 화면 5 제목 (C15, 마침표 없던 글자는 언어셋에 없음) | LID-INF-003 | Re-Architecting High-Multiplex Laboratories. | O | 있음 |
+| 신규 | TI-INF · LI-INF 화면 5 부제 (C15) | LID-INF-004 | From managing instruments to operating a laboratory that runs itself. | O | 있음 |
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Program Info | title | Programminfo | Informações do programa | Información del programa | Informazioni sul programma | Informations sur le programme | AI 번역 | FR |
+
+- 화면 5 본문은 바뀌지 않음(화면 글 = LID-INF-005 · 006 · 007 세 줄을 띄어쓰기 하나로 이은 글과 같음) - 요청자 확인 9 답(3줄 그대로)대로 화면 MD 표에 세 줄로 나눠 적고 ID만 채움(TI-INF · LI-INF), Figma 화면은 한 덩어리 그대로라 이 절에 옮기지 않음
+- 공통 글자 규칙으로 언어셋 2줄의 표기를 화면에 맞춤: LID-INF-002 · LID-INF-009 (5단계에서 고침)
+- UI팀에 넘길 것: 만들지 않음 - UI 작업 줄 `대상 아님` (요청자 확인 8)
 
 ## 요청자 확인
 
@@ -256,14 +286,32 @@ started: 2026-12-02
 | 3 | 2026-12-02 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께, R008 Q10) | 요건 1 | | 고칠 곳 있음 - 고칠 곳은 적지 않음 (→ 5번 줄로 다시 물음) (2026-12-02) |
 | 4 | 2026-12-02 | 1단계 · 절차 5 (질문 6 다시, R008 Q6) | Installation information #4 Data reset(「최초 설치 시, 데이터 초기화 여부에 Y/N 선택한 정보 표기」)의 기준 시점: 최초 설치 / 최신 설치 · 업데이트 / 이번엔 안 함 - 항목 설명을 붙여 다시 물음 | TI-INF-02-P-R03, TI-INF-02-P · LI-INF-02-P #4 | | 1 · 2 일시 · 버전은 최신 설치 버전 기준, 4 Data reset은 최초 설치 때 선택한 내역 → 지금 디스크립션 그대로, TI-INF-02-P-R03 제외 (2026-12-02) |
 | 5 | 2026-12-02 | 1단계 · 절차 5 (질문 7 다시, R008 Q10) | 「고칠 곳 있음」의 고칠 곳이 Q6뿐인지, 다른 곳이 있는지 | 요건 1 | | Q6만 → 요건 목록 · 흐름 그대로 진행 (2026-12-02) |
-| 6 | 2026-12-02 | 3단계 · 예외 | Common UX `Navigation/LNB` `System=L-IOS, 열린 메뉴=Information` 변형에 IA(L-IOS Information 아래 Program Info만)에 없는 하위 메뉴 `Sub menu`가 있음 - 변형을 고칠지(공통 3-2 LNB: 화면에서 고치지 않고 Common UX 변형을 고침, 작업 페이지 밖이라 Claude는 못 고침) | LI-INF LNB | 화면에서 Program Info만 Selected = On, Sub menu는 Off로 둠 | |
+| 6 | 2026-12-02 | 3단계 · 예외 | Common UX `Navigation/LNB` `System=L-IOS, 열린 메뉴=Information` 변형에 IA(L-IOS Information 아래 Program Info만)에 없는 하위 메뉴 `Sub menu`가 있음 - 변형을 고칠지(공통 3-2 LNB: 화면에서 고치지 않고 Common UX 변형을 고침, 작업 페이지 밖이라 Claude는 못 고침) | LI-INF LNB | 화면에서 Program Info만 Selected = On, Sub menu는 Off로 둠 | 지금대로 둠 - Common UX 변형은 고치지 않고, 화면은 Program Info만 Selected = On · Sub menu Off 그대로 (R008 Q11, 2026-12-02) |
+| 7 | 2026-12-02 | 4단계 · 절차 3 (UX 확정, R008 Q1) | 사용자 확인 목록과 질의가 모두 풀렸으니 최종으로 UX 확정을 할지 (기계 검사 한 번 더는 절차 1 기계 검사 뒤 고친 화면이 없어 묻지 않음) | 요건 1 · 6개 화면 | | 답 없음 - 검토 질의 2로 화면을 고쳐 다시 물음 → 「밑에거 다하고 확정」 - Q4 · Q5 반영 뒤 UX 확정 (R008 Q1, 2026-12-02) |
+| 8 | 2026-12-02 | 4단계 · 절차 3 순서 3 (UI 작업 줄, R008 Q2) | 요건 1 UI 작업 줄: 대상 (추천 - 화면 표기 글자 바뀜: 화면 제목 Information → Program Info, Installation information → Installation Information, Data reset → Data Reset) / 대상 아님. Ver은 케이스 3이라 묻지 않음 | 요건 1 · TI-INF · LI-INF 화면 제목 · #4, TI-INF-02-P · LI-INF-02-P 제목 · #4 | | 대상 아님 (2026-12-02) - UX 확정 때 요건 목록 UI 작업 줄에 적음 |
+| 9 | 2026-12-02 | 4단계 · 예외 (절차 4 언어셋 대조를 미리 찾음, R008 Q3) | #5 Program Purpose 본문이 화면은 한 덩어리 글, 언어셋은 같은 글 3줄(LID-INF-005 · 006 · 007, 법인 검토 완료): 3줄로 나눔 (추천) / 한 줄로 합침 | TI-INF · LI-INF #5 · LID-INF-005 · 006 · 007 | 화면 MD 화면 표기 글자 표에 한 줄 그대로, Language ID 비움 | 「어떤 단어인지 확인해 줘」 → 화면 글과 언어셋 3줄을 나란히 두고 다시 물음 → 「화면은 하나로」 → 3줄 그대로 (화면은 한 덩어리 그대로, 화면 MD 화면 표기 글자 표만 LID-INF-005 · 006 · 007 세 줄로 나눠 ID를 채움 - 요청자가 「화면 표기 문구에 3줄로 나눠 표기하는 뜻인지」 되물어 그 뜻이 맞다고 note에 답함) (R008 Q3, 2026-12-02) |
+| 10 | 2026-12-02 | 4단계 · 절차 3 순서 2 (기계 검사 한 번 더, R008 Q4) | UX 확정이면 기계 검사를 한 번 더 할지 - 절차 1 기계 검사 뒤 TI-INF · LI-INF #2를 고침(검토 질의 2) | TI-INF · LI-INF | | 검토함 → TI-INF · LI-INF 기계 검사 통과 (3 · 6 · 11 · 19 · 20 · 22, 2026-12-02) |
+| 11 | 2026-12-02 | 4단계 · 예외 (절차 4 언어셋 대조를 미리 찾음, R008 Q5) | #5 Program Purpose 제목 · 부제가 화면은 마침표 없음, 언어셋은 마침표 있음(LID-INF-003 · 004, 법인 검토 완료). 공통 글자 규칙에 이 종류의 마침표 규칙 없음 | TI-INF · LI-INF #5 · LID-INF-003 · 004 | 화면 그대로(마침표 없음), Language ID 비움 | DB 글자로 - 화면 제목 · 부제 끝에 마침표 더함 (→ C15, R008 Q5, 2026-12-02) |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
 
+## 5단계 정보 업데이트 (2026-12-02)
+
+| 순서 | 넣은 것 |
+| --- | --- |
+| 1 IA | `ia/ia-screens.csv` T · L Lv.3 Release Note → Release Notes, Installation information → Installation Information (`ia/change-requests.md` 19 · 20, 반영 2026-12-02) |
+| 2 반영 대기 | 작업 중 15개 → 반영 완료 (2026-12-02), `pending/closed.md`로 옮김. 이번엔 안 함 TI-INF-R05 · LI-INF-R04는 `대기` 그대로 |
+| 3 User Type · L-IOS Client Mode | 해당 없음 (권한 · 모드 표 Information > Program Info 값이 화면 MD 머리말과 같음) |
+| 4 정책 | 해당 없음 (이 작업의 논의 대상 없음) |
+| 5 언어셋 | 신규 LID-INF-049 Program Info (AI 번역) · 변경 (표기 규칙) LID-INF-002 Installation Information · LID-INF-009 Data Reset, `db/history.md` 3줄. 화면 MD Language ID 채움 (TI-INF · LI-INF · TI-INF-02-P · LI-INF-02-P) |
+| 7 화면 변경 이력 | `screen-history.md` 3줄 (TI-INF · LI-INF / TI-INF-01-P · LI-INF-01-P / TI-INF-02-P · LI-INF-02-P) |
+| 8 Alert · Confirm 페이지 | 해당 없음 (고친 카탈로그 줄 없음) |
+| 9 모아 둔 질문 | 없음 |
+
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: 없음 (영향 화면 없음, 언어셋 표기 규칙 줄 LID-INF-002 · 009를 쓰는 화면이 모두 이 작업 화면)
+- 고친 카탈로그 줄: 없음

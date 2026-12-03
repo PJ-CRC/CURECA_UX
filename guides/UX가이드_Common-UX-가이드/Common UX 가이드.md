@@ -745,7 +745,7 @@ Common UX 페이지의 **P-Components (PC)**(`1801:15821`, 「CURECA Common UX P
 | Read Only | 값 확인만, 변경 불가 |
 | Disabled | 선택 불가 |
 
-- 크기(높이): L 48px · M 38px. 라벨은 필드 왼쪽(Default), 필요 시 위.
+- 크기 · 라벨 위치는 Box Input(5-t)과 같다.
 
 **Type 1 · Basic Dropdown** — 옵션 하나를 고른다. 목록은 5개 높이까지, 넘치면 스크롤. 값이 필드보다 길면 말줄임(…).
 
@@ -959,7 +959,7 @@ Import · Export 기능을 고르면 뜨는 위치 선택 팝업을 정의한다
 *COMM-5-p · Search Bar*
 
 - Text Field · Dropdown · Check Box 등 조회 조건과 함께 쓴다. 조건이 3개 이상이면 Reset 버튼을 둔다. 각 조건의 입력 규칙 · Default는 화면별로 정의한다.
-- Reset · Search 버튼은 Square(COMM-5-c) **Size=M(높이 40px)**으로 그린다(Reset = Gray, Search = Filled). 같은 줄의 조회 조건(Text Field · Dropdown)과 높이를 맞추기 위함이며, 원본 화면의 버튼 크기와 달라도 이 크기를 쓴다.
+- Reset · Search 버튼은 Square(COMM-5-c)로 그리고(Reset = Gray, Search = Filled), Size는 COMM-5-c Square Button의 고르는 법을 따른다.
 
 | 번호 | 영역 | 동작 |
 |---|---|---|
@@ -1032,7 +1032,7 @@ Import · Export 기능을 고르면 뜨는 위치 선택 팝업을 정의한다
 
 **Type 1 · Box Input**
 
-- 필드 크기는 입력할 데이터 길이에 맞게. 필요 시 글자 수 제한(byte) 표기, Max · 오류 메시지는 SB 정의. 검증이 필요한 필드는 검증 뒤 다시 선택하면 입력값을 초기화할 수 있다(화면별 SB). 크기 L 48 · M 38. 라벨은 왼쪽(Default), 필요 시 위.
+- 필드 크기는 입력할 데이터 길이에 맞게. 필요 시 글자 수 제한(byte) 표기, Max · 오류 메시지는 SB 정의. 검증이 필요한 필드는 검증 뒤 다시 선택하면 입력값을 초기화할 수 있다(화면별 SB). 크기 L 48 · M 38(M을 씀). 라벨은 왼쪽(Default), Popup 안에서 입력란을 위아래로 쌓은 폼만 위(검색 영역의 조회 조건은 왼쪽).
 
 | 상태 | 설명 |
 |---|---|

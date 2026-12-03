@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261202-214559",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T21:45:59+09:00",
+  "from": "2026-12-02T21:10:04+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "JKSB-R012 이거 3단계 작업 이어서 해줘",
+  "turns": 3,
+  "models": {
+    "claude-opus-5-5": 91
+  },
+  "calls": 91,
+  "input": 188,
+  "cacheWrite": 405652,
+  "cacheRead": 28818783,
+  "output": 131836,
+  "total": 29356459,
+  "usd": 11.6464
+}

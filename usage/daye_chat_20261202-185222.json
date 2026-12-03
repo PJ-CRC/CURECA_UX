@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261202-185222",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T18:52:22+09:00",
+  "from": "2026-12-02T15:08:13+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "제안하는 순서대로 진행해보자",
+  "turns": 24,
+  "models": {
+    "claude-opus-5-5": 152
+  },
+  "calls": 152,
+  "input": 362,
+  "cacheWrite": 519100,
+  "cacheRead": 68235295,
+  "output": 242237,
+  "total": 68996994,
+  "usd": 22.646
+}

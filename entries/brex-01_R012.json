@@ -1,0 +1,80 @@
+{
+  "id": "brex-01_R012",
+  "kind": "request",
+  "team": "cureca",
+  "status": "보류",
+  "at": "2026-12-02T21:32:56+09:00",
+  "createdAt": "2026-12-02T20:06:04+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "R012",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Dashboard-all_tobe(작업중)",
+  "pageId": "4710:56350",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "dashboard(all) 메뉴 옮겨줘\n\n이전 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-39155&t=IZQQjTvEOD02fTit-1",
+  "note": "케이스 3 · 3단계 마침 · 4단계 절차 1 · 작업 기록 20261202-서보경-dashboard-all — Dashboard(All) 두 화면을 `Dashboard-all_tobe(작업중)`에 다시 그렸고 기계 검사를 통과했습니다. 아래 확인할 것에 답해 주세요.\n\n**[3단계에서 한 일]**\n- TI-ADS Dashboard(All): 화면 MD · 기획 프레임 · 케이스 프레임 `TI-ADS/Case` (Case 1 전체 화면 보기 - asis에 두신 이미지대로, 우측 하단 [X] Floating Button)\n- TI-ADS-P Edit Display Name Popup: 화면 MD · 기획 프레임 (Text Input · Square L 버튼은 Common UX로)\n- 메뉴 보드 · 차수 보드 · 시스템 구분 · 기획 진행 표시(asis 값 `검토 완료` 그대로) 자리 잡음\n- 용어 점검: 디스크립션의 「표시」(보여 준다는 뜻) 16곳을 표준어 「노출」로\n- 사용자 확인 목록: 질문 대기 4 · 변경 확인 5 (3단계에서 확인된 변경 12개는 아래 「반영한 항목」)\n\n**[질문 대기 — 답을 정해 주실 것]**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 추천 |\n| --- | --- | --- | --- | --- | --- |\n| Q1 | TI-ADS-P #2 [Cancel] | 이름을 고친 뒤 [Cancel]을 누를 때 다시 묻는 Confirm (카탈로그에 Popup용 Confirm 없음) | 묻지 않고 닫음 / Confirm 추가 | 묻지 않고 닫음: 지금 그린 대로 · Confirm 추가: 카탈로그에 새 Confirm 줄을 만들어 [Cancel] 동작 줄에 코드 | **묻지 않고 닫음** |\n| Q2 | TI-ADS · TI-ADS-P #0 User Type | 권한 표에 Dashboard(All) 줄이 없음 - User Type | Service, Admin, User / 고객에게 물음 | Service, Admin, User: 지금 그린 대로 (5단계에서 권한 표에 줄 더함) · 고객에게 물음: 고객 UX 검토로 넘김 | **Service, Admin, User** |\n| Q3 | TI-ADS #0 장비 카드 순서 | 장비 카드 노출 순서 (기존 디스크립션 · 정책에 없음) | Index 오름차순 / 고객에게 물음 | Index 오름차순: 지금 그린 대로 (기존 화면 순서) · 고객에게 물음: 고객 UX 검토로 넘김 | **Index 오름차순** |\n| Q4 | TI-ADS #12 Error · Warning 개수 | 카드 머리 Error · Warning 개수가 무엇을 세는지 (기존 디스크립션에 번호 · 설명 없어 (12)를 새로 붙임) | 지금대로 / 고객에게 물음 | 지금대로: 「Error 개수 · Warning 개수 노출」만 둠 · 고객에게 물음: 세는 기준을 고객 UX 검토로 넘김 | **고객에게 물음** |\n| Q5 | TI-ADS · TI-ADS-P 디스크립션 (요청자 확인 6) | 「장비」(용어집 쓰지 않는 표현, 표준어 Instrument)를 바꿀지 - 완료된 TI-DAS도 「장비」를 씀 | 그대로 둠 / Instrument로 바꿈 | 그대로 둠: 지금대로 · Instrument로 바꿈: 「CURECA 장비」 등을 모두 바꿈 | **그대로 둠** |\n\n**[변경 확인 — 맞는지만 봐 주실 것]**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 근거 | 고를 것 |\n| --- | --- | --- | --- | --- | --- |\n| C10 | TI-ADS #11 · Case 1 | [X] 우측 상단, 전체 화면 모습 「하단 이미지 참조」(없음) | [X] 우측 하단 Floating Button, 전체 화면 모습 Case 1 | asis에 두신 이미지 · Common UX Floating Button | 맞음 / 되돌림 |\n| C14 | TI-ADS #4 [Enter] | 둥근 글자 버튼 | Square Button Outlined S | Common UX Button | 맞음 / 되돌림 |\n| C15 | TI-ADS #6 Test Status | Running 아이콘 + 글 | 상태 Text Label (Status/CURECA Running) | Common UX Label · 상태값 표 | 맞음 / 되돌림 |\n| C16 | TI-ADS-P #1 입력란 | 입력란 프레임, 글자 수 표시 오른쪽 | Text Input, 글자 수 표시 입력란 아래 | Common UX Text Field | 맞음 / 되돌림 |\n| C17 | TI-ADS #3 수정 아이콘 | 12×12 | Common UX 아이콘 원본 크기 | Common UX 아이콘 | 맞음 / 되돌림 |\n\n**[반영한 항목 — 3단계에서 확인됨, 이상한 줄만 짚어 주세요]**\n- C1 #0 끊긴 문장 → 2대 이상 설치 고객에게만 노출 · 최대 3대 장비 카드 / C2 CURECA(1) · CURECA #3 → CURECA (1) · CURECA (3) / C3 Not tested → Not Tested / C4 #9 상태값 4개 명시 / C5 #10 Enabled인 Module\n- C6 화면 이름 오타 / C7 this instruments → this instrument / C8 0 / 30 → 26 / 30 / C9 Display Name 규칙 / C11 #9 · #10 0이면 '-' / C12 번호 (12) 추가 / C13 공통 UX 참고 추가\n\n[확인 필요] Figma: `Dashboard-all_tobe(작업중)` 페이지 TI-ADS · TI-ADS/Case · TI-ADS-P. 답이 오면 4단계 절차 1 순서 3부터 고칩니다.\n규칙 점검: 3단계 「하지 않는 것」 · 마침 점검(1 ~ 22, 케이스 3의 14 ~ 16) 지킴. 화면 나눠 그리기 안 함 - 화면 2개\n작업 기준: basis 2026-12-02 20:08 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "4906:190",
+      "name": "TI-ADS"
+    },
+    {
+      "nodeId": "4908:692",
+      "name": "TI-ADS/Case"
+    },
+    {
+      "nodeId": "4910:692",
+      "name": "TI-ADS-P"
+    }
+  ],
+  "marks": [],
+  "ask": {
+    "q": "4단계 사용자 확인 목록: Q1 ~ Q5와 C10 · C14 ~ C17을 골라 주세요 (반영한 항목은 이상한 줄만)",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      }
+    ],
+    "free": true
+  },
+  "replies": [
+    {
+      "at": "2026-12-02T20:26:27+09:00",
+      "by": "서보경",
+      "q": "1단계 요건 목록 확인: Q1 ~ Q11을 골라 주세요 (반영 대기 항목 Q1 ~ Q9, asis 추출 Q10, 진행 Q11)",
+      "text": "Q1: 안대로 넣음\nQ2: 안대로 넣음\nQ3: 안대로 넣음\nQ4: 안대로 넣음\nQ5: 안대로 넣음\nQ6: 안대로 넣음\nQ7: 안대로 넣음\nQ8: 안대로 넣음\nQ9: 안대로 넣음"
+    },
+    {
+      "at": "2026-12-02T20:31:27+09:00",
+      "by": "서보경",
+      "q": "Q10 · Q11 답이 빠져 있어요. 골라 주세요 (Q10 asis 이미지 추출, Q11 2단계로 진행)",
+      "text": "이거 asis에 이미지 갖다 놓을께, 보면 내가 UI 확정 이후 이 내역을 UX에 반영안해서 생긴거라. 이렇게 닫기 버튼도 있다는것을 case에다가 이런 예시 하나 만들어서 넣어줘. 나머지는 그대로 진행"
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-02T20:09:53+09:00",
+      "text": "R012는 1단계까지 마치고 「보류」로 두었습니다. 요건 목록 확인 질문 11개(Q1 ~ Q11)에 대한 답을 기다리는 중이며, Figma는 아직 고치지 않았습니다.\n\n- **요청을 어떻게 봤나**: 「dashboard(all) 메뉴 옮겨줘」를 `Dashboard-all_asis` 페이지의 기존 화면을 `Dashboard-all_tobe(작업중)`에 새 규칙으로 다시 그리는 작업(케이스 3)으로 봤습니다. 같은 요청자의 앞선 「메뉴 옮겨줘」 요청(Test Status · Program Info)에서 이렇게 답한 기록이 있습니다. 작업 페이지는 지금 비어 있습니다.\n- **작업 기록**: `work-logs/20261202-서보경-dashboard-all.md`를 만들고 요청에 연결했습니다. 대상 화면은 Dashboard(All) (TI-ADS)와 Edit Display Name Popup (TI-ADS-P) 두 개이고, 둘 다 T-IOS 전용 화면이라 짝 화면은 없습니다. 진행 중인 다른 작업과 겹치지 않고, 같이 고칠 다른 메뉴 화면도 없습니다.\n- **새 파일**: 다시 그릴 화면의 빈 화면 MD 2개를 `screens/tobe/dashboard-all/`에 만들었습니다.\n- **묻는 것 (note와 ask에 올림)**:\n  - Q1 ~ Q9: 반영 대기 항목 9개를 항목마다 고르게 했습니다. 오타, 문법, 글자 수 표시, 장비 이름 형식, Not Tested, 상태값, Enabled에 더해 Claude가 안을 만든 2개(Display Name 규칙, 끊긴 #0 문장)입니다. 9개 모두 추천을 붙였습니다.\n  - Q10: TI-ADS #11 디스크립션이 「하단 이미지 참조」를 가리키는데, 미리 옮겨 둔 asis 화면 MD에 그 이미지 내용이 없습니다. Claude가 찾아 더할지 묻습니다.\n  - Q11: 이대로 진행할지(진행이면 2단계로 넘어감) 묻습니다.\n- **다음 차례**: 답이 오면 작업 기록의 `이어서 작업할 곳:` 줄대로 1단계 「답을 받은 뒤」부터 이어 갑니다. 반영 대기 목록 상태도 그때 고칩니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-02T20:27:19+09:00",
+      "text": "R012는 다시 「보류」로 두었습니다. Q10 · Q11 답이 빠져 있어서, 그 두 개만 다시 물었습니다.\n\n- **받은 답 반영**: Q1 ~ Q9는 모두 「안대로 넣음」이었습니다.\n  - `pending/open.md`에서 해당 반영 대기 항목 9개(TI-ADS-R01 ~ R05, TI-ADS-P-R01 ~ R04)를 `작업 중 (20261202-서보경-dashboard-all)`으로 바꿨습니다. 고른 안이 바뀔 글을 정한 항목은 「변경 후」에도 그 안을 넣었습니다.\n  - 작업 기록 `20261202-서보경-dashboard-all`에도 같은 9개의 결과와 질문 답을 적었습니다.\n- **다시 물은 것**: 답이 없는 질문은 작업규칙대로 추천값으로 정하지 않고, 빠진 Q10 · Q11만 다시 올렸습니다.\n  - Q10: TI-ADS #11이 가리키는 「하단 이미지」를 asis 화면 MD에 추출해 더할지\n  - Q11: 요건 목록대로 진행해 2단계로 넘어갈지\n- **다음 차례**: 답이 오면 Q10이 「추출해 더함」일 때 asis 페이지에서 그 이미지를 찾아 asis 화면 MD에 더합니다. 그다음 1단계 마침 점검을 하고 2단계로 넘어갑니다. 이 순서는 작업 기록의 `이어서 작업할 곳:` 줄에도 적어 두었습니다.\n\nFigma는 이번에도 고치지 않았습니다.",
+      "cut": false
+    }
+  ],
+  "work": "20261202-서보경-dashboard-all",
+  "handoff": null,
+  "uid": "JKSB-R012",
+  "case": "",
+  "takeover": null
+}

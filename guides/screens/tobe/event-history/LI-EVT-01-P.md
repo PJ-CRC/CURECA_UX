@@ -6,24 +6,24 @@ title: Event Detail
 path: Event History > Event Detail
 type: Popup
 version: 2.1.14
-date: 2026.10.30
+date: 2026.12.02
 author: 서보경
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin, User]
 policies: [POL-EVT-001, POL-EVT-002]
-basis: 2026-11-26 20:00 · history a15b3986
+basis: 2026-12-02 19:22 · history d26b6f284
 basis_versions:
-  rules: CURECA 작업규칙 @2026-11-26 14:30
-  policy: 정책서 @2026-11-25 21:21
-  glossary: 기준데이터 @2026-11-26 15:17
-  screens: 화면 정의서 @2026-11-26 03:39
-  common_ux: Common UX (common-ux/comm-index.md) @2026-11-25 16:08
+  rules: CURECA 작업규칙 @2026-12-02 19:20
+  policy: 정책서 @2026-12-02 10:53
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-12-02 19:15
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 19:18
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3706-1258
 ---
 # LI-EVT-01-P Event Detail
 
-- T/L 차이: L-IOS에만 1-2 Status Toggle(상태 변경)과 3 Resolution Notes 입력(Inline Editing)이 있음
+- T/L 차이: L-IOS에만 1-2 Status Toggle(상태 변경)과 3 Notes 입력(Inline Editing)이 있음
 - 호출하는 화면: [LI-EVT-P] Event History 목록 (5 [List] 버튼)
 - 호출되는 곳: [LI-EVT-P] Event History 목록에서 Event 클릭, [LI-EVT-02-P] Event Message의 [View Details]
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
@@ -88,7 +88,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 **3  Notes**
 - 정의
-  - 선택한 Event의 조치 기록(Resolution Notes)을 작성하는 영역
+  - 선택한 Event의 조치 기록(<span style="color:red">Notes</span>)을 작성하는 영역
 - 기능
   - 필수 입력 아님
   - 여러 줄 입력, 최대 300자
@@ -107,7 +107,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 **4  Updated Date/Time, Updated by**
 - 정의
-  - Event의 Status 값이나 Resolution Notes가 변경/작성될 경우, 변경 시점과 변경 사용자의 정보를 노출하는 영역
+  - Event의 Status 값이나 <span style="color:red">Notes</span>가 변경/작성될 경우, 변경 시점과 변경 사용자의 정보를 노출하는 영역
 - 노출 항목
   - Updated Date/Time : 정보가 변경된 일시 / 표기 : YYYY-MM-DD hh:mm
   - Updated by : 정보를 변경한 사용자의 로그인 ID
@@ -119,16 +119,16 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - 클릭 시, Event 목록으로 전환 : LI-EVT-P
   - 목록에서 진입한 경우, 이전에 조회하던 검색 조건과 페이지 유지
   - Event Message에서 진입한 경우, Default 검색 조건의 목록 1페이지 노출
-  - (3) Resolution Notes 입력 중 클릭 시, Confirm 노출 : Confirm_016
+  - (3) <span style="color:red">Notes</span> 입력 중 클릭 시, Confirm 노출 : Confirm_016
 
 **6  닫기**
 - 동작
   - 클릭 시, Event Popup 닫힘
-  - (3) Resolution Notes 입력 중 클릭 시, Confirm 노출 : Confirm_016
+  - (3) <span style="color:red">Notes</span> 입력 중 클릭 시, Confirm 노출 : Confirm_016
 
 ## 케이스
 
-### Case 1. Resolution Notes - Inline edit
+### Case 1. Notes - Inline edit
 
 - 디스크립션 번호 : 3
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
@@ -150,8 +150,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
-| 5 | Confirm | Confirm_016 | Resolution Notes 입력 중 [List] 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Event 목록으로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘 |
-| 6 | Confirm | Confirm_016 | Resolution Notes 입력 중 닫기 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Popup 닫힘 / Cancel 선택 시 → 해당 Confirm 닫힘 |
+| 5 | Confirm | Confirm_016 | Notes 입력 중 [List] 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Event 목록으로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘 |
+| 6 | Confirm | Confirm_016 | Notes 입력 중 닫기 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Popup 닫힘 / Cancel 선택 시 → 해당 Confirm 닫힘 |
 
 ## 화면 예시 글자
 
@@ -161,7 +161,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | 1 | Event Info 표 | 기존 원본 그대로 (Event ID 235123 · Type Instrument · Code F180T001 · Level Error · Description Pick Up Fail · Effect 2줄 · Recommended Action) / Occurred Date/Time `2025-09-29 15:57` | 기존 원본 `3543:46640`, COMM-4-a(1/4) 일시 표기 |
 | 1-2 | Status Toggle | Open | 기존 원본 `3543:46640` |
 | 2 | Module · Unit · Process | Flexible Extraction · STARlet · Nucleic Acid Extraction | 기존 원본, 반영 대기 LI-EVT-01-P-R04 (`glossary/modules.csv` · `module-units.csv`), Q4 답 (Module 1대면 번호 표기 안 함) |
-| 3 | Resolution Notes | Enter action details (placeholder) | 기존 원본, Placeholder는 마침표 없음 (UX가이드 4장 공통 글자 규칙) |
+| 3 | Notes | Enter action details (placeholder) | 기존 원본, Placeholder는 마침표 없음 (UX가이드 4장 공통 글자 규칙) |
 | 4 | Updated Date/Time · Updated by | 2026-09-29 16:01 · ID123423 | 기존 원본, COMM-4-a(1/4) 일시 표기 |
 | 5 | 버튼 | List | 기존 원본 |
 | Case 1-2 | 입력 칸 | 텍스트 입력 중 / 0/300 Characters | 기존 원본 `3543:46798` (100자 → 300자, POL-EVT-002) |
@@ -193,7 +193,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | STARlet | 화면 2 | LID-EVT-059 |
 | Nucleic Acid Extraction | 화면 2 | LID-SPT-025 |
 | Notes | 화면 3 · 케이스 Case 1 | LID-EVT-033 |
-| Resolution Notes | 케이스 Case 1 | LID-EVT-047 |
 | Enter action details | 화면 3 · 케이스 Case 1-1 | LID-EVT-034 |
 | Updated Date/Time. {date} | 화면 4 (date = 2026-09-29 16:01) | LID-EVT-027 |
 | Updated by. {id} | 화면 4 (id = ID123423) | LID-EVT-028 |

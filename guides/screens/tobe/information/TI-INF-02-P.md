@@ -11,8 +11,13 @@ author: 서보경
 client_mode: []
 user_type: [Service, Admin, User]
 policies: [POL-COM-004]
-basis:
+basis: 2026-12-02 19:47 · history ce813e50c
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-02 19:20
+  policy: CURECA 정책서 @2026-12-02 10:53
+  glossary: 기준데이터 @2026-11-30 19:08
+  screens: 화면 정의서 @2026-12-02 19:46
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 19:42
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4788-15866
 ---
@@ -80,9 +85,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=47
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Installation Information | 화면 제목 | |
-| Date/Time | 화면 1 | |
-| Version | 화면 2 | |
-| Language | 화면 3 | |
-| Data Reset | 화면 4 | |
-| OK | 화면 6 | |
+| Installation Information | 화면 제목 | LID-INF-002 |
+| Date/Time | 화면 1 | LID-IVT-040 |
+| Version | 화면 2 | LID-INF-008 |
+| Language | 화면 3 | LID-STN-170 |
+| Data Reset | 화면 4 | LID-INF-009 |
+| OK | 화면 6 | LID-RUN-011 |
+| Y | 화면 4 값 | LID-INF-010 |
+| N | 디스크립션 4 값 | LID-INF-011 |
