@@ -22,7 +22,7 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-280766
 > 기존 화면(작업방 `MS_Prepare Carrier(Load Samples into Trolley)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: MS Mode. Load Tray into Trolley (Sample) Step 3
-- 관련 정책: POL-MAT-003, POL-MAT-006
+- 관련 정책: POL-MAT-003, POL-MAT-006, POL-SMP-011
 - 호출하는 화면: LI-TSS-PSI-SAM-03-02 (새 Trolley 스캔), LI-TSS-PSI-SAM-03-01 (Add New), LI-TSS-PSI-SAM (Finish), MS_Toast_008, MS_Confirm_006, MS_Alert_001
 - 다른 프레임: 없음
 - 디스크립션이 가리키지 않는 섹션: `SAM-03 플로우 (Load Tray into Trolley)` ([365:278322](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-278322))
