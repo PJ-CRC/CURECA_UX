@@ -137,17 +137,17 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Protocol Setting | 화면 제목 | |
-| Pre-Treatment Protocol | 화면 1 | |
-| Extraction Protocol | 화면 1 | |
-| Protocol Name | 화면 2-1 · 4-1 | |
+| Protocol Setting | 화면 제목 | LID-STN-001 |
+| Pre-Treatment Protocol | 화면 1 | LID-STN-002 |
+| Extraction Protocol | 화면 1 | LID-STN-003 |
+| Protocol Name | 화면 2-1 · 4-1 | LID-STN-007 |
 | Enter protocol name | 화면 2-1 | |
-| Modified By | 화면 2-1 · 4-3 | |
-| Enter modified by | 화면 2-1 | |
-| Search | 화면 2-2 | |
-| Items | 화면 3 | |
-| Usage | 화면 4-2 | |
-| Modified Date/Time | 화면 4-4 | |
-| SG protocol | 화면 4-1 | |
-| Applied | 화면 4-2 | |
-| No results found. | 케이스 Case 1-1 | |
+| Modified By | 화면 2-1 · 4-3 | LID-STN-009 |
+| Enter modified by | 화면 2-1 | LID-STN-005 |
+| Search | 화면 2-2 | LID-STN-016 |
+| Items | 화면 3 | LID-STN-006 |
+| Usage | 화면 4-2 | LID-STN-008 |
+| Modified Date/Time | 화면 4-4 | LID-STN-010 |
+| SG protocol | 화면 4-1 | LID-STN-013 |
+| Applied | 화면 4-2 | LID-STN-014 |
+| No results found. | 케이스 Case 1-1 | LID-STN-015 |

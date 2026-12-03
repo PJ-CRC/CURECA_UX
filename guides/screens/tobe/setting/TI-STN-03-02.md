@@ -165,21 +165,21 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Protocol Setting | 화면 제목 | |
-| Pre-Treatment Protocol | 화면 1 | |
-| Extraction Protocol | 화면 1 | |
-| Protocol Name | 화면 2-1 · 5-1 | |
+| Protocol Setting | 화면 제목 | LID-STN-001 |
+| Pre-Treatment Protocol | 화면 1 | LID-STN-002 |
+| Extraction Protocol | 화면 1 | LID-STN-003 |
+| Protocol Name | 화면 2-1 · 5-1 | LID-STN-007 |
 | Enter protocol name | 화면 2-1 | |
-| Modified By | 화면 2-1 · 5-3 | |
-| Enter modified by | 화면 2-1 | |
-| Reset | 화면 2-2 | |
-| Search | 화면 2-3 | |
-| Items | 화면 3 | |
-| {n} items | 화면 3-1 (n = 10 · 30 · 50 · 100) | |
-| Edit | 화면 4 | |
-| Usage | 화면 5-2 | |
-| Modified Date/Time | 화면 5-4 | |
-| Copy | 화면 5-5 | |
-| SG protocol | 화면 5-1 | |
-| Applied | 화면 5-2 | |
-| No results found. | 케이스 Case 1-1 | |
+| Modified By | 화면 2-1 · 5-3 | LID-STN-009 |
+| Enter modified by | 화면 2-1 | LID-STN-005 |
+| Reset | 화면 2-2 | LID-EVT-022 |
+| Search | 화면 2-3 | LID-STN-016 |
+| Items | 화면 3 | LID-STN-006 |
+| {n} items | 화면 3-1 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
+| Edit | 화면 4 | LID-STN-017 |
+| Usage | 화면 5-2 | LID-STN-008 |
+| Modified Date/Time | 화면 5-4 | LID-STN-010 |
+| Copy | 화면 5-5 | LID-STN-011 |
+| SG protocol | 화면 5-1 | LID-STN-013 |
+| Applied | 화면 5-2 | LID-STN-014 |
+| No results found. | 케이스 Case 1-1 | LID-STN-015 |
