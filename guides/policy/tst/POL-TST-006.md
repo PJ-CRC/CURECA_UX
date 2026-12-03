@@ -30,8 +30,10 @@ replaced_by:
 4. 새 Protocol은 기존 Protocol을 [Copy]해서 만들며, 복사본은 원본 바로 아래에 생김.
 5. Protocol Name은 공백 포함 최대 50자이며 \ / : * ? " < > | 를 쓸 수 없음.
 6. 종류마다 [Apply]한 Protocol 하나가 사용 중(Applied)이 됨. 다른 Protocol을 Apply하면 기존 Applied는 해제됨.
-7. Extraction Protocol은 최소 1개, 최대 25개임.
+7. Extraction Protocol은 최소 1개, 최대 25개임. Pre-Treatment Protocol은 최대 개수를 두지 않음.
 8. 고친 내용은 [Save](Confirm_010)로 저장하고, 저장하지 않고 [Cancel]하면 Confirm_012로 확인함.
+9. 사용 중(Applied)인 Protocol은 삭제할 수 없음. 다른 Protocol을 Apply한 뒤 지움. Modify 팝업 목록에서 Applied 행은 선택할 수 없음(체크박스 비활성).
+10. Sample Type별 Process는 최소 1개이며, 최대 개수를 두지 않음.
 
 ## 예외
 
@@ -49,3 +51,4 @@ replaced_by:
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 (이전 ID: 팀원 POL-TST-05) | |
 | | 2026-11-02 | 바꿀 수 있는 장비 통합 상태를 Not Initialized·Ready로 명확히 함 (규칙 3) | |
+| | 2026-12-03 | Pre-Treatment Protocol 최대 개수 없음 (규칙 7), 사용 중인 Protocol 삭제 불가 (규칙 9 추가), Sample Type별 Process 최소 1개 · 최대 개수 없음 (규칙 10 추가). 고객 결정 (하승현 전달, R022), 작업 기록 20261201-하승현-protocol-setting | DS-0027, DS-0029, DS-0028 |
