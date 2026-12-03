@@ -28,7 +28,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 
 **0  Dashboard(All) 화면**
 - 정의
-  - CURECA Instrument를 여러 개 설치할 경우 보여지는 메뉴이다. 각 Instrument의 통합 상태가 요약되어 보여진다.
+  - CURECA 통합 장비를 여러 개 설치할 경우 보여지는 메뉴이다. 각 CURECA 통합 장비의 통합 상태가 요약되어 보여진다.
   - CURECA를 2대 이상 설치한 고객에게만 보이는 메뉴
   - 설치한 CURECA(최대 3대)를 Instrument 카드로 나란히 보여 줌
   - Instrument 카드 노출 순서 : CURECA Index 순서 (왼쪽부터 오름차순)
@@ -36,44 +36,44 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 - 정책 참고 : POL-COM-005
 
 **1  CURECA 전환**
-- 설치된 CURECA Instrument 목록을 선택할 수 있는 영역
-- Default : 첫 번째 인덱스의 CURECA Instrument
-- Instrument 이름은 "CURECA (Index)" 형식으로 노출
+- 설치된 CURECA 통합 장비 목록을 선택할 수 있는 영역
+- Default : 첫 번째 인덱스의 CURECA 통합 장비
+- CURECA 통합 장비 이름은 "CURECA (Index)" 형식으로 노출
 - 정책 참고 : POL-COM-005
 
 **2  총 Today’s Orders**
-- 각 CURECA Instrument의 Today’s Orders를 합산하여 노출
+- 각 CURECA 통합 장비의 Today’s Orders를 합산하여 노출
 - 정책 참고 : POL-SMP-009, POL-TST-002
 
 **3  Display Name**
-- CURECA Instrument에 노출할 이름(Display Name)을 설정할 수 있음
+- CURECA 통합 장비에 노출할 이름(Display Name)을 설정할 수 있음
 - 수정 아이콘 클릭 시 Popup 노출 : TI-ADS-P
 - Display Name 수정 가능
 - 정책 참고 : POL-COM-005
 
 **4  [Enter] 버튼**
-- 클릭 시 해당 CURECA Instrument의 Dashboard 메뉴로 이동
-- 이동과 동시에 상단 (1) 영역의 CURECA Instrument가 선택한 Instrument로 자동 전환됨
+- 클릭 시 해당 CURECA 통합 장비의 Dashboard 메뉴로 이동
+- 이동과 동시에 상단 (1) 영역의 CURECA 통합 장비가 선택한 CURECA 통합 장비로 자동 전환됨
 - 정책 참고 : POL-COM-005
 
 **5  Today’s Orders**
-- 해당 CURECA Instrument의 Today’s Orders 정보를 요약하여 노출
-- 노출 기준 및 상태값은 Instrument Dashboard의 Today’s Orders와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
+- 해당 CURECA 통합 장비의 Today’s Orders 정보를 요약하여 노출
+- 노출 기준 및 상태값은 CURECA 통합 장비 Dashboard의 Today’s Orders와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
 - 정책 참고 : POL-SMP-009, POL-TST-002
 
 **6  Test Status**
-- 해당 CURECA Instrument의 Test Status 정보를 요약하여 노출
+- 해당 CURECA 통합 장비의 Test Status 정보를 요약하여 노출
 - 배치별 개별 정보가 아닌 전체 배치에 대한 집계 결과를 노출
-- 노출 기준 및 상태값은 Instrument Dashboard의 Test Status와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
+- 노출 기준 및 상태값은 CURECA 통합 장비 Dashboard의 Test Status와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
 - 정책 참고 : POL-SMP-009
 
 **7  Inventory Status**
-- 해당 CURECA Instrument의 Inventory Status 정보를 요약하여 노출
-- 노출 기준 및 상태값은 Instrument Dashboard의 Inventory Status와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
+- 해당 CURECA 통합 장비의 Inventory Status 정보를 요약하여 노출
+- 노출 기준 및 상태값은 CURECA 통합 장비 Dashboard의 Inventory Status와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
 
 **8  Waste Bin/Bottle Status**
-- 해당 CURECA Instrument의 Waste Bin/Bottle 상태 정보를 요약하여 노출
-- 해당 값은 CURECA Instrument Dashboard에 노출되는 Waste Bin/Bottle Status와 동일한 기준으로 제공됨 (상세 내용은 해당 화면 참조)
+- 해당 CURECA 통합 장비의 Waste Bin/Bottle 상태 정보를 요약하여 노출
+- 해당 값은 CURECA 통합 장비의 Dashboard에 노출되는 Waste Bin/Bottle Status와 동일한 기준으로 제공됨 (상세 내용은 해당 화면 참조)
 
 **9  Instrument Status**
 - Instrument Status&Info 영역(Instrument Status · Instrument Info를 한 영역으로 묶음)의 위쪽 테두리 틀 안에 노출
@@ -85,7 +85,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 **10  Instrument Info**
 - Instrument Status&Info 영역 아래쪽에 노출
 - 영역 타이틀 오른쪽에 단위 (Instrument Unit : ea) 노출
-- 해당 CURECA Instrument에 등록된 Module 중 Enabled인 Module의 수를 Type별로 집계하여 노출
+- 해당 CURECA 통합 장비에 등록된 Module 중 Enabled인 Module의 수를 Type별로 집계하여 노출
 - 집계 값이 0이면 '-' 노출
 - 정책 참고 : POL-EQP-009
 
@@ -96,7 +96,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 - 케이스 참고 : TI-ADS/Case > Case 1
 
 **12  Error · Warning 개수**
-- 해당 CURECA 전체(장비 통합) 기준으로 상태가 Open인 Event의 Error 개수 · Warning 개수 노출 (Module별 개수가 아님)
+- 해당 CURECA 통합 장비 기준으로 상태가 Open인 Event의 Error 개수 · Warning 개수 노출 (Module별 개수가 아님)
 - 해당 CURECA를 선택해 들어가면 상단 GNB의 Error · Warning 개수와 같음
 
 ## 케이스
