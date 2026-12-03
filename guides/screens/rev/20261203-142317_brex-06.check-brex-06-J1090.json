@@ -2,9 +2,9 @@
   "jobId": "J1090",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-03T14:27:22+09:00",
-  "status": "완료",
-  "note": "SAM 화면 정의서 11개 수정과 연관된 문서 5곳을 찾았습니다(화면 0 · 문서 5 · 프로토타입 0).\n\n[찾은 것]\n- 정책서 POL-MAT-005: 규칙 7(MS_Alert_001은 첫 스캔 화면에 넣지 않음) · 규칙 1(교체 시 스캔 완료 Toast)이 새 디스크립션(모든 화면 MS_Alert_001 · MS_Toast_018)과 다름\n- 기준데이터 alert-catalog-ms.csv: MS_Alert_001 확인할 점, MS_Alert_011 사용 화면(SAM-01-02 빠짐) · 「삭제」인데 SAM-01-03이 아직 부름\n- 기준데이터 ia-screens.csv: SAM-01-04 · 02-03 · 03-03 화면 이름 「Confirm the … scan」\n- 화면 정의서 LI-TSS-CMP-01: SAM 줄 figma 링크가 예전 파일\n- 화면 정의서 LI-TSS-PSI: 같은 페이지 공통 화면, 이번에 안 고침\n\n[참고]\n- fileKey가 없어 Figma 화면은 찾지 않았습니다(반영 대기 절차는 화면 정의서 수정에 해당 없음).\n- toast-catalog-ms.csv(MS_Toast_003 · 004 · 005 · 006 · 007 · 008 · 018)와 언어셋 material-setup(Confirm the socket · filled floors · onto the rack)은 이미 새 내용과 같습니다.\n- POL-MAT-002 · 004의 「Remove · Confirm은 변경 예정으로 기록, [Done]에서 반영」은 화면 정의서에서 줄만 빠진 것이라 정책은 그대로 둡니다. POL-MAT-006 카운터 0/5도 SAM-03-02와 같습니다.\n- 프로토타입 p20261201-m01(Material Setup)에는 SAM 화면이 없습니다.",
+  "at": "2026-12-03T14:28:30+09:00",
+  "status": "반영",
+  "note": "수정 요청 5건 등록: J1091, J1092, J1093, J1094, J1095",
   "scope": "spec",
   "fileKey": "",
   "items": [
