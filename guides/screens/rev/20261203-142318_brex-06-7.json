@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-142318_brex-06-7",
+  "by": "Claude",
+  "at": "2026-12-03T14:23:18+09:00",
+  "note": "LI-TSS-PSI-SAM-03-01: MS_Prepare Carrier(Load Samples into Trolley) 페이지 기준으로 다시 추출 - 「#. 데이터 저장 X & 메뉴 이탈」(MS_Confirm_024 · 스캔 가능 항목 Trolley · MS_Alert_001) 추가, 1에 「빈 trolley or 검체 적재 trolley 스캔한 경우」 조건 추가 · 「OK 선택 시」 줄 빠짐, path",
+  "base": "asis/material-setup/LI-TSS-PSI-SAM-03-01.md",
+  "pc": "BREX_06",
+  "req": "LI-TSS-PSI-SAM Load Samples into Trolley: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/AI-%EC%A0%84%ED%99%98-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%9E%91%EC%97%85%EB%AC%BC?node-id=365-258187&t=YYZiq6IgsxjPD5um-1\n\n이 페이지 기준으로 해당되는 화면 정의서들 전부 수정해줘(AS IS만 해당)\n(화면 정의서만!)\n\n그리고 어떻게 수정했는지 정리해서 알려주고",
+  "jobId": "J1089",
+  "file": "asis/material-setup/LI-TSS-PSI-SAM-03-01.md",
+  "orig": true
+}
