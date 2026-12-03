@@ -30,11 +30,7 @@
 
 ## 4. 결정 · 작업 중
 
-| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
-| --- | --- | --- | --- | --- | --- | --- |
-| [DS-0027](DS-0027.md) | Pre-Treatment Protocol 최대 개수 | 고객 | POL-TST-006 | TI-STN-03-01, TI-STN-03-01-01, LI-STN-03-01 | 2026-12-01 | 결정 |
-| [DS-0028](DS-0028.md) | Pre-Treatment Protocol 검체별 Process 최대 개수 | 고객 | POL-TST-006 | TI-STN-03-01-02-01-M, TI-STN-03-01-02-01-V, LI-STN-03-01-02-01 | 2026-12-01 | 결정 |
-| [DS-0029](DS-0029.md) | 사용 중(Applied)인 Protocol을 지울 수 있는지 | 내부 | POL-TST-006 | TI-STN-03-01-01, TI-STN-03-02-01 | 2026-12-01 | 결정 |
+없음
 
 ## 5. 보류
 
@@ -53,6 +49,9 @@
 | [DS-0032](DS-0032.md) | Event를 한 건만 보여 주는 영역은 Error Level의 최신 Event를 우선함 | 내부 | POL-EVT-001 | TI-DAS, LI-DAS, TI-INS-01-T, LI-INS-01-T | 2026-12-01 | 종료 |
 | [DS-0031](DS-0031.md) | 도킹된 Sample이 없으면 Run Preparation에 들어가지 못함 (LI-RUN-P 조건 추가) | 내부 | POL-SMP-007 | LI-RUN-01, LI-RUN-P | 2026-12-01 | 종료 |
 | [DS-0030](DS-0030.md) | Run 진입은 LNB > Run만 있음 (Dashboard · Run Status에 [Run] 없음), POL-EQP-003을 바로잡음 | 내부 | POL-EQP-003 | LI-RUN-01, LI-RUN-P | 2026-12-01 | 종료 |
+| [DS-0029](DS-0029.md) | 사용 중(Applied)인 Protocol을 지울 수 있는지 | 내부 | POL-TST-006 | TI-STN-03-01-01, TI-STN-03-02-01 | 2026-12-01 | 종료 |
+| [DS-0028](DS-0028.md) | Pre-Treatment Protocol 검체별 Process 최대 개수 | 고객 | POL-TST-006 | TI-STN-03-01-02-01-M, TI-STN-03-01-02-01-V, LI-STN-03-01-02-01 | 2026-12-01 | 종료 |
+| [DS-0027](DS-0027.md) | Pre-Treatment Protocol 최대 개수 | 고객 | POL-TST-006 | TI-STN-03-01, TI-STN-03-01-01, LI-STN-03-01 | 2026-12-01 | 종료 |
 | [DS-0026](DS-0026.md) | 장비 통합 상태가 Paused일 때도 [Stop]을 활성화함 | 내부 | POL-EQP-003 | LI-DAS | 2026-11-30 | 종료 |
 | [DS-0025](DS-0025.md) | Dashboard의 Inventory Status · Waste Bin/Bottle Status 영역을 재고 · 폐기함 정책 cids에 더함 | 내부 | POL-INV-003, POL-INV-005 | TI-DAS, LI-DAS | 2026-11-30 | 종료 |
 | [DS-0024](DS-0024.md) | POL-TST-001 규칙 8의 Check Test Protocol 단계 위치(Step 4)와 설정 메뉴 이름(General Setting)을 바로잡음 | 내부 | POL-TST-001, POL-SMP-007 | LI-RUN-02-01 | 2026-11-30 | 종료 |
