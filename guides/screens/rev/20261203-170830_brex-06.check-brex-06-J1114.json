@@ -2,10 +2,41 @@
   "jobId": "J1114",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-03T17:12:28+09:00",
-  "status": "진행 중",
-  "note": "연관 항목 찾는 중",
+  "at": "2026-12-03T17:14:45+09:00",
+  "status": "완료",
+  "note": "연관 항목 4개를 찾았습니다(화면 0 · 문서 3 · 프로토타입 1).\n\n[찾은 것]\n- 정책서 POL-LOD-005: 예외의 예전 알럿 ID 확인(MS9) · alerts 칸이 새 WBM · WBM-P 알럿(MS_Toast_017 · MS_Alert_001 · 026 · 027 · 032 · MS_Confirm_025)과 다름\n- 정책서 POL-INV-005: alerts 칸 Confirm_021 → MS_Confirm_025 여부\n- 기준데이터 alert-catalog.md 7절: 「MS_Confirm_025를 부르는 다른 문서는 없음」 문장이 WBM-P와 다름\n- 프로토타입 Material Setup: WBM 스캔 목록에 오류 스캔 3개가 없음 (340:236092 · 340:236836)\n\n[참고]\n- 화면: 작업에 fileKey가 없어 Figma 화면은 찾지 않음\n- 이미 맞는 곳: alert-catalog-ms.csv(MS_Alert_001 · 026 · 027 · 032 · MS_Confirm_025 사용 화면에 WBM · WBM-P), toast-catalog-ms.csv MS_Toast_017, 언어셋 Material Setup(Empty Waste Bin · Confirm Empty 등), ia-screens.csv, POL-LOD-002, 프로토타입 WBM-P의 MS_Confirm_025\n- 화면 정의서 안 확인거리(LI-INS-01-P Door control 「닫고 5초 후 자동 Lock」 vs 본문 [Lock])는 수정 작업(J1111) note에 이미 있어 항목으로 넣지 않음",
   "scope": "spec",
   "fileKey": "",
-  "items": []
+  "items": [
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "POL-LOD-005 Empty Waste Bin (비움 처리)",
+      "change": "「예외」의 「예전 Confirm_021 · Alert_034를 MS 목록에 넣을지 다시 확인(MS9)」이 새 화면 정의서와 맞지 않습니다. 새 WBM · WBM-P는 MS_Toast_017(열림), MS_Alert_001(storage QR 외 코드) · MS_Alert_026(이동 중) · MS_Alert_027(다른 storage 열림), MS_Confirm_025(비움 확인) · MS_Alert_032(저장 실패)를 씁니다. 예외 줄을 정리하고 머리의 alerts: []를 이 ID로 채우며, 근거 「Material Setup 2차 페이지」를 작업방 MS_Empty Waste Bin 페이지로 맞춥니다."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "POL-INV-005 Waste Bin/Bottle 상태와 Fill Level",
+      "change": "머리의 alerts: [Confirm_021]은 예전 ID입니다. 비움 확인(규칙 5, [Confirm Empty])은 새 LI-TSS-WBM-P에서 MS_Confirm_025(Confirm Waste Bin/Bottle emptied?)입니다. MS_Confirm_025로 바꿀지 확인해 맞춥니다(inventory LI-IVT-05-T 화면 정의서는 아직 Confirm_021을 씀)."
+    },
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../alert/alert-catalog.md",
+      "change": "「7. MS 카탈로그」의 「MS_Alert_034 ~ 041, MS_Confirm_025, 028을 부르는 다른 문서는 없습니다」가 이제 맞지 않습니다. 새 LI-TSS-WBM-P 2 · 4가 MS_Confirm_025를 부르니 이 문장에서 MS_Confirm_025를 빼고 「WBM-P가 부름」으로 고칩니다(alert-catalog-ms.csv의 사용 화면 칸은 이미 WBM-P)."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:236092",
+      "frame": "LI-TSS-WBM",
+      "change": "Page 15 WBM 화면(표준형 340:236092 · 맞춤형 340:236836)의 스캔 목록이 「storage QR 스캔 → MS_Toast_017」 하나뿐입니다. 새 화면 정의서대로 storage QR 외 코드 → MS_Alert_001, 이동 중 storage → MS_Alert_026, 열린 상태에서 다른 storage QR → MS_Alert_027 스캔을 더합니다(WBM-P 저장 실패 MS_Alert_032는 필요하면)."
+    }
+  ]
 }
