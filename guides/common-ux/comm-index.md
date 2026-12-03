@@ -314,6 +314,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Columns: 열 수 (조건 "열 최대 4개"). Status 열은 세지 않음
   - Tag: 제목 아래에 태그를 보여 줘야 하면 켜고, 아니면 끔. 첫 열 제목 자리의 Title Group > Tag(Square Text Badge)로, 따로 컴포넌트를 찾지 않음 (2026-12-01 더함)
   - Status: 줄마다 상태 아이콘을 보여 줘야 하면 켜고, 아니면 끔. 켜면 맨 위 줄에 "Status" 칸이 함께 생김
+  - State: 고르면 옆 · 아래 상세가 바뀌는 카드에서 지금 고른 카드는 Selected, 나머지는 Default
 - **가르는 법** (MD에만)
   - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼이 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card. Tag는 둘 다 있으니 Tag로 가르지 않음 (2026-12-01)
 
