@@ -23,11 +23,12 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0040](DS-0040.md) | MS_Alert_001을 첫 스캔 · 완료 화면에도 둘지, 위치 스캔 전 항목 교체 때 Toast | 내부 | POL-MAT-005 | LI-TSS-PSI-SAM-01-01, LI-TSS-PSI-SAM-01-04, LI-TSS-PSI-SAM-02-01, LI-TSS-PSI-SAM-02-02, LI-TSS-PSI-SAM-02-03, LI-TSS-PSI-SAM-03-01, LI-TSS-PSI-SAM-03-02, LI-TSS-PSI-SAM-03-03 | 2026-12-03 | 논의 중 |
 | [DS-0041](DS-0041.md) | Select Trolley 목록에 나오는 Sample Trolley 조건 (Run Start 전 / 마지막 socket이 회수 trolley 반환 전) | 내부 | POL-MAT-007, POL-MAT-008 | LI-TSS-PSI-01 | 2026-12-03 | 논의 중 |
-| [DS-0042](DS-0042.md) | 96-DWP Details 화면을 검사 시각 · Sample 단위 정책의 걸린 화면(cids)에 더함 | 내부 | POL-SMP-002, POL-SMP-005 | TI-SPT-02-01, LI-SPT-02-01 | 2026-12-03 | 논의 중 |
 
 ## 4. 결정 · 작업 중
 
-없음
+| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [DS-0042](DS-0042.md) | 96-DWP Details 화면을 검사 시각 · Sample 단위 정책의 걸린 화면(cids)에 더함 | 내부 | POL-SMP-002, POL-SMP-005 | TI-SPT-02-01, LI-SPT-02-01 | 2026-12-03 | 결정 (작업 20261202-서보경-96-dwp) |
 
 ## 5. 보류
 
