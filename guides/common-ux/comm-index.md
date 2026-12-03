@@ -118,6 +118,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - 작업 결과를 화면 하단에 잠깐(2초) 알림 → Toast (5-u)
 - OK를 누를 때까지 다음 동작을 막고 알림 → Alert (5-m(4/4))
 - 동의 · 확인을 받음(OK · Cancel) → Confirm (5-m(4/4))
+- 시스템이 처리하는 동안(초기화 · 중단 등) 모든 메뉴 진입 · 동작을 막고 진행 중임을 알림 → Progress Popup (5-m(4/4))
 - 결과에 따라: 성공은 Toast, 오류는 Alert · Confirm (5-w API Validation). 기존 화면의 Alert을 Toast로 바꾸는 것은 바꾸지 않고 질문 대기로 둠(`flow/3-design.md` 공통 1의 8)
 - 별도 화면을 띄워 정보를 보여 주거나 작업하게 함 → Basic Popup Case 1 · 2 · 3 (5-m(1/4))
 - 파일을 불러오거나 저장할 위치를 고름(L-IOS) → Import/Export Popup (5-m(2/4))
@@ -504,6 +505,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 로딩 중 해당 영역 값은 '-' 표시, 관련 버튼 비활성
 - **컴포넌트** (MD에만)
   - Basic (Loading) (Group/Imported), 속성 Type(Circular Indicator / Linear Indicator / Pull to Refresh)
+- **가르는 법** (MD에만)
+  - Spinner ↔ Progress Popup(5-m Type 4): 화면 데이터를 불러오는 동안 그 영역 · 버튼만 기다리게 하면 Spinner, 시스템이 처리하는 동안(초기화 · 중단 등) 모든 메뉴 진입 · 동작을 막으면 Progress Popup
 
 #### Type 2 Skeleton
 
@@ -607,6 +610,17 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 결과 안내가 필요할 경우 OK 선택 후 Alert 노출
 - **컴포넌트** (MD에만)
   - Popup/Alert (Group/Overlay · Popup), 속성 Type=Confirm · Status
+
+#### Type 4 Progress (5-m(4/4))
+
+- **정의**
+  - 시스템이 처리하는 동안(예: 초기화 · 중단) 모든 메뉴 진입과 동작을 막고 진행 중임을 알리는 팝업. 버튼 없음
+- **조건**
+  - 화면 전체(GNB · LNB 포함)를 BG Dim 처리, 화면 가운데 배치
+  - Title · Contents는 진행 중인 일(예: Initialization in Progress / Please wait while the system is being initialized.)
+  - 처리가 끝나면 자동으로 닫히고, 결과는 Alert(Done · Error)로 알림
+- **컴포넌트** (MD에만)
+  - Popup/Alert (Group/Overlay · Popup), 속성 Type=Progress · Status=Progress
 
 ### COMM-5-n Progress Bar
 
