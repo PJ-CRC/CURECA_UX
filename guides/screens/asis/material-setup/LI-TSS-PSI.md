@@ -3,7 +3,7 @@ cid: LI-TSS-PSI
 pair_cid:
 tl_relation: 단독
 title: Prepare Carrier
-path: TSS > Prepare Carrier
+path: Material Setup > Prepare Carrier
 type: Page
 version: 2.0
 date: 2026-06-15
