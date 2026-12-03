@@ -2,8 +2,8 @@
   "id": "brex-01_R012",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-03T11:05:07+09:00",
+  "status": "보류",
+  "at": "2026-12-03T11:09:43+09:00",
   "createdAt": "2026-12-02T20:06:04+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,33 @@
   "type": "요청",
   "layout": "",
   "text": "dashboard(all) 메뉴 옮겨줘\n\n이전 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-39155&t=IZQQjTvEOD02fTit-1",
-  "note": "4단계 Q7 ~ Q10 답 반영 중 (Q9 · Q10 DB 글자 기준으로 UX 화면 변경)\n\n작업 기준: basis 2026-12-03 10:54 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 4단계 · 20261202-서보경-dashboard-all - Q7 ~ Q10 답을 반영하고 Q9 · Q10대로 화면을 고쳤습니다. 고객 UX 검토를 기다립니다.\n\n**받은 답**\n- Q7 UX 확정: 아직 → 고객 UX 검토 기다림\n- Q8 UI 작업 줄: 대상 아님 → UX 확정 때 요건 목록에 적음\n- Q9 · Q10: DB 글자로 → C22 · C23\n\n**고친 곳** (화면 MD → Figma, 본 화면 카드 3개 · Case 1-1 조각 모두)\n- TI-ADS #9 · #10: Instrument Status · Instrument Info 두 카드 → 한 카드 `Instrument Status&Info`로 묶음 (요청자가 준 UI 화면과 비슷하게 위에 상태 줄 테두리 틀, 아래 Module Type별 수) - C22\n- TI-ADS #10: 단위 `(Unit: ea)` → `(Instrument Unit : ea)`, 묶은 카드 타이틀 오른쪽 - C23\n- 패널 #9 · #10에 바뀐 설명을 빨간 줄로 더함, 번호 표시 (10)은 Module 줄 왼쪽 위로 옮김\n\n[참고]\n- C22 · C23은 요청자 답대로 고친 것이라 사용자 확인 라벨 없이 「맞음」으로 기록했습니다.\n- 카드 높이는 두 카드가 차지하던 자리 그대로 두어 아래쪽에 빈 곳이 있습니다.\n- 절차 1 기계 검사 뒤로 고친 화면이라, UX 확정을 할 때 「기계 검사를 한 번 더 할지」를 함께 묻습니다.\n\n규칙 점검: 4단계 절차 2 수정 순서(변경 확인 → 화면 MD → Figma) · 「하지 않는 것」 지킴. 다르게 한 것 — 패널 9 · 10행은 채우기 작업 대신 행 안 글에 직접 줄을 더함(이미 있는 행 두 곳만 고쳐서)\n\n작업 기준: basis 2026-12-03 10:54 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4906:190",
+      "name": "TI-ADS"
+    },
+    {
+      "nodeId": "4908:692",
+      "name": "TI-ADS/Case"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "고객 UX 검토를 기다립니다. 질의가 있으면 적어 주시고, 없으면 UX 확정으로 넘어갈지 골라 주세요",
+    "options": [
+      {
+        "label": "질의 없음 - UX 확정으로"
+      },
+      {
+        "label": "고객 검토 중 - 계속 기다림"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-02T20:26:27+09:00",
