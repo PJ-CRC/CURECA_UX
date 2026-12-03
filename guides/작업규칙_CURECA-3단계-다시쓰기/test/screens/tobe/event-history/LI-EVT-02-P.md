@@ -28,19 +28,19 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 
 **0  화면 정의**
 - Event 발생 시, 화면에 노출되는 Event Message Popup
-- Popup 노출 정책
-  - 노출 조건 : 최초 로그인 이후 발생되는 메시지부터 노출되며, 여러 개 발생 시, 누적되어 Popup으로 동시에 노출
-  - 노출 형태 : 여러 개의 Popup이 겹쳐서 화면에 노출
+- <span style="color:red">Popup</span> 노출 정책
+  - 노출 조건 : 최초 로그인 이후 발생되는 메시지부터 노출되며, 여러 개 발생 시, 누적되어 <span style="color:red">Popup</span>으로 동시에 노출
+  - 노출 형태 : 여러 개의 <span style="color:red">Popup</span>이 겹쳐서 화면에 노출
 - 스크롤 케이스
   - 노출되는 내용이 많을 경우, 줄임 처리하지 않고 모두 노출
-  - 최대 Popup 사이즈를 초과할 경우, 스크롤 적용(UI 참고)
+  - 최대 <span style="color:red">Popup</span> 사이즈를 초과할 경우, 스크롤 적용(UI 참고)
 - 공통 UX 참고 : COMM-5-m(3/4)
 - User Type : Service, Admin, User
-- L-IOS Client Mode : Main Mode, Console Mode
+- <span style="color:red">L-IOS Client Mode : Main Mode, Console Mode</span>
 - 정책 참고 : POL-EVT-003
 
 **1  Level**
-- Event의 Level인 Error, Warning 값 노출
+- Event의 Level인 <span style="color:red">Error, Warning</span> 값 노출
 - 공통 UX 참고 : COMM-5-j
 
 **2  Code**
@@ -50,7 +50,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 - Instrument, Inventory, Sample, System 중 해당되는 항목 노출
 
 **4  Description**
-- Event 내용 노출
+- <span style="color:red">Event</span> 내용 노출
 
 **5  Effect**
 - Event Code에 연계된 Scenario Code의 'description' 내용 노출
@@ -63,17 +63,17 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 - 조치 방법 내용 노출
 
 **7  Module, Unit**
-- Event가 발생한 Instrument 정보 노출
+- Event가 발생한 <span style="color:red">Instrument</span> 정보 노출
 - 정책 참고 : POL-EVT-001
 
 **8  [Close] 버튼**
-- Popup 닫힘
-- N개일 경우, Popup이 닫히며 메시지 개수의 총 개수에서 제거되고, 여러 개 Popup 구조 리스트에서 제거
+- <span style="color:red">Popup</span> 닫힘
+- N개일 경우, <span style="color:red">Popup</span>이 닫히며 메시지 개수의 총 개수에서 제거되고, 여러 개 <span style="color:red">Popup</span> 구조 리스트에서 제거
 - 공통 UX 참고 : COMM-5-c
 
 **9  [View Details] 버튼**
 - 클릭 시 해당 Event 상세 노출 : LI-EVT-01-P
-- N개일 경우, 해당 버튼 클릭 시 Popup이 모두 닫히며 이동
+- N개일 경우, 해당 버튼 클릭 시 <span style="color:red">Popup</span>이 모두 닫히며 이동
 - 공통 UX 참고 : COMM-5-c
 
 **10  [Close All] 버튼**

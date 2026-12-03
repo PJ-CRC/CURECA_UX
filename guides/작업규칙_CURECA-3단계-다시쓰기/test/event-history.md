@@ -29,7 +29,7 @@ started: 2026-11-25
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · Event History · Event Detail 쌍 그림 끝, TI-EVT-02-P 그릴 차례 (다시 읽을 곳: 케이스 파일 4-4 · 4-6, step3.md 4-4)
+이어서 작업할 곳: 3단계 · 6개 화면 모두 그림, 작업방 정리(시스템 구분 · 기획 진행 · 메뉴 보드 · 차수 보드) 차례 (다시 읽을 곳: 케이스 파일 4-4 · 4-6, step3.md 4-4)
 
 ## 요청
 
@@ -236,7 +236,7 @@ started: 2026-11-25
 | --- | --- | --- | --- | --- | --- |
 | Event History (TI-EVT-P / LI-EVT-P) | 3 | 1 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5087-2) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5100-774) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5087-3) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5100-775) | 그림 끝 (테스트 1) · [T Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5098-535) · [L Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5100-980) |
 | Event Detail (TI-EVT-01-P / LI-EVT-01-P) | 3 | 1 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5107-991) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5111-1454) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5107-992) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5111-1455) | 그림 끝 (테스트 1) · T 케이스 없음 · [L Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5111-1735) |
-| Event Message (TI-EVT-02-P / LI-EVT-02-P) | 3 | 1 | | | |
+| Event Message (TI-EVT-02-P / LI-EVT-02-P) | 3 | 1 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5114-15178) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5120-1802) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5114-15179) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5120-1803) | 그림 끝 (테스트 1) · 케이스 없음 |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
@@ -245,6 +245,7 @@ started: 2026-11-25
 | 목록 틀 (Rectangle) | 목록 · 페이지네이션을 두르는 테두리 | TI-EVT-P · LI-EVT-P 3 | 기존 화면에서 따옴 | 1427 × 600(원본) → 내용 높이에 맞춤, 모서리 3, 테두리 #DEE2E7 1 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5087-2) |
 | 목록 요약 (Text 묶음) | Items · 개수 · 구분선 · Open · 개수 | TI-EVT-P · LI-EVT-P 2 | 기존 화면에서 따옴 | 글 4개 14px, 구분선 22 × 0.82 (불투명 20%), 간격 5 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5087-2) |
 | Event Info · Instrument Info · Notes 표 (⛔️ Item_Basic Data Table 칸 · Divider · 제목 글) | 이름 칸 + 값 칸으로 상세 값을 보여 줌 | TI · LI-EVT-01-P 1 · 2 · 3 | 기존 화면에서 따옴 (Card/Header Table로 바꿀 여지: 이름 · 값 칸) | Event Info 1417 × 284 (줄 5: 3칸 2줄 + 전체 너비 3줄, 칸 169 + 303~1248, 높이 45 · Effect 62), Instrument Info 1417 × 83 (3칸 1줄), Notes 1417 × 160 (1줄 122), 인스턴스 ⛔️ Item_Basic Data Table 이름 칸 · 값 칸, Divider 5, 제목 글 3 (Inter Bold 18) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5107-992) |
+| Event Message 팝업 틀 (Frame · 글) | Event 정보 글 · 버튼을 담는 팝업 몸통, 바깥 1/20 · Close All 글 | TI · LI-EVT-02-P 1 ~ 11 | 기존 화면에서 따옴 (Popup/Alert로 바꿀 여지: 상태 아이콘 · 제목 · 내용 · 버튼) | 560 × 542(원본 위 64 + 가운데 345 + 아래 133), 모서리 8, 그림자 0 4 4 (30%), 글 6 (라벨 16 #6D748F · 값 16 #1A1F23 · 코드 · 타입 값 Bold 18), 바깥 글 2 (Medium 18 흰색), 인스턴스 Icon/Popup Status · Square 2 · Arrow/Chevron 2 (원본은 옛 Popup/Resource · Popup Middle Text · Button 인스턴스) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5114-15179) |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
