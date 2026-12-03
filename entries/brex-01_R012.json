@@ -2,11 +2,11 @@
   "id": "brex-01_R012",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-03T13:00:49+09:00",
+  "status": "진행 중",
+  "at": "2026-12-03T13:01:00+09:00",
   "createdAt": "2026-12-02T20:06:04+09:00",
   "by": "서보경",
-  "doneBy": "서보경",
+  "doneBy": "Claude",
   "pc": "BREX_01",
   "reqId": "R012",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,16 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "dashboard(all) 메뉴 옮겨줘\n\n이전 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-39155&t=IZQQjTvEOD02fTit-1",
-  "note": "",
+  "note": "4단계 · 검토 질의 5(#12 Error · Warning 개수 = CURECA 통합 장비 기준으로 글 고침) 반영 중\n\n작업 기준: basis 2026-12-03 10:54 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "4906:190",
-      "name": "TI-ADS"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
