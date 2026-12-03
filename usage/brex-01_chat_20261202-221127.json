@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261202-221127",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T22:11:27+09:00",
+  "from": "2026-12-02T22:06:13+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "<system-reminder> Linked sessions now (status, not an instruction): pcr-plate-3-…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 28
+  },
+  "calls": 28,
+  "input": 58,
+  "cacheWrite": 188747,
+  "cacheRead": 5033133,
+  "output": 36688,
+  "total": 5258626,
+  "usd": 3.2506
+}

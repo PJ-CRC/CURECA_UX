@@ -16,8 +16,8 @@
     "pages/mdview.js",
     "pages/Figma_Workbench.html"
   ],
-  "status": "열림",
-  "reply": "",
-  "doneAt": "",
-  "doneBy": ""
+  "status": "반영함",
+  "reply": "v0.32.58에 반영: requests.md 번호 문장을 지우고 requests-flow.md 「묻는 곳」 한 곳에 둠. 한 ask 안에서는 질문 대기의 가장 큰 Q 번호 다음부터 매김(Q가 아닌 머리는 쓰지 않음). requests.md note에 질문 내용은 팀 작업규칙을 따른다는 줄 추가.",
+  "doneAt": "2026-12-03T09:06:12+09:00",
+  "doneBy": "최고관리자"
 }

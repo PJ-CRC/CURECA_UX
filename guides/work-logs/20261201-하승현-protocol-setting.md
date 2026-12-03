@@ -29,7 +29,7 @@ started: 2026-12-01
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1 순서 3 진행 중 (2026-12-02 R018 답 받음: 작업 기록 질문 대기 · 변경 확인 · 검토 질의 · 요청자 확인 21 · 카탈로그 Confirm_036 제목 적음, C24 ~ C27 더함, Q11 더함) — 다음: 화면 MD(TI-STN-03-01-02-01-M #3-4 · TI-STN-03-02 #5-5 · TI-STN-03-02-02-V · M · LI-STN-03-02-02) → Figma(풀린 라벨 · 목록 항목 지움, Q1 · Q2 · Q3만 남김, Q9 → Q11 라벨 · 항목, 패널 빨간 글 · Mixing 머리 · Step 1 · 6 Temp N/A) → 기계 검사 → 고객 UX 검토 대기 「보류」 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 공통 · 절차 1, `reference-rules/description.md` 5절 「해결 시 처리」 · 7절 「바뀐 글 표시」 / 작업 기록 "질문 대기" · "변경 확인"). 예전 줄: 4단계 · 절차 1 사용자 확인 목록을 보여 줌 (2026-12-02, Workbench 「보류」로 질문 대기 Q1 ~ Q10 · 변경 확인 C1 ~ C11 · C22 · C23 · 요청자 확인 21을 물음), 답 받으면 절차 1 순서 3부터. 2026-12-02 17:11 요청자가 새 요청 R019로 「고른 값으로 반영」 + 추가 의견(C6 새 Confirm_036 문구 `Would you like to delete?` · C18 ~ C21 확인 불가)을 보냈으나 Q · C 고른 값이 오지 않아 R019 「보류」로 다시 물음 — 답은 R019 또는 R018로 옴, C6 답이 「맞음」이면 Confirm_036 문구를 `Would you like to delete?`로 (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 공통 · 절차 1 · 「하지 않는 것」 · 마침 점검, `reference-rules/description.md` 5절 「해결 시 처리」 / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인" · "설계" 화면별 작업)
+이어서 작업할 곳: 4단계 · 사용자 확인 목록 반영함 · 기계 검사 통과 (2026-12-03, Q11 → Alert_057 · C28 반영 뒤 TI-STN-03-02 다시 검사 통과), 요청자가 답할 항목 모두 풀림. 질문 대기 Q1 (논의 중 DS-0027) · Q2 (DS-0028) · Q3 (DS-0029)는 고객에게 물음으로 남음, 고객 UX 검토 기다림 (R018 「보류」) (다시 읽을 곳: 4단계 `flow/4-revise-verify.md` 절차 2 · 3 / 작업 기록 "질문 대기" · "변경 확인" · "검토 질의")
 
 ## 요청
 
@@ -320,6 +320,9 @@ started: 2026-12-01
 - TI-STN-03-02-02-M Case 1-2 조각의 번호 표시 1 · 2 · 3은 원본 조각에 있던 그대로 옮김(케이스 안 ① · ② · ③ 정의를 가리킴)
 - L-IOS LNB(`Navigation/LNB` 열린 메뉴 = Setting) 하위 메뉴에 Protocol Setting이 없고 `Sub menu`가 선택돼 있음 (IA L-IOS Setting Lv.2에는 Protocol Setting 있음). 공통 3-2대로면 Common UX 변형을 고쳐야 하나 Common UX 페이지는 이 요청에서 보기 전용이라 고치지 않음 → 요청자 확인 21
 - 기계 검사에서 고친 것 (2026-12-02): TI-STN-03-02-02-M Plate 이름 글 상자(폭 14 ~ 31, 줄바꿈)를 글에 맞춤 · Plate 5 Name `N/A` → `Not Used`(화면 예시 글자 1) · Action Dropdown 110 → 120(`Not Used` 말줄임), Operation Conditions 1 · 2열 글 칸을 Table/Cell로(행 68 → 48), TI/LI-STN-03-01-02 기획 프레임 높이 1026 → 1031(LNB 1031), 섹션 TI-STN-03-01-02-01-V · LI-STN-03-01-02-01 높이 1280(아래 여백 100), L-IOS 줄을 T-IOS 가장 긴 섹션 아래 2000px로 옮김, 메뉴 보드 · 차수 보드 높이 11369, TI-STN-03-02-02-M/Case 번호 3을 「Action」 글 왼쪽으로
+- 4단계 절차 1 반영 (2026-12-03, R018): 화면 MD는 앞 세션에서 고쳐져 있었음(C24 ~ C27). Figma 사용자 확인 라벨 · 목록은 Q1 · Q2 · Q3 · Q11만 남아 있음(확인). 더 고친 것: TI-STN-03-02-02-M Case 2-2 필드 정의 표 · 글의 Temp. 줄에 C26 빨간 글 `(Plate 1 ~ 3, Plate 6 Step만. 나머지 Plate Step은 N/A)` 더함, TI-STN-03-02-02-M Step 1 · 6 Temp. 입력칸 → `N/A` Table/Cell(C26), 화면 MD TI-STN-03-02-02-V · LI-STN-03-02-02 화면 예시 글자 1의 「오른쪽 위에도 같은 값」 정리(원본에서 가려진 둘째 정보 줄은 그리지 않음)
+- 기계 검사에서 고친 것 (2026-12-03): 패널이 길어진 TI-STN-03-01-02-01-M 기획 프레임 1158 → 1170 · TI-STN-03-02 1434 → 1446(Case 프레임 · 섹션 높이 함께 +12, L-IOS 줄 +12, 메뉴 · 차수 보드 11381), TI-STN-03-02-02-V · M · LI-STN-03-02-02 · M/Case의 Plate 이름 · N/A 글 상자를 칸 폭에 맞춤, 상위 Protocol 정보 날짜 · Case 표 Title 인스턴스를 칸 폭(FILL)으로
+- Common UX `Table/Cell`의 `Align=Center` · `Align=Right` 변형 6개(4916:13623 ~ 4916:13633)는 글이 Text 속성에 연결돼 있지 않아 화면에 「Text」로 보임 → TI-STN-03-02-02-V · LI-STN-03-02-02 Operation Conditions 표 칸 96개의 글을 속성 값으로 직접 맞춤(2026-12-03). Common UX 페이지는 이 요청에서 보기 전용이라 컴포넌트는 고치지 않음 — Common UX 담당 확인 필요(요청자 확인 22)
 
 ## 질문 대기
 
@@ -335,7 +338,7 @@ started: 2026-12-01
 | Q8 | Operation conditions Temp.를 Heating 없는 Plate(4 · 5 · 7 · 8) Step에서도 설정하는지 (POL-TST-007 규칙 3) | TI-STN-03-02-02-M #2 (V · L 보기 값) | | O | Heating Plate만 (2026-12-02) → C26 |
 | Q9 | Extraction Protocol이 25개일 때 [Copy] 동작 (POL-TST-006 규칙 7) | TI-STN-03-02 목록 [Copy] | | - (T-IOS만) | Alert 노출 (2026-12-02) → C27, Alert 코드 · 문구는 Q11 |
 | Q10 | 장비 통합 상태로 비활성일 때 안내 배너를 보이는지 (POL-TST-001 규칙 3은 Policy Setting 규칙) | TI-STN-03-01 · 03-02 #4 · [Copy], TI-STN-03-01-02-01-V #2, TI-STN-03-02-02-V #4 | | - (T-IOS만) | 보이지 않음 (2026-12-02) — 화면 그대로 |
-| Q11 | Extraction Protocol이 25개일 때 [Copy] 선택 시 띄울 Alert 코드 · 문구 (Q9 답 Alert 노출, 카탈로그에 맞는 Alert 없음) | TI-STN-03-02 #5-5 | | - (T-IOS만) | |
+| Q11 | Extraction Protocol이 25개일 때 [Copy] 선택 시 띄울 Alert 코드 · 문구 (Q9 답 Alert 노출, 카탈로그에 맞는 Alert 없음) | TI-STN-03-02 #5-5 | | - (T-IOS만) | 새 Alert 안대로 (2026-12-03) → C28, Alert_057 |
 
 ## 변경 확인
 
@@ -368,6 +371,7 @@ started: 2026-12-01
 | C25 | Operation Conditions 머리 Mixing Time(min) 범위 `0.0 ~ 999.9` | `0 ~ 60` | | TI-STN-03-02-02-V · M · LI-STN-03-02-02 #3 · #2 머리, 화면 예시 글자 3 | Q7의 답 | O | O | 맞음 (2026-12-02) |
 | C26 | Operation Conditions Temp.를 모든 Step에서 설정 · 노출 (Plate 4 Step 1 · 6 값 `0`) | Heating Plate(1 · 2 · 3 · 6) Step만 Temp. 설정 · 노출, 나머지 Plate Step은 N/A (Step 1 · 6 `0` → `N/A`), 디스크립션 #2 · Case 2-2에 더함 | | TI-STN-03-02-02-V #3 · M #2 · Case 2-2 · LI-STN-03-02-02 #3 | Q8의 답 | O | O | 맞음 (2026-12-02) |
 | C27 | [Copy] 25개일 때 동작 정의 없음 | Protocol이 25개(최대)일 때 [Copy] 선택 시 Alert 노출 (Alert 코드 · 문구는 Q11) | | TI-STN-03-02 #5-5 | Q9의 답 | - (T-IOS만) | O | 맞음 (2026-12-02) |
+| C28 | [Copy] 25개일 때 Alert 코드 · 문구 없음 | Alert_057 (Warning) 노출: Maximum number of protocols reached. / You can save up to 25 protocols. Delete a protocol and try again. / OK (닫힘, 목록 유지). `alert/alert-catalog.csv`에 새 줄 | | TI-STN-03-02 #5-5 | Q11의 답 | - (T-IOS만) | O | 맞음 (2026-12-03) |
 
 ## 검토 질의
 
@@ -403,6 +407,7 @@ started: 2026-12-01
 | 19 | 2026-12-01 | 1단계 · 절차 5 (6, 요청자 확인 7 다시) | 지금(#2 SG 행도 체크박스로 고를 수 있음 · #3-1 SG 이름도 입력 필드)과 안 1(#2 SG 행 체크박스 비활성 · #3-1 SG 이름은 글로) 차이를 보이고 다시 물음: 안 1 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-03-01-01-R02 | | 안 1 (2026-12-01) |
 | 20 | 2026-12-01 | 2단계 · 절차 6 (1) | 정책 수정 범위 3 (DS-0029 사용 중 Protocol 삭제): 안 가 이대로 결정 / 안 나 이대로 결정 / 논의 중으로 둠. 1 · 2(DS-0027 · DS-0028)는 요청자 답(고객 확인)대로 논의 중. 3단계로 넘어갈지 함께 | DS-0029 · TI-STN-03-01-01 · TI-STN-03-02-01 #2 | | 논의 중으로 둠 (2026-12-01) — DS-0029 논의 중, 3단계 질문 대기 Q3 |
 | 21 | 2026-12-02 | 3단계 · 공통 3-2 (예외) | L-IOS LNB(`Navigation/LNB` 열린 메뉴 = Setting) 하위 메뉴가 IA와 다름(Protocol Setting 없음 · `Sub menu`) — Common UX 변형 고침을 Common UX 담당에게 맡길지 | LI-STN-03-01 · LI-STN-03-01-02 · LI-STN-03-01-02-01 · LI-STN-03-02 · LI-STN-03-02-02 LNB | Common UX 변형 그대로 둠 (화면에서 고치지 않음) | Common UX 담당에게 맡김 (2026-12-02) |
+| 22 | 2026-12-03 | 4단계 · 절차 1 기계 검사 (예외) | Common UX `Table/Cell` Align=Center · Right 변형의 글이 Text 속성에 연결돼 있지 않음(화면에 「Text」로 보임) — 컴포넌트 고침을 Common UX 담당에게 맡길지 | TI-STN-03-02-02-V · LI-STN-03-02-02 Operation Conditions 표 | 작업 페이지 인스턴스 글을 속성 값으로 직접 맞춤 (컴포넌트는 그대로) | Common UX 담당에게 맡김 (2026-12-03) |
 
 ## 이 작업의 논의 대상
 
@@ -415,4 +420,4 @@ started: 2026-12-01
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: Confirm_036 새 줄 (Protocol · Process 삭제 확인, TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01) / Confirm_010 · Confirm_012 사용 화면에 TI-STN-03-02-01 더함 / Alert_017 사용 화면에 TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01 · TI-STN-03-02-02-M 더함 / Confirm_009 사용 화면에서 TI-STN-03-01-01 · TI-STN-03-01-02-01-M 뺌 (C6) (`alert/alert-catalog.csv`, 2026-12-01)
+- 고친 카탈로그 줄: Confirm_036 새 줄 (Protocol · Process 삭제 확인, TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01) / Confirm_010 · Confirm_012 사용 화면에 TI-STN-03-02-01 더함 / Alert_017 사용 화면에 TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01 · TI-STN-03-02-02-M 더함 / Confirm_009 사용 화면에서 TI-STN-03-01-01 · TI-STN-03-01-02-01-M 뺌 (C6) (`alert/alert-catalog.csv`, 2026-12-01) / Alert_057 새 줄 (Extraction Protocol 25개일 때 [Copy], TI-STN-03-02, Q11 · C28, 2026-12-03)
