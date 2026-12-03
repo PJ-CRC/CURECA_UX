@@ -338,7 +338,7 @@ started: 2026-12-01
 | Q8 | Operation conditions Temp.를 Heating 없는 Plate(4 · 5 · 7 · 8) Step에서도 설정하는지 (POL-TST-007 규칙 3) | TI-STN-03-02-02-M #2 (V · L 보기 값) | | O | Heating Plate만 (2026-12-02) → C26 |
 | Q9 | Extraction Protocol이 25개일 때 [Copy] 동작 (POL-TST-006 규칙 7) | TI-STN-03-02 목록 [Copy] | | - (T-IOS만) | Alert 노출 (2026-12-02) → C27, Alert 코드 · 문구는 Q11 |
 | Q10 | 장비 통합 상태로 비활성일 때 안내 배너를 보이는지 (POL-TST-001 규칙 3은 Policy Setting 규칙) | TI-STN-03-01 · 03-02 #4 · [Copy], TI-STN-03-01-02-01-V #2, TI-STN-03-02-02-V #4 | | - (T-IOS만) | 보이지 않음 (2026-12-02) — 화면 그대로 |
-| Q11 | Extraction Protocol이 25개일 때 [Copy] 선택 시 띄울 Alert 코드 · 문구 (Q9 답 Alert 노출, 카탈로그에 맞는 Alert 없음) | TI-STN-03-02 #5-5 | | - (T-IOS만) | |
+| Q11 | Extraction Protocol이 25개일 때 [Copy] 선택 시 띄울 Alert 코드 · 문구 (Q9 답 Alert 노출, 카탈로그에 맞는 Alert 없음) | TI-STN-03-02 #5-5 | | - (T-IOS만) | 새 Alert 안대로 (2026-12-03) → C28, Alert_057 |
 
 ## 변경 확인
 
@@ -407,7 +407,7 @@ started: 2026-12-01
 | 19 | 2026-12-01 | 1단계 · 절차 5 (6, 요청자 확인 7 다시) | 지금(#2 SG 행도 체크박스로 고를 수 있음 · #3-1 SG 이름도 입력 필드)과 안 1(#2 SG 행 체크박스 비활성 · #3-1 SG 이름은 글로) 차이를 보이고 다시 물음: 안 1 / 바꾸지 않음 / 이번엔 안 함 | TI-STN-03-01-01-R02 | | 안 1 (2026-12-01) |
 | 20 | 2026-12-01 | 2단계 · 절차 6 (1) | 정책 수정 범위 3 (DS-0029 사용 중 Protocol 삭제): 안 가 이대로 결정 / 안 나 이대로 결정 / 논의 중으로 둠. 1 · 2(DS-0027 · DS-0028)는 요청자 답(고객 확인)대로 논의 중. 3단계로 넘어갈지 함께 | DS-0029 · TI-STN-03-01-01 · TI-STN-03-02-01 #2 | | 논의 중으로 둠 (2026-12-01) — DS-0029 논의 중, 3단계 질문 대기 Q3 |
 | 21 | 2026-12-02 | 3단계 · 공통 3-2 (예외) | L-IOS LNB(`Navigation/LNB` 열린 메뉴 = Setting) 하위 메뉴가 IA와 다름(Protocol Setting 없음 · `Sub menu`) — Common UX 변형 고침을 Common UX 담당에게 맡길지 | LI-STN-03-01 · LI-STN-03-01-02 · LI-STN-03-01-02-01 · LI-STN-03-02 · LI-STN-03-02-02 LNB | Common UX 변형 그대로 둠 (화면에서 고치지 않음) | Common UX 담당에게 맡김 (2026-12-02) |
-| 22 | 2026-12-03 | 4단계 · 절차 1 기계 검사 (예외) | Common UX `Table/Cell` Align=Center · Right 변형의 글이 Text 속성에 연결돼 있지 않음(화면에 「Text」로 보임) — 컴포넌트 고침을 Common UX 담당에게 맡길지 | TI-STN-03-02-02-V · LI-STN-03-02-02 Operation Conditions 표 | 작업 페이지 인스턴스 글을 속성 값으로 직접 맞춤 (컴포넌트는 그대로) | |
+| 22 | 2026-12-03 | 4단계 · 절차 1 기계 검사 (예외) | Common UX `Table/Cell` Align=Center · Right 변형의 글이 Text 속성에 연결돼 있지 않음(화면에 「Text」로 보임) — 컴포넌트 고침을 Common UX 담당에게 맡길지 | TI-STN-03-02-02-V · LI-STN-03-02-02 Operation Conditions 표 | 작업 페이지 인스턴스 글을 속성 값으로 직접 맞춤 (컴포넌트는 그대로) | Common UX 담당에게 맡김 (2026-12-03) |
 
 ## 이 작업의 논의 대상
 
@@ -420,4 +420,4 @@ started: 2026-12-01
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: Confirm_036 새 줄 (Protocol · Process 삭제 확인, TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01) / Confirm_010 · Confirm_012 사용 화면에 TI-STN-03-02-01 더함 / Alert_017 사용 화면에 TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01 · TI-STN-03-02-02-M 더함 / Confirm_009 사용 화면에서 TI-STN-03-01-01 · TI-STN-03-01-02-01-M 뺌 (C6) (`alert/alert-catalog.csv`, 2026-12-01)
+- 고친 카탈로그 줄: Confirm_036 새 줄 (Protocol · Process 삭제 확인, TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01) / Confirm_010 · Confirm_012 사용 화면에 TI-STN-03-02-01 더함 / Alert_017 사용 화면에 TI-STN-03-01-01 · TI-STN-03-01-02-01-M · TI-STN-03-02-01 · TI-STN-03-02-02-M 더함 / Confirm_009 사용 화면에서 TI-STN-03-01-01 · TI-STN-03-01-02-01-M 뺌 (C6) (`alert/alert-catalog.csv`, 2026-12-01) / Alert_057 새 줄 (Extraction Protocol 25개일 때 [Copy], TI-STN-03-02, Q11 · C28, 2026-12-03)
