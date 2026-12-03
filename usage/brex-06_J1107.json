@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1107",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T17:01:44+09:00",
+  "from": "2026-12-03T17:01:21+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: POL-MAT-007 Consumable·Reagent 적재 (Tray, Trolley) (J1107)",
+  "models": {
+    "claude-opus-5-5": 2
+  },
+  "calls": 2,
+  "input": 3,
+  "cacheWrite": 3656,
+  "cacheRead": 311817,
+  "output": 2067,
+  "total": 317543,
+  "usd": 0.133,
+  "workMin": 0.3
+}
