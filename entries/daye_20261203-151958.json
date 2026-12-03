@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261203-151958",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-03T15:19:58+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "COMM-5-t · COMM-5-h(1/2) · COMM-5-q",
+  "nodeId": "1364:10524",
+  "type": "",
+  "text": "Common UX 조건 글을 comm-index에 맞춤",
+  "note": "COMM-5-t 조건: 「필드 크기는 … 짧지 않게)」 끝에 「. 배치(영역 · 열 너비)가 정해진 화면은 그 배치에 맞춤」, 라벨 「필요 시 필드 위」→「필요 시 SB마다 필드 위」. COMM-5-h(1/2) 라벨 같은 고침. COMM-5-q 토글 조건 → 「데이터의 상태값(…)을 바꾸는 토글은 … Basic+Label, 설정처럼 기능을 켜고 끄는 토글(…)은 Basic」. 글자 모양 그대로, 넘침 없음 확인.",
+  "shot": ""
+}
