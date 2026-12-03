@@ -260,6 +260,15 @@ started: 2026-12-03
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | 검사 정책 설정 배너 Default 항상 노출 | 장비 통합 상태가 Not Initialized · Ready가 아닐 때만 배너 노출 | | TI-STN-01 #1 | POL-TST-001 규칙 3 | - (L 배너는 T-IOS 안내) | O | |
+| C2 | 비활성 범위 ② ~ ⑦ 기능 버튼 | ② ~ ⑨ 모든 기능 버튼 · 입력 비활성 (⑧ · ⑨ 더함) | | TI-STN-01 #1 | POL-TST-001 규칙 3 | - (T만 설정) | O | |
+| C3 | Allow Protocol Changes Before Test 화면 예시 Off (디스크립션은 On) | 화면 예시 토글 On (기본 On) | | TI-STN-01 #6-2, LI-STN-01 #6-2 | POL-TST-001 규칙 8 | O | O | |
+| C4 | 안내 글 Run Preparation Step 4를 건너뜀 | Run Preparation Step 2(Check Test Protocol)를 건너뜀 | ‘Run Preparation Step. 4’ will be skipped. → ‘Run Preparation Step. 2’ will be skipped. | TI-STN-01 #6-2, LI-STN-01 #6-2 | POL-TST-001 규칙 8, DS-0024 | O | O | |
+| C5 | 저장하지 않고 다른 메뉴로 나갈 때 정의 없음 | 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 나가면 Confirm_016 노출 | | TI-STN-01 #9 | Alert 카탈로그 Confirm_016 (System Setting · LIS Setting과 같게) | - (T만 설정) | O | |
+| C6 | 검사 항목 예시 RP1A · Allplex_HPV28 | 검사 항목 UI 표기 | RP1A → RP1 · Allplex_HPV28 → Allplex HPV28 | LI-STN-01-02 #1 | `glossary/test-items.csv`, 반영 대기 LI-STN-01-02-R01 | O | - | |
+| C7 | 검사 항목 예시 RB · HPV28 | 검사 항목 UI 표기 | RB → PB · HPV28 → Allplex HPV28 | TI-STN-01-03 #2 | `glossary/test-items.csv`, 반영 대기 TI-STN-01-03-R01 | - (T 단독) | - | |
+| C8 | Tip 이름 300 ㎕ Tip · 1,000 ㎕ Tip | μL 표기 | 300 ㎕ Tip → 300 μL Tip · 1,000 ㎕ Tip → 1000 μL Tip | TI-STN-01-01 #3 | `glossary/glossary.md` 표기 규칙, 반영 대기 TI-STN-01-01-R01 | - (T 단독) | - | |
+| C9 | Quantity `{수량} ea/{단위}`, MM Tube 14 ea/rack | Consumable 수량 표기 `{수량} ea ({n} {단위})`, MM Tube 단위 socket | 24 ea/rack → 24 ea (1 rack) · 48 ea/rack → 48 ea (1 rack) · 14 ea/rack → 14 ea (1 socket) · 96 ea/rack → 96 ea (1 rack) | TI-STN-01-01 #3 | `glossary/glossary.md` 표기 규칙, `glossary/consumables.csv`, 반영 대기 TI-STN-01-01-R02 · R04 | - (T 단독) | - | |
 
 ## 검토 질의
 
