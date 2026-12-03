@@ -2,11 +2,11 @@
   "id": "brex-gram-2_R018",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-03T09:18:01+09:00",
+  "status": "진행 중",
+  "at": "2026-12-03T09:18:28+09:00",
   "createdAt": "2026-12-01T09:49:21+09:00",
   "by": "하승현",
-  "doneBy": "하승현",
+  "doneBy": "Claude",
   "pc": "BREX_GRAM_2",
   "reqId": "R018",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,36 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-538613\n\n위 피그마 링크 참고하여 단계별로 진행해줘.",
-  "note": "",
+  "note": "Q11 · Q22 답 반영, 작업 기록 이어 가기\n\n작업 기준: basis 2026-12-01 09:55 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 @원본 · UX가이드 Common UX 가이드 (UX가이드_Common) · 기준데이터 없음 · 화면 정의서 없음)",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "4675:27481",
-      "name": "TI-STN-03-01-02-01-M"
-    },
-    {
-      "nodeId": "4673:6200",
-      "name": "TI-STN-03-02"
-    },
-    {
-      "nodeId": "4675:2176",
-      "name": "TI-STN-03-02-02-V"
-    },
-    {
-      "nodeId": "4675:27849",
-      "name": "TI-STN-03-02-02-M"
-    },
-    {
-      "nodeId": "4754:7462",
-      "name": "TI-STN-03-02-02-M/Case"
-    },
-    {
-      "nodeId": "4675:25356",
-      "name": "LI-STN-03-02-02"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
