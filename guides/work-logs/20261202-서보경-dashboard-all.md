@@ -1,4 +1,4 @@
-맞음 (2026-12-03) |맞음 (2026-12-03) |맞음 (2026-12-03) |맞음 (2026-12-03) |맞음 (2026-12-03) |---
+---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Dashboard(All)
@@ -230,7 +230,7 @@ started: 2026-12-02
 | C7 | 안내 문구 `Change how this instruments appears on your dashboard.` | `this instrument` (반영 대기 TI-ADS-P-R02) | Change how this instruments appears on your dashboard. → Change how this instrument appears on your dashboard. | TI-ADS-P 안내 문구 | 영어 문법, 1단계 Q2 | 단독 | - | 맞음 (오타, 2026-12-02) |
 | C8 | #1 값이 있는데 글자 수 `0 / 30` | `26 / 30` (입력값 「CURECA 1, Main building 2F」 26자, 반영 대기 TI-ADS-P-R03) | | TI-ADS-P #1 | COMM-5-t 글자 수 제한 표기, 1단계 Q3 | 단독 | - | 맞음 (기계 검사, 2026-12-02) |
 | C9 | #1 「최대 30자까지 입력 가능」만 있음 | #1에 「최대 30자. 비우고 저장하면 Display Name을 지우고 CURECA (Index)로 보임」, 바꿀 수 있는 User Type은 기존 그대로 (반영 대기 TI-ADS-P-R04) | | TI-ADS-P #1 | POL-COM-005 정의, COMM-5-t, 1단계 Q8 | 단독 | O | 맞음 (기계 검사, 2026-12-02) |
-| C10 | #11 「전체 화면 모드에서는 우측 상단의 [X] 버튼」, 전체 화면 모양은 「하단 이미지 참조」(이미지 없음) | [X] 위치 우측 상단 → 우측 하단 Floating Button, 전체 화면 모습을 Case 1로 그림 (요청자가 asis 페이지에 둔 이미지 · COMM-5-c Type 4 Expand Button) | | TI-ADS #11 · TI-ADS/Case Case 1 | 요청자 (2026-12-02 이미지, 요청자 확인 5), COMM-5-c Type 4 | 단독 | O | |
+| C10 | #11 「전체 화면 모드에서는 우측 상단의 [X] 버튼」, 전체 화면 모양은 「하단 이미지 참조」(이미지 없음) | [X] 위치 우측 상단 → 우측 하단 Floating Button, 전체 화면 모습을 Case 1로 그림 (요청자가 asis 페이지에 둔 이미지 · COMM-5-c Type 4 Expand Button) | | TI-ADS #11 · TI-ADS/Case Case 1 | 요청자 (2026-12-02 이미지, 요청자 확인 5), COMM-5-c Type 4 | 단독 | O | 맞음 (2026-12-03) |
 | C11 | #9 · #10 값이 0인 칸 표기 정의 없음 (화면은 '-') | #9 · #10에 「집계 값이 0이면 '-' 노출」 | | TI-ADS #9 · #10 | 기존 화면 (뒤 단계용 확인 항목 1) | 단독 | - | 맞음 (기존 화면, 2026-12-02) |
 | C12 | 장비 카드 머리 Error · Warning 개수에 번호 · 디스크립션 없음 | 번호 (12) Error · Warning 개수 추가, 화면에 보이는 것만 씀 | | TI-ADS #12 | 기존 화면 (`reference-rules/description.md` 4절 "빠짐없이") | 단독 | - | 맞음 (기존 화면, 2026-12-02) |
 | C13 | #11 · TI-ADS-P #0 · #1에 `공통 UX 참고` 없음 | `공통 UX 참고 : COMM-5-c` (#11) · `COMM-5-m` (TI-ADS-P #0) · `COMM-5-t` (TI-ADS-P #1) 추가 | | TI-ADS #11, TI-ADS-P #0 · #1 | Common UX (`flow/3-design.md` 공통 3-3) | 단독 | - | 맞음 (Common UX, 2026-12-02) |
