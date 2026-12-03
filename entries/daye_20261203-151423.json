@@ -15,5 +15,5 @@
   "type": "",
   "text": "Card/Header Table State(Default / Selected) 추가",
   "note": "고르면 상세가 바뀌는 카드(Inventory TI-IVT-03 등)의 고른 상태를 보여 줄 Variant가 없어 State를 더함. 40개 Variant마다 State=Selected를 만들어 80개. Selected = Header · Body에 2px 안쪽 파란 테두리(새 색 변수 CURECA/Palette Color/Blue/Selected 37,99,235, asis Inventory 고른 카드 색), 바탕은 그대로. 기존 인스턴스는 State=Default로 이어짐.",
-  "shot": ""
+  "shot": "shots/daye_20261203-151423.png"
 }
