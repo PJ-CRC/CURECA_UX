@@ -131,3 +131,5 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 | Notes | 화면 3 | |
 | Resolution Notes | 화면 3 | |
 | List | 화면 5 | |
+| Flexible Extraction | 화면 2 | |
+| STARlet | 화면 2 | |

@@ -125,6 +125,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 | 3 | Notes | Placeholder `Enter action details.` | 기존 원본 LI-EVT-01-P (C12) |
 | 4 | Updated | Updated Date/Time. 2026-09-29 16:01 / Updated by. ID123423 | 기존 원본 (C13) |
 | Case 1-2 | Notes 글자 수 | 0 /300자 | POL-EVT-002 (C11) |
+| Case 1-2 · Case 1-3 | Notes 입력 예 | Pick up failure confirmed | 기존 원본 케이스 |
 
 ## 화면 표기 글자
 
@@ -161,3 +162,6 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 | Resolution Notes | 케이스 Case 1-1 · Case 1-2 · Case 1-3 | |
 | Enter action details. | 화면 3 · 케이스 Case 1-1 | |
 | List | 화면 5 | |
+| Flexible Extraction | 화면 2 | |
+| STARlet | 화면 2 | |
+| Pick up failure confirmed | 케이스 Case 1-2 · Case 1-3 | |
