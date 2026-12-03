@@ -2274,7 +2274,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
         '</div>' + (r.case ? '<div class="h"><span class="cs" title="' + esc(r.work ? '작업 기록 ' + r.work : '새 작업') + '">' + esc(String(r.type || '').replace(/^케이스 /, 'Case ')) + '</span>' + (r.work ? '<span class="who">' + esc(r.work) + '</span>' : '') + '</div>' : '') + '<div class="q" title="' + esc(r.text) + '">요청 · ' + esc(String(r.text || '').split('\n')[0]) + '</div>' +
         ((r.images || []).length ? '<div class="ims">' + r.images.map(function(m){ var ex = ((/\.([a-z0-9]+)$/i.exec(m.file || '') || [])[1] || '').toLowerCase(); if (!attImg(ex)) return '<a class="doc" href="' + esc(m.file) + '" target="_blank" rel="noopener" title="' + esc(m.name || '첨부') + ' · 원본 보기"><b>' + esc(ex.toUpperCase()) + '</b></a>'; return '<a href="' + esc(m.file) + '" target="_blank" rel="noopener" title="' + esc(m.name || '첨부 이미지') + ' · 원본 보기"><img loading="lazy" alt="첨부 이미지" src="' + esc(m.small || m.file) + '"></a>'; }).join('') + '</div>' : '') +
         askOpenHtml(r) +
-        '<div class="a' + (r.note ? '' : ' wait') + (hasAsk(r) ? ' after-ask' : '') + '">' + (r.note ? noteHtml(r.note) : esc(WAIT[r.status] || '')) + '</div>' +
+        '<div class="a' + (r.note ? '' : ' wait') + (hasAsk(r) ? ' after-ask' : '') + '">' + (r.note ? (r.status === '보류' ? window.WBMD.card(noteHtml(r.note)) : noteHtml(r.note)) : esc(WAIT[r.status] || '')) + '</div>' +
         rawHtml(r) +
         fixedHtml(r) +
         askHtml(r) +

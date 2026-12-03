@@ -2,6 +2,8 @@
 
 > 이 문서는 `CLAUDE.md`에서 나눈 것이다. `CLAUDE.md`의 범위 · 공통 규칙(팀 · 중복 처리 금지 · 사용량 · UTF-8 전송 · 주의)을 함께 따른다. 다른 종류의 일이 이어지면 `CLAUDE.md` 「작업별 문서」 표의 그 문서를 읽는다.
 
+작업 note는 `jobs.md` 「note 쓰는 법」대로 쓴다(첫 줄 결과 · 머리표 덩어리 · 보류면 질문 모양).
+
 작업은 `GET /api/jobs`로 읽고, 처리한 뒤 `POST /api/jobs {action:'update', id, status, note}`로 바꾼다(공통: `jobs.md` 첫머리).
 
 - **guide (새 UX 문서 만들기 — 모든 카테고리)**: **`ux-docs-new.md`를 Read해 그대로 따른다**(참고 파일 읽기 · 시스템 기준 · 문서 구조 · meta.json · 이미지). 아래 공통 절(작업 기준 · 카테고리 · 파일형 · 수정본)도 함께 따른다.

@@ -320,3 +320,28 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .appnav-pop select,.appnav-pop textarea,.appnav-pop button{margin:0;max-width:none;box-shadow:none;letter-spacing:normal}
 .appnav-pop .cmp select{width:auto;min-width:0}
 .appnav-pop .cmp textarea{width:100%;height:auto;box-sizing:border-box}
+/* 질문 카드(2026-12-03, mdview.js WBMD.card): 고를 질문이 있는 답변 = 요약 → 「답해 주실 것」 카드 → 나머지 · 규칙 점검은 접음 */
+.md .qcard{margin:12px 0 4px;padding:12px 14px 14px;border:2px solid color-mix(in srgb,var(--warn) 55%,transparent);border-radius:12px;background:var(--surface)}
+.md .qcard>.qcard-h{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--warn)}
+.md .qcard .qblk,.md .qcard .qcard-row>.qblk{display:flex;flex-direction:column}
+.md .qcard .qblk+.qblk,.md .qcard .qcard-row+.qcard-row,.md .qcard .qblk+.qcard-row,.md .qcard .qcard-row+.qblk{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.md .qcard .qblk>p.qh{order:0;margin:0;font-size:14.5px}
+.md .qcard .qblk>.qmeta{order:1}
+.md .qcard .qblk>.qnote{order:2;margin:4px 0 0 0;font-size:13px;color:var(--ink-2)}
+.md .qcard .qblk>ul.qopt{order:3;list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.md .qcard .qblk>.qin{order:4}
+.md .qcard .qblk>.qbasis{order:5;margin:8px 0 0;font-size:12px;color:var(--ink-3)}
+.md .qcard ul.qopt>li{margin:0;padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface)}
+.md .qcard ul.qopt>li+li{margin-top:0}
+.md .qcard ul.qopt>li.rec{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.md .qcard ul.qopt .qsub{display:block;margin-top:3px;font-size:12.5px;line-height:1.5}
+.md .qcard .qmeta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 10px;margin:6px 0 0;font-size:12.5px}
+.md .qcard .qmeta dt{color:var(--ink-3);font-weight:600}
+.md .qcard .qmeta dd{margin:0;color:var(--ink-2)}
+.md .qcard td .qtd ul.qopt,.md .qcard .qtd ul.qopt{margin:10px 0 0}
+.md details.nrest{margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--surface)}
+.md details.nrest>summary{cursor:pointer;padding:9px 0;font-size:13px;font-weight:600;color:var(--ink-2);list-style-position:inside}
+.md details.nrest[open]{padding-bottom:10px}
+.md details.nrest.ntail>summary{font-weight:500;color:var(--ink-3)}
+.md ul.qopt .qwhy{color:var(--ok)}
+.md .qcard ul.qopt .qwhy{display:block;margin-top:2px}

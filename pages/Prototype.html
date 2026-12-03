@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="appnav.css">
 <script src="common.js"></script>
+<script src="mdview.js"></script>
 <style>
 :root{
   --canvas:#dcdee2;   /* 작업대 회색 — 나머지 색은 appnav.css 공통(A 잉크) */
@@ -90,7 +91,8 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
 .jobs li{padding:6px 0;border-top:1px solid var(--line)}
 .jobs li:first-child{border-top:0}
 .jobs b{font-weight:700}
-.jobs .nt{display:block;color:var(--ink-3);white-space:pre-wrap}
+.jobs .nt{display:block;margin-top:4px;color:var(--ink-2);font-size:13px;line-height:1.55}
+.jobs .nt .md p{margin:2px 0}
 /* 오른쪽: 프로토타입 */
 #stageWrap{flex:1;min-width:0;display:flex;flex-direction:column}
 .vbar{display:flex;align-items:center;gap:6px;padding:5px 10px;min-height:40px;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
@@ -267,7 +269,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
     $('figBtn').href = 'https://www.figma.com/design/' + P.fileKey + '/file' + (P.start ? '?node-id=' + P.start.replace(':', '-') : '');
     var js = JOBS.slice(0, 5);
     $('jobSec').hidden = !js.length;
-    $('jobs').innerHTML = js.map(function(j){ return '<li><b>' + esc(j.id) + '</b> ' + esc({ 'prototype': '만들기', 'prototype-edit': '수정', 'prototype-sync': 'Figma 맞추기' }[j.kind] || j.kind) + ' · ' + esc(j.status) + ' · ' + esc(fmt(j.updatedAt)) + (j.note ? '<span class="nt">' + esc(j.note) + '</span>' : '') + '</li>'; }).join('');
+    $('jobs').innerHTML = js.map(function(j){ return '<li><b>' + esc(j.id) + '</b> ' + esc({ 'prototype': '만들기', 'prototype-edit': '수정', 'prototype-sync': 'Figma 맞추기' }[j.kind] || j.kind) + ' · ' + esc(j.status) + ' · ' + esc(fmt(j.updatedAt)) + (j.note ? '<div class="nt">' + (window.WBMD ? window.WBMD.note(j.note) : esc(j.note)) + '</div>' : '') + '</li>'; }).join('');
     renderScr();
   }
   function picked(){ return Array.prototype.slice.call($('stale').querySelectorAll('input[data-i]:checked')).map(function(c){ return P.stale[+c.dataset.i]; }).filter(Boolean); }
