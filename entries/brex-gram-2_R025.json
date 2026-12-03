@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R025",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-03T16:56:59+09:00",
+  "status": "보류",
+  "at": "2026-12-03T17:02:59+09:00",
   "createdAt": "2026-12-03T16:06:50+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,13 +18,17 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-522140\n\n위 링크, 작업 페이지에 작업 진행해줘.",
-  "note": "1단계 답 Q1 ~ Q20 반영 끝, 2단계 근거 · 분석 진행 중\n\n작업 기준: basis 2026-12-03 16:09 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "케이스 3 · 1 ~ 2단계 · 20261203-하승현-policy-setting — 1단계 답(Q1 ~ Q20)을 반영하고 2단계 근거 · 분석을 마쳤습니다. 3단계로 넘어가기 전에 두 가지를 답해 주세요.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 함께 적어 주세요.\n\nQ21 Admin이 볼 때의 Policy Setting 화면을 따로 그릴까요?\n  - 그림\n      고르면: Admin 화면(NC/PC Dispensing Order · Sample Dispensing Options 영역 없음)을 케이스 화면으로 T · L 각각 더 그립니다.\n  - 그리지 않음\n      고르면: 지금처럼 Service 화면 하나만 그리고, 두 영역은 디스크립션의 노출 조건(User Type이 Service일 때만)으로만 적습니다.\n  Policy Setting은 User Type에 따라 보이는 영역이 달라집니다. 기존 화면은 Service 화면만 그리고 노출 조건을 글로 적었습니다.\n  근거: POL-TST-001 규칙 4 · POL-ACC-001 규칙 5 · TI-STN-01 #7 · #8 · LI-STN-01 #4 · #5\nQ22 3단계(화면 설계)로 넘어갈까요?\n  - 이대로 진행\n      고르면: 3단계에서 8개 화면을 「Policy Setting_tobe(작업중)」 페이지에 다시 그립니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 곳을 2단계에서 고친 뒤 다시 여쭙니다.\n\n**[2단계 결과]**\n- 읽은 강도: 요건 1 케이스 3 (다시 그리기), 경로 분기 기준 8 그대로 (정책 POL-TST-001 ~ 005 · 010 · POL-ACC-001, 기준데이터, Alert 카탈로그, 권한 · 모드 표)\n- 0번 User Type · L-IOS Client Mode: 권한 · 모드 표와 기존 화면 값이 같음\n- 정책 수정 범위: 없음 (정해지지 않은 것은 4단계에서 묻는 질문 대기 Q1 ~ Q5로 둠)\n- 영향 화면 · 요건 목록에 더한 화면: 없음\n\n**[기존 화면이 정책과 달라 바꿔 그릴 곳 (4단계에서 확인)]**\n- Policy Setting (TI-STN-01) #1 배너: 항상 노출 → 장비 통합 상태가 Not Initialized · Ready가 아닐 때만 노출 (POL-TST-001 규칙 3)\n- Policy Setting (TI-STN-01) #1 비활성 범위: ② ~ ⑦ → ② ~ ⑨ 모든 기능 (POL-TST-001 규칙 3)\n- Policy Setting (TI-STN-01 · LI-STN-01) #6-2 토글 예시: Off → On (기본 On, POL-TST-001 규칙 8)\n- Policy Setting (TI-STN-01 · LI-STN-01) #6-2 안내 글: ‘Run Preparation Step. 4’ will be skipped. → ‘Run Preparation Step. 2’ will be skipped. (POL-TST-001 규칙 8 · DS-0024)\n- Policy Setting (TI-STN-01): 저장하지 않고 다른 메뉴로 나가면 Confirm_016 「Leave without saving?」 (같은 Setting 메뉴 System Setting · LIS Setting과 같게)\n- 검사 항목 · Tip · Quantity 표기: 1단계 답 Q10 · Q11 · Q13 ~ Q15대로\n\n**[정책 · 기준 자료에 없어 4단계에서 여쭐 것 (먼저 기존대로 그림)]**\n- Q1 Cost Setting: 통화를 바꿀 때 입력한 Cost 값을 환산할지\n- Q2 Comparison Simulation: 고른 날에 검사가 없을 때 보여 줄 것\n- Q3 Cost Setting · Extraction Module Usage Setting: 바꾼 뒤 [Close]로 닫을 때 다시 물을지\n- Q4 Analyze Breakpoint: Breakpoint 계산 방식 · 그래프 표시 항목\n- Q5 L-IOS Policy Setting: Cost Setting 없이 Analyze Breakpoint를 누를 때\n\n**[한 일]**\n- 반영 대기 17개를 「작업 중」으로, Policy Setting (LI-STN-01) Cost Setting 항목은 「반영 완료 (이미 없음)」, Policy Setting (TI-STN-01) 패널 Ver · 작성자 항목은 「제외 (바꾸지 않음)」로 닫음\n- 작업 기록: 1단계 마침 점검 · 근거 절(읽은 자료 · 대조 · 용어 목록) · 질문 대기 Q1 ~ Q5 · 변경 확인 C1 ~ C9 기입\n\n규칙 점검: 1단계 절차 5 「답을 받은 뒤」 · 2단계 절차 1 ~ 6 · 「하지 않는 것」(반영 대기 항목을 이 단계에서 만들지 않음) 지킴\n\n작업 기준: basis 2026-12-03 16:09 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q21 ~ Q22에 답해 주세요",
+    "options": [],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-03T16:54:23+09:00",
