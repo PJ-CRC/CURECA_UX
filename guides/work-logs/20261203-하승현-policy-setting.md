@@ -250,6 +250,11 @@ started: 2026-12-03
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | 통화를 바꿀 때 이미 입력한 Cost 값의 처리 (환산 / 숫자 그대로 두고 통화 표시만 바꿈) (POL-TST-003 규칙 1은 "모든 단가 표시에 반영"만). 먼저 그림: 기존 (원문 "선택 값으로 출력 변경 & 통화 모두 반영") | TI-STN-01-01 #1 | | - (T 단독) | |
+| Q2 | 고른 날에 진행한 검사가 없을 때 Comparison Simulation에 보여 줄 것 (POL-TST-004 규칙 4 · 기존 원본에 없음). 먼저 그림: 기존 (빈 날 케이스 없음) | TI-STN-01-03 #2 · #3 | | - (T 단독) | |
+| Q3 | Cost Setting · Extraction Module Usage Setting에서 값을 바꾼 뒤 [Apply] 없이 [Close]로 닫을 때 다시 물을지 (Alert 카탈로그에 팝업 닫기용 Confirm 없음, 메뉴 이탈용 Confirm_016은 있음). 먼저 그림: 기존 (바로 닫힘) | TI-STN-01-01 #5, TI-STN-01-02 #2 | | - (T만 설정) | |
+| Q4 | Analyze Breakpoint의 Breakpoint 계산 방식과 그래프 표시 항목(축 · 범례 · Breakpoint 표시) 정의 (POL-TST-004 규칙 3 · 예외 "계산 방식은 화면에 정의가 없음", 반영 대기 TI-STN-01-04-R01). 먼저 그림: 기존 그래프 + 규칙 3 문장 | TI-STN-01-04 #1 · LI-STN-01-04 #1 | | O | |
+| Q5 | L-IOS Policy Setting에서 Cost Setting을 하지 않았을 때 Analyze Breakpoint를 누르면 보여 줄 것 (POL-TST-003 규칙 5 · Alert_046 사용 화면은 TI-STN-01만). 먼저 그림: 기존 (바로 팝업) | LI-STN-01 #3 | | - (T는 Alert_046) | |
 
 ## 변경 확인
 
