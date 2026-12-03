@@ -116,7 +116,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - 선택 시 해당 행 바로 아래(Index + 1)에 복사본 행 생성
   - 생성된 행은 목록에 바로 반영
   - 복사본 명칭 : 기존 Protocol명 + 언더바(_) + Copy, 동일 명칭 복사본이 있으면 맨 뒤 (N) 순번 부여(N은 1부터)
-  - <span style="color:red">Protocol이 최대 개수(25개)일 때 선택 시 Alert 노출</span>
+  - <span style="color:red">Protocol이 최대 개수(25개)일 때 선택 시 Alert 노출 : Alert_057</span>
 - 정책 참고 : POL-TST-006
 
 **5-6  상세 화면 이동 버튼**
@@ -143,8 +143,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
-
-- 없음
+| 5-5 | Alert | Alert_057 | Protocol이 최대 개수(25개)일 때 [Copy] 선택 시 | OK 선택 시 → 해당 Alert 닫힘, 목록 유지 |
 
 ## 화면 예시 글자
 
