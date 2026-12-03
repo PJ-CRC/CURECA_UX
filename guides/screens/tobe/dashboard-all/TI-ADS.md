@@ -29,10 +29,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 **0  Dashboard(All) 화면**
 - 정의
   - CURECA Instrument를 여러 개 설치할 경우 보여지는 메뉴이다. 각 Instrument의 통합 상태가 요약되어 보여진다.
-  - <span style="color:red">~~최대 3개 장비까지 보여지는 구조이며~~</span>
   - <span style="color:red">CURECA를 2대 이상 설치한 고객에게만 보이는 메뉴</span>
   - <span style="color:red">설치한 CURECA(최대 3대)를 Instrument 카드로 나란히 보여 줌</span>
-  - <span style="color:red">Instrument 카드 노출 순서 : 사용자가 입력한 CURECA 순서 그대로 (왼쪽부터, 다시 정렬하지 않음)</span>
+  - <span style="color:red">Instrument 카드 노출 순서 : CURECA Index 순서 (왼쪽부터 오름차순)</span>
 - User Type : Service, Admin, User
 - 정책 참고 : POL-COM-005
 
@@ -78,7 +77,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 
 **9  Instrument Status**
 - <span style="color:red">Instrument Status&Info 영역(Instrument Status · Instrument Info를 한 영역으로 묶음)의 위쪽 테두리 틀 안에 노출</span>
-- <span style="color:red">~~지정된 4개의 상태값만 표시하며, 각 상태값에 해당하는 Module 수를 집계하여 표시~~</span>
 - <span style="color:red">장비 모듈 상태 Ready, Running, Paused, Error 4개만 노출</span>
 - 각 상태값에 해당하는 Module 수를 집계하여 노출
 - <span style="color:red">집계 값이 0이면 '-' 노출</span>
@@ -87,14 +85,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 **10  Instrument Info**
 - <span style="color:red">Instrument Status&Info 영역 아래쪽에 노출</span>
 - <span style="color:red">영역 타이틀 오른쪽에 단위 (Instrument Unit : ea) 노출</span>
-- 해당 CURECA Instrument에 등록된 Module 중 <span style="color:red">~~사용 여부가 '사용' 상태인~~</span> <span style="color:red">Enabled인</span> Module의 수를 Type별로 집계하여 노출
+- 해당 CURECA Instrument에 등록된 Module 중 <span style="color:red">Enabled인</span> Module의 수를 Type별로 집계하여 노출
 - <span style="color:red">집계 값이 0이면 '-' 노출</span>
 - 정책 참고 : POL-EQP-009
 
 **11  [전체화면 보기] 버튼**
-- <span style="color:red">~~클릭 시 콘텐츠 영역이 전체 화면으로 확대되어 노출 (상세 UI는 하단 이미지 참조)~~</span>
 - <span style="color:red">클릭 시 브라우저 전체 화면 모드로 전환, LNB · GNB 없이 콘텐츠 영역(총 Today’s Orders · Instrument 카드)만 화면 전체에 맞춰 노출</span>
-- <span style="color:red">~~전체 화면 모드에서는 우측 상단의 [X] 버튼을 통해 기존 화면으로 복귀 가능~~</span>
 - <span style="color:red">전체 화면에서 우측 하단 [X] 버튼 클릭 시 전체 화면 모드를 끝내고 기존 화면으로 복귀</span>
 - <span style="color:red">공통 UX 참고 : COMM-5-c</span>
 - <span style="color:red">케이스 참고 : TI-ADS/Case > Case 1</span>
