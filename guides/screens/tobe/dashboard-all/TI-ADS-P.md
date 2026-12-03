@@ -29,13 +29,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 **0  메뉴**
 - CURECA 전체 Instrument의 표기명을 수정하는 Popup
 - User Type : Service, Admin, User
-- <span style="color:red">공통 UX 참고 : COMM-5-m</span>
+- 공통 UX 참고 : COMM-5-m
 
 **1  Display Name 필드**
 - 최대 30자까지 입력 가능
-- <span style="color:red">비우고 저장하면 Display Name을 지우고 CURECA (Index)로 노출</span>
-- <span style="color:red">공통 UX 참고 : COMM-5-t</span>
-- <span style="color:red">정책 참고 : POL-COM-005</span>
+- 비우고 저장하면 Display Name을 지우고 CURECA (Index)로 노출
+- 공통 UX 참고 : COMM-5-t
+- 정책 참고 : POL-COM-005
 
 **2  [Cancel] 버튼**
 - 클릭 시, 해당 Popup 닫히며, 변경사항 저장되지 않음.
