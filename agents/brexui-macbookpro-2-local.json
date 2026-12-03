@@ -1,18 +1,28 @@
 {
-  "reportAt": "2026-12-03T02:31:16+09:00",
+  "reportAt": "2026-12-03T09:42:30+09:00",
   "pc": "BREXui-MacBookPro-2.local",
   "slug": "brexui-macbookpro-2-local",
   "user": "유병규",
   "os": "mac",
   "version": "0.32.57",
-  "alive": false,
-  "status": "dead",
-  "msg": "마지막 처리: JOBS J013 · 컨텍스트 10%",
-  "statusAt": "2026-12-03T02:16:04+09:00",
+  "alive": true,
+  "status": "idle",
+  "msg": "요청을 기다리는 중",
+  "statusAt": "2026-12-03T09:42:16+09:00",
   "claude": "앱 내장",
   "claudeWay": "cli",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-03T09:41:35+09:00",
+      "kind": "start",
+      "text": "감시 시작"
+    },
+    {
+      "at": "2026-12-03T09:41:29+09:00",
+      "kind": "stop",
+      "text": "감시 중지 (업데이트)"
+    },
     {
       "at": "2026-12-02T13:09:43+09:00",
       "kind": "start",
