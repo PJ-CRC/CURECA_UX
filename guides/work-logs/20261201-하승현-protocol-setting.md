@@ -377,6 +377,7 @@ started: 2026-12-01
 | C29 | Pre-Treatment Protocol Items 최대 개수 정의 없음 | Items 최대 개수 제한 없음을 디스크립션에 더함 | | TI-STN-03-01 #3 · TI-STN-03-01-01 #1 · LI-STN-03-01 #3 | Q1의 답 (검토 질의 3) | O | O | 맞음 (2026-12-03) |
 | C30 | Process Setting 목록 최대 `N개` | 최대 제한 없음 | | TI-STN-03-01-02-01-M #3 | Q2의 답 (검토 질의 4) | - (T-IOS만) | O | 맞음 (2026-12-03) |
 | C31 | 사용 중(Applied)인 Protocol도 체크박스로 골라 [Delete] 가능 | Applied 행 Checkbox 비활성화 (선택 불가). 사용 중인 Protocol은 삭제할 수 없고, 다른 Protocol을 Apply한 뒤 삭제 | | TI-STN-03-01-01 #2 · TI-STN-03-02-01 #2, TI-STN-03-01-01 Case 2-2 조각 (Applied가 된 Test Protocol AA 행 체크박스 Disabled) | Q3의 답 (검토 질의 5) | - (T-IOS만) | O | 맞음 (2026-12-03) |
+| C32 | Process Guide 표 머리 `Process number` · `Process name` | 표 항목명 단어마다 첫 글자 대문자 (UX가이드 4장 공통 글자 규칙) | Process number → Process Number · Process name → Process Name | TI-STN-03-01-02-01-M 케이스 Case 1-1 | 요청자 확인 26의 답 | - (T-IOS만) | O | 맞음 (2026-12-03) |
 
 ## 검토 질의
 
