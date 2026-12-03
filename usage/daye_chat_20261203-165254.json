@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261203-165254",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T16:52:54+09:00",
+  "from": "2026-12-03T16:49:42+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서랑 반영대기 목록도 수정해",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 17
+  },
+  "calls": 17,
+  "input": 36,
+  "cacheWrite": 41815,
+  "cacheRead": 3919799,
+  "output": 20617,
+  "total": 3982267,
+  "usd": 1.531
+}
