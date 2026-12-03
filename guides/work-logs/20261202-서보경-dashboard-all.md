@@ -321,6 +321,16 @@ started: 2026-12-02
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: 없음 (영향 화면 없음)
+- 고친 카탈로그 줄: 없음
+- 5단계 정보 업데이트 (2026-12-03, Workbench R012):
+  - 1 IA: 해당 없음 (새 CID · 바뀐 IA 내용 없음 - TI-ADS · TI-ADS-P 모두 `ia/ia-screens.csv`에 있고 이름 그대로. 화면 정보 이름 오타 C6은 화면 MD만)
+  - 2 반영 대기: TI-ADS-R01 ~ R05 · TI-ADS-P-R01 ~ R04 9개 `반영 완료 (2026-12-03)`, `pending/closed.md`로 옮김
+  - 3 User Type · L-IOS Client Mode: `policy/permission-matrix.csv`에 `Dashboard(All),,All,O,O,O,T-IOS만` 줄 더함 (질문 대기 Q2 답). L-IOS Client Mode는 해당 없음 (두 화면 T-IOS 단독, `client_mode: []`)
+  - 4 정책: 해당 없음 (이 작업의 논의 대상 없음)
+  - 5 언어셋: `db/dashboard-all.md`에 Module 이름 ref 8줄 더함 (DB 맞춤 (CID 추가)), 변경 2줄 LID-DAS-036 · 037은 CID가 이미 있어 이력만 (`변경 (ID 변경)`), 신규 3줄(LID-DAS-019 · 034 · TMG-028)은 CID가 이미 있음. `db/history.md` 10줄, 화면 MD TI-ADS 표기 글자 표 2칸 채움
+  - 6 Common UX: 하지 않음 (규칙)
+  - 7 화면 변경 이력: TI-ADS · TI-ADS-P 2줄
+  - 8 Alert · Confirm 페이지: 해당 없음 (고친 카탈로그 줄 없음)
+  - 9 모아 둔 질문: 없음
 - 고친 기준 자료: `glossary/terms.csv` 「CURECA 통합 장비」 줄 더함 (후보, 2026-12-03 요청자 확인 17의 답)
