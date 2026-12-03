@@ -255,6 +255,7 @@ started: 2026-12-02
 | C29 | 디스크립션의 빨간 글 (변경 확인 · 질문 대기의 답으로 바뀐 글: TI-ADS #0 · #9 · #10 · #11 · #12 · TI-ADS/Case Case 1-1 설명, TI-ADS-P #0 · #1) | 빨간색을 검정(행의 기본 글색)으로 바꿈 - 글은 그대로 | | TI-ADS #0 · #9 ~ #12 · TI-ADS/Case Case 1-1 · TI-ADS-P #0 · #1 | 검토 질의 6 | 단독 | - | 맞음 (2026-12-03) |
 | C30 | 디스크립션에서 CURECA 한 대(여러 Module을 묶은 장비 전체)를 부르는 말: 「CURECA Instrument」 · 「각 Instrument」 · 「선택한 Instrument」 · 「Instrument 이름」 · 「(CURECA) Instrument Dashboard」 · #12 「CURECA 전체(장비 통합)」 · TI-ADS-P 「CURECA 전체 Instrument」 | 「CURECA 통합 장비」(「Instrument Dashboard의」 → 「CURECA 통합 장비 Dashboard의」, 「CURECA Instrument Dashboard에」 → 「CURECA 통합 장비의 Dashboard에」). 화면 라벨(Instrument Status&Info · Instrument Status · Instrument Info · Instrument Unit)과 카드 이름 「Instrument 카드」는 그대로. 글색은 C29대로 검정 | | TI-ADS #0 · #1 · #2 · #3 · #4 · #5 · #6 · #7 · #8 · #10 · #12, TI-ADS-P #0 | 요청자 확인 17의 답, `glossary/terms.csv` CURECA 통합 장비 | 단독 | - | 맞음 (2026-12-03) |
 | C31 | 디스크립션의 카드 이름 「Instrument 카드」 (C30에서 그대로 둠) | 「CURECA 통합 장비 카드」 (화면 MD 「화면에 넣은 값」 표의 같은 말도) | | TI-ADS #0 · #11 · TI-ADS/Case Case 1-1 | 요청자 확인 18의 답 | 단독 | - | 맞음 (2026-12-03) |
+| C32 | #6 Test Status 시간 값 `7 h 51 m` · `14 h 55 m` (숫자 · 단위 띄어 씀) | 언어셋 DB 표기(LID-TMG-028 `00h 00m`)대로 `07h 51m` · `14h 55m` - 본 화면 카드 3개와 Case 1-1 조각 모두 | 7 h 51 m → 07h 51m · 14 h 55 m → 14h 55m (표기 `00h 00m`) | TI-ADS #6 · TI-ADS/Case Case 1-1 | 요청자 확인 21의 답 | 단독 | O | 맞음 (2026-12-03) |
 
 ## 검토 질의
 
@@ -311,7 +312,7 @@ started: 2026-12-02
 | 18 | 2026-12-03 | 4단계 · 절차 2 순서 5 (C30 범위, R012 Q18) | 카드 이름 「Instrument 카드」도 「CURECA 통합 장비 카드」로 바꿀지 (화면 요소 이름이라 C30에서 바꾸지 않음) | TI-ADS #0 · #11 · TI-ADS/Case Case 1-1 | 지금 그대로 | 카드도 바꿈 (2026-12-03) → C31 |
 | 19 | 2026-12-03 | 4단계 · 절차 3 (UX 확정, R012 Q19) | 검토 질의 1 ~ 7이 모두 풀림 - 최종으로 UX 확정을 할지 (18이 「카드도 바꿈」이면 고친 뒤 다시 물음) | 요건 1 | | 확정 (2026-12-03) |
 | 20 | 2026-12-03 | 4단계 · 절차 3 순서 2 (기계 검사 한 번 더, R012 Q20) | UX 확정이면 C22 ~ C30 화면(TI-ADS · TI-ADS/Case · TI-ADS-P)에 기계 검사를 한 번 더 할지 | TI-ADS · TI-ADS/Case · TI-ADS-P | | 검토함 (2026-12-03) |
-| 21 | 2026-12-03 | 4단계 · 절차 4 (언어셋 그 밖이 다름 - 띄어쓰기, R012 Q21) | TI-ADS #6 시간 값: 화면 「7 h 51 m」 ↔ 언어셋 DB 「00h 00m」 (LID-TMG-028) - 화면 글자로 / DB 글자로 / 다른 글자 | TI-ADS #6, LID-TMG-028 | 화면 그대로 | |
+| 21 | 2026-12-03 | 4단계 · 절차 4 (언어셋 그 밖이 다름 - 띄어쓰기, R012 Q21) | TI-ADS #6 시간 값: 화면 「7 h 51 m」 ↔ 언어셋 DB 「00h 00m」 (LID-TMG-028) - 화면 글자로 / DB 글자로 / 다른 글자 | TI-ADS #6, LID-TMG-028 | 화면 그대로 | DB 글자로 (2026-12-03) - UX 화면도 DB 글자에 맞춰 바꿈 → C32 |
 
 ## 이 작업의 논의 대상
 
