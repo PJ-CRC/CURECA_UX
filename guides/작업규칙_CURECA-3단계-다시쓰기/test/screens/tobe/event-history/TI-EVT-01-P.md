@@ -94,7 +94,7 @@ figma:         # 테스트 그림은 적지 않음 (step3.md 4-5)
 | --- | --- | --- | --- |
 | 1 | Event Info | 기존 원본 그대로 (Event ID 235123, Type Instrument, Occurred Date/Time 2025-09-29 15:57, Code F180T001, Level Error, Status Open, Description · Effect 2줄 · Recommended Action) | 기존 원본 TI-EVT-01-P |
 | 2 | Instrument Info | Module `Flexible Extraction (1)` / Unit `STARlet` / Process Nucleic Acid Extraction | modules.csv · module-units.csv (반영 대기 TI-EVT-01-P-R01) |
-| 3 | Notes | - (작성된 Resolution Notes 없음) | 기존 원본 (빈 칸) |
+| 3 | Notes | 기존 원본 그대로 | 기존 원본 TI-EVT-01-P |
 | 4 | Updated | Updated Date/Time. 2026-09-29 16:01 / Updated by. ID123423 | 기존 원본 TI-EVT-01-P |
 
 ## 화면 표기 글자
