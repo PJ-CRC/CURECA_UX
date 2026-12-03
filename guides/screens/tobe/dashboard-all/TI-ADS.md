@@ -144,39 +144,39 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Today’s Orders | 화면 2 · 5 | |
-| Orders | 화면 2 · 5 | |
-| Pending | 화면 2 · 5 | |
-| In Progress | 화면 2 · 5 | |
-| Completed | 화면 2 · 5 · 6 | |
-| Enter | 화면 4 | |
-| Test Status | 화면 6 | |
-| Running | 화면 6 · 9 | |
-| Total Batches | 화면 6 | |
-| Remaining Time | 화면 6 | |
-| Elapsed | 화면 6 | |
-| Estimated Total | 화면 6 | |
-| Processed | 화면 6 | |
-| Failed | 화면 6 | |
-| Total | 화면 6 | |
-| STAT | 화면 6 | |
-| Not Tested | 화면 6 | |
-| Inventory Status | 화면 7 | |
-| Insufficient | 화면 7 | |
-| Low | 화면 7 | |
-| Waste Bin/Bottle Status | 화면 8 | |
-| Full | 화면 8 | |
-| Almost Full | 화면 8 | |
+| Today’s Orders | 화면 2 · 5 | LID-DAS-001 |
+| Orders | 화면 2 · 5 | LID-DAS-002 |
+| Pending | 화면 2 · 5 | LID-DAS-014 |
+| In Progress | 화면 2 · 5 | LID-DAS-015 |
+| Completed | 화면 2 · 5 · 6 | LID-DAS-016 |
+| Enter | 화면 4 | LID-DAS-035 |
+| Test Status | 화면 6 | LID-TMG-022 |
+| Running | 화면 6 · 9 | LID-DAS-023 |
+| Total Batches | 화면 6 | LID-TMG-023 |
+| Remaining Time | 화면 6 | LID-TMG-024 |
+| Elapsed | 화면 6 | LID-TMG-026 |
+| Estimated Total | 화면 6 | LID-TMG-027 |
+| Processed | 화면 6 | LID-DAS-017 |
+| Failed | 화면 6 | LID-DAS-018 |
+| Total | 화면 6 | LID-SPT-023 |
+| STAT | 화면 6 | LID-RUN-024 |
+| Not Tested | 화면 6 | LID-DAS-019 |
+| Inventory Status | 화면 7 | LID-DAS-027 |
+| Insufficient | 화면 7 | LID-DAS-028 |
+| Low | 화면 7 | LID-DAS-029 |
+| Waste Bin/Bottle Status | 화면 8 | LID-IVT-010 |
+| Full | 화면 8 | LID-DAS-030 |
+| Almost Full | 화면 8 | LID-DAS-031 |
 | Instrument Status&Info | 화면 9 · 10 | |
-| Ready | 화면 9 | |
-| Paused | 화면 9 | |
-| Error | 화면 9 | |
+| Ready | 화면 9 | LID-DAS-022 |
+| Paused | 화면 9 | LID-DAS-026 |
+| Error | 화면 9 | LID-EVT-037 |
 | Instrument Unit | 화면 10 ((Instrument Unit : ea)) | |
-| Sample Storage | 화면 10 | |
-| Consumable Storage | 화면 10 | |
-| Sample Pre-treatment | 화면 10 | |
-| High-throughput Extraction | 화면 10 | |
-| Flexible Extraction | 화면 10 | |
-| PCR Setup | 화면 10 | |
-| Plate Sealing | 화면 10 | |
-| Universal PCR | 화면 10 | |
+| Sample Storage | 화면 10 | LID-EVT-048 |
+| Consumable Storage | 화면 10 | LID-EVT-049 |
+| Sample Pre-treatment | 화면 10 | LID-EVT-050 |
+| High-throughput Extraction | 화면 10 | LID-EVT-051 |
+| Flexible Extraction | 화면 10 | LID-EVT-052 |
+| PCR Setup | 화면 10 | LID-SPT-026 |
+| Plate Sealing | 화면 10 | LID-SPT-032 |
+| Universal PCR | 화면 10 | LID-EVT-053 |

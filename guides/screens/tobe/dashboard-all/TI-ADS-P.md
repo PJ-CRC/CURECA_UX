@@ -69,8 +69,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Edit Display Name | 화면 제목 | |
-| Change how this instrument appears on your dashboard. | 화면 안내 문구 | |
-| Display Name | 화면 1 | |
-| Cancel | 화면 2 | |
-| Save | 화면 3 | |
+| Edit Display Name | 화면 제목 | LID-DAS-032 |
+| Change how this instrument appears on your dashboard. | 화면 안내 문구 | LID-DAS-034 |
+| Display Name | 화면 1 | LID-DAS-033 |
+| Cancel | 화면 2 | LID-STN-021 |
+| Save | 화면 3 | LID-STN-022 |
