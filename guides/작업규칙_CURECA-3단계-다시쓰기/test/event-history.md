@@ -25,11 +25,11 @@ started: 2026-11-25
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-11-25 | 요청자 확인 2026-11-25 | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-11-26 | 물을 것 없음 (2026-11-26) | 정책 수정 범위 없음, 질문 대기 Q1 ~ Q4, 변경 확인 C1 ~ C12 |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | | | 진행 중: 화면 MD 6개 씀 (2026-12-03, 테스트 1) |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 설계 시작할 차례 (2단계 마침 점검 통과 2026-11-26, 물을 것 없어 묻지 않고 넘어감. 2026-11-26 요청자 답 「인증 · 다시 켬, 이어서 진행」으로 2단계 진행)
+이어서 작업할 곳: 3단계 · 화면 MD 모두 씀, TI-EVT-P부터 그릴 차례 (다시 읽을 곳: 케이스 파일 흐름 · step3.md 4-4)
 
 ## 요청
 
@@ -97,6 +97,22 @@ started: 2026-11-25
 | 13 | 5. 대상 화면에서 찾은 고칠 점: Effect · Recommended Action 줄 순서가 T와 L 디스크립션에서 다름 | TI-EVT-01-P · LI-EVT-01-P #1 | 3단계 | 근거로 풀림 (POL-EVT-001 정의 순서 · 화면 글자 T · L 같음: Effect → Recommended Action) · C10 |
 | 14 | 5. 대상 화면에서 찾은 고칠 점: Resolution Notes 최대 글자 수가 디스크립션 300자, 케이스 그림 `0 /100자`로 다름 | LI-EVT-01-P #3, 케이스 프레임 | 3단계 | 근거로 풀림 (POL-EVT-002 규칙 5: 최대 300자) · C11 |
 | 15 | 5. 대상 화면에서 찾은 고칠 점: placeholder `Enter action details.`와 케이스 설명 글 `Enter action Details.`의 대소문자가 다름 | LI-EVT-01-P #3, 케이스 프레임 | 3단계 | C12 |
+| C13 | 일시 표기 `2025-09-29 15:57:00` · `15:57:03` · `16:01:13` | `YYYY-MM-DD hh:mm` (`2025-09-29 15:57` · `2026-09-29 16:01`) | TI-EVT-P · LI-EVT-P #3, LI-EVT-01-P #1 · #4 | COMM-4-a(1/4) 날짜 · 시간 | 같음 | O | |
+| C14 | (없음) | 노출 개수 Dropdown 추가 (Default 10 items) | TI-EVT-P #2-1 | COMM-5-g Basic Table (T-IOS 노출 개수 선택) | T만 | O | |
+| C15 | 페이지 번호에 번호 · 설명 없음 | 3-1 페이지네이션 (Type 1 Number) 번호 · 정의 · 공통 UX 참고 적음 | TI-EVT-P · LI-EVT-P #3-1 | COMM-5-l | 같음 | - | 맞음 (Common UX, 2026-12-03) |
+| C16 | 정렬되는 칸 정의 없음 (화면에 Occurred Date/Time 정렬 아이콘) | 정렬 가능한 컬럼 항목 : Occurred Date/Time 적음 | TI-EVT-P · LI-EVT-P #3 | 기존 화면 (정렬 아이콘), COMM-5-r | 같음 | - | 맞음 (기존 화면, 2026-12-03) |
+| C17 | 제거된 요소 (5 Mark as Closed · 5-1) · 4 취소선 문구 3줄 | 제거된 요소 2개 · 문구 3개 지움 (기존 디스크립션에서 이미 지운 기능) | TI-EVT-P 0 | 기존 원본 취소선 (케이스 3 결정표 3-2) | T만 | - | |
+| C18 | 1 · 3 취소선 문구 (예전 Type 목록) | 제거된 요소 0개 · 문구 2개 지움 (기존 디스크립션에서 이미 지운 기능) | LI-EVT-P 0 | 기존 원본 취소선 (케이스 3 결정표 3-2) | L만 | - | |
+| C19 | 공통 글자 규칙 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용: Event ID, Code → Event ID, code | TI-EVT-P | Common UX 4장 공통 글자 규칙 | T만 | - | 맞음 (Common UX, 2026-12-03) |
+| C20 | 공통 글자 규칙 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용: Event ID, Code → Event ID, code · Mark all as Closed → Mark All As Closed | LI-EVT-P | Common UX 4장 공통 글자 규칙 | L만 | - | 맞음 (Common UX, 2026-12-03) |
+| C21 | 화면 번호 표시 1-2(Status Toggle)에 디스크립션 블록 없음 | 1-2 Status(Toggle) 블록 적음 | LI-EVT-01-P #1-2 | 기존 화면 (번호 표시 1-2) | L만 | - | 맞음 (기존 화면, 2026-12-03) |
+| C22 | `Created Date` | `Occurred Date/Time` | TI-EVT-01-P #1 | POL-EVT-001 정의 (반영 대기 TI-EVT-01-P-R02) | T만 | - | |
+| C23 | 디스크립션 6 · 7 둘 다 「닫기」 | 7 지우고 6 하나로 | LI-EVT-01-P #6 | 반영 대기 LI-EVT-01-P-R02 (화면 번호 표시는 6까지) | L만 | - | |
+| C24 | 기능 활성화 조건 `공통 UX 참고 : COMM-3-a` | Main Mode에서만 변경 · 작성 가능, Console Mode · MS Mode는 조회만 | LI-EVT-P #4, LI-EVT-01-P #1-2 · #3 | POL-EVT-002 (반영 대기 LI-EVT-P-R03 · LI-EVT-01-P-R03) | L만 | O | |
+| C25 | Status 변경 가능 여부 없음 | Status `변경 불가` 적음 | TI-EVT-01-P #1 | POL-EVT-002 (반영 대기 TI-EVT-01-P-R03) | T만 | - | |
+| C26 | Notes `Read only 영역으로 L-IOS에서 작성했을 경우, 노출됨` | `Read only 영역, 작성된 Resolution Notes가 있을 경우 노출` | TI-EVT-01-P #3 | `reference-rules/description.md` 4절 화면마다 완결 (상대 플랫폼을 가리키지 않음) | T만 | - | |
+| C27 | 오타 · 표기 (Statue · Cureca · OPEN · Eorrer · warning) | Status · CURECA · Open · Error · Warning | TI-EVT-P · LI-EVT-P #1 · #2, TI-EVT-02-P · LI-EVT-02-P #1 | 반영 대기 TI-EVT-P-R05 · TI-EVT-P-R06 · LI-EVT-P-R04 · TI-EVT-02-P-R04 · LI-EVT-02-P-R03 | 같음 | - | 맞음 (오타, 2026-12-03) |
+| C28 | 반영 대기 "변경 후" 값 그대로: CFX96-1 · FlexibleExtraction · Starlet · Mark all 범위 · Event notifications · Main PC/콘솔용 PC · .csv · Event Detail Popup(LI-EVT-01-P) | CFX96 (1) · Flexible Extraction (1) · STARlet · 지금 검색 조건 목록 모든 페이지의 Open 전체 · Profile > General Event notifications (기본 On) · L-IOS Client Mode Main Mode, Console Mode · .csv · TI-EVT-01-P | TI-EVT-P #3 · #6, LI-EVT-P #5 · #6, TI-EVT-01-P · LI-EVT-01-P #2, TI-EVT-02-P 0 · #9, LI-EVT-02-P 0 | 반영 대기 TI-EVT-P-R06 · TI-EVT-P-R07 · LI-EVT-P-R02 · LI-EVT-P-R06 · TI-EVT-01-P-R01 · LI-EVT-01-P-R04 · TI-EVT-02-P-R01 · LI-EVT-02-P-R01 · TI-EVT-02-P-R03 | 같음 | O | |
 | 16 | 5. 대상 화면에서 찾은 고칠 점: 케이스 툴팁 예시 글 `refill.Consumables` 띄어쓰기 빠짐 → `refill. Consumables` | TI-EVT-P · LI-EVT-P 케이스 프레임 | 3단계 | C12 |
 
 ## 대상 화면의 반영 대기 항목
@@ -192,6 +208,8 @@ started: 2026-11-25
 | 1 · LI-EVT-01-P 3 Notes 입력 중 닫기 · List | 정책에 없음 (Confirm) | POL-EVT-002 규칙 5는 취소만 정함, Confirm_007 · 016은 메뉴 이탈용 | Q2 |
 | 1 · TI-EVT-P · LI-EVT-P · 상세 일시 표기 | 정해지지 않음 | 공통 정책 없음 (POL-SMP-002 규칙 4는 Sample 화면만) | 3단계 Common UX 확인, 없으면 Q |
 | 1 · 6개 화면 Module 표기의 번호 `(1)` 유무 (T 목록은 번호 없음) | 정해지지 않음 | glossary.md 위치 표기 `Module (Index)`, 기존 화면 T · L이 다름 | Q4 |
+| Q5 | 목록에 데이터가 없을 때 문구 (Common UX Basic Table No Data가 화면에 맡김, 기존 원본 · 정책 · 같은 메뉴에 없음) | TI-EVT-P · LI-EVT-P #3 | | 같음 | |
+| Q6 | Event Message에 Common UX Event Stacked Popup의 썸네일 목록(5개씩, 위 · 아래 버튼)을 둘지 (기존 화면에 없음, 두면 동작이 달라져 기존대로 그림) | TI-EVT-02-P · LI-EVT-02-P 0 | | 같음 | |
 
 **정책 수정 범위**
 
@@ -229,6 +247,27 @@ started: 2026-11-25
 | Event Message Popup · message popup | Event Message | TI · LI-EVT-02-P 제목 · 0 | |
 | Created Date | Occurred Date/Time | TI · LI-EVT-01-P 1 | |
 ## 설계
+
+### 화면별 작업
+<!-- 4-2에서 그릴 T · L 한 쌍마다 줄을 만들어 따른 케이스 · 요건 번호를 채우고, 그 쌍을 다 그리면 4-4의 14에서 섹션 · 기획 프레임 · 상태 · 케이스 프레임 링크를 채웁니다. -->
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Event History (TI-EVT-P / LI-EVT-P) | 3 | 1 | | | |
+| Event Detail (TI-EVT-01-P / LI-EVT-01-P) | 3 | 1 | | | |
+| Event Message (TI-EVT-02-P / LI-EVT-02-P) | 3 | 1 | | | |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| 기간 검색에서 최대 1년을 넘게 고르면 (뒤 단계용 확인 항목 3) | COMM-5-d Date Calendar 조건 "선택일로부터 최대 1년까지 선택 가능" (디스크립션 1 기간 선택 정책 그대로) |
+| 목록 아래 페이지 번호에 번호 · 설명이 없음 (뒤 단계용 확인 항목 1) | COMM-5-l Type 1 Number Pagination, 3-1로 더함 (C15) |
+| 일시 표기가 화면마다 다름 (뒤 단계용 확인 항목 12) | COMM-4-a(1/4) 년 · 월 · 일 · 시각 `YYYY-MM-DD hh:mm` (C13) |
+
+### 찾은 것
 
 ## 질문 대기
 
