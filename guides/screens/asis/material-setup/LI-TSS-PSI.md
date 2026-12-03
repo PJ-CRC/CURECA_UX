@@ -26,6 +26,7 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-276875
 - 관련 정책: POL-MAT-001, POL-MAT-008, POL-MAT-010
 - 호출하는 화면: LI-TSS-PSI-SAM, LI-TSS-PSI-LCR, LI-TSS-PSI-01 (Load PK/IC Tubes, Load PCR Reagents), "LI-TSS-PSI-LMM" (IA에 없는 CID, IA 첫 화면은 LI-TSS-PSI-LMM-01. Load PK/IC Tubes 페이지 프레임은 LI-TSS-PSI-LMM-01로 적음)
 - 다른 프레임: 작업방 `MS_Prepare Carrier(Load PK/IC Tubes)` 페이지의 LI-TSS-PSI [365:315519](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-315519) (2026-12-03). 화면 정보(Ver 2.0 · 경로 TSS > Prepare Carrier)와 디스크립션이 같고, 1-5만 「선택 시 → [LI-TSS-PSI-LMM-01] 화면으로 이동」(이 프레임은 [LI-TSS-PSI-LMM]). GNB 오른쪽에 「Prepare Carrier」가 더 있고, 사용 컴포넌트는 Arrow/Chevron_Down (4) · Interface/Lock_Off_Outlined 없음. (예전 작업방에는 Load PK/IC Tubes · Load PCR Reagents · Load MM Tubes 흐름마다 글자 · 디스크립션이 같은 프레임이 셋 있었음)
+- 다른 프레임: 작업방 `MS_Prepare Carrier(Load PCR Reagents)` 페이지의 LI-TSS-PSI [365:325628](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-325628) (2026-12-03). 위 Load PK/IC Tubes 페이지 프레임과 같음(화면 정보 Ver 2.0 · 경로 TSS > Prepare Carrier, 디스크립션 같고 1-5만 「선택 시 → [LI-TSS-PSI-LMM-01] 화면으로 이동」, 사용 컴포넌트에 Arrow/Chevron_Down (4) · Interface/Lock_Off_Outlined 없음)
 
 ## 기존 화면
 
