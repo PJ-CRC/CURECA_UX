@@ -28,53 +28,53 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 
 **0  Dashboard(All) 화면**
 - 정의
-  - CURECA 장비를 여러 개 설치할 경우 보여지는 메뉴이다. 각 장비의 통합 상태가 요약되어 보여진다.
+  - CURECA Instrument를 여러 개 설치할 경우 보여지는 메뉴이다. 각 Instrument의 통합 상태가 요약되어 보여진다.
   - <span style="color:red">~~최대 3개 장비까지 보여지는 구조이며~~</span>
   - <span style="color:red">CURECA를 2대 이상 설치한 고객에게만 보이는 메뉴</span>
-  - <span style="color:red">설치한 CURECA(최대 3대)를 장비 카드로 나란히 보여 줌</span>
-  - 장비 카드 노출 순서 : Index 오름차순 (왼쪽부터)
+  - <span style="color:red">설치한 CURECA(최대 3대)를 Instrument 카드로 나란히 보여 줌</span>
+  - <span style="color:red">Instrument 카드 노출 순서 : 사용자가 입력한 CURECA 순서 그대로 (왼쪽부터, 다시 정렬하지 않음)</span>
 - User Type : Service, Admin, User
 - 정책 참고 : POL-COM-005
 
 **1  CURECA 전환**
-- 설치된 CURECA 장비 목록을 선택할 수 있는 영역
-- Default : 첫 번째 인덱스의 CURECA 장비
-- 장비명은 "CURECA (Index)" 형식으로 노출
+- 설치된 CURECA Instrument 목록을 선택할 수 있는 영역
+- Default : 첫 번째 인덱스의 CURECA Instrument
+- Instrument 이름은 "CURECA (Index)" 형식으로 노출
 - 정책 참고 : POL-COM-005
 
 **2  총 Today’s Orders**
-- 각 CURECA 장비의 Today’s Orders를 합산하여 노출
+- 각 CURECA Instrument의 Today’s Orders를 합산하여 노출
 - 정책 참고 : POL-SMP-009, POL-TST-002
 
 **3  Display Name**
-- CURECA 장비에 노출할 이름(Display Name)을 설정할 수 있음
+- CURECA Instrument에 노출할 이름(Display Name)을 설정할 수 있음
 - 수정 아이콘 클릭 시 Popup 노출 : TI-ADS-P
 - Display Name 수정 가능
 - 정책 참고 : POL-COM-005
 
 **4  [Enter] 버튼**
-- 클릭 시 해당 CURECA 장비의 Dashboard 메뉴로 이동
-- 이동과 동시에 상단 (1) 영역의 CURECA 장비가 선택한 장비로 자동 전환됨
+- 클릭 시 해당 CURECA Instrument의 Dashboard 메뉴로 이동
+- 이동과 동시에 상단 (1) 영역의 CURECA Instrument가 선택한 Instrument로 자동 전환됨
 - 정책 참고 : POL-COM-005
 
 **5  Today’s Orders**
-- 해당 CURECA 장비의 Today’s Orders 정보를 요약하여 노출
-- 노출 기준 및 상태값은 장비 Dashboard의 Today’s Orders와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
+- 해당 CURECA Instrument의 Today’s Orders 정보를 요약하여 노출
+- 노출 기준 및 상태값은 Instrument Dashboard의 Today’s Orders와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
 - 정책 참고 : POL-SMP-009, POL-TST-002
 
 **6  Test Status**
-- 해당 CURECA 장비의 Test Status 정보를 요약하여 노출
+- 해당 CURECA Instrument의 Test Status 정보를 요약하여 노출
 - 배치별 개별 정보가 아닌 전체 배치에 대한 집계 결과를 노출
-- 노출 기준 및 상태값은 장비 Dashboard의 Test Status와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
+- 노출 기준 및 상태값은 Instrument Dashboard의 Test Status와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
 - 정책 참고 : POL-SMP-009
 
 **7  Inventory Status**
-- 해당 CURECA 장비의 Inventory Status 정보를 요약하여 노출
-- 노출 기준 및 상태값은 장비 Dashboard의 Inventory Status와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
+- 해당 CURECA Instrument의 Inventory Status 정보를 요약하여 노출
+- 노출 기준 및 상태값은 Instrument Dashboard의 Inventory Status와 동일하게 적용됨 (상세 내용은 해당 화면 참조)
 
 **8  Waste Bin/Bottle Status**
-- 해당 CURECA 장비의 Waste Bin/Bottle 상태 정보를 요약하여 노출
-- 해당 값은 CURECA 장비 Dashboard에 노출되는 Waste Bin/Bottle Status와 동일한 기준으로 제공됨 (상세 내용은 해당 화면 참조)
+- 해당 CURECA Instrument의 Waste Bin/Bottle 상태 정보를 요약하여 노출
+- 해당 값은 CURECA Instrument Dashboard에 노출되는 Waste Bin/Bottle Status와 동일한 기준으로 제공됨 (상세 내용은 해당 화면 참조)
 
 **9  Instrument Status**
 - <span style="color:red">~~지정된 4개의 상태값만 표시하며, 각 상태값에 해당하는 Module 수를 집계하여 표시~~</span>
@@ -84,7 +84,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 - 정책 참고 : POL-EQP-001
 
 **10  Instrument Info**
-- 해당 CURECA 장비에 등록된 Module 중 <span style="color:red">~~사용 여부가 '사용' 상태인~~</span> <span style="color:red">Enabled인</span> Module의 수를 Type별로 집계하여 노출
+- 해당 CURECA Instrument에 등록된 Module 중 <span style="color:red">~~사용 여부가 '사용' 상태인~~</span> <span style="color:red">Enabled인</span> Module의 수를 Type별로 집계하여 노출
 - <span style="color:red">집계 값이 0이면 '-' 노출</span>
 - 정책 참고 : POL-EQP-009
 
@@ -95,7 +95,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 - <span style="color:red">케이스 참고 : TI-ADS/Case > Case 1</span>
 
 **12  Error · Warning 개수**
-- <span style="color:red">해당 CURECA 장비의 Error 개수 · Warning 개수 노출</span>
+- <span style="color:red">해당 CURECA Instrument에서 상태가 Open인 Event의 Error 개수 · Warning 개수 노출</span>
+- <span style="color:red">해당 CURECA를 선택해 들어가면 상단 GNB의 Error · Warning 개수와 같음</span>
 
 ## 케이스
 
@@ -123,14 +124,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 | --- | --- | --- | --- |
 | 1 | GNB CURECA 선택 | CURECA (1) | POL-COM-005 정의, 반영 대기 TI-ADS-R02 (기존 원본 CURECA(1)) |
 | 2 | 총 Today’s Orders | Orders 16,560 · Pending 16,560 · In Progress 16,560 · Completed 16,560 | 기존 원본 그대로 (`Dashboard-all_asis` TI-ADS 3543:39820) |
-| 3 | 장비 카드 머리 (왼쪽부터) | CURECA 1, Main building 2F · CURECA 2, R&D building 5F · CURECA (3) | 기존 원본 그대로, 세 번째만 반영 대기 TI-ADS-R02 (기존 CURECA #3) |
+| 3 | Instrument 카드 머리 (왼쪽부터) | CURECA 1, Main building 2F · CURECA 2, R&D building 5F · CURECA (3) | 기존 원본 그대로, 세 번째만 반영 대기 TI-ADS-R02 (기존 CURECA #3) |
 | 5 | Today’s Orders (세 카드 같음) | Orders 16,560 · Pending 16,560 · In Progress 16,560 · Completed 16,560 | 기존 원본 그대로 |
 | 6 | Test Status (세 카드 같음) | Running · Total Batches 5 · 57 % · Remaining Time 07:04 · Elapsed 7 h 51 m · Estimated Total 14 h 55 m · Processed 2,011 · Completed 1,532 · Failed 42 · Total 3,721 · STAT 96 · Not Tested 437 | 기존 원본 그대로, Not Tested는 `glossary/status-values.csv` (기존 Not tested) |
 | 7 | Inventory Status (세 카드 같음) | Insufficient 3 · Low 3 | 기존 원본 그대로 (`glossary/status-values.csv` 재고 상태) |
 | 8 | Waste Bin/Bottle Status (세 카드 같음) | Full 3 · Almost Full 3 | 기존 원본 그대로 (`glossary/status-values.csv` 폐기함/폐액통 상태) |
 | 9 | Instrument Status Ready · Running · Paused · Error | 카드 1 `- 7 1 1` / 카드 2 `1 3 - -` / 카드 3 `1 3 - -` | 기존 원본 그대로 (`glossary/status-values.csv` 장비 모듈 상태) |
 | 10 | Instrument Info Module 8개 (Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR) | 카드 1 `1 1 2 3 - 1 1 6` / 카드 2 `1 1 1 1 1 1 1 1` / 카드 3 `1 1 3 2 2 2 1 7` | 기존 원본 그대로, Module 이름은 `glossary/modules.csv` |
-| 11 | 전체 화면 (Case 1-1) | 장비 카드 3개 · Today’s Orders 값은 본 화면과 같음 | 기존 원본 그대로 (본 화면 값) |
+| 11 | 전체 화면 (Case 1-1) | Instrument 카드 3개 · Today’s Orders 값은 본 화면과 같음 | 기존 원본 그대로 (본 화면 값) |
 | 12 | Error · Warning 개수 (세 카드 같음) | Error 0 · Warning 1 | 기존 원본 그대로 |
 
 ## 화면 표기 글자

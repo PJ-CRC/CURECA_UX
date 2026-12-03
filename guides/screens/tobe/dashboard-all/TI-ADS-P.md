@@ -27,7 +27,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=49
 ## 디스크립션
 
 **0  메뉴**
-- CURECA 전체 장비의 표기명을 수정하는 Popup
+- CURECA 전체 Instrument의 표기명을 수정하는 Popup
 - User Type : Service, Admin, User
 - <span style="color:red">공통 UX 참고 : COMM-5-m</span>
 

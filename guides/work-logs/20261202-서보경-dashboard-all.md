@@ -234,11 +234,11 @@ started: 2026-12-02
 | C11 | #9 · #10 값이 0인 칸 표기 정의 없음 (화면은 '-') | #9 · #10에 「집계 값이 0이면 '-' 노출」 | | TI-ADS #9 · #10 | 기존 화면 (뒤 단계용 확인 항목 1) | 단독 | - | 맞음 (기존 화면, 2026-12-02) |
 | C12 | 장비 카드 머리 Error · Warning 개수에 번호 · 디스크립션 없음 | 번호 (12) Error · Warning 개수 추가, 화면에 보이는 것만 씀 | | TI-ADS #12 | 기존 화면 (`reference-rules/description.md` 4절 "빠짐없이") | 단독 | - | 맞음 (기존 화면, 2026-12-02) |
 | C13 | #11 · TI-ADS-P #0 · #1에 `공통 UX 참고` 없음 | `공통 UX 참고 : COMM-5-c` (#11) · `COMM-5-m` (TI-ADS-P #0) · `COMM-5-t` (TI-ADS-P #1) 추가 | | TI-ADS #11, TI-ADS-P #0 · #1 | Common UX (`flow/3-design.md` 공통 3-3) | 단독 | - | 맞음 (Common UX, 2026-12-02) |
-| C14 | #4 [Enter] 둥근 글자 버튼 (원본 틀 97×27) | Square Button Outlined S (너비 97, 높이 32) | | TI-ADS #4 | COMM-5-c Type 1 (카드 머리의 다른 화면 이동 → Outlined · S) | 단독 | - | |
-| C15 | #6 Test Status 머리 Running 아이콘 + 글 | 상태 Text Label (Status/CURECA Running) 하나로 | | TI-ADS #6 | COMM-5-j Type 2, `glossary/status-values.csv` 장비 통합 상태 | 단독 | - | |
-| C16 | TI-ADS-P #1 입력란 (프레임, 글자 수 표시 입력란 오른쪽 아래 글) | Text Input (Label Top · Size M · Complete, 글자 수 표시는 컴포넌트 Counter 자리 = 입력란 아래) | | TI-ADS-P #1 | COMM-5-t Type 1 Box Input | 단독 | - | |
+| C14 | #4 [Enter] 둥근 글자 버튼 (원본 틀 97×27) | Square Button Outlined S (너비 97, 높이 32) | | TI-ADS #4 | COMM-5-c Type 1 (카드 머리의 다른 화면 이동 → Outlined · S) | 단독 | - | 맞음 (2026-12-03) |
+| C15 | #6 Test Status 머리 Running 아이콘 + 글 | 상태 Text Label (Status/CURECA Running) 하나로 | | TI-ADS #6 | COMM-5-j Type 2, `glossary/status-values.csv` 장비 통합 상태 | 단독 | - | 맞음 (2026-12-03) |
+| C16 | TI-ADS-P #1 입력란 (프레임, 글자 수 표시 입력란 오른쪽 아래 글) | Text Input (Label Top · Size M · Complete, 글자 수 표시는 컴포넌트 Counter 자리 = 입력란 아래) | | TI-ADS-P #1 | COMM-5-t Type 1 Box Input | 단독 | - | 맞음 (2026-12-03) |
 | C18 | 카드 1만 블록 위치가 어긋남 (Test Status y 355 · Inventory · Waste Bin/Bottle 757 · Instrument Status 936, 카드 2 · 3은 370 · 764 · 938), 카드 3 Inventory Status 높이 162 (나머지 159) | 카드 1의 세 블록을 카드 2 · 3 자리로 내림(+15 · +7 · +2, 번호 표시 (6) ~ (9) · 라벨 C15도 함께), 카드 3 Inventory 높이 159 - 본 화면과 Case 1-1 조각 모두 | | TI-ADS #6 ~ #9 · TI-ADS/Case Case 1-1 | 요청자 (2026-12-02 채팅 「맞춰줘」, 원본의 어긋남) | 단독 | - | 맞음 (2026-12-02) |
-| C17 | #3 수정 아이콘 12×12 | Interface/Pencil_Outlined 원본 크기 | | TI-ADS #3 | Common UX 아이콘 (`flow/3-design.md` 마침 점검 7 - 아이콘은 원본 크기) | 단독 | - | |
+| C17 | #3 수정 아이콘 12×12 | Interface/Pencil_Outlined 원본 크기 | | TI-ADS #3 | Common UX 아이콘 (`flow/3-design.md` 마침 점검 7 - 아이콘은 원본 크기) | 단독 | - | 맞음 (2026-12-03) |
 | C19 | #0 장비 카드 노출 순서 정의 없음 (3단계에서 기존 화면대로 Index 오름차순으로 씀) | #0 Instrument 카드 노출 순서 : 사용자가 입력한 CURECA 순서 그대로 (왼쪽부터, 다시 정렬하지 않음) | | TI-ADS #0 | Q3의 답 | 단독 | O | 맞음 (2026-12-03) |
 | C20 | #12 「해당 CURECA 장비의 Error 개수 · Warning 개수 노출」 | #12 「상태가 Open인 Event의 Error 개수 · Warning 개수」 · 「그 CURECA를 골라 들어가면 GNB의 Error · Warning 개수와 같음」 | | TI-ADS #12 | Q4의 답 | 단독 | O | 맞음 (2026-12-03) |
 | C21 | 디스크립션의 「장비」 (용어집 쓰지 않는 표현) | 「Instrument」 (장비 카드 → Instrument 카드, 장비명 → Instrument 이름 등. 용어집 표준어 「장비 모듈 상태」는 그대로) | | TI-ADS #0 · #1 · #3 · #4 · #5 · #6 · #7 · #8 · #10 · #12, TI-ADS-P #0 | 요청자 확인 6의 답, `glossary/terms.csv` Instrument | 단독 | - | 맞음 (2026-12-03) |
