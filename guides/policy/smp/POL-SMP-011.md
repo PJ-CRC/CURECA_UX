@@ -38,6 +38,7 @@ replaced_by:
    - 예: Sample 190개 → 94개, 86개, 10개
 5. 같은 제품군에 속하는 Sample끼리 DWP에 순서대로 배치되도록 스케줄링함.
 6. Material Setup의 Load Samples into Trolley로 구성한 Sample Trolley의 Sample은 이 규칙으로 추출 장치와 DWP에 배치됨. 그 Sample Trolley를 기준으로 계산하는 Consumable·Reagent 필요 수량(POL-MAT-007 규칙 2, POL-MAT-008 규칙 11)의 DWP와 추출 Reagent 수도 이 배치를 따름.
+7. Sample 하나는 조합 검사여도 DWP 한 칸에 분주함. 검사군이 달라 IC가 여럿 필요하면(예: RP와 PB) 그 IC들을 같은 칸에 함께 분주함. RP1 · RP2 · RP3 조합은 RP1의 IC(RP-V IC) 하나로 대신함 (POL-MAT-009 규칙 8). 그래서 DWP 칸 수는 Sample 수와 같고, IC는 Sample마다 필요한 IC 종류 수만큼 씀.
 
 ## 예시 (2026-12-03 사용자 제공 배치 예시)
 
@@ -52,6 +53,7 @@ replaced_by:
 
 - 한 DWP에 여러 Sample type이 함께 들어감.
 - 마지막 DWP는 다 차지 않을 수 있음.
+- M9600 LB DWP 1의 칸마다 넣는 IC: RP만 하는 Sample은 RP1 IC, RP와 PB를 함께 하는 Sample은 RP1 IC와 PB IC, PB만 하는 Sample은 PB IC, GI-V만 하는 Raw stool은 GI-V IC (규칙 7)
 - DWP에 놓이는 순서는 Sample Trolley에 적재한 순서(사용자가 질환 → Sample type → Tube type 순으로 분류해 적재)를 장치별로 나눈 순서와 같음.
 
 ## 참고
@@ -75,6 +77,7 @@ replaced_by:
 - 2026-12-03 사용자 제공 「DWP 배치 룰 (기본)」 표 1 ~ 5 (규칙 1 ~ 5)
 - 2026-12-03 사용자 제공 DWP 배치 예시 (예시). 같은 날 제공한 종합검사 예시(Sample type별 의뢰 검사 · Tube type · Sample Tray 배치)를 따라 만든 것임 (사용자 확인)
 - 규칙 6: 2026-12-03 사용자 요청 (MS 검체 적재 메뉴와 정책 연계)
+- 규칙 7: 2026-12-03 사용자 제공 「M9600 LB DWP」 칸별 IC 예시, 사용자 설명 "같이 분주한다"
 
 ## 변경 이력
 
@@ -82,3 +85,4 @@ replaced_by:
 | --- | --- | --- | --- |
 | | 2026-12-03 | 최초 작성 | 사용자 제공 DWP 배치 룰 (기본) · 배치 예시 |
 | | 2026-12-03 | 예시의 출처(종합검사 예시)와 DWP 놓는 순서를 적음, 질문 4 답 | 사용자 확인 |
+| | 2026-12-03 | 조합 검사는 DWP 한 칸에 분주하고 IC를 함께 넣음 (규칙 7), 칸별 IC 예시 | 사용자 제공 예시 · 설명 |
