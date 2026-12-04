@@ -2,10 +2,20 @@
   "jobId": "J1163",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:21:50+09:00",
-  "status": "진행 중",
-  "note": "MS_Confirm_018 조건 변경 연관 항목 찾는 중",
+  "at": "2026-12-04T10:22:26+09:00",
+  "status": "완료",
+  "note": "MS_Confirm_018 조건 변경의 연관 항목을 찾았습니다: 화면 0 · 문서 0 · 프로토타입 1\n\n[찾은 것]\n- 프로토타입 Material Setup: LI-TSS-DXI-07 인덱스 핫스팟이 입력값과 상관없이 MS_Confirm_018을 띄움 (p20261201-m01, 340:215995 · 340:216089 · 340:216192)\n\n[참고]\n- 화면: 작업에 기준 파일(fileKey)이 없고 반영 대기 줄도 없어 Figma는 찾지 않았습니다(LI-TSS-DXI-07 화면 정의서 Case 2가 이미 새 조건)\n- 문서: POL-LOD-004 규칙 9 · LI-TSS-DXI-07 Case 2는 이미 「입력값이 있고」 조건이라 고칠 것 없음\n- archive/background/screen-md-notes-ms.md Film reset 메모에 「Apply 안 했으면 MS_Confirm_018」이 있지만 UX 문서가 아닌 보관 메모라 넣지 않았습니다",
   "scope": "spec",
   "fileKey": "",
-  "items": []
+  "items": [
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:215995",
+      "frame": "LI-TSS-DXI-07",
+      "change": "Plate Sealing (1) 인덱스 핫스팟이 늘 MS_Confirm_018을 띄웁니다. 필름 개수 입력값이 있고 Apply하지 않았을 때만 MS_Confirm_018을 띄우고, 입력값이 없으면 확인 없이 고른 인덱스로 바뀌게 고칩니다(같은 핫스팟이 있는 340:216089 · 340:216192 화면도 함께)."
+    }
+  ]
 }
