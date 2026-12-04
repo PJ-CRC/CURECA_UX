@@ -208,7 +208,6 @@
 | LI-TSS-PSI-01-R01 | Material Setup | Select Trolley (LI-TSS-PSI-01) | 기준 자료 변경 | (3-1) Loading Popup "Please wait / This may take a few minutes. / OK"가 이 디스크립션 안에만 있음. IA LI-TSS-PSI-01-01(Loading)의 기획 화면 프레임 없음 (1280 프레임 `LI-TSS-PSI-01-1280_Loading`만 있음) | LI-TSS-PSI-01-01 화면을 따로 그릴지, 이 CID 안에 둘지 | `ia/ia-screens.csv`, 기존 작업방 2차 페이지 5341:445958 | 대기 (확인 필요) |
 | LI-TSS-PSI-01-R02 | Material Setup | Select Trolley (LI-TSS-PSI-01) | 점검 발견 | (3-1) Loading Popup에 [OK] 버튼이 있는데 "완료 시, 자동 이동" | 버튼을 둘지 확인 | 디스크립션 3 | 대기 (확인 필요) |
 | LI-TSS-PSI-01-R03 | Material Setup | Select Trolley (LI-TSS-PSI-01) | 점검 발견 | 목록이 비었을 때(Sample 구성을 마친 Trolley가 없을 때) 정의 없음 | 빈 상태와 [Select] 비활성 정의 | 디스크립션 1 | 대기 (확인 필요) |
-| LI-TSS-PSI-01-R04 | Material Setup | Select Trolley (LI-TSS-PSI-01) | 기준 자료 변경 | "검체 구성이 완료된 trolley & ‘Run start’ 전" | Sample 구성이 완료된 Trolley & Run 시작 전. 한 Trolley를 여러 흐름(LCR·PKI·LPR)에서 각각 고르는지 확인 | `glossary/terms.csv` | 대기 (확인 필요) |
 | LI-TSS-PSI-01-R05 | Material Setup | Select Trolley (LI-TSS-PSI-01) | 점검 발견 | LPR 프레임만 출력에 "No." 있음 (화면에는 없음) | 통일 | 8073:398051 | 대기 |
 | LI-TSS-PSI-01-R06 | Material Setup | Select Trolley (LI-TSS-PSI-01) | 기준 자료 변경 | "검체", "소모품/시약", "trolley", "팝업" | Sample, Consumable/Reagent, Trolley, Popup | `glossary/terms.csv` | 대기 |
 | LI-TSS-PSI-01-R07 | Material Setup | Select Trolley (LI-TSS-PSI-01) | 논의 결정 | Select Trolley의 목적이 없음 | 디스크립션에 넣음: Consumable Tray를 구성할 때 기준을 주려고 Sample Trolley를 고름. 고른 Trolley의 Sample 기준 필요 개수를 보여 줌 | 2026-11-03 사용자 답변 (MS2) | 대기 |

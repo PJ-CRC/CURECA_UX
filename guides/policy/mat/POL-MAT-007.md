@@ -8,7 +8,7 @@ cids: [LI-TSS-PSI-LCR, LI-TSS-PSI-01, LI-TSS-PSI-LCR-01-01, LI-TSS-PSI-LCR-01-02
 status: 확정
 version:
 date: 2026-11-03
-sources: [MS 적재 정책서 (20261102) > consumables-tray·consumables-trolley·common-loading-policy 2.3-1, LI-TSS-PSI-01·LCR-01-01 ~ 02-03 디스크립션, alert/alert-catalog-ms.csv, 2026-11-03 사용자 답변 (MS1, MS1-a, MS2, MS10)]
+sources: [MS 적재 정책서 (20261102) > consumables-tray·consumables-trolley·common-loading-policy 2.3-1, LI-TSS-PSI-01·LCR-01-01 ~ 02-03 디스크립션, alert/alert-catalog-ms.csv, 2026-11-03 사용자 답변 (MS1, MS1-a, MS2, MS10), DS-0041]
 provisional: []
 alerts: [MS_Alert_001, MS_Alert_003, MS_Alert_004, MS_Alert_016, MS_Alert_019, MS_Alert_021, MS_Alert_022, MS_Alert_023, MS_Confirm_007, MS_Confirm_008, MS_Confirm_009, MS_Confirm_010, MS_Confirm_011, MS_Confirm_012, MS_Confirm_026, MS_Confirm_027]
 data: [glossary/consumables.csv]
@@ -30,7 +30,7 @@ replaced_by:
 
 ## 규칙
 
-1. Load Consumables and Reagents에 들어가면 Select Trolley Popup(LI-TSS-PSI-01)이 먼저 뜸. 목록은 Sample 구성을 마치고 Run Start 전인 Sample Trolley이며, Setup Date/Time 내림차순임.
+1. Load Consumables and Reagents에 들어가면 Select Trolley Popup(LI-TSS-PSI-01)이 먼저 뜸. 목록은 Sample 구성을 마쳤고, 그 Sample Trolley의 마지막 Socket을 회수 Trolley로 반환하기 전인 Sample Trolley이며(Run Start 뒤 검사 중인 Trolley도 나옴), Setup Date/Time 내림차순임.
 2. Sample Trolley를 고르면 그 Sample 기준으로 필요한 Consumable·Reagent 개수를 계산해 보여 주고, 사용자는 그 개수를 보고 Tray를 구성함. 고르기는 안내용이며 Consumable Tray와 Sample Trolley 사이에 데이터 연결은 생기지 않음. [Skip]하면 필요 수량 없이 모든 Consumable·Reagent를 스캔할 수 있음.
 3. Trolley를 고른 경우에만: 필요 목록에 없는 Consumable·Reagent를 스캔하면 스캔할 때마다 MS_Confirm_027을 보여 주고, OK면 적재하며 수량을 `NN/-`로 표기함([Done] 때 반영). 필요 수량을 이미 다 채운 항목도 더 적재할 수 있음. 다른 Sample Trolley를 골라 적재한 Consumable Tray를 스캔하면 MS_Confirm_026을 보여 주고, OK면 [Done] 때 앞 Trolley 몫에서 빼고 고른 Trolley 몫으로 바꿈(Skip Tray, 검사가 끝난 Trolley 몫 Tray는 묻지 않음).
 4. 필요 수량은 [Done] 기준으로 고른 Sample Trolley 몫에 저장하고, 같은 Trolley를 다시 고르면 이어서 셈. 같은 작업에서 여러 Tray에 적재한 수량은 합침. [Remove]하거나 다른 위치로 옮기면(MS_Confirm_010) [Done] 때 원래 몫에서 뺌. Socket·Frame에 담는 Reagent는 Socket·Frame 1개를 1개로 셈. [Skip]으로 적재한 수량은 어느 Trolley 몫으로도 세지 않음.
@@ -54,6 +54,7 @@ replaced_by:
 - MS 적재 정책서 (20261102) common-loading-policy 2.3-1, consumables-tray 1·5장, consumables-trolley 2장
 - 2026-11-03 사용자 답변: MS1(1F 빈 Tray, 분모 6), MS1-a(Tub는 모두 Cap 보충 목록), MS2(Select Trolley 목적), MS10(Guide Popup 중 스캔)
 - `alert/alert-catalog-ms.csv`
+- DS-0041 (2026-12-04 결정): Select Trolley 목록 조건을 「마지막 Socket을 회수 Trolley로 반환하기 전」으로 (LI-TSS-PSI-01 디스크립션 1, 365:315639 · 365:295031 화면대로)
 
 ## 변경 이력
 
@@ -61,3 +62,4 @@ replaced_by:
 | --- | --- | --- | --- |
 | | 2026-11-03 | 최초 작성 | |
 | | 2026-12-03 | MS 카탈로그 다시 정리에 맞춤: MS_Alert_020 뺌, MS_Confirm_026 · 027 넣음(규칙 3 · 7, 예외), MS_Alert_021 문구 | `alert/alert-catalog-ms.csv` |
+| | 2026-12-04 | 규칙 1: Select Trolley 목록 조건을 「Run Start 전」에서 「마지막 Socket을 회수 Trolley로 반환하기 전」으로 바꿈 (Run Start 뒤 검사 중인 Trolley도 나옴) | DS-0041 |
