@@ -2,9 +2,9 @@
   "jobId": "J1179",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:31:07+09:00",
-  "status": "완료",
-  "note": "POL-MAT-004 규칙 8 · 9와 POL-LOD-002 규칙 12(MB Tube · Tip/PCR Plate Storage는 MS_Confirm_028로 모두 제거)와 어긋나는 곳을 찾았습니다. 화면 0 · 문서 3 · 프로토타입 2\n\n[고칠 것]\n- 정책서 Flexible Extraction: 「MB Tube Storage는 [Remove]가 없음」 (policy/modules/flexible-extraction.md)\n- 정책서 PCR Setup: 「Tip · PCR Plate Storage는 [Remove] 없음」 (policy/modules/pcr-setup.md)\n- 정책서 회의 결정 대조표 27줄: 「POL-LOD-002 규칙 12 ([Remove] 없음)」 (policy/meeting-trace.md)\n- 프로토타입 Material Setup DXI-03 · DXI-05: [Remove]가 MS_Confirm_023(고른 slot 제거)를 띄움 → MS_Confirm_028 (prototypes/p20261201-m01, index.html 'rmq')\n\n[확인한 것]\n- 바뀐 내용: rev POL-MAT-004.md → 20261204-102601_brex-06(POL-MAT-004), 같은 시각 -2(POL-LOD-002 규칙 12)\n- 화면: 작업의 fileKey가 없어 Figma는 찾지 않음. 반영 대기는 J1177이 새로 만들지 않음(DXI-03 · 05 화면 정의서가 이미 MS_Confirm_028)\n- alert-catalog-ms.csv MS_Confirm_028 · 화면 정의서 LI-TSS-DXI-03 · 05: 이미 결정대로\n- POL-MAT-008 규칙 10(MM Tube [Remove] 없음): 그대로 맞음\n\n[참고]\n- 프로토타입은 DXI-01 · DXI-02_B의 [Remove]도 같은 'rmq'(Remove Popup 없이 MS_Confirm_023)라, 위치 스캔 Storage는 Remove Popup(LI-TSS-CMP-01)이라는 규칙과도 다릅니다. 이번 수정과 따로 볼 일이라 항목에 넣지 않았습니다",
+  "at": "2026-12-04T10:31:42+09:00",
+  "status": "반영",
+  "note": "수정 요청 3건 등록: J1184, J1185, J1186",
   "scope": "spec",
   "fileKey": "",
   "items": [
