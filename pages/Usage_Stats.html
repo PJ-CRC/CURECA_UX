@@ -28,6 +28,9 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 :root[data-theme="dark"] .seg button.on{color:#0f1115}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button.on{color:#0f1115}}
 select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 10px;font-size:13px}
+/* 날짜 바로 고르기(2026-12-04): 시작일 ~ 종료일. 이번 주 · 이번 달 · 전체를 누르면 그 범위가 채워지고, 날짜를 고치면 버튼 선택이 풀린다 */
+.drange{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3);font-size:13px}
+.drange input{font:inherit;font-size:13px;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 8px;color-scheme:light dark}
 
 /* 그리드: 1행 숫자 4개, 2행 2fr/1fr, 3행 1fr/2fr */
 .grid{display:grid;gap:var(--gap);margin-bottom:var(--gap)}
@@ -186,6 +189,7 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
       <div class="seg" id="period" role="tablist" aria-label="기간">
         <button data-p="week" class="on">이번 주</button><button data-p="month">이번 달</button><button data-p="all">전체</button>
       </div>
+      <span class="drange" id="drange"><input type="date" id="dFrom" aria-label="시작일"><span>~</span><input type="date" id="dTo" aria-label="종료일"></span>
     </div>
   </header>
 
@@ -234,7 +238,7 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
 <div class="tip" id="tip" hidden></div>
 <script>
 (function(){
-  var PER = 10, BLOCK = 10, page = 1, period = 'week', who = '', kind = '', rtype = '', day = '', det = false, mixMode = 'tok', sortMode = 'new', items = [], pricing = null, sig = null;   // null: 아직 한 번도 그리지 않음(기록이 0건이어도 첫 응답은 그린다)
+  var PER = 10, BLOCK = 10, page = 1, period = 'week', who = '', kind = '', rtype = '', day = '', det = false, mixMode = 'tok', sortMode = 'new', cFrom = '', cTo = '', items = [], pricing = null, sig = null;   // null: 아직 한 번도 그리지 않음(기록이 0건이어도 첫 응답은 그린다)
   var $ = function(id){ return document.getElementById(id); };
   var esc = window.WB.esc;   // 공통(common.js)
   function fmt(t){ return t ? t.replace('T', ' ').slice(0, 16) : ''; }
@@ -300,6 +304,7 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
   function inPeriod(u){
     if (period === 'all') return true;
     var t = Date.parse(u.at), d = new Date(); if (!t) return false;
+    if (period === 'custom') { var k = dkey(new Date(t)); return k >= cFrom && k <= cTo; }
     if (period === 'week') return t >= weekStart().getTime();
     return new Date(t).getFullYear() === d.getFullYear() && new Date(t).getMonth() === d.getMonth();
   }
@@ -328,12 +333,20 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
 
   function niceMax(v){ if (v <= 0) return 1; var e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e; }
   /* 날짜별 그래프의 범위 = 고른 기간: 이번 주(일 ~ 토, 하루씩) · 이번 달(1일 ~ 말일, 하루씩) · 전체(첫 기록 달 ~ 이번 달, 한 달씩 'YYYY-MM') */
-  function byMonth(){ return period === 'all'; }
+  /* 기간 설정: 시작일 ~ 종료일(둘 다 포함). 62일을 넘으면 한 달씩 */
+  function spanDays(){ return Math.round((new Date(cTo + 'T00:00') - new Date(cFrom + 'T00:00')) / 86400000) + 1; }
+  function byMonth(){ return period === 'all' || (period === 'custom' && spanDays() > 62); }
   function bucketOf(u){ var d = dayOf(u); return byMonth() ? d.slice(0, 7) : d; }
   function mkey(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
   function daysFor(){
     var lo, hi, t = new Date(); t.setHours(0, 0, 0, 0);
     var out = [], d;
+    if (period === 'custom') {
+      d = new Date(cFrom + 'T00:00'); var e = new Date(cTo + 'T00:00');
+      if (byMonth()) { d = new Date(d.getFullYear(), d.getMonth(), 1); while (mkey(d) <= mkey(e) && out.length < 600) { out.push(mkey(d)); d.setMonth(d.getMonth() + 1); } }
+      else while (d <= e) { out.push(dkey(d)); d.setDate(d.getDate() + 1); }
+      return out;
+    }
     if (byMonth()) {
       var ts = items.map(function(u){ return Date.parse(u.at) || 0; }).filter(Boolean);
       d = new Date(ts.length ? Math.min.apply(null, ts) : t); d = new Date(d.getFullYear(), d.getMonth(), 1);
@@ -363,7 +376,7 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
     $('wkLbl').innerHTML = (MON ? mlab(days[0]) + (days.length > 1 ? ' ~ ' + mlab(last) : '') : days[0].slice(5) + ' ~ ' + last.slice(5)) + ' · <b>' + (wsum ? usd(wsum) : '$0') + '</b>';
     $('wkLbl').title = MON ? days[0] + ' ~ ' + last + ' · ' + days.length + '개월 · 작업 ' + wn + '건' : days[0] + '(' + dowOf(days[0]) + ') ~ ' + last + '(' + dowOf(last) + ') · ' + days.length + '일 · 작업 ' + wn + '건';
     var top = niceMax(Math.max.apply(null, days.map(function(k){ return map[k].usd; }))), h = '<div class="bars' + (day ? ' picked' : '') + '">';
-    if (!wn) h += '<div class="wempty">' + (period === 'week' ? '이번 주에는' : period === 'month' ? '이번 달에는' : '아직') + ' 기록된 사용량이 없습니다.</div>';
+    if (!wn) h += '<div class="wempty">' + (period === 'week' ? '이번 주에는' : period === 'month' ? '이번 달에는' : period === 'custom' ? '이 기간에는' : '아직') + ' 기록된 사용량이 없습니다.</div>';
     for (var g = 0; g <= 4; g++) h += '<div class="gl" style="bottom:' + (g * 25) + '%"><span>' + (g ? usd(top * g / 4) : '$0') + '</span></div>';
     h += '<div class="cols' + (days.length > 7 ? ' many' : '') + '">' + days.map(function(k){
       var m = map[k], seg = workers.filter(function(n){ return m.w[n]; }).map(function(n){ return '<i style="height:' + (m.w[n] / top * 100) + '%;background:' + wc(n) + '"></i>'; }).join('');
@@ -413,6 +426,9 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
       '<div class="card"><div class="k">작업당 평균</div><div class="v">' + (s.n ? usd(s.usd / s.n) : '—') + '</div><div class="s">' + (s.n ? short(Math.round(s.total / s.n)) + ' 토큰' : '') + '</div></div>';
 
     renderDays(list0);
+    if (period !== 'custom') { var dd = daysFor(), a = dd[0], b = dd[dd.length - 1];
+      if (period === 'all') { var ts = items.map(function(u){ return Date.parse(u.at) || 0; }).filter(Boolean); a = ts.length ? dkey(new Date(Math.min.apply(null, ts))) : dkey(new Date()); b = dkey(new Date()); }
+      $('dFrom').value = a; $('dTo').value = b; }
     renderMix(list);
 
     /* C 작업자별: 금액 큰 순. 누르면 그 작업자만 */
@@ -468,6 +484,15 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
     Array.prototype.forEach.call(this.children, function(x){ x.classList.toggle('on', x === b); });
     render();
   });
+  function setRange(){
+    var a = $('dFrom').value, b = $('dTo').value; if (!a || !b) return;
+    if (a > b) { var x = a; a = b; b = x; $('dFrom').value = a; $('dTo').value = b; }   // 거꾸로 고르면 바꿔 넣는다
+    cFrom = a; cTo = b; period = 'custom';
+    Array.prototype.forEach.call($('period').children, function(x){ x.classList.remove('on'); });
+    page = 1; day = ''; render();
+  }
+  $('dFrom').addEventListener('change', setRange);
+  $('dTo').addEventListener('change', setRange);
   $('who').addEventListener('change', function(){ who = this.value; page = 1; render(); });
   /* 작업 종류(요청 · UX 문서 · 연관 항목 · 회의록 …): 고르면 카드 · 그래프 · 목록 모두 그 종류만 */
   $('kindSel').innerHTML = '<option value="">종류 전체</option>' + KINDS.map(function(k){ return '<option>' + esc(k) + '</option>'; }).join('');

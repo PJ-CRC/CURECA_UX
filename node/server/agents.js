@@ -58,7 +58,8 @@ function report(agentInfo) {
   const body = {
     pc: C.pcName, slug: C.pcSlug, user: core.meName(), os: C.isMac ? 'mac' : 'windows',
     version: String(core.readText(path.join(C.root, 'VERSION')) || '').trim(),
-    alive: !!a.alive, status: a.alive ? a.status : (a.status === 'stopped' ? 'stopped' : (a.status ? 'dead' : 'none')),
+    // 서버가 막 켜졌을 때(5분 안, 자동 시작 켬)는 감시가 아직 안 떴을 뿐이라 「dead」(오류)가 아니라 「starting」(2026-12-04)
+    alive: !!a.alive, status: a.alive ? a.status : (a.status === 'stopped' ? 'stopped' : (s.autoWatch !== false && process.uptime() < 300) ? 'starting' : (a.status ? 'dead' : 'none')),
     msg: String(a.msg || '').slice(0, 200), statusAt: String(raw.at || ''),
     claude: claudeKind(a.claude), claudeWay: String(s.claudeWay || ''), autoWatch: s.autoWatch !== false,
     events: lg.events, turns: lg.turns,
