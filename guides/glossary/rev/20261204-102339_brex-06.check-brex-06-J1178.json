@@ -2,9 +2,9 @@
   "jobId": "J1178",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:31:35+09:00",
-  "status": "완료",
-  "note": "언어셋 LCR-01-03-01 버튼 줄(OK → Remove) 변경으로 더 고칠 연관 항목은 없습니다. 화면 0 · 문서 0 · 프로토타입 0\n\n[확인한 것]\n- 바뀐 내용: LID-RUN-011 CID에서 LI-TSS-PSI-LCR-01-03-01을 빼고 LID-MAS-180(Remove) ref 줄을 더함, 머리 줄 행 수 (rev 20261203-172321_brex-06 → 20261204-102339_brex-06, language-set/db/material-setup.md)\n- 화면: 작업의 fileKey가 없어 화면 항목은 만들지 않음. STEP 3 「Load Materials」 4화면은 J1162가 반영 대기에 이미 둠 - 화면설계서 작업대기에서 반영 (LI-TSS-PSI-LCR-01-01-R09 · 01-02-R10 · 01-03-R17 · 01-04-R08, pending/open.md)\n- 화면 정의서 LI-TSS-PSI-LCR-01-03-01 · Figma: 버튼 글자가 이미 Remove\n- 다른 문서: toast-catalog-ms.csv · ia-screens.csv에는 이 버튼 글자가 없음\n- 프로토타입 Material Setup(p20261201-m01): 화면이 Figma 그림이고 「Load materials」 글이나 버튼 글자 로직이 없음\n\n[참고]\n- glossary/language-set/sheet07.csv는 언어셋 v0.06 원본 시트 묶음이라 보지 않음(지금 언어셋은 language-set/db)",
+  "at": "2026-12-04T10:31:53+09:00",
+  "status": "반영 안 함",
+  "note": "최고관리자가 반영하지 않기로 함",
   "scope": "spec",
   "fileKey": "",
   "items": []
