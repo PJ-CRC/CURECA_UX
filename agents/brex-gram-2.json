@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-04T14:13:04+09:00",
+  "reportAt": "2026-12-04T14:14:05+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "limit",
   "msg": "Claude 사용 한도(5시간)가 차 있어 14:20에 다시 시작합니다. 그 사이 요청은 「대기」로 남습니다.",
-  "statusAt": "2026-12-04T14:13:03+09:00",
+  "statusAt": "2026-12-04T14:14:03+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -668,14 +668,6 @@
       "end": "2026-11-27T14:21:23+09:00",
       "ok": true,
       "sec": 123
-    },
-    {
-      "at": "2026-11-27T14:13:55+09:00",
-      "what": "PENDING R009 · 강도 medium",
-      "resume": false,
-      "end": "2026-11-27T14:19:12+09:00",
-      "ok": true,
-      "sec": 315
     }
   ]
 }
