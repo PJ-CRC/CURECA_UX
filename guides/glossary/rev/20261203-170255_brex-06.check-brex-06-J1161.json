@@ -2,9 +2,9 @@
   "jobId": "J1161",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:18:58+09:00",
-  "status": "진행 중",
-  "note": "바뀐 내용 비교 중",
+  "at": "2026-12-04T10:19:46+09:00",
+  "status": "완료",
+  "note": "IA LCR 화면 이름 세 개(Check required quantities · Load materials · Confirm the tray) 변경과 어긋나는 화면 · 문서 · 프로토타입은 없습니다.\n\n[찾은 곳]\n- 화면: 기준 파일(fileKey)이 없고 이 수정으로 더한 반영 대기 줄도 없어 찾지 않음\n- 문서: 화면 정의서 LCR-01-01 ~ 01-04의 제목 · 경로 · STEP 줄, 언어셋 material-setup.md(LID-MAS-096 「Check required quantities」 · LID-MAS-147 「Load Materials」)가 이미 새 이름과 같음. 정책서 · 작업규칙 · UX가이드에는 예전 이름이 없음\n- 프로토타입: Material Setup(p20261201-m01)에 예전 이름(Check the Consumable & reagent · Scan loaded socket(LCR) · Confirm the socket(LCR))이 없음\n\n[참고]\n- 다른 화면(SAM · LMM · LPR · PKI)의 「Confirm the socket」 · 「Scan loaded socket」은 그 화면들 이름이라 이번 수정과 관계없음\n- 반영 대기 open.md의 LCR-01-01 · 01-03 · 01-04 줄(R01 ~ ) 화면 칸이 아직 예전 IA 이름이고, LCR-01-01-R01 · 01-03-R01 · 01-04-R01은 이번 수정으로 끝난 내용입니다. 작성자가 닫을 때 함께 정리하면 됩니다(.history/guides/pending/open.md 220 · 242 · 255행)\n- 기준데이터 언어셋 시트 묶음(language-set/sheet07.csv, v0.03 엑셀 사본)의 LID-MAS-096은 아직 「Check the consumable & reagent」 - 지금 기준인 db/material-setup.md는 이미 고쳐져 있어 항목으로 넣지 않음",
   "scope": "spec",
   "fileKey": "",
   "items": []
