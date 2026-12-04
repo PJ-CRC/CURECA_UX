@@ -33,7 +33,7 @@ STARlet으로 추출물과 PCR Reagent를 PCR Plate에 분주합니다.
 
 ## 관련 정책
 
-POL-LOD-002 · 004, POL-SMP-002 · 010, POL-EQP-004 · 008, POL-INV-005
+POL-LOD-002 · 004, POL-MAT-004, POL-SMP-002 · 010, POL-EQP-004 · 008, POL-INV-005
 
 ## 모르는 것
 
