@@ -287,6 +287,8 @@ started: 2026-12-03
 | Q7 | Checkbox 해제 Case 그림의 열 순서 (Case는 Flexible Extraction 먼저, 본 화면은 High-throughput Extraction 먼저, 뒤 단계용 확인 항목 8). 먼저 그림: 기존 원본 순서 | TI-STN-01-02 Case 1 | | - (T 단독) | |
 | Q8 | Analyze Breakpoint 닫기 버튼 글자를 하나로 맞출지 (T [OK] · L [Close], 같은 닫기 동작, 뒤 단계용 확인 항목 12). 먼저 그림: 기존 각각 | TI-STN-01-04 #1, LI-STN-01-04 #2 | | O | |
 | Q9 | Reagents 목록 예시 9 · 10행 표기 (`STARMag Universal Cartridge Kit 96 rxns/set`은 기준데이터에 구성품만 `96 rxns/tub`으로 있음, `Allplex_GI-B1_Assay`는 코드명이고 UI 표기는 `Allplex™ GI-Bacteria(I) Assay`). 먼저 그림: 기존 | TI-STN-01-01 Case 1 | | - (T 단독) | |
+| Q10 | Setting count 입력란 라벨을 어디에 둘지 (Common UX COMM-5-t 가르는 법은 라벨 왼쪽, 기존 화면은 입력란 위). 먼저 그림: 기존 (위) | TI-STN-01 #4-2, LI-STN-01 #6 | | O | |
+| Q11 | L-IOS LNB Setting 하위 메뉴에 Policy Setting이 없음 (Common UX Navigation/LNB L-IOS 변형의 Setting 하위 첫 항목이 `Sub menu`라 선택 표시를 할 수 없음). IA대로 LNB 변형을 고칠지. 먼저 그림: 지금 LNB 변형 그대로 | LI-STN-01 0 | | - (L만) | |
 
 ## 변경 확인
 
