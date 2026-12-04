@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261204-144246",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-04T14:42:46+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "COMM-3-a(2/2)",
+  "nodeId": "877:2623",
+  "type": "",
+  "text": "L-IOS LNB에서 User Manual 뺌",
+  "note": "고객 요청(2026-12-04)으로 L-IOS Information 아래 User Manual(Manual)을 뺌. Common UX의 L-IOS LNB 5곳 — COMM-3-a(1/2) 1곳, COMM-3-a(2/2) 3곳(Main · Console · TSS), Navigation/LNB 컴포넌트 「System=L-IOS, 열린 메뉴=Information」 — Information 메뉴를 Item=2 → Item=1 변형으로 바꿔 Program(Info)만 남김. T-IOS LNB는 그대로.",
+  "shot": "shots/daye_20261204-144246.jpg"
+}
