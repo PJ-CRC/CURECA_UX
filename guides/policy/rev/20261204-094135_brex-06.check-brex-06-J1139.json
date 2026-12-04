@@ -2,10 +2,20 @@
   "jobId": "J1139",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:05:16+09:00",
-  "status": "진행 중",
-  "note": "정책서 POL-LOD-004 규칙 25 바뀐 내용 비교 · 연관 항목 찾는 중",
+  "at": "2026-12-04T10:06:07+09:00",
+  "status": "완료",
+  "note": "연관 항목 찾기 결과: 프로토타입 1개만 고칠 곳이 있고, 다른 문서는 이미 새 규칙 25와 맞아 고칠 것이 없습니다.\n\n[바뀐 것]\n- POL-LOD-004 규칙 25: [Confirm refill] · [Confirm all refills] → [Confirm] · [Confirm all], [Confirm all] OK 시 모든 항목 완료 · 버튼 비활성, 활성 조건(활성 [Confirm] 1개 이상), 저장 실패 시 MS_Alert_032 (policy/rev/20261204-094135_brex-06)\n\n[찾은 것]\n- 화면: 없음 - 작업에 기준 파일(fileKey)이 없고 반영 대기 줄도 더하지 않은 수정이라 Figma는 읽지 않음\n- 문서: 없음 - Alert 카탈로그 MS_Confirm_022 · MS_Alert_032, 언어셋 LID-MAS-436 · 438 · 441(v0.06), 화면 정의서 LI-TSS-DXI-09, 정책 modules/consumable-storage.md가 이미 같은 내용\n- 프로토타입 1: Material Setup(p20261201-m01) LI-TSS-DXI-09 - 오류 Case에 [Confirm all] OK 저장 실패(MS_Alert_032)가 없음\n\n[참고]\n- DS-0016(결정)은 이 내용의 근거 기록이라 고치지 않음. reference · archive 자료의 옛 이름(Confirm refill)은 원문 기록이라 그대로 둠\n- pending/open.md LI-TSS-DXI-09-R03(Confirm all OK 뒤 모든 항목 완료) · R07의 버튼 글자 부분은 새 화면 정의서 · 이 규칙으로 이미 풀린 것으로 보임 - 다음 DXI-09 작업 1단계에서 확인",
   "scope": "spec",
   "fileKey": "",
-  "items": []
+  "items": [
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:216836",
+      "frame": "LI-TSS-DXI-09",
+      "change": "오류 Case 목록(index.html ERR[340:216836])에 「[Confirm all] OK 저장 실패 → MS_Alert_032」를 더합니다. 지금은 [Confirm] OK 저장 실패만 있습니다."
+    }
+  ]
 }
