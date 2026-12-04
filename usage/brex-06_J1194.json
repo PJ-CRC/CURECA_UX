@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1194",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:41:47+09:00",
+  "from": "2026-12-04T10:41:15+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: Flexible Extraction (맞춤형 핵산 추출) (J1194)",
+  "models": {
+    "claude-opus-5-5": 6
+  },
+  "calls": 6,
+  "input": 12,
+  "cacheWrite": 7537,
+  "cacheRead": 503063,
+  "output": 4253,
+  "total": 514865,
+  "usd": 0.246,
+  "workMin": 0.5
+}
