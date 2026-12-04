@@ -43,10 +43,13 @@ replaced_by:
 
 ### Sealer Film (DXI-07)
 
-8. Plate Sealing Module Index별로 Sealer 1·2의 Film 수를 입력해 [Apply]함. 입력은 숫자만, 최대 100임. Apply하면 입력값이 Remaining에 반영되고 Toast "Applied film count for {Module Index}"를 보여 줌.
-9. Apply하지 않고 다른 Module Index를 고르면 MS_Confirm_018을 보여 줌. Discard를 고르면 입력값을 저장하지 않고 고른 Index로 바꿈.
+8. Plate Sealing Module Index별로 Sealer 1·2의 Film 수를 입력해 [Apply]함. 입력은 숫자만, 최대 100임. Apply하면 입력값이 Remaining에 반영되고 Toast "Applied film count for {Module Index}"(MS_Toast_016)를 보여 줌.
+9. 입력값이 있는데 Apply하지 않고 다른 Module Index를 고르면 MS_Confirm_018을 보여 줌. Discard를 고르면 입력값을 저장하지 않고 고른 Index로 바꿈.
 10. [Reset]을 누르면 MS_Confirm_020을 보여 주고, Reset을 고르면 그 Sealer의 Remaining과 Total films를 0으로 함.
-11. [Done]은 Apply한 Index가 하나라도 있으면 활성화됨. Apply하지 않은 Index가 남아 있으면 MS_Confirm_019를 보여 주고, Proceed를 고르면 Apply한 Index만 저장함. Storage를 물리적으로 닫아도 [Done]과 같음.
+11. [Done]은 Apply한 Index가 하나라도 있으면 활성화됨. Apply하지 않은 Index가 남아 있으면 MS_Confirm_019를 보여 주고, Proceed를 고르면 Apply한 Index만 저장함. Storage를 물리적으로 닫으면 [Done]과 같이 LI-TSS-DXI로 돌아가되, 경우에 따라 다름:
+    - 변경 사항 없이 닫으면 저장 없이 돌아가고 Toast(MS_Toast_015)를 보여 주지 않음.
+    - Apply한 Index가 있는 채 닫으면 돌아가서 MS_Toast_015를 보여 줌.
+    - 변경 사항이 있는데 Apply하지 않은 채 닫으면 돌아가서 MS_Alert_034(Apply하지 않은 필름 수는 저장되지 않음)를 보여 줌.
 12. Sealer는 Film이 거꾸로 들어갔거나(역방향) 밀린(shift) 것을 감지한 경우에도 Film 사용 수를 셈 (Teams 글 T09).
 
 ### Buffer Cartridge (DXI-08) (Teams 글 T06 · T11)
