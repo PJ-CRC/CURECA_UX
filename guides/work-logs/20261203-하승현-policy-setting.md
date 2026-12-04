@@ -25,11 +25,11 @@ started: 2026-12-03
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-03 | 요청자 확인 (2026-12-03) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-03 | 요청자 확인 (2026-12-03) | |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-04 | 기계 검사 통과 (2026-12-04) | 질문 대기 11 · 변경 확인 36 (사용자 확인 목록: 질문 대기 11 · 변경 확인 13) |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 MD 8개 씀 · 자리 잡음 (CID 8개 섹션 `5082:6` ~ `5082:17`, 메뉴 단위 표시 · 보드), 화면 나눠 그리는 중(서브에이전트 4개, 결과 `workbench/tmp/sub/R025/`) (다시 읽을 곳: 3단계 flow/3-design-case3.md 흐름 · flow/3-design.md 공통 3 / 작업 기록 "설계" 화면별 작업 · 컴포넌트 없이 그린 요소 · "질문 대기" · "변경 확인")
+이어서 작업할 곳: 4단계 · 절차 1번 사용자 확인 목록 보여 줌, 답 기다림 (Q1 ~ Q11 · C1 ~ C5 · C10 · C22 · C31 ~ C36 · 요청자 확인 23). 답 받으면 화면 MD → Figma 고치고 라벨 · 목록 지움 (다시 읽을 곳: 4단계 flow/4-revise-verify.md 절차 1 · "하지 않는 것" / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인")
 
 ## 요청
 
@@ -250,11 +250,11 @@ started: 2026-12-03
 <!-- 절차 1번 순서 2에서 그릴 T · L 한 쌍마다 줄을 만들어 따른 케이스 · 요건 번호를 채우고, 그 쌍을 다 그리면 공통 3-10에서 섹션 · 기획 프레임 · 상태 · 케이스 프레임 링크를 채웁니다. -->
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| TI-STN-01 / LI-STN-01 | 3 | 1 | T `5082:6` · L `5082:15` | | |
-| TI-STN-01-01 / (짝 없음) | 3 | 1 | T `5082:7` | | |
-| TI-STN-01-02 / LI-STN-01-02 | 3 | 1 | T `5082:8` · L `5082:16` | | |
-| TI-STN-01-03 / (짝 없음) | 3 | 1 | T `5082:9` | | |
-| TI-STN-01-04 / LI-STN-01-04 | 3 | 1 | T `5082:10` · L `5082:17` | | |
+| TI-STN-01 / LI-STN-01 | 3 | 1 | T [`5082:6`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5082-6) · L [`5082:15`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5082-15) | T [`5180:27747`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5180-27747) · L [`5183:1068`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5183-1068) | 그림 · Case T [`5182:1013`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5182-1013) · L [`5183:1850`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5183-1850) |
+| TI-STN-01-01 / (짝 없음) | 3 | 1 | T [`5082:7`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5082-7) | T [`5180:28196`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5180-28196) | 그림 · Case [`5180:28453`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5180-28453) |
+| TI-STN-01-02 / LI-STN-01-02 | 3 | 1 | T [`5082:8`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5082-8) · L [`5082:16`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5082-16) | T [`5180:27056`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5180-27056) · L [`5185:4272`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5185-4272) | 그림 · Case T [`5180:28680`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5180-28680) (L 케이스 없음) |
+| TI-STN-01-03 / (짝 없음) | 3 | 1 | T [`5082:9`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5082-9) | T [`5180:27276`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5180-27276) | 그림 · 케이스 없음 |
+| TI-STN-01-04 / LI-STN-01-04 | 3 | 1 | T [`5082:10`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5082-10) · L [`5082:17`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5082-17) | T [`5182:886`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5182-886) · L [`5182:1209`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5182-1209) | 그림 · 케이스 없음 |
 
 ### 컴포넌트 없이 그린 요소
 <!-- 5단계 완료 때 Common UX 후보 목록으로 올라가는 표(지금은 올리지 않음, flow/5-done.md 절차 2번 순서 6). 요소 이름 뒤 괄호에 종류를 적습니다(예: 새로고침 (아이콘 버튼)). -->
@@ -304,6 +304,12 @@ started: 2026-12-03
 - Comparison Simulation (1) Simulation Type은 선택지가 Order Date 하나뿐이지만 기존 원본대로 Dropdown으로 그림(뒤 단계용 확인 항목 3, 3단계 요소 결정)
 - 검사 항목 목록(Extraction Module Usage Setting)은 30개 중 보이는 10행 + 스크롤로 그림(기존 원본도 10행 + 스크롤 막대)
 - 차수 보드 타이틀은 기존 asis 보드 값 `2.1 2차`로 둠 → 요청자 확인 23
+- 화면 나눠 그리기: 서브에이전트 4개(2026-12-04 오전 차례)가 8개 화면을 나눠 그림. 이어 받은 차례(2026-12-04 14시)에서 TI-STN-01-03 패널 · 라벨 · 사용자 확인 목록을 직접 그림(채우기 작업 J174 · J199가 플러그인에서 끝나지 않음), 임시 번호 CXA1 · CXA2 · CXB1 · CXC1 · CXC2 · CXD1 · QXA1 · QXA2를 C31 · C32 · C33 · C34 · C35 · C36 · Q10 · Q11로 바꿈
+- Popup 화면은 원본처럼 LNB를 두지 않고 Dim만 화면 전체에 깖(공통 3-9). 모든 Popup 화면에 같은 변경이라 C33 한 줄로 묶고 각 화면 사용자 확인 목록 0번 블록에 둠(라벨 없음)
+- LI-STN-01-04에 LI-STN-01-02의 업데이트 메모(asis `3543:523728`, LI-STN-01-02 원본 오른쪽)가 잘못 복제돼 있어 지움(LI-STN-01-04 원본에는 메모 없음)
+- TI-STN-01-04 · LI-STN-01-04 패널 제목 행의 Date · 작성자 칸에 값이 잘못 들어가 있어(J175 · J176) 바로잡음
+- TI-STN-01 · LI-STN-01 화면 안내 글 `Run Preparation Step. 4` · PCR 설명 글 마침표가 화면 MD(C4 · C27 · C28)와 달라 Figma를 화면 MD대로 고침. 따온 글 상자(영역 제목 · 설명)가 칸보다 넓어 칸 너비에 맞춤(공통 3-10)
+- TI-STN-01 패널이 길어 기획 프레임이 1694가 되어 케이스 프레임을 그 아래 100으로 옮기고 섹션 높이 · L-IOS 줄(2000 간격) · 메뉴 보드 · 차수 보드 높이를 다시 맞춤
 
 ## 질문 대기
 
