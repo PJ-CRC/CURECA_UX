@@ -35,7 +35,7 @@ STARlet으로 Cartridge 방식 핵산 추출을 합니다. Sample이 적을 때 
 
 ## 관련 정책
 
-POL-TST-004 · 005, POL-LOD-002 · 004, POL-EQP-005 · 008, POL-INV-005
+POL-TST-004 · 005, POL-LOD-002 · 004, POL-MAT-004, POL-EQP-005 · 008, POL-INV-005
 
 ## 모르는 것
 
