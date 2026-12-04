@@ -2,9 +2,9 @@
   "jobId": "J1138",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:04:41+09:00",
-  "status": "완료",
-  "note": "연관 항목 찾기 결과 고칠 곳 없음(화면 0 · 문서 0 · 프로토타입 0).\n\n[찾은 것]\n- 바뀐 내용: 정책서 Flexible Extraction 특성 · 제약 3번 Cap 보충 버튼 [Confirm refill] → [Confirm] (policy/modules/flexible-extraction.md, J1131)\n- 화면: 이 작업에 기준 파일(fileKey)이 없고 J1131 근거 반영 대기 줄도 없어 찾지 않음. 화면 정의서(screens)에는 「Confirm refill」이 남아 있지 않음(DXI-08 · DXI-09 모두 [Confirm])\n- 문서: 다른 UX 문서에서 「Confirm refill」은 기준데이터 언어셋 이력(language-set/db/history.md)뿐 - 2026-11-27 v0.06 변경(Confirm refill → Confirm)을 적은 이력 줄이라 고치지 않음. 언어셋 Material Setup · 시트에는 이미 Confirm\n- 프로토타입: 「refill」을 쓰는 프로토타입 없음\n\n[참고]\n- UX 문서 목록 밖 파일에 예전 이름이 남아 있음: pending/open.md LI-TSS-DXI-08-R04 · LI-TSS-DXI-09-R07(대소문자 통일 - 새 화면 정의서로 풀렸을 수 있으니 다음 DXI-08 · 09 작업 1단계에서 확인), archive · reference 자료(옛 기록이라 그대로)\n- 결정 근거: DS-0016(2026-11-27 결정)",
+  "at": "2026-12-04T10:04:57+09:00",
+  "status": "반영 안 함",
+  "note": "최고관리자가 반영하지 않기로 함",
   "scope": "spec",
   "fileKey": "",
   "items": []
