@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1186",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:32:55+09:00",
+  "from": "2026-12-04T10:32:12+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: 회의 결정 대조표 (J1186)",
+  "models": {
+    "claude-opus-5-5": 8
+  },
+  "calls": 8,
+  "input": 15,
+  "cacheWrite": 15259,
+  "cacheRead": 532861,
+  "output": 4630,
+  "total": 552765,
+  "usd": 0.3213,
+  "workMin": 0.6
+}
