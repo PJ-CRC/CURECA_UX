@@ -3296,3 +3296,4 @@
 | 2026-12-03 |  | LID-DAS-036 | Dashboard (All) | TI-ADS | 변경 (ID 변경) | Instrument Status (LID-DAS-008) · Instrument Info (LID-EVT-032) | Instrument Status&Info | 작업 기록 20261202-서보경-dashboard-all · 5단계 언어셋 반영 (Workbench R012) (CID는 이미 있음) | Claude (서보경 작업) |
 | 2026-12-03 |  | LID-DAS-037 | Dashboard (All) | TI-ADS | 변경 (ID 변경) | (Unit: ea) (LID-EVT-013) | (Instrument Unit : ea) | 작업 기록 20261202-서보경-dashboard-all · 5단계 언어셋 반영 (Workbench R012) (CID는 이미 있음) | Claude (서보경 작업) |
 | 2026-12-03 |  | ref: LID-IVT-142 | Material Setup | LI-TSS-RGE-02 | 재사용 추가 |  | {n} rxns | J1119 · 화면 정의서 LI-TSS-RGE-02 (3-3) PK/IC remaining 툴팁 (Figma 365:267116 「100 rxns」), 이 메뉴 파일에 ref 줄 | Claude (최고관리자 요청) |
+| 2026-12-04 |  | ref: LID-MAS-180 | Material Setup | LI-TSS-PSI-LCR-01-03-01 | 재사용 추가 |  | Remove | J1162 · J1106 Q1 「Remove (Figma 그대로)」: STEP 1. Guide Popup 아래 버튼이 Figma에서 Remove (365:296015 · 365:296788). 이 화면의 LID-RUN-011(OK)은 CID에서 뺌, 이 메뉴 파일에 ref 줄 | Claude (최고관리자 요청) |
