@@ -5,11 +5,11 @@
 요소를 찾을 때 Figma를 뒤지기 전에 이 문서에서 먼저 찾습니다. 예시 그림과, 5절에 옮기지 않은 번호 · 영역 · 동작 표는 Figma 프레임에 있습니다.
 
 - **하는 일:** Figma 프레임 머리의 설명을 글자 그대로 옮겼습니다.
-- **예전 ID:** 기존 작업방 [APP,Web_Common UX](https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/?node-id=1-65) 페이지(`1:65`)의 같은 요소 프레임 이름입니다. 이름 · 하는 일로 짝을 맞췄습니다. 기존 작업방에 같은 요소가 없으면 `-`. 케이스 3에서 기존 디스크립션의 `공통 UX 참고` 번호를 새 번호로 바꿀 때 씁니다(`flow/3-design-case3.md` 3-3).
+- **예전 ID:** 기존 작업방 [APP,Web_Common UX](https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/?node-id=1-65) 페이지(`1:65`)의 같은 요소 프레임 이름입니다. 이름 · 하는 일로 짝을 맞췄습니다. 기존 작업방에 같은 요소가 없으면 `-`. 케이스 3에서 기존 디스크립션의 `공통 UX 참고` 번호를 새 번호로 바꿀 때 씁니다(`flow/3-design-case3.md` 결정표 3-2).
 - **쓰인 컴포넌트:** 그 프레임 Body에 가장 바깥 인스턴스로 놓인 컴포넌트(세트) 이름입니다. 예시 화면을 보이려고 놓은 것(예: COMM-5-o의 GNB · LNB)도 섞여 있습니다. 키는 아래 "컴포넌트 키" 표에 있습니다.
 - **이 MD에만 두는 것:** 예전 ID, 쓰인 컴포넌트, 컴포넌트 키, "컴포넌트 고르는 법", Type마다 "컴포넌트" · "속성 쓰는 법" · "가르는 법" 줄.
 - 1 ~ 4(Overview · Navigation · Layout · Writing)의 본문은 아직 옮기지 않았습니다.
-- 같은 페이지의 SB-Components (기획 공통) 프레임(패널 · 번호 표시 · 업데이트 메모 · 사용자 확인 라벨 · 목록 · 시스템 구분 · 기획 진행 표시)은 화면 요소가 아니라 이 문서에 두지 않습니다. `flow/3-design.md` 공통 3-2 "기획 공통 컴포넌트"를 봅니다.
+- 같은 페이지의 SB-Components (기획 공통) 프레임(패널 · 번호 표시 · 업데이트 메모 · 사용자 확인 라벨 · 목록 · 시스템 구분 · 기획 진행 표시)은 화면 요소가 아니라 이 문서에 두지 않습니다. `flow/3-design.md` 4-4의 4 "기획 공통 컴포넌트"를 봅니다.
 
 ## 1 ~ 4. Overview · Navigation · Layout · Writing
 
@@ -119,7 +119,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - OK를 누를 때까지 다음 동작을 막고 알림 → Alert (5-m(4/4))
 - 동의 · 확인을 받음(OK · Cancel) → Confirm (5-m(4/4))
 - 시스템이 처리하는 동안(초기화 · 중단 등) 모든 메뉴 진입 · 동작을 막고 진행 중임을 알림 → Progress Popup (5-m(4/4))
-- 결과에 따라: 성공은 Toast, 오류는 Alert · Confirm (5-w API Validation). 기존 화면의 Alert을 Toast로 바꾸는 것은 바꾸지 않고 질문 대기로 둠(`flow/3-design.md` 공통 1의 8)
+- 결과에 따라: 성공은 Toast, 오류는 Alert · Confirm (5-w API Validation). 기존 화면의 Alert을 Toast로 바꾸는 것은 바꾸지 않고 질문 대기로 둠(`flow/3-design.md` 결정표 3-2)
 - 별도 화면을 띄워 정보를 보여 주거나 작업하게 함 → Basic Popup Case 1 · 2 · 3 (5-m(1/4))
 - 파일을 불러오거나 저장할 위치를 고름(L-IOS) → Import/Export Popup (5-m(2/4))
 - 여러 개가 쌓여 하나씩 확인함 → Event Stacked Popup (5-m(3/4))
@@ -200,7 +200,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Size는 놓인 곳으로 고름: 표의 줄 안(Table/Cell 옆 · 안) 버튼은 S, 그 밖은 M
   - 누르면 다른 곳(화면 · 팝업 · 문서)으로 가면 Underline, 그 자리에서 작업이 실행되면 Basic
   - Square Button ↔ Text Button: 버튼이 하나뿐이면 Square Button Filled(예: 혼자 놓인 Refresh)
-  - Basic은 아이콘을 켜서 씀(끄면 일반 글자와 구분되지 않음). 어떤 아이콘인지는 작업규칙의 아이콘 고르는 법을 따름
+  - Basic은 아이콘을 켜서 씀(끄면 일반 글자와 구분되지 않음). 어떤 아이콘인지는 `flow/3-design.md` 결정표 3-1 "아이콘 자리"를 따름
 
 #### Type 3 Floating Button - Top Button
 
@@ -376,7 +376,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 노출 개수는 Basic Dropdown, 페이지는 Number Pagination, 말줄임은 Ellipsis Tooltip을 씀
   - 노출 개수 드롭다운(T-IOS)은 Items 바로 오른쪽, 같은 줄에 둠(Figma COMM-5-g 예시)
 - **속성 쓰는 법** (MD에만, 2026-12-01 더함)
-  - 표 전체가 아니라 칸마다 고름: 머리 줄 칸은 `Table/Header Cell`(Label, 정렬되는 칸은 Sort 켬), 글자만 있는 칸은 `Table/Cell`(선택된 줄은 State=Selected). 머리 칸과 그 열의 칸은 같은 Align으로 둠. 글자만이 아닌 칸(선택 컨트롤 · 뱃지 · 아이콘 · 상태 점 등)만 `flow/3-design.md` 공통 3-3 "요소를 찾는 순서"대로 그림
+  - 표 전체가 아니라 칸마다 고름: 머리 줄 칸은 `Table/Header Cell`(Label, 정렬되는 칸은 Sort 켬), 글자만 있는 칸은 `Table/Cell`(선택된 줄은 State=Selected). 머리 칸과 그 열의 칸은 같은 Align으로 둠. 글자만이 아닌 칸(선택 컨트롤 · 뱃지 · 아이콘 · 상태 점 등)만 `flow/3-design.md` 결정표 3-1 "Common UX에 컴포넌트가 없을 때"대로 그림(케이스 3은 `flow/3-design-case3.md` 결정표 3-1)
 - **가르는 법** (MD에만)
   - Table Card ↔ Basic Table: 한 대상에 속한 세부 항목이면 Table Card, 화면의 조회 결과면 Basic Table. 놓인 자리 · 줄 수로 가르지 않음
   - Align: 레이아웃 구조 가이드(`docs/layout_structures/Layout_Structure.html`) 「테이블 텍스트 정렬」을 따름
@@ -488,7 +488,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **정의**
   - 상태를 점으로 표시
 - **가르는 법** (MD에만)
-  - 아래 컴포넌트는 장비 상태 점에만 씀(Status 값이 장비 상태). STAT처럼 장비 상태가 아닌 점은 Common UX에 컴포넌트가 없는 요소로 보고 기존 화면의 점을 색 그대로 따옴(케이스 3은 `flow/3-design-case3.md` 공통 3-3 표 ②). 장비 상태 값 하나를 골라 대신 쓰지 않음
+  - 아래 컴포넌트는 장비 상태 점에만 씀(Status 값이 장비 상태). STAT처럼 장비 상태가 아닌 점은 Common UX에 컴포넌트가 없는 요소로 보고 기존 화면의 점을 색 그대로 따옴(케이스 3은 `flow/3-design-case3.md` 결정표 3-1 ②). 장비 상태 값 하나를 골라 대신 쓰지 않음
 - **컴포넌트** (MD에만)
   - Frame/Instrument_Status Circle Icon (Group/Imported), 속성 Status(Idle / Preparing / Running / Pause / Completing / Error / Initializing / Stopping / Testing / Disconnected / Connected)
 
@@ -550,7 +550,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 목록이 팝업 높이를 넘을 경우 스크롤 노출
   - 버튼이 3개 이상일 경우 닫기는 X 버튼으로
 - **컴포넌트** (MD에만)
-  - 팝업 틀: PC 컴포넌트 없음, 프레임으로 직접 그림(`flow/3-design.md` 공통 3-9 Popup)
+  - 팝업 틀: PC 컴포넌트 없음, 프레임으로 직접 그림(`flow/3-design.md` 4-4의 6 "Popup")
   - 닫기 X: Interface/Close
   - 하단 버튼: Square(Square Button을 씀)
   - 케이스 1 단순 정보 전달: 우측 상단 X + 하단 닫기 1개(Filled)
@@ -947,7 +947,7 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 
 ## 컴포넌트 키
 
-Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트가 있으면 세트)의 키입니다. 위 표의 "쓰인 컴포넌트"뿐 아니라 다른 컴포넌트 안에 들어가는 부품도 모두 둡니다(2026-12-01). 아이콘(Group/Icon)은 두지 않고 레이어 이름으로 찾으므로, 아이콘을 더할 때는 이름이 겹치지 않게 합니다. ⛔️ 표시(사용 중지) · Mobile · SB-Components (기획 공통)는 두지 않습니다. P-Components에 원본을 더하거나 지우면 이 표도 함께 고칩니다. 이름이 같은 다른 세트는 괄호로 갈랐습니다. 이 키로 라이브러리에서 가져오지 않고, 같은 파일의 원본에서 인스턴스를 만듭니다(`flow/3-design.md` 공통 3-2).
+Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트가 있으면 세트)의 키입니다. 위 표의 "쓰인 컴포넌트"뿐 아니라 다른 컴포넌트 안에 들어가는 부품도 모두 둡니다(2026-12-01). 아이콘(Group/Icon)은 두지 않고 레이어 이름으로 찾으므로, 아이콘을 더할 때는 이름이 겹치지 않게 합니다. ⛔️ 표시(사용 중지) · Mobile · SB-Components (기획 공통)는 두지 않습니다. P-Components에 원본을 더하거나 지우면 이 표도 함께 고칩니다. 이름이 같은 다른 세트는 괄호로 갈랐습니다. 이 키로 라이브러리에서 가져오지 않고, 같은 파일의 원본에서 인스턴스를 만듭니다(`flow/3-design.md` 4-4의 2).
 
 | 컴포넌트 | 키 |
 | --- | --- |
