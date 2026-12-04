@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-102601_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T10:26:01+09:00",
+  "note": "POL-MAT-004 규칙 8 · 9: DS-0043 결정 반영(MB Tube · Tip/PCR Plate Storage는 MS_Confirm_028로 모두 제거)",
+  "base": "POL-MAT-004.md",
+  "pc": "BREX_06",
+  "req": "규칙: J1177 이어서 - Q1: A 화면대로 둠: 고르면 규칙 8 「[Remove]를 두지 않음」 목록에서 두 Storage를 빼고, 「위치를 고르지 않고 MS_Confirm_028로 모든 항목을 제거(카운팅 모두 차감, [Done] 때 반영)」를 따로 적음. POL-LOD-002 규칙 12도 같이 고침",
+  "jobId": "J1177",
+  "file": "mat/POL-MAT-004.md",
+  "orig": true
+}
