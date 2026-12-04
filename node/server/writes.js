@@ -464,7 +464,9 @@ module.exports = function register(on, h) {
         if (kind === 'plan') {
           nid = ''; key = '';
           // ds-new · DS-0000 = 논의 대상(새 흐름, 2026-11-12). pv-* · PV · PD · CA는 예전 구조를 쓰는 PC를 위해 남긴다
-          if (!['ds-new', 'pv-new', 'pv-decide', 'answer', 'answer-apply'].includes(nn(b.sub))) throw new Error('알 수 없는 처리: ' + nn(b.sub));
+          // follow = 후속 확인 답(2026-12-04): plan.result 'same'(그대로 · 줄만 고침) | 'changed'(바뀜 · 정리안 → answer-apply)
+          if (nn(b.sub) === 'follow' && !['same', 'changed'].includes(nn((b.plan || {}).result))) throw new Error('후속 확인 답은 「그대로 맞음」 · 「바뀜」 중 하나여야 합니다');
+          if (!['ds-new', 'pv-new', 'pv-decide', 'answer', 'answer-apply', 'follow'].includes(nn(b.sub))) throw new Error('알 수 없는 처리: ' + nn(b.sub));
           if (!['pv-new', 'ds-new'].includes(nn(b.sub)) && !/^(DS|PV|PD|CA)-\d{4}(-[A-Z])?$/.test(nn(b.target))) throw new Error('잘못된 항목 ID: ' + nn(b.target));
           if (nn(b.sub) === 'pv-decide' && !core.canApprove(req, 'pv')) throw new Error('임시 정책 승인 · 반려 권한이 없습니다. 최고관리자에게 「승인 권한 · 임시 정책 승인 · 반려」를 요청하세요.');
           if (nn(b.sub) === 'pv-decide') hit = items.find((x) => x.kind === 'plan' && x.target === nn(b.target) && x.sub === 'pv-decide' && ['대기', '진행 중'].includes(x.status)) || null;
