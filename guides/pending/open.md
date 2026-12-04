@@ -4,7 +4,7 @@
 
 | ID | 메뉴 | 화면 (CID) | 타입 | 변경 전 | 변경 후 | 근거 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| LI-INF-R04 | Information | Information (LI-INF) | 기준 자료 변경 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | `ia/ia-screens.csv` | 대기 (확인 필요) |
+| LI-INF-R04 | Information | Information (LI-INF) | 기준 자료 변경 | LNB Information 아래 "Manual" | LNB Information 아래 Manual을 없앰 (Program Info만). Common UX LNB(L-IOS)와 같게 | 2026-12-04 고객 요청 (정다예), `ia/change-requests.md` 18, Common UX COMM-3-a | 대기 |
 | TI-INF-03-01-R01 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | 화면 이름 "Run Report", 경로 "Information > Run Report" | IA는 "Report" (Information > Report). 어느 쪽으로 맞출지 정함 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-INF-03-01-R02 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | User Type별 접근 정의 없음 | 디스크립션에 넣음: T-IOS에서만 보이는 메뉴이며, Service·Admin·User 모두 볼 수 있음 | `policy/permission-matrix.csv` Information > Report, POL-SMP-004 규칙 6 | 대기 |
 | TI-INF-03-01-R03 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | 1-2 "검사 상태를 단일 선택" | 검사 배치 완료 상태 (값은 상태값 표와 같음) | `glossary/status-values.csv` 검사 배치 완료 상태 | 대기 |
