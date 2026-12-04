@@ -2,9 +2,9 @@
   "jobId": "J1158",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:20:46+09:00",
-  "status": "완료",
-  "note": "alert-catalog.md 7절 「부르는 화면」 문장 수정과 어긋나는 화면 · 문서 · 프로토타입은 없습니다.\n\n[찾은 곳]\n- 화면: 기준 파일(fileKey)이 없고 반영 대기 줄도 없어 찾지 않음\n- 문서: 화면 정의서 LI-TSS-WBM-P(MS_Confirm_025) · LI-TSS-DXI-03 · DXI-05(MS_Confirm_028) · DXI-07(MS_Alert_034), 정책서 POL-INV-005 · POL-LOD-005(MS_Confirm_025 비움 확인) · POL-LOD-004(MS_Alert_034 새 뜻)가 모두 문장과 같음\n- 프로토타입: Material Setup(p20261201-m01)의 MS_Confirm_025 · MS_Alert_034 쓰임도 같은 화면(WBM-P · DXI-07)\n\n[참고]\n- 이 수정에서 남겨 둔 「MS_Alert_034를 부르는 문서는 없음」은 J1157(수정본 20261204-094037_brex-06)에서 「DXI-07이 부름」으로 다시 고쳐져 지금은 맞음\n- MS_Confirm_028(DXI-03 · 05의 [Remove])은 논의 대상 DS-0043(논의 중)에서 화면대로 둘지 정책대로 뺄지 정하는 중입니다. B(정책대로)로 정해지면 이 문장과 csv 사용 화면 칸도 함께 고쳐야 합니다 (.history/guides/discussions/DS-0043.md)",
+  "at": "2026-12-04T10:22:07+09:00",
+  "status": "반영 안 함",
+  "note": "최고관리자가 반영하지 않기로 함",
   "scope": "spec",
   "fileKey": "",
   "items": []
