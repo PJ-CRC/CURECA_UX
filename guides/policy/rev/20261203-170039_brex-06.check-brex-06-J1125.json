@@ -2,9 +2,9 @@
   "jobId": "J1125",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T09:36:24+09:00",
-  "status": "완료",
-  "note": "연관 항목을 찾아봤지만 더 고칠 곳은 없습니다(화면 0 · 문서 0 · 프로토타입 0).\n\n[바뀐 것]\n- POL-MAT-005 규칙 7: Consumable Tray에서 Trolley를 고른 경우 필요 목록 외 항목을 MS_Alert_001 예에서 빼고 MS_Confirm_027로 적음 (20261203-165150_daye → 20261203-170039_brex-06, mat/POL-MAT-005.md)\n\n[찾아본 곳]\n- 화면: 작업에 기준 파일(fileKey)이 없어 Figma 화면은 찾지 않음. 화면 정의서 LCR-01-03 · 01-03-01은 이미 MS_Confirm_027 (screens/asis/material-setup)\n- 문서: MS 카탈로그 MS_Alert_001 · MS_Confirm_027 줄, POL-MAT-007 규칙 3 · 7, POL-MAT-003, POL-MAT-008이 이미 새 규칙과 같음. DS-0040은 J1109에서 LCR 화면을 더함 (alert/alert-catalog-ms.csv, policy/mat)\n- 프로토타입: Material Setup(p20261201-m01)의 LCR-01-03 · Step 1 팝업 오류 목록이 이미 「필요 항목 외 → MS_Confirm_027」(Trolley를 고른 때만) (prototypes/p20261201-m01/index.html)\n\n[참고]\n- archive/background/screen-md-notes-ms.md 94줄에 「필요 목록 외 → MS_Alert_001」이 남아 있으나 지난 배경 자료라 대상에서 뺌\n- 「각 흐름의 첫 스캔 화면에는 넣지 않음」은 DS-0040 결정 뒤에 고칠 부분이라 이번 찾기에 넣지 않음",
+  "at": "2026-12-04T10:12:40+09:00",
+  "status": "반영 안 함",
+  "note": "최고관리자가 반영하지 않기로 함",
   "scope": "spec",
   "fileKey": "",
   "items": []
