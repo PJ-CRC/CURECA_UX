@@ -48,7 +48,7 @@
    - 이 작업의 대상 화면: `작업 중 (이 작업 기록 이름)`인 항목을 `반영 완료 (날짜)`로 바꾸고, 그 줄을 `pending/closed.md`로 옮깁니다(`reference-rules/pending-changes.md` 4절). 반영한 항목 ID는 순서 7의 화면 변경 이력 줄 근거에 적습니다. 요청을 반영하지 않고 끝나면 `대기`로 되돌립니다.
    - 영향 화면: 결정에서 온 것은 `reference-rules/discussions.md` 6절 "결정 반영 순서" 5로, 결정 없이 이 작업의 화면 때문에 맞춰야 하는 것은 타입 `다른 화면 파급`(근거 칸에 원인 CID)으로 반영 대기 목록(`pending/open.md`)에 그 화면의 항목을 만듭니다(`reference-rules/pending-changes.md` 2 · 3절). 작업 기록 "영향 화면" 표의 처리 칸에 `반영 대기 (항목 ID)`를 기입합니다.
 3. **User Type · L-IOS Client Mode:** 절차 1번 순서 4에서 모은 줄을 `policy/permission-matrix.csv` · `policy/client-mode-matrix.csv`에 더하거나 고칩니다. 논의 대상은 만들지 않습니다. 새 메뉴라 모드별 LNB(Common UX COMM-3-a)도 바뀌어야 하면 Common UX는 고치지 않고 "요청자 확인"에 적습니다.
-4. **정책:** "이 작업의 논의 대상" 표에서 상태가 `결정`인 줄마다 `reference-rules/discussions.md` 6절 "결정 반영 순서"의 4 · 6 · 7(정책서 · 닫기 · 보고)을 합니다. 정책서에 반영한 뒤 이 작업에서 고친 화면 MD 머리말에 적어 둔 그 논의 대상 ID(`POL-EQP-004 · DS-0012`의 `DS-0012`, `flow/3-design.md` 공통 1의 7)를 뗍니다. 정리안(같은 절 3)은 절차 1번 보고로 보여 준 것으로 하고 확인을 기다리지 않습니다.
+4. **정책:** "이 작업의 논의 대상" 표에서 상태가 `결정`인 줄마다 `reference-rules/discussions.md` 6절 "결정 반영 순서"의 4 · 6 · 7(정책서 · 닫기 · 보고)을 합니다. 정책서에 반영한 뒤 이 작업에서 고친 화면 MD 머리말에 적어 둔 그 논의 대상 ID(`POL-EQP-004 · DS-0012`의 `DS-0012`, `flow/3-design.md` 4-3의 8 "작업 중 결정")를 뗍니다. 정리안(같은 절 3)은 절차 1번 보고로 보여 준 것으로 하고 확인을 기다리지 않습니다.
 5. **언어셋:** 작업 기록 "언어셋" 절의 줄을 언어셋 원본(`language-set/db/`)에 반영하고, 새로 만든 Language ID를 화면 MD "화면 표기 글자" 표에 채웁니다. 하는 법은 `language-set/README.md` "고치는 법"과 "화면설계 흐름에서 반영하는 법"입니다.
 6. **Common UX:** 지금은 하지 않습니다. 후보를 올리는 기반이 준비되면 이 순서에 넣습니다(`common-ux/candidate-rules.md`).
 7. **화면 변경 이력:** 이 작업에서 고친 화면(CID)마다 `screen-history.md` "이력" 표에 줄을 더합니다(쓰는 법은 그 파일). 같은 작업에서 T · L 짝을 함께 고쳤으면 한 줄에 둘 다 적습니다.
