@@ -50,7 +50,7 @@ L-IOS는 설치할 때 L-IOS Client Mode(Main Mode, Console Mode, MS Mode) 중 �
 | 1 | 출처(Common UX)는 "L-IOS 모드"라고 씀 | 용어집 표준어 L-IOS Client Mode로 씀 (2026-11-12 서보경 결정으로 Service Mode에서 바꿈, DS-0001) |
 | 2 | 기능 표는 "Settings", LNB는 "Setting". "Tube setting" 대소문자 | Setting, Tube Setting으로 맞춤. 2026-11-12 새 표도 "Settings"라 같은 처리 (DS-0001) |
 | 3 | LNB에는 세 모드 모두 Setting > AssayPack Setting이 있는데 기능 표에 행이 없음 | 2026-10-30 결정: Assay Pack Setting은 Main Mode만 제공. 표기는 화면 다수인 Assay Pack Setting. 2026-11-12 새 표에도 행이 없으나 이 행은 남김 (DS-0001) |
-| 4 | LNB에는 Information > Manual이 있는데 기능 표에 행이 없음 | 2026-10-30 결정: Manual은 아직 준비되지 않아 제외. 실제 메뉴에 들어오면 다시 정함 |
+| 4 | LNB에는 Information > Manual이 있는데 기능 표에 행이 없음 | 2026-10-30 결정: Manual은 아직 준비되지 않아 제외. → 2026-12-04 고객 요청으로 L-IOS에서 User Manual을 뺌. IA · Common UX LNB에서도 없앰 (`ia/change-requests.md` 18) |
 | 5 | 기능 표에서 Profile은 Console Mode, TSS Mode에서 X인데, 두 모드 LNB에 User Name이 있음 | 2026-10-30 확인: Console Mode와 TSS Mode에서는 Profile 진입점을 숨기고 Logout만 보임. → 2026-11-12 새 표에서 Profile이 세 모드 모두 O로 바뀜. LNB User Name을 누르면 세 모드 모두 Profile과 Logout이 열림 (DS-0001) |
 | 6 | 출처 프레임의 화면 정보(Date, 작성자)가 비어 있음 (YYYY.MM.DD, 홍길동) | 확정 날짜 확인 필요 |
 | 7 | 정책서(2026.08.28)는 "Preset Mode(가칭)", "설치 모드"라고 씀 | 정책서 정제 때 L-IOS Client Mode로 바꿈 |
