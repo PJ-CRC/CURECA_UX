@@ -8,7 +8,7 @@ cids: [LI-TSS-PSI-SAM-01-03, LI-TSS-PSI-SAM-02-02, LI-TSS-PSI-SAM-03-02, LI-TSS-
 status: 확정
 version:
 date: 2026-11-03
-sources: [정책서_2026.08.28 > Material Setup > 데이터 저장, MS 적재 정책서 (20261102) > common-loading-policy 2.5·5장, alert/alert-catalog-ms.csv, 2026-11-03 사용자 답변 (MS5), 팀원 POL-MAT-05]
+sources: [정책서_2026.08.28 > Material Setup > 데이터 저장, MS 적재 정책서 (20261102) > common-loading-policy 2.5·5장, alert/alert-catalog-ms.csv, 2026-11-03 사용자 답변 (MS5), 팀원 POL-MAT-05, DS-0044]
 provisional: []
 alerts: [MS_Alert_032, MS_Confirm_024]
 data: [alert/alert-catalog-ms.csv]
@@ -32,7 +32,7 @@ replaced_by:
 
 ## 예외
 
-- Load Materials는 Storage를 물리적으로 닫으면 [Done]과 같게 저장함 (POL-LOD-002)
+- Load Materials는 Storage를 물리적으로 닫으면 [Done]과 같게 저장함 (POL-LOD-002). 단, 변경 사항이 없거나 [Done]이 비활성인 채 닫으면 저장 · Toast 없이 돌아감 (DS-0044, POL-LOD-002 규칙 13)
 
 ## 근거
 
@@ -40,9 +40,11 @@ replaced_by:
 - MS 적재 정책서 (20261102) common-loading-policy 2.5, 5.1 ~ 5.4
 - `alert/alert-catalog-ms.csv` MS_Alert_032, MS_Confirm_024
 - 2026-11-03 사용자 답변 (MS5): 메뉴 이탈 Confirm은 모든 화면에 같게 들어감
+- DS-0044 (2026-12-04 결정): Load Materials에서 변경 없음 · [Done] 비활성으로 닫으면 저장 · Toast 없이 돌아감 (POL-LOD-002 규칙 13)
 
 ## 변경 이력
 
 | 버전 | 날짜 | 내용 | 근거 (PD, PV, CR, ADR) |
 | --- | --- | --- | --- |
 | | 2026-11-03 | 최초 작성 (이전 ID: 팀원 POL-MAT-05) | |
+| | 2026-12-04 | 예외: Load Materials에서 변경 사항이 없거나 [Done]이 비활성인 채 닫으면 저장 · Toast 없이 돌아감을 더함 (POL-LOD-002 규칙 13과 맞춤) | DS-0044 |
