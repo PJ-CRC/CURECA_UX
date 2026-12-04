@@ -2,9 +2,9 @@
   "jobId": "J1181",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:29:12+09:00",
-  "status": "진행 중",
-  "note": "연관 항목 찾는 중",
+  "at": "2026-12-04T10:29:47+09:00",
+  "status": "완료",
+  "note": "POL-MAT-007 규칙 1(Select Trolley 목록 조건) 변경과 다른 곳은 없어 고칠 연관 항목이 없습니다. 화면 0 · 문서 0 · 프로토타입 0\n\n[확인한 것]\n- 바뀐 내용: Select Trolley 목록 조건 「Run Start 전」 → 「마지막 Socket을 회수 Trolley로 반환하기 전」 (rev 20261203-165150_daye-2 → 20261204-102725_brex-06)\n- 화면: 작업의 fileKey가 없어 Figma는 찾지 않음\n- 화면 정의서 LI-TSS-PSI-01: 디스크립션 1 노출 조건이 이미 「검체 trolley 마지막 socket이 회수 trolley 반환 전」 (screens/asis/material-setup/LI-TSS-PSI-01.md)\n- 정책서: POL-MAT-008(PKI · LPR의 Select Trolley) · POL-MAT-006 규칙 10 · POL-SMP-011에는 목록 조건 문장이 없음. 「Run Start 전」이 남은 POL-INV-003은 재고 표시 규칙이라 상관없음\n- LI-TSS-RGE-01 「Select Trolley 영역」은 소모품 Trolley 목록이라 다른 조건\n- 프로토타입 Material Setup(p20261201-m01): Select Trolley 목록은 Figma 그림 그대로이고 목록 조건 로직이 없음\n\n[참고]\n- reference/team/material-setup-20261102/common-loading-policy.md의 「Run start 전」은 원문 참고 자료라 고치지 않음\n- 반영 대기 줄은 J1175가 새로 만들지 않아 그대로(LI-TSS-PSI-01-R04는 이미 closed.md)",
   "scope": "spec",
   "fileKey": "",
   "items": []
