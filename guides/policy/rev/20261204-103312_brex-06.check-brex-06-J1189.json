@@ -2,9 +2,9 @@
   "jobId": "J1189",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:35:28+09:00",
-  "status": "완료",
-  "note": "연관 항목 3개를 찾았습니다(화면 0 · 문서 1 · 프로토타입 2).\n\n[찾은 것]\n- 문서: 정책서 「Flexible Extraction」 관련 정책 줄에 POL-MAT-004 더하기\n- 프로토타입: Material Setup DXI-03 두 화면의 [Remove]가 MS_Confirm_023(고른 위치 제거)를 띄움 → MS_Confirm_028(모두 제거)로 (p20261201-m01, 340:212974 · 340:213051)\n\n[참고]\n- 화면: 기준 Figma 파일이 없어(fileKey 없음) 찾지 않음. 화면 정의서 DXI-03은 J1177 때 이미 결정대로\n- POL-MAT-004 규칙 9 · POL-LOD-002 규칙 12는 이미 같은 뜻. pending/closed.md의 DXI-03 줄도 DS-0043으로 제외 처리됨\n- archive/background의 「Remove 없음」 메모는 지난 기록이라 뺌",
+  "at": "2026-12-04T10:36:02+09:00",
+  "status": "반영",
+  "note": "수정 요청 2건 등록: J1194, J1195",
   "scope": "spec",
   "fileKey": "",
   "items": [
