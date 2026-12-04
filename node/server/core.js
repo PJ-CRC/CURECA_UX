@@ -33,7 +33,22 @@ function init(o) {
 
 // ── 파일 ──
 function readText(f) { try { return fs.readFileSync(f, 'utf8').replace(/^﻿/, ''); } catch (e) { return null; } }
-function readJson(f) { const t = readText(f); if (t == null) return null; try { return JSON.parse(t); } catch (e) { return null; } }
+// 요청 · 작업 목록(2026-12-04 점검): 읽기가 잠깐 실패(OneDrive · 백신 잠금, 반쯤 쓴 파일)하면 예전에는 빈 목록으로 보고 새 항목 하나만 남긴 채 덮어써
+//  목록이 통째로 날아갈 수 있었다. 파일이 있는데 읽거나 풀지 못하면 잠깐씩 세 번 다시 읽고, 그래도 안 되면 그 파일을 .bad-{시각}으로 남기고 오류를 낸다(덮어쓰지 않게)
+const STRICT = () => [C.reqFile, C.jobFile].filter(Boolean).map((x) => path.resolve(x).toLowerCase());
+const nap = (ms) => { try { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); } catch (e) {} };
+function readJson(f) {
+  const strict = STRICT().includes(path.resolve(f).toLowerCase());
+  for (let i = 0; ; i++) {
+    let t = null, err = null;
+    try { t = fs.readFileSync(f, 'utf8').replace(/^﻿/, ''); } catch (e) { if (e.code === 'ENOENT') return null; err = e; }
+    if (t != null) { if (!t.trim()) return null; try { return JSON.parse(t); } catch (e) { err = e; } }   // 빈 파일은 잃을 것이 없으니 없는 것으로
+    if (!strict) return null;
+    if (i < 3) { nap(60); continue; }
+    try { fs.copyFileSync(f, f + '.bad-' + Date.now()); } catch (e) {}
+    throw new Error(`${path.basename(f)}를 읽지 못했습니다(${err && err.code ? err.code : '형식 오류'}). 잠시 뒤 다시 해 주세요.`);
+  }
+}
 function exists(f) { try { fs.accessSync(f); return true; } catch (e) { return false; } }
 function listJson(dir) { try { return fs.readdirSync(dir).filter((n) => n.toLowerCase().endsWith('.json')); } catch (e) { return []; } }
 // 기존 서버의 Now: yyyy-MM-ddTHH:mm:ss+09:00(지역 시간)
@@ -43,7 +58,21 @@ function now() {
 }
 
 // 쓰기: UTF-8(BOM 없음). JSON은 들여쓰기 2칸(기존 서버의 ConvertTo-Json과 모양은 달라도 읽는 쪽은 같다)
-function writeText(f, t) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t, 'utf8'); }
+// 임시 파일에 다 쓴 뒤 바꿔 넣는다(2026-12-04 점검: 쓰는 도중 끊기면 파일이 비거나 반쯤 남았다). 윈도우에서 바꿔 넣기가 잠깐 막히면 몇 번 다시, 끝내 안 되면 바로 쓴다
+function writeText(f, t) {
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  // .history(깃으로 공유) 안에는 임시 파일을 두지 않는다 — 동기화가 그 순간 집어 올리지 않게 workbench/.wtmp에서 쓰고 옮긴다
+  const rf = path.relative(C.histDir || '', f), inHist = C.histDir && rf && !rf.startsWith('..') && !path.isAbsolute(rf);
+  const td = inHist ? path.join(C.root, 'workbench', '.wtmp') : path.dirname(f); if (inHist) fs.mkdirSync(td, { recursive: true });
+  const tmp = path.join(td, path.basename(f) + '.tmp-' + process.pid + '-' + Math.random().toString(36).slice(2, 8));
+  try { fs.writeFileSync(tmp, t, 'utf8'); } catch (e) { try { fs.rmSync(tmp, { force: true }); } catch (x) {} fs.writeFileSync(f, t, 'utf8'); return; }
+  for (let i = 0; ; i++) {
+    try { fs.renameSync(tmp, f); return; } catch (e) {
+      if (i < 4 && /EPERM|EBUSY|EACCES/.test(e.code || '')) { nap(40); continue; }
+      try { fs.rmSync(tmp, { force: true }); } catch (x) {} fs.writeFileSync(f, t, 'utf8'); return;
+    }
+  }
+}
 function writeJson(f, o) { writeText(f, JSON.stringify(o, null, 2)); }
 function rmGlob(dir, test) { let n = 0; for (const x of (() => { try { return fs.readdirSync(dir); } catch (e) { return []; } })()) if (test(x)) { try { fs.rmSync(path.join(dir, x), { force: true, recursive: true }); n++; } catch (e) {} } return n; }
 // 깃 동기화를 바로 하라는 신호(기존 서버의 SyncWant → .history_sync_now)

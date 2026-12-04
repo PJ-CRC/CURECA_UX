@@ -8,6 +8,8 @@ $U = Join-Path $Root '.update'
 $StatFile = Join-Path (Join-Path $Root 'workbench') '.update.json'
 $Utf8 = New-Object Text.UTF8Encoding $false
 $env:GIT_TERMINAL_PROMPT = '0'; $env:GCM_INTERACTIVE = 'Never'
+# git 출력(파일 이름)을 UTF-8로 읽는다(2026-12-04 점검: 한글 윈도우는 CP949로 읽어 한글 이름 파일이 깨져 복사되지 않았다)
+try { [Console]::OutputEncoding = $Utf8; $OutputEncoding = $Utf8 } catch {}
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
   foreach ($d in "$env:ProgramFiles\Git\cmd", "$env:LOCALAPPDATA\Programs\Git\cmd") { if (Test-Path (Join-Path $d 'git.exe')) { $env:PATH = "$d;$env:PATH"; break } }
 }
@@ -63,17 +65,19 @@ $o = G -C $U checkout -q -f -B release FETCH_HEAD
 if ($code) { Done $false ('새 버전을 풀지 못했습니다. ' + (($o -split "`n")[-1])) }
 
 # 3. 프로그램 파일 바꾸기
-$from = Ver; $n = 0
+$from = Ver; $n = 0; $fail = 0
 $files = @((G -C $U -c core.quotepath=false ls-files) -split "`n" | Where-Object { $_ })
 foreach ($rel in $files) {
   $dst = Join-Path $Root ($rel -replace '/', '\')
   if ($rel -match $Keep -and (Test-Path -LiteralPath $dst)) { continue }
   $dir = Split-Path $dst -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force $dir | Out-Null }
-  try { Copy-Item -LiteralPath (Join-Path $U ($rel -replace '/', '\')) -Destination $dst -Force; $n++ } catch {}
+  try { Copy-Item -LiteralPath (Join-Path $U ($rel -replace '/', '\')) -Destination $dst -Force -ErrorAction Stop; $n++ } catch { $fail++ }
 }
 # 4. 배포에서 빠진 파일 지우기: 받기 전 버전에 있고 새 버전에 없는 파일 + removed_files.txt 목록
 $rm = 0
 if ($files.Count -and $oldFiles.Count) { $new = @{}; foreach ($f in $files) { $new[$f] = 1 }; foreach ($f in $oldFiles) { if (-not $new.ContainsKey($f)) { $rm += Remove-Old $f } } }
 $rm += Remove-Listed
+# 바꾸지 못한 파일이 있으면(잠김 등) 다 바뀐 것으로 적지 않는다 - 다음 실행 때 다시 받는다(2026-12-04 점검)
+if ($fail -gt 0) { Done $false ("새 버전 파일 $($fail)개를 바꾸지 못했습니다(다른 프로그램이 쓰는 중일 수 있음). 다음 실행 때 다시 합니다.") }
 $St.appliedSha = $sha; $St.appliedAt = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz'); $St.from = $from; $St.to = (Ver)
 Done $true ("v$($St.to)로 업데이트했습니다. (파일 $($n)개" + $(if ($rm) { ", 빠진 파일 $($rm)개 지움" } else { '' }) + ')')

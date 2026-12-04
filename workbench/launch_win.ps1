@@ -29,14 +29,14 @@ Start-Sleep -Milliseconds 500
 if (-not $Restarted -and (Test-Path $Loading)) { Start-Process $Loading }
 
 # 자동 업데이트: 관리자가 배포한 새 버전이 있으면 받아서 프로그램 파일을 바꾼다(workbench/update.ps1)
-#  인터넷 · 로그인 문제로 안 되면 지금 버전으로 실행한다. 처음 받을 때만 오래 걸릴 수 있어 최대 2분 기다린다
+#  인터넷 · 로그인 문제로 안 되면 지금 버전으로 실행한다. 처음 받을 때만 오래 걸릴 수 있어 최대 5분 기다린다
 #  업데이트로 이 스크립트가 바뀌었으면 새 스크립트로 다시 시작한다(바뀐 실행 방법이 바로 적용되게)
 Prog 'update'
 $me = $MyInvocation.MyCommand.Path
 $h0 = (Get-FileHash $me -Algorithm SHA256).Hash
 $upd = Join-Path $PSScriptRoot 'update.ps1'
 if (-not $Restarted -and (Test-Path $upd)) {
-  try { $u = Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "' + $upd + '"'); if (-not $u.WaitForExit(120000)) { $u.Kill() } } catch {}
+  try { $u = Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "' + $upd + '"'); if (-not $u.WaitForExit(300000)) { $u.Kill() }   # 5분(2026-12-04: 2분에서 끊으면 파일을 반쯤 바꾼 채 서버가 떴다) } catch {}
   if ((Test-Path $me) -and (Get-FileHash $me -Algorithm SHA256).Hash -ne $h0) {
     Start-Process powershell -WindowStyle Hidden -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "' + $me + '" -Restarted'); exit 0
   }

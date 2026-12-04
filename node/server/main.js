@@ -49,6 +49,8 @@ async function bodyJson(req) { const t = (await readBody(req)).trim(); if (!t) r
 function serveStatic(res, rel) {
   if (rel === '') rel = 'Common_UX_Guide.html';
   if (/(^|\/)\.\.(\/|$)/.test(rel) || rel.includes('\0')) return send(res, 404, 'text/plain', 'not found');
+  // 윈도우 짧은 이름(8.3, 예: HISTOR~1 = .history, GIT~1 = .git)으로 아래 숨김 데이터 막기를 비켜 가지 못하게 「~」가 든 경로는 내보내지 않는다(2026-12-04 점검)
+  if (rel.includes('~')) return send(res, 404, 'text/plain', 'not found');
   let f = path.join(C.root, rel);
   if (!rel.includes('/')) { const pf = path.join(C.root, 'pages', rel); if (fs.existsSync(pf) && fs.statSync(pf).isFile()) f = pf; }
   if (!path.resolve(f).startsWith(C.root + path.sep)) return send(res, 404, 'text/plain', 'not found');
@@ -57,7 +59,12 @@ function serveStatic(res, rel) {
   if (/^(\.git|\.claude|node_modules)(\/|$)/.test(relN) || /^\.history\/(config|accounts|\.git)(\/|$)/.test(relN) || /^\.history\/teams\/[^/]+\/config(\/|$)/.test(relN)) return send(res, 404, 'text/plain', 'not found');
   fs.stat(f, (err, st) => {
     if (err || !st.isFile()) return send(res, 404, 'text/plain', 'not found');
-    fs.readFile(f, (e2, buf) => e2 ? send(res, 500, 'text/plain', 'read error') : send(res, 200, TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', buf));
+    // 업로드 · 공유된 HTML · SVG(첨부, 문서 폴더의 파일)는 Workbench 주소에서 그대로 열리면 그 안의 스크립트가 로그인한 사람 권한으로 API를
+    //  부를 수 있다(2026-12-04 점검) → 스크립트를 막는 샌드박스로 연다. 프로토타입은 빼다: 샌드박스(따로 된 출처)에서는 자기 화면 파일(screens/)을
+    //  불러오는 것을 브라우저가 막아 화면이 비었다. 프로토타입은 팀 PC의 Claude가 만든 것만 들어온다
+    const ext = path.extname(f).toLowerCase(), proto = /^(\.history\/)?prototypes\//.test(relN), shared = !proto && /^(\.history|projects)\//.test(relN);
+    const extra = shared && (ext === '.html' || ext === '.htm' || ext === '.svg') ? { 'Content-Security-Policy': 'sandbox' } : {};
+    fs.readFile(f, (e2, buf) => e2 ? send(res, 500, 'text/plain', 'read error') : send(res, 200, TYPES[ext] || (ext === '.htm' ? TYPES['.html'] : 'application/octet-stream'), buf, extra));
   });
 }
 
@@ -74,8 +81,18 @@ async function handle(req, res) {
   //  아래 검사를 피해 계정 · 설정 파일이 열렸다 → 한 모양으로 맞춘 뒤 검사한다. 윈도우가 무시하는 끝의 점 · 공백, 스트림 이름(`:`)이 붙은 칸도 막는다
   p = p.replace(/\\/g, '/').replace(/\/{2,}/g, '/');
   if (!p.startsWith('/api/') && p.split('/').some((s) => s !== '.' && s !== '..' && (/[. ]$/.test(s) || s.includes(':')))) return send(res, 404, 'text/plain', 'not found');
+  if (!p.startsWith('/api/') && p.includes('~')) return send(res, 404, 'text/plain', 'not found');   // 짧은 이름(8.3) 막기 — 팀 폴더 확인보다 먼저
   const pl = p.toLowerCase();
-  if (String(req.headers.origin) === 'null') res._acao = 'null';
+  // Origin 'null' = Figma 플러그인. 그런데 아무 웹 페이지의 샌드박스 iframe도 같은 값을 보낼 수 있어(2026-12-04 점검), 플러그인이 쓰는 API만 받는다.
+  //  플러그인(figma_plugin/ui.html)이 부르는 것: projects · setup(읽기), jobs · jobs/wait · shots · transfer · catalog. 그 밖(계정 · 초기화 · 문서 등)은 막고, 정적 파일은 읽을 수 없게(ACAO 없음)
+  if (String(req.headers.origin) === 'null') {
+    const PLUGIN_GET = ['/api/projects', '/api/setup', '/api/jobs', '/api/jobs/wait', '/api/transfer', '/api/catalog'], PLUGIN_POST = ['/api/jobs', '/api/shots', '/api/transfer', '/api/catalog'];
+    if (p.startsWith('/api/')) {
+      const ok = req.method === 'OPTIONS' ? PLUGIN_POST.includes(p) || PLUGIN_GET.includes(p) : req.method === 'POST' ? PLUGIN_POST.includes(p) : PLUGIN_GET.includes(p);
+      if (!ok) return sendJson(res, 403, { error: '허용되지 않은 요청입니다.' });
+      res._acao = 'null';
+    }
+  }
   const q = u.searchParams, M = req.method;
   if (M === 'OPTIONS') return send(res, 204, 'text/plain', '');
   // Figma 플러그인(iframe)은 Origin이 'null'로 온다 → 플러그인이 마지막으로 닿은 시각(자동 캡처 · 시작 안내 4단계)
