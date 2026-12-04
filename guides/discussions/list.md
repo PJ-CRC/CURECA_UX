@@ -21,7 +21,6 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DS-0040](DS-0040.md) | MS_Alert_001을 첫 스캔 · 완료 화면에도 둘지, 위치 스캔 전 항목 교체 때 Toast | 내부 | POL-MAT-005 | LI-TSS-PSI-SAM-01-01, LI-TSS-PSI-SAM-01-04, LI-TSS-PSI-SAM-02-01, LI-TSS-PSI-SAM-02-02, LI-TSS-PSI-SAM-02-03, LI-TSS-PSI-SAM-03-01, LI-TSS-PSI-SAM-03-02, LI-TSS-PSI-SAM-03-03 | 2026-12-03 | 논의 중 |
 | [DS-0041](DS-0041.md) | Select Trolley 목록에 나오는 Sample Trolley 조건 (Run Start 전 / 마지막 socket이 회수 trolley 반환 전) | 내부 | POL-MAT-007, POL-MAT-008 | LI-TSS-PSI-01 | 2026-12-03 | 논의 중 |
 | [DS-0043](DS-0043.md) | MB Tube Storage · Tip/PCR Plate Storage에 [Remove](모두 제거)를 둘지 | 내부 | POL-MAT-004, POL-LOD-002 | LI-TSS-DXI-03, LI-TSS-DXI-05 | 2026-12-04 | 논의 중 |
 | [DS-0044](DS-0044.md) | Dx Storage를 변경 없이 닫으면 저장 · Toast 없이 돌아갈지 | 내부 | POL-LOD-002 | LI-TSS-DXI-01, LI-TSS-DXI-02, LI-TSS-DXI-03, LI-TSS-DXI-04, LI-TSS-DXI-05, LI-TSS-DXI-06 | 2026-12-04 | 논의 중 |
@@ -41,6 +40,7 @@
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0033](DS-0033.md) | Today’s Orders의 Orders는 검체 수로 셈 | 내부 | POL-SMP-009 | TI-DAS, LI-DAS, TI-ADS | 2026-12-01 | 종료 |
+| [DS-0040](DS-0040.md) | MS_Alert_001을 첫 스캔 · 완료 화면에도 둘지, 위치 스캔 전 항목 교체 때 Toast | 내부 | POL-MAT-005 | LI-TSS-PSI-SAM-01-01, LI-TSS-PSI-SAM-01-04, LI-TSS-PSI-SAM-02-01, LI-TSS-PSI-SAM-02-02, LI-TSS-PSI-SAM-02-03, LI-TSS-PSI-SAM-03-01, LI-TSS-PSI-SAM-03-02, LI-TSS-PSI-SAM-03-03 | 2026-12-03 | 종료 |
 
 ## 종료 (따로 요청할 때만 보여 줌)
 
