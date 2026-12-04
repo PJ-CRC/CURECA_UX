@@ -50,7 +50,7 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
 .det li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;font-size:12.5px}
 .det li time{color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
 .det li span{word-break:break-all}
-.k-error{color:var(--red)} .k-limit{color:var(--warn)} .k-stop,.k-start{color:var(--ink-2)}
+.k-error{color:var(--red)} .k-limit{color:var(--warn)} .k-stop,.k-start,.k-info{color:var(--ink-2)}
 .empty{padding:28px;text-align:center;color:var(--ink-3)}
 .note{font-size:12.5px;color:var(--ink-3);margin:14px 0 0}
 /* 개발 요청(2026-11-30) */
@@ -117,7 +117,19 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
   var OPEN = {}, D = null, STALE = 15 * 60;
   /* 감시 표시는 넷만(2026-11-19): 감시 중 · 중지됨 · 오류 · 알 수 없음(15분 넘게 소식 없음). 사용 한도 · 로그인 · Figma 연결은 「최근 문제」에 나온다 */
   var ON = ['감시 중', 'ok'], OFF = ['중지됨', 'wait'], BAD = ['오류', 'red'];
-  var ST = { working: ON, idle: ON, limit: ON, login: ON, figma: ON, stopped: OFF, none: OFF, error: BAD, dead: BAD };
+  var ST = { working: ON, idle: ON, limit: ON, login: ON, figma: ON, starting: ['시작 중', 'wait'], stopped: OFF, none: OFF, error: BAD, dead: BAD };
+  /* 오류가 아닌 것을 오류로 보이지 않게(2026-12-04). 예전 버전 PC 기록에도 맞게 화면에서 고른다
+     - 사람이 멈춘 차례: Claude가 「ok false」로 끝나고 1분 안에 「세션 종료 (사람이 멈춤 …)」 → 오류 줄을 빼고 차례는 「사람이 멈춤」
+     - 큰 대화로 세션을 닫음(「대화가 커서 … 세션을 닫음」) · 「사용 한도 풀림」: 정해진 동작이라 문제가 아니라 일반 기록 */
+  function tidy(x){
+    var ev = x.events || [], t = function(e){ return Date.parse(e.at) || 0; };
+    var stops = ev.filter(function(e){ return /사람이 멈춤/.test(e.text); }).map(t);
+    var byPerson = function(at){ return stops.some(function(s){ return s >= at && s - at <= 60000; }); };
+    x.events = ev.filter(function(e){ return !(/^오류 응답으로 끝남/.test(e.text) && byPerson(t(e))); })
+      .map(function(e){ return (e.kind === 'error' && /대화가 커서.*세션을 닫음/.test(e.text)) || (e.kind === 'limit' && /사용 한도 풀림/.test(e.text)) ? Object.assign({}, e, {kind: 'info'}) : e; });
+    (x.turns || []).forEach(function(r){ if (r.ok === false && byPerson(Date.parse(r.end) || 0)) r.stopped = true; });
+    return x;
+  }
   function sec(t){ var x = Date.parse(t || ''); return isNaN(x) ? null : Math.round((Date.now() - x) / 1000); }
   function ago(s){ if (s == null) return '-'; if (s < 60) return '방금'; if (s < 3600) return Math.floor(s / 60) + '분 전'; if (s < 86400) return Math.floor(s / 3600) + '시간 전'; return Math.floor(s / 86400) + '일 전'; }
   function hm(t){ var d = new Date(t); if (isNaN(d)) return esc(t || ''); var p = function(n){ return (n < 10 ? '0' : '') + n; }; return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
@@ -146,7 +158,7 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
         '<td>' + (er ? '<span class="prob">' + esc(er.text) + '</span><span class="sub">' + hm(er.at) + '</span>' : '<span class="none">없음</span>') + '</td></tr>';
       if (op) {
         var ev = (x.events || []).map(function(e){ return '<li><time>' + hm(e.at) + '</time><span class="k-' + esc(e.kind) + '">' + esc(e.text) + '</span></li>'; }).join('');
-        var tu = (x.turns || []).map(function(t){ var r = t.ok === true ? '끝남' + (t.sec != null ? ' · ' + Math.round(t.sec / 60) + '분' : '') : t.ok === false ? '<span class="k-error">오류 응답</span>' : '끝 기록 없음(처리 중 · 끊김)'; return '<li><time>' + hm(t.at) + '</time><span>' + esc(t.what) + (t.resume ? ' (같은 세션에 답)' : '') + ' — ' + r + '</span></li>'; }).join('');
+        var tu = (x.turns || []).map(function(t){ var r = t.ok === true ? '끝남' + (t.sec != null ? ' · ' + Math.round(t.sec / 60) + '분' : '') : t.stopped ? '사람이 멈춤' : t.ok === false ? '<span class="k-error">오류 응답</span>' : '끝 기록 없음(처리 중 · 끊김)'; return '<li><time>' + hm(t.at) + '</time><span>' + esc(t.what) + (t.resume ? ' (같은 세션에 답)' : '') + ' — ' + r + '</span></li>'; }).join('');
         row += '<tr class="det" id="d-' + esc(x.slug) + '"><td colspan="6"><div class="det">' +
           '<h3>지금 상태 글</h3><p class="msg">' + esc(x.msg || '-') + (x.statusAt ? ' <span class="sub">' + hm(x.statusAt) + ' 기준</span>' : '') + '</p>' +
           '<h3>최근 7일 처리 ' + (x.turns || []).length + '건</h3>' + (tu ? '<ol>' + tu + '</ol>' : '<p class="msg none">기록 없음</p>') +
@@ -160,7 +172,7 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
   }
   function load(){
     return fetch('/api/agents', { cache: 'no-store' }).then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || r.status); return d; }); })
-      .then(function(d){ D = d; $('srv').textContent = '서버 연결됨'; $('srv').className = 'badge on'; render(); })
+      .then(function(d){ (d.items || []).forEach(tidy); D = d; $('srv').textContent = '서버 연결됨'; $('srv').className = 'badge on'; render(); })
       .catch(function(e){ $('rows').innerHTML = '<tr><td colspan="6" class="empty">' + esc(e.message || '불러오지 못했습니다.') + '</td></tr>'; $('when').textContent = ''; });
   }
   $('showOld').addEventListener('change', render);
