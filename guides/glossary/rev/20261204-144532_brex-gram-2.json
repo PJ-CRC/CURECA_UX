@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-144532_brex-gram-2",
+  "by": "Claude",
+  "at": "2026-12-04T14:45:32+09:00",
+  "note": "ia-screens.csv: LI-TSS-LTG-02-01 · 02-02 화면 이름 수정, LI-TSS-LTG-02-03 추가",
+  "base": "20261204-144227_daye",
+  "pc": "BREX_GRAM_2",
+  "req": "ia-screens.csv: 아래와 같이 반영해줘. \n[수정]\nLI-TSS-LTG-02-01 (Scan the IC tube → Scan the PCR Box)\nLI-TSS-LTG-02-02 (Confirm the IC setup → Scan the reagents)\n\n[추가]\nLI-TSS-LTG-02-03 (Confirm the Lot grouping)",
+  "jobId": "J198",
+  "file": "../ia/ia-screens.csv",
+  "orig": true
+}
