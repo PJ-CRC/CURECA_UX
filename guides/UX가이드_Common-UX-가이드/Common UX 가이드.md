@@ -571,7 +571,7 @@ Common UX 페이지의 **P-Components (PC)**(`1801:15821`, 「CURECA Common UX P
 | `COMM-5-v` | Tooltip · Tooltip/Event · Tooltip/Table | Type = Ellipsis · Info / Event = Error · Warning / Items = 1 ~ 10 | `1388:14748` · `1401:14739` · `1531:15035` |
 
 - `⛔️`가 붙은 컴포넌트(Item_Line Tabs · Item_Segment Tabs · Item_Overflow Menu)는 쓰지 않는다.
-- Loading(5-k) · Scroll Bar(5-o) · Search Bar(5-p)는 이 묶음에 따로 된 컴포넌트가 없다. 화면에 쓸 때는 아래 규칙대로 그리고, 작업규칙의 「가이드에 컴포넌트가 없는 요소」로 다룬다(`flow/3-design.md`).
+- Loading(5-k) · Scroll Bar(5-o) · Search Bar(5-p)는 이 묶음에 따로 된 컴포넌트가 없다. 화면에 쓸 때는 아래 규칙대로 그리고, 작업규칙의 「Common UX에 컴포넌트가 없을 때」로 다룬다(`flow/3-design.md` 결정표 3-1).
 - **Tab 생성 가이드**(`Tab` 프레임 `1964:30940`): 탭은 오토 레이아웃으로 구성, 최소 2개(Active · Inactive)이고 활성 탭은 반드시 1개. 탭이 콘텐츠 폭보다 길면 오른쪽 끝에 Fade out edges(Scroll Fog)를 최상위 레이어로 둔다. Underline은 하단 Stroke 2px(Active Gray1000 · Inactive Gray300) · 좌우 Padding 8px, Outline은 Padding 8px, 건수는 0이면 미노출 · 1~99 노출. Item은 단독으로 쓰지 않는다.
 
 ### 5-a. Accordion
