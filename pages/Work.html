@@ -318,6 +318,15 @@ button.pill{cursor:pointer;font:inherit;font-size:12.5px;font-weight:600}
 .mform label{display:block;margin:0 0 12px;font-size:13px;font-weight:700}
 .mform input,.mform textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:400}
 .mform textarea{resize:vertical;line-height:1.6}
+/* 후속 확인 답하기(2026-12-04): 그대로 맞음 · 바뀜 고르기 */
+.fq{margin:0 0 12px;font-size:13px;color:var(--ink-2)}
+.fchoice{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.mform .fchoice label{flex:1;min-width:220px;display:flex;gap:8px;align-items:flex-start;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:400}
+.mform .fchoice label:has(input:checked){border-color:var(--ink);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--ink)}
+.mform .fchoice input{width:auto;flex:none;margin:3px 0 0;accent-color:var(--ink)}
+.fchoice b{display:block;font-size:14px}
+.fchoice small{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.kv dd.fol{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:8px;padding:8px 10px}
 .mrow{display:flex;gap:12px;flex-wrap:wrap}
 .mrow .grow{flex:1;min-width:220px}
 .macts{display:flex;align-items:center;gap:8px;justify-content:flex-end}
@@ -1382,7 +1391,8 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   function renderPlan(){
     var el = $('body-decisions'); if (!el) return;
     if (!DS) { el.innerHTML = '<p class="muted">논의 대상을 읽는 중…</p>'; return; }
-    if (dForm && $('dF')) dForm = { text: $('dA').value, date: $('dD').value, basis: $('dB').value };
+    // 다시 그려도 쓰던 값과 종류(반영 정리안 · 후속 확인)를 지킨다 (예전에는 apply가 빠졌음)
+    if (dForm && $('dF')) { var fr = document.querySelector('#dF input[name=fres]:checked'); dForm.text = $('dA').value; dForm.date = $('dD').value; dForm.basis = $('dB').value; if (fr) dForm.result = fr.value; }
     if (nForm && $('nF')) nForm = nFormRead();
     var all = DS, L = all.filter(plMatch), W = canWrite();
     if (planSel && !L.some(function(i){ return i.id === planSel; }) && all.some(function(i){ return i.id === planSel; })) { plStat = 'all'; L = all; }
@@ -1406,30 +1416,37 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       if (!x) right = '<div class="wempty"><b>논의 대상이 없습니다</b><p>정책 · 화면에서 정해야 할 것을 한 리스트로 받습니다. 화면설계 작업 · 회의록 정리에서 Claude가 올리거나 [＋ 새 논의 대상]으로 올립니다.</p></div>';
       else {
         var j = pjobs[x.id], busy = j && /^(대기|진행 중)$/.test(j.status), confirmWait = j && j.status === '확인 대기';
-        var canAns = W && x.status !== '종료' && !busy && !confirmWait, g = DS_GROUPS.filter(function(gg){ return gg.k === x.group; })[0];
+        var canAns = W && x.status !== '종료' && !busy && !confirmWait, canFol = W && x.group === 'g6' && !busy && !confirmWait, g =DS_GROUPS.filter(function(gg){ return gg.k === x.group; })[0];
         var chips = function(a){ return a.length ? a.map(function(v){ return '<span class="chip">' + esc(v) + '</span>'; }).join('') : '-'; };
         right = '<div class="mtop"><div style="flex:1"><h3>' + esc(x.title || x.id) + ' <span class="h3pill">' + stPill(x.status) + '</span></h3><p class="matt" style="border:0;padding:0">' + esc(x.id) + (g ? ' · ' + esc(g.label) : '') + ' · <code>' + esc(x.path) + '</code></p></div>' + jobState(x.id) +
-          (canAns && !dForm ? (x.group === 'g1' ? '<button class="btn" type="button" data-dapply title="5절 맨 아래 결정대로 정책서 · 영향 화면 반영 대기 항목 정리안을 Claude가 만듭니다">반영 정리안</button>' : '') + '<button class="btn primary" type="button" data-dans>답변하기</button>' : '') + '</div>';
+          (canAns && !dForm ? (x.group === 'g1' ? '<button class="btn" type="button" data-dapply title="5절 맨 아래 결정대로 정책서 · 영향 화면 반영 대기 항목 정리안을 Claude가 만듭니다">반영 정리안</button>' : '') + '<button class="btn primary" type="button" data-dans>답변하기</button>' : '') +
+          (canFol && !dForm ? '<button class="btn primary" type="button" data-dfol title="확인한 결과가 그대로 맞는지, 바뀌었는지 보냅니다">후속 확인 답하기</button>' : '') + '</div>';
         right += '<dl class="kv" style="margin:14px 0">' +
           '<dt>누가 정하나</dt><dd>' + esc(x.decider || '-') + '</dd><dt>생긴 곳</dt><dd>' + esc(x.from || '-') + '</dd>' +
           '<dt>걸린 정책</dt><dd>' + chips(x.policies) + '</dd><dt>걸린 화면</dt><dd>' + chips(x.cids) + '</dd>' +
           (x.work ? '<dt>작업 기록</dt><dd><a href="?tab=worklogs&amp;w=' + encodeURIComponent(x.work) + '" data-wlgo="' + esc(x.work) + '">' + esc(x.work) + '</a></dd>' : '') +
           (x.oldIds.length ? '<dt>옛 ID</dt><dd>' + esc(x.oldIds.join(', ')) + '</dd>' : '') +
-          (x.follow ? '<dt>후속 확인</dt><dd>' + esc(x.follow) + '</dd>' : '') + '</dl>';
+          (x.follow ? '<dt>후속 확인</dt><dd class="fol">' + esc(x.follow) + '</dd>' : '') + '</dl>';
         /* 보낸 답(2026-12-01): 정리안이 나오기 전(대기 · 처리 중)이나 Claude가 보류 · 실패로 끝냈을 때, 보낸 답과 그 이유를 글로 보인다(예전에는 표시 하나뿐이고 이유는 마우스를 올려야 보였다) */
-        if (j && /^answer/.test(j.sub || '') && (busy || j.status === '보류' || j.status === '실패')) {
-          var jp = j.plan || {}, apl = j.sub === 'answer-apply', stTxt = j.status === '대기' ? '처리 대기' : j.status === '진행 중' ? (apl ? '반영하는 중' : '정리안 만드는 중') : j.status;
-          right += '<section class="sent' + (busy ? '' : ' bad') + '"><h4>' + (apl ? '확인한 정리안' : jp.apply ? '보낸 반영 정리안 요청' : '보낸 답') + ' <span class="pill ' + (busy ? 'prog' : 'warn') + '">Claude ' + esc(stTxt) + '</span></h4>' +
+        if (j && /^(answer|follow)/.test(j.sub || '') && (busy || j.status === '보류' || j.status === '실패')) {
+          var jp = j.plan || {}, apl = j.sub === 'answer-apply', fsame = j.sub === 'follow' && jp.result === 'same';
+          var stTxt = j.status === '대기' ? '처리 대기' : j.status === '진행 중' ? (apl || fsame ? '반영하는 중' : '정리안 만드는 중') : j.status;
+          right += '<section class="sent' + (busy ? '' : ' bad') + '"><h4>' + (apl ? '확인한 정리안' : j.sub === 'follow' ? '보낸 후속 확인 답 · ' + (fsame ? '그대로 맞음' : '바뀜') : jp.apply ? '보낸 반영 정리안 요청' : '보낸 답') + ' <span class="pill ' + (busy ? 'prog' : 'warn') + '">Claude ' + esc(stTxt) + '</span></h4>' +
             '<p class="sent-meta">' + esc([jp.by || j.by, jp.date, jp.basis ? '근거 ' + jp.basis : '', j.id].filter(Boolean).join(' · ')) + '</p>' +
             (jp.answer ? '<div class="sent-a">' + esc(jp.answer) + '</div>' : (jp.apply ? '<p class="muted" style="margin:0">5절 맨 아래 결정대로 정리안을 만듭니다.</p>' : '')) +
             (!busy && j.note ? '<div class="sent-why"><b>Claude ' + esc(j.status) + ' 이유</b>' + md(j.note) + '</div>' : '') +
-            (busy ? '<p class="muted" style="margin:8px 0 0;font-size:12.5px">' + (apl ? '반영이 끝나면 이 항목의 결정 · 반영 칸이 바뀝니다.' : '정리안이 나오면 여기서 확인 · 반영합니다. 보통 몇 분 걸립니다.') + '</p>' : '') + '</section>';
+            (busy ? '<p class="muted" style="margin:8px 0 0;font-size:12.5px">' + (fsame ? '후속 확인 줄을 「끝 · 그대로」로 고치면 「처리할 것」에서 빠집니다.' : apl ? '반영이 끝나면 이 항목의 결정 · 반영 칸이 바뀝니다.' : '정리안이 나오면 여기서 확인 · 반영합니다. 보통 몇 분 걸립니다.') + '</p>' : '') + '</section>';
         }
         if (confirmWait) right += '<section class="propose"><h4>Claude 정리안 · 확인해 주세요</h4><p class="muted" style="margin:0 0 8px;font-size:13px">확인하면 이 항목의 결정 · 반영 칸과 정책서 · 영향 화면의 반영 대기 목록을 이대로 고칩니다(reference-rules/discussions.md).</p>' + md(j.note || '') +
           (W ? '<div class="macts"><span data-wbm></span><button class="btn" type="button" data-dre>다시 답하기</button><button class="btn primary" type="button" data-dok>확인 · 반영</button></div>' : '') + '</section>';
-        if (dForm) right += '<form class="mform" id="dF" style="margin-top:16px"><h3>' + (dForm.apply ? '반영 정리안' : '답변하기') + '</h3>' +
-          '<label>' + (dForm.apply ? '덧붙일 말(없으면 비워 두세요)' : '답') + '<textarea id="dA" rows="6"' + (dForm.apply ? '' : ' required') + ' placeholder="' + (dForm.apply ? '5절 맨 아래 결정대로 정리합니다.' : '정한 내용을 적어 주세요. Claude가 결정 문장 · 영향 범위 · 바뀌는 것으로 정리해 보여 주고, 확인하면 반영합니다.') + '">' + esc(dForm.text) + '</textarea></label>' +
-          '<div class="mrow"><label>답한 날짜<input type="date" id="dD" value="' + esc(dForm.date) + '"></label><label class="grow">근거' + (/고객/.test(x.decider) ? '(고객 답: 회의록 · 메일)' : '') + '<input id="dB" value="' + esc(dForm.basis) + '" placeholder="예: 2026-11-04 회의록, 메일"></label></div>' +
+        var fol = dForm && dForm.follow, fch = fol && dForm.result === 'changed';
+        /* 후속 확인 답하기(2026-12-04, discussions.md 7절): 그대로 맞음 = 후속 확인 줄만 고침(정리안 없음) · 바뀜 = 답변하기와 같은 정리안 → [확인 · 반영] */
+        if (dForm) right += '<form class="mform" id="dF" style="margin-top:16px"><h3>' + (fol ? '후속 확인 답하기' : dForm.apply ? '반영 정리안' : '답변하기') + '</h3>' +
+          (fol ? '<p class="fq">확인할 것: ' + esc(x.follow) + '</p><div class="fchoice" role="radiogroup" aria-label="확인 결과">' +
+            '<label><input type="radio" name="fres" value="same"' + (fch ? '' : ' checked') + '><span><b>그대로 맞음</b><small>후속 확인 줄만 「끝 · 그대로」로 고치고 「처리할 것」에서 빠집니다</small></span></label>' +
+            '<label><input type="radio" name="fres" value="changed"' + (fch ? ' checked' : '') + '><span><b>바뀜</b><small>Claude가 정리안을 만들고, 확인하면 상태를 「결정」으로 되돌려 정책서 · 화면에 반영합니다</small></span></label></div>' : '') +
+          '<label>' + (fol ? (fch ? '답 (바뀐 내용)' : '답 (덧붙일 말이 있으면)') : dForm.apply ? '덧붙일 말(없으면 비워 두세요)' : '답') + '<textarea id="dA" rows="' + (fol ? 4 : 6) + '"' + (dForm.apply || (fol && !fch) ? '' : ' required') + ' placeholder="' + (fol ? (fch ? '무엇이 어떻게 바뀌었는지 적어 주세요. Claude가 결정 문장 · 영향 범위 · 바뀌는 것으로 정리해 보여 주고, 확인하면 반영합니다.' : '예: LCR · PKI도 같은 규칙으로 두기로 확인함') : dForm.apply ? '5절 맨 아래 결정대로 정리합니다.' : '정한 내용을 적어 주세요. Claude가 결정 문장 · 영향 범위 · 바뀌는 것으로 정리해 보여 주고, 확인하면 반영합니다.') + '">' + esc(dForm.text) + '</textarea></label>' +
+          '<div class="mrow"><label>' + (fol ? '확인한 날짜' : '답한 날짜') + '<input type="date" id="dD" value="' + esc(dForm.date) + '"></label><label class="grow">' + (fol ? '근거 · 누가' : '근거') + (/고객/.test(x.decider) ? '(고객 답: 회의록 · 메일)' : '') + '<input id="dB" value="' + esc(dForm.basis) + '" placeholder="' + (fol ? '예: 2026-12-04 회의록, 내부 확인' : '예: 2026-11-04 회의록, 메일') + '"></label></div>' +
           (mlist && mlist.length ? '<p class="muted" style="font-size:12.5px;margin:-4px 0 8px">최근 회의록: ' + mlist.slice(0, 4).map(function(m){ return '<button type="button" class="chip" data-dmin="' + esc(m.date.slice(0, 10) + ' 회의록 ' + m.id) + '" title="근거에 이 회의록을 넣습니다">' + esc(m.date.slice(5, 10) + ' ' + m.title) + '</button>'; }).join(' ') + '</p>' : '') +
           '<div class="macts"><span class="muted" id="dMsg" role="status"></span><span data-wbm></span><button class="btn" type="button" data-dcancel>취소</button><button class="btn primary" type="submit">Claude에게 보내기</button></div></form>';
         right += '<div class="dbody">' + md(x.body.replace(/^#\s+.*\n/, '')) + '</div>';
@@ -1682,6 +1699,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   document.addEventListener('input', function(e){ if (e.target.id === 'blq') { blQ = e.target.value; renderBacklog(); } });
   document.addEventListener('change', function(e){
     if (e.target.id === 'blAll') { blAll = e.target.checked; renderBacklog(); }
+    if (e.target.name === 'fres' && dForm && dForm.follow) { renderPlan(); var rf = document.querySelector('#dF input[name=fres]:checked'); if (rf) rf.focus(); return; }
     if (e.target.id === 'plStat') { plStat = e.target.value; planSel = ''; nForm = null; dForm = null; renderPlan(); var s = $('plStat'); if (s) s.focus(); }
     if (e.target.id === 'blPickAll') { document.querySelectorAll('.blpick').forEach(function(c){ c.checked = e.target.checked; }); blPickCount(); }
     if (e.target.classList && e.target.classList.contains('blpick')) blPickCount();
@@ -1730,20 +1748,22 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   // Workbench에서 그 노드(섹션 · 프레임)가 있는 페이지를 페이지 전체 보기로
   function wbLink(key, node){ return 'Figma_Workbench.html?p=' + encodeURIComponent(key || '') + (node ? '&pg=1#' + String(node).replace(':', '-') : ''); }
   document.addEventListener('click', async function(e){
-    var b = e.target.closest('[data-bl],[data-blk],[data-pl],[data-dsnew],[data-dscancel],[data-dans],[data-dapply],[data-dcancel],[data-dre],[data-dok],[data-dmin]'); if (!b) return;
+    var b = e.target.closest('[data-bl],[data-blk],[data-pl],[data-dsnew],[data-dscancel],[data-dans],[data-dfol],[data-dapply],[data-dcancel],[data-dre],[data-dok],[data-dmin]'); if (!b) return;
     var d = b.dataset;
     if (d.bl != null) { blSel = d.bl; blKind = ''; blHi = ''; return renderBacklog(); }
     if (d.blk != null) { blKind = d.blk; return renderBacklog(); }
     if (d.pl != null) { if ((dForm || nForm) && !(await WB.confirm('쓰던 내용을 버리고 이동할까요?', { ok: '이동', danger: true }))) return; planSel = d.pl; nForm = null; dForm = null; return renderPlan(); }
     if (b.hasAttribute('data-dsnew')) { nForm = { title: '', question: '', decider: '내부', from: '회의', policies: '', cids: '', basis: '' }; dForm = null; return renderPlan(); }
     if (b.hasAttribute('data-dscancel')) { nForm = null; return renderPlan(); }
+    if (b.hasAttribute('data-dre') && pjobs[planSel] && pjobs[planSel].sub === 'follow') { dForm = { text: '', date: today(), basis: '', follow: true, result: 'changed' }; return renderPlan(); }
     if (b.hasAttribute('data-dans') || b.hasAttribute('data-dre')) { dForm = { text: '', date: today(), basis: '', apply: false }; return renderPlan(); }
+    if (b.hasAttribute('data-dfol')) { dForm = { text: '', date: today(), basis: '', follow: true, result: 'same' }; return renderPlan(); }
     if (b.hasAttribute('data-dapply')) { dForm = { text: '', date: today(), basis: '', apply: true }; return renderPlan(); }
     if (b.hasAttribute('data-dcancel')) { dForm = null; return renderPlan(); }
     if (d.dmin != null) { var bi = $('dB'); if (bi) bi.value = (bi.value ? bi.value + ', ' : '') + d.dmin + ' 회의록'; return; }
     if (b.hasAttribute('data-dok')) {
       var j = pjobs[planSel]; if (!j) return; b.disabled = true;
-      addPlanJob('answer-apply', planSel, { from: j.id, proposal: j.note || '', answer: (j.plan || {}).answer, date: (j.plan || {}).date, basis: (j.plan || {}).basis, apply: !!(j.plan || {}).apply, by: myName }, planSel + ' 정리안 반영')
+      addPlanJob('answer-apply', planSel, { from: j.id, proposal: j.note || '', answer: (j.plan || {}).answer, date: (j.plan || {}).date, basis: (j.plan || {}).basis, apply: !!(j.plan || {}).apply, follow: j.sub === 'follow' ? 'changed' : undefined, by: myName }, planSel + ' 정리안 반영')
         .then(function(){ return api('/api/jobs', { action: 'update', id: j.id, status: '완료', note: (j.note || '') + '\n\n(확인: ' + myName + ' · 반영 요청)' }); })
         .then(loadPlanJobs).then(function(){ renderPlan(); toast('확인했습니다. Claude가 정리안대로 반영합니다.'); }).catch(function(err){ b.disabled = false; WB.alert(err.message); });
     }
@@ -1764,6 +1784,16 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       e.preventDefault(); var a = $('dA').value.trim(), dd = $('dD').value, bs = $('dB').value.trim(), x = (DS || []).filter(function(i){ return i.id === planSel; })[0], ap = !!(dForm && dForm.apply);
       // 막을 때는 버튼 옆 글씨만으로는 눈에 띄지 않아 알럿으로도 알리고 그 칸으로 커서를 옮긴다 (2026-11-23)
       var stop = function(msg, id){ $('dMsg').textContent = msg; WB.alert(msg).then(function(){ var el = $(id); if (el) el.focus(); }); };
+      if (dForm && dForm.follow) {
+        var fr = document.querySelector('#dF input[name=fres]:checked'), same = !fr || fr.value === 'same';
+        if (!same && !a) { stop('「바뀜」이면 무엇이 바뀌었는지 답을 적어 주세요.', 'dA'); return; }
+        if (x && /고객/.test(x.decider) && !bs) { stop('고객에게 확인할 항목이라 근거(회의록 · 메일)가 있어야 보낼 수 있습니다.\n근거 칸에 적어 주세요.', 'dB'); return; }
+        lock();
+        addPlanJob('follow', planSel, { result: same ? 'same' : 'changed', answer: a, date: dd, basis: bs, by: myName, kind: 'ds' }, planSel + ' 후속 확인 · ' + (same ? '그대로' : '바뀜')).then(loadPlanJobs)
+          .then(function(){ dForm = null; renderPlan(); toast(same ? '보냈습니다. Claude가 후속 확인 줄을 고치면 「처리할 것」에서 빠집니다.' : '보냈습니다. Claude가 정리안을 만들면 여기서 확인합니다.'); })
+          .catch(function(err){ unlock(); $('dMsg').textContent = err.message; });
+        return;
+      }
       if (!a && !ap) { stop('답을 적어 주세요.', 'dA'); return; }
       if (!ap && x && /고객/.test(x.decider) && !bs) { stop('고객이 정하는 항목이라 근거(회의록 · 메일)가 있어야 보낼 수 있습니다.\n근거 칸에 적어 주세요.', 'dB'); return; }
       lock();
