@@ -2,9 +2,9 @@
   "jobId": "J1196",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:45:21+09:00",
-  "status": "완료",
-  "note": "연관 항목을 찾았고 고칠 곳은 없습니다 (화면 0 · 문서 0 · 프로토타입 0).\n\n[바뀐 것]\n- Flexible Extraction 「관련 정책」: POL-MAT-004 더함 (modules/flexible-extraction.md, 20261204-103312_brex-06 → 20261204-104133_brex-06)\n\n[참고]\n- 화면: fileKey가 없고 반영 대기 줄도 없어 찾지 않음. 관련 정책 목록만 바뀌어 화면 내용은 그대로임\n- 문서: POL-MAT-004 본문은 이미 MB Tube Storage(Flexible Extraction)를 다루고(규칙 9 · cids에 LI-TSS-DXI-03), 모듈 쪽 목록을 따로 두지 않아 더할 곳 없음. PCR Setup 관련 정책에도 이미 POL-MAT-004가 있어 서로 맞음\n- 프로토타입: 관련 정책 목록은 프로토타입 동작과 상관없음 (MB Tube [Remove] 동작은 앞 J1189에서 이미 찾음)",
+  "at": "2026-12-04T10:45:37+09:00",
+  "status": "반영 안 함",
+  "note": "최고관리자가 반영하지 않기로 함",
   "scope": "spec",
   "fileKey": "",
   "items": []
