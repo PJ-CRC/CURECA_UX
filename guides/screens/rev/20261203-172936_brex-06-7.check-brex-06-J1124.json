@@ -2,9 +2,9 @@
   "jobId": "J1124",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-03T17:48:22+09:00",
-  "status": "완료",
-  "note": "연관 항목 9개를 찾았습니다(화면 0 · 문서 8 · 프로토타입 1).\n\n[찾은 것]\n- 정책서 POL-LOD-002 · POL-MAT-004: DXI-03 · 05 [Remove](MS_Confirm_028)가 정책의 「Remove 없음」과 다름, 변경 없이 닫으면 저장 · Toast 없음\n- 정책서 POL-LOD-004: Sealer 닫을 때 3가지(MS_Alert_034) · MS_Confirm_018 조건, [Confirm refill] · [Confirm all refills] → [Confirm] · [Confirm all]\n- 정책서 Module 설명(Flexible Extraction · Consumable Storage): [Confirm refill] → [Confirm]\n- 기준데이터 Alert·안내 카탈로그 7절: MS_Confirm_028 부르는 화면에 DXI-05, MS_Alert_034는 DXI-07이 부름\n- 프로토타입 Material Setup: DXI-03 · 05 [Remove]가 MS_Confirm_023으로 열림 → MS_Confirm_028로\n\n[참고]\n- 이 작업에 fileKey가 없어 Figma 화면은 찾지 않음(화면 정의서만 고친 수정)\n- 반영 대기 줄을 더하지 않는 화면 정의서 수정이라 문서 · 프로토타입은 글 대조로 찾음\n- 고친 화면 정의서는 AS IS(정책 정리 전)라 정책서 항목은 정책을 바꿀지 먼저 확인이 필요함(헌법 4조 - 정책 변경이면 논의 대상으로)\n- 맞는 것: alert-catalog-ms.csv · toast-catalog-ms.csv의 사용 화면 칸, 언어셋 LID-MAS-436 · 438 · 441(v0.06에서 이미 Confirm · Confirm all)\n- 글자 크기만 다른 것(옮기지 않음): ia-screens.csv · 언어셋 LID-MAS-434의 「Buffer Cartridge Cap Refill」과 새 화면 제목 「Buffer Cartridge cap refill」, ia의 「Cold storage」 · 「Sealer Film storage」",
+  "at": "2026-12-04T09:39:22+09:00",
+  "status": "반영",
+  "note": "수정 요청 8건 등록: J1126, J1127, J1128, J1129, J1130, J1131, J1132, J1133",
   "scope": "spec",
   "fileKey": "",
   "items": [
