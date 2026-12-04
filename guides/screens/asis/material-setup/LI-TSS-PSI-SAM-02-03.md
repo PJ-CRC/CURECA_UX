@@ -22,7 +22,7 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-280542
 > 기존 화면(작업방 `MS_Prepare Carrier(Load Samples into Trolley)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: MS Mode. Load Socket into Tray Step 3
-- 관련 정책: POL-MAT-003, POL-MAT-006
+- 관련 정책: POL-MAT-003, POL-MAT-005, POL-MAT-006
 - 호출하는 화면: LI-TSS-PSI-SAM-02-02 (새 Tray 스캔), LI-TSS-PSI-SAM-02-01 (Add New), LI-TSS-PSI-SAM (Finish), MS_Toast_006, MS_Confirm_003, MS_Alert_001
 - 다른 프레임: 없음. 프레임 안에 `Pop up-tray_partly` 레이어([365:280679](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-280679), Select positions to remove · 「Do you want to remove the 4 selected slots?」)가 화면 위에 겹쳐 있음 - 디스크립션이 가리키지 않아 화면 글자 · 사용 컴포넌트에서 뺌
 - 디스크립션이 가리키지 않는 섹션: `SAM-02 플로우 (Load Socket into Tray)` ([365:278802](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-278802))
