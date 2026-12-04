@@ -2,9 +2,9 @@
   "jobId": "J1145",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:14:50+09:00",
-  "status": "완료",
-  "note": "화면 0 · 문서 2 · 프로토타입 1\n[찾은 것]\n- 기준데이터 alert-catalog-ms.csv: MS_Confirm_018 조건에 「입력값이 있고」가 없음\n- 정책서 POL-LOD-004: 머리 alerts · 근거에 MS_Alert_034 · MS_Toast_015 · 016이 없고, 변경 이력에 2026-12-04 줄이 없음\n- 프로토타입 Material Setup DXI-07 (Applied): 입력값 없이도 인덱스를 누르면 MS_Confirm_018이 뜸 (340:216192)\n[참고]\n- 화면: fileKey가 없고 반영 대기 줄도 더하지 않은 수정이라 찾지 않음. LI-TSS-DXI-07 화면 정의서는 이미 새 내용(Case 2 「입력값이 있고」, 닫을 때 3가지)\n- 이미 맞는 곳: alert-catalog-ms.csv MS_Alert_034 조건, toast-catalog-ms.csv MS_Toast_016, 프로토타입 DXI 메인 오류 목록의 「Sealer Film을 Apply 안 하고 문 닫음 → MS_Alert_034」\n- 넣지 않은 것: POL-LOD-002 규칙 13 · POL-MAT-002 「닫으면 [Done]과 같게 저장」은 DXI-01 ~ 06 이야기로 논의 대상 DS-0044(논의 중)에서 다룸. meeting-trace 45행 「Sealer 예외는 POL-LOD-004 규칙 11과 맞는지 확인」 · MT-20260917-01은 기록이라 고치지 않음\n- 프로토타입 [Done]은 모든 storage에서 MS_Toast_015 없이 DXI 메인으로 가는데, 이번 수정 전부터 그랬던 단순화라 항목에 넣지 않음",
+  "at": "2026-12-04T10:16:39+09:00",
+  "status": "반영",
+  "note": "수정 요청 2건 등록: J1153, J1154",
   "scope": "spec",
   "fileKey": "",
   "items": [
