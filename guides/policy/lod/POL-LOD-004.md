@@ -1,7 +1,7 @@
 ---
 id: POL-LOD-004
 title: Cold Storage PCR Socket, Sealer Film, Cap 보충
-summary: Cold Storage의 PCR Socket은 Tube만 STARlet으로 옮겨 쓰고 Cap이 꽂힌 Socket은 Storage로 돌아오며, Sealer Film은 Module Index별로 개수를 입력해 Apply하고, 재사용하는 Buffer Cartridge Tub와 Prep Tub는 Cap을 보충한 뒤 [Confirm refill]로 기록함
+summary: Cold Storage의 PCR Socket은 Tube만 STARlet으로 옮겨 쓰고 Cap이 꽂힌 Socket은 Storage로 돌아오며, Sealer Film은 Module Index별로 개수를 입력해 Apply하고, 재사용하는 Buffer Cartridge Tub와 Prep Tub는 Cap을 보충한 뒤 [Confirm]으로 기록함
 domain: LOD
 menus: [Material Setup]
 cids: [LI-TSS-DXI-06, LI-TSS-DXI-07, LI-TSS-DXI-08, LI-TSS-DXI-09]
@@ -55,8 +55,8 @@ replaced_by:
 14. 처음 쓴 뒤 Reagent가 남으면, 전체 Run 스케줄에서 더 쓸 계획이 없을 때 Instrument가 여분의 Cap으로 닫아 Storage로 돌려놓고 (장비 상태가 Ready가 되는 때가 아님, MT-20261006-01), Cap 보충 Event Message를 띄움. 사용자가 여분의 Cap을 다시 넣어야 다음에 쓸 수 있음.
 15. Tub를 다 쓰면 Instrument가 Cap을 닫아 Tub를 자동 폐기하고, Tray(Socket)만 입고된 위치로 돌려놓음. Expiration Date가 지났거나 최대 사용 횟수를 넘은 Tub도 같음. Tray(Socket)는 다시 씀.
 16. Tub는 남아도 다 써도 Cap을 닫아야 하므로, Storage에서 Module로 옮길 때 반드시 Cap이 있어야 함. Cap 없이 쓰거나 폐기하려 하면 Instrument가 멈추고 Cap 보충을 요청하는 Event Message를 띄움.
-17. Cap이 있는지 Instrument가 감지하지 못하므로, 사용자가 Cap을 보충하고 [Confirm refill]을 누르면 MS_Confirm_021을 보여 주고, OK를 고르면 그 Module의 Cap 보충을 완료로 기록하고 버튼을 비활성으로 함. 이때부터 Instrument는 그 Tub를 다시 쓸 수 있는 것으로 봄.
-18. [Confirm refill]은 Cartridge를 쓰고 Storage로 돌려놓았거나, Module 안에서 Cap을 집을 때 Cap이 없으면 활성화됨.
+17. Cap이 있는지 Instrument가 감지하지 못하므로, 사용자가 Cap을 보충하고 [Confirm]을 누르면 MS_Confirm_021을 보여 주고, OK를 고르면 그 Module의 Cap 보충을 완료로 기록하고 버튼을 비활성으로 함. 이때부터 Instrument는 그 Tub를 다시 쓸 수 있는 것으로 봄. 저장에 실패하면 MS_Alert_032를 보여 줌.
+18. [Confirm]은 Cartridge를 쓰고 Storage로 돌려놓았거나, Module 안에서 Cap을 집을 때 Cap이 없으면 활성화됨.
 19. Buffer Cartridge Storage에 적재할 때 (Tub와 위치 스캔):
    - Tray만 있으면 빼고 새 Reagent를 적재함.
    - Tray에 Tub는 있는데 여분의 Cap이 없으면 Cap을 보충함.
