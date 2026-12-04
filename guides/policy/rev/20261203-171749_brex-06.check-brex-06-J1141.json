@@ -2,9 +2,9 @@
   "jobId": "J1141",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:08:07+09:00",
-  "status": "완료",
-  "note": "POL-LOD-005 수정(예외 MS9 줄 지움 · alerts 채움 · 근거 페이지)과 어긋나는 문서 · 프로토타입은 없어, 고를 연관 항목 없이 마칩니다.\n\n[확인한 것]\n- 화면: 기준 파일(fileKey)이 없어 Figma 화면은 찾지 않음\n- 문서 · Alert 목록: 새 alerts 6개가 MS 목록의 사용 화면에 이미 WBM · WBM-P로 적혀 있음 (alert/alert-catalog-ms.csv MS_Alert_001 · 026 · 027 · 032 · MS_Confirm_025, alert/toast-catalog-ms.csv MS_Toast_017)\n- 문서 · 정책서: POL-INV-005도 2026-12-03에 Confirm_021 → MS_Confirm_025로 이미 맞춤. 다른 정책서 · 화면 정의서에 예전 Confirm_021(Confirm Empty) · Alert_034(이동 중)를 쓰는 곳 없음\n- 프로토타입: Material Setup 프로토타입(p20261201-m01)의 Empty Waste Bin은 이미 MS_Toast_017 · MS_Alert_001 · 026 · 027을 씀\n\n[참고]\n- 반영 대기 목록(pending/open.md)의 LI-TSS-WBM-P-R01(Confirm_021을 MS 목록에 둘지) · LI-TSS-WBM-R01(Alert_034 → MS_Alert_026)은 새 화면 정의서가 MS_Confirm_025 · MS_Alert_026을 쓰게 되어 할 일이 끝난 줄로 보입니다. 이 파일은 UX 문서 목록에 없는 파일이라 연관 항목으로 고를 수 없어 여기 적습니다 - 닫음(closed.md로 옮김)은 다음 Material Setup 요청 때 처리하면 됩니다.\n- 보관 문서(archive/background/policy-refinement.md의 MS9 줄) · 담당 기획자 원본 자료(reference/team/…)는 기록이라 대상에서 뺌",
+  "at": "2026-12-04T10:09:26+09:00",
+  "status": "반영 안 함",
+  "note": "최고관리자가 반영하지 않기로 함",
   "scope": "spec",
   "fileKey": "",
   "items": []
