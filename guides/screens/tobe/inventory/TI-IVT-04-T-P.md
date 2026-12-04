@@ -113,7 +113,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | 2-1 | 리스트 10행 | 기존 원본 10행 그대로 | `Inventory_asis` TI-IVT-04-T-P 리스트 |
 | 4 | 페이지네이션 | 1 · 2 · 3 · 4 | 기존 원본 |
 | - | 패널 CID | TI-IVT-04-T-P | 반영 대기 TI-IVT-04-T-P-R01, IA |
-| - | 뒤 화면 | Dim | `flow/3-design.md` 공통 3-9 |
+| - | 뒤 화면 | Dim | `flow/3-design.md` 4-4의 6 |
 
 ## 화면 표기 글자
 
