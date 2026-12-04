@@ -69,7 +69,7 @@ replaced_by:
 22. Prep 시스템은 Tub를 쓰기 전에 여분의 Cap이 있는지 확인하므로, 쓰는 중에 Error가 나지 않음. 단, 지금 써야 하는데 Cap이 없어 쓸 수 없으면 Error가 남.
 23. 그래서 Prep Tub의 Cap은 Inventory 관리 항목으로 두지 않음.
 24. Consumable Storage Trolley에 있는 재사용 가능 Tub를 목록으로 보여 줌. Tub는 어느 floor에 있든(1F 반환용 Tray에 돌아온 Tub 포함) 모두 나옴. 정렬은 Trolley floor 내림차순, slot 오름차순임.
-25. 항목별 [Confirm refill]이나 [Confirm all refills]를 누르면 MS_Confirm_022를 보여 주고, OK를 고르면 그 항목의 Cap 보충을 완료로 기록하고 버튼을 비활성으로 함. 이때부터 Instrument는 그 Tub를 다시 쓸 수 있는 것으로 봄.
+25. 항목별 [Confirm]이나 [Confirm all]을 누르면 MS_Confirm_022를 보여 줌. 항목별 [Confirm]에서 OK를 고르면 그 항목의 Cap 보충을 완료로 기록하고 그 버튼을 비활성으로 하고, [Confirm all]에서 OK를 고르면 목록의 모든 항목의 Cap 보충을 완료로 기록하고 [Confirm all]을 비활성으로 함. 이때부터 Instrument는 그 Tub를 다시 쓸 수 있는 것으로 봄. [Confirm all]은 목록에 [Confirm]이 활성인 항목이 하나 이상 있으면 활성화됨. 저장에 실패하면 MS_Alert_032를 보여 줌.
 26. Load Consumables and Reagents에서 데이터가 있는 Tub Frame을 다시 적재하면 Cap 보충 안내(MS_Alert_021)를 보여 줌 (POL-MAT-007 규칙 8).
 
 ## 이유
