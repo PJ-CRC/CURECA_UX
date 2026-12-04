@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1145",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:14:55+09:00",
+  "from": "2026-12-04T10:13:26+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "연관 항목 찾기: 정책서 (J1145)",
+  "models": {
+    "claude-opus-5-5": 26
+  },
+  "calls": 26,
+  "input": 51,
+  "cacheWrite": 69508,
+  "cacheRead": 3667037,
+  "output": 14364,
+  "total": 3750960,
+  "usd": 1.577,
+  "workMin": 1.4
+}
