@@ -2,9 +2,9 @@
   "jobId": "J1134",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T09:44:19+09:00",
-  "status": "진행 중",
-  "note": "기준데이터 수정본 비교 중",
+  "at": "2026-12-04T09:45:07+09:00",
+  "status": "완료",
+  "note": "MS_Toast_003 확인할 점 변경과 다른 연관 항목은 없습니다 (화면 0 · 문서 0 · 프로토타입 0).\n\n[확인한 것]\n- 바뀐 내용: MS_Toast_003 확인할 점에 「필요 목록 외는 N/- · Skip이면 M(필요 수량) 미노출」, 「LCR-01-03-01 Step 1 팝업에서는 팝업 유지 & 노출」 더함 (rev 20261203-170315_brex-06)\n- 화면: 작업에 fileKey가 없어 Figma는 보지 않음\n- 화면 정의서: LI-TSS-PSI-LCR-01-03 세부 정의(「필요 목록 외는 N/-, Skip이면 M 미노출」 · NN/- 표기), LCR-01-03-01(「팝업 유지 & MS_Toast_003 노출」), LI-TSS-PSI-01 [Skip](필요 수량 미노출)이 이미 같음. SAM-02-02 · 03-02 · LCR-02-02 · DXI-01~06은 MS_Toast_003 노출만 적혀 있어 바뀐 점과 무관\n- 정책서: POL-MAT-007 규칙 2 · 3 · 5([Skip]은 필요 수량 없이, 필요 목록 외 NN/-, Toast의 N rxns)와 맞음\n- 프로토타입: Material Setup(p20261201-m01)은 LCR-01-03 · 01-03-01 스캔 Toast 화면이 없음(Toast 화면은 01-04 · 02-02 · 02-03뿐, Sub title 규칙과 무관)\n\n[참고]\n- Toast_003(L-IOS toast-catalog.csv, Settings 저장)은 다른 ID라 해당 없음",
   "scope": "spec",
   "fileKey": "",
   "items": []
