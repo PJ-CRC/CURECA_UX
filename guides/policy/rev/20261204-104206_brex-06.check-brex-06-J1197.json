@@ -2,9 +2,9 @@
   "jobId": "J1197",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:46:10+09:00",
-  "status": "완료",
-  "note": "연관 항목을 찾았고 고칠 곳이 없습니다(화면 0 · 문서 0 · 프로토타입 0).\n\n[바뀐 것]\n- PCR Setup 관련 정책: POL-MAT-004 더함 - 목록만 바뀌고 규칙 · 화면은 그대로 (policy/modules/pcr-setup.md, 20261204-103301 → 20261204-104206)\n\n[참고]\n- 화면: 기준 파일(fileKey)이 없어 Figma는 찾지 않음. Tip · PCR Plate Storage 화면 MD(LI-TSS-DXI-05)의 관련 정책에는 POL-MAT-004가 이미 있음\n- 문서: POL-MAT-004 규칙 9 · POL-LOD-002 규칙 12 · Flexible Extraction 모듈 정책(관련 정책에 POL-MAT-004 있음)이 이미 같은 내용이라 맞출 곳 없음\n- 프로토타입: PCR Setup을 쓰는 프로토타입 없음",
+  "at": "2026-12-04T10:46:25+09:00",
+  "status": "반영 안 함",
+  "note": "최고관리자가 반영하지 않기로 함",
   "scope": "spec",
   "fileKey": "",
   "items": []
