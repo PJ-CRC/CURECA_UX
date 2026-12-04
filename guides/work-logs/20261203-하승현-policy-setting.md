@@ -324,6 +324,12 @@ started: 2026-12-03
 | C28 | `… in the T-IOS` · `… HPV products` | 공통 글자 규칙(대소문자 · 마침표) 적용 | You can configure the following settings in the T-IOS → You can configure the following settings in the T-IOS. · Select the PCR protocol type to be applied to Anyplex II STI, HPV products → Select the PCR protocol type to be applied to Anyplex II STI, HPV products. | LI-STN-01 #1 · #7 | Common UX 4장 공통 글자 규칙 | - (L만) | O | |
 | C29 | `Extraction module availability` | 공통 글자 규칙(대소문자 · 마침표) 적용 | Extraction module availability → Extraction Module Availability | TI-STN-01-02 #1, Case 1 | Common UX 4장 공통 글자 규칙 | - (T만) | O | |
 | C30 | `Extraction module availability` | 공통 글자 규칙(대소문자 · 마침표) 적용 | Extraction module availability → Extraction Module Availability | LI-STN-01-02 #1 | Common UX 4장 공통 글자 규칙 | - (L만) | O | |
+| C31 | 주황 배너 · 알림 아이콘 (Popup/Notice) | Info Box (배경 · 아이콘 바뀜) | | TI-STN-01 #1, LI-STN-01 #1 | COMM-5-i Info Box | O | O | |
+| C32 | Switch (Basic+Label · L) | Toggle Switch Basic · M | | TI-STN-01 #6-2, LI-STN-01 #8-2 | Common UX Switch (COMM-5-q) | O | O | |
+| C33 | Popup 뒤에 LNB를 두고 콘텐츠 영역만 Dim(1702×1026) | LNB 없이 화면 전체 Dim(1920×1026) | | TI-STN-01-01 0, TI-STN-01-02 0, TI-STN-01-03 0, TI-STN-01-04 0, LI-STN-01-02 0, LI-STN-01-04 0 | 3단계 공통 3-9 (Popup은 Dim만 깖) | O | O | |
+| C34 | 검사 항목 표 행 높이 40 · 머리 칸 흰 바탕 · Product 열 120 | Common UX 표 칸: 행 높이 48 · 회색 머리 칸 Bold · Product 열 150 | | TI-STN-01-02 #1 · Case 1, LI-STN-01-02 #1 | COMM-5-g Table/Header Cell · Table/Cell (공통 3-2 칸 · 항목 부품) | O | O | |
+| C35 | 노란 안내 띠(주황 Notice 아이콘, 11px) | Info Box (배경 · 아이콘 · 글자 13px, 긴 문구 2줄) | | TI-STN-01-02 #1-1 · Case 1, LI-STN-01-02 #1 | COMM-5-i Info Box | O | O | |
+| C36 | Simulation Type 회색 글자 `Order Date` | Basic Dropdown (Order Date) | | TI-STN-01-03 #1 | COMM-5-h Type 1 Basic Dropdown, 기존 디스크립션 `Simulation Type(Dropdown)` | - (T 단독) | O | |
 
 ## 검토 질의
 
