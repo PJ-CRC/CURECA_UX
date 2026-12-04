@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1154",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:18:25+09:00",
+  "from": "2026-12-04T10:17:39+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: 근거 (J1154)",
+  "models": {
+    "claude-opus-5-5": 7
+  },
+  "calls": 7,
+  "input": 13,
+  "cacheWrite": 19301,
+  "cacheRead": 449590,
+  "output": 4446,
+  "total": 473350,
+  "usd": 0.3333,
+  "workMin": 0.7
+}
