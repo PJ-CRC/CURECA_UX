@@ -2,10 +2,45 @@
   "jobId": "J1187",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:34:21+09:00",
-  "status": "진행 중",
-  "note": "바뀐 내용 비교 · 연관 항목 찾는 중",
+  "at": "2026-12-04T10:35:28+09:00",
+  "status": "완료",
+  "note": "연관 항목 4개를 찾았습니다(화면 0 · 문서 1 · 프로토타입 3).\n\n[찾은 것]\n- 문서: 정책서 「PCR Setup」 관련 정책 줄에 POL-MAT-004 더하기(J1185 note에서 남긴 것)\n- 프로토타입: Material Setup DXI-05 세 화면의 [Remove]가 MS_Confirm_023(고른 위치 제거)를 띄움 → MS_Confirm_028(모두 제거)로 (p20261201-m01, 340:214841 · 340:214915 · 340:214998)\n\n[참고]\n- 화면: 기준 Figma 파일이 없어(fileKey 없음) 찾지 않음. 화면 정의서 DXI-05는 J1177 때 이미 결정대로\n- 프로토타입에 MS_Confirm_028 글이 아직 없어 고칠 때 POL-MAT-004 규칙 9의 문구로 더해야 함",
   "scope": "spec",
   "fileKey": "",
-  "items": []
+  "items": [
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "PCR Setup (PCR 셋업)",
+      "change": "「관련 정책」 줄에 POL-MAT-004가 없습니다. 특성 · 제약 1의 근거가 POL-MAT-004 규칙 9가 되었으니 「POL-MAT-004」를 더합니다."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:214841",
+      "frame": "LI-TSS-DXI-05_A",
+      "change": "Tip/PCR Plate Storage(DXI-05_A)의 [Remove]가 지금은 MS_Confirm_023 「Do you want to remove the 2 selected slots?」(고른 위치 제거)를 띄웁니다. POL-MAT-004 규칙 9대로 위치를 고르지 않는 MS_Confirm_028 「Do you want to remove all loaded consumables or reagents?」로 바꾸고, [Remove] → MS_Alert_033으로 이어지게 합니다(index.html 'rmq' 동작을 이 화면만 나눔)."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:214915",
+      "frame": "LI-TSS-DXI-05_A",
+      "change": "Tip/PCR Plate Storage(DXI-05_A, 두 번째 상태)의 [Remove]가 지금은 MS_Confirm_023 「Do you want to remove the 2 selected slots?」(고른 위치 제거)를 띄웁니다. POL-MAT-004 규칙 9대로 위치를 고르지 않는 MS_Confirm_028 「Do you want to remove all loaded consumables or reagents?」로 바꾸고, [Remove] → MS_Alert_033으로 이어지게 합니다(index.html 'rmq' 동작을 이 화면만 나눔)."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:214998",
+      "frame": "LI-TSS-DXI-05_B",
+      "change": "Tip/PCR Plate Storage(DXI-05_B)의 [Remove]가 지금은 MS_Confirm_023 「Do you want to remove the 2 selected slots?」(고른 위치 제거)를 띄웁니다. POL-MAT-004 규칙 9대로 위치를 고르지 않는 MS_Confirm_028 「Do you want to remove all loaded consumables or reagents?」로 바꾸고, [Remove] → MS_Alert_033으로 이어지게 합니다(index.html 'rmq' 동작을 이 화면만 나눔)."
+    }
+  ]
 }
