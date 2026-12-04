@@ -23,6 +23,7 @@
 | 15 | TI-IVT-05-T 화면 이름 (T-IOS) | Lv.2 "Waste bin" | "Waste Bin/Bottle" (화면 · 화면 정보와 맞춤) | 반영 대기 TI-IVT-05-T-R01, 작업 기록 20261127-최고관리자-inventory (최고관리자) | 2026-11-27 | 반영 (2026-11-27) |
 | 16 | Assay Pack Setting Import file 팝업 새 CID (T-IOS) | 없음 | Assay Pack Setting 아래 Lv.3 "Import file" (Popup, T-IOS 전용, 짝 CID 없음, TI-STN-08-01) | 반영 대기 TI-STN-08-R02, 작업 기록 20261126-최고관리자-assay-pack (최고관리자, 1단계 요청자 확인 2) | 2026-11-27 | 반영 (2026-11-27) |
 | 17 | Login 팝업 화면 이름 (T-IOS · L-IOS) | Lv.2 "New Password" | "Reset Initial Password" (화면 · 정책 POL-ACC-003 이름과 맞춤) | 작업 기록 20261127-정다예-login C10 (정다예) | 2026-11-30 | 반영 (2026-11-30) |
+| 18 | L-IOS Information 아래 User Manual | Lv.2 "User Manual" (Type `-`, 화면 없음) | 줄을 뺌. L-IOS Information 아래는 Program Info만 (T-IOS는 그대로). Common UX LNB(L-IOS)에서도 없앰 | 2026-12-04 고객 요청 (정다예) | 2026-12-04 | 반영 (2026-12-04) |
 | 18 | Login 팝업 화면 이름 (T-IOS · L-IOS) | Lv.2 "Temporary Account Locked" | "Account Locked" (화면 · 정책 POL-ACC-007 이름과 맞춤) | 반영 대기 TI-LOG-02-P-R04, 작업 기록 20261127-정다예-login C10 (정다예) | 2026-11-30 | 반영 (2026-11-30) |
 | 19 | Program Info 팝업 화면 이름 (T-IOS · L-IOS) | Lv.3 "Release Note" | "Release Notes" (화면 · 화면 정보와 맞춤) | 반영 대기 TI-INF-01-P-R02, 작업 기록 20261202-서보경-program-info (서보경, 1단계 요청자 확인 2 - R008 Q5) | 2026-12-02 | 반영 (2026-12-02) |
 | 20 | Program Info 팝업 화면 이름 (T-IOS · L-IOS) | Lv.3 "Installation information" | "Installation Information" (화면 · 화면 정보와 맞춤, Common UX 4장 공통 글자 규칙) | 작업 기록 20261202-서보경-program-info C4 · C11 (서보경) | 2026-12-02 | 반영 (2026-12-02) |
