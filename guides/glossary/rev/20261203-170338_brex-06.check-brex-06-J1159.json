@@ -2,9 +2,9 @@
   "jobId": "J1159",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-04T10:20:05+09:00",
-  "status": "진행 중",
-  "note": "바뀐 내용 비교 중",
+  "at": "2026-12-04T10:20:27+09:00",
+  "status": "완료",
+  "note": "MS_Alert_001 확인할 점 추가로 바로 고칠 화면 · 문서 · 프로토타입은 없습니다. LCR 흐름에 MS_Alert_001을 둘지는 아직 정해지지 않아 항목으로 넣지 않았습니다.\n\n[찾은 곳]\n- 화면: 기준 파일(fileKey)이 없고 반영 대기 줄도 없어 찾지 않음\n- 문서: MS_Confirm_026 · 027을 부르는 화면 정의서(LCR-01-02 · 01-03 · 01-03-01 · 01-04, PKI-02 · 03 · 04, LPR-02 · 03 · 04)와 정책서 POL-MAT-003 · 005 · 007 · 008이 지금 카탈로그와 같음. MS_Alert_020은 정책서 · 화면 정의서 어디서도 부르지 않음\n- 프로토타입: Material Setup(p20261201-m01)에 MS_Alert_020이 없고, MS_Confirm_026 문구 「Reassign this tray to the selected trolley?」가 카탈로그와 같음\n\n[참고]\n- 남은 차이 하나: 정책서 POL-MAT-005 규칙 7은 「SAM 흐름만 모든 화면, 그 밖의 흐름은 첫 스캔 화면에 넣지 않음」인데, LCR 화면 정의서(LCR-01-02 · 01-04 · 02-01 · 02-03)는 MS_Alert_001을 부릅니다. DS-0040(종료)에 「후속 확인 필요」로만 적혀 있고 이를 다룰 논의 대상이 아직 없습니다. 정하려면 새 논의 대상으로 올려야 합니다(.history/guides/discussions/DS-0040.md 5절)\n- 지금 카탈로그 MS_Alert_001 확인할 점은 뒤 수정본(DS-0040 결정 반영)으로 이미 다시 적혀 있음 (.history/guides/alert/alert-catalog-ms.csv 2행)",
   "scope": "spec",
   "fileKey": "",
   "items": []
