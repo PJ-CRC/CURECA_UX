@@ -60,13 +60,13 @@ out=$(git -C "$U" fetch -q --depth 1 origin release 2>&1) || done_ false "새 �
 out=$(git -C "$U" checkout -q -f -B release FETCH_HEAD 2>&1) || done_ false "새 버전을 풀지 못했습니다. $(printf '%s' "$out" | tail -n 1)"
 
 # 3. 프로그램 파일 바꾸기
-from=$(ver); n=0
+from=$(ver); n=0; fail=0
 while IFS= read -r rel; do
   [ -n "$rel" ] || continue
   dst="$ROOT/$rel"
   keep "$rel" && [ -e "$dst" ] && continue
   mkdir -p "$(dirname "$dst")"
-  cp -p "$U/$rel" "$dst.upd.$$" && mv -f "$dst.upd.$$" "$dst" && n=$((n + 1))
+  if cp -p "$U/$rel" "$dst.upd.$" && mv -f "$dst.upd.$" "$dst"; then n=$((n + 1)); else rm -f "$dst.upd.$"; fail=$((fail + 1)); fi
 done < <(git -C "$U" -c core.quotepath=false ls-files)
 xattr -dr com.apple.quarantine "$ROOT" 2>/dev/null
 # Finder가 앱 아이콘을 예전 것으로 기억하므로, 앱을 건드려 아이콘을 다시 읽게 한다(아이콘이 바뀐 버전 대비)
@@ -78,6 +78,8 @@ if [ -s "$OLD_LIST" ] && [ -s "$NEW_LIST" ]; then
 fi
 rm -f "$OLD_LIST" "$NEW_LIST"
 remove_listed
+# 바꾸지 못한 파일이 있으면(잠김 등) 다 바뀐 것으로 적지 않는다 — 다음 실행 때 다시 받는다(2026-12-04 점검: 반쯤 바뀐 채 「완료」로 남던 것)
+[ "$fail" -gt 0 ] && done_ false "새 버전 파일 ${fail}개를 바꾸지 못했습니다(다른 프로그램이 쓰는 중일 수 있음). 다음 실행 때 다시 합니다."
 A_SHA=$sha; A_AT=$(now_iso); A_FROM=$from; A_TO=$(ver)
 [ "$RM" -gt 0 ] && done_ true "v$A_TO로 업데이트했습니다. (파일 ${n}개, 빠진 파일 ${RM}개 지움)"
 done_ true "v$A_TO로 업데이트했습니다. (파일 ${n}개)"

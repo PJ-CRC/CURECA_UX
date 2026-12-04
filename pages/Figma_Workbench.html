@@ -2295,13 +2295,18 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   }
   function say(t, err){ $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); }
   async function add(){
+    if ($('add').disabled || add.busy) return;   // 보내는 중 Ctrl+Enter를 또 누르면 같은 요청이 두 번 생기던 것(2026-12-04 점검)
     var t = $('rtext').value.trim();
     if (!online) { say('로컬 서버가 꺼져 있어 저장할 수 없습니다. Figma AI Run을 실행해 주세요.', true); return; }
     if (!cur) { say('이 파일의 프레임 목록이 들어온 뒤 요청할 수 있습니다.', true); return; }
     if (!t) { say('수정 내용을 입력해 주세요.', true); $('rtext').focus(); return; }
     if (!who()) { say('상단의 「작업자」에 이름을 입력해 주세요. 누가 요청했는지 기록됩니다.', true); userInput.focus(); return; }
     var ol = general ? [] : overlaps(cur.id);
-    if (ol.length && !(await window.WB.confirm('다른 작업자가 이 프레임을 수정 요청 중입니다\n' + olText(ol).replace(/ \/ /g, '\n') + '\n\n등록하면 Claude가 그 요청이 끝난 뒤 이어서 처리합니다. 등록할까요?', { ok: '등록' }))) return;
+    if (ol.length) {   // 확인 창이 떠 있는 동안에도 다시 보내지 않게(보내는 동안은 아래 버튼 disabled로 막는다)
+      add.busy = true; var okc = false;
+      try { okc = await window.WB.confirm('다른 작업자가 이 프레임을 수정 요청 중입니다\n' + olText(ol).replace(/ \/ /g, '\n') + '\n\n등록하면 Claude가 그 요청이 끝난 뒤 이어서 처리합니다. 등록할까요?', { ok: '등록' }); } finally { add.busy = false; }
+      if (!okc) return;
+    }
     var ms = general ? [] : curMarks().slice();
     if (atts.length + ms.length > ATT_MAX) { say('첨부와 표시를 합쳐 ' + ATT_MAX + '개까지 보낼 수 있습니다(첨부 ' + atts.length + ' · 표시 ' + ms.length + ').', true); return; }
     $('add').disabled = true;

@@ -29,7 +29,7 @@ const CANCEL = path.join(WB, '.agent_cancel');
 const cancelIds = () => { try { return fs.readFileSync(CANCEL, 'utf8').split(/\s+/).filter(Boolean); } catch (e) { return []; } };
 const HOST = (W && process.env.COMPUTERNAME) || os.hostname();
 const SLUG = HOST.toLowerCase().replace(/[^a-z0-9-]/g, '-');
-const COMPACT = 80, IDLE_MIN = 30, TURN_MIN = 20, USAGE_MIN = 5;
+const COMPACT = 80, IDLE_MIN = 30, TURN_MIN = 20, USAGE_MIN = 5, STOP_GRACE_MIN = 5, REPEAT_ROUNDS = 2;
 // 질문을 남긴 세션은 닫지 않고 답을 기다린다(2026-11-18): 「보류」 + 질문(ask)으로 끝난 차례는 세션을 KEEP_MIN분 두고,
 //  답이 와서 같은 요청만 다시 「대기」가 되면 그 세션에 답만 보낸다. 예전에는 답이 1분 만에 와도 새 세션이 규칙 · 작업 기록 · 화면 MD를
 //  처음부터 다시 읽었다(R037 · R038 · R039 모두 두 번씩, 한 번에 7만 ~ 17만 토큰). 55분 = 대화 캐시(1시간) 안.
@@ -123,6 +123,16 @@ async function holdOnModel(ids, model, why) {
       const r = await fetch(`http://127.0.0.1:${PORT}/api/${isR ? 'requests' : 'jobs'}`, { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify(body) });
       if (r.ok) done.push(id); else log(`모델 사용 불가 — ${id} 바꾸기 실패: ${r.status} ${(await r.text()).slice(0, 160)}`);
     } catch (e) { log(`모델 사용 불가 — ${id} 바꾸기 실패: ${e.message}`); }
+  }
+  return done;
+}
+// 같은 오류로 계속 처리하지 못한 요청 · 작업을 멈춘다(2026-12-04): 요청은 「보류」, 작업은 「실패」
+async function holdOnRepeat(ids, why) {
+  const done = [];
+  for (const id of ids) {
+    const isR = /^R\d+$/.test(id);
+    const body = { action: 'update', id, status: isR ? '보류' : '실패', by: 'Claude', note: `같은 오류로 여러 번 처리하지 못해 멈췄습니다${why ? ' - ' + why : ''}. 요청 글을 줄이거나 나눠 다시 요청하거나 「다시 진행」을 눌러 주세요.` };
+    try { const r = await fetch(`http://127.0.0.1:${PORT}/api/${isR ? 'requests' : 'jobs'}`, { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify(body) }); if (r.ok) done.push(id); else log(`반복 실패 멈춤 - ${id} 바꾸기 실패: ${r.status}`); } catch (e) { log(`반복 실패 멈춤 - ${id} 바꾸기 실패: ${e.message}`); }
   }
   return done;
 }
@@ -329,6 +339,9 @@ async function sendTurn(text) {
       const ids = cancelIds(), mine = (S.turnIds || []).filter((x) => ids.includes(x));
       if (mine.length) { const rest = ids.filter((x) => !mine.includes(x)); try { if (rest.length) fs.writeFileSync(CANCEL, rest.join('\n')); else fs.rmSync(CANCEL, { force: true }); } catch (e) {} return { ok: false, cancelled: mine, text: '사람이 멈춤: ' + mine.join(', ') }; }
     }
+    // 사람이 [중지](중지 파일 「person …」)를 누른 지 5분이 지나도 이 차례가 안 끝나면 끊는다(2026-12-04 점검: 처리 중에는 중지를 보지 않아 몇 시간씩 「멈추는 중」이었다).
+    //  업데이트로 끄는 것(「update …」)은 처리 중이 아닐 때만 보내므로 그대로 둔다. 처리 중이던 요청은 서버가 10분 뒤 「대기」로 돌린다
+    if (exists(STOP)) { let c = '', mt = Date.now(); try { c = fs.readFileSync(STOP, 'utf8'); mt = fs.statSync(STOP).mtimeMs; } catch (e) {} if (/^person/.test(c) && Date.now() - mt > STOP_GRACE_MIN * 60000) return { ok: false, dead: true, stopped: true, text: `사람이 [중지]를 누른 지 ${STOP_GRACE_MIN}분이 지나 처리 중이던 차례를 끊음` }; }
     if (l === null) { if (Date.now() > until) return { ok: false, dead: true, text: `응답이 ${TURN_MIN}분 넘게 없음` }; continue; }
     if (l === undefined) return { ok: false, dead: true, text: (out + S.err).trim() };
     until = Date.now() + TURN_MIN * 60000;   // 출력이 오면 다시 20분(멈춤만 끊는다)
@@ -483,9 +496,9 @@ ${details(out)}
 - 감시는 하지 마라(백그라운드 에이전트가 처리 뒤 다시 감시한다).
 - 사용 한도 표시(get_usage · .plan_usage.json)는 건너뛴다(이 실행에는 그 도구가 없다).
 - figma 스킬(figma-use 등)이 이 실행의 스킬 목록에 없으면(백그라운드 CLI는 보통 없다) Skill로 부르지 말고(「Unknown skill」 오류) 처음부터 Figma MCP 리소스(skill://figma/figma-use/SKILL.md 등, ReadMcpResourceTool)로 읽는다(2026-11-30).
-- 요청 · 작업의 team(없으면 cureca)대로 일한다: CLAUDE.md 「팀」처럼 서버 API에 ?team={team}, 다른 팀이면 .history/teams/{team}/… 폴더, 사용량 기록(POST /api/usage)에도 team, Workbench 요청의 작업 기준은 GET /api/guides?team={team}.
+- 요청 · 작업의 team(없으면 cureca)대로 일한다: CLAUDE.md 「팀」처럼 서버 API에 ?team={team}, 다른 팀이면 .history/teams/{team}/… 폴더, Workbench 요청의 작업 기준은 GET /api/guides?team={team}. 사용량은 서버가 남기니 POST /api/usage는 부르지 않는다(CLAUDE.md).
 - 사용자에게 대화로 묻지 마라. 해석이 모호하면 「보류」로 바꾸고 note에 이유, 고를 답이 있으면 \`ask\`(질문 · 선택지, CLAUDE.md)를 함께 남긴다. Figma에 접근할 수 없으면 「보류」(작업은 「실패」)와 note에 이유. 요청에 \`replies\`(사람의 답)가 있으면 마지막 답대로 이어서 처리한다.${ctxHint()}
-- 요청은 감시 결과에 적힌 순서대로(우선순위 높음 먼저 · 먼저 등록한 것부터) 한 개씩 「진행 중」 → 처리 → 「완료」 순서로 한다. 「진행 중」으로 바꿀 때 서버가 「이미 진행 중」이라고 거절하면 다른 Claude 세션이 처리 중이니 그 항목은 건너뛴다. 요청 프레임이 아닌 다른 화면 · 새 프레임을 고쳤으면 그 프레임들을 모두 캡처하고 「완료」 update에 frames:[{nodeId, name}]를 함께 보낸다. 모두 끝나면 처리 내용을 몇 줄로 요약하고 이번 차례를 끝낸다.${usageHint()}`;
+- 요청은 감시 결과에 적힌 순서대로(우선순위 높음 먼저 · 먼저 등록한 것부터) 한 개씩 「진행 중」 → 처리 → 「완료」 순서로 한다. 「진행 중」으로 바꿀 때 서버가 「이미 진행 중」이라고 거절하면 다른 Claude 세션이 처리 중이니 그 항목은 건너뛴다. 「완료」 update에는 실제로 고친 최상위 프레임을 모두 frames:[{nodeId, name}]로 보낸다(요청 프레임만 고쳤어도 — 서버가 이것으로 캡처 · 변경 이력을 남긴다). 캡처는 GET /api/figma가 token:true이고 deadAt이 비어 있으면 서버가 하니 찍지 않고, 아닐 때만 docs/claude/requests-more.md 「캡처」대로 찍는다. 모두 끝나면 처리 내용을 몇 줄로 요약하고 이번 차례를 끝낸다.${usageHint()}`;
 }
 
 // ── 감시(예전 watch_requests): 처리할 것이 생기면 그 줄들, 1분 동안 없으면 '' ──
@@ -621,7 +634,7 @@ async function main() {
   if (!CLAUDE || !exists(CLAUDE)) { save('error', 'Claude Code CLI를 찾지 못했습니다.'); log('Claude Code CLI 없음 — 종료'); process.exit(1); }
   try { fs.rmSync(STOP, { force: true }); } catch (e) {}
   save('idle', '준비 확인 중 (Claude 로그인 · Figma 연결)'); log(`시작 (Node pid ${process.pid}, ${CLAUDE})`);
-  let last = '', repeat = 0, nextUsage = 0;
+  let last = '', repeat = 0, nextUsage = 0, rounds = 0, roundsOf = '', lastErr = '';
   const pause = (n) => pauseUntil(Date.now() + n * 15000, false);
   // 시각까지 쉼(2026-11-18): 횟수로 세면 PC가 절전 · 잠자기에 들어간 동안 타이머가 멈춰, 풀리는 시각이 한참 지나도 계속 쉬었다(20:51 → 다음 날 아침까지 「한도」)
   //  벽시계로 보고, 쉬는 동안에도 5분마다 사용량을 읽어 한도가 이미 풀렸으면(5시간 사용률 100% 미만) 바로 끝낸다
@@ -666,7 +679,17 @@ async function main() {
       }
     }
     if (out === last) repeat++; else { last = out; repeat = 1; }
-    if (repeat > 3) { save('error', '같은 요청이 처리되지 않아 10분 쉽니다: ' + out.split('\n')[0]); log('반복 처리 실패 — 10분 대기: ' + out); await pause(40); repeat = 0; continue; }
+    // 같은 요청이 계속 실패: 10분 쉬고 다시 하되, 그것을 REPEAT_ROUNDS번 해도 안 되면 그 요청 · 작업을 「보류」(작업은 「실패」)로 돌리고 다음으로 간다
+    //  (2026-12-04 점검: 예전에는 끝없이 되풀이하며 매번 새 세션 토큰을 쓰고, 다른 요청은 처리하지 못했다)
+    if (repeat > 3) {
+      rounds = out === roundsOf ? rounds + 1 : 1; roundsOf = out;
+      if (rounds > REPEAT_ROUNDS) {
+        const held = await holdOnRepeat(out.match(/\b[RJ]\d{3,}\b/g) || [], lastErr.slice(0, 160));
+        save('error', '같은 요청이 계속 처리되지 않아 멈췄습니다: ' + (held.join(', ') || out.split('\n')[0])); log('반복 처리 실패 - 멈춤: ' + held.join(', ') + ' · ' + out);
+        last = ''; repeat = 0; rounds = 0; roundsOf = ''; continue;
+      }
+      save('error', '같은 요청이 처리되지 않아 10분 쉽니다: ' + out.split('\n')[0]); log('반복 처리 실패 — 10분 대기: ' + out); await pause(40); repeat = 0; continue;
+    }
     // 사용량이 높으면 알림만(처리는 그대로): 처리 중 상태 글과 기록에 붙인다
     const us = usageNow(), usTxt = us && us.pct >= WARN_PCT ? ` · Claude ${us.label} 사용량 ${us.pct}%${us.resetsAt ? '(' + hmOf(us.resetsAt) + ' 초기화)' : ''} — 중간에 끊길 수 있음` : '';
     // 질문을 남기고 기다리던 세션: 그 요청의 답만 왔으면 이어 쓰고, 다른 요청 · 작업이 섞였으면 닫고 새로(앞 대화와 섞지 않게)
@@ -689,7 +712,7 @@ async function main() {
     if (r.ok && !r.cancelled && !r.dead) await saveRaw(S.turnIds || [], r.text);
     // 뒤에서 도는 서브에이전트를 두고 끝낸 차례(2026-12-02, WBAH-R018): 세션을 닫으면 서브에이전트도 꺼져 그리던 것이 사라지고
     //  다음 세션이 처음부터 다시 맡겼다(네 번, $62). 닫지 않고 같은 세션에 「결과를 받아 이어서」를 보낸다(한 차례에 3번까지)
-    for (let bw = 0; bw < 3 && S && r.ok && !r.cancelled && !r.dead && BG_RE.test(r.text); bw++) {
+    for (let bw = 0; bw < 3 && S && r.ok && !r.cancelled && !r.dead && !exists(STOP) && BG_RE.test(r.text); bw++) {
       log(`서브에이전트가 뒤에서 도는 채로 차례가 끝남 — 세션을 닫지 않고 결과를 받아 이어서 하라고 보냄 (${bw + 1}/3)`);
       save('working', '처리 중: ' + out.split('\n').join(' · ') + ' · 서브에이전트 결과 기다림' + mTxt + usTxt);
       r = await sendTurn(makeBgWait(out));
@@ -709,11 +732,12 @@ async function main() {
       save('idle', `모델 ${model || '기본'}을 쓸 수 없어 ${held.join(', ') || '요청'}을(를) 멈췄습니다 — ${why}`); log(`모델 사용 불가 (${model}): ${why} — ${held.join(', ')}`);
       last = ''; repeat = 0; continue;
     }
+    if (r.stopped) { await stopSession('사람이 [중지] - 처리 중이던 차례를 끊음'); continue; }   // 루프 첫 줄이 중지 파일을 보고 멈춘다
     if (r.cancelled) { await stopSession('사람이 멈춤: ' + r.cancelled.join(', ')); save('idle', '멈춤: ' + r.cancelled.join(', ') + ' — 요청을 기다리는 중'); continue; }
     // 사용 한도(5시간 · 주간)에 걸림: 풀리는 시각까지 다시 띄우지 않는다(2026-11-16 — 예전에는 3번 실패 후 10분마다 헛되이 다시 띄우며 「확인 필요」로만 보였다)
     //  실패한 차례만 본다(2026-11-17 — 정상 답에 「rate limit」(Figma API 한도 등)이란 말만 있어도 30분 쉬던 것)
     const lim = !r.ok && /hit your .{0,20}limit|usage limit|limit reached|rate limit/i.test(r.text) ? limitUntil(r.text) : 0;
-    if (!r.ok && !r.cancelled) agentEv((S && S.turnIds) || [], lim ? 'limit' : 'error');
+    if (!r.ok && !r.cancelled) { agentEv((S && S.turnIds) || [], lim ? 'limit' : 'error'); lastErr = String(r.text || '').replace(/\s+/g, ' ').trim(); }
     if (lim) {
       const lids = (S && S.turnIds) || [];
       await stopSession('사용 한도');

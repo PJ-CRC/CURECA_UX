@@ -472,7 +472,7 @@ module.exports = function register(on, h) {
         // 주간 변경 요약(2026-12-03): 그 주 월요일(week)마다 하나. 이미 대기 · 진행 중이면 그것을 돌려준다
         if (kind === 'weekly') {
           nid = ''; key = '';
-          if (!/^d{4}-d{2}-d{2}$/.test(nn(b.week))) throw new Error('week(그 주 월요일 YYYY-MM-DD)가 필요합니다.');
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(nn(b.week))) throw new Error('week(그 주 월요일 YYYY-MM-DD)가 필요합니다.');
           hit = items.find((x) => x.kind === 'weekly' && x.week === nn(b.week) && core.itemTeam(x) === T.team && ['대기', '진행 중'].includes(x.status)) || null;
         }
         const specNoFile = !key && ((kind === 'guide-check' && nn(b.scope) === 'spec') || ['guide-edit', 'guide', 'minutes', 'plan', 'weekly'].includes(kind));
@@ -513,6 +513,11 @@ module.exports = function register(on, h) {
             if (kind === 'prototype' && b.page && /^\d+:\d+$/.test(nn(b.page.id))) hit.page = { id: nn(b.page.id), name: nn(b.page.name) };
           }
           items = [hit].concat(items);
+        } else if (kind === 'prototype-sync') {
+          // 같은 프로토타입의 「대기」 맞추기에 이번 화면을 더한다(2026-12-04 점검: 예전에는 앞 작업만 돌려주고 새 화면을 버렸다 — 문서는 「합친다」)
+          const have = new Set(core.arr(hit.frames).map((f) => f && nn(f.nodeId)));
+          const add = core.arr(b.frames).filter((f) => f && nn(f.nodeId) && !have.has(nn(f.nodeId)));
+          if (add.length) { hit.frames = core.arr(hit.frames).concat(add); if (nn(b.text)) hit.text = (nn(hit.text) ? nn(hit.text) + '\n' : '') + nn(b.text).trim(); hit.updatedAt = core.now(); }
         }
         break;
       }
@@ -688,7 +693,9 @@ module.exports = function register(on, h) {
         const pg = core.arr(cat.pages).find((p) => p && p.id === j.from.pageId) || core.arr(cat.pages).find((p) => p && p.editable) || {};
         // 짝 후보: 기록이 없는 ① 화면 중 ②에 같은 이름이 있는 것(이름은 후보를 줄이는 데만 쓰고, 짝은 내용 확인값이 같아야 짓는다)
         const cands = core.arr(pg.frames).filter((f) => f && names.has(nn(f[1]).trim()) && !recFrom.has(f[0]) && !(f[7] && recFrom.has(f[7]))).map((f) => ({ node: f[0], name: nn(f[1]).trim() })).slice(0, 200);
-        j.scan = scan; j.cands = cands; j.scanned = 1;   // ②를 읽었음(화면이 0개여도 — 「못 읽음」과 구분, 2026-11-20) j.from.nodeIds = [...new Set(core.arr(j.from.nodeIds).concat(cands.map((x) => x.node)))].slice(0, 400);
+        j.scan = scan; j.cands = cands; j.scanned = 1;   // ②를 읽었음(화면이 0개여도 — 「못 읽음」과 구분, 2026-11-20)
+        // 짝 후보도 ①에서 확인값을 내게 넣는다(2026-12-04 — 이 줄이 위 주석 끝에 붙어 실행되지 않아, 손으로 옮긴 화면이 짝으로 잡히지 않았다)
+        j.from.nodeIds = [...new Set(core.arr(j.from.nodeIds).concat(cands.map((x) => x.node)))].slice(0, 400);
         j.phase = 'check'; j.fileKey = j.from.key; j.status = '대기'; j.takenBy = ''; j.updatedAt = now;
         j.note = `② 화면 ${scan.length}개 읽음 — ${j.from.name || '보내는 파일'}에서 확인 대기(Figma에서 열고 플러그인 켜기)`;
         xSave(jj); return { ok: true, job: j };

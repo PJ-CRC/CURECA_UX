@@ -93,6 +93,9 @@ async function sweep() {
   const projDir = path.join(C.root, 'projects'), projCache = {};
   const isProj = (k) => (k in projCache ? projCache[k] : (projCache[k] = core.exists(path.join(projDir, k))));
   const rate = usage.rates(), saved = savedIndex();
+  // 이 PC 요청 · 작업의 「진행 중」 구간들 [{id, a, b}] (위 inRun)
+  const runIdx = [];
+  for (const fl of [C.reqFile, C.jobFile]) { let jj = null; try { jj = core.readJson(fl); } catch (e) {} for (const it of core.arr(jj && jj.items)) { if (!it || !it.id) continue; for (const w of core.arr(it.runs)) { const a = Date.parse(w && w.from), b = Date.parse(w && w.to); if (!isNaN(a) && !isNaN(b)) runIdx.push({ id: String(it.id), a, b }); } } }
   let made = 0;
   for (const f of usage.jsonlFiles(usage.logDir(), since)) {
     if (/[\\/]subagents[\\/]/.test(f)) continue;
@@ -107,7 +110,10 @@ async function sweep() {
       const rl = readline.createInterface({ input: fs.createReadStream(f, { start: was.off, encoding: 'utf8' }), crlfDelay: Infinity });
       for await (const l of rl) { if (!l) continue; const m = /"timestamp":"([^"]+)"/.exec(l); if (m && Date.parse(m[1]) < since) continue; lines.push(l); }
     } catch (e) { continue; }
-    const all = turnsOfLines(lines), turns = all.filter((t) => !t.agent);
+    // 대화 창에서 Workbench 요청 · 작업을 처리한 차례는 그 요청 · 작업 사용량으로 이미 남는다(usage.record가 ID가 적힌 대화 기록의 「진행 중」 구간을 셈)
+    //  → 그 구간과 겹치고 그 ID를 다룬 차례는 여기서 빼 두 번 세지 않는다(2026-12-04 점검)
+    const inRun = (t) => runIdx.some((w) => t.start <= w.b && t.end >= w.a && (t.text.includes(w.id) || JSON.stringify(t.tools).includes(w.id)));
+    const all = turnsOfLines(lines), turns = all.filter((t) => !t.agent && !inRun(t));
     // 개발 대화(어느 차례에서든 프로그램 · 시스템 규칙을 고친 대화): Figma만 쓴 차례는 시험으로 보고 세지 않는다. UX 문서를 실제로 바꾼 차례만
     const devSession = was.dev || turns.some((t) => judge(t.tools, isProj).dev);
     const hit = [];

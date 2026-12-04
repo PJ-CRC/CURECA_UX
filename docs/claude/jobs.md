@@ -2,7 +2,7 @@
 
 > 이 문서는 `CLAUDE.md`에서 나눈 것이다. `CLAUDE.md`의 범위 · 공통 규칙(팀 · 중복 처리 금지 · 사용량 · UTF-8 전송 · 주의)을 함께 따른다. 다른 종류의 일이 이어지면 `CLAUDE.md` 「작업별 문서」 표의 그 문서를 읽는다.
 
-종류(`kind`)별 문서: `guide` · `guide-edit` · `guide-check` → `ux-docs.md` / `prototype` · `prototype-edit` · `prototype-sync` → `prototype.md` / `minutes` · `plan` → `plan.md` / 그 밖(catalog · capture · text · fill)은 이 문서.
+종류(`kind`)별 문서: `guide` · `guide-edit` · `guide-check` → `ux-docs.md` / `prototype` · `prototype-edit` · `prototype-sync` → `prototype.md` / `minutes` · `plan` · `weekly` → `plan.md` / `transfer` → `transfer.md` / 그 밖(catalog · capture · text · fill)은 이 문서.
 
 Workbench의 「캡처 받기」 · 「Claude에게 목록 만들기 요청」, UX 문서 각 탭의 「새 {카테고리} 만들기」, 가이드 보기 화면의 「수정 요청」 · 「고칠 화면 찾기 요청」, 프로토타입의 「만들기 요청」 · 「수정 요청」 · 「지금 반영」이 쌓인다. `GET /api/jobs`로 읽고, 작업마다 처리한 뒤 `POST /api/jobs {action:'update', id, status:'완료'|'실패', note}`.
 
@@ -28,7 +28,7 @@ Workbench의 「캡처 받기」 · 「Claude에게 목록 만들기 요청」, 
   4. 「완료」면 `use_figma`로 글이 바뀌었는지 확인한다. 실패한 항목, 또는 플러그인이 2분 안에 가져가지 않아 계속 「대기」면 작업을 「실패」로 바꾸고, 같은 자리 · 크기 · 색의 **Noto Sans KR**(한글 없으면 Inter) 글로 바꿔 넣은 뒤 note에 「플러그인이 꺼져 있어 Noto Sans KR로 바꿈」이라고 적는다.
 - **fill (컴포넌트 채우기, 플러그인 몫, 2026-11-24)**: 정해진 컴포넌트에 내용을 넣는 일(예: 설명 패널 행 · 확인 목록 · 라벨)을 Claude가 `use_figma` 코드로 짜지 않고 플러그인에 맡긴다. 감시(`JOBS`)에는 나오지 않는다. **무엇을 어떤 컴포넌트로 어디에 둘지는 그 팀 작업규칙이 정한 그대로**이고, 이 작업은 그 결과를 데이터로 넘기는 방법일 뿐이다.
   1. **플러그인이 그 파일에 켜져 있는지**: `GET /api/jobs?kind=fill`의 `plugins[{fileKey}]`(그 파일 플러그인이 마지막으로 물은 지 몇 초)가 **180 이하**일 때만 쓴다(Figma 창이 뒤에 있으면 플러그인이 1분에 한 번쯤만 묻는다 — 2026-11-24 시험에서 가져가기까지 약 1분). 없거나 크면 쌓지 않고 `use_figma`로 직접 그린다(`pluginSeenSec`는 어느 파일이든 갱신되니 쓰지 않는다).
-  2. 컴포넌트 · 변형 속성 · 안쪽 글 노드 이름은 `projects/{fileKey}/components.md`에서 찾는다(없는 것만 Figma에서 알아보고 메모에 더한다 — `requests.md` 「Figma · 도구 토큰 절약」).
+  2. 컴포넌트 · 변형 속성 · 안쪽 글 노드 이름은 `projects/{fileKey}/components.md`에서 찾는다(없는 것만 Figma에서 알아보고 메모에 더한다 — `requests-figma.md` 「Figma 호출 · 컴포넌트」의 「컴포넌트 메모」).
   3. `POST /api/jobs {action:'add', kind:'fill', fileKey, nodeId:{대상 프레임 id}, name:{대상 이름}, text:{무엇을 채우는지 한 줄}, by:'Claude', groups:[…]}` (UTF-8 파일로, 400KB까지). `groups`마다:
      - **넣을 곳**: `parent`(프레임 id — 오토 레이아웃이면 끝에(`index`가 있으면 그 자리부터) 붙이고, 아니면 `at:{x, y}`부터 `direction`(`vertical` 기본 · `horizontal`) · `gap`으로 차례로 놓음) 또는 `near`(그 노드와 같은 부모에서 `side`(`right` 기본 · `left` · `top` · `bottom`) 쪽 `offset`(기본 8) 떨어뜨려 놓음, 예: 번호 표시 옆 라벨). 인스턴스 안에는 못 넣는다.
      - `clear:[nodeId]`: 새로 다 만든 뒤 지울 옛 노드(예: 다시 채우는 패널의 예전 행).
@@ -40,7 +40,7 @@ Workbench의 「캡처 받기」 · 「Claude에게 목록 만들기 요청」, 
      - **서버가 모양을 먼저 본다**(2026-11-27): 배열 자리(`rows` · `set` · `clear` · `fit`, 한 개여도 `[ ]` — PowerShell `ConvertTo-Json`이 한 개짜리를 풀어 버린다) · 앞 그룹 참조(`@n`은 자기 앞 그룹만) · `texts` 값 모양 · `set`은 복제한 틀 안만이 틀리면 쌓을 때 바로 오류를 돌려준다. 이름 경로가 실제로 있는지(`Block#2` 등)는 플러그인이 보므로 `components.md`의 이름 그대로 쓴다.
      - **한 작업에 다 넣는다**: 패널의 제목 행(화면 정보)까지 모든 행, 행 꾸밈(굵게 · 코드 색 · 번호 칸 배경), 사용자 확인 목록(틀 복제 → 행), 라벨(`near`), 프레임 높이(`fit`)를 한 작업의 그룹들로 보낸다. 채운 뒤 `use_figma`로 꾸밈을 다시 고치지 않는다(측정 2026-11-25 R002: 채운 뒤 후처리 · 확인 목록을 코드로 따로 그려 호출이 다시 늘었다). 위 기능으로 안 되는 것만 직접 고치고 note에 적는다.
   4. **기다리지 않고 다음 화면으로 간다**(2026-11-27, R009에서 채우기를 기다리느라 13분): 쌓은 뒤 결과를 바로 기다리지 말고 다음 화면을 그린다. 결과는 다음 채우기 작업을 쌓을 때나 모든 화면을 보낸 뒤 `GET /api/jobs?kind=fill`로 한 번에 보고, 그때도 끝나지 않은 것만 Monitor로 기다린다(쌓은 때부터 **최대 3분**). 그 화면을 `use_figma`로 이어서 고쳐야 하면(채운 결과 위에 그림) 그 작업만 먼저 기다린다. 플러그인이 수정 가능 페이지에서만 만들고, 하나라도 실패하면 이번에 만든 것을 모두 지우고 「실패」 + 이유를 남긴다. **실패 결과를 받으면 남은 노드가 있는지 확인한다**: note 끝에 지운 수 · 남은 수(남은 노드 id)가 붙는다(2026-12-01). 「남았습니다」나 「지웠는지 모릅니다」면 그 노드를 지우고 다시 쌓는다(R003 J111: 「지웠다」고 했는데 18개가 남았음). note 끝 `(플러그인, n초)`와 `result.sec`이 플러그인이 채운 시간, `takenAt`이 가져간 시각이다 — 가져가기까지 오래 걸리면(Figma 창이 뒤에 있음) 사람에게 Figma 창을 앞에 두라고 note에 적는다.
-  5. 「완료」면 작업의 `result`(`made` 만든 수 · `removed` 지운 수 · `groups[].ids` 만든 노드 id · `problems[]` = `{kind:'넘침'|'겹침', row, node}`)를 본다. `problems`가 있는 곳만 `use_figma`로 고친다(스크린샷은 `requests.md` 「Figma · 도구 토큰 절약」의 「스크린샷」 줄 횟수 안에서).
+  5. 「완료」면 작업의 `result`(`made` 만든 수 · `removed` 지운 수 · `groups[].ids` 만든 노드 id · `problems[]` = `{kind:'넘침'|'겹침', row, node}`)를 본다. `problems`가 있는 곳만 `use_figma`로 고친다(스크린샷은 `requests-figma.md` 「Figma 호출 · 컴포넌트」의 「스크린샷」 줄 횟수 안에서).
      - **`use_figma`에는 늦게 보인다**: 플러그인은 사람 PC의 Figma에서 고치므로 Claude의 Figma 연결에는 1 ~ 2분 뒤에 보인다(2026-11-24 시험). `groups[].ids`를 찾지 못하거나 옛 노드가 남아 있으면 고친 것이 아니라 아직 안 보이는 것이니, 다시 만들지 말고 1분쯤 뒤 다시 읽는다. 같은 자리를 바로 `use_figma`로 고치면 플러그인이 한 것과 겹칠 수 있으니 `result`가 깨끗하면 읽지 않고 넘어간다.
   6. 「실패」이거나 3분 안에 「대기」 그대로면 그 작업을 「실패」(note: 「플러그인이 받지 않아 직접 그림」)로 바꾸고 `use_figma`로 직접 그린다.
 - **자동 캡처(`auto: true`)는 Claude가 받지 않는다**(Figma 플러그인 몫). Workbench에서 Figma 페이지를 고르면 캡처 없는 프레임 전체를 `POST /api/jobs {action:'auto-plan', fileKey, list:[[nodeId, name]…]}`로 서버에 맡기고(`workbench/auto_capture.json`, 파일마다 하나 · 나중 것이 바꿈 · 빈 list면 지움), 서버는 플러그인이 캡처 작업을 물을 때(`GET /api/jobs?kind=capture`, Origin `null`)마다 「대기」 자동 캡처가 10개가 되게 채운다. 그래서 Workbench 탭이 뒤에 있거나 닫혀도 플러그인이 쉬지 않고 이어 받는다(2026-11-11).
