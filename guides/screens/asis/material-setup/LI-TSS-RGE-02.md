@@ -96,11 +96,11 @@ layout/spacing (8), Description Number (8), Icon/Sample (6), Arrow/Chevron_Down 
 
 | 케이스 | 팝업 제목 | Slot Status | 안내 문구 |
 |---|---|---|---|
-| PK/IC Tube Case | PK/IC Tube handling guide | Used · Usable(PK) · Usable(IC) | Remaining PK/IC Tubes are available for use. / * Note: Select a usable reagent to view remaining rxns count. / Reload an available PK/IC Tube. / To use available PK/IC Tube, click [Delete] on the tray loading guide screen. |
-| Standard Tube Case | Standard Tube handling guide | Used · Not used | Remaining Standard Tubes are available for use. / Reload an available Standard Tube. / To use available Standard Tubes, click [Delete] on the tray loading guide screen. |
-| DWP Case | DWP handling guide | (그리드 없음) | Remaining DWP is available for use. / Reload an available DWP. / To use available DWP, click [Delete] on the tray loading guide screen. |
-| Tip/Swab Case | Tip/Swab handling guide | (그리드 없음) | Remaining Tip/Swab is available for use. / Reload an available Tip/Swab. / To use available Tip/Swab, click [Delete] on the tray loading guide screen. |
-| Tub frame Case | Tub handling guide | (그리드 없음) | Remaining Tub is available for use. / Reload an available Tub and refill the cap. / To use available Tub, click [Delete] on the tray loading guide screen. |
+| PK/IC Tube Case | PK/IC Tube handling guide | Used · Usable(PK) · Usable(IC) | Remaining PK/IC Tubes are available for use. / * Note: Select a usable reagent to view remaining rxns count. / Reload an available PK/IC Tube. / To use available PK/IC Tube, click [Delete] on the tray loading guide screen. (숨김) |
+| Standard Tube Case | Standard Tube handling guide | Used · Not used | Remaining Standard Tubes are available for use. / Reload an available Standard Tube. / To use available Standard Tubes, click [Delete] on the tray loading guide screen. (숨김) |
+| DWP Case | DWP handling guide | (그리드 없음) | Remaining DWP is available for use. / Reload an available DWP. / To use available DWP, click [Delete] on the tray loading guide screen. (숨김) |
+| Tip/Swab Case | Tip/Swab handling guide | (그리드 없음) | Remaining Tip/Swab is available for use. / Reload an available Tip/Swab. / To use available Tip/Swab, click [Delete] on the tray loading guide screen. (숨김) |
+| Tub frame Case | Tub handling guide | (그리드 없음) | Remaining Tub is available for use. / Reload an available Tub and refill the cap. / To use available Tub, click [Delete] on the tray loading guide screen. (숨김) |
 
 - Standard Tube Case 그리드 오른쪽 위 칸 이름이 「F8」로 적혀 있음(다른 칸 순서로는 A8, 원문 그대로)
 
