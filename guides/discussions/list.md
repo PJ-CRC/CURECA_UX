@@ -22,7 +22,6 @@
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0041](DS-0041.md) | Select Trolley 목록에 나오는 Sample Trolley 조건 (Run Start 전 / 마지막 socket이 회수 trolley 반환 전) | 내부 | POL-MAT-007, POL-MAT-008 | LI-TSS-PSI-01 | 2026-12-03 | 논의 중 |
-| [DS-0043](DS-0043.md) | MB Tube Storage · Tip/PCR Plate Storage에 [Remove](모두 제거)를 둘지 | 내부 | POL-MAT-004, POL-LOD-002 | LI-TSS-DXI-03, LI-TSS-DXI-05 | 2026-12-04 | 논의 중 |
 | [DS-0044](DS-0044.md) | Dx Storage를 변경 없이 닫으면 저장 · Toast 없이 돌아갈지 | 내부 | POL-LOD-002 | LI-TSS-DXI-01, LI-TSS-DXI-02, LI-TSS-DXI-03, LI-TSS-DXI-04, LI-TSS-DXI-05, LI-TSS-DXI-06 | 2026-12-04 | 논의 중 |
 
 ## 4. 결정 · 작업 중
@@ -46,6 +45,7 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [DS-0043](DS-0043.md) | MB Tube Storage · Tip/PCR Plate Storage에 [Remove](모두 제거)를 둘지 | 내부 | POL-MAT-004, POL-LOD-002 | LI-TSS-DXI-03, LI-TSS-DXI-05 | 2026-12-04 | 종료 |
 | [DS-0032](DS-0032.md) | Event를 한 건만 보여 주는 영역은 Error Level의 최신 Event를 우선함 | 내부 | POL-EVT-001 | TI-DAS, LI-DAS, TI-INS-01-T, LI-INS-01-T | 2026-12-01 | 종료 |
 | [DS-0031](DS-0031.md) | 도킹된 Sample이 없으면 Run Preparation에 들어가지 못함 (LI-RUN-P 조건 추가) | 내부 | POL-SMP-007 | LI-RUN-01, LI-RUN-P | 2026-12-01 | 종료 |
 | [DS-0030](DS-0030.md) | Run 진입은 LNB > Run만 있음 (Dashboard · Run Status에 [Run] 없음), POL-EQP-003을 바로잡음 | 내부 | POL-EQP-003 | LI-RUN-01, LI-RUN-P | 2026-12-01 | 종료 |
