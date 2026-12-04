@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261204-144731",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T14:47:31+09:00",
+  "from": "2026-12-04T13:26:50+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "얘기한 대로 넣으면 이상이 없는지 빠르게 테스트 해줘",
+  "turns": 6,
+  "models": {
+    "claude-opus-5-5": 48
+  },
+  "calls": 48,
+  "input": 110,
+  "cacheWrite": 262854,
+  "cacheRead": 13749997,
+  "output": 36683,
+  "total": 14049644,
+  "usd": 5.5869
+}
