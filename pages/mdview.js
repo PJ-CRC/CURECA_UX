@@ -52,6 +52,15 @@
     if (recT && !items.some(function(x){ return x.rec; })) note = '추천: ' + recT + (note ? ', ' + note : '');
     return { q: q, opts: items, note: note };
   }
+  /* 이름 붙은 고를 값(2026-12-04 J1091): 「질문: 1-A 값 / 1-B 값」처럼 값 앞에 「번호-글자」를 붙여 한 줄로 쓴 질문 → 질문 번호는 그 번호(Q1), 값은 「1-A 값」 그대로 */
+  function mdQAB(body){
+    var b = String(body), m = /(^|[\s:：(（])(\d{1,2})-A\s+/.exec(b); if (!m) return null;
+    var n = m[2], at = m.index + m[1].length, q = b.slice(0, at).replace(/[\s:：(（]+$/, '').trim();
+    var parts = b.slice(at).split(new RegExp('\\s*/\\s*(?=' + n + '-[A-Z]\\s)')).map(function(x){ return x.trim(); }).filter(Boolean);
+    if (!q || parts.length < 2 || parts.length > 6 || !parts.every(function(p){ return new RegExp('^' + n + '-[A-Z]\\s').test(p); })) return null;
+    var opts = parts.map(function(o){ var rm = /\s*[(（]\s*추천\s*(?:[,，:：]\s*([^()（）]*))?[)）]\s*$/.exec(o), why = ''; if (rm) { why = (rm[1] || '').trim(); o = o.slice(0, rm.index).trim(); } return { t: o, rec: !!rm, why: why }; });
+    return { n: n, q: q, opts: opts, note: '' };
+  }
   function mdQHtml(no, qq){
     return '<p class="hang qh"><b class="no">' + esc(mdNo(no)) + '</b>' + mdInline(qq.q) + '</p>' +
       '<ul class="qopt">' + qq.opts.map(function(o){ return '<li' + (o.rec ? ' class="rec"' : '') + ' data-v="' + esc(o.t) + '">' + mdInline(o.t) + (o.rec ? '<span class="recb">추천</span>' : '') + (o.sub ? ' <span class="qsub">' + mdInline(o.sub) + '</span>' : '') + (o.why ? ' <span class="qsub qwhy">추천 이유: ' + mdInline(o.why) + '</span>' : '') + '</li>'; }).join('') + '</ul>' +
@@ -95,6 +104,7 @@
   function mdLine(t){
     var qm = /^(Q\d{1,3}[.:]?)\s+(.+)$/.exec(t), qq = qm && mdQ(qm[2]);
     if (qq) return qBlk(qm[1], qq);
+    var ab = mdQAB(t.replace(/^(?:Q\d{1,3}[.:]?|\d{1,2}[.)])\s+/, '')); if (ab) return qBlk('Q' + ab.n, ab);
     var s = mdSlash(t); if (s) return (s.head ? '<p>' + mdInline(s.head) + '</p>' : '') + mdSub(s.items);
     var tb = /^\*\*(.+)\*\*$/.exec(t), t0 = tb ? tb[1] : t;   // 「**[4단계] 질문 대기 — …**」처럼 통째로 굵게 쓴 줄도
     var pre = /^\[([^\]\n]{1,24})\]\s*/.exec(t0), rest = pre ? t0.slice(pre[0].length) : t0, am = MD_ACT.exec(rest);
@@ -156,6 +166,12 @@
         endLists(d);
         if (lists.length === d && lists[d - 1].t !== tag) endLists(d - 1);
         // 「- Q1 …」 · 「- C3 …」처럼 번호로 시작하는 항목은 글머리표 대신 번호를 앞에 두고 내어 쓴다
+        var ab = mdQAB(lm[3]);
+        if (ab) {   // 「1) 질문: 1-A 값 / 1-B 값」
+          var liA = '<li class="qli">';
+          if (lists.length === d) html += '</li>' + liA; else { html += '<' + tag + '>' + liA; lists.push({ t: tag }); }
+          html += qBlk('Q' + ab.n, ab); continue;
+        }
         var qn = /^([A-Z]{1,2}\d{1,3}[.:]?)\s+(.+)$/.exec(lm[3]), qq2 = qn && /^Q/.test(qn[1]) ? mdQ(qn[2]) : null, ql2 = qn && !qq2 && /^Q/.test(qn[1]) ? qLook(L, i + 1, lm[1].replace(/\t/g, '  ').length + 1) : null;
         if (qn && !qq2 && !ql2 && /^Q/.test(qn[1]) && !qSec) qn = null;   // 고를 값 없는 「- Q1 …」은 질문이 아니라 질문을 가리키는 줄 - 번호를 내어 쓰지 않고 보통 글머리표(위 mdLine과 같은 까닭)
         var liO = qq2 || ql2 ? '<li class="qli">' : qn ? '<li class="qn">' : '<li>';

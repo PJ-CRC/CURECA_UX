@@ -424,6 +424,8 @@ html.doc-ro .dedit{display:none!important}
 .fix .qpk-ux .qpk-n{flex:1}
 /* 수정 칸 카드 묶음(fixOrder) · [문서 수정] 고르는 목록(2026-12-03) */
 .fixw.other>.fix{opacity:.92}
+.fixw[hidden]{display:none}
+.jfrom{display:inline-block;margin-right:4px;padding:1px 7px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);font-size:12px;font-weight:600;vertical-align:1px}
 .fixw-h{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:12.5px;color:var(--ink-3)}
 .fixw-h span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fixw-h b{color:var(--ink-2)}
@@ -435,6 +437,11 @@ html.doc-ro .dedit{display:none!important}
 .edit-menu .em-it.cur{border-left:3px solid var(--accent);padding-left:11px}
 .edit-menu .em-n{display:block;font-size:13.5px;font-weight:600}
 .edit-menu .em-s{display:block;margin-top:1px;font-size:12px;color:var(--ink-3)}
+.edit-menu .em-here{border-bottom:1px solid var(--line);margin-bottom:4px}
+.edit-menu .em-here .em-n{color:var(--accent)}
+.edit-menu .em-h:not(:first-child){border-top:0;padding-top:4px}
+#editNb{cursor:pointer}
+#editNb:hover{box-shadow:0 0 0 2px var(--surface),0 0 0 3px currentColor}
 .fix.held{border-width:2px}
 .fix .jnote-hint{margin-top:10px;font-size:12.5px;color:var(--ink-3)}
 .fix .jnote-hint .btn.sm{margin-left:6px;padding:3px 10px;font-size:12.5px}
@@ -1877,10 +1884,12 @@ html.embed,html.embed body{overflow:hidden}
     });
   }
   function sysBadge(s){ var n = sysCount(s); return n ? '<span class="sysn" aria-label="확인할 것 ' + n + '건">' + n + '</span>' : ''; }
+  /* 보이는 이름(2026-12-04): 「Material Setup · material-setup.md」처럼 끝에 파일 이름을 붙인 제목은 이름만(같은 말이 두 번 보였다). 저장 · 요청 대상 이름은 그대로 */
+  function nameOnly(t){ var r = String(t || '').replace(/\s+·\s+[^·]*\.(md|csv|json|txt|tsv|xlsx?)$/i, '').trim(); return r || String(t || ''); }
   function tree(q){
     if (SC) { scTree(q); return; }
     var h = '', hit = function(s){ return !q || s.text.indexOf(q) >= 0; };
-    function label(t){ var e = esc(t); if (!q) return e; var i = t.toLowerCase().indexOf(q); return i < 0 ? e : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); }
+    function label(t){ t = nameOnly(t); var e = esc(t); if (!q) return e; var i = t.toLowerCase().indexOf(q); return i < 0 ? e : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); }
     secs.filter(function(s){ return s.level <= 1 && !s.hideTop; }).forEach(function(g){
       if (g.dupGroup) {   // 같은 제목 묶음(목차에만): 제목 하나 + 파일마다 아래 항목. 제목을 누르면 첫 파일을 보인다
         var G2 = g.dupGroup, gk = G2.kids.filter(hit); if (!gk.length && !(q && G2.label.toLowerCase().indexOf(q) >= 0)) return;
@@ -1915,15 +1924,17 @@ html.embed,html.embed body{overflow:hidden}
     cur = s; if (s.parent) open[s.parent.id] = true; else if (s.kids && s.kids.length) open[s.id] = true;
     csvSync();
     var m = $('main'); m.innerHTML = '';
-    if (s.parent) m.insertAdjacentHTML('beforeend', '<div class="crumb"><button type="button" data-go="' + (s.parent.group ? s.parent.kids[0].id : s.parent.id) + '">' + esc(s.parent.label) + '</button> ›</div>');
+    if (s.parent) m.insertAdjacentHTML('beforeend', '<div class="crumb"><button type="button" data-go="' + (s.parent.group ? s.parent.kids[0].id : s.parent.id) + '">' + esc(nameOnly(s.parent.label)) + '</button> ›</div>');
     /* [직접 수정]은 제목 오른쪽(파일형은 이 파일, 아니면 문서 전체) — 누르면 이 내용 자리가 그대로 편집 칸이 된다 */
     var isBook = /^@book:/.test(s.file || '');   // 시트 묶음: 직접 수정은 표 안에서(칸 더블클릭 · 하단 「CSV로 고치기」)
     var canDm = !isBook && !!(s.file || (!FILES && GINFO));
     m.insertAdjacentHTML('beforeend', '<div class="sec-row"><h2 class="sec"></h2>' + (canDm ? '<button type="button" class="dedit" data-dedit="' + esc(s.file || '') + '" data-dname="' + esc(s.label) + '" title="' + (s.file ? '이 내용(파일)을 바로 고쳐 저장합니다' : '이 문서의 원문(마크다운)을 바로 고쳐 수정본으로 저장합니다') + '">직접 수정</button>' : '') + '</div>');
     /* 수정 요청은 머리 오른쪽 버튼(지금 항목 기준) */
-    $('editBtn').hidden = !!(FILES && !s.file);   // 파일형 문서의 폴더 대분류 · 개요는 고칠 파일이 없다
-    $('editBtn').disabled = false; $('editBtn').title = '「' + s.label + '」 항목 수정 요청';
-    m.querySelector('h2.sec').textContent = s.label;
+    /* 파일형 문서의 폴더 대분류는 고칠 파일이 없지만, 아래 항목의 수정 · 확인할 것은 볼 수 있게 버튼을 둔다(2026-12-04) */
+    var fold = !!(FILES && !s.file), hasK = !!(s.kids && s.kids.length);
+    $('editBtn').hidden = fold && !hasK;
+    $('editBtn').disabled = false; $('editBtn').title = fold ? '「' + nameOnly(s.label) + '」 아래 항목의 수정 · 확인할 것 보기' : '「' + nameOnly(s.label) + '」 항목 수정 요청';
+    m.querySelector('h2.sec').textContent = nameOnly(s.label);
     Array.prototype.forEach.call(s.box.childNodes, function(x){ m.appendChild(x.cloneNode(true)); });
     sysMark(s, m);
     if (document.documentElement.classList.contains('wb-full-on')) { document.documentElement.classList.remove('wb-full-on'); frameFull(false); }
@@ -2368,7 +2379,7 @@ html.embed,html.embed body{overflow:hidden}
       var mine = appliedKeys().length > 0, spec = isDocKind(meta.kind), h = '';
       var DOC = kindName(meta.kind);
       /* 카드마다 대상 항목(2026-12-03): 카드 하나를 그린 뒤 그 HTML을 data-file · data-name 묶음으로 감싼다 → fixOrder가 지금 항목 카드를 위로, 다른 항목 카드에 「이 항목 보기」 */
-      var wrapAt = function(j, h0){ h = h.slice(0, h0) + '<div class="fixw" data-file="' + esc(jobFile(j)) + '" data-name="' + esc((j.file ? j.name : '') || fileTitle(jobFile(j))) + '" data-jid="' + esc(j.id) + '">' + h.slice(h0) + '</div>'; };
+      var wrapAt = function(j, h0){ h = h.slice(0, h0) + '<div class="fixw" data-file="' + esc(jobFile(j)) + '" data-name="' + esc((j.file ? j.name : '') || fileTitle(jobFile(j)) || j.name || '') + '" data-jname="' + esc(j.name || '') + '" data-jid="' + esc(j.id) + '">' + h.slice(h0) + '</div>'; };
       edits.forEach(function(j){ var h0 = h.length; editCard(j); if (h.length > h0) wrapAt(j, h0); });
       jobs.forEach(function(j){ var h0 = h.length; checkCard(j); if (h.length > h0) wrapAt(j, h0); });
       function editCard(j){
@@ -2537,9 +2548,9 @@ html.embed,html.embed body{overflow:hidden}
   function askSet(){
     var t = askTarget(); if (typeof rqList === 'function' && rqOn) rqList();
     fixOrder();   // 항목을 바꾸면 수정 칸 카드 순서 · 「다른 항목」 표시도 다시(2026-12-03)
-    $('askTarget').textContent = t ? t.name : '항목을 고르세요';
+    $('askTarget').textContent = t ? nameOnly(t.name) : '항목을 고르세요';
     $('ask').setAttribute('aria-disabled', t ? 'false' : 'true');
-    $('askText').placeholder = t ? '「' + t.name + '」에서 무엇을 어떻게 고칠지 적어 주세요.\n예) 3조 2항의 표현을 「…」로 바꿔 줘' : '왼쪽 목록에서 고칠 항목을 고르세요.';
+    $('askText').placeholder = t ? '「' + nameOnly(t.name) + '」에서 무엇을 어떻게 고칠지 적어 주세요.\n예) 3조 2항의 표현을 「…」로 바꿔 줘' : '왼쪽 목록에서 고칠 항목을 고르세요.';
   }
   $('ask').addEventListener('submit', function(e){
     e.preventDefault();
@@ -2549,7 +2560,7 @@ html.embed,html.embed body{overflow:hidden}
     $('askSend').disabled = true; $('askMsg').textContent = '보내는 중…';
     askAtt.upload(function(m){ $('askMsg').textContent = m; })
       .then(function(files){ $('askMsg').textContent = '보내는 중…'; return post('/api/jobs', { action: 'add', kind: 'guide-edit', guide: id, fileKey: t.fileKey || '', name: t.name, text: text, by: user(), file: t.file, files: files }); })
-      .then(function(){ $('askText').value = ''; $('askMsg').textContent = ''; askAtt.reset(); fixes(); toast('「' + t.name + '」 수정 요청을 보냈습니다. Claude가 고치면 입력창 위에 결과가 나옵니다.'); })
+      .then(function(){ $('askText').value = ''; $('askMsg').textContent = ''; askAtt.reset(); fixes(); toast('「' + nameOnly(t.name) + '」 수정 요청을 보냈습니다. Claude가 고치면 입력창 위에 결과가 나옵니다.'); })
       .catch(function(x){ $('askMsg').textContent = x.message || '요청하지 못했습니다.'; })
       .then(function(){ $('askSend').disabled = false; });
   });
@@ -2575,13 +2586,16 @@ html.embed,html.embed body{overflow:hidden}
     if (SC) { var cs = src.match(CID_RE) || []; for (var i = 0; i < cs.length; i++) { var sc = SC.byCid[cs[i]] || SC.byCid['tobe:' + cs[i]]; if (sc) return sc.file; } return ''; }
     var nm = String(j.name || '').trim(), nb = nm.split('/').pop(), hit = Object.keys(byId).filter(function(k){ return byId[k].file && String(byId[k].label || '').trim() === nm; })[0] ||
       Object.keys(byId).filter(function(k){ var f = byId[k].file; return f && (f === nm || f.split('/').pop() === nb || String(byId[k].label || '').trim() === nb); })[0];
+    /* 연관 항목 찾기(2026-12-04): 이름은 문서 이름(「정책서」)이고 요청 글 첫 「…」가 고친 항목 이름 - 그 이름으로도 찾는다 */
+    var qt = String((String(j.text || '').match(/^\s*「([^」]+)」/) || [])[1] || '').trim();
+    if (!hit && qt) hit = Object.keys(byId).filter(function(k){ return byId[k].file && String(byId[k].label || '').trim() === qt; })[0];
     return hit ? byId[hit].file : '';
   }
   /* 파일의 보이는 이름: 화면 정의서는 「CID 제목」, 그 밖은 목차 이름, 없으면 파일 이름 */
   function fileTitle(f){
     if (!f) return '';
     if (SC) { var c = Object.keys(SC.byCid).filter(function(k){ return SC.byCid[k].file === f; })[0]; if (c) return SC.byCid[c].cid + ' ' + (SC.byCid[c].o.title || ''); }
-    else { var k = Object.keys(byId).filter(function(x){ return byId[x].file === f; })[0]; if (k) return String(byId[k].label || ''); }
+    else { var k = Object.keys(byId).filter(function(x){ return byId[x].file === f; })[0]; if (k) return nameOnly(byId[k].label || ''); }
     return f.split('/').pop().replace(/\.md$/, '');
   }
   /* 목록에 보일 상태: 끝난 연관 항목 찾기는 「반영 여부 선택」, 끝난 수정은 「결과 확인」 */
@@ -2615,12 +2629,13 @@ html.embed,html.embed body{overflow:hidden}
   /* 수정 칸 카드 순서 · 표시(2026-12-03): 지금 보는 항목의 카드를 위로, 다른 항목 카드는 「다른 항목 · 이름」 머리와 [이 항목 보기] */
   function fixOrder(){
     var fx = $('fixes'); if (!fx) return;
-    var t = askTarget(), curF = t ? t.file : '', ws = Array.prototype.slice.call(fx.querySelectorAll(':scope > .fixw'));
-    ws.sort(function(a, b){ return (a.dataset.file === curF ? 0 : 1) - (b.dataset.file === curF ? 0 : 1); }).forEach(function(w){ fx.appendChild(w); });
+    var sc = scopeOf(), inF = function(f){ return !!sc && sc.files.indexOf(f) >= 0; }, inW = function(w){ return w.dataset.file ? inF(w.dataset.file) : !!sc && sc.names.indexOf(w.dataset.jname) >= 0; }, ws = Array.prototype.slice.call(fx.querySelectorAll(':scope > .fixw'));
+    ws.sort(function(a, b){ return (inW(a) ? 0 : 1) - (inW(b) ? 0 : 1); }).forEach(function(w){ fx.appendChild(w); });
     ws.forEach(function(w){
-      var other = !!w.dataset.file && w.dataset.file !== curF, tag = w.querySelector(':scope > .fixw-h');
+      var other = !inW(w), tag = w.querySelector(':scope > .fixw-h');
       w.classList.toggle('other', other);
-      if (other && !tag) { tag = document.createElement('div'); tag.className = 'fixw-h'; tag.innerHTML = '<span>다른 항목 · <b></b></span><button type="button" class="btn sm" data-gofile>이 항목 보기</button>'; tag.querySelector('b').textContent = w.dataset.name || w.dataset.file; tag.querySelector('button').dataset.gofile = w.dataset.file; w.insertBefore(tag, w.firstChild); }
+      w.hidden = other && rqF === 'item';   // 「이 항목」이면 다른 항목 카드는 숨김(「문서 전체」에서 「다른 항목」 표시와 함께 보임)
+      if (other && !tag) { tag = document.createElement('div'); tag.className = 'fixw-h'; tag.innerHTML = '<span>다른 항목 · <b></b></span><button type="button" class="btn sm" data-gofile>이 항목 보기</button>'; tag.querySelector('b').textContent = w.dataset.name || w.dataset.file; tag.querySelector('button').dataset.gofile = w.dataset.file; tag.querySelector('button').hidden = !w.dataset.file; w.insertBefore(tag, w.firstChild); }
       if (!other && tag) tag.remove();
     });
   }
@@ -2634,40 +2649,78 @@ html.embed,html.embed body{overflow:hidden}
   function closeEditMenu(){ var m = document.getElementById('editMenu'); if (m) m.remove(); }
   document.addEventListener('click', function(e){ var m = document.getElementById('editMenu'); if (m && !m.contains(e.target) && !e.target.closest('#editBtn')) m.remove(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeEditMenu(); });
-  $('editBtn').onclick = function(){
+  /* [문서 수정 n](2026-12-04): 「문서 수정」 글자 = 지금 보는 항목에서 수정 칸 열기 · 닫기, 숫자(n) = 수정 중인 항목으로 가기(한 곳이면 바로, 여럿이면 목록).
+     목록 맨 위에도 「지금 보는 항목에서 문서 수정」 - 수정 중인 곳이 있으면 늘 다른 곳으로 끌려가 지금 항목에서 수정 요청을 쓸 수 없었다 */
+  function editHere(){ closeEditMenu(); rqOpen(true); fixOrder(); }
+  $('editBtn').onclick = function(e){
+    var onNb = !!(e && e.target.closest && e.target.closest('#editNb'));
     if (document.getElementById('editMenu')) { closeEditMenu(); return; }
-    if (rqOn) { rqOpen(false); return; }
+    if (!onNb) { if (rqOn) rqOpen(false); else editHere(); return; }
+    /* 폴더 대분류(2026-12-04): 문서 전체의 수정 중인 항목으로 옮길 수 있게(그 아래에 없으면 빈 칸만 열려 갈 곳이 없었다). 그 대분류 아래 항목은 목록 위에 「이 묶음」으로 */
+    var fold = !!(FILES && cur && !cur.file), fsc = fold ? scopeOf() : null;
     var rank = { '보류': 0, '진행 중': 1, '대기': 2 }, by = {};
-    edits.concat(jobs).forEach(function(j){ var jf = jobFile(j); if (!jf) return; var o = by[jf] || (by[jf] = { file: jf, name: (j.file ? j.name : '') || fileTitle(jf), n: 0, best: 9, st: '' }); o.n++; var r = j.status in rank ? rank[j.status] : 3; if (r < o.best) { o.best = r; o.st = jobSt(j); } });
-    var L = Object.keys(by).map(function(k){ return by[k]; }).sort(function(a, b){ return a.best - b.best; });
-    if (L.length < 2) { if (goEditTarget()) { setTimeout(function(){ rqOpen(true); fixOrder(); var f = $('fixes').querySelector('section.fix'); if (f) f.scrollIntoView({ block: 'nearest' }); }, 60); return; } rqOpen(true); return; }
+    edits.concat(jobs).forEach(function(j){ var jf = jobFile(j); if (!jf) return; var o = by[jf] || (by[jf] = { inF: !!(fold && fsc && fsc.files.indexOf(jf) >= 0), file: jf, name: nameOnly((j.file ? j.name : '') || fileTitle(jf)), n: 0, best: 9, st: '' }); o.n++; var r = j.status in rank ? rank[j.status] : 3; if (r < o.best) { o.best = r; o.st = jobSt(j); } });
+    var L = Object.keys(by).map(function(k){ return by[k]; }).sort(function(a, b){ return (a.inF ? 0 : 1) - (b.inF ? 0 : 1) || a.best - b.best; });
+    /* 대상 항목을 모르는 수정(2026-12-04): 이름이 「규칙」뿐인 수정 · 문서 전체 연관 항목 찾기 등 - 목록에 없으면 숫자만 있고 갈 곳이 없었다. 고르면 「문서 전체」에서 그 카드로 */
+    var U = edits.concat(jobs).filter(function(j){ return !jobFile(j); });
+    if (L.length < 2 && !U.length) { if (goEditTarget()) { setTimeout(function(){ rqOpen(true); fixOrder(); var f = $('fixes').querySelector('section.fix'); if (f) f.scrollIntoView({ block: 'nearest' }); }, 60); return; } rqOpen(true); return; }
     var t = askTarget(), m = document.createElement('div'); m.id = 'editMenu'; m.className = 'edit-menu'; m.setAttribute('role', 'menu');
-    m.innerHTML = '<p class="em-h">수정 중인 항목 ' + L.length + '곳</p>';
+    var here = document.createElement('button'); here.type = 'button'; here.className = 'em-it em-here'; here.setAttribute('role', 'menuitem'); here.dataset.here = '1';
+    here.innerHTML = '<span class="em-n">지금 보는 항목에서 문서 수정</span><span class="em-s"></span>'; here.querySelector('.em-s').textContent = cur ? nameOnly(cur.label) + (fold ? ' 아래 항목의 수정 모아 보기' : '') : '';
+    m.appendChild(here);
+    if (L.length) m.insertAdjacentHTML('beforeend', '<p class="em-h">수정 중인 항목 ' + L.length + '곳 - 누르면 그 항목으로 갑니다</p>');
     L.forEach(function(o){
       var b = document.createElement('button'); b.type = 'button'; b.className = 'em-it' + (t && t.file === o.file ? ' cur' : ''); b.dataset.gofile = o.file; b.setAttribute('role', 'menuitem');
-      b.innerHTML = '<span class="em-n"></span><span class="em-s"></span>'; b.querySelector('.em-n').textContent = o.name; b.querySelector('.em-s').textContent = o.st + (o.n > 1 ? ' 외 ' + (o.n - 1) + '건' : '') + (t && t.file === o.file ? ' · 지금 보는 항목' : '');
+      b.innerHTML = '<span class="em-n"></span><span class="em-s"></span>'; b.querySelector('.em-n').textContent = o.name; b.querySelector('.em-s').textContent = o.st + (o.n > 1 ? ' 외 ' + (o.n - 1) + '건' : '') + (t && t.file === o.file ? ' · 지금 보는 항목' : '') + (o.inF ? ' · 이 묶음' : '');
       m.appendChild(b);
     });
+    if (U.length) {
+      m.insertAdjacentHTML('beforeend', '<p class="em-h">항목을 모르는 수정 ' + U.length + '건 - 누르면 「문서 전체」에서 봅니다</p>');
+      U.forEach(function(j){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'em-it'; b.dataset.gojob = j.id; b.setAttribute('role', 'menuitem');
+        b.innerHTML = '<span class="em-n"></span><span class="em-s"></span>';
+        b.querySelector('.em-n').textContent = (j.kind === 'guide-check' ? '연관 항목 찾기' : (j.name || '수정 요청')) + ' · ' + j.id;
+        b.querySelector('.em-s').textContent = jobSt(j) + (j.text ? ' · ' + reqSplit(j.text).body.replace(/\s+/g, ' ').slice(0, 40) : '');
+        m.appendChild(b);
+      });
+    }
     document.body.appendChild(m);
     var r = $('editBtn').getBoundingClientRect(); m.style.top = (r.bottom + 6 + window.scrollY) + 'px'; m.style.left = Math.max(8, Math.min(r.right - m.offsetWidth, window.innerWidth - m.offsetWidth - 8)) + 'px';
   };
+  document.addEventListener('click', function(e){ if (e.target.closest('#editMenu [data-here]')) editHere(); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('#editMenu [data-gojob]'); if (!b) return;
+    var jid = b.dataset.gojob; closeEditMenu();
+    rqF = 'all'; Array.prototype.forEach.call($('rq').querySelectorAll('[data-rf]'), function(x){ x.classList.toggle('on', x.dataset.rf === 'all'); });
+    rqOpen(true); fixOrder(); rqList();
+    setTimeout(function(){ var w = $('fixes').querySelector('.fixw[data-jid="' + jid + '"]'); if (w) w.scrollIntoView({ block: 'start' }); }, 60);
+  });
   $('rqClose').onclick = function(){ rqOpen(false); };
-  $('rq').addEventListener('click', function(e){ var b = e.target.closest('[data-rf]'); if (!b) return; rqF = b.dataset.rf; Array.prototype.forEach.call($('rq').querySelectorAll('[data-rf]'), function(x){ x.classList.toggle('on', x === b); }); rqList.done = 0; rqList(); });
+  $('rq').addEventListener('click', function(e){ var b = e.target.closest('[data-rf]'); if (!b) return; rqF = b.dataset.rf; Array.prototype.forEach.call($('rq').querySelectorAll('[data-rf]'), function(x){ x.classList.toggle('on', x === b); }); rqList.done = 0; fixOrder(); rqList(); });
   /* 지난 수정 요청(이 문서의 guide-edit, 진행 칸에 없는 것): 요청 글과 Claude 답(note). 「이 항목」은 지금 보는 항목 이름으로 거른다 */
+  /* 이 항목의 작업인지(2026-12-04): 대상 파일로 본다(이름만 보면 「../language-set/db/material-setup.md」처럼 경로로 온 반영 요청이 빠져 0건으로 나왔다) */
+  /* 지금 보는 범위(2026-12-04): 항목이면 그 항목, 대분류(폴더 · 묶음)면 그 아래 항목 모두 - 대분류를 고르면 수정 칸이 비어 아래 항목을 하나씩 눌러야 했다 */
+  function scopeOf(){
+    var t = askTarget(), files = [], names = [];
+    if (t) { if (t.file) files.push(t.file); names.push(t.name); }
+    if (!SC && cur && cur.kids && cur.kids.length) cur.kids.forEach(function(k){ var kf = bookFile(k) || k.file; if (kf && files.indexOf(kf) < 0) files.push(kf); names.push(k.label); });
+    return files.length || names.length ? { files: files, names: names } : null;
+  }
+  function itemOf(j){ var sc = scopeOf(); if (!sc) return false; var f = jobFile(j); return f ? sc.files.indexOf(f) >= 0 : sc.names.indexOf(j.name) >= 0; }
   function rqList(){
     if (!$('rqList')) return;
     var t = askTarget(), shown = {}; edits.forEach(function(j){ shown[j.id] = 1; });
     var L = rqAll.filter(function(j){ return j.kind === 'guide-edit' && !shown[j.id]; });
-    if (rqF === 'item') L = L.filter(function(j){ return t && j.name === t.name; });
+    if (rqF === 'item') L = L.filter(function(j){ return itemOf(j, t); });
     L.sort(function(a, b){ return String(a.createdAt || a.updatedAt || '').localeCompare(String(b.createdAt || b.updatedAt || '')); });   // 대화처럼 오래된 것이 위
-    $('rqCnt').textContent = (rqF === 'item' ? '이 항목 ' : '문서 전체 ') + (L.length + (rqF === 'item' ? edits.filter(function(j){ return t && j.name === t.name; }).length : edits.length)) + '건';
+    $('rqCnt').textContent = (rqF === 'item' ? '이 항목 ' : '문서 전체 ') + (L.length + edits.concat(jobs).filter(function(j){ return rqF !== 'item' || itemOf(j, t); }).length) + '건';
     var body = $('rqBody'), atEnd = body.scrollHeight - body.scrollTop - body.clientHeight < 40;
     $('rqList').innerHTML = L.length ? L.slice(-40).map(function(j){
       var st = j.status === '확인' ? '완료' : j.status;
-      return '<li class="turn"><div class="you">' + (rqF === 'all' && j.name ? '<span class="tg">' + esc(j.name) + '</span>' : '') + reqText(j.text) + '</div>' +
+      return '<li class="turn"><div class="you">' + (rqF === 'all' && j.name ? '<span class="tg">' + esc(jobName(j)) + '</span>' : '') + reqShow(j.text) + '</div>' +
         '<div class="meta">' + esc([j.by, when(j.createdAt || j.updatedAt).slice(5), j.id, st].filter(Boolean).join(' · ')) + '</div>' +
         (j.note ? '<div class="ai">' + aiHtml(j.note) + '</div>' : '<div class="ai wait">' + esc(st === '완료' ? '(답 없음)' : st) + '</div>') + '</li>';
-    }).join('') : ($('fixes').innerHTML ? '' : '<li class="rq-empty" style="border:0;padding:0">' + (rqF === 'item' ? '이 항목에 지난 수정 요청이 없습니다. 아래에 고칠 내용을 적어 보내면 Claude가 고치고 여기에 답이 나옵니다.' : '이 문서에 지난 수정 요청이 없습니다.') + '</li>');
+    }).join('') : ($('fixes').querySelector('.fixw:not([hidden])') ? '' : '<li class="rq-empty" style="border:0;padding:0">' + (rqF === 'item' ? '이 항목에 지난 수정 요청이 없습니다. 아래에 고칠 내용을 적어 보내면 Claude가 고치고 여기에 답이 나옵니다.' : '이 문서에 지난 수정 요청이 없습니다.') + '</li>');
     /* 처음 열 때 · 이미 맨 아래를 보고 있었으면 맨 아래(최신 · 입력창 쪽)로 */
     if (atEnd || !rqList.done) { body.scrollTop = body.scrollHeight; rqList.done = 1; }
   }
@@ -2675,9 +2728,20 @@ html.embed,html.embed body{overflow:hidden}
   /* 작업 답변(2026-12-03): Workbench와 같은 서식(mdview.js) - 줄 · 글머리표 · 표 · 질문(Q1 + 고를 값). 보류면 질문 카드로(요약 → 답해 주실 것 → 나머지 접음) */
   /* 요청 글(2026-12-03): 줄바꿈은 그대로, 긴 주소는 「Figma 링크」 · 「링크」로 줄여 보인다(주소가 몇 줄씩 차지해 읽기 어려웠다) */
   function reqText(t){ return esc(String(t || '').trim()).replace(/https?:\/\/[^\s<]+/g, function(u){ return '<a href="' + u + '" target="_blank" rel="noopener">' + (/figma\.com/.test(u) ? 'Figma 링크' : '링크') + '</a>'; }).replace(/\n{2,}/g, '\n').replace(/\n/g, '<br>'); }
+  /* 다른 문서에서 넘어온 반영 요청(2026-12-04): 글은 「[화면 정의서 반영] 「문서」 화면 정의서 수정(그 문서의 요청 · 답 전체)에 맞게 고쳐 주세요. 이 문서에서 고칠 것」이라
+     그 문서의 답이 이 문서 칸에 섞여 보였다 → 「화면 정의서에서 넘어온 반영」 표시와 이 문서에서 고칠 것만 보인다(Claude에게 가는 글은 그대로) */
+  function reqSplit(t){
+    t = String(t || '');
+    var m = /^\[([^\]\n]{1,20}) 반영\]\s*/.exec(t); if (!m) return { from: '', body: t };
+    var k = t.lastIndexOf(')에 맞게 고쳐 주세요.');
+    return { from: m[1], body: k >= 0 ? t.slice(k + ')에 맞게 고쳐 주세요.'.length).trim() : t.slice(m[0].length) };
+  }
+  function reqShow(t){ var r = reqSplit(t); return (r.from ? '<span class="jfrom">' + esc(r.from) + '에서 넘어온 반영</span> ' : '') + reqText(r.body); }
+  /* 작업의 항목 이름: 이름이 파일 경로(「../language-set/db/material-setup.md」)면 목차 이름으로 */
+  function jobName(j){ var n = String(j.name || ''); return /\.(md|csv)$/i.test(n) || /\//.test(n) ? (fileTitle(jobFile(j)) || n) : n; }
   function reqHtml(j){
-    var t = reqText(j.text), long = String(j.text || '').length > 220 || String(j.text || '').split('\n').length > 4;
-    return '<div class="jreq"><b class="jnote-h">요청' + (j.name ? ' · ' + esc(j.name) : '') + '</b><div class="chg">' + t + '</div>' + (long ? '<button type="button" class="chg-more">더 보기</button>' : '') + '</div>';
+    var b = reqSplit(j.text).body, t = reqShow(j.text), long = b.length > 220 || b.split('\n').length > 4;
+    return '<div class="jreq"><b class="jnote-h">요청' + (j.name ? ' · ' + esc(jobName(j)) : '') + '</b><div class="chg">' + t + '</div>' + (long ? '<button type="button" class="chg-more">더 보기</button>' : '') + '</div>';
   }
   /* 연관 항목 찾기의 「바뀐 내용」(앞 수정의 답 전체): 머리(「항목」)만 보이고 내용은 서식대로 접어 둔다 */
   function changeHtml(j){
@@ -2745,7 +2809,7 @@ html.embed,html.embed body{overflow:hidden}
   });
   function aiHtml(t){ if (window.WBMD) return noteMd(t); try { return marked.parse(String(t).replace(/</g, '&lt;').replace(/~/g, '\\~'), { breaks: true }); } catch(x){ return esc(t).replace(/\n/g, '<br>'); } }
   /* 할 일 수(진행 중 · 결과 확인 대기)를 [문서 수정]에 표시 */
-  function rqBadge(){ var n = edits.length + jobs.length, nb = $('editNb'); if (!nb) return; nb.textContent = n; nb.hidden = !n; nb.title = n ? '진행 중이거나 확인할 수정 ' + n + '건' : ''; }
+  function rqBadge(){ var n = edits.length + jobs.length, nb = $('editNb'); if (!nb) return; nb.textContent = n; nb.hidden = !n; nb.title = n ? '진행 중이거나 확인할 수정 ' + n + '건 - 눌러서 그 항목으로 가기' : ''; }
   ['revBox'].forEach(function(pid){
     $('revBtn').onclick = function(){ var on = $(pid).hidden; panel(pid, on); if (on) $(pid).scrollIntoView({ block: 'nearest', behavior: WB.sb() }); };
     $(pid).addEventListener('toggle', function(){ if (!this.open && !this.hidden) panel(pid, false); });

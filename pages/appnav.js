@@ -301,7 +301,7 @@
       if (v[0]) bellData.n = v[0]; if (v[1]) bellData.a = v[1]; bellDraw(); bellBusy = false;
       /* 하루 처음: 읽지 않은 알림이 있으면 한 번 */
       var today = new Date().toISOString().slice(0, 10);
-      if (bellData.n.unread && window.WB && WB.alert && WB.store && WB.store('wb.bell.day') !== today) {
+      if (bellData.n.unread && window.WB && WB.alert && WB.store && WB.store('wb.bell.day') !== today && !inFrame()) {   // 안에 띄운 화면(숨은 탭)에서 띄우고 「봤음」으로 적지 않게(2026-12-04)
         WB.store('wb.bell.day', today);
         var nw = bellData.n.items.filter(function(x){ return !x.read; }).slice(0, 5);
         WB.alert('읽지 않은 알림 ' + bellData.n.unread + '건\n' + nw.map(function(x){ return '- ' + x.title; }).join('\n') + '\n위쪽 메뉴의 종 아이콘(알림)에서 볼 수 있습니다.');
@@ -448,8 +448,12 @@
      차례마다(id) 한 번 알럿 → [지금 시작]이면 띄움, [기다림](Esc)이면 그 요청을 「보류」로 빼고 감시는 다음 요청을 받는다(감시는 10분 답이 없으면 기다림으로 봄).
      뺀 것이 있는 창이 초기화되면 「다시 요청할 수 있습니다」를 한 번. 본 것은 이 브라우저에 적어 다른 탭 · 다시 열기에도 다시 안 띄움 ── */
   var holdBusy = false;
+  /* 안에 띄운 화면(2026-12-04): UX 문서는 탭마다 UX_Guide.html을 iframe으로 띄워 둔다. iframe마다 경고를 띄우면 숨은 탭(작업규칙)이 먼저 띄우고 「봤음」으로 적어
+     보고 있는 탭에는 안 떴다 → 바깥 화면에도 이 경고가 있으면 iframe은 띄우지 않는다 */
+  window.__wbHold = true;
+  function inFrame(){ try { return window.top !== window && !!window.top.__wbHold; } catch (x) { return false; } }
   function holdCheck(){
-    if (holdBusy || document.hidden || !window.WB || !WB.confirm) return;
+    if (holdBusy || document.hidden || !window.WB || !WB.confirm || inFrame()) return;
     fetch('/api/agent/hold', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       var h = d && d.hold; if (!h || !h.id) return;
       if (h.phase === 'hold' && WB.store('wb.hold.seen') !== h.id) {
