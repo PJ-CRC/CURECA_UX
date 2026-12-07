@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Material Setup 프로토타입 (Group Lots · Prepare Carrier · Load Materials · Empty Waste Bin · View Trolley Info)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
 <style>
 /* 합친 프로토타입(2026-12-01 J1079): Page 11(기준) + Page 15 · 14 · 13 · 12. 화면 = Figma 디자인 프레임 1920×1080. 창 폭에 맞춰 통째로 줄인다 */
 html,body{margin:0;background:#2b2f36}
@@ -37,6 +38,15 @@ body{font-family:Pretendard,-apple-system,"Segoe UI",sans-serif;-webkit-font-smo
 .guide{position:absolute;left:1249px;top:295px;width:619px;height:589px;background:#fff;border-radius:12px;overflow:hidden}
 .guide[hidden]{display:none}
 .guide img{position:absolute;left:22px;top:0;width:575px;height:589px;clip-path:inset(8px round 12px)}
+/* RGE-02 (3-3) PK/IC remaining 툴팁 (화면 정의서 2026-12-03, Figma Tool Tip/Default 365:267116 - J1120). 그림에 C7 툴팁이 그려져 있어 그 자리(B7 · C7 원)를 덮어 다시 그리고, 툴팁은 고른 칸 위에 HTML로 */
+.pk{position:absolute;inset:0;pointer-events:none}
+.pk .patch{position:absolute;background:#f8f8f8}
+.pk .slot{position:absolute;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-family:Inter,Pretendard,sans-serif;font-size:11.8px;line-height:1}
+.pk .slot.em{background:#dee2e7;color:#c5ccd5;font-weight:500}
+.pk .slot.pk{background:#438ffb;color:#fff;font-weight:700}
+.pk .tip{position:absolute;box-sizing:border-box;background:#3a3f49;border-radius:4px;color:#fff;font-family:Inter,Pretendard,sans-serif;font-weight:400;font-size:12px;text-align:center;white-space:nowrap}
+.pk .tip svg{position:absolute;left:50%;transform:translateX(-50%);display:block}
+.pk .hot{pointer-events:auto}
 /* 토스트 (Page 11, Figma Toast 340:47284) */
 #toast{position:absolute;left:960px;top:943px;transform:translateX(-50%);height:57px;box-sizing:border-box;padding:0 36px 0 24px;display:none;align-items:center;gap:16px;background:rgba(0,0,0,.7);border-radius:12px;box-shadow:0 15px 20px rgba(0,0,0,.2);color:#fff;font-size:18px;font-weight:700;line-height:25px;white-space:nowrap;z-index:20}
 #toast.on{display:flex}
@@ -196,6 +206,7 @@ var MSG = {
   MS_Confirm_019: ['Proceed without saving unapplied module settings?', 'There are modules that have not been applied.', 'Proceed'],
   MS_Confirm_020: ['Reset all film counts?', 'This will set both remaining and total film counts to 0.', 'Reset'],
   MS_Confirm_023: ['Do you want to remove the 2 selected slots?', '', 'Remove'],
+  MS_Confirm_028: ['Do you want to remove all loaded consumables or reagents?', '', 'Remove'],
   MS_Confirm_026: ['Reassign this tray to the selected trolley?', 'The quantities counted for the previous trolley will move to the selected trolley.', 1],
   MS_Confirm_027: ['Load a consumable or reagent not required for the selected trolley?', 'This consumable or reagent is not on the required list.', 1]
 };
@@ -340,6 +351,7 @@ function go(id, opt){
     S13.pop = opt.pop || ''; if (id !== '340:190271') S13.picked = false;
     page.innerHTML = h; page.dataset.scr = id;
     lnbHot(page, id);
+    if (id === '340:237591') { PK.on = true; PK.sel = 'C7'; pkTip(); }
     if (g === 'p11') { runScripts(page); if (SCR[id]) SCR[id].render(page, opt.arg); }
     var m = {}; try { m = JSON.parse((page.querySelector('script.meta') || {}).textContent || '{}'); } catch (e) {}
     var img = page.querySelector('img.base'); document.getElementById('scrName').textContent = (img && img.alt) ? img.alt : id;
@@ -422,7 +434,29 @@ function leave(to, opt){
 /* ===== Page 15 ===== */
 /* 토스트(MS_Toast_017): 메인 화면 그림에 이미 그려져 있어, 스캔하면 잠깐 숨겼다가 다시 보이게 한다 */
 function opened(){ var img = page.querySelector('img.base'); if (!img) return; img.style.transition = 'none'; img.style.opacity = '.6'; setTimeout(function(){ img.style.transition = 'opacity .25s'; img.style.opacity = '1'; }, 150); }
-function showGuide(g){ var el = document.getElementById('guide'); if (!el) return; el.hidden = false; el.querySelector('img').src = 'img/guide-' + g + '.png'; el.querySelector('img').alt = g + ' handling guide'; }
+function showGuide(g){ var el = document.getElementById('guide'); if (!el) return; el.hidden = false; el.querySelector('img').src = 'img/guide-' + g + '.png'; el.querySelector('img').alt = g + ' handling guide'; PK.on = g === 'pkic'; pkTip(); }
+/* RGE-02 (3-3) PK/IC remaining 툴팁: PK/IC Tube를 고르면 Usable 시약 중 slot 오름차순 첫 칸(C7)에, 다른 Usable 칸을 누르면 그 칸으로 옮김(같은 칸은 그대로). 값은 Figma 글 그대로(칸별 값 정의 없음) */
+var PK = { on: true, sel: 'C7', usable: { C7: 'pk', C8: 'pk', F6: 'ic', F7: 'ic', F8: 'ic' }, text: '100 rxns',
+  /* 그림 두 벌의 칸 위치(그림에서 잰 값): 처음 화면 그림(340-237591.png, 화면 좌표) · guide-pkic.png(.guide 안 좌표) */
+  geo: { base: { x1: 1307.5, dx: 71.5, yA: 448, dy: 48, d: 42, tw: 68, th: 29, fs: 12, gap: 25 },
+         guide: { x1: 89, dx: 63, yA: 151.3, dy: 47.35, d: 40, tw: 66, th: 27, fs: 11.5, gap: 24 } } };
+var PK_ARROW = '<svg width="17" height="8" viewBox="0 0 17 8" fill="none"><path d="M8.84049 7.61299L13.8394 1.16102C14.4094 0.425353 15.2537 0 16.1441 0L0.00047493 0C0.890814 0 1.73516 0.425353 2.30514 1.16102L7.30405 7.61299C7.70384 8.129 8.44069 8.129 8.84049 7.61299Z" fill="#3A3F49"/></svg>';
+function pkTip(){
+  var old = page.querySelectorAll('.pk'); Array.prototype.forEach.call(old, function(x){ x.remove(); });
+  if (CUR !== '340:237591') return;
+  var gd = document.getElementById('guide'); var inGuide = gd && !gd.hidden;
+  if (inGuide && !PK.on) return;
+  var G = PK.geo[inGuide ? 'guide' : 'base'], host = inGuide ? gd : page;
+  function c(k){ return { x: G.x1 + (+k.slice(1) - 1) * G.dx, y: G.yA + ('ABCDEF'.indexOf(k[0])) * G.dy }; }
+  var h = '', b7 = c('B7'), c7 = c('C7'), r = G.d / 2;
+  h += '<div class="patch" style="left:' + (b7.x - r - 15) + 'px;top:' + (b7.y - r - 5) + 'px;width:' + (G.d + 30) + 'px;height:' + (c7.y - b7.y + G.d + 10) + 'px"></div>';
+  h += '<div class="slot em" style="left:' + (b7.x - r) + 'px;top:' + (b7.y - r) + 'px;width:' + G.d + 'px;height:' + G.d + 'px">B7</div>';
+  h += '<div class="slot pk" style="left:' + (c7.x - r) + 'px;top:' + (c7.y - r) + 'px;width:' + G.d + 'px;height:' + G.d + 'px">C7</div>';
+  Object.keys(PK.usable).forEach(function(k){ var p = c(k); h += '<button class="hot" style="left:' + (p.x - r) + 'px;top:' + (p.y - r) + 'px;width:' + G.d + 'px;height:' + G.d + 'px" data-act="pktip:' + k + '" title="' + k + '" aria-label="' + k + '"></button>'; });
+  var s = c(PK.sel), top = s.y - r - G.gap;
+  h += '<div class="tip" style="left:' + (s.x - G.tw / 2) + 'px;top:' + top + 'px;width:' + G.tw + 'px;height:' + G.th + 'px;line-height:' + G.th + 'px;font-size:' + G.fs + 'px">' + PK.text + '<span style="position:absolute;left:0;right:0;top:' + (G.th - 3) + 'px;height:8px">' + PK_ARROW + '</span></div>';
+  var el = document.createElement('div'); el.className = 'pk'; el.innerHTML = h; host.appendChild(el);
+}
 var GUIDE_OF = {'340:237883':'pkic','340:238015':'std','340:238141':'dwp','340:238157':'tip','340:238174':'tub'};
 /* Page 13: ref로 열면 그 흐름(Select Trolley 다음 화면이 달라짐) · Remove 팝업(LI-TSS-CMP-01)을 연 상태로 */
 var FLOWOF = {'340:197382':'lpr','340:194267':'lpr','340:194405':'lpr','340:197262':'lpr','340:194170':'lpr'};
@@ -437,7 +471,8 @@ function act(a, auto){
   if (a.indexOf('go:') === 0) return go(a.slice(3), { replace: !!auto });
   if (a.indexOf('swap:') === 0) return go(a.slice(5), { replace: true });   // 같은 화면의 다른 상태 · 같은 팝업 안 페이지 - 뒤로 쌓지 않음
   if (a.indexOf('flash:') === 0) { var fp = a.slice(6).split('>'); return go(fp[0]).then(function(){ timer = setTimeout(function(){ go(fp[1], { replace: true }); }, 350); }); }   // Page 12
-  if (a.indexOf('guide:') === 0) return showGuide(a.slice(6));   // Page 15 RGE-02 Tray slot → 3번 handling guide
+  if (a.indexOf('guide:') === 0) { if (a === 'guide:pkic' && !PK.on) PK.sel = 'C7'; return showGuide(a.slice(6)); }   // PK/IC Tube를 새로 고르면 툴팁은 디폴트 칸(C7)
+  if (a.indexOf('pktip:') === 0) { PK.sel = a.slice(6); return pkTip(); }   // (3-3) 다른 Usable 칸 → 툴팁 옮김   // Page 15 RGE-02 Tray slot → 3번 handling guide
   if (a.indexOf('pop:') === 0) { S13.pop = a.slice(4); return paint(); }   // Page 13 Remove 팝업 열기 · Select All · 고르기 · Close
   if (a.indexOf('menu:') === 0) { var f = a.slice(5); if (f === 'lmm') return go('340:194632'); S13.flow = f; return go('340:190271'); }   // Page 13 카드
   if (a === 'back') { if (g === 'p13' && S13.pop) { S13.pop = ''; return paint(); } var b = STACK.pop() || BASE[CUR]; return b ? go(b, { back: true }) : null; }
@@ -449,6 +484,7 @@ function act(a, auto){
   /* Page 14 */
   if (a === 'done') return go('340:215850', { reset: true });   // [Done](문 닫기) · [X] → DXI 메인
   if (a === 'rmq') return showMsg('MS_Confirm_023', function(){ showMsg('MS_Alert_033'); });   // Remove 프레임이 없는 storage: 컨펌(Remove) → 완료 안내
+  if (a === 'rmall') return showMsg('MS_Confirm_028', function(){ showMsg('MS_Alert_033'); });   // MB Tube(DXI-03) · Tip/PCR Plate(DXI-05) Storage: 위치를 고르지 않고 모두 제거 (POL-MAT-004 규칙 9, DS-0043)
   if (a === 'reset') return showMsg('MS_Confirm_020');
   if (a === 'index') return showMsg('MS_Confirm_018');   // 다른 모듈 인덱스(Plate Sealing (2) 등) - 그 인덱스 화면 그림은 없음
   /* Page 13 */
