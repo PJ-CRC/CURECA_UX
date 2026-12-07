@@ -139,7 +139,7 @@ figma:
 
 **3  [Export] 버튼**
 - 리스트에 노출된 <span style="color:red">전체 목록을 .csv 파일로</span> 저장
-- 버튼 선택 시, <span style="color:red">경로 저장 · USB 저장을 고르는 Popup</span> 노출 : <span style="color:red">COMM-5-m(2/4)</span>
+- 버튼 선택 시, <span style="color:red">경로 저장 · USB 저장을 고르는 Popup</span> 노출 : COMM-5-m(2/4)
 - <span style="color:red">기본 경로 : System Setting의 Export / Import Location</span>
 - 정책 참고 : POL-COM-006, POL-SYS-004
 
