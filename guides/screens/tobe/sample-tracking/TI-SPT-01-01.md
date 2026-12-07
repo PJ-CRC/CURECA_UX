@@ -14,7 +14,7 @@ policies: [POL-SMP-001 · DS-0045, POL-SMP-002, POL-SMP-008, POL-LOD-003]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5315-6330
 ---
 # TI-SPT-01-01 Details
 
