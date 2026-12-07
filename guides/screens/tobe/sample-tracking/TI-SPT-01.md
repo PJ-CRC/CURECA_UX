@@ -14,7 +14,7 @@ policies: [POL-SMP-001, POL-SMP-002, POL-SMP-005, POL-SMP-008, POL-SYS-001, POL-
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5315-6329
 ---
 # TI-SPT-01 Samples
 
