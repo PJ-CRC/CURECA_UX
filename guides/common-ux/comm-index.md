@@ -234,6 +234,11 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 선택일로부터 최대 1년까지 선택 가능
   - 오늘 이후 날짜는 선택 불가
   - 날짜를 고르기 전에는 Done 비활성
+- **동작**
+  - 날짜 입력 필드를 선택하면 필드 아래에 노출
+  - 하루 또는 기간(시작일 ~ 종료일)을 선택하고 선택한 값은 하단에 표시
+  - Done을 선택하면 입력 필드에 값이 반영되고 아이콘이 완료 상태로 바뀜
+  - Done 없이 입력 필드를 다시 선택하면 닫히고 직전 적용 값 유지 (적용 값이 없으면 Default)
 - **컴포넌트** (MD에만)
   - Calendar/Picker (Group/Input · Selection), 속성 Type=Date. 안의 날짜는 Calendar/Day, 연 · 월 고르기는 Calendar/Years&Month Dropdown
   - 캘린더를 여는 입력 필드는 Date · Period Dropdown(5-h)을 씀
@@ -244,6 +249,10 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 월을 선택하는 캘린더로 시작·종료 두 해를 나란히 보여 줌
 - **조건**
   - 이번 달을 선택하면 어제까지의 합계를 보여 줌
+- **동작**
+  - 월 입력 필드를 선택하면 필드 아래에 노출
+  - 시작 월 ~ 종료 월을 선택
+  - Done 등 완료 동작은 Date Calendar와 같음
 - **컴포넌트** (MD에만)
   - Calendar/Picker (Group/Input · Selection), 속성 Type=Month. 안의 월은 Calendar/Month
 
@@ -328,6 +337,12 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **조건**
   - Default: 모든 칩이 선택되지 않은 상태(전체 콘텐츠 노출)
   - 텍스트 뒤 아이콘은 항목의 상태(필요할 때만 노출), 숫자는 건수
+- **동작**
+  - 칩을 선택하면 해당 칩의 콘텐츠만 표시
+  - 선택한 칩을 다시 선택하면 선택 해제, 전체 콘텐츠 표시
+  - 여러 칩을 동시에 선택할 수 있으며 선택한 칩의 콘텐츠를 모두 표시
+- **크기**
+  - L 40px · S 32px (높이, 예시는 L 기준)
 - **컴포넌트** (MD에만)
   - Chip/Filter (Group/Button · Chip), 속성 Size(L / S) · Show Icon
 - **가르는 법** (MD에만)
@@ -342,6 +357,11 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **조건**
   - Default: 첫 번째 칩이 선택된 상태
   - 한 번에 하나만 선택되며, 다시 선택해도 해제되지 않음
+- **동작**
+  - 칩을 선택하면 해당 카드가 목록 맨 위에 오도록 이동
+  - 화면을 스크롤하면 맨 위에 있는 카드의 칩이 선택됨
+- **크기**
+  - L 40px · S 32px (높이, 예시는 L 기준)
 - **컴포넌트** (MD에만)
   - Chip/Anchor (Group/Button · Chip), 속성 Size(L / S)
 - **가르는 법** (MD에만)
@@ -400,6 +420,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 목록은 5개 높이까지 노출, 넘칠 경우 스크롤
   - 선택한 값이 필드보다 길 경우 말줄임(…) 표시
   - 라벨은 필드 왼쪽(Default), 필요 시 SB마다 필드 위
+- **크기**
+  - L 48px · M 38px (높이, 예시는 L 기준)
 - **컴포넌트** (MD에만)
   - Dropdown (Group/Input · Selection), 속성 Type=Basic · Size(L / M) · Label Position(Top / Left)
 - **가르는 법** (MD에만)
@@ -414,6 +436,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Default: All
   - 선택한 옵션이 필드 너비를 넘을 경우 … 표시, 마우스 오버 시 선택한 옵션 전체를 툴팁으로 표시
   - 열고 닫는 방식·상태는 Basic Dropdown과 같음
+- **크기**
+  - L 48px · M 38px (높이, 예시는 L 기준)
 - **컴포넌트** (MD에만)
   - Dropdown (Group/Input · Selection), 속성 Type=Basic. 목록 항목에 Checkbox(Type=Mark Checkbox)가 붙음
 - **가르는 법** (MD에만)
@@ -426,6 +450,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **조건**
   - Date는 하루, Period는 시작일 ~ 종료일
   - 상태는 Basic Dropdown과 같음
+- **크기**
+  - L 48px · M 38px (높이, 예시는 L 기준)
 - **컴포넌트** (MD에만)
   - Dropdown (Group/Input · Selection), 속성 Type=Date / Period
 
@@ -435,6 +461,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 두 필드를 하나의 라벨로 묶어, 앞 필드 선택에 따라 뒤 필드 값을 선택하는 드롭다운
 - **조건**
   - 각 필드의 동작·상태는 Basic·Date Dropdown과 같음
+- **크기**
+  - L 48px · M 38px (높이, 예시는 L 기준)
 - **컴포넌트** (MD에만)
   - Combine Dropdown (Group/Input · Selection), 속성 Type(Basic+Date / Basic+Basic)
 
@@ -465,6 +493,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 
 - **정의**
   - 텍스트로 정보의 상태를 표현 (축약어 사용 가능)
+- **참고**
+  - 상태값별 표기 글자는 4장 데이터 표기 규칙(색상은 UI 정의 참고)
 - **컴포넌트** (MD에만)
   - 상태값 묶음 컴포넌트 (Group/Status · Badge): Status/CURECA · Status/Module · Status/Device · Status/Sample · Status/Plate · Status/Batch · Status/Waste Bin · Status/Inventory · Status/Connection · Status/Door · Status/Lock · Status/Docking · Status/Event Level. 속성 Status(상태 이름)
   - Status Base (Group/Status · Badge), 속성 Color(Red / Orange / Green / Blue / Gray / Navy). 묶음 컴포넌트가 없는 상태값에만 씀
@@ -503,6 +533,9 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 필요 시 BG Dim 처리
   - 필요 시 Spinner 하단에 안내 문구 노출
   - 로딩 중 해당 영역 값은 '-' 표시, 관련 버튼 비활성
+- **동작**
+  - 데이터 처리 완료까지 원형 회전 애니메이션
+  - 처리 완료 시 Dim과 함께 사라짐
 - **컴포넌트** (MD에만)
   - Basic (Loading) (Group/Imported), 속성 Type(Circular Indicator / Linear Indicator / Pull to Refresh)
 - **가르는 법** (MD에만)
@@ -549,6 +582,14 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 버튼 영역은 스크롤과 무관하게 항상 노출
   - 목록이 팝업 높이를 넘을 경우 스크롤 노출
   - 버튼이 3개 이상일 경우 닫기는 X 버튼으로
+- **동작**
+  - 팝업 위에 새 팝업 노출 시 먼저 열린 팝업은 아래에 유지, 그 위에 Dim 한 겹 추가 후 새 팝업 노출 (두 번째 Dim은 먼저 열린 팝업 영역에만 적용, Dim 농도는 UI 정의 참고)
+- **Case**
+  - Case 1 단순 정보 전달: 팝업 내 콘텐츠가 단순 정보 전달일 경우, 우측 상단 X 버튼과 하단 닫기 버튼을 함께 구성
+  - Case 2 입력·선택 후 저장: 팝업 내에서 정보 수정·선택 등 액션이 필요한 경우, 하단에 취소(닫기) 버튼과 저장(완료) 버튼을 함께 구성
+  - Case 3 저장 불필요: 팝업 내에서 정보 수정·선택 후 화면이 전환되거나 별도 저장이 필요 없는 경우, 하단 버튼 없이 우측 상단 X 버튼만 제공
+- **참고**
+  - Case 3 예: 파일 저장·불러오기 위치 선택 팝업
 - **컴포넌트** (MD에만)
   - 팝업 틀: PC 컴포넌트 없음, 프레임으로 직접 그림(`flow/3-design.md` 4-4의 6 "Popup")
   - 닫기 X: Interface/Close
@@ -652,6 +693,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 화면 내 콘텐츠가 특이 케이스 없이 단순 나열되는 가장 기본적인 스크롤 방식.
 - **동작**
   - 스크롤 시 최상단의 타이틀(Title) 영역은 화면 상단에 상시 고정되며, 하위 콘텐츠 영역만 타이틀 레이어 아래로 스크롤됨
+- **참고**
+  - 테이블 관련 스크롤 정책은 COMM-5-g 참고
 - **컴포넌트** (MD에만)
   - 컴포넌트 없음 (영역을 고정하는 방식)
 
@@ -753,6 +796,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 최소 2개 탭으로 구성, Default 첫 번째 탭 선택, 하나만 선택
   - 탭이 영역 폭을 넘을 경우 좌우 스크롤, 가려지는 오른쪽 끝은 Fade out 처리
   - 같은 데이터의 보기 방식 전환은 Type 3·4 Container Tab 사용
+- **크기**
+  - M 45px · S 36px (높이, 예시는 M 기준)
 - **컴포넌트** (MD에만)
   - Tab/Underline (Group/List · Card · Accordion · Table · Tab), 속성 Size(M / S)
 
@@ -764,6 +809,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 필요 시 탭 오른쪽에 항목 건수 표시(0은 미노출, 1~99 노출)
   - 필요 시 탭 오른쪽에 화살표 표시
   - 탭은 세로로 나열, Default 첫 번째 탭 선택, 하나만 선택
+- **크기**
+  - M 54px · S 48px (높이, 예시는 M 기준)
 - **컴포넌트** (MD에만)
   - Tab/Outline (Group/List · Card · Accordion · Table · Tab), 속성 Count · Arrow · Size(M / S)
 
@@ -773,6 +820,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 칸으로 나뉜 상자 안에서 같은 화면의 보기 방식·영역을 전환하는 탭
 - **조건**
   - Default 첫 번째 칸 선택, 하나만 선택
+- **크기**
+  - M 48px · S 36px (높이, 예시는 M 기준)
 - **컴포넌트** (MD에만)
   - Tab/Outline Container Item (Group/List · Card · Accordion · Table · Tab), 속성 Size(M / S)
 
@@ -783,6 +832,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **조건**
   - 필요 시 텍스트 앞에 아이콘 표시
   - Default 첫 번째 칸 선택, 하나만 선택
+- **크기**
+  - M 44px · S 36px (높이, 예시는 M 기준)
 - **컴포넌트** (MD에만)
   - Tab/Filled Container (Group/List · Card · Accordion · Table · Tab), 속성 Count(2 ~ 10) · Size(M / S)
 
