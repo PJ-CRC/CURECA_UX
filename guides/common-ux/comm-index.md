@@ -221,7 +221,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **조건**
   - X 버튼은 마우스 커서 이동 시 페이드인 노출, 움직임이 없을 경우 페이드아웃 미노출
 - **컴포넌트** (MD에만)
-  - Floating Button (Group/Button · Chip), 속성 Type=Expand
+  - Floating Button (Group/Button · Chip), 속성 Type=Expand. 전체 화면에서 원래 상태로 돌아오는 X 버튼은 Type=Close
 
 ### COMM-5-d Calendar
 
@@ -520,7 +520,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **가르는 법** (MD에만)
   - 아래 컴포넌트는 장비 상태 점에만 씀(Status 값이 장비 상태). STAT처럼 장비 상태가 아닌 점은 Common UX에 컴포넌트가 없는 요소로 봄(`flow/3-design.md` 결정표 3-1 「Common UX에 컴포넌트가 없을 때」, 케이스 3은 기존 화면의 점을 색 그대로 따옴 — `flow/3-design-case3.md` 결정표 3-1 ②). 장비 상태 값 하나를 골라 대신 쓰지 않음
 - **컴포넌트** (MD에만)
-  - Frame/Instrument_Status Circle Icon (Group/Imported), 속성 Status(Idle / Preparing / Running / Pause / Completing / Error / Initializing / Stopping / Testing / Disconnected / Connected)
+  - Frame/Instrument_Status Circle Icon (Group/Status · Badge), 속성 Status(Idle / Preparing / Running / Pause / Completing / Error / Initializing / Stopping / Testing / Disconnected / Connected)
 
 ### COMM-5-k Loading
 
@@ -537,7 +537,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 데이터 처리 완료까지 원형 회전 애니메이션
   - 처리 완료 시 Dim과 함께 사라짐
 - **컴포넌트** (MD에만)
-  - Basic (Loading) (Group/Imported), 속성 Type(Circular Indicator / Linear Indicator / Pull to Refresh)
+  - Basic (Loading) (Group/Feedback · Progress), 속성 Type(Circular Indicator / Linear Indicator / Pull to Refresh)
 - **가르는 법** (MD에만)
   - Spinner ↔ Progress Popup(5-m Type 4): 화면 데이터를 불러오는 동안 그 영역 · 버튼만 기다리게 하면 Spinner, 시스템이 처리하는 동안(초기화 · 중단 등) 모든 메뉴 진입 · 동작을 막으면 Progress Popup
 
