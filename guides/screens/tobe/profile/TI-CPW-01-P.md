@@ -14,7 +14,7 @@ policies: [POL-ACC-009, POL-ACC-002, POL-EVT-003, POL-COM-004 · DS-0046]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5320-2
 ---
 # TI-CPW-01-P Profile (General)
 
