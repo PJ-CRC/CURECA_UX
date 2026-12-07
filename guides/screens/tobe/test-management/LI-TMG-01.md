@@ -260,45 +260,45 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Sample ID | 화면 1-1 · 화면 2 | |
-| Product | 화면 1-2 · 화면 2 | |
-| Sample Type | 화면 1-3 · 화면 2 | |
-| All | 화면 1-2 · 1-3 · 1-5 | |
-| Date | 화면 1-4 | |
-| Order Date | 화면 1-4 · 화면 2 · 디스크립션 1-4 | |
-| Canceled Date | 화면 2 · 디스크립션 1-4 | |
-| Start Date | 디스크립션 1-4 | |
-| End Date | 디스크립션 1-4 | |
-| Status | 화면 1-5 · 화면 2 · 케이스 Case 2-1 | |
-| Ordered | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 · 2-1 | |
-| Ready | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 · 2-1 | |
-| Running | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 · 2-1 | |
-| Completed | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-3 · 2-1 | |
-| Failed | 화면 2 · 디스크립션 1-5 · 케이스 Case 2-1 | |
-| Not Tested | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-1 · 2-1 | |
-| Canceled Only | 화면 1-6 | |
-| STAT Only | 화면 1-7 | |
-| Reset | 화면 1 | |
-| Search | 화면 1 | |
-| Items | 화면 2 | |
-| Total Samples | 화면 3 | |
-| STAT | 화면 3 · 화면 2 | |
-| Total Products | 화면 3 | |
-| Refresh | 화면 4 | |
-| Import | 화면 4 | |
-| Export | 화면 4 | |
-| Start Date/Time | 화면 2 | |
-| End Date/Time | 화면 2 | |
-| Canceled | 화면 2 | |
-| No results found. | 디스크립션 2 | |
+| Sample ID | 화면 1-1 · 화면 2 | LID-RUN-019 |
+| Product | 화면 1-2 · 화면 2 | LID-RUN-023 |
+| Sample Type | 화면 1-3 · 화면 2 | LID-STN-023 |
+| All | 화면 1-2 · 1-3 · 1-5 | LID-EVT-003 |
+| Date | 화면 1-4 | LID-TMG-002 |
+| Order Date | 화면 1-4 · 화면 2 · 디스크립션 1-4 | LID-RUN-020 |
+| Canceled Date | 화면 2 · 디스크립션 1-4 | LID-TMG-003 |
+| Start Date | 디스크립션 1-4 | LID-SPT-037 |
+| End Date | 디스크립션 1-4 | LID-SPT-038 |
+| Status | 화면 1-5 · 화면 2 · 케이스 Case 2-1 | LID-TMG-007 |
+| Ordered | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 · 2-1 | LID-TMG-036 |
+| Ready | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 · 2-1 | LID-TMG-037 |
+| Running | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 · 2-1 | LID-TMG-038 |
+| Completed | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-3 · 2-1 | LID-TMG-039 |
+| Failed | 화면 2 · 디스크립션 1-5 · 케이스 Case 2-1 | LID-DAS-018 |
+| Not Tested | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-1 · 2-1 | LID-DAS-019 |
+| Canceled Only | 화면 1-6 | LID-TMG-011 |
+| STAT Only | 화면 1-7 | LID-RUN-022 |
+| Reset | 화면 1 | LID-EVT-022 |
+| Search | 화면 1 | LID-STN-016 |
+| Items | 화면 2 | LID-STN-006 |
+| Total Samples | 화면 3 | LID-RUN-017 |
+| STAT | 화면 3 · 화면 2 | LID-RUN-024 |
+| Total Products | 화면 3 | LID-TMG-010 |
+| Refresh | 화면 4 | LID-RUN-033 |
+| Import | 화면 4 | LID-TMG-035 |
+| Export | 화면 4 | LID-EVT-023 |
+| Start Date/Time | 화면 2 | LID-TMG-004 |
+| End Date/Time | 화면 2 | LID-TMG-005 |
+| Canceled | 화면 2 | LID-TMG-006 |
+| No results found. | 디스크립션 2 | LID-STN-015 |
 | Run Flow | 케이스 Case 2-1 | |
-| Select Import Source | 케이스 Case 3-1 | |
+| Select Import Source | 케이스 Case 3-1 | LID-TMG-012 |
 | Choose where you want to load your file from | 케이스 Case 3-1 | |
-| USB Drive | 케이스 Case 3-1 · 3-2 | |
-| Imports from the connected USB drive | 케이스 Case 3-1 | |
-| Configured Drive | 케이스 Case 3-1 · 3-2 | |
-| Imports from the path set in System Settings | 케이스 Case 3-1 | |
-| Select Export Destination | 케이스 Case 3-2 | |
+| USB Drive | 케이스 Case 3-1 · 3-2 | LID-TMG-014 |
+| Imports from the connected USB drive | 케이스 Case 3-1 | LID-TMG-015 |
+| Configured Drive | 케이스 Case 3-1 · 3-2 | LID-TMG-016 |
+| Imports from the path set in System Settings | 케이스 Case 3-1 | LID-TMG-017 |
+| Select Export Destination | 케이스 Case 3-2 | LID-TMG-018 |
 | Choose where you want to save your file | 케이스 Case 3-2 | |
-| Saves to the connected USB drive | 케이스 Case 3-2 | |
-| Saves to the path set in System Settings | 케이스 Case 3-2 | |
+| Saves to the connected USB drive | 케이스 Case 3-2 | LID-TMG-020 |
+| Saves to the path set in System Settings | 케이스 Case 3-2 | LID-TMG-021 |

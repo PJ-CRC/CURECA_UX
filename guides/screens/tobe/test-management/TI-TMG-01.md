@@ -250,39 +250,39 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Sample ID | 화면 1-1 · 화면 2 | |
-| Product | 화면 1-2 · 화면 2 | |
-| Sample Type | 화면 1-3 · 화면 2 | |
-| All | 화면 1-2 · 1-3 · 1-5 · 1-6 | |
-| Date | 화면 1-4 | |
-| Order Date | 화면 1-4 · 화면 2 · 디스크립션 1-4 | |
-| Canceled Date | 화면 2 · 디스크립션 1-4 | |
-| Start Date | 디스크립션 1-4 | |
-| End Date | 디스크립션 1-4 | |
-| Status | 화면 1-5 · 화면 2 | |
-| Ordered | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 | |
-| Ready | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 | |
-| Running | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 | |
-| Completed | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-3 | |
-| Failed | 화면 2 · 디스크립션 1-5 · 1-6 | |
-| Not Tested | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-1 | |
+| Sample ID | 화면 1-1 · 화면 2 | LID-RUN-019 |
+| Product | 화면 1-2 · 화면 2 | LID-RUN-023 |
+| Sample Type | 화면 1-3 · 화면 2 | LID-STN-023 |
+| All | 화면 1-2 · 1-3 · 1-5 · 1-6 | LID-EVT-003 |
+| Date | 화면 1-4 | LID-TMG-002 |
+| Order Date | 화면 1-4 · 화면 2 · 디스크립션 1-4 | LID-RUN-020 |
+| Canceled Date | 화면 2 · 디스크립션 1-4 | LID-TMG-003 |
+| Start Date | 디스크립션 1-4 | LID-SPT-037 |
+| End Date | 디스크립션 1-4 | LID-SPT-038 |
+| Status | 화면 1-5 · 화면 2 | LID-TMG-007 |
+| Ordered | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 | LID-TMG-036 |
+| Ready | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 | LID-TMG-037 |
+| Running | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 | LID-TMG-038 |
+| Completed | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-3 | LID-TMG-039 |
+| Failed | 화면 2 · 디스크립션 1-5 · 1-6 | LID-DAS-018 |
+| Not Tested | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-1 | LID-DAS-019 |
 | LIS Transmission | 화면 1-6 | |
-| Success | 화면 2 · 디스크립션 1-6 | |
-| Canceled Only | 화면 1-7 | |
-| STAT Only | 화면 1-8 | |
-| Reset | 화면 1 | |
-| Search | 화면 1 | |
-| Items | 화면 2 | |
-| {n} Items | 화면 2-2 (n = 10 · 30 · 50 · 100) | |
-| Total Samples | 화면 3 | |
-| STAT | 화면 3 · 화면 2 | |
-| Total Products | 화면 3 | |
-| Refresh | 화면 4 | |
-| Import | 화면 4 | |
-| Export | 화면 4 | |
+| Success | 화면 2 · 디스크립션 1-6 | LID-TMG-042 |
+| Canceled Only | 화면 1-7 | LID-TMG-011 |
+| STAT Only | 화면 1-8 | LID-RUN-022 |
+| Reset | 화면 1 | LID-EVT-022 |
+| Search | 화면 1 | LID-STN-016 |
+| Items | 화면 2 | LID-STN-006 |
+| {n} Items | 화면 2-2 (n = 10 · 30 · 50 · 100) | LID-STN-006 |
+| Total Samples | 화면 3 | LID-RUN-017 |
+| STAT | 화면 3 · 화면 2 | LID-RUN-024 |
+| Total Products | 화면 3 | LID-TMG-010 |
+| Refresh | 화면 4 | LID-RUN-033 |
+| Import | 화면 4 | LID-TMG-035 |
+| Export | 화면 4 | LID-EVT-023 |
 | Resend Results | 화면 4 | |
-| Start Date/Time | 화면 2 | |
-| End Date/Time | 화면 2 | |
-| Canceled | 화면 2 | |
-| Send Results (LIS) | 화면 2 | |
-| No results found. | 디스크립션 2 | |
+| Start Date/Time | 화면 2 | LID-TMG-004 |
+| End Date/Time | 화면 2 | LID-TMG-005 |
+| Canceled | 화면 2 | LID-TMG-006 |
+| Send Results (LIS) | 화면 2 | LID-TMG-041 |
+| No results found. | 디스크립션 2 | LID-STN-015 |

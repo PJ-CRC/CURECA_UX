@@ -134,14 +134,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | Resend Results to LIS | 화면 1 | |
 | The test results below failed to send to the LIS. Select the results to resend. | 화면 1 | |
 | No failed results to resend. | 디스크립션 1 | |
-| Items | 화면 2 | |
-| {n} Items | 화면 2-1 (n = 10 · 30 · 50 · 100) | |
-| Sample ID | 화면 2 | |
-| Product | 화면 2 | |
-| Sample Type | 화면 2 | |
-| Order Date | 화면 2 | |
-| Start Date/Time | 화면 2 | |
-| End Date/Time | 화면 2 | |
-| Cancel | 화면 4 | |
+| Items | 화면 2 | LID-STN-006 |
+| {n} Items | 화면 2-1 (n = 10 · 30 · 50 · 100) | LID-STN-006 |
+| Sample ID | 화면 2 | LID-RUN-019 |
+| Product | 화면 2 | LID-RUN-023 |
+| Sample Type | 화면 2 | LID-STN-023 |
+| Order Date | 화면 2 | LID-RUN-020 |
+| Start Date/Time | 화면 2 | LID-TMG-004 |
+| End Date/Time | 화면 2 | LID-TMG-005 |
+| Cancel | 화면 4 | LID-STN-021 |
 | Resend All | 화면 5 | |
 | Resend Selected | 화면 6 | |
