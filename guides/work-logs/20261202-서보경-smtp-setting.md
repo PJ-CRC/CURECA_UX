@@ -131,6 +131,9 @@ started: 2026-12-02
 | 1 | Common UX | COMM-5-w Type 2 API Validation | [Verify] 결과 안내 (정책에 표시 방식 없음) | O | SMTP Setting (TI-STN-06) 3-1 [Verify] | 조건: "결과 성공: 완료 토스트 메시지 노출 (COMM-5-u Toast)" · "결과 오류: Alert, Confirm 등 오류에 따른 결과 메시지 노출 (COMM-5-m Popup)" → 기존과 달라 Q3 |
 | 1 | 기준데이터 | `glossary/terms.csv` · `glossary/glossary.md` 표기 규칙 | 용어 대조 (절차 5번 순서 3) | O | 아래 "용어 목록" | 아래 "용어 목록" |
 | 1 | 기준데이터 | `glossary/status-values.csv` · `module-units.csv` | 용어 대조 | - | | (화면에 상태값 · Module · Unit 이름 없음) |
+| 1 | Common UX | COMM-5-q Type 2 Radio Button (3단계에서 추가) | 하나만 고르는 선택지 (Use SMTP Feature · Authentication Status · Encryption) | O | SMTP Setting (TI-STN-06) 1 · 3 · 4 | 정의: "선택지를 모두 펼쳐 보여 주고, 두 개 이상의 항목 중 하나만 선택할 때 사용" |
+| 1 | Common UX | COMM-5-i Type 1 Info Box (3단계에서 추가) | [Verify] 결과 안내 문구 상자 (화면 안 안내 문구 + 상태 아이콘) | O | SMTP Setting (TI-STN-06) 3 · Case 1 | 정의: "화면 안에 안내 문구를 표시할 때 사용하는 박스" / 조건: "필요 시 문구 앞에 상태 아이콘 표시(상황에 맞는 아이콘 선택)". Variant는 Type=Default 하나 → Q9 |
+| 1 | Common UX | COMM-5-c Type 1 Square Button (3단계에서 추가) | [Verify] · [Save] 버튼 | O | SMTP Setting (TI-STN-06) 3-1 · 5 | Filled = 화면의 주요 작업(Save), Outlined = 보조 작업. 화면 하단 버튼 줄 L |
 
 **관련 자료 없는 영역 · 요소**
 
