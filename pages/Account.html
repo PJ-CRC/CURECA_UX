@@ -23,6 +23,9 @@ dt{color:var(--ink-3);font-size:13px}
 dd{margin:0;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chip{font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.chip small{font-size:11px;font-weight:600;opacity:.75;margin-left:4px}
+.chip.ro{background:var(--surface-2,#f1f3f6);color:var(--ink-2,#4a5260)}
+dd .hint{display:block;margin:4px 0 0;font-weight:400}
 label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:10px;max-width:360px}
 input{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:0 10px;font-size:14px}
 input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
@@ -67,7 +70,9 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
     <dl>
       <dt>아이디</dt><dd id="uId">-</dd>
       <dt>이름</dt><dd id="uName">-</dd>
-      <dt>사용 메뉴</dt><dd><div class="chips" id="uMenus"></div></dd>
+      <dt>소속 팀</dt><dd id="uTeams">-</dd>
+      <dt>사용 메뉴</dt><dd><div class="chips" id="uMenus"></div><span class="hint" id="uMenuNote"></span></dd>
+      <dt>관리 권한</dt><dd id="uManages">-</dd>
     </dl>
   </section>
   <section class="card" aria-labelledby="sentH">
@@ -96,8 +101,20 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
     $('srv').textContent = '서버 연결됨'; $('srv').className = 'badge on';
     if (!m.user) { $('uId').textContent = m.required ? '로그인하지 않음' : '계정 없이 사용 중(계정이 아직 없습니다)'; $('pwForm').querySelectorAll('input,button').forEach(function(x){ x.disabled = true; }); return; }
     $('uId').textContent = m.user.id; $('uIdHidden').value = m.user.id; $('uName').textContent = m.user.name + (m.user.admin ? ' (최고관리자)' : '');
-    var lab = {}; m.menus.forEach(function(x){ lab[x.key] = x.label; });
-    $('uMenus').innerHTML = m.user.menus.map(function(k){ return '<span class="chip">' + esc(lab[k] || k) + '</span>'; }).join('');
+    /* 2026-12-04: 팀 · 메뉴별 읽기/쓰기 · 관리 권한. 메뉴 이름은 상단 메뉴와 같게(「팀 프로젝트 링크 관리」만 있으면 계정 관리 = 「프로젝트 관리」, appnav.js) */
+    var mn = {}; m.menus.forEach(function(x){ mn[x.key] = x; });
+    var teams = m.teams || [], writes = m.user.writes || [];
+    $('uTeams').textContent = m.user.admin ? '모든 팀 (최고관리자)' : teams.length ? teams.map(function(t){ return t.name; }).join(' · ') : '없음';
+    $('uMenus').innerHTML = m.user.menus.map(function(k){
+      var x = mn[k] || {}, lb = k === 'accounts' && !m.user.admin ? '프로젝트 관리' : (x.label || k);
+      var lv = x.write ? (writes.indexOf(k) >= 0 ? '쓰기' : '읽기') : '';
+      return '<span class="chip' + (lv === '읽기' ? ' ro' : '') + '"' + (x.write ? ' title="쓰기: ' + esc(x.write) + '"' : '') + '>' + esc(lb) + (lv ? '<small>' + lv + '</small>' : '') + '</span>';
+    }).join('');
+    var miss = (m.teamMenus || []).filter(function(k){ return m.user.menus.indexOf(k) < 0; }).map(function(k){ return (mn[k] || {}).label || k; });
+    $('uMenuNote').textContent = (!m.user.admin && !teams.length && miss.length ? '소속 팀이 없어 ' + miss.join(' · ') + ' 메뉴는 보이지 않습니다. 최고관리자에게 팀을 요청하세요. ' : '') +
+      '읽기는 보기만, 쓰기는 수정 요청 등 바꾸기까지 됩니다. 권한은 최고관리자가 바꿉니다.';
+    var MG = { teamProjects: '팀 프로젝트 링크 관리' };
+    $('uManages').textContent = m.user.admin ? '모두 (최고관리자)' : (m.user.manages || []).length ? m.user.manages.map(function(k){ return MG[k] || k; }).join(' · ') + (teams.length ? '' : ' (소속 팀이 없어 지금은 쓸 수 없음)') : '없음';
   }).catch(function(){ $('srv').textContent = '서버 없음'; $('srv').className = 'badge off'; });
   /* 보낸 메시지(2026-12-03): GET /api/notices/sent, 한 쪽에 5건(넘으면 페이지 번호) */
   var SENT = [], sPage = 1, PER = 5;

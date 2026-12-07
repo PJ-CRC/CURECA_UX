@@ -374,6 +374,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     $('fId').value = ''; $('fId').readOnly = false; $('fName').value = ''; $('fPw').value = ''; $('fPw').placeholder = '';
     $('pwLabel').innerHTML = '비밀번호 <small>8자 이상</small>';
     setMenus(['workbench'], ['workbench'], false, false); setApproves([], false, false); setManages([], false, false); setTeams(TEAMS.length === 1 ? [TEAMS[0].id] : [], false, false); $('fActive').checked = true; $('activeRow').hidden = true; $('delBtn').hidden = true; say('');
+    $('cancelBtn').textContent = '새로 입력';   // 2026-12-04 고치는 중에는 「취소」(pick)
   }
   function pick(id){
     var a = ITEMS.filter(function(x){ return x.id === id; })[0]; if (!a) { fresh(); return; }
@@ -382,6 +383,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     $('fId').value = a.id; $('fId').readOnly = true; $('fName').value = a.name; $('fPw').value = ''; $('fPw').placeholder = '바꿀 때만 입력';
     $('pwLabel').innerHTML = '비밀번호 초기화 <small>비우면 그대로 · 바꾸면 그 사람은 다시 로그인</small>';
     setMenus(a.menus, a.writes, a.admin, a.admin); setApproves(a.approves, a.admin, a.admin); setManages(a.manages, a.admin, a.admin); setTeams(a.teams, a.admin, a.admin); $('fActive').checked = a.active; $('fActive').disabled = a.admin; $('activeRow').hidden = false; $('delBtn').hidden = a.admin; say('');
+    $('cancelBtn').textContent = '취소';
   }
   $('q').addEventListener('input', renderRows);
   $('qTeam').addEventListener('change', renderRows);
@@ -402,6 +404,11 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     if (!sel && !menus.length && !(await WB.confirm('사용할 메뉴가 하나도 없습니다.\n로그인하면 「시작 안내」 · 「내 정보」만 보입니다. 이대로 만들까요?', { ok: '만들기' }))) return;
     var cur = sel && ITEMS.filter(function(x){ return x.id === sel; })[0];
     var teamMenu = MENUS.filter(function(m){ return m.team && menus.indexOf(m.key) >= 0; }).map(function(m){ return m.label; });
+    /* 2026-12-04: 「팀 프로젝트 링크 관리」는 소속 팀이 있어야 쓴다(core.js userMenus) */
+    var mgNoTeam = !(cur && cur.admin) && !b.teams.length && b.manages.indexOf('teamProjects') >= 0;
+    if (mgNoTeam && !(await WB.confirm('소속 팀이 없습니다.\n「팀 프로젝트 링크 관리」 권한은 소속 팀의 프로젝트만 고치므로, 팀이 없으면 쓸 수 없습니다(계정 관리 메뉴도 보이지 않음). 이대로 저장할까요?', { ok: '저장' }))) return;
+    /* 2026-12-04: 이름 바꾸기 - 요청 · 변경 이력은 작성자 이름으로 남아 있어 예전 이름으로 낸 요청의 「답할 것」은 새 이름에 보이지 않는다 */
+    if (cur && b.name && cur.name !== b.name && !(await WB.confirm('이름을 「' + cur.name + '」에서 「' + b.name + '」(으)로 바꿀까요?\n알림 · 메시지의 받는 사람 · 보낸 사람은 새 이름으로 바꿉니다. 예전 이름으로 남은 요청 · 변경 이력의 작성자는 그대로라, 그 요청의 「답할 것」 알림은 새 이름에 보이지 않습니다(변경 이력에서 직접 답할 수 있음).', { ok: '이름 바꾸기' }))) return;
     if (!(cur && cur.admin) && !b.teams.length && teamMenu.length && !(await WB.confirm('소속 팀이 없습니다.\n' + teamMenu.join(' · ') + ' 메뉴는 쓸 수 없습니다. 이대로 저장할까요?', { ok: '저장' }))) return;
     $('saveBtn').disabled = true;
     post(b).then(function(){ var id = b.id; return load(false).then(function(){ pick(id); say(sel === id && b.action === 'add' ? '계정을 만들었습니다. 아이디 · 비밀번호를 본인에게 알려 주세요.' : '저장했습니다.', true); }); })

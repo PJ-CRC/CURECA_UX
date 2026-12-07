@@ -132,7 +132,7 @@ async function sweep() {
     const t0 = hit[0].t.start, t1 = hit[hit.length - 1].t.end, w0 = nn(hit[0].t.text).replace(/\s+/g, ' ').trim(), words = w0.length > 80 ? w0.slice(0, 80).trim() + '…' : w0;   // 앞에 「채팅:」을 붙이지 않고, 길면 말줄임표(2026-11-30)
     const name = usage.pcSlug() + '_chat_' + usage.stamp(t1);
     const e = {
-      id: name, kind: 'work', chat: doc ? 'doc' : 'figma', reqId: '', reqType: '', team: (team && team.team) || core.currentTeam() || 'cureca',
+      id: name, kind: 'work', chat: doc ? 'doc' : 'figma', reqId: '', reqType: '', team: (team && team.team) || teamOfKeys(hit.map((x) => x.j.fileKey)) || core.currentTeam() || 'cureca',
       at: usage.iso(t1), from: usage.iso(t0), by: core.meName() || nn(core.readSetup().user), doneBy: 'Claude', pc: usage.pcName(),
       fileKey: fig ? fig.j.fileKey : '', fileName: '', page: '', frame: '', nodeId: '', text: words, turns: hit.length,
       models, calls: s.calls, input: s.input, cacheWrite: s.cacheWrite, cacheRead: s.cacheRead, output: s.output,
@@ -146,4 +146,11 @@ async function sweep() {
   return made;
 }
 
+/* 팀 고르기(2026-12-04): 문서 경로로 팀을 모르는 차례(Figma만 고침)는 그 차례가 고친 파일(fileKey)이 든 팀 프로젝트(팀마다 projects.json)의 팀.
+   예전에는 지금 화면에서 고른 팀(currentTeam)으로 남아, 다른 팀을 보다가 고친 Figma 사용량이 엉뚱한 팀에 들어갔다. 못 찾으면 currentTeam */
+function teamOfKeys(keys) {
+  const ks = new Set((keys || []).filter(Boolean).map(String)); if (!ks.size) return '';
+  for (const tid of core.teamIds()) { try { if (core.readTeamProjects(tid).some((p) => ks.has(String(p.key)))) return tid; } catch (e) {} }
+  return '';
+}
 module.exports = { sweep, judge, turnsOf, savedIndex };

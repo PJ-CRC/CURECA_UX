@@ -129,6 +129,14 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
       for (const x of core.arr(jj.items)) if (legacy(x)) { x.status = '실패'; x.note = '다시 그리는 옮기기는 없앴습니다 — 비교 창에서 화면을 골라 「복사해 붙여넣기」로 옮기세요'; x.updatedAt = now; }
       jj.version = (parseInt(jj.version, 10) || 0) + 1; core.writeJson(C.jobFile, jj);
     }
+    // 오래 기다린 붙여넣기(2026-12-04): 「대기」는 시간이 가도 그대로라 며칠 뒤 플러그인이 켜지면 갑자기 Ctrl+V가 들어갔다 - 30분 넘게 대기면 「실패」로
+    const pasteOld = (x) => x && x.kind === 'transfer' && x.mode === 'paste' && x.status === '대기' && (Date.now() - (Date.parse(x.updatedAt || x.createdAt) || Date.now())) > 30 * 60000;
+    if (jj && core.arr(jj.items).some(pasteOld)) {
+      const now = core.now(), done = [];
+      for (const x of core.arr(jj.items)) if (pasteOld(x)) { x.status = '실패'; x.note = '30분 넘게 붙여넣기를 시작하지 못해 멈췄습니다(받는 파일을 연 플러그인이 없었음). 받는 파일을 Figma에서 열고 플러그인을 켠 뒤 비교 창에서 다시 보내세요'; x.updatedAt = now; done.push(x.id); }
+      jj.version = (parseInt(jj.version, 10) || 0) + 1; core.writeJson(C.jobFile, jj);
+      log('오래 기다린 붙여넣기를 실패로: ' + done.join(', '));
+    }
     if (jj && core.arr(jj.items).some((x) => x && x.status === '진행 중' && old(x))) {
       const now = core.now(), done = [];
       for (const x of core.arr(jj.items)) if (x && x.status === '진행 중' && old(x)) {

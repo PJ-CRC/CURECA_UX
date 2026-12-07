@@ -115,9 +115,12 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
 (function(){
   var $ = function(id){ return document.getElementById(id); }, esc = window.WB.esc;
   var OPEN = {}, D = null, STALE = 15 * 60;
-  /* 감시 표시는 넷만(2026-11-19): 감시 중 · 중지됨 · 오류 · 알 수 없음(15분 넘게 소식 없음). 사용 한도 · 로그인 · Figma 연결은 「최근 문제」에 나온다 */
+  /* 감시 표시(2026-11-19): 감시 중 · 중지됨 · 오류 · 알 수 없음(15분 넘게 소식 없음), 2026-12-04부터 앱으로 감시 중 · 꺼둠도. 사용 한도 · 로그인 · Figma 연결은 「최근 문제」에 나온다 */
   var ON = ['감시 중', 'ok'], OFF = ['중지됨', 'wait'], BAD = ['오류', 'red'];
-  var ST = { working: ON, idle: ON, limit: ON, login: ON, figma: ON, starting: ['시작 중', 'wait'], stopped: OFF, none: OFF, error: BAD, dead: BAD };
+  var ST = { working: ON, idle: ON, limit: ON, login: ON, figma: ON, starting: ['시작 중', 'wait'], stopped: OFF, none: OFF, error: BAD, dead: BAD,
+    app: ['앱으로 감시 중', 'ok'], off: ['꺼둠', 'wait'] };   // 2026-12-04: 앱(Code 탭) 대화로 감시(.watcher.json) · 자동 시작을 끈 PC는 오류가 아니다
+  /* 예전 버전 PC(app · off를 보내지 않음)도 화면에서 고른다: 자동 시작을 끈 PC가 꺼져 있으면 「꺼둠」 */
+  function stOf(x){ if (x.autoWatch === false && !x.alive && /^(dead|none|stopped)$/.test(x.status || '')) return 'off'; return x.status; }
   /* 오류가 아닌 것을 오류로 보이지 않게(2026-12-04). 예전 버전 PC 기록에도 맞게 화면에서 고른다
      - 사람이 멈춘 차례: Claude가 「ok false」로 끝나고 1분 안에 「세션 종료 (사람이 멈춤 …)」 → 오류 줄을 빼고 차례는 「사람이 멈춤」
      - 큰 대화로 세션을 닫음(「대화가 커서 … 세션을 닫음」) · 「사용 한도 풀림」: 정해진 동작이라 문제가 아니라 일반 기록 */
@@ -145,15 +148,16 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
     $('oldCnt').textContent = oldN ? '(' + oldN + ')' : '';
     var L = D.items.filter(function(x){ return showOld || x.me || (sec(x.reportAt) || 0) <= OLD; }).sort(function(a, b){ return (b.me ? 1 : 0) - (a.me ? 1 : 0) || String(a.pc).localeCompare(String(b.pc)); });
     $('rows').innerHTML = L.length ? L.map(function(x){
-      var age = sec(x.reportAt), stale = age != null && age > STALE, st = ST[x.status] || ['알 수 없음', 'wait'], op = !!OPEN[x.slug];
-      var stHtml = stale ? '<span class="st wait">알 수 없음</span><span class="sub">서버 꺼짐 · 공유 끊김</span>' : '<span class="st ' + st[1] + '">' + esc(st[0]) + '</span>' + (x.autoWatch === false ? '<span class="sub">자동 시작 끔</span>' : '');
+      var age = sec(x.reportAt), stale = age != null && age > STALE, st = ST[stOf(x)] || ['알 수 없음', 'wait'], op = !!OPEN[x.slug];
+      var stHtml = stale ? '<span class="st wait">알 수 없음</span><span class="sub">서버 꺼짐 · 공유 끊김</span>' : '<span class="st ' + st[1] + '">' + esc(st[0]) + '</span>' + (x.autoWatch === false && stOf(x) !== 'off' ? '<span class="sub">자동 시작 끔</span>' : '');
       var er = (x.events || []).filter(function(e){ return e.kind === 'error' || e.kind === 'limit'; })[0];
       var older = mine && x.version && vcmp(x.version, mine) < 0, gap = older ? (x.behind != null ? x.behind : vgap(x.version, mine)) : 0;   // behind: 서버가 센 가운데 자리 차이(앞자리가 다르면 ×100)
-      var cl = x.claudeWay === 'app' ? '앱' : 'CLI';   // 시작 안내 5단계에서 고른 연결 방법(앱 Code 탭 · CLI 백그라운드)
+      // 시작 안내 5단계에서 고른 연결 방법(앱 Code 탭 · CLI 백그라운드). CLI면 어느 CLI인지(앱 내장 · 따로 설치, 2026-12-04 - 문서와 맞게)
+      var cl = x.claudeWay === 'app' ? '앱 Code 탭' : 'CLI' + (x.claude ? ' · ' + x.claude : '');
       var row = '<tr><td><button type="button" class="pc-tg" data-pc="' + esc(x.slug) + '" aria-expanded="' + op + '" aria-controls="d-' + esc(x.slug) + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg><span><b>' + esc(x.pc) + (x.me ? '<span class="me">이 PC</span>' : '') + '</b><small>' + esc(x.user || '이름 없음') + ' · ' + (x.os === 'mac' ? '맥' : '윈도우') + '</small></span></button></td>' +
         '<td class="nw">' + stHtml + '</td>' +
         '<td class="nw"' + (stale ? ' style="color:var(--warn)"' : '') + '>' + ago(age) + '<span class="sub">' + hm(x.reportAt) + '</span></td>' +
-        '<td class="nw">' + (older ? '<span class="old" title="이 PC(' + esc(mine) + ')보다 예전 버전">' + esc(x.version) + '</span>' + (gap >= 2 ? '<span class="sub" style="color:var(--red)">' + (gap >= 100 ? '앞자리 버전 차이' : gap + ' 버전 차이') + ' · 업데이트 알림 보냄</span>' : '<span class="sub">' + (gap ? gap + ' 버전 차이' : '업데이트 있음') + '</span>') : esc(x.version || '-')) + '</td>' +
+        '<td class="nw">' + (older ? '<span class="old" title="이 PC(' + esc(mine) + ')보다 예전 버전">' + esc(x.version) + '</span>' + (gap >= 2 ? '<span class="sub" style="color:var(--red)">' + (gap >= 100 ? '앞자리 버전 차이' : gap + ' 버전 차이') + ' · ' + (x.notified == null ? '알림 대상' : x.notified ? '업데이트 알림 보냄' : '알림 안 보냄(' + (x.user ? '14일 넘게 소식 없음' : '작업자 이름 없음') + ')') + '</span>' : '<span class="sub">' + (gap ? gap + ' 버전 차이' : '업데이트 있음') + '</span>') : esc(x.version || '-')) + '</td>' +
         '<td class="nw">' + esc(cl) + '</td>' +
         '<td>' + (er ? '<span class="prob">' + esc(er.text) + '</span><span class="sub">' + hm(er.at) + '</span>' : '<span class="none">없음</span>') + '</td></tr>';
       if (op) {
@@ -228,12 +232,18 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
   $('drList').addEventListener('click', function(e){
     var pg = e.target.closest('[data-drp]'); if (pg) { if (pg.disabled) return; drPage = +pg.dataset.drp; drRender(); $('drH').scrollIntoView({ block: 'nearest' }); return; }
     var b = e.target.closest('button[data-dr]'); if (!b) return;
-    var st = b.dataset.st, reply = '';
-    if (st === '안 함') { reply = prompt('안 하는 이유(그 PC 작업자도 봅니다, 비워도 됨)', ''); if (reply === null) return; }
-    b.disabled = true;
-    fetch('/api/devreq', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'set', id: b.dataset.dr, status: st, reply: reply }) })
-      .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || r.status); }); })
-      .then(drLoad).catch(function(err){ alert(err.message); b.disabled = false; });
+    /* 처리 표시(2026-12-04): 브라우저 prompt · alert 대신 WB 대화 상자. [반영함]에도 한 줄 답(비워도 됨). 결과는 요청한 사람에게 알림으로 간다(agents.js reqSet) */
+    var st = b.dataset.st, ask = st === '안 함' ? WB.prompt('안 하는 이유\n요청한 PC 작업자에게 알림으로 갑니다. 비워도 됩니다.', '', { ok: '안 함으로 표시' })
+      : st === '반영함' ? WB.prompt('반영함으로 표시\n요청한 PC 작업자에게 알림으로 갑니다. 반영한 내용 · 버전을 적어도 됩니다(비워도 됨).', '', { ok: '반영함으로 표시' })
+      : Promise.resolve(null);
+    ask.then(function(reply){
+      if (reply === null && st !== '열림') return;
+      b.disabled = true;
+      var body = { action: 'set', id: b.dataset.dr, status: st }; if (reply != null) body.reply = reply;
+      fetch('/api/devreq', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || r.status); }); })
+        .then(drLoad).catch(function(err){ WB.alert('표시하지 못했습니다\n' + (err.message || '')); b.disabled = false; });
+    });
   });
   $('reload').addEventListener('click', function(){ load(); drLoad(); });
   load(); drLoad(); setInterval(function(){ if (!document.hidden) { load(); drLoad(); } }, 30000);

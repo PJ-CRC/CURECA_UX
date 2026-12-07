@@ -308,7 +308,7 @@ module.exports = function register(on, h) {
   // ── POST /api/figma {action: token | clear | check | capture} ──
   on('POST', '/api/figma', async ({ req, body }) => {
     const b = await body();
-    if (C.readonly) throw new Error('읽기 전용 모드입니다.');
+    if (C.readonly) throw new Error('읽기 전용 PC입니다.');
     switch (nn(b.action)) {
       // 댓글 쓰기(2026-11-12): 새 댓글은 프레임 + 프레임 왼쪽 위 기준 위치(px)에, 답글은 그 댓글(comment_id)에. 토큰 주인의 Figma 계정으로 올라간다(토큰 권한 Comments: Read and write)
       case 'comment': {

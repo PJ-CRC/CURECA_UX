@@ -127,9 +127,9 @@ td.ops{font-size:12px;color:var(--ink-2);line-height:1.5}
 td.ops .fl{display:inline-block;margin:2px 4px 0 0;padding:0 6px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-weight:600;white-space:nowrap}
 td.ops .fl.r{background:var(--red-soft);color:var(--red)}
 .rtype{display:inline-block;font-size:12px;font-weight:600;padding:0 6px;border:1px solid var(--line);border-radius:4px;color:var(--ink-2);margin-right:6px;vertical-align:1px}
-/* 종류별 색: 요청 = 초록(기본), UX 문서 · 연관 항목 = 파랑, 회의록 · 논의 대상 = 주황, 그 밖 = 회색 */
+/* 종류별 색: 요청 = 초록(기본), UX 문서 · 연관 항목 = 파랑, 회의록 · 논의 대상 · 주간 요약(2026-12-04) = 주황, 그 밖 = 회색 */
 .kind[data-k="UX 문서"],.kind[data-k="연관 항목"]{background:var(--accent-soft);color:var(--accent)}
-.kind[data-k="회의록"],.kind[data-k="논의 대상"]{background:var(--warn-soft);color:var(--warn)}
+.kind[data-k="회의록"],.kind[data-k="논의 대상"],.kind[data-k="주간 요약"]{background:var(--warn-soft);color:var(--warn)}
 .kind[data-k="Figma 직접 수정"]{background:var(--ok-soft);color:var(--ok)}
 .kind[data-k="프로토타입"],.kind[data-k="목록 · 캡처"],.kind[data-k="기타"]{background:var(--surface-2);color:var(--ink-3)}
 .empty{text-align:center;color:var(--ink-3);padding:36px 0}
@@ -226,14 +226,14 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
       <div class="tbl">
         <table id="jobTbl">
           <colgroup><col class="c-date"><col><col class="c-who"><col class="c-d d"><col class="c-d d"><col class="c-d d"><col class="c-d d"><col class="c-n"><col class="c-usd"><col class="c-ops"></colgroup>
-          <thead><tr><th>완료 일시</th><th>작업</th><th>작업자</th><th class="n d">입력</th><th class="n d">캐시 쓰기</th><th class="n d">캐시 읽기</th><th class="n d">출력</th><th class="n">합계 토큰</th><th class="n">금액 환산</th><th title="실제 처리 시간(「진행 중」 구간 합) · 감시가 센 새 세션 · 한도 · 오류, 특이사항">처리 · 특이사항</th></tr></thead>
+          <thead><tr><th title="사용량을 남긴 때 - 요청 · 작업이 「진행 중」을 벗어날 때마다(보류 · 완료 · 대기) 다시 남기고 마지막 것이 보입니다">기록 일시</th><th>작업</th><th>작업자</th><th class="n d">입력</th><th class="n d">캐시 쓰기</th><th class="n d">캐시 읽기</th><th class="n d">출력</th><th class="n">합계 토큰</th><th class="n">금액 환산</th><th title="실제 처리 시간(「진행 중」 구간 합) · 감시가 센 새 세션 · 한도 · 오류, 특이사항">처리 · 특이사항</th></tr></thead>
           <tbody id="rows"><tr><td colspan="10" class="empty">불러오는 중…</td></tr></tbody>
         </table>
       </div>
       <nav class="pager" id="pager" aria-label="페이지"></nav>
     </div>
   </section>
-  <p class="note" id="note">사용량은 요청이 「진행 중」이 된 때부터 「완료」될 때까지 Claude가 API를 부른 만큼을 Claude Code 대화 기록에서 더한 값입니다(서브에이전트 포함, 요청을 읽고 감시를 다시 켜는 사이 사용량은 빠짐).<br>금액은 API 단가로 환산한 값으로, 요금제(Team 등)에서는 실제 청구가 아니라 사용 한도에서 차감됩니다. 캐시 읽기는 호출마다 그때까지의 대화를 다시 읽은 양이라 수치가 크지만 단가는 입력의 1/20입니다.</p>
+  <p class="note" id="note">사용량은 요청 · 작업이 「진행 중」을 벗어날 때마다(보류 · 완료 · 대기) 서버가 그 요청 · 작업 ID가 적힌 Claude Code 대화 기록에서 「진행 중」 구간(여러 번이면 모두)에 Claude가 API를 부른 만큼을 더해 남긴 값입니다(서브에이전트 포함). 감시가 그 요청 하나만 처리한 세션은 세션 전체를 셉니다. 같은 요청 · 작업은 다시 남길 때마다 바뀌어, 「기록 일시」는 마지막으로 남긴 때이고 그 아래 글은 그때 상태입니다.<br>금액은 API 단가로 환산한 값으로, 요금제(Team 등)에서는 실제 청구가 아니라 사용 한도에서 차감됩니다. 캐시 읽기는 호출마다 그때까지의 대화를 다시 읽은 양이라 수치가 크지만 단가는 입력의 1/20입니다.</p>
 </main>
 <div class="tip" id="tip" hidden></div>
 <script>
@@ -266,7 +266,7 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
   function name(u){ return u.by || '(이름 없음)'; }
 
   /* 작업 종류: 요청(R0xx)은 reqId, 그 밖은 Claude가 남긴 제목 앞말(CLAUDE.md 「공통 규칙 › 사용량」)로 나눈다 */
-  var KINDS = ['요청', 'Figma 직접 수정', 'UX 문서', '연관 항목', '회의록', '논의 대상', '프로토타입', '목록 · 캡처', '기타'];
+  var KINDS = ['요청', 'Figma 직접 수정', 'UX 문서', '연관 항목', '회의록', '논의 대상', '주간 요약', '프로토타입', '목록 · 캡처', '기타'];
   /* Workbench 요청 유형 = 케이스(요청 칸의 첫 선택 상자와 같은 순서, 2026-11-12 새 흐름). 케이스 요청은 단계를 떼고 케이스로 묶는다.
      그 밖 값(예전 유형 일반 · 텍스트 수정 …, 화면설계서 반영 등)은 기록에서 찾아 뒤에 붙인다 */
   var RTYPES = ['Case 1 · 부분 수정', 'Case 2 · 신규 화면', 'Case 3 · 다시 그리기', '질문 · 그 밖'];
@@ -286,6 +286,7 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
     if (/^(작업규칙|정책서|UX ?가이드|가이드 수정|기준 ?데이터|화면 ?정의서)/.test(t)) return 'UX 문서';
     if (/^회의록/.test(t)) return '회의록';
     if (/^(논의 대상|논의|임시 정책|DS-|PV-|PD-|CA-)/.test(t)) return '논의 대상';   // 예전 기록(임시 정책 · 논의·결정)도 여기로
+    if (/^주간 요약/.test(t)) return '주간 요약';   // 서버 제목 「주간 요약: {주} (J0xx)」(writes.js jobTitle, 2026-12-04 - 예전에는 기타로 빠짐)
     if (/^프로토타입/.test(t)) return '프로토타입';
     if (/^(목록 만들기|캡처|프레임 목록)/.test(t)) return '목록 · 캡처';
     if (u.frame || u.nodeId || u.fileKey) return 'Figma 직접 수정';   // 요청 없이 채팅으로 Figma를 고친 것(CLAUDE.md)
@@ -460,12 +461,13 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
     $('jobTbl').classList.toggle('det', det);
     $('rows').innerHTML = rows.length ? rows.slice((page - 1) * PER, page * PER).map(function(u){
       var proj = u.fileName ? '[' + esc(u.fileName) + '] ' : '';
-      return '<tr><td class="date">' + esc(fmt(u.at)) + '</td>' +
+      // 기록 일시 + 그때 상태(2026-12-04, 예전 기록은 상태 없음): 「완료 일시」가 아니라 「진행 중」을 벗어난 때마다 남긴 마지막 기록
+      return '<tr><td class="date">' + esc(fmt(u.at)) + (u.status ? '<span class="sub">' + esc(u.status) + '</span>' : '') + '</td>' +
         '<td><span class="kind" data-k="' + esc(kindOf(u)) + '">' + (u.reqId ? '요청 ' + esc(u.reqId) : esc(kindOf(u))) + '</span>' + (u.reqId ? '<span class="rtype">' + esc(rtypeOf(u)) + '</span>' : '') + proj + (u.frame ? '<b>' + esc(u.frame) + '</b>' : '') +
           '<span class="clamp" title="' + esc(utext(u)) + '">' + esc(utext(u)) + '</span><span class="sub one-line">API 호출 ' + num(u.calls) + '회 · ' + esc(Object.keys(u.models || {}).join(', ')) + '</span></td>' +
         '<td class="who"><span class="one-line" style="display:block">' + esc(name(u)) + '</span><small class="one-line">' + esc(u.pc) + '</small></td>' +
         '<td class="n d" data-k="입력">' + num(u.input) + '</td><td class="n d" data-k="캐시 쓰기">' + num(u.cacheWrite) + '</td><td class="n d" data-k="캐시 읽기">' + num(u.cacheRead) + '</td><td class="n d" data-k="출력">' + num(u.output) + '</td>' +
-        '<td class="n" data-k="합계" title="' + num(u.total) + '">' + short(u.total) + '</td><td class="n usd" data-k="금액">' + usd(u.usd) + '</td><td class="ops" data-k="처리">' + opsHtml(u, list) + '</td></tr>';
+        '<td class="n" data-k="합계" title="' + num(u.total) + '">' + short(u.total) + '</td><td class="n usd" data-k="금액">' + usd(u.usd) + '</td><td class="ops" data-k="처리">' + opsHtml(u, items) + '</td></tr>';   // 이틀 안 다시 요청은 기간 · 종류 필터와 상관없이 모든 기록으로 본다(2026-12-04)
     }).join('') : '<tr><td colspan="10" class="empty">이 기간에 기록된 작업이 없습니다.</td></tr>';
 
     /* 페이지네이션: 10페이지 단위 블록 (COMM-5-i 규칙) */

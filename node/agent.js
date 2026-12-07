@@ -685,10 +685,11 @@ async function main() {
       rounds = out === roundsOf ? rounds + 1 : 1; roundsOf = out;
       if (rounds > REPEAT_ROUNDS) {
         const held = await holdOnRepeat(out.match(/\b[RJ]\d{3,}\b/g) || [], lastErr.slice(0, 160));
-        save('error', '같은 요청이 계속 처리되지 않아 멈췄습니다: ' + (held.join(', ') || out.split('\n')[0])); log('반복 처리 실패 - 멈춤: ' + held.join(', ') + ' · ' + out);
+        // 보류로 뺀 뒤에는 다음 요청을 받으니 상태는 idle(2026-12-04): error로 두면 감시 상태 「오류」 · 시작 안내 5단계 「확인 필요」로 남았다. 일은 기록(「반복 처리 실패 - 멈춤」 → 최근 문제)에 남는다
+        save('idle', '같은 요청이 계속 처리되지 않아 보류함(' + (held.join(', ') || out.split('\n')[0]) + ') - 요청을 기다리는 중'); log('반복 처리 실패 - 멈춤: ' + held.join(', ') + ' · ' + out);
         last = ''; repeat = 0; rounds = 0; roundsOf = ''; continue;
       }
-      save('error', '같은 요청이 처리되지 않아 10분 쉽니다: ' + out.split('\n')[0]); log('반복 처리 실패 — 10분 대기: ' + out); await pause(40); repeat = 0; continue;
+      save('error', '같은 요청이 처리되지 않아 10분 쉽니다: ' + out.split('\n')[0]); log('반복 처리 실패 — 10분 대기: ' + out); await pause(40); repeat = 0; save('idle', '10분 쉼이 끝나 요청을 기다리는 중'); continue;   // 쉰 뒤 error로 남지 않게(2026-12-04)
     }
     // 사용량이 높으면 알림만(처리는 그대로): 처리 중 상태 글과 기록에 붙인다
     const us = usageNow(), usTxt = us && us.pct >= WARN_PCT ? ` · Claude ${us.label} 사용량 ${us.pct}%${us.resetsAt ? '(' + hmOf(us.resetsAt) + ' 초기화)' : ''} — 중간에 끊길 수 있음` : '';

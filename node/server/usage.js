@@ -38,6 +38,11 @@ function rates() {
   return (model) => (pr && pr.models && (pr.models[model] || pr.models[pr.default])) || def;
 }
 
+/* 케이스(2026-12-07): 요청 창에 케이스 칸이 없어(v0.26) 요청에 case가 비어 있다. Claude가 note 첫 줄에 「케이스 3 · 3 ~ 4단계 · …」로 적으니 거기서 읽는다.
+   멈춤 · 보류로 note가 바뀌었으면 앞 note(prevNote)에서. 사용량 기록 · 예상 비용 · 사용량 통계 요청 유형이 쓴다 */
+function caseFromNote(s) { const m = /케이스\s*([123])(?![0-9])/.exec(String(s || '').split('\n').slice(0, 2).join('\n')); return m ? m[1] : ''; }
+function caseOf(r) { if (!r) return ''; const c = nn(r.case); return ['1', '2', '3'].includes(c) ? c : caseFromNote(r.note) || caseFromNote(r.prevNote); }
+
 async function record(o) {
   o = o || {};
   const meta = { kind: 'work', reqId: '', reqType: '', team: nn(o.team), by: nn(o.by), fileKey: nn(o.fileKey), fileName: nn(o.fileName), page: nn(o.page), frame: nn(o.frame), nodeId: nn(o.nodeId), text: nn(o.title) };
@@ -117,15 +122,17 @@ async function record(o) {
   /* 실제 처리 시간 · 감시가 센 일(2026-12-03): from ~ at은 「보류」로 기다린 시간까지 들어 있어 작업 시간을 비교할 수 없었다.
      workMin = 「진행 중」 구간(runs) 합(분), stats = 새 세션 · 큰 대화로 닫음 · 한도 · 오류 횟수(감시가 agentEvent로 요청에 쌓음),
      screens = 고친 프레임 수, case = 요청의 케이스(예상 비용 /api/usage/estimate가 쓴다) */
+  // 남길 때 상태(2026-12-04): 사용량은 「진행 중」을 벗어날 때마다(보류 · 완료 · 대기) 다시 남는다 → 사용량 통계 「기록 일시」 아래에 보인다
+  const stNow = r ? nn(r.status) : nn(o.status); if (stNow) e.status = stNow;
   e.workMin = Math.round(wins.reduce((a, w) => a + Math.max(0, w[1] - w[0]), 0) / 6000) / 10;
   if (r) {
     if (r.stats) e.stats = r.stats;
     const fr = core.arr(r.frames).length; if (fr) e.screens = fr;
-    if (r.case) e.case = nn(r.case);
+    const cs = caseOf(r); if (cs) e.case = cs;
   }
   core.writeJson(path.join(C.histUsage, name + '.json'), e);
   core.syncWant();
   return `USAGE ${name} calls=${e.calls} input=${e.input} cacheWrite=${e.cacheWrite} cacheRead=${e.cacheRead} output=${e.output} usd=${e.usd}`;
 }
 
-module.exports = { record, logDir, jsonlFiles, rates, pcName, pcSlug, iso, stamp };
+module.exports = { record, caseOf, logDir, jsonlFiles, rates, pcName, pcSlug, iso, stamp };

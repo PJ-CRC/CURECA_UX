@@ -115,7 +115,26 @@ button{cursor:pointer}
 .dt .close-bar .btn-close{padding:6px 14px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:600;cursor:pointer}
 .dt .close-bar .btn-close:hover{border-color:var(--red);color:var(--red)}
 .dt .close-bar .none{font-size:12.5px}
-.dt .ask .af input{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13.5px;color:var(--ink)}
+.dt .ask .af{align-items:flex-end}
+.dt .ask .af textarea{flex:1;min-width:0;box-sizing:border-box;min-height:34px;max-height:180px;resize:none;overflow-y:auto;font-family:inherit;line-height:1.45;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13.5px;color:var(--ink)}
+/* 질문 고르기(2026-12-04, mdview.js picker - Workbench와 같은 모양) */
+.qpick .qblk .qopt{list-style:none;margin:6px 0 0 2.2em;padding-left:0}
+.qpick .qblk .qopt>li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;box-sizing:border-box;width:100%;min-height:30px;margin:0;padding:4px 10px 4px 27px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink-2);font-size:13px;line-height:1.4;font-weight:500;cursor:pointer;position:relative}
+.qpick .qblk .qopt>li .qsub{flex-basis:100%}
+.qpick .qblk .qopt>li::before{content:"";position:absolute;left:10px;top:15px;width:10px;height:10px;margin-top:-6px;border:1.5px solid var(--ink-3);border-radius:50%}
+.qpick .qblk .qopt>li:hover{border-color:var(--ink-3);color:var(--ink)}
+.qpick .qblk .qopt>li.sel{border-color:var(--accent);color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.qpick .qblk .qopt>li.sel::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
+.qpick .qblk .qopt>li+li{margin-top:5px}
+.qpick .qblk.qtd .qopt{margin:0;padding:0}
+.qpick .qblk.qc .qopt>li{white-space:nowrap}
+.qpick .qblk .qin{display:block;box-sizing:border-box;resize:none;overflow-y:auto;max-height:180px;font-family:inherit;line-height:1.4;width:100%;min-height:30px;margin-top:5px;padding:4px 10px;border:1px dashed var(--line-2);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
+.qpick .qblk:not(.qtd) .qin{margin-left:2.2em;width:calc(100% - 2.2em)}
+.qpick .qblk .qin.on{border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.dt .ask .qpk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px dashed color-mix(in srgb,var(--warn) 38%,transparent);font-size:12.5px;color:var(--ink-2)}
+.dt .ask .qpk span{flex:1;min-width:180px}
+.dt .ask .qpk button{min-height:30px;padding:0 12px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer}
+.listhd .nf{margin-left:8px;padding:0;border:0;background:none;color:var(--accent);font-size:13px;font-weight:600;cursor:pointer}
 .dt .ask .af button{padding:7px 14px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer}
 .dt .none{color:var(--ink-3)}
 @media (min-width:900px){
@@ -165,7 +184,7 @@ button{cursor:pointer}
       <h1>변경 이력</h1>
       <p class="one-line" title="모든 작업자의 작업 이력과 내 작업 요청을 최신순으로 보여줍니다.">모든 작업자의 작업 이력과 내 작업 요청을 최신순으로 보여줍니다.</p>
     </div>
-    <div class="app-head-act sync"><span class="msg one-line" id="syncMsg"></span><span class="badge" id="syncBadge">깃 확인 중…</span><button id="syncBtn" type="button">깃 동기화</button></div>
+    <div class="app-head-act sync"><span class="msg one-line" id="syncMsg"></span><span class="badge" id="syncBadge">공유 확인 중…</span><button id="syncBtn" type="button" title="다른 PC의 변경 이력을 받고 내 것을 올립니다(깃허브)">지금 공유</button></div>
   </header>
   <div class="bar" role="search">
     <input type="search" id="q" placeholder="검색 (요청 · 답변 · 화면 · 작업자)" aria-label="검색">
@@ -193,6 +212,8 @@ button{cursor:pointer}
 (function(){
   var PER = 10, BLOCK = 10, page = 1, filter = 'all', stF = '', q = '', whoF = '', frameF = '', rows = [], sig = '', sel = null, open = false;
   var $ = function(id){ return document.getElementById(id); };
+  /* Workbench 목록 아래 링크(2026-12-04): ?p=파일 키 &node=프레임 · &page=페이지 id로 그 화면 · 페이지 요청만(다른 PC 것 포함) */
+  var UP = new URLSearchParams(location.search), NF = { p: UP.get('p') || '', node: UP.get('node') || '', page: UP.get('page') || '' };
   var wide = window.matchMedia('(min-width:900px)');
   var esc = window.WB.esc;   // 공통(common.js)
   function fmt(t){ return t ? t.replace('T', ' ').slice(0, 16) : ''; }
@@ -233,7 +254,7 @@ button{cursor:pointer}
         status:h.kind === 'request' ? (h.status || '완료') : '작업', who:who, people:[h.by, h.doneBy], pc:h.pc,
         badge:h.reqId ? '작업 ' + (h.uid || h.reqId) : '작업', uid:h.uid || '', entry:h.id, isReq:h.kind === 'request', takeover:h.takeover, taken:taken[h.id] || '', title:h.reqId ? (h.frame || first) : (first || h.frame || '작업'),
         frame:h.frame || '', page:h.page, file:h.fileName || '', type:h.type, layout:h.layout,
-        text:h.text, note:h.note, raws:h.raws, handoff:h.handoff, work:h.work, ask:h.ask, replies:h.replies, nodeId:h.nodeId,
+        text:h.text, note:h.note, raws:h.raws, handoff:h.handoff, work:h.work, ask:h.ask, replies:h.replies, nodeId:h.nodeId, fileKey:h.fileKey || '', pageId:h.pageId || '', frames:h.frames || [], prevNote:h.prevNote,
         /* 캡처: 실제로 고친 화면들(shots), 예전 기록은 요청 화면 한 장(shot) */
         shots:(h.shots && h.shots.length ? h.shots : h.shot ? [{file:h.shot, frame:h.frame}] : []).map(function(s){ return {src:'.history/' + s.file, frame:s.frame || h.frame || ''}; }),
         images:(h.images || []).map(function(x){ return {src:'.history/' + x, full:'.history/' + x}; })});
@@ -243,7 +264,7 @@ button{cursor:pointer}
       var who = r.author || '—'; if (r.updatedBy && r.updatedBy !== r.author) who += ' → ' + r.updatedBy;
       out.push({key:'r:' + r.id, kind:'req', mine:true, rid:r.id, at:r.updatedAt || r.createdAt, status:r.status, who:who, people:[r.author, r.updatedBy],
         badge:'요청 ' + (r.uid || r.id), uid:r.uid || '', takeover:r.takeover, title:r.frame || r.id, frame:r.frame || '', page:r.page, file:r.fileName || '',
-        type:r.type, layout:r.layout, text:r.text, note:r.note, raws:r.raws, handoff:r.handoff, work:r.work, ask:r.ask, replies:r.replies, nodeId:r.nodeId,
+        type:r.type, layout:r.layout, text:r.text, note:r.note, raws:r.raws, handoff:r.handoff, work:r.work, ask:r.ask, replies:r.replies, nodeId:r.nodeId, fileKey:r.fileKey || '', pageId:r.pageId || '', frames:r.frames || [], prevNote:r.prevNote,
         images:(r.images || []).map(function(m){ return {src:m.small || m.file, full:m.file}; })});
     });
     return out.sort(function(a, b){ return (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0); });
@@ -269,6 +290,9 @@ button{cursor:pointer}
       if (stF && stGroup(r.status) !== stF) return false;
       if (whoF && (r.people || []).indexOf(whoF) < 0) return false;
       if (frameF && r.frame !== frameF) return false;
+      if (NF.p && r.fileKey && r.fileKey !== NF.p) return false;
+      if (NF.node && r.nodeId !== NF.node && !(r.frames || []).some(function(x){ return x && x.nodeId === NF.node; })) return false;
+      if (NF.page && r.pageId !== NF.page) return false;
       if (qq && [r.badge, r.uid, r.title, r.frame, r.page, r.who, r.text, r.note, r.type].join(' ').toLowerCase().indexOf(qq) < 0) return false;
       return true;
     });
@@ -297,20 +321,22 @@ button{cursor:pointer}
     if (r.handoff && r.handoff.take) h += '<p class="hoff">' + (r.status === '완료' ? '이어 받아 끝남' : '이어 받음') + ' — ' + esc((r.handoff.by || '다른 작업자') + (r.handoff.pc ? '(' + r.handoff.pc + ')' : '') + '가 ' + (r.handoff.uid || r.handoff.req || '') + '로 이어서 ' + (r.status === '완료' ? '마쳤습니다.' : '진행합니다.')) + '</p>';
     else if (r.handoff) h += '<p class="hoff">' + (r.status === '완료' ? '이어 받아 끝남' : '이어 받음') + ' — ' + esc((r.handoff.by || '다른 작업자') + (r.handoff.pc ? '(' + r.handoff.pc + ')' : '') + '의 ' + (r.handoff.uid || r.handoff.req || '') + '에서 작업 기록 「' + (r.work || '') + '」을 이어서 ' + (r.status === '완료' ? '마쳤습니다.' : '진행합니다.')) + '</p>';
     /* 답할 질문(2026-11-26): 답변은 간략한 보고서라 사람이 할 일을 먼저 */
-    var asking = !!(r.ask && r.ask.q);
+    var asking = !!(r.ask && r.ask.q), qc = '';   // qc: 질문 고르기 카드 id(이 PC = 요청 ID, 다른 PC = e:항목) - 답할 수 있을 때만
     if (asking) {
       h += '<div class="ask"><div class="aq">' + window.WBMD.view(r.ask.q) + '</div>';
       if (r.rid) {
         var opts = (r.ask.options || []).map(function(o, i){ return '<button type="button" class="opt' + (o.action === 'delete' ? ' del' : '') + '" data-ask="' + esc(r.rid) + '" data-i="' + i + '">' + esc(o.label) + '</button>'; }).join('');
         if (opts) h += '<div class="opts w-only">' + opts + '</div>';
-        if (r.ask.free !== false) h += '<div class="af w-only"><input type="text" placeholder="직접 답하기 (Enter로 보내기)" aria-label="질문에 답하기" data-draft="' + esc(r.rid) + '" value="' + esc(drafts[r.rid] || '') + '"><button type="button" data-send="' + esc(r.rid) + '">보내기</button></div>';
+        if (r.ask.free !== false) h += '<div class="af w-only"><textarea rows="2" placeholder="직접 답하기 (Ctrl+Enter 보내기 · Enter 줄 바꿈)" aria-label="질문에 답하기" data-draft="' + esc(r.rid) + '">' + esc(drafts[r.rid] || '') + '</textarea><button type="button" data-send="' + esc(r.rid) + '">보내기</button></div>';
+        qc = r.rid;
       } else if (r.isReq && r.entry) {
         /* 다른 PC 요청에 답하기(2026-12-03): 답은 .history/answers로 가고, 그 PC 서버가 1분마다 가져가 반영한다 */
-        if (sentE[r.entry]) h += '<p class="none">답을 보냈습니다. ' + esc(r.pc || '그 PC') + '의 Figma AI Run이 켜져 있으면 1 ~ 2분 안에 전해집니다.</p>';
+        if (sentE[r.entry]) h += '<p class="none">답을 보냈습니다. ' + esc(r.pc || '그 PC') + '의 Figma AI Run이 켜져 있으면 1 ~ 2분 안에 전해집니다(전해질 때까지 다시 보낼 수 없습니다).</p>';
         else {
           var ropts = (r.ask.options || []).map(function(o, i){ return o.action === 'delete' ? '' : '<button type="button" class="opt" data-rask="' + esc(r.entry) + '" data-i="' + i + '">' + esc(o.label) + '</button>'; }).join('');
           if (ropts) h += '<div class="opts w-only">' + ropts + '</div>';
-          if (r.ask.free !== false) h += '<div class="af w-only"><input type="text" placeholder="직접 답하기 (Enter로 보내기)" aria-label="질문에 답하기" data-rdraft="' + esc(r.entry) + '" value="' + esc(drafts['e:' + r.entry] || '') + '"><button type="button" data-rsend="' + esc(r.entry) + '">보내기</button></div>';
+          if (r.ask.free !== false) h += '<div class="af w-only"><textarea rows="2" placeholder="직접 답하기 (Ctrl+Enter 보내기 · Enter 줄 바꿈)" aria-label="질문에 답하기" data-rdraft="' + esc(r.entry) + '">' + esc(drafts['e:' + r.entry] || '') + '</textarea><button type="button" data-rsend="' + esc(r.entry) + '">보내기</button></div>';
+          qc = 'e:' + r.entry;
           h += '<p class="none">다른 PC(' + esc(r.pc || '') + ')의 요청입니다. 답은 그 PC의 Figma AI Run이 켜져 있을 때 1 ~ 2분 안에 전해집니다. 이 PC에서 이어 하려면 아래 「이어서 진행」.</p>';
         }
       } else h += '<p class="none">다른 PC(' + esc(r.pc || '') + ')의 요청이라 그 PC에서 답하거나, 아래 「이어서 진행」으로 이 PC에서 이어 받을 수 있습니다.</p>';
@@ -321,7 +347,10 @@ button{cursor:pointer}
       h += '<p class="close-bar w-only"><button type="button" class="btn-close" ' + (r.rid ? 'data-close="' + esc(r.rid) + '"' : 'data-rclose="' + esc(r.entry) + '"') + '>종료 처리</button>' +
         '<span class="none">더 하지 않고 「완료」로 닫습니다. 이어 가던 작업 기록은 그대로 둡니다.</span></p>';
     }
-    h += '<h3>Claude 답변</h3>' + (r.note ? '<div class="ans">' + (r.status === '보류' ? window.WBMD.card(window.WBMD.note(r.note)) : window.WBMD.note(r.note)) + '</div>' : '<p class="none">아직 답변이 없습니다.</p>');
+    /* 답한 뒤(2026-12-04): 서버가 앞 보고를 prevNote로 남긴다 - 「아직 답변이 없습니다」 대신 이어 처리 대기 + 앞 보고 접어 두기 */
+    var pv = !r.note && r.prevNote && r.prevNote.text && (r.status === '대기' || r.status === '진행 중');
+    h += '<h3>Claude 답변</h3>' + (r.note ? '<div class="ans">' + (r.status === '보류' || asking ? window.WBMD.card(window.WBMD.note(r.note)) : window.WBMD.note(r.note)) + '</div>' : '<p class="none">' + (pv ? (r.status === '대기' ? '답을 받아 이어서 처리 대기' : '답을 받아 이어서 처리하고 있습니다…') : '아직 답변이 없습니다.') + '</p>');
+    if (pv) h += '<details class="raw"><summary>앞 보고 · ' + esc(fmt(r.prevNote.at)) + ' Claude 답변</summary><div class="rb"><div class="rx">' + window.WBMD.note(r.prevNote.text) + '</div></div></details>';
     var rawMd = function(s){ return esc(s).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<code>$1</code>'); };   // 원래 답변의 **굵게** · `코드`만 모양으로(나머지는 글 그대로)
     /* 「자세히」(2026-11-18): Claude가 그 차례에 남긴 원래 답변 전체(최근 것이 위). Workbench와 같은 값 */
     var RL = (r.raws || []).filter(function(x){ return x && x.text; });
@@ -336,21 +365,25 @@ button{cursor:pointer}
     // 멈추기(이 PC 요청, 대기 · 진행 중): 「보류」로 바꾸고, 진행 중이면 백그라운드 Claude가 그 처리를 끊는다
     if (r.rid && (r.status === '대기' || r.status === '진행 중')) h += '<div class="retry stop w-only"><button type="button" data-stop="' + esc(r.rid) + '" data-st="' + esc(r.status) + '">멈추기</button><span>' + (r.status === '진행 중' ? 'Claude가 처리 중입니다. 멈추면 그때까지 반영된 것은 그대로 두고 「보류」로 바꿉니다.' : '처리 전에 멈추고 「보류」로 둡니다.') + '</span></div>';
     if (asking) {}
-    else if (r.rid && r.status === '보류' && String(r.note || '').indexOf('겹침 대기') !== 0)
+    // 넘겨 준 요청(handoff)은 다시 진행하지 않는다(2026-12-04): 다른 PC가 이어 처리 중 - 종료 처리만
+    else if (r.rid && r.status === '보류' && !r.handoff && String(r.note || '').indexOf('겹침 대기') !== 0)
       h += '<div class="retry w-only"><button type="button" data-retry="' + esc(r.rid) + '">다시 진행</button><span>원인(Claude 연결 · Figma 인증 등)을 해결했으면 다시 「대기」로 돌려 처리합니다.</span></div>';
     if (!r.mine && r.isReq && r.taken) h += '<p class="none retry-other">이 PC에서 ' + esc(r.taken) + '로 이어 받아 진행 중입니다.</p>';
     else if (!r.mine && r.isReq && (r.status === '보류' || r.status === '대기') && !(r.handoff && r.handoff.take))
       h += '<div class="retry w-only"><button type="button" data-take="' + esc(r.entry) + '" data-uid="' + esc(r.uid || r.badge) + '" data-who="' + esc(r.people[0] || '') + '">이어서 진행</button><span>' + esc((r.people[0] || '다른 작업자') + '(' + (r.pc || '') + ')') + '의 요청을 이 PC의 새 요청으로 만들어 이어서 처리합니다. 원래 요청은 「이어 받음」이 되고, 끝나면 함께 완료됩니다.</span></div>';
-    if (r.nodeId) h += '<a class="go" href="Figma_Workbench.html#' + esc(String(r.nodeId).replace(':', '-')) + '">Workbench에서 보기 ›</a>';
-    return h;
+    /* Workbench 링크(2026-12-04): 파일(?p=)을 붙여 다른 프로젝트 탭이 열려 있어도 그 파일로, 페이지 전체 요청은 #페이지 id로 */
+    var gn = r.nodeId || r.pageId;
+    if (gn) h += '<a class="go" href="Figma_Workbench.html' + (r.fileKey ? '?p=' + encodeURIComponent(r.fileKey) : '') + '#' + esc(String(gn).replace(':', '-')) + '">Workbench에서 보기 ›</a>';
+    return qc ? '<div data-qc="' + esc(qc) + '">' + h + '</div>' : h;
   }
 
   function render(){
-    var ae = document.activeElement, typing = ae && ae.dataset ? ae.dataset.draft : '';
+    var ae = document.activeElement, typing = ae && ae.dataset ? (ae.dataset.draft || (ae.dataset.rdraft ? 'r:' + ae.dataset.rdraft : '')) : '', qFocus = QP.focusOf(document.body);
     var list = listed();
     var pages = Math.max(1, Math.ceil(list.length / PER));
     if (page > pages) page = pages;
-    $('total').textContent = '총 ' + list.length + '건 · ' + page + ' / ' + pages + ' 페이지';
+    $('total').textContent = '총 ' + list.length + '건 · ' + page + ' / ' + pages + ' 페이지' + (NF.node || NF.page ? ' · Workbench에서 고른 ' + (NF.node ? '화면' : '페이지') + '만' : NF.p ? ' · 이 파일만' : '');
+    if (NF.node || NF.page || NF.p) $('total').insertAdjacentHTML('beforeend', '<button type="button" class="nf" data-nfall>모두 보기</button>');
     var slice = list.slice((page - 1) * PER, page * PER);
     /* 넓은 화면: 고른 건이 이 페이지에 없으면 첫 건을 고른다 */
     var cur = null;
@@ -374,7 +407,11 @@ button{cursor:pointer}
     h += '<button data-p="' + pages + '" ' + (page === pages ? 'disabled' : '') + ' aria-label="마지막">»</button>';
     $('pager').innerHTML = pages > 1 ? h : '';
     /* 답을 입력하던 칸은 다시 그린 뒤에도 커서를 그대로 */
-    if (typing) { var el = document.querySelector('[data-draft="' + typing + '"]'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+    // 질문 고르기(2026-12-04): 답할 수 있는 상세(data-qc)마다 선택지를 눌러 고르게(mdview.js picker, Workbench와 같음)
+    if (!document.documentElement.classList.contains('perm-ro')) Array.prototype.forEach.call(document.querySelectorAll('[data-qc]'), function(c){ QP.decorate(c, c.dataset.qc); });
+    QP.refocus(document.body, qFocus);
+    if (typing) { var el = document.querySelector(typing.indexOf('r:') === 0 ? '[data-rdraft="' + typing.slice(2) + '"]' : '[data-draft="' + typing + '"]'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+    Array.prototype.forEach.call(document.querySelectorAll('.dt .af textarea'), function(t){ if (t.value) QP.fit(t); });
   }
   function reset(){ page = 1; if (wide.matches) sel = null; render(); }
 
@@ -389,12 +426,18 @@ button{cursor:pointer}
     if (!wide.matches && open) { var n = $('rows').querySelector('button.it.on'); if (n) n.scrollIntoView({block:'nearest'}); }
   });
   /* 다시 진행 · 질문에 답하기: 넓은 화면은 오른쪽 상세, 좁은 화면은 목록 안 상세에 버튼이 있다 */
-  var drafts = {}, sentE = {};
+  var drafts = {}, sentE = {}, busy = {};   // busy: 보내는 중인 요청 - 두 번 누르기 · Ctrl+Enter 거듭 막기(2026-12-04)
+  var QP = window.WBMD.picker({
+    send: function(id, t, btn){ if (id.indexOf('e:') === 0) remoteAnswer(id.slice(2), t, false, btn); else answer(id, t, false, btn); },
+    extra: function(id){ return drafts[id]; },
+    warn: function(m){ WB.alert(m); } });
   function remoteAnswer(entry, text, resolve, b){
+    if (busy['e:' + entry] || sentE[entry]) return Promise.resolve();
+    busy['e:' + entry] = 1;
     if (b) b.disabled = true;
     return fetch('/api/answers', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({entry:entry, text:text, resolve:!!resolve, by:me()})})
-      .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); sentE[entry] = 1; delete drafts['e:' + entry]; render(); })
-      .catch(function(err){ if (b) b.disabled = false; WB.alert('답 보내기 실패\n' + err.message); });
+      .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); busy['e:' + entry] = 0; sentE[entry] = 1; delete drafts['e:' + entry]; QP.clear('e:' + entry); render(); })
+      .catch(function(err){ busy['e:' + entry] = 0; if (b) b.disabled = false; WB.alert('답 보내기 실패\n' + err.message); });
   }
   function me(){ return window.WB_ME && window.WB_ME.user ? window.WB_ME.user.name : ''; }
   function reqPost(body){
@@ -404,15 +447,21 @@ button{cursor:pointer}
   }
   function done(){ sig = ''; load(false); }
   function answer(id, text, resolve, b){
+    if (busy[id]) return Promise.resolve();
+    busy[id] = 1;
     if (b) b.disabled = true;
-    return reqPost({action:'answer', id:id, text:text, resolve:!!resolve}).then(function(){ delete drafts[id]; done(); })
-      .catch(function(err){ if (b) b.disabled = false; WB.alert(id + ' 답 보내기 실패: ' + err.message); });
+    return reqPost({action:'answer', id:id, text:text, resolve:!!resolve}).then(function(){ busy[id] = 0; delete drafts[id]; QP.clear(id); done(); })
+      .catch(function(err){ busy[id] = 0; if (b) b.disabled = false; WB.alert(id + ' 답 보내기 실패: ' + err.message); });
   }
+  // 아래 답 칸 보내기: 고를 질문(Q · C)이 있으면 골라 둔 값도 「Q1: 값」 줄로 함께(Workbench sendDraft와 같음). id = 요청 ID 또는 e:항목
   function sendDraft(id, b){
     var t = String(drafts[id] || '').trim(); if (!t) { WB.alert('답을 입력해 주세요.'); return; }
-    answer(id, t, false, b);
+    if (QP.has(b && b.closest('[data-qc]'))) { QP.send(id, b); return; }
+    if (id.indexOf('e:') === 0) remoteAnswer(id.slice(2), t, false, b); else answer(id, t, false, b);
   }
   document.addEventListener('click', async function(e){
+    if (QP.onClick(e)) return;   // 질문 선택지 고르기 · 고른 답 한 번에 보내기
+    if (e.target.closest('[data-nfall]')) { NF = { p: '', node: '', page: '' }; history.replaceState(null, '', location.pathname); reset(); return; }
     /* 고친 화면 탭: 그 화면 캡처로 바꾼다 */
     var t = e.target.closest('[data-shot]');
     if (t) {
@@ -463,7 +512,7 @@ button{cursor:pointer}
       return;
     }
     var rs = e.target.closest('[data-rsend]');
-    if (rs) { var rt = String(drafts['e:' + rs.dataset.rsend] || '').trim(); if (!rt) { WB.alert('답을 입력해 주세요.'); return; } remoteAnswer(rs.dataset.rsend, rt, false, rs); return; }
+    if (rs) { sendDraft('e:' + rs.dataset.rsend, rs); return; }
     var ro = e.target.closest('[data-rask]');
     if (ro) { var rr = rows.filter(function(x){ return x.entry === ro.dataset.rask && x.ask; })[0], rop = rr && (rr.ask.options || [])[+ro.dataset.i]; if (rop) remoteAnswer(ro.dataset.rask, rop.label, rop.action === 'done', ro); return; }
     var o = e.target.closest('[data-ask]'); if (!o) return;
@@ -480,11 +529,14 @@ button{cursor:pointer}
     }
     answer(rid, opt.label, opt.action === 'done', o);
   });
-  document.addEventListener('input', function(e){ var d = e.target.closest('[data-draft]'); if (d) drafts[d.dataset.draft] = d.value; var rd = e.target.closest('[data-rdraft]'); if (rd) drafts['e:' + rd.dataset.rdraft] = rd.value; });
+  document.addEventListener('input', function(e){ QP.onInput(e); var d = e.target.closest('[data-draft]'); if (d) drafts[d.dataset.draft] = d.value; var rd = e.target.closest('[data-rdraft]'); if (rd) drafts['e:' + rd.dataset.rdraft] = rd.value; });
+  // 답 칸(2026-12-04 여러 줄): Enter = 줄 바꿈, Ctrl+Enter = 보내기. 질문별 직접 입력 칸은 picker(Enter 보내기 · Shift+Enter 줄 바꿈)
   document.addEventListener('keydown', function(e){
-    var rd = e.target.closest && e.target.closest('[data-rdraft]');
-    if (rd && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); var rt2 = String(drafts['e:' + rd.dataset.rdraft] || '').trim(); if (rt2) remoteAnswer(rd.dataset.rdraft, rt2, false, rd.parentNode.querySelector('[data-rsend]')); return; }
-    var d = e.target.closest && e.target.closest('[data-draft]'); if (!d || e.key !== 'Enter' || e.isComposing) return;
+    if (QP.onKey(e)) return;
+    if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || e.isComposing || !e.target.closest) return;
+    var rd = e.target.closest('[data-rdraft]');
+    if (rd) { e.preventDefault(); sendDraft('e:' + rd.dataset.rdraft, rd.parentNode.querySelector('[data-rsend]')); return; }
+    var d = e.target.closest('[data-draft]'); if (!d) return;
     e.preventDefault(); sendDraft(d.dataset.draft, d.parentNode.querySelector('[data-send]'));
   });
   $('pager').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || b.disabled) return; page = +b.dataset.p; if (wide.matches) sel = null; render(); window.scrollTo({top:0, behavior: WB.sb()}); });
@@ -510,8 +562,11 @@ button{cursor:pointer}
     if (location.protocol === 'file:') { setSrv(false); $('rows').innerHTML = '<li class="empty">Figma AI Run 실행 후 http://localhost:8765/Change_History.html 에서 열어 주세요.</li>'; return; }
     Promise.all([
       fetch('/api/requests', {cache:'no-store'}).then(function(r){ return r.json(); }),
-      fetch('/api/history', {cache:'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {items:[]}; })
+      fetch('/api/history', {cache:'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {items:[]}; }),
+      // 보낸 답(2026-12-04): 그 PC가 아직 가져가지 않은 답이 있으면(sent) 새로 고친 뒤에도 답 칸을 잠근다
+      fetch('/api/asks', {cache:'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {items:[]}; })
     ]).then(function(d){
+      var sg = ''; (d[2].items || []).forEach(function(a){ if (a.sent && a.entry && !sentE[a.entry]) { sentE[a.entry] = 1; sg = 'x'; } }); if (sg) sig = '';
       setSrv(true); setSync(d[1]); window.HIST_SLUG = d[1].pcSlug || '';
       /* 팀(v0.13.0): 「내 작업 요청」도 지금 보는 팀 것만(예전 요청 = CURECA). 이력은 서버가 이미 그 팀 것만 준다 */
       if (d[1].team) d[0].items = (d[0].items || []).filter(function(r){ return (r.team || 'cureca') === d[1].team; });
@@ -525,16 +580,16 @@ button{cursor:pointer}
   function setSync(h){
     var st = h.sync, b = $('syncBadge');
     $('syncBtn').disabled = !!h.syncing;
-    if (h.syncing) { b.textContent = '깃 동기화 중…'; b.className = 'badge'; }
-    else if (!st) { b.textContent = '깃 동기화 전'; b.className = 'badge'; }
+    if (h.syncing) { b.textContent = '공유 중…'; b.className = 'badge'; }
+    else if (!st) { b.textContent = '공유 전'; b.className = 'badge'; }
     /* 잠깐 실패(retrying): 5초 뒤 다시 하고, 3번 연달아 실패해야 「실패」가 된다 */
-    else if (st.ok && st.retrying) { b.textContent = '깃 다시 시도 중'; b.className = 'badge'; }
-    else { b.textContent = st.ok ? '깃 확인 ' + (st.checkedAt || st.at || '').slice(11, 19) : '깃 동기화 실패 ' + fmt(st.checkedAt || st.at).slice(5); b.className = 'badge ' + (st.ok ? 'on' : 'off'); }
+    else if (st.ok && st.retrying) { b.textContent = '공유 다시 시도 중'; b.className = 'badge'; }
+    else { b.textContent = st.ok ? '공유 확인 ' + (st.checkedAt || st.at || '').slice(11, 19) : '공유 실패 ' + fmt(st.checkedAt || st.at).slice(5); b.className = 'badge ' + (st.ok ? 'on' : 'off'); }
     var m = st && !h.syncing ? (st.retrying ? st.message : st.ok && st.at ? '마지막으로 받은 · 올린 시각 ' + fmt(st.at).slice(5) : st.message) : '';
     $('syncMsg').textContent = m; $('syncMsg').title = m || '';
   }
   $('syncBtn').addEventListener('click', function(){
-    this.disabled = true; $('syncBadge').textContent = '깃 동기화 중…';
+    this.disabled = true; $('syncBadge').textContent = '공유 중…';
     fetch('/api/history', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'sync'})})
       .then(function(r){ return r.json(); }).then(setSync).catch(function(){});
   });

@@ -106,8 +106,10 @@ async function handle(req, res) {
   if (p === '/api/me' && M === 'GET') return sendJson(res, 200, core.meInfo());
   if (p === '/api/login' && M === 'POST') {
     const b = await bodyJson(req); const a = core.readAccount(b.id);
-    if (!a || a.active === false || !core.testPw(a, b.pw)) { await new Promise((r) => setTimeout(r, 600)); return sendJson(res, 400, { error: '아이디 또는 비밀번호가 맞지 않습니다.' }); }
-    if (C.readonly) return sendJson(res, 400, { error: '읽기 전용 모드라 로그인 상태를 저장하지 않습니다(비밀번호 확인은 맞음).' });
+    if (!a || !core.testPw(a, b.pw)) { await new Promise((r) => setTimeout(r, 600)); return sendJson(res, 400, { error: '아이디 또는 비밀번호가 맞지 않습니다.' }); }
+    // 2026-12-04: 비밀번호가 맞는데 사용 중지면 그렇다고 알린다(예전에는 「비밀번호가 맞지 않습니다」라 비밀번호만 다시 쳤다)
+    if (a.active === false) return sendJson(res, 400, { error: '사용 중지된 계정입니다 - 최고관리자에게 문의하세요.' });
+    if (C.readonly) return sendJson(res, 400, { error: '읽기 전용 PC라 로그인 상태를 저장하지 않습니다(비밀번호 확인은 맞음).' });
     core.writeLogin(a); return sendJson(res, 200, core.meInfo());
   }
   if (p === '/api/logout' && M === 'POST') { if (!C.readonly) core.writeLogin(null); return sendJson(res, 200, { ok: true }); }
@@ -115,7 +117,7 @@ async function handle(req, res) {
   if (p === '/api/me/team' && M === 'POST') {
     if (core.authRequired() && !core.currentUser()) return sendJson(res, 401, { error: '로그인이 필요합니다.', login: true });
     const b = await bodyJson(req);
-    try { if (C.readonly) throw new Error('읽기 전용 모드입니다.'); core.setMyTeam(String(b.team || '')); } catch (e) { return sendJson(res, 400, { error: e.message }); }
+    try { if (C.readonly) throw new Error('읽기 전용 PC입니다.'); core.setMyTeam(String(b.team || '')); } catch (e) { return sendJson(res, 400, { error: e.message }); }
     return sendJson(res, 200, core.meInfo());
   }
   const browser = core.isBrowser(req);
@@ -123,6 +125,12 @@ async function handle(req, res) {
   let tctx = core.currentTeam(); const qTeam = String(q.get('team') || '');
   if (qTeam && core.teamIds().includes(qTeam) && (!browser || !core.authRequired() || core.myTeams().includes(qTeam))) tctx = qTeam;
   const T = core.teamCtx(tctx);
+  // 2026-12-04: 화면이 보던 팀(X-WB-Team, common.js)과 이 PC의 지금 팀이 다르면(다른 탭에서 팀을 바꿈) 쓰기를 막는다 - 팀 A 화면에서 한 일이 팀 B에 저장되지 않게.
+  //  팀과 상관없는 것(탭 신호 · 로그인 · 팀 바꾸기 · 계정 · 업데이트 · 알림 읽음 등)과 ?team=을 붙인 호출은 그대로
+  const hTeam = String(req.headers['x-wb-team'] || '');
+  if (M === 'POST' && browser && hTeam && !qTeam && p.startsWith('/api/') && hTeam !== core.currentTeam() &&
+    !/^\/api\/(alive|bye|login|logout|me\/team|me\/password|accounts|teamprojects|update|agent\/hold|setup(\/launch)?|figma)$/.test(p))
+    return sendJson(res, 409, { error: '다른 탭에서 보는 팀을 바꿔 이 화면의 팀과 다릅니다. 새로고침한 뒤 다시 해 주세요.', teamChanged: true });
   if (/^\/\.history\/teams\/[^/]+\/config(\/|$)/.test(pl)) return send(res, 404, 'text/plain', 'not found');
   let m = /^\/\.history\/teams\/([^/]+)\//i.exec(p);
   if (browser && core.authRequired() && m && !core.myTeams().map((x) => String(x).toLowerCase()).includes(m[1].toLowerCase())) return send(res, 404, 'text/plain', 'not found');
@@ -153,7 +161,7 @@ async function handle(req, res) {
   if (p.startsWith('/api/')) {
     const h = apis.find(p, M);
     if (!h) return sendJson(res, 501, { error: '아직 Node 서버로 옮기지 않은 기능입니다: ' + M + ' ' + p });
-    if (M === 'POST' && C.readonly && !h.readSafe) return sendJson(res, 403, { error: '읽기 전용 모드(--readonly)라 바꾸는 요청은 받지 않습니다.' });
+    if (M === 'POST' && C.readonly && !h.readSafe) return sendJson(res, 403, { error: '읽기 전용 PC(--readonly)라 바꾸는 요청은 받지 않습니다.' });
     try { const out = await h.fn({ req, res, q, T, body: M === 'POST' ? () => bodyJson(req) : null, raw: (max) => readRaw(req, max), browser, qTeam, send, sendJson });
       if (out !== undefined && !res.headersSent) sendJson(res, 200, out); }
     catch (e) { if (!res.headersSent) sendJson(res, 400, { error: e.message }); }
