@@ -364,3 +364,9 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .appnav-pop .cmp .tod label:hover{background:var(--nav-chip)}
 .appnav-pop .cmp .tod label:first-child{border-bottom:1px solid var(--nav-line);margin-bottom:2px}
 .appnav-pop .cmp .tod input{margin:0;width:15px;height:15px;accent-color:var(--nav-accent)}
+/* 새 메시지 토스트(2026-12-07): 화면 가운데 2초 */
+.wb-msgtoast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483000;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:min(360px,calc(100vw - 40px));max-width:min(520px,calc(100vw - 40px));padding:28px 44px;border-radius:18px;background:rgba(24,26,30,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.25);cursor:pointer;text-align:center}
+.wb-msgtoast b{font-size:18px;font-weight:700}
+.wb-msgtoast span{font-size:14px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.wb-msgtoast.out{opacity:0;transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){.wb-msgtoast.out{transition:none}}
