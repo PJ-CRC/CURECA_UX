@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261207-180848",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-07T18:08:48+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Profile_tobe(3단계 완료 > 대기)",
+  "frame": "TI-CPW-01-P · LI-CPW-01-P",
+  "nodeId": "5320:109",
+  "type": "",
+  "text": "Profile 업데이트 메모 색 원본대로 고침",
+  "note": "TI-CPW-01-P · LI-CPW-01-P 업데이트 메모: V2.1.01 v0.3(주황) → v0.2(파랑 #B4DAFF), v2.1.03 v0.3(주황) → v0.4(보라 #C5B1FE). asis 원본 색과 같게 하고 바로 앞 버전과 같은 색이 되지 않게 함(description.md 5절 색 ① · ③). 글 · 글머리 · 순서는 그대로",
+  "shot": "shots/daye_20261207-180848.jpg"
+}
