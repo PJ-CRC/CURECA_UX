@@ -51,7 +51,7 @@ h1{margin:0;font-size:18px;font-weight:800}
 </main>
 <script>
 (function(){
-  var ORDER = ['stop', 'update', 'node', 'start', 'open'], PORT = 8765, t0 = Date.now(), lastStep = '', done = false;
+  var ORDER = ['stop', 'update', 'node', 'start', 'open'], PORT = 8765, t0 = Date.now(), lastStep = '', stepAt = Date.now(), slowShown = false, done = false;
   var $ = function(id){ return document.getElementById(id); };
   function show(step, text){
     var i = ORDER.indexOf(step);
@@ -64,7 +64,7 @@ h1{margin:0;font-size:18px;font-weight:800}
     s.src = '../workbench/.launch_progress.js?' + Date.now();
     s.onload = s.onerror = function(){ s.remove(); var p = window.WB_LAUNCH; if (!p || done) return;
       if (p.error) { $('msg').hidden = false; $('msg').className = 'msg bad'; $('msg').textContent = p.error; $('sub').textContent = '시작하지 못했습니다.'; return; }
-      if (p.step && p.step !== lastStep) { lastStep = p.step; show(p.step, p.text); }
+      if (p.step && p.step !== lastStep) { lastStep = p.step; stepAt = Date.now(); show(p.step, p.text); }
       else if (p.text && p.step === 'node') $('nodeHint').textContent = '· ' + p.text;
     };
     document.head.appendChild(s);
@@ -79,7 +79,10 @@ h1{margin:0;font-size:18px;font-weight:800}
     var s = Math.round((Date.now() - t0) / 1000);
     $('elapsed').textContent = s < 60 ? s + '초' : Math.floor(s / 60) + '분 ' + (s % 60) + '초';
     if (s === 20 && !done && lastStep === 'node') { $('msg').hidden = false; $('msg').textContent = '처음 실행이면 실행 도구(약 40MB)를 받느라 1~2분 걸릴 수 있습니다.'; }
-    if (s === 240 && !done && !(window.WB_LAUNCH && window.WB_LAUNCH.error)) { $('msg').hidden = false; $('msg').className = 'msg bad'; $('msg').textContent = '준비가 오래 걸리고 있습니다. 이 창을 닫고 Figma AI Run을 다시 실행해 보세요. 그래도 안 되면 기록 파일(server.log)을 담당자에게 보내 주세요.'; }
+    /* 2026-12-04: 실행 스크립트는 새 버전 받기 · 실행 도구 받기를 각각 5분까지 기다린다 → 「다시 실행」 안내는 지금 단계에서 그보다 오래 걸릴 때만(예전에는 전체 4분이라 받는 중에 떴다) */
+    var ss = Math.round((Date.now() - stepAt) / 1000), longStep = lastStep === 'update' || lastStep === 'node';
+    if (ss === 20 && !done && lastStep === 'update') { $('msg').hidden = false; $('msg').className = 'msg'; $('msg').textContent = '새 버전 받는 중입니다. 인터넷 상태에 따라 몇 분 걸릴 수 있습니다(최대 5분).'; }
+    if (!slowShown && ss >= (longStep ? 330 : 120) && !done && !(window.WB_LAUNCH && window.WB_LAUNCH.error)) { slowShown = true; $('msg').hidden = false; $('msg').className = 'msg bad'; $('msg').textContent = '준비가 오래 걸리고 있습니다. 이 창을 닫고 Figma AI Run을 다시 실행해 보세요. 그래도 안 되면 기록 파일(server.log)을 담당자에게 보내 주세요.'; }
     readProgress(); ping();
   }
   show('stop'); tick(); setInterval(tick, 1000);

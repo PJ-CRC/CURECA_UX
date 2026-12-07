@@ -55,26 +55,30 @@ let lastBody = '', lastAt = 0;
 function report(agentInfo) {
   if (C.readonly || !core.exists(C.histDir)) return;
   const a = agentInfo(), raw = core.readJson(path.join(C.root, 'workbench', '.agent.json')) || {}, s = core.readSetup(), lg = readLog();
+  // 앱(Code 탭) 대화로 감시하는 PC(2026-12-04): 그 대화의 watch_requests가 20초마다 .watcher.json을 쓴다. 백그라운드 감시가 없어도 90초 안이면 「앱으로 감시 중」(오류 · 알림 아님)
+  //  자동 시작을 끈 PC(autoWatch false)도 사람이 끈 것이라 「꺼둠」(오류 · 알림 아님)
+  const hb = core.readJson(path.join(C.root, 'workbench', '.watcher.json')), hbAt = hb && Date.parse(hb.at), wSec = hbAt ? Math.round((Date.now() - hbAt) / 1000) : null;
+  const appWatch = !a.alive && wSec != null && wSec < 90;
   const body = {
     pc: C.pcName, slug: C.pcSlug, user: core.meName(), os: C.isMac ? 'mac' : 'windows',
     version: String(core.readText(path.join(C.root, 'VERSION')) || '').trim(),
     // 서버가 막 켜졌을 때(5분 안, 자동 시작 켬)는 감시가 아직 안 떴을 뿐이라 「dead」(오류)가 아니라 「starting」(2026-12-04)
-    alive: !!a.alive, status: a.alive ? a.status : (a.status === 'stopped' ? 'stopped' : (s.autoWatch !== false && process.uptime() < 300) ? 'starting' : (a.status ? 'dead' : 'none')),
+    alive: !!a.alive, status: a.alive ? a.status : appWatch ? 'app' : s.autoWatch === false ? 'off' : (a.status === 'stopped' ? 'stopped' : process.uptime() < 300 ? 'starting' : (a.status ? 'dead' : 'none')),
     msg: String(a.msg || '').slice(0, 200), statusAt: String(raw.at || ''),
     claude: claudeKind(a.claude), claudeWay: String(s.claudeWay || ''), autoWatch: s.autoWatch !== false,
     events: lg.events, turns: lg.turns,
   };
-  const key = JSON.stringify(body);
+  const key = JSON.stringify(body);   // watcherAt(20초마다 바뀜)은 비교에서 빼 이력 동기화를 늘리지 않는다
   if (key === lastBody && Date.now() - lastAt < HEARTBEAT) return;
   lastBody = key; lastAt = Date.now();
-  try { fs.mkdirSync(DIR(), { recursive: true }); core.writeJson(FILE(), Object.assign({ reportAt: core.now() }, body)); } catch (e) {}
+  try { fs.mkdirSync(DIR(), { recursive: true }); core.writeJson(FILE(), Object.assign({ reportAt: core.now() }, body, { watcherAt: hb ? String(hb.at || '') : '' })); } catch (e) {}
 }
 // 개발 PC 보기: 모든 PC 파일(reportAt이 오래되면 그 PC 서버가 꺼져 있음)
 function list() {
   const out = [];
   let fs0 = []; try { fs0 = fs.readdirSync(DIR()).filter((f) => /\.json$/i.test(f)); } catch (e) {}
   const mine = String(core.readText(path.join(C.root, 'VERSION')) || '').trim();
-  for (const f of fs0) { const o = core.readJson(path.join(DIR(), f)); if (o && o.pc) out.push(Object.assign(o, { me: o.slug === C.pcSlug, behind: minorGap(o.version, mine) })); }
+  for (const f of fs0) { const o = core.readJson(path.join(DIR(), f)); if (o && o.pc) { Object.assign(o, { me: o.slug === C.pcSlug, behind: minorGap(o.version, mine) }); o.notified = verNotice(o, mine); out.push(o); } }
   return out;
 }
 
@@ -99,6 +103,11 @@ function minorGap(a, b) {
   return x[0] !== y[0] ? (y[0] - x[0]) * 100 : (y[1] || 0) - (x[1] || 0);
 }
 const NOTICE_GAP = 2;
+// 업데이트 알림을 보내는 PC(2026-12-04): 작업자 이름이 있고 14일 안에 보고했고 가운데 자리가 2 이상 뒤짐. 화면(Agents.html 「업데이트 알림 보냄」)도 이 값(list의 notified)을 쓴다
+function verNotice(x, mine, now) {
+  const age = (now || Date.now()) - (Date.parse(x.reportAt) || 0);
+  return !!(mine && x.version && x.user && !x.me && age < 14 * 86400000 && minorGap(x.version, mine) >= NOTICE_GAP);
+}
 const badSince = {};
 function noticeTick() {
   if (!isDev() || C.readonly) return;
@@ -106,18 +115,21 @@ function noticeTick() {
   for (const x of list()) {
     if (x.me) continue;
     const age = now - (Date.parse(x.reportAt) || 0);
-    if (mine && x.version && x.user && age < 14 * 86400000 && minorGap(x.version, mine) >= NOTICE_GAP) {
+    if (verNotice(x, mine, now)) {
       nt.add({ key: `ver:${x.slug}:${x.version}`, to: x.user, kind: 'update', title: 'Workbench 업데이트가 필요합니다',
         body: `${x.pc}의 Workbench가 v${x.version}입니다(최신 v${mine}). 위쪽 메뉴의 [업데이트]를 누르거나 Figma AI Run을 다시 실행하세요.` });
     }
     // 멈춘 때부터 잰다: 감시는 로그인 확인을 5분마다 다시 해 statusAt이 계속 바뀌므로, 이 서버가 처음 본 시각을 기억한다(서버를 다시 켜면 다시 잼)
-    const bad = age < 15 * 60000 && (x.status === 'login' || x.status === 'dead');
+    //  자동 시작을 끈 PC는 사람이 끈 것이라 알리지 않는다(2026-12-04, 예전 버전 PC는 status가 dead로 와도 autoWatch로 거름)
+    const bad = age < 15 * 60000 && x.autoWatch !== false && (x.status === 'login' || x.status === 'dead');
     if (!bad) { delete badSince[x.slug]; continue; }
-    if (!badSince[x.slug] || badSince[x.slug].st !== x.status) badSince[x.slug] = { st: x.status, at: now, key: `agent:${x.slug}:${x.status}:${core.now()}` };
+    // key(2026-12-04): 예전에는 이 서버가 처음 본 시각(core.now())을 넣어 개발 PC 서버를 다시 켤 때마다 같은 알림이 또 생겼다 → 공유 값(PC · 상태 · 그 PC 상태 시각의 날짜)으로
+    if (!badSince[x.slug] || badSince[x.slug].st !== x.status) badSince[x.slug] = { st: x.status, at: now, key: `agent:${x.slug}:${x.status}:${String(x.statusAt || x.reportAt || '').slice(0, 10)}` };
     const since = now - badSince[x.slug].at;
     if (since > 3600000) {
-      nt.add({ key: badSince[x.slug].key, to: 'admin', kind: 'agent', link: 'Agents.html',
-        title: `${x.user || x.pc} PC 감시가 멈춰 있습니다`, body: `${x.pc} · ${x.status === 'login' ? 'Claude 로그인 필요' : '감시 꺼짐'} · ${Math.round(since / 3600000)}시간째. 그 PC로 온 요청은 「대기」로 남습니다.` });
+      // 링크 없음(2026-12-04): 「감시 상태」(Agents.html)는 개발 PC에서만 열려 다른 PC 관리자가 누르면 열리지 않았다
+      nt.add({ key: badSince[x.slug].key, to: 'admin', kind: 'agent',
+        title: `${x.user || x.pc} PC 감시가 멈춰 있습니다`, body: `${x.pc} · ${x.status === 'login' ? 'Claude 로그인 필요' : '감시 꺼짐'} · ${Math.round(since / 3600000)}시간째. 그 PC로 온 요청은 「대기」로 남습니다. 자세한 것은 개발 PC의 「감시 상태」에서 볼 수 있습니다.` });
     }
   }
 }
@@ -132,7 +144,7 @@ function reqAdd(b) {
   const title = cut(b.title, 120); if (!title) throw new Error('title(한 줄 요약)이 필요합니다.');
   const d = new Date(), p = (n) => String(n).padStart(2, '0');
   const id = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${C.pcSlug}`;
-  const o = { id, at: core.now(), pc: C.pcName, user: core.meName(), os: C.isMac ? 'mac' : 'windows',
+  const o = { id, at: core.now(), pc: C.pcName, pcSlug: C.pcSlug, user: core.meName(), os: C.isMac ? 'mac' : 'windows',
     version: String(core.readText(path.join(C.root, 'VERSION')) || '').trim(), team: cut(b.team, 40), from: cut(b.from, 40),
     title, problem: cut(b.problem, 4000), fix: cut(b.fix, 6000), files: core.arr(b.files).map((x) => cut(x, 200)).filter(Boolean).slice(0, 30),
     status: '열림', reply: '', doneAt: '', doneBy: '' };
@@ -149,6 +161,18 @@ function reqSet(b) {
   if (b.status != null) { if (!RSTATUS.includes(b.status)) throw new Error('status는 ' + RSTATUS.join(' · ')); o.status = b.status;
     o.doneAt = b.status === '열림' ? '' : core.now(); o.doneBy = b.status === '열림' ? '' : (core.meName() || C.pcName); }
   if (b.reply != null) o.reply = cut(b.reply, 2000);
-  core.writeJson(f, o); core.syncWant(); return o;
+  core.writeJson(f, o); core.syncWant();
+  // 결과 알림(2026-12-04): 예전에는 [반영함] · [안 함]이 개발 PC 화면에만 남아 요청한 PC는 결과를 몰랐다 → 요청한 사람(이름)에게, 이름이 없으면 그 PC에만(notices pc)
+  if (o.status !== '열림') {
+    try {
+      const slug = String(o.pcSlug || o.id.split('-').slice(2).join('-'));
+      const nl = '\n';
+      require('./notices').add({ key: `devreq:${o.id}:${o.status}:${o.doneAt}`, to: o.user || '*', pc: o.user ? '' : slug, kind: 'devreq',
+        title: `개발 요청 ${o.status === '반영함' ? '반영됨' : '안 하기로 함'}: ${o.title}`.slice(0, 160),
+        body: `${o.pc}에서 ${String(o.at).slice(0, 16).replace('T', ' ')}에 남긴 개발 요청을 ${o.doneBy}님이 「${o.status}」으로 표시했습니다.` +
+          (o.reply ? nl + (o.status === '안 함' ? '이유: ' : '내용: ') + o.reply : '') + (o.status === '반영함' ? nl + '다음 업데이트를 받으면 반영됩니다.' : '') });
+    } catch (e) {}
+  }
+  return o;
 }
 module.exports = { isDev, report, list, hide, noticeTick, reqAdd, reqList, reqSet };

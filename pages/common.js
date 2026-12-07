@@ -44,7 +44,7 @@
   /* ── 시작 안내 6단계: 단계 이름과 완료 기준(시작 안내 화면 · 상단 메뉴 「시작 안내」 경고가 함께 쓴다) ──
      d = GET /api/setup 응답 {state, env} → 단계마다 true(완료) · false */
   /* 2026-11-13 8단계 → 6단계: 4 Figma 연결 = 플러그인 또는 토큰, 5 Claude 연결 = 앱(Code 탭 대화로 감시) 또는 CLI(백그라운드) — 둘 중 하나면 완료 */
-  WB.SETUP_STEPS = ['작업자 이름', 'Figma 로그인', '작업할 Figma 링크', 'Figma 연결(플러그인 또는 토큰)', 'Claude 연결(앱 또는 CLI)', '작업 이력 공유(깃허브)'];
+  WB.SETUP_STEPS = ['작업자 이름', 'Figma 로그인', '작업할 Figma 링크', 'Figma 연결(플러그인 또는 토큰)', 'Claude 연결(앱 또는 CLI)', '변경 이력 공유(깃허브)'];   // 2026-12-04 메뉴 「변경 이력」과 같은 이름
   WB.setupDone = function(d){
     var s = (d && d.state) || {}, e = (d && d.env) || {}, c = s.checks || {}, ag = e.agent || {};
     var plugin = e.pluginSeenSec != null && e.pluginSeenSec < 600;
@@ -53,7 +53,7 @@
     /* 앱: Code 탭 대화가 감시 중(하트비트 90초 안)이고 Claude에 Figma를 연결했다고 체크 */
     var app = e.watcherSec != null && e.watcherSec < 90 && !!c.connector;
     return [
-      !!String(s.user || '').trim(),
+      !!String(s.user || '').trim() || !!(window.WB_ME && WB_ME.user),   // 2026-12-04 로그인한 PC는 계정 이름이 작업자 이름(칸이 잠겨 비워 둘 수 없다)
       !!c.figma || !!e.figmaToken,
       !!WB.parseFig(s.figmaUrl),
       plugin || !!c.plugin || !!e.figmaToken,
@@ -62,9 +62,13 @@
     ];
   };
   /* 안 된 단계 이름 목록(「7. 요청 감시」처럼) */
+  /* 2026-12-04: 상단 「!」에서 빼는 단계 - 체험판은 6단계(깃허브)가 화면에 없고, 쓰기 권한이 하나도 없는 계정(읽기 전용)은
+     Figma · Claude 연결(4 · 5단계)을 쓰지 않는다. 시작 안내 화면의 칩은 그대로 보인다 */
   WB.setupMissing = function(d){
-    var ok = WB.setupDone(d);
-    return WB.SETUP_STEPS.map(function(t, i){ return ok[i] ? null : (i + 1) + '. ' + t; }).filter(Boolean);
+    var ok = WB.setupDone(d), e = (d && d.env) || {}, me = window.WB_ME;
+    var skip = { 5: !!e.demo };
+    if (me && me.required && me.user && !me.user.admin && !(me.writes || []).length) { skip[3] = true; skip[4] = true; }
+    return WB.SETUP_STEPS.map(function(t, i){ return ok[i] || skip[i] ? null : (i + 1) + '. ' + t; }).filter(Boolean);
   };
 
   /* ── 확인 · 알림 · 입력 팝업(2026-11-17): 브라우저 기본 confirm · alert · prompt 대신 쓴다 ──
@@ -295,6 +299,14 @@
             if (b.effort === undefined && ef) { b.effort = ef; ch = true; }
             if (ch) opt = Object.assign({}, opt, { body: JSON.stringify(b) });
           }
+        }
+        /* 2026-12-04: 이 화면이 보는 팀(appnav가 /api/me에서 받은 WB_TEAM)을 쓰기마다 보낸다 - 다른 탭에서 팀을 바꿨으면 서버(main.js)가 막는다 */
+        var path = u.indexOf(location.origin) === 0 ? u.slice(location.origin.length) : u;
+        if (opt && /^POST$/i.test(opt.method || '') && window.WB_TEAM && /^\/api\//.test(path)) {
+          var h = opt.headers;
+          if (h && typeof Headers !== 'undefined' && h instanceof Headers) { h = new Headers(h); h.set('X-WB-Team', window.WB_TEAM); }
+          else h = Object.assign({}, h || {}, { 'X-WB-Team': window.WB_TEAM });
+          opt = Object.assign({}, opt, { headers: h });
         }
       } catch (e) {}
       return f0.call(this, url, opt);

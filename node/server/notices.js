@@ -31,16 +31,26 @@ function add(o) {
   const id = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${C.pcSlug}-${++seq}`;
   const n = { id, at: core.now(), to: cut(o.to || '*', 60), team: cut(o.team, 40), kind: cut(o.kind, 40), title, body: cut(o.body, 2000),
     link: cut(o.link, 300), from: cut(o.from || core.meName() || C.pcName, 60), key };
+  // 2026-12-04: 계정 아이디도 남긴다 - 이름을 바꿔도 받는 사람 · 보낸 사람을 찾게(이름만 있으면 이름을 바꾼 계정에 안 보였다)
+  if (o.toId) n.toId = cut(o.toId, 40);
+  if (o.fromId) n.fromId = cut(o.fromId, 40);
+  if (o.grp) { n.grp = cut(o.grp, 40); n.cc = core.arr(o.cc).slice(0, 50).map((x) => cut(x, 60)); }   // 여러 명에게 보낸 메시지(2026-12-07)
+  if (o.pc) n.pc = cut(o.pc, 80);   // 2026-12-04: 이 PC(slug)에서만 보이는 알림(이름 없는 PC가 남긴 개발 요청의 결과)
   try { fs.mkdirSync(DIR(), { recursive: true }); core.writeJson(path.join(DIR(), id + '.json'), n); core.syncWant(); } catch (e) { return null; }
   return n;
 }
 // 이 PC 로그인 사용자에게 보이는 것: to가 '*' · 내 이름 · (관리자면) 'admin', 팀은 내 팀(빈 팀 = 모두)
 function mine() {
   const me = core.meInfo(), u = me.user, teams = (me.teams || []).map((t) => String(t.id || t).toLowerCase());
-  const name = u ? String(u.name || '') : String(core.meName() || ''), admin = u ? !!u.admin : true;
+  const name = u ? String(u.name || '') : String(core.meName() || ''), admin = u ? !!u.admin : true, uid = u ? String(u.id || '') : '';
   const rd = new Set((core.readJson(READ()) || {}).ids || []);
-  const items = all().filter((o) => !(o.kind === 'message' && name && o.from === name) && (o.to === '*' || (name && o.to === name) || (admin && o.to === 'admin')) &&
-    (!o.team || !teams.length || teams.includes(String(o.team).toLowerCase()))).map((o) => Object.assign({}, o, { read: rd.has(o.id) }));
+  // 아이디가 있으면 아이디로, 없으면(예전 알림) 이름으로 맞춘다(2026-12-04)
+  const isMe = (id, nm) => (uid && id ? id === uid : !!name && nm === name);
+  // 답장할 수 있는 사람(2026-12-04): 보낸 사람이 같은 팀 계정 목록에 없으면 [답장] 대신 안내(예전에는 누르면 「받는 사람을 찾지 못했습니다」)
+  const ppl = people(), reach = (o) => ppl.some((p) => (o.fromId ? p.id === o.fromId : p.name === o.from));
+  const items = all().filter((o) => (!o.pc || o.pc === C.pcSlug) && !(o.kind === 'message' && isMe(o.fromId, o.from)) && (o.to === '*' || isMe(o.toId, o.to) || (admin && o.to === 'admin')) &&
+    (!o.team || !teams.length || teams.includes(String(o.team).toLowerCase())))
+    .map((o) => Object.assign({}, o, { read: rd.has(o.id) }, o.kind === 'message' ? { canReply: reach(o) } : {}));
   return { items, unread: items.filter((o) => !o.read).length };
 }
 /* 메시지(2026-12-03): 알림 창에서 사람끼리 짧은 글을 보낸다. 받는 사람 = 같은 팀 계정 이름 또는 '*'(지금 보는 팀 전체)
@@ -50,21 +60,40 @@ function people() {
   if (!core.authRequired()) return [];
   const me = myNameNow(), mine = core.myTeams().map(String);
   return core.readAccounts().filter((a) => a.active !== false && a.name && a.name !== me && core.userTeams(a).some((t) => mine.includes(String(t))))
-    .map((a) => ({ name: String(a.name) })).sort((x, y) => x.name.localeCompare(y.name, 'ko'));
+    .map((a) => ({ id: String(a.id), name: String(a.name) })).sort((x, y) => x.name.localeCompare(y.name, 'ko'));
 }
 function send(b) {
-  const me = myNameNow(), to = cut(b.to, 60), body = cut(b.body, 1000);
+  const me = myNameNow(), body = cut(b.body, 1000), u = core.meInfo().user;
+  let to = cut(b.to, 60);
   if (!body) throw new Error('보낼 글을 적어 주세요.');
-  if (to !== '*' && !people().some((p) => p.name === to)) throw new Error('받는 사람을 찾지 못했습니다: ' + to);
+  // 여러 명에게(2026-12-07): toIds = 계정 아이디 목록. 사람마다 한 건씩 남기고(받는 사람 · 읽음이 사람마다 따로), 같은 grp로 묶어 받는 사람 모두(cc)를 함께 적는다
+  if (Array.isArray(b.toIds) && b.toIds.length > 1) {
+    const ps = people(), ids = [...new Set(b.toIds.map(String))].slice(0, 50);
+    const got = ids.map((id) => ps.find((x) => x.id === id));
+    const miss = ids.filter((id, i) => !got[i]);
+    if (miss.length) throw new Error('받는 사람을 찾지 못했습니다: ' + miss.join(', ') + '. 같은 팀 계정이 아니거나 사용 중지됐을 수 있습니다.');
+    const grp = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), cc = got.map((p) => p.name);
+    const out = got.map((p) => add({ to: p.name, toId: p.id, team: '', kind: 'message', title: `${me || C.pcName}님의 메시지 (${cc.length}명에게)`, body, from: me || C.pcName, fromId: u ? u.id : '', grp, cc }));
+    if (out.some((n) => !n)) throw new Error('일부를 보내지 못했습니다(이력 공유 폴더를 쓸 수 없음).');
+    return out[0];
+  }
+  if (Array.isArray(b.toIds) && b.toIds.length === 1) b = Object.assign({}, b, { toId: String(b.toIds[0]), to: '' });
+  // 받는 사람: 아이디(toId)를 먼저, 없으면 이름(2026-12-04)
+  const p = to === '*' && !b.toId ? null : people().find((x) => (b.toId ? x.id === String(b.toId) : x.name === to));
+  if ((to !== '*' || b.toId) && !p) throw new Error('받는 사람을 찾지 못했습니다' + (to ? ': ' + to : '') + '. 같은 팀 계정이 아니거나 이름이 바뀌었을 수 있습니다.');
+  if (p) to = p.name;
   const team = to === '*' ? core.currentTeam() : '';
-  const n = add({ to, team, kind: 'message', title: `${me || C.pcName}님의 메시지` + (to === '*' ? ' (팀 전체)' : ''), body, from: me || C.pcName });
+  const n = add({ to, toId: p ? p.id : '', team, kind: 'message', title: `${me || C.pcName}님의 메시지` + (to === '*' ? ' (팀 전체)' : ''), body, from: me || C.pcName, fromId: u ? u.id : '' });
   if (!n) throw new Error('보내지 못했습니다(이력 공유 폴더를 쓸 수 없음).');
   return n;
 }
 // 보낸 메시지(2026-12-03, 내 정보): 내가 보낸 메시지(최근 30일, 새것이 위). 받는 사람이 읽었는지는 PC마다 따로 남아 알 수 없다
 function sent() {
   const me = myNameNow(); if (!me) return [];
-  return all().filter((o) => o.kind === 'message' && o.from === me).map((o) => ({ id: o.id, at: o.at, to: o.to, team: o.team, body: o.body }));
+  const u = core.meInfo().user, uid = u ? String(u.id || '') : '';
+  const seen = new Set();   // 여러 명에게 보낸 것은 한 줄로(2026-12-07, to = 「이름, 이름」)
+  return all().filter((o) => o.kind === 'message' && (uid && o.fromId ? o.fromId === uid : o.from === me)).filter((o) => !o.grp || (!seen.has(o.grp) && seen.add(o.grp)))
+    .map((o) => ({ id: o.id, at: o.at, to: o.grp && o.cc && o.cc.length ? o.cc.join(', ') : o.to, team: o.team, body: o.body }));
 }
 function markRead(ids) {
   const f = READ(), cur = new Set((core.readJson(f) || {}).ids || []), live = new Set(all().map((o) => o.id));
@@ -72,4 +101,18 @@ function markRead(ids) {
   const keep = [...cur].filter((id) => live.has(id));   // 지난 알림의 읽음 표시는 버린다
   core.writeJson(f, { ids: keep }); return keep.length;
 }
-module.exports = { add, has, all, mine, markRead, people, send, sent };
+/* 계정 이름 바꾸기(2026-12-04, 계정 관리에서 부른다): 아이디가 없는 예전 알림의 받는 사람 · 보낸 사람 이름을 새 이름으로.
+   알림은 한 건에 파일 하나라 다른 PC와 겹쳐 고칠 일이 거의 없다 */
+function rename(id, from, to) {
+  from = String(from || ''); to = String(to || ''); if (!from || !to || from === to || C.readonly) return 0;
+  let n = 0;
+  for (const o of all()) {
+    let ch = false;
+    if (o.to === from && (!o.toId || o.toId === id)) { o.to = to; if (id) o.toId = id; ch = true; }
+    if (o.from === from && (!o.fromId || o.fromId === id)) { o.from = to; if (id) o.fromId = id; ch = true; }
+    if (ch) { try { core.writeJson(path.join(DIR(), o.id + '.json'), o); n++; } catch (e) {} }
+  }
+  if (n) core.syncWant();
+  return n;
+}
+module.exports = { add, has, all, mine, markRead, people, send, sent, rename };

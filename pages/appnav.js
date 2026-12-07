@@ -45,11 +45,13 @@
   /* ── 켜 둔 채 업데이트(2026-11-30): 새 버전이 있으면 버전 옆에 [업데이트 vX] 버튼. 누를 때만 업데이트(서버가 파일을 바꾸고 다시 뜬다).
         화면은 5분마다 · 탭으로 돌아올 때 묻고, 서버는 3분에 한 번까지만 실제로 확인한다(GET /api/update). 열린 화면은 저절로 새로고침하지 않고 끝나면 「새로고침」 알림 ── */
   var updEl = null, updBusy = false;
-  function note(text, btn){
+  function note(text, btn, closable){
     var t = document.getElementById('wbUpdNote');
     if (!t) { t = document.createElement('div'); t.id = 'wbUpdNote'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#14171c;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25)'; document.body.appendChild(t); }
     t.textContent = text;
     if (btn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = '새로고침'; b.style.cssText = 'font:inherit;font-weight:700;background:#fff;color:#14171c;border:0;border-radius:7px;padding:4px 12px;cursor:pointer'; b.onclick = function(){ location.reload(); }; t.appendChild(b); }
+    /* 닫기(2026-12-04): 다시 실행 안내처럼 저절로 사라지지 않는 글은 사람이 닫는다 */
+    if (closable) { var x = document.createElement('button'); x.type = 'button'; x.textContent = '닫기'; x.setAttribute('aria-label', '안내 닫기'); x.style.cssText = 'font:inherit;font-weight:700;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:7px;padding:4px 12px;cursor:pointer'; x.onclick = function(){ t.remove(); }; t.appendChild(x); }
     return t;
   }
   /* 업데이트가 끝나면 새로고침 안내는 화면 가운데 팝업으로(2026-12-01, 예전에는 아래쪽 띠라 눈에 덜 띄었다) */
@@ -64,12 +66,23 @@
     var right = nav.querySelector('.appnav-right'); if (!right) return;
     if (!u || u.dev || !u.available) { if (updEl) { updEl.remove(); updEl = null; } return; }
     if (!updEl) { updEl = document.createElement('button'); updEl.type = 'button'; updEl.className = 'badge appnav-upd'; var v = right.querySelector('.appnav-ver'); right.insertBefore(updEl, v ? v.nextSibling : right.firstChild); updEl.onclick = applyUpd; }
-    updEl.textContent = '업데이트' + (u.latest ? ' v' + u.latest : '');
-    updEl.title = (u.latest ? '새 버전(v' + u.latest + ')이 있습니다. ' : '새 버전이 있습니다. ') + '누르면 지금 업데이트합니다(서버가 몇 초 다시 뜸).' + (u.busy ? '\n지금은 ' + u.busy : '');
+    /* Claude가 처리 중이면 서버가 업데이트를 거절한다 → 글로 미리 알린다(2026-12-04, 예전에는 확인을 받은 뒤 오류) */
+    updEl.textContent = u.busy ? '처리 끝나면 업데이트' : '업데이트' + (u.latest ? ' v' + u.latest : '');
+    updEl.title = (u.latest ? '새 버전(v' + u.latest + ')이 있습니다. ' : '새 버전이 있습니다. ') + (u.busy ? '지금은 ' + u.busy + ' 끝난 뒤 업데이트할 수 있습니다.' : '누르면 지금 업데이트합니다(서버가 몇 초 다시 뜸).');
     updEl._u = u;
   }
   function checkUpd(force){ if (updBusy) return; fetch('/api/update' + (force ? '?force=1' : ''), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(drawUpd).catch(function(){}); }
   function applyUpd(){
+    if (updBusy) return;
+    /* 누를 때 처리 중인지 다시 묻는다(2026-12-04): 처리 중이면 확인 대신 이유만 */
+    fetch('/api/update', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(v){
+      if (v) drawUpd(v);
+      if (!updEl) return;
+      if (v && v.busy) { say('지금은 업데이트할 수 없습니다\n' + v.busy + '\n처리가 끝나면 다시 눌러 주세요.'); return; }
+      applyUpd2();
+    });
+  }
+  function applyUpd2(){
     var u = (updEl && updEl._u) || {};
     ask('지금 업데이트할까요? (v' + (u.current || '') + ' → ' + (u.latest ? 'v' + u.latest : '새 버전') + ')\n\n· 프로그램 파일을 바꾸고 서버를 다시 띄웁니다(몇 초).\n· 그 사이 저장 · 보내기를 누르면 실패할 수 있어 다시 눌러야 합니다.\n· 열린 화면은 끝난 뒤 새로고침하면 반영됩니다.').then(function(ok){
       if (!ok) return;
@@ -80,7 +93,8 @@
         .then(function(j){
           if (j.error) throw new Error(j.error);
           if (!j.updated) { updBusy = false; note(j.message || '이미 최신 버전입니다.'); setTimeout(function(){ var t = document.getElementById('wbUpdNote'); if (t) t.remove(); }, 5000); checkUpd(true); return; }
-          if (!j.relaunch) { note(j.message); return; }
+          /* Node가 바뀌어 여기서 다시 띄울 수 없음(2026-12-04): 버튼은 「다시 실행 필요」로 두고(updBusy 그대로 - 다시 누르지 않게) 안내는 닫을 수 있게 */
+          if (!j.relaunch) { if (updEl) { updEl.disabled = true; updEl.textContent = '다시 실행 필요'; updEl.title = j.message || 'Figma AI Run을 한 번 다시 실행해야 새 버전이 적용됩니다.'; } note(j.message || 'Figma AI Run을 한 번 다시 실행해야 새 버전이 적용됩니다.', false, true); return; }
           note('새 버전(v' + j.to + ') 파일을 받았습니다. 서버를 다시 띄우는 중…');
           // 새 서버가 새 버전으로 응답할 때까지 기다린다(최대 60초)
           var n = 0, wait = function(){ n++; fetch('/VERSION', { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(v){ if (String(v).trim() === j.to) { if (updEl) { updEl.remove(); updEl = null; } reloadAsk('업데이트했습니다 (v' + j.to + ')\n새로고침하면 새 버전 화면이 보입니다.'); } else if (n < 60) setTimeout(wait, 1000); else reloadAsk('서버가 아직 다시 뜨지 않았습니다\n잠시 뒤 새로고침하거나 Figma AI Run을 다시 실행해 주세요.'); }).catch(function(){ if (n < 60) setTimeout(wait, 1000); }); };
@@ -217,21 +231,50 @@
   var BELL_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
   /* 메시지(2026-12-03): 알림 창 위 [메시지 보내기] → 받는 사람(같은 팀 사람 · 팀 전체) + 글. 받은 메시지는 글 전체와 [답장] */
   var bellPeople = null;
+  /* 받는 사람은 계정 아이디로 고른다(2026-12-04, 이름을 바꿔도 닿게). to = 아이디 또는 이름(아이디 없는 예전 메시지의 답장) */
+  function pKey(p){ return p.id || p.name; }
+  /* 여러 명 고르기(2026-12-07): 받는 사람 드롭다운을 열어 체크 - 「우리 팀 전체」 또는 사람 여럿. 사람을 체크하면 팀 전체가 풀리고, 팀 전체를 체크하면 사람이 풀린다. 아무도 안 고르면 팀 전체.
+     닫힌 버튼에는 고른 사람(「우리 팀 전체」 · 「서보경, 정다예」 · 「서보경 외 2명」) */
+  function toBoxes(box){ return Array.prototype.slice.call(box.querySelectorAll('input[type=checkbox]')); }
+  function picked(box){ return toBoxes(box).filter(function(c){ return c.checked && c.value !== '*'; }).map(function(c){ return c.value; }); }
+  function toLabel(box){
+    var ks = picked(box), nm = (bellPeople || []).filter(function(x){ return ks.indexOf(pKey(x)) >= 0; }).map(function(x){ return x.name; });
+    box.querySelector('.tob span').textContent = !nm.length ? '우리 팀 전체' : nm.length <= 2 ? nm.join(', ') : nm[0] + ' 외 ' + (nm.length - 1) + '명';
+    toBoxes(box).forEach(function(c){ if (c.value === '*') c.checked = !nm.length; });
+  }
+  function pickTo(box, to){ if (!to) return; var p = (bellPeople || []).filter(function(x){ return x.id === to || x.name === to; })[0]; if (!p) return;
+    toBoxes(box).forEach(function(c){ c.checked = c.value === pKey(p); }); toLabel(box); }
   function bellCompose(pop, to){
-    var f = pop.querySelector('.cmp'); if (f) { if (to) { f.querySelector('select').value = to; f.querySelector('textarea').focus(); } else f.remove(); return; }
+    var f = pop.querySelector('.cmp'); if (f) { if (to) { pickTo(f.querySelector('.to'), to); f.querySelector('textarea').focus(); } else f.remove(); return; }
     f = document.createElement('div'); f.className = 'cmp';
-    f.innerHTML = '<label>받는 사람 <select aria-label="받는 사람"><option value="*">우리 팀 전체</option></select></label>' +
+    f.innerHTML = '<div class="tor"><span class="tol">받는 사람</span><div class="to"><button type="button" class="tob" aria-haspopup="true" aria-expanded="false"><span>우리 팀 전체</span></button>' +
+      '<div class="tod" role="group" aria-label="받는 사람(여러 명 고를 수 있음)" hidden><label><input type="checkbox" value="*" checked> 우리 팀 전체</label></div></div></div>' +
       '<textarea rows="3" maxlength="1000" placeholder="보낼 글 (Ctrl+Enter 보내기)" aria-label="보낼 글"></textarea>' +
       '<div class="cb"><span class="msg" role="status"></span><button type="button" class="cx">취소</button><button type="button" class="cs">보내기</button></div>';
     pop.insertBefore(f, pop.querySelector('.hd'));
-    var sel = f.querySelector('select'), ta = f.querySelector('textarea'), msg = f.querySelector('.msg'), bs = f.querySelector('.cs');
-    var fill = function(){ (bellPeople || []).forEach(function(p){ var o = document.createElement('option'); o.value = p.name; o.textContent = p.name; sel.appendChild(o); }); if (to) sel.value = to; };
+    var sel = f.querySelector('.to'), ta = f.querySelector('textarea'), msg = f.querySelector('.msg'), bs = f.querySelector('.cs');
+    var tob = sel.querySelector('.tob'), tod = sel.querySelector('.tod');
+    var fill = function(){ (bellPeople || []).forEach(function(p){ var l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.value = pKey(p); l.appendChild(c); l.appendChild(document.createTextNode(' ' + p.name)); tod.appendChild(l); }); pickTo(sel, to); };
+    var openTo = function(on){ tod.hidden = !on; tob.setAttribute('aria-expanded', String(on)); };
+    tob.onclick = function(){ openTo(tod.hidden); };
+    tod.addEventListener('change', function(e){
+      var c = e.target; if (!c || c.type !== 'checkbox') return;
+      if (c.value === '*') { if (c.checked) toBoxes(sel).forEach(function(x){ if (x !== c) x.checked = false; }); }
+      toLabel(sel);
+    });
+    f.addEventListener('click', function(e){ if (!tod.hidden && !sel.contains(e.target)) openTo(false); });
+    f.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !tod.hidden) { e.stopPropagation(); openTo(false); tob.focus(); } });
     if (bellPeople) fill(); else fetch('/api/notices/people', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : { items: [] }; }).then(function(d){ bellPeople = d.items || []; fill(); }).catch(function(){ bellPeople = []; });
     var sendIt = function(){
       var body = ta.value.trim(); if (!body) { msg.textContent = '보낼 글을 적어 주세요.'; ta.focus(); return; }
       bs.disabled = true; msg.textContent = '보내는 중…';
-      fetch('/api/notices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'send', to: sel.value, body: body }) })
-        .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); ta.value = ''; msg.textContent = '보냈습니다. 받는 사람 PC에 이력 공유로 1 ~ 2분 안에 보입니다.'; bs.disabled = false; })
+      fetch('/api/notices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify((function(){
+        var ks = picked(sel), ps = (bellPeople || []).filter(function(x){ return ks.indexOf(pKey(x)) >= 0; });
+        if (!ps.length) return { action: 'send', to: '*', body: body };
+        if (ps.length === 1) return { action: 'send', to: ps[0].name, toId: ps[0].id || '', body: body };
+        return { action: 'send', toIds: ps.map(function(p){ return p.id; }), body: body };
+      })()) })
+        .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); var n = picked(sel).length; ta.value = ''; msg.textContent = (n > 1 ? n + '명에게 ' : '') + '보냈습니다. 받는 사람 PC에 이력 공유로 1 ~ 2분 안에 보입니다.'; bs.disabled = false; })
         .catch(function(e){ msg.textContent = '보내지 못했습니다: ' + e.message; bs.disabled = false; });
     };
     bs.onclick = sendIt; f.querySelector('.cx').onclick = function(){ f.remove(); };
@@ -243,10 +286,13 @@
       var m = document.createElement('div'); m.className = 'it msg' + (!x.read ? ' new' : '');
       var mt = document.createElement('span'); mt.className = 't'; mt.textContent = x.title;
       var mb = document.createElement('span'); mb.className = 'b'; mb.textContent = x.body || '';
+      if (x.cc && x.cc.length > 1) { var mc = document.createElement('span'); mc.className = 's'; mc.textContent = '함께 받은 사람: ' + x.cc.join(', '); mb.appendChild(document.createElement('br')); mb.appendChild(mc); }
       var mf = document.createElement('span'); mf.className = 's'; mf.textContent = String(x.at || '').slice(5, 16).replace('T', ' ') + ' ';
-      var rp = document.createElement('button'); rp.type = 'button'; rp.className = 'rp'; rp.textContent = '답장';
-      rp.onclick = function(ev){ ev.stopPropagation(); bellRead([x.id]); bellCompose(m.closest('.appnav-pop'), x.from); };
-      mf.appendChild(rp); m.appendChild(mt); m.appendChild(mb); m.appendChild(mf);
+      /* 보낸 사람이 같은 팀 계정 목록에 없으면(다른 팀 · 사용 중지 · 계정 없는 PC) [답장] 대신 안내(2026-12-04, 서버 canReply) */
+      if (x.canReply === false) { var nr = document.createElement('span'); nr.className = 'nr'; nr.textContent = '· 답장할 수 없음'; nr.title = '보낸 사람이 같은 팀 계정 목록에 없어 답장할 수 없습니다(다른 팀 · 사용 중지된 계정 · 계정 없는 PC).'; mf.appendChild(nr); }
+      else { var rp = document.createElement('button'); rp.type = 'button'; rp.className = 'rp'; rp.textContent = '답장';
+        rp.onclick = function(ev){ ev.stopPropagation(); bellRead([x.id]); bellCompose(m.closest('.appnav-pop'), x.fromId || x.from); };
+        mf.appendChild(rp); } m.appendChild(mt); m.appendChild(mb); m.appendChild(mf);
       m.onclick = function(){ if (!x.read) bellRead([x.id]); };
       return m;
     }
@@ -254,7 +300,7 @@
     a.href = kind === 'n' ? (x.link || '#') : 'Change_History.html?entry=' + encodeURIComponent(x.entry);   // 이 PC · 다른 PC 요청 모두 변경 이력에서 답한다
     var t = document.createElement('span'); t.className = 't'; t.textContent = kind === 'n' ? x.title : ((x.uid || x.reqId) + ' · ' + (x.frame || x.page || '요청'));
     var s = document.createElement('span'); s.className = 's';
-    s.textContent = kind === 'n' ? ((x.body || '').split('\n')[0] + ' · ' + String(x.at || '').slice(5, 16).replace('T', ' ')) : ((x.sent ? '답 보냄(전달 대기) · ' : '') + (x.q || '').split('\n')[0] + (x.local ? '' : ' · ' + (x.pc || '다른 PC')));
+    s.textContent = kind === 'n' ? ((x.body || '').split('\n')[0] + ' · ' + String(x.at || '').slice(5, 16).replace('T', ' ')) : ((x.q || '').split('\n')[0] + (x.local ? '' : ' · ' + (x.pc || '다른 PC')));
     a.appendChild(t); a.appendChild(s);
     if (kind === 'n') a.onclick = function(ev){ if (!x.link) ev.preventDefault(); bellRead([x.id]); };
     return a;
@@ -272,7 +318,10 @@
       items.slice(0, 30).forEach(function(x){ ls.appendChild(bellItem(kind, x)); });
       pop.appendChild(hd); pop.appendChild(ls); return hd;
     };
-    sec('답할 것', bellData.a.items.length, bellData.a.items, 'a', '내 답을 기다리는 요청이 없습니다.');
+    /* 답을 이미 보낸 것(그 PC 반영 대기)은 따로 묶고 숫자에서 뺀다(2026-12-04) */
+    var aTodo = bellData.a.items.filter(function(x){ return !x.sent; }), aSent = bellData.a.items.filter(function(x){ return x.sent; });
+    sec('답할 것', aTodo.length, aTodo, 'a', '내 답을 기다리는 요청이 없습니다.');
+    if (aSent.length) sec('답 보냄 · 전달 대기', aSent.length, aSent, 'a', '');
     var nh = sec('알림', bellData.n.unread, bellData.n.items, 'n', '알림이 없습니다.');
     if (bellData.n.unread) {
       var all = document.createElement('button'); all.type = 'button'; all.textContent = '모두 읽음';
@@ -290,7 +339,7 @@
   }
   function bellDraw(){
     if (!bells) return;
-    var bt = bells.querySelector('button'), cnt = bells.querySelector('.cnt'), na = bellData.a.items.length, nn = bellData.n.unread, n = na + nn;
+    var bt = bells.querySelector('button'), cnt = bells.querySelector('.cnt'), na = bellData.a.items.filter(function(x){ return !x.sent; }).length, nn = bellData.n.unread, n = na + nn;   // 답 보낸 것은 빼고(2026-12-04)
     cnt.hidden = !n; cnt.textContent = n > 99 ? '99+' : String(n);
     bt.title = '알림 · 답할 것 ' + na + '건 · 읽지 않은 알림 ' + nn + '건'; bt.setAttribute('aria-label', n ? '알림 ' + n + '건' : '알림');
   }
@@ -329,13 +378,14 @@
       /* 열린 개발 요청 수(다른 PC Claude가 남긴 고칠 내용, 2026-11-30) */
       fetch('/api/devreq', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
         if (!d || !d.open) return;
-        var n = document.createElement('span'); n.className = 'appnav-n'; n.textContent = d.open; n.title = '열린 개발 요청 ' + d.open + '건';
+        var n = document.createElement('span'); n.className = 'appnav-n'; n.textContent = d.open; n.title = '처리 전 개발 요청 ' + d.open + '건';   // 화면 이름 「처리 전」과 같게(2026-12-04)
         ag.appendChild(n); fitNav();
       }).catch(function(){});
     }
     if (!m || !m.required) { wbBells(); return; }
     if (!m.user) { location.replace('/Login.html?next=' + encodeURIComponent(location.pathname + location.search + location.hash)); return; }
     window.WB_ME = m;
+    setupWarn();   // 계정을 알았으니 다시(로그인 이름 = 1단계, 읽기 전용 계정은 4 · 5단계 뺌 - common.js, 2026-12-04)
     var pageMenu = {}; (m.menus || []).forEach(function(x){ (x.pages || [x.page]).forEach(function(p){ pageMenu[p] = x.key; }); });
     /* 읽기 · 쓰기: 이 페이지 메뉴의 쓰기 권한이 없으면 html.perm-ro — 페이지의 .w-only(수정 요청 등 바꾸는 버튼)를 숨기고 .ro-only 안내를 보인다(서버도 막는다) */
     window.WB_CAN_WRITE = function(k){ return (m.writes || []).indexOf(k) >= 0; };
@@ -354,7 +404,7 @@
     }
     var right = nav.querySelector('.appnav-right');
     if (right && ro) {
-      var rb = document.createElement('span'); rb.className = 'badge appnav-ro'; rb.textContent = '보기 전용';
+      var rb = document.createElement('span'); rb.className = 'badge appnav-ro'; rb.textContent = '읽기 전용';   // 권한 이름은 「읽기 전용」(2026-12-04)
       rb.title = '「' + curMenu.label + '」 메뉴는 읽기 권한만 있습니다. 쓰기(' + curMenu.write + ')는 최고관리자에게 「' + curMenu.label + ' · 쓰기」 권한을 요청하세요.';
       right.insertBefore(rb, right.firstChild);
     }
@@ -377,7 +427,7 @@
         selT.onchange = function(){
           selT.disabled = true;
           fetch('/api/me/team', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ team: selT.value }) })
-            .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); location.reload(); })
+            .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); window.WB_TEAM = selT.value; teamTell(selT.value); location.reload(); })
             .catch(function(e){ (window.WB && WB.alert ? WB.alert : alert)(e.message); selT.disabled = false; selT.value = m.team; });
         };
       }
@@ -403,6 +453,22 @@
     });
     var us = document.getElementById('userSave'); if (us) us.hidden = true;
   }).catch(function(){});
+
+  /* ── 팀이 바뀌면 다른 탭에도 알린다(2026-12-04) ──
+     보는 팀은 이 PC에 하나라(서버 currentTeam) 한 탭에서 바꾸면 다른 탭은 예전 팀 화면인 채 새 팀에 저장됐다.
+     바꾼 탭이 localStorage에 적으면 다른 탭이 storage 이벤트로 받아 「새로고침」 띠를 띄운다. 서버도 화면이 보내는 팀(X-WB-Team, common.js)이 다르면 쓰기를 막는다 */
+  function teamTell(t){ try { localStorage.setItem('wb.team.changed', JSON.stringify({ team: t, at: Date.now() })); } catch (x) {} }
+  window.addEventListener('storage', function(e){
+    if (e.key !== 'wb.team.changed' || !e.newValue || window.WB_TEAM == null) return;
+    var t = ''; try { t = JSON.parse(e.newValue).team || ''; } catch (x) { return; }
+    if (!t || t === window.WB_TEAM || document.getElementById('wbTeamBar')) return;
+    var nm = ((window.WB_TEAMS || []).filter(function(x){ return x.id === t; })[0] || {}).name || t;
+    var bar = document.createElement('div'); bar.className = 'wb-off'; bar.id = 'wbTeamBar'; bar.setAttribute('role', 'alert');
+    bar.innerHTML = '<span><b>팀이 바뀌었습니다 - 새로고침</b><i style="font-style:normal"></i></span><button type="button">새로고침</button>';
+    bar.firstChild.lastChild.textContent = ' 다른 탭에서 보는 팀을 「' + nm + '」(으)로 바꿨습니다. 이 화면은 예전 팀이라 새로고침해야 저장할 수 있습니다.';
+    bar.querySelector('button').onclick = function(){ location.reload(); };
+    document.body.appendChild(bar);
+  });
 
   /* ── 넘치면 단계별로 줄이기 ──
      창 폭 기준(@media)만으로는 메뉴 수 · 사용 한도 · 팀 · 계정 이름 길이에 따라 오른쪽(로그아웃)이 잘렸다(2026-11-10).

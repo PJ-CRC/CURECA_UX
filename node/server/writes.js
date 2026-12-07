@@ -69,7 +69,7 @@ module.exports = function register(on, h) {
     saveHistEntry(name, { id: name, kind: 'request', team: core.itemTeam(r), status: nn(r.status), at: nn(r.updatedAt), createdAt: nn(r.createdAt), by: nn(r.author), doneBy: nn(r.updatedBy), pc: C.pcName,
       reqId: nn(r.id), fileKey: nn(r.fileKey), fileName: nn(r.fileName), page: nn(r.page), pageId: nn(r.pageId), frame: nn(r.frame), nodeId: nn(r.nodeId),
       type: nn(r.type), layout: nn(r.layout), text: nn(r.text), note: nn(r.note), shot, shots, images: att,
-      frames: core.arr(r.frames).filter(Boolean), marks: core.arr(r.marks).filter(Boolean), ask: r.ask === undefined ? null : r.ask, replies: core.arr(r.replies).filter(Boolean), raws: core.arr(r.raws).filter(Boolean), work: nn(r.work), handoff: r.handoff || null,
+      frames: core.arr(r.frames).filter(Boolean), marks: core.arr(r.marks).filter(Boolean), ask: r.ask === undefined ? null : r.ask, replies: core.arr(r.replies).filter(Boolean), raws: core.arr(r.raws).filter(Boolean), work: nn(r.work), handoff: r.handoff || null, prevNote: r.prevNote || null,
       uid: nn(r.uid) || core.reqUid(C.pcSlug, nn(r.id)), case: nn(r.case), takeover: r.takeover || null });
   }
   function histRemove(id) {
@@ -156,16 +156,21 @@ module.exports = function register(on, h) {
     let afs = []; try { afs = fs.readdirSync(ad).filter((n) => n.endsWith('.json') && n.startsWith(C.pcSlug + '_')).sort(); } catch (e) {}
     for (const n of afs) {
       const f = path.join(ad, n), a = core.readJson(f);
-      const done = (why) => { try { const o = Object.assign({}, a || {}, { result: why, doneAt: core.now() }); fs.mkdirSync(path.join(ad, 'done'), { recursive: true }); core.writeJson(path.join(ad, 'done', n), o); fs.rmSync(f, { force: true }); core.syncWant(); } catch (e) {} };
+      const done = (why) => { try { const o = Object.assign({}, a || {}, { result: why, doneAt: core.now() }); fs.mkdirSync(path.join(ad, 'done'), { recursive: true }); core.writeJson(path.join(ad, 'done', n), o); fs.rmSync(f, { force: true }); core.syncWant(); } catch (e) {}
+        // 반영 못 한 답(2026-12-04): 보낸 사람은 모르고 지나갔다 - 그 사람에게 알림을 남긴다
+        if (why !== '반영' && a && nn(a.by)) { try { require('./notices').add({ to: nn(a.by), team: x0 ? core.itemTeam(x0) : '', kind: 'answer', key: 'answer-fail-' + n, title: `${C.pcName}의 ${nn(a.reqId)}에 보낸 ${a.close ? '종료 처리' : '답'}을 반영하지 못했습니다`, body: `이유: ${why}
+보낸 글: ${nn(a.text).slice(0, 300)}`, link: 'Change_History.html', from: C.pcName }); } catch (e) {} } };
+      let x0 = null;
       if (!a || a.to !== C.pcSlug || !nn(a.text).trim()) { done('형식이 맞지 않음'); continue; }
-      const x = items.find((i) => i.id === nn(a.reqId));
+      const x = items.find((i) => i.id === nn(a.reqId)); x0 = x || null;
       if (!x) { done('요청 없음'); continue; }
       // 종료 처리(close)는 보류 · 대기 · 멈춘 요청도 닫는다. 답은 「보류」(멈추지 않은)만
-      if (a.close ? !['보류', '대기'].includes(nn(x.status)) : (nn(x.status) !== '보류' || x.stopped)) { done(`「${nn(x.status)}」라 반영하지 않음`); continue; }
+      //  2026-12-04: 질문이 남은 「완료」(예전 데이터)도 답을 기다리는 것으로 본다
+      if (a.close ? !['보류', '대기'].includes(nn(x.status)) : (!(nn(x.status) === '보류' || (nn(x.status) === '완료' && x.ask)) || x.stopped)) { done(`「${nn(x.status)}」라 반영하지 않음`); continue; }
       x.replies = core.arr(x.replies).filter(Boolean).concat([{ at: core.now(), by: nn(a.by), q: x.ask ? nn(x.ask.q) : nn(x.note), text: nn(a.text).trim(), from: nn(a.pc), close: !!a.close || undefined }]);
       x.ask = null;
       if (a.close) { x.status = '완료'; x.stopped = null; x.note = `종료 처리 — 더 하지 않고 닫았습니다 (${nn(a.by) || '사람'} · ${nn(a.pc)}${nn(a.text).replace(/^종료 처리( - )?/, '') ? ' · ' + nn(a.text).replace(/^종료 처리( - )?/, '') : ''}).` + (nn(x.note) ? '\n\n' + nn(x.note) : ''); }
-      else if (a.resolve) x.status = '완료'; else { x.status = '대기'; x.note = ''; }
+      else if (a.resolve) x.status = '완료'; else { if (nn(x.note).trim()) x.prevNote = { at: nn(x.updatedAt), text: nn(x.note) }; x.status = '대기'; x.note = ''; }   // prevNote: 앞 보고를 남김(2026-12-04)
       x.updatedAt = core.now(); x.updatedBy = nn(a.by); histFromRequest(x); changed = true; done('반영');
     }
     const open = items.filter((x) => !x.stopped && (nn(x.status) === '보류' || nn(x.status) === '대기'));
@@ -324,10 +329,11 @@ module.exports = function register(on, h) {
     return out;
   }
   // 고칠 화면 · 연관 항목 찾기 결과를 그 수정본 옆에(Save-CheckLog, 깃으로 공유)
+  //  다른 PC도 이 파일로 「누가 찾음 · 찾는 중 · 반영함」을 보고 같은 수정을 다시 찾지 않는다(2026-12-07, UX_Guide.html allChecks). 요청(add) · 멈춤(stop)에도 남긴다
   function saveCheckLog(j) {
     const T = core.teamCtx(core.itemTeam(j)), gid = nn(j.guide), rv = nn(j.revTo);
     if (!GID_RE.test(gid) ||!/^[A-Za-z0-9_-]{1,80}$/.test(rv) || !core.exists(path.join(T.guideRoot, gid, 'rev', rv + '.json'))) return;
-    try { core.writeJson(path.join(T.guideRoot, gid, 'rev', `${rv}.check-${C.pcSlug}-${j.id}.json`), { jobId: nn(j.id), pc: C.pcName, by: nn(j.by), at: core.now(), status: nn(j.status), note: nn(j.note), scope: nn(j.scope), fileKey: nn(j.fileKey), items: core.arr(j.items).filter(Boolean) }); core.syncWant(); } catch (e) {}
+    try { core.writeJson(path.join(T.guideRoot, gid, 'rev', `${rv}.check-${C.pcSlug}-${j.id}.json`), { jobId: nn(j.id), pc: C.pcName, by: nn(j.by), at: core.now(), status: nn(j.status), note: nn(j.note), scope: nn(j.scope), fileKey: nn(j.fileKey), revFrom: nn(j.revFrom), text: nn(j.text).slice(0, 3000), copyOf: j.copyOf || undefined, items: core.arr(j.items).filter(Boolean) }); core.syncWant(); } catch (e) {}
   }
   // ── 자동 캡처 목록(auto-plan): Workbench가 구분(페이지)을 열면 캡처 없는 프레임 전체를 받을 순서대로 맡긴다(파일마다 하나, 나중 것이 앞 것을 바꾼다).
   //  서버는 플러그인이 캡처 작업을 물어볼 때(GET /api/jobs?kind=capture, Origin null)마다 「대기」 자동 캡처가 AUTO_KEEP개가 되게 이 목록에서 채운다.
@@ -381,9 +387,23 @@ module.exports = function register(on, h) {
   function jobUsage(j, T) {
     const wins = core.arr(j.runs).filter((w) => w && w.from && w.to), id = nn(j.id);
     setTimeout(() => {
-      usage.record({ wins, by: nn(j.by), title: jobTitle(j, T), team: nn(j.team) || T.team, fileKey: nn(j.fileKey), nodeId: nn(j.nodeId), strict: true })
+      usage.record({ wins, by: nn(j.by), title: jobTitle(j, T), team: nn(j.team) || T.team, fileKey: nn(j.fileKey), nodeId: nn(j.nodeId), strict: true, status: nn(j.status) })   // status: 사용량 통계 「기록 일시」 아래 상태(2026-12-04)
         .then((o) => console.log(`  [${core.now()}] 사용량 ${id} ${o}`)).catch((e) => console.log(`  [${core.now()}] 사용량 기록 실패 ${id}: ${e.message}`));
     }, 5000);
+  }
+  // 논의 대상(DS) 처리 표시(2026-12-04): 작업 목록(jobs.json)은 PC마다라 다른 PC는 이 DS에 답 · 정리안이 걸려 있는 줄 몰라 같은 항목에 또 답했다.
+  //  plan 작업이 DS를 대상으로 쌓이거나 상태가 바뀔 때 그 팀 규칙 저장소 discussions/.busy/{DS}.json에 {job, sub, by, pc, status, at}을 남기고(.history = 깃 공유),
+  //  대기 · 진행 중 · 확인 대기를 벗어나면 지운다(그 작업이 남긴 표시만). 화면은 /api/plan/files?dir=discussions의 busy로 읽고 하루 지난 표시는 버린다
+  function planMark(j) {
+    try {
+      if (!j || j.kind !== 'plan' || !/^DS-\d{4}$/.test(nn(j.target))) return;
+      const dir = path.join(core.teamCtx(core.itemTeam(j)).guideRoot, 'discussions', '.busy'), f = path.join(dir, nn(j.target) + '.json');
+      if (['대기', '진행 중', '확인 대기'].includes(nn(j.status))) {
+        fs.mkdirSync(dir, { recursive: true });
+        core.writeJson(f, { job: nn(j.id), sub: nn(j.sub), by: nn(j.by) || core.meName(), pc: C.pcName, status: nn(j.status), at: core.now() });
+      } else { const o = core.readJson(f); if (o && o.job === nn(j.id) && o.pc === C.pcName) fs.rmSync(f, { force: true }); else return; }
+      core.syncWant();
+    } catch (e) {}
   }
   on('POST', '/api/jobs', async ({ req, body, T }) => {
     const b = await body();
@@ -466,7 +486,14 @@ module.exports = function register(on, h) {
           // ds-new · DS-0000 = 논의 대상(새 흐름, 2026-11-12). pv-* · PV · PD · CA는 예전 구조를 쓰는 PC를 위해 남긴다
           // follow = 후속 확인 답(2026-12-04): plan.result 'same'(그대로 · 줄만 고침) | 'changed'(바뀜 · 정리안 → answer-apply)
           if (nn(b.sub) === 'follow' && !['same', 'changed'].includes(nn((b.plan || {}).result))) throw new Error('후속 확인 답은 「그대로 맞음」 · 「바뀜」 중 하나여야 합니다');
-          if (!['ds-new', 'pv-new', 'pv-decide', 'answer', 'answer-apply', 'follow'].includes(nn(b.sub))) throw new Error('알 수 없는 처리: ' + nn(b.sub));
+          // ds-hold · ds-unhold · ds-reopen(2026-12-04): 보류로 미루기 · 다시 꺼내기(보류 → 논의 중) · 다시 열기(종료 → 논의 중) — Claude가 상태 · 4절 기록 · list.md를 고친다(plan.md)
+          if (!['ds-new', 'pv-new', 'pv-decide', 'answer', 'answer-apply', 'follow', 'ds-hold', 'ds-unhold', 'ds-reopen'].includes(nn(b.sub))) throw new Error('알 수 없는 처리: ' + nn(b.sub));
+          if (['ds-hold', 'ds-reopen'].includes(nn(b.sub)) && !nn((b.plan || {}).reason).trim()) throw new Error('이유를 적어 주세요.');
+          // 다른 PC에서 이 DS를 처리 중 · 확인 대기면 받지 않는다(2026-12-04, planMark 표시 · 하루 지난 것은 무시)
+          if (/^DS-\d{4}$/.test(nn(b.target)) && nn(b.sub) !== 'answer-apply' && !b.force) {
+            const mk = core.readJson(path.join(core.teamCtx(b.team ? nn(b.team) : T.team).guideRoot, 'discussions', '.busy', nn(b.target) + '.json'));
+            if (mk && mk.pc && mk.pc !== C.pcName && Date.now() - (Date.parse(mk.at) || 0) < 86400000) throw new Error(`다른 PC(${nn(mk.pc)} · ${nn(mk.by) || '누군가'})에서 이 항목을 처리 중입니다(${nn(mk.status)}). 그 PC에서 끝난 뒤 다시 보내 주세요.`);
+          }
           if (!['pv-new', 'ds-new'].includes(nn(b.sub)) && !/^(DS|PV|PD|CA)-\d{4}(-[A-Z])?$/.test(nn(b.target))) throw new Error('잘못된 항목 ID: ' + nn(b.target));
           if (nn(b.sub) === 'pv-decide' && !core.canApprove(req, 'pv')) throw new Error('임시 정책 승인 · 반려 권한이 없습니다. 최고관리자에게 「승인 권한 · 임시 정책 승인 · 반려」를 요청하세요.');
           if (nn(b.sub) === 'pv-decide') hit = items.find((x) => x.kind === 'plan' && x.target === nn(b.target) && x.sub === 'pv-decide' && ['대기', '진행 중'].includes(x.status)) || null;
@@ -490,6 +517,11 @@ module.exports = function register(on, h) {
             guide: kind === 'guide-check' || kind === 'guide-edit' ? nn(b.guide) : '', revFrom: nn(b.revFrom), revTo: nn(b.revTo), items: kind === 'text' ? core.arr(b.items) : [],
             status: '대기', note: '', by: nn(b.by), takenBy: '', createdAt: now, updatedAt: now };
           if (kind === 'guide-check') hit.scope = nn(b.scope) === 'spec' ? 'spec' : '';
+          // 다른 PC 찾기 결과로 반영(2026-12-07): Claude가 다시 찾지 않고 그 결과(items)를 이 PC 작업으로 받아 바로 「완료」 - 반영 여부를 여기서 정하면 check 파일로 그 PC에도 보인다
+          if (kind === 'guide-check' && b.copyOf && typeof b.copyOf === 'object' && nn(b.copyOf.jobId)) {
+            hit.copyOf = { pc: nn(b.copyOf.pc).slice(0, 80), jobId: nn(b.copyOf.jobId).slice(0, 20), by: nn(b.copyOf.by).slice(0, 80) };
+            hit.items = core.arr(b.items).filter((x) => x && typeof x === 'object').slice(0, 200); hit.note = nn(b.note); hit.status = '완료';
+          }
           if (kind === 'guide-edit' && nn(b.file)) hit.file = nn(b.file);
           if ((kind === 'guide-edit' || kind === 'prototype-edit') && srcs.length) hit.files = saveUploads(hit.id, srcs);
           if (kind === 'capture' && b.auto) hit.auto = true;
@@ -537,6 +569,7 @@ module.exports = function register(on, h) {
         if (!['대기', '진행 중'].includes(prev)) throw new Error(`「${prev}」인 작업은 멈출 수 없습니다(대기 · 진행 중만).`);
         const who = nn(b.by) || core.meName() || '사람', hm = now.slice(11, 16);
         hit.status = '취소'; hit.stopped = { by: who, at: now, was: prev };
+        if (nn(hit.kind) === 'transfer') hit.phase = 'stopped';   // 옮기기 멈추기(2026-12-04, Workbench 진행 줄): 붙여넣는 중 고리(phase pasting)도 끊긴다
         hit.note = `멈춤 — ${who}가 ${hm}에 멈췄습니다.` + (prev === '진행 중' ? ' 그때까지 Claude가 고친 것은 그대로 남습니다(수정 이력에서 볼 수 있음).' : '') + ' 다시 하려면 새로 요청하세요.';
         hit.updatedAt = now;
         if (prev === '진행 중') { try { const cf = path.join(C.root, 'workbench', '.agent_cancel'); const old = String(core.readText(cf) || ''); core.writeText(cf, (old ? old + '\n' : '') + hit.id); } catch (e) {} }
@@ -571,7 +604,8 @@ module.exports = function register(on, h) {
     // 300개를 넘으면 오래된 것부터 버리되, 끝나지 않은 옮기기 작업은 남긴다(자동 캡처에 밀려 사라지지 않게, 2026-11-17)
     if (items.length > 300) { let k = 0; items = items.filter((x) => (x.kind === 'transfer' && ['대기', '진행 중'].includes(x.status)) || ++k <= 300); }
     core.writeJson(C.jobFile, { version: (parseInt(jj.version, 10) || 0) + 1, items });
-    if (b.action === 'update' && hit && hit.kind === 'guide-check') saveCheckLog(hit);
+    if (hit && hit.kind === 'guide-check' && ['add', 'update', 'stop'].includes(nn(b.action))) saveCheckLog(hit);
+    if (hit && hit.kind === 'plan' && ['add', 'update', 'stop'].includes(nn(b.action))) planMark(hit);   // 다른 PC에 보이는 DS 처리 표시(2026-12-04)
     if (jobUsageId && hit && CLAUDE_JOBS.includes(nn(hit.kind))) jobUsage(hit, T);
     // 복사 옮기기를 맡기면 ① 탭을 앞으로(뒤에 있는 탭의 플러그인은 거의 멈춰 있다 — keys.js showTab)
     //  그 전에 지금 창 상태(맨 앞 창 · Figma 최소화)를 작업에 적어 두고, 끝나면 되돌린다(restoreWin)
@@ -584,7 +618,13 @@ module.exports = function register(on, h) {
       })().catch(() => {});
     }
     // 프로토타입을 만들거나 고치거나 맞추면: 그때의 페이지 프레임 목록을 기준으로 남긴다(뒤에 생긴 화면만 「화면 추가됨」)
-    if (b.action === 'update' && hit && /^prototype/.test(nn(hit.kind)) && nn(hit.status) === '완료' && hit.proto && h.protoSnapshot) { try { h.protoSnapshot(nn(hit.proto)); } catch (e) {} }
+    //  맞추기(prototype-sync, 2026-12-04): 고른 화면만 맞춘 것이라 기준 목록을 새로 찍지 않고(고르지 않은 「화면 추가됨」이 사라졌다) 맞춘 화면에 frames[].syncedAt만 남긴다(api.js stale이 화면마다 봄)
+    if (b.action === 'update' && hit && nn(hit.kind) === 'prototype-sync' && nn(hit.status) === '완료' && hit.proto && GID_RE.test(nn(hit.proto))) {
+      try {
+        const mf = path.join(C.protoRoot, nn(hit.proto), 'meta.json'), m = core.readJson(mf), ids = new Set(core.arr(hit.frames).map((x) => x && nn(x.nodeId)).filter(Boolean)), at = core.now();
+        if (m && ids.size) { for (const fr of core.arr(m.frames)) if (fr && ids.has(nn(fr.nodeId))) fr.syncedAt = at; core.writeJson(mf, m); }
+      } catch (e) {}
+    } else if (b.action === 'update' && hit && /^prototype/.test(nn(hit.kind)) && nn(hit.status) === '완료' && hit.proto && h.protoSnapshot) { try { h.protoSnapshot(nn(hit.proto)); } catch (e) {} }
     return { ok: true, job: hit };
   });
 
@@ -1188,6 +1228,35 @@ module.exports = function register(on, h) {
     throw new Error('알 수 없는 action: ' + act);
   });
 
+  // ── POST /api/backlog {action:'exclude', id, reason} — 화면설계서 작업대기에서 반영 대기 항목 제외(2026-12-04) ──
+  //  규칙 저장소 reference-rules/pending-changes.md 4절: 상태를 「제외 (날짜, 이유)」로 바꾸고 그 줄을 내용 그대로 pending/open.md → pending/closed.md로 옮긴다
+  //  (closed.md에서는 같은 CID의 마지막 줄 다음, 없으면 표 끝). 「대기」 항목만(작업 중은 그 작업에서 정한다). pending/open.md를 쓰는 팀만
+  on('POST', '/api/backlog', async ({ req, body, T }) => {
+    const b = await body();
+    if (!core.canWrite(req, ['plan'])) throw new Error(core.roMsg('plan'));
+    if (nn(b.action) !== 'exclude') throw new Error('알 수 없는 action: ' + nn(b.action));
+    const id = nn(b.id).trim(), why = nn(b.reason).replace(/[\r\n|]+/g, ' ').trim().slice(0, 200);
+    if (!id) throw new Error('항목 ID가 없습니다.'); if (!why) throw new Error('제외하는 이유를 적어 주세요.');
+    const dir = path.join(T.guideRoot, 'pending'), fo = path.join(dir, 'open.md'), fc = path.join(dir, 'closed.md');
+    if (!core.exists(fo)) throw new Error('이 팀은 pending/open.md를 쓰지 않아 화면에서 제외할 수 없습니다. 화면 정의서의 반영 대기 목록에서 고쳐 주세요.');
+    const cells = (l) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((x) => x.trim());
+    const L = String(core.readText(fo) || '').split(/\r?\n/), i = L.findIndex((l) => /^\s*\|/.test(l) && cells(l)[0] === id);
+    if (i < 0) throw new Error('반영 대기 목록(open.md)에서 항목을 찾지 못했습니다: ' + id);
+    const c = cells(L[i]), st = c[c.length - 1];
+    if (!/^대기/.test(st)) throw new Error(`「${st}」인 항목은 여기서 제외할 수 없습니다(「대기」만).`);
+    const who = core.meName() || '사람', day = core.now().slice(0, 10);
+    const line = L[i].replace(/\|[^|]*\|\s*$/, `| 제외 (${day}, ${why} · ${who}) |`), cid = (/\(([^()]+)\)\s*$/.exec(c[2] || '') || [])[1] || '';
+    let ct = String(core.readText(fc) || '');
+    if (!ct.trim()) { const hd = L.filter((l) => /^\s*\|/.test(l)).slice(0, 2); ct = `# 끝난 반영 대기 항목\n\n> 반영을 마쳤거나(\`반영 완료\`) 제외한(\`제외\`) 항목입니다. 쓰는 법은 [reference-rules/pending-changes.md](../reference-rules/pending-changes.md)입니다.\n\n${hd.join('\n')}\n`; }
+    const nl = /\r\n/.test(ct) ? '\r\n' : '\n', CL = ct.split(/\r?\n/);
+    let at = -1, last = -1; CL.forEach((l, k) => { if (/^\s*\|/.test(l)) { last = k; if (cid && cells(l)[2] && cells(l)[2].endsWith(`(${cid})`)) at = k; } });
+    CL.splice((at >= 0 ? at : last) + 1, 0, line);
+    core.writeText(fc, CL.join(nl));
+    L.splice(i, 1); core.writeText(fo, L.join(/\r\n/.test(String(core.readText(fo) || '')) ? '\r\n' : '\n'));
+    core.syncWant();
+    return { ok: true, id, status: `제외 (${day}, ${why} · ${who})` };
+  });
+
   // ── POST /api/upload?name=: UX 문서 만들기 참고 파일(이 PC에만, 작업을 만들 때 옮김) ──
   const UP_EXT = ['md', 'markdown', 'txt', 'csv', 'tsv', 'json', 'html', 'htm', 'pdf', 'docx', 'xlsx', 'pptx', 'png', 'jpg', 'jpeg', 'gif', 'webp'], UP_MAX = 20 * 1024 * 1024;
   on('POST', '/api/upload', async ({ q, raw }) => {
@@ -1203,13 +1272,26 @@ module.exports = function register(on, h) {
   });
 
   // ── POST /api/prototypes {action:'delete', id} — 프로토타입 지우기(prototypes/_trash로 옮김) ──
-  on('POST', '/api/prototypes', async ({ body, T }) => {
+  on('POST', '/api/prototypes', async ({ body, T, req }) => {
     const b = await body();
+    // 팀 목록에서 내리기(2026-12-04, 최고관리자): 다른 PC가 공유한 사본은 그 PC만 내릴 수 있어, 그 PC가 없어지면 남았다. sid = .history/prototypes 아래 폴더 이름 그대로만
+    if (b.action === 'takedown') {
+      if (!core.isAdmin(req)) throw new Error('최고관리자만 다른 PC가 공유한 프로토타입을 내릴 수 있습니다.');
+      const sid = nn(b.sid).replace(/^shared--/, ''), root = path.join(C.histDir, 'prototypes');
+      if (!/^[\w.-]+--[\w.()-]+$/.test(sid) || sid.includes('..')) throw new Error('잘못된 공유 ID: ' + sid);
+      let names = []; try { names = fs.readdirSync(root); } catch (e) {}
+      if (!names.includes(sid) || !core.exists(path.join(root, sid, 'share.json'))) throw new Error('공유한 프로토타입을 찾지 못했습니다: ' + sid);
+      fs.rmSync(path.join(root, sid), { recursive: true, force: true }); core.syncWant();
+      return { ok: true };
+    }
     // 팀에 공유 · 다시 공유 · 공유 해제(2026-11-30): 이 PC 프로토타입 폴더를 통째로 .history/prototypes/{PC}--{id}/에 복사(깃으로 같은 팀 PC에 보임, 보기 전용)
     if (b.action === 'share' || b.action === 'unshare') {
       const id = nn(b.id); if (!okId(id)) throw new Error('프로토타입을 찾지 못했습니다: ' + id);
       const sid = C.pcSlug + '--' + id, dst = path.join(C.histDir, 'prototypes', sid);
       if (b.action === 'unshare') { fs.rmSync(dst, { recursive: true, force: true }); core.syncWant(); return { ok: true }; }
+      // 다른 팀에 이미 공유했으면 옮길지 묻는다(2026-12-04): 예전에는 지금 보는 팀으로 말없이 옮겨 먼저 공유한 팀 목록에서 빠졌다. 화면이 묻고 move:true로 다시 보낸다
+      const was = core.readJson(path.join(dst, 'share.json'));
+      if (was && String(was.team || 'cureca') !== T.team && !b.move) { const e = new Error(`이미 ${String(was.team || 'cureca')} 팀에 공유했습니다. 지금 팀으로 옮기려면 다시 확인해 주세요.`); e.code = 'OTHER_TEAM'; throw e; }
       const src = path.join(C.protoRoot, id); if (!core.exists(path.join(src, 'meta.json'))) throw new Error('프로토타입을 찾지 못했습니다: ' + id);
       let size = 0; const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else size += fs.statSync(p).size; } }; walk(src);
       if (size > 100 * 1024 * 1024) throw new Error(`프로토타입이 너무 큽니다(${Math.round(size / 1048576)}MB, 100MB까지 공유할 수 있음).`);   // 2026-12-01: 30MB → 100MB(화면 그림으로 만든 프로토타입이 19MB 안팎이라 합치면 넘음)
@@ -1431,6 +1513,7 @@ module.exports = function register(on, h) {
       core.setPw(a, nn(b.pw)); core.saveAccount(a);
     } else if (act === 'update') {
       const a = core.readAccount(id); if (!a) throw new Error('계정을 찾지 못했습니다: ' + id);
+      const oldName = nn(a.name);
       if (nn(b.name).trim()) a.name = nn(b.name).trim();
       if (!a.admin) {
         if (b.menus != null) { a.menus = pickMenus; a.writes = pickWrites; }
@@ -1442,6 +1525,8 @@ module.exports = function register(on, h) {
       if (nn(b.pw).length) { if (nn(b.pw).length < 8) throw new Error('비밀번호는 8자 이상이어야 합니다.'); core.setPw(a, nn(b.pw)); }
       core.saveAccount(a);
       const me = core.readSetup(); if (me.login && nn(me.login.id) === id) core.writeLogin(a);
+      // 이름을 바꾸면 알림 · 메시지의 받는 사람 · 보낸 사람 이름도(2026-12-04, 요청 작성자 이름은 그대로 - 계정 관리 화면에서 알린다)
+      if (oldName && oldName !== a.name) { try { require('./notices').rename(id, oldName, a.name); } catch (e) {} }
     } else if (act === 'delete') {
       const a = core.readAccount(id); if (!a) throw new Error('계정을 찾지 못했습니다: ' + id);
       if (a.admin) throw new Error('최고관리자 계정은 지울 수 없습니다.');
@@ -1695,6 +1780,13 @@ module.exports = function register(on, h) {
           .map((m, i) => ({ n: i + 1, x: Math.round(+m.x || 0), y: Math.round(+m.y || 0), w: Math.round(+m.w), h: Math.round(+m.h), att: parseInt(m.att, 10) || 0 }));
         if (mk.length) { it.marks = mk; if (b.shotAt) it.shotAt = nn(b.shotAt); }
         if (b.fixRows) it.fixRows = core.arr(b.fixRows).slice(0, 200).map((x) => ({ doc: nn(x.doc), file: nn(x.file), n: nn(x.n), cid: nn(x.cid) }));
+        // 작업대기에서 요청한 항목 표시(2026-12-04): 요청 목록은 PC마다라 다른 PC는 같은 반영 대기 항목을 또 요청했다 → 그 팀 규칙 저장소 pending/.busy/에
+        //  항목마다 {key, req, by, pc, at}을 남긴다(깃 공유). 화면(/api/backlog의 marks)이 하루 동안 「다른 PC 요청」으로 보인다
+        if (it.fixRows && it.fixRows.length) { try {
+          const md = path.join(core.teamCtx(it.team).guideRoot, 'pending', '.busy'); fs.mkdirSync(md, { recursive: true });
+          for (const x of it.fixRows) { const k = `${x.doc}|${x.file}|${x.n}`; core.writeJson(path.join(md, Buffer.from(k).toString('base64url') + '.json'), { key: k, req: it.id, uid: it.uid, by: it.author, pc: C.pcName, at: now }); }
+          core.syncWant();
+        } catch (e) {} }
         // 앞 단계에서 가져오기(팀 프로젝트, 2026-11-16): 요청은 받는 쪽(다음 단계) 파일 · 작업 페이지에 걸고, 원본은 from에. 원본 파일은 고치지 않는다
         //  mode 'copy' = 그대로 옮기기(「다음 단계로 보내기」 버튼), 'edit' = 원본을 읽고 고친 수정본을 받는 쪽에 만들기
         if (b.from && h.testKey(nn(b.from.key))) {
@@ -1726,7 +1818,12 @@ module.exports = function register(on, h) {
         const wasDone = nn(hit.status) === '완료';
         if (Object.prototype.hasOwnProperty.call(b, 'ask')) hit.ask = b.ask;
         else if (b.status && nn(b.status) !== nn(hit.status)) hit.ask = null;
+        // 넘겨 준 요청(2026-12-04): 다른 PC가 이어 받아 처리 중인 요청을 「대기」로 돌리면 두 PC가 같은 요청을 처리한다 - 종료 처리만 된다
+        if (nn(b.status) === '대기' && hit.handoff && nn(hit.status) !== '대기') throw new Error(`다른 PC(${nn(hit.handoff.pc) || nn(hit.handoff.by)})가 이어 받은 요청이라 다시 진행할 수 없습니다: ${hit.id}. 끝내려면 「종료 처리」를 쓰세요.`);
         if (b.status) hit.status = nn(b.status);
+        // 질문이 남은 「완료」(2026-12-04): 답을 기다리는 요청은 「보류」여야 「답할 것」 · 답 고르기에 나온다(requests-flow.md) - 「보류」로 바꿔 저장
+        const askFix = !!(hit.ask && nn(hit.status) === '완료');
+        if (askFix) hit.status = '보류';
         // 작업 기준 줄 지키기(2026-11-30 R014): note를 새로 보내면 앞 note가 통째로 바뀌어 끝의 「작업 기준: …」 줄이 사라졌다
         //  (「진행 중」으로 바꾸며 보내는 짧은 note, 답을 받아 note가 비워진 뒤 등). 새 note에 그 줄이 없으면 마지막 작업 기준 줄을 끝에 붙인다
         if (b.note != null) {
@@ -1741,6 +1838,7 @@ module.exports = function register(on, h) {
           }
           hit.note = nt;
         }
+        if (askFix && !/질문이 남아 「보류」로/.test(nn(hit.note))) hit.note = (nn(hit.note).replace(/\s+$/, '') + '\n\n(서버: 질문이 남아 「보류」로 저장했습니다 - 답을 받으면 이어 처리합니다.)').trim();
         if (b.text != null && nn(b.text).trim()) hit.text = nn(b.text).trim();
         // 이 요청이 이어 가는 작업 기록 이름(2026-11-18 이어 받기): 다른 PC가 같은 기록을 이어 받으면 서버가 이 요청에 표시한다
         if (b.work != null && /^[^\\/:*?"<>|]{1,120}$/.test(nn(b.work).trim())) hit.work = nn(b.work).trim().replace(/\.md$/i, '');
@@ -1767,7 +1865,8 @@ module.exports = function register(on, h) {
         const qq = hit.ask ? nn(hit.ask.q) : nn(hit.note);
         hit.replies = core.arr(hit.replies).filter(Boolean).concat([{ at: now, by: nn(b.by), q: qq, text: txt }]);
         hit.ask = null;
-        if (b.resolve) hit.status = '완료'; else { hit.status = '대기'; hit.note = ''; }
+        // 앞 보고 남기기(2026-12-04): 답하면 note가 비워져 Claude의 앞 보고가 사라졌다 - prevNote로 두고 화면에서 접어 보인다
+        if (b.resolve) hit.status = '완료'; else { if (nn(hit.note).trim()) hit.prevNote = { at: nn(hit.updatedAt), text: nn(hit.note) }; hit.status = '대기'; hit.note = ''; }
         hit.updatedAt = now; if (b.by) hit.updatedBy = nn(b.by);
         histFromRequest(hit); break;
       }

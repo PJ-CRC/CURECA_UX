@@ -360,6 +360,8 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
 .dlg summary{cursor:pointer;font-weight:700}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:10px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13.5px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 @media (max-width:900px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr))} .two{grid-template-columns:minmax(0,1fr)} .kv{grid-template-columns:90px 1fr} .dlg .row2,.dlg .cols{grid-template-columns:1fr} }
+/* 작업대기 상태 칸: 「대기」 표시와 [제외] 버튼 사이 간격(2026-12-07) */
+.btn.blex{margin-top:6px}
 </style>
 </head>
 <body>
@@ -728,7 +730,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       pickSel('sv', '버전', pv, fver) + pickSel('sp', 'Part', pp, fpart) +
       '<select id="sc" aria-label="상태 필터"><option value="">상태 전체</option><option value="prog">진행 중</option><option value="review">리뷰 중(예정)</option><option value="done">완료</option><option value="etc">그 밖(시작 전 등)</option></select>' +
       ((wbs.hr || []).length || (wbs.hc || []).length ? '<label class="hint" style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" id="sg"' + (showG ? ' checked' : '') + '>숨긴 행 · 열 보기</label>' : '') +
-      '<span class="sp"></span><span class="hint">' + esc(wbs.name || '') + ' · ' + (edit ? '칸을 누르면 고칠 수 있습니다(드롭다운 칸은 목록에서 고름 · 글 칸은 Enter 저장 · Esc 취소, 수식 칸 제외)' : wbs.azure ? '작업 항목 ' + (wbs.count || 0) + '개 · 보기 전용(고치기는 [원본 열기]에서 DevOps로)' : '보기 전용') +
+      '<span class="sp"></span><span class="hint">' + esc(wbs.name || '') + ' · ' + (edit ? '칸을 누르면 고칠 수 있습니다(드롭다운 칸은 목록에서 고름 · 글 칸은 Enter 저장 · Esc 취소, 수식 칸 제외)' : wbs.azure ? '작업 항목 ' + (wbs.count || 0) + '개 · 읽기 전용(고치기는 [원본 열기]에서 DevOps로)' : '읽기 전용') +
         (wbs.shared ? ' · <b>팀 공유 사본</b>(' + esc(wbs.shared.by || wbs.shared.pc || '') + ' · ' + esc(new Date(wbs.shared.at).toLocaleString()) + ' 기준, 토큰이 있는 팀원 PC가 30분마다 새로 받습니다)' : wbs.at ? ' · ' + esc(new Date(wbs.at).toLocaleTimeString()) + ' 기준' : '') + (loading.wbs && !sheetFresh.wbs ? ' · <b class="refreshing">' + (isAzure() ? 'DevOps' : '시트') + '에서 새로 받는 중…</b>' : '') + '</span></div>';
     // 열: 시트에서 숨긴 열은 빼고(「숨긴 행 · 열 보기」면 보임), 머리말 아래로 값도 색도 없는 열은 뺀다
     var cols = [];
@@ -1196,6 +1198,23 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   function addPlanJob(sub, target, plan, name){
     return api('/api/jobs', { action: 'add', kind: 'plan', sub: sub, target: target || '', plan: plan, name: name || target || '', text: name || '', by: myName });
   }
+  /* [멈추기](2026-12-04): 대기 · 진행 중인 Claude 작업(논의 대상 답 · 회의록 요약 · 뽑기 · 주간 보고용 글)을 이 화면에서 멈춘다(POST /api/jobs stop → 「취소」).
+     작업 목록은 PC마다라 이 PC에서 보낸 작업만 멈출 수 있다 */
+  function stopBtn(j){ return j && /^(대기|진행 중)$/.test(j.status) && canWrite() ? '<button class="btn sm" type="button" data-jstop="' + esc(j.id) + '" data-jst="' + esc(j.status) + '" title="이 Claude 작업을 멈춥니다(' + esc(j.id) + ')">멈추기</button>' : ''; }
+  document.addEventListener('click', async function(e){
+    var b = e.target.closest('[data-jstop]'); if (!b) return;
+    var busy = b.dataset.jst === '진행 중';
+    if (!(await WB.confirm('이 Claude 작업을 멈출까요? (' + b.dataset.jstop + ')\n' + (busy ? 'Claude가 처리하던 것을 지금 멈춥니다. 그때까지 고친 것은 그대로 남습니다.' : '아직 시작하지 않은 작업을 취소합니다.') + '\n다시 하려면 새로 요청하세요.', { ok: '멈추기', danger: true }))) return;
+    b.disabled = true;
+    api('/api/jobs', { action: 'stop', id: b.dataset.jstop, by: myName }).then(function(){
+      Object.keys(wsum).forEach(function(k){ var d = wsum[k]; if (d && d.job && d.job.id === b.dataset.jstop) delete wsum[k]; });
+      return Promise.all([loadPlanJobs(), loadMjobs()]);
+    }).then(function(){ renderPlanTabs(); if (cur === 'weekly') renderWeekly(); toast('작업을 멈췄습니다.'); }).catch(function(err){ b.disabled = false; WB.alert(err.message); });
+  });
+  /* 다른 PC의 처리 표시(2026-12-04): 작업 목록은 PC마다라, 다른 PC에서 이 DS에 보낸 답 · 정리안은 서버가 규칙 저장소 discussions/.busy/에 남긴 표시로 본다(/api/plan/files busy) */
+  var DSBUSY = {}, MYPC = '';
+  function otherBusy(id){ var o = DSBUSY[id]; return o && o.pc && o.pc !== MYPC ? o : null; }
+  function otherHtml(o){ return '<span class="pill warn" title="' + esc(o.pc + ' · ' + o.job + ' · ' + String(o.at || '').slice(0, 16).replace('T', ' ')) + '">다른 PC에서 ' + (o.status === '확인 대기' ? '확인 대기' : '처리 중') + ' (' + esc(o.by || o.pc) + ')</span>'; }
   function renderPlanTabs(){ if (cur === 'backlog') renderBacklog(); if (cur === 'decisions') renderPlan(); if (cur === 'worklogs') renderWl(); if (cur === 'minutes') renderMinutes(); /* 회의록의 「이 회의에서 나온 정책 · 논의」 · 「진행 중인 항목 넣기」 */ }
   var planLoaded = false;
   function loadPlan(again){
@@ -1217,8 +1236,10 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   function loadBacklog(){
     // 반영 대기 목록이 규칙 저장소 pending/open.md 한 파일이면(2026-11-24 CURECA부터) 서버 /api/backlog가 화면(CID)마다 묶어 준 것을 쓴다(src 있음).
     //  없으면 예전처럼 화면 정의서 파일마다 「## 반영 대기 목록」 절을 읽는다
-    return Promise.all([api('/api/guides'), api('/api/backlog').catch(function(){ return null; })]).then(function(r){
+    //  「반영 완료 · 제외도 보기」면 서버가 pending/closed.md 줄도 준다(?all=1, 2026-12-04). marks = 다른 PC에서 요청한 항목(writes.js 요청 add)
+    return Promise.all([api('/api/guides'), api('/api/backlog' + (blAll ? '?all=1' : '')).catch(function(){ return null; })]).then(function(r){
       var g = r[0], bk = r[1];
+      BLMARK = (bk && bk.marks) || {}; BLPC = (bk && bk.pc) || BLPC; BLSRC = !!(bk && bk.src);
       // 이 팀에서 적용한 화면 정의서(없으면 CURECA는 screens, 다른 팀은 없음 — 서버 specDoc)
       BLDOC = g.specDoc === undefined ? 'screens' : (g.specDoc || '');
       var doc = BLDOC ? (g.items || []).filter(function(i){ return i.id === BLDOC; })[0] : null; BLTITLE = doc ? doc.title || BLDOC : '';
@@ -1260,6 +1281,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   // 작업대기에서 만든 Workbench 요청(fixRows)을 줄마다: {doc|파일|ID → 요청}
   var fixReq = {};
   var BLDOC = 'screens', BLTITLE = '';   // 작업대기가 읽는 화면 정의서 ID · 제목
+  var BLMARK = {}, BLPC = '', BLSRC = false;   // 다른 PC에서 요청한 항목 표시 · 이 PC 이름 · pending/open.md를 쓰는 팀인지(2026-12-04)
   function fixKey(s, r){ return BLDOC + '|' + (s.src || s.path) + '|' + r.n; }   // pending/open.md면 파일 = 그 파일(ID가 전체에서 하나)
   function loadFixReqs(){
     return api('/api/requests').then(function(j){
@@ -1291,7 +1313,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     var h = (BLTITLE ? '<p class="hint" style="margin:0 0 10px">기준 화면 정의서 · ' + esc(BLTITLE) + '</p>' : '') + '<div class="stats">' +
       '<div class="stat"><div class="l">반영 대기</div><div class="v">' + waitN.toLocaleString() + '</div><div class="s">상태가 「대기」인 항목</div></div>' +
       '<div class="stat"><div class="l">작업 중</div><div class="v">' + doingN + '</div><div class="s">진행 중인 화면설계 작업이 고른 항목</div></div>' +
-      '<div class="stat"><div class="l">작업 대기 화면</div><div class="v">' + act.length + '</div><div class="s">전체 화면 ' + S.length + '개</div></div>' +
+      '<div class="stat"><div class="l">작업 대기 화면</div><div class="v">' + act.length + '</div>' + (BLSRC ? '' : '<div class="s">반영 대기 목록이 있는 화면 ' + S.length + '개</div>') + '</div>' +   /* 2026-12-04: open.md 팀은 서버가 대기 · 작업 중 화면만 줘서 「전체 화면」이 늘 같은 숫자였음 - 뺌 */
       '<div class="stat"><div class="l">메뉴</div><div class="v">' + groups.length + '</div></div></div>' +
       '<p class="rule">반영 대기 목록 = 내 작업 밖의 다른 화면에 반영해야 하는 변경을 남겨 둔 것입니다(' + (BL && BL.screens.some(function(x){ return x.src; }) ? '규칙 저장소 pending/open.md' : '그 화면의 화면 MD') + '). 화면설계 작업의 1단계에서 「이번에 반영」으로 고르면 「작업 중」, 5단계(완료) 때 「반영 완료」가 됩니다.</p>';
     var left = '<div class="mhead"><input type="search" id="blq" class="minp" placeholder="CID · 화면 이름 · 항목 ID 찾기" value="' + esc(blQ) + '" aria-label="화면 · 항목 찾기"></div>' +
@@ -1321,11 +1343,17 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
           '<span data-wbm="bare"></span><button class="btn sm primary" type="button" data-blreq' + (anyFig ? '' : ' disabled') + ' title="Case 1(부분 수정) 새 작업으로 Workbench에 요청합니다. 1단계에서 이 항목들을 「이번에 반영」으로 고릅니다">고른 항목으로 화면설계 작업(Case 1) 요청</button></div>' : '') +
         '<div class="tbl-wrap"><table class="t"><thead><tr>' + (W ? '<th style="width:34px"><input type="checkbox" id="blPickAll" aria-label="요청 안 한 대기 항목 모두 고르기"></th>' : '') + '<th class="bid">ID</th><th>타입</th><th>변경 전</th><th>변경 후</th><th>근거</th><th>상태</th></tr></thead><tbody>' +
         (rows.length ? rows.map(function(x){
-          var s = x.s, r = x.r, rq = fixReq[fixKey(s, r)], can = W && /^대기/.test(r.st) && !(rq && /^(대기|진행 중|보류)$/.test(rq.status)) && !!figOf(s.figma);
+          // 사람이 멈춘 요청(stopped) · 끝난 요청은 다시 고를 수 있다(2026-12-04 - 예전에는 멈춘 요청이 「보류」라 다시 고를 수 없었다). 보류(질문 대기)는 Workbench에서 답하거나 종료 처리
+          var s = x.s, r = x.r, rq = fixReq[fixKey(s, r)], rqOpen = rq && (/^(대기|진행 중)$/.test(rq.status) || (rq.status === '보류' && !rq.stopped)), can = W && /^대기/.test(r.st) && !rqOpen && !!figOf(s.figma);
+          var mk = BLMARK[fixKey(s, r)], mkO = mk && mk.pc && mk.pc !== BLPC && !rq ? mk : null;   // 다른 PC에서 요청한 항목(하루 동안)
           return '<tr data-blcid="' + esc(s.cid) + '"' + '' + ' title="' + esc(s.cid + ' ' + (s.title || '')) + '">' + (W ? '<td>' + (can ? '<input type="checkbox" class="blpick" value="' + esc(s.cid + '|' + r.n) + '" aria-label="' + esc(r.n) + ' 고르기">' : '') + '</td>' : '') +
             // ID → 그 화면의 화면 정의서(메뉴 표라 화면마다 머리 버튼이 없어서)
             '<td class="bid"><a class="idl" href="UX_Guide.html?g=' + encodeURIComponent(BLDOC || 'screens') + '#' + encodeURIComponent(s.cid) + '" title="' + esc(s.cid) + ' 화면 정의서에서 보기">' + esc(r.n) + '</a></td><td class="nw">' + esc(r.kind) + '</td><td>' + esc(r.now) + '</td><td>' + esc(r.to) + '</td><td>' + esc(r.why) + '</td><td class="nw">' + stPill(r.st) +
-            (rq ? '<br><a class="pill ' + (rq.status === '완료' ? 'done' : rq.status === '보류' ? 'warn' : 'prog') + '" href="' + esc(wbLink(rq.fileKey, rq.nodeId)) + '" title="Workbench에서 이 요청 보기(그 화면이 있는 페이지)">' + esc(rq.id) + ' ' + esc(rq.status) + '</a>' : '') + '</td></tr>';
+            (rq ? '<br><a class="pill ' + (rq.status === '완료' ? 'done' : rq.status === '보류' ? 'warn' : 'prog') + '" href="' + esc(wbLink(rq.fileKey, rq.nodeId)) + '" title="' + (rq.stopped ? '사람이 멈춘 요청입니다. 이 항목을 다시 골라 새로 요청할 수 있습니다' : rq.status === '보류' ? 'Claude가 보류한 요청입니다. Workbench에서 답하거나 종료 처리하면 다시 고를 수 있습니다' : 'Workbench에서 이 요청 보기(그 화면이 있는 페이지)') + '">' + esc(rq.id) + ' ' + esc(rq.stopped ? '멈춤' : rq.status) + '</a>' +
+              (rq.status === '보류' && !rq.stopped && W && /^대기/.test(r.st) ? '<br><small class="muted">보류 중이라 고를 수 없음 · <a href="Change_History.html">변경 이력에서 종료 처리</a></small>' : '') : '') +
+            (mkO ? '<br><span class="pill warn" title="' + esc((mkO.pc || '') + ' · ' + String(mkO.at || '').slice(0, 16).replace('T', ' ')) + '">다른 PC 요청 ' + esc(mkO.uid || mkO.req || '') + ' (' + esc(mkO.by || mkO.pc) + ')</span>' : '') +
+            // 제외(2026-12-04): pending/open.md 팀만, 「대기」 항목 - 서버가 「제외 (날짜, 이유 · 누구)」로 closed.md에 옮긴다
+            (W && BLSRC && /^대기/.test(r.st) && !rqOpen ? '<br><button type="button" class="btn sm blex" data-blex="' + esc(r.n) + '" title="반영하지 않기로 하고 끝난 목록(closed.md)으로 옮깁니다">제외</button>' : '') + '</td></tr>';
         }).join('') : '<tr><td colspan="7" class="muted">맞는 항목이 없습니다.</td></tr>') +
         '</tbody></table></div>';
     }
@@ -1356,7 +1384,8 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   function fmList(v){ v = String(v || '').trim(); if (!v || v === '[]') return []; return v.replace(/^\[|\]$/g, '').split(',').map(function(s){ return s.trim().replace(/^["']|["']$/g, ''); }).filter(Boolean); }
   function loadDisc(){
     return api('/api/plan/files?dir=discussions').catch(function(){ return { files: [] }; }).then(function(j){
-      var fl = (j.files || []).filter(function(f){ return /\/DS-\d+\.md$/i.test(f.path); });
+      DSBUSY = j.busy || {}; MYPC = j.pc || MYPC;   // 다른 PC의 처리 표시(2026-12-04)
+      var fl =(j.files || []).filter(function(f){ return /\/DS-\d+\.md$/i.test(f.path); });
       return getTexts(fl.map(function(f){ return f.url; })).then(function(ts){ return fl.map(function(f, i){ return { f: f, t: ts[i] }; }); });
     }).then(function(all){
       DS = all.map(function(x){
@@ -1382,9 +1411,34 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     var L = DS || [], open = L.filter(function(i){ return i.open; }).length, hot = L.filter(function(i){ return i.group === 'g1' || i.group === 'g2' || i.group === 'g3'; }).length;
     setCnt('decisions', open, hot > 0); var el = $('cnt-decisions'); if (el) el.title = '처리할 것 ' + open + '건' + (hot ? ' · 그중 결정 · 반영할 것, 논의 중 ' + hot + '건' : '');
   }
+  /* 4. 결정 · 작업 중 항목의 작업 기록 상태(2026-12-04): 작업 기록을 멈추거나 끝내도 DS의 work는 그대로라 「작업 중」에 묶여 있었다.
+     멈춤 · 끝남이면 경고로 보이고, 오른쪽에서 [작업 풀고 반영 정리안]으로 work를 비우고 반영하게 한다 */
+  function dsWl(i){ return i && i.work && WL ? (WL.items || []).filter(function(w){ return w.name === i.work; })[0] || null : null; }
+  function dsWlStuck(i){ var w = dsWl(i); return !!(i.status === '결정' && i.work && w && (w.status === '멈춤' || w.status === '끝남')); }
+  function dsWlPill(i){
+    if (!(i.work && i.status === '결정')) return '';
+    var w = dsWl(i), t = !w ? '작업 중' : w.status === '멈춤' ? '작업 멈춤' : w.endStopped ? '작업 끝남 · 멈춘 채' : w.status === '끝남' ? '작업 끝남 · 반영 전' : '작업 중';
+    return '<span class="pill ' + (t === '작업 중' ? 'review' : 'warn') + '" title="작업 기록 ' + esc(i.work) + (w ? ' · ' + esc(w.status) : '') + '">' + t + '</span>';
+  }
   function dsItemHtml(i, sel){
+    var ob = otherBusy(i.id);
     return '<button type="button" class="mitem" data-pl="' + esc(i.id) + '"' + (i.id === sel ? ' aria-current="true"' : '') + '><b>' + esc(i.title || i.id) + '</b><span>' + esc(i.id) + (i.decider ? ' · ' + esc(i.decider) : '') + (i.date ? ' · ' + esc(i.date) : '') + '</span>' +
-      '<span class="chips">' + stPill(i.status) + (i.work && i.status === '결정' ? '<span class="pill review" title="작업 기록 ' + esc(i.work) + '">작업 중</span>' : '') + (i.follow ? '<span class="pill warn" title="' + esc(i.follow) + '">후속 확인</span>' : '') + jobState(i.id) + '</span></button>';
+      '<span class="chips">' + stPill(i.status) + dsWlPill(i) + (i.follow ? '<span class="pill warn" title="' + esc(i.follow) + '">후속 확인</span>' : '') + jobState(i.id) + (ob ? otherHtml(ob) : '') + '</span></button>';
+  }
+  /* [＋ 새 논의 대상]으로 보낸 것(2026-12-04): 대상 ID가 없어(new:J…) 어디에도 보이지 않던 것 → 목록 맨 위에 등록 요청 중 · 보류 · 실패(이유와 [다시 보내기]) · 올림(→ DS) */
+  function dsNewHtml(){
+    var day = Date.now() - 86400000;
+    var L = Object.keys(pjobs).filter(function(k){ var j = pjobs[k]; return /^new:/.test(k) && j.sub === 'ds-new' && (/^(대기|진행 중|보류|실패)$/.test(j.status) || (j.status === '완료' && Date.parse(j.updatedAt) > day)); })
+      .map(function(k){ return pjobs[k]; }).sort(function(a, b){ return String(b.createdAt).localeCompare(String(a.createdAt)); });
+    if (!L.length) return '';
+    return '<div class="dsnew">' + L.map(function(j){
+      var p = j.plan || {}, busy = /^(대기|진행 중)$/.test(j.status), dsid = (/DS-\d{4}/.exec(j.note || '') || [])[0] || '', cont = /이어/.test(j.note || '');
+      return '<div class="dsnew-i' + (busy || j.status === '완료' ? '' : ' bad') + '"><b>' + esc(p.title || j.name) + '</b>' +
+        (busy ? '<span class="pill prog">' + (j.status === '대기' ? '등록 요청 중' : 'Claude가 올리는 중') + '</span>' + stopBtn(j) :
+         j.status === '완료' ? '<span class="pill done">' + (cont ? '이어 적음' : '올림') + '</span>' + (dsid ? '<button type="button" class="chip" data-pl="' + esc(dsid) + '">' + esc(dsid) + ' 보기</button>' : '') :
+         '<span class="pill warn">Claude ' + esc(j.status) + '</span>' + (canWrite() ? '<button class="btn sm" type="button" data-dsresend="' + esc(j.id) + '">다시 보내기</button>' : '')) +
+        (!busy && j.status !== '완료' && j.note ? '<div class="sent-why">' + md(j.note) + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
   }
   /* 왼쪽 목록을 다시 그려도 스크롤 자리를 지킨다(2026-12-01): 아래쪽 항목을 누르면 목록이 맨 위로 돌아가던 것. 그리기가 끝난 뒤(같은 차례) 되돌린다 */
   function mlKeep(el){ var o = el && el.querySelector('.mlist'); if (!o) return; var t = o.scrollTop; Promise.resolve().then(function(){ var n = el.querySelector('.mlist'); if (n) n.scrollTop = t; }); }
@@ -1402,7 +1456,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     var head = '<div class="mhead pvh"><label class="dstat"><span>보기</span><select id="plStat" class="minp" aria-label="목록 필터">' +
       opt('open', '처리할 것', n(function(i){ return i.open; })) + opt('all', '전체', all.length) + opt('end', '종료', n(function(i){ return !i.open; })) + '</select></label>' +
       (W ? '<button class="btn sm" type="button" data-dsnew style="margin-left:auto">＋ 새 논의 대상</button>' : '') + '</div>';
-    var left = head;
+    var left = head + dsNewHtml();
     if (!L.length) left += '<p class="muted" style="margin:8px">' + (plStat === 'open' ? '처리할 논의 대상이 없습니다.' : '항목이 없습니다.') + '</p>';
     else if (plStat === 'open') left += DS_GROUPS.map(function(g){
       var gl = L.filter(function(i){ return i.group === g.k; }); if (!gl.length) return '';
@@ -1416,32 +1470,48 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       if (!x) right = '<div class="wempty"><b>논의 대상이 없습니다</b><p>정책 · 화면에서 정해야 할 것을 한 리스트로 받습니다. 화면설계 작업 · 회의록 정리에서 Claude가 올리거나 [＋ 새 논의 대상]으로 올립니다.</p></div>';
       else {
         var j = pjobs[x.id], busy = j && /^(대기|진행 중)$/.test(j.status), confirmWait = j && j.status === '확인 대기';
-        var canAns = W && x.status !== '종료' && !busy && !confirmWait, canFol = W && x.group === 'g6' && !busy && !confirmWait, g =DS_GROUPS.filter(function(gg){ return gg.k === x.group; })[0];
+        // 다른 PC에서 처리 중 · 확인 대기(2026-12-04): 이 PC에서는 답 · 상태 버튼을 막는다(같은 항목에 두 번 답하지 않게)
+        var ob = otherBusy(x.id), free = W && !busy && !confirmWait && !ob, stuck = dsWlStuck(x);
+        var canAns = free && x.status !== '종료', canFol = free && x.group === 'g6', g =DS_GROUPS.filter(function(gg){ return gg.k === x.group; })[0];
         var chips = function(a){ return a.length ? a.map(function(v){ return '<span class="chip">' + esc(v) + '</span>'; }).join('') : '-'; };
-        right = '<div class="mtop"><div style="flex:1"><h3>' + esc(x.title || x.id) + ' <span class="h3pill">' + stPill(x.status) + '</span></h3><p class="matt" style="border:0;padding:0">' + esc(x.id) + (g ? ' · ' + esc(g.label) : '') + ' · <code>' + esc(x.path) + '</code></p></div>' + jobState(x.id) +
+        right = '<div class="mtop"><div style="flex:1"><h3>' + esc(x.title || x.id) + ' <span class="h3pill">' + stPill(x.status) + '</span></h3><p class="matt" style="border:0;padding:0">' + esc(x.id) + (g ? ' · ' + esc(g.label) : '') + ' · <code>' + esc(x.path) + '</code></p></div>' + jobState(x.id) + (ob ? otherHtml(ob) : '') +
+          // 상태 바꾸기(2026-12-04, plan sub ds-hold · ds-unhold · ds-reopen): 보류로 미루기(논의 중 · 결정) · 다시 꺼내기(보류) · 다시 열기(종료, 후속 확인 없음)
+          (free && !dForm && (x.status === '논의 중' || x.status === '결정') ? '<button class="btn" type="button" data-dhold title="이유와 다시 볼 때를 적어 「보류」로 미룹니다">보류로 미루기</button>' : '') +
+          (free && !dForm && x.status === '보류' ? '<button class="btn" type="button" data-dunhold title="「보류」를 「논의 중」으로 되돌립니다">다시 꺼내기</button>' : '') +
+          (free && !dForm && x.status === '종료' && !x.follow ? '<button class="btn" type="button" data-dreopen title="종료한 항목을 「논의 중」으로 다시 엽니다">다시 열기</button>' : '') +
+          (canAns && !dForm && stuck ? '<button class="btn" type="button" data-drelease title="멈춘 · 끝난 작업 기록을 이 항목에서 떼고(work 비움), 5절 맨 아래 결정대로 반영 정리안을 Claude가 만듭니다">작업 풀고 반영 정리안</button>' : '') +
           (canAns && !dForm ? (x.group === 'g1' ? '<button class="btn" type="button" data-dapply title="5절 맨 아래 결정대로 정책서 · 영향 화면 반영 대기 항목 정리안을 Claude가 만듭니다">반영 정리안</button>' : '') + '<button class="btn primary" type="button" data-dans>답변하기</button>' : '') +
           (canFol && !dForm ? '<button class="btn primary" type="button" data-dfol title="확인한 결과가 그대로 맞는지, 바뀌었는지 보냅니다">후속 확인 답하기</button>' : '') + '</div>';
+        if (ob) right += '<p class="notice" style="margin:10px 0 0"><b>다른 PC에서 처리 중</b> · ' + esc(ob.by || '') + ' (' + esc(ob.pc) + ', ' + esc(ob.job) + ')이 이 항목에 보낸 ' + (ob.status === '확인 대기' ? '정리안이 확인을 기다립니다' : '처리가 아직 끝나지 않았습니다') + '. 그 PC에서 끝나면 여기서 답할 수 있습니다(하루가 지나면 이 표시는 무시합니다).</p>';
+        if (stuck) right += '<p class="notice" style="margin:10px 0 0"><b>작업 기록이 ' + esc(dsWl(x).endStopped ? '멈춘 채 끝났습니다' : dsWl(x).status === '멈춤' ? '멈춰 있습니다' : '끝났는데 반영되지 않았습니다') + '</b> · 「4. 결정 · 작업 중」에 그대로 남아 있습니다. 작업을 다시 시작하지 않는다면 [작업 풀고 반영 정리안]으로 작업 기록을 떼고 결정을 반영하세요.</p>';
         right += '<dl class="kv" style="margin:14px 0">' +
           '<dt>누가 정하나</dt><dd>' + esc(x.decider || '-') + '</dd><dt>생긴 곳</dt><dd>' + esc(x.from || '-') + '</dd>' +
           '<dt>걸린 정책</dt><dd>' + chips(x.policies) + '</dd><dt>걸린 화면</dt><dd>' + chips(x.cids) + '</dd>' +
-          (x.work ? '<dt>작업 기록</dt><dd><a href="?tab=worklogs&amp;w=' + encodeURIComponent(x.work) + '" data-wlgo="' + esc(x.work) + '">' + esc(x.work) + '</a></dd>' : '') +
+          (x.work ? '<dt>작업 기록</dt><dd><a href="?tab=worklogs&amp;w=' + encodeURIComponent(x.work) + '" data-wlgo="' + esc(x.work) + '">' + esc(x.work) + '</a> ' + dsWlPill(x) + '</dd>' : '') +
           (x.oldIds.length ? '<dt>옛 ID</dt><dd>' + esc(x.oldIds.join(', ')) + '</dd>' : '') +
           (x.follow ? '<dt>후속 확인</dt><dd class="fol">' + esc(x.follow) + '</dd>' : '') + '</dl>';
         /* 보낸 답(2026-12-01): 정리안이 나오기 전(대기 · 처리 중)이나 Claude가 보류 · 실패로 끝냈을 때, 보낸 답과 그 이유를 글로 보인다(예전에는 표시 하나뿐이고 이유는 마우스를 올려야 보였다) */
-        if (j && /^(answer|follow)/.test(j.sub || '') && (busy || j.status === '보류' || j.status === '실패')) {
-          var jp = j.plan || {}, apl = j.sub === 'answer-apply', fsame = j.sub === 'follow' && jp.result === 'same';
-          var stTxt = j.status === '대기' ? '처리 대기' : j.status === '진행 중' ? (apl || fsame ? '반영하는 중' : '정리안 만드는 중') : j.status;
-          right += '<section class="sent' + (busy ? '' : ' bad') + '"><h4>' + (apl ? '확인한 정리안' : j.sub === 'follow' ? '보낸 후속 확인 답 · ' + (fsame ? '그대로 맞음' : '바뀜') : jp.apply ? '보낸 반영 정리안 요청' : '보낸 답') + ' <span class="pill ' + (busy ? 'prog' : 'warn') + '">Claude ' + esc(stTxt) + '</span></h4>' +
-            '<p class="sent-meta">' + esc([jp.by || j.by, jp.date, jp.basis ? '근거 ' + jp.basis : '', j.id].filter(Boolean).join(' · ')) + '</p>' +
-            (jp.answer ? '<div class="sent-a">' + esc(jp.answer) + '</div>' : (jp.apply ? '<p class="muted" style="margin:0">5절 맨 아래 결정대로 정리안을 만듭니다.</p>' : '')) +
+        //  상태 바꾸기(ds-hold · ds-unhold · ds-reopen)도 같은 칸에, 대기 · 처리 중이면 [멈추기](2026-12-04)
+        if (j && /^(answer|follow|ds-hold|ds-unhold|ds-reopen)/.test(j.sub || '') && (busy || j.status === '보류' || j.status === '실패')) {
+          var jp = j.plan || {}, apl = j.sub === 'answer-apply', fsame = j.sub === 'follow' && jp.result === 'same', dst = /^ds-/.test(j.sub);
+          var DST = { 'ds-hold': '보류로 미루기', 'ds-unhold': '다시 꺼내기', 'ds-reopen': '다시 열기' };
+          var stTxt = j.status === '대기' ? '처리 대기' : j.status === '진행 중' ? (apl || fsame || dst ? '반영하는 중' : '정리안 만드는 중') : j.status;
+          right += '<section class="sent' + (busy ? '' : ' bad') + '"><h4>' + (dst ? '보낸 상태 바꾸기 · ' + DST[j.sub] : apl ? '확인한 정리안' : j.sub === 'follow' ? '보낸 후속 확인 답 · ' + (fsame ? '그대로 맞음' : '바뀜') : jp.apply ? (jp.release ? '보낸 작업 풀고 반영 정리안 요청' : '보낸 반영 정리안 요청') : '보낸 답') + ' <span class="pill ' + (busy ? 'prog' : 'warn') + '">Claude ' + esc(stTxt) + '</span>' + stopBtn(j) + '</h4>' +
+            '<p class="sent-meta">' + esc([jp.by || j.by, jp.date, jp.basis ? '근거 ' + jp.basis : '', jp.revisit ? '다시 볼 때 ' + jp.revisit : '', j.id].filter(Boolean).join(' · ')) + '</p>' +
+            (jp.answer || jp.reason ? '<div class="sent-a">' + esc(jp.answer || jp.reason) + (jp.reply ? '\n\n(덧붙인 답) ' + esc(jp.reply) : '') + '</div>' : (jp.apply ? '<p class="muted" style="margin:0">5절 맨 아래 결정대로 정리안을 만듭니다.</p>' : '')) +
+            // 반영(answer-apply)이 실패 · 보류면 확인했던 정리안을 다시 보이고, 같은 정리안으로 다시 반영(보류면 답을 덧붙여)
+            (apl && !busy && jp.proposal ? '<details class="sent-prop"><summary>확인한 정리안 보기</summary>' + md(jp.proposal) + '</details>' : '') +
             (!busy && j.note ? '<div class="sent-why"><b>Claude ' + esc(j.status) + ' 이유</b>' + md(j.note) + '</div>' : '') +
-            (busy ? '<p class="muted" style="margin:8px 0 0;font-size:12.5px">' + (fsame ? '후속 확인 줄을 「끝 · 그대로」로 고치면 「처리할 것」에서 빠집니다.' : apl ? '반영이 끝나면 이 항목의 결정 · 반영 칸이 바뀝니다.' : '정리안이 나오면 여기서 확인 · 반영합니다. 보통 몇 분 걸립니다.') + '</p>' : '') + '</section>';
+            (apl && !busy && W && !ob ? '<div class="macts"><button class="btn primary" type="button" data-dreapply title="' + (j.status === '보류' ? 'Claude 질문에 답을 덧붙여 ' : '') + '같은 정리안으로 다시 반영을 맡깁니다">같은 정리안으로 다시 반영</button></div>' : '') +
+            (busy ? '<p class="muted" style="margin:8px 0 0;font-size:12.5px">' + (dst ? '끝나면 이 항목의 상태가 바뀝니다.' : fsame ? '후속 확인 줄을 「끝 · 그대로」로 고치면 「처리할 것」에서 빠집니다.' : apl ? '반영이 끝나면 이 항목의 결정 · 반영 칸이 바뀝니다.' : '정리안이 나오면 여기서 확인 · 반영합니다. 보통 몇 분 걸립니다.') + '</p>' : '') + '</section>';
         }
         if (confirmWait) right += '<section class="propose"><h4>Claude 정리안 · 확인해 주세요</h4><p class="muted" style="margin:0 0 8px;font-size:13px">확인하면 이 항목의 결정 · 반영 칸과 정책서 · 영향 화면의 반영 대기 목록을 이대로 고칩니다(reference-rules/discussions.md).</p>' + md(j.note || '') +
           (W ? '<div class="macts"><span data-wbm></span><button class="btn" type="button" data-dre>다시 답하기</button><button class="btn primary" type="button" data-dok>확인 · 반영</button></div>' : '') + '</section>';
         var fol = dForm && dForm.follow, fch = fol && dForm.result === 'changed';
         /* 후속 확인 답하기(2026-12-04, discussions.md 7절): 그대로 맞음 = 후속 확인 줄만 고침(정리안 없음) · 바뀜 = 답변하기와 같은 정리안 → [확인 · 반영] */
-        if (dForm) right += '<form class="mform" id="dF" style="margin-top:16px"><h3>' + (fol ? '후속 확인 답하기' : dForm.apply ? '반영 정리안' : '답변하기') + '</h3>' +
+        if (dForm) right += '<form class="mform" id="dF" style="margin-top:16px"><h3>' + (fol ? '후속 확인 답하기' : dForm.release ? '작업 풀고 반영 정리안' : dForm.apply ? '반영 정리안' : '답변하기') + '</h3>' +
+          (dForm.release ? '<p class="fq">작업 기록 「' + esc(x.work) + '」를 이 항목에서 떼고(work 비움), 5절 맨 아래 결정을 지금 정책서 · 영향 화면 반영 대기 항목으로 반영하는 정리안을 만듭니다.</p>' : '') +
+          (dForm.prev ? '<p class="fq">앞 정리안(' + esc(dForm.prev) + ')은 보내면 닫힙니다.</p>' : '') +
           (fol ? '<p class="fq">확인할 것: ' + esc(x.follow) + '</p><div class="fchoice" role="radiogroup" aria-label="확인 결과">' +
             '<label><input type="radio" name="fres" value="same"' + (fch ? '' : ' checked') + '><span><b>그대로 맞음</b><small>후속 확인 줄만 「끝 · 그대로」로 고치고 「처리할 것」에서 빠집니다</small></span></label>' +
             '<label><input type="radio" name="fres" value="changed"' + (fch ? ' checked' : '') + '><span><b>바뀜</b><small>Claude가 정리안을 만들고, 확인하면 상태를 「결정」으로 되돌려 정책서 · 화면에 반영합니다</small></span></label></div>' : '') +
@@ -1657,7 +1727,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
         (w.status !== '끝남' && w.status !== '멈춤' ? '<button type="button" class="btn sm w-only" data-wlstop="' + esc(w.name) + '" title="이 작업을 그만둡니다. 반영 대기의 「작업 중」 항목은 「대기」로 돌아가고, 이 작업을 이어 하던 요청도 멈춥니다">멈추기</button>' : '') +
         (w.status === '멈춤' ? '<button type="button" class="btn sm w-only" data-wlend="' + esc(w.name) + '" title="다시 하지 않고 이 작업을 닫습니다(「끝남」, 5단계는 하지 않음)">끝내기</button>' : '') +
         (w.status === '멈춤' ? '<button type="button" class="btn sm primary w-only" data-wlresume="' + esc(w.name) + '" title="멈춘 작업을 「진행 중」으로 되돌립니다">다시 시작</button>' : '') +
-        (w.status === '진행 중' ? '<a class="btn sm primary" href="Figma_Workbench.html" title="Workbench 입력창에서 이 작업 기록을 골라 다음 단계를 요청합니다">Workbench에서 이어 하기</a>' : '') + '</div></div>' + bar +
+        (w.status === '진행 중' ? '<a class="btn sm primary" href="Figma_Workbench.html" data-wlwb="' + esc(w.name) + '" title="Workbench에서 이 작업 화면(대상 CID의 Figma 위치)을 열고, 입력창에서 이 작업 기록을 골라 다음 단계를 요청합니다">Workbench에서 이어 하기</a>' : '') + '</div></div>' + bar +
         '<dl class="kv" style="margin:14px 0"><dt>지금 단계</dt><dd>' + esc(w.endStopped ? '끝남 · ' + stg(w) + '에서 멈춘 채 닫음 (' + w.endStopped + ')' : w.status === '끝남' ? '끝남' : w.status === '멈춤' ? '멈춤 · ' + stg(w) + '에서' : stg(w)) + '</dd>' + ((w.status === '멈춤' || w.endStopped) && w.stopNote ? '<dt>멈춘 이유</dt><dd>' + esc(w.stopNote) + '</dd>' : '') + (w.next && w.status !== '멈춤' ? '<dt>이어서 작업할 곳</dt><dd class="nxd">' + nextHtml(w.next) + '</dd>' : '') +
         '<dt>요청자</dt><dd>' + esc(w.requester || '-') + '</dd><dt>메뉴</dt><dd>' + esc(w.menu || '-') + '</dd><dt>대상 CID</dt><dd>' + (w.cids.length ? w.cids.map(function(c){ return '<span class="chip">' + esc(c) + '</span>'; }).join('') : '-') + '</dd></dl>' +
         '<div class="dbody" id="wlBody">' + (t == null ? '<p class="muted">기록을 읽는 중…</p>' : md(fm(t).body)) + '</div>';
@@ -1678,16 +1748,19 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   document.addEventListener('click', function(e){
     var s = e.target.closest('[data-wlstop]'), r = e.target.closest('[data-wlresume]'), x = e.target.closest('[data-wlend]'); if (!s && !r && !x) return;
     var b = s || r || x, name = s ? s.dataset.wlstop : r ? r.dataset.wlresume : x.dataset.wlend, w = (WL.items || []).filter(function(y){ return y.name === name; })[0] || { title: name };
+    // 이 작업을 기다리는 논의 대상(2026-12-04): 멈추거나 끝내도 DS의 work는 그대로라 「4. 결정 · 작업 중」에 남는다 - 어느 항목인지 알리고, 논의 대상 탭에서 [작업 풀고 반영 정리안]
+    var dsw = (DS || []).filter(function(y){ return y.work === name && y.status === '결정'; }).map(function(y){ return y.id; });
+    var dsMsg = dsw.length ? '\n\n이 작업이 끝나면 반영하기로 한 논의 대상 ' + dsw.length + '건(' + dsw.join(', ') + ')은 「4. 결정 · 작업 중」에 그대로 남습니다. 다시 하지 않는다면 논의 대상 탭에서 [작업 풀고 반영 정리안]으로 반영하세요.' : '';
     var go = function(body, done){
       b.disabled = true;
-      api('/api/worklogs', body).then(function(j){ wlText[name] = null; delete wlText[name]; return loadWl().then(function(){ wlStat = s ? '멈춤' : x ? '끝남' : 'open'; wlSel = name; renderWl(); toast(done(j)); }); })
+      api('/api/worklogs', body).then(function(j){ wlText[name] = null; delete wlText[name]; return loadWl().then(function(){ wlStat = s ? '멈춤' : x ? '끝남' : 'open'; wlSel = name; renderWl(); toast(done(j) + (dsw.length && !r ? ' 논의 대상 ' + dsw.join(', ') + '은(는) 아직 「작업 중」에 남아 있습니다.' : '')); }); })
         .catch(function(err){ b.disabled = false; WB.alert(err.message); });
     };
-    if (s) WB.prompt('이 작업을 멈출까요?\n「' + (w.title || name) + '」\n멈추면 반영 대기의 「작업 중」 항목은 「대기」로 돌아가고, 이 작업을 이어 하던 요청도 멈춥니다.\n멈추는 이유를 적어 주세요.', '', { ok: '멈추기' }).then(function(v){
+    if (s) WB.prompt('이 작업을 멈출까요?\n「' + (w.title || name) + '」\n멈추면 반영 대기의 「작업 중」 항목은 「대기」로 돌아가고, 이 작업을 이어 하던 요청도 멈춥니다.' + dsMsg + '\n\n멈추는 이유를 적어 주세요.', '', { ok: '멈추기' }).then(function(v){
       if (v == null) return; v = String(v).trim(); if (!v) { WB.alert('멈추는 이유를 적어 주세요.'); return; }
       go({ action: 'stop', name: name, reason: v }, function(j){ return '작업을 멈췄습니다.' + (j.rows ? ' 반영 대기 ' + j.rows + '건을 「대기」로 되돌렸습니다.' : '') + (j.reqs ? ' 요청 ' + j.reqs + '건을 멈췄습니다.' : ''); });
     });
-    else if (x) WB.confirm('이 작업을 끝낼까요?\n「' + (w.title || name) + '」\n다시 하지 않고 「끝남」으로 닫습니다. 5단계(완료)는 하지 않은 채로 남고, 작업 기록에 「멈춘 채 끝냄」이 적힙니다.', { ok: '끝내기' }).then(function(ok){
+    else if (x) WB.confirm('이 작업을 끝낼까요?\n「' + (w.title || name) + '」\n다시 하지 않고 「끝남」으로 닫습니다. 5단계(완료)는 하지 않은 채로 남고, 작업 기록에 「멈춘 채 끝냄」이 적힙니다.' + dsMsg, { ok: '끝내기' }).then(function(ok){
       if (ok) go({ action: 'end', name: name }, function(){ return '작업을 끝냈습니다(멈춘 채).'; });
     });
     else WB.confirm('이 작업을 다시 시작할까요?\n「' + (w.title || name) + '」\n「진행 중」으로 돌아갑니다. 「대기」로 되돌렸던 반영 대기 항목은 이어 할 때 다시 고릅니다.', { ok: '다시 시작' }).then(function(ok){
@@ -1698,7 +1771,8 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   // 작업대기 · 논의 대상의 누르기 · 보내기
   document.addEventListener('input', function(e){ if (e.target.id === 'blq') { blQ = e.target.value; renderBacklog(); } });
   document.addEventListener('change', function(e){
-    if (e.target.id === 'blAll') { blAll = e.target.checked; renderBacklog(); }
+    // pending/open.md 팀은 끝난 줄(closed.md)을 서버에서 따로 받는다(2026-12-04 - 예전에는 눌러도 아무것도 바뀌지 않았다)
+    if (e.target.id === 'blAll') { blAll = e.target.checked; if (BLSRC) { var bc = e.target; bc.disabled = true; loadBacklog().then(function(){ renderBacklog(); var n = $('blAll'); if (n) n.focus(); }); } else renderBacklog(); }
     if (e.target.name === 'fres' && dForm && dForm.follow) { renderPlan(); var rf = document.querySelector('#dF input[name=fres]:checked'); if (rf) rf.focus(); return; }
     if (e.target.id === 'plStat') { plStat = e.target.value; planSel = ''; nForm = null; dForm = null; renderPlan(); var s = $('plStat'); if (s) s.focus(); }
     if (e.target.id === 'blPickAll') { document.querySelectorAll('.blpick').forEach(function(c){ c.checked = e.target.checked; }); blPickCount(); }
@@ -1718,6 +1792,9 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     var fig = figOf(sel[0].s.figma); if (!fig) return;
     if (sel.some(function(x){ var f = figOf(x.s.figma); return !f || f.key !== fig.key; })) { WB.alert('고른 화면들의 Figma 파일이 서로 달라 한 요청으로 만들 수 없습니다. 파일마다 나눠 골라 주세요.'); return; }
     var nRows = 0; sel.forEach(function(x){ nRows += x.rows.length; });
+    // 다른 PC에서 이미 요청한 항목(2026-12-04, 하루 동안 표시): 요청 목록은 PC마다라 이 PC에서는 그 요청 상태를 모른다 - 알리고 묻는다
+    var oth = []; sel.forEach(function(x){ x.rows.forEach(function(r){ var mk = BLMARK[BLDOC + '|' + (x.s.src || x.s.path) + '|' + r.n]; if (mk && mk.pc && mk.pc !== BLPC) oth.push(r.n + ' (' + (mk.uid || mk.req) + ' · ' + (mk.by || mk.pc) + ')'); }); });
+    if (oth.length && !(await WB.confirm('다른 PC에서 이미 요청한 항목이 있습니다.\n' + oth.join('\n') + '\n\n같은 항목을 두 번 반영하지 않도록 그 PC의 요청을 먼저 확인하세요. 그래도 요청할까요?', { ok: '그래도 요청', danger: true }))) return;
     var s = sel[0].s, scrName = sel.length > 1 ? s.cid + ' 외 ' + (sel.length - 1) + '화면' : s.cid + (s.title ? ' ' + s.title : '');
     // 고른 화면이 있는 Figma 페이지(catalog: 프레임 [id, 이름, …, 섹션 이름, 섹션 id] - 화면 정의서 figma: 링크는 섹션 id). 작업 페이지가 아니면 바꾸고 요청할지 묻는다(2026-12-02)
     var cat = await api('/api/catalog?key=' + encodeURIComponent(fig.key)).catch(function(){ return null; });
@@ -1745,25 +1822,92 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
         if (await WB.confirm((id ? id + ' ' : '') + '화면설계 작업을 요청했습니다' + (change ? '(작업 페이지: ' + pg.name + ')' : '') + '.\nWorkbench에서 진행을 볼까요?', { ok: 'Workbench에서 보기', cancel: '닫기' })) location.href = wbLink(fig.key, fig.node); }); })
       .catch(function(err){ b.disabled = false; WB.alert('요청을 만들지 못했습니다.\n' + err.message); });
   });
+  // 반영 대기 항목 제외(2026-12-04, POST /api/backlog exclude): 이유를 받아 「제외 (날짜, 이유 · 누구)」로 closed.md에 옮긴다(reference-rules/pending-changes.md 4절)
+  document.addEventListener('click', async function(e){
+    var b = e.target.closest('[data-blex]'); if (!b) return;
+    var id = b.dataset.blex, why = await WB.prompt(id + ' 항목을 제외할까요?\n반영하지 않기로 하고 끝난 목록(pending/closed.md)으로 옮깁니다. 다시 반영하려면 그 줄을 open.md로 되돌려야 합니다.\n\n제외하는 이유를 적어 주세요.', '', { ok: '제외' });
+    if (why == null) return; why = String(why).trim(); if (!why) { WB.alert('제외하는 이유를 적어 주세요.'); return; }
+    b.disabled = true;
+    api('/api/backlog', { action: 'exclude', id: id, reason: why }).then(function(j){ return loadBacklog().then(function(){ renderBacklog(); toast(id + ' 항목을 제외했습니다(' + (j.status || '제외') + ').'); }); })
+      .catch(function(err){ b.disabled = false; WB.alert('제외하지 못했습니다.\n' + err.message); });
+  });
   // Workbench에서 그 노드(섹션 · 프레임)가 있는 페이지를 페이지 전체 보기로
   function wbLink(key, node){ return 'Figma_Workbench.html?p=' + encodeURIComponent(key || '') + (node ? '&pg=1#' + String(node).replace(':', '-') : ''); }
+  /* 작업 기록 [Workbench에서 이어 하기](2026-12-04): 예전에는 Workbench 첫 화면만 열었다 → 작업 기록의 대상 CID → 화면 MD 머리말 figma: 링크(작업대기에서 읽은 화면,
+     없으면 이 팀 화면 정의서에서 파일 이름 = CID, tobe 먼저) → 그 파일 · 노드로. 찾지 못하면 그대로 첫 화면 */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-wlwb]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var w = ((WL && WL.items) || []).filter(function(x){ return x.name === a.dataset.wlwb; })[0], cids = (w && w.cids) || []; if (!cids.length) return;
+    e.preventDefault();
+    var go = function(u){ var f = figOf(u); location.href = f ? wbLink(f.key, f.node) : 'Figma_Workbench.html'; };
+    var hit = BL && BL.screens.filter(function(s){ return cids.indexOf(s.cid) >= 0 && figOf(s.figma); })[0];
+    if (hit) return go(hit.figma);
+    api('/api/guides').then(function(g){
+      var doc = (g.items || []).filter(function(i){ return i.id === BLDOC; })[0], fl = doc ? doc.fileList || [] : [], f = null;
+      cids.some(function(c){ var m = fl.filter(function(x){ return x.path.replace(/^.*\//, '') === c + '.md'; }); f = m.filter(function(x){ return /^tobe\//.test(x.path); })[0] || m[0] || null; return !!f; });
+      return f ? getText(f.mdPath).then(function(t){ go(fm(t).meta.figma || ''); }) : go('');
+    }).catch(function(){ go(''); });
+  });
   document.addEventListener('click', async function(e){
-    var b = e.target.closest('[data-bl],[data-blk],[data-pl],[data-dsnew],[data-dscancel],[data-dans],[data-dfol],[data-dapply],[data-dcancel],[data-dre],[data-dok],[data-dmin]'); if (!b) return;
+    var b = e.target.closest('[data-bl],[data-blk],[data-pl],[data-dsnew],[data-dscancel],[data-dans],[data-dfol],[data-dapply],[data-dcancel],[data-dre],[data-dok],[data-dmin],[data-dhold],[data-dunhold],[data-dreopen],[data-drelease],[data-dreapply],[data-dsresend]'); if (!b) return;
     var d = b.dataset;
+    // 상태 바꾸기(2026-12-04): 보류로 미루기(이유 · 다시 볼 때) · 다시 꺼내기(보류 → 논의 중) · 다시 열기(종료 → 논의 중) — plan sub ds-hold · ds-unhold · ds-reopen
+    if (b.hasAttribute('data-dhold') || b.hasAttribute('data-dunhold') || b.hasAttribute('data-dreopen')) {
+      var sub = b.hasAttribute('data-dhold') ? 'ds-hold' : b.hasAttribute('data-dunhold') ? 'ds-unhold' : 'ds-reopen', lab = { 'ds-hold': '보류로 미루기', 'ds-unhold': '다시 꺼내기', 'ds-reopen': '다시 열기' }[sub];
+      var why = await WB.prompt(planSel + ' ' + lab + '\n' + (sub === 'ds-hold' ? '보류하는 이유를 적어 주세요.' : sub === 'ds-unhold' ? '「논의 중」으로 되돌립니다. 다시 꺼내는 이유가 있으면 적어 주세요(비워도 됩니다).' : '「논의 중」으로 다시 엽니다. 다시 여는 이유를 적어 주세요.'), '', { ok: lab });
+      if (why == null) return; why = String(why).trim();
+      if (sub !== 'ds-unhold' && !why) { WB.alert('이유를 적어 주세요.'); return; }
+      var rv = '';
+      if (sub === 'ds-hold') { rv = await WB.prompt('언제 다시 볼까요? (예: 2027-01 고객 회의, 3단계 끝난 뒤. 비워도 됩니다)', '', { ok: '보내기' }); if (rv == null) return; rv = String(rv).trim(); }
+      b.disabled = true;
+      addPlanJob(sub, planSel, { reason: why, revisit: rv || undefined, date: today(), by: myName }, planSel + ' ' + lab).then(loadPlanJobs)
+        .then(function(){ renderPlan(); toast(lab + '를 보냈습니다. Claude가 상태와 논의 기록을 고칩니다.'); }).catch(function(err){ b.disabled = false; WB.alert(err.message); });
+      return;
+    }
+    // 작업 풀고 반영 정리안(2026-12-04): 반영 정리안(answer · apply)에 release(작업 기록 이름)를 붙인다 - Claude가 work를 비우고 g1처럼 반영(plan.md)
+    if (b.hasAttribute('data-drelease')) { dForm = { text: '', date: today(), basis: '', apply: true, release: true }; return renderPlan(); }
+    // 반영(answer-apply)이 실패 · 보류: 확인했던 정리안 그대로 다시(보류면 Claude 질문에 단 답을 덧붙임)
+    if (b.hasAttribute('data-dreapply')) {
+      var oj = pjobs[planSel]; if (!oj) return;
+      var rep = '';
+      if (oj.status === '보류') { rep = await WB.prompt('Claude가 보류한 이유(질문)에 답을 적어 주세요. 같은 정리안에 이 답을 덧붙여 다시 반영합니다.', '', { ok: '다시 반영' }); if (rep == null) return; rep = String(rep).trim(); if (!rep) { WB.alert('답을 적어 주세요.'); return; } }
+      else if (!(await WB.confirm('같은 정리안으로 다시 반영할까요?', { ok: '다시 반영' }))) return;
+      b.disabled = true;
+      addPlanJob('answer-apply', planSel, Object.assign({}, oj.plan || {}, { reply: rep || undefined, retry: oj.id, by: myName }), planSel + ' 정리안 다시 반영').then(loadPlanJobs)
+        .then(function(){ renderPlan(); toast('같은 정리안으로 다시 반영을 맡겼습니다.'); }).catch(function(err){ b.disabled = false; WB.alert(err.message); });
+      return;
+    }
+    // 새 논의 대상 다시 보내기(보류 · 실패): 같은 내용에, 보류면 Claude 질문에 단 답을 덧붙임
+    if (d.dsresend) {
+      var nj = null; Object.keys(pjobs).forEach(function(k){ if (pjobs[k].id === d.dsresend) nj = pjobs[k]; }); if (!nj) return;
+      var np = Object.assign({}, nj.plan || {}), add = await WB.prompt('「' + (np.title || nj.name) + '」 등록을 다시 보낼까요?\nClaude가 보류 · 실패한 이유에 답할 말이 있으면 적어 주세요(정할 것 뒤에 붙습니다. 비워도 됩니다).', '', { ok: '다시 보내기' });
+      if (add == null) return; add = String(add).trim();
+      if (add) np.question = (np.question || '') + '\n\n(덧붙임 ' + today() + ' · ' + myName + ') ' + add;
+      np.by = myName; np.date = today(); b.disabled = true;
+      addPlanJob('ds-new', '', np, '새 논의 대상: ' + (np.title || '')).then(function(){ return api('/api/jobs', { action: 'update', id: nj.id, status: '취소', note: (nj.note || '') + '\n\n(다시 보냄: ' + myName + ')' }); })
+        .then(loadPlanJobs).then(function(){ renderPlan(); toast('새 논의 대상 등록을 다시 요청했습니다.'); }).catch(function(err){ b.disabled = false; WB.alert(err.message); });
+      return;
+    }
     if (d.bl != null) { blSel = d.bl; blKind = ''; blHi = ''; return renderBacklog(); }
     if (d.blk != null) { blKind = d.blk; return renderBacklog(); }
     if (d.pl != null) { if ((dForm || nForm) && !(await WB.confirm('쓰던 내용을 버리고 이동할까요?', { ok: '이동', danger: true }))) return; planSel = d.pl; nForm = null; dForm = null; return renderPlan(); }
     if (b.hasAttribute('data-dsnew')) { nForm = { title: '', question: '', decider: '내부', from: '회의', policies: '', cids: '', basis: '' }; dForm = null; return renderPlan(); }
     if (b.hasAttribute('data-dscancel')) { nForm = null; return renderPlan(); }
-    if (b.hasAttribute('data-dre') && pjobs[planSel] && pjobs[planSel].sub === 'follow') { dForm = { text: '', date: today(), basis: '', follow: true, result: 'changed' }; return renderPlan(); }
-    if (b.hasAttribute('data-dans') || b.hasAttribute('data-dre')) { dForm = { text: '', date: today(), basis: '', apply: false }; return renderPlan(); }
+    // [다시 답하기](2026-12-04): 앞 정리안(확인 대기)은 새 답을 보낼 때 닫는다(prev). 앞이 반영 정리안이면 반영 정리안 칸으로, 보낸 답은 미리 채움
+    if (b.hasAttribute('data-dre')) {
+      var pj = pjobs[planSel] || {}, pp = pj.plan || {};
+      dForm = pj.sub === 'follow' ? { text: pp.answer || '', date: today(), basis: pp.basis || '', follow: true, result: 'changed', prev: pj.id }
+        : { text: pp.answer || '', date: today(), basis: pp.basis || '', apply: !!pp.apply, release: !!pp.release, prev: pj.id };
+      return renderPlan();
+    }
+    if (b.hasAttribute('data-dans')) { dForm = { text: '', date: today(), basis: '', apply: false }; return renderPlan(); }
     if (b.hasAttribute('data-dfol')) { dForm = { text: '', date: today(), basis: '', follow: true, result: 'same' }; return renderPlan(); }
     if (b.hasAttribute('data-dapply')) { dForm = { text: '', date: today(), basis: '', apply: true }; return renderPlan(); }
     if (b.hasAttribute('data-dcancel')) { dForm = null; return renderPlan(); }
     if (d.dmin != null) { var bi = $('dB'); if (bi) bi.value = (bi.value ? bi.value + ', ' : '') + d.dmin + ' 회의록'; return; }
     if (b.hasAttribute('data-dok')) {
       var j = pjobs[planSel]; if (!j) return; b.disabled = true;
-      addPlanJob('answer-apply', planSel, { from: j.id, proposal: j.note || '', answer: (j.plan || {}).answer, date: (j.plan || {}).date, basis: (j.plan || {}).basis, apply: !!(j.plan || {}).apply, follow: j.sub === 'follow' ? 'changed' : undefined, by: myName }, planSel + ' 정리안 반영')
+      addPlanJob('answer-apply', planSel, { from: j.id, proposal: j.note || '', answer: (j.plan || {}).answer, date: (j.plan || {}).date, basis: (j.plan || {}).basis, apply: !!(j.plan || {}).apply, release: (j.plan || {}).release || undefined, follow: j.sub === 'follow' ? 'changed' : undefined, by: myName }, planSel + ' 정리안 반영')
         .then(function(){ return api('/api/jobs', { action: 'update', id: j.id, status: '완료', note: (j.note || '') + '\n\n(확인: ' + myName + ' · 반영 요청)' }); })
         .then(loadPlanJobs).then(function(){ renderPlan(); toast('확인했습니다. Claude가 정리안대로 반영합니다.'); }).catch(function(err){ b.disabled = false; WB.alert(err.message); });
     }
@@ -1784,12 +1928,15 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       e.preventDefault(); var a = $('dA').value.trim(), dd = $('dD').value, bs = $('dB').value.trim(), x = (DS || []).filter(function(i){ return i.id === planSel; })[0], ap = !!(dForm && dForm.apply);
       // 막을 때는 버튼 옆 글씨만으로는 눈에 띄지 않아 알럿으로도 알리고 그 칸으로 커서를 옮긴다 (2026-11-23)
       var stop = function(msg, id){ $('dMsg').textContent = msg; WB.alert(msg).then(function(){ var el = $(id); if (el) el.focus(); }); };
+      // [다시 답하기]로 연 칸(2026-12-04): 새 답을 보낸 뒤 앞 정리안(확인 대기)을 「취소」로 닫는다 - 다른 PC 표시 · 「확인 대기」가 남지 않게
+      var pvj = dForm && dForm.prev && pjobs[planSel] && pjobs[planSel].id === dForm.prev && pjobs[planSel].status === '확인 대기' ? pjobs[planSel] : null;
+      var closePrev = function(){ return pvj ? api('/api/jobs', { action: 'update', id: pvj.id, status: '취소', note: (pvj.note || '') + '\n\n(다시 답하기로 닫음: ' + myName + ')' }).catch(function(){}) : null; };
       if (dForm && dForm.follow) {
         var fr = document.querySelector('#dF input[name=fres]:checked'), same = !fr || fr.value === 'same';
         if (!same && !a) { stop('「바뀜」이면 무엇이 바뀌었는지 답을 적어 주세요.', 'dA'); return; }
         if (x && /고객/.test(x.decider) && !bs) { stop('고객에게 확인할 항목이라 근거(회의록 · 메일)가 있어야 보낼 수 있습니다.\n근거 칸에 적어 주세요.', 'dB'); return; }
         lock();
-        addPlanJob('follow', planSel, { result: same ? 'same' : 'changed', answer: a, date: dd, basis: bs, by: myName, kind: 'ds' }, planSel + ' 후속 확인 · ' + (same ? '그대로' : '바뀜')).then(loadPlanJobs)
+        addPlanJob('follow', planSel, { result: same ? 'same' : 'changed', answer: a, date: dd, basis: bs, by: myName, kind: 'ds' }, planSel + ' 후속 확인 · ' + (same ? '그대로' : '바뀜')).then(closePrev).then(loadPlanJobs)
           .then(function(){ dForm = null; renderPlan(); toast(same ? '보냈습니다. Claude가 후속 확인 줄을 고치면 「처리할 것」에서 빠집니다.' : '보냈습니다. Claude가 정리안을 만들면 여기서 확인합니다.'); })
           .catch(function(err){ unlock(); $('dMsg').textContent = err.message; });
         return;
@@ -1797,7 +1944,9 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       if (!a && !ap) { stop('답을 적어 주세요.', 'dA'); return; }
       if (!ap && x && /고객/.test(x.decider) && !bs) { stop('고객이 정하는 항목이라 근거(회의록 · 메일)가 있어야 보낼 수 있습니다.\n근거 칸에 적어 주세요.', 'dB'); return; }
       lock();
-      addPlanJob('answer', planSel, { answer: a, date: dd, basis: bs, by: myName, kind: 'ds', apply: ap }, planSel + (ap ? ' 반영 정리안' : ' 답변')).then(loadPlanJobs)
+      // release(2026-12-04): [작업 풀고 반영 정리안] - 멈춘 · 끝난 작업 기록 이름. Claude가 정리안에 「work 비움」을 넣고 반영 때 머리말 work를 지운다(plan.md)
+      var rel = dForm && dForm.release && x && x.work ? x.work : undefined;
+      addPlanJob('answer', planSel, { answer: a, date: dd, basis: bs, by: myName, kind: 'ds', apply: ap, release: rel }, planSel + (rel ? ' 작업 풀고 반영 정리안' : ap ? ' 반영 정리안' : ' 답변')).then(closePrev).then(loadPlanJobs)
         .then(function(){ dForm = null; renderPlan(); toast(ap ? '반영 정리안을 요청했습니다. Claude가 정리안을 만들면 여기서 확인합니다.' : '답을 보냈습니다. Claude가 정리안을 만들면 여기서 확인합니다.'); })
         .catch(function(err){ unlock(); $('dMsg').textContent = err.message; });
     }

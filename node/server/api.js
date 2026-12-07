@@ -142,8 +142,21 @@ on('GET', '/api/history', ({ q, T }) => {
   for (const e of items) if (e.kind === 'request' && !e.uid && e.reqId) e.uid = core.reqUid(String(e.id || '').replace(/_R\d+$/, ''), e.reqId, codes);
   return { pc: C.pcName, pcSlug: C.pcSlug, pcCode: core.pcCode(), team: all ? '' : T.team, syncing: !!(st && st.busy) || !!(helpers.isLoginOpen && helpers.isLoginOpen()), sync: st, items };
 });
+/* 케이스 채우기(2026-12-07): 기록에 case가 없으면(12-07 전 기록 · 다른 PC 예전 버전) 같은 이름의 작업 이력 note 첫 줄에서 읽는다(usage.js caseOf).
+   요청 유형이 비었거나 「요청」뿐이면 케이스 이름으로(사용량 통계 요청 유형 · 유형순) */
+const CASE_NAME = { 1: 'Case 1 · 부분 수정', 2: 'Case 2 · 신규 화면', 3: 'Case 3 · 다시 그리기' };
+function usageEntry(u) { const id = String(u.id); return core.readJson(path.join(C.histEntries, id + '.json')) || core.readJson(path.join(C.histEntries, id.replace(/^([^_]+)_/, '$1-local_') + '.json')); }
+function fillCase(items) {
+  const { caseOf } = require('./usage');
+  for (const u of items) {
+    if (!u.reqId) continue;
+    if (!u.case) { const c = caseOf(usageEntry(u)); if (c) u.case = c; }
+    if (u.case && (!u.reqType || String(u.reqType).trim() === '요청')) u.reqType = CASE_NAME[u.case] || u.reqType;
+  }
+  return items;
+}
 on('GET', '/api/usage', ({ T }) => {
-  const items = readDirJson(C.histUsage).filter((u) => core.itemTeam(u) === T.team);
+  const items = fillCase(readDirJson(C.histUsage).filter((u) => core.itemTeam(u) === T.team));
   // 요청 유형: 기록에 없으면(예전 기록) 같은 이름의 작업 이력에서
   //  예전 맥 기록은 이름에서 .local이 빠져 있어(mac-book_R001 ↔ 작업 이력 mac-book-local_R001) 그 이름으로도 찾는다
   for (const u of items) { if (u.reqId && !u.reqType) { const id = String(u.id), e = core.readJson(path.join(C.histEntries, id + '.json')) || core.readJson(path.join(C.histEntries, id.replace(/^([^_]+)_/, '$1-local_') + '.json')); u.reqType = e && e.type ? String(e.type) : ''; } }
@@ -155,7 +168,7 @@ on('GET', '/api/usage', ({ T }) => {
 on('GET', '/api/usage/estimate', ({ q, T }) => {
   const screens = Math.max(1, Math.min(200, parseInt(q.get('screens'), 10) || 1)), cs = String(q.get('case') || '');
   const med = (a) => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-  const all = readDirJson(C.histUsage).filter((u) => core.itemTeam(u) === T.team && u.reqId && +u.screens > 0 && +u.usd > 0);
+  const all = fillCase(readDirJson(C.histUsage).filter((u) => core.itemTeam(u) === T.team && u.reqId && +u.screens > 0 && +u.usd > 0));
   let base = cs ? all.filter((u) => String(u.case || '') === cs) : all, by = cs ? 'case' : 'all';
   if (base.length < 5) { base = all; by = 'all'; }
   let usdPer, minPer, src;
@@ -217,9 +230,11 @@ on('GET', '/api/prototypes', ({ T }) => {
     const m = core.readJson(path.join(C.protoRoot, d, 'meta.json')); if (!m) continue;
     const k = String(m.fileKey || '');
     if (k && !(k in shotMeta)) shotMeta[k] = core.readJson(path.join(projDir(k), 'shots_meta.json'));
-    const since = tms(m.syncedAt) ?? -Infinity, stale = [];
+    const since0 = tms(m.syncedAt) ?? -Infinity, stale = [];
     for (const fr of core.arr(m.frames)) {
       if (!fr) continue; let why = '', at = '';
+      // 화면마다 맞춘 시각(2026-12-04): 「선택한 것만 반영」은 고른 화면만 frames[].syncedAt을 바꾼다(writes.js) → 고르지 않은 화면의 「갱신 필요」는 남는다
+      const since = Math.max(since0, tms(fr.syncedAt) ?? -Infinity);
       const s = shotMeta[k] ? shotMeta[k][fr.nodeId] : null;
       if (s && s.editAt && (tms(s.editAt) ?? -Infinity) > since) { why = 'Figma에서 고쳐짐'; at = String(s.editAt); }
       const h = hist.find((e) => {
@@ -244,8 +259,10 @@ on('GET', '/api/prototypes', ({ T }) => {
   try { sdirs = fs.readdirSync(sroot, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name); } catch (e) {}
   for (const sd of sdirs) {
     const sh = core.readJson(path.join(sroot, sd, 'share.json')), m = core.readJson(path.join(sroot, sd, 'meta.json')); if (!sh || !m) continue;
-    if ((sh.team || 'cureca') !== T.team) continue;
-    const info = { id: sd, by: String(sh.by || ''), pc: String(sh.pc || ''), at: String(sh.at || '') };
+    // 내가 공유한 것은 팀과 상관없이 내 항목에 표시(2026-12-04): 다른 팀을 보면 「미공유」로 보여 [팀에 공유]가 몰래 공유를 그 팀으로 옮겼다(프로토타입은 팀과 상관없음 - dev.md)
+    const shTeam = String(sh.team || 'cureca'), tm = core.readTeams().find((t) => String(t.id) === shTeam);
+    const info = { id: sd, by: String(sh.by || ''), pc: String(sh.pc || ''), at: String(sh.at || ''), team: shTeam, teamName: tm ? String(tm.name || shTeam) : shTeam, here: shTeam === T.team };
+    if (sh.pcSlug !== C.pcSlug && shTeam !== T.team) continue;
     if (sh.pcSlug === C.pcSlug) { const mine = list.find((x) => x.id === sh.srcId); if (mine) { mine.shared = Object.assign(info, { mine: true, outdated: String(mine.updatedAt || '') > info.at }); continue; } }
     m.id = 'shared--' + sd; m.dir = '.history/prototypes/' + sd; m.stale = []; m.shared = Object.assign(info, { mine: false }); m.readonly = true;
     list.push(m);
@@ -389,7 +406,7 @@ function readGuides(T) {
       if (!isFiles && !revOk(path.join(rd, rn + '.md'))) continue;
       // 파일형 수정본은 rev/{수정본}/{파일}. 문서 폴더 밖 파일(../flow/…)은 저장할 때 「../」를 「_up/」로 바꿔 둔다(writes.js save) — 같은 규칙으로 찾는다(2026-11-18, 작업규칙 수정이 변경이력에서 빠지던 것)
       if (isFiles && !(info && info.file && revOk(path.join(rd, rn, ...String(info.file).replace(/\.\.\//g, '_up/').split('/'))))) continue;
-      const checks = files.filter((n) => n.startsWith(rn + '.check-') && n.toLowerCase().endsWith('.json')).map((n) => core.readJson(path.join(rd, n))).filter((x) => x != null);
+      const checks = files.filter((n) => n.startsWith(rn + '.check-') && n.toLowerCase().endsWith('.json')).map((n) => core.readJson(path.join(rd, n))).filter((x) => x != null).map((x) => Object.assign(x, { mine: x.pc === C.pcName }));   // mine: 이 PC 찾기(2026-12-07)
       const s = (k) => (info && info[k] != null ? String(info[k]) : '');
       revs.push({ rev: rn, at: s('at'), by: s('by'), note: s('note'), base: s('base'), req: s('req'), jobId: s('jobId'), file: s('file'), checks });
     }
@@ -505,10 +522,11 @@ function readBacklog(f, rel) {
 }
 // 새 구조: pending/open.md의 줄을 화면(CID)마다 묶고, 화면 정의서에서 그 CID의 화면 MD(머리말 figma · title · author)를 찾아 붙인다
 //  같은 CID가 asis · tobe 둘 다 있으면 tobe(작업방에 그린 화면)를 쓴다. 화면 MD가 없으면 표의 화면 이름만
-function readOpenBacklog(T, id) {
+//  all(2026-12-04, 작업대기 「반영 완료 · 제외도 보기」): closed.md의 줄도 함께(그때만 읽는다 - 평소에는 open.md만)
+function readOpenBacklog(T, id, all) {
   const P = pendingPaths(T); if (!core.exists(P.open)) return null;
-  const by = new Map();
-  for (const r of readPendingTable(core.readText(P.open))) { if (!r.cid || !OPEN_ST.test(r.st)) continue; if (!by.has(r.cid)) by.set(r.cid, []); by.get(r.cid).push(r); }
+  const by = new Map(), rows = readPendingTable(core.readText(P.open)).concat(all && core.exists(P.closed) ? readPendingTable(core.readText(P.closed)) : []);
+  for (const r of rows) { if (!r.cid || (!all && !OPEN_ST.test(r.st))) continue; if (!by.has(r.cid)) by.set(r.cid, []); by.get(r.cid).push(r); }
   const scr = {};
   if (id && by.size) for (const f of specFiles(T, id)) {
     const tobe = /^tobe\//.test(f.rel), base = path.basename(f.rel, '.md');
@@ -542,12 +560,18 @@ function specFiles(T, id) {
   }
   return out;
 }
-on('GET', '/api/backlog', ({ T }) => {
-  const id = specDoc(T), open = readOpenBacklog(T, id);
-  if (open) return { doc: id, dir: id ? `${T.guideRel}/${id}` : '', src: pendingPaths(T).rel, items: open };
+// 다른 PC에서 요청한 반영 대기 항목(2026-12-04, writes.js 요청 add가 pending/.busy/에 남김): {doc|file|n → {req, uid, by, pc, at}}, 하루 지난 것은 뺀다
+function backlogMarks(T) {
+  const d = path.join(T.guideRoot, 'pending', '.busy'), out = {};
+  for (const n of core.listJson(d)) { const o = core.readJson(path.join(d, n)); if (o && o.key && Date.now() - (Date.parse(o.at) || 0) < 86400000) out[o.key] = { req: o.req, uid: o.uid, by: o.by, pc: o.pc, at: o.at }; }
+  return out;
+}
+on('GET', '/api/backlog', ({ q, T }) => {
+  const id = specDoc(T), open = readOpenBacklog(T, id, q.get('all') === '1'), marks = backlogMarks(T);
+  if (open) return { doc: id, dir: id ? `${T.guideRel}/${id}` : '', src: pendingPaths(T).rel, items: open, all: q.get('all') === '1', marks, pc: C.pcName };
   const items = [];
   if (id) for (const f of specFiles(T, id)) { const s = readBacklog(f.abs, f.rel); if (s) items.push(s); }
-  return { doc: id, dir: id ? `${T.guideRel}/${id}` : '', items };
+  return { doc: id, dir: id ? `${T.guideRel}/${id}` : '', items, marks, pc: C.pcName };
 });
 
 // ── 시작 안내(Get-SetupEnv · Agent-Info · Find-Claude · Find-ClaudeCode · Find-Git) ──
@@ -774,7 +798,7 @@ on('POST', '/api/devreq', async ({ res, body, sendJson }) => {
   const ag = require('./agents'), b = (await body()) || {};
   try {
     if (b.action === 'set') { if (!ag.isDev()) return sendJson(res, 403, { error: '처리 표시는 개발 PC에서만 합니다.' }); return { ok: true, item: ag.reqSet(b) }; }
-    if (C.readonly) return sendJson(res, 403, { error: '보기 전용 PC입니다.' });
+    if (C.readonly) return sendJson(res, 403, { error: '읽기 전용 PC입니다.' });
     return { ok: true, item: ag.reqAdd(b) };
   } catch (e) { return sendJson(res, 400, { error: e.message }); }
 });
@@ -782,19 +806,21 @@ on('POST', '/api/devreq', async ({ res, body, sendJson }) => {
 on('GET', '/api/weekly', ({ q, T }) => require('./weekly').data(T, String(q.get('week') || '')));
 /* 답할 것(2026-12-03): 내가 낸 요청 가운데 「보류」 + 질문(ask)으로 내 답을 기다리는 것. 이 PC 요청 + 다른 PC 요청(.history/entries, 30일 안)
    다른 PC 요청에 보낸 답(.history/answers)이 아직 그 PC에 반영되지 않았으면 sent:true */
+// 답을 기다리는 요청(2026-12-04): 「보류」 + 질문. 질문이 남은 「완료」(서버가 막기 전 데이터)도 넣는다
+const waitsAnswer = (x) => !!(x && x.ask && (String(x.status) === '보류' || String(x.status) === '완료'));
 function myName() { const u = core.meInfo().user; return u ? String(u.name || '') : String(core.meName() || ''); }
 on('GET', '/api/asks', () => {
   const me = myName(), teams = core.myTeams().map((t) => String(t).toLowerCase()), out = [];
   const okTeam = (x) => !teams.length || teams.includes(String(core.itemTeam(x)).toLowerCase());
   const loc = core.arr((core.readJson(C.reqFile) || {}).items).filter(Boolean);
-  for (const x of loc) if (String(x.status) === '보류' && x.ask && !x.stopped && (!me || String(x.author || '') === me) && okTeam(x))
+  for (const x of loc) if (waitsAnswer(x) && !x.stopped && (!me || String(x.author || '') === me) && okTeam(x))
     out.push({ local: true, entry: C.pcSlug + '_' + x.id, uid: String(x.uid || x.id), reqId: String(x.id), pc: C.pcName, frame: String(x.frame || ''), page: String(x.page || ''), q: String((x.ask && x.ask.q) || ''), at: String(x.updatedAt || '') });
   let pend = []; try { pend = fs.readdirSync(path.join(C.histDir, 'answers')).filter((n) => n.endsWith('.json')); } catch (e) {}
   const since = Date.now() - 30 * 86400000;
   let names = []; try { names = fs.readdirSync(C.histEntries).filter((n) => n.endsWith('.json') && !n.startsWith(C.pcSlug + '_')); } catch (e) {}
   for (const n of names) {
     const e = core.readJson(path.join(C.histEntries, n));
-    if (!e || e.kind !== 'request' || String(e.status) !== '보류' || !e.ask || core.preReset(e) || (Date.parse(e.at) || 0) < since) continue;
+    if (!e || e.kind !== 'request' || !waitsAnswer(e) || core.preReset(e) || (Date.parse(e.at) || 0) < since) continue;
     if ((me && String(e.by || '') !== me) || !okTeam(e)) continue;
     const slug = String(e.id || n.replace(/\.json$/, '')).split('_')[0];
     out.push({ local: false, entry: String(e.id || n.replace(/\.json$/, '')), uid: String(e.uid || e.reqId), reqId: String(e.reqId || ''), slug, pc: String(e.pc || slug), frame: String(e.frame || ''), page: String(e.page || ''),
@@ -812,7 +838,9 @@ on('POST', '/api/answers', async ({ res, body, sendJson }) => {
   if (!txt) return sendJson(res, 400, { error: '답을 고르거나 입력해 주세요.' });
   const slug = id.split('_')[0]; if (slug === C.pcSlug) return sendJson(res, 400, { error: '이 PC 요청은 Workbench에서 답합니다.' });
   const e = core.readJson(path.join(C.histEntries, id + '.json'));
-  if (!e || (close ? !['보류', '대기'].includes(String(e.status)) : (String(e.status) !== '보류' || !e.ask))) return sendJson(res, 400, { error: close ? '보류 · 대기인 요청만 종료 처리할 수 있습니다.' : '질문을 기다리는 요청이 아닙니다(이미 답했거나 바뀌었을 수 있습니다).' });
+  if (!e || (close ? !['보류', '대기'].includes(String(e.status)) : !waitsAnswer(e))) return sendJson(res, 400, { error: close ? '보류 · 대기인 요청만 종료 처리할 수 있습니다.' : '질문을 기다리는 요청이 아닙니다(이미 답했거나 바뀌었을 수 있습니다).' });
+  // 두 번 보내기 막기(2026-12-04): 그 PC가 아직 가져가지 않은 답이 있으면 거절(새로 고침 뒤 다시 보내 두 답이 반영되던 것)
+  try { if (fs.readdirSync(path.join(C.histDir, 'answers')).some((n) => n.startsWith(slug + '_' + e.reqId + '_') && n.endsWith('.json'))) return sendJson(res, 409, { error: '이 요청에 보낸 답이 아직 그 PC에 반영되지 않았습니다(그 PC가 켜지면 1분 안에 반영). 다시 보내지 않아도 됩니다.' }); } catch (er) {}
   const d = new Date(), p = (n) => String(n).padStart(2, '0'), ts = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
   const a = { to: slug, reqId: String(e.reqId), entry: id, text: txt.slice(0, 8000), resolve: close || !!b.resolve, close, by: String(b.by || myName() || C.pcName), pc: C.pcName, at: core.now() };
   const dir = path.join(C.histDir, 'answers'); fs.mkdirSync(dir, { recursive: true });
@@ -826,7 +854,7 @@ on('POST', '/api/notices', async ({ res, body, sendJson }) => {
   if (b.action === 'read') return { ok: true, read: require('./notices').markRead(b.ids) };
   // 메시지 보내기(2026-12-03): {action:'send', to(이름 | '*' = 지금 팀 전체), body}
   if (b.action === 'send') {
-    if (C.readonly) return sendJson(res, 403, { error: '보기 전용 PC입니다.' });
+    if (C.readonly) return sendJson(res, 403, { error: '읽기 전용 PC입니다.' });
     try { return { ok: true, item: require('./notices').send(b) }; } catch (e) { return sendJson(res, 400, { error: e.message }); }
   }
   return sendJson(res, 400, { error: 'action은 read · send' });
@@ -873,6 +901,12 @@ on('GET', '/api/plan/files', ({ q, T }) => {
     for (const n of names) { const x = es.find((e) => e.name === n); if (x.isDirectory()) walk(path.join(d, n), rel ? `${rel}/${n}` : n); }
   };
   walk(base, '');
+  // 논의 대상 처리 표시(2026-12-04, writes.js planMark): 다른 PC에서 답 · 정리안이 걸린 DS {DS → {job, sub, by, pc, status, at}}, 하루 지난 것은 뺀다
+  if (dir === 'discussions') {
+    const bd = path.join(base, '.busy'), busy = {};
+    for (const n of core.listJson(bd)) { const o = core.readJson(path.join(bd, n)); if (o && o.job && Date.now() - (Date.parse(o.at) || 0) < 86400000) busy[n.replace(/\.json$/i, '')] = o; }
+    return { files: out, busy, pc: C.pcName };
+  }
   return { files: out };
 });
 

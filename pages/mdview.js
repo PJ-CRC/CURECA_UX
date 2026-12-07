@@ -291,5 +291,68 @@
     if (tail.length) { var d2 = document.createElement('details'); d2.className = 'nrest ntail'; d2.innerHTML = '<summary>규칙 점검 · 작업 기준</summary>'; tail.forEach(function(el){ d2.appendChild(el); }); out.appendChild(d2); }
     return out.outerHTML;
   }
-  window.WBMD = { view: mdView, note: noteHtml, inline: mdInline, card: cardHtml };
+  /* 질문 고르기(2026-12-04): Workbench에만 있던 「질문마다 골라 한 번에 보내기」를 변경 이력도 같이 쓴다(변경 이력에서는 선택지가 눌리지 않았다).
+     카드 = 질문(qblk)과 답 칸(.ask .af)을 담은 요소. decorate(카드, id)가 class qpick · data-qcard를 붙이고 직접 입력 칸 · 보내기 줄을 넣는다.
+     o.send(id, 글, 버튼) · o.extra(id) = 아래 답 칸 글 · o.warn(글). 이벤트는 페이지가 click · input · keydown에서 onClick · onInput · onKey로 넘긴다 */
+  function picker(o){
+    var picks = {}, typed = {};
+    function val(id, k){ var t = String(((typed[id] || {})[k]) || '').trim(); return t || (picks[id] || {})[k]; }
+    function keys(c){ var ks = []; [].forEach.call(c.querySelectorAll('.qblk[data-q]'), function(b){ if (b.querySelector('.qopt>li[data-v]') && ks.indexOf(b.dataset.q) < 0) ks.push(b.dataset.q); }); return ks; }
+    function fit(t){ t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 180) + 'px'; }
+    function mark(c, id){
+      var p = picks[id] || {}, ty = typed[id] || {}, ks = keys(c);
+      [].forEach.call(c.querySelectorAll('.qblk[data-q] .qopt>li[data-v]'), function(x){ var k = x.closest('.qblk').dataset.q, on = !String(ty[k] || '').trim() && p[k] === x.dataset.v; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      [].forEach.call(c.querySelectorAll('.qblk[data-q] .qin'), function(x){ x.classList.toggle('on', !!String(ty[x.dataset.qin] || '').trim()); });
+      var n = ks.filter(function(k){ return val(id, k) != null; }).length, e = c.querySelector('.qpk .qn'); if (e) e.textContent = n + ' / ' + ks.length;
+    }
+    function decorate(c, id){
+      var ks = keys(c), box = c.querySelector('.ask'); if (!ks.length || !box || c.querySelector('.qpk')) return;
+      c.classList.add('qpick'); c.setAttribute('data-qcard', id);
+      ks.forEach(function(k){ var b = c.querySelector('.qblk[data-q="' + k + '"]'), u = b && b.querySelector('.qopt'); if (!u || k.charAt(0) === 'C') return;   // 변경 확인(C)은 맞음 / 되돌림만 - 직접 입력 칸 없음
+        var t = document.createElement('textarea'); t.rows = 1; t.className = 'qin w-only'; t.dataset.qin = k; t.dataset.qid = id; t.placeholder = '직접 입력 (Shift+Enter 줄 바꿈)'; t.setAttribute('aria-label', k + ' 답 직접 입력'); t.value = (typed[id] || {})[k] || '';
+        u.parentNode.insertBefore(t, u.nextSibling); if (t.value) fit(t); });
+      if (!picks[id]) { picks[id] = {}; ks.forEach(function(k){ var x = c.querySelector('.qblk[data-q="' + k + '"] .qopt>li.rec[data-v]'); if (x) picks[id][k] = x.dataset.v; }); }
+      var bar = document.createElement('div'); bar.className = 'qpk w-only';
+      bar.innerHTML = '<span>질문마다 답을 눌러 고르세요(처음엔 추천, 변경 확인은 맞음). 고른 답 <b class="qn"></b></span><button type="button" data-qsend="' + esc(id) + '">고른 답 한 번에 보내기</button>';
+      box.insertBefore(bar, box.querySelector('.af'));
+      mark(c, id);
+    }
+    function has(c){ return !!(c && keys(c).length); }
+    function send(id, btn){
+      var c = btn && btn.closest('[data-qcard]'); if (!c) return;
+      var ks = keys(c), d = String((o.extra && o.extra(id)) || '').trim(), miss = ks.filter(function(k){ return val(id, k) == null; });
+      if (miss.length && !d) { o.warn(miss.join(', ') + '은(는) 아직 고르지 않았습니다. 고르거나 아래 칸에 직접 적어 주세요.'); return; }
+      // 변경 확인(C)은 같은 답끼리 묶어 한 줄로(「C1 ~ C3, C5: 맞음」)
+      var lines = [], cg = {}, co = [];
+      ks.filter(function(k){ return val(id, k) != null; }).forEach(function(k){ var v = val(id, k); if (k.charAt(0) !== 'C') { lines.push(k + ': ' + String(v).replace(/\n/g, '\n  ')); return; } if (!cg[v]) { cg[v] = []; co.push(v); } cg[v].push(+k.slice(1)); });
+      co.forEach(function(v){ var ns = cg[v].sort(function(a, b){ return a - b; }), rs = [], s = ns[0], e = ns[0];
+        for (var x = 1; x <= ns.length; x++) { if (ns[x] === e + 1) { e = ns[x]; continue; } rs.push(s === e ? 'C' + s : 'C' + s + ' ~ C' + e); s = e = ns[x]; }
+        lines.push(rs.join(', ') + ': ' + v); });
+      o.send(id, lines.join('\n') + (d ? '\n' + d : ''), btn);
+    }
+    function onClick(e){
+      var qs = e.target.closest('[data-qsend]'); if (qs) { send(qs.dataset.qsend, qs); return true; }
+      var x = e.target.closest('.qpick .qblk[data-q] .qopt>li[data-v]'); if (!x) return false;
+      var c = x.closest('[data-qcard]'), id = c.dataset.qcard, k = x.closest('.qblk').dataset.q; picks[id] = picks[id] || {};
+      var hadT = typed[id] && String(typed[id][k] || '').trim(); if (typed[id]) delete typed[id][k];
+      var qi = c.querySelector('.qin[data-qin="' + k + '"]'); if (qi) qi.value = '';
+      if (picks[id][k] === x.dataset.v && !hadT) delete picks[id][k]; else picks[id][k] = x.dataset.v;
+      mark(c, id); return true;
+    }
+    function onInput(e){
+      if (e.target.matches('textarea.qin, .af textarea')) fit(e.target);
+      var qi = e.target.closest('.qin[data-qin]'); if (!qi) return false;
+      (typed[qi.dataset.qid] = typed[qi.dataset.qid] || {})[qi.dataset.qin] = qi.value; mark(qi.closest('[data-qcard]'), qi.dataset.qid); return true;
+    }
+    function onKey(e){
+      var qi = e.target.closest && e.target.closest('.qin[data-qin]'); if (!qi || e.key !== 'Enter' || e.shiftKey || e.isComposing) return false;
+      e.preventDefault(); var b = qi.closest('[data-qcard]').querySelector('[data-qsend]'); if (b) send(qi.dataset.qid, b); return true;
+    }
+    // 다시 그린 뒤 입력 중이던 직접 입력 칸으로 커서를 돌린다
+    function focusOf(root){ var a = document.activeElement; return a && a.dataset && a.dataset.qin && root.contains(a) ? [a.dataset.qid, a.dataset.qin] : null; }
+    function refocus(root, f){ if (!f) return; var x = root.querySelector('.qin[data-qid="' + f[0] + '"][data-qin="' + f[1] + '"]'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }
+    function clear(id){ delete picks[id]; delete typed[id]; }
+    return { decorate: decorate, has: has, send: send, onClick: onClick, onInput: onInput, onKey: onKey, clear: clear, fit: fit, focusOf: focusOf, refocus: refocus };
+  }
+  window.WBMD = { view: mdView, note: noteHtml, inline: mdInline, card: cardHtml, picker: picker };
 })();
