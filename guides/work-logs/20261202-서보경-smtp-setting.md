@@ -25,11 +25,11 @@ started: 2026-12-02
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-02 | 요청자 확인 (2026-12-02) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-02 | 물을 것 없음 | 질문 대기 Q1 ~ Q4, 변경 확인 C1, 정책 수정 범위 없음 |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-07 | 기계 검사 통과 (2026-12-07) | 화면 MD `screens/tobe/setting/TI-STN-06.md`, Figma 섹션 TI-STN-06, 질문 대기 Q1 ~ Q10 · 변경 확인 C1 · C2 (C3은 기계 검사로 확인) |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 처음부터 (요청 글 "2단계까지하고 멈춰줘"대로 2단계 마치고 멈춤. 요청자가 이어 하라고 하면 3단계 시작)
+이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록(Q1 ~ Q10 · C1 · C2)을 보여 줌, 답 기다림. 답 받으면 질문 대기 · 변경 확인 표대로 화면 MD → Figma 고침 (다시 읽을 곳: flow/4-revise-verify.md 절차 1 · "절차 공통: 화면 수정 규칙" / 작업 기록 "질문 대기" · "변경 확인" · "설계")
 
 ## 요청
 
@@ -85,8 +85,8 @@ started: 2026-12-02
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
 | 1 | 1. 기능 정의가 안 된 요소: Password 칸의 눈 아이콘(Interface/Eye_Slash_Outlined) 동작(보이기 · 숨기기)이 디스크립션에 없음 | TI-STN-06 #3 | 3단계 질문 대기 | 근거로 풀림 (COMM-5-t Password Input: 보기 버튼 상시 노출, 선택 시 표시 · 다시 선택 시 마스킹) |
-| 2 | 1. 기능 정의가 안 된 요소: [Verify] 성공 문구(`User ID and Password verified successfully.`)가 User ID · Password를 다시 바꾸면 사라지는지, 처음 들어왔을 때 보이는지가 없음 | TI-STN-06 #3-1 | 3단계 질문 대기 | |
-| 3 | 1. 기능 정의가 안 된 요소: Authentication Status가 Disable일 때 User ID · Password 칸이 비활성인지 없음 (케이스는 Use SMTP Feature Disable일 때 Password · Verify만 `Disabled 상태`) | TI-STN-06 #3 · Case 1 (Disable) | 3단계 질문 대기 | |
+| 2 | 1. 기능 정의가 안 된 요소: [Verify] 성공 문구(`User ID and Password verified successfully.`)가 User ID · Password를 다시 바꾸면 사라지는지, 처음 들어왔을 때 보이는지가 없음 | TI-STN-06 #3-1 | 3단계 질문 대기 | Q5 |
+| 3 | 1. 기능 정의가 안 된 요소: Authentication Status가 Disable일 때 User ID · Password 칸이 비활성인지 없음 (케이스는 Use SMTP Feature Disable일 때 Password · Verify만 `Disabled 상태`) | TI-STN-06 #3 · Case 1 (Disable) | 3단계 질문 대기 | Q6 |
 | 4 | 2. Alert · Confirm 보완 필요 지점: 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 나갈 때 묻는지 없음 | TI-STN-06 #5 | 2단계 | Q2 |
 | 7 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: TI-STN-06-R03 Port Number 입력 조건 (요청자 확인 3 "반영") | TI-STN-06 #2 | 2단계 | Q4 |
 | 8 | 3. 이번에 넣기로 한 항목: TI-STN-06-R02 Use SMTP Feature를 Disable로 바꿨을 때 저장 방식 (PD-0002 팀 논의, 요청자 확인 2 "3단계 질문 대기") | TI-STN-06 #1 · #5 | 3단계 질문 대기 | Q1 |
