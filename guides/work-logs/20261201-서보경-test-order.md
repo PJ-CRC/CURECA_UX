@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4515-32500 (작업방 `Test Order_tobe(작업중-bk)` 페이지)
 test: false
 basis_start: 2026-12-01 15:34 · history dec14ca57
-basis:
+basis: 2026-12-07 18:11 · history ad1f23fff
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-07 13:28
+  policy: 정책서 @2026-12-04 14:42
+  glossary: 기준데이터 @2026-12-04 17:24
+  screens: 화면 정의서 @2026-12-07 17:55
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-07 16:09
 started: 2026-12-01
 ---
 # 작업 기록: Test Order 메뉴를 asis에서 tobe로 옮겨 다시 그림 (케이스 3)

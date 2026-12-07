@@ -11,8 +11,13 @@ author: 정다예
 client_mode: [] # L-IOS 화면만
 user_type: [Service, Admin, User]
 policies: [POL-SMP-002]
-basis:
+basis: 2026-12-07 18:11 · history ad1f23fff
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-07 13:28
+  policy: 정책서 @2026-12-04 14:42
+  glossary: 기준데이터 @2026-12-04 17:24
+  screens: 화면 정의서 @2026-12-07 17:55
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-07 16:09
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4531-31588
 ---
