@@ -314,8 +314,8 @@ started: 2026-12-01
 | 10 | 2026-12-01 | 3단계 · 예외 | 노출 개수 Dropdown 글자를 화면 표기 글자로 `{n} Items`로 적을지 (Common UX 예시는 `10 items`, 기존 Popup은 `10 Items`. 컴포넌트 글 · 값이 한 줄로 이어진 글이라 틀이 정하지 않음) | TI-TMG-01 #2-2, TI-TMG-01-P #2-1 | 기존 Popup대로 `{n} Items`로 적음 | {n} Items 그대로 (2026-12-02, 정다예) |
 | 11 | 2026-12-02 | 4단계 · 절차 3 (언제) | 사용자 확인 목록과 질의가 모두 풀림 - 최종으로 UX 확정을 할지: 확정 / 아직 (고객 UX 검토 기다림) | TI-TMG-01 · LI-TMG-01 · TI-TMG-01-P | | 확정 (2026-12-07, 정다예) |
 | 12 | 2026-12-02 | 4단계 · 절차 3 순서 3 | 요건 1 UI 작업 줄: 대상 (TI-TMG-01 #2-2 노출 개수 Dropdown 추가 · 화면 표기 글자 `{n} Items` 신규, TI · LI-TMG-01 #2 `No results found.` 신규) / 대상 아님. 디자인 화면은 읽지 않아 그 글자를 쓰는 디자인 화면은 보지 못함 (11이 아직이면 답하지 않아도 됨) | 요건 1 | | 대상 아님 (2026-12-07, 정다예) |
-| 13 | 2026-12-07 | 4단계 · 절차 4 (비슷한 글자) | TI-TMG-01 #4 버튼 화면 글자 `Resend Results`(asis와 같음)와 언어셋 DB `Resend`(LID-TMG-040, CID TI-TMG-01): 화면 글자로 / DB 글자로 / 다른 글자 / 직접 적음 | TI-TMG-01 #4, LID-TMG-040 | | |
-| 14 | 2026-12-07 | 4단계 · 절차 4 (규칙과 다른 화면 글자) | Import / Export Popup 서브 문구 `Choose where you want to load your file from` · `Choose where you want to save your file`: 공통 글자 규칙(Popup 서브 문구는 마침표 찍음)과 다름. Common UX 5-m(2/4)은 이 글자를 마침표 없이 "예시대로 고정 노출"로 적음: 규칙대로 고침(마침표 붙임) / 화면 그대로 | LI-TMG-01 케이스 Case 3-1 · 3-2, LID-TMG-013 · LID-TMG-019 | | |
+| 13 | 2026-12-07 | 4단계 · 절차 4 (비슷한 글자) | TI-TMG-01 #4 버튼 화면 글자 `Resend Results`(asis와 같음)와 언어셋 DB `Resend`(LID-TMG-040, CID TI-TMG-01): 화면 글자로 / DB 글자로 / 다른 글자 / 직접 적음 | TI-TMG-01 #4, LID-TMG-040 | | DB 글자로 - Resend (2026-12-07, 정다예) → C20 |
+| 14 | 2026-12-07 | 4단계 · 절차 4 (규칙과 다른 화면 글자) | Import / Export Popup 서브 문구 `Choose where you want to load your file from` · `Choose where you want to save your file`: 공통 글자 규칙(Popup 서브 문구는 마침표 찍음)과 다름. Common UX 5-m(2/4)은 이 글자를 마침표 없이 "예시대로 고정 노출"로 적음: 규칙대로 고침(마침표 붙임) / 화면 그대로 | LI-TMG-01 케이스 Case 3-1 · 3-2, LID-TMG-013 · LID-TMG-019 | | 규칙대로 고침 - 마침표 붙임 (2026-12-07, 정다예) → C21 |
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
