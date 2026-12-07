@@ -1,0 +1,12 @@
+{
+  "rev": "20261207-172232_anjongbeom-ui-macbookair-2-local",
+  "by": "Claude",
+  "at": "2026-12-07T17:22:32+09:00",
+  "note": "4-b. 전달용 언어셋 제작: 기준 산출물(Admin v2.43) 대조 — 합친 그림 · 케이스 표 메시지 배지 · 행 높이 · 이미지 이름 규칙과 빌드 스크립트 보완",
+  "base": "20261207-160949_anjongbeom-ui-macbookair-2-local",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "req": "4-b. 전달용 언어셋 제작: 이게 진짜로 뱉어내야할 결과물이야. 충분히 만들 수 있어?",
+  "jobId": "J221",
+  "file": "4-b. 전달용 언어셋 제작.md",
+  "orig": true
+}
