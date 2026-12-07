@@ -1,0 +1,18 @@
+Report Preview popup,,,,,,,,,,,,,,,,
+"Screen ID: LR-PRT-01-P  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+1,A,Report Preview (2 pages view),Title / label,Report Preview,리포트 미리보기,Berichtsvorschau,,Vista previa del informe,,Anteprima del report,,Aperçu du rapport,,Pré-visualização do relatório,,LR-title-68
+2,A,Report Preview (2 pages view),Text,Pages,페이지,Seiten,,páginas,,pagine,,pages,,páginas,,LR-txt-70
+3,A,Report Preview (2 pages view),Text,Page,페이지,Seite,,1 página,,pagina,,page,,página,,LR-txt-69
+4,A,Report Preview (2 pages view),Title / label,Test Name,검사명,Testname,,Nombre de la prueba,,Nome del test,,Nom du test,,Nome do teste,,LR-title-221
+5,A,Report Preview (2 pages view),Title / label,Test Assay,검사 Assay,Test-Assay,,Ensayo de la prueba,,Assay del test,,Essai du test,,Ensaio do teste,,LR-title-222
+6,A,Report Preview (2 pages view),Title / label,Report List,리포트 리스트,Berichtsliste,,Lista de informes,,Elenco dei report,,Liste des rapports,,Lista de relatórios,,LR-title-71
+7,A,Report Preview (2 pages view),Button,Remove Selected,선택 삭제,Ausgewählte entfernen,,Eliminar seleccionados,,Rimuovi selezionati,,Supprimer la sélection,,Remover selecionados,,LR-btn-73
+7.1,A,Tooltip on [Remove Selected] when all reports in the list are selected (at least one report must remain),Tooltip,At least one report must remain in the report list.,리포트 목록에 리포트가 1건 이상 있어야 합니다.,Mindestens ein Bericht muss in der Berichtsliste verbleiben.,,Debe quedar al menos un informe en la lista de informes.,,Nell'elenco dei report deve rimanere almeno un report.,,Au moins un rapport doit rester dans la liste des rapports.,,Deve permanecer pelo menos um relatório na lista de relatórios.,,LR-alt-txt-76
+7.2,A,Toast after [Remove Selected] removes the checked reports from the list,Toast message,$N$ report(s) have been removed from the report list.,리포트 $N$건이 리포트 목록에서 삭제되었습니다.,$N$ Bericht(e) wurde(n) aus der Berichtsliste entfernt.,,Se han eliminado $N$ informe(s) de la lista de informes.,,$N$ report rimossi dall'elenco dei report.,,$N$ rapport(s) supprimé(s) de la liste des rapports.,,$N$ relatório(s) removido(s) da lista de relatórios.,,LR-txt-77
+8,A,Report Preview (2 pages view),Text,No.,번호,Nr.,,N.º,,N.,,N°,,N.º,,LR-txt-72
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Report Preview (2 pages view),,,,,,,,,,,,,,,,

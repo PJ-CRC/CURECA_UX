@@ -1,0 +1,11 @@
+Labs – Config tab,,,,,,,,,,,,,,,,
+"Screen ID: AD-LAB-11-T, AD-LAB-11-01-P, AD-LAB-11-02-P  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+237,A,Config tab,Text,Category,카테고리,,,,,,,,,,,Admin-txt-108
+238,A,Config tab,Text,Usage,사용여부,,,,,,,,,,,Admin-txt-119
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Config tab,,,,,,,,,,,,,,,,

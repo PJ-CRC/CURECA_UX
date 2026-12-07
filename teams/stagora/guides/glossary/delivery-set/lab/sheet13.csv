@@ -1,0 +1,11 @@
+Syndromic Insights – Detected Samples by Test Type,,,,,,,,,,,,,,,,
+"Screen ID: LA-SYN-T5  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+196,A,Detected Samples by Test Type,Title / label,Total Samples,총 검체 수,Gesamtanzahl der Proben,,Total de muestras,,Totale campioni,,Nombre total d’échantillons,,Total de amostras,,LA-title-352
+197,A,Detected Samples by Test Type,Title / label,Terms and Conditions,이용약관,Allgemeine Geschäftsbedingungen,,Términos y condiciones,,Termini e condizioni,,Conditions générales,,Termos e condições,,Common-title-20 (shared)
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Detected Samples by Test Type,,,,,,,,,,,,,,,,

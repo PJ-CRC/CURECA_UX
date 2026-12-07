@@ -1,0 +1,13 @@
+My Profile – downloaded PDF,,,,,,,,,,,,,,,,
+"Screen ID: LA-PRO-LP-01  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+233,A,Profile PDF,Text,Download Date,다운로드 일자,Download-Datum,,Fecha de descarga,,Data del download,,Date de téléchargement,,Data de download,,Common-txt-561 (shared)
+234,A,Profile PDF,Text,Account Information for $이름$.,$이름$ 님의 계정 정보입니다.,Kontoinformationen für $이름$.,,Información de la cuenta de $이름$.,,Informazioni sull'account di $이름$.,,Informations sur le compte de $이름$.,,Informações da conta de $이름$.,,Common-txt-560 (shared)
+235,A,Profile PDF,Text,This document was created based on the account information at the time of download.,본 문서는 다운로드 일시 기준의 계정 정보로 생성되었습니다.,Dieses Dokument wurde auf Grundlage der Kontoinformationen zum Zeitpunkt des Downloads erstellt.,,Este documento fue creado con base en la información de la cuenta en el momento de la descarga.,,Questo documento è stato creato in base alle informazioni sull'account al momento del download.,,Ce document a été créé sur la base des informations du compte au moment du téléchargement.,,Este documento foi criado com base nas informações da conta no momento do download.,,Common-txt-538 (shared)
+236,A,Profile PDF,Text,Passwords are not included in this document for security reasons.,비밀번호는 보안을 위해 본 문서에 포함되지 않습니다.,Passwörter sind aus Sicherheitsgründen nicht in diesem Dokument enthalten.,,Las contraseñas no se incluyen en este documento por razones de seguridad.,,Le password non sono incluse in questo documento per motivi di sicurezza.,,Les mots de passe ne sont pas inclus dans ce document pour des raisons de sécurité.,,As senhas não estão incluídas neste documento por motivos de segurança.,,Common-txt-539 (shared)
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Profile PDF,,,,,,,,,,,,,,,,
