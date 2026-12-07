@@ -1,0 +1,13 @@
+{
+  "rev": "20261125-110901_brex-06-4",
+  "by": "최고관리자",
+  "at": "2026-11-25T11:09:01+09:00",
+  "note": "직접 수정(자동 기록): 사용자 접근 공간 칸 수를 제조사별로(단디메카 4 · 로체시스템즈 3칸), Rack이 돌아올 칸은 비워 둠 (규칙 4), 화면은 칸 수 영역만 다름 (규칙 5) / Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "lod/POL-LOD-003.md",
+  "orig": true,
+  "auto": true
+}

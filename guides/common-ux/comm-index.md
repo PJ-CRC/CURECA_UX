@@ -18,7 +18,7 @@
 | COMM-1-a | Gesture / Input Interaction Guide | Tablet 제스처와 PC 외부 입력(마우스·키보드)의 액션 가이드를 정의합니다. | COMM-1-a | (모으지 않음) | [831:845](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=831-845) |
 | COMM-2-a | GNB / LNB | 시스템(L-IOS·T-IOS)별 GNB·LNB 구성을 정의합니다. | - | Navigation/GNB, Navigation/LNB | [835:885](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=835-885) |
 | COMM-2-b | Profile Icon | 사용자 권한별 프로필 아이콘을 정의합니다. | COMM-5-p | Icon/Profile, LNB/Profile | [836:1542](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=836-1542) |
-| COMM-3-a(1/2) | Base Frame Area(1/2) | L-IOS·T-IOS 화면의 기본 프레임(GNB·LNB·Contents 영역)과 사용자 유형에 따른 프로그램 종료 버튼을 정의합니다. | COMM-3-a(1/2) | Navigation/GNB, Navigation/LNB, Interface/Close | [858:1600](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=858-1600) |
+| COMM-3-a(1/2) | Base Frame Area(1/2) | L-IOS·T-IOS 화면의 기본 프레임(GNB·LNB·Contents 영역)과 사용자 유형에 따른 프로그램 종료 버튼을 정의합니다. | COMM-3-a(1/2) | Navigation/GNB, Navigation/LNB, Interface/Close, Dropdown/Item | [858:1600](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=858-1600) |
 | COMM-3-a(2/2) | Base Frame Area(2/2) | L-IOS 모드(Main·Console·TSS)별 LNB 노출 메뉴와 메뉴 단위 기능 동작 여부를 정의합니다. | COMM-3-a(2/2) | Navigation/LNB | [877:2623](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=877-2623) |
 | COMM-4-a(1/4) | Data Notation Rules(1/4) | 화면에 표기하는 글자의 대소문자 · 마침표 공통 규칙과, 날짜·시간, 검사 항목·검체 유형, 소모품·시약, Module명의 표기 형태와 노출 순서를 정의합니다. | COMM-4-a | (모으지 않음) | [918:2771](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=918-2771) |
 | COMM-4-a(2/4) | Data Notation Rules(2/4) | CURECA 장비 전체의 구동 상태값과 구동 컨트롤러, 장비 통합 상태 처리 조건, 도어 잠금 해제 조건을 정의합니다. | COMM-4-a | (모으지 않음) | [918:3839](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=918-3839) |
@@ -52,7 +52,7 @@
 | COMM-5-m(3/4) | Popup(3/4) | 여러 개가 발생할 경우 누적되어 한 영역에서 하나씩 확인하는 팝업입니다. (Basic Popup Case 2 형태) | - | Square, Arrow/Chevron_Right | [1458:9299](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1458-9299) |
 | COMM-5-m(4/4) | Popup(4/4) | 사용자에게 정보를 일방적으로 전달하거나(Alert), 동의·확인을 구하거나(Confirm), 시스템이 처리하는 동안 진행 중임을 알릴 때(Progress) 사용합니다. | COMM-5-j(3/4) | Popup/Alert, Icon/Popup Status | [1277:8114](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1277-8114) |
 | COMM-5-n | Progress Bar | 복잡하거나 긴 일련의 과정을 수행할 때, 진행 상태와 단계를 시각화하기 위해 사용합니다. | COMM-5-b | Progress Step/Horizontal, Progress Step/Horizontal Item, Progress Step/Vertical Item | [1291:9820](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1291-9820) |
-| COMM-5-o | Scroll Bar | 제한된 영역을 초과하는 콘텐츠를 제공할 경우 스크롤을 이용해 영역 내에서 화면을 이동할 수 있습니다. | COMM-5-k | (예시 화면) Card/List, Square, Navigation/GNB, Navigation/LNB | [654:808](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=654-808) |
+| COMM-5-o | Scroll Bar | 제한된 영역을 초과하는 콘텐츠를 제공할 경우 스크롤을 이용해 영역 내에서 화면을 이동할 수 있습니다. | COMM-5-k | (예시 화면) Card/List, Square, Navigation/GNB, Navigation/LNB, Tab/Underline | [654:808](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=654-808) |
 | COMM-5-p | Search Bar | 제공하는 정보를 And 조건으로 설정하여 빠르게 찾을 수 있도록 제공하는 기능입니다. | COMM-5-s | Text Input, Dropdown, Checkbox, Square | [1297:8068](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1297-8068) |
 | COMM-5-q | Selection Controls | 여러 항목 중 원하는 항목을 선택하거나 선택 상태를 전환할 때 사용합니다. | COMM-5-l | Square Checkbox, Checkbox, Circle Radio Button, Toggle Switch | [1312:9232](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1312-9232) |
 | COMM-5-r | Sorting | 테이블 데이터를 다양한 기준(날짜, 숫자, 텍스트 등)에 따라 정렬하여 정보를 효율적으로 탐색할 수 있도록 지원하는 기능입니다. | COMM-5-v | Table/Header Cell | [1335:19065](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1335-19065) |
@@ -221,7 +221,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **조건**
   - X 버튼은 마우스 커서 이동 시 페이드인 노출, 움직임이 없을 경우 페이드아웃 미노출
 - **컴포넌트** (MD에만)
-  - Floating Button (Group/Button · Chip), 속성 Type=Expand
+  - Floating Button (Group/Button · Chip), 속성 Type=Expand. 전체 화면에서 원래 상태로 돌아오는 X 버튼은 Type=Close
 
 ### COMM-5-d Calendar
 
@@ -520,7 +520,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **가르는 법** (MD에만)
   - 아래 컴포넌트는 장비 상태 점에만 씀(Status 값이 장비 상태). STAT처럼 장비 상태가 아닌 점은 Common UX에 컴포넌트가 없는 요소로 봄(`flow/3-design.md` 결정표 3-1 「Common UX에 컴포넌트가 없을 때」, 케이스 3은 기존 화면의 점을 색 그대로 따옴 — `flow/3-design-case3.md` 결정표 3-1 ②). 장비 상태 값 하나를 골라 대신 쓰지 않음
 - **컴포넌트** (MD에만)
-  - Frame/Instrument_Status Circle Icon (Group/Imported), 속성 Status(Idle / Preparing / Running / Pause / Completing / Error / Initializing / Stopping / Testing / Disconnected / Connected)
+  - Frame/Instrument_Status Circle Icon (Group/Status · Badge), 속성 Status(Idle / Preparing / Running / Pause / Completing / Error / Initializing / Stopping / Testing / Disconnected / Connected)
 
 ### COMM-5-k Loading
 
@@ -537,7 +537,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 데이터 처리 완료까지 원형 회전 애니메이션
   - 처리 완료 시 Dim과 함께 사라짐
 - **컴포넌트** (MD에만)
-  - Basic (Loading) (Group/Imported), 속성 Type(Circular Indicator / Linear Indicator / Pull to Refresh)
+  - Basic (Loading) (Group/Feedback · Progress), 속성 Type(Circular Indicator / Linear Indicator / Pull to Refresh)
 - **가르는 법** (MD에만)
   - Spinner ↔ Progress Popup(5-m Type 4): 화면 데이터를 불러오는 동안 그 영역 · 버튼만 기다리게 하면 Spinner, 시스템이 처리하는 동안(초기화 · 중단 등) 모든 메뉴 진입 · 동작을 막으면 Progress Popup
 

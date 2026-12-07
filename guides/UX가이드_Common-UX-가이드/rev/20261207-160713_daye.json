@@ -1,0 +1,12 @@
+{
+  "rev": "20261207-160713_daye",
+  "by": "Claude",
+  "at": "2026-12-07T16:07:13+09:00",
+  "note": "컴포넌트 줄: Dot Label · Spinner 원본 Group 이름을 실제 자리로, Expand Button에 Type=Close(전체 화면에서 돌아오는 X) 더함",
+  "base": "20261207-135138_daye",
+  "pc": "DAYE",
+  "req": "Common UX MD ↔ Figma 검토 남은 곳 (정다예 채팅 2026-12-07)",
+  "jobId": "",
+  "file": "../common-ux/comm-index.md",
+  "orig": true
+}

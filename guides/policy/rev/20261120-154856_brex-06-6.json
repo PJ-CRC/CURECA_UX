@@ -1,0 +1,13 @@
+{
+  "rev": "20261120-154856_brex-06-6",
+  "by": "최고관리자",
+  "at": "2026-11-20T15:48:56+09:00",
+  "note": "직접 수정(자동 기록): Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "inv/POL-INV-001.md",
+  "orig": true,
+  "auto": true
+}
