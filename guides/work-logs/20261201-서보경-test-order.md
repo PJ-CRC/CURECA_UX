@@ -282,9 +282,9 @@ started: 2026-12-01
 | DB 맞춤 (추가) | TI-TMG-01-P 화면 5 | | Resend All | O | 없음 |
 | DB 맞춤 (추가) | TI-TMG-01-P 화면 6 | | Resend Selected | O | 없음 |
 | DB 맞춤 (제거) | TI-TMG-01 (DB 비고: 목록 총 개수) | LID-EVT-044 | {N} of {M} Items | - (제거) | 있음 |
-| 미정 (요청자 확인 13) | TI-TMG-01 화면 4 | | Resend Results | O | 없음 - 비슷한 글자 LID-TMG-040 `Resend` (CID TI-TMG-01, LIS 결과 재전송 버튼) |
-| 미정 (요청자 확인 14) | LI-TMG-01 케이스 Case 3-1 | | Choose where you want to load your file from | O | 있음 (LID-TMG-013), 화면 · DB 모두 마침표 없음 |
-| 미정 (요청자 확인 14) | LI-TMG-01 케이스 Case 3-2 | | Choose where you want to save your file | O | 있음 (LID-TMG-019), 화면 · DB 모두 마침표 없음 |
+| 신규 | TI-TMG-01 화면 4 | LID-TMG-040 | Resend (C20, 요청자 확인 13의 답. 기존 글자 Resend Results는 메뉴 파일에 없음) | O | 있음 |
+| 변경 | LI-TMG-01 케이스 Case 3-1 | LID-TMG-013 | Choose where you want to load your file from → Choose where you want to load your file from. (표기 규칙) | O | 없음 - 마침표만 다른 LID-TMG-013 줄을 고침 (C21, 요청자 확인 14의 답) |
+| 변경 | LI-TMG-01 케이스 Case 3-2 | LID-TMG-019 | Choose where you want to save your file → Choose where you want to save your file. (표기 규칙) | O | 없음 - 마침표만 다른 LID-TMG-019 줄을 고침 (C21, 요청자 확인 14의 답) |
 
 **새로 넣을 줄**
 
