@@ -3366,5 +3366,20 @@
     "id": "glossary",
     "at": "2026-11-11T17:04:00+09:00",
     "by": "최고관리자"
-  }
+  },
+  "bookGroups": [
+    {
+      "title": "전달용 언어셋",
+      "books": [
+        "delivery-admin",
+        "delivery-lab",
+        "delivery-report"
+      ],
+      "names": {
+        "delivery-admin": "어드민",
+        "delivery-lab": "검사실",
+        "delivery-report": "리포트"
+      }
+    }
+  ]
 }
