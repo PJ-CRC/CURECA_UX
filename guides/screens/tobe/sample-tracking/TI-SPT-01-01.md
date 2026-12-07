@@ -70,6 +70,7 @@ figma:
   - <span style="color:red">~~Status : 정의된 검체 상태 중 해당 되는 상태 노출~~</span>
   - STAT : 데이터 존재 시 노출/부재시 '-' 노출
 - 정책 참고 : POL-SMP-002, POL-SMP-008
+- 케이스 참고 : TI-SPT-01-01/Case > Case 1
 
 **4  Sample Location 영역**
 - 정의
