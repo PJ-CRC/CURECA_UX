@@ -1,0 +1,100 @@
+Language set review – Admin service,,,
+,,,
+Purpose,Please review the existing translations of each English string. English is the source (default) language.,,
+How to read,"1) Each screen has its own sheet. The table of strings is at the top. The images below the table (""Reference images"") show the screen.",,
+,"2) Red numbers on the images match the ""No."" column in the table.",,
+,"3) Each string is numbered only once in this file, where it first appears. Later images and sheets show only new strings.",,
+,"4) Numbers like 4.1 have no badge on the image. They appear when you use element 4 of the image (e.g. an option of drop-down list 4, a message in list 4). The ""Screen area"" column says when.",,
+How to comment,"Write your comment in the ""Comment"" column of your language. If the translation is fine, leave it empty or write ""OK"".",,
+Placeholders,"Values in curly braces or between $ signs (e.g. {title}, $N$) are replaced by a name or a number. Do not translate placeholders, and keep them in the sentence.",,
+Do not translate,"Numbers, dates, IDs, and the product names STAgora and GMCS.",,
+String ID,"Internal ID for the development team. ""(shared)"" marks a string shared with other services. No action needed.",,
+,,,
+Sheets,,,
+Sheet,Screen,Screen ID,Strings on images
+01 Labs – Lab Info,Labs – Lab Info tab,"AD-LAB
+AD-LAB-01-T
+COM-03",51
+02 Labs – Relay Server,Labs – Relay Server Info tab,"AD-LAB-02-T
+AD-LAB-02-01-P
+AD-LAB-02-02-01-T
+AD-LAB-02-02-02-T
+AD-LAB-02-02-02-01-P
+AD-LAB-02-02-03-T",32
+03 Labs – IP Access Control,Labs – IP Access Control tab,"AD-LAB-08-T
+AD-LAB-08-01-P
+AD-LAB-08-02-P",22
+04 Labs – Hospitals,Labs – Hospitals tab,"AD-LAB-03-T
+AD-LAB-03-01-P
+AD-LAB-03-02-P",28
+05 Labs – Users,Labs – Users tab,"AD-LAB-04-T
+AD-LAB-04-01-P ~ AD-LAB-04-04-P
+AD-LAB-04-01-01
+AD-LAB-04-01-02 (emails)",57
+06 Labs – Invitation,Labs – Invitation tab,"AD-LAB-05-T
+AD-LAB-05-01-P",26
+07 Labs – Relationship Mgrs,Labs – Relationship Managers tab,"AD-LAB-06-T
+AD-LAB-06-01-P ~ AD-LAB-06-03-P
+AD-LAB-06-01-01 (email)",27
+08 Labs – Config,Labs – Config tab,"AD-LAB-11-T
+AD-LAB-11-01-P
+AD-LAB-11-02-P",2
+09 Labs – Add Lab,Labs – Add Lab,"AD-LAB-07
+AD-LAB-07-01-P",10
+10 Sign Up,Sign Up (invited admin),"AD-SUP-01-P
+AD-SUP-02-P",34
+11 Sign In,Sign In,"AD-LOG
+AD-LOG-01-P
+AD-LOG-01-01
+AD-LOG-02-P
+AD-LOG-03
+AD-LOG-04-P
+AD-LOG-04-01-P
+AD-LOG-05",55
+12 Admin Log,Admin Log,AD-ALG,8
+13 Admin,Admin (Sprint 12.1 Fix),"AD-ADM-01-T
+AD-ADM-01-01-P
+AD-ADM-01-01-01
+AD-ADM-01-01-02
+AD-ADM-01-02-P
+AD-ADM-01-03-P
+AD-ADM-01-04
+AD-ADM-01-05
+AD-ADM-02-T
+AD-ADM-02-01-P
+AD-ADM-02-02-P",35
+14 Invitations,Invitations (Sprint 12.1 Fix),"AD-INV-01-T
+AD-INV-01-01-P
+AD-INV-01-02
+AD-INV-02-T
+AD-INV-02-01-P
+AD-INV-02-02",15
+15 Notification,Notification (Sprint 11.1),"AD-NOT
+AD-NOT-01-P
+AD-NOT-02-P
+AD-NOT-03-P",42
+16 Legal Documents,"Legal Documents – Privacy Policy (Sprint 11.2 Fix), Terms and Conditions (Sprint 11.2)","AD-PRV-01-T
+AD-PRV-01-01-P
+AD-PRV-01-02
+AD-PRV-01-02-01-P
+AD-LDT-02-01-T
+AD-LDT-02-01-01-P
+AD-LDT-02-01-02
+AD-LDT-02-01-02-01",56
+17 Audit Log,Audit Log (Sprint 12.1 Fix),"AD-AUL
+AD-AUL-01-P",39
+18 Quarantined Data,Quarantined Data (Sprint 11.2 Fix),"AD-QDT-01-T
+AD-QDT-01-01-P",45
+19 Product,Product – Lab Tests/Analytes (AD-PRD-02),"AD-PRD-02-01-T
+AD-PRD-02-01-01
+AD-PRD-02-01-01-01-P ~ AD-PRD-02-01-01-04-P
+AD-PRD-02-01-02
+AD-PRD-02-02-T",50
+20 Comprehensive Test,Comprehensive Test – Local (Sprint 12.1 Fix),"AD-RCT
+AD-RCT-01",23
+21 Lab Setting,Lab Setting (Sprint 11.1),"AD-LST-01-T
+AD-LST-01-01-P
+AD-LST-02-T",40
+22 Inquiries,Inquiries (Sprint 11.1),"AD-INQ
+AD-INQ-01
+AD-INQ-01-02-P",40
