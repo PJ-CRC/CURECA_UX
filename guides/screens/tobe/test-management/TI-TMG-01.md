@@ -23,8 +23,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 ---
 # TI-TMG-01 Test Order
 
-- T/L 차이: T-IOS에만 1-6 LIS Transmission 필터, 리스트 `Send Results (LIS)` 열, 2-2 노출 개수 Dropdown, 4 [Resend Results] 버튼이 있음. 4 [Export]는 웹 브라우저 다운로드(L은 Import / Export Popup)
-- 호출하는 화면: [TI-TMG-01-P] Resend Results to LIS (4 [Resend Results] → Popup), Alert_031 (4 [Import] 파일 형식 오류)
+- T/L 차이: T-IOS에만 1-6 LIS Transmission 필터, 리스트 `Send Results (LIS)` 열, 2-2 노출 개수 Dropdown, 4 [Resend] 버튼이 있음. 4 [Export]는 웹 브라우저 다운로드(L은 Import / Export Popup)
+- 호출하는 화면: [TI-TMG-01-P] Resend Results to LIS (4 [Resend] → Popup), Alert_031 (4 [Import] 파일 형식 오류)
 - 호출되는 곳: LNB > Test Management > Test Order
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -189,7 +189,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
   - 대상 범위 : 목록에 노출된 전체 리스트
   - 저장 항목 : Detail이 있을 경우 Detail에서 제공되는 모든 내용
   - 형식 : <span style="color:red">.csv</span>
-- [Resend Results] 버튼
+- <span style="color:red">[Resend]</span> 버튼
   - 클릭 시, 재전송 대상 선택 Popup 노출 : TI-TMG-01-P
   - Popup 리스트 대상 : 현재 조회 조건 AND Status Completed AND LIS Transmission Failed
   - Default : 활성화
@@ -280,7 +280,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | Refresh | 화면 4 | LID-RUN-033 |
 | Import | 화면 4 | LID-TMG-035 |
 | Export | 화면 4 | LID-EVT-023 |
-| Resend Results | 화면 4 | |
+| Resend | 화면 4 | LID-TMG-040 |
 | Start Date/Time | 화면 2 | LID-TMG-004 |
 | End Date/Time | 화면 2 | LID-TMG-005 |
 | Canceled | 화면 2 | LID-TMG-006 |
