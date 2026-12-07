@@ -1,0 +1,13 @@
+{
+  "rev": "20261202-192510_brex-01",
+  "by": "서보경",
+  "at": "2026-12-02T19:25:10+09:00",
+  "note": "직접 수정(자동 기록): 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) / 작업 기록 20261125-서보경-event-history 5단계 (서보경) / 작업 기록 20261202-서보경-event-history 5단계 (서보경)",
+  "base": "",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "../language-set/db/event-history.md",
+  "orig": true,
+  "auto": true
+}

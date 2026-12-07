@@ -1,0 +1,13 @@
+{
+  "rev": "20261126-201727_brex-01",
+  "by": "서보경",
+  "at": "2026-11-26T20:17:27+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 표 내용",
+  "base": "20261125-212104_daye",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "../policy/client-mode-matrix.csv",
+  "orig": true,
+  "auto": true
+}
