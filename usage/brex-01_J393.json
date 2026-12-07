@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J393",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-07T19:36:07+09:00",
+  "from": "2026-12-07T19:35:03+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "회의록 요약: MS 소모품 트롤리 리뉴얼 관련 장비사 답변 및 추가 이슈 논의 (J393)",
+  "models": {
+    "claude-opus-5-5": 10
+  },
+  "calls": 10,
+  "input": 19,
+  "cacheWrite": 56346,
+  "cacheRead": 579663,
+  "output": 7807,
+  "total": 643835,
+  "usd": 0.7229,
+  "status": "완료",
+  "workMin": 1
+}
