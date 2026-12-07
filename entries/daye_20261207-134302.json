@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261207-134302",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-07T13:43:02+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Common UX",
+  "frame": "COMM-5-j",
+  "nodeId": "1016:4497",
+  "type": "",
+  "text": "COMM-5-j Dot Label 예시 줄 지움",
+  "note": "Type 4 Dot Label 예시 「STAT 검체를 목록의 STAT 열에 점으로 표시」를 지움. STAT 점은 장비 상태가 아니라 Dot Label이 아님(comm-index.md 491줄 가르는 법), MD에도 예시 줄 없음",
+  "shot": "shots/daye_20261207-134302.jpg"
+}
