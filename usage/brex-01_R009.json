@@ -4,7 +4,7 @@
   "reqId": "R009",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-02T17:08:35+09:00",
+  "at": "2026-12-07T18:21:40+09:00",
   "from": "2026-12-02T16:58:20+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -16,13 +16,22 @@
   "nodeId": "",
   "text": "SMTP setting 메뉴 옮겨주되, 2단계까지하고 멈춰줘\n\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-595084&t=IZQQjTvEOD02fTit-1",
   "models": {
-    "claude-opus-5-5": 75
+    "claude-opus-5-5": 131,
+    "<synthetic>": 1
   },
-  "calls": 75,
-  "input": 148,
-  "cacheWrite": 332658,
-  "cacheRead": 10411227,
-  "output": 59262,
-  "total": 10803295,
-  "usd": 5.9293
+  "calls": 132,
+  "input": 255,
+  "cacheWrite": 667674,
+  "cacheRead": 23225688,
+  "output": 134436,
+  "total": 24028053,
+  "usd": 12.6763,
+  "status": "대기",
+  "workMin": 22.8,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 1,
+    "errors": 0
+  }
 }
