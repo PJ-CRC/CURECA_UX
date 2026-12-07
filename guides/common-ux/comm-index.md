@@ -488,7 +488,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **정의**
   - 상태를 점으로 표시
 - **가르는 법** (MD에만)
-  - 아래 컴포넌트는 장비 상태 점에만 씀(Status 값이 장비 상태). STAT처럼 장비 상태가 아닌 점은 Common UX에 컴포넌트가 없는 요소로 보고 기존 화면의 점을 색 그대로 따옴(케이스 3은 `flow/3-design-case3.md` 결정표 3-1 ②). 장비 상태 값 하나를 골라 대신 쓰지 않음
+  - 아래 컴포넌트는 장비 상태 점에만 씀(Status 값이 장비 상태). STAT처럼 장비 상태가 아닌 점은 Common UX에 컴포넌트가 없는 요소로 봄(`flow/3-design.md` 결정표 3-1 「Common UX에 컴포넌트가 없을 때」, 케이스 3은 기존 화면의 점을 색 그대로 따옴 — `flow/3-design-case3.md` 결정표 3-1 ②). 장비 상태 값 하나를 골라 대신 쓰지 않음
 - **컴포넌트** (MD에만)
   - Frame/Instrument_Status Circle Icon (Group/Imported), 속성 Status(Idle / Preparing / Running / Pause / Completing / Error / Initializing / Stopping / Testing / Disconnected / Connected)
 
