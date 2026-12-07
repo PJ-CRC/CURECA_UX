@@ -582,13 +582,14 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
 .req.qpick .qblk .qopt>li.sel{border-color:var(--accent);color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
 .req.qpick .qblk .qopt>li.sel::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
 .req.qpick .qblk .qopt>li+li{margin-top:5px}
+.req.qpick .md .qcard .qblk .qopt>li+li{margin-top:0}   /* 카드 모양 질문은 flex gap 6px만(2026-12-07: 5px가 더해져 11px, 직접 입력 칸 6px와 달랐다) */
 .req.qpick .qblk.qtd .qopt{margin:0;padding:0}
 .req.qpick .qblk.qtd .qopt>li{min-width:0}
 .req.qpick .md td:has(>.qtd){min-width:220px}
 .req.qpick .md td:has(>.qtd.qc){min-width:0;width:1%}
 .req.qpick .qblk.qc .qopt>li{white-space:nowrap}
-.req.qpick .qblk .qin{display:block;box-sizing:border-box;resize:none;overflow-y:auto;max-height:180px;font-family:inherit;line-height:1.4;width:100%;min-height:30px;margin-top:5px;padding:4px 10px;border:1px dashed var(--line-2);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
-.req.qpick .qblk:not(.qtd) .qin{margin-left:2.2em;width:calc(100% - 2.2em)}
+.req.qpick .qblk .qin{display:block;box-sizing:border-box;resize:none;overflow-y:auto;max-height:180px;font-family:inherit;line-height:1.4;width:100%;min-height:30px;margin-top:6px;padding:4px 10px;border:1px dashed var(--line-2);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
+/* 직접 입력 칸은 선택지 카드와 같은 왼쪽 끝(2026-12-07: 선택지는 appnav.css .md .qcard로 들여쓰기 없음) */
 .req.qpick .qblk .qin:focus{outline:none;border-style:solid;border-color:var(--ink-3)}
 .req.qpick .qblk .qin.on{border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
 .req .ask .qpk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px dashed color-mix(in srgb,var(--warn) 38%,transparent);font-size:12.5px;color:var(--ink-2)}
