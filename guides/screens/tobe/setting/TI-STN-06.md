@@ -14,7 +14,7 @@ policies: [POL-SYS-003, POL-ACC-002]
 basis: 2026-12-07 18:06 · history (요청 R009 3단계 시작)
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5341-613
 ---
 # TI-STN-06 SMTP Setting
 
