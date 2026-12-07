@@ -2,11 +2,11 @@
     "id":  "brex-gram-2_R002",
     "kind":  "request",
     "team":  "cureca",
-    "status":  "대기",
-    "at":  "2026-12-07T13:24:03+09:00",
+    "status":  "진행 중",
+    "at":  "2026-12-07T13:24:45+09:00",
     "createdAt":  "2026-12-07T13:24:03+09:00",
     "by":  "하승현",
-    "doneBy":  "하승현",
+    "doneBy":  "Claude",
     "pc":  "BREX_GRAM_2",
     "reqId":  "R002",
     "fileKey":  "etCQFF3CTf1EA6C79d4BBf",
@@ -17,7 +17,7 @@
     "type":  "요청",
     "layout":  "",
     "text":  "이전 작업 이력이 있었는데 사라졌어.\n작업 WBAH-R025 부터하면 되는지 알려줘.",
-    "note":  "",
+    "note":  "작업 기록에서 WBAH-R025 전후 이력을 찾는 중",
     "shot":  "",
     "shots":  [
 
