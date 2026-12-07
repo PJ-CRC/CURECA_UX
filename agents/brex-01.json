@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-07T19:33:58+09:00",
+  "reportAt": "2026-12-07T19:34:58+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
   "os": "windows",
   "version": "0.34.0",
   "alive": true,
-  "status": "idle",
-  "msg": "R009 질문 답을 기다리는 중(20:08까지 이어서 처리) · 컨텍스트 15%",
-  "statusAt": "2026-12-07T19:33:49+09:00",
+  "status": "working",
+  "msg": "처리 중: JOBS J393 · 강도 medium",
+  "statusAt": "2026-12-07T19:34:55+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -290,6 +290,14 @@
     }
   ],
   "turns": [
+    {
+      "at": "2026-12-07T19:34:55+09:00",
+      "what": "JOBS J393 · 강도 medium",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
     {
       "at": "2026-12-07T19:11:06+09:00",
       "what": "PENDING R009 · 강도 medium",
@@ -803,5 +811,5 @@
       "sec": 1797
     }
   ],
-  "watcherAt": "2026-12-07T19:33:41+09:00"
+  "watcherAt": "2026-12-07T19:34:42+09:00"
 }
