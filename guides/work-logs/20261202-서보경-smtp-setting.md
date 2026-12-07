@@ -215,12 +215,20 @@ started: 2026-12-02
 | Q2 | 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 떠날 때 Confirm_016(Leave without saving?) 노출 여부 (기존: 디스크립션에 없음 / 같은 Setting 메뉴 POL-SYS-002 규칙 5는 Confirm_016을 보여 줌). 먼저 그림: 기존 | TI-STN-06 #5 | | 해당 없음 (T-IOS 단독) | |
 | Q3 | [Verify] 결과 안내 방식 (기존: SMTP Authentication 아래 문구로 성공 "User ID and Password verified successfully." · 실패 "Invalid User ID or Password. Please check and try again." / Common UX COMM-5-w Type 2: 성공은 완료 Toast, 오류는 Alert · Confirm). 먼저 그림: 기존 | TI-STN-06 #3-1 · Case 1 (계정 불일치) | | 해당 없음 (T-IOS 단독) | |
 | Q4 | Port Number 입력 조건 (기존: "입력 조건 없음" / 안: 숫자만, 1 ~ 65535, 어긋나면 Error 상태 (COMM-5-w Type 1), 반영 대기 TI-STN-06-R03). 먼저 그림: 기존 | TI-STN-06 #2 | | 해당 없음 (T-IOS 단독) | |
+| Q5 | [Verify] 성공 문구를 숨기는 때 (User ID · Password를 다시 바꿀 때, 화면에 처음 들어왔을 때. 기존 원본 · 정책 · Common UX에 없음). 먼저 그림: 기존 (문구 보임) | TI-STN-06 #3-1 | | 해당 없음 (T-IOS 단독) | |
+| Q6 | Authentication Status가 Disable일 때 User ID · Password 칸 비활성 여부 (디스크립션에 없음, 원본 Case 2는 Use SMTP Feature Disable일 때만 모두 비활성). 먼저 그림: 기존 (정의 없음) | TI-STN-06 #3 | | 해당 없음 (T-IOS 단독) | |
+| Q7 | SMTP Server 예시 값 (기존: 파일 경로 모양 `\\192.168.0.100\data\csv` / 안: `smtp.example.com` · `192.168.0.100`, 반영 대기 TI-STN-06-R01). 먼저 그림: 기존 | TI-STN-06 #2 | | 해당 없음 (T-IOS 단독) | |
+| Q8 | SMTP Server · User ID · Password 글자 수 제한 (기존 원본 · 정책서 · 같은 메뉴에 없음, COMM-5-t가 화면에 맡김) | TI-STN-06 #2 · #3 | | 해당 없음 (T-IOS 단독) | |
+| Q9 | Info Box에 맞는 Variant가 없어 Type=Default(회색)로 그림 (기존: 성공 초록 `#E6FFF0` · 실패 주황, COMM-5-i) | TI-STN-06 #3 · Case 1 | | 해당 없음 (T-IOS 단독) | |
+| Q10 | Password Input에 Disabled Variant가 없어 Text Input Disabled(Password=Off, 보기 버튼 없음)로 그림 (Case 2, COMM-5-t) | TI-STN-06/Case Case 2 | | 해당 없음 (T-IOS 단독) | |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | [Save] → Confirm_010만 적힘 | Confirm_010 OK 뒤 Alert_017(The save is complete.) 노출을 디스크립션에 적음 | | TI-STN-06 #5 | (Alert 카탈로그 Confirm_010 버튼 동작) | 해당 없음 (T-IOS 단독) | O | |
+| C2 | 케이스 프레임에 `Case 1.`이 두 번 (계정 불일치 · Disable) | 두 번째 케이스를 Case 2로 (`케이스 참고` 줄도 Case 2로 가리킴) | | TI-STN-06/Case Case 2 · #3-1 · #5 | (원본 번호가 겹침, 뒤 단계용 확인 항목 6, `flow/3-design-case3.md` 4-3의 2) | 해당 없음 (T-IOS 단독) | - | |
+| C3 | Case 2 화면 맨 위 항목 이름 `Use SMTP Settings` | `Use SMTP Feature` (기획 화면 · 디스크립션 1과 같게) | Use SMTP Settings → Use SMTP Feature | TI-STN-06/Case Case 2 | (뒤 단계용 확인 항목 5) | 해당 없음 (T-IOS 단독) | O | 맞음 (기계 검사, 2026-12-07) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -245,4 +253,4 @@ started: 2026-12-02
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 고친 카탈로그 줄: Alert_017 — 사용 화면에 TI-STN-06 더함 (`alert/alert-catalog.csv`, 2026-12-07 3단계). Confirm_010은 이미 TI-STN-06이 있음
