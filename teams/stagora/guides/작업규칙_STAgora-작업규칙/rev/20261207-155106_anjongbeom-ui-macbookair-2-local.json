@@ -1,0 +1,12 @@
+{
+  "rev": "20261207-155106_anjongbeom-ui-macbookair-2-local",
+  "by": "Claude",
+  "at": "2026-12-07T15:51:06+09:00",
+  "note": "시스템 확인: 20번(4-b 전달용 언어셋 제작 — 별도 세션 · 내장 브라우저 · 결과 파일) 더함",
+  "base": "20261202-132020_brexui-macbookpro-2-local",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "req": "0. 개요: J216 이어서 - Q1: 다음 텍스트를 정리해서 작업규칙에 맞게 정돈 후 넣어줘. STAgora 언어셋 검토 엑셀 제작 매뉴얼 (단일 문서) 버전: 2026-12-07 · 기준 산출물: Admin_service_language_review_v2.43.xlsx, Lab_service_language_review_v2.43.xlsx, Report_service_language_review_v2.43.xlsx이 문서 1장으로 작업한다. 다른 문서·키트·스크립트 없이도 만들 수 있도록 규칙, 순서, 필요한 코드를 모두 넣었다. 1부(사람",
+  "jobId": "J217",
+  "file": "시스템 확인.md",
+  "orig": true
+}
