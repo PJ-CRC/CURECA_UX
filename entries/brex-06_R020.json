@@ -1,0 +1,43 @@
+{
+  "id": "brex-06_R020",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-02T16:45:04+09:00",
+  "createdAt": "2026-12-02T16:43:35+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "reqId": "R020",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Instrument_tobe(완료)",
+  "pageId": "4138:20732",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "이 부분 한 번 체크해줘",
+  "note": "첨부한 반영 대기 요약(R004 평가로 생긴 언어셋 대조 항목 20개)을 지금 `pending/open.md` · `closed.md` · 언어셋 DB와 대조했습니다. Figma는 고치지 않았습니다.\n\n**[결과]**\n- 항목 수 20개 · ID · 메뉴 묶음 · 각 항목의 글자(Language ID)는 파일과 맞습니다.\n- 변경 후 · 근거(`점검 발견 R004 평가`, 생긴 작업 기록, 짝 ID) · 상태 설명도 파일과 같습니다.\n- Sample Preparation (Prep) System(LID-INS-001)을 예전 DB 단어 Sample Pre-treatment (Prep) System에서 화면에 맞춰 바꾼 것도 언어셋 변경 이력(2026-11-30)과 맞습니다.\n\n**[지금과 다른 점]**\n- Inventory 8개(TI-IVT-01-T-R13 · 02-T-R09 · 03-T-R13 · 03-T-P-R07 · 04-T-R15 · 04-T-P-R10 · 05-T-R11 · 06-T-R12)는 오늘 16:41에 `closed.md`로 옮겨졌습니다(상태 `반영 완료 (2026-12-02, UI와 같음 - 요청자 답)`, BREX_06 PC).\n  - 그래서 지금 `open.md`에 남은 R004 항목은 **12개**입니다: Event History 2 · Instruments 5 · Run 1 · Setting 4.\n- 요약의 「기준」 문장 「Waste Bin (Upper)/(Lower)는 DB에는 Instrument 화면만 적혀 있지만」은 정확하지 않습니다.\n  - 언어셋 DB `inventory.md`의 원래 줄(LID-IVT-147 · 148)이 CID `TI-IVT-05-T`이고, `instruments.md`에 Instrument 화면(TI-INS-02-T / LI-INS-02-T)용 재사용(ref) 줄이 따로 있습니다. 두 화면 다 DB에 근거가 있어 항목 내용 자체는 맞습니다.\n\n**[확인 필요]**\nC1 남은 12개(Event History · Instruments · Run · Setting)도 Inventory처럼 UI 확정 글자를 받아 닫을지 정해 주세요. 받으면 해당 화면 작업 1단계에서 반영합니다.\n\n작업 기준: basis 2026-12-02 16:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "shot": "",
+  "shots": [],
+  "images": [
+    "attach/brex-06_R020_1.jpg"
+  ],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-02T16:45:11+09:00",
+      "text": "R020 처리를 마쳤고 「완료」로 바꿨습니다. 요청은 「이 부분 한 번 체크해줘」였고, 첨부 이미지는 R004 평가로 생긴 언어셋 대조 항목 20개의 반영 대기 요약이었습니다. 문서만 대조하는 일이라 Figma는 파일이 열리는지만 확인하고 고치지 않았습니다.\n\n**맞는 것**\n- 항목 수 20개와 ID, 메뉴별 묶음, 글자와 Language ID, 변경 후 · 근거 · 상태 설명이 모두 파일과 같습니다.\n- Sample Preparation (Prep) System(LID-INS-001)이 예전 DB 단어 Sample Pre-treatment (Prep) System을 화면에 맞춰 바꾼 줄이라는 설명도 언어셋 변경 이력(2026-11-30)과 맞습니다.\n\n**지금과 다른 것**\n- **Inventory 8개는 이미 닫혔습니다.** 오늘 16:41에 BREX_06 PC에서 `closed.md`로 옮겨졌습니다. 상태는 「반영 완료 (2026-12-02, UI와 같음 - 요청자 답)」입니다. 그래서 지금 `open.md`에 남은 R004 항목은 12개입니다(Event History 2 · Instruments 5 · Run 1 · Setting 4).\n- **「기준」 문장 하나가 틀렸습니다.** 요약에는 Waste Bin (Upper)/(Lower)가 「DB에는 Instrument 화면만 적혀 있다」고 했습니다. 실제로는 언어셋 DB `inventory.md`의 원래 줄이 Inventory 화면(TI-IVT-05-T)이고, `instruments.md`에 Instrument 화면용 재사용 줄이 따로 있습니다. 두 화면 다 DB에 근거가 있어서 항목 내용 자체는 맞습니다.\n\n**정하실 것:** 남은 12개도 Inventory처럼 UI 확정 글자를 받아 닫을지 정해 주세요. 이 확인 사항은 Workbench 답변에도 C1로 남겼습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "uid": "BC4T-R020",
+  "case": "",
+  "takeover": null
+}

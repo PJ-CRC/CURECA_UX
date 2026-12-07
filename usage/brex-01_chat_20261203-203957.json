@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261203-203957",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T20:39:57+09:00",
+  "from": "2026-12-03T20:38:36+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책으로 만들어",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 4
+  },
+  "calls": 4,
+  "input": 10,
+  "cacheWrite": 11166,
+  "cacheRead": 2465213,
+  "output": 9620,
+  "total": 2486009,
+  "usd": 0.7748
+}

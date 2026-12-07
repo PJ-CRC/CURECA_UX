@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1132",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T09:41:18+09:00",
+  "from": "2026-12-04T09:40:50+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: 특성 · 제약 (J1132)",
+  "models": {
+    "claude-opus-5-5": 5
+  },
+  "calls": 5,
+  "input": 9,
+  "cacheWrite": 4469,
+  "cacheRead": 465997,
+  "output": 3290,
+  "total": 473765,
+  "usd": 0.1948,
+  "workMin": 0.4
+}

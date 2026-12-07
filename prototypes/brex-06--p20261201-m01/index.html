@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material Setup 프로토타입 (Group Lots · Prepare Carrier · Load Materials · Empty Waste Bin · View Trolley Info)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<style>
+/* 합친 프로토타입(2026-12-01 J1079): Page 11(기준) + Page 15 · 14 · 13 · 12. 화면 = Figma 디자인 프레임 1920×1080. 창 폭에 맞춰 통째로 줄인다 */
+html,body{margin:0;background:#2b2f36}
+body{font-family:Pretendard,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+#fit{position:relative;width:1920px;height:1080px;transform-origin:0 0}
+#app{position:absolute;inset:0;overflow:hidden;background:#f3f3f5}
+#page,#pop{position:absolute;inset:0}
+#pop:empty{display:none}
+#alert{position:absolute;inset:0;z-index:30}
+#alert:empty{display:none}
+.base{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;user-select:none;-webkit-user-drag:none}
+.hot{position:absolute;cursor:pointer;background:transparent;border:0;padding:0}
+.hot:focus-visible{outline:2px solid #438ffb;outline-offset:1px}
+#app.show .hot{outline:3px dashed rgba(255,64,129,.85);outline-offset:-2px;background:rgba(255,64,129,.08)}
+#app.show .ov .hot{outline-color:rgba(0,200,255,.9)}
+#app.show .hot.lnb{outline-color:rgba(255,170,0,.9);background:rgba(255,170,0,.08)}
+.ab{position:absolute;box-sizing:border-box;font-family:Pretendard,sans-serif}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.7)}
+/* Page 11: 버튼 (Figma Button/Primary_1Button_52 · Tertiary_1Button_28 Fill Enabled / Disabled) */
+.btn{position:absolute;box-sizing:border-box;border:0;padding:0;font-family:Pretendard,sans-serif;font-weight:700;cursor:pointer;background:#0e1012;color:#fff}
+.btn[disabled]{background:rgba(14,16,18,.07);color:#c5ccd5;cursor:default}
+.btn.p52{height:52px;border-radius:8px;font-size:16px;line-height:22px}
+.btn.t28{height:28px;border-radius:4px;font-size:13px;line-height:18px}
+.dot{position:absolute;width:40px;height:40px;border-radius:9999px}
+/* Page 13: 팝업 그림 · 상태별 보이기 */
+.pimg{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.ov{position:absolute;inset:0}
+[data-if]{display:none}
+/* Page 15: RGE-02 3번 영역 - 고른 Tray slot의 handling guide(Figma 「step 3 case」 그림) */
+.guide{position:absolute;left:1249px;top:295px;width:619px;height:589px;background:#fff;border-radius:12px;overflow:hidden}
+.guide[hidden]{display:none}
+.guide img{position:absolute;left:22px;top:0;width:575px;height:589px;clip-path:inset(8px round 12px)}
+/* RGE-02 (3-3) PK/IC remaining 툴팁 (화면 정의서 2026-12-03, Figma Tool Tip/Default 365:267116 - J1120). 그림에 C7 툴팁이 그려져 있어 그 자리(B7 · C7 원)를 덮어 다시 그리고, 툴팁은 고른 칸 위에 HTML로 */
+.pk{position:absolute;inset:0;pointer-events:none}
+.pk .patch{position:absolute;background:#f8f8f8}
+.pk .slot{position:absolute;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-family:Inter,Pretendard,sans-serif;font-size:11.8px;line-height:1}
+.pk .slot.em{background:#dee2e7;color:#c5ccd5;font-weight:500}
+.pk .slot.pk{background:#438ffb;color:#fff;font-weight:700}
+.pk .tip{position:absolute;box-sizing:border-box;background:#3a3f49;border-radius:4px;color:#fff;font-family:Inter,Pretendard,sans-serif;font-weight:400;font-size:12px;text-align:center;white-space:nowrap}
+.pk .tip svg{position:absolute;left:50%;transform:translateX(-50%);display:block}
+.pk .hot{pointer-events:auto}
+/* 토스트 (Page 11, Figma Toast 340:47284) */
+#toast{position:absolute;left:960px;top:943px;transform:translateX(-50%);height:57px;box-sizing:border-box;padding:0 36px 0 24px;display:none;align-items:center;gap:16px;background:rgba(0,0,0,.7);border-radius:12px;box-shadow:0 15px 20px rgba(0,0,0,.2);color:#fff;font-size:18px;font-weight:700;line-height:25px;white-space:nowrap;z-index:20}
+#toast.on{display:flex}
+#toast svg{display:block;flex:none}
+/* 시뮬레이션 패널(화면 밖 조작, Figma에 없는 것) - 접기 · 끌어 옮기기 */
+.sim{position:fixed;right:12px;bottom:12px;z-index:50;background:#14171c;color:#e8ebf0;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.35);font:12.5px/1.45 Pretendard,sans-serif;width:320px;max-height:calc(100vh - 24px);overflow:auto}
+.sim summary{padding:9px 12px;font-weight:700;list-style:none;cursor:move;display:flex;align-items:center;gap:6px;user-select:none;touch-action:none}
+.sim summary::-webkit-details-marker{display:none}
+.sim summary .grip{color:#6b7380;letter-spacing:-2px;flex:none}
+.sim summary .t{flex:1}
+.sim summary .corner{flex:none;padding:1px 7px;font-size:12px}
+.sim.drag{opacity:.85;transition:none}
+.sim .b{padding:0 12px 12px}
+.sim h4{margin:10px 0 4px;font-size:12px;color:#9aa3af;font-weight:600}
+.sim .seg{display:flex;flex-wrap:wrap;gap:4px}
+#simBody .seg{margin:6px 0 10px}
+.sim button{border:1px solid #3a404a;background:#22262d;color:#c9cfd8;border-radius:6px;padding:5px 9px;font:inherit;cursor:pointer;text-align:left}
+.sim button:hover{border-color:#0e9f94;color:#fff}
+.sim button.on{background:#0e9f94;border-color:#0e9f94;color:#fff}
+.sim .scan,.sim .err{display:flex;flex-direction:column;gap:4px}
+.sim .scan button{background:#0e3d3a;border-color:#0e9f94;color:#e8fffc}
+.sim .scan:empty::after{content:'이 화면에서는 스캔하지 않습니다.';color:#6b7380}
+.sim .err button{background:#3a1e1e;border-color:#a33;color:#ffe9e9}
+.sim .err button small{color:#e3a3a3;margin-right:4px}
+.sim .err:empty::after{content:'이 화면에는 오류 · 확인 얼럿이 없습니다.';color:#6b7380}
+.sim p{margin:6px 0 0;color:#9aa3af}
+.sim label{display:flex;align-items:center;gap:6px;margin-top:8px;color:#c9cfd8}
+.sim [hidden]{display:none}
+#scrName{color:#fff;font-weight:600;word-break:break-all}
+</style>
+</head>
+<body>
+<div id="fit"><div id="app"><div id="page"></div><div id="pop"></div><div id="toast"></div><div id="alert"></div></div></div>
+
+<details class="sim" open>
+  <summary title="끌어서 옮기기 · 누르면 접기/펼치기"><span class="grip">⋮⋮</span><span class="t">시뮬레이션 (프로토타입 조작)</span><button type="button" class="corner" id="simCorner" title="다른 모서리로 옮기기">⇄ 모서리</button></summary>
+  <div class="b">
+    <div id="scrName"></div>
+    <h4>Material Setup 하위 메뉴 (화면 LNB와 같음)</h4>
+    <div class="seg" id="lnbSeg"><button data-l="gl">Group Lots</button><button data-l="pc">Prepare Carrier</button><button data-l="lm">Load Materials</button><button data-l="ewb">Empty Waste Bin</button><button data-l="vti">View Trolley Info</button></div>
+    <!-- Group Lots(Page 11) -->
+    <div id="secA" hidden>
+      <h4>Group Lots</h4>
+      <div id="simBody"></div>
+      <p>바코드 스캔은 장비 스캐너로 하는 일이라 여기서 누릅니다. 이미 스캔한 항목을 다시 누르면 중복 스캔(MS_Alert_002)입니다.</p>
+    </div>
+    <!-- Page 12 ~ 15 -->
+    <div id="secB" hidden>
+      <h4>스캔 (바코드 · QR 스캐너 대신)</h4>
+      <div class="scan" id="scan"></div>
+      <h4>오류 스캔 · 저장 실패 · 기타 (MS_Alert · MS_Confirm)</h4>
+      <div class="err" id="err"></div>
+      <p id="scrNote"></p>
+    </div>
+    <div id="sec12" hidden>
+      <h4>Prepare Carrier 처음 화면 (작업 모드, Page 12)</h4>
+      <div class="seg" id="mode"><button data-m="tss" class="on">TSS</button><button data-m="con">Console</button></div>
+    </div>
+    <div id="sec15" hidden>
+      <h4>Empty Waste Bin 장비 (Page 15)</h4>
+      <div class="seg" id="menu15"><button data-m="wbm-a" class="on">표준형</button><button data-m="wbm-b">맞춤형</button></div>
+      <p>표준형(로체)은 Waste Bin이 있는 분주 장비 door, 맞춤형(단디메카)은 후면(Rear) door만 Door control에 나옵니다.</p>
+    </div>
+    <label><input type="checkbox" id="showHot"> 누를 수 있는 곳 보기</label>
+    <div class="seg" style="margin-top:8px"><button id="goBack">← 뒤로</button><button id="goHome">이 메뉴 처음</button><button id="simReset">처음 상태로</button></div>
+    <p>화면은 Figma 디자인 프레임 그림 그대로입니다. 왼쪽 LNB의 Material Setup 하위 메뉴(Group Lots · Prepare Carrier · Load Materials · Empty Waste Bin · View Trolley Info)를 눌러 메뉴 사이를 옮겨 다닙니다.</p>
+  </div>
+</details>
+
+<script>
+/* ===== 시뮬레이션 패널 옮기기 (머리줄을 끌어 옮기고, [⇄ 모서리]로 네 모서리를 돌아가며 둔다. 위치는 이 브라우저에 기억) ===== */
+(function(){
+  var p = document.querySelector('.sim'), sm = p.querySelector('summary'), KEY = 'proto-sim-pos:p20261201-m01', M = 12;
+  function clamp(x, y){ var w = p.offsetWidth, h = p.offsetHeight; return [Math.max(0, Math.min(x, window.innerWidth - w)), Math.max(0, Math.min(y, window.innerHeight - h))]; }
+  function place(x, y, save){ var c = clamp(x, y); p.style.left = c[0] + 'px'; p.style.top = c[1] + 'px'; p.style.right = 'auto'; p.style.bottom = 'auto'; if (save) try { localStorage.setItem(KEY, JSON.stringify({x: c[0], y: c[1]})); } catch (e) {} }
+  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) place(s.x, s.y, false); } catch (e) {}
+  var d = null, moved = false;
+  sm.addEventListener('pointerdown', function(e){ if (e.button !== 0 || e.target.closest('button')) return; var r = p.getBoundingClientRect(); d = {dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY}; moved = false; sm.setPointerCapture(e.pointerId); });
+  sm.addEventListener('pointermove', function(e){ if (!d) return; if (!moved && Math.abs(e.clientX - d.sx) + Math.abs(e.clientY - d.sy) < 5) return; moved = true; p.classList.add('drag'); place(e.clientX - d.dx, e.clientY - d.dy, false); });
+  sm.addEventListener('pointerup', function(){ if (!d) return; d = null; p.classList.remove('drag'); if (moved) { var r = p.getBoundingClientRect(); place(r.left, r.top, true); } });
+  sm.addEventListener('click', function(e){ if (moved) { e.preventDefault(); moved = false; } });
+  document.getElementById('simCorner').addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var r = p.getBoundingClientRect(), W2 = window.innerWidth, H2 = window.innerHeight, right = r.left + r.width / 2 > W2 / 2, bottom = r.top + r.height / 2 > H2 / 2;
+    // 오른쪽 아래 → 왼쪽 아래 → 왼쪽 위 → 오른쪽 위 → 오른쪽 아래
+    if (right && bottom) { right = false; } else if (!right && bottom) { bottom = false; } else if (!right && !bottom) { right = true; } else { bottom = true; }
+    place(right ? W2 - r.width - M : M, bottom ? H2 - r.height - M : M, true);
+  });
+  p.addEventListener('toggle', function(){ if (p.style.left) { var r = p.getBoundingClientRect(); place(r.left, r.top, false); } });
+  window.addEventListener('resize', function(){ if (p.style.left) { var r = p.getBoundingClientRect(); place(r.left, r.top, false); } });
+})();
+
+/* ===== 크기 맞춤 ===== */
+var W = 1920, H = 1080;
+function fit(){ var s = Math.min(1, window.innerWidth / W); document.getElementById('fit').style.transform = 'scale(' + s + ')'; document.body.style.height = (H * s) + 'px'; }
+window.addEventListener('resize', fit); fit();
+
+/* ===== 화면이 어느 메뉴(원래 프로토타입) 것인지: nodeId 범위로 가른다 =====
+   p11 = Group Lots(Page 11, 기준) · p12 = Prepare Carrier 검체 · 소모품/시약(Page 12) · p13 = Prepare Carrier PK/IC · PCR · MM(Page 13)
+   p14 = Load Materials · DXI(Page 14) · p15 = Empty Waste Bin · View Trolley Info(Page 15) */
+function grp(id){ var n = +String(id).split(':')[1]; return n < 100000 ? 'p11' : n < 180000 ? 'p12' : n < 200000 ? 'p13' : n < 230000 ? 'p14' : 'p15'; }
+
+/* ===== 아이콘 (Figma에서 SVG로 내보낸 것) ===== */
+var ICON = {
+  notice: '<svg width="52" height="52" viewBox="0 0 52 52" fill="none"><path d="M25.9993 8.66699C35.5723 8.66699 43.3327 16.4274 43.3327 26.0003C43.3327 35.5733 35.5723 43.3337 25.9993 43.3337C16.4264 43.3337 8.66602 35.5733 8.66602 26.0003C8.66602 16.4274 16.4264 8.66699 25.9993 8.66699ZM25.9993 33.3222C24.9588 33.3222 24.1153 34.1658 24.1153 35.2063V35.3829C24.1153 36.4235 24.9588 37.267 25.9993 37.267C27.0399 37.267 27.8834 36.4235 27.8834 35.3829V35.2063C27.8834 34.1658 27.0399 33.3222 25.9993 33.3222ZM25.9993 15.6003C24.9588 15.6003 24.1153 16.4439 24.1153 17.4844V28.2C24.1153 29.2405 24.9588 30.084 25.9993 30.084C27.0399 30.084 27.8834 29.2405 27.8834 28.2V17.4844C27.8834 16.4439 27.0399 15.6003 25.9993 15.6003Z" fill="#F39D34"/><path d="M43.3333 26C43.3333 16.4271 35.5729 8.66667 26 8.66667C16.4271 8.66667 8.66667 16.4271 8.66667 26C8.66667 35.5729 16.4271 43.3333 26 43.3333C35.5729 43.3333 43.3333 35.5729 43.3333 26ZM52 26C52 40.3594 40.3594 52 26 52C11.6406 52 0 40.3594 0 26C0 11.6406 11.6406 0 26 0C40.3594 0 52 11.6406 52 26Z" fill="#FFF6EA"/></svg>',
+  toast: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="white"/><path d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2ZM17.3154 8.90234C16.927 8.50984 16.2939 8.50622 15.9014 8.89453L10.6777 14.0625L7.96875 11.6299C7.55778 11.261 6.92556 11.2951 6.55664 11.7061C6.18773 12.117 6.22186 12.7492 6.63281 13.1182L10.0439 16.1807C10.4378 16.5342 11.0398 16.5198 11.416 16.1475L17.3076 10.3164C17.7001 9.928 17.7037 9.29492 17.3154 8.90234Z" fill="#00A359"/></svg>'
+};
+
+/* ===== Alert · Confirm 문구 =====
+   Page 11 = alert/alert-catalog-ms.csv, Page 12 · 14 · 15 = 각 페이지 「MS Alert / MS Confirm (Material Setup)」 표.
+   [제목, 설명, Confirm이면 오른쪽 버튼 이름(1 = OK)]. MS_Alert_033은 페이지 표(The removal is complete.)와 카탈로그가 달라 카탈로그(2026-11-30 관리 페이지 문구)로 하나로 둔다 */
+var MSG = {
+  MS_Alert_001: ['Invalid code for the current workflow.', 'Verify the required item for this step and try again.'],
+  MS_Alert_002: ['This reagent has already been scanned.', ''],
+  MS_Alert_003: ['The scanned reagent has expired.', 'Scan a reagent that is within its expiration date.'],
+  MS_Alert_004: ['This consumable or reagent has been discarded.', 'Scan another consumable or reagent.'],
+  MS_Alert_005: ['Configured Lot scanned.', 'This PCR box or IC tube is already part of a configured Lot.'],
+  MS_Alert_006: ['This PCR box has no IC tube to group.', 'Go to [Prepare Carrier > Load PCR Reagents] to load the kit.'],
+  MS_Alert_007: ['This sample has no registered test order.', 'Verify the test order and try scanning the sample again.'],
+  MS_Alert_008: ['The test order for this sample has been canceled.', 'Verify the test order and try scanning the sample again.'],
+  MS_Alert_009: ['The tube is not registered.', 'Please contact a service engineer to register the tube.'],
+  MS_Alert_010: ['The QR code on the socket is invalid.', 'Scan the QR code on the correct socket displayed on the screen.'],
+  MS_Alert_011: ['All slots in this socket are full.', 'To load a new sample, [Remove] a loaded sample before loading.'],
+  MS_Alert_012: ['The test groups do not match.', 'Scan the sample tubes from the same test group.'],
+  MS_Alert_013: ['The sample is not compatible with this socket.', 'Scan the barcode of a sample compatible with the socket.'],
+  MS_Alert_014: ['This is already loaded in A3.', ''],
+  MS_Alert_015: ['This socket has no samples loaded.', 'Load samples into the socket and try again.'],
+  MS_Alert_016: ['Another tray is currently in use.', 'Complete the task on the tray in use before scanning a new one.'],
+  MS_Alert_017: ['This tray has no sample sockets loaded.', 'Load sample sockets into the tray and try again.'],
+  MS_Alert_018: ['Trays cannot be loaded on 1F of the trolley.', ''],
+  MS_Alert_019: ['Another trolley is currently in use.', 'Complete the task on the trolley in use before scanning a new one.'],
+  MS_Alert_021: ['Refill Tub spare caps and scan the tray slot.', ''],
+  MS_Alert_022: ['This tray has no consumables or reagents loaded.', 'Load consumables or reagents into the tray and try again.'],
+  MS_Alert_023: ['Trolley 1F is unavailable.', 'Please place the tray on a different floor.'],
+  MS_Alert_026: ['Consumables or reagents are currently being transferred.', 'Please wait and try again.'],
+  MS_Alert_027: ['Another storage is currently active.', 'Complete the task on the active storage before opening a new one.'],
+  MS_Alert_028: ['The selected position is currently in use.', ''],
+  MS_Alert_029: ['This is already loaded.', ''],
+  MS_Alert_030: ['All slots in this storage are full.', 'To load new consumables or reagents, [Remove] loaded consumables or reagents before loading.'],
+  MS_Alert_031: ['This slot is reserved for future system updates.', 'Scan the code at an active storage slot.'],
+  MS_Alert_032: ['Failed to save.', 'Please try again.'],
+  MS_Alert_033: ['The deletion is complete.', 'Reconfigure according to the manual.'],
+  MS_Alert_034: ['Unapplied film counts were not saved.', 'Enter the film counts and click [Apply] before closing the storage.'],
+  MS_Confirm_001: ['Reassign this sample to a new socket?', 'The previous socket link will be removed, but the other samples in that socket remain valid.', 1],
+  MS_Confirm_002: ['Use this socket for samples?', 'Loaded tubes will be unlinked. Reload them through their menu.', 1],
+  MS_Confirm_003: ['Use this tray for samples?', 'Loaded consumables or reagents will be unlinked, but their data remains valid.', 1],
+  MS_Confirm_004: ['Reassign this socket to a new slot?', 'The previous slot link will be removed, but the other sockets in that tray remain valid.', 1],
+  MS_Confirm_005: ['Replace the socket in this slot?', 'The current socket will be unlinked, but its data remains valid.', 1],
+  MS_Confirm_006: ['Use this trolley for samples?', 'Loaded trays will be unlinked, but their data remains valid.', 1],
+  MS_Confirm_007: ['Reassign this tray to a new floor?', 'The previous floor link will be removed, but the other trays on that trolley remain valid.', 1],
+  MS_Confirm_008: ['Replace the tray on this floor?', 'The current tray will be unlinked, but its data remains valid.', 1],
+  MS_Confirm_009: ['Use this tray for consumables or reagents?', 'Loaded sockets will be unlinked, but their data remains valid.', 1],
+  MS_Confirm_010: ['Reassign this consumable or reagent to a new slot?', 'The previous slot link will be removed, but the other consumables or reagents in that tray remain valid.', 1],
+  MS_Confirm_011: ['Replace the consumable or reagent in this slot?', 'The current consumable or reagent will be unlinked, but its data remains valid.', 1],
+  MS_Confirm_012: ['Use this trolley for consumables or reagents?', 'Loaded trays will be unlinked, but their data remains valid.', 1],
+  MS_Confirm_018: ['Discard unapplied changes?', 'Unapplied changes will be lost if you leave this page.', 'Discard'],
+  MS_Confirm_019: ['Proceed without saving unapplied module settings?', 'There are modules that have not been applied.', 'Proceed'],
+  MS_Confirm_020: ['Reset all film counts?', 'This will set both remaining and total film counts to 0.', 'Reset'],
+  MS_Confirm_023: ['Do you want to remove the 2 selected slots?', '', 'Remove'],
+  MS_Confirm_028: ['Do you want to remove all loaded consumables or reagents?', '', 'Remove'],
+  MS_Confirm_026: ['Reassign this tray to the selected trolley?', 'The quantities counted for the previous trolley will move to the selected trolley.', 1],
+  MS_Confirm_027: ['Load a consumable or reagent not required for the selected trolley?', 'This consumable or reagent is not on the required list.', 1]
+};
+
+/* ===== 화면별 오류 스캔 · 저장 실패 (시뮬레이션 패널): [언제, 메시지, Confirm OK 뒤 동작] ===== */
+var ERR = {};
+(function(){ /* Page 15 - 기획 프레임 디스크립션 */
+  var E_WBM = [['storage QR 외 코드', 'MS_Alert_001'], ['DX storage 안에서 항목 이동 중', 'MS_Alert_026'], ['열린 storage가 있는 채 다른 storage QR', 'MS_Alert_027']];
+  ERR['340:236092'] = ERR['340:236836'] = E_WBM;
+  ERR['340:236211'] = [['Confirm Empty · Confirm All Empty OK 저장 실패', 'MS_Alert_032']];
+  ERR['340:236407'] = [['OK 저장 실패', 'MS_Alert_032']];
+  ERR['340:237521'] = [['소모품 Trolley 외 코드(검체 · 빈 Trolley 포함)', 'MS_Alert_001']];
+})();
+(function(){ /* Page 14 - DXI 플로우의 N 갈래 */
+  var E_DONE = [['[Done] 저장 실패', 'MS_Alert_032']];
+  var E_OPEN = [['다른 DX storage QR 스캔(열린 채)', 'MS_Alert_027']];
+  var E_SLOT = [['적재할 수 없는 slot · 그 외 코드', 'MS_Alert_001'], ['사용 중인 storage slot', 'MS_Alert_028']];
+  var E_COMMON = [['이미 적재된 항목(다른 모듈 포함)', 'MS_Alert_029'], ['가득 찬 storage에 새 항목', 'MS_Alert_030']];
+  var E_REAGENT = [['적재할 수 없는 항목 · 그 외 코드', 'MS_Alert_001'], ['폐기된 시약', 'MS_Alert_004'], ['유효기간 만료', 'MS_Alert_003']];
+  ERR['340:215850'] = [['storage QR 외 코드', 'MS_Alert_001'], ['storage 안에서 항목 이동 중', 'MS_Alert_026'], ['Spare storage QR', 'MS_Alert_031'], ['Sealer Film을 Apply 안 하고 문 닫음', 'MS_Alert_034']];
+  ERR['340:213139'] = E_OPEN.concat([['검체 없는 빈 socket', 'MS_Alert_015'], ['socket 외 코드', 'MS_Alert_001']], E_COMMON, E_SLOT, E_DONE);
+  ERR['340:213577'] = E_OPEN.concat(E_REAGENT, E_COMMON, E_SLOT, E_DONE);
+  ERR['340:213896'] = E_OPEN.concat(E_REAGENT, E_COMMON, E_SLOT, E_DONE);
+  ERR['340:212974'] = E_OPEN.concat(E_REAGENT, E_COMMON, E_DONE);
+  ERR['340:212517'] = E_OPEN.concat(E_REAGENT, E_COMMON, E_SLOT, E_DONE);
+  ERR['340:214841'] = E_OPEN.concat([['적재할 수 없는 항목 · 그 외 코드', 'MS_Alert_001'], ['폐기된 소모품', 'MS_Alert_004']], E_COMMON, E_DONE);
+  ERR['340:214212'] = E_OPEN.concat([['빈 PCR · MM tube socket · 그 외 코드', 'MS_Alert_001'], ['폐기된 시약', 'MS_Alert_004'], ['유효기간 만료', 'MS_Alert_003']], E_COMMON, E_SLOT, E_DONE);
+  ERR['340:215995'] = [['Apply 안 한 인덱스가 있는 채 [Done]', 'MS_Confirm_019', 'home'], ['[Done] 저장 실패', 'MS_Alert_032']];
+  ERR['340:216658'] = [['[Confirm] OK 저장 실패', 'MS_Alert_032']];
+  ERR['340:216836'] = [['[Confirm] OK 저장 실패', 'MS_Alert_032']];
+  ERR['340:214998'] = ERR['340:214841'];
+  // 같은 화면의 다른 상태(필요 수량 펼침 · 토스트)
+  [['340:213481','340:213139'],['340:213680','340:213577'],['340:213792','340:213577'],['340:213998','340:213896'],['340:214109','340:213896'],['340:213051','340:212974'],['340:212771','340:212517'],['340:212878','340:212517'],['340:214915','340:214841'],['340:215079','340:214998'],['340:214314','340:214212'],['340:214722','340:214212'],['340:216089','340:215995'],['340:216192','340:215995']].forEach(function(p){ ERR[p[0]] = ERR[p[1]]; });
+})();
+(function(){ /* Page 12 - 플로우 섹션(SAM-01~03 · LCR-01~02)의 N 갈래 */
+  var E_SAMPLE = [['Sample이 아닌 코드', 'MS_Alert_001'], ['검사 오더 미등록', 'MS_Alert_007'], ['취소된 검사', 'MS_Alert_008'], ['Tube setting 미등록', 'MS_Alert_009']];
+  var E_DONE = [['[Done] 저장 실패', 'MS_Alert_032']];
+  ERR['340:153936'] = E_SAMPLE.concat([['다른 socket에 적재된 Sample', 'MS_Confirm_001', 'go:340:155731']]);
+  ERR['340:155731'] = [['Socket이 아닌 코드', 'MS_Alert_001'], ['전용 socket type 다름', 'MS_Alert_010'], ['첫 Sample과 검사군 다름', 'MS_Alert_012'], ['PK/IC · Standard tube socket', 'MS_Confirm_002', 'go:340:154802']];
+  ERR['340:155796'] = E_SAMPLE.concat([['다른 socket에 적재된 Sample', 'MS_Confirm_001', 'go:340:155731']]);
+  ERR['340:153973'] = [['Tray가 아닌 코드', 'MS_Alert_001'], ['소모품/시약 적재 tray', 'MS_Confirm_003', 'go:340:154053']];
+  ERR['340:154053'] = [['socket · tray slot 외 코드', 'MS_Alert_001'], ['검체 없는 socket', 'MS_Alert_015'], ['다른 tray slot과 연결된 socket', 'MS_Confirm_004'], ['다른 tray의 slot', 'MS_Alert_016'], ['다른 socket이 있는 slot', 'MS_Confirm_005', 'go:340:154345']].concat(E_DONE);
+  ERR['340:155541'] = [['Tray가 아닌 코드', 'MS_Alert_001'], ['소모품/시약 적재 tray', 'MS_Confirm_003', 'go:340:154053']];
+  ERR['340:154009'] = [['Trolley가 아닌 코드', 'MS_Alert_001'], ['소모품 tray 적재 trolley', 'MS_Confirm_006', 'go:340:154448']];
+  ERR['340:154448'] = [['tray · floor 외 코드', 'MS_Alert_001'], ['socket 없는 빈 tray', 'MS_Alert_017'], ['다른 floor와 연결된 tray', 'MS_Confirm_007'], ['1F 스캔', 'MS_Alert_018'], ['다른 trolley의 floor', 'MS_Alert_019'], ['다른 tray가 있는 floor', 'MS_Confirm_008', 'go:340:154707']].concat(E_DONE);
+  ERR['340:155584'] = [['Trolley가 아닌 코드', 'MS_Alert_001'], ['소모품 tray 적재 trolley', 'MS_Confirm_006', 'go:340:154448']];
+  ERR['340:171975'] = [['Tray가 아닌 코드', 'MS_Alert_001'], ['검체 socket 적재 tray', 'MS_Confirm_009', 'l13'], ['다른 검체 trolley용 tray', 'MS_Confirm_026', 'l13']];
+  ERR['340:172130'] = [['Tray가 아닌 코드', 'MS_Alert_001'], ['검체 socket 적재 tray', 'MS_Confirm_009', 'l13']];
+  ERR['340:173425'] = [['폐기된 시약', 'MS_Alert_004'], ['유효기간 만료', 'MS_Alert_003'], ['필요 항목 외 Standard tube', 'MS_Confirm_027']];
+  ERR['340:173751'] = [['폐기된 시약', 'MS_Alert_004'], ['유효기간 만료', 'MS_Alert_003'], ['필요 항목 외 Tub', 'MS_Confirm_027'], ['데이터 있는 Tub frame', 'MS_Alert_021']];
+  ERR['340:174566'] = [['Tray가 아닌 코드', 'MS_Alert_001'], ['검체 socket 적재 tray', 'MS_Confirm_009', 'l13'], ['다른 검체 trolley용 tray', 'MS_Confirm_026', 'l13']];
+  ERR['340:174083'] = [['Trolley가 아닌 코드', 'MS_Alert_001'], ['검체 tray 적재 trolley', 'MS_Confirm_012', 'go:340:174128']];
+  ERR['340:174128'] = [['tray · floor 외 코드', 'MS_Alert_001'], ['검체 적재 tray', 'MS_Alert_001'], ['다른 floor와 연결된 tray', 'MS_Confirm_007'], ['다른 trolley의 floor', 'MS_Alert_019'], ['적재 tray → 1F', 'MS_Alert_023'], ['빈 tray → 2~6F', 'MS_Alert_022'], ['다른 tray가 있는 floor', 'MS_Confirm_008', 'go:340:174385']].concat(E_DONE);
+  ERR['340:175132'] = [['Trolley가 아닌 코드', 'MS_Alert_001'], ['검체 tray 적재 trolley', 'MS_Confirm_012', 'go:340:174128']];
+  // SAM-01-03 (적재 중)
+  ERR['340:154802'] = ERR['340:155084'] = [['Sample · socket이 아닌 코드', 'MS_Alert_001'], ['검사 오더 미등록', 'MS_Alert_007'], ['취소된 검사', 'MS_Alert_008'], ['Tube setting 미등록', 'MS_Alert_009'], ['socket과 맞지 않는 tube', 'MS_Alert_013'], ['검사군 다름', 'MS_Alert_012'], ['이미 적재된 tube 다시 스캔', 'MS_Alert_014'], ['slot이 가득 참', 'MS_Alert_011'], ['다른 socket에 적재된 Sample', 'MS_Confirm_001', 'go:340:155084']].concat(E_DONE);
+  // LCR-01-03 (소모품/시약 적재 중). 필요 항목 외(Confirm_027)는 Trolley를 고른 때만(Skip이면 없음)
+  ERR['340:173217'] = ERR['340:172441'] = [['소모품/시약 · tray slot 외 코드', 'MS_Alert_001'], ['폐기된 시약', 'MS_Alert_004'], ['유효기간 만료', 'MS_Alert_003'], ['다른 tray slot과 연결된 항목', 'MS_Confirm_010'], ['필요 항목 외 소모품/시약', 'MS_Confirm_027', 'l13'], ['데이터 있는 Tub frame', 'MS_Alert_021'], ['다른 tray의 slot', 'MS_Alert_016'], ['다른 항목이 있는 slot', 'MS_Confirm_011', 'l13']].concat(E_DONE);
+  ERR['340:172853'] = ERR['340:173217'].filter(function(e){ return e[1] !== 'MS_Confirm_027'; });
+  ERR['340:174385'] = ERR['340:174128']; ERR['340:154345'] = ERR['340:154053']; ERR['340:154707'] = ERR['340:154448'];
+  ERR['340:155839'] = ERR['340:155796']; ERR['340:155635'] = ERR['340:155541']; ERR['340:155679'] = ERR['340:155584']; ERR['340:174728'] = ERR['340:174566']; ERR['340:175170'] = ERR['340:175132'];
+})();
+
+/* ===== 같은 화면의 다른 그림(UX 설계서 프레임 · 상태 · 플로우 프레임) → 이 프로토타입의 디자인 화면 ===== */
+var ALIAS = {
+  /* Page 11 */
+  '340:74060':'340:47337','340:47124':'340:47337','340:73545':'340:47372','340:47448':'340:47372','340:73393':'340:47752','340:47220':'340:47752',
+  '340:73699':'340:47576','340:47642':'340:47576','340:73878':'340:47816','340:47159':'340:47816',
+  /* Page 15 (step 3 case 그림 → RGE-02) */
+  '340:238191':'340:236092','340:238408':'340:236836','340:238633':'340:236211','340:238927':'340:236612','340:239234':'340:236963','340:239621':'340:237521','340:239863':'340:237591','340:237883':'340:237591','340:238015':'340:237591','340:238141':'340:237591','340:238157':'340:237591','340:238174':'340:237591',
+  /* Page 14 */
+  '340:220066':'340:215850','340:218436':'340:213139','340:218301':'340:213577','340:218566':'340:212974','340:218969':'340:212517','340:218699':'340:214841','340:218835':'340:214212','340:220324':'340:215995','340:220599':'340:216658','340:220732':'340:216836','340:217498':'340:215850','340:213234':'340:213139','340:213329':'340:213139',
+  /* Page 13 */
+  '340:195724':'340:190174','340:197262':'340:190174','340:198986':'340:190174','340:194170':'340:190174','340:195012':'340:190174',
+  '340:195844':'340:190271','340:197382':'340:190271','340:194267':'340:190271','340:194405':'340:190409',
+  '340:196021':'340:191098','340:196197':'340:190508','340:196659':'340:190661','340:196464':'340:191167','340:196860':'340:190767',
+  '340:197559':'340:191878','340:197727':'340:191953','340:198197':'340:192797','340:198019':'340:194003','340:198389':'340:192211',
+  '340:198583':'340:194632','340:198852':'340:194758','340:198717':'340:194669',
+  /* Page 12 */
+  '340:158911':'340:154905','340:160000':'340:154155','340:160271':'340:154542','340:177604':'340:173030','340:178019':'340:174221','340:153607':'340:153729','340:176061':'340:171612','340:175939':'340:171573','340:176370':'340:171774','340:177385':'340:171975','340:176789':'340:172441','340:176593':'340:173425','340:177018':'340:174566','340:176238':'340:174083','340:177235':'340:174128','340:177879':'340:175132','340:158041':'340:155444','340:157631':'340:153936','340:158311':'340:155731','340:158454':'340:154802','340:158767':'340:155796','340:157772':'340:153973','340:158616':'340:154053','340:159155':'340:155541','340:157906':'340:154009','340:158159':'340:154448','340:159292':'340:155584','340:157160':'340:155444','340:157415':'340:153973','340:156935':'340:154009','340:175623':'340:171774','340:175401':'340:174083'
+};
+/* 팝업 프레임을 바로 열었을 때(뒤로 쌓인 것 없음) 닫으면 돌아갈 화면 */
+var BASE = {
+  '340:236612':'340:236092','340:236963':'340:236836','340:236211':'340:236092','340:236407':'340:236211',                                                    /* Page 15 */
+  '340:216288':'340:213577','340:212612':'340:212517','340:214462':'340:214212','340:217311':'340:216658','340:217069':'340:216836',                         /* Page 14 */
+  '340:190841':'340:190767','340:192480':'340:192211','340:190271':'340:190174','340:190409':'340:190174',                                                    /* Page 13 */
+  '340:154905':'340:154802','340:154155':'340:154053','340:154542':'340:154448','340:173030':'340:172853','340:174221':'340:174128','340:171612':'340:171573','340:171693':'340:171573' /* Page 12 */
+};
+/* Remove 프레임(Figma 그림)에서 [OK] → 원래 화면 + MS_Alert_033 (Page 14 · 12) */
+var RM = { '340:216288': 1, '340:212612': 1, '340:214462': 1, '340:154905': 1, '340:154155': 1, '340:154542': 1, '340:173030': 1, '340:174221': 1 };
+
+/* ===== Material Setup LNB (모든 화면 왼쪽 같은 자리: Group Lots 229 · Prepare Carrier 264 · Load Materials 299 · Empty Waste Bin 334 · View Trolley Info 369, 줄 높이 35) =====
+   팝업 · Dim이 LNB를 덮은 화면(NOLNB)은 LNB를 누를 수 없다 */
+var LNB = [['gl', 'Group Lots'], ['pc', 'Prepare Carrier'], ['lm', 'Load Materials'], ['ewb', 'Empty Waste Bin'], ['vti', 'View Trolley Info']];
+var NOLNB = {};
+['340:74169','340:154155','340:154542','340:154905','340:171612','340:171693','340:173030','340:173425','340:173751','340:174221','340:190271','340:190409','340:190841','340:192480',
+ '340:212612','340:214462','340:216288','340:216658','340:216836','340:217069','340:217311','340:236211','340:236407','340:236612','340:236963'].forEach(function(id){ NOLNB[id] = 1; });
+function lnbHome(k){ return k === 'gl' ? '340:47337' : k === 'pc' ? '340:190174' : k === 'lm' ? '340:215850' : k === 'ewb' ? HOME15[M15 === 'wbm-b' ? 'wbm-b' : 'wbm-a'] : '340:237521'; }
+function lnbOf(id){ var g = grp(id); return g === 'p11' ? 'gl' : g === 'p12' || g === 'p13' ? 'pc' : g === 'p14' ? 'lm' : /^340:2375/.test(id) ? 'vti' : 'ewb'; }
+function lnb(k){ leave(lnbHome(k), { reset: true }); }   // Page 15 메뉴(M15)는 go가 화면으로 맞춘다
+function lnbHot(el, id){
+  if (NOLNB[id]) return;
+  var h = LNB.map(function(m, i){ return '<button class="hot lnb" data-lnb="' + m[0] + '" title="' + m[1] + ' (LNB)" aria-label="' + m[1] + ' (LNB)" style="left:50px;top:' + (215 + i * 35) + 'px;width:230px;height:30px"></button>'; }).join('');
+  /* 바탕 그림 바로 뒤에 넣는다: 그림보다 위(누를 수 있게), 화면 파일에 이미 있는 LNB 자리(Group Lots · Prepare Carrier)보다 아래 */
+  var img = el.querySelector('img.base');
+  if (img) img.insertAdjacentHTML('afterend', h); else el.insertAdjacentHTML('beforeend', h);
+}
+
+/* ===== 상태 =====
+   ST = Group Lots 스캔(Page 11 화면 파일이 씀), S12 = Page 12(mode · skip · picked · after), S13 = Page 13(flow · skip · picked · pop), M15 = Page 15 메뉴(wbm-a · wbm-b · rge) */
+var KITS = {
+  uck: { scr: '340:47372', done: '340:47752', items: [['tub', 'Tub'], ['mb', 'MB Tube'], ['pk', 'PK Tube']], target: 'reagents' },
+  pcr: { scr: '340:47576', done: '340:47816', items: [['box', 'PCR Box'], ['ic', 'IC Tube']], target: 'slots' }
+};
+var ST, S12, S13, M15, HOME15 = { 'wbm-a': '340:236092', 'wbm-b': '340:236836', rge: '340:237521' };
+function reset(){ ST = { uck: {}, pcr: {} }; S12 = { mode: 'tss', skip: false, picked: false, after: '' }; S13 = { flow: 'pki', skip: false, picked: false, pop: '' }; M15 = 'wbm-a'; }
+reset();
+function kitOf(id){ for (var k in KITS) if (KITS[k].scr === id) return k; return null; }
+function scannedCount(k){ return KITS[k].items.filter(function(it){ return ST[k][it[0]]; }).length; }
+
+/* ===== 화면 불러오기 · 이동 ===== */
+var SCR = window.SCR = {}, START = '340:74169', POPUPS = { '340:74169': 1 }, CUR = '', POP = null, STACK = [], timer = null, cache = {};
+var app = document.getElementById('app'), page = document.getElementById('page'), popEl = document.getElementById('pop');
+function load(id){ if (cache[id]) return Promise.resolve(cache[id]); return fetch('screens/' + id.replace(':', '-') + '.html', { cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); }).then(function(t){ cache[id] = t; return t; }); }
+function runScripts(el){ el.querySelectorAll('script:not([type])').forEach(function(s){ var n = document.createElement('script'); n.textContent = s.textContent; s.replaceWith(n); }); }
+function tell(id){ try { history.replaceState(null, '', '#s=' + id.replace(':', '-')); } catch (e) {} try { parent.postMessage({ type: 'proto-screen', nodeId: id, width: W, height: H }, '*'); } catch (e) {} }
+function go(id, opt){
+  opt = (opt && typeof opt === 'object') ? opt : { arg: opt };
+  id = ALIAS[id] || id;
+  clearTimeout(timer); closeAlert();
+  if (POPUPS[id]) {   // Page 11 Remove 팝업(LI-TSS-CMP-01): 지금 화면 위에 연다
+    POP = id;
+    return load(id).then(function(h){ popEl.innerHTML = h; runScripts(popEl); popEl.dataset.scr = id; if (SCR[id]) SCR[id].render(popEl, opt.arg); tell(id); simRender(); });
+  }
+  return load(id).then(function(h){
+    closePop(true);
+    if (opt.reset) STACK = [];
+    else if (CUR && CUR !== id && !opt.back && !opt.replace) STACK.push(CUR);
+    CUR = id; var g = grp(id);
+    if (g === 'p12') { S12.mode = (id === '340:153834' || /^340:17[1-5]/.test(id)) ? 'con' : 'tss'; }   // 검체(SAM) = TSS, 소모품/시약(LCR) = Console
+    if (g === 'p15') { if (/^340:23(6836|6963)$/.test(id)) M15 = 'wbm-b'; else if (/^340:23(6092|6612)$/.test(id)) M15 = 'wbm-a'; else if (/^340:2375/.test(id)) M15 = 'rge'; }
+    S13.pop = opt.pop || ''; if (id !== '340:190271') S13.picked = false;
+    page.innerHTML = h; page.dataset.scr = id;
+    lnbHot(page, id);
+    if (id === '340:237591') { PK.on = true; PK.sel = 'C7'; pkTip(); }
+    if (g === 'p11') { runScripts(page); if (SCR[id]) SCR[id].render(page, opt.arg); }
+    var m = {}; try { m = JSON.parse((page.querySelector('script.meta') || {}).textContent || '{}'); } catch (e) {}
+    var img = page.querySelector('img.base'); document.getElementById('scrName').textContent = (img && img.alt) ? img.alt : id;
+    var sc = document.getElementById('scan'); sc.innerHTML = '';
+    (m.scan || []).forEach(function(s){ var b = document.createElement('button'); b.textContent = s[0]; b.onclick = function(){ act(s[1]); }; sc.appendChild(b); });
+    document.getElementById('scrNote').textContent = m.note || '';
+    renderErr(id);
+    if (m.auto) timer = setTimeout(function(){ act(m.auto[1], true); }, m.auto[0]);
+    paint(); tell(id); simRender();
+  });
+}
+function closePop(silent){ popEl.innerHTML = ''; delete popEl.dataset.scr; POP = null; if (!silent && CUR) tell(CUR); }
+function refresh(){ [page, popEl].forEach(function(el){ if (el.dataset.scr && SCR[el.dataset.scr]) SCR[el.dataset.scr].render(el); }); simRender(); }
+/* Page 13: data-if 상태 그림(Remove 팝업 · Trolley 행 선택) */
+function paint(){
+  Array.prototype.forEach.call(page.querySelectorAll('[data-if]'), function(el){
+    var c = el.getAttribute('data-if'), on = false;
+    if (c === 'pop') on = !!S13.pop; else if (c.indexOf('pop=') === 0) on = S13.pop === c.slice(4); else on = !!S13[c];
+    el.style.display = on ? 'block' : 'none';
+  });
+}
+
+/* ===== Alert · Confirm (COMM-5-m 4/4): 가운데 560폭, 아이콘 52 · 제목 22/31 Bold · 설명 16/22 · 버튼 153×48(간격 7) =====
+   Group Lots 화면은 Page 11 프로토타입의 높이 계산(설명 한 줄 31 · 가운데 226 기준, Remove 팝업 안이면 inPopup), 그 밖은 Page 12 ~ 15의 계산 그대로 */
+function closeAlert(){ document.getElementById('alert').innerHTML = ''; }
+function box(o){
+  /* o: {title, sub, btns:[[label, primary, fn]], inPopup} */
+  var el = document.getElementById('alert'), tl = o.title.split('\n').length, bodyH, hh, top, dim;
+  if (grp(CUR || START) === 'p11') {
+    var lines = tl + (o.sub ? 1 : 0); bodyH = Math.max(86, 24 + lines * 31 + (o.sub ? 6 : 0)); hh = 52 + bodyH + 88;
+    top = o.inPopup ? 576 : Math.round((H - 226) / 2);
+    dim = o.inPopup ? '<div class="ab" style="left:680px;top:270px;width:560px;height:532px;background:rgba(0,0,0,.4);border-radius:16px"></div>' : '<div class="dim"></div>';
+  } else {
+    bodyH = Math.max(86, 24 + tl * 31 + (o.sub ? 6 + 22 * Math.ceil(o.sub.length / 52) : 0)); hh = 52 + bodyH + 88; top = Math.round((H - hh) / 2); dim = '<div class="dim"></div>';
+  }
+  var h = dim + '<div class="ab" style="left:680px;top:' + top + 'px;width:560px;height:' + hh + 'px;background:#fff;border-radius:16px;box-shadow:0 6px 14px rgba(0,0,0,.24)">' +
+    '<div class="ab" style="left:24px;top:' + (52 + Math.round((bodyH - 52) / 2)) + 'px;width:52px;height:52px">' + ICON.notice + '</div>' +
+    '<div class="ab" style="left:88px;top:64px;width:448px;font-size:22px;font-weight:700;line-height:31px;color:#0e1012;white-space:pre-line">' + o.title + '</div>' +
+    (o.sub ? '<div class="ab" style="left:88px;top:' + (64 + tl * 31 + 6) + 'px;width:448px;font-size:16px;font-weight:400;line-height:22px;color:#5f666e">' + o.sub + '</div>' : '');
+  var n = o.btns.length, bw = 153, gap = 7, x0 = Math.round((560 - (n * bw + (n - 1) * gap)) / 2);
+  o.btns.forEach(function(b, i){
+    h += '<button class="ab" data-i="' + i + '" style="left:' + (x0 + i * (bw + gap)) + 'px;top:' + (52 + bodyH + 16) + 'px;width:153px;height:48px;border-radius:8px;font-size:16px;font-weight:500;line-height:22px;cursor:pointer;' +
+      (b[1] ? 'border:0;background:#0e1012;color:#fff' : 'border:1px solid #838c96;background:#fff;color:#3a3f49') + '">' + b[0] + '</button>';
+  });
+  el.innerHTML = h + '</div>';
+  el.querySelectorAll('button[data-i]').forEach(function(btn){ btn.onclick = function(){ var f = o.btns[+btn.dataset.i][2]; closeAlert(); if (f) f(); }; });
+}
+/* Page 11: Alert [OK] → then */
+function alertMsg(id, then){ var m = MSG[id]; box({ title: m[0], sub: m[1], btns: [['OK', 1, then]] }); }
+/* Page 12 ~ 15: Alert [OK] 닫힘. Confirm [Cancel] 닫힘 · 오른쪽 버튼(OK · Discard · Proceed · Reset · Remove) → 다음 동작 */
+function showMsg(id, okAct){
+  var m = MSG[id]; if (!m) return;
+  var ok = function(){ if (typeof okAct === 'function') okAct(); else if (okAct) act(okAct); };
+  if (m[2]) box({ title: m[0], sub: m[1], btns: [['Cancel', 0], [typeof m[2] === 'string' ? m[2] : 'OK', 1, ok]] });
+  else box({ title: m[0], sub: m[1], btns: [['OK', 1, ok]] });
+}
+function renderErr(id){
+  var el = document.getElementById('err'); el.innerHTML = '';
+  (ERR[id] || []).forEach(function(e){ var b = document.createElement('button'); b.innerHTML = '<small>' + e[1].replace('MS_', '').replace('_', ' ') + '</small>' + e[0]; b.onclick = function(){ showMsg(e[1], e[2]); }; el.appendChild(b); });
+}
+
+/* ===== 토스트 (COMM-5-u: 화면 아래, 2초, Page 11) ===== */
+var tT;
+function toast(text){ var t = document.getElementById('toast'); t.innerHTML = ICON.toast + '<span>' + text + '</span>'; t.classList.add('on'); clearTimeout(tT); tT = setTimeout(function(){ t.classList.remove('on'); }, 2000); }
+
+/* ===== Page 11 Group Lots: 스캔 · Done · 떠나기 ===== */
+function scan(k, key){
+  if (ST[k][key]) return alertMsg('MS_Alert_002');
+  ST[k][key] = true; refresh();
+}
+/* Done: Lot과 구성품 저장 → 다음 단계 화면(저장 실패 MS_Alert_032는 카탈로그에서 삭제라 넣지 않음) */
+function done(k){ ST[k] = {}; go(KITS[k].done).then(function(){ toast('The Lot grouping is complete.'); }); }
+/* 작업 중 메뉴를 떠나면 Confirm_007 (Group Lots에서 스캔한 것이 있을 때). LNB로 다른 메뉴에 갈 때도 같다 */
+function leave(to, opt){
+  var k = kitOf(CUR);
+  if (k && scannedCount(k)) return box({ title: 'Leave without saving?', sub: 'Your current progress will not be stored.', btns: [['Close', 0], ['Leave', 1, function(){ ST[k] = {}; go(to, opt); }]] });
+  go(to, opt);
+}
+
+/* ===== Page 15 ===== */
+/* 토스트(MS_Toast_017): 메인 화면 그림에 이미 그려져 있어, 스캔하면 잠깐 숨겼다가 다시 보이게 한다 */
+function opened(){ var img = page.querySelector('img.base'); if (!img) return; img.style.transition = 'none'; img.style.opacity = '.6'; setTimeout(function(){ img.style.transition = 'opacity .25s'; img.style.opacity = '1'; }, 150); }
+function showGuide(g){ var el = document.getElementById('guide'); if (!el) return; el.hidden = false; el.querySelector('img').src = 'img/guide-' + g + '.png'; el.querySelector('img').alt = g + ' handling guide'; PK.on = g === 'pkic'; pkTip(); }
+/* RGE-02 (3-3) PK/IC remaining 툴팁: PK/IC Tube를 고르면 Usable 시약 중 slot 오름차순 첫 칸(C7)에, 다른 Usable 칸을 누르면 그 칸으로 옮김(같은 칸은 그대로). 값은 Figma 글 그대로(칸별 값 정의 없음) */
+var PK = { on: true, sel: 'C7', usable: { C7: 'pk', C8: 'pk', F6: 'ic', F7: 'ic', F8: 'ic' }, text: '100 rxns',
+  /* 그림 두 벌의 칸 위치(그림에서 잰 값): 처음 화면 그림(340-237591.png, 화면 좌표) · guide-pkic.png(.guide 안 좌표) */
+  geo: { base: { x1: 1307.5, dx: 71.5, yA: 448, dy: 48, d: 42, tw: 68, th: 29, fs: 12, gap: 25 },
+         guide: { x1: 89, dx: 63, yA: 151.3, dy: 47.35, d: 40, tw: 66, th: 27, fs: 11.5, gap: 24 } } };
+var PK_ARROW = '<svg width="17" height="8" viewBox="0 0 17 8" fill="none"><path d="M8.84049 7.61299L13.8394 1.16102C14.4094 0.425353 15.2537 0 16.1441 0L0.00047493 0C0.890814 0 1.73516 0.425353 2.30514 1.16102L7.30405 7.61299C7.70384 8.129 8.44069 8.129 8.84049 7.61299Z" fill="#3A3F49"/></svg>';
+function pkTip(){
+  var old = page.querySelectorAll('.pk'); Array.prototype.forEach.call(old, function(x){ x.remove(); });
+  if (CUR !== '340:237591') return;
+  var gd = document.getElementById('guide'); var inGuide = gd && !gd.hidden;
+  if (inGuide && !PK.on) return;
+  var G = PK.geo[inGuide ? 'guide' : 'base'], host = inGuide ? gd : page;
+  function c(k){ return { x: G.x1 + (+k.slice(1) - 1) * G.dx, y: G.yA + ('ABCDEF'.indexOf(k[0])) * G.dy }; }
+  var h = '', b7 = c('B7'), c7 = c('C7'), r = G.d / 2;
+  h += '<div class="patch" style="left:' + (b7.x - r - 15) + 'px;top:' + (b7.y - r - 5) + 'px;width:' + (G.d + 30) + 'px;height:' + (c7.y - b7.y + G.d + 10) + 'px"></div>';
+  h += '<div class="slot em" style="left:' + (b7.x - r) + 'px;top:' + (b7.y - r) + 'px;width:' + G.d + 'px;height:' + G.d + 'px">B7</div>';
+  h += '<div class="slot pk" style="left:' + (c7.x - r) + 'px;top:' + (c7.y - r) + 'px;width:' + G.d + 'px;height:' + G.d + 'px">C7</div>';
+  Object.keys(PK.usable).forEach(function(k){ var p = c(k); h += '<button class="hot" style="left:' + (p.x - r) + 'px;top:' + (p.y - r) + 'px;width:' + G.d + 'px;height:' + G.d + 'px" data-act="pktip:' + k + '" title="' + k + '" aria-label="' + k + '"></button>'; });
+  var s = c(PK.sel), top = s.y - r - G.gap;
+  h += '<div class="tip" style="left:' + (s.x - G.tw / 2) + 'px;top:' + top + 'px;width:' + G.tw + 'px;height:' + G.th + 'px;line-height:' + G.th + 'px;font-size:' + G.fs + 'px">' + PK.text + '<span style="position:absolute;left:0;right:0;top:' + (G.th - 3) + 'px;height:8px">' + PK_ARROW + '</span></div>';
+  var el = document.createElement('div'); el.className = 'pk'; el.innerHTML = h; host.appendChild(el);
+}
+var GUIDE_OF = {'340:237883':'pkic','340:238015':'std','340:238141':'dwp','340:238157':'tip','340:238174':'tub'};
+/* Page 13: ref로 열면 그 흐름(Select Trolley 다음 화면이 달라짐) · Remove 팝업(LI-TSS-CMP-01)을 연 상태로 */
+var FLOWOF = {'340:197382':'lpr','340:194267':'lpr','340:194405':'lpr','340:197262':'lpr','340:194170':'lpr'};
+var OPENPOP = {'340:196860':1,'340:198389':1};
+function home12(){ return S12.mode === 'con' ? '340:153834' : '340:153729'; }
+
+/* ===== 버튼 동작 (화면 파일의 data-act). 같은 이름이 메뉴마다 뜻이 달라 지금 화면의 메뉴(grp)로 가른다 ===== */
+function act(a, auto){
+  if (!a) return;
+  var g = grp(CUR || START);
+  /* 공통 */
+  if (a.indexOf('go:') === 0) return go(a.slice(3), { replace: !!auto });
+  if (a.indexOf('swap:') === 0) return go(a.slice(5), { replace: true });   // 같은 화면의 다른 상태 · 같은 팝업 안 페이지 - 뒤로 쌓지 않음
+  if (a.indexOf('flash:') === 0) { var fp = a.slice(6).split('>'); return go(fp[0]).then(function(){ timer = setTimeout(function(){ go(fp[1], { replace: true }); }, 350); }); }   // Page 12
+  if (a.indexOf('guide:') === 0) { if (a === 'guide:pkic' && !PK.on) PK.sel = 'C7'; return showGuide(a.slice(6)); }   // PK/IC Tube를 새로 고르면 툴팁은 디폴트 칸(C7)
+  if (a.indexOf('pktip:') === 0) { PK.sel = a.slice(6); return pkTip(); }   // (3-3) 다른 Usable 칸 → 툴팁 옮김   // Page 15 RGE-02 Tray slot → 3번 handling guide
+  if (a.indexOf('pop:') === 0) { S13.pop = a.slice(4); return paint(); }   // Page 13 Remove 팝업 열기 · Select All · 고르기 · Close
+  if (a.indexOf('menu:') === 0) { var f = a.slice(5); if (f === 'lmm') return go('340:194632'); S13.flow = f; return go('340:190271'); }   // Page 13 카드
+  if (a === 'back') { if (g === 'p13' && S13.pop) { S13.pop = ''; return paint(); } var b = STACK.pop() || BASE[CUR]; return b ? go(b, { back: true }) : null; }
+  if (a === 'stay' || a === 'unlock') return;   // 토스트 그림이 없는 storage(적재 수만 늘어난다고 봄) · 문 열림 그림 없음
+  if (a === 'home') { var hm = g === 'p11' ? '340:47337' : g === 'p12' ? home12() : g === 'p13' ? '340:190174' : g === 'p14' ? '340:215850' : HOME15[M15]; return go(hm, { reset: true }); }
+  /* Page 15 */
+  if (a === 'opened') return opened();
+  if (a === 'emptied') { return go(M15 === 'rge' ? '340:236092' : HOME15[M15], { reset: true }).then(function(){ go('340:236211'); }); }   // OK → 폐기함 리셋 & Confirm Empty 팝업 그대로(버튼 비활성화 그림은 없음)
+  /* Page 14 */
+  if (a === 'done') return go('340:215850', { reset: true });   // [Done](문 닫기) · [X] → DXI 메인
+  if (a === 'rmq') return showMsg('MS_Confirm_023', function(){ showMsg('MS_Alert_033'); });   // Remove 프레임이 없는 storage: 컨펌(Remove) → 완료 안내
+  if (a === 'rmall') return showMsg('MS_Confirm_028', function(){ showMsg('MS_Alert_033'); });   // MB Tube(DXI-03) · Tip/PCR Plate(DXI-05) Storage: 위치를 고르지 않고 모두 제거 (POL-MAT-004 규칙 9, DS-0043)
+  if (a === 'reset') return showMsg('MS_Confirm_020');
+  if (a === 'index') return showMsg('MS_Confirm_018');   // 다른 모듈 인덱스(Plate Sealing (2) 등) - 그 인덱스 화면 그림은 없음
+  /* Page 13 */
+  if (g === 'p13') {
+    if (a === 'popremove') { if (S13.pop === 'partly' || S13.pop === 'all') return go(CUR === '340:190767' ? '340:190841' : '340:192480'); return; }   // 고른 것이 있어야 [Remove] → 확인
+    if (a === 'cancel') { var b0 = BASE[CUR]; STACK.pop(); return go(b0, { back: true, pop: 'partly' }); }   // 확인 [Cancel] → 고르던 팝업으로
+    if (a === 'pick') { S13.picked = true; return paint(); }
+    if (a === 'select') { if (!S13.picked) return; S13.skip = false; return go('340:190409'); }   // [Select] → Please wait → PKI-01 / LPR-01
+    if (a === 'skip') { S13.skip = true; return go(S13.flow === 'lpr' ? '340:192029' : '340:190610'); }   // [Skip] → 필요 수량 없는 PKI-02 / LPR-02
+    if (a === 'wait') return go(S13.flow === 'lpr' ? '340:191878' : '340:191098', { replace: true });
+    if (a === 'pki3') return go(S13.skip ? '340:190767' : '340:190661');   // Socket 스캔 → PKI-03 (Skip이면 필요 수량 없는 화면)
+    if (a === 'lpr3') return go(S13.skip ? '340:193399' : '340:192797');   // Socket 스캔 → LPR-03
+    if (a === 'addpki') return go(S13.skip ? '340:190610' : '340:190508');   // Add new → PKI-02(적재 개수 유지)
+    if (a === 'addlpr') return go(S13.skip ? '340:192029' : '340:191953');
+    return;
+  }
+  /* Page 12 */
+  if (g === 'p12') {
+    if (a === 'pick') { S12.picked = true; return; }
+    if (a === 'select') { if (!S12.picked) return; S12.skip = false; S12.after = '340:171774'; return go('340:171693'); }   // [Select] → Please wait → LCR-01-01(필요 수량)
+    if (a === 'skip') { S12.skip = true; S12.after = '340:172130'; return go('340:171693'); }   // [Skip] → Please wait → LCR-01-02(필요 수량 없음)
+    if (a === 'wait') return go(S12.after || '340:171774', { replace: true });
+    if (a === 'l12') return go(S12.skip ? '340:172130' : '340:171975');   // Add new: 적재 개수 유지, LCR-01-02로
+    if (a === 'l13') { if (S12.skip) return go('340:172853', CUR === '340:172853' ? { replace: true } : {}); return CUR === '340:171975' ? go('340:172441') : go('340:173217', { replace: true }); }   // Tray 스캔 → LCR-01-03, 그 뒤 소모품/시약 스캔마다 완료 토스트(2초 뒤 LCR-01-03으로)
+  }
+}
+
+/* ===== 누르기: LNB · Page 11(data-go) · Page 12 ~ 15(.hot data-act) ===== */
+page.addEventListener('click', function(e){
+  var l = e.target.closest('[data-lnb]'); if (l) return lnb(l.dataset.lnb);
+  var t = e.target.closest('[data-go]'); if (t) { if (t.disabled) return; if (t.dataset.leave) leave(t.dataset.go, { reset: true }); else go(t.dataset.go); return; }
+  var b = e.target.closest('.hot'); if (!b || b.dataset.act === undefined || b.offsetParent === null) return;
+  var rm = RM[CUR] && b.title === 'OK'; var r = act(b.dataset.act); if (rm) Promise.resolve(r).then(function(){ showMsg('MS_Alert_033'); });
+});
+
+/* ===== 시뮬레이션 패널 ===== */
+function simRender(){
+  var g = grp(CUR || START), k = kitOf(CUR);
+  document.getElementById('secA').hidden = g !== 'p11';
+  document.getElementById('secB').hidden = g === 'p11';
+  document.getElementById('sec12').hidden = g !== 'p12';
+  document.getElementById('sec15').hidden = !(g === 'p15' && M15 !== 'rge');
+  var cur = CUR ? lnbOf(CUR) : '';
+  Array.prototype.forEach.call(document.getElementById('lnbSeg').children, function(x){ x.classList.toggle('on', x.dataset.l === cur); });
+  Array.prototype.forEach.call(document.getElementById('mode').children, function(x){ x.classList.toggle('on', x.dataset.m === S12.mode); });
+  Array.prototype.forEach.call(document.getElementById('menu15').children, function(x){ x.classList.toggle('on', x.dataset.m === M15); });
+  if (CUR === '340:47337') document.getElementById('scrName').textContent = 'LI-TSS-LTG (Group Lots)';
+  else if (KITS.uck.scr === CUR || KITS.pcr.scr === CUR || CUR === '340:47752' || CUR === '340:47816') document.getElementById('scrName').textContent = { '340:47372': 'LI-TSS-LTG-01-01', '340:47752': 'LI-TSS-LTG-01-02', '340:47576': 'LI-TSS-LTG-02-01', '340:47816': 'LI-TSS-LTG-02-02' }[CUR] + (POP ? ' + LI-TSS-CMP-01 (Remove)' : '');
+  var b = document.getElementById('simBody');
+  if (g !== 'p11') { b.innerHTML = ''; return; }
+  if (!k) { b.innerHTML = '<p style="margin:0 0 8px">이 화면에는 조작할 것이 없습니다. 화면의 버튼 · 카드를 누르세요.</p>'; return; }
+  var h = '바코드 스캔<div class="seg">' + KITS[k].items.map(function(it){ return '<button data-scan="' + it[0] + '"' + (ST[k][it[0]] ? ' class="on"' : '') + '>' + it[1] + '</button>'; }).join('') + '</div>' +
+    '스캔 오류<div class="seg"><button data-a="MS_Alert_003">만료된 시약</button><button data-a="MS_Alert_005">Lot 구성을 마친 시약</button>' +
+    (k === 'pcr' ? '<button data-a="MS_Alert_006">IC Tube 없는 PCR Box</button>' : '') + '</div>';
+  b.innerHTML = h;
+  b.querySelectorAll('[data-scan]').forEach(function(x){ x.onclick = function(){ scan(k, x.dataset.scan); }; });
+  b.querySelectorAll('[data-a]').forEach(function(x){ x.onclick = function(){ alertMsg(x.dataset.a); }; });
+}
+document.getElementById('lnbSeg').addEventListener('click', function(e){ var b = e.target.closest('button[data-l]'); if (b) lnb(b.dataset.l); });
+document.getElementById('mode').addEventListener('click', function(e){ var b = e.target.closest('button[data-m]'); if (!b) return; S12.mode = b.dataset.m; go(home12(), { reset: true }); });
+document.getElementById('menu15').addEventListener('click', function(e){ var b = e.target.closest('button[data-m]'); if (!b) return; M15 = b.dataset.m; go(HOME15[M15], { reset: true }); });
+document.getElementById('showHot').addEventListener('change', function(){ app.classList.toggle('show', this.checked); });
+document.getElementById('goBack').onclick = function(){ if (POP) return closePop(); act('back'); };
+document.getElementById('goHome').onclick = function(){ act('home'); };
+document.getElementById('simReset').onclick = function(){ reset(); closeAlert(); go('340:47337', { reset: true }); };
+
+/* ===== 시작 ===== */
+(function(){
+  var m = /s=(\d+-\d+)/.exec(location.hash), raw = m ? m[1].replace('-', ':') : START, id = ALIAS[raw] || raw;
+  if (id === '340:74169') {
+    /* 시작 화면이 Remove 팝업(LI-TSS-CMP-01)이라, Figma 340:47448처럼 Tub · MB Tube · PK Tube를 스캔한 LI-TSS-LTG-01-01 위에 연다 */
+    ST.uck = { tub: true, mb: true, pk: true };
+    go('340:47372').then(function(){ go('340:74169', 'uck'); });
+    return;
+  }
+  if (grp(id) === 'p13' && (FLOWOF[raw] || /^340:19(1[89]|2|3|40)/.test(id))) S13.flow = FLOWOF[raw] || 'lpr';
+  if (grp(id) === 'p15' && /^340:23(7883|8015|8141|8157|8174|9621|9863)$/.test(raw)) M15 = 'rge';
+  var g = GUIDE_OF[raw];
+  go(raw, OPENPOP[raw] ? { pop: 'default' } : {}).then(function(){ if (g) showGuide(g); }).catch(function(){ go(START); });
+})();
+</script>
+</body>
+</html>

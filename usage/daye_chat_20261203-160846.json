@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261203-160846",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T16:08:46+09:00",
+  "from": "2026-12-03T16:04:57+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "MS 알럿 토스트 컨펌 관련한 문서를 전체 업데이트 하고 싶어 지난번에 내가 피그마로 줬던 Alert-ms / Confirm-ms 이 두 프레임…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 22
+  },
+  "calls": 22,
+  "input": 46,
+  "cacheWrite": 124726,
+  "cacheRead": 2869589,
+  "output": 24499,
+  "total": 3018860,
+  "usd": 2.0619
+}

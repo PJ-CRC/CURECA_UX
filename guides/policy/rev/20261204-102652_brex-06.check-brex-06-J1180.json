@@ -1,0 +1,19 @@
+{
+  "jobId": "J1180",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-04T10:30:57+09:00",
+  "status": "반영",
+  "note": "수정 요청 1건 등록: J1183",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "POL-MAT-002 변경 예정 상태와 [Done] 저장",
+      "change": "「예외」 줄 「Load Materials는 Storage를 물리적으로 닫으면 [Done]과 같게 저장함 (POL-LOD-002)」 뒤에 「단, 변경 사항이 없거나 [Done]이 비활성인 채 닫으면 저장 · Toast 없이 돌아감 (DS-0044)」을 더해 POL-LOD-002 규칙 13과 맞춥니다."
+    }
+  ]
+}

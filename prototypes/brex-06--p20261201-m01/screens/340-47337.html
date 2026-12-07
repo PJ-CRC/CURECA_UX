@@ -1,0 +1,13 @@
+<!-- LI-TSS-LTG · Group Lots (Figma 디자인 340:47337, 프레임 이름은 LI-TSS-PSI-LCR이나 화면은 Group Lots 메뉴)
+     바탕 = Figma 그대로(img/base-menu.png). 왼쪽 카드에 마우스를 올리면 340:47124(LI-TSS-PSI-LCR_Active) 그림
+     카드 → LI-TSS-LTG 디스크립션 1-1 · 1-2 -->
+<img class="base" src="img/base-menu.png" alt="">
+<img class="base" data-act src="img/base-menu-active.png" alt="" style="clip-path:inset(262px 828px 188px 312px);opacity:0;pointer-events:none">
+<button class="hot" aria-label="Group Universal Cartridge Kit" data-go="340:47372" style="left:320px;top:270px;width:764px;height:614px"></button>
+<button class="hot" aria-label="Group PCR Reagent Kit" data-go="340:47576" style="left:1104px;top:270px;width:764px;height:614px"></button>
+<script>
+SCR['340:47337'] = { render: function(el){
+  var a = el.querySelector('[data-act]'), b = el.querySelector('[data-go="340:47372"]');
+  b.onmouseenter = function(){ a.style.opacity = 1; }; b.onmouseleave = function(){ a.style.opacity = 0; };
+} };
+</script>

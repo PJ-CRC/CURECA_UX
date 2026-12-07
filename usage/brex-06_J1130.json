@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1130",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T09:41:53+09:00",
+  "from": "2026-12-04T09:41:35+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: Prep Tub (DXI-09) (Teams 글 T01) (J1130)",
+  "models": {
+    "claude-opus-5-5": 1
+  },
+  "calls": 1,
+  "input": 2,
+  "cacheWrite": 1111,
+  "cacheRead": 104525,
+  "output": 1546,
+  "total": 107184,
+  "usd": 0.0607,
+  "workMin": 0.2
+}

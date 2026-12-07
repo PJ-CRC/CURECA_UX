@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261202-214104",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T21:41:04+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Event History_tobe(완료)",
+  "frame": "TI-EVT-01-P · LI-EVT-01-P",
+  "nodeId": "3756:1924",
+  "type": "",
+  "text": "Effect 칸 최대 줄 수 2",
+  "note": "Table/Cell에 한 줄 말줄임이 들어가 두 줄 글이 잘리지 않도록, 줄바꿈이 있는 Effect 칸 2곳의 최대 줄 수를 2로 바꿈.",
+  "shot": "shots/daye_20261202-214104.jpg"
+}

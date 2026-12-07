@@ -7,7 +7,7 @@ menus: [Setting]
 cids: [TI-STN-01, LI-STN-01, TI-STN-01-01, TI-STN-01-02, LI-STN-01-02, TI-STN-01-03, TI-STN-01-04, LI-STN-01-04]
 status: 확정
 version:
-date: 2026-11-02
+date: 2026-12-02
 sources: [정책서_2026.08.28 > Test Policy > Policy 공통 정책, TI-STN-01·LI-STN-01 디스크립션 (Ver 2.0, v2.1.14 메모)]
 provisional: []
 alerts: [Confirm_010, Alert_046]
@@ -29,7 +29,7 @@ replaced_by:
 5. NC/PC Dispensing Order 기본값은 NC-PC, Sample Dispensing Options 기본값은 96-DWP임.
 6. 바꾼 값은 [Save]를 눌러 Confirm_010을 거쳐 저장함.
 7. PCR Protocol Setting은 Anyplex II STI, HPV 제품에 쓸 PCR Protocol을 Cyclic-CMTA(High-Purity Magnetic Bead Extraction)와 End Point-CMTA(Target-Specific Magnetic Bead Extraction) 중에서 고르며, 기본값은 Cyclic-CMTA임.
-8. General Setting의 Allow Protocol Changes Before Test(기본 On)는 Run 준비 단계에 Check Test Protocol 단계를 둘지 정함. On이면 검사 전에 Protocol을 바꿀 수 있는 단계를 보여 주고, Off이면 Protocol Setting에서 Apply한 Protocol을 그대로 쓰고 그 단계(Run Preparation Step 4)를 건너뜀.
+8. Policy Setting의 Allow Protocol Changes Before Test(기본 On)는 Run 준비 단계에 Check Test Protocol 단계를 둘지 정함. On이면 검사 전에 Protocol을 바꿀 수 있는 단계를 보여 주고, Off이면 Protocol Setting에서 Apply한 Protocol을 그대로 쓰고 그 단계(Run Preparation Step 2)를 건너뜀.
 
 ## 예외
 
@@ -47,3 +47,4 @@ replaced_by:
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 (이전 ID: 팀원 POL-TST-04) | |
 | | 2026-11-02 | PCR Protocol Setting, Allow Protocol Changes Before Test 규칙 추가 (규칙 7·8) | |
+| | 2026-12-02 | 규칙 8: General Setting → Policy Setting, Check Test Protocol 단계 위치 Run Preparation Step 4 → Step 2 | DS-0024 (작업 기록 20261130-정다예-run) |

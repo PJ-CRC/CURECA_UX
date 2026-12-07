@@ -1,0 +1,28 @@
+{
+  "id": "brexui-macbookpro-2-local_J005",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-02T13:21:32+09:00",
+  "from": "2026-12-02T13:21:17+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 2-2. 헤더 표와 확인 행 (J005)",
+  "models": {
+    "claude-opus-5-5": 1
+  },
+  "calls": 1,
+  "input": 2,
+  "cacheWrite": 558,
+  "cacheRead": 120784,
+  "output": 898,
+  "total": 122242,
+  "usd": 0.0466
+}

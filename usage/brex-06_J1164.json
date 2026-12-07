@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1164",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:21:51+09:00",
+  "from": "2026-12-04T10:21:40+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: ../ia/ia-screens.csv (J1164)",
+  "models": {
+    "claude-opus-5-5": 2
+  },
+  "calls": 2,
+  "input": 4,
+  "cacheWrite": 11849,
+  "cacheRead": 114999,
+  "output": 954,
+  "total": 127806,
+  "usd": 0.1369,
+  "workMin": 0.1
+}

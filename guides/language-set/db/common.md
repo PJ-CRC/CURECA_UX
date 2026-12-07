@@ -26,6 +26,8 @@
 | LID-COM-TRM-016 | 사용 | 법인 검토 완료 | Common | T/L | noun | 미번역 | Door (Upper) | - | - | - | - | - | - | 유닛 |  |
 | LID-COM-TRM-017 | 사용 | 법인 검토 완료 | Common | T/L | noun | 미번역 | Door (Lower) | - | - | - | - | - | - | 유닛 |  |
 | LID-COM-TRM-018 | 사용 | AI 번역 | Common | T/L | noun | 미번역 | Door (Rear) | - | - | - | - | - | - | 유닛 |  |
+| LID-COM-TRM-229 | 사용 | AI 번역 | Common | L | noun | 미번역 | Door (Left) | - | - | - | - | - | - | 유닛 |  |
+| LID-COM-TRM-230 | 사용 | AI 번역 | Common | L | noun | 미번역 | Door (Right) | - | - | - | - | - | - | 유닛 |  |
 | LID-COM-TRM-019 | 사용 | 법인 검토 완료 | Common | T/L | noun | 미번역 | Inbound Trolley | - | - | - | - | - | - | 유닛 |  |
 | LID-COM-TRM-020 | 사용 | 법인 검토 완료 | Common | T/L | noun | 미번역 | Outbound Trolley | - | - | - | - | - | - | 유닛 |  |
 | LID-COM-TRM-021 | 사용 | 법인 검토 완료 | Common | T/L | noun | 미번역 | Trolley | - | - | - | - | - | - | 유닛 |  |

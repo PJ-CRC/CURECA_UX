@@ -1,0 +1,28 @@
+{
+  "id": "brex-06_J395",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T10:03:45+09:00",
+  "from": "2026-12-01T10:03:01+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "논의 대상: DS-0002 (J395)",
+  "models": {
+    "claude-opus-5-5": 9
+  },
+  "calls": 9,
+  "input": 18,
+  "cacheWrite": 47401,
+  "cacheRead": 475423,
+  "output": 4170,
+  "total": 527012,
+  "usd": 0.5578
+}

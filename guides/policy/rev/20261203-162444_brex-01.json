@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-162444_brex-01",
+  "by": "Claude",
+  "at": "2026-12-03T16:24:44+09:00",
+  "note": "Plate Sealing: Cold Storage 28칸 중 PCR 시약 24칸 · MM Tube Socket 4칸 고정을 적음",
+  "base": "modules/plate-sealing.md",
+  "pc": "BREX_01",
+  "req": "Plate Sealing: Cold Storage 28칸 중 PCR 시약 24칸, 나머지 4칸은 MM Tube용(Socket에 14개씩) — 2026-12-03 사용자(서보경) 확인, 대화 요청",
+  "jobId": "",
+  "file": "modules/plate-sealing.md",
+  "orig": true
+}

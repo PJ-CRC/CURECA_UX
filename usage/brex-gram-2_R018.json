@@ -1,0 +1,29 @@
+{
+  "id": "brex-gram-2_R018",
+  "kind": "request",
+  "reqId": "R018",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-03T09:22:11+09:00",
+  "from": "2026-12-01T09:49:42+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Protocol Setting_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-538613\n\n위 피그마 링크 참고하여 단계별로 진행해줘.",
+  "models": {
+    "claude-opus-5-5": 1073,
+    "<synthetic>": 11
+  },
+  "calls": 1084,
+  "input": 2107,
+  "cacheWrite": 6160616,
+  "cacheRead": 162959507,
+  "output": 1053318,
+  "total": 170175548,
+  "usd": 91.0967
+}

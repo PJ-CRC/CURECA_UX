@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1128",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T09:42:24+09:00",
+  "from": "2026-12-04T09:41:59+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: Sealer Film (DXI-07) (J1128)",
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 5,
+  "cacheWrite": 6726,
+  "cacheRead": 331205,
+  "output": 2202,
+  "total": 340138,
+  "usd": 0.1641,
+  "workMin": 0.3
+}

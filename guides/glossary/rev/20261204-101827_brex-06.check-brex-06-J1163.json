@@ -1,0 +1,21 @@
+{
+  "jobId": "J1163",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-04T10:22:59+09:00",
+  "status": "반영 안 함",
+  "note": "최고관리자가 반영하지 않기로 함",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:215995",
+      "frame": "LI-TSS-DXI-07",
+      "change": "Plate Sealing (1) 인덱스 핫스팟이 늘 MS_Confirm_018을 띄웁니다. 필름 개수 입력값이 있고 Apply하지 않았을 때만 MS_Confirm_018을 띄우고, 입력값이 없으면 확인 없이 고른 인덱스로 바뀌게 고칩니다(같은 핫스팟이 있는 340:216089 · 340:216192 화면도 함께)."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261203-205930",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T20:59:30+09:00",
+  "from": "2026-12-03T19:27:18+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "내가 새로쓴 MD로 테스트를 해봤는데 기존보다 놓치는게 더 많았어 아무래도 원본이랑 비교해서 제거하는 과정 중에 빠진 내용들을 채워넣어야 할 것…",
+  "turns": 12,
+  "models": {
+    "claude-opus-5-5": 134
+  },
+  "calls": 134,
+  "input": 296,
+  "cacheWrite": 560391,
+  "cacheRead": 29168984,
+  "output": 104069,
+  "total": 29833740,
+  "usd": 12.3995
+}

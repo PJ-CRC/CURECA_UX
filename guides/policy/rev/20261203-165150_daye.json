@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-165150_daye",
+  "by": "Claude",
+  "at": "2026-12-03T16:51:50+09:00",
+  "note": "POL-MAT-005: 규칙 6의 MS_Alert_014 문구를 카탈로그 그대로",
+  "base": "POL-MAT-005.md",
+  "pc": "DAYE",
+  "req": "mat/POL-MAT-005.md: 채팅 요청 — 2026-12-03 Figma MS Alert · Confirm 섹션으로 다시 정리한 MS 카탈로그(alert/alert-catalog-ms.csv)에 맞춰 정책서 고침",
+  "jobId": "",
+  "file": "mat/POL-MAT-005.md",
+  "orig": true
+}

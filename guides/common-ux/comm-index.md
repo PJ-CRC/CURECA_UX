@@ -5,11 +5,11 @@
 요소를 찾을 때 Figma를 뒤지기 전에 이 문서에서 먼저 찾습니다. 예시 그림과, 5절에 옮기지 않은 번호 · 영역 · 동작 표는 Figma 프레임에 있습니다.
 
 - **하는 일:** Figma 프레임 머리의 설명을 글자 그대로 옮겼습니다.
-- **예전 ID:** 기존 작업방 [APP,Web_Common UX](https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/?node-id=1-65) 페이지(`1:65`)의 같은 요소 프레임 이름입니다. 이름 · 하는 일로 짝을 맞췄습니다. 기존 작업방에 같은 요소가 없으면 `-`. 케이스 3에서 기존 디스크립션의 `공통 UX 참고` 번호를 새 번호로 바꿀 때 씁니다(`flow/3-design-case3.md` 3-3).
+- **예전 ID:** 기존 작업방 [APP,Web_Common UX](https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/?node-id=1-65) 페이지(`1:65`)의 같은 요소 프레임 이름입니다. 이름 · 하는 일로 짝을 맞췄습니다. 기존 작업방에 같은 요소가 없으면 `-`. 케이스 3에서 기존 디스크립션의 `공통 UX 참고` 번호를 새 번호로 바꿀 때 씁니다(`flow/3-design-case3.md` 결정표 3-2).
 - **쓰인 컴포넌트:** 그 프레임 Body에 가장 바깥 인스턴스로 놓인 컴포넌트(세트) 이름입니다. 예시 화면을 보이려고 놓은 것(예: COMM-5-o의 GNB · LNB)도 섞여 있습니다. 키는 아래 "컴포넌트 키" 표에 있습니다.
 - **이 MD에만 두는 것:** 예전 ID, 쓰인 컴포넌트, 컴포넌트 키, "컴포넌트 고르는 법", Type마다 "컴포넌트" · "속성 쓰는 법" · "가르는 법" 줄.
 - 1 ~ 4(Overview · Navigation · Layout · Writing)의 본문은 아직 옮기지 않았습니다.
-- 같은 페이지의 SB-Components (기획 공통) 프레임(패널 · 번호 표시 · 업데이트 메모 · 사용자 확인 라벨 · 목록 · 시스템 구분 · 기획 진행 표시)은 화면 요소가 아니라 이 문서에 두지 않습니다. `flow/3-design.md` 공통 3-2 "기획 공통 컴포넌트"를 봅니다.
+- 같은 페이지의 SB-Components (기획 공통) 프레임(패널 · 번호 표시 · 업데이트 메모 · 사용자 확인 라벨 · 목록 · 시스템 구분 · 기획 진행 표시)은 화면 요소가 아니라 이 문서에 두지 않습니다. `flow/3-design.md` 4-4의 4 "기획 공통 컴포넌트"를 봅니다.
 
 ## 1 ~ 4. Overview · Navigation · Layout · Writing
 
@@ -20,7 +20,7 @@
 | COMM-2-b | Profile Icon | 사용자 권한별 프로필 아이콘을 정의합니다. | COMM-5-p | Icon/Profile, LNB/Profile | [836:1542](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=836-1542) |
 | COMM-3-a(1/2) | Base Frame Area(1/2) | L-IOS·T-IOS 화면의 기본 프레임(GNB·LNB·Contents 영역)과 사용자 유형에 따른 프로그램 종료 버튼을 정의합니다. | COMM-3-a(1/2) | Navigation/GNB, Navigation/LNB, Interface/Close | [858:1600](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=858-1600) |
 | COMM-3-a(2/2) | Base Frame Area(2/2) | L-IOS 모드(Main·Console·TSS)별 LNB 노출 메뉴와 메뉴 단위 기능 동작 여부를 정의합니다. | COMM-3-a(2/2) | Navigation/LNB | [877:2623](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=877-2623) |
-| COMM-4-a(1/4) | Data Notation Rules(1/4) | 날짜·시간, 검사 항목·검체 유형, 소모품·시약, Module명을 화면에 표기하는 형태와 노출 순서를 정의합니다. | COMM-4-a | (모으지 않음) | [918:2771](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=918-2771) |
+| COMM-4-a(1/4) | Data Notation Rules(1/4) | 화면에 표기하는 글자의 대소문자 · 마침표 공통 규칙과, 날짜·시간, 검사 항목·검체 유형, 소모품·시약, Module명의 표기 형태와 노출 순서를 정의합니다. | COMM-4-a | (모으지 않음) | [918:2771](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=918-2771) |
 | COMM-4-a(2/4) | Data Notation Rules(2/4) | CURECA 장비 전체의 구동 상태값과 구동 컨트롤러, 장비 통합 상태 처리 조건, 도어 잠금 해제 조건을 정의합니다. | COMM-4-a | (모으지 않음) | [918:3839](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=918-3839) |
 | COMM-4-a(3/4) | Data Notation Rules(3/4) | 장비 모듈과 모듈 하위 Unit(Device·Storage·Waste Bin)의 상태값과 Module별 Unit 구성 정보를 정의합니다. | COMM-4-a | (모으지 않음) | [907:2691](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=907-2691) |
 | COMM-4-a(4/4) | Data Notation Rules(4/4) | 검체·Plate·검사 배치의 검사 진행 상태와 재고·시약 만료 상태, 이벤트 정보를 정의합니다. | COMM-4-a | (모으지 않음) | [908:2885](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=908-2885) |
@@ -50,7 +50,7 @@
 | COMM-5-m(1/4) | Popup(1/4) | 별도의 화면을 띄워 중요한 정보를 전달하거나 작업을 완료하도록 돕는데 사용합니다. | COMM-5-j(1/4) | Interface/Close, Square | [1276:7531](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1276-7531) |
 | COMM-5-m(2/4) | Popup(2/4) | 페이지 내 Import 또는 Export 기능 선택 시 노출되는 팝업입니다. (Basic Popup Case 3 형태) | COMM-5-j(4/4) | Interface/Close | [1282:7666](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1282-7666) |
 | COMM-5-m(3/4) | Popup(3/4) | 여러 개가 발생할 경우 누적되어 한 영역에서 하나씩 확인하는 팝업입니다. (Basic Popup Case 2 형태) | - | Square, Arrow/Chevron_Right | [1458:9299](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1458-9299) |
-| COMM-5-m(4/4) | Popup(4/4) | 사용자에게 정보를 일방적으로 전달하거나(Alert), 동의·확인을 구할 때(Confirm) 사용합니다. | COMM-5-j(3/4) | Popup/Alert, Icon/Popup Status | [1277:8114](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1277-8114) |
+| COMM-5-m(4/4) | Popup(4/4) | 사용자에게 정보를 일방적으로 전달하거나(Alert), 동의·확인을 구하거나(Confirm), 시스템이 처리하는 동안 진행 중임을 알릴 때(Progress) 사용합니다. | COMM-5-j(3/4) | Popup/Alert, Icon/Popup Status | [1277:8114](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1277-8114) |
 | COMM-5-n | Progress Bar | 복잡하거나 긴 일련의 과정을 수행할 때, 진행 상태와 단계를 시각화하기 위해 사용합니다. | COMM-5-b | Progress Step/Horizontal, Progress Step/Horizontal Item, Progress Step/Vertical Item | [1291:9820](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1291-9820) |
 | COMM-5-o | Scroll Bar | 제한된 영역을 초과하는 콘텐츠를 제공할 경우 스크롤을 이용해 영역 내에서 화면을 이동할 수 있습니다. | COMM-5-k | (예시 화면) Card/List, Square, Navigation/GNB, Navigation/LNB | [654:808](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=654-808) |
 | COMM-5-p | Search Bar | 제공하는 정보를 And 조건으로 설정하여 빠르게 찾을 수 있도록 제공하는 기능입니다. | COMM-5-s | Text Input, Dropdown, Checkbox, Square | [1297:8068](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=1297-8068) |
@@ -118,7 +118,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - 작업 결과를 화면 하단에 잠깐(2초) 알림 → Toast (5-u)
 - OK를 누를 때까지 다음 동작을 막고 알림 → Alert (5-m(4/4))
 - 동의 · 확인을 받음(OK · Cancel) → Confirm (5-m(4/4))
-- 결과에 따라: 성공은 Toast, 오류는 Alert · Confirm (5-w API Validation). 기존 화면의 Alert을 Toast로 바꾸는 것은 바꾸지 않고 질문 대기로 둠(`flow/3-design.md` 공통 1의 8)
+- 시스템이 처리하는 동안(초기화 · 중단 등) 모든 메뉴 진입 · 동작을 막고 진행 중임을 알림 → Progress Popup (5-m(4/4))
+- 결과에 따라: 성공은 Toast, 오류는 Alert · Confirm (5-w API Validation). 기존 화면의 Alert을 Toast로 바꾸는 것은 바꾸지 않고 질문 대기로 둠(`flow/3-design.md` 결정표 3-2)
 - 별도 화면을 띄워 정보를 보여 주거나 작업하게 함 → Basic Popup Case 1 · 2 · 3 (5-m(1/4))
 - 파일을 불러오거나 저장할 위치를 고름(L-IOS) → Import/Export Popup (5-m(2/4))
 - 여러 개가 쌓여 하나씩 확인함 → Event Stacked Popup (5-m(3/4))
@@ -177,6 +178,13 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Square (Group/Button · Chip), 속성 Style(Filled / Gray / Outlined) · Size(XL / L / M / S)
 - **가르는 법** (MD에만)
   - Filled는 한 버튼 묶음에 하나(주요 작업)만 씀. 취소 · 닫기 · 이동은 Outlined, 조회 조건 초기화(Reset)는 Gray
+  - Size는 버튼이 놓인 곳으로 고름. 위에서부터 처음 맞는 줄을 따름
+    - 검색 영역(COMM-5-p)의 [Search] · [Reset]: M
+    - Popup 하단 버튼 줄: L
+    - 화면 하단 버튼 줄(단계 이동 · 실행): L
+    - 영역 · 카드 · 목록 머리의 작은 작업(View All · More · Export 등): S
+    - 표 칸(Table/Cell) 안 버튼: S
+    - 어디에도 들지 않으면 가장 가까운 줄로 그리고 질문 대기
 
 #### Type 2 Text Button
 
@@ -189,8 +197,10 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **컴포넌트** (MD에만)
   - Basic · Underline (Group/Button · Chip): Basic은 Basic, Underline은 Underline 컴포넌트. 속성 Size(XXL ~ XS)
 - **가르는 법** (MD에만)
+  - Size는 놓인 곳으로 고름: 표의 줄 안(Table/Cell 옆 · 안) 버튼은 S, 그 밖은 M
   - 누르면 다른 곳(화면 · 팝업 · 문서)으로 가면 Underline, 그 자리에서 작업이 실행되면 Basic
   - Square Button ↔ Text Button: 버튼이 하나뿐이면 Square Button Filled(예: 혼자 놓인 Refresh)
+  - Basic은 아이콘을 켜서 씀(끄면 일반 글자와 구분되지 않음). 어떤 아이콘인지는 `flow/3-design.md` 결정표 3-1 "아이콘 자리"를 따름
 
 #### Type 3 Floating Button - Top Button
 
@@ -265,23 +275,26 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **조건**
   - 줄 수 1~10, 열 최대 4개 (첫 열 넓게)
   - 필요 시 제목 아래 Tag, 줄 오른쪽 Status 아이콘 사용
+  - 필요 시 줄을 구분선으로 묶음 지어 나누고, 묶음마다 열 제목 줄을 둠 (2026-12-01 더함)
   - Button은 연관 정보를 팝업이나 다른 화면으로 이어 볼 때만 노출 (없으면 제목만)
 - **예시**
   - Run Preparation(Tips 상세 등)
 - **컴포넌트** (MD에만)
   - Card/Table (Group/List · Card · Accordion · Table · Tab), 속성은 아래 "속성 쓰는 법"
-  - Status 레이어의 아이콘: Icon/Inventory Status, 속성 Status(Sufficient / Low / Insufficient)
+  - Status 레이어의 아이콘: Icon/Inventory Status, 속성 Status(Sufficient / Low / Insufficient / Full / Almost Full / Available)
+  - 구분선 레이어: Body 안 Row n(2 ~ 10) 바로 앞의 Divider n · Header Row n, 속성 Divider n(BOOLEAN, 기본 끔)으로 함께 켬
 - **속성 쓰는 법** (MD에만)
   - Title: 카드 제목. 끌 수 없음(늘 보임). 제목 띠 없이 첫 열 제목 자리에 카드 제목을 두는 카드는 Type 3 Header Table Card
   - Item: 줄 수 (조건 "줄 수 1~10")
   - Button: 연관 정보를 팝업이나 다른 화면으로 이어 볼 때 켜고, 아니면 끔
-  - Columns: 열 수 (조건 "열 최대 4개")
+  - Columns: 열 수 (조건 "열 최대 4개"). 묶음마다 열이 다르면 열이 가장 많은 묶음에 맞추고, 그 열이 없는 묶음은 열 제목 · 값 칸을 비움
+  - 구분선: 한 카드의 줄이 묶음으로 나뉘어야 하면(예: 같은 Consumable이 서로 다른 유형의 Storage에 적재됨) 둘째 묶음부터 그 묶음 첫 줄이 Row n이면 속성 Divider n을 켜고(Row n 앞에 구분선과 Header Row n이 생김), Header Row n에 그 묶음의 열 제목을 씀. Item은 모든 묶음의 줄을 합한 수(조건 "줄 수 1~10")
   - Tag: 제목 아래에 태그를 보여 줘야 하면 켜고, 아니면 끔. 컴포넌트 안 Header > Title Group > Tag(Square Text Badge)로, 따로 컴포넌트를 찾지 않음
   - Status: 줄마다 상태 아이콘을 보여 줘야 하면 켜고, 아니면 끔. 컴포넌트 안 각 줄의 Status(Icon/Inventory Status)로, 속성 하나로 모든 줄을 함께 켜고 끔
 - **가르는 법** (MD에만)
   - List Card ↔ Table Card: 항목명이 줄마다 왼쪽에 있으면 List Card, 열 제목이 맨 위 한 줄에 있으면 Table Card. 줄 수로 가르지 않음
   - Table Card ↔ Basic Table: 한 대상에 속한 세부 항목이면 Table Card, 화면의 조회 결과면 Basic Table. 놓인 자리 · 줄 수로 가르지 않음
-  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼 · Tag가 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card
+  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼이 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card. Tag는 둘 다 있으니 Tag로 가르지 않음 (2026-12-01)
 
 #### Type 3 Header Table Card
 
@@ -289,20 +302,22 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 제목 띠 없이 첫 열 제목 자리에 카드 제목을 두고, 한 대상에 속한 세부 항목을 줄마다 비교하는 정보 카드
 - **조건**
   - 줄 수 1~10, 열 최대 4개 (첫 열 넓게)
-  - 필요 시 줄 오른쪽 Status 아이콘 사용
-  - Button · Tag 없음 (연관 정보를 이어 보거나 Tag가 필요하면 Table Card)
+  - 필요 시 제목 아래 Tag, 줄 오른쪽 Status 아이콘 사용
+  - Button 없음 (연관 정보를 이어 보려면 Table Card)
 - **예시**
   - Inventory Consumables(소모품 카드)
 - **컴포넌트** (MD에만)
   - Card/Header Table (Group/List · Card · Accordion · Table · Tab), 속성은 아래 "속성 쓰는 법"
-  - Status 레이어의 아이콘: Icon/Inventory Status, 속성 Status(Sufficient / Low / Insufficient)
+  - Status 레이어의 아이콘: Icon/Inventory Status, 속성 Status(Sufficient / Low / Insufficient / Full / Almost Full / Available)
 - **속성 쓰는 법** (MD에만)
   - Title: 첫 열 제목 자리의 카드 제목. 끌 수 없음(늘 보임). 단일 품목 카드는 품목 이름(예: Sealing Film)
   - Item: 줄 수 (조건 "줄 수 1~10")
   - Columns: 열 수 (조건 "열 최대 4개"). Status 열은 세지 않음
+  - Tag: 제목 아래에 태그를 보여 줘야 하면 켜고, 아니면 끔. 첫 열 제목 자리의 Title Group > Tag(Square Text Badge)로, 따로 컴포넌트를 찾지 않음 (2026-12-01 더함)
   - Status: 줄마다 상태 아이콘을 보여 줘야 하면 켜고, 아니면 끔. 켜면 맨 위 줄에 "Status" 칸이 함께 생김
+  - State: 고르면 옆 · 아래 상세가 바뀌는 카드에서 지금 고른 카드는 Selected, 나머지는 Default
 - **가르는 법** (MD에만)
-  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼 · Tag가 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card
+  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼이 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card. Tag는 둘 다 있으니 Tag로 가르지 않음 (2026-12-01)
 
 ### COMM-5-f Chips
 
@@ -316,6 +331,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **컴포넌트** (MD에만)
   - Chip/Filter (Group/Button · Chip), 속성 Size(L / S) · Show Icon
 - **가르는 법** (MD에만)
+  - 크기는 S를 씀
   - "컴포넌트 고르는 법" 1. 값을 고름을 봄
   - Filter Chip ↔ Anchor Chip: 고른 칩의 콘텐츠만 걸러 보여 주면 Filter Chip, 목록 안의 카드 위치로 이동하면 Anchor Chip
 
@@ -329,6 +345,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **컴포넌트** (MD에만)
   - Chip/Anchor (Group/Button · Chip), 속성 Size(L / S)
 - **가르는 법** (MD에만)
+  - 크기는 S를 씀
   - Filter Chip ↔ Anchor Chip: 고른 칩의 콘텐츠만 걸러 보여 주면 Filter Chip, 목록 안의 카드 위치로 이동하면 Anchor Chip
 
 ### COMM-5-g Data Table
@@ -355,10 +372,14 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 
 - **컴포넌트** (MD에만)
   - Table/Header Cell · Table/Cell (Group/List · Card · Accordion · Table · Tab)
+  - 높이: Table/Header Cell 36, Table/Cell 48 (L-IOS 노출 개수 10개가 1920×1080 안에 들어가게, 2026-12-02 54 → 48)
   - 노출 개수는 Basic Dropdown, 페이지는 Number Pagination, 말줄임은 Ellipsis Tooltip을 씀
   - 노출 개수 드롭다운(T-IOS)은 Items 바로 오른쪽, 같은 줄에 둠(Figma COMM-5-g 예시)
+- **속성 쓰는 법** (MD에만, 2026-12-01 더함)
+  - 표 전체가 아니라 칸마다 고름: 머리 줄 칸은 `Table/Header Cell`(Label, 정렬되는 칸은 Sort 켬), 글자만 있는 칸은 `Table/Cell`(선택된 줄은 State=Selected). 머리 칸과 그 열의 칸은 같은 Align으로 둠. 글자만이 아닌 칸(선택 컨트롤 · 뱃지 · 아이콘 · 상태 점 등)만 `flow/3-design.md` 결정표 3-1 "Common UX에 컴포넌트가 없을 때"대로 그림(케이스 3은 `flow/3-design-case3.md` 결정표 3-1)
 - **가르는 법** (MD에만)
   - Table Card ↔ Basic Table: 한 대상에 속한 세부 항목이면 Table Card, 화면의 조회 결과면 Basic Table. 놓인 자리 · 줄 수로 가르지 않음
+  - Align: 레이아웃 구조 가이드(`docs/layout_structures/Layout_Structure.html`) 「테이블 텍스트 정렬」을 따름
 
 #### No Data (Type 1 아래 케이스)
 
@@ -378,11 +399,12 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **조건**
   - 목록은 5개 높이까지 노출, 넘칠 경우 스크롤
   - 선택한 값이 필드보다 길 경우 말줄임(…) 표시
-  - 라벨은 필드 왼쪽(Default), 필요 시 필드 위
+  - 라벨은 필드 왼쪽(Default), 필요 시 SB마다 필드 위
 - **컴포넌트** (MD에만)
   - Dropdown (Group/Input · Selection), 속성 Type=Basic · Size(L / M) · Label Position(Top / Left)
 - **가르는 법** (MD에만)
   - "컴포넌트 고르는 법" 1. 값을 고름을 봄
+  - 크기 · 라벨 위치는 Box Input(COMM-5-t)의 가르는 법과 같음
 
 #### Type 2 Multi-Select Dropdown (5-h(1/2))
 
@@ -466,7 +488,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **정의**
   - 상태를 점으로 표시
 - **가르는 법** (MD에만)
-  - 아래 컴포넌트는 장비 상태 점에만 씀(Status 값이 장비 상태). STAT처럼 장비 상태가 아닌 점은 Common UX에 컴포넌트가 없는 요소로 보고 기존 화면의 점을 색 그대로 따옴(케이스 3은 `flow/3-design-case3.md` 공통 3-3 표 ②). 장비 상태 값 하나를 골라 대신 쓰지 않음
+  - 아래 컴포넌트는 장비 상태 점에만 씀(Status 값이 장비 상태). STAT처럼 장비 상태가 아닌 점은 Common UX에 컴포넌트가 없는 요소로 보고 기존 화면의 점을 색 그대로 따옴(케이스 3은 `flow/3-design-case3.md` 결정표 3-1 ②). 장비 상태 값 하나를 골라 대신 쓰지 않음
 - **컴포넌트** (MD에만)
   - Frame/Instrument_Status Circle Icon (Group/Imported), 속성 Status(Idle / Preparing / Running / Pause / Completing / Error / Initializing / Stopping / Testing / Disconnected / Connected)
 
@@ -483,6 +505,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 로딩 중 해당 영역 값은 '-' 표시, 관련 버튼 비활성
 - **컴포넌트** (MD에만)
   - Basic (Loading) (Group/Imported), 속성 Type(Circular Indicator / Linear Indicator / Pull to Refresh)
+- **가르는 법** (MD에만)
+  - Spinner ↔ Progress Popup(5-m Type 4): 화면 데이터를 불러오는 동안 그 영역 · 버튼만 기다리게 하면 Spinner, 시스템이 처리하는 동안(초기화 · 중단 등) 모든 메뉴 진입 · 동작을 막으면 Progress Popup
 
 #### Type 2 Skeleton
 
@@ -526,7 +550,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 목록이 팝업 높이를 넘을 경우 스크롤 노출
   - 버튼이 3개 이상일 경우 닫기는 X 버튼으로
 - **컴포넌트** (MD에만)
-  - 팝업 틀: PC 컴포넌트 없음, 프레임으로 직접 그림(`flow/3-design.md` 공통 3-9 Popup)
+  - 팝업 틀: PC 컴포넌트 없음, 프레임으로 직접 그림(`flow/3-design.md` 4-4의 6 "Popup")
   - 닫기 X: Interface/Close
   - 하단 버튼: Square(Square Button을 씀)
   - 케이스 1 단순 정보 전달: 우측 상단 X + 하단 닫기 1개(Filled)
@@ -586,6 +610,17 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 결과 안내가 필요할 경우 OK 선택 후 Alert 노출
 - **컴포넌트** (MD에만)
   - Popup/Alert (Group/Overlay · Popup), 속성 Type=Confirm · Status
+
+#### Type 4 Progress (5-m(4/4))
+
+- **정의**
+  - 시스템이 처리하는 동안(예: 초기화 · 중단) 모든 메뉴 진입과 동작을 막고 진행 중임을 알리는 팝업. 버튼 없음
+- **조건**
+  - 화면 전체(GNB · LNB 포함)를 BG Dim 처리, 화면 가운데 배치
+  - Title · Contents는 진행 중인 일(예: Initialization in Progress / Please wait while the system is being initialized.)
+  - 처리가 끝나면 자동으로 닫히고, 결과는 Alert(Done · Error)로 알림
+- **컴포넌트** (MD에만)
+  - Popup/Alert (Group/Overlay · Popup), 속성 Type=Progress · Status=Progress
 
 ### COMM-5-n Progress Bar
 
@@ -683,9 +718,11 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **형태**
   - Basic·Basic+Label 두 가지 형태 제공
 - **조건**
-  - 상태 이름 표시가 필요할 경우 토글 안에 상태 글자 표시(Basic+Label)
+  - 데이터의 상태값(예 Event Status Open / Closed)을 바꾸는 토글은 토글 안에 지금 상태값 표시(Basic+Label), 설정처럼 기능을 켜고 끄는 토글(예 System Setting의 허용 여부)은 Basic
 - **컴포넌트** (MD에만)
   - Toggle Switch (Group/Input · Selection), 속성 Style(Basic / Basic+Label) · Size(S / M / L)
+- **가르는 법** (MD에만)
+  - 크기는 M을 씀
 
 ### COMM-5-r Sorting
 
@@ -706,6 +743,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **가르는 법** (MD에만, 네 Type 함께)
   - 같은 화면 안에서 서로 다른 콘텐츠 영역으로 바꾸면 Underline Tab(가로)이나 Outline Tab(세로로 나열, 탭 오른쪽에 항목 건수 · 화살표). 같은 데이터의 보기 방식을 바꾸면 Container Tab(Type 1 조건)
   - Outline Container Tab ↔ Filled Container Tab: 쓰는 때는 같고 모양만 다름(테두리 칸 / 회색 바탕)
+  - 크기는 M을 씀
 
 #### Type 1 Underline Tab
 
@@ -755,12 +793,12 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **정의**
   - 텍스트를 입력하는 박스형 입력 필드
 - **조건**
-  - 필드 크기는 입력할 데이터 길이에 맞게 (너무 길거나 짧지 않게)
+  - 필드 크기는 입력할 데이터 길이에 맞게 (너무 길거나 짧지 않게). 배치(영역 · 열 너비)가 정해진 화면은 그 배치에 맞춤
   - 필요 시 글자 수 제한 표기(byte)와 함께 사용, Max 값은 SB 정의
   - 오류 메시지는 SB 정의
   - 검증이 필요한 필드는 검증 완료 후 다시 선택 시 입력값 초기화 가능(화면별 SB 정의)
   - 크기 L 48 · M 38
-  - 라벨은 필드 왼쪽(Default), 필요 시 필드 위
+  - 라벨은 필드 왼쪽(Default), 필요 시 SB마다 필드 위
 - **번호 · 영역 · 동작**
 
   | 번호 | 영역 | 동작 |
@@ -770,6 +808,9 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 
 - **컴포넌트** (MD에만)
   - Text Input (Group/Input · Selection), 속성 Password=Off · Size(L / M) · Label Position(Top / Left)
+- **가르는 법** (MD에만)
+  - 크기는 M을 씀
+  - 라벨을 필드 위에 두는 것은 Popup 안에서 입력란을 위아래로 쌓은 폼만. 검색 영역의 조회 조건은 Popup 안이어도 왼쪽
 
 #### Password Input (Box Input · Case)
 
@@ -788,7 +829,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   | 3 | 지우기 버튼 | 선택 시 입력값 삭제 |
 
 - **컴포넌트** (MD에만)
-  - Text Input (Group/Input · Selection), 속성 Password=On. 보기 버튼은 Interface/Eye_Outlined · Interface/Eye_Slash_Outlined
+  - Text Input (Group/Input · Selection), 속성 Password=On · Size(L / M). 보기 버튼은 Interface/Eye_Outlined · Interface/Eye_Slash_Outlined
 
 #### Type 2 Inline Input
 
@@ -820,6 +861,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Main + Sub Text 2줄: 조치 가이드·부연 설명이 필요할 때
 - **컴포넌트** (MD에만)
   - Toast (Group/Overlay · Popup), 속성 Type(Single / Double) · Icon
+- **가르는 법** (MD에만)
+  - Type은 그 문구의 Toast 카탈로그 줄로: 부제(Sub title)가 비어 있으면 Single, 있으면 Double. 확인할 점에 화면별 부제 노출이 적혀 있으면 그 화면에서 보이는 줄 수대로
 
 ### COMM-5-v Tool Tip
 
@@ -897,50 +940,62 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 
 ## Figma에 맞출 것
 
-MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 다 마친 뒤 한 번에 맞추고, 맞춘 줄은 지웁니다.
+MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 다 마친 뒤 한 번에 맞추고, 맞춘 줄은 지웁니다. MD의 작업 규칙(작업자가 따르는 법 · 아직 정하지 않은 것 메모)은 Figma에 옮기지 않습니다. Figma에는 화면이 어떻게 보여야 하는지의 정의만 맞춥니다.
 
 | COMM | Type | 라벨 | MD 글자 (Figma를 이것으로) | 고친 날 |
 | --- | --- | --- | --- | --- |
 
 ## 컴포넌트 키
 
-위 표의 "쓰인 컴포넌트"를 인스턴스로 넣을 때 쓰는 키입니다(세트가 있으면 세트 키). 이름이 같은 다른 세트는 괄호로 갈랐습니다.
+Common UX 페이지 P-Components 프레임에 있는 원본 컴포넌트(세트가 있으면 세트)의 키입니다. 위 표의 "쓰인 컴포넌트"뿐 아니라 다른 컴포넌트 안에 들어가는 부품도 모두 둡니다(2026-12-01). 아이콘(Group/Icon)은 두지 않고 레이어 이름으로 찾으므로, 아이콘을 더할 때는 이름이 겹치지 않게 합니다. ⛔️ 표시(사용 중지) · Mobile · SB-Components (기획 공통)는 두지 않습니다. P-Components에 원본을 더하거나 지우면 이 표도 함께 고칩니다. 이름이 같은 다른 세트는 괄호로 갈랐습니다. 이 키로 라이브러리에서 가져오지 않고, 같은 파일의 원본에서 인스턴스를 만듭니다(`flow/3-design.md` 4-4의 2).
 
 | 컴포넌트 | 키 |
 | --- | --- |
 | Accordion | `ae4a0adea5f75f80f3b72ee3fb3f3472ee79dd0b` |
-| Arrow/Chevron_Right | `70455bc729d0c6f8345cde7fa9ef7dbd26284c63` |
+| Accordion/Content | `717c6a9c13f67c594a1922625bca715a33888d8f` |
 | Basic (Button, COMM-5-c) | `9ea0b33d4641a12fd8df62209369f5e9bc2f32c1` |
 | Basic (Loading, COMM-5-k) | `6a4a108e6d44aa9a8fdac06080d6001a65d39bf2` |
+| Basic List | `5a70fb5004d46a4671e4ab683493eead3c0dafe7` |
 | Breadcrumb | `8a5772d424d32f24412ca67e0b1dcd710acbeab4` |
 | Breadcrumb/Item | `36d1273b8245a35ad24336792b00ea741bb7276c` |
+| Calendar/Date Calendar | `10e426b2d0a8616dc6e8d57dc0497db7407f9858` |
 | Calendar/Day | `1e8b6e43fc59881d4645b77718034dc96466e4f6` |
 | Calendar/Month | `2828f215aa248c797440a0b2ebb22fd3c534236e` |
+| Calendar/Month Calendar | `aa535b32f5a69282b382bcfddb110493c616d408` |
 | Calendar/Picker | `225f94600a663717b069e2f40b855dc31e0d51a9` |
 | Calendar/Years&Month Dropdown | `f9edb852bd7dcb3fca249452dd15218bf06abb5f` |
-| Card/List | `3a694e4feb613a712ce4d8e981863c5ce0c2103a` |
-| Card/Table | `5217076acad310d9d648cd4fb7f09b941eb0813f` |
 | Card/Header Table | `29adbe2e777e88881ee23847666ac7ddd61bda94` |
+| Card/List | `3a694e4feb613a712ce4d8e981863c5ce0c2103a` |
+| Card/List Row | `316751836c73bb317b7e5e9ac320c0adbe51a50a` |
+| Card/Table | `5217076acad310d9d648cd4fb7f09b941eb0813f` |
 | Checkbox | `b11004a7813ab287566985ea21292364a80bb8bc` |
+| Checkbox List | `3b0a140c5c68e68e031c0add13212f77905009de` |
 | Chip/Anchor | `6f03918faf50300879d528dc40baadc76f473b4d` |
 | Chip/Filter | `ce6ded290f5581c5ccd806da37ac0db2e2bd1886` |
 | Circle Radio Button | `4620042e5f29952059ff5702fe7064bfe5b80326` |
 | Combine Dropdown | `3e4d1bb3fbc6e4b90cb9ec315c9661a4c416a288` |
-| Date&Time/Clock_Outlined | `e075b7ce59ab11079300f9e9f3b34e9276b939c4` |
+| Description (Group/Document) | `f20f034f92c7bf03bf1219a655a46a8644abfe0b` |
 | Divider | `e04324303b793434d9dc8bc124f71fe1bd384eb2` |
-| Dropdown (COMM-5-h · 5-g · 5-p) | `0e2100bae31a3476a11f0e03c8fbff56e4185279` |
+| Dot Badge | `b0e6383df6f62abdf9ec4dd3f6b3803c4cf6f9e7` |
 | Dropdown (Calendar, COMM-5-d) | `880c14fa05426887a5d0f00863162fd13bd1a079` |
+| Dropdown (COMM-5-h · 5-g · 5-p) | `0e2100bae31a3476a11f0e03c8fbff56e4185279` |
+| Dropdown/Item | `37285ce72af577df6aa04fca7db821c2fa0f1fc0` |
+| Dropdown/List | `cf0d35226c8e1ec16746df1817693fbd5514000a` |
 | Floating Button | `8f9c01dfae1f64d0cc3b519c07ab07dd62c1df2b` |
 | Frame/Instrument_Status Circle Icon | `72bb4b2157f9b9536f5fb92f61b3efe0b2fdcbdc` |
+| GNB/Connection | `8876db38c02cb2517a873c35080a4d64f13ffee0` |
+| GNB/Event Count | `80d7f7e90cfd180a81e91bbd93a8e29123faa056` |
+| Icon/Chevron | `695a6d71eb656da820e9484063af2e530ceb9056` |
+| Icon/Inventory Status | `1b37a99f1563fb0439e2ea18783e13f1bb55ff01` |
 | Icon/Popup Status | `dcbb5474fb2fe37942962a659632603f64480fe7` |
 | Icon/Profile | `d4ddfa3551586d3dff443bb3d31713e5a0a7bd3a` |
 | Info Box | `0eab1f2f3417e485cd1f813e4b74652629ea0187` |
-| Interface/Close | `92b892c149aef8c3b476254e4ff57f4063379438` |
-| Interface/Exclamation_Circle_Solid | `ebb738cb4e540acf8fd7a3e65f1cc5ce4cdb7e94` |
-| Interface/Eye_Outlined | `bb5a483a406cb514e8fcc81726a2bde2483aac75` |
-| Interface/Eye_Slash_Outlined | `fd0464230caad6d8305751bb24493da34d80f768` |
-| Interface/Info_Circle_Outlined | `37be85a09a9969299585be067868ad806b22144b` |
 | layout/spacing | `df36614559f71deb9914b8815f3573943173297a` |
+| LNB/2 Depth | `68b78e2da5bd9bc9454d15e34dacef4b46fd4a39` |
+| LNB/Action Button | `37c7b306833caf954dc1cb0c2afd3061fb1d77a4` |
+| LNB/Footer | `2287e46894532914111ebe2ed406e98def001e5a` |
+| LNB/Header | `2fa558e8808fe09a60ea9a3f3d9ecc2afecea83b` |
+| LNB/Menu | `67f0466e89f7664989f4919aa74fe87d1b835465` |
 | LNB/Profile | `310f4b7cafb7b9eecd3642e568cc55e910e320c7` |
 | Navigation/GNB | `831d0f846eb9bcb6112a43f70ad281ed638ef49e` |
 | Navigation/LNB | `f98964d44a8633a5a4875dc2bb43b0a9ee87f6b1` |
@@ -954,9 +1009,12 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 | Progress Step/Horizontal | `75ae79e5730e2ab252fe97a2ec472bb7417d516c` |
 | Progress Step/Horizontal Item | `c3de8f24594bd2d630dc4167f83744c32fe81df5` |
 | Progress Step/Vertical Item | `5d9bdefc09917efa2610fdacefc653e86f923306` |
+| Sort Icon | `18a469f4a7685742f9fab12083267dc3431157d8` |
 | Square | `d3dd288afeecd522d6b16cd97be5c8573a1a4b11` |
 | Square Checkbox | `ed5d500f80c5663697db56dede8b4a96e58cccc2` |
+| Square Text Badge | `805a8429607a33b8836af8faeb002fa6fd0b8499` |
 | Status Base | `6e7f9b81de8b1d3b1c568ae011285fa1db663fc3` |
+| Status Icon Base | `78f6f7c70bfa071f7007c86f6f8cc5cb76d29110` |
 | Status/Batch | `5641ad266eeb14f10c8946974de64ce0364fec77` |
 | Status/Connection | `c099c34e4ba5d638e0597b9062d76119d909667c` |
 | Status/CURECA | `8e454e74bd5a2c58ddafc7fbad541dc32732d24c` |
@@ -970,13 +1028,15 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 | Status/Plate | `2d59bf78a178c5542228c2dfe4e9dd4da6196986` |
 | Status/Sample | `1351159f43f6ab2b50dba8a5108b25ceff435460` |
 | Status/Waste Bin | `7ab18e0c770022302f05ccb662a1a70c017e6c16` |
-| Status Icon Base | `78f6f7c70bfa071f7007c86f6f8cc5cb76d29110` |
 | Tab/Filled Container | `35a3f90e5d489dabfd24443179b6644638ac3884` |
+| Tab/Filled Container Item | `76fdc87f2bf28da8603966805e1872ac3d1f224c` |
 | Tab/Outline | `4f60022888f91f0f2189c9c6dfa1f8f9944f3448` |
+| Tab/Outline Container | `3405f96853058a5ccc4f050a19f0f923fe729f86` |
 | Tab/Outline Container Item | `91c585cdc037ffed58edf082cb31335df3d348ee` |
+| Tab/Square | `2230b4051e07128dc8c7f0fbaf6a49a3e881a040` |
 | Tab/Underline | `8003460720c4408b28d928dc8b26c228ba380aa5` |
 | Table/Cell | `af373ef5755747af8d4cb243a130a0e07117f04c` |
-| Table/Header Cell | `ac29588c12f6139d862dff690e43989cd5ee7dfd` |
+| Table/Header Cell | `9f37a310edb179a435cfba2b5734e0c069db4517` |
 | Text Input | `9314d69b874280288ccc1da8ada82d4933d19fa7` |
 | Text Input/Inline | `89ba3c60a525b12030cedc6a989fbf5fd04975b3` |
 | Toast | `6ba4228e244dbf460a8b0130a2f80412041e76b7` |
@@ -985,4 +1045,5 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 | Tooltip/Event | `3068fda1081df3c6c03e976bfdfef6995d5d997a` |
 | Tooltip/Table | `1f1bc0166eb2db9b7acaadc4e8a5c57df24c9738` |
 | Underline | `12b7d013b09292294d78fd89ed1594ac2cc6eaab` |
+| 아이콘 (P-Components > Group/Icon, 983개) | 표에 두지 않음. Common UX 페이지 Group/Icon(`2009:29955`)에서 레이어 이름으로 찾음 |
 

@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261201-163151",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-01T16:31:51+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Event History_tobe(완료)",
+  "frame": "LI-EVT-01-P",
+  "nodeId": "3764:1390",
+  "type": "",
+  "text": "Event History_tobe View 모드 표현 정리",
+  "note": "L-IOS Console Mode · MS Mode에서의 「View 모드로 노출」을 「비활성화」로 정리(요청자 결정). 화면 정의서 MD와 Figma 패널 함께 고침.\n- LI-EVT-P (4) Status Toggle: Console Mode, MS Mode일 때 비활성화 (현재 Status 값 노출)\n- LI-EVT-01-P (1-2) Status Toggle: 같음\n- LI-EVT-01-P (3) Notes: Console Mode, MS Mode일 때 비활성화 (작성된 내용 노출)",
+  "shot": "shots/brex-01_20261201-163151.jpg"
+}

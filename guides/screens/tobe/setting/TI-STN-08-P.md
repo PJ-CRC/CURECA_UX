@@ -10,7 +10,7 @@ date: 2026.10.22
 author: 이상헌
 client_mode: []
 user_type: [Service]
-policies: [POL-TST-008 · DS-0012, POL-TST-010]
+policies: [POL-TST-008, POL-TST-010]
 basis: 2026-11-26 17:09 · history 402e669e
 basis_versions: rules @2026-11-26 14:30 · policy @2026-11-25 21:21 · glossary @2026-11-26 15:17 · screens @2026-11-26 16:15 · common_ux @2026-11-25 16:08
 source: tobe
@@ -190,7 +190,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | File details | 화면 3 · 케이스 Case 1-1 ~ 4-1 | LID-STN-384 |
-| File Info | 화면 3 · 케이스 Case 1-1 ~ 4-1 | |
+| File Info | 화면 3 · 케이스 Case 1-1 ~ 4-1 | LID-STN-438 |
 | File name | 화면 3 · 케이스 Case 1-1 | LID-STN-361 |
 | File type | 화면 3 · 케이스 Case 1-1 | LID-STN-363 |
 | File Version | 화면 3 · 케이스 Case 1-1 | LID-STN-385 |
@@ -208,7 +208,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
 | Test Group ID | 화면 3 · 케이스 Case 1-1 · 4-1 | LID-STN-389 |
 | Test Group Name | 케이스 Case 1-1 | LID-STN-390 |
 | Test Group Code | 화면 3 · 케이스 Case 1-1 · 4-1 | LID-STN-391 |
-| Test Target Selectable | 화면 3 · 케이스 Case 4-1 | |
+| Test Target Selectable | 화면 3 · 케이스 Case 4-1 | LID-STN-439 |
 | Test Target Names ({n}) | 화면 3 · 케이스 Case 4-1 (n = 7) | LID-STN-428 |
 | Sample Type Mapping Info ({n}) | 화면 3 · 케이스 Case 4-1 (n = 4) | LID-STN-429 |
 | Sample Type ID | 화면 3 · 케이스 Case 1-1 · 4-1 | LID-STN-393 |
@@ -267,7 +267,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
 | Reset | 화면 배경 목록 (TI-STN-08) | LID-EVT-022 |
 | Search | 화면 배경 목록 (TI-STN-08) | LID-STN-016 |
 | Items | 화면 배경 목록 (TI-STN-08) | LID-STN-006 |
-| {n} items | 화면 배경 목록 (TI-STN-08) (n = 10) | |
+| {n} items | 화면 배경 목록 (TI-STN-08) (n = 10) | LID-IVT-151 |
 | Version | 화면 배경 목록 (TI-STN-08) | LID-INF-008 |
 | Created Date/Time | 화면 배경 목록 (TI-STN-08) | LID-STN-373 |
 | Details | 화면 배경 목록 (TI-STN-08) | LID-STN-012 |

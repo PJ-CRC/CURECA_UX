@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261204-183340",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T18:33:40+09:00",
+  "from": "2026-12-04T18:32:54+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "지원도 따로문제는 없다는거넹 그럼 지워줘",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 11
+  },
+  "calls": 11,
+  "input": 24,
+  "cacheWrite": 11745,
+  "cacheRead": 2146910,
+  "output": 3960,
+  "total": 2162639,
+  "usd": 0.6026
+}

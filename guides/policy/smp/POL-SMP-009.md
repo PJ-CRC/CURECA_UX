@@ -7,7 +7,7 @@ menus: [Dashboard, Dashboard(All), Test Management]
 cids: [TI-DAS, LI-DAS, TI-ADS, TI-TMG-02, LI-TMG-02]
 status: 확정
 version:
-date: 2026-11-02
+date: 2026-12-02
 sources: [TI-DAS 디스크립션 1 (Ver 2.1.14), TI-TMG-02 디스크립션 2-3·3-3]
 provisional: []
 alerts: []
@@ -20,7 +20,7 @@ replaced_by:
 
 | 항목 | 셈하는 Sample |
 | --- | --- |
-| Orders | LIS로 받은 오더 수의 합 (오늘 받은 검사) |
+| Orders | LIS로 받은 검체 수의 합 (오늘 받은 검사) |
 | Pending | Ordered + Not Tested |
 | In Progress | Ready + Running |
 | Completed | Completed + Failed |
@@ -44,3 +44,4 @@ replaced_by:
 | 버전 | 날짜 | 내용 | 근거 (PD, PV, CR, ADR) |
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 | |
+| | 2026-12-02 | Orders를 검체 수로 셈 (오더 수 → 검체 수, 고객 확인 전 내부 결정 · 후속 확인 필요) | DS-0033 (작업 기록 20261130-서보경-dashboard) |

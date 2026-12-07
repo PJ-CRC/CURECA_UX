@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-141254_brex-06",
+  "by": "Claude",
+  "at": "2026-12-03T14:12:54+09:00",
+  "note": "LI-TSS-LTG-02-01: 다른 프레임 줄을 02-02 · 02-03으로 나눈 결정대로",
+  "base": "20261203-135408_brex-06-3",
+  "pc": "BREX_06",
+  "req": "LI-TSS-LTG Group Lots: J1086 이어서 - Q1: 02-01 · 02-02 · 02-03 세 문서로 / Q2: 그대로 둠",
+  "jobId": "J1088",
+  "file": "asis/material-setup/LI-TSS-LTG-02-01.md",
+  "orig": true
+}

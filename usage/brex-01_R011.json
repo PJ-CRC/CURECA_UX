@@ -1,0 +1,28 @@
+{
+  "id": "brex-01_R011",
+  "kind": "request",
+  "reqId": "R011",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-02T19:58:39+09:00",
+  "from": "2026-12-02T19:57:24+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Program Info_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "디스크립션 빨간 글씨 제거해줘",
+  "models": {
+    "claude-opus-5-5": 16
+  },
+  "calls": 16,
+  "input": 30,
+  "cacheWrite": 76195,
+  "cacheRead": 1005085,
+  "output": 8102,
+  "total": 1089412,
+  "usd": 0.9727
+}

@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1111",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T17:08:53+09:00",
+  "from": "2026-12-03T17:06:51+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "화면 정의서: LI-TSS-WBM Empty Waste Bin (J1111)",
+  "models": {
+    "claude-opus-5-5": 9
+  },
+  "calls": 9,
+  "input": 17,
+  "cacheWrite": 39949,
+  "cacheRead": 1521906,
+  "output": 15736,
+  "total": 1577608,
+  "usd": 0.9388,
+  "workMin": 2
+}

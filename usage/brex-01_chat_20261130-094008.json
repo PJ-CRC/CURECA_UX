@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261130-094008",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-30T09:40:08+09:00",
+  "from": "2026-11-30T09:39:31+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "채팅: 우선 C만 적용해줘",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 4
+  },
+  "calls": 4,
+  "input": 10,
+  "cacheWrite": 6952,
+  "cacheRead": 2735365,
+  "output": 2984,
+  "total": 2745311,
+  "usd": 0.6624
+}

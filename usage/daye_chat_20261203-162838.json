@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261203-162838",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T16:28:38+09:00",
+  "from": "2026-12-03T16:27:29+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "일단 그럼 MD는 다 업데이트 되었댜ㅏ는거지? 피그마랑 싱크 맞춰서",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 6
+  },
+  "calls": 6,
+  "input": 14,
+  "cacheWrite": 12721,
+  "cacheRead": 1188420,
+  "output": 7943,
+  "total": 1209098,
+  "usd": 0.4984
+}

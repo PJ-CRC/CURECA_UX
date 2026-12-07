@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-101807_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T10:18:07+09:00",
+  "note": "근거: alerts에 MS_Alert_034, 근거에 MS_Alert_034 · MS_Toast_015 · 016, 변경 이력 2026-12-04 줄 더함",
+  "base": "20261204-094208_brex-06",
+  "pc": "BREX_06",
+  "req": "근거: 0",
+  "jobId": "J1154",
+  "file": "lod/POL-LOD-004.md",
+  "orig": true
+}

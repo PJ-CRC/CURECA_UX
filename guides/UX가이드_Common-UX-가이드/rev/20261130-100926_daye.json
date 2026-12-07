@@ -1,0 +1,12 @@
+{
+  "rev": "20261130-100926_daye",
+  "by": "Claude",
+  "at": "2026-11-30T10:09:26+09:00",
+  "note": "Figma에 맞출 것: COMM-4 공통 글자 규칙 줄 추가",
+  "base": "20261127-165800_daye",
+  "pc": "DAYE",
+  "req": "Figma Common UX 페이지(담당자)가 맞출 수 있게 표에 올림",
+  "jobId": "",
+  "file": "../common-ux/comm-index.md",
+  "orig": true
+}

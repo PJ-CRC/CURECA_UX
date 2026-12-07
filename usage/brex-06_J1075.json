@@ -1,0 +1,28 @@
+{
+  "id": "brex-06_J1075",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T13:37:38+09:00",
+  "from": "2026-12-01T13:36:36+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "프로토타입: Page 11 · LI-TSS-LTG-01-01 (J1075)",
+  "models": {
+    "claude-opus-5-5": 11
+  },
+  "calls": 11,
+  "input": 21,
+  "cacheWrite": 35078,
+  "cacheRead": 492094,
+  "output": 5648,
+  "total": 532841,
+  "usd": 0.4921
+}

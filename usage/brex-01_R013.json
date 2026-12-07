@@ -1,0 +1,37 @@
+{
+  "id": "brex-01_R013",
+  "kind": "request",
+  "reqId": "R013",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-03T19:51:08+09:00",
+  "from": "2026-12-03T18:53:28+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "96-DWP_tobe(1단계 완료 > 작업대기)",
+  "frame": "",
+  "nodeId": "",
+  "text": "2단계 넘어가게 요청한 질문들 다시 전달해줘",
+  "models": {
+    "claude-opus-5-5": 276,
+    "<synthetic>": 3
+  },
+  "calls": 279,
+  "input": 538,
+  "cacheWrite": 1315083,
+  "cacheRead": 54261248,
+  "output": 349861,
+  "total": 55926730,
+  "usd": 26.6253,
+  "workMin": 42.1,
+  "stats": {
+    "sessions": 2,
+    "sizeCloses": 1,
+    "limits": 1,
+    "errors": 0
+  },
+  "screens": 8
+}

@@ -1,0 +1,28 @@
+{
+  "id": "brexui-macbookpro-2-local_J007",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-02T13:21:07+09:00",
+  "from": "2026-12-02T13:20:49+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 6-2. 디스크립션 수정 시 (J007)",
+  "models": {
+    "claude-opus-5-5": 1
+  },
+  "calls": 1,
+  "input": 2,
+  "cacheWrite": 464,
+  "cacheRead": 116740,
+  "output": 1253,
+  "total": 118459,
+  "usd": 0.0521
+}

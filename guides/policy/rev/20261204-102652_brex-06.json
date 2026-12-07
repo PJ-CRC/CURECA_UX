@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-102652_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T10:26:52+09:00",
+  "note": "POL-LOD-002 규칙 13 · summary: DS-0044 결정 반영(변경 없음 · Done 비활성으로 닫으면 저장 · Toast 없음)",
+  "base": "20261204-102601_brex-06-2",
+  "pc": "BREX_06",
+  "req": "규칙: J1126 이어서 - Q1: A 화면대로 둠: 고르면 규칙 12를 「위치 스캔 Storage는 Remove Popup, MB Tube · Tip/PCR Plate Storage는 MS_Confirm_028로 모두 제거(카운팅 모두 차감)」로 고치고 POL-MAT-004 규칙 8도 맞춤 / Q2: A 화면대로 둠: 고르면 규칙 13 · summary에 「변경 사항이 없거나 [Done]이 비활성인 채 닫으면 저장하지 않고 돌아가며 MS_Toast_015를 보이지 않음」을 더함",
+  "jobId": "J1176",
+  "file": "lod/POL-LOD-002.md",
+  "orig": true
+}

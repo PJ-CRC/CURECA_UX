@@ -1,0 +1,28 @@
+{
+  "id": "brex-06_R013",
+  "kind": "request",
+  "reqId": "R013",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-11-30T09:29:03+09:00",
+  "from": "2026-11-30T08:51:32+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Inventory_tobe(진행중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-360786&t=BUmQ7tPBfi7XFdpn-1\n이번에는 L-IOS 그려줘",
+  "models": {
+    "claude-opus-5-5": 202
+  },
+  "calls": 202,
+  "input": 525,
+  "cacheWrite": 795531,
+  "cacheRead": 47038345,
+  "output": 180691,
+  "total": 48015092,
+  "usd": 19.3878
+}

@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-172321_brex-06-2",
+  "by": "Claude",
+  "at": "2026-12-03T17:23:21+09:00",
+  "note": "history.md: 항목 이력에 ref: LID-IVT-142 재사용 추가 한 줄",
+  "base": "../language-set/db/history.md",
+  "pc": "BREX_06",
+  "req": "../language-set/db/material-setup.md: [화면 정의서 반영] 「화면 정의서」 화면 정의서 수정(「LI-TSS-RGE-01 View Trolley Info」 AS IS 화면 정의서 2개(LI-TSS-RGE-01 · RGE-02)를 MS_View Trolley Info 페이지 프레임 원문대로 고쳤습니다.\n\n[고친 것]\n- 2개 공통: figma 링크를 예전 파일(kI8nm6…)에서 이 페이지 프레임으로 바꾸고 figma_region 뺌, 머리 문장을 「작업방 MS_View Trolley Info 페이지, 2026-12-03」으로, path를 패널 「경로」 칸대로, 화면 글자에 GNB · LNB 실제 글(GNB 끝 「View Trolley Info (Prep Consumable Trolley Only)」), 사용 컴포넌트에 GNB · LNB 컴포넌트까지, 예전 파일 영역 · 디자인 프레임 설명 줄 뺌\n- LI-TSS-RGE-01: 1 스캔 가능 항목을 새 원문대로(소모품 Trolley 스캔 시 → [LI-TSS-RGE-02] 이동 추가, 그 밖 스캔 시 Alert_027 → MS_Alert_001, 「검체 Trolley, 빈 Trolley 포함」 추가), 호출하는 화면 Alert_027 → MS_Alert_001, LNB에 Empty Waste Bin · View Trolley Info, path 「View Trolley Info > Scan the trolley」 (365:266352)\n- LI-TSS-RGE-02: 제목 · path 「Confirm the section」 → 「Confirm the slot」, 화면 제목 「tray section」 → 「tray slot」, 3 「Tray section」 → 「Tray slot」, 3에 (3-3) PK/IC remaining 툴팁(노출 조건 · 디폴트 · 선택 시) 추가, 2의 오타 「Selecetable」 → 「Selectable」(원문이 고쳐짐), 안내 문구 「is」 → 「are」 · Note 줄 추가, 사용 컴포넌트 Description Number 7 → 8 · Tool Tip/Default 추가 (365:266594)\n- LI-TSS-RGE-02 케이스: 세부정의 프레임의 handling guide 팝업 노출 케이스 5개(PK/IC Tube · Standard Tube · DWP · Tip/Swab · Tub frame)를 표로 적고 다른 프레임에 링크 (365:267117)\n\n[참고]\n- 그대로 둔 것: client_mode · user_type · policies · flags(IA 미등록), Ver 2.1 · Date 2026-09-11 · 버전 메모(원문과 같음)\n- 원문 그대로 옮겨 확인이 필요해 보이는 곳: RGE-02 세부정의 Standard Tube 그리드 오른쪽 위 칸이 「F8」(순서로는 A8), RGE-02 프레임 LNB에는 Empty Waste Bin이 없음(RGE-01에는 있음), RGE-02-01 기획 프레임은 이 페이지에도 없음\n- 반영 대기 줄은 더하지 않음(화면 정의서 수정이라 해당 없음). 화면 정의서만 고쳤고 Figma는 읽기만 함\n- 수정본 2개(20261203-170633_brex-06 · -2). revFrom · revTo는 요청 파일 LI-TSS-RGE-01 기준)에 맞게 고쳐 주세요. LI-TSS-RGE-02 새 세부정의의 handling guide 팝업 문구 「To use available {PK/IC Tube · Standard Tubes · DWP · Tip/Swab · Tub}, click [Delete] on the tray loading guide screen.」 5개와 (3-3) PK/IC remaining 툴팁 「{N} rxns」가 언어셋 RGE-02 묶음에 없습니다. 실제 노출 문구인지 확인해 더합니다(겹친 레이어 문구 「The available PK/IC Tubes are displayed on the screen.」 · 「Reconfigure the socket …」는 예전에도 빠져 있었음).",
+  "jobId": "J1119",
+  "file": "../language-set/db/history.md",
+  "orig": true
+}

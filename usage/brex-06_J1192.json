@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1192",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:42:16+09:00",
+  "from": "2026-12-04T10:42:01+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: PCR Setup (PCR 셋업) (J1192)",
+  "models": {
+    "claude-opus-5-5": 1
+  },
+  "calls": 1,
+  "input": 1,
+  "cacheWrite": 1414,
+  "cacheRead": 95513,
+  "output": 517,
+  "total": 97445,
+  "usd": 0.0408,
+  "workMin": 0.2
+}

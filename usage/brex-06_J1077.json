@@ -1,0 +1,28 @@
+{
+  "id": "brex-06_J1077",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T13:52:37+09:00",
+  "from": "2026-12-01T13:45:42+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "프로토타입: Page 14 (J1077)",
+  "models": {
+    "claude-opus-5-5": 19
+  },
+  "calls": 19,
+  "input": 38,
+  "cacheWrite": 65975,
+  "cacheRead": 7465809,
+  "output": 32549,
+  "total": 7564371,
+  "usd": 2.6721
+}

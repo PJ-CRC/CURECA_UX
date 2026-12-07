@@ -1,0 +1,12 @@
+{
+  "rev": "20261130-141038_daye",
+  "by": "Claude",
+  "at": "2026-11-30T14:10:38+09:00",
+  "note": "규칙 11 · alerts의 Alert 번호 Alert_047 → Alert_055 (관리 페이지 V2.1.17과 번호가 겹쳐 카탈로그에서 옮김)",
+  "base": "20261125-212107_daye",
+  "pc": "DAYE",
+  "req": "Alert 번호가 새 번호로 바뀐 것을 정책서 참조에 반영",
+  "jobId": "",
+  "file": "acc/POL-ACC-002.md",
+  "orig": true
+}

@@ -10,6 +10,6 @@ Common UX의 원본은 이 폴더의 [comm-index.md](comm-index.md)입니다(`so
 | [candidates.md](candidates.md) 후보 목록 | Common UX에 없어서 화면에서 직접 그린 요소를 모은 목록 (쓴 화면, 쓴 화면 수, 상태) | 초안 (2026-11-12), 비어 있음 |
 | [candidate-rules.md](candidate-rules.md) 후보 올리는 법 | 5단계 완료 때 무엇을 어떻게 올리고, 3화면 이상이면 Common UX 추가를 제안함 | 초안 (2026-11-12) |
 
-- 3단계(화면 설계)에서 Common UX에 없는 요소를 그렸을 때 무엇을 어디에 남기는지는 `flow/3-design.md` 공통 3 "Figma 그리기" 3번(`공통 3-3` 요소를 찾는 순서)에 있습니다.
+- 3단계(화면 설계)에서 Common UX에 없는 요소를 그렸을 때 무엇을 어디에 남기는지는 `flow/3-design.md` 결정표 3-1 "Common UX에 컴포넌트가 없을 때"(케이스 3은 `flow/3-design-case3.md` 결정표 3-1)에 있습니다.
 - 완료(5단계)에서 후보 목록에 올리는 일은 지금 하지 않습니다(2026-11-19, `flow/5-done.md` 절차 2번 순서 6). 기반이 준비되면 다시 넣습니다.
 

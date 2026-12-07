@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1133",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T09:40:55+09:00",
+  "from": "2026-12-04T09:40:07+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: 7. MS 카탈로그 (2026-12-03 다시 정리) (J1133)",
+  "models": {
+    "claude-opus-5-5": 7
+  },
+  "calls": 7,
+  "input": 13,
+  "cacheWrite": 8402,
+  "cacheRead": 614532,
+  "output": 4147,
+  "total": 627094,
+  "usd": 0.2731,
+  "workMin": 0.7
+}

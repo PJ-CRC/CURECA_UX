@@ -1,0 +1,29 @@
+{
+  "id": "brex-01_R002",
+  "kind": "request",
+  "reqId": "R002",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-11-27T15:32:22+09:00",
+  "from": "2026-11-27T10:06:21+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "LIS Setting_tobe",
+  "frame": "",
+  "nodeId": "",
+  "text": "LIS setting 메뉴 옮겨줘\n기존 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-567478&t=x241oPtWNq1qkgw5-1",
+  "models": {
+    "claude-opus-5-5": 316,
+    "<synthetic>": 1
+  },
+  "calls": 317,
+  "input": 620,
+  "cacheWrite": 1028801,
+  "cacheRead": 70574751,
+  "output": 340851,
+  "total": 71945023,
+  "usd": 29.1649
+}

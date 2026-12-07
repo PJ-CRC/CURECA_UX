@@ -1,0 +1,28 @@
+{
+  "id": "brex-01_R008",
+  "kind": "request",
+  "reqId": "R008",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-02T19:56:00+09:00",
+  "from": "2026-12-02T11:10:15+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Program Info_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "Dashboard 작업페이지로 요청했던 'JKSB-R007' 이거 다시 여기 작업페이지로 해줘",
+  "models": {
+    "claude-opus-5-5": 387
+  },
+  "calls": 387,
+  "input": 743,
+  "cacheWrite": 1998744,
+  "cacheRead": 73652589,
+  "output": 320458,
+  "total": 75972534,
+  "usd": 37.1326
+}

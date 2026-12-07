@@ -1,0 +1,37 @@
+{
+  "jobId": "J1189",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-04T10:36:02+09:00",
+  "status": "반영",
+  "note": "수정 요청 2건 등록: J1194, J1195",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "Flexible Extraction (맞춤형 핵산 추출)",
+      "change": "「관련 정책」 줄에 POL-MAT-004가 없습니다. 특성 · 제약 1의 근거가 POL-MAT-004 규칙 9가 되었으니 「POL-MAT-004」를 더합니다."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:212974",
+      "frame": "LI-TSS-DXI-03",
+      "change": "MB Tube Storage(DXI-03)의 [Remove]가 지금은 MS_Confirm_023 「Do you want to remove the 2 selected slots?」(고른 위치 제거)를 띄웁니다. POL-MAT-004 규칙 9대로 위치를 고르지 않는 MS_Confirm_028 「Do you want to remove all loaded consumables or reagents?」로 바꾸고, [Remove] → MS_Alert_033으로 이어지게 합니다(index.html 'rmq' 동작을 이 화면만 나눔)."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:213051",
+      "frame": "LI-TSS-DXI-03",
+      "change": "MB Tube Storage(DXI-03, 두 번째 상태)의 [Remove]가 지금은 MS_Confirm_023 「Do you want to remove the 2 selected slots?」(고른 위치 제거)를 띄웁니다. POL-MAT-004 규칙 9대로 위치를 고르지 않는 MS_Confirm_028 「Do you want to remove all loaded consumables or reagents?」로 바꾸고, [Remove] → MS_Alert_033으로 이어지게 합니다(index.html 'rmq' 동작을 이 화면만 나눔)."
+    }
+  ]
+}

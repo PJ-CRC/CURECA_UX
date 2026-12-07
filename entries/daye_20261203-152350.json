@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261203-152350",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-03T15:23:50+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "COMM-4-a(1/4)",
+  "nodeId": "918:2771",
+  "type": "",
+  "text": "공통 글자 규칙을 UX가이드 4장에 맞춤",
+  "note": "대소문자 표 타이틀 줄 아래 「버튼 글자 | 단어마다 첫 글자를 대문자로 | Sign In, Shut Down」 줄 더함, 마침표 표 아래 글머리에 「약어(IP · ID · LIS · PCR · OK 등)는 대소문자 규칙과 상관없이 늘 대문자로 쓴다. 단어마다 첫 글자 규칙보다 우선한다(예: Placeholder Enter IP address).」 더함. 작업 규칙 성격의 글머리(메인 · 서브 구분 미정, 한글 문장 미적용, 애매한 타이틀 판단)는 옮기지 않음.",
+  "shot": "shots/daye_20261203-152350.jpg"
+}

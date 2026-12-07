@@ -29,7 +29,7 @@ replaced_by:
 4. Plate Sealing의 Door 잠금 해제로 Plate Sealing이 Paused가 될 때 PCR Setup도 함께 Paused가 됨.
 5. Dx 쪽 Module의 Storage Drawer는 장비 모듈 상태가 Running일 때도 열 수 있으며, 열었다고 바로 Paused가 되지는 않음.
 6. Storage Drawer가 열려 있을 때 Device가 Consumable을 다시 채우려고 로봇팔이 그 Storage에 접근하면 그 Module은 Paused가 됨. Drawer가 닫히면 이어서 진행함.
-7. Door가 닫히고 5초 뒤 자동으로 잠기면 Paused였던 Module은 Paused 전 상태로 돌아감. Run 중에 Paused가 됐으면 Running으로, Run 중이 아닐 때(예: Ready) Paused가 됐으면 그 전 상태(Ready)로 돌아감.
+7. Door Control의 [Lock]으로 Door가 잠기면(DS-0017) Paused였던 Module은 Paused 전 상태로 돌아감. Run 중에 Paused가 됐으면 Running으로, Run 중이 아닐 때(예: Ready) Paused가 됐으면 그 전 상태(Ready)로 돌아감.
 8. Paused인 Module이 장비 통합 상태에 주는 영향은 POL-EQP-002를 따름: Run 중 1대라도 Paused이고 Running인 Module이 있으면 Partial Running, 모든 Module이 Paused면 Paused. Run 중이 아닐 때 일부만 Paused면 장비 통합 상태는 바뀌지 않음.
 
 ## 예외
@@ -52,3 +52,4 @@ replaced_by:
 | | 2026-11-06 | Error일 때 Door를 여는 경우를 고객 확인 목록에 올림 (예외, CA-0010) | MT-20260922-01 |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
 | | 2026-11-25 | 규칙 1: Error인 Module은 Door 잠금이 해제돼도 Error 유지 (씨젠 261119 장비 모듈 상태 처리 조건, MT-20260922-01) | DS-0009 |
+| | 2026-11-30 | 규칙 7: "Door가 닫히고 5초 뒤 자동으로 잠기면" → "[Lock]으로 Door가 잠기면" (작업 기록 20261130-최고관리자-instrument) | DS-0017 |

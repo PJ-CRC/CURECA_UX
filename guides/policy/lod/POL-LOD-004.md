@@ -1,7 +1,7 @@
 ---
 id: POL-LOD-004
 title: Cold Storage PCR Socket, Sealer Film, Cap 보충
-summary: Cold Storage의 PCR Socket은 Tube만 STARlet으로 옮겨 쓰고 Cap이 꽂힌 Socket은 Storage로 돌아오며, Sealer Film은 Module Index별로 개수를 입력해 Apply하고, 재사용하는 Buffer Cartridge Tub와 Prep Tub는 Cap을 보충한 뒤 [Confirm refill]로 기록함
+summary: Cold Storage의 PCR Socket은 Tube만 STARlet으로 옮겨 쓰고 Cap이 꽂힌 Socket은 Storage로 돌아오며, Sealer Film은 Module Index별로 개수를 입력해 Apply하고, 재사용하는 Buffer Cartridge Tub와 Prep Tub는 Cap을 보충한 뒤 [Confirm]으로 기록함
 domain: LOD
 menus: [Material Setup]
 cids: [LI-TSS-DXI-06, LI-TSS-DXI-07, LI-TSS-DXI-08, LI-TSS-DXI-09]
@@ -10,7 +10,7 @@ version:
 date: 2026-11-06
 sources: [정책서_2026.08.28 > 트롤리 도킹 & Drawer Loading > Cold Storage_PCR Rack 정책, LI-TSS-DXI-07·08·09 디스크립션, alert/alert-catalog-ms.csv, 2026-11-03 사용자 답변 (MS1-a), 팀원 POL-DCK-03, Teams 글 2026-11-06 T01·T03·T06·T09·T11]
 provisional: []
-alerts: [MS_Confirm_018, MS_Confirm_019, MS_Confirm_020, MS_Confirm_021, MS_Confirm_022, MS_Alert_032]
+alerts: [MS_Confirm_018, MS_Confirm_019, MS_Confirm_020, MS_Confirm_021, MS_Confirm_022, MS_Alert_032, MS_Alert_034]
 data: []
 replaced_by:
 ---
@@ -43,10 +43,13 @@ replaced_by:
 
 ### Sealer Film (DXI-07)
 
-8. Plate Sealing Module Index별로 Sealer 1·2의 Film 수를 입력해 [Apply]함. 입력은 숫자만, 최대 100임. Apply하면 입력값이 Remaining에 반영되고 Toast "Applied film count for {Module Index}"를 보여 줌.
-9. Apply하지 않고 다른 Module Index를 고르면 MS_Confirm_018을 보여 줌. Discard를 고르면 입력값을 저장하지 않고 고른 Index로 바꿈.
+8. Plate Sealing Module Index별로 Sealer 1·2의 Film 수를 입력해 [Apply]함. 입력은 숫자만, 최대 100임. Apply하면 입력값이 Remaining에 반영되고 Toast "Applied film count for {Module Index}"(MS_Toast_016)를 보여 줌.
+9. 입력값이 있는데 Apply하지 않고 다른 Module Index를 고르면 MS_Confirm_018을 보여 줌. Discard를 고르면 입력값을 저장하지 않고 고른 Index로 바꿈.
 10. [Reset]을 누르면 MS_Confirm_020을 보여 주고, Reset을 고르면 그 Sealer의 Remaining과 Total films를 0으로 함.
-11. [Done]은 Apply한 Index가 하나라도 있으면 활성화됨. Apply하지 않은 Index가 남아 있으면 MS_Confirm_019를 보여 주고, Proceed를 고르면 Apply한 Index만 저장함. Storage를 물리적으로 닫아도 [Done]과 같음.
+11. [Done]은 Apply한 Index가 하나라도 있으면 활성화됨. Apply하지 않은 Index가 남아 있으면 MS_Confirm_019를 보여 주고, Proceed를 고르면 Apply한 Index만 저장함. Storage를 물리적으로 닫으면 [Done]과 같이 LI-TSS-DXI로 돌아가되, 경우에 따라 다름:
+    - 변경 사항 없이 닫으면 저장 없이 돌아가고 Toast(MS_Toast_015)를 보여 주지 않음.
+    - Apply한 Index가 있는 채 닫으면 돌아가서 MS_Toast_015를 보여 줌.
+    - 변경 사항이 있는데 Apply하지 않은 채 닫으면 돌아가서 MS_Alert_034(Apply하지 않은 필름 수는 저장되지 않음)를 보여 줌.
 12. Sealer는 Film이 거꾸로 들어갔거나(역방향) 밀린(shift) 것을 감지한 경우에도 Film 사용 수를 셈 (Teams 글 T09).
 
 ### Buffer Cartridge (DXI-08) (Teams 글 T06 · T11)
@@ -55,8 +58,8 @@ replaced_by:
 14. 처음 쓴 뒤 Reagent가 남으면, 전체 Run 스케줄에서 더 쓸 계획이 없을 때 Instrument가 여분의 Cap으로 닫아 Storage로 돌려놓고 (장비 상태가 Ready가 되는 때가 아님, MT-20261006-01), Cap 보충 Event Message를 띄움. 사용자가 여분의 Cap을 다시 넣어야 다음에 쓸 수 있음.
 15. Tub를 다 쓰면 Instrument가 Cap을 닫아 Tub를 자동 폐기하고, Tray(Socket)만 입고된 위치로 돌려놓음. Expiration Date가 지났거나 최대 사용 횟수를 넘은 Tub도 같음. Tray(Socket)는 다시 씀.
 16. Tub는 남아도 다 써도 Cap을 닫아야 하므로, Storage에서 Module로 옮길 때 반드시 Cap이 있어야 함. Cap 없이 쓰거나 폐기하려 하면 Instrument가 멈추고 Cap 보충을 요청하는 Event Message를 띄움.
-17. Cap이 있는지 Instrument가 감지하지 못하므로, 사용자가 Cap을 보충하고 [Confirm refill]을 누르면 MS_Confirm_021을 보여 주고, OK를 고르면 그 Module의 Cap 보충을 완료로 기록하고 버튼을 비활성으로 함. 이때부터 Instrument는 그 Tub를 다시 쓸 수 있는 것으로 봄.
-18. [Confirm refill]은 Cartridge를 쓰고 Storage로 돌려놓았거나, Module 안에서 Cap을 집을 때 Cap이 없으면 활성화됨.
+17. Cap이 있는지 Instrument가 감지하지 못하므로, 사용자가 Cap을 보충하고 [Confirm]을 누르면 MS_Confirm_021을 보여 주고, OK를 고르면 그 Module의 Cap 보충을 완료로 기록하고 버튼을 비활성으로 함. 이때부터 Instrument는 그 Tub를 다시 쓸 수 있는 것으로 봄. 저장에 실패하면 MS_Alert_032를 보여 줌.
+18. [Confirm]은 Cartridge를 쓰고 Storage로 돌려놓았거나, Module 안에서 Cap을 집을 때 Cap이 없으면 활성화됨.
 19. Buffer Cartridge Storage에 적재할 때 (Tub와 위치 스캔):
    - Tray만 있으면 빼고 새 Reagent를 적재함.
    - Tray에 Tub는 있는데 여분의 Cap이 없으면 Cap을 보충함.
@@ -69,7 +72,7 @@ replaced_by:
 22. Prep 시스템은 Tub를 쓰기 전에 여분의 Cap이 있는지 확인하므로, 쓰는 중에 Error가 나지 않음. 단, 지금 써야 하는데 Cap이 없어 쓸 수 없으면 Error가 남.
 23. 그래서 Prep Tub의 Cap은 Inventory 관리 항목으로 두지 않음.
 24. Consumable Storage Trolley에 있는 재사용 가능 Tub를 목록으로 보여 줌. Tub는 어느 floor에 있든(1F 반환용 Tray에 돌아온 Tub 포함) 모두 나옴. 정렬은 Trolley floor 내림차순, slot 오름차순임.
-25. 항목별 [Confirm refill]이나 [Confirm all refills]를 누르면 MS_Confirm_022를 보여 주고, OK를 고르면 그 항목의 Cap 보충을 완료로 기록하고 버튼을 비활성으로 함. 이때부터 Instrument는 그 Tub를 다시 쓸 수 있는 것으로 봄.
+25. 항목별 [Confirm]이나 [Confirm all]을 누르면 MS_Confirm_022를 보여 줌. 항목별 [Confirm]에서 OK를 고르면 그 항목의 Cap 보충을 완료로 기록하고 그 버튼을 비활성으로 하고, [Confirm all]에서 OK를 고르면 목록의 모든 항목의 Cap 보충을 완료로 기록하고 [Confirm all]을 비활성으로 함. 이때부터 Instrument는 그 Tub를 다시 쓸 수 있는 것으로 봄. [Confirm all]은 목록에 [Confirm]이 활성인 항목이 하나 이상 있으면 활성화됨. 저장에 실패하면 MS_Alert_032를 보여 줌.
 26. Load Consumables and Reagents에서 데이터가 있는 Tub Frame을 다시 적재하면 Cap 보충 안내(MS_Alert_021)를 보여 줌 (POL-MAT-007 규칙 8).
 
 ## 이유
@@ -100,7 +103,8 @@ replaced_by:
 - 정책서_2026.08.28 "Cold Storage_PCR Rack 정책" (예전 방식), 팀원 POL-DCK-03
 - LI-TSS-DXI-07 1 ~ 5, LI-TSS-DXI-08 1, LI-TSS-DXI-09 1 ~ 3 디스크립션
 - 2026-11-03 사용자 답변 (MS1-a): Tub는 모두 Cap 보충 목록에 나옴
-- `alert/alert-catalog-ms.csv` MS_Confirm_018 ~ 022
+- `alert/alert-catalog-ms.csv` MS_Confirm_018 ~ 022, MS_Alert_034
+- `alert/toast-catalog-ms.csv` MS_Toast_015 · 016
 - Teams 글 2026-11-06 (`reference/teams/2026-11-06-policy-notes.md`): T01 Prep Tub, T03 Cold Storage 이동 방식, T06 Buffer Cartridge 재사용, T09 Film 카운팅, T11 Buffer Cartridge Storage
 - Buffer Cartridge 재사용은 MT-20260904-01 "1회 사용 후 폐기 확정" 뒤에 다시 바뀐 것이며, Teams 글 T06 · T11이 최종 (2026-11-06 사용자 확인)
 - 2026-11-06 사용자 설명: STARlet Rack(Socket 2 ~ 4개 분량), Socket 돌려보내는 이유, 폐기 때 Cap을 닫는 이유, 다 쓴 Socket 리셋, Cold Storage는 Socket을 막지 못함, Cap 5개 단위
@@ -115,3 +119,4 @@ replaced_by:
 | | 2026-11-06 | Sealer Film 120장 · Waste Bin 20장, Buffer Cartridge 재사용이 최종임을 근거에 남김 | 사용자 확인 |
 | | 2026-11-06 | Buffer Cartridge는 전체 Run 스케줄에서 더 쓸 계획이 없을 때 돌려놓음 (규칙 14) | MT-20261006-01, 사용자 확인 |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
+| | 2026-12-04 | Sealer Film 규칙 8 · 9 · 11을 새 LI-TSS-DXI-07대로 고침: Apply 뒤 Toast 번호 MS_Toast_016 (규칙 8), MS_Confirm_018은 입력값이 있을 때만 (규칙 9), Storage를 닫을 때 3가지 - 변경 없음 / Apply한 Index 있음 MS_Toast_015 / Apply 안 함 MS_Alert_034 (규칙 11) | LI-TSS-DXI-07, J1128 |

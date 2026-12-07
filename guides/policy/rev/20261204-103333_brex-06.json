@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-103333_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T10:33:33+09:00",
+  "note": "POL-MAT-002 변경 예정 상태와 [Done] 저장: 예외 줄에 변경 없음 · [Done] 비활성으로 닫으면 저장 · Toast 없이 돌아감을 더함 (DS-0044)",
+  "base": "mat/POL-MAT-002.md",
+  "pc": "BREX_06",
+  "req": "POL-MAT-002 변경 예정 상태와 [Done] 저장: 「예외」 줄 「Load Materials는 Storage를 물리적으로 닫으면 [Done]과 같게 저장함 (POL-LOD-002)」 뒤에 「단, 변경 사항이 없거나 [Done]이 비활성인 채 닫으면 저장 · Toast 없이 돌아감 (DS-0044)」을 더해 POL-LOD-002 규칙 13과 맞춥니다.",
+  "jobId": "J1183",
+  "file": "mat/POL-MAT-002.md",
+  "orig": true
+}

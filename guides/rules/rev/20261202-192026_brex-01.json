@@ -1,0 +1,12 @@
+{
+  "rev": "20261202-192026_brex-01",
+  "by": "Claude",
+  "at": "2026-12-02T19:20:26+09:00",
+  "note": "답마다 하는 일 칸 설명을 실제 Workbench 동작(표의 한 칸)으로 고침",
+  "base": "20261202-192013_brex-01",
+  "pc": "BREX_01",
+  "req": "질문 규칙 한곳으로: 자체 테스트 보완",
+  "jobId": "",
+  "file": "../reference-rules/work-log.md",
+  "orig": true
+}

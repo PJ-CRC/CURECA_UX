@@ -1,0 +1,12 @@
+{
+  "id": "20261203-103249-brex-06-2",
+  "at": "2026-12-03T10:32:49+09:00",
+  "to": "이상헌",
+  "team": "",
+  "kind": "update",
+  "title": "Workbench 업데이트가 필요합니다",
+  "body": "BREXui-MacBookPro.local의 Workbench가 v0.29.2입니다(최신 v0.32.59). 위쪽 메뉴의 [업데이트]를 누르거나 Figma AI Run을 다시 실행하세요.",
+  "link": "",
+  "from": "최고관리자",
+  "key": "ver:brexui-macbookpro-local:0.29.2"
+}

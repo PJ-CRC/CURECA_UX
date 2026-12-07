@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1109",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T17:00:59+09:00",
+  "from": "2026-12-03T17:00:01+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: POL-MAT-005 스캔 순서와 하이라이팅 적재 (J1109)",
+  "models": {
+    "claude-opus-5-5": 8
+  },
+  "calls": 8,
+  "input": 15,
+  "cacheWrite": 10318,
+  "cacheRead": 1169700,
+  "output": 5972,
+  "total": 1186005,
+  "usd": 0.436,
+  "workMin": 0.9
+}

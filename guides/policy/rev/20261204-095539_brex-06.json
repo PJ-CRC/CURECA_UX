@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-095539_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T09:55:39+09:00",
+  "note": "POL-MAT-005 규칙 1 · 7: DS-0040 결정 반영(교체 Toast MS_Toast_018, SAM 흐름 모든 화면 MS_Alert_001)",
+  "base": "20261203-170039_brex-06",
+  "pc": "BREX_06",
+  "req": "POL-MAT-005 스캔 순서와 하이라이팅 적재: J1091 이어서 - Q1: 1-A Figma대로 모든 SAM 화면 / Q2: 2-A MS_Toast_018(교체)",
+  "jobId": "J1135",
+  "file": "mat/POL-MAT-005.md",
+  "orig": true
+}

@@ -35,6 +35,8 @@ replaced_by:
 | PCR Socket (LPR) | MS_Confirm_015 | 없음 (하이라이팅) | MS_Confirm_016 |
 | MM Tube Socket (LMM) | MS_Confirm_017 | 없음 | 없음 |
 
+- Sample Trolley를 고른 Consumable Tray(LCR-01) · PK/IC Socket(PKI) · PCR Socket(LPR) 흐름의 MS_Confirm_026(다른 Sample Trolley를 골라 구성한 Tray · Socket 스캔) · MS_Confirm_027(필요 목록 외 항목 스캔)은 연결이 아니라 필요 수량 몫을 묻는 Confirm이라 A · B · C에 넣지 않음. 정의는 POL-MAT-007 규칙 3, POL-MAT-008 규칙 11.
+
 ## 규칙
 
 1. 데이터가 있는 Carrier나 항목을 스캔하면 신규 작업 여부를 Confirm으로 물음. 단, 같은 계열의 Carrier에 이어서 적재하는 것처럼 데이터가 있는 것이 정상인 경우는 Confirm 없이 진행함 (예: Sample 계열 Trolley를 Sample Trolley 흐름에서 스캔, 상위 연결이 없는 Sample Tray를 Trolley에 적재).
@@ -65,3 +67,4 @@ replaced_by:
 | 버전 | 날짜 | 내용 | 근거 (PD, PV, CR, ADR) |
 | --- | --- | --- | --- |
 | | 2026-11-03 | 최초 작성 | |
+| | 2026-12-03 | 정의: 흐름 표 아래에 필요 수량 Confirm(MS_Confirm_026 · 027)은 A · B · C가 아니라고 적고 POL-MAT-007 · 008을 가리킴 | POL-MAT-007 규칙 3, POL-MAT-008 규칙 11 |

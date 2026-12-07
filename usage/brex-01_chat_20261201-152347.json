@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261201-152347",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T15:23:47+09:00",
+  "from": "2026-12-01T15:21:15+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "아니 이 2개면돼. 우선 그럼 Event history 여기 디스크립션도 다시 한번 점검하자. 명료하게 쓰여졌는지 빠진 부분이나 애매한 부분이…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 6
+  },
+  "calls": 6,
+  "input": 14,
+  "cacheWrite": 55238,
+  "cacheRead": 1654159,
+  "output": 16091,
+  "total": 1725502,
+  "usd": 1.0946
+}

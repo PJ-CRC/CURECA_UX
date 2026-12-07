@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Event History (EVT)
 cids: [TI-EVT-P, LI-EVT-P, TI-EVT-01-P, LI-EVT-01-P, TI-EVT-02-P, LI-EVT-02-P]
@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3577-18413
 test: false
 basis_start: 2026-11-25 21:17 · history 5ec517c7
-basis:
+basis: 2026-11-26 20:00 · history a15b3986
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-11-26 14:30
+  policy: 정책서 @2026-11-25 21:21
+  glossary: 기준데이터 @2026-11-26 15:17
+  screens: 화면 정의서 @2026-11-26 03:39
+  common_ux: Common UX (common-ux/comm-index.md) @2026-11-25 16:08
 started: 2026-11-25
 ---
 # 작업 기록: Event History 화면을 Event History_tobe 페이지로 옮겨 다시 그림
@@ -26,10 +26,10 @@ started: 2026-11-25
 | 1. 시작 · 요건 정의 | 2026-11-25 | 요청자 확인 2026-11-25 | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-11-26 | 물을 것 없음 (2026-11-26) | 정책 수정 범위 없음, 질문 대기 Q1 ~ Q4, 변경 확인 C1 ~ C12 |
 | 3. 화면 설계 | 2026-11-26 | 기계 검사 통과 (2026-11-26) | 6개 화면 MD · Figma, 질문 대기 Q1 ~ Q7, 변경 확인 C1 ~ C31 |
-| 4. 수정 · 확인 | | | 진행 중: 절차 1 끝남, 검토 질의 1 ~ 8 반영, 절차 3 UX 확정 답 받음 (2026-11-26, 서보경) |
-| 5. 완료 | | | |
+| 4. 수정 · 확인 | 2026-11-26 | 통과 (2026-11-26) | UX 확정 (2026-11-26) · 내부 검토 반영 (요청자 서보경이 검토 질의 1 ~ 14로 검토, 고객 검토 없음), UI 확정 해당 없음 (UI 작업 줄 `대상 아님`, 2026-11-26 서보경). 재설계 후 변경 내역 메모 6개 (J101). 언어셋 정리함 (요청자 확인 14 · 15 답 반영) |
+| 5. 완료 | 2026-11-26 | 통과 (2026-11-26) | 반영 |
 
-이어서 작업할 곳: 4단계 절차 3 · UX 확정 답 받음 (2026-11-26, 서보경). 순서 2 기계 검사 여부 · 순서 3 UI 작업 줄(추천 「대상」: C35 · C30 · C26 · C27 · C33 · C20 · C2 등, Ver은 케이스 3이라 묻지 않음) 물음 (2026-11-26, 요청자 확인 8), 답 기다림 (다시 읽을 곳: 4단계 절차 3 순서 2 ~ 8 / 작업 기록 "변경 확인" (맞음 · 업데이트 메모 O 줄) · "요건 목록" UI 작업 줄)
+이어서 작업할 곳: 5단계 · 끝남 (2026-11-26)
 
 ## 요청
 
@@ -44,7 +44,7 @@ started: 2026-11-25
 - 요청 상태: 최초
 - 경로 분기 기준 (근거) · 읽는 강도: 8 옮겨 다시 그림 (케이스 3) (요건 목록의 모든 줄이 케이스 3, 바꾸는 요건 없음) · 케이스 3 (다시 그리기)
 - 지나가는 단계: 1 → 2 → 3 → 4 → 5
-- UI 작업: 대상 아님 (케이스 3 기본값. 다시 그리며 바뀐 곳이 생기면 4단계 UX 확정 때 다시 정함)
+- UI 작업: 대상 아님 (케이스 3 기본값. 다시 그리며 바뀐 곳이 생기면 4단계 UX 확정 때 다시 정함) → 확정 값 `대상 아님` (2026-11-26, 서보경: 「우선 UI 작업은 없음」. Claude 추천 `대상`과 다름)
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
@@ -344,6 +344,11 @@ started: 2026-11-25
 | C42 | TI-EVT-P/Case Case 1 (Tooltip) | 케이스 프레임 지움, 디스크립션 3 케이스 참고 줄 빨간 취소선 | TI-EVT-P #3 · 케이스 | 검토 질의 6 | T만 | - | 맞음 (2026-11-26) |
 | C43 | LI-EVT-P/Case Case 1 (Tooltip) | 케이스 프레임 지움(섹션 높이 1822로 맞춤), 디스크립션 3 케이스 참고 줄 빨간 취소선, 화면 예시 글자 Case 1-1 줄 지움 | LI-EVT-P #3 · 케이스 | 검토 질의 7 | L만 | - | 맞음 (2026-11-26) |
 | C44 | 디스크립션 3 「케이스 참고 : TI-EVT-P/Case > Case 1」 · 「… LI-EVT-P/Case > Case 1」 빨간 취소선 줄 (C42 · C43) | 줄 지움, 기획 프레임 · 섹션 높이를 패널에 맞춤 (TI 1418 · LI 1610) | TI-EVT-P · LI-EVT-P #3 | 검토 질의 8 | 같음 | - | 맞음 (2026-11-26) |
+| C45 | Event Message의 [Close All] · 메시지 개수 표기가 보이지 않고 번호 표시가 글자를 가림 | Popup 위에 `1/20`(11) · [Close All](10) 노출, 번호 표시를 각 글자 위로 옮김 | TI-EVT-02-P · LI-EVT-02-P #1 ~ #12 | 검토 질의 9 · 10 | 같음 | - | 맞음 (2026-11-26) |
+| C46 | T 목록 요약 `Items 1,112` · 노출 개수 Dropdown · `Open 20`이 떨어져 있음 | 노출 개수 Dropdown → `of` → `Items 1,112 \| Open 20` 한 줄 (Dropdown은 목록 왼쪽 끝) | TI-EVT-P #2 · #9 | 검토 질의 11 | T만 (L은 Dropdown 없음) | O | 맞음 (2026-11-26) |
+| C47 | 디스크립션의 바뀐 글 빨간색 | 기본 글자색으로 (글은 그대로, 파란 참고 링크는 그대로). 화면 MD 6개의 `color:red`도 뺌 | 6개 화면 디스크립션 | 검토 질의 12 | 같음 | - | 맞음 (2026-11-26) |
+| C48 | 취소선 줄 LI-EVT-P 6 「T-IOS 경우 클릭 시, 윈도우 탐색기가 …」 · LI-EVT-01-P 7 닫기 블록, 참고 ID 10곳 검정 | 취소선 줄 · 블록 지움 (UX 확정 뒤지만 요청자 답대로), 정책 참고 · 공통 UX 참고 ID와 화면 안 참고(TI-EVT-02-P 9 `TI-EVT-01-P`, LI-EVT-P 6 `COMM-5-m(2/4)`)를 파란색으로, TI-EVT-P 번호 9를 Dropdown 위로 | LI-EVT-P #6, LI-EVT-01-P #7, 6개 화면 디스크립션 | 요청자 확인 10, 검토 질의 13 | 같음 | - | 맞음 (2026-11-26) |
+| C49 | 디스크립션 취소선 예전 값 (LI-EVT-P 1 · 3 Type 항목 `~~All, Instrument, Consumable, Reagent, Waste Bin/bottle, System~~`, LI-EVT-01-P 3 `~~500자~~`) | 취소선 글 지우고 새 값과 한 줄로 (`드롭다운 리스트 항목 : All, Instrument, Inventory, Sample, System`, `Type : Instrument, Inventory, Sample, System`, `최대 300자 입력 가능`) | LI-EVT-P #1 · #3, LI-EVT-01-P #3 | 검토 질의 14 | L만 (T에는 취소선 없음) | - | 맞음 (2026-11-26) |
 | C29 | 번호 표시 5가 Notes 칸 위에 있음 | [List] 버튼 옆에 둠 | TI-EVT-01-P · LI-EVT-01-P #5 | 디스크립션 5 = [List] 버튼 | 같음 | - | 맞음 (2026-11-26) |
 | C30 | 검색 영역 입력 칸 · 목록 표 · Status Toggle · 페이지 번호 (기존 컴포넌트) | Common UX 컴포넌트(Text Input · Dropdown · Basic Table · Status/Event Level · Toggle Switch · Number Pagination)로 다시 그림 | TI-EVT-P · LI-EVT-P #1 · #3 · #4 · #8 | Common UX COMM-5-p · 5-g · 5-q · 5-l | 같음 | - | 맞음 (2026-11-26) |
 ## 검토 질의
@@ -358,8 +363,52 @@ started: 2026-11-25
 | 6 | 2026-11-26 | 요청자 | TI-EVT-P/Case 프레임은 없어도 됨, 지움 | TI-EVT-P 케이스 | 고침 (C42) | 2026-11-26 |
 | 7 | 2026-11-26 | 요청자 (UX 확정 물음에 다시 요청) | LI-EVT-P/Case 프레임도 지움 | LI-EVT-P 케이스 | 고침 (C43) | 2026-11-26 |
 | 8 | 2026-11-26 | 요청자 (UX 확정 물음에 다시 요청) | 케이스를 지웠으니 디스크립션 3의 케이스 참고 취소선 글자도 지움 | TI-EVT-P · LI-EVT-P #3 | 고침 (C44) | 2026-11-26 |
+| 9 | 2026-11-26 | 요청자 (요청자 확인 8에 답 대신 요청) | Event Message 10 · 11번이 화면에 안 보임 (X · Close All) | TI-EVT-02-P · LI-EVT-02-P #10 · #11 | 고침 (C45) — 앞 차례에서 Figma를 고쳤으나 작업 기록에 빠져 있어, 2026-11-26 Claude가 결과물(Figma)로 확인해 적음 | 2026-11-26 |
+| 10 | 2026-11-26 | 요청자 (같은 답) | 번호 표시가 글자를 가림, 다시 조정 | TI-EVT-02-P · LI-EVT-02-P #1 ~ #12 | 고침 (C45, 위와 같음) | 2026-11-26 |
+| 11 | 2026-11-26 | 요청자 (UX 확정 물음에 다시 요청) | T 목록 요약을 `10 items of Items 1,112 \| Open 20`으로 | TI-EVT-P #2 · #9 | 고침 (C46) | 2026-11-26 |
+| 12 | 2026-11-26 | 요청자 (같은 답) | 디스크립션의 빨간 글씨를 모두 뺌 | 6개 화면 디스크립션 | 고침 (C47). 빨간 취소선 2곳은 요청자 확인 10으로 물음 → 지움 (C48) | 2026-11-26 |
+| 13 | 2026-11-26 | 요청자 (요청자 확인 10 답과 함께) | 공통 UX 참고 · 정책 참고에 색이 안 들어간 곳 있음, 점검 | 6개 화면 디스크립션 | 고침 (C48) | 2026-11-26 |
+| 14 | 2026-11-26 | 요청자 (요청자 확인 11 답과 함께) | 디스크립션의 취소선을 모두 지움 | LI-EVT-P #1 · #3, LI-EVT-01-P #3 | 고침 (C49) | 2026-11-26 |
 
 ## 언어셋
+
+<!-- 4단계 절차 4 (2026-11-26, Claude). 케이스 3이라 기준 = asis 화면 MD(화면 글자 · 디스크립션 (원문) · 케이스). 대조는 상태 `사용` 줄만 -->
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 변경 | TI-EVT-P 화면 1 | | Event Id, Code → Event ID, Code | O | 있음 (LID-EVT-002) |
+| 변경 | TI-EVT-01-P 화면 2 | | FlexibleExtraction → Flexible Extraction | - (고유명사, 공통 `미번역`) | 공통에 있음 (LID-COM-TRM-011) |
+| 변경 | TI-EVT-01-P · LI-EVT-01-P 화면 2 | | Starlet → STARlet | - (고유명사, 공통 `미번역`) | 공통에 있음 (LID-COM-TRM-027) |
+| 변경 | TI-EVT-P · LI-EVT-P 화면 3 | | Sample Processing → Sample Processing (Upper) | - (고유명사, 공통 `미번역`) | 공통에 있음 (LID-COM-TRM-022) |
+| 변경 | LI-EVT-01-P 케이스 Case 1-2 | | 0 /100자 → {n} /300자 | O | 있음 (LID-EVT-035 `{n}/{max} Characters` — 같은 글자로 봄, 요청자 확인 15) |
+| 신규 | TI-EVT-P · LI-EVT-P 디스크립션 3 | LID-STN-015 | No results found. | O | 있음 (setting-protocol 메뉴 파일) |
+| 제거 | TI-EVT-P · LI-EVT-P (asis 화면 글자 화면 2) | | OPEN | - (제거) | 없음 (LID-EVT-021은 이미 `삭제`) |
+| 제거 | TI-EVT-02-P · LI-EVT-02-P (asis 화면 글자 화면 3) | | Consumable | - (제거) | 없음 (Event History 줄 LID-EVT-006은 이미 `삭제`) |
+| DB 맞춤 (추가) | TI-EVT-01-P · LI-EVT-01-P 화면 3 · 케이스 | | Resolution Notes | O | 없음 |
+| DB 맞춤 (CID 추가) | TI-EVT-P | LID-STN-006 | 1개 (Items — 화면 `10 items of Items 1,112`에서 문구만, 요청자 확인 14 ④) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-EVT-P · LI-EVT-P | | 2개 (300 μL Tip Storage TRM-040 · CFX96 TRM-029 — 인덱스 (1) 뺀 문자, 요청자 확인 14 ③) | DB 그대로 | 공통에 있음 (LID-COM-…) |
+| DB 맞춤 (CID 추가) | LI-EVT-01-P | | 1개 (Flexible Extraction — asis `Flexible Extraction(1)`, 인덱스만 다름) | DB 그대로 | 공통에 있음 (LID-COM-TRM-011) |
+| DB 맞춤 (CID 추가) | TI-EVT-02-P · LI-EVT-02-P | | 1개 (High-throughput Extraction — asis `(1)`, 인덱스만 다름) | DB 그대로 | 공통에 있음 (LID-COM-TRM-009) |
+| DB 맞춤 (제거) | TI-EVT-P (DB 비고: 목록 총 개수) | LID-EVT-044 | {N} of {M} Items (T 목록 요약은 Items 문구만, 요청자 확인 14 ④) | - (제거) | 있음 |
+| DB 맞춤 (CID 추가) | TI-EVT-01-P · LI-EVT-01-P | LID-EVT-010 · LID-SPT-025 | 2개 (Code, Nucleic Acid Extraction) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-EVT-02-P · LI-EVT-02-P | LID-EVT-005 · LID-SPT-022 · LID-EVT-009 · LID-IVT-001 | 4개 (Instrument, Sample, System, Inventory) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-EVT-P · LI-EVT-P | LID-SPT-026 · LID-SPT-032 | 2개 (PCR Setup, Plate Sealing) | DB 그대로 | 있음 (sample-tracking 메뉴 파일) |
+| DB 맞춤 (CID 추가) | TI-EVT-P · LI-EVT-P | | 12개 (Sample Storage TRM-006 · Consumable Storage TRM-007 · Sample Pre-treatment TRM-008 · High-throughput Extraction TRM-009 · Flexible Extraction TRM-011 · Universal PCR TRM-014 · Inbound Trolley TRM-019 · Outbound Trolley TRM-020 · Trolley TRM-021 · Spin Tip Storage TRM-035 · MB Tube Storage TRM-037 · Buffer Cartridge Storage TRM-038) | DB 그대로 | 공통에 있음 (LID-COM-…) |
+| DB 맞춤 (CID 추가) | TI-EVT-02-P · LI-EVT-02-P | | 1개 (M9600) | DB 그대로 | 공통에 있음 (LID-COM-TRM-026) |
+| DB 맞춤 (제거) | TI-EVT-P · LI-EVT-P (DB 비고: 상세 보기 / 테이블 컬럼 값 · 필터 레이블) | LID-STN-012 · LID-EVT-015 | Details · Occurred Date | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-EVT-01-P · LI-EVT-01-P (DB 비고: 목록 이동 버튼 · 테이블 구분 값) | LID-EVT-026 · LID-EVT-041 (01만) | Back to list · Event Code | - (제거) | 있음 |
+| DB 맞춤 (제거) | LI-EVT-01-P (DB 비고: 메모 취소 · 저장 버튼 — 화면은 아이콘만) | LID-STN-021 · LID-STN-022 | Cancel · Save | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-EVT-02-P · LI-EVT-02-P (DB 비고: Popup 타이틀) | LID-INS-018 | Event | - (제거) | 있음 |
+
+- **대조는 문구만 (2026-11-26 서보경, 요청자 확인 14):** 언어셋 대상은 문자 그 자체 — `:` 같은 특수문자, 값(`{date}` · `{id}` · 숫자), Module · Unit 인덱스 `(n)`은 빼고 봄. 그래서 TI · LI-EVT-02-P `Event Code:` · `Type:` · `Module:` · `Unit:` = LID-EVT-041 · 004 · 012 · 013, TI · LI-EVT-01-P `Updated Date/Time. {date}` · `Updated by. {id}` = LID-EVT-027 · 028 (모두 있음, CID도 이미 있음). `{n} items` · `of`는 대상 아님(Items만), `{n}/{m}`은 문자가 없어 대상 아님. asis와 인덱스만 다른 Module 이름(LI-EVT-P 목록 `Sample Storage(1)` 등, `CFX96-1`)은 바뀌지 않은 글자로 봄
+- 언어셋 DB에서 이 화면 CID인데 표에 없어도 두는 것(판단, 2026-11-26 Claude): Select a Date · Sun ~ Sat · Done (LID-RUN-021 · LID-STA-009 ~ 015 · LID-EVT-025) — 1 기간 검색이 여는 Common UX Date Calendar의 글자. 기획 프레임에 그리지 않아 표에 없을 뿐 화면에서 그대로 씀
+- 화면 MD "화면 표기 글자" 표의 Language ID: `있음`과 바뀌지 않은 줄의 메뉴 파일 ID를 채움 (2026-11-26). `변경` 줄 · 공통에만 있는 줄은 비움. 요청자 확인 14 답 뒤 `Event Code:` · `Type:` · `Module:` · `Unit:` · `Updated …` 줄도 채움
+
+**새로 넣을 줄** (언어셋 DB 대조가 `없음`이고 `제거`가 아닌 줄)
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Resolution Notes | title | Lösungsnotizen | Notas de Resolução | Notas de Resolución | Note di Risoluzione | Notes de résolution | AI 번역 | ES · IT · FR (19) |
 
 ## 요청자 확인
 
@@ -371,7 +420,14 @@ started: 2026-11-25
 | 5 | 2026-11-26 | 4단계 절차 1 (C33 답 대신 되물음) | 「데이터 없음」 문구는 다른 화면에서 어디에 쓰나, 보통 무엇을 쓰나 → 저장소 사용처를 보여 줌(No results found. LID-STN-015: Protocol · Tube · Assay Pack Setting / No {대상} found.: Tube · Assay Pack 등록 없음 / There are no tests in progress. / No registered modules available / No item). 추천 No results found. 그대로, 다른 안 No events found. | TI-EVT-P · LI-EVT-P #3 | 'No results found.'로 둔 채 기다림 | No results found. 그대로, 통일 (2026-11-26, 서보경) |
 | 6 | 2026-11-26 | 4단계 절차 2 (예외, 질의 7 결과 보고) | TI-EVT-P · LI-EVT-P 기획 프레임에서 Dim 아래(디스크립션 상자 쪽 세로)가 흰 바탕으로 남음. 세로로도 Dim을 채울지 | TI-EVT-P · LI-EVT-P 0 | 너비 · 세로 가운데만 맞춘 채 둠 | 세로는 그대로 둠 (2026-11-26, 서보경), 고침 없음 |
 | 7 | 2026-11-26 | 4단계 절차 3 (UX 확정 물음) | 사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 하시겠습니까? | 6개 화면 | | UX 확정 (2026-11-26, 서보경) |
-| 8 | 2026-11-26 | 4단계 절차 3 순서 2 · 3 | 기계 검사를 한 번 더 검토할지 (추천 검토함, 절차 1 뒤 C37 ~ C44로 고침) · 요건 1 UI 작업 줄 값 (추천 `대상`: C35 · C30 · C26 · C27 · C40 · C41 배치 · 요소, C33 · C20 · C2 · C34 화면 표기 글자. 디자인 화면은 읽지 않아 그곳 글자는 보지 못함). Ver은 케이스 3이라 묻지 않음 | 요건 1, 6개 화면 | | |
+| 8 | 2026-11-26 | 4단계 절차 3 순서 2 · 3 | 기계 검사를 한 번 더 검토할지 (추천 검토함, 절차 1 뒤 C37 ~ C44로 고침) · 요건 1 UI 작업 줄 값 (추천 `대상`: C35 · C30 · C26 · C27 · C40 · C41 배치 · 요소, C33 · C20 · C2 · C34 화면 표기 글자. 디자인 화면은 읽지 않아 그곳 글자는 보지 못함). Ver은 케이스 3이라 묻지 않음 | 요건 1, 6개 화면 | | 답 대신 검토 질의 9 · 10 요청 (2026-11-26, 서보경) → UX 확정 다시 물음 |
+| 9 | 2026-11-26 | 4단계 절차 2 순서 5 (UX 확정 다시 물음) | 사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 하시겠습니까? | 6개 화면 | | 답 대신 검토 질의 11 · 12 요청 (2026-11-26, 서보경) |
+| 10 | 2026-11-26 | 4단계 절차 2 (예외, 검토 질의 12) | 빨간 글씨를 뺄 때 빨간 취소선 2곳(LI-EVT-P 6 「T-IOS 경우 클릭 시, 윈도우 탐색기가 …」 줄, LI-EVT-01-P 7 「닫기」 블록)은 줄을 지울지, 검은 취소선으로 둘지. 추천 지움 (검토 질의 3 · 8과 같음, 단 UX 확정 뒤에는 블록을 지우지 않는 규칙이 있어 7 블록은 요청자 결정 필요) | LI-EVT-P #6, LI-EVT-01-P #7 | 색만 검정으로 바꾸고 취소선은 둔 채 기다림 | 줄 지움 (2026-11-26, 서보경) → C48. 같은 답에 「참고 색 점검 후 UI 확정」 → 검토 질의 13, 기계 검사, UX 확정으로 봄 |
+| 11 | 2026-11-26 | 4단계 절차 3 순서 3 | 요건 1 UI 작업 줄 값 (추천 `대상`: C46 · C35 · C30 · C26 · C27 · C40 · C41 · C45 배치 · 요소, C33 · C20 · C2 · C34 화면 표기 글자. 디자인 화면은 읽지 않아 그곳 글자는 보지 못함). Ver은 케이스 3이라 묻지 않음. 「UI 확정해줘」를 UX 확정으로 본 것도 함께 알림 | 요건 1 | | `대상 아님` — 우선 UI 작업 없음 (2026-11-26, 서보경). 같은 답에 검토 질의 14 |
+| 12 | 2026-11-26 | 4단계 절차 2 순서 5 (UX 확정 뒤 질의 14를 고쳐 다시 물음) | 사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 하시겠습니까? | 6개 화면 | | UX 확정 (2026-11-26, 서보경) |
+| 13 | 2026-11-26 | 4단계 절차 3 순서 2 | 기계 검사를 한 번 더 검토할까요? (마지막 검사 뒤 LI-EVT-P 1 · 3, LI-EVT-01-P 3 취소선 지움, C49. 추천 검토함) | LI-EVT-P · LI-EVT-01-P | | 하지 않음 (2026-11-26, 서보경) |
+| 14 | 2026-11-26 | 4단계 절차 4 순서 5 (언어셋 비슷한 글자) | 언어셋 DB에 비슷한 글자가 있습니다. 같은 글자로 볼까요? ① `Event Code:` · `Type:` · `Module:` · `Unit:` ↔ LID-EVT-041 · 004 · 012 · 013 (콜론만 다름) ② `Updated Date/Time. {date}` · `Updated by. {id}` ↔ LID-EVT-027 · 028 (마침표 · 값만 다름) ③ `300 μL Tip Storage (1)` · `CFX96 (1)` ↔ 공통 LID-COM-TRM-040 · 029 (번호만 다름) ④ T 목록 요약 `{n} items` · `of` ↔ LID-EVT-044 `{N} of {M} Items` ⑤ `{n} /300자` ↔ LID-EVT-035 `{n}/{max} Characters`. 추천 모두 같은 글자로 봄 | TI · LI-EVT-02-P, TI · LI-EVT-01-P, TI · LI-EVT-P, LI-EVT-01-P 케이스 | Language ID 비운 채 "새로 넣을 줄"에 임시로 둠 | 문구만 봄 — ① `:` 빼고 ② Updated Date/Time · Updated by 문구만 ③ 인덱스 (n) 빼고 ④ Items만. ⑤는 답 없음 → 15로 다시 물음 (2026-11-26, 서보경) |
+| 15 | 2026-11-26 | 4단계 절차 4 순서 5 (14의 ⑤) | `{n} /300자`를 LID-EVT-035 `{n}/{max} Characters`와 같은 글자로 볼지 (①~④는 모두 DB에 있다고 답함). 추천 같은 글자 | LI-EVT-01-P 케이스 Case 1-2 | Language ID 비운 채 "새로 넣을 줄"에 임시로 둠 | 같은 글자 (2026-11-26, 서보경) → "언어셋" 그 줄 대조 `있음 (LID-EVT-035)`, "새로 넣을 줄"에서 지움 |
 | 4 | 2026-11-25 | 1단계 절차 5 질문 7 | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지) | 요건 1 | | 그대로 진행 (2026-11-25, 서보경). 이어서 「1단계까지만 하고 2단계는 멈춤」 (2026-11-25, 서보경) |
 
 ## 이 작업의 논의 대상
@@ -381,5 +437,12 @@ started: 2026-11-25
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
+- 다른 화면의 반영 대기 항목: 없음 (영향 화면 없음)
+- 5단계 정보 업데이트 (2026-11-26, Claude):
+  - IA: 해당 없음 (새 CID 없음, 화면 이름 Event Detail · Event Message는 IA에 이미 있음)
+  - 반영 대기: 작업 중 20개(TI · LI-EVT-P · 01-P · 02-P) → `반영 완료 (2026-11-26)`, `pending/closed.md`로 옮김
+  - L-IOS Client Mode 표: `policy/client-mode-matrix.csv`에 `Event History,Event Message,,,View,O,O,X` 줄 더함 (Q3 답 · POL-EVT-003 규칙 1). User Type 표는 그대로 (값이 같음)
+  - 정책: 해당 없음 (이 작업의 논의 대상 없음)
+  - 언어셋: `language-set/db/event-history.md` 새 줄 22개(LID-EVT-047 Resolution Notes, LID-EVT-048 ~ 064 공통 참조 모듈 · 유닛 이름 17개, ref LID-STN-015 · LID-SPT-025 · 026 · 032), CID 더함 6줄(LID-EVT-005 · 009 · 010, ref LID-IVT-001 · LID-SPT-022 · LID-STN-006), CID 뺌 1줄(LID-EVT-041), 삭제 7줄(LID-EVT-044 · 015 · 026, ref LID-STN-012 · 021 · 022 · LID-INS-018). 항목 이력 35줄. 화면 MD Language ID 42칸 채움 (`Event ID, Code` LID-EVT-002, `{n} /300자` LID-EVT-035 포함). `제거` 줄 OPEN · Consumable은 원본에 없던 글자라 할 일 없음
+  - 화면 변경 이력: `screen-history.md`에 T · L 짝 3줄 (Event History · Event Detail · Event Message)
 - 고친 카탈로그 줄: alert/alert-catalog.csv Confirm_016 사용 화면에 LI-EVT-01-P 더함 (2026-11-26, Q2 답)

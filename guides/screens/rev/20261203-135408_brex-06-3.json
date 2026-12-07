@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-135408_brex-06-3",
+  "by": "Claude",
+  "at": "2026-12-03T13:54:08+09:00",
+  "note": "LI-TSS-LTG-02-01: MS_Group Lots 페이지 기준으로 다시 추출(figma 링크 · title · path · 화면 글자 · 사용 컴포넌트 · 디스크립션 · 머리 문장)",
+  "base": "asis/material-setup/LI-TSS-LTG-02-01.md",
+  "pc": "BREX_06",
+  "req": "LI-TSS-LTG Group Lots: 링크에서 해당되는 화면정의서 모두 수정 업데이트 해줘야 해",
+  "jobId": "J1086",
+  "file": "asis/material-setup/LI-TSS-LTG-02-01.md",
+  "orig": true
+}

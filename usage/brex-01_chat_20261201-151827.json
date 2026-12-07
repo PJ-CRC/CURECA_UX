@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261201-151827",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T15:18:27+09:00",
+  "from": "2026-12-01T15:12:44+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "A는 추천대로 반영해줘 B2는 그냥 둬도 될거 같아. 색까지 쓸 필요 없어. b2말고는 고친 안대로 쓰자. C 이야기하자면 1은 Error 중에…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 14
+  },
+  "calls": 14,
+  "input": 30,
+  "cacheWrite": 46434,
+  "cacheRead": 8857726,
+  "output": 39882,
+  "total": 8944072,
+  "usd": 2.9408
+}

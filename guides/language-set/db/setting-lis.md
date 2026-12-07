@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 46개, 사용 41개 · 삭제 5개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), No results found. ref 줄 더함 (2026-11-27, 20261127-서보경-lis-setting). 행 47개, 사용 42개 · 삭제 5개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -26,8 +26,8 @@
 | LID-STN-268 |  | 사용 | AI 번역 | T | txt | None |  | Keine | Nenhum | Ninguno | Nessuno | Aucun |  | Query Mode 때 Port 표시값 | LIS Setting | TI-STN-04-01-T |
 | LID-STN-206 |  | 사용 | AI 번역 | T | title | LIS Network | LIS 네트워크 | LIS-Netzwerk | Rede LIS | Red LIS | Rete LIS | Réseau LIS |  | 영역 타이틀 | LIS Setting | TI-STN-04-01-T |
 | LID-STN-207 |  | 사용 | 법인 검토 완료 | T | txt | Host Address (IP) | 호스트 주소 (IP) | Host-Adresse (IP) | Endereço do Host (IP) | Dirección del Host (IP) | Indirizzo Host (IP) | Adresse hôte (IP) |  | 필드 레이블 | LIS Setting | TI-STN-04-01-T |
-| LID-STN-208 |  | 사용 | AI 번역 | T | txt | Enter IP Address | IP 주소를 입력하세요 | IP-Adresse eingeben | Insira o Endereço IP | Introduzca la Dirección IP | Inserisci Indirizzo IP | Saisissez l'adresse IP |  | 플레이스홀더 | LIS Setting | TI-STN-04-01-T |
-| LID-STN-269 |  | 사용 | AI 번역 | T | txt | Enter Port |  | Port eingeben | Insira a Porta | Introduzca el Puerto | Inserisci Porta | Saisissez le port |  | Port 플레이스홀더 | LIS Setting | TI-STN-04-01-T |
+| LID-STN-208 |  | 사용 | AI 번역 | T | txt | Enter IP address | IP 주소를 입력하세요 | IP-Adresse eingeben | Insira o Endereço IP | Introduzca la Dirección IP | Inserisci Indirizzo IP | Saisissez l'adresse IP |  | 플레이스홀더 | LIS Setting | TI-STN-04-01-T |
+| LID-STN-269 |  | 사용 | AI 번역 | T | txt | Enter port |  | Port eingeben | Insira a Porta | Introduzca el Puerto | Inserisci Porta | Saisissez le port |  | Port 플레이스홀더 | LIS Setting | TI-STN-04-01-T |
 | LID-STN-209 |  | 삭제 | 법인 검토 완료 | T | title | Get Test Orders |  | Testaufträge abrufen | Obter Pedidos de Teste | Obtener Solicitudes de Prueba | Ottieni Ordini Test | Obtenir les commandes de test |  | Rest API 방식 제거 | LIS Setting | TI-STN-04-01-T |
 | LID-STN-210 |  | 삭제 | 법인 검토 완료 | T | txt | URL |  | - | - | - | - | - |  | Rest API 방식 제거 | LIS Setting | TI-STN-04-01-T |
 | LID-STN-211 |  | 삭제 | 법인 검토 완료 | T | title | Send Test Results |  | Testergebnisse senden | Enviar Resultados de Teste | Enviar Resultados de Prueba | Invia Risultati Test | Envoyer les résultats de test |  | Rest API 방식 제거 | LIS Setting | TI-STN-04-01-T |
@@ -39,6 +39,7 @@
 | LID-STN-006 | ref | 사용 | 법인 검토 완료 | T | txt | Items | 항목 | Einträge | Itens | Elementos | Elementi | Éléments |  | 목록 총 개수 | LIS Setting | TI-STN-04-02-T |
 | LID-STN-271 |  | 사용 | AI 번역 | T | txt | Sample type or LIS code |  | Probentyp oder LIS-Code | Tipo de amostra ou código LIS | Tipo de muestra o código LIS | Tipo di campione o codice LIS | Type d'échantillon ou code LIS |  | 검색 플레이스홀더 | LIS Setting | TI-STN-04-02-T |
 | LID-STN-272 |  | 사용 | AI 번역 | T | txt | Test or LIS code |  | Test oder LIS-Code | Teste ou código LIS | Prueba o código LIS | Test o codice LIS | Test ou code LIS |  | 검색 플레이스홀더 | LIS Setting | TI-STN-04-02-T |
+| LID-STN-015 | ref | 사용 | 법인 검토 완료 | T/L | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 검색 결과 없음 | LIS Setting | TI-STN-04-02-T |
 | LID-STN-146 | ref | 사용 | 법인 검토 완료 | T | txt | No. | 번호 | Nr. | N.º | N.º | N. | N° |  | 테이블 컬럼 값 | LIS Setting | TI-STN-04-02-T |
 | LID-STN-147 | ref | 사용 | 법인 검토 완료 | T | txt | Product Name | 제품명 | Produktname | Nome do Produto | Nombre del Producto | Nome Prodotto | Nom du produit |  | 테이블 컬럼 값 Test Code 화면 | LIS Setting | TI-STN-04-02-T |
 | LID-STN-216 |  | 사용 | 법인 검토 완료 | T | txt | Sample Type Name | 검체 유형명 | Probentyp-Name | Nome do Tipo de Amostra | Nombre del Tipo de Muestra | Nome Tipo Campione | Nom du type d'échantillon |  | 테이블 컬럼 값 Sample Type Code 화면 | LIS Setting | TI-STN-04-02-T |

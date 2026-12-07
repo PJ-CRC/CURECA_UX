@@ -1,0 +1,20 @@
+{
+  "id": "20261204-172643-daye",
+  "at": "2026-12-04T17:26:43+09:00",
+  "pc": "DAYE",
+  "user": "정다예",
+  "os": "windows",
+  "version": "0.33.6",
+  "team": "cureca",
+  "from": "작업규칙_CURECA-3단계-다시쓰기",
+  "title": "extract-screen.js가 숨긴 부모 안의 글자를 읽음",
+  "problem": ".history/guides/tools/figma/extract-screen.js 43 · 47줄이 화면 · 패널 글자를 findAll(n => n.type === \"TEXT\" && n.visible !== false)로 읽어 글자 노드 자신만 봅니다. 그래서 숨긴 부모 안의 글자(예: Event History 케이스의 숨은 Helper 안 `0 /100자`)가 asis 화면 MD에 들어가고, 1 · 2단계가 숨긴 글자를 기존 화면 글자로 읽습니다. 새 3단계 케이스 3은 숨긴 레이어를 따오지 않습니다. 사용 컴포넌트를 세는 79줄은 이미 숨긴 부모를 건너뜁니다. 이 PC에서 직접 고치려 했으나 막혔습니다.",
+  "fix": "프레임 F까지 부모를 거슬러 올라가며 visible === false가 하나라도 있으면 숨은 글자로 보는 shown(n) 도우미를 두고, 43 · 47줄 조건을 n.type === \"TEXT\" && shown(n)으로 바꿉니다. 32줄 주석의 (flow/3-design.md, 2026-11-12)는 (flow/3-design-case1.md 4-3, 2026-11-12)로 바꿉니다.",
+  "files": [
+    ".history/guides/tools/figma/extract-screen.js"
+  ],
+  "status": "반영함",
+  "reply": "",
+  "doneAt": "2026-12-04T17:50:22+09:00",
+  "doneBy": "최고관리자"
+}

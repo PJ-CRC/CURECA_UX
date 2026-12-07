@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 39개, 사용 39개 · 삭제 0개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 47개, 사용 47개 · 삭제 0개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -42,6 +42,14 @@
 | LID-DAS-031 | ref | 사용 | AI 번역 | T | txt | Almost Full |  | Fast voll | Quase Cheio | Casi Lleno | Quasi Pieno | Presque plein | LID-COM-SCD-036 | 폐기물 상태 | Dashboard (All) | TI-ADS |
 | LID-DAS-036 |  | 사용 | AI 번역 | T | title | Instrument Status&Info |  | Gerätestatus und -informationen | Estado e Informações do Instrumento | Estado e Información del Instrumento | Stato e Informazioni Strumento | État et informations de l'instrument |  | 영역 타이틀 | Dashboard (All) | TI-ADS |
 | LID-DAS-037 |  | 사용 | AI 번역 | T | txt | (Instrument Unit : ea) |  | (Geräteeinheit: ea) | (Unidade do Instrumento: ea) | (Unidad del Instrumento: ea) | (Unità Strumento: ea) | (Unité d'instrument : ea) |  | 장비 수량 단위 안내 | Dashboard (All) | TI-ADS |
+| LID-EVT-048 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample Storage | - | - | - | - | - | - | LID-COM-TRM-006 | A 미번역 모듈명 | Dashboard (All) | TI-ADS |
+| LID-EVT-049 | ref | 사용 | AI 번역 | T/L | txt | Consumable Storage | - | - | - | - | - | - | LID-COM-TRM-007 | A 미번역 모듈명 | Dashboard (All) | TI-ADS |
+| LID-EVT-050 | ref | 사용 | AI 번역 | T/L | txt | Sample Pre-treatment | - | - | - | - | - | - | LID-COM-TRM-008 | A 미번역 모듈명 | Dashboard (All) | TI-ADS |
+| LID-EVT-051 | ref | 사용 | 법인 검토 완료 | T/L | txt | High-throughput Extraction | - | - | - | - | - | - | LID-COM-TRM-009 | A 미번역 모듈명 | Dashboard (All) | TI-ADS |
+| LID-EVT-052 | ref | 사용 | 법인 검토 완료 | T/L | txt | Flexible Extraction | - | - | - | - | - | - | LID-COM-TRM-011 | A 미번역 모듈명 | Dashboard (All) | TI-ADS |
+| LID-SPT-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | PCR Setup | - | - | - | - | - | - | LID-COM-TRM-003 | 검사 단계명 | Dashboard (All) | TI-ADS |
+| LID-SPT-032 | ref | 사용 | 법인 검토 완료 | T/L | txt | Plate Sealing | - | - | - | - | - | - | LID-COM-TRM-004 | 검사 단계명 | Dashboard (All) | TI-ADS |
+| LID-EVT-053 | ref | 사용 | 법인 검토 완료 | T/L | txt | Universal PCR | - | - | - | - | - | - | LID-COM-TRM-014 | A 미번역 모듈명 | Dashboard (All) | TI-ADS |
 | LID-LOG-028 | ref | 사용 | AI 번역 | T | btn | Shut Down |  | Herunterfahren | Encerrar | Apagar | Spegni | Éteindre | LID-COM-MEN-043 | LNB 시스템 종료 버튼 | Dashboard (All) | TI-ADS |
 | LID-STN-076 | ref | 사용 | AI 번역 | T | txt | Admin | - | - | - | - | - | - | LID-COM-SCD-050 | LNB 권한 표시 | Dashboard (All) | TI-ADS |
 | LID-STN-075 | ref | 사용 | AI 번역 | T | txt | User | 사용자 | Benutzer | Utilizador | Usuario | Utente | Utilisateur | LID-COM-SCD-051 | LNB 권한 표시 | Dashboard (All) | TI-ADS |
@@ -53,3 +61,4 @@
 | 2026-11-17 | 언어셋 v0.05 엑셀 목록 시트에서 옮겨 원본으로 만듦 | 사용자 요청 (서보경) |
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 25칸 채움(그중 공통 글자로 9칸) (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
+| 2026-12-03 | 작업 기록 20261202-서보경-dashboard-all 5단계 언어셋 반영: Module 이름 ref 8줄 더함 (`db/history.md` 항목 이력 2026-12-03 줄) | 작업 기록 20261202-서보경-dashboard-all (Workbench R012, 서보경) |

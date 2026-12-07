@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261202-164437",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T16:44:37+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "LIS Setting_tobe(완료)",
+  "frame": "TI-STN-04-02-T",
+  "nodeId": "3893:21",
+  "type": "",
+  "text": "LIS Setting_tobe 디스크립션 점검 정리",
+  "note": "Interface Configuration · Code Mapping 디스크립션을 점검해 화면 정의서 MD와 Figma 패널을 함께 고침(18블록).\n- 틀린 곳: 패널 (6) 줄 순서, Case 1 번호(3-1 → 3 · 3-2, 3-2 → 3-3) · 가운데 장면 값(Push Mode), 검색 대상(Code Type마다), T-IOS only · 데이터 키 이름, 번호 괄호 표기, Items 표기, Placeholder 대소문자(언어셋 LID-STN-208 · 269), 패널 화면 이름, 바뀐 이력 문구\n- 결정 반영: [Save] 활성화 조건 두 탭 같게(화면 [Save] Disabled), 탭 이동 시에도 Confirm_016(수정 사항이 있을 때만), 검색은 부분 일치 · 입력 즉시\n- 중복 정리: 3-2 · 3-3과 4, 2-2, 2-1, 5-1을 5에 합침\n- 번호 표시: Code Mapping 1 · 2 · 2-2 · 4-1 자리, Case 번호 세로 고정 위(MIN). 점검 22 통과\n- 반영 대기 TI-STN-04-02-T-R03 반영 완료로 닫음",
+  "shot": "shots/brex-01_20261202-164437.jpg"
+}

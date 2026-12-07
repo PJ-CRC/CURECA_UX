@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261201-221434",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T22:14:34+09:00",
+  "from": "2026-12-01T21:58:17+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "이거 왜 이렇게 말도 안되게 되어있는지 체크해줘. 디스크립션 번호를 어떻게 이렇게하고, 1번의 아이콘은 왜 common ux에서 갖고 왔는데 다…",
+  "turns": 3,
+  "models": {
+    "claude-opus-5-5": 34
+  },
+  "calls": 34,
+  "input": 74,
+  "cacheWrite": 570406,
+  "cacheRead": 18974411,
+  "output": 58424,
+  "total": 19603315,
+  "usd": 9.5269
+}
