@@ -408,7 +408,7 @@ function readGuides(T) {
       if (isFiles && !(info && info.file && revOk(path.join(rd, rn, ...String(info.file).replace(/\.\.\//g, '_up/').split('/'))))) continue;
       const checks = files.filter((n) => n.startsWith(rn + '.check-') && n.toLowerCase().endsWith('.json')).map((n) => core.readJson(path.join(rd, n))).filter((x) => x != null).map((x) => Object.assign(x, { mine: x.pc === C.pcName }));   // mine: 이 PC 찾기(2026-12-07)
       const s = (k) => (info && info[k] != null ? String(info[k]) : '');
-      revs.push({ rev: rn, at: s('at'), by: s('by'), note: s('note'), base: s('base'), req: s('req'), jobId: s('jobId'), file: s('file'), checks });
+      revs.push({ rev: rn, at: s('at'), by: s('by'), note: s('note'), base: s('base'), req: s('req'), jobId: s('jobId'), file: s('file'), pc: s('pc'), checks });
     }
     const last = revs.length ? revs[revs.length - 1] : null;
     /* 마지막 수정본이 아직 원본에 없으면(orig 표시 없음) 원본으로 옮긴다 */
@@ -1331,9 +1331,10 @@ on('GET', '/api/sheet/data', async ({ q, T, res, send, sendJson }) => {
 });
 
 // 쓰기 API(2단계)
-const helpers = { pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key) => require('./keys').showTab(key), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, sheetCheck, isStageDoc, setupEnv: () => { envCache = null; return setupEnv(); } };
+const helpers = { pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key) => require('./keys').showTab(key), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, sheetCheck, isStageDoc, specDoc, specFiles, pendingPaths, readPendingTable, screenHead, readWorkLog, firstPath, setupEnv: () => { envCache = null; return setupEnv(); } };
 require('./figma')(on, helpers);   // Figma 토큰(REST API) — 캡처. writes.js가 요청 완료 때 helpers.figmaAfterDone을 부른다
 require('./writes')(on, helpers);
+require('./policy')(on, helpers);   // 정책 변경 내역 · 모아 보기 · 화면 뒤처짐 · 직접 수정 자동 수정본(2026-12-07)
 require('./selfupdate')(on, helpers);   // 켜 둔 채 업데이트(2026-11-30, 위쪽 메뉴 [지금 업데이트])
 
 module.exports = { helpers, find, routes, testKey, projDir, readProj, keyOf, workKey, azureRefresh, hasAzPat };

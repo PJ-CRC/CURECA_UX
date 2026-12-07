@@ -1370,7 +1370,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   /* ══ 논의 대상(한 탭): 규칙 저장소 discussions/DS-*.md (reference-rules/discussions.md, 2026-11-12) ══
      임시 정책 · 내부 논의 · 고객 논의를 따로 두지 않고 리스트 하나. 상태 넷(논의 중 · 결정 · 보류 · 종료), 묶음 여섯.
      [답변하기]·[반영 정리안] → Claude 정리안(작업 plan · answer) → [확인 · 반영](answer-apply): 결정 줄 · 6절 반영 · 정책서 · 반영 대기 항목 */
-  var DS = null, planSel = '', plStat = 'open', dForm = null, nForm = null;
+  var DS = null, planSel = (function(){ var v = new URLSearchParams(location.search).get('d') || ''; return /^DS-\d{4}$/.test(v) ? v : ''; })(), plStat = 'open', dForm = null, nForm = null;   // ?tab=decisions&d=DS-…(2026-12-07, 정책서 변경 내역 · 모아 보기 링크)
   var PVS = [], DISC = null;   // 예전 임시 정책 · 논의(새 흐름에서 없앰). DISC는 DS를 다 읽었는지 표시로만 남긴다
   var DS_GROUPS = [
     { k: 'g1', label: '1. 결정 · 반영할 것', about: '결정했는데 아직 반영하지 않은 것 (가장 먼저 처리)', f: function(x){ return x.status === '결정' && !x.work; } },

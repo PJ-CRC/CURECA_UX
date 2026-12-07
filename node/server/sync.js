@@ -188,4 +188,4 @@ function start(logFn) {
   try { fs.rmSync(F.lock(), { force: true }); } catch (e) {}   // 지난 실행이 남긴 잠금(대화형 동기화 중 서버가 꺼진 것)
   timer = setTimeout(tick, 300);
 }
-module.exports = { start, runSync, git };
+module.exports = { start, runSync, git, gitEnv: () => ENV || (ENV = gitEnv()) };
