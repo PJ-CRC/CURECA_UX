@@ -181,6 +181,32 @@ started: 2026-12-02
 ## 설계
 <!-- 3단계. 틀은 flow/3-design.md "남는 것". 질문 대기 · 변경 확인은 이 절이 아니라 아래 표에 적음 -->
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| TI-STN-06 (T-IOS 단독, L 없음) | 3 | 1 | [TI-STN-06](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5341-613) | [TI-STN-06](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5341-614) | 그림 (2026-12-07) · [TI-STN-06/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5342-436) |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (바탕 도형) | 데이터 없는 틀 | TI-STN-06 화면 전체 · Case 1-1 · 2-1 | 기존 화면에서 따옴 | 사각형 1개 1701×983, 모서리 0, `#E9EDF4`, 글자 0, 인스턴스 0 (`3543:595094`) | [5341:614](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5341-614) |
+| 영역 바탕 4개 (바탕 도형) | 데이터 없는 틀 (Use SMTP Feature · Server · SMTP Authentication · Security Method 영역) | TI-STN-06 1 · 2 · 3 · 4 | 기존 화면에서 따옴 | 사각형 4개 1647×81 · 1647×158 · 1647×325 · 1647×136, 모서리 3, `#FFFFFF`, 글자 0, 인스턴스 0 (`3543:595151` · `595115` · `595124` · `595159`). Case 2-1은 원본 케이스처럼 SMTP Authentication 바탕을 메시지 높이만큼 줄임 | [5341:614](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5341-614) |
+| 화면 제목 · 영역 제목 · 항목 이름 글 (글자) | Common UX에 없음 (화면 제목 · 영역 제목 · 라벨 글, COMM-5-t는 Label 칸이 있으나 아래 "찾은 것" 2) | TI-STN-06 화면 제목 · 1 · 2 · 3 · 4 | 기존 화면에서 따옴 | 글자 1개씩: 화면 제목 Inter Bold 24 `#000000`, 영역 제목 Inter Bold 16 `#1A1F23`, 항목 이름 Inter Regular 14 `#1A1F23` 너비 155 (`3543:595113` · `595126` · `595160` · `595118` 등) | [5341:614](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5341-614) |
+| 선택지 이름 글 (글자) | Common UX 부품 옆 글 (Circle Radio Button은 원만 있어 옆에 글을 따로 둠, COMM-5-q 예시와 같은 Inter Regular 14 · 간격 8) | TI-STN-06 1 · 3 · 4 | 신규로 만듦 | | [5341:614](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5341-614) |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| Password 칸 눈 아이콘(보기 버튼) 동작 (뒤 단계용 확인 항목 1) | COMM-5-t Password Input: 보기 버튼 상시 노출, 선택 시 표시 · 다시 선택 시 마스킹. 디스크립션 3에 `공통 UX 참고 : COMM-5-t`로 둠 |
+
+### 찾은 것
+- 원본 기획 프레임 LNB에서 `Account Setting`이 선택돼 있고 2 Depth 이름이 지금 IA와 다름(공통 영역). `Navigation/LNB` T-IOS (Single) · 열린 메뉴 = Setting으로 그리고 `SMTP Setting`만 Selected = On (`flow/3-design.md` 4-4의 5)
+- 규칙에 없어 판단한 곳 1: 입력 칸은 `Text Input` Label Position = Left · Size M · Label 끔으로 그리고 항목 이름을 따로 둠. 인스턴스에서 Label 칸 너비를 바꿀 수 없어(Label Wrap HUG) 원본 배치(라벨 155 · 입력 칸 x 185 · 너비 400)를 지킬 수 없음. LIS Setting_tobe(완료)와 같은 방법. Password=On Variant는 Label 속성을 꺼도 Label 칸이 보여 그 레이어를 숨김
+- 규칙에 없어 판단한 곳 2: [Verify]는 원본과 같은 `Square` Outlined · L(140 너비)로 그림. comm-index 가르는 법의 놓인 곳 줄(검색 · Popup · 화면 하단 · 영역 머리 · 표 칸)에 들지 않아 원본 Variant 그대로 둠
+- 아이콘: Info Box 아이콘은 원본이 컴포넌트가 아닌 그림이라 이름으로 고름 — 성공 `Interface/Check_Circle_Outlined`, 실패(Case 1) `Interface/Exclamation_Circle_Outlined`
+- 원본 Case 2(Disable)에는 [Verify] 결과 메시지가 없고 아래 영역이 올라가 있어 원본대로 메시지를 빼고 그림. 원본 Case 2는 SMTP Server · Port Number · Authentication Status · User ID · Password · Encryption까지 모두 비활성으로 그려져 있으나 디스크립션은 [Verify] · [Save]만 적음 (그림은 원본대로, 관련 질문 Q6)
+- 케이스 그림: 원본 케이스는 화면 전체를 줄여 그렸고, 1:1 크기 화면 전체로 옮김(달라지는 곳이 화면 여러 곳)
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
