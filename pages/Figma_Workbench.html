@@ -418,6 +418,8 @@ li[aria-expanded="false"]>ul{display:none}
 .pd-it p{margin:0;overflow-wrap:anywhere;color:var(--ink)}
 .pd-it p s{text-decoration:none;color:var(--ink-3)}
 .pd-it small{display:block;font-size:12px;color:var(--ink-3);overflow-wrap:anywhere}
+.pd-it small a{color:var(--warn);font-weight:700}
+.pd-stl{border-style:dashed}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px}
 /* 레이아웃 선택: 버튼 → 9개 와이어프레임 이미지 중에서 고른다 */
@@ -1506,11 +1508,18 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
 
   /* 반영 대기(GET /api/backlog, 지금 팀의 규칙 저장소 screens/): 정책서 · 기준데이터 등이 바뀌어 이 화면에 반영해야 할 항목.
      프레임 ↔ 화면 정의서: 머리말 figma: 링크(파일 키 + 노드 ID)가 그 프레임이거나, 프레임 이름 첫 낱말이 CID(같으면 우선, 아니면 「CID-」로 시작하는 가장 긴 CID) */
-  var BLG = null, pdSig = '';
+  /* 정책 변경 뒤 확인 필요(2026-12-07, GET /api/policy/stale): 연결된 정책이 화면 정의서보다 나중에 바뀌었는데 반영 대기 항목이 없는 화면 - 반영 대기와 같은 칸에 같이 보인다(s.stale) */
+  var BLG = null, pdSig = '', STL = { doc: '', spec: '' };
   function loadBLG(){
     if (location.protocol === 'file:') return Promise.resolve();
-    return fetch('/api/backlog', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
-      .then(function(d){ if (!d) return; var s = JSON.stringify(d.items || []); if (s === pdSig) return; pdSig = s; BLG = d.items || []; if (cur) renderTarget(); });
+    var j = function(u){ return fetch(u, { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); };
+    return Promise.all([j('/api/backlog'), j('/api/policy/stale')]).then(function(r){
+      var d = r[0], st = r[1] && !r[1].error ? r[1] : null; if (!d) return;
+      var by = (st && st.byCid) || {}, sc = (st && st.screens) || {}, seen = {};
+      var items = (d.items || []).map(function(s){ seen[s.cid] = 1; return by[s.cid] ? Object.assign({}, s, { stale: by[s.cid] }) : s; });
+      Object.keys(by).forEach(function(c){ if (!seen[c]) { var x = sc[c] || {}; items.push({ cid: c, title: x.title || '', fileKey: x.fileKey || '', nodeId: x.nodeId || '', rows: [], stale: by[c] }); } });
+      var s = JSON.stringify(items); if (s === pdSig) return; pdSig = s; BLG = items; STL = { doc: (st && st.doc) || '', spec: (st && st.spec) || '' }; if (cur) renderTarget();
+    });
   }
   function pdOf(f){
     if (!BLG || !f) return [];
@@ -1527,18 +1536,23 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     var el = $('pdNote'); if (!el) return;
     var list = []; (frames || []).forEach(function(f){ pdOf(f).forEach(function(s){ if (list.indexOf(s) < 0) list.push(s); }); });
     if (!list.length) { el.hidden = true; return; }
-    var wait = 0, doing = 0;
-    list.forEach(function(s){ s.rows.forEach(function(r){ if (/^대기/.test(r.st)) wait++; else doing++; }); });
+    var wait = 0, doing = 0, stale = 0;
+    list.forEach(function(s){ s.rows.forEach(function(r){ if (/^대기/.test(r.st)) wait++; else doing++; }); if (s.stale) stale += s.stale.length; });
     var cids = list.map(function(s){ return s.cid; });   // 요약 줄 툴팁(화면 이름은 펼친 목록 머리에)
     $('pdSum').innerHTML = '<svg class="pd-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 1.8 15 14H1z" stroke-linejoin="round"/><path d="M8 6.5v3.2M8 11.6v.1" stroke-linecap="round"/></svg>' +
       '<span class="pd-t">' + (general ? '이 페이지 화면에' : '이 화면에') + ' 반영할 항목</span>' +
-      (wait ? '<span class="pd-n">대기 ' + wait + '</span>' : '') + (doing ? '<span class="pd-n doing">작업 중 ' + doing + '</span>' : '') +
+      (wait ? '<span class="pd-n">대기 ' + wait + '</span>' : '') + (doing ? '<span class="pd-n doing">작업 중 ' + doing + '</span>' : '') + (stale ? '<span class="pd-n doing" title="연결된 정책이 화면 정의서보다 나중에 바뀜(반영 대기 항목 없음)">정책 변경 ' + stale + '</span>' : '') +
       '<svg class="chev" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
     $('pdSum').title = cids.join(', ');
     /* 항목마다 칸 하나: ID · 타입 · (작업 중이면 상태) / 바꿀 것 / 지금 · 근거 */
     $('pdList').innerHTML = '<div class="pd-body">' + list.map(function(s){
-      return '<section class="pd-scr"><div class="pd-hd"><b>' + esc(s.cid) + '</b><span>' + esc(s.title || '') + ' · ' + s.rows.length + '항목</span>' +
-        '<a href="Work.html?tab=backlog&amp;s=' + encodeURIComponent(s.cid) + '" target="_blank" rel="noopener" title="작업 › 화면설계서 작업대기에서 이 화면 보기(항목을 골라 Case 1 요청)">작업대기에서 보기</a></div><ol>' +
+      var stl = (s.stale || []).map(function(x){
+        return '<li class="pd-it pd-stl"><header><b>' + esc(x.pol) + '</b><i>정책 변경 뒤 확인 필요</i></header><p>' + esc(x.title || '') + '</p>' +
+          '<small>정책 바뀜 ' + esc(String(x.polAt || '').slice(0, 16).replace('T', ' ')) + ' · 화면 정의서 마지막 수정 ' + esc(String(x.scrAt || '-').slice(0, 16).replace('T', ' ')) + ' · <a href="UX_Guide.html?g=' + encodeURIComponent(STL.doc || 'policy') + '&amp;px=hist#' + encodeURIComponent(x.pol) + '" target="_blank" rel="noopener">무엇이 바뀌었나</a></small></li>';
+      }).join('');
+      return '<section class="pd-scr"><div class="pd-hd"><b>' + esc(s.cid) + '</b><span>' + esc(s.title || '') + (s.rows.length ? ' · ' + s.rows.length + '항목' : '') + '</span>' +
+        (s.rows.length ? '<a href="Work.html?tab=backlog&amp;s=' + encodeURIComponent(s.cid) + '" target="_blank" rel="noopener" title="작업 › 화면설계서 작업대기에서 이 화면 보기(항목을 골라 Case 1 요청)">작업대기에서 보기</a>'
+          : '<a href="UX_Guide.html?g=' + encodeURIComponent(STL.spec || 'screens') + '#' + encodeURIComponent(s.cid) + '" target="_blank" rel="noopener" title="화면 정의서에서 이 화면 보기(고칠 것이 없으면 [확인함])">화면 정의서에서 보기</a>') + '</div><ol>' + stl +
         s.rows.map(function(r){
           return '<li class="pd-it"><header><b>' + esc(r.n) + '</b>' + (r.kind ? '<i>' + esc(r.kind) + '</i>' : '') + (/^대기/.test(r.st) ? '' : '<em>' + esc(r.st) + '</em>') + '</header>' +
             '<p>' + esc(r.to || r.now) + '</p>' +
@@ -2448,7 +2462,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     var cb = e.target.closest('[data-close]');
     if (cb) {
       var cid = cb.dataset.close;
-      WB.prompt('종료 처리\n' + cid + ' 요청을 더 하지 않고 「완료」로 닫습니다. 이유를 적어 주세요(비워도 됩니다).', '', { ok: '종료 처리' }).then(function(why){
+      window.WB.prompt('종료 처리\n' + cid + ' 요청을 더 하지 않고 「완료」로 닫습니다. 이유를 적어 주세요(비워도 됩니다).', '', { ok: '종료 처리' }).then(function(why){
         if (why === null) return;
         cb.disabled = true;
         return post({ action: 'close', id: cid, reason: why }).then(function(d){ say(cid + ' 요청을 종료 처리했습니다.'); return d; })

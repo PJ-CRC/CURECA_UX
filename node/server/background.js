@@ -55,6 +55,9 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
 
   // ── 깃 동기화(Sync-Tick): 2026-11-16부터 서버 안에서 돈다(sync.js — 예전 history_sync.ps1 · .sh 반복 프로세스 대신, 윈도우 · 맥 같은 코드).
   //  .history_sync_off(이 PC만 끔) · .history_sync_now(바로) · .history_sync.lock(대화형 연결 중 쉼)은 sync.js가 본다
+  // ── 직접 고친 UX 문서 자동 수정본(2026-12-07, policy.js): 켠 지 30초 뒤, 그 뒤 1분마다 ──
+  try { if (h.autoRevStart) h.autoRevStart(log); } catch (e) { errLog('자동 수정본', e); }
+
   let syncStarted = false;
   function syncTick() {
     if (syncStarted) return; syncStarted = true;

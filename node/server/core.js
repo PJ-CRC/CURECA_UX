@@ -236,7 +236,8 @@ function meInfo() {
     menus: MENUS.map((m) => ({ key: m.key, label: m.label, page: m.pages[0], pages: m.pages, admin: !!m.admin, write: String(m.write || '') })),
     allowed, writes: req ? userWrites(u) : WRITE_KEYS.slice(), first: first || 'Account.html',
     teams: teamList(myTeams()), team: currentTeam(), teamMenus: TEAM_MENUS.slice(),
-    dev: exists(path.join(C.root, 'workbench', 'dev.flag')) };   // 개발 PC만 「감시 상태」 메뉴(2026-11-19)
+    dev: exists(path.join(C.root, 'workbench', 'dev.flag')),   // 개발 PC만 「감시 상태」 메뉴(2026-11-19)
+    pc: C.pcName };   // 이 PC 이름(2026-12-07): 수정본 기록의 pc와 맞춰 「이 PC에서 고친 문서」를 가린다(UX_Guide chgShow)
 }
 
 // ── 작업 내역 초기화(2026-11-24, v1.0.0 전) ──

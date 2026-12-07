@@ -566,6 +566,70 @@ html.embed,html.embed body{overflow:hidden}
 .sysk.diff{background:var(--accent-soft);color:var(--accent)}
 .sysk.todo{background:var(--warn-soft);color:var(--warn)}
 .sysn{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-size:12px;font-weight:700;vertical-align:1px}
+/* 정책 변경 내역 · 모아 보기 · 화면 뒤처짐(2026-12-07) */
+.pbtn{flex:none;height:28px;margin-top:2px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink-2);font-size:12.5px;font-weight:700;cursor:pointer}
+.pbtn:hover{border-color:var(--accent);color:var(--accent)}
+.pbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.lnk{border:0;background:none;padding:0;color:var(--accent);font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.lnk:disabled{opacity:.5;cursor:default}
+html.doc-ro [data-staleok]{display:none}
+.polx{margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.polx-tabs{display:flex;align-items:center;gap:4px;padding:6px 8px 0;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.polx-tabs [role=tab]{border:0;background:none;padding:8px 12px;border-bottom:2px solid transparent;font-size:13.5px;font-weight:700;color:var(--ink-3);cursor:pointer}
+.polx-tabs [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.polx-tabs [role=tab] b{font-weight:700;color:var(--ink-3);margin-left:2px}
+.polx-x{margin-left:auto;border:0;background:none;width:28px;height:28px;border-radius:6px;color:var(--ink-3);cursor:pointer}
+.polx-x:hover{background:var(--surface)}
+.polx-body{padding:16px 20px 18px}
+.polx-cmp{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:12px;font-size:13px;color:var(--ink-3)}
+.polx-cmp label{display:flex;align-items:center;gap:6px}
+.polx-cmp select{height:30px;max-width:340px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font-size:13px}
+.polx-sum{padding:14px 16px;border-radius:10px;background:var(--surface-2)}
+.polx h5{margin:14px 0 6px;font-size:13px;font-weight:800;color:var(--ink-2)}
+.polx-sum h5:first-child{margin-top:0}
+.polx ins{text-decoration:none;background:rgba(46,160,67,.18);border-radius:3px}
+.polx del{color:var(--ink-3);background:rgba(229,83,75,.14);border-radius:3px}
+.polx-rules,.polx-fm,.polx-lines,.polx-why,.polx-refl,.polx-list,.polx-tl{list-style:none;margin:0;padding:0}
+.polx-rules li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.polx-rules li:first-child{border-top:0}
+.polx-k{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.polx-rules .add .polx-k{color:var(--ok)}
+.polx-rules .del .polx-k{color:var(--red)}
+.polx-t{font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.polx-fm li,.polx-lines li,.polx-refl li,.polx-list li{padding:4px 0;font-size:13.5px;line-height:1.6}
+.polx-fm code{font-size:12px;padding:1px 6px;border-radius:5px;background:var(--surface);margin-right:4px}
+.polx-why li{font-size:13.5px;padding:2px 0}
+.polx-d{display:inline-block;min-width:88px;color:var(--ink-3);font-size:12.5px;font-variant-numeric:tabular-nums}
+.polx-note{margin:6px 0 0;font-size:13px;color:var(--ink-2)}
+.polx-h{display:flex;align-items:baseline;gap:8px;margin:22px 0 8px;font-size:14.5px;font-weight:800}
+.polx-h span{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.polx-tl > li{padding:12px 0;border-top:1px solid var(--line)}
+.polx-tl > li.cur{background:var(--accent-soft);margin:0 -12px;padding:12px;border-radius:8px;border-top-color:transparent}
+.polx-tlh{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.polx-tlh b{font-size:13.5px}
+.polx-tlh .lnk{margin-left:auto}
+.polx-brief{margin:4px 0;font-size:13px;color:var(--ink-2)}
+.polx-src{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.polx-src.raw{background:var(--surface-2);color:var(--ink-3)}
+.polx-st{display:inline-block;font-style:normal;font-size:12px;font-weight:700;padding:1px 8px;border-radius:7px;white-space:nowrap;background:var(--surface-2);color:var(--ink-2);margin-right:4px}
+.polx-st.wait{background:var(--warn-soft);color:var(--warn)}
+.polx-st.doing{background:var(--accent-soft);color:var(--accent)}
+.polx-st.done{background:var(--ok-soft);color:var(--ok)}
+.polx-st.stale{background:var(--red-soft);color:var(--red)}
+.polx a,.sc-stale a{color:var(--accent);text-decoration:none}
+.polx a:hover,.sc-stale a:hover{text-decoration:underline}
+.polx-tbl table{font-size:13px}
+.polx-more summary{cursor:pointer;font-size:13px;color:var(--ink-2);margin:6px 0}
+.polx-foot{margin-top:14px}
+.polx-was{margin-bottom:4px}
+.sc-chip.stale{background:var(--red-soft);color:var(--red)}
+.sc-stale{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:var(--red-soft);font-size:13.5px}
+.sc-stale p{margin:0 0 6px}
+.sc-stale b{color:var(--red)}
+.sc-stale ul{margin:0;padding-left:18px}
+.sc-stale li{padding:2px 0}
+.sc-stale a{color:var(--accent);font-weight:700}
+@media (max-width:720px){.polx-rules li{grid-template-columns:1fr;gap:2px}.polx-body{padding:12px}}
 </style>
 </head>
 <body>
@@ -922,7 +986,7 @@ html.embed,html.embed body{overflow:hidden}
       }
       FILES = FILEMAP = null;
       return Promise.all([metaP, fetch(g.mdPath || base + 'guide.md', { cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.text(); })]);
-    }).then(function(d){ meta = d[0]; head(meta); fit(); delShow(); if (d[2]) return pendLoad().then(function(){ scBuild(d[2]); fixes(); }); build(d[1], keepSec); fixes(); itemDates(); }, function(e){ if (e) console.error('UX 문서 불러오기 실패', e); fail('이 가이드를 찾지 못했습니다: ' + id); });
+    }).then(function(d){ meta = d[0]; head(meta); fit(); delShow(); if (d[2]) return pendLoad().then(function(){ scBuild(d[2]); fixes(); staleLoad(); }); build(d[1], keepSec); fixes(); itemDates(); }, function(e){ if (e) console.error('UX 문서 불러오기 실패', e); fail('이 가이드를 찾지 못했습니다: ' + id); });
   }
   /* 권한: 「UX 문서 · 쓰기」가 없으면 보기만 — 수정 요청 버튼 · 수정 반영 안내(연관 항목 찾기 등)를 숨긴다(서버도 막는다) */
   fetch('/api/me', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(m){
@@ -931,6 +995,7 @@ html.embed,html.embed body{overflow:hidden}
     /* 보기 전용(2026-12-04): [문서 수정] 대신 「Claude 답변」 - 지난 수정 요청 · 답만 본다 */
     var eb = $('editBtn'); if (!can && eb.firstChild && eb.firstChild.nodeType === 3) { eb.firstChild.nodeValue = 'Claude 답변'; eb.title = '이 문서의 지난 수정 요청과 Claude 답을 봅니다(보기 전용)'; }
     ADMIN = !!(m.user && m.user.admin); delShow();
+    if (m.pc && m.pc !== THIS_PC) { THIS_PC = m.pc; if ($('chgBox')) $('chgBox').dataset.sig = ''; }
   }).catch(function(){});
   load();
 
@@ -967,7 +1032,7 @@ html.embed,html.embed body{overflow:hidden}
   /* 내가 적용한 문서가 바뀜(2026-12-04): 「고칠 화면 찾기」 안내는 고친 PC의 작업에만 붙어, 같은 문서를 쓰는 다른 작업자에게는 오지 않았다(ux-docs.md 약속과 다름).
      공유되는 수정 이력(G.revs, 깃)에서 이 PC가 마지막으로 본 뒤 생긴 수정본 중 이 PC 작업(revTo)이 아닌 것을 알리고 [고칠 화면 찾기 요청].
      본 수정본은 이 PC 브라우저(localStorage)에 남긴다. 처음 여는 PC는 지금까지 것을 본 것으로 둔다. 원본 파일 직접 수정(수정본 없음)은 알 수 없다 */
-  var chgPend = null;
+  var chgPend = null, THIS_PC = '';   // THIS_PC: /api/me의 pc(이 PC 이름) - 수정본 기록의 pc와 같으면 이 PC에서 고친 것
   function seenKey(){ return 'cux.seenRev.' + (TEAM || 'cureca') + '.' + id; }
   function chgShow(all){
     var box = $('chgBox'); if (!box) return;
@@ -991,9 +1056,12 @@ html.embed,html.embed body{overflow:hidden}
       return;
     }
     chgPend = { last: last, revFrom: un[0].base || '', revTo: un[un.length - 1].rev, text: un.map(function(r){ return '「' + (r.file ? fileTitle(r.file) : (meta.title || id)) + '」 ' + (r.note || '') + (r.req ? ' (요청: ' + r.req + ')' : ''); }).join('\n') };
+    /* 이 PC에서 고친 수정본(2026-12-07): 채팅 등 작업 없이 고친 것은 mineRev에 없어 여기 온다 - 「다른 PC에서 고친」 대신 이 PC 문구 */
+    var here = !!THIS_PC && un.every(function(r){ return r.pc === THIS_PC; });
     box.innerHTML = head +
-      '<p class="tip">이 문서는 이 PC의 작업 기준입니다. 다른 작업자(PC)가 고친 것이라 이 PC에는 「' + checkWord() + ' 찾기」 안내가 오지 않았습니다.' + (cov.length ? ' 그중 ' + cov.length + '건은 ' + who + '.' : '') + '</p>' +
-      '<div class="act"><button type="button" class="btn pri sm" data-chgcheck>' + checkWord() + ' 찾기 요청' + (cov.length ? '(나머지 ' + un.length + '건)' : '') + '</button><button type="button" class="btn sm" data-chgok>확인 (찾지 않음)</button></div></section>';
+      '<p class="tip">' + (here ? '이 PC에서(채팅으로) 고친 문서입니다. 같이 고쳐야 할 화면 · 문서가 있는지 찾아보거나, 이미 직접 고쳤으면 [직접 확인함]을 누르세요.'
+        : '다른 PC에서 고친 문서입니다(이 PC의 작업 기준). 이 수정 때문에 같이 고쳐야 할 화면 · 문서가 있는지 찾아보려면 [' + checkWord() + ' 찾기 요청]을 누르세요.') + (cov.length ? ' 그중 ' + cov.length + '건은 ' + who + '.' : '') + '</p>' +
+      '<div class="act"><button type="button" class="btn pri sm" data-chgcheck>' + checkWord() + ' 찾기 요청' + (cov.length ? '(나머지 ' + un.length + '건)' : '') + '</button><button type="button" class="btn sm" data-chgok>' + (here ? '직접 확인함' : '찾지 않음') + '</button></div></section>';
   }
   /* 찾기 결과 공유(2026-12-07): 찾기 작업은 PC마다 따로지만, 서버가 수정본 옆에 남기는 check 파일(rev/{수정본}.check-{PC}-{작업}.json, 깃 공유)이
      /api/guides의 revs[].checks로 온다. 이것으로 「누가 찾음 · 찾는 중 · 반영함」을 모든 PC에 보이고, 같은 수정을 다시 찾거나 두 번 반영하지 않게 한다.
@@ -1847,7 +1915,7 @@ html.embed,html.embed body{overflow:hidden}
     scShow(first, true, !SC.byCid[want]);
   }
   function scChips(s){
-    return (s.wait ? '<em class="sc-chip warn">반영 대기 ' + s.wait + '</em>' : '') + (s.doing ? '<em class="sc-chip">작업 중 ' + s.doing + '</em>' : '') + (!s.o.basis && !s.o.rules_version ? '<em class="sc-chip">기준 기록 전</em>' : '');
+    return (s.wait ? '<em class="sc-chip warn">반영 대기 ' + s.wait + '</em>' : '') + (s.doing ? '<em class="sc-chip">작업 중 ' + s.doing + '</em>' : '') + (!s.o.basis && !s.o.rules_version ? '<em class="sc-chip">기준 기록 전</em>' : '') + (STALE[s.cid] ? '<em class="sc-chip stale" title="연결된 정책이 이 화면 정의서보다 나중에 바뀜(반영 대기 없음)">정책 변경 ' + STALE[s.cid].length + '</em>' : '');
   }
   /* T-IOS · L-IOS 표시(2026-11-17): TI · LI 화면은 이름이 같아(「Overview Tab」이 둘) 목록 · 제목에서 구분되게 */
   function scEnvOf(cid){ var m = /^(?:M-)?(TI|LI)-/.exec(String(cid || '')); return m ? (m[1] === 'TI' ? 'T-IOS' : 'L-IOS') : ''; }
@@ -1900,6 +1968,7 @@ html.embed,html.embed body{overflow:hidden}
     var h = '<div class="sc-head"><div><h2 class="sc-title">' + esc(s.cid + ' ' + (o.title || '')) + scEnv(s.cid) + (s.stage && !otherTeam() ? ' <em class="sc-stg ' + s.stage + '">' + SC_STAGE[s.stage] + '</em>' : s.stage === 'tobe' ? ' <em class="sc-chip">To-Be</em>' : '') + '</h2><p class="sc-sub">' + esc([o.path, o.type, o.version ? 'Ver ' + o.version : ''].filter(Boolean).join(' · ')) + '</p></div>' +
       '<span style="display:flex;gap:8px;align-items:flex-start;flex:none">' + (s.wait ? '<span class="sc-chip warn big">반영 대기 ' + s.wait + '</span>' : '') + (s.doing ? '<span class="sc-chip big">작업 중 ' + s.doing + '</span>' : '') +
       '<button type="button" class="dedit" data-dedit="' + esc(s.file) + '" data-dname="' + esc(s.cid + ' ' + (o.title || '')) + '" title="이 화면 정의서를 바로 고쳐 저장합니다">직접 수정</button></span></div>';
+    h += staleHtml(s);
     h += '<dl class="sc-info">' + row('작성자', esc(o.author || '')) + row('Service Mode', esc(listOf(o.service_mode).join(', '))) + row('User Type', esc(listOf(o.user_type).join(', '))) +
       row('기준(basis)', o.basis ? esc(o.basis) : o.rules_version ? '<span class="sc-muted">예전 기록 · 공통 규칙 ' + esc(o.rules_version) + '</span>' : '<span class="sc-chip">기록 전</span>') +
       row('관련 정책', s.pols.map(idChip).join(' ')) + row('짝 화면', o.pair_cid ? idChip(o.pair_cid) + (o.tl_relation ? ' <span class="sc-muted">' + esc(o.tl_relation) + '</span>' : '') : '') +
@@ -2075,13 +2144,13 @@ html.embed,html.embed body{overflow:hidden}
     s = byId[sid]; if (!s) return;
     editing = false; wbDiscard();
     cur = s; if (s.parent) open[s.parent.id] = true; else if (s.kids && s.kids.length) open[s.id] = true;
-    csvSync();
+    csvSync(); POLX.tab = '';
     var m = $('main'); m.innerHTML = '';
     if (s.parent) m.insertAdjacentHTML('beforeend', '<div class="crumb"><button type="button" data-go="' + (s.parent.group ? s.parent.kids[0].id : s.parent.id) + '">' + esc(nameOnly(s.parent.label)) + '</button> ›</div>');
     /* [직접 수정]은 제목 오른쪽(파일형은 이 파일, 아니면 문서 전체) — 누르면 이 내용 자리가 그대로 편집 칸이 된다 */
     var isBook = /^@book:/.test(s.file || '');   // 시트 묶음: 직접 수정은 표 안에서(칸 더블클릭 · 하단 「CSV로 고치기」)
     var canDm = !isBook && !!(s.file || (!FILES && GINFO));
-    m.insertAdjacentHTML('beforeend', '<div class="sec-row"><h2 class="sec"></h2>' + (canDm ? '<button type="button" class="dedit" data-dedit="' + esc(s.file || '') + '" data-dname="' + esc(s.label) + '" title="' + (s.file ? '이 내용(파일)을 바로 고쳐 저장합니다' : '이 문서의 원문(마크다운)을 바로 고쳐 수정본으로 저장합니다') + '">직접 수정</button>' : '') + '</div>');
+    m.insertAdjacentHTML('beforeend', '<div class="sec-row"><h2 class="sec"></h2>' + polBtns(s) + (canDm ? '<button type="button" class="dedit" data-dedit="' + esc(s.file || '') + '" data-dname="' + esc(s.label) + '" title="' + (s.file ? '이 내용(파일)을 바로 고쳐 저장합니다' : '이 문서의 원문(마크다운)을 바로 고쳐 수정본으로 저장합니다') + '">직접 수정</button>' : '') + '</div>');
     /* 수정 요청은 머리 오른쪽 버튼(지금 항목 기준) */
     /* 파일형 문서의 폴더 대분류는 고칠 파일이 없지만, 아래 항목의 수정 · 확인할 것은 볼 수 있게 버튼을 둔다(2026-12-04) */
     var fold = !!(FILES && !s.file), hasK = !!(s.kids && s.kids.length);
@@ -2128,10 +2197,256 @@ html.embed,html.embed body{overflow:hidden}
       /* 한 파일 문서(본문 파일 하나 = 늘 최종, 고친 기록은 rev/): 항목이 모두 그 파일 안에 있으니 그 파일을 보인다 */
       m.insertAdjacentHTML('beforeend', '<p class="docpath" title="' + esc(GINFO && GINFO.mdPath || '') + '">문서 경로 <code>' + esc(fullp(id + '/' + ((meta && meta.main) || 'guide.md'))) + '</code>' + (GINFO && GINFO.rev ? '<span>수정본 ' + esc(GINFO.rev) + '</span>' : '') + '</p>');
     }
+    if (PX0 && polIdOf(s)) { polOpen(polIdOf(s), PX0, true); PX0 = ''; }   // 주소 ?px=hist · all(화면 정의서 「정책 변경 뒤 확인 필요」 링크): 처음 연 정책 항목의 변경 내역 · 모아 보기를 연다
     $('tocCur').textContent = '목차 · ' + s.label; askSet();
     tree($('q').value.trim().toLowerCase());
     if (!first) { history.replaceState(null, '', '#' + s.id); if (window.innerWidth <= 720) { $('side').classList.add('fold'); $('tocBtn').setAttribute('aria-expanded', 'false'); } toTop(); }
   }
+
+  /* ── 정책 변경 내역 · 모아 보기(2026-12-07, GET /api/policy) ──
+     정책서(meta.kind 'policy')의 POL 항목 제목 옆 [변경 내역] · [모아 보기]. 판 = 깃 기록(내용이 바뀐 커밋마다) + 수정본 메모(이유).
+     변경 내역: 두 판을 골라 규칙 번호 단위(추가 · 삭제 · 바뀜, 글자 단위 표시) · 머리말 · 다른 절로 비교하고, 이유(새로 붙은 「변경 이력」 줄 · 수정본 메모 · DS)와
+     그 DS로 생긴 반영 대기의 화면별 상태를 보인다. 모아 보기: 이 정책의 논의 대상 · 반영 대기 · 화면(뒤처짐 포함) · 작업 기록 · 회의록 */
+  var POLX = { id: '', d: null, tab: '', from: -1, to: -1 }, PX0 = (function(){ var v = new URLSearchParams(location.search).get('px') || ''; return v === 'hist' || v === 'all' ? v : ''; })();
+  function polIdOf(s){ if (!s || !s.file || !meta || meta.kind !== 'policy') return ''; var m = /(POL-[A-Z]{3}-\d{3})\.md$/.exec(s.file); return m ? m[1] : ''; }
+  function polBtns(s){
+    var p = polIdOf(s); if (!p) return '';
+    return '<button type="button" class="pbtn" data-polx="hist" data-pol="' + p + '" aria-expanded="false" title="이 정책이 언제 · 왜 · 어떻게 바뀌었는지 규칙 단위로 비교합니다">변경 내역</button>' +
+      '<button type="button" class="pbtn" data-polx="all" data-pol="' + p + '" aria-expanded="false" title="이 정책의 논의 대상 · 반영 대기 · 화면 · 작업 기록 · 회의록을 한곳에서 봅니다">모아 보기</button>';
+  }
+  function uxUrl(g, hash, extra){ return 'UX_Guide.html?g=' + encodeURIComponent(g) + (extra || '') + (EMBED ? '&embed=1' : '') + (hash ? '#' + encodeURIComponent(hash) : ''); }
+  function workUrl(q){ return 'Work.html?' + q; }
+  /* 글 안의 DS · POL ID를 링크로(DS = 일정/작업 › 논의 대상, POL = 정책서 그 항목) */
+  function linkIds(t){
+    return esc(t).replace(/\bDS-\d{4}\b/g, function(x){ return '<a href="' + workUrl('tab=decisions&amp;d=' + x) + '" target="_top" title="논의 대상에서 보기">' + x + '</a>'; })
+      .replace(/\bPOL-[A-Z]{3}-\d{3}\b/g, function(x){ return x === POLX.id ? '<b>' + x + '</b>' : '<a href="' + uxUrl(id, x) + '" title="정책서에서 보기">' + x + '</a>'; });
+  }
+  function polBtnState(){
+    Array.prototype.forEach.call(document.querySelectorAll('.sec-row [data-polx]'), function(b){ b.setAttribute('aria-expanded', String(!!$('polX') && POLX.tab === b.dataset.polx)); b.classList.toggle('on', !!$('polX') && POLX.tab === b.dataset.polx); });
+  }
+  function polOpen(pid, tab, force){
+    var m = $('main'), row = m.querySelector('.sec-row'); if (!row) return;
+    var box = $('polX');
+    if (box && !force && POLX.id === pid && POLX.tab === tab) { box.remove(); POLX.tab = ''; polBtnState(); return; }
+    if (!box) { box = document.createElement('section'); box.id = 'polX'; box.className = 'polx'; box.setAttribute('aria-label', '정책 변경 내역 · 모아 보기'); row.insertAdjacentElement('afterend', box); }
+    POLX.tab = tab; polBtnState();
+    if (POLX.id === pid && POLX.d) { polRender(); return; }
+    POLX.id = pid; POLX.d = null; box.innerHTML = '<p class="sc-muted">불러오는 중… (깃 기록을 처음 읽을 때는 몇 초 걸립니다)</p>';
+    fetch('/api/policy?id=' + encodeURIComponent(pid) + '&g=' + encodeURIComponent(id), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
+      if (d.error) throw new Error(d.error); if (POLX.id !== pid) return;
+      var n = d.versions.length; POLX.d = d; POLX.to = n - 1; POLX.from = Math.max(0, n - 2); polRender();
+    }).catch(function(e){ POLX.id = ''; var b = $('polX'); if (b) b.innerHTML = '<p class="sc-muted">불러오지 못했습니다: ' + esc(e.message) + '</p>'; });
+  }
+  function polRender(){
+    var box = $('polX'), d = POLX.d; if (!box || !d) return;
+    var n = Math.max(0, d.versions.length - 1);
+    box.innerHTML = '<div class="polx-tabs" role="tablist"><button type="button" role="tab" data-polt="hist" aria-selected="' + (POLX.tab === 'hist') + '">변경 내역 <b>' + n + '</b></button>' +
+      '<button type="button" role="tab" data-polt="all" aria-selected="' + (POLX.tab === 'all') + '">모아 보기</button><button type="button" class="polx-x" data-polxclose title="닫기" aria-label="닫기">✕</button></div>' +
+      '<div class="polx-body">' + (POLX.tab === 'hist' ? polHist(d) : polAll(d)) + '</div>';
+  }
+  function vWhen(v){ return v.src === 'now' ? '지금 파일' : v.src === 'first' ? '처음 내용' : String(v.at || '').slice(0, 16).replace('T', ' '); }
+  function vLabel(v){ return vWhen(v) + (v.by ? ' · ' + v.by : '') + (v.pc ? ' (' + v.pc + ')' : ''); }
+  function srcTag(v){
+    var t = v.rev ? (v.auto ? '자동 기록' : '수정본') : v.src === 'git' ? '직접 수정' : v.src === 'now' ? '깃에 올리기 전' : v.src === 'first' ? '처음' : '';
+    var tip = v.rev ? '수정본 ' + v.rev : v.src === 'git' ? '수정본 없이 원본을 바로 고친 것(깃 기록 ' + v.key + ')' : '';
+    return t ? '<em class="polx-src' + (v.rev ? '' : ' raw') + '" title="' + esc(tip) + '">' + t + '</em>' : '';
+  }
+  /* ── 비교 ── */
+  function lcsOps(A, B, eq){
+    var n = A.length, m = B.length, L = [], i, j;
+    for (i = n; i >= 0; i--) { L[i] = new Int32Array(m + 1); if (i < n) for (j = m - 1; j >= 0; j--) L[i][j] = eq(A[i], B[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); }
+    var ops = []; i = 0; j = 0;
+    while (i < n && j < m) { if (eq(A[i], B[j])) { ops.push({ t: 'same', a: A[i], b: B[j] }); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) { ops.push({ t: 'del', a: A[i] }); i++; } else { ops.push({ t: 'add', b: B[j] }); j++; } }
+    while (i < n) ops.push({ t: 'del', a: A[i++] }); while (j < m) ops.push({ t: 'add', b: B[j++] });
+    return ops;
+  }
+  /* 규칙: 같은 글은 그대로(번호만 바뀐 것 포함), 붙어 있는 뺌 · 더함은 차례로 짝지어 「바뀜」 */
+  function ruleOps(A, B){
+    var ops = lcsOps(A, B, function(x, y){ return x.text === y.text; }), out = [], k = 0;
+    while (k < ops.length) {
+      if (ops[k].t === 'same') { out.push(ops[k]); k++; continue; }
+      var dels = [], adds = []; while (k < ops.length && ops[k].t !== 'same') { (ops[k].t === 'del' ? dels : adds).push(ops[k]); k++; }
+      var p = Math.min(dels.length, adds.length), q;
+      for (q = 0; q < p; q++) out.push({ t: 'chg', a: dels[q].a, b: adds[q].b });
+      for (q = p; q < dels.length; q++) out.push(dels[q]);
+      for (q = p; q < adds.length; q++) out.push(adds[q]);
+    }
+    return out;
+  }
+  function wordDiff(x, y){
+    var A = String(x).split(/(\s+)/), B = String(y).split(/(\s+)/);
+    if (A.length * B.length > 300000) return '<div class="polx-was"><del>' + esc(x) + '</del></div><div>' + esc(y) + '</div>';
+    return lcsOps(A, B, function(p, q){ return p === q; }).map(function(o){ return o.t === 'same' ? esc(o.a) : o.t === 'del' ? '<del>' + esc(o.a) + '</del>' : '<ins>' + esc(o.b) + '</ins>'; }).join('').replace(/<\/del><del>/g, '').replace(/<\/ins><ins>/g, '');
+  }
+  function isList(v){ return /^\[.*\]$/.test(String(v || '').trim()); }
+  function listVals(v){ v = String(v || '').trim(); if (/^\[.*\]$/.test(v)) v = v.slice(1, -1); return v ? v.split(',').map(function(x){ return x.trim(); }).filter(Boolean) : []; }
+  function fmDiff(a, b){
+    a = a || {}; b = b || {}; var keys = uniq(Object.keys(b).concat(Object.keys(a))), out = [];
+    keys.forEach(function(k){
+      var x = a[k] == null ? '' : String(a[k]), y = b[k] == null ? '' : String(b[k]); if (x === y) return;
+      if (isList(x) || isList(y)) { var X = listVals(x), Y = listVals(y); out.push({ k: k, add: Y.filter(function(v){ return X.indexOf(v) < 0; }), del: X.filter(function(v){ return Y.indexOf(v) < 0; }) }); }
+      else out.push({ k: k, from: x, to: y });
+    });
+    return out;
+  }
+  function secDiff(A, B){
+    var by = function(L){ var o = {}; (L || []).forEach(function(s){ o[s.name] = s.text; }); return o; }, a = by(A), b = by(B), out = [];
+    uniq((B || []).map(function(s){ return s.name; }).concat((A || []).map(function(s){ return s.name; }))).forEach(function(n){
+      var x = a[n], y = b[n]; if (x === y) return;
+      var lx = String(x || '').split('\n').map(function(l){ return l.trim(); }).filter(Boolean), ly = String(y || '').split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
+      out.push({ name: n, gone: x == null, made: y == null, add: ly.filter(function(l){ return lx.indexOf(l) < 0; }), del: lx.filter(function(l){ return ly.indexOf(l) < 0; }) });
+    });
+    return out;
+  }
+  function polChanges(a, b){ return { title: a.title !== b.title ? [a.title, b.title] : null, rules: ruleOps(a.rules || [], b.rules || []), fm: fmDiff(a.fm, b.fm), secs: secDiff(a.secs, b.secs) }; }
+  function briefOf(c){
+    var g = { add: [], del: [], chg: [] }, out = [];
+    c.rules.forEach(function(o){ if (o.t !== 'same') g[o.t].push(o.t === 'del' ? o.a.no : o.b.no); });
+    if (g.chg.length) out.push('규칙 ' + g.chg.join(' · ') + ' 바뀜'); if (g.add.length) out.push('규칙 ' + g.add.join(' · ') + ' 추가'); if (g.del.length) out.push('규칙 ' + g.del.join(' · ') + ' 삭제');
+    if (c.title) out.push('제목');
+    var fk = c.fm.map(function(f){ return f.k; }).filter(function(k){ return k !== 'date' && k !== 'version'; }); if (fk.length) out.push('머리말 ' + fk.join(' · '));
+    if (c.secs.length) out.push(c.secs.map(function(s){ return s.name; }).join(' · '));
+    return out.length ? out.join(', ') : '「변경 이력」 표 · 날짜만 바뀜';
+  }
+  function diffHtml(c){
+    var h = '', ch = c.rules.filter(function(o){ return o.t !== 'same'; }), ren = c.rules.filter(function(o){ return o.t === 'same' && o.a.no !== o.b.no; }).length;
+    if (c.title) h += '<h5>제목</h5><p class="polx-t">' + wordDiff(c.title[0], c.title[1]) + '</p>';
+    if (ch.length) h += '<h5>규칙</h5><ul class="polx-rules">' + ch.map(function(o){
+      if (o.t === 'add') return '<li class="add"><span class="polx-k">규칙 ' + o.b.no + ' 추가</span><div class="polx-t"><ins>' + esc(o.b.text) + '</ins></div></li>';
+      if (o.t === 'del') return '<li class="del"><span class="polx-k">규칙 ' + o.a.no + ' 삭제</span><div class="polx-t"><del>' + esc(o.a.text) + '</del></div></li>';
+      return '<li class="chg"><span class="polx-k">규칙 ' + o.b.no + (o.a.no !== o.b.no ? ' (이전 ' + o.a.no + ')' : '') + ' 바뀜</span><div class="polx-t">' + wordDiff(o.a.text, o.b.text) + '</div></li>';
+    }).join('') + '</ul>';
+    if (ren) h += '<p class="sc-muted">글은 같고 번호만 바뀐 규칙 ' + ren + '개</p>';
+    if (c.fm.length) h += '<h5>머리말</h5><ul class="polx-fm">' + c.fm.map(function(f){
+      return '<li><code>' + esc(f.k) + '</code> ' + (f.add || f.del ? f.add.map(function(v){ return '<ins>+ ' + esc(v) + '</ins>'; }).join(' ') + ' ' + f.del.map(function(v){ return '<del>− ' + esc(v) + '</del>'; }).join(' ')
+        : (f.from ? '<del>' + esc(f.from) + '</del>' : '<span class="sc-muted">(없음)</span>') + ' → ' + (f.to ? '<ins>' + esc(f.to) + '</ins>' : '<span class="sc-muted">(없음)</span>')) + '</li>';
+    }).join('') + '</ul>';
+    c.secs.forEach(function(s){
+      h += '<h5>' + esc(s.name) + (s.made ? ' <span class="sc-muted">(절이 없어짐)</span>' : s.gone ? ' <span class="sc-muted">(새 절)</span>' : '') + '</h5><ul class="polx-lines">' +
+        s.del.map(function(l){ return '<li class="del"><del>' + esc(l) + '</del></li>'; }).join('') + s.add.map(function(l){ return '<li class="add"><ins>' + esc(l) + '</ins></li>'; }).join('') + '</ul>';
+    });
+    return h || '<p class="sc-muted">규칙 · 머리말 · 절은 같습니다(「변경 이력」 표나 날짜만 바뀜).</p>';
+  }
+  /* 이유: 사이의 판들에 새로 붙은 「변경 이력」 줄 · 수정본 메모(요청 · 작업). DS가 있으면 그 DS로 생긴 반영 대기를 화면별로 */
+  function polWhy(V, i, j, d, short){
+    var notes = [], rows = [], seen = {};
+    for (var k = i + 1; k <= j; k++) { var v = V[k]; if (v.note) notes.push(v.note + (v.req ? ' (요청 ' + v.req + ')' : '') + (v.jobId ? ' (작업 ' + v.jobId + ')' : '')); }
+    (V[i].log || []).forEach(function(r){ seen[r.date + '|' + r.text] = 1; });
+    (V[j].log || []).forEach(function(r){ if (!seen[r.date + '|' + r.text]) rows.push(r); });
+    var h = '';
+    if (rows.length) h += '<ul class="polx-why">' + rows.map(function(r){ return '<li><span class="polx-d">' + esc(r.date || '') + '</span>' + linkIds(r.text) + (r.why ? ' <span class="sc-muted">근거 ' + linkIds(r.why) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+    notes = notes.filter(function(n){ return !rows.some(function(r){ return n.indexOf(r.text.slice(0, 30)) >= 0; }); });
+    if (notes.length) h += '<p class="polx-note">' + notes.map(linkIds).join('<br>') + '</p>';
+    if (!rows.length && !notes.length) h += '<p class="polx-note sc-muted">이유가 적혀 있지 않습니다(정책서 「변경 이력」 줄 · 수정본 메모 없음).</p>';
+    if (short) return h;
+    var all = notes.join(' ') + ' ' + rows.map(function(r){ return r.text + ' ' + r.why; }).join(' '), ids = uniq(all.match(/\bDS-\d{4}\b/g) || []);
+    var pr = ids.length ? d.pending.filter(function(r){ return ids.some(function(x){ return (r.why + ' ' + r.to).indexOf(x) >= 0; }); }) : [];
+    h += '<h5>화면 반영' + (ids.length ? ' <span class="sc-muted">(' + ids.join(' · ') + '로 생긴 반영 대기)</span>' : '') + '</h5>' +
+      (pr.length ? reflectHtml(pr, d) : '<p class="sc-muted">' + (ids.length ? '이 변경의 DS로 생긴 반영 대기 항목이 없습니다.' : '이 변경에 이어진 DS가 없어 반영 대기와 짝지을 수 없습니다.') + ' 화면별 상태 · 정책 변경 뒤 확인이 필요한 화면은 [모아 보기]에서 봅니다.</p>');
+    return h;
+  }
+  function stChip(st){ var t = String(st || ''); return '<em class="polx-st ' + (/^대기/.test(t) ? 'wait' : /^(작업 중|반영 중)/.test(t) ? 'doing' : /^반영 완료/.test(t) ? 'done' : 'out') + '">' + esc(t.replace(/\s*\(.*$/, '')) + '</em>'; }
+  function scrLink(cid, d){ return d && d.spec ? '<a href="' + uxUrl(d.spec, cid) + '" target="_top">' + esc(cid) + '</a>' : esc(cid); }
+  function reflectHtml(rows, d){
+    var by = {}, order = [];
+    rows.forEach(function(r){ var k = r.cid || r.screen || '?'; if (!by[k]) { by[k] = []; order.push(k); } by[k].push(r); });
+    return '<ul class="polx-refl">' + order.map(function(k){
+      var rs = by[k], cnt = {}; rs.forEach(function(r){ var s = String(r.st || '').replace(/\s*\(.*$/, ''); cnt[s] = (cnt[s] || 0) + 1; });
+      return '<li>' + scrLink(k, d) + ' <span class="sc-muted">' + esc(rs[0].screen || '') + '</span> ' + Object.keys(cnt).map(function(s){ return stChip(s).replace('</em>', ' ' + cnt[s] + '</em>'); }).join(' ') + '</li>';
+    }).join('') + '</ul>';
+  }
+  function polHist(d){
+    var V = d.versions; if (V.length < 2) return '<p class="sc-muted">바뀐 기록이 없습니다(처음 내용 그대로).</p>';
+    var opt = function(sel){ return V.map(function(v, i){ return '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>' + esc(vLabel(v)) + (i === 0 ? ' · 처음' : '') + (i === V.length - 1 ? ' · 지금' : '') + '</option>'; }).join(''); };
+    var h = '<div class="polx-cmp"><label>이전 <select data-polfrom>' + opt(POLX.from) + '</select></label><span aria-hidden="true">→</span><label>이후 <select data-polto>' + opt(POLX.to) + '</select></label>' +
+      (POLX.from !== 0 || POLX.to !== V.length - 1 ? '<button type="button" class="lnk" data-polpair="all">처음 → 지금</button>' : '') + '</div>';
+    if (POLX.from >= POLX.to) h += '<p class="sc-muted">이전 판을 이후 판보다 앞의 것으로 골라 주세요.</p>';
+    else h += '<div class="polx-sum"><h5>이유</h5>' + polWhy(V, POLX.from, POLX.to, d) + diffHtml(polChanges(V[POLX.from], V[POLX.to])) + '</div>';
+    h += '<h4 class="polx-h">변경 기록 <span>' + (V.length - 1) + '번 · 최근 것부터</span></h4><ol class="polx-tl">';
+    for (var i = V.length - 1; i >= 1; i--) {
+      h += '<li' + (POLX.from === i - 1 && POLX.to === i ? ' class="cur"' : '') + '><div class="polx-tlh"><b>' + esc(vLabel(V[i])) + '</b>' + srcTag(V[i]) +
+        '<button type="button" class="lnk" data-polpair="' + i + '">이 변경 비교</button></div><p class="polx-brief">' + esc(briefOf(polChanges(V[i - 1], V[i]))) + '</p>' + polWhy(V, i - 1, i, d, true) + '</li>';
+    }
+    return h + '</ol><p class="sc-muted polx-foot">판은 이 정책 파일의 깃 기록(내용이 바뀐 때마다)입니다. 화면 · 채팅 · 작업에서 고친 것 모두 남고, 수정본으로 고친 것은 그 메모가 이유로 붙습니다.</p>';
+  }
+  function polAll(d){
+    var V = d.versions, last = V.length > 1 ? V[V.length - 1] : null, cur = V[V.length - 1] || {}, fm = cur.fm || {};
+    var open = d.pending.filter(function(r){ return !r.closed; }), closed = d.pending.filter(function(r){ return r.closed; });
+    var stale = d.screens.filter(function(s){ return s.stale; });
+    var h = '<dl class="sc-info polx-info"><dt>정책</dt><dd><b>' + esc(d.id) + '</b> ' + esc(d.title || '') + (fm.status ? ' <em class="sc-chip">' + esc(fm.status) + '</em>' : '') + '</dd>' +
+      '<dt>마지막 변경</dt><dd>' + (last ? esc(vLabel(last)) + ' <button type="button" class="lnk" data-polt="hist">변경 내역 ' + (V.length - 1) + '번</button>' : '<span class="sc-muted">바뀐 기록 없음</span>') + '</dd>' +
+      '<dt>화면 반영</dt><dd>' + (open.length ? '<em class="polx-st wait">반영 대기 ' + open.length + '</em>' : '') + (closed.length ? '<em class="polx-st done">끝남 ' + closed.length + '</em>' : '') +
+        (stale.length ? '<em class="polx-st stale">정책 변경 뒤 확인 필요 ' + stale.length + '화면</em>' : '') + (!open.length && !closed.length && !stale.length ? '<span class="sc-muted">없음</span>' : '') + '</dd></dl>';
+    h += '<h4 class="polx-h">논의 대상 <span>' + d.ds.length + '</span></h4>' + (d.ds.length ? '<ul class="polx-list">' + d.ds.map(function(x){
+      return '<li><a href="' + workUrl('tab=decisions&amp;d=' + x.id) + '" target="_top">' + esc(x.id) + '</a> ' + esc(x.title) + ' <em class="polx-st ' + (/종료|결정/.test(x.status) ? 'done' : /보류/.test(x.status) ? 'out' : 'wait') + '">' + esc(x.status || '?') + '</em>' +
+        (x.date ? ' <span class="sc-muted">' + esc(x.date) + '</span>' : '') + (x.linked ? '' : ' <span class="sc-muted">(본문에만 언급)</span>') +
+        (x.work ? ' <span class="sc-muted">작업 기록</span> <a href="' + workUrl('tab=worklogs&amp;w=' + encodeURIComponent(x.work)) + '" target="_top">' + esc(x.work) + '</a>' : '') + '</li>';
+    }).join('') + '</ul>' : '<p class="sc-muted">이 정책을 다룬 논의 대상이 없습니다.</p>');
+    var prow = function(r){ return '<tr><td>' + esc(r.n) + '</td><td>' + scrLink(r.cid, d) + '<div class="sc-muted">' + esc(r.screen || '') + '</div></td><td>' + esc(r.to || r.now) + '</td><td>' + linkIds(r.why) + '</td><td>' + stChip(r.st) + '</td></tr>'; };
+    var thead = '<thead><tr><th>ID</th><th>화면</th><th>바꿀 것</th><th>근거</th><th>상태</th></tr></thead>';
+    h += '<h4 class="polx-h">반영 대기 <span>열림 ' + open.length + ' · 끝남 ' + closed.length + '</span></h4>' +
+      (open.length ? '<div class="tbl polx-tbl"><table>' + thead + '<tbody>' + open.map(prow).join('') + '</tbody></table></div>' : '<p class="sc-muted">열린 반영 대기가 없습니다.</p>') +
+      (closed.length ? '<details class="polx-more"><summary>끝난 항목 ' + closed.length + '건</summary><div class="tbl polx-tbl"><table>' + thead + '<tbody>' + closed.map(prow).join('') + '</tbody></table></div></details>' : '');
+    h += '<h4 class="polx-h">화면 <span>' + d.screens.length + '</span></h4>' + (d.screens.length ? '<ul class="polx-list">' + d.screens.map(function(s){
+      return '<li>' + scrLink(s.cid, d) + ' ' + esc(s.title || '') + (s.inPolicy ? '' : ' <span class="sc-muted">(반영 대기에만 있음)</span>') + (s.file ? '' : ' <span class="sc-muted">(화면 정의서 없음)</span>') + ' ' +
+        (s.wait ? '<em class="polx-st wait">대기 ' + s.wait + '</em>' : '') + (s.doing ? '<em class="polx-st doing">작업 중 ' + s.doing + '</em>' : '') + (s.done ? '<em class="polx-st done">끝남 ' + s.done + '</em>' : '') +
+        (s.stale ? '<em class="polx-st stale" title="정책 바뀜 ' + esc(String(s.stale.polAt).slice(0, 16).replace('T', ' ')) + ' · 화면 정의서 마지막 수정 ' + esc(String(s.stale.scrAt || '-').slice(0, 16).replace('T', ' ')) + '">정책 변경 뒤 확인 필요</em> <button type="button" class="lnk" data-staleok="' + esc(s.cid + '|' + d.id) + '">확인함</button>' : '') + '</li>';
+    }).join('') + '</ul>' : '<p class="sc-muted">이 정책의 cids에 적힌 화면이 없습니다.</p>');
+    h += '<h4 class="polx-h">작업 기록 <span>' + d.worklogs.length + '</span></h4>' + (d.worklogs.length ? '<ul class="polx-list">' + d.worklogs.map(function(w){
+      return '<li><a href="' + workUrl('tab=worklogs&amp;w=' + encodeURIComponent(w.name)) + '" target="_top">' + esc(w.title || w.name) + '</a> <span class="sc-muted">' + esc([w.menu, w.requester, w.stageName, w.status].filter(Boolean).join(' · ')) + (w.why === 'ds' ? ' · DS의 작업 기록' : '') + '</span></li>';
+    }).join('') + '</ul>' : '<p class="sc-muted">이 정책 · 그 DS를 적은 작업 기록이 없습니다.</p>');
+    h += '<h4 class="polx-h">회의록 <span>' + d.minutes.length + '</span></h4>' + (d.minutes.length ? '<ul class="polx-list">' + d.minutes.map(function(m){
+      return '<li><a href="' + workUrl('tab=minutes&amp;m=' + encodeURIComponent(m.id)) + '" target="_top">' + esc((m.date ? String(m.date).slice(0, 10) + ' ' : '') + (m.title || m.id)) + '</a> <span class="sc-muted">' + esc(m.hits.join(' · ')) + '</span></li>';
+    }).join('') + '</ul>' : '<p class="sc-muted">이 정책 · 그 DS를 적은 회의록이 없습니다.</p>');
+    return h;
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.sec-row [data-polx]'); if (b) { e.preventDefault(); polOpen(b.dataset.pol, b.dataset.polx); return; }
+    b = e.target.closest('#polX [data-polt]'); if (b) { e.preventDefault(); POLX.tab = b.dataset.polt; polBtnState(); polRender(); return; }
+    if (e.target.closest('#polX [data-polxclose]')) { e.preventDefault(); var x = $('polX'); if (x) x.remove(); POLX.tab = ''; polBtnState(); return; }
+    b = e.target.closest('#polX [data-polpair]'); if (b) {
+      e.preventDefault(); var V = POLX.d.versions, k = b.dataset.polpair;
+      if (k === 'all') { POLX.from = 0; POLX.to = V.length - 1; } else { POLX.from = +k - 1; POLX.to = +k; }
+      polRender(); var s = $('polX').querySelector('.polx-cmp'); if (s) s.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return;
+    }
+  });
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t.closest || !t.closest('#polX')) return;
+    if (t.hasAttribute('data-polfrom')) { POLX.from = +t.value; polRender(); }
+    else if (t.hasAttribute('data-polto')) { POLX.to = +t.value; polRender(); }
+  });
+
+  /* ── 화면 뒤처짐(2026-12-07, GET /api/policy/stale): 화면 정의서에서 연결된 정책(그 정책의 cids)이 화면 정의서보다 나중에 뜻이 바뀌었는데 반영 대기 항목이 없는 화면.
+     [확인함] = 그 정책 판까지는 이 화면에 영향 없음(POST /api/policy/stale, 모든 PC 공유). 정책이 다시 바뀌면 또 보인다 ── */
+  var STALE = {}, STALE_DOC = '';
+  function staleLoad(){
+    return fetch('/api/policy/stale', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(d){
+      if (!d || d.error) return; STALE = d.byCid || {}; STALE_DOC = d.doc || '';
+      if (SC) { scTree($('q').value.trim().toLowerCase()); var el = $('scStale'); if (el && SC.byCid[scCur]) el.outerHTML = staleHtml(SC.byCid[scCur]); }
+    });
+  }
+  function staleHtml(s){
+    var L = (s && STALE[s.cid]) || [];
+    if (!L.length) return '<div id="scStale" hidden></div>';
+    var t = function(x){ return String(x || '-').slice(0, 16).replace('T', ' '); };
+    return '<div class="sc-stale" id="scStale"><p><b>정책이 이 화면 정의서보다 나중에 바뀌었습니다</b> <span class="sc-muted">그 정책으로 생긴 반영 대기 항목이 없어, 이 화면도 고쳐야 하는지 확인이 필요합니다.</span></p><ul>' +
+      L.map(function(x){
+        return '<li><a href="' + uxUrl(STALE_DOC || 'policy', x.pol, '&px=hist') + '" target="_top" title="정책 변경 내역 보기">' + esc(x.pol) + '</a> ' + esc(x.title || '') +
+          ' <span class="sc-muted">정책 바뀜 ' + esc(t(x.polAt)) + ' · 화면 정의서 마지막 수정 ' + esc(t(x.scrAt)) + '</span> <button type="button" class="lnk" data-staleok="' + esc(s.cid + '|' + x.pol) + '" title="이 정책 변경이 이 화면에는 영향이 없다고 확인합니다(모든 작업자에게서 사라지고, 정책이 다시 바뀌면 또 보입니다)">확인함</button></li>';
+      }).join('') + '</ul></div>';
+  }
+  document.addEventListener('click', async function(e){
+    var b = e.target.closest('[data-staleok]'); if (!b) return; e.preventDefault();
+    var p = b.dataset.staleok.split('|'), cid = p[0], pol = p[1];
+    if (!(await WB.confirm('「' + pol + '」의 이번 변경은 「' + cid + '」 화면에 고칠 것이 없다고 표시합니다.\n모든 작업자에게서 이 표시가 사라지고, 정책이 다시 바뀌면 또 보입니다.', { title: '확인함으로 둘까요?', ok: '확인함' }))) return;
+    b.disabled = true;
+    post('/api/policy/stale', { cid: cid, pol: pol }).then(function(){
+      if (STALE[cid]) { STALE[cid] = STALE[cid].filter(function(x){ return x.pol !== pol; }); if (!STALE[cid].length) delete STALE[cid]; }
+      if (POLX.d) { POLX.d.screens.forEach(function(s){ if (s.cid === cid && POLX.id === pol) s.stale = null; }); polRender(); }
+      if (SC) { scTree($('q').value.trim().toLowerCase()); var el = $('scStale'); if (el && SC.byCid[scCur]) el.outerHTML = staleHtml(SC.byCid[scCur]); }
+      toast(cid + ' · ' + pol + ': 확인함으로 두었습니다.');
+    }).catch(function(err){ b.disabled = false; WB.alert('저장하지 못했습니다: ' + err.message); });
+  });
 
   /* 머리 버튼으로 여닫는 패널(수정 이력) */
   function panel(pid, on){
