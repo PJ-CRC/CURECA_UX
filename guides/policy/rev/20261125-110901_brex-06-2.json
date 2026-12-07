@@ -1,0 +1,13 @@
+{
+  "rev": "20261125-110901_brex-06-2",
+  "by": "최고관리자",
+  "at": "2026-11-25T11:09:01+09:00",
+  "note": "직접 수정(자동 기록): 고쳐진 Module이 이어진 Module 때문에 다시 시작되지 않을 수 있음 (예외) / 씨젠 상태 정보 261119 반영: Partial Running · Paused · Running 복귀 조건(규칙 2 ~ 4), Error에서 돌아가는 조건(규칙 4-1), 시스템 오류 뒤 복구까지 Error 유지(규칙 8) / 규칙 4-1이 Error 복구의 답으로 정해짐 (참고 고침)",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "eqp/POL-EQP-002.md",
+  "orig": true,
+  "auto": true
+}
