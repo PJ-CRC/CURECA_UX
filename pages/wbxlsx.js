@@ -3,6 +3,7 @@
    - 담는 것: 시트 · 값 · 수식(+ 계산된 값) · 칸 서식(바탕색 · 글자색 · 굵게 · 기울임 · 밑줄 · 취소선 · 가로/세로 정렬 · 줄 바꿈) · 열 너비(숨김 열) · 행 높이(숨긴 행) · 셀 병합 · 고정 행 · 자동 필터 · 목록(드롭다운) · 기본 글꼴
    - 행 높이 · 병합 · 숨긴 행은 엑셀 줄 번호(1부터) 기준: heights {줄: px, "0": 시트 기본}, merges ["A1:C1"], hrows [줄]
    - 압축: 브라우저에 CompressionStream('deflate-raw')가 있으면 줄이고, 없으면 그대로 담는다(엑셀은 둘 다 연다)
+   - 그림(2026-12-07): sheets[].imgs [{at: "A61", dx, dy, w, h(px), url}] - 주소에서 받아 그 칸에 붙인다(oneCellAnchor). 못 받은 그림은 뺀다
    - 외부 라이브러리 없이 zip을 직접 만든다 */
 (function(){
   'use strict';
@@ -47,7 +48,19 @@
     used[s.toLowerCase()] = 1; return s;
   }
 
-  function build(book){
+  /* 그림 받기: 시트마다 s._img = [{o(그림 정보), ext, data}] */
+  var IMG_CT = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', bmp: 'image/bmp', webp: 'image/webp' };
+  function loadImgs(sheets){
+    return Promise.all(sheets.map(function(s){
+      var L = (s.imgs || []).filter(function(o){ return o && o.url && /^[A-Z]+\d+$/.test(o.at || '') && +o.w && +o.h; });
+      return Promise.all(L.map(function(o){
+        var ext = (/\.([a-z0-9]+)(?:[?#].*)?$/i.exec(o.src || o.url) || [])[1]; ext = ext ? ext.toLowerCase() : 'png'; if (!IMG_CT[ext]) return null;
+        return fetch(o.url, { cache: 'no-store' }).then(function(r){ return r.ok ? r.arrayBuffer() : null; }).then(function(b){ return b ? { o: o, ext: ext === 'jpeg' ? 'jpg' : ext, data: new Uint8Array(b) } : null; }, function(){ return null; });
+      })).then(function(a){ s._img = a.filter(Boolean); });
+    }));
+  }
+  function build(book){ var sheets = (book && book.sheets) || []; return loadImgs(sheets).then(function(){ return build0(book); }); }
+  function build0(book){
     var sheets = (book && book.sheets) || [];
     /* 서식 목록: 칸 서식 하나 = 글꼴 · 채우기 · 정렬 조합 하나(cellXfs). 0번은 기본 */
     var FN = esc((book.font && book.font.name) || 'Calibri'), FS = +(book.font && book.font.size) || 11, fontTail = '<sz val="' + FS + '"/>';
@@ -65,7 +78,7 @@
       var x = '<xf numFmtId="0" fontId="' + fi + '" fillId="' + li + '" borderId="0" xfId="0"' + (fi ? ' applyFont="1"' : '') + (li ? ' applyFill="1"' : '') + (ali ? ' applyAlignment="1">' + ali + '</xf>' : '/>');
       xK[key] = xfs.length; xfs.push(x); return xK[key];
     }
-    var used = {}, names = [], files = [];
+    var used = {}, names = [], files = [], media = 0, exts = {}, drawings = [];
     sheets.forEach(function(s, si){
       var rows = s.rows || [], fo = s.f || {}, st = s.sty || null, pal = (st && st.p) || [], sc = (st && st.c) || {};
       var nr = rows.length, nc = rows.reduce(function(a, r){ return Math.max(a, r.length); }, 0);
@@ -103,7 +116,27 @@
       var xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
         view + '<sheetFormatPr' + (+hts['0'] ? ' customHeight="1" defaultRowHeight="' + Math.round(+hts['0'] * 0.75 * 100) / 100 + '"' : ' defaultRowHeight="15"') + '/>' + cols + '<sheetData>' + out.join('') + '</sheetData>' + af +
         (mg.length ? '<mergeCells count="' + mg.length + '">' + mg.map(function(rg){ return '<mergeCell ref="' + rg + '"/>'; }).join('') + '</mergeCells>' : '') +
-        (dv.length ? '<dataValidations count="' + dv.length + '">' + dv.join('') + '</dataValidations>' : '') + '</worksheet>';
+        (dv.length ? '<dataValidations count="' + dv.length + '">' + dv.join('') + '</dataValidations>' : '') + drawingOf(s, si) + '</worksheet>';
+      /* 그림: 시트마다 drawing 하나(그림마다 oneCellAnchor), 1px = 9525 EMU */
+      function drawingOf(s, si){
+        var L = s._img || []; if (!L.length) return '';
+        var dn = drawings.length + 1, E = function(v){ return Math.round((+v || 0) * 9525); }, prels = [], anc = [];
+        L.forEach(function(m, k){
+          var a = /^([A-Z]+)(\d+)$/.exec(m.o.at), c = 0; for (var i = 0; i < a[1].length; i++) c = c * 26 + a[1].charCodeAt(i) - 64;
+          media++; exts[m.ext] = 1; var mn = 'image' + media + '.' + m.ext;
+          files.push({ name: 'xl/media/' + mn, data: m.data });
+          prels.push('<Relationship Id="rId' + (k + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/' + mn + '"/>');
+          anc.push('<xdr:oneCellAnchor><xdr:from><xdr:col>' + (c - 1) + '</xdr:col><xdr:colOff>' + E(m.o.dx) + '</xdr:colOff><xdr:row>' + (+a[2] - 1) + '</xdr:row><xdr:rowOff>' + E(m.o.dy) + '</xdr:rowOff></xdr:from>' +
+            '<xdr:ext cx="' + E(m.o.w) + '" cy="' + E(m.o.h) + '"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="' + (k + 2) + '" name="Image ' + (k + 1) + '"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>' +
+            '<xdr:blipFill><a:blip r:embed="rId' + (k + 1) + '"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + E(m.o.w) + '" cy="' + E(m.o.h) + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>');
+        });
+        var X0 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+        files.push({ name: 'xl/drawings/drawing' + dn + '.xml', data: enc.encode(X0 + '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' + anc.join('') + '</xdr:wsDr>') });
+        files.push({ name: 'xl/drawings/_rels/drawing' + dn + '.xml.rels', data: enc.encode(X0 + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + prels.join('') + '</Relationships>') });
+        files.push({ name: 'xl/worksheets/_rels/sheet' + (si + 1) + '.xml.rels', data: enc.encode(X0 + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing' + dn + '.xml"/></Relationships>') });
+        drawings.push(dn);
+        return '<drawing r:id="rId1"/>';
+      }
       names.push(sheetName(s.name, used));
       files.push({ name: 'xl/worksheets/sheet' + (si + 1) + '.xml', data: enc.encode(xml) });
     });
@@ -121,8 +154,10 @@
       '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
       '<cellXfs count="' + xfs.length + '">' + xfs.join('') + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
     var ct = X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      Object.keys(exts).map(function(e){ return '<Default Extension="' + e + '" ContentType="' + IMG_CT[e] + '"/>'; }).join('') +
       '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
-      names.map(function(n, i){ return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') + '</Types>';
+      names.map(function(n, i){ return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') +
+      drawings.map(function(n){ return '<Override PartName="/xl/drawings/drawing' + n + '.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>'; }).join('') + '</Types>';
     var root = X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
     return zip([{ name: '[Content_Types].xml', data: enc.encode(ct) }, { name: '_rels/.rels', data: enc.encode(root) }, { name: 'xl/workbook.xml', data: enc.encode(wb) },
       { name: 'xl/_rels/workbook.xml.rels', data: enc.encode(rels) }, { name: 'xl/styles.xml', data: enc.encode(styles) }].concat(files));

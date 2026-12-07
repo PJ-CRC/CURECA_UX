@@ -130,6 +130,11 @@ table.wide td{word-break:keep-all;overflow-wrap:anywhere}
 .wbook{position:relative;margin:12px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
 /* 표 높이 고정: 시트를 바꿔도 같은 높이(줄이 적으면 아래가 빈다) */
 .wb-grid{overflow:auto;height:clamp(360px,calc(100vh - 300px),720px);background:var(--surface)}
+/* 시트 그림(2026-12-07): 표 위에 떠 있는 층. 행 번호 · 고정 줄(z-index 1 이상)보다는 아래 */
+.wb-grid{position:relative}
+.wb-imgs{position:absolute;width:0;z-index:0;pointer-events:none}
+.wb-img{position:absolute;display:block;pointer-events:auto;outline:1px solid var(--wb-edge);background:#fff;cursor:zoom-in}
+.wb-img img{display:block;width:100%;height:100%}
 .wb-grid table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:13px}
 .wb-grid th,.wb-grid td{padding:5px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 .wb-grid thead th{position:sticky;z-index:2;background:var(--surface-2)}
@@ -904,7 +909,7 @@ html.doc-ro [data-staleok]{display:none}
     while (rows.length && !rows[rows.length - 1].some(function(x){ return String(x).trim(); })) rows.pop();
     return rows;
   }
-  function bookChunk(m, k, byPath, lv){
+  function bookChunk(m, k, byPath, lv, name){
     var b = m.books[k], H = new Array(lv + 1).join('#'), ov = '';
     if (b.overview && byPath[b.overview] != null) ov = demote(front(String(byPath[b.overview]).replace(/^﻿/, '').replace(/\r\n/g, '\n')).body.replace(/^\s*#\s[^\n]*\n?/, ''), lv).trim();
     var sheets = Object.keys(b.sheets || {}).filter(function(p){ return byPath[p] != null; }).map(function(p){
@@ -915,9 +920,10 @@ html.doc-ro [data-staleok]{display:none}
       return { name: b.sheets[p], path: p, rows: sheetRows(String(byPath[p]).replace(/^﻿/, '').replace(/\r\n/g, '\n')),
         fpath: fp, f: fo, spath: sp, sty: so, freeze: +((b.freeze || {})[p] || 0), widths: (b.widths || {})[p] || null,
         filter: (b.filters || {})[p] || '', lists: (b.lists || {})[p] || null,
-        merges: (b.merges || {})[p] || null, heights: (b.heights || {})[p] || null, hrows: (b.hrows || {})[p] || null };
+        merges: (b.merges || {})[p] || null, heights: (b.heights || {})[p] || null, hrows: (b.hrows || {})[p] || null,
+        imgs: ((b.images || {})[p] || []).map(function(o){ return { at: o.at, dx: o.dx || 0, dy: o.dy || 0, w: o.w, h: o.h, src: o.src, url: fullp(id + '/' + o.src) }; }) };
     });
-    return H + ' ' + (b.title || k) + '\n\n' + (ov ? ov + '\n\n' : '') + '```wbook\n' + JSON.stringify({ title: b.title || k, font: b.font || null, sheets: sheets }) + '\n```';
+    return H + ' ' + (name || b.title || k) + '\n\n' + (ov ? ov + '\n\n' : '') + '```wbook\n' + JSON.stringify({ title: b.title || k, font: b.font || null, sheets: sheets }) + '\n```';
   }
   function combine(m, texts){
     var lay = m.layout || 'files', pieces = [{ t: '# ' + (m.title || id) + '\n\n' + (m.summary ? m.summary + '\n\n' : ''), f: '' }], byPath = {};
@@ -926,6 +932,17 @@ html.doc-ro [data-staleok]{display:none}
     var inBook = bookOf(m), bookDone = {};
     /* 묶음 파일이면 첫 파일 자리에 묶음 하나를 넣고 나머지는 건너뛴다(true = 처리함) */
     function asBook(f, lv){ var k = inBook[f.path]; if (!k) return false; if (!bookDone[k]) { bookDone[k] = 1; pieces.push({ t: bookChunk(m, k, byPath, lv) + '\n\n', f: '@book:' + k }); } return true; }
+    /* 시트 묶음 모음(meta.bookGroups, 2026-12-07 - 예: STAgora 기준데이터 › 전달용 언어셋): [{title, books:[묶음 키], names:{키: 항목 이름}}].
+       layout 'files'에서 모음의 첫 묶음 자리에 대분류(## title) 하나를 두고, 묶음마다 항목(###, 이름 = names[키] 또는 묶음 제목)으로 books 차례대로 넣는다 */
+    var BG = Array.isArray(m.bookGroups) ? m.bookGroups : [], bgOf = {};
+    BG.forEach(function(g, gi){ (Array.isArray(g.books) ? g.books : []).forEach(function(k){ if (m.books && m.books[k] && bgOf[k] == null) bgOf[k] = gi; }); });
+    function asBookGrp(f){
+      var k = inBook[f.path]; if (!k || bgOf[k] == null) return asBook(f, 2); if (bookDone[k]) return true;
+      var g = BG[bgOf[k]], nm = g.names || {};
+      pieces.push({ t: '## ' + (g.title || '묶음') + '\n\n', f: '' });
+      g.books.forEach(function(x){ if (bgOf[x] !== bgOf[k] || bookDone[x]) return; bookDone[x] = 1; pieces.push({ t: bookChunk(m, x, byPath, 3, nm[x]) + '\n\n', f: '@book:' + x }); });
+      return true;
+    }
     if (m.overview && byPath[m.overview] != null) pieces[0].t += demote(front(String(byPath[m.overview]).replace(/^﻿/, '').replace(/\r\n/g, '\n')).body, 2) + '\n\n';
     var list = FILES.filter(function(f){ return f.path !== m.overview; });
     if (lay === 'folders') {
@@ -948,7 +965,7 @@ html.doc-ro [data-staleok]{display:none}
         return String(t || '').replace(/\r\n/g, '\n').replace(re, '').replace(/\s+$/, '') + '\n';
       };
       list.forEach(function(f){
-        if (asBook(f, 2)) return;
+        if (asBookGrp(f)) return;
         var gi = inGrp[f.path];
         if (gi == null) { pieces.push({ t: chunk(m, f.path, byPath[f.path], 2) + '\n\n', f: f.path }); return; }
         var g = FG[gi];
@@ -1251,6 +1268,8 @@ html.doc-ro [data-staleok]{display:none}
       s.mg = (s.merges || []).map(function(rg){ var a = /^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(rg); return a && CALC ? { r1: +a[2] - 1, c1: CALC.colNum(a[1]), r2: +a[4] - 1, c2: CALC.colNum(a[3]) } : null; }).filter(Boolean);
       s.ht = {}; Object.keys(s.heights || {}).forEach(function(r){ s.ht[+r - 1] = +s.heights[r]; });
       s.hr = {}; (s.hrows || []).forEach(function(r){ s.hr[+r - 1] = 1; });
+      /* 그림(2026-12-07, meta.books.images): 왼쪽 위가 걸린 칸(엑셀 줄 · 열) + 칸 안 위치 · 크기(px). 그린 뒤 wbImgs가 표 위에 얹는다 */
+      s.im = (s.imgs || []).map(function(o){ var a = /^([A-Z]+)(\d+)$/.exec(o.at || ''); return a && CALC && o.url ? { o: +a[2] - 1, c: CALC.colNum(a[1]), dx: +o.dx || 0, dy: +o.dy || 0, w: +o.w || 0, h: +o.h || 0, url: o.url } : null; }).filter(function(x){ return x && x.w && x.h; });
     });
     d.cur = 0; d.sel = -1;
     w.dataset.wbid = WBOOKS.push(d) - 1; w.innerHTML = wbHtml(d);
@@ -1272,6 +1291,34 @@ html.doc-ro [data-staleok]{display:none}
     var t = w && w.querySelector('.wb-grid thead'); if (!t) return;
     var col = t.querySelector('tr.col'), y = col ? col.offsetHeight : COL_H;
     t.querySelectorAll('tr.hd').forEach(function(tr){ tr.querySelectorAll('th').forEach(function(th){ th.style.top = y + 'px'; }); y += tr.offsetHeight; });
+    wbImgs(w);
+  }
+  /* 그림 얹기(2026-12-07): 엑셀처럼 칸 위에 떠 있는 그림. 걸린 줄이 지금 몇째 줄인지(s.ids)로 찾고, 표 끝보다 아래면 시트 기본 줄 높이로 이어 센다.
+     필터로 거르는 중에는 줄 위치가 바뀌어 숨긴다. 그림을 누르면 새 탭에서 원래 크기로 */
+  function wbImgs(w){
+    var g = w.querySelector('.wb-grid'), tb = g && g.querySelector('table'), x = wbOf(w); if (!g || !tb || !x) return;
+    var old = g.querySelector('.wb-imgs'); if (old) old.remove();
+    var s = x.d.sheets[x.d.cur]; if (!s.im || !s.im.length || fltN(s)) return;
+    var T = tb.getBoundingClientRect(), defH = (s.ht && s.ht[-1]) || ROW_H, rowEl = {}, last = null;
+    g.querySelectorAll('.rn[data-row]').forEach(function(td){ var r = +td.dataset.row, tr = td.parentNode; rowEl[r] = tr; if (!last || r > last.r) last = { r: r, tr: tr }; });
+    var colX = {}; g.querySelectorAll('thead tr.col th').forEach(function(th, k){ if (k) colX[k - 1] = th.getBoundingClientRect().left - T.left; });
+    var vis = [], wd = s.widths || []; for (var c = 0, n = Math.max.apply(null, [0].concat(s.im.map(function(o){ return o.c + 1; })).concat(s.rows.map(function(r){ return r.length; }))); c < n; c++) if (wd[c] !== 0) vis.push(c);
+    var html = '', bottom = 0;
+    s.im.forEach(function(o){
+      var r = -1; for (var k = 0; k < s.ids.length; k++) if (s.ids[k] >= o.o && rowEl[k]) { r = k; break; }   // 그 줄(지웠으면 바로 아래 줄)
+      var top;
+      if (r >= 0 && s.ids[r] === o.o) top = rowEl[r].getBoundingClientRect().top - T.top;
+      else if (r >= 0) top = rowEl[r].getBoundingClientRect().top - T.top;
+      else if (last) { var lb = last.tr.getBoundingClientRect().bottom - T.top, lo = s.ids[last.r] >= 0 ? s.ids[last.r] : last.r; top = lb + Math.max(0, o.o - lo - 1) * defH; }
+      else return;
+      var vk = vis.indexOf(o.c), left = colX[vk] != null ? colX[vk] : 40; top += o.dy; left += o.dx;
+      bottom = Math.max(bottom, top + o.h);
+      html += '<a class="wb-img" href="' + esc(o.url) + '" target="_blank" rel="noopener" title="그림 - 누르면 새 탭에서 원래 크기로" style="left:' + Math.round(left) + 'px;top:' + Math.round(top) + 'px;width:' + o.w + 'px;height:' + o.h + 'px"><img src="' + esc(o.url) + '" alt="" loading="lazy" decoding="async"></a>';
+    });
+    if (!html) return;
+    var L = document.createElement('div'); L.className = 'wb-imgs'; L.setAttribute('aria-hidden', 'false');
+    L.style.cssText = 'left:' + tb.offsetLeft + 'px;top:' + tb.offsetTop + 'px;height:' + Math.ceil(Math.max(bottom + 16, T.height)) + 'px';
+    L.innerHTML = html; g.appendChild(L);
   }
   /* 이 칸의 드롭다운 목록(엑셀 줄 기준: 새 줄은 위 줄을 따른다) */
   function cellList(s, r, c){
