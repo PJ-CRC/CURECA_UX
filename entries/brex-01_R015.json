@@ -2,11 +2,11 @@
   "id": "brex-01_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-07T17:32:57+09:00",
+  "status": "대기",
+  "at": "2026-12-07T17:34:44+09:00",
   "createdAt": "2026-12-07T16:56:38+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R015",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,30 +18,25 @@
   "type": "요청",
   "layout": "",
   "text": "Profile 메뉴 옮겨줘\n\n이전 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-495326&t=A24gth7iZYatL0sD-1",
-  "note": "케이스 3 · 1 ~ 2단계 · 20261207-서보경-profile — 1단계 답(Q1 ~ Q7 안대로)을 반영하고 2단계 근거 · 분석을 마쳤습니다. 정책 하나를 정해 주시고 3단계로 넘어갈지 골라 주세요.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ9 정책서 > POL-COM-004 운영 언어 (규칙 2): T-IOS Language를 고르는 곳을 Profile로 적을까요?\n  - 이대로 결정 (추천, T-IOS는 Ver 2.1.17에서 Language를 Profile 팝업으로 옮겼고 System Setting(TI-STN-02)에는 Language가 없음)\n      고르면: 규칙 2 「L-IOS는 System Setting의 Language에서, T-IOS는 Profile > General의 Language에서 고르며 기본값은 English임」 + 새 규칙 「T-IOS의 Language는 로그인한 계정의 T-IOS에만 적용하며, [Save]로 저장하면 바로 적용함. 같은 계정의 L-IOS에는 적용하지 않음」. 화면은 그대로이고 정책서는 5단계 완료 때 고칩니다.\n  - 논의 중으로 둠\n      고르면: 규칙 2 「언어는 System Setting의 Language에서 고름」 그대로. Profile (General)의 Language는 질문 대기로 그립니다.\n  정책서는 System Setting에서만 언어를 고른다고 적혀 있고, T-IOS 적용 범위 규칙이 없습니다.\n  근거: DS-0046 · POL-COM-004 규칙 2 · 5 · TI-CPW-01-P #1-4\n\nQ10 3단계(화면 설계)로 넘어갈까요?\n  - 3단계로 넘어감\n      고르면: Profile_tobe(작업중) 페이지에 4화면을 새 규칙 · Common UX로 다시 그립니다.\n  - 여기서 멈춤\n      고르면: 작업 기록을 2단계 끝에 두고 기다립니다(요청하신 대로 2단계까지).\n\n[2단계 결과]\n- 읽은 강도: 케이스 3 (다시 그리기) — 바뀐 것 없음\n- 읽은 정책: POL-ACC-009 Profile 정보 수정 · POL-ACC-006 비밀번호 조건 · POL-EVT-003 Event Message Popup · POL-COM-004 운영 언어 · POL-ACC-002(ID). Confirm_007 · Confirm_010 · Alert_017, 권한 · 모드 표(Profile 모두 O, 기존 화면과 같음)\n\n[기존 화면이 정책과 다름 → 3단계에서 정책대로 그림]\n- C1 Profile (General) (TI-CPW-01-P) #1-3: Email 「필수 아님, 입력했을 때만 형식 검증」을 더함 (POL-ACC-009 규칙 3, Q1 답과 같음)\n- C2 Profile (Change Password) (TI · LI-CPW-02-P) #1-2: 「각 문자 유형을 최소 1자 이상 포함」을 지움 — 직접 정하는 비밀번호에는 이 조건이 없음 (POL-ACC-006 규칙 4)\n- C3 Profile 네 화면 #3 [Save]: Confirm_010 [OK] 뒤 저장 완료 Alert_017 「The save is complete.」를 보임 (Alert 카탈로그 Confirm_010 버튼 동작)\n\n[정책 수정 범위]\n- 바꿈 POL-COM-004 규칙 2 · 더함 T-IOS 적용 범위 · cids에 TI-CPW-01-P → DS-0046 (Q9)\n\n[4단계에서 여쭐 질문 대기 (3단계는 먼저 그려 둠)]\n- Q1 Profile [Cancel] → Confirm_007 [Leave]: 팝업만 닫는지(기존) / 메인 화면으로 가는지(카탈로그) — 먼저 그림: 기존\n- Q2 값을 바꾼 채 다른 탭으로 옮길 때: 바꾼 값을 두는지 · Confirm_007을 보이는지 (정의 없음) — 먼저 그림: 기존\n- Q3 T-IOS Language 설정 위치 · 적용 범위 (DS-0046, Q9를 결정하면 풀림)\n- Q4 저장 완료(Alert_017) 뒤 Profile 팝업을 닫는지 (정의 없음) — 먼저 그림: 기존\n\n[영향 화면]\n- 없음 — 정책으로 다시 찾았으나 다른 메뉴에서 맞춰 고칠 화면이 없음 (Alert_017 사용 화면에 Profile 4화면을 더하는 것은 3단계에서 카탈로그를 고침)\n\n[한 일]\n- 반영 대기 11항목을 「작업 중 (20261207-서보경-profile)」으로 바꾸고 고른 글을 「변경 후」에 채움\n- 논의 대상 DS-0046 만듦(논의 중). Figma는 아직 고치지 않음 (3단계에서 그림)\n\n규칙 점검: 1단계 마침 점검 · 2단계 절차 1 ~ 6 지킴 (2단계 마침 점검은 Q9 답을 받은 뒤)\n작업 기준: basis 2026-12-07 17:00 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q9 · Q10에 답해 주세요",
-    "options": [
-      {
-        "label": "추천대로 결정하고 3단계로"
-      },
-      {
-        "label": "추천대로 결정하고 여기서 멈춤"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-07T17:30:38+09:00",
       "by": "서보경",
       "q": "Q1 ~ Q8에 답해 주세요",
       "text": "Q1: 안대로 넣음\nQ2: 안대로 넣음\nQ3: 안대로 넣음\nQ4: 안대로 넣음\nQ5: 안대로 넣음\nQ6: 안대로 넣음\nQ7: 안대로 넣음\nQ8: 우선 2단계까지 진행해줘"
+    },
+    {
+      "at": "2026-12-07T17:34:44+09:00",
+      "by": "서보경",
+      "q": "Q9 · Q10에 답해 주세요",
+      "text": "Q9: 이대로 결정 (추천, T-IOS는 Ver 2.1.17에서 Language를 Profile 팝업으로 옮겼고 System Setting(TI-STN-02)에는 Language가 없음)\nQ10: 3단계로 넘어감"
     }
   ],
   "raws": [
@@ -49,13 +44,18 @@
       "at": "2026-12-07T17:00:11+09:00",
       "text": "R015는 **「보류」** 상태로 Q1 ~ Q8 답을 기다리고 있습니다. CURECA 작업규칙이 1단계 끝에 요건 목록 확인을 받게 되어 있어 거기서 멈췄고, Figma는 아직 고치지 않았습니다.\n\n**무엇으로 봤는지**\n- 링크는 프레임이 아니라 `Profile_asis(작업중)` 페이지 전체를 가리켰습니다.\n- 그래서 「Profile 메뉴 옮겨줘」를 그 페이지의 기존 화면을 작업 페이지 `Profile_tobe(작업중)`에 다시 그리는 요청(케이스 3)으로 보았습니다.\n- 작업 페이지는 지금 수정 가능 페이지와 같습니다.\n\n**1단계에서 한 일**\n- 작업 기록 `work-logs/20261207-서보경-profile.md`를 만들고 요청에 연결했습니다. 진행 중인 다른 작업과 겹치는 것은 없습니다.\n- 대상 화면은 4개입니다. 모두 케이스 3이고, T-IOS · L-IOS 짝 화면도 함께 고칩니다.\n  - Profile (General): `TI-CPW-01-P` · `LI-CPW-01-P`\n  - Profile (Change Password): `TI-CPW-02-P` · `LI-CPW-02-P`\n- 새 화면 문서 4개를 `screens/tobe/profile/`에 빈 틀로 만들었습니다.\n- 다른 메뉴에서 같이 고칠 화면은 찾지 못했습니다. 2단계에서 정책으로 다시 찾습니다.\n- 기존 화면을 읽다가 뒤 단계에서 볼 것 9건을 작업 기록에만 적어 두었습니다.\n  - 정의되지 않은 동작: 비밀번호 눈 아이콘, 저장 뒤 결과\n  - 탭을 옮길 때 고치던 값이 어떻게 되는지에 대한 확인 안내 없음\n  - 오타 `Proflie`, 잘못 붙은 케이스 소제목 등\n\n**답해 주실 것**\n- Q1 ~ Q7: 이 화면들에 걸린 반영 대기 11항목을 같은 변경끼리 묶은 것입니다. Email 입력 조건, ID 예시 값, 패널의 화면 이름, 알림 설명, 비밀번호 조건 쓰는 법, 비밀번호 규칙 Tooltip 표기입니다.\n- Q8: 이대로 진행해 2단계(근거 · 분석)로 넘어갈지입니다.\n- 예상 비용은 약 $26 · 60분입니다. 이전 기록이 1건뿐이라 기본값으로 낸 숫자입니다.",
       "cut": false
+    },
+    {
+      "at": "2026-12-07T17:34:48+09:00",
+      "text": "R015는 **「보류」** 상태로 Q9 · Q10 답을 기다리고 있습니다. 1단계 답을 반영했고 2단계(근거 · 분석)는 끝냈습니다. Figma는 아직 고치지 않았습니다(그리는 것은 3단계).\n\n**1단계 마무리**\n- 답(Q1 ~ Q7 모두 안대로, Q8 「우선 2단계까지」)을 작업 기록에 적고 1단계를 마쳤습니다.\n- 반영 대기 11항목을 이번 작업에서 반영하는 것으로 바꾸고, 고른 글을 「변경 후」에 채웠습니다.\n\n**2단계에서 찾은 것**\n- **기존 화면이 정책과 다른 곳 3개** — 3단계에서 정책대로 그립니다.\n  - C1: T-IOS Profile (General)의 Email에 「필수 아님, 입력했을 때만 형식 검증」이 없습니다.\n  - C2: 비밀번호 변경에 「문자 종류를 하나씩 꼭 넣어야 함」 조건이 있지만, 정책서상 이 조건은 [Generate]로 만드는 비밀번호에만 해당합니다. 그래서 지웁니다.\n  - C3: 저장 뒤 완료 안내(Alert_017 「The save is complete.」)가 디스크립션에 없습니다.\n- **정책을 바꿔야 할 곳 1개**\n  - 정책서(POL-COM-004)는 언어를 System Setting에서만 고른다고 적혀 있습니다.\n  - 실제 T-IOS는 Profile에서 고르고, 로그인한 계정에만 적용합니다.\n  - 이 내용을 논의 대상 **DS-0046**(논의 중)으로 만들었습니다.\n- **4단계에서 여쭐 질문 4개** — 3단계는 기존 화면대로 먼저 그려 둡니다.\n  - [Leave] 뒤 모습: 팝업만 닫는지, Alert 목록대로 메인 화면으로 가는지\n  - 값을 바꾼 채 다른 탭으로 옮길 때 처리\n  - T-IOS 언어 설정 위치(DS-0046)\n  - 저장 뒤 팝업을 닫는지\n\n**답해 주실 것**\n- **Q9:** DS-0046을 결정할지입니다. 추천은 「이대로 결정」 — 정책서를 지금 화면에 맞춥니다.\n- **Q10:** 3단계로 넘어갈지, 여기서 멈출지입니다.\n\n**고친 파일** (모두 `.history/guides/` 아래)\n- `work-logs/20261207-서보경-profile.md` (작업 기록)\n- `pending/open.md` (반영 대기 11항목)\n- `discussions/DS-0046.md` (새로 만듦)\n- `discussions/list.md` (`node/ds-list.js`로 다시 만듦)",
+      "cut": false
     }
   ],
   "work": "20261207-서보경-profile",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-07T17:00:02+09:00",
-    "text": "케이스 3 · 1단계 · 20261207-서보경-profile — Profile 메뉴 4화면의 요건 목록을 정리했습니다. 반영 대기 항목과 진행 여부를 골라 주세요.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ1 Profile (General) #1-3 Email 입력 조건을 T-IOS · L-IOS 같게 할까요?\n  - 안대로 넣음 (추천, T-IOS 케이스 2 설명에도 「필수 입력 필드가 아니기 때문에」로 적혀 있음)\n      고르면: T · L 모두 「필수 값 아님 (Null 허용) / 1자 이상 입력 시 유효성 검증 / 이메일 표준 포맷」\n  - 바꾸지 않음\n      고르면: T-IOS는 「이메일 표준 포맷 준수」만, L-IOS는 지금 그대로\n  - 직접 적음\n  - 이번엔 안 함\n  T-IOS 디스크립션에만 필수 여부가 없습니다.\n  근거: TI-CPW-01-P-R01 · LI-CPW-01-P-R01\n\nQ2 Profile (General) #1-1 ID 칸 예시 값을 바꿀까요?\n  - 안대로 넣음 (추천, 지금은 Name과 같은 John Doe라 ID로 읽히지 않음)\n      고르면: ID: user1234 (Email 예시 user1234@seegene.com과 같은 ID)\n  - 바꾸지 않음\n      고르면: ID: John Doe\n  - 직접 적음\n  - 이번엔 안 함\n  근거: TI-CPW-01-P-R02 · LI-CPW-01-P-R02\n\nQ3 T-IOS Profile (General) 패널의 화면 이름을 바꿀까요?\n  - 안대로 넣음 (추천, IA 화면 이름)\n      고르면: Profile (General)\n  - 바꾸지 않음\n      고르면: LNB > Profile\n  - 직접 적음\n  - 이번엔 안 함\n  근거: TI-CPW-01-P-R03 · ia/ia-screens.csv\n\nQ4 T-IOS Profile (Change Password) 패널의 화면 이름을 바꿀까요?\n  - 안대로 넣음 (추천, IA 화면 이름)\n      고르면: Profile (Change Password)\n  - 바꾸지 않음\n      고르면: LNB > Profile\n  - 직접 적음\n  - 이번엔 안 함\n  근거: TI-CPW-02-P-R02 · ia/ia-screens.csv\n\nQ5 T-IOS Profile (General) #1-5 Event notifications 선택 설명을 고칠까요?\n  - 안대로 넣음\n      고르면: 「On · Off 가운데 하나만 선택」\n  - 바꾸지 않음\n      고르면: 「ON 또는 OFF 중 1개 권한만 단일 선택 가능」\n  - 직접 적음\n  - 이번엔 안 함\n  알림 설정인데 「권한」이라고 적혀 있습니다.\n  근거: TI-CPW-01-P-R04\n\nQ6 Profile (Change Password) #1-2 New Password 조건을 어떻게 적을까요?\n  - 안대로 넣음 (추천, 헌법 3조: 풀어 쓰고 정책 ID를 끝에 붙임)\n      고르면: 조건 문장은 정책서 비밀번호 규칙과 같게 풀어 쓰고 끝에 「정책 참고 : POL-ACC-006」 (정책서와 다른 곳은 2단계에서 맞춤)\n  - 바꾸지 않음\n      고르면: 지금 조건 문장(8자 이상 64자 이하 · 허용 문자 · 대소문자 구분 · 각 유형 1자 이상)만, 정책 ID 없음\n  - 직접 적음\n  - 이번엔 안 함\n  근거: TI-CPW-02-P-R01 · LI-CPW-02-P-R01\n\nQ7 Profile (Change Password) 비밀번호 규칙 Tooltip(Case 3) 표기를 바꿀까요?\n  - 안대로 넣음 (추천, 언어셋 LID-LOG-015 ~ 018과 Common UX 4장 공통 글자 규칙이 이 표기)\n      고르면: Password Rules / 8–64 characters are allowed. / Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. / Case-sensitive.\n  - 바꾸지 않음\n      고르면: Password rules / 8–64 characters are allowed / … are allowed / Case-sensitive (마침표 없음)\n  - 직접 적음\n  - 이번엔 안 함\n  근거: TI-CPW-02-P-R03 · LI-CPW-02-P-R02\n\nQ8 위 요건 목록과 흐름대로 진행하고 2단계(근거 · 분석)로 넘어갈까요?\n  - 이대로 진행\n      고르면: Q1 ~ Q7 답을 반영 대기 목록에 적고 2단계에서 Profile 정책 · Alert을 대조합니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 요건 목록을 고친 뒤 다시 확인받습니다.\n  예상 비용 · 시간: 4화면 케이스 3 약 $26 · 60분 (기록 부족 - 기본값(12-03 분석), 표본 1). 처리 중 사용량은 감시 값이 없어 적지 않았습니다.\n\n[요건 목록]\n- 요건 1. Profile 메뉴(General · Change Password, T-IOS · L-IOS)를 Profile_asis에서 Profile_tobe로 옮겨 다시 그림\n  - 옮겨 다시 그림 · 지나가는 단계 1 → 2 → 3 → 4 → 5 · UI 작업 대상 아님(4단계에서 다시 정함)\n\n| 대상 화면 | 케이스 | 작업 대상 | 근거 |\n| --- | --- | --- | --- |\n| Profile (General) (TI-CPW-01-P) | 3 | O | |\n| Profile (Change Password) (TI-CPW-02-P) | 3 | O | |\n| Profile (General) (LI-CPW-01-P) | 3 | O | 짝 화면 · 함께 고침 (같은 기능, T-IOS에만 Language · Event notifications 더 있음) |\n| Profile (Change Password) (LI-CPW-02-P) | 3 | O | 짝 화면 · 함께 고침 (같은 기능) |\n\n[찾았지만 대상 아님]\n- System Setting (LI-STN-02): Language를 T-IOS는 Profile로 옮겼다는 설명만 가리킴, 동작은 그대로\n- Event message 팝업 (TI-EVT-02-P): 알림 On일 때 보이는 팝업 예시로만 가리킴\n\n[영향 화면]\n- 없음 — 같은 글자 · Common UX 번호 · 호출 관계로 찾았으나 다른 메뉴에서 맞춰 고칠 화면이 없음 (2단계에서 정책으로 다시 찾음)\n\n[한 일]\n- 작업 기록 work-logs/20261207-서보경-profile.md 만듦, 겹치는 진행 중 작업 없음\n- To-Be 화면 MD 4개(screens/tobe/profile/) 빈 틀로 만듦\n- 반영 대기 11항목을 같은 변경끼리 묶어 Q1 ~ Q7로 물음. Figma는 아직 고치지 않음\n\n규칙 점검: 1단계 절차 1 ~ 5 지킴 (마침 점검은 답을 받은 뒤)\n작업 기준: basis 2026-12-07 17:00 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens"
+    "at": "2026-12-07T17:32:57+09:00",
+    "text": "케이스 3 · 1 ~ 2단계 · 20261207-서보경-profile — 1단계 답(Q1 ~ Q7 안대로)을 반영하고 2단계 근거 · 분석을 마쳤습니다. 정책 하나를 정해 주시고 3단계로 넘어갈지 골라 주세요.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ9 정책서 > POL-COM-004 운영 언어 (규칙 2): T-IOS Language를 고르는 곳을 Profile로 적을까요?\n  - 이대로 결정 (추천, T-IOS는 Ver 2.1.17에서 Language를 Profile 팝업으로 옮겼고 System Setting(TI-STN-02)에는 Language가 없음)\n      고르면: 규칙 2 「L-IOS는 System Setting의 Language에서, T-IOS는 Profile > General의 Language에서 고르며 기본값은 English임」 + 새 규칙 「T-IOS의 Language는 로그인한 계정의 T-IOS에만 적용하며, [Save]로 저장하면 바로 적용함. 같은 계정의 L-IOS에는 적용하지 않음」. 화면은 그대로이고 정책서는 5단계 완료 때 고칩니다.\n  - 논의 중으로 둠\n      고르면: 규칙 2 「언어는 System Setting의 Language에서 고름」 그대로. Profile (General)의 Language는 질문 대기로 그립니다.\n  정책서는 System Setting에서만 언어를 고른다고 적혀 있고, T-IOS 적용 범위 규칙이 없습니다.\n  근거: DS-0046 · POL-COM-004 규칙 2 · 5 · TI-CPW-01-P #1-4\n\nQ10 3단계(화면 설계)로 넘어갈까요?\n  - 3단계로 넘어감\n      고르면: Profile_tobe(작업중) 페이지에 4화면을 새 규칙 · Common UX로 다시 그립니다.\n  - 여기서 멈춤\n      고르면: 작업 기록을 2단계 끝에 두고 기다립니다(요청하신 대로 2단계까지).\n\n[2단계 결과]\n- 읽은 강도: 케이스 3 (다시 그리기) — 바뀐 것 없음\n- 읽은 정책: POL-ACC-009 Profile 정보 수정 · POL-ACC-006 비밀번호 조건 · POL-EVT-003 Event Message Popup · POL-COM-004 운영 언어 · POL-ACC-002(ID). Confirm_007 · Confirm_010 · Alert_017, 권한 · 모드 표(Profile 모두 O, 기존 화면과 같음)\n\n[기존 화면이 정책과 다름 → 3단계에서 정책대로 그림]\n- C1 Profile (General) (TI-CPW-01-P) #1-3: Email 「필수 아님, 입력했을 때만 형식 검증」을 더함 (POL-ACC-009 규칙 3, Q1 답과 같음)\n- C2 Profile (Change Password) (TI · LI-CPW-02-P) #1-2: 「각 문자 유형을 최소 1자 이상 포함」을 지움 — 직접 정하는 비밀번호에는 이 조건이 없음 (POL-ACC-006 규칙 4)\n- C3 Profile 네 화면 #3 [Save]: Confirm_010 [OK] 뒤 저장 완료 Alert_017 「The save is complete.」를 보임 (Alert 카탈로그 Confirm_010 버튼 동작)\n\n[정책 수정 범위]\n- 바꿈 POL-COM-004 규칙 2 · 더함 T-IOS 적용 범위 · cids에 TI-CPW-01-P → DS-0046 (Q9)\n\n[4단계에서 여쭐 질문 대기 (3단계는 먼저 그려 둠)]\n- Q1 Profile [Cancel] → Confirm_007 [Leave]: 팝업만 닫는지(기존) / 메인 화면으로 가는지(카탈로그) — 먼저 그림: 기존\n- Q2 값을 바꾼 채 다른 탭으로 옮길 때: 바꾼 값을 두는지 · Confirm_007을 보이는지 (정의 없음) — 먼저 그림: 기존\n- Q3 T-IOS Language 설정 위치 · 적용 범위 (DS-0046, Q9를 결정하면 풀림)\n- Q4 저장 완료(Alert_017) 뒤 Profile 팝업을 닫는지 (정의 없음) — 먼저 그림: 기존\n\n[영향 화면]\n- 없음 — 정책으로 다시 찾았으나 다른 메뉴에서 맞춰 고칠 화면이 없음 (Alert_017 사용 화면에 Profile 4화면을 더하는 것은 3단계에서 카탈로그를 고침)\n\n[한 일]\n- 반영 대기 11항목을 「작업 중 (20261207-서보경-profile)」으로 바꾸고 고른 글을 「변경 후」에 채움\n- 논의 대상 DS-0046 만듦(논의 중). Figma는 아직 고치지 않음 (3단계에서 그림)\n\n규칙 점검: 1단계 마침 점검 · 2단계 절차 1 ~ 6 지킴 (2단계 마침 점검은 Q9 답을 받은 뒤)\n작업 기준: basis 2026-12-07 17:00 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens"
   },
   "uid": "JKSB-R015",
   "case": "",
