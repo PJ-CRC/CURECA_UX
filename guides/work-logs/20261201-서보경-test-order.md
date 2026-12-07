@@ -263,6 +263,39 @@ started: 2026-12-01
 
 ## 언어셋
 
+(4단계 절차 4, 2026-12-07. 기준: `language-set/db/test-management.md`의 CID 칸에 이 화면이 있는 `사용` 줄. 공통 영역(LNB) 글자 LID-TMG-001 · 022는 보지 않음)
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-TMG-01 화면 2-2 (n = 10 · 30 · 50 · 100) | LID-STN-006 | {n} Items | O | 있음 (`{n} Items` = `Items` 같은 글자) |
+| 신규 | TI-TMG-01 · LI-TMG-01 디스크립션 2 | LID-STN-015 | No results found. | O | 있음 |
+| DB 맞춤 (CID 추가) | TI-TMG-01 · LI-TMG-01 디스크립션 1-4 | LID-SPT-037 · LID-SPT-038 | 2개 (Start Date · End Date) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-TMG-01 화면 2 | LID-STN-006 | 1개 (Items) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-TMG-01-P | LID-RUN-019 · LID-RUN-023 · LID-STN-023 · LID-RUN-020 · LID-TMG-004 · LID-TMG-005 · LID-STN-006 · LID-STN-021 | 8개 (Items · {n} Items는 같은 글자) | DB 그대로 | 있음 |
+| DB 맞춤 (추가) | TI-TMG-01 화면 1-6 | | LIS Transmission | O | 없음 |
+| DB 맞춤 (추가) | LI-TMG-01 케이스 Case 2-1 | | Run Flow | O | 없음 |
+| DB 맞춤 (추가) | TI-TMG-01-P 화면 1 | | Resend Results to LIS | O | 없음 |
+| DB 맞춤 (추가) | TI-TMG-01-P 화면 1 | | The test results below failed to send to the LIS. Select the results to resend. | O | 없음 |
+| DB 맞춤 (추가) | TI-TMG-01-P 디스크립션 1 | | No failed results to resend. | O | 없음 |
+| DB 맞춤 (추가) | TI-TMG-01-P 화면 5 | | Resend All | O | 없음 |
+| DB 맞춤 (추가) | TI-TMG-01-P 화면 6 | | Resend Selected | O | 없음 |
+| DB 맞춤 (제거) | TI-TMG-01 (DB 비고: 목록 총 개수) | LID-EVT-044 | {N} of {M} Items | - (제거) | 있음 |
+| 미정 (요청자 확인 13) | TI-TMG-01 화면 4 | | Resend Results | O | 없음 - 비슷한 글자 LID-TMG-040 `Resend` (CID TI-TMG-01, LIS 결과 재전송 버튼) |
+| 미정 (요청자 확인 14) | LI-TMG-01 케이스 Case 3-1 | | Choose where you want to load your file from | O | 있음 (LID-TMG-013), 화면 · DB 모두 마침표 없음 |
+| 미정 (요청자 확인 14) | LI-TMG-01 케이스 Case 3-2 | | Choose where you want to save your file | O | 있음 (LID-TMG-019), 화면 · DB 모두 마침표 없음 |
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LIS Transmission | txt | LIS-Übertragung | Transmissão LIS | Transmisión LIS | Trasmissione LIS | Transmission LIS | AI 번역 | IT · FR (16자) |
+| Run Flow | txt | Run-Ablauf | Fluxo do Run | Flujo del Run | Flusso del Run | Déroulement du Run | AI 번역 | FR (18자) |
+| Resend Results to LIS | title | Ergebnisse erneut an LIS senden | Reenviar Resultados ao LIS | Reenviar Resultados al LIS | Reinvia Risultati al LIS | Renvoyer les résultats au LIS | AI 번역 | DE (31자) |
+| The test results below failed to send to the LIS. Select the results to resend. | txt | Die folgenden Testergebnisse konnten nicht an das LIS gesendet werden. Wählen Sie die erneut zu sendenden Ergebnisse aus. | Os resultados de teste abaixo não foram enviados ao LIS. Selecione os resultados a reenviar. | Los resultados de prueba siguientes no se enviaron al LIS. Seleccione los resultados que desea reenviar. | I risultati dei test seguenti non sono stati inviati al LIS. Selezionare i risultati da reinviare. | Les résultats de test ci-dessous n'ont pas pu être envoyés au LIS. Sélectionnez les résultats à renvoyer. | AI 번역 | DE (121자) |
+| No failed results to resend. | txt | Keine fehlgeschlagenen Ergebnisse zum erneuten Senden. | Não há resultados com falha para reenviar. | No hay resultados fallidos para reenviar. | Nessun risultato non riuscito da reinviare. | Aucun résultat en échec à renvoyer. | AI 번역 | DE (54자) |
+| Resend All | btn | Alle erneut senden | Reenviar Todos | Reenviar Todos | Reinvia Tutti | Tout renvoyer | AI 번역 | DE (18자) |
+| Resend Selected | btn | Auswahl erneut senden | Reenviar Selecionados | Reenviar Seleccionados | Reinvia Selezionati | Renvoyer la sélection | AI 번역 | ES (22자) |
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
@@ -279,6 +312,8 @@ started: 2026-12-01
 | 10 | 2026-12-01 | 3단계 · 예외 | 노출 개수 Dropdown 글자를 화면 표기 글자로 `{n} Items`로 적을지 (Common UX 예시는 `10 items`, 기존 Popup은 `10 Items`. 컴포넌트 글 · 값이 한 줄로 이어진 글이라 틀이 정하지 않음) | TI-TMG-01 #2-2, TI-TMG-01-P #2-1 | 기존 Popup대로 `{n} Items`로 적음 | {n} Items 그대로 (2026-12-02, 정다예) |
 | 11 | 2026-12-02 | 4단계 · 절차 3 (언제) | 사용자 확인 목록과 질의가 모두 풀림 - 최종으로 UX 확정을 할지: 확정 / 아직 (고객 UX 검토 기다림) | TI-TMG-01 · LI-TMG-01 · TI-TMG-01-P | | 확정 (2026-12-07, 정다예) |
 | 12 | 2026-12-02 | 4단계 · 절차 3 순서 3 | 요건 1 UI 작업 줄: 대상 (TI-TMG-01 #2-2 노출 개수 Dropdown 추가 · 화면 표기 글자 `{n} Items` 신규, TI · LI-TMG-01 #2 `No results found.` 신규) / 대상 아님. 디자인 화면은 읽지 않아 그 글자를 쓰는 디자인 화면은 보지 못함 (11이 아직이면 답하지 않아도 됨) | 요건 1 | | 대상 아님 (2026-12-07, 정다예) |
+| 13 | 2026-12-07 | 4단계 · 절차 4 (비슷한 글자) | TI-TMG-01 #4 버튼 화면 글자 `Resend Results`(asis와 같음)와 언어셋 DB `Resend`(LID-TMG-040, CID TI-TMG-01): 화면 글자로 / DB 글자로 / 다른 글자 / 직접 적음 | TI-TMG-01 #4, LID-TMG-040 | | |
+| 14 | 2026-12-07 | 4단계 · 절차 4 (규칙과 다른 화면 글자) | Import / Export Popup 서브 문구 `Choose where you want to load your file from` · `Choose where you want to save your file`: 공통 글자 규칙(Popup 서브 문구는 마침표 찍음)과 다름. Common UX 5-m(2/4)은 이 글자를 마침표 없이 "예시대로 고정 노출"로 적음: 규칙대로 고침(마침표 붙임) / 화면 그대로 | LI-TMG-01 케이스 Case 3-1 · 3-2, LID-TMG-013 · LID-TMG-019 | | |
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
