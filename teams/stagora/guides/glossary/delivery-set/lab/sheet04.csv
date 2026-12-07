@@ -1,0 +1,24 @@
+Quality Control – Internal Quality Control Report (Daily QC Log tab),,,,,,,,,,,,,,,,
+"Screen ID: LA-IQC-T3  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+80,A,Daily QC Log tab,Text,Date,날짜,Datum,,Fecha,,Data,,Date,,Data,,LA-txt-222
+81,A,Daily QC Log tab,Text,Day,요일,Tag,,Día,,Giorno,,Jour,,Dia,,LA-txt-223
+82,A,Daily QC Log tab,Text,Acceptable Runs,허용 가능한 Runs,Akzeptable Läufe,,Ensayos aceptables,,Sessioni accettabili,,Analyses acceptables,,Corridas aceitáveis,,LA-txt-224
+83,A,Daily QC Log tab,Title / label,Total Runs,총 Runs 수,Gesamtanzahl der Runs,,Total de ejecuciones,,Totale run,,Total des exécutions,,Total de execuções,,LA-title-14
+84,A,Daily QC Log tab,Text,Checked by,담당자,Geprüft von,,Verificado por,,Verificato da,,Vérifié par,,Verificado por,,LA-txt-189
+84.1,A,Toast after [Save] on the Daily QC Log tab,Text,Data has been successfully saved.,데이터가 저장되었습니다.,Daten wurden erfolgreich gespeichert.,,Los datos se han guardado correctamente.,,I dati sono stati salvati con successo.,,Les données ont été enregistrées avec succès.,,Os dados foram salvos com sucesso.,,LA-txt-221
+84.2,A,Toast when [Save] fails on the Daily QC Log tab,Text,Failed to save data.,데이터 저장에 실패했습니다.,Fehler beim Speichern der Daten.,,Error al guardar los datos.,,Impossibile salvare i dati.,,Échec de l'enregistrement des données.,,Falha ao salvar os dados.,,LA-txt-236
+85,A,Daily QC Log tab,Text,Reviewed by,팀장,Überprüft von,,Revisado por,,Revisionato da,,Révisé par,,Revisado por,,LA-txt-190
+86,A,Daily QC Log tab,Text,Sun,일,So,,Dom,,Dom,,Dim,,Dom,,LA-txt-212
+87,A,Daily QC Log tab,Text,Mon,월,Mo,,Lun,,Lun,,Lun,,Seg,,LA-txt-206
+88,A,Daily QC Log tab,Text,Tue,화,Di,,Mar,,Mar,,Mar,,Ter,,LA-txt-207
+89,A,Daily QC Log tab,Text,Wed,수,Mi,,Mié,,Mer,,Mer,,Qua,,LA-txt-208
+90,A,Daily QC Log tab,Text,Thu,목,Do,,Jue,,Gio,,Jeu,,Qui,,LA-txt-209
+91,A,Daily QC Log tab,Text,Fri,금,Fr,,Vie,,Ven,,Ven,,Sex,,LA-txt-210
+92,A,Daily QC Log tab,Text,Sat,토,Sa,,Sáb,,Sab,,Sam,,Sáb,,LA-txt-211
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Daily QC Log tab,,,,,,,,,,,,,,,,

@@ -1,0 +1,160 @@
+Lab Setting (Sprint 11.1),,,,,,,,,,,,,,,,
+"Screen ID: AD-LST-01-T, AD-LST-01-01-P, AD-LST-02-T  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+626,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Title / label,Analyte Symptom Management,분석체별 증상 관리,,,,,,,,,,,Admin-title-250
+627,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Text,Data Criteria,데이터 기준,,,,,,,,,,,Admin-txt-405
+628,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Text,Disease full name,질병군명,,,,,,,,,,,Admin-txt-251
+629,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Text,Analyte full name,분석체명,,,,,,,,,,,Admin-txt-252
+630,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Text,Please enter symptom or its description,증상 혹은 증상의 설명을 입력해주세요,,,,,,,,,,,Admin-txt-398
+631,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Title / label,Disease Full Name,질병군명,,,,,,,,,,,Admin-title-255
+632,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Title / label,Analyte Full Name,분석체명,,,,,,,,,,,Admin-title-256
+633,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Title / label,Symptom,증상,,,,,,,,,,,Admin-title-258
+634,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Title / label,Symptom Description,증상 설명,,,,,,,,,,,Admin-title-259
+635,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Title / label,Reference Acronym,출처(약어),,,,,,,,,,,Admin-title-260
+636,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Title / label,Reference Full Name,출처,,,,,,,,,,,Admin-title-261
+637,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Text,Reset,증상 내용 초기화,,,,,,,,,,,Admin-txt-395
+638,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Title / label,Reset Symptom Description,증상 내용 초기화,,,,,,,,,,,Admin-title-262
+639,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Message,Are you sure you want to reset the symptom and symptom description?,증상의 내용을 초기화하시겠습니까?,,,,,,,,,,,Admin-alt-txt-263
+640,A,"Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",Text,Analyte symptom has been reset to default value.,분석체별 증상 내용이 기본값으로 초기화되었습니다.,,,,,,,,,,,Admin-txt-264
+641,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Text,Edit Analyte Symptom,분석체별 증상 수정,,,,,,,,,,,Admin-txt-404
+642,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Text,Symptom Info,증상 정보,,,,,,,,,,,Admin-txt-265
+643,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Text,Symptom,증상,,,,,,,,,,,Admin-txt-266
+643.1,B,Placeholder when the symptom input is cleared,Text,Please enter the symptom in 500byte,증상을 500자 이내로 입력해주세요,,,,,,,,,,,Admin-txt-272
+643.2,B,Placeholder when the symptom description input is cleared,Text,Please enter the symptom description in 500byte,증상의 설명을 500자 이내로 입력해주세요,,,,,,,,,,,Admin-txt-273
+644,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Text,Symptom information for analytes is displayed in the statistical report.,분석체별 증상 정보는 통계 리포트에 제공됩니다.,,,,,,,,,,,Admin-txt-267
+645,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Text,byte,byte,,,,,,,,,,,Admin-txt-403
+646,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Text,Reference,출처,,,,,,,,,,,Admin-txt-268
+647,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Text,Acronym,약어,,,,,,,,,,,Admin-txt-269
+647.1,B,Placeholder when the acronym input is cleared,Text,Please enter the reference acronym in 100byte,출처의 약어를 100자 이내로 입력해주세요,,,,,,,,,,,Admin-txt-274
+648,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Text,Full name,출처명,,,,,,,,,,,Admin-txt-270
+648.1,B,Placeholder when the full name input is cleared,Text,Please enter the reference full name in 500byte,출처를 500자 이내로 입력해주세요,,,,,,,,,,,Admin-txt-275
+649,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Text,"If the Symptom or Symptom description is modified, the default text of the Reference must be updated.","증상 혹은 증상의 설명이 수정된 경우, 출처 정보를 수정해야 합니다.",,,,,,,,,,,Admin-txt-271
+650,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Title / label,Analyte Symptom Update,분석체별 증상 수정,,,,,,,,,,,Admin-title-276
+651,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Message,Are you sure you want to update the analyte symptom information? Please check the reference acronym and full name again.,분석체별 증상의 내용을 수정하시겠습니까? 출처와 약어를 확인해주세요.,,,,,,,,,,,Admin-alt-txt-277
+652,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Text,Analyte symptom has been successfully updated.,분석체별 증상이 수정되었습니다.,,,,,,,,,,,Admin-txt-280
+653,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Title / label,Analyte Symptom Update Error,분석체별 증상 수정 오류,,,,,,,,,,,Admin-title-278
+654,B,"Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",Message,Analyte symptom information cannot be updated due to a temporary error. Please try again.,"일시적인 오류로 분석체별 증상 수정에 실패하였습니다.
+다시 시도해주세요.",,,,,,,,,,,Admin-alt-txt-279
+655,C,Data Criteria (AD-LST-02-T),Text,Data Criteria Info,데이터 기준 정보,,,,,,,,,,,Admin-txt-417
+656,C,Data Criteria (AD-LST-02-T),Text,IP change limit,IP 변경 횟수,,,,,,,,,,,Admin-txt-166
+657,C,Data Criteria (AD-LST-02-T),Text,Adjust the IP change limit for members logging into your lab.,Lab 로그인 시 IP 변경 가능횟수를 조정해주세요.,,,,,,,,,,,Admin-txt-167
+658,C,Data Criteria (AD-LST-02-T),Text,Minimum Data per Hospital,병원당 최소 데이터,,,,,,,,,,,Admin-txt-420
+659,C,Data Criteria (AD-LST-02-T),Text,Set the minimum number of data entries to ensure users can view enough information.,사용자가 충분한 병원 정보를 확인할 수 있도록 최소 데이터 건수를 설정하세요.,,,,,,,,,,,Admin-txt-422
+660,C,Data Criteria (AD-LST-02-T),Text,Minimum C-Lab per Hospital,병원당 최소 검사실,,,,,,,,,,,Admin-txt-419
+661,C,Data Criteria (AD-LST-02-T),Text,Set the minimum number of C-Labs required to reliably share the total test count with users.,사용자와 총 테스트 횟수를 신뢰성 있게 공유하기 위해 필요한 최소 검사실 수를 설정하세요.,,,,,,,,,,,Admin-txt-421
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+"Image A – Analyte Symptom Management (AD-LST-01-T) + Reset alert, toast",,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+"Image B – Edit Analyte Symptom (AD-LST-01-01-P) + alerts, toast",,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image C – Data Criteria (AD-LST-02-T),,,,,,,,,,,,,,,,

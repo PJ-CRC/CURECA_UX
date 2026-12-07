@@ -1,0 +1,159 @@
+Sign Up (invited admin),,,,,,,,,,,,,,,,
+"Screen ID: AD-SUP-01-P, AD-SUP-02-P  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+249,A,Sign Up – personal data consent (AD-SUP-01-P),Title / label,Sign Up,회원가입,Registrieren,,Registrarse,,Registrati,,S’inscrire,,Registar-se,,Common-title-22 (shared)
+250,A,Sign Up – personal data consent (AD-SUP-01-P),Text,(Required) Notice of Personal Data Processing,(필수) 개인정보 수집·이용 안내 및 동의,,,,,,,,,,,Admin-txt-1026
+251,A,Sign Up – personal data consent (AD-SUP-01-P),Text,"STAgora collects and uses your personal information as described below for the purpose of providing services and managing membership. Please review the details and purpose below, and check the box to consent if you agree.","STAgora는 서비스 제공 및 회원 관리 등을 위하여 아래와 같이 귀하의 개인정보를 수집·이용합니다.
+내용 및 목적을 확인하신 후 동의하시는 경우 체크하여 주시기 바랍니다.",,,,,,,,,,,Admin-txt-1067
+252,A,Sign Up – personal data consent (AD-SUP-01-P),Text,Item,수집항목,,,,,,,,,,,Admin-txt-1068
+253,A,Sign Up – personal data consent (AD-SUP-01-P),Text,Details,내용,,,,,,,,,,,Admin-txt-1069
+254,A,Sign Up – personal data consent (AD-SUP-01-P),Text,Items Collected,수집항목,,,,,,,,,,,Admin-txt-1070
+255,A,Sign Up – personal data consent (AD-SUP-01-P),Text,"(Required) ID, password, name, affiliated institution (hospital/lab name), email","(필수) 아이디, 비밀번호, 성명, 소속기관(병원명), 이메일",,,,,,,,,,,Admin-txt-1071
+256,A,Sign Up – personal data consent (AD-SUP-01-P),Text,Purpose of Collection and Use,수집 및 이용목적,,,,,,,,,,,Admin-txt-1072
+257,A,Sign Up – personal data consent (AD-SUP-01-P),Text,"Issuance of STAgora Admin accounts and identity verification
+• Granting admin privileges; managing and tracking Admin account activity within the organization
+• Delivering service notices; providing technical support and responding to platform incidents
+• Preventing unauthorized use and managing security audit logs
+
+※ Personal information is used for membership management, including confirming intent to register, verifying user identity, and confirming intent to withdraw.
+
+※ Personal information is used to protect users and maintain a safe service environment, including restricting members who violate applicable laws or the STAgora Terms of Service, preventing and sanctioning conduct that disrupts normal service operation (including fraudulent use), preventing account takeover and unauthorized transactions, and building a service environment users can trust in terms of security and privacy.
+
+※ Personal information is used for the provision and operation of the service, including delivering notices such as changes to the Terms of Service, retaining records for dispute resolution, and handling user inquiries.","STAgora 관리자(Admin) 계정 발급 및 본인 확인
+• 관리자 권한 부여, 조직 내 Admin 계정 관리 및 운영 이력 추적
+• 서비스 공지사항 전달, 플랫폼 장애 대응 및 기술 지원
+• 부정 이용 방지 및 보안 감사 로그 관리
+
+※회원 관리를 위하여 개인정보를 이용합니다.
+회원 가입 의사의 확인, 이용자 식별, 회원탈퇴 의사의 확인 등
+
+※이용자 보호 및 안전한 서비스 이용환경 구축을 위하여 개인정보를 이용합니다.
+법령 및 STAgora 이용약관을 위반하는 회원에 대한 이용 제한 조치, 부정 이용 행위를 포함하여 서비스의 원활한 운영에 지장을 주는 행위 방지 및 제재, 계정도용 및 부정거래 방지, 보안ㆍ프라이버시ㆍ안전 측면에서 이용자가 안심하고 이용할 수 있는 서비스 이용환경 구축
+
+※서비스 제공과 운영을 위하여 개인정보를 이용합니다.
+약관 개정 등의 고지사항 전달, 분쟁조정을 위한 기록 보존, 민원처리 등 서비스 운영",,,,,,,,,,,Admin-txt-1073
+258,A,Sign Up – personal data consent (AD-SUP-01-P),Text,Retention and Use Period,보유 및 이용기간,,,,,,,,,,,Admin-txt-1074
+259,A,Sign Up – personal data consent (AD-SUP-01-P),Text,"Until withdrawal from STAgora membership.
+※ However, to prevent fraudulent registration and prepare for service-related disputes (e.g., the statute of limitations for damage claims), the encrypted identifying information (email) will be retained for 3 years from the date of withdrawal before being destroyed.","STAgora 회원 탈퇴 시까지
+
+※ 단, 부정 가입 방지 및 서비스 이용 관련 분쟁 대비(손해배상 청구 소멸시효 등)를 위해 암호화된 식별정보(이메일)는 탈퇴일로부터 3년간 보관 후 파기합니다",,,,,,,,,,,Admin-txt-1075
+260,A,Sign Up – personal data consent (AD-SUP-01-P),Text,"* You have the right to refuse the collection and use of your personal information as described above. However, if you refuse to consent, sign-up and use of STAgora services may be restricted.","* 귀하는 위와 같은 개인정보의 수집 및 이용을 거부할 권리가 있습니다. 단, 동의를 거부하실 경우 STAgora 회원가입 및 서비스 이용이 제한됩니다.",,,,,,,,,,,Admin-txt-1076
+261,A,Sign Up – personal data consent (AD-SUP-01-P),Text,(Required) I agree to the collection and use of my personal information.,(필수) 개인정보 수집 및 이용에 동의합니다.,,,,,,,,,,,Admin-txt-1077
+262,A,Sign Up – personal data consent (AD-SUP-01-P),Title / label,Link Expired,링크 만료,,,,,,,,,,,Admin-title-1065
+263,A,Sign Up – personal data consent (AD-SUP-01-P),Message,Your onboarding link has been expired. Please contact your administrator.,초대 링크가 만료되었습니다. 관리자에게 문의해주세요.,,,,,,,,,,,Admin-alt-txt-1066
+264,B,Sign Up – account information (AD-SUP-02-P),Text,ID,아이디,,,,,,,,,,,Admin-txt-306
+265,B,Sign Up – account information (AD-SUP-02-P),Text,Enter ID,아이디를 입력해주세요,,,,,,,,,,,Admin-txt-309
+266,B,Sign Up – account information (AD-SUP-02-P),Text,Password,비밀번호,Passwort,,Contraseña,,Password,,Mot de passe,,Palavra-passe,,Common-txt-68 (shared)
+267,B,Sign Up – account information (AD-SUP-02-P),Text,Enter password in 12byte,비밀번호를 12자 이내로 입력해주세요,,,,,,,,,,,Admin-txt-1056
+268,B,Sign Up – account information (AD-SUP-02-P),Text,Role,권한,,,,,,,,,,,Admin-txt-300
+269,B,Sign Up – account information (AD-SUP-02-P),Text,Department,부서,,,,,,,,,,,Admin-txt-307
+270,B,Sign Up – account information (AD-SUP-02-P),Text,"Password must consist of english uppercase, lowercase letters,
+numbers and special characters within 12byte.","비밀번호는 영어 대문자, 소문자, 숫자 및 특수문자를 포함한 12자 이상으로 입력해주세요.",,,,,,,,,,,Admin-txt-1078
+271,B,Sign Up – account information (AD-SUP-02-P),Text,ID must start with English and length must be 6~12 byte.,아이디는 영문으로 시작 및 6~12바이트로 입력해야 합니다.,,,,,,,,,,,Admin-txt-308
+272,B,Sign Up – account information (AD-SUP-02-P),Text,Note : Caps Lock is on.,주의 : Caps Lock이 켜져 있습니다.,,,,,,,,,,,Admin-txt-19
+273,B,Sign Up – account information (AD-SUP-02-P),Text,Please enter ID.,아이디를 입력해주세요.,,,,,,,,,,,Admin-txt-312
+274,B,Sign Up – account information (AD-SUP-02-P),Text,This ID is already registered. Please check the ID.,이미 등록된 아이디입니다. 아이디를 확인해주세요.,,,,,,,,,,,Admin-txt-1083
+275,B,Sign Up – account information (AD-SUP-02-P),Text,This ID belongs to a withdrawn account and cannot be registered. Please contact your administrator.,이 아이디는 이미 탈퇴한 이력이 있어 가입이 불가능합니다. 관리자에게 문의해주세요.,,,,,,,,,,,Admin-txt-1084
+276,B,Sign Up – account information (AD-SUP-02-P),Text,ID length must be 6~12 bytes.,아이디는 6~12바이트로 입력해주세요,,,,,,,,,,,Admin-txt-314
+277,B,Sign Up – account information (AD-SUP-02-P),Text,ID must start with a English lowercase letter.,아이디는 영문 소문자로 시작해야 합니다.,,,,,,,,,,,Admin-txt-315
+278,B,Sign Up – account information (AD-SUP-02-P),Text,ID must consist of English lowercase letters and numbers.,아이디는 영문 소문자와 숫자로만 입력해주세요.,,,,,,,,,,,Admin-txt-316
+279,B,Sign Up – account information (AD-SUP-02-P),Text,"Please do not use keywords such as ‘adm’, 'admin' or 'manager' for security reasons.","'adm', 'admin', 'manager' 등의 키워드는 보안상의 이유로 사용할 수 없습니다.",,,,,,,,,,,Admin-txt-317
+280,B,Sign Up – account information (AD-SUP-02-P),Text,Please do not use simple or sequential characters.,단순하거나 연속적인 문자는 사용할 수 없습니다.,,,,,,,,,,,Admin-txt-318
+281,B,Sign Up – account information (AD-SUP-02-P),Text,Please do not use 4 or more repetitive characters.,4자 이상의 반복적인 문자는 사용할 수 없습니다.,,,,,,,,,,,Admin-txt-319
+282,B,Sign Up – account information (AD-SUP-02-P),Text,Please do not use ‘pw’ or ‘password’.,‘pw’ 또는 ‘password’는 사용할 수 없습니다.,,,,,,,,,,,Admin-txt-320
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Sign Up – personal data consent (AD-SUP-01-P),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Sign Up – account information (AD-SUP-02-P),,,,,,,,,,,,,,,,

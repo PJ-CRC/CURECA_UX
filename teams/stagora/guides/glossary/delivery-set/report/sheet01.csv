@@ -1,0 +1,24 @@
+Language set review – Report service,,,
+,,,
+Purpose,Please review the existing translations of each English string. English is the source (default) language.,,
+How to read,"1) Each screen has its own sheet. The table of strings is at the top. The images below the table (""Reference images"") show the screen.",,
+,"2) Red numbers on the images match the ""No."" column in the table.",,
+,"3) Each string is numbered only once in this file, where it first appears. Later images and sheets show only new strings.",,
+,"4) Numbers like 4.1 have no badge on the image. They appear when you use element 4 of the image (e.g. an option of drop-down list 4, a message in list 4). The ""Screen area"" column says when.",,
+How to comment,"Write your comment in the ""Comment"" column of your language. If the translation is fine, leave it empty or write ""OK"".",,
+Placeholders,"$N$ is replaced by a number, and $Type$ / $Disease$ / $Analyte 약어$ (analyte abbreviation) by a name. Do not translate placeholders, and keep them in the sentence.",,
+Do not translate,"Sample ID values (e.g. S26-1015-0231), dates, numbers, and the abbreviations Ct and Sq.",,
+String ID,"Internal ID for the development team. ""(shared)"" marks a string shared with other services. No action needed.",,
+,,,
+Sheets,,,
+Sheet,Screen,Screen ID,Strings on images
+01 Login,Login and password change,"LR-LOG
+LR-LOG-01-P",23
+02 Menu,Left menu and session popups,LNB,13
+03 Patient Report,Patient Report – search and download reports,LR-PRT,50
+04 Report Preview,Report Preview popup,LR-PRT-01-P,8
+05 Report p1,Comprehensive Insight Report – page 1,LR-PRT-03,50
+06 Report p2,Comprehensive Insight Report – page 2,LR-PRT-04,27
+07 Test Insight Report,Test Insight Report (general tests),LR-PRT-05,3
+08 Report History,Report History – download history,"LR-RTH
+LR-RTH-01-P",11
