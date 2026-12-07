@@ -66,7 +66,7 @@ while IFS= read -r rel; do
   dst="$ROOT/$rel"
   keep "$rel" && [ -e "$dst" ] && continue
   mkdir -p "$(dirname "$dst")"
-  if cp -p "$U/$rel" "$dst.upd.$" && mv -f "$dst.upd.$" "$dst"; then n=$((n + 1)); else rm -f "$dst.upd.$"; fail=$((fail + 1)); fi
+  if cp -p "$U/$rel" "$dst.upd.$$" && mv -f "$dst.upd.$$" "$dst"; then n=$((n + 1)); else rm -f "$dst.upd.$$"; fail=$((fail + 1)); fi
 done < <(git -C "$U" -c core.quotepath=false ls-files)
 xattr -dr com.apple.quarantine "$ROOT" 2>/dev/null
 # Finder가 앱 아이콘을 예전 것으로 기억하므로, 앱을 건드려 아이콘을 다시 읽게 한다(아이콘이 바뀐 버전 대비)

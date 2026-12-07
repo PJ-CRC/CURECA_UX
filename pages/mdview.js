@@ -298,7 +298,7 @@
     var picks = {}, typed = {};
     function val(id, k){ var t = String(((typed[id] || {})[k]) || '').trim(); return t || (picks[id] || {})[k]; }
     function keys(c){ var ks = []; [].forEach.call(c.querySelectorAll('.qblk[data-q]'), function(b){ if (b.querySelector('.qopt>li[data-v]') && ks.indexOf(b.dataset.q) < 0) ks.push(b.dataset.q); }); return ks; }
-    function fit(t){ t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 180) + 'px'; }
+    function fit(t){ t.style.height = 'auto'; if (t.scrollHeight <= t.clientHeight + 1) return; t.style.height = Math.min(t.scrollHeight + 2, 180) + 'px'; }   // 한 줄이면 auto 그대로(선택지 카드와 같은 높이, 2026-12-07)
     function mark(c, id){
       var p = picks[id] || {}, ty = typed[id] || {}, ks = keys(c);
       [].forEach.call(c.querySelectorAll('.qblk[data-q] .qopt>li[data-v]'), function(x){ var k = x.closest('.qblk').dataset.q, on = !String(ty[k] || '').trim() && p[k] === x.dataset.v; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
