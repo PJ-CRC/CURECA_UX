@@ -40,11 +40,84 @@ started: 2026-12-07
 
 ## 요건 목록
 
+### 요건 1. Account Setting 메뉴(TI-STN-05와 팝업 3개)를 Account Setting_asis에서 Account Setting_tobe로 옮겨 다시 그림
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 8 옮겨 다시 그림 (케이스 3, 바꾸는 요건 없이 asis 화면을 tobe에 다시 그림) · 케이스 3 (다시 그리기)
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5 (요청 글: 이번 요청은 2단계까지 진행)
+- UI 작업: 대상 아님 (케이스 3 기본값, 4단계 UX 확정 때 다시 정함)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Account Setting (TI-STN-05) | 3 | O | |
+| Create New User (TI-STN-05-01-P) | 3 | O | IA Account Setting 메뉴 아래 화면 (`ia/ia-screens.csv`) |
+| Account Created (TI-STN-05-02-P) | 3 | O | IA Account Setting 메뉴 아래 화면 (`ia/ia-screens.csv`) |
+| User Details (TI-STN-05-03-P) | 3 | O | IA Account Setting 메뉴 아래 화면 (`ia/ia-screens.csv`) |
+
+- 짝 화면: 네 화면 모두 IA에 짝 CID 없음 (T-IOS 단독, T-IOS · L-IOS 계정을 함께 관리)
+
+작업이 지나가는 단계: 1 → 2 → 3 → 4 → 5 (요청 글대로 이번 요청은 2단계까지)
+
+### 찾았지만 대상 아님
+
+| 찾은 화면 (CID) | 찾은 법 (말 · 번호 · CID) | 대상이 아닌 이유 |
+| --- | --- | --- |
+| SMTP Setting (TI-STN-06) | 호출 관계 (asis 화면 MD에 TI-STN-05-01-P 6-1 · TI-STN-05-02-P가 나옴) | 옮겨 다시 그리는 요건이라 호출 관계 · 동작이 바뀌지 않음. SMTP 연동 여부를 안내 문구 · 완료 팝업 조건으로만 씀 |
+
+### 영향 화면
+
+없음 — 같은 글자 · Common UX 번호 · 호출 관계로 찾았으나 다른 메뉴에서 맞춰 고칠 화면이 없음 (2단계에서 정책으로 다시 찾음)
+
 ## 읽은 화면
+
+| 화면 (CID) | 읽은 것 (화면 MD / 기획 프레임 / 케이스 프레임 / 호출 화면) | Figma 링크 |
+| --- | --- | --- |
+| Account Setting (TI-STN-05) | 화면 MD (asis, 케이스 · 참조 섹션 절 포함) | [3543:579110](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-579110) |
+| Create New User (TI-STN-05-01-P) | 화면 MD (asis, 케이스 Case 1 ~ 6 포함) | [3543:579427](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-579427) |
+| Account Created (TI-STN-05-02-P) | 화면 MD (asis, 케이스 Case 1 · 임시 비밀번호 안내 메일 프레임 포함) | [3543:580928](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-580928) |
+| User Details (TI-STN-05-03-P) | 화면 MD (asis, 보기 · 편집 프레임, 케이스 Case 1 · 2 포함) | [3543:579535](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-579535) |
+| SMTP Setting (TI-STN-06) | 호출 화면 (asis 화면 MD 머리 "호출되는 곳" 줄만) | |
+
+- Confirm_015 · Confirm_007 · Confirm_10(원문 표기) 같은 Alert · Confirm은 2단계에서 Alert 카탈로그로 읽음
+- To-Be 화면 MD 4개(`screens/tobe/setting/TI-STN-05*.md`)를 `templates/screen.md` 빈 틀로 만듦 (2026-12-07)
 
 ## 뒤 단계용 확인 항목(claude)
 
+| # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
+| --- | --- | --- | --- | --- |
+| 1 | 1. 기능 정의가 안 된 요소: Temporary Password 칸의 눈 아이콘(Eye_Slash, 비밀번호 보기 · 가리기) 동작이 없음 | TI-STN-05-01-P #4 · TI-STN-05-03-P/Case 1 | 3단계 질문 대기 | |
+| 2 | 1. 기능 정의가 안 된 요소: 목록 머리 체크박스(전체 선택) 동작 · 검색 [Search] 동작 · 검색 결과가 없을 때 보이는 것이 디스크립션에 없음 (COMM-5-s · COMM-5-m에 있는지 3단계에서 봄) | TI-STN-05 #1 · #2 | 3단계 | |
+| 3 | 1. 기능 정의가 안 된 요소: 편집 모드 Email 아래 안내 문구가 계정 생성 문구("After creating an account, …")와 같음. 수정 화면에서 보일 문구 · 조건이 없음 | TI-STN-05-03-P 편집 #5-1 | 3단계 질문 대기 | |
+| 4 | 2. Alert · Confirm 보완 필요 지점: 임시 비밀번호를 보여 주는 완료 팝업(Account Created · Password Updated, 수동 전달 케이스)을 [X] · [OK]로 닫으면 다시 볼 수 없는데 닫을 때 다시 묻는 것이 없음 | TI-STN-05-02-P/Case 1-2 · 1-3 · TI-STN-05-03-P/Case 2 | 2단계 | |
+| 5 | 2. Alert · Confirm 보완 필요 지점: [Password Reset] 뒤 [Save] 때 일반 정보 변경은 Confirm_10을 보이지만 비밀번호 변경은 다시 묻는 것이 없음 | TI-STN-05-03-P 편집 #7 · Case 2 | 2단계 | |
+| 6 | 4. 요청과 기존 화면이 맞지 않는 곳(정책으로 풀릴 수 있음): Temporary Password 입력 조건 "최소 8자"에 최대 길이가 없는데 오류 문구 · Tooltip은 "8-64 characters" | TI-STN-05-01-P #4 · Case 4 · Case 6 | 2단계 | |
+| 7 | 4. 요청과 기존 화면이 맞지 않는 곳: Confirm 이름 `Confirm_10`이 다른 Confirm(`Confirm_007` · `Confirm_015`)과 번호 자릿수가 다름 | TI-STN-05-03-P/Case 2 | 2단계 (Alert 카탈로그) | |
+| 8 | 5. 대상 화면에서 찾은 고칠 점: 참고 케이스 번호가 틀림 — ID Tooltip 표출 예시 `Case 3` → `Case 6` | TI-STN-05-01-P #3-1 | 3단계 | |
+| 9 | 5. 대상 화면에서 찾은 고칠 점: 참고 케이스 번호가 틀림 — 비밀번호 유효성 메시지 `TI-STN-05-01-P/Case > Case 2` → `Case 4`, Tooltip 표출 예시 `Case 3` → `Case 6`, 안내 문구 참고 `Case 2` → `Case 4` | TI-STN-05-03-P/Case 1 (번호 없음 · 1-1 · 1-4) | 3단계 | |
+| 10 | 5. 대상 화면에서 찾은 고칠 점: 복사 아이콘 설명 "[3] 영역에 표출된 임시 비밀번호" → 비밀번호 표시 필드 번호 `[2]` | TI-STN-05-02-P/Case 1 #2-1 · TI-STN-05-03-P/Case 1 #3-1 | 3단계 | |
+| 11 | 5. 대상 화면에서 찾은 고칠 점: Case 3-2 제목이 3-1과 같음 "ID 입력 형식이 유효하지 않을 경우" → "이미 등록된 ID인 경우"(화면은 This username is already taken.) | TI-STN-05-01-P/Case 3-2 | 3단계 | |
+| 12 | 5. 대상 화면에서 찾은 고칠 점: Case 3-3 "ID 검증 완료" 예시 ID가 `see`(3자, 입력 조건 4자 미만) | TI-STN-05-01-P/Case 3-3 | 3단계 | |
+| 13 | 5. 대상 화면에서 찾은 고칠 점: 보기 화면 Password 자리 글 `Passwords are encrypted for security` / Case 1-1 `Passwords are encrypted for security.` 마침표가 다름 | TI-STN-05-03-P #1 · Case 1-1 | 3단계 | |
+
 ## 대상 화면의 반영 대기 항목
+
+| 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
+| --- | --- | --- | --- | --- | --- |
+| 1 IA · 정책 기준 자료 | Account Setting (TI-STN-05) | TI-STN-05-R01 | 2 "행 클릭 시 계정 상세 팝업 : TI-STN-05-02-P" | TI-STN-05-03-P (User Details). 05-02-P는 Account Created | |
+| 1 IA · 정책 기준 자료 | Account Created (TI-STN-05-02-P) | TI-STN-05-02-P-R03 | 화면 이름 "Account Setting" | Account Created | |
+| 1 IA · 정책 기준 자료 | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R01 | [Generate] 난수 비밀번호는 대문자·소문자·숫자만 필수, 특수문자 없음. 4 비밀번호 조건은 "각 문자 유형 최소 1자" | 지금 [Generate] 조건이 맞음 (특수문자는 필수 아님). 디스크립션은 POL-ACC-006 참조 | |
+| 1 IA · 정책 기준 자료 | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R02 | 3 ID 입력 조건에 최대 길이(32자)가 없음. 오류 문구에는 "4-32 characters" | 정책 ID로 참조 (4~32자) | |
+| 2 점검 발견 (화면 글자 · 표기 · Figma) | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R03 | 3 Placeholder "Please enter your ID", 화면 "Please enter a valid ID" | 하나로 통일 | |
+| 2 점검 발견 (화면 글자 · 표기 · Figma) | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R04 | "symbols (_ , -)" | symbols (_, -) | |
+| 2 점검 발견 (화면 글자 · 표기 · Figma) | Create New User (TI-STN-05-01-P) · User Details (TI-STN-05-03-P) | TI-STN-05-01-P-R06 · TI-STN-05-03-P-R04 | 비밀번호 규칙 Tooltip 제목 "Password rules", 문구 마침표 없음 | Tooltip 제목 "Password Rules", 문구마다 마침표. 언어셋 LID-LOG-015 ~ 018이 이미 이 표기 | |
+| 2 점검 발견 (화면 글자 · 표기 · Figma) | Account Created (TI-STN-05-02-P) | TI-STN-05-02-P-R02 | 버튼 설명 [확인], [X], 화면은 [OK] 하나 | 화면과 맞춤 | |
+| 2 점검 발견 (화면 글자 · 표기 · Figma) | Account Created (TI-STN-05-02-P) | TI-STN-05-02-P-R01 | 같은 CID 프레임이 2개 (Ver 1.1, Ver 2.1.03) | 옛 프레임 정리 | |
+| 3 논의 결정 · 다른 화면 파급 (PV-0002 등) | Account Setting (TI-STN-05) | TI-STN-05-R04 | 2 User 리스트 정의 "Admin이 생성한 모든 계정 (Admin, User 포함) 리스트", 2-1 User Type 표출 항목 "Admin, User" | 2 정의: Admin으로 로그인하면 Service 계정은 빼고 Admin · User 계정만, Service로 로그인하면 모든 계정(Service · Admin · User). 2-1 표출 항목 Service, Admin, User (Service는 Service로 로그인했을 때만). 화면 예시에 Service 계정 행 | |
+| 3 논의 결정 · 다른 화면 파급 (PV-0002 등) | User Details (TI-STN-05-03-P) | TI-STN-05-03-P-R01 | 편집 모드에서 Password를 다시 정했을 때의 동작이 없음 | 다음 로그인 때 Reset Initial Password Popup으로 비밀번호를 바꿈, SMTP 연동 · Email 있으면 새 비밀번호를 메일로 보냄. Admin은 다른 Admin 계정도 수정 가능 | |
+| 3 논의 결정 · 다른 화면 파급 (PV-0002 등) | User Details (TI-STN-05-03-P) | TI-STN-05-03-P-R02 | 편집 모드 저장([Save]) 설명이 없음. 목록의 Modified Date/Time은 "팝업 내 [Save]" 시점 | 편집 모드 프레임 내용까지 옮겨 정리 | |
+| 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R05 | 2 User Type 라디오가 User · Admin뿐 | 확인 필요: Service 사용자가 Service 계정을 만들 수 있는지(라디오에 Service를 더하는지). 안 → Q13 | |
+| 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | User Details (TI-STN-05-03-P) | TI-STN-05-03-P-R03 | 수정할 수 있는 계정 범위가 없음. 1 User Type 표출 항목이 User · Admin뿐 | 0 노출 조건: Admin은 다른 Admin · User 계정을 열어 수정(Service 계정은 Admin 목록에 없음). 확인 필요: Service 계정 상세의 User Type 표시, 마지막 Service 계정의 User Type 변경을 막는지. 안 → Q14 | |
+| 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Account Setting (TI-STN-05) | TI-STN-05-R05 | 1-2 User Type 드롭다운 항목 "All, Admin, User" | 확인 필요: Service로 로그인했을 때 드롭다운에 Service 항목을 더하는지. 안 → Q15 | |
+| 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Account Setting (TI-STN-05) | TI-STN-05-R06 | 3 [Delete] 동작에 삭제 제한 없음 | 자기 계정 · 마지막 Service 계정이 들면 Alert_055를 보이고 지우지 않음. 확인 필요: Alert_055를 Confirm_015 전에 보일지 뒤에 보일지, 여러 개를 골랐을 때 걸리지 않는 계정은 지우는지. 안 → Q16 | |
 
 ## 근거
 
