@@ -1,119 +1,289 @@
 ---
-cid:
-pair_cid:
-tl_relation:   # 동일 | 권한 차이 | 기능 추가 | 단독
-title:
-path:
-type:          # Page | Popup | Tab
-version:       # X.Y.ZZ. 케이스 1 · 2는 4단계 UX 확정 때 요청자가 정한 값(그 전까지 케이스 1은 기존 Ver, 케이스 2는 비움), 케이스 3은 기존 화면의 Ver 그대로 (reference-rules/description.md 7절 "화면 정보에 적는 값")
-date:          # YYYY.MM.DD. 케이스 3은 기존 화면의 Date 그대로, 케이스 1 · 2는 작성일
-author:        # 케이스 3은 기존 화면 담당자 그대로, 케이스 1 · 2는 요청자
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
-source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+cid: LI-SPT-01-01
+pair_cid: TI-SPT-01-01
+tl_relation: 동일
+title: Details
+path: Sample Tracking > Samples > Details
+type: Popup
+version: 2.1.11
+date: 2026.10.08
+author: 정다예
+client_mode: [Main Mode, Console Mode, MS Mode]
+user_type: [Service, Admin, User]
+policies: [POL-SMP-001 · DS-0045, POL-SMP-002, POL-SMP-008, POL-LOD-003]
+basis:
+basis_versions:
+source: tobe
+figma:
 ---
-# CID 화면 이름
+# LI-SPT-01-01 Details
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
+- T/L 차이: 디스크립션은 같음. 화면 글자는 GNB · LNB와 General의 End Date/Time 예시 값(L `2024-07-01 10:30:00`, T `-`)만 다름
+- 호출하는 화면: [LI-SPT-01-02] · [LI-SPT-01-03] Protocol Info (8-1 [More]), [LI-SPT-02-01] 96-DWP Details (5-1 [More]), [LI-SPT-03-01] PCR Plate Details (6-1 [More])
+- 호출되는 곳: [LI-SPT-01] Samples 리스트 행 클릭 (2)
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
-
-**0  ○○ 화면**
+**0  <span style="color:red">Details</span> 화면**
 - 정의
-  - 내용
+  - 검사 중 또는 검사 완료된 <span style="color:red">Sample</span>의 상세 정보를 볼 수 있는 화면
+  - 기본 정보 및 단계별 정보 노출
 - 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+  - 리스트 영역 선택 시, 기존 리스트 영역이 좌측으로 축소되며 우측에서 상세 페이지가 밀고 나오며 노출
+- User Type : Service, Admin, User
+- L-IOS Client Mode : Main Mode, Console Mode, MS Mode
 
-**1  ○○ 영역**
+**1  <span style="color:red">Details</span> 타이틀 영역**
 - 정의
-  - 내용
-- 공통 UX 참고 : 
+  - <span style="color:red">Sample</span>의 기본 속성 정보 영역
+- <span style="color:red">노출</span> 항목
+  - Sample ID
+  - Product : RP1, RP2, RP3, PB, GI-V, GI-B1, GI-B2, GI-P, <span style="color:red">Allplex HPV28</span>, STI-12
+  - Status : 공통 UX 참고(COMM-4-a)
+- 정책 참고 : POL-SMP-001
 
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
-- 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
+**2  검사 단계 정보 영역**
+- 정의
+  - 검사 프로세스 단계별 <span style="color:red">Module · Unit</span> 및 검사 시간 정보 영역
+  - 모든 단계의 Module 및 Unit 정보는 Run Start 시점부터 노출
+  - Start 및 End Date/Time의 경우 해당 단계 진/출입 시 노출
+- <span style="color:red">노출</span> 항목
+  - Process : Sample Preparation, Nucleic Acid Extraction, PCR Setup, Plate Sealing, PCR
+  - Module : <span style="color:red">검사 단계별로 검사한 Module 이름 (번호)</span>(단, Sample Preparation 단계의 경우 Module/Unit 정보 미노출)
+  - Unit : <span style="color:red">상위 Module 안의 Unit 이름 (번호)</span>
+  - Start Date/Time : <span style="color:red">그 단계의 Module이 Plate를 넘겨받아 그 Plate의 Barcode를 읽은 시점</span>
+  - End Date/Time : <span style="color:red">그 단계 작업이 끝나 Plate가 Module에서 나온 시점</span>
+- 정책 참고 : POL-SMP-002
 
-**2  ○○ 리스트**
-- 정의 : 
+**3  General 영역**
+- 정의
+  - <span style="color:red">Sample</span>의 기본 속성 정보 영역
+  - 사용자가 선택한 리스트 내 <span style="color:red">노출</span>되는 정보와 동일한 정보
+- <span style="color:red">노출</span> 항목
+  - Sample Type
+  - Order Date
+  - Start Date/Time : <span style="color:red">Prep 시스템(Sample Pre-treatment)이 Sample Barcode를 읽은 시점</span>
+  - End Date/Time : L-IOS가 <span style="color:red">D.A PC</span>(결과처리 시스템)로부터 검사 결과를 받은 시점
+  - Canceled Date : 데이터 존재 시 노출/부재시 '-' 노출
+  - Canceled : 데이터 존재 시 노출/부재시 '-' 노출
+  - <span style="color:red">~~Status : 정의된 검체 상태 중 해당 되는 상태 노출~~</span>
+  - STAT : 데이터 존재 시 노출/부재시 '-' 노출
+- 정책 참고 : POL-SMP-002, POL-SMP-008
+- 케이스 참고 : LI-SPT-01-01/Case > Case 1
+
+**4  Sample Location 영역**
+- 정의
+  - <span style="color:red">Sample Storage Module</span>에서의 <span style="color:red">Sample</span> 위치 노출 영역
+  - <span style="color:red">Sample</span> 회수 전 : <span style="color:red">Inbound Trolley</span> 내 <span style="color:red">Sample</span> 위치 값
+  - <span style="color:red">Sample</span> 회수 후 : Outbound Trolley 내 <span style="color:red">Sample</span> 위치 값
+- <span style="color:red">노출</span> 항목
+  - Location Type(<span style="color:red">Sample</span> 투입구 유형) : Trolley, STAT
+  - <span style="color:red">Return Status</span>
+    - N [<span style="color:red">Sample</span> 회수 전 : <span style="color:red">Inbound Trolley</span> 정보]
+    - Y [<span style="color:red">Sample</span> 회수 후 : Outbound Trolley 정보]
+  - <span style="color:red">Trolley Name</span> : 시스템에 등록된 Trolley ID 정보 (8자리)
+  - Tray Position : <span style="color:red">Tray</span> 층수(F 단위 표기) / 위치
+  - STAT Slot No. : STAT 슬롯 내 Socket 순번
+  - Socket ID <span style="color:red">: 육안으로 확인 가능한 Socket ID 정보</span>
+  - Socket Position <span style="color:red">: Socket 내 Sample 위치 정보</span>
+- 정책 참고 : POL-LOD-003
+- 케이스 참고 : LI-SPT-01-01/Case > Case 2
+
+**5  96-DWP Plate 정보 영역**
+- 정의
+  - 검사 단계별 사용 Plate 상세 정보 영역
+  - 선택된 검사 단계에서의 Plate 상세 정보 노출
+- <span style="color:red">노출</span> 항목
+  - ID : Plate 고유 ID (<span style="color:red">Barcode</span> 정보)
+  - <span style="color:red">Well No.</span> : Plate 내 <span style="color:red">Sample</span> 위치 (행/열 좌표 정보)
+
+**5-1  [More] 버튼**
+- 정의
+  - 96-DWP Plate 상세 정보 이동 버튼
+- 동작
+  - 클릭 시 <span style="color:red">[96-DWP]</span> 메뉴 내 해당 <span style="color:red">Sample이</span> 포함된 Plate 상세 정보 페이지로 즉시 이동
+  - 이동 시 해당 Sample이 Plate 내에서 해당 <span style="color:red">Sample</span>만 활성화 된 상태로 노출
+
+**6  PCR Plate 정보 영역**
+- 정의
+  - 검사 단계별 사용 Plate 상세 정보 영역
+  - 선택된 검사 단계에서의 Plate 상세 정보 노출
+- <span style="color:red">노출</span> 항목
+  - ID : Plate 고유 ID (<span style="color:red">Barcode</span> 정보)
+  - <span style="color:red">Well No.</span> : Plate 내 <span style="color:red">Sample</span> 위치 (행/열 좌표 정보)
+
+**6-1  [More] 버튼**
+- 정의
+  - PCR Plate 상세 정보 이동 버튼
+- 동작
+  - 클릭 시 [PCR Plate] 메뉴 내 해당 <span style="color:red">Sample이</span> 포함된 Plate 상세 정보 페이지로 즉시 이동
+  - 이동 시 해당 Sample이 Plate 내에서 해당 <span style="color:red">Sample</span>만 활성화 된 상태로 노출
+
+**7  Reagents 정보 영역**
+- 정의
+  - 검사 단계별 사용(투입)된 <span style="color:red">Reagent</span> 정보 오름차순 노출
+- 노출
+  - 검사 단계의 <span style="color:red">Reagent</span> 데이터가 존재할 경우에만 영역 노출, 데이터 부재 시 영역 전체를 미노출 처리
 - 정렬
-  - Default : 
-- 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
-- 동작
-  - 내용
-- 공통 UX 참고 : 
+  - 공통 UX 참고 : COMM-4-a
+- <span style="color:red">노출</span> 항목
+  - Kit : <span style="color:red">Reagent</span> 제품명 (구성품 단위 노출 X)
+  - Barcode : <span style="color:red">Barcode</span> 체계 참고
+  - 단, 하위 <span style="color:red">Reagent</span>는 대표 <span style="color:red">Barcode</span> 표기
+    - M96 Kit : LB DWP <span style="color:red">Barcode</span>
+    - UC Kit : TUB 대표 <span style="color:red">Barcode</span> (EB TUB 오른편에 부착된 <span style="color:red">Barcode</span>)
+- 공통 UX 참고 : COMM-4-b
 
-**3  [버튼 이름] 버튼**
+**8  Protocol 정보 영역**
 - 정의
-  - 내용
-- 활성화 조건
-  - 내용
+  - <span style="color:red">Sample Preparation 및 Nucleic Acid Extraction</span> 단계에서 적용된 <span style="color:red">Protocol</span> 정보
+  - Protocol Setting 메뉴에서 생성 관리
+- <span style="color:red">노출</span> 항목
+  - Pre-Treatment Protocol : <span style="color:red">Sample Preparation</span> 단계에서 적용된 <span style="color:red">Protocol</span> 명 노출
+  - Extraction Protocol : <span style="color:red">Nucleic Acid Extraction</span> 단계에서 적용된 <span style="color:red">Protocol</span> 명 노출
+
+**8-1  [More] 버튼**
+- 정의
+  - Protocol 상세 정보 노출 버튼
 - 동작
-  - 내용
-- 정책 참고 : 
+  - 클릭 시, <span style="color:red">Protocol Info Popup 노출</span>
+    - <span style="color:red">첫 탭 Pre-Treatment Protocol이 선택된 상태로 노출 : LI-SPT-01-02</span>
+    - <span style="color:red">Extraction Protocol 탭 선택 시 : LI-SPT-01-03</span>
+
+**9  [X] 버튼**
+- 클릭 시, 상세 정보가 닫히고, 리스트 영역이 우측으로 확장되어 노출
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 결정표 3-4 · 4-6 "케이스 화면 그리기", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다. 케이스 2가 참고한 기준 화면에만 있는 케이스는 그리고 근거를 `기준 화면`으로 적습니다(flow/3-design-case2.md 결정표 3-3).
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
+### Case 1. <span style="color:red">Sample</span> 상태별 데이터 노출 항목
 
-### Case 1. 제목
+- 디스크립션 번호 : 2 · 3 · 5 · 6 · 7
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-- 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
+#### 1-1. 검사 진행 중 오더 취소된 <span style="color:red">Sample</span>
 
-#### 1-1. 조건
+- 검사 진행 중 취소가 된 건으로 검사 진행 결과는 동일하게 노출
+- 취소 일자 및 취소 상태 노출
 
-- 설명
+#### 1-2. 검사 대기 중 <span style="color:red">Sample</span> (Trolley에서 검사 대기 중인 <span style="color:red">Sample</span>) 및 Not Tested 상태 <span style="color:red">Sample</span>
+
+- 검사가 진행되지 않았으나 검사 예정 <span style="color:red">Module · Unit</span> 스케줄은 노출 가능함으로 Module, Unit 정보만 노출
+- Plate 정보와 Reagent 정보는 검사 과정에서 생성되는 정보로 - 노출, More 버튼 Disabled 상태로 노출
+
+### Case 2. <span style="color:red">Sample</span> 투입 유형별 <span style="color:red">노출</span> 데이터 노출 예시
+
+- 디스크립션 번호 : 4
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 2-1. Trolley로 <span style="color:red">Sample</span>을 투입한 경우
+
+- STAT Slot No. 정보가 없음으로 하이픈(-)으로 노출
+- Tray Floor / Position : <span style="color:red">Tray</span>의 층 수와 위치 값 노출
+
+#### 2-2. STAT으로 <span style="color:red">Sample</span>을 투입한 경우
+
+- Trolley 및 Tray 정보가 없음으로 하이픈(-)으로 노출
+- STAT Slot No. : STAT내 순번 노출
 
 ## Alert · Confirm · Toast
 
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 4-3의 5, 케이스 3의 Toast는 flow/3-design-case3.md 결정표 3-4). Toast는 버튼 동작을 `-`로 둡니다. -->
-
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
+| (없음) | | | | |
 
 ## 화면 예시 글자
 
-<!-- 그릴 때 화면에 넣는 값과 그 출처. 디스크립션 번호는 그 요소의 번호(없으면 `-`). 적는 법은 flow/3-design.md 4-3의 6. -->
-
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| 0 | 왼쪽 Samples 리스트 (축소) · 검색 영역 | 기존 원본 그대로 (검색 영역 All · Order Date 2026-03-05 ~ 2026-03-11, Items 638, 리스트 10행 AA0005001 ~ AA0005007, AA0005005 행 선택) | asis LI-SPT-01-01 `3543:168191` |
+| 1 | 타이틀 | AA0005005 · PB · Running | 기존 원본 (같은 곳). Running은 `status-values.csv` Sample 상태 |
+| 2 | 검사 단계 5행 | 1 Sample Preparation - - 2026-03-05 10:40:30 2026-03-05 11:00:00 / 2 Nucleic Acid Extraction High-throughput Extraction M9600 2026-03-05 11:10:30 - / 3 PCR Setup PCR Setup STARlet - - / 4 Plate Sealing Plate Sealing Sealer (1) - - / 5 PCR Universal PCR CFX96 (2) - - | 기존 원본 5행 그대로. 검사 단계 · Module · Unit 이름은 `test-stages.csv` · `modules.csv` · `module-units.csv` UI 표기와 같음 |
+| 3 | General | Sputum / 2024-07-01 / 2024-07-01 09:00:00 / 2024-07-01 10:30:00 / - / - / - | 기존 원본, Start · End Date/Time 형식은 POL-SMP-002 (`YYYY-MM-DD hh:mm:ss`) |
+| 4 | Sample Location | Trolley / N / 8462-1981 / 3F / C02 / - / SK462135 / B05 | 기존 원본 |
+| 5 · 6 | 96-DWP Plate · PCR Plate | SDP0096B14253616467 · C01 / SDP0096B14253616467 · A02 | 기존 원본, Well No.는 영문 O → 숫자 0 |
+| 7 | Reagent Info 3행 | PBS Standard Tube PR0925I01LB12354 / STARMag Universal Cartridge Kit 260520280609EX294628G01EB144S / Allplex™ GI-Bacteria(I) Assay 260520280809GI04XMOM | 기존 원본 3행 그대로 |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 4-3의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     글자는 UX가이드 `Common UX 가이드.md` 4장 앞머리 "공통 글자 규칙"(대소문자 · 마침표)을 적용한 표기로 적습니다. 글자는 문구만 적습니다(언어셋 대상은 글자 그 자체). 한 자리에 따로 쓰는 글자가 함께 있으면(영역 이름과 보조 문구 등, 예: `T-IOS Network (Push Mode Only)`) 한 줄로 적지 않고 글자마다 나눠 한 줄씩 적습니다(`T-IOS Network` · `Push Mode Only`). 언어셋 줄과 맞추기 위해서입니다. 라벨 끝의 `:`와, 라벨 뒤에 붙은 값과 그 앞의 `.`를 빼고(`Event Code:` → `Event Code`, `Updated by. {id}` → `Updated by`), Module · Unit · 장비 이름 뒤 번호 `(n)` · `-n`도 뺍니다(`CFX96 (1)` · `CFX96-1` → `CFX96`). 문장 끝 마침표(`No results found.`)는 글자의 일부라 둡니다. 글 안에 값이 들어가는 글(`{n} items`)은 위처럼 `{n}`으로 둡니다.
-     컴포넌트 글 · 값 · 구분자가 한 줄로 이어진 글(예: `10 items of Items 1,112 | Open 20`)은 어느 문구를 적을지 정하지 않았습니다. 이런 글은 정하지 않고 예외 질문(작업 기록 "요청자 확인"에 답을 비운 줄, `flow/README.md` "단계를 지나는 규칙" 9)으로 묻습니다.
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Samples | 화면 제목 | |
+| Sample ID | 화면 0 | |
+| Product | 화면 0 | |
+| Sample Type | 화면 0 · 화면 3 | |
+| All | 화면 0 | |
+| Date | 화면 0 | |
+| Order Date | 화면 0 · 화면 3 | |
+| Status | 화면 0 | |
+| STAT Only | 화면 0 | |
+| Reset | 화면 0 | |
+| Search | 화면 0 | |
+| Items | 화면 0 | |
+| Export | 화면 0 | |
+| Progress | 화면 0 | |
+| Start Date/Time | 화면 0 · 화면 2 · 화면 3 | |
+| End Date/Time | 화면 0 · 화면 2 · 화면 3 | |
+| STAT | 화면 0 · 화면 3 · 디스크립션 4 | |
+| Ready | 화면 0 | |
+| Not Tested | 화면 0 | |
+| Running | 화면 0 · 화면 1 | |
+| Completed | 화면 0 | |
+| Failed | 화면 0 | |
+| Process | 화면 2 | |
+| Module | 화면 2 | |
+| Unit | 화면 2 | |
+| Sample Preparation | 화면 2 | |
+| Nucleic Acid Extraction | 화면 2 | |
+| PCR Setup | 화면 2 | |
+| Plate Sealing | 화면 2 | |
+| PCR | 화면 2 | |
+| High-throughput Extraction | 화면 2 | |
+| M9600 | 화면 2 | |
+| STARlet | 화면 2 | |
+| Sealer | 화면 2 | |
+| Universal PCR | 화면 2 | |
+| CFX96 | 화면 2 | |
+| General | 화면 3 | |
+| Canceled Date | 화면 3 | |
+| Canceled | 화면 3 | |
+| Sample Location | 화면 4 | |
+| Location Type | 화면 4 | |
+| Trolley | 화면 4 · 디스크립션 4 | |
+| Return Status | 화면 4 | |
+| Trolley Name | 화면 4 | |
+| Tray Position | 화면 4 | |
+| STAT Slot No. | 화면 4 | |
+| Socket ID | 화면 4 | |
+| Socket Position | 화면 4 | |
+| 96-DWP Plate | 화면 5 | |
+| PCR Plate | 화면 6 | |
+| ID | 화면 5 · 화면 6 | |
+| Well No. | 화면 5 · 화면 6 | |
+| More | 화면 5-1 · 화면 6-1 · 화면 8-1 | |
+| Reagent Info | 화면 7 | |
+| Kit | 화면 7 | |
+| Barcode | 화면 7 | |
+| PBS Standard Tube | 화면 7 | |
+| STARMag Universal Cartridge Kit | 화면 7 | |
+| Allplex™ GI-Bacteria(I) Assay | 화면 7 | |
+| Protocol Info | 화면 8 | |
+| RP1 | 화면 0 · 디스크립션 1 | |
+| RP2 | 화면 0 · 디스크립션 1 | |
+| RP3 | 화면 0 · 디스크립션 1 | |
+| PB | 화면 0 · 화면 1 · 디스크립션 1 | |
+| GI-V | 디스크립션 1 | |
+| GI-B1 | 화면 0 · 디스크립션 1 | |
+| GI-B2 | 화면 0 · 디스크립션 1 | |
+| GI-P | 디스크립션 1 | |
+| Allplex HPV28 | 화면 0 · 디스크립션 1 | |
+| STI-12 | 화면 0 · 디스크립션 1 | |
+| Sputum | 화면 0 · 화면 3 | |
+| Thinprep | 화면 0 | |
+| Surepath | 화면 0 | |
+| Swab | 화면 0 | |
+| Saliva | 화면 0 | |
+| eNAT stool | 화면 0 | |
