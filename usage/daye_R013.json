@@ -1,0 +1,37 @@
+{
+  "id": "daye_R013",
+  "kind": "request",
+  "reqId": "R013",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-07T16:30:02+09:00",
+  "from": "2026-12-07T16:22:54+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Samples_tobe",
+  "frame": "",
+  "nodeId": "",
+  "text": "Samples 옮겨줘\n이전 작업물: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-165403 (Samples_asis 페이지)\n(Claude 앱 대화에서 받은 요청을 Workbench 요청으로 등록)",
+  "models": {
+    "claude-opus-5-5": 39
+  },
+  "calls": 39,
+  "input": 81,
+  "cacheWrite": 244244,
+  "cacheRead": 7148033,
+  "output": 51339,
+  "total": 7443697,
+  "usd": 4.4107,
+  "status": "보류",
+  "workMin": 7.1,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "case": "3"
+}
