@@ -19,15 +19,14 @@
 
 ## 3. 논의 중 · 내부
 
-| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
-| --- | --- | --- | --- | --- | --- | --- |
-| [DS-0045](DS-0045.md) | Samples Details · Protocol Info 화면을 Sample 상태 · Protocol 정책의 걸린 화면(cids)에 더함 | 내부 | POL-SMP-001, POL-TST-006, POL-TST-007, POL-SMP-007 | TI-SPT-01-01, LI-SPT-01-01, TI-SPT-01-02, LI-SPT-01-02, TI-SPT-01-03, LI-SPT-01-03 | 2026-12-07 | 논의 중 |
+없음
 
 ## 4. 결정 · 작업 중
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0042](DS-0042.md) | 96-DWP Details 화면을 검사 시각 · Sample 단위 정책의 걸린 화면(cids)에 더함 | 내부 | POL-SMP-002, POL-SMP-005 | TI-SPT-02-01, LI-SPT-02-01 | 2026-12-03 | 결정 |
+| [DS-0045](DS-0045.md) | Samples Details · Protocol Info 화면을 Sample 상태 · Protocol 정책의 걸린 화면(cids)에 더함 | 내부 | POL-SMP-001, POL-TST-006, POL-TST-007, POL-SMP-007 | TI-SPT-01-01, LI-SPT-01-01, TI-SPT-01-02, LI-SPT-01-02, TI-SPT-01-03, LI-SPT-01-03 | 2026-12-07 | 결정 |
 
 ## 5. 보류
 
