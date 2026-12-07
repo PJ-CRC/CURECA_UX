@@ -350,12 +350,35 @@
       if (v[0]) bellData.n = v[0]; if (v[1]) bellData.a = v[1]; bellDraw(); bellBusy = false;
       /* 하루 처음: 읽지 않은 알림이 있으면 한 번 */
       var today = new Date().toISOString().slice(0, 10);
-      if (bellData.n.unread && window.WB && WB.alert && WB.store && WB.store('wb.bell.day') !== today && !inFrame()) {   // 안에 띄운 화면(숨은 탭)에서 띄우고 「봤음」으로 적지 않게(2026-12-04)
+      var daily = bellData.n.unread && window.WB && WB.alert && WB.store && WB.store('wb.bell.day') !== today && !inFrame();
+      msgToast(!!daily);   // 새 메시지는 화면 가운데 토스트(하루 처음 알림 창이 뜨면 그 창에 있으니 토스트는 건너뜀)
+      if (daily) {   // 안에 띄운 화면(숨은 탭)에서 띄우고 「봤음」으로 적지 않게(2026-12-04)
         WB.store('wb.bell.day', today);
         var nw = bellData.n.items.filter(function(x){ return !x.read; }).slice(0, 5);
         WB.alert('읽지 않은 알림 ' + bellData.n.unread + '건\n' + nw.map(function(x){ return '- ' + x.title; }).join('\n') + '\n위쪽 메뉴의 종 아이콘(알림)에서 볼 수 있습니다.');
       }
     }, function(){ bellBusy = false; });
+  }
+  /* 새 메시지 토스트(2026-12-07): 알림 숫자만 늘어 메시지가 온 줄 몰랐다 → 화면 가운데 「○○님의 메시지가 왔습니다」 2초.
+     같은 메시지는 한 번만(localStorage - 열린 탭 여럿 중 먼저 본 탭만), 30분 넘게 지난 것 · 읽은 것은 띄우지 않는다. 누르면 알림 창 */
+  function msgToast(skip){
+    if (inFrame()) return;
+    var key = 'wb.msg.toasted', seen = {}, now = Date.now();
+    try { seen = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { seen = {}; }
+    var nw = (bellData.n.items || []).filter(function(x){ return x.kind === 'message' && !x.read && !seen[x.id] && now - (Date.parse(x.at) || 0) < 1800000; });
+    if (!nw.length) return;
+    nw.forEach(function(x){ seen[x.id] = now; });
+    Object.keys(seen).forEach(function(k){ if (now - seen[k] > 2 * 86400000) delete seen[k]; });
+    try { localStorage.setItem(key, JSON.stringify(seen)); } catch (e) {}
+    if (skip) return;
+    var old = document.querySelector('.wb-msgtoast'); if (old) old.remove();
+    var t = document.createElement('div'); t.className = 'wb-msgtoast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
+    var b = document.createElement('b'); b.textContent = nw.length === 1 ? (nw[0].from || '누군가') + '님의 메시지가 왔습니다' : '메시지 ' + nw.length + '건이 왔습니다';
+    var p = document.createElement('span'); p.textContent = nw.length === 1 ? String(nw[0].body || '').split('\n')[0].slice(0, 60) : nw.map(function(x){ return x.from; }).filter(function(v, i, a){ return a.indexOf(v) === i; }).join(', ');
+    t.appendChild(b); if (p.textContent) t.appendChild(p);
+    t.onclick = function(){ t.remove(); var bt = bells && bells.querySelector('button'); if (bt && !document.querySelector('.appnav-pop')) bellPanel(bt); };
+    document.body.appendChild(t);
+    setTimeout(function(){ t.classList.add('out'); setTimeout(function(){ t.remove(); }, 300); }, 2000);
   }
   function wbBells(){
     var right = nav.querySelector('.appnav-right'); if (!right || bells) return;
