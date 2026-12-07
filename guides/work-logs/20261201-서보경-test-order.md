@@ -258,6 +258,8 @@ started: 2026-12-01
 | C17 | #1-3 Sample Type 드롭다운 All, Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen | All 다음 알파벳 오름차순 (Aspirate ~ Urine) | | TI-TMG-01 · LI-TMG-01 #1-3 | Q4의 답 | O | O | 맞음 (2026-12-02) |
 | C18 | #2 조회 결과가 없을 때 안내 없음 | 'No results found.' 노출 (디스크립션) | 없음 → No results found. | TI-TMG-01 · LI-TMG-01 #2 | Q2의 답 | O | O | 맞음 (2026-12-02) |
 | C19 | #2-1 Canceled · STAT 값 표기 설명 없음 | Canceled 아이콘 / '-', STAT 점 / 빈 칸으로 적음 (그린 대로) | | TI-TMG-01 · LI-TMG-01 #2-1 | Q3의 답 | O | - | 맞음 (2026-12-02) |
+| C20 | #4 [Resend Results] 버튼 | 버튼 글자를 언어셋 DB 글자 Resend로 고침 (UX 확정 뒤) | Resend Results → Resend | TI-TMG-01 #4, TI-TMG-01-P #0 (호출되는 곳) | 요청자 확인 13의 답 | X (TI만, L에는 버튼 없음) | O | 맞음 (2026-12-07) |
+| C21 | Import / Export Popup 서브 문구 마침표 없음 | 공통 글자 규칙대로 Popup 서브 문구 끝에 마침표를 붙임 (UX 확정 뒤) | Choose where you want to load your file from → Choose where you want to load your file from. · Choose where you want to save your file → Choose where you want to save your file. | LI-TMG-01 케이스 Case 3-1 · 3-2 | 요청자 확인 14의 답 | X (LI만, T는 웹 브라우저 다운로드 · OS 파일함) | O | 맞음 (2026-12-07) |
 
 ## 검토 질의
 
