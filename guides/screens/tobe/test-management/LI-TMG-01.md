@@ -291,7 +291,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | End Date/Time | 화면 2 | LID-TMG-005 |
 | Canceled | 화면 2 | LID-TMG-006 |
 | No results found. | 디스크립션 2 | LID-STN-015 |
-| Run Flow | 케이스 Case 2-1 | |
+| Run Flow | 케이스 Case 2-1 | LID-TMG-044 |
 | Select Import Source | 케이스 Case 3-1 | LID-TMG-012 |
 | Choose where you want to load your file from. | 케이스 Case 3-1 | LID-TMG-013 |
 | USB Drive | 케이스 Case 3-1 · 3-2 | LID-TMG-014 |

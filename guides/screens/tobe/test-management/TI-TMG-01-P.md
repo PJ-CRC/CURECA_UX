@@ -131,9 +131,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Resend Results to LIS | 화면 1 | |
-| The test results below failed to send to the LIS. Select the results to resend. | 화면 1 | |
-| No failed results to resend. | 디스크립션 1 | |
+| Resend Results to LIS | 화면 1 | LID-TMG-045 |
+| The test results below failed to send to the LIS. Select the results to resend. | 화면 1 | LID-TMG-046 |
+| No failed results to resend. | 디스크립션 1 | LID-TMG-047 |
 | Items | 화면 2 | LID-STN-006 |
 | {n} Items | 화면 2-1 (n = 10 · 30 · 50 · 100) | LID-STN-006 |
 | Sample ID | 화면 2 | LID-RUN-019 |
@@ -143,5 +143,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | Start Date/Time | 화면 2 | LID-TMG-004 |
 | End Date/Time | 화면 2 | LID-TMG-005 |
 | Cancel | 화면 4 | LID-STN-021 |
-| Resend All | 화면 5 | |
-| Resend Selected | 화면 6 | |
+| Resend All | 화면 5 | LID-TMG-048 |
+| Resend Selected | 화면 6 | LID-TMG-049 |

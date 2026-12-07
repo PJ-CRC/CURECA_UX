@@ -266,7 +266,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | Completed | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-3 | LID-TMG-039 |
 | Failed | 화면 2 · 디스크립션 1-5 · 1-6 | LID-DAS-018 |
 | Not Tested | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-1 | LID-DAS-019 |
-| LIS Transmission | 화면 1-6 | |
+| LIS Transmission | 화면 1-6 | LID-TMG-043 |
 | Success | 화면 2 · 디스크립션 1-6 | LID-TMG-042 |
 | Canceled Only | 화면 1-7 | LID-TMG-011 |
 | STAT Only | 화면 1-8 | LID-RUN-022 |
