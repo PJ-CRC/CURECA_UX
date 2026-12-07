@@ -36,7 +36,7 @@ $me = $MyInvocation.MyCommand.Path
 $h0 = (Get-FileHash $me -Algorithm SHA256).Hash
 $upd = Join-Path $PSScriptRoot 'update.ps1'
 if (-not $Restarted -and (Test-Path $upd)) {
-  try { $u = Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "' + $upd + '"'); if (-not $u.WaitForExit(300000)) { $u.Kill() }   # 5분(2026-12-04: 2분에서 끊으면 파일을 반쯤 바꾼 채 서버가 떴다) } catch {}
+  try { $u = Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "' + $upd + '"'); if (-not $u.WaitForExit(300000)) { $u.Kill() } } catch {}   # 5분(2026-12-04: 2분에서 끊으면 파일을 반쯤 바꾼 채 서버가 떴다)
   if ((Test-Path $me) -and (Get-FileHash $me -Algorithm SHA256).Hash -ne $h0) {
     Start-Process powershell -WindowStyle Hidden -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "' + $me + '" -Restarted'); exit 0
   }
