@@ -1,4 +1,4 @@
----
+| 이대로 진행 (2026-12-08) || 바꾸지 않음 (2026-12-08) || 직접 적음 — 안이 잘못됨. Trolley로 넣으면 그 Trolley의 Sample만 Batch에 들어가고 STAT은 그중 STAT 값인 Sample 수. STAT Storage로 넣으면 따로 Batch가 생김. STAT Sample은 LIS에서 STAT 값으로 받은 Sample이고, STAT Storage(응급 검사용 Storage 이름)에는 일반 Sample · STAT Sample 모두 넣을 수 있음 (정책서 참고) (2026-12-08) || 안대로 넣음 (2026-12-08) || 안대로 넣음 (2026-12-08) || 안대로 넣음 (2026-12-08) || 안대로 넣음 (2026-12-08) || 지움 (2026-12-08) || 안대로 넣음 (2026-12-08) || 안대로 넣음 (2026-12-08) || 「리포트」로 맞춤 (2026-12-08) || 지금 그대로 (2026-12-08) || 안 1 새 탭에 상세 화면 (2026-12-08) || 안대로 넣음 (2026-12-08) || 안대로 넣음 (2026-12-08) || 안대로 넣음 (2026-12-08) || 안대로 넣음 (2026-12-08) || 안대로 넣음 (2026-12-08) || 지금 그대로 (2026-12-08) |---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Information · Run Report (INF-03)
@@ -23,13 +23,13 @@ started: 2026-12-08
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-12-08 | 요청자 확인 (2026-12-08) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5 요건 목록 확인 질문(Q1 ~ Q19) 보냄, 답 기다림. 답 받으면 "요청자 확인" 표에 답 기입 → 반영 대기 목록 고침 → 1단계 마침 점검 → 2단계 (다시 읽을 곳: `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "요청자 확인" · "대상 화면의 반영 대기 항목")
+이어서 작업할 곳: 2단계 · 시작 (1단계 요청자 확인 답 Q1 ~ Q19 기입, 반영 대기 목록 고침 2026-12-08)
 
 ## 요청
 
@@ -87,29 +87,30 @@ started: 2026-12-08
 | 6 | 5. 대상 화면에서 찾은 고칠 점: Module 이름 오타 · 띄어쓰기 `High-throughoutput Extraction` → `High-throughput Extraction`, `Universal PCR(1)` → `Universal PCR (1)` | TI-INF-03-02 #3-3 화면 예시 | 3단계 | |
 | 7 | 5. 대상 화면에서 찾은 고칠 점: Module / Unit 표에서 Flexible Extraction 아래 Unit 줄이 `Flexible Extraction`으로 적힘 → `STARlet` (`glossary/module-units.csv` FlexibleExtraction · Starlet) | TI-INF-03-02 #4-3 화면 예시 | 3단계 | |
 | 8 | 5. 대상 화면에서 찾은 고칠 점: 머리 `REPORT ID`가 목록 컬럼 `Report ID`와 대소문자가 다름 | TI-INF-03-02 #1-1 | 3단계 | |
+| 9 | 4. 요청과 정책이 맞지 않는 곳: 요청자 답 Q17(STAT Sample = LIS에서 STAT 값으로 받은 Sample, STAT Storage에는 일반 · STAT Sample 모두 넣음)이 정책서 정의(POL-SMP-008 · POL-LOD-003 「STAT Sample: STAT Storage로 넣는 응급 Sample」)와 다름. POL-SMP-004 규칙 3 단서(Trolley 장착과 동시에 STAT에 넣고 Run하면 Batch 하나)일 때 Total에 STAT Storage Sample이 들어가는지도 봄 | TI-INF-03-02 #2-1 (TI-INF-03-02-R11) | 2단계 | |
 
 ## 대상 화면의 반영 대기 항목
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 IA · 권한 기준 자료 | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R01 | IA 화면 이름 "Datail", Figma 화면 이름 "Run Report" | Detail (IA 오타 수정), 화면 이름을 Run Report Detail 등으로 구분 | |
-| 1 IA · 권한 기준 자료 | Run Report (TI-INF-03-01) · Run Report Detail (TI-INF-03-02) | TI-INF-03-01-R02 · TI-INF-03-02-R02 | User Type별 접근 정의 없음 | 디스크립션에 넣음: T-IOS에서만 보이는 메뉴이며, Service·Admin·User 모두 볼 수 있음 | |
-| 2 상태값 · 용어 기준 자료 | Run Report (TI-INF-03-01) | TI-INF-03-01-R03 | 1-2 "검사 상태를 단일 선택" | 검사 배치 완료 상태 (값은 상태값 표와 같음) | |
-| 2 상태값 · 용어 기준 자료 | Run Report (TI-INF-03-01) · Run Report Detail (TI-INF-03-02) | TI-INF-03-01-R04 · TI-INF-03-02-R08 | Generated Date/Time "배치 종료(정상 완료 또는 실패) 후" | 배치 종료 후 (End Status 5개 값 모두) | |
-| 2 상태값 · 용어 기준 자료 | Run Report (TI-INF-03-01) | TI-INF-03-01-R05 | 1-1 "구동 ID(Run By)" | 실행한 User ID (2-1과 같은 말로) | |
-| 2 상태값 · 용어 기준 자료 | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R06 | "Not tested" (화면, 2-1) | Not Tested | |
-| 2 상태값 · 용어 기준 자료 | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R09 | 3-1 "Error 상태 이벤트", "Warning 상태 이벤트" | Error 등급, Warning 등급 (Event Level) | |
-| 3 정책 | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R12 | 4-3 Run-time Current Run "h · m", Cumulative "h" 표기. Instruments Run-time은 h만 | Run-time 표기를 POL-EQP-005와 맞춤 | |
-| 3 정책 · 논의 결정 | Run Report (TI-INF-03-01) | TI-INF-03-01-R09 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | 디스크립션에 넣음: [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름) | |
-| 4 점검 발견 (디스크립션) | Run Report (TI-INF-03-01) | TI-INF-03-01-R08 | 레포트 / 리포트 섞어 씀 | 하나로 통일 | |
-| 4 점검 발견 (디스크립션) | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R03 | 2-3 제목이 2-2와 같은 "Tests by Product Group" | Tests by Process (화면 글자와 같게) | |
-| 4 점검 발견 (디스크립션) | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R04 | 2-3에 "도넛 차트 ... 검사군별 비율" 문장이 있으나 화면은 단계별 표 | 2-2에서 복사된 문장으로 보임. 지움 | |
-| 4 점검 발견 (디스크립션) | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R05 | 2-3 "딴," | 단, | |
-| 4 점검 발견 (디스크립션) | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R10 | 1-2 SW 버전 4종이 어떤 시스템인지 디스크립션에 없음 (화면은 T-IOS, L-IOS, CFX96, SG Viewer) | 4종을 디스크립션에 적음 | |
-| 5 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Run Report (TI-INF-03-01) | TI-INF-03-01-R01 | 화면 이름 "Run Report", 경로 "Information > Run Report" | IA는 "Report" (Information > Report). 어느 쪽으로 맞출지 정함 — 지금 IA는 "Run Report"로 바뀌어 있음. 안 → Q1 | |
-| 5 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Run Report (TI-INF-03-01) | TI-INF-03-01-R06 | 2-2 "새 탭 PDF 뷰어 호출"과 "TI-INF-03-02 노출"이 함께 있음 | TI-INF-03-02가 PDF 뷰어로 보여 주는 리포트 화면인지 정리. 안 → Q7 | |
-| 5 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Run Report (TI-INF-03-01) | TI-INF-03-01-R07 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 — 지금 IA T-IOS에 User Manual 줄이 있음(L-IOS만 뺌, `ia/change-requests.md` 18). 안 → Q8 | |
-| 5 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R11 | 2-1 Samples Total "Trolley에 적재되어 검사된 전체 검체 수" | STAT Storage Sample 포함 여부를 팀 논의 후 정함 (PD-0003 아직 대기). 안 → Q17 | |
+| 1 IA · 권한 기준 자료 | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R01 | IA 화면 이름 "Datail", Figma 화면 이름 "Run Report" | Run Report Detail (IA 「Datail」 → 「Detail」), 패널 화면 이름 Run Report → Run Report Detail | 반영 (2026-12-08 요청자 답 Q2) |
+| 1 IA · 권한 기준 자료 | Run Report (TI-INF-03-01) · Run Report Detail (TI-INF-03-02) | TI-INF-03-01-R02 · TI-INF-03-02-R02 | User Type별 접근 정의 없음 | #0 「User Type : T-IOS에서만 보이는 메뉴이며 Service · Admin · User 모두 볼 수 있음」 | 반영 (2026-12-08 요청자 답 Q3) |
+| 2 상태값 · 용어 기준 자료 | Run Report (TI-INF-03-01) | TI-INF-03-01-R03 | 1-2 "검사 상태를 단일 선택" | #1-2 「검사 배치 완료 상태를 단일 선택하여 데이터 조회」 (값 All, Completed, Failed, Not Tested, Partially Completed, Stopped 그대로) | 반영 (2026-12-08 요청자 답 Q4) |
+| 2 상태값 · 용어 기준 자료 | Run Report (TI-INF-03-01) · Run Report Detail (TI-INF-03-02) | TI-INF-03-01-R04 · TI-INF-03-02-R08 | Generated Date/Time "배치 종료(정상 완료 또는 실패) 후" | 「배치 종료 후 리포트가 생성된 일시」 | 반영 (2026-12-08 요청자 답 Q5) |
+| 2 상태값 · 용어 기준 자료 | Run Report (TI-INF-03-01) | TI-INF-03-01-R05 | 1-1 "구동 ID(Run By)" | #1-1 「리포트 ID, 배치 ID, 실행한 User ID(Run By)를 입력하여 데이터 조회」 | 반영 (2026-12-08 요청자 답 Q6) |
+| 2 상태값 · 용어 기준 자료 | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R06 | "Not tested" (화면, 2-1) | 화면 · 디스크립션 「Not Tested」 | 반영 (2026-12-08 요청자 답 Q14) |
+| 2 상태값 · 용어 기준 자료 | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R09 | 3-1 "Error 상태 이벤트", "Warning 상태 이벤트" | 「Error : Error 등급 이벤트 발생 건수」 · 「Warning : Warning 등급 이벤트 발생 건수」 | 반영 (2026-12-08 요청자 답 Q15) |
+| 3 정책 | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R12 | 4-3 Run-time Current Run "h · m", Cumulative "h" 표기. Instruments Run-time은 h만 | Run-time 표기를 POL-EQP-005와 맞춤 | 제외 (2026-12-08, 바꾸지 않음 — 요청자 답 Q18) |
+| 3 정책 · 논의 결정 | Run Report (TI-INF-03-01) | TI-INF-03-01-R09 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | #2-3 [Download] 「웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)」 | 반영 (2026-12-08 요청자 답 Q10) |
+| 4 점검 발견 (디스크립션) | Run Report (TI-INF-03-01) | TI-INF-03-01-R08 | 레포트 / 리포트 섞어 씀 | 「리포트」로 통일 (#0 「Batch단위로 생성되는 리포트 확인 화면」) | 반영 (2026-12-08 요청자 답 Q9) |
+| 4 점검 발견 (디스크립션) | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R03 | 2-3 제목이 2-2와 같은 "Tests by Product Group" | 「2-3. Tests by Process」 | 반영 (2026-12-08 요청자 답 Q11) |
+| 4 점검 발견 (디스크립션) | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R04 | 2-3에 "도넛 차트 ... 검사군별 비율" 문장이 있으나 화면은 단계별 표 | 도넛 차트 · 검사군별 비율 두 줄을 지움 | 반영 (2026-12-08 요청자 답 Q12) |
+| 4 점검 발견 (디스크립션) | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R05 | 2-3 "딴," | 「단, 특정 공정에서 실패 건수가 0건일 경우 0으로 표기」 | 반영 (2026-12-08 요청자 답 Q13) |
+| 4 점검 발견 (디스크립션) | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R10 | 1-2 SW 버전 4종이 어떤 시스템인지 디스크립션에 없음 (화면은 T-IOS, L-IOS, CFX96, SG Viewer) | 「SW 버전 정보 (4종) : T-IOS, L-IOS, CFX96, SG Viewer」 | 반영 (2026-12-08 요청자 답 Q16) |
+| 5 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Run Report (TI-INF-03-01) | TI-INF-03-01-R01 | 화면 이름 "Run Report", 경로 "Information > Run Report" | IA는 "Report" (Information > Report). 어느 쪽으로 맞출지 정함 — 지금 IA는 "Run Report"로 바뀌어 있음. 안 → Q1 | 제외 (2026-12-08, 바꾸지 않음 — 요청자 답 Q1, IA가 이미 Run Report) |
+| 5 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Run Report (TI-INF-03-01) | TI-INF-03-01-R06 | 2-2 "새 탭 PDF 뷰어 호출"과 "TI-INF-03-02 노출"이 함께 있음 | #2-2 「선택 시 브라우저 새 탭(_blank)으로 TI-INF-03-02 Run Report Detail 노출 (리포트 문서를 브라우저 내장 PDF 뷰어로 보여 줌)」 | 반영 (2026-12-08 요청자 답 Q7 안 1) |
+| 5 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Run Report (TI-INF-03-01) | TI-INF-03-01-R07 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 — 지금 IA T-IOS에 User Manual 줄이 있음(L-IOS만 뺌, `ia/change-requests.md` 18). 안 → Q8 | 제외 (2026-12-08, 바꾸지 않음 — 요청자 답 Q8, IA T-IOS에 User Manual 있음) |
+| 5 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R11 | 2-1 Samples Total "Trolley에 적재되어 검사된 전체 검체 수" | #2-1 「Total : 이 Batch에 포함되어 검사된 전체 Sample 수 (Trolley로 넣었으면 그 Trolley의 Sample, STAT Storage로 넣은 Sample은 따로 Batch가 생김)」 · 「STAT : 그중 LIS에서 STAT으로 받은 Sample 수」 (요청자가 직접 정함) | 반영 (2026-12-08 요청자 답 Q17) |
 
 - TI-INF-03-02-R07 (번호 4 아래 4-3만 있음 → 번호 정리)은 케이스 3 규칙(빈 번호를 채우지 않음)과 부딪혀 묻지 않고 `제외 (2026-12-08, 케이스 3 규칙과 부딪힘: 빈 번호를 채우지 않음)`으로 `pending/closed.md`로 옮김
 
