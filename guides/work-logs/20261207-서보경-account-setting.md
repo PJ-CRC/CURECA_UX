@@ -26,10 +26,10 @@ started: 2026-12-07
 | 1. 시작 · 요건 정의 | 2026-12-08 | 요청자 확인 (2026-12-08, 정다예 이어 받음) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-08 | 요청자 확인 (2026-12-08) | 논의 대상 DS-0052 · 0053 · 0054 (결정) |
 | 3. 화면 설계 | 2026-12-08 | 기계 검사 통과 (2026-12-08) | Figma 섹션 4개 · 화면 MD 4개, 질문 대기 Q1 ~ Q9 · 변경 확인 C1 ~ C6 · C25 넘김 |
-| 4. 수정 · 확인 | | | UX 확정 (2026-12-08) · 내부 검토 반영 (정다예 확정, 고객 검토 질의 없음) |
+| 4. 수정 · 확인 | | | UX 확정 (2026-12-08) · 내부 검토 반영 (정다예 확정, 고객 검토 질의 없음) · UI 확정 해당 없음 (요건 1 UI 작업 대상 아님) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · UX 확정 기입함, 언어셋 정리할 차례 (다시 읽을 곳: 4단계 절차 4 / 작업 기록 "요건 목록" 대상 화면 · "언어셋")
+이어서 작업할 곳: 4단계 · 언어셋 정리함 (UI팀에 넘길 것 없음: UI 작업 대상 아님), 요청자 확인 Q22 ~ Q24 답 기다림 (다시 읽을 곳: 4단계 절차 4 순서 5 · 절차 6 / 작업 기록 "언어셋" · "요청자 확인")
 
 ## 요청
 
@@ -297,7 +297,7 @@ started: 2026-12-07
 | C2 | Temporary Password 입력 조건 "최소 8자" (최대 없음) | 입력 조건: 8 ~ 64자 (POL-ACC-006 규칙 1 · 6) | - | TI-STN-05-03-P/Case 1 Temporary Password | POL-ACC-006 규칙 1 · 6 | T-IOS 단독 | O | 맞음 (2026-12-08) |
 | C3 | 일반 정보 변경 저장 때 "Confirm_10" | Confirm 노출 : Confirm_010 | - | TI-STN-05-03-P/Case 2 | Alert 카탈로그 Confirm_010, POL-SYS-003 alerts | T-IOS 단독 | - | 맞음 (2026-12-08) |
 | C4 | 목록 10행 고정, 노출 개수 고르기 없음 | Items 바로 오른쪽에 노출 개수 Dropdown, Default 10 items (10 · 30 · 50 · 100 items), 넘치면 Pagination (COMM-5-g Type 1 번호 2 · COMM-5-l) | 노출 개수 Dropdown 글자 `10 items` 더함 | TI-STN-05 2 · 5 | COMM-5-g Type 1 | T-IOS 단독 | O | 맞음 (2026-12-08) |
-| C5 | 검색 결과가 없을 때 정의 없음 | 데이터가 없으면 헤더는 두고 목록 영역에 안내 문구 노출 (COMM-5-g No Data). 문구는 3단계에서 언어셋으로 정함 | - | TI-STN-05 2 | COMM-5-g No Data | T-IOS 단독 | O | 맞음 (2026-12-08) |
+| C5 | 검색 결과가 없을 때 정의 없음 | 데이터가 없으면 헤더는 두고 목록 영역에 안내 문구 노출 (COMM-5-g No Data). 문구는 3단계에서 언어셋으로 정함 | 없음 → `No results found.` | TI-STN-05 2 | COMM-5-g No Data | T-IOS 단독 | O | 맞음 (2026-12-08) |
 | C6 | Temporary Password 칸 눈 아이콘(Eye_Slash)의 동작 없음 | 보기 버튼 상시 노출, 선택 시 입력값 표시 · 다시 선택 시 마스킹(●) (COMM-5-t Password Input) | - | TI-STN-05-01-P 4, TI-STN-05-03-P/Case 1 Temporary Password | COMM-5-t Password Input | T-IOS 단독 | O | 맞음 (2026-12-08) |
 | C7 | 2 행 클릭 시 "계정 상세 팝업 노출 : TI-STN-05-02-P" | 행 클릭 시 User Details Popup 노출 : TI-STN-05-03-P | - | TI-STN-05 2 | 반영 대기 TI-STN-05-R01 | T-IOS 단독 | O | 맞음 (기계 검사, 2026-12-08) |
 | C8 | 2 정의 "Admin이 생성한 모든 계정 (Admin, User 포함) 리스트", 2-1 User Type 노출 항목 Admin, User | 2 정의: Service로 로그인하면 모든 계정, Admin으로 로그인하면 Service 계정을 뺀 Admin · User 계정. 2-1 노출 항목 Service, Admin, User. 화면 1행을 Service 계정으로 | 목록 1행 User Type `Admin` → `Service` | TI-STN-05 2 · 2-1 | 반영 대기 TI-STN-05-R04, POL-ACC-001 규칙 6 | T-IOS 단독 | O | 맞음 (기계 검사, 2026-12-08) |
@@ -330,6 +330,35 @@ started: 2026-12-07
 
 ## 언어셋
 
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-STN-05 화면 2 | LID-IVT-151 | {n} items | O | 있음 |
+| 신규 | TI-STN-05 디스크립션 2 · 케이스 Case 2-1 | LID-STN-015 | No results found. | O | 있음 |
+| 신규 | TI-STN-05 디스크립션 1-2 · 화면 2-1, TI-STN-05-01-P 화면 2, TI-STN-05-03-P 케이스 Case 3-1 · 3-2 | | Service | O | 없음 |
+| 신규 | TI-STN-05-01-P 케이스 Case 6 | LID-LOG-015 · LID-LOG-016 · LID-LOG-017 · LID-LOG-018 | Password Rules · 8–64 characters are allowed. · Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. · Case-sensitive. (바뀌기 전 표기가 메뉴 파일에 없음) | O | 있음 |
+| 변경 | TI-STN-05-01-P 디스크립션 3-2 · 케이스 Case 3-1 | LID-STN-089 | Only 4-32 characters with lowercase letters, numbers, and symbols (_ , -) are allowed. → Only 4-32 characters with lowercase letters, numbers, and symbols (_, -) are allowed. (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
+| 변경 | TI-STN-05-01-P 케이스 Case 6 | LID-STN-084 | ID rules → ID Rules (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
+| 변경 | TI-STN-05-01-P 케이스 Case 6 | LID-STN-085 | 4–32 characters are allowed → 4–32 characters are allowed. (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
+| 변경 | TI-STN-05-01-P 케이스 Case 6 | LID-STN-086 | Lowercase letters (a-z), numbers (0-9), and _, - are allowed → Lowercase letters (a-z), numbers (0-9), and _, - are allowed. (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
+| 변경 | TI-STN-05-01-P 케이스 Case 6 | LID-STN-087 | Case-insensitive (Uppercase will be auto-converted) → Case-insensitive (Uppercase will be auto-converted). (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
+| 변경 | TI-STN-05-03-P 화면 1 · 디스크립션 1 · 케이스 Case 1-1 · 3-1 | LID-STN-296 | Passwords are encrypted for security. → Passwords are encrypted for security (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
+| DB 맞춤 (추가) | TI-STN-05-01-P 화면 6 · 디스크립션 6 (Placeholder) | | Please enter a valid email address | O | 없음 (마침표 있는 LID-CPW-009는 오류 문구로 같은 화면에 있어 고치지 않음) |
+| DB 맞춤 (CID 추가) | TI-STN-05-01-P | LID-STN-011 | 1개 | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-STN-05-03-P | LID-STN-282 · LID-STN-093 · LID-STN-011 | 3개 | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | TI-STN-05 (DB 비고: 테이블 컬럼) | LID-STN-012 | Details | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-STN-05-02-P (DB 비고: 필드 레이블 · 완료 Popup 비밀번호 표시 · 복사 완료 표시 · 임시 비밀번호 메일 제목 · 본문 · 하단, 메일 프레임은 tobe에 옮기지 않음 — 1단계 Q9) | LID-LOG-003 · LID-STN-093 · LID-LOG-005 · LID-STN-103 · LID-STN-291 · LID-STN-292 · LID-STN-293 · LID-STN-294 · LID-STN-295 · LID-LOG-009 | 10개 | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-STN-05-03-P (DB 비고: 복사 완료 표시) | LID-STN-103 | Copied! | - (제거) | 있음 |
+
+- 화면 MD 표를 고친 것 (화면은 그대로): TI-STN-05 표에 빠진 목록 컬럼 `User ID`(LID-STN-073) 줄을 더함. TI-STN-05-02-P Case 1-3 본문 두 줄을 한 줄로 합침 — 화면은 한 글 상자(두 문단)이고 언어셋 DB LID-STN-289와 같은 글
+- 정하지 않고 묻는 것: 요청자 확인 Q22 ~ Q24 (TI-STN-05 `Items`, 메일 전송 실패 Popup 타이틀, TI-STN-05-03-P의 비밀번호 Tooltip 줄)
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Service | txt | Service | Serviço | Servicio | Servizio | Service | AI 번역 | ES · IT |
+| Please enter a valid email address | txt | Bitte geben Sie eine gültige E-Mail-Adresse ein | Insira um endereço de e-mail válido | Introduzca una dirección de correo electrónico válida | Inserisci un indirizzo e-mail valido | Veuillez saisir une adresse e-mail valide | AI 번역 | ES |
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
@@ -355,6 +384,9 @@ started: 2026-12-07
 | Q19 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | [Generate] 난수 비밀번호에 특수문자를 넣는지 — 정책 POL-ACC-006 규칙 5 "선택"과 Q3 답 "넣지 않음"이 다름 | TI-STN-05-01-P 4-2 (정책 수정 범위 2, TI-STN-05-01-P-R01) | | 특수문자 넣지 않음 (정다예가 준 [Generate] 조건 원문: 8자, 영문 대문자 · 소문자 · 숫자를 조합해 각 1자 이상) → DS-0053 결정 (정다예, 2026-12-08) |
 | Q20 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | 정책 POL-ACC-002에 "마지막 Service 계정의 User Type은 바꿀 수 없음"을 더할지 | TI-STN-05-03-P 편집 1 (정책 수정 범위 3) | | 더함 → DS-0054 결정 (정다예, 2026-12-08) |
 | Q21 | 2026-12-08 | 2단계 · 절차 6 (질문 4) | 로그인한 User Type(Service · Admin)에 따라 달라지는 곳을 케이스 화면으로 나눠 그릴지 | TI-STN-05 2 · 1-2, TI-STN-05-01-P 2, TI-STN-05-03-P 0 · 편집 1 | | 모두 그림 (정다예, 2026-12-08) |
+| Q22 | 2026-12-08 | 4단계 · 절차 4 (글자를 서로 대어 고름) | 목록 개수 표기: 화면 `Items` + 개수 ↔ 언어셋 DB `{N} of {M} Items` (LID-EVT-044, 이 메뉴의 `Items` LID-STN-006은 삭제로 바뀜) | TI-STN-05 2 | | |
+| Q23 | 2026-12-08 | 4단계 · 절차 4 (글자를 서로 대어 고름) | 메일 전송 실패 Popup 타이틀: 화면 `Account Created (Email Delivery Failed)` · `Password Updated (Email Delivery Failed)` ↔ 언어셋 DB 두 줄 (LID-STN-286 · LID-STN-299 + LID-STN-288 `Email Delivery Failed`) | TI-STN-05-02-P/Case 1-3, TI-STN-05-03-P/Case 2 1-3 | | |
+| Q24 | 2026-12-08 | 4단계 · 절차 4 (변경 상태 가리기) | 비밀번호 규칙 Tooltip 4줄(LID-LOG-015 ~ 018)은 언어셋 DB CID에 TI-STN-05-03-P가 있으나 이 화면 표기 글자 표에 없음 (Case 1-3 (1-1)이 TI-STN-05-01-P Case 6을 가리킴) | TI-STN-05-03-P/Case 1-3 (1-1) | | |
 
 ## 이 작업의 논의 대상
 
