@@ -1,0 +1,37 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_R008",
+  "kind": "request",
+  "reqId": "R008",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-08T15:29:44+09:00",
+  "from": "2026-12-08T15:28:07+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "fileKey": "cDjaemHjetS7RcAHRUIMY5",
+  "fileName": "STAgora AI Workspace",
+  "page": "STAgora-임상의",
+  "frame": "",
+  "nodeId": "",
+  "text": "Figma 변경 원복해. 내가 요청한 변경은 xlsx 변경이었어",
+  "models": {
+    "claude-opus-5-5": 23
+  },
+  "calls": 23,
+  "input": 49,
+  "cacheWrite": 79505,
+  "cacheRead": 1486850,
+  "output": 13713,
+  "total": 1580117,
+  "usd": 1.2079,
+  "status": "보류",
+  "workMin": 1.6,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 11
+}
