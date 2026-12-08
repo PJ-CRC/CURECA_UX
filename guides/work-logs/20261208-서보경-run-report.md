@@ -29,7 +29,7 @@ started: 2026-12-08
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 시작 (2단계 마침 점검 통과, Q20 ~ Q23 답 기입, DS-0047 · 0049 결정 · DS-0048 종료)
+이어서 작업할 곳: 3단계 · 화면 MD 모두 씀(TI-INF-03-01 · TI-INF-03-02, 질문 대기 Q3 · Q4, 변경 확인 C9 ~ C26, 요청자 확인 Q24 예외), TI-INF-03-01부터 그릴 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · 결정표 3-1 · 4-2 · 4-4 · flow/3-design.md 4-4 · 4-5 / 작업 기록 "설계" · "질문 대기" · "변경 확인" · 화면 MD screens/tobe/information/TI-INF-03-01.md · 02.md)
 
 ## 요청
 
@@ -87,11 +87,11 @@ started: 2026-12-08
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: 목록 머리 체크박스(전체 선택) · 검색 [Reset] · [Search] 동작 · 검색 결과가 없을 때 보이는 것이 디스크립션에 없음 (COMM-5-s · COMM-5-m에 있는지 3단계에서 봄) | TI-INF-03-01 #1 · #2 | 3단계 | C6 · 3단계로 ([Search] 동작은 3단계 요소 결정) |
+| 1 | 1. 기능 정의가 안 된 요소: 목록 머리 체크박스(전체 선택) · 검색 [Reset] · [Search] 동작 · 검색 결과가 없을 때 보이는 것이 디스크립션에 없음 (COMM-5-s · COMM-5-m에 있는지 3단계에서 봄) | TI-INF-03-01 #1 · #2 | 3단계 | C6 · C9 · C10 (3단계 [Search] · 체크박스 정의) |
 | 2 | 1. 기능 정의가 안 된 요소: 목록 위 `10 items` 드롭다운(한 페이지에 보이는 개수)과 `Items 638`(전체 개수) 설명이 없음 | TI-INF-03-01 #2 | 3단계 | 근거로 풀림 (COMM-5-g Type 1 Items · 노출 개수 드롭다운) |
 | 3 | 1. 기능 정의가 안 된 요소: Ratio 표기 "소수점 없이 정수 또는 반올림"이 하나로 정해지지 않음, 비율 합이 100%가 안 될 때 처리 없음 | TI-INF-03-02 #2-2 | 3단계 질문 대기 | Q1 |
 | 4 | 4. 요청과 기존 화면이 맞지 않는 곳(정책으로 풀릴 수 있음): 1-3 Module 대수 기준이 "장비 구성에 등록된 대수"와 "사용중인 모듈 기준"으로 두 가지로 적혀 있음 | TI-INF-03-02 #1-3 | 2단계 | Q2 |
-| 5 | 5. 대상 화면에서 찾은 고칠 점: 이벤트 표 제목이 기획 화면 `Event History (Instrument Type Only)`, Case1 `Instrument Error-Level Event History`로 다름. 3-3 정의는 Instrument 타입이면서 Error 등급 | TI-INF-03-02 #3-3 · Case1 | 3단계 | 3단계로 |
+| 5 | 5. 대상 화면에서 찾은 고칠 점: 이벤트 표 제목이 기획 화면 `Event History (Instrument Type Only)`, Case1 `Instrument Error-Level Event History`로 다름. 3-3 정의는 Instrument 타입이면서 Error 등급 | TI-INF-03-02 #3-3 · Case1 | 3단계 | Q4 |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: Module 이름 오타 · 띄어쓰기 `High-throughoutput Extraction` → `High-throughput Extraction`, `Universal PCR(1)` → `Universal PCR (1)` | TI-INF-03-02 #3-3 화면 예시 | 3단계 | C3 |
 | 7 | 5. 대상 화면에서 찾은 고칠 점: Module / Unit 표에서 Flexible Extraction 아래 Unit 줄이 `Flexible Extraction`으로 적힘 → `STARlet` (`glossary/module-units.csv` FlexibleExtraction · Starlet) | TI-INF-03-02 #4-3 화면 예시 | 3단계 | C4 |
 | 8 | 5. 대상 화면에서 찾은 고칠 점: 머리 `REPORT ID`가 목록 컬럼 `Report ID`와 대소문자가 다름 | TI-INF-03-02 #1-1 | 3단계 | C7 |
@@ -209,12 +209,41 @@ started: 2026-12-08
 
 ## 설계
 
+### 화면별 작업
+
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Run Report (TI-INF-03-01) · L 없음 | 3 | 1 | | | |
+| Run Report Detail (TI-INF-03-02) · L 없음 | 3 | 1 | | | |
+
+### 컴포넌트 없이 그린 요소
+
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+
+### 근거로 풀린 것
+
+| 질문 | 푼 근거 |
+| --- | --- |
+| 1단계 확인 항목 2 (Items · 노출 개수) | COMM-5-g Type 1 Basic Table |
+| 1단계 확인 항목 1 [Reset] · [Search] · 머리 줄 체크박스 | COMM-5-p Type 1 (Reset 제공 · Search), COMM-5-q Type 1 (Square Checkbox Mix Selected) → C9 · C10 |
+
+### 찾은 것
+
+- 원본 TI-INF-03-02 #2-1 디스크립션의 구분선 줄(`- ------`) 두 개는 글이 아니라 옮기지 않음 (모양만)
+- 원본 TI-INF-03-02 #3 「Case / 표출 예시 : TI-INF-03-02/Case1」 → 「케이스 참고 : TI-INF-03-02/Case > Case 1」 (결정표 3-3)
+- Case 1 원본 프레임에는 노란 띠가 없고 제목 띠와 조각만 있음. 노란 띠 조건은 asis 화면 MD 케이스 표 「조건」 칸(Instrument Error 0건)
+- Case 1 원본 패널은 화면 정보와 디스크립션 0만 있어 옮길 설명이 없음 (Case/Description 두지 않음)
+- 원본 Run Report 목록 예시 10행은 Generated Date/Time 내림차순이 아님 (기존 원본 10행 그대로 옮김)
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
 | Q1 | Run Report Detail (TI-INF-03-02) #2-2 Ratio 표기: 기존 "소수점 없이 정수 또는 반올림"이 하나로 정해지지 않았고, 비율 합이 100%가 안 될 때 처리가 없음. 정책 · 기준데이터 · Common UX에 없음. 먼저 그림: 기존 (예시 39% · 11% · 43% · 7%) | TI-INF-03-02 #2-2 | | 단독 (T-IOS) | |
 | Q2 | Run Report Detail (TI-INF-03-02) #1-3 Module 대수 기준: 기존이 "장비 구성에 등록된 타입별 실제 대수"와 "사용중인 모듈을 기준으로 카운팅" 두 가지로 적힘. 또 "설치된 모듈 대수가 없을 경우 0" · #3-2 "모듈 대수가 0인 항목은 차트에서 제외"가 있으나 Module 문서는 8종을 모두 갖춘 시스템만 지원. 먼저 그림: 기존 (두 문장 모두 둠) | TI-INF-03-02 #1-3 · #3-2 | | 단독 (T-IOS) | |
+| Q3 | Run Report (TI-INF-03-01) #2 검색 결과가 없을 때 목록 영역에 보일 안내 문구 (Common UX는 화면마다 정하게 했고 기존 원본 · 정책 · 같은 메뉴에 문구 없음). 먼저 그림: 디스크립션에 「안내 문구 노출」만, 문구 없음 | TI-INF-03-01 #2 | | 단독 (T-IOS) | |
+| Q4 | Run Report Detail (TI-INF-03-02) #3-3 Instrument Error 이력 표 제목: 기획 화면 「Event History (Instrument Type Only)」, Case 1 「Instrument Error-Level Event History」로 다름. 먼저 그림: 기존 그대로 (둘 다) | TI-INF-03-02 #3-3 · Case 1 | | 단독 (T-IOS) | |
 
 ## 변경 확인
 
@@ -228,6 +257,24 @@ started: 2026-12-08
 | C6 | 검색 결과가 없을 때 정의 없음 | 목록 머리 줄은 두고 목록 영역에 안내 문구 (COMM-5-g No Data) | (안내 문구는 3단계에서 정함) | TI-INF-03-01 #2 | COMM-5-g No Data | 단독 | | |
 | C7 | 머리 "REPORT ID" | 목록 컬럼과 같게 "Report ID" | REPORT ID → Report ID | TI-INF-03-02 #1-1 | TI-INF-03-01 #2-1 컬럼 Report ID, COMM-4-a(1/4) 대소문자 | 단독 | | |
 | C8 | Module / Unit Run-time Current Run 「시간·분 단위 정수, h · m 표기 (예: 29 h 15 m, 0 h 45 m), 초 단위는 버림」 | Current Run도 시간(h) 단위 정수, 분은 버림 (Cumulative와 같은 모양) | 29 h 15 m → 29 h, 0 h 45 m → 0 h | TI-INF-03-02 #4-3 | POL-EQP-005 규칙 4, 요청자 답 Q21 (DS-0048 종료) | 단독 | | |
+| C9 | 검색 영역 [Reset] · [Search] 번호 · 설명 없음 | 1-4 [Reset] 버튼 · 1-5 [Search] 버튼 번호 · 정의 더함 | - | TI-INF-03-01 #1-4 · #1-5 | COMM-5-p Type 1 | 단독 | - | 맞음 (Common UX, 2026-12-08) |
+| C10 | 목록 노출 개수 Dropdown · 체크박스 설명 없음 | #2 노출 개수 · 검색 결과 없음, #2-1 체크박스(전체 선택) 설명 더함 | - | TI-INF-03-01 #2 · #2-1 | 기존 화면 (Items · 10 items · 체크박스가 이미 보임), COMM-5-g · COMM-5-q | 단독 | - | 맞음 (기존 화면, 2026-12-08) |
+| C11 | 페이지네이션 유형 없음 | Pagination 유형 : Type 1 Number | - | TI-INF-03-01 #3 | COMM-5-l, 기존 화면 번호 페이지네이션 | 단독 | - | 맞음 (Common UX, 2026-12-08) |
+| C12 | 0번 User Type 없음 | User Type : Service, Admin, User | - | TI-INF-03-01 #0 · TI-INF-03-02 #0 | 반영 대기 TI-INF-03-01-R02 · TI-INF-03-02-R02 (요청자 답 Q3), POL-SMP-004 | 단독 | - |  |
+| C13 | 검사 상태를 단일 선택 | 검사 배치 완료 상태를 단일 선택 | - | TI-INF-03-01 #1-2 | 반영 대기 TI-INF-03-01-R03 (Q4) | 단독 | - |  |
+| C14 | 배치 종료(정상 완료 또는 실패) 후 리포트가 생성된 일시 | 배치 종료 후 리포트가 생성된 일시 | - | TI-INF-03-01 #2-1 · TI-INF-03-02 #1-1 | 반영 대기 TI-INF-03-01-R04 · TI-INF-03-02-R08 (Q5) | 단독 | - |  |
+| C15 | 구동 ID(Run By) | 실행한 User ID(Run By) | - | TI-INF-03-01 #1-1 | 반영 대기 TI-INF-03-01-R05 (Q6) | 단독 | - |  |
+| C16 | [View] 「새 탭 PDF 뷰어 호출」 · 「TI-INF-03-02 노출」 두 줄 | 새 탭(_blank)으로 Run Report Detail 노출 · 리포트 문서를 브라우저 내장 PDF 뷰어로 보여 줌 | - | TI-INF-03-01 #2-2 | 반영 대기 TI-INF-03-01-R06 (Q7 안 1) | 단독 | O |  |
+| C17 | 레포트 | 리포트 | - | TI-INF-03-01 #0 | 반영 대기 TI-INF-03-01-R08 (Q9) | 단독 | - | 맞음 (오타, 2026-12-08) |
+| C18 | [Download] 저장 방식 없음 | 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음) | - | TI-INF-03-01 #2-3 | 반영 대기 TI-INF-03-01-R09 (Q10), POL-COM-006 규칙 3 | 단독 | O |  |
+| C19 | 패널 화면 이름 Run Report | Run Report Detail | - | TI-INF-03-02 패널 | 반영 대기 TI-INF-03-02-R01 (Q2) | 단독 | - |  |
+| C20 | 2-3 제목 Tests by Product Group | Tests by Process | - | TI-INF-03-02 #2-3 | 반영 대기 TI-INF-03-02-R03 (Q11) | 단독 | - |  |
+| C21 | 2-3 도넛 차트 두 줄 | 빨간 취소선 (제거) | - | TI-INF-03-02 #2-3 | 반영 대기 TI-INF-03-02-R04 (Q12) | 단독 | - |  |
+| C22 | 딴, | 단, | - | TI-INF-03-02 #2-3 | 반영 대기 TI-INF-03-02-R05 (Q13) | 단독 | - | 맞음 (오타, 2026-12-08) |
+| C23 | Not tested (화면 · 디스크립션) | Not Tested | Not tested → Not Tested | TI-INF-03-02 #2-1 | 반영 대기 TI-INF-03-02-R06 (Q14), status-values | 단독 | O |  |
+| C24 | Error 상태 · Warning 상태 이벤트 | Error 등급 · Warning 등급 이벤트 | - | TI-INF-03-02 #3-1 | 반영 대기 TI-INF-03-02-R09 (Q15), POL-EVT-001 | 단독 | - |  |
+| C25 | SW 버전 4종 이름 없음 | T-IOS, L-IOS, CFX96, SG Viewer | - | TI-INF-03-02 #1-2 | 반영 대기 TI-INF-03-02-R10 (Q16) | 단독 | - |  |
+| C26 | Total 「Trolley에 적재되어 검사된 전체 검체 수」 · STAT 「응급 검체 /검사 건수」 | Total 「이 Batch에 포함되어 검사된 전체 Sample 수 (Trolley로 넣었으면 그 Trolley의 Sample, STAT Storage로 넣은 Sample은 따로 Batch가 생김)」 · STAT 「그중 LIS에서 STAT으로 받은 Sample 수」 | - | TI-INF-03-02 #2-1 | 반영 대기 TI-INF-03-02-R11 (Q17), DS-0047 결정 | 단독 | O |  |
 
 ## 검토 질의
 
@@ -260,6 +307,7 @@ started: 2026-12-08
 | Q21 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | Current Run Run-time h · m 예외 (DS-0048) | TI-INF-03-02 #4-3, POL-EQP-005 규칙 4 | | 직접 적음 — 예외 두지 않음. 정책대로 Run-time은 h만, 분은 버림 (2026-12-08) |
 | Q22 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | 정책서 메뉴 이름 · cids 맞춤 (DS-0049) | POL-COM-006 규칙 2 · POL-SMP-004 규칙 4 · 권한 표 · POL-EVT-001 | | 이대로 결정 (2026-12-08) |
 | Q23 | 2026-12-08 | 2단계 · 절차 6 (마지막) | 3단계로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-08) |
+| Q24 | 2026-12-08 | 3단계 · 예외 | Run Report (TI-INF-03-01) #1-1 검색 칸 Placeholder 「Report ID, Batch ID, Run By」 대소문자: 공통 글자 규칙(Placeholder는 문장 첫 글자만 대문자)대로 고칠지, 컬럼 이름을 나열한 글이라 그대로 둘지 | TI-INF-03-01 #1-1 | 기존 그대로 「Report ID, Batch ID, Run By」 | |
 
 ## 이 작업의 논의 대상
 
