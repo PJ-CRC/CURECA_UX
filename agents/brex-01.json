@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-08T16:43:27+09:00",
+  "reportAt": "2026-12-08T16:44:28+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
   "os": "windows",
   "version": "0.36.0",
   "alive": true,
-  "status": "idle",
-  "msg": "요청을 기다리는 중",
-  "statusAt": "2026-12-08T16:43:17+09:00",
+  "status": "working",
+  "msg": "처리 중: PENDING R019 · 강도 medium",
+  "statusAt": "2026-12-08T16:44:23+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -275,6 +275,14 @@
     }
   ],
   "turns": [
+    {
+      "at": "2026-12-08T16:44:18+09:00",
+      "what": "PENDING R019 · 강도 medium",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
     {
       "at": "2026-12-08T11:17:22+09:00",
       "what": "PENDING R018 · 강도 medium · Claude 5시간 사용량 89%(13:30 초기화) — 중간에 끊길 수 있음",
@@ -756,5 +764,5 @@
       "sec": 72
     }
   ],
-  "watcherAt": "2026-12-08T16:43:09+09:00"
+  "watcherAt": "2026-12-08T16:44:10+09:00"
 }
