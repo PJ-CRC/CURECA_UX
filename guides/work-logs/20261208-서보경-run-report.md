@@ -29,7 +29,7 @@ started: 2026-12-08
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 MD 모두 씀(TI-INF-03-01 · TI-INF-03-02, 질문 대기 Q3 · Q4, 변경 확인 C9 ~ C26, 요청자 확인 Q24 예외), TI-INF-03-01부터 그릴 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · 결정표 3-1 · 4-2 · 4-4 · flow/3-design.md 4-4 · 4-5 / 작업 기록 "설계" · "질문 대기" · "변경 확인" · 화면 MD screens/tobe/information/TI-INF-03-01.md · 02.md)
+이어서 작업할 곳: 3단계 · 두 화면 화면 영역 · 케이스 프레임 · 메뉴 표시 · 보드 그림, 패널 · 라벨 · 목록 채우기 작업 J401(03-01) · J400(03-02) 결과 확인할 차례 → 마무리 확인(스크린샷) · 용어 점검 · 마침 점검 (다시 읽을 곳: flow/3-design.md 4-4의 13 · 4-7 · 4-8 · 5 · flow/3-design-case3.md 4-7 · 5 / 작업 기록 "설계" · "컴포넌트 없이 그린 요소" · "질문 대기" · "변경 확인")
 
 ## 요청
 
@@ -213,13 +213,23 @@ started: 2026-12-08
 
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| Run Report (TI-INF-03-01) · L 없음 | 3 | 1 | | | |
-| Run Report Detail (TI-INF-03-02) · L 없음 | 3 | 1 | | | |
+| Run Report (TI-INF-03-01) · L 없음 | 3 | 1 | [5370:6](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-6) | [5370:7](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-7) | 검토 완료 (asis 표시 옮김) · 케이스 없음 |
+| Run Report Detail (TI-INF-03-02) · L 없음 | 3 | 1 | [5375:1687](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5375-1687) | [5375:1688](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5375-1688) | 검토 완료 · [5375:3777](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5375-3777) |
 
 ### 컴포넌트 없이 그린 요소
 
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (바탕 도형) | 화면 콘텐츠 바탕 | TI-INF-03-01 0 | 기존 화면에서 따옴 (3543:503757 복제) | Rectangle 1701×1031 · 모서리 0 · #E9EDF4 · 도형 1 · 글자 0 · 인스턴스 0 (데이터 없는 틀) | [5370:8](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-8) |
+| 화면 제목 (글자) | Run Report 제목 | TI-INF-03-01 0 | 기존 화면에서 따옴 (3543:503759 복제) | 글 1 (Inter Bold 24, #000000) — Common UX에 없음 (화면 제목, COMM-2-a · 3-a는 틀만) | [5370:9](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-9) |
+| 검색 영역 바탕 (바탕 도형) | 검색 조건 바탕 | TI-INF-03-01 1 | 기존 화면에서 따옴 (3543:503760 복제). 안의 입력 칸 · 버튼은 Common UX (Text Input · Dropdown · Square) | Rectangle 1639×68 · 모서리 0 · #FFFFFF · 도형 1 (데이터 없는 틀) | [5370:10](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-10) |
+| 목록 요약 줄 (요약 줄 틀) | Items · 개수 | TI-INF-03-01 2 | 기존 화면에서 따옴 (3543:503772 복제, 안의 예전 Dropdown Outlined · 숨긴 Worklist는 지우고 Common UX Dropdown을 둠) | 1639×56 · #FFFFFF · 테두리 #E3EBF2 1 · 글자 2 (Items · 638) · 인스턴스 0 | [5370:7](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-7) |
+| 체크박스 칸 (선택 컨트롤 칸, Table/Header Cell · Table/Cell은 글자만) | [Download] 대상 선택 · 전체 선택 | TI-INF-03-01 2-1 체크박스 칸 11 (머리 1 · 행 10) | 기존 화면에서 따옴 (칸 틀, 색 · 테두리는 Table/Header Cell · Table/Cell과 같게). 안은 Common UX Square Checkbox | 80×36 · 80×48, 인스턴스 Square Checkbox 1 | [5370:7](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-7) |
+| End Status 칸 (상태 칸, Table/Cell은 글자만) | Batch 종료 상태 표시 | TI-INF-03-01 2-1 End Status 칸 10 | 기존 화면에서 따옴 (칸 틀). 안은 Common UX Status/Batch | 225×48, 인스턴스 Status/Batch 1 | [5370:7](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-7) |
+| View 칸 (버튼 칸, Table/Cell은 글자만) | 리포트 보기 | TI-INF-03-01 2-2 View 칸 10 | 기존 화면에서 따옴 (칸 틀). 안은 Common UX Square Outlined S | 150×48, 인스턴스 Square 1 | [5370:7](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-7) |
+| 리포트 뷰어 바탕 · Dim (바탕 도형) | PDF 뷰어 바탕 | TI-INF-03-02 0 | 기존 화면에서 따옴 (국가 선택 프레임 #171717 1920×3959 값으로 · scrim 3543:503974 복제) | Frame 1920×3959 #171717 · Rectangle 1920×3959 #000000 · 도형 2 (데이터 없는 틀) | [5375:1689](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5375-1689) |
+| 리포트 문서 (리포트 본문: 기본 정보 카드 · Run Summary · 차트 · 표 4개 · 영역 강조 틀 4) | Run Report 내용 전체 | TI-INF-03-02 1 ~ 4-3 | 기존 화면에서 따옴 (3543:503975 가동리포트 초안 복제, 글꼴 Inter로). Table/Header Cell · Table/Cell로 바꿀 여지: 표 칸 (Group · Product · Count · Ratio, No · Process, Type · Error · Warning, Event History, Module / Unit). Card/Header Table로 바꿀 여지: 기본 정보 카드 | 1500×3678 · #FFFFFF · 영역 프레임 4 (1400×307 · 1400×785 · 1400×834 · 1400×1436) · 강조 틀 4 · 원본 인스턴스 그대로(예전 라이브러리 Table · Data Table · Checkbox · Icon · Check/Line). End Status 태그만 Common UX Status/Batch로 | [5375:1691](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5375-1691) |
+| 케이스 조각 (Run Events Summary 영역) | Instrument Error 0건 모습 | TI-INF-03-02/Case Case 1 | 기존 화면에서 따옴 (3543:513718 복제) | 1400×768 · 프레임 3 (제목 줄 241×34 · 차트 1400×445 · 표 1400×249) | [5375:3782](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5375-3782) |
 
 ### 근거로 풀린 것
 
@@ -234,6 +244,11 @@ started: 2026-12-08
 - 원본 TI-INF-03-02 #3 「Case / 표출 예시 : TI-INF-03-02/Case1」 → 「케이스 참고 : TI-INF-03-02/Case > Case 1」 (결정표 3-3)
 - Case 1 원본 프레임에는 노란 띠가 없고 제목 띠와 조각만 있음. 노란 띠 조건은 asis 화면 MD 케이스 표 「조건」 칸(Instrument Error 0건)
 - Case 1 원본 패널은 화면 정보와 디스크립션 0만 있어 옮길 설명이 없음 (Case/Description 두지 않음)
+- 원본 TI-INF-03-02 화면 번호 표시가 「4-1」인데 디스크립션 번호는 「4-3」(4-1 · 4-2 없음). 번호 표시를 디스크립션 번호 4-3으로 맞춤 → C27
+- 원본 TI-INF-03-02에 (2-3) Tests by Process 번호 표시가 없음. 디스크립션 2-3이 있어 「Tests by Process」 제목 왼쪽에 번호 표시를 더함 (규칙에 없어 판단)
+- 원본 TI-INF-03-02 End Status 태그(예전 Tag Status)는 Common UX Status/Batch(Failed)로 바꿈 (결정표 3-1 ①)
+- GNB · LNB는 T-IOS (Single), 열린 메뉴 Information, Run Report Selected (asis는 예전 LNB · GNB)
+- [Search] · [Reset]은 Common UX Size M (asis L), [Download]는 Square Filled S Disabled (디스크립션 Default 비활성, asis Outlined Enabled) — 재료만 바뀜
 - 원본 Run Report 목록 예시 10행은 Generated Date/Time 내림차순이 아님 (기존 원본 10행 그대로 옮김)
 
 ## 질문 대기
@@ -275,6 +290,7 @@ started: 2026-12-08
 | C24 | Error 상태 · Warning 상태 이벤트 | Error 등급 · Warning 등급 이벤트 | - | TI-INF-03-02 #3-1 | 반영 대기 TI-INF-03-02-R09 (Q15), POL-EVT-001 | 단독 | - |  |
 | C25 | SW 버전 4종 이름 없음 | T-IOS, L-IOS, CFX96, SG Viewer | - | TI-INF-03-02 #1-2 | 반영 대기 TI-INF-03-02-R10 (Q16) | 단독 | - |  |
 | C26 | Total 「Trolley에 적재되어 검사된 전체 검체 수」 · STAT 「응급 검체 /검사 건수」 | Total 「이 Batch에 포함되어 검사된 전체 Sample 수 (Trolley로 넣었으면 그 Trolley의 Sample, STAT Storage로 넣은 Sample은 따로 Batch가 생김)」 · STAT 「그중 LIS에서 STAT으로 받은 Sample 수」 | - | TI-INF-03-02 #2-1 | 반영 대기 TI-INF-03-02-R11 (Q17), DS-0047 결정 | 단독 | O |  |
+| C27 | Run Report Detail 화면 번호 표시 4-1 | 번호 표시 4-3 (디스크립션 번호와 같게) | - | TI-INF-03-02 #4-3 | 디스크립션 번호 4-3 (원본 번호 표시 오기) | 단독 | - | 맞음 (오타, 2026-12-08) |
 
 ## 검토 질의
 
