@@ -288,37 +288,37 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Create New User | 화면 1 · 케이스 전체 | |
-| Enter details to create a new user account. | 화면 1 · 케이스 전체 | |
-| User Type | 화면 2 · 케이스 전체 | |
-| User | 화면 2 · 케이스 Case 7-1 | |
-| Admin | 화면 2 · 케이스 Case 7-1 | |
+| Create New User | 화면 1 · 케이스 전체 | LID-STN-081 |
+| Enter details to create a new user account. | 화면 1 · 케이스 전체 | LID-STN-082 |
+| User Type | 화면 2 · 케이스 전체 | LID-STN-074 |
+| User | 화면 2 · 케이스 Case 7-1 | LID-STN-075 |
+| Admin | 화면 2 · 케이스 Case 7-1 | LID-STN-076 |
 | Service | 화면 2 | |
-| ID | 화면 3 · 케이스 전체 | |
-| Please enter a valid ID | 화면 3 · 디스크립션 3 | |
-| Check ID | 화면 3-2 · 케이스 전체 | |
-| Only 4-32 characters with lowercase letters, numbers, and symbols (_, -) are allowed. | 디스크립션 3-2 · 케이스 Case 3-1 | |
-| This username is already taken. | 디스크립션 3-2 · 케이스 Case 3-2 | |
-| Please check ID availability. | 디스크립션 3-2 | |
-| This username is available. | 디스크립션 3-2 · 케이스 Case 1-1 · 케이스 Case 3-3 | |
-| Temporary Password | 화면 4 · 케이스 전체 | |
-| Please enter a valid password | 화면 4 · 디스크립션 4 | |
-| Generate | 화면 4-2 · 케이스 전체 | |
-| Copy | 화면 4-3 · 케이스 전체 | |
-| Enter a password manually or click the generate button. | 화면 4-4 · 디스크립션 4-4 | |
-| Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 4 | |
-| Name | 화면 5 · 케이스 전체 | |
-| Please enter full name | 화면 5 · 디스크립션 5 | |
-| Email | 화면 6 · 케이스 전체 | |
+| ID | 화면 3 · 케이스 전체 | LID-LOG-003 |
+| Please enter a valid ID | 화면 3 · 디스크립션 3 | LID-STN-083 |
+| Check ID | 화면 3-2 · 케이스 전체 | LID-STN-088 |
+| Only 4-32 characters with lowercase letters, numbers, and symbols (_, -) are allowed. | 디스크립션 3-2 · 케이스 Case 3-1 | LID-STN-089 |
+| This username is already taken. | 디스크립션 3-2 · 케이스 Case 3-2 | LID-STN-090 |
+| Please check ID availability. | 디스크립션 3-2 | LID-STN-091 |
+| This username is available. | 디스크립션 3-2 · 케이스 Case 1-1 · 케이스 Case 3-3 | LID-STN-092 |
+| Temporary Password | 화면 4 · 케이스 전체 | LID-STN-093 |
+| Please enter a valid password | 화면 4 · 디스크립션 4 | LID-LOG-014 |
+| Generate | 화면 4-2 · 케이스 전체 | LID-STN-095 |
+| Copy | 화면 4-3 · 케이스 전체 | LID-STN-011 |
+| Enter a password manually or click the generate button. | 화면 4-4 · 디스크립션 4-4 | LID-STN-094 |
+| Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 4 | LID-LOG-019 |
+| Name | 화면 5 · 케이스 전체 | LID-STN-046 |
+| Please enter full name | 화면 5 · 디스크립션 5 | LID-STN-281 |
+| Email | 화면 6 · 케이스 전체 | LID-CPW-006 |
 | Please enter a valid email address | 화면 6 · 디스크립션 6 | |
-| Please enter a valid email address. | 케이스 Case 5 | |
-| After creating an account, a temporary password will be automatically sent to email. | 화면 6-1 · 케이스 Case 2 1-1 | |
-| SMTP setup required to auto-send temporary passwords to this email. | 케이스 Case 2 1-2 | |
-| Cancel | 화면 7 · 케이스 전체 | |
-| Create | 화면 8 · 케이스 전체 | |
+| Please enter a valid email address. | 케이스 Case 5 | LID-CPW-009 |
+| After creating an account, a temporary password will be automatically sent to email. | 화면 6-1 · 케이스 Case 2 1-1 | LID-STN-282 |
+| SMTP setup required to auto-send temporary passwords to this email. | 케이스 Case 2 1-2 | LID-STN-283 |
+| Cancel | 화면 7 · 케이스 전체 | LID-STN-021 |
+| Create | 화면 8 · 케이스 전체 | LID-STN-096 |
 | ID Rules | 케이스 Case 6 | LID-STN-084 |
 | 4–32 characters are allowed. | 케이스 Case 6 | LID-STN-085 |
-| Lowercase letters (a-z), numbers (0-9), and _, - are allowed. | 케이스 Case 6 | |
+| Lowercase letters (a-z), numbers (0-9), and _, - are allowed. | 케이스 Case 6 | LID-STN-086 |
 | Case-insensitive (Uppercase will be auto-converted). | 케이스 Case 6 | LID-STN-087 |
 | Password Rules | 케이스 Case 6 | LID-LOG-015 |
 | 8–64 characters are allowed. | 케이스 Case 6 | LID-LOG-016 |

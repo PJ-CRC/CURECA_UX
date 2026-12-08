@@ -291,33 +291,33 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| User Details | 화면 1 · 케이스 Case 1 · 케이스 Case 3 | |
-| User Type | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | |
-| User | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | |
-| Admin | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | |
+| User Details | 화면 1 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-097 |
+| User Type | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-074 |
+| User | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-075 |
+| Admin | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-076 |
 | Service | 케이스 Case 3-1 · 케이스 Case 3-2 | |
-| ID | 화면 1 · 화면 편집 2 · 케이스 Case 1 · 케이스 Case 3 | |
-| Password | 화면 1 · 화면 편집 3 · 케이스 Case 1 · 케이스 Case 3 | |
-| Passwords are encrypted for security | 화면 1 · 디스크립션 1 · 케이스 Case 1-1 · 케이스 Case 3-1 | |
-| Name | 화면 1 · 화면 편집 4 · 케이스 Case 1 · 케이스 Case 3 | |
-| Email | 화면 1 · 화면 편집 5 · 케이스 Case 1 · 케이스 Case 3 | |
-| Edit | 화면 2 · 케이스 Case 1-1 · 케이스 Case 3-1 | |
-| Password Reset | 화면 편집 3 · 케이스 Case 1-2 · 케이스 Case 3-2 | |
-| After creating an account, a temporary password will be automatically sent to email. | 화면 편집 5-1 · 케이스 Case 1-2 · 케이스 Case 3-2 | |
-| Temporary Password | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | |
-| Generate | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | |
-| Copy | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | |
-| Enter a password manually or click the generate button. | 케이스 Case 1-3 · 디스크립션 Case 1-3 1-4 | |
-| SMTP setup required to auto-send temporary passwords to this email. | 디스크립션 편집 5-1 · 케이스 Case 1-3 | |
-| Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 1-4 | |
-| Please enter a valid email address. | 케이스 Case 1-5 | |
-| Cancel | 화면 편집 6 · 케이스 Case 1 · 케이스 Case 3-2 | |
-| Save | 화면 편집 7 · 케이스 Case 1 · 케이스 Case 3-2 | |
-| Password Updated Successfully | 케이스 Case 2 1-1 | |
-| The password has been successfully updated, and the temporary password has been sent to the registered email address. | 케이스 Case 2 1-1 | |
-| OK | 케이스 Case 2 1-1 · 케이스 Case 2 1-2 · 케이스 Case 2 1-3 | |
-| Password Updated | 케이스 Case 2 1-2 | |
-| The password has been successfully updated. Please copy the generated password and deliver it to the user manually. | 케이스 Case 2 1-2 | |
-| Once this window is closed, the temporary password cannot be displayed again. | 케이스 Case 2 1-2 · 케이스 Case 2 1-3 | |
+| ID | 화면 1 · 화면 편집 2 · 케이스 Case 1 · 케이스 Case 3 | LID-LOG-003 |
+| Password | 화면 1 · 화면 편집 3 · 케이스 Case 1 · 케이스 Case 3 | LID-LOG-005 |
+| Passwords are encrypted for security | 화면 1 · 디스크립션 1 · 케이스 Case 1-1 · 케이스 Case 3-1 | LID-STN-296 |
+| Name | 화면 1 · 화면 편집 4 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-046 |
+| Email | 화면 1 · 화면 편집 5 · 케이스 Case 1 · 케이스 Case 3 | LID-CPW-006 |
+| Edit | 화면 2 · 케이스 Case 1-1 · 케이스 Case 3-1 | LID-STN-017 |
+| Password Reset | 화면 편집 3 · 케이스 Case 1-2 · 케이스 Case 3-2 | LID-STN-098 |
+| After creating an account, a temporary password will be automatically sent to email. | 화면 편집 5-1 · 케이스 Case 1-2 · 케이스 Case 3-2 | LID-STN-282 |
+| Temporary Password | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | LID-STN-093 |
+| Generate | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | LID-STN-095 |
+| Copy | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | LID-STN-011 |
+| Enter a password manually or click the generate button. | 케이스 Case 1-3 · 디스크립션 Case 1-3 1-4 | LID-STN-094 |
+| SMTP setup required to auto-send temporary passwords to this email. | 디스크립션 편집 5-1 · 케이스 Case 1-3 | LID-STN-283 |
+| Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 1-4 | LID-LOG-019 |
+| Please enter a valid email address. | 케이스 Case 1-5 | LID-CPW-009 |
+| Cancel | 화면 편집 6 · 케이스 Case 1 · 케이스 Case 3-2 | LID-STN-021 |
+| Save | 화면 편집 7 · 케이스 Case 1 · 케이스 Case 3-2 | LID-STN-022 |
+| Password Updated Successfully | 케이스 Case 2 1-1 | LID-STN-297 |
+| The password has been successfully updated, and the temporary password has been sent to the registered email address. | 케이스 Case 2 1-1 | LID-STN-298 |
+| OK | 케이스 Case 2 1-1 · 케이스 Case 2 1-2 · 케이스 Case 2 1-3 | LID-RUN-011 |
+| Password Updated | 케이스 Case 2 1-2 | LID-STN-299 |
+| The password has been successfully updated. Please copy the generated password and deliver it to the user manually. | 케이스 Case 2 1-2 | LID-STN-300 |
+| Once this window is closed, the temporary password cannot be displayed again. | 케이스 Case 2 1-2 · 케이스 Case 2 1-3 | LID-STN-290 |
 | Password Updated (Email Delivery Failed) | 케이스 Case 2 1-3 | |
-| The password has been successfully updated, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 2 1-3 | |
+| The password has been successfully updated, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 2 1-3 | LID-STN-302 |
