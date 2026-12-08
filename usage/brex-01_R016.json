@@ -4,7 +4,7 @@
   "reqId": "R016",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-08T09:42:12+09:00",
+  "at": "2026-12-08T10:11:52+09:00",
   "from": "2026-12-08T09:04:46+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -16,22 +16,23 @@
   "nodeId": "",
   "text": "Run Report 메뉴 옮겨줘\n이전 페이지 https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-503421&t=A24gth7iZYatL0sD-1",
   "models": {
-    "claude-opus-5-5": 98
+    "claude-opus-5-5": 190
   },
-  "calls": 98,
-  "input": 191,
-  "cacheWrite": 440336,
-  "cacheRead": 14193947,
-  "output": 93381,
-  "total": 14727855,
-  "usd": 8.2299,
+  "calls": 190,
+  "input": 366,
+  "cacheWrite": 845368,
+  "cacheRead": 37310770,
+  "output": 221671,
+  "total": 38378175,
+  "usd": 18.66,
   "status": "보류",
-  "workMin": 12.5,
+  "workMin": 35.9,
   "stats": {
-    "sessions": 2,
-    "sizeCloses": 1,
+    "sessions": 3,
+    "sizeCloses": 2,
     "limits": 0,
     "errors": 0
   },
+  "screens": 3,
   "case": "3"
 }
