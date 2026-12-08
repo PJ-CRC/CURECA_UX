@@ -183,6 +183,8 @@ started: 2026-12-08
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | 목록 정렬 기준 (정책 「등록일 최신순」인데 목록에는 등록일 열이 없고 Modified Date/Time만 있음. 수정하면 순서가 바뀌는지. 먼저 그림: 기존 「등록일 내림차순」) | TI-SVS-01 #4 · LI-SVS-01 #3 | | O | |
+| Q2 | 코드 칸 이름 · 목록 열 순서 (상세: T 「LIS Code」 · L 「LIS Tube Code」, ver 메모 v2.1.11 「LIS Code → LIS Tube Code」, 정책서 「LIS Code」. 목록 열: T `System Code \| LIS Code` · L `LIS Code \| System Code`. 먼저 그림: 기존 각각) | TI-SVS-01 · LI-SVS-01 목록 머리, TI-SVS-01-P · LI-SVS-01-P 상세 | | X | |
 
 ## 변경 확인
 
