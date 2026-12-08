@@ -142,7 +142,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Cost Setting | 화면 제목 · 케이스 Case 1-1 | LID-STN-107 |
-| USD | 화면 1 · 화면 4-1 · 케이스 Case 1-1 | |
+| USD | 화면 1 · 화면 4-1 · 케이스 Case 1-1 | LID-STN-485 |
 | Consumables | 화면 2 · 케이스 Case 1-1 | LID-RUN-044 |
 | Reagents | 화면 2 · 케이스 Case 1-1 | LID-SPT-043 |
 | No. | 화면 3 · 케이스 Case 1-1 | LID-STN-146 |
@@ -152,6 +152,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Cost per Package | 화면 4-1 · 케이스 Case 1-1 | LID-STN-149 |
 | Close | 화면 5 · 케이스 Case 1-1 | LID-EVT-039 |
 | Apply | 화면 5 · 케이스 Case 1-1 | LID-STN-020 |
-| KRW | 디스크립션 1 | |
-| EUR | 디스크립션 1 | |
-| GBP | 디스크립션 1 | |
+| KRW | 디스크립션 1 | LID-STN-486 |
+| EUR | 디스크립션 1 | LID-STN-487 |
+| GBP | 디스크립션 1 | LID-STN-488 |

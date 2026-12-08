@@ -149,7 +149,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Prioritize TAT Reduction | 화면 6 | LID-STN-117 |
 | Minimize turnaround time by prioritizing High-throughput Extraction | 화면 6 | LID-STN-118 |
 | PCR Protocol Setting | 화면 7 | LID-STN-119 |
-| Select the PCR protocol type to be applied to Anyplex II STI, HPV products. | 화면 7 | |
+| Select the PCR protocol type to be applied to Anyplex II STI, HPV products. | 화면 7 | LID-STN-120 |
 | Cyclic-CMTA | 화면 7 | LID-STN-121 |
 | High-Purity Magnetic Bead Extraction | 화면 7 | LID-STN-122 |
 | End Point-CMTA | 화면 7 | LID-STN-123 |
@@ -160,7 +160,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Sets the daily cut-off time for laboratory testing. | 화면 8-1 | LID-STN-128 |
 | Allow Protocol Changes Before Test | 화면 8-2 | LID-STN-129 |
 | Allow editing protocol settings before testing. | 화면 8-2 | LID-STN-130 |
-| * If set to ‘OFF’, the protocol specified as ‘Apply’ in ‘Protocol Setting’ will be applied, and ‘Run Preparation Step. 2’ will be skipped. | 화면 8-2 | |
+| * If set to ‘OFF’, the protocol specified as ‘Apply’ in ‘Protocol Setting’ will be applied, and ‘Run Preparation Step. 2’ will be skipped. | 화면 8-2 | LID-STN-131 |
 | NC/PC Dispensing Order | 화면 4 | LID-STN-132 |
 | Select the dispensing order of NC and PC on the PCR plate. | 화면 4 | LID-STN-133 |
 | NC-PC | 화면 4 | LID-STN-134 |
@@ -169,7 +169,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Positive control is dispensed before Negative control | 화면 4 | LID-STN-137 |
 | Sample Dispensing Options | 화면 5 | LID-STN-138 |
 | Choose how to dispense samples: directly to the DWP or via a standard tube. | 화면 5 | LID-STN-139 |
-| 96-DWP | 화면 5 |  |
+| 96-DWP | 화면 5 | LID-STN-484 |
 | Dispense directly to the DWP | 화면 5 | LID-STN-140 |
 | Standard Tube | 화면 5 | LID-STN-141 |
 | Dispense via a standard tube | 화면 5 | LID-STN-142 |

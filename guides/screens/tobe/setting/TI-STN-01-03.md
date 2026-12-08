@@ -100,5 +100,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Total Cost | 화면 3 | LID-STN-158 |
 | Total TAT (Turnaround Time) | 화면 3 | LID-INF-031 |
 | Prioritize High-throughput Extraction for optimal number you entered or more samples; otherwise, prioritize Flexible Extraction. | 화면 3 | LID-STN-114 |
-| Minimize turnaround time by prioritizing High-throughput Extraction | 화면 3 | |
+| Minimize turnaround time by prioritizing High-throughput Extraction | 화면 3 | LID-STN-118 |
 | OK | 화면 4 | LID-RUN-011 |
