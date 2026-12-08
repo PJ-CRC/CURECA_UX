@@ -2,11 +2,11 @@
   "id": "brex-01_R017",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-08T10:24:38+09:00",
+  "status": "대기",
+  "at": "2026-12-08T10:25:36+09:00",
   "createdAt": "2026-12-08T10:24:17+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R017",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,25 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "tube setting 메뉴 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-618103&t=A24gth7iZYatL0sD-1",
-  "note": "요청 페이지가 지금 작업 페이지가 아니라 반영하지 않았습니다.\n- 요청 페이지: Tube Setting_tobe(작업중) — 보기 전용입니다. 담당자 확인 필요\n- 지금 작업 페이지: Run Report_tobe(3단계 완료 > 대기) (project.json editablePageName)\n[답해 주실 것]\nQ1 Tube Setting 메뉴를 어디로 옮길까요?\n  - Tube Setting_tobe(작업중)로 옮김 (작업 페이지를 이 페이지로 바꾼 뒤)\n      고르면: Workbench에서 작업 페이지를 Tube Setting_tobe(작업중)로 바꿔 주시면, 이전 작업 페이지(node 3543:618103)의 Tube Setting 메뉴를 그 페이지로 옮깁니다.\n  - 지금 작업 페이지 Run Report_tobe로 옮김\n      고르면: 이전 작업 페이지의 Tube Setting 메뉴를 Run Report_tobe(3단계 완료 > 대기) 페이지로 옮깁니다.\n  작업 페이지 하나만 고칠 수 있어, 요청 페이지(Tube Setting_tobe)에는 지금 반영할 수 없습니다. 「옮기기」가 프레임을 옮기는 것인지, 메뉴 항목 위치를 바꾸는 것인지도 함께 적어 주세요.\n  근거: 이전 작업페이지 node-id 3543-618103\n작업 기준: basis 2026-12-08 · 작업규칙 rules · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Tube Setting 메뉴를 어디로 옮길까요?",
-    "options": [
-      {
-        "label": "작업 페이지를 Tube Setting_tobe로 바꿈, 그 페이지로 이어서 진행"
-      },
-      {
-        "label": "지금 작업 페이지(Run Report_tobe)로 옮김"
-      }
-    ],
-    "free": true
-  },
-  "replies": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-08T10:25:36+09:00",
+      "by": "서보경",
+      "q": "Tube Setting 메뉴를 어디로 옮길까요?",
+      "text": "작업 페이지를 Tube Setting_tobe로 바꿈, 그 페이지로 이어서 진행"
+    }
+  ],
   "raws": [
     {
       "at": "2026-12-08T10:24:46+09:00",
@@ -46,7 +42,10 @@
   ],
   "work": "",
   "handoff": null,
-  "prevNote": null,
+  "prevNote": {
+    "at": "2026-12-08T10:24:38+09:00",
+    "text": "요청 페이지가 지금 작업 페이지가 아니라 반영하지 않았습니다.\n- 요청 페이지: Tube Setting_tobe(작업중) — 보기 전용입니다. 담당자 확인 필요\n- 지금 작업 페이지: Run Report_tobe(3단계 완료 > 대기) (project.json editablePageName)\n[답해 주실 것]\nQ1 Tube Setting 메뉴를 어디로 옮길까요?\n  - Tube Setting_tobe(작업중)로 옮김 (작업 페이지를 이 페이지로 바꾼 뒤)\n      고르면: Workbench에서 작업 페이지를 Tube Setting_tobe(작업중)로 바꿔 주시면, 이전 작업 페이지(node 3543:618103)의 Tube Setting 메뉴를 그 페이지로 옮깁니다.\n  - 지금 작업 페이지 Run Report_tobe로 옮김\n      고르면: 이전 작업 페이지의 Tube Setting 메뉴를 Run Report_tobe(3단계 완료 > 대기) 페이지로 옮깁니다.\n  작업 페이지 하나만 고칠 수 있어, 요청 페이지(Tube Setting_tobe)에는 지금 반영할 수 없습니다. 「옮기기」가 프레임을 옮기는 것인지, 메뉴 항목 위치를 바꾸는 것인지도 함께 적어 주세요.\n  근거: 이전 작업페이지 node-id 3543-618103\n작업 기준: basis 2026-12-08 · 작업규칙 rules · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens"
+  },
   "uid": "JKSB-R017",
   "case": "",
   "takeover": null
