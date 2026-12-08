@@ -31,6 +31,7 @@
 | [DS-0046](DS-0046.md) | T-IOS Language는 Profile > General에서 고르고 로그인한 계정의 T-IOS에만 적용함 (POL-COM-004) | 내부 | POL-COM-004 | TI-CPW-01-P, TI-STN-02 | 2026-12-07 | 결정 |
 | [DS-0047](DS-0047.md) | STAT Sample을 「LIS에서 STAT 값으로 받은 Sample」로 고치고, STAT Storage에는 일반 Sample도 넣을 수 있게 정의를 바꿈 | 내부 | POL-SMP-008, POL-LOD-003, POL-SMP-004 | TI-INF-03-02, LI-TSS-DXI-01, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, LI-RUN-01, LI-QUK | 2026-12-08 | 결정 |
 | [DS-0049](DS-0049.md) | 정책서의 Run Report 메뉴 이름을 IA대로 「Run Report (Information > Run Report)」로 맞추고, Run Report 화면을 걸린 정책 cids에 더함 | 내부 | POL-COM-006, POL-SMP-004, POL-EVT-001 | TI-INF-03-01, TI-INF-03-02 | 2026-12-08 | 결정 |
+| [DS-0051](DS-0051.md) | PCR Plate Details 화면을 검사 시각 · Product 단위 정책의 걸린 화면(cids)에 더함 | 내부 | POL-SMP-002, POL-SMP-005 | TI-SPT-03-01, LI-SPT-03-01 | 2026-12-08 | 결정 |
 
 ## 5. 보류
 
