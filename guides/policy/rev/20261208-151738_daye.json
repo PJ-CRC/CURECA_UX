@@ -1,0 +1,13 @@
+{
+  "rev": "20261208-151738_daye",
+  "by": "정다예",
+  "at": "2026-12-08T15:17:38+09:00",
+  "note": "직접 수정(자동 기록): 규칙 2 · 3: 만들 수 있는 User Type을 Service는 Service · Admin · User, Admin은 Admin · User로 나눔 (이전: Service · Admin 모두 Admin · User). 규칙 12(마지막 Service 계정의 User Type 변경 불가) 추가. summary 맞춤. 작업 20261207-서보경-account-setting",
+  "base": "20261130-141038_daye",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "acc/POL-ACC-002.md",
+  "orig": true,
+  "auto": true
+}
