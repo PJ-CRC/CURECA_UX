@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261208-103531",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-08T10:35:31+09:00",
+  "from": "2026-12-08T10:01:46+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "나머지 열(Plate ID · 화살표 칸) 도 동일하게 「머리 칸 병합 · 상하 중앙정렬」로 작업해줘",
+  "turns": 8,
+  "models": {
+    "claude-opus-5-5": 120
+  },
+  "calls": 120,
+  "input": 262,
+  "cacheWrite": 326666,
+  "cacheRead": 27623048,
+  "output": 99096,
+  "total": 28049072,
+  "usd": 10.1209
+}
