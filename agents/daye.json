@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-08T10:58:28+09:00",
+  "reportAt": "2026-12-08T10:59:28+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "login",
   "msg": "Claude Code CLI에 로그인되어 있지 않습니다. 시작 안내 5단계(CLI) 「Claude 로그인 · Figma 연결」 창에서 /login을 하세요.",
-  "statusAt": "2026-12-08T10:58:16+09:00",
+  "statusAt": "2026-12-08T10:59:16+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
@@ -623,14 +623,6 @@
       "end": "2026-12-01T11:07:59+09:00",
       "ok": true,
       "sec": 90
-    },
-    {
-      "at": "2026-12-01T10:58:56+09:00",
-      "what": "PENDING R003",
-      "resume": true,
-      "end": "2026-12-01T11:03:52+09:00",
-      "ok": true,
-      "sec": 297
     }
   ],
   "watcherAt": "2026-12-08T09:17:01+09:00"
