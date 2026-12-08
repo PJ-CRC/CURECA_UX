@@ -122,5 +122,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Account Created | 케이스 Case 1-2 | LID-STN-286 |
 | The new account has been successfully created. Please copy the generated password and deliver it to the user manually. | 케이스 Case 1-2 | LID-STN-287 |
 | Once this window is closed, the temporary password cannot be displayed again. | 케이스 Case 1-2 · 케이스 Case 1-3 | LID-STN-290 |
-| Account Created (Email Delivery Failed) | 케이스 Case 1-3 | |
+| Account Created (Email Delivery Failed) | 케이스 Case 1-3 | LID-STN-492 |
 | The user account has been successfully created, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 1-3 | LID-STN-289 |
