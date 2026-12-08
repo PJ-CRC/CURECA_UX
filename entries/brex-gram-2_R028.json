@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R028",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-08T16:54:10+09:00",
+  "status": "완료",
+  "at": "2026-12-08T16:55:46+09:00",
   "createdAt": "2026-12-08T13:30:48+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,11 +18,22 @@
   "type": "요청",
   "layout": "",
   "text": "WBAH-R027 > TI-STN-01 > 1번 디스크립션에 노출조건 2개가 동일해.\n하나 삭제해줘.",
-  "note": "Q5 Ver 2.0 받음 - 4단계 UX 확정 기입 · 4단계 정리 이어 하기\n\n작업 기준: basis 2026-12-08 13:35 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
-  "shot": "",
-  "shots": [],
+  "note": "케이스 1 · 4 ~ 5단계 · 20261208-하승현-policy-setting-banner — UX 확정을 기입하고 작업을 끝냈습니다(반영).\n\n**고친 곳**\n- TI-STN-01 #1: 노출 조건 두 줄 가운데 노출 쪽 줄을 빨간 취소선으로 지우고 미노출 줄만 남김 (C1 맞음)\n- TI-STN-01: 사용자 확인 라벨 · 목록 지움, `TI-STN-01-복제본` 지움\n- Policy Setting 페이지: TI-STN-01 섹션 높이 · L-IOS 줄 위치 · 메뉴 보드 높이를 복제본 전으로 되돌림, 기획 진행 표시 검토 완료 (2026.12.08)\n\n[한 일]\n- 4단계: UX 확정 (2026-12-08, 내부 검토 반영) · UI 작업 줄 대상 아님 확정 · Ver 2.0 (화면 MD · 패널 이미 2.0) · 업데이트 메모 없음 (C1이 문서 정리라 메모 대상 아님) · 언어셋 해당 없음 · UI 확정 해당 없음\n- 5단계: 화면 변경 이력에 TI-STN-01 2.0 줄 더함. IA · 반영 대기 · User Type / Client Mode · 정책 · 언어셋 · Alert / Confirm 페이지는 해당 없음\n- 작업 기록 basis 2026-12-08 16:55 · history 0f0c91f0a (화면 MD 머리말도 같음), status 끝남\n\n규칙 점검: 4단계 절차 3 ~ 6 · 5단계 절차 1 ~ 3 마침 점검 지킴\n작업 기준: basis 2026-12-08 16:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
+  "shot": "shots/brex-gram-2_R028.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-gram-2_R028.jpg",
+      "nodeId": "5180:27747",
+      "frame": "TI-STN-01"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "5180:27747",
+      "name": "TI-STN-01"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
