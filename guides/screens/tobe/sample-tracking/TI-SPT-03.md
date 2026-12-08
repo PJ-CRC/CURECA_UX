@@ -1,119 +1,181 @@
 ---
-cid:
-pair_cid:
-tl_relation:   # 동일 | 권한 차이 | 기능 추가 | 단독
-title:
-path:
-type:          # Page | Popup | Tab
-version:       # X.Y.ZZ. 케이스 1 · 2는 4단계 UX 확정 때 요청자가 정한 값(그 전까지 케이스 1은 기존 Ver, 케이스 2는 비움), 케이스 3은 기존 화면의 Ver 그대로 (reference-rules/description.md 7절 "화면 정보에 적는 값")
-date:          # YYYY.MM.DD. 케이스 3은 기존 화면의 Date 그대로, 케이스 1 · 2는 작성일
-author:        # 케이스 3은 기존 화면 담당자 그대로, 케이스 1 · 2는 요청자
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
-source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+cid: TI-SPT-03
+pair_cid: LI-SPT-03
+tl_relation: 동일
+title: PCR Plate
+path: Sample Tracking > PCR Plate
+type: Page
+version: 2.1.11
+date: 2026.10.08
+author: 정다예
+client_mode: []
+user_type: [Service, Admin, User]
+policies: [POL-SMP-002, POL-SMP-005, POL-SMP-010, POL-COM-006]
+basis:
+basis_versions:
+source: tobe
+figma:
 ---
-# CID 화면 이름
+# TI-SPT-03 PCR Plate
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
+- T/L 차이: 3 [Export] 저장 방법(T는 웹 브라우저 다운로드, L은 경로 저장 · USB 저장 Popup)과 2-3 노출 개수 Dropdown(T만)이 다름. 화면 글자는 GNB · LNB와 노출 개수 Dropdown만 다름
+- 호출하는 화면: [TI-SPT-03-01] Details (2 행 클릭)
+- 호출되는 곳: LNB > Sample Tracking > PCR Plate
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
-
-**0  ○○ 화면**
+**0  PCR Plate 화면**
 - 정의
-  - 내용
+  - PCR Plate 단위의 검사 진행 정보
+  - Plate 단위로 리스트 노출
 - 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+  - 리스트 영역 선택 시, 기존 리스트 영역이 좌측으로 축소되며 우측에서 상세 페이지가 밀고 나오며 노출
+- User Type : Service, Admin, User
 
-**1  ○○ 영역**
-- 정의
-  - 내용
-- 공통 UX 참고 : 
+**1  검색 영역**
+- 검색 조건에 따라 리스트 내 데이터를 필터링하여 조회하는 영역
+- <span style="color:red">조회 조건이 3개로 [Reset] 버튼 제공</span>
+  - <span style="color:red">[Reset] : 조회 조건을 Default로 초기화</span>
+  - <span style="color:red">[Search] : 입력 · 선택한 조회 조건으로 리스트 조회</span>
+- 공통 UX 참고 : COMM-5-p
 
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
+**1-1  Plate ID(Text Input)**
+- 기능 : Plate ID를 입력하여 데이터 조회
+- 동작
+  - 하위 리스트 내 Plate ID 컬럼 대상으로 입력
+  - 입력한 텍스트가 DB와 완전 일치하는 항목만 리스트에 노출
+  - 영문 입력 시 대소문자를 구분하지 않음
+
+**1-2  Status(Dropdown)**
+- 기능
+  - 검사 상태를 단일 선택하여 데이터 조회
+- 공통 UX 참고 : COMM-5-h
+- Default : All
 - 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
+  - All, <span style="color:red">~~Not Tested,~~</span> Running, Completed, Failed
+- 정책 참고 : POL-SMP-010
 
-**2  ○○ 리스트**
-- 정의 : 
+**1-3  Date(Cascading Dropdown)**
+- 기능
+  - 조회 기준(일자 유형)을 먼저 선택하고, 특정 일자 및 기간 설정하여 데이터 조회
+- 공통 UX 참고 : COMM-5-h, COMM-5-d
+  - 일자 유형[좌] : 조회하고 싶은 일자 유형 선택
+  - 특정 일자 및 기간[우] : 선택 유형에 대한 일자 및 기간 설정
+  - 단, 오늘 기준 미래일자는 선택 불가
+- Default
+  - 일자 유형[좌] : <span style="color:red">Start Date</span>
+  - 특정 일자 및 기간[우] : 시작일-7일 전 ~ 종료일-Today
+- 드롭다운 리스트 항목
+  - Start Date, End Date
+
+**2  Plate 리스트**
+- 정의 : PCR Plate별 검사 정보 리스트
+- <span style="color:red">Items : 조회된 Plate 개수 표기</span>
+- <span style="color:red">데이터가 없을 경우 헤더는 유지하고 리스트 영역에 안내 문구 노출</span>
 - 정렬
-  - Default : 
-- 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
+  - Default : Start Date/Time 기준 내림차순
 - 동작
-  - 내용
-- 공통 UX 참고 : 
+  - 특정 Plate 행 클릭 시 Plate 상세 노출 : TI-SPT-03-01
+- 공통 UX 참고 : COMM-5-g, COMM-5-r
 
-**3  [버튼 이름] 버튼**
-- 정의
-  - 내용
-- 활성화 조건
-  - 내용
-- 동작
-  - 내용
-- 정책 참고 : 
+**2-1  리스트 노출 항목**
+- Plate ID
+  - PCR Setup 단계에서 찍힌 PCR Plate 정보
+- <span style="color:red">Product</span>(Total / STAT)
+  - 상위 Plate에 분주된 <span style="color:red">Product</span> 단위 개수 및 <span style="color:red">STAT</span> 개수
+- Progress
+  - 전체 검사 프로세스 대비 단계별 진행 현황 정보
+  - 상태 값 : COMM-4-a
+- Status
+  - <span style="color:red">Plate 상태 정보 (Running, Completed, Failed)</span>
+  - 상태 값 : COMM-4-a
+- Start Date/Time
+  - <span style="color:red">PCR Setup Module이 PCR Plate를 넘겨받아 그 Barcode를 읽은 시점</span>
+- End Date/Time
+  - <span style="color:red">PCR 단계 작업이 끝나 PCR Plate가 Universal PCR Module에서 나온 시점</span>
+- 정책 참고 : POL-SMP-002, POL-SMP-005, POL-SMP-010
+
+**2-2  Progress 상태 정보(Tooltip)**
+- 공통 UX 참고 : COMM-5-v
+- 케이스 참고 : TI-SPT-03/Case > Case 1
+
+**2-3  노출 개수(Dropdown)**
+- <span style="color:red">기능 : 한 페이지에 노출할 Plate 개수 선택</span>
+- <span style="color:red">Default : 10 items</span>
+- <span style="color:red">드롭다운 리스트 항목</span>
+  - <span style="color:red">10 items, 30 items, 50 items, 100 items</span>
+- <span style="color:red">동작</span>
+  - <span style="color:red">선택 시 해당 개수로 리스트 즉시 업데이트</span>
+  - <span style="color:red">리스트 높이는 행 수에 맞춰 늘어나며 브라우저 스크롤</span>
+- <span style="color:red">공통 UX 참고 : COMM-5-g</span>
+
+**3  [Export] 버튼**
+- <span style="color:red">클릭 시 웹 브라우저 다운로드로 바로 내려받음</span>
+  - <span style="color:red">저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름</span>
+- 대상 범위 : <span style="color:red">리스트에 노출된 전체 목록</span>
+- 저장 항목 : Detail이 있을 경우 Detail에서 제공되는 모든 내용
+- 형식 : <span style="color:red">.csv</span>
+- 정책 참고 : POL-COM-006
+
+**4  페이지네이션**
+- <span style="color:red">유형 : Number Pagination</span>
+- 공통 UX 참고 : COMM-5-l
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 결정표 3-4 · 4-6 "케이스 화면 그리기", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다.
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
+### Case 1. Progress 상태 정보 Tooltip
 
-### Case 1. 제목
-
-- 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
-
-#### 1-1. 조건
-
-- 설명
+- 디스크립션 번호 : 2-2
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+- 설명 (노란 띠 없음, 초록 띠 아래 설명 글. 조각에 번호 표시 없음 - 기존 원본 케이스 패널에 디스크립션 없음)
+  - Sample 또는 Plate 단위의 항목이 각 단계에 진입하여 검사 전 해당 단계 장비에서 <span style="color:red">Barcode</span> 찍히는 순간 색상 채워짐
 
 ## Alert · Confirm · Toast
 
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 4-3의 5, 케이스 3의 Toast는 flow/3-design-case3.md 결정표 3-4). Toast는 버튼 동작을 `-`로 둡니다. -->
-
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
+| (없음) | | | | |
 
 ## 화면 예시 글자
 
-<!-- 그릴 때 화면에 넣는 값과 그 출처. 디스크립션 번호는 그 요소의 번호(없으면 `-`). 적는 법은 flow/3-design.md 4-3의 6. -->
-
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| 1-2 | Status 선택값 | All | 기존 원본 (asis TI-SPT-03 `3543:277124`) |
+| 1-3 | Date 일자 유형 · 기간 | Start Date / 2026-03-05 ~ 2026-03-11 | 기존 원본 (같은 곳) |
+| 2 | Items | 486 | 기존 원본 (같은 곳) |
+| 2 | Plate 리스트 10행 | 기존 원본 10행 / Plate ID PL0006001 ~ PL0006010 (1 ~ 10행 차례로) | 기존 원본 (같은 곳 리스트 행: Product 값 · Progress · Status · 일시는 그대로). Plate ID는 반영 대기 TI-SPT-03-R03 값. 행 수 = Common UX COMM-5-g Type 1 노출 개수 10. Status는 `glossary/status-values.csv` Plate 상태 |
+| 2-3 | 노출 개수 | 10 items | Common UX COMM-5-g Default |
+| 4 | 페이지네이션 | 1 ~ 10 | 기존 원본 (같은 곳 `Page number`) |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 4-3의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     글자는 UX가이드 `Common UX 가이드.md` 4장 앞머리 "공통 글자 규칙"(대소문자 · 마침표)을 적용한 표기로 적습니다. 글자는 문구만 적습니다(언어셋 대상은 글자 그 자체). 한 자리에 따로 쓰는 글자가 함께 있으면(영역 이름과 보조 문구 등, 예: `T-IOS Network (Push Mode Only)`) 한 줄로 적지 않고 글자마다 나눠 한 줄씩 적습니다(`T-IOS Network` · `Push Mode Only`). 언어셋 줄과 맞추기 위해서입니다. 라벨 끝의 `:`와, 라벨 뒤에 붙은 값과 그 앞의 `.`를 빼고(`Event Code:` → `Event Code`, `Updated by. {id}` → `Updated by`), Module · Unit · 장비 이름 뒤 번호 `(n)` · `-n`도 뺍니다(`CFX96 (1)` · `CFX96-1` → `CFX96`). 문장 끝 마침표(`No results found.`)는 글자의 일부라 둡니다. 글 안에 값이 들어가는 글(`{n} items`)은 위처럼 `{n}`으로 둡니다.
-     컴포넌트 글 · 값 · 구분자가 한 줄로 이어진 글(예: `10 items of Items 1,112 | Open 20`)은 어느 문구를 적을지 정하지 않았습니다. 이런 글은 정하지 않고 예외 질문(작업 기록 "요청자 확인"에 답을 비운 줄, `flow/README.md` "단계를 지나는 규칙" 9)으로 묻습니다.
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| PCR Plate | 화면 제목 | |
+| Plate ID | 화면 1-1 · 화면 2-1 | |
+| Status | 화면 1-2 · 화면 2-1 | |
+| All | 화면 1-2 · 디스크립션 1-2 | |
+| Running | 디스크립션 1-2 · 화면 2-1 | |
+| Completed | 디스크립션 1-2 · 화면 2-1 | |
+| Failed | 디스크립션 1-2 · 화면 2-1 | |
+| Date | 화면 1-3 | |
+| Start Date | 화면 1-3 · 디스크립션 1-3 | |
+| End Date | 디스크립션 1-3 | |
+| Reset | 화면 1 | |
+| Search | 화면 1 | |
+| Items | 화면 2 | |
+| {n} items | 화면 2-3 · 디스크립션 2-3 (n = 10 · 30 · 50 · 100) | |
+| Export | 화면 3 | |
+| Product | 화면 2-1 | |
+| Total | 화면 2-1 | |
+| STAT | 화면 2-1 | |
+| Progress | 화면 2-1 | |
+| Start Date/Time | 화면 2-1 | |
+| End Date/Time | 화면 2-1 | |
+| Progress Status | 케이스 Case 1 | |
+| PCR Setup | 케이스 Case 1 | |
+| Plate Sealing | 케이스 Case 1 | |
+| PCR | 케이스 Case 1 | |
