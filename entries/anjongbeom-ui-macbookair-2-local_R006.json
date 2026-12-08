@@ -2,8 +2,8 @@
   "id": "anjongbeom-ui-macbookair-2-local_R006",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-08T14:41:35+09:00",
+  "status": "완료",
+  "at": "2026-12-08T14:45:19+09:00",
   "createdAt": "2026-12-08T14:35:28+09:00",
   "by": "안종범",
   "doneBy": "Claude",
@@ -18,11 +18,112 @@
   "type": "요청",
   "layout": "",
   "text": "업데이트된 규칙에 맞게 파일 변경해줘.",
-  "note": "작업규칙 STAgora 작업규칙대로 처리\nQ1 답(바꿈)대로 지난 업데이트 라벨 색 바꾸는 중\n\n작업 기준: basis 2026-12-08 14:40 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 통합운영툴_Common UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 기준데이터 · 화면 정의서 UX Kit(Component) 화면 정의서",
-  "shot": "",
-  "shots": [],
+  "note": "작업규칙 STAgora 작업규칙대로 처리\nQ1(바꿈) · Q2(그대로 둠) 답대로, 바로 앞 라벨과 변형(색)이 같던 지난 업데이트 라벨 13개의 변형을 바꿨습니다. 라벨 글은 바꾸지 않았습니다.\n\n**[고친 라벨]** (라벨 id: 이전 변형 → 새 변형)\n- 진검의_로그인(통합회원) 옆\n  - v3.5 (790:19484): v0.2 → v0.5\n  - v4.0 (790:19483): v0.2 → v1.0\n- 임상의_로그인(통합회원) 옆 - v3.7 (790:25410): v0.2 → v0.7\n- CM-LOG - v4.0 (790:23295): v0.2 → v1.0\n- CM-LOG/Case1 - v1.1.1 (790:19191): v0.1 → v0.2\n- SH-LInk - v1.0 (790:19474): v0.8 → v1.0\n- 공통 플로우_회원가입 - v3.6 (790:22982): v0.2 → v0.6\n- CL-LOG-01-01 - v1.2 (790:17819): v0.8 → v0.2\n- CL-LOG-01 - v1.2 (790:18621): v0.8 → v0.2\n- CL-LOG-01/Case1 - v1.2 (790:18326): v0.8 → v0.2\n- CL-LOG-02 - v2.4 (790:20401): v0.4 → v0.1\n- CL-LOG-02/Case1\n  - v1.2 (790:18526): v0.8 → v0.2\n  - v2.4 (790:19480): v0.4 → v0.1\n\n**[방법]**\n- 페이지의 ver 라벨 117개를 세로로 이어 붙은 묶음별로 보고, 버전이 다른데 바로 위 라벨과 변형이 같거나 보이는 색이 같은 것만 바꿨습니다.\n- 새 변형은 버전 끝자리와 같은 변형(예: v3.7 → v0.7)을 먼저 쓰고, 위 · 아래 라벨과 겹치면 다른 변형을 골랐습니다.\n- 색을 직접 덮어 칠해 두었던 라벨(790:19484 · 25410 · 23295 · 22982 · 19474)은 덮어쓴 색을 지우고 새 변형 색으로 맞췄습니다.\n- 바꾼 뒤 다시 점검했고 남은 겹침은 0개입니다.\n- 화면 내용은 바뀌지 않아 헤더 Ver · Date, 디스크립션 안내, Revision History는 고치지 않았습니다.\n- Q2 답대로 CL-LOG-01-01-01-P · CL-LOG-01-01-02-LP의 영어 와이어프레임은 그대로 두었습니다.\n\n[확인 필요]\nC1 계획 때 16개로 셌지만, 실제로 다시 세어 보니 13개였습니다. 같은 버전끼리 붙은 라벨은 같은 색이어도 바꾸지 않았습니다.\nC2 ver 라벨 컴포넌트(ver)가 다른 파일의 라이브러리 컴포넌트입니다. 그대로 썼습니다.\nC3 LA-LOG-01-P 와이어프레임 오타(「Chagne Password」 · 「Comfirm New Password」)는 따로 요청해 주세요.\n규칙 점검: 화면 나눠 그리기 안 함 - 라벨 변형만 바꾸는 한 번의 스크립트라 나누지 않음 · Figma 토큰이 없어 고친 화면 11개를 Claude가 캡처함\n작업 기준: basis 2026-12-08 14:40 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 통합운영툴_Common UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 기준데이터 · 화면 정의서 UX Kit(Component) 화면 정의서",
+  "shot": "shots/anjongbeom-ui-macbookair-2-local_R006.jpg",
+  "shots": [
+    {
+      "file": "shots/anjongbeom-ui-macbookair-2-local_R006.jpg",
+      "nodeId": "790:25255",
+      "frame": "진검의_로그인(통합회원)"
+    },
+    {
+      "file": "shots/anjongbeom-ui-macbookair-2-local_R006-2.jpg",
+      "nodeId": "790:24837",
+      "frame": "임상의_로그인(통합회원)"
+    },
+    {
+      "file": "shots/anjongbeom-ui-macbookair-2-local_R006-3.jpg",
+      "nodeId": "790:19558",
+      "frame": "CM-LOG"
+    },
+    {
+      "file": "shots/anjongbeom-ui-macbookair-2-local_R006-4.jpg",
+      "nodeId": "790:18628",
+      "frame": "CM-LOG/Case1"
+    },
+    {
+      "file": "shots/anjongbeom-ui-macbookair-2-local_R006-5.jpg",
+      "nodeId": "790:19408",
+      "frame": "SH-LInk"
+    },
+    {
+      "file": "shots/anjongbeom-ui-macbookair-2-local_R006-6.jpg",
+      "nodeId": "790:22986",
+      "frame": "공통 플로우_회원가입"
+    },
+    {
+      "file": "shots/anjongbeom-ui-macbookair-2-local_R006-7.jpg",
+      "nodeId": "790:17586",
+      "frame": "CL-LOG-01-01"
+    },
+    {
+      "file": "shots/anjongbeom-ui-macbookair-2-local_R006-8.jpg",
+      "nodeId": "790:18527",
+      "frame": "CL-LOG-01"
+    },
+    {
+      "file": "shots/anjongbeom-ui-macbookair-2-local_R006-9.jpg",
+      "nodeId": "790:17822",
+      "frame": "CL-LOG-01/Case1"
+    },
+    {
+      "file": "shots/anjongbeom-ui-macbookair-2-local_R006-10.jpg",
+      "nodeId": "790:20358",
+      "frame": "CL-LOG-02"
+    },
+    {
+      "file": "shots/anjongbeom-ui-macbookair-2-local_R006-11.jpg",
+      "nodeId": "790:18327",
+      "frame": "CL-LOG-02/Case1"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "790:25255",
+      "name": "진검의_로그인(통합회원)"
+    },
+    {
+      "nodeId": "790:24837",
+      "name": "임상의_로그인(통합회원)"
+    },
+    {
+      "nodeId": "790:19558",
+      "name": "CM-LOG"
+    },
+    {
+      "nodeId": "790:18628",
+      "name": "CM-LOG/Case1"
+    },
+    {
+      "nodeId": "790:19408",
+      "name": "SH-LInk"
+    },
+    {
+      "nodeId": "790:22986",
+      "name": "공통 플로우_회원가입"
+    },
+    {
+      "nodeId": "790:17586",
+      "name": "CL-LOG-01-01"
+    },
+    {
+      "nodeId": "790:18527",
+      "name": "CL-LOG-01"
+    },
+    {
+      "nodeId": "790:17822",
+      "name": "CL-LOG-01/Case1"
+    },
+    {
+      "nodeId": "790:20358",
+      "name": "CL-LOG-02"
+    },
+    {
+      "nodeId": "790:18327",
+      "name": "CL-LOG-02/Case1"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
