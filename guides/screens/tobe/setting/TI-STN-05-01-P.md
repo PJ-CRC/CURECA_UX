@@ -1,119 +1,319 @@
 ---
-cid:
+cid: TI-STN-05-01-P
 pair_cid:
-tl_relation:   # 동일 | 권한 차이 | 기능 추가 | 단독
-title:
-path:
-type:          # Page | Popup | Tab
-version:       # X.Y.ZZ. 케이스 1 · 2는 4단계 UX 확정 때 요청자가 정한 값(그 전까지 케이스 1은 기존 Ver, 케이스 2는 비움), 케이스 3은 기존 화면의 Ver 그대로 (reference-rules/description.md 7절 "화면 정보에 적는 값")
-date:          # YYYY.MM.DD. 케이스 3은 기존 화면의 Date 그대로, 케이스 1 · 2는 작성일
-author:        # 케이스 3은 기존 화면 담당자 그대로, 케이스 1 · 2는 요청자
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
-source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+tl_relation: 단독   # 동일 | 권한 차이 | 기능 추가 | 단독
+title: Create New User
+path: Setting > Account Setting > Create New User
+type: Popup         # Page | Popup | Tab
+version: 2.1.03
+date: 2026.08.21
+author: 정다예
+client_mode: []
+user_type: [Service, Admin]
+policies: [POL-ACC-002 · DS-0052, POL-ACC-005, POL-ACC-006 · DS-0053, POL-SYS-003]
+basis: 2026-12-08 14:15 · history 94296fcfe (요청 R014 3단계 시작)
+basis_versions:
+source: tobe
+figma:
 ---
-# CID 화면 이름
+# TI-STN-05-01-P Create New User
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
-- 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
+- T/L 차이: T-IOS 단독 (T-IOS와 L-IOS의 통합 사용자 계정 추가, 짝 화면 없음)
+- 호출하는 화면: Confirm_007 (7 [Cancel]), [TI-STN-05-02-P] Account Created (8 [Create])
+- 호출되는 곳: [TI-STN-05] 4 [Add User]
+- 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음 (TI-STN-05-01-P-R01 ~ R06, 이번 작업에서 반영 중)
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
-
-**0  ○○ 화면**
+**0  Create New User Popup**
 - 정의
-  - 내용
+  - T-IOS와 L-IOS의 통합 사용자 계정 추가 화면
+- User Type : Service, Admin
+- 정책 참고 : POL-ACC-002
+
+**1  타이틀 및 상세 문구**
+- 타이틀 : Create New User
+- 내용 : Enter details to create a new user account.
+
+**2  User Type(Radio Button)**
 - 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+  - Default: 신규 생성 시 User 기본 활성화
+  - <span style="color:red">User, Admin, Service</span> 중 1개 User Type만 단일 선택 가능
+  - <span style="color:red">Service는 Service로 로그인했을 때만 노출</span>
+- 정책 참고 : POL-ACC-002
+- 케이스 참고 : TI-STN-05-01-P/Case > Case 7
 
-**1  ○○ 영역**
-- 정의
-  - 내용
-- 공통 UX 참고 : 
-
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
-- 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
-
-**2  ○○ 리스트**
-- 정의 : 
-- 정렬
-  - Default : 
-- 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
+**3  ID(Text Input)**
+- 공통 UX 참고 : COMM-5-t
+- Placeholder : <span style="color:red">Please enter a valid ID</span>
 - 동작
-  - 내용
-- 공통 UX 참고 : 
+  - 선택시, 입력필드 활성화
+  - 이미 유효성 검증 및 중복 체크를 통과하여 완료된 상태이더라도,
+    - 사용자가 해당 인풋 박스를 다시 클릭하여 수정하려고 할 경우
+    - 기존 입력 값을 초기화 처리
+- 입력 조건
+  - <span style="color:red">글자 수 : 4 ~ 32자</span>
+  - 영문 소문자, 숫자, 특수문자(_ -) <span style="color:red">포함 4 ~ 32자</span>
+  - 대문자 입력 시 소문자로 자동 변환
+- 정책 참고 : POL-ACC-005
 
-**3  [버튼 이름] 버튼**
+**3-1  ID 생성 조건 안내 Tooltip**
+- 공통 UX 참고 : COMM-5-v
+- 케이스 참고 : TI-STN-05-01-P/Case > <span style="color:red">Case 6</span>
+
+**3-2  [Check ID] 버튼**
 - 정의
-  - 내용
+  - 아이디 유효성 검증 및 중복 체크 기능
+- 동작
+  - 유효성 검증 및 중복 체크 실패 시 안내 문구 노출
+  - 노출 문구
+    - ID 입력 형식이 유효하지 않을 경우
+      - Only 4-32 characters with lowercase letters, numbers, and symbols <span style="color:red">(_, -)</span> are allowed.
+    - 등록된(이미 존재하는) ID인 경우
+      - This username is already taken.
+    - 아이디 유효성 검증을 하지 않은 상태로 [Create] 버튼 선택 시
+      - Please check ID availability.
+    - 아이디 유효성 검증을 완료한 경우
+      - This username is available.
+- 정책 참고 : POL-ACC-005
+- 케이스 참고 : TI-STN-05-01-P/Case > Case 1
+
+**4  Temporary Password(Text Input)**
+- 공통 UX 참고 : COMM-5-t
+- Placeholder : Please enter a valid password
+- 동작
+  - 선택시, 입력 필드 활성화
+  - 유효성 검증 실패 시 안내 문구 노출
+  - <span style="color:red">입력값은 마스킹(●) 처리, 보기 버튼 상시 노출</span>
+    - <span style="color:red">보기 버튼 선택 시 입력값 노출, 다시 선택 시 마스킹</span>
+- 입력 조건
+  - <span style="color:red">글자 수 : 8 ~ 64자</span>
+  - 영문<span style="color:red"> 대문자 · 소문자</span>, 숫자, 특수 문자(! @ # $ % ^ & * ( ) _ - + = [ ] { } ; ' : " , . < > ? /)<span style="color:red"> 사용 가능</span>
+  - 대소문자 구분
+- 정책 참고 : POL-ACC-006
+- 케이스 참고 : TI-STN-05-01-P/Case > Case 4
+
+**4-1  Password 생성 조건 안내 Tooltip**
+- 공통 UX 참고 : COMM-5-v
+- 케이스 참고 : TI-STN-05-01-P/Case > Case 6
+
+**4-2  [Generate] 버튼**
+- 정의
+  - 사용자가 비밀번호를 직접 입력하지 않고도, 시스템이 제공하는
+    - 임시/난수 비밀번호를 자동으로 생성해 주는 기능
+- 동작
+  - [Generate] 버튼 클릭 시, Password 입력 필드 내에 조건에
+    - 맞는 난수 비밀번호가 자동으로 생성되어 입력
+  - 기존에 Password 필드에 입력되어 있던 텍스트가 있다면 새로운 난수로 덮어쓰기 처리함.
+- 난수 비밀번호 생성 조건
+  - 고정 글자 : 8자
+  - 영문 대문자 (A-Z) : 최소 1자 이상 필수 포함
+  - 영문 소문자 (a-z) : 최소 1자 이상 필수 포함
+  - 숫자 (0-9) : 최소 1자 이상 필수 포함
+  - <span style="color:red">특수문자는 넣지 않음</span>
+- 정책 참고 : POL-ACC-006
+
+**4-3  [Copy] 버튼**
+- 정의
+  - 사용자가 직접 입력했거나 [Generate] 버튼을 통해 자동 생성된 Password 필드의 비밀번호를 클립보드에 복사하는 편의 기능
+- 동작
+  - [Copy] 버튼 클릭 시, 해당 시점에 Password 입력 필드에
+    - 입력되어 있는 텍스트 문자열 전체를 사용자 PC/장치의
+    - 클립보드로 즉시 복사
+
+**4-4  Password 자동 생성 안내 문구**
+- Default : 화면 진입 시 인풋 박스 하단에 기본 노출
+- 미노출(숨김)조건
+  - 사용자가 비밀번호를 입력한 후 유효성 검증에 실패하여
+    - 에러 메시지가 출력되는 시점에는 본 안내 문구를 화면에서
+    - 일시적으로 숨김 처리
+- 내용
+  - Enter a password manually or click the generate button.
+- 케이스 참고 : TI-STN-05-01-P/Case > Case 4
+
+**5  Name(Text Input)**
+- 공통 UX 참고 : COMM-5-t
+- Placeholder : Please enter full name
+- 동작
+  - 선택시, 입력 필드 활성화
+- 입력 조건
+  - 필수 값 아님 (Null 허용, 글자 수 및 포맷 제한 없음)
+
+**6  Email(Text Input)**
+- 공통 UX 참고 : COMM-5-t
+- Placeholder : Please enter a valid email address
+- 동작
+  - 선택시, 입력 필드 활성화
+  - 1자리 이상 입력 시 유효성 검증 필요
+  - 유효성 검증 실패 시 안내 문구 노출
+- 입력 조건
+  - 이메일 표준 포맷 준수 (abc@domain.com 형식)
+- 정책 참고 : POL-ACC-002
+- 케이스 참고 : TI-STN-05-01-P/Case > Case 5
+
+**6-1  비밀번호 자동 전송 안내 문구**
+- Default : 화면 진입 시 인풋 박스 하단에 기본 노출
+- 미노출(숨김)조건
+  - 사용자가 이메일을 입력한 후 유효성 검증에 실패하여
+    - 에러 메시지가 출력되는 시점에는 본 안내 문구를 화면에서
+    - 일시적으로 숨김 처리
+- 내용
+  - SMTP 설정 여부에 따라 다른 문구 노출
+- 정책 참고 : POL-SYS-003
+- 케이스 참고 : TI-STN-05-01-P/Case > Case 5, TI-STN-05-01-P/Case > Case 2
+
+**7  [Cancel] 버튼**
+- 클릭 시 Confirm 노출 : Confirm_007
+- Leave 선택 시 TI-STN-05 페이지 노출
+
+**8  [Create] 버튼**
+- Default : 비활성화
 - 활성화 조건
-  - 내용
-- 동작
-  - 내용
-- 정책 참고 : 
+  - 아이디 유효성 및 중복 체크가 완료된 상태에서 비밀번호가
+    - 1자리 이상 입력된 경우
+- 클릭 시, 계정 생성 완료 Popup 노출 : TI-STN-05-02-P
+- SMTP 설정 및 이메일 입력 여부에 따라 Popup 케이스 분기 노출
+- 정책 참고 : POL-ACC-002
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 결정표 3-4 · 4-6 "케이스 화면 그리기", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다. 케이스 2가 참고한 기준 화면에만 있는 케이스는 그리고 근거를 `기준 화면`으로 적습니다(flow/3-design-case2.md 결정표 3-3).
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
-
-### Case 1. 제목
+### Case 1. [Create] 버튼 활성화 조건
 
 - 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 1-1. 조건
+#### 1-1. 필수 입력 필드 입력 완료 시
 
-- 설명
+- ID 유효성 검증 완료 및 Password 1자 이상 입력 시 (두 조건 필수)
+
+### Case 2. SMTP 설정 여부에 따른 안내 문구
+
+- 디스크립션 번호 :
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 1-1. SMTP 설정 완료 시
+
+- 계정을 생성하면 임시 비밀번호가 자동으로 이메일로 전송된다는 안내 문구 노출
+
+#### 1-2. SMTP 미설정 시
+
+- 이 이메일 주소로 임시 비밀번호를 자동 전송하려면 SMTP 설정이 필요하다는 문구 노출
+
+### Case 3. 아이디 유효성 체크 및 중복 체크
+
+- 디스크립션 번호 :
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 3-1. [Check ID] 버튼 선택 시 : ID 입력 형식이 유효하지 않을 경우
+
+#### 3-2. [Check ID] 버튼 선택 시 : <span style="color:red">이미 등록된 ID인 경우</span>
+
+#### 3-3. ID 검증 완료 시
+
+#### 3-4. 검증이 완료된 ID 재 입력 시
+
+### Case 4. 비밀번호 유효성 체크
+
+- 디스크립션 번호 :
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+### Case 5. 이메일 형식이 올바르지 않은 경우
+
+- 디스크립션 번호 :
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+- 이메일은 필수 입력 필드가 아니기 때문에 이메일 입력 필드 내 1자 이상 작성할 경우 유효성 검증 진행
+
+### Case 6. 아이디 / 비밀번호 Tooltip
+
+- 디스크립션 번호 :
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+### Case 7. Admin으로 로그인했을 경우
+
+- 디스크립션 번호 : 2
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 요청자 (Q21, 로그인한 User Type에 따라 달라지는 곳을 케이스 화면으로 그림)
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 7-1. Admin으로 로그인 시 User Type
+
+- User, Admin 중 단일 선택 (Service 미노출)
 
 ## Alert · Confirm · Toast
 
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 4-3의 5, 케이스 3의 Toast는 flow/3-design-case3.md 결정표 3-4). Toast는 버튼 동작을 `-`로 둡니다. -->
-
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
+| 7 | Confirm | Confirm_007 | [Cancel] 버튼 클릭 시 | Leave 선택 시 → TI-STN-05 페이지 노출 / Close 선택 시 → 해당 Confirm 닫힘 |
 
 ## 화면 예시 글자
 
-<!-- 그릴 때 화면에 넣는 값과 그 출처. 디스크립션 번호는 그 요소의 번호(없으면 `-`). 적는 법은 flow/3-design.md 4-3의 6. -->
-
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| 1 | 타이틀 · 내용 | Create New User / Enter details to create a new user account. | 기존 원본 (`Account Setting_asis` TI-STN-05-01-P `3543:579427`) |
+| 2 | User Type 선택 값 | User (User · Admin · Service 중) | 기존 원본 (`3543:579427` User 선택), 디스크립션 (2) Service로 로그인 시 |
+| 3 | ID | Placeholder `Please enter a valid ID` | 기존 원본 (`3543:579427`) |
+| 4 | Temporary Password | Placeholder `Please enter a valid password` | 기존 원본 (`3543:579427`) |
+| 4-4 | 안내 문구 | Enter a password manually or click the generate button. | 기존 원본 (`3543:579427`) |
+| 5 | Name | Placeholder `Please enter full name` | 기존 원본 (`3543:579427`) |
+| 6 | Email | Placeholder `Please enter a valid email address` | 기존 원본 (`3543:579427`) |
+| 6-1 | 안내 문구 | After creating an account, a temporary password will be automatically sent to email. | 기존 원본 (`3543:579427`) |
+| Case 1-1 | 빈 화면 · 입력 화면 | 빈 화면 [Create] Disabled / ID seegene1234 + This username is available. · Password •••••••• · Name John Doe · Email user1234@seegene.com | 기존 원본 케이스 (`3543:579748` Case 1) |
+| Case 2 1-1 | 안내 문구 | After creating an account, a temporary password will be automatically sent to email. | 기존 원본 케이스 (`3543:579748` Case 2) |
+| Case 2 1-2 | 안내 문구 | SMTP setup required to auto-send temporary passwords to this email. | 기존 원본 케이스 (`3543:579748` Case 2) |
+| Case 3-1 | ID · 안내 문구 | see / Only 4-32 characters with lowercase letters, numbers, and symbols (_, -) are allowed. | 기존 원본 케이스 (`3543:579748` Case 3), 반영 대기 TI-STN-05-01-P-R04 |
+| Case 3-2 | ID · 안내 문구 | seegene_1 / This username is already taken. | 기존 원본 케이스 (`3543:579748` Case 3) |
+| Case 3-3 | ID · 안내 문구 | seegene1234 / This username is available. | 기존 원본 케이스 Case 1-1의 ID (원본 3-3 `see`는 입력 조건 4자 미만, 1단계 뒤 단계용 확인 항목 12) |
+| Case 3-4 | ID | (빈 칸, 커서) | 기존 원본 케이스 (`3543:579748` Case 3) |
+| Case 4 | Temporary Password · 안내 문구 | •••••••• / Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 기존 원본 케이스 (`3543:579748` Case 4) |
+| Case 5 | Email · 안내 문구 | user1234seegene.com / Please enter a valid email address. | 기존 원본 케이스 (`3543:579748` Case 5) |
+| Case 6 | ID Tooltip | ID Rules / 4–32 characters are allowed. / Lowercase letters (a-z), numbers (0-9), and _, - are allowed. / Case-insensitive (Uppercase will be auto-converted). | 기존 원본 케이스 (`3543:579748` Case 6), Common UX 4장 공통 글자 규칙 |
+| Case 6 | Password Tooltip | Password Rules / 8–64 characters are allowed. / Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. / Case-sensitive. | 기존 원본 케이스 (`3543:579748` Case 6), 반영 대기 TI-STN-05-01-P-R06, 언어셋 LID-LOG-015 ~ 018 |
+| Case 7-1 | User Type | User · Admin (User 선택) | 디스크립션 (2) Admin으로 로그인 시 |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 4-3의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     글자는 UX가이드 `Common UX 가이드.md` 4장 앞머리 "공통 글자 규칙"(대소문자 · 마침표)을 적용한 표기로 적습니다. 글자는 문구만 적습니다(언어셋 대상은 글자 그 자체). 한 자리에 따로 쓰는 글자가 함께 있으면(영역 이름과 보조 문구 등, 예: `T-IOS Network (Push Mode Only)`) 한 줄로 적지 않고 글자마다 나눠 한 줄씩 적습니다(`T-IOS Network` · `Push Mode Only`). 언어셋 줄과 맞추기 위해서입니다. 라벨 끝의 `:`와, 라벨 뒤에 붙은 값과 그 앞의 `.`를 빼고(`Event Code:` → `Event Code`, `Updated by. {id}` → `Updated by`), Module · Unit · 장비 이름 뒤 번호 `(n)` · `-n`도 뺍니다(`CFX96 (1)` · `CFX96-1` → `CFX96`). 문장 끝 마침표(`No results found.`)는 글자의 일부라 둡니다. 글 안에 값이 들어가는 글(`{n} items`)은 위처럼 `{n}`으로 둡니다.
-     컴포넌트 글 · 값 · 구분자가 한 줄로 이어진 글(예: `10 items of Items 1,112 | Open 20`)은 어느 문구를 적을지 정하지 않았습니다. 이런 글은 정하지 않고 예외 질문(작업 기록 "요청자 확인"에 답을 비운 줄, `flow/README.md` "단계를 지나는 규칙" 9)으로 묻습니다.
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Create New User | 화면 1 · 케이스 전체 | |
+| Enter details to create a new user account. | 화면 1 · 케이스 전체 | |
+| User Type | 화면 2 · 케이스 전체 | |
+| User | 화면 2 · 케이스 Case 7-1 | |
+| Admin | 화면 2 · 케이스 Case 7-1 | |
+| Service | 화면 2 | |
+| ID | 화면 3 · 케이스 전체 | |
+| Please enter a valid ID | 화면 3 · 디스크립션 3 | |
+| Check ID | 화면 3-2 · 케이스 전체 | |
+| Only 4-32 characters with lowercase letters, numbers, and symbols (_, -) are allowed. | 디스크립션 3-2 · 케이스 Case 3-1 | |
+| This username is already taken. | 디스크립션 3-2 · 케이스 Case 3-2 | |
+| Please check ID availability. | 디스크립션 3-2 | |
+| This username is available. | 디스크립션 3-2 · 케이스 Case 1-1 · 케이스 Case 3-3 | |
+| Temporary Password | 화면 4 · 케이스 전체 | |
+| Please enter a valid password | 화면 4 · 디스크립션 4 | |
+| Generate | 화면 4-2 · 케이스 전체 | |
+| Copy | 화면 4-3 · 케이스 전체 | |
+| Enter a password manually or click the generate button. | 화면 4-4 · 디스크립션 4-4 | |
+| Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 4 | |
+| Name | 화면 5 · 케이스 전체 | |
+| Please enter full name | 화면 5 · 디스크립션 5 | |
+| Email | 화면 6 · 케이스 전체 | |
+| Please enter a valid email address | 화면 6 · 디스크립션 6 | |
+| Please enter a valid email address. | 케이스 Case 5 | |
+| After creating an account, a temporary password will be automatically sent to email. | 화면 6-1 · 케이스 Case 2 1-1 | |
+| SMTP setup required to auto-send temporary passwords to this email. | 케이스 Case 2 1-2 | |
+| Cancel | 화면 7 · 케이스 전체 | |
+| Create | 화면 8 · 케이스 전체 | |
+| ID Rules | 케이스 Case 6 | LID-STN-084 |
+| 4–32 characters are allowed. | 케이스 Case 6 | LID-STN-085 |
+| Lowercase letters (a-z), numbers (0-9), and _, - are allowed. | 케이스 Case 6 | |
+| Case-insensitive (Uppercase will be auto-converted). | 케이스 Case 6 | LID-STN-087 |
+| Password Rules | 케이스 Case 6 | LID-LOG-015 |
+| 8–64 characters are allowed. | 케이스 Case 6 | LID-LOG-016 |
+| Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. | 케이스 Case 6 | LID-LOG-017 |
+| Case-sensitive. | 케이스 Case 6 | LID-LOG-018 |
