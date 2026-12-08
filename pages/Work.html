@@ -224,6 +224,7 @@ table.sh td textarea{width:100%;min-width:140px;min-height:30px;padding:4px 6px;
 .mcontent h4{margin:20px 0 8px;font-size:15px;font-weight:800}
 .mtext{white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.75}
 .mmeta{margin:24px 0 0;font-size:12px;color:var(--ink-3)}
+.mmeta .linkbtn{border:0;background:none;padding:0;margin-left:2px;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 /* 작업대기 · 논의 대상 · 작업 기록 */
 .dstat{display:flex;align-items:center;gap:8px;width:100%}
 .dstat span{flex:none;font-size:13px;font-weight:700;color:var(--ink-2)}
@@ -1984,8 +1985,9 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   var msel = new URLSearchParams(location.search).get('m') || '', medit = null, mbusy = false;
   var mPin = !!msel;   // 사람이 고른 회의록(주소 m= · 링크 · 방금 저장): 기간 거르기 밖이면 다른 회의록으로 바꾸지 않고 기간을 푼다
   var mFrom = '', mTo = '', mQuick = '';   // 회의록 기간 거르기(YYYY-MM-DD), 빠른 선택(week · month · 3m)
+  var mHub = null;   // 팀이 회의록을 보낼 BREX Hub 프로젝트 {base, project} (GET /api/minutes hub)
   var minMe = '', myName = '', nedit = '', ntext = null, ntext0 = '';   // 나(작성자 ID · 이름), 고치는 중인 내 작성분(회의록 ID)과 글
-  function loadMd(){ return api('/api/minutes').then(function(j){ mlist = j.items || []; minMe = j.me || ''; snapSave('min', { items: mlist, me: minMe }); }).catch(function(){ mlist = mlist || []; }); }
+  function loadMd(){ return api('/api/minutes').then(function(j){ mlist = j.items || []; minMe = j.me || ''; mHub = j.hub || null; snapSave('min', { items: mlist, me: minMe }); }).catch(function(){ mlist = mlist || []; }); }
   var myApproves = null;   // 내 승인 권한(/api/me approves). 받기 전(null)에는 버튼을 숨긴다
   api('/api/me').then(function(j){ myName = (j.user && (j.user.name || j.user.id)) || ''; myApproves = [].concat(j.approves || []); if (cur === 'decisions') renderPlan(); }).catch(function(){ myApproves = []; });
   function canApprove(k){ return !!myApproves && myApproves.indexOf(k) >= 0; }
@@ -2066,14 +2068,16 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       var m = L.filter(function(x){ return x.id === msel; })[0];
       right = !m ? '<div class="wempty"><b>회의록이 없습니다</b><p>' + (W ? '[＋ 새 회의록]으로 작성하세요.' : '「일정/작업 · 쓰기」 권한이 있는 사람이 작성할 수 있습니다.') + '</p></div>' :
         '<div class="mview"><div class="mtop"><h3>' + fmtWhen(m.date) + ' ' + esc(m.title) + '</h3>' +
-          (W ? '<button class="btn sm" type="button" data-medit>수정</button><button class="btn sm" type="button" data-mdel>지우기</button>' : '') + '</div>' +
+          '<button class="btn sm" type="button" data-mhub title="' + esc(mHub ? 'Brex HUB 프로젝트 ' + mHub.project + '에 이 회의록을 추가합니다(허브 창에서 확인 뒤 추가)' : 'Brex HUB 프로젝트를 연결하고 이 회의록을 보냅니다') + '">Brex HUB 추가</button>' +
+          (W ?'<button class="btn sm" type="button" data-medit>수정</button><button class="btn sm" type="button" data-mdel>지우기</button>' : '') + '</div>' +
           (m.attendees ? '<p class="matt">참석: ' + esc(String(m.attendees).split(' / ').join(' · ')) + '</p>' : '') +
           // 정리본(본문): 각자 작성한 내용을 [요약 정리]로 Claude가 합쳐 쓴다(직접 [수정]해도 된다)
           '<div class="mcontent"><div class="msec"><h4>정리본</h4>' + sumBar(m, W) + '</div>' +
             (m.summary ? '<p class="msum">요약 정리 · ' + esc(String(m.summary).replace('T', ' ').replace(/:\d\d\+\d\d:\d\d/, '')) + '</p>' : '') +
             (mbody(m.body) || '<p class="muted">아직 정리본이 없습니다. 참석자가 각자 작성한 뒤 [요약 정리]를 누르면 Claude가 합쳐 씁니다.</p>') + '</div>' +
           notesHtml(m, W) + relHtml(m, W) +
-          '<p class="mmeta">' + esc(m.by || '') + ' 등록' + (m.updatedBy && m.updatedAt !== m.createdAt ? ' · ' + esc(m.updatedBy) + ' ' + esc(String(m.updatedAt).slice(0, 16).replace('T', ' ')) + ' 수정' : '') + ' · .history/minutes/' + esc(m.id) + '.md</p></div>';
+          '<p class="mmeta">' + esc(m.by || '') + ' 등록' + (m.updatedBy && m.updatedAt !== m.createdAt ? ' · ' + esc(m.updatedBy) + ' ' + esc(String(m.updatedAt).slice(0, 16).replace('T', ' ')) + ' 수정' : '') + ' · .history/minutes/' + esc(m.id) + '.md' +
+            (mHub ? ' · Brex HUB ' + esc(mHub.project) + (W ? ' <button type="button" class="linkbtn" data-mhubset>바꾸기</button>' : '') : '') + '</p></div>';
     }
     mlKeep(el); el.innerHTML = '<div class="mgrid"><aside class="card mlist" aria-label="회의록 목록">' + left + '</aside><section class="card mright">' + right + '</section></div>';
     linkIds(el.querySelector('.mview'));   // 정리본 · 작성분 안의 PV · PD · CA · 정책 · 화면 ID를 링크로
@@ -2175,6 +2179,67 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     else if (q === 'month') { mFrom = ymd(new Date(t.getFullYear(), t.getMonth(), 1)); mTo = ymd(new Date(t.getFullYear(), t.getMonth() + 1, 0)); }
     else if (q === '3m') { var s = new Date(t); s.setMonth(s.getMonth() - 3); mFrom = ymd(s); mTo = ymd(t); }
     mQuick = q; renderMinutes();
+  });
+  /* [Brex HUB 추가](2026-12-08): 팀이 연결한 BREX Hub 프로젝트로 회의록을 보낸다.
+     - 허브 창을 {base}?p={프로젝트}&pt=meetings&t=projects&wbImport=1 로 연다. 허브 meeting.html의 받기 스크립트가 「brexhub-ready」를 보내면
+       회의명 · 회의일 · 유형 · 본문을 넘기고(wb-meeting), 허브는 확인 창 → createWebMeeting → 편집 화면(received · done · cancel · error로 알려 옴)
+     - 저장은 누른 사람 브라우저의 brex.kr 계정 권한. 허브에 받기 스크립트가 없거나 응답이 없으면 복사해 둔 본문을 붙여 넣는다(누를 때 먼저 복사)
+     - 본문 = 「## 참석자」(회사마다 한 줄) + 정리본. 정리본이 없으면 각자 작성분을 이름별로 붙인다 */
+  function hubText(m){
+    var att = String(m.attendees || '').split(' / ').map(function(s){ return s.trim(); }).filter(Boolean);
+    var body = String(m.body || '').trim();
+    if (!body) body = (m.notes || []).filter(function(n){ return String(n.body || '').trim(); }).map(function(n){ return '## ' + (n.author || n.authorId) + ' 작성\n' + String(n.body).trim(); }).join('\n\n');
+    var out = [];
+    if (!/^#{1,3}\s*참석자/m.test(body)) out.push('## 참석자\n' + (att.length ? att.map(function(a){ return '- ' + a; }).join('\n') : '-'));
+    if (body) out.push(body);
+    return out.join('\n\n') + '\n';
+  }
+  function copyNow(t){   // 누른 순간 바로(새 창이 뜨기 전에) 복사
+    var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(x){} ta.remove();
+    if (!ok && navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).catch(function(){});
+    return ok;
+  }
+  function hubSet(){
+    return WB.prompt('회의록을 보낼 Brex HUB 프로젝트 주소를 붙여 넣어 주세요.\n허브에서 그 프로젝트를 연 주소(예: https://brex.kr/hub?p=PRJ-… 또는 …/exec?p=PRJ-…&pt=meetings)입니다. 팀 전체가 같이 씁니다.' +
+      (mHub ? '\n\n지금: ' + mHub.project + ' (비우고 저장하면 연결을 끊습니다)' : ''), mHub ? mHub.base + '?p=' + mHub.project : '', { ok: '저장' }).then(function(v){
+      if (v == null) return false;
+      return api('/api/minutes', { action: 'hub', url: String(v).trim() }).then(function(j){ mHub = j.hub || null; renderMinutes(); toast(mHub ? 'Brex HUB 프로젝트 ' + mHub.project + '를 연결했습니다.' : 'Brex HUB 연결을 끊었습니다.'); return !!mHub; })
+        .catch(function(err){ WB.alert(err.message); return false; });
+    });
+  }
+  var hubSend = null;   // 보내는 중 {w, meeting, sent, timer}
+  window.addEventListener('message', function(e){
+    var d = e.data || {}, H = hubSend; if (!H || typeof d.type !== 'string' || d.type.indexOf('brexhub-') !== 0) return;
+    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
+    var mine = false; try { mine = e.source === H.w || e.source.top === H.w; } catch(x){}
+    if (!mine) return;
+    if (d.type === 'brexhub-ready') { if (!H.sent) { H.sent = true; e.source.postMessage({ type: 'wb-meeting', meeting: H.meeting }, e.origin); } return; }
+    if (d.type === 'brexhub-received') { clearTimeout(H.timer); toast('허브 창에서 [추가]를 누르면 회의록이 추가됩니다.'); return; }
+    hubSend = null; clearTimeout(H.timer);
+    if (d.type === 'brexhub-done') toast('Brex HUB에 「' + H.meeting.title + '」 회의록을 추가했습니다.');
+    else if (d.type === 'brexhub-cancel') toast('Brex HUB 추가를 취소했습니다.');
+    else if (d.type === 'brexhub-error') WB.alert('Brex HUB에 추가하지 못했습니다.\n' + (d.message || '') + '\n\n본문은 복사해 두었으니 허브 [새 회의록]에 붙여 넣어도 됩니다.');
+  });
+  document.addEventListener('click', function(e){
+    if (e.target.closest('[data-mhubset]')) { hubSet(); return; }
+    var b = e.target.closest('[data-mhub]'); if (!b) return;
+    var m = (mlist || []).filter(function(x){ return x.id === msel; })[0]; if (!m) return;
+    if (!mHub) {
+      if (!canWrite()) { WB.alert('이 팀은 아직 Brex HUB 프로젝트가 연결되지 않았습니다.\n「일정/작업 · 쓰기」 권한이 있는 사람이 [Brex HUB 추가]를 눌러 허브 프로젝트 주소를 넣으면 됩니다.'); return; }
+      hubSet().then(function(ok){ if (ok) toast('Brex HUB 프로젝트를 연결했습니다. [Brex HUB 추가]를 다시 눌러 보내세요.'); });
+      return;
+    }
+    var meeting = { title: m.title || '회의', date: String(m.date || '').slice(0, 10), type: '내부', tags: '', body: hubText(m), wbId: m.id };
+    var copied = copyNow(meeting.body);
+    var url = mHub.base + '?p=' + encodeURIComponent(mHub.project) + '&pt=meetings&t=projects&wbImport=1';
+    var w = window.open(url, 'brexhub');
+    if (!w) { WB.alert('허브 창을 열지 못했습니다(브라우저가 새 창을 막음). 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.' + (copied ? '\n본문은 복사해 두었습니다.' : '')); return; }
+    if (hubSend) clearTimeout(hubSend.timer);
+    hubSend = { w: w, meeting: meeting, sent: false, timer: setTimeout(function(){
+      if (!hubSend || hubSend.w !== w) return; hubSend = null;
+      toast('허브가 응답하지 않습니다(받기 기능이 아직 없거나 로그인 필요). ' + (copied ? '본문을 복사해 두었으니 ' : '') + '허브 [새 회의록]에 회의명 「' + meeting.title + '」, 회의일 ' + meeting.date + '로 만들고 본문에 붙여 넣으세요.');
+    }, 45000) };
+    toast('Brex HUB 창을 열었습니다. 허브에서 확인 창이 뜨면 [추가]를 누르세요.');
   });
   function mPick(id){ msel = id; mPin = true; medit = null; nedit = ''; ntext = null; try { var u = new URL(location.href); u.searchParams.set('m', id); history.replaceState(null, '', u); } catch(x){} renderMinutes(); }
   function nowLocal(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16).replace('T', ' ').replace(/:\d\d$/, ':00'); }

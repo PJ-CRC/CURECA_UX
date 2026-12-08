@@ -145,11 +145,14 @@ module.exports = function register(on, h) {
   /* 이어 받기(2026-11-18): 같은 팀의 다른 PC가 내 요청과 같은 작업 기록(work)을 이어서 처리하면, 내 「보류」 요청에 이어 받음(handoff)을 표시하고
      질문(ask)을 내린다(두 사람이 같은 단계를 따로 하지 않게). 그 작업 기록이 「끝남」이 되면 내 요청도 「완료」로 닫는다. 1분마다(background.js) */
   function handoffTick() {
-    const r = core.readJson(C.reqFile); if (!r) return;
+    const r = core.readJson(C.reqFile) || (core.exists(C.reqFile) ? null : { version: 1, items: [] }); if (!r) return;   // 새로 설치해 목록 파일이 없어도(되살릴 요청이 있으면 만든다)
     const items = core.arr(r.items).filter(Boolean);
     let changed = false;
     // 고유 ID가 없는 예전 요청에 붙인다(2026-11-27, 한 번)
     for (const x of items) if (!x.uid && x.id) { x.uid = core.pcCode() + '-' + x.id; changed = true; }
+    // 목록에서 빠진 이 PC 요청 되살리기(2026-12-08)
+    const back = adoptOrphans(items);
+    if (back.length) { changed = true; for (const it of back) histFromRequest(it); console.log(`  [${core.now()}] 목록에서 빠진 요청 ${back.length}건을 변경 이력에서 되살렸습니다: ${back.map((x) => x.id).join(', ')}`); }
     const save = () => { if (changed) { r.items = items; r.version = (parseInt(r.version, 10) || 0) + 1; core.writeJson(C.reqFile, r); } };
     // 0) 다른 PC에서 보낸 답(2026-12-03, 「답할 것」 · 변경 이력): .history/answers/{이 PC slug}_{요청 ID}_{시각}.json을 「답하기」와 같게 반영하고 answers/done/으로 옮긴다
     const ad = path.join(C.histDir, 'answers');
@@ -221,7 +224,52 @@ module.exports = function register(on, h) {
   function seqNext(items, k) {
     let n = 1; for (const i of items) { const v = parseInt(nn(i && i.id).replace(/\D/g, ''), 10) || 0; if (v >= n) n = v + 1; }
     const d = core.readJson(resetDoneFile) || {}; const fl = parseInt(d[k], 10) || 0;
+    // 요청은 공유 변경 이력({이 PC slug}_R번호.json, 초기화 뒤의 것)에 남은 번호도 넘긴다(2026-12-08 BREX_GRAM_2 R003 개발 요청):
+    //  새로 설치해 요청 목록이 비면 R001부터 다시 세어 예전 이력 파일을 덮어썼다
+    if (k === 'R') n = Math.max(n, ownHistMax() + 1);
     return Math.max(n, fl + 1);
+  }
+  function ownHist() {   // 이 PC 요청의 변경 이력(초기화 뒤의 것) [{num, name, e}]
+    const re = new RegExp('^' + C.pcSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '_R(\\d+)\\.json$'), out = [];
+    let names = []; try { names = fs.readdirSync(C.histEntries).filter((x) => re.test(x)); } catch (e) {}
+    for (const x of names) { const e = core.readJson(path.join(C.histEntries, x)); if (e && e.kind === 'request' && !core.preReset(e)) out.push({ num: parseInt(re.exec(x)[1], 10) || 0, name: x.replace(/\.json$/, ''), e }); }
+    return out;
+  }
+  function ownHistMax() { let m = 0; for (const x of ownHist()) if (x.num > m) m = x.num; return m; }
+  /* 목록에서 빠진 이 PC 요청 되살리기(2026-12-08): 새로 설치하면 요청 목록이 비어, 변경 이력에 「대기 · 보류 · 진행 중」으로 남은 이 PC 요청에
+     답하기 · 다시 진행 · 종료 처리 · 「답할 것」이 모두 막혔다. 변경 이력 내용으로 같은 번호 · 고유 ID의 요청을 목록에 다시 넣는다(첨부 사본도).
+     오래된 일을 Claude가 저절로 시작하지 않게 「보류」로 넣고 note에 적는다. 다른 PC가 이어 받은 요청(takeover)은 건너뛴다. handoffTick(1분마다)에서 */
+  function adoptOrphans(items) {
+    const have = new Set(items.map((x) => nn(x.id))), add = [];
+    const own = ownHist().filter((x) => ['대기', '보류', '진행 중'].includes(nn(x.e.status)) && !have.has(nn(x.e.reqId || ('R' + String(x.num).padStart(3, '0')))));
+    if (!own.length) return add;
+    const taken = new Set();
+    try { for (const n of fs.readdirSync(C.histEntries)) { if (!n.endsWith('.json') || n.startsWith(C.pcSlug + '_')) continue; const o = core.readJson(path.join(C.histEntries, n)); if (o && o.takeover && o.takeover.entry && nn(o.status) !== '완료') taken.add(nn(o.takeover.entry)); } } catch (e) {}
+    for (const { name, e } of own) {
+      if (taken.has(name) || (e.handoff && e.handoff.take)) continue;
+      const id = nn(e.reqId) || name.split('_').pop();
+      if (!/^R\d+$/.test(id) || have.has(id)) continue;
+      const imgs = []; let k = 0;
+      for (const a of core.arr(e.images).filter(Boolean)) {
+        const src = path.join(C.histDir, nn(a)); if (!/^attach\/[^\\/]+\.jpg$/.test(nn(a)) || !core.exists(src)) continue;
+        k++; const f = `${id}_${k}.jpg`; fs.mkdirSync(attachDir, { recursive: true }); fs.copyFileSync(src, path.join(attachDir, f));
+        imgs.push({ file: 'workbench/req_images/' + f, small: 'workbench/req_images/' + f, name: '첨부 ' + k, size: fs.statSync(path.join(attachDir, f)).size });
+      }
+      const was = nn(e.status), msg = `새로 설치해 요청 목록에서 빠졌던 요청을 변경 이력에서 되살렸습니다(${core.now().slice(0, 16).replace('T', ' ')}, 그때 「${was}」).` + (was === '보류' ? '' : ' 이어 하려면 「다시 진행」을 누르세요.');
+      const it = { id, uid: nn(e.uid) || core.reqUid(C.pcSlug, id), team: core.itemTeam(e), nodeId: nn(e.nodeId), frame: nn(e.frame), page: nn(e.page), pageId: nn(e.pageId), fileKey: nn(e.fileKey), fileName: nn(e.fileName),
+        editable: true, type: nn(e.type), priority: '', layout: nn(e.layout), text: nn(e.text), status: '보류', note: msg + (nn(e.note) ? '\n\n' + nn(e.note) : ''),
+        author: nn(e.by), updatedBy: nn(e.doneBy) || nn(e.by), createdAt: nn(e.createdAt) || nn(e.at), updatedAt: core.now(), restored: { at: core.now(), was } };
+      for (const f of ['frames', 'marks', 'replies', 'raws']) if (core.arr(e[f]).length) it[f] = core.arr(e[f]).filter(Boolean);
+      if (e.ask) it.ask = e.ask;
+      if (e.prevNote) it.prevNote = e.prevNote;
+      if (e.work) it.work = nn(e.work);
+      if (['1', '2', '3'].includes(nn(e.case))) it.case = nn(e.case);
+      if (e.takeover) it.takeover = e.takeover;
+      if (e.handoff) it.handoff = e.handoff;
+      if (imgs.length) it.images = imgs;
+      items.push(it); have.add(id); add.push(it);
+    }
+    return add;
   }
   const maxNum = (items) => { let m = 0; for (const i of items) { const v = parseInt(nn(i && i.id).replace(/\D/g, ''), 10) || 0; if (v > m) m = v; } return m; };
   function resetLocal(force) {
@@ -1267,6 +1315,19 @@ module.exports = function register(on, h) {
   // ── POST /api/minutes {action: save | note | delete} — 회의록(.md, 깃 공유) ──
   on('POST', '/api/minutes', async ({ body, browser, qTeam, T: T0 }) => {
     const b = await body(); let T = T0; let id = nn(b.id);
+    /* 팀의 BREX Hub 프로젝트(2026-12-08): 허브 프로젝트 주소(brex.kr/hub?p=… 또는 …/exec?p=…)를 받아 {base, project}로 둔다. 빈 주소 = 연결 끊기 */
+    if (b.action === 'hub') {
+      const hf = path.join(T.hist, 'config', 'hub.json'), raw = nn(b.url).trim();
+      if (!raw) { fs.rmSync(hf, { force: true }); core.syncWant(); return { ok: true, hub: null }; }
+      let u; try { u = new URL(raw); } catch (e) { throw new Error('허브 프로젝트 주소를 붙여 넣어 주세요(예: https://brex.kr/hub?p=PRJ-…).'); }
+      const okBase = (u.protocol === 'https:' && u.hostname === 'brex.kr' && /^\/hub\/?$/.test(u.pathname)) ||
+        (u.protocol === 'https:' && u.hostname === 'script.google.com' && /^\/(a\/macros\/[A-Za-z0-9.-]+\/s|macros\/s)\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname));
+      if (!okBase) throw new Error('BREX Hub 주소가 아닙니다. 허브에서 프로젝트를 열고 그 주소를 붙여 넣어 주세요.');
+      const pj = String(u.searchParams.get('p') || '');
+      if (!/^(PRJ|SPC)-[A-Za-z0-9_-]{4,40}$/.test(pj)) throw new Error('주소에 허브 프로젝트(p=PRJ-…)가 없습니다. 허브에서 보낼 프로젝트를 연 뒤 그 주소를 붙여 넣어 주세요.');
+      const hub = { base: u.origin + u.pathname, project: pj, by: meName(), at: core.now() };
+      core.writeJson(hf, hub); core.syncWant(); return { ok: true, hub };
+    }
     if (id && !/^m[0-9a-z-]{6,40}$/.test(id)) throw new Error('잘못된 회의록 ID입니다.');
     if (!browser && !qTeam && id && !core.exists(path.join(T.minDir, id + '.md'))) { const hitT = core.teamIds().find((t) => core.exists(path.join(core.teamCtx(t).minDir, id + '.md'))); if (hitT) T = core.teamCtx(hitT); }
     const mf = path.join(T.minDir, id + '.md');
