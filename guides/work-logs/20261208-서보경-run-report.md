@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Information · Run Report (INF-03)
 cids: [TI-INF-03-01, TI-INF-03-02]
-policies: [POL-SMP-008, POL-LOD-003, POL-SMP-004, POL-EQP-005, POL-COM-006, POL-EVT-001]
+policies: [POL-SMP-008, POL-LOD-003, POL-SMP-004, POL-COM-006, POL-EVT-001]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5354-12616 (작업방 UX-AI-TEST · Run Report_tobe(작업중) 페이지)
 test: false
@@ -24,12 +24,12 @@ started: 2026-12-08
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-08 | 요청자 확인 (2026-12-08) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | |
+| 2. 근거 · 분석 | 2026-12-08 | 요청자 확인 (2026-12-08) | 논의 대상 DS-0047 · DS-0049 결정, DS-0048 종료 (하지 않음) |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 절차 6 근거 확인 질문(Q20 ~ Q23) 보냄, 답 기다림. 답 받으면 "요청자 확인" 답 기입 → 논의 대상 DS-0047 ~ 0049 결정 / 논의 중(논의 중이면 "질문 대기" 줄) → 2단계 마침 점검 → 3단계 (다시 읽을 곳: `flow/2-evidence.md` 절차 6번 "답을 받은 뒤" · "마침 점검" / 작업 기록 "요청자 확인" · "이 작업의 논의 대상" · "질문 대기")
+이어서 작업할 곳: 3단계 · 시작 (2단계 마침 점검 통과, Q20 ~ Q23 답 기입, DS-0047 · 0049 결정 · DS-0048 종료)
 
 ## 요청
 
@@ -108,7 +108,7 @@ started: 2026-12-08
 | 2 상태값 · 용어 기준 자료 | Run Report (TI-INF-03-01) | TI-INF-03-01-R05 | 1-1 "구동 ID(Run By)" | #1-1 「리포트 ID, 배치 ID, 실행한 User ID(Run By)를 입력하여 데이터 조회」 | 반영 (2026-12-08 요청자 답 Q6) |
 | 2 상태값 · 용어 기준 자료 | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R06 | "Not tested" (화면, 2-1) | 화면 · 디스크립션 「Not Tested」 | 반영 (2026-12-08 요청자 답 Q14) |
 | 2 상태값 · 용어 기준 자료 | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R09 | 3-1 "Error 상태 이벤트", "Warning 상태 이벤트" | 「Error : Error 등급 이벤트 발생 건수」 · 「Warning : Warning 등급 이벤트 발생 건수」 | 반영 (2026-12-08 요청자 답 Q15) |
-| 3 정책 | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R12 | 4-3 Run-time Current Run "h · m", Cumulative "h" 표기. Instruments Run-time은 h만 | Run-time 표기를 POL-EQP-005와 맞춤 | 제외 (2026-12-08, 바꾸지 않음 — 요청자 답 Q18) |
+| 3 정책 | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R12 | 4-3 Run-time Current Run "h · m", Cumulative "h" 표기. Instruments Run-time은 h만 | Run-time 표기를 POL-EQP-005와 맞춤 | ~~제외 (2026-12-08, 바꾸지 않음 — 요청자 답 Q18)~~ 반영 바뀜 (12-08, 서보경, 요청자 답 Q21 「정책대로 Current Run도 h만, 분은 버림」) |
 | 3 정책 · 논의 결정 | Run Report (TI-INF-03-01) | TI-INF-03-01-R09 | [Export] 저장 방식: OS 파일 탐색기에서 저장 경로와 파일 이름을 정함 (POL-COM-006 규칙 3 이전 문장, 디스크립션에 적힌 경우) | #2-3 [Download] 「웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)」 | 반영 (2026-12-08 요청자 답 Q10) |
 | 4 점검 발견 (디스크립션) | Run Report (TI-INF-03-01) | TI-INF-03-01-R08 | 레포트 / 리포트 섞어 씀 | 「리포트」로 통일 (#0 「Batch단위로 생성되는 리포트 확인 화면」) | 반영 (2026-12-08 요청자 답 Q9) |
 | 4 점검 발견 (디스크립션) | Run Report Detail (TI-INF-03-02) | TI-INF-03-02-R03 | 2-3 제목이 2-2와 같은 "Tests by Product Group" | 「2-3. Tests by Process」 | 반영 (2026-12-08 요청자 답 Q11) |
@@ -131,7 +131,7 @@ started: 2026-12-08
 | 1 | 정책 | POL-SMP-004 | ① 정책 cids에 TI-INF-03-01 · 02 | O | Run Report (TI-INF-03-01) #0 · #1-2 · #2-1, Run Report Detail (TI-INF-03-02) #0 · #1-2 · #2-1 | 정의: 검사 배치 완료 상태 Completed, Failed, Not Tested, Partially Completed, Stopped. 규칙 5: "Run Report는 Batch가 끝난 뒤 Batch 단위로 생기며, Run By는 [Run Start]를 실행한 계정의 ID, Batch ID는 Test Status의 Batch 카드 ID와 같음." 규칙 6: "Run Report는 T-IOS에서만 보이며, User Type과 관계없이 모든 계정이 볼 수 있음." 규칙 3: STAT Storage로 넣으면 별도 Batch (Trolley 장착과 동시에 STAT에 넣고 Run하면 Batch 하나) |
 | 1 | 정책 | POL-SMP-002 | ① 정책 cids에 TI-INF-03-02 | O | TI-INF-03-02 #2-1 Start · End Date/Time, TI-INF-03-01 · 02 일시 표기 | 정의 Batch: Start = "Run 또는 Quick Start에서 [Run Start]를 요청한 시점", End = "Batch의 마지막 Sample 결과를 L-IOS가 D.A PC에서 받은 시점". 규칙 4: 일시는 YYYY-MM-DD hh:mm:ss |
 | 1 | 정책 | POL-COM-006 | ① 정책 cids에 TI-INF-03-01 | O | TI-INF-03-01 #2-3 [Download] | 규칙 2: "Run Report의 [Download]: 리포트 문서 파일로 받음" (.csv 규칙에서 뺌). 규칙 3: T-IOS는 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음), 저장 위치는 브라우저 설정 (DS-0019) |
-| 1 | 정책 | POL-EQP-005 | ③ 반영 대기 TI-INF-03-02-R12 근거 | O | TI-INF-03-02 #4 · #4-3 Run-time | 정의: 집계 대상은 Module 전체, Device Unit 중 Sample Processing, Sample Aliquoting, M9600, STARlet, Sealer, CFX96. 규칙 4: "Run-time은 시간(h) 단위로 표시하고 분은 버림" (Current Run h · m은 DS-0048) |
+| 1 | 정책 | POL-EQP-005 | ③ 반영 대기 TI-INF-03-02-R12 근거 | O | TI-INF-03-02 #4 · #4-3 Run-time | 정의: 집계 대상은 Module 전체, Device Unit 중 Sample Processing, Sample Aliquoting, M9600, STARlet, Sealer, CFX96. 규칙 4: "Run-time은 시간(h) 단위로 표시하고 분은 버림" ~~(Current Run h · m은 DS-0048)~~ Current Run도 h만, 분은 버림 바뀜 (12-08, 서보경, 요청자 답 Q21 · DS-0048 종료) |
 | 1 | 정책 | POL-SMP-008 | ③ 반영 대기 TI-INF-03-02-R11 (PD-0003) | O | TI-INF-03-02 #2-1 Samples STAT | 정의 "STAT Sample: STAT Storage로 넣는 응급 Sample"은 요청자 답 Q17과 다름 → DS-0047. 규칙 3: Total Sample과 함께 STAT Sample 수를 따로 보여 줌 |
 | 1 | 정책 | POL-LOD-003 | ④ POL-SMP-008이 가리킴 | - | | (STAT Storage 적재 규칙. 이 화면은 정의만 걸림 → DS-0047) |
 | 1 | 정책 | POL-EVT-001 | ⑤ 화면의 Event Level · Type (glossary status-values) | O | TI-INF-03-02 #3-1 · #3-2 · #3-3 · #4-3 Instrument Events | 정의: Level Warning / Error, Type Instrument / Inventory / Sample / System. 항목 Event Code, Description, Module · Unit · Process. 규칙 4: Module 단위 Event면 Unit '-', Instrument와 관계없으면 Module · Unit · Process '-' |
@@ -173,7 +173,7 @@ started: 2026-12-08
 | 1 · TI-INF-03-02 #2-1 End Date/Time | 기존 화면이 정책과 다름 | POL-SMP-002 정의 Batch End | C2 |
 | 1 · TI-INF-03-01 #2-3 [Download] | 정책에 있음 | POL-COM-006 규칙 2 · 3 (반영 대기 R09와 같음) | 정책 ID 이음 |
 | 1 · TI-INF-03-02 #2-1 Samples Total · STAT | 정책을 바꿔야 함 | 요청자 답 Q17 ≠ POL-SMP-008 · POL-LOD-003 정의 | 정책 수정 범위 1 (DS-0047) |
-| 1 · TI-INF-03-02 #4-3 Run-time Current Run | 정책을 바꿔야 함 | 요청자 답 Q18 (h · m 그대로) ≠ POL-EQP-005 규칙 4 | 정책 수정 범위 2 (DS-0048) |
+| 1 · TI-INF-03-02 #4-3 Run-time Current Run | ~~정책을 바꿔야 함~~ 기존 화면이 정책과 다름 바뀜 (12-08, 서보경, 요청자 답 Q21) | 기존 h · m ≠ POL-EQP-005 규칙 4 (h만, 분은 버림) | ~~정책 수정 범위 2 (DS-0048)~~ 변경 확인 C8 바뀜 (12-08, 서보경, Q21) |
 | 1 · 정책서 메뉴 이름 · cids | 정책을 바꿔야 함 | 요청자 답 Q1 (Run Report), POL-COM-006 규칙 2 · POL-SMP-004 규칙 4 · 권한 표 "Report", POL-EVT-001 cids | 정책 수정 범위 3 (DS-0049) |
 | 1 · TI-INF-03-02 #3-3 화면 예시 Module · Unit | 기존 화면이 정책과 다름 | module-units.csv (Universal PCR에 Outbound Trolley 없음, 이름 오타 · 띄어쓰기) | C3 · C5 |
 | 1 · TI-INF-03-02 #4-3 화면 예시 Unit | 기존 화면이 정책과 다름 | module-units.csv FlexibleExtraction · Starlet | C4 |
@@ -188,7 +188,7 @@ started: 2026-12-08
 | # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 바꿈 | POL-SMP-008 정의 · 규칙 1 ~ 5 · cids, POL-LOD-003 정의 | STAT Sample: STAT Storage로 넣는 응급 Sample | STAT Sample: LIS에서 오더를 받을 때 STAT 값이 체크되어 온 Sample. STAT Storage: 응급으로 검사할 Sample을 넣는 Storage(일반 Sample도 넣을 수 있음). 먼저 처리 · 별도 Batch · 96-DWP 나눔은 STAT Storage에 넣은 Sample 기준. cids에 TI-INF-03-02 | DS-0047 |
-| 2 | 바꿈 | POL-EQP-005 규칙 4 · cids | Run-time은 시간(h) 단위, 분은 버림 | 단, Run Report Detail의 Current Run은 h · m, 초는 버림. cids에 TI-INF-03-02 | DS-0048 |
+| 2 | 바꿈 | POL-EQP-005 규칙 4 · cids | Run-time은 시간(h) 단위, 분은 버림 | ~~단, Run Report Detail의 Current Run은 h · m, 초는 버림. cids에 TI-INF-03-02~~ 바꾸지 않음 바뀜 (12-08, 서보경, 요청자 답 Q21 — 정책대로) | DS-0048 (종료) |
 | 3 | 바꿈 | POL-COM-006 규칙 2, POL-SMP-004 규칙 4, `policy/permission-matrix.csv` 24행, POL-EVT-001 cids | Run Report(Information > Report), 권한 표 "Report" | Run Report(Information > Run Report), 권한 표 "Run Report", POL-EVT-001 cids에 TI-INF-03-02 | DS-0049 |
 
 **용어 목록**
@@ -227,6 +227,7 @@ started: 2026-12-08
 | C5 | Event History 화면 예시 Universal PCR(1)의 Unit "Outbound Trolley" | Universal PCR의 Unit으로 바꿈 (Universal PCR에는 Trolley가 없음) | Outbound Trolley → CFX96 (1) | TI-INF-03-02 #3-3 | `glossary/module-units.csv` UniversalPcr (CFX96 (#) · Waste Bin · Door) | 단독 | | |
 | C6 | 검색 결과가 없을 때 정의 없음 | 목록 머리 줄은 두고 목록 영역에 안내 문구 (COMM-5-g No Data) | (안내 문구는 3단계에서 정함) | TI-INF-03-01 #2 | COMM-5-g No Data | 단독 | | |
 | C7 | 머리 "REPORT ID" | 목록 컬럼과 같게 "Report ID" | REPORT ID → Report ID | TI-INF-03-02 #1-1 | TI-INF-03-01 #2-1 컬럼 Report ID, COMM-4-a(1/4) 대소문자 | 단독 | | |
+| C8 | Module / Unit Run-time Current Run 「시간·분 단위 정수, h · m 표기 (예: 29 h 15 m, 0 h 45 m), 초 단위는 버림」 | Current Run도 시간(h) 단위 정수, 분은 버림 (Cumulative와 같은 모양) | 29 h 15 m → 29 h, 0 h 45 m → 0 h | TI-INF-03-02 #4-3 | POL-EQP-005 규칙 4, 요청자 답 Q21 (DS-0048 종료) | 단독 | | |
 
 ## 검토 질의
 
@@ -255,18 +256,18 @@ started: 2026-12-08
 | Q17 | 2026-12-08 | 1단계 · 절차 5 (질문 6) | Samples Total · STAT 세는 법 | TI-INF-03-02 #2-1 (TI-INF-03-02-R11, PD-0003) | | 직접 적음 — 안이 잘못됨. Trolley로 넣으면 그 Trolley의 Sample만 Batch에 들어가고 STAT은 그중 STAT 값인 Sample 수. STAT Storage로 넣으면 따로 Batch가 생김. STAT Sample은 LIS에서 STAT 값으로 받은 Sample이고, STAT Storage(응급 검사용 Storage 이름)에는 일반 Sample · STAT Sample 모두 넣을 수 있음 (정책서 참고) (2026-12-08) |
 | Q18 | 2026-12-08 | 1단계 · 절차 5 (질문 6) | Module / Unit Run-time 표기 | TI-INF-03-02 #4-3 (TI-INF-03-02-R12) | | 바꾸지 않음 (2026-12-08) |
 | Q19 | 2026-12-08 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 (2026-12-08) |
-| Q20 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | STAT Sample 정의 바꿈 (DS-0047) | TI-INF-03-02 #2-1, POL-SMP-008 · POL-LOD-003 | | |
-| Q21 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | Current Run Run-time h · m 예외 (DS-0048) | TI-INF-03-02 #4-3, POL-EQP-005 규칙 4 | | |
-| Q22 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | 정책서 메뉴 이름 · cids 맞춤 (DS-0049) | POL-COM-006 규칙 2 · POL-SMP-004 규칙 4 · 권한 표 · POL-EVT-001 | | |
-| Q23 | 2026-12-08 | 2단계 · 절차 6 (마지막) | 3단계로 넘어갈지 | 요건 1 | | |
+| Q20 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | STAT Sample 정의 바꿈 (DS-0047) | TI-INF-03-02 #2-1, POL-SMP-008 · POL-LOD-003 | | 이대로 결정 (2026-12-08) |
+| Q21 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | Current Run Run-time h · m 예외 (DS-0048) | TI-INF-03-02 #4-3, POL-EQP-005 규칙 4 | | 직접 적음 — 예외 두지 않음. 정책대로 Run-time은 h만, 분은 버림 (2026-12-08) |
+| Q22 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | 정책서 메뉴 이름 · cids 맞춤 (DS-0049) | POL-COM-006 규칙 2 · POL-SMP-004 규칙 4 · 권한 표 · POL-EVT-001 | | 이대로 결정 (2026-12-08) |
+| Q23 | 2026-12-08 | 2단계 · 절차 6 (마지막) | 3단계로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-08) |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0047 | 논의 중 | STAT Sample = LIS에서 STAT 값으로 받은 Sample, STAT Storage에는 일반 Sample도 넣음 (POL-SMP-008 · POL-LOD-003) | |
-| DS-0048 | 논의 중 | Run Report Detail Current Run Run-time h · m (POL-EQP-005 규칙 4 예외) | |
-| DS-0049 | 논의 중 | 정책서 Run Report 메뉴 이름 · 권한 표 · POL-EVT-001 cids 맞춤 | |
+| DS-0047 | 결정 | STAT Sample = LIS에서 STAT 값으로 받은 Sample, STAT Storage에는 일반 Sample도 넣음 (POL-SMP-008 · POL-LOD-003) | |
+| DS-0048 | 종료 | Run Report Detail Current Run Run-time h · m (POL-EQP-005 규칙 4 예외) — 하지 않음, 정책대로 h만 | 반영할 것 없음 (정책서 그대로) |
+| DS-0049 | 결정 | 정책서 Run Report 메뉴 이름 · 권한 표 · POL-EVT-001 cids 맞춤 | |
 
 ## 이 작업이 남긴 것
 
