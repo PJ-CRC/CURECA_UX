@@ -25,11 +25,11 @@ started: 2026-12-08
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-08 | 요청자 확인 (2026-12-08) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-08 | 물을 것 없음 | |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-08 | 기계 검사 통과 (2026-12-08) | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 설계 시작 (케이스 1)
+이어서 작업할 곳: 4단계 · 절차 1번 (3단계 기계 검사 통과, 사용자 확인 목록 미해결 0)
 
 ## 요청
 - Workbench 요청 R025 (2026-12-08, 최고관리자): 화면설계서 작업대기 · Instruments · LI-INS-01-T 외 1화면의 반영 대기 2항목(LI-INS-01-T-R06 · TI-INS-01-T-R07)을 반영하는 화면설계 작업
@@ -123,6 +123,23 @@ started: 2026-12-08
 
 ## 설계
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Overview Tab (TI-INS-01-T / LI-INS-01-T) | 1 | 1 | [TI-INS-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-6) · [LI-INS-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-13) | [TI-INS-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-4119) · [LI-INS-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-5604) | 그림 (2026-12-08). 케이스 프레임 [LI-INS-01-T/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-16276)(#4-1과 상관없어 고치지 않음, 프레임 높이가 늘어 100px 아래로 옮김). 복제본 [TI-INS-01-T-복제본](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5454-4995) · [LI-INS-01-T-복제본](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5454-5473) (4단계 끝나면 지움) |
+
+### 컴포넌트 없이 그린 요소
+없음 (디스크립션 글만 고침)
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+
+### 찾은 것
+- 직전 버전(2.1.18)의 화면 MD 빨간 표시(TI 8곳 · LI 11곳)를 검정으로 되돌림. Figma 패널에는 빨간 글이 남아 있지 않아 되돌릴 것 없음
+- 두 기획 프레임의 Common UX `Tag Status` 인스턴스 숫자 글 16개씩이 Pretendard SemiBold였어 Inter Semi Bold로 바꿈(케이스 1 결정표 3-5 글꼴)
+- LI-INS-01-T 패널이 #4-1 글이 길어져 프레임 높이(1380)를 넘어, 프레임 아래 자식 세로 고정을 위로 둔 뒤 프레임 높이를 1404로 늘림
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
@@ -132,6 +149,7 @@ started: 2026-12-08
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | #4-1 표시 기준 : Open 상태 Event 중 최신 1건 노출 | 표시 기준을 Error Level 최신 1건 우선(없으면 Warning 최신 1건), 아이콘도 그 Event의 Level로 | | TI-INS-01-T #4-1 · LI-INS-01-T #4-1 | 반영 대기 TI-INS-01-T-R07 · LI-INS-01-T-R06 (DS-0032, POL-EVT-001) | 같음 | O | 맞음 (기계 검사, 2026-12-08) |
 
 ## 검토 질의
 
