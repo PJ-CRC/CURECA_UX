@@ -190,6 +190,12 @@ started: 2026-12-08
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | Sample Type 디폴트 Swab, L 상세 「Type *」 필수 표시 | Sample Type 선택 입력: 목록 맨 앞 None, Default None, 필수 표시 없음 | `Swab → None` (T 등록 화면 Default) · `Type * → Type` (L 상세) | TI-SVS-01-P Modify #4 · LI-SVS-01-P | POL-TST-009 규칙 4 | O | O | |
+| C2 | Sample Type 목록 Raw_stool · eNAT_stool · Fecal_swab (코드) | UI 표기 Raw stool · eNAT stool · Fecal swab | | TI-SVS-01-P Modify #4 | `glossary/sample-types.csv` | X | - | |
+| C3 | 노출 개수 드롭다운 `100` | 노출 개수 Dropdown Default 10 items (10 · 30 · 50 · 100 items), T-IOS만 | `100 → 10 items` | TI-SVS-01 #2 | COMM-5-g Type 1 | X | O | |
+| C4 | Pagination 「공통 UX > COMM-5-i 정의 참고」 (COMM-5-i는 Info Box) | 「COMM-5-l」 참고 | | TI-SVS-01 #5 · LI-SVS-01 #4 | COMM-5-l | O | - | |
+| C5 | [Delete] → Confirm_009 (로컬 드라이브 경고) | [Delete] → Confirm_036 (Would you like to delete? / Deleted items cannot be restored.) | | TI-SVS-01-P 보기 #4 | TI-SVS-01-P-R01 (요청자 답 Q3) | X | O | |
+| C6 | 화면 이름 Sample tube Setting, 상세 Popup 이름 Sample tube details | 화면 이름 Tube Setting (경로 Setting > Tube Setting), 상세 Popup 이름 Tube Setting Details | `Sample tube details → Tube Setting Details` | 네 화면 패널 화면 이름, TI-SVS-01-P 보기 #3 · LI-SVS-01-P #2 팝업 제목 | TI-SVS-01-R01 (요청자 답 Q2 · Q1), IA | O | O | |
 
 ## 검토 질의
 
