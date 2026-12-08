@@ -27,8 +27,8 @@
     "../examples/case-samples.md",
     "../examples/description-samples.md",
     "../examples/requirements-samples.md",
-    "../templates/meeting.md",
     "../templates/policy.md",
+    "../templates/meeting.md",
     "../templates/screen.md",
     "../templates/screen-asis.md",
     "../templates/ui-handover.md"
@@ -47,6 +47,6 @@
   ],
   "summary": "CURECA_AI 저장소(2026-11-25, 23a001c)의 진입점(work-rules.md = 저장소 CLAUDE.md) · 헌법 · 기준 출처 · 화면설계 흐름(1 ~ 5단계) · 쓰는 법 · 작성예시 · 틀을 원본 파일 그대로 보입니다.",
   "title": "CURECA 작업규칙",
-  "updatedAt": "2026-12-08T09:42:52+09:00",
+  "updatedAt": "2026-12-08T09:43:17+09:00",
   "note": "2026-11-20 CURECA_AI_20261120_8bceea1로 맞춤"
 }
