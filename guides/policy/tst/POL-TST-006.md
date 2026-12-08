@@ -4,7 +4,7 @@ title: Protocol Setting
 summary: Pre-Treatment·Extraction Protocol은 T-IOS에서 복사·수정·삭제하고 L-IOS는 조회만 하며, Seegene 기본 Protocol(SG protocol)은 바꾸거나 지울 수 없고 장비 통합 상태가 Not Initialized 또는 Ready일 때만 바꿀 수 있음
 domain: TST
 menus: [Setting]
-cids: [TI-STN-03-01, TI-STN-03-01-01, TI-STN-03-01-02, TI-STN-03-01-02-01-V, TI-STN-03-01-02-01-M, TI-STN-03-02, TI-STN-03-02-01, TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-01, LI-STN-03-01-02, LI-STN-03-01-02-01, LI-STN-03-02, LI-STN-03-02-02]
+cids: [TI-STN-03-01, TI-STN-03-01-01, TI-STN-03-01-02, TI-STN-03-01-02-01-V, TI-STN-03-01-02-01-M, TI-STN-03-02, TI-STN-03-02-01, TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-01, LI-STN-03-01-02, LI-STN-03-01-02-01, LI-STN-03-02, LI-STN-03-02-02, TI-SPT-01-02, TI-SPT-01-03, LI-SPT-01-02, LI-SPT-01-03]
 status: 확정
 version:
 date: 2026-11-02
@@ -53,3 +53,4 @@ replaced_by:
 | | 2026-11-02 | 최초 작성 (이전 ID: 팀원 POL-TST-05) | |
 | | 2026-11-02 | 바꿀 수 있는 장비 통합 상태를 Not Initialized·Ready로 명확히 함 (규칙 3) | |
 | | 2026-12-03 | Pre-Treatment Protocol 최대 개수 없음 (규칙 7), 사용 중인 Protocol 삭제 불가 (규칙 9 추가), Sample Type별 Process 최소 1개 · 최대 개수 없음 (규칙 10 추가). 고객 결정 (하승현 전달, R022), 작업 기록 20261201-하승현-protocol-setting | DS-0027, DS-0029, DS-0028 |
+| | 2026-12-08 | 걸린 화면(cids)에 TI-SPT-01-02 · TI-SPT-01-03 · LI-SPT-01-02 · LI-SPT-01-03를 더함 (Samples Details · Protocol Info 화면이 이 정책을 보여 줌). 규칙 문장은 그대로. 작업 기록 20261207-정다예-samples 5단계 | DS-0045 (정다예) |

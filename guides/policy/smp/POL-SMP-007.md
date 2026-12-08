@@ -4,7 +4,7 @@ title: Run 준비와 시작 조건
 summary: Run 준비는 Sample, (Test Protocol), Consumable, Reagent, Waste Bin/Bottle 확인 순서로 하며, 도킹된 Sample 없음·Sample 정보 로드 실패·Consumable Trolley 미감지·Tray 없음·네트워크 오프라인·Module Door 열림이 있으면 Run을 시작할 수 없음. Run 준비에 들어가면 재고·Waste 상태, 만료 Reagent와 관계없이 Run Start를 할 수 있음
 domain: SMP
 menus: [Run, Quick Start]
-cids: [LI-RUN-P, LI-RUN-01, LI-RUN-02, LI-RUN-02-01, LI-RUN-03, LI-RUN-04, LI-QUK]
+cids: [LI-RUN-P, LI-RUN-01, LI-RUN-02, LI-RUN-02-01, LI-RUN-03, LI-RUN-04, LI-QUK, TI-SPT-01-02, TI-SPT-01-03, LI-SPT-01-02, LI-SPT-01-03]
 status: 확정
 version:
 date: 2026-12-02
@@ -69,3 +69,4 @@ replaced_by:
 | | 2026-11-06 | Check Consumables · Check Reagents는 입고된 모든 품목을 보여 줌 (규칙 9), 필요 수량은 진행 중인 Run 포함 · Inventory와 같은 UI와 정책 (규칙 10) | Teams 글 T07, 사용자 확인 |
 | | 2026-11-30 | 규칙 2에 Consumable Trolley 미감지(도킹 안 됨 · 읽은 데이터 없음) 조건을 더함 (기존 화면 LI-RUN-P 3 영역대로). Run 작업 완료 전에 요청자 요청으로 먼저 반영 | DS-0023 (정다예) |
 | | 2026-12-02 | 규칙 2의 Sample 조건에 「Trolley · STAT Storage에 도킹된 Sample이 없음」을 더함 (LI-RUN-P 타이틀 Sample Not Detected) | DS-0031 (작업 기록 20261130-정다예-run) |
+| | 2026-12-08 | 걸린 화면(cids)에 TI-SPT-01-02 · TI-SPT-01-03 · LI-SPT-01-02 · LI-SPT-01-03를 더함 (Samples Details · Protocol Info 화면이 이 정책을 보여 줌). 규칙 문장은 그대로. 작업 기록 20261207-정다예-samples 5단계 | DS-0045 (정다예) |
