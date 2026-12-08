@@ -77,9 +77,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
   - Selected 상태에서 한번 더 선택시 Unselected 상태로 변경
   - 최대 멀티 선택 가능한 <span style="color:red">Sample</span> 수 : 96개
   - 행/열 단위 헤더는 단순 정보 영역으로 클릭 불가
+  - <span style="color:red">Disabled Well(검사에 쓰이지 않은 Well)은 선택할 수 없음</span>
 - Default : 모든 <span style="color:red">Sample</span>이 Unselected 상태
-  - LI-SPT-01-01 (5-1) [More]로 진입 시 해당 Sample의 Well만 Selected 상태로 노출
-- 케이스 참고 : LI-SPT-02-01/Case > Case 2, Case 3
+  - <span style="color:red">LI-SPT-01-01 (5-1) [More]로 진입 시 해당 Sample의 Well만 Selected 상태로 노출</span>
+- 케이스 참고 : LI-SPT-02-01/Case > Case 2, <span style="color:red">Case 3</span>
 
 **2-1  [Select All] 버튼**
 - 동작
