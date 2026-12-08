@@ -1881,7 +1881,7 @@ html.doc-ro [data-staleok]{display:none}
     var files = meta.overview && all.indexOf(meta.overview) >= 0 ? [meta.overview] : [];
     units.forEach(function(x){ if (/^@book:/.test(x.u)) { var k = x.u.slice(6); all.forEach(function(p){ if (inB[p] === k) files.push(p); }); } else files.push(x.u); });
     all.forEach(function(p){ if (files.indexOf(p) < 0) files.push(p); });
-    return { action: 'toc', id: id, files: files, titles: titles, groups: groups, sig: meta.tocSig || '', by: user() };
+    return { action: 'toc', id: id, files: files, titles: titles, groups: groups, sig: (GINFO && GINFO.tocSig) || '', by: user() };   // 목차 지문은 /api/guides(GINFO)에만 있다 - meta는 meta.json 그대로
   }
   /* 저장 뒤 다시 읽고 보던 곳(같은 파일 · 단계, 없으면 같은 이름)을 다시 연다 */
   function tocReload(file){
