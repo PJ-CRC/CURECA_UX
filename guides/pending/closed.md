@@ -448,3 +448,4 @@
 | TI-INF-R02 | Information | Information (TI-INF) | 기준 자료 변경 | 화면 이름 "Information", IA 화면 이름 "Program Info" | Program Info (화면 정보 Title · 0 메뉴 정의, 요청자 답 2026-12-02) | `ia/ia-screens.csv` | 반영 완료 (2026-12-02) |
 | TI-INF-R03 | Information | Information (TI-INF) | 점검 발견 | 0 진입 방법 "LNB의 ‘Information’" | Information 아래에 Run Report, Program Info, User Manual이 있으므로 "LNB의 Information > Program Info" | 화면 글자 (LNB) | 반영 완료 (2026-12-02) |
 | TI-INF-R04 | Information | Information (TI-INF) | 기준 자료 변경 | 버튼 "Release Notes", IA "Release Note" | Release Notes (화면 그대로, IA를 5단계에 Release Notes로 고침, 요청자 답 2026-12-02) | `ia/ia-screens.csv` | 반영 완료 (2026-12-02) |
+| TI-INF-03-02-R07 | Information | Run Report Detail (TI-INF-03-02) | 점검 발견 | 번호 4 아래에 4-3만 있음 (4-1, 4-2 없음) | 번호 정리 | 디스크립션 | 제외 (2026-12-08, 케이스 3 규칙과 부딪힘: 빈 번호를 채우지 않음) |
