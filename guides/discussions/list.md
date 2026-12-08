@@ -32,9 +32,6 @@
 | [DS-0047](DS-0047.md) | STAT Sample을 「LIS에서 STAT 값으로 받은 Sample」로 고치고, STAT Storage에는 일반 Sample도 넣을 수 있게 정의를 바꿈 | 내부 | POL-SMP-008, POL-LOD-003, POL-SMP-004 | TI-INF-03-02, LI-TSS-DXI-01, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, LI-RUN-01, LI-QUK | 2026-12-08 | 결정 |
 | [DS-0049](DS-0049.md) | 정책서의 Run Report 메뉴 이름을 IA대로 「Run Report (Information > Run Report)」로 맞추고, Run Report 화면을 걸린 정책 cids에 더함 | 내부 | POL-COM-006, POL-SMP-004, POL-EVT-001 | TI-INF-03-01, TI-INF-03-02 | 2026-12-08 | 결정 |
 | [DS-0051](DS-0051.md) | PCR Plate Details 화면을 검사 시각 · Product 단위 정책의 걸린 화면(cids)에 더함 | 내부 | POL-SMP-002, POL-SMP-005 | TI-SPT-03-01, LI-SPT-03-01 | 2026-12-08 | 결정 |
-| [DS-0052](DS-0052.md) | 계정 만들기에서 고를 수 있는 User Type — Service는 Service · Admin · User, Admin은 Admin · User | 내부 | POL-ACC-002 | TI-STN-05-01-P | 2026-12-08 | 결정 |
-| [DS-0053](DS-0053.md) | [Generate] 난수 비밀번호는 영문 대문자 · 소문자 · 숫자만으로 만듦 (특수문자 넣지 않음) | 내부 | POL-ACC-006 | TI-STN-05-01-P, TI-STN-05-03-P | 2026-12-08 | 결정 |
-| [DS-0054](DS-0054.md) | 마지막 Service 계정의 User Type은 바꿀 수 없음 | 내부 | POL-ACC-002 | TI-STN-05-03-P | 2026-12-08 | 결정 |
 
 ## 5. 보류
 
@@ -46,11 +43,14 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0033](DS-0033.md) | Today’s Orders의 Orders는 검체 수로 셈 | 내부 | POL-SMP-009 | TI-DAS, LI-DAS, TI-ADS | 2026-12-01 | 종료 |
 | [DS-0040](DS-0040.md) | MS_Alert_001을 첫 스캔 · 완료 화면에도 둘지, 위치 스캔 전 항목 교체 때 Toast | 내부 | POL-MAT-005 | LI-TSS-PSI-SAM-01-01, LI-TSS-PSI-SAM-01-04, LI-TSS-PSI-SAM-02-01, LI-TSS-PSI-SAM-02-02, LI-TSS-PSI-SAM-02-03, LI-TSS-PSI-SAM-03-01, LI-TSS-PSI-SAM-03-02, LI-TSS-PSI-SAM-03-03 | 2026-12-03 | 종료 |
+| [DS-0054](DS-0054.md) | 마지막 Service 계정의 User Type은 바꿀 수 없음 | 내부 | POL-ACC-002 | TI-STN-05-03-P | 2026-12-08 | 종료 |
 
 ## 종료 (따로 요청할 때만 보여 줌)
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [DS-0053](DS-0053.md) | [Generate] 난수 비밀번호는 영문 대문자 · 소문자 · 숫자만으로 만듦 (특수문자 넣지 않음) | 내부 | POL-ACC-006 | TI-STN-05-01-P, TI-STN-05-03-P | 2026-12-08 | 종료 |
+| [DS-0052](DS-0052.md) | 계정 만들기에서 고를 수 있는 User Type — Service는 Service · Admin · User, Admin은 Admin · User | 내부 | POL-ACC-002 | TI-STN-05-01-P | 2026-12-08 | 종료 |
 | [DS-0048](DS-0048.md) | Run Report Detail의 Module / Unit Current Run Run-time은 시간 · 분(h · m)으로 보여 줌 (POL-EQP-005 규칙 4 예외) | 내부 | POL-EQP-005 | TI-INF-03-02 | 2026-12-08 | 종료 |
 | [DS-0044](DS-0044.md) | Dx Storage를 변경 없이 닫으면 저장 · Toast 없이 돌아갈지 | 내부 | POL-LOD-002 | LI-TSS-DXI-01, LI-TSS-DXI-02, LI-TSS-DXI-03, LI-TSS-DXI-04, LI-TSS-DXI-05, LI-TSS-DXI-06 | 2026-12-04 | 종료 |
 | [DS-0043](DS-0043.md) | MB Tube Storage · Tip/PCR Plate Storage에 [Remove](모두 제거)를 둘지 | 내부 | POL-MAT-004, POL-LOD-002 | LI-TSS-DXI-03, LI-TSS-DXI-05 | 2026-12-04 | 종료 |
