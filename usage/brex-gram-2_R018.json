@@ -4,8 +4,8 @@
   "reqId": "R018",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-03T09:22:11+09:00",
-  "from": "2026-12-01T09:49:42+09:00",
+  "at": "2026-12-08T13:28:21+09:00",
+  "from": "2026-12-08T13:28:10+09:00",
   "by": "하승현",
   "doneBy": "Claude",
   "pc": "BREX_GRAM_2",
@@ -16,14 +16,22 @@
   "nodeId": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-538613\n\n위 피그마 링크 참고하여 단계별로 진행해줘.",
   "models": {
-    "claude-opus-5-5": 1073,
-    "<synthetic>": 11
+    "claude-opus-5-5": 7
   },
-  "calls": 1084,
-  "input": 2107,
-  "cacheWrite": 6160616,
-  "cacheRead": 162959507,
-  "output": 1053318,
-  "total": 170175548,
-  "usd": 91.0967
+  "calls": 7,
+  "input": 14,
+  "cacheWrite": 38562,
+  "cacheRead": 326995,
+  "output": 2904,
+  "total": 368475,
+  "usd": 0.432,
+  "status": "완료",
+  "workMin": 0.2,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "case": "3"
 }
