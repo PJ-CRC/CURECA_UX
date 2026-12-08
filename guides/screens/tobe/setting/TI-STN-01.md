@@ -11,12 +11,12 @@ author: BREX
 client_mode: []
 user_type: [Service, Admin]
 policies: [POL-TST-001, POL-TST-002, POL-TST-003, POL-TST-004, POL-TST-005, POL-ACC-001]
-basis: 2026-12-08 12:50 · history 50aa4f4e5
+basis: 2026-12-08 16:55 · history 0f0c91f0a
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-07 13:28
-  policy: 없음 (적용한 정책서 없음, 규칙 저장소 policy/ @2026-12-08 10:37)
-  glossary: 없음 (적용한 기준데이터 없음, 규칙 저장소 glossary/ @2026-12-08 10:36)
-  screens: 없음 (적용한 화면 정의서 없음, 규칙 저장소 screens/ @2026-12-08 11:33)
+  policy: 없음 (적용한 정책서 없음, 규칙 저장소 policy/ @2026-12-08 16:45)
+  glossary: 없음 (적용한 기준데이터 없음, 규칙 저장소 glossary/ @2026-12-08 13:07)
+  screens: 없음 (적용한 화면 정의서 없음, 규칙 저장소 screens/ @2026-12-08 16:48)
   common_ux: Common UX (common-ux/comm-index.md) @2026-12-07 16:09
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5082-6
