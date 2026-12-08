@@ -102,22 +102,22 @@ started: 2026-12-07
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 IA · 정책 기준 자료 | Account Setting (TI-STN-05) | TI-STN-05-R01 | 2 "행 클릭 시 계정 상세 팝업 : TI-STN-05-02-P" | TI-STN-05-03-P (User Details). 05-02-P는 Account Created | |
-| 1 IA · 정책 기준 자료 | Account Created (TI-STN-05-02-P) | TI-STN-05-02-P-R03 | 화면 이름 "Account Setting" | Account Created | |
-| 1 IA · 정책 기준 자료 | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R01 | [Generate] 난수 비밀번호는 대문자·소문자·숫자만 필수, 특수문자 없음. 4 비밀번호 조건은 "각 문자 유형 최소 1자" | 지금 [Generate] 조건이 맞음 (특수문자는 필수 아님). 디스크립션은 POL-ACC-006 참조 | |
-| 1 IA · 정책 기준 자료 | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R02 | 3 ID 입력 조건에 최대 길이(32자)가 없음. 오류 문구에는 "4-32 characters" | 정책 ID로 참조 (4~32자) | |
-| 2 점검 발견 (화면 글자 · 표기 · Figma) | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R03 | 3 Placeholder "Please enter your ID", 화면 "Please enter a valid ID" | 하나로 통일 | |
-| 2 점검 발견 (화면 글자 · 표기 · Figma) | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R04 | "symbols (_ , -)" | symbols (_, -) | |
-| 2 점검 발견 (화면 글자 · 표기 · Figma) | Create New User (TI-STN-05-01-P) · User Details (TI-STN-05-03-P) | TI-STN-05-01-P-R06 · TI-STN-05-03-P-R04 | 비밀번호 규칙 Tooltip 제목 "Password rules", 문구 마침표 없음 | Tooltip 제목 "Password Rules", 문구마다 마침표. 언어셋 LID-LOG-015 ~ 018이 이미 이 표기 | |
-| 2 점검 발견 (화면 글자 · 표기 · Figma) | Account Created (TI-STN-05-02-P) | TI-STN-05-02-P-R02 | 버튼 설명 [확인], [X], 화면은 [OK] 하나 | 화면과 맞춤 | |
-| 2 점검 발견 (화면 글자 · 표기 · Figma) | Account Created (TI-STN-05-02-P) | TI-STN-05-02-P-R01 | 같은 CID 프레임이 2개 (Ver 1.1, Ver 2.1.03) | 옛 프레임 정리 | |
-| 3 논의 결정 · 다른 화면 파급 (PV-0002 등) | Account Setting (TI-STN-05) | TI-STN-05-R04 | 2 User 리스트 정의 "Admin이 생성한 모든 계정 (Admin, User 포함) 리스트", 2-1 User Type 표출 항목 "Admin, User" | 2 정의: Admin으로 로그인하면 Service 계정은 빼고 Admin · User 계정만, Service로 로그인하면 모든 계정(Service · Admin · User). 2-1 표출 항목 Service, Admin, User (Service는 Service로 로그인했을 때만). 화면 예시에 Service 계정 행 | |
-| 3 논의 결정 · 다른 화면 파급 (PV-0002 등) | User Details (TI-STN-05-03-P) | TI-STN-05-03-P-R01 | 편집 모드에서 Password를 다시 정했을 때의 동작이 없음 | 다음 로그인 때 Reset Initial Password Popup으로 비밀번호를 바꿈, SMTP 연동 · Email 있으면 새 비밀번호를 메일로 보냄. Admin은 다른 Admin 계정도 수정 가능 | |
-| 3 논의 결정 · 다른 화면 파급 (PV-0002 등) | User Details (TI-STN-05-03-P) | TI-STN-05-03-P-R02 | 편집 모드 저장([Save]) 설명이 없음. 목록의 Modified Date/Time은 "팝업 내 [Save]" 시점 | 편집 모드 프레임 내용까지 옮겨 정리 | |
-| 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R05 | 2 User Type 라디오가 User · Admin뿐 | 확인 필요: Service 사용자가 Service 계정을 만들 수 있는지(라디오에 Service를 더하는지). 안 → Q13 | |
-| 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | User Details (TI-STN-05-03-P) | TI-STN-05-03-P-R03 | 수정할 수 있는 계정 범위가 없음. 1 User Type 표출 항목이 User · Admin뿐 | 0 노출 조건: Admin은 다른 Admin · User 계정을 열어 수정(Service 계정은 Admin 목록에 없음). 확인 필요: Service 계정 상세의 User Type 표시, 마지막 Service 계정의 User Type 변경을 막는지. 안 → Q14 | |
-| 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Account Setting (TI-STN-05) | TI-STN-05-R05 | 1-2 User Type 드롭다운 항목 "All, Admin, User" | 확인 필요: Service로 로그인했을 때 드롭다운에 Service 항목을 더하는지. 안 → Q15 | |
-| 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Account Setting (TI-STN-05) | TI-STN-05-R06 | 3 [Delete] 동작에 삭제 제한 없음 | 자기 계정 · 마지막 Service 계정이 들면 Alert_055를 보이고 지우지 않음. 확인 필요: Alert_055를 Confirm_015 전에 보일지 뒤에 보일지, 여러 개를 골랐을 때 걸리지 않는 계정은 지우는지. 안 → Q16 | |
+| 1 IA · 정책 기준 자료 | Account Setting (TI-STN-05) | TI-STN-05-R01 | 2 "행 클릭 시 계정 상세 팝업 : TI-STN-05-02-P" | 디스크립션에 넣음: 2 행 클릭 시 User Details 팝업 노출 : TI-STN-05-03-P (05-02-P는 Account Created) | 반영 (Q1) |
+| 1 IA · 정책 기준 자료 | Account Created (TI-STN-05-02-P) | TI-STN-05-02-P-R03 | 화면 이름 "Account Setting" | Account Created | 이번엔 안 함 (Q2, 메일 프레임을 tobe에 옮기지 않음 · Q9) |
+| 1 IA · 정책 기준 자료 | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R01 | [Generate] 난수 비밀번호는 대문자·소문자·숫자만 필수, 특수문자 없음. 4 비밀번호 조건은 "각 문자 유형 최소 1자" | 디스크립션에 넣음: 4-2 [Generate] → 대문자 · 소문자 · 숫자 각 1자 이상, 특수문자는 넣지 않음(지금 조건 그대로). POL-ACC-006 참고 | 반영 (Q3) |
+| 1 IA · 정책 기준 자료 | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R02 | 3 ID 입력 조건에 최대 길이(32자)가 없음. 오류 문구에는 "4-32 characters" | 디스크립션에 넣음: 3 입력 조건 → 영문 소문자 · 숫자 · 특수문자(_ -) 4 ~ 32자 (POL-ACC-005 참고) | 반영 (Q4) |
+| 2 점검 발견 (화면 글자 · 표기 · Figma) | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R03 | 3 Placeholder "Please enter your ID", 화면 "Please enter a valid ID" | 디스크립션 3 Placeholder를 화면 글자로 맞춤: Please enter a valid ID (화면 글자 그대로) | 반영 (Q5, 화면 문구 유지) |
+| 2 점검 발견 (화면 글자 · 표기 · Figma) | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R04 | "symbols (_ , -)" | Only 4-32 characters with lowercase letters, numbers, and symbols (_, -) are allowed. | 반영 (Q6) |
+| 2 점검 발견 (화면 글자 · 표기 · Figma) | Create New User (TI-STN-05-01-P) · User Details (TI-STN-05-03-P) | TI-STN-05-01-P-R06 · TI-STN-05-03-P-R04 | 비밀번호 규칙 Tooltip 제목 "Password rules", 문구 마침표 없음 | Tooltip 제목 "Password Rules", 문구마다 마침표. 언어셋 LID-LOG-015 ~ 018이 이미 이 표기 | 반영 (Q7) |
+| 2 점검 발견 (화면 글자 · 표기 · Figma) | Account Created (TI-STN-05-02-P) | TI-STN-05-02-P-R02 | 버튼 설명 [확인], [X], 화면은 [OK] 하나 | 디스크립션에 넣음: 2 [OK] 버튼 · 3 [X] 버튼 (화면과 맞춤) | 반영 (Q8) |
+| 2 점검 발견 (화면 글자 · 표기 · Figma) | Account Created (TI-STN-05-02-P) | TI-STN-05-02-P-R01 | 같은 CID 프레임이 2개 (Ver 1.1, Ver 2.1.03) | tobe에는 Account Created 팝업과 케이스만 그림. 임시 비밀번호 안내 메일 프레임(Ver 1.1)은 옮기지 않음(asis 페이지에만 남음) | 반영 (Q9, tobe에 옮기지 않음) |
+| 3 논의 결정 · 다른 화면 파급 (PV-0002 등) | Account Setting (TI-STN-05) | TI-STN-05-R04 | 2 User 리스트 정의 "Admin이 생성한 모든 계정 (Admin, User 포함) 리스트", 2-1 User Type 표출 항목 "Admin, User" | 2 정의: Admin으로 로그인하면 Service 계정은 빼고 Admin · User 계정만, Service로 로그인하면 모든 계정(Service · Admin · User). 2-1 표출 항목 Service, Admin, User (Service는 Service로 로그인했을 때만). 화면 예시에 Service 계정 행 | 반영 (Q10) |
+| 3 논의 결정 · 다른 화면 파급 (PV-0002 등) | User Details (TI-STN-05-03-P) | TI-STN-05-03-P-R01 | 편집 모드에서 Password를 다시 정했을 때의 동작이 없음 | 다음 로그인 때 Reset Initial Password Popup으로 비밀번호를 바꿈, SMTP 연동 · Email 있으면 새 비밀번호를 메일로 보냄. Admin은 다른 Admin 계정도 수정 가능 | 반영 (Q11) |
+| 3 논의 결정 · 다른 화면 파급 (PV-0002 등) | User Details (TI-STN-05-03-P) | TI-STN-05-03-P-R02 | 편집 모드 저장([Save]) 설명이 없음. 목록의 Modified Date/Time은 "팝업 내 [Save]" 시점 | 디스크립션에 넣음: 편집 7 [Save] 활성 조건 · 저장 뒤 팝업 분기, 저장하면 목록(TI-STN-05)의 Modified Date/Time이 그 시각으로 바뀜 (편집 모드 프레임 내용까지 옮겨 정리) | 반영 (Q12) |
+| 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Create New User (TI-STN-05-01-P) | TI-STN-05-01-P-R05 | 2 User Type 라디오가 User · Admin뿐 | 디스크립션에 넣음: 2 User Type 라디오 → User · Admin · Service (Service는 Service로 로그인했을 때만 보임) | 반영 (Q13 안 1) |
+| 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | User Details (TI-STN-05-03-P) | TI-STN-05-03-P-R03 | 수정할 수 있는 계정 범위가 없음. 1 User Type 표출 항목이 User · Admin뿐 | 디스크립션에 넣음: 0 노출 조건 → Admin은 다른 Admin 계정과 User 계정을 열어 수정할 수 있음(Service 계정은 Admin의 목록에 보이지 않음, TI-STN-05-R04). Service 계정 상세는 1 User Type에 Service로 보임. 편집 1 → 남은 Service 계정이 하나뿐이면 그 계정의 User Type 라디오를 비활성 | 반영 (Q14 안 1) |
+| 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Account Setting (TI-STN-05) | TI-STN-05-R05 | 1-2 User Type 드롭다운 항목 "All, Admin, User" | 디스크립션에 넣음: 1-2 User Type 드롭다운 항목 → All, Service, Admin, User (Service는 Service로 로그인했을 때만 보임) | 반영 (Q15 안 1) |
+| 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Account Setting (TI-STN-05) | TI-STN-05-R06 | 3 [Delete] 동작에 삭제 제한 없음 | 디스크립션에 넣음: 3 [Delete] 동작 → 선택한 계정에 자기 계정이 있거나, 지우면 Service 계정이 하나도 남지 않으면 Confirm_015를 보이지 않고 바로 Alert_055(Account cannot be deleted. / You cannot delete your own account or the last Service account.)를 보여 주며, 고른 계정을 하나도 지우지 않음 | 반영 (Q16 안 1) |
 
 ## 근거
 
@@ -141,23 +141,23 @@ started: 2026-12-07
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q1 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 목록 행을 누르면 여는 팝업 | TI-STN-05 #2 (TI-STN-05-R01) | | |
-| Q2 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | Account Created 옛 프레임 패널의 화면 이름 | TI-STN-05-02-P (TI-STN-05-02-P-R03) | | |
-| Q3 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 비밀번호 조건과 [Generate] 조건 설명 | TI-STN-05-01-P #4 · #4-2 (TI-STN-05-01-P-R01) | | |
-| Q4 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | ID 입력 조건의 최대 길이 | TI-STN-05-01-P #3 (TI-STN-05-01-P-R02) | | |
-| Q5 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | ID 입력 칸 안내 글(Placeholder) | TI-STN-05-01-P #3 (TI-STN-05-01-P-R03) | | |
-| Q6 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | ID 오류 문구의 기호 띄어쓰기 | TI-STN-05-01-P #3-2 · Case 3-1 (TI-STN-05-01-P-R04) | | |
-| Q7 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 비밀번호 규칙 Tooltip 표기 | TI-STN-05-01-P Case 6 · TI-STN-05-03-P Case 1 (TI-STN-05-01-P-R06 · TI-STN-05-03-P-R04) | | |
-| Q8 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 완료 팝업 버튼 설명 | TI-STN-05-02-P #2 (TI-STN-05-02-P-R02) | | |
-| Q9 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 임시 비밀번호 안내 메일 옛 프레임(Ver 1.1) 처리 | TI-STN-05-02-P 3543:579680 (TI-STN-05-02-P-R01) | | |
-| Q10 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 로그인한 User Type에 따른 계정 목록 범위 | TI-STN-05 #2 · #2-1 (TI-STN-05-R04) | | |
-| Q11 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 편집에서 비밀번호를 다시 정했을 때의 동작 | TI-STN-05-03-P 편집 #3 (TI-STN-05-03-P-R01) | | |
-| Q12 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 편집 [Save] 설명 | TI-STN-05-03-P 편집 #7 (TI-STN-05-03-P-R02) | | |
-| Q13 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 계정 만들기 User Type에 Service를 더할지 | TI-STN-05-01-P #2 (TI-STN-05-01-P-R05) | | |
-| Q14 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 계정 상세의 수정 범위와 마지막 Service 계정 보호 | TI-STN-05-03-P #0 · 편집 #1 (TI-STN-05-03-P-R03) | | |
-| Q15 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 검색 User Type 드롭다운에 Service를 더할지 | TI-STN-05 #1-2 (TI-STN-05-R05) | | |
-| Q16 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | [Delete]가 막힐 때 Alert_055를 보이는 때와 여러 개 지울 때 | TI-STN-05 #3 (TI-STN-05-R06) | | |
-| Q17 | 2026-12-07 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 | 요건 1 | | |
+| Q1 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 목록 행을 누르면 여는 팝업 | TI-STN-05 #2 (TI-STN-05-R01) |  | 안대로 넣음 (정다예, 2026-12-08) |
+| Q2 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | Account Created 옛 프레임 패널의 화면 이름 | TI-STN-05-02-P (TI-STN-05-02-P-R03) |  | 이번엔 안 함 (Q9로 메일 프레임을 옮기지 않아 고칠 프레임 없음) (정다예, 2026-12-08) |
+| Q3 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 비밀번호 조건과 [Generate] 조건 설명 | TI-STN-05-01-P #4 · #4-2 (TI-STN-05-01-P-R01) |  | 안대로 넣음 (정다예, 2026-12-08) |
+| Q4 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | ID 입력 조건의 최대 길이 | TI-STN-05-01-P #3 (TI-STN-05-01-P-R02) |  | 안대로 넣음 (정다예, 2026-12-08) |
+| Q5 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | ID 입력 칸 안내 글(Placeholder) | TI-STN-05-01-P #3 (TI-STN-05-01-P-R03) |  | 화면 문구 유지: Please enter a valid ID (정다예, 2026-12-08) |
+| Q6 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | ID 오류 문구의 기호 띄어쓰기 | TI-STN-05-01-P #3-2 · Case 3-1 (TI-STN-05-01-P-R04) |  | 안대로 넣음 (정다예, 2026-12-08) |
+| Q7 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 비밀번호 규칙 Tooltip 표기 | TI-STN-05-01-P Case 6 · TI-STN-05-03-P Case 1 (TI-STN-05-01-P-R06 · TI-STN-05-03-P-R04) |  | 안대로 넣음 (정다예, 2026-12-08) |
+| Q8 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 완료 팝업 버튼 설명 | TI-STN-05-02-P #2 (TI-STN-05-02-P-R02) |  | 안대로 넣음 (정다예, 2026-12-08) |
+| Q9 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 임시 비밀번호 안내 메일 옛 프레임(Ver 1.1) 처리 | TI-STN-05-02-P 3543:579680 (TI-STN-05-02-P-R01) |  | tobe에 옮기지 않음 (정다예, 2026-12-08) |
+| Q10 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 로그인한 User Type에 따른 계정 목록 범위 | TI-STN-05 #2 · #2-1 (TI-STN-05-R04) |  | 안대로 넣음 (정다예, 2026-12-08) |
+| Q11 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 편집에서 비밀번호를 다시 정했을 때의 동작 | TI-STN-05-03-P 편집 #3 (TI-STN-05-03-P-R01) |  | 안대로 넣음 (정다예, 2026-12-08) |
+| Q12 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 편집 [Save] 설명 | TI-STN-05-03-P 편집 #7 (TI-STN-05-03-P-R02) |  | 안대로 넣음 (정다예, 2026-12-08) |
+| Q13 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 계정 만들기 User Type에 Service를 더할지 | TI-STN-05-01-P #2 (TI-STN-05-01-P-R05) |  | 안 1 (Service로 로그인했을 때만 보임) (정다예, 2026-12-08) |
+| Q14 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 계정 상세의 수정 범위와 마지막 Service 계정 보호 | TI-STN-05-03-P #0 · 편집 #1 (TI-STN-05-03-P-R03) |  | 안 1 (하나만 남았으면 라디오 비활성) (정다예, 2026-12-08) |
+| Q15 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 검색 User Type 드롭다운에 Service를 더할지 | TI-STN-05 #1-2 (TI-STN-05-R05) |  | 안 1 (Service로 로그인했을 때만) (정다예, 2026-12-08) |
+| Q16 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | [Delete]가 막힐 때 Alert_055를 보이는 때와 여러 개 지울 때 | TI-STN-05 #3 (TI-STN-05-R06) |  | 안 1 (Confirm 전에 Alert_055, 하나도 지우지 않음) (정다예, 2026-12-08) |
+| Q17 | 2026-12-07 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 | 요건 1 |  | 이대로 진행 (다 풀리면 2단계로) (정다예, 2026-12-08) |
 
 ## 이 작업의 논의 대상
 
