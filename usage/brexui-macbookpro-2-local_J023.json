@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J023",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T13:23:48+09:00",
+  "from": "2026-12-08T13:23:12+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "cDjaemHjetS7RcAHRUIMY5",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "UX가이드: 4-1. 결과 안내 규칙 (COM-06) (J023)",
+  "models": {
+    "claude-opus-5-5": 7
+  },
+  "calls": 7,
+  "input": 13,
+  "cacheWrite": 9593,
+  "cacheRead": 847925,
+  "output": 4628,
+  "total": 862159,
+  "usd": 0.3389,
+  "status": "보류",
+  "workMin": 0.5
+}
