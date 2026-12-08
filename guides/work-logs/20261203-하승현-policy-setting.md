@@ -29,7 +29,7 @@ started: 2026-12-03
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1번 사용자 확인 목록 답 반영함 (2026-12-08 R004: Q1 ~ Q6 · Q8 ~ Q11 · Q23 · C 모두 맞음, 화면 MD → Figma 고침 · 라벨 · 목록 지움). Q7만 다시 설명해 물음, 답 기다림. 답 받으면 Q7 반영 → 절차 1 순서 4 기계 검사(고친 화면 TI-STN-01 · TI-STN-01-01 · TI-STN-01-02 · TI-STN-01-03 · LI-STN-01 · LI-STN-01-04와 짝 화면) → 순서 5 · 6 (다시 읽을 곳: 4단계 flow/4-revise-verify.md 절차 1 순서 3 ~ 6 · "절차 공통" 기계 검사 / 작업 기록 "질문 대기" Q7)
+이어서 작업할 곳: 4단계 · 절차 1 끝 (2026-12-08 R004): 사용자 확인 목록 모두 반영 · 기계 검사 통과 (LI-STN-01 패널 높이만 바로 고침), Figma 라벨 · 목록 없음. 절차 3 물음 Q24 (UX 확정) · Q25 (UI 작업 줄) 답 기다림. 「확정함」이면 절차 3 순서 4 ~ 8 (Ver은 케이스 3이라 묻지 않음, 기계 검사 다시 묻지 않음) → 절차 4, 「아직」이면 고객 UX 검토 기다림 (다시 읽을 곳: 4단계 flow/4-revise-verify.md 절차 3 · 4 / 작업 기록 "요청자 확인" 24 · 25 · "변경 확인")
 
 ## 요청
 
@@ -322,7 +322,7 @@ started: 2026-12-03
 | Q4 | Analyze Breakpoint의 Breakpoint 계산 방식과 그래프 표시 항목(축 · 범례 · Breakpoint 표시) 정의 (POL-TST-004 규칙 3 · 예외 "계산 방식은 화면에 정의가 없음", 반영 대기 TI-STN-01-04-R01). 먼저 그림: 기존 그래프 + 규칙 3 문장 | TI-STN-01-04 #3 · LI-STN-01-04 #4 (3단계에서 그래프 번호를 더해 옮김) | | O | 2026-12-08 답: 지금 그대로. 계산 방식은 현업 내부 산출식이라 공유받은 것 없음. 반영 대기 TI-STN-01-04-R01 제외 (바꾸지 않음) |
 | Q5 | L-IOS Policy Setting에서 Cost Setting을 하지 않았을 때 Analyze Breakpoint를 누르면 보여 줄 것 (POL-TST-003 규칙 5 · Alert_046 사용 화면은 TI-STN-01만). 먼저 그림: 기존 (바로 팝업) | LI-STN-01 #3 | | - (T는 Alert_046) | 2026-12-08 답: T-IOS와 같은 Alert (Alert_046) → C39 |
 | Q6 | Prioritize TAT Reduction 설명 글을 하나로 맞출지 (Policy Setting은 `… prioritizing High-throughput Extraction`, Comparison Simulation은 끝에 `for device allocation.`이 더 있음, 뒤 단계용 확인 항목 7). 먼저 그림: 기존 각각 | TI-STN-01 #4, LI-STN-01 #6, TI-STN-01-03 #3 | | O | 2026-12-08 답: Policy Setting 글로 → C40 |
-| Q7 | Checkbox 해제 Case 그림의 열 순서 (Case는 Flexible Extraction 먼저, 본 화면은 High-throughput Extraction 먼저, 뒤 단계용 확인 항목 8). 먼저 그림: 기존 원본 순서 | TI-STN-01-02 Case 1 | | - (T 단독) | |
+| Q7 | Checkbox 해제 Case 그림의 열 순서 (Case는 Flexible Extraction 먼저, 본 화면은 High-throughput Extraction 먼저, 뒤 단계용 확인 항목 8). 먼저 그림: 기존 원본 순서 | TI-STN-01-02 Case 1 | | - (T 단독) | 2026-12-08 답: 바꾸지 않음. 요청자 「Case는 두 개를 모두 해제할 수 없도록 배너를 노출하는 케이스, 본 화면과 동일」 — 확인해 보니 Case 1 그림에는 열 제목이 없고 본 화면과 같은 구성이라 질문 전제가 맞지 않았음 |
 | Q8 | Analyze Breakpoint 닫기 버튼 글자를 하나로 맞출지 (T [OK] · L [Close], 같은 닫기 동작, 뒤 단계용 확인 항목 12). 먼저 그림: 기존 각각 | TI-STN-01-04 #1, LI-STN-01-04 #2 | | O | 2026-12-08 답: 둘 다 [OK] → C41 |
 | Q9 | Reagents 목록 예시 9 · 10행 표기 (`STARMag Universal Cartridge Kit 96 rxns/set`은 기준데이터에 구성품만 `96 rxns/tub`으로 있음, `Allplex_GI-B1_Assay`는 코드명이고 UI 표기는 `Allplex™ GI-Bacteria(I) Assay`). 먼저 그림: 기존 | TI-STN-01-01 Case 1 | | - (T 단독) | 2026-12-08 답: 10행만 UI 표기로 → C42 |
 | Q10 | Setting count 입력란 라벨을 어디에 둘지 (Common UX COMM-5-t 가르는 법은 라벨 왼쪽, 기존 화면은 입력란 위). 먼저 그림: 기존 (위) | TI-STN-01 #4-2, LI-STN-01 #6 | | O | 2026-12-08 답: 입력란 왼쪽 → C43 |
@@ -408,6 +408,8 @@ started: 2026-12-03
 | 21 | 2026-12-03 | 2단계 · 절차 6 (4) | Policy Setting (TI-STN-01 #7 · #8, LI-STN-01 #4 · #5)은 User Type에 따라 화면이 달라짐(Service만 NC/PC Dispensing Order · Sample Dispensing Options 영역이 보임). Admin이 볼 때 화면을 케이스 화면으로 따로 그릴지: 그림 / 그리지 않음 | TI-STN-01 #7 · #8, LI-STN-01 #4 · #5 | | 그림 (2026-12-03) |
 | 22 | 2026-12-03 | 2단계 · 절차 6 (단계 전환) | 2단계를 마치고 3단계(화면 설계)로 넘어갈지 | 요건 1 | | 이대로 진행 (2026-12-03) |
 | 23 | 2026-12-03 | 3단계 · 예외 (Q23, 4단계 절차 1에서 물음 2026-12-08) | 차수 보드 타이틀(릴리즈 차수). 작업규칙 공통 4는 요청자가 알려 주는 값인데 받은 값이 없음 | Policy Setting_tobe 차수 보드 | 기존 asis 보드 값 `2.1 2차`로 그림 | 오늘 날짜로 (2026.12.08) (2026-12-08) |
+| 24 | 2026-12-08 | 4단계 · 절차 3 (Q24) | 최종으로 UX 확정을 할지: 확정함 / 아직 | 요건 1 | | |
+| 25 | 2026-12-08 | 4단계 · 절차 3 순서 3 (Q25) | UI 작업 줄: UI 작업 대상 / 대상 아님 (추천 대상 — 배치 · 요소 C31 ~ C36 · C43 · C44, 화면 표기 글자 C4 · C40 · C41 · C6 ~ C10 · C22 · C42) | 요건 1 | | |
 
 ## 이 작업의 논의 대상
 
