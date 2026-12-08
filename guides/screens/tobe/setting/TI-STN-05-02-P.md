@@ -14,7 +14,7 @@ policies: [POL-ACC-002, POL-SYS-003]
 basis: 2026-12-08 14:15 · history 94296fcfe (요청 R014 3단계 시작)
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5449-66
 ---
 # TI-STN-05-02-P Account Created
 
