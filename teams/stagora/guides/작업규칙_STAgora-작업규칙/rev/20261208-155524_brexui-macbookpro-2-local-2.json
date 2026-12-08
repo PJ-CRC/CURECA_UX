@@ -1,0 +1,13 @@
+{
+  "rev": "20261208-155524_brexui-macbookpro-2-local-2",
+  "by": "Claude",
+  "reqBy": "유병규",
+  "at": "2026-12-08T15:55:24+09:00",
+  "note": "2. 변경 이력: 12-08 J041 줄 추가(10-13-1 함께 고칠 것에 언어셋, 10번은 나누지 않음)",
+  "base": "20261208-151546_brexui-macbookpro-2-local",
+  "pc": "BREXui-MacBookPro-2.local",
+  "req": "10. 기획서 작성 정책: 의견 1, 2 너의 의견을 따를게",
+  "jobId": "J041",
+  "file": "2. 변경 이력.md",
+  "orig": true
+}
