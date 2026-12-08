@@ -80,6 +80,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 동작
   - Default : 사용자가 최종으로 설정한 User Type 활성화
   - User 또는 Admin 중 1개 User Type만 단일 선택 가능
+  - <span style="color:red">Service로 로그인 시 Service도 노출하여 User, Admin, Service 중 1개 User Type만 단일 선택 가능</span>
   - <span style="color:red">남은 Service 계정이 하나뿐이면 그 계정의 User Type 라디오 비활성화</span>
 - 정책 참고 : POL-ACC-002
 - 케이스 참고 : TI-STN-05-03-P/Case > Case 3
@@ -124,6 +125,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
     - 일시적으로 숨김 처리
 - 내용
   - SMTP 설정 여부에 따라 다른 문구 노출
+    - <span style="color:red">SMTP 미설정 시 : SMTP setup required to auto-send temporary passwords to this email.</span>
 - 케이스 참고 : TI-STN-05-01-P/Case > Case 5, TI-STN-05-01-P/Case > Case 2
 
 **6  [Cancel] 버튼**
@@ -228,15 +230,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 비밀번호 변경 성공 및 생성된 비밀번호 수동 전달(공유) 안내 문구 노출
 - 1. Password 변경 완료 안내 문구 Popup
   - 타이틀 및 상세 문구
-    - 타이틀 : Temporary Password Issued
-    - 내용 : The temporary password for this user has been successfully generated
+    - 타이틀 : <span style="color:red">Password Updated</span>
+    - 내용 : <span style="color:red">The password has been successfully updated. Please copy the generated password and deliver it to the user manually.</span>
 - 2. 임시 비밀번호 노출 필드
   - 사용자가 직접 입력 또는 자동 생성하여 편집한 비밀번호 노출
 - 2-1. Copy Icon
   - 동작
     - 버튼 클릭 시, <span style="color:red">(2)</span> 영역에 노출된 임시 비밀번호 문자열 전체를 사용자의 클립보드에 즉시 복사
 - 2-2. Password 전달 안내 문구
-  - 내용 : Copy the generated password and send it to the user.
+  - 내용 : <span style="color:red">Once this window is closed, the temporary password cannot be displayed again.</span>
 - 3. [OK] 버튼
   - 선택 시 Popup 닫힌 후, TI-STN-05 화면 노출
   - 편집된 계정은 Modified Date/Time가 가장 최신으로
@@ -301,7 +303,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Generate | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | |
 | Copy | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | |
 | Enter a password manually or click the generate button. | 케이스 Case 1-3 · 디스크립션 Case 1-3 1-4 | |
-| SMTP setup required to auto-send temporary passwords to this email. | 케이스 Case 1-3 | |
+| SMTP setup required to auto-send temporary passwords to this email. | 디스크립션 편집 5-1 · 케이스 Case 1-3 | |
 | Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 1-4 | |
 | Please enter a valid email address. | 케이스 Case 1-5 | |
 | Cancel | 화면 편집 6 · 케이스 Case 1 · 케이스 Case 3-2 | |
