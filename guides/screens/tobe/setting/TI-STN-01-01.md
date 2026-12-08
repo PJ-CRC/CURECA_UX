@@ -38,6 +38,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 - Default : USD
 - 동작
   - 선택 시 선택 값으로 출력 변경 & (4-1) 통화 모두 반영
+    - <span style="color:red">이미 입력한 Cost 숫자는 그대로 두고 통화 표시만 바뀜 (환산하지 않음)</span>
 - 공통 UX 참고 : COMM-5-h
 - 정책 참고 : POL-TST-003
 
@@ -129,7 +130,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | 1 | 통화 | USD | POL-TST-003 Default |
 | 3 | Consumables 목록 9행 | 96-DWP 1 ea / PCR Plate 1 ea / Sealing Film 100 ea / Stool Swab 24 ea (1 rack) / Empty Standard Tube 48 ea (1 rack) / MM Tube 14 ea (1 socket) / 300 μL Tip 96 ea (1 rack) / 1000 μL Tip 96 ea (1 rack) / Wide Bore Tip 96 ea (1 rack) (행 순서는 기존 원본) | `glossary/consumables.csv` (9개 전체), `glossary/glossary.md` 표기 규칙 |
 | 4-1 | Cost | 0 | 기존 원본 |
-| Case 1 | Reagents 목록 10행 | LB Tub 96 rxns/tub / LB Tub (Prep) 100 rxns/set / PBS Tub 100 rxns/set / Saline Tub 100 rxns/set / Prelyser Standard Tube 48 rxns/rack / PBS Standard Tube 48 rxns/rack / Saline Standard Tube 48 rxns/rack / STARMag M96 Kit 96 rxns/DWP / STARMag Universal Cartridge Kit 96 rxns/set / Allplex_GI-B1_Assay 100 rxns/set, Cost 30 (행 순서는 기존 원본) | `glossary/consumables.csv`, 기존 원본 TI-STN-01-01 / 세부정의 `3543:523268` (9 · 10행은 기존 원본 그대로) |
+| Case 1 | Reagents 목록 10행 | LB Tub 96 rxns/tub / LB Tub (Prep) 100 rxns/set / PBS Tub 100 rxns/set / Saline Tub 100 rxns/set / Prelyser Standard Tube 48 rxns/rack / PBS Standard Tube 48 rxns/rack / Saline Standard Tube 48 rxns/rack / STARMag M96 Kit 96 rxns/DWP / STARMag Universal Cartridge Kit 96 rxns/set / Allplex™ GI-Bacteria(I) Assay 100 rxns/set, Cost 30 (행 순서는 기존 원본) | `glossary/consumables.csv`, 기존 원본 TI-STN-01-01 / 세부정의 `3543:523268` (9행은 기존 원본 그대로, 10행은 UI 표기 — Q9의 답 2026-12-08) |
 
 ## 화면 표기 글자
 
