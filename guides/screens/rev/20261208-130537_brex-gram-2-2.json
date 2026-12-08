@@ -1,0 +1,13 @@
+{
+  "rev": "20261208-130537_brex-gram-2-2",
+  "by": "하승현",
+  "at": "2026-12-08T13:05:37+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 화면 표기 글자",
+  "base": "20261208-125413_brex-gram-2-2",
+  "pc": "BREX_GRAM_2",
+  "req": "",
+  "jobId": "",
+  "file": "tobe/setting/LI-STN-01-04.md",
+  "orig": true,
+  "auto": true
+}
