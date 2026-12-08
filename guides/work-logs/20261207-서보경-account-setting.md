@@ -222,15 +222,36 @@ started: 2026-12-07
 
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| TI-STN-05 (짝 없음) | 3 | 1 | | | |
-| TI-STN-05-01-P (짝 없음) | 3 | 1 | | | |
-| TI-STN-05-02-P (짝 없음) | 3 | 1 | | | |
-| TI-STN-05-03-P (짝 없음, 보기 · 편집 2프레임) | 3 | 1 | | | |
+| TI-STN-05 (짝 없음) | 3 | 1 | [5449:64](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5449-64) | [5455:159](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-159) | [5455:1872](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-1872) |
+| TI-STN-05-01-P (짝 없음) | 3 | 1 | [5449:65](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5449-65) | [5455:3137](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-3137) | [5461:1736](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5461-1736) |
+| TI-STN-05-02-P (짝 없음) | 3 | 1 | [5449:66](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5449-66) | [5455:1331](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-1331) | [5455:2428](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-2428) |
+| TI-STN-05-03-P (짝 없음, 보기 · 편집 2프레임) | 3 | 1 | [5449:67](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5449-67) | 보기 [5455:2777](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-2777) · 편집 [5455:2907](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-2907) | [5463:2671](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5463-2671) |
 
 ### 컴포넌트 없이 그린 요소
 
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (바탕 도형, 데이터 없는 틀) | 화면 콘텐츠 영역 바탕 | TI-STN-05 1 | 기존 화면에서 따옴 (asis 3543:579111) | Rectangle 1701×983, #E9EDF4, 모서리 0 | [5455:663](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-663) |
+| 검색 영역 바탕 (바탕 도형, 데이터 없는 틀) | 검색 영역 바탕 | TI-STN-05 1 · Case 1-2 | 기존 화면에서 따옴 (asis 3543:579133) | Rectangle 1639×70, #FFFFFF, 모서리 0 | [5455:665](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-665) |
+| 리스트 영역 바탕 (바탕 도형, 데이터 없는 틀) | User 리스트 영역 바탕 | TI-STN-05 2 | 기존 화면에서 따옴 (asis 3543:579134) | 1639×779 #FFFFFF 모서리 0 → 행 높이 60 → Table/Cell 48이라 결정표 3-1 ①대로 높이 665로 다시 그림 (페이지네이션 아래 여백 유지) | [5455:816](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-816) |
+| 화면 제목 Account Setting (글자, Common UX에 없음 (화면 제목)) | 화면 제목 | TI-STN-05 | 기존 화면에서 따옴 (asis 3543:579132) | TEXT 1개, Inter Bold 24 #000000 | [5455:664](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-664) |
+| Items · 개수 (글자, Common UX에 없음 (COMM-5-g Items 표기, 컴포넌트 줄 없음)) | 리스트 전체 개수 표기 | TI-STN-05 2 | 기존 화면에서 따옴 (asis Frame 2095590008) | TEXT 2개: Items Inter Regular 14 #000000, 개수 Inter Bold 14 #000000, 간격 10 | [5455:817](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-817) |
+| 선택 칸 (표 칸, Table/Cell · Table/Header Cell은 글자 칸뿐이라 Checkbox를 담지 못함) | 행 선택 · 전체 선택 | TI-STN-05 2-1, Case 1-1 · 2-1 | 기존 화면에서 따옴 (asis 칸 80×60) | 칸 80×36(머리) · 80×48(행): Table/Header Cell · Table/Cell(글자 레이어 숨김) 위에 COMM-5-q Square Checkbox 24 가운데. asis 칸 80×60 · 아래 테두리 #DDDDDD 1, Form/CheckBox 28 | [5455:989](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-989) |
+| 행 이동 화살표 칸 (표 칸, Table/Cell은 글자 칸뿐이라 아이콘을 담지 못함) | 행 클릭 시 User Details Popup 이동 표시 | TI-STN-05 2-1, Case 1-1 · 2-1 | 기존 화면에서 따옴 (asis 칸 70×60) | 칸 70×36(머리, 빈 칸) · 70×48(행): Table/Cell(글자 레이어 숨김) 위에 Group/Icon Arrow/Chevron_Right 20. asis Arrow/Chevron_Right 20 (12,20) | [5455:1011](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-1011) |
+| No Data 목록 영역 (글자 · 틀, Common UX에 없음 (COMM-5-g No Data, 컴포넌트 줄 없음)) | 검색 결과가 없을 때 안내 문구 | TI-STN-05/Case 2-1 | 신규로 만듦 (COMM-5-g No Data 예시 값) | - | [5455:2245](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-2245) |
+| Create New User Popup 틀 (틀, Common UX에 없음 (COMM-5-m Type 1, PC 컴포넌트 없음)) | Popup 바탕 · 테두리 | TI-STN-05-01-P 0, 케이스 조각 | 기존 화면에서 따옴 (asis 3543:579433) | 651×660, 모서리 0, 테두리 #D6DBE1 1 안쪽, 그림자 없음, 여백 40/35/27/40. 안: 제목 1 · 부제 1 · 입력 묶음 5 · 하단 버튼 2 (tobe는 Common UX 높이로 679) | [5455:3139](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-3139) |
+| Popup 타이틀 · 상세 문구 (글자, Popup/Popup Middle Text가 다른 파일 라이브러리 사본이라 같은 파일 원본 없음) | Popup 제목 · 설명 | TI-STN-05-01-P 1 | 기존 화면에서 따옴 (asis Popup/Popup Middle Text) | 제목 Inter Bold 28 #1A1F23 줄높이 140%, 부제 Inter Medium 16 #333333 줄높이 140%, 2줄 | [5455:3139](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-3139) |
+| 입력 라벨 줄 (글자 · 아이콘, Text Input Label 칸에 필수 * · Info 아이콘을 담지 못함) | 입력란 이름, 필수 표시, Tooltip 여는 아이콘 | TI-STN-05-01-P 2 · 3 · 3-1 · 4 · 4-1 · 5 · 6 | 기존 화면에서 따옴 (asis 라벨) | Inter Regular 14 #000000, * #E53E3E, 간격 5, Group/Icon Interface/Info_Circle_Outlined 16 (ID · Temporary Password) | [5455:3139](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-3139) |
+| 입력란 아래 안내 문구 (글자, Text Input Helper는 오류 글 · Complete에서 숨김이라 회색 안내 문구를 담지 못함 — Q9) | Password 자동 생성 안내 · 비밀번호 자동 전송 안내 | TI-STN-05-01-P 4-4 · 6-1, TI-STN-05-03-P 편집 5-1 · Case 1 · Case 2 · Case 3-2 | 기존 화면에서 따옴 (asis Wrap text · 3543:579651) | Inter Regular 12 #5F666E 줄높이 140%, 입력란 아래 5. Text Input Helper로 바꿀 여지: 입력란 아래 문구 | [5455:3139](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-3139) |
+| Dim (바탕 도형, 데이터 없는 틀) | Popup 뒤 화면 가림 | TI-STN-05-01-P, TI-STN-05-02-P, TI-STN-05-03-P 보기 · 편집 | 기존 화면에서 따옴 (asis Container · 3543:579540) | #000000 80%, 1920 × 기획 프레임 높이 | [5455:3137](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-3137) |
+| Temporary Password 오류 문구 (글자, Text Input Password=On Error에 Helper 칸이 없어 오류 문구를 담지 못함 — Q7) | 비밀번호 유효성 실패 문구 | TI-STN-05-01-P/Case 4, TI-STN-05-03-P/Case 1-4 | 기존 화면에서 따옴 (asis 3543:580706 안 Frame 1984080462) | 01-P: Inter Regular 12 #EA3625, 폭 576, 2줄 / 03-P: Interface/Exclamation_Circle_Solid 16 + 간격 5 + 14 Regular #EA3625, 폭 420. Text Input Helper로 바꿀 여지: 오류 메시지 | [5461:1736](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5461-1736) |
+| 케이스 조각 표시 (기획 표시 도형, 데이터 없는 틀) | 케이스 조각의 흐름 · 강조 · 누른 곳 표시 | TI-STN-05-01-P/Case 1 · 2 · 3 · 6, TI-STN-05-02-P/Case 1-2, TI-STN-05-03-P/Case 1-1 · 1-2 · 1-3 · Case 2 1-2 | 기존 화면에서 따옴 (asis 3543:579748 · 3543:580553 · 3543:580871 · 3543:580874 · 3543:580696 · 3543:580925) | 화살표 1 #FF0000 점선 · #000000 실선, 강조 #FF0000 20%, 원 51 · 60 #FF0000 20%(점선 테두리), Copy 강조 사각형 30 테두리 #3242FF 1, 커서 벡터 13×19 | [5461:1736](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5461-1736) |
+| Case 7 조각 틀 (틀, Common UX에 없음 (COMM-5-m Type 1, PC 컴포넌트 없음)) | Admin으로 로그인 시 User Type 줄 | TI-STN-05-01-P/Case 7 | 신규로 만듦 (Popup 틀과 같은 테두리) | - | [5461:1736](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5461-1736) |
+| Account Created Popup 틀 (틀, Common UX에 없음 (COMM-5-m Type 1, PC 컴포넌트 없음)) | 계정 생성 완료 안내 Popup | TI-STN-05-02-P 1, Case 1-1 | 기존 화면에서 따옴 (asis 3543:580934 · 3543:580507) | 543×283, #FFFFFF, 테두리 #D6DBE1 1 안쪽, 모서리 0. 제목 줄(Popup/Popup Middle Text Title 439×28 + Interface/Close 24 #3A3F49), 본문 Body 455×66, 하단 Square L Filled 130×48 1개. 글 3 · 인스턴스 4 | [5455:1333](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-1333) |
+| 임시 비밀번호 노출 Popup (틀, Common UX에 없음 (COMM-5-m Type 1, PC 컴포넌트 없음)) | 메일을 보내지 못했을 때 임시 비밀번호 노출 · 복사 | TI-STN-05-02-P/Case 1-2 · 1-3, TI-STN-05-03-P/Case 2 1-2 · 1-3 | 기존 화면에서 따옴 (asis 3543:580515 · 3543:580534 · 3543:580887 · 3543:580906) | Popup 627×359 · 627×373, 테두리 #D6DBE1 1, 모서리 0. 내용 세로 gap 15: 제목 줄, 본문, 비밀번호 표시 칸 551×89(#FFFFFF, 테두리 #4560CA 1, 모서리 4, 글 Inter Bold 18 #4560CA + File&Folder/Copy_Outlined 24), 안내 글 12 #5F666E, 하단 Square L Filled 130×48. Text Input(COMM-5-t Password Input)로 바꿀 여지: 비밀번호 표시 칸 | [5455:2460](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-2460) |
+| User Details Popup 틀 (틀, Common UX에 없음 (COMM-5-m Type 1, PC 컴포넌트 없음)) | User Details · 비밀번호 변경 완료 Popup 바탕 | TI-STN-05-03-P 보기 · 편집, Case 1-1 ~ 1-5, Case 3-1 · 3-2 | 기존 화면에서 따옴 (asis 3543:579541 · 3543:579611 · 3543:580879) | 651 너비, #FFFFFF, 테두리 #D6DBE1 1 안쪽, 모서리 0, 그림자 없음, 여백 40 | [5455:2909](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-2909) |
+| Popup 제목 · 본문 (인스턴스 (외부 라이브러리 Popup/Popup Middle Text), Common UX에 없음 (COMM-5-m Type 1, PC 컴포넌트 없음)) | Popup 제목, 결과 Popup 본문 | TI-STN-05-02-P · TI-STN-05-03-P 모든 Popup | 기존 화면에서 따옴 (asis 3538:11659 Title · 3538:11666 Body, 같은 파일 원본 없음) | 글꼴만 Pretendard → Inter, 왼쪽 정렬 | [5455:2909](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-2909) |
+| User Type · Password 라벨, 라디오 옆 글 (글자, Circle Radio Button에 글 칸이 없고 라벨에 필수 *를 담지 못함) | 항목 이름 | TI-STN-05-03-P 보기 · 편집 · 케이스 | 기존 화면에서 따옴 (asis 3543:579550 · 3543:579636) | 라벨 14 Regular #000000(* #E53E3E), 라디오 글 14 Medium #364153, 라디오와 글 간격 8, 선택지 간격 24 | [5455:2909](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5455-2909) |
 
 ### 근거로 풀린 것
 
@@ -247,6 +268,12 @@ started: 2026-12-07
 - asis TI-STN-05-03-P/Case 2 패널(`3543:580578`)의 번호 0(저장 뒤 Popup 분기, Confirm_10)은 번호 표시가 없어, 반영 대기 TI-STN-05-03-P-R02대로 편집 7 [Save]에 옮겨 씀 (C3 · C20)
 - 화면 MD 요약과 원본이 다른 곳: asis 화면 MD(`screens/asis/setting/TI-STN-05-03-P.md`) 케이스 절은 Case 1 패널 번호를 `(번호 없음)`으로 적었으나 원본 패널에는 1 · 2 · 3 · 4 번호가 있음 (원본대로 tobe에 씀)
 - 규칙에 없어 판단한 곳: 기획 화면은 Service로 로그인한 모습(Service 계정 행 · 드롭다운 · 라디오 Service 노출)으로, Admin으로 로그인한 모습은 케이스로 그림 (Q21 "모두 그림"과 반영 대기 TI-STN-05-R04 "화면 예시에 Service 계정 행")
+- 원본 케이스와 디스크립션이 다른 곳: asis TI-STN-05-02-P 기획 프레임의 번호 표시 2 · 3 자리가 디스크립션과 반대(2 = [X] 옆, 3 = [OK] 옆). 화면 MD 번호대로 2 = [OK], 3 = [X]에 붙임
+- 원본 케이스와 디스크립션이 다른 곳: asis TI-STN-05-03-P 편집 프레임 · Case 1-2 · Case 3-2의 [Save]가 Enabled로 그려져 있으나 디스크립션 7은 Default 비활성화. asis 그림대로 Enabled로 둠
+- 규칙에 없어 판단한 곳: Popup 제목 · 본문(Popup/Popup Middle Text)은 같은 파일에 원본이 없어 asis가 쓰는 외부 라이브러리 컴포넌트(3538:11659 · 3538:11666)를 인스턴스로 넣음(TI-STN-05-02-P · 03-P). TI-STN-05-01-P는 같은 값의 글로 그림
+- 규칙에 없어 판단한 곳: asis 업데이트 메모 ver/Variant11은 외부 라이브러리 사본이라, 같은 색(#C5B1FE)인 SB ver v0.4에 글 · 글머리를 그대로 넣음 (01-P는 230×36으로 맞춤)
+- 규칙에 없어 판단한 곳: 메뉴 보드 제목 글 상자를 보드 너비로 늘려도 1380에 머물러, asis처럼 `Account` / `Setting` 두 줄로 둠
+- 컴포넌트로 바꿔 크기가 달라진 곳: TI-STN-05 목록 행 60 → Table/Cell 48(리스트 바탕 높이 665로 다시 그림), 입력란 옆 버튼 Square XL 41 → Square M 40(Q8), 라디오 20 → 24 · Text Input M 64로 Popup 높이 몇 px 다름
 
 ## 질문 대기
 
@@ -258,6 +285,9 @@ started: 2026-12-07
 | Q4 | User Details 편집 Email 아래 안내 문구가 계정 생성 문구(`After creating an account, a temporary password will be automatically sent to email.`)와 같음. 계정 수정 화면에서 보일 문구 · 조건 (기존 원본 · 정책서 · Common UX에 없음). 먼저 그림: 기존 | TI-STN-05-03-P 편집 5-1 | | T-IOS 단독 | |
 | Q5 | 목록 머리 Checkbox(전체 선택)를 누를 때 고르는 범위 (지금 페이지의 행 / 검색 결과 전체). COMM-5-q는 Mix Selected 모양만 정함. 먼저 그림: 기존 (머리 Checkbox만 그리고 디스크립션 없음) | TI-STN-05 2 · 3 | | T-IOS 단독 | |
 | Q6 | 비밀번호 변경 완료 Popup(Case 2 1-2) 패널 번호 · 글이 화면과 다름 (패널 2 · 3 · 3-1 · 3-2 · 4 ↔ 화면 번호 표시 1 · 2 · 2-1 · 2-2 · 3 · 4, 타이틀 Temporary Password Issued ↔ 화면 Password Updated, 안내 Copy the generated password and send it to the user. ↔ 화면 Once this window is closed, …). 먼저 그림: 화면 번호 표시 번호에 패널 글을 내용대로 붙이고 글은 원본 그대로 | TI-STN-05-03-P/Case 2 1-2 | | T-IOS 단독 | |
+| Q7 | Text Input Password=On의 Error 상태에 Helper(오류 문구) 칸이 없어 맞는 Variant가 없음. Temporary Password 오류 문구를 글로 따로 그림 (결정표 3-1: Text Input에 맞는 Variant가 없어 Error 상태 + 따로 그린 문구로 그림) | TI-STN-05-01-P/Case 4, TI-STN-05-03-P/Case 1-4 | | T-IOS 단독 | |
+| Q8 | 입력란 옆 버튼([Check ID] · [Generate] · Copy · [Password Reset])의 Size를 COMM-5-c 가르는 법에서 고를 줄이 없음. Square에 맞는 Variant가 없어 입력란 M 높이에 맞춰 Square Outlined M으로 그림 | TI-STN-05-01-P 3-2 · 4-2 · 4-3, TI-STN-05-03-P 편집 3 | | T-IOS 단독 | |
+| Q9 | Text Input Helper는 오류 글(빨강)만 있고 Complete · Disabled에서 숨어, 입력란 아래 회색 안내 문구 상태가 없음. Text Input에 맞는 Variant가 없어 안내 문구를 글로 따로 그림 | TI-STN-05-01-P 4-4 · 6-1, TI-STN-05-03-P 편집 5-1 | | T-IOS 단독 | |
 
 ## 변경 확인
 
