@@ -4666,7 +4666,21 @@
           "44": 37,
           "45": 37,
           "46": 56,
-          "48": 24
+          "51": 37,
+          "52": 75,
+          "53": 37,
+          "54": 37,
+          "55": 37,
+          "56": 37,
+          "57": 37,
+          "58": 37,
+          "59": 56,
+          "60": 56,
+          "61": 56,
+          "62": 56,
+          "63": 56,
+          "64": 56,
+          "66": 24
         },
         "delivery-set/clinician/sheet03.csv": {
           "0": 20,
@@ -4684,7 +4698,9 @@
           "15": 37,
           "16": 56,
           "17": 56,
-          "19": 24
+          "22": 37,
+          "23": 75,
+          "25": 24
         },
         "delivery-set/clinician/sheet04.csv": {
           "0": 20,
@@ -4697,7 +4713,8 @@
           "10": 56,
           "11": 37,
           "12": 37,
-          "14": 24
+          "17": 37,
+          "19": 24
         },
         "delivery-set/clinician/sheet05.csv": {
           "0": 20,
@@ -4780,7 +4797,11 @@
           "14": 56,
           "15": 56,
           "16": 75,
-          "18": 24
+          "21": 75,
+          "22": 56,
+          "23": 37,
+          "24": 37,
+          "26": 24
         },
         "delivery-set/clinician/sheet07.csv": {
           "0": 20,
@@ -4811,7 +4832,9 @@
           "16": 56,
           "17": 75,
           "18": 56,
-          "20": 24
+          "23": 37,
+          "24": 37,
+          "26": 24
         },
         "delivery-set/clinician/sheet09.csv": {
           "0": 20,
@@ -4890,7 +4913,8 @@
           "76": 37,
           "77": 56,
           "78": 56,
-          "80": 24
+          "83": 75,
+          "85": 24
         },
         "delivery-set/clinician/sheet10.csv": {
           "0": 20,
@@ -4919,25 +4943,25 @@
       "images": {
         "delivery-set/clinician/sheet02.csv": [
           {
-            "at": "A51",
+            "at": "A69",
             "w": 1300,
             "h": 855,
             "src": "delivery-set/clinician/images/sheet02_1.png"
           },
           {
-            "at": "A96",
+            "at": "A114",
             "w": 1300,
             "h": 708,
             "src": "delivery-set/clinician/images/sheet02_2.png"
           },
           {
-            "at": "A134",
+            "at": "A152",
             "w": 390,
             "h": 244,
             "src": "delivery-set/clinician/images/sheet02_3.png"
           },
           {
-            "at": "A149",
+            "at": "A167",
             "w": 1300,
             "h": 164,
             "src": "delivery-set/clinician/images/sheet02_4.png"
@@ -4945,13 +4969,13 @@
         ],
         "delivery-set/clinician/sheet03.csv": [
           {
-            "at": "A22",
+            "at": "A28",
             "w": 1300,
             "h": 1066,
             "src": "delivery-set/clinician/images/sheet03_1.png"
           },
           {
-            "at": "A78",
+            "at": "A84",
             "w": 1300,
             "h": 417,
             "src": "delivery-set/clinician/images/sheet03_2.png"
@@ -4959,13 +4983,13 @@
         ],
         "delivery-set/clinician/sheet04.csv": [
           {
-            "at": "A17",
+            "at": "A22",
             "w": 1300,
             "h": 731,
             "src": "delivery-set/clinician/images/sheet04_1.png"
           },
           {
-            "at": "A56",
+            "at": "A61",
             "w": 1300,
             "h": 731,
             "src": "delivery-set/clinician/images/sheet04_2.png"
@@ -5005,19 +5029,19 @@
         ],
         "delivery-set/clinician/sheet06.csv": [
           {
-            "at": "A21",
+            "at": "A29",
             "w": 1300,
             "h": 731,
             "src": "delivery-set/clinician/images/sheet06_1.png"
           },
           {
-            "at": "A60",
+            "at": "A68",
             "w": 1300,
             "h": 1137,
             "src": "delivery-set/clinician/images/sheet06_2.png"
           },
           {
-            "at": "A119",
+            "at": "A127",
             "w": 1300,
             "h": 715,
             "src": "delivery-set/clinician/images/sheet06_3.png"
@@ -5045,13 +5069,13 @@
         ],
         "delivery-set/clinician/sheet08.csv": [
           {
-            "at": "A23",
+            "at": "A29",
             "w": 971,
             "h": 261,
             "src": "delivery-set/clinician/images/sheet08_1.png"
           },
           {
-            "at": "A39",
+            "at": "A45",
             "w": 1300,
             "h": 852,
             "src": "delivery-set/clinician/images/sheet08_2.png"
@@ -5059,7 +5083,7 @@
         ],
         "delivery-set/clinician/sheet09.csv": [
           {
-            "at": "A83",
+            "at": "A88",
             "w": 1300,
             "h": 1704,
             "src": "delivery-set/clinician/images/sheet09_1.png"
@@ -5117,7 +5141,7 @@
     "test-items.csv": "검사 항목 · test-items.csv",
     "test-stages.csv": "검사 단계 · test-stages.csv"
   },
-  "updatedAt": "2026-12-08T01:23:43.035Z",
+  "updatedAt": "2026-12-08T02:16:57.226Z",
   "importedFrom": {
     "team": "cureca",
     "id": "glossary",
