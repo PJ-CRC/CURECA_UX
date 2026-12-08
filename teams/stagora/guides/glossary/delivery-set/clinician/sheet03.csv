@@ -16,11 +16,11 @@ No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (
 41,B,Validation messages - Email verification (CL-LOG-03),Text,The verification code has expired. Please request a new one.,인증번호가 만료되었습니다. 다시 발급해주세요.,Der Bestätigungscode ist abgelaufen. Bitte fordern Sie einen neuen an.,,El código de verificación ha caducado. Solicite uno nuevo.,,Il codice di verifica è scaduto. Richiedine uno nuovo.,,Le code de vérification a expiré. Veuillez en demander un nouveau.,,O código de verificação expirou. Solicite um novo.,,Common-txt-102 (shared)
 42,B,Validation messages - Email verification (CL-LOG-03),Text,A verification code has been sent to your email. (Resend N/5),입력하신 이메일로 인증번호가 발송되었습니다. (재발송 N/5),Ein Bestätigungscode wurde an Ihre E-Mail-Adresse gesendet. (Erneut senden N/5),,Se ha enviado un código de verificación a su correo electrónico. (Reenviar N/5),,Un codice di verifica è stato inviato alla tua email. (Invia di nuovo N/5),,Un code de vérification a été envoyé à votre adresse e-mail. (Renvoyer N/5),,Um código de verificação foi enviado para o seu e-mail. (Reenviar N/5),,Common-txt-483 (shared)
 ,,,,,,,,,,,,,,,,
-Strings on the screen that are not in the language set yet (no String ID),,,,,,,,,,,,,,,,
-"For reference only. These strings have no String ID yet, so there are no translations to review. They will be added to the language set later.",,,,,,,,,,,,,,,,
-No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),
-,A,Link button to resend the verification code,Button,,인증번호 재발송,,,,,,,,,,,
-,B,First sentence of the message when the verification limit is exceeded (similar key: Common-txt-484),Message,,인증 가능 횟수를 초과하여 계정이 비활성화되었습니다.,,,,,,,,,,,
+Strings not in the language set,,,,,,,,,,,,,,,,
+"These strings are shown on the screens below but were not found in the language set (candidates for new strings). They have no red number on the images. ""Remarks"" gives the Figma frame ID.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),Remarks
+N13,A,Link button to resend the verification code,Button,,인증번호 재발송,,,,,,,,,,,Figma frame ID: 790:17312
+N14,B,First sentence of the message when the verification limit is exceeded (similar key: Common-txt-484),Message,,인증 가능 횟수를 초과하여 계정이 비활성화되었습니다.,,,,,,,,,,,Figma frame ID: 790:19854
 ,,,,,,,,,,,,,,,,
 Reference images,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,

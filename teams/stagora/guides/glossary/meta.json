@@ -4377,8 +4377,6 @@
       }
     },
     "delivery-clinician": {
-      "title": "전달용 언어셋 › 임상의",
-      "source": "delivery-set/clinician/source/Clinician_service_language_review_v1.97.xlsx",
       "sheets": {
         "delivery-set/clinician/sheet01.csv": "How to read",
         "delivery-set/clinician/sheet02.csv": "01 Sign In",
@@ -4406,6 +4404,7 @@
         "delivery-set/clinician/sheet01.csv": [
           159,
           495,
+          131,
           131,
           131
         ],
@@ -4604,6 +4603,8 @@
         "delivery-set/clinician/sheet09.csv": "A4:Q78",
         "delivery-set/clinician/sheet10.csv": "A4:Q18"
       },
+      "title": "전달용 언어셋 › 임상의",
+      "source": "delivery-set/clinician/source/Clinician_service_language_review_v1.97.xlsx",
       "heights": {
         "delivery-set/clinician/sheet01.csv": {
           "0": 20,
@@ -4615,11 +4616,12 @@
           "8": 37,
           "9": 37,
           "11": 37,
-          "15": 37,
-          "17": 37,
-          "20": 37,
-          "21": 56,
-          "23": 37
+          "12": 56,
+          "16": 37,
+          "18": 37,
+          "21": 37,
+          "22": 56,
+          "24": 37
         },
         "delivery-set/clinician/sheet02.csv": {
           "0": 20,
@@ -4666,6 +4668,7 @@
           "44": 37,
           "45": 37,
           "46": 56,
+          "48": 24,
           "51": 37,
           "52": 75,
           "53": 37,
@@ -4674,13 +4677,11 @@
           "56": 37,
           "57": 37,
           "58": 37,
-          "59": 56,
-          "60": 56,
-          "61": 56,
-          "62": 56,
-          "63": 56,
-          "64": 56,
-          "66": 24
+          "59": 37,
+          "60": 37,
+          "61": 37,
+          "62": 37,
+          "64": 24
         },
         "delivery-set/clinician/sheet03.csv": {
           "0": 20,
@@ -4698,6 +4699,7 @@
           "15": 37,
           "16": 56,
           "17": 56,
+          "19": 24,
           "22": 37,
           "23": 75,
           "25": 24
@@ -4713,6 +4715,7 @@
           "10": 56,
           "11": 37,
           "12": 37,
+          "14": 24,
           "17": 37,
           "19": 24
         },
@@ -4797,6 +4800,7 @@
           "14": 56,
           "15": 56,
           "16": 75,
+          "18": 24,
           "21": 75,
           "22": 56,
           "23": 37,
@@ -4832,6 +4836,7 @@
           "16": 56,
           "17": 75,
           "18": 56,
+          "20": 24,
           "23": 37,
           "24": 37,
           "26": 24
@@ -4913,6 +4918,7 @@
           "76": 37,
           "77": 56,
           "78": 56,
+          "80": 24,
           "83": 75,
           "85": 24
         },
@@ -4943,28 +4949,34 @@
       "images": {
         "delivery-set/clinician/sheet02.csv": [
           {
-            "at": "A69",
+            "at": "A67",
             "w": 1300,
             "h": 855,
             "src": "delivery-set/clinician/images/sheet02_1.png"
           },
           {
-            "at": "A114",
+            "at": "A112",
             "w": 1300,
             "h": 708,
             "src": "delivery-set/clinician/images/sheet02_2.png"
           },
           {
-            "at": "A152",
+            "at": "A150",
             "w": 390,
             "h": 244,
             "src": "delivery-set/clinician/images/sheet02_3.png"
           },
           {
-            "at": "A167",
+            "at": "A165",
             "w": 1300,
             "h": 164,
             "src": "delivery-set/clinician/images/sheet02_4.png"
+          },
+          {
+            "at": "A176",
+            "w": 1300,
+            "h": 2625,
+            "src": "delivery-set/clinician/images/sheet02_5.png"
           }
         ],
         "delivery-set/clinician/sheet03.csv": [
@@ -5141,7 +5153,7 @@
     "test-items.csv": "검사 항목 · test-items.csv",
     "test-stages.csv": "검사 단계 · test-stages.csv"
   },
-  "updatedAt": "2026-12-08T02:16:57.226Z",
+  "updatedAt": "2026-12-08T06:16:35.290Z",
   "importedFrom": {
     "team": "cureca",
     "id": "glossary",

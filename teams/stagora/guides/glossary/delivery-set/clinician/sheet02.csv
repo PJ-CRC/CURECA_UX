@@ -61,23 +61,21 @@ Por favor, selecione o serviço que deseja usar.",,Common-txt-420 (shared)
 29,C,Service selection pop-up (CM-LOG-01-P),Text,Laboratory,검사실,Labor,,Laboratorio,,Laboratorio,,Laboratoire,,Laboratório,,Common-txt-422 (shared)
 30,D,Validation messages – Sign in (CM-LOG),Text,Please check your ID or password again.,아이디 또는 비밀번호를 다시 확인해주세요.,Bitte überprüfen Sie Ihre ID oder Ihr Passwort erneut.,,"Por favor, verifique su ID o contraseña nuevamente.",,Verifica nuovamente il tuo ID o la password.,,Veuillez vérifier à nouveau votre identifiant ou votre mot de passe.,,"Por favor, verifique novamente seu ID ou senha.",,Common-txt-93 (shared)
 ,,,,,,,,,,,,,,,,
-Strings on the screen that are not in the language set yet (no String ID),,,,,,,,,,,,,,,,
-"For reference only. These strings have no String ID yet, so there are no translations to review. They will be added to the language set later.",,,,,,,,,,,,,,,,
-No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),
-,A,Login restriction alert - title,Title / label,,로그인 제한 안내,,,,,,,,,,,
-,A,Login restriction alert - body,Message,,본 서비스는 $씨젠 의료재단$ 소속 사용자만 이용 가능합니다. 현재 입력한 계정 정보를 다시 한번 확인해 주세요.,,,,,,,,,,,
-,A,Test card on the sign-in page,Title / label,,주요 Analyte 3종 검사,,,,,,,,,,,
-,A,Test card on the sign-in page,Text,(3 viruses),,,,,,,,,,,,
-,A,Test card on the sign-in page,Title / label,,주요 Analyte 19종 동시 검사,,,,,,,,,,,
-,A,Test card on the sign-in page,Text,"(12 viruses, 7 bacteria)",,,,,,,,,,,,
-,A,Placeholder of the ID (email) field,Placeholder,example@seegene.com,,,,,,,,,,,,
-,D,Contact link on the sign-in page,Button,,문의하기,,,,,,,,,,,
-,-,"Test card - other cases (CM-LOG Case 1, not in the images)",Title / label,,주요 Analyte -종 검사,,,,,,,,,,,
-,-,"Test card - other cases (CM-LOG Case 1, not in the images)",Title / label,,주요 Analyte -종 동시 검사,,,,,,,,,,,
-,-,"Test card - other cases (CM-LOG Case 1, not in the images)",Title / label,,H. pylori & 항생제 내성 유전자 2종 검사,,,,,,,,,,,
-,-,"Test card - other cases (CM-LOG Case 1, not in the images)",Text,(2 bacteria),,,,,,,,,,,,
-,-,"Test card - other cases (CM-LOG Case 1, not in the images)",Title / label,,결핵/비결핵항산균 검사,,,,,,,,,,,
-,-,"Test card - other cases (CM-LOG Case 1, not in the images)",Title / label,,Test 건 수,,,,,,,,,,,
+Strings not in the language set,,,,,,,,,,,,,,,,
+"These strings are shown on the screens below but were not found in the language set (candidates for new strings). They have no red number on the images. ""Remarks"" gives the Figma frame ID.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),Remarks
+N1,A,Login restriction alert - title,Title / label,,로그인 제한 안내,,,,,,,,,,,Figma frame ID: 790:19749
+N2,A,Login restriction alert - body,Message,,본 서비스는 $씨젠 의료재단$ 소속 사용자만 이용 가능합니다. 현재 입력한 계정 정보를 다시 한번 확인해 주세요.,,,,,,,,,,,Figma frame ID: 790:19749
+N3,A,Test card on the sign-in page,Title / label,,주요 Analyte 3종 검사,,,,,,,,,,,Figma frame ID: 790:19559
+N4,A,Test card on the sign-in page,Text,(3 viruses),,,,,,,,,,,,Figma frame ID: 790:19559
+N5,A,Test card on the sign-in page,Title / label,,주요 Analyte 19종 동시 검사,,,,,,,,,,,Figma frame ID: 790:19559
+N6,A,Test card on the sign-in page,Text,"(12 viruses, 7 bacteria)",,,,,,,,,,,,Figma frame ID: 790:19559
+N7,A,Placeholder of the ID (email) field,Placeholder,example@seegene.com,,,,,,,,,,,,Figma frame ID: 790:19559
+N8,D,Contact link on the sign-in page,Button,,문의하기,,,,,,,,,,,Figma frame ID: 790:19809
+N9,E,Test card - other cases (CM-LOG Case 1),Title / label,,주요 Analyte -종 검사,,,,,,,,,,,Figma frame ID: 790:18822
+N10,E,Test card - other cases (CM-LOG Case 1),Title / label,,주요 Analyte -종 동시 검사,,,,,,,,,,,Figma frame ID: 790:18822
+N11,E,Test card - other cases (CM-LOG Case 1),Title / label,,H. pylori & 항생제 내성 유전자 2종 검사,,,,,,,,,,,Figma frame ID: 790:18629
+N12,E,Test card - other cases (CM-LOG Case 1),Title / label,,결핵/비결핵항산균 검사,,,,,,,,,,,Figma frame ID: 790:18752
 ,,,,,,,,,,,,,,,,
 Reference images,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
@@ -180,3 +178,14 @@ Image C – Service selection pop-up (CM-LOG-01-P),,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 Image D – Validation messages – Sign in (CM-LOG),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image E – Test cards - other cases (CM-LOG Case 1),,,,,,,,,,,,,,,,
