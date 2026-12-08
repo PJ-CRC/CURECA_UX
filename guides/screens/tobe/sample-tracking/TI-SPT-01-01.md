@@ -10,7 +10,7 @@ date: 2026.10.08
 author: 정다예
 client_mode: []
 user_type: [Service, Admin, User]
-policies: [POL-SMP-001 · DS-0045, POL-SMP-002, POL-SMP-008, POL-LOD-003]
+policies: [POL-SMP-001, POL-SMP-002, POL-SMP-008, POL-LOD-003]
 basis: 2026-12-08 18:28 · history 04c15ba52
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-07 13:28
@@ -281,12 +281,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | RP2 | 화면 0 · 디스크립션 1 | LID-SPT-048 |
 | RP3 | 화면 0 · 디스크립션 1 | LID-SPT-049 |
 | PB | 화면 0 · 화면 1 · 디스크립션 1 | LID-SPT-050 |
-| GI-V | 디스크립션 1 | |
-| GI-B1 | 화면 0 · 디스크립션 1 | |
-| GI-B2 | 화면 0 · 디스크립션 1 | |
-| GI-P | 디스크립션 1 | |
-| Allplex HPV28 | 화면 0 · 디스크립션 1 | |
-| STI-12 | 화면 0 · 디스크립션 1 | |
+| GI-V | 디스크립션 1 | LID-SPT-051 |
+| GI-B1 | 화면 0 · 디스크립션 1 | LID-SPT-052 |
+| GI-B2 | 화면 0 · 디스크립션 1 | LID-SPT-053 |
+| GI-P | 디스크립션 1 | LID-SPT-054 |
+| Allplex HPV28 | 화면 0 · 디스크립션 1 | LID-SPT-055 |
+| STI-12 | 화면 0 · 디스크립션 1 | LID-SPT-056 |
 | Sputum | 화면 0 · 화면 3 | LID-STN-477 |
 | Thinprep | 화면 0 | LID-STN-479 |
 | Surepath | 화면 0 | LID-STN-478 |
