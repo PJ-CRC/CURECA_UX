@@ -126,11 +126,11 @@ started: 2026-12-08
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q1 | 2026-12-08 | 1단계 · 예외 (IA와 화면 이름이 다름) | 상세 Popup 이름: IA "Details", 화면 "Sample tube details". 어느 쪽으로 맞출지 (TI-SVS-01-R01 답과 함께) | TI-SVS-01-P · LI-SVS-01-P 패널 화면 이름 · 팝업 제목, `ia/ia-screens.csv` | | |
-| Q2 | 2026-12-08 | 1단계 · 절차 5번 질문 6 | Sample Tube Setting (TI-SVS-01) 화면 이름 (TI-SVS-01-R01) | TI-SVS-01 · LI-SVS-01 | | |
-| Q3 | 2026-12-08 | 1단계 · 절차 5번 질문 6 | Sample Tube Details (TI-SVS-01-P) [Delete] 확인 Confirm (TI-SVS-01-P-R01) | TI-SVS-01-P 보기 #4 | | |
-| Q4 | 2026-12-08 | 1단계 · 절차 5번 질문 6 | 입력 값 조건을 이번에 정할지 (TI-SVS-01-R02) | TI-SVS-01 · TI-SVS-01-P Modify | | |
-| Q5 | 2026-12-08 | 1단계 · 절차 5번 질문 7 | 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | |
+| Q1 | 2026-12-08 | 1단계 · 예외 (IA와 화면 이름이 다름) | 상세 Popup 이름: IA "Details", 화면 "Sample tube details". 어느 쪽으로 맞출지 (TI-SVS-01-R01 답과 함께) | TI-SVS-01-P · LI-SVS-01-P 패널 화면 이름 · 팝업 제목, `ia/ia-screens.csv` | 질문 대기 없이 두고 정하지 않음 | Tube Setting Details (2026-12-08) |
+| Q2 | 2026-12-08 | 1단계 · 절차 5번 질문 6 | Sample Tube Setting (TI-SVS-01) 화면 이름 (TI-SVS-01-R01) | TI-SVS-01 · LI-SVS-01 | | Tube Setting (2026-12-08) |
+| Q3 | 2026-12-08 | 1단계 · 절차 5번 질문 6 | Sample Tube Details (TI-SVS-01-P) [Delete] 확인 Confirm (TI-SVS-01-P-R01) | TI-SVS-01-P 보기 #4 | | 안 1 기존 삭제 확인 창 같이 씀 — Confirm_036 (2026-12-08) |
+| Q4 | 2026-12-08 | 1단계 · 절차 5번 질문 6 | 입력 값 조건을 이번에 정할지 (TI-SVS-01-R02) | TI-SVS-01 · TI-SVS-01-P Modify | | 반영 (2026-12-08) |
+| Q5 | 2026-12-08 | 1단계 · 절차 5번 질문 7 | 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 · 2단계로 (2026-12-08) |
 
 ## 이 작업의 논의 대상
 
