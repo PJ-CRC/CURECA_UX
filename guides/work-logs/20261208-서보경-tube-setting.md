@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · Tube Setting (SVS)
 cids: [TI-SVS-01, TI-SVS-01-P, LI-SVS-01, LI-SVS-01-P]
-policies: []
+policies: [POL-TST-009]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5373-273140 (작업방 UX-AI-TEST · Tube Setting_tobe(작업중) 페이지)
 test: false
@@ -24,12 +24,12 @@ started: 2026-12-08
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-08 | 요청자 확인 (2026-12-08) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | |
+| 2. 근거 · 분석 | | | 논의 대상 DS-0050 (논의 중), 질문 대기 Q1 · Q2, 변경 확인 C1 ~ C6 |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 절차 1번부터 (1단계 끝, 요청자 답 Q1 ~ Q5 반영)
+이어서 작업할 곳: 2단계 · 절차 6번 근거 확인(Q6 ~ Q9, DS-0050) 보냄, 답 기다림 (다시 읽을 곳: flow/2-evidence.md 절차 6번 "답을 받은 뒤" · 마침 점검 / 작업 기록 "근거" 정책 수정 범위 · "요청자 확인" · discussions/DS-0050.md)
 
 ## 요청
 
@@ -83,18 +83,18 @@ started: 2026-12-08
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: 목록 위 `100` 드롭다운(한 페이지에 보이는 개수) 설명이 없음 (COMM-5-g에 있는지 3단계에서 봄) | TI-SVS-01 #2 · LI-SVS-01 #2 | 3단계 | |
-| 2 | 1. 기능 정의가 안 된 요소: 목록 정렬 "등록일 내림차순"인데 목록에 등록일 열이 없고 Modified Date/Time만 있음 | TI-SVS-01 #4 · LI-SVS-01 #3 | 3단계 질문 대기 | |
+| 1 | 1. 기능 정의가 안 된 요소: 목록 위 `100` 드롭다운(한 페이지에 보이는 개수) 설명이 없음 (COMM-5-g에 있는지 3단계에서 봄) | TI-SVS-01 #2 · LI-SVS-01 #2 | 3단계 | C3 |
+| 2 | 1. 기능 정의가 안 된 요소: 목록 정렬 "등록일 내림차순"인데 목록에 등록일 열이 없고 Modified Date/Time만 있음 | TI-SVS-01 #4 · LI-SVS-01 #3 | 3단계 질문 대기 | Q1 |
 | 3 | 1. 기능 정의가 안 된 요소: [Search] "&검색어% Like 검색" 표현 (COMM-5-s 검색 정의로 풀 수 있는지 3단계에서 봄) | TI-SVS-01 #1-2 · LI-SVS-01 #1-2 | 3단계 | |
-| 4 | 2. Alert · Confirm 보완 필요 지점: [Add]로 만든 빈 행에서 [Save] 없이 다른 행을 누를 때 묻는지 없음 (Modify #1 이탈 정의가 신규 생성에도 걸리는지) | TI-SVS-01-P 보기 #1 · Modify #1 | 2단계 | |
-| 5 | 4. 기존 화면과 기준 자료를 대어 볼 곳: Sample Type 목록(Swab ~ Semen) · Bottom Type 목록 · Socket Type Group(G10 ~ G50) · No.(None, 1 ~ 9) 값이 기준데이터 · POL-TST-009와 같은지 | TI-SVS-01-P Modify #2-1 · #3 · #4 | 2단계 | |
-| 6 | 5. 대상 화면에서 찾은 고칠 점: 코드 칸 이름이 T 상세 `LIS Code`, L 상세 `LIS Tube Code`로 다름 (ver 메모 v2.1.11 「LIS Code → LIS Tube Code」), 목록 열 순서 T `System Code \| LIS Code` · L `LIS Code \| System Code` (ver 메모 「SYS Code ↔ LIS Tube Code」 순서 변경) | TI-SVS-01-P · LI-SVS-01-P 상세 · TI-SVS-01 · LI-SVS-01 목록 | 3단계 질문 대기 | |
-| 7 | 5. 대상 화면에서 찾은 고칠 점: 필수 표시(*)가 L 상세에만 Height · Cap Size · Body Size · Type에 있음 (T 상세는 System Code · Name · Group · No.만) | TI-SVS-01-P · LI-SVS-01-P 상세 | 3단계 질문 대기 | |
+| 4 | 2. Alert · Confirm 보완 필요 지점: [Add]로 만든 빈 행에서 [Save] 없이 다른 행을 누를 때 묻는지 없음 (Modify #1 이탈 정의가 신규 생성에도 걸리는지) | TI-SVS-01-P 보기 #1 · Modify #1 | 2단계 | 근거로 풀림 (TI-SVS-01-P Modify #1 「신규 생성 or 편집 화면 이탈」 · Confirm_012) |
+| 5 | 4. 기존 화면과 기준 자료를 대어 볼 곳: Sample Type 목록(Swab ~ Semen) · Bottom Type 목록 · Socket Type Group(G10 ~ G50) · No.(None, 1 ~ 9) 값이 기준데이터 · POL-TST-009와 같은지 | TI-SVS-01-P Modify #2-1 · #3 · #4 | 2단계 | C2 · Bottom Type · Socket Type은 관련 자료 없음 (3단계 요소 결정으로) |
+| 6 | 5. 대상 화면에서 찾은 고칠 점: 코드 칸 이름이 T 상세 `LIS Code`, L 상세 `LIS Tube Code`로 다름 (ver 메모 v2.1.11 「LIS Code → LIS Tube Code」), 목록 열 순서 T `System Code \| LIS Code` · L `LIS Code \| System Code` (ver 메모 「SYS Code ↔ LIS Tube Code」 순서 변경) | TI-SVS-01-P · LI-SVS-01-P 상세 · TI-SVS-01 · LI-SVS-01 목록 | 3단계 질문 대기 | Q2 |
+| 7 | 5. 대상 화면에서 찾은 고칠 점: 필수 표시(*)가 L 상세에만 Height · Cap Size · Body Size · Type에 있음 (T 상세는 System Code · Name · Group · No.만) | TI-SVS-01-P · LI-SVS-01-P 상세 | 3단계 질문 대기 | DS-0050 |
 | 8 | 5. 대상 화면에서 찾은 고칠 점: `Pagenation` → `Pagination` | TI-SVS-01 #5 · LI-SVS-01 #4 | 3단계 | |
 | 9 | 5. 대상 화면에서 찾은 고칠 점: 목록 검색 입력 안내 `Enter LIS code` · `Enter system code` → `Enter LIS Code` · `Enter System Code` (상세 화면과 같게), 목록 머리 `Cap size (mm)` → `Cap Size (mm)` (상세와 같게) | TI-SVS-01 · LI-SVS-01 #1 · 목록 머리 | 3단계 | |
 | 10 | 5. 대상 화면에서 찾은 고칠 점: 예시 값 `SYS-0010` → `SYS-010` | TI-SVS-01 · LI-SVS-01 목록 10번째 줄 | 3단계 | |
 | 11 | 5. 대상 화면에서 찾은 고칠 점: L 세부정의 예시 화면에 L에는 없는 [Add]가 그려짐 → [Add] 뺌 | LI-SVS-01 / 세부정의 | 3단계 | |
-| 12 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: TI-SVS-01-R02 입력 값 조건 (System Code · LIS Code 형식 · 중복 허용, Height · Cap Size · Body Size 입력 범위) — POL-TST-009 · 기준데이터로 풀리는지 봄, 못 풀면 3단계 질문 대기 | TI-SVS-01-P Modify #2 · TI-SVS-01-R02 | 2단계 | |
+| 12 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: TI-SVS-01-R02 입력 값 조건 (System Code · LIS Code 형식 · 중복 허용, Height · Cap Size · Body Size 입력 범위) — POL-TST-009 · 기준데이터로 풀리는지 봄, 못 풀면 3단계 질문 대기 | TI-SVS-01-P Modify #2 · TI-SVS-01-R02 | 2단계 | DS-0050 |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -210,11 +210,16 @@ started: 2026-12-08
 | Q3 | 2026-12-08 | 1단계 · 절차 5번 질문 6 | Sample Tube Details (TI-SVS-01-P) [Delete] 확인 Confirm (TI-SVS-01-P-R01) | TI-SVS-01-P 보기 #4 | | 안 1 기존 삭제 확인 창 같이 씀 — Confirm_036 (2026-12-08) |
 | Q4 | 2026-12-08 | 1단계 · 절차 5번 질문 6 | 입력 값 조건을 이번에 정할지 (TI-SVS-01-R02) | TI-SVS-01 · TI-SVS-01-P Modify | | 반영 (2026-12-08) |
 | Q5 | 2026-12-08 | 1단계 · 절차 5번 질문 7 | 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 · 2단계로 (2026-12-08) |
+| Q6 | 2026-12-08 | 2단계 · 절차 6번 질문 1 | 정책서 > POL-TST-009 Tube Setting 필수 입력 항목 (DS-0050) | TI-SVS-01-P Modify · LI-SVS-01-P | | |
+| Q7 | 2026-12-08 | 2단계 · 절차 6번 질문 1 | 정책서 > POL-TST-009 Tube Setting 코드 중복 (DS-0050) | TI-SVS-01-P Modify System Code · LIS Code | | |
+| Q8 | 2026-12-08 | 2단계 · 절차 6번 질문 1 | 정책서 > POL-TST-009 Tube Setting 치수 입력 범위 (DS-0050) | TI-SVS-01-P Modify #2 | | |
+| Q9 | 2026-12-08 | 2단계 · 절차 6번 | 2단계를 마치고 3단계로 넘어갈지 | 요건 1 | | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0050 | 논의 중 | Tube Setting 입력 값 조건(필수 항목 · 코드 중복 · 치수 범위), POL-TST-009 `alerts`에 Confirm_036 | |
 
 ## 이 작업이 남긴 것
 
