@@ -87,6 +87,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Flexible Extraction | 화면 3 · 화면 4 | LID-EVT-052 |
 | Shows the sample count breakpoint for optimal device allocation. | 화면 4 | LID-STN-164 |
 | Optimized for high-throughput testing. Provides relatively short TAT, but costs may increase with fewer samples. | 화면 4 | LID-STN-165 |
-| Suitable for few samples with lower cost. However, TAT may increase as the number of samples increases. | 화면 4 | |
+| Suitable for few samples with lower cost. However, TAT may increase as the number of samples increases. | 화면 4 | LID-STN-166 |
 | * The samples count is calculated based on the cost values entered for each device. | 화면 4 | LID-STN-167 |
 | OK | 화면 1 | LID-RUN-011 |
