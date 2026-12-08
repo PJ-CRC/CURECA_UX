@@ -1881,16 +1881,24 @@ html.doc-ro [data-staleok]{display:none}
     var files = meta.overview && all.indexOf(meta.overview) >= 0 ? [meta.overview] : [];
     units.forEach(function(x){ if (/^@book:/.test(x.u)) { var k = x.u.slice(6); all.forEach(function(p){ if (inB[p] === k) files.push(p); }); } else files.push(x.u); });
     all.forEach(function(p){ if (files.indexOf(p) < 0) files.push(p); });
-    return { action: 'toc', id: id, files: files, titles: titles, groups: groups, by: user() };
+    return { action: 'toc', id: id, files: files, titles: titles, groups: groups, sig: meta.tocSig || '', by: user() };
   }
   /* 저장 뒤 다시 읽고 보던 곳(같은 파일 · 단계, 없으면 같은 이름)을 다시 연다 */
   function tocReload(file){
     var c = cur, f = file || (c && c.file), lv = file ? null : c && c.level, lb = c && c.label;
     return load().then(function(){ var s = (f ? secs.filter(function(x){ return x.file === f && (lv == null || x.level === lv); })[0] : null) || secs.filter(function(x){ return x.label === lb; })[0]; if (s && s !== cur) show(s.id); });
   }
+  /* 저장하는 동안(다시 읽기까지)은 끌기 · 이름 바꾸기를 막는다(2026-12-08 점검): 저장 중에 한 번 더 고치면 아직 옛 목차(meta)로 만든 내용을 보내 앞 변경이 되돌아갔다.
+     서버가 「다른 곳에서 바뀜」(목차 지문이 다름)으로 거절하면 새 목차를 다시 읽는다 */
+  var tocBusy = false;
   function tocTreeSave(msg){
-    var p = tocPayload(TOCD); TOCD = null;
-    return post('/api/guides', p).then(function(){ toast(msg || '목차를 저장했습니다.'); return tocReload(); }, function(e){ tree(''); WB.alert('목차를 저장하지 못했습니다.\n' + (e && e.message || e)); });
+    var p = tocPayload(TOCD); TOCD = null; tocBusy = true;
+    return post('/api/guides', p).then(function(){ toast(msg || '목차를 저장했습니다.'); return tocReload(); }, function(e){
+      var m = e && e.message || String(e);
+      WB.alert('목차를 저장하지 못했습니다.\n' + m);
+      if (/다른 곳에서 이 문서의 목차가 바뀌었습니다/.test(m)) return tocReload();
+      tree('');
+    }).then(function(){ tocBusy = false; }, function(){ tocBusy = false; });
   }
   /* [+ 항목 추가]: 빈 글(md) · 빈 표(csv) · 올린 md/csv. 저장 위치 = UX 문서 폴더 기준 경로를 직접 입력하거나 지금 있는 폴더에서 고른다 */
   function tocAddOpen(){
@@ -1961,6 +1969,7 @@ html.doc-ro [data-staleok]{display:none}
     var clr = function(){ T0.querySelectorAll('.dz-b,.dz-a,.dz-in').forEach(function(x){ x.classList.remove('dz-b', 'dz-a', 'dz-in'); }); };
     T0.addEventListener('dragstart', function(e){
       var li = e.target.closest && e.target.closest('li[data-tk]'); if (!li || !tocEditable()) return;
+      if (tocBusy) { e.preventDefault(); toast('목차를 저장하는 중입니다. 잠시 뒤에 해 주세요.'); return; }
       src = li.dataset.tk; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', ''); e.dataTransfer.setDragImage(li.querySelector(':scope > .node'), 14, 14); } catch (x) {}
       setTimeout(function(){ li.classList.add('dragging'); }, 0);
     });
@@ -1985,6 +1994,7 @@ html.doc-ro [data-staleok]{display:none}
     /* 이름 바꾸기: 그 자리의 이름이 입력칸으로 바뀐다(Enter · 칸 밖 = 저장, Esc = 취소). 위 항목(하위가 있는 항목)은 그 항목 이름, 이름 있는 묶음은 묶음 이름 */
     T0.addEventListener('dblclick', function(e){
       var li = e.target.closest('li[data-tk]'); if (!li || !tocEditable() || e.target.closest('.tw')) return;
+      if (tocBusy) { toast('목차를 저장하는 중입니다. 잠시 뒤에 해 주세요.'); return; }
       var b = li.querySelector(':scope > .node'); if (!b || !b.contains(e.target)) return;
       e.preventDefault(); var sl = window.getSelection && window.getSelection(); if (sl) sl.removeAllRanges();
       TOCD = tocModel(); var o = tocFind(li.dataset.tk); if (!o) { TOCD = null; return; }

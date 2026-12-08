@@ -19,7 +19,8 @@ const nn = (v) => (v == null ? '' : String(v));
 
 const DOC_PATH = /[\\/]\.history[\\/](guides|minutes|teams[\\/]([^\\/]+)[\\/](guides|minutes))[\\/]/;
 // 개발(프로그램 · 시스템 규칙)을 고친 차례는 통째로 세지 않는다 — 그 차례의 Figma · 문서 작업은 시험으로 본다
-const DEV_PATH = /[\\/](node|pages|docs[\\/]claude|figma_plugin|tools|workbench)[\\/]|[\\/](CLAUDE\.md|RELEASE_NOTES\.md|VERSION|[^\\/]+\.(ps1|sh|bat|pl))$/i;
+// workbench/tmp(서브에이전트 결과 · curl 본문 같은 임시 파일)는 개발로 보지 않는다(2026-12-08 점검: 그 차례 · 그 대화의 문서 · Figma 작업이 통째로 빠졌다)
+const DEV_PATH = /[\\/](node|pages|docs[\\/]claude|figma_plugin|tools)[\\/]|[\\/]workbench[\\/](?!tmp[\\/])|[\\/](CLAUDE\.md|RELEASE_NOTES\.md|VERSION|[^\\/]+\.(ps1|sh|bat|pl))$/i;
 const EDIT_TOOLS = /^(Edit|Write|MultiEdit|NotebookEdit)$/;
 
 function userText(m) {
@@ -66,16 +67,25 @@ function savedIndex() {
   return (t0, t1) => out.find((x) => x.ms >= t0 - 2000 && x.ms <= t1 + 60000) || null;
 }
 // 세션 파일 하나 → 차례들 [{start, end, text, agent, tools[], msgs Map(id → message)}]
+/* 2026-12-08 점검:
+   - 백그라운드 작업 알림 · 예약 작업(<task-notification> · <scheduled-task>)은 사람 메시지가 아니다 → 새 차례로 나누지 않는다(감시 세션에서 알림 뒤 차례가 채팅으로 세져 두 번 셌다)
+   - 감시 세션(첫 사람 메시지가 「[Workbench」)은 그 뒤 차례도 모두 감시 몫(opt.agent)
+   - 차례 도중 10분 넘게 멈춰 반만 읽힌 차례: 다음에 이어 읽은 줄은 그 차례(opt.carry {text, agent, j})로 붙인다(예전에는 버려 적게 셌다) */
+const NOT_HUMAN = /^\s*<(task-notification|scheduled-task|system-reminder)\b/;
 function turnsOf(txt) { return turnsOfLines(txt.split('\n')); }
-function turnsOfLines(lines) {
-  const out = []; let cur = null;
+function turnsOfLines(lines, opt) {
+  opt = opt || {}; const out = []; let cur = null;
   for (const l of lines) {
     if (!l || !/"type":"(user|assistant)"/.test(l)) continue; let m; try { m = JSON.parse(l); } catch (e) { continue; }
     const ts = Date.parse(m.timestamp || ''); if (isNaN(ts)) continue;
     if (m.type === 'user' && !m.isMeta && !m.isSidechain) {
       const t = userText(m);
-      if (t != null) { cur = { start: ts, end: ts, text: t, agent: /^\s*\[Workbench/.test(t), tools: [], msgs: new Map() }; out.push(cur); continue; }
+      if (t != null && !NOT_HUMAN.test(t)) {
+        const ag = !!opt.agent || /^\s*\[Workbench/.test(t); if (!out.length && !opt.carry && opt.first) opt.agent = ag;
+        cur = { start: ts, end: ts, text: t, agent: ag, tools: [], msgs: new Map() }; out.push(cur); continue;
+      }
     }
+    if (!cur && opt.carry) { const c = opt.carry; cur = { start: ts, end: ts, text: nn(c.text), agent: !!c.agent, tools: [], msgs: new Map(), prev: c.j || null }; out.push(cur); }
     if (!cur) continue;
     if (m.type === 'assistant' && m.message) {
       cur.end = ts;
@@ -112,13 +122,23 @@ async function sweep() {
     } catch (e) { continue; }
     // 대화 창에서 Workbench 요청 · 작업을 처리한 차례는 그 요청 · 작업 사용량으로 이미 남는다(usage.record가 ID가 적힌 대화 기록의 「진행 중」 구간을 셈)
     //  → 그 구간과 겹치고 그 ID를 다룬 차례는 여기서 빼 두 번 세지 않는다(2026-12-04 점검)
-    const inRun = (t) => runIdx.some((w) => t.start <= w.b && t.end >= w.a && (t.text.includes(w.id) || JSON.stringify(t.tools).includes(w.id)));
-    const all = turnsOfLines(lines), turns = all.filter((t) => !t.agent && !inRun(t));
+    //  그 ID가 이 대화 어디에든 적혀 있으면(ids) 그 구간과 겹치는 차례는 ID가 없어도 뺀다(2026-12-08 점검: usage.record는 ID가 적힌 대화의 구간 안 전부를 센다)
+    const ids = new Set(core.arr(was.ids)); for (const l of lines) for (const x of l.matchAll(/\b[RJ]\d{3,}\b/g)) ids.add(x[0]);
+    const inRun = (t) => runIdx.some((w) => t.start <= w.b && t.end >= w.a && (ids.has(w.id) || t.text.includes(w.id) || JSON.stringify(t.tools).includes(w.id)));
+    const opt = { agent: !!was.ag, first: !was.off, carry: was.tail || null };
+    const all = turnsOfLines(lines, opt), turns = all.filter((t) => !t.agent && !inRun(t));
     // 개발 대화(어느 차례에서든 프로그램 · 시스템 규칙을 고친 대화): Figma만 쓴 차례는 시험으로 보고 세지 않는다. UX 문서를 실제로 바꾼 차례만
     const devSession = was.dev || turns.some((t) => judge(t.tools, isProj).dev);
     const hit = [];
-    for (const t of turns) { const j = judge(t.tools, isProj, saved, t.start, t.end); if (devSession) j.figma = false; if (j.doc || j.figma) hit.push({ t, j }); }
-    st.files[key] = { at: mt, off: size, dev: devSession };
+    for (const t of turns) {
+      const j = judge(t.tools, isProj, saved, t.start, t.end);
+      if (t.prev) { j.doc = j.doc || !!t.prev.doc; j.figma = j.figma || !!t.prev.figma; if (!j.team) j.team = nn(t.prev.team); if (!j.fileKey) j.fileKey = nn(t.prev.fileKey); }   // 이어 읽은 차례 = 앞부분 판정을 잇는다
+      if (devSession) j.figma = false; t.j = j; if (j.doc || j.figma) hit.push({ t, j });
+    }
+    // 마지막 차례(다음에 이어 읽을 줄이 붙을 수 있음)와 이 대화에 나온 요청 · 작업 ID를 적어 둔다. 감시 몫 · 요청 처리로 뺀 차례는 이어 읽어도 뺀다(agent)
+    const lt = all[all.length - 1];
+    const tail = lt ? { text: nn(lt.text).slice(0, 300), agent: !!lt.agent || inRun(lt), j: lt.j ? { doc: !!lt.j.doc, figma: !!lt.j.figma, team: nn(lt.j.team), fileKey: nn(lt.j.fileKey) } : null } : (was.tail || null);
+    st.files[key] = { at: mt, off: size, dev: devSession, ag: !!opt.agent, ids: [...ids].slice(-200), tail };
     if (!hit.length) continue;
     const s = { calls: 0, input: 0, cacheWrite: 0, cacheRead: 0, output: 0, usd: 0 }, models = {}, n = (v) => Number(v) || 0;
     for (const { t } of hit) for (const msg of t.msgs.values()) {

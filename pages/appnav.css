@@ -316,6 +316,7 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .appnav-pop .it.msg .b{display:block;margin-top:3px;font-size:12.5px;line-height:1.5;color:var(--nav-ink2);white-space:pre-wrap;word-break:break-word}
 .appnav-pop .it.msg .s{white-space:normal}
 .appnav-pop .it.msg .rp{margin-left:6px;padding:1px 8px}
+.appnav-pop .it.msg a.rp{text-decoration:none;display:inline-block}   /* 동시 수정 알림의 [문서 열기](2026-12-08) */
 .appnav-pop .it.msg .nr{margin-left:4px;color:var(--nav-ink2);cursor:help}   /* 답장할 수 없음(2026-12-04) */
 /* 페이지 CSS가 위쪽 메뉴 · 알림 창에 새지 않게(2026-12-03): 내 정보 등 페이지의 전역 label · select · textarea 규칙이
    팀 라벨(「팀」이 위로 뜸)과 메시지 쓰는 칸에 걸렸다. 표시(display)는 화면 폭 규칙(.lb 숨김)이 정하므로 건드리지 않는다 */

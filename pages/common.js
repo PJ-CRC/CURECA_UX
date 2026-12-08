@@ -309,7 +309,18 @@
           opt = Object.assign({}, opt, { headers: h });
         }
       } catch (e) {}
-      return f0.call(this, url, opt);
+      /* 2026-12-08 점검: 다른 탭에서 로그아웃 · 비밀번호 초기화 · 계정 중지로 로그인이 풀리면 열린 화면은 예전 데이터를 보이며 저장할 때만 오류가 났다
+         → API가 401(로그인 필요)이면 로그인 화면으로 보낸다(로그인 뒤 이 화면으로 돌아옴) */
+      return f0.call(this, url, opt).then(function(r){
+        try {
+          var u2 = typeof url === 'string' ? url : (url && url.url) || '', p2 = u2.indexOf(location.origin) === 0 ? u2.slice(location.origin.length) : u2;
+          if (r.status === 401 && /^\/api\//.test(p2) && !/^\/api\/(login|me\/password)/.test(p2) && !/Login\.html$/.test(location.pathname) && !window.__wbToLogin) {
+            window.__wbToLogin = true;
+            setTimeout(function(){ location.href = '/Login.html?next=' + encodeURIComponent(location.pathname + location.search); }, 50);
+          }
+        } catch (e) {}
+        return r;
+      });
     };
     window.fetch.__wbModel = true;
   }

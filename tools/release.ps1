@@ -44,7 +44,7 @@ if ($Publish) {
 # ── 프로그램 파일 목록 ──
 # 화면 파일(html · appnav · common.js)은 pages/ 폴더째 넣는다(아래 폴더 목록). 주소는 그대로이고 서버가 pages/에서 찾는다
 $files = 'VERSION','Figma AI Run.bat','Figma AI Run (Terminal).command','guide_server.ps1','guide_server_mac.pl',
-  'Common_UX_Changelog.md','RELEASE_NOTES.md','CLAUDE.md','README.md','tools\google-sheet-bridge.gs','tools\app_icon\FigmaAIRun.ico','tools\app_icon\icon_1024.png'
+  'Common_UX_Changelog.md','RELEASE_NOTES.md','CLAUDE.md','README.md','.claude\launch.json','tools\google-sheet-bridge.gs','tools\app_icon\FigmaAIRun.ico','tools\app_icon\icon_1024.png'
 $wb = 'edit_requests.json','watch_requests.ps1','watch_requests.pl','agent.ps1','agent.pl','launch_win.ps1','history_sync.ps1','history_sync.sh','github_login.ps1','github_login.sh','update.ps1','update.sh','git_remote.txt','usage.ps1','usage.pl','pricing.json','removed_files.txt'
 $list = New-Object System.Collections.Generic.List[string]
 foreach ($f in $files) { $list.Add($f) }
@@ -52,14 +52,15 @@ foreach ($f in $wb) { $list.Add("workbench\$f") }
 # 프로토타입 · 프로젝트(Figma 파일)는 PC마다 따로라 넣지 않는다(기본 프로젝트 · 예시 프로토타입 없음)
 # 배포에서 뺄 docs 파일이 생기면 여기 정규식에 더한다
 $skip = '^node[\\/]tools[\\/]'   # 배포에서 뺄 파일: Node 서버 비교 시험 도구(개발 PC 전용)
-foreach ($d in 'pages','node','docs','figma_plugin','.claude','Figma AI Run.app') {
+# .claude는 launch.json만(위 목록) 넣는다(2026-12-08 점검: 폴더째 넣어 나중에 생길 settings.json · worktrees 등이 확인 없이 모든 PC로 퍼질 수 있었다)
+foreach ($d in 'pages','node','docs','figma_plugin','Figma AI Run.app') {
   Get-ChildItem -LiteralPath (Join-Path $Src $d) -Recurse -File -Force | Where-Object { $_.Name -ne 'settings.local.json' } | ForEach-Object { $rel = $_.FullName.Substring($Src.Length + 1); if ($rel -notmatch $skip) { $list.Add($rel) } }
 }
 # 내용을 바꿔 넣는 파일: 수정 요청은 PC마다 따로 쌓이므로 빈 목록(저장소에 없어도 된다), README는 브랜치 안내 줄을 release용으로
 $readme = [IO.File]::ReadAllText((Join-Path $Src 'README.md'), $Utf8) -replace '(?m)^<!-- branch-line -->.*$', '<!-- branch-line -->> **이 브랜치: `release`** — 배포본. 직접 고치지 않는다. 작업자 PC가 자동 업데이트로 받는다.'
 $override = @{ 'workbench\edit_requests.json' = $Utf8.GetBytes('{"version":1,"items":[]}'); 'README.md' = $Utf8.GetBytes($readme) }
 foreach ($rel in $list) { if (-not $override.ContainsKey($rel) -and -not (Test-Path -LiteralPath (Join-Path $Src $rel))) { throw "없는 파일: $rel" } }
-$macLaunch = $Utf8.GetBytes("{`n  `"version`": `"0.0.1`",`n  `"configurations`": [`n    {`n      `"name`": `"guide-sync`",`n      `"runtimeExecutable`": `"perl`",`n      `"runtimeArgs`": [`"guide_server_mac.pl`", `"8765`"],`n      `"port`": 8765`n    }`n  ]`n}`n")
+$macLaunch = $Utf8.GetBytes("{`n  `"version`": `"0.0.1`",`n  `"configurations`": [`n    {`n      `"name`": `"guide-sync`",`n      `"runtimeExecutable`": `"bash`",`n      `"runtimeArgs`": [`"node/run_mac.sh`", `"--port`", `"8765`"],`n      `"port`": 8765`n    }`n  ]`n}`n")
 
 # ── 체험판(-Demo): 뺄 파일 · 바꿔 넣을 파일 · 글자 바꾸기 ──
 $demoRep = @()

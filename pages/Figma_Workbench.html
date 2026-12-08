@@ -2718,10 +2718,12 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
 
   /* 작업 파일 정하기: 주소의 ?p= → 시작 안내 3단계 링크의 파일 → 마지막으로 본 탭. 기본 프로젝트는 없다
      (셋 다 없으면 시작 안내로 안내하고 멈춘다) → 그 프로젝트의 라벨 · 캡처 메타 · 목록 · 작업 대기열을 불러온다 */
-  var NO_LINK = {};
+  var NO_LINK = {}, NO_SERVER = {};
   var getJ = function(u){ return fetch(u, { cache: 'no-store' }).then(function(r){ return r.json(); }).catch(function(){ return null; }); };
   (location.protocol === 'file:' ? Promise.reject() : Promise.all([getJ('/api/setup'), getJ('/api/projects')]))
     .then(function(r){
+      // 둘 다 받지 못함 = 서버가 아직 안 떴거나 다시 뜨는 중(업데이트 · 절전에서 깸). 「작업 파일 없음」으로 잘못 안내하지 않고 기다렸다 다시 연다(2026-12-08 점검)
+      if (!r[0] && !r[1]) throw NO_SERVER;
       var sf = parseFig(r[0] && r[0].state && r[0].state.figmaUrl);
       PROJ = (r[1] && r[1].projects) || [];
       TEAMP = (r[1] && r[1].team && r[1].team.items) || [];
@@ -2775,6 +2777,10 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       window.addEventListener('focus', function(){ loadGA(); });   // UX 문서 탭에서 적용하고 돌아오면 바로
     })
     .catch(function(x){
+      if (x === NO_SERVER) {
+        $('wb').innerHTML = '<div class="nolink" role="status"><b>Workbench 서버에 연결하는 중입니다</b><p>서버가 켜지는 중이거나 다시 뜨는 중입니다. 몇 초 뒤 저절로 다시 엽니다. 계속 이 화면이면 Figma AI Run을 다시 실행해 주세요.</p></div>';
+        setTimeout(function(){ location.reload(); }, 4000); return;
+      }
       if (x !== NO_LINK) throw x;
       /* 작업 링크가 없음: 시작 안내 3단계로 */
       $('wb').innerHTML = '<div class="nolink"><b>작업할 Figma 파일이 정해지지 않았습니다</b><p>시작 안내 3단계에 작업할 Figma 링크를 넣으면 그 파일(프로젝트)로 Workbench가 열립니다.</p><a class="btn primary" href="Setup.html#s3">시작 안내 3단계로</a></div>';

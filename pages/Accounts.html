@@ -401,6 +401,8 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     var writes = MENUS.filter(function(m){ return levelOf(m.key) === 'write'; }).map(function(m){ return m.key; });
     var b = { action: sel ? 'update' : 'add', id: $('fId').value.trim().toLowerCase(), name: $('fName').value.trim(), pw: $('fPw').value, menus: menus, writes: writes, approves: approvesOf(), manages: managesOf(), teams: teamsOf() };
     if (sel) b.active = $('fActive').checked;
+    /* 2026-12-08 점검: 연 때의 수정 시각을 보내 그사이 다른 관리자가 바꾼 것을 덮어쓰지 않게(서버가 다르면 거절) */
+    if (sel) { var was = ITEMS.filter(function(x){ return x.id === sel; })[0]; b.base = was && was.updatedAt != null ? was.updatedAt : null; }
     if (!sel && !menus.length && !(await WB.confirm('사용할 메뉴가 하나도 없습니다.\n로그인하면 「시작 안내」 · 「내 정보」만 보입니다. 이대로 만들까요?', { ok: '만들기' }))) return;
     var cur = sel && ITEMS.filter(function(x){ return x.id === sel; })[0];
     var teamMenu = MENUS.filter(function(m){ return m.team && menus.indexOf(m.key) >= 0; }).map(function(m){ return m.label; });
@@ -412,7 +414,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     if (!(cur && cur.admin) && !b.teams.length && teamMenu.length && !(await WB.confirm('소속 팀이 없습니다.\n' + teamMenu.join(' · ') + ' 메뉴는 쓸 수 없습니다. 이대로 저장할까요?', { ok: '저장' }))) return;
     $('saveBtn').disabled = true;
     post(b).then(function(){ var id = b.id; return load(false).then(function(){ pick(id); say(sel === id && b.action === 'add' ? '계정을 만들었습니다. 아이디 · 비밀번호를 본인에게 알려 주세요.' : '저장했습니다.', true); }); })
-      .catch(function(err){ say(err.message); }).then(function(){ $('saveBtn').disabled = false; });
+      .catch(function(err){ say(err.message); if (/그사이 다른 곳에서 이 계정이 바뀌었습니다/.test(err.message)) { var id = sel; return load(false).then(function(){ pick(id); say(err.message); }); } }).then(function(){ $('saveBtn').disabled = false; });
   });
   $('delBtn').addEventListener('click', async function(){
     if (!sel || !(await WB.confirm('「' + sel + '」 계정을 지울까요?\n지우면 그 사람은 로그인할 수 없습니다.', { ok: '지우기', danger: true }))) return;

@@ -227,7 +227,21 @@ module.exports = function register(on, h) {
     // 요청은 공유 변경 이력({이 PC slug}_R번호.json, 초기화 뒤의 것)에 남은 번호도 넘긴다(2026-12-08 BREX_GRAM_2 R003 개발 요청):
     //  새로 설치해 요청 목록이 비면 R001부터 다시 세어 예전 이력 파일을 덮어썼다
     if (k === 'R') n = Math.max(n, ownHistMax() + 1);
+    // 공유 사용량 기록({이 PC slug}_R번호 · _J번호.json)에 남은 번호도 넘긴다(2026-12-08 점검): 작업(J)은 새로 설치하면 J001부터 다시 세어
+    //  예전 사용량 · 연관 항목 찾기 기록을 덮어썼고, 요청(R)도 지운 요청처럼 변경 이력 없이 사용량만 남은 번호를 다시 썼다
+    n = Math.max(n, ownUsageMax(k) + 1);
     return Math.max(n, fl + 1);
+  }
+  function ownUsageMax(k) {
+    const re = new RegExp('^' + C.pcSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '_' + k + '(\\d+)\\.json$'); let m = 0;
+    try { for (const x of fs.readdirSync(C.histUsage)) { const r = re.exec(x); if (r) { const v = parseInt(r[1], 10) || 0; if (v > m) m = v; } } } catch (e) {}
+    return m;
+  }
+  // 사람이 지운 요청(되살리지 않게, 2026-12-08 점검): 지우기가 변경 이력 파일을 못 지운 경우(OneDrive · 백신 잠금) 1분 뒤 되살리기가 다시 넣었다
+  const delFile = path.join(C.root, 'workbench', '.req_deleted.json');
+  function markDeleted(it) {
+    if (!it) return; const d = core.readJson(delFile) || {}; const ids = core.arr(d.ids).filter((x) => x && x.id !== nn(it.id));
+    ids.push({ id: nn(it.id), uid: nn(it.uid), at: core.now() }); try { core.writeJson(delFile, { ids: ids.slice(-500) }); } catch (e) {}
   }
   function ownHist() {   // 이 PC 요청의 변경 이력(초기화 뒤의 것) [{num, name, e}]
     const re = new RegExp('^' + C.pcSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '_R(\\d+)\\.json$'), out = [];
@@ -243,12 +257,16 @@ module.exports = function register(on, h) {
     const have = new Set(items.map((x) => nn(x.id))), add = [];
     const own = ownHist().filter((x) => ['대기', '보류', '진행 중'].includes(nn(x.e.status)) && !have.has(nn(x.e.reqId || ('R' + String(x.num).padStart(3, '0')))));
     if (!own.length) return add;
+    const dels = core.arr((core.readJson(delFile) || {}).ids), gone = new Set(dels.map((x) => nn(x && x.uid)).filter(Boolean)), goneId = new Set(dels.map((x) => nn(x && x.id)).filter(Boolean));
     const taken = new Set();
     try { for (const n of fs.readdirSync(C.histEntries)) { if (!n.endsWith('.json') || n.startsWith(C.pcSlug + '_')) continue; const o = core.readJson(path.join(C.histEntries, n)); if (o && o.takeover && o.takeover.entry && nn(o.status) !== '완료') taken.add(nn(o.takeover.entry)); } } catch (e) {}
     for (const { name, e } of own) {
       if (taken.has(name) || (e.handoff && e.handoff.take)) continue;
       const id = nn(e.reqId) || name.split('_').pop();
       if (!/^R\d+$/.test(id) || have.has(id)) continue;
+      // 사람이 지운 요청 · 다른 PC가 남긴 기록(PC 이름이 겹쳐 slug가 같은 경우)은 되살리지 않는다(2026-12-08 점검)
+      if ((nn(e.uid) && gone.has(nn(e.uid))) || (!nn(e.uid) && goneId.has(id))) continue;
+      if (nn(e.pc) && nn(e.pc) !== C.pcName) continue;
       const imgs = []; let k = 0;
       for (const a of core.arr(e.images).filter(Boolean)) {
         const src = path.join(C.histDir, nn(a)); if (!/^attach\/[^\\/]+\.jpg$/.test(nn(a)) || !core.exists(src)) continue;
@@ -455,6 +473,16 @@ module.exports = function register(on, h) {
   }
   on('POST', '/api/jobs', async ({ req, body, T }) => {
     const b = await body();
+    /* Origin null = Figma 플러그인. 그런데 아무 웹 페이지의 샌드박스 iframe도 같은 값을 보낼 수 있어(2026-12-08 점검), 플러그인이 하는 일만 받는다:
+       플러그인 종류(캡처 · 목록 · 글 · 채우기 · 옮기기) 작업을 집기(take) · 상태 바꾸기(update). 그 밖(add 등)은 막는다 -
+       예전에는 외부 페이지가 prototype · guide-edit 작업을 쌓아 text에 적은 지시를 감시 Claude가 그대로 처리할 수 있었다 */
+    if (String(req.headers.origin) === 'null') {
+      const PK = ['capture', 'catalog', 'text', 'fill', 'transfer'], a = nn(b.action);
+      if (a !== 'take' && a !== 'update') throw new Error('Figma 플러그인은 이 작업을 할 수 없습니다.');
+      const cur = nn(b.id) ? core.arr((core.readJson(C.jobFile) || {}).items).find((x) => x && x.id === nn(b.id)) : null;
+      const k = cur ? nn(cur.kind) : a === 'take' ? nn(b.kind) : '';
+      if (!PK.includes(k)) throw new Error('Figma 플러그인은 이 작업을 할 수 없습니다.');
+    }
     if (nn(b.action) === 'auto-plan') {
       const key = nn(b.fileKey); if (!h.testKey(key)) throw new Error('잘못된 파일 키입니다.');
       if (!core.canWrite(req, ['workbench'])) throw new Error(core.roMsg('workbench'));
@@ -604,6 +632,8 @@ module.exports = function register(on, h) {
         break;
       }
       case 'take': {
+        // 화면에서 집기(사용량 경고 [지금 시작] 등)는 쓰기 권한이 하나라도 있어야(2026-12-08 점검). Claude · 플러그인은 그대로
+        if (!core.anyWrite(req)) throw new Error('읽기 권한만 있는 계정은 작업을 시작할 수 없습니다.');
         if (b.id) hit = items.find((x) => x.id === nn(b.id) && x.status === '대기') || null;
         else { const c = items.filter((x) => x.kind === nn(b.kind) && x.fileKey === nn(b.fileKey) && x.status === '대기'); hit = c.length ? c[c.length - 1] : null; }
         if (hit) { hit.status = '진행 중'; hit.takenBy = nn(b.by); hit.takenAt = now; hit.updatedAt = now; }
@@ -629,8 +659,8 @@ module.exports = function register(on, h) {
         // 사람이 멈춘 작업은 Claude가 다시 바꾸지 못한다(멈춘 줄 모르고 이어 하던 세션이 덮어쓰지 않게)
         if (nn(hit.status) === '취소' && hit.stopped && !core.isBrowser(req)) throw new Error(`사람이 멈춘 작업입니다: ${hit.id}. 처리하지 말고 멈추세요.`);
         if (nn(b.status) === '진행 중' && nn(hit.status) === '진행 중' && !b.force) throw new Error(`이미 진행 중인 작업입니다(다른 Claude 세션이 처리 중): ${hit.id}. 이 작업은 건너뛰세요.`);
-        // 끝난 작업을 다시 집지 않기(F6): 「완료」 · 「실패」를 「진행 중」으로 바꾸려 하면 거절(다시 하려면 새 작업)
-        if (nn(b.status) === '진행 중' && ['완료', '실패'].includes(nn(hit.status)) && !b.force) throw new Error(`이미 끝난 작업입니다(${nn(hit.status)}): ${hit.id}. 이 작업은 건너뛰세요.`);
+        // 끝난 작업을 다시 집지 않기(F6): 「완료」 · 「실패」를 「진행 중」으로 바꾸려 하면 거절(다시 하려면 새 작업). force로도 안 된다(2026-12-08 점검 - force는 「이미 진행 중」에만)
+        if (nn(b.status) === '진행 중' && ['완료', '실패'].includes(nn(hit.status))) throw new Error(`이미 끝난 작업입니다(${nn(hit.status)}): ${hit.id}. 이 작업은 건너뛰세요.`);
         // 작업 사용량 자동 기록(2026-11-26): 「진행 중」 구간(runs)을 적어 두고, 「진행 중」을 벗어나면 서버가 남긴다(요청 R과 같음). 예전에는 Claude가 POST /api/usage를 직접 불렀다
         if (b.status && nn(b.status) !== nn(hit.status)) {
           if (nn(b.status) === '진행 중') hit.startedAt = now;
@@ -1094,6 +1124,8 @@ module.exports = function register(on, h) {
     if (b.action === 'toc') {
       if (!core.canWrite(req, ['guide'])) throw new Error(core.roMsg('guide'));
       const gid = nn(b.id), { gm, files, units } = tocDoc(gid), set = new Set(files);
+      // 화면이 연 뒤 다른 곳(다른 PC · Claude · 다른 탭)에서 목차가 바뀌었으면 덮어쓰지 않는다. sig가 없는 예전 화면은 예전처럼
+      if (b.sig != null && nn(b.sig) !== core.tocSig(gm)) throw new Error('다른 곳에서 이 문서의 목차가 바뀌었습니다. 새 목차를 다시 읽었으니 한 번 더 해 주세요.');
       const ord = core.arr(b.files).map(nn).filter((p, i, a) => set.has(p) && a.indexOf(p) === i);
       gm.files = ord.concat(files.filter((p) => !ord.includes(p)));
       const tt = Object.assign({}, gm.titles || {}), bt = (b.titles && typeof b.titles === 'object') ? b.titles : {};
@@ -1188,6 +1220,11 @@ module.exports = function register(on, h) {
         dir = path.resolve(base, ...(sub ? sub.split('/') : []));
       }
       if (path.relative(path.resolve(T.guideRoot), dir).startsWith('..')) throw new Error('UX 문서 폴더 밖에는 만들 수 없습니다.');
+      /* 2026-12-08 점검: 이 문서 폴더 밖은 지금 항목이 쓰는 폴더(tocDirs 목록, 예 ../alert)만 - 다른 문서 폴더나 UX 문서 폴더 바로 아래에 새 폴더를 만들 수 있었다.
+         「폴더가 곧 목록」 문서(folderList)는 원본 폴더 바로 아래 파일만 목차에 보이므로(api.js folderFiles) 하위 폴더에 넣으면 목차에 안 보였다 */
+      const inDoc = !path.relative(path.join(T.guideRoot, gid), dir).startsWith('..');
+      if (!inDoc && !new Set(tocDirList(gid, gm, files).map((x) => x.dir)).has(sub)) throw new Error('이 문서 폴더 밖에는 지금 항목이 쓰는 폴더에만 넣을 수 있습니다: ' + nn(b.path || b.dir));
+      if (gm.folderList && path.resolve(dir) !== path.resolve(base)) throw new Error('이 문서는 원본 폴더의 파일이 곧 목차라, 원본 폴더(' + (gid + '/' + (fdir ? fdir + '/' : '')) + ') 바로 아래에만 넣을 수 있습니다.');
       const stem = (oneLine(b.file, 60).replace(/\.(md|csv)$/i, '') || title).replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/-+/g, '-').replace(/^[-_.]+|[-.]+$/g, '').slice(0, 60) || 'item';
       const pre = sub ? sub + '/' : '';
       let nm = stem + '.' + ext, n = 2;
@@ -1643,9 +1680,11 @@ module.exports = function register(on, h) {
   });
 
   // ── POST /api/history {action: add | sync} — 요청 없이 채팅으로 고친 것을 이력에 남기기 · 깃 동기화 바로 ──
-  on('POST', '/api/history', async ({ body, q, T }) => {
+  on('POST', '/api/history', async ({ req, body, q, T }) => {
     const b = await body();
     if (b.action === 'add') {
+      // 공유 작업 기록 더하기: 화면에서는 쓰기 권한(변경 이력 · Workbench)이 있어야(2026-12-08 점검). Claude(curl)는 그대로
+      if (!core.canWrite(req, ['history', 'workbench'])) throw new Error(core.roMsg('history'));
       const title = nn(b.title).trim(), text = nn(b.text).trim();
       if (!title && !text) throw new Error('작업 내용을 입력해 주세요.');
       const name = C.pcSlug + '_' + stamp();
@@ -1759,6 +1798,8 @@ module.exports = function register(on, h) {
       core.setPw(a, nn(b.pw)); core.saveAccount(a);
     } else if (act === 'update') {
       const a = core.readAccount(id); if (!a) throw new Error('계정을 찾지 못했습니다: ' + id);
+      // 화면이 연 뒤 다른 곳(다른 관리자 · 깃 동기화 · 본인 비밀번호 바꾸기)에서 바뀌었으면 덮어쓰지 않는다(2026-12-08 점검). base가 없는 예전 화면은 그대로
+      if (b.base !== undefined && nn(b.base) !== nn(a.updatedAt)) throw new Error('그사이 다른 곳에서 이 계정이 바뀌었습니다. 목록을 다시 읽었으니 확인한 뒤 다시 저장해 주세요.');
       const oldName = nn(a.name);
       if (nn(b.name).trim()) a.name = nn(b.name).trim();
       if (!a.admin) {
@@ -1798,7 +1839,9 @@ module.exports = function register(on, h) {
   // ── POST /api/shutdown — 서버 끄기(이 서버에서 연 페이지만) ──
   on('POST', '/api/shutdown', async ({ req, res, sendJson }) => {
     const o = req.headers.origin; if (o && o !== `http://localhost:${C.port}`) throw new Error('허용되지 않은 요청입니다.');
-    sendJson(res, 200, { ok: true }); console.log(`\n  [${core.now()}] 종료 요청으로 서버를 껐습니다.`); setTimeout(() => process.exit(0), 200);
+    if (!core.anyWrite(req)) throw new Error('읽기 권한만 있는 계정은 서버를 끌 수 없습니다.');   // 2026-12-08 점검
+    sendJson(res, 200, { ok: true }); console.log(`\n  [${core.now()}] 종료 요청으로 서버를 껐습니다.`);
+    require('./sync').waitIdle(30000).then(() => setTimeout(() => process.exit(0), 200));   // 깃 동기화가 합치는 중이면 끝난 뒤(2026-12-08 점검)
   }, { readSafe: true });
 
   // ── POST /api/setup · /api/setup/launch — 시작 안내 저장 · 앱 실행 버튼 ──
@@ -1877,6 +1920,8 @@ module.exports = function register(on, h) {
       const s = core.readSetup();
       // 옛 링크로 되돌리지 않기(2026-11-25): 화면이 알던 링크(figmaUrlWas)와 지금 링크가 다르면 그사이 Workbench 작업 페이지 바꾸기 등으로 바뀐 것 — 거절하고 다시 보게 한다
       if (b.figmaUrl != null && b.figmaUrlWas != null && nn(b.figmaUrlWas) !== nn(s.figmaUrl) && nn(b.figmaUrl) !== nn(s.figmaUrl)) throw new Error(`작업 링크가 그사이 다른 곳에서 바뀌었습니다(지금: ${nn(s.figmaUrl) || '없음'}). 칸을 지금 값으로 다시 채웠으니 확인한 뒤 바꿀 때만 다시 누르세요.`);
+      // 이미 정한 작업 링크를 바꾸면 작업 페이지가 바뀐다 - Workbench 쓰기 권한이 있어야(2026-12-08 점검: Workbench의 「작업 페이지로」는 막는데 여기는 열려 있었다). 처음 정하기는 그대로
+      if (b.figmaUrl != null && nn(s.figmaUrl) && nn(b.figmaUrl) !== nn(s.figmaUrl) && !core.canWrite(req, ['workbench'])) throw new Error(core.roMsg('workbench') + ' (작업 링크 바꾸기)');
       for (const k of ['done', 'user', 'figmaUrl', 'autoAt', 'autoWatch']) if (b[k] != null) s[k] = b[k];
       // 시작 안내에서 고른 방법(2026-11-13): Figma 연결 = plugin | token, Claude 연결 = app | cli
       if (['plugin', 'token'].includes(nn(b.figmaWay))) s.figmaWay = nn(b.figmaWay);
@@ -2013,9 +2058,11 @@ module.exports = function register(on, h) {
         let n = seqNext(items, 'R');
         const rid = 'R' + String(n).padStart(3, '0');
         const imgs = saveAttach(rid, b.images);
+        // 작성자: 로그인을 쓰는 화면에서 온 요청은 지금 로그인한 사람(2026-12-08 점검 - 로그아웃 전 열어 둔 탭의 이름 칸 값이 남아 다른 사람 이름으로 저장됐다)
+        const by = (core.isBrowser(req) && core.authRequired() && core.currentUser() && core.meName()) || nn(b.by);
         // pageId(2026-11-27): 페이지 이름이 바뀌면(Inventory_tobe → Inventory_tobe(진행중)) 이름만으로는 Workbench 「이 페이지」 목록에서 빠졌다
         const it = { id: rid, uid: core.pcCode() + '-' + rid, team: b.team ? nn(b.team) : T.team, nodeId: nn(b.nodeId), frame: nn(b.frame), page: nn(b.page), pageId: pageIdOf(b.fileKey, b.page, b.pageId), fileKey: nn(b.fileKey), fileName: nn(b.fileName),
-          editable: !!b.editable, type: nn(b.type), priority: nn(b.priority), layout: nn(b.layout), text: txt, status: '대기', note: '', author: nn(b.by), updatedBy: nn(b.by), createdAt: now, updatedAt: now };
+          editable: !!b.editable, type: nn(b.type), priority: nn(b.priority), layout: nn(b.layout), text: txt, status: '대기', note: '', author: by, updatedBy: by, createdAt: now, updatedAt: now };
         if (imgs.length) it.images = imgs;
         if (pickModel(b.model)) it.model = pickModel(b.model);
         if (pickEffort(b.effort)) it.effort = pickEffort(b.effort);
@@ -2047,8 +2094,8 @@ module.exports = function register(on, h) {
       case 'update': {
         const hit = find();
         if (nn(b.status) === '진행 중' && nn(hit.status) === '진행 중' && !b.force) throw new Error(`이미 진행 중인 요청입니다(다른 Claude 세션이 처리 중): ${hit.id}. 이 요청은 건너뛰세요.`);
-        // 끝난 요청을 다시 집지 않기(2026-11-13 점검 F6): 「완료」를 Claude가 「진행 중」으로 바꾸려 하면 거절. 다시 하려면 사람이 Workbench 「다시 진행」(→ 대기)
-        if (nn(b.status) === '진행 중' && nn(hit.status) === '완료' && !b.force) throw new Error(`이미 끝난 요청입니다: ${hit.id}. 이 요청은 건너뛰세요(다시 하려면 Workbench에서 「다시 진행」).`);
+        // 끝난 요청을 다시 집지 않기(2026-11-13 점검 F6, force로도 안 됨 2026-12-08): 「완료」를 Claude가 「진행 중」으로 바꾸려 하면 거절. 다시 하려면 사람이 Workbench 「다시 진행」(→ 대기)
+        if (nn(b.status) === '진행 중' && nn(hit.status) === '완료') throw new Error(`이미 끝난 요청입니다: ${hit.id}. 이 요청은 건너뛰세요(다시 하려면 Workbench에서 「다시 진행」).`);
         // 사람이 멈춘 요청: 「다시 진행」(→ 대기)으로 풀기 전에는 Claude가 진행 중 · 완료로 바꾸지 못한다(멈춘 줄 모르고 이어 하던 세션이 덮어쓰지 않게)
         //  2026-11-17: force로도 넘지 못하고, 멈춤을 푸는 것(→ 대기)은 화면(사람)에서만 — 끊겼다 이어 하던 Claude가 force · 대기로 풀던 구멍을 막음
         if (hit.stopped && nn(hit.status) === '보류') {
@@ -2188,7 +2235,7 @@ module.exports = function register(on, h) {
         items = [it].concat(items); histFromRequest(it); break;
       }
       case 'delete': {
-        items = items.filter((i) => i.id !== b.id); histRemove(b.id);
+        markDeleted(items.find((i) => i.id === b.id)); items = items.filter((i) => i.id !== b.id); histRemove(b.id);
         if (/^R\d+$/.test(nn(b.id))) core.rmGlob(attachDir, (x) => x.startsWith(b.id + '_'));
         break;
       }

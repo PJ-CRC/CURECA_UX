@@ -399,6 +399,7 @@ function readGuides(T) {
   for (const name of dirNames(T.guideRoot)) {
     if (name === '_apply') continue;
     const dd = path.join(T.guideRoot, name), m = core.readJson(path.join(dd, 'meta.json')); if (!m) continue;
+    m.tocSig = core.tocSig(m);   // 목차 지문(목차 저장 때 그사이 바뀌었는지 본다 - writes.js toc). files를 바꾸기 전 meta.json 그대로
     m.id = name;   // 문서 ID = 폴더 이름(이름을 바꾼 문서도 폴더 기준)
     const isFiles = m.format === 'files', rd = path.join(dd, 'rev'), revs = [], RW = require('./revwho'), LB = RW.localBy();
     const files = fileNames(rd);
@@ -688,7 +689,8 @@ on('GET', '/api/agent/hold', () => {
   const a = agentInfo(), h = core.readJson(path.join(C.root, 'workbench', '.usage_hold.json'));
   return { now: core.now(), hold: a.alive && h && h.id ? h : null };
 });
-on('POST', '/api/agent/hold', async ({ res, body, sendJson }) => {
+on('POST', '/api/agent/hold', async ({ req, res, body, sendJson }) => {
+  if (!core.anyWrite(req)) return sendJson(res, 403, { error: '읽기 권한만 있는 계정은 고를 수 없습니다.' });   // 2026-12-08 점검
   const b = (await body()) || {}, h = core.readJson(path.join(C.root, 'workbench', '.usage_hold.json'));
   if (b.action !== 'go' && b.action !== 'wait') return sendJson(res, 400, { error: 'action은 go · wait' });
   if (!h || h.phase !== 'hold' || (b.id && b.id !== h.id)) return sendJson(res, 409, { error: '고를 처리가 없습니다(이미 골랐거나 시간이 지나 「보류」로 뺐습니다).' });
