@@ -177,7 +177,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Admin | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | LID-STN-076 |
 | User | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | LID-STN-075 |
 | Search | 화면 1 | LID-STN-016 |
-| Items | 화면 2 | |
+| Items | 화면 2 | LID-STN-006 |
 | {n} items | 화면 2 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
 | Delete | 화면 3 | LID-STN-019 |
 | Add User | 화면 4 | LID-STN-080 |

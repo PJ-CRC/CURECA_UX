@@ -308,6 +308,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Generate | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | LID-STN-095 |
 | Copy | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | LID-STN-011 |
 | Enter a password manually or click the generate button. | 케이스 Case 1-3 · 디스크립션 Case 1-3 1-4 | LID-STN-094 |
+| Password Rules | 케이스 Case 1-3 (1-1) Tooltip (TI-STN-05-01-P/Case > Case 6) | LID-LOG-015 |
+| 8–64 characters are allowed. | 케이스 Case 1-3 (1-1) Tooltip (TI-STN-05-01-P/Case > Case 6) | LID-LOG-016 |
+| Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. | 케이스 Case 1-3 (1-1) Tooltip (TI-STN-05-01-P/Case > Case 6) | LID-LOG-017 |
+| Case-sensitive. | 케이스 Case 1-3 (1-1) Tooltip (TI-STN-05-01-P/Case > Case 6) | LID-LOG-018 |
 | SMTP setup required to auto-send temporary passwords to this email. | 디스크립션 편집 5-1 · 케이스 Case 1-3 | LID-STN-283 |
 | Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 1-4 | LID-LOG-019 |
 | Please enter a valid email address. | 케이스 Case 1-5 | LID-CPW-009 |
