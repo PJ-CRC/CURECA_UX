@@ -2,11 +2,11 @@
   "id": "daye_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-08T11:17:44+09:00",
+  "status": "진행 중",
+  "at": "2026-12-08T11:17:53+09:00",
   "createdAt": "2026-12-08T10:43:38+09:00",
   "by": "정다예",
-  "doneBy": "정다예",
+  "doneBy": "Claude",
   "pc": "DAYE",
   "reqId": "R015",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서",
-  "note": "",
+  "note": "서보경 님 PCR Plate 작업 기록을 이어 받아 1단계 요건 목록 확인부터 진행 중",
   "shot": "",
   "shots": [],
   "images": [],
@@ -40,7 +40,7 @@
       "cut": false
     }
   ],
-  "work": "",
+  "work": "20261202-서보경-pcr-plate",
   "handoff": null,
   "prevNote": {
     "at": "2026-12-08T11:17:37+09:00",
