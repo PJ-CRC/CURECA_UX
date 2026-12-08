@@ -128,8 +128,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 - 디스크립션 번호 : 1, 1-1, 1-2
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
-- 조각 (번호 표시는 기존 원본 그대로 1 · 2 · 1-1): Plate Info 탭 카드 (1), Progress 탭 카드 (2), Reagent Lot N개 카드 (1-1, 노란 띠)
-- 설명 (노란 띠가 없는 조각 1 · 2, 기존 케이스 패널에서 옮김)
+- 조각 (번호 표시는 기존 원본 그대로 1 · 2 · 1-1): 노란 띠 1-1 Plate Info 탭 카드 (1) · Progress 탭 카드 (2), 노란 띠 1-2 Reagent Lot N개 카드 (1-1)
+
+#### 1-1. Plate Info / Progress 상세 정보
+
+- 설명 (기존 케이스 패널에서 옮김. 노란 띠는 요청자가 Figma에서 더함, 2026-12-08)
   - 1. Plate Info : Plate 기본 정보 영역
     - 정의
       - ID, 분주된 <span style="color:red">Sample</span> 수, 사용 <span style="color:red">Reagent</span> 정보
@@ -148,7 +151,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
       - Start Date/Time : <span style="color:red">그 단계의 Module이 96-DWP를 넘겨받아 Barcode를 읽은 시점</span>
       - End Date/Time : <span style="color:red">그 단계 작업이 끝나 96-DWP가 Module에서 나온 시점</span>
 
-#### 1-1. Plate에 사용된 <span style="color:red">Reagent</span>가 N개일 경우
+#### 1-2. Plate에 사용된 <span style="color:red">Reagent</span>가 N개일 경우
 
 - 1-1. Plate에 사용된 <span style="color:red">Reagent</span>가 N개일 경우
   - 정의
