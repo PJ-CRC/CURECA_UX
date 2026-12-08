@@ -28,7 +28,7 @@
 | Workbench 수정 요청(`PENDING` · `RESUME`, R0xx — 흐름은 그 팀 작업규칙대로), 요청 감시, 채팅으로 Figma를 고쳤을 때 이력 · 캡처 | `docs/claude/requests.md` (작업규칙에 단계 문서가 있으면 `requests-flow.md`도, 그 차례에 Figma를 읽거나 그리면 `requests-figma.md`도) |
 | 팀 프로젝트 다음 단계와 비교 · 복사 옮기기(플러그인 · 서버 작업 `transfer` check · paste — Claude는 옮기지 않음, 참고용) | `docs/claude/transfer.md` |
 | 작업 대기열(`JOBS`) 공통, `catalog` 프레임 목록 · `capture` 캡처 · `text` 글 수정 · `fill` 컴포넌트 채우기(플러그인) | `docs/claude/jobs.md` |
-| `guide` 새 UX 문서 · `guide-edit` 문서 수정 · `guide-check` 고칠 화면 · 연관 항목 찾기, 파일형 문서 | `docs/claude/ux-docs.md` (새 문서는 `ux-docs-new.md`, 새 문서 · 작업규칙 수정은 `docs/claude/system-basis.md`도, 지우기 · 다운로드 · Wiki · 시트 묶음 · 템플릿은 `ux-docs-more.md`) |
+| `guide` 새 UX 문서 · `guide-edit` 문서 수정 · `guide-check` 고칠 화면 · 연관 항목 찾기, 파일형 문서 | `docs/claude/ux-docs.md` (새 문서는 `ux-docs-new.md`, 새 문서 · 작업규칙 수정은 `docs/claude/system-basis.md`도, 지우기 · 다운로드 · Wiki · 시트 묶음 · 템플릿 · 목차 고치기는 `ux-docs-more.md`) |
 | `prototype` 만들기 · `prototype-edit` 수정 · `prototype-sync` Figma 맞추기 | `docs/claude/prototype.md` |
 | `minutes` 회의록 요약, `plan` 논의 대상(DS) · 화면설계서 작업대기(`fixRows`) · 작업 기록, 회의록 쓰기, `weekly` 주간 변경 요약 | `docs/claude/plan.md` |
 | 프로그램 수정 · **배포**(「배포해줘」), 계정 · 권한, 서버 · 에이전트 구조, 폴더 · API, 일정 연결(시트) | `docs/claude/dev.md` |
@@ -41,7 +41,7 @@
 ## 공통 규칙
 
 - **같은 작업 · 요청을 두 번 처리하지 않는다**: 서버는 이미 「진행 중」인 작업(`/api/jobs`) · 요청(`/api/requests`)을 다시 「진행 중」으로 바꾸려 하면 「이미 진행 중」 오류를 돌려준다. 이 오류를 받으면 다른 Claude 세션이 처리 중이니 **그 항목은 건너뛴다**. 내가 처리하다 끊겨 다시 이어야 할 때만 `force:true`를 붙인다(사람이 멈춘 요청은 `force`로도 안 된다 — `requests.md`).
-- **멈춘 「진행 중」은 10분 뒤 「대기」로**: 서버가 1분마다 보고, 「진행 중」인 요청 · 작업이 **10분 동안 움직임이 없으면**(updatedAt이 그대로이고 백그라운드 에이전트가 지금 그 ID를 처리 중이 아니면) 「대기」로 되돌린다. 그래서 오래 걸리는 처리는 **5분 안팎마다 `update`로 note(지금 하는 일)를 갱신**한다(`status` 없이 note만 — 「진행 중」을 다시 보내면 「이미 진행 중」으로 거절된다). 내가 처리하던 것이 「대기」로 돌아가 있으면 「진행 중」으로 다시 바꾸고 이어 한다. 「완료」(작업은 「실패」도)인 항목을 「진행 중」으로 바꾸면 서버가 「이미 끝난 …」 오류를 돌려준다 — 그 항목은 건너뛴다.
+- **멈춘 「진행 중」은 10분 뒤 「대기」로**: 서버가 1분마다 보고, 「진행 중」인 요청 · 작업이 **10분 동안 움직임이 없으면**(updatedAt이 그대로이고 백그라운드 에이전트가 지금 그 ID를 처리 중이 아니면) 「대기」로 되돌린다. 그래서 오래 걸리는 처리는 **5분 안팎마다 `update`로 note(지금 하는 일)를 갱신**한다(`status` 없이 note만 — 「진행 중」을 다시 보내면 「이미 진행 중」으로 거절된다). 내가 처리하던 것이 「대기」로 돌아가 있으면 「진행 중」으로 다시 바꾸고 이어 한다. 「완료」(작업은 「실패」도)인 항목을 「진행 중」으로 바꾸면 서버가 「이미 끝난 …」 오류를 돌려준다(`force:true`로도 안 된다, 2026-12-08) — 그 항목은 건너뛴다.
 - **사용량은 서버가 자동으로 남긴다 — Claude는 `POST /api/usage`를 부르지 않는다**: Workbench 요청(R0xx)과 작업(J0xx)은 「진행 중」을 벗어날 때마다(작업은 2026-11-26부터), Claude 앱 대화는 Figma AI Run에 영향을 준 차례만 10분마다(`node/server/chatusage.js`). 제목은 서버가 사용량 통계의 종류 이름으로 붙인다(카테고리 이름 · 연관 항목 찾기 · 고칠 화면 찾기 · 회의록 요약 · 논의 대상 · 프로토타입 · 주간 요약).
 - **서버로 보내기**: 서버로 JSON을 보낼 때는 **UTF-8 파일로 만들어 `curl --data-binary @파일`**로 보낸다. 명령줄에 한글을 직접 넣으면 윈도우에서 깨진다.
 - **프로그램 · 규칙 파일은 개발 PC에서만 고친다**(2026-11-30): `workbench/dev.flag`가 없는 PC(배포본으로 설치한 PC)에서는 `node/` · `pages/` · `docs/claude/` · `CLAUDE.md` · `tools/` · 실행 스크립트를 고치지 않는다. 고쳐도 그 PC에만 남고 다음 업데이트 때 덮어써진다. 사람이 시켜도 이 사정을 알리고, 고칠 내용은 **개발 요청** `POST /api/devreq` `{title(한 줄), problem(무슨 일이 있었나), fix(어느 파일을 어떻게), files, team, from(요청 · 작업 번호)}`로 남긴다. 개발 PC가 「감시 상태」에서 보고 고쳐 배포한다. 하던 일은 그 PC에서 우회해 이어 한다(임시 스크립트는 `workbench/tmp`). UX 문서 · 요청 · 프로젝트 폴더 같은 작업 데이터는 해당 없다.

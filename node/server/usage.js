@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const readline = require('readline');
 const core = require('./core');
 
 const C = core.C;
@@ -43,6 +44,27 @@ function rates() {
 function caseFromNote(s) { const m = /케이스\s*([123])(?![0-9])/.exec(String(s || '').split('\n').slice(0, 2).join('\n')); return m ? m[1] : ''; }
 function caseOf(r) { if (!r) return ''; const c = nn(r.case); return ['1', '2', '3'].includes(c) ? c : caseFromNote(r.note) || caseFromNote(r.prevNote); }
 
+/* 대화 기록 한 파일을 한 줄씩 읽어 필요한 것만 남긴다(record가 쓴다). 사용량 줄은 { id, ts, message: { id, model, usage } }만 쥔다(본문은 버림) */
+async function scanFile(f, tagRe) {
+  const out = { f, hasTag: false, watch: false, ids: new Set(), uses: [] };
+  let firstUser = true;
+  try {
+    const rl = readline.createInterface({ input: fs.createReadStream(f, { encoding: 'utf8' }), crlfDelay: Infinity });
+    for await (const l of rl) {
+      if (tagRe && !out.hasTag && tagRe.test(l)) out.hasTag = true;
+      if (firstUser && l.includes('"type":"user"')) { firstUser = false; out.watch = l.includes('[Workbench 요청 감시'); }
+      if (l.includes('PENDING ') || l.includes('RESUME ') || l.includes('JOBS ')) for (const m of l.matchAll(/\b(?:PENDING|RESUME|JOBS) ([RJ]\d{3,}(?:,[RJ]\d{3,})*)/g)) for (const id of m[1].split(',')) out.ids.add(id);
+      if (!l.includes('"usage"')) continue;
+      const m = l.match(/"timestamp":"([^"]+)"/); if (!m) continue;
+      const ts = Date.parse(m[1]); if (isNaN(ts)) continue;
+      let x; try { x = JSON.parse(l); } catch (e) { continue; }
+      if (!x.message || !x.message.usage || !x.message.id) continue;
+      out.uses.push({ id: String(x.message.id), ts, message: { id: x.message.id, model: x.message.model, usage: x.message.usage } });
+    }
+  } catch (e) { return null; }
+  return out;
+}
+
 async function record(o) {
   o = o || {};
   const meta = { kind: 'work', reqId: '', reqType: '', team: nn(o.team), by: nn(o.by), fileKey: nn(o.fileKey), fileName: nn(o.fileName), page: nn(o.page), frame: nn(o.frame), nodeId: nn(o.nodeId), text: nn(o.title) };
@@ -72,9 +94,11 @@ async function record(o) {
   /* 같은 시간에 여러 작업이 돌면(백그라운드 감시 + 대화 창, 서브에이전트) 구간만으로는 남의 사용량까지 더해진다(2026-11-16 점검).
      그래서 요청 · 작업 ID(R0xx · J0xx)가 있으면 그 ID가 적힌 대화 기록(세션 파일)만 센다. 그런 파일이 하나도 없으면 예전처럼 구간 안 전부 */
   const tag = o.reqId ? String(o.reqId) : ((/\(([RJ]\d{3,})\)\s*$/.exec(nn(o.title)) || [])[1] || '');
-  const files = [];
-  for (const f of jsonlFiles(logDir(), t0 - 1000)) { let txt = ''; try { txt = await fs.promises.readFile(f, 'utf8'); } catch (e) { continue; } files.push({ f, txt }); }
-  const tagged = tag ? files.filter((x) => new RegExp('\\b' + tag + '\\b').test(x.txt)) : [];
+  /* 파일을 통째로 읽지 않고 한 줄씩 훑는다(2026-12-08 점검): 큰 세션(수백 MB)이 여럿이면 한꺼번에 쥔 글이 수 GB가 되어 서버가 메모리 부족으로 꺼질 수 있었다.
+     파일마다 남기는 것: ID가 적혔는지(hasTag), 첫 사람 메시지가 감시 세션인지(watch), 다룬 요청 · 작업 ID(ids), 사용량 줄의 요약(uses) */
+  const tagRe = tag ? new RegExp('\\b' + tag + '\\b') : null, files = [];
+  for (const f of jsonlFiles(logDir(), t0 - 1000)) { const sc = await scanFile(f, tagRe); if (sc) files.push(sc); }
+  const tagged = tag ? files.filter((x) => x.hasTag) : [];
   // strict(서버 자동 기록): 그 ID가 적힌 대화 기록이 없으면 남기지 않는다(구간 안 남의 사용량을 더하지 않게)
   if (o.strict && tag && !tagged.length) return 'NOUSAGE (' + tag + '가 적힌 대화 기록 없음)';
   // 서브에이전트 기록(…/{세션}/subagents/*.jsonl)은 부모 세션 파일이 그 ID를 담고 있으면 함께 센다
@@ -83,24 +107,15 @@ async function record(o) {
      「진행 중」으로 바꾸기 전 규칙을 읽은 몫, 보류한 뒤 정리한 몫이 빠져 R001이 실제의 약 55%만 잡혔다.
      여러 요청을 함께 다룬 세션 · 대화 창(다른 일이 섞임)은 예전처럼 처리 구간 안만 센다 */
   const whole = new Set();
-  if (tag) for (const { f, txt } of tagged) {
-    const fu = (/^.*"type":"user".*$/m.exec(txt) || [''])[0];
-    if (!fu.includes('[Workbench 요청 감시')) continue;
-    const ids = new Set(); for (const m of txt.matchAll(/\b(?:PENDING|RESUME|JOBS) ([RJ]\d{3,}(?:,[RJ]\d{3,})*)/g)) for (const id of m[1].split(',')) ids.add(id);
+  if (tag) for (const { f, watch, ids } of tagged) {
+    if (!watch) continue;
     if (ids.size === 1 && ids.has(tag)) whole.add(f);
   }
   const msgs = new Map();
-  for (const { f, txt } of files) {
+  for (const { f, uses } of files) {
     const all = whole.has(f) || [...whole].some((w) => f.startsWith(w.replace(/\.jsonl$/, '') + path.sep));   // 그 세션의 서브에이전트도
     if (keep && !keep.has(f.replace(/\.jsonl$/, '')) && ![...keep].some((k) => f.startsWith(k + path.sep))) continue;
-    for (const l of txt.split('\n')) {
-      if (!l.includes('"usage"')) continue;
-      const m = l.match(/"timestamp":"([^"]+)"/); if (!m) continue;
-      const ts = Date.parse(m[1]); if (isNaN(ts) || (!all && !inWin(ts))) continue;
-      let x; try { x = JSON.parse(l); } catch (e) { continue; }
-      if (!x.message || !x.message.usage || !x.message.id) continue;
-      msgs.set(String(x.message.id), x.message);   // 같은 응답이 여러 줄이면 마지막 값
-    }
+    for (const x of uses) { if (all || inWin(x.ts)) msgs.set(x.id, x.message); }   // 같은 응답이 여러 줄이면 마지막 값
   }
   const rate = rates(), s = { calls: 0, input: 0, cacheWrite: 0, cacheRead: 0, output: 0, usd: 0 }, models = {};
   for (const m of msgs.values()) {

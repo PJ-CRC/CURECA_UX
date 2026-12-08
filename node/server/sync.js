@@ -21,6 +21,9 @@ const WB = () => path.join(C.root, 'workbench');
 const F = { stat: () => path.join(WB(), '.history_sync.json'), now: () => path.join(WB(), '.history_sync_now'), lock: () => path.join(WB(), '.history_sync.lock'), off: () => path.join(WB(), '.history_sync_off') };
 const H = () => C.histDir;
 const MAX_FAILS = 3, EVERY = 5000;
+// 충돌 때 파일 종류(2026-12-08): GEN = PC가 저절로 다시 만드는 파일(감시 상태 · Azure 일정 연결 정보), HUMAN = 사람이 쓴 문서(UX 문서 · 회의록, 팀 경로 포함)
+const GEN = /^(agents\/[^/]+\.json|(teams\/[a-z][a-z0-9-]{1,31}\/)?config\/azure_shared\.json)$/;
+const HUMAN = /^(?:teams\/([a-z][a-z0-9-]{1,31})\/)?(guides|minutes)\/(.+)$/;
 class Done extends Error {}
 
 function gitEnv() {
@@ -89,10 +92,12 @@ async function pullMerge(id) {
   if (/would be overwritten|commit your changes or stash|untracked working tree files/i.test(r.out)) done(false, '이 PC에서 고치는 중인 파일과 겹쳐 다음 차례에 받습니다');   // 아무것도 바뀌지 않음
   const files = (await git(['-c', 'core.quotePath=false', 'diff', '--name-only', '--diff-filter=U'])).out.split('\n').map((x) => x.trim()).filter(Boolean);
   if (!files.length) { await git(['merge', '--abort']); done(false, '받기(합치기) 실패: ' + last(r.out)); }
-  const tag = stamp() + '_' + slug(), lines = [];
+  const tag = stamp() + '_' + slug(), lines = [], human = [];
   for (const f of files) {
     let kept = '';
-    const t = await git(['checkout-index', '--stage=' + lose, '--temp', '--', f]);
+    // PC가 다시 만드는 파일(GEN)은 진 쪽 사본 · 충돌 기록을 남기지 않는다 - 다음 갱신 때 다시 만들어지고, 쌓이던 사본이 전부 이것이었다(2026-12-08)
+    const gen = GEN.test(f);
+    const t = gen ? { code: 1 } : await git(['checkout-index', '--stage=' + lose, '--temp', '--', f]);
     if (!t.code && t.out) {
       const tmp = path.join(H(), t.out.split('\t')[0]), dst = path.join(H(), 'conflicts', 'kept', tag, ...f.split('/'));
       try { fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.renameSync(tmp, dst); kept = `, 진 쪽: conflicts/kept/${tag}/${f}`; } catch (e) { try { fs.rmSync(tmp, { force: true }); } catch (x) {} }
@@ -100,16 +105,35 @@ async function pullMerge(id) {
     let how;
     if ((await git(['cat-file', '-e', `:${win}:${f}`])).code) { await git(['rm', '-q', '-f', '--', f]); how = '지움'; }
     else { await git(['checkout', mine ? '--ours' : '--theirs', '--', f]); await git(['add', '--', f]); how = '파일 통째로'; }
+    if (gen) continue;
     lines.push(`  - ${f} → ${whoWin} 것(${how})${kept}`);
+    const hm = HUMAN.exec(f); if (hm) human.push({ f, team: hm[1] || 'cureca', area: hm[2], rest: hm[3], how, kept: kept ? `conflicts/kept/${tag}/${f}` : '' });
   }
   r = await git(id.concat(['commit', '-q', '-m', `history: 충돌 맞춤 ${C.pcName} ${core.now().slice(0, 16).replace('T', ' ')}`]));
   if (r.code) { await git(['merge', '--abort']); done(false, '받기(pull) 실패 · 충돌: ' + last(r.out)); }
-  try {
-    const lf = path.join(H(), 'conflicts', slug() + '.log'); fs.mkdirSync(path.dirname(lf), { recursive: true });
-    fs.appendFileSync(lf, `[${core.now()}] 충돌 → 나중에 저장한 ${whoWin} 내용으로 맞춤(파일 ${files.length}개)\n${lines.join('\n')}\n`, 'utf8');
-    core.syncWant();   // 기록 · 진 쪽 파일을 바로 올리게
-  } catch (e) {}
-  log(`깃 동기화 충돌 ${files.length}개 → ${whoWin} 것으로 맞춤`);
+  if (lines.length) {
+    try {
+      const lf = path.join(H(), 'conflicts', slug() + '.log'); fs.mkdirSync(path.dirname(lf), { recursive: true });
+      fs.appendFileSync(lf, `[${core.now()}] 충돌 → 나중에 저장한 ${whoWin} 내용으로 맞춤(파일 ${lines.length}개)\n${lines.join('\n')}\n`, 'utf8');
+      core.syncWant();   // 기록 · 진 쪽 파일을 바로 올리게
+    } catch (e) {}
+  }
+  if (human.length) conflictNotice(human, whoWin, tag);
+  log(`깃 동기화 충돌 ${files.length}개 → ${whoWin} 것으로 맞춤` + (human.length ? ` (사람이 쓴 문서 ${human.length}개 - 알림을 남김)` : ''));
+}
+/* 사람이 쓴 문서(UX 문서 · 회의록)가 다른 PC와 동시에 고쳐져 한쪽이 진 쪽(conflicts/kept)으로 갔으면 그 팀에 알린다(2026-12-08).
+   자동으로 합치지는 않는다(md 표 · 상태 줄을 줄 단위로 합치면 같은 항목이 두 줄이 되거나 표가 어긋남) - 사람이 진 쪽을 보고 합친다 */
+function conflictNotice(list, whoWin, tag) {
+  let nt; try { nt = require('./notices'); } catch (e) { return; }
+  const byTeam = new Map(); for (const x of list) { if (!byTeam.has(x.team)) byTeam.set(x.team, []); byTeam.get(x.team).push(x); }
+  for (const [team, xs] of byTeam) {
+    const g = xs.find((x) => x.area === 'guides'), doc = g ? g.rest.split('/')[0] : '';
+    const link = g ? 'UX_Guide.html?g=' + encodeURIComponent(doc) : 'Work.html?tab=minutes';
+    const winner = whoWin === '이 PC' ? `${C.pcName}에서 고친 내용` : `다른 PC에서 고친 내용(${C.pcName}이 받음)`;   // 모든 PC가 보는 알림이라 「이 PC」 대신 PC 이름
+    const body = xs.slice(0, 10).map((x) => `- ${x.area}/${x.rest}: ${winner}으로 맞춤` + (x.kept ? ` · 진 쪽 내용: .history/${x.kept}` : x.how === '지움' ? ' · 한쪽에서 지운 파일' : '')).join('\n')
+      + (xs.length > 10 ? `\n- 그 밖 ${xs.length - 10}개` : '') + '\n\n두 PC가 거의 같은 때 같은 파일을 고쳐 한쪽 내용만 남았습니다. 진 쪽 내용을 열어 보고 빠진 것이 있으면 다시 넣어 주세요.';
+    try { nt.add({ key: `conflict:${tag}:${team}`, to: '*', team, kind: 'conflict', link, from: C.pcName, title: `문서가 다른 PC와 동시에 고쳐졌습니다 (${xs.length}개)`, body }); } catch (e) {}
+  }
 }
 
 async function syncOnce() {
@@ -120,6 +144,14 @@ async function syncOnce() {
   if (!url) done(false, '공유할 깃 저장소 주소가 없어 이 PC에만 저장합니다. (workbench/git_remote.txt)', true);
   if (!core.exists(path.join(H(), '.git'))) { await git(['init', '-q']); await git(['remote', 'add', 'origin', url]); await git(['symbolic-ref', 'HEAD', 'refs/heads/history']); }
   else if ((await git(['remote', 'get-url', 'origin'])).out.trim() !== url) await git(['remote', 'set-url', 'origin', url]);
+  // 지난 합치기가 도중에 멈췄으면(merge 뒤 충돌 맞춤 전에 서버가 꺼짐 - 업데이트 다시 띄우기 · 종료) 먼저 되돌린다(2026-12-08 점검):
+  //  그대로 두면 아래 add -A · commit이 충돌 표시(<<<<<<<)가 든 파일을 올려 모든 PC의 teams.json · 계정 파일이 깨질 수 있었다
+  // git 자체 잠금(index.lock)이 10분 넘게 남았으면 끊긴 git이 남긴 것 - 지운다(그대로면 add가 조용히 실패하고 계속 「실패」였다)
+  try { const il = path.join(H(), '.git', 'index.lock'); if (Date.now() - fs.statSync(il).mtimeMs > 10 * 60000) { fs.rmSync(il, { force: true }); log('깃 동기화: 오래 남은 index.lock을 지웠습니다.'); } } catch (e) {}
+  if (core.exists(path.join(H(), '.git', 'MERGE_HEAD'))) {
+    const a = await git(['merge', '--abort']); if (a.code) await git(['reset', '-q', '--merge']);
+    log('깃 동기화: 끝나지 않은 합치기를 되돌렸습니다(다시 받아 합칩니다).');
+  }
   // 원격에 history 브랜치가 있는지(0 있음, 2 없음, 그 밖 연결 실패)
   const ls = await git(['ls-remote', '--exit-code', '--heads', 'origin', 'history']);
   let remote = ls.code;
@@ -174,7 +206,12 @@ async function tick() {
     const now = core.exists(F.now());
     if (!now && Date.now() < nextAt) return;
     if (now) { try { fs.rmSync(F.now(), { force: true }); } catch (e) {} }
-    if (core.exists(F.lock())) return;
+    if (core.exists(F.lock())) {
+      // 15분이 넘은 잠금은 남은 것으로 보고 지운다(2026-12-08 점검: 깃허브 연결 창을 X로 닫으면 잠금이 남아, 서버를 다시 켤 때까지 동기화가 말없이 멈췄다)
+      let old = false; try { old = Date.now() - fs.statSync(F.lock()).mtimeMs > 15 * 60000; } catch (e) {}
+      if (!old) return;
+      try { fs.rmSync(F.lock(), { force: true }); log('깃 동기화: 오래 남은 잠금 파일을 지웠습니다.'); } catch (e) { return; }
+    }
     if (busy) return;
     nextAt = Date.now() + (!st.ok && !st.retrying ? 60000 : EVERY);   // 「실패」 뒤에는 1분에 한 번만
     if (now || (await needSync())) await runSync(); else { st.checkedAt = core.now(); saveSt(); }
@@ -187,4 +224,9 @@ function start(logFn) {
   try { fs.rmSync(F.lock(), { force: true }); } catch (e) {}   // 지난 실행이 남긴 잠금(대화형 동기화 중 서버가 꺼진 것)
   timer = setTimeout(tick, 300);
 }
-module.exports = { start, runSync, git, gitEnv: () => ENV || (ENV = gitEnv()) };
+// 서버를 끄기 전에 진행 중인 동기화가 끝나기를 기다린다(최대 ms). 합치기 도중에 꺼지지 않게(2026-12-08 점검)
+function waitIdle(ms) {
+  const until = Date.now() + (ms || 30000);
+  return new Promise((res) => { const t = () => (!busy || Date.now() > until ? res(!busy) : setTimeout(t, 200)); t(); });
+}
+module.exports = { start, runSync, waitIdle, git, gitEnv: () => ENV || (ENV = gitEnv()) };

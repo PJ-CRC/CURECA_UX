@@ -104,7 +104,8 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
     if (!C.emptySince) C.emptySince = Date.now();
     if (Date.now() - C.emptySince < 3000) return;
     if (h.agentInfo().alive) return;
-    log('Workbench 탭을 모두 닫아 서버를 껐습니다.'); setTimeout(() => process.exit(0), 100);
+    if (C.exiting) return; C.exiting = true;   // 깃 동기화가 합치는 중이면 끝난 뒤 끈다(2026-12-08 점검)
+    log('Workbench 탭을 모두 닫아 서버를 껐습니다.'); require('./sync').waitIdle(30000).then(() => setTimeout(() => process.exit(0), 100));
   }
 
   // ── 멈춘 「진행 중」 되돌리기(2026-11-13 점검 F1): 처리하던 Claude가 끊기면 요청 · 작업이 「진행 중」으로 영영 남았다(감시는 대기 · 보류만 본다)

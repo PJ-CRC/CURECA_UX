@@ -36,15 +36,20 @@ function readText(f) { try { return fs.readFileSync(f, 'utf8').replace(/^﻿/, '
 //  목록이 통째로 날아갈 수 있었다. 파일이 있는데 읽거나 풀지 못하면 잠깐씩 세 번 다시 읽고, 그래도 안 되면 그 파일을 .bad-{시각}으로 남기고 오류를 낸다(덮어쓰지 않게)
 const STRICT = () => [C.reqFile, C.jobFile].filter(Boolean).map((x) => path.resolve(x).toLowerCase());
 const nap = (ms) => { try { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); } catch (e) {} };
+// 깨진 채로 그대로인 파일(같은 수정 시각 · 크기)은 다시 기다리거나 .bad 사본을 또 만들지 않는다(2026-12-08 점검: 400ms · 3초마다 읽는 곳이 있어
+//  깨진 jobs.json 하나로 매번 약 200ms씩 서버가 멈추고 .bad 파일이 끝없이 쌓였다)
+const badSeen = new Map();
 function readJson(f) {
   const strict = STRICT().includes(path.resolve(f).toLowerCase());
+  let sig = ''; if (strict) { try { const s = fs.statSync(f); sig = s.mtimeMs + ':' + s.size; } catch (e) {} }
+  const known = strict && sig && badSeen.get(f) === sig;
   for (let i = 0; ; i++) {
     let t = null, err = null;
     try { t = fs.readFileSync(f, 'utf8').replace(/^﻿/, ''); } catch (e) { if (e.code === 'ENOENT') return null; err = e; }
     if (t != null) { if (!t.trim()) return null; try { return JSON.parse(t); } catch (e) { err = e; } }   // 빈 파일은 잃을 것이 없으니 없는 것으로
     if (!strict) return null;
-    if (i < 3) { nap(60); continue; }
-    try { fs.copyFileSync(f, f + '.bad-' + Date.now()); } catch (e) {}
+    if (i < 3 && !known) { nap(60); continue; }
+    if (!known) { try { fs.copyFileSync(f, f + '.bad-' + Date.now()); } catch (e) {} if (sig) badSeen.set(f, sig); }
     throw new Error(`${path.basename(f)}를 읽지 못했습니다(${err && err.code ? err.code : '형식 오류'}). 잠시 뒤 다시 해 주세요.`);
   }
 }
@@ -164,6 +169,8 @@ function canWrite(req, keys) {
   const u = currentUser(); if (!u) return false;
   const w = userWrites(u); return arr(keys).some((k) => w.includes(k));
 }
+// 쓰기 권한이 하나라도 있는지(메뉴와 상관없는 동작: 작업 집기 · 감시 순서 고르기 · 서버 끄기). Claude · 플러그인 · 로그인 안 쓰는 PC는 늘 참
+function anyWrite(req) { if (!isBrowser(req) || !authRequired()) return true; const u = currentUser(); return !!u && userWrites(u).length > 0; }
 function canApprove(req, key) {
   if (!isBrowser(req) || !authRequired()) return true;
   const u = currentUser(); if (!u) return false;
@@ -206,7 +213,8 @@ function currentTeam() { const ids = myTeams(), t = String(readSetup().team || '
 function teamList(ids) { return fillTeamColors(readTeams()).filter((t) => ids.includes(String(t.id))).map((t) => ({ id: String(t.id), name: String(t.name || ''), color: parseInt(t.color, 10) })); }
 // 요청마다의 팀 위치: CURECA는 .history 바로 아래, 다른 팀은 .history/teams/{id}/
 function teamCtx(tid) {
-  if (!tid) tid = 'cureca';
+  // 팀 아이디 모양이 아니면(예: '../../x' - 요청 · 작업 본문의 team을 그대로 저장한 값) CURECA로 본다(2026-12-08 점검: .history 밖에 폴더 · 파일을 만들 수 있었다)
+  if (!tid || !/^[a-z][a-z0-9-]{1,31}$/.test(String(tid))) tid = 'cureca';
   const rel = tid === 'cureca' ? '' : `teams/${tid}/`;
   const th = rel ? path.join(C.histDir, 'teams', tid) : C.histDir;
   return { team: tid, rel, hist: th, guideRoot: path.join(th, 'guides'), guideRel: `.history/${rel}guides`, minDir: path.join(th, 'minutes'),
@@ -281,7 +289,13 @@ function pcCode() {
 // 요청의 고유 ID: 그 PC 코드(파일, 없으면 PC 이름 해시) + 번호
 function reqUid(slug, rid, codes) { if (!slug || !rid) return ''; const c = (codes || pcCodes())[String(slug)] || slugCode(slug); return c + '-' + rid; }
 
-module.exports = { C, init, readText, resetInfo, resetAt, preReset, resetFile, pcCode, pcCodes, reqUid, readJson, exists, listJson, now, arr, writeText, writeJson, rmGlob, syncWant, writeLogin, setPw, saveAccount, saveTeams, setMyTeam, meName, readSetup, readAccounts, readAccount, pwHash, testPw, hasAccounts, histReady,
+// 목차 지문(2026-12-08 점검): meta.json에서 목차를 정하는 값(순서 · 이름 · 묶음)만 모아 만든다. 화면이 연 때의 지문과 저장할 때의 지문이 다르면
+//  (그사이 다른 PC · Claude가 목차를 바꿈) 목차 저장을 거절한다 - 예전에는 옛 목차로 통째로 덮어써 남의 변경이 조용히 되돌아갔다
+function tocSig(m) {
+  m = m || {}; const pick = {}; for (const k of ['files', 'titles', 'tocGroups', 'fileGroups', 'bookGroups', 'layout']) pick[k] = m[k] === undefined ? null : m[k];
+  return crypto.createHash('sha1').update(JSON.stringify(pick)).digest('hex').slice(0, 16);
+}
+module.exports = { C, init, tocSig, readText, resetInfo, resetAt, preReset, resetFile, pcCode, pcCodes, reqUid, readJson, exists, listJson, now, arr, writeText, writeJson, rmGlob, syncWant, writeLogin, setPw, saveAccount, saveTeams, setMyTeam, meName, readSetup, readAccounts, readAccount, pwHash, testPw, hasAccounts, histReady,
   authRequired, needSync, currentUser, MENUS, MENU_KEYS, ALWAYS_KEYS, WRITE_KEYS, TEAM_MENUS, APPROVALS, APPROVE_KEYS, userWrites, userApproves, userMenus,
-  isBrowser, canWrite, canApprove, roMsg, readTeams, fillTeamColors, teamIds, userTeams, myTeams, currentTeam, teamList, teamCtx, itemTeam, meInfo,
+  isBrowser, canWrite, anyWrite, canApprove, roMsg, readTeams, fillTeamColors, teamIds, userTeams, myTeams, currentTeam, teamList, teamCtx, itemTeam, meInfo,
   MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, saveTeamProjects };

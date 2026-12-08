@@ -63,9 +63,11 @@ function runScript() {
     if (!core.exists(f)) return res(false);
     const p = W ? spawn('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', f], { cwd: C.root, windowsHide: true, stdio: 'ignore' })
       : spawn('/bin/bash', [f], { cwd: C.root, stdio: 'ignore' });
-    const t = setTimeout(() => { try { p.kill(); } catch (e) {} }, 180000);
+    // 5분(launch_win.ps1과 같게, 2026-12-08 점검 - 3분에 끊겨 파일이 반만 바뀐 채 남을 수 있었다). 윈도우는 자식 git까지 끈다
+    let late = false;
+    const t = setTimeout(() => { late = true; try { if (W) spawn('taskkill', ['/T', '/F', '/PID', String(p.pid)], { windowsHide: true, stdio: 'ignore' }); else p.kill(); } catch (e) {} }, 300000);
     p.on('error', () => { clearTimeout(t); res(false); });
-    p.on('close', () => { clearTimeout(t); res(true); });
+    p.on('close', () => { clearTimeout(t); res(!late); });
   });
 }
 
@@ -77,7 +79,8 @@ const alive=()=>{try{process.kill(pid,0);return true}catch(e){return false}};
 const go=()=>{if(alive()&&n++<60)return setTimeout(go,250);setTimeout(()=>{const p=spawn(process.execPath,a,{cwd:${JSON.stringify(C.root)},detached:true,stdio:'ignore',windowsHide:true,env:Object.assign({},process.env,{UXAI_RESTART:'1'})});p.unref();process.exit(0)},500)};go();`;
   const p = spawn(process.execPath, ['-e', code], { cwd: C.root, detached: true, stdio: 'ignore', windowsHide: true });
   p.on('error', () => {}); p.unref();
-  setTimeout(() => process.exit(0), 400);
+  // 깃 동기화가 합치는 중이면 끝나기를 잠깐 기다린다(도우미는 15초까지 이 서버가 꺼지기를 기다리므로 10초까지만, 2026-12-08 점검)
+  require('./sync').waitIdle(10000).then(() => setTimeout(() => process.exit(0), 400));
 }
 
 module.exports = function register(on, h) {
@@ -96,9 +99,12 @@ module.exports = function register(on, h) {
     const before = ver(), nodeBefore = String(core.readText(path.join(C.root, 'node', 'NODE_VERSION')) || '').trim();
     applying = true;
     try {
-      await runScript();
+      const t0 = Date.now(), ran = await runScript();
       const st = core.readJson(STAT()) || {}, after = ver();
       cache = null;
+      // 시간이 넘어 끊겼거나 결과 파일이 이번 실행 것이 아니면(지난 실행의 ok가 남음) 실패로 본다(2026-12-08 점검: 반쯤 바뀐 채 「이미 최신」으로 끝났다)
+      const fresh = Date.parse(st.checkedAt || '') >= t0 - 2000;
+      if (!ran || !fresh) throw new Error('업데이트가 끝나지 않았습니다(시간 초과 또는 중단). Figma AI Run을 다시 실행하면 이어서 받습니다.');
       if (!st.ok) throw new Error(st.message || '업데이트하지 못했습니다.');
       if (after === before) return { ok: true, updated: false, message: st.message || '이미 최신 버전입니다.', version: after };
       // Node 버전이 바뀌면 새 Node를 받아야 해서 여기서 다시 띄울 수 없다 — Figma AI Run을 다시 실행하게 안내

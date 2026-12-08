@@ -180,11 +180,15 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
   var W = 1920, H = 1080;
 
   /* 프로토타입 안의 화면 이동: 주소 #s={nodeId(:는 -)} · 프로토타입이 parent에 {type:'proto-screen', nodeId}로 알린다(만드는 규칙: CLAUDE.md) */
+  /* 프로토타입은 Workbench와 다른 출처(127.0.0.1)로 연다(2026-12-08 점검): 같은 출처(localhost)에서 샌드박스 없이 열려, 깃으로 들어온 프로토타입의
+     스크립트가 보는 사람 권한으로 계정 · 초기화 API를 부를 수 있었다. 다른 출처면 서버가 쓰기(POST)를 막는다(main.js Origin 확인).
+     화면 이동 알림은 postMessage(대상 '*')라 그대로 온다 */
+  function protoBase(){ var h = location.hostname === '127.0.0.1' ? 'localhost' : '127.0.0.1'; return location.protocol + '//' + h + (location.port ? ':' + location.port : '') + '/'; }
   function show(nodeId){
     cur = nodeId || '';
-    var src = P.dir + '/' + (P.entry || 'index.html') + (cur ? '#s=' + cur.replace(':', '-') : '');
+    var src = protoBase() + P.dir + '/' + (P.entry || 'index.html') + (cur ? '#s=' + cur.replace(':', '-') : '');
     /* 같은 페이지에서 #s= 만 바뀌면 브라우저가 다시 읽지 않아(프로토타입은 열릴 때만 #s=를 읽음) 목록을 눌러도 화면이 그대로였다 → 누를 때마다 새로 읽게 */
-    $('frame').src = P.dir + '/' + (P.entry || 'index.html') + '?r=' + Date.now() + (cur ? '#s=' + cur.replace(':', '-') : ''); $('newWin').href = src;
+    $('frame').src = protoBase() + P.dir + '/' + (P.entry || 'index.html') + '?r=' + Date.now() + (cur ? '#s=' + cur.replace(':', '-') : ''); $('newWin').href = src;
     renderScr();
   }
   window.addEventListener('message', function(e){

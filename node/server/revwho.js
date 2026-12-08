@@ -20,8 +20,10 @@ function cached(p, read) {
 }
 function localBy() {
   const o = {};
-  const jj = cached(C.jobFile, core.readJson); core.arr(jj && jj.items).forEach((x) => { if (x && x.id) o[nn(x.id)] = nn(x.by); });
-  const rr = cached(C.reqFile, core.readJson); core.arr(rr && rr.items).forEach((x) => { if (x && x.id) o[nn(x.id)] = nn(x.author || x.by); });
+  // 목록 파일이 깨져 있어도 UX 문서 · 정책 목록이 실패하지 않게(2026-12-08 점검) - 이름만 못 찾는다
+  const safe = (p) => { try { return core.readJson(p); } catch (e) { return null; } };
+  const jj = cached(C.jobFile, safe); core.arr(jj && jj.items).forEach((x) => { if (x && x.id) o[nn(x.id)] = nn(x.by); });
+  const rr = cached(C.reqFile, safe); core.arr(rr && rr.items).forEach((x) => { if (x && x.id) o[nn(x.id)] = nn(x.author || x.by); });
   return o;
 }
 function sharedBy(slug, id) {

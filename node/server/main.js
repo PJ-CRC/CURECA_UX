@@ -80,6 +80,12 @@ async function handle(req, res) {
   // 경로 우회 막기(2026-11-13 점검 S1): `\` · 겹친 `/` · 대소문자(윈도우 파일은 대소문자를 가리지 않음)로 `/.History/accounts` · `//.history/config` · `%5C`가
   //  아래 검사를 피해 계정 · 설정 파일이 열렸다 → 한 모양으로 맞춘 뒤 검사한다. 윈도우가 무시하는 끝의 점 · 공백, 스트림 이름(`:`)이 붙은 칸도 막는다
   p = p.replace(/\\/g, '/').replace(/\/{2,}/g, '/');
+  // `.` 칸 없애기(2026-12-08 점검): `/.history/.%2Fteams/{팀}/…`(디코드하면 `/./teams`)이 아래 팀 소속 검사 정규식을 비켜 갔다
+  if (!p.startsWith('/api/')) { p = p.split('/').filter((s, i) => i === 0 || s !== '.').join('/') || '/'; }
+  // Host 확인(2026-12-08 점검, DNS rebinding): 이 PC 주소가 아닌 이름(공격 사이트가 자기 도메인을 127.0.0.1로 다시 푼 것)으로 온 요청은
+  //  같은 출처로 보여 로그인한 사람 권한으로 모든 GET을 읽을 수 있었다(로그인이 쿠키가 아니라 PC 단위)
+  const host = String(req.headers.host || '').toLowerCase();
+  if (host && !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)) return send(res, 403, 'text/plain', 'forbidden host');
   if (!p.startsWith('/api/') && p.split('/').some((s) => s !== '.' && s !== '..' && (/[. ]$/.test(s) || s.includes(':')))) return send(res, 404, 'text/plain', 'not found');
   if (!p.startsWith('/api/') && p.includes('~')) return send(res, 404, 'text/plain', 'not found');   // 짧은 이름(8.3) 막기 — 팀 폴더 확인보다 먼저
   const pl = p.toLowerCase();

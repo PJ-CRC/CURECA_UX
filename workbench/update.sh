@@ -69,6 +69,11 @@ while IFS= read -r rel; do
   if cp -p "$U/$rel" "$dst.upd.$$" && mv -f "$dst.upd.$$" "$dst"; then n=$((n + 1)); else rm -f "$dst.upd.$$"; fail=$((fail + 1)); fi
 done < <(git -C "$U" -c core.quotepath=false ls-files)
 xattr -dr com.apple.quarantine "$ROOT" 2>/dev/null
+# 예전 맥 설치본의 .claude/launch.json(예전 Perl 서버를 띄움)을 Node 서버로 바꾼다(2026-12-08 점검). .claude는 Keep이라 업데이트로는 바뀌지 않았다
+LJ="$ROOT/.claude/launch.json"
+if [ -f "$LJ" ] && grep -q 'guide_server_mac.pl' "$LJ"; then
+  printf '%s\n' '{' '  "version": "0.0.1",' '  "configurations": [' '    {' '      "name": "guide-sync",' '      "runtimeExecutable": "bash",' '      "runtimeArgs": ["node/run_mac.sh", "--port", "8765"],' '      "port": 8765' '    }' '  ]' '}' > "$LJ.upd.$$" && mv -f "$LJ.upd.$$" "$LJ"
+fi
 # Finder가 앱 아이콘을 예전 것으로 기억하므로, 앱을 건드려 아이콘을 다시 읽게 한다(아이콘이 바뀐 버전 대비)
 touch "$ROOT/Figma AI Run.app" 2>/dev/null
 # 4. 배포에서 빠진 파일 지우기: 받기 전 버전에 있고 새 버전에 없는 파일 + removed_files.txt 목록

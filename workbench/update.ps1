@@ -66,7 +66,11 @@ if ($code) { Done $false ('새 버전을 풀지 못했습니다. ' + (($o -split
 
 # 3. 프로그램 파일 바꾸기
 $from = Ver; $n = 0; $fail = 0
-$files = @((G -C $U -c core.quotepath=false ls-files) -split "`n" | Where-Object { $_ })
+$lsNew = G -C $U -c core.quotepath=false ls-files
+# 새 버전 파일 목록을 읽지 못했으면 멈춘다(2026-12-08 점검): 실패한 오류 글이 파일 목록이 되어, 아래 4단계가 예전 목록의 파일을
+#  모두 「새 버전에 없음」으로 보고 지웠다(node/ · update.ps1까지). 맥(update.sh)은 빈 목록이면 멈춘다
+if ($code -or -not $lsNew) { Done $false ('새 버전 파일 목록을 읽지 못했습니다. ' + (($lsNew -split "`n")[-1]) + ' 다음 실행 때 다시 합니다.') }
+$files = @($lsNew -split "`n" | Where-Object { $_ })
 foreach ($rel in $files) {
   $dst = Join-Path $Root ($rel -replace '/', '\')
   if ($rel -match $Keep -and (Test-Path -LiteralPath $dst)) { continue }

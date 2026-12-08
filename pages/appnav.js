@@ -296,6 +296,16 @@
       m.onclick = function(){ if (!x.read) bellRead([x.id]); };
       return m;
     }
+    if (kind === 'n' && x.kind === 'conflict') {   // 동시 수정 충돌(2026-12-08, sync.js): 어느 파일 · 진 쪽 내용 위치를 다 보여야 해 글 전체 + [문서 열기]
+      var c = document.createElement('div'); c.className = 'it msg' + (!x.read ? ' new' : '');
+      var ct = document.createElement('span'); ct.className = 't'; ct.textContent = x.title;
+      var cb = document.createElement('span'); cb.className = 'b'; cb.textContent = x.body || '';
+      var cf = document.createElement('span'); cf.className = 's'; cf.textContent = String(x.at || '').slice(5, 16).replace('T', ' ') + ' · ' + (x.from || '') + ' ';
+      if (x.link) { var co = document.createElement('a'); co.className = 'rp'; co.href = x.link; co.textContent = '문서 열기'; co.onclick = function(ev){ ev.stopPropagation(); bellRead([x.id]); }; cf.appendChild(co); }
+      c.appendChild(ct); c.appendChild(cb); c.appendChild(cf);
+      c.onclick = function(){ if (!x.read) bellRead([x.id]); };
+      return c;
+    }
     var a = document.createElement('a'); a.className = 'it' + (kind === 'n' && !x.read ? ' new' : '') + (kind === 'a' ? ' ask' : '');
     a.href = kind === 'n' ? (x.link || '#') : 'Change_History.html?entry=' + encodeURIComponent(x.entry);   // 이 PC · 다른 PC 요청 모두 변경 이력에서 답한다
     var t = document.createElement('span'); t.className = 't'; t.textContent = kind === 'n' ? x.title : ((x.uid || x.reqId) + ' · ' + (x.frame || x.page || '요청'));
@@ -543,6 +553,8 @@
   function inFrame(){ try { return window.top !== window && !!window.top.__wbHold; } catch (x) { return false; } }
   function holdCheck(){
     if (holdBusy || document.hidden || !window.WB || !WB.confirm || inFrame()) return;
+    // 읽기 권한만 있는 계정에는 띄우지 않는다(2026-12-08 점검: 다른 사람 요청을 [지금 시작]으로 고를 수 있었다 - 서버도 막음)
+    var me = window.WB_ME; if (me && me.required && me.user && !(me.user.writes && me.user.writes.length)) return;
     fetch('/api/agent/hold', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       var h = d && d.hold; if (!h || !h.id) return;
       if (h.phase === 'hold' && WB.store('wb.hold.seen') !== h.id) {
