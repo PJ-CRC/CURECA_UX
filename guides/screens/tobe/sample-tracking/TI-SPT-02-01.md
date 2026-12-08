@@ -242,7 +242,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 | ID | 화면 1-1 | LID-LOG-003 |
 | Total Samples | 화면 1-1 | LID-RUN-017 |
 | STAT Samples | 화면 1-1 | LID-RUN-018 |
-| Reagent | 화면 1-1 | |
+| Reagent | 화면 1-1 | LID-RUN-062 |
 | STARMag M96 Kit | 화면 1-1 · 케이스 Case 1 | LID-IVT-101 |
 | STARMag Universal Cartridge Kit | 케이스 Case 1 | LID-IVT-102 |
 | Barcode | 화면 1-1 | LID-SPT-018 |
