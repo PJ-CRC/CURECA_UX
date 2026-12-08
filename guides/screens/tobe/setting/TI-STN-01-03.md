@@ -46,11 +46,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 **2  전체 Test/Sample 개수 및 검사 항목 코드**
 - 노출 항목
   - (1-1) 해당 일자에 진행한 전체 Test/Sample 개수 및 검사 항목 코드 노출
+  - <span style="color:red">해당 일자에 진행한 Test가 없으면 개수 · 검사 항목 코드 자리에 `-` 노출</span>
 - 정책 참고 : POL-TST-004
 
 **3  Cost or TAT 우선순위 정보**
 - 노출 항목
   - (1-1) 해당 일자에 진행한 Test 중 Cost or TAT 우선순위에 따른 정보 노출
+  - <span style="color:red">해당 일자에 진행한 Test가 없으면 Total Cost · Total TAT 값 자리에 `-` 노출</span>
 - 정책 참고 : POL-TST-004
 
 **4  [OK] 버튼**
@@ -93,5 +95,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Total Cost | 화면 3 | |
 | Total TAT (Turnaround Time) | 화면 3 | |
 | Prioritize High-throughput Extraction for optimal number you entered or more samples; otherwise, prioritize Flexible Extraction. | 화면 3 | |
-| Minimize turnaround time by prioritizing High-throughput Extraction for device allocation. | 화면 3 | |
+| Minimize turnaround time by prioritizing High-throughput Extraction | 화면 3 | |
 | OK | 화면 4 | |
