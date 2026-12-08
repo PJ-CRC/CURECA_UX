@@ -67,7 +67,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 **2  Plate 선택 영역**
 - 정의
-  - 장비 내 로딩된 PCR Plate의 Well 위치별 <span style="color:red">Sample</span> 배치 현황 정보
+  - <span style="color:red">Instrument</span> 내 로딩된 PCR Plate의 Well 위치별 <span style="color:red">Sample</span> 배치 현황 정보
 - 동작
   - 특정 <span style="color:red">Sample</span> 선택 시, 하단 리스트 내 <span style="color:red">Sample</span> 정보 노출
   - 개별 Well 선택 시 Selected 상태로 변경
@@ -75,6 +75,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
   - 최대 멀티 선택 가능한 <span style="color:red">Sample</span> 수 : 96개
   - 행/열 단위 헤더는 단순 정보 영역으로 클릭 불가
 - Default : 모든 <span style="color:red">Sample</span>이 Unselected 상태
+  - <span style="color:red">단, [LI-SPT-01-01] Details (6-1) [More]로 진입 시 해당 Sample의 Well만 Selected 상태</span>
 - 정책 참고 : POL-SMP-012
 - 케이스 참고 : LI-SPT-03-01/Case > Case 2
 
@@ -171,7 +172,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 #### Default 상태 (모든 <span style="color:red">Sample</span> Unselected)
 
-- (설명 글 없음) Plate 조각, Negative · Positive 범례 · [Reset], 검사 항목 범례 <span style="color:red">RP3</span>
+- (설명 글 없음) Plate 조각, Negative · Positive 범례 · [Reset], 검사 항목 범례 <span style="color:red">RP1 · RP2 · RP3 · PB</span>
 
 #### Default 상태 (Sample 선택 안내 문구 노출)
 
@@ -213,18 +214,18 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 왼쪽 Plate 리스트 · 검색 영역 | LI-SPT-03과 같은 값 (Plate ID PL0006001 ~ PL0006010) | LI-SPT-03 화면 예시 글자 (같은 데이터는 같은 값) |
-| 1-1 | Plate Info | ID PL0006001 / Total Products 57 / STAT Products 13 | ID는 왼쪽 리스트 첫 행과 같게. Total Products는 Sample 55 + 대조 2 (기존 원본처럼 대조 칸을 셈 - 질문 대기 Q1 먼저 그림). STAT Products 13은 기존 원본. 라벨은 Total Products · STAT Products (반영 대기 LI-SPT-03-01-R01) |
-| 2 | Plate (Well 96개) | RP3 Sample 55칸 A01 ~ G07(1열 A ~ H부터 차례로), RP3 NC H07, RP3 PC A08, 나머지 39칸 B08 ~ H12 Disabled. Selected: A01 · H07 · A08 | POL-SMP-012 규칙 1 · 3 · 6, 예시 RP3 판 (변경 확인 C5) |
+| 1-1 | Plate Info | ID PL0006001 / Total Products 96 / STAT Products 13 | ID는 왼쪽 리스트 첫 행과 같게. Total Products는 Sample 88 + 대조 8 (기존 원본처럼 대조 칸을 셈 - 질문 대기 Q1 먼저 그림). STAT Products 13은 기존 원본. 라벨은 Total Products · STAT Products (반영 대기 LI-SPT-03-01-R01) |
+| 2 | Plate (Well 96개) | 1열 A ~ H부터 차례로 RP1 Sample 21칸 A01 ~ E03 · NC F03 · PC G03, RP2 Sample 14칸 H03 ~ E05 · NC F05 · PC G05, RP3 Sample 29칸 H05 ~ D09 · NC E09 · PC F09, PB Sample 24칸 G09 ~ F12 · NC G12 · PC H12 (96칸 모두 사용, Disabled 없음). 색 RP1 bg1_blue · RP2 bg2_purple · RP3 bg3_yellow · PB bg4_green. Selected: A01 · F05 · G05 | 검토 질의 1 (RP 검사군 4개, 변경 확인 C26). 배치는 POL-SMP-012 규칙 3 · 6, 제품별 Sample 수 · 색 · Selected 제품은 기존 원본 판 |
 | 2-1 | 대조군 범례 | Negative · Positive | 기존 원본 |
-| 2-2 | 검사 항목 범례 | RP3 | 그 판에서 검사한 검사 항목만 (반영 대기 TI-SPT-03-01-R03), `glossary/test-items.csv` UI 표기 |
-| 3 | Plate 내 Samples 리스트 3행 | A01 AA0006001 RP3 Swab Allplex™ Respiratory Panel 3 / A08 Positive control RP3 - Allplex™ Respiratory Panel 3 / H07 Negative control RP3 - Allplex™ Respiratory Panel 3 | 기존 원본 3행(Sample 1 · 대조 2)을 RP3 판으로(C5). Well No. 오름차순. Sample Type은 `glossary/sample-types.csv`(POL-SMP-012 예시 RP3: Swab · Saliva · Sputum), Kit는 `glossary/pcr-reagents.csv` 제품명 UI 표기. Sample ID는 지어 씀 |
-| Case 1 | Plate Info 카드 | ID PL0006001 / Total Products 57 / STAT Products 13 | 본 화면 1-1과 같은 값 |
+| 2-2 | 검사 항목 범례 | RP1 · RP2 · RP3 · PB | 그 판에서 검사한 검사 항목만 (반영 대기 TI-SPT-03-01-R03), `glossary/test-items.csv` UI 표기 |
+| 3 | Plate 내 Samples 리스트 3행 | A01 AA0006001 RP1 Swab Allplex™ Respiratory Panel 1 / F05 Negative control RP2 - Allplex™ Respiratory Panel 2 / G05 Positive control RP2 - Allplex™ Respiratory Panel 2 | 기존 원본 3행(Sample 1 · 대조 2)을 4제품 판으로(C26). Well No. 오름차순. Sample Type은 `glossary/sample-types.csv`(POL-SMP-012 예시 RP3 · PB: Swab · Saliva · Sputum), Kit는 `glossary/pcr-reagents.csv` 제품명 UI 표기. Sample ID는 지어 씀 |
+| Case 1 | Plate Info 카드 | ID PL0006001 / Total Products 96 / STAT Products 13 | 본 화면 1-1과 같은 값 |
 | Case 1 | Progress 카드 | PCR Setup (1) 2026-03-05 11:10:20 ~ 12:10:30 / Plate Sealing (3) 12:10:30 ~ 13:10:30 / Universal PCR (2) Unit CFX96 (3) 13:10:30 ~ 15:10:20 | 기존 원본 시각 그대로, Module 이름과 번호 사이를 띄움 · Unit CFX96 (3) (반영 대기 TI-SPT-03-01-R06, `glossary/module-units.csv` CFX96 (#)) |
 | Case 2 | Default 상태 Plate | 본 화면 Plate와 같은 배치, Selected 없음 | 본 화면 2와 같은 데이터 |
-| Case 2 | Multi-Selection 상태 Plate · 리스트 8행 | A01 AA0006001 RP3 Swab / B06 AA0006042 RP3 Sputum / C02 AA0006011 RP3 Saliva / D03 AA0006020 RP3 Swab / E04 AA0006029 RP3 Sputum / F05 AA0006038 RP3 Saliva / G06 AA0006047 RP3 Swab / H07 Negative control RP3 - (Kit 모두 Allplex™ Respiratory Panel 3) | 기존 원본 8행(Sample 7 · 대조 1)을 RP3 판으로(C5). Sample ID는 지어 씀(Well 차례 번호) |
-| Case 2 | 전체 선택 상태 Plate | 검사에 쓰인 57칸 모두 Selected, 39칸 Disabled | 본 화면 2와 같은 배치 |
-| Case 2 | 전체 선택 상태 리스트 8행 | A01 AA0006001 RP3 Swab / A02 AA0006009 RP3 Saliva / A03 AA0006017 RP3 Sputum / A04 AA0006025 RP3 Swab / A05 AA0006033 RP3 Saliva / A06 AA0006041 RP3 Sputum / A07 AA0006049 RP3 Swab / A08 Positive control RP3 - (Kit 모두 Allplex™ Respiratory Panel 3) | 기존 원본 8행(A01 ~ A08)을 RP3 판으로(C5). Sample ID는 지어 씀(Well 차례 번호) |
-| Case 3 | 리스트 3행 | 본 화면 3과 같은 값 | 기존 원본 3행을 RP3 판으로(C5) |
+| Case 2 | Multi-Selection 상태 Plate · 리스트 8행 | A01 AA0006001 RP1 Swab / B06 AA0006042 RP3 Sputum / C02 AA0006011 RP1 Saliva / D03 AA0006020 RP1 Swab / E04 AA0006029 RP2 Sputum / F05 Negative control RP2 - / G06 AA0006047 RP3 Swab / H07 AA0006056 RP3 Saliva (Kit는 제품마다 Allplex™ Respiratory Panel 1 · 2 · 3) | 기존 원본 8행(Sample 7 · 대조 1)의 Well을 4제품 판으로(C26). Sample ID는 지어 씀(Well 차례 번호) |
+| Case 2 | 전체 선택 상태 Plate | 96칸 모두 Selected | 본 화면 2와 같은 배치 |
+| Case 2 | 전체 선택 상태 리스트 8행 | A01 AA0006001 RP1 Swab / A02 AA0006009 RP1 Saliva / A03 AA0006017 RP1 Sputum / A04 AA0006025 RP2 Swab / A05 AA0006033 RP2 Saliva / A06 AA0006041 RP3 Sputum / A07 AA0006049 RP3 Swab / A08 AA0006057 RP3 Saliva (Kit는 제품마다 Allplex™ Respiratory Panel 1 · 2 · 3) | 기존 원본 8행(A01 ~ A08)을 4제품 판으로(C26). Sample ID는 지어 씀(Well 차례 번호) |
+| Case 3 | 리스트 3행 | 본 화면 3과 같은 값 | 기존 원본 3행을 4제품 판으로(C26) |
 
 ## 화면 표기 글자
 
@@ -256,7 +257,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | STAT Products | 화면 1-1 · 케이스 Case 1 | |
 | Negative | 화면 2-1 · 케이스 Case 2 | |
 | Positive | 화면 2-1 · 케이스 Case 2 | |
-| RP3 | 화면 2-2 · 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
+| RP1 | 화면 2-2 · 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
+| RP2 | 화면 2-2 · 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
+| RP3 | 화면 2-2 · 케이스 Case 2 | |
+| PB | 화면 2-2 · 케이스 Case 2 | |
 | Well No. | 화면 3-1 | |
 | Sample ID | 화면 3-1 | |
 | Sample Type | 화면 3-1 | |
@@ -264,7 +268,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Swab | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
 | Saliva | 케이스 Case 2 | |
 | Sputum | 케이스 Case 2 | |
-| Allplex™ Respiratory Panel 3 | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
+| Allplex™ Respiratory Panel 1 | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
+| Allplex™ Respiratory Panel 2 | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
+| Allplex™ Respiratory Panel 3 | 케이스 Case 2 | |
 | Negative control | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
 | Positive control | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
 | Please select a sample from the Plate. | 디스크립션 3 · 케이스 Case 2 | |

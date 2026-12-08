@@ -74,6 +74,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 정의 : PCR Plate별 검사 정보 리스트
 - <span style="color:red">Items : 조회된 Plate 개수 표기</span>
 - <span style="color:red">데이터가 없을 경우 헤더는 유지하고 리스트 영역에 안내 문구 노출</span>
+  - <span style="color:red">No results found.</span>
 - 정렬
   - Default : Start Date/Time 기준 내림차순
 - 동작
@@ -131,7 +132,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 - 설명 (노란 띠 없음, 초록 띠 아래 설명 글. 조각에 번호 표시 없음 - 기존 원본 케이스 패널에 디스크립션 없음)
-  - Sample 또는 Plate 단위의 항목이 각 단계에 진입하여 검사 전 해당 단계 장비에서 <span style="color:red">Barcode</span> 찍히는 순간 색상 채워짐
+  - Sample 또는 Plate 단위의 항목이 각 단계에 진입하여 검사 전 해당 단계 <span style="color:red">Module</span>에서 <span style="color:red">Barcode</span> 찍히는 순간 색상 채워짐
 
 ## Alert · Confirm · Toast
 
@@ -167,6 +168,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Reset | 화면 1 | |
 | Search | 화면 1 | |
 | Items | 화면 2 | |
+| No results found. | 디스크립션 2 | |
 | {n} items | 화면 2-3 · 디스크립션 2-3 (n = 10 · 30 · 50 · 100) | |
 | Export | 화면 3 | |
 | Product | 화면 2-1 | |
