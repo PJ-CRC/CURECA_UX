@@ -909,6 +909,66 @@ module.exports = function register(on, h) {
   // 문서 ID: 영문 · 숫자뿐 아니라 알아보기 쉬운 한글 이름도(2026-11-13, 예 「작업규칙_STAgora-작업규칙」). _ 로 시작 · .. 은 안 됨
   const okId = (x) => GID_RE.test(nn(x));
 
+  /* 폴더 선택 창(2026-12-08, 목차 [+ 항목 추가]의 [찾아보기…]): 윈도우 = 탐색기 모양 폴더 선택(IFileOpenDialog + 폴더만, 맨 앞 숨은 창을 주인으로),
+     맥 = Finder 「폴더 선택」(osascript). 고른 폴더의 전체 경로, 취소 = null. 한 번에 하나만 */
+  let picking = false;
+  const PICK_CS = [
+    'using System; using System.Runtime.InteropServices;',
+    'public static class WbFolderPick {',
+    '  [ComImport, Guid("DC1C5A9C-E88A-4dde-A5A1-60F82A20AEF7")] class FileOpenDialogRCW {}',
+    '  [ComImport, Guid("43826D1E-E718-42EE-BC55-A1E261C37BFE"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]',
+    '  interface IShellItem { void BindToHandler(IntPtr a, ref Guid b, ref Guid c, out IntPtr d); void GetParent(out IShellItem p); void GetDisplayName(uint sigdn, [MarshalAs(UnmanagedType.LPWStr)] out string name); void GetAttributes(uint m, out uint a); void Compare(IShellItem o, uint h, out int r); }',
+    '  [ComImport, Guid("42f85136-db7e-439c-85f1-e4075d135fc8"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]',
+    '  interface IFileDialog { [PreserveSig] int Show(IntPtr parent); void SetFileTypes(uint c, IntPtr f); void SetFileTypeIndex(uint i); void GetFileTypeIndex(out uint i); void Advise(IntPtr p, out uint c); void Unadvise(uint c); void SetOptions(uint o); void GetOptions(out uint o); void SetDefaultFolder(IShellItem si); void SetFolder(IShellItem si); void GetFolder(out IShellItem si); void GetCurrentSelection(out IShellItem si); void SetFileName([MarshalAs(UnmanagedType.LPWStr)] string n); void GetFileName([MarshalAs(UnmanagedType.LPWStr)] out string n); void SetTitle([MarshalAs(UnmanagedType.LPWStr)] string t); void SetOkButtonLabel([MarshalAs(UnmanagedType.LPWStr)] string t); void SetFileNameLabel([MarshalAs(UnmanagedType.LPWStr)] string t); void GetResult(out IShellItem si); }',
+    '  [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = false)] static extern void SHCreateItemFromParsingName(string path, IntPtr pbc, [MarshalAs(UnmanagedType.LPStruct)] Guid riid, out IShellItem item);',
+    '  [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] static extern void keybd_event(byte k, byte s, uint f, UIntPtr e);',
+    // 서버(뒤에서 도는 프로그램)가 띄운 창은 앞으로 못 나와 브라우저 뒤에 숨을 수 있다 - Alt를 한 번 눌렀다 떼면 앞으로 가져올 수 있다(윈도우 앞 창 규칙)
+    '  public static void Front(IntPtr h) { keybd_event(0x12, 0, 0, UIntPtr.Zero); keybd_event(0x12, 0, 2, UIntPtr.Zero); SetForegroundWindow(h); }',
+    '  public static string Pick(IntPtr owner, string start, string title, string ok) {',
+    '    Front(owner);',
+    '    IFileDialog d = (IFileDialog)new FileOpenDialogRCW(); uint o; d.GetOptions(out o); d.SetOptions(o | 0x20 | 0x40);',
+    '    if (!String.IsNullOrEmpty(start)) { try { IShellItem si; SHCreateItemFromParsingName(start, IntPtr.Zero, typeof(IShellItem).GUID, out si); d.SetFolder(si); } catch (Exception) {} }',
+    '    d.SetTitle(title); d.SetOkButtonLabel(ok);',
+    '    if (d.Show(owner) != 0) return null;',
+    '    IShellItem r; d.GetResult(out r); string p; r.GetDisplayName(0x80058000, out p); return p;',
+    '  }',
+    '}'].join('\n');
+  function pickFolder(start, title) {
+    if (picking) return Promise.reject(new Error('폴더 선택 창이 이미 열려 있습니다. 작업 표시줄에서 그 창을 찾아 주세요.'));
+    picking = true;
+    return new Promise((resolve, reject) => {
+      let cmd, args, env = Object.assign({}, process.env);
+      if (process.platform === 'win32') {
+        const ps = [
+          '[Console]::OutputEncoding = [Text.Encoding]::UTF8',
+          'Add-Type -AssemblyName System.Windows.Forms',
+          'Add-Type -TypeDefinition $env:WB_CS',
+          '$f = New-Object System.Windows.Forms.Form; $f.TopMost = $true; $f.ShowInTaskbar = $false; $f.FormBorderStyle = "None"; $f.Opacity = 0; $f.StartPosition = "CenterScreen"; $f.Width = 1; $f.Height = 1; $f.Show(); $f.Activate()',
+          '$p = [WbFolderPick]::Pick($f.Handle, $env:WB_START, $env:WB_TITLE, $env:WB_OK); $f.Close()',
+          'if ($p) { [Console]::Out.Write($p) }'].join('\n');
+        cmd = 'powershell'; args = ['-NoProfile', '-NonInteractive', '-STA', '-EncodedCommand', Buffer.from(ps, 'utf16le').toString('base64')];
+        Object.assign(env, { WB_CS: PICK_CS, WB_START: start || '', WB_TITLE: title, WB_OK: '이 폴더 선택' });
+      } else if (process.platform === 'darwin') {
+        cmd = '/usr/bin/osascript'; args = ['-e', 'on run argv', '-e', 'POSIX path of (choose folder with prompt (item 1 of argv) default location (POSIX file (item 2 of argv)))', '-e', 'end run', title, start || '/'];
+      } else { picking = false; reject(new Error('이 PC에서는 폴더 선택 창을 열 수 없습니다. 경로를 직접 입력해 주세요.')); return; }
+      const p = spawn(cmd, args, { env, windowsHide: false });
+      let out = '', err = '';
+      p.stdout.on('data', (d) => { out += d.toString('utf8'); }); p.stderr.on('data', (d) => { err += d.toString('utf8'); });
+      const tm = setTimeout(() => { try { p.kill(); } catch (e) {} }, 15 * 60 * 1000);
+      p.on('error', (e) => { clearTimeout(tm); picking = false; reject(new Error('폴더 선택 창을 열지 못했습니다: ' + e.message)); });
+      p.on('close', (code) => {
+        clearTimeout(tm); picking = false;
+        const v = out.trim().replace(/[\\/]+$/, '');
+        // PowerShell 오류는 끝 코드 0이어도 stderr(CLIXML <S S="Error">)로 온다 - 진행 표시(CLIXML Progress)는 오류 아님
+        const ers = (err.match(/<S S="Error">([\s\S]*?)<\/S>/g) || []).map((x) => x.replace(/<[^>]+>/g, '').replace(/_x000D__x000A_/g, ' ')).join(' ').trim();
+        if (v) resolve(v);
+        else if (/-128/.test(err)) resolve(null);   // 맥 취소
+        else if (ers || (code !== 0 && err.trim())) reject(new Error('폴더 선택 창을 열지 못했습니다.\n' + (ers || err.trim()).slice(0, 400)));
+        else resolve(null);   // 취소
+      });
+    });
+  }
+
   // ── POST /api/guides {action: import | save | apply} — UX 문서 ──
   on('POST', '/api/guides', async ({ req, body, browser, qTeam, T: T0 }) => {
     const b = await body(); let T = T0;
@@ -970,6 +1030,129 @@ module.exports = function register(on, h) {
     //  - 그 밖(UX가이드 · STAgora 문서 · 수정본이 있는 파일)은 지금처럼 수정본(rev/)으로 남긴다
     //  - base(연 때의 글)가 지금 글과 다르면(그사이 다른 사람 · Claude가 고침) 저장하지 않는다
     //  - 저장하면 guide-edit 작업 기록을 「완료」(direct:true)로 남겨, 화면의 「연관 항목 찾기 요청」으로 이어진다
+    /* 목차 편집(2026-12-08, UX_Guide [목차 편집]): 파일형 문서(layout files)의 항목 이름 · 순서 · 묶음 - meta.json만 바꾼다(파일 이름 · 위치 · 내용은 그대로).
+       항목 = 파일 하나 또는 시트 묶음(@book:키). titles[항목] = 목차 이름(빈 값이면 지움), files = 순서, tocGroups = 묶음(fileGroups · bookGroups는 이것으로 바꾼다) */
+    const tocDoc = (gid) => {
+      if (!okId(gid) || !core.exists(path.join(T.guideRoot, gid, 'meta.json'))) throw new Error('문서를 찾지 못했습니다: ' + gid);
+      const gm = core.readJson(path.join(T.guideRoot, gid, 'meta.json')) || {};
+      if (gm.format !== 'files' || !/^(files|folders)$/.test(gm.layout || 'files') || gm.view === 'screens' || h.isStageDoc(T, gm)) throw new Error('이 문서는 목차를 고칠 수 없습니다.');
+      const g = core.arr(h.readGuides(T).items).find((x) => x.id === gid) || {};
+      const files = core.arr(g.files && g.files.length ? g.files : gm.files).map(String);
+      const inB = {}; Object.keys(gm.books || {}).forEach((k) => { const bk = gm.books[k] || {}; if (bk.overview) inB[bk.overview] = k; Object.keys(bk.sheets || {}).forEach((p) => { inB[p] = k; }); Object.values(bk.formulas || {}).forEach((p) => { inB[p] = k; }); Object.values(bk.styles || {}).forEach((p) => { inB[p] = k; }); });
+      const units = new Set(files.filter((p) => !inB[p] && p !== gm.overview)); Object.keys(gm.books || {}).forEach((k) => units.add('@book:' + k));
+      return { gm, files, units };
+    };
+    const oneLine = (v, n) => nn(v).replace(/[\r\n\t]+/g, ' ').trim().slice(0, n);
+    if (b.action === 'toc') {
+      if (!core.canWrite(req, ['guide'])) throw new Error(core.roMsg('guide'));
+      const gid = nn(b.id), { gm, files, units } = tocDoc(gid), set = new Set(files);
+      const ord = core.arr(b.files).map(nn).filter((p, i, a) => set.has(p) && a.indexOf(p) === i);
+      gm.files = ord.concat(files.filter((p) => !ord.includes(p)));
+      const tt = Object.assign({}, gm.titles || {}), bt = (b.titles && typeof b.titles === 'object') ? b.titles : {};
+      units.forEach((u) => { if (!Object.prototype.hasOwnProperty.call(bt, u)) return; const v = oneLine(bt[u], 80); if (v) tt[u] = v; else delete tt[u]; });
+      if (Object.keys(tt).length) gm.titles = tt; else delete gm.titles;
+      const used = new Set(), groups = [];
+      core.arr(b.groups).slice(0, 100).forEach((x) => {
+        const items = core.arr(x && x.items).map(nn).filter((u) => units.has(u) && !used.has(u)); if (!items.length) return;
+        items.forEach((u) => used.add(u));
+        const o = { title: oneLine(x.title, 80) || '묶음', items }; const st = oneLine(x.strip, 60); if (st) o.strip = st;
+        const keep = core.arr(x.keep).map(nn).filter((p) => items.includes(p)); if (keep.length) o.keep = keep;
+        if (x.lead === true && items.length > 1) o.lead = true;   // 첫 항목이 위 항목(목차에서 항목 아래로 끌어 넣은 것)
+        groups.push(o);
+      });
+      delete gm.fileGroups; delete gm.bookGroups; if (groups.length) gm.tocGroups = groups; else delete gm.tocGroups;
+      // 폴더 대분류형(정책서): 화면이 폴더 묶음을 그대로 보내므로 이제부터는 tocGroups로 그린다(groups · groupOrder는 예전 PC용으로 둔다 - 예전 PC는 fileGroups를 읽게 layout을 뺀다)
+      if (gm.layout === 'folders') delete gm.layout;
+      // 아직 업데이트하지 않은 PC도 묶음이 보이게: 파일만 든 묶음은 fileGroups, 시트 묶음만 든 묶음은 bookGroups로도 남긴다(새 화면은 tocGroups를 읽는다)
+      const fg = groups.filter((g) => !g.lead && g.items.every((u) => !u.startsWith('@book:'))).map((g) => Object.assign({ title: g.title, files: g.items }, g.strip ? { strip: g.strip } : {}, g.keep ? { keep: g.keep } : {}));
+      const bg = groups.filter((g) => !g.lead && g.items.every((u) => u.startsWith('@book:'))).map((g) => ({ title: g.title, books: g.items.map((u) => u.slice(6)), names: Object.fromEntries(g.items.map((u) => [u.slice(6), (gm.titles || {})[u] || (gm.books[u.slice(6)] || {}).title || u.slice(6)])) }));
+      if (fg.length) gm.fileGroups = fg; if (bg.length) gm.bookGroups = bg;
+      gm.updatedAt = core.now();
+      core.writeJson(path.join(T.guideRoot, gid, 'meta.json'), gm);
+      core.syncWant();
+      return { ok: true };
+    }
+    /* 목차에 항목 더하기(2026-12-08): 빈 글(md, 맨 위 「# 이름」) · 빈 표(csv, 열 이름 한 줄) · 올린 md/csv 파일. 문서 원본 폴더(filesDir) 바로 아래에 새 파일로 만들고 목록 맨 끝 · 목차 이름에 넣는다 */
+    /* 저장 위치로 고를 수 있는 폴더(2026-12-08): 문서 원본 폴더(filesDir) 아래 지금 있는 폴더(4단계까지, rev · images · _ · . 로 시작하는 폴더 뺌) + 항목 파일이 있는 폴더.
+       dir = 원본 폴더 기준 경로(''=원본 폴더), n = 그 폴더의 항목 수(시트 묶음 파일 빼고) */
+    function tocDirList(gid, gm, files) {
+      const fdir = Object.prototype.hasOwnProperty.call(gm, 'filesDir') ? nn(gm.filesDir).replace(/\/+$/, '') : 'files';
+      const base = path.join(T.guideRoot, gid, ...(fdir ? fdir.split('/') : [])), out = new Map([['', 0]]);
+      const walk = (abs, rel, lv) => {
+        let ents = []; try { ents = fs.readdirSync(abs, { withFileTypes: true }); } catch (e) { return; }
+        ents.filter((e) => e.isDirectory() && !/^(rev|images|_.*|\..*|node_modules)$/i.test(e.name)).sort((a, c) => a.name.localeCompare(c.name)).forEach((e) => {
+          const r = rel ? rel + '/' + e.name : e.name; if (!out.has(r)) out.set(r, 0); if (lv < 4) walk(path.join(abs, e.name), r, lv + 1);
+        });
+      };
+      walk(base, '', 1);
+      const inB = new Set(); Object.values(gm.books || {}).forEach((bk) => { bk = bk || {}; if (bk.overview) inB.add(bk.overview); Object.keys(bk.sheets || {}).forEach((p) => inB.add(p)); Object.values(bk.formulas || {}).forEach((p) => inB.add(p)); Object.values(bk.styles || {}).forEach((p) => inB.add(p)); });
+      files.forEach((p) => { if (inB.has(p) || p === gm.overview) return; const d = p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : ''; out.set(d, (out.get(d) || 0) + 1); });
+      // path = UX 문서 폴더(guideRoot) 기준 경로 - 화면의 저장 위치 칸이 이 모양을 쓴다
+      return [...out].map(([dir, n]) => ({ dir, n, path: path.relative(path.resolve(T.guideRoot), path.resolve(base, ...(dir ? dir.split('/') : []))).split(path.sep).join('/') })).filter((x) => x.path && !x.path.startsWith('..'));
+    }
+    /* 저장 위치 [찾아보기…](2026-12-08): 이 PC의 폴더 선택 창(윈도우 탐색기 모양 · 맥 Finder)을 서버가 띄워 고른 폴더를 돌려준다.
+       서버는 이 PC 안(127.0.0.1)에서만 열리므로 창은 화면을 보는 사람 앞에 뜬다. UX 문서 폴더(guideRoot) 안의 폴더만 받는다 */
+    if (b.action === 'tocPick') {
+      if (!core.canWrite(req, ['guide'])) throw new Error(core.roMsg('guide'));
+      tocDoc(nn(b.id));
+      const root = path.resolve(T.guideRoot);
+      let start = path.resolve(root, ...nn(b.start).replace(/\\/g, '/').split('/').filter((x) => x && x !== '..' && x !== '.'));
+      while (start !== root && start.startsWith(root) && !core.exists(start)) start = path.dirname(start);
+      const picked = await pickFolder(start, '저장할 폴더 선택 - UX 문서 폴더 안');
+      if (picked == null) return { ok: true, cancel: true };
+      const rel = path.relative(root, path.resolve(picked));
+      if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) throw new Error('UX 문서 폴더 안의 폴더만 고를 수 있습니다.\nUX 문서 폴더: ' + root + '\n고른 폴더: ' + picked);
+      const relp = rel.split(path.sep).join('/');
+      if (relp.split('/').some((x) => /^[._]/.test(x) || /^(rev|images|node_modules)$/i.test(x))) throw new Error('이 폴더에는 넣을 수 없습니다(rev · images · _ · . 로 시작하는 폴더): ' + relp);
+      return { ok: true, path: relp };
+    }
+    if (b.action === 'tocDirs') {
+      const gid = nn(b.id), { gm, files } = tocDoc(gid);
+      const fdir = Object.prototype.hasOwnProperty.call(gm, 'filesDir') ? nn(gm.filesDir).replace(/\/+$/, '') : 'files';
+      return { ok: true, root: gid + '/' + (fdir ? fdir + '/' : ''), dirs: tocDirList(gid, gm, files) };
+    }
+    if (b.action === 'tocAdd') {
+      if (!core.canWrite(req, ['guide'])) throw new Error(core.roMsg('guide'));
+      const gid = nn(b.id), { gm, files } = tocDoc(gid), kind = nn(b.kind), title = oneLine(b.name, 80);
+      if (!title) throw new Error('항목 이름을 입력해 주세요.');
+      let ext = '', buf = null;
+      if (kind === 'file') {
+        const tmp = nn(b.tmp); if (!/^[0-9a-f]{32}\.(md|csv)$/.test(tmp) || !core.exists(path.join(upTmp, tmp))) throw new Error('올린 파일을 찾지 못했습니다(md · csv만 넣을 수 있습니다).');
+        ext = path.extname(tmp).slice(1); buf = fs.readFileSync(path.join(upTmp, tmp));
+      } else if (kind === 'md') { ext = 'md'; buf = Buffer.from('# ' + title + '\n\n', 'utf8'); }
+      else if (kind === 'csv') {
+        const cols = core.arr(b.cols).map((c) => oneLine(c, 60)).filter(Boolean).slice(0, 60); if (!cols.length) throw new Error('열 이름을 하나 이상 입력해 주세요.');
+        buf = Buffer.from(cols.map((c) => (/[",]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c)).join(',') + '\n', 'utf8'); ext = 'csv';
+      } else throw new Error('항목 종류가 맞지 않습니다.');
+      const fdir = Object.prototype.hasOwnProperty.call(gm, 'filesDir') ? nn(gm.filesDir).replace(/\/+$/, '') : 'files';
+      /* 저장 폴더(문서 원본 폴더 기준): 지금 있는 폴더(tocDirs 목록 - 「../alert」처럼 항목이 쓰는 문서 밖 폴더 포함) 하나 또는 문서 폴더 아래 새 폴더 */
+      const base = path.join(T.guideRoot, gid, ...(fdir ? fdir.split('/') : []));
+      let sub = '', dir = '';
+      if (b.path != null && nn(b.path).trim()) {
+        /* path = UX 문서 폴더 기준 경로(화면에서 직접 입력하거나 지금 있는 폴더에서 고름, 없으면 새로 만든다) */
+        const segs = nn(b.path).replace(/\\/g, '/').split('/').map((x) => x.trim()).filter(Boolean);
+        if (!segs.length || segs.length > 8 || segs.some((x) => /^[._]/.test(x) || /^(rev|images|node_modules)$/i.test(x) || !/^[\p{L}\p{N}_. -]+$/u.test(x))) throw new Error('저장 위치가 맞지 않습니다: ' + nn(b.path) + '\n(폴더 이름은 글자 · 숫자 · - · _ 로, . 이나 _ 로 시작하지 않게, rev · images 폴더는 안 됩니다)');
+        dir = path.resolve(T.guideRoot, ...segs);
+        sub = path.relative(base, dir).split(path.sep).join('/');
+      } else {
+        sub = nn(b.dir).replace(/\\/g, '/').replace(/^\/+|\/+$/g, ''); const dirs = new Set(tocDirList(gid, gm, files).map((x) => x.dir));
+        if (sub && !dirs.has(sub) && !/^[\p{L}\p{N}_-]+(\/[\p{L}\p{N}_-]+){0,3}$/u.test(sub)) throw new Error('저장 폴더 이름이 맞지 않습니다: ' + sub);
+        dir = path.resolve(base, ...(sub ? sub.split('/') : []));
+      }
+      if (path.relative(path.resolve(T.guideRoot), dir).startsWith('..')) throw new Error('UX 문서 폴더 밖에는 만들 수 없습니다.');
+      const stem = (oneLine(b.file, 60).replace(/\.(md|csv)$/i, '') || title).replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/-+/g, '-').replace(/^[-_.]+|[-.]+$/g, '').slice(0, 60) || 'item';
+      const pre = sub ? sub + '/' : '';
+      let nm = stem + '.' + ext, n = 2;
+      while (files.includes(pre + nm) || core.exists(path.join(dir, nm))) nm = stem + '-' + (n++) + '.' + ext;
+      const rel = pre + nm;
+      fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, nm), buf);
+      gm.files = core.arr(gm.files).map(String).filter((p) => p !== rel).concat([rel]);
+      gm.titles = Object.assign({}, gm.titles || {}, { [rel]: title });
+      gm.updatedAt = core.now();
+      core.writeJson(path.join(T.guideRoot, gid, 'meta.json'), gm);
+      core.syncWant();
+      return { ok: true, file: rel, title };
+    }
     if (b.action === 'direct') {
       if (!core.canWrite(req, ['guide'])) throw new Error(core.roMsg('guide'));
       const gid = nn(b.id), md = nn(b.md).replace(/\r\n/g, '\n');
@@ -1034,7 +1217,9 @@ module.exports = function register(on, h) {
       } else core.writeText(path.join(rd, rev + '.md'), md.replace(/\r\n/g, '\n'));
       h.keepFirst(path.join(T.guideRoot, gid), gm, file);   // 처음 내용을 남긴 뒤
       h.writeOrig(h.origPath(path.join(T.guideRoot, gid), gm, file), md.replace(/\r\n/g, '\n'));   // 원본 = 늘 최종
-      core.writeJson(path.join(rd, rev + '.json'), { rev, by: nn(b.by), at: core.now(), note: nn(b.note), base: nn(b.base), pc: C.pcName, req: nn(b.request), jobId: nn(b.jobId), file, orig: true });
+      /* 요청한 사람(2026-12-08): 작업 · 요청 번호가 있으면 그 작업을 낸 사람, Claude가 번호 없이 고치면(채팅) 이 PC 작업자 */
+      const reqBy = nn(b.by) !== 'Claude' ? nn(b.by) : (b.jobId ? require('./revwho').localBy()[nn(b.jobId)] : '') || meName();
+      core.writeJson(path.join(rd, rev + '.json'), { rev, by: nn(b.by), reqBy, at: core.now(), note: nn(b.note), base: nn(b.base), pc: C.pcName, req: nn(b.request), jobId: nn(b.jobId), file, orig: true });
       core.syncWant();
       const out = h.readGuides(T); out.saved = rev; return out;
     }
