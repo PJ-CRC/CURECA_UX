@@ -2,11 +2,11 @@
   "id": "anjongbeom-ui-macbookair-2-local_R008",
   "kind": "request",
   "team": "stagora",
-  "status": "대기",
-  "at": "2026-12-08T15:29:51+09:00",
+  "status": "진행 중",
+  "at": "2026-12-08T15:30:45+09:00",
   "createdAt": "2026-12-08T15:25:19+09:00",
   "by": "안종범",
-  "doneBy": "안종범",
+  "doneBy": "Claude",
   "pc": "anjongbeom-ui-MacBookAir-2.local",
   "reqId": "R008",
   "fileKey": "cDjaemHjetS7RcAHRUIMY5",
@@ -18,56 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "Figma 변경 원복해. 내가 요청한 변경은 xlsx 변경이었어",
-  "note": "",
+  "note": "답(지금 상태로 둠)대로 마무리 중\n\n작업 기준: basis 2026-12-08 15:30 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 통합운영툴_Common UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 기준데이터 · 화면 정의서 UX Kit(Component) 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "790:25255",
-      "name": "진검의_로그인(통합회원)"
-    },
-    {
-      "nodeId": "790:24837",
-      "name": "임상의_로그인(통합회원)"
-    },
-    {
-      "nodeId": "790:19558",
-      "name": "CM-LOG"
-    },
-    {
-      "nodeId": "790:18628",
-      "name": "CM-LOG/Case1"
-    },
-    {
-      "nodeId": "790:19408",
-      "name": "SH-LInk"
-    },
-    {
-      "nodeId": "790:22986",
-      "name": "공통 플로우_회원가입"
-    },
-    {
-      "nodeId": "790:17586",
-      "name": "CL-LOG-01-01"
-    },
-    {
-      "nodeId": "790:18527",
-      "name": "CL-LOG-01"
-    },
-    {
-      "nodeId": "790:17822",
-      "name": "CL-LOG-01/Case1"
-    },
-    {
-      "nodeId": "790:20358",
-      "name": "CL-LOG-02"
-    },
-    {
-      "nodeId": "790:18327",
-      "name": "CL-LOG-02/Case1"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
