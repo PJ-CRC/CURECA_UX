@@ -208,41 +208,45 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Policy Setting | 화면 제목 | |
-| Policy settings are only available when the instrument status is "Not Initialized" or "Ready". | 화면 1 | |
-| Cost Setting | 화면 2 | |
-| Enter consumables and reagents cost. | 화면 2 | |
-| Setting | 화면 2 · 화면 3 | |
-| Extraction Module Usage Setting | 화면 3 | |
-| Select extraction devices for each test. | 화면 3 | |
-| Nucleic Acid Extraction Device Allocation Policy | 화면 4 | |
-| Establish priority settings for extraction devices to minimize test costs and TAT (Turnaround Time). | 화면 4 | |
-| Compare | 화면 4-1 | |
-| Prioritize Cost Reduction | 화면 4 | |
-| Prioritize High-throughput Extraction for optimal number you entered or more samples; otherwise, prioritize Flexible Extraction. | 화면 4 | |
-| Setting count | 화면 4-2 | |
-| Analyze Breakpoint | 화면 4-3 | |
-| Prioritize TAT Reduction | 화면 4 | |
-| Minimize turnaround time by prioritizing High-throughput Extraction | 화면 4 | |
-| PCR Protocol Setting | 화면 5 | |
+| Policy Setting | 화면 제목 | LID-STN-104 |
+| Policy settings are only available when the instrument status is "Not Initialized" or "Ready". | 화면 1 | LID-STN-105 |
+| Cost Setting | 화면 2 | LID-STN-107 |
+| Enter consumables and reagents cost. | 화면 2 | LID-STN-108 |
+| Setting | 화면 2 · 화면 3 | LID-STN-143 |
+| Extraction Module Usage Setting | 화면 3 | LID-STN-109 |
+| Select extraction devices for each test. | 화면 3 | LID-STN-110 |
+| Nucleic Acid Extraction Device Allocation Policy | 화면 4 | LID-STN-111 |
+| Establish priority settings for extraction devices to minimize test costs and TAT (Turnaround Time). | 화면 4 | LID-STN-112 |
+| Compare | 화면 4-1 | LID-STN-145 |
+| Prioritize Cost Reduction | 화면 4 | LID-STN-113 |
+| Prioritize High-throughput Extraction for optimal number you entered or more samples; otherwise, prioritize Flexible Extraction. | 화면 4 | LID-STN-114 |
+| Setting count | 화면 4-2 | LID-STN-115 |
+| Analyze Breakpoint | 화면 4-3 | LID-STN-144 |
+| Prioritize TAT Reduction | 화면 4 | LID-STN-117 |
+| Minimize turnaround time by prioritizing High-throughput Extraction | 화면 4 | LID-STN-118 |
+| PCR Protocol Setting | 화면 5 | LID-STN-119 |
 | Select the PCR protocol type to be applied to Anyplex II STI, HPV products. | 화면 5 | |
-| Cyclic-CMTA | 화면 5 | |
-| High-Purity Magnetic Bead Extraction | 화면 5 | |
-| End Point-CMTA | 화면 5 | |
-| Target-Specific Magnetic Bead Extraction | 화면 5 | |
-| General Setting | 화면 6 | |
-| Additional configuration options for laboratory operations. | 화면 6 | |
-| Test Cut-off Time | 화면 6-1 | |
-| Sets the daily cut-off time for laboratory testing. | 화면 6-1 | |
-| Allow Protocol Changes Before Test | 화면 6-2 | |
-| Allow editing protocol settings before testing. | 화면 6-2 | |
+| Cyclic-CMTA | 화면 5 | LID-STN-121 |
+| High-Purity Magnetic Bead Extraction | 화면 5 | LID-STN-122 |
+| End Point-CMTA | 화면 5 | LID-STN-123 |
+| Target-Specific Magnetic Bead Extraction | 화면 5 | LID-STN-124 |
+| General Setting | 화면 6 | LID-STN-125 |
+| Additional configuration options for laboratory operations. | 화면 6 | LID-STN-126 |
+| Test Cut-off Time | 화면 6-1 | LID-STN-127 |
+| Sets the daily cut-off time for laboratory testing. | 화면 6-1 | LID-STN-128 |
+| Allow Protocol Changes Before Test | 화면 6-2 | LID-STN-129 |
+| Allow editing protocol settings before testing. | 화면 6-2 | LID-STN-130 |
 | * If set to ‘OFF’, the protocol specified as ‘Apply’ in ‘Protocol Setting’ will be applied, and ‘Run Preparation Step. 2’ will be skipped. | 화면 6-2 | |
-| NC/PC Dispensing Order | 화면 7 | |
-| Select the dispensing order of NC and PC on the PCR plate. | 화면 7 | |
-| NC-PC: Negative control is dispensed before Positive control | 화면 7 | |
-| PC-NC: Positive control is dispensed before Negative control | 화면 7 | |
-| Sample Dispensing Options | 화면 8 | |
-| Choose how to dispense samples: directly to the DWP or via a standard tube. | 화면 8 | |
-| 96-DWP: Dispense directly to the DWP | 화면 8 | |
-| Standard Tube: Dispense via a standard tube | 화면 8 | |
-| Save | 화면 9 | |
+| NC/PC Dispensing Order | 화면 7 | LID-STN-132 |
+| Select the dispensing order of NC and PC on the PCR plate. | 화면 7 | LID-STN-133 |
+| NC-PC | 화면 7 | LID-STN-134 |
+| Negative control is dispensed before Positive control | 화면 7 | LID-STN-135 |
+| PC-NC | 화면 7 | LID-STN-136 |
+| Positive control is dispensed before Negative control | 화면 7 | LID-STN-137 |
+| Sample Dispensing Options | 화면 8 | LID-STN-138 |
+| Choose how to dispense samples: directly to the DWP or via a standard tube. | 화면 8 | LID-STN-139 |
+| 96-DWP | 화면 8 |  |
+| Dispense directly to the DWP | 화면 8 | LID-STN-140 |
+| Standard Tube | 화면 8 | LID-STN-141 |
+| Dispense via a standard tube | 화면 8 | LID-STN-142 |
+| Save | 화면 9 | LID-STN-022 |

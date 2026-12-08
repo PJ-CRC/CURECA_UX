@@ -89,16 +89,16 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Comparison Simulation | 화면 제목 | |
-| Order Date | 화면 1 | |
-| Total | 화면 2 | |
+| Comparison Simulation | 화면 제목 | LID-STN-154 |
+| Order Date | 화면 1 | LID-RUN-020 |
+| Total | 화면 2 | LID-SPT-023 |
 | {n} tests | 화면 2 (n = 675) | |
 | {n} samples | 화면 2 (n = 225) | |
-| Product | 화면 2 | |
-| Prioritize Cost Reduction | 화면 3 | |
-| Prioritize TAT Reduction | 화면 3 | |
-| Total Cost | 화면 3 | |
-| Total TAT (Turnaround Time) | 화면 3 | |
-| Prioritize High-throughput Extraction for optimal number you entered or more samples; otherwise, prioritize Flexible Extraction. | 화면 3 | |
+| Product | 화면 2 | LID-RUN-023 |
+| Prioritize Cost Reduction | 화면 3 | LID-STN-113 |
+| Prioritize TAT Reduction | 화면 3 | LID-STN-117 |
+| Total Cost | 화면 3 | LID-STN-158 |
+| Total TAT (Turnaround Time) | 화면 3 | LID-INF-031 |
+| Prioritize High-throughput Extraction for optimal number you entered or more samples; otherwise, prioritize Flexible Extraction. | 화면 3 | LID-STN-114 |
 | Minimize turnaround time by prioritizing High-throughput Extraction | 화면 3 | |
-| OK | 화면 4 | |
+| OK | 화면 4 | LID-RUN-011 |

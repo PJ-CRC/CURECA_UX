@@ -78,15 +78,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Analyze Breakpoint | 화면 제목 | |
-| Optimal samples count | 화면 2 | |
-| Cost per test | 화면 3 | |
-| Breakpoint | 화면 3 | |
-| Samples count | 화면 3 | |
-| High-throughput Extraction | 화면 3 · 화면 4 | |
-| Flexible Extraction | 화면 3 · 화면 4 | |
-| Shows the sample count breakpoint for optimal device allocation. | 화면 4 | |
-| Optimized for high-throughput testing. Provides relatively short TAT, but costs may increase with fewer samples. | 화면 4 | |
+| Analyze Breakpoint | 화면 제목 | LID-STN-144 |
+| Optimal samples count | 화면 2 | LID-STN-160 |
+| Cost per test | 화면 3 | LID-STN-161 |
+| Breakpoint | 화면 3 | LID-STN-163 |
+| Samples count | 화면 3 | LID-STN-162 |
+| High-throughput Extraction | 화면 3 · 화면 4 | LID-EVT-051 |
+| Flexible Extraction | 화면 3 · 화면 4 | LID-EVT-052 |
+| Shows the sample count breakpoint for optimal device allocation. | 화면 4 | LID-STN-164 |
+| Optimized for high-throughput testing. Provides relatively short TAT, but costs may increase with fewer samples. | 화면 4 | LID-STN-165 |
 | Suitable for few samples with lower cost. However, TAT may increase as the number of samples increases. | 화면 4 | |
-| * The samples count is calculated based on the cost values entered for each device. | 화면 4 | |
-| OK | 화면 1 | |
+| * The samples count is calculated based on the cost values entered for each device. | 화면 4 | LID-STN-167 |
+| OK | 화면 1 | LID-RUN-011 |
