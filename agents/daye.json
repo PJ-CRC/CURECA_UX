@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-08T11:17:22+09:00",
+  "reportAt": "2026-12-08T11:18:23+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "working",
   "msg": "처리 중: PENDING R015 · 강도 medium",
-  "statusAt": "2026-12-08T11:17:21+09:00",
+  "statusAt": "2026-12-08T11:18:19+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
@@ -541,12 +541,20 @@
   ],
   "turns": [
     {
-      "at": "2026-12-08T11:16:45+09:00",
+      "at": "2026-12-08T11:17:47+09:00",
       "what": "PENDING R015 · 강도 medium",
-      "resume": false,
+      "resume": true,
       "end": "",
       "ok": null,
       "sec": null
+    },
+    {
+      "at": "2026-12-08T11:16:45+09:00",
+      "what": "PENDING R015 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-08T11:17:47+09:00",
+      "ok": true,
+      "sec": 60
     },
     {
       "at": "2026-12-08T11:16:11+09:00",
@@ -765,5 +773,5 @@
       "sec": 183
     }
   ],
-  "watcherAt": "2026-12-08T11:16:45+09:00"
+  "watcherAt": "2026-12-08T11:17:47+09:00"
 }
