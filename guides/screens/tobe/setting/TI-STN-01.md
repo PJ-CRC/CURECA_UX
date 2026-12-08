@@ -37,12 +37,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 - User Type : Service, Admin
 
 **1  검사 정책 설정 배너**
-- <span style="color:red">~~Default : 항상 노출~~</span>
-- <span style="color:red">노출 조건</span>
-  - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready가 아닐 때 노출</span>
-  - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready일 때 미노출</span>
+- ~~Default : 항상 노출~~
+- 노출 조건
+  - <span style="color:red">~~장비 통합 상태가 Not Initialized 또는 Ready가 아닐 때 노출~~</span>
+  - 장비 통합 상태가 Not Initialized 또는 Ready일 때 미노출
 - 동작
-  - 장비 <span style="color:red">통합</span> 상태가 Not Initialized 또는 Ready가 아닐 때 (2) ~ <span style="color:red">(9)</span> 기능 버튼 모두 비활성화
+  - 장비 통합 상태가 Not Initialized 또는 Ready가 아닐 때 (2) ~ (9) 기능 버튼 모두 비활성화
 - 공통 UX 참고 : COMM-5-i
 - 정책 참고 : POL-TST-001
 
@@ -89,9 +89,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 
 **5  PCR Protocol Setting 영역**
 - Default : Cyclic-CMTA
-- <span style="color:red">노출 항목</span>
-  - <span style="color:red">Cyclic-CMTA (High-Purity Magnetic Bead Extraction)</span>
-  - <span style="color:red">End Point-CMTA (Target-Specific Magnetic Bead Extraction)</span>
+- 노출 항목
+  - Cyclic-CMTA (High-Purity Magnetic Bead Extraction)
+  - End Point-CMTA (Target-Specific Magnetic Bead Extraction)
 - 동작
   - 선택 시 해당 항목 Radio Button 활성화
 - 공통 UX 참고 : COMM-5-q
@@ -105,12 +105,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 - Default : 06:00
 - 동작
   - 선택 시 Text Input에 입력(Key-in)
-- <span style="color:red">~~필드 입력 정의 참고 → 세부정의 참고~~</span>
-- <span style="color:red">시(hh) Min/Max 값 : 00 ~ 23</span>
-  - <span style="color:red">24 입력 시 00으로 자동 치환</span>
-  - <span style="color:red">25 이상의 값 입력 시 23으로 자동 출력</span>
-- <span style="color:red">분(mm) Min/Max 값 : 00 ~ 59</span>
-  - <span style="color:red">60 이상의 값 입력 시 59로 자동 출력</span>
+- ~~필드 입력 정의 참고 → 세부정의 참고~~
+- 시(hh) Min/Max 값 : 00 ~ 23
+  - 24 입력 시 00으로 자동 치환
+  - 25 이상의 값 입력 시 23으로 자동 출력
+- 분(mm) Min/Max 값 : 00 ~ 59
+  - 60 이상의 값 입력 시 59로 자동 출력
 - 공통 UX 참고 : COMM-5-t
 - 정책 참고 : POL-TST-002
 - 케이스 참고 : TI-STN-01/Case > Case 1
@@ -119,14 +119,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 - Default : On
 - 동작
   - 선택 시 Switch 비활성화
-  - <span style="color:red">Off이면 Run 준비의 Check Test Protocol 단계(Run Preparation Step 2)를 건너뛰고 Protocol Setting에서 Apply한 Protocol 적용</span>
+  - Off이면 Run 준비의 Check Test Protocol 단계(Run Preparation Step 2)를 건너뛰고 Protocol Setting에서 Apply한 Protocol 적용
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-TST-001
 
 **7  NC/PC Dispensing Order 영역**
 - 노출 조건
-  - <span style="color:red">~~Service 계정으로 로그인 시~~ User Type이 Service일 때</span>, 해당 영역 노출
-  - <span style="color:red">~~그 외 계정으로 로그인 시~~ 그 밖의 User Type일 때</span>, 해당 영역 미노출
+  - ~~Service 계정으로 로그인 시~~ User Type이 Service일 때, 해당 영역 노출
+  - ~~그 외 계정으로 로그인 시~~ 그 밖의 User Type일 때, 해당 영역 미노출
 - Default : NC-PC
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-TST-001, POL-ACC-001
@@ -134,8 +134,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 
 **8  Sample Dispensing Options 영역**
 - 노출 조건
-  - <span style="color:red">~~Service 계정으로 로그인 시~~ User Type이 Service일 때</span>, 해당 영역 노출
-  - <span style="color:red">~~그 외 계정으로 로그인 시~~ 그 밖의 User Type일 때</span>, 해당 영역 미노출
+  - ~~Service 계정으로 로그인 시~~ User Type이 Service일 때, 해당 영역 노출
+  - ~~그 외 계정으로 로그인 시~~ 그 밖의 User Type일 때, 해당 영역 미노출
 - Default : 96-DWP
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-TST-001, POL-ACC-001
@@ -148,7 +148,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
   - 값 수정 후 최종 데이터가 기존 값과 동일하더라도 활성화 유지
 - 동작
   - 선택 시 Confirm 노출 : Confirm_010
-  - <span style="color:red">값 수정 후 [Save] 없이 다른 메뉴로 이동 시 Confirm 노출 : Confirm_016</span>
+  - 값 수정 후 [Save] 없이 다른 메뉴로 이동 시 Confirm 노출 : Confirm_016
 - 공통 UX 참고 : COMM-5-c
 - 정책 참고 : POL-TST-001
 
