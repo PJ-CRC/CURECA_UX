@@ -216,81 +216,81 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Samples | 화면 제목 | |
-| Sample ID | 화면 0 | |
-| Product | 화면 0 | |
-| Sample Type | 화면 0 · 화면 3 | |
-| All | 화면 0 | |
-| Date | 화면 0 | |
-| Order Date | 화면 0 · 화면 3 | |
-| Status | 화면 0 | |
-| STAT Only | 화면 0 | |
-| Reset | 화면 0 | |
-| Search | 화면 0 | |
-| Items | 화면 0 | |
-| Export | 화면 0 | |
-| Progress | 화면 0 | |
-| Start Date/Time | 화면 0 · 화면 2 · 화면 3 | |
-| End Date/Time | 화면 0 · 화면 2 · 화면 3 | |
-| STAT | 화면 0 · 화면 3 · 디스크립션 4 | |
-| Ready | 화면 0 | |
-| Not Tested | 화면 0 | |
-| Running | 화면 0 · 화면 1 | |
-| Completed | 화면 0 | |
-| Failed | 화면 0 | |
-| Process | 화면 2 | |
-| Module | 화면 2 | |
-| Unit | 화면 2 | |
-| Sample Preparation | 화면 2 | |
-| Nucleic Acid Extraction | 화면 2 | |
-| PCR Setup | 화면 2 | |
-| Plate Sealing | 화면 2 | |
-| PCR | 화면 2 | |
-| High-throughput Extraction | 화면 2 | |
-| M9600 | 화면 2 | |
-| STARlet | 화면 2 | |
-| Sealer | 화면 2 | |
-| Universal PCR | 화면 2 | |
-| CFX96 | 화면 2 | |
-| General | 화면 3 | |
-| Canceled Date | 화면 3 | |
-| Canceled | 화면 3 | |
-| Sample Location | 화면 4 | |
-| Location Type | 화면 4 | |
-| Trolley | 화면 4 · 디스크립션 4 | |
-| Return Status | 화면 4 | |
-| Trolley Name | 화면 4 | |
-| Tray Position | 화면 4 | |
-| STAT Slot No. | 화면 4 | |
-| Socket ID | 화면 4 | |
-| Socket Position | 화면 4 | |
-| 96-DWP Plate | 화면 5 | |
-| PCR Plate | 화면 6 | |
-| ID | 화면 5 · 화면 6 | |
-| Well No. | 화면 5 · 화면 6 | |
-| More | 화면 5-1 · 화면 6-1 · 화면 8-1 | |
-| Reagent Info | 화면 7 | |
-| Kit | 화면 7 | |
-| Barcode | 화면 7 | |
-| PBS Standard Tube | 화면 7 | |
-| STARMag Universal Cartridge Kit | 화면 7 | |
-| Allplex™ GI-Bacteria(I) Assay | 화면 7 | |
-| Protocol Info | 화면 8 | |
-| Pre-Treatment Protocol | 화면 8 | |
-| Extraction Protocol | 화면 8 | |
-| RP1 | 화면 0 · 디스크립션 1 | |
-| RP2 | 화면 0 · 디스크립션 1 | |
-| RP3 | 화면 0 · 디스크립션 1 | |
-| PB | 화면 0 · 화면 1 · 디스크립션 1 | |
+| Samples | 화면 제목 | LID-SPT-001 |
+| Sample ID | 화면 0 | LID-RUN-019 |
+| Product | 화면 0 | LID-RUN-023 |
+| Sample Type | 화면 0 · 화면 3 | LID-STN-023 |
+| All | 화면 0 | LID-EVT-003 |
+| Date | 화면 0 | LID-TMG-002 |
+| Order Date | 화면 0 · 화면 3 | LID-RUN-020 |
+| Status | 화면 0 | LID-SPT-002 |
+| STAT Only | 화면 0 | LID-RUN-022 |
+| Reset | 화면 0 | LID-EVT-022 |
+| Search | 화면 0 | LID-STN-016 |
+| Items | 화면 0 | LID-STN-006 |
+| Export | 화면 0 | LID-EVT-023 |
+| Progress | 화면 0 | LID-SPT-003 |
+| Start Date/Time | 화면 0 · 화면 2 · 화면 3 | LID-TMG-004 |
+| End Date/Time | 화면 0 · 화면 2 · 화면 3 | LID-TMG-005 |
+| STAT | 화면 0 · 화면 3 · 디스크립션 4 | LID-RUN-024 |
+| Ready | 화면 0 | LID-TMG-037 |
+| Not Tested | 화면 0 | LID-DAS-019 |
+| Running | 화면 0 · 화면 1 | LID-TMG-038 |
+| Completed | 화면 0 | LID-TMG-039 |
+| Failed | 화면 0 | LID-DAS-018 |
+| Process | 화면 2 | LID-STN-026 |
+| Module | 화면 2 | LID-EVT-012 |
+| Unit | 화면 2 | LID-EVT-013 |
+| Sample Preparation | 화면 2 | LID-SPT-024 |
+| Nucleic Acid Extraction | 화면 2 | LID-SPT-025 |
+| PCR Setup | 화면 2 | LID-SPT-026 |
+| Plate Sealing | 화면 2 | LID-SPT-032 |
+| PCR | 화면 2 | LID-SPT-033 |
+| High-throughput Extraction | 화면 2 | LID-EVT-051 |
+| M9600 | 화면 2 | LID-EVT-058 |
+| STARlet | 화면 2 | LID-EVT-059 |
+| Sealer | 화면 2 | LID-INS-058 |
+| Universal PCR | 화면 2 | LID-EVT-053 |
+| CFX96 | 화면 2 | LID-EVT-060 |
+| General | 화면 3 | LID-STN-197 |
+| Canceled Date | 화면 3 | LID-TMG-003 |
+| Canceled | 화면 3 | LID-TMG-006 |
+| Sample Location | 화면 4 | LID-SPT-007 |
+| Location Type | 화면 4 | LID-SPT-039 |
+| Trolley | 화면 4 · 디스크립션 4 | LID-EVT-056 |
+| Return Status | 화면 4 | LID-SPT-008 |
+| Trolley Name | 화면 4 | LID-SPT-009 |
+| Tray Position | 화면 4 | LID-SPT-010 |
+| STAT Slot No. | 화면 4 | LID-SPT-040 |
+| Socket ID | 화면 4 | LID-SPT-041 |
+| Socket Position | 화면 4 | LID-SPT-011 |
+| 96-DWP Plate | 화면 5 | LID-SPT-013 |
+| PCR Plate | 화면 6 | LID-SPT-031 |
+| ID | 화면 5 · 화면 6 | LID-LOG-003 |
+| Well No. | 화면 5 · 화면 6 | LID-SPT-016 |
+| More | 화면 5-1 · 화면 6-1 · 화면 8-1 | LID-SPT-015 |
+| Reagent Info | 화면 7 | LID-SPT-017 |
+| Kit | 화면 7 | LID-SPT-046 |
+| Barcode | 화면 7 | LID-SPT-018 |
+| PBS Standard Tube | 화면 7 | LID-IVT-083 |
+| STARMag Universal Cartridge Kit | 화면 7 | LID-IVT-102 |
+| Allplex™ GI-Bacteria(I) Assay | 화면 7 | LID-IVT-091 |
+| Protocol Info | 화면 8 | LID-SPT-042 |
+| Pre-Treatment Protocol | 화면 8 | LID-STN-002 |
+| Extraction Protocol | 화면 8 | LID-STN-003 |
+| RP1 | 화면 0 · 디스크립션 1 | LID-SPT-047 |
+| RP2 | 화면 0 · 디스크립션 1 | LID-SPT-048 |
+| RP3 | 화면 0 · 디스크립션 1 | LID-SPT-049 |
+| PB | 화면 0 · 화면 1 · 디스크립션 1 | LID-SPT-050 |
 | GI-V | 디스크립션 1 | |
 | GI-B1 | 화면 0 · 디스크립션 1 | |
 | GI-B2 | 화면 0 · 디스크립션 1 | |
 | GI-P | 디스크립션 1 | |
 | Allplex HPV28 | 화면 0 · 디스크립션 1 | |
 | STI-12 | 화면 0 · 디스크립션 1 | |
-| Sputum | 화면 0 · 화면 3 | |
-| Thinprep | 화면 0 | |
-| Surepath | 화면 0 | |
-| Swab | 화면 0 | |
-| Saliva | 화면 0 | |
-| eNAT stool | 화면 0 | |
+| Sputum | 화면 0 · 화면 3 | LID-STN-477 |
+| Thinprep | 화면 0 | LID-STN-479 |
+| Surepath | 화면 0 | LID-STN-478 |
+| Swab | 화면 0 | LID-STN-456 |
+| Saliva | 화면 0 | LID-STN-475 |
+| eNAT stool | 화면 0 | LID-STN-459 |
