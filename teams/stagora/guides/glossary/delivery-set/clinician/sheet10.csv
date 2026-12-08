@@ -1,0 +1,114 @@
+Access restriction and IP change,,,,,,,,,,,,,,,,
+"Screen ID: SH-LInk, SH-LInk-01-P  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+155,A,Access denied - mobile (SH-LInk),Title / label,Access Denied,접근불가,Zugriff verweigert,,Acceso denegado,,Accesso negato,,Accès refusé,,Acesso negado,,CL-title-9
+155.1,A,Message when an invalid URL is accessed,Message,This URL cannot be accessed.,해당 URL로는 접근할 수 없습니다.,"Auf diese URL kann nicht zugegriffen werden.
+ Bitte verwenden Sie den Einladungslink.",,"No se puede acceder a esta URL.
+ Utilice el enlace de invitación.",,"Non è possibile accedere a questo URL.
+ Utilizzare il link di invito.",,"Cette URL n’est pas accessible.
+ Veuillez utiliser le lien d’invitation.",,"Este URL não pode ser acedido.
+ Utilize o link de convite.",,CL-txt-132
+155.2,A,Message when the invitation link is invalid or expired,Message,"The invitation link is invalid.
+ The link has expired or can no longer be used.","초대링크가 유효하지 않습니다.
+ 링크가 만료되었거나 더 이상 사용할 수 없습니다.","Der Einladungslink ist ungültig.
+ Der Link ist abgelaufen oder kann nicht mehr verwendet werden.",,"El enlace de invitación no es válido.
+ El enlace ha expirado o ya no se puede utilizar.",,"Il link di invito non è valido.
+ Il link è scaduto o non può più essere utilizzato.",,"Le lien d’invitation n’est pas valide.
+ Le lien a expiré ou ne peut plus être utilisé.",,"O link de convite não é válido.
+ O link expirou ou não pode mais ser utilizado.",,CL-txt-127
+156,A,Access denied - mobile (SH-LInk),Text,"This service is not available on mobile devices.
+ Please access the service from a PC.","이 서비스는 모바일 기기에서 이용할 수 없습니다.
+ PC 환경에서 다시 접속해주세요.","Dieser Dienst ist auf mobilen Geräten nicht verfügbar.
+ Bitte greifen Sie über einen PC darauf zu.",,"Este servicio no está disponible en dispositivos móviles.
+ Acceda desde un PC.",,"Questo servizio non è disponibile su dispositivi mobili.
+ Acceda da un PC.",,"Ce service n’est pas disponible sur les appareils mobiles.
+ Veuillez y accéder depuis un PC.",,"Este serviço não está disponível em dispositivos móveis.
+ Acesse pelo PC.",,CL-txt-131
+157,B,Access denied - IP (SH-LInk) + IP Change pop-up (SH-LInk-01-P),Text,"Access is not allowed from this IP address.
+ Please change the IP to continue.","해당 IP로는 접근할 수 없습니다.
+ IP 변경을 통해 접속해주세요.","Der Zugriff ist von dieser IP-Adresse nicht erlaubt.
+ Bitte ändern Sie die IP, um fortzufahren.",,"El acceso no está permitido desde esta dirección IP.
+ Por favor, cambie la IP para continuar.",,"L'accesso non è consentito da questo indirizzo IP.
+ Si prega di cambiare l'IP per continuare.",,"L’accès n’est pas autorisé depuis cette adresse IP.
+ Veuillez changer l’adresse IP pour continuer.",,"O acesso não é permitido a partir deste endereço IP.
+ Por favor, altere o IP para continuar.",,CL-txt-10
+158,B,Access denied - IP (SH-LInk) + IP Change pop-up (SH-LInk-01-P),Button,IP Change,IP 변경하기,IP Change,,IP-Adresse ändern,,Cambiar IP,,Modifica IP,,Modifier l'adresse IP,,Common-btn-51 (shared)
+158.1,B,Alert when an IP change limit reset request is pending,Message,"Your request to reset the IP change limit is being processed.  
+Please wait a moment.","IP 변경 횟수 초기화 요청이 진행중입니다.
+조금만 기다려주세요.","Die Anfrage zur Zurücksetzung der Anzahl der IP-Änderungen wird derzeit bearbeitet.
+Bitte warten Sie einen Moment.",,"La solicitud para restablecer el número de cambios de IP está en proceso.
+Por favor, espere un momento.",,"La richiesta di ripristino del numero di modifiche IP è in corso.
+Si prega di attendere un momento.",,"La demande de réinitialisation du nombre de changements d’adresse IP est en cours de traitement.
+Veuillez patienter un moment.",,"Aviso de alteração de IP
+A solicitação para redefinir o número de alterações de IP está em processamento.
+Por favor, aguarde um momento.",,Common-alt-txt-183 (shared)
+158.2,B,Alert title when the admin approval request fails,Title / label,Failed to Request Admin Approval,관리자 승인 요청 실패,Administrator-Genehmigungsanfrage fehlgeschlagen,,Error al solicitar la aprobación del administrador,,Richiesta di approvazione dell'amministratore fallita,,Échec de la demande d'approbation de l'administrateur,,Falha ao solicitar a aprovação do administrador,,Common-title-204 (shared)
+158.3,B,Alert message when the admin approval request fails,Message,"Admin approval request failed due to a temporary error. Please try again in a moment. If the problem persists, please contact the person in charge.","일시적인 오류로 관리자 승인 요청 실패했습니다.
+잠시 후 다시 시도해주세요.
+문제가 지속될 경우 담당자에게 문의해 주시기 바랍니다.","Die Administrator-Genehmigungsanfrage ist aufgrund eines temporären Fehlers fehlgeschlagen. Bitte versuchen Sie es in Kürze erneut. Falls das Problem weiterhin besteht, wenden Sie sich bitte an den zuständigen Sachbearbeiter.",,"Error temporal al solicitar la aprobación del administrador. Por favor, inténtelo de nuevo en un momento. Si el problema persiste, póngase en contacto con el responsable.",,"La richiesta di approvazione dell'amministratore è fallita a causa di un errore temporaneo. Riprova tra poco. Se il problema persiste, contatta il responsabile.",,"Échec de la demande d'approbation de l'administrateur en raison d'une erreur temporaire. Veuillez réessayer dans quelques instants. Si le problème persiste, veuillez contacter le responsable.",,"Falha na solicitação de aprovação do administrador devido a um erro temporário. Tente novamente em instantes. Se o problema persistir, entre em contato com o responsável.",,Common-alt-txt-167 (shared)
+158.4,B,[Retry] on the admin approval request failed alert,Button,Retry,재시도,Wiederholen,,Reintentar,,Riprova,,Réessayer,,Tentar novamente,,Common-btn-112 (shared)
+159,B,Access denied - IP (SH-LInk) + IP Change pop-up (SH-LInk-01-P),Title / label,IP Change,IP 변경,IP Change,,IP-Adresse ändern,,Cambiar IP,,Modifica IP,,Modifier l'adresse IP,,Common-title-13 (shared)
+159.1,B,Alert title after the IP is changed and the user is signed in,Title / label,IP Change Completed,IP 변경 안내 및 접속 완료,IP-Änderung abgeschlossen,,Cambio de IP completado,,Modifica IP completata,,Changement d’IP terminé,,Alteração de IP concluída,,Common-title-208 (shared)
+159.2,B,Alert message after the changed IP is verified (remaining IP changes),Message,"The updated IP has been successfully verified.
+ Remaining IP change attempts: {count}
+ * IP can be changed up to {max} times.","변경된 IP가 정상적으로 인증되었습니다.
+ 남은 IP 변경 가능 횟수: {count}
+ * IP는 최대 {max}회까지 변경할 수 있습니다.","The updated IP has been successfully verified.
+ Remaining IP change attempts: {count}
+ * IP can be changed up to {max} times.",,"The updated IP has been successfully verified.
+ Remaining IP change attempts: {count}
+ * IP can be changed up to {max} times.",,"The updated IP has been successfully verified.
+ Remaining IP change attempts: {count}
+ * IP can be changed up to {max} times.",,"The updated IP has been successfully verified.
+ Remaining IP change attempts: {count}
+ * IP can be changed up to {max} times.",,"The updated IP has been successfully verified.
+ Remaining IP change attempts: {count}
+ * IP can be changed up to {max} times.",,Common-alt-txt-171 (shared)
+160,B,Access denied - IP (SH-LInk) + IP Change pop-up (SH-LInk-01-P),Text,Please enter your ID and password to change the IP.,IP 변경을 위해 아이디와 패스워드를 입력해주세요.,Please enter your ID and password to change the IP.,,"Bitte geben Sie Ihre ID und Ihr Passwort ein, um die IP-Adresse zu ändern.",,Introduzca su ID y contraseña para cambiar la IP.,,Inserire ID e password per modificare l'IP.,,Veuillez saisir votre identifiant et votre mot de passe pour modifier l'adresse IP.,,CL-txt-151
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Access denied - mobile (SH-LInk),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Access denied - IP (SH-LInk) + IP Change pop-up (SH-LInk-01-P),,,,,,,,,,,,,,,,
