@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-08T15:38:30+09:00",
+  "reportAt": "2026-12-08T15:39:31+09:00",
   "pc": "anjongbeom-ui-MacBookAir-2.local",
   "slug": "anjongbeom-ui-macbookair-2-local",
   "user": "안종범",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "마지막 처리: JOBS J277 · 컨텍스트 6%",
-  "statusAt": "2026-12-08T15:38:24+09:00",
+  "statusAt": "2026-12-08T15:39:24+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -227,5 +227,5 @@
       "sec": 48
     }
   ],
-  "watcherAt": "2026-12-08T15:38:28+09:00"
+  "watcherAt": "2026-12-08T15:39:28+09:00"
 }
