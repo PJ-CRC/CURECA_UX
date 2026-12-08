@@ -1,5 +1,5 @@
 {
-  "at": 1796762029767,
+  "at": 1796763743449,
   "pc": "anjongbeom-ui-MacBookAir-2.local",
   "by": "안종범",
   "data": {
@@ -21785,7 +21785,7 @@
         ]
       }
     ],
-    "at": 1796762029764,
+    "at": 1796763743441,
     "readonly": true,
     "azure": true,
     "wbs": true,
@@ -21798,7 +21798,9 @@
         "In Progress": "#007acc",
         "Pending": "#ff9d00",
         "Done": "#4e9d5d",
-        "Close": "#222222"
+        "Close": "#222222",
+        "Developed": "#c9e7e7",
+        "Cancel": "#aaaaaa"
       },
       "ver": {
         "col": 4,
