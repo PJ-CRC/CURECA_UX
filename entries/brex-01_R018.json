@@ -3,7 +3,7 @@
   "kind": "request",
   "team": "cureca",
   "status": "보류",
-  "at": "2026-12-08T11:22:35+09:00",
+  "at": "2026-12-09T08:19:20+09:00",
   "createdAt": "2026-12-08T10:28:41+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,20 +18,20 @@
   "type": "요청",
   "layout": "",
   "text": "아니 이전것을 복사하라는 것이 아니잖아. 메뉴 옮기기로 케이스3 로 진행해달라는 의미잖아요",
-  "note": "케이스 3 · 2단계 · 20261208-서보경-tube-setting — 1단계 답을 반영하고 정책 · 기준데이터 · Alert · Common UX와 대조했습니다. 정책서에 없는 입력 값 조건을 정해 주세요.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ6 정책서 > POL-TST-009 Tube Setting — Tube를 등록할 때 반드시 넣어야 하는 항목\n  - 안 1 등록 화면 표시대로\n      고르면: 「System Code, Name, Socket Type(Group · No.)은 필수, 그 밖은 선택 입력」. L 상세의 Height · Cap Size · Body Size · Type 필수 표시(*)를 뺌\n  - 안 2 치수도 필수\n      고르면: 안 1 + Height · Cap Size · Body Size 필수. T 등록 화면 치수에 * 더하고, 넣어야 [Save]가 켜짐\n  - 논의 중으로 둠\n      고르면: 정책은 지금 그대로 「System Code는 필수」, 화면은 기존대로 그리고 질문으로 표시\n  지금 T 등록 화면은 System Code · Name · Group · No.에, L 상세는 치수 · Type에도 필수 표시가 있어 서로 다릅니다. 정책서에는 System Code만 있습니다.\n  근거: DS-0050 · POL-TST-009 규칙 2 · TI-SVS-01-P Modify · LI-SVS-01-P\n\nQ7 정책서 > POL-TST-009 Tube Setting — 코드를 다른 Tube와 같게 넣을 수 있는지\n  - 안 1 두 코드 모두 중복 불가\n      고르면: 「System Code는 다른 Tube와 같을 수 없음. LIS Code는 입력했을 때 다른 Tube와 같을 수 없음」. 중복이면 저장하지 않고 알림(알림 문구는 3단계에서 안으로 그림)\n  - 안 2 LIS Code만 중복 불가 (회의 09-22 그대로)\n      고르면: 「LIS Code는 입력했을 때 다른 Tube와 같을 수 없음. System Code는 중복을 막지 않음」\n  - 논의 중으로 둠\n      고르면: 정책에 중복 규칙 없음, 화면은 중복 검사 없이 그리고 질문으로 표시\n  회의 09-22에서 LIS Code는 중복 불가로 정했고, System Code 중복은 정한 적이 없습니다.\n  근거: DS-0050 · MT-20260922-01 (policy/meeting-trace.md 50)\n\nQ8 정책서 > POL-TST-009 Tube Setting — Height · Cap Size · Body Size에 넣을 수 있는 값\n  - 안 1 0보다 큰 숫자, 소수점 셋째 자리까지\n      고르면: 「0보다 큰 숫자이며 소수점 셋째 자리까지 저장함(넷째 자리부터 버림). 위 한계는 두지 않음」\n  - 논의 중으로 둠 (장비사에 범위 확인)\n      고르면: 지금처럼 「숫자만 입력」만, 범위는 질문으로 표시\n  지금 화면은 「숫자만 입력, 소수점 셋째 자리까지 노출 (15.12345 → 15.123)」뿐이고 범위 정의가 없습니다.\n  근거: DS-0050 · TI-SVS-01-P Modify #2\n\nQ9 2단계를 마치고 3단계(화면 그리기)로 넘어갈까요?\n  - 넘어감\n      고르면: 답을 반영하고 Tube Setting_tobe(작업중)에 네 화면을 그립니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 근거를 고친 뒤 다시 확인받습니다.\n\n**[1단계 답 반영]**\n- 반영 대기 TI-SVS-01-R01 · TI-SVS-01-P-R01 · TI-SVS-01-R02 → 작업 중 (화면 이름 Tube Setting · 팝업 Tube Setting Details · [Delete] Confirm_036 · 입력 값 조건은 Q6 ~ Q8)\n\n**[2단계 읽은 강도]**\n- 요건 1: 케이스 3 (다시 그리기) — POL-TST-009 · POL-ACC-001 · 권한 · 모드 표 · Alert(Confirm_010 · 012 · 036, Alert_017) · Sample Type 기준데이터 · Common UX(목록 · Pagination · 검색)\n\n**[대조 — 기존 화면과 다르게 그릴 곳 (4단계에서 맞는지 확인)]**\n- Sample Type: 디폴트 Swab · L 필수 표시 → 선택 입력(Default None) (POL-TST-009 규칙 4)\n- Sample Type 목록 표기: Raw_stool · eNAT_stool · Fecal_swab → Raw stool · eNAT stool · Fecal swab (기준데이터)\n- T 목록 노출 개수: 100 → Default 10 items (Common UX)\n- [Delete] 확인 창: Confirm_009 → Confirm_036 (1단계 답)\n- 화면 이름 · 팝업 이름: Tube Setting · Tube Setting Details (1단계 답)\n- User Type(Service만) · L-IOS Client Mode(모든 Mode 조회)는 기존 화면과 정책이 같음\n\n**[정책 수정 범위]**\n- POL-TST-009 입력 값 조건 더함 → Q6 ~ Q8 (논의 대상 DS-0050)\n- POL-TST-009 사용 Alert에 Confirm_036 더함 (1단계 답, DS-0050에 함께)\n\n**[영향 화면]**\n- 없음 — 정책 대조에서 다른 메뉴 화면이 나오지 않음\n\n규칙 점검: 1단계 마침 점검 통과, 2단계 절차 1 ~ 5 지킴, 절차 6 질문 보냄\n작업 기준: basis 2026-12-08 10:30 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "Tube Setting_tobe(작업중) 페이지는 보기 전용입니다. 담당자 확인 필요\n\n[확인 필요]\n- 이 요청은 Tube Setting_tobe(작업중) 페이지 대상인데, 지금 Workbench 작업 페이지는 Samples_tobe(완료)로 바뀌어 있습니다.\n- 2단계 답(Q6 ~ Q9)은 받아 두었고, 작업 기록 20261208-서보경-tube-setting은 「2단계 · 절차 6번 답 받은 뒤」에서 그대로 멈춰 있습니다.\n- 작업 페이지를 Tube Setting_tobe(작업중)로 되돌리시면 받은 답대로 2단계부터 이어 갑니다.\n\n규칙 점검: 작업 페이지가 등록 뒤 바뀌어 반영하지 않고 멈춤(CLAUDE.md 「범위」)\n\n작업 기준: basis 2026-12-08 10:30 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
   "ask": {
-    "q": "[2단계] Q6 ~ Q9에 답해 주세요.",
+    "q": "작업 페이지를 Tube Setting_tobe(작업중)로 되돌린 뒤 이어서 진행할까요?",
     "options": [
       {
-        "label": "Q6 안 1 · Q7 안 1 · Q8 안 1 · Q9 넘어감"
+        "label": "작업 페이지 되돌림, 이어서 진행"
       },
       {
-        "label": "고칠 곳 있음"
+        "label": "이 요청은 멈춤"
       }
     ],
     "free": true
@@ -42,6 +42,12 @@
       "by": "서보경",
       "q": "[1단계] Q1 ~ Q5에 답해 주세요(추천대로면 「추천대로 진행」).",
       "text": "Q2: Tube Setting\nQ1: Tube Setting Details\nQ3: 안 1 기존 삭제 확인 창 같이 씀\nQ4: 반영\nQ5: 이대로 진행"
+    },
+    {
+      "at": "2026-12-09T08:18:52+09:00",
+      "by": "서보경",
+      "q": "[2단계] Q6 ~ Q9에 답해 주세요.",
+      "text": "Q6: 안 1 등록 화면 표시대로\nQ7: 안 1 두 코드 모두 중복 불가\nQ8: 안 1 0보다 큰 숫자, 소수점 셋째 자리까지\nQ9: 넘어감"
     }
   ],
   "raws": [
@@ -49,13 +55,18 @@
       "at": "2026-12-08T10:33:00+09:00",
       "text": "R018은 1단계까지 진행했고, 사용자 답을 받아야 해서 지금은 「보류」 상태입니다. 이번 요청은 R017처럼 복사하지 않고, 작업규칙의 케이스 3(옮겨 다시 그리기)로 처음부터 진행합니다.\n\n- **시작 상태**: Tube Setting_tobe(작업중) 페이지는 비어 있었습니다. R017에서 복사한 프레임은 남아 있지 않습니다.\n- **작업 기록**: `work-logs/20261208-서보경-tube-setting.md`를 만들고 요청에 연결했습니다.\n- **대상 화면 4개**: TI-SVS-01, TI-SVS-01-P, LI-SVS-01, LI-SVS-01-P입니다. tobe 화면 MD 4개는 빈 틀로 만들어 두었습니다.\n- **읽은 것**: asis 화면 MD 4개, 반영 대기 항목 3개(TI-SVS-01-R01·R02, TI-SVS-01-P-R01)를 읽었습니다. 2·3단계에서 볼 확인 항목 11개는 작업 기록에 적었습니다.\n- **Workbench에 남긴 질문**:\n  - Q2: 화면 이름을 「Tube Setting」으로 할지 「Sample Tube Setting」으로 할지 (추천은 Tube Setting)\n  - Q1: 상세 팝업 이름\n  - Q3: [Delete]를 누를 때 띄울 확인 창. 지금은 엉뚱하게 로컬 드라이브 경고 창(Confirm_009)을 가리킵니다.\n  - Q4: 튜브 입력 값 조건을 이번에 정할지\n  - Q5: 이대로 2단계로 넘어갈지\n- **예상 비용·시간**: 4화면 기준 약 $26, 60분입니다. 기록이 부족해 기본값으로 낸 추정입니다.\n\nFigma는 아직 고치지 않았습니다. 답이 오면 2단계(정책·기준데이터·Alert 대조)부터 이어 갑니다.\n\n한 가지 주의할 점이 있습니다. 선택지 「추천대로 진행」을 눌러도 Q1·Q3·Q4는 추천값이 없어 정해지지 않습니다. 작업규칙상 빠진 답을 Claude가 임의로 고르지 않으니, 그 세 질문은 다시 묻게 됩니다.\n\n같은 날 작업 기록인 `20261208-서보경-run-report.md` 맨 앞에 머리말보다 먼저 「맞음 (기계 검사…)」 줄 13개가 붙어 있었습니다. 이번 요청과 관계없어 고치지 않았습니다.",
       "cut": false
+    },
+    {
+      "at": "2026-12-09T08:19:27+09:00",
+      "text": "R018은 반영하지 않고 「보류」로 돌렸습니다. Figma와 작업 기록은 고치지 않았습니다.\n\n- **보류한 이유:** 요청 대상은 Tube Setting_tobe(작업중) 페이지인데, 지금 Workbench 작업 페이지(수정 가능 페이지)가 Samples_tobe(완료)로 바뀌어 있습니다. 요청이 등록된 뒤 작업 페이지가 바뀌면 반영하지 않고 보류하는 것이 규칙입니다.\n- **작업 기록:** 20261208-서보경-tube-setting은 「2단계 · 절차 6번, Q6 ~ Q9 답 기다림」 자리에 그대로 남아 있습니다. 2단계 답(Q6 ~ Q9)은 요청에 받아져 있지만 아직 작업 기록에는 옮기지 않았습니다.\n- **남긴 질문:** 「작업 페이지를 Tube Setting_tobe(작업중)로 되돌린 뒤 이어서 진행할까요?」라는 질문과 선택지 두 개(되돌림 후 진행 / 멈춤)를 남겼습니다. 작업 페이지를 되돌리고 「이어서 진행」을 고르시면 받은 답대로 2단계부터 이어 갑니다.",
+      "cut": false
     }
   ],
   "work": "20261208-서보경-tube-setting",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-08T10:32:51+09:00",
-    "text": "케이스 3 · 1단계 · 20261208-서보경-tube-setting — Tube Setting 메뉴 4화면을 케이스 3(옮겨 다시 그리기)으로 시작했습니다. 요건 목록을 확인해 주세요.\n\nR017에서 asis 프레임을 복사만 한 것은 잘못 처리한 것이었습니다. tobe 페이지는 지금 비어 있어, 이번에는 작업규칙 1 ~ 5단계대로 다시 그립니다.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ2 Tube Setting 화면 이름 (패널 화면 이름 · 경로)\n  - Tube Setting (추천, IA · 화면의 GNB · LNB와 같음)\n      고르면: 패널 화면 이름 「Tube Setting」, 경로 「Setting > Tube Setting」 (T · L 같게)\n  - Sample Tube Setting\n      고르면: 화면은 「Sample Tube Setting」, IA 화면 이름을 Sample Tube Setting으로 고침\n  - 이번엔 안 함\n      고르면: 지금 그대로 「Sample tube Setting」, 항목은 대기로 둠\n  지금 화면 패널은 「Sample tube Setting」, IA · LNB · GNB는 「Tube Setting」입니다.\n  근거: TI-SVS-01-R01 · ia/ia-screens.csv\n\nQ1 상세 팝업 이름 (패널 화면 이름 · 팝업 제목)\n  - Tube Setting Details\n      고르면: 팝업 제목 · 패널 이름 「Tube Setting Details」, IA 「Details」는 그대로\n  - Sample Tube Details\n      고르면: 팝업 제목 「Sample Tube Details」 (대소문자만 정리), IA 「Details」는 그대로\n  - 지금 그대로\n      고르면: 팝업 제목 「Sample tube details」\n  IA는 「Details」, 화면은 「Sample tube details」로 다릅니다. Q2와 같은 말로 맞출지 정해 주세요.\n  근거: TI-SVS-01-P · LI-SVS-01-P · ia/ia-screens.csv\n\nQ3 Sample Tube Details (TI-SVS-01-P) [Delete]를 누를 때 띄울 확인 창\n  - 안 1 기존 삭제 확인 창 같이 씀\n      고르면: 「Would you like to delete? / Deleted items cannot be restored.」 [Delete] [Cancel] (Confirm_036, 사용 화면에 TI-SVS-01-P 더함)\n  - 안 2 새 확인 창\n      고르면: 「Delete this tube setting? / Deleted tube settings cannot be restored.」 [Delete] [Cancel] (새 Confirm 번호)\n  - 이번엔 안 함\n      고르면: 지금 그대로 Confirm_009 「Local storage detected.」 (로컬 드라이브 경고)\n  지금 화면은 삭제 확인이 아닌 로컬 드라이브 경고 창을 가리키고 있습니다.\n  근거: TI-SVS-01-P-R01 · alert/alert-catalog.csv Confirm_009 · Confirm_036\n\nQ4 튜브 입력 값 조건(코드 형식 · 중복 허용 · 치수 입력 범위)을 이번에 정할지\n  - 반영\n      고르면: 2단계에서 정책서(POL-TST-009)를 읽고 안을 만들어 묻고, Modify 화면 디스크립션에 풀어 씀\n  - 이번엔 안 함\n      고르면: 지금처럼 「숫자만 입력」만 적고, 항목은 대기로 둠\n  정책 · 기준 자료에 정해진 글이 없어 Claude가 안을 만들 항목입니다.\n  근거: TI-SVS-01-R02 (대기 (확인 필요)) · 정의 없음\n\nQ5 위 요건 목록과 흐름(1 → 2 → 3 → 4 → 5)대로 진행하고 2단계로 넘어갈까요?\n  - 이대로 진행\n      고르면: 2단계(정책 · 기준데이터 · Alert 대조)를 시작합니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 요건 목록을 고친 뒤 다시 확인받습니다.\n\n**[1. 요건 목록]**\n- 요건 1. Tube Setting 메뉴를 Tube Setting_asis에서 Tube Setting_tobe로 옮겨 다시 그림 (옮겨 다시 그림 · 1 → 2 → 3 → 4 → 5 · UI 작업 대상 아님)\n  - Sample Tube Setting (TI-SVS-01) · 케이스 3\n  - Sample Tube Details (TI-SVS-01-P, 보기 · Modify) · 케이스 3\n  - Sample Tube Setting (LI-SVS-01) · 케이스 3 (짝 화면 · 함께)\n  - Sample Tube Details (LI-SVS-01-P) · 케이스 3 (짝 화면 · 함께)\n\n**[2. 찾았지만 대상 아님]**\n- Assay Pack Setting (TI-STN-08 · LI-STN-08 등): LNB 메뉴 목록에 「Tube Setting」이 나올 뿐, 메뉴 이름 · 위치는 바뀌지 않음\n\n**[3. 영향 화면]**\n- 없음 — 같은 글자 · Common UX 번호 · 호출 관계로 찾았으나 다른 메뉴에서 맞춰 고칠 화면이 없음 (2단계 정책 대조로 더 찾음, 완료 때 반영 대기로 남김)\n\n**[4. 대상 화면의 반영 대기 항목]**\n- TI-SVS-01-R01 화면 이름 통일 → Q2 · Q1\n- TI-SVS-01-P-R01 [Delete] 확인 창 → Q3\n- TI-SVS-01-R02 입력 값 조건 (Claude가 안을 만든 항목) → Q4\n\n**[예상 비용 · 시간]**\n- 4화면 · 케이스 3: 약 $26 · 60분 (기록 부족 - 기본값(12-03 분석), 화면당 $6.5)\n- 지금 Claude 사용량 5시간 80% — 처리 중 한도에 걸릴 수 있음 (끊겨도 작업 기록에서 이어 감)\n\n규칙 점검: 1단계 절차 1 ~ 4 · 케이스 3 (이행 기간) 지킴, 절차 5 질문 보냄\n작업 기준: basis 2026-12-08 10:30 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens"
+    "at": "2026-12-08T11:22:35+09:00",
+    "text": "케이스 3 · 2단계 · 20261208-서보경-tube-setting — 1단계 답을 반영하고 정책 · 기준데이터 · Alert · Common UX와 대조했습니다. 정책서에 없는 입력 값 조건을 정해 주세요.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ6 정책서 > POL-TST-009 Tube Setting — Tube를 등록할 때 반드시 넣어야 하는 항목\n  - 안 1 등록 화면 표시대로\n      고르면: 「System Code, Name, Socket Type(Group · No.)은 필수, 그 밖은 선택 입력」. L 상세의 Height · Cap Size · Body Size · Type 필수 표시(*)를 뺌\n  - 안 2 치수도 필수\n      고르면: 안 1 + Height · Cap Size · Body Size 필수. T 등록 화면 치수에 * 더하고, 넣어야 [Save]가 켜짐\n  - 논의 중으로 둠\n      고르면: 정책은 지금 그대로 「System Code는 필수」, 화면은 기존대로 그리고 질문으로 표시\n  지금 T 등록 화면은 System Code · Name · Group · No.에, L 상세는 치수 · Type에도 필수 표시가 있어 서로 다릅니다. 정책서에는 System Code만 있습니다.\n  근거: DS-0050 · POL-TST-009 규칙 2 · TI-SVS-01-P Modify · LI-SVS-01-P\n\nQ7 정책서 > POL-TST-009 Tube Setting — 코드를 다른 Tube와 같게 넣을 수 있는지\n  - 안 1 두 코드 모두 중복 불가\n      고르면: 「System Code는 다른 Tube와 같을 수 없음. LIS Code는 입력했을 때 다른 Tube와 같을 수 없음」. 중복이면 저장하지 않고 알림(알림 문구는 3단계에서 안으로 그림)\n  - 안 2 LIS Code만 중복 불가 (회의 09-22 그대로)\n      고르면: 「LIS Code는 입력했을 때 다른 Tube와 같을 수 없음. System Code는 중복을 막지 않음」\n  - 논의 중으로 둠\n      고르면: 정책에 중복 규칙 없음, 화면은 중복 검사 없이 그리고 질문으로 표시\n  회의 09-22에서 LIS Code는 중복 불가로 정했고, System Code 중복은 정한 적이 없습니다.\n  근거: DS-0050 · MT-20260922-01 (policy/meeting-trace.md 50)\n\nQ8 정책서 > POL-TST-009 Tube Setting — Height · Cap Size · Body Size에 넣을 수 있는 값\n  - 안 1 0보다 큰 숫자, 소수점 셋째 자리까지\n      고르면: 「0보다 큰 숫자이며 소수점 셋째 자리까지 저장함(넷째 자리부터 버림). 위 한계는 두지 않음」\n  - 논의 중으로 둠 (장비사에 범위 확인)\n      고르면: 지금처럼 「숫자만 입력」만, 범위는 질문으로 표시\n  지금 화면은 「숫자만 입력, 소수점 셋째 자리까지 노출 (15.12345 → 15.123)」뿐이고 범위 정의가 없습니다.\n  근거: DS-0050 · TI-SVS-01-P Modify #2\n\nQ9 2단계를 마치고 3단계(화면 그리기)로 넘어갈까요?\n  - 넘어감\n      고르면: 답을 반영하고 Tube Setting_tobe(작업중)에 네 화면을 그립니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 근거를 고친 뒤 다시 확인받습니다.\n\n**[1단계 답 반영]**\n- 반영 대기 TI-SVS-01-R01 · TI-SVS-01-P-R01 · TI-SVS-01-R02 → 작업 중 (화면 이름 Tube Setting · 팝업 Tube Setting Details · [Delete] Confirm_036 · 입력 값 조건은 Q6 ~ Q8)\n\n**[2단계 읽은 강도]**\n- 요건 1: 케이스 3 (다시 그리기) — POL-TST-009 · POL-ACC-001 · 권한 · 모드 표 · Alert(Confirm_010 · 012 · 036, Alert_017) · Sample Type 기준데이터 · Common UX(목록 · Pagination · 검색)\n\n**[대조 — 기존 화면과 다르게 그릴 곳 (4단계에서 맞는지 확인)]**\n- Sample Type: 디폴트 Swab · L 필수 표시 → 선택 입력(Default None) (POL-TST-009 규칙 4)\n- Sample Type 목록 표기: Raw_stool · eNAT_stool · Fecal_swab → Raw stool · eNAT stool · Fecal swab (기준데이터)\n- T 목록 노출 개수: 100 → Default 10 items (Common UX)\n- [Delete] 확인 창: Confirm_009 → Confirm_036 (1단계 답)\n- 화면 이름 · 팝업 이름: Tube Setting · Tube Setting Details (1단계 답)\n- User Type(Service만) · L-IOS Client Mode(모든 Mode 조회)는 기존 화면과 정책이 같음\n\n**[정책 수정 범위]**\n- POL-TST-009 입력 값 조건 더함 → Q6 ~ Q8 (논의 대상 DS-0050)\n- POL-TST-009 사용 Alert에 Confirm_036 더함 (1단계 답, DS-0050에 함께)\n\n**[영향 화면]**\n- 없음 — 정책 대조에서 다른 메뉴 화면이 나오지 않음\n\n규칙 점검: 1단계 마침 점검 통과, 2단계 절차 1 ~ 5 지킴, 절차 6 질문 보냄\n작업 기준: basis 2026-12-08 10:30 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens"
   },
   "uid": "JKSB-R018",
   "case": "",
