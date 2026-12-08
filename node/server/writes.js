@@ -1124,8 +1124,8 @@ module.exports = function register(on, h) {
     if (b.action === 'toc') {
       if (!core.canWrite(req, ['guide'])) throw new Error(core.roMsg('guide'));
       const gid = nn(b.id), { gm, files, units } = tocDoc(gid), set = new Set(files);
-      // 화면이 연 뒤 다른 곳(다른 PC · Claude · 다른 탭)에서 목차가 바뀌었으면 덮어쓰지 않는다. sig가 없는 예전 화면은 예전처럼
-      if (b.sig != null && nn(b.sig) !== core.tocSig(gm)) throw new Error('다른 곳에서 이 문서의 목차가 바뀌었습니다. 새 목차를 다시 읽었으니 한 번 더 해 주세요.');
+      // 화면이 연 뒤 다른 곳(다른 PC · Claude · 다른 탭)에서 목차가 바뀌었으면 덮어쓰지 않는다. sig가 없거나 빈 값(예전 화면 · v0.37.0 화면)은 예전처럼
+      if (nn(b.sig) && nn(b.sig) !== core.tocSig(gm)) throw new Error('다른 곳에서 이 문서의 목차가 바뀌었습니다. 새 목차를 다시 읽었으니 한 번 더 해 주세요.');
       const ord = core.arr(b.files).map(nn).filter((p, i, a) => set.has(p) && a.indexOf(p) === i);
       gm.files = ord.concat(files.filter((p) => !ord.includes(p)));
       const tt = Object.assign({}, gm.titles || {}), bt = (b.titles && typeof b.titles === 'object') ? b.titles : {};
