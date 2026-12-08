@@ -32,6 +32,9 @@
 | [DS-0047](DS-0047.md) | STAT Sample을 「LIS에서 STAT 값으로 받은 Sample」로 고치고, STAT Storage에는 일반 Sample도 넣을 수 있게 정의를 바꿈 | 내부 | POL-SMP-008, POL-LOD-003, POL-SMP-004 | TI-INF-03-02, LI-TSS-DXI-01, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, LI-RUN-01, LI-QUK | 2026-12-08 | 결정 |
 | [DS-0049](DS-0049.md) | 정책서의 Run Report 메뉴 이름을 IA대로 「Run Report (Information > Run Report)」로 맞추고, Run Report 화면을 걸린 정책 cids에 더함 | 내부 | POL-COM-006, POL-SMP-004, POL-EVT-001 | TI-INF-03-01, TI-INF-03-02 | 2026-12-08 | 결정 |
 | [DS-0051](DS-0051.md) | PCR Plate Details 화면을 검사 시각 · Product 단위 정책의 걸린 화면(cids)에 더함 | 내부 | POL-SMP-002, POL-SMP-005 | TI-SPT-03-01, LI-SPT-03-01 | 2026-12-08 | 결정 |
+| [DS-0052](DS-0052.md) | 계정 만들기에서 고를 수 있는 User Type — Service는 Service · Admin · User, Admin은 Admin · User | 내부 | POL-ACC-002 | TI-STN-05-01-P | 2026-12-08 | 결정 |
+| [DS-0053](DS-0053.md) | [Generate] 난수 비밀번호는 영문 대문자 · 소문자 · 숫자만으로 만듦 (특수문자 넣지 않음) | 내부 | POL-ACC-006 | TI-STN-05-01-P, TI-STN-05-03-P | 2026-12-08 | 결정 |
+| [DS-0054](DS-0054.md) | 마지막 Service 계정의 User Type은 바꿀 수 없음 | 내부 | POL-ACC-002 | TI-STN-05-03-P | 2026-12-08 | 결정 |
 
 ## 5. 보류
 

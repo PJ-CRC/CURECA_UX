@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · Account Setting (STN-05)
 cids: [TI-STN-05, TI-STN-05-01-P, TI-STN-05-02-P, TI-STN-05-03-P]
-policies: []
+policies: [POL-ACC-002, POL-ACC-006]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5293-4474 (작업방 UX-AI-TEST · Account Setting_tobe(작업중) 페이지)
 test: false
@@ -24,12 +24,12 @@ started: 2026-12-07
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-08 | 요청자 확인 (2026-12-08, 정다예 이어 받음) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | |
+| 2. 근거 · 분석 | 2026-12-08 | 요청자 확인 (2026-12-08) | 논의 대상 DS-0052 · 0053 · 0054 (결정) |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 절차 1 ~ 5 끝냄(근거 · 대조 · C1 ~ C6 · 질문 대기 Q1 ~ Q3 · 정책 수정 범위 1 ~ 3 · 용어 목록), 절차 6 확인(Q18 ~ Q21) 보냄, 답 기다림. 답 받으면 정책 수정 범위마다 논의 대상을 만들고(이대로 결정이면 `결정`, `work`에 이 작업 기록) 머리말 `policies` · "이 작업의 논의 대상" 기입, Q19 답대로 TI-STN-05-01-P-R01 변경 후 고침, Q21 답대로 케이스 화면 정함 → 2단계 마침 점검 → 요청 범위(2단계까지)라 여기서 멈춤 (다시 읽을 곳: `flow/2-evidence.md` 절차 6 "답을 받은 뒤" · 마침 점검 / 작업 기록 "근거" · "요청자 확인")
+이어서 작업할 곳: 3단계 · 시작 — 요청 글대로 2단계까지 마치고 멈춤(2026-12-08). 이어 하려면 Workbench에서 작업 페이지를 Account Setting_tobe로 바꾼 뒤 3단계 시작 (다시 읽을 곳: `flow/3-design.md` · `flow/3-design-case3.md` / 작업 기록 "근거" · "변경 확인" · "질문 대기" · "뒤 단계용 확인 항목(claude)" 3단계 줄)
 
 ## 요청
 
@@ -189,13 +189,15 @@ started: 2026-12-07
 | 1 · Account Created (TI-STN-05-02-P) · User Details (TI-STN-05-03-P) Case 2 수동 전달 Popup 닫기 | 정책에 없음 (Alert 카탈로그에 그 동작의 Confirm 없음) | Alert 카탈로그 | Q1 |
 | 1 · User Details (TI-STN-05-03-P) 편집 7 비밀번호 변경 저장 확인 | 정책에 없음 (Alert 카탈로그에 그 동작의 Confirm 없음) | Alert 카탈로그 | Q2 |
 
+- 로그인한 User Type(Service · Admin)에 따라 달라지는 곳(TI-STN-05 목록 Service 계정 행 · 1-2 드롭다운 Service 항목, TI-STN-05-01-P 2 라디오 Service 항목, TI-STN-05-03-P Service 계정 상세 · 마지막 Service 계정 라디오 비활성)은 케이스 화면으로 모두 그림 (요청자 답 Q21, 2026-12-08)
+
 **정책 수정 범위**
 
 | # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 바꿈 | POL-ACC-002 규칙 2 · 3 | 2. User Type이 Service 또는 Admin일 때 Admin과 User 계정을 만들 수 있음. 3. 새 계정의 User Type 기본값은 User이며, Admin과 User 중 하나를 고름. | 2. User Type이 Service이면 Service · Admin · User 계정을, Admin이면 Admin · User 계정을 만들 수 있음. 3. 새 계정의 User Type 기본값은 User이며, Service는 Service · Admin · User 중, Admin은 Admin · User 중 하나를 고름. | (요청자 답 뒤 만듦) |
-| 2 | 바꿈 (요청자 답에 따라) | POL-ACC-006 규칙 5 | 5. … 영문 대문자·소문자·숫자를 각각 1자 이상 넣음 (특수문자는 선택). | 5. … 영문 대문자·소문자·숫자를 각각 1자 이상 넣고, 특수문자는 넣지 않음. | (요청자 답 뒤 만듦) |
-| 3 | 더함 | POL-ACC-002 규칙 12 | 없음 (규칙 9는 삭제만 막음) | 12. 마지막 Service 계정의 User Type은 다른 User Type으로 바꿀 수 없음. | (요청자 답 뒤 만듦) |
+| 1 | 바꿈 | POL-ACC-002 규칙 2 · 3 | 2. User Type이 Service 또는 Admin일 때 Admin과 User 계정을 만들 수 있음. 3. 새 계정의 User Type 기본값은 User이며, Admin과 User 중 하나를 고름. | 2. User Type이 Service이면 Service · Admin · User 계정을, Admin이면 Admin · User 계정을 만들 수 있음. 3. 새 계정의 User Type 기본값은 User이며, Service는 Service · Admin · User 중, Admin은 Admin · User 중 하나를 고름. | DS-0052 |
+| 2 | 바꿈 | POL-ACC-006 규칙 5 | 5. … 영문 대문자·소문자·숫자를 각각 1자 이상 넣음 (특수문자는 선택). | 5. … 영문 대문자·소문자·숫자를 각각 1자 이상 넣고, 특수문자는 넣지 않음. | DS-0053 |
+| 3 | 더함 | POL-ACC-002 규칙 12 | 없음 (규칙 9는 삭제만 막음) | 12. 마지막 Service 계정의 User Type은 다른 User Type으로 바꿀 수 없음. | DS-0054 |
 
 **용어 목록**
 
@@ -260,15 +262,18 @@ started: 2026-12-07
 | Q15 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | 검색 User Type 드롭다운에 Service를 더할지 | TI-STN-05 #1-2 (TI-STN-05-R05) |  | 안 1 (Service로 로그인했을 때만) (정다예, 2026-12-08) |
 | Q16 | 2026-12-07 | 1단계 · 절차 5 (질문 6) | [Delete]가 막힐 때 Alert_055를 보이는 때와 여러 개 지울 때 | TI-STN-05 #3 (TI-STN-05-R06) |  | 안 1 (Confirm 전에 Alert_055, 하나도 지우지 않음) (정다예, 2026-12-08) |
 | Q17 | 2026-12-07 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 | 요건 1 |  | 이대로 진행 (다 풀리면 2단계로) (정다예, 2026-12-08) |
-| Q18 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | 정책 POL-ACC-002 규칙 2 · 3 (누가 어떤 User Type 계정을 만드는지)을 바꿀지 | TI-STN-05-01-P 2 (정책 수정 범위 1) | | |
-| Q19 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | [Generate] 난수 비밀번호에 특수문자를 넣는지 — 정책 POL-ACC-006 규칙 5 "선택"과 Q3 답 "넣지 않음"이 다름 | TI-STN-05-01-P 4-2 (정책 수정 범위 2, TI-STN-05-01-P-R01) | | |
-| Q20 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | 정책 POL-ACC-002에 "마지막 Service 계정의 User Type은 바꿀 수 없음"을 더할지 | TI-STN-05-03-P 편집 1 (정책 수정 범위 3) | | |
-| Q21 | 2026-12-08 | 2단계 · 절차 6 (질문 4) | 로그인한 User Type(Service · Admin)에 따라 달라지는 곳을 케이스 화면으로 나눠 그릴지 | TI-STN-05 2 · 1-2, TI-STN-05-01-P 2, TI-STN-05-03-P 0 · 편집 1 | | |
+| Q18 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | 정책 POL-ACC-002 규칙 2 · 3 (누가 어떤 User Type 계정을 만드는지)을 바꿀지 | TI-STN-05-01-P 2 (정책 수정 범위 1) | | 이대로 결정 → DS-0052 결정 (정다예, 2026-12-08) |
+| Q19 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | [Generate] 난수 비밀번호에 특수문자를 넣는지 — 정책 POL-ACC-006 규칙 5 "선택"과 Q3 답 "넣지 않음"이 다름 | TI-STN-05-01-P 4-2 (정책 수정 범위 2, TI-STN-05-01-P-R01) | | 특수문자 넣지 않음 (정다예가 준 [Generate] 조건 원문: 8자, 영문 대문자 · 소문자 · 숫자를 조합해 각 1자 이상) → DS-0053 결정 (정다예, 2026-12-08) |
+| Q20 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | 정책 POL-ACC-002에 "마지막 Service 계정의 User Type은 바꿀 수 없음"을 더할지 | TI-STN-05-03-P 편집 1 (정책 수정 범위 3) | | 더함 → DS-0054 결정 (정다예, 2026-12-08) |
+| Q21 | 2026-12-08 | 2단계 · 절차 6 (질문 4) | 로그인한 User Type(Service · Admin)에 따라 달라지는 곳을 케이스 화면으로 나눠 그릴지 | TI-STN-05 2 · 1-2, TI-STN-05-01-P 2, TI-STN-05-03-P 0 · 편집 1 | | 모두 그림 (정다예, 2026-12-08) |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0052 | 결정 | 계정 만들기 User Type: Service는 Service · Admin · User, Admin은 Admin · User (POL-ACC-002 규칙 2 · 3) | 정책서 POL-ACC-002 규칙 2 · 3 고침 |
+| DS-0053 | 결정 | [Generate] 난수 비밀번호에 특수문자를 넣지 않음 (POL-ACC-006 규칙 5) | 정책서 POL-ACC-006 규칙 5 고침 |
+| DS-0054 | 결정 | 마지막 Service 계정의 User Type은 바꿀 수 없음 (POL-ACC-002 규칙 12 더함) | 정책서 POL-ACC-002 규칙 12 더함 |
 
 ## 이 작업이 남긴 것
 
