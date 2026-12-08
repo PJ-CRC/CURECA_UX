@@ -4,7 +4,7 @@
   "reqId": "R025",
   "reqType": "화면설계 작업 · 1단계 시작",
   "team": "cureca",
-  "at": "2026-12-08T14:25:54+09:00",
+  "at": "2026-12-08T14:30:27+09:00",
   "from": "2026-12-08T14:23:59+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -16,22 +16,23 @@
   "nodeId": "4228:13",
   "text": "화면설계서 작업대기 · Instruments · LI-INS-01-T 외 1화면의 반영 대기 2항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n\nLI-INS-01-T Overview Tab\n- LI-INS-01-T-R06 [논의 결정] 변경 전: 4-1 Event Tooltip \"표시 기준 : Open 상태 Event 중 최신 1건 노출\" → 변경 후: 디스크립션에 넣음: 표시 기준 : Open 상태 Event 중 Error Level의 최신 1건을 우선 노출(Error가 없으면 Warning의 최신 1건), 아이콘도 그 Event의 Level로 표현 (근거: DS-0032 (원인 TI-DAS · LI-DAS), POL-EVT-001 규칙 6, 짝 TI-INS-01-T-R07)\n\nTI-INS-01-T Overview Tab\n- TI-INS-01-T-R07 [논의 결정] 변경 전: 4-1 Event Tooltip \"표시 기준 : Open 상태 Event 중 최신 1건 노출\" → 변경 후: 디스크립션에 넣음: 표시 기준 : Open 상태 Event 중 Error Level의 최신 1건을 우선 노출(Error가 없으면 Warning의 최신 1건), 아이콘도 그 Event의 Level로 표현 (근거: DS-0032 (원인 TI-DAS · LI-DAS), POL-EVT-001 규칙 6, 짝 LI-INS-01-T-R06)",
   "models": {
-    "claude-opus-5-5": 24
+    "claude-opus-5-5": 50
   },
-  "calls": 24,
-  "input": 45,
-  "cacheWrite": 153829,
-  "cacheRead": 2507207,
-  "output": 14099,
-  "total": 2675180,
-  "usd": 2.0142,
+  "calls": 50,
+  "input": 97,
+  "cacheWrite": 307174,
+  "cacheRead": 9107460,
+  "output": 39234,
+  "total": 9453965,
+  "usd": 5.064,
   "status": "보류",
-  "workMin": 1.9,
+  "workMin": 5.9,
   "stats": {
     "sessions": 1,
     "sizeCloses": 0,
     "limits": 0,
     "errors": 0
   },
+  "screens": 2,
   "case": "1"
 }
