@@ -29,7 +29,7 @@ started: 2026-12-07
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 시작 — 요청 글대로 2단계까지 마치고 멈춤(2026-12-08). 이어 하려면 Workbench에서 작업 페이지를 Account Setting_tobe로 바꾼 뒤 3단계 시작 (다시 읽을 곳: `flow/3-design.md` · `flow/3-design-case3.md` / 작업 기록 "근거" · "변경 확인" · "질문 대기" · "뒤 단계용 확인 항목(claude)" 3단계 줄)
+이어서 작업할 곳: 3단계 · 화면 MD 모두 씀, TI-STN-05부터 그릴 차례 (다시 읽을 곳: `flow/3-design-case3.md` 4-1 흐름 · 4-4 · `flow/3-design.md` 4-4 · 4-5 · 4-6 / 작업 기록 "설계" 화면별 작업 · "질문 대기" · "변경 확인")
 
 ## 요청
 
@@ -218,6 +218,36 @@ started: 2026-12-07
 
 ## 설계
 
+### 화면별 작업
+
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| TI-STN-05 (짝 없음) | 3 | 1 | | | |
+| TI-STN-05-01-P (짝 없음) | 3 | 1 | | | |
+| TI-STN-05-02-P (짝 없음) | 3 | 1 | | | |
+| TI-STN-05-03-P (짝 없음, 보기 · 편집 2프레임) | 3 | 1 | | | |
+
+### 컴포넌트 없이 그린 요소
+
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+
+### 근거로 풀린 것
+
+| 질문 | 푼 근거 |
+| --- | --- |
+| TI-STN-05 1 검색 [Search] 동작 (1단계 뒤 단계용 확인 항목 2) | COMM-5-p Type 1 Search Area (조회 조건 · Search 버튼). 디스크립션 1 `공통 UX 참고 : COMM-5-p`로 둠 |
+| TI-STN-05 2 정렬 (관련 자료 없는 요소) | COMM-5-r Type 1. 기존 디스크립션의 Default 정렬 그대로, 정렬 동작은 COMM-5-g가 COMM-5-r를 가리킴 |
+| TI-STN-05-01-P 3-1 · 4-1 안내 Tooltip | COMM-5-v Type 2 Info Tooltip (`공통 UX 참고 : COMM-5-v`) |
+| TI-STN-05 2 검색 결과가 없을 때 안내 문구 (C5) | 언어셋 LID-STN-015 `No results found.` (검색 결과 없음, 다른 메뉴에서 같은 쓰임) |
+
+### 찾은 것
+
+- 원본 케이스와 디스크립션이 다른 곳: asis TI-STN-05-03-P/Case 패널(`3543:580561`)의 번호 2 · 3 · 3-1 · 3-2 · 4(비밀번호 변경 완료 Popup)는 Case 1 프레임에 그 번호 표시가 없고, Case 2 1-2 조각에는 번호 표시 1 · 2 · 2-1 · 2-2 · 3 · 4(TI-STN-05-02-P와 같은 매김)가 있음. 패널 타이틀 `Temporary Password Issued` · 안내 `Copy the generated password and send it to the user.`도 화면(`Password Updated` · `Once this window is closed, …`)과 다름 → Q6
+- asis TI-STN-05-03-P/Case 2 패널(`3543:580578`)의 번호 0(저장 뒤 Popup 분기, Confirm_10)은 번호 표시가 없어, 반영 대기 TI-STN-05-03-P-R02대로 편집 7 [Save]에 옮겨 씀 (C3 · C20)
+- 화면 MD 요약과 원본이 다른 곳: asis 화면 MD(`screens/asis/setting/TI-STN-05-03-P.md`) 케이스 절은 Case 1 패널 번호를 `(번호 없음)`으로 적었으나 원본 패널에는 1 · 2 · 3 · 4 번호가 있음 (원본대로 tobe에 씀)
+- 규칙에 없어 판단한 곳: 기획 화면은 Service로 로그인한 모습(Service 계정 행 · 드롭다운 · 라디오 Service 노출)으로, Admin으로 로그인한 모습은 케이스로 그림 (Q21 "모두 그림"과 반영 대기 TI-STN-05-R04 "화면 예시에 Service 계정 행")
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
@@ -225,6 +255,9 @@ started: 2026-12-07
 | Q1 | 임시 비밀번호를 보여 주는 완료 Popup(Account Created · Password Updated, 수동 전달 케이스)을 [X] · [OK]로 닫으면 비밀번호를 다시 볼 수 없는데, 닫기 전에 다시 묻지 않음. 닫을 때 Confirm을 둘지 (기존: 묻지 않고 닫음 / Alert 카탈로그에 그 동작의 Confirm 없음). 먼저 그림: 기존 | TI-STN-05-02-P/Case 1-2 · 1-3, TI-STN-05-03-P/Case 2 1-2 · 1-3 | | T-IOS 단독 | |
 | Q2 | [Password Reset] 뒤 [Save] 때 일반 정보 변경은 Confirm_010을 보이지만 비밀번호 변경은 다시 묻지 않고 바로 저장 뒤 Popup을 보임. 비밀번호 변경 저장에도 Confirm을 둘지. 먼저 그림: 기존 | TI-STN-05-03-P 편집 7 · Case 2 | | T-IOS 단독 | |
 | Q3 | User Details 편집의 User Type 라디오에도 Service를 더할지 (Create New User는 Service로 로그인했을 때만 Service를 보임 — 요청자 답 Q13 안 1). 먼저 그림: 기존(User · Admin. Service 계정을 열면 Service로 보임 — 요청자 답 Q14 안 1) | TI-STN-05-03-P 편집 1 | 정책 수정 범위 1과 이어짐 | T-IOS 단독 | |
+| Q4 | User Details 편집 Email 아래 안내 문구가 계정 생성 문구(`After creating an account, a temporary password will be automatically sent to email.`)와 같음. 계정 수정 화면에서 보일 문구 · 조건 (기존 원본 · 정책서 · Common UX에 없음). 먼저 그림: 기존 | TI-STN-05-03-P 편집 5-1 | | T-IOS 단독 | |
+| Q5 | 목록 머리 Checkbox(전체 선택)를 누를 때 고르는 범위 (지금 페이지의 행 / 검색 결과 전체). COMM-5-q는 Mix Selected 모양만 정함. 먼저 그림: 기존 (머리 Checkbox만 그리고 디스크립션 없음) | TI-STN-05 2 · 3 | | T-IOS 단독 | |
+| Q6 | 비밀번호 변경 완료 Popup(Case 2 1-2) 패널 번호 · 글이 화면과 다름 (패널 2 · 3 · 3-1 · 3-2 · 4 ↔ 화면 번호 표시 1 · 2 · 2-1 · 2-2 · 3 · 4, 타이틀 Temporary Password Issued ↔ 화면 Password Updated, 안내 Copy the generated password and send it to the user. ↔ 화면 Once this window is closed, …). 먼저 그림: 화면 번호 표시 번호에 패널 글을 내용대로 붙이고 글은 원본 그대로 | TI-STN-05-03-P/Case 2 1-2 | | T-IOS 단독 | |
 
 ## 변경 확인
 
@@ -236,6 +269,27 @@ started: 2026-12-07
 | C4 | 목록 10행 고정, 노출 개수 고르기 없음 | Items 바로 오른쪽에 노출 개수 Dropdown, Default 10 items (10 · 30 · 50 · 100 items), 넘치면 Pagination (COMM-5-g Type 1 번호 2 · COMM-5-l) | 노출 개수 Dropdown 글자 `10 items` 더함 | TI-STN-05 2 · 5 | COMM-5-g Type 1 | T-IOS 단독 | | |
 | C5 | 검색 결과가 없을 때 정의 없음 | 데이터가 없으면 헤더는 두고 목록 영역에 안내 문구 노출 (COMM-5-g No Data). 문구는 3단계에서 언어셋으로 정함 | - | TI-STN-05 2 | COMM-5-g No Data | T-IOS 단독 | | |
 | C6 | Temporary Password 칸 눈 아이콘(Eye_Slash)의 동작 없음 | 보기 버튼 상시 노출, 선택 시 입력값 표시 · 다시 선택 시 마스킹(●) (COMM-5-t Password Input) | - | TI-STN-05-01-P 4, TI-STN-05-03-P/Case 1 Temporary Password | COMM-5-t Password Input | T-IOS 단독 | | |
+| C7 | 2 행 클릭 시 "계정 상세 팝업 노출 : TI-STN-05-02-P" | 행 클릭 시 User Details Popup 노출 : TI-STN-05-03-P | - | TI-STN-05 2 | 반영 대기 TI-STN-05-R01 | T-IOS 단독 | O |  |
+| C8 | 2 정의 "Admin이 생성한 모든 계정 (Admin, User 포함) 리스트", 2-1 User Type 노출 항목 Admin, User | 2 정의: Service로 로그인하면 모든 계정, Admin으로 로그인하면 Service 계정을 뺀 Admin · User 계정. 2-1 노출 항목 Service, Admin, User. 화면 1행을 Service 계정으로 | 목록 1행 User Type `Admin` → `Service` | TI-STN-05 2 · 2-1 | 반영 대기 TI-STN-05-R04, POL-ACC-001 규칙 6 | T-IOS 단독 | O |  |
+| C9 | 1-2 드롭다운 리스트 항목 All, Admin, User | All, Service, Admin, User (Service는 Service로 로그인했을 때만) | 드롭다운 항목 `Service` 더함 | TI-STN-05 1-2 | 반영 대기 TI-STN-05-R05 | T-IOS 단독 | O |  |
+| C10 | 3 [Delete] 삭제 제한 없음 | 선택한 계정에 자기 계정이 있거나 삭제 시 Service 계정이 남지 않으면 Confirm_015 없이 Alert 노출 : Alert_055, 하나도 지우지 않음 | - | TI-STN-05 3 | 반영 대기 TI-STN-05-R06, POL-ACC-002 규칙 9 ~ 11 | T-IOS 단독 | O |  |
+| C11 | [Generate] 난수 비밀번호 조건에 특수문자 언급 없음 | 특수문자는 넣지 않음 줄 더함 | - | TI-STN-05-01-P 4-2 · TI-STN-05-03-P/Case 1-3 (1-2) | 반영 대기 TI-STN-05-01-P-R01, POL-ACC-006 규칙 5 (DS-0053) | T-IOS 단독 | O |  |
+| C12 | 3 ID 입력 조건 "최소 글자 수: 4자", "4자 이상" | 글자 수 : 4 ~ 32자 | - | TI-STN-05-01-P 3 | 반영 대기 TI-STN-05-01-P-R02, POL-ACC-005 규칙 1 | T-IOS 단독 | O |  |
+| C13 | 3 Placeholder "Please enter your ID" | Placeholder : Please enter a valid ID (화면 글자 그대로) | - | TI-STN-05-01-P 3 | 반영 대기 TI-STN-05-01-P-R03 (요청자 답 Q5) | T-IOS 단독 | O |  |
+| C14 | 3-2 · Case 3-1 문구 "symbols (_ , -)" | symbols (_, -) | `… symbols (_ , -) are allowed.` → `… symbols (_, -) are allowed.` | TI-STN-05-01-P 3-2 · Case 3-1 | 반영 대기 TI-STN-05-01-P-R04 | T-IOS 단독 | - | 맞음 (오타, 2026-12-08) |
+| C15 | 비밀번호 규칙 Tooltip 제목 "Password rules", 문구 마침표 없음 | Password Rules, 문구마다 마침표 (언어셋 LID-LOG-015 ~ 018) | `Password rules` → `Password Rules` · `8–64 characters are allowed` → `8–64 characters are allowed.` · `Letters (A-Z, a-z), numbers (0-9), and special characters are allowed` → `….` · `Case-sensitive` → `Case-sensitive.` | TI-STN-05-01-P/Case 6 (TI-STN-05-03-P/Case 1-3 1-1이 가리킴) | 반영 대기 TI-STN-05-01-P-R06 · TI-STN-05-03-P-R04 | T-IOS 단독 | - |  |
+| C16 | 2 User Type 라디오 User · Admin | User · Admin · Service (Service는 Service로 로그인했을 때만). Admin으로 로그인한 모습은 Case 7 | 라디오 `Service` 더함 | TI-STN-05-01-P 2 · Case 7 | 반영 대기 TI-STN-05-01-P-R05, POL-ACC-002 규칙 2 · 3 (DS-0052) | T-IOS 단독 | O |  |
+| C17 | 2 "[확인] 버튼" | 2 [OK] 버튼 (화면과 맞춤) | - | TI-STN-05-02-P 2 | 반영 대기 TI-STN-05-02-P-R02 | T-IOS 단독 | - |  |
+| C18 | 수정할 수 있는 계정 범위 없음, User Type 노출 항목 User · Admin | 보기 0 노출 조건: Admin은 다른 Admin · User 계정 수정 가능. 보기 1: Service 계정은 Service로 노출. 편집 1: 남은 Service 계정이 하나뿐이면 라디오 비활성. Case 3 더함 | Case 3 라디오 `Service` 더함 | TI-STN-05-03-P 보기 0 · 1, 편집 1, Case 3 | 반영 대기 TI-STN-05-03-P-R03, POL-ACC-001 규칙 7, POL-ACC-002 규칙 12 (DS-0054) | T-IOS 단독 | O |  |
+| C19 | 편집 3 비밀번호를 다시 정했을 때의 동작 없음 | 다음 로그인 시 Reset Initial Password Popup에서 변경, SMTP 연동 · Email이 있으면 새 비밀번호를 메일로 전송 | - | TI-STN-05-03-P 편집 3 | 반영 대기 TI-STN-05-03-P-R01, POL-ACC-003 규칙 6 · 7 | T-IOS 단독 | O |  |
+| C20 | 편집 7 [Save] 저장 뒤 동작이 Case 2 패널에만 있음, Modified Date/Time 갱신 없음 | 일반 정보 변경 시 Confirm_010 · 임시 비밀번호 변경 시 완료 Popup 분기를 7에 씀, 저장 완료 시 TI-STN-05 (2-1) Modified Date/Time 갱신 | - | TI-STN-05-03-P 편집 7 | 반영 대기 TI-STN-05-03-P-R02 | T-IOS 단독 | O |  |
+| C21 | 3-1 표출 예시 "Case 3" | 케이스 참고 : TI-STN-05-01-P/Case > Case 6 | - | TI-STN-05-01-P 3-1 | 1단계 찾은 고칠 점 (뒤 단계용 확인 항목 8) | T-IOS 단독 | - |  |
+| C22 | Case 1-3 패널 유효성 메시지 "Case 2", Tooltip 표출 예시 "Case 3", 안내 문구 참고 "Case 2" | Case 4 · Case 6 · Case 4 | - | TI-STN-05-03-P/Case 1-3 (1 · 1-1 · 1-4) | 1단계 찾은 고칠 점 (뒤 단계용 확인 항목 9) | T-IOS 단독 | - |  |
+| C23 | Copy Icon 설명 "[3] 영역" | (2) 영역 (임시 비밀번호 노출 필드 번호) | - | TI-STN-05-02-P/Case 1-2 (2-1) · TI-STN-05-03-P/Case 2 1-2 (2-1) | 1단계 찾은 고칠 점 (뒤 단계용 확인 항목 10) | T-IOS 단독 | - |  |
+| C24 | Case 3-2 제목 "ID 입력 형식이 유효하지 않을 경우" (3-1과 같음) | [Check ID] 버튼 선택 시 : 이미 등록된 ID인 경우 | - | TI-STN-05-01-P/Case 3-2 | 1단계 찾은 고칠 점 (뒤 단계용 확인 항목 11) | T-IOS 단독 | - |  |
+| C25 | Case 3-3 ID 검증 완료 예시 ID `see` (3자, 입력 조건 미만) | 같은 화면 Case 1-1의 ID `seegene1234` | Case 3-3 ID `see` → `seegene1234` | TI-STN-05-01-P/Case 3-3 | 1단계 찾은 고칠 점 (뒤 단계용 확인 항목 12), POL-ACC-005 규칙 1 | T-IOS 단독 | - |  |
+| C26 | 공통 글자 규칙(대소문자 · 마침표) 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `ID rules` → `ID Rules` · `4–32 characters are allowed` → `4–32 characters are allowed.` · `Lowercase letters (a-z), numbers (0-9), and _, - are allowed` → `Lowercase letters (a-z), numbers (0-9), and _, - are allowed.` · `Case-insensitive (Uppercase will be auto-converted)` → `Case-insensitive (Uppercase will be auto-converted).` | TI-STN-05-01-P/Case 6 | Common UX 4장 공통 글자 규칙 | T-IOS 단독 | - | 맞음 (Common UX, 2026-12-08) |
+| C27 | 공통 글자 규칙(대소문자 · 마침표) 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Passwords are encrypted for security.` → `Passwords are encrypted for security` (Placeholder, 1단계 뒤 단계용 확인 항목 13) | TI-STN-05-03-P/Case 1-1 | Common UX 4장 공통 글자 규칙 | T-IOS 단독 | - | 맞음 (Common UX, 2026-12-08) |
 
 ## 검토 질의
 
