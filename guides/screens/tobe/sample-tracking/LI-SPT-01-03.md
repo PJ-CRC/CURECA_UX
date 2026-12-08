@@ -14,7 +14,7 @@ policies: [POL-TST-006 · DS-0045, POL-TST-007 · DS-0045, POL-SMP-007 · DS-004
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5505-5723
 ---
 # LI-SPT-01-03 Protocol Info - Extraction Protocol
 
