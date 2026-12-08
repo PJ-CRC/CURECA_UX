@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-08T12:58:40+09:00",
+  "reportAt": "2026-12-08T12:59:40+09:00",
   "pc": "BREXui-MacBookPro-2.local",
   "slug": "brexui-macbookpro-2-local",
   "user": "유병규",
   "os": "mac",
   "version": "0.35.0",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: JOBS J014 · 강도 high",
-  "statusAt": "2026-12-08T12:58:27+09:00",
+  "status": "idle",
+  "msg": "마지막 처리: JOBS J014 · 컨텍스트 16%",
+  "statusAt": "2026-12-08T12:59:29+09:00",
   "claude": "앱 내장",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -44,9 +44,9 @@
       "at": "2026-12-08T12:54:05+09:00",
       "what": "JOBS J014 · 강도 high",
       "resume": false,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-08T12:59:23+09:00",
+      "ok": true,
+      "sec": 317
     },
     {
       "at": "2026-12-02T20:48:06+09:00",
@@ -73,5 +73,5 @@
       "sec": 113
     }
   ],
-  "watcherAt": "2026-12-08T12:53:57+09:00"
+  "watcherAt": "2026-12-08T12:59:29+09:00"
 }
