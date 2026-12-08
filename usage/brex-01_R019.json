@@ -4,7 +4,7 @@
   "reqId": "R019",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-08T18:20:50+09:00",
+  "at": "2026-12-08T18:24:41+09:00",
   "from": "2026-12-08T16:44:43+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -16,23 +16,24 @@
   "nodeId": "",
   "text": "Samples 작업 이어서 해줘. 작업 id = HVT8-R013",
   "models": {
-    "claude-opus-5-5": 300,
+    "claude-opus-5-5": 312,
     "<synthetic>": 4
   },
-  "calls": 304,
-  "input": 592,
-  "cacheWrite": 1647836,
-  "cacheRead": 59153526,
-  "output": 392662,
-  "total": 61194616,
-  "usd": 29.1339,
+  "calls": 316,
+  "input": 618,
+  "cacheWrite": 1681169,
+  "cacheRead": 64573982,
+  "output": 407539,
+  "total": 66663308,
+  "usd": 30.7823,
   "status": "보류",
-  "workMin": 38,
+  "workMin": 40.1,
   "stats": {
     "sessions": 1,
     "sizeCloses": 0,
     "limits": 1,
     "errors": 0
   },
+  "screens": 8,
   "case": "3"
 }
