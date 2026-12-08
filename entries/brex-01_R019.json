@@ -2,8 +2,8 @@
   "id": "brex-01_R019",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-08T18:21:50+09:00",
+  "status": "진행 중",
+  "at": "2026-12-08T18:22:33+09:00",
   "createdAt": "2026-12-08T16:44:17+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,24 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "Samples 작업 이어서 해줘. 작업 id = HVT8-R013",
-  "note": "케이스 3 · 4단계 · 20261207-정다예-samples: Q1 · Q2 · Q4(지금 그대로)와 C1 ~ C10(맞음)을 반영했습니다. Q3은 「직접 적음」의 문구가 답에 없어 문구만 다시 여쭙니다 · 정다예의 작업 이어 받음\n\n**[답해 주실 것]**\n\nQ3 검색 결과가 없을 때 Samples 목록 칸 안에 보여 줄 안내 문구를 골라 주세요\n  - No results found. (추천, Event History 화면과 같은 문구 · 언어셋에 이미 있음)\n      고르면: 머리줄은 두고 목록 칸 안에 「No results found.」를 보입니다(T · L 같음).\n  - 직접 적음\n      고르면: 적어 주신 문구를 목록 칸 안에 보입니다.\n  - 고객에게 물음\n      고르면: 질문 표시를 남긴 채 고객 UX 검토에서 받습니다.\n  앞 답에서 「직접 적음」을 고르셨는데 적을 문구가 함께 오지 않았습니다.\n  근거: Samples (TI · LI-SPT-01) #2, Common UX No Data (COMM-5-g), Event History (TI · LI-EVT-P) #3 · LID-STN-015\n\n**[한 일]**\n- Q1 · Q2 · Q4: 지금 그대로 — 화면은 바뀌지 않음, 질문 표시를 지움\n- C1 ~ C10: 맞음 — 작업 기록에 맞음(2026-12-08)으로 적고 표시를 지움\n- Figma: 8화면의 사용자 확인 라벨 · 목록을 정리해 Samples(TI · LI-SPT-01)의 Q3 표시만 남음\n- Q3 답을 받으면 Samples 디스크립션 · 화면 표기 글자와 Figma를 고친 뒤 기계 검사를 합니다\n\n규칙 점검: 4단계 절차 1 순서 3 지킴(Q3은 답에 문구가 없어 그 번호만 다시 물음)",
+  "note": "케이스 3 · 4단계 · 20261207-정다예-samples: Q3 답(No results found.) 반영 중 · 정다예의 작업 이어 받음",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q3 검색 결과가 없을 때 Samples 목록에 보여 줄 안내 문구를 골라 주세요",
-    "options": [
-      {
-        "label": "No results found."
-      },
-      {
-        "label": "고객에게 물음"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-08T18:07:41+09:00",
