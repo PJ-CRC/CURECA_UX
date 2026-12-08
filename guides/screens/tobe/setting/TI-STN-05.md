@@ -169,21 +169,22 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Account Setting | 화면 제목 | |
-| User ID, User Name, Email | 화면 1-1 | |
-| User Type | 화면 1-2 · 화면 2-1 | |
-| All | 화면 1-2 · 디스크립션 1-2 · 케이스 Case 1-2 | |
+| Account Setting | 화면 제목 | LID-STN-072 |
+| User ID, User Name, Email | 화면 1-1 | LID-STN-279 |
+| User Type | 화면 1-2 · 화면 2-1 | LID-STN-074 |
+| All | 화면 1-2 · 디스크립션 1-2 · 케이스 Case 1-2 | LID-EVT-003 |
 | Service | 디스크립션 1-2 · 화면 2-1 | |
-| Admin | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | |
-| User | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | |
-| Search | 화면 1 | |
+| Admin | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | LID-STN-076 |
+| User | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | LID-STN-075 |
+| Search | 화면 1 | LID-STN-016 |
 | Items | 화면 2 | |
-| {n} items | 화면 2 (n = 10 · 30 · 50 · 100) | |
-| Delete | 화면 3 | |
-| Add User | 화면 4 | |
-| User Name | 화면 2-1 | |
-| Email | 화면 2-1 | |
-| Registration Date | 화면 2-1 | |
-| Last Login Date | 화면 2-1 | |
-| Modified Date/Time | 화면 2-1 | |
+| {n} items | 화면 2 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
+| Delete | 화면 3 | LID-STN-019 |
+| Add User | 화면 4 | LID-STN-080 |
+| User ID | 화면 2-1 | LID-STN-073 |
+| User Name | 화면 2-1 | LID-STN-280 |
+| Email | 화면 2-1 | LID-CPW-006 |
+| Registration Date | 화면 2-1 | LID-STN-078 |
+| Last Login Date | 화면 2-1 | LID-STN-079 |
+| Modified Date/Time | 화면 2-1 | LID-STN-010 |
 | No results found. | 디스크립션 2 · 케이스 Case 2-1 | LID-STN-015 |
