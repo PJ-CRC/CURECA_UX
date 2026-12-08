@@ -97,6 +97,11 @@ Format 등)을 사용하여 삭제하며, 종이 문서의 경우 분쇄하거�
 153,A,Privacy Policy (CM-LOG-PP) + previous version + loading error,Text,"Provision and operation of services (login, access permission management, etc.)","서비스 제공 및 운영 (로그인, 접근 권한 관리 등)",,,,,,,,,,,Common-txt-349 (shared)
 154,A,Privacy Policy (CM-LOG-PP) + previous version + loading error,Text,Effective 2026-01-01 (Currently active),2026-01-01 시행 (현재 적용),Gültig ab 01.01.2026 (Derzeit aktiv),,En vigor desde 2026-01-01 (Actualmente activa),,In vigore dal 01-01-2026 (Attualmente attiva),,En vigueur le 2026-01-01 (Actuellement active),,Em vigor a partir de 2026-01-01 (Atualmente ativa),,Common-txt-520 (shared)
 ,,,,,,,,,,,,,,,,
+Strings on the screen that are not in the language set yet (no String ID),,,,,,,,,,,,,,,,
+"For reference only. These strings have no String ID yet, so there are no translations to review. They will be added to the language set later.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),
+,A,Error when the privacy policy cannot be loaded (English only on the Korean screen),Message,"Unable to load the content due to a temporary error. Please try again. / If the problem persists, please contact your administrator.",,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
 Reference images,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 Image A – Privacy Policy (CM-LOG-PP) + previous version + loading error,,,,,,,,,,,,,,,,

@@ -17,6 +17,12 @@ No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (
 125,B,"Sign-in limit alerts (CM-LOG-LP-02, CM-LOG-LP-03)",Text,Your account has been inactive after 5 incorrect password attempts. Please contact your administrator.,비밀번호를 5회 잘못 입력하여 계정이 비활성화되었습니다. 관리자에게 문의하세요.,Ihr Konto wurde nach 5 fehlgeschlagenen Passwortversuchen deaktiviert. Bitte wenden Sie sich an Ihren Administrator.,,Su cuenta ha sido desactivada después de 5 intentos fallidos de contraseña. Póngase en contacto con su administrador.,,Il tuo account è stato disattivato dopo 5 tentativi falliti di inserimento della password. Contatta l'amministratore.,,Votre compte a été désactivé après 5 tentatives infructueuses de mot de passe. Veuillez contacter votre administrateur.,,Sua conta foi desativada após 5 tentativas incorretas de senha. Contacte o seu administrador.,,Common-txt-620 (shared)
 126,B,"Sign-in limit alerts (CM-LOG-LP-02, CM-LOG-LP-03)",Text,Your account is inactive. Please contact your administrator.,계정이 비활성화되어있습니다. 관리자에게 문의하세요.,Ihr Konto ist inaktiv. Bitte wenden Sie sich an Ihren Administrator.,,Su cuenta está inactiva. Póngase en contacto con su administrador.,,Il tuo account è inattivo. Contatta l'amministratore.,,Votre compte est inactif. Veuillez contacter votre administrateur.,,A sua conta está inativa. Contacte o seu administrador.,,Common-txt-604 (shared)
 ,,,,,,,,,,,,,,,,
+Strings on the screen that are not in the language set yet (no String ID),,,,,,,,,,,,,,,,
+"For reference only. These strings have no String ID yet, so there are no translations to review. They will be added to the language set later.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),
+,B,Alert title (similar key: Common-txt-567),Title / label,,계정 비활성화 안내,,,,,,,,,,,
+,B,First sentence of the CM-LOG-LP-03 alert,Message,,계정이 비활성화되어있습니다.,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
 Reference images,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 Image A – Password change notice (CM-LOG-LP-01) + Case 3,,,,,,,,,,,,,,,,

@@ -11,6 +11,11 @@ No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (
 48,A,Agree to Terms (CL-LOG-01-01),Button,Next,다음,Weiter,,Siguiente,,Avanti,,Suivant,,Seguinte,,Common-btn-148 (shared)
 49,B,Terms of Use pop-up (CL-LOG-01-01-01-P),Button,Agree,동의,Zustimmen,,Aceptar,,Accetta,,Accepter,,Aceitar,,Common-btn-126 (shared)
 ,,,,,,,,,,,,,,,,
+Strings on the screen that are not in the language set yet (no String ID),,,,,,,,,,,,,,,,
+"For reference only. These strings have no String ID yet, so there are no translations to review. They will be added to the language set later.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),
+,A,Link to open the full text of a term,Button,,더보기,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
 Reference images,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 Image A – Agree to Terms (CL-LOG-01-01),,,,,,,,,,,,,,,,
