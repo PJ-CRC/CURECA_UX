@@ -34,7 +34,13 @@
     "free": true
   },
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-08T18:52:34+09:00",
+      "text": "R024는 1단계(요건 목록)까지 진행했고, 작업규칙이 정한 1단계 확인 질문에서 멈춰 「보류」로 두었습니다. Figma는 고치지 않았습니다.\n\n**확인한 것**\n- 반영 대기 항목 LI-SPT-01-R08이 고치려는 문구(Export Popup 서브 문구)는 Samples 화면 MD에도, Figma 프레임 `5505:5720`에도 없습니다. 이 Popup은 Common UX 공통 팝업(COMM-5-m(2/4))을 부르기만 하고 화면에는 그려져 있지 않습니다. 언어셋 LID-TMG-019는 12-07에 이미 마침표를 찍었습니다.\n- 짝 화면 TI-SPT-01은 고치지 않습니다. T-IOS [Export]는 브라우저로 바로 내려받아 이 Popup이 없습니다.\n- 같은 문구를 쓰는 다른 화면 PCR Plate(LI-SPT-03)와 Test Order(LI-TMG-01)는 이미 마침표가 있어 대상에서 뺐습니다. 다른 메뉴에서 함께 고칠 화면도 없습니다.\n- 96-DWP(LI-SPT-02)에도 같은 반영 대기 항목(LI-SPT-02-R06)이 남아 있지만, 이번 요청에서 고르지 않은 항목이라 넣지 않았습니다.\n\n**남긴 것**\n- 작업 기록 `work-logs/20261208-서보경-samples-export-popup.md`를 새로 만들었습니다(케이스 1, 1 → 5단계).\n- `pending/open.md`의 LI-SPT-01-R08 상태를 「작업 중」으로 바꿨습니다.\n\n**요청자 답 기다림**\n- Q1: 마침표를 어디에 반영할지 골라야 합니다.\n  - 추천: 화면 MD 「화면 표기 글자」에 `Choose where you want to save your file.` 줄을 넣고 Figma는 그대로 둡니다. PCR Plate 화면과 같은 방식입니다.\n  - 다른 답: 아무것도 고치지 않고 이 항목을 「제외」로 닫습니다.\n- Q2: 요건 목록대로 진행할지 확인이 필요합니다.\n\n답을 받으면 1단계를 마무리하고 2단계로 넘어갑니다.",
+      "cut": false
+    }
+  ],
   "work": "20261208-서보경-samples-export-popup",
   "handoff": null,
   "prevNote": null,
