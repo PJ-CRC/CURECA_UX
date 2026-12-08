@@ -54,7 +54,7 @@ figma:
     - 기존 입력 값을 초기화 처리
 - 입력 조건
   - <span style="color:red">글자 수 : 4 ~ 32자</span>
-  - 영문 소문자, 숫자, 특수문자(_ -) <span style="color:red">포함 4 ~ 32자</span>
+  - 영문 소문자, 숫자, 특수문자(_ -) 포함 <span style="color:red">4 ~ 32자</span>
   - 대문자 입력 시 소문자로 자동 변환
 - 정책 참고 : POL-ACC-005
 
@@ -89,8 +89,9 @@ figma:
     - <span style="color:red">보기 버튼 선택 시 입력값 노출, 다시 선택 시 마스킹</span>
 - 입력 조건
   - <span style="color:red">글자 수 : 8 ~ 64자</span>
-  - 영문<span style="color:red"> 대문자 · 소문자</span>, 숫자, 특수 문자(! @ # $ % ^ & * ( ) _ - + = [ ] { } ; ' : " , . < > ? /)<span style="color:red"> 사용 가능</span>
+  - 영문, 숫자, 특수 문자(! @ # $ % ^ & * ( ) _ - + = [ ] { } ; ' : " , . < > ? /)포함 <span style="color:red">8 ~ 64자</span>
   - 대소문자 구분
+  - <span style="color:red">~~각 문자 유형을 최소 1자 이상 포함~~</span>
 - 정책 참고 : POL-ACC-006
 - 케이스 참고 : TI-STN-05-01-P/Case > Case 4
 
