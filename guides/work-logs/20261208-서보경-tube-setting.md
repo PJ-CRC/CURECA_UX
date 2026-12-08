@@ -85,7 +85,7 @@ started: 2026-12-08
 | --- | --- | --- | --- | --- |
 | 1 | 1. 기능 정의가 안 된 요소: 목록 위 `100` 드롭다운(한 페이지에 보이는 개수) 설명이 없음 (COMM-5-g에 있는지 3단계에서 봄) | TI-SVS-01 #2 · LI-SVS-01 #2 | 3단계 | C3 |
 | 2 | 1. 기능 정의가 안 된 요소: 목록 정렬 "등록일 내림차순"인데 목록에 등록일 열이 없고 Modified Date/Time만 있음 | TI-SVS-01 #4 · LI-SVS-01 #3 | 3단계 질문 대기 | Q1 |
-| 3 | 1. 기능 정의가 안 된 요소: [Search] "&검색어% Like 검색" 표현 (COMM-5-s 검색 정의로 풀 수 있는지 3단계에서 봄) | TI-SVS-01 #1-2 · LI-SVS-01 #1-2 | 3단계 | |
+| 3 | 1. 기능 정의가 안 된 요소: [Search] "&검색어% Like 검색" 표현 (COMM-5-s 검색 정의로 풀 수 있는지 3단계에서 봄) | TI-SVS-01 #1-2 · LI-SVS-01 #1-2 | 3단계 | 3단계로 (검색 Common UX는 COMM-5-p, 일치 방식 정의 없음) |
 | 4 | 2. Alert · Confirm 보완 필요 지점: [Add]로 만든 빈 행에서 [Save] 없이 다른 행을 누를 때 묻는지 없음 (Modify #1 이탈 정의가 신규 생성에도 걸리는지) | TI-SVS-01-P 보기 #1 · Modify #1 | 2단계 | 근거로 풀림 (TI-SVS-01-P Modify #1 「신규 생성 or 편집 화면 이탈」 · Confirm_012) |
 | 5 | 4. 기존 화면과 기준 자료를 대어 볼 곳: Sample Type 목록(Swab ~ Semen) · Bottom Type 목록 · Socket Type Group(G10 ~ G50) · No.(None, 1 ~ 9) 값이 기준데이터 · POL-TST-009와 같은지 | TI-SVS-01-P Modify #2-1 · #3 · #4 | 2단계 | C2 · Bottom Type · Socket Type은 관련 자료 없음 (3단계 요소 결정으로) |
 | 6 | 5. 대상 화면에서 찾은 고칠 점: 코드 칸 이름이 T 상세 `LIS Code`, L 상세 `LIS Tube Code`로 다름 (ver 메모 v2.1.11 「LIS Code → LIS Tube Code」), 목록 열 순서 T `System Code \| LIS Code` · L `LIS Code \| System Code` (ver 메모 「SYS Code ↔ LIS Tube Code」 순서 변경) | TI-SVS-01-P · LI-SVS-01-P 상세 · TI-SVS-01 · LI-SVS-01 목록 | 3단계 질문 대기 | Q2 |
