@@ -3319,3 +3319,36 @@
 | 2026-12-07 |  | LID-TMG-013 | Test Management | LI-TMG-01 | 변경 (표기 규칙) | Choose where you want to load your file from | Choose where you want to load your file from. | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
 | 2026-12-07 |  | LID-TMG-019 | Test Management | LI-TMG-01 | 변경 (표기 규칙) | Choose where you want to save your file | Choose where you want to save your file. | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
 | 2026-12-07 |  | ref: LID-TMG-019 | Sample Tracking | LI-SPT-01 / LI-SPT-02 / LI-SPT-03 | 변경 (표기 규칙) | Choose where you want to save your file | Choose where you want to save your file. | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 (ref 줄 English 같이 고침, 화면은 반영 대기) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-IVT-151 | Sample Tracking | TI-SPT-02 | 재사용 추가 |  | {n} items | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-STN-015 | Sample Tracking | TI-SPT-02 / LI-SPT-02 | 재사용 추가 |  | No results found. | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-IVT-102 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  | STARMag Universal Cartridge Kit | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-STN-006 | Sample Tracking | TI-SPT-02 / TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-RUN-062 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  | Reagent | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-SPT-020 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-SPT-021 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-SPT-002 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-EVT-003 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-TMG-002 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-SPT-037 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-STN-016 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-EVT-023 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-SPT-022 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-SPT-023 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-TMG-038 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-TMG-039 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-DAS-018 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-SPT-026 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-IVT-101 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  | STARMag M96 Kit | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-EVT-050 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  | Sample Pre-treatment | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-EVT-051 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  | High-throughput Extraction | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-STN-475 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  | Saliva | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-STN-453 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  | Aspirate | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-STN-477 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  | Sputum | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-MAS-182 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  | Unselected | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-MAS-183 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  | Selected | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | ref: LID-INS-004 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 재사용 추가 |  | Disabled | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-SPT-043 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 삭제 | Reagents |  | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-SPT-047 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 추가 |  | RP1 | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (공통 LID-COM-TRM-054 참조) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-SPT-048 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 추가 |  | RP2 | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (공통 LID-COM-TRM-055 참조) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-SPT-049 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 추가 |  | RP3 | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (공통 LID-COM-TRM-056 참조) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-SPT-050 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 추가 |  | PB | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (공통 LID-COM-TRM-057 참조) | Claude (서보경 작업, 정다예 이어 받음) |
