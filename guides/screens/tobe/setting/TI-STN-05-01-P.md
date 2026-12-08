@@ -76,6 +76,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
       - Please check ID availability.
     - 아이디 유효성 검증을 완료한 경우
       - This username is available.
+  - <span style="color:red">아이디 유효성 검증을 완료한 경우 ID 입력란 테두리를 초록색으로 표시하고 안내 문구 노출</span>
 - 정책 참고 : POL-ACC-005
 - 케이스 참고 : TI-STN-05-01-P/Case > Case 1
 
