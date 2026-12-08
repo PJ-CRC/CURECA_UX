@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-08T13:37:26+09:00",
+  "reportAt": "2026-12-08T13:38:26+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "working",
   "msg": "처리 중: PENDING R024 · 강도 medium",
-  "statusAt": "2026-12-08T13:37:23+09:00",
+  "statusAt": "2026-12-08T13:38:26+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -931,14 +931,6 @@
       "end": "2026-12-01T13:53:52+09:00",
       "ok": true,
       "sec": 706
-    },
-    {
-      "at": "2026-12-01T13:37:55+09:00",
-      "what": "JOBS J1074",
-      "resume": false,
-      "end": "2026-12-01T13:41:57+09:00",
-      "ok": true,
-      "sec": 240
     }
   ],
   "watcherAt": "2026-12-08T13:32:26+09:00"
