@@ -398,7 +398,7 @@ function readGuides(T) {
     if (name === '_apply') continue;
     const dd = path.join(T.guideRoot, name), m = core.readJson(path.join(dd, 'meta.json')); if (!m) continue;
     m.id = name;   // 문서 ID = 폴더 이름(이름을 바꾼 문서도 폴더 기준)
-    const isFiles = m.format === 'files', rd = path.join(dd, 'rev'), revs = [];
+    const isFiles = m.format === 'files', rd = path.join(dd, 'rev'), revs = [], RW = require('./revwho'), LB = RW.localBy();
     const files = fileNames(rd);
     const bases = ciSort([...new Set(files.filter((n) => !/\.check-/.test(n) && !n.startsWith('_') && /\.(md|json)$/i.test(n)).map((n) => n.replace(/\.(md|json)$/i, '')))]);   // _처음은 수정본이 아니다
     for (const rn of bases) {
@@ -408,7 +408,7 @@ function readGuides(T) {
       if (isFiles && !(info && info.file && revOk(path.join(rd, rn, ...String(info.file).replace(/\.\.\//g, '_up/').split('/'))))) continue;
       const checks = files.filter((n) => n.startsWith(rn + '.check-') && n.toLowerCase().endsWith('.json')).map((n) => core.readJson(path.join(rd, n))).filter((x) => x != null).map((x) => Object.assign(x, { mine: x.pc === C.pcName }));   // mine: 이 PC 찾기(2026-12-07)
       const s = (k) => (info && info[k] != null ? String(info[k]) : '');
-      revs.push({ rev: rn, at: s('at'), by: s('by'), note: s('note'), base: s('base'), req: s('req'), jobId: s('jobId'), file: s('file'), pc: s('pc'), checks });
+      revs.push({ rev: rn, at: s('at'), by: RW.who(info, LB) || s('by'), doer: s('by'), note: s('note'), base: s('base'), req: s('req'), jobId: s('jobId'), file: s('file'), pc: s('pc'), checks });
     }
     const last = revs.length ? revs[revs.length - 1] : null;
     /* 마지막 수정본이 아직 원본에 없으면(orig 표시 없음) 원본으로 옮긴다 */

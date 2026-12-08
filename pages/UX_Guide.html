@@ -45,6 +45,39 @@ a.pill:hover{border-color:var(--accent)}
 .side-head{padding:12px;border-bottom:1px solid var(--line)}
 .side-head input{width:100%;padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
 .tree{list-style:none;margin:0;padding:8px;overflow:auto;flex:1;min-height:0}
+/* 목차 편집(2026-12-08) */
+.side-head .toc-edit{display:block;width:100%;margin-top:8px;padding:6px 10px;font-size:13px}
+.side-head .toc-edit[hidden],html.doc-ro .side-head .toc-edit{display:none}   /* 보기 전용이면 숨김(권한은 늦게 올 수 있어 CSS로도) */
+.tocd-ov{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.tocd-ov:not([open]){display:none}
+.tocd-ov::backdrop{background:rgba(15,17,21,.45)}
+.tocd{width:min(600px,calc(100vw - 32px));max-height:calc(100vh - 48px);display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.tocd-hd{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.tocd-hd h2{margin:0 0 6px;font-size:18px}
+.tocd-hd p{margin:0;font-size:13px;line-height:1.55;color:var(--ink-3)}
+.dz-b{box-shadow:inset 0 2px 0 var(--accent)}
+.dz-a{box-shadow:inset 0 -2px 0 var(--accent)}
+.dz-in{background:var(--accent-soft)!important;outline:1px dashed var(--accent);outline-offset:-1px}
+.tree li.dragging>.node{opacity:.45}
+.tree-ren{display:block;width:100%;box-sizing:border-box;height:33px;margin:0;padding:6px 8px 6px 29px;border:1px solid var(--accent);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
+.tocd-addb{display:flex;flex-direction:column;gap:12px;padding:16px 20px;overflow:auto}
+.tocd-path{flex:1;min-width:0;display:flex;gap:6px}
+.tocd-path>input{flex:1;min-width:0;height:32px;box-sizing:border-box;padding:4px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px}
+.tocd-path>.btn{flex:none;height:32px;padding:0 12px;font-size:13px}
+.tocd-addb .tocd-anote{margin:-6px 0 0 94px}
+.tocd-addb .tocd-amsg{flex:none;margin:0;min-height:1.2em;font-size:13px;color:var(--ink-2)}
+.tree-ren.grp{font-weight:700}
+.tocd-kind{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px}
+.tocd-kind label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.tocd-f{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.tocd-f[hidden]{display:none}
+.tocd-f>span{flex:none;width:84px;color:var(--ink-2)}
+.tocd-f>input,.tocd-f>select{flex:1;min-width:0;height:32px;box-sizing:border-box;padding:4px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
+.tocd-f>input[type=file]{padding:4px}
+.tocd-arow{display:flex;align-items:center;gap:10px}
+.tocd-amsg{flex:1;font-size:13px;color:var(--ink-2)}
+.tocd-anote{margin:0;font-size:12px;color:var(--ink-3)}
+.tocd-ft{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
 /* 수정 요청 입력창: 목록 · 내용 아래에 따로 한 줄(왼쪽 대상 · 가운데 입력 · 오른쪽 보내기). 쓰기 권한이 없으면 숨고 목록 · 내용이 그만큼 늘어난다 */
 .ask{display:flex;align-items:stretch;gap:12px;margin-top:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
 .ask-t{flex:none;width:220px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
@@ -674,6 +707,7 @@ html.doc-ro [data-staleok]{display:none}
     <div class="side-head">
       <button type="button" class="toc-btn" id="tocBtn" aria-expanded="false"><span id="tocCur">목차</span><span>▾</span></button>
       <input id="q" type="search" placeholder="목차 · 내용 검색" aria-label="가이드 검색">
+      <button type="button" class="btn sm toc-edit" id="tocAddBtn" title="이 문서 목차에 항목(빈 글 · 빈 표 · 올린 파일)을 더합니다. 이름은 목차에서 더블클릭, 자리 · 하위는 끌어서 바꿉니다" hidden>+ 항목 추가</button>
       <div class="sc-tabs" id="scTabs" role="tablist" aria-label="AS IS · To Be" hidden></div>
     </div>
     <ul class="tree" id="tree" role="tree"><li class="side-empty">불러오는 중…</li></ul>
@@ -925,6 +959,33 @@ html.doc-ro [data-staleok]{display:none}
     });
     return H + ' ' + (name || b.title || k) + '\n\n' + (ov ? ov + '\n\n' : '') + '```wbook\n' + JSON.stringify({ title: b.title || k, font: b.font || null, sheets: sheets }) + '\n```';
   }
+  /* 목차 묶음(2026-12-08): meta.tocGroups [{title, items:[파일 경로 | '@book:키'], strip?, keep?}] - 목차 편집이 쓴다.
+     예전 데이터 meta.fileGroups [{title, files, strip, keep}](파일 차례대로) · meta.bookGroups [{title, books, names}]도 같은 모양으로 읽는다 */
+  function tocGroupsOf(m){
+    var A = function(v){ return Array.isArray(v) ? v : []; };
+    if (Array.isArray(m.tocGroups)) return m.tocGroups.map(function(g){ return { title: String(g.title || ''), items: A(g.items).map(String), strip: g.strip || '', keep: A(g.keep), lead: !!g.lead }; });
+    var fo = A(m.files), out = [];
+    /* 폴더 대분류형(layout folders, 예: 정책서): 맨 위 폴더 하나 = 묶음(이름 meta.groups, 차례 meta.groupOrder, 맨 위 파일 = '.'). 목차를 한 번 고쳐 저장하면 tocGroups로 바뀐다 */
+    if (m.layout === 'folders') {
+      var inB = bookOf(m), G0 = m.groups || {}, go = A(m.groupOrder).length ? A(m.groupOrder) : Object.keys(G0), fg = {}, ord = [];
+      ((typeof FILES !== 'undefined' && FILES && FILES.length) ? FILES.map(function(f){ return f.path; }) : fo).forEach(function(p){
+        if (p === m.overview) return;
+        var u = inB[p] ? '@book:' + inB[p] : p, k = p.indexOf('/') > 0 ? p.split('/')[0] : '.';
+        if (!fg[k]) { fg[k] = []; ord.push(k); } if (fg[k].indexOf(u) < 0) fg[k].push(u);
+      });
+      go.filter(function(k){ return fg[k]; }).concat(ord.filter(function(k){ return go.indexOf(k) < 0; })).forEach(function(k){ out.push({ title: String(G0[k] || (k === '.' ? '기타' : k)), items: fg[k], strip: '', keep: [] }); });
+      return out;
+    }
+    A(m.fileGroups).forEach(function(g){ out.push({ title: String(g.title || ''), items: A(g.files).map(String).sort(function(a, b){ return fo.indexOf(a) - fo.indexOf(b); }), strip: g.strip || '', keep: A(g.keep) }); });
+    A(m.bookGroups).forEach(function(g){ out.push({ title: String(g.title || ''), items: A(g.books).map(function(k){ return '@book:' + k; }), strip: '', keep: [] }); });
+    return out;
+  }
+  /* 시트 묶음의 목차 이름: titles['@book:키'] → (예전) bookGroups names → 묶음 제목 */
+  function tocBookName(m, k){
+    var t = (m.titles || {})['@book:' + k]; if (t) return t;
+    var nm = ''; (Array.isArray(m.bookGroups) ? m.bookGroups : []).forEach(function(g){ if (!nm && g.names && g.names[k]) nm = g.names[k]; });
+    return nm || (m.books && m.books[k] && m.books[k].title) || k;
+  }
   function combine(m, texts){
     var lay = m.layout || 'files', pieces = [{ t: '# ' + (m.title || id) + '\n\n' + (m.summary ? m.summary + '\n\n' : ''), f: '' }], byPath = {};
     FILES.forEach(function(f, i){ byPath[f.path] = texts[i]; });
@@ -932,20 +993,9 @@ html.doc-ro [data-staleok]{display:none}
     var inBook = bookOf(m), bookDone = {};
     /* 묶음 파일이면 첫 파일 자리에 묶음 하나를 넣고 나머지는 건너뛴다(true = 처리함) */
     function asBook(f, lv){ var k = inBook[f.path]; if (!k) return false; if (!bookDone[k]) { bookDone[k] = 1; pieces.push({ t: bookChunk(m, k, byPath, lv) + '\n\n', f: '@book:' + k }); } return true; }
-    /* 시트 묶음 모음(meta.bookGroups, 2026-12-07 - 예: STAgora 기준데이터 › 전달용 언어셋): [{title, books:[묶음 키], names:{키: 항목 이름}}].
-       layout 'files'에서 모음의 첫 묶음 자리에 대분류(## title) 하나를 두고, 묶음마다 항목(###, 이름 = names[키] 또는 묶음 제목)으로 books 차례대로 넣는다 */
-    var BG = Array.isArray(m.bookGroups) ? m.bookGroups : [], bgOf = {};
-    BG.forEach(function(g, gi){ (Array.isArray(g.books) ? g.books : []).forEach(function(k){ if (m.books && m.books[k] && bgOf[k] == null) bgOf[k] = gi; }); });
-    function asBookGrp(f){
-      var k = inBook[f.path]; if (!k || bgOf[k] == null) return asBook(f, 2); if (bookDone[k]) return true;
-      var g = BG[bgOf[k]], nm = g.names || {};
-      pieces.push({ t: '## ' + (g.title || '묶음') + '\n\n', f: '' });
-      g.books.forEach(function(x){ if (bgOf[x] !== bgOf[k] || bookDone[x]) return; bookDone[x] = 1; pieces.push({ t: bookChunk(m, x, byPath, 3, nm[x]) + '\n\n', f: '@book:' + x }); });
-      return true;
-    }
     if (m.overview && byPath[m.overview] != null) pieces[0].t += demote(front(String(byPath[m.overview]).replace(/^﻿/, '').replace(/\r\n/g, '\n')).body, 2) + '\n\n';
     var list = FILES.filter(function(f){ return f.path !== m.overview; });
-    if (lay === 'folders') {
+    if (lay === 'folders' && !Array.isArray(m.tocGroups)) {
       var groups = {}, order = [];
       list.forEach(function(f){ var g = f.path.indexOf('/') > 0 ? f.path.split('/')[0] : '.'; if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(f); });
       var G0 = m.groups || {}, go = m.groupOrder || Object.keys(G0);   // 폴더 순서: meta.groupOrder(없으면 groups 순서), 나머지는 파일 순서대로
@@ -955,23 +1005,32 @@ html.doc-ro [data-staleok]{display:none}
         groups[k].forEach(function(f){ if (!asBook(f, 3)) pieces.push({ t: chunk(m, f.path, byPath[f.path], 3) + '\n\n', f: f.path }); });
       });
     } else {
-      /* 파일 묶음(meta.fileGroups, 2026-11-26 — 예: 기준데이터 › 언어셋): [{title, files:[경로], strip:'절 이름', keep:[경로]}].
-         묶음의 첫 파일 자리에 대분류(## title) 하나를 두고, 파일마다 항목(###)으로 넣는다. strip 절(예: 메뉴마다의 「변경 이력」)은 keep에 없는 파일에서 뺀다 */
-      var arrOf = function(v){ return Array.isArray(v) ? v : []; }, FG = arrOf(m.fileGroups), inGrp = {}, grpDone = {};
-      FG.forEach(function(g, gi){ arrOf(g.files).forEach(function(p){ inGrp[p] = gi; }); });
+      /* 목차 묶음(tocGroupsOf, 2026-12-08): 묶음의 첫 항목 자리에 대분류(## title) 하나를 두고, 묶음 항목을 items 차례대로 ###로 넣는다.
+         항목 = 파일 경로 또는 시트 묶음(@book:키). strip 절(예: 메뉴마다의 「변경 이력」)은 keep에 없는 파일에서 뺀다 */
+      var TG = tocGroupsOf(m), inG = {}, gDone = {};
+      TG.forEach(function(g, gi){ g.items.forEach(function(u){ if (inG[u] == null) inG[u] = gi; }); });
       var stripSec = function(t, name){
         if (!name) return t;
         var re = new RegExp('^##\\s+' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\n[\\s\\S]*?(?=^##\\s|(?![\\s\\S]))', 'm');
         return String(t || '').replace(/\r\n/g, '\n').replace(re, '').replace(/\s+$/, '') + '\n';
       };
+      var pushUnit = function(u, lv, g){
+        if (/^@book:/.test(u)) { var k = u.slice(6); if (!m.books || !m.books[k] || bookDone[k]) return; bookDone[k] = 1; pieces.push({ t: bookChunk(m, k, byPath, lv, tocBookName(m, k)) + '\n\n', f: u }); return; }
+        if (byPath[u] == null) return;
+        var txt = g && g.strip && (g.keep || []).indexOf(u) < 0 ? stripSec(byPath[u], g.strip) : byPath[u];
+        pieces.push({ t: chunk(m, u, txt, lv) + '\n\n', f: u });
+      };
       list.forEach(function(f){
-        if (asBookGrp(f)) return;
-        var gi = inGrp[f.path];
-        if (gi == null) { pieces.push({ t: chunk(m, f.path, byPath[f.path], 2) + '\n\n', f: f.path }); return; }
-        var g = FG[gi];
-        if (!grpDone[gi]) { grpDone[gi] = 1; pieces.push({ t: '## ' + (g.title || '묶음') + '\n\n', f: '' }); }
-        var txt = arrOf(g.keep).indexOf(f.path) >= 0 ? byPath[f.path] : stripSec(byPath[f.path], g.strip);
-        pieces.push({ t: chunk(m, f.path, txt, 3) + '\n\n', f: f.path });
+        var u = inBook[f.path] ? '@book:' + inBook[f.path] : f.path;
+        if (/^@book:/.test(u) && bookDone[u.slice(6)]) return;
+        var gi = inG[u];
+        if (gi == null) { pushUnit(u, 2); return; }
+        if (gDone[gi]) return; gDone[gi] = 1;
+        var g = TG[gi], u0 = g.items[0];
+        /* lead 묶음(목차에서 항목 아래로 끌어 넣은 것): 첫 항목이 위 항목(##, 그 내용), 나머지가 그 아래(###) */
+        if (g.lead && (/^@book:/.test(u0) ? !!(m.books && m.books[u0.slice(6)]) : byPath[u0] != null)) { pushUnit(u0, 2, g); g.items.slice(1).forEach(function(x){ pushUnit(x, 3, g); }); return; }
+        pieces.push({ t: '## ' + (g.title || '묶음') + '\n\n', f: '' });
+        g.items.forEach(function(x){ pushUnit(x, 3, g); });
       });
     }
     /* split()과 같은 규칙으로 제목을 세며 주인 파일을 적는다 */
@@ -1003,7 +1062,7 @@ html.doc-ro [data-staleok]{display:none}
       }
       FILES = FILEMAP = null;
       return Promise.all([metaP, fetch(g.mdPath || base + 'guide.md', { cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.text(); })]);
-    }).then(function(d){ meta = d[0]; head(meta); fit(); delShow(); if (d[2]) return pendLoad().then(function(){ scBuild(d[2]); fixes(); staleLoad(); }); build(d[1], keepSec); fixes(); itemDates(); }, function(e){ if (e) console.error('UX 문서 불러오기 실패', e); fail('이 가이드를 찾지 못했습니다: ' + id); });
+    }).then(function(d){ meta = d[0]; head(meta); fit(); delShow(); if (d[2]) return pendLoad().then(function(){ scBuild(d[2]); fixes(); staleLoad(); }); build(d[1], keepSec); fixes(); itemDates(); tocEdShow(); }, function(e){ if (e) console.error('UX 문서 불러오기 실패', e); fail('이 가이드를 찾지 못했습니다: ' + id); });
   }
   /* 권한: 「UX 문서 · 쓰기」가 없으면 보기만 — 수정 요청 버튼 · 수정 반영 안내(연관 항목 찾기 등)를 숨긴다(서버도 막는다) */
   fetch('/api/me', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(m){
@@ -1721,6 +1780,229 @@ html.doc-ro [data-staleok]{display:none}
     sel.addEventListener('keydown', function(e){ if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(false); } else if (e.key === 'Enter') { e.preventDefault(); end(true); } });
   }
   function canDirect(){ return !document.documentElement.classList.contains('doc-ro'); }
+  /* ── 목차 직접 고치기(2026-12-08): 파일형 문서(layout files)는 왼쪽 목차에서 바로 고친다 ──
+     이름 = 항목 · 묶음 이름 더블클릭(그 자리에서 입력), 순서 · 하위 = 끌어 놓기(항목 가운데에 놓으면 그 항목 아래로), 항목 더하기 = [+ 항목 추가].
+     meta.json만 바꾼다(POST /api/guides toc · tocAdd). 항목 = 파일 하나 또는 시트 묶음(@book:키). 화면 정의서(screens) · 폴더 묶음 문서는 안 함.
+     하위 = 묶음(tocGroups): lead 묶음은 첫 항목이 위 항목(그 내용이 묶음 자리 ##), 나머지가 그 아래(###). 이름 있는 묶음(lead 없음)은 제목만 있는 대분류 */
+  function tocEditable(){ return !!(meta && meta.format === 'files' && /^(files|folders)$/.test(meta.layout || 'files') && meta.view !== 'screens' && FILES && FILES.length && canDirect()); }
+  function tocEdShow(){ var b = $('tocAddBtn'); if (b) b.hidden = !tocEditable(); }
+  var TOCD = null;
+  function tocUnitInfo(u){
+    if (/^@book:/.test(u)) { var k = u.slice(6), bk = (meta.books || {})[k] || {}; return { dflt: bk.title || k, cur: tocBookName(meta, k) }; }
+    var d = u;
+    if (/\.md$/i.test(u) && RAW && RAW[u] != null) { var h1 = /^#\s+(.+)$/m.exec(front(String(RAW[u]).replace(/^﻿/, '').replace(/\r\n/g, '\n')).body); if (h1) d = h1[1].trim(); }
+    return { dflt: d, cur: (meta.titles || {})[u] || d };
+  }
+  function tocModel(){
+    var inB = bookOf(meta), TG = tocGroupsOf(meta), inG = {}, top = [], seenU = {}, seenG = {};
+    var exists = function(u){ return /^@book:/.test(u) ? !!(meta.books && meta.books[u.slice(6)]) && FILES.some(function(f){ return inB[f.path] === u.slice(6); }) : FILES.some(function(f){ return f.path === u; }); };
+    var unit = function(u){ var x = tocUnitInfo(u); return { u: u, name: x.cur, dflt: x.dflt }; };
+    TG.forEach(function(g, gi){ g.items.forEach(function(u){ if (inG[u] == null) inG[u] = gi; }); });
+    if (meta.layout === 'folders' && !Array.isArray(meta.tocGroups)) {
+      TG.forEach(function(g){ var items = g.items.filter(exists).map(unit); if (items.length) top.push({ g: true, lead: false, title: g.title, strip: '', keep: [], items: items }); });
+      return { top: top, dirty: false };
+    }
+    FILES.forEach(function(f){
+      if (f.path === meta.overview) return;
+      var u = inB[f.path] ? '@book:' + inB[f.path] : f.path; if (seenU[u]) return; seenU[u] = 1;
+      var gi = inG[u]; if (gi == null) { top.push(unit(u)); return; }
+      if (seenG[gi]) return; seenG[gi] = 1;
+      var g = TG[gi], items = g.items.filter(exists).map(function(x){ seenU[x] = 1; return unit(x); });
+      if (items.length) top.push({ g: true, lead: !!(g.lead && items[0].u === g.items[0]), title: g.title, strip: g.strip || '', keep: g.keep || [], items: items });
+    });
+    return { top: top, dirty: false };
+  }
+  function tocTake(i, j){ var top = TOCD.top; return j == null ? top.splice(i, 1)[0] : top[i].items.splice(j, 1)[0]; }
+  /* 빈 묶음은 지우고, 아래 항목이 다 빠진 위 항목(lead 묶음 1개)은 보통 항목으로 */
+  function tocTidy(){ TOCD.top = TOCD.top.reduce(function(a, x){ if (!x.g) a.push(x); else if (x.lead && x.items.length === 1) a.push(x.items[0]); else if (x.items.length) a.push(x); return a; }, []); }
+  function tocLoc(o){ var top = TOCD.top; for (var i = 0; i < top.length; i++) { if (top[i] === o) return { i: i, j: null }; if (top[i].g) { var j = top[i].items.indexOf(o); if (j >= 0) return { i: i, j: j }; } } return null; }
+  /* 놓을 자리: b = 위, a = 아래, in = 그 항목 · 묶음 아래(하위)로. 두 단계까지만(하위 항목 아래로는 못 넣음), 묶음은 맨 위 단계에서만 옮긴다 */
+  function tocPos(src, tgt, frac){
+    if (!src || !tgt || src === tgt) return null;
+    var t = tocLoc(tgt); if (!t) return null;
+    if (src.g) {
+      if (t.j != null) { tgt = TOCD.top[t.i]; if (tgt === src) return null; return { tgt: tgt, pos: t.j < tgt.items.length / 2 ? 'b' : 'a' }; }
+      return { tgt: tgt, pos: frac < 0.5 ? 'b' : 'a' };
+    }
+    if (tgt.g) return { tgt: tgt, pos: frac < 0.3 ? 'b' : 'in' };
+    if (t.j != null) return { tgt: tgt, pos: frac < 0.5 ? 'b' : 'a' };
+    return { tgt: tgt, pos: frac < 0.3 ? 'b' : frac > 0.7 ? 'a' : 'in' };
+  }
+  function tocMove(src, tgt, pos){
+    if (!src || !tgt || src === tgt || (src.g && (pos === 'in' || src.items.indexOf(tgt) >= 0))) return false;
+    var s = tocLoc(src); if (!s) return false; tocTake(s.i, s.j);
+    var t = tocLoc(tgt), top = TOCD.top, add = pos === 'a' ? 1 : 0;
+    if (!t) top.push(src);
+    else if (pos === 'in') {
+      if (tgt.g) tgt.items.splice(tgt.lead ? 1 : 0, 0, src);   // 묶음 안 맨 앞(위 항목 바로 아래)
+      else if (t.j == null) top.splice(t.i, 1, { g: true, lead: true, title: '', strip: '', keep: [], items: [tgt, src] });   // 보통 항목 → 위 항목이 된다
+      else top[t.i].items.splice(t.j + 1, 0, src);
+    }
+    else if (t.j == null) top.splice(t.i + add, 0, src);
+    else top[t.i].items.splice(t.j + add, 0, src);
+    tocTidy(); TOCD.dirty = true; return true;
+  }
+  /* 왼쪽 목차의 항목 열쇠: 'u:항목'(파일 · @book:키) · 'g:묶음 첫 항목' */
+  function tocFind(key){
+    var top = TOCD.top;
+    for (var i = 0; i < top.length; i++) { var x = top[i];
+      if (x.g) { if (key === 'g:' + x.items[0].u) return x; for (var j = x.lead ? 1 : 0; j < x.items.length; j++) if (key === 'u:' + x.items[j].u) return x.items[j]; }
+      else if (key === 'u:' + x.u) return x; }
+    return null;
+  }
+  function tocKeyOf(o){ return o.g ? 'g:' + o.items[0].u : 'u:' + o.u; }
+  function tocSecKey(s, L){
+    if (s.level === 1 && s.file === '' && s.kids && s.kids.length && s.kids[0].file && s.kids[0].level === 2) return 'g:' + s.kids[0].file;
+    if (!s.file || s.file === meta.overview) return '';
+    if (s.level === 1) return (L[s.file] ? 'g:' : 'u:') + s.file;
+    if (s.level === 2 && s.parent && s.parent.file !== s.file && (s.parent.file === '' || L[s.parent.file])) return 'u:' + s.file;
+    return '';
+  }
+  function tocTreeMark(){
+    if (!tocEditable() || SC || $('q').value.trim()) return;
+    var seen = {}, L = {};
+    tocGroupsOf(meta).forEach(function(g){ if (g.lead && g.items[0]) L[g.items[0]] = 1; });
+    $('tree').querySelectorAll('button.node[data-id]').forEach(function(b){
+      if (b.dataset.gopen) return;
+      var s = byId[b.dataset.id], k = s && tocSecKey(s, L); if (!k || seen[k]) return; seen[k] = 1;
+      var li = b.parentNode; li.draggable = true; li.dataset.tk = k; b.title = '더블클릭: 이름 바꾸기 · 끌어서 옮기기(다른 항목 가운데에 놓으면 그 아래로)';
+    });
+  }
+  function tocPayload(d){
+    var inB = bookOf(meta), all = (FILES || []).map(function(f){ return f.path; });
+    var units = [], groups = [], titles = {};
+    d.top.forEach(function(x){
+      if (!x.g) { units.push(x); return; }
+      units = units.concat(x.items);
+      var o = { title: x.lead ? (String(x.items[0].name || '').trim() || x.items[0].dflt) : (String(x.title || '').trim() || '묶음'), items: x.items.map(function(y){ return y.u; }), strip: x.strip, keep: x.keep };
+      if (x.lead) o.lead = true; groups.push(o);
+    });
+    units.forEach(function(x){ var v = String(x.name || '').trim(); titles[x.u] = v && v !== x.dflt ? v : ''; });
+    var files = meta.overview && all.indexOf(meta.overview) >= 0 ? [meta.overview] : [];
+    units.forEach(function(x){ if (/^@book:/.test(x.u)) { var k = x.u.slice(6); all.forEach(function(p){ if (inB[p] === k) files.push(p); }); } else files.push(x.u); });
+    all.forEach(function(p){ if (files.indexOf(p) < 0) files.push(p); });
+    return { action: 'toc', id: id, files: files, titles: titles, groups: groups, by: user() };
+  }
+  /* 저장 뒤 다시 읽고 보던 곳(같은 파일 · 단계, 없으면 같은 이름)을 다시 연다 */
+  function tocReload(file){
+    var c = cur, f = file || (c && c.file), lv = file ? null : c && c.level, lb = c && c.label;
+    return load().then(function(){ var s = (f ? secs.filter(function(x){ return x.file === f && (lv == null || x.level === lv); })[0] : null) || secs.filter(function(x){ return x.label === lb; })[0]; if (s && s !== cur) show(s.id); });
+  }
+  function tocTreeSave(msg){
+    var p = tocPayload(TOCD); TOCD = null;
+    return post('/api/guides', p).then(function(){ toast(msg || '목차를 저장했습니다.'); return tocReload(); }, function(e){ tree(''); WB.alert('목차를 저장하지 못했습니다.\n' + (e && e.message || e)); });
+  }
+  /* [+ 항목 추가]: 빈 글(md) · 빈 표(csv) · 올린 md/csv. 저장 위치 = UX 문서 폴더 기준 경로를 직접 입력하거나 지금 있는 폴더에서 고른다 */
+  function tocAddOpen(){
+    if (!tocEditable()) return;
+    var dl = $('tocd');
+    if (!dl) {
+      dl = document.createElement('dialog'); dl.id = 'tocd'; dl.className = 'tocd-ov'; dl.setAttribute('aria-labelledby', 'tocdT');
+      dl.innerHTML = '<div class="tocd"><div class="tocd-hd"><h2 id="tocdT">항목 추가</h2><p>추가하면 바로 파일이 만들어지고 목차 맨 끝에 들어갑니다. 내용은 그 항목에서 [바로 고치기]로 채우고, 이름 · 자리는 목차에서 더블클릭 · 끌어서 바꿉니다.</p></div>' +
+        '<div class="tocd-addb">' +
+        '<div class="tocd-kind" role="radiogroup" aria-label="항목 종류"><label><input type="radio" name="tocdK" value="md" checked> 빈 글(md)</label><label><input type="radio" name="tocdK" value="csv"> 빈 표(csv)</label><label><input type="radio" name="tocdK" value="file"> 파일 올리기(md · csv)</label></div>' +
+        '<label class="tocd-f"><span>이름</span><input type="text" id="tocdAN" maxlength="80" placeholder="목차에 보일 이름"></label>' +
+        '<div class="tocd-f"><span id="tocdADL">저장 위치</span><div class="tocd-path"><input type="text" id="tocdAD" maxlength="200" spellcheck="false" aria-labelledby="tocdADL" placeholder="예: glossary/ 또는 glossary/new-folder/"><button type="button" class="btn" id="tocdADB">찾아보기…</button></div></div>' +
+        '<p class="tocd-anote">[찾아보기…]로 이 PC의 폴더 선택 창에서 고르거나 경로를 직접 입력합니다(UX 문서 폴더 기준). 없는 폴더를 적으면 새로 만듭니다.</p>' +
+        '<label class="tocd-f" id="tocdACw" hidden><span>열 이름</span><input type="text" id="tocdAC" placeholder="쉼표로 나눠 입력 (예: ID, 이름, 설명)"></label>' +
+        '<label class="tocd-f" id="tocdAFw" hidden><span>파일</span><input type="file" id="tocdAF" accept=".md,.csv"></label>' +
+        '<p class="tocd-amsg" id="tocdAM" role="status"></p></div>' +
+        '<div class="tocd-ft"><button type="button" class="btn" id="tocdNo">닫기</button><button type="button" class="btn pri" id="tocdAGo">추가</button></div></div>';
+      document.body.appendChild(dl);
+      // 파일 고르기 창을 취소하면 <input type=file>의 cancel이 dialog까지 올라와 창이 닫혔다 - dialog 자신의 cancel(Esc)만 받는다
+      dl.addEventListener('cancel', function(e){ if (e.target !== dl) return; e.preventDefault(); tocAddClose(); });
+      dl.addEventListener('change', function(e){
+        var t = e.target;
+        if (t.name === 'tocdK') { var k = t.value; $('tocdACw').hidden = k !== 'csv'; $('tocdAFw').hidden = k !== 'file'; }
+      });
+      dl.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; if (b.id === 'tocdNo') tocAddClose(); else if (b.id === 'tocdAGo') tocAdd(); else if (b.id === 'tocdADB') tocPick(); });
+      dl.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing && e.target.matches('#tocdAN,#tocdAD,#tocdAC')) { e.preventDefault(); tocAdd(); } });
+    }
+    $('tocdAN').value = ''; $('tocdAC').value = ''; $('tocdAF').value = ''; $('tocdAM').textContent = ''; $('tocdAGo').disabled = false;
+    tocDirs();
+    try { dl.showModal(); } catch (x) { dl.setAttribute('open', ''); }
+    $('tocdAN').focus();
+  }
+  function tocAddClose(){ var dl = $('tocd'); if (!dl) return; try { dl.close(); } catch (x) { dl.removeAttribute('open'); } var b = $('tocAddBtn'); if (b) b.focus(); }
+  /* 저장 위치 기본 = 이 문서 폴더(UX 문서 폴더 기준 경로) */
+  function tocDirs(){ $('tocdAD').value = npath(id + '/' + fdirOf(meta)).replace(/\/+$/, '') + '/'; }
+  /* [찾아보기…]: 서버(이 PC)가 폴더 선택 창을 띄우고, 고른 폴더를 UX 문서 폴더 기준 경로로 돌려준다 */
+  function tocPick(){
+    var b = $('tocdADB'), msg = $('tocdAM'); if (b.disabled) return;
+    b.disabled = true; b.textContent = '고르는 중…'; msg.textContent = '폴더 선택 창에서 폴더를 고르세요. 창이 안 보이면 작업 표시줄을 확인해 주세요.';
+    post('/api/guides', { action: 'tocPick', id: id, start: $('tocdAD').value.trim() }).then(function(r){
+      msg.textContent = '';
+      if (r.path) { $('tocdAD').value = r.path + '/'; $('tocdAD').focus(); }
+    }, function(e){ msg.textContent = '폴더를 고르지 못했습니다: ' + (e && e.message || e); }).then(function(){ b.disabled = false; b.textContent = '찾아보기…'; });
+  }
+  function tocAdd(){
+    var k = (document.querySelector('input[name="tocdK"]:checked') || {}).value || 'md', nm = $('tocdAN').value.trim(), msg = $('tocdAM'), go = $('tocdAGo');
+    if (go.disabled) return;
+    if (!nm) { msg.textContent = '이름을 입력해 주세요.'; $('tocdAN').focus(); return; }
+    var pth = $('tocdAD').value.trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+    if (!pth) { msg.textContent = '저장 위치를 입력하거나 골라 주세요.'; $('tocdAD').focus(); return; }
+    var body = { action: 'tocAdd', id: id, kind: k, name: nm, path: pth, by: user() }, f = $('tocdAF').files && $('tocdAF').files[0], pre = Promise.resolve();
+    if (k === 'csv') { body.cols = $('tocdAC').value.split(',').map(function(s){ return s.trim(); }).filter(Boolean); if (!body.cols.length) { msg.textContent = '열 이름을 하나 이상 입력해 주세요.'; $('tocdAC').focus(); return; } }
+    if (k === 'file') {
+      if (!f) { msg.textContent = '올릴 파일을 골라 주세요.'; $('tocdAF').focus(); return; }
+      if (!/\.(md|csv)$/i.test(f.name)) { msg.textContent = 'md · csv 파일만 넣을 수 있습니다.'; return; }
+      body.file = f.name;
+      pre = fetch('/api/upload?name=' + encodeURIComponent(f.name), { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: f }).then(function(r){ return r.json(); }).then(function(x){ if (x.error) throw new Error(x.error); body.tmp = x.tmp; });
+    }
+    go.disabled = true; msg.textContent = '추가하는 중…';
+    pre.then(function(){ return post('/api/guides', body); }).then(function(r){
+      tocAddClose(); toast('「' + r.title + '」를 추가했습니다.');
+      return tocReload(r.file);
+    }, function(e){ msg.textContent = '추가하지 못했습니다: ' + (e && e.message || e); go.disabled = false; });
+  }
+  document.addEventListener('click', function(e){ if (e.target.closest('#tocAddBtn')) tocAddOpen(); });
+  (function(){
+    var T0 = $('tree'), src = null, hit = null;
+    var clr = function(){ T0.querySelectorAll('.dz-b,.dz-a,.dz-in').forEach(function(x){ x.classList.remove('dz-b', 'dz-a', 'dz-in'); }); };
+    T0.addEventListener('dragstart', function(e){
+      var li = e.target.closest && e.target.closest('li[data-tk]'); if (!li || !tocEditable()) return;
+      src = li.dataset.tk; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', ''); e.dataTransfer.setDragImage(li.querySelector(':scope > .node'), 14, 14); } catch (x) {}
+      setTimeout(function(){ li.classList.add('dragging'); }, 0);
+    });
+    T0.addEventListener('dragover', function(e){
+      if (!src) return;
+      var li = e.target.closest('li[data-tk]'); clr(); hit = null;
+      TOCD = tocModel(); var so = tocFind(src), r = null;
+      if (li) { var rc = li.querySelector(':scope > .node').getBoundingClientRect(); r = tocPos(so, tocFind(li.dataset.tk), (e.clientY - rc.top) / rc.height); }
+      else if (e.target === T0) { var last = TOCD.top[TOCD.top.length - 1]; if (last && last !== so) r = { tgt: last, pos: 'a' }; }   // 목차 아래 빈 곳 = 맨 끝
+      TOCD = null;
+      if (!r) return;
+      hit = { key: tocKeyOf(r.tgt), pos: r.pos };
+      e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+      var el = T0.querySelector('li[data-tk="' + CSS.escape(hit.key) + '"]'); if (el) (hit.pos === 'in' ? el.querySelector(':scope > .node') : el).classList.add(hit.pos === 'b' ? 'dz-b' : hit.pos === 'a' ? 'dz-a' : 'dz-in');
+    });
+    T0.addEventListener('drop', function(e){
+      if (!src || !hit) return; e.preventDefault(); clr();
+      TOCD = tocModel(); var ok = tocMove(tocFind(src), tocFind(hit.key), hit.pos); src = hit = null;
+      if (ok) tocTreeSave('목차를 저장했습니다.'); else TOCD = null;
+    });
+    T0.addEventListener('dragend', function(){ src = hit = null; clr(); T0.querySelectorAll('.dragging').forEach(function(x){ x.classList.remove('dragging'); }); });
+    /* 이름 바꾸기: 그 자리의 이름이 입력칸으로 바뀐다(Enter · 칸 밖 = 저장, Esc = 취소). 위 항목(하위가 있는 항목)은 그 항목 이름, 이름 있는 묶음은 묶음 이름 */
+    T0.addEventListener('dblclick', function(e){
+      var li = e.target.closest('li[data-tk]'); if (!li || !tocEditable() || e.target.closest('.tw')) return;
+      var b = li.querySelector(':scope > .node'); if (!b || !b.contains(e.target)) return;
+      e.preventDefault(); var sl = window.getSelection && window.getSelection(); if (sl) sl.removeAllRanges();
+      TOCD = tocModel(); var o = tocFind(li.dataset.tk); if (!o) { TOCD = null; return; }
+      var grpName = o.g && !o.lead, x = o.g && o.lead ? o.items[0] : o;
+      var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'tree-ren' + (b.classList.contains('grp') ? ' grp' : ''); inp.maxLength = 80;
+      inp.value = grpName ? o.title : x.name; inp.placeholder = grpName ? '묶음 이름' : x.dflt; inp.setAttribute('aria-label', '이름 바꾸기 - Enter 저장, Esc 취소');
+      li.draggable = false; b.style.display = 'none'; b.parentNode.insertBefore(inp, b.nextSibling); inp.focus(); inp.select();
+      var done = false, fin = function(save){
+        if (done) return; done = true;
+        var v = inp.value.trim(), old = String(grpName ? o.title : x.name).trim();
+        if (!save || v === old || (grpName && !v)) { TOCD = null; tree(''); return; }
+        if (grpName) o.title = v; else x.name = v;   // 항목 이름을 비우면 기본 이름(md 맨 위 제목 · csv 파일 이름)으로
+        inp.disabled = true; tocTreeSave('목차 이름을 저장했습니다.');
+      };
+      inp.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); fin(true); } else if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); fin(false); } });
+      inp.addEventListener('blur', function(){ fin(true); });
+    });
+  })();
   function body(s){ return s.level ? s.raw.replace(/^[^\n]*\n?/, '') : s.raw; }
   function build(md, keepIdx){
     var sp = split(md), n = 0, grp = null;
@@ -1802,7 +2084,7 @@ html.doc-ro [data-staleok]{display:none}
         mds.forEach(function(md, i){
           if (md == null) return;
           /* 파일형 문서는 화면과 같은 조각으로 만들어 비교한다(폴더 대분류형은 앞에 빈 대분류를 붙여 항목 단계를 맞춤) */
-          var lv = (meta.layout === 'folders') ? 3 : 2;
+          var lv = (meta.layout === 'folders' && !Array.isArray(meta.tocGroups)) || (vers[i].file && tocGroupsOf(meta).some(function(g){ var j = g.items.indexOf(vers[i].file); return j > 0 || (j === 0 && !g.lead); })) ? 3 : 2;
           split(vers[i].file ? (lv === 3 ? '## _\n\n' : '') + chunk(meta, vers[i].file, md, lv) : md).secs.forEach(function(s){
             if (!s.level) return;
             s.file = vers[i].file;
@@ -2183,6 +2465,7 @@ html.doc-ro [data-staleok]{display:none}
       h += '</li>';
     });
     $('tree').innerHTML = h || '<li class="side-empty">맞는 항목이 없습니다.</li>';
+    tocTreeMark();
   }
 
   async function show(sid, first){   // 저장 안 한 것이 없으면 기다리지 않고 바로 그린다(await은 확인을 띄울 때만)
@@ -3205,6 +3488,7 @@ html.doc-ro [data-staleok]{display:none}
     // 같은 제목 묶음(grp-…)은 byId에 없어 예전에는 화살표를 눌러도 오류로 접히지 않았다(2026-11-30 「CID 화면 이름」) — id로 바로 접고 편다
     if (tw) { if ($('q').value.trim()) scQShut[tw.dataset.tw] = tw.classList.contains('open'); else open[tw.dataset.tw] = !tw.classList.contains('open'); tree($('q').value.trim().toLowerCase()); return; }
     var b = e.target.closest('[data-id]'); if (!b) return;
+    if (e.detail > 1 && b.closest('li[data-tk]')) return;   // 더블클릭(이름 바꾸기)의 두 번째 클릭은 접고 펴지 않는다
     /* 같은 제목 묶음의 이름: 그 묶음의 파일을 보고 있을 때 한 번 더 누르면 접고 편다(대분류 이름과 같게) */
     var gid = b.dataset.gopen;
     if (gid && cur && cur.parent && cur.parent.id === gid && !$('q').value.trim()) { var tg = b.querySelector('.tw'); open[gid] = !(tg && tg.classList.contains('open')); tree(''); return; }

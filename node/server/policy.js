@@ -101,13 +101,13 @@ function revJson(p) { if (revJsonCache.has(p)) return revJsonCache.get(p); const
 const snapPath = (rd, rn, file) => (file ? path.join(rd, rn, ...String(file).replace(/\.\.\//g, '_up/').split('/')) : path.join(rd, rn + '.md'));
 /* 그 파일의 수정본들(이름 = 시각 순): [{rev, at, by, note, req, jobId, pc, auto}]. file 없음 = 한 파일 문서 */
 function fileRevs(rd, file) {
-  const out = [], names = fileNames(rd);
+  const out = [], names = fileNames(rd), RW = require('./revwho'), LB = RW.localBy();
   const bases = uniq(names.filter((n) => !/\.check-/.test(n) && !n.startsWith('_') && /\.(json|md)$/i.test(n)).map((n) => n.replace(/\.(json|md)$/i, ''))).sort();
   for (const rn of bases) {
     const j = revJson(path.join(rd, rn + '.json')) || {};
     if (file ? nn(j.file) !== file : (j.file && nn(j.file))) continue;
     if (!core.exists(snapPath(rd, rn, file))) continue;
-    out.push({ rev: rn, at: nn(j.at), by: nn(j.by), note: nn(j.note), req: nn(j.req), jobId: nn(j.jobId), pc: nn(j.pc), auto: !!j.auto });
+    out.push({ rev: rn, at: nn(j.at), by: RW.who(j, LB) || nn(j.by), note: nn(j.note), req: nn(j.req), jobId: nn(j.jobId), pc: nn(j.pc), auto: !!j.auto });
   }
   return out;
 }
