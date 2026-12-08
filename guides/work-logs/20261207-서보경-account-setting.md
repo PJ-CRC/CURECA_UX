@@ -29,7 +29,7 @@ started: 2026-12-07
 | 4. 수정 · 확인 | 2026-12-08 | 통과 (2026-12-08) | UX 확정 (2026-12-08) · 내부 검토 반영 (정다예 확정, 고객 검토 질의 없음) · UI 확정 해당 없음 (요건 1 UI 작업 대상 아님) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 5단계 · 절차 2 순서 1 IA (해당 없음) · 2 반영 대기 16개 반영 완료 · 3 User Type (해당 없음) · 4 정책 (POL-ACC-002 · 006, DS-0052 · 0053 · 0054 종료) 넣음, 순서 5 언어셋 할 차례 (다시 읽을 곳: 5단계 절차 2 / language-set/README.md / 작업 기록 "언어셋")
+이어서 작업할 곳: 5단계 · 절차 2 순서 1 IA (해당 없음) · 2 반영 대기 16개 반영 완료 · 3 User Type (해당 없음) · 4 정책 (POL-ACC-002 · 006, DS-0052 · 0053 · 0054 종료) · 5 언어셋 (setting-account.md · history.md 26줄, 새 ID LID-STN-490 ~ 493) 넣음, 순서 7 화면 변경 이력 할 차례 (다시 읽을 곳: 5단계 절차 2 / screen-history.md)
 
 ## 요청
 
@@ -334,7 +334,7 @@ started: 2026-12-07
 | --- | --- | --- | --- | --- | --- |
 | 신규 | TI-STN-05 화면 2 | LID-IVT-151 | {n} items | O | 있음 |
 | 신규 | TI-STN-05 디스크립션 2 · 케이스 Case 2-1 | LID-STN-015 | No results found. | O | 있음 |
-| 신규 | TI-STN-05 디스크립션 1-2 · 화면 2-1, TI-STN-05-01-P 화면 2, TI-STN-05-03-P 케이스 Case 3-1 · 3-2 | | Service | O | 없음 |
+| 신규 | TI-STN-05 디스크립션 1-2 · 화면 2-1, TI-STN-05-01-P 화면 2, TI-STN-05-03-P 케이스 Case 3-1 · 3-2 | LID-STN-490 | Service | O | 없음 |
 | 신규 | TI-STN-05-01-P 케이스 Case 6 | LID-LOG-015 · LID-LOG-016 · LID-LOG-017 · LID-LOG-018 | Password Rules · 8–64 characters are allowed. · Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. · Case-sensitive. (바뀌기 전 표기가 메뉴 파일에 없음) | O | 있음 |
 | 변경 | TI-STN-05-01-P 디스크립션 3-2 · 케이스 Case 3-1 | LID-STN-089 | Only 4-32 characters with lowercase letters, numbers, and symbols (_ , -) are allowed. → Only 4-32 characters with lowercase letters, numbers, and symbols (_, -) are allowed. (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
 | 변경 | TI-STN-05-01-P 케이스 Case 6 | LID-STN-084 | ID rules → ID Rules (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
@@ -342,9 +342,9 @@ started: 2026-12-07
 | 변경 | TI-STN-05-01-P 케이스 Case 6 | LID-STN-086 | Lowercase letters (a-z), numbers (0-9), and _, - are allowed → Lowercase letters (a-z), numbers (0-9), and _, - are allowed. (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
 | 변경 | TI-STN-05-01-P 케이스 Case 6 | LID-STN-087 | Case-insensitive (Uppercase will be auto-converted) → Case-insensitive (Uppercase will be auto-converted). (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
 | 변경 | TI-STN-05-03-P 화면 1 · 디스크립션 1 · 케이스 Case 1-1 · 3-1 | LID-STN-296 | Passwords are encrypted for security. → Passwords are encrypted for security (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
-| DB 맞춤 (추가) | TI-STN-05-01-P 화면 6 · 디스크립션 6 (Placeholder) | | Please enter a valid email address | O | 없음 (마침표 있는 LID-CPW-009는 오류 문구로 같은 화면에 있어 고치지 않음) |
-| DB 맞춤 (추가) | TI-STN-05-02-P 케이스 Case 1-3 (Popup 타이틀) | | Account Created (Email Delivery Failed) | O | 없음 (Q23 답: 다른 글자) |
-| DB 맞춤 (추가) | TI-STN-05-03-P 케이스 Case 2 1-3 (Popup 타이틀) | | Password Updated (Email Delivery Failed) | O | 없음 (Q23 답: 다른 글자) |
+| DB 맞춤 (추가) | TI-STN-05-01-P 화면 6 · 디스크립션 6 (Placeholder) | LID-STN-491 | Please enter a valid email address | O | 없음 (마침표 있는 LID-CPW-009는 오류 문구로 같은 화면에 있어 고치지 않음) |
+| DB 맞춤 (추가) | TI-STN-05-02-P 케이스 Case 1-3 (Popup 타이틀) | LID-STN-492 | Account Created (Email Delivery Failed) | O | 없음 (Q23 답: 다른 글자) |
+| DB 맞춤 (추가) | TI-STN-05-03-P 케이스 Case 2 1-3 (Popup 타이틀) | LID-STN-493 | Password Updated (Email Delivery Failed) | O | 없음 (Q23 답: 다른 글자) |
 | DB 맞춤 (CID 추가) | TI-STN-05 | LID-STN-006 | 1개 (Items, Q22 답: 화면 글자로 — 이 메뉴 파일의 삭제 줄을 다시 씀) | DB 그대로 | 있음 |
 | DB 맞춤 (CID 추가) | TI-STN-05-01-P | LID-STN-011 | 1개 | DB 그대로 | 있음 |
 | DB 맞춤 (CID 추가) | TI-STN-05-03-P | LID-STN-282 · LID-STN-093 · LID-STN-011 | 3개 | DB 그대로 | 있음 |
