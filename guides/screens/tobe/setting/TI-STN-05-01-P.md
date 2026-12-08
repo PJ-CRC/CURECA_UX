@@ -293,7 +293,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | User Type | 화면 2 · 케이스 전체 | LID-STN-074 |
 | User | 화면 2 · 케이스 Case 7-1 | LID-STN-075 |
 | Admin | 화면 2 · 케이스 Case 7-1 | LID-STN-076 |
-| Service | 화면 2 | |
+| Service | 화면 2 | LID-STN-490 |
 | ID | 화면 3 · 케이스 전체 | LID-LOG-003 |
 | Please enter a valid ID | 화면 3 · 디스크립션 3 | LID-STN-083 |
 | Check ID | 화면 3-2 · 케이스 전체 | LID-STN-088 |
@@ -310,7 +310,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Name | 화면 5 · 케이스 전체 | LID-STN-046 |
 | Please enter full name | 화면 5 · 디스크립션 5 | LID-STN-281 |
 | Email | 화면 6 · 케이스 전체 | LID-CPW-006 |
-| Please enter a valid email address | 화면 6 · 디스크립션 6 | |
+| Please enter a valid email address | 화면 6 · 디스크립션 6 | LID-STN-491 |
 | Please enter a valid email address. | 케이스 Case 5 | LID-CPW-009 |
 | After creating an account, a temporary password will be automatically sent to email. | 화면 6-1 · 케이스 Case 2 1-1 | LID-STN-282 |
 | SMTP setup required to auto-send temporary passwords to this email. | 케이스 Case 2 1-2 | LID-STN-283 |
