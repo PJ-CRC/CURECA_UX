@@ -1,4 +1,4 @@
-LID-SPT-050 |LID-SPT-049 |LID-SPT-048 |LID-SPT-047 |---
+---
 cid: TI-SPT-02-01
 pair_cid: LI-SPT-02-01
 tl_relation: 동일
@@ -256,10 +256,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 | Sample ID | 화면 3-1 | LID-RUN-019 |
 | Product | 화면 3-1 | LID-RUN-023 |
 | Sample Type | 화면 3-1 | LID-STN-023 |
-| RP1 | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
-| RP2 | 화면 3 · 케이스 Case 2 | |
-| RP3 | 화면 3 · 케이스 Case 2 | |
-| PB | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
+| RP1 | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-SPT-047 |
+| RP2 | 화면 3 · 케이스 Case 2 | LID-SPT-048 |
+| RP3 | 화면 3 · 케이스 Case 2 | LID-SPT-049 |
+| PB | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-SPT-050 |
 | Saliva | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-STN-475 |
 | Aspirate | 화면 3 · 케이스 Case 2 | LID-STN-453 |
 | Sputum | 화면 3 · 케이스 Case 2 | LID-STN-477 |
