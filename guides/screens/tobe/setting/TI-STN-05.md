@@ -173,7 +173,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | User ID, User Name, Email | 화면 1-1 | LID-STN-279 |
 | User Type | 화면 1-2 · 화면 2-1 | LID-STN-074 |
 | All | 화면 1-2 · 디스크립션 1-2 · 케이스 Case 1-2 | LID-EVT-003 |
-| Service | 디스크립션 1-2 · 화면 2-1 | |
+| Service | 디스크립션 1-2 · 화면 2-1 | LID-STN-490 |
 | Admin | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | LID-STN-076 |
 | User | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | LID-STN-075 |
 | Search | 화면 1 | LID-STN-016 |

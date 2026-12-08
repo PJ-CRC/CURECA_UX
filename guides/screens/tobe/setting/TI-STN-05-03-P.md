@@ -295,7 +295,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | User Type | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-074 |
 | User | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-075 |
 | Admin | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-076 |
-| Service | 케이스 Case 3-1 · 케이스 Case 3-2 | |
+| Service | 케이스 Case 3-1 · 케이스 Case 3-2 | LID-STN-490 |
 | ID | 화면 1 · 화면 편집 2 · 케이스 Case 1 · 케이스 Case 3 | LID-LOG-003 |
 | Password | 화면 1 · 화면 편집 3 · 케이스 Case 1 · 케이스 Case 3 | LID-LOG-005 |
 | Passwords are encrypted for security | 화면 1 · 디스크립션 1 · 케이스 Case 1-1 · 케이스 Case 3-1 | LID-STN-296 |
@@ -323,5 +323,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Password Updated | 케이스 Case 2 1-2 | LID-STN-299 |
 | The password has been successfully updated. Please copy the generated password and deliver it to the user manually. | 케이스 Case 2 1-2 | LID-STN-300 |
 | Once this window is closed, the temporary password cannot be displayed again. | 케이스 Case 2 1-2 · 케이스 Case 2 1-3 | LID-STN-290 |
-| Password Updated (Email Delivery Failed) | 케이스 Case 2 1-3 | |
+| Password Updated (Email Delivery Failed) | 케이스 Case 2 1-3 | LID-STN-493 |
 | The password has been successfully updated, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 2 1-3 | LID-STN-302 |
