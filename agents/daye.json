@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-08T13:01:53+09:00",
+  "reportAt": "2026-12-08T13:02:54+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
   "version": "0.35.0",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: PENDING R015 · 강도 medium",
-  "statusAt": "2026-12-08T13:01:49+09:00",
+  "status": "idle",
+  "msg": "Claude 사용량이 높아 R015을(를) 처리하지 않았습니다(기다림) — 다른 요청을 기다리는 중",
+  "statusAt": "2026-12-08T13:02:40+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
@@ -549,9 +549,9 @@
       "at": "2026-12-08T12:55:19+09:00",
       "what": "PENDING R015 · 강도 medium",
       "resume": false,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-08T13:02:22+09:00",
+      "ok": true,
+      "sec": 422
     },
     {
       "at": "2026-12-08T11:39:11+09:00",
@@ -794,5 +794,5 @@
       "sec": 322
     }
   ],
-  "watcherAt": "2026-12-08T12:55:15+09:00"
+  "watcherAt": "2026-12-08T13:02:40+09:00"
 }
