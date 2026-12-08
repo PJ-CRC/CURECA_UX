@@ -182,6 +182,8 @@ figma:
     - 영문 대문자 (A-Z) : 최소 1자 이상 필수 포함
     - 영문 소문자 (a-z) : 최소 1자 이상 필수 포함
     - 숫자 (0-9) : 최소 1자 이상 필수 포함
+    - <span style="color:red">특수문자는 넣지 않음</span>
+  - 정책 참고 : POL-ACC-006
 - 1-3. [Copy] 버튼
   - 정의
     - 사용자가 직접 입력했거나 [Generate] 버튼을 통해 자동 생성된 Password 필드의 비밀번호를 클립보드에 복사하는 편의 기능
@@ -304,7 +306,7 @@ figma:
 | Please enter a valid email address. | 케이스 Case 1-5 | |
 | Cancel | 화면 편집 6 · 케이스 Case 1 · 케이스 Case 3-2 | |
 | Save | 화면 편집 7 · 케이스 Case 1 · 케이스 Case 3-2 | |
-| Password Updated Successfully | 케이스 Case 2-1 1-1 | |
+| Password Updated Successfully | 케이스 Case 2 1-1 | |
 | The password has been successfully updated, and the temporary password has been sent to the registered email address. | 케이스 Case 2 1-1 | |
 | OK | 케이스 Case 2 1-1 · 케이스 Case 2 1-2 · 케이스 Case 2 1-3 | |
 | Password Updated | 케이스 Case 2 1-2 | |
