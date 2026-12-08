@@ -2,11 +2,11 @@
   "id": "daye_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-08T11:37:17+09:00",
+  "status": "보류",
+  "at": "2026-12-08T11:37:47+09:00",
   "createdAt": "2026-12-08T10:43:38+09:00",
   "by": "정다예",
-  "doneBy": "정다예",
+  "doneBy": "Claude",
   "pc": "DAYE",
   "reqId": "R015",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,13 +18,27 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서",
-  "note": "",
+  "note": "케이스 3 · 1단계 · 20261202-서보경-pcr-plate — Q1 ~ Q18 답을 받았고, 설명을 요청하신 Q8만 다시 묻습니다 · 서보경의 작업 이어 받음\n\n**[질문 대기]**\nQ8 PCR Plate 목록에 예시로 넣는 Plate ID를 바꿀까요? (T · L 같음)\n  - 안대로 넣음\n      고르면: 목록 10줄의 Plate ID가 PL0006001 ~ PL0006010이 됩니다. 나머지 칸(Sample 수 · Progress · Status · 날짜)은 그대로입니다.\n  - 바꾸지 않음\n      고르면: PL0005001 ~ PL0005009, PL0005020 그대로 둡니다 (96-DWP 목록과 같은 값).\n  - 이번엔 안 함\n      고르면: 이번에 고치지 않고 반영 대기로 둡니다.\n  - 직접 적음\n  화면 표에 넣는 예시 값 이야기입니다. 지금 PCR Plate 목록(TI-SPT-03 · LI-SPT-03)의 예시 10줄은 96-DWP 목록(TI-SPT-02 · LI-SPT-02)과 Plate ID · Sample 수 · Status · 날짜까지 똑같습니다(예: PL0005001 | 87 | 21 | Running). 두 화면을 나란히 보면 같은 Plate처럼 보여, ID만 PCR Plate용으로 바꾸자는 안입니다. 형식(PL + 7자리)은 그대로 두고 번호만 다르게 합니다. PCR Plate ID 형식은 정책 · 기준데이터에 정해진 것이 없어 추천은 두지 않습니다.\n  근거: 반영 대기 TI-SPT-03-R03 (L도 같게, 뒤 단계용 확인 항목 7) · 96-DWP tobe 화면 MD TI-SPT-02 · LI-SPT-02\n\n**[받은 답 정리]**\n- Q1 ~ Q7 · Q9 ~ Q14 · Q17: 안대로 넣음 — 1단계를 마칠 때 반영 대기 목록에 「작업 중」으로 적습니다\n- Q15: 화면의 #2-3 아이콘이 [Select All] 버튼 — 버튼은 있음, 3단계에서 아이콘 버튼으로 그립니다\n- Q18: POL-SMP-012 PCR Plate 분주 규칙을 이번 작업 근거에 넣음 (2단계에서 읽음)\n- Q16: 이대로 진행 — Q8 답을 받으면 1단계를 마치고 바로 2단계로 넘어갑니다\n\n규칙 점검: 1단계 마침 점검 「반영 대기 항목마다 반영 / 이번엔 안 함 / 제외」가 Q8에서 아직 비어 있어 1단계를 마치지 않음\n작업 기준: basis 2026-12-08 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q8 PCR Plate 목록에 예시로 넣는 Plate ID를 바꿀까요?",
+    "options": [
+      {
+        "label": "안대로 넣음"
+      },
+      {
+        "label": "바꾸지 않음"
+      },
+      {
+        "label": "이번엔 안 함"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-08T11:17:44+09:00",
