@@ -220,50 +220,50 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| 96-DWP | 화면 제목 | |
-| Plate ID | 화면 (왼쪽 리스트) | |
-| Status | 화면 (왼쪽 리스트) | |
-| All | 화면 (검색 영역) | |
-| Date | 화면 (검색 영역) | |
-| Start Date | 화면 (검색 영역) | |
-| Reset | 화면 (검색 영역) · 화면 2-2 · 케이스 Case 2 | |
-| Search | 화면 (검색 영역) | |
-| Items | 화면 (왼쪽 리스트) | |
-| Export | 화면 (왼쪽 리스트) | |
-| Sample | 화면 (왼쪽 리스트) | |
-| Total | 화면 (왼쪽 리스트) | |
-| STAT | 화면 (왼쪽 리스트) · 화면 3-1 | |
-| Progress | 화면 (왼쪽 리스트) · 화면 1 | |
-| Running | 화면 (왼쪽 리스트) | |
-| Completed | 화면 (왼쪽 리스트) | |
-| Failed | 화면 (왼쪽 리스트) | |
-| Plate Details | 화면 상세 제목 | |
-| Plate Info | 화면 1 | |
-| ID | 화면 1-1 | |
-| Total Samples | 화면 1-1 | |
-| STAT Samples | 화면 1-1 | |
+| 96-DWP | 화면 제목 | LID-SPT-020 |
+| Plate ID | 화면 (왼쪽 리스트) | LID-SPT-021 |
+| Status | 화면 (왼쪽 리스트) | LID-SPT-002 |
+| All | 화면 (검색 영역) | LID-EVT-003 |
+| Date | 화면 (검색 영역) | LID-TMG-002 |
+| Start Date | 화면 (검색 영역) | LID-SPT-037 |
+| Reset | 화면 (검색 영역) · 화면 2-2 · 케이스 Case 2 | LID-EVT-022 |
+| Search | 화면 (검색 영역) | LID-STN-016 |
+| Items | 화면 (왼쪽 리스트) | LID-STN-006 |
+| Export | 화면 (왼쪽 리스트) | LID-EVT-023 |
+| Sample | 화면 (왼쪽 리스트) | LID-SPT-022 |
+| Total | 화면 (왼쪽 리스트) | LID-SPT-023 |
+| STAT | 화면 (왼쪽 리스트) · 화면 3-1 | LID-RUN-024 |
+| Progress | 화면 (왼쪽 리스트) · 화면 1 | LID-SPT-003 |
+| Running | 화면 (왼쪽 리스트) | LID-TMG-038 |
+| Completed | 화면 (왼쪽 리스트) | LID-TMG-039 |
+| Failed | 화면 (왼쪽 리스트) | LID-DAS-018 |
+| Plate Details | 화면 상세 제목 | LID-SPT-027 |
+| Plate Info | 화면 1 | LID-SPT-028 |
+| ID | 화면 1-1 | LID-LOG-003 |
+| Total Samples | 화면 1-1 | LID-RUN-017 |
+| STAT Samples | 화면 1-1 | LID-RUN-018 |
 | Reagent | 화면 1-1 | |
-| STARMag M96 Kit | 화면 1-1 · 케이스 Case 1 | |
-| STARMag Universal Cartridge Kit | 케이스 Case 1 | |
-| Barcode | 화면 1-1 | |
-| Module | 케이스 Case 1 | |
-| Sample Pre-treatment | 케이스 Case 1 | |
-| High-throughput Extraction | 케이스 Case 1 | |
-| PCR Setup | 케이스 Case 1 | |
-| Start Date/Time | 화면 (왼쪽 리스트) · 케이스 Case 1 | |
-| End Date/Time | 화면 (왼쪽 리스트) · 케이스 Case 1 | |
-| Well No. | 화면 3-1 | |
-| Sample ID | 화면 3-1 | |
-| Product | 화면 3-1 | |
-| Sample Type | 화면 3-1 | |
+| STARMag M96 Kit | 화면 1-1 · 케이스 Case 1 | LID-IVT-101 |
+| STARMag Universal Cartridge Kit | 케이스 Case 1 | LID-IVT-102 |
+| Barcode | 화면 1-1 | LID-SPT-018 |
+| Module | 케이스 Case 1 | LID-EVT-012 |
+| Sample Pre-treatment | 케이스 Case 1 | LID-EVT-050 |
+| High-throughput Extraction | 케이스 Case 1 | LID-EVT-051 |
+| PCR Setup | 케이스 Case 1 | LID-SPT-026 |
+| Start Date/Time | 화면 (왼쪽 리스트) · 케이스 Case 1 | LID-TMG-004 |
+| End Date/Time | 화면 (왼쪽 리스트) · 케이스 Case 1 | LID-TMG-005 |
+| Well No. | 화면 3-1 | LID-SPT-016 |
+| Sample ID | 화면 3-1 | LID-RUN-019 |
+| Product | 화면 3-1 | LID-RUN-023 |
+| Sample Type | 화면 3-1 | LID-STN-023 |
 | RP1 | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
 | RP2 | 화면 3 · 케이스 Case 2 | |
 | RP3 | 화면 3 · 케이스 Case 2 | |
 | PB | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
-| Saliva | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
-| Aspirate | 화면 3 · 케이스 Case 2 | |
-| Sputum | 화면 3 · 케이스 Case 2 | |
+| Saliva | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-STN-475 |
+| Aspirate | 화면 3 · 케이스 Case 2 | LID-STN-453 |
+| Sputum | 화면 3 · 케이스 Case 2 | LID-STN-477 |
 | Please select a sample from the Plate. | 디스크립션 3 · 케이스 Case 2 | LID-SPT-030 |
-| Unselected | 케이스 Case 2 | |
-| Selected | 케이스 Case 2 | |
-| Disabled | 케이스 Case 2 | |
+| Unselected | 케이스 Case 2 | LID-MAS-182 |
+| Selected | 케이스 Case 2 | LID-MAS-183 |
+| Disabled | 케이스 Case 2 | LID-INS-004 |
