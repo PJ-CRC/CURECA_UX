@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261207-180901",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-07T18:09:01+09:00",
+  "from": "2026-12-07T18:00:55+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Profile_tobe 작업 진행할때 이런일 왜 발생한거야?",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 26
+  },
+  "calls": 26,
+  "input": 58,
+  "cacheWrite": 64843,
+  "cacheRead": 3759364,
+  "output": 18282,
+  "total": 3842547,
+  "usd": 1.6365
+}

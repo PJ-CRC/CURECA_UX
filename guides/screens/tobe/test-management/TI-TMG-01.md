@@ -23,8 +23,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 ---
 # TI-TMG-01 Test Order
 
-- T/L 차이: T-IOS에만 1-6 LIS Transmission 필터, 리스트 `Send Results (LIS)` 열, 2-2 노출 개수 Dropdown, 4 [Resend Results] 버튼이 있음. 4 [Export]는 웹 브라우저 다운로드(L은 Import / Export Popup)
-- 호출하는 화면: [TI-TMG-01-P] Resend Results to LIS (4 [Resend Results] → Popup), Alert_031 (4 [Import] 파일 형식 오류)
+- T/L 차이: T-IOS에만 1-6 LIS Transmission 필터, 리스트 `Send Results (LIS)` 열, 2-2 노출 개수 Dropdown, 4 [Resend] 버튼이 있음. 4 [Export]는 웹 브라우저 다운로드(L은 Import / Export Popup)
+- 호출하는 화면: [TI-TMG-01-P] Resend Results to LIS (4 [Resend] → Popup), Alert_031 (4 [Import] 파일 형식 오류)
 - 호출되는 곳: LNB > Test Management > Test Order
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -189,7 +189,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
   - 대상 범위 : 목록에 노출된 전체 리스트
   - 저장 항목 : Detail이 있을 경우 Detail에서 제공되는 모든 내용
   - 형식 : <span style="color:red">.csv</span>
-- [Resend Results] 버튼
+- <span style="color:red">[Resend]</span> 버튼
   - 클릭 시, 재전송 대상 선택 Popup 노출 : TI-TMG-01-P
   - Popup 리스트 대상 : 현재 조회 조건 AND Status Completed AND LIS Transmission Failed
   - Default : 활성화
@@ -250,39 +250,39 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Sample ID | 화면 1-1 · 화면 2 | |
-| Product | 화면 1-2 · 화면 2 | |
-| Sample Type | 화면 1-3 · 화면 2 | |
-| All | 화면 1-2 · 1-3 · 1-5 · 1-6 | |
-| Date | 화면 1-4 | |
-| Order Date | 화면 1-4 · 화면 2 · 디스크립션 1-4 | |
-| Canceled Date | 화면 2 · 디스크립션 1-4 | |
-| Start Date | 디스크립션 1-4 | |
-| End Date | 디스크립션 1-4 | |
-| Status | 화면 1-5 · 화면 2 | |
-| Ordered | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 | |
-| Ready | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 | |
-| Running | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 | |
-| Completed | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-3 | |
-| Failed | 화면 2 · 디스크립션 1-5 · 1-6 | |
-| Not Tested | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-1 | |
-| LIS Transmission | 화면 1-6 | |
-| Success | 화면 2 · 디스크립션 1-6 | |
-| Canceled Only | 화면 1-7 | |
-| STAT Only | 화면 1-8 | |
-| Reset | 화면 1 | |
-| Search | 화면 1 | |
-| Items | 화면 2 | |
-| {n} Items | 화면 2-2 (n = 10 · 30 · 50 · 100) | |
-| Total Samples | 화면 3 | |
-| STAT | 화면 3 · 화면 2 | |
-| Total Products | 화면 3 | |
-| Refresh | 화면 4 | |
-| Import | 화면 4 | |
-| Export | 화면 4 | |
-| Resend Results | 화면 4 | |
-| Start Date/Time | 화면 2 | |
-| End Date/Time | 화면 2 | |
-| Canceled | 화면 2 | |
-| Send Results (LIS) | 화면 2 | |
-| No results found. | 디스크립션 2 | |
+| Sample ID | 화면 1-1 · 화면 2 | LID-RUN-019 |
+| Product | 화면 1-2 · 화면 2 | LID-RUN-023 |
+| Sample Type | 화면 1-3 · 화면 2 | LID-STN-023 |
+| All | 화면 1-2 · 1-3 · 1-5 · 1-6 | LID-EVT-003 |
+| Date | 화면 1-4 | LID-TMG-002 |
+| Order Date | 화면 1-4 · 화면 2 · 디스크립션 1-4 | LID-RUN-020 |
+| Canceled Date | 화면 2 · 디스크립션 1-4 | LID-TMG-003 |
+| Start Date | 디스크립션 1-4 | LID-SPT-037 |
+| End Date | 디스크립션 1-4 | LID-SPT-038 |
+| Status | 화면 1-5 · 화면 2 | LID-TMG-007 |
+| Ordered | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 | LID-TMG-036 |
+| Ready | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 | LID-TMG-037 |
+| Running | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-2 | LID-TMG-038 |
+| Completed | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-3 | LID-TMG-039 |
+| Failed | 화면 2 · 디스크립션 1-5 · 1-6 | LID-DAS-018 |
+| Not Tested | 화면 2 · 디스크립션 1-5 · 케이스 Case 1-1 | LID-DAS-019 |
+| LIS Transmission | 화면 1-6 | LID-TMG-043 |
+| Success | 화면 2 · 디스크립션 1-6 | LID-TMG-042 |
+| Canceled Only | 화면 1-7 | LID-TMG-011 |
+| STAT Only | 화면 1-8 | LID-RUN-022 |
+| Reset | 화면 1 | LID-EVT-022 |
+| Search | 화면 1 | LID-STN-016 |
+| Items | 화면 2 | LID-STN-006 |
+| {n} Items | 화면 2-2 (n = 10 · 30 · 50 · 100) | LID-STN-006 |
+| Total Samples | 화면 3 | LID-RUN-017 |
+| STAT | 화면 3 · 화면 2 | LID-RUN-024 |
+| Total Products | 화면 3 | LID-TMG-010 |
+| Refresh | 화면 4 | LID-RUN-033 |
+| Import | 화면 4 | LID-TMG-035 |
+| Export | 화면 4 | LID-EVT-023 |
+| Resend | 화면 4 | LID-TMG-040 |
+| Start Date/Time | 화면 2 | LID-TMG-004 |
+| End Date/Time | 화면 2 | LID-TMG-005 |
+| Canceled | 화면 2 | LID-TMG-006 |
+| Send Results (LIS) | 화면 2 | LID-TMG-041 |
+| No results found. | 디스크립션 2 | LID-STN-015 |

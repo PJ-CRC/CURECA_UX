@@ -25,7 +25,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 
 - T/L 차이: T-IOS 단독 Popup (IA에 L 짝 없음)
 - 호출하는 화면: Confirm_031 (5 [Resend All]), Alert_047 (5 · 6), [TI-TMG-01] Test Order (6 Alert_047 [OK] 뒤 리스트 갱신)
-- 호출되는 곳: [TI-TMG-01] Test Order 4 [Resend Results]
+- 호출되는 곳: [TI-TMG-01] Test Order 4 [Resend]
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
@@ -35,7 +35,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 - 정의
   - LIS 결과 전송에 실패한 항목을 선택하여 재전송하는 Popup
 - 노출 조건
-  - TI-TMG-01 <span style="color:red">[Resend Results]</span> 버튼 클릭 시
+  - TI-TMG-01 <span style="color:red">[Resend]</span> 버튼 클릭 시
 - 리스트 대상
   - TI-TMG-01 리스트의 현재 조회 조건 AND Status가 Completed AND LIS Transmission이 Failed인 항목 전체
   - 조회 조건이 없을 경우(Default), Status가 Completed이고 LIS Transmission이 Failed인 항목 전체
@@ -131,17 +131,17 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Resend Results to LIS | 화면 1 | |
-| The test results below failed to send to the LIS. Select the results to resend. | 화면 1 | |
-| No failed results to resend. | 디스크립션 1 | |
-| Items | 화면 2 | |
-| {n} Items | 화면 2-1 (n = 10 · 30 · 50 · 100) | |
-| Sample ID | 화면 2 | |
-| Product | 화면 2 | |
-| Sample Type | 화면 2 | |
-| Order Date | 화면 2 | |
-| Start Date/Time | 화면 2 | |
-| End Date/Time | 화면 2 | |
-| Cancel | 화면 4 | |
-| Resend All | 화면 5 | |
-| Resend Selected | 화면 6 | |
+| Resend Results to LIS | 화면 1 | LID-TMG-045 |
+| The test results below failed to send to the LIS. Select the results to resend. | 화면 1 | LID-TMG-046 |
+| No failed results to resend. | 디스크립션 1 | LID-TMG-047 |
+| Items | 화면 2 | LID-STN-006 |
+| {n} Items | 화면 2-1 (n = 10 · 30 · 50 · 100) | LID-STN-006 |
+| Sample ID | 화면 2 | LID-RUN-019 |
+| Product | 화면 2 | LID-RUN-023 |
+| Sample Type | 화면 2 | LID-STN-023 |
+| Order Date | 화면 2 | LID-RUN-020 |
+| Start Date/Time | 화면 2 | LID-TMG-004 |
+| End Date/Time | 화면 2 | LID-TMG-005 |
+| Cancel | 화면 4 | LID-STN-021 |
+| Resend All | 화면 5 | LID-TMG-048 |
+| Resend Selected | 화면 6 | LID-TMG-049 |

@@ -2,8 +2,8 @@
   "id": "brex-01_R007",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-02T11:09:08+09:00",
+  "status": "완료",
+  "at": "2026-12-08T09:05:55+09:00",
   "createdAt": "2026-12-02T11:09:02+09:00",
   "by": "서보경",
   "doneBy": "서보경",
@@ -18,14 +18,22 @@
   "type": "요청",
   "layout": "",
   "text": "Program info 메뉴 옮겨줘\n이전 작업방: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-499739&t=OAli4FcnreqZfh0m-1",
-  "note": "멈춤 — 서보경가 11:09에 멈췄습니다. 다시 하려면 「다시 진행」을 누르세요.",
+  "note": "종료 처리 — 더 하지 않고 닫았습니다 (서보경 · 완료된 작업).\n\n멈춤 — 서보경가 11:09에 멈췄습니다. 다시 하려면 「다시 진행」을 누르세요.",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
   "ask": null,
-  "replies": [],
+  "replies": [
+    {
+      "at": "2026-12-08T09:05:55+09:00",
+      "by": "서보경",
+      "q": "",
+      "text": "종료 처리 - 완료된 작업",
+      "close": true
+    }
+  ],
   "raws": [
     {
       "at": "2026-12-02T11:09:47+09:00",
@@ -35,6 +43,7 @@
   ],
   "work": "",
   "handoff": null,
+  "prevNote": null,
   "uid": "JKSB-R007",
   "case": "",
   "takeover": null

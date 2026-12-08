@@ -3297,3 +3297,25 @@
 | 2026-12-03 |  | LID-DAS-037 | Dashboard (All) | TI-ADS | 변경 (ID 변경) | (Unit: ea) (LID-EVT-013) | (Instrument Unit : ea) | 작업 기록 20261202-서보경-dashboard-all · 5단계 언어셋 반영 (Workbench R012) (CID는 이미 있음) | Claude (서보경 작업) |
 | 2026-12-03 |  | ref: LID-IVT-142 | Material Setup | LI-TSS-RGE-02 | 재사용 추가 |  | {n} rxns | J1119 · 화면 정의서 LI-TSS-RGE-02 (3-3) PK/IC remaining 툴팁 (Figma 365:267116 「100 rxns」), 이 메뉴 파일에 ref 줄 | Claude (최고관리자 요청) |
 | 2026-12-04 |  | ref: LID-MAS-180 | Material Setup | LI-TSS-PSI-LCR-01-03-01 | 재사용 추가 |  | Remove | J1162 · J1106 Q1 「Remove (Figma 그대로)」: STEP 1. Guide Popup 아래 버튼이 Figma에서 Remove (365:296015 · 365:296788). 이 화면의 LID-RUN-011(OK)은 CID에서 뺌, 이 메뉴 파일에 ref 줄 | Claude (최고관리자 요청) |
+| 2026-12-07 |  | LID-STN-006 | Test Management | TI-TMG-01 / TI-TMG-01-P | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-RUN-019 | Test Management | TI-TMG-01-P | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-RUN-023 | Test Management | TI-TMG-01-P | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-STN-023 | Test Management | TI-TMG-01-P | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-RUN-020 | Test Management | TI-TMG-01-P | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-TMG-004 | Test Management | TI-TMG-01-P | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-TMG-005 | Test Management | TI-TMG-01-P | 재사용 추가 |  |  | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | ref: LID-STN-015 | Test Management | TI-TMG-01 / LI-TMG-01 | 재사용 추가 |  | No results found. | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | ref: LID-SPT-037 | Test Management | TI-TMG-01 / LI-TMG-01 | 재사용 추가 |  | Start Date | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | ref: LID-SPT-038 | Test Management | TI-TMG-01 / LI-TMG-01 | 재사용 추가 |  | End Date | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | ref: LID-STN-021 | Test Management | TI-TMG-01-P | 재사용 추가 |  | Cancel | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-TMG-043 | Test Management | TI-TMG-01 | 추가 |  | LIS Transmission | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-TMG-044 | Test Management | LI-TMG-01 | 추가 |  | Run Flow | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-TMG-045 | Test Management | TI-TMG-01-P | 추가 |  | Resend Results to LIS | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-TMG-046 | Test Management | TI-TMG-01-P | 추가 |  | The test results below failed to send to the LIS. Select the results to resend. | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-TMG-047 | Test Management | TI-TMG-01-P | 추가 |  | No failed results to resend. | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-TMG-048 | Test Management | TI-TMG-01-P | 추가 |  | Resend All | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-TMG-049 | Test Management | TI-TMG-01-P | 추가 |  | Resend Selected | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | ref: LID-EVT-044 | Test Management | TI-TMG-01 | 삭제 | {N} of {M} Items |  | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 (DB 맞춤 (제거), 화면은 Items) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-TMG-013 | Test Management | LI-TMG-01 | 변경 (표기 규칙) | Choose where you want to load your file from | Choose where you want to load your file from. | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | LID-TMG-019 | Test Management | LI-TMG-01 | 변경 (표기 규칙) | Choose where you want to save your file | Choose where you want to save your file. | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-07 |  | ref: LID-TMG-019 | Sample Tracking | LI-SPT-01 / LI-SPT-02 / LI-SPT-03 | 변경 (표기 규칙) | Choose where you want to save your file | Choose where you want to save your file. | 작업 기록 20261201-서보경-test-order · 5단계 언어셋 반영 (ref 줄 English 같이 고침, 화면은 반영 대기) | Claude (서보경 작업, 정다예 이어 받음) |

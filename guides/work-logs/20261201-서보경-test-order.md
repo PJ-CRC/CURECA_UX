@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Test Management · Test Order
 cids: [TI-TMG-01, LI-TMG-01, TI-TMG-01-P]
@@ -26,10 +26,10 @@ started: 2026-12-01
 | 1. 시작 · 요건 정의 | 2026-12-01 | 요청자 확인 (2026-12-01) | 겹치는 다른 작업: 있음 (20261201-서보경-test-status - 같은 Test Management(TMG) 체계의 Test Status 작업, CID는 겹치지 않음) |
 | 2. 근거 · 분석 | 2026-12-01 | 물을 것 없음 | |
 | 3. 화면 설계 | 2026-12-01 | 기계 검사 통과 (2026-12-01) | 화면 MD 3개 · Figma 섹션 3개 (TI-TMG-01 · TI-TMG-01-P · LI-TMG-01), 사용자 확인 목록 질문 대기 5 · 변경 확인 13 |
-| 4. 수정 · 확인 | | | UX 확정 (2026-12-07) |
-| 5. 완료 | | | |
+| 4. 수정 · 확인 | 2026-12-07 | 통과 (2026-12-07) | UX 확정 (2026-12-07) · UI 확정 해당 없음 (요건 1 UI 작업 대상 아님, 2026-12-07 정다예 - C20 · C21을 고친 뒤 다시 물어 그대로) |
+| 5. 완료 | 2026-12-07 | 통과 (2026-12-07) | 반영 |
 
-이어서 작업할 곳: 4단계 · UX 확정 기입함, 언어셋 정리할 차례 (다시 읽을 곳: 4단계 절차 4 / 작업 기록 "요건 목록" 대상 화면 · "언어셋"). 이번에 한 것 (2026-12-07, 정다예 채팅): 요청자 확인 11 확정 · 12 UI 작업 대상 아님 기입(기계 검사 뒤 고친 화면 없어 순서 2 묻지 않음, 케이스 3이라 Ver 묻지 않음), 순서 5 `재설계 후 변경 내역` 메모를 TI-TMG-01(C1 · C5 · C6 · C7 · C8 · C10 · C12 · C17 · C18) · LI-TMG-01(C1 · C5 · C7 · C10 · C17 · C18) 업데이트 메모 묶음 끝에 만듦(회색 #E5E5E5, TI-TMG-01-P는 넣을 줄 없어 만들지 않음), 순서 6 UX 확정 · basis(작업 기록 · 화면 MD 3개) 기입, 순서 7 케이스 3이라 기획 진행 표시 바꾸지 않음. 미리 찾은 것(2026-12-02): 언어셋 DB에 없는 글자 8개는 절차 4에서 새로 넣을 줄.
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-07). 절차 1 최종 확인(논의 대상 없음, 반영 대기 16개, 새 CID · IA 바뀜 없음, User Type · Client Mode 표와 같음, 언어셋 신규 3 · 변경 2 · DB 맞춤 13, 반영) → 절차 2: IA 해당 없음 · 반영 대기 16개 반영 완료로 closed.md · User Type 해당 없음 · 정책 해당 없음(논의 대상 없음) · 언어셋 원본 반영(test-management · sample-tracking · history, 새 ID LID-TMG-043 ~ 049 화면 MD에 채움) · 화면 변경 이력 2줄 · Alert / Confirm 해당 없음(고친 카탈로그 줄 없음) · 모아 둔 질문 없음 → 절차 3 마침 점검 통과.
 
 ## 요청
 
@@ -258,10 +258,45 @@ started: 2026-12-01
 | C17 | #1-3 Sample Type 드롭다운 All, Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen | All 다음 알파벳 오름차순 (Aspirate ~ Urine) | | TI-TMG-01 · LI-TMG-01 #1-3 | Q4의 답 | O | O | 맞음 (2026-12-02) |
 | C18 | #2 조회 결과가 없을 때 안내 없음 | 'No results found.' 노출 (디스크립션) | 없음 → No results found. | TI-TMG-01 · LI-TMG-01 #2 | Q2의 답 | O | O | 맞음 (2026-12-02) |
 | C19 | #2-1 Canceled · STAT 값 표기 설명 없음 | Canceled 아이콘 / '-', STAT 점 / 빈 칸으로 적음 (그린 대로) | | TI-TMG-01 · LI-TMG-01 #2-1 | Q3의 답 | O | - | 맞음 (2026-12-02) |
+| C20 | #4 [Resend Results] 버튼 | 버튼 글자를 언어셋 DB 글자 Resend로 고침 (UX 확정 뒤) | Resend Results → Resend | TI-TMG-01 #4, TI-TMG-01-P #0 (호출되는 곳) | 요청자 확인 13의 답 | X (TI만, L에는 버튼 없음) | O | 맞음 (2026-12-07) |
+| C21 | Import / Export Popup 서브 문구 마침표 없음 | 공통 글자 규칙대로 Popup 서브 문구 끝에 마침표를 붙임 (UX 확정 뒤) | Choose where you want to load your file from → Choose where you want to load your file from. · Choose where you want to save your file → Choose where you want to save your file. | LI-TMG-01 케이스 Case 3-1 · 3-2 | 요청자 확인 14의 답 | X (LI만, T는 웹 브라우저 다운로드 · OS 파일함) | O | 맞음 (2026-12-07) |
 
 ## 검토 질의
 
 ## 언어셋
+
+(4단계 절차 4, 2026-12-07. 기준: `language-set/db/test-management.md`의 CID 칸에 이 화면이 있는 `사용` 줄. 공통 영역(LNB) 글자 LID-TMG-001 · 022는 보지 않음)
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-TMG-01 화면 2-2 (n = 10 · 30 · 50 · 100) | LID-STN-006 | {n} Items | O | 있음 (`{n} Items` = `Items` 같은 글자) |
+| 신규 | TI-TMG-01 · LI-TMG-01 디스크립션 2 | LID-STN-015 | No results found. | O | 있음 |
+| DB 맞춤 (CID 추가) | TI-TMG-01 · LI-TMG-01 디스크립션 1-4 | LID-SPT-037 · LID-SPT-038 | 2개 (Start Date · End Date) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-TMG-01 화면 2 | LID-STN-006 | 1개 (Items) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-TMG-01-P | LID-RUN-019 · LID-RUN-023 · LID-STN-023 · LID-RUN-020 · LID-TMG-004 · LID-TMG-005 · LID-STN-006 · LID-STN-021 | 8개 (Items · {n} Items는 같은 글자) | DB 그대로 | 있음 |
+| DB 맞춤 (추가) | TI-TMG-01 화면 1-6 | | LIS Transmission | O | 없음 |
+| DB 맞춤 (추가) | LI-TMG-01 케이스 Case 2-1 | | Run Flow | O | 없음 |
+| DB 맞춤 (추가) | TI-TMG-01-P 화면 1 | | Resend Results to LIS | O | 없음 |
+| DB 맞춤 (추가) | TI-TMG-01-P 화면 1 | | The test results below failed to send to the LIS. Select the results to resend. | O | 없음 |
+| DB 맞춤 (추가) | TI-TMG-01-P 디스크립션 1 | | No failed results to resend. | O | 없음 |
+| DB 맞춤 (추가) | TI-TMG-01-P 화면 5 | | Resend All | O | 없음 |
+| DB 맞춤 (추가) | TI-TMG-01-P 화면 6 | | Resend Selected | O | 없음 |
+| DB 맞춤 (제거) | TI-TMG-01 (DB 비고: 목록 총 개수) | LID-EVT-044 | {N} of {M} Items | - (제거) | 있음 |
+| 신규 | TI-TMG-01 화면 4 | LID-TMG-040 | Resend (C20, 요청자 확인 13의 답. 기존 글자 Resend Results는 메뉴 파일에 없음) | O | 있음 |
+| 변경 | LI-TMG-01 케이스 Case 3-1 | LID-TMG-013 | Choose where you want to load your file from → Choose where you want to load your file from. (표기 규칙) | O | 없음 - 마침표만 다른 LID-TMG-013 줄을 고침 (C21, 요청자 확인 14의 답) |
+| 변경 | LI-TMG-01 케이스 Case 3-2 | LID-TMG-019 | Choose where you want to save your file → Choose where you want to save your file. (표기 규칙) | O | 없음 - 마침표만 다른 LID-TMG-019 줄을 고침 (C21, 요청자 확인 14의 답) |
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LIS Transmission | txt | LIS-Übertragung | Transmissão LIS | Transmisión LIS | Trasmissione LIS | Transmission LIS | AI 번역 | IT · FR (16자) |
+| Run Flow | txt | Run-Ablauf | Fluxo do Run | Flujo del Run | Flusso del Run | Déroulement du Run | AI 번역 | FR (18자) |
+| Resend Results to LIS | title | Ergebnisse erneut an LIS senden | Reenviar Resultados ao LIS | Reenviar Resultados al LIS | Reinvia Risultati al LIS | Renvoyer les résultats au LIS | AI 번역 | DE (31자) |
+| The test results below failed to send to the LIS. Select the results to resend. | txt | Die folgenden Testergebnisse konnten nicht an das LIS gesendet werden. Wählen Sie die erneut zu sendenden Ergebnisse aus. | Os resultados de teste abaixo não foram enviados ao LIS. Selecione os resultados a reenviar. | Los resultados de prueba siguientes no se enviaron al LIS. Seleccione los resultados que desea reenviar. | I risultati dei test seguenti non sono stati inviati al LIS. Selezionare i risultati da reinviare. | Les résultats de test ci-dessous n'ont pas pu être envoyés au LIS. Sélectionnez les résultats à renvoyer. | AI 번역 | DE (121자) |
+| No failed results to resend. | txt | Keine fehlgeschlagenen Ergebnisse zum erneuten Senden. | Não há resultados com falha para reenviar. | No hay resultados fallidos para reenviar. | Nessun risultato non riuscito da reinviare. | Aucun résultat en échec à renvoyer. | AI 번역 | DE (54자) |
+| Resend All | btn | Alle erneut senden | Reenviar Todos | Reenviar Todos | Reinvia Tutti | Tout renvoyer | AI 번역 | DE (18자) |
+| Resend Selected | btn | Auswahl erneut senden | Reenviar Selecionados | Reenviar Seleccionados | Reinvia Selezionati | Renvoyer la sélection | AI 번역 | ES (22자) |
 
 ## 요청자 확인
 
@@ -279,6 +314,8 @@ started: 2026-12-01
 | 10 | 2026-12-01 | 3단계 · 예외 | 노출 개수 Dropdown 글자를 화면 표기 글자로 `{n} Items`로 적을지 (Common UX 예시는 `10 items`, 기존 Popup은 `10 Items`. 컴포넌트 글 · 값이 한 줄로 이어진 글이라 틀이 정하지 않음) | TI-TMG-01 #2-2, TI-TMG-01-P #2-1 | 기존 Popup대로 `{n} Items`로 적음 | {n} Items 그대로 (2026-12-02, 정다예) |
 | 11 | 2026-12-02 | 4단계 · 절차 3 (언제) | 사용자 확인 목록과 질의가 모두 풀림 - 최종으로 UX 확정을 할지: 확정 / 아직 (고객 UX 검토 기다림) | TI-TMG-01 · LI-TMG-01 · TI-TMG-01-P | | 확정 (2026-12-07, 정다예) |
 | 12 | 2026-12-02 | 4단계 · 절차 3 순서 3 | 요건 1 UI 작업 줄: 대상 (TI-TMG-01 #2-2 노출 개수 Dropdown 추가 · 화면 표기 글자 `{n} Items` 신규, TI · LI-TMG-01 #2 `No results found.` 신규) / 대상 아님. 디자인 화면은 읽지 않아 그 글자를 쓰는 디자인 화면은 보지 못함 (11이 아직이면 답하지 않아도 됨) | 요건 1 | | 대상 아님 (2026-12-07, 정다예) |
+| 13 | 2026-12-07 | 4단계 · 절차 4 (비슷한 글자) | TI-TMG-01 #4 버튼 화면 글자 `Resend Results`(asis와 같음)와 언어셋 DB `Resend`(LID-TMG-040, CID TI-TMG-01): 화면 글자로 / DB 글자로 / 다른 글자 / 직접 적음 | TI-TMG-01 #4, LID-TMG-040 | | DB 글자로 - Resend (2026-12-07, 정다예) → C20 |
+| 14 | 2026-12-07 | 4단계 · 절차 4 (규칙과 다른 화면 글자) | Import / Export Popup 서브 문구 `Choose where you want to load your file from` · `Choose where you want to save your file`: 공통 글자 규칙(Popup 서브 문구는 마침표 찍음)과 다름. Common UX 5-m(2/4)은 이 글자를 마침표 없이 "예시대로 고정 노출"로 적음: 규칙대로 고침(마침표 붙임) / 화면 그대로 | LI-TMG-01 케이스 Case 3-1 · 3-2, LID-TMG-013 · LID-TMG-019 | | 규칙대로 고침 - 마침표 붙임 (2026-12-07, 정다예) → C21 |
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
@@ -286,5 +323,5 @@ started: 2026-12-01
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: LI-SPT-01-R08 · LI-SPT-02-R06 · LI-SPT-03-R07 (점검 발견, Export Popup 서브 문구 마침표 - 언어셋 LID-TMG-019 표기 규칙 변경의 다른 사용 화면)
+- 고친 카탈로그 줄: 없음
