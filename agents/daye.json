@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-08T18:36:30+09:00",
+  "reportAt": "2026-12-08T18:37:30+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "요청을 기다리는 중",
-  "statusAt": "2026-12-08T18:36:28+09:00",
+  "statusAt": "2026-12-08T18:37:28+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
@@ -801,5 +801,5 @@
       "sec": 63
     }
   ],
-  "watcherAt": "2026-12-08T18:36:20+09:00"
+  "watcherAt": "2026-12-08T18:37:20+09:00"
 }
