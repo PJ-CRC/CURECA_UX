@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-08T15:38:27+09:00",
+  "reportAt": "2026-12-08T15:39:27+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
   "os": "windows",
   "version": "0.36.0",
   "alive": true,
-  "status": "idle",
-  "msg": "마지막 처리: PENDING R025 · 컨텍스트 19%",
-  "statusAt": "2026-12-08T15:38:24+09:00",
+  "status": "limit",
+  "msg": "Claude 5시간 사용량 85%(16:00 초기화) — Workbench에서 지금 시작할지 고르기를 기다리는 중: J1201",
+  "statusAt": "2026-12-08T15:39:25+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -891,5 +891,5 @@
       "sec": 54
     }
   ],
-  "watcherAt": "2026-12-08T15:38:12+09:00"
+  "watcherAt": "2026-12-08T15:39:18+09:00"
 }
