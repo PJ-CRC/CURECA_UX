@@ -82,7 +82,13 @@
   "marks": [],
   "ask": null,
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-08T13:38:27+09:00",
+      "text": "R024를 처리해 「완료」로 올렸습니다. 이번 요청은 화면을 다시 그리는 일이 아니라, Instrument 화면 7개의 「재설계 후 변경 내역」 메모를 As Is와 다시 대조해 고쳐 쓰는 일로 보고 진행했습니다. 앞선 R022 · R023과 같은 메모 점검입니다.\n\n**대조 방법**\n- `Instrument_asis(완료)` 페이지와 To Be 기획 프레임의 화면 글자를 Figma에서 직접 비교했습니다.\n- As Is 화면 MD(`screens/asis`)는 Tab · 범례 순서가 Figma와 다른 곳이 있어서 Figma를 기준으로 삼았습니다.\n\n**고친 것**\n- **지운 줄**: TI · LI-INS-02-T의 「Module 목록 열 순서 변경」. As Is의 열 순서도 To Be와 같아서 바뀐 것이 아니었습니다. R023의 Tab 순서와 같은 잘못입니다.\n- **더한 줄** (화면에 보이는 글자가 바뀌었는데 메모에서 빠져 있던 것):\n  - Tab 이름: Ht Extraction → High-throughput Extraction\n  - 오타: Dignosctics → Diagnostics, Enablde → Enabled, Cancle → Cancel\n  - 버튼 이름: Unlock all doors → Unlock All Doors\n  - 화면 제목(LI-INS-02-T): Instruments → Instrument\n  - 열 이름: Waste Status → Waste Bin/Bottle Status, Enable → Enabled\n  - 표기: No item → No item.\n- 메모 6개를 고쳤고, LI-INS-02-01-P는 바뀐 것이 없어 그대로 두었습니다. 길어진 메모 아래에 있던 v2.1.18 메모는 그만큼 내렸습니다.\n- 화면 변경 이력(`screen-history.md`) 4줄과 작업 기록의 변경 확인 표 메모 칸(C21은 O → -, 8개 줄은 - → O)도 같은 내용으로 맞췄습니다.\n\n**메모에 넣지 않은 것**: 예시 값만 바뀐 것, 디스크립션만 바뀐 것, GNB · LNB 공통 틀.\n\n**확인이 필요한 것**: TI-INS-02-T의 GNB는 L-IOS, LI-INS-02-T의 GNB는 T-IOS로 되어 있고, 모든 화면 LNB 머리가 TIOS · LIOS로 남아 있습니다. 확인받은 변경 C19(각 화면 이름으로 표기)와 다르지만, 이번 요청은 메모만 고치는 것이라 화면은 그대로 두었습니다. 고치려면 따로 요청이 필요하다고 note에 적어 두었습니다.\n\n캡처는 서버가 맡으므로 고친 섹션 6개를 `frames`로 보냈습니다. 프로토타입의 「갱신 필요」 항목은 이번 메모 수정과 관계없는 예전 프레임이라 맞추기 작업은 쌓지 않았습니다.",
+      "cut": false
+    }
+  ],
   "work": "",
   "handoff": null,
   "prevNote": null,
