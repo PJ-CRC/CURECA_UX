@@ -382,7 +382,7 @@ started: 2026-12-03
 
 ## 언어셋
 
-4단계 절차 4 (2026-12-08 R004). 기준: 언어셋 DB `language-set/db/setting-policy.md` 외 메뉴 파일 · `common.md` (사용 줄). 화면 MD 8개의 "화면 표기 글자" 표 Language ID를 채움(`변경` · `신규` · 요청자 확인 26 줄은 비움).
+4단계 절차 4 (2026-12-08 R004). 기준: 언어셋 DB `language-set/db/setting-policy.md` 외 메뉴 파일 · `common.md` (사용 줄). 화면 MD 8개의 "화면 표기 글자" 표 Language ID를 채움(`변경` · 대조 `없음`인 `신규` 줄은 비움. 요청자 확인 26의 `Tests` · `Samples`는 2026-12-08 답 뒤 채움).
 
 | 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
 | --- | --- | --- | --- | --- | --- |
