@@ -126,7 +126,7 @@ started: 2026-12-08
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| Overview Tab (TI-INS-01-T / LI-INS-01-T) | 1 | 1 | [TI-INS-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-6) · [LI-INS-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-13) | [TI-INS-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-4119) · [LI-INS-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-5604) | 그림 (2026-12-08). 케이스 프레임 [LI-INS-01-T/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-16276)(#4-1과 상관없어 고치지 않음, 프레임 높이가 늘어 100px 아래로 옮김). 복제본 [TI-INS-01-T-복제본](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5454-4995) · [LI-INS-01-T-복제본](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5454-5473) (4단계 끝나면 지움) |
+| Overview Tab (TI-INS-01-T / LI-INS-01-T) | 1 | 1 | [TI-INS-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-6) · [LI-INS-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-13) | [TI-INS-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-4119) · [LI-INS-01-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-5604) | 그림 (2026-12-08). 케이스 프레임 [LI-INS-01-T/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4232-16276)(#4-1과 상관없어 고치지 않음, 프레임 높이가 늘어 100px 아래로 옮김). 복제본 TI-INS-01-T-복제본 · LI-INS-01-T-복제본은 4단계 절차 6에서 지우고 섹션 높이를 맞춤 (2026-12-08). 기획 진행 표시 검토 완료 (2026.12.08) |
 
 ### 컴포넌트 없이 그린 요소
 없음 (디스크립션 글만 고침)
@@ -155,6 +155,8 @@ started: 2026-12-08
 
 ## 언어셋
 
+해당 없음 (화면 표기 글자가 바뀌지 않음). 두 화면 "화면 표기 글자" 표(TI 28줄 · LI 29줄)를 언어셋 DB(`instruments.md`)와 대어 봄: 모두 ID · English 같음 · 상태 `사용` · CID 칸에 이 화면 있음, DB에만 있는 줄 없음 → `DB 맞춤` 없음. 공통 글자 규칙과 다른 글자 없음 (2026-12-08)
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
@@ -171,5 +173,8 @@ started: 2026-12-08
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: 없음 (영향 화면 없음)
+- 고친 카탈로그 줄: 없음
+- 반영 완료: LI-INS-01-T-R06 · TI-INS-01-T-R07 → `pending/closed.md` (2026-12-08)
+- 화면 변경 이력: `screen-history.md` 2.1.18 · 2026-12-08 Instrument / Overview 한 줄 (LI-INS-01-T · TI-INS-01-T)
+- 업데이트 메모: 만들지 않음 (요청자 확인 #4 「버전 추가하지 않음」, C1은 업데이트 메모 `O`였음)
