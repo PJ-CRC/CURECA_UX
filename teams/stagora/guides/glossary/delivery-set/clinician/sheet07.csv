@@ -1,27 +1,18 @@
-HPV and SNP cases,,,,,,,,,,,,,,,,
-"Screen ID: CL-TRE  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+Change password,,,,,,,,,,,,,,,,
+"Screen ID: LA-LOG-01-P, CL-UI-01-LP-01  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
 "Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
 No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
-54,B,SNP case (CL-TRE Case 14),Text,All Wild type: Cases where all tested SNPs are Wild Type,전체 Wild: 검사 대상 전체 SNP가 Wild Type인 건,"Gesamt-Wild type: Fälle, bei denen alle getesteten SNPs vom Wild Type sind",,Todo Wild type: Casos en los que todos los SNP analizados son Wild Type,,Tutti Wild type: Casi in cui tutti gli SNP testati sono Wild Type,,Tous Wild type : Cas où tous les SNP testés sont de Wild Type,,Todos Wild type: Casos em que todos os SNPs testados são Wild Type,,CL-txt-190
-55,B,SNP case (CL-TRE Case 14),Text,Hetero Detection: Cases where at least one Hetero is detected without Homo,Hetero 검출: Homo 없이 Hetero가 1개 이상 검출된 건,"Hetero-Nachweis: Fälle, bei denen mindestens ein Hetero ohne Homo nachgewiesen wurde",,Detección Hetero: Casos en los que se detecta al menos un Hetero sin Homo,,Rilevamento Etero: Casi in cui viene rilevato almeno un Etero senza Homo,,Détection Hétéro : Cas où au moins un hétérozygote est détecté sans homozygote,,Deteção Hetero: Casos em que pelo menos um Hetero é detetado sem Homo,,CL-txt-191
-56,B,SNP case (CL-TRE Case 14),Text,Homo Detection: Cases where Homo is detected in one or more genes,Homo 검출: 1개 이상의 유전자에서 Homo가 검출된 건,"Homo-Nachweis: Fälle, bei denen Homo in einem oder mehreren Genen nachgewiesen wurde",,Detección Homo: Casos en los que se detecta Homo en uno o más genes,,Rilevamento Homo: Casi in cui viene rilevato Homo in uno o più geni,,Détection Homo : Cas où un homozygote est détecté dans un ou plusieurs gènes,,Deteção Homo: Casos em que o Homo é detetado em um ou mais genes,,CL-txt-192
-57,B,SNP case (CL-TRE Case 14),Text,All Wild type,전체 Wild,Gesamt-Wild type,,Todo Wild type,,Tutti Wild type,,Tous Wild type,,Todos Wild type,,CL-txt-186
-58,B,SNP case (CL-TRE Case 14),Text,Hetero Detection,Hetero 검출,Hetero-Nachweis,,Detección Hetero,,Rilevamento Etero,,Détection Hétéro,,Deteção Hetero,,CL-txt-187
-59,B,SNP case (CL-TRE Case 14),Text,Homo Detection,Homo 검출,Homo-Nachweis,,Detección Homo,,Rilevamento Homo,,Détection Homo,,Deteção Homo,,CL-txt-188
-60,B,SNP case (CL-TRE Case 14),Title / label,Genotype Ratio,Genotype 비율,Genotyp-Verhältnis,,Proporción de genotipos,,Rapporto dei genotipi,,Ratio de génotypes,,Proporção de genótipos,,CL-title-189
-,,,,,,,,,,,,,,,,
-Strings not in the language set,,,,,,,,,,,,,,,,
-"These strings are shown on the screens below but were not found in the language set (candidates for new strings). They have no red number on the images. ""Figma frame ID"" gives the name of the Figma frame that contains the string.",,,,,,,,,,,,,,,,
-No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),Figma frame ID
-N13,A,HPV case (CL-TRE Case 13),Title / label,High Risk,,,,,,,,,,,,CL-TRE/Case13
-N14,A,HPV case (CL-TRE Case 13),Title / label,Low Risk,,,,,,,,,,,,CL-TRE/Case13
-N15,B,SNP case (CL-TRE Case 14),Chart label,Wild,,,,,,,,,,,,CL-TRE/Case14
-N16,B,SNP case (CL-TRE Case 14),Chart label,Hetero,,,,,,,,,,,,CL-TRE/Case14
-N17,B,SNP case (CL-TRE Case 14),Chart label,Homo,,,,,,,,,,,,CL-TRE/Case14
+106,A,Change Password pop-up (LA-LOG-01-P),Text,Change Password,비밀번호 변경,Passwort ändern,,Cambiar contraseña,,Cambia password,,Modifier le mot de passe,,Alterar senha,,Common-txt-81 (shared)
+107,A,Change Password pop-up (LA-LOG-01-P),Text,"For security reasons, please set a new password.",보안을 위해 비밀번호를 새로 설정해주세요.,Aus Sicherheitsgründen legen Sie bitte ein neues Passwort fest.,,"Por razones de seguridad, establezca una nueva contraseña.",,"Per motivi di sicurezza, imposta una nuova password.",,"Pour des raisons de sécurité, veuillez définir un nouveau mot de passe.",,"Por motivos de segurança, defina uma nova palavra-passe.",,Common-txt-84 (shared)
+108,A,Change Password pop-up (LA-LOG-01-P),Text,"Must include letters, numbers, and special characters.","영문, 숫자, 특수문자 조합 8~30자 (공백 불가)","Muss 8–30 Zeichen lang sein, ohne Leerzeichen.",,"Debe tener entre 8 y 30 caracteres, sin espacios.",,Deve contenere tra 8 e 30 caratteri senza spazi.,,"Doit comporter entre 8 et 30 caractères, sans espace.",,"Deve ter de 8 a 30 caracteres, sem espaços.",,Common-txt-574 (shared)
+109,A,Change Password pop-up (LA-LOG-01-P),Text,Cannot contain 4 or more consecutive or repeated characters or easily guessable words.,"4자리 이상 연속·반복 문자/숫자, 유추하기 쉬운 단어 불가",Darf keine 4 oder mehr aufeinanderfolgenden oder sich wiederholenden Zeichen oder leicht zu erratenden Wörter enthalten.,,"No puede contener 4 o más caracteres consecutivos o repetidos, ni palabras fáciles de adivinar.",,"Non può contenere 4 o più caratteri consecutivi o ripetuti, né parole facili da indovinare.",,"Ne peut pas contenir 4 caractères consécutifs ou répétés ou plus, ni de mots faciles à deviner.",,"Não pode conter 4 ou mais caracteres consecutivos ou repetidos, nem palavras fáceis de adivinhar.",,Common-txt-576 (shared)
+110,B,Validation messages - Change password (CL-UI-01-LP-01),Text,Does not match current password.,현재 비밀번호와 일치하지 않습니다.,Stimmt nicht mit dem aktuellen Passwort überein.,,No coincide con la contraseña actual.,,Non corrisponde alla password attuale.,,Ne correspond pas au mot de passe actuel.,,Não coincide com a palavra-passe atual.,,Common-txt-545 (shared)
+111,C,Current password field with Caps Lock warning,Text,Current Password,현재 비밀번호,Aktuelles Passwort,,Contraseña actual,,Password attuale,,Mot de passe actuel,,Senha atual,,Common-txt-514 (shared)
+112,C,Current password field with Caps Lock warning,Text,Note : Caps Lock is on.,주의 : Caps Lock이 켜져 있습니다.,Hinweis : Die Feststelltaste ist aktiviert.,,Nota : Bloq Mayús está activado.,,Nota : Bloc Maiusc è attivo.,,Remarque : La touche Verr. Maj. est activée.,,Nota : Caps Lock está ativado.,,Common-txt-618 (shared)
 ,,,,,,,,,,,,,,,,
 Reference images,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
-Image A – HPV case (CL-TRE Case 13),,,,,,,,,,,,,,,,
+Image A – Change Password pop-up (LA-LOG-01-P),,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
@@ -49,6 +40,7 @@ Image A – HPV case (CL-TRE Case 13),,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
+Image B – Validation messages - Change password (CL-UI-01-LP-01),,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
@@ -63,38 +55,4 @@ Image A – HPV case (CL-TRE Case 13),,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,
-Image B – SNP case (CL-TRE Case 14),,,,,,,,,,,,,,,,
+Image C – Current password field with Caps Lock warning,,,,,,,,,,,,,,,,
