@@ -21,9 +21,9 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DS-0047](DS-0047.md) | STAT Sample을 「LIS에서 STAT 값으로 받은 Sample」로 고치고, STAT Storage에는 일반 Sample도 넣을 수 있게 정의를 바꿈 | 내부 | POL-SMP-008, POL-LOD-003, POL-SMP-004 | TI-INF-03-02, LI-TSS-DXI-01, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, LI-RUN-01, LI-QUK | 2026-12-08 | 논의 중 |
-| [DS-0048](DS-0048.md) | Run Report Detail의 Module / Unit Current Run Run-time은 시간 · 분(h · m)으로 보여 줌 (POL-EQP-005 규칙 4 예외) | 내부 | POL-EQP-005 | TI-INF-03-02 | 2026-12-08 | 논의 중 |
-| [DS-0049](DS-0049.md) | 정책서의 Run Report 메뉴 이름을 IA대로 「Run Report (Information > Run Report)」로 맞추고, Run Report 화면을 걸린 정책 cids에 더함 | 내부 | POL-COM-006, POL-SMP-004, POL-EVT-001 | TI-INF-03-01, TI-INF-03-02 | 2026-12-08 | 논의 중 |
+| [DS-0047](DS-0047.md) | STAT Sample을 「LIS에서 STAT 값으로 받은 Sample」로 고치고, STAT Storage에는 일반 Sample도 넣을 수 있게 정의를 바꿈 | 내부 | POL-SMP-008, POL-LOD-003, POL-SMP-004 | TI-INF-03-02, LI-TSS-DXI-01, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, LI-RUN-01, LI-QUK | 2026-12-08 | 결정 |
+| [DS-0048](DS-0048.md) | Run Report Detail의 Module / Unit Current Run Run-time은 시간 · 분(h · m)으로 보여 줌 (POL-EQP-005 규칙 4 예외) | 내부 | POL-EQP-005 | TI-INF-03-02 | 2026-12-08 | 종료 |
+| [DS-0049](DS-0049.md) | 정책서의 Run Report 메뉴 이름을 IA대로 「Run Report (Information > Run Report)」로 맞추고, Run Report 화면을 걸린 정책 cids에 더함 | 내부 | POL-COM-006, POL-SMP-004, POL-EVT-001 | TI-INF-03-01, TI-INF-03-02 | 2026-12-08 | 결정 |
 
 ## 4. 결정 · 작업 중
 
