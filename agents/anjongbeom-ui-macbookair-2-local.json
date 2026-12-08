@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-08T15:49:31+09:00",
+  "reportAt": "2026-12-08T15:50:31+09:00",
   "pc": "anjongbeom-ui-MacBookAir-2.local",
   "slug": "anjongbeom-ui-macbookair-2-local",
   "user": "안종범",
   "os": "mac",
   "version": "0.36.0",
   "alive": true,
-  "status": "idle",
-  "msg": "마지막 처리: JOBS J277 · 컨텍스트 6%",
-  "statusAt": "2026-12-08T15:49:20+09:00",
+  "status": "working",
+  "msg": "처리 중: JOBS J278 · 강도 medium",
+  "statusAt": "2026-12-08T15:50:25+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -50,6 +50,14 @@
     }
   ],
   "turns": [
+    {
+      "at": "2026-12-08T15:50:14+09:00",
+      "what": "JOBS J278 · 강도 medium",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
     {
       "at": "2026-12-08T15:36:08+09:00",
       "what": "JOBS J277 · 강도 medium",
@@ -227,5 +235,5 @@
       "sec": 48
     }
   ],
-  "watcherAt": "2026-12-08T15:49:20+09:00"
+  "watcherAt": "2026-12-08T15:50:00+09:00"
 }
