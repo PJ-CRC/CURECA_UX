@@ -1,119 +1,183 @@
 ---
-cid:
+cid: TI-STN-05
 pair_cid:
-tl_relation:   # 동일 | 권한 차이 | 기능 추가 | 단독
-title:
-path:
-type:          # Page | Popup | Tab
-version:       # X.Y.ZZ. 케이스 1 · 2는 4단계 UX 확정 때 요청자가 정한 값(그 전까지 케이스 1은 기존 Ver, 케이스 2는 비움), 케이스 3은 기존 화면의 Ver 그대로 (reference-rules/description.md 7절 "화면 정보에 적는 값")
-date:          # YYYY.MM.DD. 케이스 3은 기존 화면의 Date 그대로, 케이스 1 · 2는 작성일
-author:        # 케이스 3은 기존 화면 담당자 그대로, 케이스 1 · 2는 요청자
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
-source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+tl_relation: 단독   # 동일 | 권한 차이 | 기능 추가 | 단독
+title: Account Setting
+path: Setting > Account Setting
+type: Page          # Page | Popup | Tab
+version: 2.1.03
+date: 2026.08.21
+author: 정다예
+client_mode: []
+user_type: [Service, Admin]
+policies: [POL-ACC-001, POL-ACC-002]
+basis: 2026-12-08 14:15 · history 94296fcfe (요청 R014 3단계 시작)
+basis_versions:
+source: tobe
+figma:
 ---
-# CID 화면 이름
+# TI-STN-05 Account Setting
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
-- 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
+- T/L 차이: T-IOS 단독 (T-IOS와 L-IOS의 사용자 계정을 함께 관리, 짝 화면 없음)
+- 호출하는 화면: [TI-STN-05-03-P] User Details (2 행 클릭), [TI-STN-05-01-P] Create New User (4 [Add User]), Confirm_015 · Alert_055 (3 [Delete])
+- 호출되는 곳: LNB > Setting > Account Setting
+- 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음 (TI-STN-05-R01 · R04 · R05 · R06, 이번 작업에서 반영 중)
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
-
-**0  ○○ 화면**
+**0  Account Setting 화면**
 - 정의
-  - 내용
+  - T-IOS와 L-IOS의 사용자 계정을 관리하는 화면
+- User Type : Service, Admin
+- 정책 참고 : POL-ACC-001, POL-ACC-002
+
+**1  검색 영역**
+- 검색 조건에 따라 리스트 내 데이터를 필터링하여 조회하는 영역
+- 공통 UX 참고 : COMM-5-p
+
+**1-1  User ID, User Name, Email(Text Input)**
+- 기능 : 사용자 ID, 사용자 이름, 이메일을 입력하여 데이터 조회
 - 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+  - 하위 리스트 내 User ID, User Name, Email 컬럼 대상으로 입력
+  - 입력한 텍스트가 DB와 완전 일치하는 항목만 리스트에 노출
+  - 영문 입력 시 대소문자를 구분하지 않음
 
-**1  ○○ 영역**
-- 정의
-  - 내용
-- 공통 UX 참고 : 
-
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
+**1-2  User Type(Dropdown)**
+- 기능
+  - User Type을 단일 선택하여 데이터 조회
+- 공통 UX 참고 : COMM-5-h
+- Default : All
 - 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
+  - All, <span style="color:red">Service, </span>Admin, User
+  - <span style="color:red">Service는 Service로 로그인했을 때만 노출</span>
+- 케이스 참고 : TI-STN-05/Case > Case 1
 
-**2  ○○ 리스트**
-- 정의 : 
+**2  User 리스트**
+- 정의 : <span style="color:red">로그인한 User Type에 따라 노출하는 계정 리스트</span>
+  - <span style="color:red">Service로 로그인 시 : 모든 계정(Service, Admin, User) 노출</span>
+  - <span style="color:red">Admin으로 로그인 시 : Service 계정을 제외한 Admin, User 계정만 노출</span>
+- 공통 UX 참고 : COMM-5-g
 - 정렬
-  - Default : 
-- 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
+  - Default : Modified Date/Time 기준 최신순(내림차순)
+  - Default 조건 동일 시, User ID 기준 오름차순
+- <span style="color:red">노출 개수 : Default 10 items (10, 30, 50, 100 items)</span>
 - 동작
-  - 내용
-- 공통 UX 참고 : 
+  - 특정 유저 행 클릭 시 <span style="color:red">User Details Popup 노출 : TI-STN-05-03-P</span>
+  - <span style="color:red">데이터가 없을 경우 헤더는 유지하고 목록 영역에 안내 문구 노출 : No results found.</span>
+- 정책 참고 : POL-ACC-001
+- 케이스 참고 : TI-STN-05/Case > Case 1, TI-STN-05/Case > Case 2
 
-**3  [버튼 이름] 버튼**
-- 정의
-  - 내용
-- 활성화 조건
-  - 내용
+**2-1  리스트 노출 항목**
+- User ID
+  - User 생성 시 ID 필드에 입력한 정보
+  - 생성 시 중복 여부 체크 필요
+- User Type
+  - User 생성 시 설정한 User Type 정보
+  - 노출 항목 : <span style="color:red">Service, </span>Admin, User
+- User Name
+  - User 생성 시 Name 필드에 입력한 정보
+  - Null 값일 경우 ‘-’로 노출
+- Email
+  - User 생성 시 Email 필드에 입력한 정보
+  - Null 값일 경우 ‘-’로 노출
+- Registration Date
+  - 최초 계정 생성 일자 정보
+- Last Login Date
+  - 해당 계정이 L-IOS 또는 T-IOS에 마지막으로 로그인한 일자 정보
+- Modified Date/Time
+  - 계정을 최종으로 수정한 일시 정보
+  - Popup 내 [Save] 버튼 클릭 완료 시점
+
+**3  [Delete] 버튼**
+- 정의 : User List를 단일 또는 다중 선택하여 삭제하는 기능
 - 동작
-  - 내용
-- 정책 참고 : 
+  - Default : Disabled 상태
+  - 리스트 내 Checkbox에서 1개 이상의 항목이 선택되는 즉시
+    - [Delete] 버튼이 Enabled 상태로 전환
+  - [Delete] 버튼 클릭 시 Confirm 노출 : Confirm_015
+  - <span style="color:red">선택한 계정에 자기 계정이 있거나, 삭제 시 Service 계정이 하나도 남지 않을 경우</span>
+    - <span style="color:red">Confirm_015를 노출하지 않고 Alert 노출 : Alert_055</span>
+    - <span style="color:red">선택한 계정을 하나도 삭제하지 않음</span>
+- 정책 참고 : POL-ACC-002
+
+**4  [Add User] 버튼**
+- 정의 : User의 계정을 추가하는 기능
+- 동작
+  - 선택 시 Popup 노출 : TI-STN-05-01-P
+
+**5  페이지네이션**
+- 공통 UX 참고 : COMM-5-l
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 결정표 3-4 · 4-6 "케이스 화면 그리기", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다. 케이스 2가 참고한 기준 화면에만 있는 케이스는 그리고 근거를 `기준 화면`으로 적습니다(flow/3-design-case2.md 결정표 3-3).
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
+### Case 1. Admin으로 로그인했을 경우
 
-### Case 1. 제목
+- 디스크립션 번호 : 1-2, 2
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 요청자 (Q21, 로그인한 User Type에 따라 달라지는 곳을 케이스 화면으로 그림)
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-- 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
+#### 1-1. Admin으로 로그인 시 User 리스트
 
-#### 1-1. 조건
+- Service 계정을 제외한 Admin, User 계정만 노출
 
-- 설명
+#### 1-2. Admin으로 로그인 시 User Type 드롭다운
+
+- 드롭다운 리스트 항목 : All, Admin, User (Service 미노출)
+
+### Case 2. 검색 결과가 없을 경우
+
+- 디스크립션 번호 : 2
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 디스크립션 조건
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : 5
+
+#### 2-1. 검색 조건에 맞는 계정이 없을 때
+
+- 헤더는 유지하고 목록 영역에 안내 문구 노출
 
 ## Alert · Confirm · Toast
 
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 4-3의 5, 케이스 3의 Toast는 flow/3-design-case3.md 결정표 3-4). Toast는 버튼 동작을 `-`로 둡니다. -->
-
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
+| 3 | Confirm | Confirm_015 | [Delete] 버튼 클릭 시 (선택한 계정에 자기 계정 · 마지막 Service 계정이 없을 때) | Delete 선택 시 → 해당 Confirm 닫힘 (User List에서 해당 계정 삭제) / Cancel 선택 시 → 해당 Confirm 닫힘 |
+| 3 | Alert | Alert_055 | [Delete] 버튼 클릭 시 선택한 계정에 자기 계정이 있거나, 삭제 시 Service 계정이 하나도 남지 않을 때 | OK 선택 시 → 해당 Alert 닫힘, 삭제하지 않음 |
 
 ## 화면 예시 글자
 
-<!-- 그릴 때 화면에 넣는 값과 그 출처. 디스크립션 번호는 그 요소의 번호(없으면 `-`). 적는 법은 flow/3-design.md 4-3의 6. -->
-
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| - | 화면 제목 | Account Setting | 기존 원본 (`Account Setting_asis` TI-STN-05 `3543:579110`) |
+| 1-1 | 검색 입력 칸 Placeholder | User ID, User Name, Email | 기존 원본 (`3543:579110`) |
+| 1-2 | User Type 선택 값 | All | 기존 원본 (`3543:579110`), 디스크립션 (1-2) Default |
+| 2 | Items | 638 | 기존 원본 (`3543:579110`) |
+| 2 | 노출 개수 | 10 items | COMM-5-g Type 1 번호 2 Default (C4) |
+| 2-1 | 1행 | User 1 / Service / James Smith / john.doe@seegene.com / 2026-03-05 / 2026-03-07 / 2026-04-24 11:10:20 | 기존 원본 1행, User Type을 Service로 (반영 대기 TI-STN-05-R04 "화면 예시에 Service 계정 행") |
+| 2-1 | 2 ~ 4행 | User 2 ~ 4 / Admin / Michael Brown · Sarah Williams · David Jones / david.jones@seegene.com · - · - / 2026-03-05 / 2026-03-07 / 2026-04-24 11:10:20 | 기존 원본 2 ~ 4행 |
+| 2-1 | 5 ~ 10행 | User 5 ~ 10 / User / - · - · - · Jessica Miller · - · - / emily.j@seegene.com · sarah.williams@seegene.com · jessica.m@seegene.com · daniel.davis@seegene.com · - · - / 2026-03-05 / 2026-03-07 / 2026-04-24 11:10:20 | 기존 원본 5 ~ 10행 |
+| 5 | 페이지 | 1 ~ 10 | 기존 원본 (`3543:579110`) |
+| Case 1-1 | 1행 | User 2 / Admin / Michael Brown / david.jones@seegene.com / 2026-03-05 / 2026-03-07 / 2026-04-24 11:10:20 (Service 행 없이 기존 원본 2행부터) | 기존 원본 2 ~ 4행, 디스크립션 (2) Admin으로 로그인 시 |
+| Case 1-2 | 드롭다운 리스트 | All, Admin, User | 디스크립션 (1-2) |
+| Case 2-1 | 안내 문구 | No results found. | 언어셋 LID-STN-015 (검색 결과 없음) |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 4-3의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     글자는 UX가이드 `Common UX 가이드.md` 4장 앞머리 "공통 글자 규칙"(대소문자 · 마침표)을 적용한 표기로 적습니다. 글자는 문구만 적습니다(언어셋 대상은 글자 그 자체). 한 자리에 따로 쓰는 글자가 함께 있으면(영역 이름과 보조 문구 등, 예: `T-IOS Network (Push Mode Only)`) 한 줄로 적지 않고 글자마다 나눠 한 줄씩 적습니다(`T-IOS Network` · `Push Mode Only`). 언어셋 줄과 맞추기 위해서입니다. 라벨 끝의 `:`와, 라벨 뒤에 붙은 값과 그 앞의 `.`를 빼고(`Event Code:` → `Event Code`, `Updated by. {id}` → `Updated by`), Module · Unit · 장비 이름 뒤 번호 `(n)` · `-n`도 뺍니다(`CFX96 (1)` · `CFX96-1` → `CFX96`). 문장 끝 마침표(`No results found.`)는 글자의 일부라 둡니다. 글 안에 값이 들어가는 글(`{n} items`)은 위처럼 `{n}`으로 둡니다.
-     컴포넌트 글 · 값 · 구분자가 한 줄로 이어진 글(예: `10 items of Items 1,112 | Open 20`)은 어느 문구를 적을지 정하지 않았습니다. 이런 글은 정하지 않고 예외 질문(작업 기록 "요청자 확인"에 답을 비운 줄, `flow/README.md` "단계를 지나는 규칙" 9)으로 묻습니다.
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Account Setting | 화면 제목 | |
+| User ID, User Name, Email | 화면 1-1 | |
+| User Type | 화면 1-2 · 화면 2-1 | |
+| All | 화면 1-2 · 디스크립션 1-2 · 케이스 Case 1-2 | |
+| Service | 디스크립션 1-2 · 화면 2-1 | |
+| Admin | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | |
+| User | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | |
+| Search | 화면 1 | |
+| Items | 화면 2 | |
+| {n} items | 화면 2 (n = 10 · 30 · 50 · 100) | |
+| Delete | 화면 3 | |
+| Add User | 화면 4 | |
+| User Name | 화면 2-1 | |
+| Email | 화면 2-1 | |
+| Registration Date | 화면 2-1 | |
+| Last Login Date | 화면 2-1 | |
+| Modified Date/Time | 화면 2-1 | |
+| No results found. | 디스크립션 2 · 케이스 Case 2-1 | LID-STN-015 |
