@@ -97,19 +97,19 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Protocol Info | 화면 제목 | |
-| Pre-Treatment Protocol | 화면 1 | |
-| Extraction Protocol | 화면 1 | |
-| Protocol Name | 화면 2 | |
-| Modified By | 화면 2 | |
-| Modified Date/Time | 화면 2 | |
-| Process 1 | 화면 3 | |
-| Vortexing | 화면 3 | |
-| rpm | 화면 3 | |
-| Time (sec) | 화면 3 | |
-| Process 2 | 화면 3 | |
-| Centrifugation | 화면 3 | |
-| G Force (RCF) | 화면 3 | |
-| Process 3 | 화면 3 | |
-| Transfer Supernatant | 화면 3 | |
-| Close | 화면 4 | |
+| Protocol Info | 화면 제목 | LID-SPT-042 |
+| Pre-Treatment Protocol | 화면 1 | LID-STN-002 |
+| Extraction Protocol | 화면 1 | LID-STN-003 |
+| Protocol Name | 화면 2 | LID-STN-007 |
+| Modified By | 화면 2 | LID-STN-009 |
+| Modified Date/Time | 화면 2 | LID-STN-010 |
+| Process 1 | 화면 3 | LID-STN-026 |
+| Vortexing | 화면 3 | LID-STN-027 |
+| rpm | 화면 3 | LID-STN-028 |
+| Time (sec) | 화면 3 | LID-STN-029 |
+| Process 2 | 화면 3 | LID-STN-026 |
+| Centrifugation | 화면 3 | LID-STN-030 |
+| G Force (RCF) | 화면 3 | LID-STN-031 |
+| Process 3 | 화면 3 | LID-STN-026 |
+| Transfer Supernatant | 화면 3 | LID-STN-032 |
+| Close | 화면 4 | LID-EVT-039 |

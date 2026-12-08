@@ -99,35 +99,35 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Protocol Info | 화면 제목 | |
-| Pre-Treatment Protocol | 화면 1 | |
-| Extraction Protocol | 화면 1 | |
-| Protocol Name | 화면 2 | |
-| Modified By | 화면 2 | |
-| Modified Date/Time | 화면 2 | |
-| Standby State Setting Conditions | 화면 3 | |
-| Operation Conditions | 화면 3 | |
-| Name | 화면 3 | |
-| Volume(μL) | 화면 3 | |
-| Keep Temp.(˚C) | 화면 3 | |
-| Action | 화면 3 | |
-| Step | 화면 3 | |
-| Plate | 화면 3 | |
-| Temp.(˚C) | 화면 3 | |
-| Mixing Time(min) | 화면 3 | |
-| Mixing Speed(rpm) | 화면 3 | |
-| Collect Time(sec) | 화면 3 | |
-| Vapor Time(min) | 화면 3 | |
-| Pause | 화면 3 | |
-| Plate {n} | 화면 3 (n = 1 ~ 8) | |
-| LB | 화면 3 | |
-| WB1 | 화면 3 | |
-| WB2 | 화면 3 | |
-| MB | 화면 3 | |
-| EB | 화면 3 | |
-| Tip | 화면 3 | |
+| Protocol Info | 화면 제목 | LID-SPT-042 |
+| Pre-Treatment Protocol | 화면 1 | LID-STN-002 |
+| Extraction Protocol | 화면 1 | LID-STN-003 |
+| Protocol Name | 화면 2 | LID-STN-007 |
+| Modified By | 화면 2 | LID-STN-009 |
+| Modified Date/Time | 화면 2 | LID-STN-010 |
+| Standby State Setting Conditions | 화면 3 | LID-STN-043 |
+| Operation Conditions | 화면 3 | LID-STN-062 |
+| Name | 화면 3 | LID-STN-046 |
+| Volume(μL) | 화면 3 | LID-STN-053 |
+| Keep Temp.(˚C) | 화면 3 | LID-STN-054 |
+| Action | 화면 3 | LID-STN-055 |
+| Step | 화면 3 | LID-STN-483 |
+| Plate | 화면 3 | LID-STN-045 |
+| Temp.(˚C) | 화면 3 | LID-STN-064 |
+| Mixing Time(min) | 화면 3 | LID-STN-065 |
+| Mixing Speed(rpm) | 화면 3 | LID-STN-066 |
+| Collect Time(sec) | 화면 3 | LID-STN-067 |
+| Vapor Time(min) | 화면 3 | LID-STN-068 |
+| Pause | 화면 3 | LID-STN-069 |
+| Plate {n} | 화면 3 (n = 1 ~ 8) | LID-STN-045 |
+| LB | 화면 3 | LID-STN-047 |
+| WB1 | 화면 3 | LID-STN-048 |
+| WB2 | 화면 3 | LID-STN-049 |
+| MB | 화면 3 | LID-STN-482 |
+| EB | 화면 3 | LID-STN-051 |
+| Tip | 화면 3 | LID-STN-052 |
 | Not Used | 화면 3 | |
-| N/A | 화면 3 | |
-| For. U/D | 화면 3 | |
-| Off | 화면 3 | |
-| Close | 화면 4 | |
+| N/A | 화면 3 | LID-STN-061 |
+| For. U/D | 화면 3 | LID-STN-058 |
+| Off | 화면 3 | LID-STN-071 |
+| Close | 화면 4 | LID-EVT-039 |

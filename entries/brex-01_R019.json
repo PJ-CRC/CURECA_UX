@@ -3,7 +3,7 @@
   "kind": "request",
   "team": "cureca",
   "status": "진행 중",
-  "at": "2026-12-08T18:32:10+09:00",
+  "at": "2026-12-08T18:41:56+09:00",
   "createdAt": "2026-12-08T16:44:17+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "Samples 작업 이어서 해줘. 작업 id = HVT8-R013",
-  "note": "4단계 절차 4 언어셋 정리부터 이어 갑니다 (작업 기록 20261207-정다예-samples). 요청 페이지 「Samples_tobe」는 지금 이름 「Samples_tobe(작업중)」(같은 페이지 5244:6082)",
+  "note": "Q38 남김 반영 · 4단계 닫음, 5단계 완료(정보 업데이트) 진행 중",
   "shot": "",
   "shots": [],
   "images": [],
@@ -31,14 +31,26 @@
       "by": "서보경",
       "q": "Q1 ~ Q4, C1 ~ C10에 답해 주세요",
       "text": "Q1: 지금 그대로\nQ2: 지금 그대로\nQ3: 직접 적음\nQ4: 지금 그대로\nC1 ~ C10: 맞음"
+    },
+    {
+      "at": "2026-12-08T18:39:52+09:00",
+      "by": "서보경",
+      "q": "Q38 Protocol Info 화면 예시에 없는 Protocol 값 6개를 이 화면의 언어셋 글자로 남길까요?",
+      "text": "남김"
     }
   ],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-08T18:38:45+09:00",
+      "text": "R019의 4단계 언어셋 정리는 끝났지만 아직 완료가 아니라 「보류」입니다. 질문 하나(Q38)에 답이 와야 4단계를 닫고 5단계로 넘어갈 수 있습니다.\n\n**R019 (Samples 작업 이어서, 작업 기록 20261207-정다예-samples)**\n- 8화면의 화면 글자를 언어셋 DB와 대조해 작업 기록 「언어셋」 절에 적었습니다.\n  - 신규 8줄: DB에 이미 같은 글자가 있습니다.\n  - 변경 1줄: Not use → Not Used.\n  - DB만 화면에 맞추는 줄:\n    - 화면 연결 추가 89개\n    - 새로 넣을 검사 항목 이름 26개 (공통에 있음 6, 없음 20)\n    - 화면 연결 빼기 4묶음 (예전 Extraction 프레임 이름이 -02였던 17줄을 -03으로 옮기는 것 포함)\n  - 공통 글자 규칙과 다른 화면 글자는 없습니다.\n- 8개 화면 MD의 「화면 표기 글자」 표에 Language ID 337칸을 채웠습니다. 남은 빈칸 가운데 검사 항목 이름 26개와 Not Used는 5단계에서 채웁니다.\n- UI 작업이 「대상 아님」이라 UI팀에 넘길 것은 만들지 않았고, 4단계 「남긴 것」에 「UI 확정 해당 없음」을 적었습니다. 이번 차례는 Figma를 고치지 않았습니다.\n- **Q38 (보류 중)**: Protocol Info 화면 예시에는 없지만 Protocol 설정에 따라 보일 수 있는 값 6줄을 이 화면의 언어셋 글자로 남길지 물었습니다. 규칙대로라면 빼야 하지만, 이 화면은 그 Sample에 쓰인 Protocol 값을 그대로 보여 주므로 다른 Protocol이면 이 글자들이 보입니다. 추천은 「남김」입니다(같은 메뉴 96-DWP 작업에서 Export Popup 글자를 남기기로 한 답과 같음).\n- 작업 기록의 「요청자 확인」 38줄과 `이어서 작업할 곳:` 줄을 고쳐 두었습니다. 답이 오면 「언어셋」 절을 고치고 4단계 마침 점검을 한 뒤 5단계로 이어 갑니다. IA와 논의 대상(DS-0045)을 미리 봤고, 5단계에서 따로 물을 것은 찾지 못했습니다.\n- LI-SPT-01 Export Popup 글자 6줄은 묻지 않고 화면 연결을 남겼습니다. 96-DWP 작업에서 같은 Popup을 남기기로 한 답을 따랐습니다.\n\n**R020 (5단계 진행해줘)**: 서보경 님이 이미 종료 처리한 요청이라 처리하지 않았습니다. 감시 목록에 없던 R022(「R019 이어서 작업해」)도 건드리지 않았습니다.",
+      "cut": false
+    }
+  ],
   "work": "20261207-정다예-samples",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-08T17:57:25+09:00",
-    "text": "케이스 3 · 3 ~ 4단계 · 20261207-정다예-samples: 3단계 화면 그리기를 마치고(기계 검사 통과) 4단계 사용자 확인 목록을 올립니다. 질문 대기 4개와 변경 확인 10개를 골라 주세요 · 정다예의 작업 이어 받음\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n**질문 대기 — 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 근거 |\n| --- | --- | --- | --- | --- | --- |\n| Q1 | Samples (TI · LI-SPT-01) #1-5 Status · #2 목록 | Run이 중단되어 다시 Ordered가 된 Sample을 목록과 Status 필터에 보여 줄까요? | Ordered 보여 줌 / 지금 그대로 / 고객에게 물음 | Ordered 보여 줌: Status 필터에 Ordered를 더하고 목록에 Ordered 상태로 보임 · 지금 그대로: 필터는 All, Ready, Not Tested, Running, Completed, Failed 그대로 · 고객에게 물음: 표시를 남긴 채 고객 검토에서 받음 | 기존 화면 필터에 Ordered 없음, 정책은 [Run Start] 뒤 Ordered로 돌아가는 경우를 정함 (POL-SMP-001 규칙 6, POL-LOD-001 규칙 7) |\n| Q2 | Protocol Info - Extraction Protocol (TI · LI-SPT-01-03) #2 · #3, Details #8 | Flexible Extraction(STARlet)으로 추출한 Sample이면 Extraction Protocol 탭에 무엇을 보여 줄까요? | 지금 그대로 / 고객에게 물음 / 직접 적음 | 지금 그대로: M9600 조건 표만 보임(STARlet이어도 같은 모양) · 고객에게 물음: 표시를 남긴 채 고객 검토에서 받음 · 직접 적음: 적어 주신 대로 그림 | 기존 화면은 M9600 표만 있음. 검사 항목마다 Flexible Extraction도 쓸 수 있음 (POL-TST-005 · POL-TST-006) |\n| Q3 | Samples (TI · LI-SPT-01) #2 목록 | 검색 결과가 없을 때 목록에 보여 줄 안내 문구를 정해 주세요 | 직접 적음 / 고객에게 물음 | 직접 적음: 머리줄은 두고 목록 칸 안에 적어 주신 문구를 보임 · 고객에게 물음: 표시를 남긴 채 고객 검토에서 받음 | 기존 화면 · 정책 · 같은 메뉴 화면에 문구 없음. Common UX No Data는 문구를 화면마다 정함 (COMM-5-g) |\n| Q4 | Samples (TI · LI-SPT-01) #3 [Export] | 검색 결과가 0건일 때 [Export]를 누를 수 있게 둘까요? | 지금 그대로 / 누를 수 없게 / 고객에게 물음 | 지금 그대로: 0건이어도 [Export] 누를 수 있음(Enabled) · 누를 수 없게: 0건이면 [Export] Disabled · 고객에게 물음: 표시를 남긴 채 고객 검토에서 받음 | 기존 화면 · 정책 · Common UX에 정한 것 없음 |\n\n**변경 확인 — 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 고를 것 | 근거 |\n| --- | --- | --- | --- | --- | --- |\n| C1 | Samples (TI · LI-SPT-01) #2-1 Sample ID · Product · Sample Type · STAT | 「T-IOS에서 수신되는 …」 | 「LIS에서 받은 검사 오더의 …」 | 맞음 / 되돌림 | POL-SMP-001 규칙 1, POL-SYS-001 정의 |\n| C2 | Samples #2-1 · Details (TI · LI-SPT-01-01) #3 Start Date/Time | 「Prep 장비에서 바코드 찍은 시간 시점」 | 「Prep 시스템(Sample Pre-treatment)이 Sample Barcode를 읽은 시점」 | 맞음 / 되돌림 | POL-SMP-002 정의 |\n| C3 | Details #2 검사 단계 Start · End Date/Time | 「샘플이 담긴 Plate를 장치에 놓는 시점」 · 「… 장치에서 가져나가는 시점」 | Start 「그 단계의 Module이 Plate를 넘겨받아 Barcode를 읽은 시점」, End 「그 단계 작업이 끝나 Plate가 Module에서 나온 시점」 | 맞음 / 되돌림 | POL-SMP-002 정의 |\n| C4 | Details #3 General 일시 예시 | 2024-07-01 09:00 (L End 2024-07-01 10:30) | 초까지: 2024-07-01 09:00:00 (L End 2024-07-01 10:30:00) | 맞음 / 되돌림 | POL-SMP-002 규칙 4 |\n| C5 | Protocol Info 두 화면 (TI · LI-SPT-01-02 · -03) #2 Protocol Name | 「Run Preparation 단계에서 선택한 프로토콜 명, 선택하지 않으면 Applied된 프로토콜」 | 「그 Sample의 Run에 쓰인 Protocol. Check Test Protocol 단계에서 고른 것, 그 단계가 없었으면 Protocol Setting에서 Apply한 것」 | 맞음 / 되돌림 | POL-SMP-007 규칙 1 · 5 · 8, POL-TST-001 규칙 8 |\n| C6 | Extraction Protocol (TI · LI-SPT-01-03) #3 Standby 표 | Plate 5 · 7 이름 N/A, Action Not use, Plate 8 TIP | Not Used · Not Used · Tip (Extraction Protocol Setting 화면과 같게) | 맞음 / 되돌림 | POL-TST-007 규칙 1 · 4 |\n| C7 | Extraction Protocol #3 Operation 표 | Mixing Time 범위 (0.0 ~ 999.9), Heating 없는 Plate에도 Temp. 값 | Mixing Time (0 ~ 60), Heating 없는 Plate(4 · 5 · 7 · 8)의 Temp. N/A, 예시 값은 Protocol Setting 화면과 같게 | 맞음 / 되돌림 | POL-TST-007 규칙 3 |\n| C8 | Pre-Treatment Protocol (TI · LI-SPT-01-02) #3 Process 2 | g force (RCF) | G Force (RCF) | 맞음 / 되돌림 | Pre-Treatment Protocol Setting 화면 글자 |\n| C9 | Samples T만 (TI-SPT-01) #2 | Items 옆 노출 개수 선택 없음(10개 고정) | Items 오른쪽에 노출 개수 Dropdown (Default 10 items, 10 · 30 · 50 · 100). L은 10개 고정 그대로 | 맞음 / 되돌림 | Common UX Basic Table (COMM-5-g) |\n| C10 | Samples (TI · LI-SPT-01) #1-4 Date | 기간 최대 범위 정의 없음 | 시작일로부터 최대 1년까지 선택 (Default · 미래일자 불가는 그대로) | 맞음 / 되돌림 | Common UX Calendar (COMM-5-d) |\n\n**[3단계에서 한 일]**\n- 8화면(Samples · Details · Protocol Info 둘, T · L)을 Samples_tobe에 모두 그림. 이번 차례: LI-SPT-01 · LI-SPT-01-01을 다 그린 T에서 복제해 L로 바꿈(LNB · GNB L-IOS, L 디스크립션, L 값)\n- 마침 점검(기계 검사)에서 고친 것: Protocol Info - Extraction 두 화면 높이 1080 · Popup 가운데, Details Case 겹침, 번호 표시 자리 5곳, 표 칸 글 상자, Details 화면 표기 글자 2줄, L 화면 MD Figma 링크\n- 작업방: 시스템 구분(T-IOS - 2.1 · L-IOS - 2.1) · 기획 진행 표시(asis 그대로, 2026.04.16 검토 완료) · 메뉴 보드 Samples · 차수 보드 2.1 2차\n- 사용자 확인: 질문 대기 4 · 변경 확인 10 (그 밖에 3단계에서 확인된 변경 C11 ~ C41은 작업 기록 \"변경 확인\" 표에 맞음으로 남김)\n\n규칙 점검: 3단계 마침 점검 지킴 · 화면 나눠 그리기 안 함 - 남은 화면 2개(LI-SPT-01 · LI-SPT-01-01)라 T 복제로 한 세션이 빠름(앞 세션은 서브에이전트 4개로 6화면)"
+    "at": "2026-12-08T18:38:34+09:00",
+    "text": "케이스 3 · 4단계 · 20261207-정다예-samples: 언어셋 정리를 마쳤습니다. 아래 한 가지 답을 받으면 4단계를 닫고 5단계(완료)로 이어 갑니다.\n\n**[답해 주실 것]**\n\nQ38 Protocol Info 화면 예시에 없는 Protocol 값 6개를 이 화면의 언어셋 글자로 남길까요?\n  - 남김 (추천, 같은 메뉴 96-DWP 작업에서 화면에 그리지 않은 Export Popup 글자를 남기기로 한 것과 같음)\n      고르면: 6줄의 언어셋 화면 연결을 그대로 둡니다 (On은 Extraction Protocol 화면 연결로 옮김).\n  - 뺌\n      고르면: 6줄의 언어셋 화면 연결에서 Protocol Info 화면을 뺍니다 (다른 화면이 쓰지 않으면 그 줄은 「삭제」).\n  화면 예시에는 Vortexing · Centrifugation · Transfer Supernatant 공정과 Off만 그려져 있어, Discard Supernatant · Buffer Dispense & Resuspension · Heating Temp. (ºC) · Incubation Time (sec) · PK treatment · On은 화면 글자 표에 없습니다. 규칙대로면 빼지만, 이 화면은 그 Sample에 쓰인 Protocol 설정값을 그대로 보여 주므로 다른 Protocol이면 이 글자들이 보입니다.\n  근거: LID-STN-033 · 034 · 036 · 037 · 039 (TI · LI-SPT-01-02 #3), LID-STN-070 (TI · LI-SPT-01-03 #3), 20261202-서보경-96-dwp 요청자 확인 10\n\n**[한 일]**\n- 언어셋 정리 (4단계 절차 4): 8화면 화면 글자를 언어셋 DB와 대조해 작업 기록 「언어셋」 절에 적음\n  - 신규 8 (모두 DB에 같은 글자 있음: {n} items · No results found. · Modified By · G Force (RCF) · Standby State Setting Conditions · Operation Conditions · Tip · Trolley Name)\n  - 변경 1 (Extraction 표 Action 값 Not use → Not Used)\n  - DB 맞춤: 화면은 그대로이고 언어셋 DB만 화면에 맞춤 — 화면 연결 추가 5묶음(89개), 새 줄 26 (검사 항목 이름, 영어 그대로 · 공통에 있는 6 + 없는 20), 화면 연결 빼기 4묶음 (예전 Extraction 프레임 이름이 -02였던 17줄을 -03으로 옮김 등)\n  - 공통 글자 규칙과 다른 화면 글자: 없음\n- 8화면 화면 MD 「화면 표기 글자」 표에 Language ID 337칸을 채움\n- UI팀에 넘길 것은 만들지 않음 — UI 작업 「대상 아님」(요청자 확인 37)이라 4단계 남긴 것에 「UI 확정 해당 없음」\n- 요청 페이지 「Samples_tobe」는 지금 「Samples_tobe(작업중)」(같은 페이지 5244:6082). 이번 차례는 Figma를 고치지 않음\n\n**[다음]**\n- Q38 답대로 「언어셋」 절을 고치고 → 4단계 마침 점검 → 5단계 (정책서 · 반영 대기 47개 · 언어셋 DB · 화면 변경 이력 반영)\n\n규칙 점검: 4단계 절차 4 지킴 (변경 상태 가리기 · 언어셋 DB 대조 · Language ID 채움, 표에 없는 DB 줄 중 판단이 필요한 6줄만 예외 질문으로 모음). 5단계에서 미리 물을 것을 찾아봄 — IA는 이미 화면과 같고 DS-0045는 결정 상태라 더 물을 것 없음"
   },
   "uid": "JKSB-R019",
   "case": "",
