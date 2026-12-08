@@ -11,8 +11,13 @@ author: 정다예
 client_mode: []
 user_type: [Service, Admin]
 policies: [POL-ACC-002, POL-SYS-003]
-basis: 2026-12-08 14:15 · history 94296fcfe (요청 R014 3단계 시작)
+basis: 2026-12-08 15:08 · history 023bd143f (UX 확정)
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-08 10:01
+  policy: 정책서 @2026-12-08 10:37
+  glossary: 기준데이터 @2026-12-08 13:07
+  screens: 화면 정의서 @2026-12-08 15:05
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-07 16:09
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5449-66
 ---
@@ -111,12 +116,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Account Created Successfully | 화면 1 · 케이스 Case 1-1 | |
-| The user account has been successfully created, and the temporary password has been sent to the registered email address. | 화면 1 · 케이스 Case 1-1 | |
-| OK | 화면 2 · 케이스 Case 1-1 · 케이스 Case 1-2 · 케이스 Case 1-3 | |
-| Account Created | 케이스 Case 1-2 | |
-| The new account has been successfully created. Please copy the generated password and deliver it to the user manually. | 케이스 Case 1-2 | |
-| Once this window is closed, the temporary password cannot be displayed again. | 케이스 Case 1-2 · 케이스 Case 1-3 | |
+| Account Created Successfully | 화면 1 · 케이스 Case 1-1 | LID-STN-284 |
+| The user account has been successfully created, and the temporary password has been sent to the registered email address. | 화면 1 · 케이스 Case 1-1 | LID-STN-285 |
+| OK | 화면 2 · 케이스 Case 1-1 · 케이스 Case 1-2 · 케이스 Case 1-3 | LID-RUN-011 |
+| Account Created | 케이스 Case 1-2 | LID-STN-286 |
+| The new account has been successfully created. Please copy the generated password and deliver it to the user manually. | 케이스 Case 1-2 | LID-STN-287 |
+| Once this window is closed, the temporary password cannot be displayed again. | 케이스 Case 1-2 · 케이스 Case 1-3 | LID-STN-290 |
 | Account Created (Email Delivery Failed) | 케이스 Case 1-3 | |
-| The user account has been successfully created, but the temporary password email could not be sent. | 케이스 Case 1-3 | |
-| Please copy the password below and deliver it to the user manually. | 케이스 Case 1-3 | |
+| The user account has been successfully created, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 1-3 | LID-STN-289 |

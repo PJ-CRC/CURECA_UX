@@ -11,8 +11,13 @@ author: 정다예
 client_mode: []
 user_type: [Service, Admin]
 policies: [POL-ACC-001, POL-ACC-002]
-basis: 2026-12-08 14:15 · history 94296fcfe (요청 R014 3단계 시작)
+basis: 2026-12-08 15:08 · history 023bd143f (UX 확정)
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-08 10:01
+  policy: 정책서 @2026-12-08 10:37
+  glossary: 기준데이터 @2026-12-08 13:07
+  screens: 화면 정의서 @2026-12-08 15:05
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-07 16:09
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5449-64
 ---
@@ -65,6 +70,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 동작
   - 특정 유저 행 클릭 시 <span style="color:red">User Details Popup 노출 : TI-STN-05-03-P</span>
   - <span style="color:red">데이터가 없을 경우 헤더는 유지하고 목록 영역에 안내 문구 노출 : No results found.</span>
+  - <span style="color:red">목록 머리 Checkbox 선택 시 지금 페이지의 행만 모두 선택</span>
 - 정책 참고 : POL-ACC-001
 - 케이스 참고 : TI-STN-05/Case > Case 1, TI-STN-05/Case > Case 2
 
@@ -163,21 +169,22 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Account Setting | 화면 제목 | |
-| User ID, User Name, Email | 화면 1-1 | |
-| User Type | 화면 1-2 · 화면 2-1 | |
-| All | 화면 1-2 · 디스크립션 1-2 · 케이스 Case 1-2 | |
+| Account Setting | 화면 제목 | LID-STN-072 |
+| User ID, User Name, Email | 화면 1-1 | LID-STN-279 |
+| User Type | 화면 1-2 · 화면 2-1 | LID-STN-074 |
+| All | 화면 1-2 · 디스크립션 1-2 · 케이스 Case 1-2 | LID-EVT-003 |
 | Service | 디스크립션 1-2 · 화면 2-1 | |
-| Admin | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | |
-| User | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | |
-| Search | 화면 1 | |
+| Admin | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | LID-STN-076 |
+| User | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | LID-STN-075 |
+| Search | 화면 1 | LID-STN-016 |
 | Items | 화면 2 | |
-| {n} items | 화면 2 (n = 10 · 30 · 50 · 100) | |
-| Delete | 화면 3 | |
-| Add User | 화면 4 | |
-| User Name | 화면 2-1 | |
-| Email | 화면 2-1 | |
-| Registration Date | 화면 2-1 | |
-| Last Login Date | 화면 2-1 | |
-| Modified Date/Time | 화면 2-1 | |
+| {n} items | 화면 2 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
+| Delete | 화면 3 | LID-STN-019 |
+| Add User | 화면 4 | LID-STN-080 |
+| User ID | 화면 2-1 | LID-STN-073 |
+| User Name | 화면 2-1 | LID-STN-280 |
+| Email | 화면 2-1 | LID-CPW-006 |
+| Registration Date | 화면 2-1 | LID-STN-078 |
+| Last Login Date | 화면 2-1 | LID-STN-079 |
+| Modified Date/Time | 화면 2-1 | LID-STN-010 |
 | No results found. | 디스크립션 2 · 케이스 Case 2-1 | LID-STN-015 |

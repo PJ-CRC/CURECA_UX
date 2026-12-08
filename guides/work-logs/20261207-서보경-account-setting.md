@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5293-4474 (작업방 UX-AI-TEST · Account Setting_tobe(작업중) 페이지)
 test: false
 basis_start: 2026-12-07 16:40 · history 8984a3a37
-basis:
+basis: 2026-12-08 15:08 · history 023bd143f (UX 확정)
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-08 10:01
+  policy: 정책서 @2026-12-08 10:37
+  glossary: 기준데이터 @2026-12-08 13:07
+  screens: 화면 정의서 @2026-12-08 15:05
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-07 16:09
 started: 2026-12-07
 ---
 # 작업 기록: Account Setting 메뉴를 tobe 페이지로 옮겨 다시 그리기
@@ -26,10 +26,10 @@ started: 2026-12-07
 | 1. 시작 · 요건 정의 | 2026-12-08 | 요청자 확인 (2026-12-08, 정다예 이어 받음) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-08 | 요청자 확인 (2026-12-08) | 논의 대상 DS-0052 · 0053 · 0054 (결정) |
 | 3. 화면 설계 | 2026-12-08 | 기계 검사 통과 (2026-12-08) | Figma 섹션 4개 · 화면 MD 4개, 질문 대기 Q1 ~ Q9 · 변경 확인 C1 ~ C6 · C25 넘김 |
-| 4. 수정 · 확인 | | | |
+| 4. 수정 · 확인 | | | UX 확정 (2026-12-08) · 내부 검토 반영 (정다예 확정, 고객 검토 질의 없음) · UI 확정 해당 없음 (요건 1 UI 작업 대상 아님) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록 보여 줌, 답 기다림 (질문 대기 Q1 ~ Q9 · 변경 확인 C1 ~ C6 · C25) (다시 읽을 곳: `flow/4-revise-verify.md` 절차 1 · 절차 공통 / 작업 기록 "질문 대기" · "변경 확인")
+이어서 작업할 곳: 4단계 · 언어셋 정리함 (UI팀에 넘길 것 없음: UI 작업 대상 아님), 요청자 확인 Q22 ~ Q24 답 기다림 (다시 읽을 곳: 4단계 절차 4 순서 5 · 절차 6 / 작업 기록 "언어셋" · "요청자 확인")
 
 ## 요청
 
@@ -44,7 +44,7 @@ started: 2026-12-07
 - 요청 상태: 최초
 - 경로 분기 기준 (근거) · 읽는 강도: 8 옮겨 다시 그림 (케이스 3, 바꾸는 요건 없이 asis 화면을 tobe에 다시 그림) · 케이스 3 (다시 그리기)
 - 지나가는 단계: 1 → 2 → 3 → 4 → 5 (요청 글: 이번 요청은 2단계까지 진행)
-- UI 작업: 대상 아님 (케이스 3 기본값, 4단계 UX 확정 때 다시 정함)
+- UI 작업: 대상 아님 (확정 2026-12-08, 정다예. Claude는 화면 요소 · 표기 글자가 바뀌어 「대상」을 제안했으나 요청자가 「대상 아님」 유지)
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
@@ -279,26 +279,26 @@ started: 2026-12-07
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | 임시 비밀번호를 보여 주는 완료 Popup(Account Created · Password Updated, 수동 전달 케이스)을 [X] · [OK]로 닫으면 비밀번호를 다시 볼 수 없는데, 닫기 전에 다시 묻지 않음. 닫을 때 Confirm을 둘지 (기존: 묻지 않고 닫음 / Alert 카탈로그에 그 동작의 Confirm 없음). 먼저 그림: 기존 | TI-STN-05-02-P/Case 1-2 · 1-3, TI-STN-05-03-P/Case 2 1-2 · 1-3 | | T-IOS 단독 | |
-| Q2 | [Password Reset] 뒤 [Save] 때 일반 정보 변경은 Confirm_010을 보이지만 비밀번호 변경은 다시 묻지 않고 바로 저장 뒤 Popup을 보임. 비밀번호 변경 저장에도 Confirm을 둘지. 먼저 그림: 기존 | TI-STN-05-03-P 편집 7 · Case 2 | | T-IOS 단독 | |
-| Q3 | User Details 편집의 User Type 라디오에도 Service를 더할지 (Create New User는 Service로 로그인했을 때만 Service를 보임 — 요청자 답 Q13 안 1). 먼저 그림: 기존(User · Admin. Service 계정을 열면 Service로 보임 — 요청자 답 Q14 안 1) | TI-STN-05-03-P 편집 1 | 정책 수정 범위 1과 이어짐 | T-IOS 단독 | |
-| Q4 | User Details 편집 Email 아래 안내 문구가 계정 생성 문구(`After creating an account, a temporary password will be automatically sent to email.`)와 같음. 계정 수정 화면에서 보일 문구 · 조건 (기존 원본 · 정책서 · Common UX에 없음). 먼저 그림: 기존 | TI-STN-05-03-P 편집 5-1 | | T-IOS 단독 | |
-| Q5 | 목록 머리 Checkbox(전체 선택)를 누를 때 고르는 범위 (지금 페이지의 행 / 검색 결과 전체). COMM-5-q는 Mix Selected 모양만 정함. 먼저 그림: 기존 (머리 Checkbox만 그리고 디스크립션 없음) | TI-STN-05 2 · 3 | | T-IOS 단독 | |
-| Q6 | 비밀번호 변경 완료 Popup(Case 2 1-2) 패널 번호 · 글이 화면과 다름 (패널 2 · 3 · 3-1 · 3-2 · 4 ↔ 화면 번호 표시 1 · 2 · 2-1 · 2-2 · 3 · 4, 타이틀 Temporary Password Issued ↔ 화면 Password Updated, 안내 Copy the generated password and send it to the user. ↔ 화면 Once this window is closed, …). 먼저 그림: 화면 번호 표시 번호에 패널 글을 내용대로 붙이고 글은 원본 그대로 | TI-STN-05-03-P/Case 2 1-2 | | T-IOS 단독 | |
-| Q7 | Text Input Password=On의 Error 상태에 Helper(오류 문구) 칸이 없어 맞는 Variant가 없음. Temporary Password 오류 문구를 글로 따로 그림 (결정표 3-1: Text Input에 맞는 Variant가 없어 Error 상태 + 따로 그린 문구로 그림) | TI-STN-05-01-P/Case 4, TI-STN-05-03-P/Case 1-4 | | T-IOS 단독 | |
-| Q8 | 입력란 옆 버튼([Check ID] · [Generate] · Copy · [Password Reset])의 Size를 COMM-5-c 가르는 법에서 고를 줄이 없음. Square에 맞는 Variant가 없어 입력란 M 높이에 맞춰 Square Outlined M으로 그림 | TI-STN-05-01-P 3-2 · 4-2 · 4-3, TI-STN-05-03-P 편집 3 | | T-IOS 단독 | |
-| Q9 | Text Input Helper는 오류 글(빨강)만 있고 Complete · Disabled에서 숨어, 입력란 아래 회색 안내 문구 상태가 없음. Text Input에 맞는 Variant가 없어 안내 문구를 글로 따로 그림 | TI-STN-05-01-P 4-4 · 6-1, TI-STN-05-03-P 편집 5-1 | | T-IOS 단독 | |
+| Q1 | 임시 비밀번호를 보여 주는 완료 Popup(Account Created · Password Updated, 수동 전달 케이스)을 [X] · [OK]로 닫으면 비밀번호를 다시 볼 수 없는데, 닫기 전에 다시 묻지 않음. 닫을 때 Confirm을 둘지 (기존: 묻지 않고 닫음 / Alert 카탈로그에 그 동작의 Confirm 없음). 먼저 그림: 기존 | TI-STN-05-02-P/Case 1-2 · 1-3, TI-STN-05-03-P/Case 2 1-2 · 1-3 |  | T-IOS 단독 | 2026-12-08 · 기존대로 (묻지 않고 닫음) (정다예) |
+| Q2 | [Password Reset] 뒤 [Save] 때 일반 정보 변경은 Confirm_010을 보이지만 비밀번호 변경은 다시 묻지 않고 바로 저장 뒤 Popup을 보임. 비밀번호 변경 저장에도 Confirm을 둘지. 먼저 그림: 기존 | TI-STN-05-03-P 편집 7 · Case 2 |  | T-IOS 단독 | 2026-12-08 · 두지 않음 (기존대로 바로 저장) (정다예) |
+| Q3 | User Details 편집의 User Type 라디오에도 Service를 더할지 (Create New User는 Service로 로그인했을 때만 Service를 보임 — 요청자 답 Q13 안 1). 먼저 그림: 기존(User · Admin. Service 계정을 열면 Service로 보임 — 요청자 답 Q14 안 1) | TI-STN-05-03-P 편집 1 | 정책 수정 범위 1과 이어짐 | T-IOS 단독 | 2026-12-08 · 화면에는 더하지 않고 디스크립션에만 반영 (정다예) → C30 |
+| Q4 | User Details 편집 Email 아래 안내 문구가 계정 생성 문구(`After creating an account, a temporary password will be automatically sent to email.`)와 같음. 계정 수정 화면에서 보일 문구 · 조건 (기존 원본 · 정책서 · Common UX에 없음). 먼저 그림: 기존 | TI-STN-05-03-P 편집 5-1 |  | T-IOS 단독 | 2026-12-08 · 문구는 같아도 됨, SMTP 미설정 때 다른 문구가 나오는 것만 디스크립션에 씀 (정다예) → C31 |
+| Q5 | 목록 머리 Checkbox(전체 선택)를 누를 때 고르는 범위 (지금 페이지의 행 / 검색 결과 전체). COMM-5-q는 Mix Selected 모양만 정함. 먼저 그림: 기존 (머리 Checkbox만 그리고 디스크립션 없음) | TI-STN-05 2 · 3 |  | T-IOS 단독 | 2026-12-08 · 지금 페이지의 행만 선택 (정다예) → C28 |
+| Q6 | 비밀번호 변경 완료 Popup(Case 2 1-2) 패널 번호 · 글이 화면과 다름 (패널 2 · 3 · 3-1 · 3-2 · 4 ↔ 화면 번호 표시 1 · 2 · 2-1 · 2-2 · 3 · 4, 타이틀 Temporary Password Issued ↔ 화면 Password Updated, 안내 Copy the generated password and send it to the user. ↔ 화면 Once this window is closed, …). 먼저 그림: 화면 번호 표시 번호에 패널 글을 내용대로 붙이고 글은 원본 그대로 | TI-STN-05-03-P/Case 2 1-2 |  | T-IOS 단독 | 2026-12-08 · Figma 번호 표시 4를 정다예가 직접 지움, MD를 맞춤 (정다예) → C32 |
+| Q7 | Text Input Password=On의 Error 상태에 Helper(오류 문구) 칸이 없어 맞는 Variant가 없음. Temporary Password 오류 문구를 글로 따로 그림 (결정표 3-1: Text Input에 맞는 Variant가 없어 Error 상태 + 따로 그린 문구로 그림) | TI-STN-05-01-P/Case 4, TI-STN-05-03-P/Case 1-4 |  | T-IOS 단독 | 2026-12-08 · 지금 그린 대로 (정다예) |
+| Q8 | 입력란 옆 버튼([Check ID] · [Generate] · Copy · [Password Reset])의 Size를 COMM-5-c 가르는 법에서 고를 줄이 없음. Square에 맞는 Variant가 없어 입력란 M 높이에 맞춰 Square Outlined M으로 그림 | TI-STN-05-01-P 3-2 · 4-2 · 4-3, TI-STN-05-03-P 편집 3 |  | T-IOS 단독 | 2026-12-08 · 지금 그린 대로 (정다예) |
+| Q9 | Text Input Helper는 오류 글(빨강)만 있고 Complete · Disabled에서 숨어, 입력란 아래 회색 안내 문구 상태가 없음. Text Input에 맞는 Variant가 없어 안내 문구를 글로 따로 그림 | TI-STN-05-01-P 4-4 · 6-1, TI-STN-05-03-P 편집 5-1 |  | T-IOS 단독 | 2026-12-08 · 지금 그린 대로 (정다예) |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Temporary Password 입력 조건 "최소 8자", "각 문자 유형을 최소 1자 이상 포함" | 입력 조건: 8 ~ 64자, 영문 대문자 · 소문자 · 숫자 · 특수문자, 대소문자 구분. 문자 유형 각 1자 조건 없음 (POL-ACC-006 규칙 1 ~ 4 · 6) | - | TI-STN-05-01-P 4 | POL-ACC-006 규칙 1 · 4 · 6 | T-IOS 단독 | O |  |
-| C2 | Temporary Password 입력 조건 "최소 8자" (최대 없음) | 입력 조건: 8 ~ 64자 (POL-ACC-006 규칙 1 · 6) | - | TI-STN-05-03-P/Case 1 Temporary Password | POL-ACC-006 규칙 1 · 6 | T-IOS 단독 | O |  |
-| C3 | 일반 정보 변경 저장 때 "Confirm_10" | Confirm 노출 : Confirm_010 | - | TI-STN-05-03-P/Case 2 | Alert 카탈로그 Confirm_010, POL-SYS-003 alerts | T-IOS 단독 | - |  |
-| C4 | 목록 10행 고정, 노출 개수 고르기 없음 | Items 바로 오른쪽에 노출 개수 Dropdown, Default 10 items (10 · 30 · 50 · 100 items), 넘치면 Pagination (COMM-5-g Type 1 번호 2 · COMM-5-l) | 노출 개수 Dropdown 글자 `10 items` 더함 | TI-STN-05 2 · 5 | COMM-5-g Type 1 | T-IOS 단독 | O |  |
-| C5 | 검색 결과가 없을 때 정의 없음 | 데이터가 없으면 헤더는 두고 목록 영역에 안내 문구 노출 (COMM-5-g No Data). 문구는 3단계에서 언어셋으로 정함 | - | TI-STN-05 2 | COMM-5-g No Data | T-IOS 단독 | O |  |
-| C6 | Temporary Password 칸 눈 아이콘(Eye_Slash)의 동작 없음 | 보기 버튼 상시 노출, 선택 시 입력값 표시 · 다시 선택 시 마스킹(●) (COMM-5-t Password Input) | - | TI-STN-05-01-P 4, TI-STN-05-03-P/Case 1 Temporary Password | COMM-5-t Password Input | T-IOS 단독 | O |  |
+| C1 | Temporary Password 입력 조건 "최소 8자", "각 문자 유형을 최소 1자 이상 포함" | 입력 조건: 8 ~ 64자, 영문 대문자 · 소문자 · 숫자 · 특수문자, 대소문자 구분. 문자 유형 각 1자 조건 없음 (POL-ACC-006 규칙 1 ~ 4 · 6) | - | TI-STN-05-01-P 4 | POL-ACC-006 규칙 1 · 4 · 6 | T-IOS 단독 | O | 맞음 (2026-12-08) |
+| C2 | Temporary Password 입력 조건 "최소 8자" (최대 없음) | 입력 조건: 8 ~ 64자 (POL-ACC-006 규칙 1 · 6) | - | TI-STN-05-03-P/Case 1 Temporary Password | POL-ACC-006 규칙 1 · 6 | T-IOS 단독 | O | 맞음 (2026-12-08) |
+| C3 | 일반 정보 변경 저장 때 "Confirm_10" | Confirm 노출 : Confirm_010 | - | TI-STN-05-03-P/Case 2 | Alert 카탈로그 Confirm_010, POL-SYS-003 alerts | T-IOS 단독 | - | 맞음 (2026-12-08) |
+| C4 | 목록 10행 고정, 노출 개수 고르기 없음 | Items 바로 오른쪽에 노출 개수 Dropdown, Default 10 items (10 · 30 · 50 · 100 items), 넘치면 Pagination (COMM-5-g Type 1 번호 2 · COMM-5-l) | 노출 개수 Dropdown 글자 `10 items` 더함 | TI-STN-05 2 · 5 | COMM-5-g Type 1 | T-IOS 단독 | O | 맞음 (2026-12-08) |
+| C5 | 검색 결과가 없을 때 정의 없음 | 데이터가 없으면 헤더는 두고 목록 영역에 안내 문구 노출 (COMM-5-g No Data). 문구는 3단계에서 언어셋으로 정함 | 없음 → `No results found.` | TI-STN-05 2 | COMM-5-g No Data | T-IOS 단독 | O | 맞음 (2026-12-08) |
+| C6 | Temporary Password 칸 눈 아이콘(Eye_Slash)의 동작 없음 | 보기 버튼 상시 노출, 선택 시 입력값 표시 · 다시 선택 시 마스킹(●) (COMM-5-t Password Input) | - | TI-STN-05-01-P 4, TI-STN-05-03-P/Case 1 Temporary Password | COMM-5-t Password Input | T-IOS 단독 | O | 맞음 (2026-12-08) |
 | C7 | 2 행 클릭 시 "계정 상세 팝업 노출 : TI-STN-05-02-P" | 행 클릭 시 User Details Popup 노출 : TI-STN-05-03-P | - | TI-STN-05 2 | 반영 대기 TI-STN-05-R01 | T-IOS 단독 | O | 맞음 (기계 검사, 2026-12-08) |
 | C8 | 2 정의 "Admin이 생성한 모든 계정 (Admin, User 포함) 리스트", 2-1 User Type 노출 항목 Admin, User | 2 정의: Service로 로그인하면 모든 계정, Admin으로 로그인하면 Service 계정을 뺀 Admin · User 계정. 2-1 노출 항목 Service, Admin, User. 화면 1행을 Service 계정으로 | 목록 1행 User Type `Admin` → `Service` | TI-STN-05 2 · 2-1 | 반영 대기 TI-STN-05-R04, POL-ACC-001 규칙 6 | T-IOS 단독 | O | 맞음 (기계 검사, 2026-12-08) |
 | C9 | 1-2 드롭다운 리스트 항목 All, Admin, User | All, Service, Admin, User (Service는 Service로 로그인했을 때만) | 드롭다운 항목 `Service` 더함 | TI-STN-05 1-2 | 반영 대기 TI-STN-05-R05 | T-IOS 단독 | O | 맞음 (기계 검사, 2026-12-08) |
@@ -317,13 +317,47 @@ started: 2026-12-07
 | C22 | Case 1-3 패널 유효성 메시지 "Case 2", Tooltip 표출 예시 "Case 3", 안내 문구 참고 "Case 2" | Case 4 · Case 6 · Case 4 | - | TI-STN-05-03-P/Case 1-3 (1 · 1-1 · 1-4) | 1단계 찾은 고칠 점 (뒤 단계용 확인 항목 9) | T-IOS 단독 | - | 맞음 (기계 검사, 2026-12-08) |
 | C23 | Copy Icon 설명 "[3] 영역" | (2) 영역 (임시 비밀번호 노출 필드 번호) | - | TI-STN-05-02-P/Case 1-2 (2-1) · TI-STN-05-03-P/Case 2 1-2 (2-1) | 1단계 찾은 고칠 점 (뒤 단계용 확인 항목 10) | T-IOS 단독 | - | 맞음 (기계 검사, 2026-12-08) |
 | C24 | Case 3-2 제목 "ID 입력 형식이 유효하지 않을 경우" (3-1과 같음) | [Check ID] 버튼 선택 시 : 이미 등록된 ID인 경우 | - | TI-STN-05-01-P/Case 3-2 | 1단계 찾은 고칠 점 (뒤 단계용 확인 항목 11) | T-IOS 단독 | - | 맞음 (기계 검사, 2026-12-08) |
-| C25 | Case 3-3 ID 검증 완료 예시 ID `see` (3자, 입력 조건 미만) | 같은 화면 Case 1-1의 ID `seegene1234` | Case 3-3 ID `see` → `seegene1234` | TI-STN-05-01-P/Case 3-3 | 1단계 찾은 고칠 점 (뒤 단계용 확인 항목 12), POL-ACC-005 규칙 1 | T-IOS 단독 | - |  |
+| C25 | Case 3-3 ID 검증 완료 예시 ID `see` (3자, 입력 조건 미만) | 같은 화면 Case 1-1의 ID `seegene1234` | Case 3-3 ID `see` → `seegene1234` | TI-STN-05-01-P/Case 3-3 | 1단계 찾은 고칠 점 (뒤 단계용 확인 항목 12), POL-ACC-005 규칙 1 | T-IOS 단독 | - | 맞음 (2026-12-08) → C29 |
 | C26 | 공통 글자 규칙(대소문자 · 마침표) 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `ID rules` → `ID Rules` · `4–32 characters are allowed` → `4–32 characters are allowed.` · `Lowercase letters (a-z), numbers (0-9), and _, - are allowed` → `Lowercase letters (a-z), numbers (0-9), and _, - are allowed.` · `Case-insensitive (Uppercase will be auto-converted)` → `Case-insensitive (Uppercase will be auto-converted).` | TI-STN-05-01-P/Case 6 | Common UX 4장 공통 글자 규칙 | T-IOS 단독 | - | 맞음 (Common UX, 2026-12-08) |
 | C27 | 공통 글자 규칙(대소문자 · 마침표) 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Passwords are encrypted for security.` → `Passwords are encrypted for security` (Placeholder, 1단계 뒤 단계용 확인 항목 13) | TI-STN-05-03-P/Case 1-1 | Common UX 4장 공통 글자 규칙 | T-IOS 단독 | - | 맞음 (Common UX, 2026-12-08) |
+| C28 | 목록 머리 Checkbox(전체 선택) 동작 정의 없음 | 2 동작에 「목록 머리 Checkbox 선택 시 지금 페이지의 행만 모두 선택」 더함 | - | TI-STN-05 2 | Q5의 답 | T-IOS 단독 | O | 맞음 (2026-12-08) |
+| C29 | 기존 원본 Case 3-3 · Case 4는 ID 검증 완료 때 입력란 테두리 초록(#00A63E), tobe는 Text Input Complete(회색 테두리)로 그림. 디스크립션에 검증 완료 표시 없음 | 3-2 동작에 「아이디 유효성 검증을 완료한 경우 ID 입력란 테두리를 초록색으로 표시하고 안내 문구 노출」 더함. Case 3-3 · Case 4 ID 입력란 테두리를 초록(#00A63E)으로 (Text Input에 검증 완료 Variant가 없어 Complete 인스턴스 테두리 색을 덮어씀). Case 1-1 · 3-3 · 4 · 5의 안내 문구 This username is available.가 Complete 상태에서 투명(Message 불투명도 0)이라 보이지 않던 것을 보이게 함 | - | TI-STN-05-01-P 3-2 · Case 1-1 · 3-3 · 4 · 5 | C25 확인 때 정다예 요청 (2026-12-08, 「검증 완료 시 필드창 초록색 효과 및 메시지 노출 내용 반영 필요」) | T-IOS 단독 | O | 맞음 (2026-12-08) |
+| C30 | 편집 1 User Type 단일 선택 User 또는 Admin | 편집 1 동작에 「Service로 로그인 시 Service도 노출, User · Admin · Service 중 1개 선택」 더함. 화면에는 그리지 않음 | - | TI-STN-05-03-P 편집 1 | Q3의 답 | T-IOS 단독 | O | 맞음 (2026-12-08) |
+| C31 | 편집 5-1 내용 「SMTP 설정 여부에 따라 다른 문구 노출」만 있음 | SMTP 미설정 시 문구(SMTP setup required to auto-send temporary passwords to this email.)를 디스크립션에 씀 | - | TI-STN-05-03-P 편집 5-1 | Q4의 답 | T-IOS 단독 | - | 맞음 (2026-12-08) |
+| C32 | Case 2 1-2 번호 표시 1 · 2 · 2-1 · 2-2 · 3 · 4 (4는 디스크립션 없음), 설명 글 타이틀 Temporary Password Issued · 내용 The temporary password for this user has been successfully generated · 2-2 Copy the generated password and send it to the user. | 번호 표시 4 지움(정다예가 Figma에서), 설명 글을 화면 글자에 맞춤: 타이틀 Password Updated · 내용 The password has been successfully updated. Please copy the generated password and deliver it to the user manually. · 2-2 Once this window is closed, the temporary password cannot be displayed again. | - | TI-STN-05-03-P/Case 2 1-2 | Q6의 답 | T-IOS 단독 | - | 맞음 (2026-12-08) |
 
 ## 검토 질의
 
 ## 언어셋
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-STN-05 화면 2 | LID-IVT-151 | {n} items | O | 있음 |
+| 신규 | TI-STN-05 디스크립션 2 · 케이스 Case 2-1 | LID-STN-015 | No results found. | O | 있음 |
+| 신규 | TI-STN-05 디스크립션 1-2 · 화면 2-1, TI-STN-05-01-P 화면 2, TI-STN-05-03-P 케이스 Case 3-1 · 3-2 | | Service | O | 없음 |
+| 신규 | TI-STN-05-01-P 케이스 Case 6 | LID-LOG-015 · LID-LOG-016 · LID-LOG-017 · LID-LOG-018 | Password Rules · 8–64 characters are allowed. · Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. · Case-sensitive. (바뀌기 전 표기가 메뉴 파일에 없음) | O | 있음 |
+| 변경 | TI-STN-05-01-P 디스크립션 3-2 · 케이스 Case 3-1 | LID-STN-089 | Only 4-32 characters with lowercase letters, numbers, and symbols (_ , -) are allowed. → Only 4-32 characters with lowercase letters, numbers, and symbols (_, -) are allowed. (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
+| 변경 | TI-STN-05-01-P 케이스 Case 6 | LID-STN-084 | ID rules → ID Rules (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
+| 변경 | TI-STN-05-01-P 케이스 Case 6 | LID-STN-085 | 4–32 characters are allowed → 4–32 characters are allowed. (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
+| 변경 | TI-STN-05-01-P 케이스 Case 6 | LID-STN-086 | Lowercase letters (a-z), numbers (0-9), and _, - are allowed → Lowercase letters (a-z), numbers (0-9), and _, - are allowed. (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
+| 변경 | TI-STN-05-01-P 케이스 Case 6 | LID-STN-087 | Case-insensitive (Uppercase will be auto-converted) → Case-insensitive (Uppercase will be auto-converted). (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
+| 변경 | TI-STN-05-03-P 화면 1 · 디스크립션 1 · 케이스 Case 1-1 · 3-1 | LID-STN-296 | Passwords are encrypted for security. → Passwords are encrypted for security (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
+| DB 맞춤 (추가) | TI-STN-05-01-P 화면 6 · 디스크립션 6 (Placeholder) | | Please enter a valid email address | O | 없음 (마침표 있는 LID-CPW-009는 오류 문구로 같은 화면에 있어 고치지 않음) |
+| DB 맞춤 (CID 추가) | TI-STN-05-01-P | LID-STN-011 | 1개 | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-STN-05-03-P | LID-STN-282 · LID-STN-093 · LID-STN-011 | 3개 | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | TI-STN-05 (DB 비고: 테이블 컬럼) | LID-STN-012 | Details | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-STN-05-02-P (DB 비고: 필드 레이블 · 완료 Popup 비밀번호 표시 · 복사 완료 표시 · 임시 비밀번호 메일 제목 · 본문 · 하단, 메일 프레임은 tobe에 옮기지 않음 — 1단계 Q9) | LID-LOG-003 · LID-STN-093 · LID-LOG-005 · LID-STN-103 · LID-STN-291 · LID-STN-292 · LID-STN-293 · LID-STN-294 · LID-STN-295 · LID-LOG-009 | 10개 | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-STN-05-03-P (DB 비고: 복사 완료 표시) | LID-STN-103 | Copied! | - (제거) | 있음 |
+
+- 화면 MD 표를 고친 것 (화면은 그대로): TI-STN-05 표에 빠진 목록 컬럼 `User ID`(LID-STN-073) 줄을 더함. TI-STN-05-02-P Case 1-3 본문 두 줄을 한 줄로 합침 — 화면은 한 글 상자(두 문단)이고 언어셋 DB LID-STN-289와 같은 글
+- 정하지 않고 묻는 것: 요청자 확인 Q22 ~ Q24 (TI-STN-05 `Items`, 메일 전송 실패 Popup 타이틀, TI-STN-05-03-P의 비밀번호 Tooltip 줄)
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Service | txt | Service | Serviço | Servicio | Servizio | Service | AI 번역 | ES · IT |
+| Please enter a valid email address | txt | Bitte geben Sie eine gültige E-Mail-Adresse ein | Insira um endereço de e-mail válido | Introduzca una dirección de correo electrónico válida | Inserisci un indirizzo e-mail valido | Veuillez saisir une adresse e-mail valide | AI 번역 | ES |
 
 ## 요청자 확인
 
@@ -350,6 +384,9 @@ started: 2026-12-07
 | Q19 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | [Generate] 난수 비밀번호에 특수문자를 넣는지 — 정책 POL-ACC-006 규칙 5 "선택"과 Q3 답 "넣지 않음"이 다름 | TI-STN-05-01-P 4-2 (정책 수정 범위 2, TI-STN-05-01-P-R01) | | 특수문자 넣지 않음 (정다예가 준 [Generate] 조건 원문: 8자, 영문 대문자 · 소문자 · 숫자를 조합해 각 1자 이상) → DS-0053 결정 (정다예, 2026-12-08) |
 | Q20 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | 정책 POL-ACC-002에 "마지막 Service 계정의 User Type은 바꿀 수 없음"을 더할지 | TI-STN-05-03-P 편집 1 (정책 수정 범위 3) | | 더함 → DS-0054 결정 (정다예, 2026-12-08) |
 | Q21 | 2026-12-08 | 2단계 · 절차 6 (질문 4) | 로그인한 User Type(Service · Admin)에 따라 달라지는 곳을 케이스 화면으로 나눠 그릴지 | TI-STN-05 2 · 1-2, TI-STN-05-01-P 2, TI-STN-05-03-P 0 · 편집 1 | | 모두 그림 (정다예, 2026-12-08) |
+| Q22 | 2026-12-08 | 4단계 · 절차 4 (글자를 서로 대어 고름) | 목록 개수 표기: 화면 `Items` + 개수 ↔ 언어셋 DB `{N} of {M} Items` (LID-EVT-044, 이 메뉴의 `Items` LID-STN-006은 삭제로 바뀜) | TI-STN-05 2 | | |
+| Q23 | 2026-12-08 | 4단계 · 절차 4 (글자를 서로 대어 고름) | 메일 전송 실패 Popup 타이틀: 화면 `Account Created (Email Delivery Failed)` · `Password Updated (Email Delivery Failed)` ↔ 언어셋 DB 두 줄 (LID-STN-286 · LID-STN-299 + LID-STN-288 `Email Delivery Failed`) | TI-STN-05-02-P/Case 1-3, TI-STN-05-03-P/Case 2 1-3 | | |
+| Q24 | 2026-12-08 | 4단계 · 절차 4 (변경 상태 가리기) | 비밀번호 규칙 Tooltip 4줄(LID-LOG-015 ~ 018)은 언어셋 DB CID에 TI-STN-05-03-P가 있으나 이 화면 표기 글자 표에 없음 (Case 1-3 (1-1)이 TI-STN-05-01-P Case 6을 가리킴) | TI-STN-05-03-P/Case 1-3 (1-1) | | |
 
 ## 이 작업의 논의 대상
 
