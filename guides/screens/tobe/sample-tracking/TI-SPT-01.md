@@ -214,42 +214,42 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Samples | 화면 제목 | |
-| Sample ID | 화면 1-1 · 화면 2-1 | |
-| Product | 화면 1-2 · 화면 2-1 | |
-| Sample Type | 화면 1-3 · 화면 2-1 | |
-| All | 화면 1-2 · 화면 1-3 · 화면 1-5 · 디스크립션 1-2 · 디스크립션 1-3 · 디스크립션 1-5 | |
-| Date | 화면 1-4 | |
-| Order Date | 화면 1-4 · 디스크립션 1-4 · 화면 2-1 | |
-| Start Date | 디스크립션 1-4 | |
-| End Date | 디스크립션 1-4 | |
-| Status | 화면 1-5 · 화면 2-1 | |
-| Ready | 디스크립션 1-5 · 화면 2-1 | |
-| Not Tested | 디스크립션 1-5 · 화면 2-1 | |
-| Running | 디스크립션 1-5 · 화면 2-1 | |
-| Completed | 디스크립션 1-5 · 화면 2-1 | |
-| Failed | 디스크립션 1-5 · 화면 2-1 | |
-| STAT Only | 화면 1-6 | |
-| Reset | 화면 1 | |
-| Search | 화면 1 | |
-| Items | 화면 2 | |
-| No results found. | 디스크립션 2 | |
-| {n} items | 화면 2-3 · 디스크립션 2-3 (n = 10 · 30 · 50 · 100) | |
-| Export | 화면 3 | |
-| Progress | 화면 2-1 | |
-| Start Date/Time | 화면 2-1 | |
-| End Date/Time | 화면 2-1 | |
-| STAT | 화면 2-1 | |
-| Progress Status | 케이스 Case 2 | |
-| Sample Preparation | 디스크립션 2-1 · 케이스 Case 2 | |
-| Nucleic Acid Extraction | 디스크립션 2-1 · 케이스 Case 2 | |
-| PCR Setup | 디스크립션 2-1 · 케이스 Case 2 | |
-| Plate Sealing | 디스크립션 2-1 · 케이스 Case 2 | |
-| PCR | 디스크립션 2-1 · 케이스 Case 2 | |
-| RP1 | 디스크립션 1-2 · 화면 2-1 | |
-| RP2 | 디스크립션 1-2 · 화면 2-1 | |
-| RP3 | 디스크립션 1-2 · 화면 2-1 | |
-| PB | 디스크립션 1-2 · 화면 2-1 | |
+| Samples | 화면 제목 | LID-SPT-001 |
+| Sample ID | 화면 1-1 · 화면 2-1 | LID-RUN-019 |
+| Product | 화면 1-2 · 화면 2-1 | LID-RUN-023 |
+| Sample Type | 화면 1-3 · 화면 2-1 | LID-STN-023 |
+| All | 화면 1-2 · 화면 1-3 · 화면 1-5 · 디스크립션 1-2 · 디스크립션 1-3 · 디스크립션 1-5 | LID-EVT-003 |
+| Date | 화면 1-4 | LID-TMG-002 |
+| Order Date | 화면 1-4 · 디스크립션 1-4 · 화면 2-1 | LID-RUN-020 |
+| Start Date | 디스크립션 1-4 | LID-SPT-037 |
+| End Date | 디스크립션 1-4 | LID-SPT-038 |
+| Status | 화면 1-5 · 화면 2-1 | LID-SPT-002 |
+| Ready | 디스크립션 1-5 · 화면 2-1 | LID-TMG-037 |
+| Not Tested | 디스크립션 1-5 · 화면 2-1 | LID-DAS-019 |
+| Running | 디스크립션 1-5 · 화면 2-1 | LID-TMG-038 |
+| Completed | 디스크립션 1-5 · 화면 2-1 | LID-TMG-039 |
+| Failed | 디스크립션 1-5 · 화면 2-1 | LID-DAS-018 |
+| STAT Only | 화면 1-6 | LID-RUN-022 |
+| Reset | 화면 1 | LID-EVT-022 |
+| Search | 화면 1 | LID-STN-016 |
+| Items | 화면 2 | LID-STN-006 |
+| No results found. | 디스크립션 2 | LID-STN-015 |
+| {n} items | 화면 2-3 · 디스크립션 2-3 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
+| Export | 화면 3 | LID-EVT-023 |
+| Progress | 화면 2-1 | LID-SPT-003 |
+| Start Date/Time | 화면 2-1 | LID-TMG-004 |
+| End Date/Time | 화면 2-1 | LID-TMG-005 |
+| STAT | 화면 2-1 | LID-RUN-024 |
+| Progress Status | 케이스 Case 2 | LID-SPT-004 |
+| Sample Preparation | 디스크립션 2-1 · 케이스 Case 2 | LID-SPT-024 |
+| Nucleic Acid Extraction | 디스크립션 2-1 · 케이스 Case 2 | LID-SPT-025 |
+| PCR Setup | 디스크립션 2-1 · 케이스 Case 2 | LID-SPT-026 |
+| Plate Sealing | 디스크립션 2-1 · 케이스 Case 2 | LID-SPT-032 |
+| PCR | 디스크립션 2-1 · 케이스 Case 2 | LID-SPT-033 |
+| RP1 | 디스크립션 1-2 · 화면 2-1 | LID-SPT-047 |
+| RP2 | 디스크립션 1-2 · 화면 2-1 | LID-SPT-048 |
+| RP3 | 디스크립션 1-2 · 화면 2-1 | LID-SPT-049 |
+| PB | 디스크립션 1-2 · 화면 2-1 | LID-SPT-050 |
 | SARS2 | 디스크립션 1-2 | |
 | SC2FabR | 디스크립션 1-2 | |
 | RVM | 디스크립션 1-2 | |
@@ -276,17 +276,17 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | BV plus | 디스크립션 1-2 | |
 | STI-EAQ | 디스크립션 1-2 | |
 | STI-7e | 디스크립션 1-2 | |
-| Swab | 디스크립션 1-3 · 화면 2-1 | |
-| Aspirate | 디스크립션 1-3 | |
-| BAL | 디스크립션 1-3 | |
-| Saliva | 디스크립션 1-3 · 화면 2-1 | |
-| Sputum | 디스크립션 1-3 · 화면 2-1 | |
-| Raw stool | 디스크립션 1-3 | |
-| Cary-blair | 디스크립션 1-3 | |
-| eNAT stool | 디스크립션 1-3 · 화면 2-1 | |
-| Fecal swab | 디스크립션 1-3 | |
-| Thinprep | 디스크립션 1-3 · 화면 2-1 | |
-| Surepath | 디스크립션 1-3 · 화면 2-1 | |
-| Cellpreserv | 디스크립션 1-3 | |
-| Urine | 디스크립션 1-3 | |
-| Semen | 디스크립션 1-3 | |
+| Swab | 디스크립션 1-3 · 화면 2-1 | LID-STN-456 |
+| Aspirate | 디스크립션 1-3 | LID-STN-453 |
+| BAL | 디스크립션 1-3 | LID-STN-454 |
+| Saliva | 디스크립션 1-3 · 화면 2-1 | LID-STN-475 |
+| Sputum | 디스크립션 1-3 · 화면 2-1 | LID-STN-477 |
+| Raw stool | 디스크립션 1-3 | LID-STN-458 |
+| Cary-blair | 디스크립션 1-3 | LID-STN-474 |
+| eNAT stool | 디스크립션 1-3 · 화면 2-1 | LID-STN-459 |
+| Fecal swab | 디스크립션 1-3 | LID-STN-457 |
+| Thinprep | 디스크립션 1-3 · 화면 2-1 | LID-STN-479 |
+| Surepath | 디스크립션 1-3 · 화면 2-1 | LID-STN-478 |
+| Cellpreserv | 디스크립션 1-3 | LID-STN-455 |
+| Urine | 디스크립션 1-3 | LID-STN-480 |
+| Semen | 디스크립션 1-3 | LID-STN-476 |
