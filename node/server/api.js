@@ -290,7 +290,9 @@ function noteKey() { const u = core.currentUser(); return u && u.id ? String(u.i
 on('GET', '/api/minutes', ({ T }) => {
   let names = []; try { names = fs.readdirSync(T.minDir).filter((n) => n.toLowerCase().endsWith('.md')); } catch (e) {}
   const list = names.map((n) => { const m = readMinute(path.join(T.minDir, n)); if (m) m.notes = readNotes(T.minDir, String(m.id)); return m; }).filter(Boolean);
-  return { items: sortDescPS(list, (x) => String(x.date || '')), me: noteKey() };
+  // hub: 팀이 회의록을 보낼 BREX Hub 프로젝트({팀}/config/hub.json {base, project, by, at}, 2026-12-08)
+  const hb = core.readJson(path.join(T.hist, 'config', 'hub.json'));
+  return { items: sortDescPS(list, (x) => String(x.date || '')), me: noteKey(), hub: hb && hb.base && hb.project ? { base: String(hb.base), project: String(hb.project), by: String(hb.by || ''), at: String(hb.at || '') } : null };
 });
 
 // ── 일정 연결(Sheet-Conf) — 비밀값(token · 웹 앱 주소)은 내보내지 않는다. Azure 토큰은 이 PC에 있는지만 ──
