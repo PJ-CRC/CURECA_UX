@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 최고관리자
 menu: Instrument (INS)
 cids: [LI-INS-01-T, TI-INS-01-T]
