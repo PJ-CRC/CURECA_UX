@@ -270,6 +270,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | STARMag Universal Cartridge Kit | 화면 7 | |
 | Allplex™ GI-Bacteria(I) Assay | 화면 7 | |
 | Protocol Info | 화면 8 | |
+| Pre-Treatment Protocol | 화면 8 | |
+| Extraction Protocol | 화면 8 | |
 | RP1 | 화면 0 · 디스크립션 1 | |
 | RP2 | 화면 0 · 디스크립션 1 | |
 | RP3 | 화면 0 · 디스크립션 1 | |
