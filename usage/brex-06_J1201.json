@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_J1201",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-08T15:40:25+09:00",
+  "from": "2026-12-08T15:39:38+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "주간 요약: 2026-12-07 (J1201)",
+  "models": {
+    "claude-opus-5-5": 8
+  },
+  "calls": 8,
+  "input": 15,
+  "cacheWrite": 51457,
+  "cacheRead": 402052,
+  "output": 5713,
+  "total": 459237,
+  "usd": 0.6064,
+  "status": "완료",
+  "workMin": 0.7
+}
