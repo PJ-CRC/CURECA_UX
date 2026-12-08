@@ -392,6 +392,8 @@ started: 2026-12-03
 | 변경 | TI-STN-01-03 화면 3 | LID-STN-157 | Minimize turnaround time by prioritizing High-throughput Extraction for device allocation.(*TAT : Turnaround Time) → Minimize turnaround time by prioritizing High-throughput Extraction | O | 있음 (LID-STN-118) |
 | 변경 | TI-STN-01-04 화면 4 · LI-STN-01-04 화면 5 | LID-STN-166 | Suitable for few samples with lower cost. However, TAT may increase as the number of samples increase. → Suitable for few samples with lower cost. However, TAT may increase as the number of samples increases. | O | 없음 |
 | 변경 | LI-STN-01-04 화면 2 | LID-EVT-039 (기준 밖, event-history) | Close → OK | O | 있음 (LID-RUN-011) |
+| 신규 | TI-STN-01-03 화면 2 (C45, 요청자 확인 26) | LID-STN-155 | Tests (화면 `{n} tests` → `{n} Tests`, 옛 소문자 글자는 언어셋 DB에 없음) | O | 있음 (LID-STN-155, CID에 TI-STN-01-03 있음) |
+| 신규 | TI-STN-01-03 화면 2 (C45, 요청자 확인 26) | LID-SPT-001 | Samples (화면 `{n} samples` → `{n} Samples`, 옛 소문자 글자는 언어셋 DB에 없음) | O | 있음 (LID-SPT-001 ref, setting-policy 줄 CID에 TI-STN-01-03 있음) |
 | DB 맞춤 (CID 추가) | TI-STN-01 화면 8 · LI-STN-01 화면 5 | | 96-DWP | - (미번역, 모듈명 · 소모품) | 공통에 있음 (LID-COM-TRM-082) |
 | DB 맞춤 (CID 추가) | LI-STN-01 화면 6 | LID-STN-115 | 1개 (Setting count) | DB 그대로 | 있음 |
 | DB 맞춤 (CID 추가) | TI-STN-01-01 화면 5 · TI-STN-01-02 화면 2 · LI-STN-01-02 화면 2 | LID-EVT-039 | 1개 (Close, 다른 메뉴 event-history) | DB 그대로 | 있음 |
@@ -411,7 +413,7 @@ started: 2026-12-03
 - 화면 표기 글자 표에서 `라벨: 설명`으로 한 줄에 적힌 4줄(NC-PC · PC-NC · 96-DWP · Standard Tube)은 언어셋 DB 줄 둘을 이은 글과 같아 TI-STN-01 · LI-STN-01 표에서 두 줄로 나누고 ID를 채움 (화면은 바뀌지 않음)
 - 공통 글자 규칙으로 표기를 화면에 맞춘 DB 줄: LID-STN-120 1줄 (위 `변경 (표기 규칙)`)
 - 화면 표기 글자 표에 없는 값(검사 항목 · 소모품 · 시약 이름, 수량, C6 ~ C10 · C22 · C42)은 기준데이터 값이라 대조하지 않음. LNB 글자(C44)는 공통 영역이라 보지 않음
-- 요청자 확인 26 (Comparison Simulation 개수 뒤 글자 tests · samples 대소문자)은 답을 받은 뒤 이 표에 적음
+- 요청자 확인 26 (Comparison Simulation 개수 뒤 글자 tests · samples 대소문자): 답 `DB 글자로` (2026-12-08) → 화면 · 화면 MD를 `Tests` · `Samples`로 고침(C45, UX 확정 뒤 고침 · 업데이트 메모에 더함), 위 `신규` 두 줄. 언어셋 DB는 이미 같은 글자라 고칠 것 없음
 
 **새로 넣을 줄** (언어셋 DB 대조가 `없음`이고 `제거`가 아닌 줄만)
 
@@ -455,7 +457,7 @@ started: 2026-12-03
 | 23 | 2026-12-03 | 3단계 · 예외 (Q23, 4단계 절차 1에서 물음 2026-12-08) | 차수 보드 타이틀(릴리즈 차수). 작업규칙 공통 4는 요청자가 알려 주는 값인데 받은 값이 없음 | Policy Setting_tobe 차수 보드 | 기존 asis 보드 값 `2.1 2차`로 그림 | 오늘 날짜로 (2026.12.08) (2026-12-08) |
 | 24 | 2026-12-08 | 4단계 · 절차 3 (Q24) | 최종으로 UX 확정을 할지: 확정함 / 아직 | 요건 1 | | 확정함 (2026-12-08). 기계 검사 다시 하기는 묻지 않음 (절차 1 기계 검사 뒤 고친 화면 없음) |
 | 25 | 2026-12-08 | 4단계 · 절차 3 순서 3 (Q25) | UI 작업 줄: UI 작업 대상 / 대상 아님 (추천 대상 — 배치 · 요소 C31 ~ C36 · C43 · C44, 화면 표기 글자 C4 · C40 · C41 · C6 ~ C10 · C22 · C42) | 요건 1 | | UI 작업 대상 (2026-12-08) |
-| 26 | 2026-12-08 | 4단계 · 절차 4 (예외, 순서 5에서 물음 Q26) | Comparison Simulation (TI-STN-01-03) (2) 개수 뒤 글자: 화면 `675 tests` · `225 samples` (소문자) ↔ 언어셋 DB `Tests` (LID-STN-155) · `Samples` (LID-SPT-001 ref). 대소문자만 다르고 Sample · Test가 용어집 표준어라 어느 쪽이 맞는지 규칙으로 정할 수 없음: 화면 글자로 / DB 글자로 / 다른 글자 / 직접 적음 | TI-STN-01-03 (2) · LID-STN-155 · LID-SPT-001 | 화면 그대로 (소문자), Language ID 비움 | |
+| 26 | 2026-12-08 | 4단계 · 절차 4 (예외, 순서 5에서 물음 Q26) | Comparison Simulation (TI-STN-01-03) (2) 개수 뒤 글자: 화면 `675 tests` · `225 samples` (소문자) ↔ 언어셋 DB `Tests` (LID-STN-155) · `Samples` (LID-SPT-001 ref). 대소문자만 다르고 Sample · Test가 용어집 표준어라 어느 쪽이 맞는지 규칙으로 정할 수 없음: 화면 글자로 / DB 글자로 / 다른 글자 / 직접 적음 | TI-STN-01-03 (2) · LID-STN-155 · LID-SPT-001 | 화면 그대로 (소문자), Language ID 비움 | DB 글자로 (2026-12-08) → C45 |
 
 ## 이 작업의 논의 대상
 
