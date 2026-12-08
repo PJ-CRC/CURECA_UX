@@ -157,12 +157,19 @@
     "delivery-set/report/sheet09.csv",
     "delivery-set/report/sheet09.styles.json",
     "delivery-set/clinician/sheet01.csv",
+    "delivery-set/clinician/sheet01.styles.json",
     "delivery-set/clinician/sheet02.csv",
+    "delivery-set/clinician/sheet02.styles.json",
     "delivery-set/clinician/sheet03.csv",
+    "delivery-set/clinician/sheet03.styles.json",
     "delivery-set/clinician/sheet04.csv",
+    "delivery-set/clinician/sheet04.styles.json",
     "delivery-set/clinician/sheet05.csv",
+    "delivery-set/clinician/sheet05.styles.json",
     "delivery-set/clinician/sheet06.csv",
-    "delivery-set/clinician/sheet07.csv"
+    "delivery-set/clinician/sheet06.styles.json",
+    "delivery-set/clinician/sheet07.csv",
+    "delivery-set/clinician/sheet07.styles.json"
   ],
   "books": {
     "language-set": {
