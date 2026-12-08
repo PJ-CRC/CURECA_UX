@@ -105,6 +105,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
   - Default 조건 동일 시, Sample ID 기준 오름차순
 - 동작
   - 특정 <span style="color:red">Sample</span> 행 클릭 시 <span style="color:red">Sample</span> 상세 노출 : TI-SPT-01-01
+  - <span style="color:red">검색 결과가 없을 경우, 헤더는 유지하고 리스트 영역에 'No results found.' 노출</span>
 - 공통 UX 참고 : COMM-5-g, COMM-5-r
 
 **2-1  리스트 <span style="color:red">노출</span> 항목**
@@ -227,6 +228,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Reset | 화면 1 | |
 | Search | 화면 1 | |
 | Items | 화면 2 | |
+| No results found. | 디스크립션 2 | |
 | {n} items | 화면 2-3 · 디스크립션 2-3 (n = 10 · 30 · 50 · 100) | |
 | Export | 화면 3 | |
 | Progress | 화면 2-1 | |
