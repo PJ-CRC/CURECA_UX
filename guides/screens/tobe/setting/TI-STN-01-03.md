@@ -80,7 +80,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | --- | --- | --- | --- |
 | 1 | Simulation Type | Order Date | 기존 원본 |
 | 1-1 | 일자 | 2026-05-06 | 기존 원본 |
-| 2 | 개수 | Total: 675 tests / 225 samples | 기존 원본 |
+| 2 | 개수 | Total: 675 Tests / 225 Samples | 기존 원본 (`tests` · `samples` → `Tests` · `Samples`, 언어셋 DB 글자 · 요청자 확인 26) |
 | 2 | 검사 항목 코드 10개 | RP1 / RP2 / RP3 / PB / GI-B1 / GI-B2 / GI-V / GI-P / Allplex HPV28 / STI-12 | 기존 원본 (`RB` → `PB`, `HPV28` → `Allplex HPV28`, `glossary/test-items.csv`) |
 | 3 | Total Cost | 6,750 USD / 11,250 USD | 기존 원본 |
 | 3 | Total TAT | 2h 10m / 50m | 기존 원본 |
@@ -92,8 +92,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Comparison Simulation | 화면 제목 | LID-STN-154 |
 | Order Date | 화면 1 | LID-RUN-020 |
 | Total | 화면 2 | LID-SPT-023 |
-| {n} tests | 화면 2 (n = 675) | |
-| {n} samples | 화면 2 (n = 225) | |
+| {n} Tests | 화면 2 (n = 675) | LID-STN-155 |
+| {n} Samples | 화면 2 (n = 225) | LID-SPT-001 |
 | Product | 화면 2 | LID-RUN-023 |
 | Prioritize Cost Reduction | 화면 3 | LID-STN-113 |
 | Prioritize TAT Reduction | 화면 3 | LID-STN-117 |

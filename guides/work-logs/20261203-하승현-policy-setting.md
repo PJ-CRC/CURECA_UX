@@ -376,6 +376,7 @@ started: 2026-12-03
 | C42 | Reagents 예시 10행 `Allplex_GI-B1_Assay` | UI 표기 | Allplex_GI-B1_Assay → Allplex™ GI-Bacteria(I) Assay | TI-STN-01-01 Case 1 | Q9의 답 | - (T 단독) | O | 맞음 (2026-12-08) |
 | C43 | Setting count 라벨이 입력란 위 | 라벨을 입력란 왼쪽 (Text Input Label Position=Left) | | TI-STN-01 #4-2, LI-STN-01 #6 | Q10의 답, COMM-5-t | O | O | 맞음 (2026-12-08) |
 | C44 | L-IOS LNB Setting 하위 첫 항목 `Sub menu` | `Policy Setting` (선택 표시) | Sub menu → Policy Setting | LI-STN-01 0 (LNB) | Q11의 답, IA | - (L만) | O | 맞음 (2026-12-08) |
+| C45 | 개수 뒤 글자 소문자 `675 tests / 225 samples` | 언어셋 DB 글자대로 첫 글자 대문자 (UX 확정 뒤 고침) | tests → Tests · samples → Samples | TI-STN-01-03 #2 | 요청자 확인 26의 답 (DB 글자로) | - (T 단독) | O | 맞음 (2026-12-08) |
 
 ## 검토 질의
 
