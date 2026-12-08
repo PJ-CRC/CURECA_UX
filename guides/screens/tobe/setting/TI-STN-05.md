@@ -65,6 +65,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 동작
   - 특정 유저 행 클릭 시 <span style="color:red">User Details Popup 노출 : TI-STN-05-03-P</span>
   - <span style="color:red">데이터가 없을 경우 헤더는 유지하고 목록 영역에 안내 문구 노출 : No results found.</span>
+  - <span style="color:red">목록 머리 Checkbox 선택 시 지금 페이지의 행만 모두 선택</span>
 - 정책 참고 : POL-ACC-001
 - 케이스 참고 : TI-STN-05/Case > Case 1, TI-STN-05/Case > Case 2
 
