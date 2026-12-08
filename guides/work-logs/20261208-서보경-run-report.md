@@ -1,3 +1,16 @@
+맞음 (기계 검사, 2026-12-08) |
+맞음 (기계 검사, 2026-12-08) |
+맞음 (기계 검사, 2026-12-08) |
+맞음 (기계 검사, 2026-12-08) |
+맞음 (기계 검사, 2026-12-08) |
+맞음 (기계 검사, 2026-12-08) |
+맞음 (기계 검사, 2026-12-08) |
+맞음 (기계 검사, 2026-12-08) |
+맞음 (기계 검사, 2026-12-08) |
+맞음 (기계 검사, 2026-12-08) |
+맞음 (기계 검사, 2026-12-08) |
+맞음 (기계 검사, 2026-12-08) |
+맞음 (기계 검사, 2026-12-08) |
 ---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
@@ -25,11 +38,11 @@ started: 2026-12-08
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-08 | 요청자 확인 (2026-12-08) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-08 | 요청자 확인 (2026-12-08) | 논의 대상 DS-0047 · DS-0049 결정, DS-0048 종료 (하지 않음) |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-08 | 기계 검사 통과 (2026-12-08) | 질문 대기 Q1 ~ Q4 · 변경 확인 C1 ~ C8 (확인 대기), 요청자 확인 Q24 (예외) |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 두 화면 화면 영역 · 케이스 프레임 · 메뉴 표시 · 보드 그림, 패널 · 라벨 · 목록 채우기 작업 J401(03-01) · J400(03-02) 결과 확인할 차례 → 마무리 확인(스크린샷) · 용어 점검 · 마침 점검 (다시 읽을 곳: flow/3-design.md 4-4의 13 · 4-7 · 4-8 · 5 · flow/3-design-case3.md 4-7 · 5 / 작업 기록 "설계" · "컴포넌트 없이 그린 요소" · "질문 대기" · "변경 확인")
+이어서 작업할 곳: 4단계 · 절차 1번 사용자 확인 목록(Q1 ~ Q4 · C1 ~ C8)과 예외 질문 Q24 보냄, 답 기다림 (다시 읽을 곳: flow/4-revise-verify.md 절차 1번 · 「화면 수정 규칙」 / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인")
 
 ## 요청
 
@@ -223,6 +236,7 @@ started: 2026-12-08
 | 콘텐츠 영역 바탕 (바탕 도형) | 화면 콘텐츠 바탕 | TI-INF-03-01 0 | 기존 화면에서 따옴 (3543:503757 복제) | Rectangle 1701×1031 · 모서리 0 · #E9EDF4 · 도형 1 · 글자 0 · 인스턴스 0 (데이터 없는 틀) | [5370:8](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-8) |
 | 화면 제목 (글자) | Run Report 제목 | TI-INF-03-01 0 | 기존 화면에서 따옴 (3543:503759 복제) | 글 1 (Inter Bold 24, #000000) — Common UX에 없음 (화면 제목, COMM-2-a · 3-a는 틀만) | [5370:9](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-9) |
 | 검색 영역 바탕 (바탕 도형) | 검색 조건 바탕 | TI-INF-03-01 1 | 기존 화면에서 따옴 (3543:503760 복제). 안의 입력 칸 · 버튼은 Common UX (Text Input · Dropdown · Square) | Rectangle 1639×68 · 모서리 0 · #FFFFFF · 도형 1 (데이터 없는 틀) | [5370:10](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-10) |
+| 목록 바탕 (바탕 도형) | 목록 · 페이지 바탕 | TI-INF-03-01 2 · 3 | 기존 화면에서 따옴 (3543:503771 table/row-base 바탕 값으로) | Rectangle 1639×746 · #FFFFFF · 테두리 없음 (데이터 없는 틀) | [5379:1968](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5379-1968) |
 | 목록 요약 줄 (요약 줄 틀) | Items · 개수 | TI-INF-03-01 2 | 기존 화면에서 따옴 (3543:503772 복제, 안의 예전 Dropdown Outlined · 숨긴 Worklist는 지우고 Common UX Dropdown을 둠) | 1639×56 · #FFFFFF · 테두리 #E3EBF2 1 · 글자 2 (Items · 638) · 인스턴스 0 | [5370:7](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-7) |
 | 체크박스 칸 (선택 컨트롤 칸, Table/Header Cell · Table/Cell은 글자만) | [Download] 대상 선택 · 전체 선택 | TI-INF-03-01 2-1 체크박스 칸 11 (머리 1 · 행 10) | 기존 화면에서 따옴 (칸 틀, 색 · 테두리는 Table/Header Cell · Table/Cell과 같게). 안은 Common UX Square Checkbox | 80×36 · 80×48, 인스턴스 Square Checkbox 1 | [5370:7](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-7) |
 | End Status 칸 (상태 칸, Table/Cell은 글자만) | Batch 종료 상태 표시 | TI-INF-03-01 2-1 End Status 칸 10 | 기존 화면에서 따옴 (칸 틀). 안은 Common UX Status/Batch | 225×48, 인스턴스 Status/Batch 1 | [5370:7](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-7) |
@@ -245,7 +259,9 @@ started: 2026-12-08
 - Case 1 원본 프레임에는 노란 띠가 없고 제목 띠와 조각만 있음. 노란 띠 조건은 asis 화면 MD 케이스 표 「조건」 칸(Instrument Error 0건)
 - Case 1 원본 패널은 화면 정보와 디스크립션 0만 있어 옮길 설명이 없음 (Case/Description 두지 않음)
 - 원본 TI-INF-03-02 화면 번호 표시가 「4-1」인데 디스크립션 번호는 「4-3」(4-1 · 4-2 없음). 번호 표시를 디스크립션 번호 4-3으로 맞춤 → C27
-- 원본 TI-INF-03-02에 (2-3) Tests by Process 번호 표시가 없음. 디스크립션 2-3이 있어 「Tests by Process」 제목 왼쪽에 번호 표시를 더함 (규칙에 없어 판단)
+- 원본 TI-INF-03-02 번호 표시 (2-2) · (2-3) · (3-1) · (3-2) · (3-3)이 제목 앞 「❖」 글자를 덮어 글자 바로 왼쪽으로 24 ~ 26px 옮김 (C18)
+- 사용자 확인 라벨은 번호 오른쪽이 제목 글을 가리는 곳(1-1 · 1-3 · 2-2 · 3-2 · 3-3)은 왼쪽에 둠 (리포트 바깥 여백이면 화면 바탕 프레임에 둠). 03-01 (2)는 네 방향 모두 글을 가려 오른쪽에 둠
+- 따온 리포트 글꼴 Pretendard → Inter (예전 라이브러리 인스턴스 안 글 포함)
 - 원본 TI-INF-03-02 End Status 태그(예전 Tag Status)는 Common UX Status/Batch(Failed)로 바꿈 (결정표 3-1 ①)
 - GNB · LNB는 T-IOS (Single), 열린 메뉴 Information, Run Report Selected (asis는 예전 LNB · GNB)
 - [Search] · [Reset]은 Common UX Size M (asis L), [Download]는 Square Filled S Disabled (디스크립션 Default 비활성, asis Outlined Enabled) — 재료만 바뀜
