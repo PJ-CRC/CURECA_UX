@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4138-20732 (Instrument_tobe(완료))
 test: false
 basis_start: 2026-12-08 14:24 · history 4e2fa74f9
-basis:
+basis: 2026-12-08 14:34 · history a17f532ed
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-07 13:28
+  policy: CURECA 정책서 @2026-12-08 10:34
+  glossary: 기준데이터 @2026-12-08 13:05
+  screens: 화면 정의서 @2026-12-08 14:28
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-07 16:09
 started: 2026-12-08
 ---
 # 작업 기록: Overview Tab Event Tooltip 표시 기준(Error 우선) 디스크립션 반영
