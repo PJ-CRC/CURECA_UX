@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-08T10:06:33+09:00",
+  "reportAt": "2026-12-08T10:07:33+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "working",
   "msg": "처리 중: PENDING R016 · 강도 medium",
-  "statusAt": "2026-12-08T10:06:30+09:00",
+  "statusAt": "2026-12-08T10:07:31+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -814,14 +814,6 @@
       "end": "2026-12-01T10:26:53+09:00",
       "ok": true,
       "sec": 558
-    },
-    {
-      "at": "2026-12-01T10:07:01+09:00",
-      "what": "PENDING R005 · 강도 medium",
-      "resume": false,
-      "end": "2026-12-01T10:16:59+09:00",
-      "ok": true,
-      "sec": 597
     }
   ],
   "watcherAt": "2026-12-08T09:47:55+09:00"
