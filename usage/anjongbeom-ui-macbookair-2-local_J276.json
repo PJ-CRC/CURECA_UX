@@ -1,0 +1,30 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_J276",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T14:34:23+09:00",
+  "from": "2026-12-08T14:33:44+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "연관 항목 찾기: STAgora 작업규칙 (J276)",
+  "models": {
+    "claude-opus-5-5": 8
+  },
+  "calls": 8,
+  "input": 16,
+  "cacheWrite": 48051,
+  "cacheRead": 363939,
+  "output": 3728,
+  "total": 415734,
+  "usd": 0.5318,
+  "status": "완료",
+  "workMin": 0.6
+}
