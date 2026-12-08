@@ -11,8 +11,8 @@ author: 정다예
 client_mode: []
 user_type: [Service, Admin, User]
 policies: [POL-SMP-002, POL-SMP-005, POL-SMP-010, POL-COM-006]
-basis: 2026-12-03 19:17 · history c7bcf26f4
-basis_versions: rules @2026-12-03 (3단계는 작업규칙_CURECA-3단계-다시쓰기 step3 · step3-case3, 요청자 지정) · policy · glossary · screens · common_ux @basis 시각
+basis: 2026-12-08 10:22 · history d31826b08
+basis_versions: rules CURECA 작업규칙 @2026-12-07 13:28 (3단계는 작업규칙_CURECA-3단계-다시쓰기 step3 · step3-case3, 요청자 지정) · policy 정책서 @2026-12-07 17:51 · glossary 기준데이터 @2026-12-07 18:29 · screens 화면 정의서 @2026-12-08 10:18 · common_ux Common UX (common-ux/comm-index.md) @2026-12-07 16:09
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5142-2
 ---
