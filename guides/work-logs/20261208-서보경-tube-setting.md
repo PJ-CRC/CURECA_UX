@@ -1,4 +1,4 @@
----
+| 이대로 진행 · 2단계로 (2026-12-08) || 반영 (2026-12-08) || 안 1 기존 삭제 확인 창 같이 씀 — Confirm_036 (2026-12-08) || Tube Setting (2026-12-08) || Tube Setting Details (2026-12-08) |---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · Tube Setting (SVS)
@@ -23,13 +23,13 @@ started: 2026-12-08
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-12-08 | 요청자 확인 (2026-12-08) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5번 요건 목록 확인(질문 6 · 7, 예외 Q1)을 보냄, 답 기다림 (다시 읽을 곳: flow/1-requirements.md 절차 5번 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "대상 화면의 반영 대기 항목" · "요청자 확인")
+이어서 작업할 곳: 2단계 · 절차 1번부터 (1단계 끝, 요청자 답 Q1 ~ Q5 반영)
 
 ## 요청
 
@@ -94,14 +94,15 @@ started: 2026-12-08
 | 9 | 5. 대상 화면에서 찾은 고칠 점: 목록 검색 입력 안내 `Enter LIS code` · `Enter system code` → `Enter LIS Code` · `Enter System Code` (상세 화면과 같게), 목록 머리 `Cap size (mm)` → `Cap Size (mm)` (상세와 같게) | TI-SVS-01 · LI-SVS-01 #1 · 목록 머리 | 3단계 | |
 | 10 | 5. 대상 화면에서 찾은 고칠 점: 예시 값 `SYS-0010` → `SYS-010` | TI-SVS-01 · LI-SVS-01 목록 10번째 줄 | 3단계 | |
 | 11 | 5. 대상 화면에서 찾은 고칠 점: L 세부정의 예시 화면에 L에는 없는 [Add]가 그려짐 → [Add] 뺌 | LI-SVS-01 / 세부정의 | 3단계 | |
+| 12 | 3. 이번에 넣기로 한 `대기 (확인 필요)` 항목: TI-SVS-01-R02 입력 값 조건 (System Code · LIS Code 형식 · 중복 허용, Height · Cap Size · Body Size 입력 범위) — POL-TST-009 · 기준데이터로 풀리는지 봄, 못 풀면 3단계 질문 대기 | TI-SVS-01-P Modify #2 · TI-SVS-01-R02 | 2단계 | |
 
 ## 대상 화면의 반영 대기 항목
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 IA (기준 자료 변경) | Sample Tube Setting (TI-SVS-01) | TI-SVS-01-R01 | 화면 이름 "Sample tube Setting", IA "Tube Setting" | 하나로 통일 → 안 1 IA대로 「Tube Setting」 (패널 화면 이름 · 경로 Setting > Tube Setting, L 짝 화면 같게) / 안 2 「Sample Tube Setting」 (IA를 고침). 상세 Popup 이름도 IA "Details" · 화면 "Sample tube details"로 달라 함께 정함 → 예외 Q1 | |
-| 2 Alert 카탈로그 (기준 자료 변경) | Sample Tube Details (TI-SVS-01-P) | TI-SVS-01-P-R01 | [Delete] → Confirm_009 (Local storage detected. 로컬 드라이브 경고) | 삭제 확인 Confirm으로 바꿈 → 안 1 Confirm_036 (Would you like to delete? / Deleted items cannot be restored. · Delete / Cancel), 사용 화면에 TI-SVS-01-P 더함 / 안 2 새 Confirm (Delete this tube setting? / Deleted tube settings cannot be restored. · Delete / Cancel) | |
-| 3 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Sample Tube Setting (TI-SVS-01) | TI-SVS-01-R02 | 입력 값 조건(코드 형식, 치수 범위, 중복 여부)이 목록 화면에 없음 | 2 · 3단계에서 정함: System Code · LIS Code 형식과 중복 허용, Height · Cap Size · Body Size 입력 범위를 POL-TST-009에 넣고 Modify 화면 디스크립션에 풀어 씀 (정의 없음) | |
+| 1 IA (기준 자료 변경) | Sample Tube Setting (TI-SVS-01) | TI-SVS-01-R01 | 화면 이름 "Sample tube Setting", IA "Tube Setting" | 「Tube Setting」 (패널 화면 이름 · 경로 Setting > Tube Setting, LI-SVS-01 같게), 상세 Popup 「Tube Setting Details」 (TI-SVS-01-P · LI-SVS-01-P, IA "Details"는 그대로) | 반영 (2026-12-08 요청자 답 Q2 · Q1) |
+| 2 Alert 카탈로그 (기준 자료 변경) | Sample Tube Details (TI-SVS-01-P) | TI-SVS-01-P-R01 | [Delete] → Confirm_009 (Local storage detected. 로컬 드라이브 경고) | 보기 #4 [Delete] → Confirm_036 (Would you like to delete? / Deleted items cannot be restored. · Delete / Cancel), 카탈로그 Confirm_036 사용 화면에 TI-SVS-01-P 더함 | 반영 (2026-12-08 요청자 답 Q3 안 1) |
+| 3 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Sample Tube Setting (TI-SVS-01) | TI-SVS-01-R02 | 입력 값 조건(코드 형식, 치수 범위, 중복 여부)이 목록 화면에 없음 | 2 · 3단계에서 정함: System Code · LIS Code 형식과 중복 허용, Height · Cap Size · Body Size 입력 범위를 POL-TST-009에 넣고 Modify 화면 디스크립션에 풀어 씀 (정의 없음) | 반영 (2026-12-08 요청자 답 Q4) |
 
 ## 근거
 
