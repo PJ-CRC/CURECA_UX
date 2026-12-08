@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261208-100911",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-08T10:09:11+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "96-DWP_tobe(3단계 완료 > 대기)",
+  "frame": "TI-SPT-02-01/Case",
+  "nodeId": "5147:2662",
+  "type": "",
+  "text": "96-DWP Details 사용자 확인 답 반영 (TI-SPT-02-01/Case)",
+  "note": "4단계 사용자 확인 답 반영 (20261202-서보경-96-dwp): 풀린 Q2 사용자 확인 라벨을 지움 (Case 3 그림은 그대로)",
+  "shot": "shots/daye_20261208-100911.jpg"
+}
