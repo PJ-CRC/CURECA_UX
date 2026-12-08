@@ -2,11 +2,11 @@
   "id": "brex-gram-2_R004",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-08T12:57:00+09:00",
+  "status": "진행 중",
+  "at": "2026-12-08T12:57:33+09:00",
   "createdAt": "2026-12-08T11:23:46+09:00",
   "by": "하승현",
-  "doneBy": "하승현",
+  "doneBy": "Claude",
   "pc": "BREX_GRAM_2",
   "reqId": "R004",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,44 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "다시 진행해줘.\n질문 물어봐.",
-  "note": "",
+  "note": "작업 기록 20261203-하승현-policy-setting 이어 가기 - Q26 답(DB 글자로) 반영\n\n작업 기준: basis 2026-12-08 12:50 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 (규칙 저장소 Common UX 가이드를 작업규칙대로 읽음) · 기준데이터 없음 · 화면 정의서 없음",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "5082:6",
-      "name": "TI-STN-01"
-    },
-    {
-      "nodeId": "5082:7",
-      "name": "TI-STN-01-01"
-    },
-    {
-      "nodeId": "5082:8",
-      "name": "TI-STN-01-02"
-    },
-    {
-      "nodeId": "5082:9",
-      "name": "TI-STN-01-03"
-    },
-    {
-      "nodeId": "5082:10",
-      "name": "TI-STN-01-04"
-    },
-    {
-      "nodeId": "5082:15",
-      "name": "LI-STN-01"
-    },
-    {
-      "nodeId": "5082:16",
-      "name": "LI-STN-01-02"
-    },
-    {
-      "nodeId": "5082:17",
-      "name": "LI-STN-01-04"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
