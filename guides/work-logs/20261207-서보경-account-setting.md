@@ -343,14 +343,19 @@ started: 2026-12-07
 | 변경 | TI-STN-05-01-P 케이스 Case 6 | LID-STN-087 | Case-insensitive (Uppercase will be auto-converted) → Case-insensitive (Uppercase will be auto-converted). (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
 | 변경 | TI-STN-05-03-P 화면 1 · 디스크립션 1 · 케이스 Case 1-1 · 3-1 | LID-STN-296 | Passwords are encrypted for security. → Passwords are encrypted for security (표기 규칙) | O | 없음 (표기 규칙, 그 줄을 고침) |
 | DB 맞춤 (추가) | TI-STN-05-01-P 화면 6 · 디스크립션 6 (Placeholder) | | Please enter a valid email address | O | 없음 (마침표 있는 LID-CPW-009는 오류 문구로 같은 화면에 있어 고치지 않음) |
+| DB 맞춤 (추가) | TI-STN-05-02-P 케이스 Case 1-3 (Popup 타이틀) | | Account Created (Email Delivery Failed) | O | 없음 (Q23 답: 다른 글자) |
+| DB 맞춤 (추가) | TI-STN-05-03-P 케이스 Case 2 1-3 (Popup 타이틀) | | Password Updated (Email Delivery Failed) | O | 없음 (Q23 답: 다른 글자) |
+| DB 맞춤 (CID 추가) | TI-STN-05 | LID-STN-006 | 1개 (Items, Q22 답: 화면 글자로 — 이 메뉴 파일의 삭제 줄을 다시 씀) | DB 그대로 | 있음 |
 | DB 맞춤 (CID 추가) | TI-STN-05-01-P | LID-STN-011 | 1개 | DB 그대로 | 있음 |
 | DB 맞춤 (CID 추가) | TI-STN-05-03-P | LID-STN-282 · LID-STN-093 · LID-STN-011 | 3개 | DB 그대로 | 있음 |
 | DB 맞춤 (제거) | TI-STN-05 (DB 비고: 테이블 컬럼) | LID-STN-012 | Details | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-STN-05 (DB 비고: 목록 개수, Q22 답) | LID-EVT-044 | {N} of {M} Items | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-STN-05-02-P · TI-STN-05-03-P (DB 비고: 메일 전송 실패 소제목, Q23 답) | LID-STN-288 | Email Delivery Failed | - (제거) | 있음 |
 | DB 맞춤 (제거) | TI-STN-05-02-P (DB 비고: 필드 레이블 · 완료 Popup 비밀번호 표시 · 복사 완료 표시 · 임시 비밀번호 메일 제목 · 본문 · 하단, 메일 프레임은 tobe에 옮기지 않음 — 1단계 Q9) | LID-LOG-003 · LID-STN-093 · LID-LOG-005 · LID-STN-103 · LID-STN-291 · LID-STN-292 · LID-STN-293 · LID-STN-294 · LID-STN-295 · LID-LOG-009 | 10개 | - (제거) | 있음 |
 | DB 맞춤 (제거) | TI-STN-05-03-P (DB 비고: 복사 완료 표시) | LID-STN-103 | Copied! | - (제거) | 있음 |
 
 - 화면 MD 표를 고친 것 (화면은 그대로): TI-STN-05 표에 빠진 목록 컬럼 `User ID`(LID-STN-073) 줄을 더함. TI-STN-05-02-P Case 1-3 본문 두 줄을 한 줄로 합침 — 화면은 한 글 상자(두 문단)이고 언어셋 DB LID-STN-289와 같은 글
-- 정하지 않고 묻는 것: 요청자 확인 Q22 ~ Q24 (TI-STN-05 `Items`, 메일 전송 실패 Popup 타이틀, TI-STN-05-03-P의 비밀번호 Tooltip 줄)
+- 요청자 확인 Q22 ~ Q24 답대로 정리함: `Items`는 화면 글자로(LID-STN-006), 메일 전송 실패 타이틀은 다른 글자(새 줄 2), TI-STN-05-03-P 표에 비밀번호 Tooltip 4줄(LID-LOG-015 ~ 018)을 더함
 
 **새로 넣을 줄**
 
@@ -358,6 +363,8 @@ started: 2026-12-07
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Service | txt | Service | Serviço | Servicio | Servizio | Service | AI 번역 | ES · IT |
 | Please enter a valid email address | txt | Bitte geben Sie eine gültige E-Mail-Adresse ein | Insira um endereço de e-mail válido | Introduzca una dirección de correo electrónico válida | Inserisci un indirizzo e-mail valido | Veuillez saisir une adresse e-mail valide | AI 번역 | ES |
+| Account Created (Email Delivery Failed) | title | Konto erstellt (E-Mail-Versand fehlgeschlagen) | Conta Criada (Falha no Envio do E-mail) | Cuenta Creada (Error en el Envío del Correo Electrónico) | Account Creato (Invio E-mail Non Riuscito) | Compte créé (Échec de l'envoi de l'e-mail) | AI 번역 | ES |
+| Password Updated (Email Delivery Failed) | title | Passwort aktualisiert (E-Mail-Versand fehlgeschlagen) | Senha Atualizada (Falha no Envio do E-mail) | Contraseña Actualizada (Error en el Envío del Correo Electrónico) | Password Aggiornata (Invio E-mail Non Riuscito) | Mot de passe mis à jour (Échec de l'envoi de l'e-mail) | AI 번역 | ES |
 
 ## 요청자 확인
 
@@ -384,9 +391,9 @@ started: 2026-12-07
 | Q19 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | [Generate] 난수 비밀번호에 특수문자를 넣는지 — 정책 POL-ACC-006 규칙 5 "선택"과 Q3 답 "넣지 않음"이 다름 | TI-STN-05-01-P 4-2 (정책 수정 범위 2, TI-STN-05-01-P-R01) | | 특수문자 넣지 않음 (정다예가 준 [Generate] 조건 원문: 8자, 영문 대문자 · 소문자 · 숫자를 조합해 각 1자 이상) → DS-0053 결정 (정다예, 2026-12-08) |
 | Q20 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | 정책 POL-ACC-002에 "마지막 Service 계정의 User Type은 바꿀 수 없음"을 더할지 | TI-STN-05-03-P 편집 1 (정책 수정 범위 3) | | 더함 → DS-0054 결정 (정다예, 2026-12-08) |
 | Q21 | 2026-12-08 | 2단계 · 절차 6 (질문 4) | 로그인한 User Type(Service · Admin)에 따라 달라지는 곳을 케이스 화면으로 나눠 그릴지 | TI-STN-05 2 · 1-2, TI-STN-05-01-P 2, TI-STN-05-03-P 0 · 편집 1 | | 모두 그림 (정다예, 2026-12-08) |
-| Q22 | 2026-12-08 | 4단계 · 절차 4 (글자를 서로 대어 고름) | 목록 개수 표기: 화면 `Items` + 개수 ↔ 언어셋 DB `{N} of {M} Items` (LID-EVT-044, 이 메뉴의 `Items` LID-STN-006은 삭제로 바뀜) | TI-STN-05 2 | | |
-| Q23 | 2026-12-08 | 4단계 · 절차 4 (글자를 서로 대어 고름) | 메일 전송 실패 Popup 타이틀: 화면 `Account Created (Email Delivery Failed)` · `Password Updated (Email Delivery Failed)` ↔ 언어셋 DB 두 줄 (LID-STN-286 · LID-STN-299 + LID-STN-288 `Email Delivery Failed`) | TI-STN-05-02-P/Case 1-3, TI-STN-05-03-P/Case 2 1-3 | | |
-| Q24 | 2026-12-08 | 4단계 · 절차 4 (변경 상태 가리기) | 비밀번호 규칙 Tooltip 4줄(LID-LOG-015 ~ 018)은 언어셋 DB CID에 TI-STN-05-03-P가 있으나 이 화면 표기 글자 표에 없음 (Case 1-3 (1-1)이 TI-STN-05-01-P Case 6을 가리킴) | TI-STN-05-03-P/Case 1-3 (1-1) | | |
+| Q22 | 2026-12-08 | 4단계 · 절차 4 (글자를 서로 대어 고름) | 목록 개수 표기: 화면 `Items` + 개수 ↔ 언어셋 DB `{N} of {M} Items` (LID-EVT-044, 이 메뉴의 `Items` LID-STN-006은 삭제로 바뀜) | TI-STN-05 2 |  | 화면 글자로 (Items, Common UX COMM-5-g) (정다예, 2026-12-08) |
+| Q23 | 2026-12-08 | 4단계 · 절차 4 (글자를 서로 대어 고름) | 메일 전송 실패 Popup 타이틀: 화면 `Account Created (Email Delivery Failed)` · `Password Updated (Email Delivery Failed)` ↔ 언어셋 DB 두 줄 (LID-STN-286 · LID-STN-299 + LID-STN-288 `Email Delivery Failed`) | TI-STN-05-02-P/Case 1-3, TI-STN-05-03-P/Case 2 1-3 |  | 다른 글자 (타이틀 한 줄로 새로 넣음) (정다예, 2026-12-08) |
+| Q24 | 2026-12-08 | 4단계 · 절차 4 (변경 상태 가리기) | 비밀번호 규칙 Tooltip 4줄(LID-LOG-015 ~ 018)은 언어셋 DB CID에 TI-STN-05-03-P가 있으나 이 화면 표기 글자 표에 없음 (Case 1-3 (1-1)이 TI-STN-05-01-P Case 6을 가리킴) | TI-STN-05-03-P/Case 1-3 (1-1) |  | TI-STN-05-03-P 표에 더함 (정다예, 2026-12-08) |
 
 ## 이 작업의 논의 대상
 
