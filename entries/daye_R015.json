@@ -2,11 +2,11 @@
   "id": "daye_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-08T11:44:30+09:00",
+  "status": "대기",
+  "at": "2026-12-08T12:55:19+09:00",
   "createdAt": "2026-12-08T10:43:38+09:00",
   "by": "정다예",
-  "doneBy": "Claude",
+  "doneBy": "정다예",
   "pc": "DAYE",
   "reqId": "R015",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,21 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서",
-  "note": "케이스 3 · 1 ~ 2단계 · 20261202-서보경-pcr-plate — 1단계를 마치고 2단계 근거 · 분석을 끝냈습니다. 정책 걸린 화면 하나만 정해 주세요 · 서보경의 작업 이어 받음\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ1 정책서 > POL-SMP-002 검사 시작·종료 시각 · POL-SMP-005 Sample 단위와 Product 단위 표기의 걸린 화면에 PCR Plate Details를 더할까요?\n  - 이대로 결정 (추천, 두 정책 규칙이 Details에 그대로 쓰임)\n      고르면: 두 정책 걸린 화면 목록에 Details (TI-SPT-03-01 · LI-SPT-03-01)가 더해집니다. 규칙 문장은 그대로이고, Details 디스크립션 끝에 두 정책 ID가 붙습니다(5단계 완료 때 정책서 반영).\n  - 논의 중으로 둠\n      고르면: 걸린 화면 목록은 그대로 둡니다. Details 디스크립션은 정책 ID 없이 씁니다.\n  Details는 Progress 탭에 단계별 Start · End Date/Time(POL-SMP-002)을, Plate Info와 리스트에 Product 단위 개수(POL-SMP-005)를 보여 주는데, 두 정책의 걸린 화면에는 목록 화면만 있습니다. 96-DWP Details도 같은 까닭으로 더했습니다.\n  근거: DS-0051 · POL-SMP-002 정의 표 Plate·검사 단계 · POL-SMP-005 규칙 2 · 요청자 확인 7\n\nQ2 3단계(화면 설계 · Figma 그리기)로 넘어갈까요?\n  - 넘어감\n      고르면: 화면 MD 4개를 쓰고 PCR Plate_tobe 페이지에 T · L 두 쌍을 그립니다.\n  - 여기서 멈춤\n      고르면: 2단계에서 멈추고 기다립니다 (서보경 님 처음 요청 글은 「이번엔 2단계까지」).\n\n**[2단계에서 본 것]**\n- 읽은 강도: 요건 1 · 케이스 3 다시 그리기 — 걸린 정책 5개(POL-SMP-002 · 005 · 010 · 012 · POL-COM-006)와 그 정책이 가리키는 자료, Module 문서, 권한 · 모드 표, 정책이 없는 요소의 Common UX 조건\n- **기존 화면이 정책과 다름** (3단계에서 정책대로 그리고 4단계에서 확인받음)\n  - C1 PCR Plate (TI-SPT-03) 리스트: 10줄 고정 → 노출 개수 Dropdown 10 · 30 · 50 · 100 items (Common UX, T-IOS만)\n  - C2 PCR Plate (T · L) End Date/Time 설명: 「… 나가기 전 바코드가 찍히는 시점」 → 「PCR 단계 작업이 끝나 PCR Plate가 Universal PCR Module에서 나온 시점」 (POL-SMP-002)\n  - C3 PCR Plate (T · L) 리스트 열 `Sample (Total | STAT)` → `Product (Total | STAT)`, Product 단위로 셈 (POL-SMP-005)\n  - C4 Details (T · L) Progress 탭 Start · End 설명: 「장치에 놓는 · 가져나가는 시점」 → 「Module이 넘겨받아 Barcode를 읽은 · Module에서 나온 시점」 (POL-SMP-002)\n  - C5 Details (T · L) Plate 예시: 한 판에 RP1 · RP2 · RP3 · PB 네 제품 → RP3 한 제품 판(Sample 55 + NC · PC, 나머지 칸 Disabled), 범례 RP3 (POL-SMP-012)\n- **정책에 없어 화면에서 물을 것** (3단계는 아래 모습으로 먼저 그리고 4단계에서 물음)\n  - Q1 Details Total Products에 대조(NC · PC) 칸을 세는지 — 먼저 그림: 기존(세는 것으로)\n  - Q2 PCR Plate 검색 결과 없을 때 안내 문구 — 먼저 그림: 헤더 유지 · 안내 문구 자리 (Common UX)\n  - Q3 Samples Details [More]로 들어왔을 때 Plate 선택 모습 — 먼저 그림: 기존(모두 Unselected)\n- 정책 수정 범위: 1건 — 위 질문 Q1 (DS-0051, 논의 중으로 만듦)\n- 영향 화면: 없음 — 바뀌는 정책 규칙 · 값이 없음(걸린 화면 목록만)\n- 요건 목록에 더한 화면: 없음\n- 새 용어: 없음 (바꿀 말 10개는 용어 목록에 적음: 검체 → Sample, 표출 → 노출 등)\n\n[한 일]\n- 1단계: Q8 답(PL0006001 ~ PL0006010) 반영, 반영 대기 25개 모두 작업 중, 1단계 마침 점검 기입\n- 2단계: 작업 기록 「근거」(읽은 자료 · 관련 자료 없는 요소 · 대조 · 정책 수정 범위 · 용어 목록), 변경 확인 C1 ~ C5 · 질문 대기 Q1 ~ Q3, 논의 대상 DS-0051 만듦\n\n규칙 점검: 1단계 마침 점검 지킴. 2단계는 절차 6 질문 답 전이라 마침 점검 기입 전\n작업 기준: basis 2026-12-08 12:10 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q1 · Q2에 답해 주세요 (2단계 근거 확인)",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-08T11:17:44+09:00",
@@ -51,6 +43,12 @@
       "by": "정다예",
       "q": "Q8 PCR Plate 목록에 예시로 넣는 Plate ID를 바꿀까요?",
       "text": "Q8: 안대로 넣음"
+    },
+    {
+      "at": "2026-12-08T12:55:19+09:00",
+      "by": "정다예",
+      "q": "Q1 · Q2에 답해 주세요 (2단계 근거 확인)",
+      "text": "Q1: 이대로 결정\nQ2: 넘어감"
     }
   ],
   "raws": [
@@ -78,8 +76,8 @@
   "work": "20261202-서보경-pcr-plate",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-08T11:37:47+09:00",
-    "text": "케이스 3 · 1단계 · 20261202-서보경-pcr-plate — Q1 ~ Q18 답을 받았고, 설명을 요청하신 Q8만 다시 묻습니다 · 서보경의 작업 이어 받음\n\n**[질문 대기]**\nQ8 PCR Plate 목록에 예시로 넣는 Plate ID를 바꿀까요? (T · L 같음)\n  - 안대로 넣음\n      고르면: 목록 10줄의 Plate ID가 PL0006001 ~ PL0006010이 됩니다. 나머지 칸(Sample 수 · Progress · Status · 날짜)은 그대로입니다.\n  - 바꾸지 않음\n      고르면: PL0005001 ~ PL0005009, PL0005020 그대로 둡니다 (96-DWP 목록과 같은 값).\n  - 이번엔 안 함\n      고르면: 이번에 고치지 않고 반영 대기로 둡니다.\n  - 직접 적음\n  화면 표에 넣는 예시 값 이야기입니다. 지금 PCR Plate 목록(TI-SPT-03 · LI-SPT-03)의 예시 10줄은 96-DWP 목록(TI-SPT-02 · LI-SPT-02)과 Plate ID · Sample 수 · Status · 날짜까지 똑같습니다(예: PL0005001 | 87 | 21 | Running). 두 화면을 나란히 보면 같은 Plate처럼 보여, ID만 PCR Plate용으로 바꾸자는 안입니다. 형식(PL + 7자리)은 그대로 두고 번호만 다르게 합니다. PCR Plate ID 형식은 정책 · 기준데이터에 정해진 것이 없어 추천은 두지 않습니다.\n  근거: 반영 대기 TI-SPT-03-R03 (L도 같게, 뒤 단계용 확인 항목 7) · 96-DWP tobe 화면 MD TI-SPT-02 · LI-SPT-02\n\n**[받은 답 정리]**\n- Q1 ~ Q7 · Q9 ~ Q14 · Q17: 안대로 넣음 — 1단계를 마칠 때 반영 대기 목록에 「작업 중」으로 적습니다\n- Q15: 화면의 #2-3 아이콘이 [Select All] 버튼 — 버튼은 있음, 3단계에서 아이콘 버튼으로 그립니다\n- Q18: POL-SMP-012 PCR Plate 분주 규칙을 이번 작업 근거에 넣음 (2단계에서 읽음)\n- Q16: 이대로 진행 — Q8 답을 받으면 1단계를 마치고 바로 2단계로 넘어갑니다\n\n규칙 점검: 1단계 마침 점검 「반영 대기 항목마다 반영 / 이번엔 안 함 / 제외」가 Q8에서 아직 비어 있어 1단계를 마치지 않음\n작업 기준: basis 2026-12-08 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens"
+    "at": "2026-12-08T11:44:30+09:00",
+    "text": "케이스 3 · 1 ~ 2단계 · 20261202-서보경-pcr-plate — 1단계를 마치고 2단계 근거 · 분석을 끝냈습니다. 정책 걸린 화면 하나만 정해 주세요 · 서보경의 작업 이어 받음\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ1 정책서 > POL-SMP-002 검사 시작·종료 시각 · POL-SMP-005 Sample 단위와 Product 단위 표기의 걸린 화면에 PCR Plate Details를 더할까요?\n  - 이대로 결정 (추천, 두 정책 규칙이 Details에 그대로 쓰임)\n      고르면: 두 정책 걸린 화면 목록에 Details (TI-SPT-03-01 · LI-SPT-03-01)가 더해집니다. 규칙 문장은 그대로이고, Details 디스크립션 끝에 두 정책 ID가 붙습니다(5단계 완료 때 정책서 반영).\n  - 논의 중으로 둠\n      고르면: 걸린 화면 목록은 그대로 둡니다. Details 디스크립션은 정책 ID 없이 씁니다.\n  Details는 Progress 탭에 단계별 Start · End Date/Time(POL-SMP-002)을, Plate Info와 리스트에 Product 단위 개수(POL-SMP-005)를 보여 주는데, 두 정책의 걸린 화면에는 목록 화면만 있습니다. 96-DWP Details도 같은 까닭으로 더했습니다.\n  근거: DS-0051 · POL-SMP-002 정의 표 Plate·검사 단계 · POL-SMP-005 규칙 2 · 요청자 확인 7\n\nQ2 3단계(화면 설계 · Figma 그리기)로 넘어갈까요?\n  - 넘어감\n      고르면: 화면 MD 4개를 쓰고 PCR Plate_tobe 페이지에 T · L 두 쌍을 그립니다.\n  - 여기서 멈춤\n      고르면: 2단계에서 멈추고 기다립니다 (서보경 님 처음 요청 글은 「이번엔 2단계까지」).\n\n**[2단계에서 본 것]**\n- 읽은 강도: 요건 1 · 케이스 3 다시 그리기 — 걸린 정책 5개(POL-SMP-002 · 005 · 010 · 012 · POL-COM-006)와 그 정책이 가리키는 자료, Module 문서, 권한 · 모드 표, 정책이 없는 요소의 Common UX 조건\n- **기존 화면이 정책과 다름** (3단계에서 정책대로 그리고 4단계에서 확인받음)\n  - C1 PCR Plate (TI-SPT-03) 리스트: 10줄 고정 → 노출 개수 Dropdown 10 · 30 · 50 · 100 items (Common UX, T-IOS만)\n  - C2 PCR Plate (T · L) End Date/Time 설명: 「… 나가기 전 바코드가 찍히는 시점」 → 「PCR 단계 작업이 끝나 PCR Plate가 Universal PCR Module에서 나온 시점」 (POL-SMP-002)\n  - C3 PCR Plate (T · L) 리스트 열 `Sample (Total | STAT)` → `Product (Total | STAT)`, Product 단위로 셈 (POL-SMP-005)\n  - C4 Details (T · L) Progress 탭 Start · End 설명: 「장치에 놓는 · 가져나가는 시점」 → 「Module이 넘겨받아 Barcode를 읽은 · Module에서 나온 시점」 (POL-SMP-002)\n  - C5 Details (T · L) Plate 예시: 한 판에 RP1 · RP2 · RP3 · PB 네 제품 → RP3 한 제품 판(Sample 55 + NC · PC, 나머지 칸 Disabled), 범례 RP3 (POL-SMP-012)\n- **정책에 없어 화면에서 물을 것** (3단계는 아래 모습으로 먼저 그리고 4단계에서 물음)\n  - Q1 Details Total Products에 대조(NC · PC) 칸을 세는지 — 먼저 그림: 기존(세는 것으로)\n  - Q2 PCR Plate 검색 결과 없을 때 안내 문구 — 먼저 그림: 헤더 유지 · 안내 문구 자리 (Common UX)\n  - Q3 Samples Details [More]로 들어왔을 때 Plate 선택 모습 — 먼저 그림: 기존(모두 Unselected)\n- 정책 수정 범위: 1건 — 위 질문 Q1 (DS-0051, 논의 중으로 만듦)\n- 영향 화면: 없음 — 바뀌는 정책 규칙 · 값이 없음(걸린 화면 목록만)\n- 요건 목록에 더한 화면: 없음\n- 새 용어: 없음 (바꿀 말 10개는 용어 목록에 적음: 검체 → Sample, 표출 → 노출 등)\n\n[한 일]\n- 1단계: Q8 답(PL0006001 ~ PL0006010) 반영, 반영 대기 25개 모두 작업 중, 1단계 마침 점검 기입\n- 2단계: 작업 기록 「근거」(읽은 자료 · 관련 자료 없는 요소 · 대조 · 정책 수정 범위 · 용어 목록), 변경 확인 C1 ~ C5 · 질문 대기 Q1 ~ Q3, 논의 대상 DS-0051 만듦\n\n규칙 점검: 1단계 마침 점검 지킴. 2단계는 절차 6 질문 답 전이라 마침 점검 기입 전\n작업 기준: basis 2026-12-08 12:10 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens"
   },
   "uid": "HVT8-R015",
   "case": "",
