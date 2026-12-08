@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-08T13:23:42+09:00",
+  "reportAt": "2026-12-08T13:24:42+09:00",
   "pc": "BREXui-MacBookPro-2.local",
   "slug": "brexui-macbookpro-2-local",
   "user": "유병규",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "working",
   "msg": "처리 중: JOBS J023,J022,J021,J020,J019,J018,J017,J016 · 강도 high",
-  "statusAt": "2026-12-08T13:23:30+09:00",
+  "statusAt": "2026-12-08T13:24:37+09:00",
   "claude": "앱 내장",
   "claudeWay": "cli",
   "autoWatch": true,
