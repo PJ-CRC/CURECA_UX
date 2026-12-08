@@ -1,0 +1,37 @@
+{
+  "id": "brex-gram-2_R028",
+  "kind": "request",
+  "reqId": "R028",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-08T13:33:18+09:00",
+  "from": "2026-12-08T13:31:29+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Policy Setting_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "WBAH-R027 > TI-STN-01 > 1번 디스크립션에 노출조건 2개가 동일해.\n하나 삭제해줘.",
+  "models": {
+    "claude-opus-5-5": 25
+  },
+  "calls": 25,
+  "input": 49,
+  "cacheWrite": 137968,
+  "cacheRead": 2435930,
+  "output": 14150,
+  "total": 2588097,
+  "usd": 1.8741,
+  "status": "보류",
+  "workMin": 1.8,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "case": "1"
+}
