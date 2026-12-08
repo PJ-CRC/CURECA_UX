@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-08T11:09:46+09:00",
+  "reportAt": "2026-12-08T11:10:46+09:00",
   "pc": "anjongbeom-ui-MacBookAir-2.local",
   "slug": "anjongbeom-ui-macbookair-2-local",
   "user": "안종범",
   "os": "mac",
   "version": "0.34.2",
   "alive": true,
-  "status": "idle",
-  "msg": "마지막 처리: PENDING R003 · 컨텍스트 37%",
-  "statusAt": "2026-12-08T11:09:44+09:00",
+  "status": "working",
+  "msg": "처리 중: PENDING R004 · 강도 medium",
+  "statusAt": "2026-12-08T11:10:46+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -35,6 +35,14 @@
     }
   ],
   "turns": [
+    {
+      "at": "2026-12-08T11:10:40+09:00",
+      "what": "PENDING R004 · 강도 medium",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
     {
       "at": "2026-12-08T10:05:52+09:00",
       "what": "PENDING R003 · 강도 medium",
@@ -124,5 +132,5 @@
       "sec": 48
     }
   ],
-  "watcherAt": "2026-12-08T11:09:36+09:00"
+  "watcherAt": "2026-12-08T11:10:36+09:00"
 }
