@@ -1,0 +1,13 @@
+{
+  "jobId": "J276",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "by": "안종범",
+  "at": "2026-12-08T14:33:36+09:00",
+  "status": "대기",
+  "note": "",
+  "scope": "spec",
+  "fileKey": "",
+  "revFrom": "20261207-172232_anjongbeom-ui-macbookair-2-local",
+  "text": "「4-b. 전달용 언어셋 제작」 작업규칙 「4-b. 전달용 언어셋 제작」에 요청한 규칙 5가지를 넣었습니다(빌드 · QA 스크립트까지).\n[고친 곳]\n- 투명도 0% 글자 검출 안 함: ⑤ 추출 코드 vis에 글자 · 부모 opacity 0, 글자 채우기 모두 0% · 꺼짐이면 빼는 조건 추가, ③ · ⑦-2 · 4-b-6 요약에도 적음(0%보다 크면 지금처럼 화면 문구)\n- 새 절 ⑥-1 「언어셋에 없는 문장」: 시트마다 문구 표 아래 · Reference images 위에 「Strings not in the language set」 표(N1, N2 … 배지 없음), E · F열(영문 E · 한글 F) 빨간색 FF0000 굵게, 마지막 칸 Remarks에 「Figma frame ID: 노드 ID」\n- How to read: 없는 문장이 있으면 시트 목록에 「Not in language set」 칸(시트마다 개수)과 안내 줄 추가\n- config(⑧)에 images[].missing [{en|ko, frame, ui, area}] 추가, 빌드 스크립트가 표 · 서식 · 개수를 만들고 프레임 ID가 빠지면 MISSING NO FRAME으로 알림. 없는 문장만 있는 이미지도 넣음\n- QA(⑩): 없는 문장 표 머리 · N번호 · E/F 문구 · Remarks 프레임 ID · 중복 · How to read 개수 일치 점검 추가\n- 엑셀 모양(4-b-1) · 체크리스트(4-b-5) · 형식 명세(4-b-9-1 · 9-2) · 이슈 목록 2번 · 완료 note 숫자 · 결정 기록(4-b-10) 맞춤, 버전 줄 2026-12-08\n- 「2. 변경 이력」에 J275 줄 추가\n[확인]\n- 시험 언어셋 · 그림 2장으로 빌드 → QA PASS(FAIL 0, WARN 0), 없는 문장 3개(중복 1개 제외) · How to read 개수 2/1 확인. 엑셀 앱에서 직접 열어 보지는 못함\n- 반영 대기 절차가 없는 팀이라 반영 대기 줄은 더하지 않음\n시스템 확인: 못 함 0 · 정해야 함 0 · 다름 0",
+  "items": []
+}
