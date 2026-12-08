@@ -4,7 +4,7 @@
   "reqId": "R006",
   "reqType": "요청",
   "team": "stagora",
-  "at": "2026-12-08T14:38:31+09:00",
+  "at": "2026-12-08T14:45:21+09:00",
   "from": "2026-12-08T14:36:10+09:00",
   "by": "안종범",
   "doneBy": "Claude",
@@ -16,21 +16,22 @@
   "nodeId": "",
   "text": "업데이트된 규칙에 맞게 파일 변경해줘.",
   "models": {
-    "claude-opus-5-5": 23
+    "claude-opus-5-5": 57
   },
-  "calls": 23,
-  "input": 44,
-  "cacheWrite": 111245,
-  "cacheRead": 1846666,
-  "output": 14116,
-  "total": 1972071,
-  "usd": 1.5418,
-  "status": "보류",
-  "workMin": 2.3,
+  "calls": 57,
+  "input": 112,
+  "cacheWrite": 234323,
+  "cacheRead": 4846998,
+  "output": 38393,
+  "total": 5119826,
+  "usd": 3.6123,
+  "status": "완료",
+  "workMin": 6.1,
   "stats": {
-    "sessions": 1,
+    "sessions": 2,
     "sizeCloses": 0,
     "limits": 0,
     "errors": 0
-  }
+  },
+  "screens": 11
 }
