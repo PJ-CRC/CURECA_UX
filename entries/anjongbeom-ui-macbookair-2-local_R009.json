@@ -2,11 +2,11 @@
   "id": "anjongbeom-ui-macbookair-2-local_R009",
   "kind": "request",
   "team": "stagora",
-  "status": "보류",
-  "at": "2026-12-08T16:21:33+09:00",
+  "status": "대기",
+  "at": "2026-12-08T16:38:21+09:00",
   "createdAt": "2026-12-08T16:15:28+09:00",
   "by": "안종범",
-  "doneBy": "Claude",
+  "doneBy": "안종범",
   "pc": "anjongbeom-ui-MacBookAir-2.local",
   "reqId": "R009",
   "fileKey": "cDjaemHjetS7RcAHRUIMY5",
@@ -18,25 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "'우리병원 vs 지역트렌드 Sprint 11.1 (11/1~11/13)' 부분 제출용 언어셋 만들어줘.",
-  "note": "작업규칙 STAgora 작업규칙(4-b. 전달용 언어셋 제작)대로 처리 - 샘플 시트 1장을 만들었습니다. 형식을 확인해 주세요.\n\n[답해 주실 것]\nQ1 샘플 형식대로 전체를 만들까요?\n  - 이대로 전체 만들기\n      고르면: 나머지 시트 5장(탭·글로벌 필터 / 로컬 필터 / 차트 탭 / 데이터 없음 케이스 / HPV·SNP)을 같은 형식으로 만들고 이슈 목록까지 끝냅니다.\n  - 고칠 점 적기(직접 입력)\n      고르면: 고칠 점을 반영해 샘플부터 다시 만든 뒤 전체를 만듭니다.\n  요청 글에 서비스 이름 · 언어셋 탭이 없어 페이지(STAgora-임상의)와 R003 로그인 언어셋과 같게 「Clinician」 · 「1. 임상의-v1.97-261030」(+ 공통 탭 v2.32)으로 했습니다. 다르면 답에 적어 주세요.\n\n**[샘플]**\n- 파일: `/Users/jbrex/UX_AI_TEST_Workbench/projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-TRE_v1.97/out/SAMPLE_Clinician_CL-TRE_service_language_review_v1.97.xlsx`\n- 시트 01 Trends Dashboard: CL-TRE 기본 화면(825:88007) 이미지 1장\n- 번호 24개 · 하위 번호 0개 · 언어셋에 없는 문장 4개(툴팁 2개, 차트 라벨 Single-detection · Multi)\n- QA: PASS (FAIL 0, WARN 0), 배지 위치 눈으로 확인함\n\n**[전체 구성 계획]**\n- 01 Trends Dashboard - CL-TRE (샘플)\n- 02 Tabs & Global Filter - CL-TRE/Case1, Case13 상단(Case 3-1)\n- 03 Local Filter - CL-TRE/Case6\n- 04 Chart Tabs - CL-TRE/Case8\n- 05 No-data Cases - CL-TRE/Case9 · Case10 · Case11\n- 06 HPV / SNP - CL-TRE/Case13 · Case14\n- 뺀 것: 간지, Revision history, 흐름도(SG STAgora_우리 병원 vs 지역 트렌드), 설명 패널\n\n**[참고]**\n- R003 로그인 언어셋과 별도 파일이라 번호를 1부터 매겼습니다(로그인 파일에 이미 나온 키도 이 파일에 다시 나옵니다).\n- IA 첨부가 없어 IA 대조는 건너뜁니다.\n- Figma는 고치지 않았습니다(읽기만).\n- 이어 갈 기록: `/Users/jbrex/UX_AI_TEST_Workbench/projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-TRE_v1.97/상태.md`\n\n작업 기준: basis 2026-12-08 16:40 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 통합운영툴 로컬 서버 정책 · UX가이드 통합운영툴_Common-UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 glossary · 화면 정의서 UX-Kit(Component) 화면 정의서",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "샘플 형식대로 전체를 만들까요?",
-    "options": [
-      {
-        "label": "이대로 전체 만들기"
-      },
-      {
-        "label": "고칠 점 적기(직접 입력)"
-      }
-    ],
-    "free": true
-  },
-  "replies": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-08T16:38:21+09:00",
+      "by": "안종범",
+      "q": "샘플 형식대로 전체를 만들까요?",
+      "text": "너 어디에 만든거야? 그냥 기준데이터에 임상의에다가 덮어씌워"
+    }
+  ],
   "raws": [
     {
       "at": "2026-12-08T16:21:41+09:00",
@@ -46,7 +42,10 @@
   ],
   "work": "",
   "handoff": null,
-  "prevNote": null,
+  "prevNote": {
+    "at": "2026-12-08T16:21:33+09:00",
+    "text": "작업규칙 STAgora 작업규칙(4-b. 전달용 언어셋 제작)대로 처리 - 샘플 시트 1장을 만들었습니다. 형식을 확인해 주세요.\n\n[답해 주실 것]\nQ1 샘플 형식대로 전체를 만들까요?\n  - 이대로 전체 만들기\n      고르면: 나머지 시트 5장(탭·글로벌 필터 / 로컬 필터 / 차트 탭 / 데이터 없음 케이스 / HPV·SNP)을 같은 형식으로 만들고 이슈 목록까지 끝냅니다.\n  - 고칠 점 적기(직접 입력)\n      고르면: 고칠 점을 반영해 샘플부터 다시 만든 뒤 전체를 만듭니다.\n  요청 글에 서비스 이름 · 언어셋 탭이 없어 페이지(STAgora-임상의)와 R003 로그인 언어셋과 같게 「Clinician」 · 「1. 임상의-v1.97-261030」(+ 공통 탭 v2.32)으로 했습니다. 다르면 답에 적어 주세요.\n\n**[샘플]**\n- 파일: `/Users/jbrex/UX_AI_TEST_Workbench/projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-TRE_v1.97/out/SAMPLE_Clinician_CL-TRE_service_language_review_v1.97.xlsx`\n- 시트 01 Trends Dashboard: CL-TRE 기본 화면(825:88007) 이미지 1장\n- 번호 24개 · 하위 번호 0개 · 언어셋에 없는 문장 4개(툴팁 2개, 차트 라벨 Single-detection · Multi)\n- QA: PASS (FAIL 0, WARN 0), 배지 위치 눈으로 확인함\n\n**[전체 구성 계획]**\n- 01 Trends Dashboard - CL-TRE (샘플)\n- 02 Tabs & Global Filter - CL-TRE/Case1, Case13 상단(Case 3-1)\n- 03 Local Filter - CL-TRE/Case6\n- 04 Chart Tabs - CL-TRE/Case8\n- 05 No-data Cases - CL-TRE/Case9 · Case10 · Case11\n- 06 HPV / SNP - CL-TRE/Case13 · Case14\n- 뺀 것: 간지, Revision history, 흐름도(SG STAgora_우리 병원 vs 지역 트렌드), 설명 패널\n\n**[참고]**\n- R003 로그인 언어셋과 별도 파일이라 번호를 1부터 매겼습니다(로그인 파일에 이미 나온 키도 이 파일에 다시 나옵니다).\n- IA 첨부가 없어 IA 대조는 건너뜁니다.\n- Figma는 고치지 않았습니다(읽기만).\n- 이어 갈 기록: `/Users/jbrex/UX_AI_TEST_Workbench/projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-TRE_v1.97/상태.md`\n\n작업 기준: basis 2026-12-08 16:40 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 통합운영툴 로컬 서버 정책 · UX가이드 통합운영툴_Common-UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 glossary · 화면 정의서 UX-Kit(Component) 화면 정의서"
+  },
   "uid": "4QN9-R009",
   "case": "",
   "takeover": null
