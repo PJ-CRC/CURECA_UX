@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3741-13057 (UX AI TEST 「Policy Setting_tobe(작업중)」 페이지, Figma에서 지금 이름은 「Policy Setting_tobe(완료)」 · 같은 페이지 3741:13057)
 test: false
 basis_start: 2026-12-08 13:35 · history c44c57551
-basis:
+basis: 2026-12-08 16:55 · history 0f0c91f0a
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-07 13:28
+  policy: 없음 (적용한 정책서 없음, 규칙 저장소 policy/ @2026-12-08 16:45)
+  glossary: 없음 (적용한 기준데이터 없음, 규칙 저장소 glossary/ @2026-12-08 13:07)
+  screens: 없음 (적용한 화면 정의서 없음, 규칙 저장소 screens/ @2026-12-08 16:48)
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-07 16:09
 started: 2026-12-08
 ---
 # 작업 기록: Policy Setting (TI-STN-01) #1 검사 정책 설정 배너의 겹친 노출 조건 하나 삭제
