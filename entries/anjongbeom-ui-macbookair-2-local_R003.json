@@ -2,8 +2,8 @@
   "id": "anjongbeom-ui-macbookair-2-local_R003",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-08T10:00:57+09:00",
+  "status": "보류",
+  "at": "2026-12-08T10:05:22+09:00",
   "createdAt": "2026-12-08T09:59:50+09:00",
   "by": "안종범",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "`4-b. 전달용 언어셋 제작`을 참고해서 이 페이지 화면들의 전달용 언어셋을 만들어줘.\n만들어진 파일은 `UX 문서/기준데이터/전달용 언어셋/`에 만들어줘. 파일 제목은 `임상의`로 만들고, 참고할 언어셋은 `UX 문서/기준데이터/언어셋/`이야.",
-  "note": "작업규칙 STAgora 작업규칙대로 처리 — 4-b 전달용 언어셋 제작: 언어셋 준비 · 화면 목록 확인 중",
+  "note": "작업규칙 STAgora 작업규칙(4-b. 전달용 언어셋 제작)대로 샘플 시트 1장을 만들었습니다. 형식을 확인해 주세요.\n\n**[샘플]**\n- 파일: `/Users/jbrex/UX_AI_TEST_Workbench/projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician_v1.97/out/SAMPLE_Clinician_service_language_review_v1.97.xlsx`\n- 시트 01 Sign In: 이미지 4장(로그인 화면 + 로그인 제한 알럿 / 알림 배너 / 서비스 선택 팝업 / 로그인 유효성 메시지 표), 번호 30개 + 하위 번호 10개\n- QA: PASS (FAIL 0, WARN 0), 배지 위치 눈으로 확인함\n\n**[확인 필요]**\n- C1 화면 문구가 한글이라 언어셋 **ko-KR 칸**으로 키를 맞췄습니다(작업규칙은 영문 화면 기준). 엑셀 표는 규칙대로 영문(source) · 국문 · 5개 언어입니다.\n- C2 언어셋: 기준데이터 사본 「1. 임상의-v1.97-261030」 + 공통 「0.공통문구…-v2.32」. IA 첨부가 없어 IA 대조는 건너뜁니다.\n- C3 서비스 영문 이름은 Clinician으로 했습니다(파일 이름 · How to read 제목).\n\n**[전체 계획]** 시트 9장 예정\n- 01 Sign In · 02 Email Verification(CL-LOG-03) · 03 Sign Up – Terms(CL-LOG-01-01 계열) · 04 Sign Up(CL-LOG-01) · 05 Reset Password(CL-LOG-02) · 06 Change Password(LA-LOG-01-P) · 07 Login Notices(CM-LOG-LP-01~03) · 08 Terms & Privacy(CM-LOG-PP · TR) · 09 Secure Link(SH-LInk)\n- 빼는 것: 「검증 제외」 프레임, 흐름도, 간지, Revision history\n- 끝나면 xlsx · 이슈 목록 md를 만들고, 요청대로 UX 문서 기준데이터 「전달용 언어셋」 아래 「임상의」로 넣습니다.\n\n**[샘플에서 본 이슈 후보]** (이슈 목록에 적을 것)\n- 키 없음: 로그인 제한 안내 알럿 제목 · 본문, 「주요 Analyte 3종 검사」, 「(3 viruses)」, 로그인 화면 「문의하기」\n- 문구 차이: 화면 「전주대비」 ↔ 키 「전주 대비」, 「단독감염 · 동시감염」 ↔ 키 「단독검출 · 동시검출」\n- 같은 문구 키 둘 이상: 로그인(Common-btn-41 · 599), 비밀번호를 입력해주세요(Common-txt-33 · 601) 등",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "샘플 형식대로 전체를 만들까요?",
+    "options": [
+      {
+        "label": "이대로 전체 만들기"
+      },
+      {
+        "label": "고칠 점 적기(직접 입력)"
+      }
+    ],
+    "free": true
+  },
   "replies": [],
   "raws": [],
   "work": "",
