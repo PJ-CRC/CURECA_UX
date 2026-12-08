@@ -237,32 +237,32 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | RP2 | 디스크립션 1-2 · 화면 2-1 | LID-SPT-048 |
 | RP3 | 디스크립션 1-2 · 화면 2-1 | LID-SPT-049 |
 | PB | 디스크립션 1-2 · 화면 2-1 | LID-SPT-050 |
-| SARS2 | 디스크립션 1-2 | |
-| SC2FabR | 디스크립션 1-2 | |
-| RVM | 디스크립션 1-2 | |
-| GI-V | 디스크립션 1-2 | |
-| GI-B1 | 디스크립션 1-2 · 화면 2-1 | |
-| GI-B2 | 디스크립션 1-2 · 화면 2-1 | |
-| GI-P | 디스크립션 1-2 | |
-| GI-H1 | 디스크립션 1-2 | |
-| GI-B1P | 디스크립션 1-2 | |
-| GI-EB | 디스크립션 1-2 | |
-| H.ClariR | 디스크립션 1-2 | |
-| Allplex HPV28 | 디스크립션 1-2 · 화면 2-1 | |
-| Allplex HPV HR | 디스크립션 1-2 | |
-| Anyplex II HPV HR | 디스크립션 1-2 | |
-| STI-12 | 디스크립션 1-2 · 화면 2-1 | |
-| STI-EA | 디스크립션 1-2 | |
-| CA | 디스크립션 1-2 | |
-| GU | 디스크립션 1-2 | |
-| VS | 디스크립션 1-2 | |
-| CGMT | 디스크립션 1-2 | |
-| NGDR | 디스크립션 1-2 | |
-| M.AziR | 디스크립션 1-2 | |
-| M.MoxiR | 디스크립션 1-2 | |
-| BV plus | 디스크립션 1-2 | |
-| STI-EAQ | 디스크립션 1-2 | |
-| STI-7e | 디스크립션 1-2 | |
+| SARS2 | 디스크립션 1-2 | LID-SPT-057 |
+| SC2FabR | 디스크립션 1-2 | LID-SPT-058 |
+| RVM | 디스크립션 1-2 | LID-SPT-059 |
+| GI-V | 디스크립션 1-2 | LID-SPT-051 |
+| GI-B1 | 디스크립션 1-2 · 화면 2-1 | LID-SPT-052 |
+| GI-B2 | 디스크립션 1-2 · 화면 2-1 | LID-SPT-053 |
+| GI-P | 디스크립션 1-2 | LID-SPT-054 |
+| GI-H1 | 디스크립션 1-2 | LID-SPT-060 |
+| GI-B1P | 디스크립션 1-2 | LID-SPT-061 |
+| GI-EB | 디스크립션 1-2 | LID-SPT-062 |
+| H.ClariR | 디스크립션 1-2 | LID-SPT-063 |
+| Allplex HPV28 | 디스크립션 1-2 · 화면 2-1 | LID-SPT-055 |
+| Allplex HPV HR | 디스크립션 1-2 | LID-SPT-064 |
+| Anyplex II HPV HR | 디스크립션 1-2 | LID-SPT-065 |
+| STI-12 | 디스크립션 1-2 · 화면 2-1 | LID-SPT-056 |
+| STI-EA | 디스크립션 1-2 | LID-SPT-066 |
+| CA | 디스크립션 1-2 | LID-SPT-067 |
+| GU | 디스크립션 1-2 | LID-SPT-068 |
+| VS | 디스크립션 1-2 | LID-SPT-069 |
+| CGMT | 디스크립션 1-2 | LID-SPT-070 |
+| NGDR | 디스크립션 1-2 | LID-SPT-071 |
+| M.AziR | 디스크립션 1-2 | LID-SPT-072 |
+| M.MoxiR | 디스크립션 1-2 | LID-SPT-073 |
+| BV plus | 디스크립션 1-2 | LID-SPT-074 |
+| STI-EAQ | 디스크립션 1-2 | LID-SPT-075 |
+| STI-7e | 디스크립션 1-2 | LID-SPT-076 |
 | Swab | 디스크립션 1-3 · 화면 2-1 | LID-STN-456 |
 | Aspirate | 디스크립션 1-3 | LID-STN-453 |
 | BAL | 디스크립션 1-3 | LID-STN-454 |

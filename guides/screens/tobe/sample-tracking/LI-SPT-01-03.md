@@ -10,7 +10,7 @@ date: 2026.08.14
 author: 정다예
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin, User]
-policies: [POL-TST-006 · DS-0045, POL-TST-007 · DS-0045, POL-SMP-007 · DS-0045, POL-TST-001]
+policies: [POL-TST-006, POL-TST-007, POL-SMP-007, POL-TST-001]
 basis: 2026-12-08 18:28 · history 04c15ba52
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-07 13:28
@@ -127,7 +127,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | MB | 화면 3 | LID-STN-482 |
 | EB | 화면 3 | LID-STN-051 |
 | Tip | 화면 3 | LID-STN-052 |
-| Not Used | 화면 3 | |
+| Not Used | 화면 3 | LID-MAS-472 |
 | N/A | 화면 3 | LID-STN-061 |
 | For. U/D | 화면 3 | LID-STN-058 |
 | Off | 화면 3 | LID-STN-071 |

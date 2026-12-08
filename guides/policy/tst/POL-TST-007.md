@@ -4,7 +4,7 @@ title: M9600 Extraction Protocol 설정 제약
 summary: M9600의 Plate 1~8 배치는 최초 설정대로 고정하며(8번은 Tip), Heating이 있는 Plate 1·2·3·6에서만 온도를 설정하고 쓰지 않는 Plate는 Not Used로 표시함
 domain: TST
 menus: [Setting]
-cids: [TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-02-02]
+cids: [TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-02-02, TI-SPT-01-03, LI-SPT-01-03]
 status: 확정
 version:
 date: 2026-11-02
@@ -43,3 +43,4 @@ replaced_by:
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 (이전 ID: 팀원 POL-TST-06) | |
 | | 2026-11-02 | Plate 배치 고정과 Plate 8 Spin Tip 전용 추가 (규칙 1·2) | |
+| | 2026-12-08 | 걸린 화면(cids)에 TI-SPT-01-03 · LI-SPT-01-03를 더함 (Samples Details · Protocol Info 화면이 이 정책을 보여 줌). 규칙 문장은 그대로. 작업 기록 20261207-정다예-samples 5단계 | DS-0045 (정다예) |
