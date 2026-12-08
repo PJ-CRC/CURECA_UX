@@ -1,4 +1,4 @@
-# 반영 대기 목록
+작업 중 (20261208-서보경-tube-setting) | |  |  |  |  | 작업 중 (20261208-서보경-tube-setting) | |  |  |  |  | 작업 중 (20261208-서보경-tube-setting) |# 반영 대기 목록
 
 > 아직 화면에 반영하지 않은 변경(상태 `대기` · `작업 중`)을 모은 목록입니다. 쓰는 법은 [reference-rules/pending-changes.md](../reference-rules/pending-changes.md)입니다. 반영을 마치거나 제외한 항목은 [closed.md](closed.md)로 옮깁니다. 2026-11-24에 asis 화면 MD의 반영 대기 목록을 모두 옮겨 시작했습니다.
 
