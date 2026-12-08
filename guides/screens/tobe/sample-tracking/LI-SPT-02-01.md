@@ -1,4 +1,4 @@
----
+LID-SPT-050 |LID-SPT-049 |LID-SPT-048 |LID-SPT-047 |---
 cid: LI-SPT-02-01
 pair_cid: TI-SPT-02-01
 tl_relation: 동일
@@ -10,7 +10,7 @@ date: 2026.06.15
 author: 정다예
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin, User]
-policies: [POL-SMP-002 · DS-0042, POL-SMP-005 · DS-0042]
+policies: [POL-SMP-002, POL-SMP-005]
 basis: 2026-12-08 10:22 · history d31826b08
 basis_versions: rules CURECA 작업규칙 @2026-12-07 13:28 (3단계는 작업규칙_CURECA-3단계-다시쓰기 step3 · step3-case3, 요청자 지정) · policy 정책서 @2026-12-07 17:51 · glossary 기준데이터 @2026-12-07 18:29 · screens 화면 정의서 @2026-12-08 10:18 · common_ux Common UX (common-ux/comm-index.md) @2026-12-07 16:09
 source: tobe
