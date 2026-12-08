@@ -14,7 +14,7 @@ policies: [POL-SMP-004, POL-SMP-002, POL-COM-006 · DS-0049]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-6
 ---
 # TI-INF-03-01 Run Report
 
