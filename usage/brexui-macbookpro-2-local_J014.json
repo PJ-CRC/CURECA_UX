@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J014",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T12:59:12+09:00",
+  "from": "2026-12-08T12:54:14+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 10. 기획서 작성 정책 (J014)",
+  "models": {
+    "claude-opus-5-5": 23
+  },
+  "calls": 23,
+  "input": 45,
+  "cacheWrite": 141827,
+  "cacheRead": 2578683,
+  "output": 22493,
+  "total": 2743048,
+  "usd": 2.1004,
+  "status": "완료",
+  "workMin": 4.9
+}
