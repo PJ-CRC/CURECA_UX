@@ -1,0 +1,44 @@
+Sign-in notices and limits,,,,,,,,,,,,,,,,
+"Screen ID: CM-LOG-LP-01, CM-LOG-LP-02, CM-LOG-LP-03  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+113,A,Password change notice (CM-LOG-LP-01) + Case 3,Title / label,Password Change Notice,비밀번호 변경 안내,Hinweis zur Passwortänderung,,Aviso de cambio de contraseña,,Avviso di modifica della password,,Avis de modification du mot de passe,,Aviso de alteração de senha,,Common-title-523 (shared)
+114,A,Password change notice (CM-LOG-LP-01) + Case 3,Text,It has been 90 days since your last password update.,최근 비밀번호를 변경한 지 $90일$이 지났습니다.,Es sind 90 Tage seit Ihrer letzten Passwortaktualisierung vergangen.,,Han pasado 90 días desde la última actualización de su contraseña.,,Sono trascorsi 90 giorni dall'ultimo aggiornamento della password.,,Cela fait 90 jours que votre mot de passe n'a pas été mis à jour.,,Passaram-se 90 dias desde a última atualização da sua senha.,,Common-txt-521 (shared)
+115,A,Password change notice (CM-LOG-LP-01) + Case 3,Text,Please change your password to protect your personal information.,개인정보 보호를 위해 비밀번호를 변경해 주세요.,"Bitte ändern Sie Ihr Passwort, um Ihre persönlichen Daten zu schützen.",,"Por favor, cambie su contraseña para proteger su información personal.",,Si prega di modificare la password per proteggere i propri dati personali.,,Veuillez modifier votre mot de passe pour protéger vos informations personnelles.,,"Por favor, altere sua senha para proteger suas informações pessoais.",,Common-txt-522 (shared)
+116,A,Password change notice (CM-LOG-LP-01) + Case 3,Button,Reset Password,비밀번호 재설정,Passwort zurücksetzen,,Restablecer contraseña,,Reimposta password,,Réinitialiser le mot de passe,,Repor palavra-passe,,Common-btn-138 (shared)
+117,A,Password change notice (CM-LOG-LP-01) + Case 3,Button,Change Later,다음에 변경,Später ändern,,Cambiar más tarde,,Modifica più tardi,,Modifier plus tard,,Alterar mais tarde,,Common-btn-524 (shared)
+118,A,Password change notice (CM-LOG-LP-01) + Case 3,Text,"*If the password is not changed, you cannot use the service.",*비밀번호 미변경 시 서비스를 이용할 수 없습니다.,"*Wenn das Passwort nicht geändert wird, können Sie den Dienst nicht nutzen.",,"*Si no cambia la contraseña, no podrá utilizar el servicio.",,"*Se la password non viene modificata, non sarà possibile utilizzare il servizio.",,"*Si le mot de passe n'est pas modifié, vous ne pourrez pas utiliser le service.",,"*Se a senha não for alterada, você não poderá usar o serviço.",,Common-txt-525 (shared)
+119,B,"Sign-in limit alerts (CM-LOG-LP-02, CM-LOG-LP-03)",Title / label,Password Attempt Limit Exceeded,비밀번호 입력 제한 안내,Limit für Passwortversuche überschritten,,Límite de intentos de contraseña excedido,,Limite di tentativi password superato,,Limite de tentatives de mot de passe dépassée,,Limite de tentativas de senha excedido,,Common-title-203 (shared)
+120,B,"Sign-in limit alerts (CM-LOG-LP-02, CM-LOG-LP-03)",Text,You have entered an incorrect password more than 5 times.,비밀번호를 5회 초과하여 잘못 입력하셨습니다.,Sie haben das Passwort mehr als 5-mal falsch eingegeben.,,Ha introducido una contraseña incorrecta más de 5 veces.,,Hai inserito una password errata per più di 5 volte.,,Vous avez saisi un mot de passe incorrect plus de 5 fois.,,Você digitou uma senha incorreta mais de 5 vezes.,,Common-txt-535 (shared)
+121,B,"Sign-in limit alerts (CM-LOG-LP-02, CM-LOG-LP-03)",Text,Please proceed with password reset.,비밀번호 재설정을 진행해주세요.,Bitte führen Sie die Passwortzurücksetzung durch.,,"Por favor, proceda a restablecer su contraseña.",,Si prega di procedere con il ripristino della password.,,Veuillez procéder à la réinitialisation du mot de passe.,,"Por favor, prossiga com a redefinição da senha.",,Common-txt-536 (shared)
+122,B,"Sign-in limit alerts (CM-LOG-LP-02, CM-LOG-LP-03)",Button,Forgot your ID?,아이디를 잊어버리셨나요?,ID vergessen?,,¿Ha olvidado su ID?,,Hai dimenticato il tuo ID?,,Identifiant oublié ?,,Esqueceu seu ID?,,Common-btn-534 (shared)
+123,B,"Sign-in limit alerts (CM-LOG-LP-02, CM-LOG-LP-03)",Title / label,Find ID,아이디 찾기,ID finden,,Buscar ID,,Trova ID,,Trouver l'identifiant,,Encontrar ID,,Common-title-533 (shared)
+124,B,"Sign-in limit alerts (CM-LOG-LP-02, CM-LOG-LP-03)",Text,"If you have forgotten your ID, please contact the administrator.",아이디를 잊어버리신 경우 관리자에게 연락해주세요.,"Wenn Sie Ihre ID vergessen haben, wenden Sie sich bitte an den Administrator.",,"Si ha olvidado su ID, póngase en contacto con el administrador.",,"Se hai dimenticato il tuo ID, contatta l'amministratore.",,"Si vous avez oublié votre identifiant, veuillez contacter l'administrateur.",,"Se você esqueceu seu ID, entre em contato com o administrador.",,Common-txt-532 (shared)
+125,B,"Sign-in limit alerts (CM-LOG-LP-02, CM-LOG-LP-03)",Text,Your account has been inactive after 5 incorrect password attempts. Please contact your administrator.,비밀번호를 5회 잘못 입력하여 계정이 비활성화되었습니다. 관리자에게 문의하세요.,Ihr Konto wurde nach 5 fehlgeschlagenen Passwortversuchen deaktiviert. Bitte wenden Sie sich an Ihren Administrator.,,Su cuenta ha sido desactivada después de 5 intentos fallidos de contraseña. Póngase en contacto con su administrador.,,Il tuo account è stato disattivato dopo 5 tentativi falliti di inserimento della password. Contatta l'amministratore.,,Votre compte a été désactivé après 5 tentatives infructueuses de mot de passe. Veuillez contacter votre administrateur.,,Sua conta foi desativada após 5 tentativas incorretas de senha. Contacte o seu administrador.,,Common-txt-620 (shared)
+126,B,"Sign-in limit alerts (CM-LOG-LP-02, CM-LOG-LP-03)",Text,Your account is inactive. Please contact your administrator.,계정이 비활성화되어있습니다. 관리자에게 문의하세요.,Ihr Konto ist inaktiv. Bitte wenden Sie sich an Ihren Administrator.,,Su cuenta está inactiva. Póngase en contacto con su administrador.,,Il tuo account è inattivo. Contatta l'amministratore.,,Votre compte est inactif. Veuillez contacter votre administrateur.,,A sua conta está inativa. Contacte o seu administrador.,,Common-txt-604 (shared)
+,,,,,,,,,,,,,,,,
+Strings not in the language set,,,,,,,,,,,,,,,,
+"These strings are shown on the screens below but were not found in the language set (candidates for new strings). They have no red number on the images. ""Remarks"" gives the Figma frame ID.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),Remarks
+N20,B,Alert title (similar key: Common-txt-567),Title / label,,계정 비활성화 안내,,,,,,,,,,,Figma frame ID: 790:25565
+N21,B,First sentence of the CM-LOG-LP-03 alert,Message,,계정이 비활성화되어있습니다.,,,,,,,,,,,Figma frame ID: 790:25565
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Password change notice (CM-LOG-LP-01) + Case 3,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+"Image B – Sign-in limit alerts (CM-LOG-LP-02, CM-LOG-LP-03)",,,,,,,,,,,,,,,,
