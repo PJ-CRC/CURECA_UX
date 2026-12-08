@@ -106,6 +106,77 @@ started: 2026-12-08
 
 ## 근거
 
+요건 1 · 경로 분기 기준 8 · 읽는 강도 케이스 3 (다시 그리기)로 읽음 (2026-12-08). 고칠 화면에 `basis` 없음 (케이스 3, 새 화면 MD)
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-TST-009 Tube Setting | 정책 `cids`에 네 화면 모두 있음 (①), asis 화면 MD 관련 정책 (③) | O | 네 화면 #0 · 목록 정렬 · Modify 필수 · Sample Type | 규칙 1: 「Tube Setting은 User Type이 Service일 때만 씀. L-IOS는 모든 L-IOS Client Mode에서 조회만 함」 · 규칙 2: 「T-IOS에서 Tube를 추가·수정·삭제함. System Code는 필수임」 · 규칙 3: 「목록은 등록일 최신순으로 보여 줌」 · 규칙 4: 「Sample Type은 선택 입력임. 같은 Sample Type을 여러 Tube에 넣는 것을 막지 않음」 · 규칙 5 · 6 (LIS Tube Type 유무로 찾는 법, 화면에 보이지 않음) |
+| 1 | 정책 | POL-ACC-001 User Type과 권한 | POL-TST-009 규칙 1이 가리킴 (④) | O | 네 화면 #0 User Type | 규칙 5: 「User Type이 Service일 때만 쓸 수 있는 기능: Tube Setting, …」 · 규칙 4: 「Admin은 Tube Setting, Assay Pack Setting을 뺀 Setting 하위 메뉴를 씀」 |
+| 1 | 기준 자료 | `policy/permission-matrix.csv` Setting > Tube Setting | POL-TST-009 `data` (④), IA Lv.1 Setting · Lv.2 Tube Setting | O | 네 화면 #0 User Type | `Setting,Tube Setting,All` Service O · Admin X · User X (확정) — asis `user_type: [Service]`와 같음 |
+| 1 | 기준 자료 | `policy/client-mode-matrix.csv` Setting > Tube Setting | POL-TST-009 `data` (④) | O | LI-SVS-01 · LI-SVS-01-P #0 L-IOS Client Mode | `Setting,Tube Setting,All` Main O · Console O · MS O — asis `client_mode`와 같음 |
+| 1 | 회의 | MT-20260922-01 (`policy/meeting-trace.md` 50) | POL-TST-009 근거 | O | DS-0050 | 「LIS Code 선택 · 중복 불가, System Code 필수」 (Sample Type N개는 11-06 규칙 4로 바뀜) |
+| 1 | Alert | Confirm_010 · Alert_017 | POL-TST-009 `alerts`, TI-SVS-01-P Modify #6 | O | TI-SVS-01-P Modify [Save] | Confirm_010 「Would you like to save?」 OK / Close, OK → 저장 & Alert_017 「The save is complete.」 (Alert_017 사용 화면에 TI-SVS-01-P 없음 → 5단계 카탈로그 더함) |
+| 1 | Alert | Confirm_012 | POL-TST-009 `alerts`, TI-SVS-01-P Modify #1 · #5 | O | TI-SVS-01-P Modify 이탈 · [Cancel] | 「Would you like to cancel?」 OK / Close, 사용 화면에 TI-SVS-01-P 있음 |
+| 1 | Alert | Confirm_036 (Confirm_009 대신) | 반영 대기 TI-SVS-01-P-R01 (요청자 답 Q3) | O | TI-SVS-01-P 보기 #4 [Delete] | 「Would you like to delete?」 / 「Deleted items cannot be restored.」 Delete / Cancel, Delete → 선택한 항목 삭제, Cancel → 닫힘 · 선택 유지 (사용 화면에 TI-SVS-01-P 더함, Confirm_009 사용 화면에서 뺌 → 5단계) |
+| 1 | 기준데이터 | `glossary/sample-types.csv` | TI-SVS-01-P Modify #4 Sample Type 목록 | O | TI-SVS-01-P Modify #4 | UI 표기: Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen |
+| 1 | Common UX | COMM-5-g Type 1 Basic Table · No Data | 정책 · 기준데이터 없는 요소 (Items · 노출 개수 · 빈 목록) | O | TI-SVS-01 #2 · LI-SVS-01 #2 · 세부정의 | 「L-IOS(앱형): 노출 개수 고정」 · 「T-IOS(웹형): 노출 개수 선택 가능」 · Items 「현재 리스트에 로드된 데이터 개수 표기, 검색 조건 변경 시 즉시 업데이트」 · 노출 개수 드롭다운(T-IOS만) 「Default 10 items (10·30·50·100 items)」 · No Data 「헤더는 유지하고, 목록 영역 내 안내 문구 노출」 |
+| 1 | Common UX | COMM-5-l Type 1 Number Pagination | 정책 없는 요소 (Pagination) | O | TI-SVS-01 #5 · LI-SVS-01 #4 | 「최대 10페이지씩 노출, 10 단위로 번호 변경」 · 「2페이지 이하는 « » 없이 ‹ ›만 노출」 |
+| 1 | Common UX | COMM-5-p Type 1 Search Area | 정책 없는 요소 (검색 영역) | O | TI-SVS-01 #1 · LI-SVS-01 #1 | 「조회 조건이 3개 이상일 경우 Reset 버튼 제공」 · 「각 조회 조건의 입력 규칙·Default는 화면별 정의」 (조건 2개에 Reset이 있는 기존 화면을 막지 않음 → 같음) |
+| 1 | 논의 대상 | DS-0001 (종료) | POL-TST-009가 걸림 | - | | (용어 · 데이터 경로만 바꾼 것, Tube Setting 줄 Main · Console · MS 모두 O는 위 client-mode-matrix와 같음) |
+| 1 | 장비 | (⑤ 해당 없음) | 네 화면에 Module이 나오지 않음 | - | | (Module 문서 없음) |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 없는 것 (정책 / 기준데이터) | Common UX Type (COMM 번호 / 없음) | 2단계 처리 (C 번호 · Q 번호 / 3단계 요소 결정으로) |
+| --- | --- | --- | --- |
+| TI-SVS-01 · LI-SVS-01 #1 검색 영역 (일치 방식) | 정책 | COMM-5-p Type 1 | 3단계 요소 결정으로 |
+| TI-SVS-01 #2 · LI-SVS-01 #2 Items · 노출 개수 | 정책 | COMM-5-g Type 1 | C3 |
+| TI-SVS-01 #5 · LI-SVS-01 #4 Pagination | 정책 | COMM-5-l Type 1 | C4 |
+| TI-SVS-01 · LI-SVS-01 세부정의 빈 목록 · 검색 결과 없음 | 정책 | COMM-5-g No Data | 3단계 요소 결정으로 |
+| TI-SVS-01-P Modify #2-1 Bottom Type 목록 | 기준데이터 | 없음 | 3단계 요소 결정으로 |
+| TI-SVS-01-P Modify #3 Socket Type Group · No. 값 | 기준데이터 | 없음 | 3단계 요소 결정으로 |
+| TI-SVS-01-P · LI-SVS-01-P Row 선택 · 상세 보기 | 정책 | COMM-5-g Type 1 (데이터 행 선택 시 Selected) | 3단계 요소 결정으로 |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 1 · 네 화면 #0 User Type (Service만) | 정책에 있음 | POL-TST-009 규칙 1, POL-ACC-001 규칙 5, permission-matrix | 3단계 #0에 정책 ID로 이음 |
+| 1 · LI-SVS-01 · LI-SVS-01-P #0 L-IOS Client Mode (모든 Mode 조회) | 정책에 있음 | POL-TST-009 규칙 1, client-mode-matrix | 3단계 #0에 정책 ID로 이음 |
+| 1 · TI-SVS-01 #4 · LI-SVS-01 #3 정렬 등록일 최신순 | 정책에 있음 (목록에 등록일 열이 없음) | POL-TST-009 규칙 3 | Q1 |
+| 1 · TI-SVS-01-P Modify System Code 필수 | 정책에 있음 | POL-TST-009 규칙 2 | 3단계 |
+| 1 · TI-SVS-01-P Modify #4 · LI-SVS-01-P Sample Type 디폴트 Swab · L 필수 표시 | 기존 화면이 정책과 다름 | POL-TST-009 규칙 4 (선택 입력) | C1 |
+| 1 · TI-SVS-01-P Modify #4 Sample Type 목록 표기 | 기존 화면이 정책과 다름 (기준데이터 UI 표기) | `glossary/sample-types.csv` | C2 |
+| 1 · TI-SVS-01-P Modify 필수 항목 · 코드 중복 · 치수 범위 | 정책에 없음 | POL-TST-009 예외 절, TI-SVS-01-R02 | 정책 수정 범위 1 · DS-0050 |
+| 1 · TI-SVS-01-P 보기 #4 [Delete] Confirm_009 | 기존 화면이 정책과 다름 (Alert 카탈로그) | TI-SVS-01-P-R01 (요청자 답 Q3) | C5 |
+| 1 · TI-SVS-01-P Modify [Save] · [Cancel] · 이탈 Confirm | 정책에 있음 | POL-TST-009 `alerts` Confirm_010 · Confirm_012 | 3단계 |
+| 1 · TI-SVS-01 #2 노출 개수 `100` | 기존 화면이 정책과 다름 (Common UX 동작 · 값) | COMM-5-g Type 1 | C3 |
+| 1 · TI-SVS-01 #5 · LI-SVS-01 #4 Pagination 참고 번호 | 기존 화면이 정책과 다름 (Common UX 번호, COMM-5-i는 Info Box) | COMM-5-l | C4 |
+| 1 · 화면 이름 · 상세 Popup 이름 | 기존 화면이 정책과 다름 (IA) | TI-SVS-01-R01 (요청자 답 Q2 · Q1) | C6 |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 더함 | POL-TST-009 규칙 2 보탬 · 새 규칙 (필수 항목 · 코드 중복 · 치수 범위), 예외 절 정리 | 「System Code는 필수임」만. 예외 절 「입력 값 조건은 화면에 정의가 없음」 | DS-0050 제안 (필수 안 1 / 안 2, 중복 안 1 / 안 2, 치수 안 1) → 요청자 확인 Q6 ~ Q8 | DS-0050 |
+| 2 | 더함 | POL-TST-009 머리말 `alerts` | Confirm_010, Confirm_012 | Confirm_010, Confirm_012, Confirm_036 (요청자 답 Q3) | DS-0050 |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| 검체 | Sample | TI-SVS-01 #2 · #4 · 세부정의, TI-SVS-01-P 보기 #2, LI-SVS-01 #2 · #3, LI-SVS-01-P #1 | | 2단계 |
+| 튜브 | Tube | TI-SVS-01 #2 · #4, TI-SVS-01-P 보기 #2, LI-SVS-01 #2 · #3, LI-SVS-01-P #1 | | 2단계 |
+| 팝업 | Popup | TI-SVS-01 #3 · #4-1, TI-SVS-01-P 보기 #1 · #3-1, LI-SVS-01 #3-1, LI-SVS-01-P #2-1 | | 2단계 |
+| 디폴트 | Default | TI-SVS-01 #3, TI-SVS-01-P 보기 #4 · Modify #3 · #4 · #6 | | 2단계 |
+| 공통 UX | Common UX | TI-SVS-01 #5, LI-SVS-01 #4 | | 2단계 |
+| Pagenation | Pagination | TI-SVS-01 #5, LI-SVS-01 #4 | | 2단계 |
+| TIOS / LIOS | T-IOS / L-IOS | 네 화면 GNB (3단계 Common UX GNB로 그림) | | 2단계 |
+| Raw_stool · eNAT_stool · Fecal_swab | Raw stool · eNAT stool · Fecal swab | TI-SVS-01-P Modify #4 (C2) | | 2단계 |
+| Sample tube Setting · Sample tube details | Tube Setting · Tube Setting Details | 네 화면 패널 화면 이름 · 경로, TI-SVS-01-P 보기 #3 · #3-1, LI-SVS-01-P #2 · #2-1 (C6) | | 2단계 |
+
 ## 설계
 
 ## 질문 대기
