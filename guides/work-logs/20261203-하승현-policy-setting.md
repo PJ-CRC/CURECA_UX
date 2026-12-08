@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3741-13057 (UX AI TEST 「Policy Setting_tobe(작업중)」 페이지)
 test: false
 basis_start: 2026-12-03 16:09 · history a1a159162
-basis:
+basis: 2026-12-08 12:50 · history 50aa4f4e5
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-07 13:28
+  policy: 없음 (적용한 정책서 없음, 규칙 저장소 policy/ @2026-12-08 10:37)
+  glossary: 없음 (적용한 기준데이터 없음, 규칙 저장소 glossary/ @2026-12-08 10:36)
+  screens: 없음 (적용한 화면 정의서 없음, 규칙 저장소 screens/ @2026-12-08 11:33)
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-07 16:09
 started: 2026-12-03
 ---
 # 작업 기록: Policy Setting 화면을 Policy Setting_asis 기준으로 Policy Setting_tobe 페이지에 다시 그림
@@ -26,7 +26,7 @@ started: 2026-12-03
 | 1. 시작 · 요건 정의 | 2026-12-03 | 요청자 확인 (2026-12-03) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-03 | 요청자 확인 (2026-12-03) | |
 | 3. 화면 설계 | 2026-12-04 | 기계 검사 통과 (2026-12-04) | 질문 대기 11 · 변경 확인 36 (사용자 확인 목록: 질문 대기 11 · 변경 확인 13) |
-| 4. 수정 · 확인 | | | |
+| 4. 수정 · 확인 | | | UX 확정 (2026-12-08) |
 | 5. 완료 | | | |
 
 이어서 작업할 곳: 4단계 · 절차 1 끝 (2026-12-08 R004): 사용자 확인 목록 모두 반영 · 기계 검사 통과 (LI-STN-01 패널 높이만 바로 고침), Figma 라벨 · 목록 없음. 절차 3 물음 Q24 (UX 확정) · Q25 (UI 작업 줄) 답 기다림. 「확정함」이면 절차 3 순서 4 ~ 8 (Ver은 케이스 3이라 묻지 않음, 기계 검사 다시 묻지 않음) → 절차 4, 「아직」이면 고객 UX 검토 기다림 (다시 읽을 곳: 4단계 flow/4-revise-verify.md 절차 3 · 4 / 작업 기록 "요청자 확인" 24 · 25 · "변경 확인")
