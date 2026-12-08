@@ -1,0 +1,36 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_R009",
+  "kind": "request",
+  "reqId": "R009",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-08T16:21:34+09:00",
+  "from": "2026-12-08T16:16:03+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "fileKey": "cDjaemHjetS7RcAHRUIMY5",
+  "fileName": "STAgora AI Workspace",
+  "page": "STAgora-임상의",
+  "frame": "",
+  "nodeId": "",
+  "text": "'우리병원 vs 지역트렌드 Sprint 11.1 (11/1~11/13)' 부분 제출용 언어셋 만들어줘.",
+  "models": {
+    "claude-opus-5-5": 37
+  },
+  "calls": 37,
+  "input": 70,
+  "cacheWrite": 151104,
+  "cacheRead": 4126071,
+  "output": 22973,
+  "total": 4300218,
+  "usd": 2.4938,
+  "status": "보류",
+  "workMin": 5.5,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
