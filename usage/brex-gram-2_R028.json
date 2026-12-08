@@ -4,7 +4,7 @@
   "reqId": "R028",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-08T16:49:06+09:00",
+  "at": "2026-12-08T16:52:54+09:00",
   "from": "2026-12-08T13:31:29+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -16,23 +16,22 @@
   "nodeId": "",
   "text": "WBAH-R027 > TI-STN-01 > 1번 디스크립션에 노출조건 2개가 동일해.\n하나 삭제해줘.",
   "models": {
-    "claude-opus-5-5": 83
+    "claude-opus-5-5": 100
   },
-  "calls": 83,
-  "input": 159,
-  "cacheWrite": 400161,
-  "cacheRead": 11967230,
-  "output": 51821,
-  "total": 12419371,
-  "usd": 6.6318,
+  "calls": 100,
+  "input": 191,
+  "cacheWrite": 514417,
+  "cacheRead": 13578845,
+  "output": 62569,
+  "total": 14156022,
+  "usd": 8.0832,
   "status": "보류",
-  "workMin": 7.5,
+  "workMin": 8.7,
   "stats": {
-    "sessions": 2,
-    "sizeCloses": 0,
+    "sessions": 3,
+    "sizeCloses": 1,
     "limits": 0,
     "errors": 0
   },
-  "screens": 1,
   "case": "1"
 }
