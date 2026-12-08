@@ -19,7 +19,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 # LI-STN-01 Policy Setting
 
 - T/L 차이: L-IOS는 View 화면(설정 값 조회만). Cost Setting · [Compare] · [Save]가 없고 Extraction Module Usage Setting 버튼이 [View]
-- 호출하는 화면: [LI-STN-01-02] Extraction Module Usage Setting (2 → Popup), [LI-STN-01-04] Analyze Breakpoint (3 → Popup)
+- 호출하는 화면: [LI-STN-01-02] Extraction Module Usage Setting (2 → Popup), [LI-STN-01-04] Analyze Breakpoint (3 → Popup), Alert_046 (3)
 - 호출되는 곳: LNB > Setting > Policy Setting
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -46,6 +46,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 **3  Analyze Breakpoint 버튼**
 - 동작
   - 선택 시 Popup 노출 : <span style="color:red">~~LI-STN-01-03~~ LI-STN-01-04</span>
+  - <span style="color:red">Cost Setting(T-IOS) 미설정 상태에서 선택 시 Alert 노출 : Alert_046</span>
 - 공통 UX 참고 : COMM-5-c
 - 정책 참고 : POL-TST-004
 
@@ -111,6 +112,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
+| 3 | Alert | Alert_046 | Cost Setting(T-IOS) 미설정 상태에서 Analyze Breakpoint 선택 시 | OK 선택 시 → 닫힘, 데이터 반영 없음 |
 
 ## 화면 예시 글자
 

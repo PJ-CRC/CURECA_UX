@@ -18,8 +18,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 ---
 # LI-STN-01-04 Analyze Breakpoint
 
-- T/L 차이: Popup 내용 같음. 버튼이 L [Close], T [OK]
-- 호출하는 화면: 없음 (2 [Close] 닫기)
+- T/L 차이: Popup 내용 같음. 버튼도 T · L 모두 [OK]
+- 호출하는 화면: 없음 (2 [OK] 닫기)
 - 호출되는 곳: [LI-STN-01] Policy Setting (3) Analyze Breakpoint
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -37,7 +37,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
   - 세부 항목 설정의 경우 T-IOS 화면에서 가능 (only)
 - 정책 참고 : POL-TST-004
 
-**2  [Close] 버튼**
+**2  <span style="color:red">[OK]</span> 버튼**
 - 동작
   - 선택 시 해당 Popup 닫힘
 - 공통 UX 참고 : COMM-5-c, COMM-5-m
@@ -90,4 +90,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Optimized for high-throughput testing. Provides relatively short TAT, but costs may increase with fewer samples. | 화면 5 | |
 | Suitable for few samples with lower cost. However, TAT may increase as the number of samples increases. | 화면 5 | |
 | * The samples count is calculated based on the cost values entered for each device. | 화면 5 | |
-| Close | 화면 2 | |
+| OK | 화면 2 | |

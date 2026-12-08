@@ -18,7 +18,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 ---
 # TI-STN-01-04 Analyze Breakpoint
 
-- T/L 차이: Popup 내용 같음. 버튼이 T [OK], L [Close]
+- T/L 차이: Popup 내용 같음. 버튼도 T · L 모두 [OK]
 - 호출하는 화면: 없음 (1 [OK] 닫기)
 - 호출되는 곳: [TI-STN-01] Policy Setting (4-3) Analyze Breakpoint
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
