@@ -20,7 +20,6 @@
 | TI-INF-03-02-R04 | Information | Run Report Detail (TI-INF-03-02) | 점검 발견 | 2-3에 "도넛 차트 ... 검사군별 비율" 문장이 있으나 화면은 단계별 표 | 2-2에서 복사된 문장으로 보임. 지움 | 화면 글자 | 대기 |
 | TI-INF-03-02-R05 | Information | Run Report Detail (TI-INF-03-02) | 점검 발견 | 2-3 "딴," | 단, | 오타 | 대기 |
 | TI-INF-03-02-R06 | Information | Run Report Detail (TI-INF-03-02) | 기준 자료 변경 | "Not tested" (화면, 2-1) | Not Tested | `glossary/terms.csv` 쓰지 않는 표현 Not tested | 대기 |
-| TI-INF-03-02-R07 | Information | Run Report Detail (TI-INF-03-02) | 점검 발견 | 번호 4 아래에 4-3만 있음 (4-1, 4-2 없음) | 번호 정리 | 디스크립션 | 대기 |
 | TI-INF-03-02-R08 | Information | Run Report Detail (TI-INF-03-02) | 기준 자료 변경 | 1-1 Generated Date/Time "배치 종료(정상 완료 또는 실패) 후" | 배치 종료 후 (End Status 5개 값 모두) | `glossary/status-values.csv` 검사 배치 완료 상태 | 대기 |
 | TI-INF-03-02-R09 | Information | Run Report Detail (TI-INF-03-02) | 기준 자료 변경 | 3-1 "Error 상태 이벤트", "Warning 상태 이벤트" | Error 등급, Warning 등급 (Event Level) | `glossary/status-values.csv` 이벤트 등급 | 대기 |
 | TI-INF-03-02-R10 | Information | Run Report Detail (TI-INF-03-02) | 점검 발견 | 1-2 SW 버전 4종이 어떤 시스템인지 디스크립션에 없음 (화면은 T-IOS, L-IOS, CFX96, SG Viewer) | 4종을 디스크립션에 적음 | 화면 글자 | 대기 |
