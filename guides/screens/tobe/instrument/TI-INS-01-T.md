@@ -6,8 +6,8 @@ title: Overview Tab
 path: Instrument > Overview Tab
 type: Page          # Page | Popup | Tab
 version: 2.1.18
-date: 2026.11.19
-author: 이상헌
+date: 2026.12.08
+author: 최고관리자
 client_mode: []
 user_type: [Service, Admin, User]
 policies: [POL-EQP-001, POL-EQP-009, POL-EVT-001]
@@ -33,7 +33,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 
 **0  Overview Tab 화면**
 - 정의
-  - <span style="color:red">CURECA</span> 장비의 현황을 확인하고 상세 내용을 조회하는 화면
+  - CURECA 장비의 현황을 확인하고 상세 내용을 조회하는 화면
   - 장비를 Module 단위로 조회
 - 동작
   - LNB의 Instrument 메뉴로 진입
@@ -45,7 +45,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
   - All : 전체 장비 정보를 목록 형태로 제공
   - 그 외 Tab : Module Type 기준으로 제공
 - 동작
-  - 등록되지 않은 Module의 Tab 진입 시 Alert 노출 : <span style="color:red">Alert_004</span>
+  - 등록되지 않은 Module의 Tab 진입 시 Alert 노출 : Alert_004
 - 공통 UX 참고 : COMM-5-s
 
 **2  Prep / Dx 장비 구분 영역**
@@ -65,9 +65,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 - 각 카드 상단에 Module Type Title 노출
 
 **3-2  Module 사용 여부 Status**
-- <span style="color:red">Enabled : Enabled 상태의 Module 수 노출</span>
-- <span style="color:red">Total : 해당 Module Type의 전체 등록 수 노출</span>
-- <span style="color:red">Disabled : Disabled 상태의 Module이 있을 때만 Total 뒤 괄호 안에 수량 노출</span>
+- Enabled : Enabled 상태의 Module 수 노출
+- Total : 해당 Module Type의 전체 등록 수 노출
+- Disabled : Disabled 상태의 Module이 있을 때만 Total 뒤 괄호 안에 수량 노출
 - 정책 참고 : POL-EQP-009
 
 **3-3  Module 이미지 영역**
@@ -80,9 +80,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 **3-5  Module Status 영역**
 - 상태별로 해당되는 Module 수 노출
 - 왼쪽 항목(Connected · Status · Door Status) 기준으로 Module 수를 구분하여 노출
-- <span style="color:red">Connected : 연결 상태(Connected · Disconnected)별 Module 수</span>
-- <span style="color:red">Status : 장비 모듈 상태(Running · Paused · Error · Ready)별 Module 수</span>
-- <span style="color:red">Door Status : 도어 열림 상태(Open · Closed)별 Module 수</span>
+- Connected : 연결 상태(Connected · Disconnected)별 Module 수
+- Status : 장비 모듈 상태(Running · Paused · Error · Ready)별 Module 수
+- Door Status : 도어 열림 상태(Open · Closed)별 Module 수
 - 정책 참고 : POL-EQP-001
 
 **3-6  Event History 요약 영역**
@@ -101,7 +101,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 **4-1  Event Icon**
 - 아이콘 클릭 시 Tooltip 형식으로 내용 노출, [X] 클릭 시 닫힘
 - 노출 조건 : Event 상태가 Open인 항목이 있을 때
-- 표시 기준 : Open 상태 Event 중 최신 1건 노출
+- <span style="color:red">표시 기준 : Open 상태 Event 중 Error Level의 최신 1건을 우선 노출(Error가 없으면 Warning의 최신 1건), 아이콘도 그 Event의 Level로 표현</span>
 - 표기 형식
   - [{Module Name}]
   - {Event Code}, {Event Description}
