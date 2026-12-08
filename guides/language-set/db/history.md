@@ -3352,3 +3352,40 @@
 | 2026-12-08 |  | LID-SPT-048 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 추가 |  | RP2 | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (공통 LID-COM-TRM-055 참조) | Claude (서보경 작업, 정다예 이어 받음) |
 | 2026-12-08 |  | LID-SPT-049 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 추가 |  | RP3 | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (공통 LID-COM-TRM-056 참조) | Claude (서보경 작업, 정다예 이어 받음) |
 | 2026-12-08 |  | LID-SPT-050 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 추가 |  | PB | 작업 기록 20261202-서보경-96-dwp · 5단계 언어셋 반영 (공통 LID-COM-TRM-057 참조) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-08 |  | LID-STN-120 | Policy Setting | TI-STN-01 / LI-STN-01 | 변경 (표기 규칙) | Select the PCR protocol type to be applied to Anyplex II STI, HPV products | Select the PCR protocol type to be applied to Anyplex II STI, HPV products. | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (CID에 TI-STN-01 더함) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-131 | Policy Setting | TI-STN-01 / LI-STN-01 | 변경 | * If set to ‘OFF’, the protocol specified as ‘Apply’ in ‘Protocol Setting’ will be applied, and ‘Run Preparation Step. 4’ will be skipped. | * If set to ‘OFF’, the protocol specified as ‘Apply’ in ‘Protocol Setting’ will be applied, and ‘Run Preparation Step. 2’ will be skipped. | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-166 | Policy Setting | TI-STN-01-04 / LI-STN-01-04 | 변경 | Suitable for few samples with lower cost. However, TAT may increase as the number of samples increase. | Suitable for few samples with lower cost. However, TAT may increase as the number of samples increases. | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-157 | Policy Setting | TI-STN-01-03 | 삭제 | Minimize turnaround time by prioritizing High-throughput Extraction for device allocation.(*TAT : Turnaround Time) |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (새 ID LID-STN-118) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-118 | Policy Setting | TI-STN-01-03 | 변경 (ID 변경) | Minimize turnaround time by prioritizing High-throughput Extraction for device allocation.(*TAT : Turnaround Time) | Minimize turnaround time by prioritizing High-throughput Extraction | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (LID-STN-157 → LID-STN-118) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-RUN-011 | Policy Setting | LI-STN-01-04 | 재사용 추가 |  | OK | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-115 | Policy Setting | LI-STN-01 | 재사용 추가 |  | Setting count | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-114 | Policy Setting | TI-STN-01-03 | 재사용 추가 |  | Prioritize High-throughput Extraction for optimal number you entered or more samples; otherwise, prioritize Flexible Extraction. | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-144 | Policy Setting | LI-STN-01-04 | 재사용 추가 |  | Analyze Breakpoint | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-160 | Policy Setting | LI-STN-01-04 | 재사용 추가 |  | Optimal samples count | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-161 | Policy Setting | LI-STN-01-04 | 재사용 추가 |  | Cost per test | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-162 | Policy Setting | LI-STN-01-04 | 재사용 추가 |  | Samples count | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-163 | Policy Setting | LI-STN-01-04 | 재사용 추가 |  | Breakpoint | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-164 | Policy Setting | LI-STN-01-04 | 재사용 추가 |  | Shows the sample count breakpoint for optimal device allocation. | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-165 | Policy Setting | LI-STN-01-04 | 재사용 추가 |  | Optimized for high-throughput testing. Provides relatively short TAT, but costs may increase with fewer samples. | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-167 | Policy Setting | LI-STN-01-04 | 재사용 추가 |  | * The samples count is calculated based on the cost values entered for each device. | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-EVT-039 | Policy Setting | TI-STN-01-01 / TI-STN-01-02 / LI-STN-01-02 | 재사용 추가 |  | Close | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-EVT-051 | Policy Setting | TI-STN-01-02 / LI-STN-01-02 / TI-STN-01-04 / LI-STN-01-04 | 재사용 추가 |  | High-throughput Extraction | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-EVT-052 | Policy Setting | TI-STN-01-02 / LI-STN-01-02 / TI-STN-01-04 / LI-STN-01-04 | 재사용 추가 |  | Flexible Extraction | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-INF-031 | Policy Setting | TI-STN-01-03 | 재사용 추가 |  | Total TAT (Turnaround Time) | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-484 | Policy Setting | TI-STN-01 / LI-STN-01 | 추가 |  | 96-DWP | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (공통 LID-COM-TRM-082 참조) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-485 | Policy Setting | TI-STN-01-01 | 추가 |  | USD | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-486 | Policy Setting | TI-STN-01-01 | 추가 |  | KRW | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-487 | Policy Setting | TI-STN-01-01 | 추가 |  | EUR | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-488 | Policy Setting | TI-STN-01-01 | 추가 |  | GBP | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-489 | Policy Setting | TI-STN-01-02 / LI-STN-01-02 | 추가 |  | Extraction Module Availability | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-219 | Policy Setting | TI-STN-01 | 삭제 | Setting time |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-221 | Policy Setting | TI-STN-01 | 삭제 | Protocol setting |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-070 | Policy Setting | TI-STN-01 / LI-STN-01 | 삭제 | On |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-116 | Policy Setting | LI-STN-01 | 삭제 | Count |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-261 | Policy Setting | LI-STN-01 | 삭제 | Time |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-222 | Policy Setting | LI-STN-01 | 삭제 | Allow |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-071 | Policy Setting | TI-STN-01-01 | 삭제 | Off |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-021 | Policy Setting | TI-STN-01-01 / TI-STN-01-02 | 삭제 | Cancel |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-156 | Policy Setting | TI-STN-01-03 | 삭제 | Comparison |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-STN-159 | Policy Setting | TI-STN-01-03 | 삭제 | Total TAT |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-TMG-028 | Policy Setting | TI-STN-01-03 | 삭제 | 00h 00m |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
