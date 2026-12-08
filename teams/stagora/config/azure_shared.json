@@ -1,7 +1,7 @@
 {
-  "at": 1796633579813,
-  "pc": "BREX_06",
-  "by": "최고관리자",
+  "at": 1796690689075,
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "by": "안종범",
   "data": {
     "name": "[주간보고 UX/UI] PL-12.2 / All (PL-12.2) 외 4주",
     "values": [
@@ -945,6 +945,150 @@
         "Local",
         "19167",
         "Patient Report 세부 수정",
+        "└ #19651 [UX] Patient Report 세부 수정 v2",
+        "12.2",
+        "2026-12-07",
+        "2026-12-07",
+        "6 → 6",
+        "김민주 매니저",
+        "Spec Review",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Local",
+        "19167",
+        "Patient Report 세부 수정",
+        "Patient Report 세부 수정 v2",
+        "12.2",
+        "2026-12-07",
+        "2026-12-07",
+        "6 → 6",
+        "유혜인 과장",
+        "In Progress",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Local",
+        "19167",
+        "Patient Report 세부 수정",
         "└ #19649 [UX] Patient Report 세부 수정 v2",
         "12.2",
         "2026-12-07",
@@ -1161,13 +1305,85 @@
         "운영팀",
         "19358",
         "Offering 및 서비스 명칭 변경",
-        "",
+        "Offering 및 서비스 명칭 변경",
         "12.2",
-        "",
-        "",
-        "",
+        "2026-12-08",
+        "2026-12-08",
+        "4 → -",
         "한승철 부장",
         "New",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "운영팀",
+        "19358",
+        "Offering 및 서비스 명칭 변경",
+        "└ #19652 [UX] Offering 및 서비스 명칭 변경",
+        "12.2",
+        "2026-12-08",
+        "2026-12-08",
+        "4 → -",
+        "김주현",
+        "In Progress",
         "",
         "",
         "",
@@ -10988,6 +11204,211 @@
         "#d9ead3"
       ],
       [
+        "#e2ece9",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#d9ead3"
+      ],
+      [
+        "#e2ece9",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#d9ead3"
+      ],
+      [
+        "#fff1c1",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#d9ead3"
+      ],
+      [
         "#fff1c1",
         null,
         null,
@@ -11126,7 +11547,73 @@
         "#d9ead3"
       ],
       [
-        "#fff1c1"
+        "#fff1c1",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#d9ead3"
       ],
       [
         "#dfe7fd",
@@ -17918,6 +18405,18 @@
       [
         141,
         9
+      ],
+      [
+        142,
+        9
+      ],
+      [
+        143,
+        9
+      ],
+      [
+        144,
+        9
       ]
     ],
     "fw": [
@@ -18031,6 +18530,31 @@
         "#5f6368"
       ],
       [],
+      [
+        null,
+        null,
+        null,
+        "#5f6368",
+        "#5f6368",
+        "#5f6368",
+        "#5f6368",
+        "#5f6368",
+        "#5f6368",
+        "#5f6368"
+      ],
+      [],
+      [
+        null,
+        null,
+        null,
+        "#5f6368",
+        "#5f6368",
+        "#5f6368",
+        "#5f6368",
+        "#5f6368",
+        "#5f6368",
+        "#5f6368"
+      ],
       [],
       [
         null,
@@ -18970,55 +19494,49 @@
       [
         9,
         0,
-        5,
+        7,
         1
       ],
       [
-        14,
+        16,
         0,
-        3,
+        4,
         1
       ],
       [
-        17,
+        20,
         0,
         8,
         1
       ],
       [
-        25,
+        28,
         0,
         5,
         1
       ],
       [
-        30,
+        33,
         0,
         10,
         1
       ],
       [
-        40,
+        43,
         0,
         3,
         1
       ],
       [
-        43,
+        46,
         0,
         6,
         1
       ],
       [
-        49,
+        52,
         0,
         9,
-        1
-      ],
-      [
-        58,
-        0,
-        3,
         1
       ],
       [
@@ -19030,35 +19548,41 @@
       [
         64,
         0,
+        3,
+        1
+      ],
+      [
+        67,
+        0,
         5,
         1
       ],
       [
-        69,
+        72,
         0,
         45,
         1
       ],
       [
-        114,
+        117,
         0,
         4,
         1
       ],
       [
-        118,
+        121,
         0,
         3,
         1
       ],
       [
-        121,
+        124,
         0,
         17,
         1
       ],
       [
-        138,
+        141,
         0,
         4,
         1
@@ -19078,85 +19602,85 @@
       [
         9,
         1,
-        5,
+        7,
         1
       ],
       [
-        14,
+        16,
         1,
         2,
         1
       ],
       [
-        17,
+        18,
         1,
         2,
         1
       ],
       [
-        19,
+        20,
         1,
         2,
         1
       ],
       [
-        21,
+        22,
         1,
         2,
         1
       ],
       [
-        23,
+        24,
         1,
         2,
         1
       ],
       [
-        25,
+        26,
         1,
         2,
         1
       ],
       [
-        27,
+        28,
         1,
-        3,
+        2,
         1
       ],
       [
         30,
         1,
-        2,
-        1
-      ],
-      [
-        32,
-        1,
-        2,
-        1
-      ],
-      [
-        34,
-        1,
-        2,
-        1
-      ],
-      [
-        36,
-        1,
-        2,
-        1
-      ],
-      [
-        38,
-        1,
-        2,
-        1
-      ],
-      [
-        40,
-        1,
         3,
+        1
+      ],
+      [
+        33,
+        1,
+        2,
+        1
+      ],
+      [
+        35,
+        1,
+        2,
+        1
+      ],
+      [
+        37,
+        1,
+        2,
+        1
+      ],
+      [
+        39,
+        1,
+        2,
+        1
+      ],
+      [
+        41,
+        1,
+        2,
         1
       ],
       [
@@ -19174,49 +19698,49 @@
       [
         49,
         1,
-        6,
+        3,
         1
       ],
       [
-        55,
+        52,
         1,
-        3,
+        6,
         1
       ],
       [
         58,
         1,
-        2,
+        3,
         1
       ],
       [
         61,
         1,
+        2,
+        1
+      ],
+      [
+        64,
+        1,
         3,
         1
       ],
       [
-        69,
+        72,
         1,
         45,
         1
       ],
       [
-        114,
+        117,
         1,
         2,
         1
       ],
       [
-        116,
+        119,
         1,
         2,
-        1
-      ],
-      [
-        118,
-        1,
-        3,
         1
       ],
       [
@@ -19228,29 +19752,35 @@
       [
         124,
         1,
-        5,
+        3,
         1
       ],
       [
-        129,
+        127,
         1,
-        3,
+        5,
         1
       ],
       [
         132,
         1,
+        3,
+        1
+      ],
+      [
+        135,
+        1,
         2,
         1
       ],
       [
-        134,
+        137,
         1,
         4,
         1
       ],
       [
-        138,
+        141,
         1,
         4,
         1
@@ -19270,85 +19800,85 @@
       [
         9,
         2,
-        5,
+        7,
         1
       ],
       [
-        14,
-        2,
-        2,
-        1
-      ],
-      [
-        17,
+        16,
         2,
         2,
         1
       ],
       [
-        19,
+        18,
         2,
         2,
         1
       ],
       [
-        21,
+        20,
         2,
         2,
         1
       ],
       [
-        23,
+        22,
         2,
         2,
         1
       ],
       [
-        25,
+        24,
         2,
         2,
         1
       ],
       [
-        27,
+        26,
         2,
-        3,
+        2,
+        1
+      ],
+      [
+        28,
+        2,
+        2,
         1
       ],
       [
         30,
         2,
-        2,
-        1
-      ],
-      [
-        32,
-        2,
-        2,
-        1
-      ],
-      [
-        34,
-        2,
-        2,
-        1
-      ],
-      [
-        36,
-        2,
-        2,
-        1
-      ],
-      [
-        38,
-        2,
-        2,
-        1
-      ],
-      [
-        40,
-        2,
         3,
+        1
+      ],
+      [
+        33,
+        2,
+        2,
+        1
+      ],
+      [
+        35,
+        2,
+        2,
+        1
+      ],
+      [
+        37,
+        2,
+        2,
+        1
+      ],
+      [
+        39,
+        2,
+        2,
+        1
+      ],
+      [
+        41,
+        2,
+        2,
         1
       ],
       [
@@ -19366,49 +19896,49 @@
       [
         49,
         2,
-        6,
+        3,
         1
       ],
       [
-        55,
+        52,
         2,
-        3,
+        6,
         1
       ],
       [
         58,
         2,
-        2,
+        3,
         1
       ],
       [
         61,
         2,
+        2,
+        1
+      ],
+      [
+        64,
+        2,
         3,
         1
       ],
       [
-        69,
+        72,
         2,
         45,
         1
       ],
       [
-        114,
+        117,
         2,
         2,
         1
       ],
       [
-        116,
+        119,
         2,
         2,
-        1
-      ],
-      [
-        118,
-        2,
-        3,
         1
       ],
       [
@@ -19420,29 +19950,35 @@
       [
         124,
         2,
-        5,
+        3,
         1
       ],
       [
-        129,
+        127,
         2,
-        3,
+        5,
         1
       ],
       [
         132,
         2,
+        3,
+        1
+      ],
+      [
+        135,
+        2,
         2,
         1
       ],
       [
-        134,
+        137,
         2,
         4,
         1
       ],
       [
-        138,
+        141,
         2,
         4,
         1
@@ -19557,1250 +20093,1285 @@
       [
         13,
         3,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19651"
+      ],
+      [
+        14,
+        1,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19167"
+      ],
+      [
+        14,
+        3,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19167"
+      ],
+      [
+        15,
+        1,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19167"
+      ],
+      [
+        15,
+        3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19649"
-      ],
-      [
-        14,
-        1,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19614"
-      ],
-      [
-        14,
-        3,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19614"
-      ],
-      [
-        15,
-        1,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19614"
-      ],
-      [
-        15,
-        3,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19616"
       ],
       [
         16,
         1,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19358"
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19614"
+      ],
+      [
+        16,
+        3,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19614"
       ],
       [
         17,
         1,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/13619"
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19614"
       ],
       [
         17,
         3,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/13619"
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19616"
       ],
       [
         18,
         1,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/13619"
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19358"
       ],
       [
         18,
+        3,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19358"
+      ],
+      [
+        19,
+        1,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19358"
+      ],
+      [
+        19,
+        3,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19652"
+      ],
+      [
+        20,
+        1,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/13619"
+      ],
+      [
+        20,
+        3,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/13619"
+      ],
+      [
+        21,
+        1,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/13619"
+      ],
+      [
+        21,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/13639"
       ],
       [
-        19,
+        22,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/15006"
       ],
       [
-        19,
+        22,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/15006"
       ],
       [
-        20,
+        23,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/15006"
       ],
       [
-        20,
+        23,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/15096"
       ],
       [
-        21,
+        24,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19436"
       ],
       [
-        21,
+        24,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19436"
       ],
       [
-        22,
+        25,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19436"
       ],
       [
-        22,
+        25,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19645"
       ],
       [
-        23,
+        26,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18844"
       ],
       [
-        23,
+        26,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18844"
       ],
       [
-        24,
+        27,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18844"
       ],
       [
-        24,
+        27,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19144"
       ],
       [
-        25,
+        28,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/14673"
       ],
       [
-        25,
+        28,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/14673"
       ],
       [
-        26,
+        29,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/14673"
       ],
       [
-        26,
+        29,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/14683"
       ],
       [
-        27,
+        30,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16973"
       ],
       [
-        27,
+        30,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16973"
       ],
       [
-        28,
+        31,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16973"
       ],
       [
-        28,
+        31,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17086"
       ],
       [
-        29,
+        32,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16973"
       ],
       [
-        29,
+        32,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17113"
       ],
       [
-        30,
+        33,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18762"
       ],
       [
-        30,
+        33,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18762"
       ],
       [
-        31,
+        34,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18762"
       ],
       [
-        31,
+        34,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18784"
       ],
       [
-        32,
+        35,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18912"
       ],
       [
-        32,
+        35,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18912"
       ],
       [
-        33,
+        36,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18912"
       ],
       [
-        33,
+        36,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18960"
       ],
       [
-        34,
+        37,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18289"
       ],
       [
-        34,
+        37,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18289"
       ],
       [
-        35,
+        38,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18289"
       ],
       [
-        35,
+        38,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19135"
       ],
       [
-        36,
+        39,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18996"
       ],
       [
-        36,
+        39,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18996"
       ],
       [
-        37,
+        40,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18996"
       ],
       [
-        37,
+        40,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19136"
       ],
       [
-        38,
+        41,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18997"
       ],
       [
-        38,
+        41,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18997"
       ],
       [
-        39,
+        42,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18997"
       ],
       [
-        39,
+        42,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19137"
       ],
       [
-        40,
+        43,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18852"
       ],
       [
-        40,
+        43,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18852"
       ],
       [
-        41,
+        44,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18852"
       ],
       [
-        41,
+        44,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19053"
       ],
       [
-        42,
+        45,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18852"
       ],
       [
-        42,
+        45,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19054"
       ],
       [
-        43,
+        46,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17525"
       ],
       [
-        43,
+        46,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17525"
       ],
       [
-        44,
+        47,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17525"
       ],
       [
-        44,
+        47,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17528"
       ],
       [
-        45,
+        48,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17525"
       ],
       [
-        45,
+        48,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17535"
       ],
       [
-        46,
+        49,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17696"
       ],
       [
-        46,
+        49,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17696"
       ],
       [
-        47,
+        50,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17696"
       ],
       [
-        47,
+        50,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17700"
       ],
       [
-        48,
+        51,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17696"
       ],
       [
-        48,
+        51,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17936"
       ],
       [
-        49,
+        52,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18217"
       ],
       [
-        49,
+        52,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18217"
       ],
       [
-        50,
+        53,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18217"
       ],
       [
-        50,
+        53,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18234"
       ],
       [
-        51,
+        54,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18217"
       ],
       [
-        51,
+        54,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18281"
       ],
       [
-        52,
+        55,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18217"
       ],
       [
-        52,
+        55,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18217"
       ],
       [
-        53,
+        56,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18217"
       ],
       [
-        53,
+        56,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18235"
       ],
       [
-        54,
+        57,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18217"
       ],
       [
-        54,
+        57,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18283"
       ],
       [
-        55,
+        58,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18572"
       ],
       [
-        55,
+        58,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18572"
       ],
       [
-        56,
+        59,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18572"
       ],
       [
-        56,
+        59,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18573"
       ],
       [
-        57,
+        60,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18572"
       ],
       [
-        57,
+        60,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18575"
       ],
       [
-        58,
+        61,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17909"
       ],
       [
-        58,
+        61,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17909"
       ],
       [
-        59,
+        62,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17909"
       ],
       [
-        59,
+        62,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18279"
       ],
       [
-        60,
+        63,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18298"
       ],
       [
-        61,
+        64,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18359"
-      ],
-      [
-        61,
-        3,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18359"
-      ],
-      [
-        62,
-        1,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18359"
-      ],
-      [
-        62,
-        3,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18360"
-      ],
-      [
-        63,
-        1,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18359"
-      ],
-      [
-        63,
-        3,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18525"
       ],
       [
         64,
-        1,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18364"
+        3,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18359"
       ],
       [
         65,
         1,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18371"
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18359"
+      ],
+      [
+        65,
+        3,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18360"
       ],
       [
         66,
         1,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18373"
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18359"
+      ],
+      [
+        66,
+        3,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18525"
       ],
       [
         67,
         1,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18380"
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18364"
       ],
       [
         68,
         1,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18452"
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18371"
       ],
       [
         69,
         1,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18373"
+      ],
+      [
+        70,
+        1,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18380"
+      ],
+      [
+        71,
+        1,
+        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18452"
+      ],
+      [
+        72,
+        1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        69,
+        72,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        70,
+        73,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        70,
+        73,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16575"
       ],
       [
-        71,
+        74,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        71,
+        74,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16872"
       ],
       [
-        72,
+        75,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        72,
+        75,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        73,
+        76,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        73,
+        76,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16576"
       ],
       [
-        74,
+        77,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        74,
+        77,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17029"
       ],
       [
-        75,
+        78,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        75,
+        78,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        76,
+        79,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        76,
+        79,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16833"
       ],
       [
-        77,
+        80,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        77,
+        80,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17027"
       ],
       [
-        78,
+        81,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        78,
+        81,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        79,
+        82,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        79,
+        82,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16830"
       ],
       [
-        80,
+        83,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        80,
+        83,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16873"
       ],
       [
-        81,
+        84,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        81,
+        84,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        82,
+        85,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        82,
+        85,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16578"
       ],
       [
-        83,
+        86,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        83,
+        86,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17028"
       ],
       [
-        84,
+        87,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        84,
+        87,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        85,
+        88,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        85,
+        88,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16831"
       ],
       [
-        86,
+        89,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        86,
+        89,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17020"
       ],
       [
-        87,
+        90,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        87,
+        90,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        88,
+        91,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        88,
+        91,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16832"
       ],
       [
-        89,
+        92,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        89,
+        92,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17025"
       ],
       [
-        90,
+        93,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        90,
+        93,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        91,
+        94,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        91,
+        94,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17091"
       ],
       [
-        92,
+        95,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        92,
+        95,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17117"
       ],
       [
-        93,
+        96,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        93,
+        96,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        94,
+        97,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        94,
+        97,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17056"
       ],
       [
-        95,
+        98,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        95,
+        98,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17116"
       ],
       [
-        96,
+        99,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        96,
+        99,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        97,
+        100,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        97,
+        100,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17090"
       ],
       [
-        98,
+        101,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        98,
+        101,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17119"
       ],
       [
-        99,
+        102,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        99,
+        102,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        100,
+        103,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        100,
+        103,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17092"
       ],
       [
-        101,
+        104,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        101,
+        104,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17120"
       ],
       [
-        102,
+        105,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        102,
+        105,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        103,
+        106,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        103,
+        106,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17484"
       ],
       [
-        104,
+        107,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        104,
+        107,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17529"
       ],
       [
-        105,
+        108,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        105,
+        108,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        106,
+        109,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        106,
+        109,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16577"
       ],
       [
-        107,
+        110,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        107,
+        110,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17689"
       ],
       [
-        108,
+        111,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        108,
+        111,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        109,
+        112,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        109,
+        112,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17913"
       ],
       [
-        110,
+        113,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        110,
+        113,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17934"
       ],
       [
-        111,
+        114,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        111,
+        114,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        112,
+        115,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        112,
+        115,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18988"
       ],
       [
-        113,
+        116,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
       [
-        113,
+        116,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18989"
       ],
       [
-        114,
+        117,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17697"
       ],
       [
-        114,
+        117,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17697"
       ],
       [
-        115,
+        118,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17697"
       ],
       [
-        115,
+        118,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17829"
       ],
       [
-        116,
+        119,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17743"
       ],
       [
-        116,
+        119,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17743"
       ],
       [
-        117,
+        120,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17743"
       ],
       [
-        117,
+        120,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17830"
       ],
       [
-        118,
+        121,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17938"
       ],
       [
-        118,
+        121,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17938"
       ],
       [
-        119,
+        122,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17938"
       ],
       [
-        119,
+        122,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18485"
       ],
       [
-        120,
+        123,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17938"
       ],
       [
-        120,
+        123,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18901"
       ],
       [
-        121,
+        124,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16202"
       ],
       [
-        121,
+        124,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16202"
       ],
       [
-        122,
+        125,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16202"
       ],
       [
-        122,
+        125,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16567"
       ],
       [
-        123,
+        126,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16202"
       ],
       [
-        123,
+        126,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17114"
       ],
       [
-        124,
+        127,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16626"
       ],
       [
-        124,
+        127,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16626"
       ],
       [
-        125,
+        128,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16626"
       ],
       [
-        125,
+        128,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17057"
       ],
       [
-        126,
+        129,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16626"
       ],
       [
-        126,
+        129,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17118"
       ],
       [
-        127,
+        130,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16626"
       ],
       [
-        127,
+        130,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16626"
       ],
       [
-        128,
+        131,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16626"
       ],
       [
-        128,
+        131,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17692"
       ],
       [
-        129,
+        132,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/15991"
       ],
       [
-        129,
+        132,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/15991"
       ],
       [
-        130,
+        133,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/15991"
       ],
       [
-        130,
+        133,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17069"
       ],
       [
-        131,
+        134,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/15991"
       ],
       [
-        131,
+        134,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17121"
       ],
       [
-        132,
+        135,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17404"
       ],
       [
-        132,
+        135,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17404"
       ],
       [
-        133,
+        136,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17404"
       ],
       [
-        133,
+        136,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17448"
       ],
       [
-        134,
+        137,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17431"
       ],
       [
-        134,
+        137,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17431"
       ],
       [
-        135,
+        138,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17431"
       ],
       [
-        135,
+        138,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17449"
       ],
       [
-        136,
+        139,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17431"
       ],
       [
-        136,
+        139,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17431"
       ],
       [
-        137,
+        140,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17431"
       ],
       [
-        137,
+        140,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18295"
       ],
       [
-        138,
+        141,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16972"
       ],
       [
-        138,
+        141,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16972"
       ],
       [
-        139,
+        142,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16972"
       ],
       [
-        139,
+        142,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17204"
       ],
       [
-        140,
+        143,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16972"
       ],
       [
-        140,
+        143,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16972"
       ],
       [
-        141,
+        144,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16972"
       ],
       [
-        141,
+        144,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17452"
       ]
@@ -20845,100 +21416,106 @@
       },
       {
         "row": 14,
-        "key": "19614|ISO 대응 : Audit Log 필드 추가 - Event Type 등",
+        "key": "19167|Patient Report 세부 수정 v2",
         "rows": [
           15
         ]
       },
       {
-        "row": 17,
+        "row": 16,
+        "key": "19614|ISO 대응 : Audit Log 필드 추가 - Event Type 등",
+        "rows": [
+          17
+        ]
+      },
+      {
+        "row": 18,
+        "key": "19358|Offering 및 서비스 명칭 변경",
+        "rows": [
+          19
+        ]
+      },
+      {
+        "row": 20,
         "key": "13619|[검사실_클라우드 재단용] Result Details_NEC등 컨트롤 물질 표기",
         "rows": [
-          18
+          21
         ]
       },
       {
-        "row": 19,
+        "row": 22,
         "key": "15006|[검사실_클라우드 글로벌] Analyte 표기 순서를 Viewer display order 순으로 일괄 적용",
         "rows": [
-          20
+          23
         ]
       },
       {
-        "row": 21,
+        "row": 24,
         "key": "19436|[검사실_클라우드 글로벌] Result Details_미반영된 제품용 테이블 포맷 추가",
         "rows": [
-          22
+          25
         ]
       },
       {
-        "row": 23,
+        "row": 26,
         "key": "18844|[검사실_로컬/클라우드_공통] Admin 에서 설정한 Localization 에 맞춘 데이터 표기 방식 적용",
         "rows": [
-          24
+          27
         ]
       },
       {
-        "row": 25,
+        "row": 28,
         "key": "14673|[로그인] 비밀번호 변경 주기 90일 적용, 로그인 실패 횟수 5회 시 유효성 메시지 노출",
         "rows": [
-          26
-        ]
-      },
-      {
-        "row": 27,
-        "key": "16973|[공통] 세션 만료 2시간 기능 적용",
-        "rows": [
-          28,
           29
         ]
       },
       {
         "row": 30,
+        "key": "16973|[공통] 세션 만료 2시간 기능 적용",
+        "rows": [
+          31,
+          32
+        ]
+      },
+      {
+        "row": 33,
         "key": "18762|API 관리 (API Governance)",
         "rows": [
-          31
+          34
         ]
       },
       {
-        "row": 32,
+        "row": 35,
         "key": "18912|Admin > Master Data 내 Country 탭 추가 : 국가별 Localization 적용",
         "rows": [
-          33
+          36
         ]
       },
       {
-        "row": 34,
+        "row": 37,
         "key": "18289|어드민 로그 개선",
         "rows": [
-          35
+          38
         ]
       },
       {
-        "row": 36,
+        "row": 39,
         "key": "18996|Audit Log 화면에 Role 값 제공 및 탈퇴 시 계정 정보 제공",
         "rows": [
-          37
+          40
         ]
       },
       {
-        "row": 38,
+        "row": 41,
         "key": "18997|어드민 계정의 이메일 해시는 센트럴에서 관리 제외",
         "rows": [
-          39
-        ]
-      },
-      {
-        "row": 40,
-        "key": "18852|환자용 통계 리포트 사이트 \"7개국어 적용\"",
-        "rows": [
-          41,
           42
         ]
       },
       {
         "row": 43,
-        "key": "17525|[검사실_로컬] 릴리스 노트 확인 기능",
+        "key": "18852|환자용 통계 리포트 사이트 \"7개국어 적용\"",
         "rows": [
           44,
           45
@@ -20946,7 +21523,7 @@
       },
       {
         "row": 46,
-        "key": "17696|[검사실_로컬] Help Center_매뉴얼 다운로드 기능 추가",
+        "key": "17525|[검사실_로컬] 릴리스 노트 확인 기능",
         "rows": [
           47,
           48
@@ -20954,7 +21531,7 @@
       },
       {
         "row": 49,
-        "key": "18217|[씨젠의료재단용] 종합검사 현황 대시보드 신규 개발",
+        "key": "17696|[검사실_로컬] Help Center_매뉴얼 다운로드 기능 추가",
         "rows": [
           50,
           51
@@ -20962,7 +21539,7 @@
       },
       {
         "row": 52,
-        "key": "18217|[씨젠의료재단용] 병원 정보 관리 화면 개발",
+        "key": "18217|[씨젠의료재단용] 종합검사 현황 대시보드 신규 개발",
         "rows": [
           53,
           54
@@ -20970,7 +21547,7 @@
       },
       {
         "row": 55,
-        "key": "18572|[회장님 자료] 환자용 통계 리포트 세부 조정",
+        "key": "18217|[씨젠의료재단용] 병원 정보 관리 화면 개발",
         "rows": [
           56,
           57
@@ -20978,30 +21555,30 @@
       },
       {
         "row": 58,
-        "key": "17909|계정에 권한 부여 시 UI 일관성 유지(Multi Select 적용)",
+        "key": "18572|[회장님 자료] 환자용 통계 리포트 세부 조정",
         "rows": [
-          59
+          59,
+          60
         ]
       },
       {
         "row": 61,
-        "key": "18359|AMR 제품 전용 통계 화면",
+        "key": "17909|계정에 권한 부여 시 UI 일관성 유지(Multi Select 적용)",
         "rows": [
-          62,
-          63
+          62
         ]
       },
       {
-        "row": 69,
-        "key": "16574|로그인(CID : LA-LOG)",
+        "row": 64,
+        "key": "18359|AMR 제품 전용 통계 화면",
         "rows": [
-          70,
-          71
+          65,
+          66
         ]
       },
       {
         "row": 72,
-        "key": "16574|환자용 리포트-조회 및 결과(CID : LR-PRT)",
+        "key": "16574|로그인(CID : LA-LOG)",
         "rows": [
           73,
           74
@@ -21009,7 +21586,7 @@
       },
       {
         "row": 75,
-        "key": "16574|환자용 리포트-출력 팝업(CID : LR-PRT-02-P)",
+        "key": "16574|환자용 리포트-조회 및 결과(CID : LR-PRT)",
         "rows": [
           76,
           77
@@ -21017,7 +21594,7 @@
       },
       {
         "row": 78,
-        "key": "16574|로그인-비밀번호 변경(CID : LR-LOG-01-P)",
+        "key": "16574|환자용 리포트-출력 팝업(CID : LR-PRT-02-P)",
         "rows": [
           79,
           80
@@ -21025,7 +21602,7 @@
       },
       {
         "row": 81,
-        "key": "16574|리포트 이력(CID : LR-RTH)",
+        "key": "16574|로그인-비밀번호 변경(CID : LR-LOG-01-P)",
         "rows": [
           82,
           83
@@ -21033,7 +21610,7 @@
       },
       {
         "row": 84,
-        "key": "16574|로그인-공지 사항 전체 리스트(CID : LR-LOG-02)",
+        "key": "16574|리포트 이력(CID : LR-RTH)",
         "rows": [
           85,
           86
@@ -21041,7 +21618,7 @@
       },
       {
         "row": 87,
-        "key": "16574|환자용 리포트-미리보기 팝업(CID : LR-PRT-01-P)",
+        "key": "16574|로그인-공지 사항 전체 리스트(CID : LR-LOG-02)",
         "rows": [
           88,
           89
@@ -21049,7 +21626,7 @@
       },
       {
         "row": 90,
-        "key": "16574|환자용 리포트-미리보기 팝업(CID : LR-PRT-01-P) - v2",
+        "key": "16574|환자용 리포트-미리보기 팝업(CID : LR-PRT-01-P)",
         "rows": [
           91,
           92
@@ -21057,7 +21634,7 @@
       },
       {
         "row": 93,
-        "key": "16574|환자용 리포트-조회 및 결과(CID : LR-PRT) - v2",
+        "key": "16574|환자용 리포트-미리보기 팝업(CID : LR-PRT-01-P) - v2",
         "rows": [
           94,
           95
@@ -21065,7 +21642,7 @@
       },
       {
         "row": 96,
-        "key": "16574|환자용 리포트-출력 팝업(CID : LR-PRT-02-P) - v2",
+        "key": "16574|환자용 리포트-조회 및 결과(CID : LR-PRT) - v2",
         "rows": [
           97,
           98
@@ -21073,7 +21650,7 @@
       },
       {
         "row": 99,
-        "key": "16574|리포트 이력(CID : LR-RTH) - v2",
+        "key": "16574|환자용 리포트-출력 팝업(CID : LR-PRT-02-P) - v2",
         "rows": [
           100,
           101
@@ -21081,7 +21658,7 @@
       },
       {
         "row": 102,
-        "key": "16574|리포트 조회 및 결과 / 리포트 이력 고도화 기획 -v3",
+        "key": "16574|리포트 이력(CID : LR-RTH) - v2",
         "rows": [
           103,
           104
@@ -21089,7 +21666,7 @@
       },
       {
         "row": 105,
-        "key": "16574|종합검사/일반검사 리포트 수정 - V4",
+        "key": "16574|리포트 조회 및 결과 / 리포트 이력 고도화 기획 -v3",
         "rows": [
           106,
           107
@@ -21097,7 +21674,7 @@
       },
       {
         "row": 108,
-        "key": "16574|리포트 조회 및 결과 / 리포트 이력 고도화 기획 -v5",
+        "key": "16574|종합검사/일반검사 리포트 수정 - V4",
         "rows": [
           109,
           110
@@ -21105,7 +21682,7 @@
       },
       {
         "row": 111,
-        "key": "16574|리포트 변경에 따른 화면 수정 -v6",
+        "key": "16574|리포트 조회 및 결과 / 리포트 이력 고도화 기획 -v5",
         "rows": [
           112,
           113
@@ -21113,29 +21690,29 @@
       },
       {
         "row": 114,
+        "key": "16574|리포트 변경에 따른 화면 수정 -v6",
+        "rows": [
+          115,
+          116
+        ]
+      },
+      {
+        "row": 117,
         "key": "17697|Admin > 이용약관 및 개인정보수집이용 동의 관리",
         "rows": [
-          115
+          118
         ]
       },
       {
-        "row": 116,
+        "row": 119,
         "key": "17743|Admin > 권한 추가",
         "rows": [
-          117
-        ]
-      },
-      {
-        "row": 118,
-        "key": "17938|[검사실_로컬] 오픈소스 고지 조회 기능 제공",
-        "rows": [
-          119,
           120
         ]
       },
       {
         "row": 121,
-        "key": "16202|[검사실_로컬] 로그인 화면 개발",
+        "key": "17938|[검사실_로컬] 오픈소스 고지 조회 기능 제공",
         "rows": [
           122,
           123
@@ -21143,7 +21720,7 @@
       },
       {
         "row": 124,
-        "key": "16626|[검사실_로컬] Help Center 화면 구현",
+        "key": "16202|[검사실_로컬] 로그인 화면 개발",
         "rows": [
           125,
           126
@@ -21151,56 +21728,64 @@
       },
       {
         "row": 127,
-        "key": "16626|[검사실_로컬] Help Center 화면 구현 - 매뉴얼 다운로드 기능 추가",
+        "key": "16626|[검사실_로컬] Help Center 화면 구현",
         "rows": [
-          128
+          128,
+          129
         ]
       },
       {
-        "row": 129,
-        "key": "15991|[검사실_로컬] 설치 버전 정보 표기",
+        "row": 130,
+        "key": "16626|[검사실_로컬] Help Center 화면 구현 - 매뉴얼 다운로드 기능 추가",
         "rows": [
-          130,
           131
         ]
       },
       {
         "row": 132,
+        "key": "15991|[검사실_로컬] 설치 버전 정보 표기",
+        "rows": [
+          133,
+          134
+        ]
+      },
+      {
+        "row": 135,
         "key": "17404|User Service access 항목에 Statistical Report Viewer 항목 추가",
         "rows": [
-          133
+          136
         ]
       },
       {
-        "row": 134,
+        "row": 137,
         "key": "17431|Admin > C-Lab 종합검사 구성 관리",
         "rows": [
-          135
+          138
         ]
       },
       {
-        "row": 136,
+        "row": 139,
         "key": "17431|Admin > C-Lab 종합검사 구성 관리 수정사항 추가 반영",
         "rows": [
-          137
+          140
         ]
       },
       {
-        "row": 138,
+        "row": 141,
         "key": "16972|Master data > Hospitals Hospital Code & Hospital No 추가",
         "rows": [
-          139
+          142
         ]
       },
       {
-        "row": 140,
+        "row": 143,
         "key": "16972|Hospitals Hospital Code & Hospital No 추가 요구사항 반영",
         "rows": [
-          141
+          144
         ]
       }
     ],
-    "at": 1796633579811,
+    "at": 1796690689071,
     "readonly": true,
     "azure": true,
     "wbs": true,
@@ -21312,7 +21897,7 @@
         "e": 6
       }
     },
-    "count": 59,
+    "count": 60,
     "total": 39,
     "src": {
       "id": 19644,
