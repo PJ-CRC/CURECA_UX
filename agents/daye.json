@@ -1,18 +1,28 @@
 {
-  "reportAt": "2026-12-08T11:15:22+09:00",
+  "reportAt": "2026-12-08T11:16:22+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
   "version": "0.35.0",
   "alive": true,
-  "status": "login",
-  "msg": "Claude Code CLI에 로그인되어 있지 않습니다. 시작 안내 5단계(CLI) 「Claude 로그인 · Figma 연결」 창에서 /login을 하세요.",
-  "statusAt": "2026-12-08T11:15:18+09:00",
+  "status": "working",
+  "msg": "처리 중: PENDING R013",
+  "statusAt": "2026-12-08T11:16:21+09:00",
   "claude": "따로 설치",
-  "claudeWay": "cli",
+  "claudeWay": "app",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-08T11:15:43+09:00",
+      "kind": "error",
+      "text": "준비 확인: CLI 로그인 안 됨"
+    },
+    {
+      "at": "2026-12-08T11:15:23+09:00",
+      "kind": "error",
+      "text": "준비 확인: CLI 로그인 안 됨"
+    },
     {
       "at": "2026-12-08T11:15:03+09:00",
       "kind": "error",
@@ -531,6 +541,14 @@
   ],
   "turns": [
     {
+      "at": "2026-12-08T11:16:11+09:00",
+      "what": "PENDING R013",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
+    {
       "at": "2026-12-08T09:17:01+09:00",
       "what": "PENDING R013",
       "resume": false,
@@ -739,5 +757,5 @@
       "sec": 183
     }
   ],
-  "watcherAt": "2026-12-08T09:17:01+09:00"
+  "watcherAt": "2026-12-08T11:16:11+09:00"
 }
