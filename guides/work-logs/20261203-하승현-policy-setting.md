@@ -381,6 +381,50 @@ started: 2026-12-03
 
 ## 언어셋
 
+4단계 절차 4 (2026-12-08 R004). 기준: 언어셋 DB `language-set/db/setting-policy.md` 외 메뉴 파일 · `common.md` (사용 줄). 화면 MD 8개의 "화면 표기 글자" 표 Language ID를 채움(`변경` · `신규` · 요청자 확인 26 줄은 비움).
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 변경 | TI-STN-01 화면 5 · LI-STN-01 화면 7 | LID-STN-120 | Select the PCR protocol type to be applied to Anyplex II STI, HPV products → Select the PCR protocol type to be applied to Anyplex II STI, HPV products. (표기 규칙) | O | 없음 (그 줄 끝 마침표만 고침, 번역도 끝 마침표 더함. 그 줄 CID에 TI-STN-01 함께 더함) |
+| 변경 | TI-STN-01 화면 6-2 · LI-STN-01 화면 8-2 | LID-STN-131 | * If set to ‘OFF’, the protocol specified as ‘Apply’ in ‘Protocol Setting’ will be applied, and ‘Run Preparation Step. 4’ will be skipped. → * If set to ‘OFF’, the protocol specified as ‘Apply’ in ‘Protocol Setting’ will be applied, and ‘Run Preparation Step. 2’ will be skipped. | O | 없음 |
+| 신규 | TI-STN-01-02 화면 1 · 케이스 Case 1-1 · LI-STN-01-02 화면 1 | | Extraction Module Availability | O | 없음 (옛 글자 `Extraction module availability` LID-STN-150은 `삭제` 줄) |
+| 변경 | TI-STN-01-03 화면 3 | LID-STN-157 | Minimize turnaround time by prioritizing High-throughput Extraction for device allocation.(*TAT : Turnaround Time) → Minimize turnaround time by prioritizing High-throughput Extraction | O | 있음 (LID-STN-118) |
+| 변경 | TI-STN-01-04 화면 4 · LI-STN-01-04 화면 5 | LID-STN-166 | Suitable for few samples with lower cost. However, TAT may increase as the number of samples increase. → Suitable for few samples with lower cost. However, TAT may increase as the number of samples increases. | O | 없음 |
+| 변경 | LI-STN-01-04 화면 2 | LID-EVT-039 (기준 밖, event-history) | Close → OK | O | 있음 (LID-RUN-011) |
+| DB 맞춤 (CID 추가) | TI-STN-01 화면 8 · LI-STN-01 화면 5 | | 96-DWP | - (미번역, 모듈명 · 소모품) | 공통에 있음 (LID-COM-TRM-082) |
+| DB 맞춤 (CID 추가) | LI-STN-01 화면 6 | LID-STN-115 | 1개 (Setting count) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-STN-01-01 화면 5 · TI-STN-01-02 화면 2 · LI-STN-01-02 화면 2 | LID-EVT-039 | 1개 (Close, 다른 메뉴 event-history) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-STN-01-02 · LI-STN-01-02 화면 1, TI-STN-01-04 · LI-STN-01-04 화면 3 · 4 | LID-EVT-051 · LID-EVT-052 | 2개 (High-throughput Extraction · Flexible Extraction, 다른 메뉴 event-history) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-STN-01-03 화면 3 | LID-INF-031 · LID-STN-114 | 2개 | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-STN-01-04 | LID-STN-144 · LID-STN-160 · LID-STN-161 · LID-STN-162 · LID-STN-163 · LID-STN-164 · LID-STN-165 · LID-STN-167 | 8개 (언어셋 DB CID 칸이 옛 CID `LI-STN-01-03`) | DB 그대로 | 있음 |
+| DB 맞춤 (추가) | TI-STN-01-01 화면 1 · 화면 4-1 · 케이스 Case 1-1 | | USD | - (통화 코드) | 없음 |
+| DB 맞춤 (추가) | TI-STN-01-01 디스크립션 1 | | KRW | - (통화 코드) | 없음 |
+| DB 맞춤 (추가) | TI-STN-01-01 디스크립션 1 | | EUR | - (통화 코드) | 없음 |
+| DB 맞춤 (추가) | TI-STN-01-01 디스크립션 1 | | GBP | - (통화 코드) | 없음 |
+| DB 맞춤 (제거) | TI-STN-01 (DB 비고: 설정 시간 · 프로토콜 설정 · 토글) | LID-STN-219 · LID-STN-221 · LID-STN-070 | Setting time · Protocol setting · On | - (제거) | 있음 |
+| DB 맞춤 (제거) | LI-STN-01 (DB 비고: 필드 레이블 · 토글) | LID-STN-116 · LID-STN-261 · LID-STN-222 · LID-STN-070 | Count · Time · Allow · On | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-STN-01-01 · TI-STN-01-02 (기존 원본 버튼은 [Close] · [Apply]) | LID-STN-071 · LID-STN-021 | Off · Cancel | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-STN-01-03 | LID-STN-156 · LID-STN-159 · LID-TMG-028 | Comparison · Total TAT · 00h 00m | - (제거) | 있음 |
+| DB 맞춤 (제거) | LI-STN-01-02 | LID-RUN-011 | OK | - (제거) | 있음 |
+
+- 화면 표기 글자 표에서 `라벨: 설명`으로 한 줄에 적힌 4줄(NC-PC · PC-NC · 96-DWP · Standard Tube)은 언어셋 DB 줄 둘을 이은 글과 같아 TI-STN-01 · LI-STN-01 표에서 두 줄로 나누고 ID를 채움 (화면은 바뀌지 않음)
+- 공통 글자 규칙으로 표기를 화면에 맞춘 DB 줄: LID-STN-120 1줄 (위 `변경 (표기 규칙)`)
+- 화면 표기 글자 표에 없는 값(검사 항목 · 소모품 · 시약 이름, 수량, C6 ~ C10 · C22 · C42)은 기준데이터 값이라 대조하지 않음. LNB 글자(C44)는 공통 영역이라 보지 않음
+- 요청자 확인 26 (Comparison Simulation 개수 뒤 글자 tests · samples 대소문자)은 답을 받은 뒤 이 표에 적음
+
+**새로 넣을 줄** (언어셋 DB 대조가 `없음`이고 `제거`가 아닌 줄만)
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Select the PCR protocol type to be applied to Anyplex II STI, HPV products. | txt | PCR-Protokolltyp auswählen, der auf Anyplex II STI, HPV-Produkte angewendet werden soll. | Selecione o tipo de protocolo PCR a ser aplicado aos produtos Anyplex II STI, HPV. | Seleccione el tipo de protocolo PCR que se aplicará a los productos Anyplex II STI, HPV. | Seleziona il tipo di protocollo PCR da applicare ai prodotti Anyplex II STI, HPV. | Sélectionnez le type de protocole PCR à appliquer aux produits Anyplex II STI, HPV. | 표기 규칙 (LID-STN-120 줄을 고침, 번역은 끝 마침표만 더함) | DE |
+| * If set to ‘OFF’, the protocol specified as ‘Apply’ in ‘Protocol Setting’ will be applied, and ‘Run Preparation Step. 2’ will be skipped. | txt | * Bei der Einstellung „AUS“ wird das unter „Protokolleinstellung“ als „Anwenden“ angegebene Protokoll angewendet und „Vorbereitungsschritt 2 ausführen“ wird übersprungen. | *Se definido como "OFF", o protocolo especificado como "Apply" em "Protocol Setting" será aplicado, e "Run Preparation Step. 2" será ignorado. | *Si se establece en "OFF", se aplicará el protocolo especificado como "Apply" en "Protocol Setting", y se omitirá "Run Preparation Step. 2". | *Se impostato su "OFF", verrà applicato il protocollo specificato come "Apply" in "Protocol Setting" e "Run Preparation Step. 2" verrà saltato. | *Si réglé sur « OFF », le protocole spécifié comme « Apply » dans « Protocol Setting » sera appliqué, et « Run Preparation Step. 2 » sera ignoré. | AI 번역 (LID-STN-131 번역에서 4 → 2만 바꿈) | DE |
+| Extraction Module Availability | title | Verfügbarkeit des Extraktionsmoduls | Disponibilidade do Módulo de Extração | Disponibilidad del Módulo de Extracción | Disponibilità Modulo Estrazione | Disponibilité du module d'extraction | AI 번역 | ES |
+| Suitable for few samples with lower cost. However, TAT may increase as the number of samples increases. | txt | Geeignet für wenige Proben mit geringeren Kosten. Der TAT kann jedoch mit zunehmender Probenanzahl steigen. | Adequado para poucas amostras com custo menor. No entanto, o TAT pode aumentar conforme o número de amostras aumenta. | Adecuado para pocas muestras con menor costo. Sin embargo, el TAT puede aumentar a medida que aumenta el número de muestras. | Adatto per pochi campioni con costi inferiori. Tuttavia, il TAT può aumentare con l'aumentare del numero di campioni. | Convient pour peu d'échantillons à moindre coût. Cependant, le TAT peut augmenter avec le nombre d'échantillons. | AI 번역 (LID-STN-166 번역 그대로, 영어 문법만 고침) | ES |
+| USD | txt | - | - | - | - | - | AI 번역 | - |
+| KRW | txt | - | - | - | - | - | AI 번역 | - |
+| EUR | txt | - | - | - | - | - | AI 번역 | - |
+| GBP | txt | - | - | - | - | - | AI 번역 | - |
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
