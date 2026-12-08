@@ -473,3 +473,4 @@
 | TI-INF-03-01-R07 | Information | Run Report (TI-INF-03-01) | 기준 자료 변경 | LNB Information 아래 "Manual" | IA에 User Manual 화면 없음. 메뉴 유지 여부 확인 | `ia/ia-screens.csv` | 제외 (2026-12-08, 바꾸지 않음: 요청자 답 지금 그대로 — IA T-IOS에 User Manual 있음) |
 | TI-INF-03-02-R07 | Information | Run Report Detail (TI-INF-03-02) | 점검 발견 | 번호 4 아래에 4-3만 있음 (4-1, 4-2 없음) | 번호 정리 | 디스크립션 | 제외 (2026-12-08, 케이스 3 규칙과 부딪힘: 빈 번호를 채우지 않음) |
 | TI-INF-03-02-R12 | Information | Run Report Detail (TI-INF-03-02) | 기준 자료 변경 | 4-3 Run-time Current Run "h · m", Cumulative "h" 표기. Instruments Run-time은 h만 | Run-time 표기를 POL-EQP-005와 맞춤 | POL-EQP-005 | 제외 (2026-12-08, 바꾸지 않음: 요청자 답 — Current Run h · m, Cumulative h 그대로) |
+| TI-STN-01-04-R01 | Setting | Analyze Breakpoint (TI-STN-01-04) | 기준 자료 변경 | [OK]만 설명. Breakpoint 계산 방식과 표시 항목 설명이 없음 | POL-TST-004 참조, 계산 방식 정의 필요 | 헌법 8조 | 제외 (2026-12-08, 바꾸지 않음) |

@@ -1,4 +1,4 @@
----
+맞음 (2026-12-08) |맞음 (2026-12-08) |맞음 (2026-12-08) |맞음 (2026-12-08) |맞음 (2026-12-08) |맞음 (2026-12-08) |맞음 (2026-12-08) |맞음 (2026-12-08) |맞음 (2026-12-08) |맞음 (2026-12-08) |맞음 (2026-12-08) |맞음 (2026-12-08) |맞음 (2026-12-08) |2026-12-08 답: IA대로 넣음 (이 화면 LNB 인스턴스 글만 바꿈, Common UX 부품 원본은 그대로) → C44 |2026-12-08 답: 입력란 왼쪽 → C43 |2026-12-08 답: 10행만 UI 표기로 → C42 |2026-12-08 답: 둘 다 [OK] → C41 |2026-12-08 답: Policy Setting 글로 → C40 |2026-12-08 답: T-IOS와 같은 Alert (Alert_046) → C39 |2026-12-08 답: 지금 그대로. 계산 방식은 현업 내부 산출식이라 공유받은 것 없음. 반영 대기 TI-STN-01-04-R01 제외 (바꾸지 않음) |2026-12-08 답: 지금 그대로 (바로 닫힘) |2026-12-08 답: 하이픈(-) 표기 → C38 |2026-12-08 답: 숫자 그대로 (통화 표시만 바뀜, 환산 안 함) → C37 |---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 하승현
 menu: Setting · Policy Setting (STN-01)
@@ -29,7 +29,7 @@ started: 2026-12-03
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1번 사용자 확인 목록 다시 보여 줌(2026-12-08 Workbench R004), 답 기다림 (Q1 ~ Q11 · C1 ~ C5 · C10 · C22 · C31 ~ C36 · 요청자 확인 23 = Q23). 답 받으면 화면 MD → Figma 고치고 라벨 · 목록 지움 (다시 읽을 곳: 4단계 flow/4-revise-verify.md 절차 1 · "하지 않는 것" / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인")
+이어서 작업할 곳: 4단계 · 절차 1번 사용자 확인 목록 답 반영함 (2026-12-08 R004: Q1 ~ Q6 · Q8 ~ Q11 · Q23 · C 모두 맞음, 화면 MD → Figma 고침 · 라벨 · 목록 지움). Q7만 다시 설명해 물음, 답 기다림. 답 받으면 Q7 반영 → 절차 1 순서 4 기계 검사(고친 화면 TI-STN-01 · TI-STN-01-01 · TI-STN-01-02 · TI-STN-01-03 · LI-STN-01 · LI-STN-01-04와 짝 화면) → 순서 5 · 6 (다시 읽을 곳: 4단계 flow/4-revise-verify.md 절차 1 순서 3 ~ 6 · "절차 공통" 기계 검사 / 작업 기록 "질문 대기" Q7)
 
 ## 요청
 
@@ -368,6 +368,14 @@ started: 2026-12-03
 | C34 | 검사 항목 표 행 높이 40 · 머리 칸 흰 바탕 · Product 열 120 | Common UX 표 칸: 행 높이 48 · 회색 머리 칸 Bold · Product 열 150 | | TI-STN-01-02 #1 · Case 1, LI-STN-01-02 #1 | COMM-5-g Table/Header Cell · Table/Cell (공통 3-2 칸 · 항목 부품) | O | O | |
 | C35 | 노란 안내 띠(주황 Notice 아이콘, 11px) | Info Box (배경 · 아이콘 · 글자 13px, 긴 문구 2줄) | | TI-STN-01-02 #1-1 · Case 1, LI-STN-01-02 #1 | COMM-5-i Info Box | O | O | |
 | C36 | Simulation Type 회색 글자 `Order Date` | Basic Dropdown (Order Date) | | TI-STN-01-03 #1 | COMM-5-h Type 1 Basic Dropdown, 기존 디스크립션 `Simulation Type(Dropdown)` | - (T 단독) | O | |
+| C37 | 통화를 바꿀 때 Cost 숫자 처리 정의 없음 | 이미 입력한 Cost 숫자는 그대로 두고 통화 표시만 바뀜 (환산하지 않음) | | TI-STN-01-01 #1 | Q1의 답 | - (T 단독) | O | 맞음 (2026-12-08) |
+| C38 | 고른 날에 진행한 검사가 없을 때 정의 없음 | 개수 · 검사 항목 코드 · Total Cost · Total TAT 자리에 `-` 노출 | | TI-STN-01-03 #2 · #3 | Q2의 답 | - (T 단독) | O | 맞음 (2026-12-08) |
+| C39 | Cost Setting 미설정일 때 정의 없음 (바로 팝업) | Cost Setting(T-IOS) 미설정 상태에서 Analyze Breakpoint 선택 시 Alert_046 노출 | | LI-STN-01 #3 | Q5의 답, Alert 카탈로그 Alert_046 | - (L만, T는 이미 Alert_046) | O | 맞음 (2026-12-08) |
+| C40 | Prioritize TAT Reduction 설명 끝에 `for device allocation.` | Policy Setting 화면 글과 같게 | Minimize turnaround time by prioritizing High-throughput Extraction for device allocation. → Minimize turnaround time by prioritizing High-throughput Extraction | TI-STN-01-03 #3 | Q6의 답 | - (T 단독) | O | 맞음 (2026-12-08) |
+| C41 | L Analyze Breakpoint 닫기 버튼 [Close] | [OK] (T와 같게) | Close → OK | LI-STN-01-04 #2 | Q8의 답 | O (T는 이미 [OK]) | O | 맞음 (2026-12-08) |
+| C42 | Reagents 예시 10행 `Allplex_GI-B1_Assay` | UI 표기 | Allplex_GI-B1_Assay → Allplex™ GI-Bacteria(I) Assay | TI-STN-01-01 Case 1 | Q9의 답 | - (T 단독) | O | 맞음 (2026-12-08) |
+| C43 | Setting count 라벨이 입력란 위 | 라벨을 입력란 왼쪽 (Text Input Label Position=Left) | | TI-STN-01 #4-2, LI-STN-01 #6 | Q10의 답, COMM-5-t | O | O | 맞음 (2026-12-08) |
+| C44 | L-IOS LNB Setting 하위 첫 항목 `Sub menu` | `Policy Setting` (선택 표시) | Sub menu → Policy Setting | LI-STN-01 0 (LNB) | Q11의 답, IA | - (L만) | O | 맞음 (2026-12-08) |
 
 ## 검토 질의
 
@@ -399,7 +407,7 @@ started: 2026-12-03
 | 20 | 2026-12-03 | 1단계 · 절차 5 (7) | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | 이대로 진행 (2026-12-03) |
 | 21 | 2026-12-03 | 2단계 · 절차 6 (4) | Policy Setting (TI-STN-01 #7 · #8, LI-STN-01 #4 · #5)은 User Type에 따라 화면이 달라짐(Service만 NC/PC Dispensing Order · Sample Dispensing Options 영역이 보임). Admin이 볼 때 화면을 케이스 화면으로 따로 그릴지: 그림 / 그리지 않음 | TI-STN-01 #7 · #8, LI-STN-01 #4 · #5 | | 그림 (2026-12-03) |
 | 22 | 2026-12-03 | 2단계 · 절차 6 (단계 전환) | 2단계를 마치고 3단계(화면 설계)로 넘어갈지 | 요건 1 | | 이대로 진행 (2026-12-03) |
-| 23 | 2026-12-03 | 3단계 · 예외 (Q23, 4단계 절차 1에서 물음 2026-12-08) | 차수 보드 타이틀(릴리즈 차수). 작업규칙 공통 4는 요청자가 알려 주는 값인데 받은 값이 없음 | Policy Setting_tobe 차수 보드 | 기존 asis 보드 값 `2.1 2차`로 그림 | |
+| 23 | 2026-12-03 | 3단계 · 예외 (Q23, 4단계 절차 1에서 물음 2026-12-08) | 차수 보드 타이틀(릴리즈 차수). 작업규칙 공통 4는 요청자가 알려 주는 값인데 받은 값이 없음 | Policy Setting_tobe 차수 보드 | 기존 asis 보드 값 `2.1 2차`로 그림 | 오늘 날짜로 (2026.12.08) (2026-12-08) |
 
 ## 이 작업의 논의 대상
 
@@ -409,4 +417,4 @@ started: 2026-12-03
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 고친 카탈로그 줄: Alert 카탈로그 Alert_046 사용 화면에 LI-STN-01 더함 (2026-12-08, Q5의 답)
