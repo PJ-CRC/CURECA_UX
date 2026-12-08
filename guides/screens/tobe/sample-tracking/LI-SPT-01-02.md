@@ -14,7 +14,7 @@ policies: [POL-TST-006 · DS-0045, POL-SMP-007 · DS-0045, POL-TST-001]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5505-5722
 ---
 # LI-SPT-01-02 Protocol Info - Pre-Treatment Protocol
 
