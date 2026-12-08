@@ -220,7 +220,7 @@ figma:
 | Case 1 | Plate Info 카드 | ID PL0006001 / Total Products 57 / STAT Products 13 | 본 화면 1-1과 같은 값 |
 | Case 1 | Progress 카드 | PCR Setup (1) 2026-03-05 11:10:20 ~ 12:10:30 / Plate Sealing (3) 12:10:30 ~ 13:10:30 / Universal PCR (2) Unit CFX96 (3) 13:10:30 ~ 15:10:20 | 기존 원본 시각 그대로, Module 이름과 번호 사이를 띄움 · Unit CFX96 (3) (반영 대기 TI-SPT-03-01-R06, `glossary/module-units.csv` CFX96 (#)) |
 | Case 2 | Default 상태 Plate | 본 화면 Plate와 같은 배치, Selected 없음 | 본 화면 2와 같은 데이터 |
-| Case 2 | Multi-Selection 상태 Plate · 리스트 8행 | A01 AA0006001 RP3 Swab / C02 AA0006011 RP3 Saliva / D03 AA0006020 RP3 Swab / E04 AA0006029 RP3 Sputum / F05 AA0006038 RP3 Saliva / B06 AA0006042 RP3 Sputum / G06 AA0006047 RP3 Swab / H07 Negative control RP3 - (Kit 모두 Allplex™ Respiratory Panel 3) | 기존 원본 8행(Sample 7 · 대조 1)을 RP3 판으로(C5). Sample ID는 지어 씀(Well 차례 번호) |
+| Case 2 | Multi-Selection 상태 Plate · 리스트 8행 | A01 AA0006001 RP3 Swab / B06 AA0006042 RP3 Sputum / C02 AA0006011 RP3 Saliva / D03 AA0006020 RP3 Swab / E04 AA0006029 RP3 Sputum / F05 AA0006038 RP3 Saliva / G06 AA0006047 RP3 Swab / H07 Negative control RP3 - (Kit 모두 Allplex™ Respiratory Panel 3) | 기존 원본 8행(Sample 7 · 대조 1)을 RP3 판으로(C5). Sample ID는 지어 씀(Well 차례 번호) |
 | Case 2 | 전체 선택 상태 Plate | 검사에 쓰인 57칸 모두 Selected, 39칸 Disabled | 본 화면 2와 같은 배치 |
 | Case 2 | 전체 선택 상태 리스트 8행 | A01 AA0006001 RP3 Swab / A02 AA0006009 RP3 Saliva / A03 AA0006017 RP3 Sputum / A04 AA0006025 RP3 Swab / A05 AA0006033 RP3 Saliva / A06 AA0006041 RP3 Sputum / A07 AA0006049 RP3 Swab / A08 Positive control RP3 - (Kit 모두 Allplex™ Respiratory Panel 3) | 기존 원본 8행(A01 ~ A08)을 RP3 판으로(C5). Sample ID는 지어 씀(Well 차례 번호) |
 | Case 3 | 리스트 3행 | 본 화면 3과 같은 값 | 기존 원본 3행을 RP3 판으로(C5) |
