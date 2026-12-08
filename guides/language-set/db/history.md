@@ -3389,3 +3389,29 @@
 | 2026-12-08 |  | LID-STN-156 | Policy Setting | TI-STN-01-03 | 삭제 | Comparison |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
 | 2026-12-08 |  | LID-STN-159 | Policy Setting | TI-STN-01-03 | 삭제 | Total TAT |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
 | 2026-12-08 |  | LID-TMG-028 | Policy Setting | TI-STN-01-03 | 삭제 | 00h 00m |  | 작업 기록 20261203-하승현-policy-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (하승현 작업) |
+| 2026-12-08 |  | LID-IVT-151 | Account Setting | TI-STN-05 | 재사용 추가 |  | {n} items | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-015 | Account Setting | TI-STN-05 / TI-STN-05/Case | 재사용 추가 |  | No results found. | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-011 | Account Setting | TI-STN-05-01-P / TI-STN-05-03-P | 재사용 추가 |  | Copy | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-006 | Account Setting | TI-STN-05 | 재사용 추가 |  | Items | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (CID 추가), 삭제 줄을 다시 씀) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-282 | Account Setting | TI-STN-05-03-P | 재사용 추가 |  | After creating an account, a temporary password will be automatically sent to email. | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (CID 추가)) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-093 | Account Setting | TI-STN-05-03-P | 재사용 추가 |  | Temporary Password | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (CID 추가)) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-012 | Account Setting |  | 삭제 | Details |  | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-EVT-044 | Account Setting |  | 삭제 | {N} of {M} Items |  | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-288 | Account Setting |  | 삭제 | Email Delivery Failed |  | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-291 | Account Setting |  | 삭제 | CURECA Temporary Password Notification |  | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-292 | Account Setting |  | 삭제 | Hi, |  | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-293 | Account Setting |  | 삭제 | A temporary password has been generated for your account. |  | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-294 | Account Setting |  | 삭제 | Once you log in with your temporary password, please update your password for security purposes. |  | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-295 | Account Setting |  | 삭제 | temporary password guide |  | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-LOG-009 | Account Setting |  | 삭제 | © Seegene Inc. All rights reserved. |  | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-103 | Account Setting |  | 삭제 | Copied! |  | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 (DB 맞춤 (제거)) | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-089 | Account Setting | TI-STN-05-01-P/Case | 변경 (표기 규칙) | Only 4-32 characters with lowercase letters, numbers, and symbols (_ , -) are allowed. | Only 4-32 characters with lowercase letters, numbers, and symbols (_, -) are allowed. | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-084 | Account Setting | TI-STN-05-01-P/Case | 변경 (표기 규칙) | ID rules | ID Rules | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-085 | Account Setting | TI-STN-05-01-P/Case | 변경 (표기 규칙) | 4–32 characters are allowed | 4–32 characters are allowed. | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-086 | Account Setting | TI-STN-05-01-P/Case | 변경 (표기 규칙) | Lowercase letters (a-z), numbers (0-9), and _, - are allowed | Lowercase letters (a-z), numbers (0-9), and _, - are allowed. | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-087 | Account Setting | TI-STN-05-01-P/Case | 변경 (표기 규칙) | Case-insensitive (Uppercase will be auto-converted) | Case-insensitive (Uppercase will be auto-converted). | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-296 | Account Setting | TI-STN-05-03-P / TI-STN-05-03-P/Case | 변경 (표기 규칙) | Passwords are encrypted for security. | Passwords are encrypted for security | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-490 | Account Setting | TI-STN-05 / TI-STN-05-01-P / TI-STN-05-03-P/Case | 추가 |  | Service | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-491 | Account Setting | TI-STN-05-01-P | 추가 |  | Please enter a valid email address | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-492 | Account Setting | TI-STN-05-02-P/Case | 추가 |  | Account Created (Email Delivery Failed) | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
+| 2026-12-08 |  | LID-STN-493 | Account Setting | TI-STN-05-03-P/Case | 추가 |  | Password Updated (Email Delivery Failed) | 작업 기록 20261207-서보경-account-setting · 5단계 언어셋 반영 | Claude (서보경 작업 · 정다예) |
