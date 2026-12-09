@@ -213,8 +213,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
-| - | 왼쪽 Plate 리스트 · 검색 영역 | LI-SPT-03과 같은 값 (Plate ID PL0006001 ~ PL0006010) | LI-SPT-03 화면 예시 글자 (같은 데이터는 같은 값) |
-| 1-1 | Plate Info | ID PL0006001 / Total Products 88 / STAT Products 13 | ID는 왼쪽 리스트 첫 행과 같게. Total Products는 Sample만 셈 88 (대조 8칸 제외, Q1의 답 · 변경 확인 C30). STAT Products 13은 기존 원본. 라벨은 Total Products · STAT Products (반영 대기 LI-SPT-03-01-R01) |
+| - | 왼쪽 Plate 리스트 · 검색 영역 | LI-SPT-03과 같은 값 (Plate ID PL0006001 ~ PL0006010, 1행 Product Total 88) | LI-SPT-03 화면 예시 글자 (같은 데이터는 같은 값) |
+| 1-1 | Plate Info | ID PL0006001 / Total Products 88 / STAT Products 13 | ID는 왼쪽 리스트 첫 행과 같게. Total Products는 Sample만 셈 88 (대조 8칸 제외, Q1의 답 · 변경 확인 C30). STAT Products 13은 기존 원본 (왼쪽 리스트 첫 행 STAT 21과 다름 - 질문 대기 Q4). 라벨은 Total Products · STAT Products (반영 대기 LI-SPT-03-01-R01) |
 | 2 | Plate (Well 96개) | 1열 A ~ H부터 차례로 RP1 Sample 21칸 A01 ~ E03 · NC F03 · PC G03, RP2 Sample 14칸 H03 ~ E05 · NC F05 · PC G05, RP3 Sample 29칸 H05 ~ D09 · NC E09 · PC F09, PB Sample 24칸 G09 ~ F12 · NC G12 · PC H12 (96칸 모두 사용, Disabled 없음). 색 RP1 bg1_blue · RP2 bg2_purple · RP3 bg3_yellow · PB bg4_green. Selected: A01 · F05 · G05 | 검토 질의 1 (RP 검사군 4개, 변경 확인 C26). 배치는 POL-SMP-012 규칙 3 · 6, 제품별 Sample 수 · 색 · Selected 제품은 기존 원본 판 |
 | 2-1 | 대조군 범례 | Negative · Positive | 기존 원본 |
 | 2-2 | 검사 항목 범례 | RP1 · RP2 · RP3 · PB | 그 판에서 검사한 검사 항목만 (반영 대기 TI-SPT-03-01-R03), `glossary/test-items.csv` UI 표기 |
