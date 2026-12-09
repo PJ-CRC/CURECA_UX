@@ -1,119 +1,263 @@
 ---
 cid: TI-STA-08-01
 pair_cid:
-tl_relation:   # 동일 | 권한 차이 | 기능 추가 | 단독
-title:
-path:
-type:          # Page | Popup | Tab
-version:       # X.Y.ZZ. 케이스 1 · 2는 4단계 UX 확정 때 요청자가 정한 값(그 전까지 케이스 1은 기존 Ver, 케이스 2는 비움), 케이스 3은 기존 화면의 Ver 그대로 (reference-rules/description.md 7절 "화면 정보에 적는 값")
-date:          # YYYY.MM.DD. 케이스 3은 기존 화면의 Date 그대로, 케이스 1 · 2는 작성일
-author:        # 케이스 3은 기존 화면 담당자 그대로, 케이스 1 · 2는 요청자
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
-source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+tl_relation: 단독   # 동일 | 권한 차이 | 기능 추가 | 단독
+title: Event Trend - Chart
+path: Statistical Analysis > Event
+type: Tab          # Page | Popup | Tab
+version: 2.1.14
+date: 2026.10.26
+author: 정다예
+client_mode: []
+user_type: [Service, Admin, User]
+policies: [POL-STA-001, POL-STA-002, POL-STA-003 · DS-0059, POL-STA-006, POL-EVT-001, POL-COM-006]
+basis:
+basis_versions:
+source: tobe
+figma:
 ---
-# TI-STA-08-01 Event Trend
+# TI-STA-08-01 Event Trend - Chart
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
+- T/L 차이: T-IOS 단독 (IA에 L 짝 없음)
+- 호출하는 화면: [TI-STA-08-02] Event Trend - Table ((2) Table 선택)
+- 호출되는 곳: LNB > Statistical Analysis > Event (Tab Event Trend, View Chart), [TI-STA-08-02] (2) Chart 선택
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
-
-**0  ○○ 화면**
+**0  Event _ Event Trend 화면**
 - 정의
-  - 내용
+  - 사용자가 조회한 기간 내 <span style="color:red">Event Type</span>별/<span style="color:red">Module</span>별 <span style="color:red">Event</span> 발생 건수 정보 제공
 - 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+  - 최초 진입 후, 데이터 로딩 시 <span style="color:red">Skeleton 노출</span>
+  - 공통 UX 참고 : COMM-5-k
+- 데이터 산출식
+  - <span style="color:red">Event</span> 발생 건수 = 조회 기간 내 발생한 <span style="color:red">Event Level이 Error, Warning인 Event의 수</span>
+  - <span style="color:red">Event Status(Open, Closed)와 관계없이 셈</span>
+  - <span style="color:red">Error와 Warning은 나누지 않고 합계로 노출</span>
+- User Type : Service, Admin, User
+- 정책 참고 : POL-STA-001, POL-STA-006, POL-EVT-001
 
-**1  ○○ 영역**
+**1  통계 지표 정보 영역(Tab)**
+- Default
+  - 최초 화면 진입 시 첫번째 탭을 기본 선택 상태로 노출
+- Tab <span style="color:red">노출</span> 항목
+  - Event Trend
+- 공통 UX 참고 : COMM-5-s
+- 정책 참고 : POL-STA-001
+
+**2  차트 형태 영역(Segmented Control)**
+- Default
+  - 최초 화면 진입 시 <span style="color:red">Chart</span>를 기본 선택 상태로 노출
+- 동작
+  - Chart 선택 시 꺾은선 그래프로 <span style="color:red">노출</span>
+  - 화면 참고 : TI-STA-08-01
+  - Table 선택 시 표로 <span style="color:red">노출</span>
+  - 화면 참고 : TI-STA-08-02
+- 공통 UX 참고 : COMM-5-s
+- 정책 참고 : POL-STA-001
+
+**3  Event 추이 통계 영역**
 - 정의
-  - 내용
-- 공통 UX 참고 : 
-
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
-- 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
-
-**2  ○○ 리스트**
-- 정의 : 
-- 정렬
-  - Default : 
-- 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
+  - 사용자가 선택한 필터 조건에 따른 <span style="color:red">Event</span> 발생 건수 변동 추이 비교 영역
 - 동작
-  - 내용
-- 공통 UX 참고 : 
+  - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
+- <span style="color:red">노출</span> 항목
+  - 타이틀 : Event Trend
+  - 발생 건수 단위 정보 : (Unit : count)
+  - 기간별/항목별 <span style="color:red">Event</span> 발생 건수 추이 차트 및 수치 정보
+- 정책 참고 : POL-STA-003
 
-**3  [버튼 이름] 버튼**
+**3-1  조회 기간(X축) 정보**
+- 동작
+  - 텍스트 겹침 방지를 위해 라이브러리의 Auto-skip 기능 활성화 및 가로 폭에 따른 라벨 개수 자동 최적화
+- <span style="color:red">노출</span> 항목
+  - 사용자가 설정한 조회 기간 일자별/월별 날짜 <span style="color:red">노출</span>
+
+**3-2  발생 건수(Y축) 정보**
+- 동작
+  - Y축의 최소값은 0으로 고정하며, 최대값은 조회된 데이터의 최고치에 따라 라이브러리가 자동 스케일링 하도록 설정
+  - 발생 건수는 정수 단위로 라벨 <span style="color:red">노출</span>
+- <span style="color:red">노출</span> 항목
+  - 발생 건수 라벨 <span style="color:red">노출</span>
+- 정책 참고 : POL-STA-003
+
+**3-3  데이터 뷰 영역<span style="color:red">(차트)</span>**
+- 동작
+  - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
+  - 마우스 오버 시 해당 시점의 상세 데이터 <span style="color:red">Tooltip</span> 노출
+    - <span style="color:red">Tooltip 노출 항목 : 날짜, Total, 선택 항목별 Event 발생 건수</span>
+- <span style="color:red">노출</span> 항목
+  - 선택 항목별 <span style="color:red">Event</span> 발생 건수 기반의 단일 또는 다중 꺾은선 형태로 <span style="color:red">노출</span>
+- 케이스 참고 : TI-STA-08-01/Case > Case 1
+- 공통 UX 참고 : COMM-5-v
+- 정책 참고 : POL-STA-003
+
+**3-4  항목별 <span style="color:red">Event</span> 발생 건수 합계 정보**
 - 정의
-  - 내용
-- 활성화 조건
-  - 내용
+  - 필터에서 선택한 항목(Event Type 또는 Module)별 <span style="color:red">Event</span> 발생 건수 누적 합계 <span style="color:red">노출</span> 영역
 - 동작
-  - 내용
-- 정책 참고 : 
+  - 선택 항목 변경 시 데이터 실시간 가변 연동
+  - 선택 항목이 영역을 넘어갈 경우 스크롤 노출
+- <span style="color:red">노출</span> 항목
+  - Total (첫 순서 고정)
+    - 선택된 항목 기준, 조회 기간 내 누적 <span style="color:red">Event</span> 발생 건수 총합 <span style="color:red">노출</span>
+  - 선택된 항목
+    - 개별 항목별 조회 기간 내 누적 <span style="color:red">Event</span> 발생 건수 각각 <span style="color:red">노출</span>
+    - <span style="color:red">Module은 Module 노출 순서, Event Type은 오름차순으로 노출</span>
+- 정책 참고 : POL-STA-003, POL-STA-006
+
+**4  통계 일자 설정 영역 : Date Range**
+- Default : Daily 탭 활성화, 전일 기준 최근 14일간 데이터 노출
+- Daily (일간 조회 정책)
+  - Min Range : 최소 1일
+  - Max Range : 최대 3개월(90일)
+  - 과거(어제)부터 선택 가능, 오늘 및 미래 날짜는 비활성화
+- Monthly (월간 조회 정책)
+  - Min Range : 최소 1개월
+  - Max Range : 최대 1년(12개월)
+  - 당월 선택 가능 (오늘 날짜 포함 이후 날짜 집계 제외), 미래 월은 비활성화
+- 동작
+  - Daily ➔ Monthly 전환 시 데이터 상속
+    - Daily 상태에서 특정 일자 범위를 선택한 후 Monthly 클릭 시, 기존에 선택되어 있던 일자의 연/월 정보를 기준으로 월단위 범위를 자동 확장 매핑하여 노출
+  - Monthly ➔ Daily 전환 시 데이터 상속 및 최대 범위 제한
+    - 기존 선택된 월의 시작월 1일부터 <span style="color:red">종료월 말일과 어제 중 이른 날짜까지로</span> 일자 범위를 자동 변환
+    - 단, 변환된 일자 범위가 Daily 최대 조회 한도(3개월/90일)를 초과할 경우, <span style="color:red">종료일</span>을 기준으로 역산하여 최대 3개월(90일) 범위로 기간 노출
+- 공통 UX 참고 : COMM-5-d, COMM-5-h
+- 정책 참고 : POL-STA-002
+
+**5  통계 대상(<span style="color:red">Event Type</span>) 선택 영역 : Legend**
+- Default
+  - Event Type 탭 활성화
+  - 하위 전체 항목 Select
+- 동작
+  - Event Type / Module 탭 중 단일 선택
+  - Module 탭 선택 시 Module Type <span style="color:red">Dropdown</span> 노출
+    - <span style="color:red">Dropdown</span> 내 첫번째 항목 Select, 하위 전체 항목 Select
+  - Select All 선택 시 전체 항목 Select, 재 선택 시 전체 해제
+  - 전체 해제 시 범례 선택 안내 문구 노출<span style="color:red">, 차트 범례 영역 미노출</span>
+    - Please select one or more legends.
+    - 케이스 참고 : TI-STA-08-01/Case > Case 2
+  - 모든 하위 항목이 Select될 경우, [Select All] 버튼도 자동으로 활성화 상태로 변경
+  - 활성화된 개별 칩 중 단 하나라도 클릭하여 해제할 경우, [Select All] 버튼은 즉시 비활성화(Off) 상태로 동적 변경
+  - <span style="color:red">Module 기준으로 볼 때 Module이 없는 Event(System 등)는 빼고 노출</span>
+- <span style="color:red">노출</span> 항목
+  - Event Type 선택 시 노출 데이터
+    - Instrument, Inventory, Sample, System
+  - Module Type <span style="color:red">Dropdown</span> 노출 데이터
+    - 케이스 참고 : TI-STA-08-01/Case > Case 3
+  - Module 단위 선택 시 노출 데이터
+    - 케이스 참고 : TI-STA-08-01/Case > Case 4
+  - <span style="color:red">Module은 Module 노출 순서, Event Type은 오름차순으로 노출</span>
+- 공통 UX 참고 : COMM-5-c, COMM-5-h, COMM-5-q
+- 정책 참고 : POL-STA-003, POL-STA-006
+
+**6  [Export] 버튼**
+- 정의
+  - 화면에 <span style="color:red">노출</span>된 통계 데이터 및 설정값을 CSV 파일로 내보내는 기능 버튼
+- 동작
+  - <span style="color:red">클릭 시 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)</span>
+- 포맷 (Format) : .csv
+- 포함 데이터
+  - 범례 설정값, 필터 조건, 테이블 집계 결과값 등 화면 내 <span style="color:red">노출</span>된 전체 데이터셋 포함
+- 공통 UX 참고 : COMM-5-c
+- 정책 참고 : POL-STA-003, POL-COM-006
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 결정표 3-4 · 4-6 "케이스 화면 그리기", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다. 케이스 2가 참고한 기준 화면에만 있는 케이스는 그리고 근거를 `기준 화면`으로 적습니다(flow/3-design-case2.md 결정표 3-3).
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
+### Case 1. Chart 상세 데이터 Tooltip
 
-### Case 1. 제목
+- 디스크립션 번호 : 3-3
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-- 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
+#### 1-1. 차트 내 특정 시점에 마우스 오버
 
-#### 1-1. 조건
+### Case 2. Legend 전체 해제 시
 
-- 설명
+- 디스크립션 번호 : 5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 2-1. Legend 전체 해제
+
+### Case 3. Module / Dropdown 노출 데이터
+
+- 디스크립션 번호 : 5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 3-1. Legend Module 탭에서 Module Type Dropdown 열기
+
+- Module 선택 시, 시스템에서 관리하고 있는 전체 Module Type 항목 노출
+
+### Case 4. Module 단위 선택 시 노출 데이터
+
+- 디스크립션 번호 : 5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 4-1. Legend Module에서 Module Type 선택
+
+- Legend에서 Module 선택 시 Module 단위 범례 선택 가능
+- <span style="color:red">Dropdown</span>을 통한 Module Type 선택 필요
+- Module Type 선택 시 N대의 <span style="color:red">Module</span>명 노출 및 다중 선택
 
 ## Alert · Confirm · Toast
 
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 4-3의 5, 케이스 3의 Toast는 flow/3-design-case3.md 결정표 3-4). Toast는 버튼 동작을 `-`로 둡니다. -->
+없음
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
 
 ## 화면 예시 글자
 
-<!-- 그릴 때 화면에 넣는 값과 그 출처. 디스크립션 번호는 그 요소의 번호(없으면 `-`). 적는 법은 flow/3-design.md 4-3의 6. -->
-
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| 1 | Tab | Event Trend | 기존 원본 그대로 |
+| 2 | Segmented Control | Chart / Table (Chart 선택) | 기존 원본 그대로, POL-STA-001 규칙 5 |
+| 3 | 영역 타이틀 · 단위 | Event Trend / (Unit : count) | 기존 원본 그대로 |
+| 3-1 | X축 | 01-01 ~ 01-07 (7개) | 기존 원본 그대로 (asis 3543:471380) |
+| 3-2 | Y축 | 25 · 20 · 15 · 10 · 5 · 0 | 기존 원본 그대로 (asis 3543:471421) |
+| 3-3 | 꺾은선 | 4줄 (Event Type 4개) | 기존 원본 그대로 (asis 3543:471440 · 471449 · 471458 · 471467) |
+| 3-4 | 합계 | Total 215 / Instrument 27 / Inventory 84 / Sample 61 / System 43 | 기존 원본 그대로 (asis 3543:471388), Event Type 값 status-values.csv |
+| 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-07 | 기존 원본 그대로 |
+| 5 | Legend | Event Type (선택) / Module, Select All · Instrument · Inventory · Sample · System 모두 선택 | 기존 원본 그대로, POL-STA-003 정의 (Event Type 값 status-values.csv) |
+| 6 | 버튼 | Export | 기존 원본 그대로 |
+| Case 1-1 | Tooltip · Legend · 합계 | 기존 원본 그대로 (Module 이름 띄어 씀: Consumable Storage (1) ~ (4), 합계 Consumable / Storage (1) → Consumable Storage (1)) | 기존 원본 (asis 3543:472514 · 3543:472773), glossary.md 표기 규칙 |
+| Case 2-1 | 안내 문구 | Please select one or more legends. | 기존 원본 그대로 |
+| Case 3-1 | Dropdown 목록 8개 | Sample Storage / Consumable Storage / Sample Pre-treatment / High-throughput Extraction / Flexible Extraction / PCR Setup / Plate Sealing / Universal PCR | 기존 원본 그대로, modules.csv |
+| Case 4-1 | Legend 8개 (Module Type마다 Select All + 4대) | Sample Storage (1) ~ (4) / Consumable Storage (1) ~ (4) / Sample Pre-treatment (1) ~ (4) / High-throughput Extraction (1) ~ (4) / Flexible Extraction (1) ~ (4) / PCR Setup (1) ~ (4) / Plate Sealing (1) ~ (4) / Universal PCR (1) ~ (4) | 기존 원본 8개 (이름과 번호 사이 띄어 씀, PCR Setupe → PCR Setup), glossary.md 표기 규칙 · modules.csv |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 4-3의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     글자는 UX가이드 `Common UX 가이드.md` 4장 앞머리 "공통 글자 규칙"(대소문자 · 마침표)을 적용한 표기로 적습니다. 글자는 문구만 적습니다(언어셋 대상은 글자 그 자체). 한 자리에 따로 쓰는 글자가 함께 있으면(영역 이름과 보조 문구 등, 예: `T-IOS Network (Push Mode Only)`) 한 줄로 적지 않고 글자마다 나눠 한 줄씩 적습니다(`T-IOS Network` · `Push Mode Only`). 언어셋 줄과 맞추기 위해서입니다. 라벨 끝의 `:`와, 라벨 뒤에 붙은 값과 그 앞의 `.`를 빼고(`Event Code:` → `Event Code`, `Updated by. {id}` → `Updated by`), Module · Unit · 장비 이름 뒤 번호 `(n)` · `-n`도 뺍니다(`CFX96 (1)` · `CFX96-1` → `CFX96`). 문장 끝 마침표(`No results found.`)는 글자의 일부라 둡니다. 글 안에 값이 들어가는 글(`{n} items`)은 위처럼 `{n}`으로 둡니다.
-     컴포넌트 글 · 값 · 구분자가 한 줄로 이어진 글(예: `10 items of Items 1,112 | Open 20`)은 어느 문구를 적을지 정하지 않았습니다. 이런 글은 정하지 않고 예외 질문(작업 기록 "요청자 확인"에 답을 비운 줄, `flow/README.md` "단계를 지나는 규칙" 9)으로 묻습니다.
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Event | 화면 제목 | |
+| Event Trend | 화면 1 · 화면 3 | |
+| Chart | 화면 2 | |
+| Table | 화면 2 | |
+| Export | 화면 6 | |
+| Unit : count | 화면 3 | |
+| Total | 화면 3-4 · 케이스 Case 1-1 | |
+| Instrument | 화면 3-4 · 화면 5 | |
+| Inventory | 화면 3-4 · 화면 5 | |
+| Sample | 화면 3-4 · 화면 5 | |
+| System | 화면 3-4 · 화면 5 | |
+| Date Range | 화면 4 | |
+| Daily | 화면 4 | |
+| Monthly | 화면 4 | |
+| Legend | 화면 5 | |
+| Event Type | 화면 5 | |
+| Module | 화면 5 | |
+| Select All | 화면 5 | |
+| Please select one or more legends. | 디스크립션 5 · 케이스 Case 2-1 | |
+| Sample Storage | 케이스 Case 3-1 · Case 4-1 | |
+| Consumable Storage | 케이스 Case 1-1 · Case 3-1 · Case 4-1 | |
+| Sample Pre-treatment | 케이스 Case 3-1 · Case 4-1 | |
+| High-throughput Extraction | 케이스 Case 3-1 · Case 4-1 | |
+| Flexible Extraction | 케이스 Case 3-1 · Case 4-1 | |
+| PCR Setup | 케이스 Case 3-1 · Case 4-1 | |
+| Plate Sealing | 케이스 Case 3-1 · Case 4-1 | |
+| Universal PCR | 케이스 Case 3-1 · Case 4-1 | |
