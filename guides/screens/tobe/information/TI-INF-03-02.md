@@ -240,7 +240,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | 2-1 | Not Tested 칸 | Not Tested 24 | 반영 대기 TI-INF-03-02-R06 (Not tested → Not Tested) |
 | 3-3 | Event History 목록 4행 | 기존 원본 4행 그대로 / 3행 Module High-throughput Extraction / 4행 Module Universal PCR (1) · Unit CFX96 (1) | C3 · C5, `glossary/module-units.csv` |
 | 4-3 | Module / Unit 표 26행 | 기존 원본 26행 그대로 / 10행 M9600 Current Run 29 h / 11행 Flexible Extraction Current Run 29 h / 12행 Unit STARlet | C4 · C8, POL-EQP-005 규칙 4, `glossary/module-units.csv` |
-| Case 1-1 | Events by Type 표 · Event History | 기존 원본 그대로 (Instrument 0 / 6, 목록 자리 No error events occurred.) | 기존 원본 TI-INF-03-02/Case1 (3543:513718) |
+| Case 1-1 | Events by Type 표 · Event History | 기존 원본 그대로 (Instrument 0 / 6, 목록 자리 No error events occurred.) / 표 제목 Event History (Instrument Type Only) | 기존 원본 TI-INF-03-02/Case1 (3543:513718), 표 제목은 Q4의 답 · C31 |
 
 ## 화면 표기 글자
 
@@ -330,5 +330,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | M9600 | 화면 4-3 | |
 | STARlet | 화면 4-3 | |
 | Sealer | 화면 4-3 | |
-| Instrument Error-Level Event History | 케이스 Case 1-1 | |
 | No error events occurred. | 케이스 Case 1-1 | |

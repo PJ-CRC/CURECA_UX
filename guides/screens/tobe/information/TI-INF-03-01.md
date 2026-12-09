@@ -77,7 +77,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - 정렬
   - Default : Generated Date/Time 기준 최신순(내림차순)
 - <span style="color:red">노출 개수 : Items 오른쪽 노출 개수 Dropdown에서 선택 (Default 10 items)</span>
-- <span style="color:red">검색 결과가 없을 시 머리 줄은 유지하고 목록 영역에 안내 문구 노출</span>
+- <span style="color:red">검색 결과가 없을 시 머리 줄은 유지하고 목록 영역에 안내 문구 노출 : No results found.</span>
 - 공통 UX 참고 : COMM-5-g
 
 **2-1  리스트 노출 항목**
@@ -173,3 +173,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Run By | 화면 2-1 | |
 | Generated Date/Time | 화면 2-1 | |
 | View | 화면 2-2 | |
+| No results found. | 디스크립션 2 | |
