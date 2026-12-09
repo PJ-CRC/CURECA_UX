@@ -250,9 +250,10 @@ button{cursor:pointer}
       var who = h.by || '—'; if (h.doneBy && h.doneBy !== h.by) who += ' → ' + h.doneBy;
       var first = String(h.text || '').split('\n')[0];
       var mine = String(h.id).indexOf(hist.pcSlug + '_') === 0;
+      /* 배지: 요청(R0xx)은 다른 화면처럼 「요청」(2026-12-09, 사용량 통계 「요청 R015」와 「작업 HVT8-R015」로 달랐다) */
       out.push({key:'h:' + h.id, kind:'work', mine:mine, rid:mine && h.kind === 'request' ? h.reqId : '', at:h.at,
         status:h.kind === 'request' ? (h.status || '완료') : '작업', who:who, people:[h.by, h.doneBy], pc:h.pc,
-        badge:h.reqId ? '요청 ' + (h.uid || h.reqId) : '작업',   // 요청(R0xx)은 다른 화면처럼 「요청」(2026-12-09, 사용량 통계 「요청 R015」와 「작업 HVT8-R015」로 달랐다) uid:h.uid || '', entry:h.id, isReq:h.kind === 'request', takeover:h.takeover, taken:taken[h.id] || '', title:h.reqId ? (h.frame || first) : (first || h.frame || '작업'),
+        badge:h.reqId ? '요청 ' + (h.uid || h.reqId) : '작업', uid:h.uid || '', entry:h.id, isReq:h.kind === 'request', takeover:h.takeover, taken:taken[h.id] || '', title:h.reqId ? (h.frame || first) : (first || h.frame || '작업'),
         frame:h.frame || '', page:h.page, file:h.fileName || '', type:h.type, layout:h.layout,
         text:h.text, note:h.note, raws:h.raws, handoff:h.handoff, work:h.work, ask:h.ask, replies:h.replies, nodeId:h.nodeId, fileKey:h.fileKey || '', pageId:h.pageId || '', frames:h.frames || [], prevNote:h.prevNote,
         /* 캡처: 실제로 고친 화면들(shots), 예전 기록은 요청 화면 한 장(shot) */
