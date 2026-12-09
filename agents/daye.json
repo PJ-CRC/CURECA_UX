@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-09T09:46:43+09:00",
+  "reportAt": "2026-12-09T09:47:44+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
   "version": "0.37.1",
   "alive": true,
-  "status": "idle",
-  "msg": "R015 질문 답을 기다리는 중(대화가 커서 답이 오면 새 세션으로 처리) · 컨텍스트 22%",
-  "statusAt": "2026-12-09T09:46:39+09:00",
+  "status": "working",
+  "msg": "처리 중: PENDING R015 · 강도 medium",
+  "statusAt": "2026-12-09T09:47:40+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
@@ -561,6 +561,14 @@
   ],
   "turns": [
     {
+      "at": "2026-12-09T09:47:33+09:00",
+      "what": "PENDING R015 · 강도 medium",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
+    {
       "at": "2026-12-09T09:41:24+09:00",
       "what": "PENDING R015 · 강도 medium",
       "resume": false,
@@ -817,5 +825,5 @@
       "sec": 63
     }
   ],
-  "watcherAt": "2026-12-09T09:46:39+09:00"
+  "watcherAt": "2026-12-09T09:47:19+09:00"
 }
