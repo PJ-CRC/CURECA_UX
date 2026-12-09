@@ -147,7 +147,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | 1-2 | Status 선택값 | All | 기존 원본 (asis TI-SPT-03 `3543:277124`) |
 | 1-3 | Date 일자 유형 · 기간 | Start Date / 2026-03-05 ~ 2026-03-11 | 기존 원본 (같은 곳) |
 | 2 | Items | 486 | 기존 원본 (같은 곳) |
-| 2 | Plate 리스트 10행 | 기존 원본 10행 / Plate ID PL0006001 ~ PL0006010 (1 ~ 10행 차례로) | 기존 원본 (같은 곳 리스트 행: Product 값 · Progress · Status · 일시는 그대로). Plate ID는 반영 대기 TI-SPT-03-R03 값. 행 수 = Common UX COMM-5-g Type 1 노출 개수 10. Status는 `glossary/status-values.csv` Plate 상태 |
+| 2 | Plate 리스트 10행 | 기존 원본 10행 / Plate ID PL0006001 ~ PL0006010 (1 ~ 10행 차례로), 1행 Product Total 88 | 기존 원본 (같은 곳 리스트 행: Product 값 · Progress · Status · 일시는 그대로. 단 1행 Product Total은 Details Plate Info와 같은 Plate라 87 → 88 (C31), 1행 STAT 21은 Plate Info 13과 다름 - 질문 대기 Q4). Plate ID는 반영 대기 TI-SPT-03-R03 값. 행 수 = Common UX COMM-5-g Type 1 노출 개수 10. Status는 `glossary/status-values.csv` Plate 상태 |
 | 2-3 | 노출 개수 | 10 items | Common UX COMM-5-g Default |
 | 4 | 페이지네이션 | 1 ~ 10 | 기존 원본 (같은 곳 `Page number`) |
 
