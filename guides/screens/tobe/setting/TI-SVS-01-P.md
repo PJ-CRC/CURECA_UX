@@ -162,7 +162,7 @@ Modify 프레임
 | --- | --- | --- | --- |
 | 0 | 화면 제목 · 검색 영역 · Items | Tube Setting / LIS Code (Enter LIS code) · System Code (Enter system code) / Items 100 | 기존 원본 (`Tube Setting_asis` TI-SVS-01-P 보기 `3543:618372` · Modify `3543:618663`) |
 | 보기 2 | 목록 10행 (왼쪽, 줄어든 목록) | 기존 원본 10행 그대로 / 10행 System Code SYS-010, 3행 선택 | 기존 원본 (`3543:618372`, 10행 SYS-0010 오타 고침). 개수 = 기존 원본 10행 |
-| 보기 3 | Code Info | System Code SYS-001 · LIS Code LIS-001 | 기존 원본 (`3543:618372`) |
+| 보기 3 | Code Info | System Code SYS-001 · LIS Tube Code LIS-001 | 기존 원본 (`3543:618372`), 칸 이름은 Q2 답 |
 | 보기 3 | Tube Info | Name Tube 3 · Manufacturer - · Model - · Catalog No. - · Height (mm) 100.000 · Cap Size (mm) 13.000 · Body Size (mm) 13.000 · Bottom Type Flat | 기존 원본 (`3543:618372`) |
 | 보기 3 | Socket Type | 배지 G14 · Group Socket G10 · No. 4 | 기존 원본 (`3543:618372`) |
 | 보기 3 | Sample Type | Swab | 기존 원본 (`3543:618372`, glossary/sample-types.csv UI 표기) |
@@ -178,7 +178,8 @@ Modify 프레임
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Tube Setting | 화면 제목 | |
-| LIS Code | 화면 검색 영역 · 화면 목록 · 화면 3 · 화면 Modify 1 | |
+| LIS Code | 화면 검색 영역 · 화면 목록 | |
+| LIS Tube Code | 화면 3 · 화면 Modify 1 | |
 | Enter LIS code | 화면 검색 영역 · 화면 Modify 1 | |
 | System Code | 화면 검색 영역 · 화면 목록 · 화면 3 · 화면 Modify 1 | |
 | Enter system code | 화면 검색 영역 · 화면 Modify 1 | |
