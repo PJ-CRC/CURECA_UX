@@ -2,8 +2,8 @@
   "id": "brex-06_R026",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-09T15:33:42+09:00",
+  "status": "보류",
+  "at": "2026-12-09T15:36:05+09:00",
   "createdAt": "2026-12-09T15:33:08+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "여기서 run time 부분 컬럼 제거해줘",
-  "note": "Run-time(h) 컬럼이 있는 표 확인 중",
+  "note": "케이스 1 · 1단계 · 20261209-최고관리자-instrument-runtime - 요건 목록을 정리했습니다. 확인해 주시면 2단계(근거 · 분석)로 넘어갑니다.\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ5 Management 팝업의 Run-time(h) 열도 함께 없앨까요?\n  - 함께 없앰\n      고르면: All Tab 목록과 Management 팝업(T-IOS · L-IOS) 모두에서 Run-time(h) 열이 빠집니다.\n  - All Tab 목록만\n      고르면: Management 팝업은 Module - Device | Serial No. | Run-time(h) | Enabled 그대로 둡니다.\n  요청 이미지는 All Tab의 Module List 표만 가리키는데, [Management] 버튼으로 여는 팝업에도 같은 Run-time(h) 값이 열로 있습니다.\n  근거: TI-INS-02-01-P · LI-INS-02-01-P #1 · LID-INS-017\n\nQ7 아래 요건 목록과 흐름대로 진행할까요?\n  - 이대로 진행\n      고르면: 2단계에서 Run-time 정책(POL-EQP-005)을 읽고 화면 정리 범위를 정한 뒤 3단계에서 고칩니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 요건 목록을 고친 뒤 다시 확인받습니다.\n  근거: flow/1-requirements.md 절차 5번 질문 7\n\n**[요건 목록]**\n- 요건 1. All Tab 1 Module 목록에서 Run-time(h) 열을 없앰\n  - 지나가는 단계: 1 → 2 → 3 → 4 → 5 · UI 작업: 대상 (목록 열 · 화면 글자가 빠짐)\n  - 정책 전부 읽음: 보이는 것은 열 하나지만 Run-time 표기 정책(POL-EQP-005)과 디스크립션 1 집계 정의로 이어져 있어 무거운 쪽으로 가름\n\n| 대상 화면 | 케이스 | 작업 대상 | 근거 |\n| --- | --- | --- | --- |\n| All Tab (TI-INS-02-T) | 1 | O | 요청 이미지의 Module List 표 |\n| All Tab (LI-INS-02-T) | 1 | O | 짝 화면 · 함께 고침 (두 화면 열 구성 같음) |\n| **Management Popup (TI-INS-02-01-P)** | 1 | 미정 | → Q5 |\n| **Management Popup (LI-INS-02-01-P)** | 1 | 미정 | → Q5 |\n\n**[찾았지만 대상 아님]**\n- Run Report Detail (TI-INF-03-02): 한 Run의 가동 시간 요약이라 하는 일이 다름\n- Run-time Trend (TI-STA-05-01 · TI-STA-05-02): 통계 메뉴의 추이 화면이라 하는 일이 다름\n\n**[영향 화면]** 없음 - 같은 글자 · Common UX 번호 · 호출 관계로 찾았으나 다른 메뉴에서 맞춰 고칠 화면 없음 (정책으로 찾는 화면은 2단계에서 더함)\n\n**[반영 대기 항목]** 대상 화면에 대기 항목 없음\n\n규칙 점검: 이번에 한 단계(1단계 절차 1 ~ 5)의 순서 지킴, 마침 점검은 답을 받은 뒤 기입\n작업 기준: basis 2026-12-09 15:34 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [
@@ -26,10 +26,24 @@
   ],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q5 · Q7에 답해 주세요",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      },
+      {
+        "label": "All Tab 목록만, 이대로 진행"
+      },
+      {
+        "label": "함께 없앰, 이대로 진행"
+      }
+    ],
+    "free": true
+  },
   "replies": [],
   "raws": [],
-  "work": "",
+  "work": "20261209-최고관리자-instrument-runtime",
   "handoff": null,
   "prevNote": null,
   "uid": "BC4T-R026",
