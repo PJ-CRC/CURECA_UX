@@ -3579,3 +3579,4 @@
 | 2026-12-09 |  | ref: LID-STN-012 | Sample Tracking | TI-SPT-03 / LI-SPT-03 | 삭제 | Details |  | 작업 기록 20261202-서보경-pcr-plate · 5단계 언어셋 반영 (CID 뺀 뒤 쓰는 화면 없음) | Claude (서보경 작업, 정다예 이어 받음) |
 | 2026-12-09 |  | LID-SPT-029 | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 | 삭제 | Selected Plate Info |  | 작업 기록 20261202-서보경-pcr-plate · 5단계 언어셋 반영 (CID 뺀 뒤 쓰는 화면 없음) | Claude (서보경 작업, 정다예 이어 받음) |
 | 2026-12-09 |  | ref: LID-STA-020 | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 | 삭제 | Select All |  | 작업 기록 20261202-서보경-pcr-plate · 5단계 언어셋 반영 (CID 뺀 뒤 쓰는 화면 없음) | Claude (서보경 작업, 정다예 이어 받음) |
+| 2026-12-09 |  | LID-COM-MSG-001 | 공통 |  | 추가 |  | No item found. | Common UX COMM-5-g Case 1 No Data 문구 · 공통 E 분류(안내 문구) 새로 만듦, 사용자 요청 | Claude (정다예) |
