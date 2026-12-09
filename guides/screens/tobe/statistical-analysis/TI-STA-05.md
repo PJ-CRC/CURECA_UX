@@ -34,7 +34,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 
 **1  예측 기간 및 검사 항목 대상 선택 영역**
 - Forecast Range
-  - Default : 미선택 상태
+  - Default : <span style="color:red">~~미선택 상태~~</span> <span style="color:red">1 Week 선택 (조회는 [Apply]를 눌러야 함)</span>
   - 선택 옵션 (택 1) : 1 Week / 2 Weeks / 1 Month
   - 선택 시 내부 데이터 계산 방식
     - 1 Week 선택 : 어제 기준 최근 30일 과거 데이터를 통해 오늘 <span style="color:red">포함</span> 7일 미래 데이터 예측
@@ -63,6 +63,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 **1-2  [Apply] 버튼**
 - 동작
   - 선택된 모든 조회 조건을 AND 적용하여 검색 결과 노출
+  - <span style="color:red">Forecast Range · Product가 늘 골라져 있으므로 늘 활성</span>
 - 공통 UX 참고 : COMM-5-c
 - 정책 참고 : POL-STA-005
 
@@ -125,7 +126,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 
 **3-3  데이터 뷰 영역**
 - 동작
-  - Default : 예측 대상 및 기간을 선택해 달라는 안내 문구 노출
+  - Default <span style="color:red">([Apply] 전)</span> : 예측 대상 및 기간을 선택해 달라는 안내 문구 노출
   - 최종 예측 일자 기준 최대 60일 데이터를 화면에 우선 노출
   - 전체 데이터가 60일을 초과하는 경우, 나머지 과거 일자의 데이터는 스크롤 생성 : 좌측에서 우측 방향(좌 ➔ 우)
   - 마우스 오버 시 해당 시점의 상세 데이터 Tooltip 노출
@@ -183,7 +184,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 3-1. 최초 진입 (Forecast Range 미선택)
+#### 3-1. 최초 진입 (<span style="color:red">[Apply] 전</span>)
 
 ### Case 4. Forecast Range Tooltip
 
