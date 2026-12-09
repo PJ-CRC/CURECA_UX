@@ -276,6 +276,7 @@ started: 2026-12-08
 | Q2 | Run Report Detail (TI-INF-03-02) #1-3 Module 대수 기준: 기존이 "장비 구성에 등록된 타입별 실제 대수"와 "사용중인 모듈을 기준으로 카운팅" 두 가지로 적힘. 또 "설치된 모듈 대수가 없을 경우 0" · #3-2 "모듈 대수가 0인 항목은 차트에서 제외"가 있으나 Module 문서는 8종을 모두 갖춘 시스템만 지원. 먼저 그림: 기존 (두 문장 모두 둠) | TI-INF-03-02 #1-3 · #3-2 | | 단독 (T-IOS) | 2026-12-09 등록된 대수 — 「사용중인 Module을 기준으로 카운팅」 줄을 취소선으로 → C29 |
 | Q3 | Run Report (TI-INF-03-01) #2 검색 결과가 없을 때 목록 영역에 보일 안내 문구 (Common UX는 화면마다 정하게 했고 기존 원본 · 정책 · 같은 메뉴에 문구 없음). 먼저 그림: 디스크립션에 「안내 문구 노출」만, 문구 없음 | TI-INF-03-01 #2 | | 단독 (T-IOS) | 2026-12-09 No results found. (COMM-5-g Case 2 No Results) → C30 |
 | Q4 | Run Report Detail (TI-INF-03-02) #3-3 Instrument Error 이력 표 제목: 기획 화면 「Event History (Instrument Type Only)」, Case 1 「Instrument Error-Level Event History」로 다름. 먼저 그림: 기존 그대로 (둘 다) | TI-INF-03-02 #3-3 · Case 1 | | 단독 (T-IOS) | 2026-12-09 Event History (Instrument Type Only) — Case 1 표 제목도 이것으로 → C31 |
+
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
@@ -311,6 +312,7 @@ started: 2026-12-08
 | C29 | Module 대수 「장비 구성에 등록된 타입별 실제 대수(수량) 노출」 · 「사용중인 Module을 기준으로 카운팅」 두 줄 | 「사용중인 Module을 기준으로 카운팅」 빨간 취소선 (제거) | - | TI-INF-03-02 #1-3 | Q2의 답 | 단독 | O | 맞음 (2026-12-09) |
 | C30 | 검색 결과 없음 안내 문구 없음 | 안내 문구 「No results found.」 | 없음 → No results found. | TI-INF-03-01 #2 | Q3의 답 | 단독 | O | 맞음 (2026-12-09) |
 | C31 | Case 1 표 제목 「Instrument Error-Level Event History」 | 기획 화면과 같게 「Event History (Instrument Type Only)」 | Instrument Error-Level Event History → Event History (Instrument Type Only) | TI-INF-03-02 #3-3 · Case 1 | Q4의 답 | 단독 | O | 맞음 (2026-12-09) |
+
 ## 검토 질의
 
 ## 언어셋
@@ -343,6 +345,7 @@ started: 2026-12-08
 | Q22 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | 정책서 메뉴 이름 · cids 맞춤 (DS-0049) | POL-COM-006 규칙 2 · POL-SMP-004 규칙 4 · 권한 표 · POL-EVT-001 | | 이대로 결정 (2026-12-08) |
 | Q23 | 2026-12-08 | 2단계 · 절차 6 (마지막) | 3단계로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-08) |
 | Q24 | 2026-12-08 | 3단계 · 예외 | Run Report (TI-INF-03-01) #1-1 검색 칸 Placeholder 「Report ID, Batch ID, Run By」 대소문자: 공통 글자 규칙(Placeholder는 문장 첫 글자만 대문자)대로 고칠지, 컬럼 이름을 나열한 글이라 그대로 둘지 | TI-INF-03-01 #1-1 | 기존 그대로 「Report ID, Batch ID, Run By」 | 지금 그대로 (2026-12-09) |
+
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
