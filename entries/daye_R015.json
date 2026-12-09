@@ -2,11 +2,11 @@
   "id": "daye_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-08T16:07:54+09:00",
+  "status": "대기",
+  "at": "2026-12-09T09:33:09+09:00",
   "createdAt": "2026-12-08T10:43:38+09:00",
   "by": "정다예",
-  "doneBy": "Claude",
+  "doneBy": "정다예",
   "pc": "DAYE",
   "reqId": "R015",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서",
-  "note": "케이스 3 · 4단계 · 20261202-서보경-pcr-plate: 받은 답을 반영하고, 예시를 RP 검사군 4제품 판으로 바꿨습니다. Q1 답이 빠져 있어 다시 묻습니다.\n\n**[답해 주실 것]**\nQ1 Plate Info의 Total Products에 대조 칸(NC · PC)도 셀까요?\n  - 대조 칸도 셈 (지금 그린 대로) (추천, 기존 화면도 대조 칸을 세어 96)\n      고르면: Total Products 96 (Sample 88 + 대조 8) 그대로 둡니다.\n  - Sample만 셈\n      고르면: Total Products 88로 고칩니다 (본 화면 · Case 1, T · L).\n  지난 답에 Q1 줄이 없어 다시 묻습니다. 예시를 4제품 판으로 바꿔 값이 57에서 96으로 바뀌었습니다. 정책에는 대조 칸을 세는지 정의가 없습니다.\n  근거: Details (TI-SPT-03-01 · LI-SPT-03-01) #1-1 · Case 1, POL-SMP-005 · POL-SMP-012\nQ9 한 판에 RP1 · RP2 · RP3 · PB 네 제품을 넣은 예시를 이대로 둘까요?\n  - 이대로 둠\n      고르면: 화면은 그대로, 정책서도 그대로 둡니다 (예시만 정책과 다름).\n  - 정책에 더할지 논의 대상으로 올림\n      고르면: 화면은 그대로 두고, 「같은 검사군 여러 제품을 한 판에」 규칙을 논의 대상에 올립니다.\n  - 다른 제품으로 바꿈 (직접 적음)\n      고르면: 적어 주신 제품 · 판으로 다시 그립니다.\n  「RP 검사군 4개」는 기존 화면 판에 있던 RP1 · RP2 · RP3 · PB(용어집 검사군 RP)로 그렸습니다. POL-SMP-012는 한 제품이 한 판에 들어가면 그 제품만 넣고(규칙 1), 같은 종합 검사 단위의 두 제품까지 함께 넣습니다(규칙 2). 네 제품 판은 이 규칙과 다릅니다.\n  근거: POL-SMP-012 규칙 1 · 2 · 3 · 6, 검토 질의 1, 요청자 확인 9\n\n**[한 일]**\n- Details (TI-SPT-03-01 · LI-SPT-03-01) 본 화면 · 케이스: 예시 판 RP3 한 제품 → RP 검사군 4제품 판 (C26)\n  - 판: RP1 21 · RP2 14 · RP3 29 · PB 24 Sample (기존 화면의 제품별 칸 수 · 색), 1열 A부터 차례로 제품마다 Sample 다음에 NC · PC, 96칸 모두 사용\n  - 범례 RP3 → RP1 · RP2 · RP3 · PB (기존 화면과 같은 색 · 자리), Total Products 57 → 96\n  - Samples 리스트: A01 RP1 · F05 RP2 Negative control · G05 RP2 Positive control, Case 2 · 3 리스트도 새 판으로 (대조가 된 행은 화살표 지움, Sample이 된 행은 화살표 더함)\n- PCR Plate (TI-SPT-03 · LI-SPT-03) #2: 데이터 없을 때 안내 문구 「No results found.」 더함 (Q2 → C27)\n- Details #2 Default: 「단, Samples Details (6-1) [More]로 진입 시 해당 Sample의 Well만 Selected 상태」 더함 (Q3 → C28)\n- 「장비」 표기: PCR Plate Case 1 → Module, Details #2 → Instrument (요청자 확인 8 → C29)\n- C1 ~ C5 · C24 맞음 기입, 풀린 사용자 확인 라벨 · 목록 항목 지움 (남은 것: Details Q1 라벨 · 목록)\n- 화면 MD 4개 · 작업 기록 고침 (검토 질의 1, 변경 확인 C26 ~ C29, 요청자 확인 9)\n\n**[다음]**\n- Q1 · Q9 답을 받으면 Q1 반영 → 기계 검사(4단계 절차 1 순서 4) → 기획 진행 표시 · 이어서 작업할 곳\n\n규칙 점검: 4단계 절차 1 순서 3(답 반영 · 변경 확인 줄 먼저 → 화면 MD → Figma) 지킴. 기계 검사는 답할 수 있는 항목이 남아(Q1) 아직 안 함. 화면 나눠 그리기 안 함 - 같은 값 바꾸기라 T · L 스크립트 한 번씩으로 끝남\n\n작업 기준: basis 2026-12-08 12:10 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-)",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
@@ -57,15 +57,7 @@
     }
   ],
   "marks": [],
-  "ask": {
-    "q": "Q1 · Q9에 답해 주세요 (4단계 사용자 확인)",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-08T11:17:44+09:00",
@@ -96,6 +88,12 @@
       "by": "정다예",
       "q": "Q1 ~ Q3 · Q8 · C1 ~ C5 · C24에 답해 주세요 (4단계 사용자 확인 목록)",
       "text": "Q2: No results found.\nQ3: 그 Sample의 Well만 Selected\nQ8: (a) Module · (b) Instrument\nC1 ~ C5, C24: 맞음\n답변 이전에 화면에 노출되는 예시를 RP 검사군 4개로 변경해줘 (케이스도 포함)"
+    },
+    {
+      "at": "2026-12-09T09:33:09+09:00",
+      "by": "정다예",
+      "q": "Q1 · Q9에 답해 주세요 (4단계 사용자 확인)",
+      "text": "Q1: Sample만 셈\nQ9: 이대로 둠"
     }
   ],
   "raws": [
@@ -128,8 +126,8 @@
   "work": "20261202-서보경-pcr-plate",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-08T15:52:07+09:00",
-    "text": "케이스 3 · 3단계 마침 → 4단계 절차 1 · 작업 기록 20261202-서보경-pcr-plate - PCR Plate 화면 4개(T · L 두 쌍)를 tobe 페이지에 그렸습니다. 사용자 확인 목록에 답해 주세요.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n**질문 대기 - 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 추천 | 근거 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Q1 | Details (TI · LI) Plate Info · Case 1 | Total Products · STAT Products에 대조(NC · PC) 칸도 셀까요? | 셈 / 세지 않음 / 고객에게 물음 | 셈: 지금 그린 대로 Total Products 57 (Sample 55 + 대조 2) · 세지 않음: Total Products 55로 고침 · 고객에게 물음: 라벨을 남기고 고객 UX 검토에서 받음 | | POL-SMP-005 · POL-SMP-012에 정의 없음. 기존 화면은 대조 칸을 셈 (#1-1) |\n| Q2 | PCR Plate (TI · LI) Plate 리스트 | 검색 결과가 없을 때 리스트에 보일 안내 문구 | No results found. / 직접 적음 / 고객에게 물음 | No results found.: #2 「데이터가 없을 경우 … 안내 문구 노출」에 이 문구를 적음 · 직접 적음: 적어 주신 문구로 · 고객에게 물음: 라벨을 남김 | No results found. (96-DWP 리스트에서 같은 질문을 이 문구로 정함) | COMM-5-g No Data 문구는 화면별, 96-DWP Q1 · LID-STN-015 |\n| Q3 | Details (TI · LI) Plate 선택 영역 | Samples Details의 [More]로 들어왔을 때 Plate의 Well 선택 모습 | 그 Sample의 Well만 Selected / 모두 Unselected / 고객에게 물음 | 그 Sample의 Well만 Selected: #2에 줄을 더하고 그 모습(리스트에 그 Sample 한 줄)을 케이스로 그림 · 모두 Unselected: 지금 그린 대로 | 그 Sample의 Well만 Selected (96-DWP Details에서 같은 질문을 이렇게 정함) | Samples Details #6-1 「해당 검체만 활성화」 ↔ 이 화면 #2 Default 「모든 Sample이 Unselected」, 96-DWP Q2 |\n| Q8 | PCR Plate Case 1 설명 · Details #2 정의 | 「장비」 두 곳을 무엇으로 쓸까요? (a) 「해당 단계 장비에서 Barcode 찍히는 순간」 (b) 「장비 내 로딩된 PCR Plate」 | (a) Module · (b) Instrument / 둘 다 Module / 지금 그대로 | (a) Module · (b) Instrument: 「해당 단계 Module에서 …」 · 「Instrument 내 로딩된 PCR Plate …」 · 둘 다 Module: 「… Module에서 …」 · 「Module 내 로딩된 …」 · 지금 그대로: 「장비」 그대로 | (a) Module · (b) Instrument (용어집 장비 → Instrument, (a)는 그 단계 Module이 Barcode를 읽음) | glossary/terms.csv Instrument · POL-SMP-002, 2단계 용어 목록 장비명 · 장치 → Module, 요청자 확인 8 |\n\n**변경 확인 - 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 고를 것 | 근거 |\n| --- | --- | --- | --- | --- | --- |\n| C1 | PCR Plate (T만) 리스트 · 페이지네이션 | Plate 리스트 10줄, 노출 개수 정의 없음 | 노출 개수 Dropdown (Default 10 items: 10 · 30 · 50 · 100 items), 넘치면 Pagination | 맞음 / 되돌림 | COMM-5-g Type 1 (L은 노출 개수 고정이라 없음) |\n| C2 | PCR Plate (TI · LI) End Date/Time 설명 | Universal PCR 모듈에서 작업 완료 후 장치에서 나가기 전 바코드가 찍히는 시점 | PCR 단계 작업이 끝나 PCR Plate가 Universal PCR Module에서 나온 시점 | 맞음 / 되돌림 | POL-SMP-002 규칙 3 |\n| C3 | PCR Plate (TI · LI) 리스트 열 | Sample (Total / STAT), Sample 단위 개수 | Product (Total / STAT), Product 단위 개수 | 맞음 / 되돌림 | POL-SMP-005 규칙 2 |\n| C4 | Details (TI · LI) Progress 탭 · Case 1 | Start: 장치에 놓는 시점 · End: 장치에서 가져나가는 시점 | Start: 그 단계 Module이 PCR Plate를 넘겨받아 Barcode를 읽은 시점 · End: 그 단계 작업이 끝나 Module에서 나온 시점 | 맞음 / 되돌림 | POL-SMP-002 정의 표 |\n| C5 | Details (TI · LI) Plate · 범례 · 리스트 · Case 2 · 3 | 한 판에 RP1 · RP2 · RP3 · PB, 대조는 RP2 NC · PC | RP3 한 제품 판: Sample 55칸 A01 ~ G07 + NC H07 · PC A08, 나머지 39칸 Disabled, 범례 RP3, 리스트 · 케이스 예시도 RP3 | 맞음 / 되돌림 | POL-SMP-012 규칙 1 · 3 · 6 |\n| C24 | Details (TI · LI) Case 2 Default 목록 머리 | Well No. · Sample ID · Product · Reagents · Barcode · Expiration Date · STAT | Well No. · Sample ID · Product · Sample Type · Kit · STAT | 맞음 / 되돌림 | 본 화면 #3-1과 같게 |\n\n[3단계에서 확인한 변경 - 이상한 줄만 번호로 알려 주세요]\n- C6 Status 목록 Not Tested 뺌, Status 설명 → Plate 상태 정보 (Running, Completed, Failed)\n- C7 Start Date/Time → PCR Setup Module이 PCR Plate를 넘겨받아 그 Barcode를 읽은 시점\n- C8 T [Export] → 웹 브라우저 다운로드, 전체 목록, .csv\n- C9 L [Export] → .csv 저장, 경로 저장 · USB 저장 Popup (COMM-5-m(2/4))\n- C10 Date 일자 유형 Default Start Date/Time → Start Date, 모듈 → Module\n- C11 예시 Plate ID PL0005001 ~ → PL0006001 ~ PL0006010\n- C12 L 상세 화면 코드 LI-SPT-02-01 → LI-SPT-03-01, 케이스 코드 정리\n- C13 Export Popup 서브 문구 끝 마침표 (화면 MD 글자, Popup은 그리지 않음)\n- C14 [Reset] · [Search] · Items · 빈 목록 · 페이지네이션 설명 더함 (Common UX)\n- C15 · C25 용어: 바코드 · 표출 · 검체 → Barcode · 노출 · Sample\n- C16 Details 화면 정보 화면 Details · 경로 Sample Tracking > PCR Plate > Details\n- C17 Details 케이스 참고 96-DWP 케이스 → PCR Plate Details 케이스\n- C18 오타: 비선택Unselected · Sample가\n- C19 Kit → Well에 사용된 Reagent의 Product Name\n- C20 Module 이름 (번호) 표기: PCR Setup (1) · Plate Sealing (3) · Universal PCR (2) · CFX96 (3)\n- C21 L Plate Info 라벨 Product Total · STAT → Total Products · STAT Products\n- C22 검사 항목 범례 → 그 판에서 검사한 항목만\n- C23 [Select All] = Plate 왼쪽 위 아이콘 버튼\n\n**한 일**\n- PCR Plate (TI-SPT-03 · LI-SPT-03): 섹션 · 기획 프레임 · 패널 · Case 1 · 사용자 확인 라벨 · 목록, asis 업데이트 메모 옮김\n- Details (TI-SPT-03-01 · LI-SPT-03-01): 같은 구성 + Case 1 ~ 3 (RP3 판 예시)\n- 페이지: 섹션 배치, 시스템 구분 T-IOS · L-IOS - 2.1, 기획 진행 표시 ✅ SB-Update : 2026.04.15 (검토 완료) (asis 옮김), 메뉴 보드 PCR Plate · 차수 보드 2.1 2차\n- 용어 점검: 「장비」 두 곳만 남아 Q8로 물음\n- 마침 점검(기계 검사) 통과 - 기계 검사 대상 변경 확인 14줄 맞음\n- 사용자 확인 목록: 질문 대기 3 · 변경 확인 6 (+ 예외 질문 Q8)\n\n[참고]\n- PCR Plate 목록 화면은 asis가 96-DWP asis와 배치 · 칸 · 값이 같아, 완료된 96-DWP tobe 요소를 가져와 PCR asis 값(제목 · Product · Plate ID · Progress · Status · LNB)으로 바꾸고 asis와 맞춰 봄. 리스트 머리 칸 높이 72는 96-DWP Q4 · Q5 답을 따름\n- asis L 화면에 Export Popup 그림이 없어 C13 Popup 서브 문구는 화면 MD에만 있음\n- 요청에 적힌 페이지 이름(…작업대기)과 지금 이름(PCR Plate_tobe(1단계 완료 > 대기))이 다르나 같은 페이지(4917:41724)라 그대로 그림\n\n규칙 점검: 3단계 마침 점검 지킴 · 다르게 한 것 — 화면 영역 일부를 asis 대신 같은 배치 · 값의 96-DWP tobe(5단계 끝남)에서 가져와 PCR asis 값으로 맞춤(asis 기획 프레임 복제 아님). 화면 나눠 그리기 안 함 - L은 T 섹션 복제로 바꿀 것이 적고, Details는 공용 요소(판 · 리스트)를 T · 케이스가 함께 써 한 세션이 빠름\n\n작업 기준: basis 2026-12-08 12:10 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-)"
+    "at": "2026-12-08T16:07:54+09:00",
+    "text": "케이스 3 · 4단계 · 20261202-서보경-pcr-plate: 받은 답을 반영하고, 예시를 RP 검사군 4제품 판으로 바꿨습니다. Q1 답이 빠져 있어 다시 묻습니다.\n\n**[답해 주실 것]**\nQ1 Plate Info의 Total Products에 대조 칸(NC · PC)도 셀까요?\n  - 대조 칸도 셈 (지금 그린 대로) (추천, 기존 화면도 대조 칸을 세어 96)\n      고르면: Total Products 96 (Sample 88 + 대조 8) 그대로 둡니다.\n  - Sample만 셈\n      고르면: Total Products 88로 고칩니다 (본 화면 · Case 1, T · L).\n  지난 답에 Q1 줄이 없어 다시 묻습니다. 예시를 4제품 판으로 바꿔 값이 57에서 96으로 바뀌었습니다. 정책에는 대조 칸을 세는지 정의가 없습니다.\n  근거: Details (TI-SPT-03-01 · LI-SPT-03-01) #1-1 · Case 1, POL-SMP-005 · POL-SMP-012\nQ9 한 판에 RP1 · RP2 · RP3 · PB 네 제품을 넣은 예시를 이대로 둘까요?\n  - 이대로 둠\n      고르면: 화면은 그대로, 정책서도 그대로 둡니다 (예시만 정책과 다름).\n  - 정책에 더할지 논의 대상으로 올림\n      고르면: 화면은 그대로 두고, 「같은 검사군 여러 제품을 한 판에」 규칙을 논의 대상에 올립니다.\n  - 다른 제품으로 바꿈 (직접 적음)\n      고르면: 적어 주신 제품 · 판으로 다시 그립니다.\n  「RP 검사군 4개」는 기존 화면 판에 있던 RP1 · RP2 · RP3 · PB(용어집 검사군 RP)로 그렸습니다. POL-SMP-012는 한 제품이 한 판에 들어가면 그 제품만 넣고(규칙 1), 같은 종합 검사 단위의 두 제품까지 함께 넣습니다(규칙 2). 네 제품 판은 이 규칙과 다릅니다.\n  근거: POL-SMP-012 규칙 1 · 2 · 3 · 6, 검토 질의 1, 요청자 확인 9\n\n**[한 일]**\n- Details (TI-SPT-03-01 · LI-SPT-03-01) 본 화면 · 케이스: 예시 판 RP3 한 제품 → RP 검사군 4제품 판 (C26)\n  - 판: RP1 21 · RP2 14 · RP3 29 · PB 24 Sample (기존 화면의 제품별 칸 수 · 색), 1열 A부터 차례로 제품마다 Sample 다음에 NC · PC, 96칸 모두 사용\n  - 범례 RP3 → RP1 · RP2 · RP3 · PB (기존 화면과 같은 색 · 자리), Total Products 57 → 96\n  - Samples 리스트: A01 RP1 · F05 RP2 Negative control · G05 RP2 Positive control, Case 2 · 3 리스트도 새 판으로 (대조가 된 행은 화살표 지움, Sample이 된 행은 화살표 더함)\n- PCR Plate (TI-SPT-03 · LI-SPT-03) #2: 데이터 없을 때 안내 문구 「No results found.」 더함 (Q2 → C27)\n- Details #2 Default: 「단, Samples Details (6-1) [More]로 진입 시 해당 Sample의 Well만 Selected 상태」 더함 (Q3 → C28)\n- 「장비」 표기: PCR Plate Case 1 → Module, Details #2 → Instrument (요청자 확인 8 → C29)\n- C1 ~ C5 · C24 맞음 기입, 풀린 사용자 확인 라벨 · 목록 항목 지움 (남은 것: Details Q1 라벨 · 목록)\n- 화면 MD 4개 · 작업 기록 고침 (검토 질의 1, 변경 확인 C26 ~ C29, 요청자 확인 9)\n\n**[다음]**\n- Q1 · Q9 답을 받으면 Q1 반영 → 기계 검사(4단계 절차 1 순서 4) → 기획 진행 표시 · 이어서 작업할 곳\n\n규칙 점검: 4단계 절차 1 순서 3(답 반영 · 변경 확인 줄 먼저 → 화면 MD → Figma) 지킴. 기계 검사는 답할 수 있는 항목이 남아(Q1) 아직 안 함. 화면 나눠 그리기 안 함 - 같은 값 바꾸기라 T · L 스크립트 한 번씩으로 끝남\n\n작업 기준: basis 2026-12-08 12:10 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-)"
   },
   "uid": "HVT8-R015",
   "case": "",
