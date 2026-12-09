@@ -4,7 +4,7 @@
   "reqId": "R025",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-09T15:52:13+09:00",
+  "at": "2026-12-09T16:03:58+09:00",
   "from": "2026-12-09T15:49:34+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -16,17 +16,17 @@
   "nodeId": "",
   "text": "Statistical Analysis ㄴ Event 메뉴 옮겨줘(케이스3)\n\n이전 작업페이지 :https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-468809&t=A24gth7iZYatL0sD-1",
   "models": {
-    "claude-opus-5-5": 24
+    "claude-opus-5-5": 56
   },
-  "calls": 24,
-  "input": 47,
-  "cacheWrite": 146853,
-  "cacheRead": 2612893,
-  "output": 20228,
-  "total": 2780021,
-  "usd": 2.1022,
+  "calls": 56,
+  "input": 110,
+  "cacheWrite": 242644,
+  "cacheRead": 9517701,
+  "output": 60165,
+  "total": 9820620,
+  "usd": 5.0484,
   "status": "보류",
-  "workMin": 2.6,
+  "workMin": 7.7,
   "stats": {
     "sessions": 1,
     "sizeCloses": 0,
