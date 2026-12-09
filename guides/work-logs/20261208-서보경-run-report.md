@@ -48,6 +48,7 @@ started: 2026-12-08
 
 - 요청 글: 「Run Report 메뉴 옮겨줘」
 - 출처: Workbench 요청 R016 (JKSB-R016, 서보경, 2026-12-08)
+- 이어 받음: 정다예, 2026-12-09 (Workbench 요청 R017, HVT8-R017 「작업 이어서 진행」)
 - 공유 파일: 이전 페이지 [Run Report_asis(작업중)](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-503421) (작업방 UX-AI-TEST)
 
 ## 요건 목록
