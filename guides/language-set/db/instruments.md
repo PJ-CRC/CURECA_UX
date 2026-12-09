@@ -51,7 +51,7 @@
 | LID-INS-051 |  | 사용 | AI 번역 | T/L | txt | All Modules | 전체 모듈 | Alle Module | Todos Módulos | Todos los módulos | Tutti i Moduli | Tous les modules |  | 옵션 선택 값 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-EVT-012 | ref | 사용 | 법인 검토 완료 | T/L | txt | Module | 모듈 | Modul | Módulo | Módulo | Modulo | Module |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-016 |  | 사용 | 법인 검토 완료 | T/L | txt | Status | 상태 | Status | Estado | Estado | Stato | État |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T / TI-INS-01-T / LI-INS-01-T |
-| LID-INS-017 |  | 사용 | 법인 검토 완료 | T/L | txt | Run-time(h) | 가동 시간(h) | Laufzeit (h) | Tempo de Execução (h) | Tiempo de Ejecución (h) | Tempo di Esecuzione (h) | Temps de fonctionnement (h) |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T / TI-INS-02-01-P / LI-INS-02-01-P |
+| LID-INS-017 |  | 사용 | 법인 검토 완료 | T/L | txt | Run-time(h) | 가동 시간(h) | Laufzeit (h) | Tempo de Execução (h) | Tiempo de Ejecución (h) | Tempo di Esecuzione (h) | Temps de fonctionnement (h) |  | 테이블 컬럼 값 | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-INS-018 |  | 사용 | 법인 검토 완료 | T/L | txt | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T / TI-INS-01-T / LI-INS-01-T |
 | LID-INS-019 |  | 사용 | 법인 검토 완료 | T/L | txt | Error Rate | 오류율 | Fehlerrate | Taxa de Erro | Tasa de Error | Tasso di Errore | Taux d'erreur |  | 테이블 컬럼 값 | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-INS-020 |  | 사용 | 법인 검토 완료 | T/L | txt | Device | 장비 | Gerät | Dispositivo | Dispositivo | Dispositivo | Appareil |  | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
