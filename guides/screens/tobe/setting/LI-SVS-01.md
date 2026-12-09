@@ -104,7 +104,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | 2 | Items | 100 | 기존 원본 (`3543:619284`) |
 | 3 | 목록 10행 | 기존 원본 10행 그대로 / 10행 System Code SYS-010 | 기존 원본 (`3543:619284`, 10행 SYS-0010 오타 고침). 개수 = 기존 원본 10행 |
 | 4 | Pagination | 1 ~ 10 | 기존 원본 (`3543:619284`) |
-| Case 1-1 | Items · 안내 문구 | 0 / No sample tube settings found. · Click Add to create a new setting. | 기존 원본 케이스 (`3543:619475`, L에 없는 [Add]는 뺌) |
+| Case 1-1 | Items · 안내 문구 | 0 / No sample tube settings found. | 기존 원본 케이스 (`3543:619475`, L에 없는 [Add]는 뺌, 둘째 줄 「Click Add to create a new setting.」은 뺌 - Q3 답) |
 | Case 2-1 | Items · 안내 문구 | 0 / No results found. | 기존 원본 케이스 (`3543:619514`, L에 없는 [Add]는 뺌) |
 
 ## 화면 표기 글자
@@ -127,5 +127,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Modified Date/Time | 화면 3 | |
 | Details | 화면 3 | |
 | No sample tube settings found. | 케이스 Case 1-1 | |
-| Click Add to create a new setting. | 케이스 Case 1-1 | |
 | No results found. | 케이스 Case 2-1 | |
