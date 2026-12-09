@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-09T18:29:56+09:00",
+  "reportAt": "2026-12-09T18:30:56+09:00",
   "pc": "BREXui-MacBookPro-2.local",
   "slug": "brexui-macbookpro-2-local",
   "user": "유병규",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "요청을 기다리는 중",
-  "statusAt": "2026-12-09T18:29:48+09:00",
+  "statusAt": "2026-12-09T18:30:53+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -919,5 +919,5 @@
       "sec": 86
     }
   ],
-  "watcherAt": "2026-12-09T18:29:40+09:00"
+  "watcherAt": "2026-12-09T18:30:45+09:00"
 }
