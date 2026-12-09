@@ -2,8 +2,8 @@
   "id": "brex-01_R018",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-09T14:27:10+09:00",
+  "status": "보류",
+  "at": "2026-12-09T14:31:06+09:00",
   "createdAt": "2026-12-08T10:28:41+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,57 @@
   "type": "요청",
   "layout": "",
   "text": "아니 이전것을 복사하라는 것이 아니잖아. 메뉴 옮기기로 케이스3 로 진행해달라는 의미잖아요",
-  "note": "5단계 정보 업데이트 중 (반영 대기 · 정책서 · 언어셋 · 화면 변경 이력 · Alert/Confirm 페이지)\n\n작업 기준: basis 2026-12-09 14:17 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "케이스 3 · 4 ~ 5단계 · 20261208-서보경-tube-setting — Q12 · Q13 답을 반영해 4단계를 닫고, 5단계 정보 업데이트를 Q14 하나만 남기고 마쳤습니다.\n\n[답해 주실 것]\nQ14 Alert / Confirm 페이지의 Confirm_009(로컬 드라이브 경고) 줄 사용 화면에서 Tube Setting Details를 뺄까요?\n  - 뺌 (추천, Tube Setting Details [Delete]는 이제 Confirm_036을 씀 · 카탈로그와 같게)\n      고르면: 페이지 표 Confirm_009 줄이 Setting (LI-STN-02)만 남습니다. 그다음 작업 기록을 닫습니다.\n  - 그대로 둠\n      고르면: 페이지 표는 지금대로 두고 작업 기록을 닫습니다. 카탈로그와 페이지 표가 달라집니다.\n  카탈로그(alert-catalog.csv)에서는 작업 기록대로 뺐습니다. 페이지 표는 작업규칙이 「CID 더하기」만 정해 두어 빼기는 여쭙니다.\n  근거: 5단계 절차 2 순서 8 · Confirm 표 4180:33300 · 반영 대기 TI-SVS-01-P-R01\n\n[한 일]\n- Tube Setting Details (T 보기 · Modify · 케이스, L): 메모 항목 이름 Note → Notes (Q12, 변경 확인 C21 맞음), 재설계 후 변경 내역 메모에 한 줄씩 더함\n- 언어셋 (Q13 칸마다 따로): Enter cap size · Enter body size는 새 줄, 공용 Enter Size(LID-STN-350)는 쓰는 화면이 없어 삭제\n- 4단계 닫음: UI 확정 해당 없음 (UI 작업 대상 아님, Q11) · 마침 점검 통과\n\n[5단계 최종 확인 · 정보 업데이트]\n- 논의 대상 DS-0050 결정 → POL-TST-009 규칙 2(필수 항목) · 3(Modified Date/Time 최신순) 고침, 규칙 7(코드 중복 · Alert_058) · 8(치수 범위) 더함, alerts에 Confirm_036 · Alert_058 더함, DS-0050 종료\n- 반영 대기: TI-SVS-01-R01 · TI-SVS-01-R02 · TI-SVS-01-P-R01 반영 완료 (closed.md로 옮김). 영향 화면 없음\n- IA · User Type · L-IOS Client Mode 표: 해당 없음 (새 CID 없음, 값이 표와 같음)\n- 언어셋 원본 (setting-tube.md): 새 줄 LID-STN-494 LIS Tube Code · 495 Enter cap size · 496 Enter body size · 497 Socket G{n}, ref 줄 LID-IVT-151 {n} items · LID-INF-033 Group, 영어 변경 LID-STN-332 → Tube Setting Details, 표기 규칙 LID-STN-345 ~ 349, CID 추가 10줄, 삭제 LID-STN-350 · ref LID-EVT-044 (항목 이력 24줄). 화면 MD Language ID 채움\n- 화면 변경 이력: Tube Setting · Tube Setting Details 두 줄\n- Alert / Confirm 페이지: Alert_058 줄 더함, Alert_017 · Confirm_036 사용 화면에 TI-SVS-01-P 더함\n- 끝난 방식: 반영\n\n[참고]\n- 반영 대기 목록(open.md) 첫 줄 앞에 잘못 붙어 있던 「작업 중 (20261208-서보경-tube-setting) | | …」 조각을 떼어 제목만 남겼습니다. closed.md 맨 위에도 표 머리 앞에 줄 6개가 붙어 있으나 이 작업과 상관없어 두었습니다.\n\n규칙 점검: 4단계 마침 점검 · 5단계 절차 1 · 2(순서 1 ~ 8) 지킴, 순서 9 Q14 답 기다림. 화면 4개는 글자 한 곳씩이라 한 번에 고침\n\n작업 기준: basis 2026-12-09 14:17 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "5574:1704",
+      "name": "TI-SVS-01-P"
+    },
+    {
+      "nodeId": "5574:2898",
+      "name": "TI-SVS-01-P"
+    },
+    {
+      "nodeId": "5577:2637",
+      "name": "TI-SVS-01-P/Case"
+    },
+    {
+      "nodeId": "5578:4145",
+      "name": "LI-SVS-01-P"
+    },
+    {
+      "nodeId": "5628:3282",
+      "name": "재설계 후 변경 내역"
+    },
+    {
+      "nodeId": "5628:3286",
+      "name": "재설계 후 변경 내역"
+    },
+    {
+      "nodeId": "4180:32805",
+      "name": "Alert"
+    },
+    {
+      "nodeId": "4180:33206",
+      "name": "Confirm"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q14 Alert / Confirm 페이지의 Confirm_009 줄 사용 화면에서 Tube Setting Details를 뺄까요?",
+    "options": [
+      {
+        "label": "뺌"
+      },
+      {
+        "label": "그대로 둠"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-08T11:17:21+09:00",
