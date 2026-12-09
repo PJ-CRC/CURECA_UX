@@ -4,7 +4,7 @@ title: 통계 필터, Legend, Table, Export 공통
 summary: 지표를 바꾸면 Filter Options를 기본값으로 다시 불러오고, Legend는 기본으로 모두 선택하며, Table과 Export는 모든 통계 화면이 같은 규칙을 씀
 domain: STA
 menus: [Statistical Analysis]
-cids: [TI-STA-01-01, TI-STA-01-02, TI-STA-02-01, TI-STA-02-02, TI-STA-03-01, TI-STA-03-02, TI-STA-04-01, TI-STA-04-02, TI-STA-05-01, TI-STA-05-02, TI-STA-06-01, TI-STA-06-02, TI-STA-07-01, TI-STA-07-02, TI-STA-08-01, TI-STA-08-02]
+cids: [TI-STA-01-01, TI-STA-01-02, TI-STA-02-01, TI-STA-02-02, TI-STA-03-01, TI-STA-03-02, TI-STA-04-01, TI-STA-04-02, TI-STA-05, TI-STA-05-01, TI-STA-05-02, TI-STA-06-01, TI-STA-06-02, TI-STA-07-01, TI-STA-07-02, TI-STA-08-01, TI-STA-08-02]
 status: 확정
 version:
 date: 2026-11-02
@@ -55,3 +55,4 @@ replaced_by:
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 (이전 ID: 팀원 POL-STA-01 일부) | |
 | | 2026-11-03 | Legend 항목은 Assay Pack 등록 검사 항목, 정렬은 Common UX 규칙(없으면 오름차순), 0과 '-' 구분 (ST3, ST4, ST11) | 사용자 답변 |
+| | 2026-12-09 | cids에 Test Forecasting (TI-STA-05)을 더함 (규칙 문장 그대로) | DS-0056 |

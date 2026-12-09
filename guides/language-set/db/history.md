@@ -3605,3 +3605,4 @@
 | 2026-12-09 |  | LID-STN-495 | Tube Setting | TI-SVS-01-P | 추가 |  | Enter cap size | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (Q13 칸마다 따로) | Claude (서보경 작업) |
 | 2026-12-09 |  | LID-STN-496 | Tube Setting | TI-SVS-01-P | 추가 |  | Enter body size | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (Q13 칸마다 따로) | Claude (서보경 작업) |
 | 2026-12-09 |  | LID-STN-497 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 추가 |  | Socket G{n} | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 추가) | Claude (서보경 작업) |
+| 2026-12-09 |  | ref: LID-STN-015 | Statistical Analysis | TI-STA-05 | 재사용 추가 |  | No results found. | 작업 기록 20261209-정다예-test-forecasting · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (정다예 작업) |

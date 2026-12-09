@@ -20,7 +20,7 @@
 | LID-STA-017 |  | 사용 | 법인 검토 완료 | T | txt | Daily | 일별 | Täglich | Diário | Diario | Giornaliero | Quotidien |  | Date Range 옵션 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 / TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 / TI-STA-07-01 / TI-STA-07-02 / TI-STA-08-01 / TI-STA-08-02 |
 | LID-STA-018 |  | 사용 | 법인 검토 완료 | T | txt | Monthly | 월별 | Monatlich | Mensal | Mensual | Mensile | Mensuel |  | Date Range 옵션 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 / TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 / TI-STA-07-01 / TI-STA-07-02 / TI-STA-08-01 / TI-STA-08-02 |
 | LID-STA-009 |  | 사용 | 법인 검토 완료 | T | txt | Mon | 월 | Mo | Seg | Lun | Lun | Lun |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-08-01 |
-| LID-STA-010 |  | 사용 | 법인 검토 완료 | T | txt | Tue | 화 | Di | Ter | Mar | Mar | Mar |  | 달력 요일 / X축 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-02-01 / TI-STA-03-01 / TI-STA-04-01 / TI-STA-05 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-07-01 / TI-STA-08-01 |
+| LID-STA-010 |  | 사용 | 법인 검토 완료 | T | txt | Tue | 화 | Di | Ter | Mar | Mar | Mar |  | 달력 요일 / X축 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-02-01 / TI-STA-03-01 / TI-STA-04-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-07-01 / TI-STA-08-01 |
 | LID-STA-011 |  | 사용 | 법인 검토 완료 | T | txt | Wed | 수 | Mi | Qua | Mié | Mer | Mer |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-08-01 |
 | LID-STA-012 |  | 사용 | 법인 검토 완료 | T | txt | Thu | 목 | Do | Qui | Jue | Gio | Jeu |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-08-01 |
 | LID-STA-013 |  | 사용 | 법인 검토 완료 | T | txt | Fri | 금 | Fr | Sex | Vie | Ven | Ven |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-08-01 |
@@ -67,6 +67,7 @@
 | LID-STA-047 |  | 사용 | 법인 검토 완료 | T | txt | Forecast | 예측 | Prognose | Previsão | Previsión | Previsione | Prévision |  | 범례 예측 | Statistical Analysis | TI-STA-05 |
 | LID-STA-049 |  | 사용 | 법인 검토 완료 | T | txt | Today | 오늘 | Heute | Hoje | Hoy | Oggi | Aujourd'hui |  | X축 오늘 표시 | Statistical Analysis | TI-STA-05 |
 | LID-STA-048 |  | 사용 | 법인 검토 완료 | T | txt | Please select a target and forecast range. | 예측 대상과 예측 기간을 선택해 주세요. | Bitte Ziel und Prognosezeitraum auswählen. | Selecione um alvo e um período de previsão. | Seleccione una diana y un rango de previsión. | Seleziona un obiettivo e un intervallo di previsione. | Veuillez sélectionner une cible et une plage de prévision. |  | 최초 진입 안내 | Statistical Analysis | TI-STA-05 |
+| LID-STN-015 | ref | 사용 | 법인 검토 완료 | T | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 조회 결과 없음 (차트 영역 안내) | Statistical Analysis | TI-STA-05 |
 | LID-STA-055 |  | 사용 | AI 번역 | T | title | Run-time Trend |  | Laufzeit-Trend | Tendência do Tempo de Execução | Tendencia del Tiempo de Ejecución | Andamento Tempo di Esecuzione | Tendance du temps de fonctionnement |  | 탭 명 / 차트 타이틀 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 |
 | LID-STA-056 |  | 사용 | AI 번역 | T | title | Error Rate Trend |  | Fehlerraten-Trend | Tendência da Taxa de Erros | Tendencia de la Tasa de Errores | Andamento Tasso di Errore | Tendance du taux d'erreur |  | 탭 명. Service 계정만 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 |
 | LID-EVT-012 | ref | 사용 | AI 번역 | T | txt | Module | 모듈 | Modul | Módulo | Módulo | Modulo | Module |  | Legend 탭 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 / TI-STA-08-01 / TI-STA-08-02 |
@@ -98,3 +99,4 @@
 | 2026-11-17 | 언어셋 v0.05 엑셀 목록 시트에서 옮겨 원본으로 만듦 | 사용자 요청 (서보경) |
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 67칸 채움 (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
+| 2026-12-09 | 화면설계 5단계 반영: 재사용 줄 1개(LID-STN-015), CID에서 TI-STA-05를 뺀 줄 1개(LID-STA-010) (`db/history.md` 항목 이력 2026-12-09 줄) | 작업 기록 20261209-정다예-test-forecasting |

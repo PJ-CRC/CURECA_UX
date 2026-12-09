@@ -28,8 +28,6 @@
 | [DS-0046](DS-0046.md) | T-IOS Language는 Profile > General에서 고르고 로그인한 계정의 T-IOS에만 적용함 (POL-COM-004) | 내부 | POL-COM-004 | TI-CPW-01-P, TI-STN-02 | 2026-12-07 | 결정 |
 | [DS-0047](DS-0047.md) | STAT Sample을 「LIS에서 STAT 값으로 받은 Sample」로 고치고, STAT Storage에는 일반 Sample도 넣을 수 있게 정의를 바꿈 | 내부 | POL-SMP-008, POL-LOD-003, POL-SMP-004 | TI-INF-03-02, LI-TSS-DXI-01, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, LI-RUN-01, LI-QUK | 2026-12-08 | 결정 |
 | [DS-0049](DS-0049.md) | 정책서의 Run Report 메뉴 이름을 IA대로 「Run Report (Information > Run Report)」로 맞추고, Run Report 화면을 걸린 정책 cids에 더함 | 내부 | POL-COM-006, POL-SMP-004, POL-EVT-001 | TI-INF-03-01, TI-INF-03-02 | 2026-12-08 | 결정 |
-| [DS-0056](DS-0056.md) | POL-STA-003 cids에 Test Forecasting 화면을 더함 | 내부 | POL-STA-003 | TI-STA-05 | 2026-12-09 | 결정 |
-| [DS-0057](DS-0057.md) | Test Forecasting Forecast Range 처음 값을 1 Week 선택으로 바꿈 | 내부 | POL-STA-005 | TI-STA-05 | 2026-12-09 | 결정 |
 
 ## 5. 보류
 
@@ -47,6 +45,8 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [DS-0057](DS-0057.md) | Test Forecasting Forecast Range 처음 값을 1 Week 선택으로 바꿈 | 내부 | POL-STA-005 | TI-STA-05 | 2026-12-09 | 종료 |
+| [DS-0056](DS-0056.md) | POL-STA-003 cids에 Test Forecasting 화면을 더함 | 내부 | POL-STA-003 | TI-STA-05 | 2026-12-09 | 종료 |
 | [DS-0055](DS-0055.md) | Test Forecasting 화면 ID를 TI-STA-05에서 TI-STA-09로 바꿈 | 내부 | POL-STA-001, POL-STA-005 | TI-STA-05 | 2026-12-09 | 종료 |
 | [DS-0053](DS-0053.md) | [Generate] 난수 비밀번호는 영문 대문자 · 소문자 · 숫자만으로 만듦 (특수문자 넣지 않음) | 내부 | POL-ACC-006 | TI-STN-05-01-P, TI-STN-05-03-P | 2026-12-08 | 종료 |
 | [DS-0052](DS-0052.md) | 계정 만들기에서 고를 수 있는 User Type — Service는 Service · Admin · User, Admin은 Admin · User | 내부 | POL-ACC-002 | TI-STN-05-01-P | 2026-12-08 | 종료 |
