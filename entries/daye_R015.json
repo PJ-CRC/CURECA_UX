@@ -2,11 +2,11 @@
   "id": "daye_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-09T09:40:44+09:00",
+  "status": "대기",
+  "at": "2026-12-09T09:41:24+09:00",
   "createdAt": "2026-12-08T10:43:38+09:00",
   "by": "정다예",
-  "doneBy": "Claude",
+  "doneBy": "정다예",
   "pc": "DAYE",
   "reqId": "R015",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서",
-  "note": "케이스 3 · 4단계 · 20261202-서보경-pcr-plate: Q1 · Q9 답을 반영하고 기계 검사를 했습니다. 기계 검사에서 같은 Plate의 STAT 개수가 두 곳에서 달라 하나만 더 묻습니다.\n\n**[답해 주실 것]**\nQ4 같은 Plate(PL0006001)의 STAT 개수를 어느 값으로 맞출까요?\n  - 13으로 맞춤 (Plate Info 값)\n      고르면: PCR Plate 목록 · Details 왼쪽 목록 첫 행 STAT 21 → 13 (T · L).\n  - 21로 맞춤 (목록 값)\n      고르면: Details Plate Info STAT Products 13 → 21 (본 화면 · Case 1, T · L).\n  - 지금 그대로\n      고르면: 목록 21 · Plate Info 13 그대로 둡니다.\n  Details는 목록 첫 행 Plate(PL0006001)의 상세인데 STAT 값이 다릅니다. 둘 다 기존 원본 값이고 기존 원본도 달랐습니다. 판 그림에는 STAT 표시가 없어 정할 근거가 없습니다.\n  근거: Details (TI-SPT-03-01 · LI-SPT-03-01) #1-1 · Case 1, PCR Plate (TI-SPT-03 · LI-SPT-03) #2 첫 행, 3단계 기계 검사 C8\n\n**[한 일]**\n- Details (TI-SPT-03-01 · LI-SPT-03-01) #1-1 · Case 1: Total Products 96 → 88 (Sample만 셈), 설명 「Total Products : PCR Plate에 분주된 Product 개수」 뒤에 「(대조군 Well 제외)」 더함 (Q1 → C30)\n- PCR Plate 목록 · Details 왼쪽 목록 첫 행(PL0006001) Product Total 87 → 88: Plate Info와 같은 Plate라 같은 값으로 맞춤 (기계 검사 → C31)\n- 네 제품 판 예시: 이대로 둠 (요청자 확인 9)\n- Q1 라벨 · 사용자 확인 목록 지움, Q4 라벨 · 사용자 확인 목록 더함 (Details T · L)\n- 작업 기록: C1 ~ C4 · C24 「맞음」이 앞 차례에 머리말 첫 줄로 잘못 들어가 있어 제자리에 기입하고 머리말을 되돌림\n\n**[기계 검사]**\n- 고친 화면 4개(PCR Plate · Details, T · L): 디스크립션 = 화면 MD 모두 같음, 남은 라벨 · 목록은 Q4뿐, 글자 넘침 · 패널 높이 통과\n- 통과하지 못한 것: 같은 Plate 값 어긋남(C8) - Total은 고침(C31), STAT는 Q4\n\n**[다음]**\n- Q4 답을 받으면 반영 → 고친 화면 기계 검사 → 미해결이 없으면 「최종으로 UX 확정을 하시겠습니까?」를 물음\n\n규칙 점검: 4단계 절차 1 순서 3 · 4(변경 확인 줄 → 화면 MD → Figma, 모두 반영 뒤 기계 검사, 근거 없는 것은 질문 대기로 더함) 지킴. 기획 진행 표시는 케이스 3이라 바꾸지 않음. 화면 나눠 그리기 안 함 - 같은 값 고치기라 스크립트 한 번씩으로 끝남\n\n작업 기준: basis 2026-12-08 12:10 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
@@ -57,21 +57,7 @@
     }
   ],
   "marks": [],
-  "ask": {
-    "q": "Q4 같은 Plate(PL0006001)의 STAT 개수를 어느 값으로 맞출까요?",
-    "options": [
-      {
-        "label": "13으로 맞춤 (Plate Info 값)"
-      },
-      {
-        "label": "21로 맞춤 (목록 값)"
-      },
-      {
-        "label": "지금 그대로"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-08T11:17:44+09:00",
@@ -108,6 +94,12 @@
       "by": "정다예",
       "q": "Q1 · Q9에 답해 주세요 (4단계 사용자 확인)",
       "text": "Q1: Sample만 셈\nQ9: 이대로 둠"
+    },
+    {
+      "at": "2026-12-09T09:41:24+09:00",
+      "by": "정다예",
+      "q": "Q4 같은 Plate(PL0006001)의 STAT 개수를 어느 값으로 맞출까요?",
+      "text": "Q4: 13으로 맞춤 (Plate Info 값)"
     }
   ],
   "raws": [
@@ -140,8 +132,8 @@
   "work": "20261202-서보경-pcr-plate",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-08T16:07:54+09:00",
-    "text": "케이스 3 · 4단계 · 20261202-서보경-pcr-plate: 받은 답을 반영하고, 예시를 RP 검사군 4제품 판으로 바꿨습니다. Q1 답이 빠져 있어 다시 묻습니다.\n\n**[답해 주실 것]**\nQ1 Plate Info의 Total Products에 대조 칸(NC · PC)도 셀까요?\n  - 대조 칸도 셈 (지금 그린 대로) (추천, 기존 화면도 대조 칸을 세어 96)\n      고르면: Total Products 96 (Sample 88 + 대조 8) 그대로 둡니다.\n  - Sample만 셈\n      고르면: Total Products 88로 고칩니다 (본 화면 · Case 1, T · L).\n  지난 답에 Q1 줄이 없어 다시 묻습니다. 예시를 4제품 판으로 바꿔 값이 57에서 96으로 바뀌었습니다. 정책에는 대조 칸을 세는지 정의가 없습니다.\n  근거: Details (TI-SPT-03-01 · LI-SPT-03-01) #1-1 · Case 1, POL-SMP-005 · POL-SMP-012\nQ9 한 판에 RP1 · RP2 · RP3 · PB 네 제품을 넣은 예시를 이대로 둘까요?\n  - 이대로 둠\n      고르면: 화면은 그대로, 정책서도 그대로 둡니다 (예시만 정책과 다름).\n  - 정책에 더할지 논의 대상으로 올림\n      고르면: 화면은 그대로 두고, 「같은 검사군 여러 제품을 한 판에」 규칙을 논의 대상에 올립니다.\n  - 다른 제품으로 바꿈 (직접 적음)\n      고르면: 적어 주신 제품 · 판으로 다시 그립니다.\n  「RP 검사군 4개」는 기존 화면 판에 있던 RP1 · RP2 · RP3 · PB(용어집 검사군 RP)로 그렸습니다. POL-SMP-012는 한 제품이 한 판에 들어가면 그 제품만 넣고(규칙 1), 같은 종합 검사 단위의 두 제품까지 함께 넣습니다(규칙 2). 네 제품 판은 이 규칙과 다릅니다.\n  근거: POL-SMP-012 규칙 1 · 2 · 3 · 6, 검토 질의 1, 요청자 확인 9\n\n**[한 일]**\n- Details (TI-SPT-03-01 · LI-SPT-03-01) 본 화면 · 케이스: 예시 판 RP3 한 제품 → RP 검사군 4제품 판 (C26)\n  - 판: RP1 21 · RP2 14 · RP3 29 · PB 24 Sample (기존 화면의 제품별 칸 수 · 색), 1열 A부터 차례로 제품마다 Sample 다음에 NC · PC, 96칸 모두 사용\n  - 범례 RP3 → RP1 · RP2 · RP3 · PB (기존 화면과 같은 색 · 자리), Total Products 57 → 96\n  - Samples 리스트: A01 RP1 · F05 RP2 Negative control · G05 RP2 Positive control, Case 2 · 3 리스트도 새 판으로 (대조가 된 행은 화살표 지움, Sample이 된 행은 화살표 더함)\n- PCR Plate (TI-SPT-03 · LI-SPT-03) #2: 데이터 없을 때 안내 문구 「No results found.」 더함 (Q2 → C27)\n- Details #2 Default: 「단, Samples Details (6-1) [More]로 진입 시 해당 Sample의 Well만 Selected 상태」 더함 (Q3 → C28)\n- 「장비」 표기: PCR Plate Case 1 → Module, Details #2 → Instrument (요청자 확인 8 → C29)\n- C1 ~ C5 · C24 맞음 기입, 풀린 사용자 확인 라벨 · 목록 항목 지움 (남은 것: Details Q1 라벨 · 목록)\n- 화면 MD 4개 · 작업 기록 고침 (검토 질의 1, 변경 확인 C26 ~ C29, 요청자 확인 9)\n\n**[다음]**\n- Q1 · Q9 답을 받으면 Q1 반영 → 기계 검사(4단계 절차 1 순서 4) → 기획 진행 표시 · 이어서 작업할 곳\n\n규칙 점검: 4단계 절차 1 순서 3(답 반영 · 변경 확인 줄 먼저 → 화면 MD → Figma) 지킴. 기계 검사는 답할 수 있는 항목이 남아(Q1) 아직 안 함. 화면 나눠 그리기 안 함 - 같은 값 바꾸기라 T · L 스크립트 한 번씩으로 끝남\n\n작업 기준: basis 2026-12-08 12:10 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-)"
+    "at": "2026-12-09T09:40:44+09:00",
+    "text": "케이스 3 · 4단계 · 20261202-서보경-pcr-plate: Q1 · Q9 답을 반영하고 기계 검사를 했습니다. 기계 검사에서 같은 Plate의 STAT 개수가 두 곳에서 달라 하나만 더 묻습니다.\n\n**[답해 주실 것]**\nQ4 같은 Plate(PL0006001)의 STAT 개수를 어느 값으로 맞출까요?\n  - 13으로 맞춤 (Plate Info 값)\n      고르면: PCR Plate 목록 · Details 왼쪽 목록 첫 행 STAT 21 → 13 (T · L).\n  - 21로 맞춤 (목록 값)\n      고르면: Details Plate Info STAT Products 13 → 21 (본 화면 · Case 1, T · L).\n  - 지금 그대로\n      고르면: 목록 21 · Plate Info 13 그대로 둡니다.\n  Details는 목록 첫 행 Plate(PL0006001)의 상세인데 STAT 값이 다릅니다. 둘 다 기존 원본 값이고 기존 원본도 달랐습니다. 판 그림에는 STAT 표시가 없어 정할 근거가 없습니다.\n  근거: Details (TI-SPT-03-01 · LI-SPT-03-01) #1-1 · Case 1, PCR Plate (TI-SPT-03 · LI-SPT-03) #2 첫 행, 3단계 기계 검사 C8\n\n**[한 일]**\n- Details (TI-SPT-03-01 · LI-SPT-03-01) #1-1 · Case 1: Total Products 96 → 88 (Sample만 셈), 설명 「Total Products : PCR Plate에 분주된 Product 개수」 뒤에 「(대조군 Well 제외)」 더함 (Q1 → C30)\n- PCR Plate 목록 · Details 왼쪽 목록 첫 행(PL0006001) Product Total 87 → 88: Plate Info와 같은 Plate라 같은 값으로 맞춤 (기계 검사 → C31)\n- 네 제품 판 예시: 이대로 둠 (요청자 확인 9)\n- Q1 라벨 · 사용자 확인 목록 지움, Q4 라벨 · 사용자 확인 목록 더함 (Details T · L)\n- 작업 기록: C1 ~ C4 · C24 「맞음」이 앞 차례에 머리말 첫 줄로 잘못 들어가 있어 제자리에 기입하고 머리말을 되돌림\n\n**[기계 검사]**\n- 고친 화면 4개(PCR Plate · Details, T · L): 디스크립션 = 화면 MD 모두 같음, 남은 라벨 · 목록은 Q4뿐, 글자 넘침 · 패널 높이 통과\n- 통과하지 못한 것: 같은 Plate 값 어긋남(C8) - Total은 고침(C31), STAT는 Q4\n\n**[다음]**\n- Q4 답을 받으면 반영 → 고친 화면 기계 검사 → 미해결이 없으면 「최종으로 UX 확정을 하시겠습니까?」를 물음\n\n규칙 점검: 4단계 절차 1 순서 3 · 4(변경 확인 줄 → 화면 MD → Figma, 모두 반영 뒤 기계 검사, 근거 없는 것은 질문 대기로 더함) 지킴. 기획 진행 표시는 케이스 3이라 바꾸지 않음. 화면 나눠 그리기 안 함 - 같은 값 고치기라 스크립트 한 번씩으로 끝남\n\n작업 기준: basis 2026-12-08 12:10 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens"
   },
   "uid": "HVT8-R015",
   "case": "",
