@@ -2,8 +2,8 @@
   "id": "daye_R017",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-09T16:45:34+09:00",
+  "status": "보류",
+  "at": "2026-12-09T16:48:09+09:00",
   "createdAt": "2026-12-09T15:25:10+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서 진행",
-  "note": "Q27 답(DB 글자로) 반영 중 — 화면 표 머리 No → No.\n\n작업 기준: basis 2026-12-09 15:45 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "케이스 3 · 4단계 · 20261208-서보경-run-report — Q27(DB 글자로)을 기록 · 화면 MD · 업데이트 메모에 반영했고, Figma 표 머리 글 하나만 바꾸지 못해 멈췄습니다.\n\n[답해 주실 것]\nQ29 Run Report Detail (TI-INF-03-02) Tests by Process 표 머리 「No」를 「No.」로 어떻게 바꿀까요?\n  - 직접 고침, 이어서 진행\n      고르면: Figma에서 고친 글을 확인하고 4단계를 닫은 뒤 5단계(완료)로 갑니다.\n  - 플러그인 다시 켬, 이어서 진행\n      고르면: 플러그인으로 다시 바꾸고 확인한 뒤 5단계로 갑니다.\n  이 글은 Pretendard 글꼴이라 Claude의 Figma 연결로는 고칠 수 없고 (글꼴 없음), 플러그인 글 수정도 두 번 「Figma 연결 오류 (10초 안에 연결 안 됨)」로 실패했습니다.\n  근거: 노드 I5375:2066;114:7346 (TI-INF-03-02 섹션 5375:1687 › Table) · 작업 J342 · J343\n\n[한 일]\n- 작업 기록: 변경 확인 C32 (No → No., Q27의 답, 업데이트 메모 O) · 요청자 확인 Q27 답 · 「언어셋」 절 신규 줄 (LID-STN-146 No. · 있음)\n- 화면 MD TI-INF-03-02: 화면 표기 글자 「No」 → 「No.」, Language ID LID-STN-146\n- Figma 업데이트 메모 (재설계 후 변경 내역): 「(2-3) 표 머리 No → No.」 줄 더함\n\n규칙 점검: 다르게 한 것 — 4단계 절차 4 「화면을 고치는 답」대로 고치는 중 Figma 글 하나를 못 바꿔 절차 6(닫음) 전에 멈춤\n\n작업 기준: basis 2026-12-09 15:45 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q29에 답해 주세요",
+    "options": [
+      {
+        "label": "직접 고침, 이어서 진행"
+      },
+      {
+        "label": "플러그인 다시 켬, 이어서 진행"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-09T15:36:26+09:00",
