@@ -96,9 +96,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Body Size (mm) | 화면 목록 · 화면 2 | LID-STN-329 |
 | Modified Date/Time | 화면 목록 | LID-STN-010 |
 | Details | 화면 목록 | LID-STN-012 |
-| Tube Setting Details | 화면 2 | |
+| Tube Setting Details | 화면 2 | LID-STN-332 |
 | Code Info | 화면 2 | LID-STN-333 |
-| LIS Tube Code | 화면 2 | |
+| LIS Tube Code | 화면 2 | LID-STN-494 |
 | Tube Info | 화면 2 | LID-STN-334 |
 | Name | 화면 2 | LID-STN-046 |
 | Manufacturer | 화면 2 | LID-STN-335 |
@@ -117,4 +117,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Conical (V-bottom) | 화면 2 (Bottom Type 값, 저장된 값이 보임) | LID-STN-341 |
 | Skirted Conical | 화면 2 (Bottom Type 값, 저장된 값이 보임) | LID-STN-342 |
 | Custom | 화면 2 (Bottom Type 값, 저장된 값이 보임) | LID-STN-343 |
-| Socket G{n} | 화면 2 (n = 10 · 20 · 30 · 40 · 50) | |
+| Socket G{n} | 화면 2 (n = 10 · 20 · 30 · 40 · 50) | LID-STN-497 |

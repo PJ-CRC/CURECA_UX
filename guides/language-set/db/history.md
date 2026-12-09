@@ -3581,3 +3581,27 @@
 | 2026-12-09 |  | ref: LID-STA-020 | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 | 삭제 | Select All |  | 작업 기록 20261202-서보경-pcr-plate · 5단계 언어셋 반영 (CID 뺀 뒤 쓰는 화면 없음) | Claude (서보경 작업, 정다예 이어 받음) |
 | 2026-12-09 |  | LID-COM-MSG-001 | 공통 |  | 추가 |  | No item found. | Common UX COMM-5-g Case 1 No Data 문구 · 공통 E 분류(안내 문구) 새로 만듦, 사용자 요청 | Claude (정다예) |
 | 2026-12-09 |  | LID-COM-MSG-001 | 공통 |  | 변경 | No item found. | No data available. | Common UX COMM-5-g Case 1 No Data 문구 변경 (표 밖에서도 쓰는 범용 문구로), 사용자 요청 | Claude (정다예) |
+| 2026-12-09 |  | ref: LID-STN-006 | Tube Setting | TI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 재사용 추가 |  | Items | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 CID 추가) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-320 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 재사용 추가 |  | Tube Setting | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 CID 추가) | Claude (서보경 작업) |
+| 2026-12-09 |  | ref: LID-EVT-022 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 재사용 추가 |  | Reset | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 CID 추가) | Claude (서보경 작업) |
+| 2026-12-09 |  | ref: LID-STN-016 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 재사용 추가 |  | Search | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 CID 추가) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-325 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 재사용 추가 |  | Tube Name | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 CID 추가) | Claude (서보경 작업) |
+| 2026-12-09 |  | ref: LID-STN-010 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 재사용 추가 |  | Modified Date/Time | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 CID 추가) | Claude (서보경 작업) |
+| 2026-12-09 |  | ref: LID-STN-012 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 재사용 추가 |  | Details | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 CID 추가) | Claude (서보경 작업) |
+| 2026-12-09 |  | ref: LID-STN-042 | Tube Setting | TI-SVS-01-P | 재사용 추가 |  | Add | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 CID 추가) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-322 | Tube Setting | LI-SVS-01-P | 재사용 추가 |  | Enter LIS code | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 CID 추가) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-324 | Tube Setting | LI-SVS-01-P | 재사용 추가 |  | Enter system code | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 CID 추가) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-332 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 변경 | Sample tube details | Tube Setting Details | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (C6 · TI-SVS-01-R01) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-345 | Tube Setting | TI-SVS-01-P | 변경 (표기 규칙) | Enter Name | Enter name | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (C11 공통 글자 규칙) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-346 | Tube Setting | TI-SVS-01-P | 변경 (표기 규칙) | Enter Manufacturer | Enter manufacturer | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (C11 공통 글자 규칙) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-347 | Tube Setting | TI-SVS-01-P | 변경 (표기 규칙) | Enter Model | Enter model | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (C11 공통 글자 규칙) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-348 | Tube Setting | TI-SVS-01-P | 변경 (표기 규칙) | Enter Catalog No. | Enter catalog no. | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (C11 공통 글자 규칙) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-349 | Tube Setting | TI-SVS-01-P | 변경 (표기 규칙) | Enter Height | Enter height | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (C11 공통 글자 규칙) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-350 | Tube Setting | TI-SVS-01-P | 삭제 | Enter Size |  | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (Q13 칸마다 따로 - 쓰는 화면 없음) | Claude (서보경 작업) |
+| 2026-12-09 |  | ref: LID-EVT-044 | Tube Setting | TI-SVS-01 | 삭제 | {N} of {M} Items |  | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 제거 - 화면은 Items LID-STN-006) | Claude (서보경 작업) |
+| 2026-12-09 |  | ref: LID-IVT-151 | Tube Setting | TI-SVS-01 | 재사용 추가 |  | {n} items | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (C3 노출 개수 Dropdown) | Claude (서보경 작업) |
+| 2026-12-09 |  | ref: LID-INF-033 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 재사용 추가 |  | Group | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 CID 추가) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-494 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 추가 |  | LIS Tube Code | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (C18 · Q2) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-495 | Tube Setting | TI-SVS-01-P | 추가 |  | Enter cap size | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (Q13 칸마다 따로) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-496 | Tube Setting | TI-SVS-01-P | 추가 |  | Enter body size | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (Q13 칸마다 따로) | Claude (서보경 작업) |
+| 2026-12-09 |  | LID-STN-497 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 추가 |  | Socket G{n} | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 추가) | Claude (서보경 작업) |
