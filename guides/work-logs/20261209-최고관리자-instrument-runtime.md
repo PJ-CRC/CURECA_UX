@@ -25,7 +25,7 @@ started: 2026-12-09
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-09 | 요청자 확인 (2026-12-09) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-09 | 요청자 확인 (2026-12-09) | DS-0058 결정 |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-09 | 기계 검사 통과 (2026-12-09) | 질문 대기 0 · 변경 확인 1 (C1) |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
@@ -129,7 +129,7 @@ started: 2026-12-09
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| TI-INS-02-T / LI-INS-02-T | 1 | 1 | | | |
+| TI-INS-02-T / LI-INS-02-T | 1 | 1 | [TI-INS-02-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-7) · [LI-INS-02-T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-15) | [TI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5715) · [LI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-16516) | 그림 끝 (2026-12-09). 케이스 프레임 [TI/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-11800) · [LI/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4237-5330) 고칠 것 없음(Case 1은 Door · Waste). 복제본 TI `5680:4995` · LI `5680:6098` |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
@@ -143,6 +143,8 @@ started: 2026-12-09
 
 ### 찾은 것
 - 직전 버전 빨간 표시(5 Storage Current Temp.)를 검정으로 되돌림 (케이스 1 결정표 3-4)
+- 규칙에 없어 판단한 곳: 열을 뺀 116px은 표 너비(937)를 그대로 두고 마지막 Event 열을 넓혀 채움(1-1 검색 필터 · 오른쪽 영역 배치가 그대로). 1-3 번호 표시를 Event 배지에 맞춰 116px 왼쪽으로 옮김
+- 작업방: 기획 진행 표시(T · L)를 `작업 중` · `SB-Update : 2026.12.09 (작업 중)`으로 바꿈. 복제본으로 섹션이 길어졌으나 T · L 줄 간격(2000) · 보드 아래 끝은 그대로
 
 ## 질문 대기
 
