@@ -3606,3 +3606,46 @@
 | 2026-12-09 |  | LID-STN-496 | Tube Setting | TI-SVS-01-P | 추가 |  | Enter body size | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (Q13 칸마다 따로) | Claude (서보경 작업) |
 | 2026-12-09 |  | LID-STN-497 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 추가 |  | Socket G{n} | 작업 기록 20261208-서보경-tube-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 추가) | Claude (서보경 작업) |
 | 2026-12-09 |  | ref: LID-STN-015 | Statistical Analysis | TI-STA-05 | 재사용 추가 |  | No results found. | 작업 기록 20261209-정다예-test-forecasting · 5단계 언어셋 반영 (이 메뉴 파일에 ref 줄) | Claude (정다예 작업) |
+| 2026-12-09 |  | ref: LID-STN-015 | Information | TI-INF-03-01 | 재사용 추가 |  | No results found. | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (신규 C30) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-STN-006 | Information | TI-INF-03-01 | 재사용 추가 |  | Items | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-IVT-151 | Information | TI-INF-03-01 | 재사용 추가 |  | {n} items | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-051 | Information | TI-INF-03-02 | 재사용 추가 |  | High-throughput Extraction | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (신규 C3) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-060 | Information | TI-INF-03-02 | 재사용 추가 |  | CFX96 | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (변경 C5 Outbound Trolley → CFX96) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-059 | Information | TI-INF-03-02 | 재사용 추가 |  | STARlet | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (신규 C4) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-RUN-007 | Information | TI-INF-03-02 | 재사용 추가 |  | T-IOS | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-048 | Information | TI-INF-03-02 | 재사용 추가 |  | Sample Storage | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-049 | Information | TI-INF-03-02 | 재사용 추가 |  | Consumable Storage | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-050 | Information | TI-INF-03-02 | 재사용 추가 |  | Sample Pre-treatment | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-052 | Information | TI-INF-03-02 | 재사용 추가 |  | Flexible Extraction | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-SPT-026 | Information | TI-INF-03-02 | 재사용 추가 |  | PCR Setup | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-SPT-032 | Information | TI-INF-03-02 | 재사용 추가 |  | Plate Sealing | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-053 | Information | TI-INF-03-02 | 재사용 추가 |  | Universal PCR | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-SPT-024 | Information | TI-INF-03-02 | 재사용 추가 |  | Sample Preparation | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-SPT-025 | Information | TI-INF-03-02 | 재사용 추가 |  | Nucleic Acid Extraction | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-SPT-033 | Information | TI-INF-03-02 | 재사용 추가 |  | PCR | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-SPT-055 | Information | TI-INF-03-02 | 재사용 추가 |  | Allplex HPV28 | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-SPT-056 | Information | TI-INF-03-02 | 재사용 추가 |  | STI-12 | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-054 | Information | TI-INF-03-02 | 재사용 추가 |  | Inbound Trolley | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-056 | Information | TI-INF-03-02 | 재사용 추가 |  | Trolley | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-061 | Information | TI-INF-03-02 | 재사용 추가 |  | Spin Tip Storage | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-057 | Information | TI-INF-03-02 | 재사용 추가 |  | Sample Processing (Upper) | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-STA-059 | Information | TI-INF-03-02 | 재사용 추가 |  | Sample Processing (Lower) | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-STA-057 | Information | TI-INF-03-02 | 재사용 추가 |  | Sample Aliquoting (Upper) | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-STA-058 | Information | TI-INF-03-02 | 재사용 추가 |  | Sample Aliquoting (Lower) | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-058 | Information | TI-INF-03-02 | 재사용 추가 |  | M9600 | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-INS-058 | Information | TI-INF-03-02 | 재사용 추가 |  | Sealer | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-050 | Information | TI-INF-03-02 | 추가 |  | L-IOS | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가 · 공통에 있음) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-051 | Information | TI-INF-03-02 | 추가 |  | SG Viewer | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-052 | Information | TI-INF-03-02 | 추가 |  | GI | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-053 | Information | TI-INF-03-02 | 추가 |  | HPV | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-054 | Information | TI-INF-03-02 | 추가 |  | RP | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-055 | Information | TI-INF-03-02 | 추가 |  | RTI | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-056 | Information | TI-INF-03-02 | 추가 |  | GI-V, GI-B1, GI-B2, GI-P | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-057 | Information | TI-INF-03-02 | 추가 |  | RP1, RP2, RP3, PB | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-058 | Information | TI-INF-03-02 | 추가 |  | Pick Up Fail | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-059 | Information | TI-INF-03-02 | 추가 |  | Open the door | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-047 | Information | TI-INF-03-02 | 변경 (표기 규칙) | 00h | 00 h | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 표기, C8) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-016 | Information | TI-INF-03-01 | 삭제 | Enter Report ID, Batch ID, Run By |  | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-EVT-044 | Information | TI-INF-03-01 | 삭제 | {N} of {M} Items |  | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | ref: LID-STN-012 | Information | TI-INF-03-01 | 삭제 | Details |  | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-INF-037 | Information | TI-INF-03-02 | 삭제 | Copyright © CURECA™ All Rights Reserved. |  | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
