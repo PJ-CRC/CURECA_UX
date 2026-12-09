@@ -18,7 +18,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 ---
 # TI-SVS-01-P Tube Setting Details
 
-- T/L 차이: T-IOS에만 [Add] · [Delete] · [Modify]와 Modify 화면이 있음. L-IOS(LI-SVS-01-P)는 보기만(Row 선택 · 닫기). L 화면은 코드 칸 이름이 `LIS Tube Code`
+- T/L 차이: T-IOS에만 [Add] · [Delete] · [Modify]와 Modify 화면이 있음. L-IOS(LI-SVS-01-P)는 보기만(Row 선택 · 닫기). 상세 코드 칸 이름은 T · L 모두 `LIS Tube Code`(2026-12-09 Q2 답)
 - 기획 프레임이 2개입니다: 보기(디스크립션 0 ~ 5)와 Modify(디스크립션 0 ~ 6). asis(`3543:618372` · `3543:618663`)와 같게 두 프레임을 차례로 둡니다.
 - 호출하는 화면: Confirm_036 (보기 4 [Delete]), Confirm_012 (Modify 1 이탈 · 5 [Cancel]), Confirm_010 (Modify 6 [Save])
 - 호출되는 곳: [TI-SVS-01] 3 [Add] · 4-1 [상세 보기]
