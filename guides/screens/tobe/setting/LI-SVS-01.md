@@ -18,7 +18,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 ---
 # LI-SVS-01 Tube Setting
 
-- T/L 차이: L-IOS에는 [Add]와 노출 개수 Dropdown이 없음(T-IOS TI-SVS-01의 3 · 2-1). 목록 열 순서가 `LIS Code | System Code`(T는 반대). 번호가 당겨짐(L 3 목록 = T 4)
+- T/L 차이: L-IOS에는 [Add]와 노출 개수 Dropdown이 없음(T-IOS TI-SVS-01의 3 · 2-1). 목록 열 순서 `LIS Code | System Code`는 T와 같음(2026-12-09 Q2 답). 번호가 당겨짐(L 3 목록 = T 4)
 - 호출하는 화면: [LI-SVS-01-P] Tube Setting Details (3-1 [상세 보기])
 - 호출되는 곳: LNB > Setting > Tube Setting
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
@@ -54,7 +54,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 **3  목록**
 - 출력 : Sample Tube 설정 등록 시, 입력한 값 출력
   - 단, 디자인 영역 넘을 경우, 말줄임(...) 표기
-- 정렬 : 등록일 내림차순
+- 정렬 : <span style="color:red">Modified Date/Time</span> 내림차순
 - <span style="color:red">컬럼 항목</span>
   - <span style="color:red">Tube Name, LIS Code, System Code, Socket Type, Height (mm), Cap Size (mm), Body Size (mm), Modified Date/Time, Details</span>
 - 공통 UX 참고 : COMM-5-g
@@ -104,7 +104,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | 2 | Items | 100 | 기존 원본 (`3543:619284`) |
 | 3 | 목록 10행 | 기존 원본 10행 그대로 / 10행 System Code SYS-010 | 기존 원본 (`3543:619284`, 10행 SYS-0010 오타 고침). 개수 = 기존 원본 10행 |
 | 4 | Pagination | 1 ~ 10 | 기존 원본 (`3543:619284`) |
-| Case 1-1 | Items · 안내 문구 | 0 / No sample tube settings found. · Click Add to create a new setting. | 기존 원본 케이스 (`3543:619475`, L에 없는 [Add]는 뺌) |
+| Case 1-1 | Items · 안내 문구 | 0 / No sample tube settings found. | 기존 원본 케이스 (`3543:619475`, L에 없는 [Add]는 뺌, 둘째 줄 「Click Add to create a new setting.」은 뺌 - Q3 답) |
 | Case 2-1 | Items · 안내 문구 | 0 / No results found. | 기존 원본 케이스 (`3543:619514`, L에 없는 [Add]는 뺌) |
 
 ## 화면 표기 글자
@@ -127,5 +127,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Modified Date/Time | 화면 3 | |
 | Details | 화면 3 | |
 | No sample tube settings found. | 케이스 Case 1-1 | |
-| Click Add to create a new setting. | 케이스 Case 1-1 | |
 | No results found. | 케이스 Case 2-1 | |

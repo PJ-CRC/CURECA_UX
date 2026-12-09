@@ -1,4 +1,4 @@
-| 이대로 진행 · 2단계로 (2026-12-08) || 반영 (2026-12-08) || 안 1 기존 삭제 확인 창 같이 씀 — Confirm_036 (2026-12-08) || Tube Setting (2026-12-08) || Tube Setting Details (2026-12-08) |---
+---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · Tube Setting (SVS)
@@ -29,7 +29,7 @@ started: 2026-12-08
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1번 사용자 확인 목록(Q1 ~ Q5, C1 ~ C9) 보냄, 답 기다림 (다시 읽을 곳: flow/4-revise-verify.md 절차 1번 · 2번 / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인")
+이어서 작업할 곳: 4단계 · 사용자 확인 목록 반영함(Q1 ~ Q5 풀림, C1 ~ C9 맞음, C17 ~ C20 더함) · 기계 검사 통과 (2026-12-09), 미해결 항목 없음. 요청자 확인 Q10(UX 확정할지) · Q11(UI 작업 줄) 답 기다림 — 확정이면 절차 3번 순서 4부터(케이스 3이라 Ver 없음), 아직이면 고객 UX 검토 질의를 절차 2번으로 (다시 읽을 곳: flow/4-revise-verify.md 절차 2 · 3 / 작업 기록 "변경 확인" · "요청자 확인" · "검토 질의")
 
 ## 요청
 
@@ -161,7 +161,8 @@ started: 2026-12-08
 | # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 더함 | POL-TST-009 규칙 2 보탬 · 새 규칙 (필수 항목 · 코드 중복 · 치수 범위), 예외 절 정리 | 「System Code는 필수임」만. 예외 절 「입력 값 조건은 화면에 정의가 없음」 | 결정 (요청자 확인 Q6 ~ Q8, 2026-12-09): 규칙 2 「System Code, Name, Socket Type(Group · No.)은 필수임. 그 밖의 항목은 선택 입력임」 · 새 규칙 「System Code는 다른 Tube와 같을 수 없음. LIS Code는 입력했을 때 다른 Tube와 같을 수 없음」 · 새 규칙 「Height · Cap Size · Body Size(mm)는 0보다 큰 숫자이며 소수점 셋째 자리까지 저장함(넷째 자리부터 버림). 위 한계는 두지 않음」 | DS-0050 |
-| 2 | 더함 | POL-TST-009 머리말 `alerts` | Confirm_010, Confirm_012 | Confirm_010, Confirm_012, Confirm_036 (요청자 답 Q3) | DS-0050 |
+| 2 | 더함 | POL-TST-009 머리말 `alerts` | Confirm_010, Confirm_012 | Confirm_010, Confirm_012, Confirm_036 (요청자 답 Q3), Alert_058 (4단계 질문 대기 Q5 답, 2026-12-09) | DS-0050 |
+| 3 | 바꿈 | POL-TST-009 규칙 3 (4단계 질문 대기 Q1 답, 2026-12-09) | 「목록은 등록일 최신순으로 보여 줌」 | 「목록은 Modified Date/Time 최신순으로 보여 줌(수정한 Tube가 맨 위로 올라감)」 | DS-0050 |
 
 **용어 목록**
 
@@ -223,25 +224,25 @@ started: 2026-12-08
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | 목록 정렬 기준 (정책 「등록일 최신순」인데 목록에는 등록일 열이 없고 Modified Date/Time만 있음. 수정하면 순서가 바뀌는지. 먼저 그림: 기존 「등록일 내림차순」) | TI-SVS-01 #4 · LI-SVS-01 #3 | | O | |
-| Q2 | 코드 칸 이름 · 목록 열 순서 (상세: T 「LIS Code」 · L 「LIS Tube Code」, ver 메모 v2.1.11 「LIS Code → LIS Tube Code」, 정책서 「LIS Code」. 목록 열: T `System Code \| LIS Code` · L `LIS Code \| System Code`. 먼저 그림: 기존 각각) | TI-SVS-01 · LI-SVS-01 목록 머리, TI-SVS-01-P · LI-SVS-01-P 상세 | | X | |
-| Q3 | L-IOS 빈 목록 안내 문구 「Click Add to create a new setting.」 (L-IOS에는 [Add]가 없음. 먼저 그림: 기존 문구 그대로) | LI-SVS-01/Case > Case 1 | | X | |
-| Q4 | Height · Cap Size · Body Size에 0 이하 값을 넣었을 때 동작 ([Save] 비활성화 · 오류 문구 등, 정해진 것 없음. 먼저 그림: 없음) | TI-SVS-01-P Modify #2 | DS-0050 | X | |
-| Q5 | System Code · LIS Code가 다른 Tube와 같을 때 알림 (같은 메뉴 · 정책에 정해진 Alert 없음. LIS Setting Alert_052 「This code is already in use.」를 같이 쓸지 · 새 Alert. 먼저 그림: 저장하지 않음만) | TI-SVS-01-P Modify #6 | DS-0050 | X | |
+| Q1 | 목록 정렬 기준 (정책 「등록일 최신순」인데 목록에는 등록일 열이 없고 Modified Date/Time만 있음. 수정하면 순서가 바뀌는지. 먼저 그림: 기존 「등록일 내림차순」) | TI-SVS-01 #4 · LI-SVS-01 #3 | | O | Modified Date/Time 최신순 (2026-12-09) → C17 · DS-0050 결정 |
+| Q2 | 코드 칸 이름 · 목록 열 순서 (상세: T 「LIS Code」 · L 「LIS Tube Code」, ver 메모 v2.1.11 「LIS Code → LIS Tube Code」, 정책서 「LIS Code」. 목록 열: T `System Code \| LIS Code` · L `LIS Code \| System Code`. 먼저 그림: 기존 각각) | TI-SVS-01 · LI-SVS-01 목록 머리, TI-SVS-01-P · LI-SVS-01-P 상세 | | X | 둘 다 LIS Tube Code (2026-12-09) → C18 |
+| Q3 | L-IOS 빈 목록 안내 문구 「Click Add to create a new setting.」 (L-IOS에는 [Add]가 없음. 먼저 그림: 기존 문구 그대로) | LI-SVS-01/Case > Case 1 | | X | 둘째 줄 뺌 (2026-12-09) → C19 |
+| Q4 | Height · Cap Size · Body Size에 0 이하 값을 넣었을 때 동작 ([Save] 비활성화 · 오류 문구 등, 정해진 것 없음. 먼저 그림: 없음) | TI-SVS-01-P Modify #2 | DS-0050 | X | 지금 그대로 - 필수 값이 아닌 참고 값이라 동작을 두지 않음 (2026-12-09) |
+| Q5 | System Code · LIS Code가 다른 Tube와 같을 때 알림 (같은 메뉴 · 정책에 정해진 Alert 없음. LIS Setting Alert_052 「This code is already in use.」를 같이 쓸지 · 새 Alert. 먼저 그림: 저장하지 않음만) | TI-SVS-01-P Modify #6 | DS-0050 | X | 새 Alert 만듦 - Alert_058 (2026-12-09) → C20 · DS-0050 결정 |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Sample Type 디폴트 Swab, L 상세 「Type *」 필수 표시 | Sample Type 선택 입력: 목록 맨 앞 None, Default None, 필수 표시 없음 | `Swab → None` (T 등록 화면 Default) · `Type * → Type` (L 상세) | TI-SVS-01-P Modify #4 · LI-SVS-01-P | POL-TST-009 규칙 4 | O | O | |
-| C2 | Sample Type 목록 Raw_stool · eNAT_stool · Fecal_swab (코드) | UI 표기 Raw stool · eNAT stool · Fecal swab | | TI-SVS-01-P Modify #4 | `glossary/sample-types.csv` | X | - | |
-| C3 | Items 옆에 노출 개수 Dropdown 없음 (`Items 100`의 100은 Items 개수) | Items 옆에 노출 개수 Dropdown 추가 (2-1), Default 10 items (10 · 30 · 50 · 100 items), T-IOS만. Items 개수는 그대로 | `(새) {n} items` | TI-SVS-01 #2-1 (TI-SVS-01-P 왼쪽 목록에도 같은 모양) | COMM-5-g Type 1 | X | O | |
-| C4 | Pagination 「공통 UX > COMM-5-i 정의 참고」 (COMM-5-i는 Info Box) | 「COMM-5-l」 참고 | | TI-SVS-01 #5 · LI-SVS-01 #4 | COMM-5-l | O | - | |
-| C5 | [Delete] → Confirm_009 (로컬 드라이브 경고) | [Delete] → Confirm_036 (Would you like to delete? / Deleted items cannot be restored.) | | TI-SVS-01-P 보기 #4 | TI-SVS-01-P-R01 (요청자 답 Q3) | X | O | |
-| C6 | 화면 이름 Sample tube Setting, 상세 Popup 이름 Sample tube details | 화면 이름 Tube Setting (경로 Setting > Tube Setting), 상세 Popup 이름 Tube Setting Details | `Sample tube details → Tube Setting Details` | 네 화면 패널 화면 이름, TI-SVS-01-P 보기 #3 · LI-SVS-01-P #2 팝업 제목 | TI-SVS-01-R01 (요청자 답 Q2 · Q1), IA | O | O | |
-| C7 | L 상세 Height · Cap Size · Body Size 필수 표시(*) | 필수 표시 없음 (선택 입력), 필수는 System Code · Name · Socket Type(Group · No.) | `Height (mm) * → Height (mm)` · `Cap Size (mm) * → Cap Size (mm)` · `Body Size (mm) * → Body Size (mm)` (L 상세) | LI-SVS-01-P | DS-0050 결정 (필수 안 1, 2026-12-09) | X | O | |
-| C8 | 치수 입력 「숫자만 입력 가능」, 출력 소수점 셋째 자리까지 | 0보다 큰 숫자만 입력 가능, 넷째 자리부터 버림 | | TI-SVS-01-P Modify #2 | DS-0050 결정 (치수 안 1, 2026-12-09) | X | O | |
-| C9 | [Save] 활성화 조건 「필수 항목 모두 입력 시」, 코드 중복 정의 없음 | 필수 항목(System Code, Name, Socket Type의 Group · No.)을 적고, System Code 또는 입력한 LIS Code가 다른 Tube와 같으면 저장하지 않음 | | TI-SVS-01-P Modify #6 | DS-0050 결정 (필수 안 1 · 중복 안 1, 2026-12-09) | X | O | |
+| C1 | Sample Type 디폴트 Swab, L 상세 「Type *」 필수 표시 | Sample Type 선택 입력: 목록 맨 앞 None, Default None, 필수 표시 없음 | `Swab → None` (T 등록 화면 Default) · `Type * → Type` (L 상세) | TI-SVS-01-P Modify #4 · LI-SVS-01-P | POL-TST-009 규칙 4 | O | O | 맞음 (2026-12-09) |
+| C2 | Sample Type 목록 Raw_stool · eNAT_stool · Fecal_swab (코드) | UI 표기 Raw stool · eNAT stool · Fecal swab | | TI-SVS-01-P Modify #4 | `glossary/sample-types.csv` | X | - | 맞음 (2026-12-09) |
+| C3 | Items 옆에 노출 개수 Dropdown 없음 (`Items 100`의 100은 Items 개수) | Items 옆에 노출 개수 Dropdown 추가 (2-1), Default 10 items (10 · 30 · 50 · 100 items), T-IOS만. Items 개수는 그대로 | `(새) {n} items` | TI-SVS-01 #2-1 (TI-SVS-01-P 왼쪽 목록에도 같은 모양) | COMM-5-g Type 1 | X | O | 맞음 (2026-12-09) |
+| C4 | Pagination 「공통 UX > COMM-5-i 정의 참고」 (COMM-5-i는 Info Box) | 「COMM-5-l」 참고 | | TI-SVS-01 #5 · LI-SVS-01 #4 | COMM-5-l | O | - | 맞음 (2026-12-09) |
+| C5 | [Delete] → Confirm_009 (로컬 드라이브 경고) | [Delete] → Confirm_036 (Would you like to delete? / Deleted items cannot be restored.) | | TI-SVS-01-P 보기 #4 | TI-SVS-01-P-R01 (요청자 답 Q3) | X | O | 맞음 (2026-12-09) |
+| C6 | 화면 이름 Sample tube Setting, 상세 Popup 이름 Sample tube details | 화면 이름 Tube Setting (경로 Setting > Tube Setting), 상세 Popup 이름 Tube Setting Details | `Sample tube details → Tube Setting Details` | 네 화면 패널 화면 이름, TI-SVS-01-P 보기 #3 · LI-SVS-01-P #2 팝업 제목 | TI-SVS-01-R01 (요청자 답 Q2 · Q1), IA | O | O | 맞음 (2026-12-09) |
+| C7 | L 상세 Height · Cap Size · Body Size 필수 표시(*) | 필수 표시 없음 (선택 입력), 필수는 System Code · Name · Socket Type(Group · No.) | `Height (mm) * → Height (mm)` · `Cap Size (mm) * → Cap Size (mm)` · `Body Size (mm) * → Body Size (mm)` (L 상세) | LI-SVS-01-P | DS-0050 결정 (필수 안 1, 2026-12-09) | X | O | 맞음 (2026-12-09) |
+| C8 | 치수 입력 「숫자만 입력 가능」, 출력 소수점 셋째 자리까지 | 0보다 큰 숫자만 입력 가능, 넷째 자리부터 버림 | | TI-SVS-01-P Modify #2 | DS-0050 결정 (치수 안 1, 2026-12-09) | X | O | 맞음 (2026-12-09) |
+| C9 | [Save] 활성화 조건 「필수 항목 모두 입력 시」, 코드 중복 정의 없음 | 필수 항목(System Code, Name, Socket Type의 Group · No.)을 적고, System Code 또는 입력한 LIS Code가 다른 Tube와 같으면 저장하지 않음 | | TI-SVS-01-P Modify #6 | DS-0050 결정 (필수 안 1 · 중복 안 1, 2026-12-09) | X | O | 맞음 (2026-12-09) |
 | C10 | 공통 글자 규칙(대소문자 · 마침표) 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Tube name → Tube Name` · `Cap size (mm) → Cap Size (mm)` | TI-SVS-01 #4 | Common UX 4장 공통 글자 규칙 | O | - | 맞음 (Common UX, 2026-12-09) |
 | C11 | 공통 글자 규칙(대소문자 · 마침표) 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Enter LIS Code → Enter LIS code` · `Enter System Code → Enter system code` · `Tube name → Tube Name` · `Cap size (mm) → Cap Size (mm)` · `Enter Name → Enter name` · `Enter Manufacturer → Enter manufacturer` · `Enter Model → Enter model` · `Enter Catalog No. → Enter catalog no.` · `Enter Height → Enter height` · `Enter Cap Size → Enter cap size` · `Enter Body Size → Enter body size` | TI-SVS-01-P 보기 · Modify | Common UX 4장 공통 글자 규칙 | X | - | 맞음 (Common UX, 2026-12-09) |
 | C12 | 공통 글자 규칙(대소문자 · 마침표) 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Tube name → Tube Name` · `Cap size (mm) → Cap Size (mm)` | LI-SVS-01 #3 | Common UX 4장 공통 글자 규칙 | O | - | 맞음 (Common UX, 2026-12-09) |
@@ -249,6 +250,10 @@ started: 2026-12-08
 | C14 | `Pagenation` · 목록 10행 `SYS-0010` | `Pagination` · `SYS-010` | `SYS-0010 → SYS-010` | TI-SVS-01 #4 · #5, LI-SVS-01 #3 · #4, TI-SVS-01-P · LI-SVS-01-P 목록 | 1단계 찾은 고칠 점 (오타) | O | - | 맞음 (오타, 2026-12-09) |
 | C15 | L 빈 목록 · 검색 결과 없음 케이스 그림에 [Add] 있음 | [Add] 뺌 (L-IOS에 [Add] 없음) | | LI-SVS-01/Case > Case 1 · Case 2 | 1단계 찾은 고칠 점 | X | - | 맞음 (기계 검사, 2026-12-09) |
 | C16 | 목록 컬럼 항목 · Pagination 유형이 디스크립션에 없음 | 기존 화면에 보이는 컬럼 항목 · Pagination 유형(Type 1 Number)을 디스크립션에 적음 | | TI-SVS-01 #4 · #5, LI-SVS-01 #3 · #4 | 기존 화면, `reference-rules/description.md` 3절 Common UX가 화면에 맡긴 것 | O | - | 맞음 (기존 화면, 2026-12-09) |
+| C17 | 목록 정렬 「등록일 내림차순」 | 정렬 「Modified Date/Time 내림차순」(수정한 Tube가 맨 위로) | | TI-SVS-01 #4 · LI-SVS-01 #3 | Q1의 답 · DS-0050 결정 | O | O | 맞음 (2026-12-09) |
+| C18 | T 상세 코드 칸 「LIS Code」, T 목록 열 순서 `System Code | LIS Code` | T 상세 코드 칸 「LIS Tube Code」(L과 같게), T 목록 열 순서 `LIS Code | System Code`(L과 같게) | `LIS Code → LIS Tube Code` (T 상세 보기 · Modify 칸 이름) | TI-SVS-01 #4 · TI-SVS-01/Case, TI-SVS-01-P 보기 #3 · Modify #1 · 왼쪽 목록 · TI-SVS-01-P/Case | Q2의 답 | X | O | 맞음 (2026-12-09) |
+| C19 | L 빈 목록 안내 둘째 줄 「Click Add to create a new setting.」 | 둘째 줄 뺌 (L-IOS에 [Add]가 없음) | `Click Add to create a new setting. → 없음` (L 케이스) | LI-SVS-01/Case > Case 1 | Q3의 답 | X | O | 맞음 (2026-12-09) |
+| C20 | 코드가 다른 Tube와 같을 때 저장하지 않음만 (알림 없음) | 저장하지 않고 Alert_058 노출 (This code is already in use. / Enter a different code.) | | TI-SVS-01-P Modify #6 | Q5의 답 · DS-0050 결정 | X | O | 맞음 (2026-12-09) |
 
 ## 검토 질의
 
@@ -267,14 +272,16 @@ started: 2026-12-08
 | Q7 | 2026-12-08 | 2단계 · 절차 6번 질문 1 | 정책서 > POL-TST-009 Tube Setting 코드 중복 (DS-0050) | TI-SVS-01-P Modify System Code · LIS Code | | 안 1 두 코드 모두 중복 불가 (2026-12-09) |
 | Q8 | 2026-12-08 | 2단계 · 절차 6번 질문 1 | 정책서 > POL-TST-009 Tube Setting 치수 입력 범위 (DS-0050) | TI-SVS-01-P Modify #2 | | 안 1 0보다 큰 숫자, 소수점 셋째 자리까지 (2026-12-09) |
 | Q9 | 2026-12-08 | 2단계 · 절차 6번 | 2단계를 마치고 3단계로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-09) |
+| Q10 | 2026-12-09 | 4단계 · 절차 3번 "언제" | 사용자 확인 목록과 질의가 모두 풀림. 최종으로 UX 확정을 할지 (고객 UX 검토를 기다릴지) | 요건 1 | | |
+| Q11 | 2026-12-09 | 4단계 · 절차 3번 순서 3 | 요건 1 UI 작업 줄 (Claude 안: 대상 — 요소 추가 · 배치 변경 C3 · C18, 화면 표기 글자 변경 C1 · C6 · C7 · C18 · C19 등). 기계 검사 한 번 더는 절차 1번 검사 뒤 고친 화면이 없어 묻지 않음, Ver은 케이스 3이라 묻지 않음 | 요건 1 | | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0050 | 결정 | Tube Setting 입력 값 조건(필수 항목 · 코드 중복 · 치수 범위), POL-TST-009 `alerts`에 Confirm_036 | |
+| DS-0050 | 결정 | Tube Setting 입력 값 조건(필수 항목 · 코드 중복 · 치수 범위), POL-TST-009 `alerts`에 Confirm_036 · Alert_058, 목록 정렬 Modified Date/Time 최신순(규칙 3, 2026-12-09 Q1 답) | |
 
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: `alert/alert-catalog.csv` Confirm_036 · Alert_017 사용 화면에 TI-SVS-01-P 더함 (2026-12-09, 3단계 4-3의 5). Confirm_009 사용 화면에서 TI-SVS-01-P 빼기는 5단계
+- 고친 카탈로그 줄: `alert/alert-catalog.csv` Confirm_036 · Alert_017 사용 화면에 TI-SVS-01-P 더함 (2026-12-09, 3단계 4-3의 5). Confirm_009 사용 화면에서 TI-SVS-01-P 빼기는 5단계. `alert/alert-catalog.csv` Alert_058 새 줄 (2026-12-09, 4단계 질문 대기 Q5 답 「새 Alert 만듦」, 사용 화면 TI-SVS-01-P)

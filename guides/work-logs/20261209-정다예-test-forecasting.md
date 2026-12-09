@@ -25,11 +25,11 @@ started: 2026-12-09
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-09 | 요청자 확인 (2026-12-09) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-09 | 요청자 확인 (2026-12-09) | 논의 대상 DS-0055 (종료) · DS-0056 (결정) |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-09 | 기계 검사 통과 (2026-12-09) | 화면 MD 1 · Figma 섹션 1 (TI-STA-05), 질문 대기 6 · 변경 확인 9 (라벨 · 목록은 Q1 ~ Q6 · C1 · C2) |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 MD 모두 씀, TI-STA-05부터 그릴 차례. Workbench 작업 페이지가 PCR Plate_tobe라 그리기 전 멈춤 — 작업 페이지를 SA_Test Forecasting_tobe(작업중)로 바꾼 뒤 그림 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · 4-4 · 4-5 · flow/3-design.md 4-4 · 4-5 · 4-6 / 작업 기록 "설계" 화면별 작업 · "질문 대기" · "변경 확인", 화면 MD screens/tobe/statistical-analysis/TI-STA-05.md)
+이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록 보여 줌, 답 기다림 (질문 대기 Q1 ~ Q6, 변경 확인 C1 · C2) (다시 읽을 곳: flow/4-revise-verify.md 절차 공통 · 1) / 작업 기록 "질문 대기" · "변경 확인")
 
 ## 요청
 
@@ -168,13 +168,50 @@ started: 2026-12-09
 
 | 화면 (T · L) | 케이스 | 요건 | 화면 MD | 섹션 | 기획 프레임 | 상태 | 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Test Forecasting (TI-STA-05) · L 없음 | 3 | 1 | `screens/tobe/statistical-analysis/TI-STA-05.md` (2026-12-09 씀) | | | 화면 MD 씀, Figma 그리기 전 (Workbench 작업 페이지 전환 기다림) | |
+| Test Forecasting (TI-STA-05) · L 없음 | 3 | 1 | `screens/tobe/statistical-analysis/TI-STA-05.md` (2026-12-09 씀) | [5594:2](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-2) | [5594:3](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-3) | 그림 (2026-12-09), 용어 점검 · 마침 점검 전 | [5596:492](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5596-492) |
+
+**컴포넌트 없이 그린 요소**
+
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (바탕 도형, 데이터 없는 틀) | 화면 콘텐츠 영역 바탕 | TI-STA-05 | 기존 화면에서 따옴 (asis 3543:478887) | Rectangle 1701×983, #E9EDF4, 모서리 0 | [5594:8](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-8) |
+| 조회 조건 영역 바탕 (바탕 도형, 데이터 없는 틀) | 예측 기간 · 검사 항목 선택 영역 바탕 | TI-STA-05 1 | 기존 화면에서 따옴 (asis 3543:478888) | Rectangle 1647×75, #FFFFFF, 모서리 0 | [5594:9](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-9) |
+| 정보 · 통계 영역 바탕 (바탕 도형, 데이터 없는 틀) | 요약 정보 · 차트 영역 바탕 | TI-STA-05 2 · 3 | 기존 화면에서 따옴 (asis 3543:478975) | Rectangle 1647×770, #FFFFFF, 모서리 0 | [5594:96](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-96) |
+| 화면 제목 Test Forecasting (글자, Common UX에 없음 (화면 제목)) | 화면 제목 | TI-STA-05 | 기존 화면에서 따옴 (asis 3543:478910) | TEXT 1개, 24 #000000 (Pretendard → Inter) | [5594:31](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-31) |
+| Forecast Range 라벨 · 안내 아이콘 (글자 · 아이콘, Common UX에 없음 (버튼 묶음 라벨)) | Forecast Range 이름, Tooltip 여는 아이콘 | TI-STA-05 1 · 1-1 | 기존 화면에서 따옴 (asis Frame 2095590748) | 125×20: TEXT 1개 + Interface/Info_Circle_Outlined 16 (같은 파일 Group/Icon 원본으로 바꿈) | [5594:79](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-79) |
+| 영역 타이틀 All Tests Count Prediction (글자, Common UX에 없음 (영역 제목)) | 과거 및 예측 정보 영역 타이틀 | TI-STA-05 2 | 기존 화면에서 따옴 (asis 3543:479074) | Group 196×22, TEXT 1개 | [5594:195](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-195) |
+| Predicted Change 카드 (카드, 맞는 Variant 없음, Card/List는 제목 안 Info 아이콘 · 항목명 없는 값 · ▲ 표시를 담지 못함) | 예측 변화율 값 노출 | TI-STA-05 2-3 · 2-4, Case 5 | 기존 화면에서 따옴 (asis 3543:479116) · Card/List로 바꿀 여지: 제목 · 값 | 195×128: FRAME 8 · TEXT 2 · INSTANCE 1(Info 아이콘) · VECTOR 1 · POLYGON 1 | [5594:237](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-237) |
+| 차트 Y축 눈금 (차트, Common UX에 없음 (차트)) | 검사 건수 눈금 · 가로 선 | TI-STA-05 3-1 | 기존 화면에서 따옴 (asis 3543:478976) | 1570×437: FRAME 6 · TEXT 6 · RECTANGLE 6 | [5594:97](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-97) |
+| 차트 단위 · X축 날짜 글 (글자, Common UX에 없음 (차트)) | (Unit : count), 날짜 19개 · (Today) | TI-STA-05 3-1 · 3-2 | 기존 화면에서 따옴 (asis 3543:478995 ~ 3543:479014) | TEXT 20개: 단위 10 #5F666E, 날짜 10 #1D232D | [5594:116](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-116) |
+| 차트 막대 · 꺾은선 (차트, Common UX에 없음 (차트)) | 실제 · 예측 검사 건수 막대와 선 | TI-STA-05 3-3 | 기존 화면에서 따옴 (asis 3543:479028 · 3543:479029 · 3543:479148 · 3543:479129) | 빈 틀 1485×420 / 1455×337: RECTANGLE 36 · VECTOR 1 · ELLIPSE 7 / 실선 Group 1166×260: VECTOR 1 · ELLIPSE 30 / 예측 점선 VECTOR 281×187 #2B82F6 2 | [5594:150](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-150) |
+| 차트 범례 (차트 범례, Common UX에 없음 (차트)) | Actual · Forecast 컬러칩 · 이름 | TI-STA-05 4 | 기존 화면에서 따옴 (asis 3543:479015) | 249×35, 모서리 5, #F2F4FA, 테두리 #E6E8F3 1: FRAME 2 · RECTANGLE 2 · GROUP 2 · VECTOR 2 · ELLIPSE 2 · TEXT 2 | [5594:136](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-136) |
+| 기획 표시 점선 박스 (기획 표시 도형, 데이터 없는 틀) | 번호가 가리키는 범위 표시 | TI-STA-05 1-1 · 2-4 · 3-1 · 3-2 · 3-3 | 기존 화면에서 따옴 (asis 3543:479138 · 479139 · 479140 · 479141 · 479143) | RECTANGLE 5개, 테두리 #3242FF 1 점선: 26×32 · 26×32 · 484×56 · 432×1498 · 37×1498 | [5594:259](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-259) |
+| 케이스 축소 화면 조각 (화면 조각, 기존 케이스 원본) | Case 1 · 2 · 3 화면 | TI-STA-05/Case 1-1 · 2-1 · 3-1 | 기존 화면에서 따옴 (asis 3543:479383 · 3543:479182 · 3543:479301 외) | 각 972×589 바탕 + 요소(asis와 같은 구성). 안의 인스턴스는 같은 파일 원본으로 바꾸고 같은 비율(약 0.57)로 줄임: GNB · Square · Dropdown · Info 아이콘 · Card/List · Tooltip/Table · 로딩 | [5596:502](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5596-502) |
+| Case 1 확대 표시 박스 (기획 표시 도형, 데이터 없는 틀) | 차트 Tooltip 확대본 범위 표시 | TI-STA-05/Case 1-1 | 기존 화면에서 따옴 (asis 3543:479670) | RECTANGLE 263×138 | [5596:502](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5596-502) |
+| Case 3 안내 문구 상자 (글자 상자, Common UX에 없음 (차트 안내)) | 예측 대상 · 기간 선택 안내 | TI-STA-05/Case 3-1 | 기존 화면에서 따옴 (asis 3543:479380) | 253×27 #F2F4FA: FRAME 1 · TEXT 1 | [5596:844](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5596-844) |
+| Case 2 로딩 덮개 (바탕 도형, 데이터 없는 틀) | 로딩 중 차트 자리 | TI-STA-05/Case 2-1 | 기존 화면에서 따옴 (asis 3543:479298) | RECTANGLE 908×285 (안의 ⛔️ Item_Loading은 Common UX Basic Circular Indicator로 바꿈) | [5596:759](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5596-759) |
+| Case 4 · 5 커서 (기획 표시 도형) | 호버 위치 표시 | TI-STA-05/Case 4-1 · 5-1 | 기존 화면에서 따옴 (asis 3543:479274 · 3543:479296) | 33×39: VECTOR 1 | [5596:933](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5596-933) |
 
 **찾은 것 (규칙에 없어 판단한 곳)**
+
+- 용어 점검 (4-7, 2026-12-09): 새로 고친 말 없음. terms.csv 「최초 진입」(Default를 뜻할 때)은 Case 3 제목의 상황 이름이라 그대로, 「공통 UX 참고」는 디스크립션 참고 줄 모양이라 그대로
+- 마침 점검 (2026-12-09): 번호 표시 1-1(기획 프레임)이 1 Week 글자를, Case 1의 1-1 · 1-2가 Tooltip 글자를 덮어(C18) 가리키는 요소 옆 빈칸으로 옮김. Card/List 제목에 덮어쓴 빨간색(C3 오타)은 C7(인스턴스 색 덮어쓰기 금지)로 되돌림
 
 - Tooltip 문구 마침표: UX가이드 4장 공통 글자 규칙은 Tooltip 문구에 마침표를 찍지만, POL-STA-005 정의 표의 Tooltip 값(`7d Forecast based on 30d past data` 등)에 마침표가 없어 정책 표기를 따름 (결정표 3-3, 우리 기준 자료 > Common UX)
 - 디스크립션 1 Forecast Range는 asis에서 Square 버튼 3개(Outlined), [Apply]는 Square Filled L, Product는 Form/Dropdown Box로 그려져 있어 `공통 UX 참고`에 COMM-5-c · COMM-5-h를 적음 (Figma에서 다시 확인)
 - Case 2 블록 설명은 C2(Spinner · [Apply] 비활성)대로 씀
+- asis 기획 · 케이스 프레임의 인스턴스가 모두 다른 파일 라이브러리 사본(remote)이라, 같은 파일 Common UX · SB-Components 원본으로 바꿈 (LNB · GNB · Square · Dropdown · Info 아이콘 · 번호 표시). 케이스의 축소 조각은 바꾼 인스턴스를 같은 비율로 줄임
+- Product는 asis에서 글자 「Product」 + Form/Dropdown Box였음 → Common UX Dropdown (Label Position=Left, Size=M, State=Complete) 하나로 그림, 너비는 asis 묶음 213
+- [Apply]는 Square Filled L, 너비는 asis 122 그대로 (기본 너비 76)
+- 2-1 · 2-2 요약 카드는 항목명 · 값을 줄마다 보여 주는 카드라 Common UX List Card(Card/List Item=3)로 그림. 색 띠 · 큰 숫자 배치는 맞는 Variant 없음 → Q5
+- 1 Week 선택 모양: asis는 Outlined에 어두운 칠을 덮어씀. 인스턴스 색은 바꾸지 않으므로 Square Filled M으로 그림 → Q6
+- Case 1 차트 Tooltip은 Common UX Tooltip/Table Items=1 (COMM-5-v Type 4, 데이터 위 값 표). Subtitle 레이어 숨김, Icon 끔 (asis는 History 아이콘, 컴포넌트 Icon은 점이라 다름)
+- Case 4 · 5 Tooltip은 Common UX Tooltip Type=Info, Title 끔 (asis tooltipbox 프레임)
+- Case 2 로딩 아이콘(⛔️ Item_Loading)은 Common UX Basic Type=Circular Indicator(Text 끔)로 바꾸고 조각 비율로 줄임
+- 케이스 설명: Case 1은 asis 케이스 패널의 번호마다 `번호. 내용`으로 옮김. Case 3 · 5는 asis에 설명 글이 없어 Case/Description을 두지 않음 (화면 MD 케이스 블록도 비움)
+- Case 1의 번호 표시(1 · 1-1 · 1-2)는 asis 케이스 패널이 있어 둠. 다른 케이스는 asis 조각에 번호 표시 없음
+- 작업방 값: 기획 진행 표시는 asis 「✅ SB-Update : 2026.06.05 (컨펌 완료)」 → 날짜 그대로, `검토 완료`. 메뉴 보드 타이틀 「Statistical Analysis」, 차수 보드 「2.1 2차」는 asis 보드에서 옮김. 시스템 구분 `T-IOS - 2.1`
+- 업데이트 메모: asis 화면에 메모 없음 → 두지 않음
 
 ## 질문 대기
 
@@ -183,6 +220,9 @@ started: 2026-12-09
 | Q1 | Predicted Change가 줄어들 때(과거 평균보다 예측 최댓값이 작을 때) 표기 (POL-STA-005 규칙 4는 계산만, 부호 · 색 정의 없음) | TI-STA-05 #2-3 | | T 단독 | |
 | Q2 | 조회했는데 예측에 쓸 과거 데이터가 없을 때 요약 값 · 차트 표시 (Case 2 로딩 · Case 3 조회 전만 있음, 정책 · Common UX에 차트 빈 데이터 없음) | TI-STA-05 #2-1 ~ #3-3 | | T 단독 | |
 | Q3 | Forecast Range를 고르지 않았을 때 [Apply] 상태 (POL-STA-005 규칙 1 「하나를 골라야 함」, 비활성 여부 정의 없음, COMM-5-c에 조회 버튼 활성 조건 없음) | TI-STA-05 #1 · #1-2 | | T 단독 | |
+| Q4 | Case 3 최초 진입(Forecast Range 미선택) 조각에 1 Week가 선택 모양으로 그려져 있음 (기존 원본 그대로 그림, 디스크립션 Default 미선택과 다름) | TI-STA-05/Case 3 · #1 | | T 단독 | |
+| Q5 | 요약 카드(2-1 · 2-2)에 Card/List를 써도 되는지 (항목명 · 값 카드라 List Card로 그림, 색 띠 · 큰 숫자 배치에 맞는 Variant 없음) | TI-STA-05 #2-1 · #2-2, Case 1 · 2 · 3 | | T 단독 | |
+| Q6 | Forecast Range 선택 상태를 Square Filled로 그려도 되는지 (Square에 선택 Variant 없음, 기존은 Outlined에 색을 덮어씀) | TI-STA-05 #1, Case 1 · 2 · 3 | | T 단독 | |
 
 ## 변경 확인
 
@@ -192,9 +232,9 @@ started: 2026-12-09
 | C2 | 데이터 로딩 중 요약 값 '-', 차트 비움 (Case 2) | 로딩 중 화면 가운데 Spinner, 요약 값 '-', [Apply] 비활성 | | TI-STA-05/Case 2 | COMM-5-k Type 1 Spinner | T 단독 | O | |
 | C3 | 요약 라벨 Forcasted Test | Forecasted Test | Forcasted Test → Forecasted Test | TI-STA-05 #2-2 | 반영 대기 TI-STA-05-R01 (오타) | T 단독 | - | 맞음 (오타, 2026-12-09) |
 | C4 | #1 계산 방식 「오늘 포한」 | 「오늘 포함」 | | TI-STA-05 #1 | 반영 대기 TI-STA-05-R02 (오타) | T 단독 | - | 맞음 (오타, 2026-12-09) |
-| C5 | #1 2 Weeks 「15일 미래 데이터 예측」만 | 「2 Weeks의 예측 기간은 14일이 아닌 15일」 줄을 더함 | | TI-STA-05 #1 | 반영 대기 TI-STA-05-R03, POL-STA-005 규칙 7 | T 단독 | - | |
-| C6 | #1 예측 계산 방식(모델) 설명 없음 | 「예측 계산 방식(모델)은 개발에서 관리하므로 디스크립션에 계산식을 적지 않음」 줄을 더함 | | TI-STA-05 #1 | 반영 대기 TI-STA-05-R07, POL-STA-005 규칙 9 | T 단독 | - | |
-| C7 | Predicted Change 예시 5% | 46% (과거 Average 6,504 · 예측 Max 9,500), #2-3에 산출 예시 줄을 더함 | | TI-STA-05 #2-3 | 반영 대기 TI-STA-05-R06 | T 단독 | O | |
+| C5 | #1 2 Weeks 「15일 미래 데이터 예측」만 | 「2 Weeks의 예측 기간은 14일이 아닌 15일」 줄을 더함 | | TI-STA-05 #1 | 반영 대기 TI-STA-05-R03, POL-STA-005 규칙 7 | T 단독 | - | 맞음 (기계 검사, 2026-12-09) |
+| C6 | #1 예측 계산 방식(모델) 설명 없음 | 「예측 계산 방식(모델)은 개발에서 관리하므로 디스크립션에 계산식을 적지 않음」 줄을 더함 | | TI-STA-05 #1 | 반영 대기 TI-STA-05-R07, POL-STA-005 규칙 9 | T 단독 | - | 맞음 (기계 검사, 2026-12-09) |
+| C7 | Predicted Change 예시 5% | 46% (과거 Average 6,504 · 예측 Max 9,500), #2-3에 산출 예시 줄을 더함 | | TI-STA-05 #2-3 | 반영 대기 TI-STA-05-R06 | T 단독 | O | 맞음 (기계 검사, 2026-12-09) |
 | C8 | #2-3 제목 「예측 데이터 요약 정보」(#2-2와 같음) | 「예측 변화율 정보 (Predicted Change)」 | | TI-STA-05 #2-3 | 1단계 뒤 단계용 확인 항목 4, 언어셋 LID-STA-044 Predicted Change(예측 변화율) | T 단독 | - | 맞음 (오타, 2026-12-09) |
 | C9 | Case 4 설명 「예측 범례 선택에 따른」 | 「예측 기간 선택에 따른」 | | TI-STA-05/Case 4 | 1단계 뒤 단계용 확인 항목 5, #1-1 제목 | T 단독 | - | 맞음 (오타, 2026-12-09) |
 
