@@ -7,10 +7,10 @@ menus: [Setting]
 cids: [TI-SVS-01, TI-SVS-01-P, LI-SVS-01, LI-SVS-01-P]
 status: 확정
 version:
-date: 2026-11-06
-sources: [TI-SVS-01·TI-SVS-01-P 디스크립션 (Ver 2.1.01), MT-20260917-01, MT-20260922-01, MT-20261006-01, 2026-11-06 사용자 확인]
+date: 2026-12-09
+sources: [TI-SVS-01·TI-SVS-01-P 디스크립션 (Ver 2.1.01), MT-20260917-01, MT-20260922-01, MT-20261006-01, 2026-11-06 사용자 확인, DS-0050]
 provisional: []
-alerts: [Confirm_010, Confirm_012]
+alerts: [Confirm_010, Confirm_012, Confirm_036, Alert_058]
 data: [policy/permission-matrix.csv, policy/client-mode-matrix.csv]
 replaced_by:
 ---
@@ -23,11 +23,13 @@ replaced_by:
 ## 규칙
 
 1. Tube Setting은 User Type이 Service일 때만 씀. L-IOS는 모든 L-IOS Client Mode에서 조회만 함 (POL-ACC-001).
-2. T-IOS에서 Tube를 추가·수정·삭제함. System Code는 필수임.
-3. 목록은 등록일 최신순으로 보여 줌.
+2. T-IOS에서 Tube를 추가·수정·삭제함. System Code, Name, Socket Type(Group · No.)은 필수임. 그 밖의 항목은 선택 입력임 (DS-0050).
+3. 목록은 Modified Date/Time 최신순으로 보여 줌(수정한 Tube가 맨 위로 올라감) (DS-0050).
 4. Tube 하나를 등록할 때 Sample Type은 선택 입력임. 같은 Sample Type을 여러 Tube에 넣는 것을 막지 않음 (2026-11-06 사용자 확인).
 5. LIS에서 Tube Type 정보가 오면 그 Tube Type으로 Tube 정보를 찾음. 이때 Sample Type은 쓰지 않음.
 6. LIS에서 Tube Type 정보가 오지 않으면(보통 그러함) Sample Type으로 Tube Type을 찾아, Sample이 어떤 Tube에 담겨 왔는지 앎. 그래서 이 경우에는 Sample Type이 입력되어 있어야 함 (질문 1).
+7. System Code는 다른 Tube와 같을 수 없음. LIS Code는 입력했을 때 다른 Tube와 같을 수 없음. 같으면 저장하지 않고 Alert_058(「This code is already in use.」 / 「Enter a different code.」)을 띄움 (DS-0050).
+8. Height · Cap Size · Body Size(mm)는 0보다 큰 숫자이며 소수점 셋째 자리까지 저장함(넷째 자리부터 버림). 위 한계는 두지 않음 (DS-0050).
 
 ## 이유
 
