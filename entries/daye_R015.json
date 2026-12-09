@@ -2,8 +2,8 @@
   "id": "daye_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-09T09:59:59+09:00",
+  "status": "완료",
+  "at": "2026-12-09T10:05:21+09:00",
   "createdAt": "2026-12-08T10:43:38+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,11 +18,121 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서",
-  "note": "케이스 3 · 5단계 · 20261202-서보경-pcr-plate: Q12 반영 · 4단계 닫음, 5단계 최종 확인 · 정보 업데이트 중\n\n작업 기준: basis 2026-12-09 09:51 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
-  "shot": "",
-  "shots": [],
+  "note": "케이스 3 · 4 ~ 5단계 · 20261202-서보경-pcr-plate — Q12 답을 반영해 4단계를 닫고, 5단계 정보 업데이트까지 마쳐 작업 기록을 닫았습니다 (끝난 방식: 반영).\n\n**[받은 답]**\n- Q12 화면 글자 표에 더함 → L PCR Plate (LI-SPT-03) 화면 MD 「화면 표기 글자」 표에 Export Popup 글자 5줄 더함 (Select Export Destination · USB Drive · Saves to the connected USB drive · Configured Drive · Saves to the path set in System Settings, Language ID 채움)\n- Q4 추천대로 → 이미 반영된 「13으로 맞춤」 그대로 (C32, 더 고칠 것 없음)\n\n**[5단계에서 고친 문서]**\n- 반영 대기: 이 작업 항목 25줄을 반영 완료 (2026-12-09)로 닫힌 목록에 옮김\n- 정책서: POL-SMP-002 · POL-SMP-005 걸린 화면에 PCR Plate Details (TI-SPT-03-01 · LI-SPT-03-01) 더함, 규칙 문장은 그대로 (DS-0051 종료)\n- 언어셋: CID 추가 31줄 · 재사용 줄 3개 (Allplex™ Respiratory Panel 1 ~ 3) · CID 뺌 6줄 · 삭제 3줄 (Details · Selected Plate Info · Select All, 이 화면만 쓰던 것) · 열 이름 Product를 LID-SPT-022 (Sample)에서 LID-RUN-023 (Product)으로\n- 화면 MD: PCR Plate T · L Product 줄 Language ID LID-RUN-023, Details T · L 머리말에서 DS ID 뗌\n- 화면 변경 이력: PCR Plate (T · L) · Details (T · L) 2줄\n- 해당 없음: IA (새 CID 없음, Details 이름 · 경로는 IA에 이미 있음) · User Type · L-IOS Client Mode (표와 화면 같음) · Alert / Confirm 페이지 (고친 카탈로그 줄 없음) · 영향 화면 없음 · 모아 둔 질문 없음\n\n**[참고]**\n- Figma는 이번 차례에 고치지 않았고, 이 요청에서 그린 프레임 12개 (화면 4 · 케이스 4 · 업데이트 메모 4)를 캡처해 남겼습니다\n- Workbench 작업 페이지 이름 (PCR Plate_tobe(1단계 완료 > 대기))과 Figma 페이지 이름 (PCR Plate_tobe(작업중))이 다릅니다. 같은 페이지 (4917:41724)라 그대로 진행했습니다\n\n규칙 점검: 4단계 절차 6 · 마침 점검, 5단계 절차 1 ~ 3 · 마침 점검 지킴. 화면 그리기 없음\n작업 기준: basis 2026-12-09 09:51 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "shot": "shots/daye_R015.jpg",
+  "shots": [
+    {
+      "file": "shots/daye_R015.jpg",
+      "nodeId": "5478:15030",
+      "frame": "TI-SPT-03"
+    },
+    {
+      "file": "shots/daye_R015-2.jpg",
+      "nodeId": "5480:821",
+      "frame": "업데이트 메모"
+    },
+    {
+      "file": "shots/daye_R015-3.jpg",
+      "nodeId": "5480:917",
+      "frame": "TI-SPT-03/Case"
+    },
+    {
+      "file": "shots/daye_R015-4.jpg",
+      "nodeId": "5482:868",
+      "frame": "LI-SPT-03"
+    },
+    {
+      "file": "shots/daye_R015-5.jpg",
+      "nodeId": "5482:1069",
+      "frame": "업데이트 메모"
+    },
+    {
+      "file": "shots/daye_R015-6.jpg",
+      "nodeId": "5482:1089",
+      "frame": "LI-SPT-03/Case"
+    },
+    {
+      "file": "shots/daye_R015-7.jpg",
+      "nodeId": "5485:1563",
+      "frame": "TI-SPT-03-01"
+    },
+    {
+      "file": "shots/daye_R015-8.jpg",
+      "nodeId": "5584:8171",
+      "frame": "업데이트 메모"
+    },
+    {
+      "file": "shots/daye_R015-9.jpg",
+      "nodeId": "5488:2675",
+      "frame": "TI-SPT-03-01/Case"
+    },
+    {
+      "file": "shots/daye_R015-10.jpg",
+      "nodeId": "5491:8718",
+      "frame": "LI-SPT-03-01"
+    },
+    {
+      "file": "shots/daye_R015-11.jpg",
+      "nodeId": "5584:8180",
+      "frame": "업데이트 메모"
+    },
+    {
+      "file": "shots/daye_R015-12.jpg",
+      "nodeId": "5491:9163",
+      "frame": "LI-SPT-03-01/Case"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "5478:15030",
+      "name": "TI-SPT-03"
+    },
+    {
+      "nodeId": "5480:821",
+      "name": "업데이트 메모"
+    },
+    {
+      "nodeId": "5480:917",
+      "name": "TI-SPT-03/Case"
+    },
+    {
+      "nodeId": "5482:868",
+      "name": "LI-SPT-03"
+    },
+    {
+      "nodeId": "5482:1069",
+      "name": "업데이트 메모"
+    },
+    {
+      "nodeId": "5482:1089",
+      "name": "LI-SPT-03/Case"
+    },
+    {
+      "nodeId": "5485:1563",
+      "name": "TI-SPT-03-01"
+    },
+    {
+      "nodeId": "5584:8171",
+      "name": "업데이트 메모"
+    },
+    {
+      "nodeId": "5488:2675",
+      "name": "TI-SPT-03-01/Case"
+    },
+    {
+      "nodeId": "5491:8718",
+      "name": "LI-SPT-03-01"
+    },
+    {
+      "nodeId": "5584:8180",
+      "name": "업데이트 메모"
+    },
+    {
+      "nodeId": "5491:9163",
+      "name": "LI-SPT-03-01/Case"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
