@@ -14,7 +14,7 @@ policies: [POL-STA-001, POL-STA-002, POL-STA-003 · DS-0059, POL-STA-006, POL-EV
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5697-428
 ---
 # TI-STA-08-02 Event Trend - Table
 
