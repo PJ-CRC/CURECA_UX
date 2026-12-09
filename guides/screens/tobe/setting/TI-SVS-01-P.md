@@ -1,119 +1,226 @@
 ---
-cid:
-pair_cid:
-tl_relation:   # 동일 | 권한 차이 | 기능 추가 | 단독
-title:
-path:
-type:          # Page | Popup | Tab
-version:       # X.Y.ZZ. 케이스 1 · 2는 4단계 UX 확정 때 요청자가 정한 값(그 전까지 케이스 1은 기존 Ver, 케이스 2는 비움), 케이스 3은 기존 화면의 Ver 그대로 (reference-rules/description.md 7절 "화면 정보에 적는 값")
-date:          # YYYY.MM.DD. 케이스 3은 기존 화면의 Date 그대로, 케이스 1 · 2는 작성일
-author:        # 케이스 3은 기존 화면 담당자 그대로, 케이스 1 · 2는 요청자
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
-source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+cid: TI-SVS-01-P
+pair_cid: LI-SVS-01-P
+tl_relation: 기능 추가   # 동일 | 권한 차이 | 기능 추가 | 단독
+title: Tube Setting Details
+path: Setting > Tube Setting > Tube Setting Details
+type: Popup         # Page | Popup | Tab
+version: 2.1.01
+date: 2026.08.07
+author: BREX
+client_mode: []
+user_type: [Service]
+policies: [POL-TST-009 · DS-0050, POL-ACC-001]
+basis:
+basis_versions:
+source: tobe
+figma:
 ---
-# CID 화면 이름
+# TI-SVS-01-P Tube Setting Details
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
-- 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
+- T/L 차이: T-IOS에만 [Add] · [Delete] · [Modify]와 Modify 화면이 있음. L-IOS(LI-SVS-01-P)는 보기만(Row 선택 · 닫기). L 화면은 코드 칸 이름이 `LIS Tube Code`
+- 기획 프레임이 2개입니다: 보기(디스크립션 0 ~ 5)와 Modify(디스크립션 0 ~ 6). asis(`3543:618372` · `3543:618663`)와 같게 두 프레임을 차례로 둡니다.
+- 호출하는 화면: Confirm_036 (보기 4 [Delete]), Confirm_012 (Modify 1 이탈 · 5 [Cancel]), Confirm_010 (Modify 6 [Save])
+- 호출되는 곳: [TI-SVS-01] 3 [Add] · 4-1 [상세 보기]
+- 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음 (TI-SVS-01-P-R01, 이번 작업에서 반영 중)
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
+보기 프레임
 
-**0  ○○ 화면**
-- 정의
-  - 내용
-- 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+**0  Tube Setting Details 화면**
+- 화면 노출 경로
+  - 목록에서 row 선택 시, View Popup 노출
+- User Type : Service
+- 정책 참고 : POL-TST-009, POL-ACC-001
 
-**1  ○○ 영역**
-- 정의
-  - 내용
-- 공통 UX 참고 : 
+**1  [Add] 버튼**
+- 선택 시 목록 최상단 빈 row 생성 & 활성화
+  - Modify Popup 화면 참고
 
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
-- 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
+**2  Sample Tube 설정 Row**
+- 선택된 항목 활성화
 
-**2  ○○ 리스트**
-- 정의 : 
-- 정렬
-  - Default : 
-- 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
-- 동작
-  - 내용
-- 공통 UX 참고 : 
+**2-1  미선택 항목**
+- 선택 시 아래 항목 반영
+  - 선택한 row 활성화
+  - 선택한 row에 따른 (3) 정보 변경 노출
+  - 이전 선택한 row 활성화 X
 
-**3  [버튼 이름] 버튼**
-- 정의
-  - 내용
-- 활성화 조건
-  - 내용
-- 동작
-  - 내용
-- 정책 참고 : 
+**3  <span style="color:red">Tube Setting Details</span>**
+- 노출 : 목록 항목 선택 시 해당 정보 노출
+- 출력 : Modify Popup에서 저장 완료된 입력 값 출력
+
+**3-1  [닫기] 버튼**
+- 선택 시 <span style="color:red">Tube Setting Details</span> Popup 닫힘
+
+**4  [Delete] 버튼**
+- Default : 활성화
+- 선택 시 Confirm 노출 : <span style="color:red">Confirm_036</span>
+- 삭제 완료 Case
+  - 항목 없음 : TI-SVS-01 빈 목록 노출
+  - 항목 N개 존재 : 삭제한 row 바로 아래 항목 활성화 & Details 노출
+- 케이스 참고 : TI-SVS-01/Case > Case 1
+
+**5  [Modify] 버튼**
+- 선택 시 Modify 화면으로 전환
+
+Modify 프레임
+
+**0  Tube Setting Details 화면**
+- 화면 노출 경로
+  - [Add] 버튼 선택 or View Popup에서 [Modify] 버튼 선택 시, 노출
+- User Type : Service
+- 정책 참고 : POL-TST-009, POL-ACC-001
+
+**1  <span style="color:red">Tube Setting Details</span>**
+- 신규 생성 or 편집 화면 이탈 정의
+  - Details 입력 값 & [Save] 버튼 외, 모두 해당
+  - 선택 시 Confirm 노출 : Confirm_012
+    - 기존 데이터 유지 & 화면 이탈
+
+**2  Height / Cap Size / Body Size**
+- 필드 정의 : <span style="color:red">0보다 큰</span> 숫자만 입력 가능
+- 출력 : View 화면에서 소수점 셋째 자리까지 노출<span style="color:red">, 넷째 자리부터 버림</span>
+  - ex 1) 15.12345 입력 시, ‘15.123’으로 출력
+- 정책 참고 : POL-TST-009
+
+**2-1  Bottom Type**
+- 노출 : Tube Specification DB의 Bottom Type 값 모두 노출
+- 출력
+  - None
+  - Flat
+  - Round (U-bottom)
+  - Conical (V-bottom)
+  - Skirted Conical
+  - Custom
+
+**3  Socket Type**
+- Group 항목
+  - 노출 : Socket Type DB의 Group 값 모두 노출
+  - 출력 : Socket G10~G50 출력 (10단위)
+  - Default : Socket G10
+- No. 항목
+  - 노출 : Socket Type DB의 No. 값 모두 노출
+  - 출력 : None, 1~9 출력
+  - Default : None
+
+**3-1  Socket Type 설정 완료 배지**
+- 출력 : ‘Group’의 십의 자리 & ‘No.’의 일의 자리 합산 값 출력
+  - ex 1) ‘Group’=Socket G10 & ‘No.’=None인 경우, G10 출력
+  - ex 2) ‘Group’=Socket G30 & ‘No.’=3인 경우, G33 출력
+
+**4  Sample Type**
+- 노출 : Sample Type DB의 Type 값 모두 노출
+  - Sample Type : <span style="color:red">None</span> / Swab / Aspirate / BAL / Saliva / Sputum / <span style="color:red">Raw stool</span> / Cary-blair / <span style="color:red">eNAT stool</span> / <span style="color:red">Fecal swab</span> / Thinprep / Surepath / Cellpreserv / Urine / Semen
+- Default : <span style="color:red">None</span>
+- <span style="color:red">선택 입력 (필수 아님)</span>
+- 정책 참고 : POL-TST-009
+
+**5  [Cancel] 버튼**
+- 선택 시 Confirm 노출 : Confirm_012
+  - (1) 이탈 정의에 따름
+
+**6  [Save] 버튼**
+- Default : 비활성화
+- 활성화 조건 : 필수 항목 <span style="color:red">(System Code, Name, Socket Type의 Group · No.)</span> 모두 입력 시, 활성화
+- 선택 시 Confirm 노출 : Confirm_010
+  - <span style="color:red">System Code 또는 입력한 LIS Code가 다른 Tube와 같으면 저장하지 않음</span>
+  - 저장 완료 Case) View 화면으로 전환
+  - 신규 생성 Case) 아래 정의에 따름
+    - 신규 Row 목록 최상단 노출 & 활성화
+    - 우측 상세 정보 내, 신규 row 정보 출력
+- 케이스 참고 : TI-SVS-01-P/Case > Case 1
+- 정책 참고 : POL-TST-009
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 결정표 3-4 · 4-6 "케이스 화면 그리기", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다. 케이스 2가 참고한 기준 화면에만 있는 케이스는 그리고 근거를 `기준 화면`으로 적습니다(flow/3-design-case2.md 결정표 3-3).
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
+### Case 1. Sample tube 추가 시, 화면 Case
 
-### Case 1. 제목
+- 디스크립션 번호 : Modify 6
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본 (`TI-SVS-01-P / 세부정의` `3543:619002`)
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-- 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
+#### 1-1. [Add]로 새 Tube 저장
 
-#### 1-1. 조건
-
-- 설명
+- 신규 Row 목록 최상단 노출 & 활성화, 우측 상세 정보에 신규 row 정보 출력
 
 ## Alert · Confirm · Toast
 
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 4-3의 5, 케이스 3의 Toast는 flow/3-design-case3.md 결정표 3-4). Toast는 버튼 동작을 `-`로 둡니다. -->
-
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
+| 보기 4 | Confirm | Confirm_036 | [Delete] 버튼 선택 시 | Delete 선택 시 → 선택한 항목 삭제 / Cancel 선택 시 → 해당 Confirm 닫힘, 선택 유지 |
+| Modify 1 · 5 | Confirm | Confirm_012 | 신규 생성 · 편집 화면 이탈, [Cancel] 버튼 선택 시 | Continue 선택 시 → 데이터 유지 & Alert_019 / Close 선택 시 → 해당 Alert 닫힘 |
+| Modify 6 | Confirm | Confirm_010 | [Save] 버튼 선택 시 | OK 선택 시 → 데이터 저장 & Alert_017 노출 / Close 선택 시 → 해당 Alert 닫힘 |
 
 ## 화면 예시 글자
 
-<!-- 그릴 때 화면에 넣는 값과 그 출처. 디스크립션 번호는 그 요소의 번호(없으면 `-`). 적는 법은 flow/3-design.md 4-3의 6. -->
-
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| 0 | 화면 제목 · 검색 영역 · Items | Tube Setting / LIS Code (Enter LIS code) · System Code (Enter system code) / Items 100 | 기존 원본 (`Tube Setting_asis` TI-SVS-01-P 보기 `3543:618372` · Modify `3543:618663`) |
+| 보기 2 | 목록 10행 (왼쪽, 줄어든 목록) | 기존 원본 10행 그대로 / 10행 System Code SYS-010, 3행 선택 | 기존 원본 (`3543:618372`, 10행 SYS-0010 오타 고침). 개수 = 기존 원본 10행 |
+| 보기 3 | Code Info | System Code SYS-001 · LIS Code LIS-001 | 기존 원본 (`3543:618372`) |
+| 보기 3 | Tube Info | Name Tube 3 · Manufacturer - · Model - · Catalog No. - · Height (mm) 100.000 · Cap Size (mm) 13.000 · Body Size (mm) 13.000 · Bottom Type Flat | 기존 원본 (`3543:618372`) |
+| 보기 3 | Socket Type | 배지 G14 · Group Socket G10 · No. 4 | 기존 원본 (`3543:618372`) |
+| 보기 3 | Sample Type | Swab | 기존 원본 (`3543:618372`, glossary/sample-types.csv UI 표기) |
+| 보기 3 | Note | Typing test · 0 / 200 Characters | 기존 원본 (`3543:618372`) |
+| Modify 2 | 목록 10행 (왼쪽) | 기존 원본 10행 그대로 / 10행 System Code SYS-010 | 기존 원본 (`3543:618663`, 10행 SYS-0010 오타 고침) |
+| Modify 1 ~ 4 | 입력란 Placeholder | Enter system code · Enter LIS code · Enter name · Enter manufacturer · Enter model · Enter catalog no. · Enter height · Enter cap size · Enter body size · Enter notes | 기존 원본 (`3543:618663`), Placeholder 공통 글자 규칙 |
+| Modify 2-1 · 3 · 3-1 | Bottom Type · Group · No. · 배지 | None · Socket G10 · None · G10 | 기존 원본 (`3543:618663`), Default (디스크립션 3) |
+| Modify 4 | Sample Type | None | 디스크립션 4 Default (POL-TST-009 규칙 4, 변경 확인 C1) |
+| Case 1-1 | 새 행 · 상세 | 기존 원본 케이스 그대로 (Test Tube · SYS-001 · LIS-001 · Socket 11 …) | 기존 원본 케이스 (`3543:619002`) |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 4-3의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     글자는 UX가이드 `Common UX 가이드.md` 4장 앞머리 "공통 글자 규칙"(대소문자 · 마침표)을 적용한 표기로 적습니다. 글자는 문구만 적습니다(언어셋 대상은 글자 그 자체). 한 자리에 따로 쓰는 글자가 함께 있으면(영역 이름과 보조 문구 등, 예: `T-IOS Network (Push Mode Only)`) 한 줄로 적지 않고 글자마다 나눠 한 줄씩 적습니다(`T-IOS Network` · `Push Mode Only`). 언어셋 줄과 맞추기 위해서입니다. 라벨 끝의 `:`와, 라벨 뒤에 붙은 값과 그 앞의 `.`를 빼고(`Event Code:` → `Event Code`, `Updated by. {id}` → `Updated by`), Module · Unit · 장비 이름 뒤 번호 `(n)` · `-n`도 뺍니다(`CFX96 (1)` · `CFX96-1` → `CFX96`). 문장 끝 마침표(`No results found.`)는 글자의 일부라 둡니다. 글 안에 값이 들어가는 글(`{n} items`)은 위처럼 `{n}`으로 둡니다.
-     컴포넌트 글 · 값 · 구분자가 한 줄로 이어진 글(예: `10 items of Items 1,112 | Open 20`)은 어느 문구를 적을지 정하지 않았습니다. 이런 글은 정하지 않고 예외 질문(작업 기록 "요청자 확인"에 답을 비운 줄, `flow/README.md` "단계를 지나는 규칙" 9)으로 묻습니다.
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Tube Setting | 화면 제목 | |
+| LIS Code | 화면 검색 영역 · 화면 목록 · 화면 3 · 화면 Modify 1 | |
+| Enter LIS code | 화면 검색 영역 · 화면 Modify 1 | |
+| System Code | 화면 검색 영역 · 화면 목록 · 화면 3 · 화면 Modify 1 | |
+| Enter system code | 화면 검색 영역 · 화면 Modify 1 | |
+| Reset | 화면 검색 영역 | |
+| Search | 화면 검색 영역 | |
+| Items | 화면 목록 | |
+| Add | 화면 1 | |
+| Tube Name | 화면 목록 | |
+| Socket Type | 화면 목록 · 화면 3 · 화면 Modify 3 | |
+| Height (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | |
+| Cap Size (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | |
+| Body Size (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | |
+| Modified Date/Time | 화면 목록 | |
+| Details | 화면 목록 | |
+| Tube Setting Details | 화면 3 · 화면 Modify 1 | |
+| Code Info | 화면 3 · 화면 Modify 1 | |
+| Tube Info | 화면 3 · 화면 Modify 2 | |
+| Name | 화면 3 · 화면 Modify 2 | |
+| Manufacturer | 화면 3 · 화면 Modify 2 | |
+| Model | 화면 3 · 화면 Modify 2 | |
+| Catalog No. | 화면 3 · 화면 Modify 2 | |
+| Bottom Type | 화면 3 · 화면 Modify 2-1 | |
+| Group | 화면 3 · 화면 Modify 3 | |
+| No. | 화면 3 · 화면 Modify 3 | |
+| Sample Type | 화면 3 · 화면 Modify 4 | |
+| Type | 화면 3 · 화면 Modify 4 | |
+| Note | 화면 3 · 화면 Modify | |
+| / 200 Characters | 화면 3 · 화면 Modify | |
+| Enter name | 화면 Modify 2 | |
+| Enter manufacturer | 화면 Modify 2 | |
+| Enter model | 화면 Modify 2 | |
+| Enter catalog no. | 화면 Modify 2 | |
+| Enter height | 화면 Modify 2 | |
+| Enter cap size | 화면 Modify 2 | |
+| Enter body size | 화면 Modify 2 | |
+| Enter notes | 화면 Modify | |
+| Delete | 화면 4 | |
+| Modify | 화면 5 | |
+| Cancel | 화면 Modify 5 | |
+| Save | 화면 Modify 6 | |
+| None | 화면 Modify 2-1 · 화면 Modify 3 · 화면 Modify 4 · 디스크립션 Modify 2-1 · 디스크립션 Modify 3 · 디스크립션 Modify 4 | |
+| Flat | 화면 3 · 디스크립션 Modify 2-1 | |
+| Round (U-bottom) | 디스크립션 Modify 2-1 | |
+| Conical (V-bottom) | 디스크립션 Modify 2-1 | |
+| Skirted Conical | 디스크립션 Modify 2-1 | |
+| Custom | 디스크립션 Modify 2-1 | |
+| Socket G{n} | 화면 3 · 화면 Modify 3 · 디스크립션 Modify 3 (n = 10 · 20 · 30 · 40 · 50) | |
