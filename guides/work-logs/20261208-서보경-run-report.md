@@ -299,6 +299,7 @@ started: 2026-12-08
 | C29 | Module 대수 「장비 구성에 등록된 타입별 실제 대수(수량) 노출」 · 「사용중인 Module을 기준으로 카운팅」 두 줄 | 「사용중인 Module을 기준으로 카운팅」 빨간 취소선 (제거) | - | TI-INF-03-02 #1-3 | Q2의 답 | 단독 | O | 맞음 (2026-12-09) |
 | C30 | 검색 결과 없음 안내 문구 없음 | 안내 문구 「No results found.」 | 없음 → No results found. | TI-INF-03-01 #2 | Q3의 답 | 단독 | O | 맞음 (2026-12-09) |
 | C31 | Case 1 표 제목 「Instrument Error-Level Event History」 | 기획 화면과 같게 「Event History (Instrument Type Only)」 | Instrument Error-Level Event History → Event History (Instrument Type Only) | TI-INF-03-02 #3-3 · Case 1 | Q4의 답 | 단독 | O | 맞음 (2026-12-09) |
+| C32 | Tests by Process 표 머리 「No」 | 언어셋 DB 글자대로 「No.」 (UX 확정 뒤 고침) | No → No. | TI-INF-03-02 #2-3 | 요청자 확인 Q27의 답 | 단독 | O | 맞음 (2026-12-09) |
 
 ## 검토 질의
 
@@ -328,9 +329,10 @@ started: 2026-12-08
 | DB 맞춤 (추가) | TI-INF-03-02 화면 3-3 | | Open the door | O | 없음 |
 | DB 맞춤 (제거) | TI-INF-03-01 (DB 비고: 검색 플레이스홀더 · 목록 개수 · 테이블 컬럼, 화면에 없음) | LID-INF-016 · LID-EVT-044 · LID-STN-012 | Enter Report ID, Batch ID, Run By · {N} of {M} Items · Details | - (제거) | 있음 |
 | DB 맞춤 (제거) | TI-INF-03-02 (DB 비고: 리포트 하단 저작권, 화면에 없음) | LID-INF-037 | Copyright © CURECA™ All Rights Reserved. | - (제거) | 있음 |
+| 신규 | TI-INF-03-02 화면 2-3 | LID-STN-146 | No. (C32, 요청자 확인 Q27 DB 글자로. 원본에 No 없음) | O | 있음 |
 | DB 맞춤 (표기) | TI-INF-03-02 화면 4-3 | LID-INF-046 | Instrument Events → Instrument Events ( Error / Warning ) (요청자 확인 Q28 화면 글자로) | O | 있음 |
 
-- 요청자 확인 Q27 (No ↔ No. LID-STN-146)은 답을 받은 뒤 위 표에 줄을 더함 (화면 MD Language ID는 비워 둠). 2026-12-09 요청자가 「언어셋 No는 아니요 뜻 아닌지」 확인을 요청함 → LID-STN-146은 Korean 「번호」 · 이 화면 줄 비고 「순번 컬럼」으로 뜻이 같고 마침표만 다름, 「아니요」 뜻의 No 줄은 언어셋 DB에 없음을 보여 주고 다시 물음 (R017)
+- 요청자 확인 Q27 (No ↔ No. LID-STN-146)은 DB 글자로 (2026-12-09): 화면 표 머리를 「No.」로 고침 (C32, UX 확정 뒤 고침 — 업데이트 메모에 더함), 위 표에 `신규` 줄을 더하고 화면 MD Language ID를 채움. 앞서 2026-12-09 요청자가 「언어셋 No는 아니요 뜻 아닌지」 확인을 요청함 → LID-STN-146은 Korean 「번호」 · 이 화면 줄 비고 「순번 컬럼」으로 뜻이 같고 마침표만 다름, 「아니요」 뜻의 No 줄은 언어셋 DB에 없음을 보여 주고 다시 물음 (R017)
 - Q28 (Instrument Events ( Error / Warning ) ↔ Instrument Events LID-INF-046)은 화면 글자로 (2026-12-09): 위 표에 줄을 더하고 화면 MD Language ID를 채움
 - 바뀌지 않은 줄은 표에 옮기지 않고 화면 MD Language ID만 채움 (TI-INF-03-01 21칸 · TI-INF-03-02 74칸). LNB(Program · Manual, LID-INF-013 · 014)는 공통 영역이라 보지 않음
 - 화면 MD 표 고침: TI-INF-03-02 「CURECA」 · 「Module Count by Type」 두 줄 → 화면대로 「CURECA (Module Count by Type)」 한 줄, 값 표기 「{n}h {n}m」(Total TAT) · 「{n} h」(Run-time) 줄 더함, CFX96 출처에 화면 3-3 (C5)
@@ -380,7 +382,7 @@ started: 2026-12-08
 | Q24 | 2026-12-08 | 3단계 · 예외 | Run Report (TI-INF-03-01) #1-1 검색 칸 Placeholder 「Report ID, Batch ID, Run By」 대소문자: 공통 글자 규칙(Placeholder는 문장 첫 글자만 대문자)대로 고칠지, 컬럼 이름을 나열한 글이라 그대로 둘지 | TI-INF-03-01 #1-1 | 기존 그대로 「Report ID, Batch ID, Run By」 | 지금 그대로 (2026-12-09) |
 | Q25 | 2026-12-09 | 4단계 · 절차 3 (언제) | 사용자 확인 목록과 질의가 모두 풀림, 최종으로 UX 확정을 할지 | 요건 1 | | 확정 (2026-12-09) |
 | Q26 | 2026-12-09 | 4단계 · 절차 3 순서 3 | UI 작업 줄 (추천 대상: 화면 표기 글자 바뀜 C3 · C4 · C5 · C7 · C8 · C23 · C30 · C31). 케이스 3이라 Ver은 묻지 않음 | 요건 1 | | 대상 아님 (2026-12-09) |
-| Q27 | 2026-12-09 | 4단계 · 절차 4 (비슷한 글자) | 표 머리 「No」와 언어셋 「No.」(LID-STN-146)를 같은 글자로 볼지 | TI-INF-03-02 #2-3 | | |
+| Q27 | 2026-12-09 | 4단계 · 절차 4 (비슷한 글자) | 표 머리 「No」와 언어셋 「No.」(LID-STN-146)를 같은 글자로 볼지 | TI-INF-03-02 #2-3 | | DB 글자로 — 화면 표 머리를 「No.」로 고침 → C32 (2026-12-09) |
 | Q28 | 2026-12-09 | 4단계 · 절차 4 (비슷한 글자) | 표 머리 「Instrument Events ( Error / Warning )」와 언어셋 「Instrument Events」(LID-INF-046)를 같은 글자로 볼지 | TI-INF-03-02 #4-3 | | 화면 글자로 (2026-12-09) |
 
 ## 이 작업의 논의 대상

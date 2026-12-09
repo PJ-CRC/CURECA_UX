@@ -287,7 +287,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Count | 화면 2-2 | LID-STN-116 |
 | Ratio | 화면 2-2 | LID-INF-034 |
 | Tests by Process | 화면 2-3 | LID-INF-035 |
-| No | 화면 2-3 | |
+| No. | 화면 2-3 | LID-STN-146 |
 | Process | 화면 2-3 | LID-STN-026 |
 | Product Status | 화면 2-3 | LID-INF-036 |
 | Sample Preparation | 화면 2-3 | LID-SPT-024 |
