@@ -6,11 +6,11 @@ title: All Tab
 path: Instrument > All Tab
 type: Tab          # Page | Popup | Tab
 version: 2.1.18
-date: 2026.12.02
+date: 2026.12.09
 author: 최고관리자
 client_mode: []
 user_type: [Service, Admin, User]
-policies: [POL-EQP-001, POL-EQP-005, POL-EQP-009, POL-EVT-001]
+policies: [POL-EQP-001, POL-EQP-005 · DS-0058, POL-EQP-009, POL-EVT-001]
 basis: 2026-12-02 18:18 · history fcfac953d
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-02 13:23
@@ -42,32 +42,32 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 - 정렬 : Module Name 기준 오름차순
 - 처음 진입 시 첫 번째 Unit이 선택된 상태로 노출
 - 컬럼 항목
-  - Module · Connected · Status · Door · Enabled · Run-time(h) · Event 순서로 노출
+  - Module · Connected · Status · Door · Enabled · <span style="color:red">~~Run-time(h) ·~~</span> Event 순서로 노출
   - Connected : Module의 연결 상태 노출
     - 상태값 : Connected / Disconnected
   - Status : Module의 작동 상태 노출
     - 상세 정의는 Common UX 기준 따름
   - ~~Enable~~ → Enabled : 장비의 사용 여부 값 표기
     - Enabled = Y / Disabled = N
-  - Run-time : 장비가 Running 상태였던 시간 기준으로 표기
-    - Run-time = 상태가 Running인 시간의 총합
-    - 11시간 55분일 때 11h로 표기 (분 단위 버림)
-    - Run-time 집계 정의
-      - 1) 집계 대상
-        - Module : 전체
-        - Device : Sample Processing, Sample Aliquoting, M9600, STARlet, Sealer, CFX96
-      - 2) 집계 기준
-        - Module 또는 Device 상태가 Running인 시간의 누적 값
-      - 3) 데이터 저장 및 처리
-        - 제어단에서 누적 Run-time을 집계하여 각 시스템(제어, L-IOS, T-IOS)의 데이터베이스(또는 파일)에 영구 저장 (Running 상태에서 다른 상태로 전환되는 시점에 저장)
-        - Run-time 데이터가 데이터베이스(혹은 파일)에 저장되는 시점에 해당 데이터를 L-IOS로 전송하여 사용자에게 정보 제공 및 유지보수 기반 정보로 활용
-        - Run-time에 기반하여 여러 Module 또는 CFX96 6대에 작업 배정 시, 균등하게 배정하여 특정 Module 또는 Device로의 작업 쏠림 방지
+  - <span style="color:red">~~Run-time : 장비가 Running 상태였던 시간 기준으로 표기~~</span>
+    - <span style="color:red">~~Run-time = 상태가 Running인 시간의 총합~~</span>
+    - <span style="color:red">~~11시간 55분일 때 11h로 표기 (분 단위 버림)~~</span>
+    - <span style="color:red">~~Run-time 집계 정의~~</span>
+      - <span style="color:red">~~1) 집계 대상~~</span>
+        - <span style="color:red">~~Module : 전체~~</span>
+        - <span style="color:red">~~Device : Sample Processing, Sample Aliquoting, M9600, STARlet, Sealer, CFX96~~</span>
+      - <span style="color:red">~~2) 집계 기준~~</span>
+        - <span style="color:red">~~Module 또는 Device 상태가 Running인 시간의 누적 값~~</span>
+      - <span style="color:red">~~3) 데이터 저장 및 처리~~</span>
+        - <span style="color:red">~~제어단에서 누적 Run-time을 집계하여 각 시스템(제어, L-IOS, T-IOS)의 데이터베이스(또는 파일)에 영구 저장 (Running 상태에서 다른 상태로 전환되는 시점에 저장)~~</span>
+        - <span style="color:red">~~Run-time 데이터가 데이터베이스(혹은 파일)에 저장되는 시점에 해당 데이터를 L-IOS로 전송하여 사용자에게 정보 제공 및 유지보수 기반 정보로 활용~~</span>
+        - <span style="color:red">~~Run-time에 기반하여 여러 Module 또는 CFX96 6대에 작업 배정 시, 균등하게 배정하여 특정 Module 또는 Device로의 작업 쏠림 방지~~</span>
 - 페이지네이션 : Type 1 Number
 - 데이터가 없을 때 목록 영역에 No item. 문구 노출
 - 공통 UX 참고 : COMM-5-g
 - 공통 UX 참고 : COMM-5-l
 - 정책 참고 : POL-EQP-001
-- 정책 참고 : POL-EQP-005
+- <span style="color:red">~~정책 참고 : POL-EQP-005~~</span>
 
 **1-1  검색 필터(Dropdown)**
 - Module Name 검색 기능
@@ -132,7 +132,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 - Docking Status : Trolley 단위로 입고하는 Unit일 때 상태 노출
   - Sample · Consumable · Reagent 투입 구역 Trolley 또는 Drawer의 열림 / 닫힘 상태 노출
 - Storage Type : 상온 저장소 여부 및 냉장 저장소 여부 노출
-- <span style="color:red">Current Temp.</span> : Storage Type이 Refrigerator일 때 해당 냉장 장치의 현재 온도 노출
+- Current Temp. : Storage Type이 Refrigerator일 때 해당 냉장 장치의 현재 온도 노출
 - 공통 UX 참고 : COMM-4-a(3/4)
 
 **6  Waste**
@@ -187,13 +187,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | - | 화면 제목 | Instrument | 기존 원본 (Instrument_asis TI-INS-02-T 3543:317747) |
 | - | Tab | Overview / All / Sample Storage / Consumable Storage / Sample Pre-treatment / High-throughput Extraction / Flexible Extraction / PCR Setup / Plate Sealing / Universal PCR | `glossary/modules.csv` (C16) |
 | 1-1 · 1-2 | 목록 제목 · 검색 | Module List (34) / All Modules | 기존 원본 |
-| 1 | 열 | Module / Connected / Status / Door / Enabled / Run-time(h) / Event | 기존 원본 (순서 C21) |
-| 1 | 10행 (Module · Connected · Status · Door · Enabled · Run-time(h) · Event Error · Warning) | Universal PCR (2) · Connected · Running · Closed · Y · 2,621 · 10 · 10 / Sample Storage (2) · Connected · Running · Closed · Y · 2,621 · 10 · 10 / Consumable Storage (1) · - · - · - · N · 2,621 · - / Consumable Storage (2) · Connected · Running · Closed · Y · 2,621 · 10 · 10 / Sample Pre-treatment (1) · Connected · Running · Closed · Y · 2,621 · 10 · 10 / Sample Pre-treatment (2) · Connected · Running · Closed · Y · 2,621 · 10 · 10 / High-throughput Extraction (1) · Connected · Running · Closed · Y · 2,621 · 10 · 10 / High-throughput Extraction (2) · Connected · Running · Closed · Y · 2,621 · 10 · 10 / Flexible Extraction (1) · Connected · Running · Closed · Y · 2,621 · 10 · 10 / Flexible Extraction (2) · Connected · Running · Closed · Y · 2,621 · 10 · 10 | 기존 원본 10행 (Connected 값을 열에 맞춤 C21, 이름 (번호) C13, Connected 상태값 `glossary/status-values.csv` C8) |
+| 1 | 열 | Module / Connected / Status / Door / Enabled / Event | 기존 원본 (순서 C21), Run-time(h) 열 없앰 (요청 R026 · DS-0058) |
+| 1 | 10행 (Module · Connected · Status · Door · Enabled · Event Error · Warning) | Universal PCR (2) · Connected · Running · Closed · Y · 10 · 10 / Sample Storage (2) · Connected · Running · Closed · Y · 10 · 10 / Consumable Storage (1) · - · - · - · N · - / Consumable Storage (2) · Connected · Running · Closed · Y · 10 · 10 / Sample Pre-treatment (1) · Connected · Running · Closed · Y · 10 · 10 / Sample Pre-treatment (2) · Connected · Running · Closed · Y · 10 · 10 / High-throughput Extraction (1) · Connected · Running · Closed · Y · 10 · 10 / High-throughput Extraction (2) · Connected · Running · Closed · Y · 10 · 10 / Flexible Extraction (1) · Connected · Running · Closed · Y · 10 · 10 / Flexible Extraction (2) · Connected · Running · Closed · Y · 10 · 10 | 기존 원본 10행 (Connected 값을 열에 맞춤 C21, 이름 (번호) C13, Connected 상태값 `glossary/status-values.csv` C8) |
 | 1 | 페이지네이션 | 1 ~ 10 (2쪽 선택) | 기존 원본 |
 | 2 | 상세 제목 · 버튼 | Universal PCR (2) / Management | 기존 원본 (C13) |
 | 3 | Door 표 | Door · Status · Lock Status / Door · Closed · Locked | 기존 원본, `glossary/module-units.csv` UniversalPcr Door |
 | 4 | Device 표 | Unit · Connected · Status · Enabled / CFX96 (1) · Connected · Running · Y / CFX96 (2) · Connected · Running · Y / CFX96 (3) · - · - · N / CFX96 (4) · Connected · Running · Y / CFX96 (5) · Connected · Running · Y / CFX96 (6) · Connected · Running · Y | 기존 원본 6행 그대로 |
-| 5 | Storage 표 | Unit · Docking Status · Storage Type · <span style="color:red">Current Temp.</span> / No item. | 기존 원본 (마침표 C44), Current Temp. 요청자 확인 (C1) |
+| 5 | Storage 표 | Unit · Docking Status · Storage Type · Current Temp. / No item. | 기존 원본 (마침표 C44), Current Temp. 요청자 확인 (C1) |
 | 6 | Waste Bin/Bottle 표 | Unit · Docking Status · Waste Bin/Bottle Status / Waste Bin · - · Available | 기존 원본 (C12 · C14), `glossary/module-units.csv` UniversalPcr WasteBin, `glossary/status-values.csv` 폐기함 |
 | 7 | Event History 표 | Description · Level · Date/Time / Pick up fail · Error · 15:57:20 (3행) / Pick up fail · Error · 04-09 | 기존 원본 4행 그대로 |
 | 3 · 6 | Case 1 조각 (Door 표 · Waste Bin/Bottle 표) | 1-1 Door · Closed · Locked / Tip Waste Bin (Upper) · Tip Waste Bin (Lower) · Film Waste Bin (Upper) · Film Waste Bin (Lower) · Liquid Waste Bottle (Upper) · Liquid Waste Bottle (Lower) · - · Available / 1-2 Door (Upper) · Door (Lower) · Door (Rear) · Closed · Locked / Waste Bin (Upper) · Waste Bin (Lower) · Liquid Waste Bottle (Upper) · Liquid Waste Bottle (Lower) · - · Available | `glossary/module-units.csv` SamplePretreatment, `glossary/status-values.csv` |
@@ -221,7 +221,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | Status | 화면 1 · 화면 3 · 화면 4 | LID-INS-016 |
 | Door | 화면 1 · 화면 3 · 케이스 Case 1-1 | LID-INS-011 |
 | Enabled | 화면 1 · 화면 4 | LID-INS-003 |
-| Run-time(h) | 화면 1 | LID-INS-017 |
 | Event | 화면 1 | LID-INS-018 |
 | Running | 화면 1 · 화면 4 | LID-DAS-023 |
 | Closed | 화면 1 · 화면 3 · 케이스 Case 1 | LID-EVT-043 |
