@@ -43,7 +43,7 @@ replaced_by:
 
 ## 예외
 
-- 입력 값 조건(코드 형식, 치수 범위, 중복)은 화면에 정의가 없음 (TI-SVS-01 반영 대기 목록)
+- 없음 (입력 값 조건은 규칙 2 · 7 · 8로 정함, DS-0050)
 
 ## 근거
 
@@ -57,3 +57,4 @@ replaced_by:
 | | 2026-11-02 | 최초 작성 | |
 | | 2026-11-06 | Sample Type 선택 입력(규칙 4), LIS Tube Type 유무에 따라 찾는 방법(규칙 5 · 6), 이유 · 질문 더함 | 회의 09-17 · 09-22 · 10-06, 사용자 확인 |
 | | 2026-11-12 | 용어 Service Mode → L-IOS Client Mode, TSS Mode → MS Mode, 데이터 경로 `policy/client-mode-matrix.csv` · `policy/client-mode.md` (규칙 뜻은 그대로) | DS-0001 (2026-11-12, 서보경) |
+| | 2026-12-09 | 규칙 2 필수 항목 보탬, 규칙 3 정렬 기준 등록일 → Modified Date/Time, 규칙 7 코드 중복 · 규칙 8 치수 범위 더함, 예외 절 정리, `alerts`에 Confirm_036 · Alert_058 더함 | DS-0050 (2026-12-09, 서보경), 작업 기록 20261208-서보경-tube-setting |
