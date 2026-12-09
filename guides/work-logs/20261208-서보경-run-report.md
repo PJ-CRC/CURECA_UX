@@ -71,7 +71,7 @@ started: 2026-12-08
 | Test Status (TI-TMG-02 · LI-TMG-02) | 2단계 정책 (POL-SMP-008 · POL-SMP-004, DS-0047) | 확인 필요 (STAT Sample · 별도 Batch) | 완료 때 만듦 |
 | Run (LI-RUN-01) | 2단계 정책 (POL-SMP-008 · POL-LOD-003, DS-0047) | 확인 필요 (Total · STAT Sample 수) | 완료 때 만듦 |
 | Quick Start (LI-QUK) | 2단계 정책 (POL-SMP-008, DS-0047 · 예전 PD-0003) | 확인 필요 (Total · STAT Sample 수) | 완료 때 만듦 |
-| STAT Storage 적재 (LI-TSS-DXI-01) | 2단계 정책 (POL-LOD-003, DS-0047) | 확인 필요 (STAT Storage에 넣는 Sample) | 완료 때 만듦 |
+| STAT Storage 적재 (LI-TSS-DXI-01) | 2단계 정책 (POL-LOD-003, DS-0047) | 확인 필요 (STAT Storage에 넣는 Sample) | 반영 대기 (LI-TSS-DXI-01-R12 · LI-TSS-DXI-01-R05) |
 
 ## 읽은 화면
 
@@ -392,7 +392,7 @@ started: 2026-12-08
 | --- | --- | --- | --- |
 | DS-0047 | 결정 | STAT Sample = LIS에서 STAT 값으로 받은 Sample, STAT Storage에는 일반 Sample도 넣음 (POL-SMP-008 · POL-LOD-003) | |
 | DS-0048 | 종료 | Run Report Detail Current Run Run-time h · m (POL-EQP-005 규칙 4 예외) — 하지 않음, 정책대로 h만 | 반영할 것 없음 (정책서 그대로) |
-| DS-0049 | 결정 | 정책서 Run Report 메뉴 이름 · 권한 표 · POL-EVT-001 cids 맞춤 | |
+| DS-0049 | 종료 | 정책서 Run Report 메뉴 이름 · 권한 표 · POL-EVT-001 cids 맞춤 | POL-COM-006 규칙 2 · POL-SMP-004 규칙 4 · 권한 표 Information 줄 · POL-EVT-001 cids (2026-12-09) |
 
 ## 이 작업이 남긴 것
 
