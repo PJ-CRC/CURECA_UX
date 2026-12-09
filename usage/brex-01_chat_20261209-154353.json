@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261209-154353",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-09T15:43:53+09:00",
+  "from": "2026-12-09T14:24:59+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "다예 매니저 답변 받아왔어. <pasted_content id=\"8638\"> Claude에게 직접 입력한 메시지 수 (이 PC Claude Co…",
+  "turns": 15,
+  "models": {
+    "claude-opus-5-5": 55
+  },
+  "calls": 55,
+  "input": 146,
+  "cacheWrite": 824412,
+  "cacheRead": 47080893,
+  "output": 53702,
+  "total": 47959153,
+  "usd": 17.0861
+}
