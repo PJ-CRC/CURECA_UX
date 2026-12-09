@@ -319,7 +319,7 @@ started: 2026-12-08
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0050 | 결정 | Tube Setting 입력 값 조건(필수 항목 · 코드 중복 · 치수 범위), POL-TST-009 `alerts`에 Confirm_036 · Alert_058, 목록 정렬 Modified Date/Time 최신순(규칙 3, 2026-12-09 Q1 답) | |
+| DS-0050 | 결정 | Tube Setting 입력 값 조건(필수 항목 · 코드 중복 · 치수 범위), POL-TST-009 `alerts`에 Confirm_036 · Alert_058, 목록 정렬 Modified Date/Time 최신순(규칙 3, 2026-12-09 Q1 답) | POL-TST-009 규칙 2 · 3 고침 · 7 · 8 더함 · alerts, DS 종료 (2026-12-09) |
 
 ## 이 작업이 남긴 것
 
