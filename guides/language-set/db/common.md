@@ -379,7 +379,7 @@
 
 | Language ID | 상태 | 검증 상태 | 구분 | 플랫폼 | Type | 번역 여부 | English | Korean | German | Portuguese | Spanish | Italian | French | 맥락 메모 | 비고 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| LID-COM-MSG-001 | 사용 | AI 번역 | Common | T/L | txt | 번역 | No item found. |  | Kein Element gefunden. | Nenhum item encontrado. | No se encontró ningún elemento. | Nessun elemento trovato. | Aucun élément trouvé. | 목록에 등록된 데이터가 없을 때 안내 문구 | Common UX COMM-5-g Case 1 No Data |
+| LID-COM-MSG-001 | 사용 | AI 번역 | Common | T/L | txt | 번역 | No data available. |  | Keine Daten verfügbar. | Sem dados disponíveis. | No hay datos disponibles. | Nessun dato disponibile. | Aucune donnée disponible. | 등록된 데이터가 없을 때 안내 문구 (표 · 카드 · 목록 등 영역 상관없음) | Common UX COMM-5-g Case 1 No Data |
 
 ## 변경 이력
 
@@ -389,3 +389,4 @@
 | 2026-11-19 | 언어셋 v0.06 반영: A 시트 영어 13건 변경(모듈 · 유닛 이름, μL 띄어쓰기), 용어 12건 추가(LID-COM-TRM-217 ~ 228), B 시트 번역 수정 1건, 맥락 메모 고침 | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 322칸 채움(그중 목록 글자로 3칸), 번역 수정 1칸 | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-12-09 | E 분류(안내 문구 `MSG`)를 새로 만들고 LID-COM-MSG-001 `No item found.` 추가 | Common UX COMM-5-g Case 1 No Data 문구, 사용자 요청 (정다예) |
+| 2026-12-09 | LID-COM-MSG-001 영어 `No item found.` → `No data available.`, 다섯 언어 번역 다시 붙임 | Common UX COMM-5-g Case 1 문구 변경 (표 밖에서도 쓰는 범용 문구로), 사용자 요청 (정다예) |
