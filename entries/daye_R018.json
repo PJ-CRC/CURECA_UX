@@ -2,8 +2,8 @@
   "id": "daye_R018",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-09T17:30:10+09:00",
+  "status": "보류",
+  "at": "2026-12-09T17:36:47+09:00",
   "createdAt": "2026-12-09T17:16:22+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,39 @@
   "type": "",
   "layout": "",
   "text": "SMTP Setting_tobe 작업 이어서 진행 (작업 기록 20261202-서보경-smtp-setting, 4단계부터)",
-  "note": "4단계 절차 1 · 채팅으로 받은 답(Q2 ~ Q10 · C1 · C2) 반영 중\n\n작업 기준: basis 2026-12-07 18:06 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 UX가이드_Common-UX-가이드 · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 4단계 절차 1 · 20261202-서보경-smtp-setting — Q2 ~ Q10 · C1 · C2 답을 화면 MD · Figma에 반영했고, Q1만 다시 여쭙니다.\n\n[답해 주실 것]\nQ1 Use SMTP Feature를 Enable로 쓰다가 Disable로 바꾸면, 끈 상태를 어떻게 저장할까요?\n  - Disable도 [Save]로 저장\n      고르면: Disable로 바꾸면 [Save]가 켜지고, 누르면 Confirm_010 → 저장됩니다(#5 활성 조건을 고침).\n  - 바꾸는 순간 자동 저장\n      고르면: Disable을 누르면 [Save] 없이 바로 저장됩니다.\n  - 지금 그대로\n      고르면: Disable이면 [Save]가 꺼져 있어, 한 번 Enable로 저장한 뒤에는 Disable로 되돌려 저장할 수 없습니다(SMTP가 계속 켜진 채 남음).\n  - 고객에게 물음\n      고르면: 표시를 남기고 논의 대상으로 올립니다.\n  여쭤 주신 대로 처음 쓰는 경우(기본 Disable)에는 [Save]가 필요 없습니다. 걸리는 것은 이미 Enable로 저장해 쓰다가 끄려는 경우입니다.\n  근거: TI-STN-06 #1 · #5 · 반영 대기 TI-STN-06-R02 · PD-0002(팀 논의 대기) · POL-SYS-003 규칙 4\n\n[한 일]\n- #5 [Save]: 저장하지 않고 다른 메뉴로 이동 시 Confirm_016 노출을 더함 (Q2, C4). Alert 카탈로그 Confirm_016 사용 화면에 TI-STN-06 더함\n- #3-1 [Verify]: 화면 진입 시 · User ID 또는 Password 변경 시 안내 메시지 미노출을 더함 (Q5, C5)\n- #3 SMTP Authentication: Authentication Status가 Disable이면 User ID · Password 비활성을 더하고, 케이스 Case 3(Authentication Status Disable) 화면을 새로 그림 (Q6, C6)\n- 결과 상자: 기존 화면 색으로 맞춤(성공 초록 · 실패 주황) (Q9)\n- 지금 그대로: Q3(영역 안 문구로 안내) · Q8 · Q10\n- Q4 · Q7: 지금 그대로, 개발 쪽에서 확인 후 대응. 반영 대기 TI-STN-06-R01 · R03은 제외로 닫음\n- C1 · C2: 맞음\n- Figma: 풀린 항목의 사용자 확인 라벨 · 목록을 지움(Q1만 남음)\n\n[다음]\n- Q1 답을 반영한 뒤 기계 검사를 하고, 기획 진행 표시를 정리합니다.\n\n규칙 점검: 4단계 절차 1 순서 3 지킴(변경 확인 줄 → 화면 MD → Figma). 기계 검사는 Q1이 남아 아직 안 함(절차 1 순서 4). 답 받은 차례에 질문을 먼저 올리지 않고 반영을 마친 뒤 올림 — 「대기」 상태에서 다른 세션이 같은 요청을 잡지 않게\n작업 기준: basis 2026-12-07 18:06 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 UX가이드_Common-UX-가이드 · 기준데이터 glossary · 화면 정의서 screens\n",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "5341:614",
+      "name": "TI-STN-06"
+    },
+    {
+      "nodeId": "5342:436",
+      "name": "TI-STN-06/Case"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q1 Use SMTP Feature를 Enable로 쓰다가 Disable로 바꾸면, 끈 상태를 어떻게 저장할까요?",
+    "options": [
+      {
+        "label": "Disable도 [Save]로 저장"
+      },
+      {
+        "label": "바꾸는 순간 자동 저장"
+      },
+      {
+        "label": "지금 그대로"
+      },
+      {
+        "label": "고객에게 물음"
+      }
+    ],
+    "free": true
+  },
   "replies": [],
   "raws": [],
   "work": "20261202-서보경-smtp-setting",
