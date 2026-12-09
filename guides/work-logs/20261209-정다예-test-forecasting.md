@@ -181,6 +181,7 @@ started: 2026-12-09
 | Forecast Range 라벨 · 안내 아이콘 (글자 · 아이콘, Common UX에 없음 (버튼 묶음 라벨)) | Forecast Range 이름, Tooltip 여는 아이콘 | TI-STA-05 1 · 1-1 | 기존 화면에서 따옴 (asis Frame 2095590748) | 125×20: TEXT 1개 + Interface/Info_Circle_Outlined 16 (같은 파일 Group/Icon 원본으로 바꿈) | [5594:79](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-79) |
 | 영역 타이틀 All Tests Count Prediction (글자, Common UX에 없음 (영역 제목)) | 과거 및 예측 정보 영역 타이틀 | TI-STA-05 2 | 기존 화면에서 따옴 (asis 3543:479074) | Group 196×22, TEXT 1개 | [5594:195](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-195) |
 | Predicted Change 카드 (카드, 맞는 Variant 없음, Card/List는 제목 안 Info 아이콘 · 항목명 없는 값 · ▲ 표시를 담지 못함) | 예측 변화율 값 노출 | TI-STA-05 2-3 · 2-4, Case 5 | 기존 화면에서 따옴 (asis 3543:479116) · Card/List로 바꿀 여지: 제목 · 값 | 195×128: FRAME 8 · TEXT 2 · INSTANCE 1(Info 아이콘) · VECTOR 1 · POLYGON 1 | [5594:237](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-237) |
+| 요약 카드 Historical Test · Forecasted Test (카드, 고객 요청으로 그린 요소: 요청자 답 Q5 「기존 요소를 그대로 옮겨줘」) | 과거 · 예측 요약 값 노출 | TI-STA-05 2-1 · 2-2, Case 1 · 2 · 3 | 기존 화면에서 따옴 (asis 3543:479076 · 3543:479096, 케이스 조각은 각 조각의 Frame 2095590756 · 2095590757) | 300×127, 모서리 0: FRAME 10 · TEXT 7 · RECTANGLE 2 (Pretendard → Inter, Forcasted 오타는 빨간 글자로 고침). 케이스 조각은 171×73 | [5642:2059](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5642-2059) · [5642:2079](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5642-2079) |
 | 차트 Y축 눈금 (차트, Common UX에 없음 (차트)) | 검사 건수 눈금 · 가로 선 | TI-STA-05 3-1 | 기존 화면에서 따옴 (asis 3543:478976) | 1570×437: FRAME 6 · TEXT 6 · RECTANGLE 6 | [5594:97](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-97) |
 | 차트 단위 · X축 날짜 글 (글자, Common UX에 없음 (차트)) | (Unit : count), 날짜 19개 · (Today) | TI-STA-05 3-1 · 3-2 | 기존 화면에서 따옴 (asis 3543:478995 ~ 3543:479014) | TEXT 20개: 단위 10 #5F666E, 날짜 10 #1D232D | [5594:116](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-116) |
 | 차트 막대 · 꺾은선 (차트, Common UX에 없음 (차트)) | 실제 · 예측 검사 건수 막대와 선 | TI-STA-05 3-3 | 기존 화면에서 따옴 (asis 3543:479028 · 3543:479029 · 3543:479148 · 3543:479129) | 빈 틀 1485×420 / 1455×337: RECTANGLE 36 · VECTOR 1 · ELLIPSE 7 / 실선 Group 1166×260: VECTOR 1 · ELLIPSE 30 / 예측 점선 VECTOR 281×187 #2B82F6 2 | [5594:150](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5594-150) |
@@ -203,7 +204,7 @@ started: 2026-12-09
 - asis 기획 · 케이스 프레임의 인스턴스가 모두 다른 파일 라이브러리 사본(remote)이라, 같은 파일 Common UX · SB-Components 원본으로 바꿈 (LNB · GNB · Square · Dropdown · Info 아이콘 · 번호 표시). 케이스의 축소 조각은 바꾼 인스턴스를 같은 비율로 줄임
 - Product는 asis에서 글자 「Product」 + Form/Dropdown Box였음 → Common UX Dropdown (Label Position=Left, Size=M, State=Complete) 하나로 그림, 너비는 asis 묶음 213
 - [Apply]는 Square Filled L, 너비는 asis 122 그대로 (기본 너비 76)
-- 2-1 · 2-2 요약 카드는 항목명 · 값을 줄마다 보여 주는 카드라 Common UX List Card(Card/List Item=3)로 그림. 색 띠 · 큰 숫자 배치는 맞는 Variant 없음 → Q5
+- 2-1 · 2-2 요약 카드는 처음에 Common UX List Card(Card/List Item=3)로 그렸으나, Q5 답(고객 요청으로 그린 요소)으로 asis 카드를 그대로 옮김 (2026-12-09)
 - 1 Week 선택 모양: asis는 Outlined에 어두운 칠을 덮어씀. 인스턴스 색은 바꾸지 않으므로 Square Filled M으로 그림 → Q6
 - Case 1 차트 Tooltip은 Common UX Tooltip/Table Items=1 (COMM-5-v Type 4, 데이터 위 값 표). Subtitle 레이어 숨김, Icon 끔 (asis는 History 아이콘, 컴포넌트 Icon은 점이라 다름)
 - Case 4 · 5 Tooltip은 Common UX Tooltip Type=Info, Title 끔 (asis tooltipbox 프레임)
@@ -217,12 +218,12 @@ started: 2026-12-09
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | Predicted Change가 줄어들 때(과거 평균보다 예측 최댓값이 작을 때) 표기 (POL-STA-005 규칙 4는 계산만, 부호 · 색 정의 없음) | TI-STA-05 #2-3 | | T 단독 | |
+| Q1 | Predicted Change가 줄어들 때(과거 평균보다 예측 최댓값이 작을 때) 표기 (POL-STA-005 규칙 4는 계산만, 부호 · 색 정의 없음) | TI-STA-05 #2-3 | | T 단독 | 2026-12-09 · 정하지 않음, UI에서 정함 (정다예 「UI 쪽에서 고민해서 나와야 하는 문제라서 패스」) |
 | Q2 | 조회했는데 예측에 쓸 과거 데이터가 없을 때 요약 값 · 차트 표시 (Case 2 로딩 · Case 3 조회 전만 있음, 정책 · Common UX에 차트 빈 데이터 없음) | TI-STA-05 #2-1 ~ #3-3 | | T 단독 | |
 | Q3 | Forecast Range를 고르지 않았을 때 [Apply] 상태 (POL-STA-005 규칙 1 「하나를 골라야 함」, 비활성 여부 정의 없음, COMM-5-c에 조회 버튼 활성 조건 없음) | TI-STA-05 #1 · #1-2 | | T 단독 | |
 | Q4 | Case 3 최초 진입(Forecast Range 미선택) 조각에 1 Week가 선택 모양으로 그려져 있음 (기존 원본 그대로 그림, 디스크립션 Default 미선택과 다름) | TI-STA-05/Case 3 · #1 | | T 단독 | |
-| Q5 | 요약 카드(2-1 · 2-2)에 Card/List를 써도 되는지 (항목명 · 값 카드라 List Card로 그림, 색 띠 · 큰 숫자 배치에 맞는 Variant 없음) | TI-STA-05 #2-1 · #2-2, Case 1 · 2 · 3 | | T 단독 | |
-| Q6 | Forecast Range 선택 상태를 Square Filled로 그려도 되는지 (Square에 선택 Variant 없음, 기존은 Outlined에 색을 덮어씀) | TI-STA-05 #1, Case 1 · 2 · 3 | | T 단독 | |
+| Q5 | 요약 카드(2-1 · 2-2)에 Card/List를 써도 되는지 (항목명 · 값 카드라 List Card로 그림, 색 띠 · 큰 숫자 배치에 맞는 Variant 없음) | TI-STA-05 #2-1 · #2-2, Case 1 · 2 · 3 | | T 단독 | 2026-12-09 · 기존 요소 그대로 옮김 (정다예 「고객의 요청에 의해 그린 거라 기존 요소를 그대로 옮겨줘」). Card/List를 asis 카드 복제로 바꿈, 화면이 asis와 같아 변경 확인 없음 |
+| Q6 | Forecast Range 선택 상태를 Square Filled로 그려도 되는지 (Square에 선택 Variant 없음, 기존은 Outlined에 색을 덮어씀) | TI-STA-05 #1, Case 1 · 2 · 3 | | T 단독 | 2026-12-09 · 지금 그린 대로 (정다예 「그렇게 해도 상관 없어」) |
 
 ## 변경 확인
 
