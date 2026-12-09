@@ -2,8 +2,8 @@
   "id": "brex-01_R018",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-09T15:34:33+09:00",
+  "status": "완료",
+  "at": "2026-12-09T15:35:29+09:00",
   "createdAt": "2026-12-08T10:28:41+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,11 +18,22 @@
   "type": "요청",
   "layout": "",
   "text": "아니 이전것을 복사하라는 것이 아니잖아. 메뉴 옮기기로 케이스3 로 진행해달라는 의미잖아요",
-  "note": "5단계 · Q14 답(뺌) 반영 — Confirm_009 줄 사용 화면 고침, 마침 점검 · 닫기\n\n작업 기준: basis 2026-12-09 14:17 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
-  "shot": "",
-  "shots": [],
+  "note": "케이스 3 · 5단계 · 20261208-서보경-tube-setting — Q14 답대로 Confirm_009 줄을 고치고 작업 기록을 닫았습니다(끝남 · 반영).\n\n**고친 곳**\n- Alert / Confirm 페이지 Confirm 표 Confirm_009(로컬 드라이브 경고) 줄 Menu 칸: (변경 전) Setting (LI-STN-02, TI-SVS-01-P) → (변경 후) Setting (LI-STN-02)\n- 작업 기록: 요청자 확인 Q14 답 「뺌」 기입, 고친 카탈로그 줄에 Figma 반영 (2026-12-09), 5단계 줄 통과 · 반영, status 끝남\n\n**5단계 정보 업데이트 (앞 차례까지 한 것 포함)**\n- IA: 해당 없음 (Tube Setting · Details가 이미 IA와 같음)\n- 반영 대기: TI-SVS-01-R01 · R02 · TI-SVS-01-P-R01 반영 완료 → closed.md, open.md에 이 작업 줄 없음\n- User Type · L-IOS Client Mode: 해당 없음\n- 정책서: POL-TST-009 (DS-0050 종료)\n- 언어셋: setting-tube.md · history.md (Tube Setting Details · LIS Tube Code · Enter cap size · Enter body size 등)\n- 화면 변경 이력: Tube Setting · Tube Setting Details 2줄\n- Alert / Confirm 페이지: Alert_058 새 줄, Alert_017 · Confirm_036에 TI-SVS-01-P 더함, Confirm_009에서 뺌\n\n규칙 점검: 이번에 한 단계(5단계 절차 2 순서 9 · 절차 3)의 마침 점검 지킴\n작업 기준: basis 2026-12-09 14:17 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "shot": "shots/brex-01_R018.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-01_R018.jpg",
+      "nodeId": "4180:33206",
+      "frame": "Confirm"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4180:33206",
+      "name": "Confirm"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
