@@ -2,11 +2,11 @@
   "id": "brex-06_R026",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-09T15:38:28+09:00",
+  "status": "대기",
+  "at": "2026-12-09T15:38:38+09:00",
   "createdAt": "2026-12-09T15:33:08+09:00",
   "by": "최고관리자",
-  "doneBy": "Claude",
+  "doneBy": "최고관리자",
   "pc": "BREX_06",
   "reqId": "R026",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "여기서 run time 부분 컬럼 제거해줘",
-  "note": "케이스 1 · 2단계 · 20261209-최고관리자-instrument-runtime - 1단계 답(Q5 All Tab 목록만 · Q7 이대로 진행)을 반영하고 Run-time 정책을 대조했습니다. 정책 문서 하나를 고칠지 정해 주시면 3단계(화면 고치기)로 넘어갑니다.\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ8 Run-time 정책서에서 All Tab을 걸린 화면에서 뺄까요?\n  - 이대로 결정 (추천, All Tab에 Run-time이 더는 보이지 않음)\n      고르면: 정책서 > POL-EQP-005 Run-time의 걸린 화면이 Management Popup (TI-INS-02-01-P · LI-INS-02-01-P) · Run-time Trend (TI-STA-05-01 · 05-02)만 남습니다(작업 완료 때 반영). 규칙 1 ~ 5는 그대로, 화면은 All Tab 목록에서 Run-time(h) 열만 빠집니다.\n  - 논의 중으로 둠\n      고르면: 정책서는 지금 그대로(All Tab 포함) 두고 논의 대상 DS-0058을 열어 둡니다. 화면은 같게 고치되 질문 대기로 표시합니다.\n  Run-time 집계 · 시간(h) 표기 · 작업 배정 규칙은 바뀌지 않고, 정책이 어느 화면에 쓰이는지 목록만 바뀝니다.\n  근거: POL-EQP-005 cids · 근거 · DS-0058\n\n**[2단계 결과]**\n- 요건 1 (All Tab Module 목록 Run-time(h) 열 없앰): 정책 전부 읽음 · 경로 그대로\n- 대상 화면: All Tab (TI-INS-02-T) · All Tab (LI-INS-02-T). Management Popup (TI-INS-02-01-P · LI-INS-02-01-P)은 Q5 답대로 고치지 않음\n- 대조: Run-time 정의 · 규칙(POL-EQP-005)은 Management Popup에 그대로 있어 지울 정책 없음. All Tab 디스크립션 1의 Run-time 항목 · 집계 정의는 3단계에서 열과 함께 지움\n- 정책 수정 범위: POL-EQP-005 걸린 화면에서 TI-INS-02-T · LI-INS-02-T 뺌 (DS-0058, Q8)\n- 영향 화면: 없음 (정책으로 찾은 화면은 모두 같은 메뉴 · 이번에 고치지 않기로 한 Management Popup, 또는 Run-time 열과 상관없는 화면)\n\n규칙 점검: 1단계 마침 점검 기입, 2단계 절차 1 ~ 5 지킴. 절차 6 질문 1(정책 수정 범위)로 멈춤\n작업 기준: basis 2026-12-09 15:34 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [
@@ -26,24 +26,19 @@
   ],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q8 Run-time 정책서에서 All Tab을 걸린 화면에서 뺄까요?",
-    "options": [
-      {
-        "label": "이대로 결정"
-      },
-      {
-        "label": "논의 중으로 둠"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-09T15:37:11+09:00",
       "by": "최고관리자",
       "q": "Q5 · Q7에 답해 주세요",
       "text": "Q5: All Tab 목록만\nQ7: 이대로 진행"
+    },
+    {
+      "at": "2026-12-09T15:38:38+09:00",
+      "by": "최고관리자",
+      "q": "Q8 Run-time 정책서에서 All Tab을 걸린 화면에서 뺄까요?",
+      "text": "Q8: 이대로 결정"
     }
   ],
   "raws": [
@@ -56,8 +51,8 @@
   "work": "20261209-최고관리자-instrument-runtime",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-09T15:36:11+09:00",
-    "text": "케이스 1 · 1단계 · 20261209-최고관리자-instrument-runtime - 요건 목록을 정리했습니다. 확인해 주시면 2단계(근거 · 분석)로 넘어갑니다.\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ5 Management 팝업의 Run-time(h) 열도 함께 없앨까요?\n  - 함께 없앰\n      고르면: All Tab 목록과 Management 팝업(T-IOS · L-IOS) 모두에서 Run-time(h) 열이 빠집니다.\n  - All Tab 목록만\n      고르면: Management 팝업은 Module - Device | Serial No. | Run-time(h) | Enabled 그대로 둡니다.\n  요청 이미지는 All Tab의 Module List 표만 가리키는데, [Management] 버튼으로 여는 팝업에도 같은 Run-time(h) 값이 열로 있습니다.\n  근거: TI-INS-02-01-P · LI-INS-02-01-P #1 · LID-INS-017\n\nQ7 아래 요건 목록과 흐름대로 진행할까요?\n  - 이대로 진행\n      고르면: 2단계에서 Run-time 정책(POL-EQP-005)을 읽고 화면 정리 범위를 정한 뒤 3단계에서 고칩니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 요건 목록을 고친 뒤 다시 확인받습니다.\n  근거: flow/1-requirements.md 절차 5번 질문 7\n\n**[요건 목록]**\n- 요건 1. All Tab 1 Module 목록에서 Run-time(h) 열을 없앰\n  - 지나가는 단계: 1 → 2 → 3 → 4 → 5 · UI 작업: 대상 (목록 열 · 화면 글자가 빠짐)\n  - 정책 전부 읽음: 보이는 것은 열 하나지만 Run-time 표기 정책(POL-EQP-005)과 디스크립션 1 집계 정의로 이어져 있어 무거운 쪽으로 가름\n\n| 대상 화면 | 케이스 | 작업 대상 | 근거 |\n| --- | --- | --- | --- |\n| All Tab (TI-INS-02-T) | 1 | O | 요청 이미지의 Module List 표 |\n| All Tab (LI-INS-02-T) | 1 | O | 짝 화면 · 함께 고침 (두 화면 열 구성 같음) |\n| **Management Popup (TI-INS-02-01-P)** | 1 | 미정 | → Q5 |\n| **Management Popup (LI-INS-02-01-P)** | 1 | 미정 | → Q5 |\n\n**[찾았지만 대상 아님]**\n- Run Report Detail (TI-INF-03-02): 한 Run의 가동 시간 요약이라 하는 일이 다름\n- Run-time Trend (TI-STA-05-01 · TI-STA-05-02): 통계 메뉴의 추이 화면이라 하는 일이 다름\n\n**[영향 화면]** 없음 - 같은 글자 · Common UX 번호 · 호출 관계로 찾았으나 다른 메뉴에서 맞춰 고칠 화면 없음 (정책으로 찾는 화면은 2단계에서 더함)\n\n**[반영 대기 항목]** 대상 화면에 대기 항목 없음\n\n규칙 점검: 이번에 한 단계(1단계 절차 1 ~ 5)의 순서 지킴, 마침 점검은 답을 받은 뒤 기입\n작업 기준: basis 2026-12-09 15:34 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서"
+    "at": "2026-12-09T15:38:28+09:00",
+    "text": "케이스 1 · 2단계 · 20261209-최고관리자-instrument-runtime - 1단계 답(Q5 All Tab 목록만 · Q7 이대로 진행)을 반영하고 Run-time 정책을 대조했습니다. 정책 문서 하나를 고칠지 정해 주시면 3단계(화면 고치기)로 넘어갑니다.\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ8 Run-time 정책서에서 All Tab을 걸린 화면에서 뺄까요?\n  - 이대로 결정 (추천, All Tab에 Run-time이 더는 보이지 않음)\n      고르면: 정책서 > POL-EQP-005 Run-time의 걸린 화면이 Management Popup (TI-INS-02-01-P · LI-INS-02-01-P) · Run-time Trend (TI-STA-05-01 · 05-02)만 남습니다(작업 완료 때 반영). 규칙 1 ~ 5는 그대로, 화면은 All Tab 목록에서 Run-time(h) 열만 빠집니다.\n  - 논의 중으로 둠\n      고르면: 정책서는 지금 그대로(All Tab 포함) 두고 논의 대상 DS-0058을 열어 둡니다. 화면은 같게 고치되 질문 대기로 표시합니다.\n  Run-time 집계 · 시간(h) 표기 · 작업 배정 규칙은 바뀌지 않고, 정책이 어느 화면에 쓰이는지 목록만 바뀝니다.\n  근거: POL-EQP-005 cids · 근거 · DS-0058\n\n**[2단계 결과]**\n- 요건 1 (All Tab Module 목록 Run-time(h) 열 없앰): 정책 전부 읽음 · 경로 그대로\n- 대상 화면: All Tab (TI-INS-02-T) · All Tab (LI-INS-02-T). Management Popup (TI-INS-02-01-P · LI-INS-02-01-P)은 Q5 답대로 고치지 않음\n- 대조: Run-time 정의 · 규칙(POL-EQP-005)은 Management Popup에 그대로 있어 지울 정책 없음. All Tab 디스크립션 1의 Run-time 항목 · 집계 정의는 3단계에서 열과 함께 지움\n- 정책 수정 범위: POL-EQP-005 걸린 화면에서 TI-INS-02-T · LI-INS-02-T 뺌 (DS-0058, Q8)\n- 영향 화면: 없음 (정책으로 찾은 화면은 모두 같은 메뉴 · 이번에 고치지 않기로 한 Management Popup, 또는 Run-time 열과 상관없는 화면)\n\n규칙 점검: 1단계 마침 점검 기입, 2단계 절차 1 ~ 5 지킴. 절차 6 질문 1(정책 수정 범위)로 멈춤\n작업 기준: basis 2026-12-09 15:34 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서"
   },
   "uid": "BC4T-R026",
   "case": "",
