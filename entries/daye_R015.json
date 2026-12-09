@@ -2,8 +2,8 @@
   "id": "daye_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-09T09:41:55+09:00",
+  "status": "보류",
+  "at": "2026-12-09T09:45:20+09:00",
   "createdAt": "2026-12-08T10:43:38+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,41 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서",
-  "note": "Q4 답(13으로 맞춤) 반영 · 작업 기록 이어 읽는 중\n\n작업 기준: basis 2026-12-08 12:10 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 4단계 · 20261202-서보경-pcr-plate — Q4 답(STAT 13으로 맞춤)을 반영하고 기계 검사를 통과했습니다. 사용자 확인 목록이 모두 풀려 UX 확정을 여쭙니다.\n\n[답해 주실 것]\nQ10 PCR Plate 메뉴 화면 4개를 최종으로 UX 확정할까요?\n  - 확정함\n      고르면: 4단계 「UX 확정 (2026-12-09)」을 적고 업데이트 메모(재설계 후 변경 내역)를 만든 뒤 언어셋 정리로 넘어갑니다.\n  - 아직\n      고르면: 고객 검토 등을 기다립니다. 바뀐 것이 없습니다.\n  질문 대기 Q1 ~ Q4 · 변경 확인 C1 ~ C32 · 검토 질의 1이 모두 풀렸습니다. 기계 검사 뒤 고친 화면이 없어 「기계 검사 한 번 더」는 묻지 않습니다.\n  근거: 4단계 절차 3 · 요청자 확인 10\nQ11 이번 작업을 UI팀 작업 대상으로 둘까요? (Q10이 「아직」이면 답하지 않아도 됨)\n  - 대상 (추천, 요소가 더해지고 화면 표기 글자가 바뀜)\n      고르면: 바뀐 화면 표기 글자를 UI팀에 넘길 것으로 만듭니다(케이스 3이라 글자만).\n  - 대상 아님 (지금 값)\n      고르면: UI팀에 넘기지 않고, 언어셋 정리 뒤 UI 확정 해당 없음으로 닫습니다.\n  바뀐 것: PCR Plate (T) 노출 개수 Dropdown · Pagination 추가 / 열 이름 Sample → Product / Status 목록에서 Not Tested 뺌 / 일자 유형 Start Date/Time → Start Date / 안내 문구 No results found. 추가 / PCR Plate (L) Export Popup 서브 문구 끝 마침표 / Details 케이스 Module 이름 표기 PCR Setup (1) 등 / Details (L) Product Total → Total Products / Details 케이스 목록 머리 Sample Type · Kit. 디자인 화면은 읽지 않아 그 글자를 쓰는 디자인 화면은 보지 못했습니다. 케이스 3이라 Ver은 묻지 않습니다.\n  근거: C1 · C3 · C6 · C10 · C13 · C20 · C21 · C24 · C27, 4단계 절차 3 순서 3 · 요청자 확인 11\n\n[한 일]\n- 작업 기록: 질문 대기 Q4 풀림(13으로 맞춤) → 변경 확인 C32 더함(맞음, Q4의 답)\n- 화면 MD 4개(TI-SPT-03 · LI-SPT-03 · TI-SPT-03-01 · LI-SPT-03-01): 화면 예시 글자 1행 STAT 13\n- Figma PCR Plate (T · L) 목록 · Details (T · L) 왼쪽 목록 첫 행(PL0006001): STAT 21 → 13\n- Figma Details (T · L): 사용자 확인 라벨 Q4 · 사용자 확인 목록 지움(남은 항목 없음)\n- 기계 검사(고친 4화면): 화면 MD = Figma · 질문/변경 표시 · 예시 값 · 글자 넘침 통과\n- 언어셋 대조 미리 찾기: 화면 표기 글자가 모두 언어셋 DB에 같은 글자로 있고 번역이 갈리는 줄이 없어 물을 것 없음\n- 5단계 정책 반영(DS-0051 cids 더하기)과 부딪치는 정책 문서 없음\n- 기획 진행 표시: 케이스 3이라 바꾸지 않음\n\n규칙 점검: 4단계 절차 1 순서 3 · 4 · 6 지킴 (그린 화면 4개는 값 한 칸 · 표시 지우기라 화면 나눠 그리기 안 함 - 한 호출로 고침)\n\n작업 기준: basis 2026-12-08 12:10 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "5478:15030",
+      "name": "TI-SPT-03"
+    },
+    {
+      "nodeId": "5482:868",
+      "name": "LI-SPT-03"
+    },
+    {
+      "nodeId": "5485:1563",
+      "name": "TI-SPT-03-01"
+    },
+    {
+      "nodeId": "5491:8718",
+      "name": "LI-SPT-03-01"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q10 ~ Q11에 답해 주세요",
+    "options": [
+      {
+        "label": "Q10: 확정함 / Q11: 대상"
+      },
+      {
+        "label": "Q10: 아직"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-08T11:17:44+09:00",
