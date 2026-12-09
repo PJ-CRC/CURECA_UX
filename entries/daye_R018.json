@@ -3,7 +3,7 @@
   "kind": "request",
   "team": "cureca",
   "status": "보류",
-  "at": "2026-12-09T17:36:47+09:00",
+  "at": "2026-12-09T17:42:48+09:00",
   "createdAt": "2026-12-09T17:16:22+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,7 +18,7 @@
   "type": "",
   "layout": "",
   "text": "SMTP Setting_tobe 작업 이어서 진행 (작업 기록 20261202-서보경-smtp-setting, 4단계부터)",
-  "note": "케이스 3 · 4단계 절차 1 · 20261202-서보경-smtp-setting — Q2 ~ Q10 · C1 · C2 답을 화면 MD · Figma에 반영했고, Q1만 다시 여쭙니다.\n\n[답해 주실 것]\nQ1 Use SMTP Feature를 Enable로 쓰다가 Disable로 바꾸면, 끈 상태를 어떻게 저장할까요?\n  - Disable도 [Save]로 저장\n      고르면: Disable로 바꾸면 [Save]가 켜지고, 누르면 Confirm_010 → 저장됩니다(#5 활성 조건을 고침).\n  - 바꾸는 순간 자동 저장\n      고르면: Disable을 누르면 [Save] 없이 바로 저장됩니다.\n  - 지금 그대로\n      고르면: Disable이면 [Save]가 꺼져 있어, 한 번 Enable로 저장한 뒤에는 Disable로 되돌려 저장할 수 없습니다(SMTP가 계속 켜진 채 남음).\n  - 고객에게 물음\n      고르면: 표시를 남기고 논의 대상으로 올립니다.\n  여쭤 주신 대로 처음 쓰는 경우(기본 Disable)에는 [Save]가 필요 없습니다. 걸리는 것은 이미 Enable로 저장해 쓰다가 끄려는 경우입니다.\n  근거: TI-STN-06 #1 · #5 · 반영 대기 TI-STN-06-R02 · PD-0002(팀 논의 대기) · POL-SYS-003 규칙 4\n\n[한 일]\n- #5 [Save]: 저장하지 않고 다른 메뉴로 이동 시 Confirm_016 노출을 더함 (Q2, C4). Alert 카탈로그 Confirm_016 사용 화면에 TI-STN-06 더함\n- #3-1 [Verify]: 화면 진입 시 · User ID 또는 Password 변경 시 안내 메시지 미노출을 더함 (Q5, C5)\n- #3 SMTP Authentication: Authentication Status가 Disable이면 User ID · Password 비활성을 더하고, 케이스 Case 3(Authentication Status Disable) 화면을 새로 그림 (Q6, C6)\n- 결과 상자: 기존 화면 색으로 맞춤(성공 초록 · 실패 주황) (Q9)\n- 지금 그대로: Q3(영역 안 문구로 안내) · Q8 · Q10\n- Q4 · Q7: 지금 그대로, 개발 쪽에서 확인 후 대응. 반영 대기 TI-STN-06-R01 · R03은 제외로 닫음\n- C1 · C2: 맞음\n- Figma: 풀린 항목의 사용자 확인 라벨 · 목록을 지움(Q1만 남음)\n\n[다음]\n- Q1 답을 반영한 뒤 기계 검사를 하고, 기획 진행 표시를 정리합니다.\n\n규칙 점검: 4단계 절차 1 순서 3 지킴(변경 확인 줄 → 화면 MD → Figma). 기계 검사는 Q1이 남아 아직 안 함(절차 1 순서 4). 답 받은 차례에 질문을 먼저 올리지 않고 반영을 마친 뒤 올림 — 「대기」 상태에서 다른 세션이 같은 요청을 잡지 않게\n작업 기준: basis 2026-12-07 18:06 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 UX가이드_Common-UX-가이드 · 기준데이터 glossary · 화면 정의서 screens\n",
+  "note": "케이스 3 · 4단계 절차 1 마침 · 20261202-서보경-smtp-setting — Q1 답을 반영해 사용자 확인 목록이 모두 풀렸고 기계 검사를 통과했습니다. UX 확정 여부를 여쭙니다.\n\n[답해 주실 것]\n| 번호 | 질문 | 고를 것 | 답마다 하는 일 | 추천 | 근거 |\n| --- | --- | --- | --- | --- | --- |\n| Q5 | 사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 하시겠습니까? | 확정 / 아직 | 확정: 재설계 후 변경 내역 메모를 만들고 UX 확정을 기입한 뒤 언어셋 정리로 넘어감 · 아직: 고객 UX 검토 등을 기다림 | | 4단계 절차 3 |\n| Q6 | 이번 변경을 UI팀에 넘겨 디자인 화면을 고치게 할까요? (Q5가 「아직」이면 답하지 않아도 됨) | 대상 / 대상 아님 | 대상: 바뀐 화면 표기 글자 · 새 상태를 UI팀에 넘김 · 대상 아님: UI팀에 넘기지 않음 | 대상 (화면 표기 글자가 바뀌고 새 상태 화면이 생김) | Case 2 Use SMTP Settings → Use SMTP Feature (C3) · Case 3 Authentication Status Disable 추가 (C6) |\n\n- 마지막 기계 검사 뒤 고친 화면이 없어, 확정해도 기계 검사를 다시 묻지 않습니다. 케이스 3이라 Ver은 기존 그대로(2.1.11)입니다.\n- 디자인 화면은 읽지 않아, 디자인 화면에서 이 글자를 쓰는 곳은 보지 못했습니다.\n\n[한 일]\n- Q1 답(Disable도 [Save]로 저장): #5 「Use SMTP Feature 설정 값이 Disable인 경우 비활성화」에 빨간 취소선, 「Use SMTP Feature를 Enable에서 Disable로 변경한 경우 활성화」를 더함 (C7)\n- 정책을 바꾸는 답이라 논의 대상 DS-0060을 「결정」으로 만듦(예전 PD-0002를 옮김). POL-SYS-003 규칙 4는 5단계 완료 때 고칩니다\n- Figma: 마지막 사용자 확인 라벨과 사용자 확인 목록을 지움. 패널이 길어져 기획 프레임 높이를 1102로 늘리고 케이스 프레임 · 섹션을 맞춤\n- 기계 검사 (TI-STN-06 · Case): 통과 — 글자 넘침 · 패널 높이 · 번호 표시 자리 · 레이어 · 섹션 크기 · 케이스 1:1 · 화면 MD = Figma · 남은 라벨 없음\n- 기획 진행 표시: 케이스 3이라 바꾸지 않음\n\n[참고]\n- Case 3 화면은 이번 작업에서 그린 Case 1-1 화면을 복제해 상태만 바꿨습니다(asis 프레임 복제 아님).\n\n규칙 점검: 4단계 절차 1 순서 3 ~ 6 지킴(변경 확인 → 화면 MD → Figma, 기계 검사 통과). UX 확정 · UI 작업 줄은 연달아 묻는 확인이라 한 번에 물음\n작업 기준: basis 2026-12-07 18:06 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 UX가이드_Common-UX-가이드 · 기준데이터 glossary · 화면 정의서 screens\n",
   "shot": "",
   "shots": [],
   "images": [],
@@ -34,19 +34,13 @@
   ],
   "marks": [],
   "ask": {
-    "q": "Q1 Use SMTP Feature를 Enable로 쓰다가 Disable로 바꾸면, 끈 상태를 어떻게 저장할까요?",
+    "q": "Q5 ~ Q6에 답해 주세요",
     "options": [
       {
-        "label": "Disable도 [Save]로 저장"
+        "label": "추천대로 진행"
       },
       {
-        "label": "바꾸는 순간 자동 저장"
-      },
-      {
-        "label": "지금 그대로"
-      },
-      {
-        "label": "고객에게 물음"
+        "label": "아직 (검토 기다림)"
       }
     ],
     "free": true
