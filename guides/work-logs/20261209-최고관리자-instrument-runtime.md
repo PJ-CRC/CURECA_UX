@@ -29,7 +29,7 @@ started: 2026-12-09
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 시작 (케이스 1, TI-INS-02-T · LI-INS-02-T Module 목록 Run-time(h) 열 없앰)
+이어서 작업할 곳: 3단계 · 화면 MD 모두 씀, TI-INS-02-T부터 그릴 차례 (다시 읽을 곳: `flow/3-design-case1.md` 4-1 흐름 · 4-3 · `flow/3-design.md` 4-4 / 작업 기록 "설계" 화면별 작업 · "변경 확인" C1)
 
 ## 요청
 - 「여기서 run time 부분 컬럼 제거해줘」 - Workbench 요청 R026 (최고관리자, 2026-12-09 15:33, 페이지 Instrument_tobe(완료), 프레임 지정 없음)
@@ -153,6 +153,7 @@ started: 2026-12-09
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | Module 목록 열 Module · Connected · Status · Door · Enabled · Run-time(h) · Event | Run-time(h) 열 제거, 디스크립션 Run-time 항목 · 집계 정의 · 정책 참고 POL-EQP-005 빨간 취소선 | Run-time(h) → 없음 | TI-INS-02-T · LI-INS-02-T #1 | 요청 R026 (최고관리자, 2026-12-09), DS-0058 | O | O | |
 
 ## 검토 질의
 
