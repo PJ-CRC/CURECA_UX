@@ -75,7 +75,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | 2 | Tube Info | Name Tube 3 · Manufacturer - · Model - · Catalog No. - · Height (mm) 100.000 · Cap Size (mm) 13.000 · Body Size (mm) 13.000 · Bottom Type Flat | 기존 원본 (`3543:619556`, 치수 필수 표시는 뺌 C7) |
 | 2 | Socket Type | 배지 G14 · Group Socket G10 · No. 4 | 기존 원본 (`3543:619556`) |
 | 2 | Sample Type | Type Swab | 기존 원본 (`3543:619556`, Type 필수 표시는 뺌 C1) |
-| 2 | Note | Typing test · 0 / 200 Characters | 기존 원본 (`3543:619556`) |
+| 2 | Notes | Typing test · 0 / 200 Characters | 기존 원본 (`3543:619556`) |
 
 ## 화면 표기 글자
 
@@ -109,7 +109,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | No. | 화면 2 | LID-STN-146 |
 | Sample Type | 화면 2 | LID-STN-023 |
 | Type | 화면 2 | LID-EVT-004 |
-| Note | 화면 2 | |
+| Notes | 화면 2 | LID-EVT-033 |
 | / 200 Characters | 화면 2 | LID-EVT-035 |
 | None | 화면 2 (Bottom Type · No. 값, 저장된 값이 보임) | LID-STN-268 |
 | Flat | 화면 2 | LID-STN-339 |
