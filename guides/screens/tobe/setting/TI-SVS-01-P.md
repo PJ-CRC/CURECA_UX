@@ -20,7 +20,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 
 - T/L 차이: T-IOS에만 [Add] · [Delete] · [Modify]와 Modify 화면이 있음. L-IOS(LI-SVS-01-P)는 보기만(Row 선택 · 닫기). 상세 코드 칸 이름은 T · L 모두 `LIS Tube Code`(2026-12-09 Q2 답)
 - 기획 프레임이 2개입니다: 보기(디스크립션 0 ~ 5)와 Modify(디스크립션 0 ~ 6). asis(`3543:618372` · `3543:618663`)와 같게 두 프레임을 차례로 둡니다.
-- 호출하는 화면: Confirm_036 (보기 4 [Delete]), Confirm_012 (Modify 1 이탈 · 5 [Cancel]), Confirm_010 (Modify 6 [Save])
+- 호출하는 화면: Confirm_036 (보기 4 [Delete]), Confirm_012 (Modify 1 이탈 · 5 [Cancel]), Confirm_010 · Alert_058 (Modify 6 [Save])
 - 호출되는 곳: [TI-SVS-01] 3 [Add] · 4-1 [상세 보기]
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음 (TI-SVS-01-P-R01, 이번 작업에서 반영 중)
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -126,7 +126,8 @@ Modify 프레임
 - Default : 비활성화
 - 활성화 조건 : 필수 항목 <span style="color:red">(System Code, Name, Socket Type의 Group · No.)</span> 모두 입력 시, 활성화
 - 선택 시 Confirm 노출 : Confirm_010
-  - <span style="color:red">System Code 또는 입력한 LIS Code가 다른 Tube와 같으면 저장하지 않음</span>
+  - <span style="color:red">System Code 또는 입력한 LIS Tube Code가 다른 Tube와 같으면 저장하지 않음</span>
+    - <span style="color:red">Alert 노출 : Alert_058</span>
   - 저장 완료 Case) View 화면으로 전환
   - 신규 생성 Case) 아래 정의에 따름
     - 신규 Row 목록 최상단 노출 & 활성화
@@ -153,6 +154,7 @@ Modify 프레임
 | 보기 4 | Confirm | Confirm_036 | [Delete] 버튼 선택 시 | Delete 선택 시 → 선택한 항목 삭제 / Cancel 선택 시 → 해당 Confirm 닫힘, 선택 유지 |
 | Modify 1 · 5 | Confirm | Confirm_012 | 신규 생성 · 편집 화면 이탈, [Cancel] 버튼 선택 시 | Continue 선택 시 → 데이터 유지 & Alert_019 / Close 선택 시 → 해당 Alert 닫힘 |
 | Modify 6 | Confirm | Confirm_010 | [Save] 버튼 선택 시 | OK 선택 시 → 데이터 저장 & Alert_017 노출 / Close 선택 시 → 해당 Alert 닫힘 |
+| Modify 6 | Alert | Alert_058 | 저장 시 System Code 또는 입력한 LIS Tube Code가 다른 Tube와 같을 때 | OK 선택 시 → 해당 Alert 닫힘, 저장하지 않음, 입력 값 유지 |
 
 ## 화면 예시 글자
 
