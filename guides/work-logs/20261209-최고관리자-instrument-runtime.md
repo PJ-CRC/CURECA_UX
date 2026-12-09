@@ -155,7 +155,7 @@ started: 2026-12-09
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Module 목록 열 Module · Connected · Status · Door · Enabled · Run-time(h) · Event | Run-time(h) 열 제거, 디스크립션 Run-time 항목 · 집계 정의 · 정책 참고 POL-EQP-005 빨간 취소선 | Run-time(h) → 없음 | TI-INS-02-T · LI-INS-02-T #1 | 요청 R026 (최고관리자, 2026-12-09), DS-0058 | O | O | |
+| C1 | Module 목록 열 Module · Connected · Status · Door · Enabled · Run-time(h) · Event | Run-time(h) 열 제거, 디스크립션 Run-time 항목 · 집계 정의 · 정책 참고 POL-EQP-005 빨간 취소선 | Run-time(h) → 없음 | TI-INS-02-T · LI-INS-02-T #1 | 요청 R026 (최고관리자, 2026-12-09), DS-0058 | O | O | 맞음 (2026-12-09) |
 
 ## 검토 질의
 
