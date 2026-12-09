@@ -29,7 +29,7 @@ started: 2026-12-09
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 시작 (화면 설계, 케이스 3)
+이어서 작업할 곳: 3단계 · 화면 MD 모두 씀, TI-STA-05부터 그릴 차례. Workbench 작업 페이지가 PCR Plate_tobe라 그리기 전 멈춤 — 작업 페이지를 SA_Test Forecasting_tobe(작업중)로 바꾼 뒤 그림 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · 4-4 · 4-5 · flow/3-design.md 4-4 · 4-5 · 4-6 / 작업 기록 "설계" 화면별 작업 · "질문 대기" · "변경 확인", 화면 MD screens/tobe/statistical-analysis/TI-STA-05.md)
 
 ## 요청
 
@@ -84,8 +84,8 @@ started: 2026-12-09
 | 1 | 1. 기능 정의가 안 된 요소: Forecast Range를 고르지 않았을 때(Default 미선택) [Apply]를 누를 수 있는지 · 활성 조건이 없음 | TI-STA-05 #1 · #1-2 | 3단계 | 질문 대기 Q3 (POL-STA-005 규칙 1 · 2에 [Apply] 상태 없음) |
 | 2 | 1. 기능 정의가 안 된 요소: 조회했는데 과거 데이터가 없을 때(예측할 데이터 없음) 요약 값 · 차트에 무엇을 보여 주는지 없음 (Case 2 로딩 · Case 3 조회 전만 있음) | TI-STA-05 #2-1 ~ #3-3 · Case 2 · Case 3 | 3단계 | 질문 대기 Q2 (정책 · Common UX에 차트 빈 데이터 없음) |
 | 3 | 1. 기능 정의가 안 된 요소: Predicted Change가 줄어들 때(음수) 표기 · 부호가 없음 | TI-STA-05 #2-3 | 2단계 (POL-STA-005) | 질문 대기 Q1 (POL-STA-005 규칙 4에 부호 · 표기 없음) |
-| 4 | 5. 대상 화면에서 찾은 고칠 점: 2-3 제목이 2-2와 같음 "예측 데이터 요약 정보" (2-3은 Predicted Change 값) | TI-STA-05 #2-3 | 3단계 | 3단계로 |
-| 5 | 5. 대상 화면에서 찾은 고칠 점: Case 4 설명 `예측 범례 선택에 따른` → `예측 기간 선택에 따른` (1-1 제목 "예측 기간 선택에 따른 데이터 표출 안내 툴팁"과 같은 툴팁) | TI-STA-05/Case 4 | 3단계 | 3단계로 |
+| 4 | 5. 대상 화면에서 찾은 고칠 점: 2-3 제목이 2-2와 같음 "예측 데이터 요약 정보" (2-3은 Predicted Change 값) | TI-STA-05 #2-3 | 3단계 | C8 |
+| 5 | 5. 대상 화면에서 찾은 고칠 점: Case 4 설명 `예측 범례 선택에 따른` → `예측 기간 선택에 따른` (1-1 제목 "예측 기간 선택에 따른 데이터 표출 안내 툴팁"과 같은 툴팁) | TI-STA-05/Case 4 | 3단계 | C9 |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -164,6 +164,18 @@ started: 2026-12-09
 
 ## 설계
 
+**화면별 작업**
+
+| 화면 (T · L) | 케이스 | 요건 | 화면 MD | 섹션 | 기획 프레임 | 상태 | 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Test Forecasting (TI-STA-05) · L 없음 | 3 | 1 | `screens/tobe/statistical-analysis/TI-STA-05.md` (2026-12-09 씀) | | | 화면 MD 씀, Figma 그리기 전 (Workbench 작업 페이지 전환 기다림) | |
+
+**찾은 것 (규칙에 없어 판단한 곳)**
+
+- Tooltip 문구 마침표: UX가이드 4장 공통 글자 규칙은 Tooltip 문구에 마침표를 찍지만, POL-STA-005 정의 표의 Tooltip 값(`7d Forecast based on 30d past data` 등)에 마침표가 없어 정책 표기를 따름 (결정표 3-3, 우리 기준 자료 > Common UX)
+- 디스크립션 1 Forecast Range는 asis에서 Square 버튼 3개(Outlined), [Apply]는 Square Filled L, Product는 Form/Dropdown Box로 그려져 있어 `공통 UX 참고`에 COMM-5-c · COMM-5-h를 적음 (Figma에서 다시 확인)
+- Case 2 블록 설명은 C2(Spinner · [Apply] 비활성)대로 씀
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
@@ -178,6 +190,13 @@ started: 2026-12-09
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | Product 선택 옵션 All, RP1, RP2, RP3, PB, GI-V, GI-B1, GI-B2, GI-P, Allplex HPV28, STI-12 (고정 목록) | Product 목록은 All과 Assay Pack으로 등록된 검사 항목(그 사이트가 검사하는 항목 모두, 30개가 모두 나올 수도 있음) | | TI-STA-05 #1 | POL-STA-005 규칙 8, POL-STA-003 규칙 9 | T 단독 | O | |
 | C2 | 데이터 로딩 중 요약 값 '-', 차트 비움 (Case 2) | 로딩 중 화면 가운데 Spinner, 요약 값 '-', [Apply] 비활성 | | TI-STA-05/Case 2 | COMM-5-k Type 1 Spinner | T 단독 | O | |
+| C3 | 요약 라벨 Forcasted Test | Forecasted Test | Forcasted Test → Forecasted Test | TI-STA-05 #2-2 | 반영 대기 TI-STA-05-R01 (오타) | T 단독 | - | 맞음 (오타, 2026-12-09) |
+| C4 | #1 계산 방식 「오늘 포한」 | 「오늘 포함」 | | TI-STA-05 #1 | 반영 대기 TI-STA-05-R02 (오타) | T 단독 | - | 맞음 (오타, 2026-12-09) |
+| C5 | #1 2 Weeks 「15일 미래 데이터 예측」만 | 「2 Weeks의 예측 기간은 14일이 아닌 15일」 줄을 더함 | | TI-STA-05 #1 | 반영 대기 TI-STA-05-R03, POL-STA-005 규칙 7 | T 단독 | - | |
+| C6 | #1 예측 계산 방식(모델) 설명 없음 | 「예측 계산 방식(모델)은 개발에서 관리하므로 디스크립션에 계산식을 적지 않음」 줄을 더함 | | TI-STA-05 #1 | 반영 대기 TI-STA-05-R07, POL-STA-005 규칙 9 | T 단독 | - | |
+| C7 | Predicted Change 예시 5% | 46% (과거 Average 6,504 · 예측 Max 9,500), #2-3에 산출 예시 줄을 더함 | | TI-STA-05 #2-3 | 반영 대기 TI-STA-05-R06 | T 단독 | O | |
+| C8 | #2-3 제목 「예측 데이터 요약 정보」(#2-2와 같음) | 「예측 변화율 정보 (Predicted Change)」 | | TI-STA-05 #2-3 | 1단계 뒤 단계용 확인 항목 4, 언어셋 LID-STA-044 Predicted Change(예측 변화율) | T 단독 | - | 맞음 (오타, 2026-12-09) |
+| C9 | Case 4 설명 「예측 범례 선택에 따른」 | 「예측 기간 선택에 따른」 | | TI-STA-05/Case 4 | 1단계 뒤 단계용 확인 항목 5, #1-1 제목 | T 단독 | - | 맞음 (오타, 2026-12-09) |
 
 ## 검토 질의
 
