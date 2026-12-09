@@ -1,4 +1,4 @@
-| 이대로 진행 · 2단계로 (2026-12-08) || 반영 (2026-12-08) || 안 1 기존 삭제 확인 창 같이 씀 — Confirm_036 (2026-12-08) || Tube Setting (2026-12-08) || Tube Setting Details (2026-12-08) |---
+---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · Tube Setting (SVS)
