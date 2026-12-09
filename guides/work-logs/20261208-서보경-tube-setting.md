@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5373-273140 (작업방 UX-AI-TEST · Tube Setting_tobe(작업중) 페이지)
 test: false
 basis_start: 2026-12-08 10:30 · history d950d731d
-basis:
+basis: 2026-12-09 14:17 · history 40406280f
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-07 13:28
+  policy: CURECA 정책서 @2026-12-09 10:23
+  glossary: 기준데이터 @2026-12-09 10:04
+  screens: 화면 정의서 @2026-12-09 10:58
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:15
 started: 2026-12-08
 ---
 # 작업 기록: Tube Setting 메뉴를 tobe 페이지로 옮겨 다시 그리기
