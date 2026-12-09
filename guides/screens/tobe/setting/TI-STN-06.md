@@ -21,7 +21,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - T/L 차이: T-IOS 단독 (T-IOS 시스템 전용 메뉴, 짝 화면 없음)
 - 호출하는 화면: 없음 ([Save] 선택 시 Confirm_010)
 - 호출되는 곳: LNB > Setting > SMTP Setting. 계정 생성 · 수정 시 안내 메일 발송에 쓰임([TI-STN-05-01-P], [TI-STN-05-02-P])
-- 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음 (TI-STN-06-R01 · R02 · R03, 이번 작업에서 반영 중)
+- 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음 (TI-STN-06-R02 이번 작업에서 반영 중, R01 · R03은 제외 2026-12-09)
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
@@ -54,8 +54,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
     - Enable 또는 Disable 중 단일 선택 가능
   - User ID
   - Password
+- <span style="color:red">동작</span>
+  - <span style="color:red">Authentication Status가 Disable일 경우 User ID, Password 비활성화</span>
 - 공통 UX 참고 : COMM-5-q, COMM-5-t, COMM-5-i
 - 정책 참고 : POL-SYS-003
+- <span style="color:red">케이스 참고 : TI-STN-06/Case > Case 3</span>
 
 **3-1  [Verify] 버튼**
 - 정의
@@ -66,8 +69,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
   - 버튼 선택 시 계정 일치 여부에 따른 안내 메시지 노출
     - 일치 : User ID and Password verified successfully.
     - 불일치 : Invalid User ID or Password. Please check and try again.
+  - <span style="color:red">아래 경우 안내 메시지 미노출</span>
+    - <span style="color:red">화면 진입 시</span>
+    - <span style="color:red">User ID 또는 Password 변경 시</span>
 - 정책 참고 : POL-SYS-003
-- 케이스 참고 : TI-STN-06/Case > Case 1, TI-STN-06/Case > Case 2
+- 케이스 참고 : TI-STN-06/Case > Case 1, TI-STN-06/Case > Case 2<span style="color:red">, TI-STN-06/Case > Case 3</span>
 
 **4  Security Method 설정 영역(Radio Button)**
 - 동작
@@ -87,6 +93,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
   - Use SMTP Feature 설정 값이 Disable인 경우 비활성화
   - 선택 시 Confirm 노출 : Confirm_010
   - <span style="color:red">Confirm_010에서 OK 선택 시 저장 후 Alert 노출 : Alert_017</span>
+  - <span style="color:red">변경 사항을 저장하지 않고 다른 메뉴로 이동 시 Confirm 노출 : Confirm_016</span>
 - 공통 UX 참고 : COMM-5-c
 - 정책 참고 : POL-SYS-003
 - 케이스 참고 : TI-STN-06/Case > Case 1, TI-STN-06/Case > Case 2
@@ -115,12 +122,24 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - [Verify] 버튼 Disabled 상태
 - [Save] 버튼 Disabled 상태
 
+### Case 3. SMTP 인증 사용 여부가 Disable일 경우
+
+- 디스크립션 번호 : 3, 3-1
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 요청자 (질문 대기 Q6의 답, 2026-12-09)
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 3-1. Authentication Status Disable
+
+- User ID, Password 입력란 Disabled 상태
+- [Verify] 버튼 Disabled 상태
+
 ## Alert · Confirm · Toast
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
 | 5 | Confirm | Confirm_010 | [Save] 선택 시 | OK 선택 시 → 데이터 저장 & Alert_017 노출 / Close 선택 시 → 해당 Alert 닫힘 |
 | 5 | Alert | Alert_017 | Confirm_010에서 OK 선택 후 저장 완료 시 | OK 선택 시 → 해당 Alert 닫힘 |
+| 5 | Confirm | Confirm_016 | 변경 사항을 저장하지 않고 다른 메뉴로 이동 시 | Leave 선택 시 → 클릭한 메뉴로 이동 / Cancel 선택 시 → 해당 Alert 닫힘 |
 
 ## 화면 예시 글자
 
@@ -128,7 +147,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | --- | --- | --- | --- |
 | - | 화면 제목 | SMTP Setting | 기존 원본 (`SMTP Setting_asis` TI-STN-06 `3543:595113`) |
 | 1 | Use SMTP Feature 선택 값 | Enable | 기존 원본 (`3543:595156` Selected) |
-| 2 | SMTP Server | \\192.168.0.100\data\csv | 기존 원본 (`3543:595119`), 반영 대기 TI-STN-06-R01은 질문 대기 Q7로 둠 |
+| 2 | SMTP Server | \\192.168.0.100\data\csv | 기존 원본 (`3543:595119`), 반영 대기 TI-STN-06-R01은 질문 대기 Q7 답으로 제외(지금 그대로) |
 | 2 | Port Number | 464 | 기존 원본 (`3543:595122`) |
 | 3 | 검증 안내 메시지 | User ID and Password verified successfully. | 기존 원본 (`3543:595132`), 디스크립션 (3-1) 일치 문구 |
 | 3 | Authentication Status 선택 값 | Enable | 기존 원본 (`3543:595137` Selected) |
@@ -137,27 +156,28 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | 4 | Encryption 선택 값 | None | 기존 원본 (`3543:595165`), POL-SYS-003 규칙 3 기본값 None |
 | Case 1-1 | 검증 안내 메시지 | Invalid User ID or Password. Please check and try again. | 기존 원본 케이스 (`3543:595242` Case 1), 디스크립션 (3-1) 불일치 문구 |
 | Case 2-1 | Use SMTP Feature 선택 값 | Disable | 기존 원본 케이스 (`3543:595242` 두 번째 Case) |
+| Case 3-1 | Use SMTP Feature · Authentication Status 선택 값 | Enable · Disable | 요청자 (Q6의 답) |
 
 ## 화면 표기 글자
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| SMTP Setting | 화면 제목 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| Use SMTP Feature | 화면 1 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| Enable | 화면 1 · 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| Disable | 화면 1 · 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| SMTP Server | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| Port Number | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| SMTP Authentication | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
+| SMTP Setting | 화면 제목 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| Use SMTP Feature | 화면 1 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| Enable | 화면 1 · 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| Disable | 화면 1 · 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| SMTP Server | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| Port Number | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| SMTP Authentication | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
 | User ID and Password verified successfully. | 화면 3 · 디스크립션 3-1 | |
 | Invalid User ID or Password. Please check and try again. | 디스크립션 3-1 · 케이스 Case 1-1 | |
-| Authentication Status | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| User ID | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| Password | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| Verify | 화면 3-1 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| Security Method | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| Encryption | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| None | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| STARTTLS | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| SSL/TLS | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| Save | 화면 5 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
+| Authentication Status | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| User ID | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| Password | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| Verify | 화면 3-1 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| Security Method | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| Encryption | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| None | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| STARTTLS | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| SSL/TLS | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| Save | 화면 5 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |

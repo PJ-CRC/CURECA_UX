@@ -256,4 +256,4 @@ started: 2026-12-02
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: Alert_017 — 사용 화면에 TI-STN-06 더함 (`alert/alert-catalog.csv`, 2026-12-07 3단계). Confirm_010은 이미 TI-STN-06이 있음
+- 고친 카탈로그 줄: Alert_017 — 사용 화면에 TI-STN-06 더함 (`alert/alert-catalog.csv`, 2026-12-07 3단계). Confirm_010은 이미 TI-STN-06이 있음 / Confirm_016 — 사용 화면에 TI-STN-06 더함 (2026-12-09 4단계, Q2의 답)
