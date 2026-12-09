@@ -26,10 +26,10 @@ started: 2026-12-08
 | 1. 시작 · 요건 정의 | 2026-12-08 | 요청자 확인 (2026-12-08) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-08 | 요청자 확인 (2026-12-08) | 논의 대상 DS-0047 · DS-0049 결정, DS-0048 종료 (하지 않음) |
 | 3. 화면 설계 | 2026-12-08 | 기계 검사 통과 (2026-12-08) | 질문 대기 Q1 ~ Q4 · 변경 확인 C1 ~ C8 (확인 대기), 요청자 확인 Q24 (예외) |
-| 4. 수정 · 확인 | | | UX 확정 (2026-12-09) · 내부 검토 반영 (요청자 정다예 확정, R017 Q25 답, 검토 질의 없음). 기계 검사 한 번 더는 묻지 않음 (절차 1 기계 검사 뒤 고친 화면 없음). 업데이트 메모 `재설계 후 변경 내역` 2개 (fill J340 TI-INF-03-01 · J341 TI-INF-03-02, 회색 #E5E5E5). 기획 진행 표시는 케이스 3이라 바꾸지 않음. UI 확정 해당 없음 (요건 1 UI 작업 `대상 아님`, 요청자 확인 Q26) |
+| 4. 수정 · 확인 | | | UX 확정 (2026-12-09) · 내부 검토 반영 (요청자 정다예 확정, R017 Q25 답, 검토 질의 없음). 기계 검사 한 번 더는 묻지 않음 (절차 1 기계 검사 뒤 고친 화면 없음). 업데이트 메모 `재설계 후 변경 내역` 2개 (TI-INF-03-01 5687:1752 · TI-INF-03-02 5687:1754, 회색 #E5E5E5. 채우기 J340 · J341이 플러그인 Figma 연결 오류로 실패해 use_figma로 만듦). 언어셋 정리함 (2026-12-09, 요청자 확인 Q27 · Q28 답 대기). 기획 진행 표시는 케이스 3이라 바꾸지 않음. UI 확정 해당 없음 (요건 1 UI 작업 `대상 아님`, 요청자 확인 Q26) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 사용자 확인 목록 반영함 (Q1 ~ Q4 → C28 ~ C31, C1 ~ C8 맞음, Q24 지금 그대로, 2026-12-09) · 기계 검사 통과 · 미해결 항목 없음, 절차 3 UX 확정 물음 Q25 · UI 작업 줄 Q26 보냄, 답 기다림 (다시 읽을 곳: flow/4-revise-verify.md 절차 3 순서 4 ~ 8 · 절차 4 / 작업 기록 "변경 확인" (업데이트 메모 O 줄) · "요청자 확인" · "요건 목록" UI 작업 줄)
+이어서 작업할 곳: 4단계 · UX 확정 기입함 (2026-12-09) · 업데이트 메모 만듦 · 언어셋 정리함, UI 확정 해당 없음 (UI 작업 대상 아님). 요청자 확인 Q27 · Q28 (비슷한 글자) 답 기다림 → 답대로 "언어셋" 절 줄 더하고 화면 MD Language ID 채운 뒤 절차 6 (마침 점검 · 닫음) → 5단계 (다시 읽을 곳: flow/4-revise-verify.md 절차 4 "같은 글자" · 절차 6 · 마침 점검 / 작업 기록 "언어셋" · "요청자 확인")
 
 ## 요청
 
@@ -304,6 +304,50 @@ started: 2026-12-08
 
 ## 언어셋
 
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-INF-03-01 디스크립션 2 | LID-STN-015 | No results found. (C30) | O | 있음 |
+| 신규 | TI-INF-03-02 화면 1-1 | LID-INF-022 | Report ID (C7, 원본에 REPORT ID 없음) | O | 있음 |
+| 신규 | TI-INF-03-02 화면 2-1 | LID-DAS-019 | Not Tested (C23, 원본에 Not tested 없음) | O | 있음 |
+| 신규 | TI-INF-03-02 화면 3-3 | LID-EVT-051 | High-throughput Extraction (C3, 원본에 High-throughoutput Extraction 없음. Universal PCR(1) → Universal PCR (1)은 번호만 달라 같은 글자) | - (공통 미번역 LID-COM-TRM-009) | 있음 |
+| 변경 | TI-INF-03-02 화면 3-3 | LID-EVT-055 | Outbound Trolley → CFX96 (C5, CFX96 (1)은 번호를 빼 CFX96) | - (공통 미번역 LID-COM-TRM-029) | 있음 (LID-EVT-060) |
+| 신규 | TI-INF-03-02 화면 4-3 | LID-EVT-059 | STARlet (C4, 바뀌기 전 Flexible Extraction은 Module 줄에 남음) | - (공통 미번역 LID-COM-TRM-027) | 있음 |
+| 신규 | TI-INF-03-02 케이스 Case 1-1 | LID-INF-041 | Event History (Instrument Type Only) (C31, 원본에 Instrument Error-Level Event History 없음) | O | 있음 |
+| DB 맞춤 (표기) | TI-INF-03-02 화면 4-3 (Run-time 값, C8로 Current Run도 이 모양) | LID-INF-047 | 00h → 00 h (표기 규칙) (화면 29 h · 21,900 h, 띄어쓰기는 화면이 기준) | O | 있음 |
+| DB 맞춤 (CID 추가) | TI-INF-03-01 | LID-STN-006 · LID-IVT-151 | 2개 (Items · {n} items) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-INF-03-02 | LID-RUN-007 · LID-EVT-048 · LID-EVT-049 · LID-EVT-050 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 · LID-SPT-024 · LID-SPT-025 · LID-SPT-033 · LID-SPT-055 · LID-SPT-056 · LID-EVT-054 · LID-EVT-056 · LID-EVT-061 · LID-EVT-057 · LID-STA-059 · LID-STA-057 · LID-STA-058 · LID-EVT-058 · LID-INS-058 | 22개 (T-IOS · Module · Unit · 검사 단계 · 품목 이름) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-INF-03-02 화면 1-2 | | L-IOS | - (공통 미번역) | 공통에 있음 (LID-COM-MEN-044) |
+| DB 맞춤 (추가) | TI-INF-03-02 화면 1-2 | | SG Viewer | - (SW 이름) | 없음 |
+| DB 맞춤 (추가) | TI-INF-03-02 화면 2-2 | | GI | - (검사군 이름) | 없음 |
+| DB 맞춤 (추가) | TI-INF-03-02 화면 2-2 | | HPV | - (검사군 이름) | 없음 |
+| DB 맞춤 (추가) | TI-INF-03-02 화면 2-2 | | RP | - (검사군 이름) | 없음 |
+| DB 맞춤 (추가) | TI-INF-03-02 화면 2-2 | | RTI | - (검사군 이름) | 없음 |
+| DB 맞춤 (추가) | TI-INF-03-02 화면 2-2 | | GI-V, GI-B1, GI-B2, GI-P | - (품목 이름) | 없음 |
+| DB 맞춤 (추가) | TI-INF-03-02 화면 2-2 | | RP1, RP2, RP3, PB | - (품목 이름) | 없음 |
+| DB 맞춤 (추가) | TI-INF-03-02 화면 3-3 | | Pick Up Fail | O | 없음 |
+| DB 맞춤 (추가) | TI-INF-03-02 화면 3-3 | | Open the door | O | 없음 |
+| DB 맞춤 (제거) | TI-INF-03-01 (DB 비고: 검색 플레이스홀더 · 목록 개수 · 테이블 컬럼, 화면에 없음) | LID-INF-016 · LID-EVT-044 · LID-STN-012 | Enter Report ID, Batch ID, Run By · {N} of {M} Items · Details | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-INF-03-02 (DB 비고: 리포트 하단 저작권, 화면에 없음) | LID-INF-037 | Copyright © CURECA™ All Rights Reserved. | - (제거) | 있음 |
+
+- 요청자 확인 Q27 (No ↔ No. LID-STN-146) · Q28 (Instrument Events ( Error / Warning ) ↔ Instrument Events LID-INF-046)은 답을 받은 뒤 위 표에 줄을 더함 (화면 MD Language ID는 비워 둠)
+- 바뀌지 않은 줄은 표에 옮기지 않고 화면 MD Language ID만 채움 (TI-INF-03-01 21칸 · TI-INF-03-02 74칸). LNB(Program · Manual, LID-INF-013 · 014)는 공통 영역이라 보지 않음
+- 화면 MD 표 고침: TI-INF-03-02 「CURECA」 · 「Module Count by Type」 두 줄 → 화면대로 「CURECA (Module Count by Type)」 한 줄, 값 표기 「{n}h {n}m」(Total TAT) · 「{n} h」(Run-time) 줄 더함, CFX96 출처에 화면 3-3 (C5)
+- UI팀에 넘길 것: 만들지 않음 (요건 1 UI 작업 `대상 아님`, 요청자 확인 Q26)
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SG Viewer | txt | - | - | - | - | - | AI 번역 | - |
+| GI | txt | - | - | - | - | - | AI 번역 | - |
+| HPV | txt | - | - | - | - | - | AI 번역 | - |
+| RP | txt | - | - | - | - | - | AI 번역 | - |
+| RTI | txt | - | - | - | - | - | AI 번역 | - |
+| GI-V, GI-B1, GI-B2, GI-P | txt | - | - | - | - | - | AI 번역 | - |
+| RP1, RP2, RP3, PB | txt | - | - | - | - | - | AI 번역 | - |
+| Pick Up Fail | txt | Aufnahme fehlgeschlagen | Falha na coleta | Fallo de recogida | Prelievo non riuscito | Échec de la prise | AI 번역 | DE |
+| Open the door | txt | Öffnen Sie die Tür | Abra a porta | Abra la puerta | Aprire lo sportello | Ouvrez la porte | AI 번역 | IT |
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
@@ -334,6 +378,8 @@ started: 2026-12-08
 | Q24 | 2026-12-08 | 3단계 · 예외 | Run Report (TI-INF-03-01) #1-1 검색 칸 Placeholder 「Report ID, Batch ID, Run By」 대소문자: 공통 글자 규칙(Placeholder는 문장 첫 글자만 대문자)대로 고칠지, 컬럼 이름을 나열한 글이라 그대로 둘지 | TI-INF-03-01 #1-1 | 기존 그대로 「Report ID, Batch ID, Run By」 | 지금 그대로 (2026-12-09) |
 | Q25 | 2026-12-09 | 4단계 · 절차 3 (언제) | 사용자 확인 목록과 질의가 모두 풀림, 최종으로 UX 확정을 할지 | 요건 1 | | 확정 (2026-12-09) |
 | Q26 | 2026-12-09 | 4단계 · 절차 3 순서 3 | UI 작업 줄 (추천 대상: 화면 표기 글자 바뀜 C3 · C4 · C5 · C7 · C8 · C23 · C30 · C31). 케이스 3이라 Ver은 묻지 않음 | 요건 1 | | 대상 아님 (2026-12-09) |
+| Q27 | 2026-12-09 | 4단계 · 절차 4 (비슷한 글자) | 표 머리 「No」와 언어셋 「No.」(LID-STN-146)를 같은 글자로 볼지 | TI-INF-03-02 #2-3 | | |
+| Q28 | 2026-12-09 | 4단계 · 절차 4 (비슷한 글자) | 표 머리 「Instrument Events ( Error / Warning )」와 언어셋 「Instrument Events」(LID-INF-046)를 같은 글자로 볼지 | TI-INF-03-02 #4-3 | | |
 
 ## 이 작업의 논의 대상
 
