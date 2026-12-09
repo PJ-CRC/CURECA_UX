@@ -27,6 +27,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0046](DS-0046.md) | T-IOS Language는 Profile > General에서 고르고 로그인한 계정의 T-IOS에만 적용함 (POL-COM-004) | 내부 | POL-COM-004 | TI-CPW-01-P, TI-STN-02 | 2026-12-07 | 결정 |
 | [DS-0059](DS-0059.md) | 통계 화면 [Export] 저장 방식을 POL-COM-006 규칙 3(T-IOS 웹 브라우저 다운로드)에 맞춰 POL-STA-003 규칙 7을 고침 | 내부 | POL-STA-003, POL-COM-006 | TI-STA-01-01, TI-STA-01-02, TI-STA-02-01 외 13개 | 2026-12-09 | 결정 |
+| [DS-0060](DS-0060.md) | SMTP Setting에서 Use SMTP Feature를 Enable에서 Disable로 바꾼 것도 변경으로 보고 [Save]로 저장함 | 내부 | POL-SYS-003 | TI-STN-06 | 2026-12-09 | 결정 |
 
 ## 5. 보류
 

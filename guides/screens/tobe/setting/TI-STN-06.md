@@ -90,7 +90,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - 동작
   - 최초 설정 포함하여 Use SMTP Feature 설정 값이 Enable인 상태에서 Setting 값 중 하나라도 변경 사항 존재 시 활성화
   - SMTP 계정이 일치하지 않을 경우 비활성화
-  - Use SMTP Feature 설정 값이 Disable인 경우 비활성화
+  - <span style="color:red">~~Use SMTP Feature 설정 값이 Disable인 경우 비활성화~~</span>
+  - <span style="color:red">Use SMTP Feature를 Enable에서 Disable로 변경한 경우 활성화</span>
   - 선택 시 Confirm 노출 : Confirm_010
   - <span style="color:red">Confirm_010에서 OK 선택 시 저장 후 Alert 노출 : Alert_017</span>
   - <span style="color:red">변경 사항을 저장하지 않고 다른 메뉴로 이동 시 Confirm 노출 : Confirm_016</span>
