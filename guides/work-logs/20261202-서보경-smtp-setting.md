@@ -211,7 +211,7 @@ started: 2026-12-02
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | Use SMTP Feature를 Enable에서 Disable로 바꿨을 때 저장 방식 (기존: Disable이면 [Save] 비활성이라 끌 수 없음 / 안 (가) Disable로 바꾸는 순간 자동 저장 / 안 (나) Disable도 변경으로 보고 [Save] 활성화, PD-0002 · POL-SYS-003 규칙 4 · 반영 대기 TI-STN-06-R02). 먼저 그림: 기존 | TI-STN-06 #1 · #5 | PD-0002 (`old-pending`, 대기) | 해당 없음 (T-IOS 단독) | |
+| Q1 | Use SMTP Feature를 Enable에서 Disable로 바꿨을 때 저장 방식 (기존: Disable이면 [Save] 비활성이라 끌 수 없음 / 안 (가) Disable로 바꾸는 순간 자동 저장 / 안 (나) Disable도 변경으로 보고 [Save] 활성화, PD-0002 · POL-SYS-003 규칙 4 · 반영 대기 TI-STN-06-R02). 먼저 그림: 기존 | TI-STN-06 #1 · #5 | DS-0060 (결정, PD-0002에서 옮김) | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: Disable도 [Save]로 저장 (안 (나)) → C7, DS-0060 결정 |
 | Q2 | 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 떠날 때 Confirm_016(Leave without saving?) 노출 여부 (기존: 디스크립션에 없음 / 같은 Setting 메뉴 POL-SYS-002 규칙 5는 Confirm_016을 보여 줌). 먼저 그림: 기존 | TI-STN-06 #5 | | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: 노출 → C4 |
 | Q3 | [Verify] 결과 안내 방식 (기존: SMTP Authentication 아래 문구로 성공 "User ID and Password verified successfully." · 실패 "Invalid User ID or Password. Please check and try again." / Common UX COMM-5-w Type 2: 성공은 완료 Toast, 오류는 Alert · Confirm). 먼저 그림: 기존 | TI-STN-06 #3-1 · Case 1 (계정 불일치) | | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: 지금 그대로 (Q9의 영역 안 문구 상자로 안내) |
 | Q4 | Port Number 입력 조건 (기존: "입력 조건 없음" / 안: 숫자만, 1 ~ 65535, 어긋나면 Error 상태 (COMM-5-w Type 1), 반영 대기 TI-STN-06-R03). 먼저 그림: 기존 | TI-STN-06 #2 | | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: 지금 그대로 (개발 쪽에서 확인 후 대응), 반영 대기 TI-STN-06-R03 제외 |
@@ -232,6 +232,7 @@ started: 2026-12-02
 | C4 | 저장하지 않고 다른 메뉴로 떠날 때 정의 없음 | 변경 사항을 저장하지 않고 다른 메뉴로 이동 시 Confirm_016(Leave without saving?) 노출 | | TI-STN-06 #5 | Q2의 답 | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
 | C5 | [Verify] 안내 메시지를 숨기는 때 정의 없음 | 화면 진입 시 · User ID 또는 Password 변경 시 안내 메시지 미노출 | | TI-STN-06 #3-1 | Q5의 답 | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
 | C6 | Authentication Status가 Disable일 때 정의 없음 | Authentication Status가 Disable이면 User ID · Password 비활성, 케이스 Case 3 (Authentication Status Disable) 추가 | | TI-STN-06 #3 · #3-1 · TI-STN-06/Case Case 3 | Q6의 답 | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
+| C7 | Use SMTP Feature 설정 값이 Disable인 경우 [Save] 비활성화 (Enable에서 Disable로 바꿔도 저장할 수 없음) | Use SMTP Feature를 Enable에서 Disable로 바꾼 경우도 변경으로 보고 [Save] 활성화 (기존 「Disable인 경우 비활성화」 줄은 빨간 취소선) | | TI-STN-06 #5 | Q1의 답 · DS-0060 | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
@@ -252,6 +253,7 @@ started: 2026-12-02
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0060 (PD-0002에서 옮김) | 결정 (2026-12-09, 서보경) | Use SMTP Feature를 Enable에서 Disable로 바꾼 것도 변경으로 보고 [Save]로 저장 (Q1의 답) | POL-SYS-003 규칙 4 고침 |
 
 ## 이 작업이 남긴 것
 
