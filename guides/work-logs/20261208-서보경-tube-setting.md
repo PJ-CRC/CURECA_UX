@@ -325,4 +325,4 @@ started: 2026-12-08
 
 - 재설계 후 변경 내역 메모 (4단계 UX 확정, 2026-12-09): 변경 확인 맞음 · O 줄로 화면마다 만듦. TI-SVS-01 C3 · C6 · C17 · C18 (Figma 5628:3280), TI-SVS-01-P C1 · C3 · C5 · C6 · C8 · C9 · C18 · C20 · C21 (5628:3282, 옮겨 온 v2.1.11 메모 아래, 보기 · Modify 화면으로 나눠 적음), LI-SVS-01 C6 · C17 · C19 (5628:3284), LI-SVS-01-P C1 · C6 · C7 · C21 (5628:3286). C21은 UX 확정 뒤 더함 (2026-12-09). 기획 진행 표시는 케이스 3이라 바꾸지 않음
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: `alert/alert-catalog.csv` Confirm_036 · Alert_017 사용 화면에 TI-SVS-01-P 더함 (2026-12-09, 3단계 4-3의 5). Confirm_009 사용 화면에서 TI-SVS-01-P 빼기는 5단계. `alert/alert-catalog.csv` Alert_058 새 줄 (2026-12-09, 4단계 질문 대기 Q5 답 「새 Alert 만듦」, 사용 화면 TI-SVS-01-P)
+- 고친 카탈로그 줄: `alert/alert-catalog.csv` Confirm_036 · Alert_017 사용 화면에 TI-SVS-01-P 더함 (2026-12-09, 3단계 4-3의 5). Confirm_009 사용 화면에서 TI-SVS-01-P 뺌 (2026-12-09, 5단계 카탈로그만, Figma 표 Confirm_009 줄은 요청자 확인 Q14). `alert/alert-catalog.csv` Alert_058 새 줄 (2026-12-09, 4단계 질문 대기 Q5 답 「새 Alert 만듦」, 사용 화면 TI-SVS-01-P). Alert_017 · Confirm_036 · Alert_058 Figma 반영 (2026-12-09, Alert / Confirm 페이지: Alert_058 줄 5634:107 더함, Alert_017 · Confirm_036 Menu 칸에 TI-SVS-01-P 더함, Alert 섹션 높이 108 늘림)
