@@ -158,7 +158,6 @@ figma:
 
 #### 1-1. 차트 내 특정 시점에 마우스 호버
 
-- 차트 내 특정 시점에 마우스 호버 시 해당 시점의 상세 데이터 Tooltip 노출
 - 1. Chart 상세 데이터 Tooltip
   - 노출 조건 : 차트 내 특정 시점(일별 막대 또는 월별 막대)에 마우스 호버 시 해당 마우스 포인터 위치를 기준으로 Tooltip 노출
 - 1-1. 시점 정보
@@ -186,9 +185,6 @@ figma:
 
 #### 3-1. 최초 진입 (Forecast Range 미선택)
 
-- 요약 정보 값 '-' 노출
-- 차트 영역에 예측 대상 및 기간 선택 안내 문구 노출
-
 ### Case 4. Forecast Range Tooltip
 
 - 디스크립션 번호 : 1-1
@@ -206,8 +202,6 @@ figma:
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
 #### 5-1. Predicted Change 안내 아이콘
-
-- Predicted Change 안내 Tooltip 노출
 
 ## Alert · Confirm · Toast
 
