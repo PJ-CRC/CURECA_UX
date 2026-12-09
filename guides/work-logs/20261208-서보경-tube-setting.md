@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · Tube Setting (SVS)
 cids: [TI-SVS-01, TI-SVS-01-P, LI-SVS-01, LI-SVS-01-P]
@@ -27,7 +27,7 @@ started: 2026-12-08
 | 2. 근거 · 분석 | 2026-12-09 | 요청자 확인 (2026-12-09) | 논의 대상 DS-0050 (결정), 질문 대기 Q1 · Q2, 변경 확인 C1 ~ C7 |
 | 3. 화면 설계 | 2026-12-09 | 기계 검사 통과 (2026-12-09) | 화면 MD 4 · 섹션 4 · 기획 프레임 5 · 케이스 프레임 3, 질문 대기 Q3 ~ Q5 더함, 변경 확인 C8 ~ C16 더함 |
 | 4. 수정 · 확인 | 2026-12-09 | 통과 (2026-12-09) | UX 확정 (2026-12-09) · 내부 검토 반영 (고객 UX 검토 없이 요청자 서보경 확정, 요청자 확인 Q10 · Workbench R018 답), 기계 검사 통과 (2026-12-09, 한 번 더는 검사 뒤 고친 화면이 없어 묻지 않음), UX 확정 뒤 요청자 확인 Q12 답으로 C21 고침, UI 확정 해당 없음 (요건 1 UI 작업 대상 아님, 요청자 확인 Q11) |
-| 5. 완료 | | | |
+| 5. 완료 | 2026-12-09 | 통과 (2026-12-09) | 반영 |
 
 이어서 작업할 곳: 5단계 · 절차 1 최종 확인 보고함 · 절차 2 순서 1 IA (해당 없음) · 2 반영 대기 (TI-SVS-01-R01 · R02 · TI-SVS-01-P-R01 반영 완료 → closed.md) · 3 User Type · Mode (해당 없음) · 4 정책 (POL-TST-009, DS-0050 종료) · 5 언어셋 (setting-tube.md · history.md, 화면 MD ID 채움) · 7 화면 변경 이력 (2줄) · 8 Alert · Confirm 페이지 (Alert_058 · Alert_017 · Confirm_036) 넣음, 요청자 확인 Q14 답 기다림 — 답이 「뺌」이면 Figma Confirm_009 줄 Menu 칸에서 TI-SVS-01-P를 빼고 Q14 답 기입, 그다음 절차 3 마침 점검 · 닫기 (다시 읽을 곳: flow/5-done.md 절차 2 순서 9 · 절차 3 / 작업 기록 "요청자 확인")
 
@@ -314,7 +314,7 @@ started: 2026-12-08
 | Q11 | 2026-12-09 | 4단계 · 절차 3번 순서 3 | 요건 1 UI 작업 줄 (Claude 안: 대상 — 요소 추가 · 배치 변경 C3 · C18, 화면 표기 글자 변경 C1 · C6 · C7 · C18 · C19 등). 기계 검사 한 번 더는 절차 1번 검사 뒤 고친 화면이 없어 묻지 않음, Ver은 케이스 3이라 묻지 않음 | 요건 1 | | 대상 아님 (2026-12-09) |
 | Q12 | 2026-12-09 | 4단계 · 예외 (절차 4 비슷한 글자) | Tube Setting Details 메모 항목 이름: 화면 「Note」, 언어셋 DB 「Notes」(Event History와 함께 쓰는 줄) | TI-SVS-01-P 화면 3 · Modify, LI-SVS-01-P 화면 2 · LID-EVT-033 | 언어셋 줄을 정하지 않고 화면은 Note 그대로 | DB 글자로 - 화면을 Notes로 고침 (2026-12-09) → C21 |
 | Q13 | 2026-12-09 | 4단계 · 예외 (절차 4 비슷한 글자) | Cap Size · Body Size 입력 안내: 화면 「Enter cap size」 · 「Enter body size」, 언어셋 DB 「Enter Size」(두 칸 공용) | TI-SVS-01-P 화면 Modify 2 · LID-STN-350 | 언어셋 줄을 정하지 않고 화면은 그대로 | 칸마다 따로 - 다른 글자, 화면 그대로 · Enter cap size · Enter body size 새 줄, LID-STN-350은 DB 맞춤 (제거) (2026-12-09) |
-| Q14 | 2026-12-09 | 5단계 · 절차 2 순서 8 (Alert · Confirm 페이지 고치는 범위 밖) | Alert / Confirm 페이지 Confirm_009(로컬 드라이브 경고) 줄의 사용 화면에서 TI-SVS-01-P를 뺄지 (카탈로그에서는 뺌, 페이지 표는 CID를 더하기만 정해져 있음) | Alert / Confirm 페이지 Confirm 표 Confirm_009 줄 (4180:33300) | 그대로 둠 (Setting (LI-STN-02, TI-SVS-01-P)) | |
+| Q14 | 2026-12-09 | 5단계 · 절차 2 순서 8 (Alert · Confirm 페이지 고치는 범위 밖) | Alert / Confirm 페이지 Confirm_009(로컬 드라이브 경고) 줄의 사용 화면에서 TI-SVS-01-P를 뺄지 (카탈로그에서는 뺌, 페이지 표는 CID를 더하기만 정해져 있음) | Alert / Confirm 페이지 Confirm 표 Confirm_009 줄 (4180:33300) | 그대로 둠 (Setting (LI-STN-02, TI-SVS-01-P)) | 뺌 - Setting (LI-STN-02) (2026-12-09) |
 
 ## 이 작업의 논의 대상
 
@@ -325,5 +325,5 @@ started: 2026-12-08
 ## 이 작업이 남긴 것
 
 - 재설계 후 변경 내역 메모 (4단계 UX 확정, 2026-12-09): 변경 확인 맞음 · O 줄로 화면마다 만듦. TI-SVS-01 C3 · C6 · C17 · C18 (Figma 5628:3280), TI-SVS-01-P C1 · C3 · C5 · C6 · C8 · C9 · C18 · C20 · C21 (5628:3282, 옮겨 온 v2.1.11 메모 아래, 보기 · Modify 화면으로 나눠 적음), LI-SVS-01 C6 · C17 · C19 (5628:3284), LI-SVS-01-P C1 · C6 · C7 · C21 (5628:3286). C21은 UX 확정 뒤 더함 (2026-12-09). 기획 진행 표시는 케이스 3이라 바꾸지 않음
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: `alert/alert-catalog.csv` Confirm_036 · Alert_017 사용 화면에 TI-SVS-01-P 더함 (2026-12-09, 3단계 4-3의 5). Confirm_009 사용 화면에서 TI-SVS-01-P 뺌 (2026-12-09, 5단계 카탈로그만, Figma 표 Confirm_009 줄은 요청자 확인 Q14). `alert/alert-catalog.csv` Alert_058 새 줄 (2026-12-09, 4단계 질문 대기 Q5 답 「새 Alert 만듦」, 사용 화면 TI-SVS-01-P). Alert_017 · Confirm_036 · Alert_058 Figma 반영 (2026-12-09, Alert / Confirm 페이지: Alert_058 줄 5634:107 더함, Alert_017 · Confirm_036 Menu 칸에 TI-SVS-01-P 더함, Alert 섹션 높이 108 늘림)
+- 다른 화면의 반영 대기 항목: 없음 (영향 화면 없음, DS-0050 6절 반영 대기 항목 없음)
+- 고친 카탈로그 줄: `alert/alert-catalog.csv` Confirm_036 · Alert_017 사용 화면에 TI-SVS-01-P 더함 (2026-12-09, 3단계 4-3의 5). Confirm_009 사용 화면에서 TI-SVS-01-P 뺌 (2026-12-09, 5단계, 요청자 확인 Q14 답 「뺌」으로 Figma 표 Confirm_009 줄 Menu 칸 4180:33316도 뺌 — Figma 반영 (2026-12-09)). `alert/alert-catalog.csv` Alert_058 새 줄 (2026-12-09, 4단계 질문 대기 Q5 답 「새 Alert 만듦」, 사용 화면 TI-SVS-01-P). Alert_017 · Confirm_036 · Alert_058 Figma 반영 (2026-12-09, Alert / Confirm 페이지: Alert_058 줄 5634:107 더함, Alert_017 · Confirm_036 Menu 칸에 TI-SVS-01-P 더함, Alert 섹션 높이 108 늘림)
