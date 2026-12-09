@@ -274,8 +274,10 @@ started: 2026-12-08
 | 변경 | TI-SVS-01-P 화면 Modify 2 | LID-STN-347 | Enter Model → Enter model (표기 규칙) | O | 있음 (LID-STN-347, 표기만 다름) |
 | 변경 | TI-SVS-01-P 화면 Modify 2 | LID-STN-348 | Enter Catalog No. → Enter catalog no. (표기 규칙) | O | 있음 (LID-STN-348, 표기만 다름) |
 | 변경 | TI-SVS-01-P 화면 Modify 2 | LID-STN-349 | Enter Height → Enter height (표기 규칙) | O | 있음 (LID-STN-349, 표기만 다름) |
-| 미정 (요청자 확인 Q13) | TI-SVS-01-P 화면 Modify 2 | | Enter cap size · Enter body size (언어셋 DB: Enter Size LID-STN-350, Cap · Body 공용) | O | 미정 (비슷한 글자) |
-| 미정 (요청자 확인 Q12) | TI-SVS-01-P 화면 3 · 화면 Modify · LI-SVS-01-P 화면 2 | | Note (언어셋 DB: Notes LID-EVT-033) | O | 미정 (비슷한 글자) |
+| 신규 | TI-SVS-01-P 화면 Modify 2 | | Enter cap size | O | 없음 (요청자 확인 Q13 「칸마다 따로」 - 공용 Enter Size LID-STN-350과 다른 글자) |
+| 신규 | TI-SVS-01-P 화면 Modify 2 | | Enter body size | O | 없음 (요청자 확인 Q13 「칸마다 따로」 - 공용 Enter Size LID-STN-350과 다른 글자) |
+| DB 맞춤 (제거) | TI-SVS-01-P (DB 비고: 플레이스홀더. Cap·Body 공용) | LID-STN-350 | Enter Size | - (제거) | 있음 (화면은 칸마다 따로, Q13) |
+| 신규 | TI-SVS-01-P 화면 3 · 화면 Modify · LI-SVS-01-P 화면 2 | LID-EVT-033 | Notes (화면 Note → Notes, C21 · 요청자 확인 Q12) | O | 있음 (LID-EVT-033, Tube Setting 메뉴 파일 ref 줄 · CID 있음) |
 | 제거 | LI-SVS-01 케이스 Case 1-1 | LID-STN-331 | Click Add to create a new setting. | - (제거) | 있음 (CID 칸에 LI-SVS-01 없음, DB 그대로) |
 | DB 맞춤 (CID 추가) | TI-SVS-01 | LID-STN-006 | 1개 (Items) | DB 그대로 | 있음 |
 | DB 맞춤 (CID 추가) | TI-SVS-01-P · LI-SVS-01-P | LID-STN-320 · LID-EVT-022 · LID-STN-016 · LID-STN-006 · LID-STN-325 · LID-STN-010 · LID-STN-012 · LID-INF-033 (Group, Information 메뉴 · 기준 밖), TI-SVS-01-P만 LID-STN-042, LI-SVS-01-P만 LID-STN-322 · LID-STN-324 | 11개 | DB 그대로 | 있음 |
@@ -289,6 +291,8 @@ started: 2026-12-08
 | Tube Setting Details | title | Details der Tube-Einstellung | Detalhes da Configuração de Tube | Detalles de la Configuración de Tube | Dettagli Impostazione Tube | Détails du paramètre de tube | AI 번역 | ES |
 | LIS Tube Code | txt | LIS-Tube-Code | Código de Tube LIS | Código de Tube LIS | Codice Tube LIS | Code de tube LIS | AI 번역 | PT · ES |
 | Socket G{n} | txt | - | - | - | - | - | AI 번역 | - |
+| Enter cap size | txt | Kappengröße eingeben | Insira o tamanho da tampa | Introduzca el tamaño de la tapa | Inserisci dimensione tappo | Saisissez la taille du bouchon | AI 번역 | ES |
+| Enter body size | txt | Korpusgröße eingeben | Insira o tamanho do corpo | Introduzca el tamaño del cuerpo | Inserisci dimensione corpo | Saisissez la taille du corps | AI 번역 | ES |
 
 - 공통 글자 규칙으로 언어셋 5줄의 표기를 화면에 맞춤: Enter Name · Enter Manufacturer · Enter Model · Enter Catalog No. · Enter Height → 첫 글자만 대문자 (Placeholder, 3단계 C11)
 - UI팀에 넘길 것: 만들지 않음 — 요건 1 UI 작업 `대상 아님` (요청자 확인 Q11)
