@@ -2,11 +2,11 @@
   "id": "brex-01_R025",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-09T16:03:56+09:00",
+  "status": "대기",
+  "at": "2026-12-09T16:06:10+09:00",
   "createdAt": "2026-12-09T15:49:07+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R025",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,30 +18,25 @@
   "type": "요청",
   "layout": "",
   "text": "Statistical Analysis ㄴ Event 메뉴 옮겨줘(케이스3)\n\n이전 작업페이지 :https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-468809&t=A24gth7iZYatL0sD-1",
-  "note": "케이스 3 · 1 ~ 2단계 · 20261209-서보경-sa-event — 1단계 답(Q1 ~ Q11)을 반영하고 2단계 정책 대조를 마쳤습니다. 정책 문장 하나를 정해 주세요.\n\n**[2단계] 근거를 확인해 주세요**\n- 지나가는 단계 1 → 2 → 3 → 4 → 5 · 요건 1 읽은 강도: 케이스 3 (다시 그리기), 바뀐 것 없음\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ12 정책서 > POL-STA-003 통계 필터, Legend, Table, Export 공통 (규칙 7) [Export] 저장 방식을 어떻게 적을까요?\n  - 이대로 결정 (추천, POL-COM-006 규칙 3과 같게)\n      고르면: 「[Export]를 누르면 화면에 보이는 데이터를 .csv 파일로 내보냄. … 파일 형식과 저장 방식은 POL-COM-006을 따름(T-IOS는 웹 브라우저 다운로드로 바로 내려받음).」 화면은 1단계 Q8 답대로 브라우저 다운로드로 그립니다.\n  - 논의 중으로 둠\n      고르면: 「[Export]를 누르면 OS 파일 탐색기에서 저장 경로와 파일 이름을 정해 .csv 파일로 내보냄.」 그대로 두고, 화면은 브라우저 다운로드로 그리되 질문 대기로 표시합니다.\n  POL-STA-003 규칙 7은 OS 파일 탐색기, POL-COM-006 규칙 3(DS-0019, 2026-11-30)은 T-IOS 웹 브라우저 다운로드로 서로 다릅니다. DS-0019는 POL-STA-003을 고치지 않았습니다. 정책서는 5단계 완료 때 고칩니다.\n  근거: DS-0059 · POL-STA-003 규칙 7 · POL-COM-006 규칙 3 · DS-0019\n  (답을 받으면 3단계 화면 설계로 바로 넘어갑니다)\n\n[대조 결과 — 기존 화면이 정책과 다름 (3단계에서 정책대로 그림, 4단계에서 맞음 / 되돌림 확인)]\n- C1 #0 건수 세는 기준: Status 무관 · Error와 Warning 합계 (POL-STA-006)\n- C2 Legend Module 기준일 때 Module 없는 Event(System 등)는 뺌 (POL-STA-006 규칙 5)\n- C3 [Export] 웹 브라우저 다운로드 · .csv (POL-COM-006)\n- C4 Date Range Monthly → Daily 종료일 = 종료월 말일과 어제 중 이른 날짜 (POL-STA-002 규칙 3)\n- C5 Legend 모두 해제 시 안내 문구와 함께 차트 범례 영역 숨김 (POL-STA-003 규칙 3)\n- C6 항목 순서: 마스터 코드 순서 → Common UX 정렬 규칙, 없으면 오름차순 (POL-STA-003 규칙 10)\n- C7 Module 이름 띄어쓰기 · 오타 (Consumable Storage (1), PCR Setupe(3) → PCR Setup (3) 등)\n- C8 ~ C11 Skeleton 참고 · 용어 · Table 화면 설명 · LNB TIOS → T-IOS (1단계 답 · 용어집)\n\n[정책에 없음]\n- 조회 기간에 Event가 하나도 없을 때 Chart · 합계 표시 → 질문 대기 Q1 (기존대로 0으로 먼저 그림)\n\n[정책 수정 범위]\n- POL-STA-003 규칙 7 바꿈 → 논의 대상 DS-0059 (위 Q12)\n\n[영향 화면] 2단계에서 더한 것 없음 (다른 통계 화면의 [Export]는 DS-0019 반영 대기 항목으로 이미 있음)\n[요건 목록에 더한 화면] 없음\n\n[한 일]\n- 1단계: 반영 대기 15개 항목을 「작업 중 (20261209-서보경-sa-event)」으로, TI-STA-08-01-R07 변경 후를 Q10 안으로 채움, 1단계 마침 점검 기입\n- 2단계: POL-STA-001 · 002 · 003 · 006, POL-COM-006, POL-EVT-001, 권한 표, 상태값 · Module 기준 자료, Common UX Skeleton · Tooltip을 읽고 대조\n- 논의 대상 DS-0059 만듦 (논의 중), 논의 리스트 다시 만듦\n- 작업 기록에 근거 · 질문 대기 Q1 · 변경 확인 C1 ~ C11 · 용어 목록 기입\n\n규칙 점검: 1단계 마침 점검 지킴, 2단계 절차 1 ~ 5 작업규칙대로 진행(마침 점검은 Q12 답을 받은 뒤 기입)\n작업 기준: basis 2026-12-09 15:50 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q12 POL-STA-003 규칙 7 [Export] 저장 방식을 어떻게 적을까요?",
-    "options": [
-      {
-        "label": "이대로 결정"
-      },
-      {
-        "label": "논의 중으로 둠"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-09T15:58:45+09:00",
       "by": "서보경",
       "q": "Q1 ~ Q11에 답해 주세요",
       "text": "Q1: 안대로 넣음\nQ2: 안대로 넣음\nQ3: 안대로 넣음\nQ4: 안대로 넣음\nQ5: 안대로 넣음\nQ6: 안대로 넣음\nQ7: 안대로 넣음\nQ8: 안대로 넣음\nQ9: 안대로 넣음\nQ10: 안대로 넣음\nQ11: 이대로 진행"
+    },
+    {
+      "at": "2026-12-09T16:06:10+09:00",
+      "by": "서보경",
+      "q": "Q12 POL-STA-003 규칙 7 [Export] 저장 방식을 어떻게 적을까요?",
+      "text": "Q12: 이대로 결정"
     }
   ],
   "raws": [
@@ -59,8 +54,8 @@
   "work": "20261209-서보경-sa-event",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-09T15:52:11+09:00",
-    "text": "케이스 3 · 1단계 · 20261209-서보경-sa-event — Event 메뉴 화면 2개의 요건 목록을 정리했습니다. 아래를 확인해 주세요.\n\n**[1단계] 요건 목록을 확인해 주세요**\n- 작업 기록 20261209-서보경-sa-event · 출처 Workbench R025 · 지나가는 단계 1 → 2 → 3 → 4 → 5\n\n**1. 요건 목록**\n- 요건 1. Event 메뉴를 SA_Event_asis에서 SA_Event_tobe로 옮겨 다시 그림 (옮겨 다시 그림 · UI 작업 대상 아님(기본, 4단계에서 다시 정함))\n\n| 대상 화면 | 케이스 | 작업 대상 | 근거 |\n| --- | --- | --- | --- |\n| Event Trend - Chart (TI-STA-08-01) | 3 | O | IA Statistical Analysis > Event |\n| Event Trend - Table (TI-STA-08-02) | 3 | O | IA Statistical Analysis > Event |\n\n- 짝 화면 없음 (T-IOS 단독)\n\n**2. 찾았지만 대상 아님** — 없음. 바뀌는 글자 · Common UX 요소 · 호출 관계가 없음\n**3. 영향 화면** — 없음. 같은 글자 · Common UX 번호 · 호출 관계로 찾았으나 다른 메뉴에서 맞춰 고칠 화면이 없음\n\n**4. 예상 비용 · 시간** — 화면 2개 · 케이스 3 기준 약 $7 · 10분 (케이스 3 기록 8건 평균)\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요. 아래는 이번 두 화면에 쌓여 있는 반영 대기 항목입니다.\n\nQ1 화면 이름을 IA에 맞추는 항목을 어떻게 할까요?\n  - 안대로 넣음 (추천, IA는 이미 고쳐져 있음)\n      고르면: 화면 이름 Event Trend - Chart / Table로 그리고, 항목은 이번 작업에서 반영 완료로 닫습니다.\n  - 이번엔 안 함\n      고르면: 항목을 대기로 둡니다.\n  예전 IA 이름 「Event 통계 - Chart / Table」를 Event Trend로 바꾸자는 항목인데 IA는 이미 그렇게 바뀌어 있습니다.\n  근거: TI-STA-08-01-R01 · TI-STA-08-02-R01 · ia/change-requests.md 4\n\nQ2 메뉴 위치(Statistical Analysis > Event)를 IA에 맞추는 항목을 어떻게 할까요?\n  - 안대로 넣음 (추천, IA는 이미 고쳐져 있음)\n      고르면: 경로 Statistical Analysis > Event 그대로 그리고 반영 완료로 닫습니다.\n  - 이번엔 안 함\n      고르면: 항목을 대기로 둡니다.\n  근거: TI-STA-08-01-R02 · ia/change-requests.md 1\n\nQ3 Event 건수를 세는 기준을 디스크립션에 넣을까요?\n  - 안대로 넣음 (추천, 정책서에 있음)\n      고르면: #0 「Event Status(Open, Closed)와 관계없이 세고, Error와 Warning은 나누지 않고 합계로 보여 줌」\n  - 바꾸지 않음\n      고르면: #0 「이벤트 발생 건수 = 조회 기간 내 발생한 Error, Warning 건수의 총합」 그대로\n  - 이번엔 안 함\n  근거: TI-STA-08-01-R03 · TI-STA-08-02-R02 · POL-STA-006 정의 · 규칙 5\n\nQ4 Legend를 Module로 볼 때 Module이 없는 Event를 어떻게 보여 줄까요?\n  - 안대로 넣음 (추천, 정책서에 있음)\n      고르면: Legend 설명에 「Module 기준으로 볼 때 Module이 없는 Event(System 등)는 빼고 보여 줌」\n  - 바꾸지 않음\n      고르면: 설명 없음 (지금 그대로)\n  - 이번엔 안 함\n  근거: TI-STA-08-01-R04 · TI-STA-08-02-R02 · POL-STA-006 규칙 5\n\nQ5 디스크립션의 「이벤트 · 모듈」을 Event · Module로 바꿀까요?\n  - 안대로 넣음 (추천, 용어집 표준어)\n      고르면: 디스크립션 「Event 발생 건수」 · 「Module별」\n  - 바꾸지 않음\n      고르면: 「이벤트 발생 건수」 · 「모듈별」 그대로\n  - 이번엔 안 함\n  근거: TI-STA-08-01-R05 · glossary/terms.csv\n\nQ6 Module 이름 표기를 띄어 쓸까요?\n  - 안대로 넣음 (추천, 기준데이터 표기)\n      고르면: Legend · 합계 · 표: Consumable Storage (1)\n  - 바꾸지 않음\n      고르면: Consumable Storage(1)\n  - 이번엔 안 함\n  근거: TI-STA-08-01-R06 · TI-STA-08-02-R04 · glossary/terms.csv Module\n\nQ7 [Export] 설명에 파일 형식을 적을까요?\n  - 안대로 넣음 (추천, 정책서에 있음)\n      고르면: 두 화면 [Export] 설명에 「내보내는 파일 형식은 .csv」 (Chart 화면은 이미 .csv라 그대로)\n  - 바꾸지 않음\n  - 이번엔 안 함\n  근거: TI-STA-08-01-R08 · TI-STA-08-02-R05 · POL-COM-006\n\nQ8 [Export]를 누르면 파일을 어떻게 저장하나요?\n  - 안대로 넣음 (추천, 논의 결정)\n      고르면: 「웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)」\n  - 바꾸지 않음\n      고르면: 「클릭 시 OS 파일 탐색기가 호출되어 사용자가 저장 경로 및 파일명을 지정하여 다운로드」 그대로\n  - 이번엔 안 함\n  근거: TI-STA-08-01-R09 · TI-STA-08-02-R06 · DS-0019 · POL-COM-006\n\nQ9 Table 화면에도 Date Range · Legend · [Export] 설명을 넣을까요?\n  - 안대로 넣음 (추천)\n      고르면: Table 화면 패널에 세 영역 번호와 「TI-STA-08-01 #4 · #5 · #6과 같음」\n  - 바꾸지 않음\n      고르면: Table 화면에는 세 영역 설명 없음 (지금 그대로)\n  - 이번엔 안 함\n  근거: TI-STA-08-02-R03\n\nQ10 불러오는 동안 보이는 화면의 참고를 무엇으로 적을까요? (정책 · 기준 자료에 정해진 글이 없어 Claude가 안을 만든 항목)\n  - 안대로 넣음 (추천, Common UX에 Skeleton이 있음)\n      고르면: #0 「최초 진입 후 데이터를 불러오는 동안 Skeleton 노출 (공통 UX 참고 : COMM-5-k Type 2 Skeleton)」\n  - 바꾸지 않음\n      고르면: 「참고 : TI-STA-05_Skeleton」 그대로 (TI-STA-05는 Test Forecasting 화면)\n  - 직접 적음\n  - 이번엔 안 함\n  근거: TI-STA-08-01-R07 · common-ux/comm-index.md COMM-5-k\n\nQ11 위 요건 목록과 흐름대로 진행할까요?\n  - 이대로 진행\n      고르면: 2단계(정책 · 기준 자료 대조)로 넘어가 이어서 진행합니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 요건 목록을 고친 뒤 다시 확인받습니다.\n\n[한 일]\n- 작업 기록 work-logs/20261209-서보경-sa-event.md 만듦\n- asis 화면 MD 2개 읽음 (케이스 Case 1 ~ 4 · Module 모양 프레임 포함)\n- To-Be 화면 MD 2개 빈 틀로 만듦\n- 겹치는 다른 작업: 없음\n\n규칙 점검: 1단계 절차 1 ~ 5 작업규칙대로 진행, 마침 점검은 답을 받은 뒤 기입\n작업 기준: basis 2026-12-09 15:50 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
+    "at": "2026-12-09T16:03:56+09:00",
+    "text": "케이스 3 · 1 ~ 2단계 · 20261209-서보경-sa-event — 1단계 답(Q1 ~ Q11)을 반영하고 2단계 정책 대조를 마쳤습니다. 정책 문장 하나를 정해 주세요.\n\n**[2단계] 근거를 확인해 주세요**\n- 지나가는 단계 1 → 2 → 3 → 4 → 5 · 요건 1 읽은 강도: 케이스 3 (다시 그리기), 바뀐 것 없음\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ12 정책서 > POL-STA-003 통계 필터, Legend, Table, Export 공통 (규칙 7) [Export] 저장 방식을 어떻게 적을까요?\n  - 이대로 결정 (추천, POL-COM-006 규칙 3과 같게)\n      고르면: 「[Export]를 누르면 화면에 보이는 데이터를 .csv 파일로 내보냄. … 파일 형식과 저장 방식은 POL-COM-006을 따름(T-IOS는 웹 브라우저 다운로드로 바로 내려받음).」 화면은 1단계 Q8 답대로 브라우저 다운로드로 그립니다.\n  - 논의 중으로 둠\n      고르면: 「[Export]를 누르면 OS 파일 탐색기에서 저장 경로와 파일 이름을 정해 .csv 파일로 내보냄.」 그대로 두고, 화면은 브라우저 다운로드로 그리되 질문 대기로 표시합니다.\n  POL-STA-003 규칙 7은 OS 파일 탐색기, POL-COM-006 규칙 3(DS-0019, 2026-11-30)은 T-IOS 웹 브라우저 다운로드로 서로 다릅니다. DS-0019는 POL-STA-003을 고치지 않았습니다. 정책서는 5단계 완료 때 고칩니다.\n  근거: DS-0059 · POL-STA-003 규칙 7 · POL-COM-006 규칙 3 · DS-0019\n  (답을 받으면 3단계 화면 설계로 바로 넘어갑니다)\n\n[대조 결과 — 기존 화면이 정책과 다름 (3단계에서 정책대로 그림, 4단계에서 맞음 / 되돌림 확인)]\n- C1 #0 건수 세는 기준: Status 무관 · Error와 Warning 합계 (POL-STA-006)\n- C2 Legend Module 기준일 때 Module 없는 Event(System 등)는 뺌 (POL-STA-006 규칙 5)\n- C3 [Export] 웹 브라우저 다운로드 · .csv (POL-COM-006)\n- C4 Date Range Monthly → Daily 종료일 = 종료월 말일과 어제 중 이른 날짜 (POL-STA-002 규칙 3)\n- C5 Legend 모두 해제 시 안내 문구와 함께 차트 범례 영역 숨김 (POL-STA-003 규칙 3)\n- C6 항목 순서: 마스터 코드 순서 → Common UX 정렬 규칙, 없으면 오름차순 (POL-STA-003 규칙 10)\n- C7 Module 이름 띄어쓰기 · 오타 (Consumable Storage (1), PCR Setupe(3) → PCR Setup (3) 등)\n- C8 ~ C11 Skeleton 참고 · 용어 · Table 화면 설명 · LNB TIOS → T-IOS (1단계 답 · 용어집)\n\n[정책에 없음]\n- 조회 기간에 Event가 하나도 없을 때 Chart · 합계 표시 → 질문 대기 Q1 (기존대로 0으로 먼저 그림)\n\n[정책 수정 범위]\n- POL-STA-003 규칙 7 바꿈 → 논의 대상 DS-0059 (위 Q12)\n\n[영향 화면] 2단계에서 더한 것 없음 (다른 통계 화면의 [Export]는 DS-0019 반영 대기 항목으로 이미 있음)\n[요건 목록에 더한 화면] 없음\n\n[한 일]\n- 1단계: 반영 대기 15개 항목을 「작업 중 (20261209-서보경-sa-event)」으로, TI-STA-08-01-R07 변경 후를 Q10 안으로 채움, 1단계 마침 점검 기입\n- 2단계: POL-STA-001 · 002 · 003 · 006, POL-COM-006, POL-EVT-001, 권한 표, 상태값 · Module 기준 자료, Common UX Skeleton · Tooltip을 읽고 대조\n- 논의 대상 DS-0059 만듦 (논의 중), 논의 리스트 다시 만듦\n- 작업 기록에 근거 · 질문 대기 Q1 · 변경 확인 C1 ~ C11 · 용어 목록 기입\n\n규칙 점검: 1단계 마침 점검 지킴, 2단계 절차 1 ~ 5 작업규칙대로 진행(마침 점검은 Q12 답을 받은 뒤 기입)\n작업 기준: basis 2026-12-09 15:50 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
   },
   "uid": "JKSB-R025",
   "case": "",
