@@ -81,33 +81,40 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Tube Setting | 화면 제목 | |
-| LIS Code | 화면 검색 영역 · 화면 목록 | |
-| Enter LIS code | 화면 검색 영역 | |
-| System Code | 화면 검색 영역 · 화면 목록 · 화면 2 | |
-| Enter system code | 화면 검색 영역 | |
-| Reset | 화면 검색 영역 | |
-| Search | 화면 검색 영역 | |
-| Items | 화면 목록 | |
-| Tube Name | 화면 목록 | |
-| Socket Type | 화면 목록 · 화면 2 | |
-| Height (mm) | 화면 목록 · 화면 2 | |
-| Cap Size (mm) | 화면 목록 · 화면 2 | |
-| Body Size (mm) | 화면 목록 · 화면 2 | |
-| Modified Date/Time | 화면 목록 | |
-| Details | 화면 목록 | |
+| Tube Setting | 화면 제목 | LID-STN-320 |
+| LIS Code | 화면 검색 영역 · 화면 목록 | LID-STN-321 |
+| Enter LIS code | 화면 검색 영역 | LID-STN-322 |
+| System Code | 화면 검색 영역 · 화면 목록 · 화면 2 | LID-STN-323 |
+| Enter system code | 화면 검색 영역 | LID-STN-324 |
+| Reset | 화면 검색 영역 | LID-EVT-022 |
+| Search | 화면 검색 영역 | LID-STN-016 |
+| Items | 화면 목록 | LID-STN-006 |
+| Tube Name | 화면 목록 | LID-STN-325 |
+| Socket Type | 화면 목록 · 화면 2 | LID-STN-326 |
+| Height (mm) | 화면 목록 · 화면 2 | LID-STN-327 |
+| Cap Size (mm) | 화면 목록 · 화면 2 | LID-STN-328 |
+| Body Size (mm) | 화면 목록 · 화면 2 | LID-STN-329 |
+| Modified Date/Time | 화면 목록 | LID-STN-010 |
+| Details | 화면 목록 | LID-STN-012 |
 | Tube Setting Details | 화면 2 | |
-| Code Info | 화면 2 | |
+| Code Info | 화면 2 | LID-STN-333 |
 | LIS Tube Code | 화면 2 | |
-| Tube Info | 화면 2 | |
-| Name | 화면 2 | |
-| Manufacturer | 화면 2 | |
-| Model | 화면 2 | |
-| Catalog No. | 화면 2 | |
-| Bottom Type | 화면 2 | |
-| Group | 화면 2 | |
-| No. | 화면 2 | |
-| Sample Type | 화면 2 | |
-| Type | 화면 2 | |
+| Tube Info | 화면 2 | LID-STN-334 |
+| Name | 화면 2 | LID-STN-046 |
+| Manufacturer | 화면 2 | LID-STN-335 |
+| Model | 화면 2 | LID-STN-336 |
+| Catalog No. | 화면 2 | LID-STN-337 |
+| Bottom Type | 화면 2 | LID-STN-338 |
+| Group | 화면 2 | LID-INF-033 |
+| No. | 화면 2 | LID-STN-146 |
+| Sample Type | 화면 2 | LID-STN-023 |
+| Type | 화면 2 | LID-EVT-004 |
 | Note | 화면 2 | |
-| / 200 Characters | 화면 2 | |
+| / 200 Characters | 화면 2 | LID-EVT-035 |
+| None | 화면 2 (Bottom Type · No. 값, 저장된 값이 보임) | LID-STN-268 |
+| Flat | 화면 2 | LID-STN-339 |
+| Round (U-bottom) | 화면 2 (Bottom Type 값, 저장된 값이 보임) | LID-STN-340 |
+| Conical (V-bottom) | 화면 2 (Bottom Type 값, 저장된 값이 보임) | LID-STN-341 |
+| Skirted Conical | 화면 2 (Bottom Type 값, 저장된 값이 보임) | LID-STN-342 |
+| Custom | 화면 2 (Bottom Type 값, 저장된 값이 보임) | LID-STN-343 |
+| Socket G{n} | 화면 2 (n = 10 · 20 · 30 · 40 · 50) | |
