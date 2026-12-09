@@ -2,11 +2,11 @@
   "id": "daye_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-09T09:33:09+09:00",
+  "status": "진행 중",
+  "at": "2026-12-09T09:33:35+09:00",
   "createdAt": "2026-12-08T10:43:38+09:00",
   "by": "정다예",
-  "doneBy": "정다예",
+  "doneBy": "Claude",
   "pc": "DAYE",
   "reqId": "R015",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,44 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서",
-  "note": "",
+  "note": "4단계 사용자 확인 답(Q1 · Q9) 반영 이어서 진행\n\n작업 기준: basis 2026-12-08 12:10 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-)",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "5485:1563",
-      "name": "TI-SPT-03-01"
-    },
-    {
-      "nodeId": "5488:2675",
-      "name": "TI-SPT-03-01/Case"
-    },
-    {
-      "nodeId": "5491:8718",
-      "name": "LI-SPT-03-01"
-    },
-    {
-      "nodeId": "5491:9163",
-      "name": "LI-SPT-03-01/Case"
-    },
-    {
-      "nodeId": "5478:15030",
-      "name": "TI-SPT-03"
-    },
-    {
-      "nodeId": "5480:917",
-      "name": "TI-SPT-03/Case"
-    },
-    {
-      "nodeId": "5482:868",
-      "name": "LI-SPT-03"
-    },
-    {
-      "nodeId": "5482:1089",
-      "name": "LI-SPT-03/Case"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
