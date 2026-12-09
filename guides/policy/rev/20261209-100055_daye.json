@@ -1,0 +1,13 @@
+{
+  "rev": "20261209-100055_daye",
+  "by": "정다예",
+  "at": "2026-12-09T10:00:55+09:00",
+  "note": "직접 수정(자동 기록): 걸린 화면(cids)에 PCR Plate Details(TI-SPT-03-01 · LI-SPT-03-01)를 더함. 규칙 문장은 그대로",
+  "base": "20261208-103455_daye",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "smp/POL-SMP-002.md",
+  "orig": true,
+  "auto": true
+}
