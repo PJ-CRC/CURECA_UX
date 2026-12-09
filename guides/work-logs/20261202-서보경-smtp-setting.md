@@ -1,4 +1,4 @@
----
+---undefined 2026-12-09 서보경: 노출 → C4 2026-12-09 서보경: 지금 그대로 (Q9의 영역 안 문구 상자로 안내) 2026-12-09 서보경: 지금 그대로 (개발 쪽에서 확인 후 대응), 반영 대기 TI-STN-06-R03 제외 2026-12-09 서보경: 두 경우(User ID · Password를 다시 바꿀 때, 화면에 들어왔을 때) → C5 2026-12-09 서보경: 비활성 → C6 2026-12-09 서보경: 지금 그대로 (개발 쪽에서 확인 후 대응), 반영 대기 TI-STN-06-R01 제외 2026-12-09 서보경: 지금 그대로 (개발 쪽에서 확인 후 대응) 2026-12-09 서보경: 기존 화면대로 (성공 초록 · 실패 주황, 기존 원본 색으로 덮어씀) 2026-12-09 서보경: 지금 그대로 (확인 완료) |||||||||
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · SMTP Setting (STN)
@@ -98,9 +98,9 @@ started: 2026-12-02
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 화면 예시 값 (화면) | SMTP Setting (TI-STN-06) | TI-STN-06-R01 | SMTP Server 예시 값이 파일 경로("\\192.168.0.100\data\csv") | 서버 주소 예시로 (예: smtp.example.com) | 반영 (2026-12-02, 요청자 확인 1: 3단계 질문 대기로 그림) |
+| 1 화면 예시 값 (화면) | SMTP Setting (TI-STN-06) | TI-STN-06-R01 | SMTP Server 예시 값이 파일 경로("\\192.168.0.100\data\csv") | 서버 주소 예시로 (예: smtp.example.com) | 제외 (2026-12-09, 바꾸지 않음 — Q7 답: 개발 쪽에서 확인 후 대응) |
 | 2 Disable 저장 방식 (PD-0002, POL-SYS-003 규칙 4) | SMTP Setting (TI-STN-06) | TI-STN-06-R02 | 5 Use SMTP Feature를 Enable에서 Disable로 바꿔 저장하는 경우 [Save]가 비활성화되어 끌 수 없음 | 팀 논의 후 정함 | 반영 (2026-12-02, 요청자 확인 2: 3단계 질문 대기로 그림) |
-| 3 무엇으로 바꿀지 아직 정해지지 않은 항목 (헌법 8조) | SMTP Setting (TI-STN-06) | TI-STN-06-R03 | 2 "입력 조건 없음" (Port Number 형식) | 숫자만 등 조건 확인 | 반영 (2026-12-02, 요청자 확인 3) |
+| 3 무엇으로 바꿀지 아직 정해지지 않은 항목 (헌법 8조) | SMTP Setting (TI-STN-06) | TI-STN-06-R03 | 2 "입력 조건 없음" (Port Number 형식) | 숫자만 등 조건 확인 | 제외 (2026-12-09, 바꾸지 않음 — Q4 답: 개발 쪽에서 확인 후 대응) |
 
 - 묶음 1 · 2는 "변경 후"에 바뀔 글 · 동작이 정해져 있지 않아 항목으로 꺼내 안을 붙여 물음(요청자 확인 1 · 2)
 - 묶음 3(`대기 (확인 필요)`)은 정책 · 기준데이터로 풀릴 수 있어, "반영"이면 2단계로 넘김(요청자 확인 3)
@@ -226,9 +226,12 @@ started: 2026-12-02
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | [Save] → Confirm_010만 적힘 | Confirm_010 OK 뒤 Alert_017(The save is complete.) 노출을 디스크립션에 적음 | | TI-STN-06 #5 | (Alert 카탈로그 Confirm_010 버튼 동작) | 해당 없음 (T-IOS 단독) | O | |
-| C2 | 케이스 프레임에 `Case 1.`이 두 번 (계정 불일치 · Disable) | 두 번째 케이스를 Case 2로 (`케이스 참고` 줄도 Case 2로 가리킴) | | TI-STN-06/Case Case 2 · #3-1 · #5 | (원본 번호가 겹침, 뒤 단계용 확인 항목 6, `flow/3-design-case3.md` 4-3의 2) | 해당 없음 (T-IOS 단독) | - | |
+| C1 | [Save] → Confirm_010만 적힘 | Confirm_010 OK 뒤 Alert_017(The save is complete.) 노출을 디스크립션에 적음 | | TI-STN-06 #5 | (Alert 카탈로그 Confirm_010 버튼 동작) | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
+| C2 | 케이스 프레임에 `Case 1.`이 두 번 (계정 불일치 · Disable) | 두 번째 케이스를 Case 2로 (`케이스 참고` 줄도 Case 2로 가리킴) | | TI-STN-06/Case Case 2 · #3-1 · #5 | (원본 번호가 겹침, 뒤 단계용 확인 항목 6, `flow/3-design-case3.md` 4-3의 2) | 해당 없음 (T-IOS 단독) | - | 맞음 (2026-12-09) |
 | C3 | Case 2 화면 맨 위 항목 이름 `Use SMTP Settings` | `Use SMTP Feature` (기획 화면 · 디스크립션 1과 같게) | Use SMTP Settings → Use SMTP Feature | TI-STN-06/Case Case 2 | (뒤 단계용 확인 항목 5) | 해당 없음 (T-IOS 단독) | O | 맞음 (기계 검사, 2026-12-07) |
+| C4 | 저장하지 않고 다른 메뉴로 떠날 때 정의 없음 | 변경 사항을 저장하지 않고 다른 메뉴로 이동 시 Confirm_016(Leave without saving?) 노출 | | TI-STN-06 #5 | Q2의 답 | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
+| C5 | [Verify] 안내 메시지를 숨기는 때 정의 없음 | 화면 진입 시 · User ID 또는 Password 변경 시 안내 메시지 미노출 | | TI-STN-06 #3-1 | Q5의 답 | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
+| C6 | Authentication Status가 Disable일 때 정의 없음 | Authentication Status가 Disable이면 User ID · Password 비활성, 케이스 Case 3 (Authentication Status Disable) 추가 | | TI-STN-06 #3 · #3-1 · TI-STN-06/Case Case 3 | Q6의 답 | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
