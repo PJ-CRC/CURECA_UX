@@ -1,119 +1,264 @@
 ---
-cid:
+cid: TI-STA-05
 pair_cid:
-tl_relation:   # 동일 | 권한 차이 | 기능 추가 | 단독
-title:
-path:
-type:          # Page | Popup | Tab
-version:       # X.Y.ZZ. 케이스 1 · 2는 4단계 UX 확정 때 요청자가 정한 값(그 전까지 케이스 1은 기존 Ver, 케이스 2는 비움), 케이스 3은 기존 화면의 Ver 그대로 (reference-rules/description.md 7절 "화면 정보에 적는 값")
-date:          # YYYY.MM.DD. 케이스 3은 기존 화면의 Date 그대로, 케이스 1 · 2는 작성일
-author:        # 케이스 3은 기존 화면 담당자 그대로, 케이스 1 · 2는 요청자
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
-source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+tl_relation: 단독   # 동일 | 권한 차이 | 기능 추가 | 단독
+title: Test Forecasting
+path: Statistical Analysis > Test Forecasting
+type: Page          # Page | Popup | Tab
+version: 2.0
+date: 2026.06.15
+author: 정다예
+client_mode: []
+user_type: [Service, Admin, User]
+policies: [POL-STA-001, POL-STA-003 · DS-0056, POL-STA-005]
+basis:
+basis_versions:
+source: tobe
+figma:
 ---
-# CID 화면 이름
+# TI-STA-05 Test Forecasting
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
+- T/L 차이: T-IOS 단독 (IA에 L 짝 없음)
+- 호출하는 화면: 없음 (Tooltip · 케이스만)
+- 호출되는 곳: LNB > Statistical Analysis > Test Forecasting
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
-
-**0  ○○ 화면**
+**0  Test Forecasting 화면**
 - 정의
-  - 내용
-- 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+  - 사용자가 선택한 예측 기간 기준으로 과거 데이터 및 예측 데이터 비교 정보 제공
+- User Type : Service, Admin, User
+- 정책 참고 : POL-STA-001
 
-**1  ○○ 영역**
+**1  예측 기간 및 검사 항목 대상 선택 영역**
+- Forecast Range
+  - Default : 미선택 상태
+  - 선택 옵션 (택 1) : 1 Week / 2 Weeks / 1 Month
+  - 선택 시 내부 데이터 계산 방식
+    - 1 Week 선택 : 어제 기준 최근 30일 과거 데이터를 통해 오늘 포함 7일 미래 데이터 예측
+    - 2 Weeks 선택 : 어제 기준 최근 60일 과거 데이터를 통해 오늘 포함 15일 미래 데이터 예측
+      - 2 Weeks의 예측 기간은 14일이 아닌 15일
+    - 1 Month 선택 : 어제 기준 최근 90일 과거 데이터를 통해 오늘 포함 30일 미래 데이터 예측
+  - 예측 계산 방식(모델)은 개발에서 관리하므로 디스크립션에 계산식을 적지 않음
+- Product
+  - Default : All 상태
+  - 선택 옵션 (택 1) : All, Assay Pack으로 등록된 검사 항목
+    - 그 사이트가 검사하는 검사 항목이 모두 노출 (등록된 30개가 모두 노출될 수도 있음)
+    - 예시 : RP1, RP2, RP3, PB, GI-V, GI-B1, GI-B2, GI-P, Allplex HPV28, STI-12
+- 케이스 참고 : TI-STA-05/Case > Case 3
+- 공통 UX 참고 : COMM-5-c, COMM-5-h
+- 정책 참고 : POL-STA-003, POL-STA-005
+
+**1-1  예측 기간 선택에 따른 데이터 노출 안내 Tooltip**
+- 노출 항목
+  - 1 Week : 7d Forecast based on 30d past data
+  - 2 Weeks : 15d Forecast based on 60d past data
+  - 1 Month : 30d Forecast based on 90d past data
+- 케이스 참고 : TI-STA-05/Case > Case 4
+- 공통 UX 참고 : COMM-5-v
+- 정책 참고 : POL-STA-005
+
+**1-2  [Apply] 버튼**
+- 동작
+  - 선택된 모든 조회 조건을 AND 적용하여 검색 결과 노출
+- 공통 UX 참고 : COMM-5-c
+- 정책 참고 : POL-STA-005
+
+**2  과거 및 예측 정보 영역 타이틀**
+- 동작
+  - 사용자가 선택한 Product에서 선택된 검사 항목에 따라 데이터를 가변하여 노출
+- 노출 항목
+  - {조회조건 내 Product에서 선택된 값} Tests Count Prediction
+  - 예시 : 조회조건 내 Product에서 RP1 선택 시, 'RP1 Tests Count Prediction' 노출
+
+**2-1  과거 데이터 요약 정보**
+- Average 값
+  - 데이터 계산 방식에 적용된 과거 데이터의 일 평균 검사 건수
+- Max 값
+  - 데이터 계산 방식에 적용된 과거 데이터 중 가장 검사 건수가 많은 일자의 검사 건수
+- Min 값
+  - 데이터 계산 방식에 적용된 과거 데이터 중 가장 검사 건수가 적은 일자의 검사 건수
+- 정책 참고 : POL-STA-005
+
+**2-2  예측 데이터 요약 정보**
+- Average 값
+  - 예측된 데이터의 일 평균 검사 건수
+- Max 값
+  - 예측된 데이터 중 가장 검사 건수가 많은 일자의 검사 건수
+- Min 값
+  - 예측된 데이터 중 가장 검사 건수가 적은 일자의 검사 건수
+- 정책 참고 : POL-STA-005
+
+**2-3  예측 변화율 정보 (Predicted Change)**
+- 과거 데이터 (평균) 대비 예측 데이터 (MAX) 값 비교 값 %
+- 산출 방식
+  - 예시 : 과거 데이터 Average 6,504, 예측 데이터 Max 9,500 → Predicted Change 46%
+- 정책 참고 : POL-STA-005
+
+**2-4  예측 데이터 요약 정보 안내 Tooltip**
+- 노출 항목
+  - Predicted Max vs Past Avg.
+- 케이스 참고 : TI-STA-05/Case > Case 5
+- 공통 UX 참고 : COMM-5-v
+
+**3  검사 예측 건수 추이 통계 영역**
 - 정의
-  - 내용
-- 공통 UX 참고 : 
+  - 사용자가 선택한 필터 조건에 따른 과거 실제 검사 건수 추이와 미래 예측 건수 변동 추이를 비교하여 제공하는 통계 영역
 
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
-- 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
-
-**2  ○○ 리스트**
-- 정의 : 
-- 정렬
-  - Default : 
-- 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
+**3-1  검사 건수(Y축) 정보**
 - 동작
-  - 내용
-- 공통 UX 참고 : 
+  - Y축의 최소값은 0으로 고정, 최대값은 조회 또는 예측된 검사 건수의 최고치에 따라 라이브러리가 자동 스케일링 하도록 설정
+- 노출 항목
+  - 검사 건수 라벨 노출
+  - 검사 건수 단위 정보 (Unit : count)
+- 정책 참고 : POL-STA-003
 
-**3  [버튼 이름] 버튼**
-- 정의
-  - 내용
-- 활성화 조건
-  - 내용
+**3-2  조회 기간(X축) 정보**
 - 동작
-  - 내용
-- 정책 참고 : 
+  - 텍스트 겹침 방지를 위해 라이브러리의 Auto-skip 기능 활성화 및 가로 폭에 따른 라벨 개수 자동 최적화
+- 노출 항목
+  - 사용자가 조회한 예측 일자에 따른 과거 및 예측 일자 노출
+  - 오늘 날짜 라벨 하단에 (Today) 고정 문구 노출
+- 정책 참고 : POL-STA-005
+
+**3-3  데이터 뷰 영역**
+- 동작
+  - Default : 예측 대상 및 기간을 선택해 달라는 안내 문구 노출
+  - 최종 예측 일자 기준 최대 60일 데이터를 화면에 우선 노출
+  - 전체 데이터가 60일을 초과하는 경우, 나머지 과거 일자의 데이터는 스크롤 생성 : 좌측에서 우측 방향(좌 ➔ 우)
+  - 마우스 오버 시 해당 시점의 상세 데이터 Tooltip 노출
+  - 데이터 로딩 중 화면 가운데 Spinner 노출, 요약 정보 값 '-' 노출, (1-2) [Apply] 버튼 비활성화
+- 노출 항목
+  - Actual Data
+    - 과거 실제 발생한 검사 건수를 꺾은선(실선) 및 세로 막대 결합 형태로 노출
+  - Forecast Data
+    - 미래 예측 검사 건수를 꺾은선(점선) 및 세로 막대 결합 형태로 노출
+- 케이스 참고 : TI-STA-05/Case > Case 1, Case 2, Case 3
+- 공통 UX 참고 : COMM-5-k, COMM-5-v
+- 정책 참고 : POL-STA-003, POL-STA-005
+
+**4  차트 범례 영역**
+- 노출 조건
+  - 상시 고정 노출
+- 노출 항목
+  - Actual
+    - 실제 검사 건수 막대와 매핑되는 컬러칩, 명칭 노출
+  - Forecast
+    - 예측 검사 건수 라인/막대와 매핑되는 컬러칩, 명칭 노출
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 결정표 3-4 · 4-6 "케이스 화면 그리기", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다. 케이스 2가 참고한 기준 화면에만 있는 케이스는 그리고 근거를 `기준 화면`으로 적습니다(flow/3-design-case2.md 결정표 3-3).
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
+### Case 1. Chart 상세 데이터 Tooltip
 
-### Case 1. 제목
+- 디스크립션 번호 : 3-3
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-- 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
+#### 1-1. 차트 내 특정 시점에 마우스 호버
 
-#### 1-1. 조건
+- 차트 내 특정 시점에 마우스 호버 시 해당 시점의 상세 데이터 Tooltip 노출
+- 1. Chart 상세 데이터 Tooltip
+  - 노출 조건 : 차트 내 특정 시점(일별 막대 또는 월별 막대)에 마우스 호버 시 해당 마우스 포인터 위치를 기준으로 Tooltip 노출
+- 1-1. 시점 정보
+  - 노출 항목 : 호버된 해당 일자 정보 노출
+- 1-2. 지표별 상세 정보
+  - 노출 항목 : Test Count 행
+    - 해당 시점의 총 검사 건수 수치 노출
 
-- 설명
+### Case 2. 데이터 로딩 중 Case
+
+- 디스크립션 번호 : 3-3
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 2-1. 데이터 로딩 중
+
+- 화면 가운데 Spinner 노출
+- 요약 정보 값 '-' 노출, [Apply] 버튼 비활성화
+
+### Case 3. 최초 진입 시 (예측 조건 조회 전)
+
+- 디스크립션 번호 : 1, 3-3
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 3-1. 최초 진입 (Forecast Range 미선택)
+
+- 요약 정보 값 '-' 노출
+- 차트 영역에 예측 대상 및 기간 선택 안내 문구 노출
+
+### Case 4. Forecast Range Tooltip
+
+- 디스크립션 번호 : 1-1
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 4-1. Forecast Range 안내 아이콘
+
+- 예측 기간 선택에 따른 과거 데이터 및 예측 데이터 기간 안내 문구 노출
+
+### Case 5. Predicted Change Tooltip
+
+- 디스크립션 번호 : 2-4
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 5-1. Predicted Change 안내 아이콘
+
+- Predicted Change 안내 Tooltip 노출
 
 ## Alert · Confirm · Toast
 
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 4-3의 5, 케이스 3의 Toast는 flow/3-design-case3.md 결정표 3-4). Toast는 버튼 동작을 `-`로 둡니다. -->
+없음
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
 
 ## 화면 예시 글자
 
-<!-- 그릴 때 화면에 넣는 값과 그 출처. 디스크립션 번호는 그 요소의 번호(없으면 `-`). 적는 법은 flow/3-design.md 4-3의 6. -->
-
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| 1 | Forecast Range | 1 Week / 2 Weeks / 1 Month | POL-STA-005 정의 |
+| 1 | Product | All | POL-STA-005 규칙 1 (Default All) |
+| 2 | 영역 타이틀 | All Tests Count Prediction | 기존 원본 그대로 (언어셋 LID-STA-038) |
+| 2-1 | Historical Test | Average 6,504 / Max 8,000 / Min 2,000 | 기존 원본 그대로 |
+| 2-2 | Forecasted Test | Average 7,604 / Max 9,500 / Min 3,800 | 기존 원본 그대로 (라벨 오타 고침, 반영 대기 TI-STA-05-R01) |
+| 2-3 | Predicted Change | 46% | (9,500 − 6,504) ÷ 6,504 ≈ 46% (반영 대기 TI-STA-05-R06) |
+| 3-1 | Y축 | 10000 · 8000 · 6000 · 4000 · 2000 · 0, (Unit : count) | 기존 원본 그대로 |
+| 3-2 | X축 | 03-11 ~ 04-16 (2일 간격), 04-10 (Today) | 기존 원본 그대로 |
+| 4 | 범례 | Actual / Forecast | 기존 원본 그대로 |
+| Case 1-1 | Tooltip | 04-10 / Test Count 4,000 | 기존 원본 그대로 |
+| Case 3-1 | 안내 문구 | Please select a target and forecast range. | 기존 원본 그대로 |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 4-3의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     글자는 UX가이드 `Common UX 가이드.md` 4장 앞머리 "공통 글자 규칙"(대소문자 · 마침표)을 적용한 표기로 적습니다. 글자는 문구만 적습니다(언어셋 대상은 글자 그 자체). 한 자리에 따로 쓰는 글자가 함께 있으면(영역 이름과 보조 문구 등, 예: `T-IOS Network (Push Mode Only)`) 한 줄로 적지 않고 글자마다 나눠 한 줄씩 적습니다(`T-IOS Network` · `Push Mode Only`). 언어셋 줄과 맞추기 위해서입니다. 라벨 끝의 `:`와, 라벨 뒤에 붙은 값과 그 앞의 `.`를 빼고(`Event Code:` → `Event Code`, `Updated by. {id}` → `Updated by`), Module · Unit · 장비 이름 뒤 번호 `(n)` · `-n`도 뺍니다(`CFX96 (1)` · `CFX96-1` → `CFX96`). 문장 끝 마침표(`No results found.`)는 글자의 일부라 둡니다. 글 안에 값이 들어가는 글(`{n} items`)은 위처럼 `{n}`으로 둡니다.
-     컴포넌트 글 · 값 · 구분자가 한 줄로 이어진 글(예: `10 items of Items 1,112 | Open 20`)은 어느 문구를 적을지 정하지 않았습니다. 이런 글은 정하지 않고 예외 질문(작업 기록 "요청자 확인"에 답을 비운 줄, `flow/README.md` "단계를 지나는 규칙" 9)으로 묻습니다.
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Test Forecasting | 화면 제목 | |
+| Forecast Range | 화면 1 | |
+| 1 Week | 화면 1 | |
+| 2 Weeks | 화면 1 | |
+| 1 Month | 화면 1 | |
+| Product | 화면 1 | |
+| All | 화면 1 | |
+| Apply | 화면 1-2 | |
+| 7d Forecast based on 30d past data | 디스크립션 1-1 · 케이스 Case 4 | |
+| 15d Forecast based on 60d past data | 디스크립션 1-1 · 케이스 Case 4 | |
+| 30d Forecast based on 90d past data | 디스크립션 1-1 · 케이스 Case 4 | |
+| All Tests Count Prediction | 화면 2 | |
+| {Product} Tests Count Prediction | 디스크립션 2 | |
+| Historical Test | 화면 2-1 | |
+| Forecasted Test | 화면 2-2 | |
+| Average | 화면 2-1 · 2-2 | |
+| Max | 화면 2-1 · 2-2 | |
+| Min | 화면 2-1 · 2-2 | |
+| Predicted Change | 화면 2-3 | |
+| Predicted Max vs Past Avg. | 디스크립션 2-4 · 케이스 Case 5 | |
+| Unit : count | 화면 3-1 | |
+| Today | 화면 3-2 | |
+| Actual | 화면 4 | |
+| Forecast | 화면 4 | |
+| Test Count | 케이스 Case 1 | |
+| Please select a target and forecast range. | 케이스 Case 3 | |
