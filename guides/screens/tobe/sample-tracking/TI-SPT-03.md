@@ -176,7 +176,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | No results found. | 디스크립션 2 | LID-STN-015 |
 | {n} items | 화면 2-3 · 디스크립션 2-3 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
 | Export | 화면 3 | LID-EVT-023 |
-| Product | 화면 2-1 | |
+| Product | 화면 2-1 | LID-RUN-023 |
 | Total | 화면 2-1 | LID-SPT-023 |
 | STAT | 화면 2-1 | LID-RUN-024 |
 | Progress | 화면 2-1 | LID-SPT-003 |
