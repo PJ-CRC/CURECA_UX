@@ -4,7 +4,7 @@
   "reqId": "R026",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-09T15:48:14+09:00",
+  "at": "2026-12-09T15:53:31+09:00",
   "from": "2026-12-09T15:33:42+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -16,22 +16,23 @@
   "nodeId": "",
   "text": "여기서 run time 부분 컬럼 제거해줘",
   "models": {
-    "claude-opus-5-5": 88
+    "claude-opus-5-5": 122
   },
-  "calls": 88,
-  "input": 172,
-  "cacheWrite": 439683,
-  "cacheRead": 16501799,
-  "output": 71216,
-  "total": 17012870,
-  "usd": 8.2428,
-  "status": "보류",
-  "workMin": 11.1,
+  "calls": 122,
+  "input": 239,
+  "cacheWrite": 518089,
+  "cacheRead": 22184088,
+  "output": 91750,
+  "total": 22794166,
+  "usd": 10.4175,
+  "status": "완료",
+  "workMin": 15,
   "stats": {
     "sessions": 2,
     "sizeCloses": 1,
     "limits": 0,
     "errors": 0
   },
+  "screens": 2,
   "case": "1"
 }
