@@ -4,7 +4,7 @@ title: Event 구분과 표시
 summary: Event는 Level(Warning, Error), Status(Open, Closed), Type(Instrument, Inventory, Sample, System)으로 나뉘며, 화면의 Event 개수는 Open만 세되, Event History 목록 요약의 Items만 Status와 관계없이 검색 결과 전체를 셈
 domain: EVT
 menus: [Event History, Instruments, Dashboard]
-cids: [TI-EVT-P, LI-EVT-P, TI-EVT-01-P, LI-EVT-01-P, TI-EVT-02-P, LI-EVT-02-P, TI-INS-01-T, LI-INS-01-T, TI-INS-02-T, LI-INS-02-T, TI-DAS, LI-DAS, TI-STA-08-01, TI-STA-08-02]
+cids: [TI-EVT-P, LI-EVT-P, TI-EVT-01-P, LI-EVT-01-P, TI-EVT-02-P, LI-EVT-02-P, TI-INS-01-T, LI-INS-01-T, TI-INS-02-T, LI-INS-02-T, TI-DAS, LI-DAS, TI-STA-08-01, TI-STA-08-02, TI-INF-03-02]
 status: 확정
 version:
 date: 2026-12-02
@@ -62,3 +62,4 @@ replaced_by:
 | | 2026-11-02 | 관련 CID에 Statistical Analysis 화면 추가 (POL-STA-006) | |
 | | 2026-12-01 | 규칙 5를 화면 · 영역별로 나눠 명시: Event History 목록 요약의 Items는 Status와 관계없이 검색 결과 전체 개수, Open은 그중 Open 개수, 그 밖의 화면은 Open만 셈 (예전 문장이 Items까지 Open만 세는 것으로 읽혀 화면과 어긋남) | 요청자 확인 (2026-12-01, 서보경) |
 | | 2026-12-02 | 규칙 6 한 건만 보여 주는 영역은 Error Level 최신 건 우선(없으면 Warning 최신 건), 아이콘도 그 Level | DS-0032 (작업 기록 20261130-서보경-dashboard) |
+| | 2026-12-09 | cids에 TI-INF-03-02 (Run Report Detail이 Event Level · Type을 보여 줌) | DS-0049 (작업 기록 20261208-서보경-run-report) |
