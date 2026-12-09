@@ -37,16 +37,16 @@ figma:
   - Default : 미선택 상태
   - 선택 옵션 (택 1) : 1 Week / 2 Weeks / 1 Month
   - 선택 시 내부 데이터 계산 방식
-    - 1 Week 선택 : 어제 기준 최근 30일 과거 데이터를 통해 오늘 포함 7일 미래 데이터 예측
-    - 2 Weeks 선택 : 어제 기준 최근 60일 과거 데이터를 통해 오늘 포함 15일 미래 데이터 예측
-      - 2 Weeks의 예측 기간은 14일이 아닌 15일
-    - 1 Month 선택 : 어제 기준 최근 90일 과거 데이터를 통해 오늘 포함 30일 미래 데이터 예측
-  - 예측 계산 방식(모델)은 개발에서 관리하므로 디스크립션에 계산식을 적지 않음
+    - 1 Week 선택 : 어제 기준 최근 30일 과거 데이터를 통해 오늘 <span style="color:red">포함</span> 7일 미래 데이터 예측
+    - 2 Weeks 선택 : 어제 기준 최근 60일 과거 데이터를 통해 오늘 <span style="color:red">포함</span> 15일 미래 데이터 예측
+      - <span style="color:red">2 Weeks의 예측 기간은 14일이 아닌 15일</span>
+    - 1 Month 선택 : 어제 기준 최근 90일 과거 데이터를 통해 오늘 <span style="color:red">포함</span> 30일 미래 데이터 예측
+  - <span style="color:red">예측 계산 방식(모델)은 개발에서 관리하므로 디스크립션에 계산식을 적지 않음</span>
 - Product
   - Default : All 상태
-  - 선택 옵션 (택 1) : All, Assay Pack으로 등록된 검사 항목
-    - 그 사이트가 검사하는 검사 항목이 모두 노출 (등록된 30개가 모두 노출될 수도 있음)
-    - 예시 : RP1, RP2, RP3, PB, GI-V, GI-B1, GI-B2, GI-P, Allplex HPV28, STI-12
+  - 선택 옵션 (택 1) : All, <span style="color:red">Assay Pack으로 등록된 검사 항목</span>
+    - <span style="color:red">그 사이트가 검사하는 검사 항목이 모두 노출 (등록된 30개가 모두 노출될 수도 있음)</span>
+    - <span style="color:red">예시 :</span> RP1, RP2, RP3, PB, GI-V, GI-B1, GI-B2, GI-P, Allplex HPV28, STI-12
 - 케이스 참고 : TI-STA-05/Case > Case 3
 - 공통 UX 참고 : COMM-5-c, COMM-5-h
 - 정책 참고 : POL-STA-003, POL-STA-005
@@ -91,10 +91,10 @@ figma:
   - 예측된 데이터 중 가장 검사 건수가 적은 일자의 검사 건수
 - 정책 참고 : POL-STA-005
 
-**2-3  예측 변화율 정보 (Predicted Change)**
+**2-3  <span style="color:red">예측 변화율 정보 (Predicted Change)</span>**
 - 과거 데이터 (평균) 대비 예측 데이터 (MAX) 값 비교 값 %
-- 산출 방식
-  - 예시 : 과거 데이터 Average 6,504, 예측 데이터 Max 9,500 → Predicted Change 46%
+- <span style="color:red">산출 방식</span>
+  - <span style="color:red">예시 : 과거 데이터 Average 6,504, 예측 데이터 Max 9,500 → Predicted Change 46%</span>
 - 정책 참고 : POL-STA-005
 
 **2-4  예측 데이터 요약 정보 안내 Tooltip**
@@ -129,7 +129,7 @@ figma:
   - 최종 예측 일자 기준 최대 60일 데이터를 화면에 우선 노출
   - 전체 데이터가 60일을 초과하는 경우, 나머지 과거 일자의 데이터는 스크롤 생성 : 좌측에서 우측 방향(좌 ➔ 우)
   - 마우스 오버 시 해당 시점의 상세 데이터 Tooltip 노출
-  - 데이터 로딩 중 화면 가운데 Spinner 노출, 요약 정보 값 '-' 노출, (1-2) [Apply] 버튼 비활성화
+  - <span style="color:red">데이터 로딩 중 화면 가운데 Spinner 노출, 요약 정보 값 '-' 노출, (1-2) [Apply] 버튼 비활성화</span>
 - 노출 항목
   - Actual Data
     - 과거 실제 발생한 검사 건수를 꺾은선(실선) 및 세로 막대 결합 형태로 노출
@@ -175,8 +175,8 @@ figma:
 
 #### 2-1. 데이터 로딩 중
 
-- 화면 가운데 Spinner 노출
-- 요약 정보 값 '-' 노출, [Apply] 버튼 비활성화
+- <span style="color:red">화면 가운데 Spinner 노출</span>
+- 요약 정보 값 '-' 노출, <span style="color:red">[Apply] 버튼 비활성화</span>
 
 ### Case 3. 최초 진입 시 (예측 조건 조회 전)
 
@@ -197,7 +197,7 @@ figma:
 
 #### 4-1. Forecast Range 안내 아이콘
 
-- 예측 기간 선택에 따른 과거 데이터 및 예측 데이터 기간 안내 문구 노출
+- 예측 <span style="color:red">기간</span> 선택에 따른 과거 데이터 및 예측 데이터 기간 안내 문구 노출
 
 ### Case 5. Predicted Change Tooltip
 
