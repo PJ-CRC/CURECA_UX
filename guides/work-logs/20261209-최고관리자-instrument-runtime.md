@@ -1,0 +1,118 @@
+---
+status: 진행 중            # 진행 중 | 끝남 | 멈춤
+requester: 최고관리자
+menu: Instrument (INS)
+cids: [TI-INS-02-T, LI-INS-02-T]
+policies: []
+cid_system:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST (Instrument_tobe(완료) 페이지)
+test: false
+basis_start: 2026-12-09 15:34 · history 0a1469679
+basis:
+basis_versions:
+  rules:
+  policy:
+  glossary:
+  screens:
+  common_ux:
+started: 2026-12-09
+---
+# 작업 기록: Instrument All Tab Module 목록에서 Run-time(h) 컬럼 제거
+
+## 단계
+
+| 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
+| --- | --- | --- | --- |
+| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 2. 근거 · 분석 | | | |
+| 3. 화면 설계 | | | |
+| 4. 수정 · 확인 | | | |
+| 5. 완료 | | | |
+
+이어서 작업할 곳: 1단계 · 절차 5 요건 목록 확인 질문 보냄(Workbench R026 보류), 답(질문 5 · 7) 받으면 "답을 받은 뒤"대로 요건 목록 · 요청자 확인 표를 고치고 2단계로 (다시 읽을 곳: `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · "마침 점검" / 작업 기록 "요건 목록" · "요청자 확인")
+
+## 요청
+- 「여기서 run time 부분 컬럼 제거해줘」 - Workbench 요청 R026 (최고관리자, 2026-12-09 15:33, 페이지 Instrument_tobe(완료), 프레임 지정 없음)
+- 공유 파일: 첨부 이미지 1장(`workbench/req_images/R026_1.png`, Module List (34) 표의 Run-time(h) 열에 빨간 상자 표시)
+
+## 요건 목록
+
+### 요건 1. All Tab 1 Module 목록에서 Run-time(h) 열을 없앰
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 3 동작 · 조건 · 값 · 순서가 바뀜 (보이는 것은 열 하나가 없어지는 화면 구성 변경이지만, Run-time 표기는 정책 POL-EQP-005(cids에 이 화면)와 디스크립션 1 Run-time 집계 정의로 이어져 있어 더 무거운 쪽으로 가름) · 정책 전부
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 (목록 열이 없어지고 화면 표기 글자 Run-time(h)가 빠짐)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| All Tab (TI-INS-02-T) | 1 | O | 요청 이미지의 Module List 표 (열 Module · Connected · Status · Door · Enabled · Run-time(h) · Event) |
+| All Tab (LI-INS-02-T) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 기능: 디스크립션 1 열 구성 · Run-time 정의가 같음) |
+| **Management Popup (TI-INS-02-01-P)** | 1 | 미정 | → 질문 5 |
+| **Management Popup (LI-INS-02-01-P)** | 1 | 미정 | → 질문 5 |
+
+작업이 지나가는 단계: 1 → 2 → 3 → 4 → 5
+
+### 찾았지만 대상 아님
+
+| 찾은 화면 (CID) | 찾은 법 (말 · 번호 · CID) | 대상이 아닌 이유 |
+| --- | --- | --- |
+| Run Report Detail (TI-INF-03-02) | 같은 글자 Run-time(h) | 한 Run의 Module / Unit 가동 시간 요약(디스크립션 4)이라 장비 목록의 누적 Run-time 열과 하는 일이 다름 |
+| Instrument _ Run-time Trend (TI-STA-05-01) · Run-time Trend Table (TI-STA-05-02) | 같은 글자 Run-time (asis 화면 MD, To-Be 화면 MD 없음) | 통계 메뉴의 Run-time 추이 화면이라 장비 목록의 열과 하는 일이 다름 |
+
+### 영향 화면
+
+없음 - 같은 글자 · Common UX 번호(COMM-5-g · COMM-5-l) · 호출 관계로 찾았으나 다른 메뉴에서 맞춰 고칠 화면이 없음 (정책으로 찾는 화면은 2단계에서 더함)
+
+## 읽은 화면
+
+| 화면 (CID) | 읽은 것 (화면 MD / 기획 프레임 / 케이스 프레임 / 호출 화면) | Figma 링크 |
+| --- | --- | --- |
+| All Tab (TI-INS-02-T) | 화면 MD (tobe) 전부, 기획 프레임 Module Table 머리 줄 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4231-5715 |
+| All Tab (LI-INS-02-T) | 화면 MD (tobe) 전부, 기획 프레임 Module Table 머리 줄 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4235-16516 |
+| Management Popup (TI-INS-02-01-P) | 호출 화면 · 화면 MD (tobe)의 Run-time 열 · 정의 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-8 |
+| Management Popup (LI-INS-02-01-P) | 호출 화면 · 화면 MD (tobe)의 Run-time 열 · 정의 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4228-16 |
+
+## 뒤 단계용 확인 항목(claude)
+
+| # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
+| --- | --- | --- | --- | --- |
+| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 열을 없애면 디스크립션 1의 Run-time 표기 · 집계 정의(작업 배정 균등화 포함)를 이 화면에서 지울지, Management Popup · 정책 POL-EQP-005로만 둘지 | TI-INS-02-T · LI-INS-02-T #1 | 2단계 | |
+
+## 대상 화면의 반영 대기 항목
+
+대상 화면에 `대기` 항목 없음 (`pending/open.md`에서 TI-INS-02-T · LI-INS-02-T · TI-INS-02-01-P · LI-INS-02-01-P로 찾음)
+
+## 근거
+
+## 설계
+
+## 질문 대기
+
+| 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
+| --- | --- | --- | --- | --- | --- |
+
+## 변경 확인
+
+| 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+## 검토 질의
+
+## 언어셋
+
+## 요청자 확인
+
+| # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-09 | 1단계 · 절차 5 (질문 5) | Management Popup의 Run-time(h) 열도 함께 없앨지 | TI-INS-02-01-P · LI-INS-02-01-P #1 · LID-INS-017 | | |
+| 2 | 2026-12-09 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지) | TI-INS-02-T · LI-INS-02-T | | |
+
+## 이 작업의 논의 대상
+
+| 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
+| --- | --- | --- | --- |
+
+## 이 작업이 남긴 것
+
+- 다른 화면의 반영 대기 항목:
+- 고친 카탈로그 줄:
