@@ -14,7 +14,7 @@ policies: [POL-TST-009, POL-ACC-001]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5572-4999
 ---
 # LI-SVS-01 Tube Setting
 
@@ -69,7 +69,7 @@ figma:
 
 ## 케이스
 
-### Case 1. Sample tube 설정 항목 없을 경우
+### Case 1. Sample Tube 설정 항목 없을 경우
 
 - 디스크립션 번호 : 3
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본 (`LI-SVS-01 / 세부정의` `3543:619472`)
@@ -77,7 +77,7 @@ figma:
 
 #### 1-1. 등록된 Tube 설정 없음
 
-- Sample tube 설정한 항목이 없을 경우, 안내 문구 노출
+- Sample Tube 설정한 항목이 없을 경우, 안내 문구 노출
 
 ### Case 2. 검색 결과 없음 정의
 

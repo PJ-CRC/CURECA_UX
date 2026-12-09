@@ -14,7 +14,7 @@ policies: [POL-TST-009 · DS-0050, POL-ACC-001]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5578-4144
 ---
 # LI-SVS-01-P Tube Setting Details
 

@@ -25,11 +25,11 @@ started: 2026-12-08
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-08 | 요청자 확인 (2026-12-08) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-09 | 요청자 확인 (2026-12-09) | 논의 대상 DS-0050 (결정), 질문 대기 Q1 · Q2, 변경 확인 C1 ~ C7 |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-09 | 기계 검사 통과 (2026-12-09) | 화면 MD 4 · 섹션 4 · 기획 프레임 5 · 케이스 프레임 3, 질문 대기 Q3 ~ Q5 더함, 변경 확인 C8 ~ C16 더함 |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 MD 모두 씀, TI-SVS-01부터 그릴 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · flow/3-design.md 4-4)
+이어서 작업할 곳: 4단계 · 절차 1번 사용자 확인 목록(Q1 ~ Q5, C1 ~ C9) 보냄, 답 기다림 (다시 읽을 곳: flow/4-revise-verify.md 절차 1번 · 2번 / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인")
 
 ## 요청
 
@@ -182,12 +182,22 @@ started: 2026-12-08
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| Tube Setting (TI-SVS-01 · LI-SVS-01) | 3 | 1 | | | |
-| Tube Setting Details (TI-SVS-01-P · LI-SVS-01-P) | 3 | 1 | | | |
+| Tube Setting (TI-SVS-01 · LI-SVS-01) | 3 | 1 | [5567:363](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5567-363) · [5572:4999](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5572-4999) | T [5567:365](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5567-365) · L [5572:5000](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5572-5000) | 작업 중 · [5572:724](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5572-724) · [5572:5151](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5572-5151) |
+| Tube Setting Details (TI-SVS-01-P · LI-SVS-01-P) | 3 | 1 | [5567:364](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5567-364) · [5578:4144](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5578-4144) | T 보기 [5574:1704](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5574-1704) · T Modify [5574:2898](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5574-2898) · L [5578:4145](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5578-4145) | 작업 중 · [5577:2637](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5577-2637) (L은 케이스 없음) |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (바탕 도형) | GNB · LNB 밖 콘텐츠 바탕 | 네 화면 #0 | 기존 화면에서 따옴 | 데이터 없는 틀. 1701x988, 원본 `3543:618168` 채움 그대로, 모서리 0, 도형 1 | [5567:365](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5567-365) |
+| 검색 영역 바탕 (바탕 도형) | 검색 영역 틀 | 네 화면 #1 · 케이스 조각 | 기존 화면에서 따옴 | 데이터 없는 틀. 1639x68, 원본 `3543:618343` 채움 · 테두리 그대로, 도형 1 (COMM-5-p 영역 틀 컴포넌트 없음) | [5567:365](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5567-365) |
+| 목록 상단 줄 바탕 (바탕 도형) | Items 줄 틀 | 네 화면 #2 · 상세 화면 목록 · 케이스 조각 | 기존 화면에서 따옴 | 데이터 없는 틀. 1639x56(상세 화면 816x56), 원본 `3543:618355` 채움 · 테두리 그대로, 도형 1 | [5567:365](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5567-365) |
+| 목록 영역 바탕 (바탕 도형) | 목록 · Pagination 틀 | TI-SVS-01 #4 · LI-SVS-01 #3 · 케이스 조각 | 기존 화면에서 따옴 | 데이터 없는 틀. 1639x730, 원본 `3543:618170` 채움 그대로, 도형 1 | [5567:365](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5567-365) |
+| Items · 개수 (글자) | Items 개수 표기 | 네 화면 #2 | 기존 화면에서 따옴 | 글 2(Items Inter Regular · 100 Inter Bold, 원본 `3543:618357` · `3543:618358` 크기 · 색). Common UX에 없음 (COMM-5-g Items는 글자만 정의, 컴포넌트 없음) | [5567:365](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5567-365) |
+| 화면 제목 Tube Setting (글자) | 화면 제목 | 네 화면 #0 | 기존 화면에서 따옴 | 글 1, Inter Bold, 원본 `3543:618169` 크기 · 줄 높이 · 색. Common UX에 없음 (화면 제목 컴포넌트 없음) | [5567:365](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5567-365) |
+| Details 칸 (Table/Cell은 글자만, 아이콘 칸) | 행의 상세 보기 표시 | TI-SVS-01 #4-1 · LI-SVS-01 #3-1 · 상세 화면 목록 | 칸 틀만 Table/Cell 값에 맞춰 그림, 아이콘은 Common UX Arrow/Chevron_Right (원본 `Icon/Name=KB-A-right`와 이름이 같은 Group/Icon 원본 없음 → 오른쪽 화살표로 고름) | 10행, 칸 100x48, 인스턴스 Arrow/Chevron_Right 1 | [5567:365](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5567-365) |
+| 상세 바탕 · 상세 제목 줄 (바탕 도형 · 제목 · 닫기) | 상세 영역 틀, Tube Setting Details 제목과 [닫기] | TI-SVS-01-P 보기 #3 · #3-1 · Modify #1, LI-SVS-01-P #2 · #2-1 | 기존 화면에서 따옴 | 바탕 811x802, 제목 줄 811x48, 글 1(Inter Semi Bold), 인스턴스 1(Interface/Close, 같은 파일 원본). Common UX에 없음 (상세 패널 제목 줄 Type 없음) | [5574:1704](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5574-1704) |
+| 상세 내용 (정보 카드, 라벨 · 값 묶음 4개 + Note) | Code Info · Tube Info · Socket Type · Sample Type · Note 보기 | TI-SVS-01-P 보기 #3, LI-SVS-01-P #2, TI-SVS-01-P/Case Case 1 | 기존 화면에서 따옴 | 779x663, 묶음 4(Code Info 2칸 · Tube Info 8칸 · Socket Type 2칸 + 배지 · Sample Type 1칸) + Note 입력칸, 구분선 Divider 12(같은 파일 원본으로 바꿈), 배지 Label/Default 1(원본과 같은 라이브러리 컴포넌트, 같은 파일에 원본 없음). Common UX에 없음 (라벨 · 값 목록 Type 없음). Status Base(COMM-5-j Text Label)로 바꿀 여지: Socket Type 배지 | [5574:1704](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5574-1704) |
+| 상세 입력 내용 (입력 폼, 묶음 4개 + Note) | Code Info · Tube Info · Socket Type · Sample Type · Note 입력 | TI-SVS-01-P Modify #1 ~ #4 | 기존 화면에서 따옴 (입력란 9 · 드롭다운 4는 Common UX Text Input · Dropdown, Label Position=Top, Size=M로 바꿈) | 779x636(입력란 라벨 포함 높이로 661), 구분선 Divider 4, 배지 Label/Default 1, Note 입력칸 1(여러 줄 입력칸, Common UX에 없음) | [5574:2898](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5574-2898) |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
@@ -199,6 +209,12 @@ started: 2026-12-08
 - 화면 MD 요약과 원본이 다른 곳: asis `Items 100`의 `100`은 노출 개수 드롭다운이 아니라 Items 개수 글자(원본 `3543:618358` TEXT) - 2단계 C3 줄을 「Items 옆 노출 개수 Dropdown 추가, Items 개수 100은 그대로」로 고침
 - 화면 MD 요약과 원본이 다른 곳: asis 상세 패널(보기 · Modify · L)에 「#  화면 노출 경로」 줄이 있음(asis 화면 MD에는 빠짐) - tobe 0번 블록 「화면 노출 경로」로 옮김
 - 규칙에 없어 판단한 곳: 보기 #2 · Modify #2 · #3 · L #1의 「(2-1) …」 · 「(3-1) …」처럼 한 패널 줄 안에 있던 하위 번호는 번호 표시가 따로 있어 블록을 나눔(2-1 · 3-1 · 1-1)
+- 규칙에 없어 판단한 곳 (그리기): [Add]는 COMM-5-c 가르는 법대로 Square Filled S(원본은 흰 바탕 테두리 버튼), [Reset] · [Search]는 Square M(원본 L 48), [Delete] · [Cancel]은 Outlined L · [Modify] · [Save]는 Filled L(Popup 하단 버튼 줄, 너비 150 원본대로). 목록 행 Table/Cell 48(원본 60)이라 10행이 원본보다 120 짧아 Pagination을 표 아래 22px로 올림, 5(L 4) 번호 표시도 따라 옮김. 표 머리 Modified Date/Time 칸은 원본 정렬 아이콘대로 Sort 켬
+- 규칙에 없어 판단한 곳 (그리기): TI-SVS-01-P · LI-SVS-01-P 왼쪽 줄어든 목록과 케이스 조각에도 TI-SVS-01과 같은 노출 개수 Dropdown을 둠(같은 목록 화면이 뒤에 깔린 모습, 번호 표시 · 라벨은 TI-SVS-01 #2-1에만)
+- 규칙에 없어 판단한 곳 (그리기): T 케이스 조각의 목록 머리 순서가 원본에서 `LIS Code | System Code`(L 순서)였으나 같은 화면 목록(TI-SVS-01 #4)과 같게 `System Code | LIS Code`로 그림. Modify #3-1 번호 표시는 원본 자리(배지 왼쪽)가 Socket Type 글을 덮어 배지 오른쪽 위로 옮김. TI-SVS-01 #2-1은 노출 개수 Dropdown 위로
+- 업데이트 메모: TI-SVS-01-P 보기 프레임 옆 asis 메모(v2.1.11 update) 원문 그대로 옮김(ver 원격 사본 → 같은 파일 원본 v0.7로 바꿈). 다른 화면은 asis에 메모 없음
+- 작업방: 메뉴 보드 「Tube Setting」 · 차수 보드 「2.1 2차」는 asis 보드 글자 그대로, 기획 진행 표시는 asis `✅ SB-Update : 2026.07.22 (컨펌 완료)` · L `2026.09.28` → `검토 완료`(케이스 3 4-2), 시스템 구분 L은 asis `L-IOS - 2.1 (2차)` → `L-IOS - 2.1`(공통 4-5 릴리즈 2.1 통일)
+- 용어 점검(4-7): 케이스 제목 · 설명의 `Sample tube` → `Sample Tube`(용어 목록 「튜브 → Tube」, 화면 MD · Figma)
 - 규칙에 없어 판단한 곳: TI-SVS-01 · LI-SVS-01 케이스는 원본 세부정의 프레임에 Case 번호가 없어 그 순서대로 Case 1 · 2, Case 2 제목은 원본 「1-2. 검색 결과 없음 정의」에서 번호를 떼고 디스크립션 번호 칸에 1-2
 
 
@@ -219,7 +235,7 @@ started: 2026-12-08
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | Sample Type 디폴트 Swab, L 상세 「Type *」 필수 표시 | Sample Type 선택 입력: 목록 맨 앞 None, Default None, 필수 표시 없음 | `Swab → None` (T 등록 화면 Default) · `Type * → Type` (L 상세) | TI-SVS-01-P Modify #4 · LI-SVS-01-P | POL-TST-009 규칙 4 | O | O | |
 | C2 | Sample Type 목록 Raw_stool · eNAT_stool · Fecal_swab (코드) | UI 표기 Raw stool · eNAT stool · Fecal swab | | TI-SVS-01-P Modify #4 | `glossary/sample-types.csv` | X | - | |
-| C3 | Items 옆에 노출 개수 Dropdown 없음 (`Items 100`의 100은 Items 개수) | Items 옆에 노출 개수 Dropdown 추가 (2-1), Default 10 items (10 · 30 · 50 · 100 items), T-IOS만. Items 개수는 그대로 | `(새) {n} items` | TI-SVS-01 #2-1 | COMM-5-g Type 1 | X | O | |
+| C3 | Items 옆에 노출 개수 Dropdown 없음 (`Items 100`의 100은 Items 개수) | Items 옆에 노출 개수 Dropdown 추가 (2-1), Default 10 items (10 · 30 · 50 · 100 items), T-IOS만. Items 개수는 그대로 | `(새) {n} items` | TI-SVS-01 #2-1 (TI-SVS-01-P 왼쪽 목록에도 같은 모양) | COMM-5-g Type 1 | X | O | |
 | C4 | Pagination 「공통 UX > COMM-5-i 정의 참고」 (COMM-5-i는 Info Box) | 「COMM-5-l」 참고 | | TI-SVS-01 #5 · LI-SVS-01 #4 | COMM-5-l | O | - | |
 | C5 | [Delete] → Confirm_009 (로컬 드라이브 경고) | [Delete] → Confirm_036 (Would you like to delete? / Deleted items cannot be restored.) | | TI-SVS-01-P 보기 #4 | TI-SVS-01-P-R01 (요청자 답 Q3) | X | O | |
 | C6 | 화면 이름 Sample tube Setting, 상세 Popup 이름 Sample tube details | 화면 이름 Tube Setting (경로 Setting > Tube Setting), 상세 Popup 이름 Tube Setting Details | `Sample tube details → Tube Setting Details` | 네 화면 패널 화면 이름, TI-SVS-01-P 보기 #3 · LI-SVS-01-P #2 팝업 제목 | TI-SVS-01-R01 (요청자 답 Q2 · Q1), IA | O | O | |
@@ -231,7 +247,7 @@ started: 2026-12-08
 | C12 | 공통 글자 규칙(대소문자 · 마침표) 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Tube name → Tube Name` · `Cap size (mm) → Cap Size (mm)` | LI-SVS-01 #3 | Common UX 4장 공통 글자 규칙 | O | - | 맞음 (Common UX, 2026-12-09) |
 | C13 | 공통 글자 규칙(대소문자 · 마침표) 적용 | 공통 글자 규칙(대소문자 · 마침표) 적용 | `Enter LIS Code → Enter LIS code` · `Enter System Code → Enter system code` · `Tube name → Tube Name` · `Cap size (mm) → Cap Size (mm)` | LI-SVS-01-P | Common UX 4장 공통 글자 규칙 | X | - | 맞음 (Common UX, 2026-12-09) |
 | C14 | `Pagenation` · 목록 10행 `SYS-0010` | `Pagination` · `SYS-010` | `SYS-0010 → SYS-010` | TI-SVS-01 #4 · #5, LI-SVS-01 #3 · #4, TI-SVS-01-P · LI-SVS-01-P 목록 | 1단계 찾은 고칠 점 (오타) | O | - | 맞음 (오타, 2026-12-09) |
-| C15 | L 빈 목록 · 검색 결과 없음 케이스 그림에 [Add] 있음 | [Add] 뺌 (L-IOS에 [Add] 없음) | | LI-SVS-01/Case > Case 1 · Case 2 | 1단계 찾은 고칠 점 | X | - | |
+| C15 | L 빈 목록 · 검색 결과 없음 케이스 그림에 [Add] 있음 | [Add] 뺌 (L-IOS에 [Add] 없음) | | LI-SVS-01/Case > Case 1 · Case 2 | 1단계 찾은 고칠 점 | X | - | 맞음 (기계 검사, 2026-12-09) |
 | C16 | 목록 컬럼 항목 · Pagination 유형이 디스크립션에 없음 | 기존 화면에 보이는 컬럼 항목 · Pagination 유형(Type 1 Number)을 디스크립션에 적음 | | TI-SVS-01 #4 · #5, LI-SVS-01 #3 · #4 | 기존 화면, `reference-rules/description.md` 3절 Common UX가 화면에 맡긴 것 | O | - | 맞음 (기존 화면, 2026-12-09) |
 
 ## 검토 질의
