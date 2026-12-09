@@ -277,9 +277,9 @@ started: 2026-12-08
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0050 | 결정 | Tube Setting 입력 값 조건(필수 항목 · 코드 중복 · 치수 범위), POL-TST-009 `alerts`에 Confirm_036 | |
+| DS-0050 | 결정 | Tube Setting 입력 값 조건(필수 항목 · 코드 중복 · 치수 범위), POL-TST-009 `alerts`에 Confirm_036 · Alert_058, 목록 정렬 Modified Date/Time 최신순(규칙 3, 2026-12-09 Q1 답) | |
 
 ## 이 작업이 남긴 것
 
 - 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: `alert/alert-catalog.csv` Confirm_036 · Alert_017 사용 화면에 TI-SVS-01-P 더함 (2026-12-09, 3단계 4-3의 5). Confirm_009 사용 화면에서 TI-SVS-01-P 빼기는 5단계
+- 고친 카탈로그 줄: `alert/alert-catalog.csv` Confirm_036 · Alert_017 사용 화면에 TI-SVS-01-P 더함 (2026-12-09, 3단계 4-3의 5). Confirm_009 사용 화면에서 TI-SVS-01-P 빼기는 5단계. `alert/alert-catalog.csv` Alert_058 새 줄 (2026-12-09, 4단계 질문 대기 Q5 답 「새 Alert 만듦」, 사용 화면 TI-SVS-01-P)
