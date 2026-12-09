@@ -11,8 +11,13 @@ author: 정다예
 client_mode: []
 user_type: [Service, Admin]
 policies: [POL-SYS-003, POL-ACC-002]
-basis: 2026-12-07 18:06 · history (요청 R009 3단계 시작)
+basis: 2026-12-09 17:47 · history 5980ec30f
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-07 13:28
+  policy: CURECA 정책서 @2026-12-09 16:59
+  glossary: 기준데이터 @2026-12-09 16:59
+  screens: 화면 정의서 @2026-12-09 17:42
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5341-613
 ---
@@ -163,22 +168,22 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| SMTP Setting | 화면 제목 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| Use SMTP Feature | 화면 1 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| Enable | 화면 1 · 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| Disable | 화면 1 · 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| SMTP Server | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| Port Number | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| SMTP Authentication | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| User ID and Password verified successfully. | 화면 3 · 디스크립션 3-1 | |
-| Invalid User ID or Password. Please check and try again. | 디스크립션 3-1 · 케이스 Case 1-1 | |
-| Authentication Status | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| User ID | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| Password | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| Verify | 화면 3-1 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| Security Method | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| Encryption | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| None | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| STARTTLS | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| SSL/TLS | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
-| Save | 화면 5 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | |
+| SMTP Setting | 화면 제목 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-303 |
+| Use SMTP Feature | 화면 1 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-304 |
+| Enable | 화면 1 · 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-INS-046 |
+| Disable | 화면 1 · 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-INS-047 |
+| SMTP Server | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-305 |
+| Port Number | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-307 |
+| SMTP Authentication | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-308 |
+| User ID and Password verified successfully. | 화면 3 · 디스크립션 3-1 | LID-STN-311 |
+| Invalid User ID or Password. Please check and try again. | 디스크립션 3-1 · 케이스 Case 1-1 | LID-STN-312 |
+| Authentication Status | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-309 |
+| User ID | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-073 |
+| Password | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-LOG-005 |
+| Verify | 화면 3-1 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-310 |
+| Security Method | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-313 |
+| Encryption | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-314 |
+| None | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-268 |
+| STARTTLS | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-315 |
+| SSL/TLS | 화면 4 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-316 |
+| Save | 화면 5 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-022 |
