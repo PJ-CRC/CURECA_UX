@@ -1,8 +1,8 @@
-# 언어셋 · 공통 (A ~ D)
+# 언어셋 · 공통 (A ~ E)
 
 > 원본입니다. 여러 화면에서 같은 뜻으로 쓰는 말의 번역 기준입니다. 목록(메뉴별 파일)의 "참조 시트" 칸이 이 파일의 "공통 키"를 가리킵니다. 고치면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- Language ID: `LID-COM-{분류}-{세 자리}`. 분류는 A 고유명사 / 용어집 `TRM` · B 메뉴 / 내비게이션 `MEN` · C 상태값 / 코드값 `SCD` · D 버튼 `BTN`이고, 번호는 분류마다 v0.05 순서대로 붙였습니다(2026-11-17). 목록(메뉴별 파일)의 "참조 시트" 칸이 이 ID를 가리킵니다.
+- Language ID: `LID-COM-{분류}-{세 자리}`. 분류는 A 고유명사 / 용어집 `TRM` · B 메뉴 / 내비게이션 `MEN` · C 상태값 / 코드값 `SCD` · D 버튼 `BTN` · E 안내 문구 `MSG`이고, 번호는 분류마다 v0.05 순서대로 붙였습니다(2026-11-17). E는 원본에서 새로 만든 분류로 엑셀 공통 시트에는 아직 없습니다(2026-12-09). 목록(메뉴별 파일)의 "참조 시트" 칸이 이 ID를 가리킵니다.
 
 ## A. 고유명사 / 용어집
 
@@ -375,6 +375,12 @@
 | LID-COM-BTN-018 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | More | 더보기 | Mehr | Mais | Más | Altro | Plus | 더보기 버튼 |  |
 | LID-COM-BTN-019 | 사용 | AI 번역 | Common | T | btn | 번역 | Resend |  | Erneut senden | Reenviar | Reenviar | Reinvia | Renvoyer | LIS 결과 재전송 버튼 |  |
 
+## E. 안내 문구
+
+| Language ID | 상태 | 검증 상태 | 구분 | 플랫폼 | Type | 번역 여부 | English | Korean | German | Portuguese | Spanish | Italian | French | 맥락 메모 | 비고 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LID-COM-MSG-001 | 사용 | AI 번역 | Common | T/L | txt | 번역 | No item found. |  | Kein Element gefunden. | Nenhum item encontrado. | No se encontró ningún elemento. | Nessun elemento trovato. | Aucun élément trouvé. | 목록에 등록된 데이터가 없을 때 안내 문구 | Common UX COMM-5-g Case 1 No Data |
+
 ## 변경 이력
 
 | 날짜 | 바뀐 것 | 근거 |
@@ -382,3 +388,4 @@
 | 2026-11-17 | 언어셋 v0.05 엑셀 공통 시트 A ~ D에서 옮겨 원본으로 만듦 | 사용자 요청 (서보경) |
 | 2026-11-19 | 언어셋 v0.06 반영: A 시트 영어 13건 변경(모듈 · 유닛 이름, μL 띄어쓰기), 용어 12건 추가(LID-COM-TRM-217 ~ 228), B 시트 번역 수정 1건, 맥락 메모 고침 | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 322칸 채움(그중 목록 글자로 3칸), 번역 수정 1칸 | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
+| 2026-12-09 | E 분류(안내 문구 `MSG`)를 새로 만들고 LID-COM-MSG-001 `No item found.` 추가 | Common UX COMM-5-g Case 1 No Data 문구, 사용자 요청 (정다예) |
