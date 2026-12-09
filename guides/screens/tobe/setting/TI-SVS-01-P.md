@@ -14,7 +14,7 @@ policies: [POL-TST-009 · DS-0050, POL-ACC-001]
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5567-364
 ---
 # TI-SVS-01-P Tube Setting Details
 
@@ -136,7 +136,7 @@ Modify 프레임
 
 ## 케이스
 
-### Case 1. Sample tube 추가 시, 화면 Case
+### Case 1. Sample Tube 추가 시, 화면 Case
 
 - 디스크립션 번호 : Modify 6
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본 (`TI-SVS-01-P / 세부정의` `3543:619002`)
