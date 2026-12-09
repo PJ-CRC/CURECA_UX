@@ -6,7 +6,7 @@
   "reqType": "",
   "team": "cureca",
   "at": "2026-11-25T16:16:39+09:00",
-  "from": "2026-11-25T11:32:01+09:00",
+  "from": "2026-11-25T16:16:30+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
   "pc": "BREX_06",
@@ -15,16 +15,16 @@
   "page": "",
   "frame": "",
   "nodeId": "",
-  "text": "채팅: 우선순위 1번만 해줘 3-design.md:17 · :89 2-evidence.md:18",
-  "turns": 3,
+  "text": "work-log.md 128줄은 또 뭐고 야 한 번에 말해",
+  "turns": 1,
   "models": {
-    "claude-opus-5-5": 18
+    "claude-opus-5-5": 1
   },
-  "calls": 18,
-  "input": 42,
-  "cacheWrite": 29469,
-  "cacheRead": 11529969,
-  "output": 17574,
-  "total": 11577054,
-  "usd": 2.8934
+  "calls": 1,
+  "input": 4,
+  "cacheWrite": 29,
+  "cacheRead": 192856,
+  "output": 1020,
+  "total": 193909,
+  "usd": 0.0592
 }
