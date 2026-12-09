@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261209-122224",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-09T12:22:24+09:00",
+  "from": "2026-12-09T09:31:15+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "전체적으로 지금 기조 한번 피드백 줘.",
+  "turns": 3,
+  "models": {
+    "claude-opus-5-5": 58
+  },
+  "calls": 58,
+  "input": 128,
+  "cacheWrite": 132086,
+  "cacheRead": 40347619,
+  "output": 49671,
+  "total": 40529504,
+  "usd": 10.1201
+}
