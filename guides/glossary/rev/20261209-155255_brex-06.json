@@ -1,0 +1,13 @@
+{
+  "rev": "20261209-155255_brex-06",
+  "by": "최고관리자",
+  "at": "2026-12-09T15:52:55+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 언어셋 · Instrument",
+  "base": "20261202-182723_brex-06-2",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "../language-set/db/instruments.md",
+  "orig": true,
+  "auto": true
+}
