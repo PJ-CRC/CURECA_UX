@@ -26,10 +26,10 @@ started: 2026-12-09
 | 1. 시작 · 요건 정의 | 2026-12-09 | 요청자 확인 (2026-12-09) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-09 | 요청자 확인 (2026-12-09) | 논의 대상 DS-0055 (종료) · DS-0056 (결정) |
 | 3. 화면 설계 | 2026-12-09 | 기계 검사 통과 (2026-12-09) | 화면 MD 1 · Figma 섹션 1 (TI-STA-05), 질문 대기 6 · 변경 확인 9 (라벨 · 목록은 Q1 ~ Q6 · C1 · C2) |
-| 4. 수정 · 확인 | | | UX 확정 (2026-12-09) · 내부 검토 반영 (고객 검토 없음, 정다예 「고객 검토없이 내부 확정」) |
+| 4. 수정 · 확인 | | | UX 확정 (2026-12-09) · 내부 검토 반영 (고객 검토 없음, 정다예 「고객 검토없이 내부 확정」) · UI 확정 해당 없음 (UI 작업 대상 아님, 정다예 「UI 미대상」) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · UX 확정 기입함, 언어셋 정리할 차례 (다시 읽을 곳: 4단계 절차 4 / 작업 기록 "요건 목록" 대상 화면 · "언어셋")
+이어서 작업할 곳: 4단계 · 언어셋 정리함, UI팀에 넘길 것 없음(UI 작업 대상 아님), 4단계 닫을 차례 (다시 읽을 곳: 4단계 절차 6 · 마침 점검)
 
 ## 요청
 
@@ -245,6 +245,21 @@ started: 2026-12-09
 ## 검토 질의
 
 ## 언어셋
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-STA-05 화면 2-2 | LID-STA-043 | Forecasted Test | O | 있음 |
+| 신규 | TI-STA-05 디스크립션 3-3 | LID-STN-015 | No results found. | O | 있음 |
+| DB 맞춤 (제거) | TI-STA-05 (DB 비고: 달력 요일 / X축 요일) | LID-STA-010 | Tue | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | TI-STA-05 (DB 비고: 스켈레톤 로딩 문구, CID TI-STA-05_Skeleton) | LID-STA-050 | Loading data... | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | TI-STA-05 (DB 비고: 스켈레톤 로딩 안내, CID TI-STA-05_Skeleton) | LID-STA-051 | Please wait a moment while we load your content. | DB 그대로 | 있음 |
+
+- Forecasted Test: 변경 확인 C3 `Forcasted Test → Forecasted Test`. 바뀌기 전 글자가 언어셋 DB에 없어(DB는 이미 Forecasted Test) `신규`, 대조 `있음`
+- No results found.: 변경 확인 C11 `- → No results found.`. 이 메뉴 파일에는 없고 setting-protocol 파일의 LID-STN-015(법인 검토 완료)가 있음. 5단계에서 statistical-analysis 파일에 ref 줄을 만듦
+- DB 맞춤 (제거): 지금 화면 표 · Figma에 없는 글자. Tue는 X축이 날짜(MM-DD)라 요일이 없음, 로딩 문구 두 줄은 tobe · asis 화면 모두에 없음(Case 2는 Spinner만). 5단계에서 그 줄의 CID에서 TI-STA-05(_Skeleton)를 뺌
+- 화면 MD 표 정리: Forecast Range Tooltip 세 줄을 화면에 보이는 그대로(`1 Week : 7d Forecast based on 30d past data` 등) 고쳐 적고 Language ID(LID-STA-033 ~ 035)를 채움. 1 Week · 2 Weeks · 1 Month는 숫자 + 언어셋 Week · Weeks · Month 줄(값 자리 꼴)로 보아 ID를 채움. 나머지 줄은 바뀌지 않음, 기준 줄의 ID를 채움
+- 새로 넣을 줄: 없음
+- 공통 글자 규칙: 표의 모든 줄이 규칙과 맞음 (3단계 C15와 같음)
 
 ## 요청자 확인
 

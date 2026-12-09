@@ -240,30 +240,30 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Test Forecasting | 화면 제목 | |
-| Forecast Range | 화면 1 | |
-| 1 Week | 화면 1 | |
-| 2 Weeks | 화면 1 | |
-| 1 Month | 화면 1 | |
-| Product | 화면 1 | |
-| All | 화면 1 | |
-| Apply | 화면 1-2 | |
-| 7d Forecast based on 30d past data | 디스크립션 1-1 · 케이스 Case 4 | |
-| 15d Forecast based on 60d past data | 디스크립션 1-1 · 케이스 Case 4 | |
-| 30d Forecast based on 90d past data | 디스크립션 1-1 · 케이스 Case 4 | |
-| All Tests Count Prediction | 화면 2 | |
-| {Product} Tests Count Prediction | 디스크립션 2 | |
-| Historical Test | 화면 2-1 | |
-| Forecasted Test | 화면 2-2 | |
-| Average | 화면 2-1 · 2-2 | |
-| Max | 화면 2-1 · 2-2 | |
-| Min | 화면 2-1 · 2-2 | |
-| Predicted Change | 화면 2-3 | |
-| Predicted Max vs Past Avg. | 디스크립션 2-4 · 케이스 Case 5 | |
-| Unit : count | 화면 3-1 | |
-| Today | 화면 3-2 | |
-| Actual | 화면 4 | |
-| Forecast | 화면 4 | |
-| Test Count | 케이스 Case 1 | |
-| Please select a target and forecast range. | 케이스 Case 3 | |
-| No results found. | 디스크립션 3-3 | |
+| Test Forecasting | 화면 제목 | LID-STA-031 |
+| Forecast Range | 화면 1 | LID-STA-032 |
+| 1 Week | 화면 1 | LID-STA-053 |
+| 2 Weeks | 화면 1 | LID-STA-036 |
+| 1 Month | 화면 1 | LID-STA-037 |
+| Product | 화면 1 | LID-RUN-023 |
+| All | 화면 1 | LID-EVT-003 |
+| Apply | 화면 1-2 | LID-STN-020 |
+| 1 Week : 7d Forecast based on 30d past data | 디스크립션 1-1 · 케이스 Case 4 | LID-STA-033 |
+| 2 Weeks : 15d Forecast based on 60d past data | 디스크립션 1-1 · 케이스 Case 4 | LID-STA-034 |
+| 1 Month : 30d Forecast based on 90d past data | 디스크립션 1-1 · 케이스 Case 4 | LID-STA-035 |
+| All Tests Count Prediction | 화면 2 | LID-STA-038 |
+| {Product} Tests Count Prediction | 디스크립션 2 | LID-STA-054 |
+| Historical Test | 화면 2-1 | LID-STA-039 |
+| Forecasted Test | 화면 2-2 | LID-STA-043 |
+| Average | 화면 2-1 · 2-2 | LID-STA-040 |
+| Max | 화면 2-1 · 2-2 | LID-STA-041 |
+| Min | 화면 2-1 · 2-2 | LID-STA-042 |
+| Predicted Change | 화면 2-3 | LID-STA-044 |
+| Predicted Max vs Past Avg. | 디스크립션 2-4 · 케이스 Case 5 | LID-STA-045 |
+| Unit : count | 화면 3-1 | LID-STA-008 |
+| Today | 화면 3-2 | LID-STA-049 |
+| Actual | 화면 4 | LID-STA-046 |
+| Forecast | 화면 4 | LID-STA-047 |
+| Test Count | 케이스 Case 1 | LID-STA-002 |
+| Please select a target and forecast range. | 케이스 Case 3 | LID-STA-048 |
+| No results found. | 디스크립션 3-3 | LID-STN-015 |
