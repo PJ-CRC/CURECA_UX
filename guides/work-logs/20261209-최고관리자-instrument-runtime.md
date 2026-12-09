@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST (Instrument_tobe(완료) 페이지)
 test: false
 basis_start: 2026-12-09 15:34 · history 0a1469679
-basis:
+basis: 2026-12-09 15:55 · history cb5f5b1e4
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-07 13:28
+  policy: CURECA 정책서 @2026-12-09 15:12
+  glossary: 기준데이터 @2026-12-09 15:12
+  screens: 화면 정의서 @2026-12-09 15:48
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 started: 2026-12-09
 ---
 # 작업 기록: Instrument All Tab Module 목록에서 Run-time(h) 컬럼 제거
@@ -41,7 +41,7 @@ started: 2026-12-09
 - 요청 상태: 최초
 - 경로 분기 기준 (근거) · 읽는 강도: 3 동작 · 조건 · 값 · 순서가 바뀜 (보이는 것은 열 하나가 없어지는 화면 구성 변경이지만, Run-time 표기는 정책 POL-EQP-005(cids에 이 화면)와 디스크립션 1 Run-time 집계 정의로 이어져 있어 더 무거운 쪽으로 가름) · 정책 전부
 - 지나가는 단계: 1 → 2 → 3 → 4 → 5
-- UI 작업: 대상 (목록 열이 없어지고 화면 표기 글자 Run-time(h)가 빠짐)
+- UI 작업: ~~대상 (목록 열이 없어지고 화면 표기 글자 Run-time(h)가 빠짐)~~ 대상 아님 - 바뀜 (2026-12-09, 최고관리자, 4단계 UX 확정 때 요청자가 대상 아님으로 정함)
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
