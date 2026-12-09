@@ -37,11 +37,7 @@
     }
   ],
   "marks": [],
-  "ask": {
-    "q": "Q1 ~ Q4, Q24, C1 ~ C8에 답해 주세요",
-    "options": [],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-08T09:32:57+09:00",
@@ -74,7 +70,14 @@
     }
   ],
   "work": "20261208-서보경-run-report",
-  "handoff": null,
+  "handoff": {
+    "by": "정다예",
+    "pc": "DAYE",
+    "req": "R017",
+    "uid": "HVT8-R017",
+    "status": "진행 중",
+    "at": "2026-12-09T15:26:11+09:00"
+  },
   "prevNote": {
     "at": "2026-12-08T09:42:11+09:00",
     "text": "케이스 3 · 1 ~ 2단계 · 20261208-서보경-run-report — 1단계 답(Q1 ~ Q19)을 반영하고 2단계 근거 · 분석을 마쳤습니다. 정책을 바꿔야 하는 곳 3건에 답해 주시면 3단계(화면 그리기)로 넘어갑니다.\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ20 정책서 > POL-SMP-008 STAT 검사 (정의) · POL-LOD-003 STAT Storage (정의)\n  - 이대로 결정 (추천, Q17 답과 같게)\n      고르면: 「STAT Sample: LIS에서 오더를 받을 때 STAT 값이 체크되어 온 Sample」 · 「STAT Storage: 응급으로 검사할 Sample을 넣는 Storage. STAT Sample뿐 아니라 일반 Sample도 넣을 수 있음」. 먼저 처리 · 별도 Batch · 96-DWP 나눔 규칙은 「STAT Storage에 넣은 Sample」 기준으로 고쳐 씀. Run Report Detail은 Q17 답대로 그리고, STAT Sample 수를 보여 주는 Test Order · Test Status · Run · Quick Start · STAT Storage 적재 화면은 완료 때 반영 대기로 남김\n  - 논의 중으로 둠\n      고르면: 정책서는 「STAT Sample: STAT Storage로 넣는 응급 Sample」 그대로. Run Report Detail #2-1은 Q17 답대로 그리되 질문 대기 표시로 남김\n  Q17 답(STAT은 LIS 값, STAT Storage에는 일반 Sample도 넣음)이 지금 정책서 정의와 다릅니다. 별도 Batch가 생기는 것(POL-SMP-004 규칙 3)은 답과 같습니다.\n  근거: DS-0047 · POL-SMP-008 정의 · POL-LOD-003 정의 · 예전 논의 PD-0003\n\nQ21 정책서 > POL-EQP-005 Run-time (규칙 4)\n  - 이대로 결정 (Q18 답과 같게)\n      고르면: 규칙 4 뒤에 「단, Run Report Detail의 Current Run(배치 하나의 가동 시간)은 시간 · 분(h · m)으로 표시하고 초는 버림. 예: 29 h 15 m」을 더함. 화면은 Current Run 29 h 15 m · Cumulative 32,850 h 그대로\n  - 논의 중으로 둠\n      고르면: 정책서는 「Run-time은 시간(h) 단위로 표시하고 분은 버림」 그대로. 화면은 h · m로 그리되 질문 대기 표시로 남김\n  Q18에서 Run-time 표기를 바꾸지 않기로 하셔서, 정책서와 화면이 다르게 됩니다.\n  근거: DS-0048 · POL-EQP-005 규칙 4 · TI-INF-03-02 #4-3\n\nQ22 정책서 > POL-COM-006 파일 내보내기 형식 (규칙 2) · POL-SMP-004 Batch와 Batch 카드 (규칙 4) · 권한 표\n  - 이대로 결정 (추천, Q1 답 · IA와 같게)\n      고르면: 「Run Report(Information > Run Report)」, 권한 표 메뉴 이름 「Run Report」, Event 정책(POL-EVT-001) 걸린 화면에 Run Report Detail 더함. 화면은 그대로\n  - 논의 중으로 둠\n      고르면: 「Run Report(Information > Report)」 · 권한 표 「Report」 그대로. 화면은 그대로\n  Q1에서 화면 이름 · 경로를 Run Report로 두기로 하셔서 정책서 표기만 맞추는 것입니다.\n  근거: DS-0049 · `policy/permission-matrix.csv` 24행\n\nQ23 3단계(화면 그리기)로 넘어갈까요?\n  - 넘어감\n      고르면: Run Report_tobe(작업중) 페이지에 Run Report · Run Report Detail을 새 규칙 · Common UX로 다시 그립니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 근거를 고친 뒤 다시 확인받습니다.\n\n**[1. 요건마다 읽은 강도]**\n- 요건 1 (Run Report 메뉴 옮겨 다시 그림): 케이스 3 — 화면에 걸린 정책 · 기준 자료 · 권한 표, 정책 · 기준 자료가 없는 요소만 Common UX 조건\n\n**[2. 대조 결과 — 기존 화면과 다르게 그릴 곳 (4단계에서 확인받음)]**\n- Run Report #2-1 Run By · Run Report Detail #2-1 Run By · Start Date/Time: 「Run Preparation 메뉴에서」 → 「Run 또는 Quick Start에서 [Run Start]」 (POL-SMP-002)\n- Run Report Detail #2-1 End Date/Time: 「해당 배치가 종료된 시점」 → 「Batch의 마지막 Sample 결과를 L-IOS가 D.A PC에서 받은 시점」 (POL-SMP-002)\n- Run Report Detail #3-3 화면 예시: High-throughoutput → High-throughput, Universal PCR(1) → Universal PCR (1), Universal PCR의 Unit Outbound Trolley → CFX96 (1) (Universal PCR에는 Trolley 없음)\n- Run Report Detail #4-3 화면 예시: Flexible Extraction 아래 Unit 줄 → STARlet\n- Run Report Detail #1-1 머리: REPORT ID → Report ID\n- Run Report #2 목록: 검색 결과가 없을 때 머리 줄은 두고 안내 문구 (Common UX COMM-5-g)\n- 정책에 없음 (4단계에서 물음): Run Report Detail #2-2 Ratio 반올림 · 합이 100%가 아닐 때, #1-3 Module 대수 기준(등록 대수 / 사용 중인 Module)\n\n**[3. 정책 수정 범위]**\n- DS-0047 STAT Sample 정의 (Q20)\n- DS-0048 Run Report Current Run Run-time h · m (Q21)\n- DS-0049 정책서 Run Report 메뉴 이름 · 걸린 화면 (Q22)\n\n**[4. 영향 화면 — 완료 때 반영 대기로 남김]**\n- Test Order (TI-TMG-01 · LI-TMG-01), Test Status (TI-TMG-02 · LI-TMG-02), Run (LI-RUN-01), Quick Start (LI-QUK), STAT Storage 적재 (LI-TSS-DXI-01): STAT Sample 정의(DS-0047)가 결정되면 확인\n\n**[5. 2단계에서 요건 목록에 더한 화면]**\n- 없음 — 정책으로 찾은 화면이 모두 다른 메뉴\n\n**[한 일]**\n- 1단계: 요청자 확인 Q1 ~ Q19 답 기입, 반영 대기 15건 「작업 중」, 3건(R01 · R07 · R12) 「제외 (바꾸지 않음)」로 닫음. Q17은 답대로 「Total : 이 Batch에 포함되어 검사된 전체 Sample 수 · STAT : 그중 LIS에서 STAT으로 받은 Sample 수」로 적음\n- 2단계: 근거 · 대조 · 용어 목록 기입, 변경 확인 C1 ~ C7 · 질문 대기 Q1 · Q2, 논의 대상 DS-0047 ~ DS-0049 만듦 (논의 중)\n\n규칙 점검: 1단계 마침 점검 지킴 (요청자 확인 2026-12-08). 2단계 절차 1 ~ 5 진행, 절차 6 질문 보냄 — 마침 점검은 답을 받은 뒤\n작업 기준: basis 2026-12-08 09:05 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
