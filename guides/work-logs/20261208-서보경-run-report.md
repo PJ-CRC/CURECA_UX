@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Information · Run Report (INF-03)
 cids: [TI-INF-03-01, TI-INF-03-02]
@@ -27,9 +27,9 @@ started: 2026-12-08
 | 2. 근거 · 분석 | 2026-12-08 | 요청자 확인 (2026-12-08) | 논의 대상 DS-0047 · DS-0049 결정, DS-0048 종료 (하지 않음) |
 | 3. 화면 설계 | 2026-12-08 | 기계 검사 통과 (2026-12-08) | 질문 대기 Q1 ~ Q4 · 변경 확인 C1 ~ C8 (확인 대기), 요청자 확인 Q24 (예외) |
 | 4. 수정 · 확인 | 2026-12-09 | 통과 (2026-12-09) | UX 확정 (2026-12-09) · 내부 검토 반영 (요청자 정다예 확정, R017 Q25 답, 검토 질의 없음). 기계 검사 한 번 더는 묻지 않음 (절차 1 기계 검사 뒤 고친 화면 없음). 업데이트 메모 `재설계 후 변경 내역` 2개 (TI-INF-03-01 5687:1752 · TI-INF-03-02 5687:1754, 회색 #E5E5E5. 채우기 J340 · J341이 플러그인 Figma 연결 오류로 실패해 use_figma로 만듦). 언어셋 정리함 (2026-12-09, 요청자 확인 Q27 · Q28 답 대기). 기획 진행 표시는 케이스 3이라 바꾸지 않음. UI 확정 해당 없음 (요건 1 UI 작업 `대상 아님`, 요청자 확인 Q26) |
-| 5. 완료 | | | |
+| 5. 완료 | 2026-12-09 | 통과 (2026-12-09) | 반영 |
 
-이어서 작업할 곳: 5단계 · 절차 2 순서 1 IA · 2 반영 대기 (대상 화면 closed로 옮김, 영향 화면 LI-TSS-DXI-01-R12 · R05) · 3 User Type · 4 정책 (DS-0049 종료, DS-0047 정책만) · 5 언어셋 · 7 화면 변경 이력 넣음, 6 Common UX 하지 않음, 8 Alert · Confirm 해당 없음 (고친 카탈로그 줄 없음). 순서 9 요청자 확인 Q30 답 기다림 — 답 받으면 영향 화면 6개 처리 · DS-0047 종료 후 절차 3 (다시 읽을 곳: 5단계 절차 2 순서 2 · 9, 절차 3 / 작업 기록 "영향 화면" · "이 작업의 논의 대상")
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-09)
 
 ## 요청
 
@@ -67,10 +67,10 @@ started: 2026-12-08
 
 | 화면 (CID) | 찾은 곳 | 영향 | 처리 |
 | --- | --- | --- | --- |
-| Test Order (TI-TMG-01 · LI-TMG-01) | 2단계 정책 (POL-SMP-008, DS-0047) | 확인 필요 (STAT Sample 수 정의) | 완료 때 만듦 |
-| Test Status (TI-TMG-02 · LI-TMG-02) | 2단계 정책 (POL-SMP-008 · POL-SMP-004, DS-0047) | 확인 필요 (STAT Sample · 별도 Batch) | 완료 때 만듦 |
-| Run (LI-RUN-01) | 2단계 정책 (POL-SMP-008 · POL-LOD-003, DS-0047) | 확인 필요 (Total · STAT Sample 수) | 완료 때 만듦 |
-| Quick Start (LI-QUK) | 2단계 정책 (POL-SMP-008, DS-0047 · 예전 PD-0003) | 확인 필요 (Total · STAT Sample 수) | 완료 때 만듦 |
+| Test Order (TI-TMG-01 · LI-TMG-01) | 2단계 정책 (POL-SMP-008, DS-0047) | 확인 필요 (STAT Sample 수 정의) | 반영 대기 (TI-TMG-01-R10 · LI-TMG-01-R08) |
+| Test Status (TI-TMG-02 · LI-TMG-02) | 2단계 정책 (POL-SMP-008 · POL-SMP-004, DS-0047) | 확인 필요 (STAT Sample · 별도 Batch) | 반영 대기 (TI-TMG-02-R09 · LI-TMG-02-R06) |
+| Run (LI-RUN-01) | 2단계 정책 (POL-SMP-008 · POL-LOD-003, DS-0047) | 확인 필요 (Total · STAT Sample 수) | 반영 대기 (LI-RUN-01-R08) |
+| Quick Start (LI-QUK) | 2단계 정책 (POL-SMP-008, DS-0047 · 예전 PD-0003) | 확인 필요 (Total · STAT Sample 수) | 반영 대기 (LI-QUK-R16) |
 | STAT Storage 적재 (LI-TSS-DXI-01) | 2단계 정책 (POL-LOD-003, DS-0047) | 확인 필요 (STAT Storage에 넣는 Sample) | 반영 대기 (LI-TSS-DXI-01-R12 · LI-TSS-DXI-01-R05) |
 
 ## 읽은 화면
@@ -385,17 +385,17 @@ started: 2026-12-08
 | Q27 | 2026-12-09 | 4단계 · 절차 4 (비슷한 글자) | 표 머리 「No」와 언어셋 「No.」(LID-STN-146)를 같은 글자로 볼지 | TI-INF-03-02 #2-3 | | DB 글자로 — 화면 표 머리를 「No.」로 고침 → C32 (2026-12-09) |
 | Q28 | 2026-12-09 | 4단계 · 절차 4 (비슷한 글자) | 표 머리 「Instrument Events ( Error / Warning )」와 언어셋 「Instrument Events」(LID-INF-046)를 같은 글자로 볼지 | TI-INF-03-02 #4-3 | | 화면 글자로 (2026-12-09) |
 | Q29 | 2026-12-09 | 4단계 · 예외 | Figma 표 머리 「No」 → 「No.」를 요청자가 직접 고칠지, 플러그인을 다시 켜 고칠지 (Pretendard 글꼴 · 플러그인 연결 오류로 Claude가 못 고침) | TI-INF-03-02 #2-3 (I5375:2066;114:7346) | Figma 표 머리 「No」 그대로 (화면 MD · 업데이트 메모는 No.) | 플러그인 다시 켬 (2026-12-09) — 플러그인 글 수정 J344로 「No.」 고침 (Pretendard Regular) |
-| Q30 | 2026-12-09 | 5단계 · 절차 1 순서 2 (예외) | DS-0047(STAT Sample 정의) 영향 화면 가운데 다른 작업에서 UX 확정까지 마친 화면 6개(TI-TMG-01 · LI-TMG-01 · TI-TMG-02 · LI-TMG-02 · LI-RUN-01 · LI-QUK)를 어떻게 둘지 | TI-TMG-01 · LI-TMG-01 (20261201-서보경-test-order), TI-TMG-02 · LI-TMG-02 (20261201-서보경-test-status), LI-RUN-01 (20261130-정다예-run), LI-QUK (20261130-정다예-quick-start), DS-0047 | 반영 대기 항목 만들지 않음, DS-0047 `결정`으로 둠 | |
+| Q30 | 2026-12-09 | 5단계 · 절차 1 순서 2 (예외) | DS-0047(STAT Sample 정의) 영향 화면 가운데 다른 작업에서 UX 확정까지 마친 화면 6개(TI-TMG-01 · LI-TMG-01 · TI-TMG-02 · LI-TMG-02 · LI-RUN-01 · LI-QUK)를 어떻게 둘지 | TI-TMG-01 · LI-TMG-01 (20261201-서보경-test-order), TI-TMG-02 · LI-TMG-02 (20261201-서보경-test-status), LI-RUN-01 (20261130-정다예-run), LI-QUK (20261130-정다예-quick-start), DS-0047 | 반영 대기 항목 만들지 않음, DS-0047 `결정`으로 둠 | 반영 대기 항목으로 남김 (2026-12-09, 정다예 채팅 답) |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0047 | 결정 | STAT Sample = LIS에서 STAT 값으로 받은 Sample, STAT Storage에는 일반 Sample도 넣음 (POL-SMP-008 · POL-LOD-003) | 정책 POL-SMP-008 · POL-LOD-003 · POL-SMP-004 (2026-12-09), 반영 대기 LI-TSS-DXI-01-R12 · R05. 나머지 영향 화면은 요청자 확인 Q30 답 기다림 |
+| DS-0047 | 종료 | STAT Sample = LIS에서 STAT 값으로 받은 Sample, STAT Storage에는 일반 Sample도 넣음 (POL-SMP-008 · POL-LOD-003) | 정책 POL-SMP-008 · POL-LOD-003 · POL-SMP-004 (2026-12-09), 반영 대기 LI-TSS-DXI-01-R12 · R05 · TI-TMG-01-R10 · LI-TMG-01-R08 · TI-TMG-02-R09 · LI-TMG-02-R06 · LI-RUN-01-R08 · LI-QUK-R16 (Q30) |
 | DS-0048 | 종료 | Run Report Detail Current Run Run-time h · m (POL-EQP-005 규칙 4 예외) — 하지 않음, 정책대로 h만 | 반영할 것 없음 (정책서 그대로) |
 | DS-0049 | 종료 | 정책서 Run Report 메뉴 이름 · 권한 표 · POL-EVT-001 cids 맞춤 | POL-COM-006 규칙 2 · POL-SMP-004 규칙 4 · 권한 표 Information 줄 · POL-EVT-001 cids (2026-12-09) |
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: LI-TSS-DXI-01-R12 (새로 만듦) · LI-TSS-DXI-01-R05 (근거에 DS-0047 더함) · TI-TMG-01-R10 · LI-TMG-01-R08 · TI-TMG-02-R09 · LI-TMG-02-R06 · LI-RUN-01-R08 · LI-QUK-R16 (모두 DS-0047, 대기)
+- 고친 카탈로그 줄: 없음
