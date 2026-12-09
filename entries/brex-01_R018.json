@@ -2,11 +2,11 @@
   "id": "brex-01_R018",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-09T14:15:14+09:00",
+  "status": "진행 중",
+  "at": "2026-12-09T14:15:38+09:00",
   "createdAt": "2026-12-08T10:28:41+09:00",
   "by": "서보경",
-  "doneBy": "서보경",
+  "doneBy": "Claude",
   "pc": "BREX_01",
   "reqId": "R018",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,44 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "아니 이전것을 복사하라는 것이 아니잖아. 메뉴 옮기기로 케이스3 로 진행해달라는 의미잖아요",
-  "note": "",
+  "note": "Q10 · Q11 답 반영, 작업 기록 이어서 진행 중\n\n작업 기준: basis 2026-12-09 09:28 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "5567:365",
-      "name": "TI-SVS-01"
-    },
-    {
-      "nodeId": "5572:724",
-      "name": "TI-SVS-01/Case"
-    },
-    {
-      "nodeId": "5572:5000",
-      "name": "LI-SVS-01"
-    },
-    {
-      "nodeId": "5572:5151",
-      "name": "LI-SVS-01/Case"
-    },
-    {
-      "nodeId": "5574:1704",
-      "name": "TI-SVS-01-P"
-    },
-    {
-      "nodeId": "5574:2898",
-      "name": "TI-SVS-01-P (Modify)"
-    },
-    {
-      "nodeId": "5577:2637",
-      "name": "TI-SVS-01-P/Case"
-    },
-    {
-      "nodeId": "5578:4145",
-      "name": "LI-SVS-01-P"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
