@@ -4,7 +4,7 @@ title: Run-time
 summary: Run-time은 Module 또는 Device의 상태가 Running인 시간의 누적 값이며 시간 단위로 버림해 표시함
 domain: EQP
 menus: [Instruments]
-cids: [TI-INS-02-T, LI-INS-02-T, TI-INS-02-01-P, LI-INS-02-01-P, TI-STA-05-01, TI-STA-05-02]
+cids: [TI-INS-02-01-P, LI-INS-02-01-P, TI-STA-05-01, TI-STA-05-02]
 status: 확정
 version:
 date: 2026-11-02
@@ -35,7 +35,7 @@ replaced_by:
 
 ## 근거
 
-- Instruments All Tab(TI-INS-02-T, LI-INS-02-T)과 Management Popup(TI-INS-02-01-P, LI-INS-02-01-P) 디스크립션 "Run-time 집계 정의"
+- Management Popup(TI-INS-02-01-P, LI-INS-02-01-P) 디스크립션 "Run-time 집계 정의" (All Tab(TI-INS-02-T, LI-INS-02-T) Module 목록의 Run-time(h) 열은 2026-12-09 없앰, DS-0058)
 - Ver 2.1.01: 집계 대상 Device에 Sample Processing, Sample Aliquoting 추가 (그때 이름은 Sample Pretreatment, Sample Aliquot)
 
 ## 변경 이력
@@ -45,3 +45,4 @@ replaced_by:
 | | 2026-11-02 | 최초 작성 (8월 정책서에 없음, 화면 디스크립션에서 옮김) | |
 | | 2026-11-02 | 관련 CID에 Statistical Analysis 화면 추가 (POL-STA-006) | |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
+| | 2026-12-09 | 관련 CID · 근거에서 All Tab (TI-INS-02-T, LI-INS-02-T) 뺌 - All Tab Module 목록의 Run-time(h) 열을 없앰. 규칙 1 ~ 5는 그대로 | DS-0058 (최고관리자), 작업 20261209-최고관리자-instrument-runtime |
