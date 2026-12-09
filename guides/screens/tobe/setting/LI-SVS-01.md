@@ -18,7 +18,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 ---
 # LI-SVS-01 Tube Setting
 
-- T/L 차이: L-IOS에는 [Add]와 노출 개수 Dropdown이 없음(T-IOS TI-SVS-01의 3 · 2-1). 목록 열 순서가 `LIS Code | System Code`(T는 반대). 번호가 당겨짐(L 3 목록 = T 4)
+- T/L 차이: L-IOS에는 [Add]와 노출 개수 Dropdown이 없음(T-IOS TI-SVS-01의 3 · 2-1). 목록 열 순서 `LIS Code | System Code`는 T와 같음(2026-12-09 Q2 답). 번호가 당겨짐(L 3 목록 = T 4)
 - 호출하는 화면: [LI-SVS-01-P] Tube Setting Details (3-1 [상세 보기])
 - 호출되는 곳: LNB > Setting > Tube Setting
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
@@ -54,7 +54,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 **3  목록**
 - 출력 : Sample Tube 설정 등록 시, 입력한 값 출력
   - 단, 디자인 영역 넘을 경우, 말줄임(...) 표기
-- 정렬 : 등록일 내림차순
+- 정렬 : <span style="color:red">Modified Date/Time</span> 내림차순
 - <span style="color:red">컬럼 항목</span>
   - <span style="color:red">Tube Name, LIS Code, System Code, Socket Type, Height (mm), Cap Size (mm), Body Size (mm), Modified Date/Time, Details</span>
 - 공통 UX 참고 : COMM-5-g
