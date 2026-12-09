@@ -256,9 +256,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | End Status | 화면 1-2 | LID-INF-017 |
 | Failed | 화면 1-2 · 화면 2-3 | LID-DAS-018 |
 | T-IOS | 화면 1-2 | LID-RUN-007 |
-| L-IOS | 화면 1-2 | |
+| L-IOS | 화면 1-2 | LID-INF-050 |
 | CFX96 | 화면 1-2 · 화면 3-3 · 화면 4-3 | LID-EVT-060 |
-| SG Viewer | 화면 1-2 | |
+| SG Viewer | 화면 1-2 | LID-INF-051 |
 | CURECA (Module Count by Type) | 화면 1-3 | LID-INF-027 |
 | Sample Storage | 화면 1-3 · 화면 3-2 · 화면 3-3 | LID-EVT-048 |
 | Consumable Storage | 화면 1-3 · 화면 3-2 · 화면 3-3 | LID-EVT-049 |
@@ -293,13 +293,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Sample Preparation | 화면 2-3 | LID-SPT-024 |
 | Nucleic Acid Extraction | 화면 2-3 | LID-SPT-025 |
 | PCR | 화면 2-3 | LID-SPT-033 |
-| GI | 화면 2-2 | |
-| HPV | 화면 2-2 | |
-| RP | 화면 2-2 | |
-| RTI | 화면 2-2 | |
-| GI-V, GI-B1, GI-B2, GI-P | 화면 2-2 | |
+| GI | 화면 2-2 | LID-INF-052 |
+| HPV | 화면 2-2 | LID-INF-053 |
+| RP | 화면 2-2 | LID-INF-054 |
+| RTI | 화면 2-2 | LID-INF-055 |
+| GI-V, GI-B1, GI-B2, GI-P | 화면 2-2 | LID-INF-056 |
 | Allplex HPV28 | 화면 2-2 | LID-SPT-055 |
-| RP1, RP2, RP3, PB | 화면 2-2 | |
+| RP1, RP2, RP3, PB | 화면 2-2 | LID-INF-057 |
 | STI-12 | 화면 2-2 | LID-SPT-056 |
 | Run Events Summary | 화면 3 | LID-INF-038 |
 | Events by Type | 화면 3-1 | LID-INF-039 |
@@ -317,8 +317,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Module | 화면 3-3 | LID-EVT-012 |
 | Unit | 화면 3-3 | LID-EVT-013 |
 | Occurred Date/Time | 화면 3-3 | LID-EVT-016 |
-| Pick Up Fail | 화면 3-3 | |
-| Open the door | 화면 3-3 | |
+| Pick Up Fail | 화면 3-3 | LID-INF-058 |
+| Open the door | 화면 3-3 | LID-INF-059 |
 | Inbound Trolley | 화면 3-3 | LID-EVT-054 |
 | Trolley | 화면 3-3 | LID-EVT-056 |
 | Spin Tip Storage | 화면 3-3 | LID-EVT-061 |
