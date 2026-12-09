@@ -2,11 +2,11 @@
   "id": "daye_R017",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-09T16:43:27+09:00",
+  "status": "진행 중",
+  "at": "2026-12-09T16:44:30+09:00",
   "createdAt": "2026-12-09T15:25:10+09:00",
   "by": "정다예",
-  "doneBy": "정다예",
+  "doneBy": "Claude",
   "pc": "DAYE",
   "reqId": "R017",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,24 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서 진행",
-  "note": "",
+  "note": "Q27 · Q28 답 반영 중 (Q27 언어셋 No. 뜻 확인)\n\n작업 기준: basis 2026-12-09 15:45 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "5370:7",
-      "name": "TI-INF-03-01"
-    },
-    {
-      "nodeId": "5375:1688",
-      "name": "TI-INF-03-02"
-    },
-    {
-      "nodeId": "5375:3777",
-      "name": "TI-INF-03-02/Case"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
