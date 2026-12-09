@@ -254,6 +254,7 @@ started: 2026-12-08
 | C18 | T 상세 코드 칸 「LIS Code」, T 목록 열 순서 `System Code | LIS Code` | T 상세 코드 칸 「LIS Tube Code」(L과 같게), T 목록 열 순서 `LIS Code | System Code`(L과 같게) | `LIS Code → LIS Tube Code` (T 상세 보기 · Modify 칸 이름) | TI-SVS-01 #4 · TI-SVS-01/Case, TI-SVS-01-P 보기 #3 · Modify #1 · 왼쪽 목록 · TI-SVS-01-P/Case | Q2의 답 | X | O | 맞음 (2026-12-09) |
 | C19 | L 빈 목록 안내 둘째 줄 「Click Add to create a new setting.」 | 둘째 줄 뺌 (L-IOS에 [Add]가 없음) | `Click Add to create a new setting. → 없음` (L 케이스) | LI-SVS-01/Case > Case 1 | Q3의 답 | X | O | 맞음 (2026-12-09) |
 | C20 | 코드가 다른 Tube와 같을 때 저장하지 않음만 (알림 없음) | 저장하지 않고 Alert_058 노출 (This code is already in use. / Enter a different code.) | | TI-SVS-01-P Modify #6 | Q5의 답 · DS-0050 결정 | X | O | 맞음 (2026-12-09) |
+| C21 | 메모 항목 이름 「Note」 | 메모 항목 이름 「Notes」 (언어셋 DB LID-EVT-033과 같게, UX 확정 뒤 고침) | `Note → Notes` | TI-SVS-01-P 보기 #3 · Modify · TI-SVS-01-P/Case, LI-SVS-01-P #2 | 요청자 확인 Q12의 답 | O | O | 맞음 (2026-12-09) |
 
 ## 검토 질의
 
