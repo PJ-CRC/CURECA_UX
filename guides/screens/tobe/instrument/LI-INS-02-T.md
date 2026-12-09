@@ -10,7 +10,7 @@ date: 2026.12.09
 author: 최고관리자
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin, User]
-policies: [POL-EQP-001, POL-EQP-004, POL-EQP-005 · DS-0058, POL-EQP-008, POL-EQP-009, POL-EVT-001]
+policies: [POL-EQP-001, POL-EQP-004, POL-EQP-005, POL-EQP-008, POL-EQP-009, POL-EVT-001]
 basis: 2026-12-09 15:55 · history cb5f5b1e4
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-07 13:28
