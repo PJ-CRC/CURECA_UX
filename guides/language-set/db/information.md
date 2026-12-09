@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 82개, 사용 82개 · 삭제 0개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 120개, 사용 116개 · 삭제 4개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@
 | LID-INF-013 |  | 사용 | AI 번역 | T | title | Program |  | Programm | Programa | Programa | Programma | Programme | LID-COM-MEN-035 | Information 하위 메뉴 | Information | TI-INF-03-01 |
 | LID-INF-014 |  | 사용 | AI 번역 | T | title | Manual |  | Handbuch | Manual | Manual | Manuale | Manuel | LID-COM-MEN-036 | Information 하위 메뉴 | Information | TI-INF-03-01 |
 | LID-INF-015 |  | 사용 | AI 번역 | T | txt | Report ID, Batch ID, Run By |  | Bericht-ID, Batch-ID, Ausgeführt von | ID do Relatório, ID do Batch, Executado por | ID del Informe, ID del Batch, Ejecutado por | ID Report, ID Batch, Eseguito da | ID du rapport, ID du batch, exécuté par |  | 검색 필드 레이블 | Information | TI-INF-03-01 |
-| LID-INF-016 |  | 사용 | AI 번역 | T | txt | Enter Report ID, Batch ID, Run By |  | Bericht-ID, Batch-ID, Ausgeführt von eingeben | Insira ID do Relatório, ID do Batch, Executado por | Introduzca ID del Informe, ID del Batch, Ejecutado por | Inserisci ID Report, ID Batch, Eseguito da | Saisissez l'ID du rapport, l'ID du batch, exécuté par |  | 검색 플레이스홀더 | Information | TI-INF-03-01 |
+| LID-INF-016 |  | 삭제 | AI 번역 | T | txt | Enter Report ID, Batch ID, Run By |  | Bericht-ID, Batch-ID, Ausgeführt von eingeben | Insira ID do Relatório, ID do Batch, Executado por | Introduzca ID del Informe, ID del Batch, Ejecutado por | Inserisci ID Report, ID Batch, Eseguito da | Saisissez l'ID du rapport, l'ID du batch, exécuté par |  | 검색 플레이스홀더 | Information |  |
 | LID-INF-017 |  | 사용 | AI 번역 | T | txt | End Status |  | Endstatus | Estado Final | Estado Final | Stato Finale | Statut final |  | 필터 레이블 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-EVT-003 | ref | 사용 | AI 번역 | T | txt | All | 전체 | Alle | Todos | Todos | Tutti | Tous |  | 드롭다운 기본값 | Information | TI-INF-03-01 |
 | LID-TMG-039 | ref | 사용 | AI 번역 | T | txt | Completed | 완료됨 | Abgeschlossen | Concluído | Completado | Completato | Terminé | LID-COM-SCD-005 | 종료 상태값 | Information | TI-INF-03-01 / TI-INF-03-02 |
@@ -35,13 +35,13 @@
 | LID-INF-020 |  | 사용 | AI 번역 | T | txt | Generated Date |  | Erstellungsdatum | Data de Geração | Fecha de Generación | Data di Generazione | Date de génération |  | 기간 필터 레이블 | Information | TI-INF-03-01 |
 | LID-EVT-022 | ref | 사용 | AI 번역 | T | btn | Reset | 초기화 | Zurücksetzen | Redefinir | Restablecer | Reimposta | Réinitialiser | LID-COM-BTN-001 | 초기화 버튼 | Information | TI-INF-03-01 |
 | LID-STN-016 | ref | 사용 | AI 번역 | T | btn | Search | 검색 | Suchen | Pesquisar | Buscar | Cerca | Rechercher | LID-COM-BTN-002 | 검색 버튼 | Information | TI-INF-03-01 |
-| LID-EVT-044 | ref | 사용 | AI 번역 | T | txt | {N} of {M} Items |  | {N} von {M} Einträgen | {N} de {M} Itens | {N} de {M} Elementos | {N} di {M} Elementi | {N} sur {M} éléments |  | 목록 개수 | Information | TI-INF-03-01 |
+| LID-EVT-044 | ref | 삭제 | AI 번역 | T | txt | {N} of {M} Items |  | {N} von {M} Einträgen | {N} de {M} Itens | {N} de {M} Elementos | {N} di {M} Elementi | {N} sur {M} éléments |  | 목록 개수 | Information |  |
 | LID-INF-021 |  | 사용 | AI 번역 | T | btn | Download |  | Herunterladen | Transferir | Descargar | Scarica | Télécharger |  | 다운로드 버튼 | Information | TI-INF-03-01 |
 | LID-INF-022 |  | 사용 | AI 번역 | T | txt | Report ID |  | Bericht-ID | ID do Relatório | ID del Informe | ID Report | ID du rapport |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-INF-023 |  | 사용 | AI 번역 | T | txt | Batch ID |  | Batch-ID | ID do Batch | ID del Batch | ID Batch | ID du batch |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-INF-024 |  | 사용 | AI 번역 | T | txt | Run By |  | Ausgeführt von | Executado por | Ejecutado por | Eseguito da | Exécuté par |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-INF-025 |  | 사용 | AI 번역 | T | txt | Generated Date/Time |  | Erstellungsdatum/-zeit | Data/Hora de Geração | Fecha/Hora de Generación | Data/Ora di Generazione | Date/heure de génération |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
-| LID-STN-012 | ref | 사용 | AI 번역 | T | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 테이블 컬럼 | Information | TI-INF-03-01 |
+| LID-STN-012 | ref | 삭제 | AI 번역 | T | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 테이블 컬럼 | Information |  |
 | LID-STN-218 | ref | 사용 | AI 번역 | T | btn | View |  | Anzeigen | Ver | Ver | Visualizza | Afficher |  | 리포트 열람 버튼 | Information | TI-INF-03-01 |
 | LID-INF-027 |  | 사용 | AI 번역 | T | title | CURECA (Module Count by Type) |  | CURECA (Modulanzahl nach Typ) | CURECA (Número de Módulos por Tipo) | CURECA (Número de Módulos por Tipo) | CURECA (Numero Moduli per Tipo) | CURECA (nombre de modules par type) |  | 모듈 수 영역 타이틀 | Information | TI-INF-03-02 |
 | LID-INF-028 |  | 사용 | AI 번역 | T | title | Run Summary |  | Laufzusammenfassung | Resumo da Corrida | Resumen del Run | Riepilogo Run | Résumé du run |  | 영역 타이틀 | Information | TI-INF-03-02 |
@@ -62,7 +62,7 @@
 | LID-STN-146 | ref | 사용 | AI 번역 | T | txt | No. | 번호 | Nr. | N.º | N.º | N. | N° |  | 순번 컬럼 | Information | TI-INF-03-02 |
 | LID-STN-026 | ref | 사용 | AI 번역 | T | txt | Process | 프로세스 | Prozess | Processo | Proceso | Processo | Processus |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-036 |  | 사용 | AI 번역 | T | txt | Product Status |  | Produktstatus | Estado do Produto | Estado del Producto | Stato Prodotto | Statut du produit |  | 테이블 컬럼 | Information | TI-INF-03-02 |
-| LID-INF-037 |  | 사용 | AI 번역 | T | txt | Copyright © CURECA™ All Rights Reserved. |  | Copyright © CURECA™ Alle Rechte vorbehalten. | Copyright © CURECA™ Todos os direitos reservados. | Copyright © CURECA™ Todos los derechos reservados. | Copyright © CURECA™ Tutti i diritti riservati. | Copyright © CURECA™ Tous droits réservés. |  | 리포트 하단 저작권 | Information | TI-INF-03-02 |
+| LID-INF-037 |  | 삭제 | AI 번역 | T | txt | Copyright © CURECA™ All Rights Reserved. |  | Copyright © CURECA™ Alle Rechte vorbehalten. | Copyright © CURECA™ Todos os direitos reservados. | Copyright © CURECA™ Todos los derechos reservados. | Copyright © CURECA™ Tutti i diritti riservati. | Copyright © CURECA™ Tous droits réservés. |  | 리포트 하단 저작권 | Information |  |
 | LID-INF-038 |  | 사용 | AI 번역 | T | title | Run Events Summary |  | Zusammenfassung der Laufereignisse | Resumo dos Eventos da Corrida | Resumen de Eventos del Run | Riepilogo Eventi Run | Résumé des événements du run |  | 영역 타이틀 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
 | LID-INF-039 |  | 사용 | AI 번역 | T | title | Events by Type |  | Ereignisse nach Typ | Eventos por Tipo | Eventos por Tipo | Eventi per Tipo | Événements par type |  | 영역 타이틀 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
 | LID-EVT-004 | ref | 사용 | AI 번역 | T | txt | Type | 유형 | Typ | Tipo | Tipo | Tipo | Type |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
@@ -85,9 +85,47 @@
 | LID-INF-044 |  | 사용 | AI 번역 | T | txt | Current Run |  | Aktueller Lauf | Corrida Atual | Run Actual | Run Attuale | Run actuel |  | 하위 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-045 |  | 사용 | AI 번역 | T | txt | Cumulative |  | Kumulativ | Acumulado | Acumulado | Cumulativo | Cumulé |  | 하위 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-046 |  | 사용 | AI 번역 | T | txt | Instrument Events |  | Geräteereignisse | Eventos do Instrumento | Eventos del Instrumento | Eventi Strumento | Événements de l'instrument |  | 테이블 컬럼 | Information | TI-INF-03-02 |
-| LID-INF-047 |  | 사용 | AI 번역 | T | txt | 00h |  | 00h | 00h | 00h | 00h | 00h |  | 누적 시간 표기 | Information | TI-INF-03-02 |
+| LID-INF-047 |  | 사용 | AI 번역 | T | txt | 00 h |  | 00h | 00h | 00h | 00h | 00h |  | 누적 시간 표기 | Information | TI-INF-03-02 |
 | LID-INF-048 |  | 사용 | AI 번역 | T | txt | No error events occurred. |  | Es sind keine Fehlerereignisse aufgetreten. | Não ocorreram eventos de erro. | No se produjeron eventos de error. | Non si sono verificati eventi di errore. | Aucun événement d'erreur ne s'est produit. |  | Error 0건 빈 화면 문구 | Information | TI-INF-03-02/Case1 |
 | LID-INF-049 |  | 사용 | AI 번역 | T/L | title | Program Info |  | Programminfo | Informações do programa | Información del programa | Informazioni sul programma | Informations sur le programme |  | 화면 제목 | Information | TI-INF / LI-INF |
+| LID-STN-015 | ref | 사용 | 법인 검토 완료 | T | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 검색 결과 없음 | Information | TI-INF-03-01 |
+| LID-STN-006 | ref | 사용 | 법인 검토 완료 | T | txt | Items | 항목 | Einträge | Itens | Elementos | Elementi | Éléments |  | 목록 총 개수 | Information | TI-INF-03-01 |
+| LID-IVT-151 | ref | 사용 | AI 번역 | T | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Information | TI-INF-03-01 |
+| LID-EVT-051 | ref | 사용 | 법인 검토 완료 | T | txt | High-throughput Extraction | - | - | - | - | - | - | LID-COM-TRM-009 | A 미번역 모듈명 | Information | TI-INF-03-02 |
+| LID-EVT-060 | ref | 사용 | 법인 검토 완료 | T | txt | CFX96 | - | - | - | - | - | - | LID-COM-TRM-029 | A 미번역 유닛 - 디바이스 | Information | TI-INF-03-02 |
+| LID-EVT-059 | ref | 사용 | 법인 검토 완료 | T | txt | STARlet | - | - | - | - | - | - | LID-COM-TRM-027 | A 미번역 유닛 - 디바이스 | Information | TI-INF-03-02 |
+| LID-RUN-007 | ref | 사용 | 법인 검토 완료 | T | txt | T-IOS | - | - | - | - | - | - | LID-COM-MEN-046 | 네트워크 유형 | Information | TI-INF-03-02 |
+| LID-EVT-048 | ref | 사용 | 법인 검토 완료 | T | txt | Sample Storage | - | - | - | - | - | - | LID-COM-TRM-006 | A 미번역 모듈명 | Information | TI-INF-03-02 |
+| LID-EVT-049 | ref | 사용 | AI 번역 | T | txt | Consumable Storage | - | - | - | - | - | - | LID-COM-TRM-007 | A 미번역 모듈명 | Information | TI-INF-03-02 |
+| LID-EVT-050 | ref | 사용 | AI 번역 | T | txt | Sample Pre-treatment | - | - | - | - | - | - | LID-COM-TRM-008 | A 미번역 모듈명 | Information | TI-INF-03-02 |
+| LID-EVT-052 | ref | 사용 | 법인 검토 완료 | T | txt | Flexible Extraction | - | - | - | - | - | - | LID-COM-TRM-011 | A 미번역 모듈명 | Information | TI-INF-03-02 |
+| LID-SPT-026 | ref | 사용 | 법인 검토 완료 | T | txt | PCR Setup | - | - | - | - | - | - | LID-COM-TRM-003 | 검사 단계명 | Information | TI-INF-03-02 |
+| LID-SPT-032 | ref | 사용 | 법인 검토 완료 | T | txt | Plate Sealing | - | - | - | - | - | - | LID-COM-TRM-004 | 검사 단계명 | Information | TI-INF-03-02 |
+| LID-EVT-053 | ref | 사용 | 법인 검토 완료 | T | txt | Universal PCR | - | - | - | - | - | - | LID-COM-TRM-014 | A 미번역 모듈명 | Information | TI-INF-03-02 |
+| LID-SPT-024 | ref | 사용 | 법인 검토 완료 | T | txt | Sample Preparation | - | - | - | - | - | - | LID-COM-TRM-001 | 검사 단계명 | Information | TI-INF-03-02 |
+| LID-SPT-025 | ref | 사용 | 법인 검토 완료 | T | txt | Nucleic Acid Extraction | - | - | - | - | - | - | LID-COM-TRM-002 | 검사 단계명 | Information | TI-INF-03-02 |
+| LID-SPT-033 | ref | 사용 | 법인 검토 완료 | T | txt | PCR | - | - | - | - | - | - | LID-COM-TRM-005 | 검사 단계명 | Information | TI-INF-03-02 |
+| LID-SPT-055 | ref | 사용 | 법인 검토 완료 | T | txt | Allplex HPV28 | - | - | - | - | - | - | LID-COM-TRM-062 | 검사 항목 이름 (Product) | Information | TI-INF-03-02 |
+| LID-SPT-056 | ref | 사용 | 법인 검토 완료 | T | txt | STI-12 | - | - | - | - | - | - | LID-COM-TRM-063 | 검사 항목 이름 (Product) | Information | TI-INF-03-02 |
+| LID-EVT-054 | ref | 사용 | 법인 검토 완료 | T | txt | Inbound Trolley | - | - | - | - | - | - | LID-COM-TRM-019 | A 미번역 유닛 | Information | TI-INF-03-02 |
+| LID-EVT-056 | ref | 사용 | 법인 검토 완료 | T | txt | Trolley | - | - | - | - | - | - | LID-COM-TRM-021 | A 미번역 유닛 | Information | TI-INF-03-02 |
+| LID-EVT-061 | ref | 사용 | 법인 검토 완료 | T | txt | Spin Tip Storage | - | - | - | - | - | - | LID-COM-TRM-035 | A 미번역 유닛 - 저장소 | Information | TI-INF-03-02 |
+| LID-EVT-057 | ref | 사용 | AI 번역 | T | txt | Sample Processing (Upper) | - | - | - | - | - | - | LID-COM-TRM-022 | A 미번역 유닛 - 디바이스 | Information | TI-INF-03-02 |
+| LID-STA-059 | ref | 사용 | AI 번역 | T | txt | Sample Processing (Lower) | - | - | - | - | - | - | LID-COM-TRM-023 | Unit 범례 값 | Information | TI-INF-03-02 |
+| LID-STA-057 | ref | 사용 | AI 번역 | T | txt | Sample Aliquoting (Upper) | - | - | - | - | - | - | LID-COM-TRM-024 | Unit 범례 값 | Information | TI-INF-03-02 |
+| LID-STA-058 | ref | 사용 | AI 번역 | T | txt | Sample Aliquoting (Lower) | - | - | - | - | - | - | LID-COM-TRM-025 | Unit 범례 값 | Information | TI-INF-03-02 |
+| LID-EVT-058 | ref | 사용 | 법인 검토 완료 | T | txt | M9600 | - | - | - | - | - | - | LID-COM-TRM-026 | A 미번역 유닛 - 디바이스 | Information | TI-INF-03-02 |
+| LID-INS-058 | ref | 사용 | 법인 검토 완료 | T | txt | Sealer |  | - | - | - | - | - | LID-COM-TRM-028 |  | Information | TI-INF-03-02 |
+| LID-INF-050 |  | 사용 | AI 번역 | T | txt | L-IOS |  | - | - | - | - | - | LID-COM-MEN-044 | SW 버전 이름 (시스템 구분) | Information | TI-INF-03-02 |
+| LID-INF-051 |  | 사용 | AI 번역 | T | txt | SG Viewer |  | - | - | - | - | - |  | SW 버전 이름 | Information | TI-INF-03-02 |
+| LID-INF-052 |  | 사용 | AI 번역 | T | txt | GI |  | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
+| LID-INF-053 |  | 사용 | AI 번역 | T | txt | HPV |  | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
+| LID-INF-054 |  | 사용 | AI 번역 | T | txt | RP |  | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
+| LID-INF-055 |  | 사용 | AI 번역 | T | txt | RTI |  | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
+| LID-INF-056 |  | 사용 | AI 번역 | T | txt | GI-V, GI-B1, GI-B2, GI-P |  | - | - | - | - | - |  | 품목 이름 | Information | TI-INF-03-02 |
+| LID-INF-057 |  | 사용 | AI 번역 | T | txt | RP1, RP2, RP3, PB |  | - | - | - | - | - |  | 품목 이름 | Information | TI-INF-03-02 |
+| LID-INF-058 |  | 사용 | AI 번역 | T | txt | Pick Up Fail |  | Aufnahme fehlgeschlagen | Falha na coleta | Fallo de recogida | Prelievo non riuscito | Échec de la prise |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
+| LID-INF-059 |  | 사용 | AI 번역 | T | txt | Open the door |  | Öffnen Sie die Tür | Abra a porta | Abra la puerta | Aprire lo sportello | Ouvrez la porte |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
 
 ## 변경 이력
 
