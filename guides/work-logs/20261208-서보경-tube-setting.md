@@ -24,12 +24,12 @@ started: 2026-12-08
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-08 | 요청자 확인 (2026-12-08) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | 논의 대상 DS-0050 (논의 중), 질문 대기 Q1 · Q2, 변경 확인 C1 ~ C6 |
+| 2. 근거 · 분석 | 2026-12-09 | 요청자 확인 (2026-12-09) | 논의 대상 DS-0050 (결정), 질문 대기 Q1 · Q2, 변경 확인 C1 ~ C7 |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 절차 6번 근거 확인(Q6 ~ Q9, DS-0050) 보냄, 답 기다림 (다시 읽을 곳: flow/2-evidence.md 절차 6번 "답을 받은 뒤" · 마침 점검 / 작업 기록 "근거" 정책 수정 범위 · "요청자 확인" · discussions/DS-0050.md)
+이어서 작업할 곳: 3단계 · 처음부터 (2단계 마침 점검 통과, 2026-12-09)
 
 ## 요청
 
@@ -160,7 +160,7 @@ started: 2026-12-08
 
 | # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 더함 | POL-TST-009 규칙 2 보탬 · 새 규칙 (필수 항목 · 코드 중복 · 치수 범위), 예외 절 정리 | 「System Code는 필수임」만. 예외 절 「입력 값 조건은 화면에 정의가 없음」 | DS-0050 제안 (필수 안 1 / 안 2, 중복 안 1 / 안 2, 치수 안 1) → 요청자 확인 Q6 ~ Q8 | DS-0050 |
+| 1 | 더함 | POL-TST-009 규칙 2 보탬 · 새 규칙 (필수 항목 · 코드 중복 · 치수 범위), 예외 절 정리 | 「System Code는 필수임」만. 예외 절 「입력 값 조건은 화면에 정의가 없음」 | 결정 (요청자 확인 Q6 ~ Q8, 2026-12-09): 규칙 2 「System Code, Name, Socket Type(Group · No.)은 필수임. 그 밖의 항목은 선택 입력임」 · 새 규칙 「System Code는 다른 Tube와 같을 수 없음. LIS Code는 입력했을 때 다른 Tube와 같을 수 없음」 · 새 규칙 「Height · Cap Size · Body Size(mm)는 0보다 큰 숫자이며 소수점 셋째 자리까지 저장함(넷째 자리부터 버림). 위 한계는 두지 않음」 | DS-0050 |
 | 2 | 더함 | POL-TST-009 머리말 `alerts` | Confirm_010, Confirm_012 | Confirm_010, Confirm_012, Confirm_036 (요청자 답 Q3) | DS-0050 |
 
 **용어 목록**
@@ -196,6 +196,7 @@ started: 2026-12-08
 | C4 | Pagination 「공통 UX > COMM-5-i 정의 참고」 (COMM-5-i는 Info Box) | 「COMM-5-l」 참고 | | TI-SVS-01 #5 · LI-SVS-01 #4 | COMM-5-l | O | - | |
 | C5 | [Delete] → Confirm_009 (로컬 드라이브 경고) | [Delete] → Confirm_036 (Would you like to delete? / Deleted items cannot be restored.) | | TI-SVS-01-P 보기 #4 | TI-SVS-01-P-R01 (요청자 답 Q3) | X | O | |
 | C6 | 화면 이름 Sample tube Setting, 상세 Popup 이름 Sample tube details | 화면 이름 Tube Setting (경로 Setting > Tube Setting), 상세 Popup 이름 Tube Setting Details | `Sample tube details → Tube Setting Details` | 네 화면 패널 화면 이름, TI-SVS-01-P 보기 #3 · LI-SVS-01-P #2 팝업 제목 | TI-SVS-01-R01 (요청자 답 Q2 · Q1), IA | O | O | |
+| C7 | L 상세 Height · Cap Size · Body Size 필수 표시(*) | 필수 표시 없음 (선택 입력), 필수는 System Code · Name · Socket Type(Group · No.) | `Height (mm) * → Height (mm)` · `Cap Size (mm) * → Cap Size (mm)` · `Body Size (mm) * → Body Size (mm)` (L 상세) | LI-SVS-01-P | DS-0050 결정 (필수 안 1, 2026-12-09) | X | O | |
 
 ## 검토 질의
 
@@ -210,16 +211,16 @@ started: 2026-12-08
 | Q3 | 2026-12-08 | 1단계 · 절차 5번 질문 6 | Sample Tube Details (TI-SVS-01-P) [Delete] 확인 Confirm (TI-SVS-01-P-R01) | TI-SVS-01-P 보기 #4 | | 안 1 기존 삭제 확인 창 같이 씀 — Confirm_036 (2026-12-08) |
 | Q4 | 2026-12-08 | 1단계 · 절차 5번 질문 6 | 입력 값 조건을 이번에 정할지 (TI-SVS-01-R02) | TI-SVS-01 · TI-SVS-01-P Modify | | 반영 (2026-12-08) |
 | Q5 | 2026-12-08 | 1단계 · 절차 5번 질문 7 | 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 · 2단계로 (2026-12-08) |
-| Q6 | 2026-12-08 | 2단계 · 절차 6번 질문 1 | 정책서 > POL-TST-009 Tube Setting 필수 입력 항목 (DS-0050) | TI-SVS-01-P Modify · LI-SVS-01-P | | |
-| Q7 | 2026-12-08 | 2단계 · 절차 6번 질문 1 | 정책서 > POL-TST-009 Tube Setting 코드 중복 (DS-0050) | TI-SVS-01-P Modify System Code · LIS Code | | |
-| Q8 | 2026-12-08 | 2단계 · 절차 6번 질문 1 | 정책서 > POL-TST-009 Tube Setting 치수 입력 범위 (DS-0050) | TI-SVS-01-P Modify #2 | | |
-| Q9 | 2026-12-08 | 2단계 · 절차 6번 | 2단계를 마치고 3단계로 넘어갈지 | 요건 1 | | |
+| Q6 | 2026-12-08 | 2단계 · 절차 6번 질문 1 | 정책서 > POL-TST-009 Tube Setting 필수 입력 항목 (DS-0050) | TI-SVS-01-P Modify · LI-SVS-01-P | | 안 1 등록 화면 표시대로 (2026-12-09) |
+| Q7 | 2026-12-08 | 2단계 · 절차 6번 질문 1 | 정책서 > POL-TST-009 Tube Setting 코드 중복 (DS-0050) | TI-SVS-01-P Modify System Code · LIS Code | | 안 1 두 코드 모두 중복 불가 (2026-12-09) |
+| Q8 | 2026-12-08 | 2단계 · 절차 6번 질문 1 | 정책서 > POL-TST-009 Tube Setting 치수 입력 범위 (DS-0050) | TI-SVS-01-P Modify #2 | | 안 1 0보다 큰 숫자, 소수점 셋째 자리까지 (2026-12-09) |
+| Q9 | 2026-12-08 | 2단계 · 절차 6번 | 2단계를 마치고 3단계로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-09) |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0050 | 논의 중 | Tube Setting 입력 값 조건(필수 항목 · 코드 중복 · 치수 범위), POL-TST-009 `alerts`에 Confirm_036 | |
+| DS-0050 | 결정 | Tube Setting 입력 값 조건(필수 항목 · 코드 중복 · 치수 범위), POL-TST-009 `alerts`에 Confirm_036 | |
 
 ## 이 작업이 남긴 것
 
