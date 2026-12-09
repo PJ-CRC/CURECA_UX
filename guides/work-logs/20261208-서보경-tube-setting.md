@@ -259,6 +259,39 @@ started: 2026-12-08
 
 ## 언어셋
 
+4단계 절차 4 (2026-12-09, Claude). 기준: `language-set/db/setting-tube.md`. 화면 MD 4개 "화면 표기 글자" 표에 대조 `있음` 줄의 Language ID를 채움. LI-SVS-01-P 표에 빠져 있던 보기 값 줄(None · Flat · Round (U-bottom) · Conical (V-bottom) · Skirted Conical · Custom · Socket G{n}, 화면 2에 저장된 값이 보임)을 더함. 필수 표시 `*`는 글자가 아니라 표시라 `Type *` · `Height (mm) *` 등은 `Type` · `Height (mm)`과 같은 글자로 봄. Alert · Confirm 문구는 Alert 카탈로그에서 다룸(화면 표기 글자 표에 없음)
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-SVS-01 화면 2-1 (n = 10 · 30 · 50 · 100) | LID-IVT-151 | {n} items | O | 있음 (LID-IVT-151, Inventory 메뉴 · 기준 밖) |
+| 신규 | TI-SVS-01-P 화면 3 · 화면 Modify 1 | | LIS Tube Code | O | 없음 |
+| DB 맞춤 (추가) | LI-SVS-01-P 화면 2 | | LIS Tube Code | O | 없음 (위 줄과 같은 새 줄) |
+| 신규 | TI-SVS-01-P 화면 Modify 4 (Sample Type 첫 값 · Default) | LID-STN-268 | None | O | 있음 |
+| 변경 | TI-SVS-01-P 화면 3 · 화면 Modify 1 · LI-SVS-01-P 화면 2 | LID-STN-332 | Sample tube details → Tube Setting Details | O | 없음 |
+| 변경 | TI-SVS-01-P 화면 Modify 2 | LID-STN-345 | Enter Name → Enter name (표기 규칙) | O | 있음 (LID-STN-345, 표기만 다름) |
+| 변경 | TI-SVS-01-P 화면 Modify 2 | LID-STN-346 | Enter Manufacturer → Enter manufacturer (표기 규칙) | O | 있음 (LID-STN-346, 표기만 다름) |
+| 변경 | TI-SVS-01-P 화면 Modify 2 | LID-STN-347 | Enter Model → Enter model (표기 규칙) | O | 있음 (LID-STN-347, 표기만 다름) |
+| 변경 | TI-SVS-01-P 화면 Modify 2 | LID-STN-348 | Enter Catalog No. → Enter catalog no. (표기 규칙) | O | 있음 (LID-STN-348, 표기만 다름) |
+| 변경 | TI-SVS-01-P 화면 Modify 2 | LID-STN-349 | Enter Height → Enter height (표기 규칙) | O | 있음 (LID-STN-349, 표기만 다름) |
+| 미정 (요청자 확인 Q13) | TI-SVS-01-P 화면 Modify 2 | | Enter cap size · Enter body size (언어셋 DB: Enter Size LID-STN-350, Cap · Body 공용) | O | 미정 (비슷한 글자) |
+| 미정 (요청자 확인 Q12) | TI-SVS-01-P 화면 3 · 화면 Modify · LI-SVS-01-P 화면 2 | | Note (언어셋 DB: Notes LID-EVT-033) | O | 미정 (비슷한 글자) |
+| 제거 | LI-SVS-01 케이스 Case 1-1 | LID-STN-331 | Click Add to create a new setting. | - (제거) | 있음 (CID 칸에 LI-SVS-01 없음, DB 그대로) |
+| DB 맞춤 (CID 추가) | TI-SVS-01 | LID-STN-006 | 1개 (Items) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-SVS-01-P · LI-SVS-01-P | LID-STN-320 · LID-EVT-022 · LID-STN-016 · LID-STN-006 · LID-STN-325 · LID-STN-010 · LID-STN-012 · LID-INF-033 (Group, Information 메뉴 · 기준 밖), TI-SVS-01-P만 LID-STN-042, LI-SVS-01-P만 LID-STN-322 · LID-STN-324 | 11개 | DB 그대로 | 있음 |
+| DB 맞춤 (추가) | TI-SVS-01-P 화면 3 · 화면 Modify 3 · LI-SVS-01-P 화면 2 (n = 10 ~ 50) | | Socket G{n} | - (Socket은 공통 미번역 LID-COM-TRM-225, G{n}은 코드) | 없음 |
+| DB 맞춤 (제거) | TI-SVS-01 (DB 비고: 목록 개수) | LID-EVT-044 | {N} of {M} Items | - (제거) | 있음 (화면은 Items LID-STN-006) |
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Tube Setting Details | title | Details der Tube-Einstellung | Detalhes da Configuração de Tube | Detalles de la Configuración de Tube | Dettagli Impostazione Tube | Détails du paramètre de tube | AI 번역 | ES |
+| LIS Tube Code | txt | LIS-Tube-Code | Código de Tube LIS | Código de Tube LIS | Codice Tube LIS | Code de tube LIS | AI 번역 | PT · ES |
+| Socket G{n} | txt | - | - | - | - | - | AI 번역 | - |
+
+- 공통 글자 규칙으로 언어셋 5줄의 표기를 화면에 맞춤: Enter Name · Enter Manufacturer · Enter Model · Enter Catalog No. · Enter Height → 첫 글자만 대문자 (Placeholder, 3단계 C11)
+- UI팀에 넘길 것: 만들지 않음 — 요건 1 UI 작업 `대상 아님` (요청자 확인 Q11)
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
@@ -274,6 +307,8 @@ started: 2026-12-08
 | Q9 | 2026-12-08 | 2단계 · 절차 6번 | 2단계를 마치고 3단계로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-09) |
 | Q10 | 2026-12-09 | 4단계 · 절차 3번 "언제" | 사용자 확인 목록과 질의가 모두 풀림. 최종으로 UX 확정을 할지 (고객 UX 검토를 기다릴지) | 요건 1 | | UX 확정함 (2026-12-09) |
 | Q11 | 2026-12-09 | 4단계 · 절차 3번 순서 3 | 요건 1 UI 작업 줄 (Claude 안: 대상 — 요소 추가 · 배치 변경 C3 · C18, 화면 표기 글자 변경 C1 · C6 · C7 · C18 · C19 등). 기계 검사 한 번 더는 절차 1번 검사 뒤 고친 화면이 없어 묻지 않음, Ver은 케이스 3이라 묻지 않음 | 요건 1 | | 대상 아님 (2026-12-09) |
+| Q12 | 2026-12-09 | 4단계 · 예외 (절차 4 비슷한 글자) | Tube Setting Details 메모 항목 이름: 화면 「Note」, 언어셋 DB 「Notes」(Event History와 함께 쓰는 줄) | TI-SVS-01-P 화면 3 · Modify, LI-SVS-01-P 화면 2 · LID-EVT-033 | 언어셋 줄을 정하지 않고 화면은 Note 그대로 | |
+| Q13 | 2026-12-09 | 4단계 · 예외 (절차 4 비슷한 글자) | Cap Size · Body Size 입력 안내: 화면 「Enter cap size」 · 「Enter body size」, 언어셋 DB 「Enter Size」(두 칸 공용) | TI-SVS-01-P 화면 Modify 2 · LID-STN-350 | 언어셋 줄을 정하지 않고 화면은 그대로 | |
 
 ## 이 작업의 논의 대상
 
