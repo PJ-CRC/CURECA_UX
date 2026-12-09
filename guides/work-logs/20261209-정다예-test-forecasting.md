@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 정다예
 menu: Statistical Analysis · Test Forecasting (STA-05)
 cids: [TI-STA-05]
-policies: []
+policies: [POL-STA-001, POL-STA-003, POL-STA-005]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5543-49295 (작업방 UX-AI-TEST · SA_Test Forecasting_tobe(작업중) 페이지)
 test: false
@@ -24,12 +24,12 @@ started: 2026-12-09
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-09 | 요청자 확인 (2026-12-09) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | |
+| 2. 근거 · 분석 | | | 논의 대상 DS-0055 · DS-0056 (논의 중) |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 시작 (근거 · 분석)
+이어서 작업할 곳: 2단계 · 절차 6 근거 확인 보냄, 요청자 확인 Q9 · Q10(정책 수정 범위 DS-0055 · DS-0056) 답 기다림 (다시 읽을 곳: `flow/2-evidence.md` 절차 6 "답을 받은 뒤" / 작업 기록 "근거" 정책 수정 범위 · "이 작업의 논의 대상" · "요청자 확인")
 
 ## 요청
 
@@ -81,11 +81,11 @@ started: 2026-12-09
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: Forecast Range를 고르지 않았을 때(Default 미선택) [Apply]를 누를 수 있는지 · 활성 조건이 없음 | TI-STA-05 #1 · #1-2 | 3단계 | |
-| 2 | 1. 기능 정의가 안 된 요소: 조회했는데 과거 데이터가 없을 때(예측할 데이터 없음) 요약 값 · 차트에 무엇을 보여 주는지 없음 (Case 2 로딩 · Case 3 조회 전만 있음) | TI-STA-05 #2-1 ~ #3-3 · Case 2 · Case 3 | 3단계 | |
-| 3 | 1. 기능 정의가 안 된 요소: Predicted Change가 줄어들 때(음수) 표기 · 부호가 없음 | TI-STA-05 #2-3 | 2단계 (POL-STA-005) | |
-| 4 | 5. 대상 화면에서 찾은 고칠 점: 2-3 제목이 2-2와 같음 "예측 데이터 요약 정보" (2-3은 Predicted Change 값) | TI-STA-05 #2-3 | 3단계 | |
-| 5 | 5. 대상 화면에서 찾은 고칠 점: Case 4 설명 `예측 범례 선택에 따른` → `예측 기간 선택에 따른` (1-1 제목 "예측 기간 선택에 따른 데이터 표출 안내 툴팁"과 같은 툴팁) | TI-STA-05/Case 4 | 3단계 | |
+| 1 | 1. 기능 정의가 안 된 요소: Forecast Range를 고르지 않았을 때(Default 미선택) [Apply]를 누를 수 있는지 · 활성 조건이 없음 | TI-STA-05 #1 · #1-2 | 3단계 | 질문 대기 Q3 (POL-STA-005 규칙 1 · 2에 [Apply] 상태 없음) |
+| 2 | 1. 기능 정의가 안 된 요소: 조회했는데 과거 데이터가 없을 때(예측할 데이터 없음) 요약 값 · 차트에 무엇을 보여 주는지 없음 (Case 2 로딩 · Case 3 조회 전만 있음) | TI-STA-05 #2-1 ~ #3-3 · Case 2 · Case 3 | 3단계 | 질문 대기 Q2 (정책 · Common UX에 차트 빈 데이터 없음) |
+| 3 | 1. 기능 정의가 안 된 요소: Predicted Change가 줄어들 때(음수) 표기 · 부호가 없음 | TI-STA-05 #2-3 | 2단계 (POL-STA-005) | 질문 대기 Q1 (POL-STA-005 규칙 4에 부호 · 표기 없음) |
+| 4 | 5. 대상 화면에서 찾은 고칠 점: 2-3 제목이 2-2와 같음 "예측 데이터 요약 정보" (2-3은 Predicted Change 값) | TI-STA-05 #2-3 | 3단계 | 3단계로 |
+| 5 | 5. 대상 화면에서 찾은 고칠 점: Case 4 설명 `예측 범례 선택에 따른` → `예측 기간 선택에 따른` (1-1 제목 "예측 기간 선택에 따른 데이터 표출 안내 툴팁"과 같은 툴팁) | TI-STA-05/Case 4 | 3단계 | 3단계로 |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -101,17 +101,83 @@ started: 2026-12-09
 
 ## 근거
 
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-STA-005 Test Forecasting | ① 정책 `cids`에 TI-STA-05, ③ 반영 대기 R03 · R07 | O | Test Forecasting (TI-STA-05) #1 · #1-1 · #1-2 · #2 ~ #2-4 · #3-2 · #3-3 · Case 3 · Case 4 | 정의 표: 1 Week 최근 30일 → 7일 / 2 Weeks 최근 60일 → 15일 / 1 Month 최근 90일 → 30일 (과거는 어제 기준, 예측은 오늘 포함), Tooltip `7d Forecast based on 30d past data` · `15d Forecast based on 60d past data` · `30d Forecast based on 90d past data`. 규칙 1 「Forecast Range는 처음에 선택되어 있지 않으며, 하나를 골라야 함. Product는 All 또는 검사 항목 하나를 고르며 기본값은 All임.」 규칙 2 「[Apply]를 누르면 고른 조건을 모두 적용해 결과를 보여 줌. 조건을 고르기 전에는 예측 대상과 기간을 고르라는 안내 문구를 보여 줌.」 규칙 3 「과거 데이터와 예측 데이터마다 Average(일 평균 검사 건수), Max(검사 건수가 가장 많은 날의 건수), Min(가장 적은 날의 건수)을 보여 줌.」 규칙 4 「Predicted Change는 과거 데이터 Average 대비 예측 데이터 Max를 %로 비교한 값임.」 규칙 5 「차트는 최종 예측일 기준 최대 60일을 먼저 보여 주고, 그보다 앞선 과거 일자는 가로 스크롤로 봄. 오늘 날짜 라벨 아래에 (Today)를 표시함.」 규칙 6 「과거 실제 검사 건수(Actual)는 실선 꺾은선과 세로 막대로, 예측 검사 건수(Forecast)는 점선 꺾은선과 세로 막대로 보여 줌.」 규칙 7 「2 Weeks의 예측 기간은 15일임 (14일이 아님).」 규칙 8 「Product 목록은 Assay Pack으로 등록된 검사 항목 기준임 (POL-STA-003 규칙 9).」 규칙 9 「예측 계산 방식(모델)은 UX 정책서에서 정의하지 않고 개발에서 관리함.」 |
+| 1 | 정책 | POL-STA-001 Statistical Analysis 화면 구성과 접근 | ① 정책 `cids`에 TI-STA-05 | O | Test Forecasting (TI-STA-05) #0 · 화면 ID | 정의 표: Test Forecasting은 지표 하나, View는 Chart. 규칙 2 「Statistical Analysis는 T-IOS에서만 보이며, Service, Admin, User 모두 볼 수 있음.」 예외 「Test Forecasting의 CID는 IA 수정 후 TI-STA-05에서 TI-STA-09로 바뀜. 그때까지 정책과 화면 MD는 TI-STA-05를 씀」 → 정책 수정 범위 1 (DS-0055). 규칙 3 ~ 6은 다른 화면 묶음(Error Rate Trend · Key Metrics · Chart/Table · Skeleton) 규칙이라 쓰지 않음 |
+| 1 | 정책 | POL-STA-003 통계 필터, Legend, Table, Export 공통 | ④ POL-STA-005 규칙 8이 가리킴 (`cids`에 TI-STA-05 없음 → 정책 수정 범위 2, DS-0056) | O | Test Forecasting (TI-STA-05) #1 Product · #3-1 Y축 · Case 1 Chart Tooltip | 규칙 8 「Chart에서 마우스를 올리면 그 시점의 상세 데이터를 Tooltip으로 보여 줌. Y축 최솟값은 0으로 고정함.」 규칙 9 「Test Analytics Legend의 Product 항목과 Test Forecasting의 Product 목록은 Assay Pack으로 등록된 검사 항목 기준이며, 그 사이트가 검사하는 항목이 모두 나옴 (등록된 30개가 모두 나올 수도 있음).」 규칙 1 ~ 7 · 10은 Legend · Table · Export 규칙이라 쓰지 않음 |
+| 1 | 권한 표 | `policy/permission-matrix.csv` Statistical Analysis · All | ④ POL-STA-001 `data`, IA Lv.1 Statistical Analysis | O | Test Forecasting (TI-STA-05) #0 User Type | Statistical Analysis · All: Service O · Admin O · User O, 제품 제한 T-IOS만 (2026-10-30 결정). asis 머리말 `user_type: [Service, Admin, User]`와 같음. L-IOS Client Mode는 T-IOS 화면이라 해당 없음 |
+| 1 | 기준데이터 | `glossary/test-items.csv` | ④ POL-STA-005 `data` | O | Test Forecasting (TI-STA-05) #1 Product 예시 글자 | 검사 항목명 (UI 표기): asis 예시 RP1, RP2, RP3, PB, GI-V, GI-B1, GI-B2, GI-P, Allplex HPV28, STI-12는 모두 UI 표기와 같음 |
+| 1 | Common UX | COMM-5-k Loading Type 1 Spinner (조건 줄만) | 정책 · 기준데이터 없는 요소: Case 2 데이터 로딩 중 | O | Test Forecasting (TI-STA-05)/Case 2 | 조건 「화면 가운데 노출」 「필요 시 BG Dim 처리」 「필요 시 Spinner 하단에 안내 문구 노출」 「로딩 중 해당 영역 값은 '-' 표시, 관련 버튼 비활성」. Type 2 Skeleton은 POL-STA-001 규칙 6에서 Instrument · Inventory · Event만 써서 쓰지 않음 → C2 |
+| 1 | Common UX | COMM-5-v Tool Tip Type 2 Info Tooltip (조건 줄만) | 정책 · 기준데이터 없는 요소: #1-1 · #2-4 안내 아이콘 Tooltip (문구는 POL-STA-005 · 언어셋에 있음, 여는 법은 없음) | O | Test Forecasting (TI-STA-05) #1-1 · #2-4 · Case 4 · Case 5 | 조건 「아이콘 하단을 기준으로 정렬하여 노출」 「마우스 아웃(Roll-out) 시 즉시 제거」. 기존 화면과 다르지 않음 |
+| 1 | Common UX | COMM-5-v Tool Tip Type 4 Table Tooltip (조건 줄만) | 정책 · 기준데이터 없는 요소: Case 1 Chart 상세 데이터 Tooltip의 닫히는 조건 (POL-STA-003 규칙 8은 여는 것만) | O | Test Forecasting (TI-STA-05)/Case 1 | 조건 「마우스 아웃(Roll-out) 시 즉시 제거」 「항목 앞 아이콘은 필요할 때만 표시」. 기존 화면과 다르지 않음 |
+| 1 | Common UX | COMM-5-c Button (조건 줄) | 뒤 단계용 확인 항목 1: [Apply] 활성 조건 | - | | (Reset · Floating Button 조건만 있고 조회 버튼 활성 조건은 없음 → 질문 대기 Q3) |
+| 1 | Common UX | COMM-5-g Data Table No Data | 뒤 단계용 확인 항목 2: 데이터 없을 때 | - | | (Data Table 목록의 빈 상태라 차트 · 요약 값에는 쓰지 않음 → 질문 대기 Q2) |
+| 1 | 정책 | POL-COM-006 · POL-STA-002 · POL-STA-004 · POL-STA-006 · POL-EQP-005 | 글자로 찾은 TI-STA-05는 TI-STA-05-01 · 05-02(Instrument Run-time)였음 | - | | (Test Forecasting에 [Export] · Date Range · Test Analytics 지표 · 장비 통계가 없어 쓰지 않음) |
+| 1 | 논의 대상 | `discussions/` | POL-STA-001 · 003 · 005, TI-STA-05, Forecast로 찾음 | - | | (걸린 논의 대상 없음) |
+| 1 | Alert 카탈로그 | `alert/alert-catalog.csv` · `toast-catalog.csv` | 디스크립션에 Alert · Confirm · Toast ID 없음 | - | | (읽을 줄 없음) |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 없는 것 (정책 / 기준데이터) | Common UX Type (COMM 번호 / 없음) | 2단계 처리 (C 번호 · Q 번호 / 3단계 요소 결정으로) |
+| --- | --- | --- | --- |
+| Test Forecasting (TI-STA-05) #1-2 [Apply] 활성 조건 | 정책 (POL-STA-005 규칙 1 · 2는 고르는 것 · 누른 뒤만) | 없음 (COMM-5-c에 조회 버튼 활성 조건 없음) | Q3 |
+| Test Forecasting (TI-STA-05) #2-1 ~ #3-3 예측할 과거 데이터가 없을 때 | 정책 · 기준데이터 | 없음 (COMM-5-g No Data는 Data Table용) | Q2 |
+| Test Forecasting (TI-STA-05) #2-3 Predicted Change가 줄어들 때 표기 | 정책 (POL-STA-005 규칙 4는 계산만) | 없음 | Q1 |
+| Test Forecasting (TI-STA-05)/Case 2 데이터 로딩 중 | 정책 · 기준데이터 | COMM-5-k Type 1 Spinner | C2 |
+| Test Forecasting (TI-STA-05) #1-1 · #2-4 안내 Tooltip 여는 법 | 정책 (문구만 있음) | COMM-5-v Type 2 Info Tooltip | 3단계 요소 결정으로 |
+| Test Forecasting (TI-STA-05) #3-1 Y축 최댓값 · #3-2 X축 라벨 줄임 | 정책 (POL-STA-003 규칙 8은 최솟값 0만, POL-STA-005 규칙 5는 (Today)만) | 없음 | 3단계 요소 결정으로 |
+| Test Forecasting (TI-STA-05) #4 차트 범례 | 정책 (POL-STA-005 규칙 6은 선 · 막대 모양만) | 없음 | 3단계 요소 결정으로 |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 요건 1 · TI-STA-05 #1 Forecast Range · #1-1 Tooltip | 정책에 있음 | POL-STA-005 정의 · 규칙 1 · 7 | 3단계에서 정책 ID로 이음 (반영 대기 R02 · R03 함께) |
+| 요건 1 · TI-STA-05 #1 Product 선택 옵션 | 기존 화면이 정책과 다름 (10개 고정 목록) | POL-STA-005 규칙 8, POL-STA-003 규칙 9 | C1 |
+| 요건 1 · TI-STA-05 #1 예측 계산 방식 | 정책에 있음 | POL-STA-005 규칙 9 | 3단계 (반영 대기 R07) |
+| 요건 1 · TI-STA-05 #1-2 [Apply] · #3-3 · Case 3 조회 전 안내 | 정책에 있음 | POL-STA-005 규칙 1 · 2 | 3단계에서 정책 ID로 이음. [Apply] 활성 조건은 Q3 |
+| 요건 1 · TI-STA-05 #2-1 · #2-2 요약 값 | 정책에 있음 | POL-STA-005 규칙 3 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · TI-STA-05 #2-3 · #2-4 Predicted Change | 정책에 있음 (계산), 부호 표기는 정책에 없음 | POL-STA-005 규칙 4 | 3단계에서 정책 ID로 이음 (예시 값 반영 대기 R06), 부호는 Q1 |
+| 요건 1 · TI-STA-05 #3-1 Y축 최솟값 0 · Case 1 Chart Tooltip | 정책에 있음 (정책 `cids`에 화면 빠짐) | POL-STA-003 규칙 8 | 3단계에서 정책 ID로 이음, `cids`는 정책 수정 범위 2 |
+| 요건 1 · TI-STA-05 #3-2 (Today) · #3-3 60일 · 스크롤 · Actual · Forecast 모양 | 정책에 있음 | POL-STA-005 규칙 5 · 6 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · TI-STA-05/Case 2 로딩 | 기존 화면이 정책과 다름 (Common UX 동작: Spinner, 버튼 비활성) | COMM-5-k Type 1 Spinner | C2 |
+| 요건 1 · TI-STA-05 #0 User Type | 정책에 있음 (asis `user_type`과 같음) | POL-STA-001 규칙 2, `permission-matrix.csv` | 3단계에서 0번 User Type에 적음 |
+| 요건 1 · TI-STA-05 화면 ID | 정책을 바꿔야 함 (1단계 Q5 TI-STA-09 ↔ POL-STA-001 예외 「IA 수정 전까지 TI-STA-05」) | POL-STA-001 예외, 반영 대기 R04 | 정책 수정 범위 1 (DS-0055) |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 바꿈 | POL-STA-001 예외 · `cids`, POL-STA-005 `cids` | 예외 「Test Forecasting의 CID는 IA 수정 후 TI-STA-05에서 TI-STA-09로 바뀜. 그때까지 정책과 화면 MD는 TI-STA-05를 씀」, `cids` TI-STA-05 | 예외 「Test Forecasting의 CID는 TI-STA-09임 (예전 TI-STA-05, `ia/change-requests.md` 2)」, `cids` TI-STA-09 | DS-0055 |
+| 2 | 바꿈 | POL-STA-003 `cids` | Test Forecasting 화면 없음 | Test Forecasting 화면 ID를 더함 (규칙 문장은 그대로) | DS-0056 |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| 표출 | 노출 | TI-STA-05 #1-1 제목 · 표출 항목, #2 · #2-4 · #3-1 · #3-2 · #3-3 · #4 표출 항목, #3-2 「(Today) 고정 문구 표출」, Case 1 #1-1 · #1-2 | | 2단계 |
+| 툴팁 | Tooltip | TI-STA-05 #1-1 · #2-4 제목, #3-3 「상세 데이터 툴팁 팝업」 | | 2단계 |
+| 팝업 | Popup (Tooltip 노출을 말할 때는 Tooltip) | TI-STA-05 #3-3 「툴팁 팝업 노출」, Case 1 #1 「팝업 노출」 | | 2단계 |
+
 ## 설계
 
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | Predicted Change가 줄어들 때(과거 평균보다 예측 최댓값이 작을 때) 표기 (POL-STA-005 규칙 4는 계산만, 부호 · 색 정의 없음) | TI-STA-05 #2-3 | | T 단독 | |
+| Q2 | 조회했는데 예측에 쓸 과거 데이터가 없을 때 요약 값 · 차트 표시 (Case 2 로딩 · Case 3 조회 전만 있음, 정책 · Common UX에 차트 빈 데이터 없음) | TI-STA-05 #2-1 ~ #3-3 | | T 단독 | |
+| Q3 | Forecast Range를 고르지 않았을 때 [Apply] 상태 (POL-STA-005 규칙 1 「하나를 골라야 함」, 비활성 여부 정의 없음, COMM-5-c에 조회 버튼 활성 조건 없음) | TI-STA-05 #1 · #1-2 | | T 단독 | |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | Product 선택 옵션 All, RP1, RP2, RP3, PB, GI-V, GI-B1, GI-B2, GI-P, Allplex HPV28, STI-12 (고정 목록) | Product 목록은 All과 Assay Pack으로 등록된 검사 항목(그 사이트가 검사하는 항목 모두, 30개가 모두 나올 수도 있음) | | TI-STA-05 #1 | POL-STA-005 규칙 8, POL-STA-003 규칙 9 | T 단독 | O | |
+| C2 | 데이터 로딩 중 요약 값 '-', 차트 비움 (Case 2) | 로딩 중 화면 가운데 Spinner, 요약 값 '-', [Apply] 비활성 | | TI-STA-05/Case 2 | COMM-5-k Type 1 Spinner | T 단독 | O | |
 
 ## 검토 질의
 
@@ -129,11 +195,16 @@ started: 2026-12-09
 | Q6 | 2026-12-09 | 1단계 · 절차 5 (질문 6) | Predicted Change 예시 값 | TI-STA-05 #2-3 (TI-STA-05-R06) | | 안대로 넣음 (정다예, 2026-12-09) |
 | Q7 | 2026-12-09 | 1단계 · 절차 5 (질문 6) | 영역 타이틀 Tests Count / Test Count | TI-STA-05 #2 (TI-STA-05-R05, LID-STA-038 · LID-STA-054) | | 지금 그대로 (정다예, 2026-12-09) |
 | Q8 | 2026-12-09 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행할지 | 요건 1 | | 이대로 진행 (정다예, 2026-12-09) |
+| Q9 | 2026-12-09 | 2단계 · 절차 6 (질문 1) | Test Forecasting 화면 ID를 TI-STA-09로 바꾸는 정책 문장 (POL-STA-001 예외 · cids, POL-STA-005 cids) | TI-STA-05 (DS-0055) | | |
+| Q10 | 2026-12-09 | 2단계 · 절차 6 (질문 1) | POL-STA-003 cids에 Test Forecasting 화면을 더함 | TI-STA-05 (DS-0056) | | |
+| Q11 | 2026-12-09 | 2단계 · 절차 6 (단계 전환) | 3단계로 넘어갈지 | 요건 1 | | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0055 | 논의 중 | Test Forecasting 화면 ID를 TI-STA-05에서 TI-STA-09로 (POL-STA-001 예외 · cids, POL-STA-005 cids) | |
+| DS-0056 | 논의 중 | POL-STA-003 cids에 Test Forecasting 화면을 더함 | |
 
 ## 이 작업이 남긴 것
 
