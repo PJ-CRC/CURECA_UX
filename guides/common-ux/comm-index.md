@@ -401,7 +401,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Table Card ↔ Basic Table: 한 대상에 속한 세부 항목이면 Table Card, 화면의 조회 결과면 Basic Table. 놓인 자리 · 줄 수로 가르지 않음
   - Align: 레이아웃 구조 가이드(`docs/layout_structures/Layout_Structure.html`) 「테이블 텍스트 정렬」을 따름
 
-#### No Data (Type 1 아래 케이스)
+#### Case 1 No Data (Type 1 아래 케이스)
 
 - **정의**
   - 등록된 데이터가 없는 경우(처음 들어왔을 때 등) 헤더는 유지하고, 목록 영역 내 안내 문구 노출
@@ -410,7 +410,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **컴포넌트** (MD에만)
   - Table/Header Cell만 두고 목록 영역에 안내 문구(글자)를 둠
 
-#### No Results (Type 1 아래 케이스)
+#### Case 2 No Results (Type 1 아래 케이스)
 
 - **정의**
   - 조회 · 검색 조건에 맞는 데이터가 없는 경우 헤더는 유지하고, 목록 영역 내 안내 문구(`No results found.`) 노출
