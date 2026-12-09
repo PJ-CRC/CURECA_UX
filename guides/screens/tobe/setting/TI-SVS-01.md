@@ -126,23 +126,23 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Tube Setting | 화면 제목 | |
-| LIS Code | 화면 1-1 · 화면 4 | |
-| Enter LIS code | 화면 1-1 | |
-| System Code | 화면 1-1 · 화면 4 | |
-| Enter system code | 화면 1-1 | |
-| Reset | 화면 1-2 | |
-| Search | 화면 1-2 | |
-| Items | 화면 2 | |
-| {n} items | 화면 2-1 (n = 10 · 30 · 50 · 100) | |
-| Add | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 | |
-| Tube Name | 화면 4 | |
-| Socket Type | 화면 4 | |
-| Height (mm) | 화면 4 | |
-| Cap Size (mm) | 화면 4 | |
-| Body Size (mm) | 화면 4 | |
-| Modified Date/Time | 화면 4 | |
-| Details | 화면 4 | |
-| No sample tube settings found. | 케이스 Case 1-1 | |
-| Click Add to create a new setting. | 케이스 Case 1-1 | |
-| No results found. | 케이스 Case 2-1 | |
+| Tube Setting | 화면 제목 | LID-STN-320 |
+| LIS Code | 화면 1-1 · 화면 4 | LID-STN-321 |
+| Enter LIS code | 화면 1-1 | LID-STN-322 |
+| System Code | 화면 1-1 · 화면 4 | LID-STN-323 |
+| Enter system code | 화면 1-1 | LID-STN-324 |
+| Reset | 화면 1-2 | LID-EVT-022 |
+| Search | 화면 1-2 | LID-STN-016 |
+| Items | 화면 2 | LID-STN-006 |
+| {n} items | 화면 2-1 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
+| Add | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 | LID-STN-042 |
+| Tube Name | 화면 4 | LID-STN-325 |
+| Socket Type | 화면 4 | LID-STN-326 |
+| Height (mm) | 화면 4 | LID-STN-327 |
+| Cap Size (mm) | 화면 4 | LID-STN-328 |
+| Body Size (mm) | 화면 4 | LID-STN-329 |
+| Modified Date/Time | 화면 4 | LID-STN-010 |
+| Details | 화면 4 | LID-STN-012 |
+| No sample tube settings found. | 케이스 Case 1-1 | LID-STN-330 |
+| Click Add to create a new setting. | 케이스 Case 1-1 | LID-STN-331 |
+| No results found. | 케이스 Case 2-1 | LID-STN-015 |
