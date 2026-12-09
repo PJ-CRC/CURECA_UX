@@ -2,8 +2,8 @@
   "id": "daye_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-09T09:50:28+09:00",
+  "status": "보류",
+  "at": "2026-12-09T09:55:47+09:00",
   "createdAt": "2026-12-08T10:43:38+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,41 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서",
-  "note": "4단계 · UX 확정 기입 중: 재설계 후 변경 내역 메모 4개 그리는 중 (Q10 확정 · Q11 대상 아님 반영)\n\n작업 기준: basis 2026-12-08 12:10 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 4단계 · 20261202-서보경-pcr-plate — UX 확정을 기입하고 언어셋을 정리했습니다. Q12 하나만 답해 주시면 4단계를 닫고 5단계(완료)로 갑니다.\n\n**[답해 주실 것]**\nQ12 L PCR Plate의 Export Popup 글자 5개를 화면 글자 표에 넣을까요?\n  - 화면 글자 표에 더함 (추천, [Export] 선택 시 Popup이 그대로 뜸)\n      고르면: LI-SPT-03 화면 MD 표에 5줄을 더하고 Language ID를 채웁니다. 언어셋 DB는 그대로 둡니다.\n  - 언어셋에서 이 화면을 뺌\n      고르면: 5단계에서 다섯 줄의 화면(CID) 칸에서 LI-SPT-03을 뺍니다.\n  L 화면 [Export]는 지금도 경로 저장 · USB 저장 Popup을 띄웁니다. 그런데 화면 글자 표에는 이 Popup의 서브 문구만 있어, 규칙대로 하면 나머지 글자(Select Export Destination · USB Drive · Saves to the connected USB drive · Configured Drive · Saves to the path set in System Settings)를 언어셋에서 이 화면으로부터 빼게 됩니다.\n  근거: LI-SPT-03 #3 · COMM-5-m(2/4) · LID-TMG-018 · LID-TMG-014 · LID-TMG-020 · LID-TMG-016 · LID-TMG-021\n\n**[Q4 다시 보기]** (요청하신 내용)\n- 질문: 같은 Plate PL0006001의 STAT 개수가 Details Plate Info의 STAT Products는 13, PCR Plate 목록 · Details 왼쪽 목록 첫 행 STAT은 21로 서로 달랐습니다 (둘 다 기존 원본 값, 4단계 기계 검사에서 찾음).\n- 답: 13으로 맞춤 (Plate Info 값) - 2026-12-09 정다예\n- 반영: C32 — 화면 MD 4개와 Figma T · L 목록 · Details 왼쪽 목록 첫 행 STAT 21 → 13 (2026-12-09 반영 끝남)\n\n**[한 일]**\n- UX 확정 (2026-12-09) · 내부 검토 반영 (Q10 확정함, 고객 UX 검토 없음). 기계 검사 한 번 더는 묻지 않음 (절차 1 기계 검사 뒤 고친 화면 없음)\n- UI 작업 줄: 대상 아님으로 확정 (Q11) → UI팀에 넘길 것 없음, UI 확정 해당 없음\n- Figma: 재설계 후 변경 내역 메모 4개 (회색)\n  - PCR Plate T · L: 옮겨 온 메모 아래 (T 10줄 · L 10줄)\n  - Details T · L: 패널 오른쪽 새 메모 (11줄)\n- 화면 MD 4개: basis · basis_versions, 화면 표기 글자 Language ID 기입 (변경 줄 Product만 5단계에서)\n- 언어셋 절: 변경 1 (Sample → Product) · 신규 6 · 제거 6 · DB 맞춤 CID 추가 31 · DB 맞춤 제거 4. 새로 넣을 줄 없음, 번역 갈림 · 비슷한 글자 없음\n\n**[다음]** Q12 답 → 언어셋 절 정리 → 4단계 닫음 → 5단계 완료(정보 업데이트)로 이어 갑니다.\n**[참고]** Figma 토큰이 없어 변경 캡처는 요청을 「완료」할 때 한 번에 남깁니다.\n\n규칙 점검: 4단계 절차 3 · 4 순서대로 함. 다르게 한 것 — 업데이트 메모에서 C5는 C26으로 다시 바뀌어 화면에 없으므로 C26과 한 줄로 합쳐 씀. 화면 나눠 그리기 안 함 - 메모 4개만 그림\n작업 기준: basis 2026-12-09 09:51 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "5480:821",
+      "name": "업데이트 메모 (TI-SPT-03)"
+    },
+    {
+      "nodeId": "5482:1069",
+      "name": "업데이트 메모 (LI-SPT-03)"
+    },
+    {
+      "nodeId": "5584:8171",
+      "name": "업데이트 메모 (TI-SPT-03-01)"
+    },
+    {
+      "nodeId": "5584:8180",
+      "name": "업데이트 메모 (LI-SPT-03-01)"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q12 L PCR Plate의 Export Popup 글자 5개를 화면 글자 표에 넣을까요?",
+    "options": [
+      {
+        "label": "화면 글자 표에 더함"
+      },
+      {
+        "label": "언어셋에서 이 화면을 뺌"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-08T11:17:44+09:00",
