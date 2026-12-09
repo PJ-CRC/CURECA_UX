@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261209-134027",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-09T13:40:27+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "COMM-5-g",
+  "nodeId": "1350:8241",
+  "type": "",
+  "text": "COMM-5-g 케이스 번호 붙임",
+  "note": "케이스 라벨 Case → No Data는 Case 1, No Results는 Case 2 (다른 COMM 프레임의 Case 1 · 2 · 3 모양과 맞춤, comm-index.md 제목도 같게)",
+  "shot": "shots/daye_20261209-134027.jpg"
+}
