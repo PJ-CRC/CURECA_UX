@@ -158,24 +158,24 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Run Report | 화면 제목 | |
-| Report ID, Batch ID, Run By | 화면 1-1 | |
-| End Status | 화면 1-2 · 화면 2-1 | |
-| All | 화면 1-2 · 디스크립션 1-2 | |
-| Completed | 디스크립션 1-2 · 화면 2-1 | |
-| Failed | 디스크립션 1-2 · 화면 2-1 | |
-| Not Tested | 디스크립션 1-2 | |
-| Partially Completed | 디스크립션 1-2 | |
-| Stopped | 디스크립션 1-2 | |
-| Generated Date | 화면 1-3 | |
-| Reset | 화면 1-4 | |
-| Search | 화면 1-5 | |
-| Items | 화면 2 | |
-| {n} items | 화면 2 (n = 10 · 30 · 50 · 100) | |
-| Download | 화면 2-3 | |
-| Report ID | 화면 2-1 | |
-| Batch ID | 화면 2-1 | |
-| Run By | 화면 2-1 | |
-| Generated Date/Time | 화면 2-1 | |
-| View | 화면 2-2 | |
-| No results found. | 디스크립션 2 | |
+| Run Report | 화면 제목 | LID-INF-012 |
+| Report ID, Batch ID, Run By | 화면 1-1 | LID-INF-015 |
+| End Status | 화면 1-2 · 화면 2-1 | LID-INF-017 |
+| All | 화면 1-2 · 디스크립션 1-2 | LID-EVT-003 |
+| Completed | 디스크립션 1-2 · 화면 2-1 | LID-TMG-039 |
+| Failed | 디스크립션 1-2 · 화면 2-1 | LID-DAS-018 |
+| Not Tested | 디스크립션 1-2 | LID-DAS-019 |
+| Partially Completed | 디스크립션 1-2 | LID-INF-018 |
+| Stopped | 디스크립션 1-2 | LID-INF-019 |
+| Generated Date | 화면 1-3 | LID-INF-020 |
+| Reset | 화면 1-4 | LID-EVT-022 |
+| Search | 화면 1-5 | LID-STN-016 |
+| Items | 화면 2 | LID-STN-006 |
+| {n} items | 화면 2 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
+| Download | 화면 2-3 | LID-INF-021 |
+| Report ID | 화면 2-1 | LID-INF-022 |
+| Batch ID | 화면 2-1 | LID-INF-023 |
+| Run By | 화면 2-1 | LID-INF-024 |
+| Generated Date/Time | 화면 2-1 | LID-INF-025 |
+| View | 화면 2-2 | LID-STN-218 |
+| No results found. | 디스크립션 2 | LID-STN-015 |
