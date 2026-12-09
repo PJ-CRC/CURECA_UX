@@ -148,29 +148,29 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| PCR Plate | 화면 제목 | |
-| Plate ID | 화면 1-1 · 화면 2-1 | |
-| Status | 화면 1-2 · 화면 2-1 | |
-| All | 화면 1-2 · 디스크립션 1-2 | |
-| Running | 디스크립션 1-2 · 화면 2-1 | |
-| Completed | 디스크립션 1-2 · 화면 2-1 | |
-| Failed | 디스크립션 1-2 · 화면 2-1 | |
-| Date | 화면 1-3 | |
-| Start Date | 화면 1-3 · 디스크립션 1-3 | |
-| End Date | 디스크립션 1-3 | |
-| Reset | 화면 1 | |
-| Search | 화면 1 | |
-| Items | 화면 2 | |
-| No results found. | 디스크립션 2 | |
-| Export | 화면 3 | |
-| Choose where you want to save your file. | 디스크립션 3 (COMM-5-m(2/4) Popup 서브 문구, 반영 대기 LI-SPT-03-R07) | |
+| PCR Plate | 화면 제목 | LID-SPT-031 |
+| Plate ID | 화면 1-1 · 화면 2-1 | LID-SPT-021 |
+| Status | 화면 1-2 · 화면 2-1 | LID-SPT-002 |
+| All | 화면 1-2 · 디스크립션 1-2 | LID-EVT-003 |
+| Running | 디스크립션 1-2 · 화면 2-1 | LID-TMG-038 |
+| Completed | 디스크립션 1-2 · 화면 2-1 | LID-TMG-039 |
+| Failed | 디스크립션 1-2 · 화면 2-1 | LID-DAS-018 |
+| Date | 화면 1-3 | LID-TMG-002 |
+| Start Date | 화면 1-3 · 디스크립션 1-3 | LID-SPT-037 |
+| End Date | 디스크립션 1-3 | LID-SPT-038 |
+| Reset | 화면 1 | LID-EVT-022 |
+| Search | 화면 1 | LID-STN-016 |
+| Items | 화면 2 | LID-STN-006 |
+| No results found. | 디스크립션 2 | LID-STN-015 |
+| Export | 화면 3 | LID-EVT-023 |
+| Choose where you want to save your file. | 디스크립션 3 (COMM-5-m(2/4) Popup 서브 문구, 반영 대기 LI-SPT-03-R07) | LID-TMG-019 |
 | Product | 화면 2-1 | |
-| Total | 화면 2-1 | |
-| STAT | 화면 2-1 | |
-| Progress | 화면 2-1 | |
-| Start Date/Time | 화면 2-1 | |
-| End Date/Time | 화면 2-1 | |
-| Progress Status | 케이스 Case 1 | |
-| PCR Setup | 케이스 Case 1 | |
-| Plate Sealing | 케이스 Case 1 | |
-| PCR | 케이스 Case 1 | |
+| Total | 화면 2-1 | LID-SPT-023 |
+| STAT | 화면 2-1 | LID-RUN-024 |
+| Progress | 화면 2-1 | LID-SPT-003 |
+| Start Date/Time | 화면 2-1 | LID-TMG-004 |
+| End Date/Time | 화면 2-1 | LID-TMG-005 |
+| Progress Status | 케이스 Case 1 | LID-SPT-004 |
+| PCR Setup | 케이스 Case 1 | LID-SPT-026 |
+| Plate Sealing | 케이스 Case 1 | LID-SPT-032 |
+| PCR | 케이스 Case 1 | LID-SPT-033 |

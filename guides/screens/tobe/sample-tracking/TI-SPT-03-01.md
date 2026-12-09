@@ -235,55 +235,55 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| PCR Plate | 화면 제목 | |
-| Plate ID | 화면 (왼쪽 리스트) | |
-| Status | 화면 (왼쪽 리스트) · 케이스 Case 2 | |
-| All | 화면 (검색 영역) | |
-| Date | 화면 (검색 영역) | |
-| Start Date | 화면 (검색 영역) | |
-| Reset | 화면 (검색 영역) · 화면 2-4 · 케이스 Case 2 | |
-| Search | 화면 (검색 영역) | |
-| Items | 화면 (왼쪽 리스트) | |
-| Export | 화면 (왼쪽 리스트) | |
-| Product | 화면 (왼쪽 리스트) · 화면 3-1 | |
-| Total | 화면 (왼쪽 리스트) | |
-| STAT | 화면 (왼쪽 리스트) · 화면 3-1 | |
-| Progress | 화면 (왼쪽 리스트) · 화면 1 | |
-| Running | 화면 (왼쪽 리스트) | |
-| Completed | 화면 (왼쪽 리스트) | |
-| Failed | 화면 (왼쪽 리스트) | |
-| Start Date/Time | 화면 (왼쪽 리스트) · 케이스 Case 1 | |
-| End Date/Time | 화면 (왼쪽 리스트) · 케이스 Case 1 | |
-| Plate Details | 화면 상세 제목 | |
-| Plate Info | 화면 1 | |
-| ID | 화면 1-1 | |
-| Total Products | 화면 1-1 · 케이스 Case 1 | |
-| STAT Products | 화면 1-1 · 케이스 Case 1 | |
-| Negative | 화면 2-1 · 케이스 Case 2 | |
-| Positive | 화면 2-1 · 케이스 Case 2 | |
-| RP1 | 화면 2-2 · 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
-| RP2 | 화면 2-2 · 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
-| RP3 | 화면 2-2 · 케이스 Case 2 | |
-| PB | 화면 2-2 · 케이스 Case 2 | |
-| Well No. | 화면 3-1 | |
-| Sample ID | 화면 3-1 | |
-| Sample Type | 화면 3-1 | |
-| Kit | 화면 3-1 | |
-| Swab | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
-| Saliva | 케이스 Case 2 | |
-| Sputum | 케이스 Case 2 | |
-| Allplex™ Respiratory Panel 1 | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
-| Allplex™ Respiratory Panel 2 | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
-| Allplex™ Respiratory Panel 3 | 케이스 Case 2 | |
-| Negative control | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
-| Positive control | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | |
-| Please select a sample from the Plate. | 디스크립션 3 · 케이스 Case 2 | |
-| Module | 케이스 Case 1 | |
-| PCR Setup | 케이스 Case 1 | |
-| Plate Sealing | 케이스 Case 1 | |
-| Universal PCR | 케이스 Case 1 | |
-| Unit | 케이스 Case 1 | |
-| CFX96 | 케이스 Case 1 | |
-| Unselected | 케이스 Case 2 | |
-| Selected | 케이스 Case 2 | |
-| Disabled | 케이스 Case 2 | |
+| PCR Plate | 화면 제목 | LID-SPT-031 |
+| Plate ID | 화면 (왼쪽 리스트) | LID-SPT-021 |
+| Status | 화면 (왼쪽 리스트) · 케이스 Case 2 | LID-SPT-002 |
+| All | 화면 (검색 영역) | LID-EVT-003 |
+| Date | 화면 (검색 영역) | LID-TMG-002 |
+| Start Date | 화면 (검색 영역) | LID-SPT-037 |
+| Reset | 화면 (검색 영역) · 화면 2-4 · 케이스 Case 2 | LID-EVT-022 |
+| Search | 화면 (검색 영역) | LID-STN-016 |
+| Items | 화면 (왼쪽 리스트) | LID-STN-006 |
+| Export | 화면 (왼쪽 리스트) | LID-EVT-023 |
+| Product | 화면 (왼쪽 리스트) · 화면 3-1 | LID-RUN-023 |
+| Total | 화면 (왼쪽 리스트) | LID-SPT-023 |
+| STAT | 화면 (왼쪽 리스트) · 화면 3-1 | LID-RUN-024 |
+| Progress | 화면 (왼쪽 리스트) · 화면 1 | LID-SPT-003 |
+| Running | 화면 (왼쪽 리스트) | LID-TMG-038 |
+| Completed | 화면 (왼쪽 리스트) | LID-TMG-039 |
+| Failed | 화면 (왼쪽 리스트) | LID-DAS-018 |
+| Start Date/Time | 화면 (왼쪽 리스트) · 케이스 Case 1 | LID-TMG-004 |
+| End Date/Time | 화면 (왼쪽 리스트) · 케이스 Case 1 | LID-TMG-005 |
+| Plate Details | 화면 상세 제목 | LID-SPT-027 |
+| Plate Info | 화면 1 | LID-SPT-028 |
+| ID | 화면 1-1 | LID-LOG-003 |
+| Total Products | 화면 1-1 · 케이스 Case 1 | LID-TMG-010 |
+| STAT Products | 화면 1-1 · 케이스 Case 1 | LID-SPT-034 |
+| Negative | 화면 2-1 · 케이스 Case 2 | LID-SPT-035 |
+| Positive | 화면 2-1 · 케이스 Case 2 | LID-SPT-036 |
+| RP1 | 화면 2-2 · 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-SPT-047 |
+| RP2 | 화면 2-2 · 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-SPT-048 |
+| RP3 | 화면 2-2 · 케이스 Case 2 | LID-SPT-049 |
+| PB | 화면 2-2 · 케이스 Case 2 | LID-SPT-050 |
+| Well No. | 화면 3-1 | LID-SPT-016 |
+| Sample ID | 화면 3-1 | LID-RUN-019 |
+| Sample Type | 화면 3-1 | LID-STN-023 |
+| Kit | 화면 3-1 | LID-SPT-046 |
+| Swab | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-STN-456 |
+| Saliva | 케이스 Case 2 | LID-STN-475 |
+| Sputum | 케이스 Case 2 | LID-STN-477 |
+| Allplex™ Respiratory Panel 1 | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-IVT-096 |
+| Allplex™ Respiratory Panel 2 | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-IVT-097 |
+| Allplex™ Respiratory Panel 3 | 케이스 Case 2 | LID-IVT-098 |
+| Negative control | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-SPT-044 |
+| Positive control | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-SPT-045 |
+| Please select a sample from the Plate. | 디스크립션 3 · 케이스 Case 2 | LID-SPT-030 |
+| Module | 케이스 Case 1 | LID-EVT-012 |
+| PCR Setup | 케이스 Case 1 | LID-SPT-026 |
+| Plate Sealing | 케이스 Case 1 | LID-SPT-032 |
+| Universal PCR | 케이스 Case 1 | LID-EVT-053 |
+| Unit | 케이스 Case 1 | LID-EVT-013 |
+| CFX96 | 케이스 Case 1 | LID-EVT-060 |
+| Unselected | 케이스 Case 2 | LID-MAS-182 |
+| Selected | 케이스 Case 2 | LID-MAS-183 |
+| Disabled | 케이스 Case 2 | LID-INS-004 |
