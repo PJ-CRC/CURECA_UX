@@ -182,37 +182,37 @@ Modify 프레임
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Tube Setting | 화면 제목 | |
-| LIS Code | 화면 검색 영역 · 화면 목록 | |
+| Tube Setting | 화면 제목 | LID-STN-320 |
+| LIS Code | 화면 검색 영역 · 화면 목록 | LID-STN-321 |
 | LIS Tube Code | 화면 3 · 화면 Modify 1 | |
-| Enter LIS code | 화면 검색 영역 · 화면 Modify 1 | |
-| System Code | 화면 검색 영역 · 화면 목록 · 화면 3 · 화면 Modify 1 | |
-| Enter system code | 화면 검색 영역 · 화면 Modify 1 | |
-| Reset | 화면 검색 영역 | |
-| Search | 화면 검색 영역 | |
-| Items | 화면 목록 | |
-| Add | 화면 1 | |
-| Tube Name | 화면 목록 | |
-| Socket Type | 화면 목록 · 화면 3 · 화면 Modify 3 | |
-| Height (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | |
-| Cap Size (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | |
-| Body Size (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | |
-| Modified Date/Time | 화면 목록 | |
-| Details | 화면 목록 | |
+| Enter LIS code | 화면 검색 영역 · 화면 Modify 1 | LID-STN-322 |
+| System Code | 화면 검색 영역 · 화면 목록 · 화면 3 · 화면 Modify 1 | LID-STN-323 |
+| Enter system code | 화면 검색 영역 · 화면 Modify 1 | LID-STN-324 |
+| Reset | 화면 검색 영역 | LID-EVT-022 |
+| Search | 화면 검색 영역 | LID-STN-016 |
+| Items | 화면 목록 | LID-STN-006 |
+| Add | 화면 1 | LID-STN-042 |
+| Tube Name | 화면 목록 | LID-STN-325 |
+| Socket Type | 화면 목록 · 화면 3 · 화면 Modify 3 | LID-STN-326 |
+| Height (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | LID-STN-327 |
+| Cap Size (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | LID-STN-328 |
+| Body Size (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | LID-STN-329 |
+| Modified Date/Time | 화면 목록 | LID-STN-010 |
+| Details | 화면 목록 | LID-STN-012 |
 | Tube Setting Details | 화면 3 · 화면 Modify 1 | |
-| Code Info | 화면 3 · 화면 Modify 1 | |
-| Tube Info | 화면 3 · 화면 Modify 2 | |
-| Name | 화면 3 · 화면 Modify 2 | |
-| Manufacturer | 화면 3 · 화면 Modify 2 | |
-| Model | 화면 3 · 화면 Modify 2 | |
-| Catalog No. | 화면 3 · 화면 Modify 2 | |
-| Bottom Type | 화면 3 · 화면 Modify 2-1 | |
-| Group | 화면 3 · 화면 Modify 3 | |
-| No. | 화면 3 · 화면 Modify 3 | |
-| Sample Type | 화면 3 · 화면 Modify 4 | |
-| Type | 화면 3 · 화면 Modify 4 | |
+| Code Info | 화면 3 · 화면 Modify 1 | LID-STN-333 |
+| Tube Info | 화면 3 · 화면 Modify 2 | LID-STN-334 |
+| Name | 화면 3 · 화면 Modify 2 | LID-STN-046 |
+| Manufacturer | 화면 3 · 화면 Modify 2 | LID-STN-335 |
+| Model | 화면 3 · 화면 Modify 2 | LID-STN-336 |
+| Catalog No. | 화면 3 · 화면 Modify 2 | LID-STN-337 |
+| Bottom Type | 화면 3 · 화면 Modify 2-1 | LID-STN-338 |
+| Group | 화면 3 · 화면 Modify 3 | LID-INF-033 |
+| No. | 화면 3 · 화면 Modify 3 | LID-STN-146 |
+| Sample Type | 화면 3 · 화면 Modify 4 | LID-STN-023 |
+| Type | 화면 3 · 화면 Modify 4 | LID-EVT-004 |
 | Note | 화면 3 · 화면 Modify | |
-| / 200 Characters | 화면 3 · 화면 Modify | |
+| / 200 Characters | 화면 3 · 화면 Modify | LID-EVT-035 |
 | Enter name | 화면 Modify 2 | |
 | Enter manufacturer | 화면 Modify 2 | |
 | Enter model | 화면 Modify 2 | |
@@ -220,15 +220,15 @@ Modify 프레임
 | Enter height | 화면 Modify 2 | |
 | Enter cap size | 화면 Modify 2 | |
 | Enter body size | 화면 Modify 2 | |
-| Enter notes | 화면 Modify | |
-| Delete | 화면 4 | |
-| Modify | 화면 5 | |
-| Cancel | 화면 Modify 5 | |
-| Save | 화면 Modify 6 | |
-| None | 화면 Modify 2-1 · 화면 Modify 3 · 화면 Modify 4 · 디스크립션 Modify 2-1 · 디스크립션 Modify 3 · 디스크립션 Modify 4 | |
-| Flat | 화면 3 · 디스크립션 Modify 2-1 | |
-| Round (U-bottom) | 디스크립션 Modify 2-1 | |
-| Conical (V-bottom) | 디스크립션 Modify 2-1 | |
-| Skirted Conical | 디스크립션 Modify 2-1 | |
-| Custom | 디스크립션 Modify 2-1 | |
+| Enter notes | 화면 Modify | LID-STN-351 |
+| Delete | 화면 4 | LID-STN-019 |
+| Modify | 화면 5 | LID-STN-041 |
+| Cancel | 화면 Modify 5 | LID-STN-021 |
+| Save | 화면 Modify 6 | LID-STN-022 |
+| None | 화면 Modify 2-1 · 화면 Modify 3 · 화면 Modify 4 · 디스크립션 Modify 2-1 · 디스크립션 Modify 3 · 디스크립션 Modify 4 | LID-STN-268 |
+| Flat | 화면 3 · 디스크립션 Modify 2-1 | LID-STN-339 |
+| Round (U-bottom) | 디스크립션 Modify 2-1 | LID-STN-340 |
+| Conical (V-bottom) | 디스크립션 Modify 2-1 | LID-STN-341 |
+| Skirted Conical | 디스크립션 Modify 2-1 | LID-STN-342 |
+| Custom | 디스크립션 Modify 2-1 | LID-STN-343 |
 | Socket G{n} | 화면 3 · 화면 Modify 3 · 디스크립션 Modify 3 (n = 10 · 20 · 30 · 40 · 50) | |
