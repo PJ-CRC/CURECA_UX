@@ -56,7 +56,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - 노출 Module (총 8종)
   - Sample Storage, Consumable Storage, Sample Pre-treatment, High-throughput Extraction, Flexible Extraction, PCR Setup, Plate Sealing, Universal PCR
 - 장비 구성에 등록된 타입별 실제 대수(수량) 노출
-- 사용중인 Module을 기준으로 카운팅
+- <span style="color:red">~~사용중인 Module을 기준으로 카운팅~~</span>
 - 단, 설치된 Module 대수가 없을 경우 0으로 표기
 
 **2  Run Summary 정보 영역**
@@ -106,7 +106,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
   - Count
     - 해당 검사군의 총 검사 건수
   - Ratio
-    - 전체 대비 점유 백분율 (%, 소수점 없이 정수 또는 반올림)
+    - 전체 대비 점유 백분율 (%, <span style="color:red">소수점 첫째 자리에서 반올림한 정수</span>)
 - 정렬
   - 검사군명 기준 오름차순
 - 공통 UX 참고 : COMM-4-b
@@ -306,7 +306,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Sample | 화면 3-1 | |
 | System | 화면 3-1 | |
 | Events by Module Type | 화면 3-2 | |
-| Event History (Instrument Type Only) | 화면 3-3 | |
+| Event History (Instrument Type Only) | 화면 3-3 · 케이스 Case 1-1 | |
 | Code | 화면 3-3 | |
 | Description | 화면 3-3 | |
 | Module | 화면 3-3 | |
