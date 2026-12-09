@@ -312,8 +312,8 @@ started: 2026-12-08
 | Q9 | 2026-12-08 | 2단계 · 절차 6번 | 2단계를 마치고 3단계로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-09) |
 | Q10 | 2026-12-09 | 4단계 · 절차 3번 "언제" | 사용자 확인 목록과 질의가 모두 풀림. 최종으로 UX 확정을 할지 (고객 UX 검토를 기다릴지) | 요건 1 | | UX 확정함 (2026-12-09) |
 | Q11 | 2026-12-09 | 4단계 · 절차 3번 순서 3 | 요건 1 UI 작업 줄 (Claude 안: 대상 — 요소 추가 · 배치 변경 C3 · C18, 화면 표기 글자 변경 C1 · C6 · C7 · C18 · C19 등). 기계 검사 한 번 더는 절차 1번 검사 뒤 고친 화면이 없어 묻지 않음, Ver은 케이스 3이라 묻지 않음 | 요건 1 | | 대상 아님 (2026-12-09) |
-| Q12 | 2026-12-09 | 4단계 · 예외 (절차 4 비슷한 글자) | Tube Setting Details 메모 항목 이름: 화면 「Note」, 언어셋 DB 「Notes」(Event History와 함께 쓰는 줄) | TI-SVS-01-P 화면 3 · Modify, LI-SVS-01-P 화면 2 · LID-EVT-033 | 언어셋 줄을 정하지 않고 화면은 Note 그대로 | |
-| Q13 | 2026-12-09 | 4단계 · 예외 (절차 4 비슷한 글자) | Cap Size · Body Size 입력 안내: 화면 「Enter cap size」 · 「Enter body size」, 언어셋 DB 「Enter Size」(두 칸 공용) | TI-SVS-01-P 화면 Modify 2 · LID-STN-350 | 언어셋 줄을 정하지 않고 화면은 그대로 | |
+| Q12 | 2026-12-09 | 4단계 · 예외 (절차 4 비슷한 글자) | Tube Setting Details 메모 항목 이름: 화면 「Note」, 언어셋 DB 「Notes」(Event History와 함께 쓰는 줄) | TI-SVS-01-P 화면 3 · Modify, LI-SVS-01-P 화면 2 · LID-EVT-033 | 언어셋 줄을 정하지 않고 화면은 Note 그대로 | DB 글자로 - 화면을 Notes로 고침 (2026-12-09) → C21 |
+| Q13 | 2026-12-09 | 4단계 · 예외 (절차 4 비슷한 글자) | Cap Size · Body Size 입력 안내: 화면 「Enter cap size」 · 「Enter body size」, 언어셋 DB 「Enter Size」(두 칸 공용) | TI-SVS-01-P 화면 Modify 2 · LID-STN-350 | 언어셋 줄을 정하지 않고 화면은 그대로 | 칸마다 따로 - 다른 글자, 화면 그대로 · Enter cap size · Enter body size 새 줄, LID-STN-350은 DB 맞춤 (제거) (2026-12-09) |
 
 ## 이 작업의 논의 대상
 
