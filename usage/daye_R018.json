@@ -4,7 +4,7 @@
   "reqId": "R018",
   "reqType": "",
   "team": "cureca",
-  "at": "2026-12-09T17:36:49+09:00",
+  "at": "2026-12-09T17:51:34+09:00",
   "from": "2026-12-09T17:16:28+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -16,17 +16,16 @@
   "nodeId": "",
   "text": "SMTP Setting_tobe 작업 이어서 진행 (작업 기록 20261202-서보경-smtp-setting, 4단계부터)",
   "models": {
-    "claude-opus-5-5": 47
+    "claude-opus-5-5": 60
   },
-  "calls": 47,
-  "input": 96,
-  "cacheWrite": 137275,
-  "cacheRead": 9295788,
-  "output": 43161,
-  "total": 9476320,
-  "usd": 3.821,
-  "status": "보류",
-  "workMin": 8.8,
-  "screens": 2,
+  "calls": 60,
+  "input": 124,
+  "cacheWrite": 155626,
+  "cacheRead": 11189124,
+  "output": 53599,
+  "total": 11398473,
+  "usd": 4.5553,
+  "status": "완료",
+  "workMin": 10.7,
   "case": "3"
 }
