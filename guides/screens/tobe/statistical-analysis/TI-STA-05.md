@@ -81,6 +81,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
   - 데이터 계산 방식에 적용된 과거 데이터 중 가장 검사 건수가 많은 일자의 검사 건수
 - Min 값
   - 데이터 계산 방식에 적용된 과거 데이터 중 가장 검사 건수가 적은 일자의 검사 건수
+- <span style="color:red">조회 결과 데이터가 없으면 '-' 노출</span>
 - 정책 참고 : POL-STA-005
 
 **2-2  예측 데이터 요약 정보**
@@ -90,12 +91,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
   - 예측된 데이터 중 가장 검사 건수가 많은 일자의 검사 건수
 - Min 값
   - 예측된 데이터 중 가장 검사 건수가 적은 일자의 검사 건수
+- <span style="color:red">조회 결과 데이터가 없으면 '-' 노출</span>
 - 정책 참고 : POL-STA-005
 
 **2-3  <span style="color:red">예측 변화율 정보 (Predicted Change)</span>**
 - 과거 데이터 (평균) 대비 예측 데이터 (MAX) 값 비교 값 %
 - <span style="color:red">산출 방식</span>
   - <span style="color:red">예시 : 과거 데이터 Average 6,504, 예측 데이터 Max 9,500 → Predicted Change 46%</span>
+- <span style="color:red">조회 결과 데이터가 없으면 '-' 노출</span>
 - 정책 참고 : POL-STA-005
 
 **2-4  예측 데이터 요약 정보 안내 Tooltip**
@@ -131,13 +134,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
   - 전체 데이터가 60일을 초과하는 경우, 나머지 과거 일자의 데이터는 스크롤 생성 : 좌측에서 우측 방향(좌 ➔ 우)
   - 마우스 오버 시 해당 시점의 상세 데이터 Tooltip 노출
   - <span style="color:red">데이터 로딩 중 화면 가운데 Spinner 노출, 요약 정보 값 '-' 노출, (1-2) [Apply] 버튼 비활성화</span>
+  - <span style="color:red">조회 결과 데이터가 없으면 차트 축은 유지하고 차트 영역 가운데 안내 문구 노출 : No results found.</span>
 - 노출 항목
   - Actual Data
     - 과거 실제 발생한 검사 건수를 꺾은선(실선) 및 세로 막대 결합 형태로 노출
   - Forecast Data
     - 미래 예측 검사 건수를 꺾은선(점선) 및 세로 막대 결합 형태로 노출
 - 케이스 참고 : TI-STA-05/Case > Case 1, Case 2, Case 3
-- 공통 UX 참고 : COMM-5-k, COMM-5-v
+- 공통 UX 참고 : <span style="color:red">COMM-5-g,</span> COMM-5-k, COMM-5-v
 - 정책 참고 : POL-STA-003, POL-STA-005
 
 **4  차트 범례 영역**
@@ -257,3 +261,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Forecast | 화면 4 | |
 | Test Count | 케이스 Case 1 | |
 | Please select a target and forecast range. | 케이스 Case 3 | |
+| No results found. | 디스크립션 3-3 | |
