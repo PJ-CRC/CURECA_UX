@@ -4,7 +4,7 @@
   "reqId": "R018",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-08T11:22:37+09:00",
+  "at": "2026-12-09T09:52:32+09:00",
   "from": "2026-12-08T10:29:35+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -16,23 +16,24 @@
   "nodeId": "",
   "text": "아니 이전것을 복사하라는 것이 아니잖아. 메뉴 옮기기로 케이스3 로 진행해달라는 의미잖아요",
   "models": {
-    "claude-opus-5-5": 63,
+    "claude-opus-5-5": 194,
     "<synthetic>": 1
   },
-  "calls": 64,
-  "input": 122,
-  "cacheWrite": 245656,
-  "cacheRead": 10557759,
-  "output": 56905,
-  "total": 10860442,
-  "usd": 5.2154,
+  "calls": 195,
+  "input": 372,
+  "cacheWrite": 807394,
+  "cacheRead": 51216206,
+  "output": 247025,
+  "total": 52270997,
+  "usd": 21.6444,
   "status": "보류",
-  "workMin": 8.4,
+  "workMin": 36.9,
   "stats": {
-    "sessions": 1,
+    "sessions": 3,
     "sizeCloses": 0,
     "limits": 1,
     "errors": 0
   },
+  "screens": 8,
   "case": "3"
 }
