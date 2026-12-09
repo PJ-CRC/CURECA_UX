@@ -2,11 +2,11 @@
   "id": "brex-01_R018",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-09T15:33:52+09:00",
+  "status": "진행 중",
+  "at": "2026-12-09T15:34:33+09:00",
   "createdAt": "2026-12-08T10:28:41+09:00",
   "by": "서보경",
-  "doneBy": "서보경",
+  "doneBy": "Claude",
   "pc": "BREX_01",
   "reqId": "R018",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,44 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "아니 이전것을 복사하라는 것이 아니잖아. 메뉴 옮기기로 케이스3 로 진행해달라는 의미잖아요",
-  "note": "",
+  "note": "5단계 · Q14 답(뺌) 반영 — Confirm_009 줄 사용 화면 고침, 마침 점검 · 닫기\n\n작업 기준: basis 2026-12-09 14:17 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "5574:1704",
-      "name": "TI-SVS-01-P"
-    },
-    {
-      "nodeId": "5574:2898",
-      "name": "TI-SVS-01-P"
-    },
-    {
-      "nodeId": "5577:2637",
-      "name": "TI-SVS-01-P/Case"
-    },
-    {
-      "nodeId": "5578:4145",
-      "name": "LI-SVS-01-P"
-    },
-    {
-      "nodeId": "5628:3282",
-      "name": "재설계 후 변경 내역"
-    },
-    {
-      "nodeId": "5628:3286",
-      "name": "재설계 후 변경 내역"
-    },
-    {
-      "nodeId": "4180:32805",
-      "name": "Alert"
-    },
-    {
-      "nodeId": "4180:33206",
-      "name": "Confirm"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
