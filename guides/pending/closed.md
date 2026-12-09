@@ -606,3 +606,5 @@
 | TI-SVS-01-P-R01 | Setting | Sample Tube Details (TI-SVS-01-P) | 기준 자료 변경 | [Delete] → Confirm_009 | Confirm_009는 "Local Storage Detected"(로컬 드라이브 경고)라 삭제 확인에 맞지 않음. 삭제 확인 알럿 ID로 바꿈 → Confirm_036 (2026-12-08 요청자 답) | `alert/alert-catalog.csv` | 반영 완료 (2026-12-09) |
 | TI-SVS-01-R01 | Setting | Sample Tube Setting (TI-SVS-01) | 기준 자료 변경 | 화면 이름 "Sample tube Setting", IA "Tube Setting" | 하나로 통일 → 「Tube Setting」, 상세 Popup 「Tube Setting Details」 (2026-12-08 요청자 답) | IA | 반영 완료 (2026-12-09) |
 | TI-SVS-01-R02 | Setting | Sample Tube Setting (TI-SVS-01) | 기준 자료 변경 | 입력 값 조건(코드 형식, 치수 범위, 중복 여부)이 목록 화면에 없음 | 세부정의·Modify 화면 확인 후 POL-TST-009에 넣음 | 헌법 8조 | 반영 완료 (2026-12-09) |
+| TI-STN-06-R01 | Setting | SMTP Setting (TI-STN-06) | 점검 발견 | SMTP Server 예시 값이 파일 경로("\\192.168.0.100\data\csv") | 서버 주소 예시로 (예: smtp.example.com) | 화면 | 제외 (2026-12-09, 바꾸지 않음 — 20261202-서보경-smtp-setting Q7 답: 개발 쪽에서 확인 후 대응) |
+| TI-STN-06-R03 | Setting | SMTP Setting (TI-STN-06) | 기준 자료 변경 | 2 "입력 조건 없음" (Port Number 형식) | 숫자만 등 조건 확인 | 헌법 8조 | 제외 (2026-12-09, 바꾸지 않음 — 20261202-서보경-smtp-setting Q4 답: 개발 쪽에서 확인 후 대응) |

@@ -1,4 +1,4 @@
----undefined 2026-12-09 서보경: 노출 → C4 2026-12-09 서보경: 지금 그대로 (Q9의 영역 안 문구 상자로 안내) 2026-12-09 서보경: 지금 그대로 (개발 쪽에서 확인 후 대응), 반영 대기 TI-STN-06-R03 제외 2026-12-09 서보경: 두 경우(User ID · Password를 다시 바꿀 때, 화면에 들어왔을 때) → C5 2026-12-09 서보경: 비활성 → C6 2026-12-09 서보경: 지금 그대로 (개발 쪽에서 확인 후 대응), 반영 대기 TI-STN-06-R01 제외 2026-12-09 서보경: 지금 그대로 (개발 쪽에서 확인 후 대응) 2026-12-09 서보경: 기존 화면대로 (성공 초록 · 실패 주황, 기존 원본 색으로 덮어씀) 2026-12-09 서보경: 지금 그대로 (확인 완료) |||||||||
+---
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · SMTP Setting (STN)
@@ -212,15 +212,15 @@ started: 2026-12-02
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
 | Q1 | Use SMTP Feature를 Enable에서 Disable로 바꿨을 때 저장 방식 (기존: Disable이면 [Save] 비활성이라 끌 수 없음 / 안 (가) Disable로 바꾸는 순간 자동 저장 / 안 (나) Disable도 변경으로 보고 [Save] 활성화, PD-0002 · POL-SYS-003 규칙 4 · 반영 대기 TI-STN-06-R02). 먼저 그림: 기존 | TI-STN-06 #1 · #5 | PD-0002 (`old-pending`, 대기) | 해당 없음 (T-IOS 단독) | |
-| Q2 | 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 떠날 때 Confirm_016(Leave without saving?) 노출 여부 (기존: 디스크립션에 없음 / 같은 Setting 메뉴 POL-SYS-002 규칙 5는 Confirm_016을 보여 줌). 먼저 그림: 기존 | TI-STN-06 #5 | | 해당 없음 (T-IOS 단독) | |
-| Q3 | [Verify] 결과 안내 방식 (기존: SMTP Authentication 아래 문구로 성공 "User ID and Password verified successfully." · 실패 "Invalid User ID or Password. Please check and try again." / Common UX COMM-5-w Type 2: 성공은 완료 Toast, 오류는 Alert · Confirm). 먼저 그림: 기존 | TI-STN-06 #3-1 · Case 1 (계정 불일치) | | 해당 없음 (T-IOS 단독) | |
-| Q4 | Port Number 입력 조건 (기존: "입력 조건 없음" / 안: 숫자만, 1 ~ 65535, 어긋나면 Error 상태 (COMM-5-w Type 1), 반영 대기 TI-STN-06-R03). 먼저 그림: 기존 | TI-STN-06 #2 | | 해당 없음 (T-IOS 단독) | |
-| Q5 | [Verify] 성공 문구를 숨기는 때 (User ID · Password를 다시 바꿀 때, 화면에 처음 들어왔을 때. 기존 원본 · 정책 · Common UX에 없음). 먼저 그림: 기존 (문구 보임) | TI-STN-06 #3-1 | | 해당 없음 (T-IOS 단독) | |
-| Q6 | Authentication Status가 Disable일 때 User ID · Password 칸 비활성 여부 (디스크립션에 없음, 원본 Case 2는 Use SMTP Feature Disable일 때만 모두 비활성). 먼저 그림: 기존 (정의 없음) | TI-STN-06 #3 | | 해당 없음 (T-IOS 단독) | |
-| Q7 | SMTP Server 예시 값 (기존: 파일 경로 모양 `\\192.168.0.100\data\csv` / 안: `smtp.example.com` · `192.168.0.100`, 반영 대기 TI-STN-06-R01). 먼저 그림: 기존 | TI-STN-06 #2 | | 해당 없음 (T-IOS 단독) | |
-| Q8 | SMTP Server · User ID · Password 글자 수 제한 (기존 원본 · 정책서 · 같은 메뉴에 없음, COMM-5-t가 화면에 맡김) | TI-STN-06 #2 · #3 | | 해당 없음 (T-IOS 단독) | |
-| Q9 | Info Box에 맞는 Variant가 없어 Type=Default(회색)로 그림 (기존: 성공 초록 `#E6FFF0` · 실패 주황, COMM-5-i) | TI-STN-06 #3 · Case 1 | | 해당 없음 (T-IOS 단독) | |
-| Q10 | Password Input에 Disabled Variant가 없어 Text Input Disabled(Password=Off, 보기 버튼 없음)로 그림 (Case 2, COMM-5-t) | TI-STN-06/Case Case 2 | | 해당 없음 (T-IOS 단독) | |
+| Q2 | 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 떠날 때 Confirm_016(Leave without saving?) 노출 여부 (기존: 디스크립션에 없음 / 같은 Setting 메뉴 POL-SYS-002 규칙 5는 Confirm_016을 보여 줌). 먼저 그림: 기존 | TI-STN-06 #5 | | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: 노출 → C4 |
+| Q3 | [Verify] 결과 안내 방식 (기존: SMTP Authentication 아래 문구로 성공 "User ID and Password verified successfully." · 실패 "Invalid User ID or Password. Please check and try again." / Common UX COMM-5-w Type 2: 성공은 완료 Toast, 오류는 Alert · Confirm). 먼저 그림: 기존 | TI-STN-06 #3-1 · Case 1 (계정 불일치) | | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: 지금 그대로 (Q9의 영역 안 문구 상자로 안내) |
+| Q4 | Port Number 입력 조건 (기존: "입력 조건 없음" / 안: 숫자만, 1 ~ 65535, 어긋나면 Error 상태 (COMM-5-w Type 1), 반영 대기 TI-STN-06-R03). 먼저 그림: 기존 | TI-STN-06 #2 | | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: 지금 그대로 (개발 쪽에서 확인 후 대응), 반영 대기 TI-STN-06-R03 제외 |
+| Q5 | [Verify] 성공 문구를 숨기는 때 (User ID · Password를 다시 바꿀 때, 화면에 처음 들어왔을 때. 기존 원본 · 정책 · Common UX에 없음). 먼저 그림: 기존 (문구 보임) | TI-STN-06 #3-1 | | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: 두 경우(User ID · Password를 다시 바꿀 때, 화면에 들어왔을 때) → C5 |
+| Q6 | Authentication Status가 Disable일 때 User ID · Password 칸 비활성 여부 (디스크립션에 없음, 원본 Case 2는 Use SMTP Feature Disable일 때만 모두 비활성). 먼저 그림: 기존 (정의 없음) | TI-STN-06 #3 | | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: 비활성 → C6 |
+| Q7 | SMTP Server 예시 값 (기존: 파일 경로 모양 `\\192.168.0.100\data\csv` / 안: `smtp.example.com` · `192.168.0.100`, 반영 대기 TI-STN-06-R01). 먼저 그림: 기존 | TI-STN-06 #2 | | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: 지금 그대로 (개발 쪽에서 확인 후 대응), 반영 대기 TI-STN-06-R01 제외 |
+| Q8 | SMTP Server · User ID · Password 글자 수 제한 (기존 원본 · 정책서 · 같은 메뉴에 없음, COMM-5-t가 화면에 맡김) | TI-STN-06 #2 · #3 | | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: 지금 그대로 (개발 쪽에서 확인 후 대응) |
+| Q9 | Info Box에 맞는 Variant가 없어 Type=Default(회색)로 그림 (기존: 성공 초록 `#E6FFF0` · 실패 주황, COMM-5-i) | TI-STN-06 #3 · Case 1 | | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: 기존 화면대로 (성공 초록 · 실패 주황, 기존 원본 색으로 덮어씀) |
+| Q10 | Password Input에 Disabled Variant가 없어 Text Input Disabled(Password=Off, 보기 버튼 없음)로 그림 (Case 2, COMM-5-t) | TI-STN-06/Case Case 2 | | 해당 없음 (T-IOS 단독) | 2026-12-09 서보경: 지금 그대로 (확인 완료) |
 
 ## 변경 확인
 
