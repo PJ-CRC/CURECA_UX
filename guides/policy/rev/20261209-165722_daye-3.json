@@ -1,0 +1,13 @@
+{
+  "rev": "20261209-165722_daye-3",
+  "by": "정다예",
+  "at": "2026-12-09T16:57:22+09:00",
+  "note": "직접 수정(자동 기록): 규칙 4 Run Report 메뉴 경로를 IA대로 「Information > Run Report」로 (DS-0049). 규칙 3 「STAT에」를 「STAT Storage에」로 (STAT Sample 정의와 나눠 씀, DS-0047)",
+  "base": "20261120-154856_brex-06-11",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "smp/POL-SMP-004.md",
+  "orig": true,
+  "auto": true
+}

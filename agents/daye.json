@@ -1,18 +1,28 @@
 {
-  "reportAt": "2026-12-09T16:56:24+09:00",
+  "reportAt": "2026-12-09T16:59:25+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
   "version": "0.37.2",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: PENDING R017 · 강도 medium",
-  "statusAt": "2026-12-09T16:56:18+09:00",
+  "status": "limit",
+  "msg": "Claude 사용 한도에 걸려 18:41에 다시 시작합니다. 그 사이 요청은 「대기」로 남습니다.",
+  "statusAt": "2026-12-09T16:59:19+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-09T16:59:19+09:00",
+      "kind": "limit",
+      "text": "사용 한도 — 18:41까지 쉼: PENDING R017 (「대기」로 돌림: R017)"
+    },
+    {
+      "at": "2026-12-09T16:59:18+09:00",
+      "kind": "error",
+      "text": "오류 응답으로 끝남 (ok false, 427초)"
+    },
     {
       "at": "2026-12-09T16:48:21+09:00",
       "kind": "error",
@@ -529,9 +539,9 @@
       "at": "2026-12-09T16:52:10+09:00",
       "what": "PENDING R017 · 강도 medium",
       "resume": false,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-09T16:59:18+09:00",
+      "ok": false,
+      "sec": 427
     },
     {
       "at": "2026-12-09T16:45:28+09:00",
