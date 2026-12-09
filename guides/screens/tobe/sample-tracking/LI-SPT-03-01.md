@@ -51,7 +51,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
   - ID, 분주된 검사 항목 수 정보
 - <span style="color:red">노출</span> 항목
   - ID : Plate 고유 ID (<span style="color:red">Barcode</span> 정보)
-  - <span style="color:red">Total Products</span> : PCR Plate에 분주된 Product 개수
+  - <span style="color:red">Total Products</span> : PCR Plate에 분주된 Product 개수<span style="color:red"> (대조군 Well 제외)</span>
   - <span style="color:red">STAT Products</span> : PCR Plate에 분주된 Product 중 STAT 개수
 - 정책 참고 : POL-SMP-005
 
@@ -148,7 +148,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
       - ID, 분주된 <span style="color:red">검사 항목</span> 수 정보
     - <span style="color:red">노출</span> 항목
       - ID : Plate 고유 ID (<span style="color:red">Barcode</span> 정보)
-      - <span style="color:red">Total Products</span> : PCR Plate에 분주된 Product 개수
+      - <span style="color:red">Total Products</span> : PCR Plate에 분주된 Product 개수<span style="color:red"> (대조군 Well 제외)</span>
       - <span style="color:red">STAT Products</span> : PCR Plate에 분주된 Product 중 STAT 개수
   - 2. Progress : 검사 단계 영역
     - 정의
@@ -214,12 +214,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 왼쪽 Plate 리스트 · 검색 영역 | LI-SPT-03과 같은 값 (Plate ID PL0006001 ~ PL0006010) | LI-SPT-03 화면 예시 글자 (같은 데이터는 같은 값) |
-| 1-1 | Plate Info | ID PL0006001 / Total Products 96 / STAT Products 13 | ID는 왼쪽 리스트 첫 행과 같게. Total Products는 Sample 88 + 대조 8 (기존 원본처럼 대조 칸을 셈 - 질문 대기 Q1 먼저 그림). STAT Products 13은 기존 원본. 라벨은 Total Products · STAT Products (반영 대기 LI-SPT-03-01-R01) |
+| 1-1 | Plate Info | ID PL0006001 / Total Products 88 / STAT Products 13 | ID는 왼쪽 리스트 첫 행과 같게. Total Products는 Sample만 셈 88 (대조 8칸 제외, Q1의 답 · 변경 확인 C30). STAT Products 13은 기존 원본. 라벨은 Total Products · STAT Products (반영 대기 LI-SPT-03-01-R01) |
 | 2 | Plate (Well 96개) | 1열 A ~ H부터 차례로 RP1 Sample 21칸 A01 ~ E03 · NC F03 · PC G03, RP2 Sample 14칸 H03 ~ E05 · NC F05 · PC G05, RP3 Sample 29칸 H05 ~ D09 · NC E09 · PC F09, PB Sample 24칸 G09 ~ F12 · NC G12 · PC H12 (96칸 모두 사용, Disabled 없음). 색 RP1 bg1_blue · RP2 bg2_purple · RP3 bg3_yellow · PB bg4_green. Selected: A01 · F05 · G05 | 검토 질의 1 (RP 검사군 4개, 변경 확인 C26). 배치는 POL-SMP-012 규칙 3 · 6, 제품별 Sample 수 · 색 · Selected 제품은 기존 원본 판 |
 | 2-1 | 대조군 범례 | Negative · Positive | 기존 원본 |
 | 2-2 | 검사 항목 범례 | RP1 · RP2 · RP3 · PB | 그 판에서 검사한 검사 항목만 (반영 대기 TI-SPT-03-01-R03), `glossary/test-items.csv` UI 표기 |
 | 3 | Plate 내 Samples 리스트 3행 | A01 AA0006001 RP1 Swab Allplex™ Respiratory Panel 1 / F05 Negative control RP2 - Allplex™ Respiratory Panel 2 / G05 Positive control RP2 - Allplex™ Respiratory Panel 2 | 기존 원본 3행(Sample 1 · 대조 2)을 4제품 판으로(C26). Well No. 오름차순. Sample Type은 `glossary/sample-types.csv`(POL-SMP-012 예시 RP3 · PB: Swab · Saliva · Sputum), Kit는 `glossary/pcr-reagents.csv` 제품명 UI 표기. Sample ID는 지어 씀 |
-| Case 1 | Plate Info 카드 | ID PL0006001 / Total Products 96 / STAT Products 13 | 본 화면 1-1과 같은 값 |
+| Case 1 | Plate Info 카드 | ID PL0006001 / Total Products 88 / STAT Products 13 | 본 화면 1-1과 같은 값 |
 | Case 1 | Progress 카드 | PCR Setup (1) 2026-03-05 11:10:20 ~ 12:10:30 / Plate Sealing (3) 12:10:30 ~ 13:10:30 / Universal PCR (2) Unit CFX96 (3) 13:10:30 ~ 15:10:20 | 기존 원본 시각 그대로, Module 이름과 번호 사이를 띄움 · Unit CFX96 (3) (반영 대기 TI-SPT-03-01-R06, `glossary/module-units.csv` CFX96 (#)) |
 | Case 2 | Default 상태 Plate | 본 화면 Plate와 같은 배치, Selected 없음 | 본 화면 2와 같은 데이터 |
 | Case 2 | Multi-Selection 상태 Plate · 리스트 8행 | A01 AA0006001 RP1 Swab / B06 AA0006042 RP3 Sputum / C02 AA0006011 RP1 Saliva / D03 AA0006020 RP1 Swab / E04 AA0006029 RP2 Sputum / F05 Negative control RP2 - / G06 AA0006047 RP3 Swab / H07 AA0006056 RP3 Saliva (Kit는 제품마다 Allplex™ Respiratory Panel 1 · 2 · 3) | 기존 원본 8행(Sample 7 · 대조 1)의 Well을 4제품 판으로(C26). Sample ID는 지어 씀(Well 차례 번호) |
