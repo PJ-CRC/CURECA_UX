@@ -164,6 +164,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | No results found. | 디스크립션 2 | LID-STN-015 |
 | Export | 화면 3 | LID-EVT-023 |
 | Choose where you want to save your file. | 디스크립션 3 (COMM-5-m(2/4) Popup 서브 문구, 반영 대기 LI-SPT-03-R07) | LID-TMG-019 |
+| Select Export Destination | 디스크립션 3 (COMM-5-m(2/4) Popup 타이틀) | LID-TMG-018 |
+| USB Drive | 디스크립션 3 (COMM-5-m(2/4) Popup 옵션) | LID-TMG-014 |
+| Saves to the connected USB drive | 디스크립션 3 (COMM-5-m(2/4) Popup USB Drive 옵션 설명) | LID-TMG-020 |
+| Configured Drive | 디스크립션 3 (COMM-5-m(2/4) Popup 옵션) | LID-TMG-016 |
+| Saves to the path set in System Settings | 디스크립션 3 (COMM-5-m(2/4) Popup Configured Drive 옵션 설명) | LID-TMG-021 |
 | Product | 화면 2-1 | |
 | Total | 화면 2-1 | LID-SPT-023 |
 | STAT | 화면 2-1 | LID-RUN-024 |
