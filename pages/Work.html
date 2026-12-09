@@ -2182,7 +2182,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   });
   /* [Brex HUB 추가](2026-12-08): 팀이 연결한 BREX Hub 프로젝트로 회의록을 보낸다.
      - 허브 창을 {base}?p={프로젝트}&pt=meetings&t=projects&wbImport=1 로 연다. 허브 meeting.html의 받기 스크립트가 「brexhub-ready」를 보내면
-       회의명 · 회의일 · 유형 · 본문을 넘기고(wb-meeting), 허브는 확인 창 → createWebMeeting → 편집 화면(received · done · cancel · error로 알려 옴)
+       회의명 · 회의일 · 시간 · 유형 · 본문을 넘기고(wb-meeting), 허브는 확인 창 → createWebMeeting → 편집 화면(received · done · cancel · error로 알려 옴)
      - 저장은 누른 사람 브라우저의 brex.kr 계정 권한. 허브에 받기 스크립트가 없거나 응답이 없으면 복사해 둔 본문을 붙여 넣는다(누를 때 먼저 복사)
      - 본문 = 「## 참석자」(회사마다 한 줄) + 정리본. 정리본이 없으면 각자 작성분을 이름별로 붙인다 */
   function hubText(m){
@@ -2229,7 +2229,9 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       hubSet().then(function(ok){ if (ok) toast('Brex HUB 프로젝트를 연결했습니다. [Brex HUB 추가]를 다시 눌러 보내세요.'); });
       return;
     }
-    var meeting = { title: m.title || '회의', date: String(m.date || '').slice(0, 10), type: '내부', tags: '', body: hubText(m), wbId: m.id };
+    // 회의 시간(2026-12-09): 일시의 시각(「2026-12-08 14:00」 → 「14:00」)을 time으로 함께 보낸다. 허브는 「14:00」 · 「14:00-15:30」을 받고, 없거나 틀리면 시간 없이 저장한다(끝 시각은 회의록에 칸이 없어 보내지 않음)
+    var tm = /\b(\d{1,2}:\d{2})/.exec(String(m.date || '').slice(10));
+    var meeting = { title: m.title || '회의', date: String(m.date || '').slice(0, 10), time: tm ? tm[1] : '', type: '내부', tags: '', body: hubText(m), wbId: m.id };
     var copied = copyNow(meeting.body);
     var url = mHub.base + '?p=' + encodeURIComponent(mHub.project) + '&pt=meetings&t=projects&wbImport=1';
     var w = window.open(url, 'brexhub');
