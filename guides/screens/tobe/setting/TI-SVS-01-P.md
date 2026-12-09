@@ -10,7 +10,7 @@ date: 2026.08.07
 author: BREX
 client_mode: []
 user_type: [Service]
-policies: [POL-TST-009 · DS-0050, POL-ACC-001]
+policies: [POL-TST-009, POL-ACC-001]
 basis: 2026-12-09 14:17 · history 40406280f
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-07 13:28
