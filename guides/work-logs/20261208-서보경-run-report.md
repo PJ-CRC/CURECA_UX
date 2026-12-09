@@ -272,23 +272,22 @@ started: 2026-12-08
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | Run Report Detail (TI-INF-03-02) #2-2 Ratio 표기: 기존 "소수점 없이 정수 또는 반올림"이 하나로 정해지지 않았고, 비율 합이 100%가 안 될 때 처리가 없음. 정책 · 기준데이터 · Common UX에 없음. 먼저 그림: 기존 (예시 39% · 11% · 43% · 7%) | TI-INF-03-02 #2-2 | | 단독 (T-IOS) | |
-| Q2 | Run Report Detail (TI-INF-03-02) #1-3 Module 대수 기준: 기존이 "장비 구성에 등록된 타입별 실제 대수"와 "사용중인 모듈을 기준으로 카운팅" 두 가지로 적힘. 또 "설치된 모듈 대수가 없을 경우 0" · #3-2 "모듈 대수가 0인 항목은 차트에서 제외"가 있으나 Module 문서는 8종을 모두 갖춘 시스템만 지원. 먼저 그림: 기존 (두 문장 모두 둠) | TI-INF-03-02 #1-3 · #3-2 | | 단독 (T-IOS) | |
-| Q3 | Run Report (TI-INF-03-01) #2 검색 결과가 없을 때 목록 영역에 보일 안내 문구 (Common UX는 화면마다 정하게 했고 기존 원본 · 정책 · 같은 메뉴에 문구 없음). 먼저 그림: 디스크립션에 「안내 문구 노출」만, 문구 없음 | TI-INF-03-01 #2 | | 단독 (T-IOS) | |
-| Q4 | Run Report Detail (TI-INF-03-02) #3-3 Instrument Error 이력 표 제목: 기획 화면 「Event History (Instrument Type Only)」, Case 1 「Instrument Error-Level Event History」로 다름. 먼저 그림: 기존 그대로 (둘 다) | TI-INF-03-02 #3-3 · Case 1 | | 단독 (T-IOS) | |
-
+| Q1 | Run Report Detail (TI-INF-03-02) #2-2 Ratio 표기: 기존 "소수점 없이 정수 또는 반올림"이 하나로 정해지지 않았고, 비율 합이 100%가 안 될 때 처리가 없음. 정책 · 기준데이터 · Common UX에 없음. 먼저 그림: 기존 (예시 39% · 11% · 43% · 7%) | TI-INF-03-02 #2-2 | | 단독 (T-IOS) | 2026-12-09 반올림 — 「소수점 첫째 자리에서 반올림한 정수」 → C28 |
+| Q2 | Run Report Detail (TI-INF-03-02) #1-3 Module 대수 기준: 기존이 "장비 구성에 등록된 타입별 실제 대수"와 "사용중인 모듈을 기준으로 카운팅" 두 가지로 적힘. 또 "설치된 모듈 대수가 없을 경우 0" · #3-2 "모듈 대수가 0인 항목은 차트에서 제외"가 있으나 Module 문서는 8종을 모두 갖춘 시스템만 지원. 먼저 그림: 기존 (두 문장 모두 둠) | TI-INF-03-02 #1-3 · #3-2 | | 단독 (T-IOS) | 2026-12-09 등록된 대수 — 「사용중인 Module을 기준으로 카운팅」 줄을 취소선으로 → C29 |
+| Q3 | Run Report (TI-INF-03-01) #2 검색 결과가 없을 때 목록 영역에 보일 안내 문구 (Common UX는 화면마다 정하게 했고 기존 원본 · 정책 · 같은 메뉴에 문구 없음). 먼저 그림: 디스크립션에 「안내 문구 노출」만, 문구 없음 | TI-INF-03-01 #2 | | 단독 (T-IOS) | 2026-12-09 No results found. (COMM-5-g Case 2 No Results) → C30 |
+| Q4 | Run Report Detail (TI-INF-03-02) #3-3 Instrument Error 이력 표 제목: 기획 화면 「Event History (Instrument Type Only)」, Case 1 「Instrument Error-Level Event History」로 다름. 먼저 그림: 기존 그대로 (둘 다) | TI-INF-03-02 #3-3 · Case 1 | | 단독 (T-IOS) | 2026-12-09 Event History (Instrument Type Only) — Case 1 표 제목도 이것으로 → C31 |
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Run By "Run Preparation 메뉴에서 [Run Start]를 실행한 계정", Start Date/Time "Run Preparation 메뉴에서 [Run Start]를 실행한 시점" | Run By "Run 또는 Quick Start에서 [Run Start]를 실행한 계정", Start Date/Time "Run 또는 Quick Start에서 [Run Start]를 요청한 시점" | - | TI-INF-03-01 #2-1 · TI-INF-03-02 #2-1 | POL-SMP-002 정의 · POL-SMP-004 규칙 5 | 단독 | | |
-| C2 | End Date/Time "해당 배치가 종료된 시점" | "Batch의 마지막 Sample 결과를 L-IOS가 D.A PC에서 받은 시점" | - | TI-INF-03-02 #2-1 | POL-SMP-002 정의 | 단독 | | |
-| C3 | Event History 화면 예시 Module "High-throughoutput Extraction", "Universal PCR(1)" | Module 이름 오타 · 띄어쓰기 고침 | High-throughoutput Extraction → High-throughput Extraction, Universal PCR(1) → Universal PCR (1) | TI-INF-03-02 #3-3 | `glossary/modules.csv`, glossary.md 표기 규칙 (이름과 번호 띄어 씀) | 단독 | | |
-| C4 | Module / Unit 표 Flexible Extraction 아래 Unit 줄 "Flexible Extraction" | Unit 줄을 STARlet으로 | Flexible Extraction (Unit) → STARlet | TI-INF-03-02 #4-3 | `glossary/module-units.csv` FlexibleExtraction · Starlet | 단독 | | |
-| C5 | Event History 화면 예시 Universal PCR(1)의 Unit "Outbound Trolley" | Universal PCR의 Unit으로 바꿈 (Universal PCR에는 Trolley가 없음) | Outbound Trolley → CFX96 (1) | TI-INF-03-02 #3-3 | `glossary/module-units.csv` UniversalPcr (CFX96 (#) · Waste Bin · Door) | 단독 | | |
-| C6 | 검색 결과가 없을 때 정의 없음 | 목록 머리 줄은 두고 목록 영역에 안내 문구 (COMM-5-g No Data) | (안내 문구는 3단계에서 정함) | TI-INF-03-01 #2 | COMM-5-g No Data | 단독 | | |
-| C7 | 머리 "REPORT ID" | 목록 컬럼과 같게 "Report ID" | REPORT ID → Report ID | TI-INF-03-02 #1-1 | TI-INF-03-01 #2-1 컬럼 Report ID, COMM-4-a(1/4) 대소문자 | 단독 | | |
-| C8 | Module / Unit Run-time Current Run 「시간·분 단위 정수, h · m 표기 (예: 29 h 15 m, 0 h 45 m), 초 단위는 버림」 | Current Run도 시간(h) 단위 정수, 분은 버림 (Cumulative와 같은 모양) | 29 h 15 m → 29 h, 0 h 45 m → 0 h | TI-INF-03-02 #4-3 | POL-EQP-005 규칙 4, 요청자 답 Q21 (DS-0048 종료) | 단독 | | |
+| C1 | Run By "Run Preparation 메뉴에서 [Run Start]를 실행한 계정", Start Date/Time "Run Preparation 메뉴에서 [Run Start]를 실행한 시점" | Run By "Run 또는 Quick Start에서 [Run Start]를 실행한 계정", Start Date/Time "Run 또는 Quick Start에서 [Run Start]를 요청한 시점" | - | TI-INF-03-01 #2-1 · TI-INF-03-02 #2-1 | POL-SMP-002 정의 · POL-SMP-004 규칙 5 | 단독 | O | 맞음 (2026-12-09) |
+| C2 | End Date/Time "해당 배치가 종료된 시점" | "Batch의 마지막 Sample 결과를 L-IOS가 D.A PC에서 받은 시점" | - | TI-INF-03-02 #2-1 | POL-SMP-002 정의 | 단독 | O | 맞음 (2026-12-09) |
+| C3 | Event History 화면 예시 Module "High-throughoutput Extraction", "Universal PCR(1)" | Module 이름 오타 · 띄어쓰기 고침 | High-throughoutput Extraction → High-throughput Extraction, Universal PCR(1) → Universal PCR (1) | TI-INF-03-02 #3-3 | `glossary/modules.csv`, glossary.md 표기 규칙 (이름과 번호 띄어 씀) | 단독 | O | 맞음 (2026-12-09) |
+| C4 | Module / Unit 표 Flexible Extraction 아래 Unit 줄 "Flexible Extraction" | Unit 줄을 STARlet으로 | Flexible Extraction (Unit) → STARlet | TI-INF-03-02 #4-3 | `glossary/module-units.csv` FlexibleExtraction · Starlet | 단독 | O | 맞음 (2026-12-09) |
+| C5 | Event History 화면 예시 Universal PCR(1)의 Unit "Outbound Trolley" | Universal PCR의 Unit으로 바꿈 (Universal PCR에는 Trolley가 없음) | Outbound Trolley → CFX96 (1) | TI-INF-03-02 #3-3 | `glossary/module-units.csv` UniversalPcr (CFX96 (#) · Waste Bin · Door) | 단독 | O | 맞음 (2026-12-09) |
+| C6 | 검색 결과가 없을 때 정의 없음 | 목록 머리 줄은 두고 목록 영역에 안내 문구 (COMM-5-g No Data) | (안내 문구는 3단계에서 정함) | TI-INF-03-01 #2 | COMM-5-g No Data | 단독 | O | 맞음 (2026-12-09) |
+| C7 | 머리 "REPORT ID" | 목록 컬럼과 같게 "Report ID" | REPORT ID → Report ID | TI-INF-03-02 #1-1 | TI-INF-03-01 #2-1 컬럼 Report ID, COMM-4-a(1/4) 대소문자 | 단독 | O | 맞음 (2026-12-09) |
+| C8 | Module / Unit Run-time Current Run 「시간·분 단위 정수, h · m 표기 (예: 29 h 15 m, 0 h 45 m), 초 단위는 버림」 | Current Run도 시간(h) 단위 정수, 분은 버림 (Cumulative와 같은 모양) | 29 h 15 m → 29 h, 0 h 45 m → 0 h | TI-INF-03-02 #4-3 | POL-EQP-005 규칙 4, 요청자 답 Q21 (DS-0048 종료) | 단독 | O | 맞음 (2026-12-09) |
 | C9 | 검색 영역 [Reset] · [Search] 번호 · 설명 없음 | 1-4 [Reset] 버튼 · 1-5 [Search] 버튼 번호 · 정의 더함 | - | TI-INF-03-01 #1-4 · #1-5 | COMM-5-p Type 1 | 단독 | - | 맞음 (Common UX, 2026-12-08) |
 | C10 | 목록 노출 개수 Dropdown · 체크박스 설명 없음 | #2 노출 개수 · 검색 결과 없음, #2-1 체크박스(전체 선택) 설명 더함 | - | TI-INF-03-01 #2 · #2-1 | 기존 화면 (Items · 10 items · 체크박스가 이미 보임), COMM-5-g · COMM-5-q | 단독 | - | 맞음 (기존 화면, 2026-12-08) |
 | C11 | 페이지네이션 유형 없음 | Pagination 유형 : Type 1 Number | - | TI-INF-03-01 #3 | COMM-5-l, 기존 화면 번호 페이지네이션 | 단독 | - | 맞음 (Common UX, 2026-12-08) |
@@ -308,7 +307,10 @@ started: 2026-12-08
 | C25 | SW 버전 4종 이름 없음 | T-IOS, L-IOS, CFX96, SG Viewer | - | TI-INF-03-02 #1-2 | 반영 대기 TI-INF-03-02-R10 (Q16) | 단독 | - |  |
 | C26 | Total 「Trolley에 적재되어 검사된 전체 검체 수」 · STAT 「응급 검체 /검사 건수」 | Total 「이 Batch에 포함되어 검사된 전체 Sample 수 (Trolley로 넣었으면 그 Trolley의 Sample, STAT Storage로 넣은 Sample은 따로 Batch가 생김)」 · STAT 「그중 LIS에서 STAT으로 받은 Sample 수」 | - | TI-INF-03-02 #2-1 | 반영 대기 TI-INF-03-02-R11 (Q17), DS-0047 결정 | 단독 | O |  |
 | C27 | Run Report Detail 화면 번호 표시 4-1 | 번호 표시 4-3 (디스크립션 번호와 같게) | - | TI-INF-03-02 #4-3 | 디스크립션 번호 4-3 (원본 번호 표시 오기) | 단독 | - | 맞음 (오타, 2026-12-08) |
-
+| C28 | Ratio 「전체 대비 점유 백분율 (%, 소수점 없이 정수 또는 반올림)」 | 「소수점 첫째 자리에서 반올림한 정수」 | - | TI-INF-03-02 #2-2 | Q1의 답 | 단독 | O | 맞음 (2026-12-09) |
+| C29 | Module 대수 「장비 구성에 등록된 타입별 실제 대수(수량) 노출」 · 「사용중인 Module을 기준으로 카운팅」 두 줄 | 「사용중인 Module을 기준으로 카운팅」 빨간 취소선 (제거) | - | TI-INF-03-02 #1-3 | Q2의 답 | 단독 | O | 맞음 (2026-12-09) |
+| C30 | 검색 결과 없음 안내 문구 없음 | 안내 문구 「No results found.」 | 없음 → No results found. | TI-INF-03-01 #2 | Q3의 답 | 단독 | O | 맞음 (2026-12-09) |
+| C31 | Case 1 표 제목 「Instrument Error-Level Event History」 | 기획 화면과 같게 「Event History (Instrument Type Only)」 | Instrument Error-Level Event History → Event History (Instrument Type Only) | TI-INF-03-02 #3-3 · Case 1 | Q4의 답 | 단독 | O | 맞음 (2026-12-09) |
 ## 검토 질의
 
 ## 언어셋
@@ -340,8 +342,7 @@ started: 2026-12-08
 | Q21 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | Current Run Run-time h · m 예외 (DS-0048) | TI-INF-03-02 #4-3, POL-EQP-005 규칙 4 | | 직접 적음 — 예외 두지 않음. 정책대로 Run-time은 h만, 분은 버림 (2026-12-08) |
 | Q22 | 2026-12-08 | 2단계 · 절차 6 (질문 1) | 정책서 메뉴 이름 · cids 맞춤 (DS-0049) | POL-COM-006 규칙 2 · POL-SMP-004 규칙 4 · 권한 표 · POL-EVT-001 | | 이대로 결정 (2026-12-08) |
 | Q23 | 2026-12-08 | 2단계 · 절차 6 (마지막) | 3단계로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-08) |
-| Q24 | 2026-12-08 | 3단계 · 예외 | Run Report (TI-INF-03-01) #1-1 검색 칸 Placeholder 「Report ID, Batch ID, Run By」 대소문자: 공통 글자 규칙(Placeholder는 문장 첫 글자만 대문자)대로 고칠지, 컬럼 이름을 나열한 글이라 그대로 둘지 | TI-INF-03-01 #1-1 | 기존 그대로 「Report ID, Batch ID, Run By」 | |
-
+| Q24 | 2026-12-08 | 3단계 · 예외 | Run Report (TI-INF-03-01) #1-1 검색 칸 Placeholder 「Report ID, Batch ID, Run By」 대소문자: 공통 글자 규칙(Placeholder는 문장 첫 글자만 대문자)대로 고칠지, 컬럼 이름을 나열한 글이라 그대로 둘지 | TI-INF-03-01 #1-1 | 기존 그대로 「Report ID, Batch ID, Run By」 | 지금 그대로 (2026-12-09) |
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
