@@ -2,11 +2,11 @@
   "id": "daye_R015",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-09T09:58:22+09:00",
+  "status": "진행 중",
+  "at": "2026-12-09T09:59:12+09:00",
   "createdAt": "2026-12-08T10:43:38+09:00",
   "by": "정다예",
-  "doneBy": "정다예",
+  "doneBy": "Claude",
   "pc": "DAYE",
   "reqId": "R015",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,28 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서",
-  "note": "",
+  "note": "케이스 3 · 4단계 · 20261202-서보경-pcr-plate: Q12 답(화면 글자 표에 더함) 반영 중\n\n작업 기준: basis 2026-12-09 09:51 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "5480:821",
-      "name": "업데이트 메모 (TI-SPT-03)"
-    },
-    {
-      "nodeId": "5482:1069",
-      "name": "업데이트 메모 (LI-SPT-03)"
-    },
-    {
-      "nodeId": "5584:8171",
-      "name": "업데이트 메모 (TI-SPT-03-01)"
-    },
-    {
-      "nodeId": "5584:8180",
-      "name": "업데이트 메모 (LI-SPT-03-01)"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
