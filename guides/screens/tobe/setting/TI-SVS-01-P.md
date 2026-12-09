@@ -171,7 +171,7 @@ Modify 프레임
 | 보기 3 | Tube Info | Name Tube 3 · Manufacturer - · Model - · Catalog No. - · Height (mm) 100.000 · Cap Size (mm) 13.000 · Body Size (mm) 13.000 · Bottom Type Flat | 기존 원본 (`3543:618372`) |
 | 보기 3 | Socket Type | 배지 G14 · Group Socket G10 · No. 4 | 기존 원본 (`3543:618372`) |
 | 보기 3 | Sample Type | Swab | 기존 원본 (`3543:618372`, glossary/sample-types.csv UI 표기) |
-| 보기 3 | Note | Typing test · 0 / 200 Characters | 기존 원본 (`3543:618372`) |
+| 보기 3 | Notes | Typing test · 0 / 200 Characters | 기존 원본 (`3543:618372`) |
 | Modify 2 | 목록 10행 (왼쪽) | 기존 원본 10행 그대로 / 10행 System Code SYS-010 | 기존 원본 (`3543:618663`, 10행 SYS-0010 오타 고침) |
 | Modify 1 ~ 4 | 입력란 Placeholder | Enter system code · Enter LIS code · Enter name · Enter manufacturer · Enter model · Enter catalog no. · Enter height · Enter cap size · Enter body size · Enter notes | 기존 원본 (`3543:618663`), Placeholder 공통 글자 규칙 |
 | Modify 2-1 · 3 · 3-1 | Bottom Type · Group · No. · 배지 | None · Socket G10 · None · G10 | 기존 원본 (`3543:618663`), Default (디스크립션 3) |
@@ -211,7 +211,7 @@ Modify 프레임
 | No. | 화면 3 · 화면 Modify 3 | LID-STN-146 |
 | Sample Type | 화면 3 · 화면 Modify 4 | LID-STN-023 |
 | Type | 화면 3 · 화면 Modify 4 | LID-EVT-004 |
-| Note | 화면 3 · 화면 Modify | |
+| Notes | 화면 3 · 화면 Modify | LID-EVT-033 |
 | / 200 Characters | 화면 3 · 화면 Modify | LID-EVT-035 |
 | Enter name | 화면 Modify 2 | |
 | Enter manufacturer | 화면 Modify 2 | |
