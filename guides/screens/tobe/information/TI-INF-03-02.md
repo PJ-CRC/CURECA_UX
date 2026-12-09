@@ -324,7 +324,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Spin Tip Storage | 화면 3-3 | LID-EVT-061 |
 | Module / Unit Operation Summary | 화면 4 | LID-INF-042 |
 | Run-time(h) | 화면 4-3 | LID-INS-017 |
-| Instrument Events ( Error / Warning ) | 화면 4-3 | |
+| Instrument Events ( Error / Warning ) | 화면 4-3 | LID-INF-046 |
 | Module / Unit | 화면 4-3 | LID-INF-043 |
 | Current Run | 화면 4-3 | LID-INF-044 |
 | Cumulative | 화면 4-3 | LID-INF-045 |
