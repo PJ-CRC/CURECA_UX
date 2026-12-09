@@ -2,11 +2,11 @@
   "id": "daye_R017",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-09T15:49:33+09:00",
+  "status": "대기",
+  "at": "2026-12-09T16:43:27+09:00",
   "createdAt": "2026-12-09T15:25:10+09:00",
   "by": "정다예",
-  "doneBy": "Claude",
+  "doneBy": "정다예",
   "pc": "DAYE",
   "reqId": "R017",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서 진행",
-  "note": "케이스 3 · 4단계 · 20261208-서보경-run-report — UX 확정(2026-12-09)을 적고 업데이트 메모를 만들었습니다. 언어셋을 정리하다 언어셋 DB와 다른 화면 글자 2개가 있어 여쭙니다. · 서보경의 작업 이어 받음\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n| 번호 | 질문 | 화면 · 자리 | 화면 글자 | 언어셋 DB 글자 | 고를 것 | 답마다 하는 일 | 근거 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Q27 | 표 머리 「No」와 언어셋의 「No.」를 같은 글자로 볼까요? | Run Report Detail (TI-INF-03-02) #2-3 Tests by Process 표 첫 칸 머리 | No | No. (LID-STN-146 · Policy Setting 등에서 씀) | 화면 글자로 / DB 글자로 / 다른 글자 | 화면 글자로: 화면은 No 그대로, 언어셋 줄도 이 화면에서는 No로 맞춤 · DB 글자로: 화면 머리를 No.로 고침 · 다른 글자: 화면은 No 그대로, 언어셋에 No를 새 줄로 넣고 No. 줄에서 이 화면을 뺌 | 표 항목명은 마침표 규칙이 정해지지 않음 (Common UX 4장) |\n| Q28 | 표 머리 「Instrument Events ( Error / Warning )」와 언어셋의 「Instrument Events」를 같은 글자로 볼까요? | Run Report Detail (TI-INF-03-02) #4-3 Module / Unit 표 머리 | Instrument Events ( Error / Warning ) | Instrument Events (LID-INF-046 · AI 번역) | 화면 글자로 / DB 글자로 / 다른 글자 | 화면 글자로: 화면 그대로, 언어셋 줄을 Instrument Events ( Error / Warning )로 고침 · DB 글자로: 화면 머리를 Instrument Events로 고침 (아래 Error · Warning 칸은 그대로) · 다른 글자: 화면 그대로, 언어셋에 새 줄을 넣고 Instrument Events 줄에서 이 화면을 뺌 | 괄호 안 글이 한쪽에만 있음 |\n\n[한 일]\n- UX 확정 (2026-12-09) · 내부 검토 반영 (Q25 확정, 검토 질의 없음). 케이스 3이라 Ver은 묻지 않고 기획 진행 표시도 바꾸지 않음\n- UI 작업 줄: 대상 아님 (Q26) → UI팀에 넘길 것은 만들지 않음, UI 확정 해당 없음\n- 업데이트 메모 「재설계 후 변경 내역」 (회색, 패널 오른쪽). 채우기 작업 J340 · J341이 플러그인의 Figma 연결 오류로 실패해 직접 그림\n  - Run Report: (2) 검색 결과 없음 안내 문구 · (2-1) Run By 기준 · (2-2) [View] 새 탭 · (2-3) [Download] 바로 내려받음\n  - Run Report Detail: (1-1) Report ID · (1-3) Module 대수 기준 · (2-1) Run By · Start · End Date/Time · Samples · Not Tested · (2-2) Ratio 반올림 · (3-3) Module · Unit 표기, Case 1 표 제목 · (4-3) STARlet · Current Run h\n- 화면 · 작업 기록 머리말에 작업 기준(basis 2026-12-09 15:45) 적음\n- 언어셋 정리 (언어셋 DB는 읽기만, 고치는 것은 완료 단계)\n  - 이번에 바뀐 화면 글자 7개: No results found. · Report ID · Not Tested · High-throughput Extraction · STARlet · CFX96 (Outbound Trolley 자리) · Case 1 표 제목. 모두 언어셋 DB에 이미 있는 글자\n  - 언어셋에 이 화면이 빠진 글자 25개는 완료 때 이 화면을 더함 (Items · Module · Unit 이름 등)\n  - 언어셋에 없는 글자 9개는 완료 때 새로 넣음 (SG Viewer · 검사군 GI · HPV · RP · RTI · 품목 2줄은 영어 그대로, Pick Up Fail · Open the door는 번역)\n  - 화면에 없는 언어셋 글자 4개는 완료 때 이 화면에서 뺌 (Enter Report ID, Batch ID, Run By · {N} of {M} Items · Details · Copyright © CURECA™ All Rights Reserved.)\n  - Run-time 값 표기: 화면 「29 h」 · 언어셋 「00h」 → 띄어쓰기는 화면이 기준이라 언어셋을 화면에 맞춤\n- 화면 MD 고침: 화면 표기 글자 표의 「CURECA」 · 「Module Count by Type」 두 줄을 화면대로 「CURECA (Module Count by Type)」 한 줄로 합치고, 값 표기 2줄(Total TAT 5h 48m · Run-time 29 h) 더함, CFX96 출처에 화면 3-3 더함, Language ID 95칸 채움\n\n규칙 점검: 4단계 절차 3 (UX 확정 기입) · 절차 4 순서 1 ~ 4 지킴, 순서 5에서 모아 둔 질문을 물음\n작업 기준: basis 2026-12-09 15:45 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
@@ -37,11 +37,7 @@
     }
   ],
   "marks": [],
-  "ask": {
-    "q": "Q27 ~ Q28에 답해 주세요",
-    "options": [],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-09T15:36:26+09:00",
@@ -54,6 +50,12 @@
       "by": "정다예",
       "q": "Q25 ~ Q26에 답해 주세요",
       "text": "Q25: 확정\nQ26: 대상 아님"
+    },
+    {
+      "at": "2026-12-09T16:43:27+09:00",
+      "by": "정다예",
+      "q": "Q27 ~ Q28에 답해 주세요",
+      "text": "Q27: 의미가 다르지 않나? 언어셋에 있는 No는 아니요 이고, 쟈는 넘버,, 아닌가? 확인해줘\nQ28: 화면 글자로"
     }
   ],
   "raws": [
@@ -76,8 +78,8 @@
   "work": "20261208-서보경-run-report",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-09T15:39:56+09:00",
-    "text": "케이스 3 · 4단계 · 20261208-서보경-run-report — Q1 ~ Q4 · Q24 · C1 ~ C8 답을 반영하고 기계 검사를 통과했습니다. 사용자 확인 목록이 모두 풀려 UX 확정을 여쭙니다. · 서보경의 작업 이어 받음\n\n[답해 주실 것]\nQ25 사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 할까요?\n  - 확정\n      고르면: 4단계에 UX 확정(오늘)을 적고 「재설계 후 변경 내역」 업데이트 메모를 만든 뒤 언어셋 정리로 넘어갑니다.\n  - 아직 (고객 UX 검토를 기다림)\n      고르면: 확정하지 않고 고객 UX 검토 질의를 기다립니다.\n  고객 UX 검토 없이 확정하면 「내부 검토 반영」으로 적습니다.\n  근거: flow/4-revise-verify.md 절차 3\nQ26 이 작업을 UI팀 작업 대상으로 둘까요? (Q25가 「아직」이면 답하지 않아도 됨)\n  - 대상 (추천, 화면 표기 글자가 바뀜)\n      고르면: UI 작업 줄을 「대상」으로 바꾸고, 언어셋 정리 뒤 바뀐 화면 표기 글자만 UI팀에 넘길 것으로 만듭니다.\n  - 대상 아님\n      고르면: UI 작업 줄을 「대상 아님」 그대로 두고 UI 확정은 해당 없음으로 닫습니다.\n  화면 표기 글자가 바뀐 곳: Report ID · High-throughput Extraction · Universal PCR (1) · CFX96 (1) · STARlet · 29 h · Not Tested · Case 1 표 제목 Event History (Instrument Type Only) · No results found. 디자인 화면은 읽지 않아 그곳의 쓰임은 보지 못했습니다.\n  근거: C3 · C4 · C5 · C7 · C8 · C23 · C30 · C31, 지금 값 「대상 아님 (케이스 3 기본값)」\n\n[한 일]\n- 질문 대기 답 → 변경 확인 C28 ~ C31을 더함(맞음, 업데이트 메모 O)\n  - Run Report Detail (2-2) Ratio: 「소수점 첫째 자리에서 반올림한 정수」 (빨간 글) — Q1\n  - Run Report Detail (1-3): 「사용중인 Module을 기준으로 카운팅」 줄 빨간 취소선 — Q2\n  - Run Report (2): 안내 문구 「No results found.」 더함, 화면 표기 글자 표에 줄 더함 — Q3\n  - Run Report Detail Case 1 표 제목: Instrument Error-Level Event History → Event History (Instrument Type Only) — Q4\n- Q24 지금 그대로, C1 ~ C8 맞음 기입\n- Figma: 패널 3행 · Case 1 제목 고침, 풀린 사용자 확인 라벨 12개와 사용자 확인 목록 2개 지움, TI-INF-03-01 기획 프레임 높이를 늘어난 패널에 맞춤(1412 → 1424, 섹션 아래 여백 100)\n- 기계 검사(고친 두 화면): 통과\n- 작업 기록 맨 위에 떨어져 있던 「맞음 (기계 검사, 2026-12-08) |」 13줄은 12-08 3단계 기계 검사가 C12 ~ C16 · C18 ~ C21 · C23 ~ C26의 답 칸에 넣으려던 값이었습니다(같은 커밋에서 확인). 제자리로 옮기고 떨어진 줄을 지움\n- 기획 진행 표시는 케이스 3이라 바꾸지 않음\n\n규칙 점검: 4단계 절차 1번(답 반영 · 기계 검사) 지킴, 절차 3번 첫 물음까지\n작업 기준: basis 2026-12-08 09:05 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
+    "at": "2026-12-09T15:49:33+09:00",
+    "text": "케이스 3 · 4단계 · 20261208-서보경-run-report — UX 확정(2026-12-09)을 적고 업데이트 메모를 만들었습니다. 언어셋을 정리하다 언어셋 DB와 다른 화면 글자 2개가 있어 여쭙니다. · 서보경의 작업 이어 받음\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n| 번호 | 질문 | 화면 · 자리 | 화면 글자 | 언어셋 DB 글자 | 고를 것 | 답마다 하는 일 | 근거 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Q27 | 표 머리 「No」와 언어셋의 「No.」를 같은 글자로 볼까요? | Run Report Detail (TI-INF-03-02) #2-3 Tests by Process 표 첫 칸 머리 | No | No. (LID-STN-146 · Policy Setting 등에서 씀) | 화면 글자로 / DB 글자로 / 다른 글자 | 화면 글자로: 화면은 No 그대로, 언어셋 줄도 이 화면에서는 No로 맞춤 · DB 글자로: 화면 머리를 No.로 고침 · 다른 글자: 화면은 No 그대로, 언어셋에 No를 새 줄로 넣고 No. 줄에서 이 화면을 뺌 | 표 항목명은 마침표 규칙이 정해지지 않음 (Common UX 4장) |\n| Q28 | 표 머리 「Instrument Events ( Error / Warning )」와 언어셋의 「Instrument Events」를 같은 글자로 볼까요? | Run Report Detail (TI-INF-03-02) #4-3 Module / Unit 표 머리 | Instrument Events ( Error / Warning ) | Instrument Events (LID-INF-046 · AI 번역) | 화면 글자로 / DB 글자로 / 다른 글자 | 화면 글자로: 화면 그대로, 언어셋 줄을 Instrument Events ( Error / Warning )로 고침 · DB 글자로: 화면 머리를 Instrument Events로 고침 (아래 Error · Warning 칸은 그대로) · 다른 글자: 화면 그대로, 언어셋에 새 줄을 넣고 Instrument Events 줄에서 이 화면을 뺌 | 괄호 안 글이 한쪽에만 있음 |\n\n[한 일]\n- UX 확정 (2026-12-09) · 내부 검토 반영 (Q25 확정, 검토 질의 없음). 케이스 3이라 Ver은 묻지 않고 기획 진행 표시도 바꾸지 않음\n- UI 작업 줄: 대상 아님 (Q26) → UI팀에 넘길 것은 만들지 않음, UI 확정 해당 없음\n- 업데이트 메모 「재설계 후 변경 내역」 (회색, 패널 오른쪽). 채우기 작업 J340 · J341이 플러그인의 Figma 연결 오류로 실패해 직접 그림\n  - Run Report: (2) 검색 결과 없음 안내 문구 · (2-1) Run By 기준 · (2-2) [View] 새 탭 · (2-3) [Download] 바로 내려받음\n  - Run Report Detail: (1-1) Report ID · (1-3) Module 대수 기준 · (2-1) Run By · Start · End Date/Time · Samples · Not Tested · (2-2) Ratio 반올림 · (3-3) Module · Unit 표기, Case 1 표 제목 · (4-3) STARlet · Current Run h\n- 화면 · 작업 기록 머리말에 작업 기준(basis 2026-12-09 15:45) 적음\n- 언어셋 정리 (언어셋 DB는 읽기만, 고치는 것은 완료 단계)\n  - 이번에 바뀐 화면 글자 7개: No results found. · Report ID · Not Tested · High-throughput Extraction · STARlet · CFX96 (Outbound Trolley 자리) · Case 1 표 제목. 모두 언어셋 DB에 이미 있는 글자\n  - 언어셋에 이 화면이 빠진 글자 25개는 완료 때 이 화면을 더함 (Items · Module · Unit 이름 등)\n  - 언어셋에 없는 글자 9개는 완료 때 새로 넣음 (SG Viewer · 검사군 GI · HPV · RP · RTI · 품목 2줄은 영어 그대로, Pick Up Fail · Open the door는 번역)\n  - 화면에 없는 언어셋 글자 4개는 완료 때 이 화면에서 뺌 (Enter Report ID, Batch ID, Run By · {N} of {M} Items · Details · Copyright © CURECA™ All Rights Reserved.)\n  - Run-time 값 표기: 화면 「29 h」 · 언어셋 「00h」 → 띄어쓰기는 화면이 기준이라 언어셋을 화면에 맞춤\n- 화면 MD 고침: 화면 표기 글자 표의 「CURECA」 · 「Module Count by Type」 두 줄을 화면대로 「CURECA (Module Count by Type)」 한 줄로 합치고, 값 표기 2줄(Total TAT 5h 48m · Run-time 29 h) 더함, CFX96 출처에 화면 3-3 더함, Language ID 95칸 채움\n\n규칙 점검: 4단계 절차 3 (UX 확정 기입) · 절차 4 순서 1 ~ 4 지킴, 순서 5에서 모아 둔 질문을 물음\n작업 기준: basis 2026-12-09 15:45 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
   },
   "uid": "HVT8-R017",
   "case": "",
