@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261209-151017",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-09T15:10:17+09:00",
+  "from": "2026-12-09T14:41:04+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Q4 : 미선택이라는게 Apply가 적용이 안됬다는 말이지 Forecast Range 자체가 미선택은 된 상태를 말하는 건 아니야 Q6 : 응…",
+  "turns": 7,
+  "models": {
+    "claude-opus-5-5": 94
+  },
+  "calls": 94,
+  "input": 204,
+  "cacheWrite": 573111,
+  "cacheRead": 20575836,
+  "output": 84402,
+  "total": 21233553,
+  "usd": 10.3889
+}
