@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261209-142419",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-09T14:24:19+09:00",
+  "from": "2026-12-09T13:32:10+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "COMM-5-g에 안내 문구 노출 영역 수정할꺼야 > No results found. 이렇게 그리고 SB별 다른 경우에는 그 SB에 작성되어 있…",
+  "turns": 12,
+  "models": {
+    "claude-opus-5-5": 83
+  },
+  "calls": 83,
+  "input": 192,
+  "cacheWrite": 114229,
+  "cacheRead": 15882110,
+  "output": 44995,
+  "total": 16041526,
+  "usd": 4.9909
+}
