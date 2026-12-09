@@ -95,7 +95,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - 한 대상의 항목명 · 값을 줄마다 보여 줌 → List Card (5-e)
 - 한 대상에 속한 세부 항목을 열 제목으로 비교함 → Table Card (5-e)
 - 위와 같되 제목 띠 · 버튼 없이 첫 열 제목 자리에 카드 제목을 둠 → Header Table Card (5-e)
-- 화면의 조회 결과 목록을 보여 줌 → Basic Table (5-g), 데이터가 없으면 No Data
+- 화면의 조회 결과 목록을 보여 줌 → Basic Table (5-g), 등록된 데이터가 없으면 No Data, 조회 결과가 없으면 No Results
 - 내용을 접고 펼 수 있어야 함 → Card Accordion(카드) · Line Accordion(표 안 그룹 행) (5-a)
 - 상태 · 개수를 짧게 표시함 → Number Label(개수) · Text Label(상태 글자) · Icon Label(상태 아이콘) · Dot Label(점) (5-j)
   - 상태값은 `glossary/status-values.csv`의 그 줄 "컴포넌트" 칸의 컴포넌트(`Status/Sample` 등)를 쓰고, 화면 예시 글자의 값과 같은 이름의 Variant로 고름. 색은 Variant에 들어 있음("Color" 칸). "컴포넌트" 칸이 `-`인 상태값만 Status Base를 씀. 숫자 · 날짜로 정해지는 상태(재고 등)는 화면 예시 글자의 값으로 csv 조건에 맞춰 계산함
@@ -404,11 +404,20 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 #### No Data (Type 1 아래 케이스)
 
 - **정의**
-  - 데이터가 없는 경우 헤더는 유지하고, 목록 영역 내 안내 문구(`No results found.`) 노출
+  - 등록된 데이터가 없는 경우(처음 들어왔을 때 등) 헤더는 유지하고, 목록 영역 내 안내 문구 노출
+- **조건**
+  - 안내 문구는 메뉴마다 다르며 그 SB에 작성되어 있음
+- **컴포넌트** (MD에만)
+  - Table/Header Cell만 두고 목록 영역에 안내 문구(글자)를 둠
+
+#### No Results (Type 1 아래 케이스)
+
+- **정의**
+  - 조회 · 검색 조건에 맞는 데이터가 없는 경우 헤더는 유지하고, 목록 영역 내 안내 문구(`No results found.`) 노출
 - **조건**
   - SB별로 다른 안내 문구를 쓰는 경우 그 SB에 작성되어 있음
 - **컴포넌트** (MD에만)
-  - Table/Header Cell만 두고 목록 영역에 안내 문구(글자)를 둠
+  - No Data와 같음
 
 ### COMM-5-h Dropdown
 
