@@ -29,7 +29,7 @@ started: 2026-12-09
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록 답 받는 중, Q1 · Q3 ~ Q6 반영함, 질문 대기 Q2 · 변경 확인 C1 · C2 남음 (다시 읽을 곳: flow/4-revise-verify.md 절차 공통 · 1) / 작업 기록 "질문 대기" · "변경 확인")
+이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록 답 받는 중, C1 · C2 맞음 · Q1 · Q3 ~ Q6 반영함, 질문 대기 Q2만 남음 (추천안: 요약 '-' · 차트 No results found. 보여 줌) (다시 읽을 곳: flow/4-revise-verify.md 절차 공통 · 1) / 작업 기록 "질문 대기")
 
 ## 요청
 
@@ -230,8 +230,8 @@ started: 2026-12-09
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Product 선택 옵션 All, RP1, RP2, RP3, PB, GI-V, GI-B1, GI-B2, GI-P, Allplex HPV28, STI-12 (고정 목록) | Product 목록은 All과 Assay Pack으로 등록된 검사 항목(그 사이트가 검사하는 항목 모두, 30개가 모두 나올 수도 있음) | | TI-STA-05 #1 | POL-STA-005 규칙 8, POL-STA-003 규칙 9 | T 단독 | O | |
-| C2 | 데이터 로딩 중 요약 값 '-', 차트 비움 (Case 2) | 로딩 중 화면 가운데 Spinner, 요약 값 '-', [Apply] 비활성 | | TI-STA-05/Case 2 | COMM-5-k Type 1 Spinner | T 단독 | O | |
+| C1 | Product 선택 옵션 All, RP1, RP2, RP3, PB, GI-V, GI-B1, GI-B2, GI-P, Allplex HPV28, STI-12 (고정 목록) | Product 목록은 All과 Assay Pack으로 등록된 검사 항목(그 사이트가 검사하는 항목 모두, 30개가 모두 나올 수도 있음) | | TI-STA-05 #1 | POL-STA-005 규칙 8, POL-STA-003 규칙 9 | T 단독 | O | 맞음 (2026-12-09) |
+| C2 | 데이터 로딩 중 요약 값 '-', 차트 비움 (Case 2) | 로딩 중 화면 가운데 Spinner, 요약 값 '-', [Apply] 비활성 | | TI-STA-05/Case 2 | COMM-5-k Type 1 Spinner | T 단독 | O | 맞음 (2026-12-09) |
 | C3 | 요약 라벨 Forcasted Test | Forecasted Test | Forcasted Test → Forecasted Test | TI-STA-05 #2-2 | 반영 대기 TI-STA-05-R01 (오타) | T 단독 | - | 맞음 (오타, 2026-12-09) |
 | C4 | #1 계산 방식 「오늘 포한」 | 「오늘 포함」 | | TI-STA-05 #1 | 반영 대기 TI-STA-05-R02 (오타) | T 단독 | - | 맞음 (오타, 2026-12-09) |
 | C5 | #1 2 Weeks 「15일 미래 데이터 예측」만 | 「2 Weeks의 예측 기간은 14일이 아닌 15일」 줄을 더함 | | TI-STA-05 #1 | 반영 대기 TI-STA-05-R03, POL-STA-005 규칙 7 | T 단독 | - | 맞음 (기계 검사, 2026-12-09) |
