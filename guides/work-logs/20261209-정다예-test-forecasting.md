@@ -24,12 +24,12 @@ started: 2026-12-09
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-09 | 요청자 확인 (2026-12-09) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | 논의 대상 DS-0055 · DS-0056 (논의 중) |
+| 2. 근거 · 분석 | | | 논의 대상 DS-0055 (종료) · DS-0056 (논의 중) |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 절차 6 Q9 답 받음(CID 바꾸지 않음), Q10 · Q11 · Q12 답 기다림 (다시 읽을 곳: `flow/2-evidence.md` 절차 6 "답을 받은 뒤" / 작업 기록 "근거" 정책 수정 범위 · "이 작업의 논의 대상" · "요청자 확인")
+이어서 작업할 곳: 2단계 · 절차 6 Q9 · Q12 답 받음(화면 ID TI-STA-05 그대로), Q10 · Q11 답 기다림 (다시 읽을 곳: `flow/2-evidence.md` 절차 6 "답을 받은 뒤" / 작업 기록 "근거" 정책 수정 범위 · "이 작업의 논의 대상" · "요청자 확인")
 
 ## 요청
 
@@ -95,7 +95,7 @@ started: 2026-12-09
 | 1 오타 | Test Forecasting (TI-STA-05) | TI-STA-05-R02 | 1 "오늘 포한" | 오늘 포함 | 반영 (Q2) |
 | 2 정책 · IA 기준 자료 | Test Forecasting (TI-STA-05) | TI-STA-05-R03 | 2 Weeks 선택 시 "15일 미래 데이터 예측" (2주는 14일) | 디스크립션에 넣음: 2 Weeks는 15일 예측이 맞음 (툴팁 "15d" 유지) | 반영 (Q3) |
 | 2 정책 · IA 기준 자료 | Test Forecasting (TI-STA-05) | TI-STA-05-R07 | 예측 계산 방식(모델)이 없음 | 디스크립션에 넣음: 예측 계산 방식은 개발에서 관리하므로 디스크립션에 식을 적지 않음 | 반영 (Q4) |
-| 2 정책 · IA 기준 자료 | Test Forecasting (TI-STA-05) | TI-STA-05-R04 | IA에서 TI-STA-05는 Test Forecasting, TI-STA-05-01·05-02는 Instrument Run-time으로 CID 계층이 겹침 | IA 수정 후 Test Forecasting CID를 TI-STA-09로 바꿈 | 반영 (Q5, TI-STA-09로 바꿈) |
+| 2 정책 · IA 기준 자료 | Test Forecasting (TI-STA-05) | TI-STA-05-R04 | IA에서 TI-STA-05는 Test Forecasting, TI-STA-05-01·05-02는 Instrument Run-time으로 CID 계층이 겹침 | IA 수정 후 Test Forecasting CID를 TI-STA-09로 바꿈 | ~~반영 (Q5, TI-STA-09로 바꿈)~~ 이번엔 안 함 `바뀜 (2026-12-09, 정다예, Q9 · Q12)` |
 | 3 점검 발견 (예시 데이터) | Test Forecasting (TI-STA-05) | TI-STA-05-R06 | 2-3 Predicted Change 예시 5%가 2-1 Average 6,504 대비 2-2 Max 9,500 계산과 맞지 않음 | 예시 데이터 맞춤: Predicted Change 예시를 46%로 ((9,500 − 6,504) ÷ 6,504 ≈ 46%) | 반영 (Q6, 46%) |
 | 4 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Test Forecasting (TI-STA-05) | TI-STA-05-R05 | 2 "{Product 선택 값} Tests Count Prediction", 화면 "All Tests Count Prediction" | 문구 확인 (Tests Count / Test Count). 안: 지금 글자 그대로 (언어셋 LID-STA-038 `All Tests Count Prediction` 법인 검토 완료 · LID-STA-054 `{Product} Tests Count Prediction` AI 번역) | 제외 (바꾸지 않음, Q7 지금 그대로) |
 
@@ -145,13 +145,13 @@ started: 2026-12-09
 | 요건 1 · TI-STA-05 #3-2 (Today) · #3-3 60일 · 스크롤 · Actual · Forecast 모양 | 정책에 있음 | POL-STA-005 규칙 5 · 6 | 3단계에서 정책 ID로 이음 |
 | 요건 1 · TI-STA-05/Case 2 로딩 | 기존 화면이 정책과 다름 (Common UX 동작: Spinner, 버튼 비활성) | COMM-5-k Type 1 Spinner | C2 |
 | 요건 1 · TI-STA-05 #0 User Type | 정책에 있음 (asis `user_type`과 같음) | POL-STA-001 규칙 2, `permission-matrix.csv` | 3단계에서 0번 User Type에 적음 |
-| 요건 1 · TI-STA-05 화면 ID | 정책을 바꿔야 함 (1단계 Q5 TI-STA-09 ↔ POL-STA-001 예외 「IA 수정 전까지 TI-STA-05」) | POL-STA-001 예외, 반영 대기 R04 | 정책 수정 범위 1 (DS-0055) |
+| 요건 1 · TI-STA-05 화면 ID | 정책을 바꿔야 함 (1단계 Q5 TI-STA-09 ↔ POL-STA-001 예외 「IA 수정 전까지 TI-STA-05」) | POL-STA-001 예외, 반영 대기 R04 | 정책 수정 범위 1 (DS-0055) → 화면 ID 바꾸지 않음 (Q9 · Q12): 정책 예외대로 TI-STA-05로 그림 |
 
 **정책 수정 범위**
 
 | # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 바꿈 | POL-STA-001 예외 · `cids`, POL-STA-005 `cids` | 예외 「Test Forecasting의 CID는 IA 수정 후 TI-STA-05에서 TI-STA-09로 바뀜. 그때까지 정책과 화면 MD는 TI-STA-05를 씀」, `cids` TI-STA-05 | 예외 「Test Forecasting의 CID는 TI-STA-09임 (예전 TI-STA-05, `ia/change-requests.md` 2)」, `cids` TI-STA-09 | DS-0055 |
+| 1 | 바꿈 | POL-STA-001 예외 · `cids`, POL-STA-005 `cids` | 예외 「Test Forecasting의 CID는 IA 수정 후 TI-STA-05에서 TI-STA-09로 바뀜. 그때까지 정책과 화면 MD는 TI-STA-05를 씀」, `cids` TI-STA-05 | 예외 「Test Forecasting의 CID는 TI-STA-09임 (예전 TI-STA-05, `ia/change-requests.md` 2)」, `cids` TI-STA-09 | DS-0055 (종료: 정책 그대로, Q9 · Q12) |
 | 2 | 바꿈 | POL-STA-003 `cids` | Test Forecasting 화면 없음 | Test Forecasting 화면 ID를 더함 (규칙 문장은 그대로) | DS-0056 |
 
 **용어 목록**
@@ -198,13 +198,13 @@ started: 2026-12-09
 | Q9 | 2026-12-09 | 2단계 · 절차 6 (질문 1) | Test Forecasting 화면 ID를 TI-STA-09로 바꾸는 정책 문장 (POL-STA-001 예외 · cids, POL-STA-005 cids) | TI-STA-05 (DS-0055) | | 「CID 는 바꾸지 않을꺼야」 (정다예, 2026-12-09) — 이 작업은 TI-STA-05로 그림, DS-0055 처리는 Q12 답 뒤 |
 | Q10 | 2026-12-09 | 2단계 · 절차 6 (질문 1) | POL-STA-003 cids에 Test Forecasting 화면을 더함 | TI-STA-05 (DS-0056) | | |
 | Q11 | 2026-12-09 | 2단계 · 절차 6 (단계 전환) | 3단계로 넘어갈지 | 요건 1 | | |
-| Q12 | 2026-12-09 | 2단계 · 절차 6 (예외) | 화면 ID를 이번에만 두는지, 앞으로도 바꾸지 않는지 (반영 대기 TI-STA-05-R04 · `ia/change-requests.md` 2 · POL-STA-001 예외) | TI-STA-05 (DS-0055) | 이 작업은 TI-STA-05로 그림. R04는 「작업 중」 그대로 둠 | |
+| Q12 | 2026-12-09 | 2단계 · 절차 6 (예외) | 화면 ID를 이번에만 두는지, 앞으로도 바꾸지 않는지 (반영 대기 TI-STA-05-R04 · `ia/change-requests.md` 2 · POL-STA-001 예외) | TI-STA-05 (DS-0055) | 이 작업은 TI-STA-05로 그림. R04는 「작업 중」 그대로 둠 | 이번엔 안 함 (정다예, 2026-12-09) — R04 「대기」로 되돌림, DS-0055 종료 (정책 그대로) |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0055 | 논의 중 | Test Forecasting 화면 ID를 TI-STA-05에서 TI-STA-09로 (POL-STA-001 예외 · cids, POL-STA-005 cids) | |
+| DS-0055 | 결정 (종료) | 화면 ID는 이번 작업에서 바꾸지 않음. POL-STA-001 예외 그대로 (IA 수정 뒤 TI-STA-09) | 해당 없음 (정책 그대로) |
 | DS-0056 | 논의 중 | POL-STA-003 cids에 Test Forecasting 화면을 더함 | |
 
 ## 이 작업이 남긴 것

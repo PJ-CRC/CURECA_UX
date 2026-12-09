@@ -21,7 +21,6 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DS-0055](DS-0055.md) | Test Forecasting 화면 ID를 TI-STA-05에서 TI-STA-09로 바꿈 | 내부 | POL-STA-001, POL-STA-005 | TI-STA-05 | 2026-12-09 | 논의 중 |
 | [DS-0056](DS-0056.md) | POL-STA-003 cids에 Test Forecasting 화면을 더함 | 내부 | POL-STA-003 | TI-STA-05 | 2026-12-09 | 논의 중 |
 
 ## 4. 결정 · 작업 중
@@ -50,6 +49,7 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [DS-0055](DS-0055.md) | Test Forecasting 화면 ID를 TI-STA-05에서 TI-STA-09로 바꿈 | 내부 | POL-STA-001, POL-STA-005 | TI-STA-05 | 2026-12-09 | 종료 |
 | [DS-0053](DS-0053.md) | [Generate] 난수 비밀번호는 영문 대문자 · 소문자 · 숫자만으로 만듦 (특수문자 넣지 않음) | 내부 | POL-ACC-006 | TI-STN-05-01-P, TI-STN-05-03-P | 2026-12-08 | 종료 |
 | [DS-0052](DS-0052.md) | 계정 만들기에서 고를 수 있는 User Type — Service는 Service · Admin · User, Admin은 Admin · User | 내부 | POL-ACC-002 | TI-STN-05-01-P | 2026-12-08 | 종료 |
 | [DS-0048](DS-0048.md) | Run Report Detail의 Module / Unit Current Run Run-time은 시간 · 분(h · m)으로 보여 줌 (POL-EQP-005 규칙 4 예외) | 내부 | POL-EQP-005 | TI-INF-03-02 | 2026-12-08 | 종료 |
