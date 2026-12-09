@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-09T18:23:18+09:00",
+  "reportAt": "2026-12-09T18:24:19+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
   "os": "windows",
   "version": "0.36.0",
   "alive": true,
-  "status": "idle",
-  "msg": "R025 질문 답을 기다리는 중(대화가 커서 답이 오면 새 세션으로 처리) · 컨텍스트 29%",
-  "statusAt": "2026-12-09T18:23:10+09:00",
+  "status": "working",
+  "msg": "처리 중: PENDING R025 · 강도 medium",
+  "statusAt": "2026-12-09T18:24:16+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -290,6 +290,14 @@
     }
   ],
   "turns": [
+    {
+      "at": "2026-12-09T18:24:05+09:00",
+      "what": "PENDING R025 · 강도 medium",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
     {
       "at": "2026-12-09T18:11:06+09:00",
       "what": "PENDING R025 · 강도 medium",
@@ -747,5 +755,5 @@
       "sec": 336
     }
   ],
-  "watcherAt": "2026-12-09T18:23:10+09:00"
+  "watcherAt": "2026-12-09T18:23:50+09:00"
 }
