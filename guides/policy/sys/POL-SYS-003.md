@@ -25,7 +25,7 @@ replaced_by:
 1. Use SMTP Feature의 기본값은 Disable임. Disable이면 안내 메일을 보내지 않음 (POL-ACC-002 규칙 7).
 2. Authentication Status의 기본값은 Disable이며, Enable일 때 User ID와 Password를 [Verify]로 확인함.
 3. Security Method는 None, STARTTLS, SSL/TLS 중 하나이며 기본값은 None임.
-4. Use SMTP Feature가 Enable이고 바뀐 값이 있을 때 [Save]가 활성화됨. 인증이 맞지 않으면 저장할 수 없음. Disable로 바꿨을 때의 저장 방식은 팀 논의 중 (PD-0002).
+4. Use SMTP Feature가 Enable이고 바뀐 값이 있을 때 [Save]가 활성화됨. 인증이 맞지 않으면 저장할 수 없음. Use SMTP Feature를 Enable에서 Disable로 바꾼 것도 바뀐 값으로 보고 [Save]가 활성화됨.
 5. 설정은 User Type이 Service 또는 Admin일 때 바꿀 수 있음 (`policy/permission-matrix.csv` SMTP Setting).
 
 ## 예외
@@ -41,3 +41,4 @@ replaced_by:
 | 버전 | 날짜 | 내용 | 근거 (PD, PV, CR, ADR) |
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 | |
+| | 2026-12-09 | 규칙 4: Use SMTP Feature를 Enable에서 Disable로 바꾼 것도 바뀐 값으로 보고 [Save]가 활성화됨 (팀 논의 중 문구를 뗌) | DS-0060 (작업 기록 20261202-서보경-smtp-setting) |

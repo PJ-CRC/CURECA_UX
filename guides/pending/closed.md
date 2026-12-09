@@ -608,3 +608,4 @@
 | TI-SVS-01-R02 | Setting | Sample Tube Setting (TI-SVS-01) | 기준 자료 변경 | 입력 값 조건(코드 형식, 치수 범위, 중복 여부)이 목록 화면에 없음 | 세부정의·Modify 화면 확인 후 POL-TST-009에 넣음 | 헌법 8조 | 반영 완료 (2026-12-09) |
 | TI-STN-06-R01 | Setting | SMTP Setting (TI-STN-06) | 점검 발견 | SMTP Server 예시 값이 파일 경로("\\192.168.0.100\data\csv") | 서버 주소 예시로 (예: smtp.example.com) | 화면 | 제외 (2026-12-09, 바꾸지 않음 — 20261202-서보경-smtp-setting Q7 답: 개발 쪽에서 확인 후 대응) |
 | TI-STN-06-R03 | Setting | SMTP Setting (TI-STN-06) | 기준 자료 변경 | 2 "입력 조건 없음" (Port Number 형식) | 숫자만 등 조건 확인 | 헌법 8조 | 제외 (2026-12-09, 바꾸지 않음 — 20261202-서보경-smtp-setting Q4 답: 개발 쪽에서 확인 후 대응) |
+| TI-STN-06-R02 | Setting | SMTP Setting (TI-STN-06) | 점검 발견 | 5 Use SMTP Feature를 Enable에서 Disable로 바꿔 저장하는 경우 [Save]가 비활성화되어 끌 수 없음 | 팀 논의 후 정함 | DS-0060 (PD-0002에서 옮김) | 반영 완료 (2026-12-09) |

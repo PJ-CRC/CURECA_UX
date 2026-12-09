@@ -3649,3 +3649,4 @@
 | 2026-12-09 |  | ref: LID-EVT-044 | Information | TI-INF-03-01 | 삭제 | {N} of {M} Items |  | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
 | 2026-12-09 |  | ref: LID-STN-012 | Information | TI-INF-03-01 | 삭제 | Details |  | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
 | 2026-12-09 |  | LID-INF-037 | Information | TI-INF-03-02 | 삭제 | Copyright © CURECA™ All Rights Reserved. |  | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
+| 2026-12-09 |  | LID-STN-306 | SMTP Setting | TI-STN-06 | 삭제 | Server |  | 작업 기록 20261202-서보경-smtp-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
