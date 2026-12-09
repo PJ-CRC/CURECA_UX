@@ -161,7 +161,8 @@ started: 2026-12-08
 | # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 더함 | POL-TST-009 규칙 2 보탬 · 새 규칙 (필수 항목 · 코드 중복 · 치수 범위), 예외 절 정리 | 「System Code는 필수임」만. 예외 절 「입력 값 조건은 화면에 정의가 없음」 | 결정 (요청자 확인 Q6 ~ Q8, 2026-12-09): 규칙 2 「System Code, Name, Socket Type(Group · No.)은 필수임. 그 밖의 항목은 선택 입력임」 · 새 규칙 「System Code는 다른 Tube와 같을 수 없음. LIS Code는 입력했을 때 다른 Tube와 같을 수 없음」 · 새 규칙 「Height · Cap Size · Body Size(mm)는 0보다 큰 숫자이며 소수점 셋째 자리까지 저장함(넷째 자리부터 버림). 위 한계는 두지 않음」 | DS-0050 |
-| 2 | 더함 | POL-TST-009 머리말 `alerts` | Confirm_010, Confirm_012 | Confirm_010, Confirm_012, Confirm_036 (요청자 답 Q3) | DS-0050 |
+| 2 | 더함 | POL-TST-009 머리말 `alerts` | Confirm_010, Confirm_012 | Confirm_010, Confirm_012, Confirm_036 (요청자 답 Q3), Alert_058 (4단계 질문 대기 Q5 답, 2026-12-09) | DS-0050 |
+| 3 | 바꿈 | POL-TST-009 규칙 3 (4단계 질문 대기 Q1 답, 2026-12-09) | 「목록은 등록일 최신순으로 보여 줌」 | 「목록은 Modified Date/Time 최신순으로 보여 줌(수정한 Tube가 맨 위로 올라감)」 | DS-0050 |
 
 **용어 목록**
 
@@ -223,11 +224,11 @@ started: 2026-12-08
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | 목록 정렬 기준 (정책 「등록일 최신순」인데 목록에는 등록일 열이 없고 Modified Date/Time만 있음. 수정하면 순서가 바뀌는지. 먼저 그림: 기존 「등록일 내림차순」) | TI-SVS-01 #4 · LI-SVS-01 #3 | | O | |
-| Q2 | 코드 칸 이름 · 목록 열 순서 (상세: T 「LIS Code」 · L 「LIS Tube Code」, ver 메모 v2.1.11 「LIS Code → LIS Tube Code」, 정책서 「LIS Code」. 목록 열: T `System Code \| LIS Code` · L `LIS Code \| System Code`. 먼저 그림: 기존 각각) | TI-SVS-01 · LI-SVS-01 목록 머리, TI-SVS-01-P · LI-SVS-01-P 상세 | | X | |
-| Q3 | L-IOS 빈 목록 안내 문구 「Click Add to create a new setting.」 (L-IOS에는 [Add]가 없음. 먼저 그림: 기존 문구 그대로) | LI-SVS-01/Case > Case 1 | | X | |
-| Q4 | Height · Cap Size · Body Size에 0 이하 값을 넣었을 때 동작 ([Save] 비활성화 · 오류 문구 등, 정해진 것 없음. 먼저 그림: 없음) | TI-SVS-01-P Modify #2 | DS-0050 | X | |
-| Q5 | System Code · LIS Code가 다른 Tube와 같을 때 알림 (같은 메뉴 · 정책에 정해진 Alert 없음. LIS Setting Alert_052 「This code is already in use.」를 같이 쓸지 · 새 Alert. 먼저 그림: 저장하지 않음만) | TI-SVS-01-P Modify #6 | DS-0050 | X | |
+| Q1 | 목록 정렬 기준 (정책 「등록일 최신순」인데 목록에는 등록일 열이 없고 Modified Date/Time만 있음. 수정하면 순서가 바뀌는지. 먼저 그림: 기존 「등록일 내림차순」) | TI-SVS-01 #4 · LI-SVS-01 #3 | | O | Modified Date/Time 최신순 (2026-12-09) → C17 · DS-0050 결정 |
+| Q2 | 코드 칸 이름 · 목록 열 순서 (상세: T 「LIS Code」 · L 「LIS Tube Code」, ver 메모 v2.1.11 「LIS Code → LIS Tube Code」, 정책서 「LIS Code」. 목록 열: T `System Code \| LIS Code` · L `LIS Code \| System Code`. 먼저 그림: 기존 각각) | TI-SVS-01 · LI-SVS-01 목록 머리, TI-SVS-01-P · LI-SVS-01-P 상세 | | X | 둘 다 LIS Tube Code (2026-12-09) → C18 |
+| Q3 | L-IOS 빈 목록 안내 문구 「Click Add to create a new setting.」 (L-IOS에는 [Add]가 없음. 먼저 그림: 기존 문구 그대로) | LI-SVS-01/Case > Case 1 | | X | 둘째 줄 뺌 (2026-12-09) → C19 |
+| Q4 | Height · Cap Size · Body Size에 0 이하 값을 넣었을 때 동작 ([Save] 비활성화 · 오류 문구 등, 정해진 것 없음. 먼저 그림: 없음) | TI-SVS-01-P Modify #2 | DS-0050 | X | 지금 그대로 - 필수 값이 아닌 참고 값이라 동작을 두지 않음 (2026-12-09) |
+| Q5 | System Code · LIS Code가 다른 Tube와 같을 때 알림 (같은 메뉴 · 정책에 정해진 Alert 없음. LIS Setting Alert_052 「This code is already in use.」를 같이 쓸지 · 새 Alert. 먼저 그림: 저장하지 않음만) | TI-SVS-01-P Modify #6 | DS-0050 | X | 새 Alert 만듦 - Alert_058 (2026-12-09) → C20 · DS-0050 결정 |
 
 ## 변경 확인
 
@@ -249,6 +250,10 @@ started: 2026-12-08
 | C14 | `Pagenation` · 목록 10행 `SYS-0010` | `Pagination` · `SYS-010` | `SYS-0010 → SYS-010` | TI-SVS-01 #4 · #5, LI-SVS-01 #3 · #4, TI-SVS-01-P · LI-SVS-01-P 목록 | 1단계 찾은 고칠 점 (오타) | O | - | 맞음 (오타, 2026-12-09) |
 | C15 | L 빈 목록 · 검색 결과 없음 케이스 그림에 [Add] 있음 | [Add] 뺌 (L-IOS에 [Add] 없음) | | LI-SVS-01/Case > Case 1 · Case 2 | 1단계 찾은 고칠 점 | X | - | 맞음 (기계 검사, 2026-12-09) |
 | C16 | 목록 컬럼 항목 · Pagination 유형이 디스크립션에 없음 | 기존 화면에 보이는 컬럼 항목 · Pagination 유형(Type 1 Number)을 디스크립션에 적음 | | TI-SVS-01 #4 · #5, LI-SVS-01 #3 · #4 | 기존 화면, `reference-rules/description.md` 3절 Common UX가 화면에 맡긴 것 | O | - | 맞음 (기존 화면, 2026-12-09) |
+| C17 | 목록 정렬 「등록일 내림차순」 | 정렬 「Modified Date/Time 내림차순」(수정한 Tube가 맨 위로) | | TI-SVS-01 #4 · LI-SVS-01 #3 | Q1의 답 · DS-0050 결정 | O | O | 맞음 (2026-12-09) |
+| C18 | T 상세 코드 칸 「LIS Code」, T 목록 열 순서 `System Code | LIS Code` | T 상세 코드 칸 「LIS Tube Code」(L과 같게), T 목록 열 순서 `LIS Code | System Code`(L과 같게) | `LIS Code → LIS Tube Code` (T 상세 보기 · Modify 칸 이름) | TI-SVS-01 #4 · TI-SVS-01/Case, TI-SVS-01-P 보기 #3 · Modify #1 · 왼쪽 목록 · TI-SVS-01-P/Case | Q2의 답 | X | O | 맞음 (2026-12-09) |
+| C19 | L 빈 목록 안내 둘째 줄 「Click Add to create a new setting.」 | 둘째 줄 뺌 (L-IOS에 [Add]가 없음) | `Click Add to create a new setting. → 없음` (L 케이스) | LI-SVS-01/Case > Case 1 | Q3의 답 | X | O | 맞음 (2026-12-09) |
+| C20 | 코드가 다른 Tube와 같을 때 저장하지 않음만 (알림 없음) | 저장하지 않고 Alert_058 노출 (This code is already in use. / Enter a different code.) | | TI-SVS-01-P Modify #6 | Q5의 답 · DS-0050 결정 | X | O | 맞음 (2026-12-09) |
 
 ## 검토 질의
 
