@@ -1,0 +1,13 @@
+{
+  "rev": "20261209-175043_daye",
+  "by": "정다예",
+  "at": "2026-12-09T17:50:43+09:00",
+  "note": "직접 수정(자동 기록): 규칙 4: Use SMTP Feature를 Enable에서 Disable로 바꾼 것도 바뀐 값으로 보고 [Save]가 활성화됨 (팀 논의 중 문구를 뗌)",
+  "base": "",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "sys/POL-SYS-003.md",
+  "orig": true,
+  "auto": true
+}
