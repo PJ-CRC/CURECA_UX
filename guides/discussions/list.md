@@ -45,6 +45,7 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [DS-0058](DS-0058.md) | Instrument All Tab Module 목록에서 Run-time(h) 열을 없애 POL-EQP-005 cids에서 All Tab을 뺌 | 내부 | POL-EQP-005 | TI-INS-02-T, LI-INS-02-T | 2026-12-09 | 종료 |
 | [DS-0057](DS-0057.md) | Test Forecasting Forecast Range 처음 값을 1 Week 선택으로 바꿈 | 내부 | POL-STA-005 | TI-STA-05 | 2026-12-09 | 종료 |
 | [DS-0056](DS-0056.md) | POL-STA-003 cids에 Test Forecasting 화면을 더함 | 내부 | POL-STA-003 | TI-STA-05 | 2026-12-09 | 종료 |
 | [DS-0055](DS-0055.md) | Test Forecasting 화면 ID를 TI-STA-05에서 TI-STA-09로 바꿈 | 내부 | POL-STA-001, POL-STA-005 | TI-STA-05 | 2026-12-09 | 종료 |
