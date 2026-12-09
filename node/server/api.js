@@ -159,7 +159,18 @@ on('GET', '/api/usage', ({ T }) => {
   const items = fillCase(readDirJson(C.histUsage).filter((u) => core.itemTeam(u) === T.team));
   // 요청 유형: 기록에 없으면(예전 기록) 같은 이름의 작업 이력에서
   //  예전 맥 기록은 이름에서 .local이 빠져 있어(mac-book_R001 ↔ 작업 이력 mac-book-local_R001) 그 이름으로도 찾는다
-  for (const u of items) { if (u.reqId && !u.reqType) { const id = String(u.id), e = core.readJson(path.join(C.histEntries, id + '.json')) || core.readJson(path.join(C.histEntries, id.replace(/^([^_]+)_/, '$1-local_') + '.json')); u.reqType = e && e.type ? String(e.type) : ''; } }
+  // 고유 ID(2026-12-09): 사용량 기록에는 uid가 없어 「R015」만 보여 어느 PC 요청인지 몰랐다(변경 이력은 「HVT8-R015」).
+  //  같은 이름의 작업 이력 uid를 쓰고, 없으면 그 이력(없으면 기록) 이름의 PC로 /api/history와 같게 만든다
+  core.pcCode(); const codes = core.pcCodes();
+  for (const u of items) {
+    if (!u.reqId) continue;
+    const need = !u.reqType || !u.uid; if (!need) continue;
+    const id = String(u.id), lid = id.replace(/^([^_]+)_/, '$1-local_');
+    let e = core.readJson(path.join(C.histEntries, id + '.json')), eid = id;
+    if (!e) { e = core.readJson(path.join(C.histEntries, lid + '.json')); if (e) eid = lid; }
+    if (!u.reqType) u.reqType = e && e.type ? String(e.type) : '';
+    if (!u.uid) u.uid = (e && e.uid ? String(e.uid) : '') || core.reqUid(eid.replace(/_R\d+$/, ''), String(u.reqId), codes);
+  }
   return { pc: C.pcName, pcSlug: C.pcSlug, pricing: core.readJson(path.join(C.root, 'workbench', 'pricing.json')), items };
 });
 /* 예상 비용(2026-12-03): GET /api/usage/estimate?screens=&case= → 화면당 비용 · 처리 시간 중간값 × 화면 수(이 팀 기록).
