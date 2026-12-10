@@ -29,7 +29,7 @@ started: 2026-12-10
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 MD 모두 씀, TI-STA-05-01부터 그릴 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · 4-4 · 4-5 · flow/3-design.md 4-4 · 4-5 · 4-6 / 작업 기록 "설계" · "질문 대기" · "변경 확인")
+이어서 작업할 곳: 3단계 · TI-STA-05-01 · Case 그림, TI-STA-05-02부터 그릴 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · 4-4 · 4-5 · 4-7 · flow/3-design.md 4-4 · 4-6 / 작업 기록 "설계" 컴포넌트 없이 그린 요소 · "질문 대기" · "변경 확인")
 
 ## 요청
 
@@ -228,7 +228,7 @@ started: 2026-12-10
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| Run-time Trend - Chart (TI-STA-05-01) · L 없음 | 3 | 1 | | | |
+| Run-time Trend - Chart (TI-STA-05-01) · L 없음 | 3 | 1 | [5890:2](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-2) | [5890:3](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-3) | 그림 (2026-12-10) · Case [5898:1646](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5898-1646) |
 | Run-time Trend - Table (TI-STA-05-02) · L 없음 | 3 | 1 | | | |
 | Error Rate Trend - Chart (TI-STA-06-01) · L 없음 | 3 | 1 | | | |
 | Error Rate Trend - Table (TI-STA-06-02) · L 없음 | 3 | 1 | | | |
@@ -236,6 +236,20 @@ started: 2026-12-10
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (바탕 도형, 데이터 없는 틀) | 화면 콘텐츠 영역 회색 바탕 | TI-STA-05-01 화면 전체 | 기존 화면에서 따옴 | 1701×983 · 모서리 0 · 칠 #E9EDF4 · 도형 1 | [5890:4](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-4) |
+| 데이터 영역 바탕 (영역 틀, 데이터 없는 틀) | 차트 · 합계 영역 흰 바탕 | TI-STA-05-01 #3 · Case 5 ~ 7 | 기존 화면에서 따옴 | 1285×785 · 모서리 0 · 칠 #FFFFFF · 도형 1 | [5890:5](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-5) |
+| 제목 아래 구분선 (선, 데이터 없는 틀) | Tab 아래 구분 | TI-STA-05-01 #1 | 기존 화면에서 따옴 | 1655×1 · 칠 #D2DBE4 (원본 Group 1984081083 안 선, Tab은 Tab/Underline으로 다시 그림) | [5890:477](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-477) |
+| 화면 제목 · 영역 제목 · 단위 글 (글자) | Instrument · Run-time Trend · (Unit : hour) | TI-STA-05-01 · #3 | 기존 화면에서 따옴 · Common UX에 없음 (화면 · 영역 제목, 단위 표기 Type 없음) | 글자 1줄씩 3 (10 · 14 · 13자, Inter로) | [5890:476](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-476) · [5890:539](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-539) · [5890:538](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-538) |
+| Run-time 차트 (꺾은선 차트) | 일자별 Run-time 꺾은선과 Y축 눈금 | TI-STA-05-01 #3-2 · #3-3, Case 5 ~ 7 | 기존 화면에서 따옴 · Common UX에 없음 (차트 Type 없음) | 눈금 1084×677 · 눈금 줄 6(틀 6 · 선 6 · 글자 6) / 꺾은선 1 + 점 7 → 14일이라 점 14 (C3) | [5890:541](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-541) · [5890:568](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-568) |
+| 날짜 축 (글자 줄) | 차트 아래 일자 | TI-STA-05-01 #3-1 | 기존 화면에서 따옴 · Common UX에 없음 (차트 Type 없음) | 970×17 · 글자 7(35자) → 14일이라 글자 14 (C3) | [5890:560](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-560) |
+| 합계 영역 (글자 묶음) | Total과 Module · Unit별 합계 | TI-STA-05-01 #3-4, Case 5 ~ 7 | 기존 화면에서 따옴 · Common UX에 없음 (합계 Type 없음) | 160×753 · 글자 4 (Total · 값 · 이름 · 값) · 색 막대 1 | [5890:577](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-577) |
+| 조회 영역 바탕 (영역 틀, 데이터 없는 틀) | Date Range · Legend 영역 흰 바탕 | TI-STA-05-01 #4 · #5, Case 5 ~ 7 | 기존 화면에서 따옴 (안의 Square · Dropdown · Square Checkbox는 Common UX로 다시 그림, 틀은 SA Inventory TI-STA-07-01과 같은 모양) | 360×785 · 모서리 0 · 칠 #FFFFFF | [5890:589](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-589) |
+| Legend 항목 이름 (글자, Checkbox 옆 글) | Legend 항목 이름 | TI-STA-05-01 #5, Case 2 ~ 8 | 기존 화면에서 따옴 (선택 표시는 Square Checkbox로 다시 그림) · Square Checkbox는 버튼만 있어 옆 글을 담지 못함 | 글자 1줄 · 항목마다 1 (원본 Table 안 글 90×17) | [5890:599](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-599) |
+| Legend 그룹 행 (Unit 묶음 머리 줄) | Module 아래 Unit 묶음 머리, 접고 폄 | TI-STA-05-01 Case 4 (3-2) · Case 7 | 기존 화면에서 따옴 · Line Accordion(COMM-5-a Type 2)은 표 안 그룹 행이라 Legend 목록에는 맞지 않음 | 300×35 · 칠 #F2F5F8 · 글자 1 · 아이콘 1 (Arrow/Chevron_Down 180° 돌림) | [5898:1646](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5898-1646) |
+| 영역 점선 표시 (기획 표시, 데이터 없는 틀) | 번호가 가리키는 영역 표시 | TI-STA-05-01 #1 · #3-1 · #3-2 · #3-3 · #3-4 | 기존 화면에서 따옴 | 테두리 #3242FF 점선 · 5개 (원본 그대로, 돌림 포함) | [5890:632](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-632) |
+| Case 1 · 2 화면 조각 (케이스 조각의 이미지, 데이터 없는 틀) | Tooltip이 뜨는 화면 · Legend 전체 해제 화면을 줄여 보임 | TI-STA-05-01/Case Case 1 · 2 | 기존 화면에서 따옴 · Tooltip/Table로 바꿀 여지: 조각 안 작은 Tooltip · Square · Dropdown · Square Checkbox로 바꿀 여지: 조각 안 조회 영역 | 970×561씩 · 원본 그룹 그대로 (글자 Inter로, Module 이름 띄어쓰기 C12) | [5898:1651](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5898-1651) · [5898:2009](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5898-2009) |
+| Case 1 기준 세로선 (점선, 데이터 없는 틀) | Tooltip을 가리키는 세로선과 조각 안 작은 Tooltip | TI-STA-05-01/Case Case 1 | 기존 화면에서 따옴 | 125×306 · 벡터 1 · 틀 1 | [5898:1877](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5898-1877) |
+| Case 5 ~ 7 화면 조각 (차트 · 합계 영역) | N대 · Unit 1대 · 2대 이상 Module 화면의 차트 · 합계 | TI-STA-05-01/Case Case 5 ~ 7 | 기존 화면에서 따옴 (같은 CID 다른 모양 프레임 3543:439821 · 440692 · 440914, 조회 영역은 Common UX로 다시 그림) | 차트 · 날짜 축 · 꺾은선 4 · 합계 (Case 7 합계 값 C27, 합계 칸 160 → 175: Inter로 바꿔 글자가 잘려 넓힘, 결정표 3-5 ②) | [5900:1937](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5900-1937) · [5900:2163](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5900-2163) · [5900:2406](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5900-2406) |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
@@ -246,6 +260,10 @@ started: 2026-12-10
 - 규칙에 없어 판단한 곳: asis 같은 CID의 다른 모양 프레임(Run-time Chart · Table 각 3개: Module Type별 N대 · 하위 Unit 1대 · 2대 이상)은 asis 화면 MD 케이스 절에 있어(`templates/screen-asis.md` 케이스 절) 케이스로 옮김(`flow/3-design-case3.md` 4-3의 4). 원본 번호가 없어 TI-STA-05-01은 Case 5 ~ 7, TI-STA-05-02는 Case 1 ~ 3. 겹친 Case 3(Module 단위)은 그 뒤 Case 8(C25). 노란 띠는 asis 화면 MD 케이스 표 「조건」 칸이 있는 Case만(5 ~ 7 · Table Case 1 ~ 3은 없음)
 - 규칙에 없어 판단한 곳: Error Rate Table Total 행 예시는 가동 횟수가 없어 Module마다 같다고 보고 4행 평균을 반올림(C10)
 - 규칙에 없어 판단한 곳: 용어 목록대로 바꾼 디스크립션 말(표출 → 노출 등)은 Inventory 작업 C20처럼 변경 확인 한 줄(C23, 맞음 (오타))로 묶고 빨간 글로 둠
+- 규칙에 없어 판단한 곳: 사용자 확인 목록에서 한 질문 · 변경이 여러 번호에 걸리면 가장 앞 번호 Block에 한 번 두고 문구 끝에 `#n 같음` (라벨은 번호마다)
+- 규칙에 없어 판단한 곳: TI-STA-05-01 Case 5 ~ 7 · Case 1 · 2에는 노란 띠가 없어(화면 MD 조건 칸 없음) Case 7의 C27 라벨을 Case 제목 글 오른쪽(5px)에 둠
+- 규칙에 없어 판단한 곳: Case 3 펼친 Dropdown 목록은 Dropdown/List(L, 5칸)로 그려 처음 5개만 보임(COMM-5-h 「목록은 5개 높이까지, 넘치면 스크롤」), 원본은 8개 · 6개를 모두 그렸음
+- 규칙에 없어 판단한 곳: Legend 선택 표시는 Square Checkbox(원본 네모 체크), Module / Unit은 Daily / Monthly와 같은 Square Filled · Outlined (SA Inventory TI-STA-07-01 3단계 모양)
 
 ## 질문 대기
 
