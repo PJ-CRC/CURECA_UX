@@ -11,8 +11,13 @@ author: 정다예
 client_mode: []
 user_type: [Service, Admin, User]
 policies: [POL-STA-001, POL-STA-002, POL-STA-003 · DS-0059, POL-STA-006, POL-EVT-001, POL-COM-006]
-basis:
+basis: 2026-12-10 10:49 · history 90b7537d9
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-10 10:17
+  policy: CURECA 정책서 @2026-12-10 10:29
+  glossary: 기준데이터 @2026-12-10 10:31
+  screens: 화면 정의서 @2026-12-10 10:31
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5697-428
 ---
