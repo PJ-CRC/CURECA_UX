@@ -2,12 +2,22 @@
   "jobId": "J1209",
   "pc": "BREX_06",
   "by": "최고관리자",
-  "at": "2026-12-10T09:06:42+09:00",
-  "status": "진행 중",
-  "note": "화면 정의서 수정본 비교 중",
+  "at": "2026-12-10T09:07:59+09:00",
+  "status": "완료",
+  "note": "화면 0 · 문서 0 · 프로토타입 1\n- 비교: revFrom 20261209-102105_daye → revTo 20261209-165730_daye-2 사이 화면 MD 11개(TI-STA-05, T/L-SVS-01, T/L-SVS-01-P, TI-INF-03-01 · 03-02, T/L-INS-02-T, TI-STA-08-01 · 08-02 새로 씀)\n- 바뀐 것: All Tab Run-time(h) 열 없앰(DS-0058), Tube Setting 정렬 Modified Date/Time · 열 순서 LIS Code | System Code · 칸 이름 LIS Tube Code · 코드 중복 Alert_058, Test Forecasting 처음 1 Week 선택 · 데이터 없을 때 '-' · No results found., Run Report 백분율 반올림 정수 · No results found., 화면 표기 글자 LID 채움\n- 화면: 문서에 기준 파일(fileKey)이 없어 찾지 않음\n- 문서: 정책서 POL-EQP-005 · POL-TST-009 · POL-STA-005 · POL-STA-006은 이미 같은 내용으로 고쳐져 있어 고칠 곳 없음. TI-INF-03-02의 Run-time(h)는 Run Report 화면 값이라 DS-0058 대상 아님\n- 프로토타입: Instrument(p20261110-j083) LI-INS-02-T 그림에 Run-time(h) 열이 남아 있음",
   "scope": "spec",
   "fileKey": "",
   "revFrom": "20261209-102105_daye",
   "text": "「TI-STA-05 Test Forecasting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리)\n「TI-SVS-01 Tube Setting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): TI-SVS-01 Tube Setting · 디스크립션\n「LI-SVS-01 Tube Setting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): LI-SVS-01 Tube Setting · 디스크립션 · 화면 예시 글자 · 화면 표기 글자\n「TI-SVS-01-P Tube Setting Details」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): TI-SVS-01-P Tube Setting Details · 디스크립션 · Alert · Confirm · Toast · 화면 예시 글자 · 화면 표기 글자\n「LI-SVS-01-P Tube Setting Details」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · 화면 표기 글자\n「LI-SVS-01 Tube Setting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · 화면 표기 글자\n「TI-SVS-01-P Tube Setting Details」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · 화면 표기 글자\n「TI-SVS-01 Tube Setting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · 화면 표기 글자\n「TI-SVS-01-P Tube Setting Details」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 화면 예시 글자 · 화면 표기 글자\n「LI-SVS-01-P Tube Setting Details」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 화면 예시 글자 · 화면 표기 글자\n「LI-SVS-01-P Tube Setting Details」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · 화면 표기 글자\n「TI-SVS-01-P Tube Setting Details」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · 화면 표기 글자\n「TI-STA-05 Test Forecasting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 디스크립션 · Case 3. 최초 진입 시 (예측 조건 조회 전)\n「TI-STA-05 Test Forecasting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 디스크립션 · 화면 표기 글자\n「TI-STA-05 Test Forecasting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리)\n「TI-STA-05 Test Forecasting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · 화면 표기 글자\n「TI-INF-03-01 Run Report」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 디스크립션 · 화면 표기 글자\n「TI-INF-03-02 Run Report Detail」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 디스크립션 · 화면 예시 글자 · 화면 표기 글자\n「LI-INS-02-T All Tab」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · 디스크립션 · 화면 예시 글자 · 화면 표기 글자\n「TI-INS-02-T All Tab」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · 디스크립션 · 화면 예시 글자 · 화면 표기 글자\n「TI-INF-03-01 Run Report」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리)\n「TI-INF-03-02 Run Report Detail」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리)\n「TI-INF-03-01 Run Report」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 화면 표기 글자\n「TI-INF-03-02 Run Report Detail」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 화면 표기 글자\n「LI-INS-02-T All Tab」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리)\n「TI-INS-02-T All Tab」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리)\n「TI-STA-08-01 Event Trend - Chart」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · TI-STA-08-01 Event Trend · 디스크립션 · 케이스 · Case 1. 제목 외 8곳\n「TI-STA-08-02 Event Trend - Table」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · TI-STA-08-02 Event Trend · 디스크립션 · 케이스 · Case 1. 제목 외 4곳\n「TI-INF-03-02 Run Report Detail」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 화면 표기 글자\n「TI-INF-03-01 Run Report」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리)\n「TI-INF-03-02 Run Report Detail」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · 화면 표기 글자",
-  "items": []
+  "items": [
+    {
+      "type": "proto",
+      "proto": "p20261110-j083",
+      "name": "Instrument",
+      "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+      "nodeId": "2225:68698",
+      "frame": "LI-INS-02-T",
+      "change": "All Tab Module List 표에 Run-time(h) 열과 값(2,621)이 아직 보인다. 화면 정의서 LI-INS-02-T에서 이 열을 없앴으니(요청 R026 · DS-0058) 프로토타입에서도 Run-time(h) 열을 빼고 Module · Connected · Status · Door · Enabled · Event 순서로 맞춘다."
+    }
+  ]
 }
