@@ -2,8 +2,8 @@
   "id": "daye_R023",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-10T16:31:54+09:00",
+  "status": "보류",
+  "at": "2026-12-10T16:38:00+09:00",
   "createdAt": "2026-12-10T16:19:28+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "SA_Instrument_tobe 작업 진행해줘",
-  "note": "1단계 답(Q1 ~ Q17) 반영 중, 다음 2단계\n\n작업 기준: basis 2026-12-10 16:20 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "케이스 3 · 1 ~ 2단계 · 20261210-정다예-sa-instrument — 1단계 답(Q1 ~ Q17)을 반영하고 정책 · 기준데이터와 대조했습니다. Q18 ~ Q20을 골라 주세요.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ18 정책서 > POL-STA-006 Instrument, Inventory, Event 통계 산출 (규칙 3) 끝의 참조 번호\n  - 이대로 결정 (추천, 가리키는 규칙이 다름)\n      고르면: 「Error Rate Trend는 User Type이 Service일 때만 보여 줌 (POL-STA-001 규칙 3).」 화면은 그대로\n  - 논의 중으로 둠\n      고르면: 「Error Rate Trend는 User Type이 Service일 때만 보여 줌 (POL-STA-001 규칙 2).」 화면은 그대로\n  지금 가리키는 POL-STA-001 규칙 2는 「Statistical Analysis 접근(모든 User Type)」이고, Error Rate Trend Tab 규칙은 규칙 3입니다.\n  근거: DS-0062 · POL-STA-006 규칙 3 · POL-STA-001 규칙 2 · 3\n\nQ19 User Type이 Admin · User일 때 Instrument 화면의 Tab 줄(Run-time Trend만 보임)을 케이스 화면으로 그릴까요?\n  - 모두 그림\n      고르면: Run-time Trend Chart (TI-STA-05-01) 케이스에 「Admin · User로 들어왔을 때 (Error Rate Trend Tab 없음)」 화면을 더 그립니다.\n  - 모두 그리지 않음\n      고르면: 기본 화면(Service, Tab 2개)만 그리고 #1 디스크립션의 노출 조건 문장으로만 알립니다.\n  Error Rate Trend Tab은 Service에게만 보여 Admin · User는 Tab 줄 모양이 다릅니다. 기존 원본에는 이 케이스가 없습니다.\n  근거: POL-STA-001 규칙 3 · POL-EQP-010 규칙 5 · policy/permission-matrix.csv\n\nQ20 3단계(화면 그리기)로 넘어갈까요?\n  - 넘어감\n      고르면: SA_Instrument_tobe 페이지에 네 화면과 케이스를 그립니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 근거 · 대조를 고친 뒤 다시 확인받습니다.\n\n**1. 읽은 강도**\n- 요건 1 (옮겨 다시 그림, 케이스 3) — 케이스 3 강도로 읽음. 경로는 바뀌지 않음\n- 읽은 정책: POL-STA-001 · 002 · 003 · 006, POL-EQP-005 · 010, POL-COM-006 (모두 네 화면이 정책 화면 목록에 있음), 권한표 · Module · Unit 기준데이터, 논의 대상 DS-0019 · 0055 · 0059\n\n**2. 대조: 기존 화면이 정책과 다른 곳 (3단계에서 정책대로 그림, 4단계에서 확인받음)**\n- 네 화면 #0 Skeleton: 「참고 : TI-STA-05_Skeleton」(없는 정의) → Common UX COMM-5-k Type 2 Skeleton\n- Run-time Chart #1 Tab: Error Rate Trend 노출 조건 없음 → 「User Type이 Service일 때만 노출」 더함\n- 기본 화면 예시 조회 기간: 7일 · Monthly 7개월 → Daily · 전일 기준 최근 14일 (POL-STA-002 규칙 1)\n- Date Range Monthly → Daily: 종료일은 종료월 말일과 어제 중 이른 날, 90일 넘으면 종료일 기준 역산 (POL-STA-002 규칙 3 · 4)\n- 합계 · 표 · Legend 항목 순서: 마스터 코드 순서 → Common UX 정렬 규칙(없으면 오름차순) (POL-STA-003 규칙 10)\n- Legend 모두 해제: 안내 문구에 더해 차트 범례 영역을 숨김 (POL-STA-003 규칙 3)\n\n**3. 대조: 정책에 없음 (3단계에서 기존대로 먼저 그리고 4단계에 물음)**\n- Error Rate Chart Tooltip의 Total (기존 Case 1 `Total : 13%`, 정책은 Run-time만 Total)\n- 조회 기간에 데이터가 없을 때 차트 · 합계 영역 모습\n\n**4. 정책 수정 범위**\n- POL-STA-006 규칙 3 참조 번호 (POL-STA-001 규칙 2 → 3) — DS-0062, 위 Q18\n\n**5. 영향 화면** — 없음. 옮겨 다시 그리는 작업이라 바뀌는 값 · 동작이 없어 정책으로 더 찾을 화면이 없음 (DS-0062는 참조 번호만 고쳐 화면 영향 없음)\n\n**6. 요건 목록에 더한 화면** — 없음\n\n규칙 점검: 1단계 마침 점검 지킴(답 반영 · 반영 대기 34개 「작업 중」), 2단계 절차 1 ~ 5 순서대로 함, 마침 점검은 답을 받은 뒤\n작업 기준: basis 2026-12-10 16:20 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)\n",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q18 ~ Q20에 답해 주세요",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-10T16:31:47+09:00",
