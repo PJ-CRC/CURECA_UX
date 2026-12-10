@@ -248,7 +248,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
 | Total Usage | 화면 3-1 · 케이스 Case 1-1 | LID-STA-063 |
 | Total Cost | 화면 3-1 · 케이스 Case 1-1 | LID-STN-158 |
 | {n} ea | 화면 3-1 (n = 231) | LID-IVT-130 |
-| {n} sets({m} ea) | 케이스 Case 1-1 (n = 231 · 30, m = 23,100 · 3,000) | |
+| {n} sets({m} ea) | 케이스 Case 1-1 (n = 231 · 30, m = 23,100 · 3,000) | LID-STA-068 |
 | Unit : count | 화면 3-3 | LID-STA-008 |
 | Unit : USD | 화면 3-4 | LID-STA-030 |
 | Date Range | 화면 4 | LID-STA-016 |
