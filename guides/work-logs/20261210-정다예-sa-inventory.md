@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 정다예
 menu: Statistical Analysis · Inventory (STA-07)
 cids: [TI-STA-07-01, TI-STA-07-02]
-policies: []
+policies: [POL-STA-006]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5777-62548 (작업방 UX-AI-TEST · SA_Inventory_tobe 페이지)
 test: false
@@ -29,7 +29,7 @@ started: 2026-12-10
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 근거 · 분석 시작
+이어서 작업할 곳: 2단계 · 절차 1 ~ 5 끝냄, 절차 6 근거 확인 질문 보냄(요청자 확인 Q16 · Q17), 답 받으면 "답을 받은 뒤"대로 DS-0061 · 요청자 확인 표 고치고 마침 점검 뒤 3단계 (다시 읽을 곳: `flow/2-evidence.md` 절차 6 "답을 받은 뒤" · 마침 점검 / 작업 기록 "근거" 대조 · 정책 수정 범위 · "요청자 확인")
 
 ## 요청
 
@@ -82,12 +82,12 @@ started: 2026-12-10
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: 차트 툴팁(Case 1)에 보이는 값(날짜 · Usage · Cost)이 패널 1-1 · 1-2에는 「총 검사 건수」 · 「항목별 누적 검사 건수」로 적혀 있어 툴팁 내용 정의가 없음 | TI-STA-07-01 #3-5 · Case 1 | 3단계 | |
-| 2 | 1. 기능 정의가 안 된 요소: 조회 기간에 데이터가 하나도 없을 때 차트 · 합계 표에 무엇을 보여 주는지 없음 (Table은 #2-2 「데이터가 0인 경우에도 0」) | TI-STA-07-01 #3 · #3-1 · TI-STA-07-02 #1 · #2-2 | 3단계 | |
-| 3 | 1. 기능 정의가 안 된 요소: Table 화면에 탭(Usage & Cost Trend) · Chart/Table 선택(Segmented Control) 설명이 없음 (반영 대기 TI-STA-07-02-R04는 Legend · Date Range · [Export]만) | TI-STA-07-02 (번호 없음) | 3단계 | |
-| 4 | 5. 대상 화면에서 찾은 고칠 점: Case 1 케이스 화면 합계 `231 sets(23,100)` · `$2,279(231 box)`가 본 화면 합계 `231 sets(23,100 ea)` · `$2,279`와 다름 | TI-STA-07-01 Case 1 · #3-1 | 3단계 | |
-| 5 | 5. 대상 화면에서 찾은 고칠 점: Chart 화면 #3-5 제목 「데이터 뷰 영역(차트 or 테이블)」인데 Chart 화면에는 차트만 있음, #2 Segmented Control Default 「첫번째 탭」 | TI-STA-07-01 #2 · #3-5 | 3단계 | |
-| 6 | 4. 요청과 기존 화면이 맞지 않는 곳(기준데이터로 풀릴 수 있음): Legend 품목 · 분류(Case 2 Consumable: Wide Bore Tip · Sample Preparation / Reagent: Nucleic Acid Extraction · PCR)가 기준데이터의 Consumable · Reagent 품목과 같은지 | TI-STA-07-01 #5 · Case 2 · TI-STA-07-02 Legend | 2단계 | |
+| 1 | 1. 기능 정의가 안 된 요소: 차트 툴팁(Case 1)에 보이는 값(날짜 · Usage · Cost)이 패널 1-1 · 1-2에는 「총 검사 건수」 · 「항목별 누적 검사 건수」로 적혀 있어 툴팁 내용 정의가 없음 | TI-STA-07-01 #3-5 · Case 1 | 3단계 | 3단계로 (Tooltip 보이는 항목: COMM-5-v Type 4, POL-STA-003 규칙 8 · 관련 자료 없는 요소) |
+| 2 | 1. 기능 정의가 안 된 요소: 조회 기간에 데이터가 하나도 없을 때 차트 · 합계 표에 무엇을 보여 주는지 없음 (Table은 #2-2 「데이터가 0인 경우에도 0」) | TI-STA-07-01 #3 · #3-1 · TI-STA-07-02 #1 · #2-2 | 3단계 | Q2 (Table은 근거로 풀림: POL-STA-003 규칙 6, 실제 값 0이면 0, 데이터가 없으면 '-') |
+| 3 | 1. 기능 정의가 안 된 요소: Table 화면에 탭(Usage & Cost Trend) · Chart/Table 선택(Segmented Control) 설명이 없음 (반영 대기 TI-STA-07-02-R04는 Legend · Date Range · [Export]만) | TI-STA-07-02 (번호 없음) | 3단계 | 근거로 풀림 (POL-STA-001 규칙 4 · 5: 첫 번째 Tab 선택, 처음에는 Chart 선택) |
+| 4 | 5. 대상 화면에서 찾은 고칠 점: Case 1 케이스 화면 합계 `231 sets(23,100)` · `$2,279(231 box)`가 본 화면 합계 `231 sets(23,100 ea)` · `$2,279`와 다름 | TI-STA-07-01 Case 1 · #3-1 | 3단계 | 3단계로 (오타 · 표기 정리) |
+| 5 | 5. 대상 화면에서 찾은 고칠 점: Chart 화면 #3-5 제목 「데이터 뷰 영역(차트 or 테이블)」인데 Chart 화면에는 차트만 있음, #2 Segmented Control Default 「첫번째 탭」 | TI-STA-07-01 #2 · #3-5 | 3단계 | 3단계로 (오타 · 표기 정리) |
+| 6 | 4. 요청과 기존 화면이 맞지 않는 곳(기준데이터로 풀릴 수 있음): Legend 품목 · 분류(Case 2 Consumable: Wide Bore Tip · Sample Preparation / Reagent: Nucleic Acid Extraction · PCR)가 기준데이터의 Consumable · Reagent 품목과 같은지 | TI-STA-07-01 #5 · Case 2 · TI-STA-07-02 Legend | 2단계 | C2 · C3 · Q1 · 요청자 확인 Q17 |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -189,7 +189,6 @@ started: 2026-12-10
 | 탭 | Tab | TI-STA-07-01 #1 Default · #4 Default 「Daily 탭」 · #5 Default 「Consumable 탭」 (#2 「첫번째 탭」은 Segmented Control이라 Tab이 아님, 뒤 단계용 확인 항목 5) | | 2단계 |
 | 표출 | 노출 | TI-STA-07-01 #0 · #2 · #3 · #3-1 · #3-2 · #3-3 · #3-4 · #3-5 · Case 1 패널, TI-STA-07-02 #1 · #2 · #2-1 · #2-2 | | 2단계 |
 | 디폴트 | Default | TI-STA-07-01 #1 (취소선 줄) | | 2단계 |
-| 스켈레톤 | Skeleton (Common UX 이름) | TI-STA-07-01 #0, TI-STA-07-02 #0 (반영 대기 R10 · Q14 문장) | | 2단계 |
 
 ## 설계
 
@@ -197,11 +196,16 @@ started: 2026-12-10
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | Legend Reagent 전처리 품목에 ASL Standard Tube를 둘지 (기준데이터 `glossary/consumables.csv`에 없음, 기존 원본 Case 2 Sample Preparation 묶음에 있음). 먼저 그림: 기존 (C3으로 옮긴 전처리 품목과 함께 둠) | Usage & Cost Trend - Chart (TI-STA-07-01) #5 · Case 2, Usage & Cost Trend - Table (TI-STA-07-02) Legend | | T 단독 | |
+| Q2 | 조회 기간에 데이터가 하나도 없을 때 차트 · 합계 표에 무엇을 보여 줄지 (정책 · 기준데이터 · Common UX에 없음, Table은 POL-STA-003 규칙 6 「데이터가 없으면 '-'」). 먼저 그림: 기존 (디스크립션에 적지 않음) | Usage & Cost Trend - Chart (TI-STA-07-01) #3 · #3-1 | | T 단독 | |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | Monthly → Daily로 바꾸면 시작월 1일 ~ 종료월 말일로 바꾸고, 90일을 넘으면 종료월 말일 기준으로 역산 | 종료일은 종료월 말일과 어제 중 이른 날짜, 90일(종료일 포함)을 넘으면 종료일 기준으로 거꾸로 세어 90일만 | | Usage & Cost Trend - Chart (TI-STA-07-01) #4 (Table은 요청자 답 Q13대로 같은 설명) | POL-STA-002 규칙 3 · 4 | T 단독 | O | |
+| C2 | Legend 품목을 기존 원본 순서로(1000 μL Tip · 300 μL Tip · Empty Standard Tube · 96-DWP …) | Legend 항목을 Common UX 정렬 규칙대로, 정렬 규칙이 없으면 오름차순으로 | | Usage & Cost Trend - Chart (TI-STA-07-01) #5 · Case 2, Usage & Cost Trend - Table (TI-STA-07-02) Legend | POL-STA-003 규칙 10 | T 단독 | O | |
+| C3 | Consumable 탭 Sample Preparation 묶음에 PBS Standard Tube · Saline Standard Tube · ASL Standard Tube · Prelyser Standard Tube · PBS Tub · Saline Tub · LB Tub (Prep) | 기준데이터에서 Reagent(전처리 시약)인 PBS Standard Tube · Saline Standard Tube · Prelyser Standard Tube · PBS Tub · Saline Tub · LB Tub (Prep)를 Reagent 탭으로 옮김 (ASL Standard Tube는 Q1) | | Usage & Cost Trend - Chart (TI-STA-07-01) #5 · Case 2, Usage & Cost Trend - Table (TI-STA-07-02) Legend | `glossary/consumables.csv` 구분 | T 단독 | O | |
 
 ## 검토 질의
 
@@ -226,11 +230,14 @@ started: 2026-12-10
 | Q13 | 2026-12-10 | 1단계 · 절차 5 (6) | Table 화면에 Date Range · Legend · [Export] 설명 넣음 | TI-STA-07-02-R04 | | 안대로 넣음 (2026-12-10) |
 | Q14 | 2026-12-10 | 1단계 · 절차 5 (6) | #0 Skeleton 참고를 Common UX Skeleton으로 | TI-STA-07-01-R10 | | 안대로 넣음 (2026-12-10) |
 | Q15 | 2026-12-10 | 1단계 · 절차 5 (7) | 요건 목록과 흐름대로 진행 (2단계로 넘어감) | 요건 1 | | 이대로 진행 (2026-12-10) |
+| Q16 | 2026-12-10 | 2단계 · 절차 6 (1) | 정책 수정 범위 1: POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣을지 (DS-0061) | TI-STA-07-01 #0 · TI-STA-07-02 #0 | | |
+| Q17 | 2026-12-10 | 2단계 · `예외` | Legend PCR 제품 STI-12 이름이 기준데이터끼리 다름: test-items.csv 「Anyplex™ II STI-12 Detection」 ↔ pcr-reagents.csv 「Anyplex™II STI-12 Detection」 (1단계 Q7은 test-items.csv 쪽으로 답함) | TI-STA-07-01 Legend · Case 2 (TI-STA-07-01-R07) | 1단계 Q7 답대로 Anyplex™ II로 그림 | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0061 | 논의 중 | POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣어 POL-INV-006 규칙 2와 맞춤 | |
 
 ## 이 작업이 남긴 것
 
