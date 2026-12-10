@@ -4,7 +4,7 @@
   "reqId": "R021",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-10T11:06:01+09:00",
+  "at": "2026-12-10T13:17:30+09:00",
   "from": "2026-12-10T11:04:17+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -16,15 +16,22 @@
   "nodeId": "",
   "text": "Statistical Analysis ㄴ Inventory 메뉴 옮겨줘(케이스3) / 이전 작업물: SA_Inventory_asis (https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-458530)",
   "models": {
-    "claude-opus-5-5": 17
+    "claude-opus-5-5": 145,
+    "<synthetic>": 1
   },
-  "calls": 17,
-  "input": 34,
-  "cacheWrite": 86777,
-  "cacheRead": 3263956,
-  "output": 7383,
-  "total": 3358150,
-  "usd": 1.4948,
-  "status": "보류",
-  "workMin": 1.7
+  "calls": 146,
+  "input": 277,
+  "cacheWrite": 1180664,
+  "cacheRead": 48451416,
+  "output": 218399,
+  "total": 49850756,
+  "usd": 23.5047,
+  "status": "대기",
+  "workMin": 119.4,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 1,
+    "errors": 0
+  }
 }
