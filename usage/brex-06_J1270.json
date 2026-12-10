@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_J1270",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T13:28:30+09:00",
+  "from": "2026-12-10T13:28:03+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "논의 대상: DS-0061 (J1270)",
+  "models": {
+    "claude-opus-5-5": 10
+  },
+  "calls": 10,
+  "input": 19,
+  "cacheWrite": 47733,
+  "cacheRead": 517621,
+  "output": 3133,
+  "total": 568506,
+  "usd": 0.5481,
+  "status": "완료",
+  "workMin": 0.4
+}
