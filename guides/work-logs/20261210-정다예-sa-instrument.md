@@ -229,6 +229,8 @@ started: 2026-12-10
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | Error Rate Chart Tooltip에 Total을 보일지와 그 값 (기존 원본 Case 1에 `Total : 13%`, 정책은 Run-time만 Total을 맨 앞에 보임(POL-STA-006 규칙 2), Error Rate Table Total 행 계산은 규칙 9). 먼저 그림: 기존 (Tooltip 첫 줄에 Total, 값은 규칙 9 방식) | Instrument Error Rate - Chart (TI-STA-06-01) #3-3 · Case 1 | | T 단독 | |
+| Q2 | 조회 기간에 데이터가 하나도 없을 때 차트 · 합계 영역에 무엇을 보여 줄지 (정책 · 기준데이터 · Common UX에 없음, Table은 POL-STA-003 규칙 6 「데이터가 없으면 '-'」). 먼저 그림: 기존 (디스크립션에 적지 않음) | Instrument Run-time - Chart (TI-STA-05-01) #3 · #3-4, Instrument Error Rate - Chart (TI-STA-06-01) #3 · #3-4 | | T 단독 | |
 
 ## 변경 확인
 
