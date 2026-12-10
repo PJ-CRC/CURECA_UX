@@ -3670,3 +3670,13 @@
 | 2026-12-10 |  | ref: LID-STN-448 | Profile | TI-CPW-01-P | 재사용 추가 |  | 한국어 | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
 | 2026-12-10 |  | ref: LID-STN-070 | Profile | TI-CPW-01-P | 재사용 추가 |  | On | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
 | 2026-12-10 |  | ref: LID-STN-071 | Profile | TI-CPW-01-P | 재사용 추가 |  | Off | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-INS-018 | Statistical Analysis | TI-STA-08-01 · TI-STA-08-02 | 재사용 추가 |  | Event | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-EVT-048 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Sample Storage | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-EVT-049 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Consumable Storage | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-EVT-050 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Sample Pre-treatment | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-EVT-051 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | High-throughput Extraction | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-EVT-052 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Flexible Extraction | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-SPT-026 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | PCR Setup | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-SPT-032 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Plate Sealing | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-EVT-053 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Universal PCR | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | LID-STA-021 | Statistical Analysis | TI-STA-08-02 | 재사용 추가 |  | Please select one or more legends. | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
