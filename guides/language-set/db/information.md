@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 120개, 사용 116개 · 삭제 4개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 120개, 사용 117개 · 삭제 3개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -62,7 +62,7 @@
 | LID-STN-146 | ref | 사용 | AI 번역 | T | txt | No. | 번호 | Nr. | N.º | N.º | N. | N° |  | 순번 컬럼 | Information | TI-INF-03-02 |
 | LID-STN-026 | ref | 사용 | AI 번역 | T | txt | Process | 프로세스 | Prozess | Processo | Proceso | Processo | Processus |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-036 |  | 사용 | AI 번역 | T | txt | Product Status |  | Produktstatus | Estado do Produto | Estado del Producto | Stato Prodotto | Statut du produit |  | 테이블 컬럼 | Information | TI-INF-03-02 |
-| LID-INF-037 |  | 삭제 | AI 번역 | T | txt | Copyright © CURECA™ All Rights Reserved. |  | Copyright © CURECA™ Alle Rechte vorbehalten. | Copyright © CURECA™ Todos os direitos reservados. | Copyright © CURECA™ Todos los derechos reservados. | Copyright © CURECA™ Tutti i diritti riservati. | Copyright © CURECA™ Tous droits réservés. |  | 리포트 하단 저작권 | Information |  |
+| LID-LOG-009 | ref | 사용 | 법인 검토 완료 | T | txt | © Seegene Inc. All rights reserved. | - | - | - | - | - | - |  | 리포트 하단 저작권 | Information |  |
 | LID-INF-038 |  | 사용 | AI 번역 | T | title | Run Events Summary |  | Zusammenfassung der Laufereignisse | Resumo dos Eventos da Corrida | Resumen de Eventos del Run | Riepilogo Eventi Run | Résumé des événements du run |  | 영역 타이틀 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
 | LID-INF-039 |  | 사용 | AI 번역 | T | title | Events by Type |  | Ereignisse nach Typ | Eventos por Tipo | Eventos por Tipo | Eventi per Tipo | Événements par type |  | 영역 타이틀 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
 | LID-EVT-004 | ref | 사용 | AI 번역 | T | txt | Type | 유형 | Typ | Tipo | Tipo | Tipo | Type |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |

@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 56개, 사용 54개 · 삭제 2개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 56개, 사용 54개 · 삭제 2개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -19,8 +19,8 @@
 | LID-STN-325 |  | 사용 | AI 번역 | T/L | txt | Tube Name |  | Tube-Name | Nome do Tube | Nombre del Tube | Nome Tube | Nom du tube |  | 테이블 컬럼 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-326 |  | 사용 | AI 번역 | T/L | txt | Socket Type |  | Socket-Typ | Tipo de Socket | Tipo de Socket | Tipo di Socket | Type de socket |  | 테이블 컬럼·상세 레이블 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-327 |  | 사용 | AI 번역 | T/L | txt | Height (mm) |  | Höhe (mm) | Altura (mm) | Altura (mm) | Altezza (mm) | Hauteur (mm) |  | 테이블 컬럼·상세 레이블 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
-| LID-STN-328 |  | 사용 | AI 번역 | T/L | txt | Cap Size (mm) |  | Kappengröße (mm) | Tamanho da Tampa (mm) | Tamaño del Tapón (mm) | Dimensione Tappo (mm) | Taille du bouchon (mm) |  | 테이블 컬럼·상세 레이블 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
-| LID-STN-329 |  | 사용 | AI 번역 | T/L | txt | Body Size (mm) |  | Körpergröße (mm) | Tamanho do Corpo (mm) | Tamaño del Cuerpo (mm) | Dimensione Corpo (mm) | Taille du corps (mm) |  | 테이블 컬럼·상세 레이블 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
+| LID-STN-328 |  | 사용 | AI 번역 | T/L | txt | Cap Diameter (mm) | 캡 직경 (mm) | Kappengröße (mm) | Tamanho da Tampa (mm) | Tamaño del Tapón (mm) | Dimensione Tappo (mm) | Taille du bouchon (mm) |  | 테이블 컬럼·상세 레이블 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
+| LID-STN-329 |  | 사용 | AI 번역 | T/L | txt | Body Diameter (mm) | 본체 직경 (mm) | Körpergröße (mm) | Tamanho do Corpo (mm) | Tamaño del Cuerpo (mm) | Dimensione Corpo (mm) | Taille du corps (mm) |  | 테이블 컬럼·상세 레이블 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-010 | ref | 사용 | AI 번역 | T/L | txt | Modified Date/Time | 수정 일시 | Änderungsdatum/-zeit | Data/Hora de Modificação | Fecha/Hora de Modificación | Data/Ora Modifica | Date/heure de modification |  | 테이블 컬럼 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-012 | ref | 사용 | AI 번역 | T/L | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 테이블 컬럼 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-330 |  | 사용 | AI 번역 | T/L | txt | No sample tube settings found. |  | Keine Proben-Tube-Einstellungen gefunden. | Nenhuma configuração de tube de amostra encontrada. | No se encontraron configuraciones de tubes de muestra. | Nessuna impostazione del tube campione trovata. | Aucun paramètre de tube d'échantillon trouvé. |  | 등록 항목 없음 안내 | Tube Setting | TI-SVS-01 / LI-SVS-01 |
@@ -59,8 +59,8 @@
 | LID-IVT-151 | ref | 사용 | AI 번역 | T | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Tube Setting | TI-SVS-01 |
 | LID-INF-033 | ref | 사용 | AI 번역 | T/L | txt | Group |  | Gruppe | Grupo | Grupo | Gruppo | Groupe |  | Socket Type 하위 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-494 |  | 사용 | AI 번역 | T/L | txt | LIS Tube Code |  | LIS-Tube-Code | Código de Tube LIS | Código de Tube LIS | Codice Tube LIS | Code de tube LIS |  | 상세 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
-| LID-STN-495 |  | 사용 | AI 번역 | T | txt | Enter cap size |  | Kappengröße eingeben | Insira o tamanho da tampa | Introduzca el tamaño de la tapa | Inserisci dimensione tappo | Saisissez la taille du bouchon |  | 플레이스홀더 (Cap Size) | Tube Setting | TI-SVS-01-P |
-| LID-STN-496 |  | 사용 | AI 번역 | T | txt | Enter body size |  | Korpusgröße eingeben | Insira o tamanho do corpo | Introduzca el tamaño del cuerpo | Inserisci dimensione corpo | Saisissez la taille du corps |  | 플레이스홀더 (Body Size) | Tube Setting | TI-SVS-01-P |
+| LID-STN-495 |  | 사용 | AI 번역 | T | txt | Enter cap diameter | 캡 직경을 입력하세요 | Kappengröße eingeben | Insira o tamanho da tampa | Introduzca el tamaño de la tapa | Inserisci dimensione tappo | Saisissez la taille du bouchon |  | 플레이스홀더 (Cap Diameter) | Tube Setting | TI-SVS-01-P |
+| LID-STN-496 |  | 사용 | AI 번역 | T | txt | Enter body diameter | 본체 직경을 입력하세요 | Korpusgröße eingeben | Insira o tamanho do corpo | Introduzca el tamaño del cuerpo | Inserisci dimensione corpo | Saisissez la taille du corps |  | 플레이스홀더 (Body Diameter) | Tube Setting | TI-SVS-01-P |
 | LID-STN-497 |  | 사용 | AI 번역 | T/L | txt | Socket G{n} |  | - | - | - | - | - |  | Socket Type Group 값 (n = 10 ~ 50). Socket은 공통 미번역 LID-COM-TRM-225, G{n}은 코드 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 
 ## 변경 이력

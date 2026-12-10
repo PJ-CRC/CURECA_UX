@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 47개, 사용 47개 · 삭제 0개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 47개, 사용 47개 · 삭제 0개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@
 | LID-DAS-027 | ref | 사용 | AI 번역 | T | title | Inventory Status |  | Bestandsstatus | Estado do Inventário | Estado del Inventario | Stato Inventario | État de l'inventaire |  | 영역 타이틀 | Dashboard (All) | TI-ADS |
 | LID-DAS-028 | ref | 사용 | AI 번역 | T | txt | Insufficient | 부족 | Unzureichend | Insuficiente | Insuficiente | Insufficiente | Insuffisant | LID-COM-SCD-043 | 재고 상태 | Dashboard (All) | TI-ADS |
 | LID-DAS-029 | ref | 사용 | AI 번역 | T | txt | Low |  | Niedrig | Baixo | Bajo | Basso | Faible | LID-COM-SCD-045 | 재고 상태 | Dashboard (All) | TI-ADS |
-| LID-IVT-010 | ref | 사용 | AI 번역 | T | title | Waste Bin/Bottle Status | 폐기함/폐액통 | Waste Bin/Bottle-Status | Estado do Waste Bin/Bottle | Estado del Waste Bin/Bottle | Stato Waste Bin/Bottle | État du Waste Bin/Bottle |  | 영역 타이틀 | Dashboard (All) | TI-ADS |
+| LID-IVT-010 | ref | 사용 | AI 번역 | T | title | Waste Bin/Bottle Status | Waste Bin/Bottle 상태 | Waste Bin/Bottle-Status | Estado do Waste Bin/Bottle | Estado del Waste Bin/Bottle | Stato Waste Bin/Bottle | État du Waste Bin/Bottle |  | 영역 타이틀 | Dashboard (All) | TI-ADS |
 | LID-DAS-030 | ref | 사용 | AI 번역 | T | txt | Full | 가득 참 | Voll | Cheio | Lleno | Pieno | Plein | LID-COM-SCD-035 | 폐기물 상태 | Dashboard (All) | TI-ADS |
 | LID-DAS-031 | ref | 사용 | AI 번역 | T | txt | Almost Full |  | Fast voll | Quase Cheio | Casi Lleno | Quasi Pieno | Presque plein | LID-COM-SCD-036 | 폐기물 상태 | Dashboard (All) | TI-ADS |
 | LID-DAS-036 |  | 사용 | AI 번역 | T | title | Instrument Status&Info |  | Gerätestatus und -informationen | Estado e Informações do Instrumento | Estado e Información del Instrumento | Stato e Informazioni Strumento | État et informations de l'instrument |  | 영역 타이틀 | Dashboard (All) | TI-ADS |

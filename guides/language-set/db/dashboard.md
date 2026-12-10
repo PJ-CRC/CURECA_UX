@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 97개, 사용 87개 · 삭제 10개, 작업 기록 20261130-서보경-dashboard 5단계 반영 (2026-12-02, R004)
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 97개, 사용 87개 · 삭제 10개, 작업 기록 20261130-서보경-dashboard 5단계 반영 (2026-12-02, R004)
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@
 | LID-DAS-028 |  | 사용 | AI 번역 | T/L | txt | Insufficient | 부족 | Unzureichend | Insuficiente | Insuficiente | Insufficiente | Insuffisant | LID-COM-SCD-043 | 재고 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-029 |  | 사용 | AI 번역 | T/L | txt | Low |  | Niedrig | Baixo | Bajo | Basso | Faible | LID-COM-SCD-045 | 재고 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-009 |  | 사용 | AI 번역 | T/L | txt | Shown only if system running or Inbound Trolley docked. |  | Nur angezeigt, wenn das System läuft oder der Inbound Trolley angedockt ist. | Apresentado apenas se o sistema estiver em execução ou o Inbound Trolley estiver acoplado. | Se muestra solo si el sistema está en ejecución o el Inbound Trolley está acoplado. | Visualizzato solo se il sistema è in esecuzione o l'Inbound Trolley è agganciato. | Affiché uniquement si le système fonctionne ou si l'Inbound Trolley est arrimé. |  | 재고 영역 미노출 안내 | Dashboard | TI-DAS / LI-DAS |
-| LID-IVT-010 | ref | 사용 | 법인 검토 완료 | T/L | title | Waste Bin/Bottle Status | 폐기함/폐액통 | Waste Bin/Bottle-Status | Estado do Waste Bin/Bottle | Estado del Waste Bin/Bottle | Stato Waste Bin/Bottle | État du Waste Bin/Bottle |  | 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
+| LID-IVT-010 | ref | 사용 | 법인 검토 완료 | T/L | title | Waste Bin/Bottle Status | Waste Bin/Bottle 상태 | Waste Bin/Bottle-Status | Estado do Waste Bin/Bottle | Estado del Waste Bin/Bottle | Stato Waste Bin/Bottle | État du Waste Bin/Bottle |  | 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-030 |  | 사용 | AI 번역 | T/L | txt | Full | 가득 참 | Voll | Cheio | Lleno | Pieno | Plein | LID-COM-SCD-035 | 폐기물 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-031 |  | 사용 | AI 번역 | T/L | txt | Almost Full |  | Fast voll | Quase Cheio | Casi Lleno | Quasi Pieno | Presque plein | LID-COM-SCD-036 | 폐기물 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-IVT-009 | ref | 사용 | 법인 검토 완료 | T/L | txt | No actions required. | 조치가 필요 없습니다. | Keine Maßnahmen erforderlich. | Nenhuma ação necessária. | No se requiere ninguna acción. | Nessuna azione richiesta. | Aucune action requise. |  | 표시 항목 없음 안내 | Dashboard | TI-DAS / LI-DAS |
