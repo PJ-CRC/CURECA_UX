@@ -4000,3 +4000,27 @@
 | 2026-12-10 |  | ref: LID-IVT-098 | Statistical Analysis | TI-STA-07-01 | 재사용 추가 |  | Allplex™ Respiratory Panel 3 | 작업 기록 20261210-정다예-sa-inventory · 5단계 언어셋 반영 (Workbench R022) (DB 맞춤 CID 추가) | Claude (정다예) |
 | 2026-12-10 |  | ref: LID-IVT-001 | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 | 재사용 추가 |  | Inventory | 작업 기록 20261210-정다예-sa-inventory · 5단계 언어셋 반영 (Workbench R022) (DB 맞춤 CID 추가) | Claude (정다예) |
 | 2026-12-10 |  | LID-STA-068 | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 | 추가 |  | {n} sets({m} ea) | 작업 기록 20261210-정다예-sa-inventory · 5단계 언어셋 반영 (Workbench R022) (DB 맞춤 추가) | Claude (정다예) |
+| 2026-12-10 |  | LID-MAS-001 | Material Setup | LI-TSS-LTG-02-03 | 재사용 추가 |  | Group Lots | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-004 | Material Setup | LI-TSS-LTG-02-03 | 재사용 추가 |  | Group PCR Reagent Kit | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | ref: LID-STN-063 | Material Setup | LI-TSS-LTG-02-03 | 재사용 추가 |  | STEP | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-010 | Material Setup | LI-TSS-LTG-02-02 | 재사용 추가 |  | When Lot grouping is complete, click the [Done] button below. | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) (화면 02-01 → 02-02) | Claude (하승현 요청) |
+| 2026-12-10 |  | ref: LID-EVT-025 | Material Setup | LI-TSS-LTG-02-02 | 재사용 추가 |  | Done | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) (화면 02-01 → 02-02) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-015 | Material Setup | LI-TSS-LTG-02-03 | 재사용 추가 |  | The Lot grouping is complete. | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) (화면 02-02 → 02-03) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-017 | Material Setup | LI-TSS-LTG-02-03 | 재사용 추가 |  | Click [Finish] to go to the Lot main screen. | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) (화면 02-02 → 02-03) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-018 | Material Setup | LI-TSS-LTG-02-03 | 재사용 추가 |  | Add New | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) (화면 02-02 → 02-03) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-019 | Material Setup | LI-TSS-LTG-02-03 | 재사용 추가 |  | Finish | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) (화면 02-02 → 02-03) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-066 | Material Setup | LI-TSS-LTG-02-01 | 재사용 추가 |  | Once the scan is complete, you will be taken to the next screen. | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-006 | Material Setup | LI-TSS-LTG-02-01 / LI-TSS-LTG-02-02 / LI-TSS-LTG-02-03 | 변경 (ID 변경) | Confirm the IC setup (LID-MAS-022) | Confirm the Lot grouping | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) (Step 3 이름) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-022 | Material Setup | LI-TSS-LTG-02-01 / LI-TSS-LTG-02-02 | 삭제 | Confirm the IC setup |  | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) (LID-MAS-006으로 ID 변경, 쓰는 화면 없음) | Claude (하승현 요청) |
+| 2026-12-10 |  | ref: LID-EVT-022 | Material Setup | LI-TSS-LTG-01-01 / LI-TSS-LTG-02-02 | 재사용 추가 |  | Reset | J206 · J207 Q1: Group Lots 상세 영역 버튼 Remove → Reset (이미지대로). 이 두 화면은 LID-MAS-180(Remove) CID에서 뺌, 다른 화면은 Remove 그대로 | Claude (하승현 요청) |
+| 2026-12-10 |  | ref: LID-RUN-025 | Material Setup | LI-TSS-LTG-02-01 | 재사용 추가 |  | Next | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | ref: LID-IVT-108 | Material Setup | LI-TSS-LTG-02-02 | 재사용 추가 |  | RNase-free Water | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-484 | Material Setup | LI-TSS-LTG-02-01 / LI-TSS-LTG-02-02 / LI-TSS-LTG-02-03 | 추가 |  | Scan the reagents | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-485 | Material Setup | LI-TSS-LTG-02-02 | 추가 |  | Reagent tubes | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-486 | Material Setup | LI-TSS-LTG-02-02 | 추가 |  | MOM | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-487 | Material Setup | LI-TSS-LTG-02-02 | 추가 |  | EM1 | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) (참조 시트 LID-COM-TRM-148) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-488 | Material Setup | LI-TSS-LTG-02-02 | 추가 |  | PC | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-489 | Material Setup | LI-TSS-LTG-02-02 | 추가 |  | SD1 | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-490 | Material Setup | LI-TSS-LTG-02-02 | 추가 |  | SD2 | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-491 | Material Setup | LI-TSS-LTG-02-02 | 추가 |  | SD3 | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
+| 2026-12-10 |  | LID-MAS-492 | Material Setup | LI-TSS-LTG-02-03 | 추가 |  | New PCR Box | J206 · Group PCR Reagent Kit 화면 02-01 ~ 02-03 변경 · J207 (Q3: 계획대로) | Claude (하승현 요청) |
