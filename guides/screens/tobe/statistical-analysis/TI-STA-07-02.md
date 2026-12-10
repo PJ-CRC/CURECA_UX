@@ -122,7 +122,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=58
 | 2-1 | 머리 행 (날짜 열 7개) | (빈칸) / 01-01 ~ 01-07 | 기존 원본 그대로 |
 | 2-2 | 표 2행 | Usage 17 sets(1,700 ea) · 24 sets(2,400 ea) · 30 sets(3,000 ea) · 40 sets(4,000 ea) · 30 sets(3,000 ea) · 50 sets(5,000 ea) · 40 sets(4,000 ea) / Cost $166 · $235 · $312 · $388 · $291 · $478 · $402 | 기존 원본 2행 그대로 |
 | 3 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-07 | 기존 원본 그대로 |
-| 4 | Legend 목록 10개 | Reagent (선택) / Consumable, PCR Dropdown, Allplex™ GI-Bacteria(I) Assay (선택) · Allplex™ GI-Bacteria(II) Assay · Allplex™ GI-Parasite Assay · Allplex™ GI-Virus Assay · Allplex™ HPV28 Detection · Allplex™ PneumoBacter Assay · Allplex™ Respiratory Panel 1 · Allplex™ Respiratory Panel 2 · Allplex™ Respiratory Panel 3 · Anyplex™ II STI-12 Detection | 기존 원본 10개 (첫 줄 선택 그대로), 순서 COMM-4-b(3/5) Product Name 오름차순 (C2), STI-12 이름 `glossary/test-items.csv` (C8) |
+| 4 | Legend 목록 6개 | Reagent (선택) / Consumable, Sample Preparation Dropdown, LB Tub (Prep) (선택) · PBS Standard Tube · PBS Tub · Prelyser Standard Tube · Saline Standard Tube · Saline Tub | Reagent Tab 첫 분류 · 첫 품목 선택 (Q3의 답, C28), 목록은 TI-STA-07-01 Case 2 4-2 Sample Preparation 6개와 같음 (ASL Standard Tube 뺌 C26, 순서 C2) |
 | 5 | 버튼 | Export | 기존 원본 그대로 |
 
 ## 화면 표기 글자
@@ -145,15 +145,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=58
 | Legend | 화면 4 | |
 | Consumable | 화면 4 | |
 | Reagent | 화면 4 | |
-| PCR | 화면 4 | |
-| Allplex™ GI-Bacteria(I) Assay | 화면 4 | |
-| Allplex™ GI-Bacteria(II) Assay | 화면 4 | |
-| Allplex™ GI-Parasite Assay | 화면 4 | |
-| Allplex™ GI-Virus Assay | 화면 4 | |
-| Allplex™ HPV28 Detection | 화면 4 | |
-| Allplex™ PneumoBacter Assay | 화면 4 | |
-| Allplex™ Respiratory Panel 1 | 화면 4 | |
-| Allplex™ Respiratory Panel 2 | 화면 4 | |
-| Allplex™ Respiratory Panel 3 | 화면 4 | |
-| Anyplex™ II STI-12 Detection | 화면 4 | |
+| Sample Preparation | 화면 4 | |
+| LB Tub (Prep) | 화면 4 | |
+| PBS Standard Tube | 화면 4 | |
+| PBS Tub | 화면 4 | |
+| Prelyser Standard Tube | 화면 4 | |
+| Saline Standard Tube | 화면 4 | |
+| Saline Tub | 화면 4 | |
 | Export | 화면 5 | |
