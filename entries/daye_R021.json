@@ -69,7 +69,13 @@
       "text": "Q1: 뺌\nQ2: 합계 '-' · 차트 빈 축\nQ3: 첫 분류 · 첫 품목\nQ4: Daily / Monthly는 옵션이지만  Consumable / Reagent는 선택에 따라 아래 노출되는 데이터가 다르니까 다른 형태로 적용되어야할 것 같아\nQ19: C3 지움\nC1 ~ C3, C6, C16, C21, C24 ~ C25: 맞음"
     }
   ],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-10T15:58:50+09:00",
+      "text": "R021은 정다예 님이 준 답을 모두 반영하고 기계 검사도 통과했습니다. 지금은 「보류」로 두고 UX 확정 여부를 묻고 있습니다(Q20 · Q21).\n\n**반영한 답**\n- **Q1 (뺌)**: Reagent의 Sample Preparation 목록에서 ASL Standard Tube를 뺐습니다. Chart 화면 Case 2와 Table 화면 Legend 둘 다 고쳤습니다.\n- **Q2**: Chart 화면 합계 표(#3-1)에 「데이터가 없으면 '-'로 노출」, 차트(#3-5)에 「데이터가 없으면 눈금만 노출」을 더했습니다.\n- **Q3**: Chart 화면 Legend(#5) Default에 「Reagent Tab 선택 시 첫 번째 분류(Sample Preparation)의 첫 번째 Reagent 선택」을 더했습니다. Table 화면 Legend 예시는 Sample Preparation에서 LB Tub (Prep)을 고른 6개 목록으로 바꿨습니다.\n- **Q4 (직접 쓴 답)**: Consumable / Reagent 버튼을 Tab/Underline(크기 M)으로 바꿨습니다. 어떤 Tab을 쓸지는 Common UX 기준(다른 콘텐츠로 바뀌면 Underline Tab)으로 제가 골랐습니다. Chart · Table 화면과 Case 2 Legend 4개에 모두 적용했고, Daily / Monthly는 Square 그대로 두었습니다.\n- **Q19 · C 답**: C3은 지웠고, 나머지 C1 · C2 · C6 · C16 · C21 · C24 · C25는 맞음으로 적었습니다.\n- 답 때문에 화면이 바뀐 곳은 변경 확인 C26 ~ C29로 더하고 바로 맞음 처리했습니다.\n- 모두 풀려서 두 화면의 사용자 확인 라벨 13개와 사용자 확인 목록을 지웠습니다.\n- Chart 화면은 패널 글이 늘어 기획 프레임 높이를 2096에서 2144로 바꿨고, 아래 Case 프레임을 48 내렸습니다.\n\n**지금 묻는 것**\n- **Q20**: 최종으로 UX 확정을 할지 묻고 있습니다. 미해결 항목이 하나도 없어서 작업규칙대로 함께 물었습니다.\n- **Q21**: UI팀에 넘길 대상인지 묻고 있습니다. 화면 요소와 화면 글자가 바뀌어 「대상」을 추천했습니다.\n- 언어셋은 미리 대조해 봤는데 물을 것이 없었습니다. 화면 글자가 모두 언어셋 DB에 있고, `{n} sets({m} ea)`만 없습니다.\n\n**확인이 필요한 곳**\n- Case 1 화면 조각은 기존 화면을 줄인 이미지라 그대로 두었습니다. 그래서 그 안의 Legend는 아직 예전 Square 모양입니다.\n- Table 화면의 합계 · 표 값(231 sets(23,100 ea) 등)은 바꾸지 않았습니다. LB Tub (Prep)이 100 rxns/set이라 숫자는 맞지만, 시약 단위 표기(rxns)와는 다릅니다.\n\n화면 MD 두 개, 작업 기록, Figma 프레임 세 개(TI-STA-07-01 · TI-STA-07-01/Case · TI-STA-07-02)를 고쳤습니다. 작업 기록의 이어서 작업할 곳 줄도 Q20 · Q21 답을 기다리는 것으로 바꿔 두었습니다.",
+      "cut": false
+    }
+  ],
   "work": "20261210-정다예-sa-inventory",
   "handoff": null,
   "prevNote": {
