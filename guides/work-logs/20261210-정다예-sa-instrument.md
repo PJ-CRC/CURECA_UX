@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 정다예
 menu: Statistical Analysis · Instrument (STA-05 · STA-06)
 cids: [TI-STA-05-01, TI-STA-05-02, TI-STA-06-01, TI-STA-06-02]
-policies: []
+policies: [POL-STA-006]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5853-36094 (작업방 UX-AI-TEST · SA_Instrument_tobe 페이지)
 test: false
@@ -29,7 +29,7 @@ started: 2026-12-10
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5 요건 목록 확인 질문(Q1 ~ Q17)을 보냄(Workbench R023 보류), 답 받으면 절차 5 "답을 받은 뒤"부터 — 반영 대기 항목마다 답 채우고 `pending/open.md` 상태 고침, 1단계 마침 점검 (다시 읽을 곳: `flow/1-requirements.md` 절차 5 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀"의 "답을 받은 뒤" · 마침 점검 / 작업 기록 "대상 화면의 반영 대기 항목" · "요청자 확인")
+이어서 작업할 곳: 2단계 · 절차 6 근거 확인 질문(Q18 · Q19 · Q20)을 보냄(Workbench R023 보류), 답 받으면 절차 6 "답을 받은 뒤"부터 — DS-0062 · Q19 답 반영, 2단계 마침 점검 뒤 3단계 (다시 읽을 곳: `flow/2-evidence.md` 절차 6 "답을 받은 뒤" · 마침 점검 / 작업 기록 "근거" 대조 · 정책 수정 범위 · "요청자 확인" · "이 작업의 논의 대상")
 
 ## 요청
 
@@ -85,18 +85,18 @@ started: 2026-12-10
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: 차트 Tooltip(Case 1)에 보이는 값(날짜 · Total · Module별 값)이 디스크립션 3-3에는 「해당 시점의 상세 데이터」로만 적혀 있어 Tooltip 내용 정의가 없음 | TI-STA-05-01 #3-3 · Case 1, TI-STA-06-01 #3-3 · Case 1 | 3단계 | |
-| 2 | 1. 기능 정의가 안 된 요소: Error Rate Chart Tooltip(Case 1)에 `Total : 13%`가 있는데 차트 · 누적 Error Rate 영역(#3-4)에는 Total이 없고 Total 계산 정의도 없음 (Table Total 행은 반영 대기 TI-STA-06-02-R03) | TI-STA-06-01 #3-4 · Case 1 | 3단계 | |
-| 3 | 1. 기능 정의가 안 된 요소: 조회 기간에 데이터가 하나도 없을 때 차트 · 합계 영역에 무엇을 보여 주는지 없음 (Table은 #2-2 「데이터가 0인 경우에도 0」 · #2-3 「데이터가 없을 경우 '-'」) | TI-STA-05-01 #3 · #3-4, TI-STA-06-01 #3 · #3-4, TI-STA-05-02 #1, TI-STA-06-02 #1 | 3단계 | |
-| 4 | 1. 기능 정의가 안 된 요소: 네 화면 #0 「참고 : TI-STA-05_Skeleton」이 가리키는 Skeleton 정의가 없음 (TI-STA-05는 Test Forecasting) | TI-STA-05-01 · 05-02 · 06-01 · 06-02 #0 | 3단계 | |
-| 5 | 5. 대상 화면에서 찾은 고칠 점: Run-time Chart #1 Tab에 Error Rate Trend 노출 조건(User Type이 Service일 때만)이 없음. Error Rate Chart #1에만 있음 | TI-STA-05-01 #1 · TI-STA-06-01 #1 | 3단계 | |
-| 6 | 5. 대상 화면에서 찾은 고칠 점: `PCR Setupe(3)` → `PCR Setup (3)` (오타) | TI-STA-05-01 Case 3 (Module 단위) | 3단계 | |
-| 7 | 5. 대상 화면에서 찾은 고칠 점: TI-STA-05-01/Case에 `Case 3.`이 두 번 있음. 디스크립션 5는 셋째 · 넷째 블록을 「Case 3 · Case 4」로 가리킴 (반영 대기 TI-STA-05-01-R06 「번호 정리」는 케이스 3 규칙 「Case 번호 그대로」와 부딪혀 제외. 겹친 Case 번호를 어떻게 둘지는 3단계에서 정함) | TI-STA-05-01 Case 3 · #5 | 3단계 | |
-| 8 | 5. 대상 화면에서 찾은 고칠 점: Error Rate Chart #2 Segmented Control Default 「첫번째 탭」 (반영 대기 TI-STA-05-01-R07은 Run-time Chart만) | TI-STA-06-01 #2 | 3단계 | |
-| 9 | 5. 대상 화면에서 찾은 고칠 점: Error Rate Table에 Tab · Chart/Table 선택 · Date Range · Legend · [Export] 설명이 없음 (반영 대기 TI-STA-05-02-R02는 Run-time Table만) | TI-STA-06-02 (번호 없음) | 3단계 | |
-| 10 | 5. 대상 화면에서 찾은 고칠 점: Run-time Table 「하위 Unit(Device)이 1대 설치가 가능한 Module인 경우」 프레임의 합계 표 머리가 `Consumable Storage (1) ~ (4)` 그대로인데 표 행은 `High-throughput Extraction(1) ~ (4) / M9600` | TI-STA-05-02 (같은 CID 프레임 3543:441519) · #1 | 3단계 | |
-| 11 | 5. 대상 화면에서 찾은 고칠 점: Run-time Table 「하위 Unit(Device)이 2대 이상 설치가 가능한 Module인 경우」 프레임의 합계 표 머리(`Sample Pre-treatment (1)` · `Sample Aliquoting (Upper)` · `Sample Processing (Lower)` · `Sample Pre-treatment (2)` …)가 표 행(Module / Unit 4줄)과 맞지 않고, Total 280이 열 값의 합과 다름 | TI-STA-05-02 (같은 CID 프레임 3543:441720) · #1 · #2-3 | 3단계 | |
-| 12 | 5. 대상 화면에서 찾은 고칠 점: 기본 화면 예시의 조회 기간이 `2026-01-01 ~ 2026-01-07`(7일)인데 #4 Default는 「Daily, 전일 기준 최근 14일」 | TI-STA-05-01 #4 · TI-STA-05-02 | 3단계 | |
+| 1 | 1. 기능 정의가 안 된 요소: 차트 Tooltip(Case 1)에 보이는 값(날짜 · Total · Module별 값)이 디스크립션 3-3에는 「해당 시점의 상세 데이터」로만 적혀 있어 Tooltip 내용 정의가 없음 | TI-STA-05-01 #3-3 · Case 1, TI-STA-06-01 #3-3 · Case 1 | 3단계 | 3단계로 (COMM-5-v Type 4, 3단계 요소 결정) |
+| 2 | 1. 기능 정의가 안 된 요소: Error Rate Chart Tooltip(Case 1)에 `Total : 13%`가 있는데 차트 · 누적 Error Rate 영역(#3-4)에는 Total이 없고 Total 계산 정의도 없음 (Table Total 행은 반영 대기 TI-STA-06-02-R03) | TI-STA-06-01 #3-4 · Case 1 | 3단계 | Q1 |
+| 3 | 1. 기능 정의가 안 된 요소: 조회 기간에 데이터가 하나도 없을 때 차트 · 합계 영역에 무엇을 보여 주는지 없음 (Table은 #2-2 「데이터가 0인 경우에도 0」 · #2-3 「데이터가 없을 경우 '-'」) | TI-STA-05-01 #3 · #3-4, TI-STA-06-01 #3 · #3-4, TI-STA-05-02 #1, TI-STA-06-02 #1 | 3단계 | Q2 (Table은 근거로 풀림: POL-STA-003 규칙 6) |
+| 4 | 1. 기능 정의가 안 된 요소: 네 화면 #0 「참고 : TI-STA-05_Skeleton」이 가리키는 Skeleton 정의가 없음 (TI-STA-05는 Test Forecasting) | TI-STA-05-01 · 05-02 · 06-01 · 06-02 #0 | 3단계 | C1 |
+| 5 | 5. 대상 화면에서 찾은 고칠 점: Run-time Chart #1 Tab에 Error Rate Trend 노출 조건(User Type이 Service일 때만)이 없음. Error Rate Chart #1에만 있음 | TI-STA-05-01 #1 · TI-STA-06-01 #1 | 3단계 | C2 |
+| 6 | 5. 대상 화면에서 찾은 고칠 점: `PCR Setupe(3)` → `PCR Setup (3)` (오타) | TI-STA-05-01 Case 3 (Module 단위) | 3단계 | 3단계로 (오타, `reference-rules/description.md` 5절) |
+| 7 | 5. 대상 화면에서 찾은 고칠 점: TI-STA-05-01/Case에 `Case 3.`이 두 번 있음. 디스크립션 5는 셋째 · 넷째 블록을 「Case 3 · Case 4」로 가리킴 (반영 대기 TI-STA-05-01-R06 「번호 정리」는 케이스 3 규칙 「Case 번호 그대로」와 부딪혀 제외. 겹친 Case 번호를 어떻게 둘지는 3단계에서 정함) | TI-STA-05-01 Case 3 · #5 | 3단계 | 3단계로 |
+| 8 | 5. 대상 화면에서 찾은 고칠 점: Error Rate Chart #2 Segmented Control Default 「첫번째 탭」 (반영 대기 TI-STA-05-01-R07은 Run-time Chart만) | TI-STA-06-01 #2 | 3단계 | 3단계로 (1단계 답 Q8 문장으로 맞춤) |
+| 9 | 5. 대상 화면에서 찾은 고칠 점: Error Rate Table에 Tab · Chart/Table 선택 · Date Range · Legend · [Export] 설명이 없음 (반영 대기 TI-STA-05-02-R02는 Run-time Table만) | TI-STA-06-02 (번호 없음) | 3단계 | 3단계로 (1단계 답 Q11 방식으로 「TI-STA-06-01 #1 · #2 · #4 · #5 · #6과 같음」) |
+| 10 | 5. 대상 화면에서 찾은 고칠 점: Run-time Table 「하위 Unit(Device)이 1대 설치가 가능한 Module인 경우」 프레임의 합계 표 머리가 `Consumable Storage (1) ~ (4)` 그대로인데 표 행은 `High-throughput Extraction(1) ~ (4) / M9600` | TI-STA-05-02 (같은 CID 프레임 3543:441519) · #1 | 3단계 | 3단계로 |
+| 11 | 5. 대상 화면에서 찾은 고칠 점: Run-time Table 「하위 Unit(Device)이 2대 이상 설치가 가능한 Module인 경우」 프레임의 합계 표 머리(`Sample Pre-treatment (1)` · `Sample Aliquoting (Upper)` · `Sample Processing (Lower)` · `Sample Pre-treatment (2)` …)가 표 행(Module / Unit 4줄)과 맞지 않고, Total 280이 열 값의 합과 다름 | TI-STA-05-02 (같은 CID 프레임 3543:441720) · #1 · #2-3 | 3단계 | 3단계로 |
+| 12 | 5. 대상 화면에서 찾은 고칠 점: 기본 화면 예시의 조회 기간이 `2026-01-01 ~ 2026-01-07`(7일)인데 #4 Default는 「Daily, 전일 기준 최근 14일」 | TI-STA-05-01 #4 · TI-STA-05-02 | 3단계 | C3 |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -268,11 +268,15 @@ started: 2026-12-10
 | Q15 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate 케이스 패널 CID | TI-STA-06-01-R06 | | 안대로 넣음 (정다예, 2026-12-10) |
 | Q16 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 화면 이름 (탭 이름 Run-time Trend · Error Rate Trend / IA 이름 Instrument Run-time · Instrument Error Rate) | TI-STA-05-01-R08 | | 안 1 탭 이름으로 (정다예, 2026-12-10) |
 | Q17 | 2026-12-10 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 (2단계로) (정다예, 2026-12-10) |
+| Q18 | 2026-12-10 | 2단계 · 절차 6 (질문 1) | POL-STA-006 규칙 3이 가리키는 POL-STA-001 규칙 번호 (2 → 3) | TI-STA-06-01 · 06-02 (DS-0062) | | |
+| Q19 | 2026-12-10 | 2단계 · 절차 6 (질문 4) | User Type이 Admin · User일 때 Tab 줄(Run-time Trend만)을 케이스 화면으로 그릴지 | TI-STA-05-01 #1 · TI-STA-05-02 Tab | | |
+| Q20 | 2026-12-10 | 2단계 · 절차 6 (단계 전환) | 3단계로 넘어갈지 | 요건 1 | | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0062 | 논의 중 | POL-STA-006 규칙 3 참조 번호를 POL-STA-001 규칙 3으로 | |
 
 ## 이 작업이 남긴 것
 
