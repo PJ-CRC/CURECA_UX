@@ -33,15 +33,7 @@
     }
   ],
   "marks": [],
-  "ask": {
-    "q": "Q1 · Q13에 답해 주세요",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-09T15:58:45+09:00",
@@ -85,7 +77,14 @@
     }
   ],
   "work": "20261209-서보경-sa-event",
-  "handoff": null,
+  "handoff": {
+    "by": "정다예",
+    "pc": "DAYE",
+    "req": "R020",
+    "uid": "HVT8-R020",
+    "status": "보류",
+    "at": "2026-12-10T10:39:30+09:00"
+  },
   "prevNote": {
     "at": "2026-12-09T18:22:53+09:00",
     "text": "케이스 3 · 3 ~ 4단계 · 20261209-서보경-sa-event — 3단계(화면 2개 그리기)를 마치고 4단계 사용자 확인 목록을 보여 드립니다.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n**질문 대기 — 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 근거 |\n| --- | --- | --- | --- | --- | --- |\n| Q1 | Event Trend - Chart (TI-STA-08-01) #3 차트 · #3-4 합계 | 조회 기간에 Event가 하나도 없을 때 차트와 합계에 무엇을 보여 줄까요? | 지금 그대로 / Table과 맞춤 | 지금 그대로: 차트에 0 꺾은선, 합계 Total 0 · 항목별 0 · Table과 맞춤: 꺾은선 없이 축만, 합계는 '-' (Table #2-3 Total '-'과 같게) | 기존 원본 · 정책 · Common UX에 없음 (Table은 POL-STA-003 규칙 6) |\n\n**변경 확인 — 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 근거 | 고를 것 |\n| --- | --- | --- | --- | --- | --- |\n| C1 | 두 화면 #0 데이터 산출식 | (변경 전) 조회 기간 내 발생한 Error, Warning 건수의 총합 | (변경 후) Event Level이 Error, Warning인 Event의 수 · Event Status(Open, Closed)와 관계없이 셈 · Error와 Warning은 나누지 않고 합계로 노출 | POL-STA-006 정의 · 규칙 5 (Q3 답) | 맞음 / 되돌림 |\n| C2 | Chart #5 Legend · Table #2-1 | (변경 전) Module 기준일 때 Module 없는 Event 처리 없음 | (변경 후) Module 기준으로 볼 때 Module이 없는 Event(System 등)는 빼고 노출 | POL-STA-006 규칙 5 (Q4 답) | 맞음 / 되돌림 |\n| C3 | Chart #6 · Table #5 [Export] | (변경 전) OS 파일 탐색기에서 저장 경로 · 파일 이름 지정, Table은 설명 없음 | (변경 후) 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음), 파일 형식 .csv | POL-COM-006 규칙 1 · 3, DS-0019 · DS-0059 (Q7 · Q8 답) | 맞음 / 되돌림 |\n| C4 | Chart #4 Date Range | (변경 전) Monthly → Daily 때 시작월 1일부터 종료월 말일까지 | (변경 후) 종료일은 종료월 말일과 어제 중 이른 날짜 | POL-STA-002 규칙 3 | 맞음 / 되돌림 |\n| C5 | Chart #5 Legend (Case 2) · Table #2-2 | (변경 전) 모두 해제 시 안내 문구만 | (변경 후) 안내 문구 「Please select one or more legends.」 + 차트 범례 영역 숨김 | POL-STA-003 규칙 3 | 맞음 / 되돌림 |\n| C6 | Chart #3-4 · #5, Table #1 · #2-2 항목 순서 | (변경 전) 마스터 코드 순서 | (변경 후) Module은 Module 노출 순서, Event Type은 오름차순 | POL-STA-003 규칙 10 | 맞음 / 되돌림 |\n| C8 | 두 화면 #0 로딩 | (변경 전) 참고 : TI-STA-05_Skeleton | (변경 후) 최초 진입 후 데이터 로딩 시 Skeleton 노출 (공통 UX 참고 : COMM-5-k) | POL-STA-001 규칙 6 (Q10 답) | 맞음 / 되돌림 |\n| C9 | 두 화면 디스크립션 용어 | (변경 전) 이벤트 · 모듈 · 표출 · 툴팁 팝업 | (변경 후) Event · Module · 노출 · Tooltip | 용어집 (Q5 답) | 맞음 / 되돌림 |\n| C10 | Event Trend - Table (TI-STA-08-02) #3 · #4 · #5 | (변경 전) Date Range · Legend · [Export] 설명 없음 | (변경 후) 세 영역 번호와 「TI-STA-08-01 (4) · (5) · (6)과 같음」 | 반영 대기 TI-STA-08-02-R03 (Q9 답) | 맞음 / 되돌림 |\n| C11 | 두 화면 LNB 머리 | (변경 전) TIOS | (변경 후) T-IOS | 용어집 T-IOS | 맞음 / 되돌림 |\n\n[반영한 항목] (3단계에서 확인됨 — 이상한 줄만 짚어 주세요)\n- C7 Module 이름 띄어 씀 · 오타: Sample Storage(1) → Sample Storage (1) 등, PCR Setupe(3) → PCR Setup (3) (기계 검사 통과, 라벨 · 목록 없음)\n- C12 Chart #3-3 제목 「(차트 or 테이블)」 → 「(차트)」, #2 Default 「첫번째 탭」 → 「Chart」 (오타 · 표기)\n- C13 Chart #3-3 Tooltip 노출 항목(날짜 · Total · 항목별 건수)을 기존 Case 1 그림대로 적음\n\n[한 일]\n- 3단계: 두 화면 MD대로 SA_Event_tobe(작업중)에 섹션 · 기획 프레임 · Case 프레임(Case 1 ~ 4) · 사용자 확인 목록 · 메뉴 표시 · 보드를 그림 (질문 대기 1 · 변경 확인 10)\n- 사용 한도로 끊긴 뒤 이어 받아 고친 곳: Table 합계 표 · 추이 표의 「Text」를 화면 값으로 / Case 1 조각의 늘어난 꺾은선을 원본 크기로 / 영역 타이틀을 가리던 라벨 7개 자리 / LNB 머리 TIOS → T-IOS(C11)\n- C7은 값이 그대로 적힌 반영 대기 항목이라 라벨 · 목록에서 빼고 기계 검사로 확인\n- 용어 점검 · 3단계 마침 점검(기계 검사) 통과, 화면 MD 머리말에 섹션 링크\n\n[확인 필요]\n- asis에 CID마다 있던 두 번째 프레임(Legend Module 선택 모양)은 같은 CID를 두 곳에 두지 않는 규칙대로 따로 그리지 않고 Case 3 · 4로 보임\n- 기획 진행 표시는 케이스 3이라 asis 값(2026.10.23 검토 완료) 그대로\n\n규칙 점검: 3단계 마침 점검 지킴 / 다르게 한 것 — 채우기 작업 J450 · J451이 실패해(플러그인 응답 없음) 앞 세션이 use_figma로 직접 그림. 화면 나눠 그리기 안 함 - 화면 2개\n\n작업 기준: basis 2026-12-09 15:50 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens))"
