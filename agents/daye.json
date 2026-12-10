@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-10T09:33:06+09:00",
+  "reportAt": "2026-12-10T09:34:06+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
   "version": "0.37.2",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: JOBS J351,J350 · 강도 medium",
-  "statusAt": "2026-12-10T09:33:02+09:00",
+  "status": "idle",
+  "msg": "마지막 처리: JOBS J351,J350 · 컨텍스트 10%",
+  "statusAt": "2026-12-10T09:33:59+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
@@ -544,9 +544,9 @@
       "at": "2026-12-10T09:31:29+09:00",
       "what": "JOBS J351,J350 · 강도 medium",
       "resume": false,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-10T09:33:43+09:00",
+      "ok": true,
+      "sec": 133
     },
     {
       "at": "2026-12-10T09:22:47+09:00",
@@ -741,5 +741,5 @@
       "sec": null
     }
   ],
-  "watcherAt": "2026-12-10T09:31:23+09:00"
+  "watcherAt": "2026-12-10T09:34:03+09:00"
 }
