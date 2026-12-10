@@ -23,13 +23,13 @@ started: 2026-12-10
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-12-10 | 요청자 확인 (2026-12-10) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5 요건 목록 확인 질문 보냄(요청자 확인 Q1 ~ Q15), 답 받으면 "답을 받은 뒤"대로 반영 대기 목록 · 요청자 확인 표 고침 (다시 읽을 곳: `flow/1-requirements.md` 절차 5 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "대상 화면의 반영 대기 항목" · "요청자 확인")
+이어서 작업할 곳: 2단계 · 근거 · 분석 시작
 
 ## 요청
 
@@ -93,20 +93,20 @@ started: 2026-12-10
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 IA 기준 자료 (`ia/change-requests.md` 1 · 3 확정, `ia/ia-screens.csv`) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R01 · TI-STA-07-02-R01 | IA 화면 이름 "소모품 및 시약 사용량 - Chart / Table" (한국어), 화면 타이틀 "Usage & Cost Trend", Figma 화면 이름 "Statistical Analysis" | IA 중메뉴 이름을 Inventory로, 화면 이름은 Usage & Cost Trend - Chart / Table로 (Figma 기준) — 지금 `ia/ia-screens.csv`는 Inventory > Usage & Cost Trend > Chart / Table로 고쳐져 있음 → Q1 | |
-| 1 IA 기준 자료 | Usage & Cost Trend - Chart (TI-STA-07-01) | TI-STA-07-01-R02 | Figma 경로 "Statistical Analysis > Inventory", IA는 Test Analytics 아래 | 메뉴 구조는 Statistical Analysis > Test Analytics / Instrument / Inventory / Event (Figma 기준) — 지금 `ia/ia-screens.csv`는 고쳐져 있음 → Q2 | |
-| 1 IA 기준 자료 | Usage & Cost Trend - Chart (TI-STA-07-01) | TI-STA-07-01-R08 | #0 "Inventory > Usage history", 참고 "LI-IVT-06-T" (T-IOS 화면) | #0 「Inventory > Usage History」, 「참고 : TI-IVT-06-T」 → Q3 | |
-| 2 정책 (POL-STA-006 규칙 4 · POL-TST-003 규칙 1) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R03 · TI-STA-07-02-R03 | Chart "(Unit : USD)" 고정, Table "(Unit : count, USD)" · "$" 고정 | 비용 단위에 「통화는 Policy Setting > Cost Setting에서 고른 통화를 따름 (기본값 USD)」, 화면 예시는 기본값 USD 그대로 → Q4 | |
-| 2 정책 (POL-STA-006 규칙 7) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R04 · TI-STA-07-02-R02 | Chart #5 "검사 항목에 매핑된 … 해당 검사 항목은 비활성화" (TI-STA-04-01에서 복사된 것으로 보임), Table에는 이 조건 없음 | 두 화면 Legend에 「Cost Setting에 단가가 없는 Consumable · Reagent는 Legend에서 고를 수 없도록 비활성」, 화면 예시도 해당 품목 하나를 비활성으로 → Q5 | |
-| 2 정책 (POL-STA-006 규칙 8) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R06 · TI-STA-07-02-R05 | 사용량 단위 "(Unit : count)", 값은 "231 sets(23,100 ea)" | 디스크립션에 「사용량 단위는 count. 품목별 세부 단위(sets, ea)는 Tooltip · Table에서 보여 줌」, 화면 예시 글자도 그렇게 → Q6 | |
-| 3 기준데이터 · 용어 (`glossary/test-items.csv` · `glossary/terms.csv`) | Usage & Cost Trend - Chart (TI-STA-07-01) | TI-STA-07-01-R07 | "Anyplex™II STI-12 Detection" | Anyplex™ II STI-12 Detection → Q7 | |
-| 3 기준데이터 · 용어 | Usage & Cost Trend - Chart (TI-STA-07-01) | TI-STA-07-01-R11 | "소모품/시약", "첫번째 소모품" | Consumable / Reagent, 첫 번째 Consumable → Q8 | |
-| 4 정책 · 논의 결정 (POL-COM-006, DS-0019) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R12 · TI-STA-07-02-R06 | [Export] 파일 형식 | [Export] 설명에 「내보내는 파일 형식은 .csv」 (Chart #6에는 이미 「포맷 : .csv」 있음) → Q9 | |
-| 4 정책 · 논의 결정 (POL-COM-006, DS-0019) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R13 · TI-STA-07-02-R07 | [Export] 「클릭 시 OS 파일 탐색기가 호출되어 사용자가 저장 경로 및 파일명을 지정하여 다운로드」 | 「[Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)」 → Q10 | |
-| 5 점검 발견 (화면 글자 · 디스크립션) | Usage & Cost Trend - Chart (TI-STA-07-01) | TI-STA-07-01-R05 | #5 Default "Consumable 탭 활성화, 첫번째 소모품 선택"인데 화면 예시는 Reagent 드롭다운 "PCR"과 Reagent 제품명 목록 | 기본 화면 예시를 Consumable 탭 · 첫 품목(1000 μL Tip) 선택으로 → Q11 | |
-| 5 점검 발견 | Usage & Cost Trend - Chart (TI-STA-07-01) | TI-STA-07-01-R09 | #2 "Chart 선택 시 꺾은선 그래프로 표출", #3-5는 세로 막대 + 꺾은선 | #2 「Chart 선택 시 Total Usage는 세로 막대, Total Cost는 꺾은선 차트로 표출」 → Q12 | |
-| 5 점검 발견 | Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-02-R04 | Table 화면에 Legend, Date Range, Export 설명 없음 | Table 화면에 Date Range · Legend · [Export] 설명을 넣고 「TI-STA-07-01 #4 · #5 · #6과 같음」 → Q13 | |
-| 6 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R10 | #0 "참고 : TI-STA-05_Skeleton" (TI-STA-05는 Test Forecasting, Skeleton 정의 없음) | #0 「최초 진입 후 데이터를 불러오는 동안 Skeleton 노출 (공통 UX 참고 : COMM-5-k Type 2 Skeleton)」 → Q14 | |
+| 1 IA 기준 자료 (`ia/change-requests.md` 1 · 3 확정, `ia/ia-screens.csv`) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R01 · TI-STA-07-02-R01 | IA 화면 이름 "소모품 및 시약 사용량 - Chart / Table" (한국어), 화면 타이틀 "Usage & Cost Trend", Figma 화면 이름 "Statistical Analysis" | IA 중메뉴 이름을 Inventory로, 화면 이름은 Usage & Cost Trend - Chart / Table로 (Figma 기준) — 지금 `ia/ia-screens.csv`는 Inventory > Usage & Cost Trend > Chart / Table로 고쳐져 있음 → Q1 | 반영 (2026-12-10 요청자 답 Q1) |
+| 1 IA 기준 자료 | Usage & Cost Trend - Chart (TI-STA-07-01) | TI-STA-07-01-R02 | Figma 경로 "Statistical Analysis > Inventory", IA는 Test Analytics 아래 | 메뉴 구조는 Statistical Analysis > Test Analytics / Instrument / Inventory / Event (Figma 기준) — 지금 `ia/ia-screens.csv`는 고쳐져 있음 → Q2 | 반영 (2026-12-10 요청자 답 Q2) |
+| 1 IA 기준 자료 | Usage & Cost Trend - Chart (TI-STA-07-01) | TI-STA-07-01-R08 | #0 "Inventory > Usage history", 참고 "LI-IVT-06-T" (T-IOS 화면) | #0 「Inventory > Usage History」, 「참고 : TI-IVT-06-T」 → Q3 | 반영 (2026-12-10 요청자 답 Q3) |
+| 2 정책 (POL-STA-006 규칙 4 · POL-TST-003 규칙 1) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R03 · TI-STA-07-02-R03 | Chart "(Unit : USD)" 고정, Table "(Unit : count, USD)" · "$" 고정 | 비용 단위에 「통화는 Policy Setting > Cost Setting에서 고른 통화를 따름 (기본값 USD)」, 화면 예시는 기본값 USD 그대로 → Q4 | 반영 (2026-12-10 요청자 답 Q4) |
+| 2 정책 (POL-STA-006 규칙 7) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R04 · TI-STA-07-02-R02 | Chart #5 "검사 항목에 매핑된 … 해당 검사 항목은 비활성화" (TI-STA-04-01에서 복사된 것으로 보임), Table에는 이 조건 없음 | 두 화면 Legend에 「Cost Setting에 단가가 없는 Consumable · Reagent는 Legend에서 고를 수 없도록 비활성」, 화면 예시도 해당 품목 하나를 비활성으로 → Q5 | 반영 (2026-12-10 요청자 답 Q5) |
+| 2 정책 (POL-STA-006 규칙 8) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R06 · TI-STA-07-02-R05 | 사용량 단위 "(Unit : count)", 값은 "231 sets(23,100 ea)" | 디스크립션에 「사용량 단위는 count. 품목별 세부 단위(sets, ea)는 Tooltip · Table에서 보여 줌」, 화면 예시 글자도 그렇게 → Q6 | 반영 (2026-12-10 요청자 답 Q6) |
+| 3 기준데이터 · 용어 (`glossary/test-items.csv` · `glossary/terms.csv`) | Usage & Cost Trend - Chart (TI-STA-07-01) | TI-STA-07-01-R07 | "Anyplex™II STI-12 Detection" | Anyplex™ II STI-12 Detection → Q7 | 반영 (2026-12-10 요청자 답 Q7) |
+| 3 기준데이터 · 용어 | Usage & Cost Trend - Chart (TI-STA-07-01) | TI-STA-07-01-R11 | "소모품/시약", "첫번째 소모품" | Consumable / Reagent, 첫 번째 Consumable → Q8 | 반영 (2026-12-10 요청자 답 Q8) |
+| 4 정책 · 논의 결정 (POL-COM-006, DS-0019) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R12 · TI-STA-07-02-R06 | [Export] 파일 형식 | [Export] 설명에 「내보내는 파일 형식은 .csv」 (Chart #6에는 이미 「포맷 : .csv」 있음) → Q9 | 반영 (2026-12-10 요청자 답 Q9) |
+| 4 정책 · 논의 결정 (POL-COM-006, DS-0019) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R13 · TI-STA-07-02-R07 | [Export] 「클릭 시 OS 파일 탐색기가 호출되어 사용자가 저장 경로 및 파일명을 지정하여 다운로드」 | 「[Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)」 → Q10 | 반영 (2026-12-10 요청자 답 Q10) |
+| 5 점검 발견 (화면 글자 · 디스크립션) | Usage & Cost Trend - Chart (TI-STA-07-01) | TI-STA-07-01-R05 | #5 Default "Consumable 탭 활성화, 첫번째 소모품 선택"인데 화면 예시는 Reagent 드롭다운 "PCR"과 Reagent 제품명 목록 | 기본 화면 예시를 Consumable 탭 · 첫 품목(1000 μL Tip) 선택으로 → Q11 | 반영 (2026-12-10 요청자 답 Q11) |
+| 5 점검 발견 | Usage & Cost Trend - Chart (TI-STA-07-01) | TI-STA-07-01-R09 | #2 "Chart 선택 시 꺾은선 그래프로 표출", #3-5는 세로 막대 + 꺾은선 | #2 「Chart 선택 시 Total Usage는 세로 막대, Total Cost는 꺾은선 차트로 표출」 → Q12 | 반영 (2026-12-10 요청자 답 Q12) |
+| 5 점검 발견 | Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-02-R04 | Table 화면에 Legend, Date Range, Export 설명 없음 | Table 화면에 Date Range · Legend · [Export] 설명을 넣고 「TI-STA-07-01 #4 · #5 · #6과 같음」 → Q13 | 반영 (2026-12-10 요청자 답 Q13) |
+| 6 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Usage & Cost Trend - Chart (TI-STA-07-01) · Usage & Cost Trend - Table (TI-STA-07-02) | TI-STA-07-01-R10 | #0 "참고 : TI-STA-05_Skeleton" (TI-STA-05는 Test Forecasting, Skeleton 정의 없음) | #0 「최초 진입 후 데이터를 불러오는 동안 Skeleton 노출 (공통 UX 참고 : COMM-5-k Type 2 Skeleton)」 → Q14 | 반영 (2026-12-10 요청자 답 Q14) |
 
 ## 근거
 
@@ -130,21 +130,21 @@ started: 2026-12-10
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q1 | 2026-12-10 | 1단계 · 절차 5 (6) | 화면 이름 IA 맞춤 (IA는 이미 고쳐짐) | TI-STA-07-01-R01 · TI-STA-07-02-R01 | | |
-| Q2 | 2026-12-10 | 1단계 · 절차 5 (6) | 메뉴 구조 IA 맞춤 (IA는 이미 고쳐짐) | TI-STA-07-01-R02 | | |
-| Q3 | 2026-12-10 | 1단계 · 절차 5 (6) | #0 Usage History 경로 · 참고 화면 CID | TI-STA-07-01-R08 | | |
-| Q4 | 2026-12-10 | 1단계 · 절차 5 (6) | 비용 통화는 Cost Setting 통화를 따름 | TI-STA-07-01-R03 · TI-STA-07-02-R03 | | |
-| Q5 | 2026-12-10 | 1단계 · 절차 5 (6) | 단가 없는 Consumable · Reagent는 Legend에서 비활성 | TI-STA-07-01-R04 · TI-STA-07-02-R02 | | |
-| Q6 | 2026-12-10 | 1단계 · 절차 5 (6) | 사용량 단위 count · 세부 단위는 Tooltip · Table에서 | TI-STA-07-01-R06 · TI-STA-07-02-R05 | | |
-| Q7 | 2026-12-10 | 1단계 · 절차 5 (6) | Anyplex™II → Anyplex™ II | TI-STA-07-01-R07 | | |
-| Q8 | 2026-12-10 | 1단계 · 절차 5 (6) | 디스크립션 「소모품/시약」 → Consumable / Reagent | TI-STA-07-01-R11 | | |
-| Q9 | 2026-12-10 | 1단계 · 절차 5 (6) | [Export] 파일 형식 .csv 적음 | TI-STA-07-01-R12 · TI-STA-07-02-R06 | | |
-| Q10 | 2026-12-10 | 1단계 · 절차 5 (6) | [Export] 저장 방식 → 브라우저 다운로드 | TI-STA-07-01-R13 · TI-STA-07-02-R07 | | |
-| Q11 | 2026-12-10 | 1단계 · 절차 5 (6) | 기본 화면 예시를 Consumable · 첫 품목 선택으로 | TI-STA-07-01-R05 | | |
-| Q12 | 2026-12-10 | 1단계 · 절차 5 (6) | #2 Chart 모양 설명을 막대 + 꺾은선으로 | TI-STA-07-01-R09 | | |
-| Q13 | 2026-12-10 | 1단계 · 절차 5 (6) | Table 화면에 Date Range · Legend · [Export] 설명 넣음 | TI-STA-07-02-R04 | | |
-| Q14 | 2026-12-10 | 1단계 · 절차 5 (6) | #0 Skeleton 참고를 Common UX Skeleton으로 | TI-STA-07-01-R10 | | |
-| Q15 | 2026-12-10 | 1단계 · 절차 5 (7) | 요건 목록과 흐름대로 진행 (2단계로 넘어감) | 요건 1 | | |
+| Q1 | 2026-12-10 | 1단계 · 절차 5 (6) | 화면 이름 IA 맞춤 (IA는 이미 고쳐짐) | TI-STA-07-01-R01 · TI-STA-07-02-R01 | | 안대로 넣음 (2026-12-10) |
+| Q2 | 2026-12-10 | 1단계 · 절차 5 (6) | 메뉴 구조 IA 맞춤 (IA는 이미 고쳐짐) | TI-STA-07-01-R02 | | 안대로 넣음 (2026-12-10) |
+| Q3 | 2026-12-10 | 1단계 · 절차 5 (6) | #0 Usage History 경로 · 참고 화면 CID | TI-STA-07-01-R08 | | 안대로 넣음 (2026-12-10) |
+| Q4 | 2026-12-10 | 1단계 · 절차 5 (6) | 비용 통화는 Cost Setting 통화를 따름 | TI-STA-07-01-R03 · TI-STA-07-02-R03 | | 안대로 넣음 (2026-12-10) |
+| Q5 | 2026-12-10 | 1단계 · 절차 5 (6) | 단가 없는 Consumable · Reagent는 Legend에서 비활성 | TI-STA-07-01-R04 · TI-STA-07-02-R02 | | 안대로 넣음 (2026-12-10) |
+| Q6 | 2026-12-10 | 1단계 · 절차 5 (6) | 사용량 단위 count · 세부 단위는 Tooltip · Table에서 | TI-STA-07-01-R06 · TI-STA-07-02-R05 | | 안대로 넣음 (2026-12-10) |
+| Q7 | 2026-12-10 | 1단계 · 절차 5 (6) | Anyplex™II → Anyplex™ II | TI-STA-07-01-R07 | | 안대로 넣음 (2026-12-10) |
+| Q8 | 2026-12-10 | 1단계 · 절차 5 (6) | 디스크립션 「소모품/시약」 → Consumable / Reagent | TI-STA-07-01-R11 | | 안대로 넣음 (2026-12-10) |
+| Q9 | 2026-12-10 | 1단계 · 절차 5 (6) | [Export] 파일 형식 .csv 적음 | TI-STA-07-01-R12 · TI-STA-07-02-R06 | | 안대로 넣음 (2026-12-10) |
+| Q10 | 2026-12-10 | 1단계 · 절차 5 (6) | [Export] 저장 방식 → 브라우저 다운로드 | TI-STA-07-01-R13 · TI-STA-07-02-R07 | | 안대로 넣음 (2026-12-10) |
+| Q11 | 2026-12-10 | 1단계 · 절차 5 (6) | 기본 화면 예시를 Consumable · 첫 품목 선택으로 | TI-STA-07-01-R05 | | 안대로 넣음 (2026-12-10) |
+| Q12 | 2026-12-10 | 1단계 · 절차 5 (6) | #2 Chart 모양 설명을 막대 + 꺾은선으로 | TI-STA-07-01-R09 | | 안대로 넣음 (2026-12-10) |
+| Q13 | 2026-12-10 | 1단계 · 절차 5 (6) | Table 화면에 Date Range · Legend · [Export] 설명 넣음 | TI-STA-07-02-R04 | | 안대로 넣음 (2026-12-10) |
+| Q14 | 2026-12-10 | 1단계 · 절차 5 (6) | #0 Skeleton 참고를 Common UX Skeleton으로 | TI-STA-07-01-R10 | | 안대로 넣음 (2026-12-10) |
+| Q15 | 2026-12-10 | 1단계 · 절차 5 (7) | 요건 목록과 흐름대로 진행 (2단계로 넘어감) | 요건 1 | | 이대로 진행 (2026-12-10) |
 
 ## 이 작업의 논의 대상
 
