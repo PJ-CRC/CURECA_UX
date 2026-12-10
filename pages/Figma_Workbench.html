@@ -793,7 +793,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     var dup = {};
     frames.forEach(function(f){
       if (seen[f[0]]) return; seen[f[0]] = 1;
-      var o = { id: f[0], name: f[1], w: f[2], h: f[3], x: +f[4] || 0, y: +f[5] || 0, sec: f[6] ? String(f[6]) : '', secId: f[7] ? String(f[7]) : '', i: pages.length, page: pg.name, pageId: pg.id, editable: !!pg.editable };
+      var o = { id: f[0], name: f[1], w: f[2], h: f[3], x: +f[4] || 0, y: +f[5] || 0, nopos: f[4] == null || f[5] == null, sec: f[6] ? String(f[6]) : '', secId: f[7] ? String(f[7]) : '', i: pages.length, page: pg.name, pageId: pg.id, editable: !!pg.editable };
       o.d1 = pg.id; o.d1l = pg.name + (pg.editable ? '' : ' (작업 페이지 아님)');
       o.d2 = pg.id + '|' + screenOf(f[1]); o.screen = screenOf(f[1]);
       o.d2l = o.screen + (WB.titles[o.screen] ? ' · ' + WB.titles[o.screen] : '');
@@ -900,6 +900,8 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   /* 맨 위 단계 = Figma 페이지(★ 작업 페이지 먼저). 페이지 줄을 누르면 그 페이지 전체가 작업 대상(general)이 되고 하위(화면 ID › 프레임)가 펼쳐진다 */
   var openPg = {};
   function pgFrames(id){ return pages.filter(function(p){ return p.d1 === id; }); }
+  /* 페이지 전체 보기에 그릴 프레임: 자리를 모르는 줄(완료 때 끼워 넣은 새 프레임, x · y가 null)은 빼다(2026-12-10 - 예전에는 0,0에 겹쳐 그렸다) */
+  function pgPlaced(id){ return pgFrames(id).filter(function(p){ return !p.nopos; }); }
   function pgHtml(pg){
     var fs = pgFrames(pg.id), sel = general && cur && cur.d1 === pg.id, here = cur && cur.d1 === pg.id;
     var body = '';
@@ -1139,7 +1141,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   /* ── 페이지 전체 보기: 고른 페이지의 프레임을 Figma 자리(catalog x · y)대로 펼친다. 받아 둔 프레임 캡처를 쓰고(새로 찍지 않음), 없으면 회색 자리 ── */
   var PG = null;   // {id, list, x0, y0, w, h}
   function renderPage(){
-    var list = pgFrames(cur.d1), x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    var list = pgPlaced(cur.d1), x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     if (!list.length) {   // 프레임이 없는 페이지: 빈 화면에 안내 한 줄
       PG = null; $('pgCanvas').style.width = ''; $('pgCanvas').style.height = '';
       $('pgCanvas').innerHTML = '<p class="pg-empty">' + (cur.unknown ? 'Figma에서 이 페이지를 열면 프레임 목록이 들어옵니다.' : '이 페이지에는 프레임이 없습니다.') + (cur.editable ? ' 페이지 전체에 요청하면 Claude가 이 페이지에 새 화면을 만듭니다.' : '') + '</p>';

@@ -1852,16 +1852,15 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   document.addEventListener('click', async function(e){
     var b = e.target.closest('[data-bl],[data-blk],[data-pl],[data-dsnew],[data-dscancel],[data-dans],[data-dfol],[data-dapply],[data-dcancel],[data-dre],[data-dok],[data-dmin],[data-dhold],[data-dunhold],[data-dreopen],[data-drelease],[data-dreapply],[data-dsresend]'); if (!b) return;
     var d = b.dataset;
-    // 상태 바꾸기(2026-12-04): 보류로 미루기(이유 · 다시 볼 때) · 다시 꺼내기(보류 → 논의 중) · 다시 열기(종료 → 논의 중) — plan sub ds-hold · ds-unhold · ds-reopen
+    // 상태 바꾸기(2026-12-04): 보류로 미루기(이유) · 다시 꺼내기(보류 → 논의 중) · 다시 열기(종료 → 논의 중) — plan sub ds-hold · ds-unhold · ds-reopen
     if (b.hasAttribute('data-dhold') || b.hasAttribute('data-dunhold') || b.hasAttribute('data-dreopen')) {
       var sub = b.hasAttribute('data-dhold') ? 'ds-hold' : b.hasAttribute('data-dunhold') ? 'ds-unhold' : 'ds-reopen', lab = { 'ds-hold': '보류로 미루기', 'ds-unhold': '다시 꺼내기', 'ds-reopen': '다시 열기' }[sub];
-      var why = await WB.prompt(planSel + ' ' + lab + '\n' + (sub === 'ds-hold' ? '보류하는 이유를 적어 주세요.' : sub === 'ds-unhold' ? '「논의 중」으로 되돌립니다. 다시 꺼내는 이유가 있으면 적어 주세요(비워도 됩니다).' : '「논의 중」으로 다시 엽니다. 다시 여는 이유를 적어 주세요.'), '', { ok: lab });
+      var why = await WB.prompt(planSel + ' ' + lab + '\n' + (sub === 'ds-hold' ? '보류하는 이유를 적어 주세요(다시 볼 때가 있으면 같이 적어도 됩니다).' : sub === 'ds-unhold' ? '「논의 중」으로 되돌립니다. 다시 꺼내는 이유가 있으면 적어 주세요(비워도 됩니다).' : '「논의 중」으로 다시 엽니다. 다시 여는 이유를 적어 주세요.'), '', { ok: lab });
       if (why == null) return; why = String(why).trim();
       if (sub !== 'ds-unhold' && !why) { WB.alert('이유를 적어 주세요.'); return; }
-      var rv = '';
-      if (sub === 'ds-hold') { rv = await WB.prompt('언제 다시 볼까요? (예: 2027-01 고객 회의, 3단계 끝난 뒤. 비워도 됩니다)', '', { ok: '보내기' }); if (rv == null) return; rv = String(rv).trim(); }
+      /* 「언제 다시 볼까요?」 두 번째 칸은 뺐다(2026-12-10): 비워도 되는 메모라 보류를 한 번 더 막기만 했다. 다시 볼 때는 이유에 같이 적는다 */
       b.disabled = true;
-      addPlanJob(sub, planSel, { reason: why, revisit: rv || undefined, date: today(), by: myName }, planSel + ' ' + lab).then(loadPlanJobs)
+      addPlanJob(sub, planSel, { reason: why, date: today(), by: myName }, planSel + ' ' + lab).then(loadPlanJobs)
         .then(function(){ renderPlan(); toast(lab + '를 보냈습니다. Claude가 상태와 논의 기록을 고칩니다.'); }).catch(function(err){ b.disabled = false; WB.alert(err.message); });
       return;
     }
