@@ -64,7 +64,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
         - <span style="color:red">~~Run-time 데이터가 데이터베이스(혹은 파일)에 저장되는 시점에 해당 데이터를 L-IOS로 전송하여 사용자에게 정보 제공 및 유지보수 기반 정보로 활용~~</span>
         - <span style="color:red">~~Run-time에 기반하여 여러 Module 또는 CFX96 6대에 작업 배정 시, 균등하게 배정하여 특정 Module 또는 Device로의 작업 쏠림 방지~~</span>
 - 페이지네이션 : Type 1 Number
-- 데이터가 없을 때 목록 영역에 No item. 문구 노출
+- 데이터가 없을 때 목록 영역에 No data available. 문구 노출 (COMM-5-g Case 1 No Data)
 - 공통 UX 참고 : COMM-5-g
 - 공통 UX 참고 : COMM-5-l
 - 정책 참고 : POL-EQP-001
@@ -162,7 +162,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 - Date/Time 표기 방법
   - 오늘일 때 : hh:mm:ss(시:분:초)
   - 오늘 이전일 때 : mm-dd(월-일)
-- Event가 없을 때 목록 영역에 No item. 문구 노출
+- Event가 없을 때 목록 영역에 No data available. 문구 노출 (COMM-5-g Case 1 No Data)
 - 정책 참고 : POL-EVT-001
 
 **7-1  [More] 버튼**
@@ -207,7 +207,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | 2 | 상세 제목 · 버튼 | Universal PCR (2) / Management | 기존 원본 (C13) |
 | 3 | Door 표 | Door · Status · Lock Status / Door · Closed · Locked · Unlock | 기존 원본, `glossary/module-units.csv` UniversalPcr Door |
 | 4 | Device 표 | Unit · Connected · Status · Enabled / CFX96 (1) · Connected · Running · Y / CFX96 (2) · Connected · Running · Y / CFX96 (3) · - · - · N / CFX96 (4) · Connected · Running · Y / CFX96 (5) · Connected · Running · Y / CFX96 (6) · Connected · Running · Y | 기존 원본 6행 그대로 |
-| 5 | Storage 표 | Unit · Docking Status · Storage Type · Current Temp. / No item. | 기존 원본 (마침표 C44), Current Temp. 요청자 확인 (C1) |
+| 5 | Storage 표 | Unit · Docking Status · Storage Type · Current Temp. / No data available. | 기존 원본, Current Temp. 요청자 확인 (C1), 빈 문구는 Common UX COMM-5-g Case 1 (LID-COM-MSG-001) |
 | 6 | Waste Bin/Bottle 표 | Unit · Docking Status · Waste Bin/Bottle Status / Waste Bin · - · Available | 기존 원본 (C12 · C14), `glossary/module-units.csv` UniversalPcr WasteBin, `glossary/status-values.csv` 폐기함 |
 | 7 | Event History 표 | Description · Level · Date/Time / Pick up fail · Error · 15:57:20 (3행) / Pick up fail · Error · 04-09 | 기존 원본 4행 그대로 |
 | 3 · 6 | Case 1 조각 (Door 표 · Waste Bin/Bottle 표) | 1-1 Door · Closed · Locked · Unlock / Tip Waste Bin (Upper) · Tip Waste Bin (Lower) · Film Waste Bin (Upper) · Film Waste Bin (Lower) · Liquid Waste Bottle (Upper) · Liquid Waste Bottle (Lower) · - · Available / 1-2 Door (Upper) · Door (Lower) · Door (Rear) · Closed · Locked · Unlock / Waste Bin (Upper) · Waste Bin (Lower) · Liquid Waste Bottle (Upper) · Liquid Waste Bottle (Lower) · - · Available | `glossary/module-units.csv` SamplePretreatment, `glossary/status-values.csv` |
@@ -250,7 +250,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=42
 | Docking Status | 화면 5 · 화면 6 | LID-INS-022 |
 | Storage Type | 화면 5 | LID-INS-023 |
 | Current Temp. | 화면 5 | LID-INS-064 |
-| No item. | 화면 5 · 디스크립션 1 · 디스크립션 7 | LID-INS-054 |
+| No data available. | 화면 5 · 디스크립션 1 · 디스크립션 7 | LID-COM-MSG-001 |
 | Waste Bin/Bottle | 화면 6 | LID-IVT-053 |
 | Waste Bin/Bottle Status | 화면 6 | LID-IVT-010 |
 | Waste Bin | 화면 6 · 케이스 Case 1-2 | LID-IVT-066 |
