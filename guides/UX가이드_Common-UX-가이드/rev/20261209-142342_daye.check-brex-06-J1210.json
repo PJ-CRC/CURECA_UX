@@ -1,0 +1,26 @@
+{
+  "jobId": "J1210",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-10T09:21:48+09:00",
+  "status": "완료",
+  "note": "후보 2개 중 2개 수정 필요 - Module 목록의 빈 목록 문구(No item.)가 바뀐 기준 문구와 다릅니다.\n\n[바뀐 규칙]\n- COMM-5-g Data Table: 빈 목록을 두 경우로 나눔 - 등록된 데이터가 없으면 Case 1 No Data(`No data available.`), 조회 · 검색 결과가 없으면 Case 2 No Results(`No results found.`). SB별 다른 문구는 그 SB에 적음 (20261207-160917_daye → 20261209-142342_daye)\n\n[고칠 화면]\n- TI-INS-02-T: 디스크립션 「No item.」 → `No data available.` (4231:5715)\n- LI-INS-02-T: 디스크립션 「No item.」 → `No data available.` (4235:16516)\n\n[참고]\n- 작업 페이지 「Instrument_tobe(완료)」 글 2,302개에서 빈 목록 문구를 찾아 2건만 나왔습니다. 두 화면 모두 COMM-5-g를 참고로 적고 있습니다.\n- 규칙상 SB에 다른 문구를 적어 두면 그 문구를 쓸 수 있으니, No item.이 의도한 문구면 「반영 안 함」으로 두면 됩니다.\n- 그 밖의 목록 화면(TI-INS-01-T · LI-INS-01-T 등)에는 빈 목록 정의가 없어 대상에서 뺐습니다.",
+  "scope": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "revFrom": "20261207-160917_daye",
+  "text": "「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 컴포넌트 고르는 법 · COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 컴포넌트 고르는 법 · COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 컴포넌트 고르는 법 · COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): COMM-5-g Data Table",
+  "items": [
+    {
+      "nodeId": "4231:5715",
+      "frame": "TI-INS-02-T",
+      "page": "Instrument_tobe(완료)",
+      "change": "Module 목록 디스크립션의 「데이터가 없을 때 목록 영역에 No item. 문구 노출」을 COMM-5-g Case 1 No Data 기준 문구 `No data available.`로 바꿉니다. 이 목록은 검색이 없어 Case 2 No Results는 해당 없습니다. 이 화면만의 문구로 일부러 No item.을 쓴 것이면 그대로 둡니다."
+    },
+    {
+      "nodeId": "4235:16516",
+      "frame": "LI-INS-02-T",
+      "page": "Instrument_tobe(완료)",
+      "change": "Module 목록 디스크립션의 「데이터가 없을 때 목록 영역에 No item. 문구 노출」을 COMM-5-g Case 1 No Data 기준 문구 `No data available.`로 바꿉니다. 이 목록은 검색이 없어 Case 2 No Results는 해당 없습니다. 이 화면만의 문구로 일부러 No item.을 쓴 것이면 그대로 둡니다."
+    }
+  ]
+}

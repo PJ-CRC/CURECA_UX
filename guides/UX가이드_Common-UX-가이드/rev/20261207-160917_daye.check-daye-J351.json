@@ -1,0 +1,26 @@
+{
+  "jobId": "J351",
+  "pc": "DAYE",
+  "by": "정다예",
+  "at": "2026-12-10T09:33:13+09:00",
+  "status": "완료",
+  "note": "후보 7개 중 2개 수정 필요 - 모듈 필터 드롭다운 높이(32px)가 새로 적힌 Dropdown 크기(L 48 · M 38)와 다릅니다.\n\n[바뀐 규칙]\n- 5-d · 5-f · 5-h · 5-j · 5-k · 5-m(1/4) · 5-o · 5-s: Figma에만 있던 동작 · 크기 · Case · 참고 줄을 MD에 옮김(새 정의가 아니라 Figma 정의를 MD에 적은 것)\n- 컴포넌트 줄: Dot Label · Spinner 원본 Group 이름 바로잡음, Expand Button에 Type=Close 더함\n- 쓰인 컴포넌트: Common UX 예시의 사용 중지 컴포넌트 교체 반영(3-a(1/2) Dropdown/Item, 5-o Tab/Underline)\n(20261207-111159_daye → 20261207-160917_daye)\n\n[고칠 화면]\n- TI-INS-02-T: 모듈 필터 Dropdown/48(32px) → Dropdown Type=Basic · Size=M(38px) (274:10234)\n- LI-INS-02-T: 같은 드롭다운 같은 수정 (274:11860)\n\n[참고]\n- 작업 페이지 「Instrument Ⓛ / Ⓣ _re 2」 화면 7개의 인스턴스 1,426개를 봤습니다. 다른 드롭다운(Size=M 38px) · Outline Container Tab(M 48px)은 크기 규칙과 같습니다.\n- 팝업: TI-INS-02-01-P는 Cancel + Save(Case 2), LI-INS-02-01-P는 X + OK(Case 1)로 새 Case 줄과 맞습니다. LI-INS-01-P는 빈 섹션입니다.\n- Chip · Date Calendar · Spinner · Expand Button은 이 페이지에 없습니다. 반영 대기 줄은 없어(수정본에 작업 ID 없음) Figma에서 찾았습니다.\n- 높이 32px 필터가 의도한 것이면 「반영 안 함」으로 두면 됩니다.",
+  "scope": "",
+  "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+  "revFrom": "20261207-111159_daye",
+  "text": "「Common UX」 Figma에만 있던 정의 줄(동작 · 크기 · Case · 참고)을 MD에 옮김: 5-d · 5-f · 5-h · 5-j · 5-k · 5-m(1/4) · 5-o · 5-s (요청: Common UX MD ↔ Figma 검토에서 Figma에만 있던 정의 줄 옮기기 (정다예 채팅 2026-12-07))\n「Common UX」 컴포넌트 줄: Dot Label · Spinner 원본 Group 이름을 실제 자리로, Expand Button에 Type=Close(전체 화면에서 돌아오는 X) 더함 (요청: Common UX MD ↔ Figma 검토 남은 곳 (정다예 채팅 2026-12-07))\n「Common UX」 쓰인 컴포넌트: Figma 예시의 사용 중지 컴포넌트를 바꾼 것 반영(3-a(1/2) Dropdown/Item, 5-o Tab/Underline) (요청: Common UX 예시 화면 사용 중지 컴포넌트 바꾸기 (정다예 채팅 2026-12-07))",
+  "items": [
+    {
+      "nodeId": "274:10234",
+      "frame": "TI-INS-02-T",
+      "page": "Instrument Ⓛ / Ⓣ _re 2",
+      "change": "Module List 오른쪽 모듈 필터 드롭다운(「All Modules」)이 Dropdown/48 인스턴스로 높이 32px입니다. COMM-5-h Type 1 Basic Dropdown 크기(L 48px · M 38px)에 맞게 Dropdown(Type=Basic, Size=M) 38px로 바꿉니다."
+    },
+    {
+      "nodeId": "274:11860",
+      "frame": "LI-INS-02-T",
+      "page": "Instrument Ⓛ / Ⓣ _re 2",
+      "change": "Module List 오른쪽 모듈 필터 드롭다운(「All Modules」)이 Dropdown/48 인스턴스로 높이 32px입니다. COMM-5-h Type 1 Basic Dropdown 크기(L 48px · M 38px)에 맞게 Dropdown(Type=Basic, Size=M) 38px로 바꿉니다."
+    }
+  ]
+}
