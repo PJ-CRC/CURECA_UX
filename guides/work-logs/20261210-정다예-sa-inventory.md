@@ -284,6 +284,31 @@ started: 2026-12-10
 
 ## 언어셋
 
+4단계 절차 4 (2026-12-10). 공통 글자 규칙으로 두 화면 표를 훑음: 규칙과 다른 글자 없음 (타이틀 · 항목명은 단어마다 대문자, 품목 이름 · 단위는 규칙을 적용하지 않는 글자). 비슷한 글자 · 번역이 다른 글자 없음 → 요청자 확인에 더한 줄 없음.
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-STA-07-01 화면 3-1 (C6, 바뀌기 전 `{n} sets({m} ea)`가 케이스 Case 1-1에 남아 있음) | LID-IVT-130 | {n} ea | - (단위, 미번역) | 있음 |
+| 신규 | TI-STA-07-01 케이스 Case 1-1 · Case 2 4-2 (C8, 바뀌기 전 `Anyplex™II STI-12 Detection`은 언어셋 DB에 없음) | LID-IVT-099 | Anyplex™ II STI-12 Detection | - (시약 이름, 미번역) | 있음 |
+| 제거 | TI-STA-07-01 케이스 Case 2 4-2 (C26) | LID-IVT-082 | ASL Standard Tube | - (제거) | 있음 (기준 밖, CID에 이 화면 없음) |
+| 신규 | TI-STA-07-02 화면 4 (C28) | LID-SPT-024 | Sample Preparation | - (분류 이름, 미번역) | 있음 |
+| 신규 | TI-STA-07-02 화면 4 (C28) | LID-IVT-080 · LID-IVT-083 · LID-IVT-057 · LID-IVT-084 · LID-IVT-085 · LID-IVT-081 | LB Tub (Prep) · PBS Standard Tube · PBS Tub · Prelyser Standard Tube · Saline Standard Tube · Saline Tub (6개) | - (시약 이름, 미번역) | 있음 |
+| 제거 | TI-STA-07-02 화면 4 (C28, asis 예시 목록 `screens/asis/statistical-analysis/TI-STA-07-02.md` Legend) | LID-SPT-033 · LID-IVT-096 · LID-IVT-097 · LID-IVT-098 · LID-IVT-095 · LID-IVT-091 · LID-IVT-092 · LID-IVT-093 · LID-IVT-103 · LID-IVT-094 | PCR · Allplex™ Respiratory Panel 1 · 2 · 3 · Allplex™ PneumoBacter Assay · Allplex™ GI-Bacteria(I) · (II) Assay · Allplex™ GI-Virus Assay · Allplex™ GI-Parasite Assay · Allplex™ HPV28 Detection (10개) | - (제거) | 있음 (기준 밖, CID에 이 화면 없음) |
+| 제거 | TI-STA-07-02 화면 4 (C28, asis 예시 목록) | | Anyplex™II STI-12 Detection | - (제거) | 없음 |
+| DB 맞춤 (CID 추가) | TI-STA-07-01 | LID-IVT-001 · LID-SPT-024 · LID-SPT-025 · LID-SPT-033 · LID-SPT-020 · LID-SPT-031 · LID-IVT-058 · LID-IVT-056 · LID-IVT-070 · LID-IVT-071 · LID-IVT-089 · LID-IVT-090 · LID-IVT-072 · LID-IVT-080 · LID-IVT-083 · LID-IVT-057 · LID-IVT-084 · LID-IVT-085 · LID-IVT-081 · LID-IVT-101 · LID-IVT-102 · LID-IVT-091 · LID-IVT-092 · LID-IVT-103 · LID-IVT-093 · LID-IVT-094 · LID-IVT-095 · LID-IVT-096 · LID-IVT-097 · LID-IVT-098 | 30개 | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-STA-07-02 | LID-IVT-001 | 1개 | DB 그대로 | 있음 |
+| DB 맞춤 (추가) | TI-STA-07-01 케이스 Case 1-1 · TI-STA-07-02 화면 1 · 화면 2-2 | | {n} sets({m} ea) | - (단위, 미번역) | 없음 |
+| DB 맞춤 (제거) | TI-STA-07-01 (DB 비고: 달력 요일 / X축 요일) | LID-STA-010 | Tue | - (제거) | 있음 |
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| {n} sets({m} ea) | txt | - | - | - | - | - | AI 번역 | - |
+
+- 바뀌지 않은 글자(Usage & Cost Trend · Chart · Table · Export · Usage · Cost · Total Usage · Total Cost · Unit : count · Unit : USD · Unit : count, USD · Date Range · Daily · Monthly · Legend · Consumable · Reagent)는 기준(메뉴 파일 CID 칸에 이 화면이 있는 줄)과 같아 옮기지 않고 화면 MD에 ID만 채움.
+- UI팀에 넘길 것: 만들지 않음 (요건 1 UI 작업 줄 `대상 아님`, 요청자 확인 Q21).
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
