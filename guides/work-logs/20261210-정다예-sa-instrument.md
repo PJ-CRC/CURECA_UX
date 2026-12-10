@@ -29,7 +29,7 @@ started: 2026-12-10
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · TI-STA-05-01 · 05-02 · Case 그림, TI-STA-06-01부터 그릴 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · 4-4 · 4-5 · 4-7 · flow/3-design.md 4-4 · 4-6 / 작업 기록 "설계" 컴포넌트 없이 그린 요소 · "질문 대기" · "변경 확인")
+이어서 작업할 곳: 3단계 · TI-STA-05-01 · 05-02 · 06-01 · Case 그림, TI-STA-06-02 그릴 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · 4-4 · 4-5 · 4-7 · flow/3-design.md 4-4 · 4-6 / 작업 기록 "설계" 컴포넌트 없이 그린 요소 · "질문 대기" · "변경 확인")
 
 ## 요청
 
@@ -230,7 +230,7 @@ started: 2026-12-10
 | --- | --- | --- | --- | --- | --- |
 | Run-time Trend - Chart (TI-STA-05-01) · L 없음 | 3 | 1 | [5890:2](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-2) | [5890:3](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-3) | 그림 (2026-12-10) · Case [5898:1646](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5898-1646) |
 | Run-time Trend - Table (TI-STA-05-02) · L 없음 | 3 | 1 | [5902:1838](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5902-1838) | [5902:1839](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5902-1839) | 그림 (2026-12-10) · Case [5906:2084](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5906-2084) |
-| Error Rate Trend - Chart (TI-STA-06-01) · L 없음 | 3 | 1 | | | |
+| Error Rate Trend - Chart (TI-STA-06-01) · L 없음 | 3 | 1 | [5910:2493](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5910-2493) | [5910:2494](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5910-2494) | 그림 (2026-12-10) · Case [5912:3256](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5912-3256) |
 | Error Rate Trend - Table (TI-STA-06-02) · L 없음 | 3 | 1 | | | |
 
 ### 컴포넌트 없이 그린 요소
@@ -251,6 +251,10 @@ started: 2026-12-10
 | Case 1 기준 세로선 (점선, 데이터 없는 틀) | Tooltip을 가리키는 세로선과 조각 안 작은 Tooltip | TI-STA-05-01/Case Case 1 | 기존 화면에서 따옴 | 125×306 · 벡터 1 · 틀 1 | [5898:1877](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5898-1877) |
 | Case 5 ~ 7 화면 조각 (차트 · 합계 영역) | N대 · Unit 1대 · 2대 이상 Module 화면의 차트 · 합계 | TI-STA-05-01/Case Case 5 ~ 7 | 기존 화면에서 따옴 (같은 CID 다른 모양 프레임 3543:439821 · 440692 · 440914, 조회 영역은 Common UX로 다시 그림) | 차트 · 날짜 축 · 꺾은선 4 · 합계 (Case 7 합계 값 C27, 합계 칸 160 → 175: Inter로 바꿔 글자가 잘려 넓힘, 결정표 3-5 ②) | [5900:1937](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5900-1937) · [5900:2163](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5900-2163) · [5900:2406](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5900-2406) |
 | 콘텐츠 영역 바탕 · 데이터 영역 바탕 · 화면 제목 · 영역 제목 · 단위 글 | TI-STA-05-01과 같은 요소 | TI-STA-05-02 화면 전체 · Case 1 ~ 3 | 기존 화면에서 따옴 (TI-STA-05-01 줄과 같음) | TI-STA-05-01 줄과 같음 (합계 표 · 표는 Table/Header Cell · Table/Cell로 다시 그림) | [5902:1839](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5902-1839) · [5906:2084](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5906-2084) |
+| Error Rate 차트 (꺾은선 차트) | 일자별 누적 Error Rate 꺾은선과 Y축 눈금 | TI-STA-06-01 #3-2 · #3-3 | 기존 화면에서 따옴 · Common UX에 없음 (차트 Type 없음) | 눈금 1070×677 · 눈금 줄 6 (30% ~ 0%) / 꺾은선 4 + 점 7씩 → 14일이라 점 14씩 (C3), 날짜 축은 TI-STA-05-01 것 | [5910:2904](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5910-2904) · [5910:2972](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5910-2972) |
+| 누적 Error Rate 영역 (글자 묶음) | Module · Unit별 누적 Error Rate | TI-STA-06-01 #3-4 | 기존 화면에서 따옴 · Common UX에 없음 (합계 Type 없음) | 160×753 · 이름 · 값 4쌍 · 색 막대 4 (이름 줄바꿈을 한 줄로, C12) | [5910:2923](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5910-2923) |
+| 영역 점선 표시 · 바탕 · 화면 제목 · 영역 제목 · 단위 글 | TI-STA-05-01과 같은 요소 | TI-STA-06-01 | 기존 화면에서 따옴 (TI-STA-05-01 줄과 같음) | 점선 5개는 TI-STA-06-01 원본 자리 그대로 | [5910:2494](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5910-2494) |
+| Case 1 · 2 화면 조각 · 기준 세로선 | Tooltip이 뜨는 화면 · Legend 전체 해제 화면 | TI-STA-06-01/Case Case 1 · 2 | 기존 화면에서 따옴 · Tooltip/Table로 바꿀 여지: 조각 안 작은 Tooltip | 969×560 · 970×561 · 원본 그룹 그대로 (글자 Inter로, 이름 띄어 씀 C12) | [5912:3256](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5912-3256) |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
@@ -266,6 +270,7 @@ started: 2026-12-10
 - 규칙에 없어 판단한 곳: Case 3 펼친 Dropdown 목록은 Dropdown/List(L, 5칸)로 그려 처음 5개만 보임(COMM-5-h 「목록은 5개 높이까지, 넘치면 스크롤」), 원본은 8개 · 6개를 모두 그렸음
 - 규칙에 없어 판단한 곳: Legend 선택 표시는 Square Checkbox(원본 네모 체크), Module / Unit은 Daily / Monthly와 같은 Square Filled · Outlined (SA Inventory TI-STA-07-01 3단계 모양)
 - 규칙에 없어 판단한 곳: TI-STA-05-02 Case 1 ~ 3 표 첫 열(Module · Unit)은 이름이 잘리지 않게 넓히고(170 → 210 · 300 · 215) 날짜 열은 남은 너비를 나눔, Case 2 합계 표 머리는 두 줄로 줄바꿈 (POL-STA-003 「열 개수에 따라 균등 분할」은 합계 표만)
+- 규칙에 없어 판단한 곳: TI-STA-06-01 #3-3 Q1 라벨은 오른쪽 · 왼쪽 · 위가 글 · 번호에 겹쳐 번호 아래(5px)에, #4 · #5 라벨은 왼쪽이 누적 Error Rate 글을 가려 번호 위(5px)에 둠
 
 ## 질문 대기
 

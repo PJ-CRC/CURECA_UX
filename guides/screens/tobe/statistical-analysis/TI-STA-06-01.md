@@ -14,7 +14,7 @@ policies: [POL-STA-001, POL-STA-002, POL-STA-003, POL-STA-006, POL-EQP-010, POL-
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5910-2493
 ---
 # TI-STA-06-01 Error Rate Trend - Chart
 
