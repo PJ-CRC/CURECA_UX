@@ -2,8 +2,8 @@
   "id": "daye_R022",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-10T16:05:58+09:00",
+  "status": "완료",
+  "at": "2026-12-10T16:10:11+09:00",
   "createdAt": "2026-12-10T15:51:14+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,11 +18,31 @@
   "type": "요청",
   "layout": "",
   "text": "이어서 진행",
-  "note": "4단계 마침(UX 확정 · 언어셋 정리 · UI 확정 해당 없음), 5단계 완료 진행 중",
-  "shot": "",
-  "shots": [],
+  "note": "케이스 3 · 4 ~ 5단계 · 20261210-정다예-sa-inventory — Statistical Analysis > Inventory 옮겨 다시 그리기 작업을 끝냈습니다 (작업 기록 끝남)\n\n**4단계 수정 · 확인**\n- UX 확정 (2026-12-10) · 내부 검토 반영: R021에 받은 답 Q20(UX 확정) · Q21(UI 작업 대상 아님)을 반영\n- 기계 검사 한 번 더: 절차 1번 기계 검사 뒤 고친 화면이 없어 묻지 않음\n- 업데이트 메모: TI-STA-07-01 · TI-STA-07-02에 「재설계 후 변경 내역」 메모 만듦 (회색, 변경 확인 `맞음` · `O` 줄)\n- 화면 MD · 작업 기록에 basis (2026-12-10 16:02 · history d314cb79c) 적음\n- 언어셋 정리: 신규 4줄 · 제거 3줄 · DB 맞춤 4줄, 화면 MD Language ID 채움\n- UI 확정 해당 없음 (UI 작업 줄 `대상 아님`), UI팀에 넘길 것 만들지 않음\n\n**5단계 완료**\n- IA: 해당 없음 (이미 고쳐짐)\n- 반영 대기: TI-STA-07-01-R01 ~ R13 · TI-STA-07-02-R01 ~ R07 (20개) `반영 완료` → closed.md\n- User Type · L-IOS Client Mode: 해당 없음 (권한 표와 같음)\n- 정책: POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit 추가, DS-0061 `종료`\n- 언어셋 원본: statistical-analysis.md 재사용 줄 31개 · 새 줄 LID-STA-068 `{n} sets({m} ea)` · LID-IVT-001 CID 더함 · LID-STA-010 CID에서 TI-STA-07-01 뺌\n- 화면 변경 이력: 2줄 · Alert / Confirm: 해당 없음\n\n[참고]\n- 이 요청(R022)은 R021과 같은 작업 기록이라 R021의 마지막 답(Q20 · Q21)을 써서 이어 갔습니다. R021은 그대로 「대기」로 남아 있으니 지워도 됩니다.\n- 기준데이터가 basis_start(11:05) 뒤에 바뀌었으나 다른 작업의 언어셋 DB 반영뿐이라 이 작업 화면에는 영향이 없습니다.\n\n규칙 점검: 4단계 · 5단계 마침 점검 지킴. 화면 나눠 그리기 안 함 - 메모 2개만 더함\n작업 기준: basis 2026-12-10 16:02 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "shot": "shots/daye_R022.jpg",
+  "shots": [
+    {
+      "file": "shots/daye_R022.jpg",
+      "nodeId": "5798:75",
+      "frame": "TI-STA-07-01"
+    },
+    {
+      "file": "shots/daye_R022-2.jpg",
+      "nodeId": "5810:1052",
+      "frame": "TI-STA-07-02"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "5798:75",
+      "name": "TI-STA-07-01"
+    },
+    {
+      "nodeId": "5810:1052",
+      "name": "TI-STA-07-02"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [],
