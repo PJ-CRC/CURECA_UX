@@ -82,6 +82,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
     - 선택한 필터 조건(기간, 항목)에 따른 사용량 합계
   - Total Cost
     - 선택한 필터 조건(기간, 항목)에 따른 비용 합계
+  - <span style="color:red">데이터가 없으면 '-'로 노출</span>
 - 공통 UX 참고 : COMM-5-g
 - 정책 참고 : POL-STA-006
 
@@ -118,6 +119,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
     - 좌측 Y축 기준의 단일 세로 막대 차트 형태로 <span style="color:red">노출</span>
   - Total Cost
     - 우측 Y축 기준의 단일 꺾은선 차트 형태로 <span style="color:red">노출</span>
+  - <span style="color:red">데이터가 없으면 눈금만 노출</span>
 - 케이스 참고 : TI-STA-07-01/Case > Case 1
 - 공통 UX 참고 : COMM-5-v
 - 정책 참고 : POL-STA-003, POL-STA-006
@@ -144,6 +146,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
 **5  통계 대상(<span style="color:red">Consumable</span> 또는 <span style="color:red">Reagent</span>) 선택 영역 : Legend**
 - Default
   - Consumable <span style="color:red">Tab</span> 활성화, 첫 번째 <span style="color:red">Consumable</span> 선택 (단일 선택)
+  - <span style="color:red">Reagent Tab 선택 시 첫 번째 분류(Sample Preparation)의 첫 번째 Reagent 선택</span>
   - <span style="color:red">Cost Setting에 단가가 없는 Consumable · Reagent는 Legend에서 고를 수 없도록 비활성</span>
 - 동작
   - 최소 1개가 선택되어야 함 (전체 해제 X)
@@ -152,7 +155,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
 - <span style="color:red">노출</span> 항목
   - <span style="color:red">Legend 항목은 Common UX 정렬 규칙대로 노출 (정렬 규칙이 없으면 오름차순)</span>
 - 케이스 참고 : TI-STA-07-01/Case > Case 2
-- 공통 UX 참고 : COMM-4-b, COMM-5-c, COMM-5-h, COMM-5-q
+- 공통 UX 참고 : COMM-4-b, COMM-5-h, COMM-5-q, <span style="color:red">COMM-5-s</span>
 - 정책 참고 : POL-STA-003, POL-STA-006
 
 **6  [Export] 버튼**
