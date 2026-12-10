@@ -157,7 +157,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Current Password | 케이스 Case 1-2 | LID-CPW-002 |
 | New Password | 케이스 Case 1-2 | LID-LOG-013 |
 | Confirm New Password | 케이스 Case 1-2 | LID-LOG-020 |
-| Enter your current password | 케이스 Case 1-2 | |
+| Enter your current password | 케이스 Case 1-2 | LID-CPW-003 |
 | Please enter a valid password | 케이스 Case 1-2 | LID-LOG-014 |
 | Repeat the password | 케이스 Case 1-2 | LID-LOG-021 |
 | Please enter a valid email address. | 케이스 Case 2-1 | LID-CPW-009 |
