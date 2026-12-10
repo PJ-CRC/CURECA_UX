@@ -3,7 +3,7 @@
   "kind": "request",
   "team": "cureca",
   "status": "보류",
-  "at": "2026-12-10T11:10:33+09:00",
+  "at": "2026-12-10T11:18:10+09:00",
   "createdAt": "2026-12-10T11:04:13+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "Statistical Analysis ㄴ Inventory 메뉴 옮겨줘(케이스3) / 이전 작업물: SA_Inventory_asis (https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-458530)",
-  "note": "Claude 5시간 사용량이 94%라 처리하지 않았습니다(14:10 초기화). 사용량이 초기화된 뒤 다시 요청하세요.\n\n작업 기준: basis 2026-12-10 11:05 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 3 · 2단계 · 20261210-정다예-sa-inventory — 1단계 답(Q1 ~ Q15 모두 안대로, 진행)을 반영하고 2단계 근거 · 분석을 마쳤습니다. 정책을 하나 정해 주셔야 해서 확인을 받습니다.\n\n**[2단계] 근거를 확인해 주세요**\n작업 기록 20261210-정다예-sa-inventory · 출처 R021 · 지나가는 단계 1 → 2 → 3 → 4 → 5\n\n**1. 읽은 강도** — 요건 1: 케이스 3(다시 그리기). 두 화면에 걸린 정책 7개(POL-STA-001 · 002 · 003 · 006, POL-TST-003, POL-INV-006, POL-COM-006), 권한 표, 기준데이터(Consumable · PCR 시약 · 검사 항목), 논의 대상 DS-0019 · DS-0059(둘 다 종료)를 읽음. 디스크립션에 Alert · Toast 코드는 없음\n\n**2. 기존 화면이 정책 · 기준데이터와 다른 곳** (3단계에서 기준 자료대로 그리고 4단계에서 확인받음)\n- Chart 화면 #4 Date Range: Monthly → Daily로 바꿀 때 종료일을 「종료월 말일과 어제 중 이른 날짜」로, 90일은 종료일 포함 (POL-STA-002 규칙 3 · 4)\n- 두 화면 Legend 항목 순서: Common UX 정렬 규칙, 없으면 오름차순 (POL-STA-003 규칙 10)\n- 두 화면 Legend: Consumable 탭 「Sample Preparation」 묶음의 PBS · Saline · Prelyser Standard Tube, PBS · Saline Tub, LB Tub (Prep)는 기준데이터에서 Reagent라 Reagent 탭으로 옮김 (consumables.csv)\n- 두 화면 Legend: ASL Standard Tube는 기준데이터에 없음 → 기존대로 그리고 4단계에서 질문\n- Chart 화면: 데이터가 없을 때 차트 · 합계 표 모습이 어디에도 정해져 있지 않음 → 4단계에서 질문\n\n**3. 정책 수정 범위** — 1건 (아래 Q16, 논의 대상 DS-0061)\n**4. 영향 화면 (2단계에서 더한 것)** — 없음. 정책으로 찾은 화면이 모두 이 작업 화면이거나 다른 작업에서 이미 반영 중\n**5. 요건 목록에 더한 화면** — 없음\n\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n**[답해 주실 것]**\n\nQ16 정책서 > POL-STA-006 Usage & Cost Trend 산출 기준 (정의) — 사용 이력 한 줄을 무엇 단위로 셀까요?\n  - 이대로 결정 (추천, Usage History 정책과 같게)\n      고르면: 「Inventory Usage History와 같은 이력(POL-INV-006 규칙 2). Instrument가 Consumable·Reagent를 쓰고 폐기한 시점에 Unit, Barcode, Usage, Date/Time 단위로 남긴 행」. 두 화면 #0 산출식도 이 문장으로\n  - 논의 중으로 둠\n      고르면: 정책은 지금 문장(Barcode, Usage, Date/Time) 그대로, 화면은 지금 정책대로 그리고 질문 대기로 표시\n  POL-STA-006은 「Usage History와 같은 이력」이라면서 Unit을 빼고 적었고, Usage History 정책(POL-INV-006 규칙 2)은 Unit을 넣어 한 줄을 만듭니다.\n  근거: DS-0061, POL-STA-006 정의, POL-INV-006 규칙 2 · 8\n\n**[모아 둔 질문]**\n\nQ17 Legend PCR 제품 「STI-12」 이름 띄어쓰기를 어느 기준데이터에 맞출까요?\n  - Anyplex™ II STI-12 Detection (추천, 1단계 Q7 답 · 같은 제품군 Anyplex™ II HPV HR · STI-7e도 띄어 씀)\n      고르면: 화면은 1단계 답대로 띄어 쓰고, pcr-reagents.csv 표기를 5단계에서 맞춥니다\n  - Anyplex™II STI-12 Detection\n      고르면: 화면을 붙여 쓰고, 1단계 Q7(반영 대기 TI-STA-07-01-R07)은 「바꾸지 않음」으로 바꿉니다\n  검사 항목 기준데이터(test-items.csv)는 띄어 쓰고, PCR 시약 기준데이터(pcr-reagents.csv)는 붙여 씁니다.\n  근거: glossary/test-items.csv STI-12, glossary/pcr-reagents.csv, TI-STA-07-01-R07\n\nQ18 3단계(화면 설계)로 넘어갈까요?\n  - 넘어감\n      고르면: To-Be 화면 MD 두 개를 쓰고 SA_Inventory_tobe 페이지에 그립니다\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 근거를 고칩니다\n\n규칙 점검: 1단계 마침 점검 통과(요청자 확인 2026-12-10), 2단계 절차 1 ~ 5 지킴, 절차 6 답 기다림\n작업 기준: basis 2026-12-10 11:05 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens\n",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q16 ~ Q18에 답해 주세요",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-10T11:10:20+09:00",
