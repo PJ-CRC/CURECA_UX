@@ -1,119 +1,282 @@
 ---
-cid:
+cid: TI-STA-07-01
 pair_cid:
-tl_relation:   # 동일 | 권한 차이 | 기능 추가 | 단독
-title:
-path:
-type:          # Page | Popup | Tab
-version:       # X.Y.ZZ. 케이스 1 · 2는 4단계 UX 확정 때 요청자가 정한 값(그 전까지 케이스 1은 기존 Ver, 케이스 2는 비움), 케이스 3은 기존 화면의 Ver 그대로 (reference-rules/description.md 7절 "화면 정보에 적는 값")
-date:          # YYYY.MM.DD. 케이스 3은 기존 화면의 Date 그대로, 케이스 1 · 2는 작성일
-author:        # 케이스 3은 기존 화면 담당자 그대로, 케이스 1 · 2는 요청자
-client_mode: [] # L-IOS 화면만. user_type과 함께 원본은 권한 · 모드 표(policy/permission-matrix.csv · client-mode-matrix.csv)이고 표 값을 적음(줄 찾는 법은 flow/2-evidence.md "경로 분기 기준마다 읽는 것"의 케이스 3 줄). 표에 없으면 질문 대기로 두고 4단계 답을 적음. 표는 5단계에서 맞춤
-user_type: []
-policies: []   # 정책 ID. 작업 완료 전인 결정으로 그렸으면 "POL-EQP-004 · DS-0012"처럼 논의 대상 ID를 함께 적고, 5단계(완료) 반영 뒤 뗌
-basis:         # 화면 기준: 시각 · history 커밋 (reference-rules/work-log.md "작업 기준")
-basis_versions: # 문서마다 basis 시각 전에 마지막으로 바뀐 때 (rules · policy · glossary · screens · common_ux 모두 @날짜)
-source: tobe   # To-Be 화면 MD. 작업방에 그렸는지는 머리말 figma로 가름
-figma:         # 작업방의 이 CID 섹션 링크
+tl_relation: 단독   # 동일 | 권한 차이 | 기능 추가 | 단독
+title: Usage & Cost Trend - Chart
+path: Statistical Analysis > Inventory
+type: Tab          # Page | Popup | Tab
+version: 2.1.14
+date: 2026.10.30
+author: 정다예
+client_mode: []
+user_type: [Service, Admin, User]
+policies: [POL-STA-001, POL-STA-002, POL-STA-003, POL-STA-006 · DS-0061, POL-TST-003, POL-INV-006 · DS-0061, POL-COM-006]
+basis:
+basis_versions:
+source: tobe
+figma:
 ---
-# CID 화면 이름
+# TI-STA-07-01 Usage & Cost Trend - Chart
 
-- T/L 차이:
-- 호출하는 화면: [CID] 화면 이름 (어디서 → 어디로)
-- 호출되는 곳: (공통 Popup이면 호출 위치 목록)
+- T/L 차이: T-IOS 단독 (IA에 L 짝 없음)
+- 호출하는 화면: [TI-STA-07-02] Usage & Cost Trend - Table ((2) Table 선택)
+- 호출되는 곳: LNB > Statistical Analysis > Inventory (Tab Usage & Cost Trend, View Chart), [TI-STA-07-02] Chart 선택
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
 ## 디스크립션
 
-<!-- 원본입니다. Figma 패널에 그대로 들어갑니다. 쓰는 법은 reference-rules/description.md, 작성예시문서는 examples/description-samples.md.
-     바뀐 글 표시(빨간 글씨 · 빨간 취소선)는 reference-rules/description.md 7절 "바뀐 글 표시"의 HTML 태그로 적습니다.
-     코드(화면 · 케이스 · Alert · Confirm · Toast · Common UX · 정책)는 화면 MD에 색을 적지 않습니다. Figma 패널에서만 파란색으로 칠합니다(reference-rules/description.md 7절 "참고 코드 표시").
-     아래는 모양 예시입니다. 실제 내용으로 바꿔 씁니다. -->
-
-**0  ○○ 화면**
+**0  Inventory _ Usage & Cost Trend 화면**
 - 정의
-  - 내용
+  - 사용자가 조회한 기간 내 <span style="color:red">Consumable/Reagent</span>별 사용량 및 비용 정보 제공
 - 동작
-  - 내용
-- User Type : 
-- L-IOS Client Mode : (L-IOS 화면에만 씀)
+  - 최초 진입 후, <span style="color:red">데이터를 불러오는 동안 Skeleton 노출</span>
+- 데이터 산출식 (Inventory > Usage <span style="color:red">History</span>와 동일)
+  - 장비가 사용 후 폐기하는 시점기준으로 이력 관리
+  - <span style="color:red">Unit + </span>Barcode + Usage<span style="color:red"> + </span>Date/Time 기준 Row 생성
+- User Type : Service, Admin, User
+- 화면 참고 : <span style="color:red">TI-IVT-06-T</span>
+- 공통 UX 참고 : COMM-5-k
+- 정책 참고 : POL-STA-001, POL-STA-006, POL-INV-006
 
-**1  ○○ 영역**
+**1  통계 지표 정보 영역(Tab)**
+- Default
+  - 최초 화면 진입 시 첫번째 <span style="color:red">Tab</span>을 기본 선택 상태로 노출
+- Tab <span style="color:red">노출</span> 항목
+  - Usage & Cost Trend
+- 공통 UX 참고 : COMM-5-s
+- 정책 참고 : POL-STA-001
+
+**2  차트 형태 영역(Segmented Control)**
+- Default
+  - 최초 화면 진입 시 <span style="color:red">Chart</span>를 기본 선택 상태로 노출
+- 동작
+  - Chart 선택 시 <span style="color:red">Total Usage는 세로 막대, Total Cost는 꺾은선 차트로 노출</span>
+    - 화면 참고 : TI-STA-07-01
+  - Table 선택 시 표로 <span style="color:red">노출</span>
+    - 화면 참고 : TI-STA-07-02
+- 공통 UX 참고 : COMM-5-s
+- 정책 참고 : POL-STA-001
+
+**3  사용량 및 비용 추이 통계 영역**
 - 정의
-  - 내용
-- 공통 UX 참고 : 
-
-**1-1  항목 이름(Dropdown)**
-- 기능 : 
-- Default : 
-- 드롭다운 리스트 항목
-  - 내용
-- 공통 UX 참고 : 
-
-**2  ○○ 리스트**
-- 정의 : 
-- 정렬
-  - Default : 
-- 컬럼 항목
-  - 컬럼 이름 : 무슨 값인지 / 표기 / 값이 없을 때
+  - 사용자가 선택한 필터 조건에 따른 <span style="color:red">Consumable</span> 또는 <span style="color:red">Reagent</span>의 사용량 및 비용 추이 비교 영역
 - 동작
-  - 내용
-- 공통 UX 참고 : 
+  - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
+- <span style="color:red">노출</span> 항목
+  - Usage & Cost Trend
+  - 사용량 및 비용 단위 정보 : (Unit : count), (Unit : USD)
+    - <span style="color:red">사용량 단위는 (Unit : count), 품목별 세부 단위(sets, ea)는 Tooltip이나 Table에서 노출</span>
+    - <span style="color:red">비용 통화는 Policy Setting > Cost Setting에서 고른 통화를 따름 (기본값 USD)</span>
+  - <span style="color:red">Consumable/Reagent</span>별 사용량 및 비용 추이 차트 및 수치 정보
+- 정책 참고 : POL-STA-003, POL-STA-006, POL-TST-003
 
-**3  [버튼 이름] 버튼**
+**3-1  사용량 및 비용 합계 정보(Table 형태)**
 - 정의
-  - 내용
-- 활성화 조건
-  - 내용
+  - 필터에서 선택한 항목의 사용량 및 비용 합계 <span style="color:red">노출</span> 영역
 - 동작
-  - 내용
-- 정책 참고 : 
+  - 전체 테이블 너비 100% 고정
+  - 선택 항목 변경 시 데이터 실시간 가변 연동
+- <span style="color:red">노출</span> 항목
+  - Total Usage
+    - 선택한 필터 조건(기간, 항목)에 따른 사용량 합계
+  - Total Cost
+    - 선택한 필터 조건(기간, 항목)에 따른 비용 합계
+- 공통 UX 참고 : COMM-5-g
+- 정책 참고 : POL-STA-006
+
+**3-2  조회 기간(X축) 정보**
+- 동작
+  - 텍스트 겹침 방지를 위해 라이브러리의 Auto-skip 기능 활성화 및 가로 폭에 따른 라벨 개수 자동 최적화
+- <span style="color:red">노출</span> 항목
+  - 사용자가 설정한 조회 기간 일자별/월별 날짜 <span style="color:red">노출</span>
+
+**3-3  사용량(좌측 Y축) 정보**
+- 동작
+  - Y축의 최소값은 0으로 고정하며, 최대값은 조회된 전체 사용량의 최고치에 따라 라이브러리가 자동 스케일링 하도록 설정
+- <span style="color:red">노출</span> 항목
+  - 좌측 상단 단위 정보 (Unit : count) 고정 텍스트
+  - 사용량 단위 라벨 <span style="color:red">노출</span>
+- 정책 참고 : POL-STA-003, POL-STA-006
+
+**3-4  비용(우측 Y축) 정보**
+- 동작
+  - Y축의 최소값은 0으로 고정하며, 최대값은 조회된 전체 비용 최고치에 따라 라이브러리가 자동 스케일링 하도록 설정
+- <span style="color:red">노출</span> 항목
+  - 우측 상단 단위 정보 (Unit : USD) <span style="color:red">노출</span>
+    - <span style="color:red">비용 통화는 Policy Setting > Cost Setting에서 고른 통화를 따름 (기본값 USD)</span>
+  - 비용 라벨 <span style="color:red">노출</span>
+- 정책 참고 : POL-STA-003, POL-TST-003
+
+**3-5  데이터 뷰 영역<span style="color:red">(차트)</span>**
+- 동작
+  - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
+  - 마우스 오버 시 해당 시점의 상세 데이터 <span style="color:red">Tooltip</span> 노출
+    - <span style="color:red">Tooltip 노출 항목 : 날짜, Usage(품목별 세부 단위), Cost</span>
+- <span style="color:red">노출</span> 항목
+  - Total Usage
+    - 좌측 Y축 기준의 단일 세로 막대 차트 형태로 <span style="color:red">노출</span>
+  - Total Cost
+    - 우측 Y축 기준의 단일 꺾은선 차트 형태로 <span style="color:red">노출</span>
+- 케이스 참고 : TI-STA-07-01/Case > Case 1
+- 공통 UX 참고 : COMM-5-v
+- 정책 참고 : POL-STA-003, POL-STA-006
+
+**4  통계 일자 설정 영역 : Date Range**
+- Default : Daily 탭 활성화, 전일 기준 최근 14일간 데이터 노출
+- Daily (일간 조회 정책)
+  - Min Range : 최소 1일
+  - Max Range : 최대 3개월(90일)
+  - 과거(어제)부터 선택 가능, 오늘 및 미래 날짜는 비활성화
+- Monthly (월간 조회 정책)
+  - Min Range : 최소 1개월
+  - Max Range : 최대 1년(12개월)
+  - 당월 선택 가능 (오늘 날짜 포함 이후 날짜 집계 제외), 미래 월은 비활성화
+- 동작
+  - Daily ➔ Monthly 전환 시 데이터 상속
+    - Daily 상태에서 특정 일자 범위를 선택한 후 Monthly 클릭 시, 기존에 선택되어 있던 일자의 연/월 정보를 기준으로 월단위 범위를 자동 확장 매핑하여 노출
+  - Monthly ➔ Daily 전환 시 데이터 상속 및 최대 범위 제한
+    - 기존 선택된 월의 시작월 1일부터 <span style="color:red">종료월 말일과 어제 중 이른 날짜까지로</span> 일자 범위를 자동 변환
+    - 단, 변환된 일자 범위가 Daily 최대 조회 한도(3개월/90일<span style="color:red">, 종료일 포함</span>)를 초과할 경우, <span style="color:red">종료일</span>을 기준으로 역산하여 최대 3개월(90일) 범위로 기간 노출
+- 공통 UX 참고 : COMM-5-d, COMM-5-h
+- 정책 참고 : POL-STA-002
+
+**5  통계 대상(<span style="color:red">Consumable</span> 또는 <span style="color:red">Reagent</span>) 선택 영역 : Legend**
+- Default
+  - Consumable <span style="color:red">Tab</span> 활성화, 첫 번째 <span style="color:red">Consumable</span> 선택 (단일 선택)
+  - <span style="color:red">Cost Setting에 단가가 없는 Consumable · Reagent는 Legend에서 고를 수 없도록 비활성</span>
+- 동작
+  - 최소 1개가 선택되어야 함 (전체 해제 X)
+  - <span style="color:red">Reagent Tab 선택 시 분류 Dropdown 노출</span>
+    - <span style="color:red">드롭다운 리스트 항목 : Sample Preparation, Nucleic Acid Extraction, PCR</span>
+- <span style="color:red">노출</span> 항목
+  - <span style="color:red">Legend 항목은 Common UX 정렬 규칙대로 노출 (정렬 규칙이 없으면 오름차순)</span>
+- 케이스 참고 : TI-STA-07-01/Case > Case 2
+- 공통 UX 참고 : COMM-4-b, COMM-5-c, COMM-5-h, COMM-5-q
+- 정책 참고 : POL-STA-003, POL-STA-006
+
+**6  [Export] 버튼**
+- 정의
+  - 화면에 <span style="color:red">노출</span>된 통계 데이터 및 설정값을 CSV 파일로 내보내는 기능 버튼
+- 동작
+  - <span style="color:red">클릭 시 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)</span>
+- 포맷 (Format) : .csv
+- 포함 데이터
+  - 범례 설정값, 필터 조건, 테이블 집계 결과값 등 화면 내 <span style="color:red">노출</span>된 전체 데이터셋 포함
+- 공통 UX 참고 : COMM-5-c
+- 정책 참고 : POL-STA-003, POL-COM-006
 
 ## 케이스
 
-<!-- 케이스 화면의 원본입니다 (flow/3-design.md 결정표 3-4 · 4-6 "케이스 화면 그리기", 작성예시문서 examples/case-samples.md).
-     근거는 셋 중 하나: 기존 원본 / 디스크립션 조건 / 요청자. 어느 것도 아니면 올리지 않고 질문 대기에 둡니다. 케이스 2가 참고한 기준 화면에만 있는 케이스는 그리고 근거를 `기준 화면`으로 적습니다(flow/3-design-case2.md 결정표 3-3).
-     종류(디스크립션 조건일 때): 1 상태별 데이터 노출, 2 올리거나 눌렀을 때 뜨는 것, 3 유형 · 대상에 따라 노출 항목 구성이 다른 것,
-     4 개수가 기준을 넘어 요소가 생기거나 배치가 바뀌는 것, 5 처음 들어왔거나 데이터가 없을 때, 6 한 번의 조작으로 여러 단계를 거쳐 바뀌는 것.
-     Case 번호는 바꾸지 않고, 지워도 다시 쓰지 않습니다. 케이스가 없으면 "없음"이라고 적습니다.
-     케이스 블록: Case마다 하나씩 둡니다. Figma 케이스 프레임은 이 블록을 그대로 옮깁니다.
-     ### Case n. 제목 = 초록 띠, 그 아래 머리 줄 세 줄 = 디스크립션 번호 · 근거 · 종류(근거가 디스크립션 조건이 아니면 `-`), #### n-1. 조건 = 노란 띠, 그 아래 글머리 기호 목록 = 띠 아래 설명 글.
-     케이스 3에서 기존 원본 케이스 프레임에 패널이 있으면, 패널의 번호마다 `번호. 내용` 줄을 그 번호 표시가 달린 노란 띠의 설명에 더합니다.
-     지운 케이스는 블록을 지우지 않고 머리 줄 아래에 `- 지움 (날짜, 이유)` 줄을 더합니다. -->
+### Case 1. Chart 상세 데이터 Tooltip
 
-### Case 1. 제목
+- 디스크립션 번호 : 3-5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-- 디스크립션 번호 :
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) :
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) :
+#### 1-1. 차트 내 특정 시점에 마우스 호버
 
-#### 1-1. 조건
+- 1. Chart 상세 데이터 Tooltip
+  - 노출 조건 : 차트 내 특정 시점(일별 막대 또는 월별 막대)에 마우스 호버 시 해당 마우스 포인터 위치를 기준으로 <span style="color:red">Tooltip</span> 노출
+- 1-1. 시점 및 총합 정보
+  - <span style="color:red">노출</span> 항목 : 호버된 해당 일자 또는 월 정보 <span style="color:red">노출</span>
+- 1-2. 개별 항목 리스트 정보
+  - <span style="color:red">노출</span> 항목 : 해당 시점<span style="color:red">의 Usage(품목별 세부 단위), Cost</span> 수치 <span style="color:red">노출</span>
 
-- 설명
+### Case 2. Legend 유형별 노출 데이터
+
+- 디스크립션 번호 : 5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+- Consumable / Reagent 모두 단일 선택 가능
+
+#### 4-1. Consumable 선택 시
+
+#### 4-2. Reagent 선택 시
 
 ## Alert · Confirm · Toast
 
-<!-- Alert · Confirm · Toast를 모두 적습니다. 코드는 카탈로그(alert/)의 ID. 카탈로그에 없으면 3단계에서 카탈로그에 새 줄을 더해 그 코드를 씁니다(flow/3-design.md 4-3의 5, 케이스 3의 Toast는 flow/3-design-case3.md 결정표 3-4). Toast는 버튼 동작을 `-`로 둡니다. -->
+없음
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
 
 ## 화면 예시 글자
 
-<!-- 그릴 때 화면에 넣는 값과 그 출처. 디스크립션 번호는 그 요소의 번호(없으면 `-`). 적는 법은 flow/3-design.md 4-3의 6. -->
-
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
+| - | 화면 제목 | Inventory | 기존 원본 그대로 |
+| 1 | Tab | Usage & Cost Trend | 기존 원본 그대로 |
+| 2 | Segmented Control | Chart / Table (Chart 선택) | 기존 원본 그대로, POL-STA-001 규칙 5 |
+| 3 | 영역 타이틀 · 차트 범례 | Usage & Cost Trend / Usage · Cost | 기존 원본 그대로 |
+| 3-1 | 합계 표 | Total Usage 231 ea / Total Cost $2,272 | 지어 씀: 96-DWP(낱개 입고)는 `{수량} ea` (COMM-4-b(5/5)), 일별 값(3-5)의 합계 |
+| 3-2 | X축 | 01-01 ~ 01-07 (7개) | 기존 원본 그대로 (asis 3543:464264) |
+| 3-3 | 좌측 Y축 · 단위 | (Unit : count) / 50 · 40 · 30 · 20 · 10 · 0 | 단위는 기존 원본 그대로, 눈금은 지어 씀 (일별 사용량 17 ~ 50 ea에 맞춤, 기존 원본 5000 ~ 0을 같은 비율로) |
+| 3-4 | 우측 Y축 · 단위 | (Unit : USD) / $500 · $400 · $300 · $200 · $100 · 0 | 기존 원본 그대로 (통화 기본값 USD, POL-TST-003 규칙 1) |
+| 3-5 | 막대 · 꺾은선 | 막대 7개 17 · 24 · 30 · 40 · 30 · 50 · 40 ea / 꺾은선 7점 $166 · $235 · $312 · $388 · $291 · $478 · $402 | 막대 · 점 7개와 자리는 기존 원본 그대로 (asis 3543:464355), 값은 지어 씀 (기존 원본 비율 그대로, 단위 ea. 비용은 asis TI-STA-07-02 2-2 Cost 행) |
+| 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-07 | 기존 원본 그대로 |
+| 5 | Legend 목록 9개 | Consumable (선택) / Reagent, 96-DWP (선택) · PCR Plate · 1000 μL Tip · 300 μL Tip · Wide Bore Tip · Empty Standard Tube · MM Tube · Sealing Film (비활성) · Stool Swab | `glossary/consumables.csv` Consumable 9개 UI 표기, 순서 COMM-4-b(3/5) 목록형 (C2), 첫 번째 선택 POL-STA-003 정의 (C6). Sealing Film 비활성은 지어 씀 (단가 없는 품목 예시, C5) |
+| 6 | 버튼 | Export | 기존 원본 그대로 |
+| Case 1-1 | 화면 조각 합계 | Total Usage 231 sets(23,100 ea) / Total Cost $2,279 | 기존 원본 본 화면 합계와 맞춤 (기존 조각 231 sets(23,100) · $2,279(231 box), 뒤 단계용 확인 항목 4) |
+| Case 1-1 | 화면 조각 Legend 10개 | Allplex™ GI-Bacteria(I) Assay · Allplex™ GI-Bacteria(II) Assay · Allplex™ GI-Parasite Assay · Allplex™ GI-Virus Assay · Allplex™ HPV28 Detection · Allplex™ PneumoBacter Assay · Allplex™ Respiratory Panel 1 (선택) · Allplex™ Respiratory Panel 2 · Allplex™ Respiratory Panel 3 · Anyplex™ II STI-12 Detection | 기존 원본 10개, 순서 COMM-4-b(3/5) Product Name 오름차순 (C2), STI-12 이름 `glossary/test-items.csv` (C8) |
+| Case 1-1 | Tooltip | 01-05 / Usage 30 sets(3,000 ea) / Cost $291 | 기존 원본 그대로 |
+| Case 2 4-1 | Legend 목록 9개 | 96-DWP · PCR Plate · 1000 μL Tip · 300 μL Tip · Wide Bore Tip · Empty Standard Tube · MM Tube · Sealing Film · Stool Swab | 기존 원본 9개, 순서 COMM-4-b(3/5) 목록형 (C2) |
+| Case 2 4-2 | Legend Sample Preparation 7개 | ASL Standard Tube · LB Tub (Prep) · PBS Standard Tube · PBS Tub · Prelyser Standard Tube · Saline Standard Tube · Saline Tub | 기존 원본 7개, 순서 COMM-4-b(3/5) Product Name 오름차순 (C2), ASL Standard Tube는 Q1 |
+| Case 2 4-2 | Legend Nucleic Acid Extraction 2개 | STARMag M96 Kit · STARMag Universal Cartridge Kit | 기존 원본 2개 그대로 |
+| Case 2 4-2 | Legend PCR 10개 | Case 1-1 Legend 10개와 같음 (선택 없음) | 기존 원본 10개, 순서 C2, STI-12 이름 C8 |
 
 ## 화면 표기 글자
 
-<!-- 화면에 표기되는 영어 글자와 그 글자의 언어셋 Language ID를 적습니다. 지금 화면에 있는 글자만 둡니다(없어진 글자는 줄을 지움).
-     3단계에서 화면 MD를 쓸 때 함께 적고 화면을 고칠 때 같이 고칩니다(`flow/3-design.md` 4-3의 9). Language ID는 4단계 절차 4번(UX 확정 뒤)에서 채웁니다. 번역과 이번 작업에서 바뀐 것(신규 · 변경 · 제거)은 표에 적지 않고 작업 기록 "언어셋" 절에 적습니다.
-     출처: 그 글자가 있는 곳. 화면(기획 프레임) / 디스크립션(디스크립션에 적힌 화면 표기 글자, 예: 드롭다운 리스트 항목 · Tooltip · 안내 문구) / 케이스(케이스 화면) 뒤에 위치를 붙입니다(예: `화면 1-1`, `디스크립션 1-2`, `케이스 Case 1-2`, 번호가 없으면 `화면 제목`처럼 위치 이름). 여러 곳이면 ` · `로 잇습니다. 출처는 글자를 찾아 고치고, 같은 영어 글자에 Language ID가 여럿일 때(버튼 · 제목 등 쓰임이 다름) 맞는 줄을 고르는 데 씁니다. 디스크립션의 설명 글과 GNB · LNB 같은 공통 영역의 글자는 적지 않습니다(공통 영역은 따로 관리, `background/todo.md` 5-3d). 숫자처럼 값이 들어가는 자리는 `{n}`으로 두고 한 줄로 적고, 출처에 그 값을 적습니다(예: `{n} items` · `화면 2-3 (n = 10 · 30 · 50 · 100)`, 언어셋 DB의 `{N} of {M} Items`와 같은 모양, 2026-11-25 서보경 정함).
-     글자는 UX가이드 `Common UX 가이드.md` 4장 앞머리 "공통 글자 규칙"(대소문자 · 마침표)을 적용한 표기로 적습니다. 글자는 문구만 적습니다(언어셋 대상은 글자 그 자체). 한 자리에 따로 쓰는 글자가 함께 있으면(영역 이름과 보조 문구 등, 예: `T-IOS Network (Push Mode Only)`) 한 줄로 적지 않고 글자마다 나눠 한 줄씩 적습니다(`T-IOS Network` · `Push Mode Only`). 언어셋 줄과 맞추기 위해서입니다. 라벨 끝의 `:`와, 라벨 뒤에 붙은 값과 그 앞의 `.`를 빼고(`Event Code:` → `Event Code`, `Updated by. {id}` → `Updated by`), Module · Unit · 장비 이름 뒤 번호 `(n)` · `-n`도 뺍니다(`CFX96 (1)` · `CFX96-1` → `CFX96`). 문장 끝 마침표(`No results found.`)는 글자의 일부라 둡니다. 글 안에 값이 들어가는 글(`{n} items`)은 위처럼 `{n}`으로 둡니다.
-     컴포넌트 글 · 값 · 구분자가 한 줄로 이어진 글(예: `10 items of Items 1,112 | Open 20`)은 어느 문구를 적을지 정하지 않았습니다. 이런 글은 정하지 않고 예외 질문(작업 기록 "요청자 확인"에 답을 비운 줄, `flow/README.md` "단계를 지나는 규칙" 9)으로 묻습니다.
-     Language ID: 언어셋 원본(language-set/db/)의 메뉴 파일 ID. 번역 전체는 이 ID로 원본에서 찾습니다. 원본에 아직 없는 글자는 비워 두고, 5단계에서 원본에 새 줄을 만들 때 채웁니다. 글자를 바꿀 때는 Language ID를 지우지 않고 둡니다(4단계가 이 ID로 언어셋 DB의 줄과 짝지어 변경을 가림). 바뀐 글자가 이미 언어셋에 있으면 5단계에서 그 ID로 바뀝니다(`language-set/README.md` "화면설계 흐름에서 반영하는 법"). -->
-
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
+| Inventory | 화면 제목 | |
+| Usage & Cost Trend | 화면 1 · 화면 3 | |
+| Chart | 화면 2 | |
+| Table | 화면 2 | |
+| Export | 화면 6 | |
+| Usage | 화면 3 · 케이스 Case 1-1 | |
+| Cost | 화면 3 · 케이스 Case 1-1 | |
+| Total Usage | 화면 3-1 · 케이스 Case 1-1 | |
+| Total Cost | 화면 3-1 · 케이스 Case 1-1 | |
+| {n} ea | 화면 3-1 (n = 231) | |
+| {n} sets({m} ea) | 케이스 Case 1-1 (n = 231 · 30, m = 23,100 · 3,000) | |
+| Unit : count | 화면 3-3 | |
+| Unit : USD | 화면 3-4 | |
+| Date Range | 화면 4 | |
+| Daily | 화면 4 | |
+| Monthly | 화면 4 | |
+| Legend | 화면 5 · 케이스 Case 2 | |
+| Consumable | 화면 5 · 케이스 Case 2 | |
+| Reagent | 화면 5 · 케이스 Case 2 | |
+| Sample Preparation | 디스크립션 5 · 케이스 Case 2 4-2 | |
+| Nucleic Acid Extraction | 디스크립션 5 · 케이스 Case 2 4-2 | |
+| PCR | 디스크립션 5 · 케이스 Case 1-1 · Case 2 4-2 | |
+| 96-DWP | 화면 5 · 케이스 Case 2 4-1 | |
+| PCR Plate | 화면 5 · 케이스 Case 2 4-1 | |
+| 1000 μL Tip | 화면 5 · 케이스 Case 2 4-1 | |
+| 300 μL Tip | 화면 5 · 케이스 Case 2 4-1 | |
+| Wide Bore Tip | 화면 5 · 케이스 Case 2 4-1 | |
+| Empty Standard Tube | 화면 5 · 케이스 Case 2 4-1 | |
+| MM Tube | 화면 5 · 케이스 Case 2 4-1 | |
+| Sealing Film | 화면 5 · 케이스 Case 2 4-1 | |
+| Stool Swab | 화면 5 · 케이스 Case 2 4-1 | |
+| ASL Standard Tube | 케이스 Case 2 4-2 | |
+| LB Tub (Prep) | 케이스 Case 2 4-2 | |
+| PBS Standard Tube | 케이스 Case 2 4-2 | |
+| PBS Tub | 케이스 Case 2 4-2 | |
+| Prelyser Standard Tube | 케이스 Case 2 4-2 | |
+| Saline Standard Tube | 케이스 Case 2 4-2 | |
+| Saline Tub | 케이스 Case 2 4-2 | |
+| STARMag M96 Kit | 케이스 Case 2 4-2 | |
+| STARMag Universal Cartridge Kit | 케이스 Case 2 4-2 | |
+| Allplex™ GI-Bacteria(I) Assay | 케이스 Case 1-1 · Case 2 4-2 | |
+| Allplex™ GI-Bacteria(II) Assay | 케이스 Case 1-1 · Case 2 4-2 | |
+| Allplex™ GI-Parasite Assay | 케이스 Case 1-1 · Case 2 4-2 | |
+| Allplex™ GI-Virus Assay | 케이스 Case 1-1 · Case 2 4-2 | |
+| Allplex™ HPV28 Detection | 케이스 Case 1-1 · Case 2 4-2 | |
+| Allplex™ PneumoBacter Assay | 케이스 Case 1-1 · Case 2 4-2 | |
+| Allplex™ Respiratory Panel 1 | 케이스 Case 1-1 · Case 2 4-2 | |
+| Allplex™ Respiratory Panel 2 | 케이스 Case 1-1 · Case 2 4-2 | |
+| Allplex™ Respiratory Panel 3 | 케이스 Case 1-1 · Case 2 4-2 | |
+| Anyplex™ II STI-12 Detection | 케이스 Case 1-1 · Case 2 4-2 | |
