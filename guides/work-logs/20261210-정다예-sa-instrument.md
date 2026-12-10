@@ -2,7 +2,7 @@
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 정다예
 menu: Statistical Analysis · Instrument (STA-05 · STA-06)
-cids: []
+cids: [TI-STA-05-01, TI-STA-05-02, TI-STA-06-01, TI-STA-06-02]
 policies: []
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5853-36094 (작업방 UX-AI-TEST · SA_Instrument_tobe 페이지)
