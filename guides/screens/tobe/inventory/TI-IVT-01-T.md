@@ -208,7 +208,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | Reagents | 화면 Tab | LID-SPT-043 |
 | Waste Bin/Bottle | 화면 Tab | LID-IVT-053 |
 | Usage History | 화면 Tab | LID-IVT-004 |
-| Inventory Status | 화면 1 | LID-IVT-156 |
+| Inventory Status | 화면 1 | LID-DAS-027 |
 | Refresh | 화면 4 | LID-RUN-033 |
 | Insufficient | 화면 1-1 · 케이스 Case 1-1 · Case 2-1 · Case 3-1 | LID-DAS-028 |
 | Low | 화면 1-1 · 케이스 Case 1-1 · Case 2-1 · Case 3-1 | LID-DAS-029 |
