@@ -2,8 +2,8 @@
   "id": "brex-06_R017",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-10T13:46:59+09:00",
+  "status": "완료",
+  "at": "2026-12-10T13:50:25+09:00",
   "createdAt": "2026-12-01T16:12:11+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -18,11 +18,81 @@
   "type": "요청",
   "layout": "",
   "text": "여기도 작업규칙 수정 된 내용 체크해서 반영해줘",
-  "note": "4단계 닫음(UX 확정 2026-12-10, 언어셋 정리, UI 확정 해당 없음) - 5단계 완료 진행 중\n\n작업 기준: basis 2026-12-10 14:10 · 작업규칙 CURECA 작업규칙 @수정본 · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
-  "shot": "",
-  "shots": [],
+  "note": "케이스 3 · 4 ~ 5단계 · 20261130-최고관리자-inventory - UX 확정(12-10) 뒤 언어셋을 정리하고 5단계 완료까지 마쳐 작업 기록을 닫았습니다.\n\n**[고친 곳]**\n- Consumables · Reagents (LI-IVT-03-T · 04-T) #5: Status 툴팁을 「Status is determined by run availability.」 + 「Sufficient (enough stock).」 「Low (partial shortage).」 「Insufficient (no stock).」 줄로 바꿈 (Q14, C100), 패널이 길어져 기획 프레임 높이를 맞춤\n- L-IOS 8개 화면: 「재설계 후 변경 내역」 업데이트 메모 새로 만듦 / T-IOS 6개 화면 메모에 12-01 글자 고침 줄을 더함\n\n**[4단계]**\n- Q1 (Spare Cap): DS-0014는 보류로 두고 지금 정책대로 확정\n- 기계 검사 다시 함 (C93 ~ C100 화면 T · L 12개): 통과 - 글자 넘침 · 패널 높이 · 바뀐 글자 모두 맞음\n- UX 확정 2026-12-10, UI 작업 대상 아님 → UI 확정 해당 없음\n\n**[5단계 반영]**\n- IA: LI-IVT-01-T 「짝 화면 동일」 = Y (IA 변경 기록 22)\n- 반영 대기: L-IOS 8개 화면 38건 반영 완료 → closed.md\n- 언어셋 원본: 표기 규칙 8줄(마침표 · 대소문자), ID 바꿈 5줄(Inventory Status → LID-DAS-027, 툴팁 → LID-RUN-054 ~ 056, All → LID-EVT-003), Item Details · #Sample Preparation을 L-IOS에도 씀, 지운 글자 · 안 쓰는 줄에서 화면 뺌 9건, 화면은 그대로인데 언어셋 DB에 L-IOS 화면을 더함 232건 (항목 이력 258줄)\n- 화면 변경 이력: L 8줄 · T 6줄\n- 새로 남긴 반영 대기: LI-RUN-03-R15 (Run Reagents 타이틀 Reagents type → Reagents Type, 언어셋을 고쳐 Run 화면만 옛 표기)\n\n**[확인 필요]**\n- C1 같은 글자로 본 것(앞 T-IOS 작업 답과 같은 쌍): 화면 Fill Level = 언어셋 Fill Level(%) · 툴팁 앞부분 = Status is determined by run availability.\n- C2 DS-0014(Spare Cap)가 결정되면 LI-IVT-04-T · TI-IVT-04-T에 새 작업으로 반영해야 합니다.\n\n규칙 점검: 4단계 절차 3 ~ 6 · 5단계 마침 점검 지킴. 화면 나눠 그리기 안 함 - 메모 · 툴팁 글만 고쳐 한 세션이 빠름\n작업 기준: basis 2026-12-10 13:50 · 작업규칙 CURECA 작업규칙 @2026-12-10 10:19 · 정책서 CURECA 정책서 @2026-12-10 10:55 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 @2026-12-10 10:56 · 화면 정의서 화면 정의서 @2026-12-10 13:18",
+  "shot": "shots/brex-06_R017.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-06_R017.jpg",
+      "nodeId": "3903:7487",
+      "frame": "TI-IVT-01-T"
+    },
+    {
+      "file": "shots/brex-06_R017-2.jpg",
+      "nodeId": "3903:7488",
+      "frame": "TI-IVT-02-T"
+    },
+    {
+      "file": "shots/brex-06_R017-3.jpg",
+      "nodeId": "3903:7489",
+      "frame": "TI-IVT-03-T"
+    },
+    {
+      "file": "shots/brex-06_R017-4.jpg",
+      "nodeId": "3903:7491",
+      "frame": "TI-IVT-04-T"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4122:4506",
+      "name": "LI-IVT-03-T"
+    },
+    {
+      "nodeId": "4122:4827",
+      "name": "LI-IVT-04-T"
+    },
+    {
+      "nodeId": "4122:3540",
+      "name": "LI-IVT-01-T"
+    },
+    {
+      "nodeId": "4122:4207",
+      "name": "LI-IVT-02-T"
+    },
+    {
+      "nodeId": "4122:4712",
+      "name": "LI-IVT-03-T-P"
+    },
+    {
+      "nodeId": "4122:5091",
+      "name": "LI-IVT-04-T-P"
+    },
+    {
+      "nodeId": "4122:5233",
+      "name": "LI-IVT-05-T"
+    },
+    {
+      "nodeId": "4122:5553",
+      "name": "LI-IVT-06-T"
+    },
+    {
+      "nodeId": "3903:7487",
+      "name": "TI-IVT-01-T"
+    },
+    {
+      "nodeId": "3903:7488",
+      "name": "TI-IVT-02-T"
+    },
+    {
+      "nodeId": "3903:7489",
+      "name": "TI-IVT-03-T"
+    },
+    {
+      "nodeId": "3903:7491",
+      "name": "TI-IVT-04-T"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
