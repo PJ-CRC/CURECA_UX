@@ -260,6 +260,9 @@ figma:
 | 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C3) |
 | 5 | Legend | Module (선택) / Unit, Sample Storage Dropdown, Sample Storage (선택) | 기존 원본 그대로 (Sample Storage 1대, 같은 Type 1대는 번호 없이 COMM-4-a(1/4)) |
 | Case 1-1 · 3 · 4 · 5 · 6 · 7 · 8-1 | Module · Unit 이름 | `Consumable Storage (1)` 모양 (이름과 번호 사이 띄움), 차트 범례도 한 줄 | 반영 대기 TI-STA-05-01-R05 (C12) |
+| Case 5 | 합계 · 꺾은선 · Legend (조각: 차트 · 합계 · 조회 영역) | Total 301 / Consumable Storage (1) 53 · (2) 96 · (3) 70 · (4) 82, 꺾은선 4개 7점, X축 01-01 ~ 01-07, Legend Consumable Storage · Select All · Consumable Storage (1) ~ (4) | 기존 원본 그대로 (asis 같은 CID 프레임 3543:439821) |
+| Case 6 | 합계 · 꺾은선 · Legend (조각: 차트 · 합계 · 조회 영역) | Total 301 / High-throughput Extraction (1) ~ (4) / M9600 53 · 96 · 70 · 82, 꺾은선 4개 7점, Legend High-throughput Extraction · Select All · High-throughput Extraction (1) ~ (4) / M9600 | 기존 원본 그대로 (asis 3543:440692), 이름은 띄어 씀 (C12) |
+| Case 7 | 합계 · 꺾은선 · Legend (조각: 차트 · 합계 · 조회 영역) | Total 266 / Sample Pre-treatment (1) — Sample Aliquoting (Upper) 59 · Sample Processing (Lower) 50 / Sample Pre-treatment (2) — Sample Aliquoting (Upper) 84 · Sample Aliquoting (Lower) 73, 꺾은선 4개 7점, Legend Sample Pre-treatment · Select All · Sample Pre-treatment (1) · (2)와 Unit 4개 | 기존 원본 (asis 3543:440914) 합계 280 · 53 · 49 · 96 · 70을 TI-STA-05-02/Case > Case 3 표 행 합계로 맞춤 (C27) |
 | Case 8-1 | PCR Setup 목록 | PCR Setup (1) · PCR Setup (2) · PCR Setup (3) · PCR Setup (4) | 기존 원본 `PCR Setupe(3)` 오타 고침 (C24), 이름 `glossary/modules.csv` |
 
 ## 화면 표기 글자
@@ -272,9 +275,9 @@ figma:
 | Chart | 화면 2 | |
 | Table | 화면 2 | |
 | Export | 화면 6 | |
-| Unit : hour | 화면 3 | |
+| Unit : hour | 화면 3 · 케이스 Case 5 · Case 6 · Case 7 | |
 | {n} hour | 화면 3-2 (n = 20 · 16 · 12 · 8 · 4 · 0) | |
-| Total | 화면 3-4 · 케이스 Case 1-1 | |
+| Total | 화면 3-4 · 케이스 Case 1-1 · Case 5 · Case 6 · Case 7 | |
 | Date Range | 화면 4 | |
 | Daily | 화면 4 | |
 | Monthly | 화면 4 | |
@@ -284,17 +287,17 @@ figma:
 | Select All | 케이스 Case 1-1 · Case 2-1 · Case 3-1 · Case 3-2 · Case 5 · Case 6 · Case 7 · Case 8-1 | |
 | Please select one or more legends. | 디스크립션 5 · 케이스 Case 2-1 | |
 | Sample Storage | 화면 3-4 · 화면 5 · 케이스 Case 1-1 · Case 8-1 | |
-| Consumable Storage | 케이스 Case 1-1 · Case 2-1 · Case 8-1 | |
-| Sample Pre-treatment | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-2 | |
-| High-throughput Extraction | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-1 | |
+| Consumable Storage | 케이스 Case 1-1 · Case 2-1 · Case 5 · Case 8-1 | |
+| Sample Pre-treatment | 케이스 Case 1-1 · Case 1-2 · Case 3-2 · Case 7 · Case 8-1 | |
+| High-throughput Extraction | 케이스 Case 1-1 · Case 1-2 · Case 3-1 · Case 6 · Case 8-1 | |
 | Flexible Extraction | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-1 | |
 | PCR Setup | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-1 | |
 | Plate Sealing | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-2 | |
 | Universal PCR | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-2 | |
-| Sample Aliquoting (Upper) | 케이스 Case 3-2 | |
-| Sample Aliquoting (Lower) | 케이스 Case 3-2 | |
-| Sample Processing (Lower) | 케이스 Case 3-2 | |
-| M9600 | 케이스 Case 3-1 | |
+| Sample Aliquoting (Upper) | 케이스 Case 3-2 · Case 7 | |
+| Sample Aliquoting (Lower) | 케이스 Case 3-2 · Case 7 | |
+| Sample Processing (Lower) | 케이스 Case 3-2 · Case 7 | |
+| M9600 | 케이스 Case 3-1 · Case 6 | |
 | STARlet | 케이스 Case 3-1 | |
 | Sealer | 케이스 Case 3-2 | |
 | CFX96 | 케이스 Case 3-2 | |
