@@ -111,9 +111,13 @@ module.exports = function register(on, h) {
   function addCatalogFrames(k, pageName, frames) {
     const cf = path.join(h.projDir(k), 'catalog.json'); let txt = core.readText(cf); if (txt == null) return 0;
     let cat; try { cat = JSON.parse(txt); } catch (e) { return 0; }
-    const known = {}; for (const pg of core.arr(cat.pages)) for (const f of core.arr(pg.frames)) if (f) known[String(f[0])] = 1;
+    // 섹션 id(목록 줄의 8번째 칸)는 빼기(2026-12-10): 완료 frames에 섹션을 보내면 새 프레임으로 보고 (0,0)에 넣어,
+    //  Workbench 페이지 전체 보기 맨 왼쪽 위에 섹션 캡처가 겹쳐 보이고 「TI-IVT-01-T #2」처럼 이름이 겹쳤다(R017, 섹션 12개)
+    const known = {}; for (const pg of core.arr(cat.pages)) for (const f of core.arr(pg.frames)) if (f) { known[String(f[0])] = 1; if (f[7]) known[String(f[7])] = 1; }
     const neu = core.arr(frames).filter((f) => f && /^\d+:\d+$/.test(nn(f.nodeId)) && !known[nn(f.nodeId)]);
     if (!neu.length) return 0;
+    // 토큰이 있으면 끼워 넣지 않고 목록을 다시 받는다 - 새 프레임의 실제 자리 · 섹션이 들어가고, 섹션 등 화면이 아닌 것은 들어가지 않는다
+    if (h.figmaHasToken && h.figmaHasToken() && h.figmaCatalog) { h.figmaCatalog(k).catch((e) => console.log(`  [${core.now()}] 목록 다시 받기 실패 ${k.slice(0, 6)}: ${e.message}`)); return neu.length; }
     let pg = core.arr(cat.pages).find((p) => pageName && p.name === pageName && p.frames != null);
     if (!pg) pg = core.arr(cat.pages).find((p) => p.editable && p.frames != null);
     if (!pg) return 0;
@@ -124,7 +128,7 @@ module.exports = function register(on, h) {
     let depth = 0, inStr = false, end = -1;
     for (let i = st; i < txt.length; i++) { const ch = txt[i]; if (inStr) { if (ch === '\\') i++; else if (ch === '"') inStr = false; continue; } if (ch === '"') inStr = true; else if (ch === '[') depth++; else if (ch === ']') { depth--; if (depth === 0) { end = i; break; } } }
     if (end < 0) return 0;
-    const add = neu.map((f) => { const s = sm ? sm[nn(f.nodeId)] : null; return '[' + JSON.stringify(nn(f.nodeId)) + ',' + JSON.stringify(f.name ? nn(f.name) : nn(f.nodeId)) + ',' + (s ? parseInt(s.w, 10) || 0 : 0) + ',' + (s ? parseInt(s.h, 10) || 0 : 0) + ',0,0]'; }).join(',');
+    const add = neu.map((f) => { const s = sm ? sm[nn(f.nodeId)] : null; return '[' + JSON.stringify(nn(f.nodeId)) + ',' + JSON.stringify(f.name ? nn(f.name) : nn(f.nodeId)) + ',' + (s ? parseInt(s.w, 10) || 0 : 0) + ',' + (s ? parseInt(s.h, 10) || 0 : 0) + ',null,null]'; }).join(',');   // 자리를 모르면 비움(null) - 페이지 전체 보기는 그리지 않는다(예전 0,0은 맨 왼쪽 위에 겹쳤다)
     const empty = txt.slice(st + 1, end).trim() === '';
     txt = txt.slice(0, end) + (empty ? '' : ',') + add + txt.slice(end);
     core.writeText(cf, txt);

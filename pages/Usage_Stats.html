@@ -401,7 +401,8 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
     var vals = KEYS.map(function(k){ return mixMode === 'usd' ? byUsd[k[0]] : s[k[0]]; }), tot = vals.reduce(function(a, b){ return a + b; }, 0);
     if (!tot) { $('mix').innerHTML = '<div class="empty">이 기간에 기록된 사용량이 없습니다.</div>'; return; }
     var R = 52, C = 2 * Math.PI * R, off = 0, arcs = '';
-    vals.forEach(function(v, i){ var L = v / tot * C; if (L > 0) arcs += '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="var(' + KEYS[i][2] + ')" stroke-width="22" stroke-dasharray="' + L + ' ' + (C - L) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 70 70)"><title>' + KEYS[i][1] + ' ' + (v / tot * 100).toFixed(1) + '%</title></circle>'; off += L; });
+    /* 0.3보다 짧은 조각은 그리지 않는다(범례에만 <0.1%). 굵기 22에 길이 0.003인 선은 Chrome이 링 안쪽으로 뾰족한 조각을 그린다(2026-12-10) */
+    vals.forEach(function(v, i){ var L = v / tot * C; if (L >= 0.3) arcs += '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="var(' + KEYS[i][2] + ')" stroke-width="22" stroke-dasharray="' + L + ' ' + (C - L) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 70 70)"><title>' + KEYS[i][1] + ' ' + (v / tot * 100).toFixed(1) + '%</title></circle>'; off += L; });
     var center = mixMode === 'usd' ? usd(tot) : short(tot);
     $('mix').innerHTML = '<div class="donut"><svg viewBox="0 0 140 140" role="img" aria-label="토큰 종류 비율">' +
       '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="var(--surface-2)" stroke-width="22"/>' + arcs +
