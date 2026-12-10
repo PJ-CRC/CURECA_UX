@@ -14,7 +14,7 @@ policies: [POL-STA-001, POL-STA-002, POL-STA-003, POL-STA-006 · DS-0061, POL-TS
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-75
 ---
 # TI-STA-07-01 Usage & Cost Trend - Chart
 
@@ -41,7 +41,7 @@ figma:
 
 **1  통계 지표 정보 영역(Tab)**
 - Default
-  - 최초 화면 진입 시 첫번째 <span style="color:red">Tab</span>을 기본 선택 상태로 노출
+  - 최초 화면 진입 시 첫 번째 <span style="color:red">Tab</span>을 기본 선택 상태로 노출
 - Tab <span style="color:red">노출</span> 항목
   - Usage & Cost Trend
 - 공통 UX 참고 : COMM-5-s

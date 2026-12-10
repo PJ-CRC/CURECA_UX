@@ -25,11 +25,11 @@ started: 2026-12-10
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-10 | 요청자 확인 (2026-12-10) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-10 | 요청자 확인 (2026-12-10) | 정책 수정 범위 1 (DS-0061 결정) |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-10 | 기계 검사 통과 (2026-12-10) | 화면 2 · Case 프레임 1 |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · TI-STA-07-01 그림, TI-STA-07-02부터 그릴 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · flow/3-design.md 4-4 / 작업 기록 "설계" 화면별 작업 · 컴포넌트 없이 그린 요소 · "질문 대기" · "변경 확인")
+이어서 작업할 곳: 4단계 · 절차 1번(사용자 확인 목록 확인) 할 차례, 요청자 확인 Q19 답 기다림 (다시 읽을 곳: flow/4-revise-verify.md 절차 1 / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인")
 
 ## 요청
 
@@ -196,11 +196,24 @@ started: 2026-12-10
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
 | Usage & Cost Trend - Chart (TI-STA-07-01) · L 없음 | 3 | 1 | [5798:75](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-75) | [5798:76](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-76) | 그림 (2026-12-10) · Case [5808:444](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5808-444) |
-| Usage & Cost Trend - Table (TI-STA-07-02) · L 없음 | 3 | 1 | | | 화면 MD 씀 (2026-12-10) |
+| Usage & Cost Trend - Table (TI-STA-07-02) · L 없음 | 3 | 1 | [5810:1052](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5810-1052) | [5810:1053](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5810-1053) | 그림 (2026-12-10) · 케이스 없음 (TI-STA-07-01/Case > Case 2 참고) |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| 콘텐츠 영역 바탕 (바탕 도형, 데이터 없는 틀) | 화면 콘텐츠 영역 회색 바탕 | TI-STA-07-01 · TI-STA-07-02 화면 전체 | 기존 화면에서 따옴 | 1701×983 · 모서리 0 · 칠 #E9EDF4 · 도형 1 | [5798:77](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-77) · [5810:1054](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5810-1054) |
+| 데이터 영역 바탕 (영역 틀, 데이터 없는 틀) | 차트 · 표 영역 흰 바탕 | TI-STA-07-01 #1 ~ #3, TI-STA-07-02 #1 ~ #2 | 기존 화면에서 따옴 | 1285×785 · 모서리 0 · 칠 #FFFFFF · 테두리 #E5E7EB · 도형 1 | [5798:78](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-78) · [5810:1055](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5810-1055) |
+| 조회 영역 바탕 (영역 틀, 데이터 없는 틀) | Date Range · Legend 영역 흰 바탕 | TI-STA-07-01 #4 · #5, TI-STA-07-02 #3 · #4 | 기존 화면에서 따옴 (안의 Square · Dropdown Date · Dropdown · Circle Radio Button은 Common UX로 다시 그림) | 360×785 · 모서리 0 · 칠 #FFFFFF · 안쪽 틀 2(Date Range 300×117 · Legend 300×477) | [5799:376](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5799-376) · [5810:1469](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5810-1469) |
+| 제목 아래 구분선 (선, 데이터 없는 틀) | 화면 Tab 아래 구분 | TI-STA-07-01 · TI-STA-07-02 화면 Tab | 기존 화면에서 따옴 | 1655×1 · 칠 #D2DBE4 (원본 Group 1984081083 안 선, Tab은 Tab/Underline으로 다시 그림) | [5798:80](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-80) · [5810:1059](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5810-1059) |
+| 화면 제목 · 영역 제목 (글자) | Inventory · Usage & Cost Trend · Date Range · Legend 제목 | TI-STA-07-01 · TI-STA-07-02 | 기존 화면에서 따옴 | 글자 4 (1줄씩, Inter로) · Common UX에 없음 (화면 · 영역 제목, COMM-5-o Title 영역 고정은 컴포넌트 없음) | [5798:79](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-79) · [5810:1056](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5810-1056) |
+| 차트 범례 (범례) | Usage(막대) · Cost(꺾은선) 표시 | TI-STA-07-01 #3-5 | 기존 화면에서 따옴 · Common UX에 없음 (차트 · 범례 Type 없음) | 180×41 · 모서리 10 · 틀 2 · 사각 2 · 원 1 · 그룹 1 · 글자 2(9자) | [5798:82](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-82) |
+| 사용량 · 비용 차트 (막대 + 꺾은선 차트) | 일자별 Usage(막대) · Cost(꺾은선)와 좌우 눈금 | TI-STA-07-01 #3-3 · #3-4 · #3-5 | 기존 화면에서 따옴 · Common UX에 없음 (차트 Type 없음) | 1230×527 · 눈금 줄 6(틀 6 · 선 6) · 막대 7 · 꺾은선 1 + 점 7 · 글자 12(원본 42자 → 32자, 왼쪽 눈금 5000 ~ 1000 → 50 ~ 10은 변경 확인 C6) | [5798:93](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-93) |
+| 날짜 축 (글자 줄) | 차트 아래 일자 | TI-STA-07-01 #3-2 | 기존 화면에서 따옴 · Common UX에 없음 (차트 Type 없음) | 1066×17 · 글자 7(35자) | [5798:135](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-135) |
+| 단위 글 (글자) | 사용량 · 비용 단위 | TI-STA-07-01 #3, TI-STA-07-02 #2 | 기존 화면에서 따옴 · Common UX에 없음 (단위 표기 Type 없음) | 글자 1줄씩 3(12 · 14 · 19자), 글꼴을 Inter로 바꿔 폭 54 → 57 · 60 → 63 (결정표 3-3) | [5798:91](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-91) · [5798:92](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-92) · [5810:1058](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5810-1058) |
+| 영역 점선 표시 (기획 표시, 데이터 없는 틀) | 번호가 가리키는 영역 표시 | TI-STA-07-01 #1 · #3-2 · #3-3 · #3-4 · #3-5, TI-STA-07-02 #2-1 · #2-2 | 기존 화면에서 따옴 | 테두리 #3242FF 점선 · 모서리 0. TI-STA-07-01 5개(48×197 · 59×545 · 1100×47 · 59×545 · 1108×527), TI-STA-07-02 2개(1238×49 · 1238×96 → 머리 행을 Table/Header Cell 높이에 맞춰 1238×36 · 1238×96, 결정표 3-1 ①) | [5798:143](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-143) · [5810:1060](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5810-1060) |
+| Legend 품목 이름 (글자, Radio 옆 글) | Legend 품목 이름 | TI-STA-07-01 #5 · Case 2, TI-STA-07-02 #4 | 기존 화면에서 따옴 (선택 표시는 Circle Radio Button으로 다시 그림) · Circle Radio Button은 버튼만 있어 옆 글을 담지 못함 | 글자 1줄 · 품목마다 1 (원본 Check Box 안 글 151×17) | [5799:469](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5799-469) · [5810:1557](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5810-1557) |
+| Case 1 화면 조각 (케이스 조각의 이미지, 데이터 없는 틀) | Tooltip이 뜨는 화면을 줄여 보임 | TI-STA-07-01/Case Case 1 | 기존 화면에서 따옴 · Tab/Filled Container로 바꿀 여지: Option Switch(Chart · Table) · Table/Header Cell · Table/Cell로 바꿀 여지: Reagent Information 합계 표 | 1257×675 · 글자 84(848자 → 843자, 변경 확인 C8 · C18) · 사각 37 · 원 6 · 벡터 44 · 틀 153 · 그룹 13 · 인스턴스 51 (합계 칸 2개는 원본과 같은 Table/Filled Table Cell) | [5808:451](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5808-451) |
+| Case 1 기준 세로선 (점선, 데이터 없는 틀) | Tooltip을 가리키는 세로 점선 | TI-STA-07-01/Case Case 1 | 기존 화면에서 따옴 | 0×300 · 벡터 1 · 점선 #5F666E | [5808:710](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5808-710) |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
@@ -216,6 +229,10 @@ started: 2026-12-10
 - 규칙에 없어 판단한 곳: 반영 대기 R09 변경 후 글의 「표출」은 용어 목록대로 「노출」로 씀
 - 규칙에 없어 판단한 곳: Case 2 노란 띠 번호 「4-1 · 4-2」는 asis 원본 글 그대로 둠(K3-1, 기존 Legend 번호 4의 흔적으로 보임). Case 1 asis 케이스 패널(1 · 1-1 · 1-2)은 조각에 번호 표시가 없어 노란 띠 설명에 `번호. 내용`으로 옮김. 패널 글의 「검사 건수」는 이 화면 Tooltip 그림(Usage · Cost)대로 고침(C22)
 - 규칙에 없어 판단한 곳: Case 1 화면 조각 · TI-STA-07-02 Legend의 PCR 목록은 C2 순서로 바꾸며 선택 표시는 asis처럼 첫 줄에 둠
+- 마무리 확인 (2026-12-10, 이어 받은 세션): Case 1 조각의 합계 칸 2개가 연결이 끊긴 틀이었음 → 원본과 같은 Table/Filled Table Cell 인스턴스로 다시 넣음(원본 배율 · Inter Medium · 가운데 정렬). 그 밖의 따온 요소는 원본 요약과 같음(차트 글자 수는 C6, Case 1 글자 수는 C8 · C18 차이)
+- 규칙에 없어 판단한 곳: TI-STA-07-02 C24 라벨은 번호 표시 2-2의 오른쪽 · 왼쪽 · 위 · 아래 모두 5px 안에서 글을 가려 오른쪽에 둠(「Usage」 글을 조금 가림, `reference-rules/description.md` 5절)
+- 용어 점검 (2026-12-10): TI-STA-07-01 #1 「첫번째 Tab」 → 「첫 번째 Tab」(띄어쓰기, C20에 더함). 「공통 UX 참고」 줄 · Case 2 제목 「유형별」(원본 케이스 제목, 케이스라는 뜻 아님)은 바꾸지 않음. 용어 목록에 없던 말 없음
+- 기계 검사 (2026-12-10): C1 ~ C19 · C3-1 ~ C3-6 통과. 패널 글은 화면 MD와 번호마다 같음. 질문 대기 Q4가 Figma에만 있어 이 표에 더함(C6). 반영 대기 값이 그대로 들어간 C4 · C5 · C7 ~ C15는 `맞음 (기계 검사)`(C14). Case 1 조각의 remote 인스턴스 29종은 원본(asis)과 같은 컴포넌트이고 이 파일에 같은 키의 원본이 없음
 
 ## 질문 대기
 
@@ -224,6 +241,7 @@ started: 2026-12-10
 | Q1 | Legend Reagent 전처리 품목에 ASL Standard Tube를 둘지 (기준데이터 `glossary/consumables.csv`에 없음, 기존 원본 Case 2 Sample Preparation 묶음에 있음). 먼저 그림: 기존 (C3으로 옮긴 전처리 품목과 함께 둠) | Usage & Cost Trend - Chart (TI-STA-07-01) #5 · Case 2, Usage & Cost Trend - Table (TI-STA-07-02) Legend | | T 단독 | |
 | Q2 | 조회 기간에 데이터가 하나도 없을 때 차트 · 합계 표에 무엇을 보여 줄지 (정책 · 기준데이터 · Common UX에 없음, Table은 POL-STA-003 규칙 6 「데이터가 없으면 '-'」). 먼저 그림: 기존 (디스크립션에 적지 않음) | Usage & Cost Trend - Chart (TI-STA-07-01) #3 · #3-1 | | T 단독 | |
 | Q3 | Legend에서 Reagent Tab을 고를 때 분류 Dropdown의 기본값과 선택되는 품목 (기존 원본 · 정책 · Common UX에 없음, POL-STA-003 정의는 Legend 기본값 Consumable · 첫 번째 항목만). 먼저 그림: 기존 (TI-STA-07-02는 PCR, Case 2는 분류마다) | Usage & Cost Trend - Chart (TI-STA-07-01) #5, Usage & Cost Trend - Table (TI-STA-07-02) #4 | | T 단독 | |
+| Q4 | Daily / Monthly · Consumable / Reagent를 Square Button M(고른 것 Filled, 나머지 Outlined)으로 그려도 되는지 (Square 크기 규칙에 맞는 자리 없음, 기존 화면과 같은 Square). 먼저 그림: Square Size M | Usage & Cost Trend - Chart (TI-STA-07-01) #4 · #5, Usage & Cost Trend - Table (TI-STA-07-02) #3 · #4 | | T 단독 | |
 
 ## 변경 확인
 
@@ -232,23 +250,23 @@ started: 2026-12-10
 | C1 | Monthly → Daily로 바꾸면 시작월 1일 ~ 종료월 말일로 바꾸고, 90일을 넘으면 종료월 말일 기준으로 역산 | 종료일은 종료월 말일과 어제 중 이른 날짜, 90일(종료일 포함)을 넘으면 종료일 기준으로 거꾸로 세어 90일만 | | Usage & Cost Trend - Chart (TI-STA-07-01) #4 (Table은 요청자 답 Q13대로 같은 설명) | POL-STA-002 규칙 3 · 4 | T 단독 | O | |
 | C2 | Legend 품목을 기존 원본 순서로(1000 μL Tip · 300 μL Tip · Empty Standard Tube · 96-DWP …) | Legend 항목을 Common UX 정렬 규칙대로, 정렬 규칙이 없으면 오름차순으로 | | Usage & Cost Trend - Chart (TI-STA-07-01) #5 · Case 2, Usage & Cost Trend - Table (TI-STA-07-02) Legend | POL-STA-003 규칙 10 | T 단독 | O | |
 | C3 | Consumable 탭 Sample Preparation 묶음에 PBS Standard Tube · Saline Standard Tube · ASL Standard Tube · Prelyser Standard Tube · PBS Tub · Saline Tub · LB Tub (Prep) | 기준데이터에서 Reagent(전처리 시약)인 PBS Standard Tube · Saline Standard Tube · Prelyser Standard Tube · PBS Tub · Saline Tub · LB Tub (Prep)를 Reagent 탭으로 옮김 (ASL Standard Tube는 Q1) | | Usage & Cost Trend - Chart (TI-STA-07-01) #5 · Case 2, Usage & Cost Trend - Table (TI-STA-07-02) Legend | `glossary/consumables.csv` 구분 | T 단독 | O | |
-| C4 | 비용 단위 「(Unit : USD)」 · 「$」 고정 | 「비용 통화는 Policy Setting > Cost Setting에서 고른 통화를 따름 (기본값 USD)」, 화면 예시는 USD 그대로 | | TI-STA-07-01 #3 · #3-4, TI-STA-07-02 #2 | POL-TST-003 규칙 1, TI-STA-07-01-R03 · 07-02-R03 (요청자 답 Q4) | T 단독 | O | |
-| C5 | Legend 「검사 항목에 매핑된 … 해당 검사 항목은 비활성화」, Table 화면은 조건 없음 | 두 화면 Legend 「Cost Setting에 단가가 없는 Consumable · Reagent는 Legend에서 고를 수 없도록 비활성」, Chart 화면 예시 Sealing Film 비활성 | | TI-STA-07-01 #5, TI-STA-07-02 #4 | POL-STA-006 규칙 7, TI-STA-07-01-R04 · 07-02-R02 (요청자 답 Q5) | T 단독 | O | |
+| C4 | 비용 단위 「(Unit : USD)」 · 「$」 고정 | 「비용 통화는 Policy Setting > Cost Setting에서 고른 통화를 따름 (기본값 USD)」, 화면 예시는 USD 그대로 | | TI-STA-07-01 #3 · #3-4, TI-STA-07-02 #2 | POL-TST-003 규칙 1, TI-STA-07-01-R03 · 07-02-R03 (요청자 답 Q4) | T 단독 | O | 맞음 (기계 검사, 2026-12-10) |
+| C5 | Legend 「검사 항목에 매핑된 … 해당 검사 항목은 비활성화」, Table 화면은 조건 없음 | 두 화면 Legend 「Cost Setting에 단가가 없는 Consumable · Reagent는 Legend에서 고를 수 없도록 비활성」, Chart 화면 예시 Sealing Film 비활성 | | TI-STA-07-01 #5, TI-STA-07-02 #4 | POL-STA-006 규칙 7, TI-STA-07-01-R04 · 07-02-R02 (요청자 답 Q5) | T 단독 | O | 맞음 (기계 검사, 2026-12-10) |
 | C6 | 기본 화면 예시 Reagent · PCR 목록 (Allplex™ Respiratory Panel 1 선택), 합계 231 sets(23,100 ea) · $2,279, 좌측 Y축 5000 ~ 0 | Consumable Tab · 첫 품목 96-DWP 선택 (C2 순서), 합계 231 ea · $2,272, 좌측 Y축 50 ~ 0 (96-DWP는 낱개 입고 `{수량} ea`) | 231 sets(23,100 ea) → 231 ea · $2,279 → $2,272 · 5000 · 4000 · 3000 · 2000 · 1000 → 50 · 40 · 30 · 20 · 10 | TI-STA-07-01 #3-1 · #3-3 · #5 | POL-STA-003 정의 (기본값 Consumable, 첫 번째 항목), COMM-4-b(3/5) · (5/5), TI-STA-07-01-R05 (요청자 답 Q11) | T 단독 | O | |
-| C7 | 사용량 단위 「(Unit : count)」만 | 「사용량 단위는 (Unit : count), 품목별 세부 단위(sets, ea)는 Tooltip이나 Table에서 노출」 | | TI-STA-07-01 #3, TI-STA-07-02 #2 | POL-STA-006 규칙 8, TI-STA-07-01-R06 · 07-02-R05 (요청자 답 Q6) | T 단독 | O | |
-| C8 | Legend 「Anyplex™II STI-12 Detection」 | 「Anyplex™ II STI-12 Detection」 | Anyplex™II STI-12 Detection → Anyplex™ II STI-12 Detection | TI-STA-07-01 Case 1-1 · Case 2 4-2, TI-STA-07-02 #4 | `glossary/test-items.csv`, TI-STA-07-01-R07 (요청자 답 Q7 · Q17) | T 단독 | O | |
-| C9 | #0 「Inventory > Usage history」, 「참고 : LI-IVT-06-T」 | #0 「Inventory > Usage History」, 「화면 참고 : TI-IVT-06-T」 | | TI-STA-07-01 #0, TI-STA-07-02 #0 | `ia/ia-screens.csv`, TI-STA-07-01-R08 (요청자 답 Q3) | T 단독 | - | |
-| C10 | #2 「Chart 선택 시 꺾은선 그래프로 표출」 | #2 「Chart 선택 시 Total Usage는 세로 막대, Total Cost는 꺾은선 차트로 노출」 | | TI-STA-07-01 #2 | TI-STA-07-01-R09 (요청자 답 Q12) | T 단독 | - | |
-| C11 | #0 「참고 : TI-STA-05_Skeleton」 | #0 「최초 진입 후, 데이터를 불러오는 동안 Skeleton 노출」, 공통 UX 참고 COMM-5-k | | TI-STA-07-01 #0, TI-STA-07-02 #0 | POL-STA-001 규칙 6, COMM-5-k Type 2, TI-STA-07-01-R10 (요청자 답 Q14) | T 단독 | - | |
-| C12 | 디스크립션 「소모품/시약」 · 「첫번째 소모품」 | Consumable/Reagent · 첫 번째 Consumable | | TI-STA-07-01 #0 · #3 · #5, TI-STA-07-02 #0 · #2 · #4 | `glossary/terms.csv`, TI-STA-07-01-R11 (요청자 답 Q8) | T 단독 | - | |
-| C13 | [Export] 「OS 파일 탐색기가 호출되어 사용자가 저장 경로 및 파일명을 지정하여 다운로드」, Table 화면은 설명 없음 | 두 화면 [Export] 「클릭 시 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)」 · 「포맷 (Format) : .csv」 | | TI-STA-07-01 #6, TI-STA-07-02 #5 | POL-COM-006 규칙 1 · 3, DS-0019, TI-STA-07-01-R12 · R13 · 07-02-R06 · R07 (요청자 답 Q9 · Q10) | T 단독 | O | |
-| C14 | Table 화면에 Date Range · Legend · [Export] 설명 없음 | Table 화면에 (3) · (4) · (5) 번호와 「TI-STA-07-01 (4) · (5) · (6)과 같음」 | | TI-STA-07-02 #3 · #4 · #5 | TI-STA-07-02-R04 (요청자 답 Q13) | T 단독 | - | |
-| C15 | 패널 화면 「Statistical Analysis」 | 패널 화면 「Usage & Cost Trend - Chart」 · 「Usage & Cost Trend - Table」 | | TI-STA-07-01 · TI-STA-07-02 패널 화면 정보 | `ia/ia-screens.csv`, TI-STA-07-01-R01 · 07-02-R01 (요청자 답 Q1) | T 단독 | - | |
+| C7 | 사용량 단위 「(Unit : count)」만 | 「사용량 단위는 (Unit : count), 품목별 세부 단위(sets, ea)는 Tooltip이나 Table에서 노출」 | | TI-STA-07-01 #3, TI-STA-07-02 #2 | POL-STA-006 규칙 8, TI-STA-07-01-R06 · 07-02-R05 (요청자 답 Q6) | T 단독 | O | 맞음 (기계 검사, 2026-12-10) |
+| C8 | Legend 「Anyplex™II STI-12 Detection」 | 「Anyplex™ II STI-12 Detection」 | Anyplex™II STI-12 Detection → Anyplex™ II STI-12 Detection | TI-STA-07-01 Case 1-1 · Case 2 4-2, TI-STA-07-02 #4 | `glossary/test-items.csv`, TI-STA-07-01-R07 (요청자 답 Q7 · Q17) | T 단독 | O | 맞음 (기계 검사, 2026-12-10) |
+| C9 | #0 「Inventory > Usage history」, 「참고 : LI-IVT-06-T」 | #0 「Inventory > Usage History」, 「화면 참고 : TI-IVT-06-T」 | | TI-STA-07-01 #0, TI-STA-07-02 #0 | `ia/ia-screens.csv`, TI-STA-07-01-R08 (요청자 답 Q3) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C10 | #2 「Chart 선택 시 꺾은선 그래프로 표출」 | #2 「Chart 선택 시 Total Usage는 세로 막대, Total Cost는 꺾은선 차트로 노출」 | | TI-STA-07-01 #2 | TI-STA-07-01-R09 (요청자 답 Q12) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C11 | #0 「참고 : TI-STA-05_Skeleton」 | #0 「최초 진입 후, 데이터를 불러오는 동안 Skeleton 노출」, 공통 UX 참고 COMM-5-k | | TI-STA-07-01 #0, TI-STA-07-02 #0 | POL-STA-001 규칙 6, COMM-5-k Type 2, TI-STA-07-01-R10 (요청자 답 Q14) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C12 | 디스크립션 「소모품/시약」 · 「첫번째 소모품」 | Consumable/Reagent · 첫 번째 Consumable | | TI-STA-07-01 #0 · #3 · #5, TI-STA-07-02 #0 · #2 · #4 | `glossary/terms.csv`, TI-STA-07-01-R11 (요청자 답 Q8) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C13 | [Export] 「OS 파일 탐색기가 호출되어 사용자가 저장 경로 및 파일명을 지정하여 다운로드」, Table 화면은 설명 없음 | 두 화면 [Export] 「클릭 시 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)」 · 「포맷 (Format) : .csv」 | | TI-STA-07-01 #6, TI-STA-07-02 #5 | POL-COM-006 규칙 1 · 3, DS-0019, TI-STA-07-01-R12 · R13 · 07-02-R06 · R07 (요청자 답 Q9 · Q10) | T 단독 | O | 맞음 (기계 검사, 2026-12-10) |
+| C14 | Table 화면에 Date Range · Legend · [Export] 설명 없음 | Table 화면에 (3) · (4) · (5) 번호와 「TI-STA-07-01 (4) · (5) · (6)과 같음」 | | TI-STA-07-02 #3 · #4 · #5 | TI-STA-07-02-R04 (요청자 답 Q13) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C15 | 패널 화면 「Statistical Analysis」 | 패널 화면 「Usage & Cost Trend - Chart」 · 「Usage & Cost Trend - Table」 | | TI-STA-07-01 · TI-STA-07-02 패널 화면 정보 | `ia/ia-screens.csv`, TI-STA-07-01-R01 · 07-02-R01 (요청자 답 Q1) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
 | C16 | #0 「Barcode + Usage+Date/Time 기준 Row 생성」 | #0 「Unit + Barcode + Usage + Date/Time 기준 Row 생성」 | | TI-STA-07-01 #0, TI-STA-07-02 #0 | DS-0061 (결정, 요청자 확인 Q16), POL-INV-006 규칙 2 | T 단독 | O | |
 | C17 | #3-5 Tooltip 노출 항목 없음 (Case 1 그림에만 있음) | #3-5 「Tooltip 노출 항목 : 날짜, Usage(품목별 세부 단위), Cost」, 공통 UX 참고 COMM-5-v | | TI-STA-07-01 #3-5 | 뒤 단계용 확인 항목 1, 기존 Case 1 그림, COMM-5-v Type 4 | T 단독 | - | 맞음 (기존 화면, 2026-12-10) |
 | C18 | Case 1 조각 합계 「231 sets(23,100)」 · 「$2,279(231 box)」 | 본 화면(기존 원본) 합계와 같게 「231 sets(23,100 ea)」 · 「$2,279」 | 231 sets(23,100) → 231 sets(23,100 ea) · $2,279(231 box) → $2,279 | TI-STA-07-01 Case 1-1 | 뒤 단계용 확인 항목 4 | T 단독 | - | 맞음 (오타, 2026-12-10) |
 | C19 | #3-5 제목 「데이터 뷰 영역(차트 or 테이블)」, #2 Default 「첫번째 탭을 기본 선택」 | #3-5 「데이터 뷰 영역(차트)」, #2 Default 「Chart를 기본 선택」 | | TI-STA-07-01 #2 · #3-5 | 뒤 단계용 확인 항목 5 (Chart 화면에는 차트만 있음, POL-STA-001 규칙 5) | T 단독 | - | 맞음 (오타, 2026-12-10) |
-| C20 | 디스크립션 「표출 · 툴팁 팝업 · 탭」, 「Usage+Date/Time」 · 「선택되어야함」 | 노출 · Tooltip · Tab, 「Usage + Date/Time」 · 「선택되어야 함」 (용어 목록 · 띄어쓰기) | | 두 화면 디스크립션 · TI-STA-07-01 Case 1 | `glossary/terms.csv` (용어 목록) | T 단독 | - | 맞음 (오타, 2026-12-10) |
+| C20 | 디스크립션 「표출 · 툴팁 팝업 · 탭」, 「Usage+Date/Time」 · 「선택되어야함」 · #1 「첫번째 탭」 | 노출 · Tooltip · Tab, 「Usage + Date/Time」 · 「선택되어야 함」 · 「첫 번째 Tab」 (용어 목록 · 띄어쓰기) | | 두 화면 디스크립션 · TI-STA-07-01 Case 1 | `glossary/terms.csv` (용어 목록) | T 단독 | - | 맞음 (오타, 2026-12-10) |
 | C21 | #1 취소선 「동작」 · 「활성 탭 변경 시, 각 Tab의 디폴트 세팅 값으로 재로딩」 · 「단일 선택, 다른 항목 선택 시 기존 활성화된 항목은 비활성화」 | 제거된 문구 3개 지움 (기존 디스크립션에서 이미 지운 기능) | | TI-STA-07-01 #1 (사용자 확인 목록 0번) | `flow/3-design-case3.md` 결정표 3-2 | T 단독 | - | |
 | C22 | Case 1 패널 1-1 · 1-2 「선택된 검사 항목들의 … 총 검사 건수」 · 「항목별 누적 검사 건수」 | Case 1 설명 1-1 「호버된 해당 일자 또는 월 정보 노출」, 1-2 「해당 시점의 Usage(품목별 세부 단위), Cost 수치 노출」 | | TI-STA-07-01 Case 1-1 | 기존 Case 1 Tooltip 그림 (01-05 · Usage · Cost), 뒤 단계용 확인 항목 1 | T 단독 | - | 맞음 (기존 화면, 2026-12-10) |
 | C23 | #5 Reagent 분류 Dropdown 설명 없음 (Case 2 그림에만 있음) | #5 「Reagent Tab 선택 시 분류 Dropdown 노출」, 드롭다운 리스트 항목 Sample Preparation, Nucleic Acid Extraction, PCR | | TI-STA-07-01 #5 | 기존 Case 2 그림, COMM-4-b(2/5) 시약 태그 | T 단독 | - | 맞음 (기존 화면, 2026-12-10) |

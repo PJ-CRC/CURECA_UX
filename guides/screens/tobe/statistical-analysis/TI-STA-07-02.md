@@ -14,7 +14,7 @@ policies: [POL-STA-001, POL-STA-002, POL-STA-003, POL-STA-006 · DS-0061, POL-TS
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5810-1052
 ---
 # TI-STA-07-02 Usage & Cost Trend - Table
 
