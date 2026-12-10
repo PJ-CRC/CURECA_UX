@@ -10,7 +10,7 @@ date: 2026.11.13
 author: 정다예
 client_mode: []
 user_type: [Service, Admin, User]
-policies: [POL-ACC-009, POL-ACC-002, POL-EVT-003, POL-COM-004 · DS-0046]
+policies: [POL-ACC-009, POL-ACC-002, POL-EVT-003, POL-COM-004]
 basis: 2026-12-10 10:25 · history cc9b74ba1
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-10 10:19
