@@ -192,12 +192,38 @@ started: 2026-12-10
 
 ## 설계
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Usage & Cost Trend - Chart (TI-STA-07-01) · L 없음 | 3 | 1 | | | 화면 MD 씀 (2026-12-10) |
+| Usage & Cost Trend - Table (TI-STA-07-02) · L 없음 | 3 | 1 | | | 화면 MD 씀 (2026-12-10) |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| 두 화면 Legend Reagent 분류 Dropdown 이름 (관련 자료 없는 요소) | COMM-4-b(2/5) 시약 태그: Pretreatment = Sample Preparation, Extraction = Nucleic Acid Extraction, PCR = PCR (기존 원본 Case 2 Dropdown 글과 같음) |
+| Legend 항목 순서 (C2 「Common UX 정렬 규칙」) | COMM-4-b(3/5): Consumable은 목록형(96-DWP → PCR Plate → 1000 μL Tip → 300 μL Tip → Wide Bore Tip → Empty Standard Tube → MM Tube → Sealing Film → Stool Swab), Reagent는 Product Name만 보이는 목록이라 Product Name 오름차순 |
+| Table 화면에 Tab · Segmented Control 설명이 없음 (뒤 단계용 확인 항목 3) | POL-STA-001 규칙 4 · 5. 기존 원본처럼 번호 없이 둠 (TI-STA-07-01 (1) · (2)에 설명) |
+
+### 찾은 것
+- 화면 MD (2026-12-10): 두 화면 To-Be MD를 asis에서 새로 씀. 번호는 asis 그대로(Chart 0 ~ 6, Table 0 ~ 2-2), Table에 반영 대기 TI-STA-07-02-R04(Q13)로 3 Date Range · 4 Legend · 5 [Export]를 끝 번호 다음으로 더함(C14)
+- 원본 케이스와 화면 MD 요약이 다른 곳: asis 화면 MD 케이스 절은 Case 2 「4-1 Consumable 선택 시」 아래에 Wide Bore Tip · Sample Preparation 두 묶음이 있다고 적었으나, asis Figma(3543:463701 · 3543:463754)는 Consumable 목록 9개(묶음 · Dropdown 없음)이고 Sample Preparation은 「4-2 Reagent 선택 시」의 Dropdown 첫 묶음임. 2단계 C3 「기존 화면」 칸이 이 요약에서 나옴 → 요청자 확인 Q19
+- 규칙에 없어 판단한 곳: 기본 화면 예시(C6) 첫 품목은 1단계 Q11의 괄호 「1000 μL Tip」이 아니라 C2 순서(COMM-4-b(3/5) 목록형)의 첫 품목 96-DWP로 그림. 96-DWP는 낱개 입고(`1 ea`)라 사용량 세부 단위를 `{수량} ea`로(COMM-4-b(5/5)), 일별 값은 asis 비율 그대로(17 ~ 50 ea), 좌측 Y축 눈금 50 ~ 0
+- 규칙에 없어 판단한 곳: 반영 대기 R09 변경 후 글의 「표출」은 용어 목록대로 「노출」로 씀
+- 규칙에 없어 판단한 곳: Case 2 노란 띠 번호 「4-1 · 4-2」는 asis 원본 글 그대로 둠(K3-1, 기존 Legend 번호 4의 흔적으로 보임). Case 1 asis 케이스 패널(1 · 1-1 · 1-2)은 조각에 번호 표시가 없어 노란 띠 설명에 `번호. 내용`으로 옮김. 패널 글의 「검사 건수」는 이 화면 Tooltip 그림(Usage · Cost)대로 고침(C22)
+- 규칙에 없어 판단한 곳: Case 1 화면 조각 · TI-STA-07-02 Legend의 PCR 목록은 C2 순서로 바꾸며 선택 표시는 asis처럼 첫 줄에 둠
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
 | Q1 | Legend Reagent 전처리 품목에 ASL Standard Tube를 둘지 (기준데이터 `glossary/consumables.csv`에 없음, 기존 원본 Case 2 Sample Preparation 묶음에 있음). 먼저 그림: 기존 (C3으로 옮긴 전처리 품목과 함께 둠) | Usage & Cost Trend - Chart (TI-STA-07-01) #5 · Case 2, Usage & Cost Trend - Table (TI-STA-07-02) Legend | | T 단독 | |
 | Q2 | 조회 기간에 데이터가 하나도 없을 때 차트 · 합계 표에 무엇을 보여 줄지 (정책 · 기준데이터 · Common UX에 없음, Table은 POL-STA-003 규칙 6 「데이터가 없으면 '-'」). 먼저 그림: 기존 (디스크립션에 적지 않음) | Usage & Cost Trend - Chart (TI-STA-07-01) #3 · #3-1 | | T 단독 | |
+| Q3 | Legend에서 Reagent Tab을 고를 때 분류 Dropdown의 기본값과 선택되는 품목 (기존 원본 · 정책 · Common UX에 없음, POL-STA-003 정의는 Legend 기본값 Consumable · 첫 번째 항목만). 먼저 그림: 기존 (TI-STA-07-02는 PCR, Case 2는 분류마다) | Usage & Cost Trend - Chart (TI-STA-07-01) #5, Usage & Cost Trend - Table (TI-STA-07-02) #4 | | T 단독 | |
 
 ## 변경 확인
 
