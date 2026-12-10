@@ -230,14 +230,15 @@ started: 2026-12-10
 | Q13 | 2026-12-10 | 1단계 · 절차 5 (6) | Table 화면에 Date Range · Legend · [Export] 설명 넣음 | TI-STA-07-02-R04 | | 안대로 넣음 (2026-12-10) |
 | Q14 | 2026-12-10 | 1단계 · 절차 5 (6) | #0 Skeleton 참고를 Common UX Skeleton으로 | TI-STA-07-01-R10 | | 안대로 넣음 (2026-12-10) |
 | Q15 | 2026-12-10 | 1단계 · 절차 5 (7) | 요건 목록과 흐름대로 진행 (2단계로 넘어감) | 요건 1 | | 이대로 진행 (2026-12-10) |
-| Q16 | 2026-12-10 | 2단계 · 절차 6 (1) | 정책 수정 범위 1: POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣을지 (DS-0061) | TI-STA-07-01 #0 · TI-STA-07-02 #0 | | |
-| Q17 | 2026-12-10 | 2단계 · `예외` | Legend PCR 제품 STI-12 이름이 기준데이터끼리 다름: test-items.csv 「Anyplex™ II STI-12 Detection」 ↔ pcr-reagents.csv 「Anyplex™II STI-12 Detection」 (1단계 Q7은 test-items.csv 쪽으로 답함) | TI-STA-07-01 Legend · Case 2 (TI-STA-07-01-R07) | 1단계 Q7 답대로 Anyplex™ II로 그림 | |
+| Q16 | 2026-12-10 | 2단계 · 절차 6 (1) | 정책 수정 범위 1: POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣을지 (DS-0061) | TI-STA-07-01 #0 · TI-STA-07-02 #0 | | 이대로 결정 — 「… Unit, Barcode, Usage, Date/Time 단위로 남긴 행」, 두 화면 #0 산출식도 이 문장으로. DS-0061 `결정` (2026-12-10) |
+| Q17 | 2026-12-10 | 2단계 · `예외` | Legend PCR 제품 STI-12 이름이 기준데이터끼리 다름: test-items.csv 「Anyplex™ II STI-12 Detection」 ↔ pcr-reagents.csv 「Anyplex™II STI-12 Detection」 (1단계 Q7은 test-items.csv 쪽으로 답함) | TI-STA-07-01 Legend · Case 2 (TI-STA-07-01-R07) | 1단계 Q7 답대로 Anyplex™ II로 그림 | Anyplex™ II STI-12 Detection (띄어 씀) — 화면은 1단계 답대로, `glossary/pcr-reagents.csv` 표기를 5단계에서 맞춤 (2026-12-10) |
+| Q18 | 2026-12-10 | 2단계 · 절차 6 (넘어감) | 3단계(화면 설계)로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-10) |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0061 | 논의 중 | POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣어 POL-INV-006 규칙 2와 맞춤 | |
+| DS-0061 | 결정 (2026-12-10 정다예, 요청자 확인 Q16) | POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣어 POL-INV-006 규칙 2와 맞춤 | |
 
 ## 이 작업이 남긴 것
 
