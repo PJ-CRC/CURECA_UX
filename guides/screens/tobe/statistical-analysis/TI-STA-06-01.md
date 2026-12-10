@@ -146,7 +146,7 @@ figma:
   - Module 단위 선택 시 노출 데이터
   - Unit 단위 선택 시 노출 데이터
   - <span style="color:red">Legend 항목은 Common UX 정렬 규칙대로 노출 (정렬 규칙이 없으면 오름차순)</span>
-- 케이스 참고 : TI-STA-05-01/Case > Case 2, TI-STA-05-01/Case > Case 3, TI-STA-05-01/Case > Case <span style="color:red">5</span>, TI-STA-05-01/Case > Case 4
+- 케이스 참고 : TI-STA-05-01/Case > Case 2, TI-STA-05-01/Case > Case 3, TI-STA-05-01/Case > Case <span style="color:red">8</span>, TI-STA-05-01/Case > Case 4
 - 공통 UX 참고 : COMM-5-h, COMM-5-q, COMM-5-s
 - 정책 참고 : POL-STA-003
 
@@ -201,7 +201,7 @@ figma:
 | 3-3 | 꺾은선 4개 (점 14개씩, %) | (1) 8 · 9 · 10 · 12 · 9 · 9 · 12 · 8 · 9 · 10 · 12 · 9 · 9 · 12 / (2) 8 · 10 · 10 · 13 · 14 · 10 · 13 · 8 · 10 · 10 · 13 · 14 · 10 · 13 / (3) 14 · 11 · 14 · 11 · 12 · 13 · 14 · 14 · 11 · 14 · 11 · 12 · 13 · 14 / (4) 15 · 16 · 16 · 15 · 16 · 16 · 16 · 15 · 16 · 16 · 15 · 16 · 16 · 16 | 기존 원본 TI-STA-06-02 표 4행 값 7개를 두 번 (C3) |
 | 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C3) |
 | 5 | Legend | Module (선택) / Unit, Consumable Storage Dropdown, Select All (선택) · Consumable Storage (1) ~ (4) (선택) | 기존 원본 그대로 |
-| Case 1-1 | Module 이름 |  모양 (이름과 번호 사이 띄움), 누적 Error Rate · 차트 범례도 한 줄 | 반영 대기 TI-STA-06-01-R08 (C12) |
+| Case 1-1 | Module 이름 | `Consumable Storage (1)` 모양 (이름과 번호 사이 띄움), 누적 Error Rate · 차트 범례도 한 줄 | 반영 대기 TI-STA-06-01-R08 (C12) |
 
 ## 화면 표기 글자
 
