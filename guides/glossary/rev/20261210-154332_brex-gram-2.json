@@ -1,0 +1,13 @@
+{
+  "rev": "20261210-154332_brex-gram-2",
+  "by": "Claude",
+  "reqBy": "하승현",
+  "at": "2026-12-10T15:43:32+09:00",
+  "note": "언어셋 history.md: 항목 이력 29줄 (클라이언트 수정 표기 내역 J199 반영)",
+  "base": "20261210-134839_brex-06-3",
+  "pc": "BREX_GRAM_2",
+  "req": "언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.",
+  "jobId": "J204",
+  "file": "../language-set/db/history.md",
+  "orig": true
+}

@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), Inventory T-IOS 다시 그리기 반영 (2026-11-27, R009). 행 225개, 사용 202개 · 삭제 23개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), Inventory T-IOS 다시 그리기 반영 (2026-11-27, R009). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 225개, 사용 202개 · 삭제 23개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@
 | LID-IVT-043 |  | 삭제 | AI 번역 | T/L | txt | No.{N} |  | Nr. {N} | N.º {N} | N.º {N} | N. {N} | N° {N} |  | 카드 번호 | Inventory |  |
 | LID-RUN-027 | ref | 삭제 | AI 번역 | T/L | btn | Previous | 이전 | Zurück | Anterior | Anterior | Indietro | Précédent | LID-COM-BTN-007 |  | Inventory |  |
 | LID-RUN-025 | ref | 사용 | AI 번역 | T/L | btn | Next | 다음 | Weiter | Próximo | Siguiente | Avanti | Suivant | LID-COM-BTN-006 | 페이지 이동 | Inventory | TI-IVT-01-T / LI-IVT-01-T |
-| LID-IVT-010 |  | 사용 | 법인 검토 완료 | T/L | title | Waste Bin/Bottle Status | 폐기함/폐액통 | Waste Bin/Bottle-Status | Estado do Waste Bin/Bottle | Estado del Waste Bin/Bottle | Stato Waste Bin/Bottle | État du Waste Bin/Bottle |  | 영역 타이틀 | Inventory | TI-IVT-01-T / LI-IVT-01-T |
+| LID-IVT-010 |  | 사용 | 법인 검토 완료 | T/L | title | Waste Bin/Bottle Status | Waste Bin/Bottle 상태 | Waste Bin/Bottle-Status | Estado do Waste Bin/Bottle | Estado del Waste Bin/Bottle | Stato Waste Bin/Bottle | État du Waste Bin/Bottle |  | 영역 타이틀 | Inventory | TI-IVT-01-T / LI-IVT-01-T |
 | LID-IVT-011 |  | 사용 | AI 번역 | T/L | txt | Shows waste bin/bottle requiring emptying, prioritized by Full and Almost Full status. | 비워야 하는 폐기함은 상태 (Full 또는 Almost Full)에 따라 우선 순위가 높은 순으로 표시합니다. | Zeigt zu leerende Waste Bin/Bottle an, priorisiert nach dem Status Voll und Fast voll. | Apresenta os waste bin/bottle que precisam de ser esvaziados, por prioridade de estado Cheio e Quase Cheio. | Muestra los waste bin/bottle que deben vaciarse, priorizados por el estado Lleno y Casi Lleno. | Mostra i waste bin/bottle da svuotare, in ordine di priorità per stato Pieno e Quasi Pieno. | Affiche les waste bin/bottle à vider, par priorité selon le statut Plein et Presque plein. |  | 툴팁 (상태값 Almost Full로) | Inventory | TI-IVT-01-T / LI-IVT-01-T |
 | LID-DAS-030 | ref | 사용 | AI 번역 | T/L | txt | Full | 가득 참 | Voll | Cheio | Lleno | Pieno | Plein | LID-COM-SCD-035 | 폐기물 상태값 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-05-T / LI-IVT-05-T |
 | LID-DAS-031 | ref | 사용 | AI 번역 | T/L | txt | Almost Full |  | Fast voll | Quase Cheio | Casi Lleno | Quasi Pieno | Presque plein | LID-COM-SCD-036 | 폐기물 상태값 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-05-T / LI-IVT-05-T |
@@ -79,7 +79,7 @@
 | LID-IVT-025 |  | 삭제 | 법인 검토 완료 | T/L | txt | All Reagents |  | Alle Reagenzien | Todos os Reagentes | Todos los Reactivos | Tutti i Reagenti | Tous les réactifs |  | 필터 빠짐 | Inventory | TI-IVT-04-T / LI-IVT-04-T |
 | LID-RUN-036 | ref | 삭제 | 법인 검토 완료 | T/L | txt | Kit |  | - | - | - | - | - |  | Kit 컬럼 빠짐 | Inventory | TI-IVT-04-T / LI-IVT-04-T |
 | LID-IVT-026 |  | 삭제 | 법인 검토 완료 | T/L | txt | Shows the earliest expiration date among the reagents. Expiration dates may differ by reagent |  | Zeigt das früheste Ablaufdatum unter den Reagenzien. Ablaufdaten können je nach Reagenz variieren | Mostra a data de validade mais próxima entre os reagentes. As datas de validade podem variar por reagente | Muestra la fecha de caducidad más próxima entre los reactivos. Las fechas de caducidad pueden variar según el reactivo | Mostra la data di scadenza più vicina tra i reagenti. Le date di scadenza possono variare per reagente | Affiche la date de péremption la plus proche parmi les réactifs. Les dates de péremption peuvent varier selon le réactif |  | 메인 화면 유효기간 컬럼·툴팁 빠짐 | Inventory | TI-IVT-04-T / LI-IVT-04-T |
-| LID-IVT-049 |  | 사용 | AI 번역 | T/L | txt | Expired | 만료 | Abgelaufen | Expirado | Caducado | Scaduto | Expiré | LID-COM-SCD-049 | 만료 시약 개수 라벨 | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P |
+| LID-IVT-049 |  | 사용 | AI 번역 | T/L | txt | Expired | 만료됨 | Abgelaufen | Expirado | Caducado | Scaduto | Expiré |  | 만료 시약 개수 라벨 | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P |
 | LID-RUN-037 | ref | 사용 | 법인 검토 완료 | T/L | txt | Expiration Date | 유효기간 | Ablaufdatum | Data de Validade | Fecha de Caducidad | Data di Scadenza | Date de péremption |  | Popup 컬럼 | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P |
 | LID-IVT-050 |  | 사용 | AI 번역 | T/L | txt | Remaining Rxns |  | Verbleibende Rxns | Rxns Restantes | Rxns Restantes | Rxns Rimanenti | Rxns restantes |  | Popup 컬럼 | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P |
 | LID-IVT-051 |  | 사용 | AI 번역 | T/L | txt | Used Counts |  | Anzahl Verwendungen | Contagem de Utilizações | Recuento de Usos | Conteggio Utilizzi | Nombre d'utilisations |  | Popup 컬럼 | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P |
