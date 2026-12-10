@@ -1,0 +1,13 @@
+{
+  "jobId": "J351",
+  "pc": "DAYE",
+  "by": "정다예",
+  "at": "2026-12-10T09:31:27+09:00",
+  "status": "대기",
+  "note": "",
+  "scope": "",
+  "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+  "revFrom": "20261207-111159_daye",
+  "text": "「Common UX」 Figma에만 있던 정의 줄(동작 · 크기 · Case · 참고)을 MD에 옮김: 5-d · 5-f · 5-h · 5-j · 5-k · 5-m(1/4) · 5-o · 5-s (요청: Common UX MD ↔ Figma 검토에서 Figma에만 있던 정의 줄 옮기기 (정다예 채팅 2026-12-07))\n「Common UX」 컴포넌트 줄: Dot Label · Spinner 원본 Group 이름을 실제 자리로, Expand Button에 Type=Close(전체 화면에서 돌아오는 X) 더함 (요청: Common UX MD ↔ Figma 검토 남은 곳 (정다예 채팅 2026-12-07))\n「Common UX」 쓰인 컴포넌트: Figma 예시의 사용 중지 컴포넌트를 바꾼 것 반영(3-a(1/2) Dropdown/Item, 5-o Tab/Underline) (요청: Common UX 예시 화면 사용 중지 컴포넌트 바꾸기 (정다예 채팅 2026-12-07))",
+  "items": []
+}
