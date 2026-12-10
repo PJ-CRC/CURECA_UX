@@ -2,8 +2,8 @@
   "id": "daye_R019",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-10T10:20:17+09:00",
+  "status": "보류",
+  "at": "2026-12-10T10:22:10+09:00",
   "createdAt": "2026-12-10T10:11:43+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,17 @@
   "type": "요청",
   "layout": "",
   "text": "작업 이어서 진행",
-  "note": "Q1 · Q2 · Q4 · C1 ~ C3 답 반영 중\n\n작업 기준: basis 2026-12-10 10:13 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "케이스 3 · 4단계 · 20261207-서보경-profile — 사용자 확인 목록 답을 모두 반영했습니다. UX 확정 여부를 골라 주세요 · 서보경의 작업 이어 받음\n\n[4단계] UX 확정을 확인해 주세요\n사용자 확인 목록과 질의가 모두 풀렸습니다. 위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n[답해 주실 것]\n\nQ11 최종으로 UX 확정을 할까요?\n  - UX 확정\n      고르면: 4단계에 UX 확정(오늘)을 적고 업데이트 메모 · 언어셋 정리 · UI팀에 넘길 것으로 이어 갑니다.\n  - 아직 (고객 UX 검토 기다림)\n      고르면: 지금 상태로 두고 고객 UX 검토 질의를 기다립니다. 질의가 오면 이 요청에 적어 주세요.\n  사용자 확인 목록과 검토 질의에 남은 항목이 없습니다. 고객 검토 없이 확정하면 그 근거(예: 내부 검토로 확정)를 함께 적어 주세요.\n  근거: flow/4-revise-verify.md 절차 3\n\nQ12 이번 작업을 UI팀 작업 대상으로 넘길까요? (Q11이 「아직」이면 답하지 않아도 됩니다)\n  - 대상\n      고르면: 바뀐 화면 표기 글자를 UI팀에 넘길 것으로 만듭니다(Profile (Change Password) Tooltip 제목 「Password rules → Password Rules」 · 문구 끝 마침표, Profile (General) T-IOS 라벨 「Event notifications → Event Notifications」, ID 예시 값 「John Doe → user1234」).\n  - 대상 아님\n      고르면: UI팀에 넘기지 않고, 언어셋만 정리합니다.\n  1단계에는 케이스 3 기본값으로 「대상 아님」을 적어 두었으나, 실제로 화면 표기 글자가 바뀌어 규칙상 「대상」입니다. 디자인 화면은 읽지 않아 디자인에서 이 글자를 쓰는 곳은 보지 못했습니다.\n  근거: TI-CPW-01-P · LI-CPW-01-P #1-1 (C4) · TI-CPW-02-P · LI-CPW-02-P #1-3 Case 3-1 (C9) · TI-CPW-01-P #1-5 (C15)\n\n[한 일]\n- 사용자 확인 목록 답 반영: Q1 Popup만 닫힘 · Q2 묻지 않고 옮김 · Q4 그대로 둠(모두 지금 그린 대로라 화면 내용은 바뀌지 않음), C1 ~ C3 맞음\n- Figma: 네 화면(TI-CPW-01-P · TI-CPW-02-P · LI-CPW-01-P · LI-CPW-02-P)에서 풀린 사용자 확인 라벨 19개와 항목이 남지 않은 사용자 확인 목록 4개를 지움\n- 기계 검사: 화면 내용이 바뀌지 않아 3단계 결과(2026-12-07 통과) 그대로\n- 기획 진행 표시: 케이스 3이라 바꾸지 않음\n- 미리 찾아 본 것(다음 차례에 물을 것 없음):\n  - 언어셋: 「Event Notifications」는 언어셋과 대소문자만 달라 언어셋을 화면에 맞춤, 「Enter your current password」는 Placeholder라 언어셋 끝 마침표를 뺌, Admin · User · 「Receive alerts errors and warnings.」는 언어셋에만 있어 이 화면 표시를 지움 — 모두 공통 글자 규칙대로라 묻지 않음\n  - 5단계에 반영할 정책: POL-COM-004(DS-0046 결정)와 부딪치는 정책 없음(POL-SYS-004도 T-IOS에는 Language를 두지 않음)\n\n규칙 점검: 4단계 절차 1 지킴(답 반영 → 라벨 · 목록 지움, 화면 변경 없어 기계 검사는 3단계 결과)\n작업 기준: basis 2026-12-10 10:13 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q11 · Q12에 답해 주세요",
+    "options": [],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-10T10:20:05+09:00",
