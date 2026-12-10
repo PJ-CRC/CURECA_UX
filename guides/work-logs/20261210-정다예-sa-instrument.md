@@ -29,7 +29,7 @@ started: 2026-12-10
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · TI-STA-05-01 · 05-02 · 06-01 · Case 그림, TI-STA-06-02 그릴 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · 4-4 · 4-5 · 4-7 · flow/3-design.md 4-4 · 4-6 / 작업 기록 "설계" 컴포넌트 없이 그린 요소 · "질문 대기" · "변경 확인")
+이어서 작업할 곳: 3단계 · 네 화면 · Case 그림, 작업방 배치 함, 용어 점검 · 마지막 점검 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · 4-4 · 4-5 · 4-7 · flow/3-design.md 4-4 · 4-6 / 작업 기록 "설계" 컴포넌트 없이 그린 요소 · "질문 대기" · "변경 확인")
 
 ## 요청
 
@@ -231,7 +231,7 @@ started: 2026-12-10
 | Run-time Trend - Chart (TI-STA-05-01) · L 없음 | 3 | 1 | [5890:2](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-2) | [5890:3](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-3) | 그림 (2026-12-10) · Case [5898:1646](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5898-1646) |
 | Run-time Trend - Table (TI-STA-05-02) · L 없음 | 3 | 1 | [5902:1838](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5902-1838) | [5902:1839](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5902-1839) | 그림 (2026-12-10) · Case [5906:2084](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5906-2084) |
 | Error Rate Trend - Chart (TI-STA-06-01) · L 없음 | 3 | 1 | [5910:2493](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5910-2493) | [5910:2494](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5910-2494) | 그림 (2026-12-10) · Case [5912:3256](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5912-3256) |
-| Error Rate Trend - Table (TI-STA-06-02) · L 없음 | 3 | 1 | | | |
+| Error Rate Trend - Table (TI-STA-06-02) · L 없음 | 3 | 1 | [5913:3167](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5913-3167) | [5913:3168](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5913-3168) | 그림 (2026-12-10) · 케이스 없음 |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
@@ -271,6 +271,8 @@ started: 2026-12-10
 - 규칙에 없어 판단한 곳: Legend 선택 표시는 Square Checkbox(원본 네모 체크), Module / Unit은 Daily / Monthly와 같은 Square Filled · Outlined (SA Inventory TI-STA-07-01 3단계 모양)
 - 규칙에 없어 판단한 곳: TI-STA-05-02 Case 1 ~ 3 표 첫 열(Module · Unit)은 이름이 잘리지 않게 넓히고(170 → 210 · 300 · 215) 날짜 열은 남은 너비를 나눔, Case 2 합계 표 머리는 두 줄로 줄바꿈 (POL-STA-003 「열 개수에 따라 균등 분할」은 합계 표만)
 - 규칙에 없어 판단한 곳: TI-STA-06-01 #3-3 Q1 라벨은 오른쪽 · 왼쪽 · 위가 글 · 번호에 겹쳐 번호 아래(5px)에, #4 · #5 라벨은 왼쪽이 누적 Error Rate 글을 가려 번호 위(5px)에 둠
+- 규칙에 없어 판단한 곳: TI-STA-06-02 #1 C5 라벨은 오른쪽이 합계 표 머리 글을 가려 왼쪽에 둠
+- 규칙에 없어 판단한 곳: 메뉴 보드 타이틀 「Statistical Analysis」(500px)가 보드 안쪽을 넘어 줄바꿈 — 글자 상자 폭을 3680으로 고정하는 것이 인스턴스에서 먹지 않아 보드 안쪽 채움(3740, 보드 여백 160 · 100)으로 둠
 
 ## 질문 대기
 
