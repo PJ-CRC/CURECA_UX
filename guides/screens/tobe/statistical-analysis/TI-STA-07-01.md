@@ -225,7 +225,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
 | Case 1-1 | 화면 조각 Legend 10개 | Allplex™ GI-Bacteria(I) Assay (선택) · Allplex™ GI-Bacteria(II) Assay · Allplex™ GI-Parasite Assay · Allplex™ GI-Virus Assay · Allplex™ HPV28 Detection · Allplex™ PneumoBacter Assay · Allplex™ Respiratory Panel 1 · Allplex™ Respiratory Panel 2 · Allplex™ Respiratory Panel 3 · Anyplex™ II STI-12 Detection | 기존 원본 10개 (첫 줄 선택 그대로), 순서 COMM-4-b(3/5) Product Name 오름차순 (C2), STI-12 이름 `glossary/test-items.csv` (C8) |
 | Case 1-1 | Tooltip | 01-05 / Usage 30 sets(3,000 ea) / Cost $291 | 기존 원본 그대로 |
 | Case 2 4-1 | Legend 목록 9개 | 96-DWP · PCR Plate · 1000 μL Tip · 300 μL Tip · Wide Bore Tip · Empty Standard Tube · MM Tube · Sealing Film · Stool Swab | 기존 원본 9개, 순서 COMM-4-b(3/5) 목록형 (C2) |
-| Case 2 4-2 | Legend Sample Preparation 7개 | ASL Standard Tube · LB Tub (Prep) · PBS Standard Tube · PBS Tub · Prelyser Standard Tube · Saline Standard Tube · Saline Tub | 기존 원본 7개, 순서 COMM-4-b(3/5) Product Name 오름차순 (C2), ASL Standard Tube는 Q1 |
+| Case 2 4-2 | Legend Sample Preparation 6개 | LB Tub (Prep) · PBS Standard Tube · PBS Tub · Prelyser Standard Tube · Saline Standard Tube · Saline Tub | 기존 원본 7개에서 ASL Standard Tube를 뺌 (Q1의 답, C26), 순서 COMM-4-b(3/5) Product Name 오름차순 (C2) |
 | Case 2 4-2 | Legend Nucleic Acid Extraction 2개 | STARMag M96 Kit · STARMag Universal Cartridge Kit | 기존 원본 2개 그대로 |
 | Case 2 4-2 | Legend PCR 10개 | Case 1-1 Legend 10개와 같음 (선택 없음) | 기존 원본 10개, 순서 C2, STI-12 이름 C8 |
 
@@ -264,7 +264,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
 | MM Tube | 화면 5 · 케이스 Case 2 4-1 | |
 | Sealing Film | 화면 5 · 케이스 Case 2 4-1 | |
 | Stool Swab | 화면 5 · 케이스 Case 2 4-1 | |
-| ASL Standard Tube | 케이스 Case 2 4-2 | |
 | LB Tub (Prep) | 케이스 Case 2 4-2 | |
 | PBS Standard Tube | 케이스 Case 2 4-2 | |
 | PBS Tub | 케이스 Case 2 4-2 | |
