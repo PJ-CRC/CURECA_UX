@@ -140,7 +140,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=58
 | Table | 화면 Segmented Control | LID-STA-007 |
 | Total Usage | 화면 1 | LID-STA-063 |
 | Total Cost | 화면 1 | LID-STN-158 |
-| {n} sets({m} ea) | 화면 1 · 화면 2-2 (n = 231 · 17 ~ 50, m = 23,100 · 1,700 ~ 5,000) | |
+| {n} sets({m} ea) | 화면 1 · 화면 2-2 (n = 231 · 17 ~ 50, m = 23,100 · 1,700 ~ 5,000) | LID-STA-068 |
 | Unit : count, USD | 화면 2 | LID-STA-065 |
 | Usage | 화면 2-2 | LID-IVT-039 |
 | Cost | 화면 2-2 | LID-STA-064 |
