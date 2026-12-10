@@ -1,18 +1,23 @@
 {
-  "reportAt": "2026-12-10T13:17:28+09:00",
+  "reportAt": "2026-12-10T13:18:29+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
   "version": "0.38.1",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: PENDING R021",
-  "statusAt": "2026-12-10T13:17:28+09:00",
+  "status": "limit",
+  "msg": "Claude 사용 한도에 걸려 15:51에 다시 시작합니다. 그 사이 요청은 「대기」로 남습니다.",
+  "statusAt": "2026-12-10T13:18:14+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-10T13:17:29+09:00",
+      "kind": "limit",
+      "text": "사용 한도 — 15:51까지 쉼: PENDING R021 (「대기」로 돌림: R021)"
+    },
     {
       "at": "2026-12-10T13:17:28+09:00",
       "kind": "error",
