@@ -207,6 +207,36 @@ figma:
 - <span style="color:red">Module</span> 단위 카테고리 구성 및 하위 Unit(Device)명 노출
 - 다중 선택 가능
 
+### Case 5. Module Type별 N대인 경우
+
+- 디스크립션 번호 : 5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본 (같은 CID의 다른 모양 프레임, 원본 번호 없음)
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+### Case 6. 하위 Unit(Device)이 1대 설치가 가능한 Module인 경우
+
+- 디스크립션 번호 : 5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본 (같은 CID의 다른 모양 프레임, 원본 번호 없음)
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+### Case 7. 하위 Unit(Device)이 2대 이상 설치가 가능한 Module인 경우
+
+- 디스크립션 번호 : 5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본 (같은 CID의 다른 모양 프레임, 원본 번호 없음)
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+### Case <span style="color:red">8</span>. Module 단위 선택 시 노출 데이터
+
+- 디스크립션 번호 : 5
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본 (원본 번호 Case 3, 같은 번호가 두 번 있어 뒤의 것을 끝 번호 다음으로)
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+#### 8-1. Legend Module에서 Module Type 선택
+
+- Legend에서 Module 선택 시 Module 단위 <span style="color:red">Legend</span> 선택 가능
+- <span style="color:red">Dropdown</span>을 통한 Module Type 선택 필요
+- Module Type 선택 시 N대의 <span style="color:red">Module 이름</span> 노출 및 다중 선택
+
 ## Alert · Confirm · Toast
 
 없음
