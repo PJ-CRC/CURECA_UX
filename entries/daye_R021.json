@@ -2,8 +2,8 @@
   "id": "daye_R021",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-10T14:12:59+09:00",
+  "status": "보류",
+  "at": "2026-12-10T14:22:49+09:00",
   "createdAt": "2026-12-10T11:04:13+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,34 @@
   "type": "요청",
   "layout": "",
   "text": "Statistical Analysis ㄴ Inventory 메뉴 옮겨줘(케이스3) / 이전 작업물: SA_Inventory_asis (https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-458530)",
-  "note": "케이스 3 · 3단계 이어 함: TI-STA-07-02 그리기\n\n작업 기준: basis 2026-12-10 11:05 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens)",
+  "note": "케이스 3 · 3 ~ 4단계 · 20261210-정다예-sa-inventory — 3단계(화면 설계)를 마치고 기계 검사를 통과했습니다. 4단계 사용자 확인 목록(질문 대기 4 · 변경 확인 8)을 확인해 주세요.\n\n**[4단계] 사용자 확인 목록을 확인해 주세요**\n작업 기록 20261210-정다예-sa-inventory · 출처 R021 · 지나가는 단계 1 → 2 → 3 → 4 → 5\n\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n**[답해 주실 것]**\n\n**질문 대기 — 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 추천 | 근거 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Q1 | Usage & Cost Trend - Chart (TI-STA-07-01) #5 Legend · Case 2, Table (TI-STA-07-02) #4 | Reagent의 Sample Preparation 목록에 ASL Standard Tube를 둘까요? | 둠 / 뺌 / 고객에게 물음 | 둠: 지금 그린 대로 PBS · Saline · ASL · Prelyser Standard Tube … 목록에 ASL Standard Tube가 있음 · 뺌: Case 2 Sample Preparation 목록에서 ASL Standard Tube를 지움 · 고객에게 물음: 표시를 남기고 고객 검토 때 물음 | | 기준데이터 consumables.csv에 없음, 기존 화면 Case 2에는 있음 |\n| Q2 | Usage & Cost Trend - Chart (TI-STA-07-01) #3 · #3-1 | 조회 기간에 데이터가 하나도 없을 때 차트와 합계 표에 무엇을 보일까요? | 지금 그대로 / 합계 '-' · 차트 빈 축 / 고객에게 물음 | 지금 그대로: 디스크립션에 적지 않음 · 합계 '-' · 차트 빈 축: #3-1 「데이터가 없으면 '-'로 노출」, #3-5 「데이터가 없으면 눈금만 노출」을 더함 (Table 화면과 같은 결) · 고객에게 물음: 표시를 남기고 고객 검토 때 물음 | | 정책 · 기준데이터 · Common UX에 없음, Table 화면은 POL-STA-003 규칙 6 「데이터가 없으면 '-'」 |\n| Q3 | Usage & Cost Trend - Chart (TI-STA-07-01) #5, Table (TI-STA-07-02) #4 | Legend에서 Reagent Tab을 고르면 분류 Dropdown과 품목은 처음에 무엇이 선택될까요? | 첫 분류 · 첫 품목 / PCR · 첫 품목 / 고객에게 물음 | 첫 분류 · 첫 품목: #5에 「Reagent Tab 선택 시 첫 번째 분류(Sample Preparation)의 첫 번째 Reagent 선택」을 더하고 Table 화면 예시를 Sample Preparation으로 · PCR · 첫 품목: #5에 「Reagent Tab 선택 시 PCR의 첫 번째 Reagent 선택」을 더함, 화면은 그대로 · 고객에게 물음: 표시를 남기고 고객 검토 때 물음 | | 기존 화면 · 정책 · Common UX에 없음 (POL-STA-003 정의는 Legend 기본값 Consumable · 첫 번째 항목만) |\n| Q4 | Usage & Cost Trend - Chart (TI-STA-07-01) #4 · #5, Table (TI-STA-07-02) #3 · #4 | Daily / Monthly · Consumable / Reagent 버튼을 Square Button M(고른 것 Filled, 나머지 Outlined)으로 그려도 될까요? | 맞음 / 고객에게 물음 | 맞음: 지금 그린 대로 Square M · 고객에게 물음: 표시를 남기고 고객 검토 때 물음 | | Common UX Square 크기 규칙에 맞는 자리가 없음, 기존 화면도 같은 Square |\n\n**변경 확인 — 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 고를 것 | 근거 |\n| --- | --- | --- | --- | --- | --- |\n| C1 | Chart (TI-STA-07-01) #4 Date Range | (변경 전) Monthly → Daily로 바꾸면 시작월 1일 ~ 종료월 말일, 90일을 넘으면 종료월 말일 기준 역산 | (변경 후) 종료일은 종료월 말일과 어제 중 이른 날짜, 90일(종료일 포함)을 넘으면 종료일 기준으로 역산 | 맞음 / 되돌림 | POL-STA-002 규칙 3 · 4 |\n| C2 | Chart #5 · Case 2, Table (TI-STA-07-02) #4 Legend | (변경 전) 기존 화면 순서(1000 μL Tip · 300 μL Tip · Empty Standard Tube · 96-DWP …) | (변경 후) Common UX 정렬 규칙대로, 없으면 오름차순 (Consumable 96-DWP → PCR Plate → …, Reagent는 이름 오름차순) | 맞음 / 되돌림 | POL-STA-003 규칙 10, COMM-4-b(3/5) |\n| C3 | Chart #5 · Case 2, Table #4 Legend | (변경 전) Consumable Tab Sample Preparation 묶음에 PBS · Saline · ASL · Prelyser Standard Tube, PBS · Saline Tub, LB Tub (Prep) | (변경 후) 기준데이터에서 Reagent인 품목을 Reagent Tab으로 (ASL은 Q1) | 맞음 / 되돌림 (아래 Q19가 「C3 지움」이면 답하지 않아도 됨) | glossary/consumables.csv 구분 |\n| C6 | Chart #3-1 · #3-3 · #5 기본 화면 예시 | (변경 전) Reagent · PCR Allplex™ Respiratory Panel 1 선택, 합계 231 sets(23,100 ea) · $2,279, 왼쪽 눈금 5000 ~ 0 | (변경 후) Consumable Tab · 첫 품목 96-DWP 선택, 합계 231 ea · $2,272, 왼쪽 눈금 50 ~ 0 | 맞음 / 되돌림 | POL-STA-003 정의, COMM-4-b(3/5) · (5/5), 1단계 Q11 답 |\n| C16 | 두 화면 #0 데이터 산출식 | (변경 전) Barcode + Usage+Date/Time 기준 Row 생성 | (변경 후) Unit + Barcode + Usage + Date/Time 기준 Row 생성 | 맞음 / 되돌림 | DS-0061 결정 (2단계 Q16), POL-INV-006 규칙 2 |\n| C21 | Chart #1 | (변경 전) 취소선 문구 「동작」 · 「활성 탭 변경 시, 각 Tab의 디폴트 세팅 값으로 재로딩」 · 「단일 선택, 다른 항목 선택 시 …」 | (변경 후) 제거된 문구 3개 지움 (기존 디스크립션에서 이미 지운 기능) | 맞음 / 되돌림 | 케이스 3 규칙 (취소선 문구는 지움) |\n| C24 | Table #2-2 | (변경 전) 데이터가 없을 때 설명 없음 | (변경 후) 「데이터가 없으면 '-'로 노출」 | 맞음 / 되돌림 | POL-STA-003 규칙 6 |\n| C25 | Table #1 Total Cost | (변경 전) $2,279 | (변경 후) $2,272 (아래 Cost 행 7칸 합계와 맞춤) | 맞음 / 되돌림 | 화면 안 같은 데이터 |\n\n**[모아 둔 질문]**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 추천 | 근거 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Q19 | Chart (TI-STA-07-01) Case 2 Reagent 목록 (C3) | 전처리 품목을 Reagent Tab으로 옮겼다는 변경 확인 C3을 지울까요? | C3 지움 / C3 둠 | C3 지움: 바뀐 것이 없는 것으로 보고 C3 라벨 · 목록 · 업데이트 메모에서 뺌 · C3 둠: 지금 그대로 C3으로 확인받음 | C3 지움 (기존 Figma Case 2에서도 이미 Reagent Tab Sample Preparation 묶음에 있음) | asis 화면 MD 요약 오류에서 생긴 줄 |\n\n**[3단계에서 한 일]**\n- Usage & Cost Trend - Table (TI-STA-07-02): asis에서 다시 그림 (Chart 화면은 앞 세션에서 그림), 두 화면 MD 머리말에 Figma 섹션 링크\n- 마무리 확인: Case 1 조각의 합계 칸 2개(연결이 끊긴 틀)를 원본과 같은 컴포넌트 인스턴스로 다시 넣음\n- 용어 점검: Chart #1 「첫번째 Tab」 → 「첫 번째 Tab」 (C20에 더함)\n- 작업 기록 「컴포넌트 없이 그린 요소」 13줄, Figma에만 있던 질문 대기 Q4를 기록에 더함\n- 사용자 확인 목록: 질문 대기 4 · 변경 확인 8\n\n**[반영한 항목]** (3단계에서 확인됨, 고르지 않음 — 이상한 줄만 번호로 알려 주세요)\n\n| 번호 | 기존 | 바꿔 그린 것 |\n| --- | --- | --- |\n| C4 | 비용 단위 USD · $ 고정 | 비용 통화는 Cost Setting 통화를 따름 (기본값 USD) |\n| C5 | 검사 항목 매핑 없는 항목 비활성 | Cost Setting에 단가가 없는 품목은 Legend에서 비활성 |\n| C7 | 사용량 단위 (Unit : count)만 | 세부 단위(sets, ea)는 Tooltip · Table에서 노출 |\n| C8 | Anyplex™II STI-12 Detection | Anyplex™ II STI-12 Detection |\n| C9 | Usage history · 참고 LI-IVT-06-T | Usage History · 화면 참고 TI-IVT-06-T |\n| C10 | Chart 선택 시 꺾은선 그래프 | Total Usage 세로 막대, Total Cost 꺾은선 |\n| C11 | 참고 TI-STA-05_Skeleton | 불러오는 동안 Skeleton 노출 (COMM-5-k) |\n| C12 | 소모품/시약 · 첫번째 소모품 | Consumable/Reagent · 첫 번째 Consumable |\n| C13 | [Export] OS 파일 탐색기로 저장 | 브라우저 다운로드로 바로 내려받음 · 포맷 .csv |\n| C14 | Table 화면에 Date Range · Legend · [Export] 설명 없음 | (3) · (4) · (5) 「TI-STA-07-01과 같음」 |\n| C15 | 패널 화면 Statistical Analysis | Usage & Cost Trend - Chart / - Table |\n| C17 · C22 · C23 | Tooltip 항목 · Case 1 설명 · Reagent 분류 Dropdown이 그림에만 있음 | 디스크립션에 적음 (기존 화면대로) |\n| C18 · C19 · C20 | 오타 · 표기 | 231 sets(23,100 ea) · 데이터 뷰 영역(차트) · 노출 · Tooltip · Tab · 띄어쓰기 |\n\n규칙 점검: 3단계 마침 점검(기계 검사 C1 ~ C19 · C3-1 ~ C3-6) 통과, 4단계 절차 1 순서 1 · 2 지킴, 순서 3 답 기다림. 화면 나눠 그리기 안 함 - 남은 화면 1개(TI-STA-07-02)가 앞 세션에서 거의 다 그려져 있었음\n작업 기준: basis 2026-12-10 11:05 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "5810:1053",
+      "name": "TI-STA-07-02"
+    },
+    {
+      "nodeId": "5798:76",
+      "name": "TI-STA-07-01"
+    },
+    {
+      "nodeId": "5808:444",
+      "name": "TI-STA-07-01/Case"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q1 ~ Q4, Q19와 변경 확인 C1 ~ C25에 답해 주세요",
+    "options": [
+      {
+        "label": "질문은 지금 그대로, 변경 확인 모두 맞음"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-10T11:10:20+09:00",
