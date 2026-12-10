@@ -85,7 +85,7 @@ started: 2026-12-10
 | 1 | 1. 기능 정의가 안 된 요소: 차트 툴팁(Case 1)에 보이는 값(날짜 · Usage · Cost)이 패널 1-1 · 1-2에는 「총 검사 건수」 · 「항목별 누적 검사 건수」로 적혀 있어 툴팁 내용 정의가 없음 | TI-STA-07-01 #3-5 · Case 1 | 3단계 | C17 · C22 (Tooltip 노출 항목: 기존 Case 1 그림, COMM-5-v Type 4, POL-STA-003 규칙 8) |
 | 2 | 1. 기능 정의가 안 된 요소: 조회 기간에 데이터가 하나도 없을 때 차트 · 합계 표에 무엇을 보여 주는지 없음 (Table은 #2-2 「데이터가 0인 경우에도 0」) | TI-STA-07-01 #3 · #3-1 · TI-STA-07-02 #1 · #2-2 | 3단계 | Q2 (Table은 근거로 풀림: POL-STA-003 규칙 6, 실제 값 0이면 0, 데이터가 없으면 '-') |
 | 3 | 1. 기능 정의가 안 된 요소: Table 화면에 탭(Usage & Cost Trend) · Chart/Table 선택(Segmented Control) 설명이 없음 (반영 대기 TI-STA-07-02-R04는 Legend · Date Range · [Export]만) | TI-STA-07-02 (번호 없음) | 3단계 | 근거로 풀림 (POL-STA-001 규칙 4 · 5: 첫 번째 Tab 선택, 처음에는 Chart 선택) |
-| 4 | 5. 대상 화면에서 찾은 고칠 점: Case 1 케이스 화면 합계 `231 sets(23,100)` · `$2,279(231 box)`가 본 화면 합계 `231 sets(23,100 ea)` · `$2,279`와 다름 | TI-STA-07-01 Case 1 · #3-1 | 3단계 | 3단계로 (오타 · 표기 정리) |
+| 4 | 5. 대상 화면에서 찾은 고칠 점: Case 1 케이스 화면 합계 `231 sets(23,100)` · `$2,279(231 box)`가 본 화면 합계 `231 sets(23,100 ea)` · `$2,279`와 다름 | TI-STA-07-01 Case 1 · #3-1 | 3단계 | C18 (오타 · 표기 정리) |
 | 5 | 5. 대상 화면에서 찾은 고칠 점: Chart 화면 #3-5 제목 「데이터 뷰 영역(차트 or 테이블)」인데 Chart 화면에는 차트만 있음, #2 Segmented Control Default 「첫번째 탭」 | TI-STA-07-01 #2 · #3-5 | 3단계 | C19 (오타 · 표기 정리) |
 | 6 | 4. 요청과 기존 화면이 맞지 않는 곳(기준데이터로 풀릴 수 있음): Legend 품목 · 분류(Case 2 Consumable: Wide Bore Tip · Sample Preparation / Reagent: Nucleic Acid Extraction · PCR)가 기준데이터의 Consumable · Reagent 품목과 같은지 | TI-STA-07-01 #5 · Case 2 · TI-STA-07-02 Legend | 2단계 | C2 · C3 · Q1 · 요청자 확인 Q17 |
 
