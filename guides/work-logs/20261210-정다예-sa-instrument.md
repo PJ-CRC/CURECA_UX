@@ -125,6 +125,104 @@ started: 2026-12-10
 
 ## 근거
 
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-STA-001 | 정책 `cids`에 네 화면이 있음 | O | 네 화면 #0 User Type · Skeleton, Chart #1 Tab · #2 Chart / Table (Table은 Q11 답대로 같은 설명) | 정의 「Instrument: 지표 Run-time Trend, Error Rate Trend / View Chart, Table」 / 규칙 2 「Statistical Analysis는 T-IOS에서만 보이며, Service, Admin, User 모두 볼 수 있음.」 / 규칙 3 「Error Rate Trend Tab은 User Type이 Service일 때만 보여 줌 (POL-EQP-010 규칙 5).」 / 규칙 4 「지표는 하나만 고름. … Instrument·Inventory·Event에 들어오면 첫 번째 Tab이 선택됨.」 / 규칙 5 「View는 Chart와 Table 중 하나를 고름. 처음에는 Chart가 선택됨.」 / 규칙 6 「Instrument, Inventory, Event 화면은 처음 들어와 데이터를 불러오는 동안 Skeleton 화면을 보여 줌.」 |
+| 1 | 정책 | POL-STA-002 | 정책 `cids`에 네 화면이 있음 | O | Chart #4 Date Range (Table은 Q11 답 · 뒤 단계용 확인 항목 9대로 같은 설명), 기본 화면 예시 기간 | 정의 「Daily 1일 ~ 90일(3개월), 어제까지, 오늘과 미래 날짜 비활성 / Monthly 1개월 ~ 12개월(1년), 당월까지, 미래 월 비활성, 오늘을 포함한 이후 날짜는 집계하지 않음」 / 규칙 1 「조회 기간 기본값은 Daily, 전일 기준 최근 14일임.」 / 규칙 2 「Daily에서 Monthly로 바꾸면 고른 일자의 연·월을 기준으로 월 단위로 넓혀 이어받음.」 / 규칙 3 「Monthly에서 Daily로 바꾸면 시작월 1일부터 종료월 말일까지로 바꿔 이어받음. 단, 종료월 말일이 어제보다 늦으면(종료월이 당월이면) 종료일은 어제로 함. 곧 종료일은 "종료월 말일"과 "어제" 중 이른 날짜임.」 / 규칙 4 「바꾼 범위가 Daily 최대 조회 한도(90일, 종료일 포함)를 넘으면 종료일을 기준으로 거꾸로 세어 최대 90일만 보여 줌.」 / 규칙 5 「조회 기간을 바꾸면 화면에 바로 반영함.」 |
+| 1 | 정책 | POL-STA-003 | 정책 `cids`에 네 화면이 있음 | O | 네 화면 Legend · [Export], Chart #1 · #3 · #3-2 Y축 · #3-3 Tooltip · #3-4 순서, Table #2 · #2-2 · #2-3 | 정의 「Instrument: Legend 구분 Module / Unit, 기본값 Module, Dropdown 첫 항목과 그 아래 모든 항목 선택」 / 규칙 1 「지표(Key Metrics 또는 Tab)를 바꾸면 조회 기간과 Legend 등 Filter Options를 기본값으로 다시 불러옴.」 / 규칙 2 「Legend의 [Select All]을 누르면 모든 항목을 선택하고, 다시 누르면 모두 해제함. 모든 항목이 선택되면 [Select All]도 켜지고, 하나라도 해제하면 꺼짐.」 / 규칙 3 「Legend를 모두 해제하면 "Please select one or more legends." 안내 문구를 보여 주고 차트 범례 영역을 숨김.」 / 규칙 5 「Filter Options를 바꾸면 차트와 표에 바로 반영함.」 / 규칙 6 「Table에서 조회 기간 열이 8개 이상이거나 표 너비가 화면을 넘으면 가로 스크롤을 만듦. Total 행은 맨 아래에 고정함. 실제 값이 0이면 생략하지 않고 0으로, 데이터가 없으면 '-'로 보여 줌.」 / 규칙 7 「[Export]를 누르면 화면에 보이는 데이터를 .csv 파일로 내보냄. 파일에는 Legend 설정값, 필터 조건, 집계 결과 등 화면에 보이는 데이터를 모두 담음. 파일 형식과 저장 방식은 POL-COM-006을 따름(T-IOS는 웹 브라우저 다운로드로 바로 내려받음).」 / 규칙 8 「Chart에서 마우스를 올리면 그 시점의 상세 데이터를 Tooltip으로 보여 줌. Y축 최솟값은 0으로 고정함.」 / 규칙 10 「검사 항목·Module 열과 Legend 항목은 Common UX의 정렬 규칙을 따르고, 정렬 규칙이 없는 항목은 오름차순으로 보여 줌.」 |
+| 1 | 정책 | POL-STA-006 | 정책 `cids`에 네 화면이 있음 | O | 네 화면 #0 산출식 · 단위, Chart #3-4 Total, Error Rate Table #2-3 Total | 정의 「Run-time Trend: Module 또는 Unit의 상태가 Running인 시간의 합 (POL-EQP-005), 단위 hour / Error Rate Trend (Cumulative): 선택한 조회 기간 동안 Legend 항목별 누적 Error Rate. Error Rate 산출에 쓰는 횟수는 POL-EQP-010 정의의 Module별 기준으로 셈, 단위 %」 / 규칙 1 「Run-time Trend는 시간(h) 단위로 보여 주고 분은 버림 (POL-EQP-005 규칙 4).」 / 규칙 2 「Run-time Trend와 Error Rate Trend는 Module 또는 Unit별로 보여 주며, Run-time Trend는 선택한 항목의 합계(Total)를 맨 앞에 보여 줌.」 / 규칙 3 「Error Rate Trend는 User Type이 Service일 때만 보여 줌」 (참조 번호는 DS-0062) / 규칙 6 「Error Rate 산출에 쓰는 횟수는 화면의 "DWP 입고마다 +1"이 아니라 Module마다 다른 기준(POL-EQP-010 정의)으로 셈.」 / 규칙 9 「Error Rate Table의 Total 행은 행의 비율을 더하지 않고, 선택한 조회 기간에 선택한 Module 전체의 실패 횟수 합을 전체 횟수 합으로 나눠 계산함」 |
+| 1 | 정책 | POL-EQP-005 | 정책 `cids`에 TI-STA-05-01 · 05-02가 있음 | O | Run-time 두 화면 #0 산출식 · 단위, Legend Unit 목록 | 정의 「Run-time: Module 또는 Device Unit의 상태가 Running인 시간의 누적 값 / 집계 대상: Module 전체, Device Unit 중 Sample Processing, Sample Aliquoting, M9600, STARlet, Sealer, CFX96」 / 규칙 1 「Run-time은 장비 모듈 상태 또는 검사 장치 상태가 Running인 시간을 누적해 집계함.」 / 규칙 4 「Run-time은 시간(h) 단위로 표시하고 분은 버림. 예: 11시간 55분 → 11h」 (규칙 2 · 3 · 5는 저장 · 배정 규칙이라 화면에 쓰지 않음) |
+| 1 | 정책 | POL-EQP-010 | 정책 `cids`에 TI-STA-06-01 · 06-02가 있음 | O | Error Rate 두 화면 #0 산출식 · User Type, Legend Unit 목록 | 정의 「Error Rate: (가동 실패 횟수 ÷ 총 가동 횟수) × 100 / 집계 대상: Module 전체, Device Unit 중 Sample Processing, Sample Aliquoting, M9600, STARlet, Sealer, CFX96 / 총 가동 횟수: Prep 쪽 Sample Storage, Consumable Storage는 Module에 Trolley가 들어와 가동이 시작된 시점, Sample Pre-treatment는 Sample을 꽂은 Rack이 로딩되어 가동이 시작된 시점, Dx 쪽 모든 Module과 Device Unit은 Plate가 들어와 가동이 시작된 시점 / 가동 실패 횟수: 가동이 시작된 뒤 오류로 가동이 중단된 시점」 / 규칙 1 「Consumable 부족이나 Waste Bin Full로 가동이 중단된 경우는 가동 실패 횟수에 넣지 않음.」 / 규칙 5 「Error Rate는 User Type이 Service일 때만 보여 줌. Admin, User에게는 표시하지 않음.」 (예외 표시 위치 CA-0001은 Instrument Management Popup 이야기라 쓰지 않음) |
+| 1 | 정책 | POL-COM-006 | 정책 `cids`에 네 화면이 있음 | O | 네 화면 [Export] | 규칙 1 「내보내는 파일은 모두 .csv 형식임.」 / 규칙 3 「T-IOS는 [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음). 저장 위치는 브라우저 설정을 따름 (DS-0019).」 / 표 「Statistical Analysis TI-STA-01-01 ~ 08-02: 화면의 Legend 설정값, 필터 조건, 집계 결과 (POL-STA-003)」 |
+| 1 | 정책 | POL-STA-005 | POL-STA-002가 가리킴 | - | | (Test Forecasting 정책이라 쓰이지 않음) |
+| 1 | 정책 | POL-TST-003 · POL-INV-006 · POL-EVT-001 | POL-STA-006이 가리킴 | - | | (Usage & Cost · Event Trend 산출이라 Instrument 통계에 쓰이지 않음) |
+| 1 | 정책 | POL-SYS-004 | POL-COM-006이 가리킴 | - | | (Log 내보내기 · L-IOS 파일 위치라 쓰이지 않음) |
+| 1 | 장비 | `policy/modules/` 8개 | 화면 Legend Module 값 | - | | (화면은 Module · Unit 이름만 보여 주고 Module 동작 규칙을 쓰지 않음. Run-time · Error Rate 관련 줄은 배정 규칙(POL-EQP-005 규칙 5 · POL-EQP-010 규칙 4)뿐) |
+| 1 | 기준 자료 | `policy/permission-matrix.csv` | POL-STA-001 `data`, 0번 User Type 확인 | O | 네 화면 #0 User Type, Chart #1 Tab | Statistical Analysis · All: Service O, Admin O, User O, T-IOS만 (확정) — asis TI-STA-05-01 · 05-02 `user_type` [Service, Admin, User]와 같음 / Statistical Analysis · Error Rate Trend: Service O, Admin X, User X, T-IOS만 (확정) — asis TI-STA-06-01 · 06-02 `user_type` [Service]와 같음 |
+| 1 | 기준 자료 | `glossary/modules.csv` · `module-units.csv` | POL-STA-006 · POL-EQP-005 · POL-EQP-010 `data`, 화면 Legend · 합계 · 표 | O | 네 화면 Legend Dropdown · Module / Unit 이름, TI-STA-05-01 Case 3 · Case 4 | Module 8개 UI 표기: Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR / Device Unit UI 표기: Sample Pre-treatment — Sample Processing (Upper) · (Lower) · Sample Aliquoting (Upper) · (Lower) (각 0..1), High-throughput Extraction — M9600, Flexible Extraction — STARlet, PCR Setup — STARlet, Plate Sealing — Sealer (1) · Sealer (2), Universal PCR — CFX96 (#) (0..N) |
+| 1 | 기준 자료 | `glossary/status-values.csv` | POL-STA-003 · 006 `data` | - | | (화면에 상태값이 나오지 않음. 산출식의 Running은 POL-EQP-005 규칙 1 문장으로 씀) |
+| 1 | 논의 대상 | DS-0019 (종료) · DS-0059 (종료) | 반영 대기 [Export] 저장 방식 (1단계 Q10) | O | 네 화면 [Export] | POL-COM-006 규칙 3 · POL-STA-003 규칙 7로 반영됨 (위 두 줄) |
+| 1 | 논의 대상 | DS-0055 (종료) | 반영 대기 TI-STA-05-01-R01 (1단계 Q1) | O | 네 화면 ID | 결정 「화면 ID는 이번 작업에서 바꾸지 않음. POL-STA-001 예외 그대로 (IA 수정 뒤 TI-STA-09)」 — Run-time · Error Rate 화면 ID 그대로 |
+| 1 | 논의 대상 | DS-0004 (종료) · DS-0058 (종료) | `cids` · POL-EQP-005 | - | | (Module · Unit 이름 바꿈은 기준데이터에 이미 반영, Run-time(h) 열 없앤 것은 Instrument All Tab 이야기) |
+| 1 | 논의 대상 | DS-0062 (논의 중, 이 작업이 만듦) | 2단계 대조 | - | | (정책 참조 번호만 고침, 화면 그대로) |
+| 1 | Common UX | COMM-5-k Type 2 Skeleton | 뒤 단계용 확인 항목 4 · POL-STA-001 규칙 6 | O | 네 화면 #0 | 조건 「화면 가운데에 아이콘과 안내 문구 노출」 「안내 문구는 Skeleton이 적용되는 화면 공통 Title: Loading data... Sub: Please wait a moment while we load your content.」 |
+| 1 | Common UX | COMM-5-v Type 4 Table Tooltip | 관련 자료 없는 요소 (Tooltip 보이는 항목) | O | Chart #3-3 Tooltip · Case 1 | 조건 「마우스 아웃(Roll-out) 시 즉시 제거」 「항목 앞 아이콘은 필요할 때만 표시」 |
+
+- Alert · Toast: 네 화면 디스크립션에 Alert · Toast 코드가 없음 (카탈로그 대조 해당 없음). 1단계 Alert · Confirm 보완 필요 지점 없음 (조회 · 내보내기만 있는 화면)
+- `basis`: 네 화면 모두 To-Be 화면 MD가 없어 basis 뒤 바뀐 정책 대조는 해당 없음
+- 정책 `cids`: 화면에 걸리는 정책 7개의 `cids`에 네 화면이 빠짐없이 있음 (POL-EQP-005는 Run-time 두 화면, POL-EQP-010은 Error Rate 두 화면)
+- old-pending · old-provisional · old-customer-agenda: 네 화면 · Run-time Trend · Error Rate Trend가 걸린 열린 항목 없음
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 없는 것 (정책 / 기준데이터) | Common UX Type (COMM 번호 / 없음) | 2단계 처리 (C 번호 · Q 번호 / 3단계 요소 결정으로) |
+| --- | --- | --- | --- |
+| 두 Chart (TI-STA-05-01 · 06-01) #3-1 X축 날짜 라벨이 겹칠 때 | 정책 · 기준데이터 | 없음 (Common UX에 차트 Type 없음) | 3단계 요소 결정으로 |
+| 두 Chart #3-2 Y축 최댓값 (최솟값 0만 POL-STA-003 규칙 8) | 정책 · 기준데이터 | 없음 | 3단계 요소 결정으로 |
+| 두 Chart #3-3 Tooltip에 보이는 항목 (POL-STA-003 규칙 8은 「그 시점의 상세 데이터」만) | 정책 | COMM-5-v Type 4 | 3단계 요소 결정으로 (Error Rate Tooltip의 Total은 Q1) |
+| 두 Chart #3 · #3-4 데이터가 없을 때 차트 · 합계 영역 | 정책 · 기준데이터 | 없음 | Q2 |
+| 두 Table (TI-STA-05-02 · 06-02) #1 합계 표 너비 · 열 나눔 | 정책 · 기준데이터 | 없음 | 3단계 요소 결정으로 |
+| 두 Table #2-1 첫 열 머리 (Legend 구분 Module / Unit) | 정책 · 기준데이터 | 없음 | 3단계 요소 결정으로 |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 요건 1 · 네 화면 #0 User Type | 정책에 있음 | permission-matrix.csv Statistical Analysis All · Error Rate Trend, POL-STA-001 규칙 2 · 3 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · 네 화면 #0 Skeleton | 기존 화면이 정책과 다름 (기존: 「참고 : TI-STA-05_Skeleton」, 가리키는 정의 없음) | POL-STA-001 규칙 6, COMM-5-k Type 2 | C1 |
+| 요건 1 · 네 화면 #0 산출식 · 단위 | 정책에 있음 (기존 화면과 다른 곳은 반영 대기, 1단계 답 Q2 · Q4) | POL-STA-006 정의 · 규칙 1 · 6, POL-EQP-005 정의 · 규칙 1 · 4, POL-EQP-010 정의 · 규칙 1 | 3단계에서 반영 대기 값대로 |
+| 요건 1 · Chart #1 Tab 기본값 · 지표를 바꾸면 기본값으로 | 정책에 있음 | POL-STA-001 규칙 4, POL-STA-003 규칙 1 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · Error Rate Chart #1 Error Rate Trend 노출 조건 | 정책에 있음 (문장은 반영 대기, 1단계 답 Q3) | POL-STA-001 규칙 3, POL-EQP-010 규칙 5 | 3단계에서 반영 대기 값대로 |
+| 요건 1 · Run-time Chart #1 Error Rate Trend 노출 조건 | 기존 화면이 정책과 다름 (기존: 노출 조건 없음, Run-time 화면은 Service · Admin · User가 봄) | POL-STA-001 규칙 3 | C2 |
+| 요건 1 · 네 화면 User Type에 따라 Tab 줄이 달라짐 (Admin · User는 Run-time Trend Tab만) | 정책에 있음 · 화면이 갈리는 곳 | POL-STA-001 규칙 3 | 요청자 확인 Q19 (2단계 질문 4) |
+| 요건 1 · Chart #2 Chart / Table 기본값 | 정책에 있음 (문장은 반영 대기, 1단계 답 Q8) | POL-STA-001 규칙 5 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · Chart #3 · Table #2 Filter를 바꾸면 바로 반영 | 정책에 있음 | POL-STA-003 규칙 5 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · Chart #3-2 Y축 최솟값 0, #3-3 Tooltip | 정책에 있음 | POL-STA-003 규칙 8 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · Run-time Chart #3-4 Total 맨 앞 | 정책에 있음 | POL-STA-006 규칙 2 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · Error Rate Chart Tooltip Total (Case 1 「Total : 13%」) | 정책에 없음 (POL-STA-006 규칙 2는 Run-time만 Total, 규칙 9는 Table Total 행 계산) | POL-STA-006 규칙 2 · 9 | Q1 |
+| 요건 1 · 합계 · 표 · Legend 항목 순서 | 기존 화면이 정책과 다름 (기존: 마스터 코드 순서) | POL-STA-003 규칙 10 | C5 |
+| 요건 1 · Chart #4 Date Range 기간 · Daily → Monthly · 바로 반영 | 정책에 있음 | POL-STA-002 정의 · 규칙 2 · 5 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · Chart #4 Date Range Monthly → Daily 바꿀 때 종료일 · 90일 | 기존 화면이 정책과 다름 (기존: 종료월 말일까지, 넘으면 종료월 말일 기준 역산) | POL-STA-002 규칙 3 · 4 | C4 |
+| 요건 1 · 네 화면 기본 화면 예시 조회 기간 | 기존 화면이 정책과 다름 (기존: Run-time 2026-01-01 ~ 01-07 (7일), Error Rate Monthly 2026-01 ~ 2026-07) | POL-STA-002 규칙 1 (기본값 Daily, 전일 기준 최근 14일) | C3 |
+| 요건 1 · Chart #5 Legend 기본값 · [Select All] | 정책에 있음 | POL-STA-003 정의 · 규칙 2 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · Chart #5 Legend 모두 해제할 때 | 기존 화면이 정책과 다름 (기존: 안내 문구만, 차트 범례 영역 숨김 없음) | POL-STA-003 규칙 3 | C6 |
+| 요건 1 · Legend Dropdown Module · Unit 목록, Case 3 · Case 4 이름 | 기준데이터에 있음 (이름 · 번호 띄어쓰기는 반영 대기, 1단계 답 Q7. 오타 `PCR Setupe(3)`은 뒤 단계용 확인 항목 6) | `glossary/modules.csv` · `module-units.csv` | 3단계에서 반영 대기 값대로 |
+| 요건 1 · 네 화면 [Export] | 정책에 있음 (기존 화면과 다른 곳은 반영 대기, 1단계 답 Q9 · Q10) | POL-STA-003 규칙 7, POL-COM-006 규칙 1 · 3 | 3단계에서 반영 대기 값대로 |
+| 요건 1 · Table #2 가로 스크롤 · #2-2 0 표시 · #2-3 Total 맨 아래 | 정책에 있음 | POL-STA-003 규칙 6 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · Table #2-2 셀 데이터가 없을 때 | 정책에 있음 (기존 디스크립션에 없던 설명을 더함: '-') | POL-STA-003 규칙 6 | 3단계 (`reference-rules/description.md` 5절) |
+| 요건 1 · Error Rate Table #2-3 Total 행 계산 | 정책에 있음 (문장은 반영 대기, 1단계 답 Q5) | POL-STA-006 규칙 9 | 3단계에서 반영 대기 값대로 |
+| 요건 1 · Chart #3-3 Tooltip 사라짐 | Common UX 동작과 같음 (기존 디스크립션에 없음) | COMM-5-v Type 4 | 3단계 (설계에 쓸 규칙) |
+| 요건 1 · POL-STA-006 규칙 3 참조 번호 | 정책을 바꿔야 함 (정책끼리 다름: 참조한 POL-STA-001 규칙 2는 Statistical Analysis 접근, Error Rate Trend는 규칙 3) | POL-STA-006 규칙 3, POL-STA-001 규칙 2 · 3 | 정책 수정 범위 1, DS-0062, 요청자 확인 Q18 |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 바꿈 | POL-STA-006 규칙 3 참조 번호 | 「Error Rate Trend는 User Type이 Service일 때만 보여 줌 (POL-STA-001 규칙 2).」 | 「Error Rate Trend는 User Type이 Service일 때만 보여 줌 (POL-STA-001 규칙 3).」 | DS-0062 |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| 가동 시간 | Run-time (화면 라벨 · POL-EQP-005 이름) | TI-STA-05-01 #0 · #3 · #3-2 · #3-3 · #3-4, TI-STA-05-02 #0 · #1 · #2 · #2-2 · #2-3, TI-STA-06-01 #3 (반영 대기 R04, Q12) · TI-STA-06-02 #1 (반영 대기 R01, Q13) | | 2단계 |
+| 구동 횟수 · 에러 횟수 | 총 가동 횟수 · 가동 실패 횟수 (POL-EQP-010 정의의 말, 1단계 답 Q4. 용어집 「가동」은 Run(검사 실행) 뜻일 때만 쓰지 않는 표현) | TI-STA-06-01 #0, TI-STA-06-02 #0 | | 2단계 |
+| 에러율 · 가동율 | Error Rate | TI-STA-06-01 #0 · #3 · #3-2 · #3-3 · #3-4, TI-STA-06-02 #0 · #1 · #2 · #2-2 · #2-3 (반영 대기 R09 · 06-02-R02, Q6 · Q12) | | 2단계 |
+| 장비 별 · 장비별 · 장비 항목 | Module · Unit별 · Module · Unit 항목 | TI-STA-05-01 #0 · #3 · #3-4 · #5 제목, TI-STA-05-02 #0 · #1 · #2-2, TI-STA-06-01 #0 · #3 · #3-4 · #5 제목, TI-STA-06-02 #0 · #1 · #2-2 (반영 대기 R04 · R09, Q6) | | 2단계 |
+| 모듈명 | Module 이름 | TI-STA-05-01 Case 3 (Module 단위) · Case 4 설명 | | 2단계 |
+| 드롭박스 · 드롭 박스 | Dropdown | TI-STA-05-01 #5 Default · Case 3 (Module 단위) 설명, TI-STA-06-01 #5 Default | | 2단계 |
+| 범례 (Legend 선택을 뜻할 때) | Legend | TI-STA-05-01 #5 「범례 선택 안내 문구」 · Case 3 (Module 단위) 「Module 단위 범례」, TI-STA-06-01 #5 (차트 안 범례 영역은 POL-STA-003 규칙 3 「차트 범례 영역」 그대로) | | 2단계 |
+| 개별 칩 | 개별 항목 (Legend 항목은 CheckBox) | TI-STA-05-01 #5 · TI-STA-06-01 #5 | | 2단계 |
+| 스켈레톤 | Skeleton | 네 화면 #0 (C1) | | 2단계 |
+| 툴팁 | Tooltip | TI-STA-05-01 #3-3 · Case 1, TI-STA-06-01 #3-3 · Case 1 | | 2단계 |
+| 팝업 | Popup | TI-STA-05-01 #3-3 · TI-STA-06-01 #3-3 「툴팁 팝업」 | | 2단계 |
+| 탭 | Tab | TI-STA-05-01 · 06-01 #1 Default 「첫번째 탭」 · #4 Default 「Daily 탭」 · #5 Default 「Module 탭」 (#2 「첫번째 탭」은 Segmented Control이라 Tab이 아님, 1단계 답 Q8 · 뒤 단계용 확인 항목 8) | | 2단계 |
+| 디폴트 | Default | TI-STA-05-01 · 06-01 #1 「디폴트 세팅 값」 | | 2단계 |
+| 표출 | 노출 | 네 화면 디스크립션 전체 (TI-STA-05-01 #1 · #2 · #3 · #3-1 · #3-2 · #3-3 · #3-4 · #5 · #6, TI-STA-05-02 #1 · #2 · #2-1 · #2-2 · #2-3, TI-STA-06-01 #1 · #2 · #3 · #3-1 · #3-2 · #3-3 · #3-4 · #5 · #6, TI-STA-06-02 #1 · #2 · #2-1 · #2-2 · #2-3) | | 2단계 |
+| Account Type · Sevice | User Type · Service | TI-STA-06-01 #1 (반영 대기 R01 · R02, Q3) | | 2단계 |
+| Consumable Storage(1) 등 이름과 번호 붙임 · Consumable / Storage (1) | Consumable Storage (1) (이름과 번호 사이 띄움) | 네 화면 합계 · 표 · 범례 · Legend, TI-STA-05-01 Case 1 · 3 · 4 (반영 대기 R05 · 05-02-R04 · 06-01-R08 · 06-02-R05, Q7) | | 2단계 |
+
 ## 설계
 
 ## 질문 대기
