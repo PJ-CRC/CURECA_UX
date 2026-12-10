@@ -123,7 +123,7 @@ figma:
 - 정책 참고 : POL-STA-003, POL-STA-006
 
 **4  통계 일자 설정 영역 : Date Range**
-- Default : Daily 탭 활성화, 전일 기준 최근 14일간 데이터 노출
+- Default : Daily <span style="color:red">Tab</span> 활성화, 전일 기준 최근 14일간 데이터 노출
 - Daily (일간 조회 정책)
   - Min Range : 최소 1일
   - Max Range : 최대 3개월(90일)
