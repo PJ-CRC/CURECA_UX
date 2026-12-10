@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 정다예
 menu: Statistical Analysis · Inventory (STA-07)
 cids: [TI-STA-07-01, TI-STA-07-02]
@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5777-62548 (작업방 UX-AI-TEST · SA_Inventory_tobe 페이지)
 test: false
 basis_start: 2026-12-10 11:05 · history fe5117871
-basis:
+basis: 2026-12-10 16:02 · history d314cb79c
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-10 10:19
+  policy: CURECA 정책서 @2026-12-10 10:55
+  glossary: 기준데이터 @2026-12-10 15:43
+  screens: 화면 정의서 @2026-12-10 15:57
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 started: 2026-12-10
 ---
 # 작업 기록: Statistical Analysis > Inventory 메뉴를 tobe 페이지로 옮겨 다시 그리기
@@ -26,10 +26,10 @@ started: 2026-12-10
 | 1. 시작 · 요건 정의 | 2026-12-10 | 요청자 확인 (2026-12-10) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-10 | 요청자 확인 (2026-12-10) | 정책 수정 범위 1 (DS-0061 결정) |
 | 3. 화면 설계 | 2026-12-10 | 기계 검사 통과 (2026-12-10) | 화면 2 · Case 프레임 1 |
-| 4. 수정 · 확인 | | | |
-| 5. 완료 | | | |
+| 4. 수정 · 확인 | 2026-12-10 | 통과 (2026-12-10) | UX 확정 (2026-12-10) · 내부 검토 반영 (요청자 확인 Q20, 고객 UX 검토 질의 없음) · UI 확정 해당 없음 (요건 1 UI 작업 줄 `대상 아님`, 요청자 확인 Q21) |
+| 5. 완료 | 2026-12-10 | 통과 (2026-12-10) | 반영 |
 
-이어서 작업할 곳: 4단계 · 절차 1번 사용자 확인 목록 반영함 · 기계 검사 통과 (2026-12-10), 미해결 항목 없음. 요청자 확인 Q20(UX 확정) · Q21(UI 작업 줄) 답 기다림 — 확정이면 절차 3번 순서 2(기계 검사 뒤 고친 화면 없음 → 묻지 않음)부터, 아직이면 절차 2번 고객 UX 검토 질의 기다림 (다시 읽을 곳: flow/4-revise-verify.md 절차 2 · 3 / 작업 기록 "변경 확인" · "검토 질의" · "요건 목록" UI 작업 줄 · "요청자 확인")
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-10)
 
 ## 요청
 
@@ -43,7 +43,7 @@ started: 2026-12-10
 - 요청 상태: 최초
 - 경로 분기 기준 (근거) · 읽는 강도: 8 옮겨 다시 그림 (케이스 3, 바꾸는 요건 없이 asis 화면을 tobe에 다시 그림) · 케이스 3 (다시 그리기)
 - 지나가는 단계: 1 → 2 → 3 → 4 → 5
-- UI 작업: 대상 아님 (케이스 3 기본값, 4단계 UX 확정 때 다시 정함)
+- UI 작업: 대상 아님 (2026-12-10 정다예 확인, 요청자 확인 Q21 — Claude 제안 `대상`이었으나 요청자가 `대상 아님`으로 정함)
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
@@ -284,6 +284,31 @@ started: 2026-12-10
 
 ## 언어셋
 
+4단계 절차 4 (2026-12-10). 공통 글자 규칙으로 두 화면 표를 훑음: 규칙과 다른 글자 없음 (타이틀 · 항목명은 단어마다 대문자, 품목 이름 · 단위는 규칙을 적용하지 않는 글자). 비슷한 글자 · 번역이 다른 글자 없음 → 요청자 확인에 더한 줄 없음.
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-STA-07-01 화면 3-1 (C6, 바뀌기 전 `{n} sets({m} ea)`가 케이스 Case 1-1에 남아 있음) | LID-IVT-130 | {n} ea | - (단위, 미번역) | 있음 |
+| 신규 | TI-STA-07-01 케이스 Case 1-1 · Case 2 4-2 (C8, 바뀌기 전 `Anyplex™II STI-12 Detection`은 언어셋 DB에 없음) | LID-IVT-099 | Anyplex™ II STI-12 Detection | - (시약 이름, 미번역) | 있음 |
+| 제거 | TI-STA-07-01 케이스 Case 2 4-2 (C26) | LID-IVT-082 | ASL Standard Tube | - (제거) | 있음 (기준 밖, CID에 이 화면 없음) |
+| 신규 | TI-STA-07-02 화면 4 (C28) | LID-SPT-024 | Sample Preparation | - (분류 이름, 미번역) | 있음 |
+| 신규 | TI-STA-07-02 화면 4 (C28) | LID-IVT-080 · LID-IVT-083 · LID-IVT-057 · LID-IVT-084 · LID-IVT-085 · LID-IVT-081 | LB Tub (Prep) · PBS Standard Tube · PBS Tub · Prelyser Standard Tube · Saline Standard Tube · Saline Tub (6개) | - (시약 이름, 미번역) | 있음 |
+| 제거 | TI-STA-07-02 화면 4 (C28, asis 예시 목록 `screens/asis/statistical-analysis/TI-STA-07-02.md` Legend) | LID-SPT-033 · LID-IVT-096 · LID-IVT-097 · LID-IVT-098 · LID-IVT-095 · LID-IVT-091 · LID-IVT-092 · LID-IVT-093 · LID-IVT-103 · LID-IVT-094 | PCR · Allplex™ Respiratory Panel 1 · 2 · 3 · Allplex™ PneumoBacter Assay · Allplex™ GI-Bacteria(I) · (II) Assay · Allplex™ GI-Virus Assay · Allplex™ GI-Parasite Assay · Allplex™ HPV28 Detection (10개) | - (제거) | 있음 (기준 밖, CID에 이 화면 없음) |
+| 제거 | TI-STA-07-02 화면 4 (C28, asis 예시 목록) | | Anyplex™II STI-12 Detection | - (제거) | 없음 |
+| DB 맞춤 (CID 추가) | TI-STA-07-01 | LID-IVT-001 · LID-SPT-024 · LID-SPT-025 · LID-SPT-033 · LID-SPT-020 · LID-SPT-031 · LID-IVT-058 · LID-IVT-056 · LID-IVT-070 · LID-IVT-071 · LID-IVT-089 · LID-IVT-090 · LID-IVT-072 · LID-IVT-080 · LID-IVT-083 · LID-IVT-057 · LID-IVT-084 · LID-IVT-085 · LID-IVT-081 · LID-IVT-101 · LID-IVT-102 · LID-IVT-091 · LID-IVT-092 · LID-IVT-103 · LID-IVT-093 · LID-IVT-094 · LID-IVT-095 · LID-IVT-096 · LID-IVT-097 · LID-IVT-098 | 30개 | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-STA-07-02 | LID-IVT-001 | 1개 | DB 그대로 | 있음 |
+| DB 맞춤 (추가) | TI-STA-07-01 케이스 Case 1-1 · TI-STA-07-02 화면 1 · 화면 2-2 | | {n} sets({m} ea) | - (단위, 미번역) | 없음 |
+| DB 맞춤 (제거) | TI-STA-07-01 (DB 비고: 달력 요일 / X축 요일) | LID-STA-010 | Tue | - (제거) | 있음 |
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| {n} sets({m} ea) | txt | - | - | - | - | - | AI 번역 | - |
+
+- 바뀌지 않은 글자(Usage & Cost Trend · Chart · Table · Export · Usage · Cost · Total Usage · Total Cost · Unit : count · Unit : USD · Unit : count, USD · Date Range · Daily · Monthly · Legend · Consumable · Reagent)는 기준(메뉴 파일 CID 칸에 이 화면이 있는 줄)과 같아 옮기지 않고 화면 MD에 ID만 채움.
+- UI팀에 넘길 것: 만들지 않음 (요건 1 UI 작업 줄 `대상 아님`, 요청자 확인 Q21).
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
@@ -307,16 +332,17 @@ started: 2026-12-10
 | Q17 | 2026-12-10 | 2단계 · `예외` | Legend PCR 제품 STI-12 이름이 기준데이터끼리 다름: test-items.csv 「Anyplex™ II STI-12 Detection」 ↔ pcr-reagents.csv 「Anyplex™II STI-12 Detection」 (1단계 Q7은 test-items.csv 쪽으로 답함) | TI-STA-07-01 Legend · Case 2 (TI-STA-07-01-R07) | 1단계 Q7 답대로 Anyplex™ II로 그림 | Anyplex™ II STI-12 Detection (띄어 씀) — 화면은 1단계 답대로, `glossary/pcr-reagents.csv` 표기를 5단계에서 맞춤 (2026-12-10) |
 | Q18 | 2026-12-10 | 2단계 · 절차 6 (넘어감) | 3단계(화면 설계)로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-10) |
 | Q19 | 2026-12-10 | 3단계 · `예외` | 변경 확인 C3(전처리 시약을 Consumable 탭에서 Reagent 탭으로 옮김)의 「기존 화면」은 asis 화면 MD 요약 오류에서 나옴. asis Figma Case 2는 이미 Reagent 탭 Sample Preparation 묶음에 있음 → C3 줄을 지울지(바뀐 것 없음으로 둘지) | TI-STA-07-01 Case 2 4-2 (C3) | C3 라벨 · 목록을 두고 그림(그린 결과는 asis와 같은 Reagent 탭) | C3 지움 (2026-12-10) |
-| Q20 | 2026-12-10 | 4단계 · 절차 3 (언제) | 사용자 확인 목록과 질의가 모두 풀림. 최종으로 UX 확정을 할지 | 요건 1 (TI-STA-07-01 · TI-STA-07-02) | | |
-| Q21 | 2026-12-10 | 4단계 · 절차 3 순서 3 (Q20이 확정일 때) | UI 작업 줄: 요건 1을 `대상`으로 (Legend 전환 Tab/Underline C29 · Legend 목록 C26 · C28 · 합계 · 눈금 글자 C6 · C25). 케이스 3이라 Ver은 묻지 않음 | 요건 1 | | |
+| Q20 | 2026-12-10 | 4단계 · 절차 3 (언제) | 사용자 확인 목록과 질의가 모두 풀림. 최종으로 UX 확정을 할지 | 요건 1 (TI-STA-07-01 · TI-STA-07-02) | | UX 확정 (2026-12-10, R021 답) — 절차 1번 기계 검사 뒤 고친 화면 없음 → 기계 검사 한 번 더는 묻지 않음 |
+| Q21 | 2026-12-10 | 4단계 · 절차 3 순서 3 (Q20이 확정일 때) | UI 작업 줄: 요건 1을 `대상`으로 (Legend 전환 Tab/Underline C29 · Legend 목록 C26 · C28 · 합계 · 눈금 글자 C6 · C25). 케이스 3이라 Ver은 묻지 않음 | 요건 1 | | 대상 아님 (2026-12-10, R021 답) |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0061 | 결정 (2026-12-10 정다예, 요청자 확인 Q16) | POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣어 POL-INV-006 규칙 2와 맞춤 | |
+| DS-0061 | 종료 (결정 2026-12-10 정다예, 요청자 확인 Q16) | POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣어 POL-INV-006 규칙 2와 맞춤 | 반영 (2026-12-10): POL-STA-006 정의 고침, DS-0061 `종료`, 다른 화면 반영 대기 항목 없음 |
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: 없음 (영향 화면 없음, DS-0061 영향 화면은 이 작업의 두 화면뿐)
+- 고친 카탈로그 줄: 없음
+- 5단계 (2026-12-10): IA 해당 없음 (이미 고쳐짐, `ia/change-requests.md` 1 · 3) · 반영 대기 20개 `반영 완료` (TI-STA-07-01-R01 ~ R13, TI-STA-07-02-R01 ~ R07 → `pending/closed.md`) · User Type · L-IOS Client Mode 해당 없음 (권한 표 Statistical Analysis All 줄과 같음, T-IOS 화면) · 정책 POL-STA-006 정의 고침 (DS-0061 종료) · 언어셋 원본 반영 (statistical-analysis.md 재사용 줄 31개 · 새 줄 LID-STA-068 · LID-IVT-001 CID 더함 · LID-STA-010 CID에서 TI-STA-07-01 뺌, history.md 33줄) · 화면 변경 이력 2줄 · Alert / Confirm 해당 없음

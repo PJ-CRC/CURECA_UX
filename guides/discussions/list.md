@@ -21,9 +21,7 @@
 
 ## 4. 결정 · 작업 중
 
-| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
-| --- | --- | --- | --- | --- | --- | --- |
-| [DS-0061](DS-0061.md) | Usage & Cost Trend 산출 기준(한 줄 단위)에 Unit을 넣어 POL-INV-006 Usage History 기준과 맞춤 | 내부 | POL-STA-006, POL-INV-006 | TI-STA-07-01, TI-STA-07-02 | 2026-12-10 | 결정 |
+없음
 
 ## 5. 보류
 
@@ -45,6 +43,7 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [DS-0061](DS-0061.md) | Usage & Cost Trend 산출 기준(한 줄 단위)에 Unit을 넣어 POL-INV-006 Usage History 기준과 맞춤 | 내부 | POL-STA-006, POL-INV-006 | TI-STA-07-01, TI-STA-07-02 | 2026-12-10 | 종료 |
 | [DS-0060](DS-0060.md) | SMTP Setting에서 Use SMTP Feature를 Enable에서 Disable로 바꾼 것도 변경으로 보고 [Save]로 저장함 | 내부 | POL-SYS-003 | TI-STN-06 | 2026-12-09 | 종료 |
 | [DS-0059](DS-0059.md) | 통계 화면 [Export] 저장 방식을 POL-COM-006 규칙 3(T-IOS 웹 브라우저 다운로드)에 맞춰 POL-STA-003 규칙 7을 고침 | 내부 | POL-STA-003, POL-COM-006 | TI-STA-01-01, TI-STA-01-02, TI-STA-02-01 외 13개 | 2026-12-09 | 종료 |
 | [DS-0058](DS-0058.md) | Instrument All Tab Module 목록에서 Run-time(h) 열을 없애 POL-EQP-005 cids에서 All Tab을 뺌 | 내부 | POL-EQP-005 | TI-INS-02-T, LI-INS-02-T | 2026-12-09 | 종료 |
