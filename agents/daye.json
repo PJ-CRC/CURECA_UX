@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-10T15:01:21+09:00",
+  "reportAt": "2026-12-10T15:20:27+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
   "version": "0.38.1",
-  "alive": true,
-  "status": "idle",
+  "alive": false,
+  "status": "dead",
   "msg": "요청을 기다리는 중",
-  "statusAt": "2026-12-10T15:01:19+09:00",
+  "statusAt": "2026-12-10T15:02:03+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -537,16 +537,6 @@
       "at": "2026-12-03T18:49:45+09:00",
       "kind": "error",
       "text": "오류 응답으로 끝남 (ok false)"
-    },
-    {
-      "at": "2026-12-03T15:11:19+09:00",
-      "kind": "start",
-      "text": "감시 시작"
-    },
-    {
-      "at": "2026-12-03T15:11:14+09:00",
-      "kind": "stop",
-      "text": "감시 중지 (업데이트)"
     }
   ],
   "turns": [
@@ -823,5 +813,5 @@
       "sec": null
     }
   ],
-  "watcherAt": "2026-12-10T15:01:03+09:00"
+  "watcherAt": "2026-12-10T15:02:03+09:00"
 }
