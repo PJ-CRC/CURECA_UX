@@ -1,0 +1,13 @@
+{
+  "rev": "20261210-102719_daye",
+  "by": "정다예",
+  "at": "2026-12-10T10:27:19+09:00",
+  "note": "직접 수정(자동 기록): 규칙 2: T-IOS는 Profile > General의 Language에서 고름 (이전: 언어는 System Setting의 Language에서 고름), 규칙 6 더함: T-IOS Language는 로그인한 계정의 T-IOS에만, [Save] 하면 바로 적용, L-IOS에는 적용하지 않음. cids에 TI-CPW-01-P 더함",
+  "base": "20261130-170301_brex-01",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "com/POL-COM-004.md",
+  "orig": true,
+  "auto": true
+}
