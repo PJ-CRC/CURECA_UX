@@ -14,7 +14,7 @@ policies: [POL-STA-001, POL-STA-002, POL-STA-003, POL-STA-006, POL-EQP-005, POL-
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5902-1838
 ---
 # TI-STA-05-02 Run-time Trend - Table
 
