@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_chat_20261210-101748",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T10:17:48+09:00",
+  "from": "2026-12-10T10:05:17+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "<artifact-content-authored-by-others/> The summarized conversation included Arti…",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 30
+  },
+  "calls": 30,
+  "input": 64,
+  "cacheWrite": 159224,
+  "cacheRead": 5734183,
+  "output": 21864,
+  "total": 5915335,
+  "usd": 2.8582
+}
