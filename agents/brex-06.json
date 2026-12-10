@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-10T14:04:29+09:00",
+  "reportAt": "2026-12-10T14:05:29+09:00",
   "pc": "BREX_06",
   "slug": "brex-06",
   "user": "최고관리자",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "마지막 처리: PENDING R017 · 컨텍스트 34%",
-  "statusAt": "2026-12-10T14:04:23+09:00",
+  "statusAt": "2026-12-10T14:05:23+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -632,5 +632,5 @@
       "sec": 37
     }
   ],
-  "watcherAt": "2026-12-10T14:04:27+09:00"
+  "watcherAt": "2026-12-10T14:05:27+09:00"
 }
