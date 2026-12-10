@@ -307,8 +307,8 @@ started: 2026-12-10
 | Q17 | 2026-12-10 | 2단계 · `예외` | Legend PCR 제품 STI-12 이름이 기준데이터끼리 다름: test-items.csv 「Anyplex™ II STI-12 Detection」 ↔ pcr-reagents.csv 「Anyplex™II STI-12 Detection」 (1단계 Q7은 test-items.csv 쪽으로 답함) | TI-STA-07-01 Legend · Case 2 (TI-STA-07-01-R07) | 1단계 Q7 답대로 Anyplex™ II로 그림 | Anyplex™ II STI-12 Detection (띄어 씀) — 화면은 1단계 답대로, `glossary/pcr-reagents.csv` 표기를 5단계에서 맞춤 (2026-12-10) |
 | Q18 | 2026-12-10 | 2단계 · 절차 6 (넘어감) | 3단계(화면 설계)로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-10) |
 | Q19 | 2026-12-10 | 3단계 · `예외` | 변경 확인 C3(전처리 시약을 Consumable 탭에서 Reagent 탭으로 옮김)의 「기존 화면」은 asis 화면 MD 요약 오류에서 나옴. asis Figma Case 2는 이미 Reagent 탭 Sample Preparation 묶음에 있음 → C3 줄을 지울지(바뀐 것 없음으로 둘지) | TI-STA-07-01 Case 2 4-2 (C3) | C3 라벨 · 목록을 두고 그림(그린 결과는 asis와 같은 Reagent 탭) | C3 지움 (2026-12-10) |
-| Q20 | 2026-12-10 | 4단계 · 절차 3 (언제) | 사용자 확인 목록과 질의가 모두 풀림. 최종으로 UX 확정을 할지 | 요건 1 (TI-STA-07-01 · TI-STA-07-02) | | |
-| Q21 | 2026-12-10 | 4단계 · 절차 3 순서 3 (Q20이 확정일 때) | UI 작업 줄: 요건 1을 `대상`으로 (Legend 전환 Tab/Underline C29 · Legend 목록 C26 · C28 · 합계 · 눈금 글자 C6 · C25). 케이스 3이라 Ver은 묻지 않음 | 요건 1 | | |
+| Q20 | 2026-12-10 | 4단계 · 절차 3 (언제) | 사용자 확인 목록과 질의가 모두 풀림. 최종으로 UX 확정을 할지 | 요건 1 (TI-STA-07-01 · TI-STA-07-02) | | UX 확정 (2026-12-10, R021 답) — 절차 1번 기계 검사 뒤 고친 화면 없음 → 기계 검사 한 번 더는 묻지 않음 |
+| Q21 | 2026-12-10 | 4단계 · 절차 3 순서 3 (Q20이 확정일 때) | UI 작업 줄: 요건 1을 `대상`으로 (Legend 전환 Tab/Underline C29 · Legend 목록 C26 · C28 · 합계 · 눈금 글자 C6 · C25). 케이스 3이라 Ver은 묻지 않음 | 요건 1 | | 대상 아님 (2026-12-10, R021 답) |
 
 ## 이 작업의 논의 대상
 
