@@ -2511,9 +2511,10 @@ html.doc-ro [data-staleok]{display:none}
       m.insertAdjacentHTML('beforeend', '<div class="kids">' + s.kids.map(function(k, ki){
         /* 「4-b. Consumables and Reagents (5/5) · 수량 표기」 → 위 작은 글씨(번호 · 분류) + 큰 제목(수량 표기).
            설명은 첫 문장만, 길면 세 줄에서 자른다(글자 수로 자르지 않는다) */
-        /* 나누는 곳: 「(1/4)」 같은 쪽 번호가 있으면 그 뒤, 없으면 첫 「 · 」 (제목 안의 「 · 」는 그대로 둔다) */
+        /* 나누는 곳: 「(1/4)」 같은 쪽 번호 뒤, 또는 뒤가 파일 이름일 때만. 그 밖의 「 · 」는 한 제목으로 둔다
+           (2026-12-10: 「1 ~ 4. Overview · Navigation · Layout · Writing」 · 「5. Component · Type 정의」가 소제목 + 제목으로 잘려 「5. Component」 카드와 표기가 달랐다) */
         var p = k.box.querySelector('p'), t = String(k.label);
-        var mm = t.match(/^(.*?\(\d+\/\d+\))\s·\s(.+)$/) || t.match(/^(.*?)\s·\s(.+)$/);
+        var mm = t.match(/^(.*?\(\d+\/\d+\))\s·\s(.+)$/) || t.match(/^(.*?)\s·\s(.+\.(?:csv|md|json|txt|tsv|xlsx?))$/i);
         var eyebrow = mm ? mm[1] : '', title = mm ? mm[2] : t;
         /* 「알럿 카탈로그 · alert-catalog.csv」처럼 뒤가 파일 이름이면 이름을 크게, 파일 이름을 작게(자리는 그대로: 이름 위 · 파일 이름 아래) */
         if (mm && /\.(csv|md|json|txt|tsv|xlsx?)$/i.test(title.trim()) && !/\.(csv|md|json|txt|tsv|xlsx?)$/i.test(eyebrow.trim())) { title = mm[1]; eyebrow = mm[2]; var isFile = true; }
