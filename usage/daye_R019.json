@@ -1,0 +1,37 @@
+{
+  "id": "daye_R019",
+  "kind": "request",
+  "reqId": "R019",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-10T10:14:38+09:00",
+  "from": "2026-12-10T10:12:16+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Profile_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업 이어서 진행",
+  "models": {
+    "claude-opus-5-5": 28
+  },
+  "calls": 28,
+  "input": 56,
+  "cacheWrite": 114141,
+  "cacheRead": 2459557,
+  "output": 16027,
+  "total": 2589781,
+  "usd": 1.7258,
+  "status": "보류",
+  "workMin": 2.4,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "case": "3"
+}
