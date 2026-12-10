@@ -259,8 +259,8 @@ figma:
 | 3-3 | 꺾은선 1개 (점 14개) | Sample Storage 14 · 15 · 16 · 17 · 14 · 14 · 17 · 15 · 16 · 14 · 17 · 16 · 15 · 14 | 앞 7개는 기존 원본 (asis TI-STA-05-02 Sample Storage 행), 뒤 7개는 지어 씀 (C3, 하루 24시간 안) |
 | 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C3) |
 | 5 | Legend | Module (선택) / Unit, Sample Storage Dropdown, Sample Storage (선택) | 기존 원본 그대로 (Sample Storage 1대, 같은 Type 1대는 번호 없이 COMM-4-a(1/4)) |
-| Case 1-1 · 3 · 5-1 · 4 | Module · Unit 이름 | `Consumable Storage (1)` 모양 (이름과 번호 사이 띄움), 차트 범례도 한 줄 | 반영 대기 TI-STA-05-01-R05 (C12) |
-| Case 5-1 | PCR Setup 목록 | PCR Setup (1) · PCR Setup (2) · PCR Setup (3) · PCR Setup (4) | 기존 원본 `PCR Setupe(3)` 오타 고침 (C24), 이름 `glossary/modules.csv` |
+| Case 1-1 · 3 · 4 · 5 · 6 · 7 · 8-1 | Module · Unit 이름 | `Consumable Storage (1)` 모양 (이름과 번호 사이 띄움), 차트 범례도 한 줄 | 반영 대기 TI-STA-05-01-R05 (C12) |
+| Case 8-1 | PCR Setup 목록 | PCR Setup (1) · PCR Setup (2) · PCR Setup (3) · PCR Setup (4) | 기존 원본 `PCR Setupe(3)` 오타 고침 (C24), 이름 `glossary/modules.csv` |
 
 ## 화면 표기 글자
 
@@ -281,16 +281,16 @@ figma:
 | Legend | 화면 5 | |
 | Module | 화면 5 | |
 | Unit | 화면 5 | |
-| Select All | 케이스 Case 1-1 · Case 2-1 · Case 5-1 · Case 3-1 · Case 3-2 | |
+| Select All | 케이스 Case 1-1 · Case 2-1 · Case 3-1 · Case 3-2 · Case 5 · Case 6 · Case 7 · Case 8-1 | |
 | Please select one or more legends. | 디스크립션 5 · 케이스 Case 2-1 | |
-| Sample Storage | 화면 3-4 · 화면 5 · 케이스 Case 1-1 · Case 5-1 | |
-| Consumable Storage | 케이스 Case 1-1 · Case 2-1 · Case 5-1 | |
-| Sample Pre-treatment | 케이스 Case 1-1 · Case 1-2 · Case 5-1 · Case 3-2 | |
-| High-throughput Extraction | 케이스 Case 1-1 · Case 1-2 · Case 5-1 · Case 3-1 | |
-| Flexible Extraction | 케이스 Case 1-1 · Case 1-2 · Case 5-1 · Case 3-1 | |
-| PCR Setup | 케이스 Case 1-1 · Case 1-2 · Case 5-1 · Case 3-1 | |
-| Plate Sealing | 케이스 Case 1-1 · Case 1-2 · Case 5-1 · Case 3-2 | |
-| Universal PCR | 케이스 Case 1-1 · Case 1-2 · Case 5-1 · Case 3-2 | |
+| Sample Storage | 화면 3-4 · 화면 5 · 케이스 Case 1-1 · Case 8-1 | |
+| Consumable Storage | 케이스 Case 1-1 · Case 2-1 · Case 8-1 | |
+| Sample Pre-treatment | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-2 | |
+| High-throughput Extraction | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-1 | |
+| Flexible Extraction | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-1 | |
+| PCR Setup | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-1 | |
+| Plate Sealing | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-2 | |
+| Universal PCR | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-2 | |
 | Sample Aliquoting (Upper) | 케이스 Case 3-2 | |
 | Sample Aliquoting (Lower) | 케이스 Case 3-2 | |
 | Sample Processing (Lower) | 케이스 Case 3-2 | |
