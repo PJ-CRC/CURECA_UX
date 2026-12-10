@@ -3680,3 +3680,261 @@
 | 2026-12-10 |  | ref: LID-SPT-032 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Plate Sealing | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
 | 2026-12-10 |  | ref: LID-EVT-053 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Universal PCR | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
 | 2026-12-10 |  | LID-STA-021 | Statistical Analysis | TI-STA-08-02 | 재사용 추가 |  | Please select one or more legends. | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | LID-IVT-011 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 변경 (표기 규칙) | Shows waste bin/bottle requiring emptying, prioritized by Full and Almost Full status | Shows waste bin/bottle requiring emptying, prioritized by Full and Almost Full status. | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-042 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 변경 (표기 규칙) | Shows the quantity of consumables required for the Run. | Shows the quantity of consumables required for the run. | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-013 | Inventory | TI-IVT-02-T / LI-IVT-02-T | 변경 (표기 규칙) | Displays total inventory aggregated across all modules. Select a module to view its individual stock details | Displays total inventory aggregated across all modules. Select a module to view its individual stock details. | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-014 | Inventory | TI-IVT-02-T / LI-IVT-02-T | 변경 (표기 규칙) | No docked trolleys | No docked trolleys. | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-015 | Inventory | TI-IVT-02-T / LI-IVT-02-T | 변경 (표기 규칙) | No registered modules available | No registered modules available. | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-047 | Inventory | TI-IVT-03-T-P / LI-IVT-03-T-P / TI-IVT-04-T-P / LI-IVT-04-T-P | 변경 (표기 규칙) | Location in storage | Location In Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-RUN-049 | Inventory | TI-IVT-04-T / LI-IVT-04-T | 변경 (표기 규칙) | Reagents type | Reagents Type | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-159 | Inventory | TI-IVT-03-T / TI-IVT-04-T | 변경 (표기 규칙) | Insufficient(no stock) | Insufficient(no stock). | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-156 | Inventory | TI-IVT-01-T | 삭제 | Inventory status |  | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (ID 변경 → LID-DAS-027) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-DAS-027 | Inventory | TI-IVT-01-T | 변경 (ID 변경) | Inventory status | Inventory Status | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (LID-IVT-156에서) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-DAS-027 | Inventory | LI-IVT-01-T | 변경 (ID 변경) | Inventory status | Inventory Status | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (LID-IVT-156에서) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-RUN-054 | Inventory | LI-IVT-03-T / LI-IVT-04-T | 변경 (ID 변경) | Sufficient(enough stock) | Sufficient (enough stock). | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (LID-IVT-157에서) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-RUN-055 | Inventory | LI-IVT-03-T / LI-IVT-04-T | 변경 (ID 변경) | Low(partial shortage) | Low (partial shortage). | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (LID-IVT-158에서) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-RUN-056 | Inventory | LI-IVT-03-T / LI-IVT-04-T | 변경 (ID 변경) | Insufficient(no stock). | Insufficient (no stock). | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (LID-IVT-159에서) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-035 | Inventory | LI-IVT-06-T | 삭제 | All Item Types |  | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (ID 변경 → LID-EVT-003) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-003 | Inventory | LI-IVT-06-T | 변경 (ID 변경) | All Item Types | All | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (LID-IVT-035에서) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-137 | Inventory | LI-IVT-03-T | 재사용 추가 |  | Item Details | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-137 | Inventory | LI-IVT-03-T-P | 재사용 추가 |  | Item Details | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-137 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Item Details | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-137 | Inventory | LI-IVT-04-T-P | 재사용 추가 |  | Item Details | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-144 | Inventory | LI-IVT-04-T | 재사용 추가 |  | #Sample Preparation | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-006 | Inventory | LI-IVT-01-T | 삭제 | Shows required items by replenishment priority. |  | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-043 | Inventory | LI-IVT-01-T | 삭제 | No.{N} |  | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-RUN-027 | Inventory | LI-IVT-01-T | 삭제 | Previous |  | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-EVT-044 | Inventory | LI-IVT-04-T-P | 삭제 | {N} of {M} Items |  | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 제거) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-SPT-015 | Inventory | LI-IVT-04-T | 삭제 | More |  | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 제거) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-052 | Inventory | LI-IVT-01-T | 재사용 추가 |  | Consumable | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-054 | Inventory | LI-IVT-01-T | 재사용 추가 |  | MB DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-055 | Inventory | LI-IVT-01-T | 재사용 추가 |  | EB DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-056 | Inventory | LI-IVT-01-T | 재사용 추가 |  | 300 μL Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-057 | Inventory | LI-IVT-01-T | 재사용 추가 |  | PBS Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-058 | Inventory | LI-IVT-01-T | 재사용 추가 |  | 1000 μL Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-059 | Inventory | LI-IVT-01-T | 재사용 추가 |  | BB Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-060 | Inventory | LI-IVT-01-T | 재사용 추가 |  | WB1 Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-061 | Inventory | LI-IVT-01-T | 재사용 추가 |  | WB2 Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-062 | Inventory | LI-IVT-01-T | 재사용 추가 |  | WB3 Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-063 | Inventory | LI-IVT-01-T | 재사용 추가 |  | EB Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-MAS-013 | Inventory | LI-IVT-01-T | 재사용 추가 |  | MB Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-051 | Inventory | LI-IVT-01-T | 재사용 추가 |  | High-throughput Extraction | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-026 | Inventory | LI-IVT-01-T | 재사용 추가 |  | PCR Setup | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-049 | Inventory | LI-IVT-01-T | 재사용 추가 |  | Consumable Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-052 | Inventory | LI-IVT-01-T | 재사용 추가 |  | Flexible Extraction | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-032 | Inventory | LI-IVT-01-T | 재사용 추가 |  | Plate Sealing | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-053 | Inventory | LI-IVT-01-T | 재사용 추가 |  | Universal PCR | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-050 | Inventory | LI-IVT-01-T | 재사용 추가 |  | Sample Pre-treatment | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-064 | Inventory | LI-IVT-01-T | 재사용 추가 |  | MB Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-065 | Inventory | LI-IVT-01-T | 재사용 추가 |  | EB Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-064 | Inventory | LI-IVT-01-T | 재사용 추가 |  | 300 μL Tip Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-056 | Inventory | LI-IVT-01-T | 재사용 추가 |  | Trolley | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-063 | Inventory | LI-IVT-01-T | 재사용 추가 |  | Buffer Cartridge Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-066 | Inventory | LI-IVT-01-T | 재사용 추가 |  | Waste Bin | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-067 | Inventory | LI-IVT-01-T | 재사용 추가 |  | Liquid Waste Bottle | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-122 | Inventory | LI-IVT-01-T | 재사용 추가 |  | DWP Waste Bin | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-068 | Inventory | LI-IVT-01-T | 재사용 추가 |  | Sealer Waste Bin | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-069 | Inventory | LI-IVT-01-T | 재사용 추가 |  | Tip Waste Bin (Upper) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-123 | Inventory | LI-IVT-01-T | 재사용 추가 |  | {n} rxns ({m} DWPs) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-124 | Inventory | LI-IVT-01-T | 재사용 추가 |  | {n} ea ({m} racks) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-125 | Inventory | LI-IVT-01-T | 재사용 추가 |  | {n} rxns ({m} racks) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-126 | Inventory | LI-IVT-01-T | 재사용 추가 |  | {n} ea ({m} rack) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-127 | Inventory | LI-IVT-01-T | 재사용 추가 |  | {n} rxns ({m} set) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-128 | Inventory | LI-IVT-01-T | 재사용 추가 |  | {n} rxns ({m} sets) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-001 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Inventory | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-048 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Sample Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-049 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Consumable Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-051 | Inventory | LI-IVT-02-T | 재사용 추가 |  | High-throughput Extraction | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-052 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Flexible Extraction | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-026 | Inventory | LI-IVT-02-T | 재사용 추가 |  | PCR Setup | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-032 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Plate Sealing | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-020 | Inventory | LI-IVT-02-T | 재사용 추가 |  | 96-DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-058 | Inventory | LI-IVT-02-T | 재사용 추가 |  | 1000 μL Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-056 | Inventory | LI-IVT-02-T | 재사용 추가 |  | 300 μL Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-070 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Wide Bore Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-071 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Empty Standard Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-072 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Stool Swab | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-073 | Inventory | LI-IVT-02-T | 재사용 추가 |  | LB DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-074 | Inventory | LI-IVT-02-T | 재사용 추가 |  | GI-BP IC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-075 | Inventory | LI-IVT-02-T | 재사용 추가 |  | GI-V IC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-076 | Inventory | LI-IVT-02-T | 재사용 추가 |  | PB IC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-077 | Inventory | LI-IVT-02-T | 재사용 추가 |  | RP-V IC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-078 | Inventory | LI-IVT-02-T | 재사용 추가 |  | STI-12 IC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-079 | Inventory | LI-IVT-02-T | 재사용 추가 |  | LB Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-080 | Inventory | LI-IVT-02-T | 재사용 추가 |  | LB Tub (Prep) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-057 | Inventory | LI-IVT-02-T | 재사용 추가 |  | PBS Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-081 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Saline Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-082 | Inventory | LI-IVT-02-T | 재사용 추가 |  | ASL Standard Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-083 | Inventory | LI-IVT-02-T | 재사용 추가 |  | PBS Standard Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-MAS-014 | Inventory | LI-IVT-02-T | 재사용 추가 |  | PK Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-084 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Prelyser Standard Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-085 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Saline Standard Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-055 | Inventory | LI-IVT-02-T | 재사용 추가 |  | EB DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-054 | Inventory | LI-IVT-02-T | 재사용 추가 |  | MB DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-086 | Inventory | LI-IVT-02-T | 재사용 추가 |  | WB1 DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-087 | Inventory | LI-IVT-02-T | 재사용 추가 |  | WB2 DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-088 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Spin Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-MAS-013 | Inventory | LI-IVT-02-T | 재사용 추가 |  | MB Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-059 | Inventory | LI-IVT-02-T | 재사용 추가 |  | BB Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-063 | Inventory | LI-IVT-02-T | 재사용 추가 |  | EB Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-060 | Inventory | LI-IVT-02-T | 재사용 추가 |  | WB1 Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-061 | Inventory | LI-IVT-02-T | 재사용 추가 |  | WB2 Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-062 | Inventory | LI-IVT-02-T | 재사용 추가 |  | WB3 Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-129 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Buffer Cartridge Cap | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-031 | Inventory | LI-IVT-02-T | 재사용 추가 |  | PCR Plate | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-089 | Inventory | LI-IVT-02-T | 재사용 추가 |  | MM Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-090 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Sealing Film | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-091 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Allplex™ GI-Bacteria(I) Assay | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-092 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Allplex™ GI-Bacteria(II) Assay | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-093 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Allplex™ GI-Virus Assay | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-094 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Allplex™ HPV28 Detection | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-095 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Allplex™ PneumoBacter Assay | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-096 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Allplex™ Respiratory Panel 1 | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-097 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Allplex™ Respiratory Panel 2 | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-098 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Allplex™ Respiratory Panel 3 | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-099 | Inventory | LI-IVT-02-T | 재사용 추가 |  | Anyplex™ II STI-12 Detection | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-130 | Inventory | LI-IVT-02-T | 재사용 추가 |  | {n} ea | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-124 | Inventory | LI-IVT-02-T | 재사용 추가 |  | {n} ea ({m} racks) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-126 | Inventory | LI-IVT-02-T | 재사용 추가 |  | {n} ea ({m} rack) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-123 | Inventory | LI-IVT-02-T | 재사용 추가 |  | {n} rxns ({m} DWPs) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-131 | Inventory | LI-IVT-02-T | 재사용 추가 |  | {n} rxns ({m} DWP) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-132 | Inventory | LI-IVT-02-T | 재사용 추가 |  | {n} rxns ({m} tubes) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-133 | Inventory | LI-IVT-02-T | 재사용 추가 |  | {n} rxns ({m} tube) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-125 | Inventory | LI-IVT-02-T | 재사용 추가 |  | {n} rxns ({m} racks) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-134 | Inventory | LI-IVT-02-T | 재사용 추가 |  | {n} rxns ({m} rack) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-128 | Inventory | LI-IVT-02-T | 재사용 추가 |  | {n} rxns ({m} sets) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-135 | Inventory | LI-IVT-02-T | 재사용 추가 |  | {n} ea ({m} sets) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-136 | Inventory | LI-IVT-02-T | 재사용 추가 |  | {n} ea ({m} socket) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-058 | Inventory | LI-IVT-03-T-P | 재사용 추가 |  | 1000 μL Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-049 | Inventory | LI-IVT-03-T-P | 재사용 추가 |  | Consumable Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-056 | Inventory | LI-IVT-03-T-P | 재사용 추가 |  | Trolley | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-126 | Inventory | LI-IVT-03-T-P | 재사용 추가 |  | {n} ea ({m} rack) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-124 | Inventory | LI-IVT-03-T-P | 재사용 추가 |  | {n} ea ({m} racks) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-001 | Inventory | LI-IVT-03-T | 재사용 추가 |  | Inventory | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-020 | Inventory | LI-IVT-03-T | 재사용 추가 |  | 96-DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-031 | Inventory | LI-IVT-03-T | 재사용 추가 |  | PCR Plate | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-058 | Inventory | LI-IVT-03-T | 재사용 추가 |  | 1000 μL Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-056 | Inventory | LI-IVT-03-T | 재사용 추가 |  | 300 μL Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-070 | Inventory | LI-IVT-03-T | 재사용 추가 |  | Wide Bore Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-071 | Inventory | LI-IVT-03-T | 재사용 추가 |  | Empty Standard Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-089 | Inventory | LI-IVT-03-T | 재사용 추가 |  | MM Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-090 | Inventory | LI-IVT-03-T | 재사용 추가 |  | Sealing Film | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-072 | Inventory | LI-IVT-03-T | 재사용 추가 |  | Stool Swab | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-049 | Inventory | LI-IVT-03-T | 재사용 추가 |  | Consumable Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-026 | Inventory | LI-IVT-03-T | 재사용 추가 |  | PCR Setup | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-056 | Inventory | LI-IVT-03-T | 재사용 추가 |  | Trolley | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-100 | Inventory | LI-IVT-03-T | 재사용 추가 |  | 1000 μL Tip Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-064 | Inventory | LI-IVT-03-T | 재사용 추가 |  | 300 μL Tip Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-130 | Inventory | LI-IVT-03-T | 재사용 추가 |  | {n} ea | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-126 | Inventory | LI-IVT-03-T | 재사용 추가 |  | {n} ea ({m} rack) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-124 | Inventory | LI-IVT-03-T | 재사용 추가 |  | {n} ea ({m} racks) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-136 | Inventory | LI-IVT-03-T | 재사용 추가 |  | {n} ea ({m} socket) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-138 | Inventory | LI-IVT-03-T | 재사용 추가 |  | {n} ea ({m} sockets) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-139 | Inventory | LI-IVT-03-T | 재사용 추가 |  | {n} DWPs | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-140 | Inventory | LI-IVT-03-T | 재사용 추가 |  | {n} racks | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-141 | Inventory | LI-IVT-03-T | 재사용 추가 |  | {n} sets | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-075 | Inventory | LI-IVT-04-T-P | 재사용 추가 |  | GI-V IC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-049 | Inventory | LI-IVT-04-T-P | 재사용 추가 |  | Consumable Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-056 | Inventory | LI-IVT-04-T-P | 재사용 추가 |  | Trolley | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-142 | Inventory | LI-IVT-04-T-P | 재사용 추가 |  | {n} rxns | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-132 | Inventory | LI-IVT-04-T-P | 재사용 추가 |  | {n} rxns ({m} tubes) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-143 | Inventory | LI-IVT-04-T-P | 재사용 추가 |  | {n}/{m} | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-001 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Inventory | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-145 | Inventory | LI-IVT-04-T | 재사용 추가 |  | #Nucleic Acid Extraction | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-146 | Inventory | LI-IVT-04-T | 재사용 추가 |  | #PCR | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-101 | Inventory | LI-IVT-04-T | 재사용 추가 |  | STARMag M96 Kit | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-102 | Inventory | LI-IVT-04-T | 재사용 추가 |  | STARMag Universal Cartridge Kit | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-093 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Allplex™ GI-Virus Assay | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-096 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Allplex™ Respiratory Panel 1 | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-103 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Allplex™ GI-Parasite Assay | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-092 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Allplex™ GI-Bacteria(II) Assay | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-024 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Sample Preparation | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-025 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Nucleic Acid Extraction | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-033 | Inventory | LI-IVT-04-T | 재사용 추가 |  | PCR | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-080 | Inventory | LI-IVT-04-T | 재사용 추가 |  | LB Tub (Prep) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-057 | Inventory | LI-IVT-04-T | 재사용 추가 |  | PBS Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-081 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Saline Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-082 | Inventory | LI-IVT-04-T | 재사용 추가 |  | ASL Standard Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-083 | Inventory | LI-IVT-04-T | 재사용 추가 |  | PBS Standard Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-084 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Prelyser Standard Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-085 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Saline Standard Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-055 | Inventory | LI-IVT-04-T | 재사용 추가 |  | EB DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-073 | Inventory | LI-IVT-04-T | 재사용 추가 |  | LB DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-054 | Inventory | LI-IVT-04-T | 재사용 추가 |  | MB DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-086 | Inventory | LI-IVT-04-T | 재사용 추가 |  | WB1 DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-087 | Inventory | LI-IVT-04-T | 재사용 추가 |  | WB2 DWP | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-088 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Spin Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-059 | Inventory | LI-IVT-04-T | 재사용 추가 |  | BB Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-063 | Inventory | LI-IVT-04-T | 재사용 추가 |  | EB Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-060 | Inventory | LI-IVT-04-T | 재사용 추가 |  | WB1 Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-061 | Inventory | LI-IVT-04-T | 재사용 추가 |  | WB2 Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-062 | Inventory | LI-IVT-04-T | 재사용 추가 |  | WB3 Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-079 | Inventory | LI-IVT-04-T | 재사용 추가 |  | LB Tub | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-MAS-013 | Inventory | LI-IVT-04-T | 재사용 추가 |  | MB Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-MAS-014 | Inventory | LI-IVT-04-T | 재사용 추가 |  | PK Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-129 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Buffer Cartridge Cap | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-104 | Inventory | LI-IVT-04-T | 재사용 추가 |  | 5X GI-V MOM | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-105 | Inventory | LI-IVT-04-T | 재사용 추가 |  | 5X Real-time One-step Buffer | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-106 | Inventory | LI-IVT-04-T | 재사용 추가 |  | GI-V PC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-107 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Real-time One-step Enzyme | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-108 | Inventory | LI-IVT-04-T | 재사용 추가 |  | RNase-free Water | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-075 | Inventory | LI-IVT-04-T | 재사용 추가 |  | GI-V IC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-109 | Inventory | LI-IVT-04-T | 재사용 추가 |  | 5X RP1 MOM | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-110 | Inventory | LI-IVT-04-T | 재사용 추가 |  | RP1 PC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-077 | Inventory | LI-IVT-04-T | 재사용 추가 |  | RP-V IC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-111 | Inventory | LI-IVT-04-T | 재사용 추가 |  | 5X GI-P MOM | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-112 | Inventory | LI-IVT-04-T | 재사용 추가 |  | EM2 | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-113 | Inventory | LI-IVT-04-T | 재사용 추가 |  | GI-P PC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-074 | Inventory | LI-IVT-04-T | 재사용 추가 |  | GI-BP IC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-114 | Inventory | LI-IVT-04-T | 재사용 추가 |  | 5X GI-B(II) MOM | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-115 | Inventory | LI-IVT-04-T | 재사용 추가 |  | GI-B(II) PC | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-049 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Consumable Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-056 | Inventory | LI-IVT-04-T | 재사용 추가 |  | Trolley | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-125 | Inventory | LI-IVT-04-T | 재사용 추가 |  | {n} rxns ({m} racks) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-134 | Inventory | LI-IVT-04-T | 재사용 추가 |  | {n} rxns ({m} rack) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-123 | Inventory | LI-IVT-04-T | 재사용 추가 |  | {n} rxns ({m} DWPs) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-131 | Inventory | LI-IVT-04-T | 재사용 추가 |  | {n} rxns ({m} DWP) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-128 | Inventory | LI-IVT-04-T | 재사용 추가 |  | {n} rxns ({m} sets) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-127 | Inventory | LI-IVT-04-T | 재사용 추가 |  | {n} rxns ({m} set) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-132 | Inventory | LI-IVT-04-T | 재사용 추가 |  | {n} rxns ({m} tubes) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-133 | Inventory | LI-IVT-04-T | 재사용 추가 |  | {n} rxns ({m} tube) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-135 | Inventory | LI-IVT-04-T | 재사용 추가 |  | {n} ea ({m} sets) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-139 | Inventory | LI-IVT-04-T | 재사용 추가 |  | {n} DWPs | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-141 | Inventory | LI-IVT-04-T | 재사용 추가 |  | {n} sets | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-001 | Inventory | LI-IVT-05-T | 재사용 추가 |  | Inventory | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-050 | Inventory | LI-IVT-05-T | 재사용 추가 |  | Sample Pre-treatment | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-051 | Inventory | LI-IVT-05-T | 재사용 추가 |  | High-throughput Extraction | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-052 | Inventory | LI-IVT-05-T | 재사용 추가 |  | Flexible Extraction | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-026 | Inventory | LI-IVT-05-T | 재사용 추가 |  | PCR Setup | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-032 | Inventory | LI-IVT-05-T | 재사용 추가 |  | Plate Sealing | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-053 | Inventory | LI-IVT-05-T | 재사용 추가 |  | Universal PCR | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-147 | Inventory | LI-IVT-05-T | 재사용 추가 |  | Waste Bin (Upper) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-116 | Inventory | LI-IVT-05-T | 재사용 추가 |  | Liquid Waste Bottle (Upper) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-148 | Inventory | LI-IVT-05-T | 재사용 추가 |  | Waste Bin (Lower) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-117 | Inventory | LI-IVT-05-T | 재사용 추가 |  | Liquid Waste Bottle (Lower) | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-149 | Inventory | LI-IVT-05-T | 재사용 추가 |  | {n}% | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-001 | Inventory | LI-IVT-06-T | 재사용 추가 |  | Inventory | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-150 | Inventory | LI-IVT-06-T | 재사용 추가 |  | Module-Unit | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-151 | Inventory | LI-IVT-06-T | 재사용 추가 |  | {n} items | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-152 | Inventory | LI-IVT-06-T | 재사용 추가 |  | No data to export | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-153 | Inventory | LI-IVT-06-T | 재사용 추가 |  | There is no data in the list to export. | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-RUN-011 | Inventory | LI-IVT-06-T | 재사용 추가 |  | OK | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-154 | Inventory | LI-IVT-06-T | 재사용 추가 |  | Export failed | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-155 | Inventory | LI-IVT-06-T | 재사용 추가 |  | The file could not be saved. Check the save location and try again. | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-118 | Inventory | LI-IVT-06-T | 재사용 추가 |  | 5X RP2 MOM | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-107 | Inventory | LI-IVT-06-T | 재사용 추가 |  | Real-time One-step Enzyme | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-105 | Inventory | LI-IVT-06-T | 재사용 추가 |  | 5X Real-time One-step Buffer | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-119 | Inventory | LI-IVT-06-T | 재사용 추가 |  | 5X GI-B(I) MOM | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-112 | Inventory | LI-IVT-06-T | 재사용 추가 |  | EM2 | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-108 | Inventory | LI-IVT-06-T | 재사용 추가 |  | RNase-free Water | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-083 | Inventory | LI-IVT-06-T | 재사용 추가 |  | PBS Standard Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-058 | Inventory | LI-IVT-06-T | 재사용 추가 |  | 1000 μL Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-071 | Inventory | LI-IVT-06-T | 재사용 추가 |  | Empty Standard Tube | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-031 | Inventory | LI-IVT-06-T | 재사용 추가 |  | PCR Plate | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-070 | Inventory | LI-IVT-06-T | 재사용 추가 |  | Wide Bore Tip | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-032 | Inventory | LI-IVT-06-T | 재사용 추가 |  | Plate Sealing | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-049 | Inventory | LI-IVT-06-T | 재사용 추가 |  | Consumable Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-SPT-026 | Inventory | LI-IVT-06-T | 재사용 추가 |  | PCR Setup | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-120 | Inventory | LI-IVT-06-T | 재사용 추가 |  | Cold Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | ref: LID-EVT-056 | Inventory | LI-IVT-06-T | 재사용 추가 |  | Trolley | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
+| 2026-12-10 |  | LID-IVT-121 | Inventory | LI-IVT-06-T | 재사용 추가 |  | PCR Plate Storage | 작업 기록 20261130-최고관리자-inventory · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 CID 추가) | Claude (최고관리자) |
