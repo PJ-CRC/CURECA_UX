@@ -24,7 +24,7 @@ started: 2026-12-10
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-10 | 요청자 확인 (2026-12-10) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | |
+| 2. 근거 · 분석 | 2026-12-10 | 요청자 확인 (2026-12-10) | 정책 수정 범위 1 (DS-0061 결정) |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
@@ -133,7 +133,7 @@ started: 2026-12-10
 | 1 | 기준 자료 | `glossary/test-items.csv` | 반영 대기 TI-STA-07-01-R07 | O | Legend Reagent PCR 제품 이름 | STI-12 제품명 (UI 표기) 「Anyplex™ II STI-12 Detection」 (요청자 확인 Q17) |
 | 1 | 논의 대상 | DS-0019 (종료) | 반영 대기 TI-STA-07-01-R13 · 07-02-R07 | O | 두 화면 [Export] | POL-COM-006 규칙 3으로 반영됨 (위 POL-COM-006 줄) |
 | 1 | 논의 대상 | DS-0059 (종료) | `cids`에 TI-STA-07-01 · 07-02 | O | 두 화면 [Export] | POL-STA-003 규칙 7이 이미 고쳐짐 (위 POL-STA-003 줄) |
-| 1 | 논의 대상 | DS-0061 (논의 중, 이 작업이 만듦) | 2단계 대조 | O | 두 화면 #0 산출식 | 요청자 확인 Q16 답대로 |
+| 1 | 논의 대상 | DS-0061 (결정 2026-12-10, 이 작업이 만듦) | 2단계 대조 | O | 두 화면 #0 산출식 | 요청자 확인 Q16 답: 「Unit + Barcode + Usage + Date/Time 기준」으로 한 줄을 만듦 (POL-STA-006 정의 바꿀 문장, 5단계에 정책서 반영) |
 | 1 | Common UX | COMM-5-k Type 2 Skeleton | 반영 대기 TI-STA-07-01-R10 (요청자 답 Q14) · POL-STA-001 규칙 6 | O | 두 화면 #0 | 조건 「화면 가운데에 아이콘과 안내 문구 노출」 「안내 문구는 Skeleton이 적용되는 화면 공통 Title: Loading data... Sub: Please wait a moment while we load your content.」 |
 | 1 | Common UX | COMM-5-v Type 4 Table Tooltip | 관련 자료 없는 요소(Tooltip 보이는 항목) | O | Chart #3-5 Tooltip | 조건 「마우스 아웃(Roll-out) 시 즉시 제거」 「항목 앞 아이콘은 필요할 때만 표시」 |
 
@@ -230,14 +230,15 @@ started: 2026-12-10
 | Q13 | 2026-12-10 | 1단계 · 절차 5 (6) | Table 화면에 Date Range · Legend · [Export] 설명 넣음 | TI-STA-07-02-R04 | | 안대로 넣음 (2026-12-10) |
 | Q14 | 2026-12-10 | 1단계 · 절차 5 (6) | #0 Skeleton 참고를 Common UX Skeleton으로 | TI-STA-07-01-R10 | | 안대로 넣음 (2026-12-10) |
 | Q15 | 2026-12-10 | 1단계 · 절차 5 (7) | 요건 목록과 흐름대로 진행 (2단계로 넘어감) | 요건 1 | | 이대로 진행 (2026-12-10) |
-| Q16 | 2026-12-10 | 2단계 · 절차 6 (1) | 정책 수정 범위 1: POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣을지 (DS-0061) | TI-STA-07-01 #0 · TI-STA-07-02 #0 | | |
-| Q17 | 2026-12-10 | 2단계 · `예외` | Legend PCR 제품 STI-12 이름이 기준데이터끼리 다름: test-items.csv 「Anyplex™ II STI-12 Detection」 ↔ pcr-reagents.csv 「Anyplex™II STI-12 Detection」 (1단계 Q7은 test-items.csv 쪽으로 답함) | TI-STA-07-01 Legend · Case 2 (TI-STA-07-01-R07) | 1단계 Q7 답대로 Anyplex™ II로 그림 | |
+| Q16 | 2026-12-10 | 2단계 · 절차 6 (1) | 정책 수정 범위 1: POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣을지 (DS-0061) | TI-STA-07-01 #0 · TI-STA-07-02 #0 | | 이대로 결정 — 「… Unit, Barcode, Usage, Date/Time 단위로 남긴 행」, 두 화면 #0 산출식도 이 문장으로. DS-0061 `결정` (2026-12-10) |
+| Q17 | 2026-12-10 | 2단계 · `예외` | Legend PCR 제품 STI-12 이름이 기준데이터끼리 다름: test-items.csv 「Anyplex™ II STI-12 Detection」 ↔ pcr-reagents.csv 「Anyplex™II STI-12 Detection」 (1단계 Q7은 test-items.csv 쪽으로 답함) | TI-STA-07-01 Legend · Case 2 (TI-STA-07-01-R07) | 1단계 Q7 답대로 Anyplex™ II로 그림 | Anyplex™ II STI-12 Detection (띄어 씀) — 화면은 1단계 답대로, `glossary/pcr-reagents.csv` 표기를 5단계에서 맞춤 (2026-12-10) |
+| Q18 | 2026-12-10 | 2단계 · 절차 6 (넘어감) | 3단계(화면 설계)로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-10) |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0061 | 논의 중 | POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣어 POL-INV-006 규칙 2와 맞춤 | |
+| DS-0061 | 결정 (2026-12-10 정다예, 요청자 확인 Q16) | POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣어 POL-INV-006 규칙 2와 맞춤 | |
 
 ## 이 작업이 남긴 것
 
