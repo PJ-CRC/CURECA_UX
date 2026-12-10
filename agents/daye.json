@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-10T09:29:05+09:00",
+  "reportAt": "2026-12-10T09:30:06+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "마지막 처리: JOBS J349 · 컨텍스트 10%",
-  "statusAt": "2026-12-10T09:28:55+09:00",
+  "statusAt": "2026-12-10T09:29:55+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
@@ -733,5 +733,5 @@
       "sec": null
     }
   ],
-  "watcherAt": "2026-12-10T09:28:55+09:00"
+  "watcherAt": "2026-12-10T09:29:55+09:00"
 }
