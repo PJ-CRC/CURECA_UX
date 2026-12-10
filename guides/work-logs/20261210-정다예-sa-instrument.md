@@ -23,7 +23,7 @@ started: 2026-12-10
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-12-10 | 요청자 확인 (2026-12-10) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
@@ -102,24 +102,24 @@ started: 2026-12-10
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 IA 기준 자료 (`ia/change-requests.md` 1 · 2, `ia/ia-screens.csv`) | Instrument Run-time - Chart (TI-STA-05-01) | TI-STA-05-01-R01 | IA에서 TI-STA-05는 Test Forecasting인데 Run-time이 TI-STA-05-01·05-02로 그 아래 번호를 씀. 디스크립션 "TI-STA-05_Skeleton"도 같은 번호 | Test Forecasting이 TI-STA-09로 바뀌므로 Run-time CID(TI-STA-05-01·05-02)는 그대로 둠 — Test Forecasting CID는 2026-12-09 「이번엔 안 함」(TI-STA-05-R04 대기)이라 네 화면 ID 그대로 → Q1 | |
-| 1 IA 기준 자료 | Instrument Run-time - Chart (TI-STA-05-01) | TI-STA-05-01-R02 | Figma 경로 "Statistical Analysis > Instrument", IA 경로 "Statistical Analysis > Test Analytics > Instrument Run-time - Chart" | 메뉴 구조는 Statistical Analysis > Test Analytics / Instrument / Inventory / Event (Figma 기준) — 지금 `ia/ia-screens.csv`는 Instrument 아래로 고쳐져 있음 → Q1 | |
-| 1 IA 기준 자료 | Instrument Run-time - Table (TI-STA-05-02) · Instrument Error Rate - Chart (TI-STA-06-01) · Instrument Error Rate - Table (TI-STA-06-02) | TI-STA-05-02-R01 · TI-STA-06-01-R07 · TI-STA-06-02-R06 | TI-STA-05(Test Forecasting)와 CID 계층이 겹침, Figma 경로와 IA 경로가 다름 | TI-STA-05-01 R01 · R02와 같음 → Q1 | |
-| 2 정책 (POL-EQP-005 규칙 1 · 4, POL-STA-006 규칙 1) | Instrument Run-time - Chart (TI-STA-05-01) · Instrument Run-time - Table (TI-STA-05-02) | TI-STA-05-01-R03 · TI-STA-05-02-R03 | Chart 산출식 "상태가 Running 중인 시간의 총합"만 있음(표시 단위 · 집계 대상 없음), Table 셀 값의 표시 단위 없음 | #0 산출식에 「Module 또는 Device 상태가 Running인 시간의 누적 합계. 시간(h) 단위로 표시하고 분은 버림 (예: 11시간 55분 → 11h)」 → Q2 | |
-| 2 정책 (POL-EQP-010 규칙 5, POL-STA-006 규칙 3, `policy/permission-matrix.csv`) | Instrument Error Rate - Chart (TI-STA-06-01) | TI-STA-06-01-R01 · TI-STA-06-01-R02 | #1 "Error Rate Trend는 Account Type이 Sevice일 경우만 노출" | #1 노출 조건 「Error Rate Trend는 User Type이 Service일 때만 노출 (Admin · User에게는 보이지 않음)」 (권한표에는 Error Rate Trend 행이 이미 있음) → Q3 | |
-| 2 정책 (POL-EQP-010 정의 · 규칙 1, POL-STA-006 규칙 6) | Instrument Error Rate - Chart (TI-STA-06-01) · Instrument Error Rate - Table (TI-STA-06-02) | TI-STA-06-01-R03 · TI-STA-06-02-R04 | #0 산출식 "(에러 횟수 / 전체 구동 횟수) * 100", 구동 횟수 "DWP가 장비에 입고되는 기준 +1씩", 에러 횟수 "씨젠 측에서 에러코드 정의 후 공유될 예정" (TI-STA-06-02-R04는 R01 권한과 R03 산출 기준이 같음) | #0 산출식 「Error Rate = (가동 실패 횟수 ÷ 총 가동 횟수) × 100. 총 가동 횟수는 Module마다 가동이 시작된 시점에 셈 (Sample Storage · Consumable Storage: Trolley가 들어옴, Sample Pre-treatment: Sample Rack이 로딩됨, Dx 쪽 Module · Device: Plate가 들어옴). 가동 실패 횟수는 가동이 시작된 뒤 오류로 중단된 횟수 (Consumable 부족 · Waste Bin Full로 중단된 것은 빼고)」, 「DWP 입고 +1」 · 「씨젠 정의 예정」 줄은 지움 → Q4 | |
-| 2 정책 (POL-STA-006 규칙 9) | Instrument Error Rate - Table (TI-STA-06-02) | TI-STA-06-02-R03 | #2-3 Total 행 "선택된 모든 항목별 누적 에러율 고정 표출" (비율을 합할 수 없음, 계산 정의 없음) | #2-3 「Total 행은 행의 비율을 더하지 않고, 선택한 조회 기간에 선택한 Module 전체의 가동 실패 횟수 합 ÷ 총 가동 횟수 합 × 100으로 계산」, 화면 예시 Total 값도 이 방식으로 → Q5 | |
-| 3 기준데이터 · 용어 (`glossary/terms.csv`, `glossary/glossary.md` "문서 언어") | Instrument Run-time - Chart (TI-STA-05-01) · Instrument Error Rate - Chart (TI-STA-06-01) | TI-STA-05-01-R04 · TI-STA-06-01-R09 | "장비 별", "장비 항목", "에러율" | Run-time #0 「조회한 기간 동안 Module · Unit별 가동 시간 정보를 보여 줌」, Error Rate #0 「조회한 기간 동안 Module · Unit별 누적 Error Rate 정보를 보여 줌」, 「장비 항목」 → 「Module · Unit 항목」, 「에러율」 → 「Error Rate」 → Q6 | |
-| 3 기준데이터 · 용어 (`glossary/terms.csv` Module) | 네 화면 | TI-STA-05-01-R05 · TI-STA-05-02-R04 · TI-STA-06-01-R08 · TI-STA-06-02-R05 | "Consumable Storage(1)", "Sample Pre-treatment(1)" 등 이름과 번호 붙여 씀, Error Rate 차트 범례 "Consumable / Storage(1)" (줄바꿈) | `Consumable Storage (1)` (이름과 번호 사이 띄움, 범례도 한 줄) → Q7 | |
-| 3 기준데이터 · 용어 (`glossary/terms.csv` Tab) | Instrument Run-time - Chart (TI-STA-05-01) | TI-STA-05-01-R07 | #2 Segmented Control Default "첫번째 탭" | #2 「최초 화면 진입 시 첫 번째 항목(Chart)을 기본 선택」 → Q8 | |
-| 4 정책 · 논의 결정 (POL-COM-006) | 네 화면 | TI-STA-05-01-R09 · TI-STA-05-02-R05 · TI-STA-06-01-R10 · TI-STA-06-02-R07 | [Export] 파일 형식 (Chart #6에는 「포맷 : .csv」 있음, Table에는 [Export] 설명 없음) | [Export] 설명에 「내보내는 파일 형식은 .csv」 → Q9 | |
-| 4 정책 · 논의 결정 (POL-COM-006, DS-0019) | 네 화면 | TI-STA-05-01-R10 · TI-STA-05-02-R06 · TI-STA-06-01-R11 · TI-STA-06-02-R08 | [Export] 「클릭 시 OS 파일 탐색기가 호출되어 사용자가 저장 경로 및 파일명을 지정하여 다운로드」 | 「[Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)」 → Q10 | |
-| 5 점검 발견 (디스크립션 · 케이스) | Instrument Run-time - Table (TI-STA-05-02) | TI-STA-05-02-R02 | Table 화면에 Tab, Date Range, Legend, Export 설명 없음 | Table 화면에 Tab · Chart/Table 선택 · Date Range · Legend · [Export] 설명을 넣고 「TI-STA-05-01 #1 · #2 · #4 · #5 · #6과 같음」 → Q11 | |
-| 5 점검 발견 | Instrument Error Rate - Chart (TI-STA-06-01) · Instrument Error Rate - Table (TI-STA-06-02) | TI-STA-06-01-R04 · TI-STA-06-02-R02 | Chart #3 "가동 시간 단위 정보 : (Unit : %)", Table #2 "가동율 단위 정보 (Unit : %)" | 「Error Rate 단위 정보 : (Unit : %)」 → Q12 | |
-| 5 점검 발견 | Instrument Error Rate - Table (TI-STA-06-02) | TI-STA-06-02-R01 | #1 "개별 장비 항목별 조회 기간 내 누적 가동 시간 각각 표출" (TI-STA-05-02에서 복사된 것으로 보임) | #1 「Module · Unit 항목별 조회 기간 내 누적 Error Rate 각각 표출」 → Q13 | |
-| 5 점검 발견 | Instrument Error Rate - Chart (TI-STA-06-01) | TI-STA-06-01-R05 | #3-3 참고 "TI-STA-06-02/Case 1" (없는 프레임) | #3-3 「참고 : TI-STA-06-01/Case 1」 → Q14 | |
-| 5 점검 발견 | Instrument Error Rate - Chart (TI-STA-06-01) | TI-STA-06-01-R06 | 케이스 프레임 이름은 TI-STA-06-01/Case, 패널 CID는 "TI-STA-05-01/Case" | 케이스 패널 CID 「TI-STA-06-01/Case」 → Q15 | |
-| 6 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Instrument Run-time - Chart (TI-STA-05-01) (네 화면 함께) | TI-STA-05-01-R08 | Figma 화면 이름 "Statistical Analysis", IA 이름 "Instrument Run-time - Chart" (IA는 Lv.3 Instrument Run-time · Instrument Error Rate, 화면 탭 이름은 Run-time Trend · Error Rate Trend) | 안 1: 화면 이름을 탭 이름에 맞춰 Run-time Trend - Chart / Table · Error Rate Trend - Chart / Table, IA Lv.3도 Run-time Trend · Error Rate Trend로 (Inventory · Event와 같은 모양) / 안 2: IA 이름 Instrument Run-time - Chart / Table · Instrument Error Rate - Chart / Table 그대로 → Q16 | |
+| 1 IA 기준 자료 (`ia/change-requests.md` 1 · 2, `ia/ia-screens.csv`) | Instrument Run-time - Chart (TI-STA-05-01) | TI-STA-05-01-R01 | IA에서 TI-STA-05는 Test Forecasting인데 Run-time이 TI-STA-05-01·05-02로 그 아래 번호를 씀. 디스크립션 "TI-STA-05_Skeleton"도 같은 번호 | Test Forecasting이 TI-STA-09로 바뀌므로 Run-time CID(TI-STA-05-01·05-02)는 그대로 둠 — Test Forecasting CID는 2026-12-09 「이번엔 안 함」(TI-STA-05-R04 대기)이라 네 화면 ID 그대로 → Q1 | 반영 (2026-12-10 요청자 답 Q1) |
+| 1 IA 기준 자료 | Instrument Run-time - Chart (TI-STA-05-01) | TI-STA-05-01-R02 | Figma 경로 "Statistical Analysis > Instrument", IA 경로 "Statistical Analysis > Test Analytics > Instrument Run-time - Chart" | 메뉴 구조는 Statistical Analysis > Test Analytics / Instrument / Inventory / Event (Figma 기준) — 지금 `ia/ia-screens.csv`는 Instrument 아래로 고쳐져 있음 → Q1 | 반영 (2026-12-10 요청자 답 Q1) |
+| 1 IA 기준 자료 | Instrument Run-time - Table (TI-STA-05-02) · Instrument Error Rate - Chart (TI-STA-06-01) · Instrument Error Rate - Table (TI-STA-06-02) | TI-STA-05-02-R01 · TI-STA-06-01-R07 · TI-STA-06-02-R06 | TI-STA-05(Test Forecasting)와 CID 계층이 겹침, Figma 경로와 IA 경로가 다름 | TI-STA-05-01 R01 · R02와 같음 → Q1 | 반영 (2026-12-10 요청자 답 Q1) |
+| 2 정책 (POL-EQP-005 규칙 1 · 4, POL-STA-006 규칙 1) | Instrument Run-time - Chart (TI-STA-05-01) · Instrument Run-time - Table (TI-STA-05-02) | TI-STA-05-01-R03 · TI-STA-05-02-R03 | Chart 산출식 "상태가 Running 중인 시간의 총합"만 있음(표시 단위 · 집계 대상 없음), Table 셀 값의 표시 단위 없음 | #0 산출식에 「Module 또는 Device 상태가 Running인 시간의 누적 합계. 시간(h) 단위로 표시하고 분은 버림 (예: 11시간 55분 → 11h)」 → Q2 | 반영 (2026-12-10 요청자 답 Q2) |
+| 2 정책 (POL-EQP-010 규칙 5, POL-STA-006 규칙 3, `policy/permission-matrix.csv`) | Instrument Error Rate - Chart (TI-STA-06-01) | TI-STA-06-01-R01 · TI-STA-06-01-R02 | #1 "Error Rate Trend는 Account Type이 Sevice일 경우만 노출" | #1 노출 조건 「Error Rate Trend는 User Type이 Service일 때만 노출 (Admin · User에게는 보이지 않음)」 (권한표에는 Error Rate Trend 행이 이미 있음) → Q3 | 반영 (2026-12-10 요청자 답 Q3) |
+| 2 정책 (POL-EQP-010 정의 · 규칙 1, POL-STA-006 규칙 6) | Instrument Error Rate - Chart (TI-STA-06-01) · Instrument Error Rate - Table (TI-STA-06-02) | TI-STA-06-01-R03 · TI-STA-06-02-R04 | #0 산출식 "(에러 횟수 / 전체 구동 횟수) * 100", 구동 횟수 "DWP가 장비에 입고되는 기준 +1씩", 에러 횟수 "씨젠 측에서 에러코드 정의 후 공유될 예정" (TI-STA-06-02-R04는 R01 권한과 R03 산출 기준이 같음) | #0 산출식 「Error Rate = (가동 실패 횟수 ÷ 총 가동 횟수) × 100. 총 가동 횟수는 Module마다 가동이 시작된 시점에 셈 (Sample Storage · Consumable Storage: Trolley가 들어옴, Sample Pre-treatment: Sample Rack이 로딩됨, Dx 쪽 Module · Device: Plate가 들어옴). 가동 실패 횟수는 가동이 시작된 뒤 오류로 중단된 횟수 (Consumable 부족 · Waste Bin Full로 중단된 것은 빼고)」, 「DWP 입고 +1」 · 「씨젠 정의 예정」 줄은 지움 → Q4 | 반영 (2026-12-10 요청자 답 Q4) |
+| 2 정책 (POL-STA-006 규칙 9) | Instrument Error Rate - Table (TI-STA-06-02) | TI-STA-06-02-R03 | #2-3 Total 행 "선택된 모든 항목별 누적 에러율 고정 표출" (비율을 합할 수 없음, 계산 정의 없음) | #2-3 「Total 행은 행의 비율을 더하지 않고, 선택한 조회 기간에 선택한 Module 전체의 가동 실패 횟수 합 ÷ 총 가동 횟수 합 × 100으로 계산」, 화면 예시 Total 값도 이 방식으로 → Q5 | 반영 (2026-12-10 요청자 답 Q5) |
+| 3 기준데이터 · 용어 (`glossary/terms.csv`, `glossary/glossary.md` "문서 언어") | Instrument Run-time - Chart (TI-STA-05-01) · Instrument Error Rate - Chart (TI-STA-06-01) | TI-STA-05-01-R04 · TI-STA-06-01-R09 | "장비 별", "장비 항목", "에러율" | Run-time #0 「조회한 기간 동안 Module · Unit별 가동 시간 정보를 보여 줌」, Error Rate #0 「조회한 기간 동안 Module · Unit별 누적 Error Rate 정보를 보여 줌」, 「장비 항목」 → 「Module · Unit 항목」, 「에러율」 → 「Error Rate」 → Q6 | 반영 (2026-12-10 요청자 답 Q6) |
+| 3 기준데이터 · 용어 (`glossary/terms.csv` Module) | 네 화면 | TI-STA-05-01-R05 · TI-STA-05-02-R04 · TI-STA-06-01-R08 · TI-STA-06-02-R05 | "Consumable Storage(1)", "Sample Pre-treatment(1)" 등 이름과 번호 붙여 씀, Error Rate 차트 범례 "Consumable / Storage(1)" (줄바꿈) | `Consumable Storage (1)` (이름과 번호 사이 띄움, 범례도 한 줄) → Q7 | 반영 (2026-12-10 요청자 답 Q7) |
+| 3 기준데이터 · 용어 (`glossary/terms.csv` Tab) | Instrument Run-time - Chart (TI-STA-05-01) | TI-STA-05-01-R07 | #2 Segmented Control Default "첫번째 탭" | #2 「최초 화면 진입 시 첫 번째 항목(Chart)을 기본 선택」 → Q8 | 반영 (2026-12-10 요청자 답 Q8) |
+| 4 정책 · 논의 결정 (POL-COM-006) | 네 화면 | TI-STA-05-01-R09 · TI-STA-05-02-R05 · TI-STA-06-01-R10 · TI-STA-06-02-R07 | [Export] 파일 형식 (Chart #6에는 「포맷 : .csv」 있음, Table에는 [Export] 설명 없음) | [Export] 설명에 「내보내는 파일 형식은 .csv」 → Q9 | 반영 (2026-12-10 요청자 답 Q9) |
+| 4 정책 · 논의 결정 (POL-COM-006, DS-0019) | 네 화면 | TI-STA-05-01-R10 · TI-STA-05-02-R06 · TI-STA-06-01-R11 · TI-STA-06-02-R08 | [Export] 「클릭 시 OS 파일 탐색기가 호출되어 사용자가 저장 경로 및 파일명을 지정하여 다운로드」 | 「[Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)」 → Q10 | 반영 (2026-12-10 요청자 답 Q10) |
+| 5 점검 발견 (디스크립션 · 케이스) | Instrument Run-time - Table (TI-STA-05-02) | TI-STA-05-02-R02 | Table 화면에 Tab, Date Range, Legend, Export 설명 없음 | Table 화면에 Tab · Chart/Table 선택 · Date Range · Legend · [Export] 설명을 넣고 「TI-STA-05-01 #1 · #2 · #4 · #5 · #6과 같음」 → Q11 | 반영 (2026-12-10 요청자 답 Q11) |
+| 5 점검 발견 | Instrument Error Rate - Chart (TI-STA-06-01) · Instrument Error Rate - Table (TI-STA-06-02) | TI-STA-06-01-R04 · TI-STA-06-02-R02 | Chart #3 "가동 시간 단위 정보 : (Unit : %)", Table #2 "가동율 단위 정보 (Unit : %)" | 「Error Rate 단위 정보 : (Unit : %)」 → Q12 | 반영 (2026-12-10 요청자 답 Q12) |
+| 5 점검 발견 | Instrument Error Rate - Table (TI-STA-06-02) | TI-STA-06-02-R01 | #1 "개별 장비 항목별 조회 기간 내 누적 가동 시간 각각 표출" (TI-STA-05-02에서 복사된 것으로 보임) | #1 「Module · Unit 항목별 조회 기간 내 누적 Error Rate 각각 표출」 → Q13 | 반영 (2026-12-10 요청자 답 Q13) |
+| 5 점검 발견 | Instrument Error Rate - Chart (TI-STA-06-01) | TI-STA-06-01-R05 | #3-3 참고 "TI-STA-06-02/Case 1" (없는 프레임) | #3-3 「참고 : TI-STA-06-01/Case 1」 → Q14 | 반영 (2026-12-10 요청자 답 Q14) |
+| 5 점검 발견 | Instrument Error Rate - Chart (TI-STA-06-01) | TI-STA-06-01-R06 | 케이스 프레임 이름은 TI-STA-06-01/Case, 패널 CID는 "TI-STA-05-01/Case" | 케이스 패널 CID 「TI-STA-06-01/Case」 → Q15 | 반영 (2026-12-10 요청자 답 Q15) |
+| 6 Claude가 안을 만든 항목 (`대기 (확인 필요)`) | Instrument Run-time - Chart (TI-STA-05-01) (네 화면 함께) | TI-STA-05-01-R08 | Figma 화면 이름 "Statistical Analysis", IA 이름 "Instrument Run-time - Chart" (IA는 Lv.3 Instrument Run-time · Instrument Error Rate, 화면 탭 이름은 Run-time Trend · Error Rate Trend) | 안 1: 화면 이름을 탭 이름에 맞춰 Run-time Trend - Chart / Table · Error Rate Trend - Chart / Table, IA Lv.3도 Run-time Trend · Error Rate Trend로 (Inventory · Event와 같은 모양) / 안 2: IA 이름 Instrument Run-time - Chart / Table · Instrument Error Rate - Chart / Table 그대로 → Q16 | 반영 (2026-12-10 요청자 답 Q16 안 1 탭 이름으로) |
 
 - 케이스 규칙과 부딪혀 후보에서 뺀 항목: TI-STA-05-01-R06 (TI-STA-05-01/Case에 Case 3이 두 번 → 「번호 정리」) — `제외 (2026-12-10, 케이스 3 규칙과 부딪힘: Case 번호 그대로 옮김)`으로 `pending/closed.md`에 옮김. 겹친 Case 3은 위 뒤 단계용 확인 항목 7로 3단계에 넘김
 
@@ -145,23 +145,23 @@ started: 2026-12-10
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Q1 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 네 화면 ID 그대로 · 경로 Statistical Analysis > Instrument | TI-STA-05-01-R01 · R02, TI-STA-05-02-R01, TI-STA-06-01-R07, TI-STA-06-02-R06 | | |
-| Q2 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Run-time 산출식 · 표시 단위(h, 분 버림) | TI-STA-05-01-R03 · TI-STA-05-02-R03 | | |
-| Q3 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate Trend Tab 노출 조건 문장 (User Type이 Service일 때만) | TI-STA-06-01-R01 · R02 | | |
-| Q4 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate 산출식 · 횟수 기준 | TI-STA-06-01-R03 · TI-STA-06-02-R04 | | |
-| Q5 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate Table Total 행 계산 | TI-STA-06-02-R03 | | |
-| Q6 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 「장비 별」 · 「에러율」 → Module · Unit별 · Error Rate | TI-STA-05-01-R04 · TI-STA-06-01-R09 | | |
-| Q7 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Module 이름과 번호 띄어쓰기 `Consumable Storage (1)` | TI-STA-05-01-R05 · TI-STA-05-02-R04 · TI-STA-06-01-R08 · TI-STA-06-02-R05 | | |
-| Q8 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Segmented Control Default 「첫 번째 항목(Chart)」 | TI-STA-05-01-R07 | | |
-| Q9 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | [Export] 파일 형식 .csv | TI-STA-05-01-R09 · TI-STA-05-02-R05 · TI-STA-06-01-R10 · TI-STA-06-02-R07 | | |
-| Q10 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | [Export] 브라우저 다운로드 | TI-STA-05-01-R10 · TI-STA-05-02-R06 · TI-STA-06-01-R11 · TI-STA-06-02-R08 | | |
-| Q11 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Run-time Table에 Tab · Chart/Table · Date Range · Legend · [Export] 설명 | TI-STA-05-02-R02 | | |
-| Q12 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 「Error Rate 단위 정보」 | TI-STA-06-01-R04 · TI-STA-06-02-R02 | | |
-| Q13 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate Table #1 「누적 Error Rate」 | TI-STA-06-02-R01 | | |
-| Q14 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate Chart #3-3 참고 케이스 | TI-STA-06-01-R05 | | |
-| Q15 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate 케이스 패널 CID | TI-STA-06-01-R06 | | |
-| Q16 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 화면 이름 (탭 이름 Run-time Trend · Error Rate Trend / IA 이름 Instrument Run-time · Instrument Error Rate) | TI-STA-05-01-R08 | | |
-| Q17 | 2026-12-10 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | |
+| Q1 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 네 화면 ID 그대로 · 경로 Statistical Analysis > Instrument | TI-STA-05-01-R01 · R02, TI-STA-05-02-R01, TI-STA-06-01-R07, TI-STA-06-02-R06 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q2 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Run-time 산출식 · 표시 단위(h, 분 버림) | TI-STA-05-01-R03 · TI-STA-05-02-R03 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q3 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate Trend Tab 노출 조건 문장 (User Type이 Service일 때만) | TI-STA-06-01-R01 · R02 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q4 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate 산출식 · 횟수 기준 | TI-STA-06-01-R03 · TI-STA-06-02-R04 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q5 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate Table Total 행 계산 | TI-STA-06-02-R03 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q6 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 「장비 별」 · 「에러율」 → Module · Unit별 · Error Rate | TI-STA-05-01-R04 · TI-STA-06-01-R09 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q7 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Module 이름과 번호 띄어쓰기 `Consumable Storage (1)` | TI-STA-05-01-R05 · TI-STA-05-02-R04 · TI-STA-06-01-R08 · TI-STA-06-02-R05 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q8 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Segmented Control Default 「첫 번째 항목(Chart)」 | TI-STA-05-01-R07 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q9 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | [Export] 파일 형식 .csv | TI-STA-05-01-R09 · TI-STA-05-02-R05 · TI-STA-06-01-R10 · TI-STA-06-02-R07 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q10 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | [Export] 브라우저 다운로드 | TI-STA-05-01-R10 · TI-STA-05-02-R06 · TI-STA-06-01-R11 · TI-STA-06-02-R08 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q11 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Run-time Table에 Tab · Chart/Table · Date Range · Legend · [Export] 설명 | TI-STA-05-02-R02 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q12 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 「Error Rate 단위 정보」 | TI-STA-06-01-R04 · TI-STA-06-02-R02 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q13 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate Table #1 「누적 Error Rate」 | TI-STA-06-02-R01 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q14 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate Chart #3-3 참고 케이스 | TI-STA-06-01-R05 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q15 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate 케이스 패널 CID | TI-STA-06-01-R06 | | 안대로 넣음 (정다예, 2026-12-10) |
+| Q16 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 화면 이름 (탭 이름 Run-time Trend · Error Rate Trend / IA 이름 Instrument Run-time · Instrument Error Rate) | TI-STA-05-01-R08 | | 안 1 탭 이름으로 (정다예, 2026-12-10) |
+| Q17 | 2026-12-10 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | 이대로 진행 (2단계로) (정다예, 2026-12-10) |
 
 ## 이 작업의 논의 대상
 
