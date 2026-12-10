@@ -28,3 +28,4 @@
 | 19 | Program Info 팝업 화면 이름 (T-IOS · L-IOS) | Lv.3 "Release Note" | "Release Notes" (화면 · 화면 정보와 맞춤) | 반영 대기 TI-INF-01-P-R02, 작업 기록 20261202-서보경-program-info (서보경, 1단계 요청자 확인 2 - R008 Q5) | 2026-12-02 | 반영 (2026-12-02) |
 | 20 | Program Info 팝업 화면 이름 (T-IOS · L-IOS) | Lv.3 "Installation information" | "Installation Information" (화면 · 화면 정보와 맞춤, Common UX 4장 공통 글자 규칙) | 작업 기록 20261202-서보경-program-info C4 · C11 (서보경) | 2026-12-02 | 반영 (2026-12-02) |
 | 21 | Run Report 상세 화면 이름 (T-IOS) | Lv.3 "Datail" | "Detail" (오타 수정, 화면 이름 Run Report Detail) | 반영 대기 TI-INF-03-02-R01, 작업 기록 20261208-서보경-run-report 요청자 확인 Q2 (서보경) | 2026-12-09 | 반영 (2026-12-09) |
+| 22 | LI-IVT-01-T 짝 화면 동일 | 비어 있음 | Y (TI-IVT-01-T 줄과 같게, 화면 · 디스크립션이 같음) | 반영 대기 LI-IVT-01-T-R08, 작업 기록 20261130-최고관리자-inventory 요청자 확인 6 (최고관리자) | 2026-11-30 | 반영 (2026-12-10) |
