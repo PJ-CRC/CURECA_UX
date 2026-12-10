@@ -29,7 +29,7 @@ started: 2026-12-10
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 MD 모두 씀, TI-STA-07-01부터 그릴 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · flow/3-design.md 4-4 / 작업 기록 "설계" · "질문 대기" · "변경 확인")
+이어서 작업할 곳: 3단계 · TI-STA-07-01 그림, TI-STA-07-02부터 그릴 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · flow/3-design.md 4-4 / 작업 기록 "설계" 화면별 작업 · 컴포넌트 없이 그린 요소 · "질문 대기" · "변경 확인")
 
 ## 요청
 
@@ -195,7 +195,7 @@ started: 2026-12-10
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| Usage & Cost Trend - Chart (TI-STA-07-01) · L 없음 | 3 | 1 | | | 화면 MD 씀 (2026-12-10) |
+| Usage & Cost Trend - Chart (TI-STA-07-01) · L 없음 | 3 | 1 | [5798:75](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-75) | [5798:76](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5798-76) | 그림 (2026-12-10) · Case [5808:444](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5808-444) |
 | Usage & Cost Trend - Table (TI-STA-07-02) · L 없음 | 3 | 1 | | | 화면 MD 씀 (2026-12-10) |
 
 ### 컴포넌트 없이 그린 요소
