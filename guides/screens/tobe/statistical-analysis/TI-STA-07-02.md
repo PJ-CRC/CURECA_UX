@@ -134,27 +134,27 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=58
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Inventory | 화면 제목 | |
-| Usage & Cost Trend | 화면 Tab · 화면 영역 타이틀 | |
-| Chart | 화면 Segmented Control | |
-| Table | 화면 Segmented Control | |
-| Total Usage | 화면 1 | |
-| Total Cost | 화면 1 | |
+| Inventory | 화면 제목 | LID-IVT-001 |
+| Usage & Cost Trend | 화면 Tab · 화면 영역 타이틀 | LID-STA-062 |
+| Chart | 화면 Segmented Control | LID-STA-006 |
+| Table | 화면 Segmented Control | LID-STA-007 |
+| Total Usage | 화면 1 | LID-STA-063 |
+| Total Cost | 화면 1 | LID-STN-158 |
 | {n} sets({m} ea) | 화면 1 · 화면 2-2 (n = 231 · 17 ~ 50, m = 23,100 · 1,700 ~ 5,000) | |
-| Unit : count, USD | 화면 2 | |
-| Usage | 화면 2-2 | |
-| Cost | 화면 2-2 | |
-| Date Range | 화면 3 | |
-| Daily | 화면 3 | |
-| Monthly | 화면 3 | |
-| Legend | 화면 4 | |
-| Consumable | 화면 4 | |
-| Reagent | 화면 4 | |
-| Sample Preparation | 화면 4 | |
-| LB Tub (Prep) | 화면 4 | |
-| PBS Standard Tube | 화면 4 | |
-| PBS Tub | 화면 4 | |
-| Prelyser Standard Tube | 화면 4 | |
-| Saline Standard Tube | 화면 4 | |
-| Saline Tub | 화면 4 | |
-| Export | 화면 5 | |
+| Unit : count, USD | 화면 2 | LID-STA-065 |
+| Usage | 화면 2-2 | LID-IVT-039 |
+| Cost | 화면 2-2 | LID-STA-064 |
+| Date Range | 화면 3 | LID-STA-016 |
+| Daily | 화면 3 | LID-STA-017 |
+| Monthly | 화면 3 | LID-STA-018 |
+| Legend | 화면 4 | LID-STA-019 |
+| Consumable | 화면 4 | LID-IVT-052 |
+| Reagent | 화면 4 | LID-RUN-062 |
+| Sample Preparation | 화면 4 | LID-SPT-024 |
+| LB Tub (Prep) | 화면 4 | LID-IVT-080 |
+| PBS Standard Tube | 화면 4 | LID-IVT-083 |
+| PBS Tub | 화면 4 | LID-IVT-057 |
+| Prelyser Standard Tube | 화면 4 | LID-IVT-084 |
+| Saline Standard Tube | 화면 4 | LID-IVT-085 |
+| Saline Tub | 화면 4 | LID-IVT-081 |
+| Export | 화면 5 | LID-EVT-023 |

@@ -238,52 +238,52 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Inventory | 화면 제목 | |
-| Usage & Cost Trend | 화면 1 · 화면 3 | |
-| Chart | 화면 2 | |
-| Table | 화면 2 | |
-| Export | 화면 6 | |
-| Usage | 화면 3 · 케이스 Case 1-1 | |
-| Cost | 화면 3 · 케이스 Case 1-1 | |
-| Total Usage | 화면 3-1 · 케이스 Case 1-1 | |
-| Total Cost | 화면 3-1 · 케이스 Case 1-1 | |
-| {n} ea | 화면 3-1 (n = 231) | |
+| Inventory | 화면 제목 | LID-IVT-001 |
+| Usage & Cost Trend | 화면 1 · 화면 3 | LID-STA-062 |
+| Chart | 화면 2 | LID-STA-006 |
+| Table | 화면 2 | LID-STA-007 |
+| Export | 화면 6 | LID-EVT-023 |
+| Usage | 화면 3 · 케이스 Case 1-1 | LID-IVT-039 |
+| Cost | 화면 3 · 케이스 Case 1-1 | LID-STA-064 |
+| Total Usage | 화면 3-1 · 케이스 Case 1-1 | LID-STA-063 |
+| Total Cost | 화면 3-1 · 케이스 Case 1-1 | LID-STN-158 |
+| {n} ea | 화면 3-1 (n = 231) | LID-IVT-130 |
 | {n} sets({m} ea) | 케이스 Case 1-1 (n = 231 · 30, m = 23,100 · 3,000) | |
-| Unit : count | 화면 3-3 | |
-| Unit : USD | 화면 3-4 | |
-| Date Range | 화면 4 | |
-| Daily | 화면 4 | |
-| Monthly | 화면 4 | |
-| Legend | 화면 5 · 케이스 Case 2 | |
-| Consumable | 화면 5 · 케이스 Case 2 | |
-| Reagent | 화면 5 · 케이스 Case 2 | |
-| Sample Preparation | 디스크립션 5 · 케이스 Case 2 4-2 | |
-| Nucleic Acid Extraction | 디스크립션 5 · 케이스 Case 2 4-2 | |
-| PCR | 디스크립션 5 · 케이스 Case 1-1 · Case 2 4-2 | |
-| 96-DWP | 화면 5 · 케이스 Case 2 4-1 | |
-| PCR Plate | 화면 5 · 케이스 Case 2 4-1 | |
-| 1000 μL Tip | 화면 5 · 케이스 Case 2 4-1 | |
-| 300 μL Tip | 화면 5 · 케이스 Case 2 4-1 | |
-| Wide Bore Tip | 화면 5 · 케이스 Case 2 4-1 | |
-| Empty Standard Tube | 화면 5 · 케이스 Case 2 4-1 | |
-| MM Tube | 화면 5 · 케이스 Case 2 4-1 | |
-| Sealing Film | 화면 5 · 케이스 Case 2 4-1 | |
-| Stool Swab | 화면 5 · 케이스 Case 2 4-1 | |
-| LB Tub (Prep) | 케이스 Case 2 4-2 | |
-| PBS Standard Tube | 케이스 Case 2 4-2 | |
-| PBS Tub | 케이스 Case 2 4-2 | |
-| Prelyser Standard Tube | 케이스 Case 2 4-2 | |
-| Saline Standard Tube | 케이스 Case 2 4-2 | |
-| Saline Tub | 케이스 Case 2 4-2 | |
-| STARMag M96 Kit | 케이스 Case 2 4-2 | |
-| STARMag Universal Cartridge Kit | 케이스 Case 2 4-2 | |
-| Allplex™ GI-Bacteria(I) Assay | 케이스 Case 1-1 · Case 2 4-2 | |
-| Allplex™ GI-Bacteria(II) Assay | 케이스 Case 1-1 · Case 2 4-2 | |
-| Allplex™ GI-Parasite Assay | 케이스 Case 1-1 · Case 2 4-2 | |
-| Allplex™ GI-Virus Assay | 케이스 Case 1-1 · Case 2 4-2 | |
-| Allplex™ HPV28 Detection | 케이스 Case 1-1 · Case 2 4-2 | |
-| Allplex™ PneumoBacter Assay | 케이스 Case 1-1 · Case 2 4-2 | |
-| Allplex™ Respiratory Panel 1 | 케이스 Case 1-1 · Case 2 4-2 | |
-| Allplex™ Respiratory Panel 2 | 케이스 Case 1-1 · Case 2 4-2 | |
-| Allplex™ Respiratory Panel 3 | 케이스 Case 1-1 · Case 2 4-2 | |
-| Anyplex™ II STI-12 Detection | 케이스 Case 1-1 · Case 2 4-2 | |
+| Unit : count | 화면 3-3 | LID-STA-008 |
+| Unit : USD | 화면 3-4 | LID-STA-030 |
+| Date Range | 화면 4 | LID-STA-016 |
+| Daily | 화면 4 | LID-STA-017 |
+| Monthly | 화면 4 | LID-STA-018 |
+| Legend | 화면 5 · 케이스 Case 2 | LID-STA-019 |
+| Consumable | 화면 5 · 케이스 Case 2 | LID-IVT-052 |
+| Reagent | 화면 5 · 케이스 Case 2 | LID-RUN-062 |
+| Sample Preparation | 디스크립션 5 · 케이스 Case 2 4-2 | LID-SPT-024 |
+| Nucleic Acid Extraction | 디스크립션 5 · 케이스 Case 2 4-2 | LID-SPT-025 |
+| PCR | 디스크립션 5 · 케이스 Case 1-1 · Case 2 4-2 | LID-SPT-033 |
+| 96-DWP | 화면 5 · 케이스 Case 2 4-1 | LID-SPT-020 |
+| PCR Plate | 화면 5 · 케이스 Case 2 4-1 | LID-SPT-031 |
+| 1000 μL Tip | 화면 5 · 케이스 Case 2 4-1 | LID-IVT-058 |
+| 300 μL Tip | 화면 5 · 케이스 Case 2 4-1 | LID-IVT-056 |
+| Wide Bore Tip | 화면 5 · 케이스 Case 2 4-1 | LID-IVT-070 |
+| Empty Standard Tube | 화면 5 · 케이스 Case 2 4-1 | LID-IVT-071 |
+| MM Tube | 화면 5 · 케이스 Case 2 4-1 | LID-IVT-089 |
+| Sealing Film | 화면 5 · 케이스 Case 2 4-1 | LID-IVT-090 |
+| Stool Swab | 화면 5 · 케이스 Case 2 4-1 | LID-IVT-072 |
+| LB Tub (Prep) | 케이스 Case 2 4-2 | LID-IVT-080 |
+| PBS Standard Tube | 케이스 Case 2 4-2 | LID-IVT-083 |
+| PBS Tub | 케이스 Case 2 4-2 | LID-IVT-057 |
+| Prelyser Standard Tube | 케이스 Case 2 4-2 | LID-IVT-084 |
+| Saline Standard Tube | 케이스 Case 2 4-2 | LID-IVT-085 |
+| Saline Tub | 케이스 Case 2 4-2 | LID-IVT-081 |
+| STARMag M96 Kit | 케이스 Case 2 4-2 | LID-IVT-101 |
+| STARMag Universal Cartridge Kit | 케이스 Case 2 4-2 | LID-IVT-102 |
+| Allplex™ GI-Bacteria(I) Assay | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-091 |
+| Allplex™ GI-Bacteria(II) Assay | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-092 |
+| Allplex™ GI-Parasite Assay | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-103 |
+| Allplex™ GI-Virus Assay | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-093 |
+| Allplex™ HPV28 Detection | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-094 |
+| Allplex™ PneumoBacter Assay | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-095 |
+| Allplex™ Respiratory Panel 1 | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-096 |
+| Allplex™ Respiratory Panel 2 | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-097 |
+| Allplex™ Respiratory Panel 3 | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-098 |
+| Anyplex™ II STI-12 Detection | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-099 |
