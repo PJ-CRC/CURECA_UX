@@ -152,6 +152,21 @@ ul.list li{margin:2px 0}
 .blreq{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin:0 0 8px}
 .blreq .muted{margin-right:auto;font-size:13px}
 .sheet{max-height:calc(100vh - 330px);min-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+/* 일정 좌우 스크롤 막대를 요일 줄 바로 아래로(2026-12-10): 표 맨 아래 막대는 줄이 많으면 찾기 힘들었다.
+   표 자체의 가로 막대는 숨기고, 머리말 줄 아래에 같은 폭의 막대(hbar)를 겹쳐 두어 서로 따라 움직인다 */
+.sheetw{position:relative}
+.sheetw.stg .sheet::-webkit-scrollbar{width:10px;height:0}
+.sheetw.stg .sheet::-webkit-scrollbar-thumb,.hbar::-webkit-scrollbar-thumb{background:var(--ink-3);border-radius:6px;border:2px solid transparent;background-clip:padding-box;opacity:.6}
+.sheetw.stg .sheet::-webkit-scrollbar-track,.hbar::-webkit-scrollbar-track{background:transparent}
+.hbar{position:absolute;left:1px;border-left:1px solid var(--line);right:11px;top:0;height:12px;overflow-x:auto;overflow-y:hidden;z-index:6;background:color-mix(in srgb,var(--surface-2) 85%,transparent);border-bottom:1px solid var(--line)}
+.hbar::-webkit-scrollbar{height:12px}
+.hbar>div{height:1px}
+table.sh thead th.mft{cursor:pointer;white-space:nowrap;text-align:left !important;color:var(--ink)}
+table.sh thead th.mft:hover{color:var(--accent);text-decoration:underline}
+table.sh .mf,table.sh .mfh{width:46px;min-width:46px !important;max-width:46px;box-sizing:border-box}
+table.sh .mf{font-size:0 !important;padding:0}
+table.sh thead tr.hbrow th{height:12px;padding:0;min-width:0;line-height:0;font-size:0}   /* 막대 자리: 머리말 맨 아래 빈 줄(본문 첫 줄을 가리지 않게) */
+.hbar[hidden]{display:none}
 table.sh{border-collapse:separate;border-spacing:0;font-size:12.5px;width:max-content;min-width:100%}
 table.sh th,table.sh td{padding:4px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);max-width:300px;vertical-align:middle;white-space:pre-wrap;word-break:break-word;line-height:1.45}
 table.sh td{min-width:56px}
@@ -367,7 +382,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
 </head>
 <body>
 <nav class="appnav" aria-label="도구 메뉴">
-  <b class="appnav-brand">Figma AI Run</b>
+  <b class="appnav-brand">Brex AI Run</b>
   <a href="Setup.html">시작 안내</a>
   <a href="Work.html" aria-current="page">일정/작업</a>
   <a href="Common_UX_Guide.html">UX 문서</a>
@@ -819,7 +834,8 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     var hs = spans(hrows), bs = spans(brows);
     var th = hrows.map(function(ri){ return '<tr><th class="rn">' + (ri + 1) + '</th>' + cols.map(function(j){ return cell('th', ri, j, hs); }).join('') + '</tr>'; }).join('');
     var tb = brows.map(function(i){ return '<tr><td class="rn">' + (i + 1) + '</td>' + cols.map(function(j){ return cell('td', i, j, bs); }).join('') + '</tr>'; }).join('');
-    var body = '<div class="sheet" id="sheetBox"><table class="sh"><thead>' + th + '</thead><tbody>' + (tb || '<tr><td class="rn"></td><td colspan="' + cols.length + '" class="muted">맞는 줄이 없습니다.</td></tr>') + '</tbody></table></div>' +
+    var stg = !!wbs.azure;   // STAgora(DevOps 일정)만: 요일 아래 좌우 막대 · 담당자까지 고정 · 월 접기(2026-12-10)
+    var body = '<div class="sheetw' + (stg ? ' stg' : '') + '">' + (stg ? '<div class="hbar" id="sheetHbar" aria-hidden="true"><div></div></div>' : '') + '<div class="sheet" id="sheetBox"><table class="sh"><thead>' + th + (stg ? '<tr class="hbrow"><th class="rn"></th><th colspan="' + cols.length + '"></th></tr>' : '') + '</thead><tbody>' + (tb || '<tr><td class="rn"></td><td colspan="' + cols.length + '" class="muted">맞는 줄이 없습니다.</td></tr>') + '</tbody></table></div></div>' +
       '<p class="rule">' + shown.toLocaleString() + '줄' + ((wbs.hr || []).length && !showG ? ' · 시트에서 숨긴 줄 ' + wbs.hr.length + '개 빠짐' : '') + (todayC >= 0 ? ' · 빨간 선 = 오늘' : '') + '</p>';
     h += '<div id="schBody">' + body + '</div>';
     var box0 = $('sheetBox'), sl = box0 ? box0.scrollLeft : null, stp = box0 ? box0.scrollTop : 0;
@@ -832,7 +848,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     }
     // 고정 열: 시트의 고정 열, 모르면 간트 날짜 열 앞까지
     var g0 = Object.keys(T.gantt).map(Number).sort(function(a, b){ return a - b; })[0] || 0;
-    stickSheet(wbs.fzc || g0, todayC, sl, stp);
+    stickSheet(wbs.fzc || g0, todayC, sl, stp, g0);
     setCnt('schedule', null);
   }
   // 드롭다운 칸 색(시트의 칩과 같은 뜻의 색). A 잉크 톤으로 맞추고 흰 글씨 칩은 4.5:1 이상으로 진하게(2026-11-18). 맞는 것이 없으면 글자 + ▾
@@ -844,8 +860,38 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   function inkOf(hex){ var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || ''); if (!m) return 'inherit'; var r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16), L = (0.299 * r + 0.587 * g + 0.114 * b) / 255; if (L <= 0.6) return hex; var k = 0.6 / L * 0.75; return 'rgb(' + Math.round(r * k) + ',' + Math.round(g * k) + ',' + Math.round(b * k) + ')'; }
   function chip(v){ for (var i = 0; i < CHIPS.length; i++) if (CHIPS[i][0].test(String(v).trim())) return [CHIPS[i][1], CHIPS[i][2], CHIPS[i][3]]; return null; }
   // 머리말 줄 · 시트의 고정 열은 스크롤해도 보이게, 처음 열 때는 오늘 열로
-  function stickSheet(fzc, todayC, sl, stp){
+  /* 월 접기(2026-12-10): 간트 날짜 줄(M/D)을 달마다 묶고, 맨 위 달 칸(「10월 ▾」)을 누르면 그 달을 한 칸(46px)으로 접는다.
+     접은 칸은 그 달에 칠해진 날이 있으면 그 색으로 칠해 일정이 있다는 것만 보이게. 접은 달은 이 PC에 기억 */
+  function mfGet(){ try { return JSON.parse(localStorage.getItem('wk.mfold') || '{}') || {}; } catch (e) { return {}; } }
+  function monthFold(box){
+    var hr = Array.prototype.slice.call(box.querySelectorAll('thead tr:not(.hbrow)')), di = -1;
+    hr.forEach(function(tr, k){ if (di < 0 && Array.prototype.some.call(tr.querySelectorAll('th.g'), function(c){ return /^\d{1,2}\/\d{1,2}$/.test(c.textContent.trim()); })) di = k; });
+    if (di < 1) return;
+    var groups = [], cur = null, F = mfGet();
+    hr[di].querySelectorAll('th.g').forEach(function(c){ var m = /^(\d{1,2})\/\d{1,2}$/.exec(c.textContent.trim()); if (!m) return; if (!cur || cur.m !== m[1]) { cur = { m: m[1], cols: [] }; groups.push(cur); } cur.cols.push(+c.dataset.c); });
+    var rows = Array.prototype.slice.call(box.querySelectorAll('tr'));
+    groups.forEach(function(g){
+      var first = g.cols[0], on = !!F[g.m], mh = hr[di - 1].querySelector('[data-c="' + first + '"]');
+      if (mh) { mh.dataset.mf = g.m; mh.classList.add('mft'); mh.title = g.m + '월 ' + (on ? '펼치기' : '접기'); mh.textContent = g.m + '월 ' + (on ? '▸' : '▾'); }
+      if (!on || g.cols.length < 2) return;
+      rows.forEach(function(tr){
+        var fc = tr.querySelector('[data-c="' + first + '"]'), paint = '';
+        for (var k = 1; k < g.cols.length; k++) { var x = tr.querySelector('[data-c="' + g.cols[k] + '"]'); if (!x || x.colSpan > 1) continue; if (!paint && x.style.background) paint = x.style.background; x.style.display = 'none'; }
+        if (fc && fc !== mh) { fc.classList.add('mf'); if (fc.tagName === 'TD' && !fc.style.background && paint) fc.style.background = paint; }
+        if (fc && fc === mh) fc.classList.add('mfh');
+      });
+    });
+  }
+  document.addEventListener('click', function(e){
+    var h = e.target.closest && e.target.closest('#sheetBox th[data-mf]'); if (!h) return;
+    var F = mfGet(), m = h.dataset.mf; if (F[m]) delete F[m]; else F[m] = 1;
+    try { localStorage.setItem('wk.mfold', JSON.stringify(F)); } catch (x) {}
+    renderSchedule(true);
+  });
+  function stickSheet(fzc, todayC, sl, stp, g0){
     var box = $('sheetBox'); if (!box) return;
+    var stg = !!box.closest('.sheetw.stg');
+    if (stg) monthFold(box);
     var top = 0;
     box.querySelectorAll('thead tr').forEach(function(tr){ tr.querySelectorAll('th').forEach(function(th){ th.style.top = top + 'px'; }); top += tr.offsetHeight; });
     var rn = box.querySelector('.rn'), left = rn ? rn.offsetWidth : 0, fzw = left;
@@ -853,14 +899,30 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
       var first = box.querySelector('tbody tr') || box.querySelector('thead tr');
       // 고정 열 = 시트 열 번호가 fzc보다 작은 칸. 줄마다 그 칸들을 왼쪽에 붙인다(병합 칸은 그 줄의 첫 칸 위치 기준)
       var pos = {}, x = left;
-      // 고정 영역이 화면 폭의 60%를 넘으면 그 앞 열까지만 고정(간트가 보이게)
-      var lim = box.clientWidth * 0.6, stop = false;
+      // 고정 영역: 화면 폭의 60%를 넘으면 그 앞 열까지만 고정(간트가 보이게). STAgora는 날짜 칸이 320px은 보이게(담당자까지 고정, 2026-12-10)
+      var lim = stg ? box.clientWidth - 320 : box.clientWidth * 0.6, stop = false;
       if (first) first.querySelectorAll('[data-c]').forEach(function(c){ var j = +c.dataset.c; if (stop || j >= fzc || +c.colSpan > 1) return; if (x + c.offsetWidth > lim) { stop = true; return; } pos[j] = x; x += c.offsetWidth; });
       fzw = x;
       box.querySelectorAll('[data-c]').forEach(function(c){ var j = +c.dataset.c; if (j < fzc && pos[j] != null) { c.classList.add('fz'); c.style.left = pos[j] + 'px'; if (j === Math.max.apply(null, Object.keys(pos).map(Number))) c.classList.add('fz-end'); } });
     }
     if (sl != null) { box.scrollLeft = sl; box.scrollTop = stp; }
     else if (todayC >= 0) { var t = box.querySelector('[data-c="' + todayC + '"]'); if (t) box.scrollLeft = Math.max(0, t.offsetLeft - fzw - 24 * 3); }
+    var gc = g0 ? box.querySelector('thead [data-c="' + g0 + '"]') : null;
+    hbarSet(top, fzw, gc ? gc.offsetLeft : 0);
+  }
+  /* 요일 줄 아래 좌우 막대: 머리말 높이에 두고, 표와 서로 scrollLeft를 맞춘다 */
+  /* 막대는 고정 열(Part · ID · 메뉴 …) 오른쪽, 움직이는 기간 칸 위에만 둔다: 왼쪽 = 고정 폭, 안쪽 폭 = 전체 - 고정 폭(움직이는 거리는 표와 같음) */
+  /* 막대 왼쪽 = 날짜(간트)가 시작되는 칸(스크롤 0일 때 자리). 창이 좁아 그 자리가 너무 오른쪽이면 막대 폭이 320px은 되게 왼쪽으로.
+     안쪽 폭 = 막대 폭 + 표가 움직이는 거리 → 막대로 움직이는 거리 = 표와 같음 */
+  function hbarSet(top, fzw, gx){
+    var box = $('sheetBox'), hb = $('sheetHbar'); if (!box || !hb) return;
+    hbarSet.fz = Math.max(fzw || 0, Math.min(gx || 0, box.clientWidth - 320));
+    hbarSet.fit = function(){ var b = $('sheetBox'), h = $('sheetHbar'); if (!b || !h) return; h.hidden = b.scrollWidth <= b.clientWidth + 1; h.style.left = (hbarSet.fz + 1) + 'px'; h.style.right = (b.offsetWidth - b.clientWidth - 1) + 'px'; h.firstChild.style.width = (h.clientWidth + b.scrollWidth - b.clientWidth) + 'px'; h.scrollLeft = b.scrollLeft; };
+    var fit = hbarSet.fit;
+    var sp = box.querySelector('thead tr.hbrow'); hb.style.top = (top - (sp ? sp.offsetHeight : 0) + 1) + 'px'; hb.style.height = (sp ? sp.offsetHeight - 1 : 12) + 'px'; fit();
+    box.addEventListener('scroll', function(){ if (Math.abs(hb.scrollLeft - box.scrollLeft) > 1) hb.scrollLeft = box.scrollLeft; });
+    hb.addEventListener('scroll', function(){ if (Math.abs(box.scrollLeft - hb.scrollLeft) > 1) box.scrollLeft = hb.scrollLeft; });
+    if (!hbarSet.rs) { hbarSet.rs = 1; window.addEventListener('resize', function(){ hbarSet.fit(); }); }
   }
   // 찾기: 한글 등 조합 입력 중에는 다시 그리지 않는다(다시 그리면 입력 칸이 새로 만들어져 조합이 깨짐, 2026-11-25). 조합이 끝나면 그린다
   //  찾기 칸은 그대로 두고 표만 다시 그리며(renderSchedule(true)), 빨리 칠 때는 멈춘 뒤 한 번만(0.15초)
