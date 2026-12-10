@@ -187,7 +187,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Italiano | 디스크립션 1-4 | LID-STN-446 |
 | Português | 디스크립션 1-4 | LID-STN-447 |
 | 한국어 | 디스크립션 1-4 | LID-STN-448 |
-| Event Notifications | 화면 1-5 · 케이스 Case 1-1 | |
+| Event Notifications | 화면 1-5 · 케이스 Case 1-1 | LID-CPW-007 |
 | On | 화면 1-5 | LID-STN-070 |
 | Off | 화면 1-5 | LID-STN-071 |
 | Cancel | 화면 2 · 케이스 Case 1 | LID-STN-021 |
