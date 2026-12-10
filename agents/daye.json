@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-10T10:29:55+09:00",
+  "reportAt": "2026-12-10T10:30:55+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
   "version": "0.37.5",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: PENDING R019 · 강도 medium",
-  "statusAt": "2026-12-10T10:29:45+09:00",
+  "status": "idle",
+  "msg": "마지막 처리: PENDING R019 · 컨텍스트 32%",
+  "statusAt": "2026-12-10T10:30:48+09:00",
   "claude": "따로 설치",
   "claudeWay": "app",
   "autoWatch": true,
@@ -544,9 +544,9 @@
       "at": "2026-12-10T10:22:34+09:00",
       "what": "PENDING R019 · 강도 medium",
       "resume": true,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-10T10:30:22+09:00",
+      "ok": true,
+      "sec": 468
     },
     {
       "at": "2026-12-10T10:20:06+09:00",
@@ -765,5 +765,5 @@
       "sec": null
     }
   ],
-  "watcherAt": "2026-12-10T10:22:34+09:00"
+  "watcherAt": "2026-12-10T10:30:52+09:00"
 }
