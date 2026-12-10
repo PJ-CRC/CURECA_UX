@@ -29,7 +29,7 @@ started: 2026-12-10
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 2단계 마침 점검 통과(Q18 이대로 결정 · Q19 모두 그리지 않음 · Q20 넘어감), 3단계 문서(`flow/3-design.md` · `flow/3-design-case3.md`)를 처음부터 읽고 시작
+이어서 작업할 곳: 3단계 · 화면 MD 모두 씀, TI-STA-05-01부터 그릴 차례 (다시 읽을 곳: flow/3-design-case3.md 4-1 흐름 · 4-4 · 4-5 · flow/3-design.md 4-4 · 4-5 · 4-6 / 작업 기록 "설계" · "질문 대기" · "변경 확인")
 
 ## 요청
 
@@ -85,17 +85,17 @@ started: 2026-12-10
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: 차트 Tooltip(Case 1)에 보이는 값(날짜 · Total · Module별 값)이 디스크립션 3-3에는 「해당 시점의 상세 데이터」로만 적혀 있어 Tooltip 내용 정의가 없음 | TI-STA-05-01 #3-3 · Case 1, TI-STA-06-01 #3-3 · Case 1 | 3단계 | 3단계로 (COMM-5-v Type 4, 3단계 요소 결정) |
+| 1 | 1. 기능 정의가 안 된 요소: 차트 Tooltip(Case 1)에 보이는 값(날짜 · Total · Module별 값)이 디스크립션 3-3에는 「해당 시점의 상세 데이터」로만 적혀 있어 Tooltip 내용 정의가 없음 | TI-STA-05-01 #3-3 · Case 1, TI-STA-06-01 #3-3 · Case 1 | 3단계 | C21 |
 | 2 | 1. 기능 정의가 안 된 요소: Error Rate Chart Tooltip(Case 1)에 `Total : 13%`가 있는데 차트 · 누적 Error Rate 영역(#3-4)에는 Total이 없고 Total 계산 정의도 없음 (Table Total 행은 반영 대기 TI-STA-06-02-R03) | TI-STA-06-01 #3-4 · Case 1 | 3단계 | Q1 |
 | 3 | 1. 기능 정의가 안 된 요소: 조회 기간에 데이터가 하나도 없을 때 차트 · 합계 영역에 무엇을 보여 주는지 없음 (Table은 #2-2 「데이터가 0인 경우에도 0」 · #2-3 「데이터가 없을 경우 '-'」) | TI-STA-05-01 #3 · #3-4, TI-STA-06-01 #3 · #3-4, TI-STA-05-02 #1, TI-STA-06-02 #1 | 3단계 | Q2 (Table은 근거로 풀림: POL-STA-003 규칙 6) |
 | 4 | 1. 기능 정의가 안 된 요소: 네 화면 #0 「참고 : TI-STA-05_Skeleton」이 가리키는 Skeleton 정의가 없음 (TI-STA-05는 Test Forecasting) | TI-STA-05-01 · 05-02 · 06-01 · 06-02 #0 | 3단계 | C1 |
 | 5 | 5. 대상 화면에서 찾은 고칠 점: Run-time Chart #1 Tab에 Error Rate Trend 노출 조건(User Type이 Service일 때만)이 없음. Error Rate Chart #1에만 있음 | TI-STA-05-01 #1 · TI-STA-06-01 #1 | 3단계 | C2 |
-| 6 | 5. 대상 화면에서 찾은 고칠 점: `PCR Setupe(3)` → `PCR Setup (3)` (오타) | TI-STA-05-01 Case 3 (Module 단위) | 3단계 | 3단계로 (오타, `reference-rules/description.md` 5절) |
-| 7 | 5. 대상 화면에서 찾은 고칠 점: TI-STA-05-01/Case에 `Case 3.`이 두 번 있음. 디스크립션 5는 셋째 · 넷째 블록을 「Case 3 · Case 4」로 가리킴 (반영 대기 TI-STA-05-01-R06 「번호 정리」는 케이스 3 규칙 「Case 번호 그대로」와 부딪혀 제외. 겹친 Case 번호를 어떻게 둘지는 3단계에서 정함) | TI-STA-05-01 Case 3 · #5 | 3단계 | 3단계로 |
-| 8 | 5. 대상 화면에서 찾은 고칠 점: Error Rate Chart #2 Segmented Control Default 「첫번째 탭」 (반영 대기 TI-STA-05-01-R07은 Run-time Chart만) | TI-STA-06-01 #2 | 3단계 | 3단계로 (1단계 답 Q8 문장으로 맞춤) |
-| 9 | 5. 대상 화면에서 찾은 고칠 점: Error Rate Table에 Tab · Chart/Table 선택 · Date Range · Legend · [Export] 설명이 없음 (반영 대기 TI-STA-05-02-R02는 Run-time Table만) | TI-STA-06-02 (번호 없음) | 3단계 | 3단계로 (1단계 답 Q11 방식으로 「TI-STA-06-01 #1 · #2 · #4 · #5 · #6과 같음」) |
-| 10 | 5. 대상 화면에서 찾은 고칠 점: Run-time Table 「하위 Unit(Device)이 1대 설치가 가능한 Module인 경우」 프레임의 합계 표 머리가 `Consumable Storage (1) ~ (4)` 그대로인데 표 행은 `High-throughput Extraction(1) ~ (4) / M9600` | TI-STA-05-02 (같은 CID 프레임 3543:441519) · #1 | 3단계 | 3단계로 |
-| 11 | 5. 대상 화면에서 찾은 고칠 점: Run-time Table 「하위 Unit(Device)이 2대 이상 설치가 가능한 Module인 경우」 프레임의 합계 표 머리(`Sample Pre-treatment (1)` · `Sample Aliquoting (Upper)` · `Sample Processing (Lower)` · `Sample Pre-treatment (2)` …)가 표 행(Module / Unit 4줄)과 맞지 않고, Total 280이 열 값의 합과 다름 | TI-STA-05-02 (같은 CID 프레임 3543:441720) · #1 · #2-3 | 3단계 | 3단계로 |
+| 6 | 5. 대상 화면에서 찾은 고칠 점: `PCR Setupe(3)` → `PCR Setup (3)` (오타) | TI-STA-05-01 Case 3 (Module 단위) | 3단계 | C24 |
+| 7 | 5. 대상 화면에서 찾은 고칠 점: TI-STA-05-01/Case에 `Case 3.`이 두 번 있음. 디스크립션 5는 셋째 · 넷째 블록을 「Case 3 · Case 4」로 가리킴 (반영 대기 TI-STA-05-01-R06 「번호 정리」는 케이스 3 규칙 「Case 번호 그대로」와 부딪혀 제외. 겹친 Case 번호를 어떻게 둘지는 3단계에서 정함) | TI-STA-05-01 Case 3 · #5 | 3단계 | C25 |
+| 8 | 5. 대상 화면에서 찾은 고칠 점: Error Rate Chart #2 Segmented Control Default 「첫번째 탭」 (반영 대기 TI-STA-05-01-R07은 Run-time Chart만) | TI-STA-06-01 #2 | 3단계 | C13 |
+| 9 | 5. 대상 화면에서 찾은 고칠 점: Error Rate Table에 Tab · Chart/Table 선택 · Date Range · Legend · [Export] 설명이 없음 (반영 대기 TI-STA-05-02-R02는 Run-time Table만) | TI-STA-06-02 (번호 없음) | 3단계 | C15 |
+| 10 | 5. 대상 화면에서 찾은 고칠 점: Run-time Table 「하위 Unit(Device)이 1대 설치가 가능한 Module인 경우」 프레임의 합계 표 머리가 `Consumable Storage (1) ~ (4)` 그대로인데 표 행은 `High-throughput Extraction(1) ~ (4) / M9600` | TI-STA-05-02 (같은 CID 프레임 3543:441519) · #1 | 3단계 | C26 |
+| 11 | 5. 대상 화면에서 찾은 고칠 점: Run-time Table 「하위 Unit(Device)이 2대 이상 설치가 가능한 Module인 경우」 프레임의 합계 표 머리(`Sample Pre-treatment (1)` · `Sample Aliquoting (Upper)` · `Sample Processing (Lower)` · `Sample Pre-treatment (2)` …)가 표 행(Module / Unit 4줄)과 맞지 않고, Total 280이 열 값의 합과 다름 | TI-STA-05-02 (같은 CID 프레임 3543:441720) · #1 · #2-3 | 3단계 | C27 |
 | 12 | 5. 대상 화면에서 찾은 고칠 점: 기본 화면 예시의 조회 기간이 `2026-01-01 ~ 2026-01-07`(7일)인데 #4 Default는 「Daily, 전일 기준 최근 14일」 | TI-STA-05-01 #4 · TI-STA-05-02 | 3단계 | C3 |
 
 ## 대상 화면의 반영 대기 항목
@@ -225,6 +225,28 @@ started: 2026-12-10
 
 ## 설계
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Run-time Trend - Chart (TI-STA-05-01) · L 없음 | 3 | 1 | | | |
+| Run-time Trend - Table (TI-STA-05-02) · L 없음 | 3 | 1 | | | |
+| Error Rate Trend - Chart (TI-STA-06-01) · L 없음 | 3 | 1 | | | |
+| Error Rate Trend - Table (TI-STA-06-02) · L 없음 | 3 | 1 | | | |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+
+### 찾은 것
+- 화면 MD (2026-12-10): 네 화면 To-Be MD를 asis에서 새로 씀. 번호는 asis 그대로(Chart 0 ~ 6, Table 0 ~ 2-3), Table 두 화면에 반영 대기 TI-STA-05-02-R02(Q11) · 뒤 단계용 확인 항목 9로 3 Tab · 4 Segmented Control · 5 Date Range · 6 Legend · 7 [Export]를 끝 번호 다음으로 더함(C15)
+- 규칙에 없어 판단한 곳: asis 같은 CID의 다른 모양 프레임(Run-time Chart · Table 각 3개: Module Type별 N대 · 하위 Unit 1대 · 2대 이상)은 asis 화면 MD 케이스 절에 있어(`templates/screen-asis.md` 케이스 절) 케이스로 옮김(`flow/3-design-case3.md` 4-3의 4). 원본 번호가 없어 TI-STA-05-01은 Case 5 ~ 7, TI-STA-05-02는 Case 1 ~ 3. 겹친 Case 3(Module 단위)은 그 뒤 Case 8(C25). 노란 띠는 asis 화면 MD 케이스 표 「조건」 칸이 있는 Case만(5 ~ 7 · Table Case 1 ~ 3은 없음)
+- 규칙에 없어 판단한 곳: Error Rate Table Total 행 예시는 가동 횟수가 없어 Module마다 같다고 보고 4행 평균을 반올림(C10)
+- 규칙에 없어 판단한 곳: 용어 목록대로 바꾼 디스크립션 말(표출 → 노출 등)은 Inventory 작업 C20처럼 변경 확인 한 줄(C23, 맞음 (오타))로 묶고 빨간 글로 둠
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
@@ -242,6 +264,27 @@ started: 2026-12-10
 | C4 | Monthly → Daily로 바꾸면 시작월 1일 ~ 종료월 말일로 바꾸고, 90일을 넘으면 종료월 말일 기준으로 역산 | 종료일은 종료월 말일과 어제 중 이른 날짜, 90일(종료일 포함)을 넘으면 종료일 기준으로 거꾸로 세어 90일만 | | Instrument Run-time - Chart (TI-STA-05-01) #4 · Instrument Error Rate - Chart (TI-STA-06-01) #4 (Table은 1단계 답 Q11 · 뒤 단계용 확인 항목 9대로 같은 설명) | POL-STA-002 규칙 3 · 4 | T 단독 | O | |
 | C5 | 합계 · 표 · Legend 항목 「마스터 코드 순서」 | Common UX 정렬 규칙대로(Module은 Common UX Module 노출 순서), 정렬 규칙이 없는 항목은 오름차순 | | TI-STA-05-01 #3-4 · #5, TI-STA-05-02 #1 · #2-2, TI-STA-06-01 #3-4 · #5, TI-STA-06-02 #1 · #2-2 | POL-STA-003 규칙 10 | T 단독 | O | |
 | C6 | Legend를 모두 해제하면 안내 문구 「Please select one or more legends.」만 노출 | 안내 문구를 노출하고 차트 범례 영역을 숨김 | | Instrument Run-time - Chart (TI-STA-05-01) #5 · Case 2, Instrument Error Rate - Chart (TI-STA-06-01) #5 · Case 2 | POL-STA-003 규칙 3 | T 단독 | O | |
+| C7 | #0 산출식 「가동 시간 = 상태가 Running 중인 시간의 총합」 | #0 「Run-time = Module 또는 Device 상태가 Running인 시간의 누적 합계」 · 「시간(h) 단위로 표시하고 분은 버림 (예: 11시간 55분 → 11h)」 |  | TI-STA-05-01 #0, TI-STA-05-02 #0 | POL-EQP-005 규칙 1 · 4, TI-STA-05-01-R03 · 05-02-R03 (요청자 답 Q2) | T 단독 | O | 맞음 (기계 검사, 2026-12-10) |
+| C8 | #0 산출식 「(에러 횟수 / 전체 구동 횟수) * 100」 · 구동 횟수 「DWP 입고 +1」 · 에러 횟수 「씨젠 정의 예정」 | #0 「Error Rate = (가동 실패 횟수 ÷ 총 가동 횟수) × 100」 · 총 가동 횟수 · 가동 실패 횟수 기준, 「DWP 입고 +1」 · 「씨젠 정의 예정」 줄은 빨간 취소선 |  | TI-STA-06-01 #0, TI-STA-06-02 #0 | POL-EQP-010 정의 · 규칙 1, TI-STA-06-01-R03 · 06-02-R04 (요청자 답 Q4) | T 단독 | O | 맞음 (기계 검사, 2026-12-10) |
+| C9 | #1 노출 조건 「Error Rate Trend는 Account Type이 Sevice일 경우만 노출」 | #1 「Error Rate Trend는 User Type이 Service일 때만 노출 (Admin · User에게는 보이지 않음)」 |  | TI-STA-06-01 #1 (TI-STA-06-02 #3은 같음) | POL-EQP-010 규칙 5, TI-STA-06-01-R01 · R02 (요청자 답 Q3) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C10 | Error Rate Table #2-3 Total 행 「선택된 모든 항목별 누적 에러율 고정 표출」, 예시 Total 11 · 11 · 12 · 13 · 13 · 12 · 14 | #2-3 「선택한 Module 전체의 가동 실패 횟수 합 ÷ 총 가동 횟수 합 × 100으로 계산」, 예시 Total 11 · 12 · 13 · 13 · 13 · 12 · 14 (총 가동 횟수가 같다고 보고 평균) | 11 · 11 · 12 → 11 · 12 · 13 (Total 행 2 · 3열) | TI-STA-06-02 #2-3 | POL-STA-006 규칙 9, TI-STA-06-02-R03 (요청자 답 Q5) | T 단독 | O | 맞음 (기계 검사, 2026-12-10) |
+| C11 | 디스크립션 「장비 별 · 장비별 · 장비 항목 · 에러율 · 가동율 · 가동 시간」 | Module · Unit별 · Module · Unit 항목 · Error Rate · Run-time |  | 네 화면 디스크립션 | `glossary/terms.csv`, TI-STA-05-01-R04 · 06-01-R09 (요청자 답 Q6) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C12 | Module · Unit 이름과 번호를 붙여 씀(Sample Storage(1) · High-throughput Extraction(1) 등), Error Rate 범례 「Consumable / Storage (1)」 줄바꿈 | 이름과 번호 사이 띄움 `Consumable Storage (1)`, 범례 한 줄 | Sample Storage(1) → Sample Storage (1) · High-throughput Extraction(1) → High-throughput Extraction (1) · Flexible Extraction(1) → Flexible Extraction (1) · PCR Setup(1) → PCR Setup (1) · Plate Sealing(1) → Plate Sealing (1) · Universal PCR(1) → Universal PCR (1) (번호 (1) ~ (4) 모두) | 네 화면 합계 · 표 · Legend, TI-STA-05-01 Case 1 · 3 · 4 · 6 · 8, TI-STA-05-02 Case 2, TI-STA-06-01 #3-4 | `glossary/terms.csv` Module, TI-STA-05-01-R05 · 05-02-R04 · 06-01-R08 · 06-02-R05 (요청자 답 Q7) | T 단독 | O | 맞음 (기계 검사, 2026-12-10) |
+| C13 | #2 Default 「최초 화면 진입 시 첫번째 탭을 기본 선택」 | #2 「첫 번째 항목(Chart)을 기본 선택」 |  | TI-STA-05-01 #2 · TI-STA-06-01 #2 | POL-STA-001 규칙 5, TI-STA-05-01-R07 (요청자 답 Q8), 뒤 단계용 확인 항목 8 | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C14 | [Export] 「클릭 시 OS 파일 탐색기가 호출되어 사용자가 저장 경로 및 파일명을 지정하여 다운로드」, Table 화면은 설명 없음 | [Export] 「클릭 시 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)」 · 「포맷 (Format) : .csv」 (Table 화면 포함) |  | TI-STA-05-01 #6 · 06-01 #6, TI-STA-05-02 #7 · 06-02 #7 | POL-COM-006 규칙 1 · 3, DS-0019, R09 · R10 묶음 (요청자 답 Q9 · Q10) | T 단독 | O | 맞음 (기계 검사, 2026-12-10) |
+| C15 | Table 화면에 Tab · Chart/Table · Date Range · Legend · [Export] 설명 없음 | Table 화면에 (3) ~ (7) 번호와 「TI-STA-05-01 · 06-01 (1) · (2) · (4) · (5) · (6)과 같음」 |  | TI-STA-05-02 #3 ~ #7, TI-STA-06-02 #3 ~ #7 | TI-STA-05-02-R02 (요청자 답 Q11), 뒤 단계용 확인 항목 9 | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C16 | Error Rate 단위 「가동 시간 단위 정보」 · 「가동율 단위 정보」 | 「Error Rate 단위 정보」 |  | TI-STA-06-01 #3, TI-STA-06-02 #2 | TI-STA-06-01-R04 · 06-02-R02 (요청자 답 Q12) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C17 | Error Rate Table #1 「개별 장비 항목별 조회 기간 내 누적 가동 시간 각각 표출」 | #1 「Module · Unit 항목별 조회 기간 내 누적 Error Rate 각각 노출」 |  | TI-STA-06-02 #1 | TI-STA-06-02-R01 (요청자 답 Q13) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C18 | #3-3 참고 「TI-STA-06-02/Case 1」 (없는 프레임) | #3-3 「케이스 참고 : TI-STA-06-01/Case > Case 1」 |  | TI-STA-06-01 #3-3 | TI-STA-06-01-R05 (요청자 답 Q14) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C19 | Error Rate 케이스 패널 CID 「TI-STA-05-01/Case」 | 케이스 프레임 이름 「TI-STA-06-01/Case」 (케이스 패널은 옮기지 않음, `flow/3-design-case3.md` 4-5) |  | TI-STA-06-01/Case | TI-STA-06-01-R06 (요청자 답 Q15) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C20 | 패널 화면 「Instrument _ Run-time Trend」 · 「Instrument _ Error Rate Trend」 | 패널 화면 「Run-time Trend - Chart」 · 「Run-time Trend - Table」 · 「Error Rate Trend - Chart」 · 「Error Rate Trend - Table」 |  | 네 화면 패널 화면 정보 | TI-STA-05-01-R08 (요청자 답 Q16 안 1) | T 단독 | - | 맞음 (기계 검사, 2026-12-10) |
+| C21 | #3-3 Tooltip 노출 항목 없음 (Case 1 그림에만 있음) | #3-3 「Tooltip 노출 항목 : 날짜, Total, Module · Unit별 Run-time / Error Rate」, 공통 UX 참고 COMM-5-v |  | TI-STA-05-01 #3-3, TI-STA-06-01 #3-3 | 뒤 단계용 확인 항목 1, 기존 Case 1 그림, COMM-5-v Type 4 | T 단독 | - | 맞음 (기존 화면, 2026-12-10) |
+| C22 | Table #2-2 데이터가 없을 때 설명 없음 | #2-2 「데이터가 없으면 '-'로 노출」 |  | TI-STA-05-02 #2-2, TI-STA-06-02 #2-2 | POL-STA-003 규칙 6 (2단계 대조) | T 단독 | O |  |
+| C23 | 디스크립션 「표출 · 툴팁 팝업 · 탭 · 디폴트 · 드롭박스 · 드롭 박스 · 범례 · 개별 칩 · 모듈명 · 스켈레톤」, 「첫번째」 | 노출 · Tooltip · Tab · Default · Dropdown · Legend · 개별 항목 · Module 이름 · Skeleton, 「첫 번째」 (용어 목록 · 띄어쓰기) |  | 네 화면 디스크립션 · TI-STA-05-01 Case 4 · 8 | `glossary/terms.csv` (용어 목록) | T 단독 | - | 맞음 (오타, 2026-12-10) |
+| C24 | Case 3 (Module 단위) 「PCR Setupe(3)」 | 「PCR Setup (3)」 | PCR Setupe(3) → PCR Setup (3) | TI-STA-05-01 Case 8 | `glossary/modules.csv`, 뒤 단계용 확인 항목 6 | T 단독 | - | 맞음 (오타, 2026-12-10) |
+| C25 | TI-STA-05-01/Case에 「Case 3.」이 두 번 (Legend 유형별 Dropdown · Module 단위) | 뒤의 Case 3 (Module 단위 선택 시 노출 데이터)을 끝 번호 다음 Case 8로, #5 케이스 참고도 Case 8 (번호 없던 같은 CID 프레임 3개는 Case 5 ~ 7) | Case 3 → Case 8 | TI-STA-05-01 #5 · Case 8 | `flow/3-design-case3.md` 4-3 (같은 번호가 두 번이면 뒤의 것에 끝 번호 다음, `-`인 케이스는 가장 큰 번호 다음부터), 뒤 단계용 확인 항목 7 | T 단독 | - |  |
+| C26 | Run-time Table 「하위 Unit(Device)이 1대 설치가 가능한 Module인 경우」 합계 표 머리 `Consumable Storage (1) ~ (4)` (표 행은 High-throughput Extraction(1) ~ (4) / M9600) | 합계 표 머리를 표 행과 같게 `High-throughput Extraction (1) / M9600` ~ `(4) / M9600` | Consumable Storage (1) ~ (4) → High-throughput Extraction (1) ~ (4) / M9600 (합계 표 머리) | TI-STA-05-02 Case 2 | 화면 안 같은 데이터, 뒤 단계용 확인 항목 10 | T 단독 | O |  |
+| C27 | 「하위 Unit(Device)이 2대 이상 설치가 가능한 Module인 경우」 합계 Total 280 · 53 · 49 · 96 · 70, Table Total 행 55 · 54 · 60 · 60 · 67 · 61 · 65 (표 행 값의 합과 다름) | 합계를 표 행 합 Total 266 · 59 · 50 · 84 · 73으로, Table Total 행을 열 합 32 · 34 · 34 · 36 · 43 · 40 · 47로 | 280 · 53 · 49 · 96 · 70 → 266 · 59 · 50 · 84 · 73 · 55 · 54 · 60 · 60 · 67 · 61 · 65 → 32 · 34 · 34 · 36 · 43 · 40 · 47 | TI-STA-05-01 Case 7, TI-STA-05-02 Case 3 | 화면 안 같은 데이터 (합계 = 행 합, Total 행 = 열 합), 뒤 단계용 확인 항목 11 | T 단독 | O |  |
 
 ## 검토 질의
 
