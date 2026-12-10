@@ -113,6 +113,30 @@ function fileRevs(rd, file) {
 }
 
 module.exports = function (on, h) {
+  /* 수정본이 어디서 생겼나(2026-12-10): Workbench 처리(요청 · 작업 · 화면설계 작업 기록)인지 채팅인지.
+     채팅(「이 정책 바꿔줘」 등)으로 고친 것만 UX 문서에 「바뀜」 · 연관 항목 찾기로 알리고, Workbench 처리에서 고친 것은 작업대기로만 넘긴다(ux-docs.md).
+     ① 그 시각에 이 PC의 요청 · 작업이 「진행 중」이었으면(runs 구간, 앞 1분 · 뒤 5분 여유) 그 ID
+     ② 그 시각 앞뒤 20분 안에 이 PC가 같은 팀 작업 기록(work-logs)을 고쳤으면(채팅으로 하는 화면설계 작업) '작업 기록'
+     ③ 아니면 채팅 → {chat:true} */
+  h.revOrigin = async function (dd, atMs) {
+    const now = Date.now(), M = 60000;
+    for (const fp of [C.reqFile, C.jobFile]) {
+      for (const it of core.arr((core.readJson(fp) || {}).items)) {
+        if (!it) continue;
+        const sp = core.arr(it.runs).filter(Boolean).map((r) => [Date.parse(r.from), Date.parse(r.to)]);
+        if (it.status === '진행 중' && it.startedAt) sp.push([Date.parse(it.startedAt), now]);
+        if (sp.some(([a, b]) => a && b && atMs >= a - M && atMs <= b + 5 * M)) return { work: nn(it.id) };
+      }
+    }
+    const wl = path.join(path.dirname(dd), 'work-logs');
+    if (core.exists(wl)) {
+      const rel = relH(wl), w = 20 * M;
+      const out = await git(['log', '--format=%s', '--since=' + isoAt(atMs - w), '--until=' + isoAt(atMs + w), '--', rel]);
+      if (out && out.split('\n').some((s) => s.startsWith(`history: ${C.pcName} `))) return { work: '작업 기록' };
+      if (now - atMs < w) { const st = await git(['status', '--porcelain', '--', rel]); if (st && st.trim()) return { work: '작업 기록' }; }
+    }
+    return { chat: true };
+  };
   /* 정책서 문서: g(지금 보는 문서)가 정책서면 그것, 아니면 이 PC가 그 팀에서 적용한 정책서, 없으면 CURECA의 policy, 없으면 kind가 policy인 첫 문서 */
   function policyDoc(T, g) {
     const ok = (id) => id && !/[\\/]|\.\./.test(id) && core.exists(path.join(T.guideRoot, id, 'meta.json'));
@@ -366,7 +390,7 @@ module.exports = function (on, h) {
     const rn = revNameAt(rd, at), snap = snapPath(rd, rn, file);
     if (first != null) { const fp = h.firstPath(dd, m, file || ''); if (!core.exists(fp)) { fs.mkdirSync(path.dirname(fp), { recursive: true }); core.writeText(fp, first); } }
     fs.mkdirSync(path.dirname(snap), { recursive: true }); core.writeText(snap, cur);
-    core.writeJson(path.join(rd, rn + '.json'), { rev: rn, by: core.meName() || C.pcName, at: isoAt(at), note: autoNote(base != null ? base : first, cur, file), base: last ? last.rev : '', pc: C.pcName, req: '', jobId: '', file: file || '', orig: true, auto: true });
+    core.writeJson(path.join(rd, rn + '.json'), { rev: rn, by: core.meName() || C.pcName, at: isoAt(at), note: autoNote(base != null ? base : first, cur, file), base: last ? last.rev : '', pc: C.pcName, req: '', jobId: '', file: file || '', orig: true, auto: true, ...(await h.revOrigin(dd, Math.min(st.mtimeMs, at))) });
     seen.set(abs, st.mtimeMs);
     return true;
   }

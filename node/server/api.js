@@ -232,8 +232,36 @@ function protoPageDiff(dir, m, stale) {
   const all = new Set(); for (const p of core.arr(cat.pages)) for (const f of core.arr(p && p.frames)) if (f) all.add(String(f[0]));
   for (const f of core.arr(m.frames)) if (f && !all.has(String(f.nodeId)) && !stale.some((s) => s.nodeId === String(f.nodeId))) stale.push({ nodeId: String(f.nodeId), name: String(f.name || ''), why: '화면 없어짐', at, gone: true });
 }
+/* 프로토타입 화면에 걸린 UX 문서 수정본(2026-12-10): 화면(CID) 화면 정의서 파일 + 그 화면 머리말 policies의 정책 파일.
+   수정본 파일 이름(확장자 뺀 것)이 CID · 정책 ID라 문서 종류와 상관없이 이름으로 잇는다. 30초 동안은 다시 읽지 않는다 */
+let protoDocMemo = null;
+function protoDocIdx(T) {
+  if (protoDocMemo && protoDocMemo.team === T.team && Date.now() - protoDocMemo.t < 30000) return protoDocMemo;
+  const revs = {}, pols = {};
+  for (const name of dirNames(T.guideRoot)) {
+    if (/^[_.]/.test(name)) continue;
+    const m = core.readJson(path.join(T.guideRoot, name, 'meta.json')); if (!m) continue;
+    const rd = path.join(T.guideRoot, name, 'rev');
+    for (const n of fileNames(rd)) {
+      if (!/\.json$/i.test(n) || /\.check-/.test(n) || n.startsWith('_')) continue;
+      const info = revInfo(path.join(rd, n)); if (!info || !info.file) continue;
+      const key = path.basename(String(info.file)).replace(/\.(md|csv)$/i, '');
+      (revs[key] = revs[key] || []).push({ doc: name, docTitle: String(m.title || name), rev: n.slice(0, -5), at: String(info.at || ''), by: String(info.by || ''), note: String(info.note || '').slice(0, 300), file: String(info.file) });
+    }
+  }
+  const sd = specDoc(T);
+  if (sd) for (const f of specFiles(T, sd)) {
+    const t = core.readText(f.abs) || '', fm = /^---\n([\s\S]*?)\n---/.exec(t.replace(/^﻿/, '').replace(/\r\n/g, '\n'));
+    const pl = fm && /^policies:\s*\[(.*)\]\s*$/m.exec(fm[1]);
+    if (pl) pols[path.basename(f.rel, '.md')] = pl[1].split(',').map((x) => x.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+  }
+  protoDocMemo = { team: T.team, t: Date.now(), revs, pols };
+  return protoDocMemo;
+}
+// 프레임 이름의 첫 낱말이 CID(예: 「LI-TSS-CMP-01」, 「LI-TSS-CMP-01_Case」)
+const frameCid = (nm) => String(nm || '').trim().split(/[\s_(]/)[0];
 on('GET', '/api/prototypes', ({ T }) => {
-  const list = []; let dirs = [];
+  const list = []; let dirs = []; let DI = null;
   try { dirs = fs.readdirSync(C.protoRoot, { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name); } catch (e) { return { items: [] }; }
   const hist = readDirJson(C.histEntries).filter((e) => !core.preReset(e) && e.kind === 'request' && e.status === '완료');
   const shotMeta = {};
@@ -256,12 +284,19 @@ on('GET', '/api/prototypes', ({ T }) => {
       });
       if (h) { why = `${h.by == null ? '' : h.by} ${h.reqId == null ? '' : h.reqId} 수정 완료`; at = String(h.at); }
       if (why) stale.push({ nodeId: fr.nodeId, name: fr.name, why, at });
+      // UX 문서 바뀜(2026-12-10): 맞춘 뒤(만든 뒤) 그 화면의 화면 정의서 · 연결 정책이 고쳐졌으면. 무시 · 반영은 key(doc:{nodeId})로 Figma 항목과 따로
+      if (fr.role !== 'ref') {
+        if (!DI) { try { DI = protoDocIdx(T); } catch (e) { DI = { revs: {}, pols: {} }; } }
+        const cid = frameCid(fr.name), dsince = Math.max(since, tms(m.createdAt) ?? -Infinity);
+        const ds = [cid].concat(DI.pols[cid] || []).flatMap((k) => DI.revs[k] || []).filter((r) => (tms(r.at) ?? -Infinity) > dsince).sort((a, b) => (a.at < b.at ? 1 : -1));
+        if (cid && ds.length) stale.push({ nodeId: fr.nodeId, key: 'doc:' + fr.nodeId, name: fr.name, why: 'UX 문서 바뀜 ' + ds.length + '건', at: ds[0].at, doc: true, docs: ds.slice(0, 8) });
+      }
     }
     // 화면 추가됨 · 없어짐(2026-11-13): 규칙이 바뀌면 Figma에 화면이 생기거나 없어진다. 프로토타입 페이지의 프레임 목록(catalog)을 맞춘 때의 목록(pageFrames)과 견준다
     try { protoPageDiff(d, m, stale); } catch (e) {}
     // 무시한 항목(화면에서 [선택한 것 무시]): 고쳐짐 · 수정 완료는 무시한 뒤 다시 바뀌면 다시 뜬다, 없어짐은 계속 무시. 추가됨은 기준 목록(pageFrames)에 넣어 처리
     const ig = m.ignore && typeof m.ignore === 'object' ? m.ignore : {};
-    m.stale = stale.filter((s) => { const g = ig[s.nodeId]; if (!g) return true; if (s.gone) return !g.gone; return !g.at || (tms(s.at) ?? Infinity) > (tms(g.at) ?? -Infinity); });
+    m.stale = stale.filter((s) => { const g = ig[s.key || s.nodeId]; if (!g) return true; if (s.gone) return !g.gone; return !g.at || (tms(s.at) ?? Infinity) > (tms(g.at) ?? -Infinity); });
     m.dir = 'prototypes/' + d; list.push(m);
   }
   // 팀에 공유한 프로토타입(2026-11-30): .history/prototypes/{PC}--{id}/ (share.json {srcId, pc, pcSlug, by, team, at}). 같은 팀 것만.
@@ -422,7 +457,7 @@ function readGuides(T) {
       if (isFiles && !(info && info.file && revOk(path.join(rd, rn, ...String(info.file).replace(/\.\.\//g, '_up/').split('/'))))) continue;
       const checks = files.filter((n) => n.startsWith(rn + '.check-') && n.toLowerCase().endsWith('.json')).map((n) => core.readJson(path.join(rd, n))).filter((x) => x != null).map((x) => Object.assign(x, { mine: x.pc === C.pcName }));   // mine: 이 PC 찾기(2026-12-07)
       const s = (k) => (info && info[k] != null ? String(info[k]) : '');
-      revs.push({ rev: rn, at: s('at'), by: RW.who(info, LB) || s('by'), doer: s('by'), note: s('note'), base: s('base'), req: s('req'), jobId: s('jobId'), file: s('file'), pc: s('pc'), checks });
+      revs.push({ rev: rn, at: s('at'), by: RW.who(info, LB) || s('by'), doer: s('by'), note: s('note'), base: s('base'), req: s('req'), jobId: s('jobId'), file: s('file'), pc: s('pc'), auto: !!(info && info.auto), direct: !!(info && info.direct), chat: !!(info && info.chat), checks });   // auto: 채팅 · 요청 처리 중 원본을 바로 고쳐 서버가 남긴 것, direct: 사람의 [직접 수정](2026-12-10 - 다른 PC 안내를 이 둘로 가른다)
     }
     const last = revs.length ? revs[revs.length - 1] : null;
     /* 마지막 수정본이 아직 원본에 없으면(orig 표시 없음) 원본으로 옮긴다 */
