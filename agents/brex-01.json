@@ -1,18 +1,23 @@
 {
-  "reportAt": "2026-12-10T10:58:21+09:00",
+  "reportAt": "2026-12-10T10:59:35+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
   "os": "windows",
-  "version": "0.36.0",
-  "alive": true,
-  "status": "idle",
-  "msg": "마지막 처리: JOBS J465 · 컨텍스트 7%",
-  "statusAt": "2026-12-10T10:58:19+09:00",
+  "version": "0.38.0",
+  "alive": false,
+  "status": "app",
+  "msg": "중지됨 (업데이트로 새 코드로 다시 켜는 중)",
+  "statusAt": "2026-12-10T10:59:33+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-10T10:59:33+09:00",
+      "kind": "stop",
+      "text": "감시 중지 (업데이트)"
+    },
     {
       "at": "2026-12-09T18:23:05+09:00",
       "kind": "error",
@@ -606,5 +611,5 @@
       "sec": 319
     }
   ],
-  "watcherAt": "2026-12-10T10:58:11+09:00"
+  "watcherAt": "2026-12-10T10:59:17+09:00"
 }
