@@ -523,7 +523,6 @@
 | TI-STA-05-01-R03 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | 산출식 "상태가 Running 중인 시간의 총합"만 있음. 표시 단위(분 버림), 집계 대상(Module, Device) 없음 | POL-EQP-005 규칙 1, 4와 맞춤 | POL-EQP-005 | 대기 |
 | TI-STA-05-01-R04 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | "장비 별", "장비 항목" (Module·Unit을 뜻함) | Module / Unit | `glossary/terms.csv` Instrument | 대기 |
 | TI-STA-05-01-R05 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | 다른 프레임의 "Consumable Storage(1)", "Sample Pre-treatment(1)" 등 이름과 번호 붙여 씀 | Consumable Storage (1) | `glossary/terms.csv` Module | 대기 |
-| TI-STA-05-01-R06 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 점검 발견 | TI-STA-05-01/Case에 Case 3이 두 번 | 번호 정리 | 케이스 | 대기 |
 | TI-STA-05-01-R07 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | 2 Segmented Control에 "첫번째 탭" | 첫 번째 항목 (Tab과 Segment Control 구분) | `glossary/terms.csv` Tab | 대기 |
 | TI-STA-05-01-R08 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | Figma 화면 이름 "Statistical Analysis", IA 이름 "Instrument Run-time - Chart" | 하나로 통일 | `ia/ia-screens.csv` | 대기 (확인 필요) |
 | TI-STA-05-01-R09 | Statistical Analysis | Instrument Run-time - Chart (TI-STA-05-01) | 기준 자료 변경 | [Export] 파일 형식 | 디스크립션에 넣음: 내보내는 파일 형식은 .csv (Run Report만 제외) | POL-COM-006 | 대기 |
