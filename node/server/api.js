@@ -1200,7 +1200,7 @@ async function azureWbs(T, cx) {
   }
   // 거르기(2026-11-24): 버전(최신부터) · Part 목록과 그 열 — 일정 탭의 버전 · Part 선택
   const vers = reps.map((x) => x.ver).filter((x) => x && lines.some((l) => l.ver === x));
-  return { name: String(rf['System.Title'] || '') + (sprint ? ' (' + sprint + ')' : '') + (vers.length > 1 ? ' 외 ' + (vers.length - 1) + '주' : ''), values, bg, dv, fw, fc, mg, ln, fzc: 5, kids, at: Date.now(), readonly: true, azure: true, wbs: true,   // kids: 접는 세부 줄 [{row: 작업명 줄, key, rows: [세부 줄]}]
+  return { name: String(rf['System.Title'] || '') + (sprint ? ' (' + sprint + ')' : '') + (vers.length > 1 ? ' 외 ' + (vers.length - 1) + '주' : ''), values, bg, dv, fw, fc, mg, ln, fzc: 9, kids, at: Date.now(), readonly: true, azure: true, wbs: true,   // kids: 접는 세부 줄 [{row: 작업명 줄, key, rows: [세부 줄]}]
     pick: { stateColors, ver: { col: VC, list: vers }, part: { col: 0, list: parts, colors: PCOL },
       // 간트 날짜(2026-11-24): 버전을 고르면 그 버전 줄의 시작일 ~ 완료일 밖 날짜 열을 숨긴다 — 날짜 열 시작 · 날짜들 · 시작일/완료일 열
       gantt: { col: G0, days: days.map(ymd), s: L.indexOf('시작일'), e: L.indexOf('완료일') } },
