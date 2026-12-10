@@ -434,6 +434,45 @@ started: 2026-11-30
 ## 언어셋
 <!-- 4단계 절차 4번. 틀은 flow/4-revise-verify.md "언어셋 틀" -->
 
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 변경 | TI-IVT-01-T · LI-IVT-01-T 화면 1 타이틀 (C93) | LID-IVT-156 | Inventory status → Inventory Status (표기 규칙) | O | 있음 (LID-DAS-027) |
+| 변경 | TI-IVT-01-T · LI-IVT-01-T 화면 3-5 툴팁 (C93) | LID-IVT-011 | Shows waste bin/bottle requiring emptying, prioritized by Full and Almost Full status → Shows waste bin/bottle requiring emptying, prioritized by Full and Almost Full status. (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-01-T · LI-IVT-01-T 화면 1-7 툴팁 (C99) | LID-IVT-042 | Shows the quantity of consumables required for the Run. → Shows the quantity of consumables required for the run. (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-02-T · LI-IVT-02-T 화면 2 툴팁 (C94) | LID-IVT-013 | Displays total inventory aggregated across all modules. Select a module to view its individual stock details → Displays total inventory aggregated across all modules. Select a module to view its individual stock details. (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-02-T · LI-IVT-02-T Case 1 안내 문구 (C94) | LID-IVT-014 | No docked trolleys → No docked trolleys. (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-02-T · LI-IVT-02-T Case 2 안내 문구 (C94) | LID-IVT-015 | No registered modules available → No registered modules available. (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-03-T-P · LI-IVT-03-T-P · TI-IVT-04-T-P · LI-IVT-04-T-P 화면 2-1 컬럼 (C96 · C98) | LID-IVT-047 | Location in storage → Location In Storage (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-04-T · LI-IVT-04-T 화면 1 타이틀 (C97) | LID-RUN-049 | Reagents type → Reagents Type (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-03-T · TI-IVT-04-T 디스크립션 5 툴팁 끝 (C95 · C97) | LID-IVT-159 | Insufficient(no stock) → Insufficient(no stock). (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | LI-IVT-03-T · LI-IVT-04-T 디스크립션 5 툴팁 (C100) | LID-IVT-157 | Sufficient(enough stock) → Sufficient (enough stock). | O | 있음 (LID-RUN-054) |
+| 변경 | LI-IVT-03-T · LI-IVT-04-T 디스크립션 5 툴팁 (C100) | LID-IVT-158 | Low(partial shortage) → Low (partial shortage). | O | 있음 (LID-RUN-055) |
+| 변경 | LI-IVT-03-T · LI-IVT-04-T 디스크립션 5 툴팁 (C100) | LID-IVT-159 | Insufficient(no stock). → Insufficient (no stock). | O | 있음 (LID-RUN-056) |
+| 변경 | LI-IVT-06-T 화면 1 Item Type 기본값 (C22) | LID-IVT-035 | All Item Types → All | O | 있음 (LID-EVT-003) |
+| 신규 | LI-IVT-03-T 화면 3-7 · LI-IVT-03-T-P 화면 1 · LI-IVT-04-T 화면 2-7 · 3-7 · LI-IVT-04-T-P 화면 1 (C95 ~ C98, Item details → Item Details, 기존 글자는 언어셋 DB에 없음) | LID-IVT-137 | Item Details | O | 있음 (LID-IVT-137, 플랫폼 T → T/L) |
+| 신규 | LI-IVT-04-T 화면 1 Chip (C91, 기존 글자 # Sample Preparation은 언어셋 DB에 없음) | LID-IVT-144 | #Sample Preparation | O | 있음 (LID-IVT-144, 플랫폼 T → T/L) |
+| 제거 | LI-IVT-01-T 화면 1-7 (C90, DB 비고: 툴팁) | LID-IVT-006 | Shows required items by replenishment priority. | - (제거) | 있음 |
+| 제거 | LI-IVT-01-T 화면 1-6 · 3 페이지 이동 (C10 Indicator Pagination으로 바꿈) | LID-IVT-043 · LID-RUN-027 | No.{N} · Previous | - (제거) | 있음 |
+| DB 맞춤 (제거) | LI-IVT-03-T-P · LI-IVT-04-T-P (지금 표에 없음) | LID-EVT-044 | {N} of {M} Items | - (제거) | 있음 |
+| DB 맞춤 (제거) | LI-IVT-03-T · LI-IVT-04-T (지금 표에 없음) | LID-SPT-015 | More | - (제거) | 있음 |
+| DB 맞춤 (제거) | LI-IVT-04-T (지금 표에 없음) | LID-RUN-062 | Reagent | - (제거) | 있음 |
+| DB 맞춤 (제거) | LI-IVT-05-T (지금 표에 없음) | LID-EVT-012 | Module | - (제거) | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-01-T | LID-IVT-052 · LID-IVT-054 · LID-IVT-055 · LID-IVT-056 · LID-IVT-057 · LID-IVT-058 · LID-IVT-059 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-063 · LID-MAS-013 · LID-EVT-051 · LID-SPT-026 · LID-EVT-049 · LID-EVT-052 · LID-SPT-032 · LID-EVT-053 · LID-EVT-050 · LID-IVT-064 · LID-IVT-065 · LID-EVT-064 · LID-EVT-056 · LID-EVT-063 · LID-IVT-066 · LID-IVT-067 · LID-IVT-122 · LID-IVT-068 · LID-IVT-069 · LID-IVT-123 · LID-IVT-124 · LID-IVT-125 · LID-IVT-126 · LID-IVT-127 · LID-IVT-128 | 35개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-02-T | LID-IVT-001 · LID-EVT-048 · LID-EVT-049 · LID-EVT-051 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-SPT-020 · LID-IVT-058 · LID-IVT-056 · LID-IVT-070 · LID-IVT-071 · LID-IVT-072 · LID-IVT-073 · LID-IVT-074 · LID-IVT-075 · LID-IVT-076 · LID-IVT-077 · LID-IVT-078 · LID-IVT-079 · LID-IVT-080 · LID-IVT-057 · LID-IVT-081 · LID-IVT-082 · LID-IVT-083 · LID-MAS-014 · LID-IVT-084 · LID-IVT-085 · LID-IVT-055 · LID-IVT-054 · LID-IVT-086 · LID-IVT-087 · LID-IVT-088 · LID-MAS-013 · LID-IVT-059 · LID-IVT-063 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-129 · LID-SPT-031 · LID-IVT-089 · LID-IVT-090 · LID-IVT-091 · LID-IVT-092 · LID-IVT-093 · LID-IVT-094 · LID-IVT-095 · LID-IVT-096 · LID-IVT-097 · LID-IVT-098 · LID-IVT-099 · LID-IVT-130 · LID-IVT-124 · LID-IVT-126 · LID-IVT-123 · LID-IVT-131 · LID-IVT-132 · LID-IVT-133 · LID-IVT-125 · LID-IVT-134 · LID-IVT-128 · LID-IVT-135 · LID-IVT-136 | 64개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-03-T-P | LID-IVT-058 · LID-EVT-049 · LID-EVT-056 · LID-IVT-126 · LID-IVT-124 | 5개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-03-T | LID-IVT-001 · LID-SPT-020 · LID-SPT-031 · LID-IVT-058 · LID-IVT-056 · LID-IVT-070 · LID-IVT-071 · LID-IVT-089 · LID-IVT-090 · LID-IVT-072 · LID-EVT-049 · LID-SPT-026 · LID-EVT-056 · LID-IVT-100 · LID-EVT-064 · LID-IVT-130 · LID-IVT-126 · LID-IVT-124 · LID-IVT-136 · LID-IVT-138 · LID-IVT-139 · LID-IVT-140 · LID-IVT-141 | 23개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-04-T-P | LID-IVT-075 · LID-EVT-049 · LID-EVT-056 · LID-IVT-142 · LID-IVT-132 · LID-IVT-143 | 6개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-04-T | LID-IVT-001 · LID-IVT-145 · LID-IVT-146 · LID-IVT-101 · LID-IVT-102 · LID-IVT-093 · LID-IVT-096 · LID-IVT-103 · LID-IVT-092 · LID-SPT-024 · LID-SPT-025 · LID-SPT-033 · LID-IVT-080 · LID-IVT-057 · LID-IVT-081 · LID-IVT-082 · LID-IVT-083 · LID-IVT-084 · LID-IVT-085 · LID-IVT-055 · LID-IVT-073 · LID-IVT-054 · LID-IVT-086 · LID-IVT-087 · LID-IVT-088 · LID-IVT-059 · LID-IVT-063 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-079 · LID-MAS-013 · LID-MAS-014 · LID-IVT-129 · LID-IVT-104 · LID-IVT-105 · LID-IVT-106 · LID-IVT-107 · LID-IVT-108 · LID-IVT-075 · LID-IVT-109 · LID-IVT-110 · LID-IVT-077 · LID-IVT-111 · LID-IVT-112 · LID-IVT-113 · LID-IVT-074 · LID-IVT-114 · LID-IVT-115 · LID-EVT-049 · LID-EVT-056 · LID-IVT-125 · LID-IVT-134 · LID-IVT-123 · LID-IVT-131 · LID-IVT-128 · LID-IVT-127 · LID-IVT-132 · LID-IVT-133 · LID-IVT-135 · LID-IVT-139 · LID-IVT-141 | 62개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-05-T | LID-IVT-001 · LID-EVT-050 · LID-EVT-051 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 · LID-IVT-147 · LID-IVT-116 · LID-IVT-148 · LID-IVT-117 · LID-IVT-149 | 12개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-06-T | LID-IVT-001 · LID-IVT-150 · LID-IVT-151 · LID-IVT-152 · LID-IVT-153 · LID-RUN-011 · LID-IVT-154 · LID-IVT-155 · LID-IVT-118 · LID-IVT-107 · LID-IVT-105 · LID-IVT-119 · LID-IVT-112 · LID-IVT-108 · LID-IVT-083 · LID-IVT-058 · LID-IVT-071 · LID-SPT-031 · LID-IVT-070 · LID-SPT-032 · LID-EVT-049 · LID-SPT-026 · LID-IVT-120 · LID-EVT-056 · LID-IVT-121 | 25개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+
+**새로 넣을 줄**: 없음 (대조가 `없음`인 줄은 모두 `(표기 규칙)` 줄이라 그 줄을 고침)
+
+- 화면 MD Language ID: 모든 줄이 이미 채워져 있음(3단계). `변경 — 있음 (ID)` 줄(LID-IVT-156 → LID-DAS-027, LID-IVT-157 ~ 159 → LID-RUN-054 ~ 056, LID-IVT-035 → LID-EVT-003)은 5단계에서 찾은 ID로 바꿈
+- 같은 글자로 본 것 (요청자 확인 없이, 짝 T-IOS 작업 `20261127-최고관리자-inventory` 요청자 확인 10 · 11의 답과 같은 쌍): 화면 `Fill Level` = LID-RUN-060 `Fill Level(%)`, 화면 툴팁 앞부분 `Status is determined by run availability` (T-IOS) = LID-RUN-053 `Status is determined by run availability.`
+- 공통 파일에만 있는 글자 · 규칙과 다른 화면 글자: 없음 (2026-12-10 대조)
+- 번역 대상 `-`: 제거 줄만. 바뀐 글자는 모두 번역 대상
+
 ## 요청자 확인
 <!-- 요청자에게 물은 것을 모두 한 줄씩 적음. 줄은 지우지 않음 (reference-rules/work-log.md "틀") -->
 
