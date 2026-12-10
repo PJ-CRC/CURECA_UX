@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R029",
+  "kind": "request",
+  "reqId": "R029",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-10T13:30:05+09:00",
+  "from": "2026-12-10T13:29:45+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Policy Setting_tobe(완료)",
+  "frame": "",
+  "nodeId": "",
+  "text": "2026-11-19 이후 언어셋 db 수정 이력을 보려면 어디서 확인해야 해?",
+  "models": {
+    "claude-opus-5-5": 7
+  },
+  "calls": 7,
+  "input": 14,
+  "cacheWrite": 42754,
+  "cacheRead": 332009,
+  "output": 3358,
+  "total": 378135,
+  "usd": 0.4756,
+  "status": "완료",
+  "workMin": 0.3,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
