@@ -106,6 +106,7 @@ figma:
 
 **6  <span style="color:red">통계 대상(Module · Unit 항목) 선택 영역 : Legend</span>**
 - <span style="color:red">TI-STA-05-01 (5)와 같음</span>
+- 케이스 참고 : TI-STA-05-02/Case > Case 1, TI-STA-05-02/Case > Case 2, TI-STA-05-02/Case > Case 3
 - 화면 참고 : TI-STA-05-01
 - 공통 UX 참고 : COMM-5-h, COMM-5-q, COMM-5-s
 
@@ -118,7 +119,23 @@ figma:
 
 ## 케이스
 
-없음 (Legend 전체 해제는 TI-STA-05-01/Case > Case 2)
+### Case 1. Module Type별 N대인 경우
+
+- 디스크립션 번호 : 6
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본 (같은 CID의 다른 모양 프레임, 원본 번호 없음)
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+### Case 2. 하위 Unit(Device)이 1대 설치가 가능한 Module인 경우
+
+- 디스크립션 번호 : 6
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본 (같은 CID의 다른 모양 프레임, 원본 번호 없음)
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
+
+### Case 3. 하위 Unit(Device)이 2대 이상 설치가 가능한 Module인 경우
+
+- 디스크립션 번호 : 6
+- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본 (같은 CID의 다른 모양 프레임, 원본 번호 없음)
+- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
 ## Alert · Confirm · Toast
 
@@ -143,6 +160,9 @@ figma:
 | 2-3 | Total 행 | 2-2와 같은 값 14개 (앞 7개 보임) | Sample Storage 1행의 합 |
 | 5 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C3) |
 | 6 | Legend | Module (선택) / Unit, Sample Storage Dropdown, Sample Storage (선택) | 기존 원본 그대로 |
+| Case 1 | 합계 표 · 표 · Legend (조각: 표 · 합계 · 조회 영역) | 합계 Total 301 / Consumable Storage (1) 53 · (2) 96 · (3) 70 · (4) 82, 표 Module / 01-01 ~ 01-07, (1) 6 · 7 · 8 · 9 · 7 · 7 · 9 / (2) 13 · 14 · 14 · 13 · 14 · 14 · 14 / (3) 8 · 9 · 9 · 11 · 13 · 9 · 11 / (4) 12 · 10 · 12 · 8 · 16 · 12 · 12 / Total 39 · 40 · 43 · 41 · 50 · 42 · 46, Legend Consumable Storage · Select All · (1) ~ (4) | 기존 원본 그대로 (asis 같은 CID 프레임 3543:441149) |
+| Case 2 | 합계 표 · 표 · Legend (조각) | 합계 머리 High-throughput Extraction (1) ~ (4) / M9600 (값은 Case 1과 같음), 표 행 High-throughput Extraction (1) ~ (4) / M9600 (값은 Case 1과 같음), Legend High-throughput Extraction · Select All · (1) ~ (4) / M9600 | 기존 원본 (asis 3543:441519), 합계 머리 Consumable Storage (1) ~ (4)를 표 행에 맞춤 (C26), 이름 띄어 씀 (C12) |
+| Case 3 | 합계 표 · 표 · Legend (조각) | 합계 머리 Total / Sample Pre-treatment (1) — Sample Aliquoting (Upper) · Sample Processing (Lower) / Sample Pre-treatment (2) — Sample Aliquoting (Upper) · Sample Aliquoting (Lower), 값 266 · 59 · 50 · 84 · 73, 표 Module · Unit / 01-01 ~ 01-07, 4행 6 · 7 · 7 · 9 · 7 · 9 · 14 / 6 · 6 · 6 · 8 · 7 · 8 · 9 / 12 · 12 · 12 · 8 · 16 · 12 · 12 / 8 · 9 · 9 · 11 · 13 · 11 · 12, Total 32 · 34 · 34 · 36 · 43 · 40 · 47 | 기존 원본 (asis 3543:441720) 표 행 그대로, 합계 (280 · 53 · 49 · 96 · 70)와 Total 행 (55 · 54 · 60 · 60 · 67 · 61 · 65)을 표 행 · 열의 합으로 맞춤 (C27) |
 
 ## 화면 표기 글자
 
@@ -154,12 +174,20 @@ figma:
 | Chart | 화면 4 | |
 | Table | 화면 4 | |
 | Export | 화면 7 | |
-| Total | 화면 1 · 화면 2-3 | |
+| Total | 화면 1 · 화면 2-3 · 케이스 Case 1 · Case 2 · Case 3 | |
 | Sample Storage | 화면 1 · 화면 2-2 · 화면 6 | |
-| Unit : hour | 화면 2 | |
+| Unit : hour | 화면 2 · 케이스 Case 1 · Case 2 · Case 3 | |
 | Module | 화면 2-1 · 화면 6 | |
 | Date Range | 화면 5 | |
 | Daily | 화면 5 | |
 | Monthly | 화면 5 | |
 | Legend | 화면 6 | |
-| Unit | 화면 6 | |
+| Unit | 화면 6 · 케이스 Case 3 | |
+| Select All | 케이스 Case 1 · Case 2 · Case 3 | |
+| Consumable Storage | 케이스 Case 1 | |
+| High-throughput Extraction | 케이스 Case 2 | |
+| M9600 | 케이스 Case 2 | |
+| Sample Pre-treatment | 케이스 Case 3 | |
+| Sample Aliquoting (Upper) | 케이스 Case 3 | |
+| Sample Aliquoting (Lower) | 케이스 Case 3 | |
+| Sample Processing (Lower) | 케이스 Case 3 | |
