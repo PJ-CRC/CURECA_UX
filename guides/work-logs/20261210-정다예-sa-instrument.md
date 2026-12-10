@@ -145,6 +145,23 @@ started: 2026-12-10
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
+| Q1 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 네 화면 ID 그대로 · 경로 Statistical Analysis > Instrument | TI-STA-05-01-R01 · R02, TI-STA-05-02-R01, TI-STA-06-01-R07, TI-STA-06-02-R06 | | |
+| Q2 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Run-time 산출식 · 표시 단위(h, 분 버림) | TI-STA-05-01-R03 · TI-STA-05-02-R03 | | |
+| Q3 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate Trend Tab 노출 조건 문장 (User Type이 Service일 때만) | TI-STA-06-01-R01 · R02 | | |
+| Q4 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate 산출식 · 횟수 기준 | TI-STA-06-01-R03 · TI-STA-06-02-R04 | | |
+| Q5 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate Table Total 행 계산 | TI-STA-06-02-R03 | | |
+| Q6 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 「장비 별」 · 「에러율」 → Module · Unit별 · Error Rate | TI-STA-05-01-R04 · TI-STA-06-01-R09 | | |
+| Q7 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Module 이름과 번호 띄어쓰기 `Consumable Storage (1)` | TI-STA-05-01-R05 · TI-STA-05-02-R04 · TI-STA-06-01-R08 · TI-STA-06-02-R05 | | |
+| Q8 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Segmented Control Default 「첫 번째 항목(Chart)」 | TI-STA-05-01-R07 | | |
+| Q9 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | [Export] 파일 형식 .csv | TI-STA-05-01-R09 · TI-STA-05-02-R05 · TI-STA-06-01-R10 · TI-STA-06-02-R07 | | |
+| Q10 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | [Export] 브라우저 다운로드 | TI-STA-05-01-R10 · TI-STA-05-02-R06 · TI-STA-06-01-R11 · TI-STA-06-02-R08 | | |
+| Q11 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Run-time Table에 Tab · Chart/Table · Date Range · Legend · [Export] 설명 | TI-STA-05-02-R02 | | |
+| Q12 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 「Error Rate 단위 정보」 | TI-STA-06-01-R04 · TI-STA-06-02-R02 | | |
+| Q13 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate Table #1 「누적 Error Rate」 | TI-STA-06-02-R01 | | |
+| Q14 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate Chart #3-3 참고 케이스 | TI-STA-06-01-R05 | | |
+| Q15 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | Error Rate 케이스 패널 CID | TI-STA-06-01-R06 | | |
+| Q16 | 2026-12-10 | 1단계 · 절차 5 (질문 6) | 화면 이름 (탭 이름 Run-time Trend · Error Rate Trend / IA 이름 Instrument Run-time · Instrument Error Rate) | TI-STA-05-01-R08 | | |
+| Q17 | 2026-12-10 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행 · 2단계로 넘어갈지 | 요건 1 | | |
 
 ## 이 작업의 논의 대상
 
