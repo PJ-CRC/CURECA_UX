@@ -212,7 +212,7 @@ started: 2026-12-10
 | 장비 별 · 장비별 · 장비 항목 | Module · Unit별 · Module · Unit 항목 | TI-STA-05-01 #0 · #3 · #3-4 · #5 제목, TI-STA-05-02 #0 · #1 · #2-2, TI-STA-06-01 #0 · #3 · #3-4 · #5 제목, TI-STA-06-02 #0 · #1 · #2-2 (반영 대기 R04 · R09, Q6) | | 2단계 |
 | 모듈명 | Module 이름 | TI-STA-05-01 Case 3 (Module 단위) · Case 4 설명 | | 2단계 |
 | 드롭박스 · 드롭 박스 | Dropdown | TI-STA-05-01 #5 Default · Case 3 (Module 단위) 설명, TI-STA-06-01 #5 Default | | 2단계 |
-| 범례 (Legend 선택을 뜻할 때) | Legend | TI-STA-05-01 #5 「범례 선택 안내 문구」 · Case 3 (Module 단위) 「Module 단위 범례」, TI-STA-06-01 #5 (차트 안 범례 영역은 POL-STA-003 규칙 3 「차트 범례 영역」 그대로) | | 2단계 |
+| 범례 (Legend 선택을 뜻할 때) | Legend | TI-STA-05-01 · 06-01 #6 「범례 설정값」 (3단계 용어 점검), TI-STA-05-01 #5 「범례 선택 안내 문구」 · Case 3 (Module 단위) 「Module 단위 범례」, TI-STA-06-01 #5 (차트 안 범례 영역은 POL-STA-003 규칙 3 「차트 범례 영역」 그대로) | | 2단계 |
 | 개별 칩 | 개별 항목 (Legend 항목은 CheckBox) | TI-STA-05-01 #5 · TI-STA-06-01 #5 | | 2단계 |
 | 스켈레톤 | Skeleton | 네 화면 #0 (C1) | | 2단계 |
 | 툴팁 | Tooltip | TI-STA-05-01 #3-3 · Case 1, TI-STA-06-01 #3-3 · Case 1 | | 2단계 |
