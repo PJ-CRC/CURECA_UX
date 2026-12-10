@@ -11,8 +11,13 @@ author: 정다예
 client_mode: []
 user_type: [Service, Admin, User]
 policies: [POL-ACC-009, POL-ACC-006]
-basis:
+basis: 2026-12-10 10:25 · history cc9b74ba1
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-10 10:19
+  policy: CURECA 정책서 @2026-12-10 10:17
+  glossary: 기준데이터 @2026-12-10 09:55
+  screens: 화면 정의서 @2026-12-10 09:59
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5322-13611
 ---
@@ -176,21 +181,21 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Profile | 화면 제목 | |
-| General | 화면 1 · 케이스 Case 1-1 | |
-| Change Password | 화면 1 | |
-| Current Password | 화면 1-1 · 케이스 Case 1-2 · Case 2-1 | |
-| Enter your current password | 화면 1-1 · 케이스 Case 1-2 | |
-| New Password | 화면 1-2 · 케이스 Case 1-2 · Case 2-2 | |
-| Please enter a valid password | 화면 1-2 · 케이스 Case 1-2 | |
-| Password Rules | 디스크립션 1-3 · 케이스 Case 3-1 | |
-| 8–64 characters are allowed. | 디스크립션 1-3 · 케이스 Case 3-1 | |
-| Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. | 디스크립션 1-3 · 케이스 Case 3-1 | |
-| Case-sensitive. | 디스크립션 1-3 · 케이스 Case 3-1 | |
-| Confirm New Password | 화면 1-4 · 케이스 Case 1-2 · Case 2-3 | |
-| Repeat the password | 화면 1-4 · 케이스 Case 1-2 | |
-| Cancel | 화면 2 · 케이스 Case 1 | |
-| Save | 화면 3 · 케이스 Case 1 | |
-| The current password you entered is incorrect. | 케이스 Case 2-1 | |
-| Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 2-2 | |
-| Passwords do not match. | 케이스 Case 2-3 | |
+| Profile | 화면 제목 | LID-CPW-005 |
+| General | 화면 1 · 케이스 Case 1-1 | LID-STN-197 |
+| Change Password | 화면 1 | LID-CPW-001 |
+| Current Password | 화면 1-1 · 케이스 Case 1-2 · Case 2-1 | LID-CPW-002 |
+| Enter your current password | 화면 1-1 · 케이스 Case 1-2 | LID-CPW-003 |
+| New Password | 화면 1-2 · 케이스 Case 1-2 · Case 2-2 | LID-LOG-013 |
+| Please enter a valid password | 화면 1-2 · 케이스 Case 1-2 | LID-LOG-014 |
+| Password Rules | 디스크립션 1-3 · 케이스 Case 3-1 | LID-LOG-015 |
+| 8–64 characters are allowed. | 디스크립션 1-3 · 케이스 Case 3-1 | LID-LOG-016 |
+| Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. | 디스크립션 1-3 · 케이스 Case 3-1 | LID-LOG-017 |
+| Case-sensitive. | 디스크립션 1-3 · 케이스 Case 3-1 | LID-LOG-018 |
+| Confirm New Password | 화면 1-4 · 케이스 Case 1-2 · Case 2-3 | LID-LOG-020 |
+| Repeat the password | 화면 1-4 · 케이스 Case 1-2 | LID-LOG-021 |
+| Cancel | 화면 2 · 케이스 Case 1 | LID-STN-021 |
+| Save | 화면 3 · 케이스 Case 1 | LID-STN-022 |
+| The current password you entered is incorrect. | 케이스 Case 2-1 | LID-CPW-004 |
+| Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 2-2 | LID-LOG-019 |
+| Passwords do not match. | 케이스 Case 2-3 | LID-LOG-022 |

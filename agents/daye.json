@@ -1,18 +1,33 @@
 {
-  "reportAt": "2026-12-09T18:29:08+09:00",
+  "reportAt": "2026-12-10T13:24:31+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
-  "version": "0.37.2",
+  "version": "0.38.1",
   "alive": true,
   "status": "limit",
-  "msg": "Claude 사용 한도에 걸려 18:41에 다시 시작합니다. 그 사이 요청은 「대기」로 남습니다.",
-  "statusAt": "2026-12-09T18:29:01+09:00",
+  "msg": "Claude 사용 한도에 걸려 15:51에 다시 시작합니다. 그 사이 요청은 「대기」로 남습니다.",
+  "statusAt": "2026-12-10T13:24:19+09:00",
   "claude": "따로 설치",
-  "claudeWay": "app",
+  "claudeWay": "cli",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-10T13:17:29+09:00",
+      "kind": "limit",
+      "text": "사용 한도 — 15:51까지 쉼: PENDING R021 (「대기」로 돌림: R021)"
+    },
+    {
+      "at": "2026-12-10T13:17:28+09:00",
+      "kind": "error",
+      "text": "오류 응답으로 끝남 (ok false, 7099초)"
+    },
+    {
+      "at": "2026-12-09T22:32:24+09:00",
+      "kind": "limit",
+      "text": "사용 한도 풀림 — 다시 받음"
+    },
     {
       "at": "2026-12-09T16:59:19+09:00",
       "kind": "limit",
@@ -536,6 +551,94 @@
   ],
   "turns": [
     {
+      "at": "2026-12-10T11:19:08+09:00",
+      "what": "PENDING R021",
+      "resume": false,
+      "end": "2026-12-10T13:17:28+09:00",
+      "ok": false,
+      "sec": 7099
+    },
+    {
+      "at": "2026-12-10T10:52:24+09:00",
+      "what": "PENDING R020 · 강도 medium · Claude 5시간 사용량 81%(14:10 초기화) — 중간에 끊길 수 있음",
+      "resume": true,
+      "end": "2026-12-10T10:55:42+09:00",
+      "ok": true,
+      "sec": 198
+    },
+    {
+      "at": "2026-12-10T10:47:40+09:00",
+      "what": "PENDING R020 · 강도 medium",
+      "resume": true,
+      "end": "2026-12-10T10:51:09+09:00",
+      "ok": true,
+      "sec": 209
+    },
+    {
+      "at": "2026-12-10T10:44:09+09:00",
+      "what": "PENDING R020 · 강도 medium",
+      "resume": true,
+      "end": "2026-12-10T10:47:28+09:00",
+      "ok": true,
+      "sec": 199
+    },
+    {
+      "at": "2026-12-10T10:42:59+09:00",
+      "what": "PENDING R020 · 강도 medium",
+      "resume": true,
+      "end": "2026-12-10T10:44:09+09:00",
+      "ok": true,
+      "sec": 70
+    },
+    {
+      "at": "2026-12-10T10:37:31+09:00",
+      "what": "PENDING R020 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T10:39:36+09:00",
+      "ok": true,
+      "sec": 123
+    },
+    {
+      "at": "2026-12-10T10:22:34+09:00",
+      "what": "PENDING R019 · 강도 medium",
+      "resume": true,
+      "end": "2026-12-10T10:30:22+09:00",
+      "ok": true,
+      "sec": 468
+    },
+    {
+      "at": "2026-12-10T10:20:06+09:00",
+      "what": "PENDING R019 · 강도 medium",
+      "resume": true,
+      "end": "2026-12-10T10:22:34+09:00",
+      "ok": true,
+      "sec": 148
+    },
+    {
+      "at": "2026-12-10T10:11:45+09:00",
+      "what": "PENDING R019 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T10:14:50+09:00",
+      "ok": true,
+      "sec": 184
+    },
+    {
+      "at": "2026-12-10T09:31:29+09:00",
+      "what": "JOBS J351,J350 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T09:33:43+09:00",
+      "ok": true,
+      "sec": 133
+    },
+    {
+      "at": "2026-12-10T09:22:47+09:00",
+      "what": "JOBS J349 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T09:24:46+09:00",
+      "ok": true,
+      "sec": 118
+    },
+    {
       "at": "2026-12-09T16:52:10+09:00",
       "what": "PENDING R017 · 강도 medium",
       "resume": false,
@@ -720,5 +823,5 @@
       "sec": null
     }
   ],
-  "watcherAt": "2026-12-09T16:52:08+09:00"
+  "watcherAt": "2026-12-10T11:19:08+09:00"
 }

@@ -1,0 +1,37 @@
+{
+  "id": "daye_R021",
+  "kind": "request",
+  "reqId": "R021",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-10T13:17:30+09:00",
+  "from": "2026-12-10T11:04:17+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Inventory_tobe",
+  "frame": "",
+  "nodeId": "",
+  "text": "Statistical Analysis ㄴ Inventory 메뉴 옮겨줘(케이스3) / 이전 작업물: SA_Inventory_asis (https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-458530)",
+  "models": {
+    "claude-opus-5-5": 145,
+    "<synthetic>": 1
+  },
+  "calls": 146,
+  "input": 277,
+  "cacheWrite": 1180664,
+  "cacheRead": 48451416,
+  "output": 218399,
+  "total": 49850756,
+  "usd": 23.5047,
+  "status": "대기",
+  "workMin": 119.4,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 1,
+    "errors": 0
+  }
+}

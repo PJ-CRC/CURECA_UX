@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J465",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T09:36:28+09:00",
+  "from": "2026-12-10T09:35:28+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: POL-SYS-003 SMTP 연동 (J465)",
+  "models": {
+    "claude-opus-5-5": 15
+  },
+  "calls": 15,
+  "input": 29,
+  "cacheWrite": 50932,
+  "cacheRead": 844445,
+  "output": 6471,
+  "total": 901877,
+  "usd": 0.7059,
+  "status": "완료",
+  "workMin": 0.9
+}

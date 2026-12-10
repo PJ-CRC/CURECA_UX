@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_J1211",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T09:21:18+09:00",
+  "from": "2026-12-10T09:20:38+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "고칠 화면 찾기: Common UX 가이드 (J1211)",
+  "models": {
+    "claude-opus-5-5": 9
+  },
+  "calls": 9,
+  "input": 17,
+  "cacheWrite": 24722,
+  "cacheRead": 570267,
+  "output": 2850,
+  "total": 597856,
+  "usd": 0.3689,
+  "status": "완료",
+  "workMin": 0.6
+}

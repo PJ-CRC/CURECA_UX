@@ -3650,3 +3650,33 @@
 | 2026-12-09 |  | ref: LID-STN-012 | Information | TI-INF-03-01 | 삭제 | Details |  | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
 | 2026-12-09 |  | LID-INF-037 | Information | TI-INF-03-02 | 삭제 | Copyright © CURECA™ All Rights Reserved. |  | 작업 기록 20261208-서보경-run-report · 5단계 언어셋 반영 (Workbench R017) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
 | 2026-12-09 |  | LID-STN-306 | SMTP Setting | TI-STN-06 | 삭제 | Server |  | 작업 기록 20261202-서보경-smtp-setting · 5단계 언어셋 반영 (Workbench R018) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | LID-CPW-007 | Profile | TI-CPW-01-P | 변경 (표기 규칙) | Event notifications | Event Notifications | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (변경, 공통 글자 규칙) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | LID-CPW-003 | Profile | TI-CPW-02-P / LI-CPW-02-P | 변경 (표기 규칙) | Enter your current password. | Enter your current password | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 표기, Placeholder 마침표 없음 · 번역 끝 마침표도 뺌) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | LID-CPW-003 | Profile | TI-CPW-01-P / LI-CPW-01-P | 재사용 추가 |  | Enter your current password | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | LID-CPW-002 | Profile | TI-CPW-01-P / LI-CPW-01-P | 재사용 추가 |  | Current Password | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-LOG-013 | Profile | TI-CPW-01-P / LI-CPW-01-P | 재사용 추가 |  | New Password | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-LOG-020 | Profile | TI-CPW-01-P / LI-CPW-01-P | 재사용 추가 |  | Confirm New Password | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-LOG-014 | Profile | TI-CPW-01-P / LI-CPW-01-P | 재사용 추가 |  | Please enter a valid password | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-LOG-021 | Profile | TI-CPW-01-P / LI-CPW-01-P | 재사용 추가 |  | Repeat the password | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-STN-076 | Profile | TI-CPW-01-P / LI-CPW-01-P | 삭제 | Admin |  | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-STN-075 | Profile | TI-CPW-01-P / LI-CPW-01-P | 삭제 | User |  | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | LID-CPW-008 | Profile | TI-CPW-01-P | 삭제 | Receive alerts errors and warnings. |  | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 제거, 화면에 없음) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-STN-443 | Profile | TI-CPW-01-P | 재사용 추가 |  | Deutsch | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-STN-171 | Profile | TI-CPW-01-P | 재사용 추가 |  | English | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-STN-444 | Profile | TI-CPW-01-P | 재사용 추가 |  | Español | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-STN-445 | Profile | TI-CPW-01-P | 재사용 추가 |  | Français | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-STN-446 | Profile | TI-CPW-01-P | 재사용 추가 |  | Italiano | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-STN-447 | Profile | TI-CPW-01-P | 재사용 추가 |  | Português | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-STN-448 | Profile | TI-CPW-01-P | 재사용 추가 |  | 한국어 | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-STN-070 | Profile | TI-CPW-01-P | 재사용 추가 |  | On | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-STN-071 | Profile | TI-CPW-01-P | 재사용 추가 |  | Off | 작업 기록 20261207-서보경-profile · 5단계 언어셋 반영 (Workbench R019) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-INS-018 | Statistical Analysis | TI-STA-08-01 · TI-STA-08-02 | 재사용 추가 |  | Event | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-EVT-048 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Sample Storage | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-EVT-049 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Consumable Storage | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-EVT-050 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Sample Pre-treatment | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-EVT-051 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | High-throughput Extraction | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-EVT-052 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Flexible Extraction | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-SPT-026 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | PCR Setup | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-SPT-032 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Plate Sealing | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | ref: LID-EVT-053 | Statistical Analysis | TI-STA-08-01 | 재사용 추가 |  | Universal PCR | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |
+| 2026-12-10 |  | LID-STA-021 | Statistical Analysis | TI-STA-08-02 | 재사용 추가 |  | Please select one or more legends. | 작업 기록 20261209-서보경-sa-event · 5단계 언어셋 반영 (Workbench R020) (DB 맞춤 CID 추가) | Claude (서보경 · 정다예 작업) |

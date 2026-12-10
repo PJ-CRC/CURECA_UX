@@ -1,0 +1,13 @@
+{
+  "jobId": "J458",
+  "pc": "BREX_01",
+  "by": "서보경",
+  "at": "2026-12-10T09:32:42+09:00",
+  "status": "완료",
+  "note": "연관 항목 없음 — 바뀐 언어셋(Policy Setting)이 화면 정의서 · 정책서와 이미 맞아 고칠 화면 · 문서 · 프로토타입이 없습니다.\n\n[바뀐 내용]\n- Policy Setting 언어셋: 5단계 언어셋 반영(작업 기록 20261203-하승현-policy-setting). 행 84 → 94, 사용 80 → 78, 삭제 4 → 16 (language-set/db/setting-policy.md)\n- 삭제: LID-STN-116 · 219 · 261 · 221 · 222 · 070 · 071 · 021 · 156 · 159 · 157, LID-TMG-028 (DB 맞춤, 157은 LID-STN-118로 바뀜)\n- 문구 변경: LID-STN-131 「Run Preparation Step. 4」 → 「Step. 2」, LID-STN-120 끝에 마침표, LID-STN-166 increase → increases\n- 추가: LID-STN-484(96-DWP) · 485 ~ 488(통화 코드) · 489(Extraction Module Availability), 재사용 LID-EVT-039 · 051 · 052 · LID-INF-031, LI-STN-01-04 CID 더함\n- 언어셋 이력(history.md): 위 변경 37줄 더함 · 구성(README.md): Policy Setting 행 수 갱신\n\n[찾아본 것]\n- 화면: 작업에 fileKey가 없어 Figma는 보지 않음\n- 문서: To-Be 화면 정의서 TI-STN-01 · LI-STN-01 계열 8개는 지운 LID를 쓰지 않고 새 LID(118 · 484 ~ 489 등) · 「Step. 2」 문구를 이미 씀. 정책서 POL-TST-001 규칙 8도 Step 2(DS-0024)로 맞음. 지운 LID가 다른 화면 MD에 나오는 것은 그 화면의 언어셋 참조라 이번 변경과 상관없음\n- 프로토타입: assay-pack에는 메뉴 이름 「Policy Setting」만 있어 해당 없음",
+  "scope": "spec",
+  "fileKey": "",
+  "revFrom": "20261126-162227_brex-gram-2",
+  "text": "「Policy Setting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 언어셋 · Policy Setting\n「언어셋 이력」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 항목 이력\n「구성 · 쓰는 법」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 구성",
+  "items": []
+}

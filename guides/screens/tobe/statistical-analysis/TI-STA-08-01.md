@@ -10,9 +10,14 @@ date: 2026.10.26
 author: 정다예
 client_mode: []
 user_type: [Service, Admin, User]
-policies: [POL-STA-001, POL-STA-002, POL-STA-003 · DS-0059, POL-STA-006, POL-EVT-001, POL-COM-006]
-basis:
+policies: [POL-STA-001, POL-STA-002, POL-STA-003, POL-STA-006, POL-EVT-001, POL-COM-006]
+basis: 2026-12-10 10:49 · history 90b7537d9
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-10 10:17
+  policy: CURECA 정책서 @2026-12-10 10:29
+  glossary: 기준데이터 @2026-12-10 10:31
+  screens: 화면 정의서 @2026-12-10 10:31
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5696-17028
 ---
@@ -234,30 +239,30 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=56
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Event | 화면 제목 | |
-| Event Trend | 화면 1 · 화면 3 | |
-| Chart | 화면 2 | |
-| Table | 화면 2 | |
-| Export | 화면 6 | |
-| Unit : count | 화면 3 | |
-| Total | 화면 3-4 · 케이스 Case 1-1 | |
-| Instrument | 화면 3-4 · 화면 5 | |
-| Inventory | 화면 3-4 · 화면 5 | |
-| Sample | 화면 3-4 · 화면 5 | |
-| System | 화면 3-4 · 화면 5 | |
-| Date Range | 화면 4 | |
-| Daily | 화면 4 | |
-| Monthly | 화면 4 | |
-| Legend | 화면 5 | |
-| Event Type | 화면 5 | |
-| Module | 화면 5 | |
-| Select All | 화면 5 | |
-| Please select one or more legends. | 디스크립션 5 · 케이스 Case 2-1 | |
-| Sample Storage | 케이스 Case 3-1 · Case 4-1 | |
-| Consumable Storage | 케이스 Case 1-1 · Case 3-1 · Case 4-1 | |
-| Sample Pre-treatment | 케이스 Case 3-1 · Case 4-1 | |
-| High-throughput Extraction | 케이스 Case 3-1 · Case 4-1 | |
-| Flexible Extraction | 케이스 Case 3-1 · Case 4-1 | |
-| PCR Setup | 케이스 Case 3-1 · Case 4-1 | |
-| Plate Sealing | 케이스 Case 3-1 · Case 4-1 | |
-| Universal PCR | 케이스 Case 3-1 · Case 4-1 | |
+| Event | 화면 제목 | LID-INS-018 |
+| Event Trend | 화면 1 · 화면 3 | LID-STA-066 |
+| Chart | 화면 2 | LID-STA-006 |
+| Table | 화면 2 | LID-STA-007 |
+| Export | 화면 6 | LID-EVT-023 |
+| Unit : count | 화면 3 | LID-STA-008 |
+| Total | 화면 3-4 · 케이스 Case 1-1 | LID-SPT-023 |
+| Instrument | 화면 3-4 · 화면 5 | LID-EVT-005 |
+| Inventory | 화면 3-4 · 화면 5 | LID-IVT-001 |
+| Sample | 화면 3-4 · 화면 5 | LID-SPT-022 |
+| System | 화면 3-4 · 화면 5 | LID-EVT-009 |
+| Date Range | 화면 4 | LID-STA-016 |
+| Daily | 화면 4 | LID-STA-017 |
+| Monthly | 화면 4 | LID-STA-018 |
+| Legend | 화면 5 | LID-STA-019 |
+| Event Type | 화면 5 | LID-STA-067 |
+| Module | 화면 5 | LID-EVT-012 |
+| Select All | 화면 5 | LID-STA-020 |
+| Please select one or more legends. | 디스크립션 5 · 케이스 Case 2-1 | LID-STA-021 |
+| Sample Storage | 케이스 Case 3-1 · Case 4-1 | LID-EVT-048 |
+| Consumable Storage | 케이스 Case 1-1 · Case 3-1 · Case 4-1 | LID-EVT-049 |
+| Sample Pre-treatment | 케이스 Case 3-1 · Case 4-1 | LID-EVT-050 |
+| High-throughput Extraction | 케이스 Case 3-1 · Case 4-1 | LID-EVT-051 |
+| Flexible Extraction | 케이스 Case 3-1 · Case 4-1 | LID-EVT-052 |
+| PCR Setup | 케이스 Case 3-1 · Case 4-1 | LID-SPT-026 |
+| Plate Sealing | 케이스 Case 3-1 · Case 4-1 | LID-SPT-032 |
+| Universal PCR | 케이스 Case 3-1 · Case 4-1 | LID-EVT-053 |

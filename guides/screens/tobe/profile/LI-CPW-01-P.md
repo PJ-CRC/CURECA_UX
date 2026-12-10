@@ -11,8 +11,13 @@ author: 정다예
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin, User]
 policies: [POL-ACC-009, POL-ACC-002]
-basis:
+basis: 2026-12-10 10:25 · history cc9b74ba1
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-10 10:19
+  policy: CURECA 정책서 @2026-12-10 10:17
+  glossary: 기준데이터 @2026-12-10 09:55
+  screens: 화면 정의서 @2026-12-10 09:59
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5326-922
 ---
@@ -141,18 +146,18 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Profile | 화면 제목 | |
-| General | 화면 1 · 케이스 Case 1-1 | |
-| Change Password | 화면 1 · 케이스 Case 1-2 | |
-| ID | 화면 1-1 · 케이스 Case 1-1 | |
-| Name | 화면 1-2 · 케이스 Case 1-1 | |
-| Email | 화면 1-3 · 케이스 Case 1-1 · Case 2-1 | |
-| Cancel | 화면 2 · 케이스 Case 1 | |
-| Save | 화면 3 · 케이스 Case 1 | |
-| Current Password | 케이스 Case 1-2 | |
-| New Password | 케이스 Case 1-2 | |
-| Confirm New Password | 케이스 Case 1-2 | |
-| Enter your current password | 케이스 Case 1-2 | |
-| Please enter a valid password | 케이스 Case 1-2 | |
-| Repeat the password | 케이스 Case 1-2 | |
-| Please enter a valid email address. | 케이스 Case 2-1 | |
+| Profile | 화면 제목 | LID-CPW-005 |
+| General | 화면 1 · 케이스 Case 1-1 | LID-STN-197 |
+| Change Password | 화면 1 · 케이스 Case 1-2 | LID-CPW-001 |
+| ID | 화면 1-1 · 케이스 Case 1-1 | LID-LOG-003 |
+| Name | 화면 1-2 · 케이스 Case 1-1 | LID-STN-046 |
+| Email | 화면 1-3 · 케이스 Case 1-1 · Case 2-1 | LID-CPW-006 |
+| Cancel | 화면 2 · 케이스 Case 1 | LID-STN-021 |
+| Save | 화면 3 · 케이스 Case 1 | LID-STN-022 |
+| Current Password | 케이스 Case 1-2 | LID-CPW-002 |
+| New Password | 케이스 Case 1-2 | LID-LOG-013 |
+| Confirm New Password | 케이스 Case 1-2 | LID-LOG-020 |
+| Enter your current password | 케이스 Case 1-2 | LID-CPW-003 |
+| Please enter a valid password | 케이스 Case 1-2 | LID-LOG-014 |
+| Repeat the password | 케이스 Case 1-2 | LID-LOG-021 |
+| Please enter a valid email address. | 케이스 Case 2-1 | LID-CPW-009 |

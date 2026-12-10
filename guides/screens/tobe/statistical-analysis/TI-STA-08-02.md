@@ -10,9 +10,14 @@ date: 2026.10.26
 author: 정다예
 client_mode: []
 user_type: [Service, Admin, User]
-policies: [POL-STA-001, POL-STA-002, POL-STA-003 · DS-0059, POL-STA-006, POL-EVT-001, POL-COM-006]
-basis:
+policies: [POL-STA-001, POL-STA-002, POL-STA-003, POL-STA-006, POL-EVT-001, POL-COM-006]
+basis: 2026-12-10 10:49 · history 90b7537d9
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-10 10:17
+  policy: CURECA 정책서 @2026-12-10 10:29
+  glossary: 기준데이터 @2026-12-10 10:31
+  screens: 화면 정의서 @2026-12-10 10:31
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5697-428
 ---
@@ -134,22 +139,22 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=56
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Event | 화면 제목 | |
-| Event Trend | 화면 Tab · 화면 2 | |
-| Chart | 화면 Segmented Control | |
-| Table | 화면 Segmented Control | |
-| Total | 화면 1 · 화면 2-3 | |
-| Instrument | 화면 1 · 화면 2-2 · 화면 4 | |
-| Inventory | 화면 1 · 화면 2-2 · 화면 4 | |
-| Sample | 화면 1 · 화면 2-2 · 화면 4 | |
-| System | 화면 1 · 화면 2-2 · 화면 4 | |
-| Unit : count | 화면 2 | |
-| Event Type | 화면 2-1 · 화면 4 | |
-| Date Range | 화면 3 | |
-| Daily | 화면 3 | |
-| Monthly | 화면 3 | |
-| Legend | 화면 4 | |
-| Module | 화면 4 | |
-| Select All | 화면 4 | |
-| Export | 화면 5 | |
-| Please select one or more legends. | 디스크립션 2-2 | |
+| Event | 화면 제목 | LID-INS-018 |
+| Event Trend | 화면 Tab · 화면 2 | LID-STA-066 |
+| Chart | 화면 Segmented Control | LID-STA-006 |
+| Table | 화면 Segmented Control | LID-STA-007 |
+| Total | 화면 1 · 화면 2-3 | LID-SPT-023 |
+| Instrument | 화면 1 · 화면 2-2 · 화면 4 | LID-EVT-005 |
+| Inventory | 화면 1 · 화면 2-2 · 화면 4 | LID-IVT-001 |
+| Sample | 화면 1 · 화면 2-2 · 화면 4 | LID-SPT-022 |
+| System | 화면 1 · 화면 2-2 · 화면 4 | LID-EVT-009 |
+| Unit : count | 화면 2 | LID-STA-008 |
+| Event Type | 화면 2-1 · 화면 4 | LID-STA-067 |
+| Date Range | 화면 3 | LID-STA-016 |
+| Daily | 화면 3 | LID-STA-017 |
+| Monthly | 화면 3 | LID-STA-018 |
+| Legend | 화면 4 | LID-STA-019 |
+| Module | 화면 4 | LID-EVT-012 |
+| Select All | 화면 4 | LID-STA-020 |
+| Export | 화면 5 | LID-EVT-023 |
+| Please select one or more legends. | 디스크립션 2-2 | LID-STA-021 |
