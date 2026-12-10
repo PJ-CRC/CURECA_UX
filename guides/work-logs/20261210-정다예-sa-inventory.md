@@ -281,6 +281,7 @@ started: 2026-12-10
 | Q16 | 2026-12-10 | 2단계 · 절차 6 (1) | 정책 수정 범위 1: POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit을 넣을지 (DS-0061) | TI-STA-07-01 #0 · TI-STA-07-02 #0 | | 이대로 결정 — 「… Unit, Barcode, Usage, Date/Time 단위로 남긴 행」, 두 화면 #0 산출식도 이 문장으로. DS-0061 `결정` (2026-12-10) |
 | Q17 | 2026-12-10 | 2단계 · `예외` | Legend PCR 제품 STI-12 이름이 기준데이터끼리 다름: test-items.csv 「Anyplex™ II STI-12 Detection」 ↔ pcr-reagents.csv 「Anyplex™II STI-12 Detection」 (1단계 Q7은 test-items.csv 쪽으로 답함) | TI-STA-07-01 Legend · Case 2 (TI-STA-07-01-R07) | 1단계 Q7 답대로 Anyplex™ II로 그림 | Anyplex™ II STI-12 Detection (띄어 씀) — 화면은 1단계 답대로, `glossary/pcr-reagents.csv` 표기를 5단계에서 맞춤 (2026-12-10) |
 | Q18 | 2026-12-10 | 2단계 · 절차 6 (넘어감) | 3단계(화면 설계)로 넘어갈지 | 요건 1 | | 넘어감 (2026-12-10) |
+| Q19 | 2026-12-10 | 3단계 · `예외` | 변경 확인 C3(전처리 시약을 Consumable 탭에서 Reagent 탭으로 옮김)의 「기존 화면」은 asis 화면 MD 요약 오류에서 나옴. asis Figma Case 2는 이미 Reagent 탭 Sample Preparation 묶음에 있음 → C3 줄을 지울지(바뀐 것 없음으로 둘지) | TI-STA-07-01 Case 2 4-2 (C3) | C3 라벨 · 목록을 두고 그림(그린 결과는 asis와 같은 Reagent 탭) | |
 
 ## 이 작업의 논의 대상
 
