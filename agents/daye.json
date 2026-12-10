@@ -1,18 +1,28 @@
 {
-  "reportAt": "2026-12-10T16:38:34+09:00",
+  "reportAt": "2026-12-10T16:53:42+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
   "version": "0.38.1",
   "alive": true,
-  "status": "idle",
-  "msg": "R023 질문 답을 기다리는 중(대화가 커서 답이 오면 새 세션으로 처리) · 컨텍스트 33%",
-  "statusAt": "2026-12-10T16:38:33+09:00",
+  "status": "limit",
+  "msg": "Claude 사용 한도에 걸려 20:51에 다시 시작합니다. 그 사이 요청은 「대기」로 남습니다.",
+  "statusAt": "2026-12-10T16:53:35+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-10T16:52:35+09:00",
+      "kind": "limit",
+      "text": "사용 한도 — 20:51까지 쉼: PENDING R023 (「대기」로 돌림: R023)"
+    },
+    {
+      "at": "2026-12-10T16:52:34+09:00",
+      "kind": "error",
+      "text": "오류 응답으로 끝남 (ok false, 595초)"
+    },
     {
       "at": "2026-12-10T16:38:11+09:00",
       "kind": "error",
@@ -556,6 +566,14 @@
   ],
   "turns": [
     {
+      "at": "2026-12-10T16:42:38+09:00",
+      "what": "PENDING R023 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T16:52:34+09:00",
+      "ok": false,
+      "sec": 595
+    },
+    {
       "at": "2026-12-10T16:31:48+09:00",
       "what": "PENDING R023 · 강도 medium",
       "resume": true,
@@ -868,5 +886,5 @@
       "sec": null
     }
   ],
-  "watcherAt": "2026-12-10T16:38:17+09:00"
+  "watcherAt": "2026-12-10T16:42:38+09:00"
 }
