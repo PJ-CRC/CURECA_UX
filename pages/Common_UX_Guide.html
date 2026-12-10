@@ -44,7 +44,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Pretendard,-ap
 .gd-st{flex:none;display:inline-block;font-size:12px;font-weight:700;line-height:1.5;padding:0 6px;border-radius:999px;background:var(--surface);color:var(--ink-2)}
 .gd-st.wait{background:var(--wait-soft);color:var(--wait)}.gd-st.prog{background:var(--prog-soft);color:var(--prog)}.gd-st.bad{background:var(--red-soft);color:var(--red)}
 .gd-st.on{background:var(--ok-soft);color:var(--ok)}
-.gd-st.fix{background:var(--warn-soft);color:var(--warn);text-decoration:none}
 .gd-warn{margin:-8px 0 var(--gap);font-size:13px;color:var(--warn)}
 .gd-view{margin:0 0 var(--gap)}
 .gd-viewing:empty{display:none}
@@ -380,8 +379,7 @@ html.doc-ro #docNew,html.doc-ro #docImport{display:none!important}
         var making = all.filter(function(j){ return j.kind === 'guide' && j.status !== '완료'; });
         var jobs = making.filter(function(j){ return !j.docKind; });
         GEN.forEach(function(k){ $g('jobs-' + k).innerHTML = making.filter(function(j){ return j.docKind === k; }).map(jobChip).join(''); });
-        /* 가이드를 고친 뒤 Claude가 찾은 「고쳐야 할 화면」이 아직 반영 여부를 정하지 않은 채 남아 있으면 카드에 알린다 */
-        var fix = {}; all.forEach(function(j){ if (j.kind === 'guide-check' && j.status === '완료' && (j.items || []).length) fix[j.guide] = (fix[j.guide] || 0) + j.items.length; });
+        /* 「수정 반영 확인 n」 칩은 없앰(2026-12-10): 같은 화면의 [문서 수정] 숫자가 같은 찾기 결과를 보여 겹쳤다 */
         var setupKey = parseFig(d[2] && d[2].state && d[2].state.figmaUrl) || '';
         /* 작업 기준은 카테고리마다(UX가이드 포함, 2026-11-20) 이 PC의 모든 프로젝트(Figma 파일)에 같이 적용된다(서버가 등록된 모든 파일에 넣고, 새 프로젝트도 같은 문서를 쓴다).
            workKey = 서버에 보낼 기준 파일(작업 링크, 없으면 등록된 첫 프로젝트). 3단계 링크가 없어도 등록된 프로젝트가 있으면 적용할 수 있다 */
@@ -413,8 +411,8 @@ html.doc-ro #docNew,html.doc-ro #docImport{display:none!important}
         sel.disabled = !guides.length;
         $g('gdApply').disabled = !viewId || viewId === cur || !workKey;   // 작업 링크(파일)가 없으면 작업 기준을 정할 수 없다
         $g('gdBy2').textContent = viewId === cur && ap && ap.guideId === cur && ap.by ? '적용 · ' + String(ap.at || '').replace('T', ' ').slice(0, 16) : '';
-        /* 만드는 중인 가이드 · 가이드 수정 뒤 「고쳐야 할 화면」 확인이 남은 가이드는 선택 상자 옆에 작게 알린다 */
-        $g('gdJobs').innerHTML = jobs.map(jobChip).join('') + (viewId && fix[viewId] ? '<a class="gd-st fix" href="UX_Guide.html?g=' + encodeURIComponent(viewId) + '#fix">수정 반영 확인 ' + fix[viewId] + '</a>' : '');
+        /* 만드는 중인 가이드는 선택 상자 옆에 작게 알린다 */
+        $g('gdJobs').innerHTML = jobs.map(jobChip).join('');
         show(); fitPage();
         /* 기다리는 요청이 있는데 Claude가 감시하고 있지 않으면 알린다 */
         var w = d[2] && d[2].env ? d[2].env.watcherSec : null, waiting = making.some(function(j){ return j.status === '대기'; });

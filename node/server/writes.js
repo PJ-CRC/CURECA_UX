@@ -702,7 +702,16 @@ module.exports = function register(on, h) {
         const mf = path.join(C.protoRoot, nn(hit.proto), 'meta.json'), m = core.readJson(mf), ids = new Set(core.arr(hit.frames).map((x) => x && nn(x.nodeId)).filter(Boolean)), at = core.now();
         if (m && ids.size) { for (const fr of core.arr(m.frames)) if (fr && ids.has(nn(fr.nodeId))) fr.syncedAt = at; core.writeJson(mf, m); }
       } catch (e) {}
-    } else if (b.action === 'update' && hit && /^prototype/.test(nn(hit.kind)) && nn(hit.status) === '완료' && hit.proto && h.protoSnapshot) { try { h.protoSnapshot(nn(hit.proto)); } catch (e) {} }
+    } else if (b.action === 'update' && hit && /^prototype/.test(nn(hit.kind)) && nn(hit.status) === '완료' && hit.proto && h.protoSnapshot) {
+      try { h.protoSnapshot(nn(hit.proto)); } catch (e) {}
+      // UX 문서 변경 확인(2026-12-10, Prototype.html [선택한 것 반영 요청]): 끝나면 그 화면들의 「UX 문서 바뀜」은 지금까지 것을 본 것으로(api.js stale key doc:{nodeId})
+      if (nn(hit.kind) === 'prototype-edit' && /^\[UX 문서 변경 확인\]/.test(nn(hit.text)) && GID_RE.test(nn(hit.proto))) {
+        try {
+          const mf = path.join(C.protoRoot, nn(hit.proto), 'meta.json'), m = core.readJson(mf), at = core.now();
+          if (m) { m.ignore = m.ignore && typeof m.ignore === 'object' ? m.ignore : {}; for (const x of core.arr(hit.frames)) if (x && nn(x.nodeId)) m.ignore['doc:' + nn(x.nodeId)] = { at }; core.writeJson(mf, m); }
+        } catch (e) {}
+      }
+    }
     return { ok: true, job: hit };
   });
 
@@ -1260,8 +1269,13 @@ module.exports = function register(on, h) {
       const direct = isFiles && !hasRev && core.exists(path.join(T.guideRoot, 'work-rules.md'));
       let saved = '';
       if (direct) {
+        /* \uC6D0\uBCF8 \uD30C\uC77C\uC5D0 \uBC14\uB85C \uC4F0\uB294 \uBB38\uC11C\uB3C4 \uC218\uC815\uBCF8\uC744 \uB0A8\uAE34\uB2E4(2026-12-10): \uC608\uC804\uC5D0\uB294 2\uBD84 \uB4A4 \uC790\uB3D9 \uAE30\uB85D(auto)\uC73C\uB85C\uB9CC \uB0A8\uC544, \uB2E4\uB978 PC\uAC00 [\uC9C1\uC811 \uC218\uC815]\uC778\uC9C0 \uCC44\uD305 \u00B7 \uC694\uCCAD \uCC98\uB9AC\uC778\uC9C0 \uAC00\uB974\uC9C0 \uBABB\uD588\uB2E4 */
         const bom = /^\uFEFF/.test(String(core.readText(curAbs) || '')) ? '\uFEFF' : '';
+        h.keepFirst(path.join(T.guideRoot, gid), gm, file);
         core.writeText(curAbs, bom + md);
+        const rd = path.join(T.guideRoot, gid, 'rev'); saved = revName(rd);
+        core.writeText(path.join(rd, saved, ...file.replace(/\.\.\//g, '_up/').split('/')), md);
+        core.writeJson(path.join(rd, saved + '.json'), { rev: saved, by: nn(b.by), at: core.now(), note: '\uC9C1\uC811 \uC218\uC815: ' + nn(b.name), base: '', pc: C.pcName, req: '(\uC9C1\uC811 \uC218\uC815)', jobId: '', file, direct: true, orig: true });
       } else {
         const rd = path.join(T.guideRoot, gid, 'rev'); saved = revName(rd);
         if (isFiles) core.writeText(path.join(rd, saved, ...file.replace(/\.\.\//g, '_up/').split('/')), md);
@@ -1305,6 +1319,8 @@ module.exports = function register(on, h) {
       /* 요청한 사람(2026-12-08): 작업 · 요청 번호가 있으면 그 작업을 낸 사람, Claude가 번호 없이 고치면(채팅) 이 PC 작업자 */
       const reqBy = nn(b.by) !== 'Claude' ? nn(b.by) : (b.jobId ? require('./revwho').localBy()[nn(b.jobId)] : '') || meName();
       core.writeJson(path.join(rd, rev + '.json'), { rev, by: nn(b.by), reqBy, at: core.now(), note: nn(b.note), base: nn(b.base), pc: C.pcName, req: nn(b.request), jobId: nn(b.jobId), file, orig: true });
+      // 작업 번호 없이 저장한 것(Claude가 채팅 · 요청 처리 중 API로 저장): 어디서 생겼는지 붙인다 - 채팅이면 UX 문서에 알림(policy.js revOrigin, 2026-12-10)
+      if (!nn(b.jobId) && h.revOrigin) { const rj = path.join(rd, rev + '.json'); h.revOrigin(path.dirname(rd), Date.now()).then((o) => { const j = core.readJson(rj); if (j) core.writeJson(rj, Object.assign(j, o)); }).catch(() => {}); }
       core.syncWant();
       const out = h.readGuides(T); out.saved = rev; return out;
     }
@@ -1667,6 +1683,7 @@ module.exports = function register(on, h) {
         const nid = nn(x.nodeId);
         if (x.add) { if (m.pageFrames && Array.isArray(m.pageFrames.ids)) { if (!m.pageFrames.ids.includes(nid)) m.pageFrames.ids.push(nid); } else m.ignore[nid] = { at: core.now(), add: true }; }
         else if (x.gone) m.ignore[nid] = { at: core.now(), gone: true };
+        else if (x.doc) m.ignore['doc:' + nid] = { at: nn(x.at) || core.now() };   // UX 문서 바뀜(2026-12-10): 그 수정본까지 무시, 다시 고쳐지면 다시 뜬다
         else m.ignore[nid] = { at: nn(x.at) || core.now() };
       }
       core.writeJson(mf, m);

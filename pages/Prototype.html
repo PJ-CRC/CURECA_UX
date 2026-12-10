@@ -47,6 +47,14 @@ button{cursor:pointer}
 .stale .acts{display:flex;gap:6px;flex-wrap:wrap}
 .stale .hint{margin:6px 0 0;font-size:12px;opacity:.85}
 .stale[hidden]{display:none}
+/* 변경 확인(2026-12-10): 바뀐 것이 있을 때만 눌리는 단추 → 목록을 열어 보고 반영할지 정한다 */
+button.chip{border:0;font-family:inherit;cursor:pointer}
+button.chip:disabled{cursor:default}
+button.chip.warn:not(:disabled):hover{filter:brightness(.96);text-decoration:underline}
+.stale h4{margin:8px 0 2px;font-size:12.5px}
+.stale h4:first-child{margin-top:0}
+.stale .docs{margin:2px 0 0 20px;padding:0;list-style:disc;display:block;color:var(--ink-2)}
+.stale .docs li{margin:1px 0;font-size:12px;line-height:1.45}
 .scr{list-style:none;margin:0;padding:0}
 .scr button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;border-radius:7px;padding:5px 8px;font-size:13.5px;min-width:0}
 .scr button:hover{background:var(--surface-2)}
@@ -215,12 +223,12 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
     if (!renderScr.acc) { renderScr.acc = 1; accApply(); }
     var key = cur + '|' + JSON.stringify(P.stale || []) + '|' + (P.frames || []).length;
     if (renderScr.key === key) return; renderScr.key = key;
-    var stale = {}; (P.stale || []).forEach(function(s){ stale[s.nodeId] = s; });
+    var stale = {}; (P.stale || []).forEach(function(s){ var w = s.doc ? 'UX 문서가 바뀜' : 'Figma가 바뀜'; stale[s.nodeId] = stale[s.nodeId] && stale[s.nodeId] !== w ? 'Figma · UX 문서가 바뀜' : w; });
     var scr = (P.frames || []).filter(function(f){ return f.role !== 'ref'; });   // ref(상태 · 케이스 · 흐름 참고)는 화면 파일이 없다
     $('scrCount').textContent = scr.length + '개';
     var row = function(f, i){
       return '<li><button data-id="' + esc(f.nodeId) + '" class="' + (f.nodeId === cur ? 'on' : '') + '" title="' + esc(f.page + ' · ' + f.nodeId) + '"><span class="no">' + (i + 1) + '</span><span class="nm">' + esc(f.name) + '</span>' +
-        (f.nodeId === P.start ? '<span class="st">시작</span>' : '') + (stale[f.nodeId] ? '<span class="wn" title="Figma가 바뀜"></span>' : '') + '</button></li>';
+        (f.nodeId === P.start ? '<span class="st">시작</span>' : '') + (stale[f.nodeId] ? '<span class="wn" title="' + stale[f.nodeId] + '"></span>' : '') + '</button></li>';
     };
     /* 화면 ID 묶음: 이름에서 상태 꼬리(_Toast · (Remove) 등)와 끝 번호(-01-03)를 뗀 것(LI-TSS-PSI-SAM-01-03_Default → LI-TSS-PSI-SAM).
        묶음이 하나뿐이면 묶지 않는다. 지금 화면이 든 묶음은 늘 펼친다 */
@@ -252,13 +260,20 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
     $('pName').textContent = P.name;
     var busy = JOBS.filter(function(j){ return j.status === '대기' || j.status === '진행 중'; })[0];
     var st = (P.stale || []).length;
-    $('pChips').innerHTML = (busy ? '<span class="chip busy">' + (busy.kind === 'prototype-edit' ? '수정 중' : '맞추는 중') + ' · ' + esc(busy.status) + '</span>' : st ? '<span class="chip warn">갱신 필요 ' + st + '</span>' : '<span class="chip ok">최신</span>') +
-      '<span class="chip">' + esc(P.fileName || '') + '</span><span class="chip">' + esc(P.env || '') + '</span>' + (P.syncedAt ? '<span class="chip">맞춤 ' + esc(fmt(P.syncedAt)) + '</span>' : '');
-    $('stale').hidden = !st || !!busy;
+    /* 변경 확인(2026-12-10): Figma에서 바뀐 화면 + UX 문서(화면 정의서 · 연결 정책)가 바뀐 화면. 바뀐 것이 있으면 [변경 확인 n]이 눌리고,
+       눌러 목록을 본 뒤 반영할 것만 골라 요청한다(Figma → 맞추기, UX 문서 → 수정 요청). 없으면 눌리지 않는 「변경 없음」 */
+    var chk = busy ? '<span class="chip busy">' + (busy.kind === 'prototype-edit' ? '수정 중' : '맞추는 중') + ' · ' + esc(busy.status) + '</span>'
+      : '<button type="button" class="chip ' + (st ? 'warn' : 'ok') + '" id="chkBtn" aria-expanded="' + (!!st && render.open) + '" aria-controls="stale"' + (st ? ' title="바뀐 화면 · 문서를 보고 반영할지 정합니다"' : ' disabled') + '>' + (st ? '변경 확인 ' + st : '변경 없음') + '</button>';
+    var chips = chk + '<span class="chip">' + esc(P.fileName || '') + '</span><span class="chip">' + esc(P.env || '') + '</span>' + (P.syncedAt ? '<span class="chip">맞춤 ' + esc(fmt(P.syncedAt)) + '</span>' : '');
+    if (render.ch !== chips) { render.ch = chips; $('pChips').innerHTML = chips; }
+    $('stale').hidden = !st || !!busy || !render.open;
     /* 5초마다 다시 그려도 내용이 같으면 그대로 둔다(누르는 중인 버튼이 바뀌어 클릭이 사라지지 않게) */
-    /* 항목마다 체크: 고쳐짐 · 없어짐은 기본 체크, 화면 추가됨은 같은 페이지의 관계없는 프레임일 수 있어 기본 체크 안 함 */
-    var sh = st && !busy ? '<b>Figma에서 바뀐 화면이 있습니다</b><ul>' + P.stale.map(function(s, i){ return '<li><label><input type="checkbox" class="w-only" data-i="' + i + '"' + (s.add ? '' : ' checked') + '><span>' + esc(s.name) + ' — ' + esc(s.why) + (s.at ? ' (' + esc(fmt(s.at)) + ')' : '') + '</span></label></li>'; }).join('') +
-      '</ul><div class="acts"><span data-wbm></span><button class="btn warn w-only" id="syncBtn">선택한 것만 반영</button><button class="btn w-only" id="ignoreBtn">선택한 것 무시</button></div><p class="hint">무시한 화면은 목록에서 빠집니다. 그 화면이 Figma에서 다시 바뀌면 다시 보입니다.</p>' : '';
+    /* 항목마다 체크: 고쳐짐 · 없어짐은 기본 체크, 화면 추가됨은 같은 페이지의 관계없는 프레임일 수 있어, UX 문서 바뀜은 화면에 영향이 없을 수 있어 기본 체크 안 함 */
+    var li = function(s){ var i = P.stale.indexOf(s); return '<li><label><input type="checkbox" class="w-only" data-i="' + i + '"' + (s.add || s.doc ? '' : ' checked') + '><span>' + esc(s.name) + ' — ' + esc(s.why) + (s.at ? ' (' + esc(fmt(s.at)) + ')' : '') + '</span></label>' +
+      (s.doc ? '<ul class="docs">' + (s.docs || []).map(function(d){ return '<li>' + esc(d.docTitle) + ' · ' + esc(String(d.file || '').split('/').pop().replace(/\.md$/i, '')) + ' - ' + esc(String(d.note || '').replace(/^직접 수정\(자동 기록[^)]*\):?\s*/, '').slice(0, 120)) + (String(d.note || '').length > 120 ? '…' : '') + ' (' + esc(d.by || '') + (d.at ? ' · ' + esc(fmt(d.at)) : '') + ')</li>'; }).join('') + '</ul>' : '') + '</li>'; };
+    var fg = st ? P.stale.filter(function(s){ return !s.doc; }) : [], dg = st ? P.stale.filter(function(s){ return s.doc; }) : [];
+    var sh = st && !busy ? (fg.length ? '<h4>Figma에서 바뀐 화면</h4><ul>' + fg.map(li).join('') + '</ul>' : '') + (dg.length ? '<h4>UX 문서가 바뀐 화면</h4><ul>' + dg.map(li).join('') + '</ul>' : '') +
+      '<div class="acts"><span data-wbm></span><button class="btn warn w-only" id="syncBtn">선택한 것 반영 요청</button><button class="btn w-only" id="ignoreBtn">선택한 것 무시</button></div><p class="hint">Figma 화면은 맞추기로, UX 문서 변경은 수정 요청으로 보냅니다(Claude가 문서를 보고 프로토타입에 반영할 것이 있는지 정합니다). 무시한 항목은 목록에서 빠지고, 다시 바뀌면 다시 보입니다.</p>' : '';
     if (render.sh !== sh) { render.sh = sh; $('stale').innerHTML = sh; }
     $('flowSec').hidden = !P.text; $('flow').textContent = P.text || '';
     /* 팀 공유(2026-11-30): 내 것은 [팀에 공유] · [다시 공유] · [공유 해제], 다른 PC가 공유한 것은 보기 전용(수정 요청 · 맞추기 · 지우기 없음) */
@@ -278,13 +293,21 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
   }
   function picked(){ return Array.prototype.slice.call($('stale').querySelectorAll('input[data-i]:checked')).map(function(c){ return P.stale[+c.dataset.i]; }).filter(Boolean); }
   document.addEventListener('click', function(e){
-    if (e.target.closest('#syncBtn')) {
-      var sel = picked(); if (!sel.length) { toast('반영할 화면을 골라 주세요'); return; }
-      post('/api/jobs', { action: 'add', kind: 'prototype-sync', fileKey: P.fileKey, proto: P.id, name: P.name, text: 'Figma에서 바뀐 화면 맞추기: ' + sel.map(function(s){ return s.name + (s.add ? '(추가됨)' : s.gone ? '(없어짐)' : ''); }).join(', '), frames: sel, by: store('cux.user') || '' })
-        .then(function(d){ toast(d.job.id + ' Figma 맞추기를 요청했습니다(' + sel.length + '개)'); load(); }, function(err){ toast('요청 실패: ' + err.message); });
+    if (e.target.closest('#chkBtn')) {
+      render.open = !render.open; render(); if (render.open) $('stale').scrollIntoView({ block: 'nearest' });
+    } else if (e.target.closest('#syncBtn')) {
+      var all = picked(); if (!all.length) { toast('반영할 항목을 골라 주세요'); return; }
+      var by = store('cux.user') || '', sel = all.filter(function(s){ return !s.doc; }), dsel = all.filter(function(s){ return s.doc; }), reqs = [];
+      if (sel.length) reqs.push(post('/api/jobs', { action: 'add', kind: 'prototype-sync', fileKey: P.fileKey, proto: P.id, name: P.name, text: 'Figma에서 바뀐 화면 맞추기: ' + sel.map(function(s){ return s.name + (s.add ? '(추가됨)' : s.gone ? '(없어짐)' : ''); }).join(', '), frames: sel, by: by }));
+      /* UX 문서 바뀜 → 수정 요청(prototype-edit) 하나: 화면마다 바뀐 문서 · 메모. 반영할 것이 없으면 Claude가 note에 그렇게 남긴다(prototype.md) */
+      if (dsel.length) reqs.push(post('/api/jobs', { action: 'add', kind: 'prototype-edit', fileKey: P.fileKey, proto: P.id, name: P.name + ' · UX 문서 변경 확인', by: by,
+        frames: dsel.map(function(s){ return { nodeId: s.nodeId, name: s.name }; }),
+        text: '[UX 문서 변경 확인] 아래 화면의 UX 문서가 바뀌었습니다. 바뀐 내용이 프로토타입 동작 · 글자에 영향이 있으면 고치고, 없으면 고치지 말고 note에 그렇게 적어 주세요.\n' +
+          dsel.map(function(s){ return '- ' + s.name + ': ' + (s.docs || []).map(function(d){ return d.docTitle + ' ' + String(d.file || '').split('/').pop() + ' (' + d.rev + ') ' + (d.note || ''); }).join(' / '); }).join('\n') }));
+      Promise.all(reqs).then(function(ds){ toast(ds.map(function(d){ return d.job.id; }).join(' · ') + ' 요청했습니다'); render.open = false; load(); }, function(err){ toast('요청 실패: ' + err.message); });
     } else if (e.target.closest('#ignoreBtn')) {
-      var ig = picked(); if (!ig.length) { toast('무시할 화면을 골라 주세요'); return; }
-      post('/api/prototypes', { action: 'ignore', id: P.id, items: ig.map(function(s){ return { nodeId: s.nodeId, at: s.at || '', add: !!s.add, gone: !!s.gone }; }) })
+      var ig = picked(); if (!ig.length) { toast('무시할 항목을 골라 주세요'); return; }
+      post('/api/prototypes', { action: 'ignore', id: P.id, items: ig.map(function(s){ return { nodeId: s.nodeId, at: s.at || '', add: !!s.add, gone: !!s.gone, doc: !!s.doc }; }) })
         .then(function(){ toast(ig.length + '개를 무시했습니다'); render.sh = null; load(); }, function(err){ toast('무시하지 못했습니다: ' + err.message); });
     }
   });

@@ -23,6 +23,8 @@ const H = () => C.histDir;
 const MAX_FAILS = 3, EVERY = 5000;
 // 충돌 때 파일 종류(2026-12-08): GEN = PC가 저절로 다시 만드는 파일(감시 상태 · Azure 일정 연결 정보), HUMAN = 사람이 쓴 문서(UX 문서 · 회의록, 팀 경로 포함)
 const GEN = /^(agents\/[^/]+\.json|(teams\/[a-z][a-z0-9-]{1,31}\/)?config\/azure_shared\.json)$/;
+// VIEW = 규칙 저장소의 다시 만드는 보기(논의 리스트 discussions/list.md, 2026-12-10): 겹치면 알림 · 진 쪽 사본 없이 합친 뒤 DS 파일에서 다시 만든다
+const VIEW = /^((?:teams\/[a-z][a-z0-9-]{1,31}\/)?guides\/discussions)\/list\.md$/;
 const HUMAN = /^(?:teams\/([a-z][a-z0-9-]{1,31})\/)?(guides|minutes)\/(.+)$/;
 class Done extends Error {}
 
@@ -92,11 +94,12 @@ async function pullMerge(id) {
   if (/would be overwritten|commit your changes or stash|untracked working tree files/i.test(r.out)) done(false, '이 PC에서 고치는 중인 파일과 겹쳐 다음 차례에 받습니다');   // 아무것도 바뀌지 않음
   const files = (await git(['-c', 'core.quotePath=false', 'diff', '--name-only', '--diff-filter=U'])).out.split('\n').map((x) => x.trim()).filter(Boolean);
   if (!files.length) { await git(['merge', '--abort']); done(false, '받기(합치기) 실패: ' + last(r.out)); }
-  const tag = stamp() + '_' + slug(), lines = [], human = [];
+  const tag = stamp() + '_' + slug(), lines = [], human = [], views = [];
   for (const f of files) {
     let kept = '';
     // PC가 다시 만드는 파일(GEN)은 진 쪽 사본 · 충돌 기록을 남기지 않는다 - 다음 갱신 때 다시 만들어지고, 쌓이던 사본이 전부 이것이었다(2026-12-08)
-    const gen = GEN.test(f);
+    const vm = VIEW.exec(f); if (vm) views.push(vm[1]);
+    const gen = GEN.test(f) || !!vm;
     const t = gen ? { code: 1 } : await git(['checkout-index', '--stage=' + lose, '--temp', '--', f]);
     if (!t.code && t.out) {
       const tmp = path.join(H(), t.out.split('\t')[0]), dst = path.join(H(), 'conflicts', 'kept', tag, ...f.split('/'));
@@ -118,6 +121,8 @@ async function pullMerge(id) {
       core.syncWant();   // 기록 · 진 쪽 파일을 바로 올리게
     } catch (e) {}
   }
+  // 다시 만드는 보기는 합친 DS 파일로 다시 만든다(다음 동기화 때 올라감)
+  for (const d of views) { try { spawnSync(process.execPath, [path.join(__dirname, '..', 'ds-list.js'), '--dir', path.join(H(), ...d.split('/'))], { windowsHide: true, timeout: 30000 }); core.syncWant(); } catch (e) {} }
   if (human.length) conflictNotice(human, whoWin, tag);
   log(`깃 동기화 충돌 ${files.length}개 → ${whoWin} 것으로 맞춤` + (human.length ? ` (사람이 쓴 문서 ${human.length}개 - 알림을 남김)` : ''));
 }
@@ -128,7 +133,9 @@ function conflictNotice(list, whoWin, tag) {
   const byTeam = new Map(); for (const x of list) { if (!byTeam.has(x.team)) byTeam.set(x.team, []); byTeam.get(x.team).push(x); }
   for (const [team, xs] of byTeam) {
     const g = xs.find((x) => x.area === 'guides'), doc = g ? g.rest.split('/')[0] : '';
-    const link = g ? 'UX_Guide.html?g=' + encodeURIComponent(doc) : 'Work.html?tab=minutes';
+    // 규칙 저장소 중 일정/작업 탭에서 보는 폴더(논의 대상 · 작업대기 · 작업 기록)는 그 탭으로 - UX 문서 화면에는 없어 「찾지 못함」이 됐다(2026-12-10)
+    const TAB = { discussions: 'decisions', pending: 'backlog', 'work-logs': 'worklogs' };
+    const link = g ? (TAB[doc] ? 'Work.html?tab=' + TAB[doc] : 'UX_Guide.html?g=' + encodeURIComponent(doc)) : 'Work.html?tab=minutes';
     const winner = whoWin === '이 PC' ? `${C.pcName}에서 고친 내용` : `다른 PC에서 고친 내용(${C.pcName}이 받음)`;   // 모든 PC가 보는 알림이라 「이 PC」 대신 PC 이름
     const body = xs.slice(0, 10).map((x) => `- ${x.area}/${x.rest}: ${winner}으로 맞춤` + (x.kept ? ` · 진 쪽 내용: .history/${x.kept}` : x.how === '지움' ? ' · 한쪽에서 지운 파일' : '')).join('\n')
       + (xs.length > 10 ? `\n- 그 밖 ${xs.length - 10}개` : '') + '\n\n두 PC가 거의 같은 때 같은 파일을 고쳐 한쪽 내용만 남았습니다. 진 쪽 내용을 열어 보고 빠진 것이 있으면 다시 넣어 주세요.';
