@@ -1,5 +1,5 @@
 {
-  "at": 1796886845439,
+  "at": 1796887420470,
   "pc": "BREX_06",
   "by": "최고관리자",
   "data": {
@@ -21687,7 +21687,7 @@
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17452"
       ]
     ],
-    "fzc": 5,
+    "fzc": 9,
     "kids": [
       {
         "row": 3,
@@ -22090,7 +22090,7 @@
         ]
       }
     ],
-    "at": 1796886845436,
+    "at": 1796887420467,
     "readonly": true,
     "azure": true,
     "wbs": true,
