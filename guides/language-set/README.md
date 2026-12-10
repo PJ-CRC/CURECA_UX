@@ -27,7 +27,7 @@
 | [Test Management](db/test-management.md) | 63 | 59 | 4 | TMG |
 | [Sample Tracking](db/sample-tracking.md) | 120 | 111 | 9 | SPT |
 | [Inventory](db/inventory.md) | 100 | 77 | 23 | IVT |
-| [Profile](db/profile.md) | 27 | 27 | 0 | CPW |
+| [Profile](db/profile.md) | 36 | 33 | 3 | CPW |
 | [Account Setting](db/setting-account.md) | 77 | 72 | 5 | STN |
 | [Protocol Setting](db/setting-protocol.md) | 111 | 109 | 2 | STN |
 | [Policy Setting](db/setting-policy.md) | 94 | 78 | 16 | STN |
