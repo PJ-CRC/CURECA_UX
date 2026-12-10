@@ -236,6 +236,12 @@ started: 2026-12-10
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | #0 「최초 진입 후, 데이터 로딩 시 스켈레톤 화면 노출 / 참고 : TI-STA-05_Skeleton」 (가리키는 정의 없음) | #0 「최초 진입 후 데이터를 불러오는 동안 Skeleton 노출 (공통 UX 참고 : COMM-5-k Type 2 Skeleton)」 | | 네 화면 #0 | POL-STA-001 규칙 6, COMM-5-k Type 2 | T 단독 | - | |
+| C2 | Run-time Chart #1 Tab에 Error Rate Trend 노출 조건 없음 | #1 노출 조건 「Error Rate Trend는 User Type이 Service일 때만 노출」 (Error Rate Chart #1과 같은 문장, 1단계 답 Q3) | | Instrument Run-time - Chart (TI-STA-05-01) #1 (Table은 1단계 답 Q11대로 같은 설명) | POL-STA-001 규칙 3 | T 단독 | O | |
+| C3 | 기본 화면 예시 조회 기간: Run-time 2026-01-01 ~ 2026-01-07 (7일), Error Rate Monthly 2026-01 ~ 2026-07 | 기본 화면 예시를 Daily · 전일 기준 최근 14일로 (X축 · 표 열도 14일) | | 네 화면 #4 · #3-1 · #2-1 화면 예시 | POL-STA-002 규칙 1 | T 단독 | - | |
+| C4 | Monthly → Daily로 바꾸면 시작월 1일 ~ 종료월 말일로 바꾸고, 90일을 넘으면 종료월 말일 기준으로 역산 | 종료일은 종료월 말일과 어제 중 이른 날짜, 90일(종료일 포함)을 넘으면 종료일 기준으로 거꾸로 세어 90일만 | | Instrument Run-time - Chart (TI-STA-05-01) #4 · Instrument Error Rate - Chart (TI-STA-06-01) #4 (Table은 1단계 답 Q11 · 뒤 단계용 확인 항목 9대로 같은 설명) | POL-STA-002 규칙 3 · 4 | T 단독 | O | |
+| C5 | 합계 · 표 · Legend 항목 「마스터 코드 순서」 | Common UX 정렬 규칙대로(Module은 Common UX Module 노출 순서), 정렬 규칙이 없는 항목은 오름차순 | | TI-STA-05-01 #3-4 · #5, TI-STA-05-02 #1 · #2-2, TI-STA-06-01 #3-4 · #5, TI-STA-06-02 #1 · #2-2 | POL-STA-003 규칙 10 | T 단독 | O | |
+| C6 | Legend를 모두 해제하면 안내 문구 「Please select one or more legends.」만 노출 | 안내 문구를 노출하고 차트 범례 영역을 숨김 | | Instrument Run-time - Chart (TI-STA-05-01) #5 · Case 2, Instrument Error Rate - Chart (TI-STA-06-01) #5 · Case 2 | POL-STA-003 규칙 3 | T 단독 | O | |
 
 ## 검토 질의
 
