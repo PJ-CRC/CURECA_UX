@@ -11,8 +11,13 @@ author: 이상헌
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin, User]
 policies: [POL-INV-001, POL-INV-002, POL-INV-003, POL-INV-005, POL-EQP-009]
-basis:         # 화면 기준: 4단계 UX 확정 때 적음
+basis: 2026-12-10 13:50 · history 6f33042f1
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-10 10:19
+  policy: CURECA 정책서 @2026-12-10 10:55
+  glossary: 기준데이터 @2026-12-10 10:56
+  screens: 화면 정의서 @2026-12-10 13:18
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4122-3540
 ---
