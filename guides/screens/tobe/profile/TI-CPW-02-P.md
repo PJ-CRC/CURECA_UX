@@ -185,7 +185,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | General | 화면 1 · 케이스 Case 1-1 | LID-STN-197 |
 | Change Password | 화면 1 | LID-CPW-001 |
 | Current Password | 화면 1-1 · 케이스 Case 1-2 · Case 2-1 | LID-CPW-002 |
-| Enter your current password | 화면 1-1 · 케이스 Case 1-2 | |
+| Enter your current password | 화면 1-1 · 케이스 Case 1-2 | LID-CPW-003 |
 | New Password | 화면 1-2 · 케이스 Case 1-2 · Case 2-2 | LID-LOG-013 |
 | Please enter a valid password | 화면 1-2 · 케이스 Case 1-2 | LID-LOG-014 |
 | Password Rules | 디스크립션 1-3 · 케이스 Case 3-1 | LID-LOG-015 |
