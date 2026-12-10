@@ -145,7 +145,7 @@ figma:
   - Module 단위 선택 시 노출 데이터
   - Unit 단위 선택 시 노출 데이터
   - <span style="color:red">Legend 항목은 Common UX 정렬 규칙대로 노출 (정렬 규칙이 없으면 오름차순)</span>
-- 케이스 참고 : TI-STA-05-01/Case > Case 2, TI-STA-05-01/Case > Case 3, TI-STA-05-01/Case > Case <span style="color:red">5</span>, TI-STA-05-01/Case > Case 4
+- 케이스 참고 : TI-STA-05-01/Case > Case 2, TI-STA-05-01/Case > Case 3, TI-STA-05-01/Case > Case <span style="color:red">8</span>, TI-STA-05-01/Case > Case 4, TI-STA-05-01/Case > Case 5, TI-STA-05-01/Case > Case 6, TI-STA-05-01/Case > Case 7
 - 공통 UX 참고 : COMM-5-h, COMM-5-q, COMM-5-s
 - 정책 참고 : POL-STA-003
 
@@ -190,18 +190,6 @@ figma:
 #### 1-1. Module 선택 시
 
 #### 1-2. Unit 선택 시
-
-### Case <span style="color:red">5</span>. Module 단위 선택 시 노출 데이터
-
-- 디스크립션 번호 : 5
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본 (원본 번호 Case 3, 같은 번호가 두 번 있어 뒤의 것을 끝 번호 다음으로)
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
-
-#### 5-1. Legend Module에서 Module Type 선택
-
-- Legend에서 Module 선택 시 Module 단위 <span style="color:red">Legend</span> 선택 가능
-- <span style="color:red">Dropdown</span>을 통한 Module Type 선택 필요
-- Module Type 선택 시 N대의 <span style="color:red">Module 이름</span> 노출 및 다중 선택
 
 ### Case 4. Unit 단위 선택 시 노출 데이터
 
