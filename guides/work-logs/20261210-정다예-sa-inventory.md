@@ -110,6 +110,87 @@ started: 2026-12-10
 
 ## 근거
 
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-STA-001 | 정책 `cids`에 TI-STA-07-01 · 07-02가 있음 | O | 두 화면 #0 User Type · Skeleton, Chart #1 Tab · #2 Chart / Table | 규칙 2 「Statistical Analysis는 T-IOS에서만 보이며, Service, Admin, User 모두 볼 수 있음.」 / 규칙 4 「… Instrument·Inventory·Event에 들어오면 첫 번째 Tab이 선택됨.」 / 규칙 5 「View는 Chart와 Table 중 하나를 고름. 처음에는 Chart가 선택됨.」 / 규칙 6 「Instrument, Inventory, Event 화면은 처음 들어와 데이터를 불러오는 동안 Skeleton 화면을 보여 줌.」 |
+| 1 | 정책 | POL-STA-002 | 정책 `cids`에 TI-STA-07-01 · 07-02가 있음 | O | Chart #4 Date Range (Table은 Q13 답대로 같은 설명) | 정의 「Daily 1일 ~ 90일(3개월), 어제까지, 오늘과 미래 날짜 비활성 / Monthly 1개월 ~ 12개월(1년), 당월까지, 미래 월 비활성, 오늘을 포함한 이후 날짜는 집계하지 않음」 / 규칙 1 「기본값은 Daily, 전일 기준 최근 14일」 / 규칙 2 「Daily에서 Monthly로 바꾸면 고른 일자의 연·월을 기준으로 월 단위로 넓혀 이어받음」 / 규칙 3 「Monthly에서 Daily로 바꾸면 시작월 1일부터 종료월 말일까지로 바꿔 이어받음. 단, … 종료일은 "종료월 말일"과 "어제" 중 이른 날짜임.」 / 규칙 4 「Daily 최대 조회 한도(90일, 종료일 포함)를 넘으면 종료일을 기준으로 거꾸로 세어 최대 90일만 보여 줌」 / 규칙 5 「조회 기간을 바꾸면 화면에 바로 반영함」 |
+| 1 | 정책 | POL-STA-003 | 정책 `cids`에 TI-STA-07-01 · 07-02가 있음 | O | 두 화면 Legend · [Export], Chart #3-3 · #3-4 Y축 · #3-5 Tooltip, Table #2 · #2-2 | 정의 「Inventory: Legend 구분 Consumable / Reagent, 기본값 Consumable, 첫 번째 항목 하나 선택」 / 규칙 4 「Usage & Cost Trend의 Legend는 하나만 고르며, 최소 1개가 선택되어 있어야 함 (모두 해제 불가).」 / 규칙 5 「Filter Options를 바꾸면 차트와 표에 바로 반영함.」 / 규칙 6 「Table에서 조회 기간 열이 8개 이상이거나 표 너비가 화면을 넘으면 가로 스크롤을 만듦. … 실제 값이 0이면 생략하지 않고 0으로, 데이터가 없으면 '-'로 보여 줌.」 / 규칙 7 「[Export]를 누르면 화면에 보이는 데이터를 .csv 파일로 내보냄. 파일에는 Legend 설정값, 필터 조건, 집계 결과 등 화면에 보이는 데이터를 모두 담음. 파일 형식과 저장 방식은 POL-COM-006을 따름(T-IOS는 웹 브라우저 다운로드로 바로 내려받음).」 / 규칙 8 「Chart에서 마우스를 올리면 그 시점의 상세 데이터를 Tooltip으로 보여 줌. Y축 최솟값은 0으로 고정함.」 / 규칙 10 「… Legend 항목은 Common UX의 정렬 규칙을 따르고, 정렬 규칙이 없는 항목은 오름차순으로 보여 줌.」 |
+| 1 | 정책 | POL-STA-006 | 정책 `cids`에 TI-STA-07-01 · 07-02가 있음 | O | 두 화면 #0 산출식 · 합계 표 · 차트 · 단위 · Legend | 정의 「Usage & Cost Trend: Inventory Usage History와 같은 이력. Instrument가 Consumable·Reagent를 쓰고 폐기한 시점에 Barcode, Usage, Date/Time 단위로 남긴 행 / 단위 사용량, 비용」 (한 줄 단위는 DS-0061 논의 중) / 규칙 4 「Usage & Cost Trend는 사용량 합(Total Usage)을 세로 막대로, 비용 합(Total Cost)을 꺾은선으로 함께 보여 줌. 비용은 Cost Setting에 입력한 단가로 계산하고 통화는 Cost Setting에서 고른 통화를 따름」 / 규칙 7 「Cost Setting에 단가가 없는 Consumable·Reagent는 Legend에서 고를 수 없도록 비활성으로 보여 줌.」 / 규칙 8 「사용량 단위는 count임. 품목별 세부 단위(예: sets, ea)는 Tooltip이나 Table에서 보여 줌.」 |
+| 1 | 정책 | POL-TST-003 | 정책 `cids`에 TI-STA-07-01 · 07-02가 있음 | O | 두 화면 비용 단위 | 규칙 1 「통화는 KRW, USD, EUR, GBP 중 하나이며 기본값은 USD임. 통화를 바꾸면 모든 단가 표시에 반영함.」 |
+| 1 | 정책 | POL-INV-006 | 정책 `cids`에 TI-STA-07-01 · 07-02가 있음 | O | 두 화면 #0 산출식 | 정의 「Usage History 기록: Instrument가 그 품목을 폐기(Dispose)한 때. 사용 완료, 최대 사용 횟수 초과, Expiration Date 경과로 인한 폐기 모두」 / 규칙 1 「Usage History는 폐기할 때만 기록함. 사용 후 Storage나 Trolley로 반환할 때는 기록하지 않음.」 / 규칙 2 「Unit + Barcode + Usage + Date/Time 단위로 한 줄을 만듦」 (DS-0061) / 규칙 8 「Statistical Analysis의 Usage & Cost Trend는 이 이력을 씀」 |
+| 1 | 정책 | POL-COM-006 | 정책 `cids`에 TI-STA-07-01 · 07-02가 있음 | O | 두 화면 [Export] | 규칙 1 「내보내는 파일은 모두 .csv 형식임.」 / 규칙 3 「T-IOS는 [Export]를 누르면 웹 브라우저 다운로드로 바로 내려받음(저장 경로를 고르지 않음). 저장 위치는 브라우저 설정을 따름」 |
+| 1 | 정책 | POL-EQP-005 · POL-EQP-010 | POL-STA-001 · 006이 가리킴 | - | | (Run-time · Error Rate 산출이라 Inventory 통계에 쓰이지 않음) |
+| 1 | 정책 | POL-STA-005 | POL-STA-002가 가리킴 | - | | (Test Forecasting 정책이라 쓰이지 않음) |
+| 1 | 정책 | POL-TST-004 | POL-TST-003이 가리킴 | - | | (추출 장치 할당이라 쓰이지 않음) |
+| 1 | 정책 | POL-SYS-004 | POL-COM-006이 가리킴 | - | | (Log 내보내기 · L-IOS 파일 위치라 쓰이지 않음) |
+| 1 | 기준 자료 | `policy/permission-matrix.csv` | POL-STA-001 `data`, 0번 User Type 확인 | O | 두 화면 #0 User Type | Statistical Analysis · All: Service O, Admin O, User O, 제품 제한 T-IOS만 (확정). asis `user_type` [Service, Admin, User]와 같음 |
+| 1 | 기준 자료 | `glossary/status-values.csv` | POL-STA-003 · 006 `data` | - | | (Inventory 통계 화면에 상태값이 나오지 않음) |
+| 1 | 기준 자료 | `glossary/modules.csv` · `module-units.csv` | POL-STA-006 `data` | - | | (화면에 Module · Unit이 나오지 않음) |
+| 1 | 기준 자료 | `glossary/consumables.csv` | Legend 품목 (화면 본문 · Case 2) | O | 두 화면 Legend 품목 · 사용량 세부 단위 | 구분 Consumable (UI 표기): Wide Bore Tip · 1000 μL Tip · 300 μL Tip · Empty Standard Tube · MM Tube · PCR Plate · Sealing Film · 96-DWP · Stool Swab / Reagent 전처리 시약: PBS Standard Tube · Saline Standard Tube · Prelyser Standard Tube · PBS Tub · Saline Tub · LB Tub (Prep) / Reagent 추출 시약 제품명: STARMag M96 Kit · STARMag Universal Cartridge Kit. 수량 단위 칸(예 `96 ea/rack`) |
+| 1 | 기준 자료 | `glossary/pcr-reagents.csv` | Legend Reagent PCR 제품 (화면 본문 · Case 2) | O | 두 화면 Legend Reagent PCR 제품 | 제품명 (UI 표기) 30종(화면 예시 10종 모두 있음). STI-12는 `Anyplex™II STI-12 Detection`으로 적혀 있음(요청자 확인 Q17). 수량 단위 `100 rxns/set` 등 |
+| 1 | 기준 자료 | `glossary/test-items.csv` | 반영 대기 TI-STA-07-01-R07 | O | Legend Reagent PCR 제품 이름 | STI-12 제품명 (UI 표기) 「Anyplex™ II STI-12 Detection」 (요청자 확인 Q17) |
+| 1 | 논의 대상 | DS-0019 (종료) | 반영 대기 TI-STA-07-01-R13 · 07-02-R07 | O | 두 화면 [Export] | POL-COM-006 규칙 3으로 반영됨 (위 POL-COM-006 줄) |
+| 1 | 논의 대상 | DS-0059 (종료) | `cids`에 TI-STA-07-01 · 07-02 | O | 두 화면 [Export] | POL-STA-003 규칙 7이 이미 고쳐짐 (위 POL-STA-003 줄) |
+| 1 | 논의 대상 | DS-0061 (논의 중, 이 작업이 만듦) | 2단계 대조 | O | 두 화면 #0 산출식 | 요청자 확인 Q16 답대로 |
+| 1 | Common UX | COMM-5-k Type 2 Skeleton | 반영 대기 TI-STA-07-01-R10 (요청자 답 Q14) · POL-STA-001 규칙 6 | O | 두 화면 #0 | 조건 「화면 가운데에 아이콘과 안내 문구 노출」 「안내 문구는 Skeleton이 적용되는 화면 공통 Title: Loading data... Sub: Please wait a moment while we load your content.」 |
+| 1 | Common UX | COMM-5-v Type 4 Table Tooltip | 관련 자료 없는 요소(Tooltip 보이는 항목) | O | Chart #3-5 Tooltip | 조건 「마우스 아웃(Roll-out) 시 즉시 제거」 「항목 앞 아이콘은 필요할 때만 표시」 |
+
+- Alert · Toast: 두 화면 디스크립션에 Alert · Toast 코드가 없음 (카탈로그 대조 해당 없음)
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 없는 것 (정책 / 기준데이터) | Common UX Type (COMM 번호 / 없음) | 2단계 처리 (C 번호 · Q 번호 / 3단계 요소 결정으로) |
+| --- | --- | --- | --- |
+| Usage & Cost Trend - Chart (TI-STA-07-01) #3-2 X축 날짜 라벨이 겹칠 때 | 정책 · 기준데이터 | 없음 (Common UX에 차트 Type 없음) | 3단계 요소 결정으로 |
+| Usage & Cost Trend - Chart (TI-STA-07-01) #3-3 · #3-4 Y축 최댓값 (최솟값 0만 POL-STA-003 규칙 8) | 정책 · 기준데이터 | 없음 | 3단계 요소 결정으로 |
+| Usage & Cost Trend - Chart (TI-STA-07-01) #3-5 Tooltip에 보이는 항목 (POL-STA-003 규칙 8은 「그 시점의 상세 데이터」만) | 정책 | COMM-5-v Type 4 | 3단계 요소 결정으로 |
+| Usage & Cost Trend - Chart (TI-STA-07-01) #3 · #3-1 데이터가 없을 때 차트 · 합계 표 | 정책 · 기준데이터 | 없음 | Q2 |
+| 두 화면 Legend Dropdown 분류 이름 (Consumable · Reagent 아래 묶음) | 기준데이터 (consumables.csv 구분은 한국어 원본 시트 이름만) | 없음 | 3단계 요소 결정으로 |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 요건 1 · 두 화면 #0 User Type | 정책에 있음 | permission-matrix.csv Statistical Analysis All, POL-STA-001 규칙 2 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · 두 화면 #0 산출식 한 줄 단위 | 정책을 바꿔야 함 (정책끼리 다름: POL-STA-006 정의 Barcode · Usage · Date/Time ↔ POL-INV-006 규칙 2 Unit + Barcode + Usage + Date/Time) | POL-STA-006 정의, POL-INV-006 규칙 2 · 8 | 정책 수정 범위 1, DS-0061, 요청자 확인 Q16 |
+| 요건 1 · 두 화면 #0 Skeleton | 정책에 있음 | POL-STA-001 규칙 6, COMM-5-k Type 2 (반영 대기 R10, Q14) | 3단계에서 반영 대기 값대로 |
+| 요건 1 · Chart #1 Tab · #2 Chart / Table 기본값 | 정책에 있음 | POL-STA-001 규칙 4 · 5 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · Chart #3 · #3-1 · #3-5 차트 모양 · 합계 | 정책에 있음 | POL-STA-006 규칙 4 (#2 글은 반영 대기 R09) | 3단계에서 정책 ID로 이음 |
+| 요건 1 · Chart #3-3 · #3-4 Y축 최솟값 0, #3-5 Tooltip | 정책에 있음 | POL-STA-003 규칙 8 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · 두 화면 비용 통화 · 사용량 단위 · 단가 없는 품목 비활성 | 정책에 있음 (기존 화면과 다른 곳은 반영 대기 R03 · R04 · R06, 1단계 답 Q4 · Q5 · Q6) | POL-STA-006 규칙 4 · 7 · 8, POL-TST-003 규칙 1 | 3단계에서 반영 대기 값대로 |
+| 요건 1 · Chart #4 Date Range 기간 · 기본값 · Daily → Monthly | 정책에 있음 | POL-STA-002 정의 · 규칙 1 · 2 · 5 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · Chart #4 Date Range Monthly → Daily 바꿀 때 종료일 · 90일 | 기존 화면이 정책과 다름 (기존: 종료월 말일까지, 넘으면 종료월 말일 기준 역산) | POL-STA-002 규칙 3 · 4 | C1 |
+| 요건 1 · 두 화면 Legend 기본값 · 하나만 · 최소 1개 | 정책에 있음 | POL-STA-003 정의 · 규칙 4 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · 두 화면 Legend 항목 순서 | 기존 화면이 정책과 다름 (기존: 오름차순이 아닌 원본 순서) | POL-STA-003 규칙 10 | C2 |
+| 요건 1 · 두 화면 Legend Consumable 탭 Sample Preparation 묶음 | 기존 화면이 정책과 다름 (기준데이터에서 PBS · Saline · Prelyser Standard Tube, PBS · Saline Tub, LB Tub (Prep)는 Reagent 전처리 시약) | `glossary/consumables.csv` 구분 | C3 |
+| 요건 1 · 두 화면 Legend ASL Standard Tube | 기준데이터에 없음 | `glossary/consumables.csv`에 없음 | Q1 |
+| 요건 1 · 두 화면 Legend Reagent PCR 제품 STI-12 이름 | 기준데이터끼리 다름 (test-items.csv 「Anyplex™ II STI-12 Detection」 ↔ pcr-reagents.csv 「Anyplex™II STI-12 Detection」) | `glossary/test-items.csv`, `glossary/pcr-reagents.csv` | 요청자 확인 Q17 (예외) |
+| 요건 1 · 두 화면 [Export] | 정책에 있음 (기존 화면과 다른 곳은 반영 대기 R12 · R13 · 07-02-R06 · R07, 1단계 답 Q9 · Q10) | POL-STA-003 규칙 7, POL-COM-006 규칙 1 · 3 | 3단계에서 반영 대기 값대로 |
+| 요건 1 · Table #2 가로 스크롤 · #2-2 0 표시 | 정책에 있음 | POL-STA-003 규칙 6 | 3단계에서 정책 ID로 이음 |
+| 요건 1 · Table #2-2 데이터가 없을 때 | 정책에 있음 (기존 디스크립션에 없던 설명을 더함: '-') | POL-STA-003 규칙 6 | 3단계 (`reference-rules/description.md` 5절) |
+| 요건 1 · Chart #3-5 Tooltip 사라짐 | Common UX 동작과 같음 (기존 디스크립션에 없음) | COMM-5-v Type 4 | 3단계 (설계에 쓸 규칙) |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 바꿈 | POL-STA-006 정의 Usage & Cost Trend 산출 기준 | 「Inventory Usage History와 같은 이력. Instrument가 Consumable·Reagent를 쓰고 폐기한 시점에 Barcode, Usage, Date/Time 단위로 남긴 행」 | 「Inventory Usage History와 같은 이력(POL-INV-006 규칙 2). Instrument가 Consumable·Reagent를 쓰고 폐기한 시점에 Unit, Barcode, Usage, Date/Time 단위로 남긴 행」 | DS-0061 |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| 소모품 | Consumable | TI-STA-07-01 #0 · #3 · #5 제목 · #5 Default, TI-STA-07-02 #0 · #2 (반영 대기 TI-STA-07-01-R11) | | 2단계 |
+| 시약 | Reagent | TI-STA-07-01 #0 · #3 · #5 제목, TI-STA-07-02 #0 · #2 (반영 대기 TI-STA-07-01-R11) | | 2단계 |
+| 툴팁 | Tooltip | TI-STA-07-01 #3-5 | | 2단계 |
+| 팝업 | Popup | TI-STA-07-01 #3-5 · Case 1 패널 1 | | 2단계 |
+| 탭 | Tab | TI-STA-07-01 #1 Default · #4 Default 「Daily 탭」 · #5 Default 「Consumable 탭」 (#2 「첫번째 탭」은 Segmented Control이라 Tab이 아님, 뒤 단계용 확인 항목 5) | | 2단계 |
+| 표출 | 노출 | TI-STA-07-01 #0 · #2 · #3 · #3-1 · #3-2 · #3-3 · #3-4 · #3-5 · Case 1 패널, TI-STA-07-02 #1 · #2 · #2-1 · #2-2 | | 2단계 |
+| 디폴트 | Default | TI-STA-07-01 #1 (취소선 줄) | | 2단계 |
+| 스켈레톤 | Skeleton (Common UX 이름) | TI-STA-07-01 #0, TI-STA-07-02 #0 (반영 대기 R10 · Q14 문장) | | 2단계 |
+
 ## 설계
 
 ## 질문 대기
