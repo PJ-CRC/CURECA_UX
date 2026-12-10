@@ -75,7 +75,7 @@
 | LID-RUN-056 |  | 사용 | AI 번역 | L | txt | Insufficient (no stock). |  | Unzureichend (kein Bestand). | Insuficiente (sem stock). | Insuficiente (sin stock). | Insufficiente (nessuna scorta). | Insuffisant (aucun stock). |  | 툴팁 (Status) | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-RUN-033 |  | 사용 | 법인 검토 완료 | L | btn | Refresh | 새로고침 | Aktualisieren | Atualizar | Actualizar | Aggiorna | Actualiser | LID-COM-BTN-005 | 새로고침 버튼 | Run | LI-RUN-02 / LI-RUN-03 / LI-RUN-04 |
 | LID-SPT-015 | ref | 삭제 | AI 번역 | L | btn | More | 더보기 | Mehr | Mais | Más | Altro | Plus | LID-COM-BTN-018 | 더보기 버튼 | Run |  |
-| LID-RUN-049 |  | 사용 | AI 번역 | L | txt | Reagents type |  | Reagenztyp | Tipo de reagentes | Tipo de reactivos | Tipo di reagenti | Type de réactifs |  | 시약 공정 필터 레이블 | Run | LI-RUN-03 |
+| LID-RUN-049 |  | 사용 | AI 번역 | L | txt | Reagents Type |  | Reagenztyp | Tipo de reagentes | Tipo de reactivos | Tipo di reagenti | Type de réactifs |  | 시약 공정 필터 레이블 | Run | LI-RUN-03 |
 | LID-RUN-048 |  | 사용 | AI 번역 | L | txt | Pretreatment Reagents |  | Vorbehandlungsreagenzien | Reagentes de Pré-tratamento | Reactivos de Pretratamiento | Reagenti di Pretrattamento | Réactifs de prétraitement |  | 시약 카드 제목 | Run | LI-RUN-03 |
 | LID-RUN-034 |  | 삭제 | 법인 검토 완료 | L | txt | Expiration date Status |  | Ablaufdatum-Status | Estado da data de validade | Estado de Fecha de Caducidad | Stato Scadenza | État de péremption |  | Status 칩 필터로 변경 | Run | LI-RUN-03 |
 | LID-RUN-035 |  | 삭제 | 법인 검토 완료 | L | txt | All Expiration date Status |  | Alle Ablaufdatum-Status | Todos os estados da data de validade | Todos los Estados de Fecha de Caducidad | Tutti gli Stati di Scadenza | Tous les états de péremption |  | Status 칩 필터로 변경 | Run | LI-RUN-03 |
