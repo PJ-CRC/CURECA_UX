@@ -10,7 +10,7 @@ date: 2026.10.30
 author: 정다예
 client_mode: []
 user_type: [Service, Admin, User]
-policies: [POL-STA-001, POL-STA-002, POL-STA-003, POL-STA-006 · DS-0061, POL-TST-003, POL-INV-006 · DS-0061, POL-COM-006]
+policies: [POL-STA-001, POL-STA-002, POL-STA-003, POL-STA-006, POL-TST-003, POL-INV-006, POL-COM-006]
 basis: 2026-12-10 16:02 · history d314cb79c
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-10 10:19
