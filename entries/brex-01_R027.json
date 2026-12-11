@@ -55,6 +55,11 @@
       "at": "2026-12-11T11:35:21+09:00",
       "text": "R027에 Q1 설명을 보충해 다시 올렸고, 요청은 「보류」로 답을 기다립니다. 언어셋은 아직 고치지 않았습니다.\n\n**무엇이 문제인가**\n- Language ID는 개발에서 화면 글자를 찾아 쓰는 열쇠입니다. 한 번호에 글자가 둘이면 화면에 엉뚱한 글자가 나오거나, 엑셀로 뽑을 때 한 줄이 덮어써집니다.\n- 지금 LID-DAS-032 ~ 037 여섯 번호에 서로 다른 글자가 두 개씩 있습니다. note에 표로 보여 드렸습니다.\n  - 032: Dashboard 쪽 「Initialization in Progress」, Dashboard (All) 쪽 「Edit Display Name」\n  - 037: Dashboard 쪽 「rxns」, Dashboard (All) 쪽 「(Instrument Unit : ea)」\n\n**어떻게 겹쳤나**\n- Dashboard (All) 쪽 6줄은 11-17 언어셋 v0.05 엑셀로 들어와 이미 전달된 번호입니다.\n- Dashboard 쪽은 12-02 Dashboard 작업에서 12줄(032 ~ 043)을 새로 더할 때 매긴 번호입니다. 두 화면이 LID-DAS 번호를 함께 쓴다는 것을 놓쳐 032부터 붙였습니다. 아직 전달 버전에는 들어가지 않았습니다.\n- 지금 LID-DAS는 043까지 쓰고 있어 새 번호는 044부터입니다.\n- 화면 MD · 작업 기록 · Figma에는 이 번호를 쓴 곳이 없습니다. 어느 쪽을 골라도 언어셋 파일과 항목 이력만 고치면 됩니다.\n\n**질문:** 어느 쪽 번호를 바꿀지 골라 주세요.\n1. Dashboard 쪽 6줄만 044 ~ 049로 바꿈 (추천: 아직 전달 전인 줄이라 바꿔도 받은 사람이 없습니다)\n2. Dashboard 쪽 12줄을 모두 044 ~ 055로 바꿈 (겹치지 않는 038 ~ 043까지 번호가 바뀝니다)\n3. Dashboard (All) 쪽 6줄을 바꿈 (이미 전달한 엑셀 번호라 받은 쪽도 고쳐야 합니다)\n\n답을 받으면 언어셋을 고치고, 이어서 C2(LNB의 TIOS · LIOS 표기) → C3(Alert · Confirm은 범위 밖인지 확인) → C4(화면 MD의 GI-B(I) PC 번호 채우기) 순서로 하나씩 묻겠습니다.",
       "cut": false
+    },
+    {
+      "at": "2026-12-11T11:37:20+09:00",
+      "text": "Q1 답대로 언어셋 번호를 바꿨고, R026 C2를 Q2로 올렸습니다. R027은 다시 「보류」로 답을 기다립니다.\n\n**Q1 반영**\n- `language-set/db/dashboard.md`에서 번호가 겹친 Dashboard 쪽 6줄을 LID-DAS-032 ~ 037에서 044 ~ 049로 바꿨습니다. 진행 Popup 4문장, GI-B(I) PC(048), rxns(049)입니다.\n- Dashboard (All)의 032 ~ 037과 Dashboard의 038 ~ 043은 그대로 두었습니다.\n- 바꾼 6줄은 `history.md` 항목 이력에 「변경 (ID 변경)」으로 남기고, `dashboard.md` 이력 표에도 한 줄 더했습니다.\n\n**Q2: LNB 맨 위 「TIOS」 · 「LIOS」를 언어셋에서 어떻게 다룰까요?**\n언어셋에는 하이픈 있는 T-IOS · L-IOS(연결 장비 이름)만 있고, LNB 맨 위 시스템 표시는 하이픈 없는 TIOS · LIOS입니다. Common UX 가이드도 둘을 나눠 적습니다.\n1. 로고로 보고 언어셋 대상에서 뺌 (추천: Information 화면 MD가 같은 자리를 「TIOS (로고)」로 적음)\n2. 언어셋 공통에 TIOS · LIOS 줄을 더함\n3. 화면을 T-IOS · L-IOS로 바꿈 (Common UX 가이드와 달라지니 논의 대상에 올려 결정을 받아야 함)\n\nQ2 답을 받으면 C3(Alert · Confirm은 범위 밖인지 확인), C4(화면 MD의 GI-B(I) PC 번호를 LID-DAS-048로 채움) 순서로 하나씩 묻겠습니다.",
+      "cut": false
     }
   ],
   "work": "",
