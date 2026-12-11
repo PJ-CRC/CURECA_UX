@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-163453",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T16:34:53+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Event History_tobe(완료)",
+  "frame": "LI-EVT-02-P",
+  "nodeId": "3771:1955",
+  "type": "",
+  "text": "알림 팝업 레이블 · 값 나눔, Event 표기",
+  "note": "TI-EVT-02-P와 같음\n근거: Event History Tobe · UI 문구 대조 확정 (2026-12-11)",
+  "shot": "shots/brex-01_20261211-163453.jpg"
+}
