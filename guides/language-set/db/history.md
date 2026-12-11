@@ -4092,3 +4092,6 @@
 | 2026-12-11 |  | ref: LID-STN-012 | Event History | TI-EVT-P / LI-EVT-P | 재사용 추가 |  | Details (삭제 → 사용) | Event History Tobe · UI 문구 대조 확정 4번 (목록 Details 열, UI 기준) | Claude (서보경 요청) |
 | 2026-12-11 |  | LID-EVT-041 | Event History | TI-EVT-01-P / LI-EVT-01-P | 재사용 추가 |  | Event Code | Event History Tobe · UI 문구 대조 확정 14번 (상세 팝업 Code → Event Code, LID-EVT-010 CID에서 01-P 뺌) | Claude (서보경 요청) |
 | 2026-12-11 |  | ref: LID-INS-018 | Event History | TI-EVT-02-P / LI-EVT-02-P | 재사용 추가 |  | Event (삭제 → 사용) | Event History Tobe · UI 문구 대조 확정 24번 (알림 팝업 머리 {n} / {m} Event) | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-RUN-002 | Run | LI-RUN-P | 변경 (Type) | title | txt | Popup 안내 문구는 txt (정다예 확인) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-004 | Run | LI-RUN-P | 변경 (Type) | title | txt | Popup 안내 문구는 txt (정다예 확인) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-006 | Run | LI-RUN-P | 변경 (Type) | title | txt | Popup 안내 문구는 txt (정다예 확인) | Claude (정다예 요청) |
