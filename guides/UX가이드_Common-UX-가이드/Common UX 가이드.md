@@ -865,12 +865,12 @@ Import · Export 기능을 고르면 뜨는 위치 선택 팝업을 정의한다
 *COMM-5-m(2/4) · Import / Export Popup*
 
 - L-IOS 전용. 아래 버튼 없이 오른쪽 위 X만. 필요 시 BG Dim, 화면 가운데.
-- 모드에 따라 문구가 바뀌고 예시대로 고정 노출: Export = `Select Export Destination` / `Choose where you want to save your file`, Import = `Select Import Source` / `Choose where you want to load your file from`.
+- 모드에 따라 문구가 바뀌고 예시대로 고정 노출: Export = `Select Export Destination` / `Choose where you want to save your file.`, Import = `Select Import Source` / `Choose where you want to load your file from.`.
 
 | 번호 | 영역 | 동작 |
 |---|---|---|
-| 1 | USB Drive 버튼 | 파일 탐색기를 연결된 USB 목록이 보이는 상태로 연다(Export는 저장 위치, Import는 불러올 파일). 설명: `Saves to the connected USB drive` / `Imports from the connected USB drive` |
-| 2 | Configured Drive 버튼 | 파일 탐색기를 System Setting에 등록된 경로로 연다. 설명: `Saves to the path set in System Settings` / `Imports from the path set in System Settings` |
+| 1 | USB Drive 버튼 | 파일 탐색기를 연결된 USB 목록이 보이는 상태로 연다(Export는 저장 위치, Import는 불러올 파일). 설명: `Saves to the connected USB drive.` / `Imports from the connected USB drive.` |
+| 2 | Configured Drive 버튼 | 파일 탐색기를 System Setting에 등록된 경로로 연다. 설명: `Saves to the path set in System Settings.` / `Imports from the path set in System Settings.` |
 | 3 | X 버튼 | 팝업 닫힘 |
 
 ### 5-m. Popup (3/4) · Stacked Popup
