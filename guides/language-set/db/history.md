@@ -4072,3 +4072,17 @@
 | 2026-12-11 |  | ref: LID-INS-016 | Dashboard | TI-DAS / LI-DAS | 삭제 | Status |  | Instrument Status 줄 머리글을 없애고 상태 아이콘으로 표기 (UI 화면과 같음, 요청자 결정) | Claude (서보경 요청) |
 | 2026-12-11 |  | ref: LID-RUN-009 | Dashboard | TI-DAS / LI-DAS | 삭제 | Door Status |  | Instrument Status 줄 머리글을 없애고 상태 아이콘으로 표기 (UI 화면과 같음, 요청자 결정) | Claude (서보경 요청) |
 | 2026-12-11 |  | LID-STN-012 | Protocol Setting | TI-STN-03-01 / TI-STN-03-02 / TI-STN-03-01-02 | 재사용 추가 |  | Details | Tobe · UI 문구 대조 확정 Q15 「UI」: 목록 표 맨 끝에 Details 열 (Workbench R032) (CID 추가) | Claude (하승현 요청) |
+| 2026-12-11 |  | LID-RUN-003 | Run | LI-RUN-P | 변경 | Sample Not Detected | Sample data load failed. | Tobe · UI 문구 대조 확정 (Run) · UI 문구에 Alert 마침표 규칙 적용 (Alert_001) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-004 | Run | LI-RUN-P | 변경 | No samples are docked or sample data cannot be loaded. Please check and try again. | Loading Error. Check device status and try again. | Tobe · UI 문구 대조 확정 (Run) · Alert_001 서브 문구 | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-065 | Run | LI-RUN-02-01 | 추가 |  | Seegene Protocol | Tobe · UI 문구 대조 확정 (Run) · UI 표 칸 글자 | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-SPT-015 | Run | LI-RUN-02 / LI-RUN-03 | 추가 |  | More | Tobe · UI 문구 대조 확정 (Run) · 삭제 줄을 다시 씀 (Item Details → More) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-IVT-137 | Run | LI-RUN-02 / LI-RUN-03 | 삭제 | Item Details |  | Tobe · UI 문구 대조 확정 (Run) · More로 바꿈 | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-STN-063 | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 | 삭제 | STEP |  | Tobe · UI 문구 대조 확정 (Run) · 단계 표시를 숫자로 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-IVT-144 | Run | LI-RUN-03 | 삭제 | #Sample Preparation |  | Tobe · UI 문구 대조 확정 (Run) · 태그를 # 없이 (LID-SPT-024) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-IVT-145 | Run | LI-RUN-03 | 삭제 | #Nucleic Acid Extraction |  | Tobe · UI 문구 대조 확정 (Run) · 태그를 # 없이 (LID-SPT-025) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-IVT-146 | Run | LI-RUN-03 | 삭제 | #PCR |  | Tobe · UI 문구 대조 확정 (Run) · 태그를 # 없이 (LID-SPT-033) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-044 | Run | LI-RUN-02 | 재사용 추가 |  | Consumables | Tobe · UI 문구 대조 확정 (Run) · UI 표 머리 (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-062 | Run | LI-RUN-03 | 재사용 추가 |  | Reagent | Tobe · UI 문구 대조 확정 (Run) · UI 표 머리 (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-EVT-012 | Run | LI-RUN-04 | 재사용 추가 |  | Module | Tobe · UI 문구 대조 확정 (Run) · UI 표 머리 (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-STN-006 | Inventory | LI-IVT-03-T-P / LI-IVT-04-T-P | 재사용 추가 |  | Items | Tobe · UI 문구 대조 확정 (Run) · UI 개수 라벨 (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-IVT-080 | Inventory | LI-IVT-04-T-P | 재사용 추가 |  | LB Tub (Prep) | Tobe · UI 문구 대조 확정 (Run) · UI 팝업 제목 자리 품목 이름 (CID 추가) | Claude (정다예 요청) |
