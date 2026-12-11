@@ -1,0 +1,253 @@
+---
+status: 진행 중            # 진행 중 | 끝남 | 멈춤
+requester: 하승현
+menu: Setting · Protocol Setting (STN-03)
+cids: [TI-STN-03-01, TI-STN-03-02, TI-STN-03-01-01, TI-STN-03-02-01, TI-STN-03-01-02, TI-STN-03-01-02-01-V, TI-STN-03-01-02-01-M, TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-01, LI-STN-03-02, LI-STN-03-01-02, LI-STN-03-01-02-01, LI-STN-03-02-02]
+policies: []
+cid_system:
+figma: 작업방 UX AI 작업방 (etCQFF3CTf1EA6C79d4BBf) · 페이지 Protocol Setting_tobe(완료)
+test: false
+basis_start: 2026-12-11 16:06 · history 29e27e25ed
+basis:
+basis_versions:
+  rules:
+  policy:
+  glossary:
+  screens:
+  common_ux:
+started: 2026-12-11
+---
+# 작업 기록: Protocol Setting Tobe 화면 문구 · 구성을 UI 화면에 맞춤 (Tobe · UI 문구 대조 확정분)
+
+## 단계
+
+| 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
+| --- | --- | --- | --- |
+| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 2. 근거 · 분석 | | | |
+| 3. 화면 설계 | | | |
+| 4. 수정 · 확인 | | | |
+| 5. 완료 | | | |
+
+이어서 작업할 곳: 1단계 · 절차 5 요건 목록 확인 보냄, 답(Q1) 기다림. 답 받으면 "요청자 확인" 표에 답 기입 → 1단계 마침 점검 → 2단계 (다시 읽을 곳: `flow/1-requirements.md` 절차 5 "답을 받은 뒤" / 작업 기록 "요청자 확인")
+
+## 요청
+- Workbench R032 (하승현, 2026-12-11): Protocol Setting Tobe · UI · 언어셋 화면 문구 대조. 2026-12-11 답(Q1 ~ Q64)에서 Tobe 화면을 UI처럼 고치기로 한 줄(앞 Q12 · Q13 · Q15 · Q21 · Q30 · Q33 ~ Q36 · Q45 · Q50 · Q51, 다시 물은 Q53 ~ Q64)을 이 작업으로 함. UI 파일은 고치지 않음.
+- 공유 파일: UI 화면 https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=6035-14309 (T-IOS-Desgin, Complete 화면), Tobe 화면 https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=6048-45749
+- 같은 요청에서 언어셋 DB(`setting-protocol.md`)는 2026-12-11에 쓰는 화면만 맞춤(LID-STN-012 Details CID 더함, LID-STN-006 Items T 화면 뺌, LID-EVT-022 Reset TI-STN-03-02 뺌). `Not used` 표기(Q62)는 이 작업 4 · 5단계 언어셋에서 반영.
+
+## 요건 목록
+
+### 요건 1. Extraction Protocol 목록의 [Reset] 버튼을 지움 (UI처럼, 앞 Q12 · Q53)
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 2 화면 구성이 바뀜 (버튼이 없어짐, 검색 동작은 [Search] 그대로) · 그 요소만
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (UI 화면에 이미 없음)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Extraction Protocol (TI-STN-03-02) | 1 | O | |
+| Extraction Protocol (LI-STN-03-02) | 1 | X | 짝 화면 · 고치지 않음 (L-IOS에는 [Reset]이 없음) |
+
+### 요건 2. 목록 · 편집 Popup의 개수 줄을 「[10▾] of {전체} Items」 한 줄로 바꿈 (UI처럼, 앞 Q13 · Q21 · Q54)
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 5 공통 기준을 화면에 맞춤 (Common UX COMM-5-g 목록 개수 · 노출 개수 표기. 화면 구성만 바뀌는 2일 수도 있으나 공통 컴포넌트라 무거운 쪽) · 기준 문서
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (UI 화면에 이미 이 모양)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Pre-Treatment Protocol (TI-STN-03-01) | 1 | O | |
+| Extraction Protocol (TI-STN-03-02) | 1 | O | |
+| Pre-Treatment Protocol Modify (TI-STN-03-01-01) | 1 | O | |
+| Extraction Protocol Modify (TI-STN-03-02-01) | 1 | O | |
+| Pre-Treatment Protocol Setting (TI-STN-03-01-02) | 1 | O | |
+| Pre-Treatment Protocol (LI-STN-03-01) | 1 | X | 짝 화면 · 고치지 않음 (노출 개수(Dropdown)가 T-IOS에만 있음) |
+| Extraction Protocol (LI-STN-03-02) | 1 | X | 짝 화면 · 고치지 않음 (노출 개수(Dropdown)가 T-IOS에만 있음) |
+| Pre-Treatment Protocol Setting (LI-STN-03-01-02) | 1 | X | 짝 화면 · 고치지 않음 (T-IOS 화면에 맞춘 UI 요청, L-IOS는 개수만 노출) |
+
+### 요건 3. 목록 맨 끝 상세 이동 열에 머리 「Details」를 넣음 (UI처럼, 앞 Q15 · Q55)
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 2 화면 구성이 바뀜 (열 머리 글이 생김, 상세 이동 동작은 그대로) · 그 요소만
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (UI 화면에 이미 있음)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Pre-Treatment Protocol (TI-STN-03-01) | 1 | O | |
+| Extraction Protocol (TI-STN-03-02) | 1 | O | |
+| Pre-Treatment Protocol Setting (TI-STN-03-01-02) | 1 | O | |
+| Pre-Treatment Protocol (LI-STN-03-01) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 상세 이동 버튼 #4-5) |
+| Extraction Protocol (LI-STN-03-02) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 상세 이동 버튼 #4-5) |
+| Pre-Treatment Protocol Setting (LI-STN-03-01-02) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 상세 이동 버튼 #5) |
+
+### 요건 4. Process Guide 범위 값 뒤 단위 「(sec)」 · 「(RCF)」 · 「(ºC)」를 뺌 (UI처럼, 앞 Q30 · Q56)
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 1 글자 · 표기만 (값 뒤 단위 표기만, 항목 이름에 단위가 있음) · 가볍게
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (UI 화면에 이미 이 모양)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Protocol Details (View) (TI-STN-03-01-02-01-V) | 1 | O | |
+| Protocol Details (Modify) (TI-STN-03-01-02-01-M) | 1 | O | |
+| Protocol Details (LI-STN-03-01-02-01) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 Process Guide #3) |
+
+### 요건 5. Process Setting 값 이름 「Time (min)」을 「Time (sec)」로 바꿈 (앞 Q33 · Q57: Tobe는 Time (sec), 언어셋은 UI 기준)
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 1 글자 · 표기만 (값 단위가 sec인데 이름이 (min)) · 가볍게
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (요청자 답: 언어셋은 UI 기준 「Time」으로 관리)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Protocol Details (View) (TI-STN-03-01-02-01-V) | 1 | O | |
+| Protocol Details (LI-STN-03-01-02-01) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 Process Setting #4, 같은 Time (min)) |
+
+### 요건 6. Process Setting 온도 값 「50 (ºC)」를 「50 ºC」로 바꿈 (UI처럼, 앞 Q34 · Q58)
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 1 글자 · 표기만 (값 단위 괄호만) · 가볍게
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (UI 화면에 이미 이 모양)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Protocol Details (View) (TI-STN-03-01-02-01-V) | 1 | O | |
+| Protocol Details (LI-STN-03-01-02-01) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 Process Setting #4, 같은 50 (ºC)) |
+
+### 요건 7. Process Setting No. 4에 값 이름 「Heating Temp.」 · 「Incubation Time」을 넣음 (UI처럼, 앞 Q35 · Q59)
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 2 화면 구성이 바뀜 (값 이름이 생김) · 그 요소만
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (UI 화면에 이미 있음)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Protocol Details (View) (TI-STN-03-01-02-01-V) | 1 | O | |
+| Protocol Details (LI-STN-03-01-02-01) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 Process Setting #4) |
+
+### 요건 8. Protocol Details (Modify) 입력 줄 위에 이름표 「Process」 · 「Time」 · 「Heating Temp.」를 넣음 (UI처럼, 앞 Q36 · Q60)
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 2 화면 구성이 바뀜 (입력 칸 이름표가 생김) · 그 요소만
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (UI 화면에 이미 있음)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Protocol Details (Modify) (TI-STN-03-01-02-01-M) | 1 | O | |
+| Protocol Details (LI-STN-03-01-02-01) | 1 | X | 짝 화면 · 고치지 않음 (Modify는 T-IOS에만 있음) |
+
+### 요건 9. Standby State Setting Conditions 표 첫 열 머리에 「Plate」를 넣음 (UI처럼, 앞 Q45 · Q61)
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 2 화면 구성이 바뀜 (열 머리 글이 생김) · 그 요소만
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (UI 화면에 이미 있음)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Extraction Protocol Setting (View) (TI-STN-03-02-02-V) | 1 | O | |
+| Extraction Protocol Setting (Modify) (TI-STN-03-02-02-M) | 1 | O | |
+| Extraction Protocol Setting (LI-STN-03-02-02) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 Standby 표 #2) |
+
+### 요건 10. Action 「사용 안 함」 값 「Not Used」를 「Not used」로 바꿈 (앞 Q51 · Q62: 언어셋은 Not used로 관리)
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 5 공통 기준을 화면에 맞춤 (언어셋 공통 글자 LID-MAS-472 표기를 Not used로 정함, 다른 메뉴 화면도 같은 글자) · 기준 문서
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 (UI 화면은 Not use)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Extraction Protocol Setting (Modify) (TI-STN-03-02-02-M) | 1 | O | |
+| Extraction Protocol Setting (View) (TI-STN-03-02-02-V) | 1 | O | 찾음 · 대상 (같은 Action 값 Not Used, #2 Plate 7 Action · 언어셋 LID-MAS-472) |
+| Extraction Protocol Setting (LI-STN-03-02-02) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 Action 값) |
+
+### 요건 11. Plate 5 이름 「Not Used」를 「N/A」로 바꿈 (UI처럼, 앞 Q50 · Q64)
+- 요청 상태: 최초
+- 경로 분기 기준 (근거) · 읽는 강도: 3 동작 · 조건 · 값 · 순서가 바뀜 (Plate 5 · 7 · 8 표기는 POL-TST-007에서 옴. 정책만일 수 있음) · 정책 전부
+- 지나가는 단계: 1 → 2 → 3 → 4 → 5
+- UI 작업: 대상 아님 (UI 화면에 이미 N/A)
+
+| 대상 화면 | 케이스 | 작업 대상 | 근거 |
+| --- | --- | --- | --- |
+| Extraction Protocol Setting (View) (TI-STN-03-02-02-V) | 1 | O | |
+| Extraction Protocol Setting (Modify) (TI-STN-03-02-02-M) | 1 | O | |
+| Extraction Protocol Setting (LI-STN-03-02-02) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 Plate 배치 #2) |
+
+작업이 지나가는 단계: 1 → 2 → 3 → 4 → 5
+
+### 찾았지만 대상 아님
+
+다른 화면 없음 (같은 글자 Reset · Items · Details · Time (min) · (ºC) · Not Used, 호출 관계로 STN-03 화면 MD를 찾음. Not Used는 아래 영향 화면)
+
+### 영향 화면
+
+| 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
+| --- | --- | --- | --- | --- | --- |
+| Sample Tracking Extraction 조건 (TI-SPT-01-03) | | 화면 변경 | 요건 10 (Not Used → Not used, LID-MAS-472) | 1단계 글자 · 화면 표기 글자 표 | 완료 때 만듦 |
+| Sample Tracking Extraction 조건 (LI-SPT-01-03) | | 화면 변경 | 요건 10 (Not Used → Not used, LID-MAS-472) | 1단계 글자 · 화면 표기 글자 표 | 완료 때 만듦 |
+
+## 읽은 화면
+
+| 화면 (CID) | 읽은 것 (화면 MD / 기획 프레임 / 케이스 프레임 / 호출 화면) | Figma 링크 |
+| --- | --- | --- |
+| Pre-Treatment Protocol (TI-STN-03-01) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-10 |
+| Pre-Treatment Protocol Modify (TI-STN-03-01-01) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-11 |
+| Pre-Treatment Protocol Setting (TI-STN-03-01-02) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-12 |
+| Protocol Details (View) (TI-STN-03-01-02-01-V) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-13 |
+| Protocol Details (Modify) (TI-STN-03-01-02-01-M) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-14 |
+| Extraction Protocol (TI-STN-03-02) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-15 |
+| Extraction Protocol Modify (TI-STN-03-02-01) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-16 |
+| Extraction Protocol Setting (View) (TI-STN-03-02-02-V) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-17 |
+| Extraction Protocol Setting (Modify) (TI-STN-03-02-02-M) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-18 |
+| Pre-Treatment Protocol (LI-STN-03-01) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-19 |
+| Pre-Treatment Protocol Setting (LI-STN-03-01-02) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-20 |
+| Protocol Details (LI-STN-03-01-02-01) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-21 |
+| Extraction Protocol (LI-STN-03-02) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-22 |
+| Extraction Protocol Setting (LI-STN-03-02-02) | 화면 MD · 기획 프레임 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-23 |
+
+## 뒤 단계용 확인 항목(claude)
+
+| # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
+| --- | --- | --- | --- | --- |
+| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 요건 2를 Popup 두 화면과 Sample Type 14행 화면에 넣으면 노출 개수(10)보다 행이 많아 Pagination이 필요해짐(지금 두 Popup · TI-STN-03-01-02에는 Pagination이 없음). Common UX COMM-5-g와 대조 | TI-STN-03-01-01 #1 · TI-STN-03-02-01 #1 · TI-STN-03-01-02 #6 | 2단계 | |
+| 2 | 4. 요청과 기존 화면이 맞지 않는 곳: 요건 11 Plate 5 이름은 POL-TST-007이 정함(Plate 5 · 7 Not Used). UI 화면은 Plate 7 이름이 EB로 Tobe(Not Used)와 다름(요청 대상 아님). 정책과 대조 | TI-STN-03-02-02-V #2 · M #1 · LI-STN-03-02-02 #2 | 2단계 | |
+| 3 | 4. 요청과 기존 화면이 맞지 않는 곳: 요건 10 Not used가 POL-TST-007 · 디스크립션 Action 드롭다운 목록(Case 1-2)에도 있는지 대조 | TI-STN-03-02-02-M #1 · Case 1-2 | 2단계 | |
+| 4 | 4. 요청과 기존 화면이 맞지 않는 곳: 요건 7 · 8 이름표 글자를 UI(단위 없이 Heating Temp. · Time)로 넣으면 같은 화면 Process Guide 이름(Heating Temp. (ºC) · Time (sec))과 표기가 다름. 요건 5는 요청자 답대로 Time (sec) | TI-STN-03-01-02-01-V #6 · M #3 · LI-STN-03-01-02-01 #4 | 3단계 | |
+
+## 대상 화면의 반영 대기 항목
+
+대상 화면에 `대기` 항목 없음 (`pending/open.md`에서 STN-03 CID로 찾음)
+
+## 근거
+
+## 설계
+
+## 질문 대기
+
+| 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
+| --- | --- | --- | --- | --- | --- |
+
+## 변경 확인
+
+| 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+## 검토 질의
+
+## 언어셋
+
+## 요청자 확인
+
+| # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-11 | 1단계 · 절차 5 (7) | 위 요건 목록과 흐름대로 진행할까요? (2단계로 넘어갈지 함께) | 요건 1 ~ 11 | | |
+
+## 이 작업의 논의 대상
+
+| 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
+| --- | --- | --- | --- |
+
+## 이 작업이 남긴 것
+
+- 다른 화면의 반영 대기 항목:
+- 고친 카탈로그 줄:
