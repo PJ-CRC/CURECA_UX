@@ -17,7 +17,10 @@
 
 ## 3. 논의 중 · 내부
 
-없음
+| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [DS-0063](DS-0063.md) | POL-STA-003 Test Analytics Legend 구분을 지표마다 나눔 (Test Cost는 Product만, Test TAT는 Legend 없음) | 내부 | POL-STA-003 | TI-STA-01-01, TI-STA-01-02, TI-STA-02-01, TI-STA-02-02, TI-STA-03-01, TI-STA-03-02, TI-STA-04-01, TI-STA-04-02 | 2026-12-11 | 논의 중 |
+| [DS-0064](DS-0064.md) | POL-SMP-002 cids에 Test TAT 화면(TI-STA-03-01 · TI-STA-03-02)을 더함 | 내부 | POL-SMP-002, POL-STA-004 | TI-STA-03-01, TI-STA-03-02 | 2026-12-11 | 논의 중 |
 
 ## 4. 결정 · 작업 중
 
