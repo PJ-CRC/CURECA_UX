@@ -17,20 +17,20 @@
 | LID-IVT-001 | ref | 사용 | 법인 검토 완료 | T/L | txt | Inventory | 재고 | Inventar | Inventário | Inventario | Inventario | Inventaire | LID-COM-MEN-017 | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-SPT-022 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample | 검체 | Probe | Amostra | Muestra | Campione | Échantillon |  | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-009 |  | 사용 | 법인 검토 완료 | T/L | txt | System | 시스템 | System | Sistema | Sistema | Sistema | Système |  | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
-| LID-EVT-010 |  | 사용 | 법인 검토 완료 | T/L | txt | Code | 코드 | Code | Código | Código | Codice | Code |  | 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P |
-| LID-EVT-041 |  | 사용 | AI 번역 | T/L | txt | Event Code |  | Ereigniscode | Código do Evento | Código del Evento | Codice Evento | Code de l'événement |  | 테이블 구분 값 | Event History | TI-EVT-02-P / LI-EVT-02-P |
+| LID-EVT-010 |  | 사용 | 법인 검토 완료 | T/L | txt | Code | 코드 | Code | Código | Código | Codice | Code |  | 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-EVT-041 |  | 사용 | AI 번역 | T/L | txt | Event Code |  | Ereigniscode | Código do Evento | Código del Evento | Codice Evento | Code de l'événement |  | 테이블 구분 값 | Event History | TI-EVT-02-P / LI-EVT-02-P / TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-011 |  | 사용 | 법인 검토 완료 | T/L | txt | Description | 설명 | Beschreibung | Descrição | Descripción | Descrizione | Description |  | 테이블 컬럼 값 / 구분 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-012 |  | 사용 | 법인 검토 완료 | T/L | txt | Module | 모듈 | Modul | Módulo | Módulo | Modulo | Module |  | 필터 레이블 / 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-013 |  | 사용 | 법인 검토 완료 | T/L | txt | Unit | 유닛 | Einheit | Unidade | Unidad | Unità | Unité |  | 필터 레이블 / 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-014 |  | 사용 | 법인 검토 완료 | T/L | txt | Level | 레벨 | Stufe | Nível | Nivel | Livello | Niveau |  | 필터 레이블 / 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-037 |  | 사용 | 법인 검토 완료 | T/L | txt | Error | 오류 | Fehler | Erro | Error | Errore | Erreur | LID-COM-SCD-039 | 이벤트 레벨 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-038 |  | 사용 | 법인 검토 완료 | T/L | txt | Warning | 경고 | Warnung | Aviso | Advertencia | Avviso | Avertissement | LID-COM-SCD-038 | 이벤트 레벨 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
-| LID-EVT-015 |  | 삭제 | 법인 검토 완료 | T/L | txt | Occurred Date | 발생일 | Auftretensdatum | Data de Ocorrência | Fecha de Ocurrencia | Data di Occorrenza | Date de l'événement |  | 필터 레이블 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-EVT-015 |  | 사용 | 법인 검토 완료 | T/L | txt | Occurred Date | 발생일 | Auftretensdatum | Data de Ocorrência | Fecha de Ocurrencia | Data di Occorrenza | Date de l'événement |  | 필터 레이블 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-016 |  | 사용 | 법인 검토 완료 | T/L | txt | Occurred Date/Time | 발생 일시 | Auftretensdatum/-zeit | Data/Hora de Ocorrência | Fecha/Hora de Ocurrencia | Data/Ora di Occorrenza | Date/Heure de l'événement |  | 테이블 컬럼 값 / 구분 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-017 |  | 사용 | 법인 검토 완료 | T/L | txt | Status | 상태 | Status | Estado | Estado | Stato | État |  | 필터 레이블 / 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-042 |  | 사용 | AI 번역 | T/L | txt | Open | 열림 | Offen | Aberto | Abierto | Aperto | Ouvert | LID-COM-SCD-040 | 이벤트 상태 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-043 |  | 사용 | AI 번역 | T/L | txt | Closed | 닫힘 | Geschlossen | Fechado | Cerrado | Chiuso | Fermé | LID-COM-SCD-041 | 이벤트 상태 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P |
-| LID-STN-012 | ref | 삭제 | 법인 검토 완료 | T/L | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 상세 보기 / 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-STN-012 | ref | 사용 | 법인 검토 완료 | T/L | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 상세 보기 / 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-STN-006 | ref | 사용 | 법인 검토 완료 | T/L | txt | Items | 항목 | Einträge | Itens | Elementos | Elementi | Éléments |  | 목록 총 개수 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-044 |  | 삭제 | AI 번역 | T | txt | {N} of {M} Items |  | {N} von {M} Einträgen | {N} de {M} Itens | {N} de {M} Elementos | {N} di {M} Elementi | {N} sur {M} éléments |  | 목록 총 개수 | Event History | TI-EVT-P |
 | LID-EVT-021 |  | 삭제 | 법인 검토 완료 | T/L | txt | OPEN |  | OFFEN | ABERTO | ABIERTO | APERTO | OUVERT |  | 디자인은 Open (EVT-042), 2026-11-13 | Event History | TI-EVT-P / LI-EVT-P |
@@ -65,7 +65,7 @@
 | LID-EVT-036 |  | 사용 | 법인 검토 완료 | T/L | btn | List | 목록 | Liste | Lista | Lista | Elenco | Liste |  | 목록 이동 버튼 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-STN-021 | ref | 삭제 | 법인 검토 완료 | L | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 메모 취소 버튼 | Event History | LI-EVT-01-P |
 | LID-STN-022 | ref | 삭제 | 법인 검토 완료 | L | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 메모 저장 버튼 | Event History | LI-EVT-01-P |
-| LID-INS-018 | ref | 삭제 | AI 번역 | T/L | title | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | Popup 타이틀 | Event History | TI-EVT-02-P / LI-EVT-02-P |
+| LID-INS-018 | ref | 사용 | 법인 검토 완료 | T/L | title | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | Popup 타이틀 | Event History | TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-039 |  | 사용 | 법인 검토 완료 | T/L | btn | Close | 닫기 | Schließen | Fechar | Cerrar | Chiudi | Fermer | LID-COM-BTN-009 | 닫기 버튼 | Event History | TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-040 |  | 사용 | 법인 검토 완료 | T/L | btn | View Details | 상세 보기 | Details anzeigen | Ver Detalhes | Ver Detalles | Visualizza Dettagli | Voir les détails |  | 상세 보기 버튼 | Event History | TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-046 |  | 사용 | AI 번역 | T/L | btn | Close All |  | Alle schließen | Fechar Tudo | Cerrar Todo | Chiudi Tutto | Tout fermer |  | 전체 닫기 버튼 | Event History | TI-EVT-02-P / LI-EVT-02-P |

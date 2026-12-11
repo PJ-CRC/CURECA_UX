@@ -6,12 +6,12 @@ title: Extraction Protocol
 path: Protocol Setting > Extraction Protocol
 type: Tab
 version: 2.0
-date: 2026.06.15
-author: BREX
+date: 2026.12.11
+author: 하승현
 client_mode: []
 user_type: [Service, Admin]
 policies: [POL-TST-006]
-basis: 2026-12-03 10:32 · history f088a7ab5
+basis: 2026-12-11 16:06 · history 29e27e25ed
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-02 22:04
   policy: CURECA 정책서 @2026-11-30 19:08
@@ -23,7 +23,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 ---
 # TI-STN-03-02 Extraction Protocol
 
-- T/L 차이: T-IOS에만 검색 [Reset](2-2), 노출 개수(Dropdown)(3-1), [Edit](4), 목록 [Copy](5-5)가 있음
+- T/L 차이: T-IOS에만 노출 개수(Dropdown)(3-1), [Edit](4), 목록 [Copy](5-5)가 있음
 - 호출하는 화면: [TI-STN-03-01] Pre-Treatment Protocol (1 탭), [TI-STN-03-02-01] Extraction Protocol Modify (4 [Edit]), [TI-STN-03-02-02-V] Extraction Protocol Setting (5-6 상세 화면 이동), Alert_057 (5-5 [Copy] 25개일 때)
 - 호출되는 곳: [TI-STN-03-01] 1 Extraction Protocol 탭
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
@@ -51,9 +51,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - Protocol Name(Text Input), Modified By(Text Input)
 - 정의 : 각 검색 필드 조건을 AND 조건으로 결합한 결과 노출
 
-**2-2  [Reset] 버튼**
-- 동작
-  - 선택 시 검색 조건 초기화 & 모든 Extraction Protocol 항목 노출
+<span style="color:red">~~**2-2  [Reset] 버튼**~~</span>
+- <span style="color:red">~~동작~~</span>
+  - <span style="color:red">~~선택 시 검색 조건 초기화 & 모든 Extraction Protocol 항목 노출~~</span>
 
 **2-3  [Search] 버튼**
 - 동작
@@ -66,13 +66,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 최소/최대값
   - 최소 1개
   - 최대 25개
+- <span style="color:red">표기 : (3-1) 노출 개수 뒤에 of {전체 개수} Items 한 줄로 노출 (예 : 10 of 25 Items)</span>
 - 공통 UX 참고 : COMM-5-g
 - 정책 참고 : POL-TST-006
 
 **3-1  노출 개수(Dropdown)**
-- Default : 10 items
+- <span style="color:red">위치 : (3) Items 개수 왼쪽, 같은 줄</span>
+- Default : <span style="color:red">10</span>
 - 드롭다운 리스트 항목
-  - 10 items, 30 items, 50 items, 100 items
+  - <span style="color:red">10, 30, 50, 100</span>
 - 공통 UX 참고 : COMM-5-g
 
 **4  [Edit] 버튼**
@@ -121,10 +123,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - 선택 시 해당 행 바로 아래(Index + 1)에 복사본 행 생성
   - 생성된 행은 목록에 바로 반영
   - 복사본 명칭 : 기존 Protocol명 + 언더바(_) + Copy, 동일 명칭 복사본이 있으면 맨 뒤 (N) 순번 부여(N은 1부터)
-  - <span style="color:red">Protocol이 최대 개수(25개)일 때 선택 시 Alert 노출 : Alert_057</span>
+  - Protocol이 최대 개수(25개)일 때 선택 시 Alert 노출 : Alert_057
 - 정책 참고 : POL-TST-006
 
 **5-6  상세 화면 이동 버튼**
+- <span style="color:red">컬럼 이름 : Details</span>
 - 동작
   - 선택 시 [TI-STN-03-02-02-V] 화면으로 이동
 
@@ -155,8 +158,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 2-1 | 검색 필드 Placeholder | Enter protocol name / Enter modified by | 기존 원본 (asis TI-STN-03-02 검색 영역), 공통 글자 규칙 |
-| 3 | Items | 25 | 기존 원본 |
-| 3-1 | 노출 개수 | 10 items | Common UX COMM-5-g Default |
+| 3 | Items | of 25 Items | 기존 원본 (개수), 모양은 요청자 확인 3 답 (UI 모양) |
+| 3-1 | 노출 개수 | 10 | Common UX COMM-5-g Default |
 | 5 | 목록 | 기존 원본 10행 그대로 (SG-RESPI · SG protocol · Applied · - · - / Test Protocol AA ~ II · - · Admin01 ~ 09 · 2026-03-24 10:24:56) | asis TI-STN-03-02 목록 |
 | 6 | Pagination | 기존 원본 그대로 (1 ~ 3) | asis TI-STN-03-02 |
 | Case 1 | 검색 결과 없음 | asis `TI-STN-03-01 / 세부정의` 2-3 값 그대로 (OAKS · 10000 · Items 0 · No results found.), 목록 머리는 본 화면 목록 머리와 같게 | asis `TI-STN-03-01 / 세부정의` 2-3 (TI-STN-03-02가 가리킴) |
@@ -172,10 +175,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Enter protocol name | 화면 2-1 | LID-STN-004 |
 | Modified By | 화면 2-1 · 5-3 | LID-STN-009 |
 | Enter modified by | 화면 2-1 | LID-STN-005 |
-| Reset | 화면 2-2 | LID-EVT-022 |
 | Search | 화면 2-3 | LID-STN-016 |
-| Items | 화면 3 | LID-STN-006 |
-| {n} items | 화면 3-1 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
+| {N} of {M} Items | 화면 3 · 3-1 (N = 노출 개수 10 · 30 · 50 · 100, M = 25) | LID-STN-006 |
+| Details | 화면 5-6 (목록 머리) | |
 | Edit | 화면 4 | LID-STN-017 |
 | Usage | 화면 5-2 | LID-STN-008 |
 | Modified Date/Time | 화면 5-4 | LID-STN-010 |

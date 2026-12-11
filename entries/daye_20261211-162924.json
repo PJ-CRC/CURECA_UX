@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-162924",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T16:29:24+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Run_tobe(완료)",
+  "frame": "LI-RUN-02 / LI-RUN-03 / LI-RUN-04",
+  "nodeId": "4332:1280",
+  "type": "",
+  "text": "Run 왼쪽 카드 Table Card로 교체",
+  "note": "LI-RUN-02 · 03 · 04 왼쪽 카드 22개를 Card/Header Table에서 Card/Table(Button 끔)로 바꾸고 첫 열 머리글 Consumables · Reagent · Module 추가. 번호 배지 위치 조정, LI-RUN-04 왼쪽 목록은 오른쪽 영역 높이에 맞춰 잘라 둠. LID-RUN-003 Sample Data Load Failed로 바로잡음",
+  "shot": "shots/daye_20261211-162924.jpg"
+}

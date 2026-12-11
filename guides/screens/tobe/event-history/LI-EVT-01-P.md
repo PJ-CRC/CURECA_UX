@@ -48,7 +48,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Event ID : Event를 구분하는 고유 번호 (Event 생성 시 시스템이 순차 부여)
   - Type : Event 종류 (Instrument, Inventory, Sample, System)
   - Occurred Date/Time : Event 발생 일시 / 표기 : YYYY-MM-DD hh:mm
-  - Code : Event의 발생 유형을 구분하는 Event Code
+  - Event Code : Event의 발생 유형을 구분하는 Code
   - Level : Event 중요도 (Error, Warning)
   - Status : Event Status 값 (Open, Closed), (1-2) Toggle로 노출
   - Description : Event Code에 따라 정의된 Event 내용
@@ -112,6 +112,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Updated Date/Time : 정보가 변경된 일시 / 표기 : YYYY-MM-DD hh:mm
   - Updated by : 정보를 변경한 사용자의 로그인 ID
   - 변경 이력이 없을 경우, 각 값 '-' 노출
+  - 레이블과 값을 따로 표기 (레이블 뒤 마침표 없음)
 - 정책 참고 : POL-EVT-002
 
 **5  [List] 버튼**
@@ -158,7 +159,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 제목 | Event History | 기존 원본 (LI-EVT-01-P 기획 프레임 `3543:46640`) |
-| 1 | Event Info 표 | 기존 원본 그대로 (Event ID 235123 · Type Instrument · Code F180T001 · Level Error · Description Pick Up Fail · Effect 2줄 · Recommended Action) / Occurred Date/Time `2025-09-29 15:57` | 기존 원본 `3543:46640`, COMM-4-a(1/4) 일시 표기 |
+| 1 | Event Info 표 | 기존 원본 그대로 (Event ID 235123 · Type Instrument · Event Code F180T001 · Level Error · Description Pick Up Fail · Effect 2줄 · Recommended Action) / Occurred Date/Time `2025-09-29 15:57` | 기존 원본 `3543:46640`, COMM-4-a(1/4) 일시 표기 |
 | 1-2 | Status Toggle | Open | 기존 원본 `3543:46640` |
 | 2 | Module · Unit · Process | Flexible Extraction · STARlet · Nucleic Acid Extraction | 기존 원본, 반영 대기 LI-EVT-01-P-R04 (`glossary/modules.csv` · `module-units.csv`), Q4 답 (Module 1대면 번호 표기 안 함) |
 | 3 | Notes | Enter action details (placeholder) | 기존 원본, Placeholder는 마침표 없음 (UX가이드 4장 공통 글자 규칙) |
@@ -177,7 +178,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Type | 화면 1 | LID-EVT-004 |
 | Instrument | 화면 1 | LID-EVT-005 |
 | Occurred Date/Time | 화면 1 | LID-EVT-016 |
-| Code | 화면 1 | LID-EVT-010 |
+| Event Code | 화면 1 | LID-EVT-041 |
 | Level | 화면 1 | LID-EVT-014 |
 | Error | 화면 1 | LID-EVT-037 |
 | Status | 화면 1 | LID-EVT-017 |
@@ -194,7 +195,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Nucleic Acid Extraction | 화면 2 | LID-SPT-025 |
 | Notes | 화면 3 · 케이스 Case 1 | LID-EVT-033 |
 | Enter action details | 화면 3 · 케이스 Case 1-1 | LID-EVT-034 |
-| Updated Date/Time. {date} | 화면 4 (date = 2026-09-29 16:01) | LID-EVT-027 |
-| Updated by. {id} | 화면 4 (id = ID123423) | LID-EVT-028 |
+| Updated Date/Time | 화면 4 | LID-EVT-027 |
+| Updated by | 화면 4 | LID-EVT-028 |
 | List | 화면 5 | LID-EVT-036 |
 | {n}/{max} Characters | 케이스 Case 1-2 (n = 0, max = 300) | LID-EVT-035 |
