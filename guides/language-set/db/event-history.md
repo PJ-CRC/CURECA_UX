@@ -17,8 +17,8 @@
 | LID-IVT-001 | ref | 사용 | 법인 검토 완료 | T/L | txt | Inventory | 재고 | Inventar | Inventário | Inventario | Inventario | Inventaire | LID-COM-MEN-017 | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-SPT-022 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample | 검체 | Probe | Amostra | Muestra | Campione | Échantillon |  | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-009 |  | 사용 | 법인 검토 완료 | T/L | txt | System | 시스템 | System | Sistema | Sistema | Sistema | Système |  | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
-| LID-EVT-010 |  | 사용 | 법인 검토 완료 | T/L | txt | Code | 코드 | Code | Código | Código | Codice | Code |  | 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P |
-| LID-EVT-041 |  | 사용 | AI 번역 | T/L | txt | Event Code |  | Ereigniscode | Código do Evento | Código del Evento | Codice Evento | Code de l'événement |  | 테이블 구분 값 | Event History | TI-EVT-02-P / LI-EVT-02-P |
+| LID-EVT-010 |  | 사용 | 법인 검토 완료 | T/L | txt | Code | 코드 | Code | Código | Código | Codice | Code |  | 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-EVT-041 |  | 사용 | AI 번역 | T/L | txt | Event Code |  | Ereigniscode | Código do Evento | Código del Evento | Codice Evento | Code de l'événement |  | 테이블 구분 값 | Event History | TI-EVT-02-P / LI-EVT-02-P / TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-011 |  | 사용 | 법인 검토 완료 | T/L | txt | Description | 설명 | Beschreibung | Descrição | Descripción | Descrizione | Description |  | 테이블 컬럼 값 / 구분 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-012 |  | 사용 | 법인 검토 완료 | T/L | txt | Module | 모듈 | Modul | Módulo | Módulo | Modulo | Module |  | 필터 레이블 / 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-013 |  | 사용 | 법인 검토 완료 | T/L | txt | Unit | 유닛 | Einheit | Unidade | Unidad | Unità | Unité |  | 필터 레이블 / 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
@@ -91,6 +91,8 @@
 | LID-EVT-062 |  | 사용 | 법인 검토 완료 | T/L | txt | MB Tube Storage | - | - | - | - | - | - | LID-COM-TRM-037 | A 미번역 유닛 - 저장소 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-063 |  | 사용 | 법인 검토 완료 | T/L | txt | Buffer Cartridge Storage | - | - | - | - | - | - | LID-COM-TRM-038 | A 미번역 유닛 - 저장소 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-064 |  | 사용 | AI 번역 | T/L | txt | 300 μL Tip Storage | - | - | - | - | - | - | LID-COM-TRM-040 | A 미번역 유닛 - 저장소 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-STN-012 | ref | 사용 | 법인 검토 완료 | T/L | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 목록 상세 보기 열 (아이콘) | Event History | TI-EVT-P / LI-EVT-P |
+| LID-INS-018 | ref | 사용 | 법인 검토 완료 | T/L | txt | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | 알림 팝업 머리 ({n} / {m} Event) | Event History | TI-EVT-02-P / LI-EVT-02-P |
 
 ## 변경 이력
 
