@@ -2,8 +2,8 @@
   "id": "brex-01_R027",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-11T11:34:49+09:00",
+  "status": "보류",
+  "at": "2026-12-11T11:35:12+09:00",
   "createdAt": "2026-12-11T11:30:32+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,27 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=5970-2245&t=A24gth7iZYatL0sD-1\nhttps://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=5970-3641&t=A24gth7iZYatL0sD-1\n\n각각 UI 설계서야. 이것과도 비교해도 다른 점 찾아줘 그리고 나서 JKSB-R026 확인 필요 사항 이거 하나씩 나랑 해결해가자",
-  "note": "Q1(언어셋 번호 겹침) 설명을 보충하는 중\n\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "Q1을 더 풀어 설명했습니다. 같은 질문을 쉬운 말로 다시 올립니다(언어셋은 아직 고치지 않음).\n\n[답해 주실 것]\nQ1 번호가 겹친 Dashboard 언어셋 6줄 가운데 어느 쪽 번호를 바꿀까요?\n  - Dashboard 화면 쪽 6줄만 044 ~ 049로 바꿈 (추천, 아직 전달 전인 줄이라 바꿔도 받은 사람이 없음)\n      고르면: 진행 Popup 4문장 · GI-B(I) PC · rxns의 번호만 바뀝니다. Dashboard (All)과 038 ~ 043은 그대로 둡니다.\n  - Dashboard 화면 쪽 12줄을 모두 044 ~ 055로 바꿈\n      고르면: 12-02에 더한 12줄이 이어진 번호가 됩니다. 겹치지 않는 038 ~ 043(DWPs · sets · ea · racks · rack · set)까지 번호가 바뀝니다.\n  - Dashboard (All) 쪽 6줄을 바꿈\n      고르면: Edit Display Name 등 6줄 번호가 바뀝니다. 이미 언어셋 v0.05 엑셀로 전달된 번호라 받은 쪽도 고쳐야 합니다.\n  Language ID는 개발에서 화면 글자를 찾아 쓰는 열쇠라, 한 번호에 글자가 둘이면 화면에 다른 글자가 나오거나 엑셀로 뽑을 때 한 줄이 덮입니다. 아래 표처럼 LID-DAS-032 ~ 037 여섯 번호에 서로 다른 글자가 두 개씩 있습니다. 그래서 한쪽은 아직 쓰지 않은 번호로 옮겨야 합니다.\n  근거: language-set/db/dashboard.md 94 ~ 99줄 · dashboard-all.md 9 ~ 14 · 43 ~ 44줄 · history.md 3160 ~ 3165줄, README 「더함」(그 메뉴의 다음 번호)\n\n**[겹친 번호]**\n| 번호 | Dashboard 화면 (TI-DAS · LI-DAS) | Dashboard (All) 화면 (TI-ADS) |\n| --- | --- | --- |\n| LID-DAS-032 | Initialization in Progress | Edit Display Name |\n| LID-DAS-033 | Please wait while the system is being initialized. | Display Name |\n| LID-DAS-034 | Run(Test) Is Being Stopped | Change how this instrument appears on your dashboard. |\n| LID-DAS-035 | System is stopping. Please wait. | Enter |\n| LID-DAS-036 | GI-B(I) PC | Instrument Status&Info |\n| LID-DAS-037 | rxns | (Instrument Unit : ea) |\n\n**[어떻게 겹쳤나]**\n- Dashboard (All) 쪽: 11-17 언어셋 v0.05 엑셀(언어셋 담당)에서 들어온 번호. 이미 전달된 엑셀에 있음\n- Dashboard 쪽: 12-02 Dashboard 작업 5단계에서 새로 더한 12줄(032 ~ 043). README 규칙(그 메뉴의 다음 번호)대로 매겼는데, Dashboard와 Dashboard (All)이 같은 LID-DAS 번호를 함께 쓴다는 것을 놓쳐 031 다음인 032부터 붙였음. 항목 이력의 버전 칸이 비어 있어 아직 전달 버전에 들어가지 않은 줄\n- 지금 LID-DAS 번호는 043까지 쓰여 있어, 새 번호는 044부터\n- 화면 MD · 작업 기록 · Figma에는 이 번호를 쓴 곳이 없음. 어느 쪽을 골라도 언어셋 파일과 항목 이력만 고침\n\n**[이어서 할 것]** Q1 답을 받으면 언어셋을 고치고, 다음은 R026 C2(LNB TIOS · LIOS 표기) → C3(Alert · Confirm 범위 확인) → C4(화면 MD의 GI-B(I) PC 번호 채우기, Q1에서 정한 번호로) 순서로 하나씩 묻습니다. UI 설계서와 다른 점 보고는 앞 답변(이전 note)에 있습니다.\n규칙 점검: 작업규칙 「질문 · 자료 찾기」 · 「아직 새 문서가 없는 일(언어셋)」로 흐름(작업 기록) 없이 처리. 결정 전이라 언어셋은 고치지 않음\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "번호가 겹친 Dashboard 언어셋 6줄 가운데 어느 쪽 번호를 바꿀까요?",
+    "options": [
+      {
+        "label": "Dashboard 화면 쪽 6줄만 044 ~ 049로"
+      },
+      {
+        "label": "Dashboard 화면 쪽 12줄 모두 044 ~ 055로"
+      },
+      {
+        "label": "Dashboard (All) 쪽 6줄을 바꿈"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-11T11:34:38+09:00",
