@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-11T15:47:14+09:00",
+  "reportAt": "2026-12-11T15:59:45+09:00",
   "pc": "Mocaui-MacBookPro.local",
   "slug": "mocaui-macbookpro-local",
   "user": "김목화",
@@ -8,11 +8,31 @@
   "alive": true,
   "status": "login",
   "msg": "Claude Code CLI에 로그인되어 있지 않습니다. 시작 안내 5단계(CLI) 「Claude 로그인 · Figma 연결」 창에서 /login을 하세요.",
-  "statusAt": "2026-12-11T15:46:59+09:00",
+  "statusAt": "2026-12-11T15:59:31+09:00",
   "claude": "앱 내장",
   "claudeWay": "",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-11T15:57:46+09:00",
+      "kind": "error",
+      "text": "준비 확인: CLI 로그인 안 됨"
+    },
+    {
+      "at": "2026-12-11T15:55:46+09:00",
+      "kind": "error",
+      "text": "준비 확인: CLI 로그인 안 됨"
+    },
+    {
+      "at": "2026-12-11T15:53:46+09:00",
+      "kind": "error",
+      "text": "준비 확인: CLI 로그인 안 됨"
+    },
+    {
+      "at": "2026-12-11T15:51:15+09:00",
+      "kind": "error",
+      "text": "준비 확인: CLI 로그인 안 됨"
+    },
     {
       "at": "2026-12-11T15:46:14+09:00",
       "kind": "error",
@@ -1490,26 +1510,6 @@
     },
     {
       "at": "2026-12-10T14:50:49+09:00",
-      "kind": "error",
-      "text": "준비 확인: CLI 로그인 안 됨"
-    },
-    {
-      "at": "2026-12-10T14:48:48+09:00",
-      "kind": "error",
-      "text": "준비 확인: CLI 로그인 안 됨"
-    },
-    {
-      "at": "2026-12-10T14:46:48+09:00",
-      "kind": "error",
-      "text": "준비 확인: CLI 로그인 안 됨"
-    },
-    {
-      "at": "2026-12-10T14:44:48+09:00",
-      "kind": "error",
-      "text": "준비 확인: CLI 로그인 안 됨"
-    },
-    {
-      "at": "2026-12-10T14:42:48+09:00",
       "kind": "error",
       "text": "준비 확인: CLI 로그인 안 됨"
     }
