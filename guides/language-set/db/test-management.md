@@ -61,7 +61,7 @@
 | LID-TMG-025 |  | 사용 | 법인 검토 완료 | T/L | txt | Remaining | 남음 | Verbleibend | Restante | Restante | Rimanente | Restant |  | Batch별 잔여 검사 시간 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-026 |  | 사용 | 법인 검토 완료 | T/L | txt | Elapsed | 경과 | Verstrichen | Decorrido | Transcurrido | Trascorso | Écoulé |  | 누적 검사 시간 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-027 |  | 사용 | 법인 검토 완료 | T/L | txt | Estimated Total | 예상 총 소요 시간 | Geschätzt gesamt | Total Estimado | Total Estimado | Totale Stimato | Total estimé |  | 총 예상 소요 시간 | Test Management | TI-TMG-02 / LI-TMG-02 |
-| LID-TMG-028 |  | 사용 | 법인 검토 완료 | T/L | txt | {h} h {m} m | 00시간 00분 | {h} Std {m} Min | {h} h {m} m | {h} h {m} m | {h} h {m} m | {h} h {m} m |  | 소요 시간 (숫자·단위 띄어 씀) | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-TMG-028 |  | 사용 | 법인 검토 완료 | T/L | txt | {h} h {m} m | 00시간 00분 | {h} Std {m} Min | {h} h {m} m | {h} h {m} m | {h} h {m} m | {h} h {m} m |  | 소요 시간 (숫자·단위 띄어 씀, 시간이 0이면 {m} m만) | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-029 |  | 삭제 | 법인 검토 완료 | T/L | txt | Processed/Total |  | Verarbeitet/Gesamt | Processado/Total | Procesado/Total | Elaborato/Totale | Traité/Total |  | Processed, Total로 분리 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-DAS-017 | ref | 사용 | AI 번역 | T/L | txt | Processed |  | Verarbeitet | Processados | Procesados | Elaborati | Traités |  | 검사 종료 항목 수량 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T/L | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 검사 대상 항목 수량 | Test Management | TI-TMG-02 / LI-TMG-02 |
