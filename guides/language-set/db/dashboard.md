@@ -60,8 +60,8 @@
 | LID-LOG-028 | ref | 사용 | AI 번역 | T/L | btn | Shut Down |  | Herunterfahren | Encerrar | Apagar | Spegni | Éteindre | LID-COM-MEN-043 | LNB 시스템 종료 버튼 | Dashboard | TI-DAS / LI-DAS |
 | LID-STN-076 | ref | 사용 | 법인 검토 완료 | T/L | txt | Admin | - | - | - | - | - | - | LID-COM-SCD-050 | LNB 권한 표시 | Dashboard | TI-DAS / LI-DAS |
 | LID-STN-075 | ref | 사용 | 법인 검토 완료 | T/L | txt | User | 사용자 | Benutzer | Utilizador | Usuario | Utente | Utilisateur | LID-COM-SCD-051 | LNB 권한 표시 | Dashboard | TI-DAS / LI-DAS |
-| LID-INS-016 | ref | 사용 | 법인 검토 완료 | T/L | txt | Status | 상태 | Status | Estado | Estado | Stato | État |  | 테이블 컬럼 값 | Dashboard | TI-DAS / LI-DAS |
-| LID-RUN-009 | ref | 사용 | 법인 검토 완료 | T/L | title | Door Status | 도어 상태 | Door-Status | Estado da Door | Estado de la Door | Stato Door | État de la Door. |  | Popup 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
+| LID-INS-016 | ref | 삭제 | 법인 검토 완료 | T/L | txt | Status | 상태 | Status | Estado | Estado | Stato | État |  | 테이블 컬럼 값 (Instrument Status 머리글을 아이콘 표기로 바꿔 뺌) | Dashboard |  |
+| LID-RUN-009 | ref | 삭제 | 법인 검토 완료 | T/L | title | Door Status | 도어 상태 | Door-Status | Estado da Door | Estado de la Door | Stato Door | État de la Door. |  | Popup 영역 타이틀 (Instrument Status 머리글을 아이콘 표기로 바꿔 뺌) | Dashboard |  |
 | LID-EVT-048 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample Storage | - | - | - | - | - | - | LID-COM-TRM-006 | A 미번역 모듈명 | Dashboard | TI-DAS / LI-DAS |
 | LID-EVT-049 | ref | 사용 | AI 번역 | T/L | txt | Consumable Storage | - | - | - | - | - | - | LID-COM-TRM-007 | A 미번역 모듈명 | Dashboard | TI-DAS / LI-DAS |
 | LID-EVT-050 | ref | 사용 | AI 번역 | T/L | txt | Sample Pre-treatment | - | - | - | - | - | - | LID-COM-TRM-008 | A 미번역 모듈명 | Dashboard | TI-DAS / LI-DAS |
