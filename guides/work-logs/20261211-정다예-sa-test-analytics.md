@@ -94,11 +94,11 @@ started: 2026-12-11
 | --- | --- | --- | --- | --- |
 | 1 | 1. 기능 정의가 안 된 요소: 조회 기간에 데이터가 하나도 없을 때 차트 · 합계 영역에 무엇을 보여 주는지 없음 (Table은 TI-STA-01-02 #2-2 「0」 · #2-3 「-」, 반영 대기 TI-STA-01-02-R01) | TI-STA-01-01 #2 · #3, TI-STA-02-01 #2 · #3, TI-STA-03-01 #2 · #3, TI-STA-04-01 #2 · #3 | 3단계 | Q1 |
 | 2 | 5. 대상 화면에서 찾은 고칠 점: Test TAT Chart 케이스 화면(Case 1)에는 오른쪽 조회 영역에 Legend(Select All · RP1 ~ STI-12)가 있는데, 기본 화면 · 디스크립션에는 Legend가 없음 | TI-STA-03-01 Case 1 · #6 | 3단계 | DS-0063 결정 (Q28): Test TAT는 Legend 없음 → 케이스 화면의 Legend는 지움 (3단계) |
-| 3 | 5. 대상 화면에서 찾은 고칠 점: #3-3 Tooltip 참고 「TI-STA-01/Case > Case 1」 → 「TI-STA-04/Case > Case 1」 (이 화면의 Tooltip은 `TI-STA-04/Case` Case 1에 따로 있음) | TI-STA-04-01 #3-3 | 3단계 | 3단계로 |
-| 4 | 5. 대상 화면에서 찾은 고칠 점: 합계 표 머리 `Total Test Counts` → `Total Test Count` (TI-STA-03-01은 반영 대기 TI-STA-03-01-R03) | TI-STA-03-02 합계 표 | 3단계 | 3단계로 |
-| 5 | 5. 대상 화면에서 찾은 고칠 점: #6 「Default : Test Count 선택」이 Test TAT · Test Cost 화면에도 그대로 있음 (Test Ratio는 반영 대기 TI-STA-02-01-R01 — 그 답과 같게 고침) | TI-STA-03-01 #6 · TI-STA-04-01 #6 | 3단계 | 3단계로 |
-| 6 | 5. 대상 화면에서 찾은 고칠 점: Tooltip 노출 조건 「일별 막대 또는 월별 막대」에 마우스 호버 — Test Count · Test Cost 차트는 꺾은선이라 막대가 없음 | TI-STA-01-01 Case 1 · TI-STA-04-01 Case 1 (`TI-STA-04/Case`) | 3단계 | 3단계로 |
-| 7 | 5. 대상 화면에서 찾은 고칠 점: 추이 표 단위 `(Unit : count)`인데 셀 값은 `비율%(건수)` | TI-STA-02-02 #2 · 추이 표 | 3단계 | 3단계로 |
+| 3 | 5. 대상 화면에서 찾은 고칠 점: #3-3 Tooltip 참고 「TI-STA-01/Case > Case 1」 → 「TI-STA-04/Case > Case 1」 (이 화면의 Tooltip은 `TI-STA-04/Case` Case 1에 따로 있음) | TI-STA-04-01 #3-3 | 3단계 | C31 |
+| 4 | 5. 대상 화면에서 찾은 고칠 점: 합계 표 머리 `Total Test Counts` → `Total Test Count` (TI-STA-03-01은 반영 대기 TI-STA-03-01-R03) | TI-STA-03-02 합계 표 | 3단계 | C24 |
+| 5 | 5. 대상 화면에서 찾은 고칠 점: #6 「Default : Test Count 선택」이 Test TAT · Test Cost 화면에도 그대로 있음 (Test Ratio는 반영 대기 TI-STA-02-01-R01 — 그 답과 같게 고침) | TI-STA-03-01 #6 · TI-STA-04-01 #6 | 3단계 | C20 |
+| 6 | 5. 대상 화면에서 찾은 고칠 점: Tooltip 노출 조건 「일별 막대 또는 월별 막대」에 마우스 호버 — Test Count · Test Cost 차트는 꺾은선이라 막대가 없음 | TI-STA-01-01 Case 1 · TI-STA-04-01 Case 1 (`TI-STA-04/Case`) | 3단계 | C32 |
+| 7 | 5. 대상 화면에서 찾은 고칠 점: 추이 표 단위 `(Unit : count)`인데 셀 값은 `비율%(건수)` | TI-STA-02-02 #2 · 추이 표 | 3단계 | Q2 |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -254,15 +254,51 @@ started: 2026-12-11
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
 | Q1 | 조회 기간에 데이터가 하나도 없을 때 Chart의 차트 · 합계 영역에 보일 것 (정책 · Common UX에 없음, Table은 POL-STA-003 규칙 6 「0 / '-'」) 먼저 그림: 기존 | TI-STA-01-01 #2 · #3, TI-STA-02-01 #2 · #3, TI-STA-03-01 #2 · #3, TI-STA-04-01 #2 · #3 | | T 단독 | |
+| Q2 | Test Ratio - Table 추이 표 단위 표기 (셀 값은 비율%(건수)인데 단위는 (Unit : count), 정해 둔 것 없음) 먼저 그림: 기존 | TI-STA-02-02 #2 | | T 단독 | |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | Monthly → Daily: 종료월 말일까지, 90일을 넘으면 종료월 말일 기준으로 역산 | Monthly → Daily: 시작월 1일부터, 종료일은 종료월 말일과 어제 중 이른 날. 90일(종료일 포함)을 넘으면 종료일 기준으로 역산 (POL-STA-002 규칙 3 · 4) |  | TI-STA-01-01 · 02-01 · 03-01 · 04-01 #6-1 | POL-STA-002 규칙 3 · 4 | T 단독 | O | |
-| C2 | 기본 화면 조회 기간 예시 Daily 2026-01-01 ~ 01-07 (7일), Monthly 2026-01 ~ 2026-07 | 기본 화면은 Daily, 전일 기준 최근 14일 예시로 (POL-STA-002 규칙 1) | `2026-01-01` ~ `2026-01-07` · `2026-01` ~ `2026-07` → 14일 기간 (3단계에서 그린 날짜로 채움) | TI-STA-01-01 · 01-02 · 02-01 · 02-02 · 03-01 · 03-02 · 04-01 · 04-02 Date Range · X축 · 표 머리 | POL-STA-002 규칙 1 | T 단독 | O | |
+| C2 | 기본 화면 조회 기간 예시 Daily 2026-01-01 ~ 01-07 (7일), Monthly 2026-01 ~ 2026-07 | 기본 화면은 Daily, 전일 기준 최근 14일 예시로 (POL-STA-002 규칙 1) | `2026-01-07 → 2026-01-14` · `2026-01 → 2026-01-01` · `2026-07 → 2026-01-14` · `01-01 ~ 01-07 → 01-01 ~ 01-14` · `2026-01 ~ 2026-07 → 01-01 ~ 01-14` · 케이스 `2026-04 → 01-04` | TI-STA-01-01 · 01-02 · 02-01 · 02-02 · 03-01 · 03-02 · 04-01 · 04-02 Date Range · X축 · 표 머리 | POL-STA-002 규칙 1 | T 단독 | O | |
 | C3 | 항목 순서 「마스터 코드 순서에 따라」 | 「Common UX 정렬 규칙을 따르고, 규칙이 없는 항목은 오름차순」 (1단계 답 Q2와 같은 문장) |  | TI-STA-01-02 #2-2 · 02-01 #2 · 02-02 #2-2 · 04-01 #2 · 04-02 #2-2 | POL-STA-003 규칙 10 | T 단독 | O | |
 | C4 | Legend Product 항목 RP1 ~ STI-12 10개 고정 | 「Product 항목은 Assay Pack으로 등록된 검사 항목이 모두 나옴(30개일 수도 있음)」, 예시도 등록된 검사 항목으로 (1단계 답 Q1과 같은 문장) |  | TI-STA-01-02 · 02-01 · 02-02 · 04-01 · 04-02 Legend (#6-2) | POL-STA-003 규칙 9 | T 단독 | O | |
+| C5 | 검사 건수 집계 기준 없음 | #0에 「검사 건수는 오더 기준으로 세며 Completed, Failed와 관계없이 모두 셈」 더함 (반영 대기 R06 · R05 · R07 · R04 · R07 · R05) |  | TI-STA-01-01 · 01-02 · 02-01 · 02-02 · 03-01 · 03-02 #0 | POL-STA-004 정의 | T 단독 | O |  |
+| C6 | Test Count Chart 정렬 「마스터 코드 순서」 · 6-2 「COMM-4-a」 | Common UX 정렬 규칙, 없으면 오름차순 (반영 대기 TI-STA-01-01-R03) |  | TI-STA-01-01 #2 · #6-2 | POL-STA-003 규칙 10 | T 단독 | O |  |
+| C7 | Test Count Chart Product 칩 10개 고정 | Assay Pack으로 등록된 검사 항목이 모두 노출 (반영 대기 TI-STA-01-01-R02) |  | TI-STA-01-01 #6-2 | POL-STA-003 규칙 9 | T 단독 | O |  |
+| C8 | Test Count Table 0과 데이터 없음 구분 없음 | 실제 값이 0이면 0, 데이터가 없으면 '-'. 예시 01-14 모두 '-' · STI-12 01-10 0 (반영 대기 TI-STA-01-02-R01) |  | TI-STA-01-02 #2-2 · TI-STA-01-01 #2 · #3-3 예시 | POL-STA-003 규칙 6 | T 단독 | O |  |
+| C9 | 비율 표기 소수점 첫째 자리 · 0.0%(0) | 반올림 정수(%), 0.5% 미만은 "<1%", 실제 0건만 0%(0) (반영 대기 TI-STA-02-01-R06 · 02-02-R01) |  | TI-STA-02-01 #2 · Case 1 · TI-STA-02-02 #2-2 · 예시 | POL-STA-004 규칙 2 | T 단독 | O |  |
+| C10 | Test TAT 「평균 소요 시간」 · 예시 5.8 hour | Test TAT는 합계 지표, 「평균」 지움, 예시 89.4 hour (반영 대기 TI-STA-03-01-R01 · 03-02-R01) |  | TI-STA-03-01 #0 · #2 · TI-STA-03-02 #0 · #1 | POL-STA-004 정의 | T 단독 | O |  |
+| C11 | TAT 시작 · 끝 정의 없음 | Sample Start Date/Time부터 End Date/Time까지의 합계 (반영 대기 TI-STA-03-01-R04 · 03-02-R06) |  | TI-STA-03-01 · 03-02 #0 | POL-STA-004 정의, POL-SMP-002 | T 단독 | O |  |
+| C12 | 단가 빠진 검사 항목: 차트에서 제외 · 칩 비활성이 함께 있음, Table엔 없음 | Chart · Table에서 빼고 Legend 항목 비활성, 예시 칩 5개 비활성 (반영 대기 TI-STA-04-01-R05 · 04-02-R02) |  | TI-STA-04-01 #0 · #6-2 · TI-STA-04-02 #0 · #5-2 | POL-STA-004 규칙 5 | T 단독 | O |  |
+| C13 | (Unit : USD) · 통화 기호 $ 필수 · $0.00 고정 | 단위 · 기호는 Cost Setting 통화(KRW, USD, EUR, GBP), KRW 소수점 없음 · 그 밖 둘째 자리 (반영 대기 TI-STA-04-01-R01 · 04-02-R01) |  | TI-STA-04-01 #2 · #3-2 · Case 1 · TI-STA-04-02 #2 · #2-2 | POL-TST-003 규칙 1, POL-STA-004 정의 | T 단독 | O |  |
+| C14 | Policy Setting > Cost Setting 메뉴 | Policy Setting의 Cost Setting Popup (반영 대기 TI-STA-04-01-R07) |  | TI-STA-04-01 #0 | POL-TST-003 정의 | T 단독 | - |  |
+| C15 | Table 화면 [Export] 파일 형식 없음 | 포맷 .csv (반영 대기 R05 묶음) |  | TI-STA-01-02 · 02-02 · 03-02 · 04-02 #4 | POL-COM-006 규칙 1 | T 단독 | O |  |
+| C16 | [Export] OS 파일 탐색기에서 경로 · 파일 이름 지정 | 웹 브라우저 다운로드로 바로 내려받음 (반영 대기 R07 묶음) |  | 8화면 #5 · Table #4 | POL-COM-006 규칙 3, DS-0019 | T 단독 | O |  |
+| C17 | #3-3 제목 「데이터 뷰 영역(차트 or 테이블)」 | 「데이터 뷰 영역(차트)」 (반영 대기 TI-STA-01-01-R04) |  | TI-STA-01-01 #3-3 | 기존 화면 (Chart 화면) | T 단독 | - |  |
+| C18 | Test Count Table에 차트 타이틀 · 조회 영역 · [Export] 설명 없음 | #3 차트 타이틀 · #4 [Export] · #5 · #5-1 · #5-2 · #5-3 번호 더함, 「TI-STA-01-01 (n)과 같음」 (반영 대기 TI-STA-01-02-R02) |  | TI-STA-01-02 #3 ~ #5-3 | 기존 화면 | T 단독 | O |  |
+| C19 | Test Ratio · TAT · Cost Table에 차트 타이틀 · 조회 영역 · [Export] 번호 없음 | 끝 번호 다음 번호 더함 (#3 · #4 · #5 · #5-1 ~ #5-3), 「TI-STA-0x-01 (n)과 같음」 |  | TI-STA-02-02 · 03-02 · 04-02 #3 ~ #5-3 | 기존 화면 (모든 요소에 번호, description.md 4절) | T 단독 | - | 맞음 (기존 화면, 2026-12-11) |
+| C20 | #6 「Default : Test Count 선택」이 Test Ratio · TAT · Cost에도 그대로 | 「Test Analytics 메뉴에 들어오면 Test Count가 선택됨. 이 화면은 ○○를 고른 상태」 (반영 대기 TI-STA-02-01-R01, 뒤 단계용 확인 항목 5) |  | TI-STA-02-01 · 03-01 · 04-01 #6 | POL-STA-001 규칙 4 | T 단독 | - |  |
+| C21 | Test Ratio 합계 Total 100%(368,950) | 항목 건수 합 100%(93,400) — 반영 대기 「변경 후」 46,750은 7일 합, 14일 예시(C2) · 열 합 6,550 · RP2 4,010으로 다시 셈 | `100%(368,950) → 100%(93,400)` | TI-STA-02-01 #2 · TI-STA-02-02 #1 | TI-STA-02-01-R02 (1단계 답 Q17) | T 단독 | O |  |
+| C22 | #6-2 참고 Case 4 (TI-STA-01/Case) | 케이스 참고 TI-STA-02/Case > Case 2 더함 (반영 대기 TI-STA-02-01-R03) |  | TI-STA-02-01 #6-2 | 기존 화면 (TI-STA-02/Case) | T 단독 | - |  |
+| C23 | #6-2 「Chart 선택 시 누적 막대 그래프」 | 「Test TAT는 꺾은선, Test Count는 세로 막대 그래프」 (반영 대기 TI-STA-03-01-R02) |  | TI-STA-03-01 #6-2 | 기존 화면 (#3-4) | T 단독 | - |  |
+| C24 | 합계 표 머리 Total Test Counts | Total Test Count (반영 대기 TI-STA-03-01-R03, 뒤 단계용 확인 항목 4) | `Total Test Counts → Total Test Count` | TI-STA-03-01 #2 · Case 1 · TI-STA-03-02 #1 | 기존 디스크립션 (Total Test Count) | T 단독 | O |  |
+| C25 | Test TAT 행 예시 8 · 7 · 8.5 · 4 · 7 · 5.2 · 5 | 소수점 첫째 자리 8.0 · 7.0 · 8.5 · 4.0 · 7.0 · 5.2 · 5.0 (반영 대기 TI-STA-03-02-R02) |  | TI-STA-03-02 #2-2 | 기존 디스크립션 #2-2 | T 단독 | O |  |
+| C26 | #3-3 「검사 건수 기반의 다중 꺾은선」 | 「평균 비용 기반의 다중 꺾은선」 (반영 대기 TI-STA-04-01-R02) |  | TI-STA-04-01 #3-3 | 기존 화면 | T 단독 | - |  |
+| C27 | #6-2 「Default : Product 탭 활성화」 (탭 없음) | 「Default : 전체 항목 Select」 (반영 대기 TI-STA-04-01-R03) |  | TI-STA-04-01 #6-2 | 기존 화면, DS-0063 | T 단독 | - |  |
+| C28 | 화면 이름 Test Analytics _ Test Count 등 · IA 이름 · 타이틀이 다름 | 패널 화면 이름 · IA Lv.3을 Key Metrics 이름으로 (Test Count / Test Ratio / Test TAT / Test Cost - Chart / Table) (반영 대기 R01 묶음) |  | 8화면 패널 화면 정보 | 1단계 답 Q24 | T 단독 | - |  |
+| C29 | #1 「Cost 정보 최종 업데이트 일자」 노출 (화면에 없음) | 디스크립션에서 지움 (빨간 취소선) (반영 대기 TI-STA-04-01-R04) |  | TI-STA-04-01 #1 | 1단계 답 Q25 | T 단독 | O |  |
+| C30 | Test Cost Table Total 행 설명 없음 | 「평균 비용 표에는 Total 행을 두지 않음」 (반영 대기 TI-STA-04-02-R03) |  | TI-STA-04-02 #2 | 1단계 답 Q26 | T 단독 | - |  |
+| C31 | #3-3 Tooltip 참고 TI-STA-01/Case > Case 1 | 케이스 참고 TI-STA-04/Case > Case 1 (뒤 단계용 확인 항목 3) |  | TI-STA-04-01 #3-3 | 기존 화면 (TI-STA-04/Case) | T 단독 | - |  |
+| C32 | Tooltip 노출 조건 「일별 막대 또는 월별 막대」 (꺾은선 차트라 막대 없음) | 「일별 또는 월별 시점」 (뒤 단계용 확인 항목 6) |  | TI-STA-01-01 Case 1 (1) · TI-STA-04-01 Case 1 (1) | 기존 화면 (꺾은선 차트) | T 단독 | - |  |
+| C33 | View 기본 선택 설명 없음 | 「Default : Chart 선택」 더함 |  | TI-STA-01-01 #6-3 · 02-01 #6-3 · 03-01 #6-2 · 04-01 #6-3 | POL-STA-001 규칙 5 | T 단독 | - |  |
+| C34 | Test Ratio · TAT · Cost Table 셀 데이터가 없을 때 설명 없음 | 「데이터가 없을 경우 '-'로 표기」 더함 |  | TI-STA-02-02 · 03-02 · 04-02 #2-2 | POL-STA-003 규칙 6 | T 단독 | O |  |
+| C35 | Chart Tooltip에 Common UX 참고 없음 | 공통 UX 참고 COMM-5-v 더함 (Tooltip 사라짐은 Common UX) |  | TI-STA-01-01 · 02-01 · 04-01 #3-3 · TI-STA-03-01 #3-4 | COMM-5-v Type 4 | T 단독 | - | 맞음 (Common UX, 2026-12-11) |
+| C36 | 디스크립션 말 표출 · 툴팁 · 팝업 · 디폴트 · 공통 UX · 소모품 · 시약 · 범례 · 개별 칩 · 탭, 「정보제공」 | 노출 · Tooltip · Popup · Default · Common UX · Consumable · Reagent · Legend · 개별 항목 · Tab, 「정보 제공」 (작업 기록 용어 목록) |  | 8화면 디스크립션 · 케이스 | `glossary/terms.csv` | T 단독 | - | 맞음 (오타, 2026-12-11) |
+| C37 | 예시 숫자가 화면 안의 다른 값과 맞지 않음 (Count 추이 표 Total 01-05 ~ 01-07 · 합계, Ratio · TAT 케이스 Tooltip, Cost 합계 평균) | 열 합 · 행 합 · 같은 날 값 · 14일 평균으로 다시 셈 (Count 678,000 · Ratio Tooltip 01-04 100%(5,850) · TAT Tooltip 7.0 hour · 4,200 · Cost $5.83 등) |  | TI-STA-01-01 #2 · 01-02 #1 · #2-3 · 02-01 Case 1 (1-1) · 03-01 Case 1 (1-2) · 04-01 #2 · 04-02 #1 | flow/3-design.md 4-3의 6 (화면 안의 다른 값과 맞게) | T 단독 | O |  |
+| C38 | Test TAT 케이스 조각 오른쪽 조회 영역에 Legend 있음 | Legend 지움 (Test TAT는 Legend 없음) | `Legend → 없음` · `Select All → 없음` | TI-STA-03-01 Case 1 | DS-0063 (1단계 답 Q28) | T 단독 | O | 맞음 (요청자 답 Q28, 2026-12-11) |
+| C39 | Test Ratio 케이스 조각 차트 타이틀 Test Ratio (%) | 본 화면과 같게 Test Ratio | `Test Ratio (%) → Test Ratio` | TI-STA-02-01 Case 1 | 기존 화면 (TI-STA-02-01 (1)) | T 단독 | O |  |
 
 ## 검토 질의
 
