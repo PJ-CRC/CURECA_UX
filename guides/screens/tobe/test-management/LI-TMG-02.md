@@ -59,8 +59,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - Total Batches : 하단 Batch List에 노출되고 있는 Batch 개수
   - Progress : 전체 Batch 기준 검사 진행률
   - Remaining Time : 전체 Batch 기준 잔여 검사 시간 / <span style="color:red">표기 : hh:mm</span>
-  - <span style="color:red">Elapsed</span> : 전체 Batch 기준 누적 검사 시간
-  - <span style="color:red">Estimated Total</span> : 전체 Batch 기준 총 예상 소요 시간
+  - <span style="color:red">Elapsed</span> : 전체 Batch 기준 누적 검사 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
+  - <span style="color:red">Estimated Total</span> : 전체 Batch 기준 총 예상 소요 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
 
 **2-2  전체 Product 검사 상태별 현황 정보 영역**
 - 정의
@@ -106,9 +106,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - <span style="color:red">Start</span> : Run 또는 Quick Start를 통해 Run Start를 요청한 시점
   - <span style="color:red">End</span> : Batch에 포함된 Sample 중, 최종 Sample의 검사 결과가 <span style="color:red">D.A PC</span> 시스템으로부터 수신 완료된 시점
   - Progress : 해당 Batch 기준 검사 진행률
-  - <span style="color:red">Remaining</span> : 해당 Batch 기준 잔여 검사 시간
-  - <span style="color:red">Elapsed</span> : 해당 Batch 기준 누적 검사 시간
-  - <span style="color:red">Estimated Total</span> : 해당 Batch 기준 총 예상 소요 시간
+  - <span style="color:red">Remaining</span> : 해당 Batch 기준 잔여 검사 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
+  - <span style="color:red">Elapsed</span> : 해당 Batch 기준 누적 검사 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
+  - <span style="color:red">Estimated Total</span> : 해당 Batch 기준 총 예상 소요 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
 - 정책 참고 : POL-SMP-002, POL-SMP-004
 
 **3-2  Product 검사 상태별 현황 정보 영역**
@@ -201,7 +201,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | 장비 통합 상태 | Running | `glossary/status-values.csv` 장비 통합 상태, 기존 원본 (3543:117342) |
-| 2-1 · 2-2 · 2-3 | 전체 요약 | 기존 원본 그대로 (Total Batches 3 · Remaining Time 07:04 · 57% · 7 h 51 m · 14 h 55 m · 2,011 / 3,721 STAT 96 · Completed 1,532 · Failed 42 · Not Tested 437, 단계 5개 값, 단계 이름 앞 번호 1 ~ 5). Tobe · UI 문구 대조 (2026-12-11): 콜론 · 괄호 빼기, 시간 값 `{h} h {m} m` 꼴 (UI 기준) | 기존 원본 (3543:117342). 단계 이름 `glossary/test-stages.csv` |
+| 2-1 · 2-2 · 2-3 | 전체 요약 | 기존 원본 그대로 (Total Batches 3 · Remaining Time 07:04 · 57% · 7 h 51 m · 14 h 55 m · 2,011 / 3,721 STAT 96 · Completed 1,532 · Failed 42 · Not Tested 437, 단계 5개 값, 단계 이름 앞 번호 1 ~ 5). Tobe · UI 문구 대조 (2026-12-11): 콜론 · 괄호 빼기, 시간 값 `{h} h {m} m` 꼴 (시간이 0이면 `{m} m`) (UI 기준) | 기존 원본 (3543:117342). 단계 이름 `glossary/test-stages.csv` |
 | 3 · 3-1 · 3-2 · 3-3 | Batch 카드 | 기존 원본 3행 그대로 (BAT-2026-0901-003 · 002 · 001 순서). 003 카드 Completed 1532 → 1,532. 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), 항목명 Remaining Time → Remaining (검토 질의 1). Tobe · UI 문구 대조 (2026-12-11): Start · End, Progress 라벨 뺌, 시간 값 `{h} h {m} m` 꼴 (시간이 0이면 `{m} m`), Running n (콜론 없음) (UI 기준) | 기존 원본 (3543:117342) |
 | Case 1 ~ 4 | 케이스 조각 | 기존 원본 그대로. Not tested → Not Tested, Completed 1532 → 1,532, Elapsed Time → Elapsed, Estimated Total Time → Estimated Total, 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), Case 2 빈 시간 값 `- min` → `-` (요청자 확인 19), Batch 카드 Remaining Time → Remaining (검토 질의 1). Tobe · UI 문구 대조 (2026-12-11): Case 2 빈 값 Remaining Time `-:-` · Elapsed · Estimated Total `- m` · 단계 `-%`, Case 3 Batch 탭 Batch(n) → Batch ID (UI 기준) | 기존 원본 (3543:117852) |
 
