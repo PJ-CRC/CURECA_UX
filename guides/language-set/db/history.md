@@ -4097,3 +4097,6 @@
 | 2026-12-11 |  | LID-RUN-006 | Run | LI-RUN-P | 변경 (Type) | title | txt | Popup 안내 문구는 txt (정다예 확인) | Claude (정다예 요청) |
 | 2026-12-11 |  | ref: LID-STN-022 | Event History | LI-EVT-01-P | 재사용 추가 |  | Save (삭제 → 사용) | Event History UI ↔ UX 점검 5번 (Notes 편집 상태의 Save 버튼, UI 기준) | Claude (서보경 요청) |
 | 2026-12-11 |  | ref: LID-STN-021 | Event History | LI-EVT-01-P | 재사용 추가 |  | Cancel (삭제 → 사용) | Event History UI ↔ UX 점검 5번 (Notes 편집 상태의 Cancel 버튼, UI 기준) | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-RUN-054 | Run | LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Sufficient (enough stock). | Sufficient (enough stock) | 툴팁 범례는 상태값이라 마침표 없음 (정다예 결정, 앞선 마침표 추가를 되돌림) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-055 | Run | LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Low (partial shortage). | Low (partial shortage) | 툴팁 범례는 상태값이라 마침표 없음 (정다예 결정, 앞선 마침표 추가를 되돌림) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-056 | Run | LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Insufficient (no stock). | Insufficient (no stock) | 툴팁 범례는 상태값이라 마침표 없음 (정다예 결정, 앞선 마침표 추가를 되돌림) | Claude (정다예 요청) |

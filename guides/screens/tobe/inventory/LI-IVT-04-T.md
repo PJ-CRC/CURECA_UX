@@ -207,9 +207,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
   - Capacity: Shown only for fixed-capacity storage.
   - Required Qty: Displays the additional quantity required based on current inventory.
   - Status: Status is determined by run availability<span style="color:red">.</span>
-    - <span style="color:red">Sufficient (enough stock).</span>
-    - <span style="color:red">Low (partial shortage).</span>
-    - <span style="color:red">Insufficient (no stock).</span>
+    - <span style="color:red">Sufficient (enough stock)</span>
+    - <span style="color:red">Low (partial shortage)</span>
+    - <span style="color:red">Insufficient (no stock)</span>
 - 공통 UX 참고 : COMM-5-v
 
 ## 케이스
@@ -255,4 +255,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 | Expired reagents are discarded or returned unused, depending on the instrument. | 화면 3-3 | LID-RUN-058 |
 | Capacity · Shown only for fixed-capacity storage. | 디스크립션 5 (Tooltip) | LID-IVT-022 · LID-RUN-052 |
 | Required Qty · Displays the additional quantity required based on current inventory. | 디스크립션 5 (Tooltip) | LID-RUN-031 · LID-RUN-032 |
-| Status · Status is determined by run availability. · Sufficient (enough stock). · Low (partial shortage). · Insufficient (no stock). | 디스크립션 5 (Tooltip) | LID-EVT-017 · LID-RUN-053 · LID-RUN-054 · LID-RUN-055 · LID-RUN-056 |
+| Status · Status is determined by run availability. · Sufficient (enough stock) · Low (partial shortage) · Insufficient (no stock) | 디스크립션 5 (Tooltip) | LID-EVT-017 · LID-RUN-053 · LID-RUN-054 · LID-RUN-055 · LID-RUN-056 |
