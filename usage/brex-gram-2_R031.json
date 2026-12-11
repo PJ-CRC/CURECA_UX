@@ -1,0 +1,37 @@
+{
+  "id": "brex-gram-2_R031",
+  "kind": "request",
+  "reqId": "R031",
+  "reqType": "기준데이터 반영",
+  "team": "cureca",
+  "at": "2026-12-11T13:08:03+09:00",
+  "from": "2026-12-11T13:05:39+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "",
+  "fileName": "",
+  "page": "Policy Setting_tobe(완료)",
+  "frame": "TI-SVS-01-P Tube Setting Details",
+  "nodeId": "5567:364",
+  "text": "[기준데이터 반영] 「기준데이터」 기준데이터 수정(「언어셋 이력 · history.md」 언어셋 이력 · Tube Setting 원본을 요청대로 고침 (반영 대기 1줄 더함)\n- history.md: 2026-12-09 LID-STN-350 줄을 삭제 → 변경(Enter Size → Enter Diameter)으로 고치고 근거에 J210을 적음. LID-STN-495(Enter cap diameter) · 496(Enter body diameter) 삭제 줄 2개(2026-12-11)를 더함\n- setting-tube.md(언어셋 원본, README 「고치는 법」대로 이력과 함께 고침, 수정본 20261211-113358_brex-gram-2): LID-STN-350 상태 사용 · English Enter Diameter · CID TI-SVS-01-P. 495 · 496은 상태 삭제 · CID 비움(줄은 남김). 다섯 언어 번역 · Korean(빈 칸)은 그대로라 번역 확인이 필요함\n- 반영 대기: pending/open.md에 TI-SVS-01-P-R03(Modify 2 두 칸을 Enter Diameter LID-STN-350으로) 1줄. 화면 MD TI-SVS-01-P 「화면 표기 글자」는 아직 495 · 496이라 이 줄로 반영해야 함)에 맞게 고쳐 주세요. 화면 Modify 2의 Cap · Body 입력 안내 두 칸(지금 Enter cap · body 글자, LID-STN-495 · 496)을 모두 공용 「Enter Diameter」(LID-STN-350)로 바꾼다. 화면 MD 「화면 표기 글자」 두 줄도 English · Language ID를 같이 고친다(반영 대기 TI-SVS-01-P-R03).",
+  "models": {
+    "claude-opus-5-5": 23
+  },
+  "calls": 23,
+  "input": 46,
+  "cacheWrite": 165464,
+  "cacheRead": 2424751,
+  "output": 16295,
+  "total": 2606556,
+  "usd": 2.1347,
+  "status": "보류",
+  "workMin": 2.4,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "case": "1"
+}
