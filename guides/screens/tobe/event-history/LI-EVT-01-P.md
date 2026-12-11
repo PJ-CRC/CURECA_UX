@@ -195,6 +195,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Nucleic Acid Extraction | 화면 2 | LID-SPT-025 |
 | Notes | 화면 3 · 케이스 Case 1 | LID-EVT-033 |
 | Enter action details | 화면 3 · 케이스 Case 1-1 | LID-EVT-034 |
+| Save | 케이스 Case 1-2 (편집 상태) | LID-STN-022 |
+| Cancel | 케이스 Case 1-2 (편집 상태) | LID-STN-021 |
 | Updated Date/Time | 화면 4 | LID-EVT-027 |
 | Updated by | 화면 4 | LID-EVT-028 |
 | List | 화면 5 | LID-EVT-036 |
