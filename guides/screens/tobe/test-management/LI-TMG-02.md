@@ -57,7 +57,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 **2-1  전체 Batch 기본 정보 영역**
 - 노출 항목
   - Total Batches : 하단 Batch List에 노출되고 있는 Batch 개수
-  - Progress : 전체 Batch 기준 검사 진행률
+  - <span style="color:red">전체 Batch 기준 검사 진행률 / 표기 : {n}%</span>
   - Remaining Time : 전체 Batch 기준 잔여 검사 시간 / <span style="color:red">표기 : hh:mm</span>
   - <span style="color:red">Elapsed</span> : 전체 Batch 기준 누적 검사 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
   - <span style="color:red">Estimated Total</span> : 전체 Batch 기준 총 예상 소요 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
@@ -66,10 +66,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 정의
   - 전체 Batch 내 검사 대상(Product)의 상태별 합계 수량 카운팅
 - 노출 항목
-  - <span style="color:red">Processed / Total : 검사 대상 Product 가운데 검사가 종료된 수량 / 전체 수량</span>
-    - <span style="color:red">Processed : 검사가 종료된 Product 수량</span>
-    - <span style="color:red">Total : 검사 대상 Product 수량</span>
-    - <span style="color:red">STAT : Total 가운데 응급 상태 Product 수량 (Total 뒤에 표기)</span>
+  - <span style="color:red">Processed : 검사가 종료된 Product 수량</span>
+  - <span style="color:red">Total : 검사 대상 Product 수량</span>
+  - <span style="color:red">STAT : Total 가운데 응급 상태 Product 수량 (Total 뒤에 표기)</span>
   - Completed : 검사 완료(성공)된 Product 수량
   - Failed : 검사 실패된 Product 수량
   - Not Tested : 검사 진행 불가 Product 수량
@@ -105,7 +104,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - Batch ID : 배치 생성 시 시스템에서 자동 부여되는 고유 식별자
   - <span style="color:red">Start</span> : Run 또는 Quick Start를 통해 Run Start를 요청한 시점
   - <span style="color:red">End</span> : Batch에 포함된 Sample 중, 최종 Sample의 검사 결과가 <span style="color:red">D.A PC</span> 시스템으로부터 수신 완료된 시점
-  - Progress : 해당 Batch 기준 검사 진행률
+  - <span style="color:red">해당 Batch 기준 검사 진행률 / 표기 : {n}%</span>
   - <span style="color:red">Remaining</span> : 해당 Batch 기준 잔여 검사 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
   - <span style="color:red">Elapsed</span> : 해당 Batch 기준 누적 검사 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
   - <span style="color:red">Estimated Total</span> : 해당 Batch 기준 총 예상 소요 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
@@ -115,10 +114,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 정의
   - Batch 내 검사 대상(Product)의 상태별 수량 카운팅
 - 노출 항목
-  - <span style="color:red">Processed / Total : 검사 대상 Product 가운데 검사가 종료된 수량 / 전체 수량</span>
-    - <span style="color:red">Processed : 검사가 종료된 Product 수량</span>
-    - <span style="color:red">Total : 검사 대상 Product 수량</span>
-    - <span style="color:red">STAT : Total 가운데 응급 상태 Product 수량 (Total 뒤에 표기)</span>
+  - <span style="color:red">Processed : 검사가 종료된 Product 수량</span>
+  - <span style="color:red">Total : 검사 대상 Product 수량</span>
+  - <span style="color:red">STAT : Total 가운데 응급 상태 Product 수량 (Total 뒤에 표기)</span>
   - Completed : 검사 완료(성공)된 Product 수량
   - Failed : 검사 실패된 Product 수량
   - Not Tested : 검사 진행 불가 Product 수량
