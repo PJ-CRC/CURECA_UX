@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-190006",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T19:00:06+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Run Report_tobe(완료)",
+  "frame": "TI-INF-03-01",
+  "nodeId": "5370:7",
+  "type": "",
+  "text": "Run Report Tobe 디스크립션을 화면 · 화면 MD에 맞춤",
+  "note": "- TI-INF-03-01 리스트 노출 항목: Details ([View] 버튼 열의 제목) 추가, 프레임 높이 1424 → 1448 (디스크립션 잘림 방지)\n- TI-INF-03-02 (0): 페이지 아래 저작권 문구 줄 추가, Instrument Events: Error · Warning은 따로 번역되는 글자 줄 추가",
+  "shot": "shots/brex-01_20261211-190006.jpg"
+}

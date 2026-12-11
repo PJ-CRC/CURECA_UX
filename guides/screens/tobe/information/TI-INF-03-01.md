@@ -103,6 +103,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - Generated Date/Time
   - <span style="color:red">배치 종료 후 리포트가 생성된 일시</span>
   - 노출 형태 : YYYY-MM-DD HH:mm:ss
+- Details
+  - [View] 버튼 열의 제목
 - 정책 참고 : POL-SMP-004, POL-SMP-002
 
 **2-2  [View] 버튼**
@@ -177,5 +179,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Batch ID | 화면 2-1 | LID-INF-023 |
 | Run By | 화면 2-1 | LID-INF-024 |
 | Generated Date/Time | 화면 2-1 | LID-INF-025 |
+| Details | 화면 2-1 ([View] 열 제목) | LID-STN-012 |
 | View | 화면 2-2 | LID-STN-218 |
 | No results found. | 디스크립션 2 | LID-STN-015 |

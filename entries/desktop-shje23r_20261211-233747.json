@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261211-233747",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T23:37:47+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Test Status_tobe(완료) - 대조중",
+  "frame": "TI-TMG-02",
+  "nodeId": "4478:26072",
+  "type": "",
+  "text": "Test Status 디스크립션 단계 진행률 표기",
+  "note": "디스크립션 2-3 · 3-3: Progress (%) → 검사 단계별 진행률 / 표기 : {n}% (화면에 Progress 글자 없음)",
+  "shot": "shots/desktop-shje23r_20261211-233747.jpg"
+}

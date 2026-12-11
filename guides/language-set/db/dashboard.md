@@ -18,7 +18,7 @@
 | LID-TMG-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | Elapsed | 경과 | Verstrichen | Decorrido | Transcurrido | Trascorso | Écoulé |  |  | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-004 |  | 삭제 | 법인 검토 완료 | T/L | txt | Estimated Total Time |  | Geschätzte Gesamtzeit | Tempo Total Estimado | Tiempo Total Estimado | Tempo Totale Stimato | Temps total estimé |  | 같은 문구 LID-TMG-027 과 합침, 아래 ref 행 | Dashboard | TI-DAS / LI-DAS |
 | LID-TMG-027 | ref | 사용 | 법인 검토 완료 | T/L | txt | Estimated Total | 예상 총 소요 시간 | Geschätzt gesamt | Total Estimado | Total Estimado | Totale Stimato | Total estimé |  |  | Dashboard | TI-DAS / LI-DAS |
-| LID-TMG-028 | ref | 사용 | 법인 검토 완료 | T/L | txt | 00h 00m | 00시간 00분 | 00Std 00Min | 00h 00m | 00h 00m | 00h 00m | 00h 00m |  | 소요 시간 (숫자·단위 붙여 씀) | Dashboard | TI-DAS / LI-DAS |
+| LID-TMG-028 | ref | 사용 | 법인 검토 완료 | T/L | txt | {h} h {m} m | 00시간 00분 | {h} Std {m} Min | {h} h {m} m | {h} h {m} m | {h} h {m} m | {h} h {m} m |  | 소요 시간 (숫자·단위 붙여 씀) | Dashboard | TI-DAS / LI-DAS |
 | LID-TMG-029 | ref | 삭제 | 법인 검토 완료 | T/L | txt | Processed/Total |  | Verarbeitet/Gesamt | Processado/Total | Procesado/Total | Elaborato/Totale | Traité/Total |  | Processed, Total로 분리 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-017 |  | 사용 | AI 번역 | T/L | txt | Processed |  | Verarbeitet | Processados | Procesados | Elaborati | Traités |  | 검사 종료 항목 수량 | Dashboard | TI-DAS / LI-DAS |
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T/L | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 검사 대상 항목 수량 | Dashboard | TI-DAS / LI-DAS |

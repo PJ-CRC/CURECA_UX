@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261211-232521",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T23:25:21+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Test Status_tobe(완료) - 대조중",
+  "frame": "LI-TMG-02",
+  "nodeId": "4483:28496",
+  "type": "",
+  "text": "Test Status 디스크립션 시간 표기 줄 추가",
+  "note": "디스크립션 2-1: Remaining Time / 표기 : hh:mm, Elapsed · Estimated Total / 표기 : {h} h {m} m (시간이 0이면 {m} m)\n디스크립션 3-1: Remaining · Elapsed · Estimated Total / 표기 : {h} h {m} m (시간이 0이면 {m} m)",
+  "shot": "shots/desktop-shje23r_20261211-232521.jpg"
+}
