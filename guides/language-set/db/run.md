@@ -2,14 +2,14 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 86개, 사용 77개 · 삭제 9개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 107개, 사용 93개 · 삭제 14개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | LID-RUN-001 |  | 사용 | 법인 검토 완료 | L | title | Notifications Before Run Preparation | 실행 준비 전 확인사항 | Hinweise vor der Run-Vorbereitung | Notificações Antes da Preparação da corrida | Notificaciones Antes de la Preparación del Run | Notifiche Prima della Preparazione del Run | Notifications avant la préparation du run |  | Popup 타이틀 | Run | LI-RUN-P |
 | LID-RUN-002 |  | 사용 | 법인 검토 완료 | L | title | Please check all of the items below and run it again. | 아래 항목을 모두 확인한 후 다시 실행하십시오. | Bitte prüfen Sie alle folgenden Punkte und starten Sie erneut. | Verifique todos os itens abaixo e execute novamente. | Verifique todos los elementos siguientes y ejecute de nuevo. | Controlla tutti i seguenti elementi e riavvia. | Veuillez vérifier tous les éléments ci-dessous et relancer. |  | Popup 안내 문구 | Run | LI-RUN-P |
-| LID-RUN-003 |  | 사용 | AI 번역 | L | title | Sample Not Detected |  | Keine Probe erkannt | Amostra Não Detetada | Muestra No Detectada | Campione Non Rilevato | Échantillon non détecté |  | Popup 영역 타이틀 | Run | LI-RUN-P |
-| LID-RUN-004 |  | 사용 | AI 번역 | L | title | No samples are docked or sample data cannot be loaded. Please check and try again. |  | Keine Proben angedockt oder Probendaten können nicht geladen werden. Bitte prüfen und erneut versuchen. | Não há amostras acopladas ou os dados da amostra não podem ser carregados. Verifique e tente novamente. | No hay muestras acopladas o no se pueden cargar los datos de la muestra. Compruébelo e inténtelo de nuevo. | Nessun campione agganciato o impossibile caricare i dati del campione. Controlla e riprova. | Aucun échantillon n'est amarré ou les données d'échantillon ne peuvent pas être chargées. Veuillez vérifier et réessayer. |  | Popup 안내 문구 | Run | LI-RUN-P |
+| LID-RUN-003 |  | 사용 | AI 번역 | L | title | Sample data load failed. |  | Laden der Probendaten fehlgeschlagen. | Falha ao carregar os dados da amostra. | Error al cargar los datos de la muestra. | Caricamento dei dati del campione non riuscito. | Échec du chargement des données d'échantillon. |  | Alert_001 메인 문구 (Popup 영역 타이틀) | Run | LI-RUN-P |
+| LID-RUN-004 |  | 사용 | AI 번역 | L | title | Loading Error. Check device status and try again. |  | Ladefehler. Überprüfen Sie den Gerätestatus und versuchen Sie es erneut. | Erro de carregamento. Verifique o estado do dispositivo e tente novamente. | Error de carga. Compruebe el estado del dispositivo e inténtelo de nuevo. | Errore di caricamento. Controlla lo stato del dispositivo e riprova. | Erreur de chargement. Vérifiez l'état de l'appareil et réessayez. |  | Alert_001 서브 문구 (Popup 안내 문구) | Run | LI-RUN-P |
 | LID-RUN-040 |  | 사용 | AI 번역 | L | title | No Tray Detected On Trolley 1F (Consumable Trolley) |  | Kein Tray auf Trolley 1F erkannt (Verbrauchsmaterial-Trolley) | Nenhum Tray Detetado no Trolley 1F (Trolley de Consumíveis) | No se Detectó Ningún Tray en el Trolley 1F (Trolley de Consumibles) | Nessun Tray Rilevato sul Trolley 1F (Trolley Materiali di Consumo) | Aucun tray détecté sur le trolley 1F (trolley de consommables) |  | Popup 영역 타이틀 | Run | LI-RUN-P |
 | LID-RUN-041 |  | 사용 | AI 번역 | L | txt | Please place an empty tray on trolley 1F and try again. |  | Bitte legen Sie einen leeren Tray auf Trolley 1F und versuchen Sie es erneut. | Coloque um tray vazio no trolley 1F e tente novamente. | Coloque un tray vacío en el trolley 1F e inténtelo de nuevo. | Posiziona un tray vuoto sul trolley 1F e riprova. | Placez un tray vide sur le trolley 1F et réessayez. |  | Popup 안내 문구 | Run | LI-RUN-P |
 | LID-RUN-005 |  | 사용 | 법인 검토 완료 | L | title | Network Status | 네트워크 상태 | Netzwerkstatus | Estado da Rede | Estado de Red | Stato Rete | État du réseau |  | Popup 영역 타이틀 | Run | LI-RUN-P |
@@ -19,7 +19,7 @@
 | LID-RUN-008 |  | 사용 | 법인 검토 완료 | L | txt | D.A PC | - | - | - | - | - | - | LID-COM-MEN-047 | 네트워크 유형 | Run | LI-RUN-P |
 | LID-RUN-009 |  | 사용 | 법인 검토 완료 | L | title | Door Status | 도어 상태 | Door-Status | Estado da Door | Estado de la Door | Stato Door | État de la Door. |  | Popup 영역 타이틀 | Run | LI-RUN-P |
 | LID-RUN-010 |  | 사용 | 법인 검토 완료 | L | title | Please check the door open status of the module. | 모듈의 도어 열림 상태를 확인하십시오. | Bitte den Door-Öffnungsstatus des Moduls prüfen. | Verifique o estado de abertura da door do módulo. | Verifique el estado de apertura de la door del módulo. | Controlla lo stato di apertura della door del modulo. | Veuillez vérifier l'état d'ouverture de la door du module. |  | Popup 안내 문구 | Run | LI-RUN-P |
-| LID-EVT-012 | ref | 사용 | 법인 검토 완료 | L | txt | Module | 모듈 | Modul | Módulo | Módulo | Modulo | Module |  | 모듈명 | Run | LI-RUN-P |
+| LID-EVT-012 | ref | 사용 | 법인 검토 완료 | L | txt | Module | 모듈 | Modul | Módulo | Módulo | Modulo | Module |  | 모듈명 | Run | LI-RUN-P / LI-RUN-04 |
 | LID-RUN-011 |  | 사용 | 법인 검토 완료 | L | btn | OK | 확인 | OK | OK | OK | OK | OK | LID-COM-BTN-010 | 확인 버튼 | Run | LI-RUN-P |
 | LID-RUN-012 |  | 사용 | 법인 검토 완료 | L | txt | Run Preparation | 검사 준비 | Lauf-Vorbereitung | Preparação da corrida | Preparación del Run | Preparazione Run | Préparation du run |  | 화면 타이틀 | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 |
 | LID-RUN-013 |  | 사용 | 법인 검토 완료 | L | txt | Check Samples | 검체 확인 | Proben prüfen | Verificar amostras | Verificar muestras | Controlla campioni | Vérifier les échantillons |  | Step 명칭 | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 |
@@ -49,6 +49,7 @@
 | LID-STN-009 | ref | 사용 | 법인 검토 완료 | L | txt | Modified By | 수정자 | Bearbeiter | Modificado por | Modificado por | Modificato da | Modifié par |  | 테이블 컬럼 값 | Run | LI-RUN-02-01 |
 | LID-STN-010 | ref | 사용 | 법인 검토 완료 | L | txt | Modified Date/Time | 수정 일시 | Änderungsdatum/-zeit | Data/Hora de Modificação | Fecha/Hora de Modificación | Data/Ora Modifica | Date/heure de modification |  | 테이블 컬럼 값 | Run | LI-RUN-02-01 |
 | LID-STN-013 | ref | 사용 | 법인 검토 완료 | L | txt | SG protocol | SG 프로토콜 | SG Protokoll | Protocolo SG | Protocolo SG | Protocollo SG | Protocole SG |  | 씨젠 프로토콜 표시 | Run | LI-RUN-02-01 |
+| LID-RUN-065 |  | 사용 | AI 번역 | L | txt | Seegene Protocol |  | Seegene-Protokoll | Protocolo Seegene | Protocolo Seegene | Protocollo Seegene | Protocole Seegene |  | 프로토콜 표 칸 (씨젠 프로토콜, 아이콘 + 글자) | Run | LI-RUN-02-01 |
 | LID-STN-014 | ref | 사용 | 법인 검토 완료 | L | txt | Applied | 적용됨 | Angewendet | Aplicado | Aplicado | Applicato | Appliqué |  | 적용 여부 값 | Run | LI-RUN-02-01 |
 | LID-STN-003 | ref | 사용 | 법인 검토 완료 | L | title | Extraction Protocol | 추출 프로토콜 | Extraktionsprotokoll | Protocolo de Extração | Protocolo de Extracción | Protocollo di Estrazione | Protocole d'extraction |  | 영역 타이틀 | Run | LI-RUN-02-01 |
 | LID-RUN-028 |  | 삭제 | 법인 검토 완료 | L | txt | Stock Status |  | Lagerbestand | Estado do stock | Estado del Inventario | Stato Scorte | État du stock |  | 같은 문구 LID-EVT-017 과 합침, 아래 ref 행 | Run | LI-RUN-02 / LI-RUN-03 |
@@ -57,7 +58,7 @@
 | LID-DAS-029 | ref | 사용 | AI 번역 | L | txt | Low |  | Niedrig | Baixo | Bajo | Basso | Faible | LID-COM-SCD-045 | 재고 상태 칩 | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-RUN-043 |  | 사용 | AI 번역 | L | txt | Sufficient |  | Ausreichend | Suficiente | Suficiente | Sufficiente | Suffisant | LID-COM-SCD-046 | 재고 상태 칩 | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-RUN-029 |  | 삭제 | 법인 검토 완료 | L | txt | All Stock Stauts |  | Alle Lagerbestände | Todos os estados de stock | Todos los Estados de Inventario | Tutti gli Stati Scorte | Tous les états de stock |  | Stock Status 칩 필터로 변경 | Run | LI-RUN-02 / LI-RUN-03 |
-| LID-RUN-044 |  | 사용 | AI 번역 | L | title | Consumables |  | Verbrauchsmaterialien | Consumíveis | Consumibles | Materiali di Consumo | Consommables |  | 카드 리스트 타이틀 | Run |  |
+| LID-RUN-044 |  | 사용 | AI 번역 | L | title | Consumables |  | Verbrauchsmaterialien | Consumíveis | Consumibles | Materiali di Consumo | Consommables |  | 카드 리스트 타이틀 | Run | LI-RUN-02 |
 | LID-RUN-045 |  | 사용 | AI 번역 | L | txt | Plates |  | Platten | Placas | Placas | Piastre | Plaques |  | 소모품 카드 제목 | Run | LI-RUN-02 |
 | LID-RUN-046 |  | 사용 | AI 번역 | L | txt | Tips |  | Spitzen | Ponteiras | Puntas | Puntali | Pointes |  | 소모품 카드 제목 | Run | LI-RUN-02 |
 | LID-RUN-047 |  | 사용 | AI 번역 | L | txt | Tubes | - | - | - | - | - | - |  | 소모품 카드 제목 | Run | LI-RUN-02 |
@@ -74,13 +75,13 @@
 | LID-RUN-055 |  | 사용 | AI 번역 | L | txt | Low (partial shortage). |  | Niedrig (teilweiser Mangel). | Baixo (falta parcial). | Bajo (falta parcial). | Basso (carenza parziale). | Faible (manque partiel). |  | 툴팁 (Status) | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-RUN-056 |  | 사용 | AI 번역 | L | txt | Insufficient (no stock). |  | Unzureichend (kein Bestand). | Insuficiente (sem stock). | Insuficiente (sin stock). | Insufficiente (nessuna scorta). | Insuffisant (aucun stock). |  | 툴팁 (Status) | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-RUN-033 |  | 사용 | 법인 검토 완료 | L | btn | Refresh | 새로고침 | Aktualisieren | Atualizar | Actualizar | Aggiorna | Actualiser | LID-COM-BTN-005 | 새로고침 버튼 | Run | LI-RUN-02 / LI-RUN-03 / LI-RUN-04 |
-| LID-SPT-015 | ref | 삭제 | AI 번역 | L | btn | More | 더보기 | Mehr | Mais | Más | Altro | Plus | LID-COM-BTN-018 | 더보기 버튼 | Run |  |
+| LID-SPT-015 | ref | 사용 | AI 번역 | L | btn | More | 더보기 | Mehr | Mais | Más | Altro | Plus | LID-COM-BTN-018 | 더보기 버튼 | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-RUN-049 |  | 사용 | AI 번역 | L | txt | Reagents Type |  | Reagenztyp | Tipo de reagentes | Tipo de reactivos | Tipo di reagenti | Type de réactifs |  | 시약 공정 필터 레이블 | Run | LI-RUN-03 |
 | LID-RUN-048 |  | 사용 | AI 번역 | L | txt | Pretreatment Reagents |  | Vorbehandlungsreagenzien | Reagentes de Pré-tratamento | Reactivos de Pretratamiento | Reagenti di Pretrattamento | Réactifs de prétraitement |  | 시약 카드 제목 | Run | LI-RUN-03 |
 | LID-RUN-034 |  | 삭제 | 법인 검토 완료 | L | txt | Expiration date Status |  | Ablaufdatum-Status | Estado da data de validade | Estado de Fecha de Caducidad | Stato Scadenza | État de péremption |  | Status 칩 필터로 변경 | Run | LI-RUN-03 |
 | LID-RUN-035 |  | 삭제 | 법인 검토 완료 | L | txt | All Expiration date Status |  | Alle Ablaufdatum-Status | Todos os estados da data de validade | Todos los Estados de Fecha de Caducidad | Tutti gli Stati di Scadenza | Tous les états de péremption |  | Status 칩 필터로 변경 | Run | LI-RUN-03 |
 | LID-RUN-036 |  | 삭제 | 법인 검토 완료 | L | txt | Kit |  | - | - | - | - | - |  | 컬럼 없음 | Run | LI-RUN-03 |
-| LID-RUN-062 |  | 사용 | AI 번역 | L | txt | Reagent | 시약 | Reagenz | Reagente | Reactivo | Reagente | Réactif |  | 시약 구성품 | Run |  |
+| LID-RUN-062 |  | 사용 | AI 번역 | L | txt | Reagent | 시약 | Reagenz | Reagente | Reactivo | Reagente | Réactif |  | 시약 구성품 | Run | LI-RUN-03 |
 | LID-EVT-013 | ref | 삭제 | 법인 검토 완료 | L | txt | Unit | 유닛 | Einheit | Unidade | Unidad | Unità | Unité |  | Location 컬럼으로 변경 | Run | LI-RUN-03 |
 | LID-RUN-037 |  | 사용 | 법인 검토 완료 | L | txt | Expiration Date | 유효기간 | Ablaufdatum | Data de Validade | Fecha de Caducidad | Data di Scadenza | Date de péremption |  | 테이블 컬럼 값 (Item details Popup, Inventory 때 확인) | Run |  |
 | LID-RUN-038 |  | 삭제 | 법인 검토 완료 | L | txt | Ready to Run | 준비 완료 | Startbereit | Pronto para Executar | Listo para Ejecutar | Pronto per Esecuzione | Prêt à exécuter | LID-COM-SCD-008 | 컬럼 없음 | Run | LI-RUN-03 |
@@ -92,11 +93,11 @@
 | LID-RUN-060 |  | 사용 | AI 번역 | L | txt | Fill Level(%) |  | Füllstand(%) | Nível de Enchimento(%) | Nivel de Llenado(%) | Livello di Riempimento(%) | Niveau de remplissage(%) |  | 테이블 컬럼 값 | Run | LI-RUN-04 |
 | LID-IVT-031 | ref | 사용 | 법인 검토 완료 | L | txt | Last Emptied Date/Time | 마지막 비움 일시 | Letztes Leerungsdatum/-zeit | Data/Hora do Último Esvaziamento | Fecha/Hora del Último Vaciado | Data/Ora Ultimo Svuotamento | Date/heure de la dernière vidange |  | 테이블 컬럼 값 | Run | LI-RUN-04 |
 | LID-RUN-039 |  | 사용 | 법인 검토 완료 | L | btn | Run Start | 실행 시작 | Lauf starten | Iniciar Corrida | Iniciar Run | Avvia Run | Démarrer le run |  | Run 실행 버튼 | Run | LI-RUN-04 |
-| LID-IVT-137 | ref | 사용 | AI 번역 | L | title | Item Details |  | Artikeldetails | Detalhes do item | Detalles del artículo | Dettagli articolo | Détails de l'article |  | Item Details 버튼 | Run | LI-RUN-02 / LI-RUN-03 |
-| LID-STN-063 | ref | 사용 | 법인 검토 완료 | L | txt | STEP | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 진행 상태 Step 번호 (STEP {n}) | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 |
-| LID-IVT-145 | ref | 사용 | AI 번역 | L | txt | #Nucleic Acid Extraction |  | - | - | - | - | - |  | Reagents type Chip | Run | LI-RUN-03 |
-| LID-IVT-144 | ref | 사용 | AI 번역 | L | txt | #Sample Preparation |  | - | - | - | - | - |  | Reagents type Chip | Run | LI-RUN-03 |
-| LID-IVT-146 | ref | 사용 | AI 번역 | L | txt | #PCR |  | - | - | - | - | - |  | Reagents type Chip | Run | LI-RUN-03 |
+| LID-IVT-137 | ref | 삭제 | AI 번역 | L | title | Item Details |  | Artikeldetails | Detalhes do item | Detalles del artículo | Dettagli articolo | Détails de l'article |  | Item Details 버튼 | Run | LI-RUN-02 / LI-RUN-03 |
+| LID-STN-063 | ref | 삭제 | 법인 검토 완료 | L | txt | STEP | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 진행 상태 Step 번호 (STEP {n}) | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 |
+| LID-IVT-145 | ref | 삭제 | AI 번역 | L | txt | #Nucleic Acid Extraction |  | - | - | - | - | - |  | Reagents type Chip | Run | LI-RUN-03 |
+| LID-IVT-144 | ref | 삭제 | AI 번역 | L | txt | #Sample Preparation |  | - | - | - | - | - |  | Reagents type Chip | Run | LI-RUN-03 |
+| LID-IVT-146 | ref | 삭제 | AI 번역 | L | txt | #PCR |  | - | - | - | - | - |  | Reagents type Chip | Run | LI-RUN-03 |
 | LID-SPT-024 | ref | 사용 | 법인 검토 완료 | L | txt | Sample Preparation | - | - | - | - | - | - | LID-COM-TRM-001 | 시약 카드 Tag (Reagents type) | Run | LI-RUN-03 |
 | LID-SPT-025 | ref | 사용 | 법인 검토 완료 | L | txt | Nucleic Acid Extraction | - | - | - | - | - | - | LID-COM-TRM-002 | 시약 카드 Tag (Reagents type) | Run | LI-RUN-03 |
 | LID-SPT-033 | ref | 사용 | 법인 검토 완료 | L | txt | PCR | - | - | - | - | - | - | LID-COM-TRM-005 | 시약 카드 Tag (Reagents type) | Run | LI-RUN-03 |
