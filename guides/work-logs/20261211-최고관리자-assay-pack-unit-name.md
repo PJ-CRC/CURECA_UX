@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 최고관리자
 menu: Setting · Assay Pack Setting (STN)
 cids: [TI-STN-08-P, LI-STN-08-P]
@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-작업방?node-id=3851-72729 (UX AI 작업방 「Assay Pack_tobe(완료)」 페이지)
 test: false
 basis_start: 2026-12-11 11:40 · history 258ce244f3
-basis:
+basis: 2026-12-11 13:18 · history c749a218a4
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-11 10:43
+  policy: CURECA 정책서 @2026-12-11 13:11
+  glossary: 기준데이터 @2026-12-11 13:10
+  screens: 화면 정의서 @2026-12-11 13:14
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 started: 2026-12-11
 ---
 # 작업 기록: Assay Pack File Details 상세 패널 Storage Location Info 칸 이름 Unit Code를 Unit Name으로
@@ -26,10 +26,10 @@ started: 2026-12-11
 | 1. 시작 · 요건 정의 | 2026-12-11 | 요청자 확인 (2026-12-11) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-11 | 물을 것 없음 | |
 | 3. 화면 설계 | 2026-12-11 | 기계 검사 통과 (2026-12-11) | |
-| 4. 수정 · 확인 | | | |
-| 5. 완료 | | | |
+| 4. 수정 · 확인 | 2026-12-11 | 통과 (2026-12-11) | UX 확정 (2026-12-11) · 내부 검토 반영 (요청자 확인 5 - 고객 검토 없이 요청자가 확정, 언어셋 표기 맞춤 작업) · UI 확정 해당 없음 (요건 1 UI 작업 대상 아님 - 요청자 확인 6. C3 대소문자 정리도 언어셋 English로 반영) |
+| 5. 완료 | 2026-12-11 | 통과 (2026-12-11) | 반영 |
 
-이어서 작업할 곳: 4단계 · 절차 3 UX 확정 답 받음 (Q5 확정 · Q6 UI 작업 대상 아님, 2026-12-11), Q7 Ver 답 기다림 - 받으면 절차 3 순서 4 (Ver 기입)부터 (Workbench R028) (다시 읽을 곳: `flow/4-revise-verify.md` 절차 3 · 4 / 작업 기록 "요청자 확인" · "변경 확인" · "요건 목록")
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-11)
 
 ## 요청
 
@@ -63,6 +63,10 @@ started: 2026-12-11
 ### 영향 화면
 
 없음 - 같은 글자 「Unit Code」로 화면 MD를 찾았으나 다른 메뉴에서 맞춰 고칠 화면이 없음
+
+| 영향 화면 (CID) | 바뀌는 곳 (변경 전 → 변경 후) | 처리 |
+| --- | --- | --- |
+| Assay Pack Setting (TI-STN-08) · (LI-STN-08) | 4단계 C3 (요청자 확인 8)로 언어셋 English가 바뀜: File name → File Name · File type → File Type · Select Date Range → Select date range (LID-STN-361 · 363 · 370) | 반영 대기 (TI-STN-08-R03 · LI-STN-08-R02) |
 
 ## 읽은 화면
 
@@ -164,10 +168,24 @@ started: 2026-12-11
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | Storage Location Info 값을 코드명으로 노출: Module PlateSealing · Unit ColdStorage (기획 프레임 · Case 4-1), Module ConsumableStorage · Unit Trolley (Case 2-1 · 3-1) | 값을 UI 표기로: Plate Sealing · Cold Storage, Consumable Storage · Trolley | - (값 예시, 언어셋 아님) | TI-STN-08-P · LI-STN-08-P #3 Storage Location Info (기획 프레임 · Case 2-1 ~ 4-1) | `glossary/modules.csv` · `module-units.csv` UI 표기, `glossary/glossary.md` 위치 표기 규칙 (칸 이름이 Module Name · Unit Name이 됨) | 같음 | O | 맞음 (2026-12-11) |
 | C2 | Storage Location Info 칸 이름 Module Code · Unit Code (기획 프레임) | 칸 이름 Module Name · Unit Name (반영 대기 TI-STN-08-P-R03 · LI-STN-08-P-R02 값 그대로, 요건 1) | Module Code → Module Name · Unit Code → Unit Name | TI-STN-08-P · LI-STN-08-P #3 Storage Location Info · LID-STN-421 · LID-STN-422 | 반영 대기 TI-STN-08-P-R03 · LI-STN-08-P-R02, 언어셋 J204 | 같음 | O | 맞음 (기계 검사, 2026-12-11) |
+| C3 | 패널 타이틀 File details, File Info 항목명 File name · File type (기획 프레임 · Case 1-1 ~ 4-1, 케이스 이름 「File type : …」 포함), 배경 목록 기간 Placeholder Select Date Range (기획 프레임) | 공통 글자 규칙대로 File Details · File Name · File Type · Select date range (디스크립션 3 노출 항목 글자도 함께) | File details → File Details · File name → File Name · File type → File Type · Select Date Range → Select date range | TI-STN-08-P · LI-STN-08-P #3 (기획 프레임 · Case 1-1 ~ 4-1) · 배경 목록 · LID-STN-384 · 361 · 363 · 370 | 요청자 확인 8의 답 (UX가이드 4장 공통 글자 규칙) | 같음 | O | 맞음 (2026-12-11) |
 
 ## 검토 질의
 
 ## 언어셋
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 변경 | TI-STN-08-P · LI-STN-08-P 화면 3 · 케이스 Case 2-1 ~ 4-1 | LID-STN-421 | Module Code → Module Name | O | 있음 (LID-STN-421 - 2026-12-10 J204로 English가 이미 Module Name, 5단계 할 일 없음) |
+| 변경 | TI-STN-08-P · LI-STN-08-P 화면 3 · 케이스 Case 2-1 ~ 4-1 | LID-STN-422 | Unit Code → Unit Name | O | 있음 (LID-STN-422 - 2026-12-10 J204로 English가 이미 Unit Name, 5단계 할 일 없음) |
+| 변경 | TI-STN-08-P · LI-STN-08-P 화면 3 · 케이스 Case 1-1 ~ 4-1 | LID-STN-384 | File details → File Details (표기 규칙) | O | 있음 (LID-STN-384 · 표기만 다름) |
+| 변경 | TI-STN-08-P · LI-STN-08-P 화면 3 · 케이스 Case 1-1 | LID-STN-361 | File name → File Name (표기 규칙) | O | 있음 (LID-STN-361 · 표기만 다름. CID에 LI-STN-08-P 없음 - 5단계에서 함께 더함) |
+| 변경 | TI-STN-08-P · LI-STN-08-P 화면 3 · 케이스 Case 1-1 | LID-STN-363 | File type → File Type (표기 규칙) | O | 있음 (LID-STN-363 · 표기만 다름. CID에 LI-STN-08-P 없음 - 5단계에서 함께 더함) |
+| 변경 | TI-STN-08-P · LI-STN-08-P 화면 배경 목록 (TI-STN-08 · LI-STN-08) | LID-STN-370 | Select Date Range → Select date range (표기 규칙) | O | 있음 (LID-STN-370 · 표기만 다름. CID에 TI · LI-STN-08-P 없음 - 5단계에서 함께 더함) |
+
+- 표기 규칙 줄(384 · 361 · 363 · 370)은 그 ID를 같이 쓰는 목록 화면 TI-STN-08 · LI-STN-08이 옛 표기로 남으므로 5단계에서 반영 대기(점검 발견)를 남김 (요청자 확인 8).
+- 새로 넣을 줄: 없음.
+- UI팀에 넘길 것: 만들지 않음 (요건 1 UI 작업 대상 아님 - 요청자 확인 6).
 
 ## 요청자 확인
 
@@ -179,7 +197,8 @@ started: 2026-12-11
 | 4 | 2026-12-11 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | 이대로 진행 (2단계로) (2026-12-11) |
 | 5 | 2026-12-11 | 4단계 · 절차 3 (언제) | 최종으로 UX 확정을 할지 | 요건 1 | | 확정 (2026-12-11) |
 | 6 | 2026-12-11 | 4단계 · 절차 3 순서 3 | UI 작업 줄 (추천 대상: 화면 표기 글자 · 값이 바뀜) | 요건 1 · TI-STN-08-P · LI-STN-08-P #3 · LID-STN-421 · 422 | | 대상 아님 (2026-12-11) |
-| 7 | 2026-12-11 | 4단계 · 절차 3 순서 3 | 이번 작업의 Ver | TI-STN-08-P · LI-STN-08-P | | |
+| 7 | 2026-12-11 | 4단계 · 절차 3 순서 3 | 이번 작업의 Ver | TI-STN-08-P · LI-STN-08-P | | 현재 버전 유지 - TI 0.4.0 · LI 0.1.0 그대로 (2026-12-11) |
+| 8 | 2026-12-11 | 4단계 · 절차 4 순서 1 (Q8, 화면이 규칙과 다름) | 공통 글자 규칙과 다른 화면 글자 4개를 규칙대로 고칠지: 패널 타이틀 File details → File Details, File Info 항목명 File name → File Name · File type → File Type, 배경 목록 기간 Placeholder Select Date Range → Select date range | TI-STN-08-P · LI-STN-08-P #3 · 배경 목록 · LID-STN-384 · 361 · 363 · 370 | | 규칙대로 고침 (2026-12-11) → C3. 같은 글자를 쓰는 목록 화면 TI-STN-08 · LI-STN-08은 반영 대기 |
 
 ## 이 작업의 논의 대상
 
@@ -188,5 +207,5 @@ started: 2026-12-11
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: TI-STN-08-R03 · LI-STN-08-R02 (공통 글자 규칙 표기, 대기)
+- 고친 카탈로그 줄: 없음

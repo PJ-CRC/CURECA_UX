@@ -1,0 +1,36 @@
+{
+  "id": "brex-01_R028",
+  "kind": "request",
+  "reqId": "R028",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-11T13:18:41+09:00",
+  "from": "2026-12-11T13:09:03+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Dashboard_tobe(완료)",
+  "frame": "",
+  "nodeId": "",
+  "text": "이제 UI 설계, 언어셋, tobe 화면 MD의 화면 표기 문자가 모두 일치하는지 최종 점검 해줘",
+  "models": {
+    "claude-opus-5-5": 49
+  },
+  "calls": 49,
+  "input": 94,
+  "cacheWrite": 203045,
+  "cacheRead": 6169825,
+  "output": 67567,
+  "total": 6440531,
+  "usd": 4.21,
+  "status": "완료",
+  "workMin": 9.6,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

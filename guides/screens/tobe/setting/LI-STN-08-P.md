@@ -11,8 +11,8 @@ author: 이상헌
 client_mode: [Main Mode]
 user_type: [Service]
 policies: [POL-TST-008, POL-TST-010]
-basis: 2026-11-26 17:09 · history 402e669e
-basis_versions: rules @2026-11-26 14:30 · policy @2026-11-25 21:21 · glossary @2026-11-26 15:17 · screens @2026-11-26 16:15 · common_ux @2026-11-25 16:08
+basis: 2026-12-11 13:18 · history c749a218a4
+basis_versions: rules @2026-12-11 10:43 · policy @2026-12-11 13:11 · glossary @2026-12-11 13:10 · screens @2026-12-11 13:14 · common_ux @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3851-74140
 ---
@@ -53,7 +53,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 정의
   - 파일 종류별 JSON 순서대로 Reagent 정보 노출
 - 노출 항목
-  - File Info : File name(확장자 제외), File type, File Version, File Created Date/Time(YYYY-MM-DD hh:mm:ss), Active(Active · Inactive 태그, 보기만)
+  - File Info : <span style="color:red">File Name</span>(확장자 제외), <span style="color:red">File Type</span>, File Version, File Created Date/Time(YYYY-MM-DD hh:mm:ss), Active(Active · Inactive 태그, 보기만)
   - Import Info : Registered Date/Time(YYYY-MM-DD hh:mm:ss), User ID(service)
   - Reagent 정보 : 파일 종류별 항목 (아래 「파일 종류별 노출 항목」)
 - 파일 종류별 노출 항목
@@ -84,7 +84,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 1-1. File type : Master
+#### 1-1. File Type : Master
 
 - Product Name은 「Master Info」로 노출 · 최신 버전 자동 활성 (활성 선택 불가)
 - Test Group Info · Sample Type Info · Barcode Schema Info · Item Group Info · PCR Reagent Socket Component Info
@@ -96,7 +96,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 2-1. File type : Pretreatment
+#### 2-1. File Type : Pretreatment
 
 - 구성품 없음 · 단일 Reagent
 - Reagent Basic Info · Barcode Info · Quantity Info · Storage Location
@@ -108,7 +108,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 3-1. File type : Extraction
+#### 3-1. File Type : Extraction
 
 - 구성품 2개 (LB Tub · MB Tube)
 - Reagent Basic Info · Barcode Info · 구성품 탭(Component)별 Basic · Barcode · Quantity · Storage
@@ -120,7 +120,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 4-1. File type : PCR
+#### 4-1. File Type : PCR
 
 - 구성품 2개 (MOM · IC)
 - Reagent Basic Info(Test Item · Test Group ID · Test Target · Sample Type Mapping 표) · Barcode Info · Extraction Device Availability · 구성품 탭별 Barcode · Max Rxns · Quantity · Storage · PCR Socket Component(Type · Abbreviation · Socket Positions)
@@ -150,10 +150,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| File details | 화면 3 · 케이스 Case 1-1 ~ 4-1 | LID-STN-384 |
+| File Details | 화면 3 · 케이스 Case 1-1 ~ 4-1 | LID-STN-384 |
 | File Info | 화면 3 · 케이스 Case 1-1 ~ 4-1 | LID-STN-438 |
-| File name | 화면 3 · 케이스 Case 1-1 | LID-STN-361 |
-| File type | 화면 3 · 케이스 Case 1-1 | LID-STN-363 |
+| File Name | 화면 3 · 케이스 Case 1-1 | LID-STN-361 |
+| File Type | 화면 3 · 케이스 Case 1-1 | LID-STN-363 |
 | File Version | 화면 3 · 케이스 Case 1-1 | LID-STN-385 |
 | File Created Date/Time | 화면 3 · 케이스 Case 1-1 | LID-STN-386 |
 | Active | 화면 3 · 케이스 Case 1-1 ~ 4-1 | LID-STN-374 |
@@ -220,7 +220,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 | All | 화면 배경 목록 (LI-STN-08) | LID-EVT-003 |
 | Period | 화면 배경 목록 (LI-STN-08) | LID-STN-367 |
 | Registered Date | 화면 배경 목록 (LI-STN-08) | LID-STN-368 |
-| Select Date Range | 화면 배경 목록 (LI-STN-08) | LID-STN-370 |
+| Select date range | 화면 배경 목록 (LI-STN-08) | LID-STN-370 |
 | Active only | 화면 배경 목록 (LI-STN-08) | LID-STN-371 |
 | Reset | 화면 배경 목록 (LI-STN-08) | LID-EVT-022 |
 | Search | 화면 배경 목록 (LI-STN-08) | LID-STN-016 |
