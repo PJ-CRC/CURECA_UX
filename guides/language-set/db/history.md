@@ -4104,3 +4104,4 @@
 | 2026-12-11 |  | ref: LID-STN-012 | Information | TI-INF-03-01 | 재사용 추가 |  | Details (삭제 → 사용) | Run Report Tobe · UI 문구 대조 확정 3번 (목록 [View] 열 제목 Details, UI 기준) | Claude (서보경 요청) |
 | 2026-12-11 |  | ref: LID-LOG-009 | Information | TI-INF-03-02 | 변경 (CID 추가) |  | © Seegene Inc. All rights reserved. | Run Report Tobe · UI 문구 대조 확정 10번 (리포트 페이지 아래 저작권, UI 기준) | Claude (서보경 요청) |
 | 2026-12-11 |  | LID-INF-060 | Information | TI-INF-03-01 | 추가 |  | Filters | Run Report Tobe · UI 문구 대조 마지막 점검: UI 1280 목록(TI-TMG-01_filter_1280) 필터 버튼 글자가 언어셋에 없음. 우선 Run Report 기준으로 추가, 다른 1280 화면은 todo 5-14 | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-STN-306 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 변경 (삭제 → 사용) |  | Server | SMTP Setting Tobe · UI 문구 대조 확정 2번: UI처럼 영역 타이틀 SMTP Server + 칸 레이블 Server (12-09 「화면에 없음」 삭제를 되돌림) | Claude (서보경 요청) |
