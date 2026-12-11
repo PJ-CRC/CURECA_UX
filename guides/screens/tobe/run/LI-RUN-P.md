@@ -37,7 +37,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 미노출 조건
   - 모든 항목이 AND 조건으로 만족할 경우 미노출
 - 노출 항목
-  - <span style="color:red">Sample data load failed</span> 영역
+  - <span style="color:red">Sample Data Load Failed</span> 영역
   - Consumable Trolley Not Detected 영역
   - <span style="color:red">No Tray Detected On Trolley 1F 영역</span>
   - Network Status 영역
@@ -53,7 +53,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 타이틀 : Notifications Before Run Preparation
 - 내용 : Please check all of the items below and run it again.
 
-**2  <span style="color:red">Sample data load failed</span> 영역**
+**2  <span style="color:red">Sample Data Load Failed</span> 영역**
 - 노출 조건
   - <span style="color:red">[Run] · [Quick Start] 버튼 선택 시점 기준</span>
   - <span style="color:red">Trolley · STAT Storage에 도킹된 Sample이 없는 경우</span>
