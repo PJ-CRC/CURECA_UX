@@ -14,7 +14,7 @@ policies: [POL-TST-008, POL-TST-010]
 basis: 2026-11-26 17:09 · history 402e669e
 basis_versions: rules @2026-11-26 14:30 · policy @2026-11-25 21:21 · glossary @2026-11-26 15:17 · screens @2026-11-26 16:15 · common_ux @2026-11-25 16:08
 source: tobe
-figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3667-11469
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3851-74140
 ---
 # LI-STN-08-P Assay Pack File Details
 
@@ -139,6 +139,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
 | 2 | 선택 Row | Allplex™ GI-Bacteria(I) Assay · v5 · PCR · ap_pcr_gi-b1_v5 행 | 기존 원본 |
 | 3 | 패널 | TI-STN-08-P 패널과 같은 값 (Active는 태그만) | 기존 원본 · `glossary/test-items.csv` GI-B1 · `glossary/sample-types.csv` 코드 |
 | Case 1 ~ 4 | 파일 종류별 패널 | 기존 원본 그대로 (Master · Pretreatment · Extraction · PCR) | 기존 원본 (As Is LI-STN-08-P 3288:238994) |
+| 3 | Storage Location Info (PCR 구성품) | Plate Sealing / Cold Storage | `glossary/modules.csv` PlateSealing · `glossary/module-units.csv` ColdStorage UI 표기 |
+| Case 2-1 · 3-1 | Storage Location Info | Consumable Storage / Trolley | `glossary/modules.csv` ConsumableStorage · `glossary/module-units.csv` Trolley UI 표기 |
+| Case 4-1 | Storage Location Info | Plate Sealing / Cold Storage | `glossary/modules.csv` PlateSealing · `glossary/module-units.csv` ColdStorage UI 표기 |
 | Case 3 · 4 | Extraction · PCR 구성품 Barcode Info 머리 | Barcode Schema Name | 기존 원본 「Schema Name」 · 「Barcode Scheme Name」 고침 (뒤 단계용 8) |
 
 ## 화면 표기 글자
@@ -199,9 +202,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
 | Quantity | 케이스 Case 2-1 | LID-STN-148 |
 | Base Unit | 케이스 Case 2-1 | LID-STN-418 |
 | Packaging Unit | 케이스 Case 2-1 | LID-STN-419 |
-| Storage Location Info | 케이스 Case 2-1 ~ 4-1 | LID-STN-420 |
-| Module Code | 케이스 Case 2-1 | LID-STN-421 |
-| Unit Code | 케이스 Case 2-1 | LID-STN-422 |
+| Storage Location Info | 화면 3 · 케이스 Case 2-1 ~ 4-1 | LID-STN-420 |
+| Module Name | 화면 3 · 케이스 Case 2-1 ~ 4-1 | LID-STN-421 |
+| Unit Name | 화면 3 · 케이스 Case 2-1 ~ 4-1 | LID-STN-422 |
 | Component Info | 케이스 Case 3-1 · 4-1 | LID-STN-423 |
 | Component Name | 케이스 Case 3-1 · 4-1 | LID-STN-424 |
 | Component Code | 케이스 Case 3-1 · 4-1 | LID-STN-425 |

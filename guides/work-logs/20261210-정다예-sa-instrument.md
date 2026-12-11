@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5853-36094 (작업방 UX-AI-TEST · SA_Instrument_tobe 페이지)
 test: false
 basis_start: 2026-12-10 16:20 · history 21eb1a3d8
-basis:
+basis: 2026-12-11 13:02 · history dabcc6807
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-11 10:43
+  policy: CURECA 정책서 @2026-12-11 10:12
+  glossary: 기준데이터 @2026-12-11 11:37
+  screens: 화면 정의서 @2026-12-11 11:40
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 started: 2026-12-10
 ---
 # 작업 기록: Statistical Analysis > Instrument 메뉴를 tobe 페이지로 옮겨 다시 그리기
@@ -26,10 +26,10 @@ started: 2026-12-10
 | 1. 시작 · 요건 정의 | 2026-12-10 | 요청자 확인 (2026-12-10) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-10 | 요청자 확인 (2026-12-10) | |
 | 3. 화면 설계 | 2026-12-10 | 기계 검사 통과 (2026-12-10) | 섹션 4 · 기획 프레임 4 · 케이스 프레임 3, 질문 대기 2 · 변경 확인 10 |
-| 4. 수정 · 확인 | | | |
+| 4. 수정 · 확인 | 2026-12-11 | 통과 (2026-12-11): 미해결 항목 없음, 검토 질의 없음, 기계 검사 3단계 통과 그대로, 케이스 1 복제본 없음 | UX 확정 (2026-12-11) · 내부 검토 반영 (고객 UX 검토 없이 요청자 정다예가 확정, R023 답 요청자 확인 Q21). 기계 검사는 절차 1 뒤 고친 화면이 없어 3단계 결과(통과) 그대로. 재설계 후 변경 내역 메모 4개 (TI-STA-05-01 5992:3239 · 05-02 5992:3241 · 06-01 5992:3243 · 06-02 5992:3245, 회색 #E5E5E5). 기획 진행 표시는 케이스 3이라 바꾸지 않음. 언어셋 정리함 (신규 3줄 · CID 추가 4화면 · 제거 1줄, 새로 넣을 줄 없음). UI 확정 해당 없음 (요건 1 UI 작업 줄 `대상 아님`, 요청자 확인 Q22) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 사용자 확인 목록 반영함 (Q1 · Q2 지금 그린 대로, C1 ~ C6 · C22 · C25 ~ C27 맞음, Figma 사용자 확인 라벨 · 목록 모두 지움, 2026-12-11) · 기계 검사는 고친 화면이 없어 3단계 결과 그대로 · 미해결 없음, 요청자 확인 Q21 (UX 확정) · Q22 (UI 작업 줄) 답 기다림 — 확정이면 절차 3번 순서 4부터, 아직이면 고객 UX 검토 기다림 (다시 읽을 곳: flow/4-revise-verify.md 절차 2 · 3 · 4 / 작업 기록 "요건 목록" · "변경 확인" · "요청자 확인" · "언어셋")
+이어서 작업할 곳: 5단계 · 완료
 
 ## 요청
 
@@ -43,7 +43,7 @@ started: 2026-12-10
 - 요청 상태: 최초
 - 경로 분기 기준 (근거) · 읽는 강도: 8 옮겨 다시 그림 (케이스 3, 바꾸는 요건 없이 asis 화면을 tobe에 다시 그림) · 케이스 3 (다시 그리기)
 - 지나가는 단계: 1 → 2 → 3 → 4 → 5
-- UI 작업: 대상 아님 (케이스 3 기본값, 다시 그리며 바뀐 곳이 생기면 4단계 UX 확정 때 다시 정함)
+- UI 작업: 대상 아님 (케이스 3 기본값, 다시 그리며 바뀐 곳이 생기면 4단계 UX 확정 때 다시 정함) — 확정 `대상 아님` (2026-12-11, 정다예, Claude가 C24 · C26 글자로 `대상 (글자만)`을 제안했으나 요청자가 대상 아님으로 정함, 요청자 확인 Q22)
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
@@ -317,6 +317,29 @@ started: 2026-12-10
 
 ## 언어셋
 
+4단계 절차 4 (2026-12-11). 공통 글자 규칙으로 네 화면 표를 훑음: 규칙과 다른 글자 없음 (타이틀 · 버튼 · 항목명은 단어마다 대문자, 안내 문구 `Please select one or more legends.`는 마침표 있음, Module · Unit · 장비 이름 · 단위는 규칙을 적용하지 않는 글자). 비슷한 글자 · 번역이 다른 글자 없음 (`Instrument`는 메뉴 파일 LID-EVT-005와 공통 LID-COM-MEN-016 · 021 · 045의 번역이 같음) → 요청자 확인에 더한 줄 없음.
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-STA-05-01 케이스 Case 8-1 (C24, 바뀌기 전 `PCR Setupe`는 언어셋 DB에 없음) | LID-SPT-026 | PCR Setup | - (Module 이름, 미번역) | 있음 (기준 밖, 같은 메뉴 CID TI-STA-08-01) |
+| 신규 | TI-STA-05-02 케이스 Case 2 합계 표 머리 (C26, 바뀌기 전 `Consumable Storage`가 케이스 Case 1에 남아 있음) | LID-EVT-051 | High-throughput Extraction | - (Module 이름, 미번역) | 있음 (기준 밖, 같은 메뉴 CID TI-STA-08-01) |
+| 신규 | TI-STA-05-02 케이스 Case 2 합계 표 머리 (C26, 위와 같음) | LID-EVT-058 | M9600 | - (Unit 이름, 미번역) | 있음 (기준 밖, 다른 메뉴 event-history 등) |
+| DB 맞춤 (CID 추가) | TI-STA-05-01 | LID-EVT-005 · LID-EVT-048 · LID-EVT-049 · LID-EVT-050 · LID-EVT-051 · LID-EVT-052 · LID-SPT-032 · LID-EVT-053 · LID-EVT-058 · LID-EVT-059 · LID-INS-058 · LID-EVT-060 | 12개 | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-STA-05-02 | LID-EVT-005 · LID-EVT-048 · LID-EVT-049 · LID-EVT-050 | 4개 | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-STA-06-01 | LID-EVT-005 · LID-SPT-023 · LID-EVT-049 | 3개 | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-STA-06-02 | LID-EVT-005 · LID-EVT-049 | 2개 | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | TI-STA-06-01 (DB 비고: 달력 요일 / X축 요일) | LID-STA-010 | Tue | - (제거) | 있음 |
+
+**새로 넣을 줄**
+
+없음 (대조가 `없음`인 줄 없음)
+
+- 바뀌지 않은 글자(Run-time Trend · Error Rate Trend · Chart · Table · Export · Unit : hour · {n} hour (= hour) · Total · Date Range · Daily · Monthly · Legend · Module · Unit · Select All · Please select one or more legends. · Sample Aliquoting (Upper) · Sample Aliquoting (Lower) · Sample Processing (Lower) · Error Rate Trend (Cumulative) · Unit : %)는 기준(메뉴 파일 CID 칸에 이 화면이 있는 줄)과 같아 옮기지 않고 화면 MD에 ID만 채움.
+- C12 `Sample Storage(1) → Sample Storage (1)` 등은 이름 뒤 번호를 빼고 문구로 대면 같은 글자라 바뀐 글자로 보지 않음. C10 · C27은 화면 예시 숫자라 언어셋 대상 아님.
+- 언어셋 DB에서 CID 칸에 TI-STA-05-01이 있는데 표에 없는 달력 글자 9줄(Mon ~ Sun LID-STA-009 ~ 015 · `* Current Month : Total up to yesterday` LID-STA-022 · Done LID-EVT-025): [4] Date Range가 여는 달력 Popup(Common UX) 글자라 기획 프레임에 그리지 않았을 뿐 화면에서 씀 → 언어셋 DB 그대로 둠 (같은 달력 줄을 정한 20261209-서보경-sa-event 요청자 확인 Q16 답과 같음). TI-STA-06-01의 Tue만 X축 요일로 쓰던 것이라(이 화면 X축은 날짜 MM-DD) `DB 맞춤 (제거)`.
+- 화면 MD 표의 Language ID: 네 화면 모든 줄 채움 (메뉴 파일 ID).
+- UI팀에 넘길 것: 만들지 않음 (요건 1 UI 작업 줄 `대상 아님`, 요청자 확인 Q22).
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
@@ -341,8 +364,8 @@ started: 2026-12-10
 | Q18 | 2026-12-10 | 2단계 · 절차 6 (질문 1) | POL-STA-006 규칙 3이 가리키는 POL-STA-001 규칙 번호 (2 → 3) | TI-STA-06-01 · 06-02 (DS-0062) | | 이대로 결정 (정다예, 2026-12-10) |
 | Q19 | 2026-12-10 | 2단계 · 절차 6 (질문 4) | User Type이 Admin · User일 때 Tab 줄(Run-time Trend만)을 케이스 화면으로 그릴지 | TI-STA-05-01 #1 · TI-STA-05-02 Tab | | 모두 그리지 않음 (정다예, 2026-12-10) |
 | Q20 | 2026-12-10 | 2단계 · 절차 6 (단계 전환) | 3단계로 넘어갈지 | 요건 1 | | 넘어감 (정다예, 2026-12-10) |
-| Q21 | 2026-12-11 | 4단계 · 절차 3 (언제) | 최종으로 UX 확정을 할지 (사용자 확인 목록 · 검토 질의 미해결 없음) | 요건 1 | | |
-| Q22 | 2026-12-11 | 4단계 · 절차 3 순서 3 | 요건 1 UI 작업 줄: 대상 (글자만, 케이스 3) — 화면 표기 글자가 새로 생김 C24 `PCR Setup` (TI-STA-05-01 Case 8) · C26 `High-throughput Extraction` · `M9600` (TI-STA-05-02 Case 2 합계 표 머리). 디자인 화면은 읽지 않아 디자인 화면의 같은 글자는 보지 못함. Ver은 케이스 3이라 묻지 않음, 기계 검사 한 번 더는 절차 1 뒤 고친 화면이 없어 묻지 않음 | 요건 1 | | |
+| Q21 | 2026-12-11 | 4단계 · 절차 3 (언제) | 최종으로 UX 확정을 할지 (사용자 확인 목록 · 검토 질의 미해결 없음) | 요건 1 | | UX 확정함 (정다예, 2026-12-11) |
+| Q22 | 2026-12-11 | 4단계 · 절차 3 순서 3 | 요건 1 UI 작업 줄: 대상 (글자만, 케이스 3) — 화면 표기 글자가 새로 생김 C24 `PCR Setup` (TI-STA-05-01 Case 8) · C26 `High-throughput Extraction` · `M9600` (TI-STA-05-02 Case 2 합계 표 머리). 디자인 화면은 읽지 않아 디자인 화면의 같은 글자는 보지 못함. Ver은 케이스 3이라 묻지 않음, 기계 검사 한 번 더는 절차 1 뒤 고친 화면이 없어 묻지 않음 | 요건 1 | | 대상 아님 (정다예, 2026-12-11) |
 
 ## 이 작업의 논의 대상
 

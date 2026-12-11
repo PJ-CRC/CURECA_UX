@@ -11,8 +11,13 @@ author: 정다예
 client_mode: []
 user_type: [Service]
 policies: [POL-STA-001, POL-STA-002, POL-STA-003, POL-STA-006, POL-EQP-010, POL-COM-006]
-basis:
+basis: 2026-12-11 13:02 · history dabcc6807
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-11 10:43
+  policy: CURECA 정책서 @2026-12-11 10:12
+  glossary: 기준데이터 @2026-12-11 11:37
+  screens: 화면 정의서 @2026-12-11 11:40
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5913-3167
 ---
@@ -150,20 +155,20 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=59
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Instrument | 화면 제목 | |
-| Run-time Trend | 화면 3 | |
-| Error Rate Trend | 화면 3 | |
-| Chart | 화면 4 | |
-| Table | 화면 4 | |
-| Export | 화면 7 | |
-| Error Rate Trend (Cumulative) | 화면 영역 타이틀 | |
-| Consumable Storage | 화면 1 · 화면 2-2 · 화면 6 | |
-| Unit : % | 화면 2 | |
-| Module | 화면 2-1 · 화면 6 | |
-| Total | 화면 2-3 | |
-| Date Range | 화면 5 | |
-| Daily | 화면 5 | |
-| Monthly | 화면 5 | |
-| Legend | 화면 6 | |
-| Unit | 화면 6 | |
-| Select All | 화면 6 | |
+| Instrument | 화면 제목 | LID-EVT-005 |
+| Run-time Trend | 화면 3 | LID-STA-055 |
+| Error Rate Trend | 화면 3 | LID-STA-056 |
+| Chart | 화면 4 | LID-STA-006 |
+| Table | 화면 4 | LID-STA-007 |
+| Export | 화면 7 | LID-EVT-023 |
+| Error Rate Trend (Cumulative) | 화면 영역 타이틀 | LID-STA-060 |
+| Consumable Storage | 화면 1 · 화면 2-2 · 화면 6 | LID-EVT-049 |
+| Unit : % | 화면 2 | LID-STA-061 |
+| Module | 화면 2-1 · 화면 6 | LID-EVT-012 |
+| Total | 화면 2-3 | LID-SPT-023 |
+| Date Range | 화면 5 | LID-STA-016 |
+| Daily | 화면 5 | LID-STA-017 |
+| Monthly | 화면 5 | LID-STA-018 |
+| Legend | 화면 6 | LID-STA-019 |
+| Unit | 화면 6 | LID-EVT-013 |
+| Select All | 화면 6 | LID-STA-020 |

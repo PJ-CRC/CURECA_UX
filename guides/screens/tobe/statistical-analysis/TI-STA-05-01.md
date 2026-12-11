@@ -11,8 +11,13 @@ author: 정다예
 client_mode: []
 user_type: [Service, Admin, User]
 policies: [POL-STA-001, POL-STA-002, POL-STA-003, POL-STA-006, POL-EQP-005, POL-COM-006]
-basis:
+basis: 2026-12-11 13:02 · history dabcc6807
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-11 10:43
+  policy: CURECA 정책서 @2026-12-11 10:12
+  glossary: 기준데이터 @2026-12-11 11:37
+  screens: 화면 정의서 @2026-12-11 11:40
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5890-2
 ---
@@ -269,35 +274,35 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=58
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Instrument | 화면 제목 | |
-| Run-time Trend | 화면 1 · 화면 3 | |
-| Error Rate Trend | 화면 1 | |
-| Chart | 화면 2 | |
-| Table | 화면 2 | |
-| Export | 화면 6 | |
-| Unit : hour | 화면 3 · 케이스 Case 5 · Case 6 · Case 7 | |
-| {n} hour | 화면 3-2 (n = 20 · 16 · 12 · 8 · 4 · 0) | |
-| Total | 화면 3-4 · 케이스 Case 1-1 · Case 5 · Case 6 · Case 7 | |
-| Date Range | 화면 4 | |
-| Daily | 화면 4 | |
-| Monthly | 화면 4 | |
-| Legend | 화면 5 | |
-| Module | 화면 5 | |
-| Unit | 화면 5 | |
-| Select All | 케이스 Case 1-1 · Case 2-1 · Case 3-1 · Case 3-2 · Case 5 · Case 6 · Case 7 · Case 8-1 | |
-| Please select one or more legends. | 디스크립션 5 · 케이스 Case 2-1 | |
-| Sample Storage | 화면 3-4 · 화면 5 · 케이스 Case 1-1 · Case 8-1 | |
-| Consumable Storage | 케이스 Case 1-1 · Case 2-1 · Case 5 · Case 8-1 | |
-| Sample Pre-treatment | 케이스 Case 1-1 · Case 1-2 · Case 3-2 · Case 7 · Case 8-1 | |
-| High-throughput Extraction | 케이스 Case 1-1 · Case 1-2 · Case 3-1 · Case 6 · Case 8-1 | |
-| Flexible Extraction | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-1 | |
-| PCR Setup | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-1 | |
-| Plate Sealing | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-2 | |
-| Universal PCR | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-2 | |
-| Sample Aliquoting (Upper) | 케이스 Case 3-2 · Case 7 | |
-| Sample Aliquoting (Lower) | 케이스 Case 3-2 · Case 7 | |
-| Sample Processing (Lower) | 케이스 Case 3-2 · Case 7 | |
-| M9600 | 케이스 Case 3-1 · Case 6 | |
-| STARlet | 케이스 Case 3-1 | |
-| Sealer | 케이스 Case 3-2 | |
-| CFX96 | 케이스 Case 3-2 | |
+| Instrument | 화면 제목 | LID-EVT-005 |
+| Run-time Trend | 화면 1 · 화면 3 | LID-STA-055 |
+| Error Rate Trend | 화면 1 | LID-STA-056 |
+| Chart | 화면 2 | LID-STA-006 |
+| Table | 화면 2 | LID-STA-007 |
+| Export | 화면 6 | LID-EVT-023 |
+| Unit : hour | 화면 3 · 케이스 Case 5 · Case 6 · Case 7 | LID-STA-026 |
+| {n} hour | 화면 3-2 (n = 20 · 16 · 12 · 8 · 4 · 0) | LID-STA-025 |
+| Total | 화면 3-4 · 케이스 Case 1-1 · Case 5 · Case 6 · Case 7 | LID-SPT-023 |
+| Date Range | 화면 4 | LID-STA-016 |
+| Daily | 화면 4 | LID-STA-017 |
+| Monthly | 화면 4 | LID-STA-018 |
+| Legend | 화면 5 | LID-STA-019 |
+| Module | 화면 5 | LID-EVT-012 |
+| Unit | 화면 5 | LID-EVT-013 |
+| Select All | 케이스 Case 1-1 · Case 2-1 · Case 3-1 · Case 3-2 · Case 5 · Case 6 · Case 7 · Case 8-1 | LID-STA-020 |
+| Please select one or more legends. | 디스크립션 5 · 케이스 Case 2-1 | LID-STA-021 |
+| Sample Storage | 화면 3-4 · 화면 5 · 케이스 Case 1-1 · Case 8-1 | LID-EVT-048 |
+| Consumable Storage | 케이스 Case 1-1 · Case 2-1 · Case 5 · Case 8-1 | LID-EVT-049 |
+| Sample Pre-treatment | 케이스 Case 1-1 · Case 1-2 · Case 3-2 · Case 7 · Case 8-1 | LID-EVT-050 |
+| High-throughput Extraction | 케이스 Case 1-1 · Case 1-2 · Case 3-1 · Case 6 · Case 8-1 | LID-EVT-051 |
+| Flexible Extraction | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-1 | LID-EVT-052 |
+| PCR Setup | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-1 | LID-SPT-026 |
+| Plate Sealing | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-2 | LID-SPT-032 |
+| Universal PCR | 케이스 Case 1-1 · Case 1-2 · Case 8-1 · Case 3-2 | LID-EVT-053 |
+| Sample Aliquoting (Upper) | 케이스 Case 3-2 · Case 7 | LID-STA-057 |
+| Sample Aliquoting (Lower) | 케이스 Case 3-2 · Case 7 | LID-STA-058 |
+| Sample Processing (Lower) | 케이스 Case 3-2 · Case 7 | LID-STA-059 |
+| M9600 | 케이스 Case 3-1 · Case 6 | LID-EVT-058 |
+| STARlet | 케이스 Case 3-1 | LID-EVT-059 |
+| Sealer | 케이스 Case 3-2 | LID-INS-058 |
+| CFX96 | 케이스 Case 3-2 | LID-EVT-060 |

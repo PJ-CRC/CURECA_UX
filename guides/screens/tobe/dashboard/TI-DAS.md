@@ -205,7 +205,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Insufficient | 화면 6 · 케이스 Case 1-1 · 1-2 | LID-DAS-028 |
 | Low | 화면 6 · 케이스 Case 1-1 · 1-2 | LID-DAS-029 |
 | Required Qty | 화면 6 · 케이스 Case 1-1 | LID-RUN-031 |
-| MB DWP · 5X GI-B(I) MOM · EM2 · RNase-free Water · GI-B(I) PC · Empty Standard Tube · 300 μL Tip · BB Tub · WB1 Tub · WB2 Tub · WB3 Tub · EB Tub | 화면 6 · 케이스 Case 1-1 (품목 이름) | LID-IVT-054 · LID-IVT-119 · LID-IVT-112 · LID-IVT-108 · (GI-B(I) PC는 5단계) · LID-IVT-071 · LID-IVT-056 · LID-IVT-059 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-063 |
+| MB DWP · 5X GI-B(I) MOM · EM2 · RNase-free Water · GI-B(I) PC · Empty Standard Tube · 300 μL Tip · BB Tub · WB1 Tub · WB2 Tub · WB3 Tub · EB Tub | 화면 6 · 케이스 Case 1-1 (품목 이름) | LID-IVT-054 · LID-IVT-119 · LID-IVT-112 · LID-IVT-108 · LID-DAS-048 · LID-IVT-071 · LID-IVT-056 · LID-IVT-059 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-063 |
 | MB Storage · Cold Storage · Trolley · Buffer Cartridge Storage · DWP Waste Bin · Liquid Waste Bottle · Waste Bin | 화면 6 · 7 · 케이스 Case 1-1 (Unit 이름) | LID-IVT-064 · LID-IVT-120 · LID-EVT-056 · LID-EVT-063 · LID-IVT-122 · LID-IVT-067 · LID-IVT-066 |
 | {n} rxns ({m} DWPs) · {n} rxns ({m} sets) · {n} ea ({m} racks) · {n} ea ({m} rack) · {n} rxns ({m} set) | 화면 6 · 케이스 Case 1-1 (n · m = 수량) | LID-DAS-049 · LID-DAS-038 · LID-DAS-039 · LID-DAS-040 · LID-DAS-041 · LID-DAS-042 · LID-DAS-043 |
 | Waste Bin/Bottle Status | 화면 7 · 케이스 Case 1-1 · 1-2 | LID-IVT-010 |
