@@ -108,6 +108,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 공통 UX 참고 : COMM-5-c
 
 **5-2  [Door] 버튼**
+- 구성 : Door 글자 + 오른쪽 Door 아이콘
 - 동작
   - 버튼 클릭 시 Popup 노출 : LI-INS-01-P
 - 노출 조건
@@ -222,7 +223,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 4-1 | 구동 컨트롤러 | [Initialize] 비활성 · [Stop] 활성 (장비 통합 상태 Running) | 기존 원본 (3543:8042), POL-EQP-003 |
 | 5 | Module 열 | Sample Storage / Consumable Storage / Sample Pre-treatment / High-throughput Extraction / Flexible Extraction / PCR Setup / Plate Sealing / Universal PCR | `glossary/modules.csv`, 기존 원본 |
 | 5 | Status · Door Status · Event 값 | 기존 원본 8열 그대로 | 기존 원본 (3543:8059 ~ 8220, 3543:7956) |
-| 5-2 | [Door] 버튼 8개 (아이콘 + Door) | Door | LI-DAS-R02 · R06 (C6) |
+| 5-2 | [Door] 버튼 8개 (Door 글자 + 오른쪽 Door 아이콘) | Door | LI-DAS-R02 · R06 (C6) |
 | 5-3 | Event Tooltip | [Flexible Extraction (3)] / E0001, Plate Gripper Failure. | 기존 원본 (3543:7949), Module 이름 (C5), 아이콘 열과 맞춤 (C37) |
 | 6 | 요약 정보 | Insufficient 3 / Low 3 | 기존 원본, `status-values.csv` 재고 상태 |
 | 6 | 부족 리스트 5행 | MB DWP · High-throughput Extraction (1) / MB Storage · 380 rxns (4 DWPs) / 5X GI-B(I) MOM, EM2, RNase-free Water, GI-B(I) PC · Plate Sealing (1) / Cold Storage · 270 rxns (3 sets) / Empty Standard Tube · Consumable Storage (1) / Trolley · 80 ea (2 racks) / 300 μL Tip · Consumable Storage (1) / Trolley · 75 ea (1 rack) / BB Tub, WB1 Tub, WB2 Tub, WB3 Tub, EB Tub · Flexible Extraction (1) / Buffer Cartridge Storage · 60 rxns (1 set) | 기존 원본 5행 (3543:7735 ~ 7799), `consumables.csv` · `pcr-reagents.csv` (C5 · C13 · C19) |
