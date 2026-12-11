@@ -1,0 +1,14 @@
+{
+  "rev": "20261211-153943_brex-01",
+  "by": "서보경",
+  "at": "2026-12-11T15:39:43+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 화면 예시 글자",
+  "base": "20261211-153038_brex-01",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "tobe/dashboard/LI-DAS.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}
