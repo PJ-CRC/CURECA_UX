@@ -1,0 +1,14 @@
+{
+  "rev": "20261211-101202_daye",
+  "by": "정다예",
+  "at": "2026-12-11T10:12:02+09:00",
+  "note": "직접 수정(자동 기록): 규칙 4 · 5를 고치고 규칙 9를 더함: Figma MS 섹션 변경(MS_Alert_006 삭제, MS_Confirm_029 · 030 · MS_Alert_035 추가)에 맞춤 (정다예 요청)",
+  "base": "20261120-154856_brex-06-8",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "mat/POL-MAT-009.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}
