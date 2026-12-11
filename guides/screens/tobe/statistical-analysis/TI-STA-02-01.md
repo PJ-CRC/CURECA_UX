@@ -150,8 +150,8 @@ figma:
   - Sample Type <span style="color:red">Tab</span> 선택 시
     - Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen
 - 정렬 (<span style="color:red">노출</span> 항목)
-  - <span style="color:red">Common UX 정렬 규칙을 따르고, 규칙이 없는 항목은 오름차순</span>
-- 공통 UX 참고 : COMM-4-a, COMM-5-f, COMM-5-q, COMM-5-s
+  - 공통 UX 참고 : COMM-4-a
+- 공통 UX 참고 : COMM-5-f, COMM-5-q, COMM-5-s
 - 정책 참고 : POL-STA-003
 - 케이스 참고 : TI-STA-01/Case > Case 3, <span style="color:red">TI-STA-02/Case > Case 2</span>
 
@@ -212,7 +212,7 @@ figma:
 | 6-2 | Legend | Product (선택) / Sample Type, Select All (선택), RP1 ~ STI-12 10개 (선택) | 기존 원본 그대로 (등록된 검사 항목 예시, `glossary/test-items.csv`) |
 | 6-3 | View | Chart (선택) / Table | 기존 원본 그대로, POL-STA-001 규칙 5 |
 | Case 1-1 | Tooltip | 01-04 / Total : 100%(5,850) / RP1 5%(300) · RP2 3%(150) · RP3 22%(1,300) · PB 26%(1,550) · GI-V 1%(50) · GI-B1 5%(300) · GI-B2 5%(280) · GI-P 27%(1,570) · Allplex HPV28 6%(350) · STI-12 0%(0) | 지어 씀: TI-STA-02-02 추이 표 01-04 열 (기존 원본 2026-04 · Total 52,750 · GI-V 1,550은 그 열 값과 달라 열 값으로, 비율 정수 1단계 답 Q5) |
-| Case 1-1 | 케이스 조각 차트 타이틀 | Test Ratio | 1단계 답 Q24 (기존 원본 Test Ratio (%)) |
+| Case 1-1 | 케이스 조각 차트 타이틀 | Test Ratio | 본 화면 (1) 차트 타이틀과 같게 (기존 원본 조각은 Test Ratio (%)) |
 
 ## 화면 표기 글자
 
