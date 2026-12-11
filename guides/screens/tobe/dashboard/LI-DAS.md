@@ -220,7 +220,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | Today’s Orders | Orders 16,560 / Pending 16,560 / In Progress 16,560 / Completed 16,560 | 기존 원본 (Dashboard_asis LI-DAS 3543:8000 · 8008 · 8024 · 8016) |
-| 3 | Test Status 요약 | Total Batches 3 / Remaining Time 07 : 04 (57%) / Elapsed 07h 51m / Estimated Total 14h 55m / Processed / Total 2,011 / 3,721 (STAT 96) / Completed 1,532 / Failed 42 / Not Tested 437 / Sample Preparation 100% · Nucleic Acid Extraction 95% · PCR Setup 70% · Plate Sealing 58% · PCR 41% (단계마다 Running · Completed · Failed 수) | Test Status To-Be LI-TMG-02 요약 (TotalBatchCard 4483:28502), C38 |
+| 3 | Test Status 요약 | Total Batches 3 / Remaining Time 07 : 04 (57%) / Elapsed 07h 51m / Estimated Total 14h 55m / Processed / Total 2,011 / 3,721 (STAT 96) / Completed 1,532 / Failed 42 / Not Tested 437 / Sample Preparation 100% · Nucleic Acid Extraction 95% · PCR Setup 70% · Plate Sealing 58% · PCR 41% (단계마다 퍼센트만, 단계별 개수 없음 — UI 화면과 같음) | Test Status To-Be LI-TMG-02 요약 (TotalBatchCard 4483:28502), C38 |
 | 4 | 장비 통합 상태 | Running | `status-values.csv` 장비 통합 상태, 기존 원본 (3543:8049) |
 | 4-1 | 구동 컨트롤러 | [Initialize] 비활성 · [Stop] 활성 (장비 통합 상태 Running) | 기존 원본 (3543:8042), POL-EQP-003 |
 | 5 | Module 열 | Sample Storage / Consumable Storage / Sample Pre-treatment / High-throughput Extraction / Flexible Extraction / PCR Setup / Plate Sealing / Universal PCR | `glossary/modules.csv`, 기존 원본 |
