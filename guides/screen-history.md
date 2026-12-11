@@ -170,3 +170,5 @@
 | - | 2026-12-11 | Setting / SMTP Setting | 텍스트 변경: • (2) 영역 타이틀 SMTP Server 추가, 서버 주소 칸 레이블 SMTP Server → Server (LID-STN-306 되살림) | - | TI-STN-06 | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준) |
 | - | 2026-12-11 | Test Management / Test Order | 텍스트 변경: • (3) 요약 라벨 Total Samples → Samples, Total Products → Products (UI 기준, LID-SPT-001 · LID-STN-273)<br>• (2) · (2-2) 개수 표기 Items 638 + 노출 개수 10 Items → 노출 개수 10 + of 638 Items 한 줄 (UI 기준), 드롭다운 값 10 · 30 · 50 · 100 | LI-TMG-01 | TI-TMG-01 | 정다예 | Tobe · UI 문구 대조 확정 (LI는 (3)만) |
 | - | 2026-12-11 | Test Management / Test Order | 텍스트 변경: • (2) · (2-1) 개수 표기 Items 98 + 노출 개수 10 Items → 노출 개수 10 + of 98 Items 한 줄 (UI 기준), 드롭다운 값 10 · 30 · 50 · 100 | - | TI-TMG-01-P | 정다예 | Tobe · UI 문구 대조 확정 |
+| - | 2026-12-11 | Test Management / Test Order | 텍스트 변경: • (4) [Cancel] 버튼 뺌 (UI 기준), [Resend All] · [Resend Selected] 번호 5 → 4 · 6 → 5 | - | TI-TMG-01-P | 정다예 | Tobe · UI 문구 대조 확정 |
+| - | 2026-12-11 | Test Management / Test Order | 텍스트 변경: • Case 3-1 · 3-2 Import · Export 옵션 설명 끝 마침표 (Imports from the connected USB drive. 등 4줄, UX가이드 4장 안내 문구) | LI-TMG-01 | - | 정다예 | Tobe · UI 문구 대조 확정 |
