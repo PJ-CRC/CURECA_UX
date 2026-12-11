@@ -4065,3 +4065,6 @@
 | 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 번역 수정 (French) | Contrôle de la door | Contrôle de la Door | Dashboard ref 줄이 v0.06 법인 검토 번역(Door 미번역) 이전 값으로 남아 있어 원본 LID-INS-007(Instrument) 번역에 맞춤 (요청자 확인: Door만 씀) | Claude (서보경 요청) |
 | 2026-12-11 |  | ref: LID-INS-011 | Dashboard | LI-DAS | 변경 (ID 변경) | Door Control (LID-INS-007) | Door | Dashboard 5-2 버튼은 아이콘 + Door만 씀 (요청자 결정, 2026-12-11) · 삭제 줄을 다시 씀 | Claude (서보경 요청) |
 | 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 삭제 | Door Control |  | Dashboard 5-2 버튼을 LID-INS-011 Door로 바꿈 (요청자 결정, 2026-12-11) | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-LOG-002 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | Enter your ID and password to access page. | Tobe · UI 문구 대조 확정 (UX tobe 화면에 Sign In 타이틀 (7) 넣음) (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-LOG-008 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | Re-Architecting High-Multiplex Laboratories. From managing instruments to operating a laboratory that runs itself. | Tobe · UI 문구 대조 확정 (UX tobe 화면에 슬로건 (8) 넣음) (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-LOG-029 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | CURECA™ | Tobe · UI 문구 대조 확정 (UX tobe 화면에 슬로건 (8) 넣음) (CID 추가) | Claude (정다예 요청) |
