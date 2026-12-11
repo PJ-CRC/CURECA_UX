@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 정다예
 menu: Statistical Analysis · Instrument (STA-05 · STA-06)
 cids: [TI-STA-05-01, TI-STA-05-02, TI-STA-06-01, TI-STA-06-02]
