@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J045",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-10T10:26:44+09:00",
+  "from": "2026-12-10T10:25:25+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "연관 항목 찾기: STAgora 작업규칙 (J045)",
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 25,
+  "cacheWrite": 75598,
+  "cacheRead": 723508,
+  "output": 8745,
+  "total": 807876,
+  "usd": 0.9245,
+  "status": "완료",
+  "workMin": 1.2
+}

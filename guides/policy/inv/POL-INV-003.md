@@ -4,7 +4,7 @@ title: Required Qty와 재고 상태
 summary: Required Qty는 Run에 필요한 수량에서 재고를 뺀 부족 수량이며, Required Qty와 Status(Run 대비 재고 상태)는 Inbound Trolley가 도킹되어 있거나 Run Start 뒤 Batch가 끝나기 전이면 보여 주고, 재고 상태(Sufficient, Low, Insufficient)는 Consumable과 Reagent에 같은 값을 씀
 domain: INV
 menus: [Inventory, Run, Quick Start]
-cids: [TI-IVT-01-T, LI-IVT-01-T, TI-IVT-03-T, LI-IVT-03-T, TI-IVT-04-T, LI-IVT-04-T, LI-RUN-02, LI-RUN-03, LI-QUK]
+cids: [TI-IVT-01-T, LI-IVT-01-T, TI-IVT-03-T, LI-IVT-03-T, TI-IVT-04-T, LI-IVT-04-T, LI-RUN-02, LI-RUN-03, LI-QUK, TI-DAS, LI-DAS]
 status: 확정
 version:
 date: 2026-11-03
@@ -61,3 +61,4 @@ replaced_by:
 | | 2026-11-03 | Status도 Required Qty와 같은 조건에서 보여 줌 (IV3-a) | 사용자 확인 |
 | | 2026-11-06 | 필요 수량은 진행 중인 Run 포함, Run 준비와 같은 기준 | 사용자 확인 |
 | | 2026-11-06 | 도킹하면 Run Start 전에도 표시 · Event는 Run Start 뒤(규칙 3-1), STAT은 닫을 때 다시 계산(규칙 3-2) | MT-20260923-01, MT-20260929-01 |
+| | 2026-11-30 | cids에 TI-DAS · LI-DAS 더함 (Dashboard의 Inventory Status · Waste Bin/Bottle Status 영역이 이 정책을 씀. 규칙 문장은 그대로) | 사용자 결정 (서보경, 작업 기록 20261130-서보경-dashboard) |

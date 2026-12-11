@@ -1,0 +1,12 @@
+{
+  "rev": "20261207-160717_anjongbeom-ui-macbookair-2-local",
+  "by": "Claude",
+  "at": "2026-12-07T16:07:17+09:00",
+  "note": "4-b. 전달용 언어셋 제작: Workbench 수정 요청 · node판으로 다시 씀(구글 로그인 · python 없이 기준데이터 언어셋 사본 · 첨부 IA, node 빌드 · QA 스크립트)",
+  "base": "20261207-155040_anjongbeom-ui-macbookair-2-local",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "req": "0. 개요: 파이썬 없이 Workbench에서 xlsx 결과물을 뱉을 수 있도록 내용을 정리해서 4-b. 문서를 만들어줘.",
+  "jobId": "J218",
+  "file": "4-b. 전달용 언어셋 제작.md",
+  "orig": true
+}

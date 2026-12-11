@@ -1,0 +1,115 @@
+{
+  "id": "brex-01_R004",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-02T10:20:09+09:00",
+  "createdAt": "2026-11-30T19:42:38+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "R004",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Dashboard_tobe(작업중)",
+  "pageId": "4195:41590",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "Dashboard 옮겨줘\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3538-16293&t=OAli4FcnreqZfh0m-1",
+  "note": "케이스 3 · 5단계 · 20261130-서보경-dashboard — Q24 · Q25 답을 반영하고 작업 기록을 닫았습니다 (끝남, 반영).\n\n**이번에 한 것**\n- 반영 대기 TI-INS-01-T-R07 · LI-INS-01-T-R06: `대기` 그대로 둠 (Q24)\n- Alert / Confirm 페이지 Confirm 표 Confirm_014 Note: 「Stop 선택 시 → 초기화 진행」 → 「Stop 선택 시 → 중지 진행」 (Q25)\n- 작업 기록: 요청자 확인 24 · 25 답 기입, 고친 카탈로그 줄 Figma 반영, 5단계 통과 · `status: 끝남`\n\n**마침 점검 (5단계)**\n- 1 ~ 4단계 마침 점검 칸 채워짐 · IA 해당 없음 (새 CID 없음) · User Type · Mode 해당 없음\n- 반영 대기: `작업 중` 없음, 이 작업 15줄 (반영 완료 13 · 제외 2) 모두 closed.md에 있음, 영향 화면 처리 칸 채워짐\n- 논의 대상 DS-0025 · 0026 · 0032 · 0033 모두 종료\n- 언어셋 반영 · 화면 MD Language ID 모두 채워짐 (TI-DAS · LI-DAS)\n- 화면 변경 이력 2줄 · 카탈로그 줄 모두 Figma 반영 · 요청자 확인 빈 답 없음\n\n규칙 점검: 5단계 절차 2 순서 9 · 절차 3의 「하지 않는 것」 · 마침 점검 지킴\n작업 기준: basis 2026-12-01 16:32 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "shot": "shots/brex-01_R004.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-01_R004.jpg",
+      "nodeId": "4180:33206",
+      "frame": "Confirm 표 (Alert / Confirm)"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "4180:33206",
+      "name": "Confirm 표 (Alert / Confirm)"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-02T09:23:23+09:00",
+      "by": "서보경",
+      "q": "작업 페이지가 「Test Order_tobe(3단계 완료>작업대기)」로 바뀌어 Dashboard 작업을 이어 갈 수 없습니다. Workbench에서 작업 페이지를 「Dashboard_tobe(작업중)」로 되돌린 뒤 답해 주세요.",
+      "text": "작업 페이지 되돌림, 이어서 진행"
+    },
+    {
+      "at": "2026-12-02T09:32:34+09:00",
+      "by": "서보경",
+      "q": "언어셋 정리에서 나온 Q17 ~ Q22에 답해 주세요(추천대로면 「추천대로 진행」).",
+      "text": "고른 답 확인해주고, 그리고 디스크립션 문구 빨간색 제거해줘"
+    },
+    {
+      "at": "2026-12-02T09:39:31+09:00",
+      "by": "서보경",
+      "q": "Q23 UX 확정 뒤 고친 것까지 모두 풀렸습니다. 최종으로 UX 확정을 다시 할까요? (C1: Q17 ~ Q22는 추천값으로 반영함 — 다르면 함께 적어 주세요)",
+      "text": "추천답으로 하다니, 아니야. 언어셋 이거 Test Status에 있는 화면그대로 사용하는건데, 추가한다는 의미가 어떤거야? 그러니깐 원래 다른 곳에서 사용하는 단어에 사용하는 화면에 CID 추가했다는 의미니?"
+    },
+    {
+      "at": "2026-12-02T09:42:32+09:00",
+      "by": "서보경",
+      "q": "Q17 ~ Q23에 답해 주세요. Q17 ~ Q20은 「Test Status 줄 그대로」(새 줄 · CID 빼기 없음)를 새로 권합니다",
+      "text": "언어셋에 없는 글자를 새 줄로 넣는 것입니다(앞 차례 추천: Elapsed Time · Estimated Total Time · hr). -> 이거 자체가 Test Status에 있어야하는 글자야 언어셋DB 다시 확인해줘"
+    },
+    {
+      "at": "2026-12-02T10:00:14+09:00",
+      "by": "서보경",
+      "q": "C1 · Q21 ~ Q23에 답해 주세요(Q17 ~ Q20은 「Test Status 줄을 따름」으로 정리함)",
+      "text": "방금 대답한거 \"Elapsed Time · Estimated Total Time · hr · min · Progress\" 이런것들 언어셋 DB가 맞고, 이게 UX에 반영이 안되어있던 부분이라, 신규 추가가 아니라. 해당 단어가 맞음이야. 신규 추가해주는거 다시 제거해주고, Test Status DB에 있는 단어와 맞춰서 추가해주면 될거 같아. 이해했니?"
+    },
+    {
+      "at": "2026-12-02T10:04:47+09:00",
+      "by": "서보경",
+      "q": "C40 · Q21 ~ Q23에 답해 주세요(화면 3 글자를 언어셋 DB 단어로 고쳤습니다)",
+      "text": "Q21: 규칙대로 고침\nQ22: 표에 더함\nQ23: 확정 · 기계 검사\nC40: 맞음"
+    },
+    {
+      "at": "2026-12-02T10:18:16+09:00",
+      "by": "서보경",
+      "q": "Q24 · Q25에 답해 주시면 작업 기록을 닫습니다",
+      "text": "Q24: 대기로 둠\nQ25: 고침"
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-02T09:41:56+09:00",
+      "text": "R004는 요청자 질문에 답하고 Q17 ~ Q23을 다시 묻는 질문을 올려 「보류」로 두었습니다. 이번 차례에는 Figma · 화면 MD · 언어셋을 고치지 않았습니다.\n\n**요청자 질문에 대한 답**\n- 「DB 맞춤 (CID 추가)」는 요청자가 짐작한 뜻이 맞습니다. 다른 메뉴에 이미 있는 언어셋 줄의 CID 칸에 TI-DAS · LI-DAS만 더하는 것이고, 새 줄이나 새 번역은 만들지 않습니다. 예로는 `min`(LID-STN-173), `Progress`(LID-SPT-003)가 있습니다.\n- #3 Test Status 요약은 Test Status 화면을 그대로 쓴 것입니다. 언어셋에서도 Dashboard는 이미 Test Status 줄을 같이 쓰고 있습니다: LID-TMG-026 · 027 · 028, LID-DAS-017, LID-SPT-023.\n- 그래서 앞 차례 추천(새 줄을 만들고 Test Status 줄에서 Dashboard CID 빼기)은 Dashboard를 Test Status와 갈라 놓는 잘못된 추천이었습니다. Q17 ~ Q20의 새 추천은 「Test Status 줄 그대로」입니다.\n- 참고로 Test Status 화면 글자(`Elapsed Time`, `7 hr 51 min`)와 Test Status 언어셋(`Elapsed`, `00h 00m`, Progress 줄 없음)부터 서로 다릅니다. 이건 Test Status 쪽에서 맞출 일이라 note에도 적었습니다.\n\n**규칙과 어긋난 것**\n- 앞 차례에 답이 오지 않았는데 Q17 ~ Q22를 추천값으로 반영해 버렸습니다. 작업규칙대로라면 답을 받을 때까지 고치지 않고 두어야 했습니다. note의 「규칙 점검」 줄에 적었습니다.\n- 그때 고친 것은 아직 그대로입니다: 작업 기록 언어셋 표, 화면 MD Language ID, Figma C39 글자 3곳(마침표 2곳, `Run(Test) Is Being Stopped`). 답을 받으면 그대로 두거나 되돌립니다.\n\n**작업 기록에 적은 것** (`20261130-서보경-dashboard`)\n- 검토 질의 3줄을 더했습니다.\n- 요청자 확인 17 ~ 22에 「다시 물음」을 표시했습니다.\n- 「이어서 작업할 곳」 줄을 고쳤습니다: 답을 받으면 먼저 Q17 ~ Q22 답대로 언어셋 · 화면 MD를 맞추고(Q21이 「그대로」면 Figma 글자도 되돌림), 그 뒤 Q23(UX 다시 확정)으로 갑니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-02T09:44:29+09:00",
+      "text": "I checked the language set DB again: the requester is right that those words belong to Test Status. R004 is back in 「보류」, waiting on C1 and Q21 ~ Q23.\n\n**What the DB shows**\n- The Test Status To-Be screen shows `Elapsed Time`, `Estimated Total Time`, `hr`, `min` and `Progress`.\n- The Test Status rows in the language set still have the old words: `Elapsed` (LID-TMG-026), `Estimated Total` (027) and `00h 00m` (028). There are no `Progress`, `hr` or `min` rows for Test Status.\n- Across the whole DB, `Elapsed Time` and `Estimated Total Time` appear only in deleted Dashboard rows (LID-DAS-003 · 004), and there is no `hr` row.\n\n**What I changed for Q17 ~ Q20: Dashboard now follows the Test Status rows**\n- **Dashboard work log (20261130-서보경-dashboard):** I removed the earlier changes made on the default answers: the new rows (Elapsed Time · Estimated Total Time · hr), the added CIDs (min LID-STN-173 · Progress LID-SPT-003), and removing Dashboard's CID from LID-TMG-026 ~ 028. One row now says 「Test Status 줄을 따름」. I also logged the requester's message as review question 4, marked 17 ~ 20 as answered, and updated the 「이어서 작업할 곳」 line.\n- **TI-DAS · LI-DAS screen MDs:** the Language ID for those five words now says to follow the Test Status language set. Processed (LID-DAS-017) and Total (LID-SPT-023) stay as they were.\n- **Test Status work log (20261201-서보경-test-status):** I added a row to 「뒤 단계용 확인 항목」 so these words get fixed as Test Status rows during its language-set step, and any new rows also get TI-DAS · LI-DAS in the CID column.\n- I did not change Figma; the screen text stays the same.\n\n**Questions left in R004**\n- **C1:** is the Q17 ~ Q20 cleanup above right?\n- **Q21:** keep the punctuation and capitalization fixes? Right now they are applied from the default answer. If the answer is no, I'll undo the 3 text changes in Figma.\n- **Q22:** add the status-value rows to the screen MD table, or remove the Dashboard CID from those rows?\n- **Q23:** after that, confirm UX again, with or without the automated check (기계 검사)?",
+      "cut": false
+    },
+    {
+      "at": "2026-12-02T10:02:08+09:00",
+      "text": "I followed the latest answer: the Test Status words in the language set DB are correct, so I removed the planned new rows and changed the Dashboard screen text to the DB words. R004 is back in 「보류」, waiting on C40 and Q21 ~ Q23.\n\n**Figma, TI-DAS · LI-DAS #3 Test Status summary** (5 texts on each screen; one screenshot taken, layout looked fine)\n- `Elapsed Time` → `Elapsed` (LID-TMG-026)\n- `Estimated Total Time` → `Estimated Total` (LID-TMG-027)\n- `7 hr 51 min` → `07h 51m` and `14 hr 55 min` → `14h 55m`, following the DB format `00h 00m` (LID-TMG-028)\n- `Progress (Processed / Total)` → `Processed / Total` (LID-DAS-017 · LID-SPT-023)\n\nThe time format and dropping `Progress` are my calls. The DB has no `Progress` row for Test Status, and its old combined `Processed/Total` row was deleted and split in two. C40 asks the requester to confirm both.\n\n**Files updated**\n- **TI-DAS · LI-DAS screen MDs:** example values changed to the DB words, and Language IDs set to the DB rows above.\n- **Dashboard work log:** the new rows, added CIDs and CID removals are gone from the language-set table. I added C40, review question 5, the new answers for 17 ~ 20, and updated the 「이어서 작업할 곳」 line.\n- **Test Status work log (20261201-서보경-test-status):** handoff row 7 now says to change the Test Status screen text to the DB words, not to make new language rows.\n\n**Questions left in R004**\n- **C40:** are these screen changes right, especially `07h 51m` and dropping `Progress`?\n- **Q21:** keep the punctuation and capitalization fixes? They are applied now; if the answer is no, I'll undo the 3 texts in Figma.\n- **Q22:** keep the status-value rows added to the screen MD table, or remove the Dashboard CID from them?\n- **Q23:** after that, confirm UX again, with or without the automated check (기계 검사)?",
+      "cut": false
+    },
+    {
+      "at": "2026-12-02T10:13:33+09:00",
+      "text": "R004는 UX를 다시 확정하고 5단계 정보 업데이트까지 마친 뒤, 질문 2개를 남기고 「보류」로 두었습니다. 작업 기록은 이 두 답을 받아야 닫을 수 있습니다.\n\n**4단계 (C40 · Q21 · Q22 · Q23 모두 추천값으로 답 옴)**\n- C40 · Q21 · Q22는 이미 반영해 둔 상태 그대로입니다.\n- UX 확정 날짜를 2026-12-02로 고치고, 고친 두 화면(TI-DAS · LI-DAS)에 기계 검사를 해 통과했습니다.\n- Figma의 「재설계 후 변경 내역」 메모에 C40(Test Status 요약 표기) 한 줄을 더했습니다.\n- 4단계 마침 점검도 통과했습니다.\n\n**5단계 정보 업데이트 (한 것)**\n- **정책서:** DS-0026은 POL-EQP-003 규칙 3 · 4 · 7과 `equipment-states.md`, DS-0032는 POL-EVT-001 규칙 6, DS-0033은 POL-SMP-009 Orders 줄에 반영했습니다. 세 논의 대상은 종료로 바꾸고 `list.md`를 다시 만들었습니다.\n- **반영 대기:** Dashboard 항목 13개를 「반영 완료」로 바꿔 `closed.md`로 옮겼습니다. Instrument 화면에 새 항목 2개(TI-INS-01-T-R07 · LI-INS-01-T-R06)를 만들었습니다.\n  - Run 화면은 Run 작업에서 이미 반영돼 있어 항목을 만들지 않았습니다.\n  - Dashboard(All) TI-ADS는 「장비 Dashboard와 동일」로만 적혀 있어 바뀌는 문구가 없어 만들지 않았습니다.\n- **언어셋 원본:** Dashboard 파일에 다른 메뉴 줄을 다시 쓰는 줄(ref) 31개와 새 줄 12개(LID-DAS-032 ~ 043)를 더했습니다. 더는 쓰지 않는 ref 줄 2개는 「삭제」로 바꾸고, 문장 끝 마침표 2줄을 고쳤습니다. 화면 MD의 빈 Language ID도 모두 채웠습니다.\n- **화면 변경 이력:** TI-DAS · LI-DAS 두 줄을 더했습니다.\n- **Figma Alert / Confirm 페이지:** Alert 표에 Alert_056 줄을 더했습니다. Confirm_013 · 014 · Alert_021 ~ 023의 사용 화면에는 LI-DAS가 이미 있었습니다.\n- **IA · User Type · Client Mode:** 바뀐 것이 없어 고치지 않았습니다.\n\n**남은 질문**\n- **Q24:** Instrument 화면은 그 작업에서 UI 확정까지 마쳤습니다. 새로 만든 반영 대기 항목 2개를 「대기」로 둘지(추천), Instrument 작업에 넣을지 묻습니다.\n- **Q25:** Figma 표의 Confirm_014 Note가 아직 「초기화 진행」입니다. 카탈로그의 「중지 진행」으로 고칠지(추천) 묻습니다. 있던 줄의 다른 칸이라 작업규칙상 묻지 않고 고칠 수 없습니다.\n\n답을 받은 뒤 할 일은 작업 기록 「이어서 작업할 곳」 줄에 적어 두었습니다: Q25가 「고침」이면 Figma Confirm_014를 고치고, 5단계 마침 점검 뒤 작업 기록을 닫고 「완료」로 보냅니다. 「완료」 때 고친 프레임으로 TI-DAS · LI-DAS 프레임, 두 변경 내역 메모, Alert 표를 보냅니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-02T10:20:16+09:00",
+      "text": "R004 is finished and set to 「완료」. Both of your last answers (Q24, Q25) are applied, and the Dashboard work record `20261130-서보경-dashboard` is now closed (끝남, ended as 「반영」).\n\n- **Q24 「대기로 둠」:** The Instrument items TI-INS-01-T-R07 and LI-INS-01-T-R06 were already 「대기」, so the pending list didn't change. I only recorded the answer in the work record.\n- **Q25 「고침」:** On the 「Alert / Confirm」 page in Figma, the Confirm_014 Note cell now reads 「Stop 선택 시 → 중지 진행」 instead of 「… → 초기화 진행」. No other text in the cell changed. I sent the Confirm table frame (4180:33206) with 「완료」 so the server captures it into the change history.\n- **Final checks before closing:** All of them passed:\n  - None of this work's pending items are still 「작업 중」. All 15 are in the finished list: 13 applied, 2 excluded.\n  - DS-0025, DS-0026, DS-0032 and DS-0033 are all 「종료」.\n  - Every text row in the TI-DAS and LI-DAS screen documents has a Language ID.\n  - The screen change history has 2 lines, every catalog change is in Figma, and no 요청자 확인 question is unanswered.\n- **Work record updates:** I filled in answers 24 and 25, marked Confirm_014 as 「Figma 반영」, set step 5 to passed, changed the status to 「끝남」, and changed the next-work line to 「5단계 · 끝남 (2026-12-02)」.\n\nNo prototype needs to be resynced.",
+      "cut": false
+    }
+  ],
+  "work": "20261130-서보경-dashboard",
+  "handoff": null,
+  "uid": "JKSB-R004",
+  "case": "",
+  "takeover": null
+}

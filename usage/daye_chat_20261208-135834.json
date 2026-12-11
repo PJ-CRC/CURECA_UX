@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261208-135834",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-08T13:58:34+09:00",
+  "from": "2026-12-08T13:46:03+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Q2 : 이번에 안함으로 닫음 Q5 : 현재 화면 내 문구를 유지해줘 Q16 : [Delete]를 누르자마자 Alert_055를 띄우고, 3개…",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 41
+  },
+  "calls": 41,
+  "input": 88,
+  "cacheWrite": 150783,
+  "cacheRead": 8852462,
+  "output": 67198,
+  "total": 9070531,
+  "usd": 4.3211
+}

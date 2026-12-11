@@ -1,0 +1,14 @@
+{
+  "rev": "20261211-143525_brex-01-6",
+  "by": "서보경",
+  "at": "2026-12-11T14:35:25+09:00",
+  "note": "직접 수정(자동 기록): 사용자 요청 (최고관리자)",
+  "base": "20261210-154329_brex-gram-2",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "../language-set/db/inventory.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_J282",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-11T11:16:41+09:00",
+  "from": "2026-12-11T11:16:20+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: 언어셋 › 표지-STAgora-언어셋 (J282)",
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 26,
+  "cacheWrite": 53976,
+  "cacheRead": 669029,
+  "output": 5583,
+  "total": 728614,
+  "usd": 0.6774,
+  "status": "완료",
+  "workMin": 0.3
+}

@@ -1,0 +1,26 @@
+Bar chart by tab,,,,,,,,,,,,,,,,
+"Screen ID: CL-TRE  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+30,A,Bar charts by tab (CL-TRE Case 8),Text,Number of tests,검사 수,Anzahl der Tests,,Número de pruebas,,Numero di test,,Nombre de tests,,Número de testes,,Common-txt-47 (shared)
+31,A,Bar charts by tab (CL-TRE Case 8),Text,Single,Single,Einzelnachweis,,Detección única,,Rilevamento singolo,,Détection unique,,Deteção única,,Common-txt-97 (shared)
+32,A,Bar charts by tab (CL-TRE Case 8),Text,Dual,Dual,Doppelnachweis,,Detección doble,,Rilevamento doppio,,Détection double,,Deteção dupla,,Common-txt-61 (shared)
+33,A,Bar charts by tab (CL-TRE Case 8),Text,Triple +,Triple +,Dreifach+,,Triple+,,Triplo+,,Triple+,,Triplo+,,Common-txt-76 (shared)
+34,A,Bar charts by tab (CL-TRE Case 8),Text,Male,남성,Männlich,,Masculino,,Maschio,,Masculin,,Masculino,,CL-txt-170
+35,A,Bar charts by tab (CL-TRE Case 8),Text,Female,여성,Weiblich,,Femenino,,Femmina,,Féminin,,Feminino,,CL-txt-171
+36,A,Bar charts by tab (CL-TRE Case 8),Text,Old age,노년,Alter,,Vejez,,Vecchiaia,,Vieillesse,,Velhice,,CL-txt-164
+37,A,Bar charts by tab (CL-TRE Case 8),Text,64Y~,65세~,64Y~,,64Y~,,64Y~,,64Y~,,64Y~,,CL-txt-179
+38,A,Bar charts by tab (CL-TRE Case 8),Text,Middle age,중년,Mittleres Alter,,Edad madura,,Mezza età,,Âge mûr,,Meia-idade,,CL-txt-165
+39,A,Bar charts by tab (CL-TRE Case 8),Text,45Y~64Y,45세~64세,45Y~64Y,,45Y~64Y,,45Y~64Y,,45Y~64Y,,45Y~64Y,,CL-txt-178
+40,A,Bar charts by tab (CL-TRE Case 8),Text,Young adulthood,청년기,Junges Erwachsenenalter,,Juventud,,Giovinezza,,Jeunesse,,Juventude,,CL-txt-166
+41,A,Bar charts by tab (CL-TRE Case 8),Text,25Y~44Y,25세~44세,25Y~44Y,,25Y~44Y,,25Y~44Y,,25Y~44Y,,25Y~44Y,,CL-txt-177
+42,A,Bar charts by tab (CL-TRE Case 8),Text,Adolescence,청소년,Adoleszenz,,Adolescencia,,Adolescenza,,Adolescence,,Adolescência,,CL-txt-167
+43,A,Bar charts by tab (CL-TRE Case 8),Text,15Y~24Y,15세~24세,15Y~24Y,,15Y~24Y,,15Y~24Y,,15Y~24Y,,15Y~24Y,,CL-txt-176
+44,A,Bar charts by tab (CL-TRE Case 8),Text,Early childhood,유아,Kleinkind,,Primera infancia,,Prima infanzia,,Petite enfance,,Primeira infância,,CL-txt-168
+45,A,Bar charts by tab (CL-TRE Case 8),Text,1Y~14Y,1세~14세,1Y~14Y,,1Y~14Y,,1Y~14Y,,1Y~14Y,,1Y~14Y,,CL-txt-175
+46,A,Bar charts by tab (CL-TRE Case 8),Text,Infancy,영아,Säugling,,Lactante,,Infanzia,,Nourrisson,,Lactante,,CL-txt-169
+47,A,Bar charts by tab (CL-TRE Case 8),Text,0M~11M,0개월~11개월,0M~11M,,0M~11M,,0M~11M,,0M~11M,,0M~11M,,CL-txt-174
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Bar charts by tab (CL-TRE Case 8),,,,,,,,,,,,,,,,

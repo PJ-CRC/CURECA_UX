@@ -1,0 +1,250 @@
+Comprehensive Insight Report – page 1,,,,,,,,,,,,,,,,
+"Screen ID: LR-PRT-03  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+1,A,Report page 1,Title / label,Respiratory Tract Infections,호흡기 감염,Atemwegsinfektionen,,Infecciones del tracto respiratorio,,Infezioni delle vie respiratorie,,Infections des voies respiratoires,,Infecções do trato respiratório,,LR-title-89
+1.1,A,Report header – test name of a Sexually Transmitted Infections & HPV (HPV + STI) report,Title / label,Sexually Transmitted Infections & HPV,성매개감염 & HPV,Sexuell übertragbare Infektionen & HPV,,Infecciones de transmisión sexual & HPV,,Infezioni sessualmente trasmesse & HPV,,Infections sexuellement transmissibles & HPV,,Infecções sexualmente transmissíveis & HPV,,LR-title-90
+1.2,A,Report header – test name of a Gastrointestinal (GI) report,Title / label,Gastrointestinal Tract Infections,소화기 감염,Magen-Darm-Infektionen,,Infecciones del tracto gastrointestinal,,Infezioni del tratto gastrointestinale,,Infections du tractus gastro-intestinal,,Infecções do trato gastrointestinal,,LR-title-91
+2,A,Report page 1,Title / label,Comprehensive Insight Report,종합 인사이트 리포트,Umfassender Erkenntnisbericht,,Informe integral de información,,Report completo di insight,,Rapport complet d'analyse,,Relatório abrangente de insights,,LR-title-88
+3,A,Report page 1,Text,Report generated,리포트 생성,Bericht erstellt,,Informe generado,,Report generato,,Rapport généré,,Relatório gerado,,LR-txt-101
+4,A,Report page 1,Title / label,Results,결과,Ergebnisse,,Resultados,,Risultati,,Résultats,,Resultados,,LR-title-102
+5,A,Report page 1,Text,Comprehensive test (including $Type$ and $Type$ tests) identified $N$ detected analytes.,"종합 검사($Type$ 및 $Type$ 검사 포함) 결과, 총 $N$건의 Analyte가 검출되었습니다.",Der umfassende Test (einschließlich $Type$- und $Type$-Tests) hat $N$ nachgewiesene Analyten ergeben.,,La prueba integral (incluidas las pruebas de $Type$ y $Type$) identificó $N$ analitos detectados.,,Il test completo (inclusi i test $Type$ e $Type$) ha identificato $N$ analiti rilevati.,,Le test complet (y compris les tests $Type$ et $Type$) a identifié $N$ analytes détectés.,,O teste abrangente (incluindo os testes $Type$ e $Type$) identificou $N$ analitos detetados.,,LR-txt-103
+6,A,Report page 1,Text,Virus,바이러스,Virus,,Virus,,Virus,,Virus,,Vírus,,LR-txt-157
+7,A,Report page 1,Text,Bacteria,박테리아,Bakterien,,Bacterias,,Batteri,,Bactéries,,Bactérias,,LR-txt-159
+8,A,Report page 1,Title / label,Detection Level (Based on Ct Value),검출강도 (Ct 값),Nachweisstärke (basierend auf dem Ct-Wert),,Nivel de detección (según el valor Ct),,Livello di rilevazione (in base al valore Ct),,Niveau de détection (basé sur la valeur Ct),,Nível de detecção (com base no valor Ct),,LR-title-106
+9,A,Report page 1,Text,High,고,Hoch,,Alto,,Alto,,Élevé,,Alto,,LR-txt-108
+10,A,Report page 1,Text,Low,저,Niedrig,,Bajo,,Basso,,Bas,,Baixo,,LR-txt-109
+11,A,Report page 1,Text,What is Ct value?,Ct 값이란?,Was ist der Ct-Wert?,,¿Qué es el valor Ct?,,Che cos'è il valore Ct?,,Qu'est-ce que la valeur Ct ?,,O que é o valor Ct?,,LR-txt-110
+12,A,Report page 1,Text,Ct(Cycle threshold) PCR cycle at which the target is detected.,Ct(역치 사이클) 표적이 검출되기 시작하는 PCR 사이클 수입니다.,"Ct(Schwellenwertzyklus) PCR-Zyklus, in dem das Ziel nachgewiesen wird.",,Ct(ciclo umbral) Ciclo de PCR en el que se detecta la diana.,,Ct(ciclo soglia) Ciclo PCR in cui viene rilevato il target.,,Ct(cycle seuil) Cycle PCR auquel la cible est détectée.,,Ct(ciclo limiar) Ciclo de PCR em que o alvo é detetado.,,LR-txt-114
+13,A,Report page 1,Text,Lower Ct generally indicates higher concentration.,Ct값이 낮을수록 일반적으로 농도가 높습니다.,Ein niedrigerer Ct-Wert weist in der Regel auf eine höhere Konzentration hin.,,Un Ct más bajo suele indicar una mayor concentración.,,Un Ct più basso indica generalmente una concentrazione più elevata.,,Un Ct plus faible indique généralement une concentration plus élevée.,,Um Ct mais baixo indica geralmente uma concentração mais elevada.,,LR-txt-115
+14,A,Report page 1,Text,Ct values are provided for reference purposes only.,Ct 값은 참고용으로만 제공됩니다.,Ct-Werte dienen nur zur Information.,,Los valores Ct se proporcionan solo como referencia.,,I valori Ct sono forniti solo a scopo di riferimento.,,Les valeurs Ct sont fournies à titre indicatif uniquement.,,Os valores Ct são fornecidos apenas para referência.,,LR-txt-214
+15,A,Report page 1,Title / label,Ct Distribution for Detected Analytes,검출 분석체 Ct 분포도,Ct-Verteilung der nachgewiesenen Analyten,,Distribución de Ct de los analitos detectados,,Distribuzione Ct degli analiti rilevati,,Distribution des Ct des analytes détectés,,Distribuição de Ct dos analitos detetados,,LR-title-119
+16,A,Report page 1,Text,Last 3 months,최근 3개월,Letzte 3 Monate,,Últimos 3 meses,,Ultimi 3 mesi,,3 derniers mois,,Últimos 3 meses,,LR-txt-154
+17,A,Report page 1,Text,"Median represents the midpoint of the overall Ct value distribution, while the range of the distribution is defined by the minimum and maximum values.","중앙은 전체 Ct 값 분포의 중앙값을 나타내며, 분포 범위는 최솟값과 최댓값으로 정해집니다.","Der Median stellt den Mittelpunkt der gesamten Ct-Wert-Verteilung dar, während der Bereich der Verteilung durch den Minimal- und Maximalwert bestimmt wird.",,"La mediana representa el punto medio de la distribución general de valores Ct, mientras que el rango de la distribución se define por los valores mínimo y máximo.",,"La mediana rappresenta il punto medio della distribuzione complessiva dei valori Ct, mentre l'intervallo della distribuzione è definito dai valori minimo e massimo.",,"La médiane représente le point médian de la distribution globale des valeurs Ct, tandis que l'étendue de la distribution est définie par les valeurs minimale et maximale.",,"A mediana representa o ponto médio da distribuição global dos valores Ct, enquanto o intervalo da distribuição é definido pelos valores mínimo e máximo.",,LR-txt-195
+18,A,Report page 1,Text,"Analytes are shown from highest to lowest detection level, with up to four displayed per test type.","Analyte는 검출강도가 높은 순으로 표시되며, 검사 유형별로 최대 4개까지 표시됩니다.","Die Analyten werden von der höchsten zur niedrigsten Nachweisstärke angezeigt, mit bis zu vier pro Testtyp.",,"Los analitos se muestran del nivel de detección más alto al más bajo, con un máximo de cuatro por tipo de prueba.",,"Gli analiti sono mostrati dal livello di rilevazione più alto al più basso, con un massimo di quattro per tipo di test.",,"Les analytes sont affichés du niveau de détection le plus élevé au plus faible, avec jusqu'à quatre par type de test.",,"Os analitos são apresentados do nível de deteção mais alto para o mais baixo, com um máximo de quatro por tipo de teste.",,LR-txt-216
+19,A,Report page 1,Text,Median,중앙,Median,,Mediana,,Mediana,,Médiane,,Mediana,,LR-txt-217
+20,A,Report page 1,Text,My Ct,나의 Ct,Mein Ct,,Mi Ct,,Il mio Ct,,Mon Ct,,O meu Ct,,LR-txt-125
+21,A,Report page 1,Text,Ct Value,Ct Value,Ct-Wert,,Valor Ct,,Valore Ct,,Valeur Ct,,Valor Ct,,Common-txt-232 (shared)
+22,A,Report page 1,Title / label,Test Result Summary,검사결과 요약,Zusammenfassung der Testergebnisse,,Resumen de resultados de la prueba,,Riepilogo dei risultati del test,,Synthèse des résultats du test,,Resumo dos resultados do teste,,LR-title-130
+23,A,Report page 1,Title / label,My Detection Level in the Ct Distribution,Ct 분포 내 나의 검출강도,Meine Nachweisstärke in der Ct-Verteilung,,Mi nivel de detección en la distribución de Ct,,Il mio livello di rilevazione nella distribuzione Ct,,Mon niveau de détection dans la distribution des Ct,,O meu nível de detecção na distribuição de Ct,,LR-title-131
+24,A,Report page 1,Text,"$Analyte 약어$ has a Ct value of $N$, in the top $N$%","$Analyte 약어$의 Ct값은 $N$, 상위 $N$% 입니다.",$Analyte 약어$ hat einen Ct-Wert von $N$ und liegt in den oberen $N$ %,,"$Analyte 약어$ tiene un valor Ct de $N$, en el $N$ % superior",,"$Analyte 약어$ ha un valore Ct di $N$, nel primo $N$%",,"$Analyte 약어$ a une valeur Ct de $N$, dans les $N$ % supérieurs",,"$Analyte 약어$ tem um valor Ct de $N$, nos $N$% superiores",,LR-txt-133
+25,A,Report page 1,Title / label,Recent Detection Trends,최근 발생 추세,Aktuelle Nachweistrends,,Tendencias de detección recientes,,Tendenze di rilevazione recenti,,Tendances de détection récentes,,Tendências de deteção recentes,,LR-title-135
+26,A,Report page 1,Text,Increasing trend,증가추세,Steigender Trend,,Tendencia creciente,,Tendenza in aumento,,Tendance à la hausse,,Tendência crescente,,LR-txt-137
+27,A,Report page 1,Text,$N$% increase,$N$% 증가,$N$% Anstieg,,aumento del $N$%,,aumento del $N$%,,hausse de $N$ %,,aumento de $N$%,,LR-txt-143
+28,A,Report page 1,Text,Stable trend,안정추세,Stabiler Trend,,Tendencia estable,,Tendenza stabile,,Tendance stable,,Tendência estável,,LR-txt-138
+29,A,Report page 1,Text,Decreasing trend,감소추세,Fallender Trend,,Tendencia decreciente,,Tendenza in calo,,Tendance à la baisse,,Tendência decrescente,,LR-txt-139
+30,A,Report page 1,Text,$N$% decrease,$N$% 감소,$N$% Rückgang,,disminución del $N$%,,diminuzione del $N$%,,baisse de $N$ %,,diminuição de $N$%,,LR-txt-144
+31,A,Report page 1,Title / label,Same Detection Pattern,동일 분석체 사례,Gleiches Nachweismuster,,Mismo patrón de detección,,Stesso schema di rilevazione,,Même profil de détection,,Mesmo padrão de deteção,,LR-title-145
+32,A,Report page 1,Text,Last $N$ months: No cases with the same detection analyte were identified.,최근 $N$개월에는 동일한 분석체 조합 사례가 발견되지 않았습니다.,Letzte $N$ Monate: Es wurden keine Fälle mit demselben nachgewiesenen Analyten festgestellt.,,Últimos $N$ meses: no se identificaron casos con el mismo analito detectado.,,Ultimi $N$ mesi: non sono stati identificati casi con lo stesso analita rilevato.,,$N$ derniers mois : aucun cas avec le même analyte détecté n'a été identifié.,,Últimos $N$ meses: não foram identificados casos com o mesmo analito detetado.,,LR-txt-146
+33,A,Report page 1,Text,"Last $N$ months: $N$ cases with the same detection analyte were identified, accounting for $N$% of all tests.","최근 $N$개월에는 동일한 분석체 조합이 $N$건 확인되었고, 전체 검사 중 $N$%를 차지합니다.","Letzte $N$ Monate: $N$ Fälle mit demselben nachgewiesenen Analyten wurden festgestellt, was $N$ % aller Tests entspricht.",,"Últimos $N$ meses: se identificaron $N$ casos con el mismo analito detectado, lo que representa el $N$ % de todas las pruebas.",,"Ultimi $N$ mesi: sono stati identificati $N$ casi con lo stesso analita rilevato, pari al $N$% di tutti i test.",,"$N$ derniers mois : $N$ cas avec le même analyte détecté ont été identifiés, soit $N$ % de l'ensemble des tests.",,"Últimos $N$ meses: foram identificados $N$ casos com o mesmo analito detetado, o que representa $N$% de todos os testes.",,LR-txt-148
+33.1,A,Same Detection Pattern when exactly 1 case was found (singular),Text,"Last $N$ months: 1 case with the same detection analyte was identified, accounting for $N$% of all tests.","최근 $N$개월에는 동일한 분석체 조합이 1건 확인되었고, 전체 검사 중 $N$%를 차지합니다.","Letzte $N$ Monate: 1 Fall mit demselben nachgewiesenen Analyten wurde festgestellt, was $N$ % aller Tests entspricht.",,"Últimos $N$ meses: se identificó 1 caso con el mismo analito detectado, lo que representa el $N$ % de todas las pruebas.",,"Ultimi $N$ mesi: è stato identificato 1 caso con lo stesso analita rilevato, pari al $N$% di tutti i test.",,"$N$ derniers mois : 1 cas avec le même analyte détecté a été identifié, soit $N$ % de l'ensemble des tests.",,"Últimos $N$ meses: foi identificado 1 caso com o mesmo analito detetado, o que representa $N$% de todos os testes.",,LR-txt-147
+34,B,Only one detected analyte,Text,Comprehensive test (including $Type$ and $Type$ tests) identified 1 detected analyte.,"종합 검사($Type$ 및 $Type$ 검사 포함) 결과, 총 1건의 Analyte가 검출되었습니다.",Der umfassende Test (einschließlich $Type$- und $Type$-Tests) hat 1 nachgewiesenen Analyten ergeben.,,La prueba integral (incluidas las pruebas de $Type$ y $Type$) identificó 1 analito detectado.,,Il test completo (inclusi i test $Type$ e $Type$) ha identificato 1 analita rilevato.,,Le test complet (y compris les tests $Type$ et $Type$) a identifié 1 analyte détecté.,,O teste abrangente (incluindo os testes $Type$ e $Type$) identificou 1 analito detetado.,,LR-txt-104
+35,B,Only one detected analyte,Text,None,미검출,Keine,,Ninguno,,Nessuno,,Aucun,,Nenhum,,LR-txt-105
+36,B,Only one detected analyte,Text,Last $N$ months: No cases with the same single-analyte detection were identified.,최근 $N$개월에는 동일한 분석체가 발견되지 않았습니다.,Letzte $N$ Monate: Es wurden keine Fälle mit demselben Einzelanalyt-Nachweis festgestellt.,,Últimos $N$ meses: no se identificaron casos con la misma detección de un único analito.,,Ultimi $N$ mesi: non sono stati identificati casi con lo stesso rilevamento di un singolo analita.,,$N$ derniers mois : aucun cas avec la même détection d'un analyte unique n'a été identifié.,,Últimos $N$ meses: não foram identificados casos com a mesma deteção de um único analito.,,LR-txt-149
+37,B,Only one detected analyte,Text,"Last $N$ months: $N$ cases with the same single-analyte detection were identified, accounting for $N$% of all tests.","최근 $N$개월에는 동일한 분석체가 $N$건 확인되었고, 전체 검사 중 $N$%를 차지합니다.","Letzte $N$ Monate: $N$ Fälle mit demselben Einzelanalyt-Nachweis wurden festgestellt, was $N$ % aller Tests entspricht.",,"Últimos $N$ meses: se identificaron $N$ casos con la misma detección de un único analito, lo que representa el $N$ % de todas las pruebas.",,"Ultimi $N$ mesi: sono stati identificati $N$ casi con lo stesso rilevamento di un singolo analita, pari al $N$% di tutti i test.",,"$N$ derniers mois : $N$ cas avec la même détection d'un analyte unique ont été identifiés, soit $N$ % de l'ensemble des tests.",,"Últimos $N$ meses: foram identificados $N$ casos com a mesma deteção de um único analito, o que representa $N$% de todos os testes.",,LR-txt-151
+37.1,B,"Same Detection Pattern with only one detected analyte, when exactly 1 case was found (singular)",Text,"Last $N$ months: 1 case with the same single-analyte detection was identified, accounting for $N$% of all tests.","최근 $N$개월에는 동일한 분석체가 1건 확인되었고, 전체 검사 중 $N$%를 차지합니다.","Letzte $N$ Monate: 1 Fall mit demselben Einzelanalyt-Nachweis wurde festgestellt, was $N$ % aller Tests entspricht.",,"Últimos $N$ meses: se identificó 1 caso con la misma detección de un único analito, lo que representa el $N$ % de todas las pruebas.",,"Ultimi $N$ mesi: è stato identificato 1 caso con lo stesso rilevamento di un singolo analita, pari al $N$% di tutti i test.",,"$N$ derniers mois : 1 cas avec la même détection d'un analyte unique a été identifié, soit $N$ % de l'ensemble des tests.",,"Últimos $N$ meses: foi identificado 1 caso com a mesma deteção de um único analito, o que representa $N$% de todos os testes.",,LR-txt-150
+38,C,HPV / STI with Ct and Sq values,Title / label,Detection Level (Based on Ct & Sq Value),검출강도 (Ct & Sq 값),Nachweisstärke (basierend auf Ct- und Sq-Wert),,Nivel de detección (según los valores Ct y Sq),,Livello di rilevazione (in base ai valori Ct e Sq),,Niveau de détection (basé sur les valeurs Ct et Sq),,Nível de detecção (com base nos valores Ct e Sq),,LR-title-107
+39,C,HPV / STI with Ct and Sq values,Text,What is Ct & Sq value?,Ct & Sq 값이란?,Was sind Ct- und Sq-Werte?,,¿Qué son los valores Ct y Sq?,,Che cosa sono i valori Ct e Sq?,,Que sont les valeurs Ct et Sq ?,,O que são os valores Ct e Sq?,,LR-txt-111
+40,C,HPV / STI with Ct and Sq values,Text,HPV,HPV,HPV,,HPV,,HPV,,HPV,,HPV,,LR-txt-160
+41,C,HPV / STI with Ct and Sq values,Text,Sq(Semi-quantitative) Detection level (+/++/+++).,Sq(반정량) 검출 강도(+/++/+++)입니다.,Sq(semiquantitativ) Nachweisstärke (+/++/+++).,,Sq(semicuantitativo) Intensidad de detección (+/++/+++).,,Sq(semiquantitativo) Intensità di rilevazione (+/++/+++).,,Sq(semi-quantitatif) Intensité de détection (+/++/+++).,,Sq(semiquantitativo) Intensidade de deteção (+/++/+++).,,LR-txt-117
+42,C,HPV / STI with Ct and Sq values,Text,Higher + levels generally indicate higher concentration.,+ 단계가 높을수록 일반적으로 농도가 높습니다.,Mehr „+“ weisen in der Regel auf eine höhere Konzentration hin.,,Un mayor número de + suele indicar una mayor concentración.,,Un numero maggiore di + indica generalmente una concentrazione più elevata.,,Un nombre plus élevé de + indique généralement une concentration plus élevée.,,Um número mais elevado de + indica geralmente uma concentração mais elevada.,,LR-txt-118
+43,C,HPV / STI with Ct and Sq values,Text,STI,STI,STI,,STI,,STI,,STI,,STI,,LR-txt-161
+44,C,HPV / STI with Ct and Sq values,Text,Ct&Sq values are provided for reference purposes only.,Ct & Sq 값은 참고용으로만 제공됩니다.,Ct- und Sq-Werte dienen nur zur Information.,,Los valores Ct y Sq se proporcionan solo como referencia.,,I valori Ct e Sq sono forniti solo a scopo di riferimento.,,Les valeurs Ct et Sq sont fournies à titre indicatif uniquement.,,Os valores Ct e Sq são fornecidos apenas para referência.,,LR-txt-215
+45,C,HPV / STI with Ct and Sq values,Title / label,Ct & Sq Distribution for Detected Analytes,검출 분석체 Ct & Sq 분포도,Ct- und Sq-Verteilung der nachgewiesenen Analyten,,Distribución de Ct y Sq de los analitos detectados,,Distribuzione Ct e Sq degli analiti rilevati,,Distribution des Ct et Sq des analytes détectés,,Distribuição de Ct e Sq dos analitos detetados,,LR-title-120
+46,C,HPV / STI with Ct and Sq values,Text,My Sq,나의 Sq,Mein Sq,,Mi Sq,,Il mio Sq,,Mon Sq,,O meu Sq,,LR-txt-196
+47,C,HPV / STI with Ct and Sq values,Text,Medium,중강도,Mittel,,Medio,,Medio,,Moyen,,Médio,,LR-txt-128
+48,C,HPV / STI with Ct and Sq values,Text,Sq Value,Sq Value,Sq-Wert,,Valor Sq,,Valore Sq,,Valeur Sq,,Valor Sq,,LR-txt-129
+49,C,HPV / STI with Ct and Sq values,Title / label,My Detection Level in the Ct & Sq Distribution,Ct & Sq 분포 내 나의 검출강도,Meine Nachweisstärke in der Ct- und Sq-Verteilung,,Mi nivel de detección en la distribución de Ct y Sq,,Il mio livello di rilevazione nella distribuzione Ct e Sq,,Mon niveau de détection dans la distribution des Ct et Sq,,O meu nível de detecção na distribuição de Ct e Sq,,LR-title-132
+50,C,HPV / STI with Ct and Sq values,Text,"$Analyte 약어$ has an Sq value of $Sq$ ($Level$), in the top $N$%","$Analyte 약어$의 Sq값은 $Sq$($Level$)로, 상위 $N$%입니다.",$Analyte 약어$ hat einen Sq-Wert von $Sq$ ($Level$) und liegt in den oberen $N$ %,,"$Analyte 약어$ tiene un valor Sq de $Sq$ ($Level$), en el $N$ % superior",,"$Analyte 약어$ ha un valore Sq di $Sq$ ($Level$), nel primo $N$%",,"$Analyte 약어$ a une valeur Sq de $Sq$ ($Level$), dans les $N$ % supérieurs",,"$Analyte 약어$ tem um valor Sq de $Sq$ ($Level$), nos $N$% superiores",,LR-txt-134
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Report page 1,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Only one detected analyte,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image C – HPV / STI with Ct and Sq values,,,,,,,,,,,,,,,,

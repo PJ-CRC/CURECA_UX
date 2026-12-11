@@ -1,0 +1,263 @@
+Sign up,,,,,,,,,,,,,,,,
+"Screen ID: CL-LOG-01  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+50,A,Sign Up (CL-LOG-01),Title / label,Sign Up,회원가입,Registrieren,,Registrarse,,Registrati,,S’inscrire,,Registar-se,,Common-title-22 (shared)
+50.1,A,Toast after sign-up is completed (shown on the sign-in page),Toast message,Registration complete. Please sign in.,회원가입이 완료되었습니다. 로그인해주세요.,Registrierung abgeschlossen. Bitte melden Sie sich an.,,"Registro completado. Por favor, inicie sesión.",,"Registrazione completata. Per favore, accedi.",,Inscription terminée. Veuillez vous connecter.,,"Cadastro concluído. Por favor, faça o login.",,CL-txt-8
+51,A,Sign Up (CL-LOG-01),Text,Name,이름,Name,,Nombre,,Nome,,Nom,,Nome,,Common-txt-85 (shared)
+52,A,Sign Up (CL-LOG-01),Text,Please enter your name.,이름을 입력해주세요,Bitte geben Sie Ihren Namen ein.,,Introduzca su nombre.,,Inserisci il tuo nome.,,Veuillez saisir votre nom.,,Introduza o seu nome.,,CL-txt-103
+53,A,Sign Up (CL-LOG-01),Button,Verify Email,이메일 인증하기,E-Mail bestätigen,,Verificar correo electrónico,,Verifica email,,Vérifier l’e-mail,,Verificar e-mail,,Common-btn-79 (shared)
+54,A,Sign Up (CL-LOG-01),Text,Password Requirements,비밀번호 생성 조건,Passwortanforderungen,,Requisitos de la contraseña,,Requisiti della password,,Exigences du mot de passe,,Requisitos da palavra-passe,,Common-txt-89 (shared)
+55,A,Sign Up (CL-LOG-01),Text,"Combination of letters, numbers, and special characters, 8–30 characters (No spaces allowed)","영문, 숫자, 특수문자 조합 8~30자 (공백 불가)","Kombination aus Buchstaben, Zahlen und Sonderzeichen, 8–30 Zeichen (keine Leerzeichen)",,"Combinación de letras, números y caracteres especiales, 8-30 caracteres (sin espacios)",,"Combinazione di lettere, numeri e caratteri speciali, 8-30 caratteri (nessuno spazio)",,"Combinaison de lettres, chiffres et caractères spéciaux, 8 à 30 caractères (sans espace)",,"Combinação de letras, números e caracteres especiais, 8-30 caracteres (sem espaços)",,Common-txt-499 (shared)
+56,A,Sign Up (CL-LOG-01),Text,Must be 8–30 characters long with no spaces. Allowed special characters: ~ ! @ # $ % & * ( ) - _ = + [ ] { } ; : ',허용 특수문자: ~ ! @ # $ % & * ( ) - _ = + [ ] { } : ; ',Zulässige Sonderzeichen: ~ ! @ # $ % & * ( ) - _ = + [ ] { } ; : ',,Caracteres especiales permitidos: ~ ! @ # $ % & * ( ) - _ = + [ ] { } ; : ',,Caratteri speciali consentiti: ~ ! @ # $ % & * ( ) - _ = + [ ] { } ; : ',,Caractères spéciaux autorisés : ~ ! @ # $ % & * ( ) - _ = + [ ] { } ; : ',,Caracteres especiais permitidos: ~ ! @ # $ % & * ( ) - _ = + [ ] { } ; : ',,Common-txt-575 (shared)
+57,A,Sign Up (CL-LOG-01),Text,"Cannot use 4 or more consecutive or repeating characters/numbers, or easily guessable words","4자리 이상 연속·반복 문자/숫자, 유추하기 쉬운 단어 불가",4 oder mehr aufeinanderfolgende oder sich wiederholende Zeichen/Zahlen sowie leicht zu erratende Wörter können nicht verwendet werden,,"No se pueden utilizar 4 o más caracteres/números consecutivos o repetidos, ni palabras fáciles de adivinar",,"Non è possibile utilizzare 4 o più caratteri/numeri consecutivi o ripetuti, né parole facili da indovinare",,"Impossible d'utiliser 4 caractères/chiffres consécutifs ou répétés ou plus, ou des mots faciles à deviner",,"Não é possível usar 4 ou mais caracteres/números consecutivos ou repetidos, nem palavras fáceis de adivinhar",,Common-txt-563 (shared)
+58,A,Sign Up (CL-LOG-01),Text,Confirm Password,비밀번호 확인,Passwort bestätigen,,Confirmar contraseña,,Conferma password,,Confirmer le mot de passe,,Confirmar senha,,CL-txt-37
+59,A,Sign Up (CL-LOG-01),Text,Please re-enter your new password.,비밀번호를 다시 입력해주세요,Bitte geben Sie Ihr neues Passwort erneut ein.,,Vuelva a introducir su nueva contraseña.,,Inserisci nuovamente la nuova password.,,Veuillez saisir à nouveau votre nouveau mot de passe.,,Introduza novamente a sua nova palavra-passe.,,Common-txt-44 (shared)
+60,A,Sign Up (CL-LOG-01),Text,Institution Name,기관명,Name der Institution,,Nombre de la institución,,Nome dell’ente,,Nom de l’établissement,,Nome da instituição,,Common-txt-86 (shared)
+61,A,Sign Up (CL-LOG-01),Text,Please select an institution.,기관을 선택해주세요,Bitte wählen Sie eine Institution aus.,,Seleccione una institución.,,Seleziona un’istituzione.,,Veuillez sélectionner un établissement.,,Selecione uma instituição.,,CL-txt-106
+62,A,Sign Up (CL-LOG-01),Text,Department,진료 과목,Abteilung,,Departamento,,Reparto,,Service,,Departamento,,Common-txt-83 (shared)
+63,A,Sign Up (CL-LOG-01),Text,Please select a department.,진료 과목을 선택해주세요,Bitte wählen Sie eine Abteilung aus.,,Seleccione un departamento.,,Seleziona un reparto.,,Veuillez sélectionner un service.,,Selecione um departamento.,,CL-txt-105
+63.1,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,General practitioner,일반의,Allgemeinmediziner,,Médico general,,Medico generico,,Médecin généraliste,,Clínico geral,,Common-txt-304 (shared)
+63.2,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Neurology,신경과,Neurologie,,Neurología,,Neurologia,,Neurologie,,Neurologia,,Common-txt-306 (shared)
+63.3,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Psychiatry,정신건강의학과,Psychiatrie,,Psiquiatría,,Psichiatria,,Psychiatrie,,Psiquiatria,,Common-txt-307 (shared)
+63.4,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,General surgery,외과,Chirurgie,,Cirugía general,,Chirurgia generale,,Chirurgie générale,,Cirurgia geral,,Common-txt-308 (shared)
+63.5,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Thoracic surgery,흉부외과,Thoraxchirurgie,,Cirugía torácica,,Chirurgia toracica,,Chirurgie thoracique,,Cirurgia torácica,,Common-txt-311 (shared)
+63.6,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Plastic surgery,성형외과,Plastische Chirurgie,,Cirugía plástica,,Chirurgia plastica,,Chirurgie plastique,,Cirurgia plástica,,Common-txt-312 (shared)
+63.7,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Obstetrics and gynecology,산부인과,Gynäkologie und Geburtshilfe,,Obstetricia y ginecología,,Ostetricia e ginecologia,,Obstétrique et gynécologie,,Obstetrícia e ginecologia,,Common-txt-314 (shared)
+63.8,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Pediatrics,소아청소년과,Pädiatrie,,Pediatría,,Pediatria,,Pédiatrie,,Pediatria,,Common-txt-315 (shared)
+63.9,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Otorhinolaryngology,이비인후과,HNO-Heilkunde,,Otorrinolaringología,,Otorinolaringoiatria,,Oto-rhino-laryngologie,,Otorrinolaringologia,,Common-txt-317 (shared)
+63.10,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Dermatology,피부과,Dermatologie,,Dermatología,,Dermatologia,,Dermatologie,,Dermatologia,,Common-txt-318 (shared)
+63.11,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Radiology,영상의학과,Radiologie,,Radiología,,Radiologia,,Radiologie,,Radiologia,,Common-txt-320 (shared)
+63.12,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Laboratory medicine,진단검사의학과,Labormedizin,,Medicina de laboratorio,,Medicina di laboratorio,,Biologie médicale,,Medicina laboratorial,,Common-txt-323 (shared)
+63.13,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Rehabilitation medicine,재활의학과,Rehabilitationsmedizin,,Medicina física y rehabilitación,,Medicina riabilitativa,,Médecine physique et réadaptation,,Medicina de reabilitação,,Common-txt-325 (shared)
+63.14,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Nuclear medicine,핵의학과,Nuklearmedizin,,Medicina nuclear,,Medicina nucleare,,Médecine nucléaire,,Medicina nuclear,,Common-txt-326 (shared)
+63.15,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Occupational and environmental medicine,직업환경의학과,Arbeits- und Umweltmedizin,,Medicina del trabajo y ambiental,,Medicina del lavoro e ambientale,,Médecine du travail et de l'environnement,,Medicina do trabalho e ambiental,,Common-txt-329 (shared)
+63.16,A,Option of the Department drop-down list (shown when the list is scrolled),Dropdown option,Preventive medicine,예방의학과,Präventivmedizin,,Medicina preventiva,,Medicina preventiva,,Médecine préventive,,Medicina preventiva,,Common-txt-330 (shared)
+64,B,Sign Up - email verification states (CL-LOG-01 Case 1),Button,Resend Verification Code,인증번호 재요청,Bestätigungscode erneut senden,,Reenviar código de verificación,,Invia nuovamente il codice di verifica,,Renvoyer le code de vérification,,Reenviar código de verificação,,Common-btn-113 (shared)
+65,B,Sign Up - email verification states (CL-LOG-01 Case 1),Text,A verification code has been sent to your email.,입력하신 이메일로 인증번호가 발송되었습니다.,Ein Bestätigungscode wurde an Ihre E-Mail-Adresse gesendet.,,Se ha enviado un código de verificación a su correo electrónico.,,Un codice di verifica è stato inviato alla tua email.,,Un code de vérification a été envoyé à votre adresse e-mail.,,Um código de verificação foi enviado para o seu e-mail.,,Common-txt-54 (shared)
+66,B,Sign Up - email verification states (CL-LOG-01 Case 1),Text,Please enter the verification code.,인증번호를 입력해주세요,Bitte geben Sie den Verifizierungscode ein.,,"Por favor, introduzca el código de verificación.",,Inserisci il codice di verifica.,,Veuillez saisir le code de vérification.,,"Por favor, insira o código de verificação.",,Common-txt-72 (shared)
+67,B,Sign Up - email verification states (CL-LOG-01 Case 1),Button,Verify,인증확인,Bestätigen,,Verificar,,Verifica,,Vérifier,,Verificar,,Common-btn-35 (shared)
+68,B,Sign Up - email verification states (CL-LOG-01 Case 1),Button,Change,변경,Ändern,,Cambiar,,Modifica,,Modifier,,Alterar,,Common-btn-120 (shared)
+69,B,Sign Up - email verification states (CL-LOG-01 Case 1),Text,Email verification completed.,이메일 인증이 완료되었습니다.,E-Mail-Verifizierung abgeschlossen.,,La verificación por correo electrónico se ha completado.,,La verifica dell’email è stata completata.,,La vérification de l’e-mail est terminée.,,A verificação por e-mail foi concluída.,,Common-txt-62 (shared)
+70,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Search for the Institution name,기관명을 검색하세요.,Suchen Sie nach dem Namen der Organisation,,Busque el nombre de la organización,,Cerca il nome dell'organizzazione,,Rechercher le nom de l'organisation,,Pesquise o nome da organização,,CL-txt-3
+70.1,C,Shown in the institution list when no institution matches the search,Message,No search results found.,검색 결과가 없습니다.,Keine Suchergebnisse gefunden.,,No se han encontrado resultados.,,Nessun risultato trovato.,,Aucun résultat trouvé.,,Nenhum resultado encontrado.,,Common-txt-67 (shared)
+71,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Search for a Department,진료 과목을 검색하세요.,Suchen Sie nach einer medizinischen Abteilung,,Busque un departamento médico,,Cerca un reparto medico,,Rechercher un département médical,,Pesquise um departamento médico,,CL-txt-7
+72,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Family medicine,가정의학과,Allgemeinmedizin,,Medicina familiar,,Medicina della famiglia,,Médecine de famille,,Medicina da família,,Common-txt-327 (shared)
+73,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Tuberculosis,결핵과,Tuberkulose,,Tuberculosis,,Tubercolosi,,Tuberculose,,Tuberculose,,Common-txt-324 (shared)
+74,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Internal medicine,내과,Innere Medizin,,Medicina interna,,Medicina interna,,Médecine interne,,Medicina interna,,Common-txt-305 (shared)
+75,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Anesthesiology,마취통증의학과,Anästhesiologie,,Anestesiología,,Anestesiologia,,Anesthésiologie,,Anestesiologia,,Common-txt-313 (shared)
+76,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Radiation oncology,방사선종양학과,Strahlentherapie,,Oncología radioterápica,,Radioterapia oncologica,,Radiothérapie oncologique,,Radioterapia oncológica,,Common-txt-321 (shared)
+77,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Pathology,병리과,Pathologie,,Patología,,Patologia,,Pathologie,,Patologia,,Common-txt-322 (shared)
+78,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Ophthalmology,안과,Ophthalmologie,,Oftalmología,,Oftalmologia,,Ophtalmologie,,Oftalmologia,,Common-txt-316 (shared)
+79,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Orthopedic surgery,정형외과,Orthopädie,,Traumatología y ortopedia,,Ortopedia,,Orthopédie,,Ortopedia e traumatologia,,Common-txt-309 (shared)
+80,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Neurosurgery,신경외과,Neurochirurgie,,Neurocirugía,,Neurochirurgia,,Neurochirurgie,,Neurocirurgia,,Common-txt-310 (shared)
+81,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Urology,비뇨의학과,Urologie,,Urología,,Urologia,,Urologie,,Urologia,,Common-txt-319 (shared)
+82,C,Institution and Department search lists (CL-LOG-01 Case 1),Text,Emergency medicine,응급의학과,Notfallmedizin,,Medicina de emergencias,,Medicina d'emergenza,,Médecine d'urgence,,Medicina de emergência,,Common-txt-328 (shared)
+83,D,Existing account alerts (CL-LOG-01 Case: already registered),Title / label,Notice on Existing Account,기존 가입 계정 안내,Hinweis zum bestehenden Konto,,Información sobre la cuenta existente,,Informazioni sull'account esistente,,Informations sur le compte existant,,Informações sobre a conta existente,,Common-title-337 (shared)
+84,D,Existing account alerts (CL-LOG-01 Case: already registered),Message,"You are currently registered as a member of STAgora. 
+You need to proceed with the $C-Lab명$ STAgora membership registration using your existing account information.
+Would you like to proceed with the registration?","회원님은 현재 STAgora 회원으로 가입되어 있습니다. 
+기존 계정 정보로 $서울의료재단$ STAgora 회원가입을 진행해야합니다.
+회원가입을 진행하시겠습니까?","Sie sind derzeit als STAgora-Mitglied registriert.
+Sie müssen mit der STAgora-Mitgliederregistrierung der $C-Lab명$ unter Verwendung Ihrer bestehenden Kontoinformationen fortfahren.
+Möchten Sie mit der Registrierung fortfahren?",,"Actualmente está registrado como miembro de STAgora. 
+ Debe proceder con el registro de membresía de STAgora de la $C-Lab명$ utilizando la información de su cuenta existente.
+ ¿Desea continuar con el registro?",,"Al momento sei registrato come membro di STAgora. 
+È necessario procedere con la registrazione al servizio STAgora della $C-Lab명$ utilizzando le informazioni del tuo account esistente.
+Desideri procedere con la registrazione?",,"Vous êtes actuellement inscrit en tant que membre de STAgora. 
+Vous devez procéder à l'inscription au club STAgora de la $C-Lab명$ en utilisant les informations de votre compte existant. 
+Souhaitez-vous procéder à l'inscription ?",,"Você já está cadastrado como membro do STAgora.
+Você precisa prosseguir com o registro de membro do STAgora da $C-Lab명$ usando as informações da sua conta existente. 
+Deseja prosseguir com o cadastro?",,Common-alt-txt-338 (shared)
+85,D,Existing account alerts (CL-LOG-01 Case: already registered),Title / label,Registration Complete Notice,회원가입 완료 안내,Hinweis zur erfolgreichen RegistrierungIhre Registrierung,,Aviso de registro completado,,Avviso di registrazione completata,,Notification d'inscription réussie,,Aviso de conclusão de cadastro,,Common-title-339 (shared)
+86,D,Existing account alerts (CL-LOG-01 Case: already registered),Message,"Your registration for $C-Lab명$ STAgora has been completed.
+If you wish to change your password, please go to Log In > select the [Reset Password] button.","$C-Lab명$ STAgora 회원가입이 완료 되었습니다.
+* 비밀번호 변경을 원하실 경우 로그인 > [비밀번호 재설정] 버튼을 선택해 주세요.","für $C-Lab명$ STAgora wurde erfolgreich abgeschlossen.
+Wenn Sie Ihr Passwort ändern möchten, gehen Sie bitte auf Anmelden > wählen Sie die Schaltfläche [Passwort zurücksetzen].",,"Se ha completado el registro de miembro en STAgora de $C-Lab명$.
+Si desea cambiar su contraseña, vaya a Iniciar sesión > seleccione el botón [Restablecer contraseña].",,"La registrazione a $C-Lab명$ STAgora è stata completata.
+Se desideri modificare la password, vai su Accedi > seleziona il pulsante [Reimposta password].",,"Votre inscription à $C-Lab명$ STAgora est terminée.
+Si vous souhaitez modifier votre mot de passe, veuillez aller sur Connexion > sélectionnez le bouton [Réinitialiser le mot de passe].",,"O seu cadastro no STAgora do $C-Lab명$ foi concluído com sucesso.
+Se desejar alterar sua senha, acesse Fazer Login > selecione o botão [Redefinir Senha].",,Common-alt-txt-340 (shared)
+87,E,Validation messages - Sign up (CL-LOG-01),Text,Please enter at least 2 characters for the name.,이름은 2자 이상 입력해주세요.,Bitte geben Sie mindestens 2 Zeichen für den Namen ein.,,Introduzca al menos 2 caracteres para el nombre.,,Inserisci almeno 2 caratteri per il nome.,,Veuillez saisir au moins 2 caractères pour le nom.,,Introduza pelo menos 2 caracteres para o nome.,,CL-txt-100
+88,E,Validation messages - Sign up (CL-LOG-01),Text,Please check the email format.,이메일 형식을 확인해주세요.,Bitte überprüfen Sie das E-Mail-Format.,,"Por favor, compruebe el formato del correo electrónico.",,Verifica il formato dell’email.,,Veuillez vérifier le format de l’e-mail.,,Verifique o formato do e-mail.,,Common-txt-70 (shared)
+89,E,Validation messages - Sign up (CL-LOG-01),Text,This email is already registered.,중복된 이메일입니다.,Diese E-Mail-Adresse ist bereits registriert.,,Este correo electrónico ya está registrado.,,Questa email è già registrata.,,Cette adresse e-mail est déjà enregistrée.,,Este e-mail já está registrado.,,CL-txt-129
+90,E,Validation messages - Sign up (CL-LOG-01),Text,Does not meet password creation rules.,비밀번호 생성 규칙에 맞지 않습니다.,Entspricht nicht den Regeln für die Passworterstellung.,,No cumple con las reglas de creación de contraseñas.,,Non soddisfa le regole di creazione della password.,,Ne respecte pas les règles de création de mot de passe.,,Não cumpre as regras de criação de palavra-passe.,,Common-txt-543 (shared)
+91,E,Validation messages - Sign up (CL-LOG-01),Text,Please check the conditions again.,조건을 다시 한번 확인해 주세요.,Bitte überprüfen Sie die Bedingungen erneut.,,"Por favor, vuelva a verificar las condiciones.",,Si prega di verificare nuovamente le condizioni.,,Veuillez vérifier à nouveau les conditions.,,"Por favor, verifique as condições novamente.",,Common-txt-544 (shared)
+92,E,Validation messages - Sign up (CL-LOG-01),Text,Passwords do not match.,비밀번호가 일치하지 않습니다.,Die Passwörter stimmen nicht überein.,,Las contraseñas no coinciden.,,Le password non corrispondono.,,Les mots de passe ne correspondent pas.,,As palavras-passe não coincidem.,,Common-txt-32 (shared)
+93,E,Validation messages - Sign up (CL-LOG-01),Text,The maximum number of verification attempts has been exceeded.,인증 가능 횟수를 초과했습니다.,Die zulässige Anzahl an Verifizierungen wurde überschritten.,,Se ha superado el número permitido de verificaciones.,,È stato superato il numero di verifiche consentito.,,Le nombre de vérifications autorisées a été dépassé.,,O número de verificações permitidas foi excedido.,,Common-txt-484 (shared)
+94,E,Validation messages - Sign up (CL-LOG-01),Text,"For secure registration, please start over from the beginning.",안전한 가입을 위해 처음부터 다시 진행해 주세요.,Für eine sichere Registrierung starten Sie bitte von vorne.,,"Para un registro seguro, por favor comience de nuevo desde el principio.",,"Per una registrazione sicura, si prega di ricominciare dall'inizio.",,"Pour une inscription sécurisée, veuillez recommencer depuis le début.",,"Para um cadastro seguro, por favor recomece do início.",,Common-txt-495 (shared)
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Sign Up (CL-LOG-01),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Sign Up - email verification states (CL-LOG-01 Case 1),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image C – Institution and Department search lists (CL-LOG-01 Case 1),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image D – Existing account alerts (CL-LOG-01 Case: already registered),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image E – Validation messages - Sign up (CL-LOG-01),,,,,,,,,,,,,,,,

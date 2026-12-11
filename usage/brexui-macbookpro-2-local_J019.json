@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J019",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T13:25:33+09:00",
+  "from": "2026-12-08T13:25:08+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 9. 업로드 후 할 일 : 링크 확인 (J019)",
+  "models": {
+    "claude-opus-5-5": 4
+  },
+  "calls": 4,
+  "input": 8,
+  "cacheWrite": 3651,
+  "cacheRead": 570503,
+  "output": 3931,
+  "total": 578093,
+  "usd": 0.222,
+  "status": "완료",
+  "workMin": 0.3
+}

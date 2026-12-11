@@ -1,0 +1,28 @@
+{
+  "id": "brex-gram-2_R014",
+  "kind": "request",
+  "reqId": "R014",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-11-27T16:09:23+09:00",
+  "from": "2026-11-27T16:08:34+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Policy Setting_tobe(test)",
+  "frame": "",
+  "nodeId": "",
+  "text": "보류항목 다 삭제해줘",
+  "models": {
+    "claude-opus-5-5": 14
+  },
+  "calls": 14,
+  "input": 27,
+  "cacheWrite": 37271,
+  "cacheRead": 642855,
+  "output": 6501,
+  "total": 686654,
+  "usd": 0.5569
+}

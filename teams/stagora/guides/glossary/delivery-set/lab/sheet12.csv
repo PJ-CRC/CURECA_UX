@@ -1,0 +1,11 @@
+Syndromic Insights – Multi-detection Rate by Analyte,,,,,,,,,,,,,,,,
+"Screen ID: LA-SYN-T4  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+194,A,Multi-detection Rate by Analyte,Text,Multi-detection,동시 검출,Mehrfachnachweis,,Detección múltiple,,Rilevamento multiplo,,Détection multiple,,Detecção múltipla,,Common-txt-188 (shared)
+195,A,Multi-detection Rate by Analyte,Text,Detection cases,검출 수,Anzahl der Nachweise,,Número de detecciones,,Numero di rilevamenti,,Nombre de détections,,Número de deteções,,Common-txt-28 (shared)
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Multi-detection Rate by Analyte,,,,,,,,,,,,,,,,

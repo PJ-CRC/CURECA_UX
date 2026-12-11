@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-162359",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T16:23:59+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Run_tobe(완료)",
+  "frame": "LI-RUN-04",
+  "nodeId": "6043:36616",
+  "type": "",
+  "text": "Run Tobe · UI 문구 대조 반영 (UI)",
+  "note": "UI 글자 250곳을 확정 기준 · 표기 규칙으로 고침 (Alert 마침표, High-throughput Extraction, 모듈 번호 띄어쓰기, Select a date, 단수 · 복수, rxns · ea 표기, PK Tube · MB Tube · BB Tub 묶음, Modified By, Location In Storage, 범례 마침표, 단계 이름 대소문자, Run Start → Next). Waste 화면 프레임 이름 LI-RUN-03 → LI-RUN-04",
+  "shot": "shots/daye_20261211-162359.jpg"
+}

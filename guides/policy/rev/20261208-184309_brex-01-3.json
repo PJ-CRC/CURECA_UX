@@ -1,0 +1,13 @@
+{
+  "rev": "20261208-184309_brex-01-3",
+  "by": "서보경",
+  "at": "2026-12-08T18:43:09+09:00",
+  "note": "직접 수정(자동 기록): 걸린 화면(cids)에 TI-SPT-01-02 · TI-SPT-01-03 · LI-SPT-01-02 · LI-SPT-01-03를 더함 (Samples Details · Protocol Info 화면이 이 정책을 보여 줌). 규칙 문장은 그대로. 작업 기록 20261207-정다예-samples 5단계",
+  "base": "20261203-105759_brex-gram-2",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "tst/POL-TST-006.md",
+  "orig": true,
+  "auto": true
+}

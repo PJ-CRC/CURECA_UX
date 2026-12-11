@@ -1,0 +1,57 @@
+{
+  "id": "brex-06_R027",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-11T11:31:58+09:00",
+  "createdAt": "2026-12-11T11:24:43+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "reqId": "R027",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Assay Pack_tobe(완료)",
+  "pageId": "3851:72729",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=3851-72729&t=7PTNVBu9un7n1kkO-1\n이거랑\n\nhttps://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/1-2.-CURECA_%EA%B8%B0%ED%9A%8D-%EB%94%94%EC%9E%90%EC%9D%B8-%EC%9E%91%EC%97%85%EB%B0%A9-Part.2-?node-id=7149-392344&t=N2T7M0aNROWRkgfB-1\n이거 UI부분만 사용한 언어 비교해서\n다른것들만 추출해줘\n\n둘 중 어떤걸 반영할지 고를거야",
+  "note": "언어(문구)만 비교하면 다른 곳은 1곳이고, 답대로 UX AI 작업방의 Unit Code를 그대로 둡니다(Figma 수정 없음).\n\n**언어가 다른 곳**\n- TI-STN-08-P · LI-STN-08-P 상세 패널 「Storage Location Info」 칸 이름: UX AI 작업방 Unit Code / 기획 Part.2 Unit Name → **Unit Code로 결정** (언어셋 DB LID-STN-422와 같음)\n\n**같은 곳**\n- LNB · GNB · 검색 영역 · 목록 · 빈 화면 문구 · 상세 패널 나머지 · Case 1-1 ~ 4-1 · Import file 팝업 문구 모두 같음\n\n[참고]\n- Import file 팝업 제목 줄 닫기 ✕ 유무 차이는 문구가 아니라서 이번 비교에서 뺐습니다.\n- 기획 Part.2 화면(Setting 페이지)은 읽기만 했습니다. 그쪽을 Unit Code로 맞추는 것은 그 파일 담당자가 고쳐 주세요.",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-11T11:31:46+09:00",
+      "by": "최고관리자",
+      "q": "Q1 ~ Q2에 답해 주세요",
+      "text": "Q1: Unit Code (UX AI 작업방, 언어셋 DB와 같음)\n언어만 비교해서 알려줘봐"
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-11T11:31:19+09:00",
+      "text": "R027 비교를 마쳤습니다. 두 링크 화면에서 UI 문구가 다른 곳은 2곳뿐이고, 요청은 「보류」로 두고 Q1 · Q2 질문을 남겼습니다. 어느 쪽으로 할지만 고르시면 됩니다. Figma는 고치지 않았습니다.\n\n**다른 곳**\n\n| | UX AI 작업방 | 기획 Part.2 |\n|---|---|---|\n| Q1. TI-STN-08-P · LI-STN-08-P 상세 패널, 「Storage Location Info」의 칸 이름 | Unit Code | Unit Name |\n| Q2. Import file 팝업(TI-STN-08-01) 제목 줄 | 닫기 ✕ 없음 | 닫기 ✕ 있음 |\n\n- **Q1:** 언어셋 DB(LID-STN-422)에는 「Unit Code」로 올라 있어서, 「Unit Code」를 추천으로 적어 두었습니다.\n- **Q2:** 글자가 아니라 제목 줄 기호 하나의 차이입니다. 팝업의 다른 문구는 같습니다.\n\n**같은 곳:** LNB · GNB, 검색 영역, 목록, 빈 화면 문구, 상세 패널의 나머지, Case 1-1 ~ 4-1이 모두 같습니다.\n\n**비교 범위**\n- **UX AI 작업방:** 「Assay Pack_tobe(완료)」의 TI-STN-08 · TI-STN-08-P · TI-STN-08-01 · LI-STN-08 · LI-STN-08-P를 봤습니다.\n- **기획 Part.2:** 「Setting」 페이지 Assay Pack Setting 보드의 같은 이름 섹션과 「TI-STN-08 / Import 정의」 팝업을 봤습니다.\n- 디스크립션 패널, Case 제목 · 설명 글, ver 메모는 빼고 화면 UI 글자만, 화면 순서대로 맞대어 봤습니다.\n- 기획 Part.2 보드에 있는 옛 와이어프레임과 디자인 시안(1920x1080)은 보지 않았습니다. 필요하면 다시 요청해 주세요.\n\n답을 주시면 고른 쪽으로 이어서 반영합니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-11T11:32:02+09:00",
+      "text": "R027을 답대로 「완료」로 닫았습니다. 문구만 비교하면 두 화면에서 다른 곳은 1곳입니다. 어느 Figma 파일도 고치지 않았습니다.\n\n- **다른 곳:** TI-STN-08-P · LI-STN-08-P 상세 패널 「Storage Location Info」의 칸 이름이 UX AI 작업방은 Unit Code, 기획 Part.2는 Unit Name입니다. 답대로 Unit Code로 정했고, UX AI 작업방은 이미 Unit Code라 바꿀 것이 없습니다.\n- **같은 곳:** 나머지 UI 문구는 모두 같습니다.\n- **비교에서 뺀 것:** Import 팝업 제목 줄의 닫기 ✕는 글자가 아니라 기호라서 언어 비교에서 뺐습니다.\n- **남은 일:** 기획 Part.2 파일은 읽기만 했으니, 그쪽 「Unit Name」을 Unit Code로 바꾸는 것은 그 파일 담당자가 해야 합니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": {
+    "at": "2026-12-11T11:31:11+09:00",
+    "text": "두 페이지의 UI 문구를 비교했고, 다른 곳은 2곳입니다(Figma는 고치지 않음).\n\n[답해 주실 것]\nQ1 시약 파일 상세 패널 「Storage Location Info」의 칸 이름을 어느 쪽으로 할까요?\n  - Unit Code (UX AI 작업방, 언어셋 DB와 같음) (추천, 언어셋 DB LID-STN-422가 Unit Code)\n      고르면: UX AI 작업방은 그대로, 기획 Part.2 화면을 Unit Code로 맞춥니다.\n  - Unit Name (기획 Part.2)\n      고르면: UX AI 작업방 TI-STN-08-P · LI-STN-08-P 상세 패널을 Unit Name으로 고치고 언어셋 DB도 확인이 필요합니다.\n  옆 칸 값은 둘 다 ColdStorage이고, 바로 위 칸은 Module Code입니다. Case 화면(파일 종류별)에는 Module Name · Unit Name 쌍이 따로 있습니다.\n  근거: TI-STN-08-P · LI-STN-08-P 상세 패널(Panel scroll area) · LID-STN-422\nQ2 Import file 팝업 제목 줄에 닫기 [✕]를 둘까요?\n  - 닫기 ✕ 없음 (UX AI 작업방, 하단 Cancel로 닫기)\n      고르면: UX AI 작업방은 그대로입니다.\n  - 닫기 ✕ 있음 (기획 Part.2)\n      고르면: UX AI 작업방 TI-STN-08-01 팝업(본 화면 · Case 1-1 · Case 1-2) 제목 줄에 ✕를 넣습니다.\n  문구 차이는 아니고 제목 줄 기호 하나 차이입니다. 그 밖의 팝업 문구는 같습니다.\n  근거: TI-STN-08-01 · 기획 Part.2 「TI-STN-08 / Import 정의」\n\n[비교한 범위]\n- UX AI 작업방 「Assay Pack_tobe(완료)」: TI-STN-08 · TI-STN-08-P · TI-STN-08-01 · LI-STN-08 · LI-STN-08-P (본 화면 + Case 화면)\n- 기획 Part.2 「Setting」 페이지 Assay Pack Setting 보드: 같은 이름의 최신 섹션(TI-STN-08 · -P · LI-STN-08 · -P)과 「TI-STN-08 / Import 정의」 팝업\n- 화면 UI 글자만 비교(디스크립션 패널 · Case 제목 · 설명 글 · ver 메모 제외), 보이는 글자를 화면 순서대로 맞대어 봄\n\n[결과]\n- 다른 곳: 위 Q1 · Q2 두 곳뿐\n- 같음: LNB · GNB · 검색 영역 · 목록 · 빈 화면 문구(No files found. / No results found.) · 상세 패널 나머지 · Case 1-1 ~ 4-1 전부\n- 참고: 기획 Part.2 보드의 옛 와이어 프레임(2252x1031)과 디자인 시안(1920x1080)은 비교하지 않았습니다. 필요하면 다시 요청해 주세요."
+  },
+  "uid": "BC4T-R027",
+  "case": "",
+  "takeover": null
+}

@@ -1,0 +1,28 @@
+{
+  "id": "daye_R009",
+  "kind": "request",
+  "reqId": "R009",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-02T11:12:56+09:00",
+  "from": "2026-12-02T11:11:18+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Test Status_tobe(3단계 완료>작업대기)",
+  "frame": "",
+  "nodeId": "",
+  "text": "Q1 : Initializing 일 경우에는 다른 메뉴로 진입할 수 없다는 내용이 있지 않나?, Paused도 일시 정지니까 Stopping 처럼 시점 수치에서 멈춰야 할 것 같구 에러나 파셜러닝도 동일해",
+  "models": {
+    "claude-opus-5-5": 19
+  },
+  "calls": 19,
+  "input": 36,
+  "cacheWrite": 75037,
+  "cacheRead": 1248022,
+  "output": 10637,
+  "total": 1333732,
+  "usd": 1.0628
+}

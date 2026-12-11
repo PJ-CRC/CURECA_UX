@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261208-101618",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-08T10:16:18+09:00",
+  "by": "정다예",
+  "doneBy": "정다예",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "96-DWP_tobe(3단계 완료 > 대기)",
+  "frame": "LI-SPT-02-01/Case",
+  "nodeId": "5152:3509",
+  "type": "",
+  "text": "96-DWP Details Case 1 노란 띠 정리 (LI-SPT-02-01/Case)",
+  "note": "정다예가 Figma에서 직접 고침 (20261202-서보경-96-dwp, C22): Case 1 조각 1 · 2 위에 노란 띠 「1-1. Plate Info / Progress 상세 정보」를 더하고, Reagent N개 노란 띠를 「1-2.」로 바꿈. Claude가 화면 MD Case 1과 작업 기록을 같게 맞춤",
+  "shot": "shots/daye_20261208-101618.jpg"
+}

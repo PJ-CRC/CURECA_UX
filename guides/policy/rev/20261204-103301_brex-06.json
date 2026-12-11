@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-103301_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T10:33:01+09:00",
+  "note": "PCR Setup (PCR 셋업): 특성 · 제약 1 [Remove]를 MS_Confirm_028로 모두 제거로 고침 (DS-0043)",
+  "base": "modules/pcr-setup.md",
+  "pc": "BREX_06",
+  "req": "PCR Setup (PCR 셋업): 「특성 · 제약」 1 「Tip · PCR Plate Storage는 바로 넣기 방식, [Remove] 없음」을 「바로 넣기 방식, [Remove]는 위치를 고르지 않고 MS_Confirm_028로 모두 제거」로 고칩니다 (POL-MAT-004 규칙 9 · POL-LOD-002 규칙 12).",
+  "jobId": "J1185",
+  "file": "modules/pcr-setup.md",
+  "orig": true
+}

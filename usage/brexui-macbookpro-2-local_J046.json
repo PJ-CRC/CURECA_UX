@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J046",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-10T10:27:43+09:00",
+  "from": "2026-12-10T10:27:03+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "논의 대상: DS-0006 (J046)",
+  "models": {
+    "claude-opus-5-5": 9
+  },
+  "calls": 9,
+  "input": 17,
+  "cacheWrite": 49956,
+  "cacheRead": 418678,
+  "output": 4897,
+  "total": 473548,
+  "usd": 0.5814,
+  "status": "확인 대기",
+  "workMin": 0.6
+}

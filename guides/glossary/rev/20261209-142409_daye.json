@@ -1,0 +1,13 @@
+{
+  "rev": "20261209-142409_daye",
+  "by": "정다예",
+  "at": "2026-12-09T14:24:09+09:00",
+  "note": "직접 수정(자동 기록): Common UX COMM-5-g Case 1 문구 변경 (표 밖에서도 쓰는 범용 문구로), 사용자 요청 (정다예)",
+  "base": "20261209-141834_daye-2",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "../language-set/db/common.md",
+  "orig": true,
+  "auto": true
+}

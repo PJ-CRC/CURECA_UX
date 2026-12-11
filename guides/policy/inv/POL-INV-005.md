@@ -4,13 +4,13 @@ title: Waste Bin/Bottle 상태와 Fill Level
 summary: Fill Level은 누적 사용 개수를 최대 수용 개수로 나눈 백분율이며, 만재 센서가 감지해야 Full(100%)이 되고 그 전에는 최대 99%(Almost Full)로 보여 주며, 비움 처리 때 0부터 다시 셈
 domain: INV
 menus: [Inventory, Run, Quick Start, Material Setup]
-cids: [TI-IVT-05-T, LI-IVT-05-T, TI-IVT-01-T, LI-IVT-01-T, LI-RUN-04, LI-QUK]
+cids: [TI-IVT-05-T, LI-IVT-05-T, TI-IVT-01-T, LI-IVT-01-T, LI-RUN-04, LI-QUK, TI-DAS, LI-DAS]
 status: 확정
 version:
 date: 2026-11-03
 sources: [씨젠 상태 정보 261119 > 폐기함 상태, TI-IVT-05-T 2·2-2·3·3-3, TI-IVT-01-T 3 디스크립션, LI-RUN-04 디스크립션, 2026-11-03 사용자 확인 (IV9)]
 provisional: []
-alerts: [Confirm_021]
+alerts: [MS_Confirm_025]
 data: [glossary/status-values.csv, glossary/module-units.csv]
 replaced_by:
 ---
@@ -58,3 +58,5 @@ replaced_by:
 | | 2026-11-12 | 용어 Service Mode → L-IOS Client Mode, TSS Mode → MS Mode, 데이터 경로 `policy/client-mode-matrix.csv` · `policy/client-mode.md` (규칙 뜻은 그대로) | DS-0001 (2026-11-12, 서보경) |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
 | | 2026-11-25 | 규칙 5: 비움 처리는 Console Mode에서만으로 정함 (L-IOS Client Mode 기능 표) | DS-0011 |
+| | 2026-11-30 | cids에 TI-DAS · LI-DAS 더함 (Dashboard의 Inventory Status · Waste Bin/Bottle Status 영역이 이 정책을 씀. 규칙 문장은 그대로) | 사용자 결정 (서보경, 작업 기록 20261130-서보경-dashboard) |
+| | 2026-12-03 | 머리 alerts의 예전 ID Confirm_021 → MS_Confirm_025 (규칙 5의 [Confirm Empty] 비움 확인 「Confirm Waste Bin/Bottle emptied?」. 규칙 문장은 그대로) | 화면 정의서 LI-TSS-WBM-P (작업방 MS_Empty Waste Bin 페이지, 2026-12-03) |

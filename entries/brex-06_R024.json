@@ -1,0 +1,98 @@
+{
+  "id": "brex-06_R024",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-08T13:38:10+09:00",
+  "createdAt": "2026-12-08T13:32:27+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "reqId": "R024",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Instrument_tobe(완료)",
+  "pageId": "4138:20732",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "다시 전체 체크해서 재설계 후 변경 내역 작성해",
+  "note": "케이스 3 · 4단계 뒤 점검 · 20261130-최고관리자-instrument - 화면 7개의 재설계 후 변경 내역을 As Is 화면과 Figma에서 다시 대조해 메모 6개를 고쳐 썼습니다.\n작업규칙 CURECA 작업규칙대로 처리\n\n**[고친 곳]**\n- TI-INS-02-T · LI-INS-02-T: 「(1) Module 목록 열 순서를 … 맞춤」 줄 지움\n  - As Is도 열 순서가 Module · Connected · Status · Door · Enabled · Run-time(h) · Event로 같아서 바뀐 것이 아닙니다(R023 Tab 순서와 같은 잘못)\n- TI-INS-01-T · LI-INS-01-T: 「(1) Tab 이름 변경: Ht Extraction → High-throughput Extraction」 · 「(2) · (3-2) 표기 오타 수정: Dignosctics → Diagnostics, Enablde → Enabled」 더함\n- LI-INS-01-P: 「(3) 버튼 이름 표기 변경: Unlock all doors → Unlock All Doors」 더함, [Lock] 안내 문구 줄에 통일한 문구를 적음\n- TI-INS-02-T · LI-INS-02-T: Tab 이름 변경 · 「(5) No item → No item.」 · 「(6) 열 이름 Waste Status → Waste Bin/Bottle Status」 더함, L에는 「화면 제목 Instruments → Instrument」도 더함\n- TI-INS-02-01-P: 「(1) 열 이름 Enable → Enabled」 · 「(3) 버튼 이름 오타 Cancle → Cancel」 더함\n- LI-INS-02-01-P: 바뀐 것 없음 (Popup 버튼 크기 L 한 줄 그대로)\n- 메모가 길어져 아래 v2.1.18 메모(TI · LI-INS-02-T)는 그만큼 내림. 화면 변경 이력(screen-history.md) 4줄 · 작업 기록 변경 확인 표 메모 칸(C21 O → -, C12 · C16 · C18 · C20 · C24 · C26 · C43 · C44 - → O)도 같게 고침\n\n**[넣지 않은 것]**\n- 예시 값만 바뀐 것(Module 이름 띄어쓰기, STAT Storage, Waste Bin, Tooltip 예시, Door Control 예시 Module), 디스크립션만 바뀐 것, GNB · LNB(공통 틀)\n\n**[확인 필요]**\n- C1 TI-INS-02-T GNB가 L-IOS, LI-INS-02-T GNB가 T-IOS로, 모든 화면 LNB 머리가 TIOS · LIOS로 남아 있습니다. 확인받은 변경 C19(그 화면 이름으로)와 다르지만 이번 요청은 메모만이라 화면은 고치지 않았습니다. 고치시려면 요청을 주세요\n- C2 As Is 화면 MD(screens/asis)의 글자 순서가 Figma와 다른 곳이 있습니다(Tab · 범례 순서). 이번에는 Figma As Is 페이지를 기준으로 대조했습니다\n\n규칙 점검: reference-rules/description.md 5절 「업데이트 메모」 케이스 3 기준(화면에 보이는 것이 바뀐 줄만 O), 메모 · 화면 변경 이력 · 작업 기록만 고침\n작업 기준: basis 2026-12-08 14:10 · 작업규칙 CURECA 작업규칙 (rules) · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "shot": "shots/brex-06_R024.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-06_R024.jpg",
+      "nodeId": "4228:6",
+      "frame": "TI-INS-01-T"
+    },
+    {
+      "file": "shots/brex-06_R024-2.jpg",
+      "nodeId": "4228:13",
+      "frame": "LI-INS-01-T"
+    },
+    {
+      "file": "shots/brex-06_R024-3.jpg",
+      "nodeId": "4228:14",
+      "frame": "LI-INS-01-P"
+    },
+    {
+      "file": "shots/brex-06_R024-4.jpg",
+      "nodeId": "4228:7",
+      "frame": "TI-INS-02-T"
+    },
+    {
+      "file": "shots/brex-06_R024-5.jpg",
+      "nodeId": "4228:15",
+      "frame": "LI-INS-02-T"
+    },
+    {
+      "file": "shots/brex-06_R024-6.jpg",
+      "nodeId": "4228:8",
+      "frame": "TI-INS-02-01-P"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "4228:6",
+      "name": "TI-INS-01-T"
+    },
+    {
+      "nodeId": "4228:13",
+      "name": "LI-INS-01-T"
+    },
+    {
+      "nodeId": "4228:14",
+      "name": "LI-INS-01-P"
+    },
+    {
+      "nodeId": "4228:7",
+      "name": "TI-INS-02-T"
+    },
+    {
+      "nodeId": "4228:15",
+      "name": "LI-INS-02-T"
+    },
+    {
+      "nodeId": "4228:8",
+      "name": "TI-INS-02-01-P"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-08T13:38:27+09:00",
+      "text": "R024를 처리해 「완료」로 올렸습니다. 이번 요청은 화면을 다시 그리는 일이 아니라, Instrument 화면 7개의 「재설계 후 변경 내역」 메모를 As Is와 다시 대조해 고쳐 쓰는 일로 보고 진행했습니다. 앞선 R022 · R023과 같은 메모 점검입니다.\n\n**대조 방법**\n- `Instrument_asis(완료)` 페이지와 To Be 기획 프레임의 화면 글자를 Figma에서 직접 비교했습니다.\n- As Is 화면 MD(`screens/asis`)는 Tab · 범례 순서가 Figma와 다른 곳이 있어서 Figma를 기준으로 삼았습니다.\n\n**고친 것**\n- **지운 줄**: TI · LI-INS-02-T의 「Module 목록 열 순서 변경」. As Is의 열 순서도 To Be와 같아서 바뀐 것이 아니었습니다. R023의 Tab 순서와 같은 잘못입니다.\n- **더한 줄** (화면에 보이는 글자가 바뀌었는데 메모에서 빠져 있던 것):\n  - Tab 이름: Ht Extraction → High-throughput Extraction\n  - 오타: Dignosctics → Diagnostics, Enablde → Enabled, Cancle → Cancel\n  - 버튼 이름: Unlock all doors → Unlock All Doors\n  - 화면 제목(LI-INS-02-T): Instruments → Instrument\n  - 열 이름: Waste Status → Waste Bin/Bottle Status, Enable → Enabled\n  - 표기: No item → No item.\n- 메모 6개를 고쳤고, LI-INS-02-01-P는 바뀐 것이 없어 그대로 두었습니다. 길어진 메모 아래에 있던 v2.1.18 메모는 그만큼 내렸습니다.\n- 화면 변경 이력(`screen-history.md`) 4줄과 작업 기록의 변경 확인 표 메모 칸(C21은 O → -, 8개 줄은 - → O)도 같은 내용으로 맞췄습니다.\n\n**메모에 넣지 않은 것**: 예시 값만 바뀐 것, 디스크립션만 바뀐 것, GNB · LNB 공통 틀.\n\n**확인이 필요한 것**: TI-INS-02-T의 GNB는 L-IOS, LI-INS-02-T의 GNB는 T-IOS로 되어 있고, 모든 화면 LNB 머리가 TIOS · LIOS로 남아 있습니다. 확인받은 변경 C19(각 화면 이름으로 표기)와 다르지만, 이번 요청은 메모만 고치는 것이라 화면은 그대로 두었습니다. 고치려면 따로 요청이 필요하다고 note에 적어 두었습니다.\n\n캡처는 서버가 맡으므로 고친 섹션 6개를 `frames`로 보냈습니다. 프로토타입의 「갱신 필요」 항목은 이번 메모 수정과 관계없는 예전 프레임이라 맞추기 작업은 쌓지 않았습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "BC4T-R024",
+  "case": "",
+  "takeover": null
+}

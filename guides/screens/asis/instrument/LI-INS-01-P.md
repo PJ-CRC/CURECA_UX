@@ -8,8 +8,8 @@ type: Popup
 version: 2.1.17
 date: 2026.11.13
 author: 이상헌
-client_mode: []
-user_type: []
+client_mode: [Main Mode, Console Mode]
+user_type: [Service, Admin, User]
 policies: []
 source: asis
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-337511
@@ -21,6 +21,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=35
 - T/L 차이: L-IOS 단독 팝업 (IA에 T 짝 없음)
 - 호출하는 화면: 확인 팝업 (2-5 Running 상태에서 Unlock), Confirm_031 (2-5 문이 열린 채 [Lock])
 - 호출되는 곳: [LI-INS-01-T] Overview Tab 6 Unlock 버튼, Dashboard [LI-DAS] 5-2 [Unlock]
+- 관련 정책: POL-EQP-004, POL-EQP-008, POL-LOD-001
+- 다른 프레임: 작업방 `MS_Empty Waste Bin` 페이지의 LI-INS-01-P 2개(2026-12-03) - Empty Waste Bin [LI-TSS-WBM] Door 영역 선택 시 여는 Door control 팝업. 아래 「Empty Waste Bin 진입 (다른 프레임)」
 
 ## 기존 화면
 
@@ -166,3 +168,43 @@ Description Number (10), Square (3), Frame/Instrument_Status (1), Interface/Lock
   - 공통 하단 문구 `Close the door and press the 'Lock' button to resume the module`, 설명 `Door Lock Status가 1개라도 Unlocked 상태이면 장비 상태가 Paused로 변경됨.`
 - Unlock all doors 사용 가능 케이스: Consumable Storage — (1) Ready · Door Closed Unlock `Close the door, then press Lock to lock it.` / (2) Ready · Door Closed Unlock `Cannot unlock while the module is running.`
 - 문이 열린 채 [Lock] 케이스: `Confirm_031 · Close the door` 팝업 `Please close the door.` / `The door is open. Close the door, then press Lock again.` / OK — 설명 `Door가 Open(Unlocked)일 때 [Lock] 클릭 → 문 닫기 안내 팝업 Alert_048 / [OK] 클릭 시 팝업 닫힘, Door는 Unlocked 그대로 / 문을 닫은 뒤 [Lock]을 다시 눌러야 잠김`
+
+## Empty Waste Bin 진입 (다른 프레임)
+
+작업방 `MS_Empty Waste Bin` 페이지의 Door control 프레임 2개(예전 작업방에서는 LI-TSS-WBM-P 이름으로 있던 프레임). 화면 정보: Ver 2.0 · Date 2026.06.15 · 작성자 BREX · 화면 「Door control」 · 경로 「Empty Waste Bin > Door control」
+
+| 줄 | 프레임 | 차이 |
+| --- | --- | --- |
+| 표준형_로체시스템즈 | [365:271034](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-271034) | Items 2, Door |
+| 맞춤형_단디메카(재단용) | [365:271341](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-271341) | Items 3, Door (Rear) (Sample Pre-treatment (3)은 Door) |
+
+### 화면 글자
+
+- (뒤 화면 LI-TSS-WBM 글자는 생략)
+- Door Control | Sample Pre-treatment | Unlock all doors | Items 2
+- Sample Pre-treatment (1) | Running - Door | Closed | Unlock
+- Sample Pre-treatment (2) | Pausing - Door | Closed | Unlock - Pausing for door unlocking. Please wait.
+- Sample Pre-treatment (3) | Paused - Door | Open | Lock
+- * The door will be automatically locked 5 seconds after it is closed.
+
+### 사용 컴포넌트
+
+Tool Tip/Default (8), Icon/Sample (6), Interface/Setting_fill (4), Arrow/Chevron_Down (4), Divider (3), Button/Tertiary_1Button_36 (3), Popup/Data Popup (2), layout/spacing (2), Interface/Lock_On_Solid (2), Interface/Info_Circle_Solid (1), Button/Primary_1Button_52 (1), Frame (1), Arrow/Chevron_Up (1), profile (1), Layout/Align_Right_05_Solid (1), Button/Secondary_1Button_44 (1), Info Box (1), Interface/Lock_Off_Solid (1), Description Number (1) (뒤 화면 포함)
+
+### 디스크립션 (원문)
+
+#### #. Door control 팝업
+
+- 정의: Instrument > [LI-INS-01-P] 정의에 따름
+  - 단, Empty Waste Bin > Door control 팝업 진입 시, 목록 노출 정의는 아래에 따름
+
+#### 1. 목록
+
+- 대상 모듈 : Sample Pre-treatment
+- 목록 정의: Waste Bin을 꺼낼 수 있는 door만 목록 노출
+  - 로체: Waste Bin을 보유한 분주 장비 door 노출
+    - ㄴ 후면(Rear) door 미노출 (로체는 후면 door 없음)
+  - 단디메카: 후면(Rear) door만 노출
+    - ㄴ 상부 & 하부 도어 미노출 (Waste Bin을 후면으로만 꺼냄)
+
+- 참고: 이 프레임 안내 문구는 「닫고 5초 후 자동 Lock」(예전 동작)이고, 위 본문 2-6은 [Lock]을 눌러야 잠기는 것으로 바뀜(원문 그대로)

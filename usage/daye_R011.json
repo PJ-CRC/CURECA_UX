@@ -1,0 +1,29 @@
+{
+  "id": "daye_R011",
+  "kind": "request",
+  "reqId": "R011",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-02T13:49:39+09:00",
+  "from": "2026-12-02T13:02:47+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Test Order_tobe(3단계 완료>작업대기)",
+  "frame": "",
+  "nodeId": "",
+  "text": "사용자 확인 목록 해결할꺼야",
+  "models": {
+    "claude-opus-5-5": 142,
+    "<synthetic>": 1
+  },
+  "calls": 143,
+  "input": 277,
+  "cacheWrite": 504843,
+  "cacheRead": 19615016,
+  "output": 97307,
+  "total": 20217443,
+  "usd": 9.909
+}

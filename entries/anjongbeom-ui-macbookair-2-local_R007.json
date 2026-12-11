@@ -1,0 +1,42 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_R007",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-08T15:17:00+09:00",
+  "createdAt": "2026-12-08T14:51:18+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "reqId": "R007",
+  "fileKey": "cDjaemHjetS7RcAHRUIMY5",
+  "fileName": "STAgora AI Workspace",
+  "page": "STAgora-임상의",
+  "pageId": "1:4",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "너 방금 Figma 화면을 고친거야? 아니면 제출용 언어셋 파일을 고친거야?\n내가 원한건 제출용 언어셋 파일에 not in language set 테이블이 추가되며 해당 Row는 Figma CID가 같이 기록되는거였어.",
+  "note": "제출용(전달용) 언어셋 엑셀 「임상의」에 언어셋에 없는 문장 표를 Figma frame ID와 함께 넣었습니다(22개 · QA PASS).\n작업규칙 STAgora 작업규칙(4-b. 전달용 언어셋 제작 ⑥-1, 12-08 개정)대로 처리 — 이번에는 Figma를 고치지 않음\n\n**[물어보신 것]**\n- 바로 앞 R006은 **Figma 화면**을 고쳤습니다. 「업데이트된 규칙」을 「10. 기획서 작성 정책」 13-1 라벨 변형(색) 규칙으로 읽어, STAgora-임상의 페이지의 ver 라벨 13개 변형만 바꿨습니다. 제출용 언어셋 파일은 그때 고치지 않았습니다.\n- 원하신 「4-b ⑥-1 없는 문장 표 + Figma CID」는 이번에 반영했습니다.\n\n**[한 일]**\n- 시트마다 문구 표 아래 · 이미지 위에 `Strings not in the language set` 표\n  - E(영문) · F(국문) 열은 빨간 굵은 글씨, 마지막 칸 `Remarks`에 `Figma frame ID: 790:xxxxx`\n  - 번호는 N1 ~ N22(파일 전체에서 이어 매김), 이미지에 배지는 달지 않음\n- How to read 시트 목록에 `Not in language set` 칸(시트별 개수)과 안내 줄을 더함\n- 시트별 개수: 01 Sign In 12 · 02 Email Verification 2 · 03 Sign Up - Terms 1 · 05 Reset Password 4 · 07 Sign-in Notices 2 · 08 Privacy Policy 1\n- R005(24개)와 달라진 점\n  - 차트 케이스(CM-LOG/Case1) 문구 4개가 이미지 없이 들어가 있던 것을 01 시트에 그림 「Test cards - other cases」로 넣고 그 프레임 ID를 적음\n  - 「(2 bacteria)」는 Figma에서 투명도 0% 글자라 뺌(⑤ 개정 규칙), 「Test 건 수」는 설명 패널 글(「Test 건 수 미노출」)이라 뺌\n- 이슈 목록 「2. 키 추가 필요 후보」도 같은 N번호 · 문구 · Figma frame ID 표로 바꿈\n- UX 문서 › 기준데이터 › 전달용 언어셋 › **임상의** 시트 묶음도 새 엑셀로 바꿈(그림 25장)\n\n**[파일]**\n- xlsx: `projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician_v1.97/out/Clinician_service_language_review_v1.97.xlsx`\n- 이슈 목록: 같은 폴더 `임상의_이슈목록.md`\n\n**[숫자]**\n- 번호 160 · 하위 번호 87 · 키 247 그대로, 없는 문장 22, QA PASS (FAIL 0 · WARN 0)\n\n[확인 필요]\n- C1 R006에서 바꾼 Figma ver 라벨 변형 13개를 되돌려야 하면 따로 요청해 주세요(그때 계획에 「바꿈」으로 답하셔서 그대로 두었습니다).\n- C2 엑셀 앱에서 직접 열어 보지는 못했습니다.\n\n작업 기준: basis 2026-12-08 15:30 · 작업규칙 STAgora 작업규칙 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 통합운영툴_Common UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 기준데이터 (glossary) · 화면 정의서 UX Kit(Component) 화면 정의서",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-08T15:17:12+09:00",
+      "text": "R007을 「완료」로 바꿨습니다. 이번에는 Figma를 고치지 않고 제출용 언어셋 엑셀(임상의)만 고쳤습니다.\n\n**질문에 대한 답:** 바로 앞 R006에서는 **Figma 화면**을 고쳤습니다. 「업데이트된 규칙」을 기획서 작성 정책의 라벨 색 규칙으로 잘못 읽어, STAgora-임상의 페이지 ver 라벨 13개의 색(변형)만 바꿨습니다. 제출용 언어셋 파일은 그때 고치지 않았습니다.\n\n**이번에 한 일** (작업규칙 「4-b. 전달용 언어셋 제작」 ⑥-1, 12-08 개정판대로):\n- **언어셋에 없는 문장 표:** 시트마다 문구 표 아래 · 이미지 위에 `Strings not in the language set` 표를 넣었습니다.\n  - 영문 · 국문 칸은 빨간 굵은 글씨입니다.\n  - 마지막 `Remarks` 칸에 `Figma frame ID: 790:xxxxx`를 적었습니다.\n  - 번호는 N1 ~ N22입니다.\n- **How to read 시트:** 시트 목록에 `Not in language set` 칸(시트별 개수)을 더했습니다.\n- **R005(24개)에서 달라진 점 → 22개:**\n  - 「(2 bacteria)」는 Figma에서 투명도 0%로 숨긴 글자라 개정 규칙대로 뺐습니다.\n  - 「Test 건 수」는 화면 문구가 아니라 설명 패널 글이라 뺐습니다.\n  - 차트 케이스(CM-LOG/Case1) 문구 4개는 그동안 그림 없이 들어가 있었습니다. 01 시트에 그 그림을 넣고 프레임 ID를 적었습니다.\n- **함께 고친 것:** 이슈 목록 「2. 키 추가 필요 후보」를 N번호 · 문구 · Figma frame ID 표로 바꿨습니다. UX 문서 › 기준데이터 › 전달용 언어셋 › 임상의 시트 묶음도 새 엑셀로 바꿨습니다(그림 25장).\n- **QA:** 통과입니다(FAIL 0 · WARN 0). 번호 160 · 키 247은 그대로입니다.\n- **앞선 작업 이어 받음:** 이 요청을 앞서 다른 세션이 처리하다 끊긴 것으로 보입니다. 그 세션이 만들어 둔 Figma frame ID 목록과 수정한 스크립트를 이어 받았고, 빠져 있던 차트 케이스 그림은 Figma에서 새로 받았습니다.\n\n**확인 필요:**\n- R006에서 바꾼 Figma 라벨 13개는 그대로 두었습니다. 그때 계획에 「바꿈」으로 답하셨기 때문입니다. 되돌려야 하면 따로 요청해 주세요.\n- 엑셀 앱에서 직접 열어 보지는 못했습니다.\n\n파일은 `projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician_v1.97/out/` 폴더에 있습니다:\n- `Clinician_service_language_review_v1.97.xlsx`\n- `임상의_이슈목록.md`",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "4QN9-R007",
+  "case": "",
+  "takeover": null
+}

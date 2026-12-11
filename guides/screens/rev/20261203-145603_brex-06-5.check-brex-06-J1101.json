@@ -1,0 +1,28 @@
+{
+  "jobId": "J1101",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-03T16:56:53+09:00",
+  "status": "반영",
+  "note": "수정 요청 1건 등록: J1102",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "POL-MAT-007 Consumable·Reagent 적재 (Tray, Trolley)",
+      "section": "규칙",
+      "change": "규칙 1의 Select Trolley 목록 조건 「Sample 구성을 마치고 Run Start 전인 Sample Trolley」가 새 LI-TSS-PSI-01(1 노출 조건 「검체 trolley 마지막 socket이 회수 trolley 반환 전」, LCR 프레임도 같음)과 다릅니다. 새 조건으로 바꿀지 확인해 맞춥니다(정책 변경이면 논의 대상으로)."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:190661",
+      "frame": "LI-TSS-PSI-PKI-03",
+      "change": "Page 13 PKI 화면(PKI-02 340:190508 · PKI-03 340:190661 · PKI-04 340:191167)에 스캔 오류 목록이 없습니다. 새 화면 정의서대로 PKI-02 · 04는 G10 외 MS_Alert_001 · PK/IC 전환 MS_Confirm_013 · 다른 검체 Trolley socket MS_Confirm_026(Trolley 고른 때만), PKI-03은 MS_Alert_001 · 003 · 004 · 011 · 014 · 024, MS_Confirm_014, 필요 항목 외 MS_Confirm_027(Trolley 고른 때만, Skip 화면 제외)을 Page 12 LCR처럼 넣습니다."
+    }
+  ]
+}

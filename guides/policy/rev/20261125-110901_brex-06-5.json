@@ -1,0 +1,13 @@
+{
+  "rev": "20261125-110901_brex-06-5",
+  "by": "최고관리자",
+  "at": "2026-11-25T11:09:01+09:00",
+  "note": "직접 수정(자동 기록): Consumable Trolley는 Run Start가 아니라 소진 때만 리셋(규칙 5), 남은 데이터는 컨펌으로 바로 바꿈(규칙 6), 이유 더함",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "mat/POL-MAT-010.md",
+  "orig": true,
+  "auto": true
+}

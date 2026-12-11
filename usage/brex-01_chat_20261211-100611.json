@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261211-100611",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T10:06:11+09:00",
+  "from": "2026-12-11T09:28:11+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "md 3절의 2번 줄은 다른 항목이 없으니 지우고, 6번 줄에서는 Alert_003만 빼겠습니다. -> 이게 정확히 어디 말하는거야?",
+  "turns": 6,
+  "models": {
+    "claude-opus-5-5": 53
+  },
+  "calls": 53,
+  "input": 124,
+  "cacheWrite": 159066,
+  "cacheRead": 12277355,
+  "output": 70994,
+  "total": 12507539,
+  "usd": 5.1484
+}

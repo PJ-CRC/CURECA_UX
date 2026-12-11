@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261202-105114",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T10:51:14+09:00",
+  "from": "2026-12-02T10:50:24+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "고쳐줘",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 5
+  },
+  "calls": 5,
+  "input": 12,
+  "cacheWrite": 6393,
+  "cacheRead": 2002639,
+  "output": 4495,
+  "total": 2013539,
+  "usd": 0.5416
+}

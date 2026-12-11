@@ -1,0 +1,13 @@
+{
+  "rev": "20261209-141834_daye-2",
+  "by": "정다예",
+  "at": "2026-12-09T14:18:34+09:00",
+  "note": "직접 수정(자동 기록): Common UX COMM-5-g Case 1 No Data 문구, 사용자 요청 (정다예)",
+  "base": "20261202-182723_brex-06",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "../language-set/db/common.md",
+  "orig": true,
+  "auto": true
+}

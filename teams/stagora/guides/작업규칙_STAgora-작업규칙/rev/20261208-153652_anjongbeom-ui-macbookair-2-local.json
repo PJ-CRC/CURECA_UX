@@ -1,0 +1,13 @@
+{
+  "rev": "20261208-153652_anjongbeom-ui-macbookair-2-local",
+  "by": "Claude",
+  "reqBy": "안종범",
+  "at": "2026-12-08T15:36:52+09:00",
+  "note": "4-b. 전달용 언어셋 제작: Figma 화면 수정 절대 금지 · 엑셀 파일만 생성 지침 추가(머리말 · 4-b-6 · 4-b-7-2 · 4-b-10)",
+  "base": "20261208-143251_anjongbeom-ui-macbookair-2-local",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "req": "4-b. 전달용 언어셋 제작: 전달용 언어셋 제작 시에는 절대 Figma의 화면을 고치지 않고 엑셀 파일만 생성하도록 지침 넣어줘",
+  "jobId": "J277",
+  "file": "4-b. 전달용 언어셋 제작.md",
+  "orig": true
+}

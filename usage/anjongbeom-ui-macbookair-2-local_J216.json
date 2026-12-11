@@ -1,0 +1,30 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_J216",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-07T15:46:05+09:00",
+  "from": "2026-12-07T15:45:23+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 0. 개요 (J216)",
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 25,
+  "cacheWrite": 58032,
+  "cacheRead": 703313,
+  "output": 4580,
+  "total": 765950,
+  "usd": 0.6966,
+  "status": "보류",
+  "workMin": 0.6
+}

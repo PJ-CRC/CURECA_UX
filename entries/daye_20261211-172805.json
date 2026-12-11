@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-172805",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T17:28:05+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Run_tobe(완료) -대조중",
+  "frame": "Section 23 / Section 24",
+  "nodeId": "6043:39752",
+  "type": "",
+  "text": "Run UI 케이스 라벨 단계 이름 대문자",
+  "note": "UI Section 23 · 24 케이스 라벨 「Check test protocol 화면」 → 「Check Test Protocol 화면」 (화면 단계 이름과 맞춤)",
+  "shot": "shots/daye_20261211-172805.jpg"
+}

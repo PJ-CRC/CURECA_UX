@@ -4,7 +4,7 @@ title: 검사 시작·종료 시각
 summary: 검사 시각은 Sample 단위, Batch 단위, Plate·단계 단위로 기준이 다르며, 끝나는 시각은 L-IOS가 D.A PC에서 결과를 받은 때임
 domain: SMP
 menus: [Test Management, Sample Tracking, Information]
-cids: [TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, TI-SPT-01, LI-SPT-01, TI-SPT-01-01, LI-SPT-01-01, TI-SPT-02, LI-SPT-02, TI-SPT-03, LI-SPT-03, TI-INF-03-02]
+cids: [TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, TI-SPT-01, LI-SPT-01, TI-SPT-01-01, LI-SPT-01-01, TI-SPT-02, LI-SPT-02, TI-SPT-02-01, LI-SPT-02-01, TI-SPT-03, LI-SPT-03, TI-SPT-03-01, LI-SPT-03-01, TI-INF-03-02]
 status: 확정
 version:
 date: 2026-11-02
@@ -47,3 +47,4 @@ replaced_by:
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 (이전 ID: 팀원 POL-SMP-04) | |
 | | 2026-11-02 | Plate·검사 단계 Start 기준 정함 (SM6) | 사용자 결정 |
+| | 2026-12-09 | 걸린 화면(cids)에 PCR Plate Details(TI-SPT-03-01 · LI-SPT-03-01)를 더함. 규칙 문장은 그대로 | DS-0051 (작업 20261202-서보경-pcr-plate) |

@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-101827_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T10:18:27+09:00",
+  "note": "MS_Confirm_018: 조건을 「입력값이 있고 Apply하지 않은 채 다른 모듈 인덱스를 선택한 경우」로 고침",
+  "base": "20261203-170338_brex-06",
+  "pc": "BREX_06",
+  "req": "../alert/alert-catalog-ms.csv: [정책서 반영] 「정책서」 정책서 수정(「Sealer Film (DXI-07)」 POL-LOD-004 Sealer Film(DXI-07) 규칙 8 · 9 · 11을 새 LI-TSS-DXI-07대로 고쳤습니다.\n\n[고친 것]\n- 규칙 8: Apply 뒤 Toast에 번호 MS_Toast_016을 적음 (policy/lod/POL-LOD-004.md)\n- 규칙 9: MS_Confirm_018 조건에 「입력값이 있는데」를 더함\n- 규칙 11: 「Storage를 물리적으로 닫아도 [Done]과 같음」 → 닫을 때 3가지(변경 없음 → 저장 없이 이동 · MS_Toast_015 없음 / Apply한 Index 있음 → MS_Toast_015 / 변경 있고 Apply 안 함 → MS_Alert_034)\n\n[참고]\n- 반영 대기 줄은 더하지 않음: LI-TSS-DXI-07 화면 정의서가 이미 이 내용으로 고쳐져 있음)에 맞게 고쳐 주세요. MS_Confirm_018 조건 칸이 「Apply하지 않고 다른 모듈 인덱스를 선택한 경우」입니다. 새 POL-LOD-004 규칙 9 · LI-TSS-DXI-07 Case 2대로 「입력값이 있고 Apply하지 않은 채 다른 모듈 인덱스를 선택한 경우」로 맞춥니다.",
+  "jobId": "J1153",
+  "file": "../alert/alert-catalog-ms.csv",
+  "orig": true
+}

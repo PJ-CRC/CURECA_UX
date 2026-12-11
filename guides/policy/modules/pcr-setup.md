@@ -27,13 +27,13 @@ STARlet으로 추출물과 PCR Reagent를 PCR Plate에 분주합니다.
 
 ## 특성 · 제약
 
-1. Tip · PCR Plate Storage는 바로 넣기 방식, [Remove] 없음 (POL-LOD-002)
+1. Tip · PCR Plate Storage는 바로 넣기 방식, [Remove]는 위치를 고르지 않고 MS_Confirm_028로 모두 제거 (POL-MAT-004 규칙 9 · POL-LOD-002 규칙 12)
 2. 가동 중 Door 잠금 해제 불가 (`policy/equipment-states.md` 5절)
 3. Plate Sealing과 물리적 간섭 가능성이 있어, Plate Sealing Door를 열 때 두 Module 상태를 함께 봄. 둘 중 하나라도 Running이면 둘 다 Paused로 바꾼 뒤 개방 (`policy/equipment-states.md` 5절)
 
 ## 관련 정책
 
-POL-LOD-002 · 004, POL-SMP-002 · 010, POL-EQP-004 · 008, POL-INV-005
+POL-LOD-002 · 004, POL-MAT-004, POL-SMP-002 · 010, POL-EQP-004 · 008, POL-INV-005
 
 ## 모르는 것
 

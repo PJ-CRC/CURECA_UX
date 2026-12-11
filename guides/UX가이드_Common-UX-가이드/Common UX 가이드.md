@@ -128,7 +128,7 @@ L-IOS · T-IOS 화면의 기본 프레임(GNB · LNB · Contents 영역)과 사�
 | 2 | LNB | 2Depth 노출: 각 1Depth의 하위 메뉴 노출 |
 | 2.1 | 1Depth Menu | Dashboard, Material Setup, Test Management, Sample Tracking, Instrument, Inventory, Setting, Run, Quick Start, Information, Exit / Shut Down |
 | 3 | [더보기] 버튼 (Dot 아이콘) | 클릭 시 Profile · Logout 노출 (3 상세) |
-| 4 | 프로그램 종료 버튼 (Shut Down 또는 Exit) | 사용자 유형에 따라 버튼명 · 클릭 시 노출 항목이 다름 (Case 1 · 2). Service 계정: `[Exit]`, 클릭 시 팝업 (4 상세) / Admin · User 계정: `[Shut Down]`, 클릭 시 팝업 `Confirm_020` |
+| 4 | 프로그램 종료 버튼 (Shut Down 또는 Exit) | 사용자 유형에 따라 버튼명 · 클릭 시 노출 항목이 다름 (Case 1 · 2). Service 계정: `[Exit]`, 클릭 시 팝업 (4 상세) / Admin · User 계정: `[Shut Down]`, 클릭 시 팝업 `Confirm_020`. 단, CURECA Status가 Running 또는 Error일 경우 `Alert_051` |
 | 5 | Contents 영역 | 각 페이지의 Contents 노출 |
 
 **L-IOS GNB 표시 예**: LIOS · Running · Instrument · T-IOS · D.A PC · Event(Error 건수 · Warning 건수) · 일시(예: `2026-04-10 11:30`)
@@ -185,11 +185,39 @@ L-IOS Client Mode(Main Mode · Console Mode · MS Mode)별 LNB 노출 메뉴와 
 
 ## 4. Writing
 
-화면 표기 형식과 상태값, 소모품 · 시약 표기 규칙을 정의한다.
+화면 글자의 대소문자 · 마침표 공통 규칙과, 화면 표기 형식, 상태값, 소모품 · 시약 표기 규칙을 정의한다.
 
+**공통 글자 규칙 · 대소문자 · 마침표 (4장 전체, 2026-11-30 정함)**
+
+화면에 쓰는 영어 글자의 대소문자와 마침표 규칙이다. 화면 위 글자, 화면 MD의 화면 표기 글자, 디스크립션이 적는 화면 글자(Placeholder · 타이틀 · 안내 문구 등)에 모두 적용한다.
+
+> **적용하지 않는 글자 (먼저 확인):** 기준데이터(`glossary/`)나 이 장의 4-a · 4-b에 표기가 정해진 이름과 값은 이 규칙을 적용하지 않고 정해진 표기 그대로 쓴다. Module · Unit 이름, 장비 · 모듈 · Unit · Sample 등의 상태값, 검사 항목 · 검사 단계 · 검체 타입, 소모품 · 시약 이름, 업무 대상 이름과 용어집 표준어(Sample, Reagent, Instrument 등), 단위가 해당한다. 이런 글자가 타이틀 · 항목명 · 문장 안에 들어 있어도 그 부분은 바꾸지 않는다(예: `Please select Sample Storage`의 `Sample Storage`). 기준 자료와 이 규칙이 다르면 기준 자료를 따른다. 단, 문장(끝이 `.` · `?` · `!`인 글) 안에 들어간 용어집 표준어 가운데 일반 명사(trolley · tray · sample · instrument · module 등)는 소문자로 쓴다(예: `Please place an empty tray on trolley 1F and try again.`). 기준데이터에 이름으로 정해진 것(시약 · 소모품 이름, Module · Unit 이름, 상태값)과 장치 이름(예: Consumable Trolley), 메뉴 · 화면 · 버튼 이름, 약어는 문장 안에서도 정해진 표기 그대로 쓴다(2026-12-01). 같은 글자가 일반 명사이면서 이름(Unit · Module · 메뉴 이름)이기도 하면(예: Trolley, Run), 문장 안에서 쓰인 모양으로 가른다: Module 이름과 붙어 위치를 가리키거나(`Consumable Storage (1) > Trolley`) 뒤에 번호 `(n)`이 붙거나 메뉴 · 버튼을 가리키면(`[Run]`, Run 메뉴) 이름이라 그대로 쓰고, 그 밖(앞에 the · a · an 등이 오거나 물건 · 일 자체를 가리킴)은 일반 명사라 소문자로 쓴다(예: `The trolley is not docked or has no data.`, `required for the run`). 이 모양으로도 가를 수 없으면(이름을 가리키는지 문장만으로 알 수 없음) 정하지 않는다.
+
+| 종류 | 대소문자 | 예 |
+|---|---|---|
+| 테이블에 쓰는 항목명 | 단어마다 첫 글자를 대문자로 | Sample Type |
+| 타이틀 (화면 · Popup 등 제목을 가리키는 글자) | 단어마다 첫 글자를 대문자로 | Reset Initial Password |
+| 버튼 글자 | 단어마다 첫 글자를 대문자로 | Sign In, Shut Down |
+| Placeholder | 문장의 첫 글자만 대문자로 | Please enter your ID |
+
+| 종류 | 마침표 | 예 |
+|---|---|---|
+| Popup(Alert · Confirm 제외)의 메인 문구 | 찍지 않음 | Account Locked |
+| Popup(Alert · Confirm 제외)의 서브 문구 | 찍음 | You can try logging in again once the lock is released. |
+| Alert · Confirm의 메인 · 서브 문구 | 찍음 (메인 · 서브 모두) | This will close the program and shut down the system. |
+| 툴팁 문구 | 찍음 | Case-sensitive. |
+| 안내 문구 | 찍음 | Passwords do not match. |
+| Placeholder | 찍지 않음 | Please enter your password |
+
+- 툴팁 · 안내 문구가 여러 줄이면 줄마다 찍는다.
+- 문구가 `?` 또는 `!`로 끝나면 마침표를 더 찍지 않는다(예: `Shut down?`).
+- 약어(`IP` · `ID` · `LIS` · `PCR` · `OK` 등)는 대소문자 규칙과 상관없이 늘 대문자로 쓴다. 단어마다 첫 글자 규칙보다 우선한다(예: Placeholder `Enter IP address`).
+- 메인 · 서브 구분은 Popup에만 적용한다. 다른 컴포넌트에는 아직 정하지 않았다.
+- 한글 문장(디스크립션 설명 글 등)에는 적용하지 않는다. 영어 화면 글자만 대상이다.
+- 타이틀로 볼지 애매한 글자는 작업자가 판단해 고친다.
 ### 4-a. Data Notation Rules (1/4) · 날짜 · 순서 · Module명
 
-날짜 · 시간, 검사 항목 · 검체 유형, 소모품 · 시약, Module명을 화면에 표기하는 형태와 노출 순서를 정의한다.
+화면에 표기하는 글자의 대소문자 · 마침표 공통 규칙과, 날짜 · 시간, 검사 항목 · 검체 유형, 소모품 · 시약, Module명의 표기 형태와 노출 순서를 정의한다.
 
 ![COMM-4-a(1/4)](images/comm-4-a-1.png)
 *COMM-4-a(1/4)*
@@ -543,8 +571,8 @@ Common UX 페이지의 **P-Components (PC)**(`1801:15821`, 「CURECA Common UX P
 | `COMM-5-v` | Tooltip · Tooltip/Event · Tooltip/Table | Type = Ellipsis · Info / Event = Error · Warning / Items = 1 ~ 10 | `1388:14748` · `1401:14739` · `1531:15035` |
 
 - `⛔️`가 붙은 컴포넌트(Item_Line Tabs · Item_Segment Tabs · Item_Overflow Menu)는 쓰지 않는다.
-- Loading(5-k) · Scroll Bar(5-o) · Search Bar(5-p)는 이 묶음에 따로 된 컴포넌트가 없다. 화면에 쓸 때는 아래 규칙대로 그리고, 작업규칙의 「가이드에 컴포넌트가 없는 요소」로 다룬다(`flow/3-design.md`).
-- **Tab 생성 가이드**(`Tab` 프레임 `1964:30940`): 탭은 오토 레이아웃으로 구성, 최소 2개(Active · Inactive)이고 활성 탭은 반드시 1개. 탭이 콘텐츠 폭보다 길면 오른쪽 끝에 Fade out edges(Scroll Fog)를 최상위 레이어로 둔다. Underline은 하단 Stroke gray400 1px · Padding 8px, Outline은 Padding 8px, 건수는 0이면 미노출 · 1~99 노출. Item은 단독으로 쓰지 않는다.
+- Loading(5-k) · Scroll Bar(5-o) · Search Bar(5-p)는 이 묶음에 따로 된 컴포넌트가 없다. 화면에 쓸 때는 아래 규칙대로 그리고, 작업규칙의 「Common UX에 컴포넌트가 없을 때」로 다룬다(`flow/3-design.md` 결정표 3-1).
+- **Tab 생성 가이드**(`Tab` 프레임 `1964:30940`): 탭은 오토 레이아웃으로 구성, 최소 2개(Active · Inactive)이고 활성 탭은 반드시 1개. 탭이 콘텐츠 폭보다 길면 오른쪽 끝에 Fade out edges(Scroll Fog)를 최상위 레이어로 둔다. Underline은 하단 Stroke 2px(Active Gray1000 · Inactive Gray300) · 좌우 Padding 8px, Outline은 Padding 8px, 건수는 0이면 미노출 · 1~99 노출. Item은 단독으로 쓰지 않는다.
 
 ### 5-a. Accordion
 
@@ -716,7 +744,7 @@ Common UX 페이지의 **P-Components (PC)**(`1801:15821`, 「CURECA Common UX P
 | Read Only | 값 확인만, 변경 불가 |
 | Disabled | 선택 불가 |
 
-- 크기(높이): L 48px · M 38px. 라벨은 필드 왼쪽(Default), 필요 시 위.
+- 크기 · 라벨 위치는 Box Input(5-t)과 같다.
 
 **Type 1 · Basic Dropdown** — 옵션 하나를 고른다. 목록은 5개 높이까지, 넘치면 스크롤. 값이 필드보다 길면 말줄임(…).
 
@@ -905,6 +933,8 @@ Import · Export 기능을 고르면 뜨는 위치 선택 팝업을 정의한다
 | 진행 | 지금 진행 중인 단계 |
 | 대기 | 아직 진행하지 않은 단계 |
 
+- 선 색: 완료 Gray500 · 진행 Gray1000 · 대기 Gray300 (Horizontal 단계 바와 Vertical 연결선이 같다). Vertical 대기 번호 원도 Gray300.
+
 ### 5-o. Scroll Bar
 
 제한된 영역을 넘는 콘텐츠를 스크롤로 이동하는 방식을 정의한다. (기존 COMM-5-k)
@@ -928,6 +958,7 @@ Import · Export 기능을 고르면 뜨는 위치 선택 팝업을 정의한다
 *COMM-5-p · Search Bar*
 
 - Text Field · Dropdown · Check Box 등 조회 조건과 함께 쓴다. 조건이 3개 이상이면 Reset 버튼을 둔다. 각 조건의 입력 규칙 · Default는 화면별로 정의한다.
+- Reset · Search 버튼은 Square(COMM-5-c)로 그리고(Reset = Gray, Search = Filled), Size는 COMM-5-c Square Button의 고르는 법을 따른다.
 
 | 번호 | 영역 | 동작 |
 |---|---|---|
@@ -989,6 +1020,7 @@ Import · Export 기능을 고르면 뜨는 위치 선택 팝업을 정의한다
 | Type 4 | Filled Container Tab | M 44px · S 36px | 회색 바탕 안 선택 칸으로 전환. 필요 시 글 앞 아이콘. Default 첫 칸, 하나만 선택 |
 
 - 상태: Inactive(선택 전) · Active(선택됨). 선택 시 그 탭 콘텐츠로 전환.
+- Underline Tab 하단 선: Active Gray1000 2px · Inactive Gray300 2px. 두 상태의 글 위치는 같다(선은 레이아웃에 포함하지 않음).
 
 ### 5-t. Text Field
 
@@ -999,7 +1031,7 @@ Import · Export 기능을 고르면 뜨는 위치 선택 팝업을 정의한다
 
 **Type 1 · Box Input**
 
-- 필드 크기는 입력할 데이터 길이에 맞게. 필요 시 글자 수 제한(byte) 표기, Max · 오류 메시지는 SB 정의. 검증이 필요한 필드는 검증 뒤 다시 선택하면 입력값을 초기화할 수 있다(화면별 SB). 크기 L 48 · M 38. 라벨은 왼쪽(Default), 필요 시 위.
+- 필드 크기는 입력할 데이터 길이에 맞게. 필요 시 글자 수 제한(byte) 표기, Max · 오류 메시지는 SB 정의. 검증이 필요한 필드는 검증 뒤 다시 선택하면 입력값을 초기화할 수 있다(화면별 SB). 크기 L 48 · M 38(M을 씀). 라벨은 왼쪽(Default), Popup 안에서 입력란을 위아래로 쌓은 폼만 위(검색 영역의 조회 조건은 왼쪽).
 
 | 상태 | 설명 |
 |---|---|

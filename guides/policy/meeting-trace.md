@@ -82,7 +82,7 @@
 | 24 | 08-19 · 08-20 | Dx Storage 칸 수는 모델별로 다름(표준형 기본, 맞춤형 최대, 예: DWP 5 · 6칸). 하드웨어가 올려 주는 값을 그대로 표시 | Dx | 없음 | 없음 | 반영 (11-06: POL-LOD-002 규칙 16) |
 | 25 | 08-19 | 단디메카 · 로체시스템즈 장비 소프트웨어는 따로 개발 (화면 차이는 아직 없음) | Sample Preparation | 없음 | Module 문서(제조사 차이) | 반영 |
 | 26 | 08-20 | 단디메카: STAT 4칸, Sample Storage 냉장 Buffer 4칸 / 로체시스템즈: STAT 3칸, Buffer 없음 | Sample Storage · Preparation | 없음 | POL-LOD-003 (STAT 칸 수) | 반영 (11-06: Buffer 칸은 Sample Storage 문서 8) |
-| 27 | 08-20 | Tip · MB Tube처럼 위치 없이 넣는 것은 리셋(delete) 때 전체 리셋 | MAT | 없음 | POL-LOD-002 규칙 12 ([Remove] 없음) | 확인 (전체 리셋이 지금도 있는지) |
+| 27 | 08-20 | Tip · MB Tube처럼 위치 없이 넣는 것은 리셋(delete) 때 전체 리셋 | MAT | 없음 | POL-MAT-004 규칙 9 · POL-LOD-002 규칙 12 (MS_Confirm_028로 모두 제거, DS-0043) | 반영 |
 | 28 | 08-21 | STAT: 검체만, 논리적 점유. Sample 외 소모품을 넣으면 불가 알럿, 회수 안 된 칸에 넣으면 사용 중 알럿 | LOD | 다름 | POL-LOD-003 규칙 1 · 4 | 반영 (알럿 ID는 질문) |
 | 29 | 08-21 | 일부 쓰고 돌아온 소모품: 장비가 쓴 것을 인지해 이어서 쓰는지 개발사 확인, 없으면 3번 옮겨 시도 후 회수 | Prep | 없음 | 없음 | 제외 (11-06 사용자 결정) |
 | 30 | 08-21 | Dx가 보낸 PCR과 맞지 않는 IC가 있으면 Event Message | Prep · PCR | 없음 | 없음 | 반영 (11-06 바로잡음: Lot 구성이 맞는 IC가 하나도 없으면 Error, Sample Preparation 멈춤. POL-INV-007 규칙 6) |

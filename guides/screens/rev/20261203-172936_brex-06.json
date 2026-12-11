@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-172936_brex-06",
+  "by": "Claude",
+  "at": "2026-12-03T17:29:36+09:00",
+  "note": "LI-TSS-DXI-04: MS_Prepare Carrier(Load PCR Reagents) 페이지 프레임(365:351497) 원문대로",
+  "base": "asis/material-setup/LI-TSS-DXI-04.md",
+  "pc": "BREX_06",
+  "req": "LI-TSS-PSI Prepare Carrier: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/AI-%EC%A0%84%ED%99%98-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%9E%91%EC%97%85%EB%AC%BC?node-id=365-258190&t=YYZiq6IgsxjPD5um-1\n\n이 페이지 기준으로 해당되는 화면 정의서들 전부 수정해줘(AS IS만 해당)\n(화면 정의서만!)\n\n그리고 어떻게 수정했는지 정리해서 알려주고",
+  "jobId": "J1110",
+  "file": "asis/material-setup/LI-TSS-DXI-04.md",
+  "orig": true
+}

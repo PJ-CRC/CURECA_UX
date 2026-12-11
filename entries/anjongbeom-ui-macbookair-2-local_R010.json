@@ -1,0 +1,42 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_R010",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-08T18:01:46+09:00",
+  "createdAt": "2026-12-08T17:57:16+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "reqId": "R010",
+  "fileKey": "cDjaemHjetS7RcAHRUIMY5",
+  "fileName": "STAgora AI Workspace",
+  "page": "STAgora-임상의",
+  "pageId": "1:4",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "근데 왜 기존 제출용 언어셋 파일을 덮어씌웠어? uphend해야지.",
+  "note": "제 잘못입니다. R009에서 「임상의」 묶음을 통째로 바꿔 로그인 시트가 사라졌습니다. 이번에 기존 로그인 9시트 뒤에 우리병원 vs 지역트렌드 6시트를 이어 붙인 합본으로 바꿨습니다(시트 15장 · 번호 215개 · QA PASS).\n작업규칙 STAgora 작업규칙(4-b. 전달용 언어셋 제작)대로 처리 - Figma는 고치지 않음\n\n**[왜 덮어썼나]**\n- R009 답 「기준데이터에 임상의에다가 덮어씌워」를 「묶음 내용을 새 파일로 바꾸라」로 읽었습니다. 「임상의 묶음에 넣으라」는 뜻으로 읽었어야 했습니다. 앞으로 같은 서비스의 새 구역은 기존 파일 뒤에 시트로 이어 붙입니다.\n\n**[한 일]**\n- 기준데이터 「전달용 언어셋 › 임상의」를 합본으로 바꿈: How to read + 01~09 로그인(R003 · R007) + 10~15 우리병원 vs 지역트렌드(R009), 그림 34장\n  - 10 Trends Dashboard · 11 Tabs & Global Filter · 12 Local Filter · 13 Chart Tabs · 14 No-data Cases · 15 HPV & SNP\n- 번호는 파일 전체에서 이어서 매김(작업규칙 4-b-6): 지역트렌드 시트는 161번부터, 없는 문장은 N23 ~ N39\n- 로그인 시트에서 이미 번호를 받은 키 5개는 10 시트에서 빠짐(같은 키는 파일에서 한 번): CL-txt-92 · Common-txt-199 · 195 · 200 · CL-title-155\n- 로그인 시트 「없는 문장」 표 맨 오른쪽 칸을 지금 규칙대로 `Figma frame ID`(프레임 이름, 예 CM-LOG · CL-LOG-02/Case1)로 바꿈 - 전에는 `Remarks`에 노드 ID였음\n- 번호가 3자리가 되며 앞 글자를 가린 범례 배지 4개(Single · Dual · Triple+ · 남성)를 글자 위로 옮김, 배지 그림 눈으로 확인\n- 이슈 목록도 하나로 합침(합본 N번호 표 + 로그인 · 지역트렌드 목록)\n\n**[파일]**\n- xlsx: `/Users/jbrex/UX_AI_TEST_Workbench/projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-ALL_v1.97/out/Clinician_service_language_review_v1.97.xlsx`\n- 이슈 목록: `/Users/jbrex/UX_AI_TEST_Workbench/projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-ALL_v1.97/out/임상의_이슈목록.md`\n\n**[숫자]**\n- 시트 15장 · 번호 215개 · 하위 번호 87개 · 키 302개 · 언어셋에 없는 문장 39개\n- QA: PASS (FAIL 0 · WARN 0)\n\n**[참고]**\n- 바꾸기 전 지역트렌드 단독 묶음은 `workbench/tmp/backup_delivery-clinician_R010_TRE-only/`에 백업했습니다. 로그인 · 지역트렌드 단독 xlsx도 각 작업 폴더(`Clinician_v1.97/out` · `Clinician-TRE_v1.97/out`)에 그대로 있습니다.\n- 엑셀 앱에서 직접 열어 보지는 못했습니다.\n\n작업 기준: basis 2026-12-08 18:20 · 작업규칙 STAgora 작업규칙 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 통합운영툴_Common UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 기준데이터 (glossary) · 화면 정의서 UX Kit(Component) 화면 정의서",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-08T18:01:55+09:00",
+      "text": "R010을 처리했고 상태는 「완료」입니다. 이 문제는 R009 처리 잘못에서 생겼습니다. R009에서 받은 답 「기준데이터에 임상의에다가 덮어씌워」를 「임상의 묶음에 넣으라」가 아니라 「묶음을 새 파일로 바꾸라」로 잘못 읽어서, 로그인 9시트가 지역트렌드 6시트로 통째로 바뀌었습니다.\n\n**고친 것**\n- 기준데이터 「전달용 언어셋 › 임상의」를 합본으로 바꿨습니다. 구성은 How to read, 01~09 로그인(R003·R007), 10~15 우리병원 vs 지역트렌드(R009)입니다. 시트 15장, 번호 215개, 언어셋에 없는 문장 39개, 그림 34장이고 점검 스크립트(QA) 결과는 FAIL 0 · WARN 0입니다.\n- 번호는 작업규칙대로 파일 전체에서 이어서 매겼습니다. 그래서 지역트렌드 시트는 161번부터, 없는 문장은 N23부터 시작합니다.\n- 같은 키는 파일에 한 번만 넣는 규칙 때문에, 로그인 시트에 이미 있는 키 5개는 10번 시트에서 빠졌습니다.\n- 로그인 시트의 「없는 문장」 표 마지막 칸을 지금 규칙대로 `Figma frame ID`(프레임 이름)로 바꿨습니다. 전에는 `Remarks` 칸에 노드 ID가 들어 있었습니다.\n- 번호가 세 자리가 되면서 범례 배지 4개(Single · Dual · Triple+ · 남성)가 앞 글자를 가려 글자 위로 옮겼고, 그림에서 직접 확인했습니다.\n- 두 이슈 목록도 하나로 합쳤습니다.\n\n**파일**\n- 합본 엑셀: `projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-ALL_v1.97/out/Clinician_service_language_review_v1.97.xlsx`\n- 이슈 목록: 같은 폴더의 `임상의_이슈목록.md`\n- 바꾸기 전 지역트렌드 단독 묶음은 `workbench/tmp/backup_delivery-clinician_R010_TRE-only/`에 백업했습니다. 로그인·지역트렌드 단독 엑셀도 각 작업 폴더에 그대로 남아 있습니다.\n\n엑셀 앱에서 직접 열어 보지는 못했습니다. Figma는 고치지 않았습니다. 앞으로 같은 서비스의 새 구역은 기존 파일 뒤에 시트로 이어 붙이도록 메모리에 기록해 두었습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "4QN9-R010",
+  "case": "",
+  "takeover": null
+}

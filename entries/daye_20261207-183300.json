@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261207-183300",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-07T18:33:00+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "COMM-5-m(2/4)",
+  "nodeId": "1282:7666",
+  "type": "",
+  "text": "Common UX Import / Export Popup 서브 문구 마침표",
+  "note": "COMM-5-m(2/4): Import / Export Popup 예시의 서브 문구(Choose where you want to save your file / load your file from) 끝에 마침표 추가 — 공통 글자 규칙(COMM-4-a), Test Order LI-TMG-01 C21과 맞춤",
+  "shot": "shots/daye_20261207-183300.jpg"
+}

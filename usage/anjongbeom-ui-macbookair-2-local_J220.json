@@ -1,0 +1,30 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_J220",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-07T16:10:02+09:00",
+  "from": "2026-12-07T16:09:41+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 4-b. 전달용 언어셋 제작 (J220)",
+  "models": {
+    "claude-opus-5-5": 9
+  },
+  "calls": 9,
+  "input": 18,
+  "cacheWrite": 35395,
+  "cacheRead": 378695,
+  "output": 3812,
+  "total": 417920,
+  "usd": 0.4352,
+  "status": "완료",
+  "workMin": 0.3
+}

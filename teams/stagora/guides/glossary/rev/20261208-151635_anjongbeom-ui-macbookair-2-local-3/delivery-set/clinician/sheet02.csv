@@ -1,0 +1,191 @@
+Sign in (landing page),,,,,,,,,,,,,,,,
+"Screen ID: CM-LOG, CM-LOG-01-P  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+1,A,Sign In (CM-LOG) + Login restriction alert,Text,Current Region,접속국가,Zugriffsland,,País de acceso,,Paese di accesso,,Pays d’accès,,País de acesso,,CL-txt-41
+2,A,Sign In (CM-LOG) + Login restriction alert,Text,Last 1 Week,지난 1주,Letzte Woche,,Última semana,,Ultima settimana,,Dernière semaine,,Última semana,,CL-txt-63
+2.1,A,Period label when there is not enough data for the last 1 week (priority: 1 week > 1 month > 3 months > 6 months > 1 year),Text,Last 1Month,지난 1달,Letzter 1 Monat,,Último 1 mes,,Ultimo mese,,Dernier mois,,Último mês,,CL-txt-64
+2.2,A,Period label when the 3-month period is used,Text,Last 3Month,지난 3달,Letzte 3 Monate,,Últimos 3 meses,,Ultimi 3 mesi,,3 derniers mois,,Últimos 3 meses,,CL-txt-66
+2.3,A,Period label when the 6-month period is used,Text,Last 6Month,지난 6달,Letzte 6 Monate,,Últimos 6 meses,,Ultimi 6 mesi,,6 derniers mois,,Últimos 6 meses,,CL-txt-67
+2.4,A,Period label when the 1-year period is used,Text,Last 1Year,지난 1년,Letztes 1 Jahr,,Último 1 año,,Ultimo anno,,Dernière année,,Último ano,,CL-txt-65
+3,A,Sign In (CM-LOG) + Login restriction alert,Text,Last updated,마지막 업데이트,Zuletzt aktualisiert,,Última actualización,,Ultimo aggiornamento,,Dernière mise à jour,,Última atualização,,CL-txt-68
+4,A,Sign In (CM-LOG) + Login restriction alert,Title / label,{DiseaseName} PCR Test Overview,{DiseaseName} PCR 검사 현황,{DiseaseName} Übersicht der PCR-Tests für,,{DiseaseName} Resumen de pruebas PCR de,,{DiseaseName} Panoramica dei test PCR per,,{DiseaseName} Aperçu des tests PCR pour,,{DiseaseName} Visão geral dos testes PCR para,,Common-title-14 (shared)
+4.1,A,Title when the Others tab is selected,Title / label,Other PCR Test Overview,기타 PCR 검사 현황,Übersicht der sonstigen PCR-Tests,,Resumen de otras pruebas PCR,,Panoramica degli altri test PCR,,Aperçu des autres tests PCR,,Visão geral de outros testes PCR,,Common-title-18 (shared)
+5,A,Sign In (CM-LOG) + Login restriction alert,Title / label,Selected Test,Selected Test,Ausgewählter Test,,Prueba seleccionada,,Test selezionato,,Test sélectionné,,Teste selecionado,,Common-title-15 (shared)
+5.1,A,Shown in the chart area when there is no data for the period,Message,No data available for the selected period,"조회기간내에 해당하는 데이터가
+ 존재하지 않습니다",Für den ausgewählten Zeitraum sind keine Daten verfügbar.,,No hay datos disponibles para el período seleccionado.,,Nessun dato disponibile per il periodo selezionato.,,Aucune donnée disponible pour la période sélectionnée.,,Nenhum dado disponível para o período selecionado.,,CL-txt-85
+6,A,Sign In (CM-LOG) + Login restriction alert,Title / label,Full Panel Test,Full Panel Test,Vollständiger Panel-Test,,Prueba de panel completo,,Test di pannello completo,,Test de panel complet,,Teste de painel completo,,Common-title-16 (shared)
+7,A,Sign In (CM-LOG) + Login restriction alert,Title / label,Multi-detection,동시 검출,Mehrfachnachweis,,Multidetección,,Rilevamento multiplo,,Multi-détection,,Multideteção,,CL-title-155
+8,A,Sign In (CM-LOG) + Login restriction alert,Text,Redefining diagnostics through real-time insights,"실시간 제공되는 신드로믹 검사 결과 통계 분석으로
+진단의 표준을 바꿉니다",Echtzeit-Analyse syndromischer Testergebnisse zur Neudefinition diagnostischer Standards.,,Análisis en tiempo real de resultados de pruebas sindrómicas que redefinen los estándares diagnósticos.,,Analisi in tempo reale dei risultati dei test sindromici che ridefiniscono gli standard diagnostici.,,Analyse en temps réel des résultats de tests syndromiques redéfinissant les normes diagnostiques.,,Análise em tempo real de resultados de testes sindrómicos que redefinem os padrões diagnósticos.,,CL-txt-111
+9,A,Sign In (CM-LOG) + Login restriction alert,Text,ID,아이디,Benutzername,,Nombre de usuario,,Nome utente,,Nom d’utilisateur,,Nome de utilizador,,Common-txt-39 (shared)
+10,A,Sign In (CM-LOG) + Login restriction alert,Text,Password,비밀번호,Passwort,,Contraseña,,Password,,Mot de passe,,Palavra-passe,,Common-txt-68 (shared)
+11,A,Sign In (CM-LOG) + Login restriction alert,Text,Please enter your password.,비밀번호를 입력해주세요,Bitte geben Sie Ihr Passwort ein.,,Introduzca su contraseña.,,Inserisci la password.,,Veuillez saisir votre mot de passe.,,Introduza a sua palavra-passe.,,Common-txt-33 (shared)
+12,A,Sign In (CM-LOG) + Login restriction alert,Text,tests,tests,Tests,,Pruebas,,Test,,Tests,,Testes,,CL-txt-126
+13,A,Sign In (CM-LOG) + Login restriction alert,Text,vs. last week,전주 대비,vs. letzte woche,,vs. última semana,,vs. ultima settimana,,vs. semaine dernière,,vs. semana passada,,CL-txt-143
+13.1,A,Change label when the 1-month period is used,Text,vs. Last month,전월 대비,vs. Letzter Monat,,vs. Mes pasado,,vs. Mese scorso,,vs. Mois dernier,,vs. Mês passado,,Common-txt-45 (shared)
+13.2,A,Change label when the 3-month period is used,Text,vs. last 3 months,전3개월 대비,vs. letzte 3 monate,,vs. últimos 3 meses,,vs. ultimi 3 mesi,,vs. 3 derniers mois,,vs. últimos 3 meses,,CL-txt-141
+13.3,A,Change label when the 6-month period is used,Text,vs. last 6 months,전6개월 대비,vs. letzte 6 monate,,vs. últimos 6 meses,,vs. ultimi 6 mesi,,vs. 6 derniers mois,,vs. últimos 6 meses,,CL-txt-142
+13.4,A,Change label when the 1-year period is used,Text,vs. Last year,전년 대비,vs. Letztes Jahr,,vs. Año pasado,,vs. L'anno scorso,,vs. L'année dernière,,vs. Ano passado,,Common-txt-46 (shared)
+14,A,Sign In (CM-LOG) + Login restriction alert,Button,Sign In,로그인,Anmelden,,Iniciar sesión,,Accedi,,Se connecter,,Iniciar sessão,,Common-btn-41 (shared)
+14.1,A,Alert after the password is entered incorrectly more than 5 times,Message,"You have entered an incorrect password more than 5 times.  
+Please reset your password to continue.","비밀번호를 5회 초과하여 잘못 입력하셨습니다.
+비밀번호 재설정을 진행해주세요.","Sie haben Ihr Passwort mehr als 5 Mal falsch eingegeben.
+Bitte setzen Sie Ihr Passwort zurück, um fortzufahren.",,"Ha introducido una contraseña incorrecta más de 5 veces.
+Por favor, restablezca su contraseña para continuar.",,"Hai inserito una password errata più di 5 volte.
+Per favore, reimposta la password per continuare.",,"Vous avez saisi un mot de passe incorrect plus de 5 fois.
+Veuillez réinitialiser votre mot de passe pour continuer.",,"Você inseriu uma senha incorreta mais de 5 vezes.
+Por favor, redefina sua senha para continuar.",,Common-alt-txt-166 (shared)
+14.2,A,Button on the alert after 5 incorrect password attempts (opens Create New Password),Button,Create New Password,비밀번호 새로 만들기,Neues Passwort erstellen,,Crear nueva contraseña,,Crea nuova password,,Créer un nouveau mot de passe,,Criar nova palavra-passe,,Common-btn-123 (shared)
+15,A,Sign In (CM-LOG) + Login restriction alert,Button,Forgot password?,비밀번호를 잊어버리셨나요?,Passwort vergessen?,,¿Olvidó su contraseña?,,Password dimenticata?,,Mot de passe oublié ?,,Esqueceu a palavra-passe?,,Common-btn-134 (shared)
+16,A,Sign In (CM-LOG) + Login restriction alert,Button,Sign Up,회원가입,Registrieren,,Registrarse,,Registrati,,S’inscrire,,Registar-se,,Common-btn-38 (shared)
+17,A,Sign In (CM-LOG) + Login restriction alert,Title / label,Others,Others,Sonstige,,Otros,,Altri,,Autres,,Outros,,Common-title-17 (shared)
+18,A,Sign In (CM-LOG) + Login restriction alert,Text,© Seegene Inc. All rights reserved.,© Seegene Inc. All rights reserved.,© Seegene Inc. Alle Rechte vorbehalten.,,© Seegene Inc. Todos los derechos reservados.,,© Seegene Inc. Tutti i diritti riservati.,,© Seegene Inc. Tous droits réservés.,,© Seegene Inc. Todos os direitos reservados.,,CL-txt-2
+19,A,Sign In (CM-LOG) + Login restriction alert,Title / label,Terms and Conditions,이용약관,Allgemeine Geschäftsbedingungen,,Términos y condiciones,,Termini e condizioni,,Conditions générales,,Termos e condições,,Common-title-20 (shared)
+20,A,Sign In (CM-LOG) + Login restriction alert,Title / label,Privacy Policy,개인정보 처리방침,Datenschutzrichtlinie,,Política de privacidad,,Informativa sulla privacy,,Politique de confidentialité,,Política de Privacidade,,Common-title-231 (shared)
+21,A,Sign In (CM-LOG) + Login restriction alert,Button,Confirm,확인,Bestätigen,,Confirmar,,Conferma,,Confirmer,,Confirmar,,Common-btn-122 (shared)
+22,B,Sign In with notification banner (CM-LOG Case 5),Text,Notice,알림,Warnung,,Alerta,,Avviso,,Alerte,,Alerta,,CL-txt-92
+23,B,Sign In with notification banner (CM-LOG Case 5),Text,<pathogen></pathogen> detection rate in {region} has increased by <highlight>{rate}%</highlight> this week,지난 7일간 {region} 지역 <pathogen></pathogen> 검출률이 전주 대비 <highlight>{rate}%</highlight> 증가했습니다.,<pathogen></pathogen> detection rate in {region} has increased by <highlight>{rate}%</highlight> this week,,<pathogen></pathogen> detection rate in {region} has increased by <highlight>{rate}%</highlight> this week,,<pathogen></pathogen> detection rate in {region} has increased by <highlight>{rate}%</highlight> this week,,<pathogen></pathogen> detection rate in {region} has increased by <highlight>{rate}%</highlight> this week,,<pathogen></pathogen> detection rate in {region} has increased by <highlight>{rate}%</highlight> this week,,Common-txt-199 (shared)
+24,B,Sign In with notification banner (CM-LOG Case 5),Text,<pathogen></pathogen> single detection: {last}% → {cur}% <highlight>({diff}%p)</highlight>,<pathogen></pathogen> 단독검출: {last}% → {cur}% <highlight>({diff}%p)</highlight>,<pathogen></pathogen> Einzelnachweis: {last}% → {cur}% <highlight>({diff}%p)</highlight>,,<pathogen></pathogen> Detección única: {last}% → {cur}% <highlight>({diff}%p)</highlight>,,<pathogen></pathogen> Rilevamento singolo: {last}% → {cur}% <highlight>({diff}%p)</highlight>,,<pathogen></pathogen> Détection unique: {last}% → {cur}% <highlight>({diff}%p)</highlight>,,<pathogen></pathogen> Detecção única: {last}% → {cur}% <highlight>({diff}%p)</highlight>,,Common-txt-195 (shared)
+25,B,Sign In with notification banner (CM-LOG Case 5),Text,<pathogens></pathogens> multi-detection: {last}% → {cur}% <highlight>({diff}%p)</highlight>,<pathogens></pathogens> 동시검출: {last}% → {cur}% <highlight>({diff}%p)</highlight>,<pathogens></pathogens> Koinfektion: {last}% → {cur}% <highlight>({diff}%p)</highlight>,,<pathogens></pathogens> Detección simultánea: {last}% → {cur}% <highlight>({diff}%p)</highlight>,,<pathogens></pathogens> Rilevamento simultaneo: {last}% → {cur}% <highlight>({diff}%p)</highlight>,,<pathogens></pathogens> Co-détection: {last}% → {cur}% <highlight>({diff}%p)</highlight>,,<pathogens></pathogens> Deteção simultânea: {last}% → {cur}% <highlight>({diff}%p)</highlight>,,Common-txt-200 (shared)
+26,C,Service selection pop-up (CM-LOG-01-P),Title / label,Select Service,서비스 선택,Dienst auswählen,,Seleccionar servicio,,Seleziona servizio,,Sélectionner le service,,Selecionar serviço,,Common-title-419 (shared)
+27,C,Service selection pop-up (CM-LOG-01-P),Text,"You are logged in as a STAgora integrated member.
+Please select the service you wish to use.","STAgora 통합 회원으로 로그인되었습니다.
+이용하실 서비스를 선택해 주세요.","Sie sind als integriertes STAgora-Mitglied eingeloggt.
+Bitte wählen Sie den Dienst aus, den Sie nutzen möchten.",,"Ha iniciado sesión como miembro integrado de STAgora.
+Por favor, seleccione el servicio que desea utilizar.",,"Hai effettuato l'accesso come membro integrato diSTAgora.
+Sii prega di selezionare il servizio que si desidera utilizzare.",,"Vous êtes connecté en tant que membre intégré STAgora.
+Veuillez sélectionner le service que vous souhaitez utiliser.",,"Você está conectado como um membro integrado STAgora.
+Por favor, selecione o serviço que deseja usar.",,Common-txt-420 (shared)
+28,C,Service selection pop-up (CM-LOG-01-P),Text,Clinician,임상의,Kliniker,,Médico clínico,,Clinico,,Clinicien,,Clínico,,Common-txt-421 (shared)
+29,C,Service selection pop-up (CM-LOG-01-P),Text,Laboratory,검사실,Labor,,Laboratorio,,Laboratorio,,Laboratoire,,Laboratório,,Common-txt-422 (shared)
+30,D,Validation messages – Sign in (CM-LOG),Text,Please check your ID or password again.,아이디 또는 비밀번호를 다시 확인해주세요.,Bitte überprüfen Sie Ihre ID oder Ihr Passwort erneut.,,"Por favor, verifique su ID o contraseña nuevamente.",,Verifica nuovamente il tuo ID o la password.,,Veuillez vérifier à nouveau votre identifiant ou votre mot de passe.,,"Por favor, verifique novamente seu ID ou senha.",,Common-txt-93 (shared)
+,,,,,,,,,,,,,,,,
+Strings not in the language set,,,,,,,,,,,,,,,,
+"These strings are shown on the screens below but were not found in the language set (candidates for new strings). They have no red number on the images. ""Remarks"" gives the Figma frame ID.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),Remarks
+N1,A,Login restriction alert - title,Title / label,,로그인 제한 안내,,,,,,,,,,,Figma frame ID: 790:19749
+N2,A,Login restriction alert - body,Message,,본 서비스는 $씨젠 의료재단$ 소속 사용자만 이용 가능합니다. 현재 입력한 계정 정보를 다시 한번 확인해 주세요.,,,,,,,,,,,Figma frame ID: 790:19749
+N3,A,Test card on the sign-in page,Title / label,,주요 Analyte 3종 검사,,,,,,,,,,,Figma frame ID: 790:19559
+N4,A,Test card on the sign-in page,Text,(3 viruses),,,,,,,,,,,,Figma frame ID: 790:19559
+N5,A,Test card on the sign-in page,Title / label,,주요 Analyte 19종 동시 검사,,,,,,,,,,,Figma frame ID: 790:19559
+N6,A,Test card on the sign-in page,Text,"(12 viruses, 7 bacteria)",,,,,,,,,,,,Figma frame ID: 790:19559
+N7,A,Placeholder of the ID (email) field,Placeholder,example@seegene.com,,,,,,,,,,,,Figma frame ID: 790:19559
+N8,D,Contact link on the sign-in page,Button,,문의하기,,,,,,,,,,,Figma frame ID: 790:19809
+N9,E,Test card - other cases (CM-LOG Case 1),Title / label,,주요 Analyte -종 검사,,,,,,,,,,,Figma frame ID: 790:18822
+N10,E,Test card - other cases (CM-LOG Case 1),Title / label,,주요 Analyte -종 동시 검사,,,,,,,,,,,Figma frame ID: 790:18822
+N11,E,Test card - other cases (CM-LOG Case 1),Title / label,,H. pylori & 항생제 내성 유전자 2종 검사,,,,,,,,,,,Figma frame ID: 790:18629
+N12,E,Test card - other cases (CM-LOG Case 1),Title / label,,결핵/비결핵항산균 검사,,,,,,,,,,,Figma frame ID: 790:18752
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Sign In (CM-LOG) + Login restriction alert,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Sign In with notification banner (CM-LOG Case 5),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image C – Service selection pop-up (CM-LOG-01-P),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image D – Validation messages – Sign in (CM-LOG),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image E – Test cards - other cases (CM-LOG Case 1),,,,,,,,,,,,,,,,

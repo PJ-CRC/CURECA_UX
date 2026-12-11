@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J049",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-11T16:28:40+09:00",
+  "from": "2026-12-11T16:18:58+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: 언어셋 › 표지-STAgora-언어셋 (J049)",
+  "models": {
+    "claude-opus-5-5": 39
+  },
+  "calls": 39,
+  "input": 74,
+  "cacheWrite": 176217,
+  "cacheRead": 4016781,
+  "output": 74916,
+  "total": 4267988,
+  "usd": 3.7117,
+  "status": "완료",
+  "workMin": 9.6
+}

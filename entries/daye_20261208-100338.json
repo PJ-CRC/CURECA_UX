@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261208-100338",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-08T10:03:38+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "96-DWP_tobe(3단계 완료 > 대기)",
+  "frame": "LI-SPT-02",
+  "nodeId": "5148:15049",
+  "type": "",
+  "text": "96-DWP 목록 머리 칸 병합 · 사용자 확인 정리 (LI-SPT-02)",
+  "note": "4단계 사용자 확인 답 반영 (20261202-서보경-96-dwp): Q4 답대로 Plate 리스트 머리 칸 중 Sample을 뺀 열(Plate ID · Progress · Status · Start Date/Time · End Date/Time · 화살표 칸)을 72 높이 한 칸으로 병합 · 상하 중앙정렬, Progress Info 강조 틀 위치 맞춤. 풀린 Q1 · Q4 사용자 확인 라벨과 비게 된 사용자 확인 목록을 지움",
+  "shot": "shots/daye_20261208-100338.jpg"
+}

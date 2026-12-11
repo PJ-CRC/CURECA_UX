@@ -1,0 +1,29 @@
+{
+  "id": "brex-01_R010",
+  "kind": "request",
+  "reqId": "R010",
+  "reqType": "화면설계 작업 · 1단계 시작",
+  "team": "cureca",
+  "at": "2026-12-02T19:26:01+09:00",
+  "from": "2026-12-02T17:09:36+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "LI-EVT-01-P 외 1화면",
+  "nodeId": "3706:1258",
+  "text": "화면설계서 작업대기 · Event History · LI-EVT-01-P 외 1화면의 반영 대기 2항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n\nLI-EVT-01-P Event Detail\n- LI-EVT-01-P-R05 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Resolution Notes` (LID-EVT-047) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261125-서보경-event-history, 짝 TI-EVT-01-P-R05)\n\nTI-EVT-01-P Event Detail\n- TI-EVT-01-P-R05 [점검 발견] 변경 전: 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역, UI 확정 글자와 대조 안 됨): `Resolution Notes` (LID-EVT-047) → 변경 후: UI 확정 글자와 맞춤: UI와 같으면 그대로 두고, 다르면 화면 글자와 그 언어셋 줄 English를 UI 글자로 고침. 1단계에서 요청자에게 UI 확정 글자를 받음 (안을 만들지 않고 `UI 확정 글자를 적어 주세요 / 지금 글자가 맞음`으로 물음) (근거: 점검 발견 R004 평가 (언어셋 DB 맞춤 점검, 2026-12-02), 생긴 작업 20261125-서보경-event-history, 짝 LI-EVT-01-P-R05)",
+  "models": {
+    "claude-opus-5-5": 144,
+    "<synthetic>": 1
+  },
+  "calls": 145,
+  "input": 284,
+  "cacheWrite": 625050,
+  "cacheRead": 25304794,
+  "output": 111307,
+  "total": 26041435,
+  "usd": 12.2886
+}

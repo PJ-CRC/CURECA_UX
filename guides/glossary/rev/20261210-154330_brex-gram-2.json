@@ -1,0 +1,13 @@
+{
+  "rev": "20261210-154330_brex-gram-2",
+  "by": "Claude",
+  "reqBy": "하승현",
+  "at": "2026-12-10T15:43:30+09:00",
+  "note": "언어셋 instruments.md: ref LID-IVT-010 Korean Waste Bin/Bottle 상태",
+  "base": "20261209-155255_brex-06",
+  "pc": "BREX_GRAM_2",
+  "req": "언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.",
+  "jobId": "J204",
+  "file": "../language-set/db/instruments.md",
+  "orig": true
+}

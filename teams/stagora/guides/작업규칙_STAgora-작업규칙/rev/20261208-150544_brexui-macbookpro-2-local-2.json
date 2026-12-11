@@ -1,0 +1,13 @@
+{
+  "rev": "20261208-150544_brexui-macbookpro-2-local-2",
+  "by": "Claude",
+  "reqBy": "유병규",
+  "at": "2026-12-08T15:05:44+09:00",
+  "note": "2. 변경 이력: 12-08 J017 · J029 줄 추가(6-1 라벨로, 6-3 값 치환 참조)",
+  "base": "20261208-150117_brexui-macbookpro-2-local-3",
+  "pc": "BREXui-MacBookPro-2.local",
+  "req": "6-1. 화면 수정 시: J017 이어서 - Q1: 붙이지 않음, 프레임 옆 라벨만",
+  "jobId": "J029",
+  "file": "2. 변경 이력.md",
+  "orig": true
+}

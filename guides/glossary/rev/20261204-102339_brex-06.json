@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-102339_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T10:23:39+09:00",
+  "note": "LI-TSS-PSI-LCR-01-03-01: 가이드 Popup 버튼 LID-RUN-011(OK) 빼고 LID-MAS-180(Remove) ref 줄 더함",
+  "base": "20261203-172321_brex-06",
+  "pc": "BREX_06",
+  "req": "../language-set/db/material-setup.md: J1106 이어서 - Q1: Remove (Figma 그대로) / Q2: Load Materials (언어셋 그대로)",
+  "jobId": "J1162",
+  "file": "../language-set/db/material-setup.md",
+  "orig": true
+}

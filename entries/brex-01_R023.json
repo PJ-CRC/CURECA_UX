@@ -1,0 +1,42 @@
+{
+  "id": "brex-01_R023",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-08T18:39:58+09:00",
+  "createdAt": "2026-12-08T18:33:46+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "R023",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Samples_tobe(작업중)",
+  "pageId": "5244:6082",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "JKSB-R020 / JKSB-R021 / JKSB-R022 작업하지 않은거니, 해당 이력 제거해줘.",
+  "note": "작업하지 않은 요청 R020 · R021 · R022와 그 변경 이력을 지웠습니다.\n- JKSB-R020 「5단계 진행해줘」: 요청 · 변경 이력 삭제\n- JKSB-R021 「JKSB-R019 새세션으로 받아서 진행해」: 요청 · 변경 이력 삭제\n- JKSB-R022 「JKSB-R019 이어서 작업해」: 요청 · 변경 이력 삭제\n[참고] Workbench 「지우기」와 같은 방법(요청 삭제)으로 지워 캡처 · 첨부 사본도 함께 정리됐습니다. 세 요청은 사용량 기록이 없었고, Figma와 R019 작업 기록은 고치지 않았습니다.",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-08T18:40:02+09:00",
+      "text": "R023을 처리해 「완료」로 바꿨습니다. 작업하지 않은 요청 JKSB-R020 · R021 · R022의 변경 이력을 지웠습니다.\n\n- **지운 것**: 세 요청의 Workbench 요청 기록, 공유 변경 이력(`.history/entries/brex-01_R020~R022.json`), 캡처 · 첨부 사본. Workbench 「지우기」 버튼과 같은 방법(요청 삭제)으로 지웠고, 다시 확인해 보니 세 이력 파일은 모두 없어졌습니다.\n- **사용량**: 세 요청에는 사용량 기록이 처음부터 없었습니다.\n- **고치지 않은 것**: Figma와 R019 작업 기록은 그대로입니다. 그래서 「완료」에 보낸 고친 프레임 목록은 비어 있습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "JKSB-R023",
+  "case": "",
+  "takeover": null
+}

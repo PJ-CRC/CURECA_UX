@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261208-100908",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-08T10:09:08+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "96-DWP_tobe(3단계 완료 > 대기)",
+  "frame": "TI-SPT-02-01",
+  "nodeId": "5145:18740",
+  "type": "",
+  "text": "96-DWP Details 사용자 확인 답 반영 (TI-SPT-02-01)",
+  "note": "4단계 사용자 확인 답 반영 (20261202-서보경-96-dwp): 디스크립션 #2에 「Disabled Well(검사에 쓰이지 않은 Well)은 선택할 수 없음」(Q3 답) 더함, [More] 진입 줄 · Case 3 참고를 바뀐 글(빨간색)로 표시(Q2 답). 풀린 Q2 · Q3 · C1 사용자 확인 라벨 · 목록 항목을 지움",
+  "shot": "shots/daye_20261208-100908.jpg"
+}

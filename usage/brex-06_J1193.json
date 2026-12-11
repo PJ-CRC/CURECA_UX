@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1193",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:42:06+09:00",
+  "from": "2026-12-04T10:41:42+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "프로토타입: Material Setup (J1193)",
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 6,
+  "cacheWrite": 7680,
+  "cacheRead": 271340,
+  "output": 2046,
+  "total": 281072,
+  "usd": 0.1567,
+  "workMin": 0.3
+}

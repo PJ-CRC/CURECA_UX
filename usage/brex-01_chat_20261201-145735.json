@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261201-145735",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T14:57:35+09:00",
+  "from": "2026-12-01T14:53:25+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "취소선들은 모두 제거 해줘",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 15
+  },
+  "calls": 15,
+  "input": 32,
+  "cacheWrite": 19428,
+  "cacheRead": 8744466,
+  "output": 15132,
+  "total": 8779058,
+  "usd": 2.2071
+}

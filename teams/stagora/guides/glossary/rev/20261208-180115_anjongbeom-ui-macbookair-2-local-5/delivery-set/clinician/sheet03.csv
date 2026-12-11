@@ -1,0 +1,83 @@
+Email verification (sign-in step 2),,,,,,,,,,,,,,,,
+"Screen ID: CL-LOG-03  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+31,A,Email Verification (CL-LOG-03) + error cases,Text,Email verification is required to log in.,로그인을 위해 이메일 인증이 필요합니다.,Für die Anmeldung ist eine E-Mail-Verifizierung erforderlich.,,Se requiere verificación por correo electrónico para iniciar sesión.,,Per accedere è necessaria la verifica dell'e-mail.,,Une vérification par e-mail est requise pour se connecter.,,É necessária a verificação de e-mail para iniciar sessão.,,Common-txt-474 (shared)
+32,A,Email Verification (CL-LOG-03) + error cases,Text,Please enter the 6-digit verification code sent to john48@seegene.com.,john48@seegene.com로 발송된 인증번호 6자리를 입력해 주세요.,"Bitte geben Sie den 6-stelligen Bestätigungscode ein, der an john48@seegene.comgesendet wurde.",,"Por favor, introduzca el código de verificación de 6 dígitos enviado a john48@seegene.com.",,Inserisci il codice di verifica a 6 cifre inviato a john48@seegene.com.,,Veuillez saisir le code de vérification à 6 chiffres envoyé à john48@seegene.com.,,"Por favor, insira o código de verificação de 6 dígitos enviado para john48@seegene.com.",,Common-txt-475 (shared)
+33,A,Email Verification (CL-LOG-03) + error cases,Text,Verification Code,인증 번호,Bestätigungscode,,Código de verificación,,Codice di verifica,,Code de vérification,,Código de verificação,,Common-txt-78 (shared)
+34,A,Email Verification (CL-LOG-03) + error cases,Text,Enter a 6-digit verification code,인증번호 6자리 입력,6-stelligen Verifizierungscode eingeben,,Introducir código de verificación de 6 dígitos,,Inserire il codice di verifica a 6 cifre,,Saisir le code de vérification à 6 chiffres,,Inserir o código de verificação de 6 dígitos,,Common-txt-476 (shared)
+35,A,Email Verification (CL-LOG-03) + error cases,Button,Back to login,로그인 화면으로,Zurück zum Login,,Volver al inicio de sesión,,Torna al login,,Retour à la connexion,,Voltar ao início de sessão,,Common-btn-477 (shared)
+36,A,Email Verification (CL-LOG-03) + error cases,Text,The verification code does not match. Please try again. (N/5),인증번호가 일치하지 않습니다. (N/5),Der Bestätigungscode stimmt nicht überein. Bitte versuchen Sie es erneut. (N/5),,El código de verificación no coincide. Inténtelo de nuevo. (N/5),,Il codice di verifica non corrisponde. Riprova. (N/5),,Le code de vérification ne correspond pas. Veuillez réessayer. (N/5),,O código de verificação não corresponde. Tente novamente. (N/5),,Common-txt-480 (shared)
+37,A,Email Verification (CL-LOG-03) + error cases,Text,in $NN$ seconds,$NN$초 후 가능,in $NN$ Sekunden,,en $NN$ segundos,,tra $NN$ secondi,,dans $NN$secondes,,em $NN$ segundos,,Common-txt-478 (shared)
+38,A,Email Verification (CL-LOG-03) + error cases,Text,Resend limit exceeded,재발송 횟수 초과,Limit für erneutes Senden überschritten,,Límite de reenvíos excedido,,Limite di reinvio superato,,Limite de renvois dépassée,,Limite de reenvios excedido,,Common-txt-479 (shared)
+38.1,A,Second sentence of the alert when the verification limit is exceeded during sign-in,Message,"For secure usage, please log in again.",안전한 이용을 위해 다시 로그인해 주세요.,Für eine sichere Nutzung melden Sie sich bitte erneut an.,,"Para un uso seguro, por favor inicie sesión de nuevo.",,"Per un utilizzo sicuro, si prega di effettuare nuovamente l'accesso.",,"Pour une utilisation sécurisée, veuillez vous reconnecter.",,"Para um uso seguro, por favor faça login novamente.",,Common-txt-485 (shared)
+39,B,Validation messages - Email verification (CL-LOG-03),Text,Exceeded the maximum number of verification code inputs (5 times).,인증번호 입력 횟수(5회)를 초과했습니다.,Die maximale Anzahl der Eingaben des Bestätigungscodes (5 Mal) wurde überschritten.,,Se ha superado el número máximo de intentos del código de verificación (5 veces).,,È stato superato il numero massimo di tentativi del codice di verifica (5 volte).,,Le nombre maximal de saisies du code de vérification (5 fois) a été dépassé.,,O número máximo de tentativas do código de verificação (5 vezes) foi excedido.,,Common-txt-481 (shared)
+40,B,Validation messages - Email verification (CL-LOG-03),Text,Please request a new verification code.,인증번호를 다시 발급받아 주세요.,Bitte fordern Sie einen neuen Bestätigungscode an.,,"Por favor, solicite un nuevo código de verificación.",,Si prega di richiedere un nuovo codice di verifica.,,Veuillez demander un nouveau code de vérification.,,"Por favor, solicite um novo código de verificação.",,Common-txt-482 (shared)
+41,B,Validation messages - Email verification (CL-LOG-03),Text,The verification code has expired. Please request a new one.,인증번호가 만료되었습니다. 다시 발급해주세요.,Der Bestätigungscode ist abgelaufen. Bitte fordern Sie einen neuen an.,,El código de verificación ha caducado. Solicite uno nuevo.,,Il codice di verifica è scaduto. Richiedine uno nuovo.,,Le code de vérification a expiré. Veuillez en demander un nouveau.,,O código de verificação expirou. Solicite um novo.,,Common-txt-102 (shared)
+42,B,Validation messages - Email verification (CL-LOG-03),Text,A verification code has been sent to your email. (Resend N/5),입력하신 이메일로 인증번호가 발송되었습니다. (재발송 N/5),Ein Bestätigungscode wurde an Ihre E-Mail-Adresse gesendet. (Erneut senden N/5),,Se ha enviado un código de verificación a su correo electrónico. (Reenviar N/5),,Un codice di verifica è stato inviato alla tua email. (Invia di nuovo N/5),,Un code de vérification a été envoyé à votre adresse e-mail. (Renvoyer N/5),,Um código de verificação foi enviado para o seu e-mail. (Reenviar N/5),,Common-txt-483 (shared)
+,,,,,,,,,,,,,,,,
+Strings not in the language set,,,,,,,,,,,,,,,,
+"These strings are shown on the screens below but were not found in the language set (candidates for new strings). They have no red number on the images. ""Figma frame ID"" gives the name of the Figma frame that contains the string.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),Figma frame ID
+N13,A,Link button to resend the verification code,Button,,인증번호 재발송,,,,,,,,,,,CL-LOG-03
+N14,B,First sentence of the message when the verification limit is exceeded (similar key: Common-txt-484),Message,,인증 가능 횟수를 초과하여 계정이 비활성화되었습니다.,,,,,,,,,,,[공통] 유효성 메시지
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Email Verification (CL-LOG-03) + error cases,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Validation messages - Email verification (CL-LOG-03),,,,,,,,,,,,,,,,

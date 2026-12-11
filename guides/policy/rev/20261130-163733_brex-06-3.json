@@ -1,0 +1,13 @@
+{
+  "rev": "20261130-163733_brex-06-3",
+  "by": "최고관리자",
+  "at": "2026-11-30T16:37:33+09:00",
+  "note": "직접 수정(자동 기록): Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 / 규칙 11: Run 중 잠금 해제 후 Door를 열지 않아도 Paused 유지 (임시 정책 PV-0001을 결정으로) / 규칙 3: 5초 자동 잠금 · 다시 잠그는 기능 없음 → [Lock]으로 잠그고 자동 잠금 없음, Open인 채 [Lock]이면 Alert_048. 규칙 10: Door",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "eqp/POL-EQP-008.md",
+  "orig": true,
+  "auto": true
+}

@@ -5,6 +5,7 @@ Profile,,All,O,O,O,,TI-CPW-01-P / LI-CPW-01-P; 2026-10-30 결정,확정
 Exit (프로그램 종료·시스템 종료),,All,O,X,X,,Common UX COMM-3-a(1/2),확정
 Shut Down (시스템 종료),,All,X,O,O,,Common UX COMM-3-a(1/2),확정
 Dashboard,,All,O,O,O,,2026-10-30 결정,확정
+Dashboard(All),,All,O,O,O,T-IOS만,2026-12-03 요청자 답 (작업 기록 20261202-서보경-dashboard-all 질문 대기 Q2; 기존 화면 Service · Admin · User; Edit Display Name Popup 포함),확정
 Event History,,View,O,O,O,,Status Control·Note Writing이 모두 O라 View도 O,확정
 Event History,,Status Control,O,O,O,L-IOS만 (T-IOS는 조회),2026-10-30 결정; 2026-11-02 T-IOS 취소선 확인 (POL-EVT-002),확정
 Event History,,Note Writing,O,O,O,L-IOS만 (T-IOS는 조회),2026-10-30 결정; 2026-11-02 (POL-EVT-002),확정
@@ -20,7 +21,7 @@ Material Setup,,All,O,O,O,,2026-10-30 결정,확정
 Statistical Analysis,,All,O,O,O,T-IOS만,2026-10-30 결정,확정
 Statistical Analysis,,Error Rate Trend,O,X,X,T-IOS만,2026-11-02 (POL-EQP-010 규칙 5; POL-STA-001),확정
 Information,Program Info,All,O,O,O,,2026-10-30 결정,확정
-Information,Report,All,O,O,O,T-IOS만,2026-11-02 결정 (SM7; POL-SMP-004),확정
+Information,Run Report,All,O,O,O,T-IOS만,2026-11-02 결정 (SM7; POL-SMP-004); 2026-12-09 메뉴 이름 IA대로 (DS-0049),확정
 Setting,Policy Setting,All,O,O,X,T-IOS에서 설정·변경 / L-IOS는 View,2026-10-30 결정,확정
 Setting,Policy Setting,NC/PC Dispensing Order 영역,O,X,X,,TI/LI-STN-01; 정책서 Test Policy,확정
 Setting,Policy Setting,Sample Dispensing Options 영역,O,X,X,,TI/LI-STN-01; 정책서 Test Policy,확정
@@ -29,6 +30,7 @@ Setting,Protocol Setting,All,O,O,X,T-IOS에서 추가·변경·삭제 / L-IOS는
 Setting,System Setting,All,O,O,X,,2026-10-30 결정. Session Timeout 설정 포함 (계정 잠금 시간은 5분 고정, POL-ACC-007),확정
 Setting,Account Setting,All,O,O,X,,2026-10-30 결정,확정
 Setting,SMTP Setting,All,O,O,X,T-IOS만,2026-10-30 결정,확정
+Setting,LIS Setting,All,O,O,X,T-IOS만,2026-11-27 요청자 답 (작업 기록 20261127-서보경-lis-setting 질문 대기 Q1; POL-SYS-001 규칙 8 · 기존 화면 Service · Admin),확정
 Setting,Tube Setting,All,O,X,X,,2026-10-30 결정,확정
 Setting,Assay Pack Setting,All,O,X,X,,2026-10-30 결정,확정
 Instrument,,Management 조회,O,O,O,,T-IOS·L-IOS 모두. 2026-11-02 결정 (POL-EQP-009),확정

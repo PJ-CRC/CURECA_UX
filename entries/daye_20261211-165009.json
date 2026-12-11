@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-165009",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T16:50:09+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Run_tobe(완료) -대조중",
+  "frame": "LI-RUN-03 / LI-IVT-04-T-P",
+  "nodeId": "4335:4656",
+  "type": "",
+  "text": "Run Reagents Type 표기 · IVT-04 UI 합계 맞춤",
+  "note": "LI-RUN-03 Reagents type → Reagents Type (UX 화면 · Panel 1 · 2-1, UI 1920 · 1280, tobe MD). UI LI-IVT-04-T-P 남은 2,021 rxns → 2,010 rxns (UX 기준)",
+  "shot": "shots/daye_20261211-165009.jpg"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1115",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T17:18:02+09:00",
+  "from": "2026-12-03T17:17:28+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: POL-LOD-005 Empty Waste Bin (비움 처리) (J1115)",
+  "models": {
+    "claude-opus-5-5": 7
+  },
+  "calls": 7,
+  "input": 13,
+  "cacheWrite": 8837,
+  "cacheRead": 586185,
+  "output": 4250,
+  "total": 599285,
+  "usd": 0.273,
+  "workMin": 0.5
+}

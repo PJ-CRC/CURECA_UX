@@ -1,0 +1,133 @@
+Labs – Invitation tab,,,,,,,,,,,,,,,,
+"Screen ID: AD-LAB-05-T, AD-LAB-05-01-P  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+185,A,Invitation tab,Text,Lab / Client,소속,,,,,,,,,,,Admin-txt-170
+186,A,Invitation tab,Title / label,Invitation Status,초대 상태,,,,,,,,,,,Admin-title-215
+187,A,Invitation tab,Text,Pending,대기,,,,,,,,,,,Admin-txt-514
+188,A,Invitation tab,Text,Relationship Manager,검사실 담당자,,,,,,,,,,,Admin-txt-189
+189,A,Invitation tab,Button,Deny,거부,Ablehnen,,Denegar,,Nega,,Refuser,,Negar,,Common-btn-268 (shared)
+190,A,Invitation tab,Button,Approve,승인,Genehmigen,,Aprobar,,Approva,,Approuver,,Aprovar,,Common-btn-269 (shared)
+191,A,Invitation tab,Title / label,Invitation Requested,초대 요청일시,,,,,,,,,,,Admin-title-214
+192,A,Invitation tab,Title / label,Invitation Sent,초대링크 전송,,,,,,,,,,,Admin-title-216
+193,A,Invitation tab,Title / label,Approved,승인 수,,,,,,,,,,,Admin-title-227
+194,A,Invitation tab,Title / label,Denied,거부 수,,,,,,,,,,,Admin-title-228
+195,A,Invitation tab,Title / label,Link Expired,유효기간 만료 수,,,,,,,,,,,Admin-title-229
+196,A,Invitation tab,Title / label,Approve Invitation,초대 승인,Einladung genehmigen,,Aprobar invitación,,Approva invito,,Approuver l'invitation,,Aprovar convite,,Common-title-302 (shared)
+197,A,Invitation tab,Title / label,Data not Selected,사용자 미선택,Keine Daten ausgewählt,,Datos no seleccionados,,Dati non selezionati,,Données non sélectionnées,,Dados não selecionados,,Common-title-300 (shared)
+198,A,Invitation tab,Message,Please select user data(s).,사용자를 선택해주세요.,Bitte wählen Sie Benutzerdaten aus.,,Seleccione los datos de usuario.,,Selezionare i dati utente.,,Veuillez sélectionner les données utilisateur.,,Selecione os dados do usuário.,,Common-alt-txt-301 (shared)
+199,A,Invitation tab,Title / label,Deny Invitation,초대 거부,Einladung ablehnen,,Rechazar invitación,,Rifiuta invito,,Refuser l'invitation,,Recusar convite,,Common-title-298 (shared)
+200,A,Invitation tab,Text,Reason for denial,거부 사유,,,,,,,,,,,Admin-txt-217
+201,A,Invitation tab,Text,Please enter the reason for denial,거부 사유를 직접 입력해주세요,,,,,,,,,,,Admin-txt-220
+202,B,Send Invitations pop-up,Title / label,Send Invitaitons,초대 발송,,,,,,,,,,,Admin-title-296
+203,B,Send Invitations pop-up,Text,Please select hospital,병원을 선택해주세요,,,,,,,,,,,Admin-txt-13
+204,B,Send Invitations pop-up,Text,Please enter the department of treatment,진료과목을 검색해주세요,,,,,,,,,,,Admin-txt-191
+205,B,Send Invitations pop-up,Text,Enter email,이메일을 입력해주세요,,,,,,,,,,,Admin-txt-40
+206,B,Send Invitations pop-up,Text,Enter name,이름을 입력해주세요,,,,,,,,,,,Admin-txt-310
+207,B,Send Invitations pop-up,Text,Please enter the relationship manager,검사실 담당자를 검색해주세요,,,,,,,,,,,Admin-txt-248
+208,B,Send Invitations pop-up,Text,No data to display.,데이터가 없습니다.,,,,,,,,,,,Admin-txt-11
+209,B,Send Invitations pop-up,Text,You can only send invitations to ‘Clinician’ in this menu.,임상의 회원만 이 메뉴에서 추가할 수 있습니다.,,,,,,,,,,,Admin-txt-297
+210,B,Send Invitations pop-up,Text,"If you want to add ‘Lab Members’, please add users in Users Tab.",회원은 사용자 관리 탭의 사용자 추가 메뉴를 활용해주세요.,,,,,,,,,,,Admin-txt-298
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Invitation tab,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Send Invitations pop-up,,,,,,,,,,,,,,,,

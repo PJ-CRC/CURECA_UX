@@ -1,0 +1,28 @@
+{
+    "id":  "brex-gram-2_R002",
+    "kind":  "request",
+    "reqId":  "R002",
+    "reqType":  "요청",
+    "team":  "cureca",
+    "at":  "2026-12-07T13:25:20+09:00",
+    "from":  "2026-12-07T13:24:45+09:00",
+    "by":  "하승현",
+    "doneBy":  "Claude",
+    "pc":  "BREX_GRAM_2",
+    "fileKey":  "etCQFF3CTf1EA6C79d4BBf",
+    "fileName":  "UX AI TEST",
+    "page":  "Policy Setting_tobe(작업중)",
+    "frame":  "",
+    "nodeId":  "",
+    "text":  "이전 작업 이력이 있었는데 사라졌어.\n작업 WBAH-R025 부터하면 되는지 알려줘.",
+    "models":  {
+                   "claude-opus-5-5":  6
+               },
+    "calls":  6,
+    "input":  11,
+    "cacheWrite":  17145,
+    "cacheRead":  353037,
+    "output":  3250,
+    "total":  373443,
+    "usd":  0.2728
+}

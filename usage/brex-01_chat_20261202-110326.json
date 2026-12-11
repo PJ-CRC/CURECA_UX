@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261202-110326",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T11:03:26+09:00",
+  "from": "2026-12-02T11:01:35+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "H-1~H-4 고쳐줘",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 12
+  },
+  "calls": 12,
+  "input": 26,
+  "cacheWrite": 14986,
+  "cacheRead": 6133039,
+  "output": 11324,
+  "total": 6159375,
+  "usd": 1.5731
+}

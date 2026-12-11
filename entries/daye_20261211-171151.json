@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-171151",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T17:11:51+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Run_tobe(완료) -대조중",
+  "frame": "LI-IVT-03-T-P / LI-IVT-04-T-P",
+  "nodeId": "4657:10874",
+  "type": "",
+  "text": "Item details 팝업 진입 버튼 이름 [More]로",
+  "note": "LI-IVT-03-T-P · 04-T-P 디스크립션 0번 행과 tobe MD(호출되는 곳 · 디스크립션 0)의 [Item Details] 버튼을 [More] 버튼으로 바꿈",
+  "shot": "shots/daye_20261211-171151.jpg"
+}

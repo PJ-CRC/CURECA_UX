@@ -1,0 +1,39 @@
+{
+  "id": "brex-01_R018",
+  "kind": "request",
+  "reqId": "R018",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-09T15:35:31+09:00",
+  "from": "2026-12-08T10:29:35+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Tube Setting_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "아니 이전것을 복사하라는 것이 아니잖아. 메뉴 옮기기로 케이스3 로 진행해달라는 의미잖아요",
+  "models": {
+    "claude-opus-5-5": 361,
+    "<synthetic>": 1
+  },
+  "calls": 362,
+  "input": 691,
+  "cacheWrite": 1588582,
+  "cacheRead": 77202175,
+  "output": 387044,
+  "total": 79178492,
+  "usd": 35.8927,
+  "status": "완료",
+  "workMin": 56,
+  "stats": {
+    "sessions": 7,
+    "sizeCloses": 4,
+    "limits": 1,
+    "errors": 0
+  },
+  "screens": 1,
+  "case": "3"
+}

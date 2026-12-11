@@ -1,0 +1,18 @@
+Local filter and no-data states,,,,,,,,,,,,,,,,
+"Screen ID: CL-TRE  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+29,A,Local filter drop-down and no-data UI (CL-TRE Case 6),Text,No data available for the selected conditions.,선택한 조건에 대한 데이터가 없습니다.,Für die ausgewählten Bedingungen sind keine Daten verfügbar.,,No hay datos disponibles para las condiciones seleccionadas.,,Nessun dato disponibile per le condizioni selezionate.,,Aucune donnée disponible pour les conditions sélectionnées.,,Não há dados disponíveis para as condições selecionadas.,,Common-txt-31 (shared)
+,,,,,,,,,,,,,,,,
+Strings not in the language set,,,,,,,,,,,,,,,,
+"These strings are shown on the screens below but were not found in the language set (candidates for new strings). They have no red number on the images. ""Figma frame ID"" gives the name of the Figma frame that contains the string.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),Figma frame ID
+N7,A,Local filter drop-down and no-data UI (CL-TRE Case 6),Message,,선택한 검사 항목에 대한 데이터가 없습니다.,,,,,,,,,,,CL-TRE/Case6
+N8,A,Local filter drop-down and no-data UI (CL-TRE Case 6),Chart label,,의뢰 분석체 양성률,,,,,,,,,,,CL-TRE/Case6
+N9,A,Local filter drop-down and no-data UI (CL-TRE Case 6),Title / label,,양성 수,,,,,,,,,,,CL-TRE/Case6
+N10,A,Local filter drop-down and no-data UI (CL-TRE Case 6),Title / label,,단일 감염,,,,,,,,,,,CL-TRE/Case6
+N11,A,Local filter drop-down and no-data UI (CL-TRE Case 6),Title / label,,동시 감염,,,,,,,,,,,CL-TRE/Case6
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Local filter drop-down and no-data UI (CL-TRE Case 6),,,,,,,,,,,,,,,,

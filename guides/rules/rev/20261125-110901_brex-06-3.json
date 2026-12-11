@@ -1,0 +1,13 @@
+{
+  "rev": "20261125-110901_brex-06-3",
+  "by": "최고관리자",
+  "at": "2026-11-25T11:09:01+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): ID · 파일 이름 · 버전",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "../reference-rules/ids-and-files.md",
+  "orig": true,
+  "auto": true
+}

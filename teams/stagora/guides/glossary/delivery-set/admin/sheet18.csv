@@ -1,0 +1,131 @@
+Audit Log (Sprint 12.1 Fix),,,,,,,,,,,,,,,,
+"Screen ID: AD-AUL, AD-AUL-01-P  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+482,A,Audit Log (AD-AUL),Text,Today,오늘,,,,,,,,,,,Admin-txt-1091
+483,A,Audit Log (AD-AUL),Text,This week,이번 주,,,,,,,,,,,Admin-txt-1092
+484,A,Audit Log (AD-AUL),Text,Last 30 Days,최근 30일,,,,,,,,,,,Admin-txt-1093
+485,A,Audit Log (AD-AUL),Text,Key Metrics,핵심 지표,,,,,,,,,,,Admin-txt-1094
+486,A,Audit Log (AD-AUL),Text,Personal Data Views,개인정보 조회,,,,,,,,,,,Admin-txt-1095
+487,A,Audit Log (AD-AUL),Text,Edits,수정,,,,,,,,,,,Admin-txt-1096
+488,A,Audit Log (AD-AUL),Text,Deletions,삭제,,,,,,,,,,,Admin-txt-1098
+489,A,Audit Log (AD-AUL),Text,Operators,처리자,,,,,,,,,,,Admin-txt-1099
+490,A,Audit Log (AD-AUL),Text,Anomalies,이상행위,,,,,,,,,,,Admin-txt-1100
+491,A,Audit Log (AD-AUL),Text,Accounts to Review,주의 계정,,,,,,,,,,,Admin-txt-1101
+492,A,Audit Log (AD-AUL),Text,Organization,소속,,,,,,,,,,,Admin-txt-1102
+493,A,Audit Log (AD-AUL),Text,Item,항목,,,,,,,,,,,Admin-txt-1103
+494,A,Audit Log (AD-AUL),Text,Count,건수,,,,,,,,,,,Admin-txt-1104
+495,A,Audit Log (AD-AUL),Text,Daily Unmask Limit Exceeded,원문조회 한도 초과,,,,,,,,,,,Admin-txt-1105
+496,A,Audit Log (AD-AUL),Text,Late-Night Unmask,심야 원문조회,,,,,,,,,,,Admin-txt-1106
+497,A,Audit Log (AD-AUL),Text,5 Consecutive Login Failures,로그인 5회 연속실패,,,,,,,,,,,Admin-txt-1107
+498,A,Audit Log (AD-AUL),Text,Self Role Change,셀프 권한 변경,,,,,,,,,,,Admin-txt-1108
+499,A,Audit Log (AD-AUL),Text,Activity Details,상세 처리 내역,,,,,,,,,,,Admin-txt-1109
+500,A,Audit Log (AD-AUL),Text,Action type,처리 유형,,,,,,,,,,,Admin-txt-1110
+501,A,Audit Log (AD-AUL),Text,Enter operator’s ID,처리자의 아이디를 입력해주세요,,,,,,,,,,,Admin-txt-1111
+502,A,Audit Log (AD-AUL),Text,Target system,대상 시스템,,,,,,,,,,,Admin-txt-1116
+503,A,Audit Log (AD-AUL),Text,Data subject,정보 주체,,,,,,,,,,,Admin-txt-1118
+504,A,Audit Log (AD-AUL),Text,Access IP / Device,접근 IP / 단말,,,,,,,,,,,Admin-txt-1119
+505,A,Audit Log (AD-AUL),Text,Reason,사유,,,,,,,,,,,Admin-txt-1124
+506,A,Audit Log (AD-AUL),Text,Anomaly,이상행위,,,,,,,,,,,Admin-txt-1125
+507,A,Audit Log (AD-AUL),Text,View,개인정보 조회,,,,,,,,,,,Admin-txt-1112
+508,A,Audit Log (AD-AUL),Text,Edit,수정,,,,,,,,,,,Admin-txt-1113
+509,A,Audit Log (AD-AUL),Text,Export,다운로드,,,,,,,,,,,Admin-txt-1114
+510,A,Audit Log (AD-AUL),Text,Authentication,인증,,,,,,,,,,,Admin-txt-1115
+511,A,Audit Log (AD-AUL),Text,{김주현} and {2} others,{김주현} 외 {2}건,,,,,,,,,,,Admin-txt-1117
+512,A,Audit Log (AD-AUL),Text,Inquiry response,고객 문의 대응,,,,,,,,,,,Admin-txt-1045
+513,B,Audit Log – no data (AD-AUL Case 1),Text,Downloads,다운로드,,,,,,,,,,,Admin-txt-1097
+514,C,Log Details pop-up (AD-AUL-01-P),Text,Target Fields,대상 항목,,,,,,,,,,,Admin-txt-1126
+515,C,Log Details pop-up (AD-AUL-01-P),Text,Reason detail,상세 사유,,,,,,,,,,,Admin-txt-1127
+516,C,Log Details pop-up (AD-AUL-01-P),Text,Chrome,크롬,,,,,,,,,,,Admin-txt-1120
+516.1,C,Other browser name in Browser / Access IP / Device,Text,Safari,사파리,,,,,,,,,,,Admin-txt-1121
+516.2,C,Other browser name in Browser / Access IP / Device,Text,Edge,엣지,,,,,,,,,,,Admin-txt-1122
+516.3,C,Other browser name in Browser / Access IP / Device,Text,Firefox,파이어폭스,,,,,,,,,,,Admin-txt-1123
+517,C,Log Details pop-up (AD-AUL-01-P),Title / label,Success,성공,,,,,,,,,,,Admin-title-677
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Audit Log (AD-AUL),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Audit Log – no data (AD-AUL Case 1),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image C – Log Details pop-up (AD-AUL-01-P),,,,,,,,,,,,,,,,

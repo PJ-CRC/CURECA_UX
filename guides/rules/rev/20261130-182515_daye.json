@@ -1,0 +1,12 @@
+{
+  "rev": "20261130-182515_daye",
+  "by": "Claude",
+  "at": "2026-11-30T18:25:15+09:00",
+  "note": "공통 3-2 · 넘침 순서 · 마침 점검 7: Size 높이 규칙 대상을 Square · Chip · Dropdown · Combine Dropdown · Text Input · Tab으로 좁힘",
+  "base": "20261130-181658_daye",
+  "pc": "DAYE",
+  "req": "Size 높이 규칙이 Icon · Title처럼 Size가 아이콘 · 글자 크기인 컴포넌트까지 잡음 — 대상을 Common UX가 Size마다 높이를 정한 컴포넌트로 좁힘 (사용자 요청 2026-11-30)",
+  "jobId": "",
+  "file": "../flow/3-design.md",
+  "orig": true
+}

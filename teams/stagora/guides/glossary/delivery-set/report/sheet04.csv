@@ -1,0 +1,172 @@
+Patient Report – search and download reports,,,,,,,,,,,,,,,,
+"Screen ID: LR-PRT  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+1,A,Page header,Page description,Search and view comprehensive statistical reports.,종합 통계 리포트를 검색하고 조회합니다.,Umfassende statistische Berichte suchen und anzeigen.,,Busque y consulte informes estadísticos completos.,,Cerca e visualizza report statistici completi.,,Recherchez et consultez des rapports statistiques complets.,,Pesquise e consulte relatórios estatísticos abrangentes.,,LR-txt-25
+2,A,Search area,Tab / field label,Sample ID,검체 번호,Proben-ID,,ID de muestra,,ID campione,,ID d'échantillon,,ID da amostra,,LR-title-28
+3,A,Search area,Input guide,Type or paste (Ctrl+V) · One per line,입력 또는 붙여넣기(Ctrl+V) · 한 줄에 하나씩,Eingeben oder einfügen (Strg+V) · Eine pro Zeile,,Escriba o pegue (Ctrl+V) · Una por línea,,Digita o incolla (Ctrl+V) · Uno per riga,,Saisissez ou collez (Ctrl+V) · Un par ligne,,Escreva ou cole (Ctrl+V) · Um por linha,,LR-txt-30
+4,A,Search area,Tab,Test Classification,검사 구분,Testklassifizierung,,Clasificación de la prueba,,Classificazione del test,,Classification du test,,Classificação do teste,,LR-title-29
+5,A,Search area,Tooltip,"This local server is not connected to the LIS, so patient IDs and accession numbers are not available.",이 로컬 서버는 LIS와 연결되어 있지 않아 환자 ID와 접수 번호를 사용할 수 없습니다.,"Dieser lokale Server ist nicht mit dem LIS verbunden, daher sind Patienten-IDs und Auftragsnummern nicht verfügbar.",,"Este servidor local no está conectado al LIS, por lo que los ID de paciente y los números de acceso no están disponibles.",,"Questo server locale non è collegato al LIS, pertanto gli ID paziente e i numeri di accettazione non sono disponibili.",,Ce serveur local n'est pas connecté au LIS : les identifiants patients et les numéros d'enregistrement ne sont donc pas disponibles.,,"Este servidor local não está ligado ao LIS, pelo que os IDs de doente e os números de acesso não estão disponíveis.",,LR-txt-26
+6,A,Search area,Tooltip,Search by Sample ID.,검체 번호로 검색하세요.,Suchen Sie nach Proben-ID.,,Busque por ID de muestra.,,Cerca per ID campione.,,Recherchez par ID d'échantillon.,,Pesquise por ID da amostra.,,LR-txt-27
+7,A,Search area,Counter,Duplicate,중복,Duplikat,,Duplicado,,Duplicato,,Doublon,,Duplicado,,LR-txt-31
+8,A,Search area,Field label,Test Date,검사일,Testdatum,,Fecha de la prueba,,Data del test,,Date du test,,Data do teste,,LR-title-32
+9,A,Search area,Dropdown option,All Time,전체 기간,Gesamter Zeitraum,,Todo el periodo,,Tutto il periodo,,Toute la période,,Todo o período,,LR-txt-33
+10,A,Search area,Dropdown option,Today,오늘,Heute,,Hoy,,Oggi,,Aujourd'hui,,Hoje,,LR-txt-34
+11,A,Search area,Dropdown option,Last 7 Days,최근 7일,Letzte 7 Tage,,Últimos 7 días,,Ultimi 7 giorni,,7 derniers jours,,Últimos 7 dias,,LR-txt-35
+12,A,Search area,Dropdown option,Last 1 Month,최근 1개월,Letzter Monat,,Último mes,,Ultimo mese,,Dernier mois,,Último mês,,LR-txt-36
+13,A,Search area,Button,Search,검색,Suchen,,Buscar,,Cerca,,Rechercher,,Pesquisar,,Common-btn-139 (shared)
+14,A,Search summary,Label,Entered Sample IDs,입력한 검체 번호,Eingegebene Proben-IDs,,ID de muestra introducidos,,ID campione inseriti,,ID d'échantillon saisis,,IDs de amostra introduzidos,,LR-txt-37
+15,A,Search summary,Label,Found Sample IDs,조회된 검체 번호,Gefundene Proben-IDs,,ID de muestra encontrados,,ID campione trovati,,ID d'échantillon trouvés,,IDs de amostra encontrados,,LR-txt-38
+16,A,Search summary,Count label,Report,리포트,Bericht,,Informe,,Report,,Rapport,,Relatório,,LR-txt-39
+17,A,Search summary,Count label,Reports,리포트,Berichte,,Informes,,Report,,Rapports,,Relatórios,,LR-txt-40
+18,A,Search summary,Label,No Results,결과 없음,Keine Ergebnisse,,Sin resultados,,Nessun risultato,,Aucun résultat,,Sem resultados,,LR-txt-41
+19,A,Search summary,Label,Not Found,찾을 수 없음,Nicht gefunden,,No encontrado,,Non trovato,,Introuvable,,Não encontrado,,LR-txt-42
+20,A,Result list toolbar,Count,Total $N$,총 $N$건,Gesamt $N$,,Total $N$,,Totale $N$,,Total $N$,,Total $N$,,LR-txt-21
+21,A,Result list toolbar,Label,Rows per page,페이지당 행 수,Zeilen pro Seite,,Filas por página,,Righe per pagina,,Lignes par page,,Linhas por página,,LR-txt-47
+22,A,Result list toolbar,Option,$N$ Selected,$N$개 선택됨,$N$ ausgewählt,,$N$ seleccionados,,$N$ selezionati,,$N$ sélectionné(s),,$N$ selecionados,,LR-txt-48
+23,A,Result list toolbar,Option,All,전체,Alle,,Todos,,Tutti,,Tous,,Todos,,Common-txt-55 (shared)
+24,A,Result list toolbar,Button,Preview,미리보기,Vorschau,,Vista previa,,Anteprima,,Aperçu,,Pré-visualização,,Common-btn-255 (shared)
+25,A,Result list toolbar,Button,Download,다운로드,Herunterladen,,Descargar,,Scarica,,Télécharger,,Transferir,,Common-btn-159 (shared)
+26,A,Result list toolbar,Toast message,The download failed. Please try again.,다운로드에 실패했습니다. 다시 시도해 주세요.,Der Download ist fehlgeschlagen. Bitte versuchen Sie es erneut.,,No se pudo completar la descarga. Inténtelo de nuevo.,,Download non riuscito. Riprova.,,Le téléchargement a échoué. Veuillez réessayer.,,A transferência falhou. Tente novamente.,,LR-alt-txt-220
+27,A,Result list,Column name,Disease,Disease,Krankheit,,Enfermedad,,Malattia,,Maladie,,Doença,,Common-txt-60 (shared)
+28,A,Result list,Column name,Detected Analytes,검출 분석체,Nachgewiesene Analyten,,Analitos detectados,,Analiti rilevati,,Analytes détectés,,Analitos detetados,,LR-title-50
+29,A,Result list,Column name,Generated Date,리포트 생성일,Erstellungsdatum,,Fecha de generación,,Data di generazione,,Date de génération,,Data de geração,,LR-title-51
+30,A,Result list,Column name,Download Status,다운로드 상태,Downloadstatus,,Estado de descarga,,Stato del download,,Statut du téléchargement,,Estado da transferência,,LR-title-52
+31,A,Result list,Column name / button,Print,인쇄,Drucken,,Imprimir,,Stampa,,Imprimer,,Imprimir,,Common-txt-463 (shared)
+32,A,Result list,Cell value,Comprehensive Panel,종합 패널,Umfassendes Panel,,Panel integral,,Pannello completo,,Panel complet,,Painel abrangente,,LR-txt-53
+33,A,Result list,Cell value,Other Panels,기타 패널,Weitere Panels,,Otros paneles,,Altri pannelli,,Autres panels,,Outros painéis,,LR-title-5
+34,A,Result list,Cell value,Not Downloaded,미다운로드,Nicht heruntergeladen,,No descargado,,Non scaricato,,Non téléchargé,,Não transferido,,LR-txt-55
+35,A,Result list,Cell value,Downloaded $N$ times,$N$회 다운로드,$N$-mal heruntergeladen,,Descargado $N$ veces,,Scaricato $N$ volte,,Téléchargé $N$ fois,,Transferido $N$ vezes,,LR-txt-57
+36,A,Result list,Cell value,Downloaded once,1회 다운로드,Einmal heruntergeladen,,Descargado una vez,,Scaricato una volta,,Téléchargé une fois,,Transferido uma vez,,LR-txt-56
+37,B,Search area,Placeholder,Please enter the Sample ID,검체 번호를 입력해주세요.,Bitte geben Sie die Proben-ID ein,,Introduzca el ID de muestra,,Inserisci l'ID campione,,Veuillez saisir l'ID d'échantillon,,Introduza o ID da amostra,,LR-txt-58
+38,C,Sample IDs to check,Section title,Sample IDs to Check,확인이 필요한 검체 번호,Zu prüfende Proben-IDs,,ID de muestra por verificar,,ID campione da verificare,,ID d'échantillon à vérifier,,IDs de amostra a verificar,,LR-txt-43
+39,C,Sample IDs to check,Label,No Results (Not Available),결과 없음 (리포트 없음),Keine Ergebnisse (nicht verfügbar),,Sin resultados (no disponible),,Nessun risultato (non disponibile),,Aucun résultat (non disponible),,Sem resultados (não disponível),,LR-txt-44
+40,C,Sample IDs to check,Tooltip,No report is available for the selected test date.,선택한 검사일에 생성된 리포트가 없습니다.,Für das ausgewählte Testdatum ist kein Bericht verfügbar.,,No hay ningún informe disponible para la fecha de prueba seleccionada.,,Nessun report disponibile per la data del test selezionata.,,Aucun rapport n'est disponible pour la date de test sélectionnée.,,Não existe nenhum relatório disponível para a data de teste selecionada.,,LR-txt-60
+41,C,Sample IDs to check,Tooltip,"Check the test date, or search again after the report is generated.",검사일을 확인하거나 리포트가 생성된 후 다시 검색하세요.,"Überprüfen Sie das Testdatum oder suchen Sie erneut, nachdem der Bericht erstellt wurde.",,Compruebe la fecha de la prueba o vuelva a buscar cuando se haya generado el informe.,,Controlla la data del test oppure ripeti la ricerca dopo la generazione del report.,,Vérifiez la date du test ou relancez la recherche une fois le rapport généré.,,Verifique a data do teste ou pesquise novamente depois de o relatório ser gerado.,,LR-txt-61
+42,C,Sample IDs to check,Label,No Results (Invalid),결과 없음 (무효),Keine Ergebnisse (ungültig),,Sin resultados (no válido),,Nessun risultato (non valido),,Aucun résultat (non valide),,Sem resultados (inválido),,LR-txt-45
+43,C,Sample IDs to check,Tooltip,"All test results were invalid, so no report was generated.",모든 검사 결과가 무효(Invalid)여서 리포트가 생성되지 않았습니다.,"Alle Testergebnisse waren ungültig, daher wurde kein Bericht erstellt.",,"Todos los resultados de la prueba fueron no válidos, por lo que no se generó ningún informe.",,"Tutti i risultati del test non erano validi, pertanto non è stato generato alcun report.",,Tous les résultats du test étaient non valides : aucun rapport n'a donc été généré.,,"Todos os resultados do teste foram inválidos, pelo que não foi gerado nenhum relatório.",,LR-txt-66
+44,C,Sample IDs to check,Tooltip,Retest is required.,재검사가 필요합니다.,Ein erneuter Test ist erforderlich.,,Es necesario repetir la prueba.,,È necessario ripetere il test.,,Un nouveau test est nécessaire.,,É necessário repetir o teste.,,LR-txt-67
+45,C,Sample IDs to check,Label,No Results (Negative),결과 없음 (음성),Keine Ergebnisse (negativ),,Sin resultados (negativo),,Nessun risultato (negativo),,Aucun résultat (négatif),,Sem resultados (negativo),,LR-txt-46
+46,C,Sample IDs to check,Tooltip,The result is negative.,음성 결과입니다.,Das Ergebnis ist negativ.,,El resultado es negativo.,,Il risultato è negativo.,,Le résultat est négatif.,,O resultado é negativo.,,LR-txt-62
+47,C,Sample IDs to check,Tooltip,No report is generated for negative results.,음성 결과는 리포트가 생성되지 않습니다.,Für negative Ergebnisse wird kein Bericht erstellt.,,No se genera ningún informe para resultados negativos.,,Per i risultati negativi non viene generato alcun report.,,Aucun rapport n'est généré pour les résultats négatifs.,,Não é gerado nenhum relatório para resultados negativos.,,LR-txt-63
+48,C,Sample IDs to check,Tooltip,Check the Sample ID.,검체 번호를 확인하세요.,Überprüfen Sie die Proben-ID.,,Compruebe el ID de muestra.,,Controlla l'ID campione.,,Vérifiez l'ID d'échantillon.,,Verifique o ID da amostra.,,LR-txt-64
+49,C,Sample IDs to check,Tooltip,It must match exactly.,정확히 일치해야 합니다.,Sie muss genau übereinstimmen.,,Debe coincidir exactamente.,,Deve corrispondere esattamente.,,Il doit correspondre exactement.,,Tem de corresponder exatamente.,,LR-txt-65
+50,D,Result list,Empty state,No data available for the selected conditions.,선택한 조건에 대한 데이터가 없습니다.,Für die ausgewählten Bedingungen sind keine Daten verfügbar.,,No hay datos disponibles para las condiciones seleccionadas.,,Nessun dato disponibile per le condizioni selezionate.,,Aucune donnée disponible pour les conditions sélectionnées.,,Não há dados disponíveis para as condições selecionadas.,,Common-txt-31 (shared)
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Search results (list with reports),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Initial screen (before search),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image C – Search summary with Sample IDs to check,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image D – Search with no matching reports,,,,,,,,,,,,,,,,

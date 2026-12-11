@@ -1,0 +1,36 @@
+{
+  "id": "brex-06_R027",
+  "kind": "request",
+  "reqId": "R027",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-11T11:32:00+09:00",
+  "from": "2026-12-11T11:26:04+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Assay Pack_tobe(완료)",
+  "frame": "",
+  "nodeId": "",
+  "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=3851-72729&t=7PTNVBu9un7n1kkO-1\n이거랑\n\nhttps://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/1-2.-CURECA_%EA%B8%B0%ED%9A%8D-%EB%94%94%EC%9E%90%EC%9D%B8-%EC%9E%91%EC%97%85%EB%B0%A9-Part.2-?node-id=7149-392344&t=N2T7M0aNROWRkgfB-1\n이거 UI부분만 사용한 언어 비교해서\n다른것들만 추출해줘\n\n둘 중 어떤걸 반영할지 고를거야",
+  "models": {
+    "claude-opus-5-5": 19
+  },
+  "calls": 19,
+  "input": 40,
+  "cacheWrite": 100375,
+  "cacheRead": 1513817,
+  "output": 21113,
+  "total": 1635345,
+  "usd": 1.5282,
+  "status": "완료",
+  "workMin": 5.1,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

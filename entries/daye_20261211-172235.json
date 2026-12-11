@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-172235",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T17:22:35+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Run_tobe(완료) -대조중",
+  "frame": "LI-RUN-02 / LI-RUN-03",
+  "nodeId": "6043:57639",
+  "type": "",
+  "text": "Run 툴팁 범례 마침표 뺌 · Capacity 콜론 뺌",
+  "note": "툴팁 범례 3줄(Sufficient · Low · Insufficient)은 상태값이라 마침표 없음으로 정함: UX 새 툴팁 · Panel 5번 행(RUN-02 · 03), UI Description 4곳, tobe MD, 언어셋 LID-RUN-054 ~ 056 모두 뺌. UX 새 툴팁 [Capacity] 뒤 콜론 뺌 (디자인 그대로)",
+  "shot": ""
+}

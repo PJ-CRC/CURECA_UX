@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261208-101304",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-08T10:13:04+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "96-DWP_tobe(3단계 완료 > 대기)",
+  "frame": "LI-SPT-02-01/Case",
+  "nodeId": "5152:3509",
+  "type": "",
+  "text": "96-DWP Details C3 확인 반영 (LI-SPT-02-01/Case)",
+  "note": "4단계 사용자 확인 답 반영 (20261202-서보경-96-dwp): C3 맞음 - 풀린 C3 사용자 확인 라벨을 지움 (Case 1-1 그림은 그대로)",
+  "shot": "shots/daye_20261208-101304.jpg"
+}

@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-203943_brex-01",
+  "by": "Claude",
+  "at": "2026-12-03T20:39:43+09:00",
+  "note": "POL-SMP-012 PCR Plate 분주 규칙 새로 씀",
+  "base": "smp/POL-SMP-012.md",
+  "pc": "BREX_01",
+  "req": "PCR Plate 분주 규칙(한 판에 한 제품, 같은 종합 검사 단위 두 제품은 함께, 제품마다 대조, HPV28 A·B set)을 정책으로 — 2026-12-03 사용자(서보경) 대화 요청",
+  "jobId": "",
+  "file": "smp/POL-SMP-012.md",
+  "orig": true
+}

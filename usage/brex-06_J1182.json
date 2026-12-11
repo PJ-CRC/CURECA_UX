@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1182",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:34:02+09:00",
+  "from": "2026-12-04T10:33:40+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "화면 정의서: 케이스 (J1182)",
+  "models": {
+    "claude-opus-5-5": 4
+  },
+  "calls": 4,
+  "input": 8,
+  "cacheWrite": 6385,
+  "cacheRead": 344242,
+  "output": 2678,
+  "total": 353313,
+  "usd": 0.1735,
+  "workMin": 0.3
+}

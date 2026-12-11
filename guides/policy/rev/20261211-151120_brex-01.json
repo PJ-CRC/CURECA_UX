@@ -1,0 +1,14 @@
+{
+  "rev": "20261211-151120_brex-01",
+  "by": "서보경",
+  "at": "2026-12-11T15:11:20+09:00",
+  "note": "직접 수정(자동 기록): 예외: Closed인 Door의 개수를 표시하지 않는 화면을 Dashboard 전체 → L-IOS Dashboard(LI-DAS)만으로 좁힘. T-IOS Dashboard(TI-DAS)는 UI 화면대로 Open · Closed 개수를 모두 표시",
+  "base": "20261130-163733_brex-06",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "eqp/POL-EQP-001.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

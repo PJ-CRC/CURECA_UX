@@ -1,0 +1,26 @@
+{
+  "jobId": "J464",
+  "pc": "BREX_01",
+  "by": "서보경",
+  "at": "2026-12-10T09:32:55+09:00",
+  "status": "반영",
+  "note": "수정 요청 1건 등록: J465",
+  "scope": "spec",
+  "fileKey": "",
+  "revFrom": "20261207-181959_brex-01",
+  "text": "「TI-STN-06 SMTP Setting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): TI-STN-06 SMTP Setting · 디스크립션 · Alert · Confirm · Toast · 화면 예시 글자 · 화면 표기 글자 외 1곳\n「TI-STN-06 SMTP Setting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 디스크립션\n「TI-STN-06 SMTP Setting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · 화면 표기 글자\n「TI-STA-08-01 Event Trend - Chart」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리)\n「TI-STA-08-02 Event Trend - Table」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리)",
+  "copyOf": {
+    "pc": "BREX_06",
+    "jobId": "J1213",
+    "by": "최고관리자"
+  },
+  "items": [
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "POL-SYS-003 SMTP 연동",
+      "change": "TI-STN-06이 바뀐 대로 맞춘다: 규칙 2에 「Authentication Status가 Disable이면 User ID · Password 입력란과 [Verify]를 비활성화하고, 화면 진입 때나 User ID · Password를 바꿀 때는 검증 안내 메시지를 보여 주지 않음」을 더한다. 메타 alerts에 Alert_017 · Confirm_016(저장하지 않고 다른 메뉴로 이동할 때)을 더하고, 「변경 이력」에 한 줄 남긴다."
+    }
+  ]
+}

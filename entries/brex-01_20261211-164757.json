@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-164757",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T16:47:57+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Event History Ⓛ / Ⓣ ",
+  "frame": "TI · LI-EVT-02-P (2.1 2차 UI)",
+  "nodeId": "9129:69151",
+  "type": "",
+  "text": "Event History 알림 UI 표기 맞춤",
+  "note": "Type 값 Consumable → Inventory, High-throughput Extraction(1) → High-throughput Extraction (1). 1920 · Section 10 · 15 · 1280 프레임\n근거: Event History Tobe · UI 문구 대조 확정 6 · 7 · 8 · 9 · 11 · 19 · 20 · 22 · 26 · 27번 (2026-12-11)",
+  "shot": ""
+}

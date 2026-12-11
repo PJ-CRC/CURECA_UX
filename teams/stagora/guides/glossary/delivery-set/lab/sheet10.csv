@@ -1,0 +1,24 @@
+Syndromic Insights – Year-over-Year Change in Detection Rate,,,,,,,,,,,,,,,,
+"Screen ID: LA-SYN-T2  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+178,A,Year-over-Year Change in Detection Rate,Text,Year,연도,Jahr,,Año,,Anno,,Année,,Ano,,LA-txt-138
+179,A,Year-over-Year Change in Detection Rate,Text,Comparison Year,비교 연도,Vergleichsjahr,,Año de comparación,,Anno di confronto,,Année de comparaison,,Ano de comparação,,LA-txt-127
+180,A,Year-over-Year Change in Detection Rate,Text,$N$ years,$N$년,$N$ Jahre,,$N$ años,,$N$ anni,,$N$ ans,,$N$ anos,,LA-txt-124
+181,A,Year-over-Year Change in Detection Rate,Text,Jan.,Jan.,Jan,,Ene,,Gen,,Janv,,Jan,,LA-txt-130
+182,A,Year-over-Year Change in Detection Rate,Text,Feb.,Feb.,Feb,,Feb,,Feb,,Fév,,Fev,,LA-txt-129
+183,A,Year-over-Year Change in Detection Rate,Text,Mar.,Mar.,Mär,,Mar,,Mar,,Mars,,Mar,,LA-txt-133
+184,A,Year-over-Year Change in Detection Rate,Text,Apr.,Apr.,Apr,,Abr,,Apr,,Avr,,Abr,,LA-txt-125
+185,A,Year-over-Year Change in Detection Rate,Text,May.,May.,Mai,,May,,Mag,,Mai,,Mai,,LA-txt-134
+186,A,Year-over-Year Change in Detection Rate,Text,Jun.,Jun.,Jun,,Jun,,Giu,,Juin,,Jun,,LA-txt-132
+187,A,Year-over-Year Change in Detection Rate,Text,Jul.,Jul.,Jul,,Jul,,Lug,,Juil,,Jul,,LA-txt-131
+188,A,Year-over-Year Change in Detection Rate,Text,Aug.,Aug.,Aug,,Ago,,Ago,,Août,,Ago,,LA-txt-126
+189,A,Year-over-Year Change in Detection Rate,Text,Sep.,Sep.,Sep,,Sep,,Set,,Sept,,Set,,LA-txt-137
+190,A,Year-over-Year Change in Detection Rate,Text,Oct.,Oct.,Okt,,Oct,,Ott,,Oct,,Out,,LA-txt-136
+191,A,Year-over-Year Change in Detection Rate,Text,Nov.,Nov.,Nov,,Nov,,Nov,,Nov,,Nov,,LA-txt-135
+192,A,Year-over-Year Change in Detection Rate,Text,Dec.,Dec.,Dez,,Dic,,Dic,,Déc,,Dez,,LA-txt-128
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Year-over-Year Change in Detection Rate,,,,,,,,,,,,,,,,

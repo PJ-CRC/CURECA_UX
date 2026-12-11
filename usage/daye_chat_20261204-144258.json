@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261204-144258",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T14:42:58+09:00",
+  "from": "2026-12-04T14:38:25+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "L-IOS에서 이번에 고객의 요청사항으로 User manual을 빼고 가기로 했어 IA랑 Common UX랑 연관 문서들 다 업데이트 해줘",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 41
+  },
+  "calls": 41,
+  "input": 86,
+  "cacheWrite": 133794,
+  "cacheRead": 5687425,
+  "output": 25222,
+  "total": 5846527,
+  "usd": 2.7126
+}

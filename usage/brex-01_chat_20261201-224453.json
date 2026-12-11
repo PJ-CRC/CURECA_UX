@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261201-224453",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T22:44:53+09:00",
+  "from": "2026-12-01T22:41:12+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "그리고 이제 LIS 셋팅도 event history 처럼 디스크립션 다시 정밀 검토 진행해줘.",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 9
+  },
+  "calls": 9,
+  "input": 20,
+  "cacheWrite": 40113,
+  "cacheRead": 5740673,
+  "output": 21089,
+  "total": 5801895,
+  "usd": 1.8909
+}

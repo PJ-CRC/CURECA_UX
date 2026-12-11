@@ -1,0 +1,77 @@
+{
+  "jobId": "J1124",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-04T09:39:22+09:00",
+  "status": "반영",
+  "note": "수정 요청 8건 등록: J1126, J1127, J1128, J1129, J1130, J1131, J1132, J1133",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "POL-LOD-002 Load Materials (Dx Storage 적재)",
+      "section": "규칙",
+      "change": "규칙 12 「Tip/PCR Plate Storage · MB Tube Storage에는 [Remove]를 두지 않음」이 새 LI-TSS-DXI-03 · DXI-05([Remove] → MS_Confirm_028로 모든 항목 제거, 카운팅 차감)와 다릅니다. 규칙 13 「닫으면 저장 + Toast」도 새 정의는 변경 없음 · Done 비활성에서 닫으면 저장 없이 이동하고 MS_Toast_015를 보이지 않습니다. AS IS 화면(정책 정리 전)이니 정책을 바꿀지 확인해 맞춥니다(정책 변경이면 논의 대상으로)."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "POL-MAT-004 Remove",
+      "section": "규칙",
+      "change": "규칙 8의 「[Remove]를 두지 않음」 목록에 MB Tube Storage(DXI-03) · Tip/PCR Plate Storage(DXI-05)가 있는데, 새 화면 정의서는 두 화면 모두 [Remove](MS_Confirm_028, 모두 제거)가 있습니다. 목록에서 뺄지 · 「모두 제거」 방식으로 따로 적을지 확인해 맞춥니다(정책 변경이면 논의 대상으로)."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "POL-LOD-004 Cold Storage PCR Socket, Sealer Film, Cap 보충",
+      "section": "Sealer Film (DXI-07)",
+      "change": "규칙 11 「Storage를 물리적으로 닫아도 [Done]과 같음」을 새 LI-TSS-DXI-07의 닫을 때 3가지(변경 없음 → 저장 없이 이동 · Toast 없음 / Apply한 인덱스 있음 → MS_Toast_015 / 변경 있고 Apply 안 함 → MS_Alert_034)로 고치고, 규칙 9 MS_Confirm_018 조건에 「입력값이 있고」를 더합니다. 규칙 8 Toast는 MS_Toast_016으로 적을 수 있습니다."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "POL-LOD-004 Cold Storage PCR Socket, Sealer Film, Cap 보충",
+      "section": "Buffer Cartridge (DXI-08) (Teams 글 T06 · T11)",
+      "change": "규칙 17 · 18(과 문서 summary)의 버튼 이름 [Confirm refill]을 새 LI-TSS-DXI-08 · 언어셋 v0.06(LID-MAS-436)대로 [Confirm]으로 바꾸고, OK 저장 실패 시 MS_Alert_032를 적습니다."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "POL-LOD-004 Cold Storage PCR Socket, Sealer Film, Cap 보충",
+      "section": "Prep Tub (DXI-09) (Teams 글 T01)",
+      "change": "규칙 25의 [Confirm refill] · [Confirm all refills]를 새 LI-TSS-DXI-09 · 언어셋 v0.06(LID-MAS-436 · 441)대로 [Confirm] · [Confirm all]로 바꿉니다. [Confirm all]은 OK 시 모든 항목 Cap refill 완료, 저장 실패 시 MS_Alert_032도 맞춥니다."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "Flexible Extraction (맞춤형 핵산 추출)",
+      "section": "특성 · 제약",
+      "change": "3번 「보충한 뒤 [Confirm refill]로 알려 줌」의 버튼 이름을 새 LI-TSS-DXI-08대로 [Confirm]으로 바꿉니다."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "Consumable Storage (전처리 소모품 저장소)",
+      "section": "특성 · 제약",
+      "change": "6번 「보충한 뒤 [Confirm refill]로 알려 줌」의 버튼 이름을 새 LI-TSS-DXI-09대로 [Confirm]으로 바꿉니다."
+    },
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "Alert·안내 카탈로그",
+      "section": "7. MS 카탈로그 (2026-12-03 다시 정리)",
+      "change": "「MS_Confirm_028은 LI-TSS-DXI-03(Remove)이 부릅니다」에 새로 [Remove]가 살아난 LI-TSS-DXI-05를 더하고, 「MS_Alert_034 ~ 041을 부르는 다른 문서는 없습니다」를 MS_Alert_034는 LI-TSS-DXI-07(Apply 안 하고 닫음)이 부른다고 고칩니다(alert-catalog-ms.csv 행은 이미 DXI-03, 05 · DXI-07로 맞음)."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:214841",
+      "frame": "LI-TSS-DXI-05_A",
+      "change": "Page 14 DXI-03(340:212974 · 213051) · DXI-05(340:214841 · 214915 · 214998 · 215079)의 [Remove]가 MS_Confirm_023(고른 위치 제거) → MS_Alert_033으로 열립니다. 새 화면 정의서대로 MS_Confirm_028(모두 제거, Remove | Cancel) → MS_Alert_033으로 바꿉니다."
+    }
+  ]
+}

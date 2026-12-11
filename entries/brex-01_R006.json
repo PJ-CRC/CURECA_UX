@@ -1,0 +1,108 @@
+{
+  "id": "brex-01_R006",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-07T18:28:26+09:00",
+  "createdAt": "2026-12-01T15:33:25+09:00",
+  "by": "서보경",
+  "doneBy": "정다예",
+  "pc": "BREX_01",
+  "reqId": "R006",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Test Order_tobe(작업중-bk)",
+  "pageId": "4515:32500",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "Test Order 메뉴 옮겨줘\n이전 asis 페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-97051&t=OAli4FcnreqZfh0m-1",
+  "note": "이어 받아 끝남 — 정다예(DAYE) HVT8-R011에서 작업 기록 「20261201-서보경-test-order」을 마쳤습니다.\n케이스 3 · 3 ~ 4단계 · 20261201-서보경-test-order: 3단계 그리기를 마치고 기계 검사를 통과해, 4단계 사용자 확인 목록을 보여 드립니다.\n\n**[3단계에서 한 일]**\n- 세 화면을 모두 그렸습니다: Test Order (TI-TMG-01) · Resend Results to LIS (TI-TMG-01-P) · Test Order (LI-TMG-01)\n- TI-TMG-01-P: 패널 13줄, 변경 확인 라벨(C2 · C3)과 사용자 확인 목록을 넣었습니다.\n- LI-TMG-01: T를 복제한 뒤 L 차이만 바꿨습니다.\n  - L-IOS LNB · GNB, 검색 조건 한 줄(LIS Transmission 없음)\n  - Send Results (LIS) 열 · 노출 개수 · [Resend Results] 없음, 열 너비는 L 원본대로\n  - STAT 점은 L 원본대로 1 ~ 6행만\n- LI-TMG-01/Case: Case 1은 T 케이스를 복제했고, Case 2(Sample 상태값 표) · Case 3(Import / Export Popup)은 L 원본에서 따와 Inter로 바꿨습니다.\n- 그 밖에 고친 곳\n  - TI-TMG-01/Case가 기획 프레임과 겹쳐 있어 기획 프레임 아래 100px로 옮겼습니다.\n  - LI-TMG-01 #2-1에 `케이스 참고 : LI-TMG-01/Case > Case 2` 줄을 더했습니다(화면 MD → Figma).\n  - 용어 점검: TI-TMG-01-P #5 \"체크박스\" → Checkbox, L Case 2 표의 검체 · Prep 장비 · 바코드 → Sample · Prep 시스템 · Barcode\n  - LI-TMG-01 Date는 원본 너비(403)에서 기간 글자가 잘려 407로 넓혔습니다.\n- 사용자 확인 목록: 질문 대기 5 · 변경 확인 13(따로 확인할 것 13, 3단계에서 확인된 것 3)\n\n**[질문 대기]** 답을 정해 주실 것\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- | --- |\n| Q1 | TI · LI-TMG-01 #4 [Import] | 파일을 고른 뒤 일괄 등록 전에 다시 묻는 Confirm을 둘지 (Alert 카탈로그에 해당 Confirm 없음) | 두지 않음 / Confirm 둠 / 고객에게 물음 | | 두지 않음: 지금 그린 대로 바로 등록 · Confirm 둠: #4 [Import]에 Confirm 노출 줄과 카탈로그 새 Confirm 추가 · 고객에게 물음: 라벨 남김 |\n| Q2 | TI · LI-TMG-01 #2 | 조회 결과가 없을 때 리스트 안내 문구 (기존 화면에 없음) | No data / 문구 적어 주기 / 고객에게 물음 | | No data: #2에 `조회 결과 없을 시 문구 노출 : No data` 줄 추가 · 문구 적어 주기: 적어 주신 글로 추가 |\n| Q3 | TI · LI-TMG-01 #2-1 Canceled · STAT | 값이 있을 때의 표기 (기존 디스크립션에 없음) | 체크 아이콘 · 빨간 점 / 다른 표기 | 체크 아이콘 · 빨간 점 (기존 화면) | 체크 아이콘 · 빨간 점: #2-1에 표기 줄 추가 · 다른 표기: 알려 주신 표기로 화면 · 디스크립션 고침 |\n| Q4 | TI · LI-TMG-01 #1-3 Sample Type | 드롭다운 목록 순서 (Common UX는 풀네임 알파벳 오름차순, 풀네임 자료 없음) | 기존 순서 / 풀네임 오름차순 | | 기존 순서: 지금 그린 대로 · 풀네임 오름차순: 풀네임 자료를 받아 #1-3 목록 순서 고침 |\n| Q5 | TI-TMG-01 #2-1 Send Results (LIS) | Success · Failed 칩 색 (상태값 표에 없음) | Green · Red / 다른 색 | Green · Red (Status Base) | Green · Red: 지금 그린 대로 · 다른 색: 칩 색 고침 |\n\n**[변경 확인]** 맞는지만 봐 주실 것\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 근거 | 고를 것 |\n| --- | --- | --- | --- | --- | --- |\n| C1 | TI · LI-TMG-01 #1-5 Status | All, Ordered, Ready, Not Tested, Running, Completed, Failed | All, Ordered, Ready, Running, Completed, Failed, Not Tested | 상태값 표 순서 | 맞음 / 되돌림 |\n| C2 | TI · LI-TMG-01 #2-1, TI-TMG-01-P #2 | D.A.PC | D.A PC | 용어집 | 맞음 / 되돌림 |\n| C3 | TI · LI-TMG-01 #2-1, TI-TMG-01-P #2 Start Date/Time | Prep 장비에서 바코드 찍은 시간 | Prep 시스템에서 Sample Barcode를 읽은 시점 | POL-SMP-002, 답 Q6 | 맞음 / 되돌림 |\n| C4 | TI · LI-TMG-01 #2 제목 | Test order 리스트 | Test Order 리스트 | 용어집 | 맞음 / 되돌림 |\n| C5 | TI · LI-TMG-01 #2 정의 | 도킹된 상태의 검체 리스트 | 검사 접수된 Sample 전체 리스트(검사 항목 단위) | 반영 대기, 답 Q8 | 맞음 / 되돌림 |\n| C6 | TI-TMG-01 #0 · #2-1 | T-IOS를 통해 접수 · T-IOS에서 수신 | LIS에서 접수 · 수신 | 반영 대기, 답 Q5 | 맞음 / 되돌림 |\n| C7 | TI · LI-TMG-01 #4 [Import] | CSV (L은 .CVS) | .csv, 엑셀 파일 | POL-COM-006, 답 Q3 | 맞음 / 되돌림 |\n| C8 | TI-TMG-01 #4 [Export] | 윈도우 탐색기로 경로 지정 | 웹 브라우저 다운로드, .csv | POL-COM-006 · DS-0019, 답 Q2 | 맞음 / 되돌림 |\n| C9 | LI-TMG-01 #4 [Import] · [Export] | .CVS | .csv, [Export] 경로 · USB 저장 Popup 그대로 | POL-COM-006, 답 Q4 | 맞음 / 되돌림 |\n| C10 | TI · LI-TMG-01 #1-2 Product | 목록 11개 고정 | All, Assay Pack Setting에서 등록된 검사 항목 목록 (약어 알파벳 오름차순) | POL-TST-010, 답 Q7 | 맞음 / 되돌림 |\n| C11 | TI-TMG-01-P #0 | User Type 없음 | User Type : Service, Admin, User | 권한 표 | 맞음 / 되돌림 |\n| C12 | TI-TMG-01 #2-2 | 노출 개수 Dropdown 없음 | 노출 개수 Dropdown 추가 ({n} Items) | Common UX COMM-5-g | 맞음 / 되돌림 |\n| C16 | LI-TMG-01/Case | 번호 없는 두 조각 (Sample 상태값 표, Import / Export Popup) | Case 2 · Case 3 번호를 붙임 | 케이스 3 번호 규칙 | 맞음 / 되돌림 |\n\n**[반영한 항목]** 3단계에서 확인됨 (이상한 줄만 짚어 주세요)\n- C13 정렬 가능한 컬럼 항목 : 없음 (기존 화면에 정렬 아이콘 없음)\n- C14 페이지네이션 유형 : Type 1 Number (기존 화면)\n- C15 오타: Sen Results → Send Results, [Resend] → [Resend Results], Thinprep Surepath → Thinprep, Surepath\n\n**[모아 둔 질문]**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 추천 | 답마다 하는 일 |\n| --- | --- | --- | --- | --- | --- |\n| Q6 | TI-TMG-01 #2-2, TI-TMG-01-P #2-1 (요청자 확인 10) | 노출 개수 글자를 화면 표기 글자로 `{n} Items`로 적을지 | {n} Items / {n} items | {n} Items (기존 Popup) | {n} Items: 지금 적은 대로 · {n} items: 화면 · 화면 표기 글자를 소문자로 고침 |\n\n[확인 필요]\n- TI · LI-TMG-01 #2-1 라벨은 표 머리 글자 위에 걸쳐 있습니다(번호 표시 옆 5px 규칙, 왼쪽은 LNB라 옮길 곳 없음).\n- Resend 팝업(TI-TMG-01-P) #2의 \"T-IOS에서 수신되는\"은 그대로 두었고 5단계 반영 대기 후보입니다.\n\n규칙 점검: 3단계 「하지 않는 것」 · 마침 점검(1 ~ 20, 케이스 3의 14 ~ 16) 지킴 · 화면 나눠 그리기 안 함 - 이번 차례에 남은 것이 L 한 화면(T 복제)과 Popup 패널뿐이라 한 세션이 빠름\n\n작업 기준: basis 2026-12-01 15:34 · 작업규칙 CURECA 작업규칙 @수정본 · 정책서 정책서 @수정본 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 @수정본 · 화면 정의서 화면 정의서 @수정본)",
+  "shot": "shots/brex-01_R006.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-01_R006.jpg",
+      "nodeId": "4537:28970",
+      "frame": "TI-TMG-01"
+    },
+    {
+      "file": "shots/brex-01_R006-2.jpg",
+      "nodeId": "4539:1049",
+      "frame": "TI-TMG-01/Case"
+    },
+    {
+      "file": "shots/brex-01_R006-3.jpg",
+      "nodeId": "4537:29882",
+      "frame": "TI-TMG-01-P"
+    },
+    {
+      "file": "shots/brex-01_R006-4.jpg",
+      "nodeId": "4585:3023",
+      "frame": "LI-TMG-01"
+    },
+    {
+      "file": "shots/brex-01_R006-5.jpg",
+      "nodeId": "4588:2486",
+      "frame": "LI-TMG-01/Case"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "4537:28970",
+      "name": "TI-TMG-01"
+    },
+    {
+      "nodeId": "4539:1049",
+      "name": "TI-TMG-01/Case"
+    },
+    {
+      "nodeId": "4537:29882",
+      "name": "TI-TMG-01-P"
+    },
+    {
+      "nodeId": "4585:3023",
+      "name": "LI-TMG-01"
+    },
+    {
+      "nodeId": "4588:2486",
+      "name": "LI-TMG-01/Case"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-01T15:46:06+09:00",
+      "by": "서보경",
+      "q": "[1단계] Test Order 요건 목록과 반영 대기 항목 Q1 ~ Q9를 골라 주세요 (추천대로면 아래 버튼)",
+      "text": "Q1: 반영\nQ2: 웹 브라우저 다운로드\nQ3: .csv와 엑셀 모두\nQ4: 반영\nQ5: LIS에서\nQ6: Prep 시스템\nQ7: assay pack setting 통해 등록된 검사 항목 리스트를 불러온다고 정의해주면 될거 같아.\nQ8: 접수된 검체 전체\nQ9: 이대로 진행"
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-01T15:36:55+09:00",
+      "text": "R006(Test Order 메뉴 옮기기)는 1단계 요건 정리까지 마쳤고, 작업규칙이 정한 확인 지점이라 서보경 님의 답을 받으려고 「보류」로 두었습니다. Figma 작업 페이지는 아직 고치지 않았습니다. 그리기는 3단계에서 합니다.\n\n- **대상 화면 (모두 케이스 3, 기존 화면 다시 그리기):** Test Order(TI-TMG-01), Test Order(LI-TMG-01), Resend Results to LIS 팝업(TI-TMG-01-P).\n- **준비해 둔 것:**\n  - Figma 파일은 열리는 것을 확인했습니다. 작업 페이지 `Test Order_tobe(작업중-bk)`는 지금 비어 있습니다.\n  - 작업 기록 `work-logs/20261201-서보경-test-order.md`를 만들고 요청에 연결했습니다.\n  - 새 화면 정의 파일 3개를 빈 틀로 만들었습니다(`screens/tobe/test-management/`).\n- **같은 메뉴의 다른 작업:** 같은 Test Management 메뉴에 진행 중인 Test Status 작업(`20261201-서보경-test-status`)이 있지만 화면이 겹치지 않아 따로 진행합니다.\n- **Workbench에 올린 질문 9개:**\n  - Q1 ~ Q8은 대상 화면에 쌓여 있던 반영 대기 항목 16건을 이번에 어디까지 반영할지 묻습니다. 오타 · 표기, Import · Export 방식, 정보 출처 글, 아직 값이 정해지지 않은 항목입니다.\n  - 그 가운데 T-IOS [Export] 저장 방식은 반영 대기 항목끼리 서로 다르게 적혀 있습니다. 하나는 윈도우 탐색기, 이미 끝난 논의 DS-0019는 웹 브라우저 다운로드입니다. 그래서 DS-0019 쪽을 추천으로 올렸습니다.\n  - Q9는 이 요건 목록대로 2단계로 넘어갈지 묻습니다.\n- **추천대로 고르면 바로 2단계로 넘어갑니다.** 2단계에서는 대상 화면의 정책 · 기준데이터와 Alert를 대조합니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-01T15:53:56+09:00",
+      "text": "R006은 1 ~ 2단계를 마쳤고, 3단계에서 화면 정의 파일(화면 MD) 3개까지 썼습니다. Figma에는 아직 그리지 않았습니다. 대화가 30만 토큰을 넘어 「그리기 전 새 세션」 규칙대로 요청을 「대기」로 돌렸고, note 첫 줄을 `새 세션 · 3단계 그리기부터`로 적어 다음 차례는 새 세션이 받습니다.\n\n- **1단계 마침:** 서보경 님의 Q1 ~ Q9 답대로 반영 대기 항목 16건을 `작업 중`으로 바꾸고, 고른 값을 「변경 후」 칸에 채웠습니다.\n- **2단계 마침:** 대상 화면에 걸린 정책 7개와 기준데이터, Alert 카탈로그, 권한 · 모드 표를 대조했습니다.\n  - 고칠 정책은 없고 물을 것도 없어 묻지 않고 넘어갔습니다.\n  - 기존 화면이 정책과 다른 곳은 변경 확인 C1 ~ C11로 적었습니다.\n  - [Import] 일괄 등록 전 확인 창은 카탈로그에 없어 질문 대기 Q1로 남겼습니다.\n- **3단계 화면 MD:** `screens/tobe/test-management/`에 TI-TMG-01 · LI-TMG-01 · TI-TMG-01-P를 썼습니다.\n  - 그리면서 질문 대기 Q2 ~ Q4가 새로 생겼습니다(빈 목록 문구, Canceled · STAT 열 표기, Sample Type 순서).\n  - 변경 확인 C12 ~ C16을 더했습니다. 그중 T-IOS 노출 개수 드롭다운 추가(C12)와 L-IOS 케이스 프레임의 번호 없는 두 조각에 Case 2 · 3 번호를 붙인 것(C16)은 제가 정한 것이라, 4단계에서 확인받습니다.\n  - 노출 개수 글자를 `{n} Items`로 적은 것도 같은 차례에 물을 질문(요청자 확인 10)으로 남겼습니다.\n- **그대로 둔 곳:** Resend 팝업(TI-TMG-01-P)의 \"T-IOS에서 수신되는\" 글은 TI-TMG-01에서 고친 출처 오류와 같아 보입니다. 다만 이 화면에는 반영 대기 항목이 없어 그대로 두었고, 5단계 반영 대기 후보로 적었습니다.\n- **다음 세션:** 작업 기록 `20261201-서보경-test-order`의 이어 갈 곳 줄대로 Figma 자리 잡기(메뉴 단위 표시 · 보드 · 섹션)부터 그립니다. 그다음 마침 점검을 하고, 4단계 사용자 확인 목록(Q1 ~ Q4, C1 ~ C16)을 보여 드립니다.",
+      "cut": false
+    }
+  ],
+  "work": "20261201-서보경-test-order",
+  "handoff": {
+    "by": "정다예",
+    "pc": "DAYE",
+    "req": "R011",
+    "uid": "HVT8-R011",
+    "status": "완료",
+    "at": "2026-12-07T17:46:19+09:00"
+  },
+  "prevNote": null,
+  "uid": "JKSB-R006",
+  "case": "",
+  "takeover": null
+}

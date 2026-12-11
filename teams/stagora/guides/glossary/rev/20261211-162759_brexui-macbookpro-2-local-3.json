@@ -1,0 +1,13 @@
+{
+  "rev": "20261211-162759_brexui-macbookpro-2-local-3",
+  "by": "Claude",
+  "reqBy": "유병규",
+  "at": "2026-12-11T16:27:59+09:00",
+  "note": "표지: K13 날짜 26.12.11",
+  "base": "20261211-095537_anjongbeom-ui-macbookair-2-local",
+  "pc": "BREXui-MacBookPro-2.local",
+  "req": "언어셋 › 표지-STAgora-언어셋: 8.SecureUploader 시트에서 german, Spanish, italian, French, Portuguese 언어 번역해서 채워줘.",
+  "jobId": "J049",
+  "file": "language-set/sheet01.csv",
+  "orig": true
+}

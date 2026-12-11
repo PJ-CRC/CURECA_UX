@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261207-160925",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-07T16:09:25+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Common UX",
+  "frame": "COMM-3-a(1/2)",
+  "nodeId": "858:1600",
+  "type": "",
+  "text": "COMM-3-a(1/2) [더보기] 메뉴를 Dropdown/Item으로 바꿈",
+  "note": "[더보기] 노출 항목의 ⛔️ Item_Overflow Menu 2개(Profile · Logout)를 Dropdown/Item(Size L, Type Single, State Default, 너비 300)으로 바꿈. 줄 높이 42 → 40",
+  "shot": "shots/daye_20261207-160925.jpg"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1108",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T17:01:26+09:00",
+  "from": "2026-12-03T17:00:54+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: POL-MAT-003 신규 작업 Confirm (용도 전환, 위치 교체, 새 위치로 옮김) (J1108)",
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 6,
+  "cacheWrite": 4531,
+  "cacheRead": 455250,
+  "output": 4295,
+  "total": 464082,
+  "usd": 0.2132,
+  "workMin": 0.5
+}

@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_chat_20261125-161639",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-25T16:16:39+09:00",
+  "from": "2026-11-25T16:16:30+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "work-log.md 128줄은 또 뭐고 야 한 번에 말해",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 1
+  },
+  "calls": 1,
+  "input": 4,
+  "cacheWrite": 29,
+  "cacheRead": 192856,
+  "output": 1020,
+  "total": 193909,
+  "usd": 0.0592
+}

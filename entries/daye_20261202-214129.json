@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261202-214129",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T21:41:29+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Assay Pack_tobe(완료)",
+  "frame": "TI-STN-08 외 3개",
+  "nodeId": "3851:73201",
+  "type": "",
+  "text": "표 칸 정렬을 Align=Center로 옮김",
+  "note": "TI-STN-08 · TI-STN-08-P · LI-STN-08 · LI-STN-08-P: 글 정렬이 가운데였던 Table/Cell 220곳 · Table/Header Cell 34곳을 Align=Center로 바꿈. 체크박스 · Tag · 아이콘이 위에 얹힌 칸 100곳은 아래 깔린 자리 글 「Text」를 비움(가운데 정렬 뒤 비쳐 보여서).",
+  "shot": "shots/daye_20261202-214129.png"
+}

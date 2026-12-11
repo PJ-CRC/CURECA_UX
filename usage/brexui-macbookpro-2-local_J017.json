@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J017",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T13:26:10+09:00",
+  "from": "2026-12-08T13:25:52+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 6-1. 화면 수정 시 (J017)",
+  "models": {
+    "claude-opus-5-5": 2
+  },
+  "calls": 2,
+  "input": 4,
+  "cacheWrite": 1584,
+  "cacheRead": 296112,
+  "output": 2736,
+  "total": 300436,
+  "usd": 0.1266,
+  "status": "보류",
+  "workMin": 0.2
+}

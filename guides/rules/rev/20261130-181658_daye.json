@@ -1,0 +1,12 @@
+{
+  "rev": "20261130-181658_daye",
+  "by": "Claude",
+  "at": "2026-11-30T18:16:58+09:00",
+  "note": "공통 3-2 컴포넌트 · 넘침 순서 · 마침 점검 7: Size 속성 컴포넌트 높이는 Size Variant 원본 높이 그대로",
+  "base": "20261130-165730_daye",
+  "pc": "DAYE",
+  "req": "케이스 3에서 Common UX 컴포넌트 높이를 원본 요소 높이(40px)에 맞춰 Size M(38px)과 달라진 문제(LIS Setting TI-STN-04-01-T) — 높이는 Size Variant 그대로 (사용자 요청 2026-11-30)",
+  "jobId": "",
+  "file": "../flow/3-design.md",
+  "orig": true
+}

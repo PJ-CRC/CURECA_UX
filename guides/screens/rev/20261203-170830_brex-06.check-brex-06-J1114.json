@@ -1,0 +1,42 @@
+{
+  "jobId": "J1114",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-03T17:15:47+09:00",
+  "status": "반영",
+  "note": "수정 요청 3건 등록: J1115, J1116, J1117",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "POL-LOD-005 Empty Waste Bin (비움 처리)",
+      "change": "「예외」의 「예전 Confirm_021 · Alert_034를 MS 목록에 넣을지 다시 확인(MS9)」이 새 화면 정의서와 맞지 않습니다. 새 WBM · WBM-P는 MS_Toast_017(열림), MS_Alert_001(storage QR 외 코드) · MS_Alert_026(이동 중) · MS_Alert_027(다른 storage 열림), MS_Confirm_025(비움 확인) · MS_Alert_032(저장 실패)를 씁니다. 예외 줄을 정리하고 머리의 alerts: []를 이 ID로 채우며, 근거 「Material Setup 2차 페이지」를 작업방 MS_Empty Waste Bin 페이지로 맞춥니다."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "POL-INV-005 Waste Bin/Bottle 상태와 Fill Level",
+      "change": "머리의 alerts: [Confirm_021]은 예전 ID입니다. 비움 확인(규칙 5, [Confirm Empty])은 새 LI-TSS-WBM-P에서 MS_Confirm_025(Confirm Waste Bin/Bottle emptied?)입니다. MS_Confirm_025로 바꿀지 확인해 맞춥니다(inventory LI-IVT-05-T 화면 정의서는 아직 Confirm_021을 씀)."
+    },
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../alert/alert-catalog.md",
+      "change": "「7. MS 카탈로그」의 「MS_Alert_034 ~ 041, MS_Confirm_025, 028을 부르는 다른 문서는 없습니다」가 이제 맞지 않습니다. 새 LI-TSS-WBM-P 2 · 4가 MS_Confirm_025를 부르니 이 문장에서 MS_Confirm_025를 빼고 「WBM-P가 부름」으로 고칩니다(alert-catalog-ms.csv의 사용 화면 칸은 이미 WBM-P)."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:236092",
+      "frame": "LI-TSS-WBM",
+      "change": "Page 15 WBM 화면(표준형 340:236092 · 맞춤형 340:236836)의 스캔 목록이 「storage QR 스캔 → MS_Toast_017」 하나뿐입니다. 새 화면 정의서대로 storage QR 외 코드 → MS_Alert_001, 이동 중 storage → MS_Alert_026, 열린 상태에서 다른 storage QR → MS_Alert_027 스캔을 더합니다(WBM-P 저장 실패 MS_Alert_032는 필요하면)."
+    }
+  ]
+}

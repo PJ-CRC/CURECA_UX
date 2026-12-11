@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-104133_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T10:41:33+09:00",
+  "note": "Flexible Extraction (맞춤형 핵산 추출): 관련 정책 줄에 POL-MAT-004 더함",
+  "base": "20261204-103312_brex-06",
+  "pc": "BREX_06",
+  "req": "Flexible Extraction (맞춤형 핵산 추출): [정책서 반영] 「정책서」 정책서 수정(「Flexible Extraction (맞춤형 핵산 추출)」 Flexible Extraction 「특성 · 제약」 1을 DS-0043 결정대로 고쳤습니다.\n\n[고친 것]\n- 특성 · 제약 1: 「MB Tube Storage는 안의 BCR 장치가 위치를 읽어 관리하므로 [Remove]가 없음」 → 「MB Tube Storage는 [Remove]가 위치를 고르지 않고 MS_Confirm_028로 적재된 모든 항목을 제거함(카운팅 모두 차감, [Done] 때 반영)」. 뒤의 「스캔하면 바로 적재」는 그대로 (수정본 20261204-103312_brex-06)\n- 근거: 「POL-LOD-002 정의 · 규칙 12」 → 「POL-MAT-004 규칙 9 · POL-LOD-002 규칙 12」\n\n[참고]\n- 반영 대기 항목은 더하지 않음: 화면 정의서는 J1177 때 이미 결정대로임\n- Figma는 고치지 않았습니다.)에 맞게 고쳐 주세요. 「관련 정책」 줄에 POL-MAT-004가 없습니다. 특성 · 제약 1의 근거가 POL-MAT-004 규칙 9가 되었으니 「POL-MAT-004」를 더합니다.",
+  "jobId": "J1194",
+  "file": "modules/flexible-extraction.md",
+  "orig": true
+}

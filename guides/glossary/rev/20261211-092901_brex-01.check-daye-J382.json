@@ -1,0 +1,30 @@
+{
+  "jobId": "J382",
+  "pc": "DAYE",
+  "by": "정다예",
+  "at": "2026-12-11T09:36:56+09:00",
+  "status": "완료",
+  "note": "화면 0 · 문서 1 · 프로토타입 1 — 언어셋 수정(J204 · J207 · J209)과 alert-catalog.md 3절 정리를 보고 연관 항목 2개를 찾았습니다.\n\n[찾은 것]\n- 문서: 기준데이터 terms.csv — 「폐기함/폐액통 상태」 표준어가 LID-IVT-010 Korean 새 표기(Waste Bin/Bottle 상태)와 다름\n- 프로토타입: Assay Pack Setting — Module Code · Unit Code → Module Name · Unit Name (TI-STN-08-P, 344:31083)\n\n[참고]\n- 화면: 이 작업에 기준 파일(fileKey)이 없어 화면 목록은 만들지 않았습니다. 바뀐 화면은 반영 대기 목록에 이미 있습니다(pending/open.md 근거 J204 27줄 · J207 4줄 — J209의 LID-MAS-021 · 024 · 028 변경은 J207의 LTG-02-01 ~ 02-03 줄에 같이 들어 있음).\n- alert-catalog.md 3절: Alert_003 줄(삭제됐는데 화면이 부름)을 빼고 번호를 당긴 것. alert-catalog.csv Alert_003 줄은 이미 「사용 화면 이전 … (2026-12-11)」로 맞춰져 있고, 다른 문서에서 Alert_003(MS_Alert_003 제외)을 쓰는 곳은 없습니다.\n- 정책서 POL-LOD-001 ~ 004의 「Drawer Loading」은 옛 정책서 절 이름(sources)이라 LID-MAS-148 화면 글자 변경과 관계없습니다.\n- 언어셋 sheet07.csv(v0.05 목록 시트 원본)에는 옛 글(Lot · Carrier manual screen 등)이 남아 있지만, 언어셋 기준은 language-set/db 파일이라 넣지 않았습니다.\n- 화면 MD · 정책서의 「폐기함/폐액통 상태」는 status-values.csv 상태 분류 이름을 가리키는 것이라 넣지 않았습니다.",
+  "scope": "spec",
+  "fileKey": "",
+  "revFrom": "20261210-134839_brex-06",
+  "text": "「Inventory」 언어셋 inventory.md: LID-IVT-049 Korean 만료됨 · LID-IVT-010 Korean Waste Bin/Bottle 상태 (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Instrument」 언어셋 instruments.md: ref LID-IVT-010 Korean Waste Bin/Bottle 상태 (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Dashboard」 언어셋 dashboard.md: ref LID-IVT-010 Korean Waste Bin/Bottle 상태 (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Dashboard (All)」 언어셋 dashboard-all.md: ref LID-IVT-010 Korean Waste Bin/Bottle 상태 (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Tube Setting」 언어셋 setting-tube.md: STN-328 · 329 Size→Diameter, STN-495 · 496 Enter cap/body diameter (English · Korean만) (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Assay Pack Setting」 언어셋 setting-assay-pack.md: STN-421 · 422 Module/Unit Code→Name (English · Korean만) (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Information」 언어셋 information.md: LID-INF-037 줄 → ref LID-LOG-009 (미번역) (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Material Setup」 언어셋 material-setup.md: MAS-017 · 061 · 114 · 122 · 148 · 157 English · Korean, MAS-151 삭제 (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「언어셋 이력」 언어셋 history.md: 항목 이력 29줄 (클라이언트 수정 표기 내역 J199 반영) (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Material Setup」 Material Setup: Group PCR Reagent Kit 02-01 ~ 02-03 화면 나눔 반영(새 ID 9 · ref 3 · ID 변경 1), Group Lots 상세 버튼 Reset(J207 Q1) (요청: 언어셋 이력 · history.md: J206 이어서 - Q1: 이미지대로 Reset으로 설정. Group Lots 화면만 Remove에서 Reset으로 버튼명 변경 / Q2: IC Tube만 말하는 건지 뜻이 바뀐 3개의 다섯 언어가 뭔지 답해 / Q3: 계획대로 반영)\n「언어셋 이력」 항목 이력: J207 반영 24줄 (요청: 언어셋 이력 · history.md: J206 이어서 - Q1: 이미지대로 Reset으로 설정. Group Lots 화면만 Remove에서 Reset으로 버튼명 변경 / Q2: IC Tube만 말하는 건지 뜻이 바뀐 3개의 다섯 언어가 뭔지 답해 / Q3: 계획대로 반영)\n「Material Setup」 Material Setup: LID-MAS-021 · 024 · 028 영어 · 다섯 언어 번역 변경, 화면(CID) 02-01 ~ 02-03 기준으로 옮김 (J208 Q2: 번역도 같이 바꿈) (요청: 언어셋 이력 · history.md: J208 이어서 - Q2: 번역도 같이 바꿈)\n「언어셋 이력」 항목 이력: J209 반영 3줄 (요청: 언어셋 이력 · history.md: J208 이어서 - Q2: 번역도 같이 바꿈)\n「alert-catalog.md」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 3. 관리 페이지와 화면이 다른 곳",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "terms.csv",
+      "change": "상태값 「폐기함/폐액통 상태」 줄(쓰는 곳: 화면)의 표준어가 언어셋 LID-IVT-010 Korean 「Waste Bin/Bottle 상태」(J204, 클라이언트 수정 표기)와 다르다. 화면 한국어 표기를 따를지, 표준어는 그대로 두고 화면 라벨만 다르게 둘지 정해 맞춘다."
+    },
+    {
+      "type": "proto",
+      "proto": "assay-pack",
+      "name": "Assay Pack Setting",
+      "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+      "nodeId": "344:31083",
+      "frame": "TI-STN-08-P",
+      "change": "Storage Location Info의 라벨 「Module Code」 · 「Unit Code」를 「Module Name」 · 「Unit Name」으로 바꾼다(LID-STN-421 · 422, J204)."
+    }
+  ]
+}

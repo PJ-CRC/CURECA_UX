@@ -1,0 +1,13 @@
+{
+  "rev": "20261208-151635_anjongbeom-ui-macbookair-2-local-2",
+  "by": "안종범",
+  "at": "2026-12-08T15:16:35+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 표 내용",
+  "base": "20261208-102347_anjongbeom-ui-macbookair-2-local-4",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "req": "",
+  "jobId": "",
+  "file": "delivery-set/clinician/sheet01.styles.json",
+  "orig": true,
+  "auto": true
+}

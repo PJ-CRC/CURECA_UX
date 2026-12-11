@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261207-160936",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-07T16:09:36+09:00",
+  "from": "2026-12-07T16:06:51+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "* 1,2 번은 고쳐줘 * 3번 : Floating Button Type=Close는 Expend 선택 후 > 전체 화면이 되고 다시 원래 상태…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 21
+  },
+  "calls": 21,
+  "input": 44,
+  "cacheWrite": 25052,
+  "cacheRead": 7246820,
+  "output": 15484,
+  "total": 7287400,
+  "usd": 1.9596
+}

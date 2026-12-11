@@ -1,0 +1,13 @@
+{
+  "rev": "20261210-093611_brex-01",
+  "by": "Claude",
+  "reqBy": "서보경",
+  "at": "2026-12-10T09:36:11+09:00",
+  "note": "POL-SYS-003 SMTP 연동: 규칙 2에 인증 Disable 때 입력란 · [Verify] 비활성화와 검증 안내 미노출을 더하고 alerts에 Alert_017 · Confirm_016 추가",
+  "base": "20261209-175043_daye",
+  "pc": "BREX_01",
+  "req": "POL-SYS-003 SMTP 연동: [화면 정의서 반영] 「화면 정의서」 화면 정의서 수정(「TI-STN-06 SMTP Setting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): TI-STN-06 SMTP Setting · 디스크립션 · Alert · Confirm · Toast · 화면 예시 글자 · 화면 표기 글자 외 1곳\n「TI-STN-06 SMTP Setting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 디스크립션\n「TI-STN-06 SMTP Setting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · 화면 표기 글자\n「TI-STA-08-01 Event Trend - Chart」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리)\n「TI-STA-08-02 Event Trend - Table」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리))에 맞게 고쳐 주세요. TI-STN-06이 바뀐 대로 맞춘다: 규칙 2에 「Authentication Status가 Disable이면 User ID · Password 입력란과 [Verify]를 비활성화하고, 화면 진입 때나 User ID · Password를 바꿀 때는 검증 안내 메시지를 보여 주지 않음」을 더한다. 메타 alerts에 Alert_017 · Confirm_016(저장하지 않고 다른 메뉴로 이동할 때)을 더하고, 「변경 이력」에 한 줄 남긴다.",
+  "jobId": "J465",
+  "file": "sys/POL-SYS-003.md",
+  "orig": true
+}

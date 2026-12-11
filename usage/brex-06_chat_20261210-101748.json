@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_chat_20261210-101748",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T10:17:48+09:00",
+  "from": "2026-11-30T16:01:30+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "넣어줘",
+  "turns": 3,
+  "models": {
+    "claude-opus-5-5": 34
+  },
+  "calls": 34,
+  "input": 74,
+  "cacheWrite": 163164,
+  "cacheRead": 7794283,
+  "output": 25721,
+  "total": 7983242,
+  "usd": 3.3789
+}

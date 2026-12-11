@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-145350",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T14:53:50+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Dashboard_tobe(완료) - 대조완료",
+  "frame": "LI-DAS",
+  "nodeId": "4385:163",
+  "type": "",
+  "text": "LI-DAS 5-2 버튼 Door Control → Door + Door 아이콘",
+  "note": "Door Control 버튼 8개를 「Door」로 바꾸고 오른쪽 아이콘(Interface/Door, 디자인 LI-DAS와 같은 아이콘)을 켬. Frame 1 디스크립션 5-2 제목을 [Door] 버튼으로, 「구성 : Door 글자 + 오른쪽 Door 아이콘」 줄 더함\n근거: 요청자 결정 (2026-12-11) · 언어셋 LID-INS-007 → LID-INS-011",
+  "shot": "shots/brex-01_20261211-145350.jpg"
+}

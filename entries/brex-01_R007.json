@@ -1,0 +1,50 @@
+{
+  "id": "brex-01_R007",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-08T09:05:55+09:00",
+  "createdAt": "2026-12-02T11:09:02+09:00",
+  "by": "서보경",
+  "doneBy": "서보경",
+  "pc": "BREX_01",
+  "reqId": "R007",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Dashboard_tobe(완료)",
+  "pageId": "4195:41590",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "Program info 메뉴 옮겨줘\n이전 작업방: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-499739&t=OAli4FcnreqZfh0m-1",
+  "note": "종료 처리 — 더 하지 않고 닫았습니다 (서보경 · 완료된 작업).\n\n멈춤 — 서보경가 11:09에 멈췄습니다. 다시 하려면 「다시 진행」을 누르세요.",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-08T09:05:55+09:00",
+      "by": "서보경",
+      "q": "",
+      "text": "종료 처리 - 완료된 작업",
+      "close": true
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-02T11:09:47+09:00",
+      "text": "R007은 처리하지 않고 멈췄습니다. 사람이 Workbench에서 이 요청을 「멈추기」 해 두었습니다.\n\n- **중단 이유**: 「진행 중」으로 바꾸려 하자 서버가 「사람이 멈춘 요청입니다」로 거절했습니다. 규칙(`requests-more.md` 「사람이 멈춘 요청」)대로 요청의 상태와 note는 그대로 두었습니다.\n- **그 전에 한 일**: 규칙 문서와 작업규칙 진입 문서를 읽고, Figma 파일이 열리는지만 확인했습니다. Figma와 작업 기록은 고치지 않았습니다.\n- **다시 맡을 때 확인할 점**: 요청 글의 「이전 작업방」 링크는 프레임이 아니라 「Program Info_asis(작업중)」 페이지입니다. 이 페이지는 읽기만 하는 페이지이고, 고칠 수 있는 페이지는 「Dashboard_tobe(완료)」입니다. 「옮겨줘」가 그 페이지의 메뉴를 「Dashboard_tobe(완료)」로 옮기라는 뜻인지 요청자에게 물어야 할 수 있습니다.\n\n사람이 「다시 진행」을 누르면 이 요청을 다시 맡아 처음부터 처리합니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "JKSB-R007",
+  "case": "",
+  "takeover": null
+}

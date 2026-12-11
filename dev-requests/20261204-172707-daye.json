@@ -1,0 +1,21 @@
+{
+  "id": "20261204-172707-daye",
+  "at": "2026-12-04T17:27:07+09:00",
+  "pc": "DAYE",
+  "user": "정다예",
+  "os": "windows",
+  "version": "0.33.6",
+  "team": "cureca",
+  "from": "작업규칙_CURECA-3단계-다시쓰기",
+  "title": "requests-flow.md 규칙 점검 줄에서 없어진 「하지 않는 것」 빼기",
+  "problem": "CURECA 3단계를 다시 써서(flow/3-design.md v0.99, 2026-12-04) \"절차 공통: 하지 않는 것\" 절이 없어졌습니다. 이제 1 ~ 5단계 문서 어디에도 「하지 않는 것」 절이 없는데, 규칙 점검 줄은 아직 그 절을 지켰는지 적게 합니다.",
+  "fix": "docs/claude/requests-flow.md 48줄 「규칙 점검: 이번에 한 단계의 「하지 않는 것」 · 마침 점검 지킴」을 「규칙 점검: 이번에 한 단계의 마침 점검 지킴」으로 바꿉니다. docs/claude/requests.md 11줄의 「· 「하지 않는 것」」도 뺍니다(작업규칙이 우선인 목록).",
+  "files": [
+    "docs/claude/requests-flow.md",
+    "docs/claude/requests.md"
+  ],
+  "status": "반영함",
+  "reply": "수정 완료",
+  "doneAt": "2026-12-04T17:50:20+09:00",
+  "doneBy": "최고관리자"
+}

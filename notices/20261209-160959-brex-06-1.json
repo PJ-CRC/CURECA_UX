@@ -1,0 +1,12 @@
+{
+  "id": "20261209-160959-brex-06-1",
+  "at": "2026-12-09T16:09:59+09:00",
+  "to": "admin",
+  "team": "",
+  "kind": "agent",
+  "title": "유병규 PC 감시가 멈춰 있습니다",
+  "body": "BREXui-MacBookPro-2.local · Claude 로그인 필요 · 1시간째. 그 PC로 온 요청은 「대기」로 남습니다. 자세한 것은 개발 PC의 「감시 상태」에서 볼 수 있습니다.",
+  "link": "",
+  "from": "최고관리자",
+  "key": "agent:brexui-macbookpro-2-local:login:2026-12-09"
+}

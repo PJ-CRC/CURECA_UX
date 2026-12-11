@@ -1,0 +1,50 @@
+{
+  "id": "brex-06_R010",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-07T17:34:52+09:00",
+  "createdAt": "2026-11-27T16:33:05+09:00",
+  "by": "최고관리자",
+  "doneBy": "최고관리자",
+  "pc": "BREX_06",
+  "reqId": "R010",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Assay Pack  Setting_asis(완료)",
+  "pageId": "3763:73308",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "Assay Pack Setting 화면을 To Be 페이지에 처음부터 다시 그림\n이거 완료 처리해줘",
+  "note": "종료 처리 — 더 하지 않고 닫았습니다 (최고관리자).\n\n멈춤 — 최고관리자가 16:33에 멈췄습니다. 다시 하려면 「다시 진행」을 누르세요.",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-07T17:34:52+09:00",
+      "by": "최고관리자",
+      "q": "",
+      "text": "종료 처리",
+      "close": true
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-11-27T16:33:38+09:00",
+      "text": "R010은 처리하지 않았습니다. 「진행 중」으로 바꾸려 하자 서버가 「사람이 멈춘 요청입니다: R010」 오류를 돌려줬습니다. 규칙(`requests.md` 1단계)에 따라 바로 멈췄습니다.\n\n- **바뀐 것 없음:** 요청 상태, 작업 기록, Figma 모두 손대지 않았습니다.\n- **대상 작업 기록:** `.history/guides/work-logs/20261126-최고관리자-assay-pack.md`입니다. 4단계(UI팀에 넘길 것을 보여 줌)까지 진행됐고, 5단계 「완료」는 비어 있으며 `status: 진행 중`입니다.\n- **다시 하려면:** 사람이 Workbench에서 R010을 「다시 진행」으로 바꾸면 됩니다. 그러면 이 기록을 작업규칙의 5단계(완료) 절차대로 마무리합니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "BC4T-R010",
+  "case": "",
+  "takeover": null
+}

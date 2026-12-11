@@ -8,9 +8,9 @@ cids: [LI-TSS-WBM, LI-TSS-WBM-P, TI-IVT-05-T, LI-IVT-05-T]
 status: 확정
 version:
 date: 2026-11-03
-sources: [LI-TSS-WBM·WBM-P 디스크립션 (Material Setup 2차 페이지), policy/client-mode-matrix.csv, POL-INV-005, 2026-11-03 사용자 답변 (IV9, IV9-a, MS9 일부)]
+sources: [LI-TSS-WBM·WBM-P 디스크립션 (작업방 MS_Empty Waste Bin 페이지, 2026-12-03), policy/client-mode-matrix.csv, POL-INV-005, 2026-11-03 사용자 답변 (IV9, IV9-a, MS9 일부)]
 provisional: []
-alerts: []
+alerts: [MS_Toast_017, MS_Alert_001, MS_Alert_026, MS_Alert_027, MS_Confirm_025, MS_Alert_032]
 data: [glossary/module-units.csv]
 replaced_by:
 ---
@@ -30,11 +30,9 @@ replaced_by:
 
 ## 예외
 
-- 이 화면의 Alert·Confirm ID(예전 Confirm_021 Confirm Empty, Alert_034 이동 중)를 MS 목록에 넣을지는 사용자가 다시 확인하기로 함 (MS9)
-
 ## 근거
 
-- LI-TSS-WBM 1·3, LI-TSS-WBM-P 1 ~ 4 디스크립션 (Material Setup 2차 페이지, 2.1 2차)
+- LI-TSS-WBM 1·3, LI-TSS-WBM-P 1 ~ 4 디스크립션 (작업방 MS_Empty Waste Bin 페이지, 2026-12-03)
 - 2026-11-03 사용자 답변: IV9(T-IOS 비움 기능 없음, Waste Bin/Bottle 이름), IV9-a(Console Mode만, CA-0007), MS9(Door Control은 같은 UI에서 Waste Bin Door만)
 
 ## 변경 이력
@@ -44,3 +42,4 @@ replaced_by:
 | | 2026-11-03 | 최초 작성 | |
 | | 2026-11-12 | 용어 Service Mode → L-IOS Client Mode, TSS Mode → MS Mode, 데이터 경로 `policy/client-mode-matrix.csv` · `policy/client-mode.md` (규칙 뜻은 그대로) | DS-0001 (2026-11-12, 서보경) |
 | | 2026-11-25 | 참고에서 Main Mode 제공 여부 논의 줄을 지움 (Console Mode만으로 정함) | DS-0011 |
+| | 2026-12-03 | 예외의 「예전 Confirm_021 · Alert_034를 MS 목록에 넣을지 다시 확인(MS9)」 줄을 지움(새 화면 정의서가 MS 목록 ID를 씀). alerts에 MS_Toast_017(열림) · MS_Alert_001(storage QR 외 코드) · MS_Alert_026(이동 중) · MS_Alert_027(다른 storage 열림) · MS_Confirm_025(비움 확인) · MS_Alert_032(저장 실패)를 넣고, 근거 페이지를 작업방 MS_Empty Waste Bin 페이지로 맞춤 (규칙 문장은 그대로) | 화면 정의서 LI-TSS-WBM · LI-TSS-WBM-P (2026-12-03) |

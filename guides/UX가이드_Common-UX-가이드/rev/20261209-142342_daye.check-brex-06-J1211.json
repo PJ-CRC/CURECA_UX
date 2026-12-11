@@ -1,0 +1,13 @@
+{
+  "jobId": "J1211",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-10T09:21:25+09:00",
+  "status": "닫음",
+  "note": "작업 페이지에 빈 목록 안내 문구가 있는 화면이 없어 고칠 화면이 없습니다.\n\n[바뀐 규칙]\n- COMM-5-g Data Table: 빈 목록을 두 경우로 나눔 - 등록된 데이터가 없으면 Case 1 No Data(`No data available.`), 조회 · 검색 결과가 없으면 Case 2 No Results(`No results found.`). SB별 다른 문구는 그 SB에 적음 (20261207-160917_daye → 20261209-142342_daye)\n\n[참고]\n- 작업 페이지 「Instrument Ⓛ / Ⓣ _re 2」의 글 1,612개에서 No data · No result · 데이터가 없 · 결과가 없 · 조회된 · 검색된 · 내역이 없 문구를 찾았으나 0건 (77:442)\n- 빈 목록 상태를 따로 그린 화면이 없어 바꿀 문구가 없습니다. 앞으로 빈 목록 화면을 그릴 때 두 경우를 나눠 쓰면 됩니다.",
+  "scope": "",
+  "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+  "revFrom": "20261207-160917_daye",
+  "text": "「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 컴포넌트 고르는 법 · COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 컴포넌트 고르는 법 · COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 컴포넌트 고르는 법 · COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): COMM-5-g Data Table",
+  "items": []
+}

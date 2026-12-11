@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-132754",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T13:27:54+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Login Ⓛ / Ⓣ ",
+  "frame": "LI-LOG-02-P_1280",
+  "nodeId": "3050:32773",
+  "type": "",
+  "text": "Login 2.1 2차 디자인 화면 표기 글자 언어셋 맞춤",
+  "note": "Time remaining until unlock → Time Remaining Until Unlock (LID-LOG-026)\n근거: tobe 화면 MD · 언어셋 · UI 설계 3곳 대조 (2026-12-11) A번",
+  "shot": ""
+}

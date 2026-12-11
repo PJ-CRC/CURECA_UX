@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J031",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T15:09:22+09:00",
+  "from": "2026-12-08T15:09:03+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 1-4. 모든 문서는 변경 시 히스토리를 남긴다 (J031)",
+  "models": {
+    "claude-opus-5-5": 1
+  },
+  "calls": 1,
+  "input": 2,
+  "cacheWrite": 1464,
+  "cacheRead": 101176,
+  "output": 1031,
+  "total": 103673,
+  "usd": 0.0526,
+  "status": "완료",
+  "workMin": 0.2
+}

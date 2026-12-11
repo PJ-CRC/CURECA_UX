@@ -2,8 +2,8 @@
 cid: LI-TSS-LTG-02-01
 pair_cid:
 tl_relation: 단독
-title: Scan the IC tube
-path: Material Setup > Group Lots > Group PCR Reagent Kit > Scan the IC tube
+title: Scan the IC Tube
+path: IC reagent Setup > Group PCR Reagent Kit
 type: Page
 version: 2.0
 date: 2026-06-15
@@ -15,67 +15,71 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/?node-id=8440-141001
-figma_region: SH2-MS 얼럿 수정 테스트 (2026-11-03 기준)
+figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-260285
 ---
-# LI-TSS-LTG-02-01 Scan the IC tube
+# LI-TSS-LTG-02-01 Scan the IC Tube
 
-> 기존 화면(기존 작업방 SH2-MS-얼럿 수정 테스트 페이지, Ver 2.0)을 2026-11-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다. 다시 그릴 때는 `old-rules/screen-spec.md`를 따릅니다.
+> 기존 화면(작업방 `MS_Group Lots` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
-- L-IOS 전용. L-IOS Client Mode: Console Mode. Group PCR Reagent Kit Step 1
+- L-IOS 전용. L-IOS Client Mode: Console Mode. Group PCR Reagent Kit Step 1 (화면 글자는 PCR Box 스캔 단계, 패널의 화면 이름은 Scan the IC Tube 그대로)
 - 관련 정책: POL-INV-007 (`cids`에 있음), POL-MAT-002, POL-MAT-004, POL-MAT-009
-- 호출하는 화면: LI-TSS-CMP-01 (Remove), LI-TSS-LTG-02-02, MS_Alert_002, MS_Alert_003, MS_Alert_004, MS_Alert_005, MS_Alert_006, MS_Alert_032
-- 다른 프레임: 없음
+- 호출하는 화면: LI-TSS-LTG-02-02 (스캔 정상 · Next), MS_Confirm_024, MS_Confirm_030, MS_Alert_001, MS_Alert_003
+- 다른 프레임: 없음. 같은 페이지의 `LI-TSS-LTG-02-02` 프레임(365:260035, 패널 CID는 02-01)은 PCR Box 구성품 스캔 화면이라 LI-TSS-LTG-02-02로, Lot 확인 프레임(365:260455)은 LI-TSS-LTG-02-03으로 옮김(2026-12-03 결정)
+- 취소선(제거됨): 「#」 스캔 가능 항목의 ", IC Tube", 1 정상 (1-1) · ㄴ CMP-01 Remove 줄, 오류 Case 1 중복 스캔(MS_Alert_002) · Case 3 폐기(MS_Alert_004) · Case 5 IC Tube 없는 PCR Box(MS_Alert_006)
+- 디스크립션이 가리키지 않는 섹션: `LTG 플로우 (Group Lots)` ([365:259217](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-259217))
 
 ## 기존 화면
 
 ### 화면 글자
 
-- (GNB·LNB는 L-IOS 공통, `_menu.md` 참고)
+- (GNB) Network Status | Instrument | T-IOS | D.A PC | Running | Event | Error | 3 | Warning | 2 | 2026-04-10 11:30 | Group Lots
+- (LNB) LIOS | Dashboard | Equipment | RUN | Sample | Material Setup | Group Lots | Prepare Carrier | Load Materials | Setting | Contact us | Terms & Conditions | Keira Knightley
 - Group PCR Reagent Kit
-- (Step 표시) STEP 1 Scan the IC tube | STEP 2 Confirm the IC setup. 같은 자리에 "Scan the Tub barcode | Scan the MB barcode | Scan the PK barcode | Confirm the mapping | STEP 3 | STEP 4" 글자가 겹쳐 남아 있음
-- Scan the barcode on the PCR box. / Scan the IC tube barcode in the PCR box. / When Lot grouping is complete, click the [Done] button below.
-- Group PCR Reagent Kit details | Remove
-- PCR box | IC tube
-- Done
+- STEP 1 | STEP 1 | Scan the PCR Box | Scan the Tub barcode | STEP 2 | Scan the MB barcode | STEP 2 | Scan the reagents | STEP 3 | Scan the PK barcode | STEP 3 | Confirm the Lot grouping | STEP 4 | Confirm the mapping
+- Scan the barcode on the PCR Box. / Once the scan is complete, you will be taken to the next screen.
+- PCR Box
+- Next
 
 ### 사용 컴포넌트
 
-Description Number (4), Divider (2), layout/spacing (2), Frame (1), Button/Tertiary_1Button_28 (1), Button/Secondary_1Button_44 (1)
+Icon/Sample (6), Arrow/Chevron_Down (4), Button/Secondary_1Button_44 (2), Description Number (2), Frame (1), Arrow/Chevron_Up (1), profile (1), Layout/Align_Right_05_Solid (1)
 
 ### 디스크립션 (원문)
 
-#### 1. PCR box, IC Tube 스캔
+#### #. 데이터 저장 X & 메뉴 이탈
 
-- 정상)
-  - (1-1) 해당 항목 활성화
+- MS_Confirm_024 팝업 노출
+  - ‘Group PCR Reagent Kit’ 모든 Step에 적용
+- 스캔 가능 항목
+  - PCR Box~~, IC Tube~~
+    - 해당 항목 외, 스캔 시 → MS_Alert_001 팝업 노출
+
+#### 1. PCR Box~~, IC Tube~~ 스캔
+
+- 정상) [LI-TSS-LTG-02-02] 화면으로 이동
+  - ~~(1-1) 해당 항목 활성화~~
+    - ~~ㄴ [LI-TSS-CMP-01] > 항목 Remove 시, 해당 항목 비활성화~~
 - 오류)
-  - Case 1) 스캔한 reagent을 중복 스캔한 경우
-    - ㄴ MS_Alert_002 팝업 노출
-  - Case 2) 유효기간이 만료된 reagent을 스캔한 경우
+  - ~~Case 1) 스캔한 reagent을 중복 스캔한 경우~~
+    - ~~ㄴ MS_Alert_002 팝업 노출~~
+    - ~~ㄴ 이미 스캔한 종류의 다른 시약 스캔 포함~~
+  - Case 1) 유효기간이 만료된 PCR Box를 스캔한 경우
     - ㄴ MS_Alert_003 팝업 노출
-  - Case 3) Lot(라뜨) 구성을 완료한 PCR box or IC tube를 다시 스캔하는 경우
-    - ㄴ MS_Alert_005 팝업 노출
-  - Case 4) IC tube가 없는 PCR box를 스캔한 경우
-    - ㄴ MS_Alert_006 팝업 노출
-  - Case 5) 폐기된 reagent을 스캔한 경우
-    - ㄴ MS_Alert_004 팝업 노출
+  - ~~Case 3) 폐기된 reagent을 스캔한 경우~~
+    - ~~ㄴ MS_Alert_004 팝업 노출~~
+  - Case 2) Lot grouping 완료한 PCR Box를 다시 스캔한 경우
+    - ㄴ MS_Confirm_030 팝업 노출
+  - ~~Case 5) IC Tube가 없는 PCR Box를 스캔한 경우~~
+    - ~~ㄴ MS_Alert_006 팝업 노출~~
 
-#### 2. [Remove] 버튼
-
-- 디폴트 : 비활성화
-- 활성화 조건 : (1-1) 항목 중 1개 이상 스캔 시, 활성화
-- 선택 시 → [LI-TSS-CMP-01] 팝업 노출
-
-#### 3. [Done] 버튼
+#### 2. [Next] 버튼
 
 - 디폴트 : 비활성화
-- 활성화 조건 : ① PCR box & IC tube 스캔 시, 활성화
-- 선택 시 → 아래 항목 반영
-  - PCR box & IC tube 데이터 저장
-  - [LI-TSS-LTG-02-02] 화면으로 이동
-- 저장 실패 시
-  - ㄴ MS_Alert_032 팝업 노출
+- 스캔 시 → (2-1)과 동일하게 변경 & [LI-TSS-LTG-02-02] 화면으로 이동
+
+#### 2-1. Scan
+
+- (패널 아래 버튼 모양 예시, 글 없음) Button/Primary_1Button_52 · 로딩 아이콘(Interface/Loading) + "Scan"
 
 ### 케이스
 

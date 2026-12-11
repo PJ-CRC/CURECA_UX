@@ -1,0 +1,13 @@
+{
+  "rev": "20261208-155132_anjongbeom-ui-macbookair-2-local",
+  "by": "Claude",
+  "reqBy": "안종범",
+  "at": "2026-12-08T15:51:32+09:00",
+  "note": "4-b. 전달용 언어셋 제작: 없는 문장 표 맨 오른쪽 칸 이름을 Figma frame ID로, 칸에는 노드 ID 대신 프레임 이름",
+  "base": "20261208-153652_anjongbeom-ui-macbookair-2-local",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "req": "4-b. 전달용 언어셋 제작: 화면에는 존재하지만, 언어셋에서 찾지 못한 문구가 존재할 때, 추가되는 테이블의 맨 우측 컬럼 이름을 'Figma frame ID'로 지정하고, cell에는 Node id가 아닌 해당 frame 이름을 작성하도록 지침을 설정해",
+  "jobId": "J278",
+  "file": "4-b. 전달용 언어셋 제작.md",
+  "orig": true
+}

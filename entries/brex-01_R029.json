@@ -1,0 +1,42 @@
+{
+  "id": "brex-01_R029",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-11T13:23:54+09:00",
+  "createdAt": "2026-12-11T13:20:53+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "R029",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Dashboard_tobe(완료) - 대조완료",
+  "pageId": "4195:41590",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "JKSB-R028이 작업에서 전체가 아니라 Dashborad만 확인해줘",
+  "note": "작업규칙 CURECA 작업규칙대로 처리 (질문 · 자료 찾기, 흐름 없음) — Dashboard(TI-DAS · LI-DAS)만 Figma · tobe 화면 MD · 언어셋 DB · Alert 카탈로그로 대조했습니다. 기획 화면 · MD · 언어셋은 모두 맞고, 페이지 오른쪽 UI 디자인 화면 2개에 다른 글자가 12가지 있습니다. 아무것도 고치지 않았습니다.\n\n**[맞음]**\n- tobe 화면 MD 「화면 표기 글자」 ↔ 언어셋: TI-DAS 76개 · LI-DAS 83개 Language ID를 글자 하나씩 맞춰 봄 — 다른 곳 없음 (R027에서 바꾼 LID-DAS-044 ~ 049 포함)\n- 기획 화면(TI-DAS 4385:157 · Case 4392:2458, LI-DAS 4385:163 · Case 4395:1864) ↔ MD: 글자 모두 맞음 (줄바꿈만 다름)\n- LI-DAS Case 2 Popup 6개(Confirm_013 · 014, Alert_021 · 022 · 023 · 056) ↔ Alert 카탈로그: 제목 · 본문 · 버튼 모두 맞음\n\n**[UI 디자인 화면만 다름]** (TI-DAS 5970:2245 · LI-DAS 5970:3641, 둘 다 같음)\n- 영역 6 제목: `Requirements  for Run Completion` (공백 2칸) → MD · 언어셋 `Inventory Status` (LID-DAS-027)\n- 영역 6 한 행: `Erforderliche Menge` (독일어) → `Required Qty` (LID-RUN-031)\n- 영역 6 수량: `384 (4 DWP)` · `270 (3 sets)` · `80 (2 racks)` → `380 rxns (4 DWPs)` · `270 rxns (3 sets)` · `80 ea (2 racks)` (단위 rxns · ea 빠짐, UX가이드 4-b)\n- Module 이름이 예전 것: `Prep Consumable Storage` → `Consumable Storage`, Module 열 `Sample Preparation` → `Sample Pre-treatment` (DS-0004, 11-18에 바뀜)\n- Event Tooltip: `[HT Extraction(3)]` → `[Flexible Extraction (3)]`\n- `BB TUB … EB TUB` → `BB Tub … EB Tub`, `Not tested` → `Not Tested` (LID-DAS-019)\n- 시간: `7 h 51 m` → `07h 51m` (LID-TMG-028), `Total Batches 5` · `07:04` → `Total Batches : 3` · `07 : 04`\n- 괄호 앞 공백: `High-throughput Extraction(1)` → `High-throughput Extraction (1)`\n- LI-DAS 도어 버튼: `Door` → `Door Control` (LID-INS-007)\n- TI-DAS 도어 상태 `Closed`는 MD에 없음(MD는 `Open`만), 열 머리 `Status` · `Door Status`는 UI 디자인에 글자로 없음\n\n**[언어셋 ↔ MD]**\n- 언어셋에 CID TI-DAS / LI-DAS로 달린 머리(Top Navigation) 글자 4개가 MD 「화면 표기 글자」에 없음: `Instrument` (LID-EVT-005) · `Shut Down` (LID-LOG-028) · `Admin` (LID-STN-076) · `User` (LID-STN-075)\n\n**[확인 필요]**\n- C1 UI 디자인 화면은 UI팀 작업이라 저장소 · 기획 화면 기준으로 UI팀에 전달할지 정해 주세요. 이번 요청은 확인만 했습니다.\n- C2 위 머리 글자 4개를 Dashboard MD에 넣을지(공통 머리라 빼 둘지) 화면 담당자가 정하면 됩니다.\n- C3 참고: Common UX 가이드 도어 표에도 예전 이름 `Prep Consumable Storage` · `Sample Preparation`이 남아 있습니다.\n\n**[대조 방법]**\n- MD 각 행을 ` · `로 나눠 Language ID와 순서대로 1:1 비교 (단위 행은 단어 ID 7개로 나뉘어 있어 단어로 확인)\n- Figma는 보이는 TEXT만, 디스크립션 패널 · 버전 · 변경 내역 · 케이스 띠 제외. 예시 숫자 · 날짜 값은 대조에서 뺌\n- 결과 표: `tmp/Dashboard화면표기-점검-20261211.csv` (16행)\n\n규칙 점검: 질문 · 자료 찾기라 단계 흐름 없음, 저장소 · Figma 고치지 않음",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-11T13:24:03+09:00",
+      "text": "R029 처리를 마치고 「완료」로 올렸습니다. R028 점검을 Dashboard(TI-DAS · LI-DAS)로 좁혀 다시 대조했고, 파일은 아무것도 고치지 않았습니다.\n\n**맞는 것**\n- **화면 MD ↔ 언어셋**: TI-DAS의 Language ID 76개, LI-DAS의 83개를 글자 하나씩 비교했는데 다른 곳이 없습니다.\n- **기획 화면 ↔ 화면 MD**: 글자가 모두 같고, 줄바꿈만 다릅니다.\n- **LI-DAS Case 2 Popup 6개 ↔ Alert 카탈로그**: 제목, 본문, 버튼이 모두 같습니다.\n\n**다른 것: 페이지 오른쪽 UI 디자인 화면 2개(5970:2245 · 5970:3641)에만 12가지**\n- 영역 6 제목이 `Requirements  for Run Completion`입니다(공백 2칸). MD와 언어셋은 `Inventory Status`입니다.\n- 한 행에 독일어 `Erforderliche Menge`가 남아 있습니다. `Required Qty`여야 합니다.\n- 수량에 단위가 빠졌습니다: `384 (4 DWP)`는 `380 rxns (4 DWPs)`, `80 (2 racks)`는 `80 ea (2 racks)`여야 합니다.\n- 11-18에 바뀌기 전 Module 이름이 남아 있습니다: `Prep Consumable Storage`, `Sample Preparation`.\n- Event 툴팁이 `[HT Extraction(3)]`로 줄여 쓰여 있습니다.\n- 표기 차이가 있습니다:\n  - 대소문자: `BB TUB`, `Not tested`\n  - 시간 띄어쓰기: `7 h 51 m`\n  - 괄호 앞 공백 없음: `High-throughput Extraction(1)`\n- LI-DAS 도어 버튼이 `Door Control`이 아니라 `Door`입니다.\n- `Closed`는 MD에 없고, 열 머리 `Status` · `Door Status`는 UI 디자인 화면에 글자로 없습니다.\n\n**언어셋에만 있는 것**\n- 언어셋에 TI-DAS · LI-DAS 화면으로 달린 상단 머리 글자 4개(`Instrument` · `Shut Down` · `Admin` · `User`)가 Dashboard MD 「화면 표기 글자」에 없습니다.\n\n**정해 주실 것**\n- UI 디자인 화면의 차이를 UI팀에 전달할지 정해 주세요. 이번에는 확인만 했습니다.\n- 머리 글자 4개를 Dashboard MD에 넣을지, 공통 머리라 빼 둘지는 화면 담당자가 정하면 됩니다.\n\n참고로 Common UX 가이드의 도어 표에도 예전 Module 이름 두 개가 남아 있습니다.\n\n결과 표는 `tmp/Dashboard화면표기-점검-20261211.csv`(16행)에 있습니다. 고친 프레임이 없어 프로토타입 맞추기는 하지 않았습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "JKSB-R029",
+  "case": "",
+  "takeover": null
+}

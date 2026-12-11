@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261202-200954",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T20:09:54+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "P-Components (PC)",
+  "nodeId": "2009:29955",
+  "type": "",
+  "text": "다른 페이지 아이콘도 Iconography 원본으로 교체, 기존 아이콘 원본 31개 삭제",
+  "note": "정다예 요청으로 이번만 작업 페이지 밖도 고침. 기존 아이콘(P-Components > Group/Icon 31개) 인스턴스 352곳을 같은 이름의 Iconography 원본으로 바꿈: Test Status 146 · Inventory 28 · Event History 16 · Protocol Setting 15 · Dashboard 14 · Instrument 13 · SH.L TEST 13 · Login 8 · Run 8 · Test Order 6 · Program Info 4 · LIS Setting 2 (나머지 인스턴스 안 79곳은 따라 바뀜). 파일 전체 사용처 0을 확인한 뒤 기존 원본 31개를 지움. Group/Icon에는 제목 글 Icon과 빈 row 프레임만 남음.",
+  "shot": ""
+}

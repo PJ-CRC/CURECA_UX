@@ -1,0 +1,14 @@
+{
+  "rev": "20261210-160624_daye",
+  "by": "정다예",
+  "at": "2026-12-10T16:06:24+09:00",
+  "note": "직접 수정(자동 기록): 정의 Usage & Cost Trend 산출 기준 한 줄 단위에 Unit을 넣어 POL-INV-006 규칙 2와 맞춤 (작업 20261210-정다예-sa-inventory 5단계 반영)",
+  "base": "",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "sta/POL-STA-006.md",
+  "orig": true,
+  "auto": true,
+  "work": "R022"
+}

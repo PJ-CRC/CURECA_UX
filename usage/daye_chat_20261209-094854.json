@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261209-094854",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-09T09:48:54+09:00",
+  "from": "2026-12-09T09:34:41+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Task (from the session that started this one): Background (from the session that…",
+  "turns": 4,
+  "models": {
+    "claude-opus-5-5": 52
+  },
+  "calls": 52,
+  "input": 112,
+  "cacheWrite": 293084,
+  "cacheRead": 11488390,
+  "output": 65277,
+  "total": 11846863,
+  "usd": 5.9483
+}

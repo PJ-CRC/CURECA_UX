@@ -1,0 +1,38 @@
+{
+  "id": "brex-06_R026",
+  "kind": "request",
+  "reqId": "R026",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-09T15:53:31+09:00",
+  "from": "2026-12-09T15:33:42+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Instrument_tobe(완료)",
+  "frame": "",
+  "nodeId": "",
+  "text": "여기서 run time 부분 컬럼 제거해줘",
+  "models": {
+    "claude-opus-5-5": 122
+  },
+  "calls": 122,
+  "input": 239,
+  "cacheWrite": 518089,
+  "cacheRead": 22184088,
+  "output": 91750,
+  "total": 22794166,
+  "usd": 10.4175,
+  "status": "완료",
+  "workMin": 15,
+  "stats": {
+    "sessions": 2,
+    "sizeCloses": 1,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 2,
+  "case": "1"
+}

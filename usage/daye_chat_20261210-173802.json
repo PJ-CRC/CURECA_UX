@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261210-173802",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T17:38:02+09:00",
+  "from": "2026-12-10T17:18:25+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "This session is being continued from a previous conversation that ran out of con…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 74
+  },
+  "calls": 74,
+  "input": 148,
+  "cacheWrite": 287833,
+  "cacheRead": 18796766,
+  "output": 85439,
+  "total": 19170186,
+  "usd": 7.7714
+}

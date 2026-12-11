@@ -1,0 +1,70 @@
+My Profile,,,,,,,,,,,,,,,,
+"Screen ID: LA-PRO-LP  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+198,A,Popup: My Profile,Title / label,My Profile,나의 프로필,Mein Profil,,Mi perfil,,Il mio profilo,,Mon profil,,Meu perfil,,Common-title-513 (shared)
+199,A,Popup: My Profile,Text,Basic Info,보유중인 내 개인정보,Meine gespeicherten personenbezogenen Daten,,Mi información personal almacenada,,I miei dati personali memorizzati,,Mes informations personnelles stockées,,Minhas informações pessoais armazenadas,,Common-txt-547 (shared)
+200,A,Popup: My Profile,Text,Name,이름,Name,,Nombre,,Nome,,Nom,,Nome,,Common-txt-85 (shared)
+201,A,Popup: My Profile,Text,Email (ID),이메일(아이디),E-Mail (ID),,Correo electrónico (ID),,Email (ID),,Adresse e-mail (ID),,E-mail (ID),,Common-txt-507 (shared)
+202,A,Popup: My Profile,Text,Lab,소속,Zugehörigkeit,,Afiliación,,Affiliazione,,Affiliation,,Afiliação,,Common-txt-548 (shared)
+203,A,Popup: My Profile,Text,Processing Information,처리 정보,Verarbeitungsinformationen,,Información de tratamiento,,Informazioni sul trattamento,,Informations de traitement,,Informações de processamento,,Common-txt-549 (shared)
+204,A,Popup: My Profile,Text,Purpose of Processing,처리 목적,Zweck der Verarbeitung,,Finalidad del tratamiento,,Finalità del trattamento,,Finalité du traitement,,Finalidade do processamento,,Common-txt-550 (shared)
+205,A,Popup: My Profile,Text,STAgora service account management and authentication,STAgora 서비스 계정 관리 및 인증,STAgora-Dienstkontoverwaltung und Authentifizierung,,Gestión y autenticación de la cuenta del servicio STAgora,,Gestione dell'account del servizio STAgora e autenticazione,,Gestion du compte de service STAgora et authentification,,Gestão de conta do serviço STAgora e autenticação,,Common-txt-556 (shared)
+206,A,Popup: My Profile,Text,Legal Basis,처리 근거,Rechtsgrundlage,,Base legal,,Base giuridica,,Base légale,,Base legal,,Common-txt-551 (shared)
+207,A,Popup: My Profile,Text,Performance of service agreement,서비스 이용 계약 이행,Erfüllung des Dienstleistungsvertrages,,Ejecución del contrato de servicio,,Esecuzione del contratto di servizio,,Exécution du contrat de service,,Execução do contrato de serviço,,Common-txt-557 (shared)
+208,A,Popup: My Profile,Text,Retention Period,보유 기간,Aufbewahrungsfrist,,Período de conservación,,Periodo di conservazione,,Durée de conservation,,Período de retenção,,Common-txt-552 (shared)
+209,A,Popup: My Profile,Text,Duration of employment (deleted within 4 days of withdrawal),재직 기간 중(탈퇴 시 4일 이내 파기),Während der Beschäftigung (Löschung innerhalb von 4 Tagen nach Abmeldung),,Durante el empleo (destruido dentro de los 4 días posteriores a la baja),,Durante l'impiego (distrutto entro 4 giorni dalla cancellazione),,Pendant la durée de l'emploi (détruit dans les 4 jours suivant la désinscription),,Durante o emprego (destruído em até 4 dias após o cancelamento),,Common-txt-558 (shared)
+210,A,Popup: My Profile,Text,Source of Collection,수집 출처,Quelle der Erhebung,,Fuente de recopilación,,Fonte della raccolta,,Source de collecte,,Fonte de coleta,,Common-txt-553 (shared)
+211,A,Popup: My Profile,Text,Registered by organization administrator,소속 기관 관리자에 의한 등록,Registriert durch den Organisationsadministrator,,Registrado por el administrador de la organización,,Registrato dall'amministratore dell'organizzazione,,Enregistré par l'administrateur de l'organisation,,Registrado pelo administrador da organização,,Common-txt-571 (shared)
+212,A,Popup: My Profile,Text,Third-Party Disclosure,제3자 제공,Weitergabe an Dritte,,Divulgación a terceros,,Comunicazione a terzi,,Communication à des tiers,,Divulgação a terceiros,,Common-txt-554 (shared)
+213,A,Popup: My Profile,Text,None,없음,Keine,,Ninguno,,Nessuno,,Aucun,,Nenhum,,Common-txt-559 (shared)
+214,A,Popup: My Profile,Text,Cross-Border Transfer,국외 이전,Übermittlung ins Ausland,,Transferencia al extranjero,,Trasferimento all'estero,,Transfert à l'étranger,,Transferência para o exterior,,Common-txt-555 (shared)
+215,A,Popup: My Profile,Text,Sign-up Date,회원가입 일자,Registrierungsdatum,,Fecha de registro,,Data di registrazione,,Date d'inscription,,Data de cadastro,,Common-txt-509 (shared)
+216,A,Popup: My Profile,Button,Download Profile,프로필 다운로드,Profil herunterladen,,Descargar perfil,,Scarica profilo,,Télécharger le profil,,Baixar perfil,,Common-btn-512 (shared)
+217,B,Popup: password change unavailable,Title / label,Password Change Unavailable,비밀번호 변경 불가,Passwortänderung nicht verfügbar,,Cambio de contraseña no disponible,,Modifica password non disponibile,,Modification du mot de passe indisponible,,Alteração de senha indisponível,,Common-title-573 (shared)
+218,B,Popup: password change unavailable,Text,The password can only be changed once every 24 hours.,비밀번호는 24시간에 한 번만 변경할 수 있습니다.,Das Passwort kann nur einmal alle 24 Stunden geändert werden.,,La contraseña solo se puede cambiar una vez cada 24 horas.,,La password può essere modificata solo una volta ogni 24 ore.,,Le mot de passe ne peut être modifié qu'une fois toutes les 24 heures.,,A senha só pode ser alterada uma vez a cada 24 horas.,,Common-txt-497 (shared)
+219,B,Popup: password change unavailable,Button,Confirm,확인,Bestätigen,,Confirmar,,Conferma,,Confirmer,,Confirmar,,Common-btn-122 (shared)
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Popup: My Profile,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Popup: password change unavailable,,,,,,,,,,,,,,,,

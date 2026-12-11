@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J020",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T13:25:13+09:00",
+  "from": "2026-12-08T13:24:43+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 5. 대상 찾기 (J020)",
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 6,
+  "cacheWrite": 2814,
+  "cacheRead": 417585,
+  "output": 2507,
+  "total": 422912,
+  "usd": 0.1562,
+  "status": "보류",
+  "workMin": 0.4
+}

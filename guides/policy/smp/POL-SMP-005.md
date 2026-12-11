@@ -4,7 +4,7 @@ title: Sample 단위와 Product 단위 표기
 summary: Run 준비, Quick Start, 96-DWP는 Sample 단위로, Test Order, Test Status, Samples, PCR Plate는 검사 항목(Product) 단위로 보여 줌
 domain: SMP
 menus: [Run, Quick Start, Test Management, Sample Tracking]
-cids: [LI-RUN-01, LI-QUK, TI-SPT-02, LI-SPT-02, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, TI-SPT-01, LI-SPT-01, TI-SPT-03, LI-SPT-03]
+cids: [LI-RUN-01, LI-QUK, TI-SPT-02, LI-SPT-02, TI-SPT-02-01, LI-SPT-02-01, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, TI-SPT-01, LI-SPT-01, TI-SPT-03, LI-SPT-03, TI-SPT-03-01, LI-SPT-03-01]
 status: 확정
 version:
 date: 2026-11-02
@@ -39,3 +39,4 @@ replaced_by:
 | 버전 | 날짜 | 내용 | 근거 (PD, PV, CR, ADR) |
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 (이전 ID: 팀원 POL-SMP-07) | |
+| | 2026-12-09 | 걸린 화면(cids)에 PCR Plate Details(TI-SPT-03-01 · LI-SPT-03-01)를 더함. 규칙 문장은 그대로 | DS-0051 (작업 20261202-서보경-pcr-plate) |

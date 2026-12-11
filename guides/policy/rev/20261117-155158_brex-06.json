@@ -1,0 +1,13 @@
+{
+  "rev": "20261117-155158_brex-06",
+  "by": "최고관리자",
+  "at": "2026-11-17T15:51:58+09:00",
+  "note": "직접 수정(자동 기록): 규칙 6 · 7 추가 (Account Setting 목록 범위, Admin의 Admin 계정 수정). 반영 대기 줄: TI-STN-05-R04 · R05, TI-STN-05-03-P-R01 · R03 / 용어 Service Mode → L-IOS Client Mode, TSS Mode → MS Mode, 데이터 경로 `policy/client-mode-matrix.csv` · `policy/client-mode.md` (규칙 뜻은 그대로)",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "acc/POL-ACC-001.md",
+  "orig": true,
+  "auto": true
+}

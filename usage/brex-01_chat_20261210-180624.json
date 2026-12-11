@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261210-180624",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T18:06:24+09:00",
+  "from": "2026-12-10T17:32:17+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "이제 그럼 피그마에 다시 그려볼래?",
+  "turns": 8,
+  "models": {
+    "claude-opus-5-5": 50
+  },
+  "calls": 50,
+  "input": 120,
+  "cacheWrite": 96927,
+  "cacheRead": 30634231,
+  "output": 61308,
+  "total": 30792586,
+  "usd": 8.1289
+}

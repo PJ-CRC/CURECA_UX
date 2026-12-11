@@ -1,0 +1,30 @@
+{
+  "id": "brex-gram-2_J218",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T13:32:25+09:00",
+  "from": "2026-12-11T13:31:59+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "연관 항목 찾기: 기준데이터 (J218)",
+  "models": {
+    "claude-opus-5-5": 7
+  },
+  "calls": 7,
+  "input": 14,
+  "cacheWrite": 30928,
+  "cacheRead": 288421,
+  "output": 3280,
+  "total": 322643,
+  "usd": 0.3708,
+  "status": "완료",
+  "workMin": 0.4
+}

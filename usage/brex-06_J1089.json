@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1089",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T14:23:41+09:00",
+  "from": "2026-12-03T14:17:53+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "화면 정의서: LI-TSS-PSI-SAM Load Samples into Trolley (J1089)",
+  "models": {
+    "claude-opus-5-5": 26
+  },
+  "calls": 26,
+  "input": 51,
+  "cacheWrite": 149863,
+  "cacheRead": 2641171,
+  "output": 42369,
+  "total": 2833454,
+  "usd": 2.5747,
+  "workMin": 5.7
+}

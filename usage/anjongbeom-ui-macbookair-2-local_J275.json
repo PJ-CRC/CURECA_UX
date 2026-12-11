@@ -1,0 +1,30 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_J275",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T14:33:12+09:00",
+  "from": "2026-12-08T14:29:47+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 4-b. 전달용 언어셋 제작 (J275)",
+  "models": {
+    "claude-opus-5-5": 19
+  },
+  "calls": 19,
+  "input": 34,
+  "cacheWrite": 106427,
+  "cacheRead": 1682668,
+  "output": 24703,
+  "total": 1813832,
+  "usd": 1.6821,
+  "status": "완료",
+  "workMin": 3.3
+}

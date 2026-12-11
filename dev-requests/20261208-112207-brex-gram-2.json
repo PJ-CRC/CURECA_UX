@@ -1,0 +1,23 @@
+{
+  "id": "20261208-112207-brex-gram-2",
+  "at": "2026-12-08T11:22:07+09:00",
+  "pc": "BREX_GRAM_2",
+  "pcSlug": "brex-gram-2",
+  "user": "하승현",
+  "os": "windows",
+  "version": "0.35.0",
+  "team": "cureca",
+  "from": "R003",
+  "title": "초기화로 요청 목록에서 빠진 이 PC 예전 요청(보류)에 답하기 · 이어서 진행이 모두 막힘",
+  "problem": "BREX_GRAM_2에서 요청 목록이 R001부터 다시 시작된 뒤, 공유 변경 이력에 남은 이 PC의 예전 요청 brex-gram-2_R025(WBAH-R025, 보류 + ask)에 사용자가 변경 이력 화면에서 답을 보냈으나 반영되지 않음. 변경 이력 화면은 항목 id가 이 PC slug로 시작하면 mine=true · rid=R025로 보고 POST /api/requests {action:'answer', id:'R025'}를 보내는데, 로컬 edit_requests.json에 R025가 없어 '요청을 찾지 못했습니다: R025'로 실패. /api/answers는 slug가 이 PC면 거절, takeover도 '이 PC의 요청은 다시 진행하면 됩니다'로 거절, 「이어서 진행」 버튼은 mine이라 안 보이고 「다시 진행」도 로컬 요청이 없어 실패. 결국 이 요청은 답 · 이어 받기 · 종료 처리 어느 것도 할 수 없음. (/api/asks도 이 PC slug 항목을 빼서 「답할 것」에 안 나옴)",
+  "fix": "node/server/writes.js 'answer'(및 'retry' · 'close'): 로컬에 id가 없고 .history/entries/{pcSlug}_{id}.json이 보류 요청이면 그 항목으로 로컬 요청을 되살리거나(id 충돌 주의 - seqNext가 R026 등 예전 이력 번호와 겹치지 않게), 'takeover'에서 slug === C.pcSlug라도 로컬에 그 reqId가 없으면 이어 받기를 허용. pages/Change_History.html: mine이어도 로컬 요청 목록에 rid가 없으면 rid를 비우고 「이어서 진행」 버튼을 보이게. api.js /api/asks: 로컬에 없는 이 PC slug 항목도 포함. 또 초기화 뒤 seqNext가 예전 이력 번호(brex-gram-2_R0xx)와 겹쳐 histFromRequest가 예전 이력 파일을 덮어쓰지 않는지 확인.",
+  "files": [
+    "node/server/writes.js",
+    "node/server/api.js",
+    "pages/Change_History.html"
+  ],
+  "status": "반영함",
+  "reply": "",
+  "doneAt": "2026-12-08T13:07:02+09:00",
+  "doneBy": "최고관리자"
+}

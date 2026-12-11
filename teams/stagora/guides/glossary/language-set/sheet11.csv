@@ -4,59 +4,124 @@
 단, 유지 필요 : [비고] 참고",,,,,,,
 ,기획파트 생성 ID,,,,변경히스토리 이슈체크,언어구분,,,,,,,참고용 - 대표메뉴/화면,,
 ,Language ID,구분,Type,No,비고,ko-KR,en-US,German,Spanish,Italian,French,Portuguese,Menu,Figma CID,사용여부
-,SecureUploader-title-1,SecureUploader,title,1,v1.62 문구 추가,LIS 데이터 업로드,LIS Data Upload,,,,,,LNB,SU-COM-01,
-,SecureUploader-title-2,SecureUploader,title,2,v1.62 문구 추가,SG 뷰어 데이터 업로드,SG Viewer Data Upload,,,,,,LNB,SU-COM-01,
-,SecureUploader-btn-3,SecureUploader,btn,3,v1.62 문구 추가,검사실 변경,Change Lab,,,,,,Lab Information,SU-COM-02,
-,SecureUploader-title-4,SecureUploader,title,4,v1.62 문구 추가,검사실 선택,Select Lab,,,,,,Select Lab,SU-COM-03,
-,SecureUploader-txt-5,SecureUploader,txt,5,v1.62 문구 추가,"대륙, 국가, 주/시 또는 검사실을 검색해주세요","Search the continent, country, province, city or lab",,,,,,Select Lab,SU-COM-03,
-,SecureUploader-txt-6,SecureUploader,txt,6,v1.62 문구 추가,대륙,Continent,,,,,,Select Lab,SU-COM-03,
-,SecureUploader-txt-7,SecureUploader,txt,7,v1.62 문구 추가,국가,Country,,,,,,Select Lab,SU-COM-03,
-,SecureUploader-txt-8,SecureUploader,txt,8,v1.62 문구 추가,주 / 시,Province / City,,,,,,Select Lab,SU-COM-03,
-,SecureUploader-txt-9,SecureUploader,txt,9,v1.62 문구 추가,검사실,Lab,,,,,,Select Lab,SU-COM-03,
-,SecureUploader-txt-10,SecureUploader,txt,10,v1.62 문구 추가,전체,All,,,,,,Select Lab,SU-COM-03,
-,SecureUploader-title-11,SecureUploader,title,11,v1.62 문구 추가,검사실 필수 선택,Lab Selection Required,,,,,,Select Lab,SU-COM-03,
-,SecureUploader-alt-txt-12,SecureUploader,alt-txt,12,v1.62 문구 추가,"검사실 미선택 시, 사이트에 접속할 수 없습니다. 로그아웃하시겠습니까?",You cannot access the site without selecting a lab. Would you like to logout?,,,,,,Select Lab,SU-COM-03,
-,SecureUploader-txt-13,SecureUploader,txt,13,v1.62 문구 추가,결과,Results,,,,,,Data Table,SU-COM-04,
-,SecureUploader-txt-14,SecureUploader,txt,14,v1.62 문구 추가,데이터가 없습니다.,No data to display.,,,,,,Data Table,SU-COM-04,
-,SecureUploader-title-15,SecureUploader,title,15,v1.62 문구 추가,로그인,Login,,,,,,Sign in,SU-LOG,
-,SecureUploader-txt-16,SecureUploader,txt,16,v1.62 문구 추가,아이디,ID,,,,,,Sign in,SU-LOG,
-,SecureUploader-txt-17,SecureUploader,txt,17,v1.62 문구 추가,아이디를 입력해주세요,Please enter your ID,,,,,,Sign in,SU-LOG,
-,SecureUploader-txt-18,SecureUploader,txt,18,v1.62 문구 추가,비밀번호,Password,,,,,,Sign in,SU-LOG,
-,SecureUploader-txt-19,SecureUploader,txt,19,v1.62 문구 추가,비밀번호를 입력해주세요,Please enter your password,,,,,,Sign in,SU-LOG,
-,SecureUploader-txt-20,SecureUploader,txt,20,v1.62 문구 추가,아이디를 잊으셨나요?,Forgot your ID?,,,,,,Sign in,SU-LOG,
-,SecureUploader-txt-21,SecureUploader,txt,21,v1.62 문구 추가,아이디 또는 비밀번호를 다시 확인해주세요.,Please enter the correct ID and password to sign in.,,,,,,Sign in,SU-LOG,
-,SecureUploader-txt-22,SecureUploader,txt,22,v1.62 문구 추가,계정이 비활성화되어있습니다. 관리자에게 문의하세요.,Your account is inactive. Please contact your administrator.,,,,,,Sign in,SU-LOG,
-,SecureUploader-txt-23,SecureUploader,txt,23,v1.62 문구 추가,임시비밀번호가 만료되었습니다. 관리자에게 문의하세요.,The temporary password has expired. Please contact your administrator.,,,,,,Sign in,SU-LOG,
-,SecureUploader-txt-24,SecureUploader,txt,24,v1.62 문구 추가,주의 : Caps Lock이 켜져 있습니다.,Note : Caps Lock is on.,,,,,,Sign in,SU-LOG,
-,SecureUploader-title-25,SecureUploader,title,25,v1.62 문구 추가,아이디 찾기,Find ID,,,,,,Find ID,SU-LOG-01-P,
-,SecureUploader-txt-26,SecureUploader,txt,26,v1.62 문구 추가,이름,Name,,,,,,Find ID,SU-LOG-01-P,
-,SecureUploader-txt-27,SecureUploader,txt,27,v1.62 문구 추가,이름을 입력해주세요,Please enter name,,,,,,Find ID,SU-LOG-01-P,
-,SecureUploader-txt-28,SecureUploader,txt,28,v1.62 문구 추가,이메일,Email,,,,,,Find ID,SU-LOG-01-P,
-,SecureUploader-txt-29,SecureUploader,txt,29,v1.62 문구 추가,인증번호를 입력해주세요,Please enter verification code,,,,,,Find ID,SU-LOG-01-P,
-,SecureUploader-txt-30,SecureUploader,txt,30,v1.62 문구 추가,"아이디 찾기 결과
+,SecureUploader-title-1,SecureUploader,title,1,"v2.48 다국어 추가
+v1.62 문구 추가",LIS 데이터 업로드,LIS Data Upload,LIS-Daten-Upload,Carga de datos LIS,Caricamento dati LIS,Téléversement des données LIS,Envio de dados LIS,LNB,SU-COM-01,
+,SecureUploader-title-2,SecureUploader,title,2,"v2.48 다국어 추가
+v1.62 문구 추가",SG 뷰어 데이터 업로드,SG Viewer Data Upload,SG Viewer-Daten-Upload,Carga de datos de SG Viewer,Caricamento dati SG Viewer,Téléversement des données SG Viewer,Envio de dados do SG Viewer,LNB,SU-COM-01,
+,SecureUploader-btn-3,SecureUploader,btn,3,"v2.48 다국어 추가
+v1.62 문구 추가",검사실 변경,Change Lab,Labor wechseln,Cambiar laboratorio,Cambia laboratorio,Changer de laboratoire,Alterar laboratório,Lab Information,SU-COM-02,
+,SecureUploader-title-4,SecureUploader,title,4,"v2.48 다국어 추가
+v1.62 문구 추가",검사실 선택,Select Lab,Labor auswählen,Seleccionar laboratorio,Seleziona laboratorio,Sélectionner un laboratoire,Selecionar laboratório,Select Lab,SU-COM-03,
+,SecureUploader-txt-5,SecureUploader,txt,5,"v2.48 다국어 추가
+v1.62 문구 추가","대륙, 국가, 주/시 또는 검사실을 검색해주세요","Search the continent, country, province, city or lab","Kontinent, Land, Bundesland, Stadt oder Labor suchen","Busque por continente, país, provincia, ciudad o laboratorio","Cerca per continente, paese, provincia, città o laboratorio","Rechercher un continent, un pays, une province, une ville ou un laboratoire","Pesquise por continente, país, província, cidade ou laboratório",Select Lab,SU-COM-03,
+,SecureUploader-txt-6,SecureUploader,txt,6,"v2.48 다국어 추가
+v1.62 문구 추가",대륙,Continent,Kontinent,Continente,Continente,Continent,Continente,Select Lab,SU-COM-03,
+,SecureUploader-txt-7,SecureUploader,txt,7,"v2.48 다국어 추가
+v1.62 문구 추가",국가,Country,Land,País,Paese,Pays,País,Select Lab,SU-COM-03,
+,SecureUploader-txt-8,SecureUploader,txt,8,"v2.48 다국어 추가
+v1.62 문구 추가",주 / 시,Province / City,Bundesland / Stadt,Provincia / Ciudad,Provincia / Città,Province / Ville,Província / Cidade,Select Lab,SU-COM-03,
+,SecureUploader-txt-9,SecureUploader,txt,9,"v2.48 다국어 추가
+v1.62 문구 추가",검사실,Lab,Labor,Laboratorio,Laboratorio,Laboratoire,Laboratório,Select Lab,SU-COM-03,
+,SecureUploader-txt-10,SecureUploader,txt,10,"v2.48 다국어 추가
+v1.62 문구 추가",전체,All,Alle,Todos,Tutti,Tous,Todos,Select Lab,SU-COM-03,
+,SecureUploader-title-11,SecureUploader,title,11,"v2.48 다국어 추가
+v1.62 문구 추가",검사실 필수 선택,Lab Selection Required,Laborauswahl erforderlich,Selección de laboratorio obligatoria,Selezione del laboratorio obbligatoria,Sélection du laboratoire requise,Seleção de laboratório obrigatória,Select Lab,SU-COM-03,
+,SecureUploader-alt-txt-12,SecureUploader,alt-txt,12,"v2.48 다국어 추가
+v1.62 문구 추가","검사실 미선택 시, 사이트에 접속할 수 없습니다. 로그아웃하시겠습니까?",You cannot access the site without selecting a lab. Would you like to logout?,Ohne Auswahl eines Labors können Sie nicht auf die Website zugreifen. Möchten Sie sich abmelden?,No puede acceder al sitio sin seleccionar un laboratorio. ¿Desea cerrar sesión?,Non puoi accedere al sito senza selezionare un laboratorio. Vuoi disconnetterti?,Vous ne pouvez pas accéder au site sans sélectionner un laboratoire. Voulez-vous vous déconnecter ?,Não é possível acessar o site sem selecionar um laboratório. Deseja sair?,Select Lab,SU-COM-03,
+,SecureUploader-txt-13,SecureUploader,txt,13,"v2.48 다국어 추가
+v1.62 문구 추가",결과,Results,Ergebnisse,Resultados,Risultati,Résultats,Resultados,Data Table,SU-COM-04,
+,SecureUploader-txt-14,SecureUploader,txt,14,"v2.48 다국어 추가
+v1.62 문구 추가",데이터가 없습니다.,No data to display.,Keine Daten zum Anzeigen.,No hay datos para mostrar.,Nessun dato da visualizzare.,Aucune donnée à afficher.,Não há dados para exibir.,Data Table,SU-COM-04,
+,SecureUploader-title-15,SecureUploader,title,15,"v2.48 다국어 추가
+v1.62 문구 추가",로그인,Login,Anmeldung,Inicio de sesión,Accesso,Connexion,Iniciar sessão,Sign in,SU-LOG,
+,SecureUploader-txt-16,SecureUploader,txt,16,"v2.48 다국어 추가
+v1.62 문구 추가",아이디,ID,Benutzername,Nombre de usuario,Nome utente,Nom d’utilisateur,Nome de utilizador,Sign in,SU-LOG,
+,SecureUploader-txt-17,SecureUploader,txt,17,"v2.48 다국어 추가
+v1.62 문구 추가",아이디를 입력해주세요,Please enter your ID,Bitte geben Sie Ihre ID ein,Introduzca su ID,Inserisci il tuo ID,Veuillez saisir votre identifiant,Introduza o seu ID,Sign in,SU-LOG,
+,SecureUploader-txt-18,SecureUploader,txt,18,"v2.48 다국어 추가
+v1.62 문구 추가",비밀번호,Password,Passwort,Contraseña,Password,Mot de passe,Palavra-passe,Sign in,SU-LOG,
+,SecureUploader-txt-19,SecureUploader,txt,19,"v2.48 다국어 추가
+v1.62 문구 추가",비밀번호를 입력해주세요,Please enter your password,Bitte geben Sie Ihr Passwort ein.,Introduzca su contraseña.,Inserisci la password.,Veuillez saisir votre mot de passe.,Introduza a sua palavra-passe.,Sign in,SU-LOG,
+,SecureUploader-txt-20,SecureUploader,txt,20,"v2.48 다국어 추가
+v1.62 문구 추가",아이디를 잊으셨나요?,Forgot your ID?,ID vergessen?,¿Olvidó su ID?,Hai dimenticato l'ID?,Identifiant oublié ?,Esqueceu seu ID?,Sign in,SU-LOG,
+,SecureUploader-txt-21,SecureUploader,txt,21,"v2.48 다국어 추가
+v1.62 문구 추가",아이디 또는 비밀번호를 다시 확인해주세요.,Please enter the correct ID and password to sign in.,"Bitte geben Sie die korrekte ID und das korrekte Passwort ein, um sich anzumelden.",Introduzca el ID y la contraseña correctos para iniciar sesión.,Inserisci l'ID e la password corretti per accedere.,Veuillez saisir l'identifiant et le mot de passe corrects pour vous connecter.,"Por favor, insira o ID e a palavra-passe corretos para iniciar sessão.",Sign in,SU-LOG,
+,SecureUploader-txt-22,SecureUploader,txt,22,"v2.48 다국어 추가
+v1.62 문구 추가",계정이 비활성화되어있습니다. 관리자에게 문의하세요.,Your account is inactive. Please contact your administrator.,Ihr Konto ist inaktiv. Bitte wenden Sie sich an Ihren Administrator.,Su cuenta está inactiva. Póngase en contacto con su administrador.,Il tuo account è inattivo. Contatta l'amministratore.,Votre compte est inactif. Veuillez contacter votre administrateur.,A sua conta está inativa. Contacte o seu administrador.,Sign in,SU-LOG,
+,SecureUploader-txt-23,SecureUploader,txt,23,"v2.48 다국어 추가
+v1.62 문구 추가",임시비밀번호가 만료되었습니다. 관리자에게 문의하세요.,The temporary password has expired. Please contact your administrator.,Das temporäre Passwort ist abgelaufen. Bitte wenden Sie sich an Ihren Administrator.,La contraseña temporal ha caducado. Póngase en contacto con su administrador.,La password temporanea è scaduta. Contatta l'amministratore.,Le mot de passe temporaire a expiré. Veuillez contacter votre administrateur.,A palavra-passe temporária expirou. Contacte o seu administrador.,Sign in,SU-LOG,
+,SecureUploader-txt-24,SecureUploader,txt,24,"v2.48 다국어 추가
+v1.62 문구 추가",주의 : Caps Lock이 켜져 있습니다.,Note : Caps Lock is on.,Hinweis : Die Feststelltaste ist aktiviert.,Nota : Bloq Mayús está activado.,Nota : Bloc Maiusc è attivo.,Remarque : La touche Verr. Maj. est activée.,Nota : Caps Lock está ativado.,Sign in,SU-LOG,
+,SecureUploader-title-25,SecureUploader,title,25,"v2.48 다국어 추가
+v1.62 문구 추가",아이디 찾기,Find ID,ID finden,Buscar ID,Trova ID,Trouver l'identifiant,Encontrar ID,Find ID,SU-LOG-01-P,
+,SecureUploader-txt-26,SecureUploader,txt,26,"v2.48 다국어 추가
+v1.62 문구 추가",이름,Name,Name,Nombre,Nome,Nom,Nome,Find ID,SU-LOG-01-P,
+,SecureUploader-txt-27,SecureUploader,txt,27,"v2.48 다국어 추가
+v1.62 문구 추가",이름을 입력해주세요,Please enter name,Bitte geben Sie den Namen ein,Introduzca el nombre,Inserisci il nome,Veuillez saisir le nom,"Por favor, insira o nome",Find ID,SU-LOG-01-P,
+,SecureUploader-txt-28,SecureUploader,txt,28,"v2.48 다국어 추가
+v1.62 문구 추가",이메일,Email,E-Mail,Correo electrónico,Email,E-mail,E-mail,Find ID,SU-LOG-01-P,
+,SecureUploader-txt-29,SecureUploader,txt,29,"v2.48 다국어 추가
+v1.62 문구 추가",인증번호를 입력해주세요,Please enter verification code,Bitte geben Sie den Bestätigungscode ein,Introduzca el código de verificación,Inserisci il codice di verifica,Veuillez saisir le code de vérification,"Por favor, insira o código de verificação",Find ID,SU-LOG-01-P,
+,SecureUploader-txt-30,SecureUploader,txt,30,"v2.48 다국어 추가
+v1.62 문구 추가","아이디 찾기 결과
 아이디 : $user id$
 [확인]을 클릭하여 로그인을 진행해주세요","Information
 Found your ID : $user id$
-Click [Confirm] below to go to the login page and sign in.",,,,,,Find ID,SU-LOG-01-P,
-,SecureUploader-txt-31,SecureUploader,txt,31,v1.62 문구 추가,이름을 확인해주세요.,Please enter the correct name to find ID.,,,,,,Find ID,SU-LOG-01-P,
-,SecureUploader-txt-32,SecureUploader,txt,32,v1.62 문구 추가,올바른 이메일 형식을 입력해주세요.,Please enter the valid email address.,,,,,,Find ID,SU-LOG-01-P,
-,SecureUploader-txt-33,SecureUploader,txt,33,v1.62 문구 추가,이메일을 확인해주세요.,Please enter the correct Email to find ID.,,,,,,Find ID,SU-LOG-01-P,
-,SecureUploader-txt-34,SecureUploader,txt,34,v1.62 문구 추가,올바른 인증번호를 입력해주세요.,Please enter the valid verification code.,,,,,,Find ID,SU-LOG-01-P,
-,SecureUploader-txt-35,SecureUploader,txt,35,v1.62 문구 추가,"인증번호, 이름, 이메일을 확인해주세요.","Please check the verification code and name, email.",,,,,,Find ID,SU-LOG-01-P,
-,SecureUploader-title-36,SecureUploader,title,36,v1.62 문구 추가,비밀번호 변경,Password Change,,,,,,Password Change,SU-LOG-02-P,
-,SecureUploader-txt-37,SecureUploader,txt,37,v1.62 문구 추가,보안 목적으로 비밀번호를 변경해 주세요.,"For security purposes, please change your password.",,,,,,Password Change,SU-LOG-02-P,
-,SecureUploader-txt-38,SecureUploader,txt,38,v1.62 문구 추가,비밀번호 설정 안내,Password Requirements,,,,,,Password Change,SU-LOG-02-P,
-,SecureUploader-txt-39,SecureUploader,txt,39,v1.62 문구 추가,"최소 12자 이상
+Click [Confirm] below to go to the login page and sign in.","Information
+Ihre ID wurde gefunden : $user id$
+Klicken Sie unten auf [Bestätigen], um zur Anmeldeseite zu gelangen und sich anzumelden.","Información
+Se ha encontrado su ID : $user id$
+Haga clic en [Confirmar] a continuación para ir a la página de inicio de sesión e iniciar sesión.","Informazioni
+ID trovato : $user id$
+Fai clic su [Conferma] qui sotto per andare alla pagina di accesso ed effettuare l'accesso.","Information
+Votre identifiant a été trouvé : $user id$
+Cliquez sur [Confirmer] ci-dessous pour accéder à la page de connexion et vous connecter.","Informação
+O seu ID foi encontrado : $user id$
+Clique em [Confirmar] abaixo para ir para a página de início de sessão e entrar.",Find ID,SU-LOG-01-P,
+,SecureUploader-txt-31,SecureUploader,txt,31,"v2.48 다국어 추가
+v1.62 문구 추가",이름을 확인해주세요.,Please enter the correct name to find ID.,"Bitte geben Sie den korrekten Namen ein, um Ihre ID zu finden.",Introduzca el nombre correcto para buscar su ID.,Inserisci il nome corretto per trovare l'ID.,Veuillez saisir le nom correct pour trouver votre identifiant.,"Por favor, insira o nome correto para encontrar o ID.",Find ID,SU-LOG-01-P,
+,SecureUploader-txt-32,SecureUploader,txt,32,"v2.48 다국어 추가
+v1.62 문구 추가",올바른 이메일 형식을 입력해주세요.,Please enter the valid email address.,Bitte geben Sie eine gültige E-Mail-Adresse ein.,Introduzca una dirección de correo electrónico válida.,Inserisci un indirizzo email valido.,Veuillez saisir une adresse e-mail valide.,"Por favor, insira um endereço de e-mail válido.",Find ID,SU-LOG-01-P,
+,SecureUploader-txt-33,SecureUploader,txt,33,"v2.48 다국어 추가
+v1.62 문구 추가",이메일을 확인해주세요.,Please enter the correct Email to find ID.,"Bitte geben Sie die korrekte E-Mail-Adresse ein, um Ihre ID zu finden.",Introduzca el correo electrónico correcto para buscar su ID.,Inserisci l'email corretta per trovare l'ID.,Veuillez saisir l'adresse e-mail correcte pour trouver votre identifiant.,"Por favor, insira o e-mail correto para encontrar o ID.",Find ID,SU-LOG-01-P,
+,SecureUploader-txt-34,SecureUploader,txt,34,"v2.48 다국어 추가
+v1.62 문구 추가",올바른 인증번호를 입력해주세요.,Please enter the valid verification code.,Bitte geben Sie einen gültigen Bestätigungscode ein.,Introduzca un código de verificación válido.,Inserisci un codice di verifica valido.,Veuillez saisir un code de vérification valide.,"Por favor, insira um código de verificação válido.",Find ID,SU-LOG-01-P,
+,SecureUploader-txt-35,SecureUploader,txt,35,"v2.48 다국어 추가
+v1.62 문구 추가","인증번호, 이름, 이메일을 확인해주세요.","Please check the verification code and name, email.","Bitte überprüfen Sie Bestätigungscode, Name und E-Mail-Adresse.","Compruebe el código de verificación, el nombre y el correo electrónico.","Controlla il codice di verifica, il nome e l'email.","Veuillez vérifier le code de vérification, le nom et l'adresse e-mail.","Por favor, verifique o código de verificação, o nome e o e-mail.",Find ID,SU-LOG-01-P,
+,SecureUploader-title-36,SecureUploader,title,36,"v2.48 다국어 추가
+v1.62 문구 추가",비밀번호 변경,Password Change,Passwortänderung,Cambio de contraseña,Modifica password,Modification du mot de passe,Alteração da palavra-passe,Password Change,SU-LOG-02-P,
+,SecureUploader-txt-37,SecureUploader,txt,37,"v2.48 다국어 추가
+v1.62 문구 추가",보안 목적으로 비밀번호를 변경해 주세요.,"For security purposes, please change your password.",Aus Sicherheitsgründen ändern Sie bitte Ihr Passwort.,"Por motivos de seguridad, cambie su contraseña.","Per motivi di sicurezza, si prega di modificare la password.","Pour des raisons de sécurité, veuillez modifier votre mot de passe.","Por motivos de segurança, altere sua senha.",Password Change,SU-LOG-02-P,
+,SecureUploader-txt-38,SecureUploader,txt,38,"v2.48 다국어 추가
+v1.62 문구 추가",비밀번호 설정 안내,Password Requirements,Passwortanforderungen,Requisitos de la contraseña,Requisiti della password,Exigences du mot de passe,Requisitos da palavra-passe,Password Change,SU-LOG-02-P,
+,SecureUploader-txt-39,SecureUploader,txt,39,"v2.48 다국어 추가
+v1.62 문구 추가","최소 12자 이상
 영문, 숫자, 특수문자 포함
 공백 및 기타 문자 사용 불가","At least 12 characters long
 Must include letters, numbers, and special characters
-No spaces or other characters allowed",,,,,,Password Change,SU-LOG-02-P,
-,SecureUploader-txt-40,SecureUploader,txt,40,v1.62 문구 추가,새 비밀번호,New password,,,,,,Password Change,AD-LOG-02-P,
-,SecureUploader-txt-41,SecureUploader,txt,41,v1.62 문구 추가,새 비밀번호를 입력해주세요,Please enter your new password,,,,,,Password Change,AD-LOG-02-P,
-,SecureUploader-txt-42,SecureUploader,txt,42,v1.62 문구 추가,새 비밀번호 확인,Confirm new password,,,,,,Password Change,SU-LOG-02-P,
-,SecureUploader-txt-43,SecureUploader,txt,43,v1.62 문구 추가,새 비밀번호를 다시 입력해주세요,Please enter your new password again,,,,,,Password Change,AD-LOG-02-P,
-,SecureUploader-txt-44,SecureUploader,txt,44,v1.62 문구 추가,(필수) 개인정보 수집·이용 안내 및 동의,(Required) Notice of Personal Data Processing,,,,,,Password Change,AD-LOG-02-P,
-,SecureUploader-txt-45,SecureUploader,txt,45,v1.62 문구 추가,"(주)씨젠은 계정 생성 및 이용자 관리를 위해 아래와 같이 개인정보를 수집·이용합니다.
+No spaces or other characters allowed","Mindestens 12 Zeichen
+Muss Buchstaben, Zahlen und Sonderzeichen enthalten
+Leerzeichen und andere Zeichen sind nicht zulässig","Al menos 12 caracteres
+Debe incluir letras, números y caracteres especiales
+No se permiten espacios ni otros caracteres","Almeno 12 caratteri
+Deve includere lettere, numeri e caratteri speciali
+Non sono consentiti spazi o altri caratteri","Au moins 12 caractères
+Doit inclure des lettres, des chiffres et des caractères spéciaux
+Les espaces et autres caractères ne sont pas autorisés","Pelo menos 12 caracteres
+Deve incluir letras, números e caracteres especiais
+Não são permitidos espaços nem outros caracteres",Password Change,SU-LOG-02-P,
+,SecureUploader-txt-40,SecureUploader,txt,40,"v2.48 다국어 추가
+v1.62 문구 추가",새 비밀번호,New password,Neues Passwort,Nueva contraseña,Nuova password,Nouveau mot de passe,Nova palavra-passe,Password Change,AD-LOG-02-P,
+,SecureUploader-txt-41,SecureUploader,txt,41,"v2.48 다국어 추가
+v1.62 문구 추가",새 비밀번호를 입력해주세요,Please enter your new password,Bitte geben Sie Ihr neues Passwort ein.,Introduzca su nueva contraseña.,Inserisci la nuova password.,Veuillez saisir votre nouveau mot de passe.,Introduza a sua nova palavra-passe.,Password Change,AD-LOG-02-P,
+,SecureUploader-txt-42,SecureUploader,txt,42,"v2.48 다국어 추가
+v1.62 문구 추가",새 비밀번호 확인,Confirm new password,Neues Passwort bestätigen,Confirmar nueva contraseña,Conferma nuova password,Confirmer le nouveau mot de passe,Confirmar nova palavra-passe,Password Change,SU-LOG-02-P,
+,SecureUploader-txt-43,SecureUploader,txt,43,"v2.48 다국어 추가
+v1.62 문구 추가",새 비밀번호를 다시 입력해주세요,Please enter your new password again,Bitte geben Sie Ihr neues Passwort erneut ein.,Vuelva a introducir su nueva contraseña.,Inserisci di nuovo la nuova password.,Veuillez saisir à nouveau votre nouveau mot de passe.,Introduza a sua nova palavra-passe novamente.,Password Change,AD-LOG-02-P,
+,SecureUploader-txt-44,SecureUploader,txt,44,"v2.48 다국어 추가
+v1.62 문구 추가",(필수) 개인정보 수집·이용 안내 및 동의,(Required) Notice of Personal Data Processing,(Erforderlich) Hinweis zur Verarbeitung personenbezogener Daten,(Obligatorio) Aviso sobre el tratamiento de datos personales,(Obbligatorio) Informativa sul trattamento dei dati personali,(Obligatoire) Avis relatif au traitement des données personnelles,(Obrigatório) Aviso sobre o tratamento de dados pessoais,Password Change,AD-LOG-02-P,
+,SecureUploader-txt-45,SecureUploader,txt,45,"v2.48 다국어 추가
+v1.62 문구 추가","(주)씨젠은 계정 생성 및 이용자 관리를 위해 아래와 같이 개인정보를 수집·이용합니다.
 
 1. 수집·이용 목적: 계정 관리 및 서비스 이용
 2. 수집하는 개인정보 항목: 이름, 이메일 주소, 연락처
@@ -72,197 +137,420 @@ information for account management and service use.
 within 4 days
 4. Right to Refuse Consent & Disadvantages: You have the right to refuse consent to the collection and use of your personal information. However, refusal or failure to confirm may result in restrictions on your access to and use of the service and account.
 
-This account was issued through your affiliated organization. You may exercise your rights to access, correct, or delete your personal data at any time.",,,,,,Password Change,AD-LOG-02-P,
-,SecureUploader-txt-46,SecureUploader,txt,46,v1.62 문구 추가,비밀번호가 성공적으로 변경되었습니다.,Password has been successfully updated.,,,,,,Password Change,SU-LOG-02-P,
-,SecureUploader-txt-47,SecureUploader,txt,47,v1.62 문구 추가,"영문, 숫자, 허용된 특수문자만 입력할 수 있습니다.","Please use only english, numbers and special characters.",,,,,,Password Change,SU-LOG-02-P,
-,SecureUploader-txt-48,SecureUploader,txt,48,v1.62 문구 추가,비밀번호가 일치하지 않습니다.,Passwords do not match.,,,,,,Password Change,SU-LOG-02-P,
-,SecureUploader-txt-49,SecureUploader,txt,49,v1.62 문구 추가,"영문, 숫자, 특수문자를 포함한 12자 이상으로 입력해 주세요.","At least 12 characters, including letters, numbers and special characters.",,,,,,Password Change,SU-LOG-02-P,
-,SecureUploader-txt-50,SecureUploader,txt,50,v1.62 문구 추가,비밀번호 조건을 확인해 주세요.,Please follow the password requirements.,,,,,,Password Change,SU-LOG-02-P,
-,SecureUploader-txt-51,SecureUploader,txt,51,v1.62 문구 추가,업로드일,Upload date,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-txt-52,SecureUploader,txt,52,v1.62 문구 추가,파일명,File name,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-txt-53,SecureUploader,txt,53,v1.62 문구 추가,파일명을 입력해주세요,Please enter file name,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-txt-54,SecureUploader,txt,54,v1.62 문구 추가,제품,Product (full panel/assay),,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-txt-55,SecureUploader,txt,55,v1.62 문구 추가,제품명을 입력해주세요,Please enter product name,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-txt-56,SecureUploader,txt,56,v1.62 문구 추가,No.,No.,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-txt-57,SecureUploader,txt,57,v1.62 문구 추가,데이터 유형,Data type,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-txt-58,SecureUploader,txt,58,v1.62 문구 추가,업로드 파일 수,Upload files,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-txt-59,SecureUploader,txt,59,v1.62 문구 추가,합계,Total,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-txt-60,SecureUploader,txt,60,v1.62 문구 추가,사용자 ID,Uploaded by,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-txt-61,SecureUploader,txt,61,v1.62 문구 추가,상세,Detail,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-txt-62,SecureUploader,txt,62,v1.62 문구 추가,[상세보기],[View Detail],,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-btn-63,SecureUploader,btn,63,"v1.86 미사용 처리 (기능 제외)
-v1.62 문구 추가",Sample ID 업로드,Sample ID Upload,,,,,,SG Viewer Data Upload,SU-SGV,미사용
-,SecureUploader-btn-64,SecureUploader,btn,64,v1.62 문구 추가,파일 업로드,File Upload,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-btn-65,SecureUploader,btn,65,v1.62 문구 추가,업로드,Upload,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-title-66,SecureUploader,title,66,v1.62 문구 추가,파일 업로드,File Upload,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-67,SecureUploader,txt,67,v1.62 문구 추가,첨부파일,Attached file,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-68,SecureUploader,txt,68,v1.62 문구 추가,"여기에서 파일을 선택하거나 드래그 앤 드롭하세요. (최대 파일: 30개, 1MB 이하 | 확장자: .xls, .xlsx, .csv)","Select or drag and drop files here. (Max : 30 files, each under 1MB | Extension: .xls, .xlsx, .csv)",,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-title-69,SecureUploader,title,69,v1.62 문구 추가,파일 업로드,Upload Files,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-alt-txt-70,SecureUploader,alt-txt,70,v1.62 문구 추가,"선택한 검사실에 파일을 업로드하시겠습니까?
+This account was issued through your affiliated organization. You may exercise your rights to access, correct, or delete your personal data at any time.","Seegene Inc. verarbeitet Ihren Namen, Ihre E-Mail-Adresse und Ihre
+Kontaktdaten zur Kontoverwaltung und Nutzung des Dienstes.
+
+1. Zweck: Kontoverwaltung und Nutzung des Dienstes
+2. Verarbeitete Daten: Name, E-Mail-Adresse, Kontaktdaten
+3. Aufbewahrung: Der Zugriff wird unmittelbar nach dem Antrag auf Kontokündigung gesperrt, und die Daten werden
+innerhalb von 4 Tagen gelöscht
+4. Recht auf Verweigerung der Einwilligung und Nachteile: Sie haben das Recht, die Einwilligung in die Erhebung und Nutzung Ihrer personenbezogenen Daten zu verweigern. Eine Verweigerung oder fehlende Bestätigung kann jedoch zu Einschränkungen beim Zugriff auf den Dienst und das Konto sowie bei deren Nutzung führen.
+
+Dieses Konto wurde über Ihre zugehörige Organisation ausgestellt. Sie können Ihre Rechte auf Auskunft, Berichtigung oder Löschung Ihrer personenbezogenen Daten jederzeit ausüben.","Seegene Inc. trata su nombre, dirección de correo electrónico e información
+de contacto para la gestión de la cuenta y el uso del servicio.
+
+1. Finalidad: Gestión de la cuenta y uso del servicio
+2. Datos tratados: Nombre, dirección de correo electrónico, información de contacto
+3. Conservación: El acceso se bloquea inmediatamente tras la solicitud de baja de la cuenta, y los datos se eliminan
+en un plazo de 4 días
+4. Derecho a negarse a dar el consentimiento y consecuencias: Tiene derecho a negarse a dar su consentimiento para la recopilación y el uso de sus datos personales. No obstante, la negativa o la falta de confirmación pueden dar lugar a restricciones en el acceso y el uso del servicio y de la cuenta.
+
+Esta cuenta se ha emitido a través de su organización afiliada. Puede ejercer en cualquier momento sus derechos de acceso, rectificación o supresión de sus datos personales.","Seegene Inc. tratta il tuo nome, indirizzo email e le informazioni
+di contatto per la gestione dell'account e l'utilizzo del servizio.
+
+1. Finalità: Gestione dell'account e utilizzo del servizio
+2. Dati trattati: Nome, indirizzo email, informazioni di contatto
+3. Conservazione: L'accesso viene bloccato immediatamente dopo la richiesta di chiusura dell'account e i dati vengono eliminati
+entro 4 giorni
+4. Diritto di rifiutare il consenso e conseguenze: Hai il diritto di rifiutare il consenso alla raccolta e all'utilizzo dei tuoi dati personali. Tuttavia, il rifiuto o la mancata conferma possono comportare limitazioni all'accesso e all'utilizzo del servizio e dell'account.
+
+Questo account è stato emesso tramite l'organizzazione di appartenenza. Puoi esercitare in qualsiasi momento i tuoi diritti di accesso, rettifica o cancellazione dei tuoi dati personali.","Seegene Inc. traite vos nom, adresse e-mail et coordonnées
+pour la gestion du compte et l'utilisation du service.
+
+1. Finalité : Gestion du compte et utilisation du service
+2. Données traitées : Nom, adresse e-mail, coordonnées
+3. Conservation : L'accès est bloqué immédiatement après la demande de résiliation du compte, et les données sont supprimées
+dans un délai de 4 jours
+4. Droit de refuser le consentement et conséquences : Vous avez le droit de refuser de consentir à la collecte et à l'utilisation de vos données personnelles. Toutefois, un refus ou une absence de confirmation peut entraîner des restrictions d'accès au service et au compte ainsi que de leur utilisation.
+
+Ce compte a été créé par l'intermédiaire de votre organisation d'affiliation. Vous pouvez à tout moment exercer vos droits d'accès, de rectification ou de suppression de vos données personnelles.","A Seegene Inc. trata o seu nome, endereço de e-mail e informações
+de contacto para a gestão da conta e a utilização do serviço.
+
+1. Finalidade: Gestão da conta e utilização do serviço
+2. Dados tratados: Nome, endereço de e-mail, informações de contacto
+3. Conservação: O acesso é bloqueado imediatamente após o pedido de encerramento da conta, e os dados são eliminados
+no prazo de 4 dias
+4. Direito de recusar o consentimento e desvantagens: Tem o direito de recusar o consentimento para a recolha e utilização dos seus dados pessoais. No entanto, a recusa ou a falta de confirmação pode resultar em restrições no acesso e na utilização do serviço e da conta.
+
+Esta conta foi emitida através da sua organização afiliada. Pode exercer a qualquer momento os seus direitos de acesso, retificação ou eliminação dos seus dados pessoais.",Password Change,AD-LOG-02-P,
+,SecureUploader-txt-46,SecureUploader,txt,46,"v2.48 다국어 추가
+v1.62 문구 추가",비밀번호가 성공적으로 변경되었습니다.,Password has been successfully updated.,Das Passwort wurde erfolgreich aktualisiert.,La contraseña se ha actualizado correctamente.,La password è stata aggiornata con successo.,Le mot de passe a été mis à jour avec succès.,A palavra-passe foi atualizada com sucesso.,Password Change,SU-LOG-02-P,
+,SecureUploader-txt-47,SecureUploader,txt,47,"v2.48 다국어 추가
+v1.62 문구 추가","영문, 숫자, 허용된 특수문자만 입력할 수 있습니다.","Please use only english, numbers and special characters.","Bitte verwenden Sie nur englische Buchstaben, Zahlen und Sonderzeichen.","Utilice solo letras inglesas, números y caracteres especiales.","Usa solo lettere inglesi, numeri e caratteri speciali.","Veuillez utiliser uniquement des lettres anglaises, des chiffres et des caractères spéciaux.","Utilize apenas letras inglesas, números e caracteres especiais.",Password Change,SU-LOG-02-P,
+,SecureUploader-txt-48,SecureUploader,txt,48,"v2.48 다국어 추가
+v1.62 문구 추가",비밀번호가 일치하지 않습니다.,Passwords do not match.,Die Passwörter stimmen nicht überein.,Las contraseñas no coinciden.,Le password non corrispondono.,Les mots de passe ne correspondent pas.,As palavras-passe não coincidem.,Password Change,SU-LOG-02-P,
+,SecureUploader-txt-49,SecureUploader,txt,49,"v2.48 다국어 추가
+v1.62 문구 추가","영문, 숫자, 특수문자를 포함한 12자 이상으로 입력해 주세요.","At least 12 characters, including letters, numbers and special characters.","Bitte geben Sie mindestens 12 Zeichen ein, einschließlich Buchstaben, Zahlen und Sonderzeichen.","Introduzca al menos 12 caracteres que incluyan letras, números y caracteres especiales.","Inserisci almeno 12 caratteri che includano lettere, numeri e caratteri speciali.","Veuillez saisir au moins 12 caractères comprenant des lettres, des chiffres et des caractères spéciaux.","Introduza pelo menos 12 caracteres incluindo letras, números e caracteres especiais.",Password Change,SU-LOG-02-P,
+,SecureUploader-txt-50,SecureUploader,txt,50,"v2.48 다국어 추가
+v1.62 문구 추가",비밀번호 조건을 확인해 주세요.,Please follow the password requirements.,Bitte beachten Sie die Passwortanforderungen.,Cumpla los requisitos de la contraseña.,Rispetta i requisiti della password.,Veuillez respecter les exigences du mot de passe.,"Por favor, cumpra os requisitos da palavra-passe.",Password Change,SU-LOG-02-P,
+,SecureUploader-txt-51,SecureUploader,txt,51,"v2.48 다국어 추가
+v1.62 문구 추가",업로드일,Upload date,Upload-Datum,Fecha de carga,Data di caricamento,Date de téléversement,Data de envio,SG Viewer Data Upload,SU-SGV,
+,SecureUploader-txt-52,SecureUploader,txt,52,"v2.48 다국어 추가
+v1.62 문구 추가",파일명,File name,Dateiname,Nombre de archivo,Nome file,Nom du fichier,Nome do arquivo,SG Viewer Data Upload,SU-SGV,
+,SecureUploader-txt-53,SecureUploader,txt,53,"v2.48 다국어 추가
+v1.62 문구 추가",파일명을 입력해주세요,Please enter file name,Bitte geben Sie den Dateinamen ein,Introduzca el nombre de archivo,Inserisci il nome del file,Veuillez saisir le nom du fichier,"Por favor, insira o nome do arquivo",SG Viewer Data Upload,SU-SGV,
+,SecureUploader-txt-54,SecureUploader,txt,54,"v2.48 다국어 추가
+v1.62 문구 추가",제품,Product (full panel/assay),Produkt (Full Panel/Assay),Producto (panel completo/ensayo),Prodotto (pannello completo/saggio),Produit (panel complet/essai),Produto (painel completo/ensaio),SG Viewer Data Upload,SU-SGV,
+,SecureUploader-txt-55,SecureUploader,txt,55,"v2.48 다국어 추가
+v1.62 문구 추가",제품명을 입력해주세요,Please enter product name,Bitte geben Sie den Produktnamen ein,Introduzca el nombre del producto,Inserisci il nome del prodotto,Veuillez saisir le nom du produit,"Por favor, insira o nome do produto",SG Viewer Data Upload,SU-SGV,
+,SecureUploader-txt-56,SecureUploader,txt,56,"v2.48 다국어 추가
+v1.62 문구 추가",No.,No.,Nr.,N.º,N.,N°,Nº,SG Viewer Data Upload,SU-SGV,
+,SecureUploader-txt-57,SecureUploader,txt,57,"v2.48 다국어 추가
+v1.62 문구 추가",데이터 유형,Data type,Datentyp,Tipo de datos,Tipo di dati,Type de données,Tipo de dados,SG Viewer Data Upload,SU-SGV,
+,SecureUploader-txt-58,SecureUploader,txt,58,"v2.48 다국어 추가
+v1.62 문구 추가",업로드 파일 수,Upload files,Hochgeladene Dateien,Archivos cargados,File caricati,Fichiers téléversés,Arquivos enviados,SG Viewer Data Upload,SU-SGV,
+,SecureUploader-txt-59,SecureUploader,txt,59,"v2.48 다국어 추가
+v1.62 문구 추가",합계,Total,Gesamt,Total,Totale,Total,Total,SG Viewer Data Upload,SU-SGV,
+,SecureUploader-txt-60,SecureUploader,txt,60,"v2.48 다국어 추가
+v1.62 문구 추가",사용자 ID,Uploaded by,Hochgeladen von,Cargado por,Caricato da,Téléversé par,Enviado por,SG Viewer Data Upload,SU-SGV,
+,SecureUploader-txt-61,SecureUploader,txt,61,"v2.48 다국어 추가
+v1.62 문구 추가",상세,Detail,Detail,Detalle,Dettaglio,Détail,Detalhe,SG Viewer Data Upload,SU-SGV,
+,SecureUploader-txt-62,SecureUploader,txt,62,"v2.48 다국어 추가
+v1.62 문구 추가",[상세보기],[View Detail],[Details anzeigen],[Ver detalle],[Visualizza dettaglio],[Voir le détail],[Ver detalhe],SG Viewer Data Upload,SU-SGV,
+,SecureUploader-btn-63,SecureUploader,btn,63,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가",Sample ID 업로드,Sample ID Upload,Proben-ID-Upload,Carga de ID de muestra,Caricamento ID campione,Téléversement des ID d'échantillon,Envio de ID da amostra,SG Viewer Data Upload,SU-SGV,미사용
+,SecureUploader-btn-64,SecureUploader,btn,64,"v2.48 다국어 추가
+v1.62 문구 추가",파일 업로드,File Upload,Datei-Upload,Subir archivo,Carica file,Téléverser un fichier,Enviar arquivo,SG Viewer Data Upload,SU-SGV,
+,SecureUploader-btn-65,SecureUploader,btn,65,"v2.48 다국어 추가
+v1.62 문구 추가",업로드,Upload,Hochladen,Cargar,Carica,Téléverser,Enviar,SG Viewer Data Upload,SU-SGV,
+,SecureUploader-title-66,SecureUploader,title,66,"v2.48 다국어 추가
+v1.62 문구 추가",파일 업로드,File Upload,Datei-Upload,Subir archivo,Carica file,Téléverser un fichier,Enviar arquivo,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-67,SecureUploader,txt,67,"v2.48 다국어 추가
+v1.62 문구 추가",첨부파일,Attached file,Angehängte Datei,Archivo adjunto,File allegato,Fichier joint,Arquivo anexado,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-68,SecureUploader,txt,68,"v2.48 다국어 추가
+v1.62 문구 추가","여기에서 파일을 선택하거나 드래그 앤 드롭하세요. (최대 파일: 30개, 1MB 이하 | 확장자: .xls, .xlsx, .csv)","Select or drag and drop files here. (Max : 30 files, each under 1MB | Extension: .xls, .xlsx, .csv)","Wählen Sie hier Dateien aus oder ziehen Sie sie per Drag & Drop hierher. (Max. : 30 Dateien, jeweils unter 1 MB | Dateiendung: .xls, .xlsx, .csv)","Seleccione o arrastre y suelte archivos aquí. (Máx. : 30 archivos, cada uno de menos de 1 MB | Extensión: .xls, .xlsx, .csv)","Seleziona o trascina qui i file. (Max : 30 file, ciascuno inferiore a 1 MB | Estensione: .xls, .xlsx, .csv)","Sélectionnez ou glissez-déposez des fichiers ici. (Max : 30 fichiers, moins de 1 Mo chacun | Extension : .xls, .xlsx, .csv)","Selecione ou arraste e solte arquivos aqui. (Máx. : 30 arquivos, cada um com menos de 1 MB | Extensão: .xls, .xlsx, .csv)",File Upload,SU-SGV-01-P,
+,SecureUploader-title-69,SecureUploader,title,69,"v2.48 다국어 추가
+v1.62 문구 추가",파일 업로드,Upload Files,Dateien hochladen,Cargar archivos,Carica file,Téléverser des fichiers,Enviar arquivos,File Upload,SU-SGV-01-P,
+,SecureUploader-alt-txt-70,SecureUploader,alt-txt,70,"v2.48 다국어 추가
+v1.62 문구 추가","선택한 검사실에 파일을 업로드하시겠습니까?
 
 검사실 : $Seegene Medical Foundation$","Are you sure you want to upload these files to the selected lab?
 
-Lab : $Segene Medical Foundation$",,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-71,SecureUploader,txt,71,"v1.68 문구 수정
+Lab : $Segene Medical Foundation$","Möchten Sie diese Dateien wirklich in das ausgewählte Labor hochladen?
+
+Labor : $Segene Medical Foundation$","¿Está seguro de que desea cargar estos archivos en el laboratorio seleccionado?
+
+Laboratorio : $Segene Medical Foundation$","Sei sicuro di voler caricare questi file nel laboratorio selezionato?
+
+Laboratorio : $Segene Medical Foundation$","Voulez-vous vraiment téléverser ces fichiers vers le laboratoire sélectionné ?
+
+Laboratoire : $Segene Medical Foundation$","Tem certeza de que deseja enviar estes arquivos para o laboratório selecionado?
+
+Laboratório : $Segene Medical Foundation$",File Upload,SU-SGV-01-P,
+,SecureUploader-txt-71,SecureUploader,txt,71,"v2.48 다국어 추가
+v1.68 문구 수정
 v1.62 문구 추가","Pilot Test : GMCS의 예비 버전에 대한 통계 데이터
 GMCS : GMCS 통계 정보를 위한 데이터 (전체 검사 수, 양성률 등을 포함한 종합 데이터","Pilot Test : statistical data for the Pilot Test version of GMCS
 GMCS : data for GMCS statistical information
-                 (Comprehensive data including total tests, positive rate, etc)",,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-72,SecureUploader,txt,72,"v1.86 미사용 처리 (기능 제외)
-v1.62 문구 추가",모든 파일의 기본 데이터 유형을 선택하세요.,Select the default data type of all files.,,,,,,File Upload,SU-SGV-01-P,미사용
-,SecureUploader-txt-73,SecureUploader,txt,73,"v1.86 문구 변경
-v1.62 문구 추가",파일  |  12개,Files  |  12 Cases,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-74,SecureUploader,txt,74,"v1.86 미사용 처리 (기능 제외)
-v1.62 문구 추가",파일 수 $30$  |  제품 수  $30$,Files $30$  |  Product  $30$,,,,,,File Upload,SU-SGV-01-P,미사용
-,SecureUploader-txt-75,SecureUploader,txt,75,"v1.86 미사용 처리 (기능 제외)
-v1.62 문구 추가",파일별로 데이터 유형을 선택할 수 있습니다.,You can select the data type by each file.,,,,,,File Upload,SU-SGV-01-P,미사용
-,SecureUploader-txt-76,SecureUploader,txt,76,v1.62 문구 추가,1MB를 초과하는 파일은 업로드할 수 없습니다.,Files exceeding 1MB cannot be uploaded.,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-77,SecureUploader,txt,77,v1.62 문구 추가,"잘못된 확장자입니다. 확장자를 [xlsx, xls, csv]로 업로드해 주세요.","Invalid file extension. Please upload a file in [xlsx, xls, csv] extension.",,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-78,SecureUploader,txt,78,"v1.86 문구 변경
+                 (Comprehensive data including total tests, positive rate, etc)","Pilot Test : Statistikdaten für die Pilot Test-Version von GMCS
+GMCS : Daten für GMCS-Statistikinformationen
+                 (Umfassende Daten einschließlich Gesamtzahl der Tests, Positivrate usw.)","Pilot Test : datos estadísticos de la versión Pilot Test de GMCS
+GMCS : datos para la información estadística de GMCS
+                 (Datos completos que incluyen el total de pruebas, la tasa de positividad, etc.)","Pilot Test : dati statistici per la versione Pilot Test di GMCS
+GMCS : dati per le informazioni statistiche di GMCS
+                 (Dati completi che includono test totali, tasso di positività, ecc.)","Pilot Test : données statistiques de la version Pilot Test de GMCS
+GMCS : données pour les informations statistiques de GMCS
+                 (Données complètes incluant le nombre total de tests, le taux de positivité, etc.)","Pilot Test : dados estatísticos da versão Pilot Test do GMCS
+GMCS : dados para as informações estatísticas do GMCS
+                 (Dados completos, incluindo total de testes, taxa de positividade, etc.)",File Upload,SU-SGV-01-P,
+,SecureUploader-txt-72,SecureUploader,txt,72,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가",모든 파일의 기본 데이터 유형을 선택하세요.,Select the default data type of all files.,Wählen Sie den Standard-Datentyp für alle Dateien aus.,Seleccione el tipo de datos predeterminado para todos los archivos.,Seleziona il tipo di dati predefinito per tutti i file.,Sélectionnez le type de données par défaut pour tous les fichiers.,Selecione o tipo de dados padrão para todos os arquivos.,File Upload,SU-SGV-01-P,미사용
+,SecureUploader-txt-73,SecureUploader,txt,73,"v2.48 다국어 추가
+v1.86 문구 변경
+v1.62 문구 추가",파일  |  12개,Files  |  12 Cases,Dateien  |  12 Fälle,Archivos  |  12 casos,File  |  12 casi,Fichiers  |  12 cas,Arquivos  |  12 casos,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-74,SecureUploader,txt,74,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가",파일 수 $30$  |  제품 수  $30$,Files $30$  |  Product  $30$,Dateien $30$  |  Produkt  $30$,Archivos $30$  |  Producto  $30$,File $30$  |  Prodotto  $30$,Fichiers $30$  |  Produit  $30$,Arquivos $30$  |  Produto  $30$,File Upload,SU-SGV-01-P,미사용
+,SecureUploader-txt-75,SecureUploader,txt,75,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가",파일별로 데이터 유형을 선택할 수 있습니다.,You can select the data type by each file.,Sie können den Datentyp für jede Datei auswählen.,Puede seleccionar el tipo de datos para cada archivo.,Puoi selezionare il tipo di dati per ciascun file.,Vous pouvez sélectionner le type de données pour chaque fichier.,Pode selecionar o tipo de dados para cada arquivo.,File Upload,SU-SGV-01-P,미사용
+,SecureUploader-txt-76,SecureUploader,txt,76,"v2.48 다국어 추가
+v1.62 문구 추가",1MB를 초과하는 파일은 업로드할 수 없습니다.,Files exceeding 1MB cannot be uploaded.,Dateien über 1 MB können nicht hochgeladen werden.,No se pueden cargar archivos que superen 1 MB.,I file superiori a 1 MB non possono essere caricati.,Les fichiers dépassant 1 Mo ne peuvent pas être téléversés.,Arquivos acima de 1 MB não podem ser enviados.,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-77,SecureUploader,txt,77,"v2.48 다국어 추가
+v1.62 문구 추가","잘못된 확장자입니다. 확장자를 [xlsx, xls, csv]로 업로드해 주세요.","Invalid file extension. Please upload a file in [xlsx, xls, csv] extension.","Ungültige Dateiendung. Bitte laden Sie eine Datei mit der Endung [xlsx, xls, csv] hoch.","Extensión de archivo no válida. Cargue un archivo con la extensión [xlsx, xls, csv].","Estensione del file non valida. Carica un file con estensione [xlsx, xls, csv].","Extension de fichier non valide. Veuillez téléverser un fichier avec l'extension [xlsx, xls, csv].","Extensão de arquivo inválida. Envie um arquivo com a extensão [xlsx, xls, csv].",File Upload,SU-SGV-01-P,
+,SecureUploader-txt-78,SecureUploader,txt,78,"v2.48 다국어 추가
+v1.86 문구 변경
 v1.78 문구 변경
-v1.62 문구 추가",시트명과 데이터베이스 상의 제품과 일치하지 않습니다. 현재: $sjalkfdj$,Sheet name and product name are mismatched. Current : $sjalkfdj$,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-79,SecureUploader,txt,79,"v1.78 문구 변경
-v1.62 문구 추가",지원되지 않는 파일 템플릿입니다. 관리자에게 문의하세요.,This file template is not supported. Please contact your administrator.,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-80,SecureUploader,txt,80,v1.62 문구 추가,올바르지 않은 [Well] 데이터 형식입니다. Well 항목을 다시 확인해주세요.,Invalid [Well] data. Please check the well column. ,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-81,SecureUploader,txt,81,"v1.86 미사용 처리 (기능 제외)
-v1.62 문구 추가",필수 입력 항목이 누락되었습니다. [[필드명]],Some required information is missing.[Field Name],,,,,,File Upload,SU-SGV-01-P,미사용
-,SecureUploader-txt-82,SecureUploader,txt,82,v1.62 문구 추가,파일을 읽지 못했습니다.,Failed to read the file.,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-83,SecureUploader,txt,83,v1.62 문구 추가,Assay 정보를 불러오지 못했습니다.,Failed to load the assay information.,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-84,SecureUploader,txt,84,v1.62 문구 추가,매핑 정보를 불러오지 못했습니다.,Failed to load the mapping information.,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-85,SecureUploader,txt,85,v1.62 문구 추가,이 Assay(시트명)에 등록된 활성 매핑 템플릿이 없어 업로드할 수 없습니다.,No active mapping template is registered for this assay (sheet name). Upload is unavailable.,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-86,SecureUploader,txt,86,v1.62 문구 추가,업로드에 실패했습니다. 다시 시도해 주세요.,Failed to upload. Please try again.,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-87,SecureUploader,txt,87,"v1.86 미사용 처리 (기능 제외)
-v1.62 문구 추가",데이터 유형을 선택해주세요,Select data type,,,,,,File Upload,SU-SGV-01-P,미사용
-,SecureUploader-btn-88,SecureUploader,btn,88,"v1.86 영문 변경
-v1.62 문구 추가",자세히 보기,View Details,,,,,,File Upload,SU-SGV-01-P,미사용
-,SecureUploader-title-89,SecureUploader,title,89,v1.62 문구 추가,제품 선택,Select the Assay​,,,,,,Select the Assay​,SU-SGV-01-01-P,
-,SecureUploader-txt-90,SecureUploader,txt,90,v1.62 문구 추가,업로드할 씨젠 제품을 선택해주세요.,Please select the Seegene Assay you are uploading.,,,,,,Select the Assay​,SU-SGV-01-P,
-,SecureUploader-title-91,SecureUploader,title,91,"v1.86 미사용 처리 (기능 제외)
-v1.62 문구 추가",업로드 실패,Upload Failure,,,,,,Select the Assay​,SU-SGV-01-P,미사용
-,SecureUploader-txt-92,SecureUploader,txt,92,v1.62 문구 추가,지원되지 않는 파일 유형입니다. 관리자에게 문의하세요.,File format for this assay is not supported. Please contact your administrator.,,,,,,Select the Assay​,SU-SGV-01-P,
-,SecureUploader-title-93,SecureUploader,title,93,v1.62 문구 추가,다른 제품 선택,Select Different Assay,,,,,,Select the Assay​,SU-SGV-01-P,
-,SecureUploader-alt-txt-94,SecureUploader,alt-txt,94,v1.62 문구 추가,선택한 제품명이 파일의 데이터와 일치하지 않습니다. 다른 제품을 선택해주세요.,The selected assay name does not match the data in the file. Please select a different assay.,,,,,,Select the Assay​,SU-SGV-01-P,
-,SecureUploader-txt-95,SecureUploader,txt,95,v1.62 문구 추가,Assay를 선택하세요,Select the assay,,,,,,Select the Assay​,SU-SGV-01-P,
-,SecureUploader-txt-96,SecureUploader,txt,96,v1.62 문구 추가,Assay 조합을 선택하세요,Select the assay combination,,,,,,Select the Assay​,SU-SGV-01-P,
-,SecureUploader-title-97,SecureUploader,title,97,v1.62 문구 추가,선택안함,None,,,,,,File Detail,SU-SGV-01-02-P,
-,SecureUploader-txt-98,SecureUploader,txt,98,v1.62 문구 추가,파일 상세,File Detail,,,,,,File Detail,SU-SGV-01-02-P,
-,SecureUploader-txt-99,SecureUploader,txt,99,v1.62 문구 추가,포함,Included,,,,,,File Detail,SU-SGV-01-02-P,
-,SecureUploader-txt-100,SecureUploader,txt,100,v1.62 문구 추가,Sample,Sample,,,,,,File Detail,SU-SGV-01-02-P,
-,SecureUploader-txt-101,SecureUploader,txt,101,v1.62 문구 추가,PC,PC,,,,,,File Detail,SU-SGV-01-02-P,
-,SecureUploader-txt-102,SecureUploader,txt,102,v1.62 문구 추가,NC,NC,,,,,,File Detail,SU-SGV-01-02-P,
-,SecureUploader-txt-103,SecureUploader,txt,103,v1.62 문구 추가,IC,IC,,,,,,File Detail,SU-SGV-01-02-P,
-,SecureUploader-txt-104,SecureUploader,txt,104,v1.62 문구 추가,제외,Excluded,,,,,,File Detail,SU-SGV-01-02-P,
-,SecureUploader-txt-105,SecureUploader,txt,105,v1.62 문구 추가,"선택된 데이터만 플랫폼에 업로드되며, 선택되지 않은(제외된) 데이터는 업로드되지 않습니다.","Selected data will be uploaded to the platform, and unselected(excluded) data will not.",,,,,,File Detail,SU-SGV-01-02-P,
-,SecureUploader-alt-txt-106,SecureUploader,alt-txt,106,v1.62 문구 추가,파일 업로드 중...,Uploading file...,,,,,,Upload Results,SU-SGV-01-03-P,
-,SecureUploader-alt-txt-107,SecureUploader,alt-txt,107,v1.62 문구 추가,잠시만 기다려 주세요.,Please wait a moment.,,,,,,Upload Results,SU-SGV-01-03-P,
-,SecureUploader-alt-txt-108,SecureUploader,alt-txt,108,v1.62 문구 추가,업로드 완료.,Upload complete.,,,,,,Upload Results,SU-SGV-01-03-P,
-,SecureUploader-txt-109,SecureUploader,txt,109,v1.62 문구 추가,상태,Status,,,,,,Upload Results,SU-SGV-01-03-P,
-,SecureUploader-txt-110,SecureUploader,txt,110,v1.62 문구 추가,성공,Success,,,,,,Upload Results,SU-SGV-01-03-P,
-,SecureUploader-txt-111,SecureUploader,txt,111,v1.62 문구 추가,실패,Fail,,,,,,Upload Results,SU-SGV-01-03-P,
-,SecureUploader-txt-112,SecureUploader,txt,112,v1.62 문구 추가,중복,Duplicate,,,,,,Upload Results,SU-SGV-01-03-P,
-,SecureUploader-txt-113,SecureUploader,txt,113,v1.62 문구 추가,파일 생성일,File created date,,,,,,Upload Details,SU-SGV-02,
-,SecureUploader-title-114,SecureUploader,title,114,"v1.86 미사용 처리 (기능 제외)
-v1.62 문구 추가",Sample ID 업로드,Sample ID Upload,,,,,,Sample ID Upload,SU-SGV-03-P,미사용
-,SecureUploader-txt-115,SecureUploader,txt,115,"v1.86 미사용 처리 (기능 제외)
-v1.62 문구 추가","여기에서 파일을 선택하거나 드래그 앤 드롭하세요. (최대 파일: 1개, 1MB 이하 | 확장자: .xls, .xlsx, .csv)","Select or drag and drop a file here. (Max : 1 file, under 1MB | Extension: .xls, .xlsx, csv)",,,,,,Sample ID Upload,SU-SGV-03-P,미사용
-,SecureUploader-txt-116,SecureUploader,txt,116,"v1.86 미사용 처리 (기능 제외)
-v1.62 문구 추가",유의사항,Notice,,,,,,Sample ID Upload,SU-SGV-03-P,미사용
-,SecureUploader-txt-117,SecureUploader,txt,117,"v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가",시트명과 데이터베이스 상의 제품과 일치하지 않습니다. 현재: $sjalkfdj$,Sheet name and product name are mismatched. Current : $sjalkfdj$,Blattname und Produktname stimmen nicht überein. Aktuell : $sjalkfdj$,El nombre de la hoja y el nombre del producto no coinciden. Actual : $sjalkfdj$,Il nome del foglio e il nome del prodotto non corrispondono. Attuale : $sjalkfdj$,Le nom de la feuille et le nom du produit ne correspondent pas. Actuel : $sjalkfdj$,O nome da folha e o nome do produto não coincidem. Atual : $sjalkfdj$,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-79,SecureUploader,txt,79,"v2.48 다국어 추가
+v1.78 문구 변경
+v1.62 문구 추가",지원되지 않는 파일 템플릿입니다. 관리자에게 문의하세요.,This file template is not supported. Please contact your administrator.,Diese Dateivorlage wird nicht unterstützt. Bitte wenden Sie sich an Ihren Administrator.,Esta plantilla de archivo no es compatible. Póngase en contacto con su administrador.,Questo modello di file non è supportato. Contatta l'amministratore.,Ce modèle de fichier n'est pas pris en charge. Veuillez contacter votre administrateur.,Este modelo de arquivo não é suportado. Entre em contato com o administrador.,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-80,SecureUploader,txt,80,"v2.48 다국어 추가
+v1.62 문구 추가",올바르지 않은 [Well] 데이터 형식입니다. Well 항목을 다시 확인해주세요.,Invalid [Well] data. Please check the well column. ,Ungültige [Well]-Daten. Bitte überprüfen Sie die Spalte Well.,Datos de [Well] no válidos. Compruebe la columna Well.,Dati [Well] non validi. Controlla la colonna Well.,Données [Well] non valides. Veuillez vérifier la colonne Well.,Dados de [Well] inválidos. Verifique a coluna Well.,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-81,SecureUploader,txt,81,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가",필수 입력 항목이 누락되었습니다. [[필드명]],Some required information is missing.[Field Name],Einige Pflichtangaben fehlen.[Feldname],Falta información obligatoria.[Nombre del campo],Mancano alcune informazioni obbligatorie.[Nome campo],Certaines informations obligatoires sont manquantes.[Nom du champ],Faltam algumas informações obrigatórias.[Nome do campo],File Upload,SU-SGV-01-P,미사용
+,SecureUploader-txt-82,SecureUploader,txt,82,"v2.48 다국어 추가
+v1.62 문구 추가",파일을 읽지 못했습니다.,Failed to read the file.,Die Datei konnte nicht gelesen werden.,No se pudo leer el archivo.,Impossibile leggere il file.,Impossible de lire le fichier.,Não foi possível ler o arquivo.,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-83,SecureUploader,txt,83,"v2.48 다국어 추가
+v1.62 문구 추가",Assay 정보를 불러오지 못했습니다.,Failed to load the assay information.,Die Assay-Informationen konnten nicht geladen werden.,No se pudo cargar la información del ensayo.,Impossibile caricare le informazioni sul saggio.,Impossible de charger les informations sur l'essai.,Não foi possível carregar as informações do ensaio.,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-84,SecureUploader,txt,84,"v2.48 다국어 추가
+v1.62 문구 추가",매핑 정보를 불러오지 못했습니다.,Failed to load the mapping information.,Die Zuordnungsinformationen konnten nicht geladen werden.,No se pudo cargar la información de asignación.,Impossibile caricare le informazioni di mappatura.,Impossible de charger les informations de mappage.,Não foi possível carregar as informações de mapeamento.,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-85,SecureUploader,txt,85,"v2.48 다국어 추가
+v1.62 문구 추가",이 Assay(시트명)에 등록된 활성 매핑 템플릿이 없어 업로드할 수 없습니다.,No active mapping template is registered for this assay (sheet name). Upload is unavailable.,Für dieses Assay (Blattname) ist keine aktive Zuordnungsvorlage registriert. Ein Upload ist nicht möglich.,No hay ninguna plantilla de asignación activa registrada para este ensayo (nombre de la hoja). No se puede cargar.,Nessun modello di mappatura attivo è registrato per questo saggio (nome del foglio). Il caricamento non è disponibile.,Aucun modèle de mappage actif n'est enregistré pour cet essai (nom de la feuille). Le téléversement est impossible.,Não há nenhum modelo de mapeamento ativo registado para este ensaio (nome da folha). Não é possível enviar.,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-86,SecureUploader,txt,86,"v2.48 다국어 추가
+v1.62 문구 추가",업로드에 실패했습니다. 다시 시도해 주세요.,Failed to upload. Please try again.,Upload fehlgeschlagen. Bitte versuchen Sie es erneut.,Error al cargar. Inténtelo de nuevo.,Caricamento non riuscito. Riprova.,Échec du téléversement. Veuillez réessayer.,Falha no envio. Tente novamente.,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-87,SecureUploader,txt,87,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가",데이터 유형을 선택해주세요,Select data type,Datentyp auswählen,Seleccione el tipo de datos,Seleziona il tipo di dati,Sélectionnez le type de données,Selecione o tipo de dados,File Upload,SU-SGV-01-P,미사용
+,SecureUploader-btn-88,SecureUploader,btn,88,"v2.48 다국어 추가
+v1.86 영문 변경
+v1.62 문구 추가",자세히 보기,View Details,Details anzeigen,Ver detalles,Visualizza dettagli,Afficher les détails,Ver detalhes,File Upload,SU-SGV-01-P,미사용
+,SecureUploader-title-89,SecureUploader,title,89,"v2.48 다국어 추가
+v1.62 문구 추가",제품 선택,Select the Assay​,Assay auswählen,Seleccionar el ensayo,Seleziona il saggio,Sélectionner l'essai,Selecionar o ensaio,Select the Assay​,SU-SGV-01-01-P,
+,SecureUploader-txt-90,SecureUploader,txt,90,"v2.48 다국어 추가
+v1.62 문구 추가",업로드할 씨젠 제품을 선택해주세요.,Please select the Seegene Assay you are uploading.,"Bitte wählen Sie das Seegene-Assay aus, das Sie hochladen.",Seleccione el ensayo de Seegene que va a cargar.,Seleziona il saggio Seegene che stai caricando.,Veuillez sélectionner l'essai Seegene que vous téléversez.,"Por favor, selecione o ensaio da Seegene que vai enviar.",Select the Assay​,SU-SGV-01-P,
+,SecureUploader-title-91,SecureUploader,title,91,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가",업로드 실패,Upload Failure,Upload fehlgeschlagen,Error de carga,Caricamento non riuscito,Échec du téléversement,Falha no envio,Select the Assay​,SU-SGV-01-P,미사용
+,SecureUploader-txt-92,SecureUploader,txt,92,"v2.48 다국어 추가
+v1.62 문구 추가",지원되지 않는 파일 유형입니다. 관리자에게 문의하세요.,File format for this assay is not supported. Please contact your administrator.,Das Dateiformat für dieses Assay wird nicht unterstützt. Bitte wenden Sie sich an Ihren Administrator.,El formato de archivo para este ensayo no es compatible. Póngase en contacto con su administrador.,Il formato di file per questo saggio non è supportato. Contatta l'amministratore.,Le format de fichier de cet essai n'est pas pris en charge. Veuillez contacter votre administrateur.,O formato de arquivo deste ensaio não é suportado. Entre em contato com o administrador.,Select the Assay​,SU-SGV-01-P,
+,SecureUploader-title-93,SecureUploader,title,93,"v2.48 다국어 추가
+v1.62 문구 추가",다른 제품 선택,Select Different Assay,Anderes Assay auswählen,Seleccionar otro ensayo,Seleziona un altro saggio,Sélectionner un autre essai,Selecionar outro ensaio,Select the Assay​,SU-SGV-01-P,
+,SecureUploader-alt-txt-94,SecureUploader,alt-txt,94,"v2.48 다국어 추가
+v1.62 문구 추가",선택한 제품명이 파일의 데이터와 일치하지 않습니다. 다른 제품을 선택해주세요.,The selected assay name does not match the data in the file. Please select a different assay.,Der ausgewählte Assay-Name stimmt nicht mit den Daten in der Datei überein. Bitte wählen Sie ein anderes Assay aus.,El nombre del ensayo seleccionado no coincide con los datos del archivo. Seleccione otro ensayo.,Il nome del saggio selezionato non corrisponde ai dati nel file. Seleziona un altro saggio.,Le nom de l'essai sélectionné ne correspond pas aux données du fichier. Veuillez sélectionner un autre essai.,O nome do ensaio selecionado não corresponde aos dados do arquivo. Selecione outro ensaio.,Select the Assay​,SU-SGV-01-P,
+,SecureUploader-txt-95,SecureUploader,txt,95,"v2.48 다국어 추가
+v1.62 문구 추가",Assay를 선택하세요,Select the assay,Assay auswählen,Seleccione el ensayo,Seleziona il saggio,Sélectionnez l'essai,Selecione o ensaio,Select the Assay​,SU-SGV-01-P,
+,SecureUploader-txt-96,SecureUploader,txt,96,"v2.48 다국어 추가
+v1.62 문구 추가",Assay 조합을 선택하세요,Select the assay combination,Assay-Kombination auswählen,Seleccione la combinación de ensayos,Seleziona la combinazione di saggi,Sélectionnez la combinaison d'essais,Selecione a combinação de ensaios,Select the Assay​,SU-SGV-01-P,
+,SecureUploader-title-97,SecureUploader,title,97,"v2.48 다국어 추가
+v1.62 문구 추가",선택안함,None,Keine,Ninguno,Nessuno,Aucun,Nenhum,File Detail,SU-SGV-01-02-P,
+,SecureUploader-txt-98,SecureUploader,txt,98,"v2.48 다국어 추가
+v1.62 문구 추가",파일 상세,File Detail,Dateidetails,Detalle del archivo,Dettaglio file,Détail du fichier,Detalhe do arquivo,File Detail,SU-SGV-01-02-P,
+,SecureUploader-txt-99,SecureUploader,txt,99,"v2.48 다국어 추가
+v1.62 문구 추가",포함,Included,Inbegriffen,Incluido,Incluso,Inclus,Incluído,File Detail,SU-SGV-01-02-P,
+,SecureUploader-txt-100,SecureUploader,txt,100,"v2.48 다국어 추가
+v1.62 문구 추가",Sample,Sample,Probe,Muestra,Campione,Échantillon,Amostra,File Detail,SU-SGV-01-02-P,
+,SecureUploader-txt-101,SecureUploader,txt,101,"v2.48 다국어 추가
+v1.62 문구 추가",PC,PC,PC,PC,PC,PC,PC,File Detail,SU-SGV-01-02-P,
+,SecureUploader-txt-102,SecureUploader,txt,102,"v2.48 다국어 추가
+v1.62 문구 추가",NC,NC,NC,NC,NC,NC,NC,File Detail,SU-SGV-01-02-P,
+,SecureUploader-txt-103,SecureUploader,txt,103,"v2.48 다국어 추가
+v1.62 문구 추가",IC,IC,IC,IC,IC,IC,IC,File Detail,SU-SGV-01-02-P,
+,SecureUploader-txt-104,SecureUploader,txt,104,"v2.48 다국어 추가
+v1.62 문구 추가",제외,Excluded,Ausgeschlossen,Excluido,Escluso,Exclu,Excluído,File Detail,SU-SGV-01-02-P,
+,SecureUploader-txt-105,SecureUploader,txt,105,"v2.48 다국어 추가
+v1.62 문구 추가","선택된 데이터만 플랫폼에 업로드되며, 선택되지 않은(제외된) 데이터는 업로드되지 않습니다.","Selected data will be uploaded to the platform, and unselected(excluded) data will not.","Ausgewählte Daten werden auf die Plattform hochgeladen, nicht ausgewählte (ausgeschlossene) Daten nicht.","Los datos seleccionados se cargarán en la plataforma; los datos no seleccionados (excluidos), no.","I dati selezionati verranno caricati sulla piattaforma, mentre quelli non selezionati (esclusi) no.",Les données sélectionnées seront téléversées sur la plateforme ; les données non sélectionnées (exclues) ne le seront pas.,Os dados selecionados serão enviados para a plataforma; os dados não selecionados (excluídos) não serão enviados.,File Detail,SU-SGV-01-02-P,
+,SecureUploader-alt-txt-106,SecureUploader,alt-txt,106,"v2.48 다국어 추가
+v1.62 문구 추가",파일 업로드 중...,Uploading file...,Datei wird hochgeladen...,Cargando archivo...,Caricamento del file in corso...,Téléversement du fichier...,Enviando arquivo...,Upload Results,SU-SGV-01-03-P,
+,SecureUploader-alt-txt-107,SecureUploader,alt-txt,107,"v2.48 다국어 추가
+v1.62 문구 추가",잠시만 기다려 주세요.,Please wait a moment.,Bitte warten Sie einen Moment.,Espere un momento.,Attendi un momento.,Veuillez patienter un instant.,Aguarde um momento.,Upload Results,SU-SGV-01-03-P,
+,SecureUploader-alt-txt-108,SecureUploader,alt-txt,108,"v2.48 다국어 추가
+v1.62 문구 추가",업로드 완료.,Upload complete.,Upload abgeschlossen.,Carga completada.,Caricamento completato.,Téléversement terminé.,Envio concluído.,Upload Results,SU-SGV-01-03-P,
+,SecureUploader-txt-109,SecureUploader,txt,109,"v2.48 다국어 추가
+v1.62 문구 추가",상태,Status,Status,Estado,Stato,Statut,Estado,Upload Results,SU-SGV-01-03-P,
+,SecureUploader-txt-110,SecureUploader,txt,110,"v2.48 다국어 추가
+v1.62 문구 추가",성공,Success,Erfolgreich,Éxito,Riuscito,Réussi,Sucesso,Upload Results,SU-SGV-01-03-P,
+,SecureUploader-txt-111,SecureUploader,txt,111,"v2.48 다국어 추가
+v1.62 문구 추가",실패,Fail,Fehlgeschlagen,Error,Non riuscito,Échec,Falha,Upload Results,SU-SGV-01-03-P,
+,SecureUploader-txt-112,SecureUploader,txt,112,"v2.48 다국어 추가
+v1.62 문구 추가",중복,Duplicate,Duplikat,Duplicado,Duplicato,Doublon,Duplicado,Upload Results,SU-SGV-01-03-P,
+,SecureUploader-txt-113,SecureUploader,txt,113,"v2.48 다국어 추가
+v1.62 문구 추가",파일 생성일,File created date,Erstellungsdatum der Datei,Fecha de creación del archivo,Data di creazione del file,Date de création du fichier,Data de criação do arquivo,Upload Details,SU-SGV-02,
+,SecureUploader-title-114,SecureUploader,title,114,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가",Sample ID 업로드,Sample ID Upload,Proben-ID-Upload,Carga de ID de muestra,Caricamento ID campione,Téléversement des ID d'échantillon,Envio de ID da amostra,Sample ID Upload,SU-SGV-03-P,미사용
+,SecureUploader-txt-115,SecureUploader,txt,115,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가","여기에서 파일을 선택하거나 드래그 앤 드롭하세요. (최대 파일: 1개, 1MB 이하 | 확장자: .xls, .xlsx, .csv)","Select or drag and drop a file here. (Max : 1 file, under 1MB | Extension: .xls, .xlsx, csv)","Wählen Sie hier eine Datei aus oder ziehen Sie sie per Drag & Drop hierher. (Max. : 1 Datei, unter 1 MB | Dateiendung: .xls, .xlsx, csv)","Seleccione o arrastre y suelte un archivo aquí. (Máx. : 1 archivo, de menos de 1 MB | Extensión: .xls, .xlsx, csv)","Seleziona o trascina qui un file. (Max : 1 file, inferiore a 1 MB | Estensione: .xls, .xlsx, csv)","Sélectionnez ou glissez-déposez un fichier ici. (Max : 1 fichier, moins de 1 Mo | Extension : .xls, .xlsx, csv)","Selecione ou arraste e solte um arquivo aqui. (Máx. : 1 arquivo, com menos de 1 MB | Extensão: .xls, .xlsx, csv)",Sample ID Upload,SU-SGV-03-P,미사용
+,SecureUploader-txt-116,SecureUploader,txt,116,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가",유의사항,Notice,Hinweis,Aviso,Avviso,Avis,Aviso,Sample ID Upload,SU-SGV-03-P,미사용
+,SecureUploader-txt-117,SecureUploader,txt,117,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
 v1.62 문구 추가","양식을 다운받을 수 있습니다 : Sample_sample_id.xlsx, Sample_sample_id.csv
 파일을 업로드하거나 직접 sample ID를 입력할 수 있습니다.
 복수의 sample ID를 입력할 수 있습니다. [엔터]로 sample ID를 구분하세요.","You can download sample file : Sample_sample_id.xlsx, Sample_sample_id.csv
 Upload file or enter the sample ID in the field directly.
-You can enter multiple sample IDs. Press [Enter] to separate each ID.",,,,,,Sample ID Upload,SU-SGV-03-P,미사용
-,SecureUploader-txt-118,SecureUploader,txt,118,"v1.86 미사용 처리 (기능 제외)
-v1.62 문구 추가",Sample ID,Sample ID,,,,,,Sample ID Upload,SU-SGV-03-P,미사용
-,SecureUploader-txt-119,SecureUploader,txt,119,"v1.86 미사용 처리 (기능 제외)
-v1.62 문구 추가",Please enter the sample ID,Sample ID를 입력해주세요,,,,,,Sample ID Upload,SU-SGV-03-P,미사용
-,SecureUploader-txt-124,SecureUploader,txt,124,v1.64 문구 추가,비밀번호 변경에 실패했습니다. 다시 시도해 주세요.,Failed to change password. Please try again.,,,,,,Password Change,SU-LOG-02-P,
-,SecureUploader-txt-126,SecureUploader,txt,126,v1.64 문구 추가,로그아웃 하시겠습니까?,Are you sure you want to logout?,,,,,,LNB,SU-COM-01,
-,SecureUploader-txt-127,SecureUploader,txt,127,v1.64 문구 추가,언어,Language,,,,,,LNB,SU-COM-01,
-,SecureUploader-txt-128,SecureUploader,txt,128,v1.64 문구 추가,"접근 가능한 메뉴가 없습니다.
+You can enter multiple sample IDs. Press [Enter] to separate each ID.","Sie können eine Beispieldatei herunterladen : Sample_sample_id.xlsx, Sample_sample_id.csv
+Laden Sie eine Datei hoch oder geben Sie die Proben-ID direkt in das Feld ein.
+Sie können mehrere Proben-IDs eingeben. Drücken Sie [Enter], um die IDs zu trennen.","Puede descargar el archivo de ejemplo : Sample_sample_id.xlsx, Sample_sample_id.csv
+Cargue un archivo o introduzca el ID de muestra directamente en el campo.
+Puede introducir varios ID de muestra. Pulse [Enter] para separar cada ID.","Puoi scaricare il file di esempio : Sample_sample_id.xlsx, Sample_sample_id.csv
+Carica un file o inserisci l'ID campione direttamente nel campo.
+Puoi inserire più ID campione. Premi [Enter] per separare ciascun ID.","Vous pouvez télécharger le fichier exemple : Sample_sample_id.xlsx, Sample_sample_id.csv
+Téléversez un fichier ou saisissez l'ID d'échantillon directement dans le champ.
+Vous pouvez saisir plusieurs ID d'échantillon. Appuyez sur [Enter] pour séparer chaque ID.","Pode descarregar o arquivo de exemplo : Sample_sample_id.xlsx, Sample_sample_id.csv
+Envie um arquivo ou insira o ID da amostra diretamente no campo.
+Pode inserir vários IDs da amostra. Prima [Enter] para separar cada ID.",Sample ID Upload,SU-SGV-03-P,미사용
+,SecureUploader-txt-118,SecureUploader,txt,118,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가",Sample ID,Sample ID,Proben-ID,ID de la muestra,ID del campione,ID de l’échantillon,ID da amostra,Sample ID Upload,SU-SGV-03-P,미사용
+,SecureUploader-txt-119,SecureUploader,txt,119,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.62 문구 추가",Please enter the sample ID,Sample ID를 입력해주세요,Bitte geben Sie die Proben-ID ein,Introduzca el ID de muestra,Inserisci l'ID campione,Veuillez saisir l'ID d'échantillon,"Por favor, insira o ID da amostra",Sample ID Upload,SU-SGV-03-P,미사용
+,SecureUploader-txt-124,SecureUploader,txt,124,"v2.48 다국어 추가
+v1.64 문구 추가",비밀번호 변경에 실패했습니다. 다시 시도해 주세요.,Failed to change password. Please try again.,Das Passwort konnte nicht geändert werden. Bitte versuchen Sie es erneut.,No se pudo cambiar la contraseña. Inténtelo de nuevo.,Impossibile modificare la password. Riprova.,Impossible de modifier le mot de passe. Veuillez réessayer.,Não foi possível alterar a palavra-passe. Tente novamente.,Password Change,SU-LOG-02-P,
+,SecureUploader-txt-126,SecureUploader,txt,126,"v2.48 다국어 추가
+v1.64 문구 추가",로그아웃 하시겠습니까?,Are you sure you want to logout?,Möchten Sie sich wirklich abmelden?,¿Está seguro de que desea cerrar sesión?,Sei sicuro di voler uscire?,Voulez-vous vraiment vous déconnecter ?,Tem certeza de que deseja sair?,LNB,SU-COM-01,
+,SecureUploader-txt-127,SecureUploader,txt,127,"v2.48 다국어 추가
+v1.64 문구 추가",언어,Language,Sprache,Idioma,Lingua,Langue,Idioma,LNB,SU-COM-01,
+,SecureUploader-txt-128,SecureUploader,txt,128,"v2.48 다국어 추가
+v1.64 문구 추가","접근 가능한 메뉴가 없습니다.
 관리자에게 문의해주세요.","No accessible menus.
-Please contact your administrator.",,,,,,LNB,SU-COM-01,
-,SecureUploader-txt-129,SecureUploader,txt,129,v1.64 문구 추가,검사실 정보,Lab Information,,,,,,Lab Information,SU-COM-02,
-,SecureUploader-txt-130,SecureUploader,txt,130,v1.64 문구 추가,업로드 상세,Upload Details,,,,,,Upload Details,SU-SGV-02,
-,SecureUploader-txt-131,SecureUploader,txt,131,v1.64 문구 추가,목록을 불러오지 못했습니다. 다시 시도해 주세요.,Failed to load the list. Please try again.,,,,,,Upload Details,SU-SGV-02,
-,SecureUploader-txt-133,SecureUploader,txt,133,v1.64 문구 추가,파일 확인 중...,Checking files...,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-135,SecureUploader,txt,135,v1.64 문구 추가,파일 삭제,Remove file,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-136,SecureUploader,txt,136,v1.64 문구 추가,파일 / 제품,Files / Product,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-137,SecureUploader,txt,137,v1.64 문구 추가,선택한 Assay는 지원하지 않는 유형입니다. 관리자에게 문의하세요.,The assay you selected is not supported. Please contact your administrator.,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-140,SecureUploader,txt,140,"v1.86 미사용 처리 (기능 제외)
-v1.64 문구 추가",데이터 형식이 올바르지 않습니다. 데이터를 확인해 주세요.,Invalid data format. Please check the data.,,,,,,Sample ID Upload,SU-SGV-03-P,미사용
-,SecureUploader-txt-141,SecureUploader,txt,141,v1.64 문구 추가,사유,Reason,,,,,,Upload Results,SU-SGV-03-01-P,
-,SecureUploader-txt-142,SecureUploader,txt,142,v1.78 문구 추가,병원을 선택해주세요,Select the hospital,,,,,,File Detail,SU-SGV-01-02-P,
-,SecureUploader-btn-143,SecureUploader,btn,143,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가",일괄 지정,Bulk Assign,,,,,,File Detail,SU-SGV-01-02-P,미사용
-,SecureUploader-title-144,SecureUploader,title,144,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가",Sample ID - 병원 일괄 지정,Sample ID - Hospital Bulk Assign ,,,,,,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
-,SecureUploader-txt-145,SecureUploader,txt,145,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가",Sample ID 선택,Select Sample ID,,,,,,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
-,SecureUploader-txt-146,SecureUploader,txt,146,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가",병원을 지정할 Sample ID를 선택해주세요.,Choose the sample ID to map the hospital. ,,,,,,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
-,SecureUploader-txt-147,SecureUploader,txt,147,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가",병원 미지정된 Sample ID 선택,Select hospital without mapping data,,,,,,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
-,SecureUploader-txt-148,SecureUploader,txt,148,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가",특정 Sample ID 선택,Select specific sample ID,,,,,,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
-,SecureUploader-txt-149,SecureUploader,txt,149,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가",전체 해제,Clear all,,,,,,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
-,SecureUploader-txt-150,SecureUploader,txt,150,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가",병원 선택,Select Hospital,,,,,,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
-,SecureUploader-txt-151,SecureUploader,txt,151,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가",검체를 의뢰한 병원을 선택해주세요.,Select the hospital that requested the sample ID.,,,,,,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
-,SecureUploader-title-152,SecureUploader,title,152,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가",특정 Sample ID 선택,Select Specific Sample ID,,,,,,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
-,SecureUploader-txt-153,SecureUploader,txt,153,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가","여러 개의 Sample ID를 선택할 수 있습니다. [Enter]를 눌러 ID를 구분하거나, Sample ID를 복사하여 붙여넣으세요.",You can select multiple sample IDs. Press [Enter] to separate each ID or copy & paste in the sample IDs.,,,,,,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
-,SecureUploader-txt-154,SecureUploader,txt,154,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가",Sample ID를 입력해주세요,Please enter the sample ID,,,,,,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
-,SecureUploader-txt-155,SecureUploader,txt,155,"v1.86 미사용 처리 (기능 제외)
-v1.78 문구 추가",업로드할 수 있는 데이터 행을 찾을 수 없습니다. 파일 형식과 선택한 Assay를 확인해주세요.,No uploadable data rows were found. Please check the file format and selected assay.,,,,,,File Upload,SU-SGV-01-P,미사용
-,SecureUploader-txt-156,SecureUploader,txt,156,"v1.86 문구 변경
-v1.78 문구 추가",지원되지 않는 파일입니다. 관리자에게 문의하세요.,This file is not supported. Please contact your administrator.,,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-157,SecureUploader,txt,157,v1.78 문구 추가,"RTI, ABI, GTI 대상 제품만 업로드할 수 있습니다.","Only RTI, ABI, GTI products can be uploaded.",,,,,,File Upload,SU-SGV-01-P,
-,SecureUploader-txt-158,SecureUploader,txt,158,v1.78 문구 추가,일시적인 오류로 업로드에 실패했습니다. 잠시 후 다시 시도해주세요.,Upload failed due to a temporary error. Please try again later.,,,,,,File Upload,SU-SGV-01-P,
+Please contact your administrator.","Keine zugänglichen Menüs.
+Bitte wenden Sie sich an Ihren Administrator.","No hay menús accesibles.
+Póngase en contacto con su administrador.","Nessun menu accessibile.
+Contatta l'amministratore.","Aucun menu accessible.
+Veuillez contacter votre administrateur.","Não há menus acessíveis.
+Entre em contato com o administrador.",LNB,SU-COM-01,
+,SecureUploader-txt-129,SecureUploader,txt,129,"v2.48 다국어 추가
+v1.64 문구 추가",검사실 정보,Lab Information,Laborinformationen,Información del laboratorio,Informazioni sul laboratorio,Informations sur le laboratoire,Informações do laboratório,Lab Information,SU-COM-02,
+,SecureUploader-txt-130,SecureUploader,txt,130,"v2.48 다국어 추가
+v1.64 문구 추가",업로드 상세,Upload Details,Upload-Details,Detalles de la carga,Dettagli del caricamento,Détails du téléversement,Detalhes do envio,Upload Details,SU-SGV-02,
+,SecureUploader-txt-131,SecureUploader,txt,131,"v2.48 다국어 추가
+v1.64 문구 추가",목록을 불러오지 못했습니다. 다시 시도해 주세요.,Failed to load the list. Please try again.,Die Liste konnte nicht geladen werden. Bitte versuchen Sie es erneut.,No se pudo cargar la lista. Inténtelo de nuevo.,Impossibile caricare l'elenco. Riprova.,Impossible de charger la liste. Veuillez réessayer.,Não foi possível carregar a lista. Tente novamente.,Upload Details,SU-SGV-02,
+,SecureUploader-txt-133,SecureUploader,txt,133,"v2.48 다국어 추가
+v1.64 문구 추가",파일 확인 중...,Checking files...,Dateien werden geprüft...,Comprobando archivos...,Verifica dei file in corso...,Vérification des fichiers...,Verificando arquivos...,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-135,SecureUploader,txt,135,"v2.48 다국어 추가
+v1.64 문구 추가",파일 삭제,Remove file,Datei entfernen,Eliminar archivo,Rimuovi file,Supprimer le fichier,Remover arquivo,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-136,SecureUploader,txt,136,"v2.48 다국어 추가
+v1.64 문구 추가",파일 / 제품,Files / Product,Dateien / Produkt,Archivos / Producto,File / Prodotto,Fichiers / Produit,Arquivos / Produto,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-137,SecureUploader,txt,137,"v2.48 다국어 추가
+v1.64 문구 추가",선택한 Assay는 지원하지 않는 유형입니다. 관리자에게 문의하세요.,The assay you selected is not supported. Please contact your administrator.,Das ausgewählte Assay wird nicht unterstützt. Bitte wenden Sie sich an Ihren Administrator.,El ensayo seleccionado no es compatible. Póngase en contacto con su administrador.,Il saggio selezionato non è supportato. Contatta l'amministratore.,L'essai sélectionné n'est pas pris en charge. Veuillez contacter votre administrateur.,O ensaio selecionado não é suportado. Entre em contato com o administrador.,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-140,SecureUploader,txt,140,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.64 문구 추가",데이터 형식이 올바르지 않습니다. 데이터를 확인해 주세요.,Invalid data format. Please check the data.,Ungültiges Datenformat. Bitte überprüfen Sie die Daten.,Formato de datos no válido. Compruebe los datos.,Formato dei dati non valido. Controlla i dati.,Format de données non valide. Veuillez vérifier les données.,Formato de dados inválido. Verifique os dados.,Sample ID Upload,SU-SGV-03-P,미사용
+,SecureUploader-txt-141,SecureUploader,txt,141,"v2.48 다국어 추가
+v1.64 문구 추가",사유,Reason,Grund,Motivo,Motivo,Motif,Motivo,Upload Results,SU-SGV-03-01-P,
+,SecureUploader-txt-142,SecureUploader,txt,142,"v2.48 다국어 추가
+v1.78 문구 추가",병원을 선택해주세요,Select the hospital,Krankenhaus auswählen,Seleccione el hospital,Seleziona l'ospedale,Sélectionnez l'hôpital,Selecione o hospital,File Detail,SU-SGV-01-02-P,
+,SecureUploader-btn-143,SecureUploader,btn,143,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가",일괄 지정,Bulk Assign,Massenzuweisung,Asignación masiva,Assegnazione in blocco,Attribution groupée,Atribuição em massa,File Detail,SU-SGV-01-02-P,미사용
+,SecureUploader-title-144,SecureUploader,title,144,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가",Sample ID - 병원 일괄 지정,Sample ID - Hospital Bulk Assign ,Proben-ID - Krankenhaus-Massenzuweisung,ID de muestra - Asignación masiva de hospital,ID campione - Assegnazione in blocco ospedale,ID d'échantillon - Attribution groupée de l'hôpital,ID da amostra - Atribuição em massa de hospital,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
+,SecureUploader-txt-145,SecureUploader,txt,145,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가",Sample ID 선택,Select Sample ID,Proben-ID auswählen,Seleccionar ID de muestra,Seleziona ID campione,Sélectionner l'ID d'échantillon,Selecionar ID da amostra,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
+,SecureUploader-txt-146,SecureUploader,txt,146,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가",병원을 지정할 Sample ID를 선택해주세요.,Choose the sample ID to map the hospital. ,"Wählen Sie die Proben-ID aus, der das Krankenhaus zugeordnet werden soll.",Elija el ID de muestra al que asignar el hospital.,Scegli l'ID campione a cui associare l'ospedale.,Choisissez l'ID d'échantillon auquel associer l'hôpital.,Escolha o ID da amostra ao qual associar o hospital.,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
+,SecureUploader-txt-147,SecureUploader,txt,147,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가",병원 미지정된 Sample ID 선택,Select hospital without mapping data,Proben-IDs ohne zugewiesenes Krankenhaus auswählen,Seleccionar ID de muestra sin hospital asignado,Seleziona ID campione senza ospedale assegnato,Sélectionner les ID d'échantillon sans hôpital attribué,Selecionar IDs da amostra sem hospital atribuído,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
+,SecureUploader-txt-148,SecureUploader,txt,148,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가",특정 Sample ID 선택,Select specific sample ID,Bestimmte Proben-ID auswählen,Seleccionar ID de muestra específico,Seleziona ID campione specifico,Sélectionner un ID d'échantillon spécifique,Selecionar ID da amostra específico,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
+,SecureUploader-txt-149,SecureUploader,txt,149,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가",전체 해제,Clear all,Alle abwählen,Deseleccionar todo,Deseleziona tutto,Tout désélectionner,Desmarcar tudo,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
+,SecureUploader-txt-150,SecureUploader,txt,150,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가",병원 선택,Select Hospital,Krankenhaus auswählen,Seleccionar hospital,Seleziona ospedale,Sélectionner l'hôpital,Selecionar hospital,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
+,SecureUploader-txt-151,SecureUploader,txt,151,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가",검체를 의뢰한 병원을 선택해주세요.,Select the hospital that requested the sample ID.,"Wählen Sie das Krankenhaus aus, das die Proben-ID angefordert hat.",Seleccione el hospital que solicitó el ID de muestra.,Seleziona l'ospedale che ha richiesto l'ID campione.,Sélectionnez l'hôpital ayant demandé l'ID d'échantillon.,Selecione o hospital que solicitou o ID da amostra.,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
+,SecureUploader-title-152,SecureUploader,title,152,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가",특정 Sample ID 선택,Select Specific Sample ID,Bestimmte Proben-ID auswählen,Seleccionar ID de muestra específico,Seleziona ID campione specifico,Sélectionner un ID d'échantillon spécifique,Selecionar ID da amostra específico,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
+,SecureUploader-txt-153,SecureUploader,txt,153,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가","여러 개의 Sample ID를 선택할 수 있습니다. [Enter]를 눌러 ID를 구분하거나, Sample ID를 복사하여 붙여넣으세요.",You can select multiple sample IDs. Press [Enter] to separate each ID or copy & paste in the sample IDs.,"Sie können mehrere Proben-IDs auswählen. Drücken Sie [Enter], um die IDs zu trennen, oder kopieren Sie die Proben-IDs und fügen Sie sie ein.",Puede seleccionar varios ID de muestra. Pulse [Enter] para separar cada ID o copie y pegue los ID de muestra.,Puoi selezionare più ID campione. Premi [Enter] per separare ciascun ID oppure copia e incolla gli ID campione.,Vous pouvez sélectionner plusieurs ID d'échantillon. Appuyez sur [Enter] pour séparer chaque ID ou copiez-collez les ID d'échantillon.,Pode selecionar vários IDs da amostra. Prima [Enter] para separar cada ID ou copie e cole os IDs da amostra.,Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
+,SecureUploader-txt-154,SecureUploader,txt,154,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가",Sample ID를 입력해주세요,Please enter the sample ID,Bitte geben Sie die Proben-ID ein,Introduzca el ID de muestra,Inserisci l'ID campione,Veuillez saisir l'ID d'échantillon,"Por favor, insira o ID da amostra",Sample ID - Hospital Bulk Assign ,SU-SGV-01-02-01-P,미사용
+,SecureUploader-txt-155,SecureUploader,txt,155,"v2.48 다국어 추가
+v1.86 미사용 처리 (기능 제외)
+v1.78 문구 추가",업로드할 수 있는 데이터 행을 찾을 수 없습니다. 파일 형식과 선택한 Assay를 확인해주세요.,No uploadable data rows were found. Please check the file format and selected assay.,Es wurden keine hochladbaren Datenzeilen gefunden. Bitte überprüfen Sie das Dateiformat und das ausgewählte Assay.,No se encontraron filas de datos que se puedan cargar. Compruebe el formato del archivo y el ensayo seleccionado.,Nessuna riga di dati caricabile trovata. Controlla il formato del file e il saggio selezionato.,Aucune ligne de données téléversable n'a été trouvée. Veuillez vérifier le format du fichier et l'essai sélectionné.,Não foram encontradas linhas de dados que possam ser enviadas. Verifique o formato do arquivo e o ensaio selecionado.,File Upload,SU-SGV-01-P,미사용
+,SecureUploader-txt-156,SecureUploader,txt,156,"v2.48 다국어 추가
+v1.86 문구 변경
+v1.78 문구 추가",지원되지 않는 파일입니다. 관리자에게 문의하세요.,This file is not supported. Please contact your administrator.,Diese Datei wird nicht unterstützt. Bitte wenden Sie sich an Ihren Administrator.,Este archivo no es compatible. Póngase en contacto con su administrador.,Questo file non è supportato. Contatta l'amministratore.,Ce fichier n'est pas pris en charge. Veuillez contacter votre administrateur.,Este arquivo não é suportado. Entre em contato com o administrador.,File Upload,SU-SGV-01-P,
+,SecureUploader-txt-157,SecureUploader,txt,157,"v2.48 다국어 추가
+v1.78 문구 추가","RTI, ABI, GTI 대상 제품만 업로드할 수 있습니다.","Only RTI, ABI, GTI products can be uploaded.","Es können nur RTI-, ABI- und GTI-Produkte hochgeladen werden.","Solo se pueden cargar productos RTI, ABI y GTI.","È possibile caricare solo prodotti RTI, ABI e GTI.","Seuls les produits RTI, ABI et GTI peuvent être téléversés.","Apenas produtos RTI, ABI e GTI podem ser enviados.",File Upload,SU-SGV-01-P,
+,SecureUploader-txt-158,SecureUploader,txt,158,"v2.48 다국어 추가
+v1.78 문구 추가",일시적인 오류로 업로드에 실패했습니다. 잠시 후 다시 시도해주세요.,Upload failed due to a temporary error. Please try again later.,Der Upload ist aufgrund eines vorübergehenden Fehlers fehlgeschlagen. Bitte versuchen Sie es später erneut.,Error al cargar debido a un error temporal. Inténtelo de nuevo más tarde.,Caricamento non riuscito a causa di un errore temporaneo. Riprova più tardi.,Échec du téléversement en raison d'une erreur temporaire. Veuillez réessayer plus tard.,Falha no envio devido a um erro temporário. Tente novamente mais tarde.,File Upload,SU-SGV-01-P,
 ,SecureUploader-txt-159,SecureUploader,txt,159,v1.78 문구 추가,이메일($sda12345@seegene.com$)로 인증번호 6자리를 발송하였습니다.,A 6-digit verification code has been sent to the email address($sda*****@seegene.com$) you registered.,Ein 6-stelliger Bestätigungscode wurde an die von Ihnen registrierte E-Mail-Adresse (sda∗∗∗∗∗@seegene.com) gesendet.,Se ha enviado un código de verificación de 6 dígitos a la dirección de correo electrónico (sda∗∗∗∗∗@seegene.com) registrada.,Un codice di verifica a 6 cifre è stato inviato all'indirizzo e-mail (sda∗∗∗∗∗@seegene.com) registrato.,Un code de vérification à 6 chiffres a été envoyé à l'adresse e-mail (sda∗∗∗∗∗@seegene.com) enregistrée.,Um código de verificação de 6 dígitos foi enviado para o endereço de e-mail (sda∗∗∗∗∗@seegene.com) registrado.,Two Factor Authentication,SU-LOG-03,
 ,SecureUploader-txt-160,SecureUploader,txt,160,v1.78 문구 추가,인증번호가 오지 않는다면?,Didn't receive the code?,Code nicht erhalten?,¿No ha recibido el código?,Non hai ricevuto il codice?,Vous n'avez pas reçu le code ?,Não recebeu o código?,Two Factor Authentication,SU-LOG-03,
 ,SecureUploader-txt-161,SecureUploader,txt,161,v1.78 문구 추가,인증번호 재발송,Resend code,Code erneut senden,Reenviar código,Reinvia codice,Renvoyer le code,Reenviar código,Two Factor Authentication,SU-LOG-03,
 ,SecureUploader-txt-162,SecureUploader,txt,162,v1.78 문구 추가,인증번호가 재발송되었습니다.,The verification code has been resent.,Der Bestätigungscode wurde erneut gesendet.,El código de verificación ha sido reenviado.,Il codice di verifica è stato reinviato.,Le code de vérification a été renvoyé.,O código de verificação foi reenviado.,Two Factor Authentication,SU-LOG-03,
 ,SecureUploader-txt-163,SecureUploader,txt,163,v1.78 문구 추가,유효한 인증번호를 입력해주세요.,Please enter valid verification code.,Bitte geben Sie einen gültigen Bestätigungscode ein.,"Por favor, introduzca un código de verificación válido.",Si prega di inserire un codice di verifica valido.,Veuillez saisir un code de vérification valide.,"Por favor, insira um código de verificação válido.",Two Factor Authentication,SU-LOG-03,
 ,SecureUploader-txt-164,SecureUploader,txt,164,v1.78 문구 추가,처음으로,Back,Zurück,Volver,Indietro,Retour,Voltar,Two Factor Authentication,SU-LOG-03,
-,SecureUploader-txt-165,SecureUploader,txt,165,v1.86 문구 추가,이 계정은 접근 권한이 없습니다.,Your account does not have permission to access this.,,,,,,Sign in,SU-LOG,
-,SecureUploader-txt-166,SecureUploader,txt,166,v1.86 문구 추가,검사일,Test date,,,,,,SG Viewer Data Upload,SU-SGV,
-,SecureUploader-title-167,SecureUploader,title,167,v1.86 문구 추가,검증 오류 상세,Validation Error Details ,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-168,SecureUploader,txt,168,v1.86 문구 추가,"오류
+,SecureUploader-txt-165,SecureUploader,txt,165,"v2.48 다국어 추가
+v1.86 문구 추가",이 계정은 접근 권한이 없습니다.,Your account does not have permission to access this.,"Ihr Konto ist nicht berechtigt, darauf zuzugreifen.",Su cuenta no tiene permiso para acceder a esto.,Il tuo account non dispone dell'autorizzazione per accedere.,Votre compte n'est pas autorisé à y accéder.,A sua conta não tem permissão para acessar este conteúdo.,Sign in,SU-LOG,
+,SecureUploader-txt-166,SecureUploader,txt,166,"v2.48 다국어 추가
+v1.86 문구 추가",검사일,Test date,Testdatum,Fecha de la prueba,Data del test,Date du test,Data do teste,SG Viewer Data Upload,SU-SGV,
+,SecureUploader-title-167,SecureUploader,title,167,"v2.48 다국어 추가
+v1.86 문구 추가",검증 오류 상세,Validation Error Details ,Details zu Validierungsfehlern,Detalles de errores de validación,Dettagli errori di convalida,Détails des erreurs de validation,Detalhes dos erros de validação,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-168,SecureUploader,txt,168,"v2.48 다국어 추가
+v1.86 문구 추가","오류
 Wells: 1196개 중 30개 오류
 Files: 15개 중 5개 오류","Errors
 Wells: $30$ of $1196$ wells have errors
-Files: $5$ of $15$ files have errors",,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-169,SecureUploader,txt,169,v1.86 문구 추가,,Re-upload the files after making corrections in Excel.,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-title-170,SecureUploader,title,170,v1.86 문구 추가,오류 상세,Error Details,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-btn-171,SecureUploader,btn,171,v1.86 문구 추가,오류 유형으로 정렬,Sort by error type,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-btn-172,SecureUploader,btn,172,v1.86 문구 추가,파일명으로 정렬,Sort by file,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-173,SecureUploader,txt,173,v1.86 문구 추가,Sample ID 오류,Sample ID not determined,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-174,SecureUploader,txt,174,v1.86 문구 추가,Sample ID가 비어 있습니다. $3$번째 열에 값을 입력하세요,Sample ID is empty. Enter a value in column $3$.,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-175,SecureUploader,txt,175,v1.86 문구 추가,Sample ID 형식이 맞지 않습니다. 현재 값: $SMPL_2026_03_10_0007$. $A-20260101-0007$ 형식으로 입력하세요,Sample ID format is invalid. Current value: $SMPL_2026_03_10_0007$. Use the format $A-20260101-0007$.,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-176,SecureUploader,txt,176,v1.86 문구 추가,Sample ID가 64자를 넘습니다,Sample ID exceeds 64 characters.,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-177,SecureUploader,txt,177,v1.86 문구 추가,Well,Well,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-178,SecureUploader,txt,178,v1.86 문구 추가,상세내용,Details,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-179,SecureUploader,txt,179,v1.86 문구 추가,시트명 불일치,Sheet name mismatch,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-180,SecureUploader,txt,180,v1.86 문구 추가,유효하지 않는 파일,Invalid file extension or size,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-181,SecureUploader,txt,181,v1.86 문구 추가,오류 유형,Error type,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-182,SecureUploader,txt,182,v1.86 문구 추가,유효하지 않는 템플릿,Invalid template,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-183,SecureUploader,txt,183,v1.86 문구 추가,지원하지 않는 템플릿,Template not supported,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-184,SecureUploader,txt,184,v1.86 문구 추가,지원하지 않는 검사,Test not supported,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-185,SecureUploader,txt,185,v1.86 문구 추가,유효하지 않은 확장자,Invalid file extension,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-186,SecureUploader,txt,186,v1.86 문구 추가,파일 크기 초과,Files exceeding size,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-187,SecureUploader,txt,187,v1.86 문구 추가,유효하지 않은 데이터,Invalid data,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-188,SecureUploader,txt,188,v1.86 문구 추가,유효하지 않은 Well,Invalid well,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-189,SecureUploader,txt,189,v1.86 문구 추가,유효하지 않은 Ct값,Invalid Ct value,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-190,SecureUploader,txt,190,v1.86 문구 추가,Ct값이 유효하지 않습니다. Ct값을 확인해주세요.,Ct value is not valid. Please check the Ct value again.,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-191,SecureUploader,txt,191,v1.86 문구 추가,기타,Others,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-192,SecureUploader,txt,192,v1.86 문구 추가,서버 오류,Server Error,,,,,,Validation Error Details ,SU-SGV-01-04-P,
-,SecureUploader-txt-193,SecureUploader,txt,193,v1.96 문구 추가,파일에 해당 풀 패널에 포함되지 않는 제품 유형(시트)이 포함되어 있습니다. 파일을 다시 확인해 주세요.,The file contains product types(sheets) that are not part of this full panel. Please check your file again.,,,,,,Validation Error Details ,SU-SGV-01-04-P,
+Files: $5$ of $15$ files have errors","Fehler
+Wells: $30$ von $1196$ Wells weisen Fehler auf
+Dateien: $5$ von $15$ Dateien weisen Fehler auf","Errores
+Pozos: $30$ de $1196$ pozos tienen errores
+Archivos: $5$ de $15$ archivos tienen errores","Errori
+Pozzetti: $30$ su $1196$ pozzetti presentano errori
+File: $5$ su $15$ file presentano errori","Erreurs
+Puits : $30$ sur $1196$ puits présentent des erreurs
+Fichiers : $5$ sur $15$ fichiers présentent des erreurs","Erros
+Poços: $30$ de $1196$ poços apresentam erros
+Arquivos: $5$ de $15$ arquivos apresentam erros",Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-169,SecureUploader,txt,169,"v2.48 다국어 추가
+v1.86 문구 추가",,Re-upload the files after making corrections in Excel.,Korrigieren Sie die Dateien in Excel und laden Sie sie erneut hoch.,Corrija los archivos en Excel y vuelva a cargarlos.,Correggi i file in Excel e caricali di nuovo.,"Corrigez les fichiers dans Excel, puis téléversez-les à nouveau.",Corrija os arquivos no Excel e envie-os novamente.,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-title-170,SecureUploader,title,170,"v2.48 다국어 추가
+v1.86 문구 추가",오류 상세,Error Details,Fehlerdetails,Detalles del error,Dettagli errore,Détails de l'erreur,Detalhes do erro,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-btn-171,SecureUploader,btn,171,"v2.48 다국어 추가
+v1.86 문구 추가",오류 유형으로 정렬,Sort by error type,Nach Fehlertyp sortieren,Ordenar por tipo de error,Ordina per tipo di errore,Trier par type d'erreur,Ordenar por tipo de erro,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-btn-172,SecureUploader,btn,172,"v2.48 다국어 추가
+v1.86 문구 추가",파일명으로 정렬,Sort by file,Nach Datei sortieren,Ordenar por archivo,Ordina per file,Trier par fichier,Ordenar por arquivo,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-173,SecureUploader,txt,173,"v2.48 다국어 추가
+v1.86 문구 추가",Sample ID 오류,Sample ID not determined,Proben-ID nicht bestimmt,ID de muestra no determinado,ID campione non determinato,ID d'échantillon non déterminé,ID da amostra não determinado,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-174,SecureUploader,txt,174,"v2.48 다국어 추가
+v1.86 문구 추가",Sample ID가 비어 있습니다. $3$번째 열에 값을 입력하세요,Sample ID is empty. Enter a value in column $3$.,Die Proben-ID ist leer. Geben Sie in Spalte $3$ einen Wert ein.,El ID de muestra está vacío. Introduzca un valor en la columna $3$.,L'ID campione è vuoto. Inserisci un valore nella colonna $3$.,L'ID d'échantillon est vide. Saisissez une valeur dans la colonne $3$.,O ID da amostra está vazio. Insira um valor na coluna $3$.,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-175,SecureUploader,txt,175,"v2.48 다국어 추가
+v1.86 문구 추가",Sample ID 형식이 맞지 않습니다. 현재 값: $SMPL_2026_03_10_0007$. $A-20260101-0007$ 형식으로 입력하세요,Sample ID format is invalid. Current value: $SMPL_2026_03_10_0007$. Use the format $A-20260101-0007$.,Das Format der Proben-ID ist ungültig. Aktueller Wert: $SMPL_2026_03_10_0007$. Verwenden Sie das Format $A-20260101-0007$.,El formato del ID de muestra no es válido. Valor actual: $SMPL_2026_03_10_0007$. Utilice el formato $A-20260101-0007$.,Il formato dell'ID campione non è valido. Valore attuale: $SMPL_2026_03_10_0007$. Usa il formato $A-20260101-0007$.,Le format de l'ID d'échantillon n'est pas valide. Valeur actuelle : $SMPL_2026_03_10_0007$. Utilisez le format $A-20260101-0007$.,O formato do ID da amostra é inválido. Valor atual: $SMPL_2026_03_10_0007$. Utilize o formato $A-20260101-0007$.,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-176,SecureUploader,txt,176,"v2.48 다국어 추가
+v1.86 문구 추가",Sample ID가 64자를 넘습니다,Sample ID exceeds 64 characters.,Die Proben-ID überschreitet 64 Zeichen.,El ID de muestra supera los 64 caracteres.,L'ID campione supera i 64 caratteri.,L'ID d'échantillon dépasse 64 caractères.,O ID da amostra excede 64 caracteres.,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-177,SecureUploader,txt,177,"v2.48 다국어 추가
+v1.86 문구 추가",Well,Well,Well,Pozo,Pozzetto,Puits,Poço,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-178,SecureUploader,txt,178,"v2.48 다국어 추가
+v1.86 문구 추가",상세내용,Details,Details,Detalles,Dettagli,Détails,Detalhes,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-179,SecureUploader,txt,179,"v2.48 다국어 추가
+v1.86 문구 추가",시트명 불일치,Sheet name mismatch,Blattname stimmt nicht überein,Nombre de hoja no coincidente,Nome foglio non corrispondente,Nom de feuille non concordant,Nome da folha não corresponde,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-180,SecureUploader,txt,180,"v2.48 다국어 추가
+v1.86 문구 추가",유효하지 않는 파일,Invalid file extension or size,Ungültige Dateiendung oder -größe,Extensión o tamaño de archivo no válido,Estensione o dimensione del file non valida,Extension ou taille de fichier non valide,Extensão ou tamanho de arquivo inválido,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-181,SecureUploader,txt,181,"v2.48 다국어 추가
+v1.86 문구 추가",오류 유형,Error type,Fehlertyp,Tipo de error,Tipo di errore,Type d'erreur,Tipo de erro,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-182,SecureUploader,txt,182,"v2.48 다국어 추가
+v1.86 문구 추가",유효하지 않는 템플릿,Invalid template,Ungültige Vorlage,Plantilla no válida,Modello non valido,Modèle non valide,Modelo inválido,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-183,SecureUploader,txt,183,"v2.48 다국어 추가
+v1.86 문구 추가",지원하지 않는 템플릿,Template not supported,Vorlage nicht unterstützt,Plantilla no compatible,Modello non supportato,Modèle non pris en charge,Modelo não suportado,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-184,SecureUploader,txt,184,"v2.48 다국어 추가
+v1.86 문구 추가",지원하지 않는 검사,Test not supported,Test nicht unterstützt,Prueba no compatible,Test non supportato,Test non pris en charge,Teste não suportado,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-185,SecureUploader,txt,185,"v2.48 다국어 추가
+v1.86 문구 추가",유효하지 않은 확장자,Invalid file extension,Ungültige Dateiendung,Extensión de archivo no válida,Estensione del file non valida,Extension de fichier non valide,Extensão de arquivo inválida,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-186,SecureUploader,txt,186,"v2.48 다국어 추가
+v1.86 문구 추가",파일 크기 초과,Files exceeding size,Dateigröße überschritten,Tamaño de archivo excedido,Dimensione del file superata,Taille de fichier dépassée,Tamanho de arquivo excedido,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-187,SecureUploader,txt,187,"v2.48 다국어 추가
+v1.86 문구 추가",유효하지 않은 데이터,Invalid data,Ungültige Daten,Datos no válidos,Dati non validi,Données non valides,Dados inválidos,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-188,SecureUploader,txt,188,"v2.48 다국어 추가
+v1.86 문구 추가",유효하지 않은 Well,Invalid well,Ungültiges Well,Pozo no válido,Pozzetto non valido,Puits non valide,Poço inválido,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-189,SecureUploader,txt,189,"v2.48 다국어 추가
+v1.86 문구 추가",유효하지 않은 Ct값,Invalid Ct value,Ungültiger Ct-Wert,Valor Ct no válido,Valore Ct non valido,Valeur Ct non valide,Valor Ct inválido,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-190,SecureUploader,txt,190,"v2.48 다국어 추가
+v1.86 문구 추가",Ct값이 유효하지 않습니다. Ct값을 확인해주세요.,Ct value is not valid. Please check the Ct value again.,Der Ct-Wert ist ungültig. Bitte überprüfen Sie den Ct-Wert erneut.,El valor Ct no es válido. Vuelva a comprobar el valor Ct.,Il valore Ct non è valido. Controlla di nuovo il valore Ct.,La valeur Ct n'est pas valide. Veuillez vérifier à nouveau la valeur Ct.,O valor Ct não é válido. Verifique novamente o valor Ct.,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-191,SecureUploader,txt,191,"v2.48 다국어 추가
+v1.86 문구 추가",기타,Others,Sonstige,Otros,Altri,Autres,Outros,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-192,SecureUploader,txt,192,"v2.48 다국어 추가
+v1.86 문구 추가",서버 오류,Server Error,Serverfehler,Error del servidor,Errore del server,Erreur du serveur,Erro do servidor,Validation Error Details ,SU-SGV-01-04-P,
+,SecureUploader-txt-193,SecureUploader,txt,193,"v2.48 다국어 추가
+v1.96 문구 추가",파일에 해당 풀 패널에 포함되지 않는 제품 유형(시트)이 포함되어 있습니다. 파일을 다시 확인해 주세요.,The file contains product types(sheets) that are not part of this full panel. Please check your file again.,"Die Datei enthält Produkttypen (Blätter), die nicht zu diesem Full Panel gehören. Bitte überprüfen Sie Ihre Datei erneut.",El archivo contiene tipos de producto (hojas) que no forman parte de este panel completo. Vuelva a comprobar el archivo.,Il file contiene tipi di prodotto (fogli) che non fanno parte di questo pannello completo. Controlla di nuovo il file.,Le fichier contient des types de produits (feuilles) qui ne font pas partie de ce panel complet. Veuillez vérifier à nouveau votre fichier.,O arquivo contém tipos de produto (folhas) que não fazem parte deste painel completo. Verifique novamente o arquivo.,Validation Error Details ,SU-SGV-01-04-P,
 ,,,,,,,,,,,,,,,
 ,0. 공통,,,,,,,,,,,,,,
 ,Common-title-1,Common,title,1,,빠른 정보 탐색,Analyte Insight,Analyt-Einblick,Información del analito,Approfondimento sull’analita,Analyse de l’analyte,Visão do analito,메뉴,LNB,
@@ -286,7 +574,7 @@ Files: $5$ of $15$ files have errors",,,,,,Validation Error Details ,SU-SGV-01-0
 ,Common-title-17,Common,title,17,,Others,Others,Sonstige,Otros,Altri,Autres,Outros,로그인,CM-LOG,
 ,Common-title-18,Common,title,18,,기타 PCR 검사 현황,Other PCR Test Overview,Übersicht der sonstigen PCR-Tests,Resumen de otras pruebas PCR,Panoramica degli altri test PCR,Aperçu des autres tests PCR,Visão geral de outros testes PCR,로그인,CM-LOG,
 ,Common-title-19,Common,title,19,,약관동의,Agree to Terms,Zustimmung zu den Nutzungsbedingungen,Aceptación de los términos y condiciones,Accettazione dei termini e condizioni,Acceptation des conditions générales,Aceitação dos termos e condições,이용약관,CL-LOG-01-01,
-,Common-title-20,Common,title,20,,이용약관,Terms and Conditions,Allgemeine Geschäftsbedingungen,Términos y condiciones,Termini e condizioni,Conditions générales,Termos e condições,이용약관,CL-LOG-01-01-01-P,
+,Common-title-20,Common,title,20,v2.44 영문 변경,이용약관,Terms of Use,Allgemeine Geschäftsbedingungen,Términos y condiciones,Termini e condizioni,Conditions générales,Termos e condições,이용약관,CL-LOG-01-01-01-P,
 ,Common-title-21,Common,title,21,,개인정보 수집 및 이용 안내,Privacy Notice,Hinweis zur Erhebung und Nutzung personenbezogener Daten,Aviso sobre la recopilación y el uso de datos personales,Informativa sulla raccolta e sull’utilizzo dei dati personali,Avis sur la collecte et l’utilisation des données personnelles,Aviso sobre a coleta e o uso de dados pessoais,개인정보 처리방침,CL-LOG-01-01-01-P,
 ,Common-title-22,Common,title,22,,회원가입,Sign Up,Registrieren,Registrarse,Registrati,S’inscrire,Registar-se,회원가입,CL-LOG-01,
 ,Common-title-23,Common,title,23,,신규 비밀번호 생성,Create a New Password,Neues Passwort erstellen,Crear una nueva contraseña,Crea una nuova password,Créer un nouveau mot de passe,Criar uma nova senha,신규 비밀번호 생성,CL-LOG-02,
@@ -436,7 +724,7 @@ v1.61 문구 변경",초대시스템 바로가기,Go to Invitation System,Zum Ei
 v1.61 문구 변경",STAgora 바로가기,Go to STAgora,Zu STAgora wechseln,Ir a STAgora,Vai a STAgora,Accéder à STAgora,Ir para o STAgora,My C-Lab,AD-MYC-02-01-P,
 ,Common-btn-157,Common,btn,157,,Excel,Excel,Excel,Excel,Excel,Excel,Excel,Result Details,LA-MAN-02,
 ,Common-btn-158,Common,btn,158,국문 수정,통계 제외,Excluded from Statistics,Von den Statistiken ausgeschlossen,Excluido de las estadísticas,Escluso dalle statistiche,Exclu des statistiques,Excluído das estatísticas,Result Data Management,LA-MAN,
-,Common-btn-159,Common,btn,159,,다운로드,Download,Herunterladen,Descargar,Scarica,Télécharger,Baixar,우리 병원 리포트,CL-REP-01-P,
+,Common-btn-159,Common,btn,159,v2.43 문구 수정(포르투칼어),다운로드,Download,Herunterladen,Descargar,Scarica,Télécharger,Transferir,우리 병원 리포트,CL-REP-01-P,
 ,Common-btn-160,Common,btn,160,,QR코드 생성,Generate QR code,QR-Code erstellen,Generar código QR,Genera codice QR,Générer un code QR,Gerar código QR,초대시스템,SM-INV-HM,
 ,Common-btn-161,Common,btn,161,,생성 완료,Generated,Erstellt,Generado,Generato,Généré,Gerado,초대시스템,SM-INV-HM-03-P,
 ,Common-btn-162,Common,btn,162,,STAgora Early Access Program 바로가기,Go to STAgora Early Access Program,Zum STAgora Early Access Program wechseln,Ir al programa de acceso anticipado de STAgora,Vai al programma Early Access di STAgora,Aller au programme Early Access de STAgora,Ir para o programa Early Access do STAgora,체험판,CM-EML,
@@ -873,13 +1161,13 @@ Si le problème persiste, contactez l’administrateur.","Falha ao alternar serv
 Se o problema persistir, entre em contato com o administrador.",로그인,,
 ,Common-txt-426,Common,txt,426,1.48 문구 추가,아이디를 다시 확인해주세요.,Please check your ID.,Bitte überprüfen Sie Ihre ID erneut.,"Por favor, verifique su ID nuevamente.",Verifica nuovamente il tuo ID.,Veuillez vérifier à nouveau votre identifiant.,"Por favor, verifique novamente seu ID.",GMCS-리전 확인,GM-LOG-RL,
 ,Common-txt-427,Common,txt,427,1.48 문구 추가, 메일 발송에 실패했습니다. 잠시 후 다시 시도해주세요.,Failed to send the email. Please try again later.,Fehler beim Senden der E-Mail. Bitte versuchen Sie es später erneut.,"Error al enviar el correo electrónico. Por favor, inténtelo de nuevo más tarde.",Invio dell'email non riuscito. Riprova più tardi.,Échec de l'envoi de l'e-mail. Veuillez réessayer plus tard.,"Falha ao enviar o e-mail. Por favor, tente novamente mais tarde.",GMCS-비밀번호 변경,GM-LOG-02-LP,
-,Common-txt-428,Common,txt,428,1.49 문구 추가,,English,,,,,,Comprehensive Reports,GM-COR,
-,Common-txt-429,Common,txt,429,1.49 문구 추가,,Korean,,,,,,Comprehensive Reports,GM-COR,
-,Common-txt-430,Common,txt,430,1.49 문구 추가,,Deutsch,,,,,,Comprehensive Reports,GM-COR,
-,Common-txt-431,Common,txt,431,1.49 문구 추가,,Español,,,,,,Comprehensive Reports,GM-COR,
-,Common-txt-432,Common,txt,432,1.49 문구 추가,,Italiano,,,,,,Comprehensive Reports,GM-COR,
-,Common-txt-433,Common,txt,433,1.49 문구 추가,,Français,,,,,,Comprehensive Reports,GM-COR,
-,Common-txt-434,Common,txt,434,1.49 문구 추가,,Português ,,,,,,Comprehensive Reports,GM-COR,
+,Common-txt-428,Common,txt,428,2.45 문구 추가,English,English,English,English,English,English,English,Comprehensive Reports,GM-COR,
+,Common-txt-429,Common,txt,429,2.45 문구 추가,Korean,Korean,Korean,Korean,Korean,Korean,Korean,Comprehensive Reports,GM-COR,
+,Common-txt-430,Common,txt,430,2.45 문구 추가,Deutsch,Deutsch,Deutsch,Deutsch,Deutsch,Deutsch,Deutsch,Comprehensive Reports,GM-COR,
+,Common-txt-431,Common,txt,431,2.45 문구 추가,Español,Español,Español,Español,Español,Español,Español,Comprehensive Reports,GM-COR,
+,Common-txt-432,Common,txt,432,2.45 문구 추가,Italiano,Italiano,Italiano,Italiano,Italiano,Italiano,Italiano,Comprehensive Reports,GM-COR,
+,Common-txt-433,Common,txt,433,2.45 문구 추가,Français,Français,Français,Français,Français,Français,Français,Comprehensive Reports,GM-COR,
+,Common-txt-434,Common,txt,434,2.45 문구 추가,Português ,Português ,Português ,Português ,Português ,Português ,Português ,Comprehensive Reports,GM-COR,
 ,Common-txt-435,Common,txt,435,1.49 문구 추가,이전 비밀번호와 동일한 비밀번호는 사용할 수 없습니다.,You cannot use the same password as your previous one.,Sie können nicht dasselbe Passwort wie Ihr vorheriges verwenden.,No puede utilizar la misma contraseña que la anterior.,Non puoi utilizzare la stessa password precedente.,Vous ne pouvez pas utiliser le même mot de passe que le précédent.,Você não pode usar a mesma senha que a anterior.,신규 비밀번호 생성,CL-LOG-02,
 ,Common-txt-436,Common,txt,436,1.49 문구 추가,이메일 인증이 완료된 후 신규 비밀번호를 설정할 수 있습니다.,You can set a new password after email verification is completed.,"Sie können ein neues Passwort festlegen, nachdem die E-Mail-Verifizierung abgeschlossen ist.",Puede establecer una nueva contraseña después de completar la verificación por correo electrónico.,È possibile impostare una nuova password dopo aver completato la verifica tramite email.,Vous pouvez définir un nouveau mot de passe une fois la vérification par e-mail terminée.,Pode definir uma nova palavra-passe após a conclusão da verificação por e-mail.,신규 비밀번호 생성,CL-LOG-02,
 ,Common-txt-437,Common,txt,437,1.49 문구 추가,* 비밀번호 변경 시 모든 소속(Lab)의 비밀번호가 일괄 변경됩니다.,* Changing your password will apply to all Lab affiliations.,* Bei einer Passwortänderung wird das Passwort für alle Lab-Zugehörigkeiten gleichzeitig geändert.,"* Al cambiar la contraseña, la contraseña de todas las afiliaciones de Lab se modificará simultáneamente.","* Quando si modifica la password, la password per tutte le affiliazioni Lab verrà aggiornata contemporaneamente.","* Lors de la modification de votre mot de passe, le mot de passe de toutes vos affiliations Lab sera mis à jour simultanément.","* Ao alterar a senha, a senha de todas as afiliações do Lab será alterada simultaneamente.",로그인 > 신규 비밀번호 생성,CL-LOG-02,
@@ -1075,12 +1363,12 @@ v1.831 문구 추가",GMCS 바로가기,Go to GMCS,,,,,,,,
 ,Common-txt-619,Common,txt,619,2.36 문구 변경(다국어),인증 가능 횟수를 초과했습니다. 관리자에게 문의하세요.,The maximum number of verification attempts has been exceeded. Please contact your administrator.,Die zulässige Anzahl an Verifizierungen wurde überschritten. Bitte wenden Sie sich an Ihren Administrator.,Se ha superado el número permitido de verificaciones. Póngase en contacto con su administrador.,È stato superato il numero di verifiche consentito. Contatta l'amministratore.,Le nombre de vérifications autorisées a été dépassé. Veuillez contacter votre administrateur.,O número de verificações permitidas foi excedido. Contacte o seu administrador.,GMCS Admin 이메일 인증,GM-MLOG-03,
 ,Common-txt-620,Common,txt,620,2.36 문구 변경(다국어),비밀번호를 5회 잘못 입력하여 계정이 비활성화되었습니다. 관리자에게 문의하세요.,Your account has been inactive after 5 incorrect password attempts. Please contact your administrator.,Ihr Konto wurde nach 5 fehlgeschlagenen Passwortversuchen deaktiviert. Bitte wenden Sie sich an Ihren Administrator.,Su cuenta ha sido desactivada después de 5 intentos fallidos de contraseña. Póngase en contacto con su administrador.,Il tuo account è stato disattivato dopo 5 tentativi falliti di inserimento della password. Contatta l'amministratore.,Votre compte a été désactivé après 5 tentatives infructueuses de mot de passe. Veuillez contacter votre administrateur.,Sua conta foi desativada após 5 tentativas incorretas de senha. Contacte o seu administrador.,GMCS Admin 이메일 인증,GM-MLOG-03,
 ,Common-txt-621,Common,txt,621,2.36 문구 변경(다국어),회원가입이 완료되었습니다. 로그인해주세요.,Registration complete. Please sign in.,Registrierung abgeschlossen. Bitte melden Sie sich an.,"Registro completado. Por favor, inicie sesión.","Registrazione completata. Per favore, accedi.",Inscription terminée. Veuillez vous connecter.,"Cadastro concluído. Por favor, faça o login.",GMCS 회원가입,GM-LOG-SU-01,
-,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,
+,Common-txt-622,Common,txt,622,2.39 문구 변경(다국어),"영문 대/소문자, 숫자, 특수문자 조합 최소 12자 ~ 최대 30자 (공백 불가)","Combination of uppercase and lowercase letters, numbers, and special characters, 12–30 characters long (No spaces allowed)","Kombination aus Groß- und Kleinbuchstaben, Zahlen und Sonderzeichen, 12–30 Zeichen (keine Leerzeichen)","Combinación de letras mayúsculas y minúsculas, números y caracteres especiales, 12–30 caracteres (sin espacios)","Combinazione di lettere maiuscole e minuscole, numeri e caratteri speciali, 12–30 caratteri (nessuno spazio)","Combinaison de lettres majuscules et minuscules, de chiffres et de caractères spéciaux, 12 à 30 caractères (sans espace)","Combinação de letras maiúsculas e minúsculas, números e caracteres especiais, 12–30 caracteres (sem espaços)",GMCS Admin - Change Password ,GM-MLOG-02-LP,
+,Common-txt-623,Common,txt,623,2.39 문구 변경(다국어),본 방침은 개인정보 보호법 제30조에 따라 정보주체에게 개인정보 처리에 관한 절차 및 기준을 안내하기 위해 작성되었습니다.,This Policy has been prepared pursuant to Article 30 of the Personal Information Protection Act to guide data subjects on procedures and criteria for processing personal information.,"Diese Richtlinie wurde gemäß Artikel 30 des Gesetzes zum Schutz personenbezogener Daten erstellt, um betroffene Personen über die Verfahren und Kriterien für die Verarbeitung personenbezogener Daten zu informieren.",Esta Política ha sido elaborada de conformidad con el Artículo 30 de la Ley de Protección de Información Personal para orientar a los titulares de los datos sobre los procedimientos y criterios para el tratamiento de la información personal.,La presente Informativa è stata redatta ai sensi dell’Articolo 30 della Legge sulla protezione dei dati personali al fine di informare gli interessati sulle procedure e sui criteri per il trattamento dei dati personali.,La présente Politique a été établie conformément à l’article 30 de la Loi sur la protection des informations personnelles afin d’informer les personnes concernées des procédures et des critères relatifs au traitement des informations personnelles.,Esta Política foi elaborada em conformidade com o Artigo 30 da Lei de Proteção de Informações Pessoais para orientar os titulares dos dados sobre os procedimentos e critérios para o tratamento de informações pessoais.,개인정보 처리방침,CM-LOG-PP,
+,Common-title-624,Common,title,624,v 2.421 문구 추가,오픈소스,Open Source,Open Source,Código abierto,Open Source,Open Source,Código aberto,,,
+,Common-txt-625,Common,txt,625,v 2.421 문구 추가,오픈소스 고지,Open Source Notices,Open-Source-Hinweise,Avisos de código abierto,Note sul software open source,Mentions relatives aux logiciels open source,Avisos de código aberto,,,
+,Common-txt-626,Common,txt,626,v 2.421 문구 추가,본 소프트웨어에 사용된 오픈소스와 관련 저작권 및 라이선스 정보를 안내합니다.,This notice provides copyright and license information for the open-source software used in this software.,Dieser Hinweis enthält Urheberrechts- und Lizenzinformationen zu der in dieser Software verwendeten Open-Source-Software.,Este aviso proporciona información sobre derechos de autor y licencias del software de código abierto utilizado en este software.,Questa informativa fornisce informazioni sul copyright e sulle licenze relative al software open source utilizzato in questo software.,Cette notice fournit les informations relatives aux droits d’auteur et aux licences des logiciels open source utilisés dans ce logiciel.,Este aviso fornece informações sobre direitos autorais e licenças do software de código aberto utilizado neste software.,,,
+,Common-btn-627,Common,btn,627,v 2.421 문구 추가,매뉴얼 다운로드 (PDF),Download Manual (PDF),Handbuch herunterladen (PDF),Descargar manual (PDF),Scarica manuale (PDF),Télécharger le manuel (PDF),Baixar manual (PDF),,,
 ,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,

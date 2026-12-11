@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-144227_daye",
+  "by": "Claude",
+  "at": "2026-12-04T14:42:27+09:00",
+  "note": "IA: L-IOS Information > User Manual 줄 뺌 (IA 변경 기록 18)",
+  "base": "20261203-172353_brex-06",
+  "pc": "DAYE",
+  "req": "L-IOS: 고객 요청으로 User Manual을 빼기로 함. IA · Common UX · 연관 문서 업데이트 (정다예, 2026-12-04 채팅)",
+  "jobId": "",
+  "file": "../ia/ia-screens.csv",
+  "orig": true
+}

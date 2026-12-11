@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_J1198",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-07T09:10:40+09:00",
+  "from": "2026-12-07T09:09:30+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "연관 항목 찾기: CURECA 작업규칙 (J1198)",
+  "models": {
+    "claude-opus-5-5": 15
+  },
+  "calls": 15,
+  "input": 29,
+  "cacheWrite": 53713,
+  "cacheRead": 870518,
+  "output": 6621,
+  "total": 930881,
+  "usd": 0.7363,
+  "status": "완료",
+  "workMin": 1.1
+}

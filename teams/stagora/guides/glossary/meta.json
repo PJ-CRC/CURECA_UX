@@ -53,25 +53,159 @@
     "language-set/sheet10.styles.json",
     "language-set/sheet11.styles.json",
     "language-set/sheet12.styles.json",
-    "language-set/sheet13.styles.json"
+    "language-set/sheet13.styles.json",
+    "delivery-set/admin/sheet01.csv",
+    "delivery-set/admin/sheet01.styles.json",
+    "delivery-set/admin/sheet02.csv",
+    "delivery-set/admin/sheet02.styles.json",
+    "delivery-set/admin/sheet03.csv",
+    "delivery-set/admin/sheet03.styles.json",
+    "delivery-set/admin/sheet04.csv",
+    "delivery-set/admin/sheet04.styles.json",
+    "delivery-set/admin/sheet05.csv",
+    "delivery-set/admin/sheet05.styles.json",
+    "delivery-set/admin/sheet06.csv",
+    "delivery-set/admin/sheet06.styles.json",
+    "delivery-set/admin/sheet07.csv",
+    "delivery-set/admin/sheet07.styles.json",
+    "delivery-set/admin/sheet08.csv",
+    "delivery-set/admin/sheet08.styles.json",
+    "delivery-set/admin/sheet09.csv",
+    "delivery-set/admin/sheet09.styles.json",
+    "delivery-set/admin/sheet10.csv",
+    "delivery-set/admin/sheet10.styles.json",
+    "delivery-set/admin/sheet11.csv",
+    "delivery-set/admin/sheet11.styles.json",
+    "delivery-set/admin/sheet12.csv",
+    "delivery-set/admin/sheet12.styles.json",
+    "delivery-set/admin/sheet13.csv",
+    "delivery-set/admin/sheet13.styles.json",
+    "delivery-set/admin/sheet14.csv",
+    "delivery-set/admin/sheet14.styles.json",
+    "delivery-set/admin/sheet15.csv",
+    "delivery-set/admin/sheet15.styles.json",
+    "delivery-set/admin/sheet16.csv",
+    "delivery-set/admin/sheet16.styles.json",
+    "delivery-set/admin/sheet17.csv",
+    "delivery-set/admin/sheet17.styles.json",
+    "delivery-set/admin/sheet18.csv",
+    "delivery-set/admin/sheet18.styles.json",
+    "delivery-set/admin/sheet19.csv",
+    "delivery-set/admin/sheet19.styles.json",
+    "delivery-set/admin/sheet20.csv",
+    "delivery-set/admin/sheet20.styles.json",
+    "delivery-set/admin/sheet21.csv",
+    "delivery-set/admin/sheet21.styles.json",
+    "delivery-set/admin/sheet22.csv",
+    "delivery-set/admin/sheet22.styles.json",
+    "delivery-set/admin/sheet23.csv",
+    "delivery-set/admin/sheet23.styles.json",
+    "delivery-set/lab/sheet01.csv",
+    "delivery-set/lab/sheet01.styles.json",
+    "delivery-set/lab/sheet02.csv",
+    "delivery-set/lab/sheet02.styles.json",
+    "delivery-set/lab/sheet03.csv",
+    "delivery-set/lab/sheet03.styles.json",
+    "delivery-set/lab/sheet04.csv",
+    "delivery-set/lab/sheet04.styles.json",
+    "delivery-set/lab/sheet05.csv",
+    "delivery-set/lab/sheet05.styles.json",
+    "delivery-set/lab/sheet06.csv",
+    "delivery-set/lab/sheet06.styles.json",
+    "delivery-set/lab/sheet07.csv",
+    "delivery-set/lab/sheet07.styles.json",
+    "delivery-set/lab/sheet08.csv",
+    "delivery-set/lab/sheet08.styles.json",
+    "delivery-set/lab/sheet09.csv",
+    "delivery-set/lab/sheet09.styles.json",
+    "delivery-set/lab/sheet10.csv",
+    "delivery-set/lab/sheet10.styles.json",
+    "delivery-set/lab/sheet11.csv",
+    "delivery-set/lab/sheet11.styles.json",
+    "delivery-set/lab/sheet12.csv",
+    "delivery-set/lab/sheet12.styles.json",
+    "delivery-set/lab/sheet13.csv",
+    "delivery-set/lab/sheet13.styles.json",
+    "delivery-set/lab/sheet14.csv",
+    "delivery-set/lab/sheet14.styles.json",
+    "delivery-set/lab/sheet15.csv",
+    "delivery-set/lab/sheet15.styles.json",
+    "delivery-set/lab/sheet16.csv",
+    "delivery-set/lab/sheet16.styles.json",
+    "delivery-set/lab/sheet17.csv",
+    "delivery-set/lab/sheet17.styles.json",
+    "delivery-set/lab/sheet18.csv",
+    "delivery-set/lab/sheet18.styles.json",
+    "delivery-set/lab/sheet19.csv",
+    "delivery-set/lab/sheet19.styles.json",
+    "delivery-set/report/sheet01.csv",
+    "delivery-set/report/sheet01.styles.json",
+    "delivery-set/report/sheet02.csv",
+    "delivery-set/report/sheet02.styles.json",
+    "delivery-set/report/sheet03.csv",
+    "delivery-set/report/sheet03.styles.json",
+    "delivery-set/report/sheet04.csv",
+    "delivery-set/report/sheet04.styles.json",
+    "delivery-set/report/sheet05.csv",
+    "delivery-set/report/sheet05.styles.json",
+    "delivery-set/report/sheet06.csv",
+    "delivery-set/report/sheet06.styles.json",
+    "delivery-set/report/sheet07.csv",
+    "delivery-set/report/sheet07.styles.json",
+    "delivery-set/report/sheet08.csv",
+    "delivery-set/report/sheet08.styles.json",
+    "delivery-set/report/sheet09.csv",
+    "delivery-set/report/sheet09.styles.json",
+    "delivery-set/clinician/sheet01.csv",
+    "delivery-set/clinician/sheet01.styles.json",
+    "delivery-set/clinician/sheet02.csv",
+    "delivery-set/clinician/sheet02.styles.json",
+    "delivery-set/clinician/sheet03.csv",
+    "delivery-set/clinician/sheet03.styles.json",
+    "delivery-set/clinician/sheet04.csv",
+    "delivery-set/clinician/sheet04.styles.json",
+    "delivery-set/clinician/sheet05.csv",
+    "delivery-set/clinician/sheet05.styles.json",
+    "delivery-set/clinician/sheet06.csv",
+    "delivery-set/clinician/sheet06.styles.json",
+    "delivery-set/clinician/sheet07.csv",
+    "delivery-set/clinician/sheet07.styles.json",
+    "delivery-set/clinician/sheet08.csv",
+    "delivery-set/clinician/sheet08.styles.json",
+    "delivery-set/clinician/sheet09.csv",
+    "delivery-set/clinician/sheet09.styles.json",
+    "delivery-set/clinician/sheet10.csv",
+    "delivery-set/clinician/sheet10.styles.json",
+    "delivery-set/clinician/sheet11.csv",
+    "delivery-set/clinician/sheet11.styles.json",
+    "delivery-set/clinician/sheet12.csv",
+    "delivery-set/clinician/sheet12.styles.json",
+    "delivery-set/clinician/sheet13.csv",
+    "delivery-set/clinician/sheet13.styles.json",
+    "delivery-set/clinician/sheet14.csv",
+    "delivery-set/clinician/sheet14.styles.json",
+    "delivery-set/clinician/sheet15.csv",
+    "delivery-set/clinician/sheet15.styles.json",
+    "delivery-set/clinician/sheet16.csv",
+    "delivery-set/clinician/sheet16.styles.json"
   ],
   "books": {
     "language-set": {
       "title": "언어셋",
-      "source": "language-set/source/2.STAgora-언어셋-통합본_v2.37_261124.xlsx",
+      "source": "language-set/source/2.STAgora-언어셋-통합본_v2.47_261210.xlsx",
       "sheets": {
         "language-set/sheet01.csv": "표지-STAgora-언어셋",
         "language-set/sheet02.csv": "문서이력",
-        "language-set/sheet03.csv": "0.공통문구얼럿버튼범례 등-v2.32-261113",
+        "language-set/sheet03.csv": "0.공통문구얼럿버튼범례 등-v2.45-261207",
         "language-set/sheet04.csv": "1. 임상의-v1.97-261030",
-        "language-set/sheet05.csv": "2. 검사실-v1.95-261027",
-        "language-set/sheet06.csv": "3. GMCS-v2.38-261125",
-        "language-set/sheet07.csv": "4. 고객센터-v1.95-261027",
-        "language-set/sheet08.csv": "5. 체험초대이메일-v2.34-261119",
+        "language-set/sheet05.csv": "2. 검사실-v2.45-261207",
+        "language-set/sheet06.csv": "3. GMCS-v2.43-261203",
+        "language-set/sheet07.csv": "4. 고객센터-v2.421-261201",
+        "language-set/sheet08.csv": "5. 체험초대이메일-v2.38-261125",
         "language-set/sheet09.csv": "6. 임상의 리포트-v1.43-260715",
-        "language-set/sheet10.csv": "7. Admin-v2.35-261120",
-        "language-set/sheet11.csv": "8. SecureUploader-v1.96-261028",
-        "language-set/sheet12.csv": "9. Local Report Viewer-v2.37-26",
+        "language-set/sheet10.csv": "7. Admin-v2.47-261210",
+        "language-set/sheet11.csv": "8. SecureUploader-v2.48-261211",
+        "language-set/sheet12.csv": "9. Local Report Viewer-v2.46-26",
         "language-set/sheet13.csv": "99. 임상의 리포트-보관"
       },
       "formulas": {
@@ -93,7 +227,6 @@
         "language-set/sheet03.csv": 5,
         "language-set/sheet04.csv": 5,
         "language-set/sheet05.csv": 5,
-        "language-set/sheet06.csv": 5,
         "language-set/sheet07.csv": 5,
         "language-set/sheet08.csv": 5,
         "language-set/sheet09.csv": 5,
@@ -304,6 +437,17 @@
           266,
           153,
           129,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
           96
         ],
         "language-set/sheet13.csv": [
@@ -341,24 +485,24 @@
         "language-set/sheet13.csv": "language-set/sheet13.styles.json"
       },
       "filters": {
-        "language-set/sheet02.csv": "$A$3:$AA$287",
+        "language-set/sheet02.csv": "$A$3:$AA$308",
         "language-set/sheet03.csv": "$B$5:$O$479",
-        "language-set/sheet04.csv": "$A$5:$O$824",
+        "language-set/sheet04.csv": "$A$5:$O$830",
         "language-set/sheet05.csv": "$A$5:$P$383",
         "language-set/sheet06.csv": "$A$5:$P$294",
-        "language-set/sheet07.csv": "$A$5:$O$703",
-        "language-set/sheet08.csv": "$A$5:$O$871",
-        "language-set/sheet09.csv": "$A$5:$O$701",
-        "language-set/sheet10.csv": "$A$5:$P$2453",
+        "language-set/sheet07.csv": "$A$5:$O$709",
+        "language-set/sheet08.csv": "$A$5:$O$881",
+        "language-set/sheet09.csv": "$A$5:$O$707",
+        "language-set/sheet10.csv": "$A$5:$P$2483",
         "language-set/sheet11.csv": "$A$5:$P$1492",
-        "language-set/sheet12.csv": "$A$5:$P$356",
-        "language-set/sheet13.csv": "$A$5:$O$825"
+        "language-set/sheet12.csv": "$A$5:$P$321",
+        "language-set/sheet13.csv": "$A$5:$O$827"
       },
       "lists": {
         "language-set/sheet02.csv": [
           {
             "ranges": [
-              "C228:C230"
+              "C249:C251"
             ],
             "values": [
               "0.공통",
@@ -371,8 +515,8 @@
           },
           {
             "ranges": [
-              "C103:C174",
-              "C176:C227"
+              "C124:C195",
+              "C197:C248"
             ],
             "values": [
               "0.공통",
@@ -387,7 +531,7 @@
           },
           {
             "ranges": [
-              "C231:C245"
+              "C252:C266"
             ],
             "values": [
               "0.공통",
@@ -399,7 +543,7 @@
           },
           {
             "ranges": [
-              "C5:C102"
+              "C4:C123"
             ],
             "values": [
               "0.공통",
@@ -416,7 +560,7 @@
           },
           {
             "ranges": [
-              "C246:C287"
+              "C267:C308"
             ],
             "values": [
               "0.공통",
@@ -473,8 +617,8 @@
         "language-set/sheet06.csv": [
           {
             "ranges": [
-              "D6:D724",
-              "D727:D2107"
+              "D6:D715",
+              "D718:D2098"
             ],
             "values": [
               "txt",
@@ -487,7 +631,7 @@
         "language-set/sheet07.csv": [
           {
             "ranges": [
-              "D6:D77",
+              "D6:D79",
               "D82:D1422"
             ],
             "values": [
@@ -501,8 +645,8 @@
         "language-set/sheet08.csv": [
           {
             "ranges": [
-              "D6:D248",
-              "D250:D1590"
+              "D6:D252",
+              "D254:D1594"
             ],
             "values": [
               "txt",
@@ -529,10 +673,9 @@
         "language-set/sheet10.csv": [
           {
             "ranges": [
-              "D6:D1277",
-              "D1280:D1902",
-              "D1904:D1942",
-              "D1948:D2453"
+              "D6:D1307",
+              "D1310:D1972",
+              "D1978:D2483"
             ],
             "values": [
               "txt",
@@ -559,8 +702,8 @@
         "language-set/sheet12.csv": [
           {
             "ranges": [
-              "D6:D356",
-              "D359:D1739"
+              "D6:D321",
+              "D324:D1704"
             ],
             "values": [
               "txt",
@@ -595,94 +738,101 @@
           "B2:M2"
         ],
         "language-set/sheet02.csv": [
-          "B152:B153",
-          "B155:B157",
-          "B158:B159",
-          "B160:B161",
+          "B147:B148",
+          "B150:B153",
+          "B154:B157",
+          "B162:B163",
           "B164:B166",
-          "B169:B170",
-          "B171:B173",
-          "B174:B175",
-          "B178:B180",
+          "B167:B168",
+          "B169:B172",
+          "B173:B174",
+          "B176:B178",
+          "B179:B180",
           "B181:B182",
-          "B183:B185",
-          "B186:B187",
-          "B188:B189",
+          "B185:B187",
           "B190:B191",
-          "B193:B195",
-          "B197:B199",
-          "B200:B201",
-          "B205:B207",
-          "B211:B213",
-          "B219:B221",
-          "B223:B225",
-          "B226:B227",
-          "B230:B231",
-          "B232:B233",
-          "B236:B239",
+          "B192:B194",
+          "B195:B196",
+          "B199:B201",
+          "B202:B203",
+          "B204:B206",
+          "B207:B208",
+          "B209:B210",
+          "B211:B212",
+          "B214:B216",
+          "B218:B220",
+          "B221:B222",
+          "B226:B228",
+          "B232:B234",
           "B240:B242",
-          "B244:B245",
-          "B246:B247",
-          "B284:B285",
-          "B286:B287",
-          "D288:F288",
-          "B248:B251",
-          "B252:B254",
-          "B255:B258",
-          "B259:B263",
-          "B268:B272",
-          "B276:B277",
-          "D276:D277",
+          "B244:B246",
+          "B247:B248",
+          "B251:B252",
+          "B253:B254",
+          "B257:B260",
+          "B261:B263",
+          "B265:B266",
+          "B267:B268",
+          "B305:B306",
+          "B307:B308",
+          "D309:F309",
+          "B269:B272",
+          "B273:B275",
+          "B276:B279",
+          "B280:B284",
+          "B289:B293",
+          "B297:B298",
+          "D297:D298",
           "B2:C2",
-          "B6:B7",
-          "B10:B11",
-          "B13:B15",
-          "B16:B18",
-          "B24:B25",
-          "B26:B29",
-          "B60:B61",
-          "B62:B63",
-          "B65:B66",
-          "B67:B69",
-          "B71:B72",
-          "B73:B74",
-          "F73:F74",
-          "B76:B77",
-          "B30:B33",
-          "B36:B38",
-          "B39:B41",
-          "B42:B45",
-          "B48:B49",
-          "B52:B54",
-          "B55:B58",
-          "F99:F100",
-          "F101:F102",
-          "F105:F106",
-          "F107:F108",
-          "F123:F124",
-          "F126:F127",
-          "F129:F132",
+          "B8:B10",
+          "D8:D10",
+          "B12:B14",
+          "D12:D14",
+          "B15:B17",
+          "B19:B20",
+          "B22:B24",
+          "B27:B28",
+          "B31:B32",
+          "B34:B36",
+          "B37:B39",
+          "B45:B46",
+          "B47:B50",
           "B81:B82",
-          "B83:B85",
+          "B83:B84",
+          "B86:B87",
           "B88:B90",
-          "B91:B93",
+          "B92:B93",
           "B94:B95",
           "F94:F95",
-          "F96:F98",
-          "B96:B98",
-          "B99:B102",
-          "B103:B106",
-          "B107:B109",
-          "B112:B116",
-          "B119:B121",
-          "B122:B124",
-          "B126:B127",
-          "B129:B132",
-          "B133:B136",
-          "B141:B142",
-          "B143:B145",
-          "B146:B147",
-          "B148:B151"
+          "B97:B98",
+          "B51:B54",
+          "B57:B59",
+          "B60:B62",
+          "B63:B66",
+          "B69:B70",
+          "B73:B75",
+          "B76:B79",
+          "F120:F121",
+          "F122:F123",
+          "F126:F127",
+          "F128:F129",
+          "F144:F145",
+          "F147:F148",
+          "F150:F153",
+          "B102:B103",
+          "B104:B106",
+          "B109:B111",
+          "B112:B114",
+          "B115:B116",
+          "F115:F116",
+          "F117:F119",
+          "B117:B119",
+          "B120:B123",
+          "B124:B127",
+          "B128:B130",
+          "B133:B137",
+          "B140:B142",
+          "B143:B145"
         ],
         "language-set/sheet03.csv": [
           "B4:E4",
@@ -1085,33 +1235,24 @@
           "713": 64,
           "714": 64,
           "715": 64,
-          "716": 64,
-          "717": 64,
-          "718": 64,
-          "719": 64,
-          "720": 64,
-          "721": 64,
-          "722": 64,
-          "723": 64,
-          "724": 64,
-          "758": 20,
-          "766": 26,
-          "767": 26,
-          "768": 26,
-          "769": 26,
-          "872": 22,
-          "874": 22,
-          "876": 22,
-          "880": 22,
-          "882": 22,
-          "984": 20,
-          "986": 20,
-          "987": 20,
-          "1007": 26,
-          "1009": 40,
-          "1010": 40,
-          "1047": 26,
-          "1048": 26
+          "749": 20,
+          "757": 26,
+          "758": 26,
+          "759": 26,
+          "760": 26,
+          "863": 22,
+          "865": 22,
+          "867": 22,
+          "871": 22,
+          "873": 22,
+          "975": 20,
+          "977": 20,
+          "978": 20,
+          "998": 26,
+          "1000": 40,
+          "1001": 40,
+          "1038": 26,
+          "1039": 26
         },
         "language-set/sheet07.csv": {
           "0": 21,
@@ -1144,25 +1285,25 @@
           "2": 36,
           "3": 40,
           "131": 38,
-          "279": 20,
-          "281": 20,
-          "290": 26,
-          "291": 26,
-          "292": 26,
-          "396": 22,
-          "397": 22,
-          "398": 22,
-          "399": 22,
+          "283": 20,
+          "285": 20,
+          "294": 26,
+          "295": 26,
+          "296": 26,
           "400": 22,
-          "405": 22,
-          "508": 20,
-          "509": 20,
-          "510": 20,
-          "531": 26,
-          "532": 40,
-          "533": 40,
-          "570": 26,
-          "571": 26
+          "401": 22,
+          "402": 22,
+          "403": 22,
+          "404": 22,
+          "409": 22,
+          "512": 20,
+          "513": 20,
+          "514": 20,
+          "535": 26,
+          "536": 40,
+          "537": 40,
+          "574": 26,
+          "575": 26
         },
         "language-set/sheet09.csv": {
           "0": 21,
@@ -1195,18 +1336,18 @@
           "36": 26,
           "75": 26,
           "1129": 22,
-          "1311": 20,
-          "1321": 26,
-          "1322": 26,
-          "1427": 22,
-          "1429": 22,
-          "1435": 22,
-          "1539": 20,
-          "1540": 20,
-          "1562": 40,
-          "1563": 40,
-          "1600": 26,
-          "1601": 26
+          "1341": 20,
+          "1351": 26,
+          "1352": 26,
+          "1457": 22,
+          "1459": 22,
+          "1465": 22,
+          "1569": 20,
+          "1570": 20,
+          "1592": 40,
+          "1593": 40,
+          "1630": 26,
+          "1631": 26
         },
         "language-set/sheet11.csv": {
           "0": 21,
@@ -1248,24 +1389,24 @@
           "1": 50,
           "2": 36,
           "3": 40,
-          "390": 20,
-          "398": 26,
-          "399": 26,
-          "400": 26,
-          "401": 26,
-          "504": 22,
-          "506": 22,
-          "508": 22,
-          "512": 22,
-          "514": 22,
-          "616": 20,
-          "618": 20,
-          "619": 20,
-          "639": 26,
-          "641": 40,
-          "642": 40,
-          "679": 26,
-          "680": 26
+          "355": 20,
+          "363": 26,
+          "364": 26,
+          "365": 26,
+          "366": 26,
+          "469": 22,
+          "471": 22,
+          "473": 22,
+          "477": 22,
+          "479": 22,
+          "581": 20,
+          "583": 20,
+          "584": 20,
+          "604": 26,
+          "606": 40,
+          "607": 40,
+          "644": 26,
+          "645": 26
         },
         "language-set/sheet13.csv": {
           "0": 21,
@@ -1302,6 +1443,3998 @@
           2,
           3,
           4
+        ]
+      }
+    },
+    "delivery-admin": {
+      "title": "전달용 언어셋 › 어드민",
+      "source": "delivery-set/admin/source/Admin_service_language_review_v2.43.xlsx",
+      "sheets": {
+        "delivery-set/admin/sheet01.csv": "How to read",
+        "delivery-set/admin/sheet02.csv": "01 Labs – Lab Info",
+        "delivery-set/admin/sheet03.csv": "02 Labs – Relay Server",
+        "delivery-set/admin/sheet04.csv": "03 Labs – IP Access Control",
+        "delivery-set/admin/sheet05.csv": "04 Labs – Hospitals",
+        "delivery-set/admin/sheet06.csv": "05 Labs – Users",
+        "delivery-set/admin/sheet07.csv": "06 Labs – Invitation",
+        "delivery-set/admin/sheet08.csv": "07 Labs – Relationship Mgrs",
+        "delivery-set/admin/sheet09.csv": "08 Labs – Config",
+        "delivery-set/admin/sheet10.csv": "09 Labs – Add Lab",
+        "delivery-set/admin/sheet11.csv": "10 Sign Up",
+        "delivery-set/admin/sheet12.csv": "11 Sign In",
+        "delivery-set/admin/sheet13.csv": "12 Admin Log",
+        "delivery-set/admin/sheet14.csv": "13 Admin",
+        "delivery-set/admin/sheet15.csv": "14 Invitations",
+        "delivery-set/admin/sheet16.csv": "15 Notification",
+        "delivery-set/admin/sheet17.csv": "16 Legal Documents",
+        "delivery-set/admin/sheet18.csv": "17 Audit Log",
+        "delivery-set/admin/sheet19.csv": "18 Quarantined Data",
+        "delivery-set/admin/sheet20.csv": "19 Product",
+        "delivery-set/admin/sheet21.csv": "20 Comprehensive Test",
+        "delivery-set/admin/sheet22.csv": "21 Lab Setting",
+        "delivery-set/admin/sheet23.csv": "22 Inquiries"
+      },
+      "freeze": {
+        "delivery-set/admin/sheet02.csv": 4,
+        "delivery-set/admin/sheet03.csv": 4,
+        "delivery-set/admin/sheet04.csv": 4,
+        "delivery-set/admin/sheet05.csv": 4,
+        "delivery-set/admin/sheet06.csv": 4,
+        "delivery-set/admin/sheet07.csv": 4,
+        "delivery-set/admin/sheet08.csv": 4,
+        "delivery-set/admin/sheet09.csv": 4,
+        "delivery-set/admin/sheet10.csv": 4,
+        "delivery-set/admin/sheet11.csv": 4,
+        "delivery-set/admin/sheet12.csv": 4,
+        "delivery-set/admin/sheet13.csv": 4,
+        "delivery-set/admin/sheet14.csv": 4,
+        "delivery-set/admin/sheet15.csv": 4,
+        "delivery-set/admin/sheet16.csv": 4,
+        "delivery-set/admin/sheet17.csv": 4,
+        "delivery-set/admin/sheet18.csv": 4,
+        "delivery-set/admin/sheet19.csv": 4,
+        "delivery-set/admin/sheet20.csv": 4,
+        "delivery-set/admin/sheet21.csv": 4,
+        "delivery-set/admin/sheet22.csv": 4,
+        "delivery-set/admin/sheet23.csv": 4
+      },
+      "widths": {
+        "delivery-set/admin/sheet01.csv": [
+          159,
+          495,
+          131,
+          131
+        ],
+        "delivery-set/admin/sheet02.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet03.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet04.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet05.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet06.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet07.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet08.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet09.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet10.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet11.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet12.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet13.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet14.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet15.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet16.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet17.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet18.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet19.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet20.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet21.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet22.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/admin/sheet23.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ]
+      },
+      "styles": {
+        "delivery-set/admin/sheet01.csv": "delivery-set/admin/sheet01.styles.json",
+        "delivery-set/admin/sheet02.csv": "delivery-set/admin/sheet02.styles.json",
+        "delivery-set/admin/sheet03.csv": "delivery-set/admin/sheet03.styles.json",
+        "delivery-set/admin/sheet04.csv": "delivery-set/admin/sheet04.styles.json",
+        "delivery-set/admin/sheet05.csv": "delivery-set/admin/sheet05.styles.json",
+        "delivery-set/admin/sheet06.csv": "delivery-set/admin/sheet06.styles.json",
+        "delivery-set/admin/sheet07.csv": "delivery-set/admin/sheet07.styles.json",
+        "delivery-set/admin/sheet08.csv": "delivery-set/admin/sheet08.styles.json",
+        "delivery-set/admin/sheet09.csv": "delivery-set/admin/sheet09.styles.json",
+        "delivery-set/admin/sheet10.csv": "delivery-set/admin/sheet10.styles.json",
+        "delivery-set/admin/sheet11.csv": "delivery-set/admin/sheet11.styles.json",
+        "delivery-set/admin/sheet12.csv": "delivery-set/admin/sheet12.styles.json",
+        "delivery-set/admin/sheet13.csv": "delivery-set/admin/sheet13.styles.json",
+        "delivery-set/admin/sheet14.csv": "delivery-set/admin/sheet14.styles.json",
+        "delivery-set/admin/sheet15.csv": "delivery-set/admin/sheet15.styles.json",
+        "delivery-set/admin/sheet16.csv": "delivery-set/admin/sheet16.styles.json",
+        "delivery-set/admin/sheet17.csv": "delivery-set/admin/sheet17.styles.json",
+        "delivery-set/admin/sheet18.csv": "delivery-set/admin/sheet18.styles.json",
+        "delivery-set/admin/sheet19.csv": "delivery-set/admin/sheet19.styles.json",
+        "delivery-set/admin/sheet20.csv": "delivery-set/admin/sheet20.styles.json",
+        "delivery-set/admin/sheet21.csv": "delivery-set/admin/sheet21.styles.json",
+        "delivery-set/admin/sheet22.csv": "delivery-set/admin/sheet22.styles.json",
+        "delivery-set/admin/sheet23.csv": "delivery-set/admin/sheet23.styles.json"
+      },
+      "filters": {
+        "delivery-set/admin/sheet02.csv": "A4:Q55",
+        "delivery-set/admin/sheet03.csv": "A4:Q36",
+        "delivery-set/admin/sheet04.csv": "A4:Q26",
+        "delivery-set/admin/sheet05.csv": "A4:Q32",
+        "delivery-set/admin/sheet06.csv": "A4:Q61",
+        "delivery-set/admin/sheet07.csv": "A4:Q30",
+        "delivery-set/admin/sheet08.csv": "A4:Q31",
+        "delivery-set/admin/sheet09.csv": "A4:Q6",
+        "delivery-set/admin/sheet10.csv": "A4:Q14",
+        "delivery-set/admin/sheet11.csv": "A4:Q38",
+        "delivery-set/admin/sheet12.csv": "A4:Q59",
+        "delivery-set/admin/sheet13.csv": "A4:Q12",
+        "delivery-set/admin/sheet14.csv": "A4:Q39",
+        "delivery-set/admin/sheet15.csv": "A4:Q19",
+        "delivery-set/admin/sheet16.csv": "A4:Q46",
+        "delivery-set/admin/sheet17.csv": "A4:Q60",
+        "delivery-set/admin/sheet18.csv": "A4:Q43",
+        "delivery-set/admin/sheet19.csv": "A4:Q49",
+        "delivery-set/admin/sheet20.csv": "A4:Q54",
+        "delivery-set/admin/sheet21.csv": "A4:Q27",
+        "delivery-set/admin/sheet22.csv": "A4:Q44",
+        "delivery-set/admin/sheet23.csv": "A4:Q44"
+      },
+      "heights": {
+        "delivery-set/admin/sheet01.csv": {
+          "0": 23,
+          "1": 25,
+          "3": 37,
+          "4": 37,
+          "6": 37,
+          "7": 56,
+          "8": 37,
+          "9": 37,
+          "11": 37,
+          "15": 56,
+          "16": 131,
+          "17": 56,
+          "18": 56,
+          "19": 112,
+          "20": 37,
+          "21": 93,
+          "22": 56,
+          "23": 37,
+          "24": 37,
+          "25": 149,
+          "27": 205,
+          "28": 112,
+          "29": 75,
+          "30": 149,
+          "31": 37,
+          "32": 37,
+          "33": 131,
+          "34": 37,
+          "35": 56,
+          "36": 56
+        },
+        "delivery-set/admin/sheet02.csv": {
+          "0": 23,
+          "1": 25,
+          "6": 37,
+          "9": 37,
+          "10": 37,
+          "11": 37,
+          "28": 37,
+          "31": 37,
+          "43": 37,
+          "44": 93,
+          "45": 37,
+          "46": 37,
+          "47": 37,
+          "48": 37,
+          "49": 37,
+          "50": 75,
+          "51": 37,
+          "52": 37,
+          "53": 37,
+          "54": 37,
+          "55": 37,
+          "58": 24
+        },
+        "delivery-set/admin/sheet03.csv": {
+          "0": 23,
+          "1": 25,
+          "6": 37,
+          "7": 37,
+          "22": 37,
+          "23": 37,
+          "24": 37,
+          "25": 37,
+          "26": 37,
+          "27": 37,
+          "28": 37,
+          "29": 56,
+          "30": 37,
+          "31": 37,
+          "34": 37,
+          "36": 37,
+          "39": 24
+        },
+        "delivery-set/admin/sheet04.csv": {
+          "0": 23,
+          "1": 25,
+          "7": 37,
+          "8": 37,
+          "11": 37,
+          "17": 37,
+          "19": 37,
+          "20": 37,
+          "21": 37,
+          "23": 37,
+          "24": 37,
+          "29": 24
+        },
+        "delivery-set/admin/sheet05.csv": {
+          "0": 23,
+          "1": 25,
+          "14": 75,
+          "21": 56,
+          "22": 37,
+          "24": 37,
+          "28": 37,
+          "29": 112,
+          "32": 37,
+          "35": 24
+        },
+        "delivery-set/admin/sheet06.csv": {
+          "0": 23,
+          "1": 25,
+          "6": 37,
+          "16": 56,
+          "18": 37,
+          "19": 56,
+          "20": 37,
+          "21": 37,
+          "23": 56,
+          "24": 37,
+          "25": 37,
+          "27": 75,
+          "33": 75,
+          "35": 37,
+          "39": 37,
+          "45": 37,
+          "46": 37,
+          "59": 37,
+          "60": 37,
+          "61": 37,
+          "64": 24
+        },
+        "delivery-set/admin/sheet07.csv": {
+          "0": 23,
+          "1": 25,
+          "9": 37,
+          "10": 37,
+          "16": 37,
+          "17": 37,
+          "18": 37,
+          "19": 37,
+          "29": 37,
+          "30": 37,
+          "33": 24
+        },
+        "delivery-set/admin/sheet08.csv": {
+          "0": 23,
+          "1": 25,
+          "10": 37,
+          "11": 56,
+          "12": 56,
+          "14": 75,
+          "16": 37,
+          "17": 56,
+          "19": 75,
+          "20": 37,
+          "21": 37,
+          "29": 37,
+          "31": 37,
+          "34": 24
+        },
+        "delivery-set/admin/sheet09.csv": {
+          "0": 23,
+          "1": 25,
+          "9": 24
+        },
+        "delivery-set/admin/sheet10.csv": {
+          "0": 23,
+          "1": 25,
+          "12": 37,
+          "13": 37,
+          "17": 24
+        },
+        "delivery-set/admin/sheet11.csv": {
+          "0": 23,
+          "1": 25,
+          "5": 37,
+          "6": 37,
+          "7": 131,
+          "8": 37,
+          "9": 37,
+          "10": 37,
+          "11": 37,
+          "12": 37,
+          "13": 546,
+          "14": 37,
+          "15": 168,
+          "16": 112,
+          "17": 37,
+          "18": 37,
+          "19": 37,
+          "20": 37,
+          "21": 37,
+          "22": 37,
+          "23": 37,
+          "24": 37,
+          "25": 37,
+          "26": 75,
+          "27": 37,
+          "28": 37,
+          "29": 37,
+          "30": 37,
+          "31": 56,
+          "32": 37,
+          "33": 37,
+          "34": 37,
+          "35": 56,
+          "36": 37,
+          "37": 37,
+          "38": 37,
+          "41": 24
+        },
+        "delivery-set/admin/sheet12.csv": {
+          "0": 23,
+          "1": 25,
+          "10": 37,
+          "11": 93,
+          "12": 37,
+          "13": 37,
+          "14": 37,
+          "15": 75,
+          "16": 37,
+          "17": 37,
+          "18": 37,
+          "19": 56,
+          "20": 56,
+          "21": 37,
+          "22": 75,
+          "23": 37,
+          "24": 37,
+          "25": 37,
+          "26": 37,
+          "27": 37,
+          "28": 37,
+          "29": 75,
+          "30": 37,
+          "31": 37,
+          "32": 37,
+          "33": 37,
+          "34": 37,
+          "35": 37,
+          "36": 56,
+          "37": 37,
+          "38": 75,
+          "39": 37,
+          "40": 149,
+          "41": 37,
+          "42": 37,
+          "43": 37,
+          "44": 37,
+          "45": 37,
+          "46": 56,
+          "47": 37,
+          "48": 37,
+          "49": 37,
+          "50": 37,
+          "51": 56,
+          "52": 37,
+          "53": 56,
+          "54": 56,
+          "55": 56,
+          "56": 37,
+          "57": 37,
+          "58": 37,
+          "59": 37,
+          "62": 24
+        },
+        "delivery-set/admin/sheet13.csv": {
+          "0": 23,
+          "1": 25,
+          "5": 37,
+          "15": 24
+        },
+        "delivery-set/admin/sheet14.csv": {
+          "0": 23,
+          "1": 25,
+          "5": 37,
+          "6": 37,
+          "7": 37,
+          "8": 56,
+          "9": 37,
+          "10": 37,
+          "11": 56,
+          "12": 37,
+          "13": 37,
+          "14": 37,
+          "15": 37,
+          "16": 37,
+          "17": 37,
+          "18": 37,
+          "19": 37,
+          "20": 37,
+          "21": 37,
+          "22": 37,
+          "23": 37,
+          "24": 37,
+          "25": 37,
+          "26": 37,
+          "27": 75,
+          "28": 37,
+          "29": 37,
+          "30": 37,
+          "31": 37,
+          "32": 37,
+          "33": 37,
+          "34": 37,
+          "35": 37,
+          "36": 37,
+          "37": 37,
+          "38": 37,
+          "39": 37,
+          "42": 24
+        },
+        "delivery-set/admin/sheet15.csv": {
+          "0": 23,
+          "1": 25,
+          "5": 37,
+          "6": 37,
+          "7": 37,
+          "8": 37,
+          "9": 37,
+          "10": 37,
+          "11": 37,
+          "12": 37,
+          "13": 37,
+          "14": 37,
+          "15": 37,
+          "16": 37,
+          "17": 37,
+          "18": 37,
+          "19": 37,
+          "22": 24
+        },
+        "delivery-set/admin/sheet16.csv": {
+          "0": 23,
+          "1": 25,
+          "8": 37,
+          "16": 37,
+          "17": 56,
+          "18": 56,
+          "19": 56,
+          "20": 56,
+          "21": 56,
+          "22": 56,
+          "23": 56,
+          "24": 56,
+          "25": 56,
+          "26": 56,
+          "27": 56,
+          "28": 56,
+          "29": 56,
+          "30": 56,
+          "31": 56,
+          "32": 56,
+          "33": 56,
+          "34": 56,
+          "35": 56,
+          "36": 56,
+          "37": 56,
+          "38": 56,
+          "39": 56,
+          "40": 37,
+          "41": 56,
+          "42": 56,
+          "43": 56,
+          "44": 56,
+          "45": 56,
+          "46": 56,
+          "49": 24
+        },
+        "delivery-set/admin/sheet17.csv": {
+          "0": 23,
+          "1": 25,
+          "5": 37,
+          "6": 37,
+          "7": 37,
+          "8": 37,
+          "9": 37,
+          "10": 37,
+          "11": 37,
+          "12": 37,
+          "13": 37,
+          "14": 37,
+          "15": 37,
+          "16": 37,
+          "17": 37,
+          "18": 56,
+          "19": 56,
+          "20": 56,
+          "21": 56,
+          "22": 56,
+          "23": 56,
+          "24": 56,
+          "25": 56,
+          "26": 56,
+          "27": 56,
+          "28": 56,
+          "29": 56,
+          "30": 56,
+          "31": 56,
+          "32": 56,
+          "33": 56,
+          "34": 56,
+          "35": 75,
+          "36": 56,
+          "37": 56,
+          "38": 75,
+          "39": 56,
+          "40": 75,
+          "41": 75,
+          "42": 75,
+          "43": 75,
+          "44": 75,
+          "45": 75,
+          "46": 75,
+          "47": 75,
+          "48": 75,
+          "49": 75,
+          "50": 37,
+          "51": 75,
+          "52": 75,
+          "53": 75,
+          "54": 75,
+          "55": 37,
+          "56": 37,
+          "57": 37,
+          "58": 75,
+          "59": 37,
+          "60": 75,
+          "63": 24
+        },
+        "delivery-set/admin/sheet18.csv": {
+          "0": 23,
+          "1": 25,
+          "36": 37,
+          "37": 37,
+          "38": 37,
+          "39": 37,
+          "40": 56,
+          "41": 56,
+          "42": 56,
+          "43": 37,
+          "46": 24
+        },
+        "delivery-set/admin/sheet19.csv": {
+          "0": 23,
+          "1": 25,
+          "5": 37,
+          "6": 37,
+          "7": 37,
+          "8": 37,
+          "9": 37,
+          "10": 37,
+          "11": 37,
+          "12": 37,
+          "13": 37,
+          "14": 56,
+          "15": 37,
+          "16": 75,
+          "17": 37,
+          "18": 37,
+          "19": 37,
+          "20": 37,
+          "21": 93,
+          "22": 75,
+          "23": 37,
+          "24": 37,
+          "25": 37,
+          "26": 37,
+          "27": 37,
+          "28": 56,
+          "29": 56,
+          "30": 37,
+          "31": 37,
+          "32": 56,
+          "33": 37,
+          "34": 56,
+          "35": 37,
+          "36": 37,
+          "37": 131,
+          "38": 56,
+          "39": 75,
+          "40": 37,
+          "41": 37,
+          "42": 37,
+          "43": 37,
+          "44": 37,
+          "45": 37,
+          "46": 37,
+          "47": 37,
+          "48": 93,
+          "49": 112,
+          "52": 24
+        },
+        "delivery-set/admin/sheet20.csv": {
+          "0": 23,
+          "1": 25,
+          "5": 37,
+          "6": 37,
+          "7": 37,
+          "8": 37,
+          "9": 37,
+          "10": 37,
+          "11": 37,
+          "12": 37,
+          "13": 37,
+          "14": 37,
+          "15": 37,
+          "16": 37,
+          "17": 37,
+          "18": 37,
+          "19": 37,
+          "20": 37,
+          "21": 37,
+          "22": 37,
+          "23": 37,
+          "24": 37,
+          "25": 37,
+          "26": 37,
+          "27": 37,
+          "28": 37,
+          "29": 37,
+          "30": 37,
+          "31": 37,
+          "32": 37,
+          "33": 37,
+          "34": 37,
+          "35": 37,
+          "36": 37,
+          "37": 37,
+          "38": 37,
+          "39": 37,
+          "40": 37,
+          "41": 37,
+          "42": 37,
+          "43": 37,
+          "44": 37,
+          "45": 37,
+          "46": 37,
+          "47": 37,
+          "48": 37,
+          "49": 37,
+          "50": 37,
+          "51": 37,
+          "52": 37,
+          "53": 37,
+          "54": 37,
+          "57": 24
+        },
+        "delivery-set/admin/sheet21.csv": {
+          "0": 23,
+          "1": 25,
+          "5": 56,
+          "6": 56,
+          "7": 56,
+          "8": 56,
+          "9": 56,
+          "10": 56,
+          "11": 37,
+          "12": 56,
+          "13": 37,
+          "14": 37,
+          "15": 75,
+          "16": 37,
+          "17": 37,
+          "18": 37,
+          "20": 56,
+          "22": 75,
+          "24": 75,
+          "25": 56,
+          "27": 56,
+          "30": 24
+        },
+        "delivery-set/admin/sheet22.csv": {
+          "0": 23,
+          "1": 25,
+          "5": 56,
+          "6": 56,
+          "7": 56,
+          "8": 56,
+          "9": 56,
+          "10": 56,
+          "11": 56,
+          "12": 56,
+          "13": 56,
+          "14": 56,
+          "15": 56,
+          "16": 56,
+          "17": 56,
+          "18": 56,
+          "19": 56,
+          "20": 56,
+          "21": 56,
+          "22": 56,
+          "23": 37,
+          "24": 56,
+          "25": 56,
+          "26": 56,
+          "27": 56,
+          "28": 56,
+          "29": 37,
+          "30": 56,
+          "31": 37,
+          "32": 56,
+          "33": 56,
+          "34": 75,
+          "35": 56,
+          "36": 56,
+          "37": 56,
+          "40": 37,
+          "42": 56,
+          "44": 56,
+          "47": 24
+        },
+        "delivery-set/admin/sheet23.csv": {
+          "0": 23,
+          "1": 25,
+          "5": 37,
+          "6": 37,
+          "7": 37,
+          "8": 37,
+          "9": 75,
+          "10": 37,
+          "11": 37,
+          "12": 37,
+          "13": 37,
+          "14": 37,
+          "15": 37,
+          "16": 37,
+          "17": 37,
+          "18": 37,
+          "19": 37,
+          "20": 37,
+          "21": 37,
+          "22": 56,
+          "29": 56,
+          "30": 56,
+          "31": 56,
+          "32": 75,
+          "33": 37,
+          "34": 56,
+          "35": 37,
+          "36": 37,
+          "37": 37,
+          "38": 37,
+          "39": 37,
+          "40": 37,
+          "41": 37,
+          "42": 37,
+          "43": 37,
+          "44": 37,
+          "47": 24
+        }
+      },
+      "font": {
+        "name": "맑은 고딕",
+        "size": 11
+      },
+      "images": {
+        "delivery-set/admin/sheet02.csv": [
+          {
+            "at": "A61",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet02_1.png"
+          },
+          {
+            "at": "A100",
+            "w": 1300,
+            "h": 1000,
+            "src": "delivery-set/admin/images/sheet02_2.png"
+          }
+        ],
+        "delivery-set/admin/sheet03.csv": [
+          {
+            "at": "A42",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet03_1.png"
+          },
+          {
+            "at": "A81",
+            "w": 1300,
+            "h": 1966,
+            "src": "delivery-set/admin/images/sheet03_2.png"
+          },
+          {
+            "at": "A182",
+            "w": 1300,
+            "h": 923,
+            "src": "delivery-set/admin/images/sheet03_3.png"
+          },
+          {
+            "at": "A231",
+            "w": 1300,
+            "h": 972,
+            "src": "delivery-set/admin/images/sheet03_4.png"
+          },
+          {
+            "at": "A282",
+            "w": 1300,
+            "h": 834,
+            "src": "delivery-set/admin/images/sheet03_5.png"
+          },
+          {
+            "at": "A326",
+            "w": 1300,
+            "h": 1227,
+            "src": "delivery-set/admin/images/sheet03_6.png"
+          }
+        ],
+        "delivery-set/admin/sheet04.csv": [
+          {
+            "at": "A32",
+            "w": 1300,
+            "h": 1237,
+            "src": "delivery-set/admin/images/sheet04_1.png"
+          },
+          {
+            "at": "A96",
+            "w": 1300,
+            "h": 1030,
+            "src": "delivery-set/admin/images/sheet04_2.png"
+          },
+          {
+            "at": "A150",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet04_3.png"
+          }
+        ],
+        "delivery-set/admin/sheet05.csv": [
+          {
+            "at": "A38",
+            "w": 1300,
+            "h": 1132,
+            "src": "delivery-set/admin/images/sheet05_1.png"
+          },
+          {
+            "at": "A97",
+            "w": 1300,
+            "h": 752,
+            "src": "delivery-set/admin/images/sheet05_2.png"
+          },
+          {
+            "at": "A137",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet05_3.png"
+          }
+        ],
+        "delivery-set/admin/sheet06.csv": [
+          {
+            "at": "A67",
+            "w": 1300,
+            "h": 2306,
+            "src": "delivery-set/admin/images/sheet06_1.png"
+          },
+          {
+            "at": "A185",
+            "w": 1300,
+            "h": 1404,
+            "src": "delivery-set/admin/images/sheet06_2.png"
+          },
+          {
+            "at": "A258",
+            "w": 1300,
+            "h": 1453,
+            "src": "delivery-set/admin/images/sheet06_3.png"
+          },
+          {
+            "at": "A333",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet06_4.png"
+          },
+          {
+            "at": "A372",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet06_5.png"
+          },
+          {
+            "at": "A411",
+            "w": 1300,
+            "h": 1022,
+            "src": "delivery-set/admin/images/sheet06_6.png"
+          },
+          {
+            "at": "A465",
+            "w": 1300,
+            "h": 1022,
+            "src": "delivery-set/admin/images/sheet06_7.png"
+          }
+        ],
+        "delivery-set/admin/sheet07.csv": [
+          {
+            "at": "A36",
+            "w": 1300,
+            "h": 1901,
+            "src": "delivery-set/admin/images/sheet07_1.png"
+          },
+          {
+            "at": "A134",
+            "w": 1300,
+            "h": 1815,
+            "src": "delivery-set/admin/images/sheet07_2.png"
+          }
+        ],
+        "delivery-set/admin/sheet08.csv": [
+          {
+            "at": "A37",
+            "w": 1300,
+            "h": 2056,
+            "src": "delivery-set/admin/images/sheet08_1.png"
+          },
+          {
+            "at": "A142",
+            "w": 1300,
+            "h": 855,
+            "src": "delivery-set/admin/images/sheet08_2.png"
+          },
+          {
+            "at": "A187",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet08_3.png"
+          },
+          {
+            "at": "A226",
+            "w": 1300,
+            "h": 1022,
+            "src": "delivery-set/admin/images/sheet08_4.png"
+          },
+          {
+            "at": "A280",
+            "w": 1300,
+            "h": 1040,
+            "src": "delivery-set/admin/images/sheet08_5.png"
+          }
+        ],
+        "delivery-set/admin/sheet09.csv": [
+          {
+            "at": "A12",
+            "w": 1300,
+            "h": 1274,
+            "src": "delivery-set/admin/images/sheet09_1.png"
+          }
+        ],
+        "delivery-set/admin/sheet10.csv": [
+          {
+            "at": "A20",
+            "w": 1300,
+            "h": 2063,
+            "src": "delivery-set/admin/images/sheet10_1.png"
+          },
+          {
+            "at": "A126",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet10_2.png"
+          }
+        ],
+        "delivery-set/admin/sheet11.csv": [
+          {
+            "at": "A44",
+            "w": 1300,
+            "h": 1759,
+            "src": "delivery-set/admin/images/sheet11_1.png"
+          },
+          {
+            "at": "A134",
+            "w": 1300,
+            "h": 1295,
+            "src": "delivery-set/admin/images/sheet11_2.png"
+          }
+        ],
+        "delivery-set/admin/sheet12.csv": [
+          {
+            "at": "A65",
+            "w": 1300,
+            "h": 1118,
+            "src": "delivery-set/admin/images/sheet12_1.png"
+          },
+          {
+            "at": "A123",
+            "w": 1300,
+            "h": 958,
+            "src": "delivery-set/admin/images/sheet12_2.png"
+          },
+          {
+            "at": "A173",
+            "w": 1300,
+            "h": 1436,
+            "src": "delivery-set/admin/images/sheet12_3.png"
+          },
+          {
+            "at": "A247",
+            "w": 1300,
+            "h": 1101,
+            "src": "delivery-set/admin/images/sheet12_4.png"
+          },
+          {
+            "at": "A305",
+            "w": 1300,
+            "h": 943,
+            "src": "delivery-set/admin/images/sheet12_5.png"
+          },
+          {
+            "at": "A355",
+            "w": 1300,
+            "h": 1311,
+            "src": "delivery-set/admin/images/sheet12_6.png"
+          }
+        ],
+        "delivery-set/admin/sheet13.csv": [
+          {
+            "at": "A18",
+            "w": 1300,
+            "h": 1327,
+            "src": "delivery-set/admin/images/sheet13_1.png"
+          }
+        ],
+        "delivery-set/admin/sheet14.csv": [
+          {
+            "at": "A45",
+            "w": 1300,
+            "h": 1868,
+            "src": "delivery-set/admin/images/sheet14_1.png"
+          },
+          {
+            "at": "A141",
+            "w": 1300,
+            "h": 1960,
+            "src": "delivery-set/admin/images/sheet14_2.png"
+          },
+          {
+            "at": "A242",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet14_3.png"
+          },
+          {
+            "at": "A281",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet14_4.png"
+          },
+          {
+            "at": "A320",
+            "w": 1300,
+            "h": 966,
+            "src": "delivery-set/admin/images/sheet14_5.png"
+          },
+          {
+            "at": "A371",
+            "w": 1300,
+            "h": 1584,
+            "src": "delivery-set/admin/images/sheet14_6.png"
+          },
+          {
+            "at": "A453",
+            "w": 1300,
+            "h": 1083,
+            "src": "delivery-set/admin/images/sheet14_7.png"
+          }
+        ],
+        "delivery-set/admin/sheet15.csv": [
+          {
+            "at": "A25",
+            "w": 1300,
+            "h": 1214,
+            "src": "delivery-set/admin/images/sheet15_1.png"
+          },
+          {
+            "at": "A88",
+            "w": 1300,
+            "h": 1163,
+            "src": "delivery-set/admin/images/sheet15_2.png"
+          },
+          {
+            "at": "A149",
+            "w": 1300,
+            "h": 1162,
+            "src": "delivery-set/admin/images/sheet15_3.png"
+          },
+          {
+            "at": "A210",
+            "w": 1300,
+            "h": 1186,
+            "src": "delivery-set/admin/images/sheet15_4.png"
+          }
+        ],
+        "delivery-set/admin/sheet16.csv": [
+          {
+            "at": "A52",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet16_1.png"
+          },
+          {
+            "at": "A91",
+            "w": 1300,
+            "h": 1259,
+            "src": "delivery-set/admin/images/sheet16_2.png"
+          },
+          {
+            "at": "A156",
+            "w": 955,
+            "h": 1170,
+            "src": "delivery-set/admin/images/sheet16_3.png"
+          },
+          {
+            "at": "A217",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet16_4.png"
+          },
+          {
+            "at": "A256",
+            "w": 1300,
+            "h": 1039,
+            "src": "delivery-set/admin/images/sheet16_5.png"
+          }
+        ],
+        "delivery-set/admin/sheet17.csv": [
+          {
+            "at": "A66",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet17_1.png"
+          },
+          {
+            "at": "A105",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet17_2.png"
+          },
+          {
+            "at": "A144",
+            "w": 1300,
+            "h": 194,
+            "src": "delivery-set/admin/images/sheet17_3.png"
+          },
+          {
+            "at": "A156",
+            "w": 1300,
+            "h": 1029,
+            "src": "delivery-set/admin/images/sheet17_4.png"
+          },
+          {
+            "at": "A210",
+            "w": 1300,
+            "h": 934,
+            "src": "delivery-set/admin/images/sheet17_5.png"
+          },
+          {
+            "at": "A259",
+            "w": 1300,
+            "h": 968,
+            "src": "delivery-set/admin/images/sheet17_6.png"
+          },
+          {
+            "at": "A310",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet17_7.png"
+          },
+          {
+            "at": "A349",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet17_8.png"
+          },
+          {
+            "at": "A388",
+            "w": 1300,
+            "h": 934,
+            "src": "delivery-set/admin/images/sheet17_9.png"
+          }
+        ],
+        "delivery-set/admin/sheet18.csv": [
+          {
+            "at": "A49",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet18_1.png"
+          },
+          {
+            "at": "A88",
+            "w": 1300,
+            "h": 834,
+            "src": "delivery-set/admin/images/sheet18_2.png"
+          },
+          {
+            "at": "A132",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet18_3.png"
+          }
+        ],
+        "delivery-set/admin/sheet19.csv": [
+          {
+            "at": "A55",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet19_1.png"
+          },
+          {
+            "at": "A94",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet19_2.png"
+          },
+          {
+            "at": "A133",
+            "w": 1300,
+            "h": 521,
+            "src": "delivery-set/admin/images/sheet19_3.png"
+          }
+        ],
+        "delivery-set/admin/sheet20.csv": [
+          {
+            "at": "A60",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet20_1.png"
+          },
+          {
+            "at": "A99",
+            "w": 1300,
+            "h": 785,
+            "src": "delivery-set/admin/images/sheet20_2.png"
+          },
+          {
+            "at": "A141",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet20_3.png"
+          },
+          {
+            "at": "A180",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet20_4.png"
+          },
+          {
+            "at": "A219",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet20_5.png"
+          },
+          {
+            "at": "A258",
+            "w": 1300,
+            "h": 832,
+            "src": "delivery-set/admin/images/sheet20_6.png"
+          },
+          {
+            "at": "A302",
+            "w": 1300,
+            "h": 907,
+            "src": "delivery-set/admin/images/sheet20_7.png"
+          },
+          {
+            "at": "A350",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet20_8.png"
+          },
+          {
+            "at": "A389",
+            "w": 1300,
+            "h": 331,
+            "src": "delivery-set/admin/images/sheet20_9.png"
+          }
+        ],
+        "delivery-set/admin/sheet21.csv": [
+          {
+            "at": "A33",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet21_1.png"
+          },
+          {
+            "at": "A72",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet21_2.png"
+          },
+          {
+            "at": "A111",
+            "w": 1300,
+            "h": 534,
+            "src": "delivery-set/admin/images/sheet21_3.png"
+          }
+        ],
+        "delivery-set/admin/sheet22.csv": [
+          {
+            "at": "A50",
+            "w": 1300,
+            "h": 975,
+            "src": "delivery-set/admin/images/sheet22_1.png"
+          },
+          {
+            "at": "A101",
+            "w": 1300,
+            "h": 1137,
+            "src": "delivery-set/admin/images/sheet22_2.png"
+          },
+          {
+            "at": "A160",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet22_3.png"
+          }
+        ],
+        "delivery-set/admin/sheet23.csv": [
+          {
+            "at": "A50",
+            "w": 1300,
+            "h": 1015,
+            "src": "delivery-set/admin/images/sheet23_1.png"
+          },
+          {
+            "at": "A103",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/admin/images/sheet23_2.png"
+          },
+          {
+            "at": "A142",
+            "w": 1300,
+            "h": 947,
+            "src": "delivery-set/admin/images/sheet23_3.png"
+          },
+          {
+            "at": "A192",
+            "w": 1300,
+            "h": 338,
+            "src": "delivery-set/admin/images/sheet23_4.png"
+          },
+          {
+            "at": "A211",
+            "w": 1300,
+            "h": 866,
+            "src": "delivery-set/admin/images/sheet23_5.png"
+          },
+          {
+            "at": "A257",
+            "w": 1300,
+            "h": 1038,
+            "src": "delivery-set/admin/images/sheet23_6.png"
+          }
+        ]
+      }
+    },
+    "delivery-lab": {
+      "title": "전달용 언어셋 › 검사실",
+      "source": "delivery-set/lab/source/Lab_service_language_review_v2.43.xlsx",
+      "sheets": {
+        "delivery-set/lab/sheet01.csv": "How to read",
+        "delivery-set/lab/sheet02.csv": "01 Login",
+        "delivery-set/lab/sheet03.csv": "02 QC Report",
+        "delivery-set/lab/sheet04.csv": "03 Daily QC Log",
+        "delivery-set/lab/sheet05.csv": "04 QC Chart",
+        "delivery-set/lab/sheet06.csv": "05 QC Criteria Settings",
+        "delivery-set/lab/sheet07.csv": "06 Result Data Mgmt",
+        "delivery-set/lab/sheet08.csv": "07 Result Data Popups",
+        "delivery-set/lab/sheet09.csv": "08 Syndromic Trend",
+        "delivery-set/lab/sheet10.csv": "09 Syndromic YoY",
+        "delivery-set/lab/sheet11.csv": "10 Syndromic Top10",
+        "delivery-set/lab/sheet12.csv": "11 Syndromic Multi",
+        "delivery-set/lab/sheet13.csv": "12 Syndromic Samples",
+        "delivery-set/lab/sheet14.csv": "13 My Profile",
+        "delivery-set/lab/sheet15.csv": "14 Change Password",
+        "delivery-set/lab/sheet16.csv": "15 Profile PDF",
+        "delivery-set/lab/sheet17.csv": "16 Help Center",
+        "delivery-set/lab/sheet18.csv": "17 Release Notes",
+        "delivery-set/lab/sheet19.csv": "18 Open Source"
+      },
+      "freeze": {
+        "delivery-set/lab/sheet02.csv": 4,
+        "delivery-set/lab/sheet03.csv": 4,
+        "delivery-set/lab/sheet04.csv": 4,
+        "delivery-set/lab/sheet05.csv": 4,
+        "delivery-set/lab/sheet06.csv": 4,
+        "delivery-set/lab/sheet07.csv": 4,
+        "delivery-set/lab/sheet08.csv": 4,
+        "delivery-set/lab/sheet09.csv": 4,
+        "delivery-set/lab/sheet10.csv": 4,
+        "delivery-set/lab/sheet11.csv": 4,
+        "delivery-set/lab/sheet12.csv": 4,
+        "delivery-set/lab/sheet13.csv": 4,
+        "delivery-set/lab/sheet14.csv": 4,
+        "delivery-set/lab/sheet15.csv": 4,
+        "delivery-set/lab/sheet16.csv": 4,
+        "delivery-set/lab/sheet17.csv": 4,
+        "delivery-set/lab/sheet18.csv": 4,
+        "delivery-set/lab/sheet19.csv": 4
+      },
+      "widths": {
+        "delivery-set/lab/sheet01.csv": [
+          159,
+          495,
+          131,
+          131
+        ],
+        "delivery-set/lab/sheet02.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet03.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet04.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet05.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet06.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet07.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet08.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet09.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet10.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet11.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet12.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet13.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet14.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet15.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet16.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet17.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet18.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/lab/sheet19.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ]
+      },
+      "styles": {
+        "delivery-set/lab/sheet01.csv": "delivery-set/lab/sheet01.styles.json",
+        "delivery-set/lab/sheet02.csv": "delivery-set/lab/sheet02.styles.json",
+        "delivery-set/lab/sheet03.csv": "delivery-set/lab/sheet03.styles.json",
+        "delivery-set/lab/sheet04.csv": "delivery-set/lab/sheet04.styles.json",
+        "delivery-set/lab/sheet05.csv": "delivery-set/lab/sheet05.styles.json",
+        "delivery-set/lab/sheet06.csv": "delivery-set/lab/sheet06.styles.json",
+        "delivery-set/lab/sheet07.csv": "delivery-set/lab/sheet07.styles.json",
+        "delivery-set/lab/sheet08.csv": "delivery-set/lab/sheet08.styles.json",
+        "delivery-set/lab/sheet09.csv": "delivery-set/lab/sheet09.styles.json",
+        "delivery-set/lab/sheet10.csv": "delivery-set/lab/sheet10.styles.json",
+        "delivery-set/lab/sheet11.csv": "delivery-set/lab/sheet11.styles.json",
+        "delivery-set/lab/sheet12.csv": "delivery-set/lab/sheet12.styles.json",
+        "delivery-set/lab/sheet13.csv": "delivery-set/lab/sheet13.styles.json",
+        "delivery-set/lab/sheet14.csv": "delivery-set/lab/sheet14.styles.json",
+        "delivery-set/lab/sheet15.csv": "delivery-set/lab/sheet15.styles.json",
+        "delivery-set/lab/sheet16.csv": "delivery-set/lab/sheet16.styles.json",
+        "delivery-set/lab/sheet17.csv": "delivery-set/lab/sheet17.styles.json",
+        "delivery-set/lab/sheet18.csv": "delivery-set/lab/sheet18.styles.json",
+        "delivery-set/lab/sheet19.csv": "delivery-set/lab/sheet19.styles.json"
+      },
+      "filters": {
+        "delivery-set/lab/sheet02.csv": "A4:Q28",
+        "delivery-set/lab/sheet03.csv": "A4:Q64",
+        "delivery-set/lab/sheet04.csv": "A4:Q19",
+        "delivery-set/lab/sheet05.csv": "A4:Q10",
+        "delivery-set/lab/sheet06.csv": "A4:Q20",
+        "delivery-set/lab/sheet07.csv": "A4:Q61",
+        "delivery-set/lab/sheet08.csv": "A4:Q11",
+        "delivery-set/lab/sheet09.csv": "A4:Q22",
+        "delivery-set/lab/sheet10.csv": "A4:Q19",
+        "delivery-set/lab/sheet11.csv": "A4:Q5",
+        "delivery-set/lab/sheet12.csv": "A4:Q6",
+        "delivery-set/lab/sheet13.csv": "A4:Q6",
+        "delivery-set/lab/sheet14.csv": "A4:Q26",
+        "delivery-set/lab/sheet15.csv": "A4:Q17",
+        "delivery-set/lab/sheet16.csv": "A4:Q8",
+        "delivery-set/lab/sheet17.csv": "A4:Q6",
+        "delivery-set/lab/sheet18.csv": "A4:Q6",
+        "delivery-set/lab/sheet19.csv": "A4:Q6"
+      },
+      "heights": {
+        "delivery-set/lab/sheet01.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet02.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet03.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet04.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet05.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet06.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet07.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet08.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet09.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet10.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet11.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet12.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet13.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet14.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet15.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet16.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet17.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet18.csv": {
+          "0": 20
+        },
+        "delivery-set/lab/sheet19.csv": {
+          "0": 20
+        }
+      },
+      "font": {
+        "name": "Calibri",
+        "size": 11
+      },
+      "images": {
+        "delivery-set/lab/sheet02.csv": [
+          {
+            "at": "A34",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/lab/images/sheet02_1.png"
+          },
+          {
+            "at": "A73",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/lab/images/sheet02_2.png"
+          },
+          {
+            "at": "A112",
+            "w": 486,
+            "h": 215,
+            "src": "delivery-set/lab/images/sheet02_3.png"
+          },
+          {
+            "at": "A125",
+            "w": 486,
+            "h": 231,
+            "src": "delivery-set/lab/images/sheet02_4.png"
+          }
+        ],
+        "delivery-set/lab/sheet03.csv": [
+          {
+            "at": "A70",
+            "w": 1300,
+            "h": 708,
+            "src": "delivery-set/lab/images/sheet03_1.png"
+          },
+          {
+            "at": "A108",
+            "w": 1300,
+            "h": 1325,
+            "src": "delivery-set/lab/images/sheet03_2.png"
+          },
+          {
+            "at": "A177",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/lab/images/sheet03_3.png"
+          },
+          {
+            "at": "A216",
+            "w": 680,
+            "h": 426,
+            "src": "delivery-set/lab/images/sheet03_4.png"
+          },
+          {
+            "at": "A240",
+            "w": 680,
+            "h": 426,
+            "src": "delivery-set/lab/images/sheet03_5.png"
+          },
+          {
+            "at": "A264",
+            "w": 680,
+            "h": 426,
+            "src": "delivery-set/lab/images/sheet03_6.png"
+          }
+        ],
+        "delivery-set/lab/sheet04.csv": [
+          {
+            "at": "A25",
+            "w": 1300,
+            "h": 1695,
+            "src": "delivery-set/lab/images/sheet04_1.png"
+          }
+        ],
+        "delivery-set/lab/sheet05.csv": [
+          {
+            "at": "A16",
+            "w": 1300,
+            "h": 1633,
+            "src": "delivery-set/lab/images/sheet05_1.png"
+          },
+          {
+            "at": "A100",
+            "w": 1300,
+            "h": 313,
+            "src": "delivery-set/lab/images/sheet05_2.png"
+          },
+          {
+            "at": "A118",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/lab/images/sheet05_3.png"
+          }
+        ],
+        "delivery-set/lab/sheet06.csv": [
+          {
+            "at": "A26",
+            "w": 1200,
+            "h": 1036,
+            "src": "delivery-set/lab/images/sheet06_1.png"
+          },
+          {
+            "at": "A80",
+            "w": 576,
+            "h": 151,
+            "src": "delivery-set/lab/images/sheet06_2.png"
+          },
+          {
+            "at": "A90",
+            "w": 576,
+            "h": 151,
+            "src": "delivery-set/lab/images/sheet06_3.png"
+          },
+          {
+            "at": "A100",
+            "w": 576,
+            "h": 151,
+            "src": "delivery-set/lab/images/sheet06_4.png"
+          }
+        ],
+        "delivery-set/lab/sheet07.csv": [
+          {
+            "at": "A67",
+            "w": 1300,
+            "h": 1312,
+            "src": "delivery-set/lab/images/sheet07_1.png"
+          },
+          {
+            "at": "A135",
+            "w": 1300,
+            "h": 954,
+            "src": "delivery-set/lab/images/sheet07_2.png"
+          },
+          {
+            "at": "A185",
+            "w": 1300,
+            "h": 790,
+            "src": "delivery-set/lab/images/sheet07_3.png"
+          },
+          {
+            "at": "A227",
+            "w": 1300,
+            "h": 790,
+            "src": "delivery-set/lab/images/sheet07_4.png"
+          },
+          {
+            "at": "A269",
+            "w": 1300,
+            "h": 979,
+            "src": "delivery-set/lab/images/sheet07_5.png"
+          }
+        ],
+        "delivery-set/lab/sheet08.csv": [
+          {
+            "at": "A17",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/lab/images/sheet08_1.png"
+          },
+          {
+            "at": "A56",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/lab/images/sheet08_2.png"
+          }
+        ],
+        "delivery-set/lab/sheet09.csv": [
+          {
+            "at": "A28",
+            "w": 1300,
+            "h": 757,
+            "src": "delivery-set/lab/images/sheet09_1.png"
+          },
+          {
+            "at": "A68",
+            "w": 1300,
+            "h": 788,
+            "src": "delivery-set/lab/images/sheet09_2.png"
+          }
+        ],
+        "delivery-set/lab/sheet10.csv": [
+          {
+            "at": "A25",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/lab/images/sheet10_1.png"
+          }
+        ],
+        "delivery-set/lab/sheet11.csv": [
+          {
+            "at": "A11",
+            "w": 1300,
+            "h": 1109,
+            "src": "delivery-set/lab/images/sheet11_1.png"
+          }
+        ],
+        "delivery-set/lab/sheet12.csv": [
+          {
+            "at": "A12",
+            "w": 1300,
+            "h": 1045,
+            "src": "delivery-set/lab/images/sheet12_1.png"
+          }
+        ],
+        "delivery-set/lab/sheet13.csv": [
+          {
+            "at": "A12",
+            "w": 1300,
+            "h": 749,
+            "src": "delivery-set/lab/images/sheet13_1.png"
+          }
+        ],
+        "delivery-set/lab/sheet14.csv": [
+          {
+            "at": "A32",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/lab/images/sheet14_1.png"
+          },
+          {
+            "at": "A71",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/lab/images/sheet14_2.png"
+          }
+        ],
+        "delivery-set/lab/sheet15.csv": [
+          {
+            "at": "A23",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/lab/images/sheet15_1.png"
+          },
+          {
+            "at": "A62",
+            "w": 476,
+            "h": 139,
+            "src": "delivery-set/lab/images/sheet15_2.png"
+          },
+          {
+            "at": "A71",
+            "w": 476,
+            "h": 139,
+            "src": "delivery-set/lab/images/sheet15_3.png"
+          },
+          {
+            "at": "A80",
+            "w": 476,
+            "h": 139,
+            "src": "delivery-set/lab/images/sheet15_4.png"
+          },
+          {
+            "at": "A89",
+            "w": 476,
+            "h": 139,
+            "src": "delivery-set/lab/images/sheet15_5.png"
+          }
+        ],
+        "delivery-set/lab/sheet16.csv": [
+          {
+            "at": "A14",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/lab/images/sheet16_1.png"
+          }
+        ],
+        "delivery-set/lab/sheet17.csv": [
+          {
+            "at": "A12",
+            "w": 1300,
+            "h": 663,
+            "src": "delivery-set/lab/images/sheet17_1.png"
+          }
+        ],
+        "delivery-set/lab/sheet18.csv": [
+          {
+            "at": "A12",
+            "w": 1300,
+            "h": 663,
+            "src": "delivery-set/lab/images/sheet18_1.png"
+          },
+          {
+            "at": "A48",
+            "w": 1300,
+            "h": 663,
+            "src": "delivery-set/lab/images/sheet18_2.png"
+          }
+        ],
+        "delivery-set/lab/sheet19.csv": [
+          {
+            "at": "A12",
+            "w": 1300,
+            "h": 663,
+            "src": "delivery-set/lab/images/sheet19_1.png"
+          }
+        ]
+      }
+    },
+    "delivery-report": {
+      "title": "전달용 언어셋 › 리포트",
+      "source": "delivery-set/report/source/Report_service_language_review_v2.43.xlsx",
+      "sheets": {
+        "delivery-set/report/sheet01.csv": "How to read",
+        "delivery-set/report/sheet02.csv": "01 Login",
+        "delivery-set/report/sheet03.csv": "02 Menu",
+        "delivery-set/report/sheet04.csv": "03 Patient Report",
+        "delivery-set/report/sheet05.csv": "04 Report Preview",
+        "delivery-set/report/sheet06.csv": "05 Report p1",
+        "delivery-set/report/sheet07.csv": "06 Report p2",
+        "delivery-set/report/sheet08.csv": "07 Test Insight Report",
+        "delivery-set/report/sheet09.csv": "08 Report History"
+      },
+      "freeze": {
+        "delivery-set/report/sheet02.csv": 4,
+        "delivery-set/report/sheet03.csv": 4,
+        "delivery-set/report/sheet04.csv": 4,
+        "delivery-set/report/sheet05.csv": 4,
+        "delivery-set/report/sheet06.csv": 4,
+        "delivery-set/report/sheet07.csv": 4,
+        "delivery-set/report/sheet08.csv": 4,
+        "delivery-set/report/sheet09.csv": 4
+      },
+      "widths": {
+        "delivery-set/report/sheet01.csv": [
+          159,
+          495,
+          131,
+          131
+        ],
+        "delivery-set/report/sheet02.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/report/sheet03.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/report/sheet04.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/report/sheet05.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/report/sheet06.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/report/sheet07.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/report/sheet08.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/report/sheet09.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ]
+      },
+      "styles": {
+        "delivery-set/report/sheet01.csv": "delivery-set/report/sheet01.styles.json",
+        "delivery-set/report/sheet02.csv": "delivery-set/report/sheet02.styles.json",
+        "delivery-set/report/sheet03.csv": "delivery-set/report/sheet03.styles.json",
+        "delivery-set/report/sheet04.csv": "delivery-set/report/sheet04.styles.json",
+        "delivery-set/report/sheet05.csv": "delivery-set/report/sheet05.styles.json",
+        "delivery-set/report/sheet06.csv": "delivery-set/report/sheet06.styles.json",
+        "delivery-set/report/sheet07.csv": "delivery-set/report/sheet07.styles.json",
+        "delivery-set/report/sheet08.csv": "delivery-set/report/sheet08.styles.json",
+        "delivery-set/report/sheet09.csv": "delivery-set/report/sheet09.styles.json"
+      },
+      "filters": {
+        "delivery-set/report/sheet02.csv": "A4:Q27",
+        "delivery-set/report/sheet03.csv": "A4:Q17",
+        "delivery-set/report/sheet04.csv": "A4:Q54",
+        "delivery-set/report/sheet05.csv": "A4:Q14",
+        "delivery-set/report/sheet06.csv": "A4:Q58",
+        "delivery-set/report/sheet07.csv": "A4:Q37",
+        "delivery-set/report/sheet08.csv": "A4:Q8",
+        "delivery-set/report/sheet09.csv": "A4:Q21"
+      },
+      "heights": {
+        "delivery-set/report/sheet01.csv": {
+          "0": 20
+        },
+        "delivery-set/report/sheet02.csv": {
+          "0": 20
+        },
+        "delivery-set/report/sheet03.csv": {
+          "0": 20
+        },
+        "delivery-set/report/sheet04.csv": {
+          "0": 20
+        },
+        "delivery-set/report/sheet05.csv": {
+          "0": 20
+        },
+        "delivery-set/report/sheet06.csv": {
+          "0": 20
+        },
+        "delivery-set/report/sheet07.csv": {
+          "0": 20
+        },
+        "delivery-set/report/sheet08.csv": {
+          "0": 20
+        },
+        "delivery-set/report/sheet09.csv": {
+          "0": 20
+        }
+      },
+      "font": {
+        "name": "Calibri",
+        "size": 11
+      },
+      "images": {
+        "delivery-set/report/sheet02.csv": [
+          {
+            "at": "A32",
+            "w": 640,
+            "h": 980,
+            "src": "delivery-set/report/images/sheet02_1.png"
+          },
+          {
+            "at": "A84",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/report/images/sheet02_2.png"
+          },
+          {
+            "at": "A123",
+            "w": 426,
+            "h": 201,
+            "src": "delivery-set/report/images/sheet02_3.png"
+          },
+          {
+            "at": "A136",
+            "w": 426,
+            "h": 191,
+            "src": "delivery-set/report/images/sheet02_4.png"
+          }
+        ],
+        "delivery-set/report/sheet03.csv": [
+          {
+            "at": "A22",
+            "w": 420,
+            "h": 1010,
+            "src": "delivery-set/report/images/sheet03_1.png"
+          },
+          {
+            "at": "A75",
+            "w": 426,
+            "h": 191,
+            "src": "delivery-set/report/images/sheet03_2.png"
+          },
+          {
+            "at": "A87",
+            "w": 1300,
+            "h": 252,
+            "src": "delivery-set/report/images/sheet03_3.png"
+          }
+        ],
+        "delivery-set/report/sheet04.csv": [
+          {
+            "at": "A59",
+            "w": 1300,
+            "h": 903,
+            "src": "delivery-set/report/images/sheet04_1.png"
+          },
+          {
+            "at": "A107",
+            "w": 1300,
+            "h": 761,
+            "src": "delivery-set/report/images/sheet04_2.png"
+          },
+          {
+            "at": "A148",
+            "w": 1300,
+            "h": 448,
+            "src": "delivery-set/report/images/sheet04_3.png"
+          },
+          {
+            "at": "A173",
+            "w": 1300,
+            "h": 448,
+            "src": "delivery-set/report/images/sheet04_4.png"
+          }
+        ],
+        "delivery-set/report/sheet05.csv": [
+          {
+            "at": "A19",
+            "w": 1300,
+            "h": 956,
+            "src": "delivery-set/report/images/sheet05_1.png"
+          }
+        ],
+        "delivery-set/report/sheet06.csv": [
+          {
+            "at": "A63",
+            "w": 1300,
+            "h": 1839,
+            "src": "delivery-set/report/images/sheet06_1.png"
+          },
+          {
+            "at": "A157",
+            "w": 1300,
+            "h": 1838,
+            "src": "delivery-set/report/images/sheet06_2.png"
+          },
+          {
+            "at": "A251",
+            "w": 1300,
+            "h": 1539,
+            "src": "delivery-set/report/images/sheet06_3.png"
+          }
+        ],
+        "delivery-set/report/sheet07.csv": [
+          {
+            "at": "A42",
+            "w": 1300,
+            "h": 1839,
+            "src": "delivery-set/report/images/sheet07_1.png"
+          }
+        ],
+        "delivery-set/report/sheet08.csv": [
+          {
+            "at": "A13",
+            "w": 1300,
+            "h": 1839,
+            "src": "delivery-set/report/images/sheet08_1.png"
+          }
+        ],
+        "delivery-set/report/sheet09.csv": [
+          {
+            "at": "A26",
+            "w": 1300,
+            "h": 956,
+            "src": "delivery-set/report/images/sheet09_1.png"
+          },
+          {
+            "at": "A76",
+            "w": 1300,
+            "h": 425,
+            "src": "delivery-set/report/images/sheet09_2.png"
+          },
+          {
+            "at": "A100",
+            "w": 1300,
+            "h": 201,
+            "src": "delivery-set/report/images/sheet09_3.png"
+          }
+        ]
+      }
+    },
+    "delivery-clinician": {
+      "sheets": {
+        "delivery-set/clinician/sheet01.csv": "How to read",
+        "delivery-set/clinician/sheet02.csv": "01 Sign In",
+        "delivery-set/clinician/sheet03.csv": "02 Email Verification",
+        "delivery-set/clinician/sheet04.csv": "03 Sign Up - Terms",
+        "delivery-set/clinician/sheet05.csv": "04 Sign Up",
+        "delivery-set/clinician/sheet06.csv": "05 Reset Password",
+        "delivery-set/clinician/sheet07.csv": "06 Change Password",
+        "delivery-set/clinician/sheet08.csv": "07 Sign-in Notices",
+        "delivery-set/clinician/sheet09.csv": "08 Privacy Policy",
+        "delivery-set/clinician/sheet10.csv": "09 Access Restriction",
+        "delivery-set/clinician/sheet11.csv": "10 Trends Dashboard",
+        "delivery-set/clinician/sheet12.csv": "11 Tabs & Global Filter",
+        "delivery-set/clinician/sheet13.csv": "12 Local Filter",
+        "delivery-set/clinician/sheet14.csv": "13 Chart Tabs",
+        "delivery-set/clinician/sheet15.csv": "14 No-data Cases",
+        "delivery-set/clinician/sheet16.csv": "15 HPV & SNP"
+      },
+      "freeze": {
+        "delivery-set/clinician/sheet02.csv": 4,
+        "delivery-set/clinician/sheet03.csv": 4,
+        "delivery-set/clinician/sheet04.csv": 4,
+        "delivery-set/clinician/sheet05.csv": 4,
+        "delivery-set/clinician/sheet06.csv": 4,
+        "delivery-set/clinician/sheet07.csv": 4,
+        "delivery-set/clinician/sheet08.csv": 4,
+        "delivery-set/clinician/sheet09.csv": 4,
+        "delivery-set/clinician/sheet10.csv": 4,
+        "delivery-set/clinician/sheet11.csv": 4,
+        "delivery-set/clinician/sheet12.csv": 4,
+        "delivery-set/clinician/sheet13.csv": 4,
+        "delivery-set/clinician/sheet14.csv": 4,
+        "delivery-set/clinician/sheet15.csv": 4,
+        "delivery-set/clinician/sheet16.csv": 4
+      },
+      "widths": {
+        "delivery-set/clinician/sheet01.csv": [
+          159,
+          495,
+          131,
+          131,
+          131
+        ],
+        "delivery-set/clinician/sheet02.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet03.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet04.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet05.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet06.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet07.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet08.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet09.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet10.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet11.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet12.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet13.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet14.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet15.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ],
+        "delivery-set/clinician/sheet16.csv": [
+          40,
+          47,
+          159,
+          103,
+          243,
+          201,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          201,
+          131,
+          124
+        ]
+      },
+      "styles": {
+        "delivery-set/clinician/sheet01.csv": "delivery-set/clinician/sheet01.styles.json",
+        "delivery-set/clinician/sheet02.csv": "delivery-set/clinician/sheet02.styles.json",
+        "delivery-set/clinician/sheet03.csv": "delivery-set/clinician/sheet03.styles.json",
+        "delivery-set/clinician/sheet04.csv": "delivery-set/clinician/sheet04.styles.json",
+        "delivery-set/clinician/sheet05.csv": "delivery-set/clinician/sheet05.styles.json",
+        "delivery-set/clinician/sheet06.csv": "delivery-set/clinician/sheet06.styles.json",
+        "delivery-set/clinician/sheet07.csv": "delivery-set/clinician/sheet07.styles.json",
+        "delivery-set/clinician/sheet08.csv": "delivery-set/clinician/sheet08.styles.json",
+        "delivery-set/clinician/sheet09.csv": "delivery-set/clinician/sheet09.styles.json",
+        "delivery-set/clinician/sheet10.csv": "delivery-set/clinician/sheet10.styles.json",
+        "delivery-set/clinician/sheet11.csv": "delivery-set/clinician/sheet11.styles.json",
+        "delivery-set/clinician/sheet12.csv": "delivery-set/clinician/sheet12.styles.json",
+        "delivery-set/clinician/sheet13.csv": "delivery-set/clinician/sheet13.styles.json",
+        "delivery-set/clinician/sheet14.csv": "delivery-set/clinician/sheet14.styles.json",
+        "delivery-set/clinician/sheet15.csv": "delivery-set/clinician/sheet15.styles.json",
+        "delivery-set/clinician/sheet16.csv": "delivery-set/clinician/sheet16.styles.json"
+      },
+      "filters": {
+        "delivery-set/clinician/sheet02.csv": "A4:Q46",
+        "delivery-set/clinician/sheet03.csv": "A4:Q17",
+        "delivery-set/clinician/sheet04.csv": "A4:Q12",
+        "delivery-set/clinician/sheet05.csv": "A4:Q67",
+        "delivery-set/clinician/sheet06.csv": "A4:Q16",
+        "delivery-set/clinician/sheet07.csv": "A4:Q11",
+        "delivery-set/clinician/sheet08.csv": "A4:Q18",
+        "delivery-set/clinician/sheet09.csv": "A4:Q78",
+        "delivery-set/clinician/sheet10.csv": "A4:Q18",
+        "delivery-set/clinician/sheet11.csv": "A4:Q23",
+        "delivery-set/clinician/sheet12.csv": "A4:Q8",
+        "delivery-set/clinician/sheet13.csv": "A4:Q5",
+        "delivery-set/clinician/sheet14.csv": "A4:Q22",
+        "delivery-set/clinician/sheet15.csv": "A4:Q10",
+        "delivery-set/clinician/sheet16.csv": "A4:Q11"
+      },
+      "title": "전달용 언어셋 › 임상의",
+      "source": "delivery-set/clinician/source/Clinician_service_language_review_v1.97.xlsx",
+      "heights": {
+        "delivery-set/clinician/sheet01.csv": {
+          "0": 20,
+          "1": 25,
+          "3": 37,
+          "4": 37,
+          "6": 37,
+          "7": 56,
+          "8": 37,
+          "9": 37,
+          "11": 37,
+          "12": 56,
+          "16": 37,
+          "18": 37,
+          "21": 37,
+          "22": 56,
+          "24": 37
+        },
+        "delivery-set/clinician/sheet02.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 37,
+          "6": 37,
+          "7": 93,
+          "8": 37,
+          "9": 37,
+          "10": 37,
+          "11": 37,
+          "12": 37,
+          "13": 37,
+          "14": 37,
+          "15": 56,
+          "16": 37,
+          "17": 37,
+          "18": 75,
+          "19": 37,
+          "20": 37,
+          "21": 37,
+          "22": 37,
+          "23": 37,
+          "24": 37,
+          "25": 37,
+          "26": 37,
+          "27": 37,
+          "28": 37,
+          "29": 75,
+          "30": 75,
+          "31": 37,
+          "32": 37,
+          "33": 37,
+          "34": 37,
+          "35": 37,
+          "36": 37,
+          "37": 37,
+          "38": 37,
+          "39": 75,
+          "40": 56,
+          "41": 56,
+          "42": 37,
+          "43": 75,
+          "44": 37,
+          "45": 37,
+          "46": 56,
+          "48": 24,
+          "51": 37,
+          "52": 75,
+          "53": 37,
+          "54": 37,
+          "55": 37,
+          "56": 37,
+          "57": 37,
+          "58": 37,
+          "59": 37,
+          "60": 37,
+          "61": 37,
+          "62": 37,
+          "64": 24
+        },
+        "delivery-set/clinician/sheet03.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 56,
+          "6": 56,
+          "7": 37,
+          "8": 37,
+          "9": 37,
+          "10": 56,
+          "11": 37,
+          "12": 37,
+          "13": 75,
+          "14": 56,
+          "15": 37,
+          "16": 56,
+          "17": 56,
+          "19": 24,
+          "22": 37,
+          "23": 75,
+          "25": 24
+        },
+        "delivery-set/clinician/sheet04.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 37,
+          "6": 37,
+          "7": 37,
+          "8": 37,
+          "9": 56,
+          "10": 56,
+          "11": 37,
+          "12": 37,
+          "14": 24,
+          "17": 37,
+          "19": 24
+        },
+        "delivery-set/clinician/sheet05.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 37,
+          "6": 56,
+          "7": 37,
+          "9": 37,
+          "10": 37,
+          "11": 56,
+          "12": 56,
+          "13": 75,
+          "15": 37,
+          "16": 37,
+          "17": 37,
+          "18": 37,
+          "19": 37,
+          "20": 56,
+          "21": 56,
+          "22": 56,
+          "23": 56,
+          "24": 56,
+          "25": 56,
+          "26": 56,
+          "27": 56,
+          "28": 56,
+          "29": 56,
+          "30": 56,
+          "31": 56,
+          "32": 56,
+          "33": 56,
+          "34": 56,
+          "35": 56,
+          "36": 56,
+          "37": 56,
+          "38": 56,
+          "39": 56,
+          "40": 56,
+          "41": 56,
+          "42": 56,
+          "43": 56,
+          "44": 56,
+          "45": 56,
+          "46": 56,
+          "47": 56,
+          "48": 56,
+          "49": 56,
+          "50": 56,
+          "51": 56,
+          "52": 56,
+          "53": 56,
+          "54": 56,
+          "55": 56,
+          "56": 56,
+          "57": 149,
+          "58": 56,
+          "59": 112,
+          "60": 37,
+          "61": 37,
+          "62": 37,
+          "63": 37,
+          "64": 37,
+          "65": 37,
+          "66": 37,
+          "67": 56,
+          "69": 24
+        },
+        "delivery-set/clinician/sheet06.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 37,
+          "6": 56,
+          "7": 37,
+          "8": 37,
+          "9": 131,
+          "10": 56,
+          "11": 56,
+          "12": 56,
+          "13": 37,
+          "14": 56,
+          "15": 56,
+          "16": 75,
+          "18": 24,
+          "21": 75,
+          "22": 56,
+          "23": 37,
+          "24": 37,
+          "26": 24
+        },
+        "delivery-set/clinician/sheet07.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 37,
+          "6": 56,
+          "7": 37,
+          "8": 75,
+          "9": 56,
+          "10": 37,
+          "11": 37,
+          "13": 24
+        },
+        "delivery-set/clinician/sheet08.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 37,
+          "6": 56,
+          "7": 56,
+          "8": 37,
+          "9": 37,
+          "10": 56,
+          "11": 37,
+          "12": 37,
+          "13": 37,
+          "14": 37,
+          "15": 37,
+          "16": 56,
+          "17": 75,
+          "18": 56,
+          "20": 24,
+          "23": 37,
+          "24": 37,
+          "26": 24
+        },
+        "delivery-set/clinician/sheet09.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 93,
+          "6": 56,
+          "7": 149,
+          "8": 56,
+          "9": 56,
+          "10": 56,
+          "11": 56,
+          "12": 56,
+          "13": 56,
+          "14": 56,
+          "15": 56,
+          "16": 56,
+          "17": 56,
+          "18": 112,
+          "19": 56,
+          "20": 56,
+          "21": 56,
+          "22": 56,
+          "23": 75,
+          "24": 56,
+          "25": 112,
+          "26": 56,
+          "27": 56,
+          "28": 56,
+          "29": 93,
+          "30": 56,
+          "31": 93,
+          "32": 75,
+          "33": 93,
+          "34": 56,
+          "35": 75,
+          "36": 56,
+          "37": 56,
+          "38": 56,
+          "39": 56,
+          "40": 56,
+          "41": 187,
+          "42": 56,
+          "43": 56,
+          "44": 75,
+          "45": 75,
+          "46": 75,
+          "47": 75,
+          "48": 56,
+          "49": 56,
+          "50": 93,
+          "51": 56,
+          "52": 56,
+          "53": 56,
+          "54": 56,
+          "55": 56,
+          "56": 56,
+          "57": 56,
+          "58": 131,
+          "59": 56,
+          "60": 56,
+          "61": 56,
+          "62": 56,
+          "63": 56,
+          "64": 56,
+          "65": 75,
+          "66": 56,
+          "67": 56,
+          "68": 56,
+          "69": 56,
+          "70": 56,
+          "71": 56,
+          "72": 56,
+          "73": 56,
+          "74": 56,
+          "75": 56,
+          "76": 37,
+          "77": 56,
+          "78": 56,
+          "80": 24,
+          "83": 75,
+          "85": 24
+        },
+        "delivery-set/clinician/sheet10.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 37,
+          "6": 75,
+          "7": 75,
+          "8": 75,
+          "9": 75,
+          "10": 56,
+          "11": 93,
+          "12": 37,
+          "13": 131,
+          "14": 37,
+          "15": 56,
+          "16": 56,
+          "17": 112,
+          "18": 56,
+          "20": 24
+        },
+        "delivery-set/clinician/sheet11.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 37,
+          "6": 37,
+          "7": 37,
+          "8": 37,
+          "9": 37,
+          "10": 37,
+          "11": 37,
+          "12": 37,
+          "13": 37,
+          "14": 37,
+          "15": 37,
+          "16": 37,
+          "17": 37,
+          "18": 37,
+          "19": 37,
+          "20": 37,
+          "21": 37,
+          "22": 37,
+          "23": 37,
+          "25": 24,
+          "28": 75,
+          "29": 75,
+          "30": 37,
+          "31": 37,
+          "33": 24
+        },
+        "delivery-set/clinician/sheet12.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 56,
+          "6": 56,
+          "7": 56,
+          "8": 56,
+          "10": 24,
+          "13": 56,
+          "14": 56,
+          "16": 24
+        },
+        "delivery-set/clinician/sheet13.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 56,
+          "7": 24,
+          "10": 56,
+          "11": 56,
+          "12": 56,
+          "13": 56,
+          "14": 56,
+          "16": 24
+        },
+        "delivery-set/clinician/sheet14.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 37,
+          "6": 37,
+          "7": 37,
+          "8": 37,
+          "9": 37,
+          "10": 37,
+          "11": 37,
+          "12": 37,
+          "13": 37,
+          "14": 37,
+          "15": 37,
+          "16": 37,
+          "17": 37,
+          "18": 37,
+          "19": 37,
+          "20": 37,
+          "21": 37,
+          "22": 37,
+          "24": 24
+        },
+        "delivery-set/clinician/sheet15.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 112,
+          "6": 56,
+          "7": 56,
+          "8": 75,
+          "9": 37,
+          "10": 56,
+          "12": 24,
+          "15": 37,
+          "17": 24
+        },
+        "delivery-set/clinician/sheet16.csv": {
+          "0": 20,
+          "1": 25,
+          "5": 56,
+          "6": 56,
+          "7": 56,
+          "13": 24,
+          "22": 24
+        }
+      },
+      "font": {
+        "name": "Arial",
+        "size": 10
+      },
+      "images": {
+        "delivery-set/clinician/sheet02.csv": [
+          {
+            "at": "A67",
+            "w": 1300,
+            "h": 855,
+            "src": "delivery-set/clinician/images/sheet02_1.png"
+          },
+          {
+            "at": "A112",
+            "w": 1300,
+            "h": 708,
+            "src": "delivery-set/clinician/images/sheet02_2.png"
+          },
+          {
+            "at": "A150",
+            "w": 390,
+            "h": 244,
+            "src": "delivery-set/clinician/images/sheet02_3.png"
+          },
+          {
+            "at": "A165",
+            "w": 1300,
+            "h": 164,
+            "src": "delivery-set/clinician/images/sheet02_4.png"
+          },
+          {
+            "at": "A176",
+            "w": 1300,
+            "h": 2625,
+            "src": "delivery-set/clinician/images/sheet02_5.png"
+          }
+        ],
+        "delivery-set/clinician/sheet03.csv": [
+          {
+            "at": "A28",
+            "w": 1300,
+            "h": 1066,
+            "src": "delivery-set/clinician/images/sheet03_1.png"
+          },
+          {
+            "at": "A84",
+            "w": 1300,
+            "h": 417,
+            "src": "delivery-set/clinician/images/sheet03_2.png"
+          }
+        ],
+        "delivery-set/clinician/sheet04.csv": [
+          {
+            "at": "A22",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/clinician/images/sheet04_1.png"
+          },
+          {
+            "at": "A61",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/clinician/images/sheet04_2.png"
+          }
+        ],
+        "delivery-set/clinician/sheet05.csv": [
+          {
+            "at": "A72",
+            "w": 1300,
+            "h": 952,
+            "src": "delivery-set/clinician/images/sheet05_1.png"
+          },
+          {
+            "at": "A122",
+            "w": 1300,
+            "h": 1372,
+            "src": "delivery-set/clinician/images/sheet05_2.png"
+          },
+          {
+            "at": "A193",
+            "w": 1300,
+            "h": 650,
+            "src": "delivery-set/clinician/images/sheet05_3.png"
+          },
+          {
+            "at": "A228",
+            "w": 1134,
+            "h": 242,
+            "src": "delivery-set/clinician/images/sheet05_4.png"
+          },
+          {
+            "at": "A243",
+            "w": 1300,
+            "h": 420,
+            "src": "delivery-set/clinician/images/sheet05_5.png"
+          }
+        ],
+        "delivery-set/clinician/sheet06.csv": [
+          {
+            "at": "A29",
+            "w": 1300,
+            "h": 731,
+            "src": "delivery-set/clinician/images/sheet06_1.png"
+          },
+          {
+            "at": "A68",
+            "w": 1300,
+            "h": 1137,
+            "src": "delivery-set/clinician/images/sheet06_2.png"
+          },
+          {
+            "at": "A127",
+            "w": 1300,
+            "h": 715,
+            "src": "delivery-set/clinician/images/sheet06_3.png"
+          }
+        ],
+        "delivery-set/clinician/sheet07.csv": [
+          {
+            "at": "A16",
+            "w": 566,
+            "h": 516,
+            "src": "delivery-set/clinician/images/sheet07_1.png"
+          },
+          {
+            "at": "A44",
+            "w": 1300,
+            "h": 242,
+            "src": "delivery-set/clinician/images/sheet07_2.png"
+          },
+          {
+            "at": "A59",
+            "w": 615,
+            "h": 98,
+            "src": "delivery-set/clinician/images/sheet07_3.png"
+          }
+        ],
+        "delivery-set/clinician/sheet08.csv": [
+          {
+            "at": "A29",
+            "w": 971,
+            "h": 261,
+            "src": "delivery-set/clinician/images/sheet08_1.png"
+          },
+          {
+            "at": "A45",
+            "w": 1300,
+            "h": 852,
+            "src": "delivery-set/clinician/images/sheet08_2.png"
+          }
+        ],
+        "delivery-set/clinician/sheet09.csv": [
+          {
+            "at": "A88",
+            "w": 1300,
+            "h": 1704,
+            "src": "delivery-set/clinician/images/sheet09_1.png"
+          }
+        ],
+        "delivery-set/clinician/sheet10.csv": [
+          {
+            "at": "A23",
+            "w": 1300,
+            "h": 781,
+            "src": "delivery-set/clinician/images/sheet10_1.png"
+          },
+          {
+            "at": "A65",
+            "w": 1300,
+            "h": 1055,
+            "src": "delivery-set/clinician/images/sheet10_2.png"
+          }
+        ],
+        "delivery-set/clinician/sheet11.csv": [
+          {
+            "at": "A36",
+            "w": 1300,
+            "h": 947,
+            "src": "delivery-set/clinician/images/sheet11_1.png"
+          }
+        ],
+        "delivery-set/clinician/sheet12.csv": [
+          {
+            "at": "A19",
+            "w": 1300,
+            "h": 2749,
+            "src": "delivery-set/clinician/images/sheet12_1.png"
+          }
+        ],
+        "delivery-set/clinician/sheet13.csv": [
+          {
+            "at": "A19",
+            "w": 1300,
+            "h": 1472,
+            "src": "delivery-set/clinician/images/sheet13_1.png"
+          }
+        ],
+        "delivery-set/clinician/sheet14.csv": [
+          {
+            "at": "A27",
+            "w": 1300,
+            "h": 1990,
+            "src": "delivery-set/clinician/images/sheet14_1.png"
+          }
+        ],
+        "delivery-set/clinician/sheet15.csv": [
+          {
+            "at": "A20",
+            "w": 1300,
+            "h": 3293,
+            "src": "delivery-set/clinician/images/sheet15_1.png"
+          },
+          {
+            "at": "A187",
+            "w": 1300,
+            "h": 1561,
+            "src": "delivery-set/clinician/images/sheet15_2.png"
+          },
+          {
+            "at": "A268",
+            "w": 1300,
+            "h": 973,
+            "src": "delivery-set/clinician/images/sheet15_3.png"
+          }
+        ],
+        "delivery-set/clinician/sheet16.csv": [
+          {
+            "at": "A25",
+            "w": 1300,
+            "h": 1463,
+            "src": "delivery-set/clinician/images/sheet16_1.png"
+          },
+          {
+            "at": "A101",
+            "w": 1300,
+            "h": 689,
+            "src": "delivery-set/clinician/images/sheet16_2.png"
+          }
         ]
       }
     }
@@ -1341,11 +5474,28 @@
     "test-items.csv": "검사 항목 · test-items.csv",
     "test-stages.csv": "검사 단계 · test-stages.csv"
   },
-  "updatedAt": "2026-11-25T06:30:28.818Z",
+  "updatedAt": "2026-12-11T00:55:57.848Z",
   "importedFrom": {
     "team": "cureca",
     "id": "glossary",
     "at": "2026-11-11T17:04:00+09:00",
     "by": "최고관리자"
-  }
+  },
+  "bookGroups": [
+    {
+      "title": "전달용 언어셋",
+      "books": [
+        "delivery-admin",
+        "delivery-lab",
+        "delivery-report",
+        "delivery-clinician"
+      ],
+      "names": {
+        "delivery-admin": "어드민",
+        "delivery-lab": "검사실",
+        "delivery-report": "리포트",
+        "delivery-clinician": "임상의"
+      }
+    }
+  ]
 }

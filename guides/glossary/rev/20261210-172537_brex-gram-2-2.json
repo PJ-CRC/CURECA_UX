@@ -1,0 +1,13 @@
+{
+  "rev": "20261210-172537_brex-gram-2-2",
+  "by": "Claude",
+  "reqBy": "하승현",
+  "at": "2026-12-10T17:25:37+09:00",
+  "note": "항목 이력: J209 반영 3줄",
+  "base": "20261210-165339_brex-gram-2-2",
+  "pc": "BREX_GRAM_2",
+  "req": "언어셋 이력 · history.md: J208 이어서 - Q2: 번역도 같이 바꿈",
+  "jobId": "J209",
+  "file": "../language-set/db/history.md",
+  "orig": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-153941",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T15:39:41+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Dashboard_tobe(완료) - 대조완료",
+  "frame": "TI-DAS",
+  "nodeId": "4385:157",
+  "type": "",
+  "text": "Test Status 단계별 개수 줄 뺌",
+  "note": "Sample Preparation · Nucleic Acid Extraction · PCR Setup · Plate Sealing · PCR 막대 아래 「Running: n · Completed: n · Failed: n」 줄 5개를 지움 (UI 화면은 퍼센트만)\n근거: 사용자 결정 (2026-12-11)",
+  "shot": "shots/brex-01_20261211-153941.jpg"
+}

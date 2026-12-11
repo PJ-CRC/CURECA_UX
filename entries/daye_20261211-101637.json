@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-101637",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T10:16:37+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Alert / Confirm",
+  "frame": "Alert",
+  "nodeId": "4180:32805",
+  "type": "",
+  "text": "Alert · Confirm 사용 화면을 화면 MD 기준으로 맞춤",
+  "note": "Alert / Confirm 페이지 Menu (CID) 칸: Alert_017(TI-STN-04-01-T · 04-02-T · 01 · 01-01 · 01-02 · 05-03-P 더함, 행 높이 124로), Alert_019(Setting 5개 더함), Alert_020(IVT-01 · 03 · 04 · 05-T 8개 더함), Alert_046(LI-STN-01 더함), Confirm_016(TI-STN-01, Event History LI-EVT-01-P 더함), Alert_021 · 022 · 023 · Confirm_013 · 014(TI-DAS 뺌 - L-IOS 구동 컨트롤러만). Alert 섹션 높이 +40. 카탈로그: Alert_013 · 014 TI-INS-02-T 뺌(MD 취소선), Alert_017 · 019 · Confirm_016 사용 화면 더함, Confirm_007 MS 화면 13개 뺌.",
+  "shot": "shots/daye_20261211-101637.jpg"
+}

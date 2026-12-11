@@ -1,0 +1,51 @@
+{
+  "jobId": "J1179",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-04T10:31:42+09:00",
+  "status": "반영",
+  "note": "수정 요청 3건 등록: J1184, J1185, J1186",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "Flexible Extraction (맞춤형 핵산 추출)",
+      "change": "「특성 · 제약」 1 「MB Tube Storage는 … 위치를 읽어 관리하므로 [Remove]가 없음」을 「[Remove]가 위치를 고르지 않고 MS_Confirm_028로 적재된 모든 항목을 제거함(카운팅 모두 차감, [Done] 때 반영)」으로 고치고 근거를 POL-MAT-004 규칙 9 · POL-LOD-002 규칙 12로 맞춥니다."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "PCR Setup (PCR 셋업)",
+      "change": "「특성 · 제약」 1 「Tip · PCR Plate Storage는 바로 넣기 방식, [Remove] 없음」을 「바로 넣기 방식, [Remove]는 위치를 고르지 않고 MS_Confirm_028로 모두 제거」로 고칩니다 (POL-MAT-004 규칙 9 · POL-LOD-002 규칙 12)."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "회의 결정 대조표",
+      "change": "3절 27줄(08-20 Tip · MB Tube 전체 리셋)의 정책서 칸 「POL-LOD-002 규칙 12 ([Remove] 없음)」을 「POL-MAT-004 규칙 9 · POL-LOD-002 규칙 12 (MS_Confirm_028로 모두 제거, DS-0043)」로, 상태 「확인 (전체 리셋이 지금도 있는지)」를 「반영」으로 고칩니다."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:212974",
+      "frame": "LI-TSS-DXI-03",
+      "change": "MB Tube Storage 화면(340:212974 · 340:213051)의 [Remove]가 MS_Confirm_023 「Do you want to remove the 2 selected slots?」를 띄움. MS_Confirm_028 「Do you want to remove all loaded consumables or reagents?」(Remove · Cancel) → Remove면 MS_Alert_033으로 바꿉니다."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:214841",
+      "frame": "LI-TSS-DXI-05_A",
+      "change": "Tip/PCR Plate Storage 화면(DXI-05_A 340:214841 · 340:214915, DXI-05_B 340:214998 · 340:215079)의 [Remove]도 MS_Confirm_023 대신 MS_Confirm_028 → MS_Alert_033으로 바꿉니다."
+    }
+  ]
+}

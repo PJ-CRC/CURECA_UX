@@ -1,0 +1,50 @@
+{
+  "id": "brex-01_R014",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-08T09:06:29+09:00",
+  "createdAt": "2026-12-07T16:34:11+09:00",
+  "by": "서보경",
+  "doneBy": "서보경",
+  "pc": "BREX_01",
+  "reqId": "R014",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Account Setting_tobe(작업중)",
+  "pageId": "5293:4474",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "Account Setting 메뉴 옮겨줘. 2단계까지만 진행할꺼야.\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-578958&t=A24gth7iZYatL0sD-1",
+  "note": "종료 처리 — 더 하지 않고 닫았습니다 (서보경 · 다예매니저님이 이어서 진행할 예정).\n\n케이스 3 · 1단계 · 20261207-서보경-account-setting — 요건 목록을 정리했습니다. 확인해 주시면 2단계로 넘어갑니다.\n\n**[1단계] 요건 목록을 확인해 주세요**\n작업 기록 20261207-서보경-account-setting · Workbench 요청 R014 · 지나가는 단계 1 → 2 → 3 → 4 → 5 (요청대로 이번에는 2단계까지)\n\n**1. 요건 목록**\n요건 1. Account Setting 메뉴를 Account Setting_asis(작업중)에서 Account Setting_tobe(작업중)으로 옮겨 다시 그림 — 옮겨 다시 그림(새 규칙 · Common UX · 정리한 정책으로) · UI팀 작업 없음(4단계에서 다시 정함)\n\n| 대상 화면 | 케이스 | 작업 대상 | 근거 |\n| --- | --- | --- | --- |\n| Account Setting (TI-STN-05) | 3 다시 그리기 | O | |\n| Create New User (TI-STN-05-01-P) | 3 다시 그리기 | O | IA Account Setting 메뉴 아래 화면 |\n| Account Created (TI-STN-05-02-P) | 3 다시 그리기 | O | IA Account Setting 메뉴 아래 화면 |\n| User Details (TI-STN-05-03-P) | 3 다시 그리기 | O | IA Account Setting 메뉴 아래 화면 |\n\n- 짝 화면(L-IOS): 없음 — 네 화면 모두 T-IOS 단독(T-IOS · L-IOS 계정을 함께 관리)\n\n**2. 찾았지만 대상 아님**\n- SMTP Setting (TI-STN-06): 계정 화면을 부르는 관계로 찾음. 옮기기만 해서 동작이 바뀌지 않아 넣지 않음\n\n**3. 영향 화면** — 없음. 같은 글자 · Common UX 번호 · 호출 관계로 찾았으나 다른 메뉴에서 맞춰 고칠 화면이 없음(2단계에서 정책으로 다시 찾음)\n\n**4. 대상 화면의 반영 대기 항목** — 16개(아래 Q1 ~ Q16). Q13 ~ Q16은 정책 · 기준 자료에 정해진 글이 없어 Claude가 안을 만든 항목입니다.\n\n**예상 비용 · 시간**: 화면 4개 · 케이스 3 기준 약 $26 · 60분(기록 부족 - 기본값(12-03 분석), 표본 1건). 2단계까지만이면 그보다 적습니다.\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ1 Account Setting (TI-STN-05) #2 목록 행을 누르면 여는 팝업\n  - 안대로 넣음 (추천, IA에서 User Details는 TI-STN-05-03-P)\n      #2: 행 클릭 시 User Details 팝업 노출 : TI-STN-05-03-P\n  - 지금 그대로\n      #2: 행 클릭 시 계정 상세 팝업 노출 : TI-STN-05-02-P (Account Created 화면 번호)\n  - 이번엔 안 함\n  근거: TI-STN-05-R01 · ia/ia-screens.csv\n\nQ2 Account Created (TI-STN-05-02-P) 옛 메일 프레임 패널의 화면 이름\n  - 안대로 넣음\n      화면 이름: Account Created\n  - 지금 그대로\n      화면 이름: Account Setting (CID TI-STN-05)\n  - 이번엔 안 함\n  근거: TI-STN-05-02-P-R03 · IA\n\nQ3 Create New User (TI-STN-05-01-P) #4 비밀번호 조건과 #4-2 [Generate] 조건 설명\n  - 안대로 넣음\n      #4-2 [Generate]: 대문자 · 소문자 · 숫자 각 1자 이상, 특수문자는 넣지 않음(지금 조건 그대로) / 끝에 정책 ID POL-ACC-006 참고를 붙임\n  - 바꾸지 않음\n      지금 글 그대로(정책 ID 없음)\n  - 이번엔 안 함\n  근거: TI-STN-05-01-P-R01 · POL-ACC-006\n\nQ4 Create New User (TI-STN-05-01-P) #3 ID 입력 조건의 최대 길이\n  - 안대로 넣음\n      #3 입력 조건: 영문 소문자 · 숫자 · 특수문자(_ -) 4 ~ 32자 (정책 ID 참고)\n  - 바꾸지 않음\n      #3 입력 조건: 최소 4자 (최대 없음)\n  - 이번엔 안 함\n  오류 문구는 이미 「4-32 characters」입니다.\n  근거: TI-STN-05-01-P-R02 · 8월 정책서 아이디 조건\n\nQ5 Create New User (TI-STN-05-01-P) #3 ID 입력 칸 안내 글\n  - 화면 글로 맞춤 (추천, 같은 팝업의 다른 칸이 「Please enter a valid …」)\n      화면 · 디스크립션: Please enter a valid ID\n  - 디스크립션 글로 맞춤\n      화면 · 디스크립션: Please enter your ID\n  - 이번엔 안 함\n  지금 화면과 디스크립션이 다릅니다.\n  근거: TI-STN-05-01-P-R03\n\nQ6 Create New User (TI-STN-05-01-P) ID 오류 문구의 기호 표기\n  - 안대로 넣음\n      Only 4-32 characters with lowercase letters, numbers, and symbols (_, -) are allowed.\n  - 바꾸지 않음\n      … symbols (_ , -) are allowed.\n  - 이번엔 안 함\n  근거: TI-STN-05-01-P-R04\n\nQ7 Create New User · User Details (TI-STN-05-01-P · TI-STN-05-03-P) 비밀번호 규칙 Tooltip 표기\n  - 안대로 넣음 (추천, 언어셋 LID-LOG-015 ~ 018이 이미 이 표기)\n      Password Rules / 8–64 characters are allowed. / … special characters are allowed. / Case-sensitive.\n  - 바꾸지 않음\n      Password rules / 문구 끝 마침표 없음\n  - 이번엔 안 함\n  근거: TI-STN-05-01-P-R06 · TI-STN-05-03-P-R04 · Common UX 4장 공통 글자 규칙\n\nQ8 Account Created (TI-STN-05-02-P) #2 버튼 설명\n  - 안대로 넣음 (추천, 화면에 있는 버튼은 [OK])\n      #2 [OK] 버튼 · #3 [X] 버튼\n  - 바꾸지 않음\n      #2 [확인] 버튼 · #3 [X] 버튼\n  - 이번엔 안 함\n  근거: TI-STN-05-02-P-R02\n\nQ9 Account Created (TI-STN-05-02-P) 임시 비밀번호 안내 메일 옛 프레임(Ver 1.1)\n  - tobe에 옮기지 않음\n      tobe에는 Account Created 팝업과 케이스만 그림. 메일 화면은 asis 페이지에만 남음\n  - 메일 예시로 옮김\n      Account Created 케이스 옆에 메일 화면을 예시로 두고 패널 화면 번호를 TI-STN-05-02-P로\n  - 이번엔 안 함\n  같은 화면 번호의 프레임이 둘(Ver 1.1 메일 화면 · Ver 2.1.03 팝업) 있습니다.\n  근거: TI-STN-05-02-P-R01\n\nQ10 Account Setting (TI-STN-05) #2 로그인한 User Type에 따른 계정 목록\n  - 안대로 넣음\n      #2 정의: Admin으로 로그인하면 Service 계정은 빼고 Admin · User 계정만, Service로 로그인하면 모든 계정(Service · Admin · User) / #2-1 User Type: Service, Admin, User (Service는 Service로 로그인했을 때만) / 화면 예시에 Service 계정 행\n  - 바꾸지 않음\n      #2 정의: Admin이 생성한 모든 계정 (Admin, User 포함) / #2-1: Admin, User\n  - 이번엔 안 함\n  근거: TI-STN-05-R04 · PV-0002 (2026-11-05 승인) · CA-0003 · POL-ACC-001\n\nQ11 User Details (TI-STN-05-03-P) 편집 #3 비밀번호를 다시 정했을 때\n  - 안대로 넣음\n      그 사용자는 다음 로그인 때 Reset Initial Password 팝업으로 비밀번호를 바꿈. SMTP가 연동되고 Email이 있으면 새 비밀번호를 메일로 보냄. Admin은 다른 Admin 계정도 수정할 수 있음\n  - 바꾸지 않음\n      지금 글 그대로(다시 정한 뒤의 동작 없음)\n  - 이번엔 안 함\n  근거: TI-STN-05-03-P-R01 · POL-ACC-003 규칙 6 · 7 · PV-0002\n\nQ12 User Details (TI-STN-05-03-P) 편집 #7 [Save]\n  - 안대로 넣음\n      편집 프레임의 [Save] 활성 조건 · 저장 뒤 팝업 분기와 함께 「저장하면 목록의 Modified Date/Time이 그 시각으로 바뀜」을 넣음\n  - 바꾸지 않음\n      지금 글 그대로\n  - 이번엔 안 함\n  근거: TI-STN-05-03-P-R02 · TI-STN-05 #2-1\n\nQ13 Create New User (TI-STN-05-01-P) #2 User Type 라디오에 Service를 더할지\n  - 안 1: Service로 로그인했을 때만 더함\n      #2: User · Admin · Service (Service는 Service로 로그인했을 때만 보임)\n  - 안 2: 더하지 않음\n      #2: User · Admin (Service 계정은 이 화면에서 만들지 않음)\n  - 이번엔 안 함\n  PV-0002는 Service 계정이 최소 1개 있어야 한다고만 정했고, 누가 Service 계정을 만드는지는 정의가 없습니다.\n  근거: TI-STN-05-01-P-R05 · PV-0002 · CA-0003 · 정의 없음\n\nQ14 User Details (TI-STN-05-03-P) 수정 범위와 마지막 Service 계정\n  - 안 1: 마지막 Service 계정은 User Type을 못 바꿈\n      #0: Admin은 Admin · User 계정을 열어 수정, Service 계정 상세는 User Type에 Service로 보임 / 편집 #1: 남은 Service 계정이 하나뿐이면 User Type 라디오를 비활성\n  - 안 2: 막지 않음\n      #0 · Service 표시는 안 1과 같음 / 마지막 Service 계정도 User Type을 바꿀 수 있음\n  - 이번엔 안 함\n  PV-0002는 Service 계정이 최소 1개 있어야 한다고 정했지만 이 화면에서 어떻게 막는지는 정의가 없습니다.\n  근거: TI-STN-05-03-P-R03 · PV-0002 바꾸는 내용 2 · 3 · 4 · 정의 없음\n\nQ15 Account Setting (TI-STN-05) #1-2 검색 User Type 드롭다운에 Service를 더할지\n  - 안 1: Service로 로그인했을 때만 더함\n      #1-2: All, Service, Admin, User (Service는 Service로 로그인했을 때만)\n  - 지금 그대로\n      #1-2: All, Admin, User\n  - 이번엔 안 함\n  PV-0002는 목록 범위만 정했습니다.\n  근거: TI-STN-05-R05 · PV-0002 · 정의 없음\n\nQ16 Account Setting (TI-STN-05) #3 [Delete]가 막힐 때\n  - 안 1: 먼저 막고, 하나라도 걸리면 아무것도 안 지움\n      [Delete]를 누르면 Confirm_015 전에 Alert_055(Account cannot be deleted)를 보이고 고른 계정을 하나도 지우지 않음\n  - 안 2: Confirm 뒤에 막고, 걸리는 계정만 남김\n      Confirm_015에서 Delete를 누르면 Alert_055를 보이고 걸리지 않는 계정은 지움\n  - 이번엔 안 함\n  자기 계정 · 마지막 Service 계정을 지우지 못하게 하는 것은 정해졌지만, 알리는 때와 여러 개를 골랐을 때는 정의가 없습니다.\n  근거: TI-STN-05-R06 · PV-0002 바꾸는 내용 3 · 5 · 6 · alert/alert-catalog.csv Alert_055 · 정의 없음\n\nQ17 위 요건 목록과 흐름대로 진행할까요?\n  - 이대로 진행\n      1단계를 마치고 2단계(근거 · 분석)로 넘어갑니다. 요청대로 2단계 확인까지만 합니다\n  - 고칠 곳 있음\n      적어 주신 대로 요건 목록을 고친 뒤 다시 확인받습니다\n\n[참고]\n- To-Be 화면 MD 4개를 빈 틀로 만들었습니다(screens/tobe/setting/TI-STN-05*.md). Figma는 아직 그리지 않았습니다.\n\n규칙 점검: 1단계 절차 1 ~ 4 마치고 절차 5 확인 보냄(마침 점검은 답을 받은 뒤)\n작업 기준: basis 2026-12-07 16:45 · 작업규칙 CURECA 작업규칙 @2026-12-07 13:28 · 정책서 정책서 @2026-12-04 14:42 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 @2026-12-04 17:24 · 화면 정의서 화면 정의서 @2026-12-04 17:41",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-08T09:06:29+09:00",
+      "by": "서보경",
+      "q": "Q1 ~ Q17에 답해 주세요",
+      "text": "종료 처리 - 다예매니저님이 이어서 진행할 예정",
+      "close": true
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-07T16:38:30+09:00",
+      "text": "R014(Account Setting 메뉴 옮기기)는 1단계 요건 목록을 정리해 「보류」로 두었습니다. CURECA 작업규칙에서 1단계는 요건 목록을 요청자에게 확인받아야 끝나서, Q1 ~ Q17 답을 받은 뒤 2단계로 넘어갑니다. Figma는 아직 그리지 않았습니다.\n\n- **대상**: Account Setting 메뉴 화면 4개가 모두 「기존 화면 다시 그리기」(케이스 3)입니다.\n  - Account Setting (TI-STN-05)\n  - Create New User (TI-STN-05-01-P)\n  - Account Created (TI-STN-05-02-P)\n  - User Details (TI-STN-05-03-P)\n  \n  짝이 되는 L-IOS 화면은 없습니다. 함께 고쳐야 할 다른 메뉴 화면도 찾지 못했고, 같은 메뉴의 다른 작업과도 겹치지 않습니다.\n- **답해 주실 것**:\n  - Q1 ~ Q16은 이 화면들에 쌓여 있던 반영 대기 항목 16개(17건, 같게 바뀌는 2건은 한 질문으로 묶음)를 반영할지 하나씩 묻는 질문입니다.\n  - 그중 Q13 ~ Q16은 정책 · 기준 자료에 정해진 글이 없어 Claude가 안을 만든 질문입니다: Service 계정을 누가 만드는지, 마지막 Service 계정을 지키는 법, [Delete]가 막힐 때 언제 알리는지.\n  - Q17은 이대로 진행해 2단계로 넘어갈지입니다.\n  - 선택지 「추천대로 진행」을 골라도 추천이 없는 Q2 · Q3 · Q4 · Q6 · Q9 ~ Q16은 정해지지 않습니다. 작업규칙대로 빠진 답은 추천값으로 채우지 않고 다시 묻습니다.\n- **예상 비용 · 시간**: 화면 4개 기준 약 $26 · 60분입니다. 기록이 부족해 기본값으로 낸 것이고, 2단계까지만 하면 이보다 적습니다.\n- **만든 파일**:\n  - 작업 기록 `.history/guides/work-logs/20261207-서보경-account-setting.md`\n  - 빈 To-Be 화면 MD 4개 `screens/tobe/setting/TI-STN-05*.md`\n\n답이 오면 작업 기록의 「이어서 작업할 곳」 줄에 적어 둔 대로 답 기입 → 반영 대기 목록 고침 → 1단계 마침 점검 → 2단계 순서로 이어 갑니다.",
+      "cut": false
+    }
+  ],
+  "work": "20261207-서보경-account-setting",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "JKSB-R014",
+  "case": "",
+  "takeover": null
+}

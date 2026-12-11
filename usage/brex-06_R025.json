@@ -1,0 +1,38 @@
+{
+  "id": "brex-06_R025",
+  "kind": "request",
+  "reqId": "R025",
+  "reqType": "화면설계 작업 · 1단계 시작",
+  "team": "cureca",
+  "at": "2026-12-08T14:36:57+09:00",
+  "from": "2026-12-08T14:23:59+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "Instrument_tobe(완료)",
+  "frame": "LI-INS-01-T 외 1화면",
+  "nodeId": "4228:13",
+  "text": "화면설계서 작업대기 · Instruments · LI-INS-01-T 외 1화면의 반영 대기 2항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n\nLI-INS-01-T Overview Tab\n- LI-INS-01-T-R06 [논의 결정] 변경 전: 4-1 Event Tooltip \"표시 기준 : Open 상태 Event 중 최신 1건 노출\" → 변경 후: 디스크립션에 넣음: 표시 기준 : Open 상태 Event 중 Error Level의 최신 1건을 우선 노출(Error가 없으면 Warning의 최신 1건), 아이콘도 그 Event의 Level로 표현 (근거: DS-0032 (원인 TI-DAS · LI-DAS), POL-EVT-001 규칙 6, 짝 TI-INS-01-T-R07)\n\nTI-INS-01-T Overview Tab\n- TI-INS-01-T-R07 [논의 결정] 변경 전: 4-1 Event Tooltip \"표시 기준 : Open 상태 Event 중 최신 1건 노출\" → 변경 후: 디스크립션에 넣음: 표시 기준 : Open 상태 Event 중 Error Level의 최신 1건을 우선 노출(Error가 없으면 Warning의 최신 1건), 아이콘도 그 Event의 Level로 표현 (근거: DS-0032 (원인 TI-DAS · LI-DAS), POL-EVT-001 규칙 6, 짝 LI-INS-01-T-R06)",
+  "models": {
+    "claude-opus-5-5": 104
+  },
+  "calls": 104,
+  "input": 211,
+  "cacheWrite": 492744,
+  "cacheRead": 17403556,
+  "output": 68229,
+  "total": 17964740,
+  "usd": 8.7881,
+  "status": "완료",
+  "workMin": 9.7,
+  "stats": {
+    "sessions": 2,
+    "sizeCloses": 1,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 4,
+  "case": "1"
+}

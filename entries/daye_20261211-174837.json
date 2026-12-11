@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-174837",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T17:48:37+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Quick Start_tobe(완료) - 대조중",
+  "frame": "LI-QUK / LI-QUK/Case",
+  "nodeId": "4367:7",
+  "type": "",
+  "text": "Quick Start UX 문구 · 로딩 Case 맞춤 (UI 기준)",
+  "note": "LI-QUK 화면 5 Pre-Treatment Protocol 예시 이름 Test Protocol AA → Seegene Protocol. Case 1-1 로딩 중 Total · STAT Samples 상자 지우고 Spinner 영역을 그 자리까지 늘림, 디스크립션 0번 행 (2) ~ (6) 영역 Spinner로 고침. 언어셋 LID-RUN-065 재사용 · tobe MD 반영",
+  "shot": "shots/daye_20261211-174837.jpg"
+}

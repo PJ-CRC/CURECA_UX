@@ -1,0 +1,11 @@
+Help Center – FAQ (local server),,,,,,,,,,,,,,,,
+"Screen ID: LAB-FAQ  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+237,A,Help Center – FAQ list (LAB-FAQ),Button,Search,검색,Suchen,,Buscar,,Cerca,,Rechercher,,Pesquisar,,Common-btn-139 (shared)
+238,A,Help Center – FAQ list (LAB-FAQ),Button,Download Manual (PDF),매뉴얼 다운로드 (PDF),Handbuch herunterladen (PDF),,Descargar manual (PDF),,Scarica manuale (PDF),,Télécharger le manuel (PDF),,Baixar manual (PDF),,Common-btn-627 (shared)
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Help Center – FAQ list (LAB-FAQ),,,,,,,,,,,,,,,,

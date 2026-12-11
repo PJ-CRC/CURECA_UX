@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261211-170200",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T17:02:00+09:00",
+  "from": "2026-12-11T16:22:42+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Event History 확정 내용 [목록 팝업 (TI · LI-EVT-P)] Tobe: 9, 10, 11 / UI: - / 직접: 1 「UI기…",
+  "turns": 8,
+  "models": {
+    "claude-opus-5-5": 82
+  },
+  "calls": 82,
+  "input": 180,
+  "cacheWrite": 197260,
+  "cacheRead": 63002958,
+  "output": 106496,
+  "total": 63306894,
+  "usd": 16.3093
+}

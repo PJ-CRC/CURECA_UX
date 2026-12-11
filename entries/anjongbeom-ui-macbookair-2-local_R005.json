@@ -1,0 +1,42 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_R005",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-08T11:17:20+09:00",
+  "createdAt": "2026-12-08T11:13:47+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "reqId": "R005",
+  "fileKey": "cDjaemHjetS7RcAHRUIMY5",
+  "fileName": "STAgora AI Workspace",
+  "page": "STAgora-임상의",
+  "pageId": "1:4",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "그런 이슈 문구들은 테이블 하단에 새로 컬럼 따서 정리해줘.",
+  "note": "화면에 있는데 언어셋에 키가 없는 문구 26개를 임상의 전달용 언어셋 엑셀의 각 시트 표 아래에 새 표로 정리했습니다(QA PASS).\n작업규칙 STAgora 작업규칙(4-b. 전달용 언어셋 제작)대로 처리 — Figma · 언어셋은 고치지 않음\n\n**[한 일]**\n- 시트마다 번호 표 아래(Reference images 위)에 「Strings on the screen that are not in the language set yet (no String ID)」 표를 더했습니다.\n  - 칸은 위 표와 같고(No. · Image · Screen area · UI element · English · Korean · 번역 · Comment), 번호와 String ID는 비워 두었습니다(키가 없어 검토할 번역이 없음을 안내 줄로 적음).\n  - 화면 문구가 한국어면 Korean 칸에, 영문이면 English 칸에 넣었습니다. 비슷한 기존 키가 있으면 Screen area에 적었습니다(예: Common-txt-484 · 483 · 567).\n- 시트별 개수\n  - 01 Sign In 14개(로그인 제한 알럿 · 검사 카드 문구 · 문의하기 · placeholder, 이미지 밖 차트 케이스 6개는 Image 「-」)\n  - 02 Email Verification 2개 · 03 Sign Up - Terms 1개 · 05 Reset Password 4개 · 07 Sign-in Notices 2개 · 08 Privacy Policy 1개\n- UX 문서 › 기준데이터 › 전달용 언어셋 › **임상의** 시트 묶음도 새 엑셀로 바꿨습니다(그림 24장 그대로).\n\n**[파일]**\n- xlsx: `/Users/jbrex/UX_AI_TEST_Workbench/projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician_v1.97/out/Clinician_service_language_review_v1.97.xlsx`\n- 정리한 문구 목록: 같은 폴더의 `missing.json`, 이슈 목록 2에도 적어 둠\n\n**[숫자]**\n- 번호 160개 · 하위 번호 87개 · 키 247개 그대로, QA PASS (FAIL 0 · WARN 0)\n\n**[참고]**\n- R004에서 「엑셀 화면 밖」으로 둔 메일 3종 · 개인정보 동의 팝업 본문 · 이용약관 본문은 엑셀에 시트가 없어 넣지 않았습니다. 필요하면 요청해 주세요.\n- 05 시트 문구가 어느 그림(인증 상태 / 유효성 표)에 있는지는 추출 기록으로 골랐습니다. 엑셀 앱에서 직접 열어 보지는 못했습니다.\n\n작업 기준: basis 2026-12-08 · 작업규칙 STAgora 작업규칙 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 통합운영툴_Common UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 기준데이터 (glossary) · 화면 정의서 UX Kit(Component) 화면 정의서",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-08T11:17:31+09:00",
+      "text": "R005를 「완료」로 닫았습니다. R004에서 찾은 「화면에는 있는데 언어셋에 키가 없는 문구」 26개를 임상의 전달용 언어셋 엑셀의 각 시트 번호 표 아래에 새 표로 정리했습니다. 다시 빌드한 엑셀의 자동 점검(QA)은 통과했습니다(FAIL 0 · WARN 0). 엑셀 앱에서 직접 열어 보지는 못했습니다.\n\n요청의 「그런 이슈 문구들」은 바로 앞 요청 R004의 답변 목록으로 보고 처리했습니다. 「새로 컬럼 따서」도 새 열이 아니라 표 아래에 따로 두는 새 표로 해석했습니다. 둘 다 묻지 않고 정한 해석입니다.\n\n- **새 표 모양:** 제목은 「Strings on the screen that are not in the language set yet (no String ID)」입니다. 칸은 위 번호 표와 같고, 번호와 String ID는 비워 두었습니다. 키가 없어 검토할 번역이 없다는 안내 한 줄을 붙였습니다. 비슷한 기존 키가 있으면 Screen area 칸에 적었습니다(Common-txt-484 · 483 · 567).\n- **시트별 개수:** 01 Sign In 14개, 02 Email Verification 2개, 03 Sign Up - Terms 1개, 05 Reset Password 4개, 07 Sign-in Notices 2개, 08 Privacy Policy 1개입니다.\n  - 01의 14개 가운데 6개는 차트 케이스(CM-LOG Case 1) 문구입니다. 이 화면은 엑셀 그림에 없어서 Image 칸을 「-」로 두었습니다.\n  - 05의 문구 4개가 어느 그림에 있는지는 앞 작업의 텍스트 추출 기록으로 골랐습니다.\n- **그대로인 것:** 기존 번호 160개 · 하위 번호 87개 · 키 247개는 바뀌지 않았습니다.\n- **기준데이터:** 「전달용 언어셋 › 임상의」 시트 묶음도 새 엑셀로 바꿨습니다(그림 24장 그대로).\n- **넣지 않은 것:** 인증 메일 3종, 개인정보 동의 팝업 본문, 이용약관 본문입니다. 엑셀에 해당 시트가 없어 뺐고, 필요하면 따로 요청하시라고 답변(note)에 적었습니다.\n- Figma와 언어셋은 고치지 않았습니다.\n\n새 표는 작업 폴더의 `missing.json`에서 만들어지게 해 두어, 엑셀을 다시 빌드해도 남습니다. 이 작업을 위해 작업 폴더의 빌드 스크립트(`build_xlsx.js`, `gen_config.js`)를 고쳤습니다. 이슈 목록 2절과 `상태.md`에도 이번 변경을 적었습니다.\n\n결과 파일: `projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician_v1.97/out/Clinician_service_language_review_v1.97.xlsx`",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "4QN9-R005",
+  "case": "",
+  "takeover": null
+}

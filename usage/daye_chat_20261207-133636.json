@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261207-133636",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-07T13:36:36+09:00",
+  "from": "2026-12-07T13:31:40+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Task (from the session that started this one): Background (from the session that…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 20
+  },
+  "calls": 20,
+  "input": 42,
+  "cacheWrite": 160615,
+  "cacheRead": 3109435,
+  "output": 24501,
+  "total": 3294593,
+  "usd": 2.397
+}

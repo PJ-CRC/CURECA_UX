@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J033",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T15:08:58+09:00",
+  "from": "2026-12-08T15:08:20+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 6-3. 공통 사항 (J033)",
+  "models": {
+    "claude-opus-5-5": 6
+  },
+  "calls": 6,
+  "input": 11,
+  "cacheWrite": 5767,
+  "cacheRead": 576745,
+  "output": 4769,
+  "total": 587292,
+  "usd": 0.2569,
+  "status": "완료",
+  "workMin": 0.6
+}

@@ -1,0 +1,62 @@
+{
+  "id": "brex-06_R022",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-08T13:20:57+09:00",
+  "createdAt": "2026-12-08T13:18:29+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "reqId": "R022",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Instrument_tobe(완료)",
+  "pageId": "4138:20732",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "재설계 후 변경 내역 작성한 내용 다시 체크해서 수정해",
+  "note": "케이스 3 · 4단계 뒤 점검 · 20261130-최고관리자-instrument - 재설계 후 변경 내역 메모 7개를 다시 점검해 2곳을 고쳤습니다.\n작업규칙 CURECA 작업규칙대로 처리\n\n**[고친 곳]**\n- TI-INS-01-T: (1) 줄이 확인받은 변경(C17)과 다름 「Module Tab 순서: Overview을 All 앞으로」 → 「Consumable Storage를 Sample Storage 다음으로 변경」\n- LI-INS-01-P: (2-5) 줄의 내부 코드 「Confirm을 Confirm_008로 변경」 → 「확인 Confirm 문구를 Unlock the door?로, 버튼을 Cancel · OK로 변경」 (화면 변경 이력 screen-history.md 같은 줄도 고침)\n\n**[점검한 것]**\n- 화면 7개(TI/LI-INS-01-T · LI-INS-01-P · TI/LI-INS-02-T · TI/LI-INS-02-01-P) 메모를 작업 기록 「변경 확인」 표의 맞음 · O 줄 21개와 대조 - 빠진 줄 · 더 들어간 줄 없음\n- 제목 「재설계 후 변경 내역」 · 회색 #E5E5E5 · 옮겨 온 메모 아래 위치 · 글머리 기호(들여쓰기) 모두 맞음\n- TI/LI-INS-02-T 아래의 v2.1.18 update 메모(Current Temp.)는 다른 작업 것이라 그대로 둠\n- 작업 기록 「찾은 것」에 이번 점검을 한 줄 남김\n\n규칙 점검: reference-rules/description.md 5절 「업데이트 메모」 케이스 3 기준으로 점검 · 고침",
+  "shot": "shots/brex-06_R022.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-06_R022.jpg",
+      "nodeId": "4228:6",
+      "frame": "TI-INS-01-T"
+    },
+    {
+      "file": "shots/brex-06_R022-2.jpg",
+      "nodeId": "4228:14",
+      "frame": "LI-INS-01-P"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "4228:6",
+      "name": "TI-INS-01-T"
+    },
+    {
+      "nodeId": "4228:14",
+      "name": "LI-INS-01-P"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-08T13:21:13+09:00",
+      "text": "R022에서 Instrument 화면 7개의 「재설계 후 변경 내역」 메모를 다시 점검해 틀린 2곳을 고쳤고, 요청은 「완료」로 닫았습니다.\n\n메모마다 작업 기록(`20261130-최고관리자-instrument`)의 「변경 확인」 표에서 「맞음」이고 메모 칸이 `O`인 21줄과 하나씩 대조했습니다.\n\n**고친 곳**\n- **TI-INS-01-T**: 첫 줄이 확인받은 변경(C17)과 달랐습니다. 「Module Tab 순서: Overview을 All 앞으로」를 「Module Tab 순서: Consumable Storage를 Sample Storage 다음으로 변경」으로 바꿨습니다. 화면 변경 이력에는 이미 맞게 적혀 있었습니다.\n- **LI-INS-01-P**: (2-5) 줄에 메모에 쓰지 않는 내부 코드 `Confirm_008`이 들어 있었습니다. 「확인 Confirm 문구를 Unlock the door?로, 버튼을 Cancel · OK로 변경」으로 바꿨고, `screen-history.md`의 같은 줄도 똑같이 고쳤습니다.\n\n**문제없던 것**\n- 빠진 줄도, 들어가면 안 되는 줄도 없었습니다.\n- 제목, 회색(#E5E5E5), 위치(옮겨 온 메모 바로 아래), 글머리 기호와 들여쓰기도 규칙대로였습니다.\n- TI/LI-INS-02-T 아래에 있는 「v2.1.18 update」 메모(Current Temp.)는 다른 작업에서 만든 것이라 손대지 않았습니다.\n\n**그 밖**\n- 이번 점검 내용을 작업 기록 「찾은 것」 절에 한 줄 남겼습니다.\n- 캡처와 변경 이력은 서버가 남깁니다. 이를 위해 「완료」에 고친 두 화면의 섹션(TI-INS-01-T, LI-INS-01-P)을 보냈습니다.\n- Instrument 프로토타입이 「갱신 필요」로 떠 있지만, 원인은 화면이 추가되거나 없어진 다른 변경이고 이번 메모 수정과는 관계없어 맞추기 작업은 만들지 않았습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "BC4T-R022",
+  "case": "",
+  "takeover": null
+}

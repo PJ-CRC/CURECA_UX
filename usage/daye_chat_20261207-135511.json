@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261207-135511",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-07T13:55:11+09:00",
+  "from": "2026-12-07T13:15:05+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "이렇게 넣어줘",
+  "turns": 10,
+  "models": {
+    "claude-opus-5-5": 43
+  },
+  "calls": 43,
+  "input": 112,
+  "cacheWrite": 62102,
+  "cacheRead": 11860907,
+  "output": 24999,
+  "total": 11948120,
+  "usd": 3.3694
+}

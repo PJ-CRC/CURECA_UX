@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J037",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T15:15:34+09:00",
+  "from": "2026-12-08T15:15:19+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 13. 변경 관리와 전달 전 정리 (J037)",
+  "models": {
+    "claude-opus-5-5": 2
+  },
+  "calls": 2,
+  "input": 3,
+  "cacheWrite": 3936,
+  "cacheRead": 208881,
+  "output": 2712,
+  "total": 215532,
+  "usd": 0.1275,
+  "status": "완료",
+  "workMin": 0.2
+}

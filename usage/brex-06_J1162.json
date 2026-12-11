@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1162",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:24:15+09:00",
+  "from": "2026-12-04T10:22:31+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: ../language-set/db/material-setup.md (J1162)",
+  "models": {
+    "claude-opus-5-5": 16
+  },
+  "calls": 16,
+  "input": 29,
+  "cacheWrite": 55006,
+  "cacheRead": 1697372,
+  "output": 11732,
+  "total": 1764139,
+  "usd": 1.0143,
+  "workMin": 1.7
+}

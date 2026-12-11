@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-101714_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T10:17:14+09:00",
+  "note": "LI-TSS-PSI-SAM-03-01: 관련 정책에 POL-MAT-005 더함(DS-0040)",
+  "base": "20261203-142318_brex-06-7",
+  "pc": "BREX_06",
+  "req": "LI-TSS-PSI-SAM-03-01 Scan the trolley: [정책서 반영] 「정책서」 정책서 수정(「POL-MAT-005 스캔 순서와 하이라이팅 적재」 POL-MAT-005 규칙 1 · 7을 DS-0040 결정(1-A · 2-A)대로 고치고 DS-0040을 종료로 닫았습니다.\n\n[고친 것]\n- 규칙 1: 위치 스캔 전에 다른 항목을 스캔해 바꾸면 「스캔 완료 Toast」가 아니라 교체 Toast MS_Toast_018 \"The {item} has been replaced.\"\n- 규칙 7: Load Samples into Trolley 흐름(SAM)은 첫 스캔 · 완료 화면을 포함한 모든 화면에서 「스캔 가능 항목」 외 코드 → MS_Alert_001. 그 밖의 흐름은 첫 스캔 화면에는 넣지 않음(그대로)\n- 머리말 cids에 SAM 화면 7개(01-01 · 01-02 · 01-04 · 02-01 · 02-03 · 03-01 · 03-03), sources에 DS-0040, data에 toast-catalog-ms.csv, 근거 · 변경 이력 줄 더함\n- DS-0040: 4절 논의 기록 · 5절 결정 줄 · 6절 반영, 상태 종료, list.md 다시 만듦\n- alert-catalog-ms.csv MS_Alert_001 확인할 점을 결정대로 고침\n- 반영 대기: 결정과 반대인 대기 항목 4개를 제외로 closed.md로 옮김(SAM-01-01-R04 · 02-01-R03 · 02-02-R04 · 03-01-R03). 새 반영 대기 항목은 0개 - SAM 화면 디스크립션이 이미 결정대로라서\n\n[참고]\n- 답이 「모든 SAM 화면」이라 규칙 7은 SAM 흐름만 고쳤습니다. LCR 새 디스크립션도 첫 스캔 · 완료 화면에 MS_Alert_001을 두고 있어, LCR · 다른 흐름(PKI · LPR · LMM · DXI)도 같게 할지는 DS-0040 「후속 확인 필요」로 남겼습니다.\n- 규칙 1의 MS_Toast_018은 Toast 카탈로그에서 LCR · DXI에도 쓰여 모든 위치 스캔 적재에 같게 적었습니다.\n- Figma는 고치지 않았습니다.)에 맞게 고쳐 주세요. 머리 줄 「관련 정책: POL-MAT-003, POL-MAT-006」에 POL-MAT-005를 더합니다. POL-MAT-005 cids에 이 화면이 들어갔고(DS-0040 1-A), 규칙 7이 이 화면의 「스캔 가능 항목 외 → MS_Alert_001」을 정합니다. 디스크립션은 이미 결정대로라 그대로 둡니다.",
+  "jobId": "J1151",
+  "file": "asis/material-setup/LI-TSS-PSI-SAM-03-01.md",
+  "orig": true
+}

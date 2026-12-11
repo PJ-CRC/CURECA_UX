@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261130-191314",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-11-30T19:13:14+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "Tab/Underline",
+  "nodeId": "1972:15912",
+  "type": "",
+  "text": "Tab/Underline Inactive 하단 선 두께 2px로 변경",
+  "note": "- Inactive(M/S) 하단 선 두께를 1px → 2px로 바꿔 Active와 같게 함(색 Gray Scale/Gray300 유지)\n- 글자 위치 변화 없음(M y=11.5, S y=8)",
+  "shot": ""
+}

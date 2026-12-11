@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261201-173535",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T17:35:35+09:00",
+  "from": "2026-12-01T16:11:31+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업 기록 20261130-정다예-run 이어서 해줘",
+  "turns": 21,
+  "models": {
+    "claude-opus-5-5": 207
+  },
+  "calls": 207,
+  "input": 468,
+  "cacheWrite": 561277,
+  "cacheRead": 89404798,
+  "output": 254123,
+  "total": 90220666,
+  "usd": 27.4555
+}

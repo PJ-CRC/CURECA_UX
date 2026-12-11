@@ -1,0 +1,30 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_J286",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-11T17:52:25+09:00",
+  "from": "2026-12-11T17:44:09+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 기획서 산출물 제작 가이드 (J286)",
+  "models": {
+    "claude-opus-5-5": 37
+  },
+  "calls": 37,
+  "input": 78,
+  "cacheWrite": 156909,
+  "cacheRead": 3826601,
+  "output": 30384,
+  "total": 4013972,
+  "usd": 2.6286,
+  "status": "완료",
+  "workMin": 8.2
+}

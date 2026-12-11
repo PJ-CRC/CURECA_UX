@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261202-185203",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T18:52:03+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "Text Input",
+  "nodeId": "1298:12245",
+  "type": "",
+  "text": "Text Input에 Password=On · Size=M 변형 12개 추가",
+  "note": "Common UX Text Input 세트(1298:12245)에 Password=On · Size=M 변형을 Label Position Left · Top마다 6개 상태(Enabled · Focused · Typing · Complete · Error · Complete View)로 추가. Password=On · L 변형을 복제해 입력 칸 높이 38, 전체 너비를 Password=Off · M과 같게(Left 284 · Top 240) 맞춤. 비밀번호 칸만 L이 있어 입력란 Size가 섞이던 것을 없애려고 추가(3단계 다시 쓰기, 입력란 Size 원칙).",
+  "shot": ""
+}

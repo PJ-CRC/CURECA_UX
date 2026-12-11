@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261130-200318",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-30T20:03:18+09:00",
+  "from": "2026-11-30T19:32:27+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "quick start 옮겨줘 이전 작업물: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-A…",
+  "turns": 4,
+  "models": {
+    "claude-opus-5-5": 74
+  },
+  "calls": 74,
+  "input": 156,
+  "cacheWrite": 258635,
+  "cacheRead": 17321603,
+  "output": 67970,
+  "total": 17648364,
+  "usd": 6.8934
+}

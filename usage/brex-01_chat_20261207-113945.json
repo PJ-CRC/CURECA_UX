@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261207-113945",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-07T11:39:45+09:00",
+  "from": "2026-12-07T11:18:57+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/1-2.-CURECA_%EA%B8%B0%ED%9A%…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 50
+  },
+  "calls": 50,
+  "input": 102,
+  "cacheWrite": 316028,
+  "cacheRead": 11146717,
+  "output": 101770,
+  "total": 11564617,
+  "usd": 6.7934
+}

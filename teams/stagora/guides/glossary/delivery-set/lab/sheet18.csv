@@ -1,0 +1,54 @@
+Release Notes (local server),,,,,,,,,,,,,,,,
+"Screen ID: LAB-RN  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+239,A,Release Notes pop-up (LAB-RN),Button,Close,닫기,Schließen,,Cerrar,,Chiudi,,Fermer,,Fechar,,Common-btn-121 (shared)
+240,B,Release Notes – content could not be loaded,Text,"Unable to load the content due to a temporary error. Please try again.
+If the problem persists, please contact your administrator.","일시적인 오류로 콘텐츠를 불러올 수 없습니다. 다시 시도해 주세요.
+문제가 지속되면 관리자에게 문의해 주세요.","Der Inhalt konnte aufgrund eines vorübergehenden Fehlers nicht geladen werden. Bitte versuchen Sie es erneut.
+Wenn das Problem weiterhin besteht, wenden Sie sich bitte an Ihren Administrator.",,"No se pudo cargar el contenido debido a un error temporal. Por favor, inténtelo de nuevo.
+Si el problema persiste, póngase en contacto con su administrador.",,"Impossibile caricare il contenuto a causa di un errore temporaneo. Si prega di riprovare.
+Se il problema persiste, contattare l'amministratore.",,"Impossible de charger le contenu en raison d'une erreur temporaire. Veuillez réessayer.
+Si le problème persiste, veuillez contacter votre administrateur.",,"Não foi possível carregar o conteúdo devido a um erro temporário. Por favor, tente novamente.
+Se o problema persistir, entre em contato com o seu administrador.",,LA-txt-364
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Release Notes pop-up (LAB-RN),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Release Notes – content could not be loaded,,,,,,,,,,,,,,,,

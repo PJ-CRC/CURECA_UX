@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-153124",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T15:31:24+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Dashboard_tobe(완료) - 대조완료",
+  "frame": "LI-DAS",
+  "nodeId": "4385:163",
+  "type": "",
+  "text": "Instrument Status 아이콘 표기 · Total Batches 라벨 · 값 나눔",
+  "note": "줄 머리글(Status · Door Status · Event) 칸을 지우고, 모듈마다 상태 점(Common UX Frame/Instrument_Status Circle Icon) + 상태 이름(Ready · Running · Paused · Error) + 개수, 도어 Open(· Closed) + 개수, Event는 Status Icon Base(Error · Warning) + 개수로 바꿈. Total Batches : 3 → 라벨 Total Batches + 값 3. Frame 1 디스크립션 5도 고침\n근거: 사용자 결정 (UI는 아이콘 표기), Common UX COMM-5-j",
+  "shot": "shots/brex-01_20261211-153124.jpg"
+}

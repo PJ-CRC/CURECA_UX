@@ -1,0 +1,37 @@
+{
+  "id": "brex-06_R023",
+  "kind": "request",
+  "reqId": "R023",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-08T13:31:35+09:00",
+  "from": "2026-12-08T13:30:12+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Instrument_tobe(완료)",
+  "frame": "",
+  "nodeId": "",
+  "text": "Consumable Storage를 Sample Storage 다음으로 변경 이게 아닌데 뭔 소리야\nas is랑 순서 같잖아!!",
+  "models": {
+    "claude-opus-5-5": 17
+  },
+  "calls": 17,
+  "input": 34,
+  "cacheWrite": 81687,
+  "cacheRead": 1327931,
+  "output": 10035,
+  "total": 1419687,
+  "usd": 1.1199,
+  "status": "완료",
+  "workMin": 1.4,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 1
+}

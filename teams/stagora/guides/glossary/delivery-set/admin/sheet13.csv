@@ -1,0 +1,17 @@
+Admin Log,,,,,,,,,,,,,,,,
+"Screen ID: AD-ALG  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+337,A,Admin Log (AD-ALG),Text,"Please enter ID or target, description","아이디, 타겟 혹은 상세내용을 입력해주세요",,,,,,,,,,,Admin-txt-329
+338,A,Admin Log (AD-ALG),Text,Export,내보내기,,,,,,,,,,,Admin-txt-367
+339,A,Admin Log (AD-ALG),Title / label,Menu,메뉴,,,,,,,,,,,Admin-title-325
+340,A,Admin Log (AD-ALG),Title / label,Action Type,행동 구분,,,,,,,,,,,Admin-title-326
+341,A,Admin Log (AD-ALG),Title / label,Lab Admin,검사실 관리자,,,,,,,,,,,Admin-title-282
+342,A,Admin Log (AD-ALG),Title / label,Corporate Admin,법인 관리자,,,,,,,,,,,Admin-title-281
+343,A,Admin Log (AD-ALG),Title / label,Target,타겟,,,,,,,,,,,Admin-title-327
+344,A,Admin Log (AD-ALG),Title / label,Description,상세내용,,,,,,,,,,,Admin-title-328
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Admin Log (AD-ALG),,,,,,,,,,,,,,,,

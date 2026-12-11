@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261207-182915",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-07T18:29:15+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Test Order_tobe(완료)",
+  "frame": "LI-TMG-01/Case",
+  "nodeId": "4588:2486",
+  "type": "",
+  "text": "Test Order 4단계 UX 확정 · 언어셋 정리 (작업 기록 20261201-서보경-test-order)",
+  "note": "LI-TMG-01 Case 3-1 · 3-2: Import / Export Popup 서브 문구 끝에 마침표 추가(요청자 확인 14 · C21)",
+  "shot": "shots/daye_20261207-182915.jpg"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J022",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T13:24:04+09:00",
+  "from": "2026-12-08T13:23:43+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: 언어셋 › 7.Admin (J022)",
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 6,
+  "cacheWrite": 3753,
+  "cacheRead": 380794,
+  "output": 3151,
+  "total": 387704,
+  "usd": 0.1692,
+  "status": "보류",
+  "workMin": 0.3
+}

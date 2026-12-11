@@ -1,13 +1,13 @@
 ---
 id: POL-SMP-007
 title: Run 준비와 시작 조건
-summary: Run 준비는 Sample, (Test Protocol), Consumable, Reagent, Waste Bin/Bottle 확인 순서로 하며, Sample 정보 로드 실패·Tray 없음·네트워크 오프라인·Module Door 열림이 있으면 Run을 시작할 수 없음. Run 준비에 들어가면 재고·Waste 상태, 만료 Reagent와 관계없이 Run Start를 할 수 있음
+summary: Run 준비는 Sample, (Test Protocol), Consumable, Reagent, Waste Bin/Bottle 확인 순서로 하며, 도킹된 Sample 없음·Sample 정보 로드 실패·Consumable Trolley 미감지·Tray 없음·네트워크 오프라인·Module Door 열림이 있으면 Run을 시작할 수 없음. Run 준비에 들어가면 재고·Waste 상태, 만료 Reagent와 관계없이 Run Start를 할 수 있음
 domain: SMP
 menus: [Run, Quick Start]
-cids: [LI-RUN-P, LI-RUN-01, LI-RUN-02, LI-RUN-02-01, LI-RUN-03, LI-RUN-04, LI-QUK]
+cids: [LI-RUN-P, LI-RUN-01, LI-RUN-02, LI-RUN-02-01, LI-RUN-03, LI-RUN-04, LI-QUK, TI-SPT-01-02, TI-SPT-01-03, LI-SPT-01-02, LI-SPT-01-03]
 status: 확정
 version:
-date: 2026-11-02
+date: 2026-12-02
 sources: [정책서_2026.08.28 > 검체/검사 정의 > 만료 시약 검사 불가, LI-RUN-P·LI-RUN-01~04·LI-QUK 디스크립션, 2026-11-02 사용자 결정 (SM2, SM2-a, SM3, SM4)]
 provisional: []
 alerts: [Alert_001, Confirm_001, Confirm_002]
@@ -25,7 +25,8 @@ replaced_by:
 
 1. Check Test Protocol 단계는 Policy Setting의 Allow Protocol Changes Before Test가 On일 때만 나옴. Off이면 Protocol Setting에서 Apply한 Protocol로 Run함 (POL-TST-001 규칙 8).
 2. [Run]이나 [Quick Start]를 누를 때 아래 중 하나라도 해당하면 Run 준비로 넘어가지 않고 Notifications Before Run Preparation Popup(LI-RUN-P)에 문제 항목을 보여 줌.
-   - Trolley 또는 STAT Storage의 Sample 정보 로드 실패
+   - Trolley · STAT Storage에 도킹된 Sample이 없거나, Sample 정보 로드 실패 (DS-0031)
+   - Consumable Trolley가 도킹되지 않았거나, 도킹했는데 읽은 Consumable 데이터가 없음 (DS-0023)
    - 도킹된 Consumable Trolley 1층에 Tray가 없음
    - 네트워크(Instrument, T-IOS, D.A PC) 중 하나라도 오프라인. Instrument는 1대라도 오프라인이면 오프라인
    - Module의 Door(Storage, Waste Bin 문 제외)가 하나라도 Open
@@ -66,3 +67,6 @@ replaced_by:
 | | 2026-11-02 | 만료 Reagent로 Run Start를 막던 제약 없앰, 쓰기 직전 Barcode 확인 후 자동 폐기 (SM2-a) | 사용자 전달 (최신 정책) |
 | | 2026-11-03 | 만료 Reagent 처리를 Dx(폐기)·Prep(Trolley 반환)으로 나눔 (IV4) | 사용자 확인 |
 | | 2026-11-06 | Check Consumables · Check Reagents는 입고된 모든 품목을 보여 줌 (규칙 9), 필요 수량은 진행 중인 Run 포함 · Inventory와 같은 UI와 정책 (규칙 10) | Teams 글 T07, 사용자 확인 |
+| | 2026-11-30 | 규칙 2에 Consumable Trolley 미감지(도킹 안 됨 · 읽은 데이터 없음) 조건을 더함 (기존 화면 LI-RUN-P 3 영역대로). Run 작업 완료 전에 요청자 요청으로 먼저 반영 | DS-0023 (정다예) |
+| | 2026-12-02 | 규칙 2의 Sample 조건에 「Trolley · STAT Storage에 도킹된 Sample이 없음」을 더함 (LI-RUN-P 타이틀 Sample Not Detected) | DS-0031 (작업 기록 20261130-정다예-run) |
+| | 2026-12-08 | 걸린 화면(cids)에 TI-SPT-01-02 · TI-SPT-01-03 · LI-SPT-01-02 · LI-SPT-01-03를 더함 (Samples Details · Protocol Info 화면이 이 정책을 보여 줌). 규칙 문장은 그대로. 작업 기록 20261207-정다예-samples 5단계 | DS-0045 (정다예) |

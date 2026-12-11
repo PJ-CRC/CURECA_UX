@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1123",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T17:44:54+09:00",
+  "from": "2026-12-03T17:44:37+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "화면 정의서: LI-INS-01-P Door Control Popup (J1123)",
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 25,
+  "cacheWrite": 57892,
+  "cacheRead": 773796,
+  "output": 5097,
+  "total": 836810,
+  "usd": 0.7199,
+  "workMin": 0.2
+}

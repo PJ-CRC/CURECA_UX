@@ -1,0 +1,57 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_R009",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-08T16:45:29+09:00",
+  "createdAt": "2026-12-08T16:15:28+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "reqId": "R009",
+  "fileKey": "cDjaemHjetS7RcAHRUIMY5",
+  "fileName": "STAgora AI Workspace",
+  "page": "STAgora-임상의",
+  "pageId": "1:4",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "'우리병원 vs 지역트렌드 Sprint 11.1 (11/1~11/13)' 부분 제출용 언어셋 만들어줘.",
+  "note": "임상의 「우리병원 vs 지역트렌드」 언어셋 검토 엑셀을 만들어 기준데이터 「전달용 언어셋 › 임상의」에 덮어썼습니다(시트 6장 · 번호 60개 · QA PASS).\n\n**[만든 곳]**\n- 기준데이터 「전달용 언어셋 › 임상의」 시트 묶음 - 이번 파일로 덮어씀(How to read + 시트 6장, 그림 9장)\n- 원본 엑셀(이 PC 작업 폴더): `/Users/jbrex/UX_AI_TEST_Workbench/projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-TRE_v1.97/out/Clinician_CL-TRE_service_language_review_v1.97.xlsx`\n- 이슈 목록: `/Users/jbrex/UX_AI_TEST_Workbench/projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-TRE_v1.97/out/임상의_CL-TRE_이슈목록.md`\n- 앞서 만든 샘플(SAMPLE_…xlsx)도 같은 out 폴더에 있었습니다(이 PC 작업 폴더라 Workbench 화면에는 안 보였습니다).\n\n**[숫자]**\n- 시트: 01 Trends Dashboard · 02 Tabs & Global Filter · 03 Local Filter · 04 Chart Tabs · 05 No-data Cases · 06 HPV & SNP\n- 번호 60개 · 하위 번호 0개 · 언어셋에 없는 문장 17개\n- QA: PASS (FAIL 0, WARN 0), 배지 위치 눈으로 확인함\n- 엑셀에서 뺀 CL-TRE 키 4개(이 구역 Figma에서 못 찾음: CL-txt-193, Common-title-206, Common-btn-121, Common-alt-txt-169)\n\n**[확인 필요]**\n- C1 키 추가 후보 17개 - 예: 툴팁 「… includes :」, 차트 「Single-detection」 · 「Multi」, 「High Risk」 · 「Low Risk」, SNP 범례 「Wild / Hetero / Homo」\n- C2 화면/키 문구 차이 10건 - 예: 배너 「양성률」 ↔ Common-txt-199 「검출률」, 「동시 검출:」 ↔ 「동시검출:」\n- C3 Case 6 화면의 「양성 수 · 단일 감염 · 동시 감염 · 의뢰 분석체 양성률」은 다른 화면의 「검출」 용어와 달라 옛 용어인지 확인 필요\n- C4 같은 문구 키 둘 이상 4건(배너 199 · 242, 총 검사 수 3개 키 등)\n\n**[참고]**\n- 「임상의」 묶음에 있던 R003 로그인 언어셋(9시트)은 이번 파일로 바뀌었습니다. 앞 내용은 `workbench/tmp/backup_delivery-clinician_20261208/`에 백업했고, 원본 xlsx는 `langset-review/Clinician_v1.97/out/`에 그대로 있습니다.\n- 언어셋: 기준데이터 사본 「1. 임상의-v1.97-261030」 + 공통 「v2.32-261113」. IA 첨부가 없어 IA 대조는 건너뜀.\n- 엑셀 앱에서 직접 열어 보지는 못했습니다. Figma는 고치지 않았습니다.\n\n작업 기준: basis 2026-12-08 17:20 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 통합운영툴 로컬 서버 정책 · UX가이드 통합운영툴_Common-UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 glossary · 화면 정의서 UX-Kit(Component) 화면 정의서",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-08T16:38:21+09:00",
+      "by": "안종범",
+      "q": "샘플 형식대로 전체를 만들까요?",
+      "text": "너 어디에 만든거야? 그냥 기준데이터에 임상의에다가 덮어씌워"
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-08T16:21:41+09:00",
+      "text": "R009는 **「보류」** 상태입니다. 작업규칙(4-b)대로 샘플 시트 1장을 만들었고, 전체 6장을 만들기 전에 형식을 확인받아야 합니다.\n\n**샘플**\n- 파일: `projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-TRE_v1.97/out/SAMPLE_Clinician_CL-TRE_service_language_review_v1.97.xlsx`\n- 시트 01 Trends Dashboard: CL-TRE 기본 화면 이미지 1장.\n- 번호 24개를 달았고, 언어셋에 없는 문장 4개(툴팁 2개, 차트 라벨 `Single-detection` · `Multi`)는 별도 표로 넣었습니다.\n- 점검 스크립트 결과는 PASS(FAIL 0, WARN 0)입니다. 번호 배지가 글자를 가리지 않는지도 이미지로 확인했습니다.\n- 엑셀 앱에서 직접 열어 보지는 못했습니다.\n\n**정해서 진행한 것** (다르면 답에 적어 주시면 됩니다)\n- 요청 글에 서비스 이름과 언어셋 탭이 없었습니다. 그래서 앞서 만든 로그인 언어셋(R003)과 같게 서비스는 「Clinician」, 언어셋은 「1. 임상의-v1.97-261030」과 공통 탭 v2.32로 했습니다.\n- 로그인 언어셋과 별도 파일이라 번호를 1부터 매겼습니다. 그래서 로그인 파일에 이미 나온 키도 이 파일에 다시 나옵니다.\n\n**질문** (Workbench에 남김): 「샘플 형식대로 전체를 만들까요?」\n- 「이대로 전체 만들기」를 고르면 나머지 5장을 같은 형식으로 만들고 이슈 목록까지 끝냅니다.\n  - 탭·글로벌 필터 (Case1 · 13)\n  - 로컬 필터 (Case6)\n  - 차트 탭 (Case8)\n  - 데이터 없음 케이스 (Case9 · 10 · 11)\n  - HPV·SNP (Case13 · 14)\n- 「고칠 점 적기」를 고르면 반영해 샘플부터 다시 만듭니다.\n\nIA 첨부가 없어 IA 대조는 건너뛰었습니다. Figma는 읽기만 하고 고치지 않았습니다. 이어서 할 일은 같은 폴더의 `상태.md`에 적어 두었습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-08T16:45:37+09:00",
+      "text": "R009는 **「완료」**입니다. 답하신 대로 「우리병원 vs 지역트렌드」 언어셋 검토 엑셀을 만들어 기준데이터 「전달용 언어셋 › 임상의」에 덮어썼습니다.\n\n- **결과:** 시트 6장, 번호 60개입니다. 언어셋에 없는 문장 17개는 시트마다 별도 표로 넣었습니다. 점검(QA)은 PASS(FAIL 0, WARN 0)이고, 번호 배지 위치는 이미지로 확인했습니다. 엑셀 앱에서 직접 열어 보지는 못했습니다.\n- **어디에 만들었는지:** 처음 샘플과 이번 원본 엑셀은 이 PC의 작업 폴더에만 있어서 Workbench 화면에는 보이지 않았습니다.\n  - 엑셀: `projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-TRE_v1.97/out/Clinician_CL-TRE_service_language_review_v1.97.xlsx`\n  - 이슈 목록: 같은 폴더의 `임상의_CL-TRE_이슈목록.md`\n- **덮어쓴 내용:** 「임상의」 묶음에 있던 로그인 언어셋(R003, 9시트)은 이번 파일로 바뀌었습니다. 앞 내용은 `workbench/tmp/backup_delivery-clinician_20261208/`에 백업했고, 로그인 원본 엑셀은 `langset-review/Clinician_v1.97/out/`에 그대로 있습니다.\n- **엑셀에서 뺀 키:** CID가 CL-TRE인 키 중 4개는 이 구역 Figma에서 찾지 못해 넣지 않고 이슈 목록에만 적었습니다(CL-txt-193, Common-title-206, Common-btn-121, Common-alt-txt-169).\n\n**언어셋 작성자가 볼 것** (자세한 건 이슈 목록에 있습니다)\n- 키 추가 후보 17개입니다. 예: 툴팁 「… includes :」, 차트 라벨 「Single-detection」·「Multi」, 「High Risk」·「Low Risk」, SNP 범례 「Wild / Hetero / Homo」.\n- 화면 문구와 키 문구가 다른 곳이 10건입니다. 예: 배너는 「양성률」인데 키(Common-txt-199)는 「검출률」입니다.\n- Case 6 화면의 「양성 수 · 단일 감염 · 동시 감염 · 의뢰 분석체 양성률」은 다른 화면의 「검출」 용어와 달라 옛 용어인지 확인이 필요합니다.\n\nFigma는 읽기만 하고 고치지 않았습니다. IA 첨부가 없어 IA 대조는 건너뛰었습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": {
+    "at": "2026-12-08T16:21:33+09:00",
+    "text": "작업규칙 STAgora 작업규칙(4-b. 전달용 언어셋 제작)대로 처리 - 샘플 시트 1장을 만들었습니다. 형식을 확인해 주세요.\n\n[답해 주실 것]\nQ1 샘플 형식대로 전체를 만들까요?\n  - 이대로 전체 만들기\n      고르면: 나머지 시트 5장(탭·글로벌 필터 / 로컬 필터 / 차트 탭 / 데이터 없음 케이스 / HPV·SNP)을 같은 형식으로 만들고 이슈 목록까지 끝냅니다.\n  - 고칠 점 적기(직접 입력)\n      고르면: 고칠 점을 반영해 샘플부터 다시 만든 뒤 전체를 만듭니다.\n  요청 글에 서비스 이름 · 언어셋 탭이 없어 페이지(STAgora-임상의)와 R003 로그인 언어셋과 같게 「Clinician」 · 「1. 임상의-v1.97-261030」(+ 공통 탭 v2.32)으로 했습니다. 다르면 답에 적어 주세요.\n\n**[샘플]**\n- 파일: `/Users/jbrex/UX_AI_TEST_Workbench/projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-TRE_v1.97/out/SAMPLE_Clinician_CL-TRE_service_language_review_v1.97.xlsx`\n- 시트 01 Trends Dashboard: CL-TRE 기본 화면(825:88007) 이미지 1장\n- 번호 24개 · 하위 번호 0개 · 언어셋에 없는 문장 4개(툴팁 2개, 차트 라벨 Single-detection · Multi)\n- QA: PASS (FAIL 0, WARN 0), 배지 위치 눈으로 확인함\n\n**[전체 구성 계획]**\n- 01 Trends Dashboard - CL-TRE (샘플)\n- 02 Tabs & Global Filter - CL-TRE/Case1, Case13 상단(Case 3-1)\n- 03 Local Filter - CL-TRE/Case6\n- 04 Chart Tabs - CL-TRE/Case8\n- 05 No-data Cases - CL-TRE/Case9 · Case10 · Case11\n- 06 HPV / SNP - CL-TRE/Case13 · Case14\n- 뺀 것: 간지, Revision history, 흐름도(SG STAgora_우리 병원 vs 지역 트렌드), 설명 패널\n\n**[참고]**\n- R003 로그인 언어셋과 별도 파일이라 번호를 1부터 매겼습니다(로그인 파일에 이미 나온 키도 이 파일에 다시 나옵니다).\n- IA 첨부가 없어 IA 대조는 건너뜁니다.\n- Figma는 고치지 않았습니다(읽기만).\n- 이어 갈 기록: `/Users/jbrex/UX_AI_TEST_Workbench/projects/cDjaemHjetS7RcAHRUIMY5/langset-review/Clinician-TRE_v1.97/상태.md`\n\n작업 기준: basis 2026-12-08 16:40 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 통합운영툴 로컬 서버 정책 · UX가이드 통합운영툴_Common-UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 glossary · 화면 정의서 UX-Kit(Component) 화면 정의서"
+  },
+  "uid": "4QN9-R009",
+  "case": "",
+  "takeover": null
+}

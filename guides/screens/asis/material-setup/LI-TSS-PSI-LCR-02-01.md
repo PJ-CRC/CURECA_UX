@@ -3,7 +3,7 @@ cid: LI-TSS-PSI-LCR-02-01
 pair_cid:
 tl_relation: 단독
 title: Scan the trolley
-path: Material Setup > Prepare Carrier > Load Consumables and Reagents into Trolley > Load Tray into Trolley > Scan the trolley
+path: Load consumables and reagents > Scan the trolley
 type: Page
 version: 2.0
 date: 2026-06-15
@@ -15,40 +15,49 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/?node-id=8011-129474
-figma_region: SH2-MS 얼럿 수정 테스트 (2026-11-03 기준)
+figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-297298
 ---
 # LI-TSS-PSI-LCR-02-01 Scan the trolley
 
-> 기존 화면(기존 작업방 SH2-MS-얼럿 수정 테스트 페이지, Ver 2.0)을 2026-11-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다. 다시 그릴 때는 `old-rules/screen-spec.md`를 따릅니다.
+> 기존 화면(작업방 `MS_Prepare Carrier(Load consumables and reagents into trolley)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Load Tray into Trolley (Consumable) Step 1
 - 관련 정책: POL-MAT-003, POL-MAT-007
-- 호출하는 화면: LI-TSS-PSI-LCR-02-02, MS_Confirm_012
+- 호출하는 화면: LI-TSS-PSI-LCR-02-02, MS_Confirm_024, MS_Confirm_012, MS_Alert_001
 - 다른 프레임: 없음
+- 디스크립션이 가리키지 않는 섹션: `LCR-02 플로우 (Load Tray into Trolley)` ([365:297076](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-297076))
 
 ## 기존 화면
 
 ### 화면 글자
 
-- (GNB·LNB는 L-IOS 공통, `_menu.md` 참고)
+- (GNB) Network Status | Instrument | T-IOS | D.A PC | Running | Event | Error | 3 | Warning | 2 | 2026-04-10 11:30 | Prepare Carrier
+- (LNB) LIOS | Dashboard | Equipment | RUN | Sample | Material Setup | Group Lots | Prepare Carrier | Load Materials | Setting | Contact us | Terms & Conditions | Keira Knightley
 - Load Tray into Trolley
-- STEP 1 Scan the trolley | STEP 2 Scan loaded tray | STEP 3 Confirm the trolley
-- Scan the QR code on the empty trolley. / Once the scan is complete, you will be taken to the next screen
-- Next
+- STEP 1 | Scan the trolley | STEP 2 | Scan loaded tray | STEP 3 | Confirm the trolley
+- Scan the QR code on the empty trolley. / Once the scan is complete, you will be taken to the next screen.
+- Scan (2-1) | Next
 
 ### 사용 컴포넌트
 
-Description Number (2), Frame (1), Button/Secondary_1Button_44 (1)
+Icon/Sample (6), Arrow/Chevron_Down (4), Description Number (3), Frame (1), Arrow/Chevron_Up (1), profile (1), Layout/Align_Right_05_Solid (1), Button/Primary_1Button_52 (1), Interface/Loading (1), Button/Secondary_1Button_44 (1)
 
 ### 디스크립션 (원문)
 
+#### #. 데이터 저장 X & 메뉴 이탈
+
+- MS_Confirm_024 팝업 노출
+  - ‘Load Tray into Trolley’ 모든 Step에 적용
+- 스캔 가능 항목
+  - Trolley
+    - 해당 Case 외, 스캔 시 → MS_Alert_001 팝업 노출
+
 #### 1. Trolley 스캔
 
-- [LI-TSS-PSI-LCR-02-02] 화면으로 이동
-- Case 1) 검체 적재 trolley를 스캔한 경우
-  - ㄴ MS_Confirm_012 팝업 노출
-  - ㄴ OK 선택 시 → [LI-TSS-PSI-LCR-02-02] 화면으로 이동
+- 빈 trolley or 소모품/시약 적재 trolley 스캔한 경우
+  - [LI-TSS-PSI-LCR-02-02] 화면으로 이동
+  - Case 1) 검체 적재 trolley를 스캔한 경우
+    - ㄴ MS_Confirm_012 팝업 노출
 
 #### 2. [Next] 버튼
 

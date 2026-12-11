@@ -1,0 +1,30 @@
+{
+  "id": "desktop-shje23r_chat_20261202-004047",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T00:40:47+09:00",
+  "from": "2026-12-02T00:16:59+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Q10 : 속성을 바꾸면서 직접 그린 내용이 해제되어 확인할 수 없음.. Q11 : aisi와 동일하게 생삭을 입힘 Q12 : 기본색으로 둠 Q…",
+  "turns": 6,
+  "models": {
+    "claude-sonnet-5-5": 47
+  },
+  "calls": 47,
+  "input": 108,
+  "cacheWrite": 126156,
+  "cacheRead": 10072666,
+  "output": 45477,
+  "total": 10244407,
+  "usd": 2.9741
+}

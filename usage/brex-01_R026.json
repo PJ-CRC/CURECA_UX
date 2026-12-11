@@ -1,0 +1,36 @@
+{
+  "id": "brex-01_R026",
+  "kind": "request",
+  "reqId": "R026",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-11T11:28:58+09:00",
+  "from": "2026-12-11T11:26:17+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Dashboard_tobe(완료)",
+  "frame": "",
+  "nodeId": "",
+  "text": "해당 화면의 화면 표기 문자에 대해서 언어셋DB와 대조하여 다른 점을 체크해줘",
+  "models": {
+    "claude-opus-5-5": 27
+  },
+  "calls": 27,
+  "input": 53,
+  "cacheWrite": 118145,
+  "cacheRead": 2380836,
+  "output": 16932,
+  "total": 2515966,
+  "usd": 1.7602,
+  "status": "완료",
+  "workMin": 2.7,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

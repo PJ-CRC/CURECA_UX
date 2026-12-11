@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261211-132804",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T13:28:04+09:00",
+  "from": "2026-12-11T13:19:51+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "화면 UI 설계 / 화면 tobe MD / 언어셋 이렇게 3가지 화면표기 글자 대조를 시작해줘 화면은 'Login' UI설계 프레임임 tobe…",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 34
+  },
+  "calls": 34,
+  "input": 72,
+  "cacheWrite": 132282,
+  "cacheRead": 4534306,
+  "output": 23419,
+  "total": 4690079,
+  "usd": 2.4338
+}

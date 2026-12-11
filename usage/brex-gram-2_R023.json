@@ -1,0 +1,28 @@
+{
+  "id": "brex-gram-2_R023",
+  "kind": "request",
+  "reqId": "R023",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-03T14:46:02+09:00",
+  "from": "2026-12-03T14:45:52+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Protocol Setting_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "끝난 거니?",
+  "models": {
+    "claude-opus-5-5": 11
+  },
+  "calls": 11,
+  "input": 23,
+  "cacheWrite": 40641,
+  "cacheRead": 529576,
+  "output": 4667,
+  "total": 574907,
+  "usd": 0.5245
+}
