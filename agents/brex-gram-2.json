@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-11T16:32:03+09:00",
+  "reportAt": "2026-12-11T16:33:03+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "working",
   "msg": "처리 중: PENDING R032 · 강도 medium",
-  "statusAt": "2026-12-11T16:31:58+09:00",
+  "statusAt": "2026-12-11T16:32:45+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
