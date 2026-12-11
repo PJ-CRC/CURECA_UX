@@ -39,7 +39,7 @@
 | LID-DAS-007 |  | 사용 | 법인 검토 완료 | L | btn | Stop |  | Stopp | Parar | Detener | Arresta | Arrêter |  | 구동 중단 버튼 | Dashboard | LI-DAS |
 | LID-INS-018 | ref | 사용 | 법인 검토 완료 | T/L | txt | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | 이벤트 아이콘 | Dashboard | TI-DAS / LI-DAS |
 | LID-EVT-005 | ref | 사용 | 법인 검토 완료 | T/L | txt | Instrument | 장비 | Instrument | Instrumento | Instrumento | Strumento | Instrument | LID-COM-MEN-016 | 연결 상태 | Dashboard | TI-DAS / LI-DAS |
-| LID-INS-007 | ref | 사용 | 법인 검토 완료 | L | btn | Door Control | 도어 제어 | Tür-Steuerung | Controlo da Porta | Control de Puerta | Controllo Door | Contrôle de la door |  | Door로 변경 | Dashboard | LI-DAS |
+| LID-INS-007 | ref | 사용 | 법인 검토 완료 | L | btn | Door Control | 도어 제어 | Door-Steuerung | Controlo da Door | Control de Door | Controllo Door | Contrôle de la Door |  | Door로 변경 | Dashboard | LI-DAS |
 | LID-INS-011 | ref | 삭제 | AI 번역 | L | btn | Door | - | - | - | - | - | - | LID-COM-TRM-015 | Door Control Popup 버튼 | Dashboard | LI-DAS |
 | LID-EVT-042 | ref | 사용 | AI 번역 | T/L | txt | Open | 열림 | Offen | Aberto | Abierto | Aperto | Ouvert | LID-COM-SCD-027 | 문 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-EVT-043 | ref | 삭제 | AI 번역 | T/L | txt | Closed | 닫힘 | Geschlossen | Fechado | Cerrado | Chiuso | Fermé | LID-COM-SCD-028 | 문 상태 | Dashboard | TI-DAS / LI-DAS |

@@ -56,7 +56,7 @@
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 도넛 차트 중앙 | Information | TI-INF-03-02 |
 | LID-INF-033 |  | 사용 | AI 번역 | T | txt | Group |  | Gruppe | Grupo | Grupo | Gruppo | Groupe |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-RUN-023 | ref | 사용 | 법인 검토 완료 | T | txt | Product | 제품 | Test | Teste | Producto | Prodotto | Test |  | 테이블 컬럼 | Information | TI-INF-03-02 |
-| LID-STN-116 | ref | 사용 | AI 번역 | T | txt | Count | 개수 | Anzahl | Contagem | Recuento | Conteggio | Nombre |  | 테이블 컬럼 | Information | TI-INF-03-02 |
+| LID-STN-116 |  | 사용 | 법인 검토 완료 | T | txt | Count | 개수 | Anzahl | Contagem | Recuento | Conteggio | Nombre |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-034 |  | 사용 | AI 번역 | T | txt | Ratio |  | Anteil | Proporção | Proporción | Percentuale | Proportion |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-035 |  | 사용 | AI 번역 | T | title | Tests by Process |  | Tests nach Prozess | Testes por Processo | Pruebas por Proceso | Test per Processo | Tests par processus |  | 영역 타이틀 | Information | TI-INF-03-02 |
 | LID-STN-146 | ref | 사용 | 법인 검토 완료 | T | txt | No. | 번호 | Nr. | N.º | N.º | N. | N° |  | 순번 컬럼 | Information | TI-INF-03-02 |
