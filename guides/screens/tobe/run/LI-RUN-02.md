@@ -199,8 +199,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 **5  Capacity Tooltip**
 - Tooltip 내용
   - [Capacity] Shown only for fixed-capacity storage.
-  - Required Qty : Displays the additional quantity required based on current inventory.
-  - Status : Status is determined by run availability.
+  - [Required Qty] Displays the additional quantity required based on current inventory.
+  - [Status] Status is determined by run availability.
     - Sufficient (enough stock).
     - Low (partial shortage).
     - Insufficient (no stock).
@@ -266,6 +266,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Check Consumables | 화면 진행 상태 | LID-RUN-015 |
 | Check Reagents | 화면 진행 상태 | LID-RUN-016 |
 | Check Waste Bin/Bottle | 화면 진행 상태 | LID-RUN-042 |
+| Consumables | 화면 2-1 (카드 라벨) | LID-RUN-044 |
 | Status | 화면 1 | LID-EVT-017 |
 | Insufficient | 화면 1 · 2-4 | LID-DAS-028 |
 | Low | 화면 1 · 2-4 | LID-DAS-029 |
