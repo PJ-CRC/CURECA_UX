@@ -35,6 +35,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - 정의
   - Run Report 목록에서 특정 리포트 선택 시 노출되는 상세 화면
 - User Type : <span style="color:red">Service, Admin, User</span>
+- 페이지 아래 : 저작권 문구 © Seegene Inc. All rights reserved. (모든 페이지)
 - 정책 참고 : POL-SMP-004
 
 **1  리포트 및 CURECA 통합 장비의 기본 정보 영역**
@@ -210,6 +211,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
     - (예: 4,380 h)
     - 분 단위는 버림
 - Instrument Events ( Error / Warning )
+  - 표기 : Instrument Events 뒤에 ( Error / Warning ). Error · Warning은 따로 번역되는 글자 (LID-EVT-037 · 038)
   - Current Run
     - 해당 Batch Run 중 발생한 Instrument 타입 Event 건수 표기
     - 표기 형식 : Error 건수 / Warning 건수
@@ -304,8 +306,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Run Events Summary | 화면 3 | LID-INF-038 |
 | Events by Type | 화면 3-1 | LID-INF-039 |
 | Type | 화면 3-1 | LID-EVT-004 |
-| Error | 화면 3-1 · 화면 3-2 | LID-EVT-037 |
-| Warning | 화면 3-1 · 화면 3-2 | LID-EVT-038 |
+| Error | 화면 3-1 · 화면 3-2 · 화면 4-3 (Instrument Events 뒤) | LID-EVT-037 |
+| Warning | 화면 3-1 · 화면 3-2 · 화면 4-3 (Instrument Events 뒤) | LID-EVT-038 |
 | Instrument | 화면 3-1 | LID-EVT-005 |
 | Inventory | 화면 3-1 | LID-IVT-001 |
 | Sample | 화면 3-1 | LID-SPT-022 |
@@ -324,7 +326,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Spin Tip Storage | 화면 3-3 | LID-EVT-061 |
 | Module / Unit Operation Summary | 화면 4 | LID-INF-042 |
 | Run-time(h) | 화면 4-3 | LID-INS-017 |
-| Instrument Events ( Error / Warning ) | 화면 4-3 | LID-INF-046 |
+| Instrument Events | 화면 4-3 (뒤에 ( Error / Warning ), Error · Warning은 따로) | LID-INF-046 |
 | Module / Unit | 화면 4-3 | LID-INF-043 |
 | Current Run | 화면 4-3 | LID-INF-044 |
 | Cumulative | 화면 4-3 | LID-INF-045 |
@@ -337,3 +339,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | STARlet | 화면 4-3 | LID-EVT-059 |
 | Sealer | 화면 4-3 | LID-INS-058 |
 | No error events occurred. | 케이스 Case 1-1 | LID-INF-048 |
+| © Seegene Inc. All rights reserved. | 페이지 아래 (모든 페이지) | LID-LOG-009 |
