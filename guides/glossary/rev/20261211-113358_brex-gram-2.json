@@ -1,0 +1,13 @@
+{
+  "rev": "20261211-113358_brex-gram-2",
+  "by": "Claude",
+  "reqBy": "하승현",
+  "at": "2026-12-11T11:33:58+09:00",
+  "note": "Tube Setting · setting-tube.md: LID-STN-350 사용 · Enter Diameter (TI-SVS-01-P), LID-STN-495 · 496 삭제",
+  "base": "20261210-154330_brex-gram-2-4",
+  "pc": "BREX_GRAM_2",
+  "req": "언어셋 이력 · history.md: 수정사항 \n'LID-STN-350' 화면 삭제 처리되어 있는데, 변경으로 반영하고 'Enter Size'를 'Enter Diameter'로 변경해줘.\n'LID-STN-495', 'LID-STN-496' 이 항목은 추가로 되어 있는데, 위 변경사항을 공동으로 사용할 예정이기 때문에 삭제 처리해줘.",
+  "jobId": "J210",
+  "file": "../language-set/db/setting-tube.md",
+  "orig": true
+}

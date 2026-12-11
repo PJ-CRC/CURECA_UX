@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 56개, 사용 54개 · 삭제 2개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). Enter Diameter 공용으로 바꿈 (2026-12-11, J210). 행 56개, 사용 53개 · 삭제 3개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -52,15 +52,15 @@
 | LID-STN-347 |  | 사용 | AI 번역 | T | txt | Enter model |  | Modell eingeben | Insira o Modelo | Introduzca el Modelo | Inserisci Modello | Saisissez le modèle |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
 | LID-STN-348 |  | 사용 | AI 번역 | T | txt | Enter catalog no. |  | Katalog-Nr. eingeben | Insira o N.º de Catálogo | Introduzca el N.º de Catálogo | Inserisci N. Catalogo | Saisissez le n° de catalogue |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
 | LID-STN-349 |  | 사용 | AI 번역 | T | txt | Enter height |  | Höhe eingeben | Insira a Altura | Introduzca la Altura | Inserisci Altezza | Saisissez la hauteur |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
-| LID-STN-350 |  | 삭제 | AI 번역 | T | txt | Enter Size |  | Größe eingeben | Insira o Tamanho | Introduzca el Tamaño | Inserisci Dimensione | Saisissez la taille |  | 플레이스홀더. Cap·Body 공용 | Tube Setting |  |
+| LID-STN-350 |  | 사용 | AI 번역 | T | txt | Enter Diameter |  | Größe eingeben | Insira o Tamanho | Introduzca el Tamaño | Inserisci Dimensione | Saisissez la taille |  | 플레이스홀더. Cap·Body 공용 | Tube Setting | TI-SVS-01-P |
 | LID-STN-351 |  | 사용 | AI 번역 | T | txt | Enter notes |  | Notizen eingeben | Insira notas | Introduzca notas | Inserisci note | Saisissez des notes |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
 | LID-STN-021 | ref | 사용 | AI 번역 | T | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 편집 취소 버튼 | Tube Setting | TI-SVS-01-P |
 | LID-STN-022 | ref | 사용 | AI 번역 | T | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 저장 버튼 | Tube Setting | TI-SVS-01-P |
 | LID-IVT-151 | ref | 사용 | AI 번역 | T | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Tube Setting | TI-SVS-01 |
 | LID-INF-033 | ref | 사용 | AI 번역 | T/L | txt | Group |  | Gruppe | Grupo | Grupo | Gruppo | Groupe |  | Socket Type 하위 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-494 |  | 사용 | AI 번역 | T/L | txt | LIS Tube Code |  | LIS-Tube-Code | Código de Tube LIS | Código de Tube LIS | Codice Tube LIS | Code de tube LIS |  | 상세 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
-| LID-STN-495 |  | 사용 | AI 번역 | T | txt | Enter cap diameter | 캡 직경을 입력하세요 | Kappengröße eingeben | Insira o tamanho da tampa | Introduzca el tamaño de la tapa | Inserisci dimensione tappo | Saisissez la taille du bouchon |  | 플레이스홀더 (Cap Diameter) | Tube Setting | TI-SVS-01-P |
-| LID-STN-496 |  | 사용 | AI 번역 | T | txt | Enter body diameter | 본체 직경을 입력하세요 | Korpusgröße eingeben | Insira o tamanho do corpo | Introduzca el tamaño del cuerpo | Inserisci dimensione corpo | Saisissez la taille du corps |  | 플레이스홀더 (Body Diameter) | Tube Setting | TI-SVS-01-P |
+| LID-STN-495 |  | 삭제 | AI 번역 | T | txt | Enter cap diameter | 캡 직경을 입력하세요 | Kappengröße eingeben | Insira o tamanho da tampa | Introduzca el tamaño de la tapa | Inserisci dimensione tappo | Saisissez la taille du bouchon |  | 플레이스홀더 (Cap Diameter) | Tube Setting |  |
+| LID-STN-496 |  | 삭제 | AI 번역 | T | txt | Enter body diameter | 본체 직경을 입력하세요 | Korpusgröße eingeben | Insira o tamanho do corpo | Introduzca el tamaño del cuerpo | Inserisci dimensione corpo | Saisissez la taille du corps |  | 플레이스홀더 (Body Diameter) | Tube Setting |  |
 | LID-STN-497 |  | 사용 | AI 번역 | T/L | txt | Socket G{n} |  | - | - | - | - | - |  | Socket Type Group 값 (n = 10 ~ 50). Socket은 공통 미번역 LID-COM-TRM-225, G{n}은 코드 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 
 ## 변경 이력
