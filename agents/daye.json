@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-11T13:10:32+09:00",
+  "reportAt": "2026-12-11T13:11:33+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "마지막 처리: PENDING R023 · 컨텍스트 33%",
-  "statusAt": "2026-12-11T13:10:18+09:00",
+  "statusAt": "2026-12-11T13:11:19+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -897,5 +897,5 @@
       "sec": 35
     }
   ],
-  "watcherAt": "2026-12-11T13:10:26+09:00"
+  "watcherAt": "2026-12-11T13:11:27+09:00"
 }
