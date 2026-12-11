@@ -38,10 +38,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - User Type : Service, Admin
 - 정책 참고 : POL-SYS-003, POL-ACC-002
 
-**1  Use SMTP Feature 사용 여부 설정 영역(Radio Button)**
+**1  Use SMTP Feature 사용 여부 설정 영역(Switch)**
 - 동작
-  - Default: Disable
-  - Enable 또는 Disable 중 단일 선택 가능
+  - Default: Off
+  - 스위치로 켜고 끔 (On = 사용, Off = 사용 안 함)
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-SYS-003
 
@@ -70,7 +70,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
   - 사용자가 (3)에서 입력한 계정 정보 검증 버튼
 - 동작
   - (3) Authentication Status 항목이 Enable일 경우 활성화
-    - 단, 상위 개념인 (1)이 Disable일 경우 하위 항목 설정과 무관하게 비활성화로 노출
+    - 단, 상위 개념인 (1)이 Off일 경우 하위 항목 설정과 무관하게 비활성화로 노출
   - 버튼 선택 시 계정 일치 여부에 따른 안내 메시지 노출
     - 일치 : User ID and Password verified successfully.
     - 불일치 : Invalid User ID or Password. Please check and try again.
@@ -93,10 +93,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 **5  [Save] 버튼**
 - 동작
-  - 최초 설정 포함하여 Use SMTP Feature 설정 값이 Enable인 상태에서 Setting 값 중 하나라도 변경 사항 존재 시 활성화
+  - 최초 설정 포함하여 Use SMTP Feature가 On인 상태에서 Setting 값 중 하나라도 변경 사항 존재 시 활성화
   - SMTP 계정이 일치하지 않을 경우 비활성화
   - <span style="color:red">~~Use SMTP Feature 설정 값이 Disable인 경우 비활성화~~</span>
-  - <span style="color:red">Use SMTP Feature를 Enable에서 Disable로 변경한 경우 활성화</span>
+  - <span style="color:red">Use SMTP Feature를 On에서 Off로 변경한 경우 활성화</span>
   - 선택 시 Confirm 노출 : Confirm_010
   - <span style="color:red">Confirm_010에서 OK 선택 시 저장 후 Alert 노출 : Alert_017</span>
   - <span style="color:red">변경 사항을 저장하지 않고 다른 메뉴로 이동 시 Confirm 노출 : Confirm_016</span>
@@ -117,13 +117,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - SMTP Authentication 영역에 불일치 안내 메시지 노출
 - [Save] 버튼 Disabled 상태
 
-### Case 2. SMTP 사용 여부가 Disable일 경우
+### Case 2. SMTP 사용 여부가 Off일 경우
 
 - 디스크립션 번호 : 1, 3-1, 5
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본 (원본 프레임에 `Case 1.`로 두 번째 있던 케이스)
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 2-1. Use SMTP Feature Disable
+#### 2-1. Use SMTP Feature Off
 
 - [Verify] 버튼 Disabled 상태
 - [Save] 버튼 Disabled 상태
@@ -152,7 +152,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 화면 제목 | SMTP Setting | 기존 원본 (`SMTP Setting_asis` TI-STN-06 `3543:595113`) |
-| 1 | Use SMTP Feature 선택 값 | Enable | 기존 원본 (`3543:595156` Selected) |
+| 1 | Use SMTP Feature 스위치 | On | 기존 원본 (`3543:595156` Selected) |
 | 2 | SMTP Server | \\192.168.0.100\data\csv | 기존 원본 (`3543:595119`), 반영 대기 TI-STN-06-R01은 질문 대기 Q7 답으로 제외(지금 그대로) |
 | 2 | Port Number | 464 | 기존 원본 (`3543:595122`) |
 | 3 | 검증 안내 메시지 | User ID and Password verified successfully. | 기존 원본 (`3543:595132`), 디스크립션 (3-1) 일치 문구 |
@@ -161,8 +161,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | 3 | Password | •••••••• | 기존 원본 (`3543:595147`) |
 | 4 | Encryption 선택 값 | None | 기존 원본 (`3543:595165`), POL-SYS-003 규칙 3 기본값 None |
 | Case 1-1 | 검증 안내 메시지 | Invalid User ID or Password. Please check and try again. | 기존 원본 케이스 (`3543:595242` Case 1), 디스크립션 (3-1) 불일치 문구 |
-| Case 2-1 | Use SMTP Feature 선택 값 | Disable | 기존 원본 케이스 (`3543:595242` 두 번째 Case) |
-| Case 3-1 | Use SMTP Feature · Authentication Status 선택 값 | Enable · Disable | 요청자 (Q6의 답) |
+| Case 2-1 | Use SMTP Feature 스위치 | Off | 기존 원본 케이스 (`3543:595242` 두 번째 Case) |
+| Case 3-1 | Use SMTP Feature 스위치 · Authentication Status 선택 값 | On · Disable | 요청자 (Q6의 답) |
 
 ## 화면 표기 글자
 
@@ -170,8 +170,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | --- | --- | --- |
 | SMTP Setting | 화면 제목 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-303 |
 | Use SMTP Feature | 화면 1 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-304 |
-| Enable | 화면 1 · 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-INS-046 |
-| Disable | 화면 1 · 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-INS-047 |
+| Enable | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-INS-046 |
+| Disable | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-INS-047 |
 | SMTP Server | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-305 |
 | Port Number | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-307 |
 | SMTP Authentication | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-308 |
