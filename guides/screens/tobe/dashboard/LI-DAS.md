@@ -262,10 +262,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Running | 화면 4 · 케이스 Case 2-2 · 화면 3 (Test Status 요약) | LID-DAS-023 |
 | Not Initialized | 케이스 Case 2-1 · 화면 4 (장비 통합 상태 값) | LID-DAS-020 |
 | Initializing · Ready · Stopping · Partial Running · Paused · Error | 화면 4 · 5 (장비 통합 상태 · 장비 모듈 상태 값, 디스크립션 4 · 5. Not Initialized는 위 줄) | LID-DAS-021 · LID-DAS-022 · LID-DAS-024 · LID-DAS-025 · LID-DAS-026 · LID-EVT-037 |
-| Initialization in Progress | 케이스 Case 2-1 (진행 Popup) | LID-DAS-032 |
-| Please wait while the system is being initialized. | 케이스 Case 2-1 (진행 Popup) | LID-DAS-033 |
-| Run(Test) Is Being Stopped | 케이스 Case 2-2 (진행 Popup) | LID-DAS-034 |
-| System is stopping. Please wait. | 케이스 Case 2-2 (진행 Popup) | LID-DAS-035 |
+| Initialization in Progress | 케이스 Case 2-1 (진행 Popup) | LID-DAS-044 |
+| Please wait while the system is being initialized. | 케이스 Case 2-1 (진행 Popup) | LID-DAS-045 |
+| Run(Test) Is Being Stopped | 케이스 Case 2-2 (진행 Popup) | LID-DAS-046 |
+| System is stopping. Please wait. | 케이스 Case 2-2 (진행 Popup) | LID-DAS-047 |
 | Initialize | 화면 4-1 · 케이스 Case 2-1 | LID-DAS-006 |
 | Stop | 화면 4-1 · 케이스 Case 2-2 | LID-DAS-007 |
 | Instrument Status | 화면 5 | LID-DAS-008 |
@@ -281,7 +281,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Required Qty | 화면 6 · 케이스 Case 1-1 | LID-RUN-031 |
 | MB DWP · 5X GI-B(I) MOM · EM2 · RNase-free Water · GI-B(I) PC · Empty Standard Tube · 300 μL Tip · BB Tub · WB1 Tub · WB2 Tub · WB3 Tub · EB Tub | 화면 6 · 케이스 Case 1-1 (품목 이름) | LID-IVT-054 · LID-IVT-119 · LID-IVT-112 · LID-IVT-108 · (GI-B(I) PC는 5단계) · LID-IVT-071 · LID-IVT-056 · LID-IVT-059 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-063 |
 | MB Storage · Cold Storage · Trolley · Buffer Cartridge Storage · DWP Waste Bin · Liquid Waste Bottle · Waste Bin | 화면 6 · 7 · 케이스 Case 1-1 (Unit 이름) | LID-IVT-064 · LID-IVT-120 · LID-EVT-056 · LID-EVT-063 · LID-IVT-122 · LID-IVT-067 · LID-IVT-066 |
-| {n} rxns ({m} DWPs) · {n} rxns ({m} sets) · {n} ea ({m} racks) · {n} ea ({m} rack) · {n} rxns ({m} set) | 화면 6 · 케이스 Case 1-1 (n · m = 수량) | LID-DAS-037 · LID-DAS-038 · LID-DAS-039 · LID-DAS-040 · LID-DAS-041 · LID-DAS-042 · LID-DAS-043 |
+| {n} rxns ({m} DWPs) · {n} rxns ({m} sets) · {n} ea ({m} racks) · {n} ea ({m} rack) · {n} rxns ({m} set) | 화면 6 · 케이스 Case 1-1 (n · m = 수량) | LID-DAS-049 · LID-DAS-038 · LID-DAS-039 · LID-DAS-040 · LID-DAS-041 · LID-DAS-042 · LID-DAS-043 |
 | Waste Bin/Bottle Status | 화면 7 · 케이스 Case 1-1 · 1-2 | LID-IVT-010 |
 | Full | 화면 7 · 케이스 Case 1-1 · 1-2 | LID-DAS-030 |
 | Almost Full | 화면 7 · 케이스 Case 1-1 · 1-2 | LID-DAS-031 |
