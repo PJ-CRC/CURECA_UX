@@ -447,7 +447,8 @@ ${details(out)}
 방금 이 대화에서 「대기」로 돌려 둔 요청을 같은 대화에서 이어 간다. 새 세션이 아니니 규칙 문서 · 작업 기록 · 화면 MD를 다시 읽지 말고, 「진행 중」으로 바꾼 뒤 멈춘 곳부터 바로 이어라. 작업규칙이 사람에게 묻는 곳(「보류」 + ask)이나 끝까지 멈추지 않는다(requests-flow.md 「끊지 않고 이어 가기」). 처리 방식은 앞과 같다.${readHint()}${ctxHint()}${usageHint()}`;
 }
 // 뒤에서 도는 서브에이전트를 두고 끝낸 차례인지(답변 글로 본다): 「서브에이전트 4개가 나눠 그리는 중」 · 「끝나면 알림이 오니 그때 이어서」 등
-const BG_RE = /(서브에이전트|하위 에이전트|subagent)[^\n]{0,80}(그리는 중|진행 중|돌리는 중|작업 중|처리 중|기다리)|끝나면 (알림|결과)[^\n]{0,20}(오|받)|알림이 오(면|니)/i;
+//  넓힘(2026-12-11, STAgora J281): 「번역 4묶음이 실행 중이며, 결과가 오면 시트에 반영」 · 「끝나기를 기다리는 동안」은 걸리지 않아 세션이 닫혀 번역이 꺼졌다
+const BG_RE = /(서브에이전트|하위 에이전트|subagent|백그라운드|뒤에서|묶음|배치|에이전트)[^\n]{0,80}(그리는 중|진행 중|돌리는 중|작업 중|처리 중|실행 중|돌고 있|기다리)|끝나면 (알림|결과)[^\n]{0,20}(오|받)|알림이 오(면|니)|결과가 (오면|나오면|돌아오면|들어오면)|끝나기를 기다리|끝날 때까지 기다리|완료되면 (이어|반영|저장)/i;
 function makeBgWait(out) {
   return `[Workbench 요청 감시 — 서브에이전트 결과 받기]
 ${out}
@@ -461,6 +462,17 @@ function noteSnap(ids) {
   //  진척 없음으로 세션을 닫아 같은 요청을 새 세션이 규칙부터 다시 읽었다(R001 19:57 · 20:13, 한 번에 약 $2). 답이 늘었으면 진척 → 같은 세션에 「이어서 계속」
   for (const id of ids) { const x = rq.find((i) => i.id === id) || jb.find((i) => i.id === id); o[id] = x ? String(x.status || '') + '|' + String(x.note || '') + '|' + String(x.work || '') + '|' + (Array.isArray(x.replies) ? x.replies.length : 0) : ''; }
   return o;
+}
+// 차례가 끝났는데 아직 「진행 중」인 요청 · 작업(2026-12-11, STAgora J281): 정상 차례면 완료 · 보류 · 대기(나눠서 이어 가기)로 바꾸고 끝난다.
+//  「진행 중」 그대로면 일을 남긴 채 끝낸 것 - 세션을 닫으면 뒤에서 돌던 것이 꺼지고 10분 뒤 새 세션이 처음부터 다시 했다
+function stillRunning(ids) {
+  const rq = ((readJson(path.join(WB, 'edit_requests.json')) || {}).items || []).filter(Boolean), jb = ((readJson(path.join(WB, 'jobs.json')) || {}).items || []).filter(Boolean);
+  return ids.filter((id) => { const x = rq.find((i) => i.id === id) || jb.find((i) => i.id === id); return x && x.status === '진행 중'; });
+}
+function makeFinish(out, ids) {
+  return `[Workbench 요청 감시 — 끝내지 않은 차례]
+${out}
+방금 차례가 끝났는데 ${ids.join(', ')}이(가) 아직 「진행 중」이다. 감시는 차례가 끝나면 세션을 닫으므로, 이대로면 뒤에서 돌던 것(서브에이전트 · 백그라운드 명령)이 꺼지고 한 일도 남지 않는다. 이 차례 안에서 끝까지 해라: 뒤에서 돌린 것이 있으면 결과를 받고(이미 꺼졌으면 workbench/tmp의 중간 파일에서 이어서), 결과를 저장한 뒤 「완료」로 바꾼다. 한 차례에 다 못 하는 큰 일이면 지금까지 한 만큼 저장하고 note에 진행률(예: 404 / 1302행)과 이어 갈 곳을 적은 뒤 「대기」로 돌린다(나눠서 이어 가기). 사람에게 물을 것이 있으면 「보류」 + 질문. 어느 쪽이든 「진행 중」으로 두고 끝내지 않는다.${ctxHint()}${usageHint()}`;
 }
 function progressed(ids, before) { const now2 = noteSnap(ids); return ids.some((id) => now2[id] !== (before || {})[id]); }
 function waitingIds(ids) {
@@ -721,6 +733,16 @@ async function main() {
       save('working', '처리 중: ' + out.split('\n').join(' · ') + ' · 서브에이전트 결과 기다림' + mTxt + usTxt);
       r = await sendTurn(makeBgWait(out));
       log(`처리 끝 (ok ${r.ok}${r.ms ? ', ' + Math.round(r.ms / 1000) + '초' : ''}, 서브에이전트 기다림)\n${r.text}`);
+      if (r.ok && !r.cancelled && !r.dead) await saveRaw(S.turnIds || [], r.text);
+    }
+    // 끝내지 않은 차례(2026-12-11, STAgora J281): 답 글과 상관없이 그 요청 · 작업이 아직 「진행 중」이면 세션을 닫지 않고 끝까지 하라고 보낸다(2번까지)
+    for (let fw = 0; fw < 2 && S && r.ok && !r.cancelled && !r.dead && !exists(STOP); fw++) {
+      const run = stillRunning(S.turnIds || []);
+      if (!run.length) break;
+      log(`차례가 끝났는데 ${run.join(', ')}이(가) 아직 「진행 중」 — 세션을 닫지 않고 끝까지 하라고 보냄 (${fw + 1}/2)`);
+      save('working', '처리 중: ' + out.split('\n').join(' · ') + ' · 끝내지 않은 차례 이어서' + mTxt + usTxt);
+      r = await sendTurn(makeFinish(out, run));
+      log(`처리 끝 (ok ${r.ok}${r.ms ? ', ' + Math.round(r.ms / 1000) + '초' : ''}, 끝내지 않은 차례)\n${r.text}`);
       if (r.ok && !r.cancelled && !r.dead) await saveRaw(S.turnIds || [], r.text);
     }
     // 진척이 있었으면 「반복」으로 세지 않는다(2026-11-20): 「나눠서 이어 가기」(requests-flow.md)로 일을 하고 「대기」로 돌린 요청은
