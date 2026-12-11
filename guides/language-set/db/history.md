@@ -4120,3 +4120,9 @@
 | 2026-12-11 |  | ref: LID-TMG-021 | Sample Tracking | LI-SPT-01 / LI-SPT-02 / LI-SPT-03 | 변경 (표기 규칙) | Saves to the path set in System Settings | Saves to the path set in System Settings. | Test Order Tobe · UI 문구 대조 확정 11번 (ref 줄 같이) | Claude (정다예 요청) |
 | 2026-12-11 |  | ref: LID-STN-021 | Test Management | TI-TMG-01-P | 삭제 | Cancel |  | Test Order Tobe · UI 문구 대조 확정 10번: Resend 팝업 [Cancel] 버튼 뺌 (UI 기준) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-TMG-009 | Test Management | TI-TMG-01 / LI-TMG-01 | 변경 (삭제 → 사용) |  | All Sample Types | Test Order Tobe · UI 문구 대조 확정 9번: UI 1280 필터 패널 Dropdown 값 (UI 글자 All Sample Type → All Sample Types로 고쳐 맞춤) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-028 | Test Management | TI-TMG-02 / LI-TMG-02 | 변경 (표기 규칙) | 00h 00m | {h} h {m} m | Test Status Tobe · UI 문구 대조 확정 3번: UI 기준 시간 값 꼴, 독일어 {h} Std {m} Min, 나머지 네 언어 {h} h {m} m (ref 줄 Dashboard · Dashboard (All) · Information · Policy Setting 같이) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-032 | Test Management | TI-TMG-02 / LI-TMG-02 | 변경 (삭제 → 사용) |  | Start | Test Status Tobe · UI 문구 대조 확정 8번: Start Date/Time : → Start (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-033 | Test Management | TI-TMG-02 / LI-TMG-02 | 변경 (삭제 → 사용) |  | End | Test Status Tobe · UI 문구 대조 확정 8번: End Date/Time : → End (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-004 | Test Management | TI-TMG-02 / LI-TMG-02 | CID 삭제 | Start Date/Time |  | Test Status Tobe · UI 문구 대조 확정 8번: 화면은 Start (LID-TMG-032) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-005 | Test Management | TI-TMG-02 / LI-TMG-02 | CID 삭제 | End Date/Time |  | Test Status Tobe · UI 문구 대조 확정 8번: 화면은 End (LID-TMG-033) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-SPT-003 | Test Management | TI-TMG-02 / LI-TMG-02 | 삭제 | Progress |  | Test Status Tobe · UI 문구 대조 확정 5 · 9번: 화면에 Progress 글자 없음 (Processed / Total, Batch 카드 Progress 라벨 뺌) | Claude (정다예 요청) |
