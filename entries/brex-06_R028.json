@@ -34,7 +34,13 @@
     "free": true
   },
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-11T11:39:51+09:00",
+      "text": "R028은 「보류」로 두었고 Q1 ~ Q4에 답을 기다리고 있습니다. Figma는 아직 고치지 않았습니다. CURECA 작업규칙에서 1단계(요건 목록)를 확인받는 곳이라 여기서 멈췄습니다.\n\n**\"고른 적이 없는데 왜 선택했나\"에 대한 답 (note에 적음)**\n- **Workbench 쪽 원인:** 질문 카드는 처음부터 추천값을 골라 둡니다. 그래서 R027에 「언어만 비교해서 알려줘봐」라는 글만 보냈는데도 「Q1: Unit Code …」 줄이 함께 갔습니다(`pages/Figma_Workbench.html:2482` sendDraft). Claude는 그 줄을 고른 답으로 읽었습니다.\n- **Claude 쪽 잘못:** 글 내용과 Q1 답이 서로 맞지 않는데 확인하지 않았습니다. 또 R027에 「Unit Code가 언어셋 DB와 같음」이라고 적었는데 틀렸습니다. 언어셋 DB는 12-10에 이미 Unit Name으로(LID-STN-421도 Module Name으로) 바뀌어 있었습니다.\n- R027 답으로 Figma를 고치지 않았으니 되돌릴 것은 없습니다.\n- 추천값을 미리 골라 두는 동작은 Workbench를 고쳐야 합니다. 이 PC가 개발 PC라 개발 요청은 따로 남기지 않고 note에만 적었습니다.\n\n**1단계에서 한 일**\n- 작업 기록 `20261211-최고관리자-assay-pack-unit-name`을 만들고 요청에 연결했습니다.\n- 요건 1: TI-STN-08-P · LI-STN-08-P의 상세 패널(PCR 기획 프레임)에서 Storage Location Info 칸 이름을 Unit Code에서 Unit Name으로 바꿉니다. 케이스 프레임은 이미 Unit Name입니다.\n- 이 두 화면에 남아 있던 반영 대기 항목도 함께 물었습니다.\n  - Module Code를 Module Name으로 바꿀지: Q1. 추천은 「둘 다 바꿈」이고, 근거는 언어셋 DB와 고객 수정 표기입니다. 기획 Part.2 기획 프레임은 Module Code 그대로라는 점도 함께 적었습니다.\n  - File Info · Test Target Selectable 글자가 UI와 같은지: Q2 · Q3.\n- Q4는 이 요건 목록대로 2단계로 넘어갈지 묻는 질문입니다.\n- 겹치는 진행 중 작업은 없고, 영향 화면도 없습니다.\n- 2·3단계에서 볼 것으로 넘긴 것: 화면 MD 「화면 표기 글자」 표의 출처 칸과 머리말 figma 링크가 지금 Figma와 맞지 않습니다. 칸 이름을 Name으로 바꾸면 값 예시(코드명)를 UI 표기로 바꿀지도 확인해야 합니다.",
+      "cut": false
+    }
+  ],
   "work": "20261211-최고관리자-assay-pack-unit-name",
   "handoff": null,
   "prevNote": null,
