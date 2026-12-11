@@ -2,8 +2,8 @@
   "id": "brex-01_R027",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-11T11:35:12+09:00",
+  "status": "진행 중",
+  "at": "2026-12-11T11:36:37+09:00",
   "createdAt": "2026-12-11T11:30:32+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,33 +18,25 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=5970-2245&t=A24gth7iZYatL0sD-1\nhttps://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=5970-3641&t=A24gth7iZYatL0sD-1\n\n각각 UI 설계서야. 이것과도 비교해도 다른 점 찾아줘 그리고 나서 JKSB-R026 확인 필요 사항 이거 하나씩 나랑 해결해가자",
-  "note": "Q1을 더 풀어 설명했습니다. 같은 질문을 쉬운 말로 다시 올립니다(언어셋은 아직 고치지 않음).\n\n[답해 주실 것]\nQ1 번호가 겹친 Dashboard 언어셋 6줄 가운데 어느 쪽 번호를 바꿀까요?\n  - Dashboard 화면 쪽 6줄만 044 ~ 049로 바꿈 (추천, 아직 전달 전인 줄이라 바꿔도 받은 사람이 없음)\n      고르면: 진행 Popup 4문장 · GI-B(I) PC · rxns의 번호만 바뀝니다. Dashboard (All)과 038 ~ 043은 그대로 둡니다.\n  - Dashboard 화면 쪽 12줄을 모두 044 ~ 055로 바꿈\n      고르면: 12-02에 더한 12줄이 이어진 번호가 됩니다. 겹치지 않는 038 ~ 043(DWPs · sets · ea · racks · rack · set)까지 번호가 바뀝니다.\n  - Dashboard (All) 쪽 6줄을 바꿈\n      고르면: Edit Display Name 등 6줄 번호가 바뀝니다. 이미 언어셋 v0.05 엑셀로 전달된 번호라 받은 쪽도 고쳐야 합니다.\n  Language ID는 개발에서 화면 글자를 찾아 쓰는 열쇠라, 한 번호에 글자가 둘이면 화면에 다른 글자가 나오거나 엑셀로 뽑을 때 한 줄이 덮입니다. 아래 표처럼 LID-DAS-032 ~ 037 여섯 번호에 서로 다른 글자가 두 개씩 있습니다. 그래서 한쪽은 아직 쓰지 않은 번호로 옮겨야 합니다.\n  근거: language-set/db/dashboard.md 94 ~ 99줄 · dashboard-all.md 9 ~ 14 · 43 ~ 44줄 · history.md 3160 ~ 3165줄, README 「더함」(그 메뉴의 다음 번호)\n\n**[겹친 번호]**\n| 번호 | Dashboard 화면 (TI-DAS · LI-DAS) | Dashboard (All) 화면 (TI-ADS) |\n| --- | --- | --- |\n| LID-DAS-032 | Initialization in Progress | Edit Display Name |\n| LID-DAS-033 | Please wait while the system is being initialized. | Display Name |\n| LID-DAS-034 | Run(Test) Is Being Stopped | Change how this instrument appears on your dashboard. |\n| LID-DAS-035 | System is stopping. Please wait. | Enter |\n| LID-DAS-036 | GI-B(I) PC | Instrument Status&Info |\n| LID-DAS-037 | rxns | (Instrument Unit : ea) |\n\n**[어떻게 겹쳤나]**\n- Dashboard (All) 쪽: 11-17 언어셋 v0.05 엑셀(언어셋 담당)에서 들어온 번호. 이미 전달된 엑셀에 있음\n- Dashboard 쪽: 12-02 Dashboard 작업 5단계에서 새로 더한 12줄(032 ~ 043). README 규칙(그 메뉴의 다음 번호)대로 매겼는데, Dashboard와 Dashboard (All)이 같은 LID-DAS 번호를 함께 쓴다는 것을 놓쳐 031 다음인 032부터 붙였음. 항목 이력의 버전 칸이 비어 있어 아직 전달 버전에 들어가지 않은 줄\n- 지금 LID-DAS 번호는 043까지 쓰여 있어, 새 번호는 044부터\n- 화면 MD · 작업 기록 · Figma에는 이 번호를 쓴 곳이 없음. 어느 쪽을 골라도 언어셋 파일과 항목 이력만 고침\n\n**[이어서 할 것]** Q1 답을 받으면 언어셋을 고치고, 다음은 R026 C2(LNB TIOS · LIOS 표기) → C3(Alert · Confirm 범위 확인) → C4(화면 MD의 GI-B(I) PC 번호 채우기, Q1에서 정한 번호로) 순서로 하나씩 묻습니다. UI 설계서와 다른 점 보고는 앞 답변(이전 note)에 있습니다.\n규칙 점검: 작업규칙 「질문 · 자료 찾기」 · 「아직 새 문서가 없는 일(언어셋)」로 흐름(작업 기록) 없이 처리. 결정 전이라 언어셋은 고치지 않음\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "Q1 답(Dashboard 쪽 6줄 044 ~ 049) 반영 · C2 질문 준비 중\n\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "번호가 겹친 Dashboard 언어셋 6줄 가운데 어느 쪽 번호를 바꿀까요?",
-    "options": [
-      {
-        "label": "Dashboard 화면 쪽 6줄만 044 ~ 049로"
-      },
-      {
-        "label": "Dashboard 화면 쪽 12줄 모두 044 ~ 055로"
-      },
-      {
-        "label": "Dashboard (All) 쪽 6줄을 바꿈"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-11T11:34:38+09:00",
       "by": "서보경",
       "q": "Dashboard 언어셋에서 번호가 겹친 6줄을 어느 쪽 번호로 바꿀까요?",
       "text": "Q1: Dashboard 언어셋에서 번호가 겹친 6줄을 어느 쪽 번호로 바꿀까요? -> 좀더 설명해줘"
+    },
+    {
+      "at": "2026-12-11T11:36:27+09:00",
+      "by": "서보경",
+      "q": "번호가 겹친 Dashboard 언어셋 6줄 가운데 어느 쪽 번호를 바꿀까요?",
+      "text": "Q1: Dashboard 화면 쪽 6줄만 044 ~ 049로 바꿈"
     }
   ],
   "raws": [
@@ -62,8 +54,8 @@
   "work": "",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-11T11:32:47+09:00",
-    "text": "UI 설계서 TI-DAS · LI-DAS(5970:2245 · 5970:3641) 글자를 기획 화면(R026 대조 대상)과 언어셋에 비교했습니다. UI 설계서가 지금 기획 화면보다 앞선(이전) 내용으로 보이는 곳이 많습니다(Figma · 문서는 고치지 않음). 이어서 R026 확인 필요 C1 ~ C4를 하나씩 정합니다 — 이번은 C1입니다.\n\n[답해 주실 것]\nQ1 Dashboard 언어셋에서 번호가 겹친 6줄을 어느 쪽 번호로 바꿀까요?\n  - Dashboard 쪽 6줄만 새 번호(LID-DAS-044 ~ 049) (추천, 겹친 6줄만 바뀌고 나머지 038 ~ 043은 그대로)\n      고르면: dashboard.md의 진행 Popup 4줄 · GI-B(I) PC · rxns를 044 ~ 049로 바꾸고 항목 이력에 남깁니다.\n  - Dashboard 쪽 12줄 모두 새 번호(LID-DAS-044 ~ 055)\n      고르면: 12-02에 더한 12줄을 이어진 번호로 다시 매깁니다(038 ~ 043도 바뀜).\n  - Dashboard (All) 쪽 6줄을 새 번호로\n      고르면: 언어셋 v0.05부터 있던 Edit Display Name 등 6줄 번호를 바꿉니다(이미 전달된 엑셀 번호가 바뀜).\n  12-02 Dashboard 5단계에서 더한 LID-DAS-032 ~ 037이, 언어셋 v0.05(11-17)부터 Dashboard (All)에 있던 같은 번호와 겹쳤습니다. 화면 MD · 작업 기록에는 이 번호를 쓴 곳이 없어 언어셋 파일과 항목 이력만 고치면 됩니다.\n  근거: language-set/db/dashboard.md 94 ~ 99줄 · dashboard-all.md 9 ~ 14 · 43 ~ 44줄, README 「더함」(그 메뉴의 다음 번호)\n\n**[UI 설계서 ↔ 기획 화면 다른 점]** (두 프레임 같음, 다른 곳만 따로 적음)\n- 재고 영역 제목: UI 「Requirements for Run Completion」 → 기획 「Inventory Status」. 언어셋에서 Requirements… (LID-IVT-005)는 Dashboard에서 「삭제」, Inventory Status(LID-DAS-027) 사용\n- 독일어가 섞임: UI 재고 카드 2곳 「Erforderliche Menge」 → 영어 「Required Qty」(LID-RUN-031의 독일어 칸 글자)\n- 수량 단위 빠짐: UI 「384 (4 DWP)」 「270 (3 sets)」 「80 (2 racks)」 「75 (1 rack)」 「60 (1 set)」 → 기획 「380 rxns (4 DWPs)」 「270 rxns (3 sets)」 「80 ea (2 racks)」 「75 ea (1 rack)」 「60 rxns (1 set)」. UI에는 rxns · ea가 없고 DWP가 단수\n- 시약 이름 대문자: UI 「BB TUB, WB1 TUB …」 → 기획 「BB Tub, WB1 Tub …」\n- 모듈 이름: UI 「Prep Consumable Storage」 → 기획 · 언어셋 「Consumable Storage」(LID-COM-TRM-007). UI 「Sample Preparation」(Instrument Status 모듈) → 기획 · 언어셋 모듈명 「Sample Pre-treatment」(LID-COM-TRM-008, Sample Preparation은 검사 단계명 LID-COM-TRM-001)\n- 괄호 앞 띄어쓰기: UI 「High-throughput Extraction(1)」 「Prep Consumable Storage(1)」 「Flexible Extraction(1)」 「PCR Setup(1)」 → 기획 「… (1)」 띄어 씀\n- Test Status: UI 「Not tested」 → 기획 · 언어셋 「Not Tested」(LID-DAS-019). UI 「Total Batches 5」(콜론 없음) → 기획 「Total Batches : 3」. UI는 「Processed」 「Total」 「STAT」 「96」을 따로 둠 → 기획 「Processed / Total」 「(STAT 96)」\n- Test Status 단계별: UI는 진행률(100% · 95% …)만 → 기획은 「Running: 0 / Completed: 3,284 / Failed: 0」\n- 재고 영역: 기획의 「More」 버튼이 UI에 없음\n- Waste Bin/Bottle Status: UI 「Waste Bin」 → 기획 「DWP Waste Bin」(LID-IVT-122) 줄이 UI에 없음\n- Instrument Status: UI는 상태별 개수(Ready · Paused · Error · Open · Closed) → 기획은 모듈별 Status · Door Status · Event와 Event Tooltip. UI TI-DAS의 「Closed」는 언어셋 Dashboard에서 「삭제」(LID-EVT-043, 12-02)\n- TI-DAS와 LI-DAS 차이: TI-DAS에만 「Closed」와 모듈 하나(값 7 · 8 · 9)가 더 있음\n- UI에 없는 것(범위 밖으로 봄): GNB · LNB 글자(Top_Navigation에 글자 레이어 없음), Alert · Confirm · 진행 Popup(Case 프레임)\n\n**[같음]** Today’s Orders · Orders · Pending · In Progress · Completed · Test Status · Running · Remaining Time · Elapsed · Estimated Total · Failed · Nucleic Acid Extraction · PCR Setup · Plate Sealing · PCR · Insufficient · Low · MB DWP · Required Qty · Empty Standard Tube · 300 μL Tip · 5X GI-B(I) MOM … · Waste Bin/Bottle Status · Full · Almost Full · Liquid Waste Bottle · Instrument Status · Sample Storage · Universal PCR · Open\n\n**[이어서 할 것]** Q1 답을 받으면 언어셋을 고치고, 다음은 R026 C2(LNB TIOS · LIOS 표기) → C3(Alert · Confirm 범위 확인) → C4(화면 MD의 GI-B(I) PC ID 채우기, C1 결과 번호로) 순서로 하나씩 묻습니다. UI 설계서 다른 점 가운데 바꿀 것이 있으면 답에 적어 주세요(UI 설계서는 근거로 쓰지 않으니 기획 화면 · 언어셋은 그대로 둠).\n규칙 점검: 작업규칙 「질문 · 자료 찾기」 · 「아직 새 문서가 없는 일(언어셋)」로 흐름(작업 기록) 없이 처리. 기존 화면 근거는 UX 화면설계서만(work-rules 「늘 지키는 것」) — UI 설계서는 비교만 함\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
+    "at": "2026-12-11T11:35:12+09:00",
+    "text": "Q1을 더 풀어 설명했습니다. 같은 질문을 쉬운 말로 다시 올립니다(언어셋은 아직 고치지 않음).\n\n[답해 주실 것]\nQ1 번호가 겹친 Dashboard 언어셋 6줄 가운데 어느 쪽 번호를 바꿀까요?\n  - Dashboard 화면 쪽 6줄만 044 ~ 049로 바꿈 (추천, 아직 전달 전인 줄이라 바꿔도 받은 사람이 없음)\n      고르면: 진행 Popup 4문장 · GI-B(I) PC · rxns의 번호만 바뀝니다. Dashboard (All)과 038 ~ 043은 그대로 둡니다.\n  - Dashboard 화면 쪽 12줄을 모두 044 ~ 055로 바꿈\n      고르면: 12-02에 더한 12줄이 이어진 번호가 됩니다. 겹치지 않는 038 ~ 043(DWPs · sets · ea · racks · rack · set)까지 번호가 바뀝니다.\n  - Dashboard (All) 쪽 6줄을 바꿈\n      고르면: Edit Display Name 등 6줄 번호가 바뀝니다. 이미 언어셋 v0.05 엑셀로 전달된 번호라 받은 쪽도 고쳐야 합니다.\n  Language ID는 개발에서 화면 글자를 찾아 쓰는 열쇠라, 한 번호에 글자가 둘이면 화면에 다른 글자가 나오거나 엑셀로 뽑을 때 한 줄이 덮입니다. 아래 표처럼 LID-DAS-032 ~ 037 여섯 번호에 서로 다른 글자가 두 개씩 있습니다. 그래서 한쪽은 아직 쓰지 않은 번호로 옮겨야 합니다.\n  근거: language-set/db/dashboard.md 94 ~ 99줄 · dashboard-all.md 9 ~ 14 · 43 ~ 44줄 · history.md 3160 ~ 3165줄, README 「더함」(그 메뉴의 다음 번호)\n\n**[겹친 번호]**\n| 번호 | Dashboard 화면 (TI-DAS · LI-DAS) | Dashboard (All) 화면 (TI-ADS) |\n| --- | --- | --- |\n| LID-DAS-032 | Initialization in Progress | Edit Display Name |\n| LID-DAS-033 | Please wait while the system is being initialized. | Display Name |\n| LID-DAS-034 | Run(Test) Is Being Stopped | Change how this instrument appears on your dashboard. |\n| LID-DAS-035 | System is stopping. Please wait. | Enter |\n| LID-DAS-036 | GI-B(I) PC | Instrument Status&Info |\n| LID-DAS-037 | rxns | (Instrument Unit : ea) |\n\n**[어떻게 겹쳤나]**\n- Dashboard (All) 쪽: 11-17 언어셋 v0.05 엑셀(언어셋 담당)에서 들어온 번호. 이미 전달된 엑셀에 있음\n- Dashboard 쪽: 12-02 Dashboard 작업 5단계에서 새로 더한 12줄(032 ~ 043). README 규칙(그 메뉴의 다음 번호)대로 매겼는데, Dashboard와 Dashboard (All)이 같은 LID-DAS 번호를 함께 쓴다는 것을 놓쳐 031 다음인 032부터 붙였음. 항목 이력의 버전 칸이 비어 있어 아직 전달 버전에 들어가지 않은 줄\n- 지금 LID-DAS 번호는 043까지 쓰여 있어, 새 번호는 044부터\n- 화면 MD · 작업 기록 · Figma에는 이 번호를 쓴 곳이 없음. 어느 쪽을 골라도 언어셋 파일과 항목 이력만 고침\n\n**[이어서 할 것]** Q1 답을 받으면 언어셋을 고치고, 다음은 R026 C2(LNB TIOS · LIOS 표기) → C3(Alert · Confirm 범위 확인) → C4(화면 MD의 GI-B(I) PC 번호 채우기, Q1에서 정한 번호로) 순서로 하나씩 묻습니다. UI 설계서와 다른 점 보고는 앞 답변(이전 note)에 있습니다.\n규칙 점검: 작업규칙 「질문 · 자료 찾기」 · 「아직 새 문서가 없는 일(언어셋)」로 흐름(작업 기록) 없이 처리. 결정 전이라 언어셋은 고치지 않음\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
   },
   "uid": "JKSB-R027",
   "case": "",
