@@ -4087,3 +4087,4 @@
 | 2026-12-11 |  | LID-STN-006 | Inventory | LI-IVT-03-T-P / LI-IVT-04-T-P | 재사용 추가 |  | Items | Tobe · UI 문구 대조 확정 (Run) · UI 개수 라벨 (CID 추가) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-IVT-080 | Inventory | LI-IVT-04-T-P | 재사용 추가 |  | LB Tub (Prep) | Tobe · UI 문구 대조 확정 (Run) · UI 팝업 제목 자리 품목 이름 (CID 추가) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-IVT-075 | Inventory | LI-IVT-04-T-P | 재사용 삭제 | GI-V IC |  | Tobe · UI 문구 대조 확정 (Run) · 팝업 예시 품목을 LB Tub (Prep)로 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-EVT-015 | Event History | TI-EVT-P / LI-EVT-P | 추가 |  | Occurred Date | Event History Tobe · UI 문구 대조 확정 1번 (검색 영역 기간 필터 라벨, UI 기준) · 삭제 줄을 다시 씀 | Claude (서보경 요청) |
