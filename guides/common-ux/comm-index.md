@@ -283,9 +283,10 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - 맨 위 줄에 열 제목을 두고, 한 대상에 속한 세부 항목을 줄마다 비교하는 정보 카드
 - **조건**
   - 줄 수 1~10, 열 최대 4개 (첫 열 넓게)
-  - 필요 시 제목 아래 Tag, 줄 오른쪽 Status 아이콘 사용
+  - 필요 시 제목 오른쪽 Tag, 줄 오른쪽 Status 아이콘 사용 (2026-12-11 바꿈)
   - 필요 시 줄을 구분선으로 묶음 지어 나누고, 묶음마다 열 제목 줄을 둠 (2026-12-01 더함)
   - Button은 연관 정보를 팝업이나 다른 화면으로 이어 볼 때만 노출 (없으면 제목만)
+  - 고르면 옆 · 아래 상세가 바뀌는 카드는 지금 고른 카드를 Selected로 표시 (2026-12-11 더함)
 - **예시**
   - Run Preparation(Tips 상세 등)
 - **컴포넌트** (MD에만)
@@ -298,12 +299,13 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Button: 연관 정보를 팝업이나 다른 화면으로 이어 볼 때 켜고, 아니면 끔
   - Columns: 열 수 (조건 "열 최대 4개"). 묶음마다 열이 다르면 열이 가장 많은 묶음에 맞추고, 그 열이 없는 묶음은 열 제목 · 값 칸을 비움
   - 구분선: 한 카드의 줄이 묶음으로 나뉘어야 하면(예: 같은 Consumable이 서로 다른 유형의 Storage에 적재됨) 둘째 묶음부터 그 묶음 첫 줄이 Row n이면 속성 Divider n을 켜고(Row n 앞에 구분선과 Header Row n이 생김), Header Row n에 그 묶음의 열 제목을 씀. Item은 모든 묶음의 줄을 합한 수(조건 "줄 수 1~10")
-  - Tag: 제목 아래에 태그를 보여 줘야 하면 켜고, 아니면 끔. 컴포넌트 안 Header > Title Group > Tag(Square Text Badge)로, 따로 컴포넌트를 찾지 않음
+  - Tag: 제목 오른쪽에 태그를 보여 줘야 하면 켜고, 아니면 끔. 컴포넌트 안 Header > Title Group > Tag(Square Text Badge)로, 따로 컴포넌트를 찾지 않음
   - Status: 줄마다 상태 아이콘을 보여 줘야 하면 켜고, 아니면 끔. 컴포넌트 안 각 줄의 Status(Icon/Inventory Status)로, 속성 하나로 모든 줄을 함께 켜고 끔
+  - State: 고르면 옆 · 아래 상세가 바뀌는 카드에서 지금 고른 카드는 Selected, 나머지는 Default (2026-12-11 더함)
 - **가르는 법** (MD에만)
   - List Card ↔ Table Card: 항목명이 줄마다 왼쪽에 있으면 List Card, 열 제목이 맨 위 한 줄에 있으면 Table Card. 줄 수로 가르지 않음
   - Table Card ↔ Basic Table: 한 대상에 속한 세부 항목이면 Table Card, 화면의 조회 결과면 Basic Table. 놓인 자리 · 줄 수로 가르지 않음
-  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼이 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card. Tag는 둘 다 있으니 Tag로 가르지 않음 (2026-12-01)
+  - Table Card ↔ Header Table Card: 카드 제목 띠가 필요하면 Table Card(More 버튼은 필요할 때만 켬), 카드 제목을 첫 열 제목 자리에 두면 Header Table Card. Tag는 둘 다 있으니 Tag로 가르지 않음 (2026-12-01, 2026-12-11 바꿈)
 
 #### Type 3 Header Table Card
 
@@ -326,7 +328,7 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Status: 줄마다 상태 아이콘을 보여 줘야 하면 켜고, 아니면 끔. 켜면 맨 위 줄에 "Status" 칸이 함께 생김
   - State: 고르면 옆 · 아래 상세가 바뀌는 카드에서 지금 고른 카드는 Selected, 나머지는 Default
 - **가르는 법** (MD에만)
-  - Table Card ↔ Header Table Card: 카드 제목 띠 · More 버튼이 필요하면 Table Card, 카드 제목을 첫 열 제목 자리에 두고 띠 · 버튼이 필요 없으면 Header Table Card. Tag는 둘 다 있으니 Tag로 가르지 않음 (2026-12-01)
+  - Table Card ↔ Header Table Card: 카드 제목 띠가 필요하면 Table Card(More 버튼은 필요할 때만 켬), 카드 제목을 첫 열 제목 자리에 두면 Header Table Card. Tag는 둘 다 있으니 Tag로 가르지 않음 (2026-12-01, 2026-12-11 바꿈)
 
 ### COMM-5-f Chips
 
