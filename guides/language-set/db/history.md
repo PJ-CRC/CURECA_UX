@@ -4063,3 +4063,5 @@
 | 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 번역 수정 (Portuguese) | Controlo da Porta | Controlo da Door | Dashboard ref 줄이 v0.06 법인 검토 번역(Door 미번역) 이전 값으로 남아 있어 원본 LID-INS-007(Instrument) 번역에 맞춤 (요청자 확인: Door만 씀) | Claude (서보경 요청) |
 | 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 번역 수정 (Spanish) | Control de Puerta | Control de Door | Dashboard ref 줄이 v0.06 법인 검토 번역(Door 미번역) 이전 값으로 남아 있어 원본 LID-INS-007(Instrument) 번역에 맞춤 (요청자 확인: Door만 씀) | Claude (서보경 요청) |
 | 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 번역 수정 (French) | Contrôle de la door | Contrôle de la Door | Dashboard ref 줄이 v0.06 법인 검토 번역(Door 미번역) 이전 값으로 남아 있어 원본 LID-INS-007(Instrument) 번역에 맞춤 (요청자 확인: Door만 씀) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-INS-011 | Dashboard | LI-DAS | 변경 (ID 변경) | Door Control (LID-INS-007) | Door | Dashboard 5-2 버튼은 아이콘 + Door만 씀 (요청자 결정, 2026-12-11) · 삭제 줄을 다시 씀 | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 삭제 | Door Control |  | Dashboard 5-2 버튼을 LID-INS-011 Door로 바꿈 (요청자 결정, 2026-12-11) | Claude (서보경 요청) |

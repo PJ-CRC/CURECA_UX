@@ -23,7 +23,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 ---
 # TI-DAS Dashboard
 
-- T/L 차이: L-IOS(LI-DAS)에는 4-1 구동 컨트롤러([Initialize] · [Stop])와 5-2 [Door Control] 버튼이 더 있어 Event 표기 영역이 L에서는 5-3. Inventory Status · Waste Bin/Bottle Status · Today's Orders · Test Status는 같음. LNB · GNB 시스템 표시가 다름
+- T/L 차이: L-IOS(LI-DAS)에는 4-1 구동 컨트롤러([Initialize] · [Stop])와 5-2 [Door] 버튼이 더 있어 Event 표기 영역이 L에서는 5-3. Inventory Status · Waste Bin/Bottle Status · Today's Orders · Test Status는 같음. LNB · GNB 시스템 표시가 다름
 - 호출하는 화면: [TI-TMG-02] Test Status (3-1 [More] → 이동), [TI-INS-01-T] Instrument Overview Tab (5-1 [More] → 이동), [TI-IVT-01-T] Inventory Summary Tab (6-1 · 7-1 [More] → 이동)
 - 호출되는 곳: LNB > Dashboard, Dashboard(All)의 [Enter] (POL-COM-005)
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
