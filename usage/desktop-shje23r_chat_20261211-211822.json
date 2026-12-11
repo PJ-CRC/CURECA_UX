@@ -1,0 +1,30 @@
+{
+  "id": "desktop-shje23r_chat_20261211-211822",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T21:18:22+09:00",
+  "from": "2026-12-11T21:15:01+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Test Order_tobe(완료) - 대조중 진행하자",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 15
+  },
+  "calls": 15,
+  "input": 34,
+  "cacheWrite": 65007,
+  "cacheRead": 2664518,
+  "output": 16226,
+  "total": 2745785,
+  "usd": 1.3776
+}
