@@ -4035,3 +4035,17 @@
 | 2026-12-11 |  | LID-DAS-047 | Dashboard | LI-DAS | 변경 (ID 변경) | System is stopping. Please wait. (LID-DAS-035) | System is stopping. Please wait. | R027 Q1 (Dashboard (All) v0.05 LID-DAS-035과 번호 겹침, Dashboard 쪽을 다음 번호로) | Claude (서보경 요청) |
 | 2026-12-11 |  | LID-DAS-048 | Dashboard | TI-DAS / LI-DAS | 변경 (ID 변경) | GI-B(I) PC (LID-DAS-036) | GI-B(I) PC | R027 Q1 (Dashboard (All) v0.05 LID-DAS-036과 번호 겹침, Dashboard 쪽을 다음 번호로) | Claude (서보경 요청) |
 | 2026-12-11 |  | LID-DAS-049 | Dashboard | TI-DAS / LI-DAS | 변경 (ID 변경) | rxns (LID-DAS-037) | rxns | R027 Q1 (Dashboard (All) v0.05 LID-DAS-037과 번호 겹침, Dashboard 쪽을 다음 번호로) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-SPT-023 | Statistical Analysis | TI-STA-06-01 | 재사용 추가 |  | Total | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-EVT-005 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 | 재사용 추가 |  | Instrument | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-EVT-048 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 | 재사용 추가 |  | Sample Storage | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-EVT-049 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 | 재사용 추가 |  | Consumable Storage | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-EVT-050 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 | 재사용 추가 |  | Sample Pre-treatment | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-EVT-051 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 | 재사용 추가 |  | High-throughput Extraction | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (신규 · DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-EVT-052 | Statistical Analysis | TI-STA-05-01 | 재사용 추가 |  | Flexible Extraction | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-SPT-026 | Statistical Analysis | TI-STA-05-01 | 재사용 추가 |  | PCR Setup | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (신규) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-SPT-032 | Statistical Analysis | TI-STA-05-01 | 재사용 추가 |  | Plate Sealing | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-EVT-053 | Statistical Analysis | TI-STA-05-01 | 재사용 추가 |  | Universal PCR | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-EVT-058 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 | 재사용 추가 |  | M9600 | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (신규 · DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-EVT-059 | Statistical Analysis | TI-STA-05-01 | 재사용 추가 |  | STARlet | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-INS-058 | Statistical Analysis | TI-STA-05-01 | 재사용 추가 |  | Sealer | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | ref: LID-EVT-060 | Statistical Analysis | TI-STA-05-01 | 재사용 추가 |  | CFX96 | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
