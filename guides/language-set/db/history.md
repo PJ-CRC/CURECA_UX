@@ -4056,3 +4056,5 @@
 | 2026-12-11 |  | LID-STN-363 | Assay Pack Setting | LI-STN-08-P | 재사용 추가 |  | File Type | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) (CID 추가) | Claude (최고관리자 작업) |
 | 2026-12-11 |  | LID-STN-370 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 변경 (표기 규칙) | Select Date Range | Select date range | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) | Claude (최고관리자 작업) |
 | 2026-12-11 |  | LID-STN-370 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 재사용 추가 |  | Select date range | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) (CID 추가) | Claude (최고관리자 작업) |
+| 2026-12-11 |  | LID-IVT-027 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 추가 |  | Fill Level | Tobe · UI 문구 대조 확정 (Inventory Waste 항목 이름) · 삭제 줄을 다시 씀 | Claude (최고관리자 요청) |
+| 2026-12-11 |  | LID-IVT-160 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 추가 |  | Prev | Tobe · UI 문구 대조 확정 (Inventory Status · Waste 페이지 이동) | Claude (최고관리자 요청) |

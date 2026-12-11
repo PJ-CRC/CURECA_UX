@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), Inventory T-IOS 다시 그리기 반영 (2026-11-27, R009). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 225개, 사용 202개 · 삭제 23개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), Inventory T-IOS 다시 그리기 반영 (2026-11-27, R009). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). Fill Level 다시 씀 · Prev 추가 (2026-12-11, Tobe · UI 대조). 행 226개, 사용 197개 · 삭제 29개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@
 | LID-DAS-030 | ref | 사용 | AI 번역 | T/L | txt | Full | 가득 참 | Voll | Cheio | Lleno | Pieno | Plein | LID-COM-SCD-035 | 폐기물 상태값 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-05-T / LI-IVT-05-T |
 | LID-DAS-031 | ref | 사용 | AI 번역 | T/L | txt | Almost Full |  | Fast voll | Quase Cheio | Casi Lleno | Quasi Pieno | Presque plein | LID-COM-SCD-036 | 폐기물 상태값 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-05-T / LI-IVT-05-T |
 | LID-RUN-060 | ref | 사용 | AI 번역 | T/L | txt | Fill Level(%) |  | Füllstand(%) | Nível de Enchimento(%) | Nivel de Llenado(%) | Livello di Riempimento(%) | Niveau de remplissage(%) |  | 폐기물 적재율 컬럼 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-05-T / LI-IVT-05-T |
-| LID-IVT-027 |  | 삭제 | 법인 검토 완료 | T/L | txt | Fill Level |  | Füllstand | Nível de Preenchimento | Nivel de Llenado | Livello di Riempimento | Niveau de remplissage |  | Fill Level(%)로 대체 | Inventory | TI-IVT-05-T / LI-IVT-05-T |
+| LID-IVT-027 |  | 사용 | 법인 검토 완료 | T/L | txt | Fill Level |  | Füllstand | Nível de Preenchimento | Nivel de Llenado | Livello di Riempimento | Niveau de remplissage |  | Waste 항목 이름 (Summary). TI · LI-IVT-05-T는 Fill Level(%) | Inventory | TI-IVT-01-T / LI-IVT-01-T |
 | LID-RUN-033 | ref | 사용 | 법인 검토 완료 | T/L | btn | Refresh | 새로고침 | Aktualisieren | Atualizar | Actualizar | Aggiorna | Actualiser | LID-COM-BTN-005 | 새로고침 버튼 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-02-T / LI-IVT-02-T / TI-IVT-03-T / LI-IVT-03-T / TI-IVT-04-T / LI-IVT-04-T / TI-IVT-05-T / LI-IVT-05-T |
 | LID-IVT-012 |  | 사용 | 법인 검토 완료 | T/L | title | Overview by Module | 모듈별 개요 | Übersicht nach Modul | Visão Geral por Módulo | Vista General por Módulo | Panoramica per Modulo | Vue d'ensemble par module |  | 영역 타이틀 | Inventory | TI-IVT-02-T / LI-IVT-02-T |
 | LID-IVT-013 |  | 사용 | 법인 검토 완료 | T/L | txt | Displays total inventory aggregated across all modules. Select a module to view its individual stock details. | 모든 모듈의 재고를 집계하여 표시합니다. 모듈을 선택하면 해당 모듈의 상세 재고를 확인할 수 있습니다. | Zeigt den Gesamtbestand aller Module. Modul auswählen, um dessen Bestandsdetails anzuzeigen. | Exibe o inventário total agregado de todos os módulos. Selecione um módulo para ver os detalhes de stock. | Muestra el inventario total acumulado de todos los módulos. Seleccione un módulo para ver sus detalles de existencias individuales. | Mostra l'inventario totale aggregato di tutti i moduli. Seleziona un modulo per visualizzarne i dettagli delle scorte. | Affiche l'inventaire total agrégé de tous les modules. Sélectionnez un module pour voir ses détails de stock. |  | 툴팁 | Inventory | TI-IVT-02-T / LI-IVT-02-T |
@@ -231,6 +231,7 @@
 | LID-IVT-157 |  | 사용 | AI 번역 | T | txt | Sufficient(enough stock) |  | Ausreichend (genügend Bestand) | Suficiente (stock suficiente) | Suficiente (stock suficiente) | Sufficiente (scorte sufficienti) | Suffisant (stock suffisant) |  | Tooltip 재고 상태 | Inventory | TI-IVT-03-T / TI-IVT-04-T |
 | LID-IVT-158 |  | 사용 | AI 번역 | T | txt | Low(partial shortage) |  | Niedrig (teilweiser Mangel) | Baixo (falta parcial) | Bajo (falta parcial) | Basso (carenza parziale) | Faible (manque partiel) |  | Tooltip 재고 상태 | Inventory | TI-IVT-03-T / TI-IVT-04-T |
 | LID-IVT-159 |  | 사용 | AI 번역 | T | txt | Insufficient(no stock). |  | Unzureichend (kein Bestand). | Insuficiente (sem stock). | Insuficiente (sin stock). | Insufficiente (nessuna scorta). | Insuffisant (aucun stock). |  | Tooltip 재고 상태 | Inventory | TI-IVT-03-T / TI-IVT-04-T |
+| LID-IVT-160 |  | 사용 | AI 번역 | T/L | btn | Prev |  | Zurück | Anterior | Anterior | Indietro | Précédent |  | 페이지 이동 (Inventory Status · Waste). Next는 LID-RUN-025 | Inventory | TI-IVT-01-T / LI-IVT-01-T |
 
 ## 변경 이력
 
@@ -240,3 +241,4 @@
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 46칸 채움(그중 공통 글자로 3칸) (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-12-02 | 표기 규칙 2: LID-IVT-009 · ref LID-DAS-009 문장 끝 마침표 (작업 기록 20261130-서보경-dashboard 5단계) | 작업 기록 20261130-서보경-dashboard (서보경, R004) |
+| 2026-12-11 | Tobe · UI 문구 대조 확정 반영: LID-IVT-027 Fill Level 다시 씀(삭제 → 사용, CID TI · LI-IVT-01-T), LID-IVT-160 Prev 추가 (`db/history.md` 항목 이력) | 사용자 요청 (최고관리자) |
