@@ -2,11 +2,11 @@
   "id": "brex-06_R028",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-11T11:39:38+09:00",
+  "status": "대기",
+  "at": "2026-12-11T12:58:58+09:00",
   "createdAt": "2026-12-11T11:33:57+09:00",
   "by": "최고관리자",
-  "doneBy": "Claude",
+  "doneBy": "최고관리자",
   "pc": "BREX_06",
   "reqId": "R028",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,22 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "기획 Part.2 Unit Name으로 해야해\n그리고 내가 고른적이 없는데 왜 선택한거지?",
-  "note": "케이스 1 · 1단계 · 20261211-최고관리자-assay-pack-unit-name - 요건 목록을 정리했습니다. 답을 주시면 2단계로 넘어갑니다.\n\n**[왜 Unit Code로 정해졌나요]**\n- 원인: R027에 「언어만 비교해서 알려줘봐」라고 적어 보내실 때, Workbench가 질문 카드에 미리 골라 둔 추천값(Unit Code)을 「Q1: Unit Code …」 줄로 함께 보냈습니다. 추천값을 처음부터 골라 두고, 글만 적어 보내도 그 값을 함께 보내게 되어 있습니다 (Figma_Workbench.html sendDraft). Claude는 그 줄을 고르신 답으로 읽었습니다.\n- Claude 잘못도 있습니다: 적으신 글(언어만 비교)과 Q1 답이 맞지 않는데 확인하지 않았고, 「Unit Code가 언어셋 DB LID-STN-422와 같음」이라고 적었는데 틀렸습니다. 언어셋 DB는 2026-12-10에 이미 「Unit Name」(LID-STN-421도 「Module Name」)으로 바뀌어 있었습니다.\n- R027 답으로 Figma는 고치지 않아 되돌릴 것은 없습니다.\n- 추천값을 미리 골라 두는 것은 Workbench 수정이 필요합니다 (고친 값만 보내기 등 - 개발 쪽에서 볼 것).\n\n**[1단계] 요건 목록을 확인해 주세요**\n\n**1. 요건 목록**\n- 요건 1. Assay Pack File Details 상세 패널 Storage Location Info 칸 이름 「Unit Code」 → 「Unit Name」\n  - 흐름: 언어셋 DB 글자에 화면을 맞춤 (화면 글자만 바뀜), UI팀 작업 대상\n  - Assay Pack File Details (TI-STN-08-P) · 케이스 1(작업방 화면 고침) · 고침\n  - Assay Pack File Details (LI-STN-08-P) · 케이스 1 · 함께 고침 (두 화면에 같은 칸)\n  - 고칠 곳: 두 화면의 기획 프레임(PCR 패널) 한 곳씩. 케이스 프레임(Case 2-1 ~ 4-1)은 이미 Unit Name\n- 지나가는 단계: 1 → 2 → 3 → 4 → 5\n\n**2. 찾았지만 대상 아님**\n- Instrument Details (LI-INS-01-P) 2-2 「Door Unit Name」 - 이름만 비슷하고 다른 항목\n\n**3. 영향 화면** - 없음. 「Unit Code」 글자로 화면 MD를 찾았으나 이 두 화면뿐\n\n**4. 겹치는 다른 작업** - 없음\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ1 기획 프레임 Storage Location Info의 「Module Code」도 「Module Name」으로 바꿀까요?\n  - 둘 다 바꿈 (추천, 언어셋 DB · 고객 수정 표기와 같음)\n      고르면: Module Name · Unit Name\n  - Unit Name만 바꿈\n      고르면: Module Code · Unit Name (기획 Part.2 기획 프레임과 같음)\n  - 이번엔 안 함\n      고르면: Unit Name만 바꾸고, Module Code 항목은 반영 대기로 남김\n  반영 대기 항목에 둘이 함께 올라 있습니다. 언어셋 DB는 2026-12-10에 Module Name · Unit Name으로 바뀌었고, 케이스 프레임도 Module Name · Unit Name입니다. 기획 Part.2 기획 프레임은 Module Code · Unit Name입니다.\n  근거: TI-STN-08-P-R03 · LI-STN-08-P-R02 · LID-STN-421 · LID-STN-422 · J204\n\nQ2 Assay Pack File Details (TI-STN-08-P · LI-STN-08-P) 패널 묶음 제목 「File Info」가 UI에서도 같은가요?\n  - 화면 글자가 맞음\n      고르면: File Info 그대로\n  - UI 확정 글자를 적음\n      고르면: 적어 주신 글자로 화면 · 언어셋 English를 고침\n  - 이번엔 안 함\n      고르면: 반영 대기로 남김\n  언어셋 DB 줄이 AI 번역 상태라 UI 확정 글자와 맞춰 보지 않았습니다. 같은 자리의 법인 검토 완료 글자는 없습니다.\n  근거: TI-STN-08-P-R02 · LI-STN-08-P-R01 · LID-STN-438\n\nQ3 Assay Pack File Details (TI-STN-08-P · LI-STN-08-P) PCR 항목 이름 「Test Target Selectable」이 UI에서도 같은가요?\n  - 화면 글자가 맞음\n      고르면: Test Target Selectable 그대로\n  - UI 확정 글자를 적음\n      고르면: 적어 주신 글자로 화면 · 언어셋 English를 고침\n  - 이번엔 안 함\n      고르면: 반영 대기로 남김\n  Q2와 같은 반영 대기 항목입니다. 같은 자리의 법인 검토 완료 글자는 없습니다.\n  근거: TI-STN-08-P-R02 · LI-STN-08-P-R01 · LID-STN-439\n\nQ4 위 요건 목록과 흐름대로 진행할까요?\n  - 이대로 진행 (2단계로)\n      고르면: 2단계(근거 확인)로 넘어가 이어서 화면을 고칩니다\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 요건 목록을 고칩니다\n\n규칙 점검: 1단계 절차 1 ~ 5 지킴 (마침 점검은 답을 받은 뒤)\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q1 ~ Q4에 답해 주세요",
-    "options": [
-      {
-        "label": "추천대로 진행"
-      }
-    ],
-    "free": true
-  },
-  "replies": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-11T12:58:58+09:00",
+      "by": "최고관리자",
+      "q": "Q1 ~ Q4에 답해 주세요",
+      "text": "Q1: 둘 다 바꿈\nQ2: 화면 글자가 맞음\nQ3: 화면 글자가 맞음\nQ4: 이대로 진행 (2단계로)"
+    }
+  ],
   "raws": [
     {
       "at": "2026-12-11T11:39:51+09:00",
@@ -43,7 +42,10 @@
   ],
   "work": "20261211-최고관리자-assay-pack-unit-name",
   "handoff": null,
-  "prevNote": null,
+  "prevNote": {
+    "at": "2026-12-11T11:39:38+09:00",
+    "text": "케이스 1 · 1단계 · 20261211-최고관리자-assay-pack-unit-name - 요건 목록을 정리했습니다. 답을 주시면 2단계로 넘어갑니다.\n\n**[왜 Unit Code로 정해졌나요]**\n- 원인: R027에 「언어만 비교해서 알려줘봐」라고 적어 보내실 때, Workbench가 질문 카드에 미리 골라 둔 추천값(Unit Code)을 「Q1: Unit Code …」 줄로 함께 보냈습니다. 추천값을 처음부터 골라 두고, 글만 적어 보내도 그 값을 함께 보내게 되어 있습니다 (Figma_Workbench.html sendDraft). Claude는 그 줄을 고르신 답으로 읽었습니다.\n- Claude 잘못도 있습니다: 적으신 글(언어만 비교)과 Q1 답이 맞지 않는데 확인하지 않았고, 「Unit Code가 언어셋 DB LID-STN-422와 같음」이라고 적었는데 틀렸습니다. 언어셋 DB는 2026-12-10에 이미 「Unit Name」(LID-STN-421도 「Module Name」)으로 바뀌어 있었습니다.\n- R027 답으로 Figma는 고치지 않아 되돌릴 것은 없습니다.\n- 추천값을 미리 골라 두는 것은 Workbench 수정이 필요합니다 (고친 값만 보내기 등 - 개발 쪽에서 볼 것).\n\n**[1단계] 요건 목록을 확인해 주세요**\n\n**1. 요건 목록**\n- 요건 1. Assay Pack File Details 상세 패널 Storage Location Info 칸 이름 「Unit Code」 → 「Unit Name」\n  - 흐름: 언어셋 DB 글자에 화면을 맞춤 (화면 글자만 바뀜), UI팀 작업 대상\n  - Assay Pack File Details (TI-STN-08-P) · 케이스 1(작업방 화면 고침) · 고침\n  - Assay Pack File Details (LI-STN-08-P) · 케이스 1 · 함께 고침 (두 화면에 같은 칸)\n  - 고칠 곳: 두 화면의 기획 프레임(PCR 패널) 한 곳씩. 케이스 프레임(Case 2-1 ~ 4-1)은 이미 Unit Name\n- 지나가는 단계: 1 → 2 → 3 → 4 → 5\n\n**2. 찾았지만 대상 아님**\n- Instrument Details (LI-INS-01-P) 2-2 「Door Unit Name」 - 이름만 비슷하고 다른 항목\n\n**3. 영향 화면** - 없음. 「Unit Code」 글자로 화면 MD를 찾았으나 이 두 화면뿐\n\n**4. 겹치는 다른 작업** - 없음\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ1 기획 프레임 Storage Location Info의 「Module Code」도 「Module Name」으로 바꿀까요?\n  - 둘 다 바꿈 (추천, 언어셋 DB · 고객 수정 표기와 같음)\n      고르면: Module Name · Unit Name\n  - Unit Name만 바꿈\n      고르면: Module Code · Unit Name (기획 Part.2 기획 프레임과 같음)\n  - 이번엔 안 함\n      고르면: Unit Name만 바꾸고, Module Code 항목은 반영 대기로 남김\n  반영 대기 항목에 둘이 함께 올라 있습니다. 언어셋 DB는 2026-12-10에 Module Name · Unit Name으로 바뀌었고, 케이스 프레임도 Module Name · Unit Name입니다. 기획 Part.2 기획 프레임은 Module Code · Unit Name입니다.\n  근거: TI-STN-08-P-R03 · LI-STN-08-P-R02 · LID-STN-421 · LID-STN-422 · J204\n\nQ2 Assay Pack File Details (TI-STN-08-P · LI-STN-08-P) 패널 묶음 제목 「File Info」가 UI에서도 같은가요?\n  - 화면 글자가 맞음\n      고르면: File Info 그대로\n  - UI 확정 글자를 적음\n      고르면: 적어 주신 글자로 화면 · 언어셋 English를 고침\n  - 이번엔 안 함\n      고르면: 반영 대기로 남김\n  언어셋 DB 줄이 AI 번역 상태라 UI 확정 글자와 맞춰 보지 않았습니다. 같은 자리의 법인 검토 완료 글자는 없습니다.\n  근거: TI-STN-08-P-R02 · LI-STN-08-P-R01 · LID-STN-438\n\nQ3 Assay Pack File Details (TI-STN-08-P · LI-STN-08-P) PCR 항목 이름 「Test Target Selectable」이 UI에서도 같은가요?\n  - 화면 글자가 맞음\n      고르면: Test Target Selectable 그대로\n  - UI 확정 글자를 적음\n      고르면: 적어 주신 글자로 화면 · 언어셋 English를 고침\n  - 이번엔 안 함\n      고르면: 반영 대기로 남김\n  Q2와 같은 반영 대기 항목입니다. 같은 자리의 법인 검토 완료 글자는 없습니다.\n  근거: TI-STN-08-P-R02 · LI-STN-08-P-R01 · LID-STN-439\n\nQ4 위 요건 목록과 흐름대로 진행할까요?\n  - 이대로 진행 (2단계로)\n      고르면: 2단계(근거 확인)로 넘어가 이어서 화면을 고칩니다\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 요건 목록을 고칩니다\n\n규칙 점검: 1단계 절차 1 ~ 5 지킴 (마침 점검은 답을 받은 뒤)\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서"
+  },
   "uid": "BC4T-R028",
   "case": "",
   "takeover": null
