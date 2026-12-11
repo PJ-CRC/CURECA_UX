@@ -4,7 +4,7 @@
   "reqId": "R028",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-11T13:06:52+09:00",
+  "at": "2026-12-11T13:07:25+09:00",
   "from": "2026-12-11T11:34:45+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -16,15 +16,15 @@
   "nodeId": "",
   "text": "기획 Part.2 Unit Name으로 해야해\n그리고 내가 고른적이 없는데 왜 선택한거지?",
   "models": {
-    "claude-opus-5-5": 86
+    "claude-opus-5-5": 89
   },
-  "calls": 86,
-  "input": 166,
-  "cacheWrite": 458673,
-  "cacheRead": 13561235,
-  "output": 73900,
-  "total": 14093974,
-  "usd": 7.8603,
+  "calls": 89,
+  "input": 173,
+  "cacheWrite": 465877,
+  "cacheRead": 14453702,
+  "output": 77099,
+  "total": 14996851,
+  "usd": 8.1604,
   "status": "보류",
   "workMin": 11,
   "stats": {
