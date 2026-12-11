@@ -29,7 +29,7 @@ replaced_by:
 2. IC와 PK Tube는 다른 구성품과 Barcode 체계가 달라, 같은 박스에서 나온 것임을 데이터로 묶기 위해 Lot을 구성함.
 3. Universal Cartridge Kit는 EB Tub, MB Tube, PK Tube를 모두 스캔해야 [Done]이 활성화됨. PCR Reagent Kit는 PCR box와 IC Tube를 모두 스캔해야 [Done]이 활성화됨.
 4. 이번 작업에서 이미 스캔한 Reagent를 다시 스캔하면 MS_Alert_002, 만료된 Reagent는 MS_Alert_003, 폐기된 Reagent는 MS_Alert_004, 이미 Lot을 구성한 Reagent는 MS_Alert_005를 보여 줌. 단, Lot을 구성한 PCR box를 다시 스캔하면(LI-TSS-LTG-02-01) MS_Confirm_030으로 Lot을 다시 구성할지 묻고, [OK]면 기존 Lot 구성을 풀고 스캔 가이드로 이동함([Done]에서 반영).
-5. IC Tube가 없는 PCR box는 Lot 없이 Load PCR Reagents에서 바로 적재함 (Lot을 맞추지 않아도 MS_Alert_024를 보여 주지 않음). Group Lots에서 이 PCR box를 스캔했을 때 보여 주던 MS_Alert_006은 없앰.
+5. IC Tube가 없는 PCR box는 Lot 없이 Load PCR Reagents에서 바로 적재함 (Lot을 맞추지 않아도 MS_Alert_024를 보여 주지 않음).
 6. Lot을 구성한 PK/IC Tube와 PCR box만 Load PK/IC Tubes, Load PCR Reagents에서 적재할 수 있음 (POL-MAT-008 규칙 4).
 7. [Done]에서 Lot과 그 구성품 데이터를 함께 저장하며, 저장에 실패하면 MS_Alert_032를 보여 줌 (POL-MAT-002).
 8. 조합 검사에서 같은 IC를 쓰더라도 처음 구성할 때는 Reagent 박스마다 IC를 모두 구성함. 단, 실제 Run에서 Sample 하나에 RP 조합 검사를 할 때는 RP1 박스의 RP-V IC를 RP2·RP3 검사의 IC 대신 쓸 수 있음.
