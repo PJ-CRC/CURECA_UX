@@ -2,8 +2,8 @@
   "id": "brex-01_R027",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-11T13:02:33+09:00",
+  "status": "보류",
+  "at": "2026-12-11T13:03:16+09:00",
   "createdAt": "2026-12-11T11:30:32+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=5970-2245&t=A24gth7iZYatL0sD-1\nhttps://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=5970-3641&t=A24gth7iZYatL0sD-1\n\n각각 UI 설계서야. 이것과도 비교해도 다른 점 찾아줘 그리고 나서 JKSB-R026 확인 필요 사항 이거 하나씩 나랑 해결해가자",
-  "note": "GI-B(I) 고유명사 문서 확인 중\n\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "네, GI-B(I) PC는 고유명사 문서에 있습니다(번역하지 않는 말로 등록). R026 C4(Q4)를 다시 골라 주세요.\n\n[답해 주실 것]\nQ4 Dashboard 화면 MD 표에서 비어 있는 GI-B(I) PC 번호를 LID-DAS-048로 채울까요?\n  - LID-DAS-048로 채움 (추천, 이미 고유명사 줄을 가리키는 Dashboard 번호)\n      고르면: TI-DAS · LI-DAS 화면 MD 「화면 표기 글자」 표의 「(GI-B(I) PC는 5단계)」를 LID-DAS-048로 바꾸고 이 요청을 닫습니다.\n  - 지금처럼 비워 둠\n      고르면: 화면 MD는 그대로 두고 이 요청을 닫습니다.\n  LID-DAS-048은 고유명사 줄(LID-COM-TRM-126)을 참조하고 다섯 언어 칸이 모두 「-」(미번역)라, 채워도 번역이 생기지 않습니다. 같은 표의 5X GI-B(I) MOM도 고유명사를 참조하는 번호(LID-IVT-119)로 적혀 있습니다.\n  근거: screens/tobe/dashboard/TI-DAS.md 208줄 · LI-DAS.md 282줄, language-set/db/dashboard.md LID-DAS-048, db/common.md LID-COM-TRM-126\n\n**[질문 답 — GI-B(I) PC가 고유명사 문서에 있나]**\n- 있습니다. 언어셋 공통 파일 「A. 고유명사 / 용어집」에 `LID-COM-TRM-126 GI-B(I) PC` · 번역 여부 「미번역」 · 법인 검토 완료 · 맥락 「시약 구성품 정보」로 있습니다.\n- 같은 시약(Allplex™ GI-Bacteria(I) Assay, LID-COM-TRM-096)의 구성품 5X GI-B(I) MOM(TRM-123) · GI-BP IC(TRM-127)도 모두 미번역 고유명사입니다.\n- 기준데이터 PCR 시약 목록(pcr-reagents.csv)에도 GI-B(I) PC가 이 시약의 PC 구성품으로 있습니다.\n- Dashboard 언어셋 LID-DAS-048은 이 고유명사 줄을 「참조 시트」로 가리키고 다섯 언어 칸이 모두 「-」입니다.\n\n**[이어서 할 것]** Q4 답을 받으면 반영하고 이 요청을 「완료」로 닫습니다.\n규칙 점검: 작업규칙 「질문 · 자료 찾기」 · 「아직 새 문서가 없는 일(언어셋)」로 흐름(작업 기록) 없이 처리. 이번 차례는 문서만 확인, 고친 파일 없음\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q4 Dashboard 화면 MD 표에서 비어 있는 GI-B(I) PC 번호를 LID-DAS-048로 채울까요?",
+    "options": [
+      {
+        "label": "LID-DAS-048로 채움"
+      },
+      {
+        "label": "지금처럼 비워 둠"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-11T11:34:38+09:00",
