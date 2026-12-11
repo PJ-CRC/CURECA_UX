@@ -167,3 +167,4 @@
 | - | 2026-12-11 | Information / Run Report | 텍스트 변경: • (2-1) 목록 [View] 열 제목 Details 추가 (LID-STN-012) | - | TI-INF-03-01 | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준) |
 | - | 2026-12-11 | Information / Run Report | 텍스트 변경: • (0) 모든 페이지 아래 저작권 문구 © Seegene Inc. All rights reserved. 추가 (LID-LOG-009) • (4-3) Instrument Events ( Error / Warning ) — Error · Warning은 따로 번역되는 글자로 정리 (표기 그대로) | - | TI-INF-03-02 | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준 · 분리) |
 | - | 2026-12-11 | Setting / SMTP Setting | 텍스트 변경: • (1) Use SMTP Feature 라디오(Enable · Disable) → 스위치(On · Off, COMM-5-q Switch). 디스크립션 3-1 · 5, Case 2 문구도 On · Off로 | - | TI-STN-06 | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준) |
+| - | 2026-12-11 | Setting / SMTP Setting | 텍스트 변경: • (2) 영역 타이틀 SMTP Server 추가, 서버 주소 칸 레이블 SMTP Server → Server (LID-STN-306 되살림) | - | TI-STN-06 | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준) |

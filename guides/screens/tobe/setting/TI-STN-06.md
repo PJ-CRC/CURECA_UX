@@ -45,9 +45,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-SYS-003
 
-**2  Server 주소 및 Port 번호 영역(Text Input)**
+**2  SMTP Server 영역 — Server 주소 및 Port 번호(Text Input)**
 - 노출 항목
-  - SMTP Server
+  - 영역 타이틀 : SMTP Server
+  - Server
   - Port Number
 - 입력 조건 없음
 - 공통 UX 참고 : COMM-5-t
@@ -153,7 +154,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | --- | --- | --- | --- |
 | - | 화면 제목 | SMTP Setting | 기존 원본 (`SMTP Setting_asis` TI-STN-06 `3543:595113`) |
 | 1 | Use SMTP Feature 스위치 | On | 기존 원본 (`3543:595156` Selected) |
-| 2 | SMTP Server | \\192.168.0.100\data\csv | 기존 원본 (`3543:595119`), 반영 대기 TI-STN-06-R01은 질문 대기 Q7 답으로 제외(지금 그대로) |
+| 2 | Server | \\192.168.0.100\data\csv | 기존 원본 (`3543:595119`), 반영 대기 TI-STN-06-R01은 질문 대기 Q7 답으로 제외(지금 그대로) |
 | 2 | Port Number | 464 | 기존 원본 (`3543:595122`) |
 | 3 | 검증 안내 메시지 | User ID and Password verified successfully. | 기존 원본 (`3543:595132`), 디스크립션 (3-1) 일치 문구 |
 | 3 | Authentication Status 선택 값 | Enable | 기존 원본 (`3543:595137` Selected) |
@@ -172,7 +173,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Use SMTP Feature | 화면 1 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-304 |
 | Enable | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-INS-046 |
 | Disable | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-INS-047 |
-| SMTP Server | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-305 |
+| SMTP Server | 화면 2 영역 타이틀 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-305 |
+| Server | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-306 |
 | Port Number | 화면 2 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-307 |
 | SMTP Authentication | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 · 케이스 Case 3-1 | LID-STN-308 |
 | User ID and Password verified successfully. | 화면 3 · 디스크립션 3-1 | LID-STN-311 |
