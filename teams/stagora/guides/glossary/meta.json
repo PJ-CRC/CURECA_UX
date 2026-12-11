@@ -192,20 +192,20 @@
   "books": {
     "language-set": {
       "title": "언어셋",
-      "source": "language-set/source/2.STAgora-언어셋-통합본_v2.37_261124.xlsx",
+      "source": "language-set/source/2.STAgora-언어셋-통합본_v2.47_261210.xlsx",
       "sheets": {
         "language-set/sheet01.csv": "표지-STAgora-언어셋",
         "language-set/sheet02.csv": "문서이력",
-        "language-set/sheet03.csv": "0.공통문구얼럿버튼범례 등-v2.32-261113",
+        "language-set/sheet03.csv": "0.공통문구얼럿버튼범례 등-v2.45-261207",
         "language-set/sheet04.csv": "1. 임상의-v1.97-261030",
-        "language-set/sheet05.csv": "2. 검사실-v1.95-261027",
-        "language-set/sheet06.csv": "3. GMCS-v2.39-261126",
-        "language-set/sheet07.csv": "4. 고객센터-v1.95-261027",
-        "language-set/sheet08.csv": "5. 체험초대이메일-v2.34-261119",
+        "language-set/sheet05.csv": "2. 검사실-v2.45-261207",
+        "language-set/sheet06.csv": "3. GMCS-v2.43-261203",
+        "language-set/sheet07.csv": "4. 고객센터-v2.421-261201",
+        "language-set/sheet08.csv": "5. 체험초대이메일-v2.38-261125",
         "language-set/sheet09.csv": "6. 임상의 리포트-v1.43-260715",
-        "language-set/sheet10.csv": "7. Admin-v2.35-261120",
+        "language-set/sheet10.csv": "7. Admin-v2.47-261210",
         "language-set/sheet11.csv": "8. SecureUploader-v1.96-261028",
-        "language-set/sheet12.csv": "9. Local Report Viewer-v2.37-26",
+        "language-set/sheet12.csv": "9. Local Report Viewer-v2.46-26",
         "language-set/sheet13.csv": "99. 임상의 리포트-보관"
       },
       "formulas": {
@@ -227,7 +227,6 @@
         "language-set/sheet03.csv": 5,
         "language-set/sheet04.csv": 5,
         "language-set/sheet05.csv": 5,
-        "language-set/sheet06.csv": 5,
         "language-set/sheet07.csv": 5,
         "language-set/sheet08.csv": 5,
         "language-set/sheet09.csv": 5,
@@ -438,6 +437,17 @@
           266,
           153,
           129,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
           96
         ],
         "language-set/sheet13.csv": [
@@ -475,24 +485,24 @@
         "language-set/sheet13.csv": "language-set/sheet13.styles.json"
       },
       "filters": {
-        "language-set/sheet02.csv": "$A$3:$AA$288",
+        "language-set/sheet02.csv": "$A$3:$AA$307",
         "language-set/sheet03.csv": "$B$5:$O$479",
-        "language-set/sheet04.csv": "$A$5:$O$824",
+        "language-set/sheet04.csv": "$A$5:$O$830",
         "language-set/sheet05.csv": "$A$5:$P$383",
         "language-set/sheet06.csv": "$A$5:$P$294",
-        "language-set/sheet07.csv": "$A$5:$O$703",
-        "language-set/sheet08.csv": "$A$5:$O$871",
-        "language-set/sheet09.csv": "$A$5:$O$701",
-        "language-set/sheet10.csv": "$A$5:$P$2453",
+        "language-set/sheet07.csv": "$A$5:$O$709",
+        "language-set/sheet08.csv": "$A$5:$O$881",
+        "language-set/sheet09.csv": "$A$5:$O$707",
+        "language-set/sheet10.csv": "$A$5:$P$2483",
         "language-set/sheet11.csv": "$A$5:$P$1492",
-        "language-set/sheet12.csv": "$A$5:$P$356",
-        "language-set/sheet13.csv": "$A$5:$O$825"
+        "language-set/sheet12.csv": "$A$5:$P$321",
+        "language-set/sheet13.csv": "$A$5:$O$827"
       },
       "lists": {
         "language-set/sheet02.csv": [
           {
             "ranges": [
-              "C229:C231"
+              "C248:C250"
             ],
             "values": [
               "0.공통",
@@ -505,8 +515,8 @@
           },
           {
             "ranges": [
-              "C104:C175",
-              "C177:C228"
+              "C123:C194",
+              "C196:C247"
             ],
             "values": [
               "0.공통",
@@ -521,7 +531,7 @@
           },
           {
             "ranges": [
-              "C232:C246"
+              "C251:C265"
             ],
             "values": [
               "0.공통",
@@ -533,7 +543,7 @@
           },
           {
             "ranges": [
-              "C6:C103"
+              "C4:C122"
             ],
             "values": [
               "0.공통",
@@ -550,7 +560,7 @@
           },
           {
             "ranges": [
-              "C247:C288"
+              "C266:C307"
             ],
             "values": [
               "0.공통",
@@ -607,8 +617,8 @@
         "language-set/sheet06.csv": [
           {
             "ranges": [
-              "D6:D724",
-              "D727:D2107"
+              "D6:D715",
+              "D718:D2098"
             ],
             "values": [
               "txt",
@@ -621,7 +631,7 @@
         "language-set/sheet07.csv": [
           {
             "ranges": [
-              "D6:D77",
+              "D6:D79",
               "D82:D1422"
             ],
             "values": [
@@ -635,8 +645,8 @@
         "language-set/sheet08.csv": [
           {
             "ranges": [
-              "D6:D248",
-              "D250:D1590"
+              "D6:D252",
+              "D254:D1594"
             ],
             "values": [
               "txt",
@@ -663,10 +673,9 @@
         "language-set/sheet10.csv": [
           {
             "ranges": [
-              "D6:D1277",
-              "D1280:D1902",
-              "D1904:D1942",
-              "D1948:D2453"
+              "D6:D1307",
+              "D1310:D1972",
+              "D1978:D2483"
             ],
             "values": [
               "txt",
@@ -693,8 +702,8 @@
         "language-set/sheet12.csv": [
           {
             "ranges": [
-              "D6:D356",
-              "D359:D1739"
+              "D6:D321",
+              "D324:D1704"
             ],
             "values": [
               "txt",
