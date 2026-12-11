@@ -175,6 +175,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 - 1. 배치 리스트 앵커 내비게이션
   - 노출 조건 : Batch List 내 카드가 3개 이상 생성될 경우 노출
+  - <span style="color:red">탭 이름 : 해당 Batch의 Batch ID (Batch List 카드 순서와 같음)</span>
   - 동작 : 각 Batch 탭 클릭 시, 하단 대용량 리스트 내 해당 Batch 구간으로 화면이 즉시 스크롤 이동
   - 사용자가 마우스 휠이나 터치로 하단 리스트를 직접 스크롤할 때, 현재 화면에 노출 중인 Batch 구간에 맞춰 상단 Batch 탭의 활성화 상태가 동적으로 실시간 연동
 
@@ -202,7 +203,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | 1 | 장비 통합 상태 | Running | `glossary/status-values.csv` 장비 통합 상태, 기존 원본 (3543:117342) |
 | 2-1 · 2-2 · 2-3 | 전체 요약 | 기존 원본 그대로 (Total Batches 3 · Remaining Time 07:04 · 57% · 7 h 51 m · 14 h 55 m · 2,011 / 3,721 STAT 96 · Completed 1,532 · Failed 42 · Not Tested 437, 단계 5개 값, 단계 이름 앞 번호 1 ~ 5). Tobe · UI 문구 대조 (2026-12-11): 콜론 · 괄호 빼기, 시간 값 `{h} h {m} m` 꼴 (UI 기준) | 기존 원본 (3543:117342). 단계 이름 `glossary/test-stages.csv` |
 | 3 · 3-1 · 3-2 · 3-3 | Batch 카드 | 기존 원본 3행 그대로 (BAT-2026-0901-003 · 002 · 001 순서). 003 카드 Completed 1532 → 1,532. 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), 항목명 Remaining Time → Remaining (검토 질의 1). Tobe · UI 문구 대조 (2026-12-11): Start · End, Progress 라벨 뺌, 시간 값 `{h} h {m} m` 꼴, Running n (콜론 없음) (UI 기준) | 기존 원본 (3543:117342) |
-| Case 1 ~ 4 | 케이스 조각 | 기존 원본 그대로. Not tested → Not Tested, Completed 1532 → 1,532, Elapsed Time → Elapsed, Estimated Total Time → Estimated Total, 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), Case 2 빈 시간 값 `- min` → `-` (요청자 확인 19), Batch 카드 Remaining Time → Remaining (검토 질의 1). Tobe · UI 문구 대조 (2026-12-11): Case 2 빈 값 Remaining Time `-:-` · Elapsed · Estimated Total `- m` · 단계 `-%`, Batch(n) (UI 기준) | 기존 원본 (3543:117852) |
+| Case 1 ~ 4 | 케이스 조각 | 기존 원본 그대로. Not tested → Not Tested, Completed 1532 → 1,532, Elapsed Time → Elapsed, Estimated Total Time → Estimated Total, 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), Case 2 빈 시간 값 `- min` → `-` (요청자 확인 19), Batch 카드 Remaining Time → Remaining (검토 질의 1). Tobe · UI 문구 대조 (2026-12-11): Case 2 빈 값 Remaining Time `-:-` · Elapsed · Estimated Total `- m` · 단계 `-%`, Case 3 Batch 탭 Batch(n) → Batch ID (UI 기준) | 기존 원본 (3543:117852) |
 
 ## 화면 표기 글자
 
@@ -233,5 +234,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Start | 화면 3-1 | LID-TMG-032 |
 | End | 화면 3-1 | LID-TMG-033 |
 | {h} h {m} m | 화면 2-1 · 3-1 (시간 값 꼴) | LID-TMG-028 |
-| Batch({n}) | 케이스 Case 3 (n = 1 ~ 5) | LID-TMG-031 |
 | There are no tests in progress. | 케이스 Case 2 | LID-TMG-034 |

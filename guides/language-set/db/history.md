@@ -4126,3 +4126,4 @@
 | 2026-12-11 |  | LID-TMG-004 | Test Management | TI-TMG-02 / LI-TMG-02 | CID 삭제 | Start Date/Time |  | Test Status Tobe · UI 문구 대조 확정 8번: 화면은 Start (LID-TMG-032) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-TMG-005 | Test Management | TI-TMG-02 / LI-TMG-02 | CID 삭제 | End Date/Time |  | Test Status Tobe · UI 문구 대조 확정 8번: 화면은 End (LID-TMG-033) | Claude (정다예 요청) |
 | 2026-12-11 |  | ref: LID-SPT-003 | Test Management | TI-TMG-02 / LI-TMG-02 | 삭제 | Progress |  | Test Status Tobe · UI 문구 대조 확정 5 · 9번: 화면에 Progress 글자 없음 (Processed / Total, Batch 카드 Progress 라벨 뺌) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-031 | Test Management | TI-TMG-02 / LI-TMG-02 | 삭제 | Batch |  | Test Status Tobe · UI 문구 대조 최종 검토: Case 3 Batch 탭 Batch(n) → Batch ID (UI 기준), 화면에서 안 씀 | Claude (정다예 요청) |

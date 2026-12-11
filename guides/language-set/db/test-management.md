@@ -66,7 +66,7 @@
 | LID-DAS-017 | ref | 사용 | AI 번역 | T/L | txt | Processed |  | Verarbeitet | Processados | Procesados | Elaborati | Traités |  | 검사 종료 항목 수량 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T/L | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 검사 대상 항목 수량 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-030 |  | 사용 | 법인 검토 완료 | T/L | txt | Batch List | Batch 목록 | Batch-Liste | Lista de Batches | Lista de Batches | Elenco Batch | Liste des batchs |  | 영역 타이틀 | Test Management | TI-TMG-02 / LI-TMG-02 |
-| LID-TMG-031 |  | 사용 | 법인 검토 완료 | T/L | txt | Batch | - | - | - | - | - | - |  | 검사 수행 단위 | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-TMG-031 |  | 삭제 | 법인 검토 완료 | T/L | txt | Batch | - | - | - | - | - | - |  | 검사 수행 단위 | Test Management |  |
 | LID-TMG-032 |  | 사용 | 법인 검토 완료 | T/L | txt | Start | 시작 | Start | Início | Inicio | Inizio | Début |  | 일자 정보 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-033 |  | 사용 | 법인 검토 완료 | T/L | txt | End | 종료 | Ende | Fim | Fin | Fine | Fin |  | 일자 정보 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-034 |  | 사용 | 법인 검토 완료 | T/L | txt | There are no tests in progress. | 진행 중인 검사가 없습니다. | Es sind keine Tests in Bearbeitung. | Não há testes em andamento. | No hay pruebas en curso. | Nessun test in corso. | Aucun test en cours. |  | 안내 문구 | Test Management | TI-TMG-02 / LI-TMG-02 |
@@ -100,4 +100,4 @@
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 54칸 채움(그중 공통 글자로 9칸), 번역 수정 1칸 (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-12-02 | 화면설계 5단계 반영: 재사용 줄 7개(LID-SPT-003 · 024 · 025 · 026 · 032 · 033 · LID-DAS-023), CID 추가 2줄(LID-TMG-004 · 005), 삭제 2줄(LID-TMG-032 · 033), ID 변경 1줄(LID-TMG-028) (`db/history.md` 항목 이력 2026-12-02 줄) | 작업 기록 20261201-서보경-test-status, Workbench R008 (정다예) |
 | 2026-12-07 | 화면설계 5단계 반영: CID 추가 7줄(LID-STN-006 · RUN-019 · RUN-023 · STN-023 · RUN-020 · TMG-004 · TMG-005), 재사용 줄 4개(LID-STN-015 · SPT-037 · SPT-038 · STN-021), 새 줄 7개(LID-TMG-043 ~ 049), 표기 규칙 2줄(LID-TMG-013 · 019 마침표), 삭제 1줄(LID-EVT-044) (`db/history.md` 항목 이력 2026-12-07 줄) | 작업 기록 20261201-서보경-test-order (정다예 이어 받음) |
-| 2026-12-11 | Test Status Tobe · UI 문구 대조: 변경 1줄(LID-TMG-028 {h} h {m} m), 삭제 → 사용 2줄(LID-TMG-032 · 033), CID 삭제 2줄(LID-TMG-004 · 005), ref 삭제 1줄(LID-SPT-003) (`db/history.md` 2026-12-11 줄) | Claude (정다예 요청) |
+| 2026-12-11 | Test Status Tobe · UI 문구 대조: 변경 1줄(LID-TMG-028 {h} h {m} m), 삭제 → 사용 2줄(LID-TMG-032 · 033), CID 삭제 2줄(LID-TMG-004 · 005), ref 삭제 1줄(LID-SPT-003), 삭제 1줄(LID-TMG-031 Batch 탭은 Batch ID) (`db/history.md` 2026-12-11 줄) | Claude (정다예 요청) |
