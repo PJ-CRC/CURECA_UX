@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 21개, 사용 19개 · 삭제 2개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 22개, 사용 20개 · 삭제 2개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -12,6 +12,7 @@
 | LID-RUN-018 | ref | 사용 | 법인 검토 완료 | L | txt | STAT Samples | STAT 검체 수 | STAT-Proben | Amostras STAT | Muestras STAT | Campioni STAT | Échantillons STAT |  | 응급 검체 개수 | Quick Start | LI-QUK |
 | LID-RUN-014 | ref | 사용 | 법인 검토 완료 | L | title | Check Test Protocol | 검사 프로토콜 확인 | Testprotokoll prüfen | Verificar protocolo de teste | Verificar protocolo de prueba | Controlla protocollo test | Vérifier le protocole de test |  | Popup 영역 타이틀 | Quick Start | LI-QUK |
 | LID-STN-002 | ref | 사용 | 법인 검토 완료 | L | txt | Pre-Treatment Protocol | 전처리 프로토콜 | Vorbehandlungsprotokoll | Protocolo de Pré-tratamento | Protocolo de Pretratamiento | Protocollo di Pretrattamento | Protocole de prétraitement |  | 테이블 구분 값 | Quick Start | LI-QUK |
+| LID-RUN-065 | ref | 사용 | AI 번역 | L | txt | Seegene Protocol |  | Seegene-Protokoll | Protocolo Seegene | Protocolo Seegene | Protocollo Seegene | Protocole Seegene |  | 프로토콜 이름 (씨젠 프로토콜, SG protocol 라벨 위) | Quick Start | LI-QUK |
 | LID-STN-013 | ref | 사용 | 법인 검토 완료 | L | txt | SG protocol | SG 프로토콜 | SG Protokoll | Protocolo SG | Protocolo SG | Protocollo SG | Protocole SG |  | 씨젠 프로토콜 표시 | Quick Start | LI-QUK |
 | LID-STN-003 | ref | 사용 | 법인 검토 완료 | L | txt | Extraction Protocol | 추출 프로토콜 | Extraktionsprotokoll | Protocolo de Extração | Protocolo de Extracción | Protocollo di Estrazione | Protocole d'extraction |  | 테이블 구분 값 | Quick Start | LI-QUK |
 | LID-QUK-003 |  | 사용 | 법인 검토 완료 | L | title | Check Consumables Stock | 소모품 재고 확인 | Verbrauchsmaterialbestand prüfen | Verificar stock de consumíveis | Verificar existencias de consumibles | Controlla scorte materiali di consumo | Vérifier le stock de consommables |  | Popup 영역 타이틀 | Quick Start | LI-QUK |
@@ -35,3 +36,4 @@
 | 2026-11-17 | 언어셋 v0.05 엑셀 목록 시트에서 옮겨 원본으로 만듦 | 사용자 요청 (서보경) |
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 13칸 채움(그중 공통 글자로 2칸), 번역 수정 1칸 (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
+| 2026-12-11 | Tobe · UI 문구 대조 확정 반영 (Quick Start): LID-RUN-065 Seegene Protocol 재사용 줄 더함 (`db/history.md` 항목 이력 2026-12-11 줄) | 사용자 요청 (정다예) |

@@ -4100,3 +4100,4 @@
 | 2026-12-11 |  | LID-RUN-054 | Run | LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Sufficient (enough stock). | Sufficient (enough stock) | 툴팁 범례는 상태값이라 마침표 없음 (정다예 결정, 앞선 마침표 추가를 되돌림) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-RUN-055 | Run | LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Low (partial shortage). | Low (partial shortage) | 툴팁 범례는 상태값이라 마침표 없음 (정다예 결정, 앞선 마침표 추가를 되돌림) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-RUN-056 | Run | LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Insufficient (no stock). | Insufficient (no stock) | 툴팁 범례는 상태값이라 마침표 없음 (정다예 결정, 앞선 마침표 추가를 되돌림) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-RUN-065 | Quick Start | LI-QUK | 재사용 추가 |  | Seegene Protocol | Tobe · UI 문구 대조 확정 (Quick Start) · UI 기준 프로토콜 이름 | Claude (정다예 요청) |
