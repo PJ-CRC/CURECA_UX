@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-작업방?node-id=3851-72729 (UX AI 작업방 「Assay Pack_tobe(완료)」 페이지)
 test: false
 basis_start: 2026-12-11 11:40 · history 258ce244f3
-basis:
+basis: 2026-12-11 13:18 · history c749a218a4
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-11 10:43
+  policy: CURECA 정책서 @2026-12-11 13:11
+  glossary: 기준데이터 @2026-12-11 13:10
+  screens: 화면 정의서 @2026-12-11 13:14
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 started: 2026-12-11
 ---
 # 작업 기록: Assay Pack File Details 상세 패널 Storage Location Info 칸 이름 Unit Code를 Unit Name으로
@@ -26,10 +26,10 @@ started: 2026-12-11
 | 1. 시작 · 요건 정의 | 2026-12-11 | 요청자 확인 (2026-12-11) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-11 | 물을 것 없음 | |
 | 3. 화면 설계 | 2026-12-11 | 기계 검사 통과 (2026-12-11) | |
-| 4. 수정 · 확인 | | | |
+| 4. 수정 · 확인 | 2026-12-11 | 통과 (2026-12-11) | UX 확정 (2026-12-11) · 내부 검토 반영 (요청자 확인 5 - 고객 검토 없이 요청자가 확정, 언어셋 표기 맞춤 작업) · UI 확정 해당 없음 (요건 1 UI 작업 대상 아님 - 요청자 확인 6. C3 대소문자 정리도 언어셋 English로 반영) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 3 UX 확정 답 받음 (Q5 확정 · Q6 UI 작업 대상 아님, 2026-12-11), Q7 Ver 답 기다림 - 받으면 절차 3 순서 4 (Ver 기입)부터 (Workbench R028) (다시 읽을 곳: `flow/4-revise-verify.md` 절차 3 · 4 / 작업 기록 "요청자 확인" · "변경 확인" · "요건 목록")
+이어서 작업할 곳: 5단계 · 완료 (4단계 2026-12-11 닫음: UX 확정 · Ver 그대로 · 업데이트 메모 · 언어셋 정리 · UI 확정 해당 없음 · 복제본 지움) (Workbench R028)
 
 ## 요청
 
@@ -169,6 +169,19 @@ started: 2026-12-11
 ## 검토 질의
 
 ## 언어셋
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 변경 | TI-STN-08-P · LI-STN-08-P 화면 3 · 케이스 Case 2-1 ~ 4-1 | LID-STN-421 | Module Code → Module Name | O | 있음 (LID-STN-421 - 2026-12-10 J204로 English가 이미 Module Name, 5단계 할 일 없음) |
+| 변경 | TI-STN-08-P · LI-STN-08-P 화면 3 · 케이스 Case 2-1 ~ 4-1 | LID-STN-422 | Unit Code → Unit Name | O | 있음 (LID-STN-422 - 2026-12-10 J204로 English가 이미 Unit Name, 5단계 할 일 없음) |
+| 변경 | TI-STN-08-P · LI-STN-08-P 화면 3 · 케이스 Case 1-1 ~ 4-1 | LID-STN-384 | File details → File Details (표기 규칙) | O | 있음 (LID-STN-384 · 표기만 다름) |
+| 변경 | TI-STN-08-P · LI-STN-08-P 화면 3 · 케이스 Case 1-1 | LID-STN-361 | File name → File Name (표기 규칙) | O | 있음 (LID-STN-361 · 표기만 다름. CID에 LI-STN-08-P 없음 - 5단계에서 함께 더함) |
+| 변경 | TI-STN-08-P · LI-STN-08-P 화면 3 · 케이스 Case 1-1 | LID-STN-363 | File type → File Type (표기 규칙) | O | 있음 (LID-STN-363 · 표기만 다름. CID에 LI-STN-08-P 없음 - 5단계에서 함께 더함) |
+| 변경 | TI-STN-08-P · LI-STN-08-P 화면 배경 목록 (TI-STN-08 · LI-STN-08) | LID-STN-370 | Select Date Range → Select date range (표기 규칙) | O | 있음 (LID-STN-370 · 표기만 다름. CID에 TI · LI-STN-08-P 없음 - 5단계에서 함께 더함) |
+
+- 표기 규칙 줄(384 · 361 · 363 · 370)은 그 ID를 같이 쓰는 목록 화면 TI-STN-08 · LI-STN-08이 옛 표기로 남으므로 5단계에서 반영 대기(점검 발견)를 남김 (요청자 확인 8).
+- 새로 넣을 줄: 없음.
+- UI팀에 넘길 것: 만들지 않음 (요건 1 UI 작업 대상 아님 - 요청자 확인 6).
 
 ## 요청자 확인
 

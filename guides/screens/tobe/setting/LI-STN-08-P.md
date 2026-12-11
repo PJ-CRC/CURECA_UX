@@ -11,8 +11,8 @@ author: 이상헌
 client_mode: [Main Mode]
 user_type: [Service]
 policies: [POL-TST-008, POL-TST-010]
-basis: 2026-11-26 17:09 · history 402e669e
-basis_versions: rules @2026-11-26 14:30 · policy @2026-11-25 21:21 · glossary @2026-11-26 15:17 · screens @2026-11-26 16:15 · common_ux @2026-11-25 16:08
+basis: 2026-12-11 13:18 · history c749a218a4
+basis_versions: rules @2026-12-11 10:43 · policy @2026-12-11 13:11 · glossary @2026-12-11 13:10 · screens @2026-12-11 13:14 · common_ux @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3851-74140
 ---
