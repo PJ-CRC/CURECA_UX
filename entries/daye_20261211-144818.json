@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-144818",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T14:48:18+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Login_tobe(완료) - 대조중",
+  "frame": "LI-LOG-01",
+  "nodeId": "4076:23402",
+  "type": "",
+  "text": "LI-LOG-01 Sign In 타이틀 · 슬로건 추가 (Tobe · UI 문구 대조)",
+  "note": "UI 화면 기준으로 (7) Sign In 타이틀 · 서브 타이틀(Enter your ID and password to access page.)과 (8) 슬로건(CURECA™, 슬로건 문장)을 화면 · 디스크립션 패널에 넣음. ID · Password · 버튼을 80 아래로 내림. Case 프레임에는 (7)만 넣음. tobe MD · 언어셋 CID · 화면 변경 이력도 같이 고침.",
+  "shot": "shots/daye_20261211-144818.jpg"
+}
