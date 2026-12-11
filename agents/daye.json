@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-11T14:07:02+09:00",
+  "reportAt": "2026-12-11T14:08:13+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
   "os": "windows",
-  "version": "0.39.1",
+  "version": "0.39.2",
   "alive": true,
-  "status": "idle",
-  "msg": "Claude 사용량이 높아 R024을(를) 처리하지 않았습니다(답 없음) — 다른 요청을 기다리는 중",
-  "statusAt": "2026-12-11T14:06:59+09:00",
+  "status": "working",
+  "msg": "처리 중: PENDING R024 · 강도 medium",
+  "statusAt": "2026-12-11T14:08:11+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -561,6 +561,14 @@
   ],
   "turns": [
     {
+      "at": "2026-12-11T14:07:59+09:00",
+      "what": "PENDING R024 · 강도 medium",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
+    {
       "at": "2026-12-11T13:27:19+09:00",
       "what": "PENDING R024 · 강도 medium",
       "resume": true,
@@ -921,5 +929,5 @@
       "sec": 35
     }
   ],
-  "watcherAt": "2026-12-11T14:06:46+09:00"
+  "watcherAt": "2026-12-11T14:07:47+09:00"
 }
