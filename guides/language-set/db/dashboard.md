@@ -42,7 +42,7 @@
 | LID-INS-007 | ref | 삭제 | 법인 검토 완료 | L | btn | Door Control | 도어 제어 | Door-Steuerung | Controlo da Door | Control de Door | Controllo Door | Contrôle de la Door |  | Door로 변경 (5-2 버튼은 LID-INS-011 Door) | Dashboard |  |
 | LID-INS-011 | ref | 사용 | 법인 검토 완료 | L | btn | Door | - | - | - | - | - | - | LID-COM-TRM-015 | Door Control Popup 버튼 (Door 글자 + Door 아이콘) | Dashboard | LI-DAS |
 | LID-EVT-042 | ref | 사용 | AI 번역 | T/L | txt | Open | 열림 | Offen | Aberto | Abierto | Aperto | Ouvert | LID-COM-SCD-027 | 문 상태 | Dashboard | TI-DAS / LI-DAS |
-| LID-EVT-043 | ref | 삭제 | AI 번역 | T/L | txt | Closed | 닫힘 | Geschlossen | Fechado | Cerrado | Chiuso | Fermé | LID-COM-SCD-028 | 문 상태 | Dashboard | TI-DAS / LI-DAS |
+| LID-EVT-043 | ref | 사용 | AI 번역 | T/L | txt | Closed | 닫힘 | Geschlossen | Fechado | Cerrado | Chiuso | Fermé | LID-COM-SCD-028 | 문 상태 (T-IOS만 Closed 개수 표시, POL-EQP-001) | Dashboard | TI-DAS |
 | LID-IVT-005 | ref | 삭제 | 법인 검토 완료 | T/L | title | Requirements for Run Completion |  | Anforderungen für den Laufabschluss | Requisitos para Conclusão da corrida | Requisitos para Completar el Run | Requisiti per il Completamento del Run | Exigences pour terminer le run |  | Inventory Status로 변경 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-027 |  | 사용 | AI 번역 | T/L | title | Inventory Status |  | Bestandsstatus | Estado do Inventário | Estado del Inventario | Stato Inventario | État de l'inventaire |  | 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
 | LID-RUN-031 | ref | 사용 | 법인 검토 완료 | T/L | txt | Required Qty | 필요 수량 | Erforderliche Menge | Qtd. Necessária | Cant. Requerida | Qtà Richiesta | Qté requise |  | 필요 수량 | Dashboard | TI-DAS / LI-DAS |

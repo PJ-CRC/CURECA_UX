@@ -111,7 +111,7 @@
 | 3 | [Unlock all doors] 활성 조건: Instrument 화면 한 곳은 "Ready, Error, Paused, Not Initialized", Door Control Popup(LI-INS-01-P)은 "Ready, Paused, Error" | 2026-11-02 확인: Ready, Error, Paused, Not Initialized. LI-INS-01-P 문구는 화면 정정 대상 |
 | 4 | 검사 장치 상태 Ready의 코드명: COMM-4-a(3/4)는 `Idle`, 사용자 제공 표는 `Ready` | 2026-11-02 확인: 코드명은 Common UX처럼 `Idle`을 유지하고, UI 표기만 Ready |
 | 5 | Connected / Disconnected: COMM-4-a(3/4)는 Module 단위, Instrument 화면 Device 영역은 Device 단위 | 2026-11-02 확인: Module과 Device Unit 둘 다 연결 상태가 있음 |
-| 6 | Dashboard v2.1.06 변경 이력에 "Door의 Closed 상태값 제거" | 2026-11-02 확인: 상태값은 그대로. Dashboard는 공간이 부족해 Closed인 Door의 개수만 표시하지 않음 |
+| 6 | Dashboard v2.1.06 변경 이력에 "Door의 Closed 상태값 제거" | 2026-11-02 확인: 상태값은 그대로. Dashboard는 공간이 부족해 Closed인 Door의 개수만 표시하지 않음. 2026-12-11 바뀜: L-IOS Dashboard만 표시하지 않고 T-IOS Dashboard는 Closed 개수도 표시 (POL-EQP-001 예외) |
 | 7 | 정책서의 Session Timeout은 "Idle(Ready), Not Initialized일 때만 적용" | Idle은 Ready로 읽음 (2026-10-30 결정) |
 | 8 | 정책서의 종료 옵션: "Running 또는 Error일 때 프로그램 종료·시스템 종료 불가". Common UX에는 상태 조건이 없음 | 2026-11-02 확인: 정책서가 맞음. 정책서 정제 때 반영 (`policy/policy-backlog.md`) |
 | 9 | Door Control Popup(LI-INS-01-P)의 같은 뜻 문구가 두 가지: "Locks automatically 5 seconds after the door is closed." / "The door will be automatically locked 5 seconds after it is closed.", "Cannot unlock while the module is running." / "Cannot unlock while the system is running." | 화면 정정 대상 (Alert 카탈로그 정리 때 하나로) |

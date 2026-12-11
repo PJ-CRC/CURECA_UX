@@ -4068,3 +4068,4 @@
 | 2026-12-11 |  | LID-LOG-002 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | Enter your ID and password to access page. | Tobe · UI 문구 대조 확정 (UX tobe 화면에 Sign In 타이틀 (7) 넣음) (CID 추가) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-LOG-008 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | Re-Architecting High-Multiplex Laboratories. From managing instruments to operating a laboratory that runs itself. | Tobe · UI 문구 대조 확정 (UX tobe 화면에 슬로건 (8) 넣음) (CID 추가) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-LOG-029 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | CURECA™ | Tobe · UI 문구 대조 확정 (UX tobe 화면에 슬로건 (8) 넣음) (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-EVT-043 | Dashboard | TI-DAS | 재사용 추가 |  | Closed (삭제 → 사용) | TI-DAS Door Status에 Closed 개수 표시 (요청자 결정, POL-EQP-001 예외 바꿈) | Claude (서보경 요청) |
