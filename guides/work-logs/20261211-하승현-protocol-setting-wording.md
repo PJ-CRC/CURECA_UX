@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 하승현
 menu: Setting · Protocol Setting (STN-03)
 cids: [TI-STN-03-01, TI-STN-03-02, TI-STN-03-01-01, TI-STN-03-02-01, TI-STN-03-01-02, TI-STN-03-01-02-01-V, TI-STN-03-01-02-01-M, TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-01, LI-STN-03-02, LI-STN-03-01-02, LI-STN-03-01-02-01, LI-STN-03-02-02]
-policies: []
+policies: [POL-TST-007]
 cid_system:
 figma: 작업방 UX AI 작업방 (etCQFF3CTf1EA6C79d4BBf) · 페이지 Protocol Setting_tobe(완료)
 test: false
@@ -29,7 +29,7 @@ started: 2026-12-11
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 근거 · 분석 시작
+이어서 작업할 곳: 2단계 · 절차 6 근거 확인 보냄(요청자 확인 2 · 3 · 4 = Workbench Q2 · Q3 · Q4), 답 기다림. 답 받으면 "요청자 확인" 표 · DS-0065 결정 기입 → 2단계 마침 점검 → 3단계 (다시 읽을 곳: `flow/2-evidence.md` 절차 6 "답을 받은 뒤" / 작업 기록 "근거" 대조 · "요청자 확인" · "변경 확인")
 
 ## 요청
 - Workbench R032 (하승현, 2026-12-11): Protocol Setting Tobe · UI · 언어셋 화면 문구 대조. 2026-12-11 답(Q1 ~ Q64)에서 Tobe 화면을 UI처럼 고치기로 한 줄(앞 Q12 · Q13 · Q15 · Q21 · Q30 · Q33 ~ Q36 · Q45 · Q50 · Q51, 다시 물은 Q53 ~ Q64)을 이 작업으로 함. UI 파일은 고치지 않음.
@@ -183,8 +183,8 @@ started: 2026-12-11
 
 | 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
 | --- | --- | --- | --- | --- | --- |
-| Sample Tracking Extraction 조건 (TI-SPT-01-03) | | 화면 변경 | 요건 10 (Not Used → Not used, LID-MAS-472) | 1단계 글자 · 화면 표기 글자 표 | 완료 때 만듦 |
-| Sample Tracking Extraction 조건 (LI-SPT-01-03) | | 화면 변경 | 요건 10 (Not Used → Not used, LID-MAS-472) | 1단계 글자 · 화면 표기 글자 표 | 완료 때 만듦 |
+| Sample Tracking Extraction 조건 (TI-SPT-01-03) | | 화면 변경 | 요건 10 (Not Used → Not used, LID-MAS-472) · 요건 11 (POL-TST-007 Plate 이름) | 1단계 글자 · 화면 표기 글자 표 / 2단계 정책 (POL-TST-007) | 완료 때 만듦 |
+| Sample Tracking Extraction 조건 (LI-SPT-01-03) | | 화면 변경 | 요건 10 (Not Used → Not used, LID-MAS-472) · 요건 11 (POL-TST-007 Plate 이름) | 1단계 글자 · 화면 표기 글자 표 / 2단계 정책 (POL-TST-007) | 완료 때 만듦 |
 
 ## 읽은 화면
 
@@ -209,16 +209,61 @@ started: 2026-12-11
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 요건 2를 Popup 두 화면과 Sample Type 14행 화면에 넣으면 노출 개수(10)보다 행이 많아 Pagination이 필요해짐(지금 두 Popup · TI-STN-03-01-02에는 Pagination이 없음). Common UX COMM-5-g와 대조 | TI-STN-03-01-01 #1 · TI-STN-03-02-01 #1 · TI-STN-03-01-02 #6 | 2단계 | |
-| 2 | 4. 요청과 기존 화면이 맞지 않는 곳: 요건 11 Plate 5 이름은 POL-TST-007이 정함(Plate 5 · 7 Not Used). UI 화면은 Plate 7 이름이 EB로 Tobe(Not Used)와 다름(요청 대상 아님). 정책과 대조 | TI-STN-03-02-02-V #2 · M #1 · LI-STN-03-02-02 #2 | 2단계 | |
-| 3 | 4. 요청과 기존 화면이 맞지 않는 곳: 요건 10 Not used가 POL-TST-007 · 디스크립션 Action 드롭다운 목록(Case 1-2)에도 있는지 대조 | TI-STN-03-02-02-M #1 · Case 1-2 | 2단계 | |
-| 4 | 4. 요청과 기존 화면이 맞지 않는 곳: 요건 7 · 8 이름표 글자를 UI(단위 없이 Heating Temp. · Time)로 넣으면 같은 화면 Process Guide 이름(Heating Temp. (ºC) · Time (sec))과 표기가 다름. 요건 5는 요청자 답대로 Time (sec) | TI-STN-03-01-02-01-V #6 · M #3 · LI-STN-03-01-02-01 #4 | 3단계 | |
+| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 요건 2를 Popup 두 화면과 Sample Type 14행 화면에 넣으면 노출 개수(10)보다 행이 많아 Pagination이 필요해짐(지금 두 Popup · TI-STN-03-01-02에는 Pagination이 없음). Common UX COMM-5-g와 대조 | TI-STN-03-01-01 #1 · TI-STN-03-02-01 #1 · TI-STN-03-01-02 #6 | 2단계 | 요청자 확인 3 |
+| 2 | 4. 요청과 기존 화면이 맞지 않는 곳: 요건 11 Plate 5 이름은 POL-TST-007이 정함(Plate 5 · 7 Not Used). UI 화면은 Plate 7 이름이 EB로 Tobe(Not Used)와 다름(요청 대상 아님). 정책과 대조 | TI-STN-03-02-02-V #2 · M #1 · LI-STN-03-02-02 #2 | 2단계 | DS-0065 · 요청자 확인 2 |
+| 3 | 4. 요청과 기존 화면이 맞지 않는 곳: 요건 10 Not used가 POL-TST-007 · 디스크립션 Action 드롭다운 목록(Case 1-2)에도 있는지 대조 | TI-STN-03-02-02-M #1 · Case 1-2 | 2단계 | C1 · DS-0065 |
+| 4 | 4. 요청과 기존 화면이 맞지 않는 곳: 요건 7 · 8 이름표 글자를 UI(단위 없이 Heating Temp. · Time)로 넣으면 같은 화면 Process Guide 이름(Heating Temp. (ºC) · Time (sec))과 표기가 다름. 요건 5는 요청자 답대로 Time (sec) | TI-STN-03-01-02-01-V #6 · M #3 · LI-STN-03-01-02-01 #4 | 3단계 | 3단계로 |
 
 ## 대상 화면의 반영 대기 항목
 
 대상 화면에 `대기` 항목 없음 (`pending/open.md`에서 STN-03 CID로 찾음)
 
 ## 근거
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 9 · 10 · 11 | 정책 | POL-TST-007 | 정책 `cids`에 TI-STN-03-02-02-V · M · LI-STN-03-02-02, 화면 #2 · #1 블록 | O | Extraction Protocol Setting Standby 표 Plate 이름 · Action | 규칙 1 「Plate 1 LB, Plate 2 WB1, Plate 3 WB2, Plate 4 MB, Plate 5 Not Used, Plate 6 EB, Plate 7 Not Used, Plate 8 Tip.」 · 규칙 4 「쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 Not Used로 표시함.」 (DS-0065로 바뀔 수 있음) |
+| 11 | 정책 | POL-TST-006 | 화면 머리말 `policies` | - | | (복사 · 수정 권한 · 개수 규칙이라 Plate 이름에 쓰이지 않음) |
+| 11 | 정책 | POL-COM-001 ~ 007 | 정책 전부 강도의 공통 정책 | - | | (플랫폼 · 해상도 · Module 구성 · 언어 · 여러 대 · 내보내기 · 실시간 갱신. Plate 이름에 쓰이지 않음) |
+| 11 | 기준 자료 | policy/modules/ht-extraction.md | ⑤ 장비 (M9600) | O | Standby 표 Plate 배치 | 28행 「M9600 Plate 배치 고정: 1 LB, 2 WB1, 3 WB2, 4 MB, 5 Not Used, 6 EB, 7 Not Used, 8 Spin Tip」 (POL-TST-007과 같음, DS-0065 결정대로 함께 고침) |
+| 2 | Common UX | COMM-5-g Data Table Type 1 | 경로 분기 기준 5 (목록 개수 · 노출 개수) | O | 목록 · Popup 개수 줄 | 조건 「노출 개수 10개」 「T-IOS(웹형): 노출 개수 선택 가능」 「노출 개수 초과 시 페이지네이션 제공 (COMM-5-l)」, 번호 1 Items 「현재 리스트에 로드된 데이터 개수 표기」, 번호 2 노출 개수 드롭다운 「Default 10 items (10·30·50·100 items)」, 컴포넌트 「노출 개수 드롭다운(T-IOS)은 Items 바로 오른쪽, 같은 줄에 둠」 (요청자 확인 3 답대로) |
+| 2 · 10 · 4 · 5 · 6 · 7 · 8 | 언어셋 | language-set/db/setting-protocol.md · event-history.md | 문구가 바뀜 | O | 개수 줄 · 값 이름 · Action 값 | LID-EVT-044 `{N} of {M} Items` (Event History 원본 줄은 `삭제`, Protocol Setting ref 줄 `사용`) · LID-MAS-472 `Not Used` (요청자 답 Q62: Not used로 관리) · LID-STN-261 `Time` · 262 `Heating Temp.` · 263 `Incubation Time` · LID-STN-026 `Process` · LID-STN-045 `Plate` · LID-STN-012 `Details` · LID-STN-029 `Time (sec)` |
+| 1 · 3 · 4 · 5 · 6 · 7 · 8 | 용어집 | glossary/terms.csv · glossary.md | 가볍게 · 그 요소만 | - | | (Reset · Details · Plate · Time · Heating Temp. · Incubation Time · 단위 괄호에 걸린 표준어 · 표기 규칙 없음) |
+| 전체 | 논의 대상 | DS-0027 · 0028 · 0029 · 0045 | POL-TST-006 · 007에 걸림 | - | | (모두 종료, Plate 이름 · 문구와 상관없음) |
+
+- basis(2026-12-03) 뒤 POL-TST-006 · 007은 2026-12-08에 `cids`만 바뀜(규칙 그대로) → 요건에 더할 것 없음.
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 없는 것 (정책 / 기준데이터) | Common UX Type (COMM 번호 / 없음) | 2단계 처리 (C 번호 · Q 번호 / 3단계 요소 결정으로) |
+| --- | --- | --- | --- |
+| Extraction Protocol (TI-STN-03-02) #2-2 [Reset] | 정책 · 기준데이터 | COMM-5-p | 3단계 요소 결정으로 (요청대로 지움) |
+| 목록 상세 이동 열 머리 Details (TI-STN-03-01 #5-6 · 03-02 #5-6 · 03-01-02 #5 · LI 짝) | 정책 · 기준데이터 | COMM-5-g | 3단계 요소 결정으로 |
+| Process Guide 범위 값 · Process Setting 값 이름 · 온도 값 표기 · 입력 줄 이름표 (TI-STN-03-01-02-01-V #5 · #6 · M #2 · #3 · LI-STN-03-01-02-01 #3 · #4) | 정책 · 기준데이터 | 없음 | 3단계 요소 결정으로 (요청대로) |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 요건 11 · TI-STN-03-02-02-V · M · LI-STN-03-02-02 · Plate 5 이름 N/A | 정책을 바꿔야 함 | POL-TST-007 규칙 1 · 4 (Plate 5 · 7 Not Used) | 정책 수정 범위 1 · 요청자 확인 2 |
+| 요건 10 · 같은 화면 · Action 값 · Plate 7 이름 Not Used → Not used | 기존 화면이 정책과 다름 (언어셋 기준 표기, 요청자 답 Q62) | LID-MAS-472 · POL-TST-007 규칙 1 · 4 문장 표기 | 변경 확인 C1 · 정책 수정 범위 1 |
+| 요건 2 · TI-STN-03-01 · 03-02 · 03-01-01 · 03-02-01 · 03-01-02 · 개수 줄 | Common UX와 다름 (요청이 Common UX 모양과 다름) | COMM-5-g Type 1 | 요청자 확인 3 |
+| 요건 9 · Standby 표 첫 열 머리 Plate | 정책에 있음 (Plate 번호 표시) | POL-TST-007 규칙 1 | 3단계 |
+| 요건 1 · 3 · 4 · 5 · 6 · 7 · 8 | 관련 자료 없음 | 위 표 | 3단계 요소 결정으로 |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 바꿈 | POL-TST-007 규칙 1 · 4 (· summary), policy/modules/ht-extraction.md 28행 | Plate 5 Not Used · Plate 7 Not Used, 「쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 Not Used로 표시함」 | 안 1 Plate 5 N/A · Plate 7 Not used / 안 2 Plate 5 · 7 N/A | DS-0065 |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| Not Used | Not used (언어셋 LID-MAS-472, 요청자 답 Q62) | TI-STN-03-02-02-V #2 · M #1 · Case 1-2 · LI-STN-03-02-02 #2 | - | 2단계 |
 
 ## 설계
 
@@ -231,6 +276,7 @@ started: 2026-12-11
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | Action · Plate 7 이름 Not Used | 「사용 안 함」 글자를 Not used로 (언어셋 LID-MAS-472, 요청자 답 Q62) | Not Used → Not used | TI-STN-03-02-02-V #2 · M #1 · Case 1-2 · LI-STN-03-02-02 #2 | 언어셋 LID-MAS-472 · 요청자 답 (R032 Q62, 2026-12-11) | O | O | |
 
 ## 검토 질의
 
@@ -241,11 +287,15 @@ started: 2026-12-11
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-11 | 1단계 · 절차 5 (7) | 위 요건 목록과 흐름대로 진행할까요? (2단계로 넘어갈지 함께) | 요건 1 ~ 11 | | 이대로 진행 (2단계로) (2026-12-11) |
+| 2 | 2026-12-11 | 2단계 · 절차 6 (1) | POL-TST-007 규칙 1 · 4 쓰지 않는 Plate 이름: Plate 5만 N/A / Plate 5 · 7 모두 N/A / 논의 중으로 둠 | TI-STN-03-02-02-V · M · LI-STN-03-02-02 · DS-0065 | | |
+| 3 | 2026-12-11 | 2단계 · 절차 6 (예외) | 목록 · Popup 개수 줄: 이 화면들만 UI 모양 / Common UX를 UI 모양으로 바꿈 / 지금 그대로 | 요건 2 · COMM-5-g · LID-EVT-044 | 정하지 않음 (3단계 전) | |
+| 4 | 2026-12-11 | 2단계 · 절차 6 (넘어갈지) | 3단계로 넘어갈까요? | | | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0065 | 논의 중 | M9600 쓰지 않는 Plate(5, 7) 이름 표기 (POL-TST-007 규칙 1 · 4) | |
 
 ## 이 작업이 남긴 것
 
