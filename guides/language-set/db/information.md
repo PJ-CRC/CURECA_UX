@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 120개, 사용 118개 · 삭제 2개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 121개, 사용 119개 · 삭제 2개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -126,6 +126,7 @@
 | LID-INF-057 |  | 사용 | AI 번역 | T | txt | RP1, RP2, RP3, PB |  | - | - | - | - | - |  | 품목 이름 | Information | TI-INF-03-02 |
 | LID-INF-058 |  | 사용 | AI 번역 | T | txt | Pick Up Fail |  | Aufnahme fehlgeschlagen | Falha na coleta | Fallo de recogida | Prelievo non riuscito | Échec de la prise |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
 | LID-INF-059 |  | 사용 | AI 번역 | T | txt | Open the door |  | Öffnen Sie die Tür | Abra a porta | Abra la puerta | Aprire lo sportello | Ouvrez la porte |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
+| LID-INF-060 |  | 사용 | AI 번역 | T | btn | Filters | 필터 | Filter | Filtros | Filtros | Filtri | Filtres |  | 1280 목록 필터 버튼 (검색 조건 열고 닫기, Dropdown/Filter) | Information | TI-INF-03-01 |
 
 ## 변경 이력
 
@@ -135,3 +136,4 @@
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 34칸 채움(그중 공통 글자로 3칸) (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-12-11 | Run Report Tobe · UI 문구 대조 확정 반영: LID-STN-012 Details 삭제 → 사용 (TI-INF-03-01 목록 [View] 열 제목), LID-LOG-009 CID TI-INF-03-02 채움 (`db/history.md` 항목 이력 2026-12-11 줄) | Run Report Tobe · UI 문구 대조 확정 3 · 10번 (UI 기준), 사용자 요청 (서보경) |
+| 2026-12-11 | 추가 1 (LID-INF-060 Filters, UI 1280 목록 필터 버튼) (`db/history.md` 항목 이력 2026-12-11 줄) | Run Report Tobe · UI 문구 대조 마지막 점검, 사용자 요청 (서보경) |
