@@ -91,12 +91,12 @@
 | LID-IVT-063 | ref | 사용 | 법인 검토 완료 | T/L | txt | EB Tub | - | - | - | - | - | - | LID-COM-TRM-120 | 화면 표기 글자 (공통 참조) | Dashboard | TI-DAS / LI-DAS |
 | LID-IVT-120 | ref | 사용 | 법인 검토 완료 | T/L | txt | Cold Storage | - | - | - | - | - | - | LID-COM-TRM-043 | 화면 표기 글자 (공통 참조) | Dashboard | TI-DAS / LI-DAS |
 | LID-IVT-122 | ref | 사용 | AI 번역 | T/L | txt | DWP Waste Bin |  | - | - | - | - | - |  | Unit 이름 | Dashboard | TI-DAS / LI-DAS |
-| LID-DAS-032 |  | 사용 | AI 번역 | L | alt-txt | Initialization in Progress |  | Initialisierung läuft | Inicialização em Andamento | Inicialización en Curso | Inizializzazione in Corso | Initialisation en cours |  | 초기화 진행 Popup (케이스 Case 2-1) | Dashboard | LI-DAS |
-| LID-DAS-033 |  | 사용 | AI 번역 | L | alt-txt | Please wait while the system is being initialized. |  | Bitte warten, während das System initialisiert wird. | Aguarde enquanto o sistema é inicializado. | Espere mientras se inicializa el sistema. | Attendere durante l'inizializzazione del sistema. | Veuillez patienter pendant l'initialisation du système. |  | 초기화 진행 Popup (케이스 Case 2-1) | Dashboard | LI-DAS |
-| LID-DAS-034 |  | 사용 | AI 번역 | L | alt-txt | Run(Test) Is Being Stopped |  | Run(Test) wird gestoppt | Run(Test) está sendo interrompido | Run(Prueba) se está deteniendo | Run(Test) in fase di arresto | Le Run (Test) est en cours d'arrêt |  | Stop 진행 Popup (케이스 Case 2-2) | Dashboard | LI-DAS |
-| LID-DAS-035 |  | 사용 | AI 번역 | L | alt-txt | System is stopping. Please wait. |  | System wird gestoppt. Bitte warten. | O sistema está a parar. Aguarde. | El sistema se está deteniendo. Espere. | Il sistema si sta arrestando. Attendere. | Le système est en cours d'arrêt. Veuillez patienter. |  | Stop 진행 Popup (케이스 Case 2-2) | Dashboard | LI-DAS |
-| LID-DAS-036 |  | 사용 | 법인 검토 완료 | T/L | txt | GI-B(I) PC | - | - | - | - | - | - | LID-COM-TRM-126 | 품목 이름 (Inventory Status) | Dashboard | TI-DAS / LI-DAS |
-| LID-DAS-037 |  | 사용 | 법인 검토 완료 | T/L | txt | rxns | - | - | - | - | - | - | LID-COM-TRM-173 | 수량 단위 | Dashboard | TI-DAS / LI-DAS |
+| LID-DAS-044 |  | 사용 | AI 번역 | L | alt-txt | Initialization in Progress |  | Initialisierung läuft | Inicialização em Andamento | Inicialización en Curso | Inizializzazione in Corso | Initialisation en cours |  | 초기화 진행 Popup (케이스 Case 2-1) | Dashboard | LI-DAS |
+| LID-DAS-045 |  | 사용 | AI 번역 | L | alt-txt | Please wait while the system is being initialized. |  | Bitte warten, während das System initialisiert wird. | Aguarde enquanto o sistema é inicializado. | Espere mientras se inicializa el sistema. | Attendere durante l'inizializzazione del sistema. | Veuillez patienter pendant l'initialisation du système. |  | 초기화 진행 Popup (케이스 Case 2-1) | Dashboard | LI-DAS |
+| LID-DAS-046 |  | 사용 | AI 번역 | L | alt-txt | Run(Test) Is Being Stopped |  | Run(Test) wird gestoppt | Run(Test) está sendo interrompido | Run(Prueba) se está deteniendo | Run(Test) in fase di arresto | Le Run (Test) est en cours d'arrêt |  | Stop 진행 Popup (케이스 Case 2-2) | Dashboard | LI-DAS |
+| LID-DAS-047 |  | 사용 | AI 번역 | L | alt-txt | System is stopping. Please wait. |  | System wird gestoppt. Bitte warten. | O sistema está a parar. Aguarde. | El sistema se está deteniendo. Espere. | Il sistema si sta arrestando. Attendere. | Le système est en cours d'arrêt. Veuillez patienter. |  | Stop 진행 Popup (케이스 Case 2-2) | Dashboard | LI-DAS |
+| LID-DAS-048 |  | 사용 | 법인 검토 완료 | T/L | txt | GI-B(I) PC | - | - | - | - | - | - | LID-COM-TRM-126 | 품목 이름 (Inventory Status) | Dashboard | TI-DAS / LI-DAS |
+| LID-DAS-049 |  | 사용 | 법인 검토 완료 | T/L | txt | rxns | - | - | - | - | - | - | LID-COM-TRM-173 | 수량 단위 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-038 |  | 사용 | 법인 검토 완료 | T/L | txt | DWPs | - | - | - | - | - | - | LID-COM-TRM-163 | 수량 단위 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-039 |  | 사용 | 법인 검토 완료 | T/L | txt | sets | - | - | - | - | - | - | LID-COM-TRM-167 | 수량 단위 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-040 |  | 사용 | 법인 검토 완료 | T/L | txt | ea | - | - | - | - | - | - | LID-COM-TRM-174 | 수량 단위 | Dashboard | TI-DAS / LI-DAS |
@@ -112,3 +112,4 @@
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 34칸 채움(그중 공통 글자로 15칸, 재사용 줄에 원래 줄 글자로 1칸) (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-12-02 | 작업 기록 20261130-서보경-dashboard 5단계 언어셋 반영: ref 재사용 추가 32 (INS-007 되살림 포함), 추가 12 (LID-DAS-032 ~ LID-DAS-043), 삭제 2 (ref LID-INS-011 · LID-EVT-043), 표기 2 (LID-DAS-009 · ref LID-IVT-009 문장 끝 마침표) | 작업 기록 20261130-서보경-dashboard (서보경, R004) |
+| 2026-12-11 | 번호 바꿈 6 (LID-DAS-032 ~ 037 → LID-DAS-044 ~ 049, Dashboard (All)과 번호 겹침) (`db/history.md` 항목 이력 2026-12-11 줄) | 사용자 요청 R027 Q1 (서보경) |
