@@ -158,4 +158,3 @@ figma:
 | View | 화면 5-3 | |
 | Chart | 화면 5-3 | |
 | Table | 화면 5-3 | |
-| Please select one or more legends. | 디스크립션 2-2 (TI-STA-01-01 (6-2)) | |
