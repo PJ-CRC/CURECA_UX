@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-11T11:36:53+09:00",
+  "reportAt": "2026-12-11T11:37:53+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
   "os": "windows",
   "version": "0.39.1",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: PENDING R027 · 강도 medium",
-  "statusAt": "2026-12-11T11:36:44+09:00",
+  "status": "idle",
+  "msg": "R027 질문 답을 기다리는 중(12:32까지 이어서 처리) · 컨텍스트 14%",
+  "statusAt": "2026-12-11T11:37:50+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -161,12 +161,20 @@
   ],
   "turns": [
     {
+      "at": "2026-12-11T11:37:20+09:00",
+      "what": "PENDING R027 · 강도 medium",
+      "resume": true,
+      "end": "2026-12-11T11:37:50+09:00",
+      "ok": true,
+      "sec": 30
+    },
+    {
       "at": "2026-12-11T11:36:29+09:00",
       "what": "PENDING R027 · 강도 medium",
       "resume": true,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-11T11:37:20+09:00",
+      "ok": true,
+      "sec": 51
     },
     {
       "at": "2026-12-11T11:34:39+09:00",
@@ -497,5 +505,5 @@
       "sec": 257
     }
   ],
-  "watcherAt": "2026-12-11T11:36:27+09:00"
+  "watcherAt": "2026-12-11T11:37:50+09:00"
 }
