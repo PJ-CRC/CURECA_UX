@@ -105,7 +105,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
-| 1 | Popup 타이틀 | GI-V IC | 기존 원본 |
+| 1 | Popup 타이틀 | LB Tub (Prep) | UI 기준 (Tobe · UI 문구 대조 2026-12-11) |
 | 3 | 합계 | Remaining Qty 2,010 rxns (22 tubes) / Expired 2 | 반영 대기 LI-IVT-04-T-P-R07, 기존 원본 |
 | 2-1 | 리스트 10행 | 기존 원본 10행 그대로 | `Inventory_asis` LI-IVT-04-T-P 리스트 |
 | 4 | 페이지네이션 | 1 · 2 · 3 · 4 | 기존 원본 |
@@ -116,7 +116,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| GI-V IC | 화면 1 (품목 이름) | LID-IVT-075 |
+| LB Tub (Prep) | 화면 1 (품목 이름) | LID-IVT-080 |
+| Items | 화면 3 (개수 라벨) | LID-STN-006 |
 | Remaining Qty · Expired | 화면 3 | LID-RUN-030 · LID-IVT-049 |
 | Location · Barcode · Location In Storage · Inbound Date · Expiration Date · Remaining Rxns · Used Counts | 화면 2-1 컬럼 | LID-RUN-050 · LID-SPT-018 · LID-IVT-047 · LID-IVT-048 · LID-RUN-037 · LID-IVT-050 · LID-IVT-051 |
 | Consumable Storage | 화면 2-1 (Module 이름) | LID-EVT-049 |

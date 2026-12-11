@@ -146,7 +146,7 @@
 | LID-IVT-072 |  | 사용 | 법인 검토 완료 | T/L | txt | Stool Swab | - | - | - | - | - | - | LID-COM-TRM-083 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-03-T / LI-IVT-02-T / LI-IVT-03-T |
 | LID-IVT-073 |  | 사용 | 법인 검토 완료 | T/L | txt | LB DWP | - | - | - | - | - | - | LID-COM-TRM-109 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-074 |  | 사용 | 법인 검토 완료 | T/L | txt | GI-BP IC | - | - | - | - | - | - | LID-COM-TRM-127 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
-| LID-IVT-075 |  | 사용 | 법인 검토 완료 | T/L | txt | GI-V IC | - | - | - | - | - | - | LID-COM-TRM-134 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-04-T / TI-IVT-04-T-P / LI-IVT-02-T / LI-IVT-04-T-P / LI-IVT-04-T |
+| LID-IVT-075 |  | 사용 | 법인 검토 완료 | T/L | txt | GI-V IC | - | - | - | - | - | - | LID-COM-TRM-134 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-04-T / TI-IVT-04-T-P / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-076 |  | 사용 | 법인 검토 완료 | T/L | txt | PB IC | - | - | - | - | - | - | LID-COM-TRM-146 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / LI-IVT-02-T |
 | LID-IVT-077 |  | 사용 | 법인 검토 완료 | T/L | txt | RP-V IC | - | - | - | - | - | - | LID-COM-TRM-139 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-078 |  | 사용 | 법인 검토 완료 | T/L | txt | STI-12 IC | - | - | - | - | - | - | LID-COM-TRM-152 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / LI-IVT-02-T |
