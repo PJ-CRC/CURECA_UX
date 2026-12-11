@@ -49,7 +49,7 @@
 | LID-STN-009 | ref | 사용 | 법인 검토 완료 | L | txt | Modified By | 수정자 | Bearbeiter | Modificado por | Modificado por | Modificato da | Modifié par |  | 테이블 컬럼 값 | Run | LI-RUN-02-01 |
 | LID-STN-010 | ref | 사용 | 법인 검토 완료 | L | txt | Modified Date/Time | 수정 일시 | Änderungsdatum/-zeit | Data/Hora de Modificação | Fecha/Hora de Modificación | Data/Ora Modifica | Date/heure de modification |  | 테이블 컬럼 값 | Run | LI-RUN-02-01 |
 | LID-STN-013 | ref | 사용 | 법인 검토 완료 | L | txt | SG protocol | SG 프로토콜 | SG Protokoll | Protocolo SG | Protocolo SG | Protocollo SG | Protocole SG |  | 씨젠 프로토콜 표시 | Run | LI-RUN-02-01 |
-| LID-RUN-065 |  | 사용 | AI 번역 | L | txt | Seegene Protocol |  | Seegene-Protokoll | Protocolo Seegene | Protocolo Seegene | Protocollo Seegene | Protocole Seegene |  | 프로토콜 표 칸 (씨젠 프로토콜, 아이콘 + 글자) | Run | LI-RUN-02-01 |
+| LID-RUN-065 |  | 사용 | AI 번역 | L | txt | Seegene Protocol |  | Seegene-Protokoll | Protocolo Seegene | Protocolo Seegene | Protocollo Seegene | Protocole Seegene |  | 프로토콜 표 칸 (씨젠 프로토콜, 아이콘 + 글자) | Run | LI-RUN-02-01 / LI-QUK |
 | LID-STN-014 | ref | 사용 | 법인 검토 완료 | L | txt | Applied | 적용됨 | Angewendet | Aplicado | Aplicado | Applicato | Appliqué |  | 적용 여부 값 | Run | LI-RUN-02-01 |
 | LID-STN-003 | ref | 사용 | 법인 검토 완료 | L | title | Extraction Protocol | 추출 프로토콜 | Extraktionsprotokoll | Protocolo de Extração | Protocolo de Extracción | Protocollo di Estrazione | Protocole d'extraction |  | 영역 타이틀 | Run | LI-RUN-02-01 |
 | LID-RUN-028 |  | 삭제 | 법인 검토 완료 | L | txt | Stock Status |  | Lagerbestand | Estado do stock | Estado del Inventario | Stato Scorte | État du stock |  | 같은 문구 LID-EVT-017 과 합침, 아래 ref 행 | Run | LI-RUN-02 / LI-RUN-03 |
@@ -124,3 +124,4 @@
 | 2026-12-11 | Tobe · UI 문구 대조 확정 반영 (Run): LID-RUN-003 · 004 Alert_001 문구로 변경 (003은 Popup 영역 타이틀이라 Sample Data Load Failed, 마침표 없음), LID-RUN-065 Seegene Protocol 추가, LID-SPT-015 More 다시 씀, LID-IVT-137 Item Details · LID-STN-063 STEP · LID-IVT-144 ~ 146 # 태그 삭제, LID-RUN-044 · 062 · LID-EVT-012 CID 추가. 머리말 행 수를 실제 줄 수로 고침 (`db/history.md` 항목 이력) | 사용자 요청 (정다예) |
 | 2026-12-11 | LID-RUN-002 · 004 · 006 Type title → txt (Popup 안내 문구, 정다예 확인) | 사용자 요청 (정다예) |
 | 2026-12-11 | LID-RUN-054 · 055 · 056 범례 마침표 뺌 (상태값이라 마침표 없음, 정다예 결정) | 사용자 요청 (정다예) |
+| 2026-12-11 | LID-RUN-065 Seegene Protocol CID에 LI-QUK 더함 (Quick Start에서 재사용) | Tobe · UI 문구 대조 확정 (Quick Start), 사용자 요청 (정다예) |
