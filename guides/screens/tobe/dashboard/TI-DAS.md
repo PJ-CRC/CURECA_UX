@@ -75,7 +75,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 노출 항목
   - Module : Module Type별 열로 구분하여 노출
   - Status : 장비 모듈 상태(Running · Paused · Error · Ready)별 Module 수
-  - Door Status : 도어 열림 상태가 Open인 Module 수 (Instrument Overview와 달리 Closed인 Door의 개수는 표시하지 않음)
+  - Door Status : 도어 열림 상태가 Open인 Module 수, Closed인 Module 수 (POL-EQP-001)
   - Event : Status가 Open인 Event의 Level별(Error · Warning) 개수
 - 정책 참고 : POL-EQP-001, POL-EVT-001
 
@@ -201,6 +201,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Door Status | 화면 5 | LID-RUN-009 |
 | Event | 화면 5 | LID-INS-018 |
 | Open | 화면 5 | LID-EVT-042 |
+| Closed | 화면 5 | LID-EVT-043 |
 | Inventory Status | 화면 6 · 케이스 Case 1-1 · 1-2 | LID-DAS-027 |
 | Insufficient | 화면 6 · 케이스 Case 1-1 · 1-2 | LID-DAS-028 |
 | Low | 화면 6 · 케이스 Case 1-1 · 1-2 | LID-DAS-029 |
