@@ -49,8 +49,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - <span style="color:red">(5) Run 실행 시 적용되는 Protocol</span>
   - <span style="color:red">(6) Waste Bin/Bottle 상태</span>
 - <span style="color:red">동작</span>
-  - <span style="color:red">Consumable · Reagent 데이터 로딩 중 (3) ~ (6) 영역 자리에 Spinner 노출</span>
-  - <span style="color:red">Consumable · Reagent 데이터 로딩 중 (2) Sample 수 영역도 노출하지 않고 Spinner 영역에 포함, [Quick Start] 버튼 비활성화</span>
+  - <span style="color:red">Consumable · Reagent 데이터 로딩 중 (2) ~ (6) 영역 자리에 Spinner 노출</span>
+  - <span style="color:red">로딩 중 [Quick Start] 버튼 비활성화</span>
 - <span style="color:red">Popup 유형 : Basic Popup (하단 [Cancel] · [Quick Start] 버튼)</span>
 - User Type : Service, Admin, User
 - L-IOS Client Mode : Main Mode, Console Mode
