@@ -1,7 +1,7 @@
 {
-  "at": 1796945735563,
-  "pc": "BREX_06",
-  "by": "최고관리자",
+  "at": 1796950406998,
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "by": "안종범",
   "data": {
     "name": "[주간보고 UX/UI] PL-12.2 / All (PL-12.2) 외 4주",
     "values": [
@@ -22094,7 +22094,7 @@
         ]
       }
     ],
-    "at": 1796945735560,
+    "at": 1796950406996,
     "readonly": true,
     "azure": true,
     "wbs": true,
