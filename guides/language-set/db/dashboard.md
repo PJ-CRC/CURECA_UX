@@ -15,13 +15,13 @@
 | LID-TMG-023 | ref | 사용 | 법인 검토 완료 | T/L | txt | Total Batches | 총 배치 수 | Batches Gesamt | Total de Batches | Total de Batches | Totale Batch | Total des batchs |  | 전체 Batch 수 | Dashboard | TI-DAS / LI-DAS |
 | LID-TMG-024 | ref | 사용 | 법인 검토 완료 | T/L | txt | Remaining Time | 남은 시간 | Verbleibende Zeit | Tempo Restante | Tiempo Restante | Tempo Rimanente | Temps restant |  | 잔여 검사 시간 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-003 |  | 삭제 | 법인 검토 완료 | T/L | txt | Elapsed Time |  | Verstrichene Zeit | Tempo Decorrido | Tiempo Transcurrido | Tempo Trascorso | Temps écoulé |  | 같은 문구 LID-TMG-026 과 합침, 아래 ref 행 | Dashboard | TI-DAS / LI-DAS |
-| LID-TMG-026 | ref | 사용 | AI 번역 | T/L | txt | Elapsed | 경과 | Verstrichen | Decorrido | Transcurrido | Trascorso | Écoulé |  |  | Dashboard | TI-DAS / LI-DAS |
+| LID-TMG-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | Elapsed | 경과 | Verstrichen | Decorrido | Transcurrido | Trascorso | Écoulé |  |  | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-004 |  | 삭제 | 법인 검토 완료 | T/L | txt | Estimated Total Time |  | Geschätzte Gesamtzeit | Tempo Total Estimado | Tiempo Total Estimado | Tempo Totale Stimato | Temps total estimé |  | 같은 문구 LID-TMG-027 과 합침, 아래 ref 행 | Dashboard | TI-DAS / LI-DAS |
-| LID-TMG-027 | ref | 사용 | AI 번역 | T/L | txt | Estimated Total | 예상 총 소요 시간 | Geschätzt gesamt | Total Estimado | Total Estimado | Totale Stimato | Total estimé |  |  | Dashboard | TI-DAS / LI-DAS |
+| LID-TMG-027 | ref | 사용 | 법인 검토 완료 | T/L | txt | Estimated Total | 예상 총 소요 시간 | Geschätzt gesamt | Total Estimado | Total Estimado | Totale Stimato | Total estimé |  |  | Dashboard | TI-DAS / LI-DAS |
 | LID-TMG-028 | ref | 사용 | 법인 검토 완료 | T/L | txt | 00h 00m | 00시간 00분 | 00Std 00Min | 00h 00m | 00h 00m | 00h 00m | 00h 00m |  | 소요 시간 (숫자·단위 붙여 씀) | Dashboard | TI-DAS / LI-DAS |
 | LID-TMG-029 | ref | 삭제 | 법인 검토 완료 | T/L | txt | Processed/Total |  | Verarbeitet/Gesamt | Processado/Total | Procesado/Total | Elaborato/Totale | Traité/Total |  | Processed, Total로 분리 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-017 |  | 사용 | AI 번역 | T/L | txt | Processed |  | Verarbeitet | Processados | Procesados | Elaborati | Traités |  | 검사 종료 항목 수량 | Dashboard | TI-DAS / LI-DAS |
-| LID-SPT-023 | ref | 사용 | AI 번역 | T/L | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 검사 대상 항목 수량 | Dashboard | TI-DAS / LI-DAS |
+| LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T/L | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 검사 대상 항목 수량 | Dashboard | TI-DAS / LI-DAS |
 | LID-RUN-024 | ref | 사용 | 법인 검토 완료 | T/L | txt | STAT | - | - | - | - | - | - |  | 응급 검체 개수 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-018 |  | 사용 | AI 번역 | T/L | txt | Failed | 실패 | Fehlgeschlagen | Falhou | Fallido | Non Riuscito | Échoué | LID-COM-SCD-004 | 검체 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-019 |  | 사용 | AI 번역 | T/L | txt | Not Tested | 검사 안됨 | Nicht Getestet | Não Testado | No Analizado | Non Testato | Non testé | LID-COM-SCD-006 | 검체 상태 | Dashboard | TI-DAS / LI-DAS |
@@ -34,11 +34,11 @@
 | LID-DAS-024 |  | 사용 | AI 번역 | T/L | txt | Stopping | 가동 중지 중 | Stoppt | Parando | Deteniéndose | Arresto in Corso | Arrêt en cours | LID-COM-SCD-018 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-025 |  | 사용 | AI 번역 | T/L | txt | Partial Running | 일부 가동 중 | Teilweises Laufen | Execução Parcial | Ejecución Parcial | Esecuzione Parziale | Exécution partielle | LID-COM-SCD-019 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-026 |  | 사용 | AI 번역 | T/L | txt | Paused |  | Pausiert | Em Pausa | En Pausa | In Pausa | En pause | LID-COM-SCD-016 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
-| LID-EVT-037 | ref | 사용 | AI 번역 | T/L | txt | Error | 오류 | Fehler | Erro | Error | Errore | Erreur | LID-COM-SCD-020 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
+| LID-EVT-037 | ref | 사용 | 법인 검토 완료 | T/L | txt | Error | 오류 | Fehler | Erro | Error | Errore | Erreur | LID-COM-SCD-020 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-006 |  | 사용 | 법인 검토 완료 | L | btn | Initialize |  | Initialisieren | Inicializar | Inicializar | Inizializza | Initialiser |  | 장비 초기화 버튼 | Dashboard | LI-DAS |
 | LID-DAS-007 |  | 사용 | 법인 검토 완료 | L | btn | Stop |  | Stopp | Parar | Detener | Arresta | Arrêter |  | 구동 중단 버튼 | Dashboard | LI-DAS |
-| LID-INS-018 | ref | 사용 | AI 번역 | T/L | txt | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | 이벤트 아이콘 | Dashboard | TI-DAS / LI-DAS |
-| LID-EVT-005 | ref | 사용 | AI 번역 | T/L | txt | Instrument | 장비 | Instrument | Instrumento | Instrumento | Strumento | Instrument | LID-COM-MEN-016 | 연결 상태 | Dashboard | TI-DAS / LI-DAS |
+| LID-INS-018 | ref | 사용 | 법인 검토 완료 | T/L | txt | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | 이벤트 아이콘 | Dashboard | TI-DAS / LI-DAS |
+| LID-EVT-005 | ref | 사용 | 법인 검토 완료 | T/L | txt | Instrument | 장비 | Instrument | Instrumento | Instrumento | Strumento | Instrument | LID-COM-MEN-016 | 연결 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-INS-007 | ref | 사용 | 법인 검토 완료 | L | btn | Door Control | 도어 제어 | Tür-Steuerung | Controlo da Porta | Control de Puerta | Controllo Door | Contrôle de la door |  | Door로 변경 | Dashboard | LI-DAS |
 | LID-INS-011 | ref | 삭제 | AI 번역 | L | btn | Door | - | - | - | - | - | - | LID-COM-TRM-015 | Door Control Popup 버튼 | Dashboard | LI-DAS |
 | LID-EVT-042 | ref | 사용 | AI 번역 | T/L | txt | Open | 열림 | Offen | Aberto | Abierto | Aperto | Ouvert | LID-COM-SCD-027 | 문 상태 | Dashboard | TI-DAS / LI-DAS |
@@ -58,8 +58,8 @@
 | LID-DAS-012 |  | 삭제 | 법인 검토 완료 | L | alt-txt | Run(Test) is being stopped |  | Run(Test) wird gestoppt | Run(Test) está sendo interrompido | Run(Prueba) se está deteniendo | Run(Test) in fase di arresto | Le Run (Test) est en cours d'arrêt |  | 구동 중단 Popup 메인 타이틀 | Dashboard | LI-DAS |
 | LID-DAS-013 |  | 삭제 | 법인 검토 완료 | L | alt-txt | System is stopping. Please wait. |  | System wird gestoppt. Bitte warten. | O sistema está a parar. Aguarde. | El sistema se está deteniendo. Espere. | Il sistema si sta arrestando. Attendere. | Le système est en cours d'arrêt. Veuillez patienter. |  | 구동 중단 Popup 서브 타이틀 | Dashboard | LI-DAS |
 | LID-LOG-028 | ref | 사용 | AI 번역 | T/L | btn | Shut Down |  | Herunterfahren | Encerrar | Apagar | Spegni | Éteindre | LID-COM-MEN-043 | LNB 시스템 종료 버튼 | Dashboard | TI-DAS / LI-DAS |
-| LID-STN-076 | ref | 사용 | AI 번역 | T/L | txt | Admin | - | - | - | - | - | - | LID-COM-SCD-050 | LNB 권한 표시 | Dashboard | TI-DAS / LI-DAS |
-| LID-STN-075 | ref | 사용 | AI 번역 | T/L | txt | User | 사용자 | Benutzer | Utilizador | Usuario | Utente | Utilisateur | LID-COM-SCD-051 | LNB 권한 표시 | Dashboard | TI-DAS / LI-DAS |
+| LID-STN-076 | ref | 사용 | 법인 검토 완료 | T/L | txt | Admin | - | - | - | - | - | - | LID-COM-SCD-050 | LNB 권한 표시 | Dashboard | TI-DAS / LI-DAS |
+| LID-STN-075 | ref | 사용 | 법인 검토 완료 | T/L | txt | User | 사용자 | Benutzer | Utilizador | Usuario | Utente | Utilisateur | LID-COM-SCD-051 | LNB 권한 표시 | Dashboard | TI-DAS / LI-DAS |
 | LID-INS-016 | ref | 사용 | 법인 검토 완료 | T/L | txt | Status | 상태 | Status | Estado | Estado | Stato | État |  | 테이블 컬럼 값 | Dashboard | TI-DAS / LI-DAS |
 | LID-RUN-009 | ref | 사용 | 법인 검토 완료 | T/L | title | Door Status | 도어 상태 | Door-Status | Estado da Door | Estado de la Door | Stato Door | État de la Door. |  | Popup 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
 | LID-EVT-048 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample Storage | - | - | - | - | - | - | LID-COM-TRM-006 | A 미번역 모듈명 | Dashboard | TI-DAS / LI-DAS |
