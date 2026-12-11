@@ -54,7 +54,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - 적용 범위 : 좌측 / 우측 영역 모두 선택된 Status 값에 해당하는 항목만 필터링하여 노출
 - Reagents type
   - 공정별 Reagent를 모아볼 수 있는 기능 제공
-  - #Sample Preparation, <span style="color:red">#Nucleic Acid Extraction</span>, #PCR
+  - Sample Preparation, <span style="color:red">Nucleic Acid Extraction</span>, PCR
   - 동작
     - 좌측 카드의 카드명 하단에 노출되는 문구(Reagents type)를 기준으로 필터링
     - 사용자가 특정 Reagents type을 선택하면 해당 유형에 속하는 Reagent만 노출
@@ -196,7 +196,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
     - 예 : <span style="color:red">101 rxns</span> → 2 Rack
 - 정책 참고 : POL-INV-003
 
-**3-6  [Item Details] 버튼**
+**3-6  [More] 버튼**
 - 정의 : 해당 Reagent의 개별 상세 정보를 확인할 수 있는 Popup 노출
 - 동작 : 클릭 시 Popup 노출 : <span style="color:red">LI-IVT-04-T-P</span>
 - 공통 UX 참고 : COMM-5-c
@@ -269,8 +269,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 화면 제목 | Run Preparation | 기존 원본 (`Run_asis` LI-RUN-03 `3543:77202`) |
-| - (진행 상태) | 진행 상태 | STEP 1 Check Samples / STEP 2 Check Consumables / STEP 3 Check Reagents (현재) / STEP 4 Check Waste Bin/Bottle | 기존 원본, 공통 글자 규칙 |
-| 1 | Chip | Insufficient 10 / Low 8 / Sufficient 1 / #Sample Preparation / #Nucleic Acid Extraction / #PCR | 기존 원본, `status-values.csv` 재고 상태 |
+| - (진행 상태) | 진행 상태 | 1 Check Samples / 2 Check Consumables / 3 Check Reagents (현재) / 4 Check Waste Bin/Bottle | 기존 원본, 공통 글자 규칙 |
+| 1 | Chip | Insufficient 10 / Low 8 / Sufficient 1 / Sample Preparation / Nucleic Acid Extraction / PCR | 기존 원본, `status-values.csv` 재고 상태 |
 | 2 | 좌측 카드 | 기존 원본 7장 그대로 (Pretreatment Reagents(선택) · STARMag M96 Kit · STARMag Universal Cartridge Kit · Allplex™ GI-Virus Assay · Allplex™ Respiratory Panel 1 · Allplex™ GI-Parasite Assay · Allplex™ GI-Bacteria(II) Assay). 두 번째 Allplex™ GI-Virus Assay 카드와, 다른 카드 자리에 겹쳐 남아 있던 Tub 카드는 그리지 않음 | 기존 원본, `pcr-reagents.csv` |
 | 3 | 우측 카드 (Pretreatment Reagents) | 기존 원본 7장 그대로 (LB Tub (Prep) · PBS Tub · Saline Tub · ASL Standard Tube · PBS Standard Tube · Prelyser Standard Tube · Saline Standard Tube) | 기존 원본 |
 | 3-3 | 만료 안내 | Expired reagents are discarded or returned unused, depending on the instrument. | 기존 원본 |
@@ -281,7 +281,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Run Preparation | 화면 제목 | LID-RUN-012 |
-| STEP {n} | 화면 진행 상태 (n = 1 · 2 · 3 · 4) | LID-STN-063 |
 | Check Samples | 화면 진행 상태 | LID-RUN-013 |
 | Check Consumables | 화면 진행 상태 | LID-RUN-015 |
 | Check Reagents | 화면 진행 상태 | LID-RUN-016 |
@@ -291,9 +290,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Low | 화면 1 · 2-5 | LID-DAS-029 |
 | Sufficient | 화면 1 · 2-5 | LID-RUN-043 |
 | Reagents type | 화면 1 | LID-RUN-049 |
-| #Sample Preparation | 화면 1 | LID-IVT-144 |
-| #Nucleic Acid Extraction | 화면 1 | LID-IVT-145 |
-| #PCR | 화면 1 | LID-IVT-146 |
+| Sample Preparation | 화면 1 | LID-SPT-024 |
+| Nucleic Acid Extraction | 화면 1 | LID-SPT-025 |
+| PCR | 화면 1 | LID-SPT-033 |
 | Refresh | 화면 4 | LID-RUN-033 |
 | Pretreatment Reagents | 화면 2-1 | LID-RUN-048 |
 | Sample Preparation | 화면 2-1 | LID-SPT-024 |
@@ -304,7 +303,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Location | 화면 3-2 | LID-RUN-050 |
 | Capacity | 화면 3-7 · 케이스 Case 1-1 | LID-IVT-022 |
 | Expired reagents are discarded or returned unused, depending on the instrument. | 화면 3-3 | LID-RUN-058 |
-| Item Details | 화면 3-6 | LID-IVT-137 |
+| More | 화면 3-6 | LID-SPT-015 |
 | Shown only for fixed-capacity storage. | 디스크립션 5 | LID-RUN-052 |
 | Displays the additional quantity required based on current inventory. | 디스크립션 5 | LID-RUN-032 |
 | Status is determined by run availability. | 디스크립션 5 | LID-RUN-053 |
