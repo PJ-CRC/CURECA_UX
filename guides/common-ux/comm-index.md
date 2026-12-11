@@ -1006,6 +1006,8 @@ MD를 먼저 고치고 아직 Figma에 맞추지 않은 곳입니다. 보충을 
 
 | COMM | Type | 라벨 | MD 글자 (Figma를 이것으로) | 고친 날 |
 | --- | --- | --- | --- | --- |
+| COMM-5-e | Type 2 Table Card | 조건 | 필요 시 제목 오른쪽 Tag, 줄 오른쪽 Status 아이콘 사용 (컴포넌트 Title Group도 가로로) | 2026-12-11 |
+| COMM-5-e | Type 2 Table Card | 조건 | 고르면 옆 · 아래 상세가 바뀌는 카드는 지금 고른 카드를 Selected로 표시 (컴포넌트에 State Default · Selected 더함) | 2026-12-11 |
 
 ## 컴포넌트 키
 
