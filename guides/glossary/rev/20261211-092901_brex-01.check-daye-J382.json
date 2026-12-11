@@ -1,0 +1,13 @@
+{
+  "jobId": "J382",
+  "pc": "DAYE",
+  "by": "정다예",
+  "at": "2026-12-11T09:35:34+09:00",
+  "status": "진행 중",
+  "note": "바뀐 내용 정리 중",
+  "scope": "spec",
+  "fileKey": "",
+  "revFrom": "20261210-134839_brex-06",
+  "text": "「Inventory」 언어셋 inventory.md: LID-IVT-049 Korean 만료됨 · LID-IVT-010 Korean Waste Bin/Bottle 상태 (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Instrument」 언어셋 instruments.md: ref LID-IVT-010 Korean Waste Bin/Bottle 상태 (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Dashboard」 언어셋 dashboard.md: ref LID-IVT-010 Korean Waste Bin/Bottle 상태 (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Dashboard (All)」 언어셋 dashboard-all.md: ref LID-IVT-010 Korean Waste Bin/Bottle 상태 (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Tube Setting」 언어셋 setting-tube.md: STN-328 · 329 Size→Diameter, STN-495 · 496 Enter cap/body diameter (English · Korean만) (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Assay Pack Setting」 언어셋 setting-assay-pack.md: STN-421 · 422 Module/Unit Code→Name (English · Korean만) (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Information」 언어셋 information.md: LID-INF-037 줄 → ref LID-LOG-009 (미번역) (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Material Setup」 언어셋 material-setup.md: MAS-017 · 061 · 114 · 122 · 148 · 157 English · Korean, MAS-151 삭제 (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「언어셋 이력」 언어셋 history.md: 항목 이력 29줄 (클라이언트 수정 표기 내역 J199 반영) (요청: 언어셋 이력 · history.md: Q2-1) 추천대로 해줘.\nQ6-1) 영문만 변경하고 나머지 다국어는 그대로 유지.)\n「Material Setup」 Material Setup: Group PCR Reagent Kit 02-01 ~ 02-03 화면 나눔 반영(새 ID 9 · ref 3 · ID 변경 1), Group Lots 상세 버튼 Reset(J207 Q1) (요청: 언어셋 이력 · history.md: J206 이어서 - Q1: 이미지대로 Reset으로 설정. Group Lots 화면만 Remove에서 Reset으로 버튼명 변경 / Q2: IC Tube만 말하는 건지 뜻이 바뀐 3개의 다섯 언어가 뭔지 답해 / Q3: 계획대로 반영)\n「언어셋 이력」 항목 이력: J207 반영 24줄 (요청: 언어셋 이력 · history.md: J206 이어서 - Q1: 이미지대로 Reset으로 설정. Group Lots 화면만 Remove에서 Reset으로 버튼명 변경 / Q2: IC Tube만 말하는 건지 뜻이 바뀐 3개의 다섯 언어가 뭔지 답해 / Q3: 계획대로 반영)\n「Material Setup」 Material Setup: LID-MAS-021 · 024 · 028 영어 · 다섯 언어 번역 변경, 화면(CID) 02-01 ~ 02-03 기준으로 옮김 (J208 Q2: 번역도 같이 바꿈) (요청: 언어셋 이력 · history.md: J208 이어서 - Q2: 번역도 같이 바꿈)\n「언어셋 이력」 항목 이력: J209 반영 3줄 (요청: 언어셋 이력 · history.md: J208 이어서 - Q2: 번역도 같이 바꿈)\n「alert-catalog.md」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 3. 관리 페이지와 화면이 다른 곳",
+  "items": []
+}
