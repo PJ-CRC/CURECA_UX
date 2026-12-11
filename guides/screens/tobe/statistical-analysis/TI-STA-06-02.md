@@ -155,20 +155,20 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=59
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Instrument | 화면 제목 | |
-| Run-time Trend | 화면 3 | |
-| Error Rate Trend | 화면 3 | |
-| Chart | 화면 4 | |
-| Table | 화면 4 | |
-| Export | 화면 7 | |
-| Error Rate Trend (Cumulative) | 화면 영역 타이틀 | |
-| Consumable Storage | 화면 1 · 화면 2-2 · 화면 6 | |
-| Unit : % | 화면 2 | |
-| Module | 화면 2-1 · 화면 6 | |
-| Total | 화면 2-3 | |
-| Date Range | 화면 5 | |
-| Daily | 화면 5 | |
-| Monthly | 화면 5 | |
-| Legend | 화면 6 | |
-| Unit | 화면 6 | |
-| Select All | 화면 6 | |
+| Instrument | 화면 제목 | LID-EVT-005 |
+| Run-time Trend | 화면 3 | LID-STA-055 |
+| Error Rate Trend | 화면 3 | LID-STA-056 |
+| Chart | 화면 4 | LID-STA-006 |
+| Table | 화면 4 | LID-STA-007 |
+| Export | 화면 7 | LID-EVT-023 |
+| Error Rate Trend (Cumulative) | 화면 영역 타이틀 | LID-STA-060 |
+| Consumable Storage | 화면 1 · 화면 2-2 · 화면 6 | LID-EVT-049 |
+| Unit : % | 화면 2 | LID-STA-061 |
+| Module | 화면 2-1 · 화면 6 | LID-EVT-012 |
+| Total | 화면 2-3 | LID-SPT-023 |
+| Date Range | 화면 5 | LID-STA-016 |
+| Daily | 화면 5 | LID-STA-017 |
+| Monthly | 화면 5 | LID-STA-018 |
+| Legend | 화면 6 | LID-STA-019 |
+| Unit | 화면 6 | LID-EVT-013 |
+| Select All | 화면 6 | LID-STA-020 |
