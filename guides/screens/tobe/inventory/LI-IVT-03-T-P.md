@@ -25,7 +25,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 
 - T/L 차이: Popup · 디스크립션 같음
 - 호출하는 화면: 없음 (5 [X] 닫기)
-- 호출되는 곳: [LI-IVT-03-T] Consumables Tab 3-7 <span style="color:red">[Item Details]</span>
+- 호출되는 곳: [LI-IVT-03-T] Consumables Tab 3-7 <span style="color:red">[More]</span>
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
@@ -37,7 +37,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
   - 장비에 입고되어 있는 <span style="color:red">Consumable</span>의 <span style="color:red">Barcode</span> 단위로 목록 생성 : <span style="color:red">Module (Index)</span> + Storage + <span style="color:red">Barcode</span>
   - Buffer 공간에 있는 것도 모두 노출
 - 동작
-  - Inventory > Consumables Tab 내 <span style="color:red">[Item Details]</span> 버튼을 통해 진입
+  - Inventory > Consumables Tab 내 <span style="color:red">[More]</span> 버튼을 통해 진입
 - User Type : Service, Admin, User
 - L-IOS Client Mode : Main Mode, Console Mode, MS Mode
 - 정책 참고 : POL-INV-001, POL-INV-004
