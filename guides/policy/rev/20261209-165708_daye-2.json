@@ -1,0 +1,13 @@
+{
+  "rev": "20261209-165708_daye-2",
+  "by": "정다예",
+  "at": "2026-12-09T16:57:08+09:00",
+  "note": "직접 수정(자동 기록): STAT Sample 정의를 「LIS에서 STAT 값이 체크되어 온 Sample」로 바꾸고 STAT Storage 정의를 더함(일반 Sample도 넣음). 먼저 처리 · 별도 Batch · 96-DWP 나눔(규칙 1 · 2 · 4 · 5)은 STAT Storage에 넣은 Sample 기준으로 고침. cids에 TI-INF-03-02",
+  "base": "20261120-154856_brex-06-12",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "smp/POL-SMP-008.md",
+  "orig": true,
+  "auto": true
+}

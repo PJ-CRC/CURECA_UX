@@ -1,0 +1,30 @@
+{
+  "id": "brex-gram-2_J209",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T17:26:00+09:00",
+  "from": "2026-12-10T17:24:49+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: 언어셋 이력 · history.md (J209)",
+  "models": {
+    "claude-opus-5-5": 14
+  },
+  "calls": 14,
+  "input": 27,
+  "cacheWrite": 68871,
+  "cacheRead": 920545,
+  "output": 8472,
+  "total": 997915,
+  "usd": 0.9046,
+  "status": "완료",
+  "workMin": 1.1
+}

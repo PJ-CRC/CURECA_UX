@@ -1,0 +1,13 @@
+{
+  "jobId": "J350",
+  "pc": "DAYE",
+  "by": "정다예",
+  "at": "2026-12-10T09:33:35+09:00",
+  "status": "완료",
+  "note": "고칠 화면 없음 - 작업 페이지 화면(TI-STN-06)에 이번에 바뀐 Common UX 항목을 쓰는 곳이 없습니다.\n\n[바뀐 규칙]\n- 5-d · 5-f · 5-h · 5-j · 5-k · 5-m(1/4) · 5-o · 5-s: Figma에만 있던 동작 · 크기 · Case · 참고 줄을 MD에 옮김(새 정의가 아니라 Figma 정의를 MD에 적은 것)\n- 컴포넌트 줄: Dot Label · Spinner 원본 Group 이름 바로잡음, Expand Button에 Type=Close 더함\n- 쓰인 컴포넌트: Common UX 예시의 사용 중지 컴포넌트 교체 반영(3-a(1/2) Dropdown/Item, 5-o Tab/Underline)\n(20261207-111159_daye → 20261207-160917_daye)\n\n[참고]\n- 작업 페이지(4773:305017, 지금 Figma 이름 「SMTP Setting_tobe(완료)」 - project.json에는 「SMTP Setting_tobe(3단계 완료 > 대기)」)의 TI-STN-06 섹션 하나를 봤습니다.\n- 쓰인 것은 GNB · LNB · Text Input · Circle Radio Button · Square · Info Box · Status/CURECA(묶음 컴포넌트라 표기 글자 그대로)뿐이고, Dropdown · Chip · Tab · Date Calendar · Spinner · Popup · Expand Button은 없습니다.\n- 반영 대기 줄은 없어(수정본에 작업 ID 없음) Figma에서 찾았습니다.",
+  "scope": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "revFrom": "20261207-111159_daye",
+  "text": "「Common UX」 Figma에만 있던 정의 줄(동작 · 크기 · Case · 참고)을 MD에 옮김: 5-d · 5-f · 5-h · 5-j · 5-k · 5-m(1/4) · 5-o · 5-s (요청: Common UX MD ↔ Figma 검토에서 Figma에만 있던 정의 줄 옮기기 (정다예 채팅 2026-12-07))\n「Common UX」 컴포넌트 줄: Dot Label · Spinner 원본 Group 이름을 실제 자리로, Expand Button에 Type=Close(전체 화면에서 돌아오는 X) 더함 (요청: Common UX MD ↔ Figma 검토 남은 곳 (정다예 채팅 2026-12-07))\n「Common UX」 쓰인 컴포넌트: Figma 예시의 사용 중지 컴포넌트를 바꾼 것 반영(3-a(1/2) Dropdown/Item, 5-o Tab/Underline) (요청: Common UX 예시 화면 사용 중지 컴포넌트 바꾸기 (정다예 채팅 2026-12-07))",
+  "items": []
+}

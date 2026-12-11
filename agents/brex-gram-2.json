@@ -1,18 +1,33 @@
 {
-  "reportAt": "2026-12-09T15:32:38+09:00",
+  "reportAt": "2026-12-10T18:32:41+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
   "os": "windows",
-  "version": "0.37.1",
+  "version": "0.39.0",
   "alive": true,
   "status": "idle",
-  "msg": "요청을 기다리는 중",
-  "statusAt": "2026-12-09T15:32:30+09:00",
+  "msg": "마지막 처리: JOBS J209 · 컨텍스트 9%",
+  "statusAt": "2026-12-10T18:32:35+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-10T13:24:33+09:00",
+      "kind": "start",
+      "text": "감시 시작"
+    },
+    {
+      "at": "2026-12-09T15:56:00+09:00",
+      "kind": "start",
+      "text": "감시 시작"
+    },
+    {
+      "at": "2026-12-09T15:55:57+09:00",
+      "kind": "stop",
+      "text": "감시 중지 (업데이트)"
+    },
     {
       "at": "2026-12-09T09:26:37+09:00",
       "kind": "start",
@@ -55,6 +70,110 @@
     }
   ],
   "turns": [
+    {
+      "at": "2026-12-10T17:24:34+09:00",
+      "what": "JOBS J209 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T17:26:02+09:00",
+      "ok": true,
+      "sec": 87
+    },
+    {
+      "at": "2026-12-10T17:10:53+09:00",
+      "what": "JOBS J208 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T17:11:39+09:00",
+      "ok": true,
+      "sec": 44
+    },
+    {
+      "at": "2026-12-10T16:50:56+09:00",
+      "what": "JOBS J207 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T16:54:41+09:00",
+      "ok": true,
+      "sec": 222
+    },
+    {
+      "at": "2026-12-10T16:09:14+09:00",
+      "what": "JOBS J206 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T16:12:38+09:00",
+      "ok": true,
+      "sec": 203
+    },
+    {
+      "at": "2026-12-10T15:57:56+09:00",
+      "what": "JOBS J205 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T15:58:27+09:00",
+      "ok": true,
+      "sec": 30
+    },
+    {
+      "at": "2026-12-10T15:41:19+09:00",
+      "what": "JOBS J204 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T15:44:52+09:00",
+      "ok": true,
+      "sec": 212
+    },
+    {
+      "at": "2026-12-10T15:40:57+09:00",
+      "what": "JOBS J203 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T15:41:18+09:00",
+      "ok": true,
+      "sec": 20
+    },
+    {
+      "at": "2026-12-10T14:58:03+09:00",
+      "what": "JOBS J202 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T14:59:16+09:00",
+      "ok": true,
+      "sec": 71
+    },
+    {
+      "at": "2026-12-10T14:57:42+09:00",
+      "what": "JOBS J201 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T14:58:02+09:00",
+      "ok": true,
+      "sec": 19
+    },
+    {
+      "at": "2026-12-10T14:41:28+09:00",
+      "what": "JOBS J200 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T14:42:54+09:00",
+      "ok": true,
+      "sec": 85
+    },
+    {
+      "at": "2026-12-10T14:09:22+09:00",
+      "what": "JOBS J199 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T14:12:18+09:00",
+      "ok": true,
+      "sec": 174
+    },
+    {
+      "at": "2026-12-10T13:33:02+09:00",
+      "what": "PENDING R030 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T13:34:28+09:00",
+      "ok": true,
+      "sec": 85
+    },
+    {
+      "at": "2026-12-10T13:29:26+09:00",
+      "what": "PENDING R029 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-10T13:30:10+09:00",
+      "ok": true,
+      "sec": 42
+    },
     {
       "at": "2026-12-08T16:54:03+09:00",
       "what": "PENDING R028 · 강도 medium",
@@ -168,5 +287,5 @@
       "sec": 127
     }
   ],
-  "watcherAt": "2026-12-09T15:32:38+09:00"
+  "watcherAt": "2026-12-10T18:32:27+09:00"
 }

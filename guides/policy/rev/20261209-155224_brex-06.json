@@ -1,0 +1,13 @@
+{
+  "rev": "20261209-155224_brex-06",
+  "by": "최고관리자",
+  "at": "2026-12-09T15:52:24+09:00",
+  "note": "직접 수정(자동 기록): 관련 CID · 근거에서 All Tab (TI-INS-02-T, LI-INS-02-T) 뺌 - All Tab Module 목록의 Run-time(h) 열을 없앰. 규칙 1 ~ 5는 그대로",
+  "base": "20261120-154856_brex-06-2",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "eqp/POL-EQP-005.md",
+  "orig": true,
+  "auto": true
+}

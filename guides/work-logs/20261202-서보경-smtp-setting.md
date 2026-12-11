@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 서보경
 menu: Setting · SMTP Setting (STN)
 cids: [TI-STN-06]
@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4773-305017 (UX AI TEST 「SMTP Setting_tobe(작업중)」 페이지)
 test: false
 basis_start: 2026-12-02 16:59 · history b13382f63
-basis:
+basis: 2026-12-09 17:47 · history 5980ec30f
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-07 13:28
+  policy: CURECA 정책서 @2026-12-09 16:59
+  glossary: 기준데이터 @2026-12-09 16:59
+  screens: 화면 정의서 @2026-12-09 17:42
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 started: 2026-12-02
 ---
 # 작업 기록: SMTP Setting 화면을 SMTP Setting_asis 기준으로 SMTP Setting_tobe 페이지에 다시 그림
@@ -26,10 +26,10 @@ started: 2026-12-02
 | 1. 시작 · 요건 정의 | 2026-12-02 | 요청자 확인 (2026-12-02) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-02 | 물을 것 없음 | 질문 대기 Q1 ~ Q4, 변경 확인 C1, 정책 수정 범위 없음 |
 | 3. 화면 설계 | 2026-12-07 | 기계 검사 통과 (2026-12-07) | 화면 MD `screens/tobe/setting/TI-STN-06.md`, Figma 섹션 TI-STN-06, 질문 대기 Q1 ~ Q10 · 변경 확인 C1 · C2 (C3은 기계 검사로 확인) |
-| 4. 수정 · 확인 | | | |
-| 5. 완료 | | | |
+| 4. 수정 · 확인 | 2026-12-09 | 통과 (2026-12-09) | UX 확정 (2026-12-09) · 내부 검토 반영 (2026-12-09 정다예 확정, Workbench 요청 R018, 고객 UX 검토 기록 없음) · UI 확정 해당 없음 (UI 작업 대상 아님, 2026-12-09 정다예) |
+| 5. 완료 | 2026-12-09 | 통과 (2026-12-09) | 반영 |
 
-이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록(Q1 ~ Q10 · C1 · C2)을 보여 줌, 답 기다림. 답 받으면 질문 대기 · 변경 확인 표대로 화면 MD → Figma 고침 (다시 읽을 곳: flow/4-revise-verify.md 절차 1 · "절차 공통: 화면 수정 규칙" / 작업 기록 "질문 대기" · "변경 확인" · "설계")
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-09)
 
 ## 요청
 
@@ -44,7 +44,7 @@ started: 2026-12-02
 - 요청 상태: 최초
 - 경로 분기 기준 (근거) · 읽는 강도: 8 옮겨 다시 그림 (케이스 3) (요청 글 "옮겨주되", 바꾸는 요건 없음) · 케이스 3 (다시 그리기)
 - 지나가는 단계: 1 → 2 → 3 → 4 → 5
-- UI 작업: 대상 아님 (케이스 3 기본값, 4단계 UX 확정 때 다시 정함)
+- UI 작업: 대상 아님 (2026-12-09 확정, 정다예. 처음 값과 같음)
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
@@ -98,9 +98,9 @@ started: 2026-12-02
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 화면 예시 값 (화면) | SMTP Setting (TI-STN-06) | TI-STN-06-R01 | SMTP Server 예시 값이 파일 경로("\\192.168.0.100\data\csv") | 서버 주소 예시로 (예: smtp.example.com) | 반영 (2026-12-02, 요청자 확인 1: 3단계 질문 대기로 그림) |
+| 1 화면 예시 값 (화면) | SMTP Setting (TI-STN-06) | TI-STN-06-R01 | SMTP Server 예시 값이 파일 경로("\\192.168.0.100\data\csv") | 서버 주소 예시로 (예: smtp.example.com) | 제외 (2026-12-09, 바꾸지 않음 — Q7 답: 개발 쪽에서 확인 후 대응) |
 | 2 Disable 저장 방식 (PD-0002, POL-SYS-003 규칙 4) | SMTP Setting (TI-STN-06) | TI-STN-06-R02 | 5 Use SMTP Feature를 Enable에서 Disable로 바꿔 저장하는 경우 [Save]가 비활성화되어 끌 수 없음 | 팀 논의 후 정함 | 반영 (2026-12-02, 요청자 확인 2: 3단계 질문 대기로 그림) |
-| 3 무엇으로 바꿀지 아직 정해지지 않은 항목 (헌법 8조) | SMTP Setting (TI-STN-06) | TI-STN-06-R03 | 2 "입력 조건 없음" (Port Number 형식) | 숫자만 등 조건 확인 | 반영 (2026-12-02, 요청자 확인 3) |
+| 3 무엇으로 바꿀지 아직 정해지지 않은 항목 (헌법 8조) | SMTP Setting (TI-STN-06) | TI-STN-06-R03 | 2 "입력 조건 없음" (Port Number 형식) | 숫자만 등 조건 확인 | 제외 (2026-12-09, 바꾸지 않음 — Q4 답: 개발 쪽에서 확인 후 대응) |
 
 - 묶음 1 · 2는 "변경 후"에 바뀔 글 · 동작이 정해져 있지 않아 항목으로 꺼내 안을 붙여 물음(요청자 확인 1 · 2)
 - 묶음 3(`대기 (확인 필요)`)은 정책 · 기준데이터로 풀릴 수 있어, "반영"이면 2단계로 넘김(요청자 확인 3)
@@ -211,30 +211,44 @@ started: 2026-12-02
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | Use SMTP Feature를 Enable에서 Disable로 바꿨을 때 저장 방식 (기존: Disable이면 [Save] 비활성이라 끌 수 없음 / 안 (가) Disable로 바꾸는 순간 자동 저장 / 안 (나) Disable도 변경으로 보고 [Save] 활성화, PD-0002 · POL-SYS-003 규칙 4 · 반영 대기 TI-STN-06-R02). 먼저 그림: 기존 | TI-STN-06 #1 · #5 | PD-0002 (`old-pending`, 대기) | 해당 없음 (T-IOS 단독) | |
-| Q2 | 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 떠날 때 Confirm_016(Leave without saving?) 노출 여부 (기존: 디스크립션에 없음 / 같은 Setting 메뉴 POL-SYS-002 규칙 5는 Confirm_016을 보여 줌). 먼저 그림: 기존 | TI-STN-06 #5 | | 해당 없음 (T-IOS 단독) | |
-| Q3 | [Verify] 결과 안내 방식 (기존: SMTP Authentication 아래 문구로 성공 "User ID and Password verified successfully." · 실패 "Invalid User ID or Password. Please check and try again." / Common UX COMM-5-w Type 2: 성공은 완료 Toast, 오류는 Alert · Confirm). 먼저 그림: 기존 | TI-STN-06 #3-1 · Case 1 (계정 불일치) | | 해당 없음 (T-IOS 단독) | |
-| Q4 | Port Number 입력 조건 (기존: "입력 조건 없음" / 안: 숫자만, 1 ~ 65535, 어긋나면 Error 상태 (COMM-5-w Type 1), 반영 대기 TI-STN-06-R03). 먼저 그림: 기존 | TI-STN-06 #2 | | 해당 없음 (T-IOS 단독) | |
-| Q5 | [Verify] 성공 문구를 숨기는 때 (User ID · Password를 다시 바꿀 때, 화면에 처음 들어왔을 때. 기존 원본 · 정책 · Common UX에 없음). 먼저 그림: 기존 (문구 보임) | TI-STN-06 #3-1 | | 해당 없음 (T-IOS 단독) | |
-| Q6 | Authentication Status가 Disable일 때 User ID · Password 칸 비활성 여부 (디스크립션에 없음, 원본 Case 2는 Use SMTP Feature Disable일 때만 모두 비활성). 먼저 그림: 기존 (정의 없음) | TI-STN-06 #3 | | 해당 없음 (T-IOS 단독) | |
-| Q7 | SMTP Server 예시 값 (기존: 파일 경로 모양 `\\192.168.0.100\data\csv` / 안: `smtp.example.com` · `192.168.0.100`, 반영 대기 TI-STN-06-R01). 먼저 그림: 기존 | TI-STN-06 #2 | | 해당 없음 (T-IOS 단독) | |
-| Q8 | SMTP Server · User ID · Password 글자 수 제한 (기존 원본 · 정책서 · 같은 메뉴에 없음, COMM-5-t가 화면에 맡김) | TI-STN-06 #2 · #3 | | 해당 없음 (T-IOS 단독) | |
-| Q9 | Info Box에 맞는 Variant가 없어 Type=Default(회색)로 그림 (기존: 성공 초록 `#E6FFF0` · 실패 주황, COMM-5-i) | TI-STN-06 #3 · Case 1 | | 해당 없음 (T-IOS 단독) | |
-| Q10 | Password Input에 Disabled Variant가 없어 Text Input Disabled(Password=Off, 보기 버튼 없음)로 그림 (Case 2, COMM-5-t) | TI-STN-06/Case Case 2 | | 해당 없음 (T-IOS 단독) | |
+| Q1 | Use SMTP Feature를 Enable에서 Disable로 바꿨을 때 저장 방식 (기존: Disable이면 [Save] 비활성이라 끌 수 없음 / 안 (가) Disable로 바꾸는 순간 자동 저장 / 안 (나) Disable도 변경으로 보고 [Save] 활성화, PD-0002 · POL-SYS-003 규칙 4 · 반영 대기 TI-STN-06-R02). 먼저 그림: 기존 | TI-STN-06 #1 · #5 | DS-0060 (결정, PD-0002에서 옮김) | 해당 없음 (T-IOS 단독) | 2026-12-09 정다예: Disable도 [Save]로 저장 (안 (나)) → C7, DS-0060 결정 |
+| Q2 | 값을 바꾼 뒤 [Save] 없이 다른 메뉴로 떠날 때 Confirm_016(Leave without saving?) 노출 여부 (기존: 디스크립션에 없음 / 같은 Setting 메뉴 POL-SYS-002 규칙 5는 Confirm_016을 보여 줌). 먼저 그림: 기존 | TI-STN-06 #5 | | 해당 없음 (T-IOS 단독) | 2026-12-09 정다예: 노출 → C4 |
+| Q3 | [Verify] 결과 안내 방식 (기존: SMTP Authentication 아래 문구로 성공 "User ID and Password verified successfully." · 실패 "Invalid User ID or Password. Please check and try again." / Common UX COMM-5-w Type 2: 성공은 완료 Toast, 오류는 Alert · Confirm). 먼저 그림: 기존 | TI-STN-06 #3-1 · Case 1 (계정 불일치) | | 해당 없음 (T-IOS 단독) | 2026-12-09 정다예: 지금 그대로 (Q9의 영역 안 문구 상자로 안내) |
+| Q4 | Port Number 입력 조건 (기존: "입력 조건 없음" / 안: 숫자만, 1 ~ 65535, 어긋나면 Error 상태 (COMM-5-w Type 1), 반영 대기 TI-STN-06-R03). 먼저 그림: 기존 | TI-STN-06 #2 | | 해당 없음 (T-IOS 단독) | 2026-12-09 정다예: 지금 그대로 (개발 쪽에서 확인 후 대응), 반영 대기 TI-STN-06-R03 제외 |
+| Q5 | [Verify] 성공 문구를 숨기는 때 (User ID · Password를 다시 바꿀 때, 화면에 처음 들어왔을 때. 기존 원본 · 정책 · Common UX에 없음). 먼저 그림: 기존 (문구 보임) | TI-STN-06 #3-1 | | 해당 없음 (T-IOS 단독) | 2026-12-09 정다예: 두 경우(User ID · Password를 다시 바꿀 때, 화면에 들어왔을 때) → C5 |
+| Q6 | Authentication Status가 Disable일 때 User ID · Password 칸 비활성 여부 (디스크립션에 없음, 원본 Case 2는 Use SMTP Feature Disable일 때만 모두 비활성). 먼저 그림: 기존 (정의 없음) | TI-STN-06 #3 | | 해당 없음 (T-IOS 단독) | 2026-12-09 정다예: 비활성 → C6 |
+| Q7 | SMTP Server 예시 값 (기존: 파일 경로 모양 `\\192.168.0.100\data\csv` / 안: `smtp.example.com` · `192.168.0.100`, 반영 대기 TI-STN-06-R01). 먼저 그림: 기존 | TI-STN-06 #2 | | 해당 없음 (T-IOS 단독) | 2026-12-09 정다예: 지금 그대로 (개발 쪽에서 확인 후 대응), 반영 대기 TI-STN-06-R01 제외 |
+| Q8 | SMTP Server · User ID · Password 글자 수 제한 (기존 원본 · 정책서 · 같은 메뉴에 없음, COMM-5-t가 화면에 맡김) | TI-STN-06 #2 · #3 | | 해당 없음 (T-IOS 단독) | 2026-12-09 정다예: 지금 그대로 (개발 쪽에서 확인 후 대응) |
+| Q9 | Info Box에 맞는 Variant가 없어 Type=Default(회색)로 그림 (기존: 성공 초록 `#E6FFF0` · 실패 주황, COMM-5-i) | TI-STN-06 #3 · Case 1 | | 해당 없음 (T-IOS 단독) | 2026-12-09 정다예: 기존 화면대로 (성공 초록 · 실패 주황, 기존 원본 색으로 덮어씀) |
+| Q10 | Password Input에 Disabled Variant가 없어 Text Input Disabled(Password=Off, 보기 버튼 없음)로 그림 (Case 2, COMM-5-t) | TI-STN-06/Case Case 2 | | 해당 없음 (T-IOS 단독) | 2026-12-09 정다예: 지금 그대로 (확인 완료) |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | [Save] → Confirm_010만 적힘 | Confirm_010 OK 뒤 Alert_017(The save is complete.) 노출을 디스크립션에 적음 | | TI-STN-06 #5 | (Alert 카탈로그 Confirm_010 버튼 동작) | 해당 없음 (T-IOS 단독) | O | |
-| C2 | 케이스 프레임에 `Case 1.`이 두 번 (계정 불일치 · Disable) | 두 번째 케이스를 Case 2로 (`케이스 참고` 줄도 Case 2로 가리킴) | | TI-STN-06/Case Case 2 · #3-1 · #5 | (원본 번호가 겹침, 뒤 단계용 확인 항목 6, `flow/3-design-case3.md` 4-3의 2) | 해당 없음 (T-IOS 단독) | - | |
+| C1 | [Save] → Confirm_010만 적힘 | Confirm_010 OK 뒤 Alert_017(The save is complete.) 노출을 디스크립션에 적음 | | TI-STN-06 #5 | (Alert 카탈로그 Confirm_010 버튼 동작) | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
+| C2 | 케이스 프레임에 `Case 1.`이 두 번 (계정 불일치 · Disable) | 두 번째 케이스를 Case 2로 (`케이스 참고` 줄도 Case 2로 가리킴) | | TI-STN-06/Case Case 2 · #3-1 · #5 | (원본 번호가 겹침, 뒤 단계용 확인 항목 6, `flow/3-design-case3.md` 4-3의 2) | 해당 없음 (T-IOS 단독) | - | 맞음 (2026-12-09) |
 | C3 | Case 2 화면 맨 위 항목 이름 `Use SMTP Settings` | `Use SMTP Feature` (기획 화면 · 디스크립션 1과 같게) | Use SMTP Settings → Use SMTP Feature | TI-STN-06/Case Case 2 | (뒤 단계용 확인 항목 5) | 해당 없음 (T-IOS 단독) | O | 맞음 (기계 검사, 2026-12-07) |
+| C4 | 저장하지 않고 다른 메뉴로 떠날 때 정의 없음 | 변경 사항을 저장하지 않고 다른 메뉴로 이동 시 Confirm_016(Leave without saving?) 노출 | | TI-STN-06 #5 | Q2의 답 | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
+| C5 | [Verify] 안내 메시지를 숨기는 때 정의 없음 | 화면 진입 시 · User ID 또는 Password 변경 시 안내 메시지 미노출 | | TI-STN-06 #3-1 | Q5의 답 | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
+| C6 | Authentication Status가 Disable일 때 정의 없음 | Authentication Status가 Disable이면 User ID · Password 비활성, 케이스 Case 3 (Authentication Status Disable) 추가 | | TI-STN-06 #3 · #3-1 · TI-STN-06/Case Case 3 | Q6의 답 | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
+| C7 | Use SMTP Feature 설정 값이 Disable인 경우 [Save] 비활성화 (Enable에서 Disable로 바꿔도 저장할 수 없음) | Use SMTP Feature를 Enable에서 Disable로 바꾼 경우도 변경으로 보고 [Save] 활성화 (기존 「Disable인 경우 비활성화」 줄은 빨간 취소선) | | TI-STN-06 #5 | Q1의 답 · DS-0060 | 해당 없음 (T-IOS 단독) | O | 맞음 (2026-12-09) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
 
 ## 언어셋
 <!-- 4단계 절차 4번. 틀은 flow/4-revise-verify.md "언어셋 틀" -->
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-STN-06/Case 케이스 Case 2-1 (C3, 기존 Use SMTP Settings는 언어셋 DB에 없음) | LID-STN-304 | Use SMTP Feature | O | 있음 |
+| DB 맞춤 (제거) | TI-STN-06 (DB 비고 없음, asis 영역 제목 Server) | LID-STN-306 | Server | - (제거) | 있음 |
+
+- 새로 넣을 줄: 없음 (모든 줄이 언어셋 DB에 있음)
+- 화면 MD "화면 표기 글자" 표 19줄 모두 언어셋 DB(setting-smtp)에 같은 글자 · 이 CID가 있어 Language ID를 채움 (2026-12-09)
+- 공통 글자 규칙(UX가이드 4장 앞머리)과 다른 화면 글자: 없음
+- 5단계 반영 (2026-12-09): LID-STN-304는 CID 칸에 TI-STN-06 · TI-STN-06/Case가 이미 있어 고칠 것 없음, LID-STN-306은 CID 칸에서 TI-STN-06을 빼고 남는 화면이 없어 상태 `삭제` (항목 이력 한 줄)
 
 ## 요청자 확인
 
@@ -244,13 +258,16 @@ started: 2026-12-02
 | 2 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-06-R02 (PD-0002): Use SMTP Feature를 Disable로 바꿨을 때 저장 방식 ((나) Disable도 변경으로 보고 [Save] 활성화 / (가) Disable로 바꾸는 순간 자동 저장 / 반영 (3단계 질문 대기로 그림) / 이번엔 안 함) | TI-STN-06 #1 · #5 | | 3단계 질문 대기 (2026-12-02) |
 | 3 | 2026-12-02 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-06-R03 (`대기 (확인 필요)`): Port Number 입력 조건을 이번에 정할지 (반영 / 이번엔 안 함) | TI-STN-06 #2 | | 반영 (2026-12-02) |
 | 4 | 2026-12-02 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 (이대로 진행 / 고칠 곳 있음) | | | 이대로 진행 (2026-12-02) |
+| 5 | 2026-12-09 | 4단계 · 절차 3 (UX 확정) | 사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 하시겠습니까? (확정 / 아직) | TI-STN-06 | | 확정 (2026-12-09 정다예) |
+| 6 | 2026-12-09 | 4단계 · 절차 3 순서 3 (UI 작업 줄) | 요건 1 UI 작업 줄: 대상 (Case 2 맨 위 항목 이름 Use SMTP Settings → Use SMTP Feature (C3), Authentication Status Disable 상태 Case 3 추가 (C6)) / 대상 아님. 앞에서 「아직」이면 답하지 않아도 됨. 디자인 화면은 읽지 않아 디자인에서 이 글자를 쓰는 곳은 보지 못함 | TI-STN-06 #3 · TI-STN-06/Case Case 2 · Case 3 | | 대상 아님 (2026-12-09 정다예) |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0060 (PD-0002에서 옮김) | 결정 (2026-12-09, 정다예) | Use SMTP Feature를 Enable에서 Disable로 바꾼 것도 변경으로 보고 [Save]로 저장 (Q1의 답) | POL-SYS-003 규칙 4 고침 (2026-12-09) |
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄: Alert_017 — 사용 화면에 TI-STN-06 더함 (`alert/alert-catalog.csv`, 2026-12-07 3단계). Confirm_010은 이미 TI-STN-06이 있음
+- 다른 화면의 반영 대기 항목: 없음 (영향 화면 없음)
+- 고친 카탈로그 줄: Alert_017 — 사용 화면에 TI-STN-06 더함 (`alert/alert-catalog.csv`, 2026-12-07 3단계) Figma 반영 (2026-12-09). Confirm_010은 이미 TI-STN-06이 있음 / Confirm_016 — 사용 화면에 TI-STN-06 더함 (2026-12-09 4단계, Q2의 답) Figma 반영 (2026-12-09)

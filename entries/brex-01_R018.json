@@ -2,8 +2,8 @@
   "id": "brex-01_R018",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-09T14:31:06+09:00",
+  "status": "완료",
+  "at": "2026-12-09T15:35:29+09:00",
   "createdAt": "2026-12-08T10:28:41+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,57 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "아니 이전것을 복사하라는 것이 아니잖아. 메뉴 옮기기로 케이스3 로 진행해달라는 의미잖아요",
-  "note": "케이스 3 · 4 ~ 5단계 · 20261208-서보경-tube-setting — Q12 · Q13 답을 반영해 4단계를 닫고, 5단계 정보 업데이트를 Q14 하나만 남기고 마쳤습니다.\n\n[답해 주실 것]\nQ14 Alert / Confirm 페이지의 Confirm_009(로컬 드라이브 경고) 줄 사용 화면에서 Tube Setting Details를 뺄까요?\n  - 뺌 (추천, Tube Setting Details [Delete]는 이제 Confirm_036을 씀 · 카탈로그와 같게)\n      고르면: 페이지 표 Confirm_009 줄이 Setting (LI-STN-02)만 남습니다. 그다음 작업 기록을 닫습니다.\n  - 그대로 둠\n      고르면: 페이지 표는 지금대로 두고 작업 기록을 닫습니다. 카탈로그와 페이지 표가 달라집니다.\n  카탈로그(alert-catalog.csv)에서는 작업 기록대로 뺐습니다. 페이지 표는 작업규칙이 「CID 더하기」만 정해 두어 빼기는 여쭙니다.\n  근거: 5단계 절차 2 순서 8 · Confirm 표 4180:33300 · 반영 대기 TI-SVS-01-P-R01\n\n[한 일]\n- Tube Setting Details (T 보기 · Modify · 케이스, L): 메모 항목 이름 Note → Notes (Q12, 변경 확인 C21 맞음), 재설계 후 변경 내역 메모에 한 줄씩 더함\n- 언어셋 (Q13 칸마다 따로): Enter cap size · Enter body size는 새 줄, 공용 Enter Size(LID-STN-350)는 쓰는 화면이 없어 삭제\n- 4단계 닫음: UI 확정 해당 없음 (UI 작업 대상 아님, Q11) · 마침 점검 통과\n\n[5단계 최종 확인 · 정보 업데이트]\n- 논의 대상 DS-0050 결정 → POL-TST-009 규칙 2(필수 항목) · 3(Modified Date/Time 최신순) 고침, 규칙 7(코드 중복 · Alert_058) · 8(치수 범위) 더함, alerts에 Confirm_036 · Alert_058 더함, DS-0050 종료\n- 반영 대기: TI-SVS-01-R01 · TI-SVS-01-R02 · TI-SVS-01-P-R01 반영 완료 (closed.md로 옮김). 영향 화면 없음\n- IA · User Type · L-IOS Client Mode 표: 해당 없음 (새 CID 없음, 값이 표와 같음)\n- 언어셋 원본 (setting-tube.md): 새 줄 LID-STN-494 LIS Tube Code · 495 Enter cap size · 496 Enter body size · 497 Socket G{n}, ref 줄 LID-IVT-151 {n} items · LID-INF-033 Group, 영어 변경 LID-STN-332 → Tube Setting Details, 표기 규칙 LID-STN-345 ~ 349, CID 추가 10줄, 삭제 LID-STN-350 · ref LID-EVT-044 (항목 이력 24줄). 화면 MD Language ID 채움\n- 화면 변경 이력: Tube Setting · Tube Setting Details 두 줄\n- Alert / Confirm 페이지: Alert_058 줄 더함, Alert_017 · Confirm_036 사용 화면에 TI-SVS-01-P 더함\n- 끝난 방식: 반영\n\n[참고]\n- 반영 대기 목록(open.md) 첫 줄 앞에 잘못 붙어 있던 「작업 중 (20261208-서보경-tube-setting) | | …」 조각을 떼어 제목만 남겼습니다. closed.md 맨 위에도 표 머리 앞에 줄 6개가 붙어 있으나 이 작업과 상관없어 두었습니다.\n\n규칙 점검: 4단계 마침 점검 · 5단계 절차 1 · 2(순서 1 ~ 8) 지킴, 순서 9 Q14 답 기다림. 화면 4개는 글자 한 곳씩이라 한 번에 고침\n\n작업 기준: basis 2026-12-09 14:17 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
-  "shot": "",
-  "shots": [],
+  "note": "케이스 3 · 5단계 · 20261208-서보경-tube-setting — Q14 답대로 Confirm_009 줄을 고치고 작업 기록을 닫았습니다(끝남 · 반영).\n\n**고친 곳**\n- Alert / Confirm 페이지 Confirm 표 Confirm_009(로컬 드라이브 경고) 줄 Menu 칸: (변경 전) Setting (LI-STN-02, TI-SVS-01-P) → (변경 후) Setting (LI-STN-02)\n- 작업 기록: 요청자 확인 Q14 답 「뺌」 기입, 고친 카탈로그 줄에 Figma 반영 (2026-12-09), 5단계 줄 통과 · 반영, status 끝남\n\n**5단계 정보 업데이트 (앞 차례까지 한 것 포함)**\n- IA: 해당 없음 (Tube Setting · Details가 이미 IA와 같음)\n- 반영 대기: TI-SVS-01-R01 · R02 · TI-SVS-01-P-R01 반영 완료 → closed.md, open.md에 이 작업 줄 없음\n- User Type · L-IOS Client Mode: 해당 없음\n- 정책서: POL-TST-009 (DS-0050 종료)\n- 언어셋: setting-tube.md · history.md (Tube Setting Details · LIS Tube Code · Enter cap size · Enter body size 등)\n- 화면 변경 이력: Tube Setting · Tube Setting Details 2줄\n- Alert / Confirm 페이지: Alert_058 새 줄, Alert_017 · Confirm_036에 TI-SVS-01-P 더함, Confirm_009에서 뺌\n\n규칙 점검: 이번에 한 단계(5단계 절차 2 순서 9 · 절차 3)의 마침 점검 지킴\n작업 기준: basis 2026-12-09 14:17 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "shot": "shots/brex-01_R018.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-01_R018.jpg",
+      "nodeId": "4180:33206",
+      "frame": "Confirm"
+    }
+  ],
   "images": [],
   "frames": [
-    {
-      "nodeId": "5574:1704",
-      "name": "TI-SVS-01-P"
-    },
-    {
-      "nodeId": "5574:2898",
-      "name": "TI-SVS-01-P"
-    },
-    {
-      "nodeId": "5577:2637",
-      "name": "TI-SVS-01-P/Case"
-    },
-    {
-      "nodeId": "5578:4145",
-      "name": "LI-SVS-01-P"
-    },
-    {
-      "nodeId": "5628:3282",
-      "name": "재설계 후 변경 내역"
-    },
-    {
-      "nodeId": "5628:3286",
-      "name": "재설계 후 변경 내역"
-    },
-    {
-      "nodeId": "4180:32805",
-      "name": "Alert"
-    },
     {
       "nodeId": "4180:33206",
       "name": "Confirm"
     }
   ],
   "marks": [],
-  "ask": {
-    "q": "Q14 Alert / Confirm 페이지의 Confirm_009 줄 사용 화면에서 Tube Setting Details를 뺄까요?",
-    "options": [
-      {
-        "label": "뺌"
-      },
-      {
-        "label": "그대로 둠"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-08T11:17:21+09:00",
@@ -105,14 +72,15 @@
       "by": "서보경",
       "q": "Q12 ~ Q13에 답해 주세요",
       "text": "Q12: Notes로 고침\nQ13: 칸마다 따로"
+    },
+    {
+      "at": "2026-12-09T15:33:52+09:00",
+      "by": "서보경",
+      "q": "Q14 Alert / Confirm 페이지의 Confirm_009 줄 사용 화면에서 Tube Setting Details를 뺄까요?",
+      "text": "Q14: 뺌"
     }
   ],
   "raws": [
-    {
-      "at": "2026-12-09T08:19:27+09:00",
-      "text": "R018은 반영하지 않고 「보류」로 돌렸습니다. Figma와 작업 기록은 고치지 않았습니다.\n\n- **보류한 이유:** 요청 대상은 Tube Setting_tobe(작업중) 페이지인데, 지금 Workbench 작업 페이지(수정 가능 페이지)가 Samples_tobe(완료)로 바뀌어 있습니다. 요청이 등록된 뒤 작업 페이지가 바뀌면 반영하지 않고 보류하는 것이 규칙입니다.\n- **작업 기록:** 20261208-서보경-tube-setting은 「2단계 · 절차 6번, Q6 ~ Q9 답 기다림」 자리에 그대로 남아 있습니다. 2단계 답(Q6 ~ Q9)은 요청에 받아져 있지만 아직 작업 기록에는 옮기지 않았습니다.\n- **남긴 질문:** 「작업 페이지를 Tube Setting_tobe(작업중)로 되돌린 뒤 이어서 진행할까요?」라는 질문과 선택지 두 개(되돌림 후 진행 / 멈춤)를 남겼습니다. 작업 페이지를 되돌리고 「이어서 진행」을 고르시면 받은 답대로 2단계부터 이어 갑니다.",
-      "cut": false
-    },
     {
       "at": "2026-12-09T09:52:41+09:00",
       "text": "R018은 「보류」로 두었습니다. 2단계 답(Q6 ~ Q9)을 반영했고, Tube Setting 화면 4개를 tobe 페이지에 케이스 3(메뉴 옮기기)으로 다시 그렸습니다. 지금은 4단계 사용자 확인 목록의 답을 기다리는 중입니다.\n\n- **2단계**: 받은 답(필수 항목 안 1 · 코드 중복 안 1 · 치수 안 1)으로 논의 대상 DS-0050을 「결정」으로 두었습니다. 정책서에는 5단계에서 반영합니다.\n- **3단계**:\n  - 화면 MD 4개(TI-SVS-01 · TI-SVS-01-P · LI-SVS-01 · LI-SVS-01-P)를 썼습니다.\n  - 작업 페이지 Tube Setting_tobe(작업중)에 섹션 4개를 만들고, 기획 프레임 5장(T 상세는 보기 · Modify 2장)과 케이스 프레임 3장을 그렸습니다. 패널, 번호 표시, 확인 라벨 · 목록, 시스템 구분 · 진행 표시, 메뉴 · 차수 보드도 넣었습니다.\n  - Alert 카탈로그에서 Confirm_036 · Alert_017의 사용 화면에 TI-SVS-01-P를 더했습니다.\n  - 기계 검사를 통과해 작업 기록에 3단계 마침 점검을 적었습니다.\n- **고쳐 둔 것**: 원본의 「Items 100」에서 100은 노출 개수 드롭다운이 아니라 Items 개수였습니다. 그래서 2단계에서 적은 C3 줄을 「노출 개수 Dropdown 추가」로 바로잡았습니다.\n- **답을 기다리는 것**:\n  - 질문 대기 Q1 ~ Q5: 목록 정렬 기준, 코드 칸 이름 · 목록 열 순서, L-IOS 빈 목록 안내 문구, 치수에 0 이하 값을 넣었을 때 동작, 코드 중복 때 띄울 알림\n  - 변경 확인 C1 ~ C9: 맞음 / 되돌림 확인\n- **확인이 필요한 것**:\n  - 원본의 상세 보기 아이콘과 이름이 같은 Common UX 아이콘이 없어 오른쪽 화살표로 그렸습니다.\n  - Socket Type 배지는 같은 파일에 원본 컴포넌트가 없어 기존 라이브러리 컴포넌트를 그대로 두었습니다.\n- 화면은 서브에이전트에 나눠 맡기지 않고 이 세션에서 그렸습니다. L-IOS 화면을 T-IOS 섹션을 복제해 만들었고 두 쌍이 같은 목록 · 검색 영역 요소를 함께 써서, 한 세션이 더 빨랐기 때문입니다. 이 이유는 note의 규칙 점검 줄에 적었습니다.\n\n답이 오면 작업 기록의 「이어서 작업할 곳」 줄(4단계 · 절차 1번)부터 이어 갑니다.",
@@ -132,13 +100,18 @@
       "at": "2026-12-09T14:31:21+09:00",
       "text": "R018은 질문 하나(Q14)만 남기고 「보류」로 두었습니다. 4단계는 닫았고, 5단계 정보 업데이트도 그 질문에 걸린 한 곳 말고는 모두 반영했습니다.\n\n**Q12 · Q13 답 반영 (4단계)**\n- **Q12 (Notes로 고침):** Tube Setting Details의 메모 항목 이름을 `Note` → `Notes`로 바꿨습니다. T 보기 · Modify · 케이스 화면과 L 상세 화면 네 곳입니다. 작업 기록에는 변경 확인 C21(맞음)로 남겼고, 화면 MD와 두 화면의 「재설계 후 변경 내역」 메모에도 한 줄씩 더했습니다.\n- **Q13 (칸마다 따로):** 화면은 그대로 두었습니다. 언어셋에는 `Enter cap size` · `Enter body size`를 따로 새 줄로 넣었고, 두 칸이 같이 쓰던 `Enter Size`(LID-STN-350)는 쓰는 화면이 없어져 삭제로 바꿨습니다.\n- UI 작업이 대상 아님이라 「UI 확정 해당 없음」으로 적고 4단계 마침 점검을 통과했습니다.\n\n**5단계 정보 업데이트**\n- **정책서 POL-TST-009 (DS-0050 결정):**\n  - 규칙 2 필수 항목을 보탰습니다.\n  - 규칙 3 목록 정렬을 Modified Date/Time 최신순으로 고쳤습니다.\n  - 규칙 7 코드 중복(Alert_058), 규칙 8 치수 범위를 더했습니다.\n  - 알림 목록에 Confirm_036 · Alert_058을 더했고, DS-0050은 종료로 닫았습니다.\n- **반영 대기:** TI-SVS-01-R01 · TI-SVS-01-R02 · TI-SVS-01-P-R01을 반영 완료로 바꿔 끝난 목록(`closed.md`)으로 옮겼습니다.\n- **언어셋 원본:** 새 줄 4개, 다른 메뉴 줄 재사용 2개, 영어 변경 1줄, 대소문자만 맞춘 5줄, 화면 추가 10줄, 삭제 2줄을 반영했습니다. 항목 이력은 24줄이고, 새로 만든 Language ID는 화면 MD에 채웠습니다.\n- **화면 변경 이력:** Tube Setting · Tube Setting Details 두 줄을 더했습니다.\n- **Alert / Confirm 페이지:** Alert_058 줄을 새로 넣고, Alert_017 · Confirm_036 줄의 사용 화면에 TI-SVS-01-P를 더했습니다.\n- IA와 User Type · L-IOS Client Mode 표는 바꿀 것이 없었습니다.\n\n**남은 것 — Q14 (보류 이유)**\n- Confirm_009(로컬 드라이브 경고) 줄의 사용 화면에서 TI-SVS-01-P를 뺄지 묻고 있습니다. 이 화면의 [Delete]는 이제 Confirm_036을 씁니다.\n- 카탈로그 파일에서는 작업 기록대로 이미 뺐습니다. 그런데 작업규칙이 페이지 표에서는 사용 화면 「더하기」만 정해 두어서, 빼는 것은 여쭙니다. 추천은 「뺌」입니다.\n- 답을 받으면 페이지 표를 정리하고 마침 점검 뒤 작업 기록을 닫습니다. 이어서 할 곳은 작업 기록에 적어 두었습니다.\n\n**참고**\n- 반영 대기 목록(`pending/open.md`) 첫 줄 앞에 「작업 중 (20261208-서보경-tube-setting) | | …」 조각이 잘못 붙어 있어서 떼고 제목만 남겼습니다. 이 작업의 앞 차례에서 생긴 것으로 보입니다.\n- `closed.md` 맨 위에도 표 머리 앞에 끼어든 줄 6개가 있지만, 이 작업과 상관없어 손대지 않았습니다.",
       "cut": false
+    },
+    {
+      "at": "2026-12-09T15:35:39+09:00",
+      "text": "R018 처리를 마쳤습니다. 상태는 「완료」입니다. 작업 기록 `20261208-서보경-tube-setting`도 닫았습니다(5단계 마침 점검 통과, 끝난 방식 「반영」).\n\n- **Q14 「뺌」 반영**: Alert / Confirm 페이지 Confirm 표에서 Confirm_009(로컬 드라이브 경고) 줄의 사용 화면을 고쳤습니다.\n  - 변경 전: `Setting (LI-STN-02, TI-SVS-01-P)`\n  - 변경 후: `Setting (LI-STN-02)`\n  - 카탈로그(`alert/alert-catalog.csv`)에는 이미 빠져 있어서 Figma 표와 카탈로그가 이제 같습니다.\n- **5단계 마침 점검**: 반영 대기, 정책서 POL-TST-009(DS-0050 종료), 언어셋, 화면 변경 이력, Alert · Confirm 줄을 저장소 문서와 대조했고 모두 맞았습니다. IA와 User Type · L-IOS Client Mode 표는 바꿀 것이 없었습니다. 답을 기다리는 질문도 남지 않았습니다.\n- **작업 기록**: Q14 답과 Figma 반영 날짜를 적고, 다른 화면의 반영 대기 항목은 「없음」으로 채웠습니다. 상태는 「끝남」, 이어서 작업할 곳은 「5단계 · 끝남 (2026-12-09)」로 바꿨습니다.\n- **캡처 · 프로토타입**: 「완료」에 Confirm 표 프레임(`4180:33206`)을 함께 보내 서버가 캡처와 변경 이력을 남깁니다. 다시 맞춰야 할 프로토타입은 없습니다.",
+      "cut": false
     }
   ],
   "work": "20261208-서보경-tube-setting",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-09T14:21:29+09:00",
-    "text": "케이스 3 · 4단계 · 20261208-서보경-tube-setting — UX 확정을 기입하고 언어셋을 대조했습니다. 비슷한 글자 2개(Q12 · Q13)를 정해 주시면 4단계를 닫고 5단계로 갑니다.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ12 Tube Setting Details의 메모 항목 이름을 어느 글자로 둘까요?\n  - Notes로 고침 (추천, 같은 화면 입력 안내 Enter notes · Event History 상세 항목 Notes와 같은 말)\n      고르면: 화면 항목 이름이 Note → Notes로 바뀌고, 언어셋은 있는 줄을 그대로 씁니다.\n  - Note 그대로\n      고르면: 화면은 그대로, 언어셋에 Note 줄을 새로 넣습니다(있는 Notes 줄은 Event History가 계속 씀).\n  - 직접 적음\n  화면은 Note, 언어셋 DB는 Notes입니다. 정해 둔 규칙은 없습니다.\n  근거: TI-SVS-01-P 화면 3 · Modify, LI-SVS-01-P 화면 2 · LID-EVT-033\n\nQ13 Cap Size · Body Size 입력 칸의 안내 글자를 어떻게 둘까요?\n  - 칸마다 따로 (추천, 같은 화면 Enter height와 같은 모양)\n      고르면: 화면은 Enter cap size · Enter body size 그대로, 언어셋에 두 줄을 새로 넣고 공용 Enter Size 줄은 이 화면에서 뺍니다.\n  - 두 칸 공용 Enter size\n      고르면: 두 칸 안내 글자를 Enter size로 고치고, 언어셋은 공용 줄을 표기 규칙대로 Enter Size → Enter size로 고칩니다.\n  - 직접 적음\n  화면은 칸마다 다른 글자(기존 화면 그대로), 언어셋 DB는 두 칸이 같이 쓰는 한 줄입니다.\n  근거: TI-SVS-01-P 화면 Modify 2 · LID-STN-350\n\n[한 일]\n- UX 확정 (2026-12-09) · 내부 검토 반영: 요청자 확인 Q10 · Q11 기입, UI 작업 줄 대상 아님\n- 재설계 후 변경 내역 메모 4개: 화면마다 변경 확인 맞음 · O 줄로 만듦\n  - Tube Setting (TI-SVS-01): 화면 이름 · 노출 개수 Dropdown · 열 순서 · 정렬\n  - Tube Setting Details (TI-SVS-01-P): 보기 · Modify로 나눠 8건 (옮겨 온 v2.1.11 메모 아래)\n  - Tube Setting (LI-SVS-01): 화면 이름 · 정렬 · 빈 목록 안내 둘째 줄 삭제\n  - Tube Setting Details (LI-SVS-01-P): 팝업 제목 · 필수 표시 제거\n- 작업 기록 · 화면 MD 4개에 작업 기준(basis) 적음, 기획 진행 표시는 케이스 3이라 그대로\n- 언어셋 대조: 신규 3 · 변경 6 · 제거 1 · DB 맞춤 4묶음, 새로 넣을 줄 3 (Tube Setting Details · LIS Tube Code · Socket G{n}), 화면 MD 4개 Language ID 채움\n  - 공통 글자 규칙으로 언어셋 5줄 표기를 화면에 맞춤: Enter Name · Enter Manufacturer · Enter Model · Enter Catalog No. · Enter Height → 첫 글자만 대문자\n  - LI-SVS-01-P 화면 표기 글자 표에 빠져 있던 보기 값 7줄(Bottom Type 값 · Socket G{n})을 더함\n- UI팀에 넘길 것: UI 작업 대상 아님이라 만들지 않음\n\n규칙 점검: 4단계 절차 3(순서 4 ~ 8) · 절차 4(순서 1 ~ 4) 지킴, 절차 4 순서 5에서 비슷한 글자 예외 질문으로 멈춤. 화면 나눠 그리기 안 함 - 메모 4개만 한 호출로 만듦\n작업 기준: basis 2026-12-09 14:17 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서"
+    "at": "2026-12-09T14:31:06+09:00",
+    "text": "케이스 3 · 4 ~ 5단계 · 20261208-서보경-tube-setting — Q12 · Q13 답을 반영해 4단계를 닫고, 5단계 정보 업데이트를 Q14 하나만 남기고 마쳤습니다.\n\n[답해 주실 것]\nQ14 Alert / Confirm 페이지의 Confirm_009(로컬 드라이브 경고) 줄 사용 화면에서 Tube Setting Details를 뺄까요?\n  - 뺌 (추천, Tube Setting Details [Delete]는 이제 Confirm_036을 씀 · 카탈로그와 같게)\n      고르면: 페이지 표 Confirm_009 줄이 Setting (LI-STN-02)만 남습니다. 그다음 작업 기록을 닫습니다.\n  - 그대로 둠\n      고르면: 페이지 표는 지금대로 두고 작업 기록을 닫습니다. 카탈로그와 페이지 표가 달라집니다.\n  카탈로그(alert-catalog.csv)에서는 작업 기록대로 뺐습니다. 페이지 표는 작업규칙이 「CID 더하기」만 정해 두어 빼기는 여쭙니다.\n  근거: 5단계 절차 2 순서 8 · Confirm 표 4180:33300 · 반영 대기 TI-SVS-01-P-R01\n\n[한 일]\n- Tube Setting Details (T 보기 · Modify · 케이스, L): 메모 항목 이름 Note → Notes (Q12, 변경 확인 C21 맞음), 재설계 후 변경 내역 메모에 한 줄씩 더함\n- 언어셋 (Q13 칸마다 따로): Enter cap size · Enter body size는 새 줄, 공용 Enter Size(LID-STN-350)는 쓰는 화면이 없어 삭제\n- 4단계 닫음: UI 확정 해당 없음 (UI 작업 대상 아님, Q11) · 마침 점검 통과\n\n[5단계 최종 확인 · 정보 업데이트]\n- 논의 대상 DS-0050 결정 → POL-TST-009 규칙 2(필수 항목) · 3(Modified Date/Time 최신순) 고침, 규칙 7(코드 중복 · Alert_058) · 8(치수 범위) 더함, alerts에 Confirm_036 · Alert_058 더함, DS-0050 종료\n- 반영 대기: TI-SVS-01-R01 · TI-SVS-01-R02 · TI-SVS-01-P-R01 반영 완료 (closed.md로 옮김). 영향 화면 없음\n- IA · User Type · L-IOS Client Mode 표: 해당 없음 (새 CID 없음, 값이 표와 같음)\n- 언어셋 원본 (setting-tube.md): 새 줄 LID-STN-494 LIS Tube Code · 495 Enter cap size · 496 Enter body size · 497 Socket G{n}, ref 줄 LID-IVT-151 {n} items · LID-INF-033 Group, 영어 변경 LID-STN-332 → Tube Setting Details, 표기 규칙 LID-STN-345 ~ 349, CID 추가 10줄, 삭제 LID-STN-350 · ref LID-EVT-044 (항목 이력 24줄). 화면 MD Language ID 채움\n- 화면 변경 이력: Tube Setting · Tube Setting Details 두 줄\n- Alert / Confirm 페이지: Alert_058 줄 더함, Alert_017 · Confirm_036 사용 화면에 TI-SVS-01-P 더함\n- 끝난 방식: 반영\n\n[참고]\n- 반영 대기 목록(open.md) 첫 줄 앞에 잘못 붙어 있던 「작업 중 (20261208-서보경-tube-setting) | | …」 조각을 떼어 제목만 남겼습니다. closed.md 맨 위에도 표 머리 앞에 줄 6개가 붙어 있으나 이 작업과 상관없어 두었습니다.\n\n규칙 점검: 4단계 마침 점검 · 5단계 절차 1 · 2(순서 1 ~ 8) 지킴, 순서 9 Q14 답 기다림. 화면 4개는 글자 한 곳씩이라 한 번에 고침\n\n작업 기준: basis 2026-12-09 14:17 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서"
   },
   "uid": "JKSB-R018",
   "case": "",

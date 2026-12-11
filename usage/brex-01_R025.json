@@ -1,0 +1,39 @@
+{
+  "id": "brex-01_R025",
+  "kind": "request",
+  "reqId": "R025",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-09T18:26:07+09:00",
+  "from": "2026-12-09T15:49:34+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Event_tobe",
+  "frame": "",
+  "nodeId": "",
+  "text": "Statistical Analysis ㄴ Event 메뉴 옮겨줘(케이스3)\n\n이전 작업페이지 :https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-468809&t=A24gth7iZYatL0sD-1",
+  "models": {
+    "claude-opus-5-5": 251,
+    "<synthetic>": 1
+  },
+  "calls": 252,
+  "input": 489,
+  "cacheWrite": 1063478,
+  "cacheRead": 52677955,
+  "output": 237736,
+  "total": 53979658,
+  "usd": 23.8001,
+  "status": "보류",
+  "workMin": 36.2,
+  "stats": {
+    "sessions": 4,
+    "sizeCloses": 2,
+    "limits": 1,
+    "errors": 0
+  },
+  "screens": 2,
+  "case": "3"
+}

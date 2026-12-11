@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 화면설계 R014 반영 (2026-11-30). 행 117개, 사용 95개 · 삭제 22개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 화면설계 R014 반영 (2026-11-30). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 117개, 사용 95개 · 삭제 22개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@
 | LID-INS-051 |  | 사용 | AI 번역 | T/L | txt | All Modules | 전체 모듈 | Alle Module | Todos Módulos | Todos los módulos | Tutti i Moduli | Tous les modules |  | 옵션 선택 값 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-EVT-012 | ref | 사용 | 법인 검토 완료 | T/L | txt | Module | 모듈 | Modul | Módulo | Módulo | Modulo | Module |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-016 |  | 사용 | 법인 검토 완료 | T/L | txt | Status | 상태 | Status | Estado | Estado | Stato | État |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T / TI-INS-01-T / LI-INS-01-T |
-| LID-INS-017 |  | 사용 | 법인 검토 완료 | T/L | txt | Run-time(h) | 가동 시간(h) | Laufzeit (h) | Tempo de Execução (h) | Tiempo de Ejecución (h) | Tempo di Esecuzione (h) | Temps de fonctionnement (h) |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T / TI-INS-02-01-P / LI-INS-02-01-P |
+| LID-INS-017 |  | 사용 | 법인 검토 완료 | T/L | txt | Run-time(h) | 가동 시간(h) | Laufzeit (h) | Tempo de Execução (h) | Tiempo de Ejecución (h) | Tempo di Esecuzione (h) | Temps de fonctionnement (h) |  | 테이블 컬럼 값 | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-INS-018 |  | 사용 | 법인 검토 완료 | T/L | txt | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T / TI-INS-01-T / LI-INS-01-T |
 | LID-INS-019 |  | 사용 | 법인 검토 완료 | T/L | txt | Error Rate | 오류율 | Fehlerrate | Taxa de Erro | Tasa de Error | Tasso di Errore | Taux d'erreur |  | 테이블 컬럼 값 | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-INS-020 |  | 사용 | 법인 검토 완료 | T/L | txt | Device | 장비 | Gerät | Dispositivo | Dispositivo | Dispositivo | Appareil |  | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
@@ -109,7 +109,7 @@
 | LID-EVT-060 | ref | 사용 | 법인 검토 완료 | T | txt | CFX96 | - | - | - | - | - | - | LID-COM-TRM-029 |  | Instrument | TI-INS-02-01-P |
 | LID-INF-010 | ref | 사용 | AI 번역 | T/L | txt | Y | - | - | - | - | - | - | LID-COM-SCD-052 |  | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-INF-011 | ref | 사용 | AI 번역 | L | txt | N | - | - | - | - | - | - | LID-COM-SCD-053 |  | Instrument | LI-INS-02-01-P |
-| LID-IVT-010 | ref | 사용 | AI 번역 | T/L | title | Waste Bin/Bottle Status | 폐기함/폐액통 | Waste Bin/Bottle-Status | Estado do Waste Bin/Bottle | Estado del Waste Bin/Bottle | Stato Waste Bin/Bottle | État du Waste Bin/Bottle |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-IVT-010 | ref | 사용 | AI 번역 | T/L | title | Waste Bin/Bottle Status | Waste Bin/Bottle 상태 | Waste Bin/Bottle-Status | Estado do Waste Bin/Bottle | Estado del Waste Bin/Bottle | Stato Waste Bin/Bottle | État du Waste Bin/Bottle |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-055 |  | 사용 | 법인 검토 완료 | T/L | txt | Tip Waste Bin (Lower) |  | - | - | - | - | - | LID-COM-TRM-049 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-056 |  | 사용 | 법인 검토 완료 | T/L | txt | Film Waste Bin (Upper) |  | - | - | - | - | - | LID-COM-TRM-050 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-057 |  | 사용 | 법인 검토 완료 | T/L | txt | Film Waste Bin (Lower) |  | - | - | - | - | - | LID-COM-TRM-051 |  | Instrument | TI-INS-02-T / LI-INS-02-T |

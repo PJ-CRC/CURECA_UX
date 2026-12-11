@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R030",
+  "kind": "request",
+  "reqId": "R030",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-10T13:34:21+09:00",
+  "from": "2026-12-10T13:33:34+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Policy Setting_tobe(완료)",
+  "frame": "",
+  "nodeId": "",
+  "text": "오늘 12월 10일까지 수정된 항목이 전부 DB에 최신화 된 거지?",
+  "models": {
+    "claude-opus-5-5": 14
+  },
+  "calls": 14,
+  "input": 29,
+  "cacheWrite": 63509,
+  "cacheRead": 806854,
+  "output": 6554,
+  "total": 876946,
+  "usd": 0.8006,
+  "status": "완료",
+  "workMin": 0.8,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "rev": "20261210-172537_brex-gram-2",
+  "by": "Claude",
+  "reqBy": "하승현",
+  "at": "2026-12-10T17:25:37+09:00",
+  "note": "Material Setup: LID-MAS-021 · 024 · 028 영어 · 다섯 언어 번역 변경, 화면(CID) 02-01 ~ 02-03 기준으로 옮김 (J208 Q2: 번역도 같이 바꿈)",
+  "base": "20261210-165339_brex-gram-2",
+  "pc": "BREX_GRAM_2",
+  "req": "언어셋 이력 · history.md: J208 이어서 - Q2: 번역도 같이 바꿈",
+  "jobId": "J209",
+  "file": "../language-set/db/material-setup.md",
+  "orig": true
+}

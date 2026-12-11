@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261210-111825",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T11:18:25+09:00",
+  "from": "2026-12-10T10:58:53+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "SA_Inventory_tobe 작업 시작하자",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 43
+  },
+  "calls": 43,
+  "input": 88,
+  "cacheWrite": 184391,
+  "cacheRead": 9912535,
+  "output": 49183,
+  "total": 10146197,
+  "usd": 4.4416
+}

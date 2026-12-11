@@ -1,0 +1,104 @@
+{
+  "id": "daye_R021",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-10T16:12:47+09:00",
+  "createdAt": "2026-12-10T11:04:13+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "R021",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Inventory_tobe",
+  "pageId": "5777:62548",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "Statistical Analysis ㄴ Inventory 메뉴 옮겨줘(케이스3) / 이전 작업물: SA_Inventory_asis (https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-458530)",
+  "note": "케이스 3 · 4 ~ 5단계 · 20261210-정다예-sa-inventory — Q20(UX 확정) · Q21(UI 작업 대상 아님) 답대로 4 ~ 5단계가 끝나 작업 기록이 닫혀 있었습니다(앞 세션이 기록까지 마침). 이번 차례에는 결과를 확인하고 캡처 · 완료 처리만 했습니다.\n\n**[이번에 한 일]**\n- 4단계: UX 확정 기입 (2026-12-10), UI 확정은 해당 없음 (요건 1 UI 작업 줄 `대상 아님`)\n- 5단계 정보 업데이트\n  - 반영 대기 20개 `반영 완료` (TI-STA-07-01-R01 ~ R13, TI-STA-07-02-R01 ~ R07 → `pending/closed.md`)\n  - 정책 POL-STA-006 정의 고침, DS-0061 `종료`\n  - 언어셋 원본 반영 (재사용 31줄 · LID-STA-068 · LID-IVT-001 CID 더함 · LID-STA-010 CID 정리)\n  - 화면 변경 이력 2줄 (TI-STA-07-01 · TI-STA-07-02, 재설계 후 변경 내역)\n  - IA · User Type · L-IOS Client Mode · Alert / Confirm: 해당 없음\n- 마침 점검 통과, 작업 기록 `status: 끝남`\n- Figma: 고친 프레임 3개(TI-STA-07-01 · TI-STA-07-02 · TI-STA-07-01/Case)에 사용자 확인 라벨이 남지 않은 것을 확인하고 캡처를 다시 올림\n\n**[참고]**\n- 다른 화면의 반영 대기 항목은 없습니다.\n- Case 1 화면 조각(기존 화면 축소 이미지)은 그대로라 Legend가 예전 Square 모양으로 보입니다.\n\n규칙 점검: 4단계 절차 3 · 5단계 마침 점검 지킴\n작업 기준: basis 2026-12-10 16:02 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "shot": "shots/daye_R021.jpg",
+  "shots": [
+    {
+      "file": "shots/daye_R021.jpg",
+      "nodeId": "5798:76",
+      "frame": "TI-STA-07-01"
+    },
+    {
+      "file": "shots/daye_R021-2.jpg",
+      "nodeId": "5810:1053",
+      "frame": "TI-STA-07-02"
+    },
+    {
+      "file": "shots/daye_R021-3.jpg",
+      "nodeId": "5808:444",
+      "frame": "TI-STA-07-01/Case"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "5798:76",
+      "name": "TI-STA-07-01"
+    },
+    {
+      "nodeId": "5810:1053",
+      "name": "TI-STA-07-02"
+    },
+    {
+      "nodeId": "5808:444",
+      "name": "TI-STA-07-01/Case"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-10T11:10:20+09:00",
+      "by": "정다예",
+      "q": "Q1 ~ Q15에 답해 주세요",
+      "text": "Q1: 안대로 넣음\nQ2: 안대로 넣음\nQ3: 안대로 넣음\nQ4: 안대로 넣음\nQ5: 안대로 넣음\nQ6: 안대로 넣음\nQ7: 안대로 넣음\nQ8: 안대로 넣음\nQ9: 안대로 넣음\nQ10: 안대로 넣음\nQ11: 안대로 넣음\nQ12: 안대로 넣음\nQ13: 안대로 넣음\nQ14: 안대로 넣음\nQ15: 이대로 진행"
+    },
+    {
+      "at": "2026-12-10T11:19:07+09:00",
+      "by": "정다예",
+      "q": "Q16 ~ Q18에 답해 주세요",
+      "text": "추천대로 진행"
+    },
+    {
+      "at": "2026-12-10T15:36:10+09:00",
+      "by": "정다예",
+      "q": "Q1 ~ Q4, Q19와 변경 확인 C1 ~ C25에 답해 주세요",
+      "text": "Q1: 뺌\nQ2: 합계 '-' · 차트 빈 축\nQ3: 첫 분류 · 첫 품목\nQ4: Daily / Monthly는 옵션이지만  Consumable / Reagent는 선택에 따라 아래 노출되는 데이터가 다르니까 다른 형태로 적용되어야할 것 같아\nQ19: C3 지움\nC1 ~ C3, C6, C16, C21, C24 ~ C25: 맞음"
+    },
+    {
+      "at": "2026-12-10T15:59:00+09:00",
+      "by": "정다예",
+      "q": "Q20 ~ Q21에 답해 주세요",
+      "text": "Q20: UX 확정\nQ21: 대상 아님"
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-10T15:58:50+09:00",
+      "text": "R021은 정다예 님이 준 답을 모두 반영하고 기계 검사도 통과했습니다. 지금은 「보류」로 두고 UX 확정 여부를 묻고 있습니다(Q20 · Q21).\n\n**반영한 답**\n- **Q1 (뺌)**: Reagent의 Sample Preparation 목록에서 ASL Standard Tube를 뺐습니다. Chart 화면 Case 2와 Table 화면 Legend 둘 다 고쳤습니다.\n- **Q2**: Chart 화면 합계 표(#3-1)에 「데이터가 없으면 '-'로 노출」, 차트(#3-5)에 「데이터가 없으면 눈금만 노출」을 더했습니다.\n- **Q3**: Chart 화면 Legend(#5) Default에 「Reagent Tab 선택 시 첫 번째 분류(Sample Preparation)의 첫 번째 Reagent 선택」을 더했습니다. Table 화면 Legend 예시는 Sample Preparation에서 LB Tub (Prep)을 고른 6개 목록으로 바꿨습니다.\n- **Q4 (직접 쓴 답)**: Consumable / Reagent 버튼을 Tab/Underline(크기 M)으로 바꿨습니다. 어떤 Tab을 쓸지는 Common UX 기준(다른 콘텐츠로 바뀌면 Underline Tab)으로 제가 골랐습니다. Chart · Table 화면과 Case 2 Legend 4개에 모두 적용했고, Daily / Monthly는 Square 그대로 두었습니다.\n- **Q19 · C 답**: C3은 지웠고, 나머지 C1 · C2 · C6 · C16 · C21 · C24 · C25는 맞음으로 적었습니다.\n- 답 때문에 화면이 바뀐 곳은 변경 확인 C26 ~ C29로 더하고 바로 맞음 처리했습니다.\n- 모두 풀려서 두 화면의 사용자 확인 라벨 13개와 사용자 확인 목록을 지웠습니다.\n- Chart 화면은 패널 글이 늘어 기획 프레임 높이를 2096에서 2144로 바꿨고, 아래 Case 프레임을 48 내렸습니다.\n\n**지금 묻는 것**\n- **Q20**: 최종으로 UX 확정을 할지 묻고 있습니다. 미해결 항목이 하나도 없어서 작업규칙대로 함께 물었습니다.\n- **Q21**: UI팀에 넘길 대상인지 묻고 있습니다. 화면 요소와 화면 글자가 바뀌어 「대상」을 추천했습니다.\n- 언어셋은 미리 대조해 봤는데 물을 것이 없었습니다. 화면 글자가 모두 언어셋 DB에 있고, `{n} sets({m} ea)`만 없습니다.\n\n**확인이 필요한 곳**\n- Case 1 화면 조각은 기존 화면을 줄인 이미지라 그대로 두었습니다. 그래서 그 안의 Legend는 아직 예전 Square 모양입니다.\n- Table 화면의 합계 · 표 값(231 sets(23,100 ea) 등)은 바꾸지 않았습니다. LB Tub (Prep)이 100 rxns/set이라 숫자는 맞지만, 시약 단위 표기(rxns)와는 다릅니다.\n\n화면 MD 두 개, 작업 기록, Figma 프레임 세 개(TI-STA-07-01 · TI-STA-07-01/Case · TI-STA-07-02)를 고쳤습니다. 작업 기록의 이어서 작업할 곳 줄도 Q20 · Q21 답을 기다리는 것으로 바꿔 두었습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-10T16:12:55+09:00",
+      "text": "R021(SA_Inventory 케이스 3)을 「완료」로 닫았습니다. 4 ~ 5단계 작업은 앞 세션이 16:02에 이미 마쳤고 요청 상태만 「대기」로 남아 있었기 때문에, 이번에는 결과를 확인하고 캡처 · 완료 처리만 했습니다.\n\n**마침 점검 확인 결과**\n- **작업 기록**(`20261210-정다예-sa-inventory`): `status: 끝남`이고, 1 ~ 5단계 마침 점검이 모두 채워져 있습니다. Q20(UX 확정)과 Q21(UI 작업 대상 아님) 답도 기록돼 있습니다.\n- **반영 대기**: 20개가 모두 `pending/closed.md`로 옮겨졌고, 아직 열린 항목은 없습니다.\n- **논의 대상**: DS-0061은 「종료」입니다.\n- **화면 변경 이력**: `screen-history.md`에 두 화면 줄이 있습니다.\n- **Figma**: 세 프레임(TI-STA-07-01 · TI-STA-07-02 · TI-STA-07-01/Case)이 작업 페이지에 있고, 사용자 확인 라벨은 하나도 남아 있지 않습니다.\n- 언어셋 원본 반영은 작업 기록에 적힌 것만 보고, 원본 파일을 직접 열어 대조하지는 않았습니다.\n\n**처리한 것**\n- Figma 토큰이 없어서 세 프레임을 원본 크기로 직접 캡처해 올렸습니다(`/api/shots`).\n- 「완료」를 보낼 때 위 세 프레임을 `frames`로 함께 보냈습니다.\n- 이 세 프레임을 쓰는 프로토타입 중 「갱신 필요」인 것이 없어서 맞추기 작업은 쌓지 않았습니다.",
+      "cut": false
+    }
+  ],
+  "work": "20261210-정다예-sa-inventory",
+  "handoff": null,
+  "prevNote": {
+    "at": "2026-12-10T15:58:38+09:00",
+    "text": "케이스 3 · 4단계 · 20261210-정다예-sa-inventory — 사용자 확인 목록 답(Q1 ~ Q4 · Q19 · C)을 모두 반영하고 기계 검사를 통과했습니다. 미해결 항목이 없어 UX 확정 여부를 여쭙니다.\n\n**[답해 주실 것]**\n\nQ20 사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 하시겠습니까?\n  - UX 확정\n      고르면: 4단계 UX 확정을 기입하고 업데이트 메모(재설계 후 변경 내역)를 만든 뒤 언어셋 정리로 넘어갑니다.\n  - 아직 (고객 UX 검토 기다림)\n      고르면: 확정하지 않고 고객 UX 검토 질의를 기다립니다.\n  고친 것이 끝났어도 UX 확정은 요청자가 정합니다. 마지막 기계 검사 뒤로 고친 화면이 없어 기계 검사를 한 번 더 할지는 묻지 않습니다.\n  근거: flow/4-revise-verify.md 절차 3\n\nQ21 이번 작업을 UI팀 작업 대상으로 넘길까요? (Q20이 「아직」이면 답하지 않아도 됨)\n  - 대상 (추천, 화면 요소 · 화면 글자가 바뀜)\n      고르면: 바뀐 화면 표기 글자를 UI팀에 넘길 것으로 만듭니다.\n  - 대상 아님\n      고르면: UI팀에 넘기지 않고 UI 확정은 해당 없음으로 둡니다.\n  바뀐 것: Legend Consumable / Reagent 전환을 Tab으로(C29), Legend 목록에서 ASL Standard Tube 뺌(C26), Table 화면 Legend 예시를 Sample Preparation으로(C28), Chart 합계 · 눈금 글자(C6), Table Total Cost(C25). 디자인 화면은 읽지 않아 디자인 화면에서 같은 글자를 쓰는 곳은 보지 못했습니다. 케이스 3이라 Ver은 묻지 않습니다(기존 Ver 그대로).\n  근거: 요건 1 · UI 작업 줄(1단계 임시 값 「대상 아님」)\n\n**[이번에 한 일]**\n- 작업 기록: Q1 ~ Q4 풀림, C1 · C2 · C6 · C16 · C21 · C24 · C25 맞음, C3 지움(Q19), 답으로 바뀐 곳 C26 ~ C29 더함(맞음)\n- Usage & Cost Trend - Chart (TI-STA-07-01)\n  - #3-1: 「데이터가 없으면 '-'로 노출」 더함 (Q2)\n  - #3-5: 「데이터가 없으면 눈금만 노출」 더함 (Q2)\n  - #5: Default에 「Reagent Tab 선택 시 첫 번째 분류(Sample Preparation)의 첫 번째 Reagent 선택」 더함 (Q3), 공통 UX 참고 COMM-5-c → COMM-5-s\n  - Legend Consumable / Reagent: Square Button → Tab/Underline M (Q4, COMM-5-s 가르는 법: 서로 다른 콘텐츠 영역을 바꾸면 Underline Tab). Daily / Monthly는 Square 그대로\n  - 패널이 길어져 기획 프레임 높이 2096 → 2144, 아래 Case 프레임을 48 내림\n- TI-STA-07-01/Case: Case 2 Legend 4개를 Tab/Underline으로, Sample Preparation 목록에서 ASL Standard Tube 뺌 (Q1)\n- Usage & Cost Trend - Table (TI-STA-07-02): Legend Tab/Underline으로, 예시를 Sample Preparation · LB Tub (Prep) 선택 6개로 (Q3), 화면 표기 글자 표 맞춤\n- 두 화면의 사용자 확인 라벨 13개와 사용자 확인 목록을 지움 (모두 풀림)\n- 언어셋 미리 대조: 화면 글자가 모두 언어셋 DB에 있음(`{n} sets({m} ea)`만 없음), 절차 4번에서 물을 것 없음\n\n**[참고]**\n- Case 1 화면 조각(기존 화면을 줄인 이미지)은 그대로 두어 Legend가 예전 Square 모양으로 보입니다.\n- Table 화면 합계 · 표 값(231 sets(23,100 ea) 등)은 그대로입니다(LB Tub (Prep) 100 rxns/set과 수가 맞음).\n\n규칙 점검: 4단계 절차 1 순서 3 · 4 지킴(변경 확인 줄 → 화면 MD → Figma, 기계 검사 통과), 순서 5 기획 진행 표시는 케이스 3이라 바꾸지 않음, 절차 3 「언제」 물음과 순서 3 UI 작업 줄을 함께 물음. 화면 나눠 그리기 안 함 - 고친 화면 2개 · Case 1개\n작업 기준: basis 2026-12-10 11:05 · 작업규칙 rules @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens"
+  },
+  "uid": "HVT8-R021",
+  "case": "",
+  "takeover": null
+}

@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 84개, 사용 84개 · 삭제 0개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 94개, 사용 94개 · 삭제 0개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@
 | LID-STA-017 |  | 사용 | 법인 검토 완료 | T | txt | Daily | 일별 | Täglich | Diário | Diario | Giornaliero | Quotidien |  | Date Range 옵션 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 / TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 / TI-STA-07-01 / TI-STA-07-02 / TI-STA-08-01 / TI-STA-08-02 |
 | LID-STA-018 |  | 사용 | 법인 검토 완료 | T | txt | Monthly | 월별 | Monatlich | Mensal | Mensual | Mensile | Mensuel |  | Date Range 옵션 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 / TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 / TI-STA-07-01 / TI-STA-07-02 / TI-STA-08-01 / TI-STA-08-02 |
 | LID-STA-009 |  | 사용 | 법인 검토 완료 | T | txt | Mon | 월 | Mo | Seg | Lun | Lun | Lun |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-08-01 |
-| LID-STA-010 |  | 사용 | 법인 검토 완료 | T | txt | Tue | 화 | Di | Ter | Mar | Mar | Mar |  | 달력 요일 / X축 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-02-01 / TI-STA-03-01 / TI-STA-04-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-07-01 / TI-STA-08-01 |
+| LID-STA-010 |  | 사용 | 법인 검토 완료 | T | txt | Tue | 화 | Di | Ter | Mar | Mar | Mar |  | 달력 요일 / X축 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-02-01 / TI-STA-03-01 / TI-STA-04-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 |
 | LID-STA-011 |  | 사용 | 법인 검토 완료 | T | txt | Wed | 수 | Mi | Qua | Mié | Mer | Mer |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-08-01 |
 | LID-STA-012 |  | 사용 | 법인 검토 완료 | T | txt | Thu | 목 | Do | Qui | Jue | Gio | Jeu |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-08-01 |
 | LID-STA-013 |  | 사용 | 법인 검토 완료 | T | txt | Fri | 금 | Fr | Sex | Vie | Ven | Ven |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-08-01 |
@@ -32,7 +32,7 @@
 | LID-RUN-023 | ref | 사용 | 법인 검토 완료 | T | txt | Product | 제품 | Test | Teste | Producto | Prodotto | Test |  | Legend 탭 / 필터 레이블 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-04-01 / TI-STA-04-02 / TI-STA-05 |
 | LID-STN-023 | ref | 사용 | 법인 검토 완료 | T | txt | Sample Type | 검체 유형 | Probentyp | Tipo de Amostra | Tipo de Muestra | Tipo di Campione | Type d'échantillon |  | Legend 탭 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-04-01 / TI-STA-04-02 |
 | LID-STA-020 |  | 사용 | 법인 검토 완료 | T | txt | Select All | 전체 선택 | Alle auswählen | Selecionar Tudo | Seleccionar Todo | Seleziona Tutto | Tout sélectionner |  | 전체 선택 칩 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-04-01 / TI-STA-04-02 / TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 / TI-STA-08-01 / TI-STA-08-02 |
-| LID-STA-021 |  | 사용 | 법인 검토 완료 | T | txt | Please select one or more legends. | 하나 이상의 범례를 선택해 주세요. | Bitte mindestens eine Legende auswählen. | Selecione uma ou mais legendas. | Seleccione una o más leyendas. | Seleziona una o più legende. | Veuillez sélectionner une ou plusieurs légendes. |  | 범례 전체 해제 안내 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-04-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 |
+| LID-STA-021 |  | 사용 | 법인 검토 완료 | T | txt | Please select one or more legends. | 하나 이상의 범례를 선택해 주세요. | Bitte mindestens eine Legende auswählen. | Selecione uma ou mais legendas. | Seleccione una o más leyendas. | Seleziona una o più legende. | Veuillez sélectionner une ou plusieurs légendes. |  | 범례 전체 해제 안내 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-04-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 / TI-STA-08-02 |
 | LID-STA-050 |  | 사용 | AI 번역 | T | txt | Loading data... |  | Daten werden geladen... | A carregar dados... | Cargando datos... | Caricamento dati... | Chargement des données... |  | 스켈레톤 로딩 문구 | Statistical Analysis | TI-STA-01,2-01 / TI-STA-05_Skeleton |
 | LID-STA-051 |  | 사용 | AI 번역 | T | txt | Please wait a moment while we load your content. |  | Bitte warten Sie einen Moment, während die Inhalte geladen werden. | Aguarde um momento enquanto o conteúdo é carregado. | Espere un momento mientras se carga el contenido. | Attendi qualche istante mentre il contenuto viene caricato. | Veuillez patienter pendant le chargement du contenu. |  | 스켈레톤 로딩 안내 | Statistical Analysis | TI-STA-01,2-01 / TI-STA-05_Skeleton |
 | LID-STA-052 |  | 사용 | AI 번역 | T | txt | Test Ratio (%) |  | Testanteil (%) | Proporção de Testes (%) | Proporción de Pruebas (%) | Percentuale Test (%) | Proportion de tests (%) |  | 차트 툴팁 항목명 | Statistical Analysis | TI-STA-02-01 |
@@ -88,9 +88,50 @@
 | LID-STA-066 |  | 사용 | AI 번역 | T | title | Event Trend |  | Ereignistrend | Tendência de Eventos | Tendencia de Eventos | Andamento Eventi | Tendance des événements |  | 탭 명 / 차트 타이틀 | Statistical Analysis | TI-STA-08-01 / TI-STA-08-02 |
 | LID-STA-067 |  | 사용 | AI 번역 | T | txt | Event Type |  | Ereignistyp | Tipo de Evento | Tipo de Evento | Tipo di Evento | Type d'événement |  | Legend 탭 | Statistical Analysis | TI-STA-08-01 / TI-STA-08-02 |
 | LID-EVT-005 | ref | 사용 | AI 번역 | T | txt | Instrument | 장비 | Instrument | Instrumento | Instrumento | Strumento | Instrument | LID-COM-MEN-016 | Event Type 값 | Statistical Analysis | TI-STA-08-01 / TI-STA-08-02 |
-| LID-IVT-001 | ref | 사용 | AI 번역 | T | txt | Inventory | 재고 | Inventar | Inventário | Inventario | Inventario | Inventaire | LID-COM-MEN-017 | Event Type 값 | Statistical Analysis | TI-STA-08-01 / TI-STA-08-02 |
+| LID-IVT-001 | ref | 사용 | AI 번역 | T | txt | Inventory | 재고 | Inventar | Inventário | Inventario | Inventario | Inventaire | LID-COM-MEN-017 | Event Type 값 | Statistical Analysis | TI-STA-08-01 / TI-STA-08-02 / TI-STA-07-01 / TI-STA-07-02 |
 | LID-SPT-022 | ref | 사용 | AI 번역 | T | txt | Sample | 검체 | Probe | Amostra | Muestra | Campione | Échantillon |  | Event Type 값 | Statistical Analysis | TI-STA-08-01 / TI-STA-08-02 |
 | LID-EVT-009 | ref | 사용 | AI 번역 | T | txt | System | 시스템 | System | Sistema | Sistema | Sistema | Système |  | Event Type 값 | Statistical Analysis | TI-STA-08-01 / TI-STA-08-02 |
+| LID-INS-018 | ref | 사용 | AI 번역 | T | txt | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | 화면 제목 | Statistical Analysis | TI-STA-08-01 / TI-STA-08-02 |
+| LID-EVT-048 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample Storage | - | - | - | - | - | - | LID-COM-TRM-006 | Module 이름 (Case 조각) | Statistical Analysis | TI-STA-08-01 |
+| LID-EVT-049 | ref | 사용 | AI 번역 | T/L | txt | Consumable Storage | - | - | - | - | - | - | LID-COM-TRM-007 | Module 이름 (Case 조각) | Statistical Analysis | TI-STA-08-01 |
+| LID-EVT-050 | ref | 사용 | AI 번역 | T/L | txt | Sample Pre-treatment | - | - | - | - | - | - | LID-COM-TRM-008 | Module 이름 (Case 조각) | Statistical Analysis | TI-STA-08-01 |
+| LID-EVT-051 | ref | 사용 | 법인 검토 완료 | T/L | txt | High-throughput Extraction | - | - | - | - | - | - | LID-COM-TRM-009 | Module 이름 (Case 조각) | Statistical Analysis | TI-STA-08-01 |
+| LID-EVT-052 | ref | 사용 | 법인 검토 완료 | T/L | txt | Flexible Extraction | - | - | - | - | - | - | LID-COM-TRM-011 | Module 이름 (Case 조각) | Statistical Analysis | TI-STA-08-01 |
+| LID-SPT-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | PCR Setup | - | - | - | - | - | - | LID-COM-TRM-003 | Module 이름 (Case 조각) | Statistical Analysis | TI-STA-08-01 |
+| LID-SPT-032 | ref | 사용 | 법인 검토 완료 | T/L | txt | Plate Sealing | - | - | - | - | - | - | LID-COM-TRM-004 | Module 이름 (Case 조각) | Statistical Analysis | TI-STA-08-01 |
+| LID-EVT-053 | ref | 사용 | 법인 검토 완료 | T/L | txt | Universal PCR | - | - | - | - | - | - | LID-COM-TRM-014 | Module 이름 (Case 조각) | Statistical Analysis | TI-STA-08-01 |
+| LID-IVT-130 | ref | 사용 | AI 번역 | T/L | txt | {n} ea |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-099 | ref | 사용 | 법인 검토 완료 | T/L | txt | Anyplex™ II STI-12 Detection | - | - | - | - | - | - | LID-COM-TRM-101 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-SPT-024 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample Preparation | - | - | - | - | - | - | LID-COM-TRM-001 | 검사 단계명 | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
+| LID-IVT-080 | ref | 사용 | 법인 검토 완료 | T/L | txt | LB Tub (Prep) | - | - | - | - | - | - | LID-COM-TRM-108 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
+| LID-IVT-083 | ref | 사용 | 법인 검토 완료 | T/L | txt | PBS Standard Tube | - | - | - | - | - | - | LID-COM-TRM-102 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
+| LID-IVT-057 | ref | 사용 | 법인 검토 완료 | T/L | txt | PBS Tub | - | - | - | - | - | - | LID-COM-TRM-106 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
+| LID-IVT-084 | ref | 사용 | 법인 검토 완료 | T/L | txt | Prelyser Standard Tube | - | - | - | - | - | - | LID-COM-TRM-105 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
+| LID-IVT-085 | ref | 사용 | 법인 검토 완료 | T/L | txt | Saline Standard Tube | - | - | - | - | - | - | LID-COM-TRM-103 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
+| LID-IVT-081 | ref | 사용 | 법인 검토 완료 | T/L | txt | Saline Tub | - | - | - | - | - | - | LID-COM-TRM-107 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
+| LID-SPT-025 | ref | 사용 | 법인 검토 완료 | T/L | txt | Nucleic Acid Extraction | - | - | - | - | - | - | LID-COM-TRM-002 | 검사 단계명 | Statistical Analysis | TI-STA-07-01 |
+| LID-SPT-033 | ref | 사용 | 법인 검토 완료 | T/L | txt | PCR | - | - | - | - | - | - | LID-COM-TRM-005 | 검사 단계명 | Statistical Analysis | TI-STA-07-01 |
+| LID-SPT-020 | ref | 사용 | 법인 검토 완료 | T/L | title | 96-DWP | - | - | - | - | - | - | LID-COM-TRM-082 | 탭 명 | Statistical Analysis | TI-STA-07-01 |
+| LID-SPT-031 | ref | 사용 | 법인 검토 완료 | T/L | title | PCR Plate | - | - | - | - | - | - | LID-COM-TRM-087 | 탭 명 / 상세 영역 타이틀 | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-058 | ref | 사용 | AI 번역 | T/L | txt | 1000 μL Tip | - | - | - | - | - | - | LID-COM-TRM-079 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-056 | ref | 사용 | AI 번역 | T/L | txt | 300 μL Tip | - | - | - | - | - | - | LID-COM-TRM-080 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-070 | ref | 사용 | 법인 검토 완료 | T/L | txt | Wide Bore Tip | - | - | - | - | - | - | LID-COM-TRM-078 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-071 | ref | 사용 | 법인 검토 완료 | T/L | txt | Empty Standard Tube | - | - | - | - | - | - | LID-COM-TRM-081 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-089 | ref | 사용 | 법인 검토 완료 | T/L | txt | MM Tube | - | - | - | - | - | - | LID-COM-TRM-088 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-090 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sealing Film | - | - | - | - | - | - | LID-COM-TRM-089 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-072 | ref | 사용 | 법인 검토 완료 | T/L | txt | Stool Swab | - | - | - | - | - | - | LID-COM-TRM-083 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-101 | ref | 사용 | 법인 검토 완료 | T/L | txt | STARMag M96 Kit | - | - | - | - | - | - | LID-COM-TRM-090 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-102 | ref | 사용 | 법인 검토 완료 | T/L | txt | STARMag Universal Cartridge Kit | - | - | - | - | - | - | LID-COM-TRM-091 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-091 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ GI-Bacteria(I) Assay | - | - | - | - | - | - | LID-COM-TRM-096 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-092 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ GI-Bacteria(II) Assay | - | - | - | - | - | - | LID-COM-TRM-097 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-103 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ GI-Parasite Assay | - | - | - | - | - | - | LID-COM-TRM-098 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-093 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ GI-Virus Assay | - | - | - | - | - | - | LID-COM-TRM-095 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-094 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ HPV28 Detection | - | - | - | - | - | - | LID-COM-TRM-100 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-095 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ PneumoBacter Assay | - | - | - | - | - | - | LID-COM-TRM-099 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-096 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ Respiratory Panel 1 | - | - | - | - | - | - | LID-COM-TRM-092 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-097 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ Respiratory Panel 2 | - | - | - | - | - | - | LID-COM-TRM-093 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-098 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ Respiratory Panel 3 | - | - | - | - | - | - | LID-COM-TRM-094 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
+| LID-STA-068 |  | 사용 | AI 번역 | T | txt | {n} sets({m} ea) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
 
 ## 변경 이력
 
@@ -100,3 +141,4 @@
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 67칸 채움 (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-12-09 | 화면설계 5단계 반영: 재사용 줄 1개(LID-STN-015), CID에서 TI-STA-05를 뺀 줄 1개(LID-STA-010) (`db/history.md` 항목 이력 2026-12-09 줄) | 작업 기록 20261209-정다예-test-forecasting |
+| 2026-12-10 | 화면설계 5단계 반영: 재사용 줄 31개(TI-STA-07-01 · 07-02 Legend 품목 · 분류 · {n} ea), 새 줄 1개(LID-STA-068), CID를 더한 줄 1개(LID-IVT-001), CID에서 TI-STA-07-01을 뺀 줄 1개(LID-STA-010) (`db/history.md` 항목 이력 2026-12-10 줄) | 작업 기록 20261210-정다예-sa-inventory |

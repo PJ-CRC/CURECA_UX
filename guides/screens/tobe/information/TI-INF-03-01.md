@@ -10,9 +10,14 @@ date: 2026.10.30
 author: 정다예
 client_mode: []
 user_type: [Service, Admin, User]
-policies: [POL-SMP-004, POL-SMP-002, POL-COM-006 · DS-0049]
-basis:
+policies: [POL-SMP-004, POL-SMP-002, POL-COM-006]
+basis: 2026-12-09 15:45 · history a5c0e57dd
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-07 13:28
+  policy: 정책서 @2026-12-09 15:12
+  glossary: 기준데이터 @2026-12-09 15:12
+  screens: 화면 정의서 @2026-12-09 15:43
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5370-6
 ---
@@ -77,7 +82,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - 정렬
   - Default : Generated Date/Time 기준 최신순(내림차순)
 - <span style="color:red">노출 개수 : Items 오른쪽 노출 개수 Dropdown에서 선택 (Default 10 items)</span>
-- <span style="color:red">검색 결과가 없을 시 머리 줄은 유지하고 목록 영역에 안내 문구 노출</span>
+- <span style="color:red">검색 결과가 없을 시 머리 줄은 유지하고 목록 영역에 안내 문구 노출 : No results found.</span>
 - 공통 UX 참고 : COMM-5-g
 
 **2-1  리스트 노출 항목**
@@ -153,23 +158,24 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Run Report | 화면 제목 | |
-| Report ID, Batch ID, Run By | 화면 1-1 | |
-| End Status | 화면 1-2 · 화면 2-1 | |
-| All | 화면 1-2 · 디스크립션 1-2 | |
-| Completed | 디스크립션 1-2 · 화면 2-1 | |
-| Failed | 디스크립션 1-2 · 화면 2-1 | |
-| Not Tested | 디스크립션 1-2 | |
-| Partially Completed | 디스크립션 1-2 | |
-| Stopped | 디스크립션 1-2 | |
-| Generated Date | 화면 1-3 | |
-| Reset | 화면 1-4 | |
-| Search | 화면 1-5 | |
-| Items | 화면 2 | |
-| {n} items | 화면 2 (n = 10 · 30 · 50 · 100) | |
-| Download | 화면 2-3 | |
-| Report ID | 화면 2-1 | |
-| Batch ID | 화면 2-1 | |
-| Run By | 화면 2-1 | |
-| Generated Date/Time | 화면 2-1 | |
-| View | 화면 2-2 | |
+| Run Report | 화면 제목 | LID-INF-012 |
+| Report ID, Batch ID, Run By | 화면 1-1 | LID-INF-015 |
+| End Status | 화면 1-2 · 화면 2-1 | LID-INF-017 |
+| All | 화면 1-2 · 디스크립션 1-2 | LID-EVT-003 |
+| Completed | 디스크립션 1-2 · 화면 2-1 | LID-TMG-039 |
+| Failed | 디스크립션 1-2 · 화면 2-1 | LID-DAS-018 |
+| Not Tested | 디스크립션 1-2 | LID-DAS-019 |
+| Partially Completed | 디스크립션 1-2 | LID-INF-018 |
+| Stopped | 디스크립션 1-2 | LID-INF-019 |
+| Generated Date | 화면 1-3 | LID-INF-020 |
+| Reset | 화면 1-4 | LID-EVT-022 |
+| Search | 화면 1-5 | LID-STN-016 |
+| Items | 화면 2 | LID-STN-006 |
+| {n} items | 화면 2 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
+| Download | 화면 2-3 | LID-INF-021 |
+| Report ID | 화면 2-1 | LID-INF-022 |
+| Batch ID | 화면 2-1 | LID-INF-023 |
+| Run By | 화면 2-1 | LID-INF-024 |
+| Generated Date/Time | 화면 2-1 | LID-INF-025 |
+| View | 화면 2-2 | LID-STN-218 |
+| No results found. | 디스크립션 2 | LID-STN-015 |

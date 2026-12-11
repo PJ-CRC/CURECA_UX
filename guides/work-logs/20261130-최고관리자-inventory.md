@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남              # 진행 중 | 끝남 | 멈춤
 requester: 최고관리자
 menu: Inventory (IVT)
 cids: [LI-IVT-01-T, LI-IVT-02-T, LI-IVT-03-T, LI-IVT-03-T-P, LI-IVT-04-T, LI-IVT-04-T-P, LI-IVT-05-T, LI-IVT-06-T]
@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST (작업방 `Inventory_tobe(진행중)` 페이지)
 test: false
 basis_start: 2026-11-30 08:51 · history a942dc098
-basis:
+basis: 2026-12-10 13:50 · history 6f33042f1
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-10 10:19
+  policy: CURECA 정책서 @2026-12-10 10:55
+  glossary: 기준데이터 @2026-12-10 10:56
+  screens: 화면 정의서 @2026-12-10 13:18
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 started: 2026-11-30
 ---
 # 작업 기록: Inventory L-IOS 화면을 Inventory_tobe에 다시 그리기
@@ -26,10 +26,10 @@ started: 2026-11-30
 | 1. 시작 · 요건 정의 | 2026-11-30 | 요청자 확인 (2026-11-30) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-11-30 | 요청자 확인 (2026-11-30) | 정책 수정 범위 없음, 질문 대기 1 · 변경 확인 6 |
 | 3. 화면 설계 | 2026-11-30 | 기계 검사 통과 (2026-11-30) | L 8개 그림, 질문 대기 1 · 변경 확인 미해결 43 |
-| 4. 수정 · 확인 | | | |
-| 5. 완료 | | | |
+| 4. 수정 · 확인 | 2026-12-10 | 통과 (2026-12-10) | UX 확정 (2026-12-10) · 고객 UX 검토 질의 없음, Q1은 DS-0014 논의 중으로 두고 지금 정책대로 확정 (요청자 답, R017 2026-12-10 13:33). 기계 검사 다시 함 (C93 ~ C100 화면 T · L 12개, 통과 2026-12-10). UI 확정 해당 없음 (UI 작업 줄 대상 아님, 요청자 확인 16 2026-12-10) |
+| 5. 완료 | 2026-12-10 | 통과 (2026-12-10) | 반영 |
 
-이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록 반영함(변경 확인 C1 ~ C92 모두 맞음 2026-11-30, 라벨 · 목록 지움, 화면 변경 없어 기계 검사는 3단계 결과 그대로), 고객 UX 검토 질의 없음(요청자 확인 9), UX 확정 요청받았으나 질문 대기 Q1 (논의 중 DS-0014, 고객에게 물음)이 미해결이라 UX 확정 기입 안 함 - Q1은 고객 답을 기다림(요청자 확인 10). 작업규칙 수정본 점검(R017, 2026-12-01)은 화면 반영함, 요청자 확인 11 Q1 글자 9종 고침(C93 ~ C98), 요청자 확인 12 답 받음(Q2 Filled 유지 · Q3 고침 C99) - R017 끝남. Q1은 고객 답을 기다림 (다시 읽을 곳: 4단계 절차 3 / 작업 기록 「질문 대기」 · 「요청자 확인」)
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-10)
 
 ## 요청
 <!-- 1단계 절차 1번. 요청 글 한두 줄과 출처, 공유 파일 (아래 "항목마다 적는 법") -->
@@ -45,7 +45,7 @@ started: 2026-11-30
 - 요청 상태: 최초
 - 경로 분기 기준 (근거) · 읽는 강도: 8 옮겨 다시 그림 (케이스 3, 바꾸는 요건 없음) · 케이스 3 (다시 그리기)
 - 지나가는 단계: 1 → 2 → 3 → 4 → 5
-- UI 작업: 대상 아님 (케이스 3 기본값, 4단계 UX 확정 때 다시 정함)
+- UI 작업: 대상 아님 (확정 2026-12-10, 요청자 확인 16. 화면 표기 글자는 바뀌었으나 요청자가 대상 아님으로 정함 - 짝 T-IOS 작업과 같음)
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
@@ -320,7 +320,7 @@ started: 2026-11-30
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | Spare Cap(Buffer Cartridge Cap) 위치와 부족 표기 (고객 요청, 결정 전. 지금 정책 · 기존 화면대로 그림) | LI-IVT-04-T #2 · #2-3 | DS-0014 | O (TI-IVT-04-T도 같음, 이번 작업은 L-IOS만) | |
+| Q1 | Spare Cap(Buffer Cartridge Cap) 위치와 부족 표기 (고객 요청, 결정 전. 지금 정책 · 기존 화면대로 그림) | LI-IVT-04-T #2 · #2-3 | DS-0014 | O (TI-IVT-04-T도 같음, 이번 작업은 L-IOS만) | 2026-12-10 · 지금 정책 · 기존 화면대로 확정 (그린 그대로). DS-0014는 논의 중으로 둠 - 결정되면 다른 작업으로 반영 (요청자 답, 요청자 확인 13) |
 
 ## 변경 확인
 <!-- 사용자 확인 목록의 변경 확인이자 이 작업으로 화면에서 바뀐 요소의 목록. 원본은 이 표(화면 MD에는 두지 않음). reference-rules/work-log.md "틀"의 주석대로 -->
@@ -426,12 +426,52 @@ started: 2026-11-30
 | C97 | 타이틀 `Reagents type`, 버튼 `Item details`, Status 툴팁 끝 마침표 없음 | 공통 글자 규칙(대소문자 · 마침표) 적용 | Reagents type → Reagents Type · Item details → Item Details · Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock) → Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock). | LI-IVT-04-T #1 · #2-7 · #3-7 · #5 | Common UX 4장 공통 글자 규칙 · 요청자 확인 11 Q1의 답 | O (TI-IVT-04-T도 같이 고침, Workbench R017) | O | 맞음 (2026-12-01) |
 | C98 | Popup 타이틀 `Item details`, 표 항목명 `Location in storage` | 공통 글자 규칙(대소문자 · 마침표) 적용 | Item details → Item Details · Location in storage → Location In Storage | LI-IVT-04-T-P #1 · #2-1 | Common UX 4장 공통 글자 규칙 · 요청자 확인 11 Q1의 답 | O (TI-IVT-04-T-P도 같이 고침, Workbench R017) | O | 맞음 (2026-12-01) |
 | C99 | 1-7 툴팁 문장 안 `the Run` | 공통 글자 규칙(문장 안 일반 명사 소문자) 적용 | Shows the quantity of consumables required for the Run. → Shows the quantity of consumables required for the run. | LI-IVT-01-T #1-7 | Common UX 4장 공통 글자 규칙 · 요청자 확인 12 Q3의 답 | O (TI-IVT-01-T도 같이 고침, Workbench R017) | O | 맞음 (2026-12-01) |
+| C100 | Status 툴팁 한 줄 `Status is determined by run availability: Sufficient(enough stock), Low(partial shortage), Insufficient(no stock).` | Run 화면(LI-RUN-02)과 같게 첫 문장 끝 마침표, 상태 설명을 줄마다 나누고 괄호 앞 띄움 · 끝 마침표 | Status is determined by run availability → Status is determined by run availability. · Sufficient(enough stock) → Sufficient (enough stock). · Low(partial shortage) → Low (partial shortage). · Insufficient(no stock). → Insufficient (no stock). | LI-IVT-03-T #5 · LI-IVT-04-T #5 | 요청자 확인 14 Q14의 답 (반영 대기 LI-IVT-03-T-R04 · LI-IVT-04-T-R05) | - (T-IOS 고치지 않음, 반영 대기가 L-IOS에만 있음) | O | 맞음 (2026-12-10) |
 
 ## 검토 질의
 <!-- 4단계 절차 2번. 틀은 flow/4-revise-verify.md "검토 질의 틀" -->
 
 ## 언어셋
 <!-- 4단계 절차 4번. 틀은 flow/4-revise-verify.md "언어셋 틀" -->
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 변경 | TI-IVT-01-T · LI-IVT-01-T 화면 1 타이틀 (C93) | LID-IVT-156 | Inventory status → Inventory Status (표기 규칙) | O | 있음 (LID-DAS-027) |
+| 변경 | TI-IVT-01-T · LI-IVT-01-T 화면 3-5 툴팁 (C93) | LID-IVT-011 | Shows waste bin/bottle requiring emptying, prioritized by Full and Almost Full status → Shows waste bin/bottle requiring emptying, prioritized by Full and Almost Full status. (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-01-T · LI-IVT-01-T 화면 1-7 툴팁 (C99) | LID-IVT-042 | Shows the quantity of consumables required for the Run. → Shows the quantity of consumables required for the run. (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-02-T · LI-IVT-02-T 화면 2 툴팁 (C94) | LID-IVT-013 | Displays total inventory aggregated across all modules. Select a module to view its individual stock details → Displays total inventory aggregated across all modules. Select a module to view its individual stock details. (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-02-T · LI-IVT-02-T Case 1 안내 문구 (C94) | LID-IVT-014 | No docked trolleys → No docked trolleys. (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-02-T · LI-IVT-02-T Case 2 안내 문구 (C94) | LID-IVT-015 | No registered modules available → No registered modules available. (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-03-T-P · LI-IVT-03-T-P · TI-IVT-04-T-P · LI-IVT-04-T-P 화면 2-1 컬럼 (C96 · C98) | LID-IVT-047 | Location in storage → Location In Storage (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-04-T · LI-IVT-04-T 화면 1 타이틀 (C97) | LID-RUN-049 | Reagents type → Reagents Type (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | TI-IVT-03-T · TI-IVT-04-T 디스크립션 5 툴팁 끝 (C95 · C97) | LID-IVT-159 | Insufficient(no stock) → Insufficient(no stock). (표기 규칙) | O | 없음 (표기 규칙 - 그 줄을 고침) |
+| 변경 | LI-IVT-03-T · LI-IVT-04-T 디스크립션 5 툴팁 (C100) | LID-IVT-157 | Sufficient(enough stock) → Sufficient (enough stock). | O | 있음 (LID-RUN-054) |
+| 변경 | LI-IVT-03-T · LI-IVT-04-T 디스크립션 5 툴팁 (C100) | LID-IVT-158 | Low(partial shortage) → Low (partial shortage). | O | 있음 (LID-RUN-055) |
+| 변경 | LI-IVT-03-T · LI-IVT-04-T 디스크립션 5 툴팁 (C100) | LID-IVT-159 | Insufficient(no stock). → Insufficient (no stock). | O | 있음 (LID-RUN-056) |
+| 변경 | LI-IVT-06-T 화면 1 Item Type 기본값 (C22) | LID-IVT-035 | All Item Types → All | O | 있음 (LID-EVT-003) |
+| 신규 | LI-IVT-03-T 화면 3-7 · LI-IVT-03-T-P 화면 1 · LI-IVT-04-T 화면 2-7 · 3-7 · LI-IVT-04-T-P 화면 1 (C95 ~ C98, Item details → Item Details, 기존 글자는 언어셋 DB에 없음) | LID-IVT-137 | Item Details | O | 있음 (LID-IVT-137, 플랫폼 T → T/L) |
+| 신규 | LI-IVT-04-T 화면 1 Chip (C91, 기존 글자 # Sample Preparation은 언어셋 DB에 없음) | LID-IVT-144 | #Sample Preparation | O | 있음 (LID-IVT-144, 플랫폼 T → T/L) |
+| 제거 | LI-IVT-01-T 화면 1-7 (C90, DB 비고: 툴팁) | LID-IVT-006 | Shows required items by replenishment priority. | - (제거) | 있음 |
+| 제거 | LI-IVT-01-T 화면 1-6 · 3 페이지 이동 (C10 Indicator Pagination으로 바꿈) | LID-IVT-043 · LID-RUN-027 | No.{N} · Previous | - (제거) | 있음 |
+| DB 맞춤 (제거) | LI-IVT-03-T-P · LI-IVT-04-T-P (지금 표에 없음) | LID-EVT-044 | {N} of {M} Items | - (제거) | 있음 |
+| DB 맞춤 (제거) | LI-IVT-03-T · LI-IVT-04-T (지금 표에 없음) | LID-SPT-015 | More | - (제거) | 있음 |
+| DB 맞춤 (제거) | LI-IVT-04-T (지금 표에 없음) | LID-RUN-062 | Reagent | - (제거) | 있음 |
+| DB 맞춤 (제거) | LI-IVT-05-T (지금 표에 없음) | LID-EVT-012 | Module | - (제거) | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-01-T | LID-IVT-052 · LID-IVT-054 · LID-IVT-055 · LID-IVT-056 · LID-IVT-057 · LID-IVT-058 · LID-IVT-059 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-063 · LID-MAS-013 · LID-EVT-051 · LID-SPT-026 · LID-EVT-049 · LID-EVT-052 · LID-SPT-032 · LID-EVT-053 · LID-EVT-050 · LID-IVT-064 · LID-IVT-065 · LID-EVT-064 · LID-EVT-056 · LID-EVT-063 · LID-IVT-066 · LID-IVT-067 · LID-IVT-122 · LID-IVT-068 · LID-IVT-069 · LID-IVT-123 · LID-IVT-124 · LID-IVT-125 · LID-IVT-126 · LID-IVT-127 · LID-IVT-128 | 35개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-02-T | LID-IVT-001 · LID-EVT-048 · LID-EVT-049 · LID-EVT-051 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-SPT-020 · LID-IVT-058 · LID-IVT-056 · LID-IVT-070 · LID-IVT-071 · LID-IVT-072 · LID-IVT-073 · LID-IVT-074 · LID-IVT-075 · LID-IVT-076 · LID-IVT-077 · LID-IVT-078 · LID-IVT-079 · LID-IVT-080 · LID-IVT-057 · LID-IVT-081 · LID-IVT-082 · LID-IVT-083 · LID-MAS-014 · LID-IVT-084 · LID-IVT-085 · LID-IVT-055 · LID-IVT-054 · LID-IVT-086 · LID-IVT-087 · LID-IVT-088 · LID-MAS-013 · LID-IVT-059 · LID-IVT-063 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-129 · LID-SPT-031 · LID-IVT-089 · LID-IVT-090 · LID-IVT-091 · LID-IVT-092 · LID-IVT-093 · LID-IVT-094 · LID-IVT-095 · LID-IVT-096 · LID-IVT-097 · LID-IVT-098 · LID-IVT-099 · LID-IVT-130 · LID-IVT-124 · LID-IVT-126 · LID-IVT-123 · LID-IVT-131 · LID-IVT-132 · LID-IVT-133 · LID-IVT-125 · LID-IVT-134 · LID-IVT-128 · LID-IVT-135 · LID-IVT-136 | 64개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-03-T-P | LID-IVT-058 · LID-EVT-049 · LID-EVT-056 · LID-IVT-126 · LID-IVT-124 | 5개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-03-T | LID-IVT-001 · LID-SPT-020 · LID-SPT-031 · LID-IVT-058 · LID-IVT-056 · LID-IVT-070 · LID-IVT-071 · LID-IVT-089 · LID-IVT-090 · LID-IVT-072 · LID-EVT-049 · LID-SPT-026 · LID-EVT-056 · LID-IVT-100 · LID-EVT-064 · LID-IVT-130 · LID-IVT-126 · LID-IVT-124 · LID-IVT-136 · LID-IVT-138 · LID-IVT-139 · LID-IVT-140 · LID-IVT-141 | 23개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-04-T-P | LID-IVT-075 · LID-EVT-049 · LID-EVT-056 · LID-IVT-142 · LID-IVT-132 · LID-IVT-143 | 6개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-04-T | LID-IVT-001 · LID-IVT-145 · LID-IVT-146 · LID-IVT-101 · LID-IVT-102 · LID-IVT-093 · LID-IVT-096 · LID-IVT-103 · LID-IVT-092 · LID-SPT-024 · LID-SPT-025 · LID-SPT-033 · LID-IVT-080 · LID-IVT-057 · LID-IVT-081 · LID-IVT-082 · LID-IVT-083 · LID-IVT-084 · LID-IVT-085 · LID-IVT-055 · LID-IVT-073 · LID-IVT-054 · LID-IVT-086 · LID-IVT-087 · LID-IVT-088 · LID-IVT-059 · LID-IVT-063 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-079 · LID-MAS-013 · LID-MAS-014 · LID-IVT-129 · LID-IVT-104 · LID-IVT-105 · LID-IVT-106 · LID-IVT-107 · LID-IVT-108 · LID-IVT-075 · LID-IVT-109 · LID-IVT-110 · LID-IVT-077 · LID-IVT-111 · LID-IVT-112 · LID-IVT-113 · LID-IVT-074 · LID-IVT-114 · LID-IVT-115 · LID-EVT-049 · LID-EVT-056 · LID-IVT-125 · LID-IVT-134 · LID-IVT-123 · LID-IVT-131 · LID-IVT-128 · LID-IVT-127 · LID-IVT-132 · LID-IVT-133 · LID-IVT-135 · LID-IVT-139 · LID-IVT-141 | 62개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-05-T | LID-IVT-001 · LID-EVT-050 · LID-EVT-051 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 · LID-IVT-147 · LID-IVT-116 · LID-IVT-148 · LID-IVT-117 · LID-IVT-149 | 12개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | LI-IVT-06-T | LID-IVT-001 · LID-IVT-150 · LID-IVT-151 · LID-IVT-152 · LID-IVT-153 · LID-RUN-011 · LID-IVT-154 · LID-IVT-155 · LID-IVT-118 · LID-IVT-107 · LID-IVT-105 · LID-IVT-119 · LID-IVT-112 · LID-IVT-108 · LID-IVT-083 · LID-IVT-058 · LID-IVT-071 · LID-SPT-031 · LID-IVT-070 · LID-SPT-032 · LID-EVT-049 · LID-SPT-026 · LID-IVT-120 · LID-EVT-056 · LID-IVT-121 | 25개 (플랫폼이 T인 줄은 T/L로) | DB 그대로 | 있음 |
+
+**새로 넣을 줄**: 없음 (대조가 `없음`인 줄은 모두 `(표기 규칙)` 줄이라 그 줄을 고침)
+
+- 화면 MD Language ID: 모든 줄이 이미 채워져 있음(3단계). `변경 — 있음 (ID)` 줄(LID-IVT-156 → LID-DAS-027, LID-IVT-157 ~ 159 → LID-RUN-054 ~ 056, LID-IVT-035 → LID-EVT-003)은 5단계에서 찾은 ID로 바꿈
+- 같은 글자로 본 것 (요청자 확인 없이, 짝 T-IOS 작업 `20261127-최고관리자-inventory` 요청자 확인 10 · 11의 답과 같은 쌍): 화면 `Fill Level` = LID-RUN-060 `Fill Level(%)`, 화면 툴팁 앞부분 `Status is determined by run availability` (T-IOS) = LID-RUN-053 `Status is determined by run availability.`
+- 공통 파일에만 있는 글자 · 규칙과 다른 화면 글자: 없음 (2026-12-10 대조)
+- 번역 대상 `-`: 제거 줄만. 바뀐 글자는 모두 번역 대상
 
 ## 요청자 확인
 <!-- 요청자에게 물은 것을 모두 한 줄씩 적음. 줄은 지우지 않음 (reference-rules/work-log.md "틀") -->
@@ -450,6 +490,10 @@ started: 2026-11-30
 | 10 | 2026-11-30 | 4단계 · 절차 3번 순서 1 (미해결 Q1) | Q1 답: 지금 그린 대로 / 제안 1대로 / 고객 답 기다림 | LI-IVT-04-T #2 · #2-3, DS-0014 | | 고객 답 기다림 (2026-11-30) |
 | 11 | 2026-12-01 | 작업규칙 수정본 점검 (Workbench R017) | Q1 공통 글자 규칙과 다른 화면 글자 9종을 규칙대로 고칠지 / Q2 Item details Popup의 하나뿐인 [Close] Style(Filled 유지 / Outlined) | TI · LI-IVT-01-T · 02-T Case · 03-T · 03-T-P · 04-T · 04-T-P | 그대로 둠 | Q1 규칙대로 고침 → C93 ~ C98 / Q2 「어떤거!!」(어느 버튼인지 물음) → 풀어서 다시 물음 (12번 줄) (2026-12-01) |
 | 12 | 2026-12-01 | 작업규칙 수정본 점검 (Workbench R017) | Q2 Item details Popup 아래 하나뿐인 [Close] 버튼 Style: Filled 유지 / Outlined (11번 줄 다시 물음) / Q3 01-T 1-7 툴팁 `required for the Run.` → `required for the run.` (UX가이드 4장 문장 안 예외)으로 고칠지 | TI · LI-IVT-03-T-P · 04-T-P #5 [Close] / TI · LI-IVT-01-T #1-7 | 그대로 둠 | Q2 Filled 유지(바꾸지 않음) / Q3 규칙대로 고침 → C99 (2026-12-01) |
+| 13 | 2026-12-10 | 4단계 · 절차 3번 순서 1 (미해결 Q1, Workbench R017) | 4단계가 Q1(DS-0014 고객 답 기다림) 하나로 멈춰 있음 - 어떻게 할지 | LI-IVT-04-T #2 · #2-3, DS-0014 | | Q1은 DS-0014 보류로 두고 지금 정책대로 UX 확정, 5단계까지 (2026-12-10) |
+| 14 | 2026-12-10 | 4단계 · 절차 3번 (시작 뒤 새 반영 대기, `reference-rules/work-log.md` "쓰는 법") | Q14 Consumables · Reagents Status 툴팁을 Run 화면과 같은 표기(줄마다 마침표, 괄호 앞 띄움)로 고칠지: 이번에 고침 (추천) / 지금 그대로 | LI-IVT-03-T · LI-IVT-04-T #5, 반영 대기 LI-IVT-03-T-R04 · LI-IVT-04-T-R05, LID-RUN-054 ~ 056 | 그대로 둠 | 이번에 고침 → C100 (2026-12-10) |
+| 15 | 2026-12-10 | 4단계 · 절차 3번 순서 2 | Q15 기계 검사를 한 번 더 할지 (11-30 검사 뒤 C93 ~ C99 글자만 고침): 하지 않음 / 검사함 | C93 ~ C99 | | 검사함 (2026-12-10) |
+| 16 | 2026-12-10 | 4단계 · 절차 3번 순서 3 | Q16 요건 1 UI 작업 줄: 대상 (추천, 화면 표기 글자 바뀜) / 대상 아님. Ver은 케이스 3이라 묻지 않음 | 요건 1 | | 대상 아님 (2026-12-10) |
 
 ## 이 작업의 논의 대상
 <!-- 2 · 3 · 4단계가 논의 대상을 만들거나 결정 줄을 더할 때마다 한 줄. 5단계는 `결정`인 줄을 반영함 (reference-rules/work-log.md "쓰는 법") -->
@@ -459,5 +503,5 @@ started: 2026-11-30
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: LI-RUN-03-R15 (Reagents (LI-RUN-03) 타이틀 "Reagents type" → Reagents Type, 언어셋 LID-RUN-049를 공통 글자 규칙대로 고쳐 Run 화면만 옛 표기로 남음, 2026-12-10)
+- 고친 카탈로그 줄: 없음

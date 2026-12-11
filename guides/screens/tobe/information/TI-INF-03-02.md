@@ -10,9 +10,14 @@ date: 2026.10.30
 author: 정다예
 client_mode: []
 user_type: [Service, Admin, User]
-policies: [POL-SMP-004, POL-SMP-002, POL-SMP-008 · DS-0047, POL-EQP-005, POL-EVT-001 · DS-0049]
-basis:
+policies: [POL-SMP-004, POL-SMP-002, POL-SMP-008, POL-EQP-005, POL-EVT-001]
+basis: 2026-12-09 15:45 · history a5c0e57dd
 basis_versions:
+  rules: CURECA 작업규칙 @2026-12-07 13:28
+  policy: 정책서 @2026-12-09 15:12
+  glossary: 기준데이터 @2026-12-09 15:12
+  screens: 화면 정의서 @2026-12-09 15:43
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5375-1687
 ---
@@ -56,7 +61,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - 노출 Module (총 8종)
   - Sample Storage, Consumable Storage, Sample Pre-treatment, High-throughput Extraction, Flexible Extraction, PCR Setup, Plate Sealing, Universal PCR
 - 장비 구성에 등록된 타입별 실제 대수(수량) 노출
-- 사용중인 Module을 기준으로 카운팅
+- <span style="color:red">~~사용중인 Module을 기준으로 카운팅~~</span>
 - 단, 설치된 Module 대수가 없을 경우 0으로 표기
 
 **2  Run Summary 정보 영역**
@@ -106,7 +111,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
   - Count
     - 해당 검사군의 총 검사 건수
   - Ratio
-    - 전체 대비 점유 백분율 (%, 소수점 없이 정수 또는 반올림)
+    - 전체 대비 점유 백분율 (%, <span style="color:red">소수점 첫째 자리에서 반올림한 정수</span>)
 - 정렬
   - 검사군명 기준 오름차순
 - 공통 UX 참고 : COMM-4-b
@@ -240,95 +245,95 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | 2-1 | Not Tested 칸 | Not Tested 24 | 반영 대기 TI-INF-03-02-R06 (Not tested → Not Tested) |
 | 3-3 | Event History 목록 4행 | 기존 원본 4행 그대로 / 3행 Module High-throughput Extraction / 4행 Module Universal PCR (1) · Unit CFX96 (1) | C3 · C5, `glossary/module-units.csv` |
 | 4-3 | Module / Unit 표 26행 | 기존 원본 26행 그대로 / 10행 M9600 Current Run 29 h / 11행 Flexible Extraction Current Run 29 h / 12행 Unit STARlet | C4 · C8, POL-EQP-005 규칙 4, `glossary/module-units.csv` |
-| Case 1-1 | Events by Type 표 · Event History | 기존 원본 그대로 (Instrument 0 / 6, 목록 자리 No error events occurred.) | 기존 원본 TI-INF-03-02/Case1 (3543:513718) |
+| Case 1-1 | Events by Type 표 · Event History | 기존 원본 그대로 (Instrument 0 / 6, 목록 자리 No error events occurred.) / 표 제목 Event History (Instrument Type Only) | 기존 원본 TI-INF-03-02/Case1 (3543:513718), 표 제목은 Q4의 답 · C31 |
 
 ## 화면 표기 글자
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Report ID | 화면 1-1 | |
-| Generated Date/Time | 화면 1-1 | |
-| End Status | 화면 1-2 | |
-| Failed | 화면 1-2 · 화면 2-3 | |
-| T-IOS | 화면 1-2 | |
-| L-IOS | 화면 1-2 | |
-| CFX96 | 화면 1-2 · 화면 4-3 | |
-| SG Viewer | 화면 1-2 | |
-| CURECA | 화면 1-3 | |
-| Module Count by Type | 화면 1-3 | |
-| Sample Storage | 화면 1-3 · 화면 3-2 · 화면 3-3 | |
-| Consumable Storage | 화면 1-3 · 화면 3-2 · 화면 3-3 | |
-| Sample Pre-treatment | 화면 1-3 · 화면 3-2 · 화면 4-3 | |
-| High-throughput Extraction | 화면 1-3 · 화면 3-2 · 화면 3-3 · 화면 4-3 | |
-| Flexible Extraction | 화면 1-3 · 화면 3-2 · 화면 4-3 | |
-| PCR Setup | 화면 1-3 · 화면 2-3 · 화면 3-2 · 화면 4-3 | |
-| Plate Sealing | 화면 1-3 · 화면 2-3 · 화면 3-2 · 화면 4-3 | |
-| Universal PCR | 화면 1-3 · 화면 3-2 · 화면 3-3 · 화면 4-3 | |
-| Run Summary | 화면 2 | |
-| Batch ID | 화면 2-1 | |
-| Run By | 화면 2-1 | |
-| Start Date/Time | 화면 2-1 | |
-| End Date/Time | 화면 2-1 | |
-| Samples (Total / Processed) | 화면 2-1 | |
-| Products (Total / Processed) | 화면 2-1 | |
-| Total TAT (Turnaround Time) | 화면 2-1 | |
-| STAT | 화면 2-1 | |
-| Completed | 화면 2-1 · 화면 2-3 | |
-| Not Tested | 화면 2-1 | |
-| Tests by Product Group | 화면 2-2 | |
-| Total | 화면 2-2 | |
-| Group | 화면 2-2 | |
-| Product | 화면 2-2 | |
-| Count | 화면 2-2 | |
-| Ratio | 화면 2-2 | |
-| Tests by Process | 화면 2-3 | |
-| No | 화면 2-3 | |
-| Process | 화면 2-3 | |
-| Product Status | 화면 2-3 | |
-| Sample Preparation | 화면 2-3 | |
-| Nucleic Acid Extraction | 화면 2-3 | |
-| PCR | 화면 2-3 | |
-| GI | 화면 2-2 | |
-| HPV | 화면 2-2 | |
-| RP | 화면 2-2 | |
-| RTI | 화면 2-2 | |
-| GI-V, GI-B1, GI-B2, GI-P | 화면 2-2 | |
-| Allplex HPV28 | 화면 2-2 | |
-| RP1, RP2, RP3, PB | 화면 2-2 | |
-| STI-12 | 화면 2-2 | |
-| Run Events Summary | 화면 3 | |
-| Events by Type | 화면 3-1 | |
-| Type | 화면 3-1 | |
-| Error | 화면 3-1 · 화면 3-2 | |
-| Warning | 화면 3-1 · 화면 3-2 | |
-| Instrument | 화면 3-1 | |
-| Inventory | 화면 3-1 | |
-| Sample | 화면 3-1 | |
-| System | 화면 3-1 | |
-| Events by Module Type | 화면 3-2 | |
-| Event History (Instrument Type Only) | 화면 3-3 | |
-| Code | 화면 3-3 | |
-| Description | 화면 3-3 | |
-| Module | 화면 3-3 | |
-| Unit | 화면 3-3 | |
-| Occurred Date/Time | 화면 3-3 | |
-| Pick Up Fail | 화면 3-3 | |
-| Open the door | 화면 3-3 | |
-| Inbound Trolley | 화면 3-3 | |
-| Trolley | 화면 3-3 | |
-| Spin Tip Storage | 화면 3-3 | |
-| Module / Unit Operation Summary | 화면 4 | |
-| Run-time(h) | 화면 4-3 | |
-| Instrument Events ( Error / Warning ) | 화면 4-3 | |
-| Module / Unit | 화면 4-3 | |
-| Current Run | 화면 4-3 | |
-| Cumulative | 화면 4-3 | |
-| Sample Processing (Upper) | 화면 4-3 | |
-| Sample Processing (Lower) | 화면 4-3 | |
-| Sample Aliquoting (Upper) | 화면 4-3 | |
-| Sample Aliquoting (Lower) | 화면 4-3 | |
-| M9600 | 화면 4-3 | |
-| STARlet | 화면 4-3 | |
-| Sealer | 화면 4-3 | |
-| Instrument Error-Level Event History | 케이스 Case 1-1 | |
-| No error events occurred. | 케이스 Case 1-1 | |
+| Report ID | 화면 1-1 | LID-INF-022 |
+| Generated Date/Time | 화면 1-1 | LID-INF-025 |
+| End Status | 화면 1-2 | LID-INF-017 |
+| Failed | 화면 1-2 · 화면 2-3 | LID-DAS-018 |
+| T-IOS | 화면 1-2 | LID-RUN-007 |
+| L-IOS | 화면 1-2 | LID-INF-050 |
+| CFX96 | 화면 1-2 · 화면 3-3 · 화면 4-3 | LID-EVT-060 |
+| SG Viewer | 화면 1-2 | LID-INF-051 |
+| CURECA (Module Count by Type) | 화면 1-3 | LID-INF-027 |
+| Sample Storage | 화면 1-3 · 화면 3-2 · 화면 3-3 | LID-EVT-048 |
+| Consumable Storage | 화면 1-3 · 화면 3-2 · 화면 3-3 | LID-EVT-049 |
+| Sample Pre-treatment | 화면 1-3 · 화면 3-2 · 화면 4-3 | LID-EVT-050 |
+| High-throughput Extraction | 화면 1-3 · 화면 3-2 · 화면 3-3 · 화면 4-3 | LID-EVT-051 |
+| Flexible Extraction | 화면 1-3 · 화면 3-2 · 화면 4-3 | LID-EVT-052 |
+| PCR Setup | 화면 1-3 · 화면 2-3 · 화면 3-2 · 화면 4-3 | LID-SPT-026 |
+| Plate Sealing | 화면 1-3 · 화면 2-3 · 화면 3-2 · 화면 4-3 | LID-SPT-032 |
+| Universal PCR | 화면 1-3 · 화면 3-2 · 화면 3-3 · 화면 4-3 | LID-EVT-053 |
+| Run Summary | 화면 2 | LID-INF-028 |
+| Batch ID | 화면 2-1 | LID-INF-023 |
+| Run By | 화면 2-1 | LID-INF-024 |
+| Start Date/Time | 화면 2-1 | LID-TMG-004 |
+| End Date/Time | 화면 2-1 | LID-TMG-005 |
+| Samples (Total / Processed) | 화면 2-1 | LID-INF-030 |
+| Products (Total / Processed) | 화면 2-1 | LID-INF-029 |
+| Total TAT (Turnaround Time) | 화면 2-1 | LID-INF-031 |
+| {n}h {n}m | 화면 2-1 (Total TAT 값, 예 5h 48m) | LID-TMG-028 |
+| STAT | 화면 2-1 | LID-RUN-024 |
+| Completed | 화면 2-1 · 화면 2-3 | LID-TMG-039 |
+| Not Tested | 화면 2-1 | LID-DAS-019 |
+| Tests by Product Group | 화면 2-2 | LID-INF-032 |
+| Total | 화면 2-2 | LID-SPT-023 |
+| Group | 화면 2-2 | LID-INF-033 |
+| Product | 화면 2-2 | LID-RUN-023 |
+| Count | 화면 2-2 | LID-STN-116 |
+| Ratio | 화면 2-2 | LID-INF-034 |
+| Tests by Process | 화면 2-3 | LID-INF-035 |
+| No. | 화면 2-3 | LID-STN-146 |
+| Process | 화면 2-3 | LID-STN-026 |
+| Product Status | 화면 2-3 | LID-INF-036 |
+| Sample Preparation | 화면 2-3 | LID-SPT-024 |
+| Nucleic Acid Extraction | 화면 2-3 | LID-SPT-025 |
+| PCR | 화면 2-3 | LID-SPT-033 |
+| GI | 화면 2-2 | LID-INF-052 |
+| HPV | 화면 2-2 | LID-INF-053 |
+| RP | 화면 2-2 | LID-INF-054 |
+| RTI | 화면 2-2 | LID-INF-055 |
+| GI-V, GI-B1, GI-B2, GI-P | 화면 2-2 | LID-INF-056 |
+| Allplex HPV28 | 화면 2-2 | LID-SPT-055 |
+| RP1, RP2, RP3, PB | 화면 2-2 | LID-INF-057 |
+| STI-12 | 화면 2-2 | LID-SPT-056 |
+| Run Events Summary | 화면 3 | LID-INF-038 |
+| Events by Type | 화면 3-1 | LID-INF-039 |
+| Type | 화면 3-1 | LID-EVT-004 |
+| Error | 화면 3-1 · 화면 3-2 | LID-EVT-037 |
+| Warning | 화면 3-1 · 화면 3-2 | LID-EVT-038 |
+| Instrument | 화면 3-1 | LID-EVT-005 |
+| Inventory | 화면 3-1 | LID-IVT-001 |
+| Sample | 화면 3-1 | LID-SPT-022 |
+| System | 화면 3-1 | LID-EVT-009 |
+| Events by Module Type | 화면 3-2 | LID-INF-040 |
+| Event History (Instrument Type Only) | 화면 3-3 · 케이스 Case 1-1 | LID-INF-041 |
+| Code | 화면 3-3 | LID-EVT-010 |
+| Description | 화면 3-3 | LID-EVT-011 |
+| Module | 화면 3-3 | LID-EVT-012 |
+| Unit | 화면 3-3 | LID-EVT-013 |
+| Occurred Date/Time | 화면 3-3 | LID-EVT-016 |
+| Pick Up Fail | 화면 3-3 | LID-INF-058 |
+| Open the door | 화면 3-3 | LID-INF-059 |
+| Inbound Trolley | 화면 3-3 | LID-EVT-054 |
+| Trolley | 화면 3-3 | LID-EVT-056 |
+| Spin Tip Storage | 화면 3-3 | LID-EVT-061 |
+| Module / Unit Operation Summary | 화면 4 | LID-INF-042 |
+| Run-time(h) | 화면 4-3 | LID-INS-017 |
+| Instrument Events ( Error / Warning ) | 화면 4-3 | LID-INF-046 |
+| Module / Unit | 화면 4-3 | LID-INF-043 |
+| Current Run | 화면 4-3 | LID-INF-044 |
+| Cumulative | 화면 4-3 | LID-INF-045 |
+| {n} h | 화면 4-3 (Run-time Current Run · Cumulative 값, 예 29 h · 21,900 h) | LID-INF-047 |
+| Sample Processing (Upper) | 화면 4-3 | LID-EVT-057 |
+| Sample Processing (Lower) | 화면 4-3 | LID-STA-059 |
+| Sample Aliquoting (Upper) | 화면 4-3 | LID-STA-057 |
+| Sample Aliquoting (Lower) | 화면 4-3 | LID-STA-058 |
+| M9600 | 화면 4-3 | LID-EVT-058 |
+| STARlet | 화면 4-3 | LID-EVT-059 |
+| Sealer | 화면 4-3 | LID-INS-058 |
+| No error events occurred. | 케이스 Case 1-1 | LID-INF-048 |

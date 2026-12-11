@@ -1,0 +1,13 @@
+{
+  "rev": "20261210-093510_brex-01",
+  "by": "Claude",
+  "reqBy": "서보경",
+  "at": "2026-12-10T09:35:10+09:00",
+  "note": "3. 요약 (2026-10-30): 모든 User Type 줄 Information > Report → Information > Run Report (permission-matrix.csv · DS-0049와 맞춤)",
+  "base": "20261120-154856_brex-06-10",
+  "pc": "BREX_01",
+  "req": "3. 요약 (2026-10-30): [기준데이터 반영] 「기준데이터」 기준데이터 수정(「구성 · 쓰는 법」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 구성 · 칸\n「공통 (A ~ D)」 직접 수정(자동 기록): Common UX COMM-5-g Case 1 No Data 문구, 사용자 요청 (정다예)\n「언어셋 이력」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 항목 이력\n「공통 (A ~ D)」 직접 수정(자동 기록): Common UX COMM-5-g Case 1 문구 변경 (표 밖에서도 쓰는 범용 문구로), 사용자 요청 (정다예)\n「언어셋 이력」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 항목 이력\n「Tube Setting」 직접 수정(자동 기록): 작업 기록 20261208-서보경-tube-setting 5단계 (서보경, Workbench R018)\n「언어셋 이력」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 항목 이력\n「Statistical Analysis」 직접 수정(자동 기록): 작업 기록 20261209-정다예-test-forecasting\n「언어셋 이력」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 항목 이력\n「Instrument」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 언어셋 · Instrument\n「Information」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 언어셋 · Information\n「언어셋 이력」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 항목 이력\n「ia-screens.csv」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 표 내용\n「permission-matrix.csv」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 표 내용\n「SMTP Setting」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 언어셋 · SMTP Setting\n「언어셋 이력」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 항목 이력)에 맞게 고쳐 주세요. 「모든 User Type」 줄에 아직 「Information > Report (T-IOS만, 2026-11-02 SM7)」로 적혀 있습니다. permission-matrix.csv Information 줄 Menu (2)가 「Run Report」로 바뀌었으니(DS-0049) 「Information > Run Report」로 맞춥니다.",
+  "jobId": "J460",
+  "file": "permission.md",
+  "orig": true
+}

@@ -1,0 +1,62 @@
+{
+  "id": "daye_R022",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-10T16:10:11+09:00",
+  "createdAt": "2026-12-10T15:51:14+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "R022",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Inventory_tobe(작업중)",
+  "pageId": "5777:62548",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "이어서 진행",
+  "note": "케이스 3 · 4 ~ 5단계 · 20261210-정다예-sa-inventory — Statistical Analysis > Inventory 옮겨 다시 그리기 작업을 끝냈습니다 (작업 기록 끝남)\n\n**4단계 수정 · 확인**\n- UX 확정 (2026-12-10) · 내부 검토 반영: R021에 받은 답 Q20(UX 확정) · Q21(UI 작업 대상 아님)을 반영\n- 기계 검사 한 번 더: 절차 1번 기계 검사 뒤 고친 화면이 없어 묻지 않음\n- 업데이트 메모: TI-STA-07-01 · TI-STA-07-02에 「재설계 후 변경 내역」 메모 만듦 (회색, 변경 확인 `맞음` · `O` 줄)\n- 화면 MD · 작업 기록에 basis (2026-12-10 16:02 · history d314cb79c) 적음\n- 언어셋 정리: 신규 4줄 · 제거 3줄 · DB 맞춤 4줄, 화면 MD Language ID 채움\n- UI 확정 해당 없음 (UI 작업 줄 `대상 아님`), UI팀에 넘길 것 만들지 않음\n\n**5단계 완료**\n- IA: 해당 없음 (이미 고쳐짐)\n- 반영 대기: TI-STA-07-01-R01 ~ R13 · TI-STA-07-02-R01 ~ R07 (20개) `반영 완료` → closed.md\n- User Type · L-IOS Client Mode: 해당 없음 (권한 표와 같음)\n- 정책: POL-STA-006 정의 Usage & Cost Trend 한 줄 단위에 Unit 추가, DS-0061 `종료`\n- 언어셋 원본: statistical-analysis.md 재사용 줄 31개 · 새 줄 LID-STA-068 `{n} sets({m} ea)` · LID-IVT-001 CID 더함 · LID-STA-010 CID에서 TI-STA-07-01 뺌\n- 화면 변경 이력: 2줄 · Alert / Confirm: 해당 없음\n\n[참고]\n- 이 요청(R022)은 R021과 같은 작업 기록이라 R021의 마지막 답(Q20 · Q21)을 써서 이어 갔습니다. R021은 그대로 「대기」로 남아 있으니 지워도 됩니다.\n- 기준데이터가 basis_start(11:05) 뒤에 바뀌었으나 다른 작업의 언어셋 DB 반영뿐이라 이 작업 화면에는 영향이 없습니다.\n\n규칙 점검: 4단계 · 5단계 마침 점검 지킴. 화면 나눠 그리기 안 함 - 메모 2개만 더함\n작업 기준: basis 2026-12-10 16:02 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "shot": "shots/daye_R022.jpg",
+  "shots": [
+    {
+      "file": "shots/daye_R022.jpg",
+      "nodeId": "5798:75",
+      "frame": "TI-STA-07-01"
+    },
+    {
+      "file": "shots/daye_R022-2.jpg",
+      "nodeId": "5810:1052",
+      "frame": "TI-STA-07-02"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "5798:75",
+      "name": "TI-STA-07-01"
+    },
+    {
+      "nodeId": "5810:1052",
+      "name": "TI-STA-07-02"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-10T16:10:25+09:00",
+      "text": "R022를 처리했고 「완료」로 닫았습니다. 「Statistical Analysis > Inventory 옮겨 다시 그리기」 작업(작업 기록 20261210-정다예-sa-inventory)을 4단계에서 이어 5단계까지 마쳤고, 작업 기록은 닫았습니다(`status: 끝남`).\n\n- **어느 답을 썼는지**: R022에는 답이 없었습니다. 그래서 같은 작업 기록을 쓰는 R021에 정다예님이 남긴 마지막 답(Q20 UX 확정, Q21 UI 작업 대상 아님)을 썼습니다.\n- **R021**: 손대지 않아 아직 「대기」로 남아 있습니다. 감시가 R021을 다시 집으면 같은 작업을 두 번 하게 되니 지우는 게 좋습니다. 이 내용은 R022 note 「참고」에도 적어 두었습니다.\n- **4단계**:\n  - UX 확정을 기입했습니다(고객 UX 검토 질의는 없었음).\n  - TI-STA-07-01 · TI-STA-07-02 옆에 「재설계 후 변경 내역」 메모를 만들었습니다.\n  - 작업 기록과 두 화면 MD에 작업 기준(basis)을 적었습니다.\n  - 언어셋을 정리했습니다: 신규 4줄, 제거 3줄, DB 맞춤 4줄입니다.\n  - UI 작업이 대상 아님이라 UI 확정은 「해당 없음」입니다.\n- **5단계**:\n  - 반영 대기 20개를 반영 완료로 돌려 `closed.md`로 옮겼습니다.\n  - 정책서 POL-STA-006 정의에 Unit을 넣었고, 논의 대상 DS-0061은 「종료」로 닫았습니다.\n  - 언어셋 원본에 재사용 줄 31개와 새 줄 1개(LID-STA-068)를 넣었습니다.\n  - 화면 변경 이력에 2줄을 더했습니다.\n  - IA · 권한 표 · Alert / Confirm 페이지는 바꿀 것이 없었습니다.\n- **기준데이터 변경**: 작업 시작(11:05) 뒤 기준데이터가 바뀌었지만, 다른 작업의 언어셋 DB 반영뿐이라 이 두 화면에는 영향이 없다고 보고 묻지 않았습니다.\n- **캡처**: Figma 토큰이 없어 직접 찍었습니다. 메모가 화면 프레임 밖, 섹션 안에 있어서 섹션 두 개(5798:75, 5810:1052)를 찍어 서버에 올렸고, 「완료」의 `frames`에도 같은 섹션을 보냈습니다.\n- **프로토타입**: 맞추기가 필요한 것은 없었습니다.",
+      "cut": false
+    }
+  ],
+  "work": "20261210-정다예-sa-inventory",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "HVT8-R022",
+  "case": "",
+  "takeover": null
+}

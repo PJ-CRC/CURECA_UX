@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), 작업 기록 20261126-최고관리자-assay-pack 5단계 반영 (2026-11-27). 행 101개, 사용 101개 · 삭제 0개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), 작업 기록 20261126-최고관리자-assay-pack 5단계 반영 (2026-11-27). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 101개, 사용 101개 · 삭제 0개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -82,8 +82,8 @@
 | LID-STN-418 |  | 사용 | AI 번역 | T/L | txt | Base Unit |  | Basiseinheit | Unidade Base | Unidad Base | Unità di Base | Unité de base |  | 상세 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
 | LID-STN-419 |  | 사용 | AI 번역 | T/L | txt | Packaging Unit |  | Verpackungseinheit | Unidade de Embalagem | Unidad de Embalaje | Unità di Confezionamento | Unité d'emballage |  | 상세 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
 | LID-STN-420 |  | 사용 | AI 번역 | T/L | txt | Storage Location Info |  | Lagerort-Informationen | Informações do Local de Armazenamento | Información de la Ubicación de Almacenamiento | Informazioni Posizione di Deposito | Informations sur l'emplacement de stockage |  | 시약 영역 타이틀 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
-| LID-STN-421 |  | 사용 | AI 번역 | T/L | txt | Module Code |  | Modulcode | Código do Módulo | Código del Módulo | Codice Modulo | Code du module |  | 상세 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
-| LID-STN-422 |  | 사용 | AI 번역 | T/L | txt | Unit Code |  | Einheitencode | Código da Unidade | Código de la Unidad | Codice Unità | Code de l'unité |  | 상세 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
+| LID-STN-421 |  | 사용 | AI 번역 | T/L | txt | Module Name | 모듈 명칭 | Modulcode | Código do Módulo | Código del Módulo | Codice Modulo | Code du module |  | 상세 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
+| LID-STN-422 |  | 사용 | AI 번역 | T/L | txt | Unit Name | 유닛 명칭 | Einheitencode | Código da Unidade | Código de la Unidad | Codice Unità | Code de l'unité |  | 상세 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
 | LID-STN-423 |  | 사용 | AI 번역 | T/L | txt | Component Info |  | Komponenten-Informationen | Informações do Componente | Información del Componente | Informazioni Componente | Informations sur le composant |  | 구성품 영역 타이틀 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
 | LID-STN-424 |  | 사용 | AI 번역 | T/L | txt | Component Name |  | Komponentenname | Nome do Componente | Nombre del Componente | Nome Componente | Nom du composant |  | 상세 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
 | LID-STN-425 |  | 사용 | AI 번역 | T/L | txt | Component Code |  | Komponentencode | Código do Componente | Código del Componente | Codice Componente | Code du composant |  | 상세 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
