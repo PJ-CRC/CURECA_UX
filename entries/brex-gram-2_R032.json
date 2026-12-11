@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R032",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-11T15:45:44+09:00",
+  "status": "보류",
+  "at": "2026-12-11T15:48:03+09:00",
   "createdAt": "2026-12-11T14:14:39+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,13 +18,17 @@
   "type": "요청",
   "layout": "",
   "text": "Tobe · UI · 언어셋 화면 문구 비교해줘. 읽기만 하고 아무것도 고치지 마.\n \n[대상]\n- Tobe: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=6048-45749&t=KXPmk8v16kT9hYSz-4\n- UI: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=6035-14309&t=KXPmk8v16kT9hYSz-4\n \n[비교 방법]\n1. 화면에 보이는 UI 글자만 비교해. 아래는 빼:\n   - 「Frame 1」 패널 / Description 행, 화면 ID, 메모 · 사용자 확인 목록 · 질문 노트(한글 문장, Case n · 1-1. 같은 메모 글)\n   - 숨긴 노드\n2. 줄바꿈 · U+2028 · 여러 칸 띄어쓰기는 한 칸으로 맞춘 뒤 비교해.\n3. 같은 자리 글끼리 짝지어서 다른 것만 남겨. 한쪽에만 있으면 반대쪽은 (없음).\n4. 화면이 같은 T · L 짝은 한 줄로 합쳐 (TI · LI-xxx).\n \n[언어셋 대조]\n- `.history/guides/language-set/db/` 메뉴 파일 + common.md에서 상태가 「사용」인 줄의 English와 대조해.\n- 줄마다 언어셋 글자 + Language ID를 적고, 아래 셋 중 하나로 표시해:\n  Tobe와 같음 / UI와 같음 / 언어셋에 없음 (값 · 예시 · 이어 붙인 글)\n- 이름 뒤 번호 (1) · (2)는 값이니 빼고 대조해.\n \n[보여주는 법]\n- 파일로 만들지 말고 대화 안에 표(위젯)로 보여줘.\n- 줄마다: 번호 · 화면 · 위치 / Tobe 칸 | UI 칸 | 언어셋 칸 / 「직접」 버튼\n- Tobe · UI 칸을 누르면 선택돼. 처음부터 모두 Tobe로 골라 둬.\n- 작업(묶음)마다 「모두 Tobe」·「모두 UI」 버튼을 둬.\n- 맨 아래 「확정 내용 보내기」 버튼: 묶음별로 Tobe · UI · 직접 줄 번호를 정리해서 메시지 칸에 넣어 줘.\n- 자리가 헷갈릴 만한 줄은 Tobe · UI 양쪽을 캡처해서 보여줘.\n \n[그 다음]\n- 내가 확정 내용을 보내면, 확정한 글자대로 언어셋 DB에 반영해 줘(변경 이력 포함).\n- UI 파일은 손대지 마. Tobe 화면을 고쳐야 하는 줄은 따로 모아서 물어봐.",
-  "note": "답(Q1 ~ Q52)대로 언어셋 DB 반영할 줄을 가리는 중\n\n작업 기준: basis 2026-12-11 14:19 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
+  "note": "답(Q1 ~ Q52)대로 언어셋 DB를 4줄 고쳤습니다. Tobe 화면을 고칠 줄 11개와 다시 묻는 2개를 남깁니다(Figma · UI 파일은 고치지 않음).\n\n[답해 주실 것]\n\n**Tobe 화면을 고칠까요?** (UI를 고른 줄 — 지금 Tobe 화면은 UI와 다릅니다)\n\n| Q | 질문 | 고를 것 | 추천 | 답마다 하는 일 | 근거 |\n| --- | --- | --- | --- | --- | --- |\n| Q53 | Extraction 목록에서 Search 옆 Reset 버튼을 지울까요? | 지움 / 그대로 | 지움 | 지움: Tobe 화면에서 버튼을 뺍니다 · 그대로: 화면은 두고 언어셋만 바뀐 채로 둡니다 | 앞 Q12 · TI-STN-03-02 · LID-EVT-022 |\n| Q54 | 목록 · 편집 팝업의 개수 줄을 「[10▾] of 910 Items」 한 줄로 바꿀까요? | 바꿈 / 그대로 | 바꿈 | 바꿈: 「Items 1,000」과 오른쪽 「10 items」를 UI처럼 한 줄로 · 그대로: 지금 화면 유지 | 앞 Q13 · Q21 · TI-STN-03-01 · 03-02 · 03-01-01 · 03-02-01 · 03-01-02 · LID-EVT-044 |\n| Q55 | 목록 표 맨 끝에 Details 열을 넣을까요? | 넣음 / 그대로 | 넣음 | 넣음: 세 화면 표 끝에 Details 열 · 그대로: 지금 화면 유지 | 앞 Q15 · TI-STN-03-01 · 03-02 · 03-01-02 · LID-STN-012 |\n| Q56 | Process Guide 범위 값 뒤의 단위 (sec) · (RCF) · (ºC)를 뺄까요? | 뺌 / 그대로 | 뺌 | 뺌: 「0 ~ 3,600」처럼 숫자만 · 그대로: 지금 화면 유지 | 앞 Q30 · TI-STN-03-01-02-01-V · M (언어셋으로 관리하지 않음) |\n| Q57 | 보기 화면 No. 1 값 이름 「Time (min)」을 「Time」으로 바꿀까요? | 바꿈 / 그대로 | 바꿈 | 바꿈: Time · 그대로: Time (min) | 앞 Q33 · TI-STN-03-01-02-01-V · LID-STN-261 |\n| Q58 | 보기 화면 온도 값 「50 (ºC)」를 「50 ºC」로 바꿀까요? | 바꿈 / 그대로 | 바꿈 | 바꿈: 괄호 없이 50 ºC · 그대로: 50 (ºC) | 앞 Q34 · TI-STN-03-01-02-01-V (예시 숫자 1,000 · 60은 고치지 않음) |\n| Q59 | 보기 화면 No. 4에 값 이름 「Heating Temp.」 · 「Incubation Time」을 넣을까요? | 넣음 / 그대로 | 넣음 | 넣음: 두 이름표를 넣음 · 그대로: 지금 화면 유지 | 앞 Q35 · TI-STN-03-01-02-01-V · LID-STN-262 · 263 |\n| Q60 | 편집 화면 입력 줄에 이름표 「Process」 · 「Time」 · 「Heating Temp.」를 넣을까요? | 넣음 / 그대로 | 넣음 | 넣음: 입력 칸 위에 이름표 · 그대로: 지금 화면 유지 | 앞 Q36 · TI-STN-03-01-02-01-M · LID-STN-026 · 261 · 262 |\n| Q61 | Extraction 상세 왼쪽 표 첫 열 머리에 「Plate」를 넣을까요? | 넣음 / 그대로 | 넣음 | 넣음: 첫 열 머리 Plate · 그대로: 비어 있는 머리 유지 | 앞 Q45 · TI-STN-03-02-02-V · M · LID-STN-045 |\n| Q62 | Extraction 편집 화면 Action의 「Not Used」를 「Not use」로 바꿀까요? | 바꿈 / 그대로 | 바꿈 | 바꿈: Action 값 Not use · 그대로: Not Used | 앞 Q51 · TI-STN-03-02-02-M · LID-STN-056 |\n\n**다시 묻는 것**\n\nQ63 UI 편집 화면의 고르기 목록에 Process 3만 이탈리아어 「Trasferisci Soprannatante」로 들어가 있습니다. 어떻게 볼까요?\n  - Transfer Supernatant 그대로 (추천, 같은 화면 왼쪽 Process guide와 언어셋 English가 이 글자)\n      고르면: 언어셋 · Tobe는 고치지 않고, UI 파일의 잘못 들어간 글로 봅니다.\n  - 이탈리아어 번역을 Trasferisci Soprannatante로 바꿈\n      고르면: 언어셋 Italian 「Trasferisci Surnatante」를 UI 글자로 바꿉니다(공통 줄도 함께).\n  영어와 비교한 것이 아니라, 영어 화면 한 줄에 이탈리아어가 섞여 있고 그 글자가 언어셋의 이탈리아어 번역(Surnatante)과도 달라 묻습니다. 화면 영어는 두 파일 모두 Transfer Supernatant가 맞습니다.\n  근거: 앞 Q39 · UI 6048:32121 · LID-STN-032 · LID-COM-TRM-181\n\nQ64 Extraction 상세에서 쓰지 않는 Plate 5의 이름을 무엇으로 보일까요?\n  - Not Used (지금 Tobe 화면)\n      고르면: 화면 · 언어셋 그대로입니다.\n  - N/A (UI 화면)\n      고르면: Tobe 화면 Plate 5 이름을 N/A로 바꿉니다. 언어셋은 N/A가 이미 이 화면에 있어 고치지 않습니다.\n  앞 표에서 UI 칸을 「(비어 있음)」으로 잘못 적었습니다. UI는 이름 칸 N/A, Action 칸 For. U/D입니다. Tobe 보기 화면은 Plate 5 · 7의 Action에도 Not Used를 씁니다(UI 보기 화면은 For. U/D).\n  근거: 앞 Q50 · TI-STN-03-02-02-V · M · LID-STN-061 N/A · LID-MAS-472 Not Used\n\n[한 일]\n- **언어셋 DB** (`setting-protocol.md`, 글자 · 번역은 그대로, 쓰는 화면(CID)만 맞춤)\n  - LID-STN-012 Details: 목록 세 화면(TI-STN-03-01 · 03-02 · 03-01-02) 더함 (Q15)\n  - LID-STN-056 Not use: TI-STN-03-02-02-M 더함 (Q51)\n  - LID-STN-006 Items: T 화면 다섯(목록 · 편집 팝업 · 상세 목록)을 뺌. 그 화면은 이미 LID-EVT-044 「{N} of {M} Items」에 들어 있음 (Q13 · Q21). LI 화면은 그대로\n  - LID-EVT-022 Reset: TI-STN-03-02를 뺌 (Q12). 편집 화면 쪽은 그대로\n- **항목 이력** (`history.md`): 더한 두 줄에 「재사용 추가」 2줄. CID에서 뺀 두 줄은 상태가 「사용」 그대로라 언어셋 규칙대로 이력 줄을 남기지 않았습니다(README 「제거 — 삭제로 바꿨을 때만」).\n- **고칠 것 없음**: Tobe를 고른 줄(Q8 ~ Q11 · Q14 · Q19 · Q20 · Q23 · Q25 · Q27 ~ Q29 · Q31 · Q32 · Q37 · Q41 ~ Q44 · Q47 · Q49)은 언어셋이 이미 Tobe 글자와 같습니다. 제외한 줄(Q1 ~ Q7 · Q16 ~ Q18 · Q22 · Q24 · Q26 · Q38 · Q46 · Q48 · Q52)은 손대지 않았습니다.\n\n[앞 답에 대해]\n- Q8 · Q27: 맞습니다. 앞 비교에서 UI 칸을 「(없음)」으로 잘못 적었습니다. 언어셋은 Tobe 글자와 같아 고칠 것이 없습니다.\n- Q40: 예시 숫자(No. 1 값 1,000 · 60)만 달랐고 sec는 양쪽 · 언어셋 모두 같습니다. 언어셋과 상관없어 제외하고 다시 묻지 않습니다.\n- Q33 · Q35 · Q36 · Q45: UI 글자가 이미 언어셋에 있고 그 화면도 들어 있어 DB는 고치지 않았습니다(Tobe 화면만 Q57 ~ Q61에서 물음).\n\n규칙 점검: 작업규칙 「아직 새 문서가 없는 일(언어셋)」 · language-set/README.md 「고치는 법」대로 원본 · 항목 이력을 고침. UI 파일 · Tobe 화면은 고치지 않음. Tobe 화면을 고치기로 하면 화면설계 흐름(1단계부터)으로 진행\n작업 기준: basis 2026-12-11 16:00 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q53 ~ Q64에 답해 주세요.",
+    "options": [],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-11T15:44:45+09:00",
