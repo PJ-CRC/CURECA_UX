@@ -23,13 +23,13 @@ started: 2026-12-11
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-12-11 | 요청자 확인 (2026-12-11) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5 요건 목록 확인 질문 보냄 (Workbench R028), 요청자 확인 1 ~ 4 답 받으면 "답을 받은 뒤"대로 고치고 2단계로 (다시 읽을 곳: `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "요청자 확인" · "대상 화면의 반영 대기 항목")
+이어서 작업할 곳: 2단계 · 근거 · 분석 시작 (1단계 마침 점검 통과, Workbench R028 답 Q1 ~ Q4 반영 2026-12-11)
 
 ## 요청
 
@@ -86,10 +86,10 @@ started: 2026-12-11
 
 | 묶음 (근거) | 화면 (CID) | 항목 ID | 변경 전 | 변경 후 | 반영 / 이번엔 안 함 / 제외 (바꾸지 않음) |
 | --- | --- | --- | --- | --- | --- |
-| 1 언어셋 English 변경 (J204 · 고객 수정 표기 J199) | Assay Pack File Details (TI-STN-08-P) | TI-STN-08-P-R03 | 화면 글자 "Module Code" (LID-STN-421) · "Unit Code" (LID-STN-422) | 화면 글자 "Module Name" · "Unit Name"로 바꿈(언어셋 English를 바꿈, Language ID 그대로). 화면 MD가 있으면 「화면 표기 글자」 표 English도 같이 | |
-| 1 언어셋 English 변경 (J204 · 고객 수정 표기 J199) | Assay Pack File Details (LI-STN-08-P) | LI-STN-08-P-R02 | (TI-STN-08-P-R03과 같음) | (TI-STN-08-P-R03과 같음) | |
-| 2 언어셋 줄 확인 (점검 발견 R004 평가, 2026-12-02) | Assay Pack File Details (TI-STN-08-P) | TI-STN-08-P-R02 | 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역): `File Info` (LID-STN-438) · `Test Target Selectable` (LID-STN-439) | UI 확정 글자와 맞춤 | |
-| 2 언어셋 줄 확인 (점검 발견 R004 평가, 2026-12-02) | Assay Pack File Details (LI-STN-08-P) | LI-STN-08-P-R01 | (TI-STN-08-P-R02와 같음) | (TI-STN-08-P-R02와 같음) | |
+| 1 언어셋 English 변경 (J204 · 고객 수정 표기 J199) | Assay Pack File Details (TI-STN-08-P) | TI-STN-08-P-R03 | 화면 글자 "Module Code" (LID-STN-421) · "Unit Code" (LID-STN-422) | 화면 글자 "Module Name" · "Unit Name"로 바꿈(언어셋 English를 바꿈, Language ID 그대로). 화면 MD가 있으면 「화면 표기 글자」 표 English도 같이 | 반영 (요청자 답 2026-12-11: 둘 다 바꿈) |
+| 1 언어셋 English 변경 (J204 · 고객 수정 표기 J199) | Assay Pack File Details (LI-STN-08-P) | LI-STN-08-P-R02 | (TI-STN-08-P-R03과 같음) | (TI-STN-08-P-R03과 같음) | 반영 (요청자 답 2026-12-11: 둘 다 바꿈) |
+| 2 언어셋 줄 확인 (점검 발견 R004 평가, 2026-12-02) | Assay Pack File Details (TI-STN-08-P) | TI-STN-08-P-R02 | 화면 글자 가운데 언어셋 줄을 UX 화면 글자로 만든 것 (검증 상태 AI 번역): `File Info` (LID-STN-438) · `Test Target Selectable` (LID-STN-439) | File Info · Test Target Selectable 그대로 (화면 글자가 맞음) | 반영 (요청자 답 2026-12-11: 두 글자 모두 화면 글자가 맞음 - 화면 그대로, 5단계에서 반영 완료 · UI와 같음) |
+| 2 언어셋 줄 확인 (점검 발견 R004 평가, 2026-12-02) | Assay Pack File Details (LI-STN-08-P) | LI-STN-08-P-R01 | (TI-STN-08-P-R02와 같음) | (TI-STN-08-P-R02와 같음) | 반영 (요청자 답 2026-12-11: 두 글자 모두 화면 글자가 맞음 - 화면 그대로, 5단계에서 반영 완료 · UI와 같음) |
 
 ## 근거
 
@@ -113,10 +113,10 @@ started: 2026-12-11
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-12-11 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-08-P-R03 · LI-STN-08-P-R02: Module Code도 Module Name으로 바꿀지 | TI-STN-08-P · LI-STN-08-P #3 · LID-STN-421 | | |
-| 2 | 2026-12-11 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-08-P-R02 · LI-STN-08-P-R01: File Info (LID-STN-438) 화면 글자 확인 | TI-STN-08-P · LI-STN-08-P #3 · LID-STN-438 | | |
-| 3 | 2026-12-11 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-08-P-R02 · LI-STN-08-P-R01: Test Target Selectable (LID-STN-439) 화면 글자 확인 | TI-STN-08-P · LI-STN-08-P #3 Case 4-1 · LID-STN-439 | | |
-| 4 | 2026-12-11 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | |
+| 1 | 2026-12-11 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-08-P-R03 · LI-STN-08-P-R02: Module Code도 Module Name으로 바꿀지 | TI-STN-08-P · LI-STN-08-P #3 · LID-STN-421 | | 둘 다 바꿈 (Module Code → Module Name, Unit Code → Unit Name) (2026-12-11) |
+| 2 | 2026-12-11 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-08-P-R02 · LI-STN-08-P-R01: File Info (LID-STN-438) 화면 글자 확인 | TI-STN-08-P · LI-STN-08-P #3 · LID-STN-438 | | 화면 글자가 맞음 - File Info 그대로 (2026-12-11) |
+| 3 | 2026-12-11 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-08-P-R02 · LI-STN-08-P-R01: Test Target Selectable (LID-STN-439) 화면 글자 확인 | TI-STN-08-P · LI-STN-08-P #3 Case 4-1 · LID-STN-439 | | 화면 글자가 맞음 - Test Target Selectable 그대로 (2026-12-11) |
+| 4 | 2026-12-11 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | 이대로 진행 (2단계로) (2026-12-11) |
 
 ## 이 작업의 논의 대상
 
