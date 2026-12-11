@@ -6,12 +6,12 @@ title: Pre-Treatment Protocol
 path: Protocol Setting > Pre-Treatment Protocol
 type: Page
 version: 2.0
-date: 2026.06.15
-author: BREX
+date: 2026.12.11
+author: 하승현
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin]
 policies: [POL-TST-006]
-basis: 2026-12-03 10:32 · history f088a7ab5
+basis: 2026-12-11 16:06 · history 29e27e25ed
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-02 22:04
   policy: CURECA 정책서 @2026-11-30 19:08
