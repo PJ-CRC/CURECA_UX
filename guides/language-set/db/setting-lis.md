@@ -45,8 +45,8 @@
 | LID-STN-216 |  | 사용 | 법인 검토 완료 | T | txt | Sample Type Name | 검체 유형명 | Probentyp-Name | Nome do Tipo de Amostra | Nombre del Tipo de Muestra | Nome Tipo Campione | Nom du type d'échantillon |  | 테이블 컬럼 값 Sample Type Code 화면 | LIS Setting | TI-STN-04-02-T |
 | LID-STN-217 |  | 사용 | 법인 검토 완료 | T | txt | LIS Sample Type Code | LIS 검체 유형 코드 | LIS-Probentyp-Code | Código LIS do Tipo de Amostra | Código LIS de Tipo de Muestra | Codice LIS Tipo Campione | Code LIS du type d'échantillon |  | 테이블 컬럼 값 | LIS Setting | TI-STN-04-02-T |
 | LID-STN-215 |  | 사용 | 법인 검토 완료 | T | txt | LIS Test Code | LIS 검사 코드 | LIS-Testcode | Código de Teste LIS | Código de Prueba LIS | Codice Test LIS | Code de test LIS |  | 테이블 컬럼 값 | LIS Setting | TI-STN-04-02-T |
-| LID-STN-017 | ref | 사용 | AI 번역 | T | btn | Edit | 편집 | Bearbeiten | Editar | Editar | Modifica | Modifier | LID-COM-BTN-015 | 편집 버튼 | LIS Setting | TI-STN-04-02-T |
-| LID-EVT-025 | ref | 사용 | AI 번역 | T | btn | Done | 완료 | Fertig | Concluído | Listo | Fine | Terminé | LID-COM-BTN-017 | 편집 완료 버튼 | LIS Setting | TI-STN-04-02-T |
+| LID-STN-017 | ref | 사용 | 법인 검토 완료 | T | btn | Edit | 편집 | Bearbeiten | Editar | Editar | Modifica | Modifier | LID-COM-BTN-015 | 편집 버튼 | LIS Setting | TI-STN-04-02-T |
+| LID-EVT-025 | ref | 사용 | 법인 검토 완료 | T | btn | Done | 완료 | Fertig | Concluído | Listo | Fine | Terminé | LID-COM-BTN-017 | 편집 완료 버튼 | LIS Setting | TI-STN-04-02-T |
 | LID-STN-273 |  | 사용 | AI 번역 | T | txt | Products |  | Produkte | Produtos | Productos | Prodotti | Produits |  | Target Code 화면 왼쪽 목록 컬럼 | LIS Setting | TI-STN-04-02-T |
 | LID-STN-274 |  | 사용 | AI 번역 | T | txt | Target Codes |  | Zielcodes | Códigos dos Alvos | Códigos de Diana | Codici Target | Codes des cibles |  | Target Code 화면 오른쪽 목록 타이틀 | LIS Setting | TI-STN-04-02-T |
 | LID-STN-275 |  | 사용 | AI 번역 | T | txt | Product name or code |  | Produktname oder Code | Nome ou código do produto | Nombre o código del producto | Nome o codice prodotto | Nom ou code du produit |  | 검색 플레이스홀더 | LIS Setting | TI-STN-04-02-T |

@@ -26,15 +26,15 @@
 | LID-INF-015 |  | 사용 | AI 번역 | T | txt | Report ID, Batch ID, Run By |  | Bericht-ID, Batch-ID, Ausgeführt von | ID do Relatório, ID do Batch, Executado por | ID del Informe, ID del Batch, Ejecutado por | ID Report, ID Batch, Eseguito da | ID du rapport, ID du batch, exécuté par |  | 검색 필드 레이블 | Information | TI-INF-03-01 |
 | LID-INF-016 |  | 삭제 | AI 번역 | T | txt | Enter Report ID, Batch ID, Run By |  | Bericht-ID, Batch-ID, Ausgeführt von eingeben | Insira ID do Relatório, ID do Batch, Executado por | Introduzca ID del Informe, ID del Batch, Ejecutado por | Inserisci ID Report, ID Batch, Eseguito da | Saisissez l'ID du rapport, l'ID du batch, exécuté par |  | 검색 플레이스홀더 | Information |  |
 | LID-INF-017 |  | 사용 | AI 번역 | T | txt | End Status |  | Endstatus | Estado Final | Estado Final | Stato Finale | Statut final |  | 필터 레이블 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
-| LID-EVT-003 | ref | 사용 | AI 번역 | T | txt | All | 전체 | Alle | Todos | Todos | Tutti | Tous |  | 드롭다운 기본값 | Information | TI-INF-03-01 |
+| LID-EVT-003 | ref | 사용 | 법인 검토 완료 | T | txt | All | 전체 | Alle | Todos | Todos | Tutti | Tous |  | 드롭다운 기본값 | Information | TI-INF-03-01 |
 | LID-TMG-039 | ref | 사용 | AI 번역 | T | txt | Completed | 완료됨 | Abgeschlossen | Concluído | Completado | Completato | Terminé | LID-COM-SCD-005 | 종료 상태값 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-DAS-018 | ref | 사용 | AI 번역 | T | txt | Failed | 실패 | Fehlgeschlagen | Falhou | Fallido | Non Riuscito | Échoué | LID-COM-SCD-004 | 종료 상태값 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-DAS-019 | ref | 사용 | AI 번역 | T | txt | Not Tested | 검사 안됨 | Nicht Getestet | Não Testado | No Analizado | Non Testato | Non testé | LID-COM-SCD-006 | 종료 상태값 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-INF-018 |  | 사용 | AI 번역 | T | txt | Partially Completed |  | Teilweise abgeschlossen | Parcialmente Concluído | Parcialmente Completado | Parzialmente Completato | Partiellement terminé |  | 종료 상태값 | Information | TI-INF-03-01 |
 | LID-INF-019 |  | 사용 | AI 번역 | T | txt | Stopped |  | Gestoppt | Parado | Detenido | Arrestato | Arrêté |  | 종료 상태값 | Information | TI-INF-03-01 |
 | LID-INF-020 |  | 사용 | AI 번역 | T | txt | Generated Date |  | Erstellungsdatum | Data de Geração | Fecha de Generación | Data di Generazione | Date de génération |  | 기간 필터 레이블 | Information | TI-INF-03-01 |
-| LID-EVT-022 | ref | 사용 | AI 번역 | T | btn | Reset | 초기화 | Zurücksetzen | Redefinir | Restablecer | Reimposta | Réinitialiser | LID-COM-BTN-001 | 초기화 버튼 | Information | TI-INF-03-01 |
-| LID-STN-016 | ref | 사용 | AI 번역 | T | btn | Search | 검색 | Suchen | Pesquisar | Buscar | Cerca | Rechercher | LID-COM-BTN-002 | 검색 버튼 | Information | TI-INF-03-01 |
+| LID-EVT-022 | ref | 사용 | 법인 검토 완료 | T | btn | Reset | 초기화 | Zurücksetzen | Redefinir | Restablecer | Reimposta | Réinitialiser | LID-COM-BTN-001 | 초기화 버튼 | Information | TI-INF-03-01 |
+| LID-STN-016 | ref | 사용 | 법인 검토 완료 | T | btn | Search | 검색 | Suchen | Pesquisar | Buscar | Cerca | Rechercher | LID-COM-BTN-002 | 검색 버튼 | Information | TI-INF-03-01 |
 | LID-EVT-044 | ref | 삭제 | AI 번역 | T | txt | {N} of {M} Items |  | {N} von {M} Einträgen | {N} de {M} Itens | {N} de {M} Elementos | {N} di {M} Elementi | {N} sur {M} éléments |  | 목록 개수 | Information |  |
 | LID-INF-021 |  | 사용 | AI 번역 | T | btn | Download |  | Herunterladen | Transferir | Descargar | Scarica | Télécharger |  | 다운로드 버튼 | Information | TI-INF-03-01 |
 | LID-INF-022 |  | 사용 | AI 번역 | T | txt | Report ID |  | Bericht-ID | ID do Relatório | ID del Informe | ID Report | ID du rapport |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
@@ -45,43 +45,43 @@
 | LID-STN-218 | ref | 사용 | AI 번역 | T | btn | View |  | Anzeigen | Ver | Ver | Visualizza | Afficher |  | 리포트 열람 버튼 | Information | TI-INF-03-01 |
 | LID-INF-027 |  | 사용 | AI 번역 | T | title | CURECA (Module Count by Type) |  | CURECA (Modulanzahl nach Typ) | CURECA (Número de Módulos por Tipo) | CURECA (Número de Módulos por Tipo) | CURECA (Numero Moduli per Tipo) | CURECA (nombre de modules par type) |  | 모듈 수 영역 타이틀 | Information | TI-INF-03-02 |
 | LID-INF-028 |  | 사용 | AI 번역 | T | title | Run Summary |  | Laufzusammenfassung | Resumo da Corrida | Resumen del Run | Riepilogo Run | Résumé du run |  | 영역 타이틀 | Information | TI-INF-03-02 |
-| LID-TMG-004 | ref | 사용 | AI 번역 | T | txt | Start Date/Time | 시작 일시 | Startdatum/-zeit | Data/Hora de Início | Fecha/Hora de Inicio | Data/Ora di Inizio | Date/heure de début |  | 리포트 항목 | Information | TI-INF-03-02 |
-| LID-TMG-005 | ref | 사용 | AI 번역 | T | txt | End Date/Time | 종료 일시 | Enddatum/-zeit | Data/Hora de Término | Fecha/Hora de Fin | Data/Ora di Fine | Date/heure de fin |  | 리포트 항목 | Information | TI-INF-03-02 |
+| LID-TMG-004 | ref | 사용 | 법인 검토 완료 | T | txt | Start Date/Time | 시작 일시 | Startdatum/-zeit | Data/Hora de Início | Fecha/Hora de Inicio | Data/Ora di Inizio | Date/heure de début |  | 리포트 항목 | Information | TI-INF-03-02 |
+| LID-TMG-005 | ref | 사용 | 법인 검토 완료 | T | txt | End Date/Time | 종료 일시 | Enddatum/-zeit | Data/Hora de Término | Fecha/Hora de Fin | Data/Ora di Fine | Date/heure de fin |  | 리포트 항목 | Information | TI-INF-03-02 |
 | LID-INF-030 |  | 사용 | AI 번역 | T | txt | Samples (Total / Processed) |  | Proben (Gesamt / Verarbeitet) | Amostras (Total / Processadas) | Muestras (Total / Procesadas) | Campioni (Totale / Elaborati) | Échantillons (total / traités) |  | 리포트 항목 | Information | TI-INF-03-02 |
 | LID-INF-029 |  | 사용 | AI 번역 | T | txt | Products (Total / Processed) |  | Produkte (Gesamt / Verarbeitet) | Produtos (Total / Processados) | Productos (Total / Procesados) | Prodotti (Totale / Elaborati) | Produits (total / traités) |  | 리포트 항목 | Information | TI-INF-03-02 |
 | LID-INF-031 |  | 사용 | AI 번역 | T | txt | Total TAT (Turnaround Time) |  | Gesamt-TAT (Bearbeitungszeit) | TAT Total (Tempo de Resposta) | TAT Total (Tiempo de Respuesta) | TAT Totale (Tempo di Risposta) | TAT total (délai d'exécution) |  | 리포트 항목 | Information | TI-INF-03-02 |
-| LID-RUN-024 | ref | 사용 | AI 번역 | T | txt | STAT | - | - | - | - | - | - |  | 응급 검체 표시 | Information | TI-INF-03-02 |
-| LID-TMG-028 | ref | 사용 | AI 번역 | T | txt | 00h 00m | 00시간 00분 | 00Std 00Min | 00h 00m | 00h 00m | 00h 00m | 00h 00m |  | 시간 표기 | Information | TI-INF-03-02 |
+| LID-RUN-024 | ref | 사용 | 법인 검토 완료 | T | txt | STAT | - | - | - | - | - | - |  | 응급 검체 표시 | Information | TI-INF-03-02 |
+| LID-TMG-028 | ref | 사용 | 법인 검토 완료 | T | txt | 00h 00m | 00시간 00분 | 00Std 00Min | 00h 00m | 00h 00m | 00h 00m | 00h 00m |  | 시간 표기 | Information | TI-INF-03-02 |
 | LID-INF-032 |  | 사용 | AI 번역 | T | title | Tests by Product Group |  | Tests nach Produktgruppe | Testes por Grupo de Produtos | Pruebas por Grupo de Productos | Test per Gruppo di Prodotti | Tests par groupe de produits |  | 영역 타이틀 | Information | TI-INF-03-02 |
-| LID-SPT-023 | ref | 사용 | AI 번역 | T | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 도넛 차트 중앙 | Information | TI-INF-03-02 |
+| LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 도넛 차트 중앙 | Information | TI-INF-03-02 |
 | LID-INF-033 |  | 사용 | AI 번역 | T | txt | Group |  | Gruppe | Grupo | Grupo | Gruppo | Groupe |  | 테이블 컬럼 | Information | TI-INF-03-02 |
-| LID-RUN-023 | ref | 사용 | AI 번역 | T | txt | Product | 제품 | Test | Teste | Producto | Prodotto | Test |  | 테이블 컬럼 | Information | TI-INF-03-02 |
+| LID-RUN-023 | ref | 사용 | 법인 검토 완료 | T | txt | Product | 제품 | Test | Teste | Producto | Prodotto | Test |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-STN-116 | ref | 사용 | AI 번역 | T | txt | Count | 개수 | Anzahl | Contagem | Recuento | Conteggio | Nombre |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-034 |  | 사용 | AI 번역 | T | txt | Ratio |  | Anteil | Proporção | Proporción | Percentuale | Proportion |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-035 |  | 사용 | AI 번역 | T | title | Tests by Process |  | Tests nach Prozess | Testes por Processo | Pruebas por Proceso | Test per Processo | Tests par processus |  | 영역 타이틀 | Information | TI-INF-03-02 |
-| LID-STN-146 | ref | 사용 | AI 번역 | T | txt | No. | 번호 | Nr. | N.º | N.º | N. | N° |  | 순번 컬럼 | Information | TI-INF-03-02 |
-| LID-STN-026 | ref | 사용 | AI 번역 | T | txt | Process | 프로세스 | Prozess | Processo | Proceso | Processo | Processus |  | 테이블 컬럼 | Information | TI-INF-03-02 |
+| LID-STN-146 | ref | 사용 | 법인 검토 완료 | T | txt | No. | 번호 | Nr. | N.º | N.º | N. | N° |  | 순번 컬럼 | Information | TI-INF-03-02 |
+| LID-STN-026 | ref | 사용 | 법인 검토 완료 | T | txt | Process | 프로세스 | Prozess | Processo | Proceso | Processo | Processus |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-036 |  | 사용 | AI 번역 | T | txt | Product Status |  | Produktstatus | Estado do Produto | Estado del Producto | Stato Prodotto | Statut du produit |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-LOG-009 | ref | 사용 | 법인 검토 완료 | T | txt | © Seegene Inc. All rights reserved. | - | - | - | - | - | - |  | 리포트 하단 저작권 | Information |  |
 | LID-INF-038 |  | 사용 | AI 번역 | T | title | Run Events Summary |  | Zusammenfassung der Laufereignisse | Resumo dos Eventos da Corrida | Resumen de Eventos del Run | Riepilogo Eventi Run | Résumé des événements du run |  | 영역 타이틀 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
 | LID-INF-039 |  | 사용 | AI 번역 | T | title | Events by Type |  | Ereignisse nach Typ | Eventos por Tipo | Eventos por Tipo | Eventi per Tipo | Événements par type |  | 영역 타이틀 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
-| LID-EVT-004 | ref | 사용 | AI 번역 | T | txt | Type | 유형 | Typ | Tipo | Tipo | Tipo | Type |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
-| LID-EVT-037 | ref | 사용 | AI 번역 | T | txt | Error | 오류 | Fehler | Erro | Error | Errore | Erreur | LID-COM-SCD-020 | Instrument Events 표 헤더 (장비 모듈 상태값과 같음) | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
-| LID-EVT-038 | ref | 사용 | AI 번역 | T | txt | Warning | 경고 | Warnung | Aviso | Advertencia | Avviso | Avertissement | LID-COM-SCD-038 | Instrument Events 표 헤더 (장비 모듈 상태값과 같음) | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
-| LID-EVT-005 | ref | 사용 | AI 번역 | T | txt | Instrument | 장비 | Instrument | Instrumento | Instrumento | Strumento | Instrument | LID-COM-MEN-016 | 이벤트 타입 값 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
-| LID-IVT-001 | ref | 사용 | AI 번역 | T | txt | Inventory | 재고 | Inventar | Inventário | Inventario | Inventario | Inventaire | LID-COM-MEN-017 | 이벤트 타입 값 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
-| LID-SPT-022 | ref | 사용 | AI 번역 | T | txt | Sample | 검체 | Probe | Amostra | Muestra | Campione | Échantillon |  | 이벤트 타입 값 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
-| LID-EVT-009 | ref | 사용 | AI 번역 | T | txt | System | 시스템 | System | Sistema | Sistema | Sistema | Système |  | 이벤트 타입 값 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
+| LID-EVT-004 | ref | 사용 | 법인 검토 완료 | T | txt | Type | 유형 | Typ | Tipo | Tipo | Tipo | Type |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
+| LID-EVT-037 | ref | 사용 | 법인 검토 완료 | T | txt | Error | 오류 | Fehler | Erro | Error | Errore | Erreur | LID-COM-SCD-020 | Instrument Events 표 헤더 (장비 모듈 상태값과 같음) | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
+| LID-EVT-038 | ref | 사용 | 법인 검토 완료 | T | txt | Warning | 경고 | Warnung | Aviso | Advertencia | Avviso | Avertissement | LID-COM-SCD-038 | Instrument Events 표 헤더 (장비 모듈 상태값과 같음) | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
+| LID-EVT-005 | ref | 사용 | 법인 검토 완료 | T | txt | Instrument | 장비 | Instrument | Instrumento | Instrumento | Strumento | Instrument | LID-COM-MEN-016 | 이벤트 타입 값 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
+| LID-IVT-001 | ref | 사용 | 법인 검토 완료 | T | txt | Inventory | 재고 | Inventar | Inventário | Inventario | Inventario | Inventaire | LID-COM-MEN-017 | 이벤트 타입 값 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
+| LID-SPT-022 | ref | 사용 | 법인 검토 완료 | T | txt | Sample | 검체 | Probe | Amostra | Muestra | Campione | Échantillon |  | 이벤트 타입 값 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
+| LID-EVT-009 | ref | 사용 | 법인 검토 완료 | T | txt | System | 시스템 | System | Sistema | Sistema | Sistema | Système |  | 이벤트 타입 값 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
 | LID-INF-040 |  | 사용 | AI 번역 | T | title | Events by Module Type |  | Ereignisse nach Modultyp | Eventos por Tipo de Módulo | Eventos por Tipo de Módulo | Eventi per Tipo di Modulo | Événements par type de module |  | 영역 타이틀 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
 | LID-INF-041 |  | 사용 | AI 번역 | T | title | Event History (Instrument Type Only) |  | Ereignisverlauf (nur Typ Instrument) | Histórico de Eventos (Apenas Tipo Instrumento) | Historial de Eventos (Solo Tipo Instrumento) | Cronologia Eventi (Solo Tipo Strumento) | Historique des événements (type Instrument uniquement) |  | 영역 타이틀 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
-| LID-EVT-010 | ref | 사용 | AI 번역 | T | txt | Code | 코드 | Code | Código | Código | Codice | Code |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
-| LID-EVT-011 | ref | 사용 | AI 번역 | T | txt | Description | 설명 | Beschreibung | Descrição | Descripción | Descrizione | Description |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
-| LID-EVT-012 | ref | 사용 | AI 번역 | T | txt | Module | 모듈 | Modul | Módulo | Módulo | Modulo | Module |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
-| LID-EVT-013 | ref | 사용 | AI 번역 | T | txt | Unit | 유닛 | Einheit | Unidade | Unidad | Unità | Unité |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
-| LID-EVT-016 | ref | 사용 | AI 번역 | T | txt | Occurred Date/Time | 발생 일시 | Auftretensdatum/-zeit | Data/Hora de Ocorrência | Fecha/Hora de Ocurrencia | Data/Ora di Occorrenza | Date/Heure de l'événement |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
+| LID-EVT-010 | ref | 사용 | 법인 검토 완료 | T | txt | Code | 코드 | Code | Código | Código | Codice | Code |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
+| LID-EVT-011 | ref | 사용 | 법인 검토 완료 | T | txt | Description | 설명 | Beschreibung | Descrição | Descripción | Descrizione | Description |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
+| LID-EVT-012 | ref | 사용 | 법인 검토 완료 | T | txt | Module | 모듈 | Modul | Módulo | Módulo | Modulo | Module |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
+| LID-EVT-013 | ref | 사용 | 법인 검토 완료 | T | txt | Unit | 유닛 | Einheit | Unidade | Unidad | Unità | Unité |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
+| LID-EVT-016 | ref | 사용 | 법인 검토 완료 | T | txt | Occurred Date/Time | 발생 일시 | Auftretensdatum/-zeit | Data/Hora de Ocorrência | Fecha/Hora de Ocurrencia | Data/Ora di Occorrenza | Date/Heure de l'événement |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
 | LID-INF-042 |  | 사용 | AI 번역 | T | title | Module / Unit Operation Summary |  | Betriebszusammenfassung Modul / Einheit | Resumo de Funcionamento do Módulo / Unidade | Resumen de Funcionamiento del Módulo / Unidad | Riepilogo Funzionamento Modulo / Unità | Résumé de fonctionnement module / unité |  | 영역 타이틀 | Information | TI-INF-03-02 |
 | LID-INF-043 |  | 사용 | AI 번역 | T | txt | Module / Unit |  | Modul / Einheit | Módulo / Unidade | Módulo / Unidad | Modulo / Unità | Module / unité |  | 테이블 컬럼 | Information | TI-INF-03-02 |
-| LID-INS-017 | ref | 사용 | AI 번역 | T | txt | Run-time(h) | 가동 시간(h) | Laufzeit (h) | Tempo de Execução (h) | Tiempo de Ejecución (h) | Tempo di Esecuzione (h) | Temps de fonctionnement (h) |  | 테이블 컬럼 | Information | TI-INF-03-02 |
+| LID-INS-017 | ref | 사용 | 법인 검토 완료 | T | txt | Run-time(h) | 가동 시간(h) | Laufzeit (h) | Tempo de Execução (h) | Tiempo de Ejecución (h) | Tempo di Esecuzione (h) | Temps de fonctionnement (h) |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-044 |  | 사용 | AI 번역 | T | txt | Current Run |  | Aktueller Lauf | Corrida Atual | Run Actual | Run Attuale | Run actuel |  | 하위 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-045 |  | 사용 | AI 번역 | T | txt | Cumulative |  | Kumulativ | Acumulado | Acumulado | Cumulativo | Cumulé |  | 하위 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-046 |  | 사용 | AI 번역 | T | txt | Instrument Events |  | Geräteereignisse | Eventos do Instrumento | Eventos del Instrumento | Eventi Strumento | Événements de l'instrument |  | 테이블 컬럼 | Information | TI-INF-03-02 |

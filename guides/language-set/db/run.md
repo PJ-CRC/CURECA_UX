@@ -52,7 +52,7 @@
 | LID-STN-014 | ref | 사용 | 법인 검토 완료 | L | txt | Applied | 적용됨 | Angewendet | Aplicado | Aplicado | Applicato | Appliqué |  | 적용 여부 값 | Run | LI-RUN-02-01 |
 | LID-STN-003 | ref | 사용 | 법인 검토 완료 | L | title | Extraction Protocol | 추출 프로토콜 | Extraktionsprotokoll | Protocolo de Extração | Protocolo de Extracción | Protocollo di Estrazione | Protocole d'extraction |  | 영역 타이틀 | Run | LI-RUN-02-01 |
 | LID-RUN-028 |  | 삭제 | 법인 검토 완료 | L | txt | Stock Status |  | Lagerbestand | Estado do stock | Estado del Inventario | Stato Scorte | État du stock |  | 같은 문구 LID-EVT-017 과 합침, 아래 ref 행 | Run | LI-RUN-02 / LI-RUN-03 |
-| LID-EVT-017 | ref | 사용 | AI 번역 | L | txt | Status | 상태 | Status | Estado | Estado | Stato | État |  |  | Run | LI-RUN-02 / LI-RUN-03 / LI-RUN-04 |
+| LID-EVT-017 | ref | 사용 | 법인 검토 완료 | L | txt | Status | 상태 | Status | Estado | Estado | Stato | État |  |  | Run | LI-RUN-02 / LI-RUN-03 / LI-RUN-04 |
 | LID-DAS-028 | ref | 사용 | AI 번역 | L | txt | Insufficient | 부족 | Unzureichend | Insuficiente | Insuficiente | Insufficiente | Insuffisant | LID-COM-SCD-043 | 재고 상태 칩 | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-DAS-029 | ref | 사용 | AI 번역 | L | txt | Low |  | Niedrig | Baixo | Bajo | Basso | Faible | LID-COM-SCD-045 | 재고 상태 칩 | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-RUN-043 |  | 사용 | AI 번역 | L | txt | Sufficient |  | Ausreichend | Suficiente | Suficiente | Sufficiente | Suffisant | LID-COM-SCD-046 | 재고 상태 칩 | Run | LI-RUN-02 / LI-RUN-03 |
@@ -64,7 +64,7 @@
 | LID-EVT-006 | ref | 삭제 | 법인 검토 완료 | L | txt | Consumable |  | Verbrauchsmaterial | Consumível | Consumible | Materiale di Consumo | Consommable |  | Location 컬럼으로 변경 | Run | LI-RUN-02 |
 | LID-EVT-012 | ref | 삭제 | 법인 검토 완료 | L | txt | Module | 모듈 | Modul | Módulo | Módulo | Modulo | Module |  | Location 컬럼으로 변경 | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-RUN-050 |  | 사용 | AI 번역 | L | txt | Location |  | Position | Localização | Ubicación | Posizione | Emplacement |  | 테이블 컬럼 값 (Module > Storage) | Run | LI-RUN-02 / LI-RUN-03 |
-| LID-IVT-022 | ref | 사용 | AI 번역 | L | txt | Capacity | 용량 | Kapazität | Capacidade | Capacidad | Capacità | Capacité |  | 테이블 컬럼 값 | Run | LI-RUN-02 / LI-RUN-03 |
+| LID-IVT-022 | ref | 사용 | 법인 검토 완료 | L | txt | Capacity | 용량 | Kapazität | Capacidade | Capacidad | Capacità | Capacité |  | 테이블 컬럼 값 | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-RUN-030 |  | 사용 | 법인 검토 완료 | L | txt | Remaining Qty | 잔여 수량 | Restmenge | Qtd. Restante | Cant. Restante | Qtà Rimanente | Qté restante |  | 테이블 컬럼 값 | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-RUN-031 |  | 사용 | 법인 검토 완료 | L | txt | Required Qty | 필요 수량 | Erforderliche Menge | Qtd. Necessária | Cant. Requerida | Qtà Richiesta | Qté requise |  | 테이블 컬럼 값 | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-RUN-032 |  | 사용 | AI 번역 | L | txt | Displays the additional quantity required based on current inventory. | 현재 재고 기준으로 추가 필요 수량만 표시됩니다. | Zeigt die zusätzlich erforderliche Menge basierend auf dem aktuellen Bestand an. | Apresenta a quantidade adicional necessária com base no inventário atual. | Muestra la cantidad adicional requerida según el inventario actual. | Mostra la quantità aggiuntiva richiesta in base all'inventario attuale. | Affiche la quantité supplémentaire requise en fonction de l'inventaire actuel. |  | 툴팁 (Required Qty) | Run | LI-RUN-02 / LI-RUN-03 |
@@ -88,9 +88,9 @@
 | LID-DAS-030 | ref | 사용 | AI 번역 | L | txt | Full | 가득 참 | Voll | Cheio | Lleno | Pieno | Plein | LID-COM-SCD-035 | 폐기물 상태 칩 | Run | LI-RUN-04 |
 | LID-DAS-031 | ref | 사용 | AI 번역 | L | txt | Almost Full |  | Fast voll | Quase Cheio | Casi Lleno | Quasi Pieno | Presque plein | LID-COM-SCD-036 | 폐기물 상태 칩 | Run | LI-RUN-04 |
 | LID-RUN-059 |  | 사용 | AI 번역 | L | txt | Available |  | Verfügbar | Disponível | Disponible | Disponibile | Disponible | LID-COM-SCD-037 | 폐기물 상태 칩 | Run | LI-RUN-04 |
-| LID-EVT-013 | ref | 사용 | AI 번역 | L | txt | Unit | 유닛 | Einheit | Unidade | Unidad | Unità | Unité |  | 테이블 컬럼 값 | Run | LI-RUN-04 |
+| LID-EVT-013 | ref | 사용 | 법인 검토 완료 | L | txt | Unit | 유닛 | Einheit | Unidade | Unidad | Unità | Unité |  | 테이블 컬럼 값 | Run | LI-RUN-04 |
 | LID-RUN-060 |  | 사용 | AI 번역 | L | txt | Fill Level(%) |  | Füllstand(%) | Nível de Enchimento(%) | Nivel de Llenado(%) | Livello di Riempimento(%) | Niveau de remplissage(%) |  | 테이블 컬럼 값 | Run | LI-RUN-04 |
-| LID-IVT-031 | ref | 사용 | AI 번역 | L | txt | Last Emptied Date/Time | 마지막 비움 일시 | Letztes Leerungsdatum/-zeit | Data/Hora do Último Esvaziamento | Fecha/Hora del Último Vaciado | Data/Ora Ultimo Svuotamento | Date/heure de la dernière vidange |  | 테이블 컬럼 값 | Run | LI-RUN-04 |
+| LID-IVT-031 | ref | 사용 | 법인 검토 완료 | L | txt | Last Emptied Date/Time | 마지막 비움 일시 | Letztes Leerungsdatum/-zeit | Data/Hora do Último Esvaziamento | Fecha/Hora del Último Vaciado | Data/Ora Ultimo Svuotamento | Date/heure de la dernière vidange |  | 테이블 컬럼 값 | Run | LI-RUN-04 |
 | LID-RUN-039 |  | 사용 | 법인 검토 완료 | L | btn | Run Start | 실행 시작 | Lauf starten | Iniciar Corrida | Iniciar Run | Avvia Run | Démarrer le run |  | Run 실행 버튼 | Run | LI-RUN-04 |
 | LID-IVT-137 | ref | 사용 | AI 번역 | L | title | Item Details |  | Artikeldetails | Detalhes do item | Detalles del artículo | Dettagli articolo | Détails de l'article |  | Item Details 버튼 | Run | LI-RUN-02 / LI-RUN-03 |
 | LID-STN-063 | ref | 사용 | 법인 검토 완료 | L | txt | STEP | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 진행 상태 Step 번호 (STEP {n}) | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 |
