@@ -29,7 +29,7 @@ replaced_by:
 2. IC와 PK Tube는 다른 구성품과 Barcode 체계가 달라, 같은 박스에서 나온 것임을 데이터로 묶기 위해 Lot을 구성함.
 3. Universal Cartridge Kit는 EB Tub, MB Tube, PK Tube를 모두 스캔해야 [Done]이 활성화됨. PCR Reagent Kit는 PCR box와 IC Tube를 모두 스캔해야 [Done]이 활성화됨.
 4. 이번 작업에서 이미 스캔한 Reagent를 다시 스캔하면 MS_Alert_002, 만료된 Reagent는 MS_Alert_003, 폐기된 Reagent는 MS_Alert_004, 이미 Lot을 구성한 Reagent는 MS_Alert_005를 보여 줌. 단, Lot을 구성한 PCR box를 다시 스캔하면(LI-TSS-LTG-02-01) MS_Confirm_030으로 Lot을 다시 구성할지 묻고, [OK]면 기존 Lot 구성을 풀고 스캔 가이드로 이동함([Done]에서 반영).
-5. IC Tube가 없는 PCR box는 Lot 없이 Load PCR Reagents에서 바로 적재함 (Lot을 맞추지 않아도 MS_Alert_024를 보여 주지 않음).
+5. IC Tube가 없는 PCR box는 Lot 없이 Load PCR Reagents에서 바로 적재함.
 6. Lot을 구성한 PK/IC Tube와 PCR box만 Load PK/IC Tubes, Load PCR Reagents에서 적재할 수 있음 (POL-MAT-008 규칙 4).
 7. [Done]에서 Lot과 그 구성품 데이터를 함께 저장하며, 저장에 실패하면 MS_Alert_032를 보여 줌 (POL-MAT-002).
 8. 조합 검사에서 같은 IC를 쓰더라도 처음 구성할 때는 Reagent 박스마다 IC를 모두 구성함. 단, 실제 Run에서 Sample 하나에 RP 조합 검사를 할 때는 RP1 박스의 RP-V IC를 RP2·RP3 검사의 IC 대신 쓸 수 있음.
@@ -44,7 +44,7 @@ replaced_by:
 - 정책서_2026.08.28 "동일 Lot 사용" (추출 Reagent는 권고, PCR Reagent는 Lot 일치 시에만), "PCR 시약 IC 사용 정책"
 - LI-TSS-LTG 1, LI-TSS-LTG-01-01 1 ~ 3, LI-TSS-LTG-02-01 1 ~ 3 디스크립션
 - 2026-11-03 사용자 답변 (MS3): PCR Reagent는 반드시, 추출 Reagent는 권고. PK·IC는 Barcode를 읽어 짝을 데이터로 묶음
-- `alert/alert-catalog-ms.csv` MS_Alert_002 ~ 005 · 024 · 035, MS_Confirm_029 · 030 (2026-12-11 Figma MS 섹션 대조)
+- `alert/alert-catalog-ms.csv` MS_Alert_002 ~ 005 · 035, MS_Confirm_029 · 030 (2026-12-11 Figma MS 섹션 대조)
 
 ## 변경 이력
 
