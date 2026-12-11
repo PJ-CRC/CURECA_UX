@@ -29,7 +29,7 @@ started: 2026-12-11
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록(C1) 보여 주고 답 기다림 (Workbench R028) (다시 읽을 곳: `flow/4-revise-verify.md` 절차 1번 / 작업 기록 "변경 확인")
+이어서 작업할 곳: 4단계 · 절차 1 끝냄 (C1 맞음 · 확인 표시 지움 · 기계 검사 3단계 결과 그대로 · 기획 진행 표시 검토 중 2026-12-11), 요청자 확인 5 ~ 7 (UX 확정 · UI 작업 줄 · Ver) 답 기다림 (Workbench R028) (다시 읽을 곳: `flow/4-revise-verify.md` 절차 3 · 4 / 작업 기록 "요청자 확인" · "변경 확인" · "요건 목록")
 
 ## 요청
 
@@ -162,7 +162,7 @@ started: 2026-12-11
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Storage Location Info 값을 코드명으로 노출: Module PlateSealing · Unit ColdStorage (기획 프레임 · Case 4-1), Module ConsumableStorage · Unit Trolley (Case 2-1 · 3-1) | 값을 UI 표기로: Plate Sealing · Cold Storage, Consumable Storage · Trolley | - (값 예시, 언어셋 아님) | TI-STN-08-P · LI-STN-08-P #3 Storage Location Info (기획 프레임 · Case 2-1 ~ 4-1) | `glossary/modules.csv` · `module-units.csv` UI 표기, `glossary/glossary.md` 위치 표기 규칙 (칸 이름이 Module Name · Unit Name이 됨) | 같음 | O | |
+| C1 | Storage Location Info 값을 코드명으로 노출: Module PlateSealing · Unit ColdStorage (기획 프레임 · Case 4-1), Module ConsumableStorage · Unit Trolley (Case 2-1 · 3-1) | 값을 UI 표기로: Plate Sealing · Cold Storage, Consumable Storage · Trolley | - (값 예시, 언어셋 아님) | TI-STN-08-P · LI-STN-08-P #3 Storage Location Info (기획 프레임 · Case 2-1 ~ 4-1) | `glossary/modules.csv` · `module-units.csv` UI 표기, `glossary/glossary.md` 위치 표기 규칙 (칸 이름이 Module Name · Unit Name이 됨) | 같음 | O | 맞음 (2026-12-11) |
 | C2 | Storage Location Info 칸 이름 Module Code · Unit Code (기획 프레임) | 칸 이름 Module Name · Unit Name (반영 대기 TI-STN-08-P-R03 · LI-STN-08-P-R02 값 그대로, 요건 1) | Module Code → Module Name · Unit Code → Unit Name | TI-STN-08-P · LI-STN-08-P #3 Storage Location Info · LID-STN-421 · LID-STN-422 | 반영 대기 TI-STN-08-P-R03 · LI-STN-08-P-R02, 언어셋 J204 | 같음 | O | 맞음 (기계 검사, 2026-12-11) |
 
 ## 검토 질의
@@ -177,6 +177,9 @@ started: 2026-12-11
 | 2 | 2026-12-11 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-08-P-R02 · LI-STN-08-P-R01: File Info (LID-STN-438) 화면 글자 확인 | TI-STN-08-P · LI-STN-08-P #3 · LID-STN-438 | | 화면 글자가 맞음 - File Info 그대로 (2026-12-11) |
 | 3 | 2026-12-11 | 1단계 · 절차 5 (질문 6) | 반영 대기 TI-STN-08-P-R02 · LI-STN-08-P-R01: Test Target Selectable (LID-STN-439) 화면 글자 확인 | TI-STN-08-P · LI-STN-08-P #3 Case 4-1 · LID-STN-439 | | 화면 글자가 맞음 - Test Target Selectable 그대로 (2026-12-11) |
 | 4 | 2026-12-11 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | 이대로 진행 (2단계로) (2026-12-11) |
+| 5 | 2026-12-11 | 4단계 · 절차 3 (언제) | 최종으로 UX 확정을 할지 | 요건 1 | | |
+| 6 | 2026-12-11 | 4단계 · 절차 3 순서 3 | UI 작업 줄 (추천 대상: 화면 표기 글자 · 값이 바뀜) | 요건 1 · TI-STN-08-P · LI-STN-08-P #3 · LID-STN-421 · 422 | | |
+| 7 | 2026-12-11 | 4단계 · 절차 3 순서 3 | 이번 작업의 Ver | TI-STN-08-P · LI-STN-08-P | | |
 
 ## 이 작업의 논의 대상
 
