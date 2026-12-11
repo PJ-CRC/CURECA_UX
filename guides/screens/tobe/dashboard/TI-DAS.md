@@ -74,9 +74,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 장비 상태 현황을 파악할 수 있는 영역이며 Instrument 메뉴의 Overview Tab과 유사한 형태로 장비의 상태값을 확인할 수 있음
 - 노출 항목
   - Module : Module Type별 열로 구분하여 노출
-  - Status : 장비 모듈 상태(Running · Paused · Error · Ready)별 Module 수
-  - Door Status : 도어 열림 상태가 Open인 Module 수, Closed인 Module 수 (POL-EQP-001)
-  - Event : Status가 Open인 Event의 Level별(Error · Warning) 개수
+  - 장비 모듈 상태 : 상태(Ready · Running · Paused · Error)별 Module 수. 상태 아이콘(점) + 상태 이름 + 개수로 표기
+  - 도어 열림 상태 : Open인 Module 수, Closed인 Module 수 (POL-EQP-001). 상태 이름 + 개수로 표기
+  - Event : Status가 Open인 Event의 Level별(Error · Warning) 개수. Error · Warning 아이콘 + 개수로 표기
+  - 줄 머리글(Status · Door Status · Event) 없이 아이콘으로 구분 (UI 화면과 같음)
+- 공통 UX 참고 : COMM-5-j (Dot Label · Icon Label)
 - 정책 참고 : POL-EQP-001, POL-EVT-001
 
 **5-1  [More] 버튼**
@@ -156,10 +158,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | Today’s Orders | Orders 16,560 / Pending 16,560 / In Progress 16,560 / Completed 16,560 | 기존 원본 (Dashboard_asis TI-DAS 3543:7552 · 7560 · 7576 · 7568) |
-| 3 | Test Status 요약 | Total Batches : 3 / Remaining Time 07 : 04 (57%) / Elapsed 07h 51m / Estimated Total 14h 55m / Processed / Total 2,011 / 3,721 (STAT 96) / Completed 1,532 / Failed 42 / Not Tested 437 / Sample Preparation 100% · Nucleic Acid Extraction 95% · PCR Setup 70% · Plate Sealing 58% · PCR 41% (단계마다 Running · Completed · Failed 수) | Test Status To-Be TI-TMG-02 요약 (TotalBatchCard 4478:26078), C38 |
+| 3 | Test Status 요약 | Total Batches 3 / Remaining Time 07 : 04 (57%) / Elapsed 07h 51m / Estimated Total 14h 55m / Processed / Total 2,011 / 3,721 (STAT 96) / Completed 1,532 / Failed 42 / Not Tested 437 / Sample Preparation 100% · Nucleic Acid Extraction 95% · PCR Setup 70% · Plate Sealing 58% · PCR 41% (단계마다 Running · Completed · Failed 수) | Test Status To-Be TI-TMG-02 요약 (TotalBatchCard 4478:26078), C38 |
 | 4 | 장비 통합 상태 | Running | `status-values.csv` 장비 통합 상태, 기존 원본 (3543:7594) |
 | 5 | Module 열 | Sample Storage / Consumable Storage / Sample Pre-treatment / High-throughput Extraction / Flexible Extraction / PCR Setup / Plate Sealing / Universal PCR | `glossary/modules.csv`, 기존 원본 |
-| 5 | Status · Door Status · Event 값 | 기존 원본 8열 그대로 | 기존 원본 (3543:7330 ~ 7491, 3543:7514) |
+| 5 | 장비 모듈 상태 · 도어 열림 상태 · Event 값 | 기존 원본 8열 값, 머리글 없이 아이콘 표기 (UI 화면과 같음) | 기존 원본 (3543:7330 ~ 7491, 3543:7514) |
 | 5-2 | Event Tooltip | [Flexible Extraction (3)] / E0001, Plate Gripper Failure. | TI-DAS-R08 (C4), Module 이름 (C5), 아이콘 열과 맞춤 (C37) |
 | 6 | 요약 정보 | Insufficient 3 / Low 3 | `status-values.csv` 재고 상태 (C2) |
 | 6 | 부족 리스트 5행 | MB DWP · High-throughput Extraction (1) / MB Storage · 380 rxns (4 DWPs) / 5X GI-B(I) MOM, EM2, RNase-free Water, GI-B(I) PC · Plate Sealing (1) / Cold Storage · 270 rxns (3 sets) / Empty Standard Tube · Consumable Storage (1) / Trolley · 80 ea (2 racks) / 300 μL Tip · Consumable Storage (1) / Trolley · 75 ea (1 rack) / BB Tub, WB1 Tub, WB2 Tub, WB3 Tub, EB Tub · Flexible Extraction (1) / Buffer Cartridge Storage · 60 rxns (1 set) | 기존 원본 5행 (3543:7114 ~ 7178), `consumables.csv` · `pcr-reagents.csv` (C3 · C5 · C13 · C19) |
@@ -193,13 +195,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | PCR | 화면 3 (Test Status 요약, TI-TMG-02와 같음) | LID-SPT-033 |
 | 00h 00m | 화면 3 (Test Status 요약 시간, 언어셋 Test Status 단어, C40) | LID-TMG-028 |
 | More | 화면 3-1 · 5-1 · 6-1 · 7-1 · 케이스 Case 1-1 · 1-2 | LID-SPT-015 |
-| Running | 화면 4 · 화면 3 (Test Status 요약) | LID-DAS-023 |
+| Running | 화면 4 · 화면 5 · 화면 3 (Test Status 요약) | LID-DAS-023 |
 | Not Initialized · Initializing · Ready · Stopping · Partial Running · Paused · Error | 화면 4 · 5 (장비 통합 상태 · 장비 모듈 상태 값, 디스크립션 4 · 5) | LID-DAS-020 · LID-DAS-021 · LID-DAS-022 · LID-DAS-024 · LID-DAS-025 · LID-DAS-026 · LID-EVT-037 |
 | Instrument Status | 화면 5 | LID-DAS-008 |
 | Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR | 화면 5 · 5-2 · 6 · 7 · 케이스 (Module 이름) | LID-EVT-048 · LID-EVT-049 · LID-EVT-050 · LID-EVT-051 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 |
-| Status | 화면 5 | LID-INS-016 |
-| Door Status | 화면 5 | LID-RUN-009 |
-| Event | 화면 5 | LID-INS-018 |
 | Open | 화면 5 | LID-EVT-042 |
 | Closed | 화면 5 | LID-EVT-043 |
 | Inventory Status | 화면 6 · 케이스 Case 1-1 · 1-2 | LID-DAS-027 |
