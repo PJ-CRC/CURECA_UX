@@ -23,8 +23,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 ---
 # LI-DAS Dashboard
 
-- T/L 차이: L-IOS에만 4-1 구동 컨트롤러([Initialize] · [Stop])와 5-2 [Door Control] 버튼이 있어 Event 표기 영역이 5-3. Inventory Status · Waste Bin/Bottle Status · Today's Orders · Test Status는 같음. LNB · GNB 시스템 표시가 다름
-- 호출하는 화면: [LI-TMG-02] Test Status (3-1 [More] → 이동), [LI-INS-01-T] Instrument Overview Tab (5-1 [More] → 이동), [LI-INS-01-P] Door Control Popup (5-2 [Door Control] → Popup), [LI-IVT-01-T] Inventory Summary Tab (6-1 · 7-1 [More] → 이동)
+- T/L 차이: L-IOS에만 4-1 구동 컨트롤러([Initialize] · [Stop])와 5-2 [Door] 버튼이 있어 Event 표기 영역이 5-3. Inventory Status · Waste Bin/Bottle Status · Today's Orders · Test Status는 같음. LNB · GNB 시스템 표시가 다름
+- 호출하는 화면: [LI-TMG-02] Test Status (3-1 [More] → 이동), [LI-INS-01-T] Instrument Overview Tab (5-1 [More] → 이동), [LI-INS-01-P] Door Control Popup (5-2 [Door] → Popup), [LI-IVT-01-T] Inventory Summary Tab (6-1 · 7-1 [More] → 이동)
 - 호출되는 곳: LNB > Dashboard
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -107,7 +107,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - 클릭 시 [LI-INS-01-T] Instrument의 Overview Tab으로 페이지 이동
 - 공통 UX 참고 : COMM-5-c
 
-**5-2  [Door Control] 버튼**
+**5-2  [Door] 버튼**
 - 동작
   - 버튼 클릭 시 Popup 노출 : LI-INS-01-P
 - 노출 조건
@@ -222,7 +222,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 4-1 | 구동 컨트롤러 | [Initialize] 비활성 · [Stop] 활성 (장비 통합 상태 Running) | 기존 원본 (3543:8042), POL-EQP-003 |
 | 5 | Module 열 | Sample Storage / Consumable Storage / Sample Pre-treatment / High-throughput Extraction / Flexible Extraction / PCR Setup / Plate Sealing / Universal PCR | `glossary/modules.csv`, 기존 원본 |
 | 5 | Status · Door Status · Event 값 | 기존 원본 8열 그대로 | 기존 원본 (3543:8059 ~ 8220, 3543:7956) |
-| 5-2 | [Door Control] 버튼 8개 | Door Control | LI-DAS-R02 · R06 (C6) |
+| 5-2 | [Door] 버튼 8개 (아이콘 + Door) | Door | LI-DAS-R02 · R06 (C6) |
 | 5-3 | Event Tooltip | [Flexible Extraction (3)] / E0001, Plate Gripper Failure. | 기존 원본 (3543:7949), Module 이름 (C5), 아이콘 열과 맞춤 (C37) |
 | 6 | 요약 정보 | Insufficient 3 / Low 3 | 기존 원본, `status-values.csv` 재고 상태 |
 | 6 | 부족 리스트 5행 | MB DWP · High-throughput Extraction (1) / MB Storage · 380 rxns (4 DWPs) / 5X GI-B(I) MOM, EM2, RNase-free Water, GI-B(I) PC · Plate Sealing (1) / Cold Storage · 270 rxns (3 sets) / Empty Standard Tube · Consumable Storage (1) / Trolley · 80 ea (2 racks) / 300 μL Tip · Consumable Storage (1) / Trolley · 75 ea (1 rack) / BB Tub, WB1 Tub, WB2 Tub, WB3 Tub, EB Tub · Flexible Extraction (1) / Buffer Cartridge Storage · 60 rxns (1 set) | 기존 원본 5행 (3543:7735 ~ 7799), `consumables.csv` · `pcr-reagents.csv` (C5 · C13 · C19) |
@@ -270,7 +270,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Stop | 화면 4-1 · 케이스 Case 2-2 | LID-DAS-007 |
 | Instrument Status | 화면 5 | LID-DAS-008 |
 | Sample Storage · Consumable Storage · Sample Pre-treatment · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing · Universal PCR | 화면 5 · 5-3 · 6 · 7 · 케이스 (Module 이름) | LID-EVT-048 · LID-EVT-049 · LID-EVT-050 · LID-EVT-051 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 · LID-EVT-053 |
-| Door Control | 화면 5-2 | LID-INS-007 |
+| Door | 화면 5-2 | LID-INS-011 |
 | Status | 화면 5 | LID-INS-016 |
 | Door Status | 화면 5 | LID-RUN-009 |
 | Event | 화면 5 | LID-INS-018 |
