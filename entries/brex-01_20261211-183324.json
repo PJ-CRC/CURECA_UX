@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-183324",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T18:33:24+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Run Report_tobe(완료)",
+  "frame": "TI-INF-03-01",
+  "nodeId": "5370:7",
+  "type": "",
+  "text": "Run Report Tobe 화면을 UI 기준으로 맞춤 (Details 열 · 저작권)",
+  "note": "- TI-INF-03-01: 목록 [View] 열 제목 Details 추가 (LID-STN-012)\n- TI-INF-03-02: 리포트 아래 © Seegene Inc. All rights reserved. 추가 (LID-LOG-009), 리포트 영역 높이 3678 → 3718\n언어셋 · 화면 MD · screen-history.md 먼저 고친 뒤 Figma 반영.",
+  "shot": "shots/brex-01_20261211-183324.jpg"
+}
