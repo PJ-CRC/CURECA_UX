@@ -242,4 +242,4 @@
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 46칸 채움(그중 공통 글자로 3칸) (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-12-02 | 표기 규칙 2: LID-IVT-009 · ref LID-DAS-009 문장 끝 마침표 (작업 기록 20261130-서보경-dashboard 5단계) | 작업 기록 20261130-서보경-dashboard (서보경, R004) |
 | 2026-12-11 | Tobe · UI 문구 대조 확정 반영: LID-IVT-027 Fill Level 다시 씀(삭제 → 사용, CID TI · LI-IVT-01-T), LID-IVT-160 Prev 추가 (`db/history.md` 항목 이력) | 사용자 요청 (최고관리자) |
-| 2026-12-11 | Tobe · UI 문구 대조 확정 반영 (Run 페이지 LI-IVT-03-T-P · 04-T-P): LID-IVT-137 Item Details · LID-EVT-039 Close CID에서 빼고, LID-STN-006 Items · LID-IVT-080 LB Tub (Prep) CID 추가 (`db/history.md` 항목 이력) | 사용자 요청 (정다예) |
+| 2026-12-11 | Tobe · UI 문구 대조 확정 반영 (Run 페이지 LI-IVT-03-T-P · 04-T-P): LID-IVT-137 Item Details · LID-EVT-039 Close CID에서 빼고, LID-STN-006 Items · LID-IVT-080 LB Tub (Prep) CID 추가, LID-IVT-075 GI-V IC CID에서 LI-IVT-04-T-P 뺌 (`db/history.md` 항목 이력) | 사용자 요청 (정다예) |
