@@ -57,7 +57,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 노출 항목
   - Total Batches : 하단 Batch List에 노출되고 있는 Batch 개수
   - Progress : 전체 Batch 기준 검사 진행률
-  - Remaining Time : 전체 Batch 기준 잔여 검사 시간
+  - Remaining Time : 전체 Batch 기준 잔여 검사 시간 / <span style="color:red">표기 : hh:mm</span>
   - <span style="color:red">Elapsed</span> : 전체 Batch 기준 누적 검사 시간
   - <span style="color:red">Estimated Total</span> : 전체 Batch 기준 총 예상 소요 시간
 
