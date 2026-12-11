@@ -52,13 +52,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
     - 선택 상태의 Chip 재선택 : 선택 해제, 필터링 해제되어 전체 데이터 노출
     - 다중 선택 : Chip은 여러 개 동시에 선택 가능하며 선택된 상태값에 해당되는 모든 데이터가 필터링되어 노출
   - 적용 범위 : 좌측 / 우측 영역 모두 선택된 Status 값에 해당하는 항목만 필터링하여 노출
-- Reagents type
+- Reagents Type
   - 공정별 Reagent를 모아볼 수 있는 기능 제공
   - Sample Preparation, <span style="color:red">Nucleic Acid Extraction</span>, PCR
   - 동작
-    - 좌측 카드의 카드명 하단에 노출되는 문구(Reagents type)를 기준으로 필터링
-    - 사용자가 특정 Reagents type을 선택하면 해당 유형에 속하는 Reagent만 노출
-    - <span style="color:red">Reagents type과 Status를 함께 선택 시 두 조건을 모두 만족하는 항목만 노출</span>
+    - 좌측 카드의 카드명 하단에 노출되는 문구(Reagents Type)를 기준으로 필터링
+    - 사용자가 특정 Reagents Type을 선택하면 해당 유형에 속하는 Reagent만 노출
+    - <span style="color:red">Reagents Type과 Status를 함께 선택 시 두 조건을 모두 만족하는 항목만 노출</span>
 - 공통 UX 참고 : COMM-5-f
 - 정책 참고 : POL-INV-003
 
@@ -78,11 +78,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 공통 UX 참고 : COMM-5-e
 - 정책 참고 : POL-SMP-007, POL-INV-003
 
-**2-1  카드 제목 및 Reagents type**
+**2-1  카드 제목 및 Reagents Type**
 - 카드 제목 표기 방식
   - Kit 이름 또는 Reagent를 사용하는 단계를 표현하는 이름을 노출
-- Reagents type 표기 방식
-  - 상단의 Reagents type 선택에 따라 필터링하여 보여지는 값을 노출하는 영역
+- Reagents Type 표기 방식
+  - 상단의 Reagents Type 선택에 따라 필터링하여 보여지는 값을 노출하는 영역
   - 현재 기준, 아래 내역대로 적용(공정별 사용되는 Reagent 구분)
     - Sample Preparation : Pretreatment Reagents
     - <span style="color:red">Nucleic Acid Extraction</span> : STARMag M96 Kit, STARMag Universal Cartridge Kit
@@ -290,7 +290,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Insufficient | 화면 1 · 2-5 | LID-DAS-028 |
 | Low | 화면 1 · 2-5 | LID-DAS-029 |
 | Sufficient | 화면 1 · 2-5 | LID-RUN-043 |
-| Reagents type | 화면 1 | LID-RUN-049 |
+| Reagents Type | 화면 1 | LID-RUN-049 |
 | Sample Preparation | 화면 1 | LID-SPT-024 |
 | Nucleic Acid Extraction | 화면 1 | LID-SPT-025 |
 | PCR | 화면 1 | LID-SPT-033 |
