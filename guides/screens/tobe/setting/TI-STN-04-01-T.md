@@ -45,12 +45,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
   - Interface Type은 HL7로 고정 (변경 불가)
 - 정책 참고 : POL-SYS-001
 
-**2  Transport Protocol(Dropdown)**
+**2  Transport Protocol(Radio Button)**
 - 정의
   - HL7 메시지 전송 방식을 설정하는 항목
 - Default : MLLP
-- 드롭다운 리스트 항목 : MLLP, HTTP
-- 공통 UX 참고 : COMM-5-h
+- 선택 항목 : MLLP, HTTP
+- 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-SYS-001
 
 **3  Order Reception Mode(Dropdown)**
@@ -72,9 +72,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
   - (4) T-IOS Network의 Port 비활성화 (None 노출)
 - 케이스 참고 : TI-STN-04-01-T/Case > Case 1
 
-**4  T-IOS Network (Push Mode Only)**
+**4  T-IOS Network**
 - 정의
   - 검사 오더를 받을 때 쓰는 Port 번호를 설정하는 영역
+  - 타이틀 아래 보조 문구 : Push Mode Only
 - Port(Text Input)
   - Default : 20200 (Push Mode일 때)
   - 필수 입력 아님, 입력 형식 · 범위 검사 없음
@@ -155,11 +156,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 | HL7 | 화면 1 | LID-STN-199 |
 | Transport Protocol | 화면 2 | LID-STN-201 |
 | MLLP | 화면 2 · 디스크립션 2 | LID-STN-202 |
-| HTTP | 디스크립션 2 | LID-STN-203 |
+| HTTP | 화면 2 · 디스크립션 2 | LID-STN-203 |
 | Order Reception Mode | 화면 3 · 케이스 Case 1-1 · 1-2 · 1-3 | LID-STN-264 |
 | Query Mode | 화면 3 · 디스크립션 3 · 케이스 Case 1-1 · 1-3 | LID-STN-265 |
 | Push Mode | 디스크립션 3 · 케이스 Case 1-1 · 1-2 | LID-STN-266 |
-| T-IOS Network (Push Mode Only) | 화면 4 · 케이스 Case 1-2 · 1-3 | LID-STN-204 · LID-STN-267 |
+| T-IOS Network | 화면 4 · 케이스 Case 1-2 · 1-3 | LID-STN-204 |
+| Push Mode Only | 화면 4 (타이틀 아래 보조 문구) · 케이스 Case 1-2 · 1-3 | LID-STN-267 |
 | Port | 화면 4 · 화면 6 · 케이스 Case 1-2 · 1-3 | LID-STN-205 |
 | None | 화면 4 · 케이스 Case 1-2 | LID-STN-268 |
 | LIS Network | 화면 6 | LID-STN-206 |

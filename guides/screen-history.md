@@ -161,3 +161,6 @@
 | - | 2026-12-11 | Inventory | 연동 변경: • (0) 진입 버튼 이름 [Item Details] → [More] (호출되는 곳 · 디스크립션 0) | LI-IVT-03-T-P / LI-IVT-04-T-P | - | 정다예 | 요청자 결정 (Run 페이지 Tobe · UI 문구 대조) |
 | - | 2026-12-11 | Quick Start | 텍스트 변경: • (0) 로딩 중 Sample 수 영역 미노출 (Spinner 영역에 포함, Total · STAT Samples '-' 뺌) • (5) 예시 Protocol 이름 Test Protocol AA → Seegene Protocol | LI-QUK | - | 정다예 | Tobe · UI 문구 대조 확정 (UI 기준) |
 | - | 2026-12-11 | Run | 텍스트 변경: • (2-1) · (3-1) 「이름 아래 SG protocol 라벨 노출」 문장 뺌 (Quick Start와 맞춤) | LI-RUN-02-01 | - | 정다예 | 요청자 결정 |
+| - | 2026-12-11 | Setting / LIS Setting | 텍스트 변경: • (2) Transport Protocol 드롭다운 → 라디오 MLLP · HTTP (COMM-5-q) • (4) 영역 타이틀 T-IOS Network (Push Mode Only) → T-IOS Network + 아랫줄 보조 문구 Push Mode Only (화면 · Case 1) | - | TI-STN-04-01-T | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준) |
+| - | 2026-12-11 | Setting / LIS Setting | 텍스트 변경: • Target Code(Case 1 · 3) Products 개수 표시 숫자 배지 → 목록 위 Items 9 (Target Codes 목록과 같은 방식) | - | TI-STN-04-02-T | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준) |
+| - | 2026-12-11 | Information / Program Info | 텍스트 변경: • (1) 로고 아래 시스템 배지 TIOS → T-IOS, LIOS → L-IOS (언어셋 LID-RUN-007 · LID-INF-050) | LI-INF | TI-INF | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준) |

@@ -71,7 +71,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=47
 
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
-| 1 | 로고 | LIOS (로고) | 기존 원본 LI-INF `3543:499930` |
+| 1 | 로고 | L-IOS (로고 아래 시스템 배지, LID-INF-050) | 기존 원본 LI-INF `3543:499930` |
 | 2 | 버전 | V1.01.005 | 기존 원본 LI-INF `3543:499930` (Q1 답 다시 받음, 검토 질의 2, 2026-12-02) |
 | 5 | Program Purpose 제목 · 부제 · 본문 | 기존 원본 3줄 그대로 | 기존 원본 LI-INF `3543:499930` |
 

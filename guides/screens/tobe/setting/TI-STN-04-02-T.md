@@ -98,6 +98,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 정렬 : 두 목록 모두 이름 오름차순
 - 노출 항목
   - Products 행의 {n} targets : 그 Product의 Target 수
+  - Items : Products 목록에 보이는 Product 수 (검색하면 검색 결과 수)
 - 동작
   - Product 클릭 시, 오른쪽에 그 Product의 Target Codes 노출
 - 케이스 참고 : TI-STN-04-02-T/Case > Case 1
@@ -186,7 +187,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 | Test Code | 화면 1 · 케이스 Case 2 | LID-STN-213 |
 | Sample type or LIS code | 화면 2-1 | LID-STN-271 |
 | No results found. | 디스크립션 2-1 | LID-STN-015 |
-| Items | 화면 2 · 케이스 Case 1 · 2 · 3 (뒤에 수 14 · 7 · 30 · 1) | LID-STN-006 |
+| Items | 화면 2 · 케이스 Case 1 · 2 · 3 (뒤에 수 14 · 7 · 30 · 1, Case 1 · 3 Products 목록 위 9) | LID-STN-006 |
 | No. | 화면 2 · 케이스 Case 1 · 2 · 3 | LID-STN-146 |
 | Sample Type Name | 화면 2 | LID-STN-216 |
 | LIS Sample Type Code | 화면 2 | LID-STN-217 |
