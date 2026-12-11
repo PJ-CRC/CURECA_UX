@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-11T13:32:44+09:00",
+  "reportAt": "2026-12-11T13:33:45+09:00",
   "pc": "DAYE",
   "slug": "daye",
   "user": "정다예",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "limit",
   "msg": "Claude 5시간 사용량 81%(13:50 초기화) — Workbench에서 지금 시작할지 고르기를 기다리는 중: R024",
-  "statusAt": "2026-12-11T13:32:41+09:00",
+  "statusAt": "2026-12-11T13:33:45+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
