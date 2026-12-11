@@ -161,11 +161,11 @@ started: 2026-12-11
 | Extraction Protocol Setting (View) (TI-STN-03-02-02-V) | 1 | O | 찾음 · 대상 (같은 Action 값 Not Used, #2 Plate 7 Action · 언어셋 LID-MAS-472) |
 | Extraction Protocol Setting (LI-STN-03-02-02) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 Action 값) |
 
-### 요건 11. Plate 5 이름 「Not Used」를 「N/A」로 바꿈 (UI처럼, 앞 Q50 · Q64)
-- 요청 상태: 최초
+### 요건 11. Plate 5 이름 「Not Used」를 「Not used」로 바꿈 (DS-0065 결정 · 요청자 확인 2: N/A 대신 Not used. 처음 요청은 UI처럼 N/A, 앞 Q50 · Q64)
+- 요청 상태: 바뀜 (요청자 확인 2, 2026-12-11 — Plate 5 · 7 모두 Not used, N/A로 바꾸지 않음. UI 화면과 다름)
 - 경로 분기 기준 (근거) · 읽는 강도: 3 동작 · 조건 · 값 · 순서가 바뀜 (Plate 5 · 7 · 8 표기는 POL-TST-007에서 옴. 정책만일 수 있음) · 정책 전부
 - 지나가는 단계: 1 → 2 → 3 → 4 → 5
-- UI 작업: 대상 아님 (UI 화면에 이미 N/A)
+- UI 작업: 대상 아님 (UI 파일은 고치지 않음 — 요청. UI 화면은 N/A로 남음)
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
@@ -247,7 +247,7 @@ started: 2026-12-11
 
 | 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
 | --- | --- | --- | --- |
-| 요건 11 · TI-STN-03-02-02-V · M · LI-STN-03-02-02 · Plate 5 이름 N/A | 정책을 바꿔야 함 | POL-TST-007 규칙 1 · 4 (Plate 5 · 7 Not Used) | 정책 수정 범위 1 · 요청자 확인 2 |
+| 요건 11 · TI-STN-03-02-02-V · M · LI-STN-03-02-02 · Plate 5 이름 N/A | 정책을 바꿔야 함 | POL-TST-007 규칙 1 · 4 (Plate 5 · 7 Not Used) | 정책 수정 범위 1 · 요청자 확인 2 → 답: Plate 5 · 7 Not used (DS-0065 결정, 요건 11을 Not used로 바꿈 → C1과 같은 표기 정리) |
 | 요건 10 · 같은 화면 · Action 값 · Plate 7 이름 Not Used → Not used | 기존 화면이 정책과 다름 (언어셋 기준 표기, 요청자 답 Q62) | LID-MAS-472 · POL-TST-007 규칙 1 · 4 문장 표기 | 변경 확인 C1 · 정책 수정 범위 1 |
 | 요건 2 · TI-STN-03-01 · 03-02 · 03-01-01 · 03-02-01 · 03-01-02 · 개수 줄 | Common UX와 다름 (요청이 Common UX 모양과 다름) | COMM-5-g Type 1 | 요청자 확인 3 |
 | 요건 9 · Standby 표 첫 열 머리 Plate | 정책에 있음 (Plate 번호 표시) | POL-TST-007 규칙 1 | 3단계 |
@@ -257,7 +257,7 @@ started: 2026-12-11
 
 | # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 바꿈 | POL-TST-007 규칙 1 · 4 (· summary), policy/modules/ht-extraction.md 28행 | Plate 5 Not Used · Plate 7 Not Used, 「쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 Not Used로 표시함」 | 안 1 Plate 5 N/A · Plate 7 Not used / 안 2 Plate 5 · 7 N/A | DS-0065 |
+| 1 | 바꿈 | POL-TST-007 규칙 1 · 4 (· summary), policy/modules/ht-extraction.md 28행 | Plate 5 Not Used · Plate 7 Not Used, 「쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 Not Used로 표시함」 | 결정 (2026-12-11): 규칙 1 「… Plate 5 Not used, … Plate 7 Not used …」 · 규칙 4 「쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 Not used로 표시함.」 (기준 자료 같은 배치) | DS-0065 |
 
 **용어 목록**
 
