@@ -224,11 +224,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Completed | 화면 2-2 · 2-3 · 3-2 · 3-3 | LID-TMG-039 |
 | Failed | 화면 2-2 · 2-3 · 3-2 · 3-3 | LID-DAS-018 |
 | Not Tested | 화면 2-2 · 3-2 · 케이스 Case 1 · 2 · 3 · 4 | LID-DAS-019 |
-| Sample Preparation | 화면 2-3 · 3-3 | |
-| Nucleic Acid Extraction | 화면 2-3 · 3-3 | |
-| PCR Setup | 화면 2-3 · 3-3 | |
-| Plate Sealing | 화면 2-3 · 3-3 | |
-| PCR | 화면 2-3 · 3-3 | |
+| Sample Preparation | 화면 2-3 · 3-3 | LID-SPT-024 |
+| Nucleic Acid Extraction | 화면 2-3 · 3-3 | LID-SPT-025 |
+| PCR Setup | 화면 2-3 · 3-3 | LID-SPT-026 |
+| Plate Sealing | 화면 2-3 · 3-3 | LID-SPT-032 |
+| PCR | 화면 2-3 · 3-3 | LID-SPT-033 |
 | Batch List | 화면 3 | LID-TMG-030 |
 | Start | 화면 3-1 | LID-TMG-032 |
 | End | 화면 3-1 | LID-TMG-033 |
