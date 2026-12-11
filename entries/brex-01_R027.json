@@ -2,8 +2,8 @@
   "id": "brex-01_R027",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-11T13:03:16+09:00",
+  "status": "진행 중",
+  "at": "2026-12-11T13:05:50+09:00",
   "createdAt": "2026-12-11T11:30:32+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,24 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=5970-2245&t=A24gth7iZYatL0sD-1\nhttps://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=5970-3641&t=A24gth7iZYatL0sD-1\n\n각각 UI 설계서야. 이것과도 비교해도 다른 점 찾아줘 그리고 나서 JKSB-R026 확인 필요 사항 이거 하나씩 나랑 해결해가자",
-  "note": "네, GI-B(I) PC는 고유명사 문서에 있습니다(번역하지 않는 말로 등록). R026 C4(Q4)를 다시 골라 주세요.\n\n[답해 주실 것]\nQ4 Dashboard 화면 MD 표에서 비어 있는 GI-B(I) PC 번호를 LID-DAS-048로 채울까요?\n  - LID-DAS-048로 채움 (추천, 이미 고유명사 줄을 가리키는 Dashboard 번호)\n      고르면: TI-DAS · LI-DAS 화면 MD 「화면 표기 글자」 표의 「(GI-B(I) PC는 5단계)」를 LID-DAS-048로 바꾸고 이 요청을 닫습니다.\n  - 지금처럼 비워 둠\n      고르면: 화면 MD는 그대로 두고 이 요청을 닫습니다.\n  LID-DAS-048은 고유명사 줄(LID-COM-TRM-126)을 참조하고 다섯 언어 칸이 모두 「-」(미번역)라, 채워도 번역이 생기지 않습니다. 같은 표의 5X GI-B(I) MOM도 고유명사를 참조하는 번호(LID-IVT-119)로 적혀 있습니다.\n  근거: screens/tobe/dashboard/TI-DAS.md 208줄 · LI-DAS.md 282줄, language-set/db/dashboard.md LID-DAS-048, db/common.md LID-COM-TRM-126\n\n**[질문 답 — GI-B(I) PC가 고유명사 문서에 있나]**\n- 있습니다. 언어셋 공통 파일 「A. 고유명사 / 용어집」에 `LID-COM-TRM-126 GI-B(I) PC` · 번역 여부 「미번역」 · 법인 검토 완료 · 맥락 「시약 구성품 정보」로 있습니다.\n- 같은 시약(Allplex™ GI-Bacteria(I) Assay, LID-COM-TRM-096)의 구성품 5X GI-B(I) MOM(TRM-123) · GI-BP IC(TRM-127)도 모두 미번역 고유명사입니다.\n- 기준데이터 PCR 시약 목록(pcr-reagents.csv)에도 GI-B(I) PC가 이 시약의 PC 구성품으로 있습니다.\n- Dashboard 언어셋 LID-DAS-048은 이 고유명사 줄을 「참조 시트」로 가리키고 다섯 언어 칸이 모두 「-」입니다.\n\n**[이어서 할 것]** Q4 답을 받으면 반영하고 이 요청을 「완료」로 닫습니다.\n규칙 점검: 작업규칙 「질문 · 자료 찾기」 · 「아직 새 문서가 없는 일(언어셋)」로 흐름(작업 기록) 없이 처리. 이번 차례는 문서만 확인, 고친 파일 없음\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "Q4 답대로 화면 MD GI-B(I) PC 번호 채우는 중\n\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q4 Dashboard 화면 MD 표에서 비어 있는 GI-B(I) PC 번호를 LID-DAS-048로 채울까요?",
-    "options": [
-      {
-        "label": "LID-DAS-048로 채움"
-      },
-      {
-        "label": "지금처럼 비워 둠"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-11T11:34:38+09:00",
@@ -66,6 +55,12 @@
       "by": "서보경",
       "q": "Dashboard 화면 MD 표에서 비어 있는 GI-B(I) PC 번호를 LID-DAS-048로 채울까요?",
       "text": "시약은 번역하지 않는데, 해당 시약은 지금 고유명사 문서에 있나?"
+    },
+    {
+      "at": "2026-12-11T13:05:46+09:00",
+      "by": "서보경",
+      "q": "Q4 Dashboard 화면 MD 표에서 비어 있는 GI-B(I) PC 번호를 LID-DAS-048로 채울까요?",
+      "text": "LID-DAS-048로 채움"
     }
   ],
   "raws": [
@@ -98,8 +93,8 @@
   "work": "",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-11T11:40:44+09:00",
-    "text": "Q3 답대로 Alert · Confirm 글자는 이번 대조 범위에서 뺐습니다(R026 C3 닫음). 마지막으로 R026 C4입니다. 그리고 Q1 반영에서 빠뜨린 것을 바로잡습니다.\n\n[답해 주실 것]\nQ4 Dashboard 화면 MD 표에서 비어 있는 GI-B(I) PC 번호를 LID-DAS-048로 채울까요?\n  - LID-DAS-048로 채움 (추천, Q1에서 GI-B(I) PC 줄을 이 번호로 옮김)\n      고르면: TI-DAS · LI-DAS 화면 MD 「화면 표기 글자」 표의 「(GI-B(I) PC는 5단계)」를 LID-DAS-048로 바꾸고 이 요청을 닫습니다.\n  - 지금처럼 비워 둠\n      고르면: 화면 MD는 그대로 두고 이 요청을 닫습니다.\n  12-02 Dashboard 5단계에서 언어셋에 GI-B(I) PC 줄을 더했지만, 화면 MD 표의 이 칸은 「5단계」라는 메모로 남아 있습니다.\n  근거: screens/tobe/dashboard/TI-DAS.md 208줄 · LI-DAS.md 282줄, language-set/db/dashboard.md LID-DAS-048\n\n**[바로잡음 — Q1 반영에서 빠뜨린 것]**\n- 앞서 「화면 MD에는 이 번호를 쓴 곳이 없다」고 적었는데 틀렸습니다. Dashboard 화면 MD 「화면 표기 글자」 표가 옛 번호를 쓰고 있었습니다. Q1 답대로 함께 새 번호로 바꿉니다.\n  - LI-DAS: 진행 Popup 4문장 LID-DAS-032 ~ 035 → LID-DAS-044 ~ 047\n  - TI-DAS · LI-DAS: 수량 단위 rxns LID-DAS-037 → LID-DAS-049 (DWPs ~ set 038 ~ 043은 그대로)\n- 작업 기록 · 논의 대상 · 반영 대기에는 이 번호를 쓴 곳이 없습니다(Dashboard (All) 작업 기록이 가리키는 032 ~ 037은 Dashboard (All) 쪽 번호라 그대로).\n\n**[Q3 반영]**\n- 고친 파일 없음. Alert · Confirm은 따로 모아 한 번에 대조한 것이라 이번 범위에서 체크하지 않음\n\n**[이어서 할 것]** Q4 답을 받으면 반영하고 이 요청을 「완료」로 닫습니다.\n규칙 점검: 작업규칙 「질문 · 자료 찾기」 · 「아직 새 문서가 없는 일(언어셋)」로 흐름(작업 기록) 없이 처리. 번호 바꿈에 걸린 화면 MD를 처음 찾을 때 놓쳐 이번 차례에 바로잡음\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
+    "at": "2026-12-11T13:03:16+09:00",
+    "text": "네, GI-B(I) PC는 고유명사 문서에 있습니다(번역하지 않는 말로 등록). R026 C4(Q4)를 다시 골라 주세요.\n\n[답해 주실 것]\nQ4 Dashboard 화면 MD 표에서 비어 있는 GI-B(I) PC 번호를 LID-DAS-048로 채울까요?\n  - LID-DAS-048로 채움 (추천, 이미 고유명사 줄을 가리키는 Dashboard 번호)\n      고르면: TI-DAS · LI-DAS 화면 MD 「화면 표기 글자」 표의 「(GI-B(I) PC는 5단계)」를 LID-DAS-048로 바꾸고 이 요청을 닫습니다.\n  - 지금처럼 비워 둠\n      고르면: 화면 MD는 그대로 두고 이 요청을 닫습니다.\n  LID-DAS-048은 고유명사 줄(LID-COM-TRM-126)을 참조하고 다섯 언어 칸이 모두 「-」(미번역)라, 채워도 번역이 생기지 않습니다. 같은 표의 5X GI-B(I) MOM도 고유명사를 참조하는 번호(LID-IVT-119)로 적혀 있습니다.\n  근거: screens/tobe/dashboard/TI-DAS.md 208줄 · LI-DAS.md 282줄, language-set/db/dashboard.md LID-DAS-048, db/common.md LID-COM-TRM-126\n\n**[질문 답 — GI-B(I) PC가 고유명사 문서에 있나]**\n- 있습니다. 언어셋 공통 파일 「A. 고유명사 / 용어집」에 `LID-COM-TRM-126 GI-B(I) PC` · 번역 여부 「미번역」 · 법인 검토 완료 · 맥락 「시약 구성품 정보」로 있습니다.\n- 같은 시약(Allplex™ GI-Bacteria(I) Assay, LID-COM-TRM-096)의 구성품 5X GI-B(I) MOM(TRM-123) · GI-BP IC(TRM-127)도 모두 미번역 고유명사입니다.\n- 기준데이터 PCR 시약 목록(pcr-reagents.csv)에도 GI-B(I) PC가 이 시약의 PC 구성품으로 있습니다.\n- Dashboard 언어셋 LID-DAS-048은 이 고유명사 줄을 「참조 시트」로 가리키고 다섯 언어 칸이 모두 「-」입니다.\n\n**[이어서 할 것]** Q4 답을 받으면 반영하고 이 요청을 「완료」로 닫습니다.\n규칙 점검: 작업규칙 「질문 · 자료 찾기」 · 「아직 새 문서가 없는 일(언어셋)」로 흐름(작업 기록) 없이 처리. 이번 차례는 문서만 확인, 고친 파일 없음\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
   },
   "uid": "JKSB-R027",
   "case": "",
