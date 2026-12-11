@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-173749",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T17:37:49+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획-디자인 작업방 Part.2",
+  "page": "Run/Quick Start  Ⓛ ",
+  "frame": "LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 / LI-IVT-03-T-P / LI-IVT-04-T-P",
+  "nodeId": "6902:42518",
+  "type": "",
+  "text": "파트2 Run UX 디스크립션 화면 문구 현행화",
+  "note": "2.1 2차 Run UX 화면 디스크립션을 바뀐 화면 문구에 맞춤: Seegene Protocol · SG protocol 라벨, Modified By, Check Test Protocol, [More] 버튼, Capacity Tooltip ([Capacity] · [Required Qty] · [Status] 문장 + 범례 3줄 마침표 없음), Chip Sufficient · # 뺌, Reagents Type, IVT-03/04-T-P [Close] 행 지우고 [X] 6→5. 작업 페이지 미지정이라 이번만 정다예 허락으로 고침",
+  "shot": ""
+}
