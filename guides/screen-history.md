@@ -164,3 +164,5 @@
 | - | 2026-12-11 | Setting / LIS Setting | 텍스트 변경: • (2) Transport Protocol 드롭다운 → 라디오 MLLP · HTTP (COMM-5-q) • (4) 영역 타이틀 T-IOS Network (Push Mode Only) → T-IOS Network + 아랫줄 보조 문구 Push Mode Only (화면 · Case 1) | - | TI-STN-04-01-T | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준) |
 | - | 2026-12-11 | Setting / LIS Setting | 텍스트 변경: • Target Code(Case 1 · 3) Products 개수 표시 숫자 배지 → 목록 위 Items 9 (Target Codes 목록과 같은 방식) | - | TI-STN-04-02-T | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준) |
 | - | 2026-12-11 | Information / Program Info | 텍스트 변경: • (1) 로고 아래 시스템 배지 TIOS → T-IOS, LIOS → L-IOS (언어셋 LID-RUN-007 · LID-INF-050) | LI-INF | TI-INF | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준) |
+| - | 2026-12-11 | Information / Run Report | 텍스트 변경: • (2-1) 목록 [View] 열 제목 Details 추가 (LID-STN-012) | - | TI-INF-03-01 | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준) |
+| - | 2026-12-11 | Information / Run Report | 텍스트 변경: • (0) 모든 페이지 아래 저작권 문구 © Seegene Inc. All rights reserved. 추가 (LID-LOG-009) • (4-3) Instrument Events ( Error / Warning ) — Error · Warning은 따로 번역되는 글자로 정리 (표기 그대로) | - | TI-INF-03-02 | 서보경 | Tobe · UI 문구 대조 확정 (UI 기준 · 분리) |
