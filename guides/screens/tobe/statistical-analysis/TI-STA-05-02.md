@@ -173,26 +173,26 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=59
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Instrument | 화면 제목 | |
-| Run-time Trend | 화면 3 · 화면 영역 타이틀 | |
-| Error Rate Trend | 화면 3 | |
-| Chart | 화면 4 | |
-| Table | 화면 4 | |
-| Export | 화면 7 | |
-| Total | 화면 1 · 화면 2-3 · 케이스 Case 1 · Case 2 · Case 3 | |
-| Sample Storage | 화면 1 · 화면 2-2 · 화면 6 | |
-| Unit : hour | 화면 2 · 케이스 Case 1 · Case 2 · Case 3 | |
-| Module | 화면 2-1 · 화면 6 | |
-| Date Range | 화면 5 | |
-| Daily | 화면 5 | |
-| Monthly | 화면 5 | |
-| Legend | 화면 6 | |
-| Unit | 화면 6 · 케이스 Case 3 | |
-| Select All | 케이스 Case 1 · Case 2 · Case 3 | |
-| Consumable Storage | 케이스 Case 1 | |
-| High-throughput Extraction | 케이스 Case 2 | |
-| M9600 | 케이스 Case 2 | |
-| Sample Pre-treatment | 케이스 Case 3 | |
-| Sample Aliquoting (Upper) | 케이스 Case 3 | |
-| Sample Aliquoting (Lower) | 케이스 Case 3 | |
-| Sample Processing (Lower) | 케이스 Case 3 | |
+| Instrument | 화면 제목 | LID-EVT-005 |
+| Run-time Trend | 화면 3 · 화면 영역 타이틀 | LID-STA-055 |
+| Error Rate Trend | 화면 3 | LID-STA-056 |
+| Chart | 화면 4 | LID-STA-006 |
+| Table | 화면 4 | LID-STA-007 |
+| Export | 화면 7 | LID-EVT-023 |
+| Total | 화면 1 · 화면 2-3 · 케이스 Case 1 · Case 2 · Case 3 | LID-SPT-023 |
+| Sample Storage | 화면 1 · 화면 2-2 · 화면 6 | LID-EVT-048 |
+| Unit : hour | 화면 2 · 케이스 Case 1 · Case 2 · Case 3 | LID-STA-026 |
+| Module | 화면 2-1 · 화면 6 | LID-EVT-012 |
+| Date Range | 화면 5 | LID-STA-016 |
+| Daily | 화면 5 | LID-STA-017 |
+| Monthly | 화면 5 | LID-STA-018 |
+| Legend | 화면 6 | LID-STA-019 |
+| Unit | 화면 6 · 케이스 Case 3 | LID-EVT-013 |
+| Select All | 케이스 Case 1 · Case 2 · Case 3 | LID-STA-020 |
+| Consumable Storage | 케이스 Case 1 | LID-EVT-049 |
+| High-throughput Extraction | 케이스 Case 2 | LID-EVT-051 |
+| M9600 | 케이스 Case 2 | LID-EVT-058 |
+| Sample Pre-treatment | 케이스 Case 3 | LID-EVT-050 |
+| Sample Aliquoting (Upper) | 케이스 Case 3 | LID-STA-057 |
+| Sample Aliquoting (Lower) | 케이스 Case 3 | LID-STA-058 |
+| Sample Processing (Lower) | 케이스 Case 3 | LID-STA-059 |
