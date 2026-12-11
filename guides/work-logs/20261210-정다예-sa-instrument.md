@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5853-36094 (작업방 UX-AI-TEST · SA_Instrument_tobe 페이지)
 test: false
 basis_start: 2026-12-10 16:20 · history 21eb1a3d8
-basis:
+basis: 2026-12-11 13:02 · history dabcc6807
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-11 10:43
+  policy: CURECA 정책서 @2026-12-11 10:12
+  glossary: 기준데이터 @2026-12-11 11:37
+  screens: 화면 정의서 @2026-12-11 11:40
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-09 14:23
 started: 2026-12-10
 ---
 # 작업 기록: Statistical Analysis > Instrument 메뉴를 tobe 페이지로 옮겨 다시 그리기
