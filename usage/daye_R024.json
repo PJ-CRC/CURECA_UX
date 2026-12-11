@@ -1,0 +1,37 @@
+{
+  "id": "daye_R024",
+  "kind": "request",
+  "reqId": "R024",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-11T13:17:41+09:00",
+  "from": "2026-12-11T13:12:30+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Test Analytics_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업 진행해줘",
+  "models": {
+    "claude-opus-5-5": 33
+  },
+  "calls": 33,
+  "input": 63,
+  "cacheWrite": 207074,
+  "cacheRead": 3910017,
+  "output": 43395,
+  "total": 4160549,
+  "usd": 3.3067,
+  "status": "보류",
+  "workMin": 5.2,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "case": "3"
+}
