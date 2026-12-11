@@ -198,8 +198,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | 장비 통합 상태 | Running | `glossary/status-values.csv` 장비 통합 상태, 기존 원본 (3543:120734) |
-| 2-1 · 2-2 · 2-3 | 전체 요약 | 기존 원본 그대로 (Total Batches 3 · Remaining Time 07:04 · 57% · 7 h 51 m · 14 h 55 m · 2,011 / 3,721 STAT 96 · Completed 1,532 · Failed 42 · Not Tested 437, 단계 5개 값, 단계 이름 앞 번호 1 ~ 5). Tobe · UI 문구 대조 (2026-12-11): 콜론 · 괄호 빼기, 시간 값 `{h} h {m} m` 꼴 (시간이 0이면 `{m} m`) (UI 기준) | 기존 원본 (3543:120734). 단계 이름 `glossary/test-stages.csv` |
-| 3 · 3-1 · 3-2 · 3-3 | Batch 카드 | 기존 원본 3행 그대로 (BAT-2026-0901-001 · 002 · 003 순서). 003 카드 Completed 1532 → 1,532. 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), 항목명 Remaining Time → Remaining (검토 질의 1). Tobe · UI 문구 대조 (2026-12-11): Start · End, Progress 라벨 뺌, 시간 값 `{h} h {m} m` 꼴 (시간이 0이면 `{m} m`), Running n (콜론 없음) (UI 기준) | 기존 원본 (3543:120734) |
+| 2-1 · 2-2 · 2-3 | 전체 요약 | 기존 원본 그대로 (Total Batches 3 · Remaining Time 07:04 · 57% · 7 h 51 m · 14 h 55 m · Processed 2,011 · Total 3,721 STAT 96 · Completed 1,532 · Failed 42 · Not Tested 437, 단계 5개 값, 단계 이름 앞 번호 1 ~ 5). Tobe · UI 문구 대조 (2026-12-11): 콜론 · 괄호 빼기, Processed · Total 칸 나눔, 시간 값 `{h} h {m} m` 꼴 (시간이 0이면 `{m} m`) (UI 기준) | 기존 원본 (3543:120734). 단계 이름 `glossary/test-stages.csv` |
+| 3 · 3-1 · 3-2 · 3-3 | Batch 카드 | 기존 원본 3행 그대로 (BAT-2026-0901-001 · 002 · 003 순서). 003 카드 Completed 1532 → 1,532. 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), 항목명 Remaining Time → Remaining (검토 질의 1). Tobe · UI 문구 대조 (2026-12-11): Start · End, Progress 라벨 뺌, Processed · Total 칸 나눔, 시간 값 `{h} h {m} m` 꼴 (시간이 0이면 `{m} m`), Running n (콜론 없음) (UI 기준) | 기존 원본 (3543:120734) |
 | Case 1 ~ 4 | 케이스 조각 | 기존 원본 그대로. Not tested → Not Tested, Completed 1532 → 1,532, Elapsed Time → Elapsed, Estimated Total Time → Estimated Total, 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), Case 2 빈 시간 값 `- min` → `-` (요청자 확인 19), Batch 카드 Remaining Time → Remaining (검토 질의 1). Tobe · UI 문구 대조 (2026-12-11): Case 2 빈 값 Remaining Time `-:-` · Elapsed · Estimated Total `- m` · 단계 `-%`, Case 3 Batch 탭 Batch(n) → Batch ID (UI 기준) | 기존 원본 (3543:119292) |
 
 ## 화면 표기 글자
