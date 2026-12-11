@@ -2,11 +2,11 @@
   "id": "brex-gram-2_R032",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-11T16:11:37+09:00",
+  "status": "대기",
+  "at": "2026-12-11T16:16:15+09:00",
   "createdAt": "2026-12-11T14:14:39+09:00",
   "by": "하승현",
-  "doneBy": "Claude",
+  "doneBy": "하승현",
   "pc": "BREX_GRAM_2",
   "reqId": "R032",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,17 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "Tobe · UI · 언어셋 화면 문구 비교해줘. 읽기만 하고 아무것도 고치지 마.\n \n[대상]\n- Tobe: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=6048-45749&t=KXPmk8v16kT9hYSz-4\n- UI: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=6035-14309&t=KXPmk8v16kT9hYSz-4\n \n[비교 방법]\n1. 화면에 보이는 UI 글자만 비교해. 아래는 빼:\n   - 「Frame 1」 패널 / Description 행, 화면 ID, 메모 · 사용자 확인 목록 · 질문 노트(한글 문장, Case n · 1-1. 같은 메모 글)\n   - 숨긴 노드\n2. 줄바꿈 · U+2028 · 여러 칸 띄어쓰기는 한 칸으로 맞춘 뒤 비교해.\n3. 같은 자리 글끼리 짝지어서 다른 것만 남겨. 한쪽에만 있으면 반대쪽은 (없음).\n4. 화면이 같은 T · L 짝은 한 줄로 합쳐 (TI · LI-xxx).\n \n[언어셋 대조]\n- `.history/guides/language-set/db/` 메뉴 파일 + common.md에서 상태가 「사용」인 줄의 English와 대조해.\n- 줄마다 언어셋 글자 + Language ID를 적고, 아래 셋 중 하나로 표시해:\n  Tobe와 같음 / UI와 같음 / 언어셋에 없음 (값 · 예시 · 이어 붙인 글)\n- 이름 뒤 번호 (1) · (2)는 값이니 빼고 대조해.\n \n[보여주는 법]\n- 파일로 만들지 말고 대화 안에 표(위젯)로 보여줘.\n- 줄마다: 번호 · 화면 · 위치 / Tobe 칸 | UI 칸 | 언어셋 칸 / 「직접」 버튼\n- Tobe · UI 칸을 누르면 선택돼. 처음부터 모두 Tobe로 골라 둬.\n- 작업(묶음)마다 「모두 Tobe」·「모두 UI」 버튼을 둬.\n- 맨 아래 「확정 내용 보내기」 버튼: 묶음별로 Tobe · UI · 직접 줄 번호를 정리해서 메시지 칸에 넣어 줘.\n- 자리가 헷갈릴 만한 줄은 Tobe · UI 양쪽을 캡처해서 보여줘.\n \n[그 다음]\n- 내가 확정 내용을 보내면, 확정한 글자대로 언어셋 DB에 반영해 줘(변경 이력 포함).\n- UI 파일은 손대지 마. Tobe 화면을 고쳐야 하는 줄은 따로 모아서 물어봐.",
-  "note": "케이스 1 · 2단계 · 20261211-하승현-protocol-setting-wording — 근거를 대조했습니다. 정책 1곳과 Common UX 1곳이 요청과 달라 묻습니다(Figma는 아직 고치지 않음).\n\n[답해 주실 것]\n\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ2 정책서 > POL-TST-007 M9600 Extraction Protocol 설정 제약 (규칙 1 · 4): 쓰지 않는 Plate 이름을 어떻게 적을까요?\n  - Plate 5만 N/A\n      규칙 1 「… Plate 4 MB, Plate 5 N/A, Plate 6 EB, Plate 7 Not used, Plate 8 Tip」 · 규칙 4 「쓰지 않는 Plate 자리는 빈칸 대신 Plate 5는 N/A, Plate 7은 Not used로 표시함」. 화면: Plate 5 이름 N/A, Plate 7 이름 Not used\n  - Plate 5 · 7 모두 N/A\n      규칙 1 「… Plate 5 N/A, … Plate 7 N/A …」 · 규칙 4 「쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 N/A로 표시함」. 화면: Plate 5 · 7 이름 N/A (Plate 7도 이번에 고침)\n  - 논의 중으로 둠\n      규칙은 지금 그대로(「Not Used로 표시함」, 표기만 Not used). 화면 Plate 5는 N/A로 그리고 질문 대기로 표시해 둡니다.\n  정책이 「쓰지 않는 Plate(5, 7)는 Not Used로 표시」로 정해 두어, Plate 5만 N/A로 바꾸면 Plate 7과 표기가 갈립니다. UI 화면은 Plate 5 N/A, Plate 7은 EB(정책과 다름, 이번 요청 대상 아님)입니다. 어느 쪽이든 Sample Tracking Protocol Info 화면(TI-SPT-01-03 · LI-SPT-01-03)도 같은 정책을 따르므로 완료 때 반영 대기로 남깁니다.\n  근거: POL-TST-007 규칙 1 · 4 · 요건 10 · 11 · 논의 대상 DS-0065 · policy/modules/ht-extraction.md\n\nQ3 목록 · Popup 화면의 개수 줄을 어떻게 그릴까요? (요건 2)\n  - 이 화면들만 UI 모양\n      목록 두 화면 · 편집 Popup 두 화면 · Pre-Treatment Protocol Setting: 「[10▾] of 910 Items」. 노출 개수를 넘으면 Pagination(Popup 두 화면과 Sample Type 14행 화면에는 지금 없어 새로 생김). 다른 메뉴는 Common UX 모양 그대로\n  - Common UX를 UI 모양으로 바꿈\n      Common UX 목록 표(COMM-5-g)의 개수 줄을 「[10▾] of {전체} Items」로 바꾸고, 이 다섯 화면을 그렇게 그림. 다른 메뉴 목록 화면은 완료 때 반영 대기로 남김\n  - 지금 그대로\n      「Items 1,000」 + 오른쪽 「10 items」 노출 개수 (요건 2를 뺌)\n  Common UX 목록 표는 「Items 개수」 오른쪽에 노출 개수 고르기(T-IOS만)를 두는 모양이고, 「{N} of {M} Items」 글자(LID-EVT-044)는 Event History에서 지운 글자라 다른 화면에서 쓰지 않습니다. 이 화면들만 바꾸면 다른 메뉴 목록과 모양이 다릅니다.\n  근거: common-ux/comm-index.md COMM-5-g Type 1 · TI-STN-03-01 #3 · TI-STN-03-01-01 #1 · TI-STN-03-02-01 #1 · TI-STN-03-01-02 #6\n\nQ4 3단계(화면 설계 · Figma 그리기)로 넘어갈까요?\n  - 넘어감\n      Q2 · Q3 답대로 화면 MD와 Tobe 화면(T · L 11개)을 고칩니다.\n  - 기다림\n      답만 기록하고 멈춥니다.\n\n**1. 요건마다 읽은 강도** (바뀐 것 없음)\n- 요건 1 · 3 · 7 · 8 · 9: 그 요소만 (요소에 걸린 정책: 요건 9만 POL-TST-007)\n- 요건 2 · 10: 기준 문서 (Common UX COMM-5-g, 언어셋 · POL-TST-007)\n- 요건 4 · 5 · 6: 가볍게 (용어집 · 언어셋)\n- 요건 11: 정책 전부 (POL-TST-006 · 007, POL-COM-001 ~ 007, M9600 Module 문서)\n\n**2. 대조 결과**\n- 요건 11 Plate 5 이름 N/A: 정책을 바꿔야 함 (POL-TST-007 규칙 1 · 4) → Q2\n- 요건 10 Not Used → Not used: 화면 글자가 언어셋 기준과 다름(요청자 답 Q62) → 변경 확인 C1, 정책 문장 표기도 Q2에서 함께\n- 요건 2 개수 줄: Common UX와 다름 → Q3\n- 나머지(요건 1 · 3 · 4 · 5 · 6 · 7 · 8 · 9): 걸린 정책 · 용어집 규칙 없음, 요청대로 그림\n\n**3. 정책 수정 범위**\n- POL-TST-007 규칙 1 · 4 (Plate 5 · 7 이름 표기, Not Used → Not used), 기준 자료 policy/modules/ht-extraction.md 같은 문장 → 논의 대상 DS-0065 (논의 중)\n\n**4. 영향 화면** — 2단계에서 더한 화면 없음. 1단계의 Sample Tracking TI-SPT-01-03 · LI-SPT-01-03에 요건 11(POL-TST-007)도 걸림.\n\n규칙 점검: 2단계 절차 1 ~ 6대로 함. 마침 점검은 Q2 · Q3 답을 받은 뒤\n작업 기준: basis 2026-12-11 16:06 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q2 ~ Q4에 답해 주세요.",
-    "options": [],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-11T15:44:45+09:00",
@@ -47,6 +43,12 @@
       "by": "하승현",
       "q": "요건 목록과 흐름대로 진행할까요?",
       "text": "Q1: 이대로 진행 (2단계로)"
+    },
+    {
+      "at": "2026-12-11T16:16:15+09:00",
+      "by": "하승현",
+      "q": "Q2 ~ Q4에 답해 주세요.",
+      "text": "Q2: 이거 'Not used'로 확정해줘.\nQ3: 이 화면들만 UI 모양\nQ4: 넘어감"
     }
   ],
   "raws": [
@@ -74,8 +76,8 @@
   "work": "20261211-하승현-protocol-setting-wording",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-11T16:08:19+09:00",
-    "text": "케이스 1 · 1단계 · 20261211-하승현-protocol-setting-wording — 답(Q53 ~ Q64)대로 Tobe 화면을 고치는 화면설계 작업을 열고 요건 목록 11개를 정리했습니다. 아직 Figma는 고치지 않았습니다.\n\n[답해 주실 것]\n\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ1 아래 요건 목록과 흐름(1 → 2 → 3 → 4 → 5단계)대로 진행할까요?\n  - 이대로 진행 (2단계로)\n      고르면: 2단계에서 정책(POL-TST-006 · 007) · Common UX를 대조한 뒤 Tobe 화면을 고칩니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 요건 · 대상 화면을 고친 뒤 다시 보여 드립니다.\n  CURECA 작업규칙은 화면을 바꾸는 요청을 화면설계 흐름으로 처리합니다. 짝 L-IOS 화면은 같은 요소가 있는 곳만 함께 고치게 넣었습니다(아래 표).\n  근거: flow/1-requirements.md 절차 5 · 물을 것 7\n\n**1. 요건 목록** (모두 케이스 1 · 작업방에 그려진 화면)\n\n| 요건 | 고칠 화면 | 짝 L-IOS |\n| --- | --- | --- |\n| 1 Extraction 목록 [Reset] 버튼 지움 | Extraction Protocol (TI-STN-03-02) | 고치지 않음 (L에 Reset 없음) |\n| 2 개수 줄을 「[10▾] of 910 Items」 한 줄로 | 목록 두 화면 (TI-STN-03-01 · 03-02), 편집 Popup 두 화면 (TI-STN-03-01-01 · 03-02-01), Pre-Treatment Protocol Setting (TI-STN-03-01-02) | 고치지 않음 (노출 개수 고르기가 T에만 있음) |\n| 3 목록 끝 열 머리 「Details」 넣음 | TI-STN-03-01 · 03-02 · 03-01-02 | 함께 고침 (LI-STN-03-01 · 03-02 · 03-01-02, 같은 상세 이동 버튼) |\n| 4 Process Guide 범위 값 단위 뺌 (예: 0 ~ 3,600 (sec) → 0 ~ 3,600) | Protocol Details 보기 · 편집 (TI-STN-03-01-02-01-V · M) | 함께 고침 (LI-STN-03-01-02-01) |\n| 5 No. 1 값 이름 Time (min) → Time (sec) | Protocol Details 보기 (TI-STN-03-01-02-01-V) | 함께 고침 (LI-STN-03-01-02-01, 같은 Time (min)) |\n| 6 온도 값 50 (ºC) → 50 ºC | TI-STN-03-01-02-01-V | 함께 고침 (LI-STN-03-01-02-01) |\n| 7 No. 4 값 이름 Heating Temp. · Incubation Time 넣음 | TI-STN-03-01-02-01-V | 함께 고침 (LI-STN-03-01-02-01) |\n| 8 편집 입력 줄 이름표 Process · Time · Heating Temp. 넣음 | Protocol Details 편집 (TI-STN-03-01-02-01-M) | 고치지 않음 (편집은 T에만) |\n| 9 Standby 표 첫 열 머리 「Plate」 넣음 | Extraction Protocol Setting 보기 · 편집 (TI-STN-03-02-02-V · M) | 함께 고침 (LI-STN-03-02-02) |\n| 10 Action 값 Not Used → Not used | TI-STN-03-02-02-M, 보기 화면 TI-STN-03-02-02-V(Plate 7 Action에 같은 글자) | 함께 고침 (LI-STN-03-02-02) |\n| 11 Plate 5 이름 Not Used → N/A | TI-STN-03-02-02-V · M | 함께 고침 (LI-STN-03-02-02) |\n\n작업이 지나가는 단계: 1 → 2 → 3 → 4 → 5 (요건 11은 Plate 이름을 정한 정책 POL-TST-007과 대조, 요건 2는 Common UX 목록 개수 규칙과 대조)\n\n**2. 찾았지만 대상 아님** — 없음. 같은 글자(Reset · Items · Details · Time (min) · (ºC) · Not Used)와 호출 관계로 찾았습니다.\n\n**3. 영향 화면** (이 작업에 넣지 않고 완료 때 반영 대기로 남김)\n- Sample Tracking Extraction 조건 (TI-SPT-01-03 · LI-SPT-01-03): 같은 글자 Not Used(LID-MAS-472)가 있어 요건 10의 Not used를 맞춰야 함\n\n**4. 이번 화면의 반영 대기 항목** — 없음 (`pending/open.md`에서 STN-03 화면으로 찾음)\n\n[한 일]\n- 작업 기록 `work-logs/20261211-하승현-protocol-setting-wording.md`를 만들고 Tobe · L-IOS 화면 MD 14개와 작업방 기획 프레임을 읽었습니다.\n- Q57 · Q62 · Q63 · Q64는 위 요건 5 · 10 · 11에 넣었습니다. Q63(Transfer Supernatant 그대로)은 고칠 것이 없습니다.\n- 언어셋 DB: 앞 차례에 Q51(UI의 Not use)로 LID-STN-056에 더했던 화면을 Q62 답대로 되돌렸습니다(그 이력 줄도 지움). Not used 표기는 이 작업의 언어셋 단계(4 · 5단계)에서 LID-MAS-472에 반영하고, Sample Tracking 화면은 반영 대기로 남깁니다.\n\n규칙 점검: 1단계 절차 1 ~ 5대로 함(마침 점검은 Q1 답을 받은 뒤). Figma · 화면 MD는 아직 고치지 않음\n작업 기준: basis 2026-12-11 16:06 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음"
+    "at": "2026-12-11T16:11:37+09:00",
+    "text": "케이스 1 · 2단계 · 20261211-하승현-protocol-setting-wording — 근거를 대조했습니다. 정책 1곳과 Common UX 1곳이 요청과 달라 묻습니다(Figma는 아직 고치지 않음).\n\n[답해 주실 것]\n\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ2 정책서 > POL-TST-007 M9600 Extraction Protocol 설정 제약 (규칙 1 · 4): 쓰지 않는 Plate 이름을 어떻게 적을까요?\n  - Plate 5만 N/A\n      규칙 1 「… Plate 4 MB, Plate 5 N/A, Plate 6 EB, Plate 7 Not used, Plate 8 Tip」 · 규칙 4 「쓰지 않는 Plate 자리는 빈칸 대신 Plate 5는 N/A, Plate 7은 Not used로 표시함」. 화면: Plate 5 이름 N/A, Plate 7 이름 Not used\n  - Plate 5 · 7 모두 N/A\n      규칙 1 「… Plate 5 N/A, … Plate 7 N/A …」 · 규칙 4 「쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 N/A로 표시함」. 화면: Plate 5 · 7 이름 N/A (Plate 7도 이번에 고침)\n  - 논의 중으로 둠\n      규칙은 지금 그대로(「Not Used로 표시함」, 표기만 Not used). 화면 Plate 5는 N/A로 그리고 질문 대기로 표시해 둡니다.\n  정책이 「쓰지 않는 Plate(5, 7)는 Not Used로 표시」로 정해 두어, Plate 5만 N/A로 바꾸면 Plate 7과 표기가 갈립니다. UI 화면은 Plate 5 N/A, Plate 7은 EB(정책과 다름, 이번 요청 대상 아님)입니다. 어느 쪽이든 Sample Tracking Protocol Info 화면(TI-SPT-01-03 · LI-SPT-01-03)도 같은 정책을 따르므로 완료 때 반영 대기로 남깁니다.\n  근거: POL-TST-007 규칙 1 · 4 · 요건 10 · 11 · 논의 대상 DS-0065 · policy/modules/ht-extraction.md\n\nQ3 목록 · Popup 화면의 개수 줄을 어떻게 그릴까요? (요건 2)\n  - 이 화면들만 UI 모양\n      목록 두 화면 · 편집 Popup 두 화면 · Pre-Treatment Protocol Setting: 「[10▾] of 910 Items」. 노출 개수를 넘으면 Pagination(Popup 두 화면과 Sample Type 14행 화면에는 지금 없어 새로 생김). 다른 메뉴는 Common UX 모양 그대로\n  - Common UX를 UI 모양으로 바꿈\n      Common UX 목록 표(COMM-5-g)의 개수 줄을 「[10▾] of {전체} Items」로 바꾸고, 이 다섯 화면을 그렇게 그림. 다른 메뉴 목록 화면은 완료 때 반영 대기로 남김\n  - 지금 그대로\n      「Items 1,000」 + 오른쪽 「10 items」 노출 개수 (요건 2를 뺌)\n  Common UX 목록 표는 「Items 개수」 오른쪽에 노출 개수 고르기(T-IOS만)를 두는 모양이고, 「{N} of {M} Items」 글자(LID-EVT-044)는 Event History에서 지운 글자라 다른 화면에서 쓰지 않습니다. 이 화면들만 바꾸면 다른 메뉴 목록과 모양이 다릅니다.\n  근거: common-ux/comm-index.md COMM-5-g Type 1 · TI-STN-03-01 #3 · TI-STN-03-01-01 #1 · TI-STN-03-02-01 #1 · TI-STN-03-01-02 #6\n\nQ4 3단계(화면 설계 · Figma 그리기)로 넘어갈까요?\n  - 넘어감\n      Q2 · Q3 답대로 화면 MD와 Tobe 화면(T · L 11개)을 고칩니다.\n  - 기다림\n      답만 기록하고 멈춥니다.\n\n**1. 요건마다 읽은 강도** (바뀐 것 없음)\n- 요건 1 · 3 · 7 · 8 · 9: 그 요소만 (요소에 걸린 정책: 요건 9만 POL-TST-007)\n- 요건 2 · 10: 기준 문서 (Common UX COMM-5-g, 언어셋 · POL-TST-007)\n- 요건 4 · 5 · 6: 가볍게 (용어집 · 언어셋)\n- 요건 11: 정책 전부 (POL-TST-006 · 007, POL-COM-001 ~ 007, M9600 Module 문서)\n\n**2. 대조 결과**\n- 요건 11 Plate 5 이름 N/A: 정책을 바꿔야 함 (POL-TST-007 규칙 1 · 4) → Q2\n- 요건 10 Not Used → Not used: 화면 글자가 언어셋 기준과 다름(요청자 답 Q62) → 변경 확인 C1, 정책 문장 표기도 Q2에서 함께\n- 요건 2 개수 줄: Common UX와 다름 → Q3\n- 나머지(요건 1 · 3 · 4 · 5 · 6 · 7 · 8 · 9): 걸린 정책 · 용어집 규칙 없음, 요청대로 그림\n\n**3. 정책 수정 범위**\n- POL-TST-007 규칙 1 · 4 (Plate 5 · 7 이름 표기, Not Used → Not used), 기준 자료 policy/modules/ht-extraction.md 같은 문장 → 논의 대상 DS-0065 (논의 중)\n\n**4. 영향 화면** — 2단계에서 더한 화면 없음. 1단계의 Sample Tracking TI-SPT-01-03 · LI-SPT-01-03에 요건 11(POL-TST-007)도 걸림.\n\n규칙 점검: 2단계 절차 1 ~ 6대로 함. 마침 점검은 Q2 · Q3 답을 받은 뒤\n작업 기준: basis 2026-12-11 16:06 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음"
   },
   "uid": "WBAH-R032",
   "case": "",
