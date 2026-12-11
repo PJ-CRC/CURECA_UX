@@ -29,7 +29,7 @@ started: 2026-12-11
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 끝냄(요청자 확인 2 ~ 4 답 · DS-0065 결정 Not used · C2 기입). 3단계 처음부터 (다시 읽을 곳: `flow/3-design.md` · `flow/3-design-case1.md` 처음부터 / 작업 기록 "요건 목록" · "근거" · "변경 확인" · "뒤 단계용 확인 항목(claude)" 4)
+이어서 작업할 곳: 3단계 · 화면 MD 모두 씀(14개), TI-STN-03-01부터 그릴 차례 — 서브에이전트에 나눠 그림, 결과 `workbench/tmp/sub/R032/` (다시 읽을 곳: flow/3-design-case1.md 4-1 흐름 · flow/3-design.md 4-4 / 작업 기록 "설계" 화면별 작업 · "질문 대기" · "변경 확인")
 
 ## 요청
 - Workbench R032 (하승현, 2026-12-11): Protocol Setting Tobe · UI · 언어셋 화면 문구 대조. 2026-12-11 답(Q1 ~ Q64)에서 Tobe 화면을 UI처럼 고치기로 한 줄(앞 Q12 · Q13 · Q15 · Q21 · Q30 · Q33 ~ Q36 · Q45 · Q50 · Q51, 다시 물은 Q53 ~ Q64)을 이 작업으로 함. UI 파일은 고치지 않음.
@@ -303,7 +303,14 @@ started: 2026-12-11
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | Action · Plate 5 · 7 이름 Not Used | 「사용 안 함」 글자를 Not used로 (언어셋 LID-MAS-472, 요청자 답 Q62 · DS-0065) | Not Used → Not used | TI-STN-03-02-02-V #2 · M #1 · Case 1-2 · LI-STN-03-02-02 #2 | 언어셋 LID-MAS-472 · 요청자 답 (R032 Q62, 2026-12-11) · DS-0065 결정 (Plate 5 이름도 Not used) | O | O | |
-| C2 | 개수 줄 「Items 1,000」 + 오른쪽 노출 개수 「10 items」 (Common UX COMM-5-g 모양) | 「[10▾] of {전체} Items」 한 줄 (UI 모양, 이 화면들만. 노출 개수를 넘으면 Pagination) | Items {N} · {n} items → {n} of {N} Items | TI-STN-03-01 #3 · TI-STN-03-02 #3 · TI-STN-03-01-01 #1 · TI-STN-03-02-01 #1 · TI-STN-03-01-02 #6 | 요청자 확인 3 답 (2026-12-11, 이 화면들만 UI 모양) · LID-EVT-044 | X (T-IOS만) | O | |
+| C2 | 개수 줄 「Items 1,000」 + 오른쪽 노출 개수 「10 items」 (Common UX COMM-5-g 모양) | 「[10▾] of {전체} Items」 한 줄 (UI 모양, 이 화면들만. 노출 개수를 넘으면 Pagination) | Items {N} · {n} items → {n} of {N} Items | TI-STN-03-01 #3 · TI-STN-03-02 #3 · TI-STN-03-01-01 #1 · TI-STN-03-02-01 #1 · TI-STN-03-01-02 #6 | 요청자 확인 3 답 (2026-12-11, 이 화면들만 UI 모양) · LID-EVT-044. Popup 두 화면 · TI-STN-03-01-02는 노출 개수 Dropdown(1-1 · 6-1)과 Pagination(5 · 8) 추가, TI-STN-03-01-02 목록 14행 → 10행(1페이지) | X (T-IOS만) | O | |
+| C3 | 검색 영역 [Reset] 버튼 | 화면에서 제거, 확정 시 취소선 처리 예정 (요청 R032 Q53) | Reset → (없음) | TI-STN-03-02 #2-2 | 요청자 답 (R032 Q53) | X (T-IOS만) | O | |
+| C4 | 목록 상세 이동 열 머리 없음 | 머리 「Details」 추가 (요청 R032 Q55) | (없음) → Details | TI-STN-03-01 #5-6 · TI-STN-03-02 #5-6 · TI-STN-03-01-02 #5 · LI-STN-03-01 #4-5 · LI-STN-03-02 #4-5 · LI-STN-03-01-02 #5 | 요청자 답 (R032 Q55) | O | O | |
+| C5 | Process Guide 범위 값 뒤 단위 (sec) · (RCF) · (ºC) | 범위 값 숫자만 (요청 R032 Q56) | 0 ~ 3,600 (sec) → 0 ~ 3,600 · 0 ~ 20,000 (RCF) → 0 ~ 20,000 · 35 ~ 100 (ºC) → 35 ~ 100 | TI-STN-03-01-02-01-V #5 · M #2 · LI-STN-03-01-02-01 #3 | 요청자 답 (R032 Q56) | O | O | |
+| C6 | Process Setting No. 1 값 이름 Time (min) | Time (sec) (요청 R032 Q57) | Time (min) → Time (sec) | TI-STN-03-01-02-01-V #6 · LI-STN-03-01-02-01 #4 | 요청자 답 (R032 Q57) | O | O | |
+| C7 | Process Setting No. 4 온도 값 50 (ºC) | 50 ºC (요청 R032 Q58) | 50 (ºC) → 50 ºC | TI-STN-03-01-02-01-V #6 · LI-STN-03-01-02-01 #4 | 요청자 답 (R032 Q58) | O | O | |
+| C8 | Process(Dropdown) 이름표 없음 | No.마다 이름표 「Process」 추가 (요청 R032 Q60) | (없음) → Process | TI-STN-03-01-02-01-M #3 | 요청자 답 (R032 Q60) | X (T-IOS만) | O | |
+| C9 | Standby 표 Plate 칸 이름표 없음 | Plate 칸 이름표 「Plate」 추가 (요청 R032 Q61) | (없음) → Plate | TI-STN-03-02-02-V #2 · M #1 · LI-STN-03-02-02 #2 | 요청자 답 (R032 Q61) | O | O | |
 
 ## 검토 질의
 
