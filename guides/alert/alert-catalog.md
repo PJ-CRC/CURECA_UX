@@ -47,7 +47,7 @@
 | --- | --- | --- |
 | 1 | 관리 페이지가 같은 번호를 다른 문구에 써서 새 번호로 옮긴 항목. 화면 MD · 언어셋 · 반영 대기 · 정책서의 참조는 새 번호로 고침(2026-11-30). Figma tobe 페이지(Inventory · LIS Setting · Assay Pack)도 새 번호로 고침 | Alert_052 (예전 048, TI-STN-04-02-T), Alert_053 (예전 049) · Alert_054 (예전 050) (TI-IVT-06-T, LI-IVT-06-T), Alert_055 (예전 047, 반영 대기 TI-STN-05-R06 · 정책서 POL-ACC-002), Confirm_035 (예전 031, TI-STN-08-01) |
 | 2 | 화면 안에 적힌 문구가 관리 페이지와 다름 | Confirm_008 (Door Control 화면: "Do you want to continue? Finishing current task, then pausing…", 관리 페이지: "Unlock the door?") |
-| 3 | 관리 페이지에는 있지만 기존 작업방 화면에서 부르지 않음 (사용 화면 "없음") | Alert_019 (Confirm_012 선택 뒤에 따라 나옴). Alert_017도 기존 화면에는 없었으나 tobe 화면 TI-STN-04-01-T · 04-02-T에서 씀(Confirm_010 선택 뒤) |
+| 3 | 관리 페이지에는 있지만 기존 작업방 화면에서 부르지 않음 | Alert_017 · Alert_019 (Confirm_010 · Confirm_012 선택 뒤에 따라 나옴). tobe 화면 MD에서 그 Confirm 뒤에 부르는 화면을 사용 화면으로 적음 (2026-12-11) |
 | 4 | 빈 번호 | Alert 043, 044, Confirm 027. Alert 005 ~ 012, 024 ~ 030, 032 ~ 038과 Confirm 006, 021 ~ 025는 MS로 옮겨 이 카탈로그에서 비었음 |
 | 5 | CID가 없는 프레임에서만 부름 | Alert_021, 022, 023, Confirm_013, 014 (Dashboard "구동 프로세스" 프레임) |
 | 6 | V2.1.17 Revision에 적히지 않은 항목이 관리 페이지에 있음 | Alert_048, Alert_051 |
