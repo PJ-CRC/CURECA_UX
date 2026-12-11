@@ -18,7 +18,7 @@
 | LID-STN-009 |  | 사용 | 법인 검토 완료 | T/L | txt | Modified By | 수정자 | Bearbeiter | Modificado por | Modificado por | Modificato da | Modifié par |  | 테이블 컬럼 값 | Protocol Setting | TI-STN-03-01 / LI-STN-03-01 / TI-STN-03-02 / LI-STN-03-02 / TI-STN-03-01-01 / TI-STN-03-02-01 / TI-STN-03-01-02 / LI-STN-03-01-02 / TI-STN-03-01-02-01-V / TI-STN-03-01-02-01-M / LI-STN-03-01-02-01 / TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-010 |  | 사용 | 법인 검토 완료 | T/L | txt | Modified Date/Time | 수정 일시 | Änderungsdatum/-zeit | Data/Hora de Modificação | Fecha/Hora de Modificación | Data/Ora Modifica | Date/heure de modification |  | 일자 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-01 / LI-STN-03-01 / TI-STN-03-02 / LI-STN-03-02 / TI-STN-03-01-01 / TI-STN-03-02-01 / TI-STN-03-01-02 / LI-STN-03-01-02 / TI-STN-03-01-02-01-V / TI-STN-03-01-02-01-M / LI-STN-03-01-02-01 / TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-011 |  | 사용 | 법인 검토 완료 | T | txt | Copy | 복사 | Kopieren | Copiar | Copiar | Copia | Copier |  | 테이블 컬럼 값 | Protocol Setting | TI-STN-03-01 / TI-STN-03-02 |
-| LID-STN-012 |  | 사용 | 법인 검토 완료 | T/L | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 상세 보기 / 테이블 컬럼 값 | Protocol Setting |  |
+| LID-STN-012 |  | 사용 | 법인 검토 완료 | T/L | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 상세 보기 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-01 / TI-STN-03-02 / TI-STN-03-01-02 |
 | LID-STN-013 |  | 사용 | 법인 검토 완료 | T/L | txt | SG protocol | SG 프로토콜 | SG Protokoll | Protocolo SG | Protocolo SG | Protocollo SG | Protocole SG |  | 씨젠 프로토콜 배지 | Protocol Setting | TI-STN-03-01 / LI-STN-03-01 / TI-STN-03-02 / LI-STN-03-02 / TI-STN-03-01-01 / TI-STN-03-02-01 |
 | LID-STN-014 |  | 사용 | 법인 검토 완료 | T/L | txt | Applied | 적용됨 | Angewendet | Aplicado | Aplicado | Applicato | Appliqué |  | 항목 적용 여부 값 | Protocol Setting | TI-STN-03-01 / LI-STN-03-01 / TI-STN-03-02 / LI-STN-03-02 / TI-STN-03-01-01 / TI-STN-03-02-01 |
 | LID-STN-015 |  | 사용 | 법인 검토 완료 | T/L | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 검색 결과 없음 | Protocol Setting | TI-STN-03-01 / LI-STN-03-01 / TI-STN-03-02 / LI-STN-03-02 |
@@ -66,7 +66,7 @@
 | LID-STN-053 |  | 사용 | 법인 검토 완료 | T/L | txt | Volume(μL) | 용량 (μL) | Volumen(µL) | Volume(µL) | Volumen(µL) | Volume(µL) | Volume(µL) | LID-COM-TRM-199 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-054 |  | 사용 | 법인 검토 완료 | T/L | txt | Keep Temp.(˚C) | 유지 온도 (℃) | Keep Temp.(°C) | Keep Temp.(°C) | Keep Temp.(°C) | Temperatura di mantenimento(°C) | Temp. de conservation (°C) | LID-COM-TRM-200 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-055 |  | 사용 | 법인 검토 완료 | T/L | txt | Action | 동작 | Aktion | Ação | Acción | Azione | Action | LID-COM-TRM-201 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
-| LID-STN-056 |  | 사용 | 법인 검토 완료 | T/L | txt | Not use | 사용 안 함 | Nicht verwenden | Não usar | No usar | Non usare | Non utilisé | LID-COM-TRM-202 | Action 옵션 값 | Protocol Setting |  |
+| LID-STN-056 |  | 사용 | 법인 검토 완료 | T/L | txt | Not use | 사용 안 함 | Nicht verwenden | Não usar | No usar | Non usare | Non utilisé | LID-COM-TRM-202 | Action 옵션 값 | Protocol Setting | TI-STN-03-02-02-M |
 | LID-STN-057 |  | 사용 | 법인 검토 완료 | T/L | txt | For. | 정방향 | Vorwärts | Avanço | Avance | Avanti | Avant | LID-COM-TRM-203 | Action 옵션 값 | Protocol Setting | TI-STN-03-02-02-M |
 | LID-STN-058 |  | 사용 | 법인 검토 완료 | T/L | txt | For. U/D | 정방향 상/하 | Vorwärts Auf/Ab | Avanço Cima/Baixo | Avance Arriba/Abajo | Avanti Su/Giù | Avant Haut/Bas | LID-COM-TRM-204 | Action 옵션 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-059 |  | 사용 | 법인 검토 완료 | T/L | txt | Rev. | 역방향 | Rückwärts | Retrocesso | Retroceso | Indietro | Arrière | LID-COM-TRM-205 | Action 옵션 값 | Protocol Setting | TI-STN-03-02-02-M |
@@ -117,7 +117,7 @@
 | LID-STN-146 | ref | 사용 | 법인 검토 완료 | T/L | txt | No. | 번호 | Nr. | N.º | N.º | N. | N° |  | 테이블 컬럼 값 | Protocol Setting | LI-STN-03-01-02-01 / TI-STN-03-01-02-01-M / TI-STN-03-01-02-01-V |
 | LID-STN-482 |  | 사용 | 법인 검토 완료 | T/L | noun | MB | - | - | - | - | - | - | LID-COM-TRM-195 | 화면 2 (Plate Name) / 화면 1 (Plate Name) | Protocol Setting | LI-STN-03-02-02 / TI-STN-03-02-02-M / TI-STN-03-02-02-V |
 | LID-STN-483 |  | 사용 | 법인 검토 완료 | T/L | txt | Step | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
-| LID-EVT-022 | ref | 사용 | 법인 검토 완료 | T | btn | Reset | 초기화 | Zurücksetzen | Redefinir | Restablecer | Reimposta | Réinitialiser | LID-COM-BTN-001 | 초기화 버튼 | Protocol Setting | TI-STN-03-01-02-01-M / TI-STN-03-02 |
+| LID-EVT-022 | ref | 사용 | 법인 검토 완료 | T | btn | Reset | 초기화 | Zurücksetzen | Redefinir | Restablecer | Reimposta | Réinitialiser | LID-COM-BTN-001 | 초기화 버튼 | Protocol Setting | TI-STN-03-01-02-01-M |
 
 ## 변경 이력
 
