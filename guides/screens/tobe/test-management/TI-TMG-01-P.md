@@ -89,10 +89,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 - 유형 : Type 1 Number
 - 공통 UX 참고 : COMM-5-l
 
-**4  [Cancel] 버튼**
-- 클릭 시, 재전송 없이 Popup 닫힘
-
-**5  [Resend All] 버튼**
+**4  [Resend All] 버튼**
 - 리스트 대상 전체 항목(모든 페이지) 재전송
 - Checkbox 선택 여부와 무관
 - Default : 활성화 (재전송 대상이 없을 경우 비활성화)
@@ -100,7 +97,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
   - [Resend] 선택 시 → 전체 항목 LIS로 재전송 요청 & Alert 노출 : Alert_047
   - [Cancel] 선택 시 → Confirm 닫힘, 재전송하지 않음
 
-**6  [Resend Selected] 버튼**
+**5  [Resend Selected] 버튼**
 - 선택한 항목만 재전송
 - Default : 비활성화
 - 활성화 조건 : 1건 이상 선택된 경우
@@ -115,9 +112,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
-| 5 | Confirm | Confirm_031 | [Resend All] 선택 시 | Resend 선택 시 → 전체 항목 LIS로 재전송 요청 & Alert_047 노출 / Cancel 선택 시 → 변경 없음 |
-| 5 | Alert | Alert_047 | Confirm_031에서 [Resend] 선택 시 | OK 선택 시 → Alert 닫힘 & TI-TMG-01 리스트 갱신 |
-| 6 | Alert | Alert_047 | [Resend Selected] 선택 시 | OK 선택 시 → Alert 닫힘 & TI-TMG-01 리스트 갱신 |
+| 4 | Confirm | Confirm_031 | [Resend All] 선택 시 | Resend 선택 시 → 전체 항목 LIS로 재전송 요청 & Alert_047 노출 / Cancel 선택 시 → 변경 없음 |
+| 4 | Alert | Alert_047 | Confirm_031에서 [Resend] 선택 시 | OK 선택 시 → Alert 닫힘 & TI-TMG-01 리스트 갱신 |
+| 5 | Alert | Alert_047 | [Resend Selected] 선택 시 | OK 선택 시 → Alert 닫힘 & TI-TMG-01 리스트 갱신 |
 
 ## 화면 예시 글자
 
@@ -142,6 +139,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | Order Date | 화면 2 | LID-RUN-020 |
 | Start Date/Time | 화면 2 | LID-TMG-004 |
 | End Date/Time | 화면 2 | LID-TMG-005 |
-| Cancel | 화면 4 | LID-STN-021 |
-| Resend All | 화면 5 | LID-TMG-048 |
-| Resend Selected | 화면 6 | LID-TMG-049 |
+| Resend All | 화면 4 | LID-TMG-048 |
+| Resend Selected | 화면 5 | LID-TMG-049 |

@@ -231,14 +231,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 #### 3-1. [Import] 선택 시
 
 - Select Import Source / Choose where you want to load your file from<span style="color:red">.</span>
-- USB Drive : Imports from the connected USB drive
-- Configured Drive : Imports from the path set in System Settings
+- USB Drive : Imports from the connected USB drive<span style="color:red">.</span>
+- Configured Drive : Imports from the path set in System Settings<span style="color:red">.</span>
 
 #### 3-2. [Export] 선택 시
 
 - Select Export Destination / Choose where you want to save your file<span style="color:red">.</span>
-- USB Drive : Saves to the connected USB drive
-- Configured Drive : Saves to the path set in System Settings
+- USB Drive : Saves to the connected USB drive<span style="color:red">.</span>
+- Configured Drive : Saves to the path set in System Settings<span style="color:red">.</span>
 
 ## Alert · Confirm · Toast
 
@@ -295,10 +295,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | Select Import Source | 케이스 Case 3-1 | LID-TMG-012 |
 | Choose where you want to load your file from. | 케이스 Case 3-1 | LID-TMG-013 |
 | USB Drive | 케이스 Case 3-1 · 3-2 | LID-TMG-014 |
-| Imports from the connected USB drive | 케이스 Case 3-1 | LID-TMG-015 |
+| Imports from the connected USB drive. | 케이스 Case 3-1 | LID-TMG-015 |
 | Configured Drive | 케이스 Case 3-1 · 3-2 | LID-TMG-016 |
-| Imports from the path set in System Settings | 케이스 Case 3-1 | LID-TMG-017 |
+| Imports from the path set in System Settings. | 케이스 Case 3-1 | LID-TMG-017 |
 | Select Export Destination | 케이스 Case 3-2 | LID-TMG-018 |
 | Choose where you want to save your file. | 케이스 Case 3-2 | LID-TMG-019 |
-| Saves to the connected USB drive | 케이스 Case 3-2 | LID-TMG-020 |
-| Saves to the path set in System Settings | 케이스 Case 3-2 | LID-TMG-021 |
+| Saves to the connected USB drive. | 케이스 Case 3-2 | LID-TMG-020 |
+| Saves to the path set in System Settings. | 케이스 Case 3-2 | LID-TMG-021 |
