@@ -71,6 +71,11 @@
       "at": "2026-12-11T11:37:20+09:00",
       "text": "Q1 답대로 언어셋 번호를 바꿨고, R026 C2를 Q2로 올렸습니다. R027은 다시 「보류」로 답을 기다립니다.\n\n**Q1 반영**\n- `language-set/db/dashboard.md`에서 번호가 겹친 Dashboard 쪽 6줄을 LID-DAS-032 ~ 037에서 044 ~ 049로 바꿨습니다. 진행 Popup 4문장, GI-B(I) PC(048), rxns(049)입니다.\n- Dashboard (All)의 032 ~ 037과 Dashboard의 038 ~ 043은 그대로 두었습니다.\n- 바꾼 6줄은 `history.md` 항목 이력에 「변경 (ID 변경)」으로 남기고, `dashboard.md` 이력 표에도 한 줄 더했습니다.\n\n**Q2: LNB 맨 위 「TIOS」 · 「LIOS」를 언어셋에서 어떻게 다룰까요?**\n언어셋에는 하이픈 있는 T-IOS · L-IOS(연결 장비 이름)만 있고, LNB 맨 위 시스템 표시는 하이픈 없는 TIOS · LIOS입니다. Common UX 가이드도 둘을 나눠 적습니다.\n1. 로고로 보고 언어셋 대상에서 뺌 (추천: Information 화면 MD가 같은 자리를 「TIOS (로고)」로 적음)\n2. 언어셋 공통에 TIOS · LIOS 줄을 더함\n3. 화면을 T-IOS · L-IOS로 바꿈 (Common UX 가이드와 달라지니 논의 대상에 올려 결정을 받아야 함)\n\nQ2 답을 받으면 C3(Alert · Confirm은 범위 밖인지 확인), C4(화면 MD의 GI-B(I) PC 번호를 LID-DAS-048로 채움) 순서로 하나씩 묻겠습니다.",
       "cut": false
+    },
+    {
+      "at": "2026-12-11T11:37:50+09:00",
+      "text": "R027에서 Q2 답을 반영했고, R026 C3을 Q3으로 올렸습니다. 요청은 다시 「보류」로 답을 기다립니다.\n\n**Q2 반영**\n- 답대로 LNB 맨 위 TIOS · LIOS는 로고로 보고 언어셋 대상에서 뺐습니다. 고친 파일은 없고, R026 C2는 닫았습니다.\n\n**Q3: Dashboard Case 프레임의 Alert · Confirm 글자를 언어셋 대조에서 어떻게 볼까요?**\n- 화면의 Alert · Confirm 본문 9문장(Confirm_013 · 014, Alert_021 · 022 · 023 · 056)은 언어셋에는 없고 Alert 카탈로그에만 있습니다.\n- 카탈로그와 하나씩 대어 보니 대소문자와 마침표까지 9문장 모두 같았습니다.\n- 언어셋 README도 Alert · Confirm 글자는 언어셋으로 옮기지 않았다고 적어 두었습니다.\n\n고를 값:\n1. 범위 밖으로 보고 닫음 (추천: 카탈로그와 모두 같음)\n2. 언어셋에도 넣도록 논의 대상에 올림 (Dashboard만이 아니라 모든 화면에 걸려 언어셋 담당이 정해야 함)\n\nQ3 답을 받으면 마지막으로 C4를 묻고 이 요청을 닫겠습니다. C4는 TI-DAS · LI-DAS 화면 MD의 「화면 표기 글자」 표에서 비어 있는 GI-B(I) PC 칸을 LID-DAS-048로 채우는 일입니다.",
+      "cut": false
     }
   ],
   "work": "",
