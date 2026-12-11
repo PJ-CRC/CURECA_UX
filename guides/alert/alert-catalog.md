@@ -88,6 +88,8 @@
 
 ## 7. MS 카탈로그 (2026-12-03 다시 정리)
 
+> 관리 (2026-12-11부터): MS 카탈로그도 일반 메뉴와 같게 관리합니다. 화면 작업 3단계에서 카탈로그를 먼저 고치고(`flow/3-design.md` 4-3의 5), 5단계에서 Figma MS 섹션에 옮깁니다(`flow/5-done.md` 순서 8). 아래 12-03 · 12-11 내용은 Figma 섹션을 카탈로그로 옮겨 맞춘 기록입니다.
+
 기준은 Figma Alert / Confirm 페이지의 **MS Alert (Material Setup)** · **MS Confirm (Material Setup)** · **MS Toast (Material Setup)** 섹션(2026-12-03 업로드)입니다. 예전 Alert-ms · Confirm-ms 섹션은 잘못된 자료여서 페이지에서 빠졌고, 그 섹션에 맞췄던 2026-11-30 갱신(행 추가 · 문구 변경 · 삭제 표시)은 모두 버렸습니다.
 
 - [alert-catalog-ms.csv](alert-catalog-ms.csv)는 새 섹션 그대로 다시 썼습니다. MS_Alert 34개(사용 32 · 삭제 2), MS_Confirm 28개(모두 사용), 총 62행입니다.
