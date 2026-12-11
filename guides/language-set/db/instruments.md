@@ -18,7 +18,7 @@
 | LID-INS-006 |  | 사용 | 법인 검토 완료 | T/L | txt | Disconnected | 연결 끊김 | Getrennt | Desligado | Desconectado | Disconnesso | Déconnecté | LID-COM-SCD-022 | Module 연결 여부 | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T |
 | LID-DAS-022 | ref | 사용 | AI 번역 | T/L | txt | Ready | 준비 완료 | Bereit | Disponivel | Listo | Pronto | Prêt | LID-COM-SCD-014 | Module 구동 상태 | Instrument | TI-INS-01-T / LI-INS-01-T / LI-INS-01-P |
 | LID-DAS-023 | ref | 사용 | AI 번역 | T/L | txt | Running | 가동 중 | Läuft | Em Execução | En Ejecución | In Esecuzione | En cours | LID-COM-SCD-015 | Module 구동 상태 | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T / LI-INS-01-P |
-| LID-EVT-037 | ref | 사용 | AI 번역 | T/L | txt | Error | 오류 | Fehler | Erro | Error | Errore | Erreur | LID-COM-SCD-020 | Module 구동 상태 | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T / LI-INS-01-P |
+| LID-EVT-037 | ref | 사용 | 법인 검토 완료 | T/L | txt | Error | 오류 | Fehler | Erro | Error | Errore | Erreur | LID-COM-SCD-020 | Module 구동 상태 | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T / LI-INS-01-P |
 | LID-DAS-026 | ref | 사용 | AI 번역 | T/L | txt | Paused |  | Pausiert | Em Pausa | En Pausa | In Pausa | En pause | LID-COM-SCD-016 | Module 구동 상태 | Instrument | TI-INS-01-T / LI-INS-01-T / LI-INS-01-P |
 | LID-INS-029 |  | 사용 | AI 번역 | L | txt | Pausing |  | Wird pausiert | Pausando | Pausando | Pausa in Corso | Mise en pause | LID-COM-SCD-017 | Module 구동 상태 | Instrument | LI-INS-01-P |
 | LID-EVT-042 | ref | 사용 | AI 번역 | T/L | txt | Open | 열림 | Offen | Aberto | Abierto | Aperto | Ouvert | LID-COM-SCD-027 | 문 상태 | Instrument | TI-INS-01-T / LI-INS-01-T / LI-INS-01-P |
@@ -63,7 +63,7 @@
 | LID-INS-025 |  | 삭제 | 법인 검토 완료 | T/L | txt | Refrigerator | 냉장 | Kühlschrank | Frigorífico | Frigorífico | Frigorifero | Réfrigérateur | LID-COM-SCD-032 | 저장소 유형 값 | Instrument |  |
 | LID-INS-026 |  | 삭제 | 법인 검토 완료 | T/L | txt | Temp | 온도 | Temp. | Temp. | Temp. | Temp. | Temp. |  | 테이블 컬럼 값 | Instrument |  |
 | LID-INS-054 |  | 사용 | AI 번역 | T/L | txt | No item. |  | Kein Artikel. | Nenhum item. | Ningún elemento. | Nessun articolo. | Aucun article. |  | Storage 표 값 (보관 항목 없음) | Instrument | TI-INS-02-T / LI-INS-02-T |
-| LID-IVT-053 | ref | 사용 | 법인 검토 완료 | T/L | txt | Waste Bin/Bottle | - | - | - | - | - | - | LID-COM-TRM-044 | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-IVT-053 | ref | 사용 | AI 번역 | T/L | txt | Waste Bin/Bottle | - | - | - | - | - | - | LID-COM-TRM-044 | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-052 |  | 삭제 | AI 번역 | T/L | txt | Waste Status | 폐기 상태 | Abfallstatus | Estado dos Resíduos | Estado de Residuo | Stato Rifiuti | État des déchets |  | 테이블 컬럼 값 | Instrument |  |
 | LID-EVT-001 | ref | 사용 | 법인 검토 완료 | T/L | txt | Event History | 이벤트 이력 | Ereignisverlauf | Histórico de Eventos | Historial de Eventos | Cronologia Eventi | Historique des événements |  | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-EVT-011 | ref | 사용 | 법인 검토 완료 | T/L | txt | Description | 설명 | Beschreibung | Descrição | Descripción | Descrizione | Description |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T |
@@ -81,7 +81,7 @@
 | LID-INS-020 | ref | 삭제 | 법인 검토 완료 | T | txt | Device | 장비 | Gerät | Dispositivo | Dispositivo | Dispositivo | Appareil |  | Module - Device로 변경 | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-STN-021 | ref | 사용 | 법인 검토 완료 | T | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 취소 버튼 | Instrument | TI-INS-02-01-P / LI-INS-01-P |
 | LID-STN-020 | ref | 삭제 | 법인 검토 완료 | T | btn | Apply | 적용 | Übernehmen | Aplicar | Aplicar | Applica | Appliquer | LID-COM-BTN-012 | Save로 변경 | Instrument | TI-INS-02-01-P |
-| LID-STN-022 | ref | 사용 | AI 번역 | T | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 저장 버튼 | Instrument | TI-INS-02-01-P |
+| LID-STN-022 | ref | 사용 | 법인 검토 완료 | T | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 저장 버튼 | Instrument | TI-INS-02-01-P |
 | LID-RUN-011 | ref | 사용 | 법인 검토 완료 | T/L | btn | OK | 확인 | OK | OK | OK | OK | OK | LID-COM-BTN-010 | 확인 버튼 | Instrument | TI-INS-02-01-P / LI-INS-02-01-P / LI-INS-01-P |
 | LID-INS-048 |  | 삭제 | AI 번역 | T | txt | Changes saved. |  | Änderungen gespeichert. | Alterações guardadas. | Cambios guardados. | Modifiche salvate. | Modifications enregistrées. |  | 저장 완료 Toast | Instrument |  |
 | LID-INS-049 |  | 삭제 | AI 번역 | L | txt | This module is not installed on the system. |  | Dieses Modul ist im System nicht installiert. | Este módulo não está instalado no sistema. | Este módulo no está instalado en el sistema. | Questo modulo non è installato nel sistema. | Ce module n'est pas installé sur le système. |  | 미설치 모듈 안내 | Instrument |  |
@@ -109,7 +109,7 @@
 | LID-EVT-060 | ref | 사용 | 법인 검토 완료 | T | txt | CFX96 | - | - | - | - | - | - | LID-COM-TRM-029 |  | Instrument | TI-INS-02-01-P |
 | LID-INF-010 | ref | 사용 | AI 번역 | T/L | txt | Y | - | - | - | - | - | - | LID-COM-SCD-052 |  | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-INF-011 | ref | 사용 | AI 번역 | L | txt | N | - | - | - | - | - | - | LID-COM-SCD-053 |  | Instrument | LI-INS-02-01-P |
-| LID-IVT-010 | ref | 사용 | AI 번역 | T/L | title | Waste Bin/Bottle Status | Waste Bin/Bottle 상태 | Waste Bin/Bottle-Status | Estado do Waste Bin/Bottle | Estado del Waste Bin/Bottle | Stato Waste Bin/Bottle | État du Waste Bin/Bottle |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-IVT-010 | ref | 사용 | 법인 검토 완료 | T/L | title | Waste Bin/Bottle Status | Waste Bin/Bottle 상태 | Waste Bin/Bottle-Status | Estado do Waste Bin/Bottle | Estado del Waste Bin/Bottle | Stato Waste Bin/Bottle | État du Waste Bin/Bottle |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-055 |  | 사용 | 법인 검토 완료 | T/L | txt | Tip Waste Bin (Lower) |  | - | - | - | - | - | LID-COM-TRM-049 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-056 |  | 사용 | 법인 검토 완료 | T/L | txt | Film Waste Bin (Upper) |  | - | - | - | - | - | LID-COM-TRM-050 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-057 |  | 사용 | 법인 검토 완료 | T/L | txt | Film Waste Bin (Lower) |  | - | - | - | - | - | LID-COM-TRM-051 |  | Instrument | TI-INS-02-T / LI-INS-02-T |

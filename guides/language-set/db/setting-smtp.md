@@ -15,8 +15,8 @@
 | LID-STN-307 |  | 사용 | AI 번역 | T | txt | Port Number |  | Portnummer | Número da Porta | Número de Puerto | Numero Porta | Numéro de port |  | 필드 레이블 LIS Setting Port와 다름 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
 | LID-STN-308 |  | 사용 | AI 번역 | T | title | SMTP Authentication |  | SMTP-Authentifizierung | Autenticação SMTP | Autenticación SMTP | Autenticazione SMTP | Authentification SMTP |  | 영역 타이틀 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
 | LID-STN-309 |  | 사용 | AI 번역 | T | txt | Authentication Status |  | Authentifizierungsstatus | Estado da Autenticação | Estado de Autenticación | Stato Autenticazione | Statut d'authentification |  | 필드 레이블 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
-| LID-STN-073 | ref | 사용 | AI 번역 | T | txt | User ID | 사용자 ID | Benutzer-ID | ID do Utilizador | ID de Usuario | ID Utente | ID utilisateur |  | 필드 레이블 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
-| LID-LOG-005 | ref | 사용 | AI 번역 | T | txt | Password | 비밀번호 | Passwort | Senha | Contraseña | Password | Mot de passe |  | 필드 레이블 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
+| LID-STN-073 | ref | 사용 | 법인 검토 완료 | T | txt | User ID | 사용자 ID | Benutzer-ID | ID do Utilizador | ID de Usuario | ID Utente | ID utilisateur |  | 필드 레이블 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
+| LID-LOG-005 | ref | 사용 | 법인 검토 완료 | T | txt | Password | 비밀번호 | Passwort | Senha | Contraseña | Password | Mot de passe |  | 필드 레이블 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
 | LID-STN-310 |  | 사용 | AI 번역 | T | btn | Verify |  | Überprüfen | Verificar | Verificar | Verifica | Vérifier |  | 계정 검증 버튼 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
 | LID-STN-311 |  | 사용 | AI 번역 | T | txt | User ID and Password verified successfully. |  | Benutzer-ID und Passwort wurden erfolgreich überprüft. | ID do utilizador e senha verificados com sucesso. | ID de usuario y contraseña verificados correctamente. | ID utente e password verificati correttamente. | ID utilisateur et mot de passe vérifiés avec succès. |  | 계정 검증 성공 문구 | SMTP Setting | TI-STN-06 |
 | LID-STN-312 |  | 사용 | AI 번역 | T | txt | Invalid User ID or Password. Please check and try again. |  | Ungültige Benutzer-ID oder ungültiges Passwort. Bitte überprüfen Sie die Angaben und versuchen Sie es erneut. | ID do utilizador ou senha inválidos. Verifique e tente novamente. | ID de usuario o contraseña no válidos. Compruébelos e inténtelo de nuevo. | ID utente o password non validi. Controlla e riprova. | ID utilisateur ou mot de passe non valide. Vérifiez et réessayez. |  | 계정 검증 실패 문구 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
@@ -25,7 +25,7 @@
 | LID-STN-268 | ref | 사용 | AI 번역 | T | txt | None |  | Keine | Nenhum | Ninguno | Nessuno | Aucun |  | 보안 방식 옵션 값 LIS Setting 새 행 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
 | LID-STN-315 |  | 사용 | AI 번역 | T | txt | STARTTLS | - | - | - | - | - | - |  | 보안 방식 옵션 값 기술 용어 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
 | LID-STN-316 |  | 사용 | AI 번역 | T | txt | SSL/TLS | - | - | - | - | - | - |  | 보안 방식 옵션 값 기술 용어 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
-| LID-STN-022 | ref | 사용 | AI 번역 | T | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 저장 버튼 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
+| LID-STN-022 | ref | 사용 | 법인 검토 완료 | T | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 저장 버튼 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
 
 ## 변경 이력
 

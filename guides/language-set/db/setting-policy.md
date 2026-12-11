@@ -56,13 +56,13 @@
 | LID-STN-140 |  | 사용 | 법인 검토 완료 | T/L | txt | Dispense directly to the DWP | DWP에 직접 분주합니다. | Direkt in die DWP verteilen | Dispensar diretamente na DWP | Dispensar directamente en la DWP | Dispensa direttamente nella DWP | Distribuer directement dans la DWP |  |  | Policy Setting | TI-STN-01 / LI-STN-01 |
 | LID-STN-141 |  | 사용 | 법인 검토 완료 | T/L | txt | Standard Tube | - | - | - | - | - | - |  | 라디오 버튼명 | Policy Setting | TI-STN-01 / LI-STN-01 |
 | LID-STN-142 |  | 사용 | 법인 검토 완료 | T/L | txt | Dispense via a standard tube | standard tube를 거친 후 DWP에 분주합니다. | Über ein Standard-Tube dispensieren | Dispensar via standard tube | Dispensar mediante standard tube | Dispensa tramite standard tube | Distribuer via un standard tube |  |  | Policy Setting | TI-STN-01 / LI-STN-01 |
-| LID-STN-022 | ref | 사용 | AI 번역 | T | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 저장 버튼 | Policy Setting | TI-STN-01 |
+| LID-STN-022 | ref | 사용 | 법인 검토 완료 | T | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 저장 버튼 | Policy Setting | TI-STN-01 |
 | LID-RUN-044 | ref | 사용 | AI 번역 | T | title | Consumables |  | Verbrauchsmaterialien | Consumíveis | Consumibles | Materiali di Consumo | Consommables |  | 탭 명 | Policy Setting | TI-STN-01-01 |
 | LID-SPT-043 | ref | 사용 | AI 번역 | T | title | Reagents |  | Reagenzien | Reagentes | Reactivos | Reagenti | Réactifs |  | 탭 명 | Policy Setting | TI-STN-01-01 |
 | LID-STN-146 |  | 사용 | 법인 검토 완료 | T | txt | No. | 번호 | Nr. | N.º | N.º | N. | N° |  | 테이블 컬럼 값 | Policy Setting | TI-STN-01-01 |
 | LID-STN-147 |  | 사용 | 법인 검토 완료 | T | txt | Product Name | 제품명 | Produktname | Nome do Produto | Nombre del Producto | Nome Prodotto | Nom du produit |  | 테이블 컬럼 값 | Policy Setting | TI-STN-01-01 |
 | LID-STN-148 |  | 사용 | AI 번역 | T | txt | Quantity |  | Menge | Quantidade | Cantidad | Quantità | Quantité |  | 테이블 컬럼 값 | Policy Setting | TI-STN-01-01 |
-| LID-IVT-039 | ref | 사용 | AI 번역 | T | txt | Usage | 사용량 | Verwendung | Uso | Uso | Utilizzo | Utilisation |  | 테이블 컬럼 값. 사용 토글 | Policy Setting | TI-STN-01-01 |
+| LID-IVT-039 | ref | 사용 | 법인 검토 완료 | T | txt | Usage | 사용량 | Verwendung | Uso | Uso | Utilizzo | Utilisation |  | 테이블 컬럼 값. 사용 토글 | Policy Setting | TI-STN-01-01 |
 | LID-STN-149 |  | 사용 | 법인 검토 완료 | T | txt | Cost per Package | 패키지당 비용 | Kosten pro Packung | Custo por Embalagem | Coste por Paquete | Costo per Confezione | Coût par emballage |  | 테이블 컬럼 값 | Policy Setting | TI-STN-01-01 |
 | LID-STN-021 | ref | 삭제 | 법인 검토 완료 | T | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 취소 버튼 | Policy Setting |  |
 | LID-STN-020 | ref | 사용 | 법인 검토 완료 | T | btn | Apply | 적용 | Übernehmen | Aplicar | Aplicar | Applica | Appliquer | LID-COM-BTN-012 | 반영/적용 버튼 | Policy Setting | TI-STN-01-01 / TI-STN-01-02 |

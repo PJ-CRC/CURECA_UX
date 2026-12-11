@@ -14,8 +14,8 @@
 | LID-EVT-006 |  | 삭제 | 법인 검토 완료 | T/L | txt | Consumable |  | Verbrauchsmaterial | Consumível | Consumible | Materiale di Consumo | Consommable |  | 이벤트 타입 옵션 (디스크립션 옵션에 없음) | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-007 |  | 삭제 | 법인 검토 완료 | T/L | txt | Reagent |  | Reagenz | Reagente | Reactivo | Reagente | Réactif |  | 이벤트 타입 옵션 (디스크립션 옵션에 없음) | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-008 |  | 삭제 | 법인 검토 완료 | T/L | txt | Waste Bin/Bottle | - | Abfallbehälter | Contentor de resíduos | Contenedor/Botella de residuos | Contenitore | Bacs/Bouteilles à déchets | LID-COM-TRM-044 | 이벤트 타입 옵션 (디스크립션 옵션에 없음) | Event History | TI-EVT-P / LI-EVT-P |
-| LID-IVT-001 | ref | 사용 | AI 번역 | T/L | txt | Inventory | 재고 | Inventar | Inventário | Inventario | Inventario | Inventaire | LID-COM-MEN-017 | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
-| LID-SPT-022 | ref | 사용 | AI 번역 | T/L | txt | Sample | 검체 | Probe | Amostra | Muestra | Campione | Échantillon |  | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
+| LID-IVT-001 | ref | 사용 | 법인 검토 완료 | T/L | txt | Inventory | 재고 | Inventar | Inventário | Inventario | Inventario | Inventaire | LID-COM-MEN-017 | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
+| LID-SPT-022 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample | 검체 | Probe | Amostra | Muestra | Campione | Échantillon |  | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-009 |  | 사용 | 법인 검토 완료 | T/L | txt | System | 시스템 | System | Sistema | Sistema | Sistema | Système |  | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-010 |  | 사용 | 법인 검토 완료 | T/L | txt | Code | 코드 | Code | Código | Código | Codice | Code |  | 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-041 |  | 사용 | AI 번역 | T/L | txt | Event Code |  | Ereigniscode | Código do Evento | Código del Evento | Codice Evento | Code de l'événement |  | 테이블 구분 값 | Event History | TI-EVT-02-P / LI-EVT-02-P |
@@ -38,14 +38,14 @@
 | LID-STN-016 | ref | 사용 | 법인 검토 완료 | T/L | btn | Search | 검색 | Suchen | Pesquisar | Buscar | Cerca | Rechercher | LID-COM-BTN-002 | 검색 버튼 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-023 |  | 사용 | 법인 검토 완료 | T/L | btn | Export | 내보내기 | Exportieren | Exportar | Exportar | Esporta | Exporter | LID-COM-BTN-003 | 내보내기 버튼 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-024 |  | 사용 | AI 번역 | L | btn | Mark All as Closed | 종료 처리 | Alle als geschlossen markieren | Marcar Todos como Fechados | Marcar Todos como Cerrados | Segna Tutti come Chiusi | Tout marquer comme fermé |  | 일괄 Closed 처리 버튼 | Event History | LI-EVT-P |
-| LID-RUN-021 | ref | 사용 | AI 번역 | T/L | txt | Select a date | 날짜 선택 | Datum auswählen | Selecione uma data | Seleccione una fecha | Seleziona una data | Sélectionner une date |  | 캘린더 타이틀 | Event History | TI-EVT-P / LI-EVT-P |
-| LID-STA-015 | ref | 사용 | AI 번역 | T/L | txt | Sun | 일 | So | Dom | Dom | Dom | Dim |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
-| LID-STA-009 | ref | 사용 | AI 번역 | T/L | txt | Mon | 월 | Mo | Seg | Lun | Lun | Lun |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
-| LID-STA-010 | ref | 사용 | AI 번역 | T/L | txt | Tue | 화 | Di | Ter | Mar | Mar | Mar |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
-| LID-STA-011 | ref | 사용 | AI 번역 | T/L | txt | Wed | 수 | Mi | Qua | Mié | Mer | Mer |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
-| LID-STA-012 | ref | 사용 | AI 번역 | T/L | txt | Thu | 목 | Do | Qui | Jue | Gio | Jeu |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
-| LID-STA-013 | ref | 사용 | AI 번역 | T/L | txt | Fri | 금 | Fr | Sex | Vie | Ven | Ven |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
-| LID-STA-014 | ref | 사용 | AI 번역 | T/L | txt | Sat | 토 | Sa | Sáb | Sáb | Sab | Sam |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-RUN-021 | ref | 사용 | 법인 검토 완료 | T/L | txt | Select a date | 날짜 선택 | Datum auswählen | Selecione uma data | Seleccione una fecha | Seleziona una data | Sélectionner une date |  | 캘린더 타이틀 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-STA-015 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sun | 일 | So | Dom | Dom | Dom | Dim |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-STA-009 | ref | 사용 | 법인 검토 완료 | T/L | txt | Mon | 월 | Mo | Seg | Lun | Lun | Lun |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-STA-010 | ref | 사용 | 법인 검토 완료 | T/L | txt | Tue | 화 | Di | Ter | Mar | Mar | Mar |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-STA-011 | ref | 사용 | 법인 검토 완료 | T/L | txt | Wed | 수 | Mi | Qua | Mié | Mer | Mer |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-STA-012 | ref | 사용 | 법인 검토 완료 | T/L | txt | Thu | 목 | Do | Qui | Jue | Gio | Jeu |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-STA-013 | ref | 사용 | 법인 검토 완료 | T/L | txt | Fri | 금 | Fr | Sex | Vie | Ven | Ven |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
+| LID-STA-014 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sat | 토 | Sa | Sáb | Sáb | Sab | Sam |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-025 |  | 사용 | 법인 검토 완료 | T/L | btn | Done | 완료 | Fertig | Concluído | Listo | Fine | Terminé | LID-COM-BTN-017 | 캘린더 적용 버튼 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-018 |  | 삭제 | 법인 검토 완료 | T/L | txt | All Modules |  | Alle Module | Todos Módulos | Todos los módulos | Tutti i Moduli | Tous les modules |  | 옵션 선택 값 (All로 통일) | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-019 |  | 삭제 | 법인 검토 완료 | T/L | txt | All Status |  | Alle Status | Todos Estado | Todos los estados | Tutti gli Stati | Tous les états |  | 옵션 선택 값 (All로 통일) | Event History | TI-EVT-P / LI-EVT-P |
