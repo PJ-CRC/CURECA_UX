@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-144129",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T14:41:29+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Login_tobe(완료) - 대조중",
+  "frame": "TI-LOG",
+  "nodeId": "6032:90210",
+  "type": "",
+  "text": "Login 서브 타이틀 마침표 (Tobe · UI 문구 대조)",
+  "note": "UI 화면 14곳(TI · LI의 LOG · LOG-01-P · LOG-02-P · 1280 · Case)의 'Enter your ID and password to access page' 끝에 마침표를 더함. 안내 문구로 보고 UX가이드 4장 마침표 규칙 적용. 언어셋 LID-LOG-002도 같이 고침(표기 규칙), LID-LOG-029 CURECA™ 추가.",
+  "shot": "shots/daye_20261211-144129.jpg"
+}
