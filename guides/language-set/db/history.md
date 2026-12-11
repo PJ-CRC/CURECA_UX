@@ -4049,3 +4049,10 @@
 | 2026-12-11 |  | ref: LID-EVT-059 | Statistical Analysis | TI-STA-05-01 | 재사용 추가 |  | STARlet | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
 | 2026-12-11 |  | ref: LID-INS-058 | Statistical Analysis | TI-STA-05-01 | 재사용 추가 |  | Sealer | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
 | 2026-12-11 |  | ref: LID-EVT-060 | Statistical Analysis | TI-STA-05-01 | 재사용 추가 |  | CFX96 | 작업 기록 20261210-정다예-sa-instrument · 5단계 언어셋 반영 (Workbench R023) (DB 맞춤 CID 추가) | Claude (정다예) |
+| 2026-12-11 |  | LID-STN-384 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 변경 (표기 규칙) | File details | File Details | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) | Claude (최고관리자 작업) |
+| 2026-12-11 |  | LID-STN-361 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 변경 (표기 규칙) | File name | File Name | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) | Claude (최고관리자 작업) |
+| 2026-12-11 |  | LID-STN-361 | Assay Pack Setting | LI-STN-08-P | 재사용 추가 |  | File Name | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) (CID 추가) | Claude (최고관리자 작업) |
+| 2026-12-11 |  | LID-STN-363 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 변경 (표기 규칙) | File type | File Type | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) | Claude (최고관리자 작업) |
+| 2026-12-11 |  | LID-STN-363 | Assay Pack Setting | LI-STN-08-P | 재사용 추가 |  | File Type | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) (CID 추가) | Claude (최고관리자 작업) |
+| 2026-12-11 |  | LID-STN-370 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 변경 (표기 규칙) | Select Date Range | Select date range | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) | Claude (최고관리자 작업) |
+| 2026-12-11 |  | LID-STN-370 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 재사용 추가 |  | Select date range | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) (CID 추가) | Claude (최고관리자 작업) |
