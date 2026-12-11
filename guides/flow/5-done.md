@@ -66,7 +66,7 @@
      | `MS_Confirm_…` | UX-AI-TEST `Alert / Confirm` (`3837:3956`) | MS Confirm (Material Setup) [`5917:7738`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5917-7738) | [`5917:7739`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5917-7739) |
      | `MS_Toast_…` | UX-AI-TEST `Alert / Confirm` (`3837:3956`) | MS Toast (Material Setup) [`5917:8258`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5917-8258) | [`5917:8259`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5917-8259) |
 
-   - **고치는 범위:** 카탈로그에 새로 더한 줄은 표에 한 줄 더하고, 있던 줄은 "고친 카탈로그 줄"에 적힌 대로 고칩니다: Menu (CID) 칸에 이 작업 CID를 더하거나 빼고, 발생 조건 · 문구 · 버튼 · 버튼 동작을 고친 줄은 그 칸(Case · Message · Button · Note)을 카탈로그와 같게 바꿉니다.
+   - **고치는 범위:** "고친 카탈로그 줄"에 적힌 대로 고칩니다. 추가는 표에 한 줄 더하고, 사용처 변경은 Menu (CID) 칸에 이 작업 CID를 더하거나 빼고, 수정은 그 칸(Case · Message · Button · Note)을 카탈로그와 같게 바꿉니다. 삭제는 표에서 지우지 않고 그 줄 칸 글자를 모두 취소선으로 바꿉니다.
    - **새 줄은 기존 양식 그대로:** 표 맨 아래 줄을 복제해 그 바로 밑에 두고(코드 순서로 끼우지 않음), 줄 프레임 이름을 코드로 바꾼 뒤 칸마다 글자만 바꿉니다. 칸 · 폭 · 글꼴(Inter Regular 14) · 굵은 라벨 · 글머리는 복제한 줄 그대로 둡니다. 줄 높이는 글에 맞게 늘어나게 둡니다.
 
      | Figma 칸 | 카탈로그에서 옮길 것 | 적는 모양 |
@@ -132,5 +132,5 @@
 - "이 작업의 논의 대상" 표의 `결정`인 줄마다 논의 대상이 `종료`이고 6절 "반영"과 표의 "5단계 반영"이 채워져 있음. 표에 `논의 중`인 줄이 없음. `work`에 이 작업 기록 이름이 적힌 `논의 중` 논의 대상이 없음("후속 확인 필요" 줄은 남아도 됨)
 - "언어셋" 절의 줄마다 언어셋 원본에 반영됐고, 새로 만든 Language ID가 화면 MD "화면 표기 글자" 표에 채워져 있음
 - 이 작업에서 고친 화면마다 `screen-history.md` "이력" 표에 줄이 있음
-- "고친 카탈로그 줄"의 줄 가운데 순서 8 "반영할 곳" 표의 코드마다 `Figma 반영 (날짜)`가 있고, `Alert / Confirm` 페이지 그 섹션 표가 그 줄의 카탈로그 내용(새 줄 · 사용 화면 · 고친 칸)과 같음
+- "고친 카탈로그 줄"의 줄 가운데 순서 8 "반영할 곳" 표의 코드마다 `Figma 반영 (날짜)`가 있고, `Alert / Confirm` 페이지 그 섹션 표가 그 줄의 카탈로그 내용(추가 · 수정 · 사용처 변경 · 삭제 취소선)과 같음
 - 작업 기록 "요청자 확인"에 답이 비어 있는 줄이 없음
