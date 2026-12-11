@@ -4088,3 +4088,4 @@
 | 2026-12-11 |  | LID-IVT-080 | Inventory | LI-IVT-04-T-P | 재사용 추가 |  | LB Tub (Prep) | Tobe · UI 문구 대조 확정 (Run) · UI 팝업 제목 자리 품목 이름 (CID 추가) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-IVT-075 | Inventory | LI-IVT-04-T-P | 재사용 삭제 | GI-V IC |  | Tobe · UI 문구 대조 확정 (Run) · 팝업 예시 품목을 LB Tub (Prep)로 (UI 기준) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-EVT-015 | Event History | TI-EVT-P / LI-EVT-P | 추가 |  | Occurred Date | Event History Tobe · UI 문구 대조 확정 1번 (검색 영역 기간 필터 라벨, UI 기준) · 삭제 줄을 다시 씀 | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-RUN-003 | Run | LI-RUN-P | 변경 (표기 규칙) | Sample data load failed. | Sample Data Load Failed | Popup 영역 타이틀이라 단어마다 대문자 · 마침표 없음 (Alert 규칙 잘못 적용한 것 바로잡음, 정다예 지적) | Claude (정다예 요청) |
