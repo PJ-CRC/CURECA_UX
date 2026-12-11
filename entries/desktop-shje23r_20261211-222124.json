@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261211-222124",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T22:21:24+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방(Part.2)",
+  "page": "Test Management Ⓛ / Ⓣ",
+  "frame": "TI-TMG-01-P",
+  "nodeId": "9404:90276",
+  "type": "",
+  "text": "디스크립션 현행화 (AI 방 확정 화면 기준)",
+  "note": "2.1 2차. 2-1 노출 개수 드롭다운 문구를 지금 화면(10 ▼ of 98 Items)으로: 리스트 항목 10, 30, 50, 100 · Default 10 · 표기 줄 추가. 화면에 없는 [Cancel] 버튼 행(4) 지우고 [Resend All] 5 → 4, [Resend Selected] 6 → 5",
+  "shot": "shots/desktop-shje23r_20261211-222124.jpg"
+}
