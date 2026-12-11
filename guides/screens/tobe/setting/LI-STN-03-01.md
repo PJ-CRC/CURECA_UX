@@ -96,6 +96,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 표기 : YYYY-MM-DD hh:mm:ss
 
 **4-5  상세 화면 이동 버튼**
+- <span style="color:red">컬럼 이름 : Details</span>
 - 동작
   - 선택 시 [LI-STN-03-01-02] 화면으로 이동
 
@@ -168,3 +169,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | SG protocol | 화면 4-1 | LID-STN-013 |
 | Applied | 화면 4-2 | LID-STN-014 |
 | No results found. | 케이스 Case 1-1 | LID-STN-015 |
+| Details | 화면 4-5 (목록 머리) | |
