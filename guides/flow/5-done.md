@@ -54,15 +54,19 @@
 7. **화면 변경 이력:** 이 작업에서 고친 화면(CID)마다 `screen-history.md` "이력" 표에 줄을 더합니다(쓰는 법은 그 파일). 같은 작업에서 T · L 짝을 함께 고쳤으면 한 줄에 둘 다 적습니다.
    - 버전 · 바뀐 내용: 케이스 1은 4단계에서 정한 Ver과 작업 기록 "변경 확인" 표에서 `맞음`인 줄(업데이트 메모 `O` · `-` 모두). 케이스 2는 4단계에서 정한 Ver과 업데이트 메모 줄(`신규 화면`). 케이스 3은 버전 `-`와 `재설계 후 변경 내역` 메모 줄.
    - 근거: 작업 기록 이름과 순서 2에서 `반영 완료`로 바꾼 반영 대기 항목 ID.
-8. **Alert · Confirm 페이지:** 작업 기록 "이 작업이 남긴 것"의 "고친 카탈로그 줄"에 Alert · Confirm 코드가 있으면 아래 "반영할 곳"의 표에 반영합니다. 그 곳은 그 화면 작업의 작업 페이지가 아니어도 **이 순서에서만** 고칩니다(DS-0022). 다른 페이지 · 섹션은 읽기만 합니다.
-   - **반영할 곳:** 위치를 바꿀 때는 이 표만 고칩니다. 표에 없는 코드(Toast 등)는 이 순서에서 하지 않습니다.
+8. **Alert · Confirm 페이지:** 작업 기록 "이 작업이 남긴 것"의 "고친 카탈로그 줄"에 아래 표의 코드(Material Setup 포함)가 있으면 아래 "반영할 곳"의 표에 반영합니다. 그 곳은 그 화면 작업의 작업 페이지가 아니어도 **이 순서에서만** 고칩니다(DS-0022, Material Setup 섹션은 2026-12-11 사용자 결정으로 더함). 다른 페이지 · 섹션은 읽기만 합니다.
+   - **반영할 곳:** 위치를 바꿀 때는 이 표만 고칩니다. 표에 없는 코드는 이 순서에서 하지 않습니다.
 
      | 코드 | 페이지 | 섹션 | 표 프레임 |
      | --- | --- | --- | --- |
      | `Alert_…` | UX-AI-TEST `Alert / Confirm` (`3837:3956`) | Alert [`4180:32804`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4180-32804) | [`4180:32805`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4180-32805) |
      | `Confirm_…` | UX-AI-TEST `Alert / Confirm` (`3837:3956`) | Confirm [`4180:33205`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4180-33205) | [`4180:33206`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4180-33206) |
+     | `Toast_…` | UX-AI-TEST `Alert / Confirm` (`3837:3956`) | Toast [`5952:107`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5952-107) | [`5952:108`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5952-108) |
+     | `MS_Alert_…` | UX-AI-TEST `Alert / Confirm` (`3837:3956`) | MS Alert (Material Setup) [`5917:7133`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5917-7133) | [`5917:7134`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5917-7134) |
+     | `MS_Confirm_…` | UX-AI-TEST `Alert / Confirm` (`3837:3956`) | MS Confirm (Material Setup) [`5917:7738`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5917-7738) | [`5917:7739`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5917-7739) |
+     | `MS_Toast_…` | UX-AI-TEST `Alert / Confirm` (`3837:3956`) | MS Toast (Material Setup) [`5917:8258`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5917-8258) | [`5917:8259`](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5917-8259) |
 
-   - **고치는 범위:** 카탈로그에 새로 더한 줄을 표에 한 줄 더하고, 있던 줄은 Menu (CID) 칸에 이 작업 CID만 더합니다. 있던 줄의 다른 칸(Property · Case · Message · Button · Note)은 고치지 않습니다(바꿔야 하면 "요청자 확인"에 적음).
+   - **고치는 범위:** "고친 카탈로그 줄"에 적힌 대로 고칩니다. 추가는 표에 한 줄 더하고, 사용처 변경은 Menu (CID) 칸에 이 작업 CID를 더하거나 빼고, 수정은 그 칸(Case · Message · Button · Note)을 카탈로그와 같게 바꿉니다. 삭제는 표에서 지우지 않고 그 줄 칸 글자를 모두 취소선으로 바꿉니다.
    - **새 줄은 기존 양식 그대로:** 표 맨 아래 줄을 복제해 그 바로 밑에 두고(코드 순서로 끼우지 않음), 줄 프레임 이름을 코드로 바꾼 뒤 칸마다 글자만 바꿉니다. 칸 · 폭 · 글꼴(Inter Regular 14) · 굵은 라벨 · 글머리는 복제한 줄 그대로 둡니다. 줄 높이는 글에 맞게 늘어나게 둡니다.
 
      | Figma 칸 | 카탈로그에서 옮길 것 | 적는 모양 |
@@ -75,7 +79,8 @@
      | Note | 버튼 동작 | 버튼마다 글머리 한 줄: `OK 선택 시 → 해당 팝업 닫힘, …` |
      | Menu (CID) | 사용 화면 | `메뉴 (CID, CID)`: `Setting (TI-STN-05)` |
 
-   - **있던 줄의 사용 화면:** 같은 메뉴면 괄호 안에 ` · `가 아니라 `, `로 CID를 잇고(`Inventory (TI-IVT-06-T, LI-IVT-06-T)`), 다른 메뉴면 끝에 `, 메뉴 (CID)`를 덧붙입니다.
+   - **있던 줄의 사용 화면:** 같은 메뉴면 괄호 안에 ` · `가 아니라 `, `로 CID를 잇고(`Inventory (TI-IVT-06-T, LI-IVT-06-T)`), 다른 메뉴면 끝에 `, 메뉴 (CID)`를 덧붙입니다. 글이 칸보다 길어지면 줄 프레임 높이를 글 높이 + 24로 늘립니다.
+   - **Material Setup 표 · Toast 표:** 칸이 `ID | Property | Screen | Case | Messeage | Button | Note`(Toast는 Button 없음)입니다. Screen 칸에 카탈로그 "사용 화면"을 그대로(`LTG-01-01, LTG-02-02`), Toast Note 칸에 "확인할 점"(없으면 `-`)을 옮깁니다. 일반 메뉴 Toast 표는 Screen 자리가 `Menu (CID)`이고 위 표와 같은 모양(`Setting (TI-STN-08-P)`)으로 씁니다. 나머지는 위 표와 같게 씁니다.
    - **겹치지 않게:** 고치기 바로 전에 그 표를 다시 읽어 다른 작업이 그사이 더한 줄을 확인하고, 더하기 · 사용 화면 고치기를 한 번에 합니다. 같은 코드 줄이 이미 있으면 새로 더하지 않습니다. 표가 길어져 섹션 밖으로 나가면 섹션 높이만 늘립니다.
    - **남기기:** 고친 표 프레임을 요청 「완료」의 `frames`에 함께 넣어 변경 이력에 캡처가 남게 합니다. 작업 기록 "고친 카탈로그 줄"의 그 줄 끝에 `Figma 반영 (날짜)`를 적습니다.
 9. **모아 둔 질문이 있으면 묻습니다.** 절차 1번과 이 절차에서 생겨 답이 비어 있는 줄을 한 번에 보여 주고(`reference-rules/work-log.md` "요청자에게 보여 주는 법" 5번), 답을 "요청자 확인"에 기입한 뒤 답대로 걸려 있던 업데이트(순서 1 ~ 5 · 7 · 8)를 합니다. 없으면 묻지 않고 절차 3번으로 갑니다.
@@ -127,5 +132,5 @@
 - "이 작업의 논의 대상" 표의 `결정`인 줄마다 논의 대상이 `종료`이고 6절 "반영"과 표의 "5단계 반영"이 채워져 있음. 표에 `논의 중`인 줄이 없음. `work`에 이 작업 기록 이름이 적힌 `논의 중` 논의 대상이 없음("후속 확인 필요" 줄은 남아도 됨)
 - "언어셋" 절의 줄마다 언어셋 원본에 반영됐고, 새로 만든 Language ID가 화면 MD "화면 표기 글자" 표에 채워져 있음
 - 이 작업에서 고친 화면마다 `screen-history.md` "이력" 표에 줄이 있음
-- "고친 카탈로그 줄"의 Alert · Confirm 줄마다 `Figma 반영 (날짜)`가 있고, `Alert / Confirm` 페이지 그 섹션에 그 줄(새 줄) · 이 작업 CID(사용 화면)가 있음
+- "고친 카탈로그 줄"의 줄 가운데 순서 8 "반영할 곳" 표의 코드마다 `Figma 반영 (날짜)`가 있고, `Alert / Confirm` 페이지 그 섹션 표가 그 줄의 카탈로그 내용(추가 · 수정 · 사용처 변경 · 삭제 취소선)과 같음
 - 작업 기록 "요청자 확인"에 답이 비어 있는 줄이 없음

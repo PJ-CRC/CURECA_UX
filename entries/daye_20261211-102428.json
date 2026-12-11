@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-102428",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T10:24:28+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Alert / Confirm",
+  "frame": "Toast",
+  "nodeId": "5952:107",
+  "type": "",
+  "text": "일반 메뉴 Toast 섹션 만듦 (Toast_001 ~ 003)",
+  "note": "Alert / Confirm 페이지에 일반 메뉴 Toast 섹션을 MS Toast 섹션 양식으로 만들어 Confirm 섹션 오른쪽에 둠. 셋째 칸은 Menu (CID). Toast_001 · 002 (Assay Pack, Setting TI-STN-08 · 08-P), Toast_003 (System Setting, Setting TI-STN-02 · LI-STN-02, Instrument TI-INS-02-01-P), toast-catalog.csv와 같음.",
+  "shot": ""
+}

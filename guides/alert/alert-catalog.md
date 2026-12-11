@@ -8,7 +8,7 @@
 
 > Alert 체계 분리 (2026-11-03 결정): Material Setup은 나중에 별도 프로그램으로 쓰일 수 있어 Alert을 일반 메뉴와 나눔. Material Setup Alert은 MS_Alert_###, MS_Confirm_### 체계로 [alert-catalog-ms.csv](alert-catalog-ms.csv)에 두고, 이 카탈로그는 일반 메뉴만 다룸.
 
-> Toast (2026-11-19): Toast는 따로 둠. Material Setup은 `MS_Toast_###` 체계로 [toast-catalog-ms.csv](toast-catalog-ms.csv), 일반 메뉴는 [toast-catalog.csv](toast-catalog.csv). 칸은 Alert 카탈로그와 같은 이름이고 버튼 칸이 없음.
+> Toast (2026-11-19): Toast는 따로 둠. Material Setup은 `MS_Toast_###` 체계로 [toast-catalog-ms.csv](toast-catalog-ms.csv), 일반 메뉴는 [toast-catalog.csv](toast-catalog.csv)(Figma Toast 섹션 `5952:107`, 2026-12-11 만듦). 칸은 Alert 카탈로그와 같은 이름이고 버튼 칸이 없음.
 
 > Toast Property(등급) 기준 (2026-11-19, MS_Toast_001 ~ 018에서 읽어 냄): **Success** = 하던 일이 정상으로 끝났거나 처리됨을 알림(구성 · 적재 완료, 정상 스캔, 저장 · 적용). **Info** = 순서가 어긋났거나 다른 것을 스캔해 다음에 할 일을 안내함(○○보다 △△를 먼저 스캔, ○○ 외 항목 스캔, 교체됨).
 
@@ -87,6 +87,8 @@
 - 이전 문구는 각 행의 「확인할 점」에 적혀 있습니다. Figma 페이지에도 같은 문구가 적용됐습니다.
 
 ## 7. MS 카탈로그 (2026-12-03 다시 정리)
+
+> 관리 (2026-12-11부터): MS 카탈로그도 일반 메뉴와 같게 관리합니다. 화면 작업 3단계에서 카탈로그를 먼저 고치고(`flow/3-design.md` 4-3의 5), 5단계에서 Figma MS 섹션에 옮깁니다(`flow/5-done.md` 순서 8). 아래 12-03 · 12-11 내용은 Figma 섹션을 카탈로그로 옮겨 맞춘 기록입니다.
 
 기준은 Figma Alert / Confirm 페이지의 **MS Alert (Material Setup)** · **MS Confirm (Material Setup)** · **MS Toast (Material Setup)** 섹션(2026-12-03 업로드)입니다. 예전 Alert-ms · Confirm-ms 섹션은 잘못된 자료여서 페이지에서 빠졌고, 그 섹션에 맞췄던 2026-11-30 갱신(행 추가 · 문구 변경 · 삭제 표시)은 모두 버렸습니다.
 
