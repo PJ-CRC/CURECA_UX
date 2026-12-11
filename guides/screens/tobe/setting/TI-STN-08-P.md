@@ -61,13 +61,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 정의
   - 파일 종류별 JSON 순서대로 Reagent 정보 노출 (파일당 Reagent 1개)
 - 노출 항목
-  - File Info : File name(확장자 제외), File type, File Version, File Created Date/Time(YYYY-MM-DD hh:mm:ss), Active
+  - File Info : <span style="color:red">File Name</span>(확장자 제외), <span style="color:red">File Type</span>, File Version, File Created Date/Time(YYYY-MM-DD hh:mm:ss), Active
   - Import Info : Registered Date/Time(YYYY-MM-DD hh:mm:ss), User ID(service)
   - Reagent 정보 : 파일 종류별 항목 (아래 「파일 종류별 노출 항목」)
 - Active(Active · Inactive 태그)
   - Master : 최신 버전 강제 활성(Active 고정), [Active] · [Inactive] 버튼 미노출(변경 불가)
   - Pretreatment · Extraction · PCR : 최신 버전 등록 시 최신 버전 자동 활성, [Active] · [Inactive]로 변경 가능
-  - 같은 Reagent(File type · Product Name 동일)은 1개만 활성, 다른 버전을 Active로 바꾸면 기존 활성 버전은 Inactive로 전환
+  - 같은 Reagent(<span style="color:red">File Type</span> · Product Name 동일)은 1개만 활성, 다른 버전을 Active로 바꾸면 기존 활성 버전은 Inactive로 전환
   - 변경 후 하단 [Save] 선택 시 반영
 - 파일 종류별 노출 항목
   - Master : Product Name 「Master Info」, Test Group Info(표) → Sample Type Info(표) → Barcode Schema Info(스키마 탭 · 길이 · Expiration Date Segment 순서 · Segment 표) → Item Group Info(표) → PCR Reagent Socket Component Info(표 · Component ID · Type · Color Code)
@@ -118,7 +118,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 1-1. File type : Master
+#### 1-1. File Type : Master
 
 - Product Name은 「Master Info」로 노출 · 최신 버전 자동 활성 (활성 선택 불가)
 - Test Group Info · Sample Type Info · Barcode Schema Info · Item Group Info · PCR Reagent Socket Component Info
@@ -130,7 +130,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 2-1. File type : Pretreatment
+#### 2-1. File Type : Pretreatment
 
 - 구성품 없음 · 단일 Reagent
 - Reagent Basic Info · Barcode Info · Quantity Info · Storage Location
@@ -142,7 +142,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 3-1. File type : Extraction
+#### 3-1. File Type : Extraction
 
 - 구성품 2개 (LB Tub · MB Tube)
 - Reagent Basic Info · Barcode Info · 구성품 탭(Component)별 Basic · Barcode · Quantity · Storage
@@ -154,7 +154,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-#### 4-1. File type : PCR
+#### 4-1. File Type : PCR
 
 - 구성품 2개 (MOM · IC)
 - Reagent Basic Info(Test Item · Test Group ID · Test Target · Sample Type Mapping 표) · Barcode Info · Extraction Device Availability · 구성품 탭별 Barcode · Max Rxns · Quantity · Storage · PCR Socket Component(Type · Abbreviation · Socket Positions)
@@ -177,7 +177,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 | --- | --- | --- | --- |
 | - | 배경 목록 | TI-STN-08 기획 프레임과 같음 (기존 원본 10행 그대로) | 기존 원본 (As Is TI-STN-08-P 3288:235494) |
 | 2 | 선택 Row | Allplex™ GI-Bacteria(I) Assay · v5 · PCR · ap_pcr_gi-b1_v5 행 | 기존 원본 |
-| 3 | 패널 제목 | File details | 기존 원본 |
+| 3 | 패널 제목 | File Details | 기존 원본 |
 | 3 | File Info · Import Info | ap_pcr_gi-b1_v5 / PCR / v5 / 2026-10-06 15:32:09 / Active / 2026-10-07 12:13:44 / service | 기존 원본 |
 | 3 | Reagent Basic Info | Allplex™ GI-Bacteria(I) Assay / Allplex_GI-B1_Assay / GI-B1 / GI-B1 / TEST_GROUP_2 / GI / Y | `glossary/test-items.csv` GI-B1 (기존 원본과 같음) |
 | 3 | Test Target Names (7) | Sh/EI, Cam, Yer, Vib, CdB, Aer, Sal | `glossary/test-items.csv` GI-B1 (기존 원본과 같음) |
@@ -192,10 +192,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| File details | 화면 3 · 케이스 Case 1-1 ~ 4-1 | LID-STN-384 |
+| File Details | 화면 3 · 케이스 Case 1-1 ~ 4-1 | LID-STN-384 |
 | File Info | 화면 3 · 케이스 Case 1-1 ~ 4-1 | LID-STN-438 |
-| File name | 화면 3 · 케이스 Case 1-1 | LID-STN-361 |
-| File type | 화면 3 · 케이스 Case 1-1 | LID-STN-363 |
+| File Name | 화면 3 · 케이스 Case 1-1 | LID-STN-361 |
+| File Type | 화면 3 · 케이스 Case 1-1 | LID-STN-363 |
 | File Version | 화면 3 · 케이스 Case 1-1 | LID-STN-385 |
 | File Created Date/Time | 화면 3 · 케이스 Case 1-1 | LID-STN-386 |
 | Active | 화면 3 · 케이스 Case 1-1 ~ 4-1 | LID-STN-374 |
@@ -265,7 +265,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 | All | 화면 배경 목록 (TI-STN-08) | LID-EVT-003 |
 | Period | 화면 배경 목록 (TI-STN-08) | LID-STN-367 |
 | Registered Date | 화면 배경 목록 (TI-STN-08) | LID-STN-368 |
-| Select Date Range | 화면 배경 목록 (TI-STN-08) | LID-STN-370 |
+| Select date range | 화면 배경 목록 (TI-STN-08) | LID-STN-370 |
 | Active only | 화면 배경 목록 (TI-STN-08) | LID-STN-371 |
 | Reset | 화면 배경 목록 (TI-STN-08) | LID-EVT-022 |
 | Search | 화면 배경 목록 (TI-STN-08) | LID-STN-016 |
