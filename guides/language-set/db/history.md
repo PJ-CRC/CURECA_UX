@@ -4059,3 +4059,5 @@
 | 2026-12-11 |  | LID-STN-370 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 재사용 추가 |  | Select date range | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) (CID 추가) | Claude (최고관리자 작업) |
 | 2026-12-11 |  | LID-IVT-027 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 추가 |  | Fill Level | Tobe · UI 문구 대조 확정 (Inventory Waste 항목 이름) · 삭제 줄을 다시 씀 | Claude (최고관리자 요청) |
 | 2026-12-11 |  | LID-IVT-160 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 추가 |  | Prev | Tobe · UI 문구 대조 확정 (Inventory Status · Waste 페이지 이동) | Claude (최고관리자 요청) |
+| 2026-12-11 |  | LID-LOG-002 | Login | TI-LOG / LI-LOG | 변경 (표기 규칙) | Enter your ID and password to access page | Enter your ID and password to access page. | Tobe · UI 문구 대조 확정 (Login 서브 타이틀을 안내 문구로 봄, UX가이드 4장 마침표) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-LOG-029 | Login | TI-LOG / LI-LOG | 추가 |  | CURECA™ | Tobe · UI 문구 대조 확정 (Login 제품 이름) | Claude (정다예 요청) |
