@@ -17,8 +17,8 @@
 | LID-TMG-002 |  | 사용 | 법인 검토 완료 | T/L | txt | Date | 날짜 | Datum | Data | Fecha | Data | Date |  | 필터 레이블 | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-RUN-020 | ref | 사용 | 법인 검토 완료 | T/L | txt | Order Date | 오더 날짜 | Bestelldatum | Data do Pedido | Fecha de Solicitud | Data Ordine | Date de commande |  | 일자 옵션 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 / TI-TMG-01-P |
 | LID-TMG-003 |  | 사용 | 법인 검토 완료 | T/L | txt | Canceled Date | 취소 일자 | Stornierungsdatum | Data de Cancelamento | Fecha de Cancelación | Data di Annullamento | Date d'annulation |  | 일자 옵션 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 |
-| LID-TMG-004 |  | 사용 | 법인 검토 완료 | T/L | txt | Start Date/Time | 시작 일시 | Startdatum/-zeit | Data/Hora de Início | Fecha/Hora de Inicio | Data/Ora di Inizio | Date/heure de début |  | 일자 옵션 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 / TI-TMG-02 / LI-TMG-02 / TI-TMG-01-P |
-| LID-TMG-005 |  | 사용 | 법인 검토 완료 | T/L | txt | End Date/Time | 종료 일시 | Enddatum/-zeit | Data/Hora de Término | Fecha/Hora de Fin | Data/Ora di Fine | Date/heure de fin |  | 일자 옵션 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 / TI-TMG-02 / LI-TMG-02 / TI-TMG-01-P |
+| LID-TMG-004 |  | 사용 | 법인 검토 완료 | T/L | txt | Start Date/Time | 시작 일시 | Startdatum/-zeit | Data/Hora de Início | Fecha/Hora de Inicio | Data/Ora di Inizio | Date/heure de début |  | 일자 옵션 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 / TI-TMG-01-P |
+| LID-TMG-005 |  | 사용 | 법인 검토 완료 | T/L | txt | End Date/Time | 종료 일시 | Enddatum/-zeit | Data/Hora de Término | Fecha/Hora de Fin | Data/Ora di Fine | Date/heure de fin |  | 일자 옵션 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 / TI-TMG-01-P |
 | LID-TMG-006 |  | 사용 | 법인 검토 완료 | T/L | txt | Canceled | 취소됨 | Storniert | Cancelado | Cancelado | Annullato | Annulé |  | 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-TMG-008 |  | 사용 | 법인 검토 완료 | T/L | txt | All Products |  | Alle Produkte | Todos os Produtos | Todos los Productos | Tutti i Prodotti | Tous les produits |  | 1280 필터 패널 Product Dropdown 값 (1920은 All) | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-TMG-009 |  | 사용 | 법인 검토 완료 | T/L | txt | All Sample Types |  | Alle Probentypen | Todos os Tipos de Amostra | Todos los Tipos de Muestra | Tutti i Tipi di Campione | Tous les types d'échantillon |  | 1280 필터 패널 Sample Type Dropdown 값 (1920은 All) | Test Management | TI-TMG-01 / LI-TMG-01 |
@@ -61,18 +61,18 @@
 | LID-TMG-025 |  | 사용 | 법인 검토 완료 | T/L | txt | Remaining | 남음 | Verbleibend | Restante | Restante | Rimanente | Restant |  | Batch별 잔여 검사 시간 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-026 |  | 사용 | 법인 검토 완료 | T/L | txt | Elapsed | 경과 | Verstrichen | Decorrido | Transcurrido | Trascorso | Écoulé |  | 누적 검사 시간 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-027 |  | 사용 | 법인 검토 완료 | T/L | txt | Estimated Total | 예상 총 소요 시간 | Geschätzt gesamt | Total Estimado | Total Estimado | Totale Stimato | Total estimé |  | 총 예상 소요 시간 | Test Management | TI-TMG-02 / LI-TMG-02 |
-| LID-TMG-028 |  | 사용 | 법인 검토 완료 | T/L | txt | 00h 00m | 00시간 00분 | 00Std 00Min | 00h 00m | 00h 00m | 00h 00m | 00h 00m |  | 소요 시간 (숫자·단위 붙여 씀) | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-TMG-028 |  | 사용 | 법인 검토 완료 | T/L | txt | {h} h {m} m | 00시간 00분 | {h} Std {m} Min | {h} h {m} m | {h} h {m} m | {h} h {m} m | {h} h {m} m |  | 소요 시간 (숫자·단위 붙여 씀) | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-029 |  | 삭제 | 법인 검토 완료 | T/L | txt | Processed/Total |  | Verarbeitet/Gesamt | Processado/Total | Procesado/Total | Elaborato/Totale | Traité/Total |  | Processed, Total로 분리 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-DAS-017 | ref | 사용 | AI 번역 | T/L | txt | Processed |  | Verarbeitet | Processados | Procesados | Elaborati | Traités |  | 검사 종료 항목 수량 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T/L | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 검사 대상 항목 수량 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-030 |  | 사용 | 법인 검토 완료 | T/L | txt | Batch List | Batch 목록 | Batch-Liste | Lista de Batches | Lista de Batches | Elenco Batch | Liste des batchs |  | 영역 타이틀 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-031 |  | 사용 | 법인 검토 완료 | T/L | txt | Batch | - | - | - | - | - | - |  | 검사 수행 단위 | Test Management | TI-TMG-02 / LI-TMG-02 |
-| LID-TMG-032 |  | 삭제 | 법인 검토 완료 | T/L | txt | Start | 시작 | Start | Início | Inicio | Inizio | Début |  | 일자 정보 | Test Management |  |
-| LID-TMG-033 |  | 삭제 | 법인 검토 완료 | T/L | txt | End | 종료 | Ende | Fim | Fin | Fine | Fin |  | 일자 정보 | Test Management |  |
+| LID-TMG-032 |  | 사용 | 법인 검토 완료 | T/L | txt | Start | 시작 | Start | Início | Inicio | Inizio | Début |  | 일자 정보 | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-TMG-033 |  | 사용 | 법인 검토 완료 | T/L | txt | End | 종료 | Ende | Fim | Fin | Fine | Fin |  | 일자 정보 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-034 |  | 사용 | 법인 검토 완료 | T/L | txt | There are no tests in progress. | 진행 중인 검사가 없습니다. | Es sind keine Tests in Bearbeitung. | Não há testes em andamento. | No hay pruebas en curso. | Nessun test in corso. | Aucun test en cours. |  | 안내 문구 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-DAS-022 | ref | 사용 | AI 번역 | T/L | txt | Ready | 준비 완료 | Bereit | Disponivel | Listo | Pronto | Prêt | LID-COM-SCD-014 | CURECA 구동 상태 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-DAS-020 | ref | 사용 | AI 번역 | T/L | txt | Not Initialized | 초기화 필요 | Nicht initialisiert | Não Inicializado | No Inicializado | Non Inizializzato | Non initialisé | LID-COM-SCD-012 | CURECA 구동 상태 | Test Management | TI-TMG-02 / LI-TMG-02 |
-| LID-SPT-003 | ref | 사용 | 법인 검토 완료 | T/L | txt | Progress | 진행률 | Fortschritt | Progresso | Progreso | Avanzamento | Progression |  | 테이블 컬럼 값 / 탭 명 | Test Management | TI-TMG-02 / LI-TMG-02 |
+| LID-SPT-003 | ref | 삭제 | 법인 검토 완료 | T/L | txt | Progress | 진행률 | Fortschritt | Progresso | Progreso | Avanzamento | Progression |  | 테이블 컬럼 값 / 탭 명 | Test Management |  |
 | LID-SPT-024 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample Preparation | - | - | - | - | - | - | LID-COM-TRM-001 | 검사 단계명 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-SPT-025 | ref | 사용 | 법인 검토 완료 | T/L | txt | Nucleic Acid Extraction | - | - | - | - | - | - | LID-COM-TRM-002 | 검사 단계명 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-SPT-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | PCR Setup | - | - | - | - | - | - | LID-COM-TRM-003 | 검사 단계명 | Test Management | TI-TMG-02 / LI-TMG-02 |
