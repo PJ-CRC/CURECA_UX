@@ -25,11 +25,11 @@ started: 2026-12-11
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-11 | 요청자 확인 (2026-12-11) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-11 | 물을 것 없음 | |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-11 | 기계 검사 통과 (2026-12-11) | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 설계 시작 (2단계 물을 것 없음, 2026-12-11)
+이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록(C1) 보여 주고 답 기다림 (Workbench R028) (다시 읽을 곳: `flow/4-revise-verify.md` 절차 1번 / 작업 기록 "변경 확인")
 
 ## 요청
 
@@ -78,8 +78,8 @@ started: 2026-12-11
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 5. 대상 화면에서 찾은 고칠 점: 화면 MD 「화면 표기 글자」 표 Module Code · Unit Code 출처가 「케이스 Case 2-1」인데, Figma는 기획 프레임(화면 3)에 Module Code · Unit Code, 케이스 프레임(Case 2-1 ~ 4-1)에 Module Name · Unit Name | TI-STN-08-P · LI-STN-08-P 화면 표기 글자 | 3단계 | 3단계로 |
-| 2 | 5. 대상 화면에서 찾은 고칠 점: 화면 MD 머리말 `figma`가 없는 노드(3667-11462 · 3667-11469)를 가리킴 → 지금 기획 프레임 3851-73471 · 3851-74141 (「Assay Pack_tobe(완료)」 페이지) | TI-STN-08-P · LI-STN-08-P 머리말 | 3단계 | 3단계로 |
+| 1 | 5. 대상 화면에서 찾은 고칠 점: 화면 MD 「화면 표기 글자」 표 Module Code · Unit Code 출처가 「케이스 Case 2-1」인데, Figma는 기획 프레임(화면 3)에 Module Code · Unit Code, 케이스 프레임(Case 2-1 ~ 4-1)에 Module Name · Unit Name | TI-STN-08-P · LI-STN-08-P 화면 표기 글자 | 3단계 | 근거로 풀림 (Figma 기획 · 케이스 프레임 대조: 칸 이름이 화면 3 · Case 2-1 ~ 4-1에 있음 → 화면 MD 출처를 「화면 3 · 케이스 Case 2-1 ~ 4-1」로 고침, 2026-12-11) |
+| 2 | 5. 대상 화면에서 찾은 고칠 점: 화면 MD 머리말 `figma`가 없는 노드(3667-11462 · 3667-11469)를 가리킴 → 지금 기획 프레임 3851-73471 · 3851-74141 (「Assay Pack_tobe(완료)」 페이지) | TI-STN-08-P · LI-STN-08-P 머리말 | 3단계 | 근거로 풀림 (화면 MD 머리말 `figma`를 섹션 3851-73470 · 3851-74140으로 고침, 2026-12-11) |
 | 3 | 4. 요청과 기존 화면이 맞지 않는 곳: 칸 이름을 Name으로 바꾸면 값 예시(PlateSealing · ColdStorage, ConsumableStorage · Trolley)가 `glossary/module-units.csv`의 코드명이라 UI 표기(Plate Sealing · Cold Storage 등)로 바꿀지 | TI-STN-08-P · LI-STN-08-P #3 Storage Location Info | 2단계 | C1 |
 
 ## 대상 화면의 반영 대기 항목
@@ -132,6 +132,27 @@ started: 2026-12-11
 
 ## 설계
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Assay Pack File Details (TI-STN-08-P / LI-STN-08-P) | 1 | 1 | [TI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3851-73470) · [LI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3851-74140) | [TI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3851-73471) · [LI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3851-74141) | 그림 (2026-12-11) · 케이스 [TI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3851-73691) · [LI](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3851-74328) · 복제본 TI-STN-08-P-복제본 5991:24331 · LI-STN-08-P-복제본 5991:25366 |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+| 없음 (이번 작업은 기존 Card/List 인스턴스의 글자만 고침) | | | | | |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| 뒤 단계용 3: 칸 이름이 Name이 되면 값 예시를 UI 표기로 바꿀지 | `glossary/modules.csv` · `module-units.csv` UI 표기, `glossary/glossary.md` 위치 표기 규칙 → C1 (4단계에서 맞음 / 되돌림) |
+
+### 찾은 것
+- 직전 버전 빨간 표시 되돌림(케이스 1 4-2 · 4-3): 화면 MD TI-STN-08-P #2-1 · #3 · #3-1 · #4 · Alert 표 Confirm_029, Figma 패널 TI 화면 정보(화면 이름 · 경로) · #3 「미노출」, LI 화면 정보(화면 이름 · 경로)를 검정으로 (TI 화면 MD의 #2-1 · #3-1 · #4 빨간 글은 Figma 패널에서는 이미 검정이었음)
+- 기획 프레임의 Storage Location Info(PCR 구성품)는 패널 스크롤 영역 아래쪽이라 기획 프레임 화면에는 보이지 않음(글자만 고침). Case 4-1에서 보임
+- 사용자 확인 라벨 자리: TI #3은 오른쪽 · 왼쪽이 글자(File details · Import)를 가려 번호 표시 위에, LI #3은 왼쪽에 둠. 케이스 조각에는 번호 표시가 없어 노란 띠 조건 글 오른쪽 5px
+- 작업방: T 섹션이 복제본으로 길어져 L 줄(시스템 구분 · 기획 진행 표시 · LI 섹션)을 1866px 아래로 옮기고 메뉴 보드 · 차수 보드 높이를 L 줄 끝까지 늘림. 기획 진행 표시 날짜 `SB-Update : 2026.12.11 (작업 중)`
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
@@ -141,7 +162,8 @@ started: 2026-12-11
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Storage Location Info 값을 코드명으로 노출: Module PlateSealing · Unit ColdStorage (기획 프레임 · Case 4-1), Module ConsumableStorage · Unit Trolley (Case 2-1 · 3-1) | 값을 UI 표기로: Plate Sealing · Cold Storage, Consumable Storage · Trolley | - (값 예시, 언어셋 아님) | TI-STN-08-P · LI-STN-08-P #3 Storage Location Info (기획 프레임 · Case 2-1 ~ 4-1) | `glossary/modules.csv` · `module-units.csv` UI 표기, `glossary/glossary.md` 위치 표기 규칙 (칸 이름이 Module Name · Unit Name이 됨) | 같음 | - | |
+| C1 | Storage Location Info 값을 코드명으로 노출: Module PlateSealing · Unit ColdStorage (기획 프레임 · Case 4-1), Module ConsumableStorage · Unit Trolley (Case 2-1 · 3-1) | 값을 UI 표기로: Plate Sealing · Cold Storage, Consumable Storage · Trolley | - (값 예시, 언어셋 아님) | TI-STN-08-P · LI-STN-08-P #3 Storage Location Info (기획 프레임 · Case 2-1 ~ 4-1) | `glossary/modules.csv` · `module-units.csv` UI 표기, `glossary/glossary.md` 위치 표기 규칙 (칸 이름이 Module Name · Unit Name이 됨) | 같음 | O | |
+| C2 | Storage Location Info 칸 이름 Module Code · Unit Code (기획 프레임) | 칸 이름 Module Name · Unit Name (반영 대기 TI-STN-08-P-R03 · LI-STN-08-P-R02 값 그대로, 요건 1) | Module Code → Module Name · Unit Code → Unit Name | TI-STN-08-P · LI-STN-08-P #3 Storage Location Info · LID-STN-421 · LID-STN-422 | 반영 대기 TI-STN-08-P-R03 · LI-STN-08-P-R02, 언어셋 J204 | 같음 | O | 맞음 (기계 검사, 2026-12-11) |
 
 ## 검토 질의
 
