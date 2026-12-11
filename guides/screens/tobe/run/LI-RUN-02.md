@@ -185,7 +185,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
     - 예 : 101 → 2 Rack
 - 정책 참고 : POL-INV-003
 
-**3-7  [Item Details] 버튼**
+**3-7  [More] 버튼**
 - 정의 : 해당 Consumable의 개별 상세 정보를 확인할 수 있는 Popup 노출
 - 동작 : 클릭 시 Popup 노출 : <span style="color:red">LI-IVT-03-T-P</span>
 - 공통 UX 참고 : COMM-5-c
@@ -198,7 +198,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 **5  Capacity Tooltip**
 - Tooltip 내용
-  - Capacity : Shown only for fixed-capacity storage.
+  - [Capacity] Shown only for fixed-capacity storage.
   - Required Qty : Displays the additional quantity required based on current inventory.
   - Status : Status is determined by run availability.
     - Sufficient (enough stock).
@@ -251,18 +251,17 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 화면 제목 | Run Preparation | 기존 원본 (`Run_asis` LI-RUN-02 `3543:76660`) |
-| 1 (진행 상태) | 진행 상태 | STEP 1 Check Samples / STEP 2 Check Consumables (현재) / STEP 3 Check Reagents / STEP 4 Check Waste Bin/Bottle | 기존 원본, 공통 글자 규칙 |
+| 1 (진행 상태) | 진행 상태 | 1 Check Samples / 2 Check Consumables (현재) / 3 Check Reagents / 4 Check Waste Bin/Bottle | 기존 원본, 공통 글자 규칙 |
 | 1 | Chip | Insufficient 4 / Low 3 / Sufficient 2 | 기존 원본, `status-values.csv` 재고 상태 |
 | 2 | 좌측 카드 | 기존 원본 5장 그대로 (Plates · Tips(선택) · Tubes · Sealing Film · Stool Swab). 다른 카드 자리에 겹쳐 남아 있던 Tub 카드는 그리지 않음 | 기존 원본, `consumables.csv` |
 | 3 | 우측 카드 (Tips) | 기존 원본 3장 그대로 (1000 μL Tip · 300 μL Tip · Wide Bore Tip) / 11 rack → 11 racks / 300 μL Tip Storage(1) → 300 μL Tip Storage (1) | 기존 원본, `glossary/glossary.md` 표기 규칙 |
-| 5 · Case 1 | Tooltip | Capacity : Shown only for fixed-capacity storage. / Required Qty : Displays the additional quantity required based on current inventory. / Status : Status is determined by run availability. / Sufficient (enough stock). / Low (partial shortage). / Insufficient (no stock). | 기존 원본 케이스 `3543:79398`, 공통 글자 규칙 |
+| 5 · Case 1 | Tooltip | [Capacity] Shown only for fixed-capacity storage. / [Required Qty] Displays the additional quantity required based on current inventory. / [Status] Status is determined by run availability. / Sufficient (enough stock). / Low (partial shortage). / Insufficient (no stock). | 기존 원본 케이스 `3543:79398`, 공통 글자 규칙 |
 
 ## 화면 표기 글자
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Run Preparation | 화면 제목 | LID-RUN-012 |
-| STEP {n} | 화면 진행 상태 (n = 1 · 2 · 3 · 4) | LID-STN-063 |
 | Check Samples | 화면 진행 상태 | LID-RUN-013 |
 | Check Consumables | 화면 진행 상태 | LID-RUN-015 |
 | Check Reagents | 화면 진행 상태 | LID-RUN-016 |
@@ -281,7 +280,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Required Qty | 화면 2-3 · 3-6 | LID-RUN-031 |
 | Location | 화면 3-2 | LID-RUN-050 |
 | Capacity | 화면 3-4 | LID-IVT-022 |
-| Item Details | 화면 3-7 | LID-IVT-137 |
+| More | 화면 3-7 | LID-SPT-015 |
 | Shown only for fixed-capacity storage. | 케이스 Case 1-1 | LID-RUN-052 |
 | Displays the additional quantity required based on current inventory. | 케이스 Case 1-1 | LID-RUN-032 |
 | Status is determined by run availability. | 케이스 Case 1-1 | LID-RUN-053 |

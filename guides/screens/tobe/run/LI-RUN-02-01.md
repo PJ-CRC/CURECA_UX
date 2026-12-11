@@ -55,7 +55,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 **2  Pre-Treatment Protocol 리스트**
 - 정의 : Seegene에서 기본으로 제공하는 Protocol과 Protocol Setting 메뉴를 통해 사용자가 생성한 Protocol 리스트 노출
 - 정렬
-  - 1순위 고정 : <span style="color:red">SG protocol</span>(시스템 기본 Protocol)
+  - 1순위 고정 : <span style="color:red">Seegene Protocol</span>(시스템 기본 Protocol)
   - 2순위 고정 : 사용자 적용(Applied) Protocol
   - 그 외 리스트는 Modified Date/Time 기준 내림차순 정렬
 - Default : Protocol Setting 메뉴에서 Applied 된 Protocol Select 상태
@@ -67,7 +67,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 **2-1  컬럼 항목**
 - Protocol Name
-  - <span style="color:red">SG protocol</span>(시스템 기본 Protocol) 이름 정보
+  - <span style="color:red">Seegene Protocol</span>(시스템 기본 Protocol) 이름 정보, 이름 아래 SG protocol 라벨 노출
   - 그 외 : 사용자가 Protocol 생성 시 입력한 Protocol 이름 정보
 - Usage
   - 사용자가 Applied 설정한 Protocol 노출
@@ -83,7 +83,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 **3  Extraction Protocol 리스트**
 - 정의 : Seegene에서 기본으로 제공하는 Protocol과 Protocol Setting 메뉴를 통해 사용자가 생성한 Protocol 리스트 노출
 - 정렬
-  - 1순위 고정 : <span style="color:red">SG protocol</span>(시스템 기본 Protocol)
+  - 1순위 고정 : <span style="color:red">Seegene Protocol</span>(시스템 기본 Protocol)
   - 2순위 고정 : 사용자 적용(Applied) Protocol
   - 그 외 리스트는 Modified Date/Time 기준 내림차순 정렬
 - <span style="color:red">Default : Protocol Setting 메뉴에서 Applied 된 Protocol Select 상태</span>
@@ -95,7 +95,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 **3-1  컬럼 항목**
 - Protocol Name
-  - <span style="color:red">SG protocol</span>(시스템 기본 Protocol) 이름 정보 (고정)
+  - <span style="color:red">Seegene Protocol</span>(시스템 기본 Protocol) 이름 정보, 이름 아래 SG protocol 라벨 노출 (고정)
   - 그 외 : 사용자가 Protocol 생성 시 입력한 Protocol 이름 정보
 - Usage
   - 사용자가 Applied 설정한 Protocol 노출
@@ -133,9 +133,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 화면 제목 | Run Preparation | 기존 원본 (`Run_asis` LI-RUN-02-01 `3543:78975`) |
-| 1 | 진행 상태 | STEP 1 Check Samples / STEP 2 Check Test Protocol (현재) / STEP 3 Check Consumables / STEP 4 Check Reagents / STEP 5 Check Waste Bin/Bottle | 기존 원본, 공통 글자 규칙 |
-| 2 · 2-1 | Pre-Treatment 리스트 | 기존 원본 9행 그대로 (첫 행 Protocol Name만 Seegene Protocol → SG protocol, Applied · 선택) / 10행: Pre-Treatment Test Protocol II / - / Admin03 / 2026-03-24 10:24:56 (L-IOS 노출 개수 10개 고정) | 기존 원본, POL-TST-006 정의, 10행 지어 씀 (COMM-5-g) |
-| 3 · 3-1 | Extraction 리스트 | 기존 원본 9행 그대로 (첫 행 Protocol Name만 Seegene Protocol → SG protocol, 둘째 행 Extraction Test Protocol AA Applied · 선택) / 10행: Extraction Test Protocol II / - / Admin05 / 2026-03-24 10:24:56 (L-IOS 노출 개수 10개 고정) | 기존 원본, POL-TST-006 정의, 10행 지어 씀 (COMM-5-g) |
+| 1 | 진행 상태 | 1 Check Samples / 2 Check Test Protocol (현재) / 3 Check Consumables / 4 Check Reagents / 5 Check Waste Bin/Bottle | 기존 원본, 공통 글자 규칙 |
+| 2 · 2-1 | Pre-Treatment 리스트 | 기존 원본 9행 그대로 (첫 행 Protocol Name Seegene Protocol 그대로 + SG protocol 라벨 (Tobe · UI 문구 대조 2026-12-11), Applied · 선택) / 10행: Pre-Treatment Test Protocol II / - / Admin03 / 2026-03-24 10:24:56 (L-IOS 노출 개수 10개 고정) | 기존 원본, POL-TST-006 정의, 10행 지어 씀 (COMM-5-g) |
+| 3 · 3-1 | Extraction 리스트 | 기존 원본 9행 그대로 (첫 행 Protocol Name Seegene Protocol 그대로 + SG protocol 라벨 (Tobe · UI 문구 대조 2026-12-11), 둘째 행 Extraction Test Protocol AA Applied · 선택) / 10행: Extraction Test Protocol II / - / Admin05 / 2026-03-24 10:24:56 (L-IOS 노출 개수 10개 고정) | 기존 원본, POL-TST-006 정의, 10행 지어 씀 (COMM-5-g) |
 | 2 · 3 | Items | Items 26 | 기존 원본 |
 
 ## 화면 표기 글자
@@ -143,7 +143,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Run Preparation | 화면 제목 | LID-RUN-012 |
-| STEP {n} | 화면 1 (n = 1 ~ 5) | LID-STN-063 |
 | Check Samples | 화면 1 | LID-RUN-013 |
 | Check Test Protocol | 화면 1 | LID-RUN-014 |
 | Check Consumables | 화면 1 | LID-RUN-015 |
@@ -157,7 +156,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Usage | 화면 2-1 · 3-1 | LID-STN-008 |
 | Modified By | 화면 2-1 · 3-1 | LID-STN-009 |
 | Modified Date/Time | 화면 2-1 · 3-1 | LID-STN-010 |
-| SG protocol | 화면 2-1 · 3-1 (Protocol Name · Badge) | LID-STN-013 |
+| Seegene Protocol | 화면 2-1 · 3-1 (Protocol Name 첫 행) | LID-RUN-065 |
+| SG protocol | 화면 2-1 · 3-1 (라벨) | LID-STN-013 |
 | Applied | 화면 2-1 · 3-1 | LID-STN-014 |
 | Cancel | 화면 4 | LID-STN-021 |
 | Previous | 화면 5 | LID-RUN-027 |
