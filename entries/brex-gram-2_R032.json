@@ -34,7 +34,13 @@
     "free": true
   },
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-11T14:20:28+09:00",
+      "text": "R032는 질문을 남기고 「보류」로 두었습니다. 요청대로 읽기만 했고 Figma와 언어셋 DB는 고치지 않았습니다.\n\n- **비교한 화면**: Protocol Setting 페이지에서 Tobe(Section 1, TI-STN-03-01 ~ 03-02-02-M 화면과 케이스 조각)와 UI(T-IOS-Desgin의 Complete 화면 15개)를 같은 화면 ID끼리 짝지었습니다. Tobe에 LI- 화면이 없어 T · L 짝을 합친 줄은 없습니다.\n- **결과**: 다른 곳이 52줄입니다. 공통 GNB·LNB, 목록, 편집 팝업, Pre-Treatment 상세 목록, 프로토콜 상세 팝업, Extraction 상세의 6개 묶음으로 나눴습니다. 줄마다 `setting-protocol.md`·`common.md`의 「사용」 줄과 대조해 Language ID와 「Tobe와 같음 / UI와 같음 / 언어셋에 없음」을 붙였습니다.\n- **눈에 띄는 차이**:\n  - UI 편집 화면의 고르기 목록에 이탈리아어 「Trasferisci Soprannatante」가 들어가 있습니다(Q39).\n  - UI의 Extraction 상세 화면은 팝업 모양이고, 뒤 화면 제목이 「Pre-Treatment Protocol」로 나옵니다(Q41).\n  - UI 쪽 대소문자 차이가 여러 곳 있습니다. 예: `Modified by`, `Process guide`, `Operation conditions`.\n  - 「사용 안 함」 값이 Tobe는 `Not Used`(LID-MAS-472), UI는 `Not use`(LID-STN-056)로, 언어셋에 두 줄 다 있습니다(Q51).\n\n**보여 준 방식이 요청과 다른 점**\n- **위젯 대신 표**: 대화 안 위젯은 만들 수 없어 Workbench 답변 칸에 표로 보였습니다. 줄마다 Tobe · UI · 직접 가운데 하나를 고르고, 처음에는 모두 Tobe로 골라 두었습니다.\n- **묶음 버튼 없음**: 「모두 Tobe」·「모두 UI」 버튼은 없습니다. 답 칸에 `B 모두 UI`처럼 글로 적으면 됩니다. 「직접」도 `Q9: 직접 - 글자`처럼 글로 받습니다.\n- **캡처 대신 링크**: 자리가 헷갈릴 만한 줄(Q13·Q19·Q21·Q32~Q39·Q41·Q48)은 이미지를 넣지 못해 Tobe · UI 양쪽 Figma 링크로 대신했습니다.\n\n답이 오면 고른 글자대로 언어셋 DB와 항목 이력을 고칩니다. UI 파일은 손대지 않고, Tobe 화면을 고쳐야 하는 줄은 따로 모아 다시 묻습니다.",
+      "cut": false
+    }
+  ],
   "work": "",
   "handoff": null,
   "prevNote": null,
