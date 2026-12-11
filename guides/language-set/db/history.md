@@ -4105,3 +4105,10 @@
 | 2026-12-11 |  | ref: LID-LOG-009 | Information | TI-INF-03-02 | 변경 (CID 추가) |  | © Seegene Inc. All rights reserved. | Run Report Tobe · UI 문구 대조 확정 10번 (리포트 페이지 아래 저작권, UI 기준) | Claude (서보경 요청) |
 | 2026-12-11 |  | LID-INF-060 | Information | TI-INF-03-01 | 추가 |  | Filters | Run Report Tobe · UI 문구 대조 마지막 점검: UI 1280 목록(TI-TMG-01_filter_1280) 필터 버튼 글자가 언어셋에 없음. 우선 Run Report 기준으로 추가, 다른 1280 화면은 todo 5-14 | Claude (서보경 요청) |
 | 2026-12-11 |  | LID-STN-306 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 변경 (삭제 → 사용) |  | Server | SMTP Setting Tobe · UI 문구 대조 확정 2번: UI처럼 영역 타이틀 SMTP Server + 칸 레이블 Server (12-09 「화면에 없음」 삭제를 되돌림) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-RUN-017 | Test Management | TI-TMG-01 / LI-TMG-01 | 삭제 | Total Samples |  | Test Order Tobe · UI 문구 대조 확정 1번: 요약 라벨 Samples로 (UI 기준, LID-SPT-001) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-010 | Test Management | TI-TMG-01 / LI-TMG-01 | 삭제 | Total Products |  | Test Order Tobe · UI 문구 대조 확정 1번: 요약 라벨 Products로 (UI 기준, LID-STN-273). Sample Tracking ref 줄은 그대로 사용 | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-SPT-001 | Test Management | TI-TMG-01 / LI-TMG-01 | 재사용 추가 |  | Samples | Test Order Tobe · UI 문구 대조 확정 1번: 요약 라벨 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-STN-273 | Test Management | TI-TMG-01 / LI-TMG-01 | 재사용 추가 |  | Products | Test Order Tobe · UI 문구 대조 확정 1번: 요약 라벨 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-INF-060 | Test Management | TI-TMG-01 / LI-TMG-01 | 재사용 추가 |  | Filters | Test Order Tobe · UI 문구 대조 확정 9번: UI 1280 목록 필터 버튼 (todo 5-14) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-008 | Test Management | TI-TMG-01 / LI-TMG-01 | 변경 (삭제 → 사용) |  | All Products | Test Order Tobe · UI 문구 대조 확정 9번: UI 1280 필터 패널 Dropdown 값 (1920은 All 그대로) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-EVT-019 | Test Management | TI-TMG-01 / LI-TMG-01 | 변경 (삭제 → 사용) |  | All Status | Test Order Tobe · UI 문구 대조 확정 9번: UI 1280 필터 패널 Dropdown 값 (1920은 All 그대로) | Claude (정다예 요청) |
