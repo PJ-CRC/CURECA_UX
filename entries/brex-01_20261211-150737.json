@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-150737",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T15:07:37+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Dashboard Ⓛ / Ⓣ ",
+  "frame": "TI-ADS (2.1 2차 UI)",
+  "nodeId": "7959:771071",
+  "type": "",
+  "text": "Dashboard (All) UI 「Not Tested」 표기 맞춤 (2.1 2차)",
+  "note": "「Not tested」 → 「Not Tested」. TI-ADS 7959:771071 · 7847:109400 · TI-ADS_1280 8217:549609\n근거: 언어셋 LID-DAS-019, Dashboard (All) 최종 점검 (2026-12-11)",
+  "shot": ""
+}
