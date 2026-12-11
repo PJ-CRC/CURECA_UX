@@ -51,6 +51,7 @@ figma:
     - 선택된 개별 검사 항목별, 조회 기간 내 누적 검사 건수 각각 <span style="color:red">노출</span>
     - <span style="color:red">~~마스터 코드 순서에 따라 좌→우 고정 배치~~</span>
     - <span style="color:red">Common UX 정렬 규칙을 따르고, 규칙이 없는 항목은 오름차순으로 좌→우 배치</span>
+- 공통 UX 참고 : COMM-5-g
 - 정책 참고 : POL-STA-003, POL-STA-004
 
 **3  검사 건수 추이 통계 영역**
@@ -99,6 +100,7 @@ figma:
 - 포맷 (Format) : .csv
 - 포함 데이터
   - <span style="color:red">Legend</span> 설정값, 필터 조건, 테이블 집계 결과값 등 화면 내 <span style="color:red">노출</span>된 전체 데이터셋 포함
+- 공통 UX 참고 : COMM-5-c
 - 정책 참고 : POL-STA-003, POL-COM-006
 
 **6  통계 지표 정보**
@@ -109,6 +111,7 @@ figma:
   - 데이터 로딩 시 화면 노출
 - 노출 항목
   - Test Count, Test Ratio, Test TAT, Test Cost
+- 공통 UX 참고 : COMM-5-s
 - 정책 참고 : POL-STA-001, POL-STA-003
 - 케이스 참고 : TI-STA-01/Case > Case 2
 
@@ -128,7 +131,7 @@ figma:
   - Monthly ➔ Daily 전환 시 데이터 상속 및 최대 범위 제한
     - 기존 선택된 월의 시작월 1일부터 <span style="color:red">종료월 말일과 어제 중 이른 날짜까지로</span> 일자 범위를 자동 변환
     - 단, 변환된 일자 범위가 Daily 최대 조회 한도(3개월/90일<span style="color:red">, 종료일 포함</span>)를 초과할 경우, <span style="color:red">종료일</span>을 기준으로 역산하여 최대 3개월(90일) 범위로 기간 노출
-- 공통 UX 참고 : COMM-5-d
+- 공통 UX 참고 : COMM-5-d, COMM-5-h
 - 정책 참고 : POL-STA-002
 
 **6-2  통계 대상(검사 항목) 선택 영역 : Legend**
@@ -146,7 +149,7 @@ figma:
     - Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen
 - 정렬 (노출 항목)
   - <span style="color:red">Common UX 정렬 규칙을 따르고, 규칙이 없는 항목은 오름차순</span>
-- 공통 UX 참고 : COMM-4-a
+- 공통 UX 참고 : COMM-4-a, COMM-5-f, COMM-5-q, COMM-5-s
 - 정책 참고 : POL-STA-003
 - 케이스 참고 : TI-STA-01/Case > Case 3, TI-STA-01/Case > Case 4
 
@@ -154,6 +157,7 @@ figma:
 - <span style="color:red">Default : Chart 선택</span>
 - Chart 선택 시 꺾은선 그래프로 <span style="color:red">노출</span>
 - Table 선택 시 표로 <span style="color:red">노출</span>
+- 공통 UX 참고 : COMM-5-s
 - 정책 참고 : POL-STA-001
 - 화면 참고 : TI-STA-01-01, TI-STA-01-02
 
