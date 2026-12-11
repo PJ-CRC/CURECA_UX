@@ -71,7 +71,7 @@
 | LID-SPT-018 | ref | 사용 | 법인 검토 완료 | T/L | txt | Barcode | 바코드 | Barcode | Código de Barras | Código de Barras | Codice a Barre | Code-barres |  | 바코드 컬럼·플레이스홀더 | Inventory | TI-IVT-03-T-P / LI-IVT-03-T-P / TI-IVT-04-T-P / LI-IVT-04-T-P / TI-IVT-06-T / LI-IVT-06-T |
 | LID-IVT-047 |  | 사용 | AI 번역 | T/L | txt | Location In Storage |  | Position im Speicher | Localização no armazenamento | Ubicación en el almacenamiento | Posizione nel deposito | Emplacement dans le stockage |  | Popup 컬럼 | Inventory | TI-IVT-03-T-P / LI-IVT-03-T-P / TI-IVT-04-T-P / LI-IVT-04-T-P |
 | LID-IVT-048 |  | 사용 | AI 번역 | T/L | txt | Inbound Date |  | Eingangsdatum | Data de Entrada | Fecha de Entrada | Data di Ingresso | Date d'entrée |  | Popup 컬럼 | Inventory | TI-IVT-03-T-P / LI-IVT-03-T-P / TI-IVT-04-T-P / LI-IVT-04-T-P |
-| LID-EVT-039 | ref | 사용 | 법인 검토 완료 | T/L | btn | Close | 닫기 | Schließen | Fechar | Cerrar | Chiudi | Fermer | LID-COM-BTN-009 | Popup 닫기 | Inventory | TI-IVT-03-T-P / LI-IVT-03-T-P / TI-IVT-04-T-P / LI-IVT-04-T-P |
+| LID-EVT-039 | ref | 사용 | 법인 검토 완료 | T/L | btn | Close | 닫기 | Schließen | Fechar | Cerrar | Chiudi | Fermer | LID-COM-BTN-009 | Popup 닫기 | Inventory | TI-IVT-03-T-P / TI-IVT-04-T-P |
 | LID-RUN-049 | ref | 사용 | AI 번역 | T/L | txt | Reagents Type |  | Reagenztyp | Tipo de reagentes | Tipo de reactivos | Tipo di reagenti | Type de réactifs |  | 공정별 필터 라벨 | Inventory | TI-IVT-04-T / LI-IVT-04-T |
 | LID-RUN-048 | ref | 사용 | AI 번역 | T/L | title | Pretreatment Reagents |  | Vorbehandlungsreagenzien | Reagentes de Pré-tratamento | Reactivos de Pretratamiento | Reagenti di Pretrattamento | Réactifs de prétraitement |  | 시약 카드 제목 | Inventory | TI-IVT-04-T / LI-IVT-04-T |
 | LID-RUN-058 | ref | 사용 | AI 번역 | T/L | txt | Expired reagents are discarded or returned unused, depending on the instrument. |  | Abgelaufene Reagenzien werden je nach Gerät verworfen oder unbenutzt zurückgegeben. | Os reagentes expirados são descartados ou devolvidos sem utilização, dependendo do instrumento. | Los reactivos caducados se desechan o se devuelven sin usar, según el instrumento. | I reagenti scaduti vengono eliminati o restituiti inutilizzati, a seconda dello strumento. | Les réactifs expirés sont éliminés ou retournés inutilisés, selon l'instrument. |  | 유효기간 만료 안내 | Inventory | TI-IVT-04-T / LI-IVT-04-T |
@@ -102,7 +102,7 @@
 | LID-EVT-022 | ref | 사용 | 법인 검토 완료 | T/L | btn | Reset | 초기화 | Zurücksetzen | Redefinir | Restablecer | Reimposta | Réinitialiser | LID-COM-BTN-001 | 초기화 버튼 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
 | LID-STN-016 | ref | 사용 | 법인 검토 완료 | T/L | btn | Search | 검색 | Suchen | Pesquisar | Buscar | Cerca | Rechercher | LID-COM-BTN-002 | 검색 버튼 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
 | LID-EVT-023 | ref | 사용 | 법인 검토 완료 | T/L | btn | Export | 내보내기 | Exportieren | Exportar | Exportar | Esporta | Exporter | LID-COM-BTN-003 | 내보내기 버튼 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
-| LID-STN-006 | ref | 사용 | 법인 검토 완료 | T/L | txt | Items | 항목 | Einträge | Itens | Elementos | Elementi | Éléments |  | 목록 총 개수 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
+| LID-STN-006 | ref | 사용 | 법인 검토 완료 | T/L | txt | Items | 항목 | Einträge | Itens | Elementos | Elementi | Éléments |  | 목록 총 개수 | Inventory | TI-IVT-06-T / LI-IVT-06-T / LI-IVT-03-T-P / LI-IVT-04-T-P |
 | LID-IVT-038 |  | 사용 | 법인 검토 완료 | T/L | txt | Item Type | 항목 유형 | Artikeltyp | Tipo de Item | Tipo de Elemento | Tipo di Articolo | Type d'article |  | 소모품·시약 컬럼 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
 | LID-IVT-039 |  | 사용 | 법인 검토 완료 | T/L | txt | Usage | 사용량 | Verwendung | Uso | Uso | Utilizzo | Utilisation |  | 사용량 컬럼 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
 | LID-IVT-040 |  | 사용 | 법인 검토 완료 | T/L | txt | Date/Time | 날짜/시간 | Datum/Zeit | Data/Hora | Fecha/Hora | Data/Ora | Date/heure |  | 일자 컬럼 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
@@ -151,7 +151,7 @@
 | LID-IVT-077 |  | 사용 | 법인 검토 완료 | T/L | txt | RP-V IC | - | - | - | - | - | - | LID-COM-TRM-139 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-078 |  | 사용 | 법인 검토 완료 | T/L | txt | STI-12 IC | - | - | - | - | - | - | LID-COM-TRM-152 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / LI-IVT-02-T |
 | LID-IVT-079 |  | 사용 | 법인 검토 완료 | T/L | txt | LB Tub | - | - | - | - | - | - | LID-COM-TRM-115 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
-| LID-IVT-080 |  | 사용 | 법인 검토 완료 | T/L | txt | LB Tub (Prep) | - | - | - | - | - | - | LID-COM-TRM-108 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
+| LID-IVT-080 |  | 사용 | 법인 검토 완료 | T/L | txt | LB Tub (Prep) | - | - | - | - | - | - | LID-COM-TRM-108 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T / LI-IVT-04-T-P |
 | LID-IVT-081 |  | 사용 | 법인 검토 완료 | T/L | txt | Saline Tub | - | - | - | - | - | - | LID-COM-TRM-107 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-082 |  | 사용 | 법인 검토 완료 | T/L | txt | ASL Standard Tube | - | - | - | - | - | - | LID-COM-TRM-104 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-083 |  | 사용 | 법인 검토 완료 | T/L | txt | PBS Standard Tube | - | - | - | - | - | - | LID-COM-TRM-102 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-02-T / TI-IVT-04-T / TI-IVT-06-T / LI-IVT-02-T / LI-IVT-04-T / LI-IVT-06-T |
@@ -208,7 +208,7 @@
 | LID-IVT-134 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} rack) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-135 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} sets) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-136 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} socket) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-03-T / LI-IVT-02-T / LI-IVT-03-T |
-| LID-IVT-137 |  | 사용 | AI 번역 | T/L | title | Item Details |  | Artikeldetails | Detalhes do item | Detalles del artículo | Dettagli articolo | Détails de l'article |  | Popup 제목 / 버튼 | Inventory | TI-IVT-03-T / TI-IVT-03-T-P / TI-IVT-04-T / TI-IVT-04-T-P / LI-IVT-03-T / LI-IVT-03-T-P / LI-IVT-04-T / LI-IVT-04-T-P |
+| LID-IVT-137 |  | 사용 | AI 번역 | T/L | title | Item Details |  | Artikeldetails | Detalhes do item | Detalles del artículo | Dettagli articolo | Détails de l'article |  | Popup 제목 / 버튼 | Inventory | TI-IVT-03-T / TI-IVT-03-T-P / TI-IVT-04-T / TI-IVT-04-T-P / LI-IVT-03-T / LI-IVT-04-T |
 | LID-IVT-138 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} sockets) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / LI-IVT-03-T |
 | LID-IVT-139 |  | 사용 | AI 번역 | T/L | txt | {n} DWPs |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T |
 | LID-IVT-140 |  | 사용 | AI 번역 | T/L | txt | {n} racks |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / LI-IVT-03-T |
