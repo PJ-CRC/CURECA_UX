@@ -67,7 +67,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 **2-1  컬럼 항목**
 - Protocol Name
-  - <span style="color:red">Seegene Protocol</span>(시스템 기본 Protocol) 이름 정보, 이름 아래 SG protocol 라벨 노출
+  - <span style="color:red">Seegene Protocol</span>(시스템 기본 Protocol) 이름 정보
   - 그 외 : 사용자가 Protocol 생성 시 입력한 Protocol 이름 정보
 - Usage
   - 사용자가 Applied 설정한 Protocol 노출
@@ -95,7 +95,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 
 **3-1  컬럼 항목**
 - Protocol Name
-  - <span style="color:red">Seegene Protocol</span>(시스템 기본 Protocol) 이름 정보, 이름 아래 SG protocol 라벨 노출 (고정)
+  - <span style="color:red">Seegene Protocol</span>(시스템 기본 Protocol) 이름 정보 (고정)
   - 그 외 : 사용자가 Protocol 생성 시 입력한 Protocol 이름 정보
 - Usage
   - 사용자가 Applied 설정한 Protocol 노출
