@@ -1,0 +1,13 @@
+{
+  "rev": "20261211-095537_anjongbeom-ui-macbookair-2-local-31",
+  "by": "Claude",
+  "reqBy": "안종범",
+  "at": "2026-12-11T09:55:37+09:00",
+  "note": "언어셋 › 8. SecureUploader-v1.96-261028 (서식): 새 엑셀(v2.47_261210)로 덮어씀",
+  "base": "20261125-150835_anjongbeom-ui-macbookair-2-local-8",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "req": "언어셋 › 표지-STAgora-언어셋: 이게 언어셋 최신 버전이야. 이 버전으로 기준데이터 내 언어셋을 overwrite해줘.",
+  "jobId": "J280",
+  "file": "language-set/sheet11.styles.json",
+  "orig": true
+}
