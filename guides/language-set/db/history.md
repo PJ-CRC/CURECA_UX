@@ -4095,3 +4095,5 @@
 | 2026-12-11 |  | LID-RUN-002 | Run | LI-RUN-P | 변경 (Type) | title | txt | Popup 안내 문구는 txt (정다예 확인) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-RUN-004 | Run | LI-RUN-P | 변경 (Type) | title | txt | Popup 안내 문구는 txt (정다예 확인) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-RUN-006 | Run | LI-RUN-P | 변경 (Type) | title | txt | Popup 안내 문구는 txt (정다예 확인) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-STN-022 | Event History | LI-EVT-01-P | 재사용 추가 |  | Save (삭제 → 사용) | Event History UI ↔ UX 점검 5번 (Notes 편집 상태의 Save 버튼, UI 기준) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-STN-021 | Event History | LI-EVT-01-P | 재사용 추가 |  | Cancel (삭제 → 사용) | Event History UI ↔ UX 점검 5번 (Notes 편집 상태의 Cancel 버튼, UI 기준) | Claude (서보경 요청) |

@@ -63,8 +63,8 @@
 | LID-EVT-034 |  | 사용 | 법인 검토 완료 | L | txt | Enter action details | 조치 내용을 입력하십시오. | Maßnahmendetails eingeben | Detalhes da ação | Introduzca los detalles de la acción | Dettagli azione | Détails de l'action |  | 플레이스홀더 | Event History | LI-EVT-01-P |
 | LID-EVT-035 |  | 사용 | AI 번역 | L | txt | {n}/{max} Characters | 0/n자 | {n}/{max} Zeichen | {n}/{max} Caracteres | {n}/{max} Caracteres | {n}/{max} Caratteri | {n}/{max} caractères |  | 최대 글자 수 표기 | Event History | LI-EVT-01-P |
 | LID-EVT-036 |  | 사용 | 법인 검토 완료 | T/L | btn | List | 목록 | Liste | Lista | Lista | Elenco | Liste |  | 목록 이동 버튼 | Event History | TI-EVT-01-P / LI-EVT-01-P |
-| LID-STN-021 | ref | 삭제 | 법인 검토 완료 | L | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 메모 취소 버튼 | Event History | LI-EVT-01-P |
-| LID-STN-022 | ref | 삭제 | 법인 검토 완료 | L | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 메모 저장 버튼 | Event History | LI-EVT-01-P |
+| LID-STN-021 | ref | 사용 | 법인 검토 완료 | L | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 메모 취소 버튼 | Event History | LI-EVT-01-P |
+| LID-STN-022 | ref | 사용 | 법인 검토 완료 | L | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 메모 저장 버튼 | Event History | LI-EVT-01-P |
 | LID-INS-018 | ref | 사용 | 법인 검토 완료 | T/L | title | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | Popup 타이틀 | Event History | TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-039 |  | 사용 | 법인 검토 완료 | T/L | btn | Close | 닫기 | Schließen | Fechar | Cerrar | Chiudi | Fermer | LID-COM-BTN-009 | 닫기 버튼 | Event History | TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-040 |  | 사용 | 법인 검토 완료 | T/L | btn | View Details | 상세 보기 | Details anzeigen | Ver Detalhes | Ver Detalles | Visualizza Dettagli | Voir les détails |  | 상세 보기 버튼 | Event History | TI-EVT-02-P / LI-EVT-02-P |
