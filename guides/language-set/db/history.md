@@ -6,7 +6,7 @@
 
 | 버전 | 날짜 | 내용 | 작성자 |
 | --- | --- | --- | --- |
-|  | 2026-12-11 | 원본 정리 (Claude): 재사용(`ref`) 줄의 검증 상태를 같은 ID의 원본 줄(재사용 아님 · 사용)과 같게 맞춤 194건 (AI 번역 → 법인 검토 완료 186 · 법인 검토 완료 → AI 번역 8, 메뉴 파일 20개). ref 줄은 원본의 글자 · 번역을 그대로 쓰므로 검증 상태도 원본을 따름(요청자 결정). 법인 검토(v0.06) 뒤 영어가 바뀐(`변경`) ID 99개는 원본 · ref 줄 모두 이미 AI 번역이라 그대로. 원본 줄이 `삭제`뿐인 ref 6줄(LID-STN-116 · LID-SPT-043 · LID-EVT-044)은 손대지 않음 | 서보경 |
+|  | 2026-12-11 | 원본 정리 (Claude): 재사용(`ref`) 줄의 검증 상태를 같은 ID의 원본 줄(재사용 아님 · 사용)과 같게 맞춤 194건 (AI 번역 → 법인 검토 완료 186 · 법인 검토 완료 → AI 번역 8, 메뉴 파일 20개). ref 줄은 원본의 글자 · 번역을 그대로 쓰므로 검증 상태도 원본을 따름(요청자 결정). 법인 검토(v0.06) 뒤 영어가 바뀐(`변경`) ID 99개는 원본 · ref 줄 모두 이미 AI 번역이라 그대로. 원본 줄이 `삭제`뿐인 ref 6줄은 tobe 화면 MD로 다시 보고: LID-STN-116(Information TI-INF-03-02에서 씀)은 Information ref 줄을 원본으로 올리고 검증 상태는 삭제된 원본(글자 · 번역 같음)의 법인 검토 완료를 따름, LID-SPT-043(Inventory 12개 화면 · TI-STN-01-01에서 씀)은 Inventory ref 줄을 원본으로 올리고 Policy Setting은 ref로 둠, LID-EVT-044는 쓰는 화면이 없어(그 화면들은 Items LID-STN-006을 씀) 그대로 둠 | 서보경 |
 | v0.06 | 2026-11-19 | 모듈·유닛 명칭 변경<br>A 시트 미번역 용어 추가: 적재 기물, 시약 구성품 정보<br>문장 속 미번역 용어 영어 유지<br>Material Setup 문구를 화면 설계서·디자인 기준으로 수정<br>법인 검토 표시(A열) 추가<br>원본 반영 (2026-11-19, Claude): A열에 추가 · 변경 표시가 있는 줄의 검증 상태를 `AI 번역`으로 (법인 검토 완료 → AI 번역 68건: 목록 55 · 공통 13). `검토`만 붙은 줄은 법인 번역에서 미번역 용어만 영어로 돌린 것이라 그대로 둠 | 하승현 |
 | v0.05 | 2026-11-17 | 2026.11.13 기준 화면 반영 (목록 시트 재작성)<br>추가·변경 항목 다국어 AI 번역 (법인 검토 전) | 하승현 |
 | v0.04 | 2026-10-07 | v2.0 개발사 공유에 따른 텍스트 수정 | 하승현 |
@@ -4059,5 +4059,7 @@
 | 2026-12-11 |  | LID-STN-370 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 재사용 추가 |  | Select date range | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) (CID 추가) | Claude (최고관리자 작업) |
 | 2026-12-11 |  | LID-IVT-027 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 추가 |  | Fill Level | Tobe · UI 문구 대조 확정 (Inventory Waste 항목 이름) · 삭제 줄을 다시 씀 | Claude (최고관리자 요청) |
 | 2026-12-11 |  | LID-IVT-160 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 추가 |  | Prev | Tobe · UI 문구 대조 확정 (Inventory Status · Waste 페이지 이동) | Claude (최고관리자 요청) |
-| 2026-12-11 |  | LID-LOG-002 | Login | TI-LOG / LI-LOG | 변경 (표기 규칙) | Enter your ID and password to access page | Enter your ID and password to access page. | Tobe · UI 문구 대조 확정 (Login 서브 타이틀을 안내 문구로 봄, UX가이드 4장 마침표) | Claude (정다예 요청) |
-| 2026-12-11 |  | LID-LOG-029 | Login | TI-LOG / LI-LOG | 추가 |  | CURECA™ | Tobe · UI 문구 대조 확정 (Login 제품 이름) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 번역 수정 (German) | Tür-Steuerung | Door-Steuerung | Dashboard ref 줄이 v0.06 법인 검토 번역(Door 미번역) 이전 값으로 남아 있어 원본 LID-INS-007(Instrument) 번역에 맞춤 (요청자 확인: Door만 씀) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 번역 수정 (Portuguese) | Controlo da Porta | Controlo da Door | Dashboard ref 줄이 v0.06 법인 검토 번역(Door 미번역) 이전 값으로 남아 있어 원본 LID-INS-007(Instrument) 번역에 맞춤 (요청자 확인: Door만 씀) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 번역 수정 (Spanish) | Control de Puerta | Control de Door | Dashboard ref 줄이 v0.06 법인 검토 번역(Door 미번역) 이전 값으로 남아 있어 원본 LID-INS-007(Instrument) 번역에 맞춤 (요청자 확인: Door만 씀) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 번역 수정 (French) | Contrôle de la door | Contrôle de la Door | Dashboard ref 줄이 v0.06 법인 검토 번역(Door 미번역) 이전 값으로 남아 있어 원본 LID-INS-007(Instrument) 번역에 맞춤 (요청자 확인: Door만 씀) | Claude (서보경 요청) |
