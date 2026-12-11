@@ -14,7 +14,7 @@ policies: [POL-STA-001, POL-STA-002, POL-STA-003 · DS-0063, POL-STA-004, POL-CO
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=6059-22585
 ---
 # TI-STA-01-02 Test Count - Table
 
