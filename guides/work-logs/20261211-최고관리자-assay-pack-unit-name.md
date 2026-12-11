@@ -164,6 +164,7 @@ started: 2026-12-11
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | Storage Location Info 값을 코드명으로 노출: Module PlateSealing · Unit ColdStorage (기획 프레임 · Case 4-1), Module ConsumableStorage · Unit Trolley (Case 2-1 · 3-1) | 값을 UI 표기로: Plate Sealing · Cold Storage, Consumable Storage · Trolley | - (값 예시, 언어셋 아님) | TI-STN-08-P · LI-STN-08-P #3 Storage Location Info (기획 프레임 · Case 2-1 ~ 4-1) | `glossary/modules.csv` · `module-units.csv` UI 표기, `glossary/glossary.md` 위치 표기 규칙 (칸 이름이 Module Name · Unit Name이 됨) | 같음 | O | 맞음 (2026-12-11) |
 | C2 | Storage Location Info 칸 이름 Module Code · Unit Code (기획 프레임) | 칸 이름 Module Name · Unit Name (반영 대기 TI-STN-08-P-R03 · LI-STN-08-P-R02 값 그대로, 요건 1) | Module Code → Module Name · Unit Code → Unit Name | TI-STN-08-P · LI-STN-08-P #3 Storage Location Info · LID-STN-421 · LID-STN-422 | 반영 대기 TI-STN-08-P-R03 · LI-STN-08-P-R02, 언어셋 J204 | 같음 | O | 맞음 (기계 검사, 2026-12-11) |
+| C3 | 패널 타이틀 File details, File Info 항목명 File name · File type (기획 프레임 · Case 1-1 ~ 4-1, 케이스 이름 「File type : …」 포함), 배경 목록 기간 Placeholder Select Date Range (기획 프레임) | 공통 글자 규칙대로 File Details · File Name · File Type · Select date range (디스크립션 3 노출 항목 글자도 함께) | File details → File Details · File name → File Name · File type → File Type · Select Date Range → Select date range | TI-STN-08-P · LI-STN-08-P #3 (기획 프레임 · Case 1-1 ~ 4-1) · 배경 목록 · LID-STN-384 · 361 · 363 · 370 | 요청자 확인 8의 답 (UX가이드 4장 공통 글자 규칙) | 같음 | O | 맞음 (2026-12-11) |
 
 ## 검토 질의
 
@@ -179,7 +180,8 @@ started: 2026-12-11
 | 4 | 2026-12-11 | 1단계 · 절차 5 (질문 7) | 위 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | 요건 1 | | 이대로 진행 (2단계로) (2026-12-11) |
 | 5 | 2026-12-11 | 4단계 · 절차 3 (언제) | 최종으로 UX 확정을 할지 | 요건 1 | | 확정 (2026-12-11) |
 | 6 | 2026-12-11 | 4단계 · 절차 3 순서 3 | UI 작업 줄 (추천 대상: 화면 표기 글자 · 값이 바뀜) | 요건 1 · TI-STN-08-P · LI-STN-08-P #3 · LID-STN-421 · 422 | | 대상 아님 (2026-12-11) |
-| 7 | 2026-12-11 | 4단계 · 절차 3 순서 3 | 이번 작업의 Ver | TI-STN-08-P · LI-STN-08-P | | |
+| 7 | 2026-12-11 | 4단계 · 절차 3 순서 3 | 이번 작업의 Ver | TI-STN-08-P · LI-STN-08-P | | 현재 버전 유지 - TI 0.4.0 · LI 0.1.0 그대로 (2026-12-11) |
+| 8 | 2026-12-11 | 4단계 · 절차 4 순서 1 (Q8, 화면이 규칙과 다름) | 공통 글자 규칙과 다른 화면 글자 4개를 규칙대로 고칠지: 패널 타이틀 File details → File Details, File Info 항목명 File name → File Name · File type → File Type, 배경 목록 기간 Placeholder Select Date Range → Select date range | TI-STN-08-P · LI-STN-08-P #3 · 배경 목록 · LID-STN-384 · 361 · 363 · 370 | | 규칙대로 고침 (2026-12-11) → C3. 같은 글자를 쓰는 목록 화면 TI-STN-08 · LI-STN-08은 반영 대기 |
 
 ## 이 작업의 논의 대상
 
