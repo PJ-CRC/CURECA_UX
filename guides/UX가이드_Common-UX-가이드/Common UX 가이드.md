@@ -726,7 +726,9 @@ Common UX 페이지의 **P-Components (PC)**(`1801:15821`, 「CURECA Common UX P
 | 4 | 데이터 행 | 말줄임 데이터에 호버 시 전체 내용 툴팁(COMM-5-v). 선택 시 Selected. 상태: Default · Hover · Selected |
 | 5 | 페이지네이션 | 선택 시 그 페이지로 이동(COMM-5-l) |
 
-**Case · No Data** — 데이터가 없으면 헤더는 두고 목록 영역에 안내 문구를 노출한다(문구는 SB에 따라 다름). 건수는 0.
+**Case 1 · No Data** — 등록된 데이터가 없으면(처음 들어왔을 때 등) 헤더는 두고 목록 영역에 안내 문구 `No data available.`를 노출한다. 건수는 0. SB별로 다른 안내 문구를 쓰면 그 SB에 적혀 있다.
+
+**Case 2 · No Results** — 조회 · 검색 조건에 맞는 데이터가 없으면 헤더는 두고 목록 영역에 안내 문구 `No results found.`를 노출한다. 건수는 0. SB별로 다른 안내 문구를 쓰면 그 SB에 적혀 있다.
 
 ### 5-h. Dropdown (1/2) · Basic · Multi-Select
 
