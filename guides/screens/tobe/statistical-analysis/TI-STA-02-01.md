@@ -50,7 +50,7 @@ figma:
   - 검사 항목별 열 (RP1 ~ STI-12 등)
     - 선택 항목별 백분율 점유율과 누적 건수를 비율%(개별 건수) 형태로 각각 <span style="color:red">노출</span>
     - <span style="color:red">비율은 소수점 아래를 반올림한 정수(%)로 노출</span>
-    - <span style="color:red">0%보다 크고 0.5%보다 작으면 &lt;1%, 실제 0건일 때만 0% 노출</span>
+    - <span style="color:red">0%보다 크고 0.5%보다 작으면 "<1%", 실제 0건일 때만 0% 노출</span>
     - <span style="color:red">~~마스터 코드 순서에 따라 좌→우 고정 배치~~</span>
     - <span style="color:red">Common UX 정렬 규칙을 따르고, 규칙이 없는 항목은 오름차순으로 좌→우 배치</span>
 - 공통 UX 참고 : COMM-5-g
