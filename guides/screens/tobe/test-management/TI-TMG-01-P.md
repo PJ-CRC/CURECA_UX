@@ -71,9 +71,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 - 정책 참고 : POL-SMP-002
 
 **2-1  노출 개수(Dropdown)**
-- Items 옆 단위 보기 UI
-  - 10 / 30 / 50 / 100 Items
-- Default : 10 Items
+- <span style="color:red">드롭다운 리스트 항목</span>
+  - <span style="color:red">10, 30, 50, 100</span>
+- <span style="color:red">Default : 10</span>
+- <span style="color:red">표기 : 노출 개수 뒤에 of {전체 개수} Items 한 줄로 노출 (예 : 10 of 98 Items)</span>
 - 선택 시 해당 개수로 즉시 갱신, 1페이지로 이동
 - 공통 UX 참고 : COMM-5-g
 
@@ -122,9 +123,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
-| 2 | Items | 98 | 기존 원본 (TI-TMG-01-P `3543:102056`) |
+| 2 | Items | of 98 Items | 기존 원본 (TI-TMG-01-P `3543:102056`, 개수), 모양은 UI 화면 (Tobe · UI 문구 대조) |
 | 2 | 리스트 행 | 기존 원본 10행 그대로 (Sample ID · Product · Sample Type · Order Date · Start Date/Time · End Date/Time) | 기존 원본 (TI-TMG-01-P `3543:102056`). Product · Sample Type 값은 `glossary/test-items.csv` · `sample-types.csv`에 있음 |
-| 2-1 | 노출 개수 | 10 Items | 기존 원본 |
+| 2-1 | 노출 개수 | 10 | 기존 원본 |
 | 3 | 페이지 번호 | 1 ~ 10 | 기존 원본 |
 
 ## 화면 표기 글자
@@ -134,8 +135,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | Resend Results to LIS | 화면 1 | LID-TMG-045 |
 | The test results below failed to send to the LIS. Select the results to resend. | 화면 1 | LID-TMG-046 |
 | No failed results to resend. | 디스크립션 1 | LID-TMG-047 |
-| Items | 화면 2 | LID-STN-006 |
-| {n} Items | 화면 2-1 (n = 10 · 30 · 50 · 100) | LID-STN-006 |
+| {N} of {M} Items | 화면 2 · 2-1 (N = 노출 개수 10 · 30 · 50 · 100, M = 98) | LID-STN-006 |
 | Sample ID | 화면 2 | LID-RUN-019 |
 | Product | 화면 2 | LID-RUN-023 |
 | Sample Type | 화면 2 | LID-STN-023 |

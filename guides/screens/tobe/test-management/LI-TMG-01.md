@@ -155,9 +155,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 - 동작
   - 사용자 필터링 결과에 따른 요약 지표 즉시 업데이트
 - 노출 항목
-  - Total Samples : LIS에서 접수된 전체 Sample 건수
+  - <span style="color:red">Samples</span> : LIS에서 접수된 전체 Sample 건수
   - STAT : 전체 Sample 중 STAT(응급)상태 건수
-  - Total Products : 전체 Sample별 Product(검사 항목) 단위 건수
+  - <span style="color:red">Products</span> : 전체 Sample별 Product(검사 항목) 단위 건수
 - 정책 참고 : POL-SMP-005, POL-SMP-008
 
 **4  리스트 제어 버튼**
@@ -253,7 +253,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | 1-4 | Date 기간 | 2026-03-05 ~ 2026-03-11 | 기존 원본 (LI-TMG-01 `3543:97274`) |
 | 2 | 리스트 행 | 기존 원본 10행 그대로 (Sample ID · Product · Sample Type · Order Date · Status · Start Date/Time · End Date/Time · Canceled Date · Canceled · STAT) | 기존 원본 (LI-TMG-01 `3543:97274`). Product · Sample Type 값은 `glossary/test-items.csv` · `sample-types.csv`에 있음, Status는 `glossary/status-values.csv` Sample 상태 |
 | 2 | Items | 638 | 기존 원본 |
-| 3 | Total Samples · STAT · Total Products | 200 · 3 · 638 | 기존 원본 |
+| 3 | Samples · STAT · Products | 200 · 3 · 638 | 기존 원본 |
 | 5 | 페이지 번호 | 1 ~ 10 | 기존 원본 |
 
 ## 화면 표기 글자
@@ -281,9 +281,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | Reset | 화면 1 | LID-EVT-022 |
 | Search | 화면 1 | LID-STN-016 |
 | Items | 화면 2 | LID-STN-006 |
-| Total Samples | 화면 3 | LID-RUN-017 |
+| Samples | 화면 3 | LID-SPT-001 |
 | STAT | 화면 3 · 화면 2 | LID-RUN-024 |
-| Total Products | 화면 3 | LID-TMG-010 |
+| Products | 화면 3 | LID-STN-273 |
 | Refresh | 화면 4 | LID-RUN-033 |
 | Import | 화면 4 | LID-TMG-035 |
 | Export | 화면 4 | LID-EVT-023 |
