@@ -160,3 +160,4 @@
 | - | 2026-12-11 | Event History | 연동 변경: • (11) 메시지 개수 표기를 {n} / {m} Event로<br>• (2) · (3) · (4) · (5) · (6) · (7) Event Code · Type · Description · Effect · Recommended Action · Module · Unit 레이블과 값을 나눔, 콜론 뺌 | LI-EVT-02-P | TI-EVT-02-P | 서보경 | Event History Tobe · UI 문구 대조 확정 24 · 26 · 28 · 30번 · 언어셋 LID-INS-018 |
 | - | 2026-12-11 | Inventory | 연동 변경: • (0) 진입 버튼 이름 [Item Details] → [More] (호출되는 곳 · 디스크립션 0) | LI-IVT-03-T-P / LI-IVT-04-T-P | - | 정다예 | 요청자 결정 (Run 페이지 Tobe · UI 문구 대조) |
 | - | 2026-12-11 | Quick Start | 텍스트 변경: • (0) 로딩 중 Sample 수 영역 미노출 (Spinner 영역에 포함, Total · STAT Samples '-' 뺌) • (5) 예시 Protocol 이름 Test Protocol AA → Seegene Protocol | LI-QUK | - | 정다예 | Tobe · UI 문구 대조 확정 (UI 기준) |
+| - | 2026-12-11 | Run | 텍스트 변경: • (2-1) · (3-1) 「이름 아래 SG protocol 라벨 노출」 문장 뺌 (Quick Start와 맞춤) | LI-RUN-02-01 | - | 정다예 | 요청자 결정 |
