@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-180712",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T18:07:12+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Program Info_tobe(완료)",
+  "frame": "TI-INF",
+  "nodeId": "4788:15878",
+  "type": "",
+  "text": "Program Info Tobe 시스템 배지를 UI · 언어셋에 맞춤",
+  "note": "- TI-INF: 로고 아래 배지 TIOS → T-IOS (LID-RUN-007)\n- LI-INF: 로고 아래 배지 LIOS → L-IOS (LID-INF-050)\nLNB 안 배지(TIOS · LIOS)는 비교 범위 밖이라 그대로 둠.",
+  "shot": "shots/brex-01_20261211-180712.jpg"
+}
