@@ -76,7 +76,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 **2-3  검사 단계별 검사 현황 정보 영역**
 - 노출 항목
-  - Progress (%)
+  - <span style="color:red">검사 단계별 진행률 / 표기 : {n}%</span>
     - ((정상 완료 검사 수량 + 실패 검사 수량) ÷ 총 검사 수량) x 100
   - Running : 현재 단계에서 검사 진행 중인 Product 수량
   - Completed : 현재 단계에서 검사 완료(성공)된 Product 수량
@@ -125,7 +125,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 **3-3  검사 단계별 검사 현황 정보 영역**
 - 노출 항목
-  - Progress (%)
+  - <span style="color:red">검사 단계별 진행률 / 표기 : {n}%</span>
     - ((정상 완료 검사 수량 + 실패 검사 수량) ÷ 총 검사 수량) x 100
   - Running : 현재 단계에서 검사 진행 중인 Product 수량
   - Completed : 현재 단계에서 검사 완료(성공)된 Product 수량
