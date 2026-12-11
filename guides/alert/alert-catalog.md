@@ -100,7 +100,7 @@
 | 구분 | 번호 |
 | --- | --- |
 | 뜻이 바뀐 번호 | MS_Alert_034 (Sample 중복 스캔 → Apply 안 한 필름 수 저장 안 됨), MS_Confirm_025 (전체 섹션 삭제 → Waste Bin/Bottle 비움 확인), MS_Confirm_026 (Waste Bin/Bottle 비움 확인 → 다른 Trolley로 다시 지정) |
-| 없어진 번호 | MS_Alert_035 ~ 041 |
+| 없어진 번호 | MS_Alert_035 ~ 041 (035는 2026-12-11에 다른 뜻으로 다시 생김 - 아래) |
 | 새 번호 | MS_Confirm_027, 028 |
 | 삭제 → 사용 | MS_Alert_004, 011, 014, 015, 017, 021, 022, 029, 030, 032, MS_Confirm_001 ~ 017 |
 | 사용 → 삭제 | MS_Alert_025 |
@@ -108,3 +108,17 @@
 
 - MS_Confirm_026(뜻이 바뀜) · 027(새 번호)을 부르는 화면 MD(LCR-01-02 · 01-03 · 01-03-01 · 01-04, PKI-02 · 03 · 04)는 이미 새 뜻으로 적혀 있습니다. MS_Confirm_025는 LI-TSS-WBM-P(Waste Bin/Bottle 비움 확인), MS_Confirm_028은 LI-TSS-DXI-03 · LI-TSS-DXI-05(Remove)가 부릅니다. MS_Alert_034(새 뜻)는 LI-TSS-DXI-07(변경 사항이 있는데 Apply하지 않고 storage를 닫음)이 부르고, MS_Alert_035 ~ 041을 부르는 다른 문서는 없습니다.
 - 예전 8절(삭제 번호를 부르는 정책서 · 반영 대기 목록)은 그 번호가 다시 「사용」이 되어 뺐습니다.
+
+**2026-12-11 Figma 다시 대조**
+
+12-03 뒤 Figma MS 섹션만 바뀐 곳을 Figma 기준으로 카탈로그에 옮겼습니다. 이제 MS_Alert 35개(사용 32 · 삭제 3: 006, 020, 025), MS_Confirm 30개(모두 사용), MS_Toast 18개(삭제 1: 002)입니다.
+
+| 구분 | 번호 |
+| --- | --- |
+| 새 번호 | MS_Alert_035 (Reset 완료), MS_Confirm_029 (Reset 확인), MS_Confirm_030 (Lot grouping 다시 하기) |
+| 사용 → 삭제 | MS_Alert_006, MS_Toast_002 (Figma 취소선. Toast 카탈로그에는 사용 여부 칸이 없어 「확인할 점」에 적음) |
+| 사용 화면 | MS_Alert_005 (LTG-02-01 → LTG-02-02), MS_Toast_001 (LTG-02-03 더함) |
+| 문장 | MS_Confirm_018 발생 조건, MS_Toast_003 확인할 점 (Figma에 없는 문장을 뺌) |
+
+- Figma MS_Confirm_029 Note의 「Remove 선택 시」는 버튼(Reset)과 달라 Figma와 카탈로그 모두 「Reset 선택 시」로 고쳤습니다.
+- POL-MAT-009 규칙 5와 alerts는 아직 MS_Alert_006을 가리킵니다.
