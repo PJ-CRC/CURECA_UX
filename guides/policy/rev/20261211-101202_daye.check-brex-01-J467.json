@@ -1,0 +1,13 @@
+{
+  "jobId": "J467",
+  "pc": "BREX_01",
+  "by": "서보경",
+  "at": "2026-12-11T11:24:33+09:00",
+  "status": "대기",
+  "note": "",
+  "scope": "spec",
+  "fileKey": "",
+  "revFrom": "20261120-154856_brex-06-8",
+  "text": "「POL-MAT-009 Group Lots (Lot 구성)」 직접 수정(자동 기록): 규칙 4 · 5를 고치고 규칙 9를 더함: Figma MS 섹션 변경(MS_Alert_006 삭제, MS_Confirm_029 · 030 · MS_Alert_035 추가)에 맞춤 (정다예 요청)",
+  "items": []
+}
