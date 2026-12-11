@@ -1,18 +1,28 @@
 {
-  "reportAt": "2026-12-11T13:25:33+09:00",
+  "reportAt": "2026-12-11T13:26:10+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
   "os": "windows",
-  "version": "0.39.1",
+  "version": "0.39.2",
   "alive": true,
   "status": "idle",
-  "msg": "요청을 기다리는 중",
-  "statusAt": "2026-12-11T13:25:31+09:00",
+  "msg": "준비 확인 중 (Claude 로그인 · Figma 연결)",
+  "statusAt": "2026-12-11T13:26:07+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-11T13:26:07+09:00",
+      "kind": "start",
+      "text": "감시 시작"
+    },
+    {
+      "at": "2026-12-11T13:26:06+09:00",
+      "kind": "stop",
+      "text": "감시 중지 (업데이트)"
+    },
     {
       "at": "2026-12-11T11:20:21+09:00",
       "kind": "start",
@@ -332,5 +342,5 @@
       "sec": 127
     }
   ],
-  "watcherAt": "2026-12-11T13:25:19+09:00"
+  "watcherAt": "2026-12-11T13:26:06+09:00"
 }
