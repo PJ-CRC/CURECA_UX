@@ -2,11 +2,11 @@
   "id": "brex-01_R027",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-11T11:37:45+09:00",
+  "status": "대기",
+  "at": "2026-12-11T11:40:06+09:00",
   "createdAt": "2026-12-11T11:30:32+09:00",
   "by": "서보경",
-  "doneBy": "Claude",
+  "doneBy": "서보경",
   "pc": "BREX_01",
   "reqId": "R027",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,24 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=5970-2245&t=A24gth7iZYatL0sD-1\nhttps://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=5970-3641&t=A24gth7iZYatL0sD-1\n\n각각 UI 설계서야. 이것과도 비교해도 다른 점 찾아줘 그리고 나서 JKSB-R026 확인 필요 사항 이거 하나씩 나랑 해결해가자",
-  "note": "Q2 답대로 LNB 맨 위 TIOS · LIOS는 로고로 보고 언어셋 대상에서 뺐습니다(고친 파일 없음, R026 C2 닫음). 다음은 R026 C3(Alert · Confirm 글자)입니다.\n\n[답해 주실 것]\nQ3 Dashboard Case 프레임의 Alert · Confirm 글자를 언어셋 대조에서 어떻게 볼까요?\n  - 범위 밖으로 보고 닫음 (추천, Alert 카탈로그와 9문장이 모두 같고, 언어셋 README가 Alert · Confirm을 카탈로그에서 따로 관리한다고 정함)\n      고르면: 언어셋 · 카탈로그 · 화면 모두 그대로. R026 C3을 닫습니다.\n  - 언어셋에도 넣도록 논의 대상에 올림\n      고르면: 「Alert · Confirm 글자를 언어셋 Language ID로도 관리할지」를 논의 대상으로 올려 언어셋 담당 결정을 받습니다(Dashboard만이 아니라 모든 화면에 걸림).\n  화면의 Alert · Confirm 본문 9문장(Confirm_013 · 014, Alert_021 · 022 · 023 · 056)은 언어셋에는 없고 Alert 카탈로그에만 있습니다. 카탈로그와 글자를 하나씩 대어 보니 대소문자 · 마침표까지 모두 같았습니다. 버튼(Cancel · OK · Initialize · Stop)은 언어셋에 있습니다.\n  근거: alert/alert-catalog.csv Confirm_013 · Confirm_014 · Alert_021 · 022 · 023 · 056, language-set/README.md 175줄(얼럿 · 컨펌 시트는 Language ID 없음, 옮기지 않음)\n\n**[Q2 반영]**\n- 고친 파일 없음. Information 화면 MD(TI-INF · LI-INF 디스크립션 1 「로고」)와 같게 봄\n\n**[이어서 할 것]** Q3 답 → C4(TI-DAS · LI-DAS 화면 MD 「화면 표기 글자」 표의 GI-B(I) PC 칸을 LID-DAS-048로 채우기)를 묻고, 끝나면 이 요청을 닫습니다.\n규칙 점검: 작업규칙 「질문 · 자료 찾기」 · 「아직 새 문서가 없는 일(언어셋)」로 흐름(작업 기록) 없이 처리\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Dashboard Case 프레임의 Alert · Confirm 글자를 언어셋 대조에서 어떻게 볼까요?",
-    "options": [
-      {
-        "label": "범위 밖으로 보고 닫음"
-      },
-      {
-        "label": "언어셋에도 넣도록 논의 대상에 올림"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-11T11:34:38+09:00",
@@ -54,6 +43,12 @@
       "by": "서보경",
       "q": "LNB 맨 위 「TIOS」 · 「LIOS」를 언어셋에서 어떻게 다룰까요?",
       "text": "로고로 보고 언어셋 대상에서 뺌"
+    },
+    {
+      "at": "2026-12-11T11:40:06+09:00",
+      "by": "서보경",
+      "q": "Dashboard Case 프레임의 Alert · Confirm 글자를 언어셋 대조에서 어떻게 볼까요?",
+      "text": "Q3: 범위 밖으로 보고 닫음\n이건 따로 모아서 한번에 한거라 지금 이야기하는 범위에서는 체크안해주면 돼"
     }
   ],
   "raws": [
@@ -81,8 +76,8 @@
   "work": "",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-11T11:36:59+09:00",
-    "text": "Q1 답대로 Dashboard 화면 쪽 겹친 6줄을 LID-DAS-044 ~ 049로 바꿉니다. 다음은 R026 C2(LNB의 TIOS · LIOS)입니다.\n\n[답해 주실 것]\nQ2 LNB 맨 위 「TIOS」 · 「LIOS」를 언어셋에서 어떻게 다룰까요?\n  - 로고로 보고 언어셋 대상에서 뺌 (추천, Information 화면 MD가 같은 자리를 「TIOS (로고)」 · 「LIOS (로고)」로 적음)\n      고르면: 화면 · 언어셋 · Common UX 가이드 모두 그대로. R026 C2는 차이 아님으로 닫습니다.\n  - 글자로 보고 언어셋 공통에 TIOS · LIOS 줄을 더함\n      고르면: common.md 시스템 구분(LID-COM-MEN)에 미번역 줄 2개를 새로 더하고 Dashboard 화면 MD 표에 그 번호를 적습니다.\n  - 화면을 T-IOS · L-IOS로 바꿈\n      고르면: LNB 표시를 언어셋 글자(하이픈 있음)에 맞춥니다. Common UX 가이드 GNB 항목(LIOS / TIOS)과 달라지니 논의 대상에 올려 Common UX 담당 결정을 받아야 합니다.\n  언어셋에는 하이픈 있는 T-IOS · L-IOS(연결 장비 이름)만 있고, LNB 맨 위 시스템 표시는 하이픈 없는 TIOS · LIOS입니다. Common UX 가이드도 시스템 표시는 LIOS / TIOS, 연결 장비는 T-IOS · L-IOS로 나눠 적어, 두 가지를 다른 것으로 쓰고 있습니다.\n  근거: language-set/db/common.md LID-COM-MEN-044 · 046, Common UX 가이드 90 · 134 · 158줄, screens/tobe/information/TI-INF.md · LI-INF.md 디스크립션 1(로고)\n\n**[Q1 반영]**\n- language-set/db/dashboard.md: Initialization in Progress · Please wait while the system is being initialized. · Run(Test) Is Being Stopped · System is stopping. Please wait. · GI-B(I) PC · rxns → LID-DAS-032 ~ 037에서 LID-DAS-044 ~ 049로\n- language-set/db/history.md 항목 이력에 번호 바꿈 6줄\n- Dashboard (All)의 LID-DAS-032 ~ 037과 Dashboard의 038 ~ 043은 그대로\n\n**[이어서 할 것]** Q2 답 → C3(Alert · Confirm 범위 확인) → C4(화면 MD의 GI-B(I) PC 번호를 LID-DAS-048로 채우기) 순서로 묻습니다.\n규칙 점검: 작업규칙 「질문 · 자료 찾기」 · 「아직 새 문서가 없는 일(언어셋)」로 흐름(작업 기록) 없이 처리. 언어셋 고침은 language-set/README 「더함」 · 항목 이력 규칙대로\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
+    "at": "2026-12-11T11:37:45+09:00",
+    "text": "Q2 답대로 LNB 맨 위 TIOS · LIOS는 로고로 보고 언어셋 대상에서 뺐습니다(고친 파일 없음, R026 C2 닫음). 다음은 R026 C3(Alert · Confirm 글자)입니다.\n\n[답해 주실 것]\nQ3 Dashboard Case 프레임의 Alert · Confirm 글자를 언어셋 대조에서 어떻게 볼까요?\n  - 범위 밖으로 보고 닫음 (추천, Alert 카탈로그와 9문장이 모두 같고, 언어셋 README가 Alert · Confirm을 카탈로그에서 따로 관리한다고 정함)\n      고르면: 언어셋 · 카탈로그 · 화면 모두 그대로. R026 C3을 닫습니다.\n  - 언어셋에도 넣도록 논의 대상에 올림\n      고르면: 「Alert · Confirm 글자를 언어셋 Language ID로도 관리할지」를 논의 대상으로 올려 언어셋 담당 결정을 받습니다(Dashboard만이 아니라 모든 화면에 걸림).\n  화면의 Alert · Confirm 본문 9문장(Confirm_013 · 014, Alert_021 · 022 · 023 · 056)은 언어셋에는 없고 Alert 카탈로그에만 있습니다. 카탈로그와 글자를 하나씩 대어 보니 대소문자 · 마침표까지 모두 같았습니다. 버튼(Cancel · OK · Initialize · Stop)은 언어셋에 있습니다.\n  근거: alert/alert-catalog.csv Confirm_013 · Confirm_014 · Alert_021 · 022 · 023 · 056, language-set/README.md 175줄(얼럿 · 컨펌 시트는 Language ID 없음, 옮기지 않음)\n\n**[Q2 반영]**\n- 고친 파일 없음. Information 화면 MD(TI-INF · LI-INF 디스크립션 1 「로고」)와 같게 봄\n\n**[이어서 할 것]** Q3 답 → C4(TI-DAS · LI-DAS 화면 MD 「화면 표기 글자」 표의 GI-B(I) PC 칸을 LID-DAS-048로 채우기)를 묻고, 끝나면 이 요청을 닫습니다.\n규칙 점검: 작업규칙 「질문 · 자료 찾기」 · 「아직 새 문서가 없는 일(언어셋)」로 흐름(작업 기록) 없이 처리\n작업 기준: basis 2026-12-11 11:40 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
   },
   "uid": "JKSB-R027",
   "case": "",
