@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261212-235537",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-12T23:55:37+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Samples_tobe(완료) - 대조중",
+  "frame": "Samples UI",
+  "nodeId": "6235:7436",
+  "type": "",
+  "text": "Samples Tobe · UI 문구 대조 반영 (UI)",
+  "note": "UI 글자만 고침 (레이아웃 · 모양 그대로)\nNot tested → Not Tested, Modified by → Modified By, Process number · name → Process Number · Name, g force (RCF) → G Force (RCF), Standby state setting conditions · Operation conditions → Title Case, Mixing · Collect · Vapor time → Time, TIP → Tip, 1280 All Sample Type → All Sample Types (24개 프레임, 작업 J245 ~ J268)\nL 줄 UI 프레임 이름 TI-SPT → LI-SPT 11개 (6235:21163은 LI-SPT-01-01)",
+  "shot": "shots/desktop-shje23r_20261212-235537.jpg"
+}
