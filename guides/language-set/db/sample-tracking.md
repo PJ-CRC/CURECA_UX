@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 120개, 사용 111개 · 삭제 9개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 202개, 사용 188개 · 삭제 14개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -28,9 +28,9 @@
 | LID-TMG-008 | ref | 사용 | 법인 검토 완료 | T/L | txt | All Products |  | Alle Produkte | Todos os Produtos | Todos los Productos | Tutti i Prodotti | Tous les produits |  | 1280 필터 패널 Product Dropdown 값 (1920은 All) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
 | LID-TMG-009 | ref | 사용 | 법인 검토 완료 | T/L | txt | All Sample Types |  | Alle Probentypen | Todos os Tipos de Amostra | Todos los Tipos de Muestra | Tutti i Tipi di Campione | Tous les types d'échantillon |  | 1280 필터 패널 Sample Type Dropdown 값 (1920은 All) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
 | LID-EVT-019 | ref | 사용 | 법인 검토 완료 | T/L | txt | All Status |  | Alle Status | Todos os Estados | Todos Estado | Tutti gli Stati | Tous les statuts |  | 1280 필터 패널 Status Dropdown 값 (1920은 All) | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-02 / LI-SPT-02 / TI-SPT-03 / LI-SPT-03 |
-| LID-INF-060 | ref | 사용 | AI 번역 | T/L | btn | Filters | 필터 | Filter | Filtros | Filtros | Filtri | Filtres |  | 1280 목록 필터 버튼 (검색 조건 열고 닫기, Dropdown/Filter) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-INF-060 | ref | 사용 | AI 번역 | T/L | btn | Filters | 필터 | Filter | Filtros | Filtros | Filtri | Filtres |  | 1280 목록 필터 버튼 (검색 조건 열고 닫기, Dropdown/Filter) | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-02 / LI-SPT-02 |
 | LID-STN-006 | ref | 사용 | 법인 검토 완료 | T/L | txt | Items | 항목 | Einträge | Itens | Elementos | Elementi | Éléments |  | 목록 총 개수 | Sample Tracking | LI-SPT-01 / LI-SPT-02 / LI-SPT-03 / TI-SPT-02 / TI-SPT-02-01 / LI-SPT-02-01 / TI-SPT-01 / TI-SPT-01-01 / LI-SPT-01-01 / TI-SPT-03 / TI-SPT-03-01 / LI-SPT-03-01 |
-| LID-EVT-044 | ref | 사용 | AI 번역 | T | txt | {N} of {M} Items |  | {N} von {M} Einträgen | {N} de {M} Itens | {N} de {M} Elementos | {N} di {M} Elementi | {N} sur {M} éléments |  | 목록 총 개수 | Sample Tracking | TI-SPT-02 |
+| LID-EVT-044 | ref | 사용 | AI 번역 | T | txt | {N} of {M} Items |  | {N} von {M} Einträgen | {N} de {M} Itens | {N} de {M} Elementos | {N} di {M} Elementi | {N} sur {M} éléments |  | 목록 총 개수 | Sample Tracking | TI-SPT-02 / TI-SPT-02-01 |
 | LID-SPT-003 |  | 사용 | 법인 검토 완료 | T/L | txt | Progress | 진행률 | Fortschritt | Progresso | Progreso | Avanzamento | Progression |  | 테이블 컬럼 값 / 탭 명 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-02 / LI-SPT-02 / TI-SPT-02-01 / LI-SPT-02-01 / TI-SPT-03 / LI-SPT-03 / TI-SPT-03-01 / LI-SPT-03-01 / TI-SPT-01-01 / LI-SPT-01-01 |
 | LID-SPT-004 |  | 사용 | 법인 검토 완료 | T/L | txt | Progress Status | 진행 상태 | Fortschrittsstatus | Estado do Progresso | Estado del Progreso | Stato Avanzamento | État de la progression |  | 툴팁 타이틀 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-02 / LI-SPT-02 / TI-SPT-03 / LI-SPT-03 |
 | LID-SPT-024 |  | 사용 | 법인 검토 완료 | T/L | txt | Sample Preparation | - | - | - | - | - | - | LID-COM-TRM-001 | 검사 단계명 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-02 / LI-SPT-02 / TI-SPT-01-01 / LI-SPT-01-01 |
@@ -39,7 +39,7 @@
 | LID-SPT-032 |  | 사용 | 법인 검토 완료 | T/L | txt | Plate Sealing | - | - | - | - | - | - | LID-COM-TRM-004 | 검사 단계명 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-03 / LI-SPT-03 / TI-SPT-01-01 / LI-SPT-01-01 / TI-SPT-03-01 / LI-SPT-03-01 |
 | LID-SPT-033 |  | 사용 | 법인 검토 완료 | T/L | txt | PCR | - | - | - | - | - | - | LID-COM-TRM-005 | 검사 단계명 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-03 / LI-SPT-03 / TI-SPT-01-01 / LI-SPT-01-01 |
 | LID-RUN-024 | ref | 사용 | 법인 검토 완료 | T/L | txt | STAT | - | - | - | - | - | - |  | 응급 여부 / 테이블 컬럼 값 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-01-01 / LI-SPT-01-01 / TI-SPT-02 / LI-SPT-02 / TI-SPT-02-01 / LI-SPT-02-01 / TI-SPT-03 / LI-SPT-03 / TI-SPT-03-01 / LI-SPT-03-01 |
-| LID-STN-012 | ref | 사용 | 법인 검토 완료 | T/L | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 상세 보기 / 테이블 컬럼 값 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-01-01 / LI-SPT-01-01 |
+| LID-STN-012 | ref | 사용 | 법인 검토 완료 | T/L | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 상세 보기 / 테이블 컬럼 값 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-01-01 / LI-SPT-01-01 / TI-SPT-02 / LI-SPT-02 / TI-SPT-02-01 / LI-SPT-02-01 |
 | LID-RUN-022 | ref | 사용 | 법인 검토 완료 | T/L | txt | STAT Only | STAT만 | Nur STAT | Somente STAT | Solo STAT | Solo STAT | STAT uniquement |  | 필터 기능(체크박스) | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-01-01 / LI-SPT-01-01 |
 | LID-EVT-022 | ref | 사용 | 법인 검토 완료 | T/L | btn | Reset | 초기화 | Zurücksetzen | Redefinir | Restablecer | Reimposta | Réinitialiser | LID-COM-BTN-001 | 초기화 버튼 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-02 / LI-SPT-02 / TI-SPT-02-01 / LI-SPT-02-01 / TI-SPT-03 / LI-SPT-03 / TI-SPT-03-01 / LI-SPT-03-01 / TI-SPT-01-01 / LI-SPT-01-01 |
 | LID-STN-016 | ref | 사용 | 법인 검토 완료 | T/L | btn | Search | 검색 | Suchen | Pesquisar | Buscar | Cerca | Rechercher | LID-COM-BTN-002 | 검색 버튼 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-02 / LI-SPT-02 / TI-SPT-03 / LI-SPT-03 / TI-SPT-02-01 / LI-SPT-02-01 / TI-SPT-01-01 / LI-SPT-01-01 / TI-SPT-03-01 / LI-SPT-03-01 |
@@ -121,7 +121,7 @@
 | LID-RUN-018 | ref | 사용 | 법인 검토 완료 | T/L | txt | STAT Samples | STAT 검체 수 | STAT-Proben | Amostras STAT | Muestras STAT | Campioni STAT | Échantillons STAT |  | 테이블 구분 값 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 |
 | LID-EVT-007 | ref | 삭제 | 법인 검토 완료 | T/L | txt | Reagent |  | Reagenz | Reagente | Reactivo | Reagente | Réactif |  | Reagents로 변경 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 |
 | LID-SPT-043 |  | 삭제 | AI 번역 | T/L | txt | Reagents |  | Reagenzien | Reagentes | Reactivos | Reagenti | Réactifs |  | 테이블 구분 값 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 |
-| LID-SPT-029 |  | 삭제 | AI 번역 | T/L | title | Selected Plate Info | 선택된 Plate 정보 | Informationen zur ausgewählten Plate | Informações da Plate Selecionada | Información de la Plate Seleccionada | Informazioni Plate Selezionata | Informations sur la Plate sélectionnée |  | 영역 타이틀 | Sample Tracking |  |
+| LID-SPT-029 |  | 사용 | AI 번역 | T/L | title | Selected Plate Info | 선택된 Plate 정보 | Informationen zur ausgewählten Plate | Informações da Plate Selecionada | Información de la Plate Seleccionada | Informazioni Plate Selezionata | Informations sur la Plate sélectionnée |  | 영역 타이틀 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 |
 | LID-SPT-030 |  | 사용 | 법인 검토 완료 | T/L | txt | Please select a sample from the Plate. | Plate에서 검체를 선택하십시오. | Bitte eine Probe aus der Plate auswählen. | Selecione uma amostra na Plate. | Seleccione una muestra en la Plate. | Seleziona un campione dalla Plate. | Veuillez sélectionner un échantillon dans la Plate. |  | 안내 문구 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 / TI-SPT-03-01 / LI-SPT-03-01 |
 | LID-STA-020 | ref | 삭제 | AI 번역 | T/L | btn | Select All | 전체 선택 | Alle auswählen | Selecionar Tudo | Seleccionar Todo | Seleziona Tutto | Tout sélectionner |  | 전체 선택 버튼 | Sample Tracking |  |
 | LID-TMG-010 | ref | 사용 | 법인 검토 완료 | T/L | txt | Total Products | 총 제품 수 | Produkte Gesamt | Total de Produtos | Total de Productos | Totale Prodotti | Total produits |  | 테이블 구분 값 | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 |
@@ -130,7 +130,7 @@
 | LID-SPT-036 |  | 사용 | 법인 검토 완료 | T/L | txt | Positive | 양성 | Positiv | Positivo | Positivo | Positivo | Positif |  | 대조군 범례 | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 |
 | LID-SPT-044 |  | 사용 | AI 번역 | T/L | txt | Negative control |  | Negativkontrolle | Controlo negativo | Control negativo | Controllo negativo | Contrôle négatif |  | 대조군 Well 표시 | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 |
 | LID-SPT-045 |  | 사용 | AI 번역 | T/L | txt | Positive control |  | Positivkontrolle | Controlo positivo | Control positivo | Controllo positivo | Contrôle positif |  | 대조군 Well 표시 | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 |
-| LID-IVT-151 | ref | 사용 | AI 번역 | T | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Sample Tracking | TI-SPT-02 / TI-SPT-03 |
+| LID-IVT-151 | ref | 사용 | AI 번역 | T | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Sample Tracking | TI-SPT-03 |
 | LID-STN-015 | ref | 사용 | 법인 검토 완료 | T/L | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 검색 결과 없음 | Sample Tracking | TI-SPT-02 / LI-SPT-02 / TI-SPT-01 / LI-SPT-01 / TI-SPT-03 / LI-SPT-03 |
 | LID-IVT-102 | ref | 사용 | 법인 검토 완료 | T/L | txt | STARMag Universal Cartridge Kit | - | - | - | - | - | - | LID-COM-TRM-091 | 화면 표기 글자 (공통 참조) | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 / TI-SPT-01-01 / LI-SPT-01-01 |
 | LID-RUN-062 | ref | 사용 | AI 번역 | T/L | txt | Reagent | 시약 | Reagenz | Reagente | Reactivo | Reagente | Réactif |  | 시약 구성품 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 |

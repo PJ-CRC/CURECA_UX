@@ -4140,3 +4140,8 @@
 | 2026-12-12 |  | ref: LID-EVT-039 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 / TI-SPT-01-03 / LI-SPT-01-03 | 삭제 | Close |  | Samples Tobe · UI 문구 대조 확정 9번: Protocol Info 팝업 [Close] 버튼 뺌 (UI 기준) | Claude (정다예 요청) |
 | 2026-12-12 |  | ref: LID-MAS-472 | Sample Tracking | TI-SPT-01-03 / LI-SPT-01-03 | 삭제 | Not Used |  | Samples Tobe · UI 문구 대조 확정 14번: 쓰지 않는 Plate Name · Action은 N/A (UI 기준, LID-STN-061) | Claude (정다예 요청) |
 | 2026-12-12 |  | ref: LID-IVT-151 | Sample Tracking | TI-SPT-01 | CID 삭제 | {n} items |  | Samples Tobe · UI 문구 대조 확정 2번: 노출 개수는 10 ▼ of 638 Items 꼴 (Dropdown 값은 숫자만, Test Order와 같게) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-EVT-044 | Sample Tracking | TI-SPT-02-01 | CID 추가 |  | {N} of {M} Items | 96-DWP Tobe · UI 문구 대조 확정 1번: 상세 왼쪽 목록도 10 ▼ of 486 Items 꼴 (UI 기준, Samples와 같게) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-IVT-151 | Sample Tracking | TI-SPT-02 | CID 삭제 | {n} items |  | 96-DWP Tobe · UI 문구 대조 확정 1번: 노출 개수 Dropdown 값은 숫자만 (UI 기준, Samples와 같게) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-012 | Sample Tracking | TI-SPT-02 / LI-SPT-02 / TI-SPT-02-01 / LI-SPT-02-01 | CID 추가 |  | Details | 96-DWP Tobe · UI 문구 대조 확정 2 · 5번: Plate 목록 · 상세 Sample 목록 마지막 열 머리글 Details (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-SPT-029 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 변경 (삭제 → 사용) |  | Selected Plate Info | 96-DWP Tobe · UI 문구 대조 확정 4번: 상세 Sample 목록 제목 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-INF-060 | Sample Tracking | TI-SPT-02 / LI-SPT-02 | CID 추가 |  | Filters | 96-DWP Tobe · UI 문구 대조 확정 8번: 1280 목록 필터 버튼 (1280 전용 글자) | Claude (정다예 요청) |
