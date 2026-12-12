@@ -18,7 +18,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 ---
 # LI-SPT-02 96-DWP
 
-- T/L 차이: 3 [Export] 저장 방법(L은 경로 저장 · USB 저장 Popup, T는 웹 브라우저 다운로드)과 노출 개수(L은 10개 고정, T는 노출 개수 Dropdown)가 다름. 화면 글자는 GNB · LNB와 노출 개수 Dropdown만 다름
+- T/L 차이: 3 [Export] 저장 방법(L은 경로 저장 · USB 저장 Popup, T는 웹 브라우저 다운로드)과 노출 개수(L은 10개 고정, T는 노출 개수 Dropdown)가 다름. 화면 글자는 GNB · LNB와 목록 개수 표기(L은 Items {M}, T는 노출 개수 Dropdown + of {M} Items)만 다름
 - 호출하는 화면: [LI-SPT-02-01] Details (2 행 클릭), Import/Export Popup COMM-5-m(2/4) (3 [Export])
 - 호출되는 곳: LNB > Sample Tracking > 96-DWP
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
@@ -97,6 +97,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
   - 96-DWP가 Sample Pre-treatment <span style="color:red">Module</span>에 진입해 검사 전 <span style="color:red">Barcode</span>가 찍히는 시점
 - End Date/Time
   - 96-DWP가 PCR Setup <span style="color:red">Module</span>에서 작업 완료 후 <span style="color:red">Barcode</span>가 찍히는 시점
+- <span style="color:red">Details</span>
+  - <span style="color:red">클릭 시 Plate 상세 노출 : LI-SPT-02-01</span>
 - 정책 참고 : POL-SMP-002, POL-SMP-005, POL-SMP-010
 
 **2-2  Progress 상태 정보(Tooltip)**
@@ -163,6 +165,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 | Progress | 화면 2-1 | LID-SPT-003 |
 | Start Date/Time | 화면 2-1 | LID-TMG-004 |
 | End Date/Time | 화면 2-1 | LID-TMG-005 |
+| Details | 화면 2-1 | LID-STN-012 |
 | No results found. | 디스크립션 2 | LID-STN-015 |
 | Progress Status | 케이스 Case 1 | LID-SPT-004 |
 | Sample Preparation | 케이스 Case 1 | LID-SPT-024 |
