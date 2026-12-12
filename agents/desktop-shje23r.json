@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-12T19:14:28+09:00",
+  "reportAt": "2026-12-12T23:07:09+09:00",
   "pc": "DESKTOP-SHJE23R",
   "slug": "desktop-shje23r",
   "user": "정다예",
@@ -7,12 +7,17 @@
   "version": "0.39.2",
   "alive": true,
   "status": "idle",
-  "msg": "요청을 기다리는 중",
-  "statusAt": "2026-12-12T19:14:27+09:00",
+  "msg": "준비 확인 중 (Claude 로그인 · Figma 연결)",
+  "statusAt": "2026-12-12T23:07:04+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-12T23:07:04+09:00",
+      "kind": "start",
+      "text": "감시 시작"
+    },
     {
       "at": "2026-12-11T20:54:06+09:00",
       "kind": "start",
@@ -20,5 +25,5 @@
     }
   ],
   "turns": [],
-  "watcherAt": "2026-12-12T19:14:27+09:00"
+  "watcherAt": "2026-12-12T19:14:47+09:00"
 }
