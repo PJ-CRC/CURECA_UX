@@ -94,7 +94,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | 3 | Standby State Setting Conditions 표 머리 범위 | Volume(μL) (0~2,000) · Keep Temp.(˚C) (0~130) | 기존 원본 |
 | 3 | Plate 1 ~ 8 | Plate 1 LB 600 25 For. U/D / Plate 2 WB1 500 25 For. U/D / Plate 3 WB2 500 25 For. U/D / Plate 4 MB 200 N/A For. U/D / Plate 5 N/A 0 N/A N/A / Plate 6 EB 100 50 For. U/D / Plate 7 N/A 0 N/A N/A / Plate 8 Tip N/A N/A N/A | 기존 원본 8행, Plate 5 · 7 · 8 표기는 POL-TST-007 (TI-STN-03-02-02-V tobe와 같음) |
 | 3 | Operation Conditions 표 머리 범위 | Step (1~35) · Plate (1~8) · Temp.(˚C) (0~130) · Mixing Time(min) (0 ~ 60) · Mixing Speed(rpm) (500 ~ 3600) · Collect Time(sec) (0.0 ~ 999.9) · Vapor Time(min) (0.0 ~ 999.9) | 기존 원본, Temp. 범위는 TI-STN-03-02-02-M Temp. Input 0 ~ 130, Mixing Time 범위는 TI-STN-03-02-02-M Mixing Time Input 0 ~ 60 |
-| 3 | Step 1 ~ 6 | 1 4 N/A 0.5 3,000 30 0.0 Off / 2 1 25 5.0 3,000 300 0.0 Off / 3 2 25 1.0 3,000 30 0.0 Off / 4 3 25 2.0 3,000 30 0.0 Off / 5 6 100 10.0 1,500 300 0.0 Off / 6 4 N/A 0.3 500 0 0.0 Off | TI-STN-03-02-02-V tobe Step 6행 (같은 Test Protocol AA), Heating 없는 Plate의 Temp. N/A는 POL-TST-007 |
+| 3 | Step 1 ~ 6 | 1 4 0 0.5 3,000 30 0.0 Off / 2 1 25 5.0 3,000 300 0.0 Off / 3 2 25 1.0 3,000 30 0.0 Off / 4 3 25 2.0 3,000 30 0.0 Off / 5 6 100 10.0 1,500 300 0.0 Off / 6 4 0 0.3 500 0 0.0 Off | 기존 원본 Step 6행 (Plate 4 Step 1 · 6 Temp. 0 유지, 2026-12-13 정다예 결정) |
 
 ## 화면 표기 글자
 
