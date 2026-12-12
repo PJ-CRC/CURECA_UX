@@ -74,7 +74,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 **2  Plate 리스트**
 - 정의 : 96-DWP별 검사 정보 리스트
 - <span style="color:red">Items : 조회된 Plate 개수 표기</span>
-- <span style="color:red">조회 결과가 없을 경우 헤더는 유지하고 리스트 영역에 하위 문구 노출</span>
+- <span style="color:red">데이터가 없을 경우 헤더는 유지하고 리스트 영역에 하위 문구 노출</span>
   - <span style="color:red">No results found.</span>
 - 정렬
   - Default : Start Date/Time 기준 내림차순
