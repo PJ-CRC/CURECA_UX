@@ -1,4 +1,4 @@
-LID-TMG-028 |LID-TMG-005 |LID-TMG-004 |LID-SPT-033 |LID-SPT-032 |LID-SPT-026 |LID-SPT-025 |LID-SPT-024 |LID-SPT-003 |---
+---
 cid: LI-TMG-02
 pair_cid: TI-TMG-02
 tl_relation: 동일
@@ -57,19 +57,18 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 **2-1  전체 Batch 기본 정보 영역**
 - 노출 항목
   - Total Batches : 하단 Batch List에 노출되고 있는 Batch 개수
-  - Progress : 전체 Batch 기준 검사 진행률
-  - Remaining Time : 전체 Batch 기준 잔여 검사 시간
-  - <span style="color:red">Elapsed</span> : 전체 Batch 기준 누적 검사 시간
-  - <span style="color:red">Estimated Total</span> : 전체 Batch 기준 총 예상 소요 시간
+  - <span style="color:red">전체 Batch 기준 검사 진행률 / 표기 : {n}%</span>
+  - Remaining Time : 전체 Batch 기준 잔여 검사 시간 / <span style="color:red">표기 : hh:mm</span>
+  - <span style="color:red">Elapsed</span> : 전체 Batch 기준 누적 검사 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
+  - <span style="color:red">Estimated Total</span> : 전체 Batch 기준 총 예상 소요 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
 
 **2-2  전체 Product 검사 상태별 현황 정보 영역**
 - 정의
   - 전체 Batch 내 검사 대상(Product)의 상태별 합계 수량 카운팅
 - 노출 항목
-  - <span style="color:red">Progress (Processed / Total) : 검사 대상 Product 가운데 검사가 종료된 수량 / 전체 수량</span>
-    - <span style="color:red">Processed : 검사가 종료된 Product 수량</span>
-    - <span style="color:red">Total : 검사 대상 Product 수량</span>
-    - <span style="color:red">STAT : Total 가운데 응급 상태 Product 수량 (Total 뒤 괄호에 표기)</span>
+  - <span style="color:red">Processed : 검사가 종료된 Product 수량</span>
+  - <span style="color:red">Total : 검사 대상 Product 수량</span>
+  - <span style="color:red">STAT : Total 가운데 응급 상태 Product 수량 (Total 뒤에 표기)</span>
   - Completed : 검사 완료(성공)된 Product 수량
   - Failed : 검사 실패된 Product 수량
   - Not Tested : 검사 진행 불가 Product 수량
@@ -77,7 +76,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 **2-3  검사 단계별 검사 현황 정보 영역**
 - 노출 항목
-  - Progress (%)
+  - <span style="color:red">검사 단계별 진행률 / 표기 : {n}%</span>
     - ((정상 완료 검사 수량 + 실패 검사 수량) ÷ 총 검사 수량) x 100
   - Running : 현재 단계에서 검사 진행 중인 Product 수량
   - Completed : 현재 단계에서 검사 완료(성공)된 Product 수량
@@ -93,9 +92,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - Batch 카드가 콘텐츠 영역을 초과할 경우, 해당 영역 내 우측 세로 스크롤 생성
   - Batch 카드가 3개 이상 생성될 경우, 앵커 노출
 - 정렬
-  - Default : Start Date/Time 기준 최신순(내림차순)
+  - Default : <span style="color:red">Start</span> 기준 최신순(내림차순)
   - 단, 배치가 종료될 경우 맨 하단으로 카드 이동
-    - (End Date/Time 기준 최신순)
+    - (<span style="color:red">End</span> 기준 최신순)
 - 정책 참고 : POL-SMP-004
 - 케이스 참고 : LI-TMG-02/Case > Case 3
 - 케이스 참고 : LI-TMG-02/Case > Case 4
@@ -103,22 +102,21 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 **3-1  Batch 기본 정보 영역**
 - 노출 항목
   - Batch ID : 배치 생성 시 시스템에서 자동 부여되는 고유 식별자
-  - Start Date/Time : Run 또는 Quick Start를 통해 Run Start를 요청한 시점
-  - End Date/Time : Batch에 포함된 Sample 중, 최종 Sample의 검사 결과가 <span style="color:red">D.A PC</span> 시스템으로부터 수신 완료된 시점
-  - Progress : 해당 Batch 기준 검사 진행률
-  - <span style="color:red">Remaining</span> : 해당 Batch 기준 잔여 검사 시간
-  - <span style="color:red">Elapsed</span> : 해당 Batch 기준 누적 검사 시간
-  - <span style="color:red">Estimated Total</span> : 해당 Batch 기준 총 예상 소요 시간
+  - <span style="color:red">Start</span> : Run 또는 Quick Start를 통해 Run Start를 요청한 시점
+  - <span style="color:red">End</span> : Batch에 포함된 Sample 중, 최종 Sample의 검사 결과가 <span style="color:red">D.A PC</span> 시스템으로부터 수신 완료된 시점
+  - <span style="color:red">해당 Batch 기준 검사 진행률 / 표기 : {n}%</span>
+  - <span style="color:red">Remaining</span> : 해당 Batch 기준 잔여 검사 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
+  - <span style="color:red">Elapsed</span> : 해당 Batch 기준 누적 검사 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
+  - <span style="color:red">Estimated Total</span> : 해당 Batch 기준 총 예상 소요 시간 / <span style="color:red">표기 : {h} h {m} m (시간이 0이면 {m} m)</span>
 - 정책 참고 : POL-SMP-002, POL-SMP-004
 
 **3-2  Product 검사 상태별 현황 정보 영역**
 - 정의
   - Batch 내 검사 대상(Product)의 상태별 수량 카운팅
 - 노출 항목
-  - <span style="color:red">Progress (Processed / Total) : 검사 대상 Product 가운데 검사가 종료된 수량 / 전체 수량</span>
-    - <span style="color:red">Processed : 검사가 종료된 Product 수량</span>
-    - <span style="color:red">Total : 검사 대상 Product 수량</span>
-    - <span style="color:red">STAT : Total 가운데 응급 상태 Product 수량 (Total 뒤 괄호에 표기)</span>
+  - <span style="color:red">Processed : 검사가 종료된 Product 수량</span>
+  - <span style="color:red">Total : 검사 대상 Product 수량</span>
+  - <span style="color:red">STAT : Total 가운데 응급 상태 Product 수량 (Total 뒤에 표기)</span>
   - Completed : 검사 완료(성공)된 Product 수량
   - Failed : 검사 실패된 Product 수량
   - Not Tested : 검사 진행 불가 Product 수량
@@ -127,7 +125,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 **3-3  검사 단계별 검사 현황 정보 영역**
 - 노출 항목
-  - Progress (%)
+  - <span style="color:red">검사 단계별 진행률 / 표기 : {n}%</span>
     - ((정상 완료 검사 수량 + 실패 검사 수량) ÷ 총 검사 수량) x 100
   - Running : 현재 단계에서 검사 진행 중인 Product 수량
   - Completed : 현재 단계에서 검사 완료(성공)된 Product 수량
@@ -146,12 +144,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 #### 1-1. 검사 완료 상태
 
-- 검사 단위의 모든 Sample 검사가 완료되어 Start Date/Time과 End Date/Time 노출
+- 검사 단위의 모든 Sample 검사가 완료되어 <span style="color:red">Start와 End</span> 노출
 - 현재 장비에 진행되고 있는 모든 검사 완료 후 <span style="color:red">장비가 Ready 상태가 되어도 노출, 다음 Running 시작 시 사라짐</span>
 
 #### 1-2. 검사 진행 중 상태
 
-- 검사 시작은 되었지만 아직 완료되지 않은 상태로 Start Date/Time 만 노출
+- 검사 시작은 되었지만 아직 완료되지 않은 상태로 <span style="color:red">Start만</span> 노출
 - 검사 단계별 현재 배치에서 검사 완료한 검사단위 Sample 수 및 백분율 누적 수치 노출
 - 특정 검사 단계에서 Failed된 검사가 있을 경우 다음 단계의 백분율 계산 시 분모에서 제외
 
@@ -175,6 +173,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 - 1. 배치 리스트 앵커 내비게이션
   - 노출 조건 : Batch List 내 카드가 3개 이상 생성될 경우 노출
+  - <span style="color:red">탭 이름 : 해당 Batch의 Batch ID (Batch List 카드 순서와 같음)</span>
   - 동작 : 각 Batch 탭 클릭 시, 하단 대용량 리스트 내 해당 Batch 구간으로 화면이 즉시 스크롤 이동
   - 사용자가 마우스 휠이나 터치로 하단 리스트를 직접 스크롤할 때, 현재 화면에 노출 중인 Batch 구간에 맞춰 상단 Batch 탭의 활성화 상태가 동적으로 실시간 연동
 
@@ -200,9 +199,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | 장비 통합 상태 | Running | `glossary/status-values.csv` 장비 통합 상태, 기존 원본 (3543:117342) |
-| 2-1 · 2-2 · 2-3 | 전체 요약 | 기존 원본 그대로 (Total Batches 3 · Remaining Time 07 : 04 · 57% · 07h 51m · 14h 55m · 2,011 / 3,721 (STAT 96) · Completed 1,532 · Failed 42 · Not Tested 437, 단계 5개 값) | 기존 원본 (3543:117342). 단계 이름 `glossary/test-stages.csv` |
-| 3 · 3-1 · 3-2 · 3-3 | Batch 카드 | 기존 원본 3행 그대로 (BAT-2026-0901-003 · 002 · 001 순서). 003 카드 Completed 1532 → 1,532. 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), 항목명 Remaining Time → Remaining (검토 질의 1) | 기존 원본 (3543:117342) |
-| Case 1 ~ 4 | 케이스 조각 | 기존 원본 그대로. Not tested → Not Tested, Completed 1532 → 1,532, Elapsed Time → Elapsed, Estimated Total Time → Estimated Total, 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), Case 2 빈 시간 값 `- min` → `-` (요청자 확인 19), Batch 카드 Remaining Time → Remaining (검토 질의 1) | 기존 원본 (3543:117852) |
+| 2-1 · 2-2 · 2-3 | 전체 요약 | 기존 원본 그대로 (Total Batches 3 · Remaining Time 07:04 · 57% · 7 h 51 m · 14 h 55 m · Processed 2,011 · Total 3,721 STAT 96 · Completed 1,532 · Failed 42 · Not Tested 437, 단계 5개 값, 단계 이름 앞 번호 1 ~ 5). Tobe · UI 문구 대조 (2026-12-11): 콜론 · 괄호 빼기, Processed · Total 칸 나눔, 시간 값 `{h} h {m} m` 꼴 (시간이 0이면 `{m} m`) (UI 기준) | 기존 원본 (3543:117342). 단계 이름 `glossary/test-stages.csv` |
+| 3 · 3-1 · 3-2 · 3-3 | Batch 카드 | 기존 원본 3행 그대로 (BAT-2026-0901-003 · 002 · 001 순서). 003 카드 Completed 1532 → 1,532. 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), 항목명 Remaining Time → Remaining (검토 질의 1). Tobe · UI 문구 대조 (2026-12-11): Start · End, Progress 라벨 뺌, Processed · Total 칸 나눔, 시간 값 `{h} h {m} m` 꼴 (시간이 0이면 `{m} m`), Running n (콜론 없음) (UI 기준) | 기존 원본 (3543:117342) |
+| Case 1 ~ 4 | 케이스 조각 | 기존 원본 그대로. Not tested → Not Tested, Completed 1532 → 1,532, Elapsed Time → Elapsed, Estimated Total Time → Estimated Total, 시간 값 `n hr n min` → `00h 00m` 꼴 (요청자 확인 16), Case 2 빈 시간 값 `- min` → `-` (요청자 확인 19), Batch 카드 Remaining Time → Remaining (검토 질의 1). Tobe · UI 문구 대조 (2026-12-11): Case 2 빈 값 Remaining Time `-:-` · Elapsed · Estimated Total `- m` · 단계 `-%`, Case 3 Batch 탭 Batch(n) → Batch ID (UI 기준) | 기존 원본 (3543:117852) |
 
 ## 화면 표기 글자
 
@@ -218,21 +217,19 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Remaining | 화면 3-1 · 케이스 Case 1 · 3 · 4 | LID-TMG-025 |
 | Elapsed | 화면 2-1 · 3-1 | LID-TMG-026 |
 | Estimated Total | 화면 2-1 · 3-1 | LID-TMG-027 |
-| Progress | 화면 2-1 · 2-2 · 3-1 · 3-2 | |
 | Processed | 화면 2-2 · 3-2 | LID-DAS-017 |
 | Total | 화면 2-2 · 3-2 | LID-SPT-023 |
 | STAT | 화면 2-2 · 3-2 | LID-RUN-024 |
 | Completed | 화면 2-2 · 2-3 · 3-2 · 3-3 | LID-TMG-039 |
 | Failed | 화면 2-2 · 2-3 · 3-2 · 3-3 | LID-DAS-018 |
 | Not Tested | 화면 2-2 · 3-2 · 케이스 Case 1 · 2 · 3 · 4 | LID-DAS-019 |
-| Sample Preparation | 화면 2-3 · 3-3 | |
-| Nucleic Acid Extraction | 화면 2-3 · 3-3 | |
-| PCR Setup | 화면 2-3 · 3-3 | |
-| Plate Sealing | 화면 2-3 · 3-3 | |
-| PCR | 화면 2-3 · 3-3 | |
+| Sample Preparation | 화면 2-3 · 3-3 | LID-SPT-024 |
+| Nucleic Acid Extraction | 화면 2-3 · 3-3 | LID-SPT-025 |
+| PCR Setup | 화면 2-3 · 3-3 | LID-SPT-026 |
+| Plate Sealing | 화면 2-3 · 3-3 | LID-SPT-032 |
+| PCR | 화면 2-3 · 3-3 | LID-SPT-033 |
 | Batch List | 화면 3 | LID-TMG-030 |
-| Start Date/Time | 화면 3-1 | |
-| End Date/Time | 화면 3-1 | |
-| 00h 00m | 화면 2-1 · 3-1 (시간 값 꼴) | |
-| Batch ({n}) | 케이스 Case 3 (n = 1 ~ 5) | LID-TMG-031 |
+| Start | 화면 3-1 | LID-TMG-032 |
+| End | 화면 3-1 | LID-TMG-033 |
+| {h} h {m} m | 화면 2-1 · 3-1 (시간 값 꼴, 시간이 0이면 {m} m) | LID-TMG-028 |
 | There are no tests in progress. | 케이스 Case 2 | LID-TMG-034 |

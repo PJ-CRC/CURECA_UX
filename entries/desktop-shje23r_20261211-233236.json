@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261211-233236",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T23:32:36+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Test Status_tobe(완료) - 대조중",
+  "frame": "TI-TMG-02/Case",
+  "nodeId": "4479:370",
+  "type": "",
+  "text": "Test Status Processed · Total 칸 나눔 · 진행률 표기",
+  "note": "Processed / Total 한 칸 → Processed 칸 · Total 칸 (STAT은 Total 칸, UI 기준)",
+  "shot": "shots/desktop-shje23r_20261211-233236.jpg"
+}

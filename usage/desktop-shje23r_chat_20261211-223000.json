@@ -1,0 +1,30 @@
+{
+  "id": "desktop-shje23r_chat_20261211-223000",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T22:30:00+09:00",
+  "from": "2026-12-11T21:30:57+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Q1 : UI 기준 Q2 : UX 기준 Q3 : UX 기준 Q4 : UI 기준 (이부분은 T-IOS 공통으로 들어가는 부분이라 Common UX…",
+  "turns": 14,
+  "models": {
+    "claude-opus-5-5": 155
+  },
+  "calls": 155,
+  "input": 346,
+  "cacheWrite": 362157,
+  "cacheRead": 39481285,
+  "output": 146316,
+  "total": 39990104,
+  "usd": 13.7212
+}

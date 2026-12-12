@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261211-213853",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T21:38:53+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Test Order_tobe(완료) - 대조중",
+  "frame": "TI-TMG-01-P",
+  "nodeId": "4537:29882",
+  "type": "",
+  "text": "Test Order Tobe · UI 문구 대조 반영 (UX Resend Popup)",
+  "note": "개수 표기 Items 98 + 노출 개수 10 Items → 노출 개수 10 + of 98 Items 한 줄 (UI 기준). 디스크립션 2-1 · tobe MD 같이 고침",
+  "shot": "shots/desktop-shje23r_20261211-213853.jpg"
+}

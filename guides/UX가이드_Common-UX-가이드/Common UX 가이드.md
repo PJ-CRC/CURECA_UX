@@ -720,13 +720,15 @@ Common UX 페이지의 **P-Components (PC)**(`1801:15821`, 「CURECA Common UX P
 
 | 번호 | 영역 | 동작 |
 |---|---|---|
-| 1 | Items 건수 | 지금 목록에 불러온 데이터 개수. 검색 조건이 바뀌면 바로 갱신 |
-| 2 | 노출 개수 드롭다운 (T-IOS만) | Default 10 items(10 · 30 · 50 · 100). 고르면 바로 갱신 |
+| 1 | Items 건수 | 지금 목록에 불러온 데이터 개수. T-IOS는 `{노출 개수} of {전체 개수} Items` 한 줄(예: 10 of 638 Items), L-IOS는 `Items {전체 개수}`. 검색 조건이 바뀌면 바로 갱신 |
+| 2 | 노출 개수 드롭다운 (T-IOS만) | Default 10(10 · 30 · 50 · 100, 숫자만). 개수 글자 왼쪽, 같은 줄. 고르면 바로 갱신하고 1페이지로 이동 |
 | 3 | 정렬 아이콘 | 선택 시 정렬(COMM-5-r) |
 | 4 | 데이터 행 | 말줄임 데이터에 호버 시 전체 내용 툴팁(COMM-5-v). 선택 시 Selected. 상태: Default · Hover · Selected |
 | 5 | 페이지네이션 | 선택 시 그 페이지로 이동(COMM-5-l) |
 
-**Case · No Data** — 데이터가 없으면 헤더는 두고 목록 영역에 안내 문구를 노출한다(문구는 SB에 따라 다름). 건수는 0.
+**Case 1 · No Data** — 등록된 데이터가 없으면(처음 들어왔을 때 등) 헤더는 두고 목록 영역에 안내 문구 `No data available.`를 노출한다. 건수는 0. SB별로 다른 안내 문구를 쓰면 그 SB에 적혀 있다.
+
+**Case 2 · No Results** — 조회 · 검색 조건에 맞는 데이터가 없으면 헤더는 두고 목록 영역에 안내 문구 `No results found.`를 노출한다. 건수는 0. SB별로 다른 안내 문구를 쓰면 그 SB에 적혀 있다.
 
 ### 5-h. Dropdown (1/2) · Basic · Multi-Select
 
@@ -865,12 +867,12 @@ Import · Export 기능을 고르면 뜨는 위치 선택 팝업을 정의한다
 *COMM-5-m(2/4) · Import / Export Popup*
 
 - L-IOS 전용. 아래 버튼 없이 오른쪽 위 X만. 필요 시 BG Dim, 화면 가운데.
-- 모드에 따라 문구가 바뀌고 예시대로 고정 노출: Export = `Select Export Destination` / `Choose where you want to save your file`, Import = `Select Import Source` / `Choose where you want to load your file from`.
+- 모드에 따라 문구가 바뀌고 예시대로 고정 노출: Export = `Select Export Destination` / `Choose where you want to save your file.`, Import = `Select Import Source` / `Choose where you want to load your file from.`.
 
 | 번호 | 영역 | 동작 |
 |---|---|---|
-| 1 | USB Drive 버튼 | 파일 탐색기를 연결된 USB 목록이 보이는 상태로 연다(Export는 저장 위치, Import는 불러올 파일). 설명: `Saves to the connected USB drive` / `Imports from the connected USB drive` |
-| 2 | Configured Drive 버튼 | 파일 탐색기를 System Setting에 등록된 경로로 연다. 설명: `Saves to the path set in System Settings` / `Imports from the path set in System Settings` |
+| 1 | USB Drive 버튼 | 파일 탐색기를 연결된 USB 목록이 보이는 상태로 연다(Export는 저장 위치, Import는 불러올 파일). 설명: `Saves to the connected USB drive.` / `Imports from the connected USB drive.` |
+| 2 | Configured Drive 버튼 | 파일 탐색기를 System Setting에 등록된 경로로 연다. 설명: `Saves to the path set in System Settings.` / `Imports from the path set in System Settings.` |
 | 3 | X 버튼 | 팝업 닫힘 |
 
 ### 5-m. Popup (3/4) · Stacked Popup
