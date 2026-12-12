@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-002719",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T00:27:19+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Samples_tobe(완료) - 대조중",
+  "frame": "TI-SPT-01-03",
+  "nodeId": "5510:23",
+  "type": "",
+  "text": "Protocol Info 제목 영역 01-02와 맞춤",
+  "note": "Protocol 이름을 메타 줄에서 빼 Bold 20 제목 줄로 (01-02와 같은 모양), 메타 줄은 Modified By · Modified Date/Time만 왼쪽 정렬, 2번 강조 틀 · 배지 01-02 자리로, 본문 50 내림 · 팝업 높이 811",
+  "shot": "shots/desktop-shje23r_20261213-002719.jpg"
+}
