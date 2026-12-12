@@ -4145,3 +4145,4 @@
 | 2026-12-13 |  | ref: LID-STN-012 | Sample Tracking | TI-SPT-02 / LI-SPT-02 / TI-SPT-02-01 / LI-SPT-02-01 | CID 추가 |  | Details | 96-DWP Tobe · UI 문구 대조 확정 2 · 5번: Plate 목록 · 상세 Sample 목록 마지막 열 머리글 Details (UI 기준) | Claude (정다예 요청) |
 | 2026-12-13 |  | LID-SPT-029 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 변경 (삭제 → 사용) |  | Selected Plate Info | 96-DWP Tobe · UI 문구 대조 확정 4번: 상세 Sample 목록 제목 (UI 기준) | Claude (정다예 요청) |
 | 2026-12-13 |  | ref: LID-INF-060 | Sample Tracking | TI-SPT-02 / LI-SPT-02 | CID 추가 |  | Filters | 96-DWP Tobe · UI 문구 대조 확정 8번: 1280 목록 필터 버튼 (1280 전용 글자) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-006 | Sample Tracking | TI-SPT-02 / TI-SPT-02-01 | CID 삭제 | Items |  | 96-DWP Tobe · UI 문구 대조 확정 1번: T 목록 개수 표기는 {N} of {M} Items (LID-EVT-044)로 바뀜 (최종 검토) | Claude (정다예 요청) |
