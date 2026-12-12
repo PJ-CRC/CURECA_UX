@@ -203,7 +203,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
-| 0 | 왼쪽 Samples 리스트 (축소) · 검색 영역 | 기존 원본 그대로 (검색 영역 All · Order Date 2026-03-05 ~ 2026-03-11, Items 638, 리스트 10행 AA0005001 ~ AA0005007, AA0005005 행 선택) | asis TI-SPT-01-01 `3543:166714` |
+| 0 | 왼쪽 Samples 리스트 (축소) · 검색 영역 | 기존 원본 그대로 (검색 영역 All · Order Date 2026-03-05 ~ 2026-03-11, 노출 개수 10 · of 638 Items, 리스트 10행 AA0005001 ~ AA0005007, AA0005005 행 선택) | asis TI-SPT-01-01 `3543:166714` |
 | 1 | 타이틀 | AA0005005 · PB · Running | 기존 원본 (같은 곳). Running은 `status-values.csv` Sample 상태 |
 | 2 | 검사 단계 5행 | 1 Sample Preparation - - 2026-03-05 10:40:30 2026-03-05 11:00:00 / 2 Nucleic Acid Extraction High-throughput Extraction M9600 2026-03-05 11:10:30 - / 3 PCR Setup PCR Setup STARlet - - / 4 Plate Sealing Plate Sealing Sealer (1) - - / 5 PCR Universal PCR CFX96 (2) - - | 기존 원본 5행 그대로. 검사 단계 · Module · Unit 이름은 `test-stages.csv` · `modules.csv` · `module-units.csv` UI 표기와 같음 |
 | 3 | General | Sputum / 2024-07-01 / 2024-07-01 09:00:00 / - / - / - / - | 기존 원본, Start Date/Time 형식은 POL-SMP-002 (`YYYY-MM-DD hh:mm:ss`) |
@@ -226,12 +226,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | STAT Only | 화면 0 | LID-RUN-022 |
 | Reset | 화면 0 | LID-EVT-022 |
 | Search | 화면 0 | LID-STN-016 |
-| Items | 화면 0 | LID-STN-006 |
+| {N} of {M} Items | 화면 0 (N = 노출 개수 10 · 30 · 50 · 100, M = 638) | LID-STN-006 |
 | Export | 화면 0 | LID-EVT-023 |
 | Progress | 화면 0 | LID-SPT-003 |
 | Start Date/Time | 화면 0 · 화면 2 · 화면 3 | LID-TMG-004 |
 | End Date/Time | 화면 0 · 화면 2 · 화면 3 | LID-TMG-005 |
 | STAT | 화면 0 · 화면 3 · 디스크립션 4 | LID-RUN-024 |
+| Details | 화면 0 | LID-STN-012 |
 | Ready | 화면 0 | LID-TMG-037 |
 | Not Tested | 화면 0 | LID-DAS-019 |
 | Running | 화면 0 · 화면 1 | LID-TMG-038 |

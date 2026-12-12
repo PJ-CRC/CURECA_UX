@@ -233,6 +233,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Start Date/Time | 화면 0 · 화면 2 · 화면 3 | LID-TMG-004 |
 | End Date/Time | 화면 0 · 화면 2 · 화면 3 | LID-TMG-005 |
 | STAT | 화면 0 · 화면 3 · 디스크립션 4 | LID-RUN-024 |
+| Details | 화면 0 | LID-STN-012 |
 | Ready | 화면 0 | LID-TMG-037 |
 | Not Tested | 화면 0 | LID-DAS-019 |
 | Running | 화면 0 · 화면 1 | LID-TMG-038 |
