@@ -53,6 +53,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
   - <span style="color:red">Nucleic Acid Extraction</span> 단계에서 적용된 <span style="color:red">Protocol</span> 정보
 - <span style="color:red">노출</span> 항목
   - Protocol Name
+    - <span style="color:red">표기 : 라벨 없이 Protocol 이름만 제목으로 노출</span>
     - <span style="color:red">그 Sample의 Run에 쓰인 Protocol 이름</span>
     - <span style="color:red">Run 준비의 Check Test Protocol 단계에서 고른 Protocol</span>
     - <span style="color:red">그 단계가 없었으면(Policy Setting의 Allow Protocol Changes Before Test가 Off이거나 Quick Start로 Run) Protocol Setting에서 Apply한 Protocol</span>
@@ -66,13 +67,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - 정의
   - <span style="color:red">Protocol Setting</span> > Extraction Protocol Setting에서 설정한 정보 노출
 - <span style="color:red">노출</span> 항목
+  - <span style="color:red">Standby State Setting Conditions 첫 열 : Plate</span>
+  - <span style="color:red">사용하지 않는 Plate의 Name · Action : N/A</span>
   - Process guide 참고 : TI-STN-03-02-02-M / 세부정의
 - 정책 참고 : POL-TST-006, POL-TST-007
 
-**4  [Close] 버튼**
-- 클릭 시, 해당 <span style="color:red">Popup</span> 닫힘, 기존 진입 화면 유지
-
-**5  [X] 버튼**
+**4  [X] 버튼**
 - 클릭 시, <span style="color:red">Popup</span>이 닫힌 후 기존 화면 노출
 
 ## 케이스
@@ -91,7 +91,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | --- | --- | --- | --- |
 | 2 | 기본 정보 | Test Protocol AA · Admin 01 · 2026-03-24 10:24:56 | 기존 원본 (asis TI-SPT-01-03 `3543:166524`) |
 | 3 | Standby State Setting Conditions 표 머리 범위 | Volume(μL) (0~2,000) · Keep Temp.(˚C) (0~130) | 기존 원본 |
-| 3 | Plate 1 ~ 8 | Plate 1 LB 600 25 For. U/D / Plate 2 WB1 500 25 For. U/D / Plate 3 WB2 500 25 For. U/D / Plate 4 MB 200 N/A For. U/D / Plate 5 Not Used 0 N/A Not Used / Plate 6 EB 100 50 For. U/D / Plate 7 Not Used 0 N/A Not Used / Plate 8 Tip N/A N/A N/A | 기존 원본 8행, Plate 5 · 7 · 8 표기는 POL-TST-007 (TI-STN-03-02-02-V tobe와 같음) |
+| 3 | Plate 1 ~ 8 | Plate 1 LB 600 25 For. U/D / Plate 2 WB1 500 25 For. U/D / Plate 3 WB2 500 25 For. U/D / Plate 4 MB 200 N/A For. U/D / Plate 5 N/A 0 N/A N/A / Plate 6 EB 100 50 For. U/D / Plate 7 N/A 0 N/A N/A / Plate 8 Tip N/A N/A N/A | 기존 원본 8행, Plate 5 · 7 · 8 표기는 POL-TST-007 (TI-STN-03-02-02-V tobe와 같음) |
 | 3 | Operation Conditions 표 머리 범위 | Step (1~35) · Plate (1~8) · Temp.(˚C) (0~130) · Mixing Time(min) (0 ~ 60) · Mixing Speed(rpm) (500 ~ 3600) · Collect Time(sec) (0.0 ~ 999.9) · Vapor Time(min) (0.0 ~ 999.9) | 기존 원본, Temp. 범위는 TI-STN-03-02-02-M Temp. Input 0 ~ 130, Mixing Time 범위는 TI-STN-03-02-02-M Mixing Time Input 0 ~ 60 |
 | 3 | Step 1 ~ 6 | 1 4 N/A 0.5 3,000 30 0.0 Off / 2 1 25 5.0 3,000 300 0.0 Off / 3 2 25 1.0 3,000 30 0.0 Off / 4 3 25 2.0 3,000 30 0.0 Off / 5 6 100 10.0 1,500 300 0.0 Off / 6 4 N/A 0.3 500 0 0.0 Off | TI-STN-03-02-02-V tobe Step 6행 (같은 Test Protocol AA), Heating 없는 Plate의 Temp. N/A는 POL-TST-007 |
 
@@ -102,7 +102,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Protocol Info | 화면 제목 | LID-SPT-042 |
 | Pre-Treatment Protocol | 화면 1 | LID-STN-002 |
 | Extraction Protocol | 화면 1 | LID-STN-003 |
-| Protocol Name | 화면 2 | LID-STN-007 |
 | Modified By | 화면 2 | LID-STN-009 |
 | Modified Date/Time | 화면 2 | LID-STN-010 |
 | Standby State Setting Conditions | 화면 3 | LID-STN-043 |
@@ -126,8 +125,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | MB | 화면 3 | LID-STN-482 |
 | EB | 화면 3 | LID-STN-051 |
 | Tip | 화면 3 | LID-STN-052 |
-| Not Used | 화면 3 | LID-MAS-472 |
 | N/A | 화면 3 | LID-STN-061 |
 | For. U/D | 화면 3 | LID-STN-058 |
 | Off | 화면 3 | LID-STN-071 |
-| Close | 화면 4 | LID-EVT-039 |

@@ -137,6 +137,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
   - L-IOS가 <span style="color:red">D.A PC</span>(결과처리 시스템)로부터 검사 결과를 받은 시점
 - STAT
   - <span style="color:red">LIS에서 받은 검사 오더의 Sample</span> 응급 <span style="color:red">여부</span> 상태 정보
+- <span style="color:red">Details</span>
+  - <span style="color:red">클릭 시 Sample 상세 노출 : LI-SPT-01-01</span>
 - 정책 참고 : POL-SMP-001, POL-SMP-002, POL-SMP-005, POL-SMP-008, POL-SYS-001
 
 **2-2  Progress 상태 정보(Tooltip)**
@@ -227,6 +229,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Start Date/Time | 화면 2-1 | LID-TMG-004 |
 | End Date/Time | 화면 2-1 | LID-TMG-005 |
 | STAT | 화면 2-1 | LID-RUN-024 |
+| Details | 화면 2-1 | LID-STN-012 |
 | Progress Status | 케이스 Case 2 | LID-SPT-004 |
 | Sample Preparation | 디스크립션 2-1 · 케이스 Case 2 | LID-SPT-024 |
 | Nucleic Acid Extraction | 디스크립션 2-1 · 케이스 Case 2 | LID-SPT-025 |

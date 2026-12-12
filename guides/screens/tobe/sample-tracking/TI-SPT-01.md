@@ -136,6 +136,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
   - L-IOS가 <span style="color:red">D.A PC</span>(결과처리 시스템)로부터 검사 결과를 받은 시점
 - STAT
   - <span style="color:red">LIS에서 받은 검사 오더의 Sample</span> 응급 <span style="color:red">여부</span> 상태 정보
+- <span style="color:red">Details</span>
+  - <span style="color:red">클릭 시 Sample 상세 노출 : TI-SPT-01-01</span>
 - 정책 참고 : POL-SMP-001, POL-SMP-002, POL-SMP-005, POL-SMP-008, POL-SYS-001
 
 **2-2  Progress 상태 정보(Tooltip)**
@@ -144,9 +146,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 **2-3  <span style="color:red">노출 개수(Dropdown)</span>**
 - <span style="color:red">기능 : 한 페이지에 노출할 Sample 개수 선택</span>
-- <span style="color:red">Default : 10 items</span>
+- <span style="color:red">Default : 10</span>
+- <span style="color:red">표기 : 노출 개수 뒤에 of {전체 개수} Items 한 줄로 노출 (예 : 10 of 638 Items)</span>
 - <span style="color:red">드롭다운 리스트 항목</span>
-  - <span style="color:red">10 items, 30 items, 50 items, 100 items</span>
+  - <span style="color:red">10, 30, 50, 100</span>
 - <span style="color:red">동작</span>
   - <span style="color:red">선택 시 해당 개수로 리스트 즉시 업데이트</span>
   - <span style="color:red">리스트 높이는 행 수에 맞춰 늘어나며 브라우저 스크롤</span>
@@ -207,7 +210,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | 1-4 | Date 일자 유형 · 기간 | Order Date / 2026-03-05 ~ 2026-03-11 | 기존 원본 (같은 곳) |
 | 2 | Items | 638 | 기존 원본 (asis `Frame 77`) |
 | 2 | Samples 리스트 | 기존 원본 10행 그대로 (AA0005001 RP1 · RP2 · RP3 Not Tested, AA0005002 Ready, AA0005003 Failed, AA0005004 Completed, AA0005005 · AA0005006 GI-B1 · GI-B2 · AA0005007 Running) | asis TI-SPT-01 리스트 10행. 상태값은 `glossary/status-values.csv` Sample 상태와 같음, 검사 항목 · Sample Type은 `test-items.csv` · `sample-types.csv` UI 표기와 같음 |
-| 2-3 | 노출 개수 | 10 items | Common UX COMM-5-g Default |
+| 2-3 | 노출 개수 | 10 | Common UX COMM-5-g Default, Test Order와 같게 숫자만 |
 | 4 | 페이지네이션 | 1 ~ 10 | 기존 원본 (asis `Page number`) |
 
 ## 화면 표기 글자
@@ -232,14 +235,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | STAT Only | 화면 1-6 | LID-RUN-022 |
 | Reset | 화면 1 | LID-EVT-022 |
 | Search | 화면 1 | LID-STN-016 |
-| Items | 화면 2 | LID-STN-006 |
+| {N} of {M} Items | 화면 2 · 2-3 (N = 노출 개수 10 · 30 · 50 · 100, M = 638) | LID-STN-006 |
 | No results found. | 디스크립션 2 | LID-STN-015 |
-| {n} items | 화면 2-3 · 디스크립션 2-3 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
 | Export | 화면 3 | LID-EVT-023 |
 | Progress | 화면 2-1 | LID-SPT-003 |
 | Start Date/Time | 화면 2-1 | LID-TMG-004 |
 | End Date/Time | 화면 2-1 | LID-TMG-005 |
 | STAT | 화면 2-1 | LID-RUN-024 |
+| Details | 화면 2-1 | LID-STN-012 |
 | Progress Status | 케이스 Case 2 | LID-SPT-004 |
 | Sample Preparation | 디스크립션 2-1 · 케이스 Case 2 | LID-SPT-024 |
 | Nucleic Acid Extraction | 디스크립션 2-1 · 케이스 Case 2 | LID-SPT-025 |
