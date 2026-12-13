@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-114034",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T11:40:34+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "PCR Plate_tobe(완료) - 대조중",
+  "frame": "Section 49",
+  "nodeId": "6279:12255",
+  "type": "",
+  "text": "PCR Plate Tobe · UI 문구 대조 확정 반영",
+  "note": "UI(프로토타입): 프레임 이름 TI-SPT-02-01 → TI-SPT-03-01, 묶음 머리글 Product, 모듈 이름 괄호 앞 띄움 · CFX96 (n), Total Products · STAT Products (UX 기준)",
+  "shot": "shots/desktop-shje23r_20261213-114034.jpg"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-221203",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T22:12:03+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Account Setting_tobe(완료) - 대조중",
+  "frame": "TI-STN-05-01-P",
+  "nodeId": "5455:3137",
+  "type": "",
+  "text": "Account Setting UX 마커 위치 바로잡기",
+  "note": "UX: 팝업 밖으로 잘못 나가 있던 마커 4-2 · 4-3을 제자리로 (4-2 Generate 버튼 위, 4-3 Copy 아이콘 위). 위치만 바꿈",
+  "shot": "shots/desktop-shje23r_20261213-221203.jpg"
+}

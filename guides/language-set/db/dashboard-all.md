@@ -28,7 +28,7 @@
 | LID-TMG-024 | ref | 사용 | 법인 검토 완료 | T | txt | Remaining Time | 남은 시간 | Verbleibende Zeit | Tempo Restante | Tiempo Restante | Tempo Rimanente | Temps restant |  | 잔여 검사 시간 | Dashboard (All) | TI-ADS |
 | LID-TMG-026 | ref | 사용 | 법인 검토 완료 | T | txt | Elapsed | 경과 | Verstrichen | Decorrido | Transcurrido | Trascorso | Écoulé |  | 누적 검사 시간 | Dashboard (All) | TI-ADS |
 | LID-TMG-027 | ref | 사용 | 법인 검토 완료 | T | txt | Estimated Total | 예상 총 소요 시간 | Geschätzt gesamt | Total Estimado | Total Estimado | Totale Stimato | Total estimé |  | 총 예상 소요 시간 | Dashboard (All) | TI-ADS |
-| LID-TMG-028 | ref | 사용 | 법인 검토 완료 | T | txt | 00h 00m | 00시간 00분 | 00Std 00Min | 00h 00m | 00h 00m | 00h 00m | 00h 00m |  | 소요 시간 (숫자·단위 붙여 씀) | Dashboard (All) | TI-ADS |
+| LID-TMG-028 | ref | 사용 | 법인 검토 완료 | T | txt | {h} h {m} m | 00시간 00분 | {h} Std {m} Min | {h} h {m} m | {h} h {m} m | {h} h {m} m | {h} h {m} m |  | 소요 시간 (숫자·단위 붙여 씀) | Dashboard (All) | TI-ADS |
 | LID-DAS-017 | ref | 사용 | AI 번역 | T | txt | Processed |  | Verarbeitet | Processados | Procesados | Elaborati | Traités |  | 검사 종료 항목 수량 | Dashboard (All) | TI-ADS |
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 검사 대상 항목 수량 | Dashboard (All) | TI-ADS |
 | LID-RUN-024 | ref | 사용 | 법인 검토 완료 | T | txt | STAT | - | - | - | - | - | - |  | 응급 검체 개수 | Dashboard (All) | TI-ADS |

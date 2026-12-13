@@ -44,10 +44,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 **2  User Type(Radio Button)**
 - 동작
   - Default: 신규 생성 시 User 기본 활성화
-  - <span style="color:red">User, Admin, Service</span> 중 1개 User Type만 단일 선택 가능
-  - <span style="color:red">Service는 Service로 로그인했을 때만 노출</span>
+  - <span style="color:red">User, Admin</span> 중 1개 User Type만 단일 선택 가능
 - 정책 참고 : POL-ACC-002
-- 케이스 참고 : TI-STN-05-01-P/Case > Case 7
 
 **3  ID(Text Input)**
 - 공통 UX 참고 : COMM-5-t
@@ -121,11 +119,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
   - <span style="color:red">특수문자는 넣지 않음</span>
 - 정책 참고 : POL-ACC-006
 
-**4-3  [Copy] 버튼**
+**4-3  <span style="color:red">Copy Icon</span>**
 - 정의
   - 사용자가 직접 입력했거나 [Generate] 버튼을 통해 자동 생성된 Password 필드의 비밀번호를 클립보드에 복사하는 편의 기능
 - 동작
-  - [Copy] 버튼 클릭 시, 해당 시점에 Password 입력 필드에
+  - <span style="color:red">Copy Icon</span> 클릭 시, 해당 시점에 Password 입력 필드에
     - 입력되어 있는 텍스트 문자열 전체를 사용자 PC/장치의
     - 클립보드로 즉시 복사
 
@@ -243,16 +241,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 기존 원본
 - 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
 
-### Case 7. Admin으로 로그인했을 경우
-
-- 디스크립션 번호 : 2
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 요청자 (Q21, 로그인한 User Type에 따라 달라지는 곳을 케이스 화면으로 그림)
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
-
-#### 7-1. Admin으로 로그인 시 User Type
-
-- User, Admin 중 단일 선택 (Service 미노출)
-
 ## Alert · Confirm · Toast
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
@@ -264,7 +252,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | 타이틀 · 내용 | Create New User / Enter details to create a new user account. | 기존 원본 (`Account Setting_asis` TI-STN-05-01-P `3543:579427`) |
-| 2 | User Type 선택 값 | User (User · Admin · Service 중) | 기존 원본 (`3543:579427` User 선택), 디스크립션 (2) Service로 로그인 시 |
+| 2 | User Type 선택 값 | User (User · Admin 중) | 기존 원본 (`3543:579427` User 선택), 디스크립션 (2) |
 | 3 | ID | Placeholder `Please enter a valid ID` | 기존 원본 (`3543:579427`) |
 | 4 | Temporary Password | Placeholder `Please enter a valid password` | 기존 원본 (`3543:579427`) |
 | 4-4 | 안내 문구 | Enter a password manually or click the generate button. | 기존 원본 (`3543:579427`) |
@@ -282,7 +270,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Case 5 | Email · 안내 문구 | user1234seegene.com / Please enter a valid email address. | 기존 원본 케이스 (`3543:579748` Case 5) |
 | Case 6 | ID Tooltip | ID Rules / 4–32 characters are allowed. / Lowercase letters (a-z), numbers (0-9), and _, - are allowed. / Case-insensitive (Uppercase will be auto-converted). | 기존 원본 케이스 (`3543:579748` Case 6), Common UX 4장 공통 글자 규칙 |
 | Case 6 | Password Tooltip | Password Rules / 8–64 characters are allowed. / Letters (A-Z, a-z), numbers (0-9), and special characters are allowed. / Case-sensitive. | 기존 원본 케이스 (`3543:579748` Case 6), 반영 대기 TI-STN-05-01-P-R06, 언어셋 LID-LOG-015 ~ 018 |
-| Case 7-1 | User Type | User · Admin (User 선택) | 디스크립션 (2) Admin으로 로그인 시 |
 
 ## 화면 표기 글자
 
@@ -291,9 +278,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Create New User | 화면 1 · 케이스 전체 | LID-STN-081 |
 | Enter details to create a new user account. | 화면 1 · 케이스 전체 | LID-STN-082 |
 | User Type | 화면 2 · 케이스 전체 | LID-STN-074 |
-| User | 화면 2 · 케이스 Case 7-1 | LID-STN-075 |
-| Admin | 화면 2 · 케이스 Case 7-1 | LID-STN-076 |
-| Service | 화면 2 | LID-STN-490 |
+| User | 화면 2 | LID-STN-075 |
+| Admin | 화면 2 | LID-STN-076 |
 | ID | 화면 3 · 케이스 전체 | LID-LOG-003 |
 | Please enter a valid ID | 화면 3 · 디스크립션 3 | LID-STN-083 |
 | Check ID | 화면 3-2 · 케이스 전체 | LID-STN-088 |
@@ -304,7 +290,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Temporary Password | 화면 4 · 케이스 전체 | LID-STN-093 |
 | Please enter a valid password | 화면 4 · 디스크립션 4 | LID-LOG-014 |
 | Generate | 화면 4-2 · 케이스 전체 | LID-STN-095 |
-| Copy | 화면 4-3 · 케이스 전체 | LID-STN-011 |
 | Enter a password manually or click the generate button. | 화면 4-4 · 디스크립션 4-4 | LID-STN-094 |
 | Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 4 | LID-LOG-019 |
 | Name | 화면 5 · 케이스 전체 | LID-STN-046 |

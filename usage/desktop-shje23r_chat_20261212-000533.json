@@ -1,0 +1,30 @@
+{
+  "id": "desktop-shje23r_chat_20261212-000533",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-12T00:05:33+09:00",
+  "from": "2026-12-11T22:41:52+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Q1 :8개 모두 LI-TMG-02로 이름을 바꾸는 것을 제안해요. < 이렇게 진행 Q2 : UI 기준 (언어셋에 {n}으로 표기될 필요는 없을…",
+  "turns": 22,
+  "models": {
+    "claude-opus-5-5": 233
+  },
+  "calls": 233,
+  "input": 518,
+  "cacheWrite": 536275,
+  "cacheRead": 58793815,
+  "output": 188086,
+  "total": 59518694,
+  "usd": 19.8128
+}

@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261211-233550",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T23:35:50+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Test Status_tobe(완료) - 대조중",
+  "frame": "LI-TMG-02/Case",
+  "nodeId": "4483:28987",
+  "type": "",
+  "text": "Test Status 상태 칸 묶음 나눔",
+  "note": "상태 칸을 두 묶음으로: Processed · Total 묶음(사이 구분선) / Completed · Failed · Not Tested 묶음 (UI 기준, 전체 요약 · Batch 카드)",
+  "shot": "shots/desktop-shje23r_20261211-233550.jpg"
+}
