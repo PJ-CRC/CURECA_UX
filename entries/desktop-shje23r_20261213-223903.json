@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-223903",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T22:39:03+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Profile_tobe(완료) -대조중",
+  "frame": "TI-CPW-02-P Case (Section 1)",
+  "nodeId": "6333:107621",
+  "type": "",
+  "text": "Profile UI 문구 대조 확정 반영 (UX 기준)",
+  "note": "UI: Placeholder 끝 마침표 뺌, 비밀번호 툴팁 Password rules → Password Rules · 세 줄 끝 마침표 넣음 · 빈칸 정리 (글자만)",
+  "shot": "shots/desktop-shje23r_20261213-223903.jpg"
+}
