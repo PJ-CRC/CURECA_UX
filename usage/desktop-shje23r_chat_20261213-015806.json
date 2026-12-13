@@ -1,0 +1,30 @@
+{
+  "id": "desktop-shje23r_chat_20261213-015806",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-13T01:58:06+09:00",
+  "from": "2026-12-12T23:43:02+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "1 : UX 기준 2 : UI 기준 (이전 작업에서 Common UX에도 반영한 부분) 3 : UI 기준 4 : UI 기준 5 : UX 기준 6…",
+  "turns": 25,
+  "models": {
+    "claude-opus-5-5": 329
+  },
+  "calls": 329,
+  "input": 702,
+  "cacheWrite": 949750,
+  "cacheRead": 82690207,
+  "output": 289945,
+  "total": 83930604,
+  "usd": 29.9377
+}
