@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-124755",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T12:47:55+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "PCR Plate_tobe(완료) - 대조중",
+  "frame": "LI-SPT-03-01/Case",
+  "nodeId": "5491:9163",
+  "type": "",
+  "text": "PCR Plate Tobe · UI 문구 대조 확정 반영",
+  "note": "Samples 리스트 Well No. 열 잘림 수정: Well No. 70→80, Sample ID 130→120 (위치 +10) — Case 2 Default · Multi-Selection · 전체 선택, Case 3 대조군 표 4개",
+  "shot": "shots/desktop-shje23r_20261213-124755.jpg"
+}

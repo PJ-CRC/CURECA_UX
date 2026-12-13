@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-120140",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T12:01:40+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방(Part.2)",
+  "page": "Sample Tracking Ⓛ / Ⓣ",
+  "frame": "LI-SPT-03",
+  "nodeId": "1897:310802",
+  "type": "",
+  "text": "PCR Plate 작업방 디스크립션 현행화",
+  "note": "1-3 Default 일자 유형[좌] Start Date/Time → Start Date / 2 상세 노출 LI-SPT-02-01 → LI-SPT-03-01 / 2-1 Sample → Product, Product 단위 개수 및 STAT 개수, Details 추가 / 2-2 표출 예시 LI-SPT-02/Case1 → LI-SPT-03/Case1 / 3 파일(.CVS) → 파일(.csv) (빨간색)",
+  "shot": "shots/desktop-shje23r_20261213-120140.jpg"
+}

@@ -79,9 +79,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
     - 내용 : The new account has been successfully created. Please copy the generated password and deliver it to the user manually.
 - 2. 임시 비밀번호 노출 필드
   - 사용자가 직접 입력 또는 자동 생성하여 편집한 비밀번호 노출
+  - <span style="color:red">라벨 : Password</span>
 - 2-1. Copy Icon
   - 동작
     - 버튼 클릭 시, <span style="color:red">(2)</span> 영역에 노출된 임시 비밀번호 문자열 전체를 사용자의 클립보드에 즉시 복사
+    - <span style="color:red">클릭 시 아이콘 위에 Tooltip 노출 : Copied!</span>
 - 2-2. Password 전달 안내 문구
   - 내용 : Once this window is closed, the temporary password cannot be displayed again.
 - 3. [OK] 버튼
@@ -96,6 +98,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 이메일 전송 후 서버 다운 등 실시간 검증이 가능한 이슈로 메일 전송에 실패한 경우 노출 Popup
 - 이메일 주소 오기입 등으로 인한 메일 반송 등, 실시간 검증이 불가능한 예외 케이스는 시스템 내 별도의 피드백을 제공하지 않음
 - SMTP 설정 완료 및 이메일 입력이 전제되어야 함
+- <span style="color:red">1. 계정 생성 완료 안내 문구 Popup</span>
+  - <span style="color:red">타이틀 및 상세 문구</span>
+    - <span style="color:red">타이틀 : Account Created</span>
+    - <span style="color:red">내용 : The new account has been successfully created.</span>
+  - <span style="color:red">안내 상자 (Notice)</span>
+    - <span style="color:red">제목 : Email Delivery Failed</span>
+    - <span style="color:red">내용 : The temporary password email could not be sent. Please copy the password below and deliver it to the user manually.</span>
+- <span style="color:red">2. 임시 비밀번호 노출 필드 · 2-1. Copy Icon · 2-2. Password 전달 안내 문구 · 3. [OK] 버튼 · 4. [X] 버튼 : 1-2와 같음</span>
 
 ## Alert · Confirm · Toast
 
@@ -109,8 +119,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | 1 | 타이틀 · 내용 | Account Created Successfully / The user account has been successfully created, and the temporary password has been sent to the registered email address. | 기존 원본 (`3543:580928`) |
 | 2 | 버튼 | OK | 기존 원본 (`3543:580928`) |
 | Case 1-1 | Popup | Account Created Successfully / The user account has been successfully created, and the temporary password has been sent to the registered email address. / OK | 기존 원본 케이스 (`3543:580489` Case 1) |
-| Case 1-2 | Popup | Account Created / The new account has been successfully created. Please copy the generated password and deliver it to the user manually. / alks7j5d3lf / Once this window is closed, the temporary password cannot be displayed again. / OK | 기존 원본 케이스 (`3543:580489` Case 1) |
-| Case 1-3 | Popup | Account Created (Email Delivery Failed) / The user account has been successfully created, but the temporary password email could not be sent. / Please copy the password below and deliver it to the user manually. / alks7j5d3lf / Once this window is closed, the temporary password cannot be displayed again. / OK | 기존 원본 케이스 (`3543:580489` Case 1) |
+| Case 1-2 | Popup | Account Created / The new account has been successfully created. Please copy the generated password and deliver it to the user manually. / Password / alks7j5d3lf / Copied! / Once this window is closed, the temporary password cannot be displayed again. / OK | 기존 원본 케이스 (`3543:580489` Case 1) |
+| Case 1-3 | Popup | Account Created / The new account has been successfully created. / Email Delivery Failed / The temporary password email could not be sent. Please copy the password below and deliver it to the user manually. / Password / alks7j5d3lf / Once this window is closed, the temporary password cannot be displayed again. / OK | 기존 원본 케이스 (`3543:580489` Case 1) |
 
 ## 화면 표기 글자
 
@@ -119,8 +129,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Account Created Successfully | 화면 1 · 케이스 Case 1-1 | LID-STN-284 |
 | The user account has been successfully created, and the temporary password has been sent to the registered email address. | 화면 1 · 케이스 Case 1-1 | LID-STN-285 |
 | OK | 화면 2 · 케이스 Case 1-1 · 케이스 Case 1-2 · 케이스 Case 1-3 | LID-RUN-011 |
-| Account Created | 케이스 Case 1-2 | LID-STN-286 |
+| Account Created | 케이스 Case 1-2 · 케이스 Case 1-3 | LID-STN-286 |
 | The new account has been successfully created. Please copy the generated password and deliver it to the user manually. | 케이스 Case 1-2 | LID-STN-287 |
 | Once this window is closed, the temporary password cannot be displayed again. | 케이스 Case 1-2 · 케이스 Case 1-3 | LID-STN-290 |
-| Account Created (Email Delivery Failed) | 케이스 Case 1-3 | LID-STN-492 |
-| The user account has been successfully created, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 1-3 | LID-STN-289 |
+| Password | 케이스 Case 1-2 · 케이스 Case 1-3 | LID-LOG-005 |
+| Copied! | 케이스 Case 1-2 | LID-STN-103 |
+| The new account has been successfully created. | 케이스 Case 1-3 | LID-STN-499 |
+| Email Delivery Failed | 케이스 Case 1-3 | LID-STN-288 |
+| The temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 1-3 | LID-STN-501 |
