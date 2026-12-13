@@ -4171,3 +4171,9 @@
 | 2026-12-13 |  | LID-STN-499 | Account Setting | TI-STN-05-02-P/Case | 추가 |  | The new account has been successfully created. | Account Setting Tobe · UI 문구 대조 확정 9번: 메일 실패 팝업 서브 문구 (UI 구조) | Claude (정다예 요청) |
 | 2026-12-13 |  | LID-STN-500 | Account Setting | TI-STN-05-03-P/Case | 추가 |  | The password has been successfully updated. | Account Setting Tobe · UI 문구 대조 확정 17번: 비밀번호 변경 메일 실패 팝업 서브 문구 (UI 문구 맥락 바로잡음) | Claude (정다예 요청) |
 | 2026-12-13 |  | LID-STN-501 | Account Setting | TI-STN-05-02-P/Case / TI-STN-05-03-P/Case | 추가 |  | The temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | Account Setting Tobe · UI 문구 대조 확정 9 · 17번: 빨간 안내 상자 문장 (UI 문구 맥락 바로잡음) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-076 | Profile | TI-CPW-01-P / LI-CPW-01-P | 변경 (삭제 → 사용) |  | Admin | Profile Tobe · UI 문구 대조 확정 6번: ID 자리를 UI처럼 사용자 카드(계정 종류 + ID)로 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-075 | Profile | TI-CPW-01-P / LI-CPW-01-P | 변경 (삭제 → 사용) |  | User | Profile Tobe · UI 문구 대조 확정 6번: ID 카드 계정 종류 값 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-490 | Profile | TI-CPW-01-P / LI-CPW-01-P | 추가 |  | Service | Profile Tobe · UI 문구 대조 확정 6번: ID 카드 계정 종류 값 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-CPW-008 | Profile | TI-CPW-01-P | 변경 (삭제 → 사용) |  | Receive alerts errors and warnings. | Profile Tobe · UI 문구 대조 확정 5번: Event Notifications를 UI처럼 토글 + 설명으로 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-070 | Profile | TI-CPW-01-P | 변경 (사용 → 삭제) | On |  | Profile Tobe · UI 문구 대조 확정 5번: 라디오 → 토글로 바뀌어 On 글자 없음 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-071 | Profile | TI-CPW-01-P | 변경 (사용 → 삭제) | Off |  | Profile Tobe · UI 문구 대조 확정 5번: 라디오 → 토글로 바뀌어 Off 글자 없음 (UI 기준) | Claude (정다예 요청) |
