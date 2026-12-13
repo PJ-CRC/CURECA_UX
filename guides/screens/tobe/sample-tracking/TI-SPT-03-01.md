@@ -105,6 +105,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
   - 현재 선택된 모든 <span style="color:red">Sample</span>을 <span style="color:red">Unselected</span> 상태로 일괄 변경
 
 **3  Plate 내 Samples 리스트**
+- <span style="color:red">제목 : Selected Plate Info</span>
 - 정의
   - Plate에서 Selected 상태인 Sample 정보 리스트
   - Selected 상태인 <span style="color:red">Sample이</span> 없을 경우 하위 문구 노출
@@ -134,6 +135,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
   - Well에 사용된 <span style="color:red">Reagent의 Product Name</span>
 - STAT
   - 선택된 <span style="color:red">Sample</span>의 응급 여/부 상태 정보
+- <span style="color:red">Details</span>
+  - <span style="color:red">클릭 시 [TI-SPT-01] Samples의 해당 Sample 정보로 이동</span>
 
 **4  [X] 버튼**
 - 클릭 시, 상세 정보 닫힘 (리스트 노출)
@@ -243,7 +246,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Start Date | 화면 (검색 영역) | LID-SPT-037 |
 | Reset | 화면 (검색 영역) · 화면 2-4 · 케이스 Case 2 | LID-EVT-022 |
 | Search | 화면 (검색 영역) | LID-STN-016 |
-| Items | 화면 (왼쪽 리스트) | LID-STN-006 |
+| {N} of {M} Items | 화면 (왼쪽 리스트, N = 노출 개수 10 · 30 · 50 · 100, M = 486) | LID-EVT-044 |
 | Export | 화면 (왼쪽 리스트) | LID-EVT-023 |
 | Product | 화면 (왼쪽 리스트) · 화면 3-1 | LID-RUN-023 |
 | Total | 화면 (왼쪽 리스트) | LID-SPT-023 |
@@ -278,6 +281,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Negative control | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-SPT-044 |
 | Positive control | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-SPT-045 |
 | Please select a sample from the Plate. | 디스크립션 3 · 케이스 Case 2 | LID-SPT-030 |
+| Details | 화면 (왼쪽 리스트) · 화면 3-1 · 케이스 Case 2 · 케이스 Case 3 | LID-STN-012 |
+| Selected Plate Info | 화면 3 | LID-SPT-029 |
 | Module | 케이스 Case 1 | LID-EVT-012 |
 | PCR Setup | 케이스 Case 1 | LID-SPT-026 |
 | Plate Sealing | 케이스 Case 1 | LID-SPT-032 |

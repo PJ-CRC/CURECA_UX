@@ -102,6 +102,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
   - <span style="color:red">PCR Setup Module이 PCR Plate를 넘겨받아 그 Barcode를 읽은 시점</span>
 - End Date/Time
   - <span style="color:red">PCR 단계 작업이 끝나 PCR Plate가 Universal PCR Module에서 나온 시점</span>
+- <span style="color:red">Details</span>
+  - <span style="color:red">클릭 시 Plate 상세 노출 : LI-SPT-03-01</span>
 - 정책 참고 : POL-SMP-002, POL-SMP-005, POL-SMP-010
 
 **2-2  Progress 상태 정보(Tooltip)**
