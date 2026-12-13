@@ -168,15 +168,16 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Choose where you want to save your file. | 디스크립션 3 (COMM-5-m(2/4) Popup 서브 문구, 반영 대기 LI-SPT-03-R07) | LID-TMG-019 |
 | Select Export Destination | 디스크립션 3 (COMM-5-m(2/4) Popup 타이틀) | LID-TMG-018 |
 | USB Drive | 디스크립션 3 (COMM-5-m(2/4) Popup 옵션) | LID-TMG-014 |
-| Saves to the connected USB drive | 디스크립션 3 (COMM-5-m(2/4) Popup USB Drive 옵션 설명) | LID-TMG-020 |
+| Saves to the connected USB drive. | 디스크립션 3 (COMM-5-m(2/4) Popup USB Drive 옵션 설명) | LID-TMG-020 |
 | Configured Drive | 디스크립션 3 (COMM-5-m(2/4) Popup 옵션) | LID-TMG-016 |
-| Saves to the path set in System Settings | 디스크립션 3 (COMM-5-m(2/4) Popup Configured Drive 옵션 설명) | LID-TMG-021 |
+| Saves to the path set in System Settings. | 디스크립션 3 (COMM-5-m(2/4) Popup Configured Drive 옵션 설명) | LID-TMG-021 |
 | Product | 화면 2-1 | LID-RUN-023 |
 | Total | 화면 2-1 | LID-SPT-023 |
 | STAT | 화면 2-1 | LID-RUN-024 |
 | Progress | 화면 2-1 | LID-SPT-003 |
 | Start Date/Time | 화면 2-1 | LID-TMG-004 |
 | End Date/Time | 화면 2-1 | LID-TMG-005 |
+| Details | 화면 2-1 | LID-STN-012 |
 | Progress Status | 케이스 Case 1 | LID-SPT-004 |
 | PCR Setup | 케이스 Case 1 | LID-SPT-026 |
 | Plate Sealing | 케이스 Case 1 | LID-SPT-032 |
