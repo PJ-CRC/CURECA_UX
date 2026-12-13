@@ -4152,3 +4152,5 @@
 | 2026-12-13 |  | ref: LID-STN-006 | Sample Tracking | TI-SPT-03 / TI-SPT-03-01 | CID 삭제 | Items |  | PCR Plate Tobe · UI 문구 대조 확정 1번: T 목록 개수 표기는 {N} of {M} Items (LID-EVT-044)로 바뀜 | Claude (정다예 요청) |
 | 2026-12-13 |  | ref: LID-STN-012 | Sample Tracking | TI-SPT-03 / LI-SPT-03 / TI-SPT-03-01 / LI-SPT-03-01 | CID 추가 |  | Details | PCR Plate Tobe · UI 문구 대조 확정 3 · 5번: Plate · Sample 목록 Details 열 (UI 기준) | Claude (정다예 요청) |
 | 2026-12-13 |  | LID-SPT-029 | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 | CID 추가 |  | Selected Plate Info | PCR Plate Tobe · UI 문구 대조 확정 4번: Plate 내 Samples 리스트 제목 (UI 기준, 96-DWP와 같게) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-RUN-023 | Sample Tracking | TI-SPT-03 / LI-SPT-03 | CID 삭제 | Product |  | PCR Plate Plate 목록 묶음 열은 Product가 아니라 Sample (정다예 정정, 확정 2번 바로잡음) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-SPT-022 | Sample Tracking | TI-SPT-03 / LI-SPT-03 / TI-SPT-03-01 / LI-SPT-03-01 | CID 추가 |  | Sample | PCR Plate Plate 목록 묶음 열은 Product가 아니라 Sample (정다예 정정, 확정 2번 바로잡음) | Claude (정다예 요청) |

@@ -89,8 +89,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 **2-1  리스트 노출 항목**
 - Plate ID
   - PCR Setup 단계에서 찍힌 PCR Plate 정보
-- <span style="color:red">Product</span>(Total / STAT)
-  - 상위 Plate에 분주된 <span style="color:red">Product</span> 단위 개수 및 <span style="color:red">STAT</span> 개수
+- <span style="color:red">Sample</span>(Total / STAT)
+  - 상위 Plate에 분주된 <span style="color:red">Sample</span> 단위 개수 및 <span style="color:red">STAT</span> 개수
 - Progress
   - 전체 검사 프로세스 대비 단계별 진행 현황 정보
   - 상태 값 : COMM-4-a
@@ -155,7 +155,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | 1-2 | Status 선택값 | All | 기존 원본 (asis TI-SPT-03 `3543:277124`) |
 | 1-3 | Date 일자 유형 · 기간 | Start Date / 2026-03-05 ~ 2026-03-11 | 기존 원본 (같은 곳) |
 | 2 | Items | 노출 개수 10 · of 486 Items | 기존 원본 (같은 곳) |
-| 2 | Plate 리스트 10행 | 기존 원본 10행 / Plate ID PL0006001 ~ PL0006010 (1 ~ 10행 차례로), 1행 Product Total 88 · STAT 13 | 기존 원본 (같은 곳 리스트 행: Product 값 · Progress · Status · 일시는 그대로. 단 1행 Product Total은 Details Plate Info와 같은 Plate라 87 → 88 (C31), 1행 STAT도 Plate Info와 같게 21 → 13 (Q4의 답 · C32)). Plate ID는 반영 대기 TI-SPT-03-R03 값. 행 수 = Common UX COMM-5-g Type 1 노출 개수 10. Status는 `glossary/status-values.csv` Plate 상태 |
+| 2 | Plate 리스트 10행 | 기존 원본 10행 / Plate ID PL0006001 ~ PL0006010 (1 ~ 10행 차례로), 1행 Sample Total 88 · STAT 13 | 기존 원본 (같은 곳 리스트 행: Product 값 · Progress · Status · 일시는 그대로. 단 1행 Product Total은 Details Plate Info와 같은 Plate라 87 → 88 (C31), 1행 STAT도 Plate Info와 같게 21 → 13 (Q4의 답 · C32)). Plate ID는 반영 대기 TI-SPT-03-R03 값. 행 수 = Common UX COMM-5-g Type 1 노출 개수 10. Status는 `glossary/status-values.csv` Plate 상태 |
 | 2-3 | 노출 개수 | 10 | Common UX COMM-5-g Default |
 | 4 | 페이지네이션 | 1 ~ 10 | 기존 원본 (같은 곳 `Page number`) |
 
@@ -178,7 +178,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | {N} of {M} Items | 화면 2 · 2-3 (N = 노출 개수 10 · 30 · 50 · 100, M = 486) | LID-EVT-044 |
 | No results found. | 디스크립션 2 | LID-STN-015 |
 | Export | 화면 3 | LID-EVT-023 |
-| Product | 화면 2-1 | LID-RUN-023 |
+| Sample | 화면 2-1 | LID-SPT-022 |
 | Total | 화면 2-1 | LID-SPT-023 |
 | STAT | 화면 2-1 | LID-RUN-024 |
 | Progress | 화면 2-1 | LID-SPT-003 |
