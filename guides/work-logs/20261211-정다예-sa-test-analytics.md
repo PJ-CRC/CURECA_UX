@@ -448,8 +448,8 @@ started: 2026-12-11
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0063 | 결정 | POL-STA-003 Test Analytics Legend 구분을 지표마다 나눔 (Test Cost는 Product만, Test TAT는 Legend 없음) | |
-| DS-0064 | 결정 | POL-SMP-002 cids에 Test TAT 화면(TI-STA-03-01 · 03-02)을 더함 | |
+| DS-0063 | 종료 | POL-STA-003 Test Analytics Legend 구분을 지표마다 나눔 (Test Cost는 Product만, Test TAT는 Legend 없음) | POL-STA-003 정의 표 고침 (2026-12-14) |
+| DS-0064 | 종료 | POL-SMP-002 cids에 Test TAT 화면(TI-STA-03-01 · 03-02)을 더함 | POL-SMP-002 cids 더함 (2026-12-14) |
 
 ## 이 작업이 남긴 것
 

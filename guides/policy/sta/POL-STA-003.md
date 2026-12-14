@@ -20,7 +20,9 @@ replaced_by:
 
 | 화면 묶음 | Legend 구분 | Legend 기본값 |
 | --- | --- | --- |
-| Test Analytics | Product / Sample Type | Product, 모든 항목 선택 |
+| Test Analytics — Test Count · Test Ratio | Product / Sample Type | Product, 모든 항목 선택 |
+| Test Analytics — Test Cost | Product | 모든 항목 선택 |
+| Test Analytics — Test TAT | 없음 (검사 항목을 고르지 않음) | - |
 | Instrument | Module / Unit | Module, Dropdown 첫 항목과 그 아래 모든 항목 선택 |
 | Inventory | Consumable / Reagent | Consumable, 첫 번째 항목 하나 선택 |
 | Event | Event Type / Module | Event Type, 모든 항목 선택. Event Type 값은 Instrument, Inventory, Sample, System |
@@ -57,3 +59,4 @@ replaced_by:
 | | 2026-11-03 | Legend 항목은 Assay Pack 등록 검사 항목, 정렬은 Common UX 규칙(없으면 오름차순), 0과 '-' 구분 (ST3, ST4, ST11) | 사용자 답변 |
 | | 2026-12-09 | cids에 Test Forecasting (TI-STA-05)을 더함 (규칙 문장 그대로) | DS-0056 |
 | | 2026-12-10 | 규칙 7: [Export] 저장 방식을 POL-COM-006 규칙 3에 맞춤 (이전: OS 파일 탐색기에서 저장 경로와 파일 이름을 정해 내보냄) | DS-0059 (작업 기록 20261209-서보경-sa-event) |
+| | 2026-12-14 | 정의 표 Test Analytics 줄을 지표마다 나눔: Test Count · Test Ratio는 Product / Sample Type, Test Cost는 Product만, Test TAT는 Legend 없음 | DS-0063 (작업 20261211-정다예-sa-test-analytics) |
