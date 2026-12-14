@@ -4198,3 +4198,5 @@
 | 2026-12-14 |  | ref: LID-STN-218 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 | 재사용 추가 |  | View | 작업 기록 20261211-정다예-sa-test-analytics 5단계 (Workbench R024): DB 맞춤 (CID 추가) | Claude (정다예 요청) |
 | 2026-12-14 |  | LID-STA-016 | Statistical Analysis | TI-STA-03-01 / TI-STA-03-02 | 재사용 추가 |  | Date Range | 작업 기록 20261211-정다예-sa-test-analytics 5단계 (Workbench R024) | Claude (정다예 요청) |
 | 2026-12-14 |  | LID-STA-021 | Statistical Analysis | TI-STA-02-02 / TI-STA-04-02 | 재사용 추가 |  | Please select one or more legends. | 작업 기록 20261211-정다예-sa-test-analytics 5단계 (Workbench R024) | Claude (정다예 요청) |
+| 2026-12-14 |  | LID-IVT-152 | Inventory | TI-IVT-06-T / LI-IVT-06-T | 변경 (표기 규칙) | No data to export | No data to export. | 작업 기록 20261214-최고관리자-inventory-usage-count 5단계 (Workbench R032, 요청자 확인 8 · Common UX 4장 공통 글자 규칙) | Claude (최고관리자) |
+| 2026-12-14 |  | LID-IVT-154 | Inventory | TI-IVT-06-T / LI-IVT-06-T | 변경 (표기 규칙) | Export failed | Export failed. | 작업 기록 20261214-최고관리자-inventory-usage-count 5단계 (Workbench R032, 요청자 확인 8 · Common UX 4장 공통 글자 규칙) | Claude (최고관리자) |
