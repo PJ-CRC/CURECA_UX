@@ -4,7 +4,7 @@
   "reqId": "R035",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-14T11:21:09+09:00",
+  "at": "2026-12-14T14:37:11+09:00",
   "from": "2026-12-14T10:45:41+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -16,22 +16,24 @@
   "nodeId": "",
   "text": "화면 수정 진행해.\n작업 규칙대로 1단계부터 해야하는데, 이미 이전에 했으니, 바로 4단계부터 진행해줘.",
   "models": {
-    "claude-opus-5-5": 158,
+    "claude-opus-5-5": 363,
     "<synthetic>": 5
   },
-  "calls": 163,
-  "input": 301,
-  "cacheWrite": 978706,
-  "cacheRead": 26143072,
-  "output": 173210,
-  "total": 27295289,
-  "usd": 15.5015,
-  "status": "대기",
-  "workMin": 22.8,
+  "calls": 368,
+  "input": 698,
+  "cacheWrite": 1946455,
+  "cacheRead": 54384214,
+  "output": 400715,
+  "total": 56732082,
+  "usd": 31.1034,
+  "status": "보류",
+  "workMin": 38.2,
   "stats": {
-    "sessions": 2,
+    "sessions": 3,
     "sizeCloses": 1,
     "limits": 1,
     "errors": 0
-  }
+  },
+  "screens": 11,
+  "case": "1"
 }
