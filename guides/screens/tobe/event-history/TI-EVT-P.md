@@ -24,7 +24,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 # TI-EVT-P Event History
 
 - T/L 차이: L-IOS(LI-EVT-P)는 4 Status가 Toggle(상태 변경), 5 [Mark All as Closed] 버튼, 6 [Export]가 저장 위치 선택 Popup. T-IOS는 4 Status 값만 노출
-- 호출하는 화면: [TI-EVT-01-P] Event Detail (목록에서 Event 클릭 → 상세로 전환)
+- 호출하는 화면: [TI-EVT-01-P] Event Details (목록에서 Event 클릭 → 상세로 전환)
 - 호출되는 곳: 상단 Bar `Event` 아이콘, 각 화면의 Event 아이콘
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -87,9 +87,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Level : Error, Warning
   - Occurred Date/Time : Event 발생 일시 / 표기 : YYYY-MM-DD hh:mm
   - Status : Open, Closed
-  - Details : 상세 보기 아이콘. 클릭 시 해당 Event의 Event Detail로 전환 : TI-EVT-01-P (행 클릭과 같음)
+  - Details : 상세 보기 아이콘. 클릭 시 해당 Event의 Event Details로 전환 : TI-EVT-01-P (행 클릭과 같음)
 - 동작
-  - 행 클릭 시, 해당 Event의 Event Detail로 전환 : TI-EVT-01-P
+  - 행 클릭 시, 해당 Event의 Event Details로 전환 : TI-EVT-01-P
   - 한 페이지에 (9) 노출 개수 Dropdown에서 선택한 개수만큼 노출
   - 검색 조건과 일치하는 Event가 없을 경우, 'No results found.' 노출
 - 공통 UX 참고 : COMM-5-g, COMM-5-r, COMM-5-v

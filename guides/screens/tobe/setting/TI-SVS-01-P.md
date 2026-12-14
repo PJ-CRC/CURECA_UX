@@ -165,7 +165,7 @@ Modify 프레임
 
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
-| 0 | 화면 제목 · 검색 영역 · Items | Tube Setting / LIS Code (Enter LIS code) · System Code (Enter system code) / Items 100 | 기존 원본 (`Tube Setting_asis` TI-SVS-01-P 보기 `3543:618372` · Modify `3543:618663`) |
+| 0 | 화면 제목 · 검색 영역 · Items | Tube Setting / LIS Code (Enter LIS code) · System Code (Enter system code) / 10 of 100 Items | 기존 원본 (`Tube Setting_asis` TI-SVS-01-P 보기 `3543:618372` · Modify `3543:618663`) |
 | 보기 2 | 목록 10행 (왼쪽, 줄어든 목록) | 기존 원본 10행 그대로 / 10행 System Code SYS-010, 3행 선택 | 기존 원본 (`3543:618372`, 10행 SYS-0010 오타 고침). 개수 = 기존 원본 10행 |
 | 보기 3 | Code Info | System Code SYS-001 · LIS Tube Code LIS-001 | 기존 원본 (`3543:618372`), 칸 이름은 Q2 답 |
 | 보기 3 | Tube Info | Name Tube 3 · Manufacturer - · Model - · Catalog No. - · Height (mm) 100.000 · Cap Diameter (mm) 13.000 · Body Diameter (mm) 13.000 · Bottom Type Flat | 기존 원본 (`3543:618372`) |

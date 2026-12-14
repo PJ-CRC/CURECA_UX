@@ -2,8 +2,8 @@
 cid: TI-SPT-03-01
 pair_cid: LI-SPT-03-01
 tl_relation: 동일
-title: Details
-path: Sample Tracking > PCR Plate > Details
+title: PCR Plate Details
+path: Sample Tracking > PCR Plate > PCR Plate Details
 type: Popup
 version: 2.0
 date: 2026.06.15
@@ -21,11 +21,11 @@ basis_versions:
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5485-1562
 ---
-# TI-SPT-03-01 Details
+# TI-SPT-03-01 PCR Plate Details
 
 - T/L 차이: 없음 (디스크립션 · 케이스 모두 같음, 화면 글자는 GNB · LNB만 다름)
-- 호출하는 화면: [TI-SPT-01] Samples · [TI-SPT-01-01] Details (3 리스트 클릭)
-- 호출되는 곳: [TI-SPT-03] PCR Plate 리스트 행 클릭 (2), [TI-SPT-01-01] Details (6-1) [More]
+- 호출하는 화면: [TI-SPT-01] Samples · [TI-SPT-01-01] Sample Details (3 리스트 클릭)
+- 호출되는 곳: [TI-SPT-03] PCR Plate 리스트 행 클릭 (2), [TI-SPT-01-01] Sample Details (6-1) [More]
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
@@ -79,7 +79,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
   - 최대 멀티 선택 가능한 <span style="color:red">Sample</span> 수 : 96개
   - 행/열 단위 헤더는 단순 정보 영역으로 클릭 불가
 - Default : 모든 <span style="color:red">Sample</span>이 Unselected 상태
-  - <span style="color:red">단, [TI-SPT-01-01] Details (6-1) [More]로 진입 시 해당 Sample의 Well만 Selected 상태</span>
+  - <span style="color:red">단, [TI-SPT-01-01] Sample Details (6-1) [More]로 진입 시 해당 Sample의 Well만 Selected 상태</span>
 - 정책 참고 : POL-SMP-012
 - 케이스 참고 : TI-SPT-03-01/Case > Case 2
 

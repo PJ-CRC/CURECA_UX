@@ -3,7 +3,7 @@ cid: TI-STN-01
 pair_cid: LI-STN-01
 tl_relation: 기능 추가
 title: Policy Setting
-path: Policy Setting
+path: Setting > Policy Setting
 type: Page
 version: 2.0
 date: 2026.06.15
@@ -117,6 +117,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 
 **6-2  Allow Protocol Changes Before Test(Switch)**
 - Default : On
+- 표기 : Switch 안에 현재 값 On / Off 노출
 - 동작
   - 선택 시 Switch 비활성화
   - Off이면 Run 준비의 Check Test Protocol 단계(Run Preparation Step 2)를 건너뛰고 Protocol Setting에서 Apply한 Protocol 적용
@@ -234,9 +235,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Additional configuration options for laboratory operations. | 화면 6 | LID-STN-126 |
 | Test Cut-off Time | 화면 6-1 | LID-STN-127 |
 | Sets the daily cut-off time for laboratory testing. | 화면 6-1 | LID-STN-128 |
+| Setting time | 화면 6-1 (입력칸 글자) | LID-STN-219 |
 | Allow Protocol Changes Before Test | 화면 6-2 | LID-STN-129 |
 | Allow editing protocol settings before testing. | 화면 6-2 | LID-STN-130 |
 | * If set to ‘OFF’, the protocol specified as ‘Apply’ in ‘Protocol Setting’ will be applied, and ‘Run Preparation Step. 2’ will be skipped. | 화면 6-2 | LID-STN-131 |
+| On | 화면 6-2 (Switch 값) | LID-STN-070 |
+| Off | 화면 6-2 (Switch 값) | LID-STN-071 |
 | NC/PC Dispensing Order | 화면 7 | LID-STN-132 |
 | Select the dispensing order of NC and PC on the PCR plate. | 화면 7 | LID-STN-133 |
 | NC-PC | 화면 7 | LID-STN-134 |

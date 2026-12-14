@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-195132",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T19:51:32+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Policy Setting_tobe(완료) - 대조중",
+  "frame": "LI-STN-01",
+  "nodeId": "5082:15",
+  "type": "",
+  "text": "Allow Protocol Changes Switch에 값 On / Off 표기",
+  "note": "Toggle Switch를 Common UX Style=Basic+Label로 바꾸고 현재 값 On 표기 (본 화면 · 케이스), Frame 1 디스크립션에 「표기 : Switch 안에 현재 값 On / Off 노출」\n근거: Policy Setting Tobe · UI 문구 대조 확정 5번 뒤 요청자 결정 (2026-12-14) · 언어셋 LID-STN-070 · 071",
+  "shot": ""
+}

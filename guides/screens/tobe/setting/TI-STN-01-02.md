@@ -3,7 +3,7 @@ cid: TI-STN-01-02
 pair_cid: LI-STN-01-02
 tl_relation: 기능 추가
 title: Extraction Module Usage Setting
-path: Policy Setting > Extraction Module Usage Setting
+path: Setting > Policy Setting > Extraction Module Usage Setting
 type: Popup
 version: 2.0
 date: 2026.06.15
@@ -110,7 +110,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Extraction Module Usage Setting | 화면 제목 · 케이스 Case 1-1 | LID-STN-109 |
-| Extraction Module Availability | 화면 1 · 케이스 Case 1-1 | LID-STN-489 |
 | Product | 화면 1 · 케이스 Case 1-1 | LID-RUN-023 |
 | High-throughput Extraction | 화면 1 · 케이스 Case 1-1 | LID-EVT-051 |
 | Flexible Extraction | 화면 1 · 케이스 Case 1-1 | LID-EVT-052 |

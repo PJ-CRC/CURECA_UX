@@ -1,18 +1,23 @@
 {
-  "reportAt": "2026-12-13T23:11:07+09:00",
+  "reportAt": "2026-12-14T23:36:42+09:00",
   "pc": "DESKTOP-SHJE23R",
   "slug": "desktop-shje23r",
   "user": "정다예",
   "os": "windows",
-  "version": "0.39.2",
+  "version": "0.40.0",
   "alive": true,
   "status": "idle",
   "msg": "요청을 기다리는 중",
-  "statusAt": "2026-12-13T23:11:02+09:00",
+  "statusAt": "2026-12-14T23:36:37+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-14T23:08:15+09:00",
+      "kind": "start",
+      "text": "감시 시작"
+    },
     {
       "at": "2026-12-13T11:07:10+09:00",
       "kind": "start",
@@ -30,5 +35,5 @@
     }
   ],
   "turns": [],
-  "watcherAt": "2026-12-13T23:10:54+09:00"
+  "watcherAt": "2026-12-14T23:36:25+09:00"
 }

@@ -67,7 +67,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=56
   - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
   - 조회 기간 열의 개수가 8개 이상일 경우(또는 화면 해상도 대비 테이블 총 너비가 부모 컨테이너를 초과할 경우), 가로 스크롤 생성
 - <span style="color:red">노출</span> 항목
-  - 발생 건수 단위 정보 (Unit : count)
+  - 발생 건수 단위 정보 <span style="color:red">Unit : count</span>
 - 공통 UX 참고 : COMM-5-g
 - 정책 참고 : POL-STA-003
 
@@ -127,11 +127,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=56
 | --- | --- | --- | --- |
 | - | Tab · Segmented Control | Event Trend / Chart / Table (Table 선택) | 기존 원본 그대로 |
 | 1 | 합계 표 5열 | Total 215 / Instrument 27 / Inventory 84 / Sample 61 / System 43 | 기존 원본 그대로 (asis 3543:471774), Event Type 값 status-values.csv |
-| 2 | 단위 | (Unit : count) | 기존 원본 그대로 |
-| 2-1 | 머리 행 (날짜 열 7개) | Event Type / 01-01 ~ 01-07 | 기존 원본 그대로 |
+| 2 | 단위 | Unit : count | 단위 괄호 뺌 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)) |
+| 2-1 | 머리 행 (날짜 열 7개) | Event Type / 01/01 ~ 01/07 | 날짜 모양 UI 기준 (2026-12-14 Tobe · UI 문구 대조) |
 | 2-2 | 표 4행 | Instrument 2 · 3 · 4 · 6 · 3 · 3 · 6 / Inventory 11 · 13 · 12 · 11 · 13 · 12 · 12 / Sample 10 · 7 · 10 · 5 · 9 · 10 · 10 / System 5 · 6 · 6 · 6 · 5 · 6 · 9 | 기존 원본 4행 그대로 |
 | 2-3 | Total 행 | 28 · 29 · 32 · 28 · 30 · 31 · 37 | 기존 원본 그대로 (열 합계와 같음) |
-| 3 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-07 | 기존 원본 그대로 |
+| 3 | Date Range | Daily (선택) / Monthly, 2026-01-01 ~ 2026-01-07 (기간 한 칸) | 기존 원본 값, 기간 한 칸 UI 기준 (2026-12-14 Tobe · UI 문구 대조) |
 | 4 | Legend | Event Type (선택) / Module, Select All · Instrument · Inventory · Sample · System 모두 선택 | 기존 원본 그대로 |
 | 5 | 버튼 | Export | 기존 원본 그대로 |
 

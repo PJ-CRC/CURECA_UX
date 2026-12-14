@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R035",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-14T15:44:10+09:00",
+  "status": "완료",
+  "at": "2026-12-14T19:44:37+09:00",
   "createdAt": "2026-12-14T10:45:06+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,11 +18,112 @@
   "type": "요청",
   "layout": "",
   "text": "화면 수정 진행해.\n작업 규칙대로 1단계부터 해야하는데, 이미 이전에 했으니, 바로 4단계부터 진행해줘.",
-  "note": "사용 한도로 멈춤 — 19:21에 이어 함 (멈출 때: 4단계 UX 확정 기입함(Ver 2.1.21 · 업데이트 메모 11개 · 기획 진행 표시 검토 완료). 절차 4 언어셋 정리 중\n\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음)",
-  "shot": "",
-  "shots": [],
+  "note": "케이스 1 · 4 ~ 5단계 · 20261214-하승현-protocol-setting-ui-match — UI 확정(바뀐 것 없음)으로 4단계를 닫고 5단계 완료까지 마쳐 작업 기록을 닫았습니다 (끝남 · 바뀌어 반영).\n\n**[4단계 닫음]**\n- 작업 기록: UI 확정 (2026-12-14, 고객 UI 검토에서 바뀐 것 없음) · 4단계 마침 점검 통과\n- Figma: `CID-복제본` 11개 지움 (Protocol Setting_tobe(완료) 페이지)\n\n**[5단계 정보 업데이트]**\n- IA: 해당 없음 (새 CID 없음, 화면 이름 그대로)\n- 반영 대기: 이 작업 대상 화면에 작업 중 항목 없음 / 영향 화면 TI-SPT-01-02 · TI-SPT-01-03은 IA 화면 이름이 그대로라 항목 만들지 않음\n- 반영 대기 새 항목 8개 (점검 발견, Modified By → Modified by): LI-STN-03-01-R02 · LI-STN-03-02-R01 · LI-STN-03-01-02-R02 · LI-RUN-02-01-R10 · TI-SPT-01-02-R07 · LI-SPT-01-02-R06 · TI-SPT-01-03-R06 · LI-SPT-01-03-R05\n- User Type · L-IOS Client Mode: 해당 없음 (표와 같음)\n- 정책서: POL-TST-007 규칙 1 · 4 (Plate 5 · 7 Not Used → N/A) · summary 고침, 변경 이력에 DS-0065 · DS-0066\n- 논의 대상: DS-0065 · DS-0066 6절 채우고 종료, 논의 리스트 다시 만듦, 화면 MD 3개 머리말에서 DS ID 뗌\n- 언어셋: LID-STN-009 Modified By → Modified by (표기 규칙, 메뉴 · Run · Sample Tracking ref 줄) · LID-STN-003 · LID-STN-471 화면 더함 · LID-STN-001 · LID-STN-262 화면 뺌 · LID-STN-263 삭제, 항목 이력 6줄 (나머지 줄은 R034에서 이미 반영)\n- 화면 변경 이력: Ver 2.1.21 9줄 (화면 11개)\n- Alert · Confirm 페이지: 해당 없음 (고친 카탈로그 줄 없음)\n\n**[확인 필요]**\n- C1 `policy/modules/ht-extraction.md` 28줄의 M9600 Plate 배치 글은 아직 5 · 7 Not Used입니다 (이 작업의 반영 범위 밖이라 고치지 않음)\n\n규칙 점검: 이번에 한 단계의 마침 점검 지킴 (4단계 절차 5 · 6, 5단계 절차 1 ~ 3. 모아 둔 질문 없음)\n작업 기준: basis 2026-12-14 15:40 · 작업규칙 CURECA 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
+  "shot": "shots/brex-gram-2_R035.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-gram-2_R035.jpg",
+      "nodeId": "4442:10",
+      "frame": "TI-STN-03-01"
+    },
+    {
+      "file": "shots/brex-gram-2_R035-2.jpg",
+      "nodeId": "4442:15",
+      "frame": "TI-STN-03-02"
+    },
+    {
+      "file": "shots/brex-gram-2_R035-3.jpg",
+      "nodeId": "4442:11",
+      "frame": "TI-STN-03-01-01"
+    },
+    {
+      "file": "shots/brex-gram-2_R035-4.jpg",
+      "nodeId": "4442:16",
+      "frame": "TI-STN-03-02-01"
+    },
+    {
+      "file": "shots/brex-gram-2_R035-5.jpg",
+      "nodeId": "4442:12",
+      "frame": "TI-STN-03-01-02"
+    },
+    {
+      "file": "shots/brex-gram-2_R035-6.jpg",
+      "nodeId": "4442:13",
+      "frame": "TI-STN-03-01-02-01-V"
+    },
+    {
+      "file": "shots/brex-gram-2_R035-7.jpg",
+      "nodeId": "4442:14",
+      "frame": "TI-STN-03-01-02-01-M"
+    },
+    {
+      "file": "shots/brex-gram-2_R035-8.jpg",
+      "nodeId": "4442:17",
+      "frame": "TI-STN-03-02-02-V"
+    },
+    {
+      "file": "shots/brex-gram-2_R035-9.jpg",
+      "nodeId": "4442:18",
+      "frame": "TI-STN-03-02-02-M"
+    },
+    {
+      "file": "shots/brex-gram-2_R035-10.jpg",
+      "nodeId": "4442:21",
+      "frame": "LI-STN-03-01-02-01"
+    },
+    {
+      "file": "shots/brex-gram-2_R035-11.jpg",
+      "nodeId": "4442:23",
+      "frame": "LI-STN-03-02-02"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "4442:10",
+      "name": "TI-STN-03-01"
+    },
+    {
+      "nodeId": "4442:15",
+      "name": "TI-STN-03-02"
+    },
+    {
+      "nodeId": "4442:11",
+      "name": "TI-STN-03-01-01"
+    },
+    {
+      "nodeId": "4442:16",
+      "name": "TI-STN-03-02-01"
+    },
+    {
+      "nodeId": "4442:12",
+      "name": "TI-STN-03-01-02"
+    },
+    {
+      "nodeId": "4442:13",
+      "name": "TI-STN-03-01-02-01-V"
+    },
+    {
+      "nodeId": "4442:14",
+      "name": "TI-STN-03-01-02-01-M"
+    },
+    {
+      "nodeId": "4442:17",
+      "name": "TI-STN-03-02-02-V"
+    },
+    {
+      "nodeId": "4442:18",
+      "name": "TI-STN-03-02-02-M"
+    },
+    {
+      "nodeId": "4442:21",
+      "name": "LI-STN-03-01-02-01"
+    },
+    {
+      "nodeId": "4442:23",
+      "name": "LI-STN-03-02-02"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
@@ -67,40 +168,58 @@
       "by": "하승현",
       "q": "Q9 이번 작업의 Ver을 알려 주세요",
       "text": "2.1.21로 해주고 일자는 26/12/15로 해줘."
+    },
+    {
+      "at": "2026-12-14T19:30:20+09:00",
+      "by": "하승현",
+      "q": "Q10에 답해 주세요. 「지금 그대로」면 이어서 UI팀 작업 · 고객 UI 검토(UI 확정 알림)를 기다립니다",
+      "text": "Q10: Modified by (규칙대로 고침)"
+    },
+    {
+      "at": "2026-12-14T19:36:01+09:00",
+      "by": "하승현",
+      "q": "Q12에 답해 주세요",
+      "text": "Q12: 확정함 (UX 확정 다시 기입)"
+    },
+    {
+      "at": "2026-12-14T19:40:53+09:00",
+      "by": "하승현",
+      "q": "UI팀 작업 · 고객 UI 검토(UI 확정 알림)를 기다립니다. 확정되면 Q14에 답해 주세요",
+      "text": "Q14: UI 확정됨 (고객 UI 검토에서 바뀐 것 없음)"
     }
   ],
   "raws": [
     {
-      "at": "2026-12-14T14:37:24+09:00",
-      "text": "R035는 3단계 그리기를 마쳤고, 지금은 하승현 님의 4단계 사용자 확인 목록 답을 기다리는 「보류」 상태입니다.\n\n- **3단계 그리기:** 사용 한도로 멈췄던 곳부터 이었습니다. 앞서 띄운 서브에이전트는 아무것도 그리지 못하고 끊겨 있어서, 11개 화면(T 9 · L 2)을 서브에이전트 4개에 다시 맡겨 모두 그렸습니다. 화면마다 고치기 전 원본을 `CID-복제본`으로 아래에 남겼고, 패널 디스크립션은 화면 MD대로 옮겼으며(고친 글은 빨간색, 없앤 블록은 빨간 취소선), 케이스 프레임도 함께 고쳤습니다.\n- **작업방 배치:** T 줄 섹션이 길어져 L-IOS 줄을 1672px 아래로 옮기고, 메뉴 · 차수 보드 높이를 맞췄습니다. 기획 진행 표시는 `작업 중` (2026.12.14)으로 바꿨습니다.\n- **마침 점검(기계 검사):** Protocol Details (Modify) 3-6 번호 표시가 드롭다운 글을 덮고 있어 자리를 고친 뒤 통과했습니다.\n  - TI-STN-03-01은 Case 3 조각에도 Details를 넣어서, 화면 MD 「화면 예시 글자」 Case 3 줄에 Details를 더했습니다.\n  - 작업 기록에는 「단계」 표의 3단계 끝(기계 검사 통과), 「화면별 작업」 링크, 「찾은 것」을 적었고, 이어서 작업할 곳은 4단계 절차 1번으로 고쳤습니다.\n- **Workbench에 남긴 질문:**\n  - Q1: 경로 표시를 없앤 뒤 목록 화면으로 어떻게 돌아가는지\n  - Q2: Process 드롭다운으로 공정을 바꿨을 때 그 행의 설정 값\n  - C1 ~ C13: 바꿔 그린 곳이 맞는지 맞음 / 되돌림\n- **사람이 볼 것:** Protocol Details (Modify) 3-6 옆 Q2 · C11 라벨이 드롭다운 글 일부를 가립니다. 놓을 빈자리가 없어 그대로 두었고, 기계 검사 기준에는 걸리지 않습니다.\n\n규칙 점검 줄에는 서브에이전트 4개로 나눠 그렸다고 적었습니다. 서브에이전트 결과 파일(`workbench/tmp/sub/R035/`)은 요청을 「완료」로 닫을 때 지웁니다.",
-      "cut": false
-    },
-    {
-      "at": "2026-12-14T14:37:33+09:00",
-      "text": "R035는 다시 할 일이 없습니다. 지난 차례에 서브에이전트 4개를 백그라운드가 아닌 앞에서 돌렸고, 4개 모두 결과를 돌려준 뒤에 차례를 끝냈습니다. 그래서 이번 「아직 도는 채로 끝냈다」 알림은 실제 상황과 맞지 않습니다.\n\n- **결과 파일:** `workbench/tmp/sub/R035/`에 맡긴 11개 화면의 결과 파일이 모두 `done:true`로 있습니다. 다시 맡길 화면은 없습니다.\n- **처리 상태:** 받은 결과는 지난 차례에 모두 반영했습니다. 작업 기록(3단계 기계 검사 통과, 이어서 작업할 곳 = 4단계 절차 1번), 작업방 배치, 마침 점검까지 끝났습니다.\n- **요청 상태:** 서버에서 지금 「보류」(14:37)이고, 「Q1 ~ Q2, C1 ~ C13에 답해 주세요」 질문을 남겨 두었습니다. 하승현 님이 답하면 4단계 절차 1번 순서 3(답대로 고치기)부터 이어 갑니다.",
-      "cut": false
-    },
-    {
-      "at": "2026-12-14T15:17:43+09:00",
-      "text": "R035에 받은 답을 모두 반영했고, 새로 생긴 확인 하나(C15)만 남아 다시 「보류」로 두었습니다.\n\n- **Q1 (경로 표시를 없앤 뒤 돌아가는 방법):** 답대로 UI 참고 화면처럼 왼쪽 화살표와 목록 화면 이름이 붙은 뒤로 가기 버튼을 화면 왼쪽 위에 넣었습니다.\n  - Pre-Treatment Protocol (TI-STN-03-01-02): 제목 글자를 버튼 「< Pre-Treatment Protocol」로 바꾸고 새 번호 8을 붙였습니다(C14, 맞음으로 기록).\n  - Extraction Protocol Setting View · Modify: 「< Extraction Protocol」 버튼을 넣고 새 번호 6을 붙였습니다(C15).\n  - 화면 MD 3개에 디스크립션 블록(빨간 글), 화면 예시 글자 줄, 화면 표기 글자 줄을 더했습니다.\n- **Q2:** 「지금 그린 대로」라 화면은 그대로 두었습니다.\n- **C1 ~ C13:** 모두 맞음이라 11개 화면의 사용자 확인 라벨 26개와 목록을 지웠습니다.\n- **기계 검사:** 고친 세 화면에서 번호 표시 · 글자 넘침 · 패널 높이를 보았고 통과했습니다.\n\n**답이 필요한 것 (C15):** UI 참고 화면은 Extraction 쪽 화면에도 「< Pre-Treatment Protocol」이라고 적혀 있습니다. 이 화면은 Extraction Protocol 목록에서 들어오므로 「< Extraction Protocol」로 그렸고, 이 글자가 맞는지 맞음 / 되돌림으로 물었습니다. 되돌림을 고르면 UI 글자대로 「< Pre-Treatment Protocol」로 바꿉니다.\n\n**규칙과 다르게 한 곳:** Common UX 규칙대로면 다른 화면으로 가는 글자 버튼은 밑줄 있는 버튼(Underline)입니다. 「UI와 동일하게」라는 답에 따라 밑줄 없는 버튼(Basic)으로 그렸고, 이 판단을 작업 기록에 적었습니다.\n\n작업 기록에는 C14 · C15 줄, Q1 · Q2 답, C1 ~ C13 확인일, 판단해 그린 곳, 이어서 작업할 곳을 적었습니다. C15 답을 받으면 기획 진행 표시를 「검토 중」으로 바꾸고 고객 UX 검토를 기다립니다.",
-      "cut": false
-    },
-    {
-      "at": "2026-12-14T15:26:43+09:00",
-      "text": "C15 맞음을 반영해 사용자 확인 목록이 모두 풀렸습니다. R035는 고객 UX 검토와 UX 확정 답을 기다리는 「보류」 상태로 두었습니다.\n\n- **C15 반영:** Extraction Protocol Setting View · Modify의 C15 라벨과 사용자 확인 목록을 지웠습니다. 이제 11개 화면 어디에도 라벨 · 목록이 없습니다.\n- **기획 진행 표시:** T-IOS · L-IOS 모두 `검토 중` (SB-Update : 2026.12.14)으로 바꿨습니다.\n- **기계 검사:** 지난 검사 뒤로 화면 내용은 바뀌지 않아 다시 하지 않았고, 다시 할지도 묻지 않았습니다.\n- **Workbench에 남긴 질문:** 고객 UX 검토 질의가 있으면 자유 입력으로 적어 달라고 했고, 작업규칙이 차례로 묻는 확인 셋을 한 번에 올렸습니다.\n  - Q7: 최종으로 UX 확정을 할지 (확정함 / 아직)\n  - Q8: UI팀에 넘길지(UI 작업 줄), 요건 1 ~ 12를 모두 「대상」으로 둘지\n  - Q9: 이번 작업의 Ver (지금 화면은 대부분 2.0, TI-STN-03-01-02만 2.0.01)\n  - Q8 · Q9는 Q7이 「아직」이면 답하지 않아도 된다고 적었습니다.\n- **작업 기록:** C15 확인일과 요청자 확인 Q7 ~ Q9 줄을 적었습니다. 이어서 작업할 곳은 「질의가 오면 절차 2, 확정이면 절차 3 순서 4부터」로 고쳤습니다.",
-      "cut": false
-    },
-    {
       "at": "2026-12-14T15:37:43+09:00",
       "text": "UX 확정(Q7)과 UI 작업 줄 「모두 대상」(Q8)은 받았지만, 답에 이번 작업의 Ver(Q9)이 빠져 있었습니다. 작업규칙대로 빠진 답을 추천값으로 채우지 않고, Q9만 다시 묻는 「보류」로 R035를 두었습니다.\n\n- **작업 기록:**\n  - 요건 1 ~ 12의 UI 작업 줄을 「대상」으로 확정해 적었습니다.\n  - 요청자 확인 7 · 8에는 답을 적었고, 9에는 답이 빠져 다시 물었다고 적었습니다.\n  - 이어서 작업할 곳은 「Ver 답 받으면 절차 3 순서 4부터」로 고쳤습니다.\n- **Ver을 받으면 할 일:** 아래 순서로 이어 갑니다.\n  1. 고친 11개 화면의 화면 MD와 패널 Ver에 넣기\n  2. 업데이트 메모 만들기\n  3. UX 확정 기입 · 기획 진행 표시 `검토 완료`\n  4. 언어셋 정리(절차 4)",
+      "cut": false
+    },
+    {
+      "at": "2026-12-14T19:29:12+09:00",
+      "text": "R035는 4단계 절차 4(언어셋 정리 · UI팀에 넘길 것)까지 마치고 「보류」로 두었습니다. 요청자의 답 하나(Q10)를 기다립니다.\n\n**언어셋 정리**\n- 고친 화면 11개의 화면 표기 글자를 언어셋 DB와 대조해 작업 기록 \"언어셋\" 절에 적었습니다.\n  - 화면에서 바뀐 글자: 신규 5줄 · 변경 4줄 · 제거 8줄\n  - 언어셋 DB만 화면에 맞출 줄: 3줄\n- R034에서 언어셋 DB를 이미 화면에 맞춰 두어서, 대조 결과는 모두 「있음」이거나 이미 지워진 줄이었습니다. 새로 넣을 줄은 없습니다.\n- 화면 MD 6개에 빠져 있던 Language ID 9개를 채웠습니다(Details · Time · Heating Temp. · sec · (ºC)).\n- 언어셋 DB 자체는 이 절차에서 고치지 않았습니다. 고치는 일은 5단계에서 합니다.\n\n**UI팀에 넘길 것**\n- 양식을 채워 Workbench 보고에 넣었습니다. 작업 범위 11개 화면, 화면별 변경 정보, 언어셋과 번역, 상태별 화면 8건이 들어 있습니다. 새로 그린 요소와 Alert · Toast는 없습니다.\n\n**질문 Q10 (보류 이유)**\n- 테이블 항목명 「Modified By」가 오늘(12-14) 생긴 공통 글자 규칙(항목명에서도 by · of 같은 전치사는 소문자)과 다릅니다. 고친 11개 화면 모두에 있습니다.\n- 「Modified by」로 고칠지 지금 그대로 둘지 물었고, 추천은 규칙대로 고치는 쪽입니다.\n  - 고치기로 하면 UX 확정 뒤 수정이 되어 11개 화면을 다시 고치고, UI팀에 넘길 것도 고쳐서 다시 드려야 합니다.\n  - 그대로 두면 바로 UI팀 작업 · 고객 UI 검토를 기다리는 구간으로 넘어갑니다.\n\n**기타**\n- 작업 기록에 요청자 확인 10 · 11번 줄을 더하고, 이어서 작업할 곳을 「Q10 답을 받으면 무엇부터 할지」로 고쳐 두었습니다.\n- 이번 차례에는 Figma를 열지도 고치지도 않아서 캡처 · frames는 해당이 없습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-14T19:34:18+09:00",
+      "text": "Q10 답대로 R035 화면 11개의 항목명을 「Modified by」로 고쳤습니다. 요청은 다시 「보류」로 두고 Q12(UX 확정을 다시 할지)의 답을 기다립니다.\n\n**고친 것**\n- **Figma:** 「Modified By」를 「Modified by」로 39곳 고쳤습니다. 화면, 케이스 화면, 디스크립션이 모두 들어 있고 디스크립션은 빨간 글씨로 표시했습니다.\n  - 화면마다 「v2.1.21 update」 메모에 한 줄씩 더했고, 다른 요소와 겹치지 않는 것을 확인했습니다.\n  - 스크린샷은 Pre-Treatment Protocol Setting 화면 한 장만 찍어 봤습니다.\n- **화면 MD 11개:** 같은 글자를 고쳤습니다. 디스크립션은 빨간 글씨 태그로, 표는 글자만 바꿨습니다.\n- **작업 기록:**\n  - 변경 확인 C16을 「맞음」으로 더했습니다.\n  - 언어셋 절에 `변경 · Modified By → Modified by (표기 규칙) · LID-STN-009` 줄을 더했습니다.\n  - 요청자 확인 10번에 답을 적고 12번 줄을 새로 더했습니다.\n  - 이어서 작업할 곳 줄을 고쳤습니다.\n- **고치지 않은 화면:** 짝 화면인 L 목록 화면 3개(LI-STN-03-01 · LI-STN-03-02 · LI-STN-03-01-02)에는 「Modified By」가 그대로 남아 있습니다. Q10 답이 이번에 고친 11개 화면에만 해당해서입니다. 이 화면들과 같은 글자를 쓰는 Run · Sample Tracking 화면은 5단계에서 반영 대기 항목으로 남기도록 작업 기록에 적어 두었습니다.\n\n**질문 Q12**\n- UX 확정 뒤에 화면을 고쳐서, 작업규칙대로 「최종으로 UX 확정을 다시 할까요?」를 물었습니다. Ver은 2.1.21 그대로입니다.\n- 「확정함」이면 UX 확정 날짜를 다시 적고, 바뀐 화면만 담은 UI팀에 넘길 것(Modified by 한 줄)을 드립니다. 그 뒤 UI 확정 알림을 기다립니다.\n\n이번에는 보류로 보내서 frames를 보내지 않았습니다. 그래서 고친 화면의 캡처와 변경 이력은 「완료」 때 남습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-14T19:37:58+09:00",
+      "text": "R035는 지금 「보류」 상태로, UI 확정 알림을 기다립니다. Q12 답 「확정함」까지 반영했고, 서버에서 상태가 「보류」로 바뀐 것을 확인했습니다.\n\n- **작업 기록** (`20261214-하승현-protocol-setting-ui-match`):\n  - 4단계 줄에 UX를 다시 확정한 날(2026-12-14, C16 고친 뒤)을 적었습니다.\n  - 요청자 확인 12에 답 「확정함」을 넣고, 13(UI팀에 넘길 것 보여 줌)과 14(UI 확정 알림 대기)를 더했습니다.\n  - `이어서 작업할 곳:` 줄은 「Q14 답을 받으면 절차 5 → 절차 6 → 5단계」로 고쳤습니다.\n- **UI팀에 넘길 것** (`templates/ui-handover.md` 양식): UX 확정 뒤 바뀐 것만 담아 note에 넣었습니다. 바뀐 것은 C16 하나로, 화면 11개의 항목명 Modified By를 Modified by로 고친 것입니다.\n  - 언어셋은 LID-STN-009 한 줄이고, 다섯 언어 번역이 함께 들어 있습니다. 번역은 법인 검토가 끝난 것 그대로라 AI 번역은 0줄입니다.\n- **질문 `ask` Q14**: UI가 확정됐는지 묻습니다. 고를 값은 「UI 확정됨 (바뀐 것 없음)」, 「UI 확정됨 (바뀐 것 있음 - 직접 적음)」, 「아직」입니다.\n\n이번에는 Figma와 화면 MD를 고치지 않았습니다. C16은 앞 차례에 이미 고쳤습니다. 「완료」를 보내지 않아서 frames, 캡처, 프로토타입 확인도 하지 않았습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-14T19:44:51+09:00",
+      "text": "R035는 「완료」로 닫혔습니다. Q14 답(UI 확정, 고객 UI 검토에서 바뀐 것 없음)대로 4단계를 닫고 5단계까지 마쳤고, 작업 기록은 「끝남 · 바뀌어 반영」입니다. 바뀌어 반영인 까닭은 요건 12가 답에 따라 바뀌었기 때문입니다(View Plate 7도 N/A).\n\n**4단계 닫기**\n- 작업 기록에 UI 확정(2026-12-14)과 4단계 마침 점검 통과를 적었습니다.\n- Figma 「Protocol Setting_tobe(완료)」 페이지에서 `CID-복제본` 프레임 11개를 지웠습니다. 이름이 맞는지 먼저 확인하고 지웠습니다.\n\n**5단계에서 고친 문서**\n- **정책서**: POL-TST-007 규칙 1 · 4와 summary에서 Plate 5 · 7 표시를 Not Used에서 N/A로 바꾸고, 변경 이력에 DS-0065 · DS-0066을 남겼습니다.\n- **논의 대상**: DS-0065 · DS-0066의 6절 「반영」을 채우고 「종료」로 바꿨습니다. 논의 리스트를 다시 만들었고, 화면 MD 3개 머리말에서 DS ID를 뗐습니다.\n- **언어셋**:\n  - LID-STN-009를 Modified By에서 Modified by로 고쳤습니다. Protocol Setting 줄과 Run · Sample Tracking에서 같은 ID를 다시 쓰는 줄이 대상입니다.\n  - 화면 목록(CID 칸)은 LID-STN-003 · 471에 이 화면들을 더하고 LID-STN-001 · 262에서 뺐습니다.\n  - 남는 화면이 없는 LID-STN-263은 삭제로 바꿨습니다.\n  - 항목 이력은 6줄 더했습니다. 나머지 줄은 R034에서 이미 반영돼 있었습니다.\n- **반영 대기**: 새 항목 8개를 만들었습니다. 같은 Modified By 글자를 쓰지만 이번에 고치지 않은 화면들이고(L Protocol Setting 셋, Run 하나, Sample Tracking 넷), 상태는 「대기」입니다.\n  - 영향 화면 TI-SPT-01-02 · TI-SPT-01-03에는 항목을 만들지 않았습니다. IA 화면 이름이 그대로라 디스크립션의 경로 글이 맞다고 제가 판단했습니다.\n- **화면 변경 이력**: Ver 2.1.21로 9줄을 더했습니다(화면 11개).\n- **해당 없음**: IA, User Type · L-IOS Client Mode 표, Alert / Confirm 페이지는 바꿀 것이 없었습니다.\n\n「완료」에는 화면 프레임 11개를 `frames`로 보냈고, 캡처는 서버가 합니다. 「갱신 필요」인 프로토타입은 없었습니다.\n\n**확인 필요**: `policy/modules/ht-extraction.md` 28줄의 Plate 배치 글은 아직 5 · 7 Not Used입니다. 이번 반영 범위 밖이라 고치지 않았고, 「완료」 note에 확인 필요로 적어 두었습니다.",
       "cut": false
     }
   ],
   "work": "20261214-하승현-protocol-setting-ui-match",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-14T15:37:30+09:00",
-    "text": "케이스 1 · 4단계 절차 3 · 20261214-하승현-protocol-setting-ui-match — UX 확정(Q7)과 UI 작업 줄 모두 대상(Q8)을 받았습니다. 이번 작업의 Ver(Q9) 답이 빠져 있어 그것만 다시 여쭙니다.\n\n[답해 주실 것]\n\nQ9 이번 작업의 Ver을 알려 주세요\n  - 자유 입력 (예: 2.1)\n      고르면: 고친 11개 화면 MD 머리말 version과 패널 화면 정보 Ver, 업데이트 메모 제목에 넣습니다.\n  지금 화면 Ver은 대부분 2.0입니다(TI-STN-03-01-02는 2.0.01). 이 답이 있어야 업데이트 메모를 만들고 UX 확정을 기입합니다.\n\n[한 일]\n- Q7 확정함 · Q8 모두 대상: 작업 기록에 적음. Ver을 받으면 업데이트 메모 → UX 확정 기입 → 기획 진행 표시 `검토 완료` → 언어셋 정리 순서로 이어 갑니다.\n\n규칙 점검: 답이 빠진 Q9를 추천값으로 정하지 않고 다시 물음\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음"
+    "at": "2026-12-14T19:37:47+09:00",
+    "text": "케이스 1 · 4단계 · 20261214-하승현-protocol-setting-ui-match — Q12 답(확정함)대로 UX 확정을 다시 기입하고, 바뀐 화면만 UI팀에 넘길 것을 만들었습니다.\n\n**[한 일]**\n- 작업 기록: \"단계\" 표 4단계 UX 확정 날짜 다시 기입 (2026-12-14, C16 뒤 다시 확정) · 요청자 확인 12 답 · 13(넘길 것 보여 줌) 기입\n- UI팀에 넘길 것: C16(Modified By → Modified by) 화면 11개 · 언어셋 LID-STN-009 한 줄만 담음\n- Figma · 화면 MD는 이번 차례에 고치지 않음 (C16은 앞 차례에 고침)\n\n**[UI팀에 넘길 것]** 아래를 복사해 UI팀에 넘겨 주세요.\n\n```text\n[UX → UI 전달] Setting · Protocol Setting · UX 확정 뒤 표기 수정 (Modified By → Modified by)\nUX 확정: 2026-12-14 (C16 고친 뒤 다시 확정)\n요청자: 하승현\n\n■ 1. 작업 범위 (UI 작업 대상)\n• TI-STN-03-01 · Pre-Treatment Protocol · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-10\n• TI-STN-03-02 · Extraction Protocol · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-15\n• TI-STN-03-01-01 · Pre-Treatment Protocol Modify · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-11\n• TI-STN-03-02-01 · Extraction Protocol Modify · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-16\n• TI-STN-03-01-02 · Pre-Treatment Protocol Setting · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-12\n• TI-STN-03-01-02-01-V · Protocol Details (View) · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-13\n• TI-STN-03-01-02-01-M · Protocol Details (Modify) · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-14\n• TI-STN-03-02-02-V · Extraction Protocol Setting (View) · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-17\n• TI-STN-03-02-02-M · Extraction Protocol Setting (Modify) · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-18\n• LI-STN-03-01-02-01 · Protocol Details · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-21\n• LI-STN-03-02-02 · Extraction Protocol Setting · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-23\n\n■ 2. 변경 정보 (화면마다)\nPre-Treatment Protocol (TI-STN-03-01)\n• 수정: 항목명 (Modified By → Modified by) #2-1 · #5-3 (Case 1 포함)\nExtraction Protocol (TI-STN-03-02)\n• 수정: 항목명 (Modified By → Modified by) #2-1 · #5-3 (Case 1 포함)\nPre-Treatment Protocol Modify (TI-STN-03-01-01)\n• 수정: 항목명 (Modified By → Modified by) #3\nExtraction Protocol Modify (TI-STN-03-02-01)\n• 수정: 항목명 (Modified By → Modified by) #3\nPre-Treatment Protocol Setting (TI-STN-03-01-02)\n• 수정: 항목명 (Modified By → Modified by) #1 · #4\nProtocol Details (View) (TI-STN-03-01-02-01-V)\n• 수정: 항목명 (Modified By → Modified by) #4\nProtocol Details (Modify) (TI-STN-03-01-02-01-M)\n• 수정: 항목명 (Modified By → Modified by) #1\nExtraction Protocol Setting (View) (TI-STN-03-02-02-V)\n• 수정: 항목명 (Modified By → Modified by) #1\nExtraction Protocol Setting (Modify) (TI-STN-03-02-02-M)\n• 수정: 항목명 (Modified By → Modified by) #4\nProtocol Details (LI-STN-03-01-02-01)\n• 수정: 항목명 (Modified By → Modified by) #2\nExtraction Protocol Setting (LI-STN-03-02-02)\n• 수정: 항목명 (Modified By → Modified by) #1\n\n■ 3. 언어셋 (바뀐 화면 표기 글자)\n• 변경 · 고친 화면 11개 · Modified By → Modified by (표기 규칙) · LID-STN-009 · 가장 긴 언어 PT: Modificado por\n  DE Bearbeiter · PT Modificado por · ES Modificado por · IT Modificato da · FR Modifié par\n검증 상태: AI 번역 0줄 (번역은 법인 검토 완료 그대로, 영어 표기만 바뀜)\n\n■ 4. 새로 그린 요소 (Common UX에 없어 UX에서 새로 그림)\n없음\n\n■ 5. 상태별 화면 (상태마다 모습이 다른 것)\n없음\n\n■ 6. Alert · Toast (새로 생기거나 바뀐 것)\n없음\n```\n\n**[다음]** UI팀 작업 · 고객 UI 검토를 기다립니다. 「UI 확정됨」을 알려 주시면 고객 UI 검토에서 바뀐 것을 UX에 맞추고(4단계 절차 5) 4단계를 닫은 뒤 5단계(완료)로 갑니다.\n\n규칙 점검: 이번에 한 단계의 마침 점검 지킴 (4단계 절차 3 \"UX 확정 뒤에 고칠 때\" — 다시 확정 · 바뀐 화면만 넘길 것. 4단계 마침 점검은 UI 확정 뒤)\n작업 기준: basis 2026-12-14 15:40 · 작업규칙 CURECA 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ14 UI팀 작업과 고객 UI 검토가 끝나 UI가 확정됐나요?\n  - UI 확정됨 (고객 UI 검토에서 바뀐 것 없음)\n      고르면: 4단계를 닫고 5단계(완료)로 갑니다.\n  - UI 확정됨 (바뀐 것 있음 - 직접 적음)\n      고르면: 적어 주신 것을 UX 화면설계에 맞춘 뒤 5단계로 갑니다.\n  - 아직 (계속 기다림)\n      고르면: 그대로 기다립니다.\n  UI팀 작업과 고객 UI 검토는 이 흐름 밖에서 진행됩니다. 바뀐 것이 있으면 무엇이 어떻게 바뀌었는지 글로 적어 주세요.\n  근거: 4단계 절차 5 · 요청자 확인 14"
   },
   "uid": "WBAH-R035",
   "case": "",

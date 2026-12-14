@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R036",
+  "kind": "request",
+  "reqId": "R036",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-14T19:48:08+09:00",
+  "from": "2026-12-14T19:45:37+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting_tobe(완료)",
+  "frame": "",
+  "nodeId": "",
+  "text": "화면 md, tobe, 언어셋 db 다 반영했나?",
+  "models": {
+    "claude-opus-5-5": 23
+  },
+  "calls": 23,
+  "input": 46,
+  "cacheWrite": 117636,
+  "cacheRead": 2028526,
+  "output": 12215,
+  "total": 2158423,
+  "usd": 1.5913,
+  "status": "완료",
+  "workMin": 2.5,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-204336",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T20:43:36+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Statistical Analysis Ⓣ",
+  "frame": "TI-STA-07-01-1280 Complete · TI-STA-07-02-1280 Complete",
+  "nodeId": "13238:129581",
+  "type": "",
+  "text": "파트2 Inventory 1280 UI 수정",
+  "note": "AI방 UI와 같게: 07-01 Total Usage 231 ea, Total Cost $2,272(07-01 · 07-02), 좌측 Y축 50~0, Legend UX 순서 · 96-DWP 선택 · Sealing Film 비활성, Case Total Usage sets · Tooltip Mon",
+  "shot": ""
+}
