@@ -1,0 +1,107 @@
+{
+  "id": "brex-06_R030",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-14T10:38:20+09:00",
+  "createdAt": "2026-12-14T10:31:23+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "reqId": "R030",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Instrument_tobe(완료)",
+  "pageId": "4138:20732",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "asis -> tobe로 변환하면서 변경된 내용(디스크립션) 내용 빨간색으로 표기해줘",
+  "note": "Instrument_tobe 7개 화면 패널 디스크립션에서 asis 대비 바뀐 글을 빨간색으로 표기했습니다 (글자 색만, 83곳).\n\n**기준**\n- 작업규칙 `reference-rules/description.md` 7절 「바뀐 글 표시」 케이스 3 기준: 작업 기록 `20261130-최고관리자-instrument`의 변경 확인(C1 ~ C54) · 질문 대기 답(Q1 · Q5 · Q6)으로 기존과 달라진 글 + 그 뒤 고친 것(12-02 Current Temp. · 12-08 Event 표시 기준)\n- 단순 문장 다듬기(정책 정리로 바꿔 쓴 말투 · 표기)는 규칙대로 검정 유지\n\n**고친 곳**\n- TI-INS-01-T · LI-INS-01-T: 0 CURECA, 1 Alert_004(T만), 3-2 Enabled · Total · Disabled 줄, 3-5 상태별 Module 수 줄 · POL-EQP-001, 4-1 표시 기준 줄, (L) 6 [Door Control] · MS Mode 미노출 · 잠금 해제 조건 · POL-EQP-008\n- TI-INS-02-T · LI-INS-02-T: 1 Disconnected, 1-4 Door가 여러 개인 Module 줄, 4 T-IOS, 5 Current Temp., 6 Waste Bin/Bottle Status, 7 hh:mm:ss · No item. 줄, (L) 3 POL-EQP-008, 3-1 Door Control 흐름 줄 · Confirm_008 · Alert_048\n- TI-INS-02-01-P: 0 Service만 변경 줄 · Detail, 1 사용될, Device Unit 2대 이상 · Service만 Radio 줄, 2 User Type, 3 변경 가능 조건 · [Cancel] · [OK] 줄\n- LI-INS-02-01-P: 0 모든 User Type 조회만 줄 · Detail, 1 사용될, 2 User Type\n- LI-INS-01-P: 0 · 2-1 · 2-5 · 2-6 · 2-7 · 3 잠금 해제 조건 · Paused / Error 유지 · Confirm_008 · OK · Alert_048 · Unlock All Doors · 안내 문구 줄\n\n[확인 필요]\nC1 표시 범위는 패널 디스크립션만입니다. /Case 프레임의 케이스 설명 · 화면 글자(Tab 이름 · 열 이름 등)는 칠하지 않았습니다.\nC2 화면 MD(`screens/tobe/instrument/`)에는 이번 빨간 표시를 더하지 않았습니다(MD에는 12-08 · 12-09 작업의 표시만 있음). 맞춰야 하면 알려 주세요.\nC3 Run-time 열 제거(12-09) 글은 Figma 패널에 남아 있지 않아(화면 MD에는 빨간 취소선) 칠할 곳이 없었습니다.\n\n작업 기준: basis 2026-12-14 · 작업규칙 CURECA 작업규칙 @수정본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "shot": "shots/brex-06_R030.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-06_R030.jpg",
+      "nodeId": "4231:4119",
+      "frame": "TI-INS-01-T"
+    },
+    {
+      "file": "shots/brex-06_R030-2.jpg",
+      "nodeId": "4232:5604",
+      "frame": "LI-INS-01-T"
+    },
+    {
+      "file": "shots/brex-06_R030-3.jpg",
+      "nodeId": "4231:5715",
+      "frame": "TI-INS-02-T"
+    },
+    {
+      "file": "shots/brex-06_R030-4.jpg",
+      "nodeId": "4235:16516",
+      "frame": "LI-INS-02-T"
+    },
+    {
+      "file": "shots/brex-06_R030-5.jpg",
+      "nodeId": "4231:5388",
+      "frame": "TI-INS-02-01-P"
+    },
+    {
+      "file": "shots/brex-06_R030-6.jpg",
+      "nodeId": "4234:7944",
+      "frame": "LI-INS-02-01-P"
+    },
+    {
+      "file": "shots/brex-06_R030-7.jpg",
+      "nodeId": "4235:16320",
+      "frame": "LI-INS-01-P"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "4231:4119",
+      "name": "TI-INS-01-T"
+    },
+    {
+      "nodeId": "4232:5604",
+      "name": "LI-INS-01-T"
+    },
+    {
+      "nodeId": "4231:5715",
+      "name": "TI-INS-02-T"
+    },
+    {
+      "nodeId": "4235:16516",
+      "name": "LI-INS-02-T"
+    },
+    {
+      "nodeId": "4231:5388",
+      "name": "TI-INS-02-01-P"
+    },
+    {
+      "nodeId": "4234:7944",
+      "name": "LI-INS-02-01-P"
+    },
+    {
+      "nodeId": "4235:16320",
+      "name": "LI-INS-01-P"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-14T10:38:38+09:00",
+      "text": "R030은 「완료」로 닫았습니다. Instrument_tobe 화면 7개의 디스크립션 패널에서 asis와 달라진 글을 빨간색으로 칠했습니다(글자 색만, 83곳).\n\n- **방법**: 처음에는 asis 페이지와 tobe 페이지 글자를 기계로 비교했습니다. 그런데 asis 패널의 행 구조가 달라 거의 모든 줄이 「새 글」로 잡혀서 쓰지 않았습니다. 대신 작업규칙(`description.md` 7절 「바뀐 글 표시」 케이스 3)의 기준을 따랐습니다. 작업 기록 `20261130-최고관리자-instrument`의 변경 확인(C1~C54)과 질문 대기 답(Q1·Q5·Q6)으로 바뀐 글, 그리고 그 뒤 고친 12-02 Current Temp.와 12-08 Event 표시 기준만 칠했습니다. 정책 정리로 문장만 다듬은 곳은 규칙대로 검정으로 두었습니다.\n- **고친 프레임**: TI-INS-01-T, LI-INS-01-T, TI-INS-02-T, LI-INS-02-T, TI-INS-02-01-P, LI-INS-02-01-P, LI-INS-01-P. 찍을 문구는 모두 패널에서 찾았고, LI-INS-01-P는 스크린샷으로 배치가 깨지지 않은 것을 봤습니다. 나머지 6개는 따로 찍어 보지 않았지만 글자 색만 바꿨습니다. 완료 보고에 7개 프레임을 넣었으니 캡처와 변경 이력은 서버가 남깁니다.\n- **프로토타입**: 고친 프레임이 들어간 프로토타입이 없어 맞추기 작업은 쌓지 않았습니다.\n\nWorkbench 답변의 「확인 필요」에 세 가지를 남겼습니다.\n1. 칠한 범위는 패널 디스크립션뿐입니다. /Case 프레임의 케이스 설명과 Tab 이름·열 이름 같은 화면 글자는 칠하지 않았습니다.\n2. 작업규칙은 화면 MD에도 같은 표시를 두라고 하는데, `screens/tobe/instrument/` MD에는 이번 빨간 표시를 더하지 않았습니다. 지금 MD에는 앞선 작업의 표시만 있습니다. 맞춰야 하는지는 담당자 답을 기다립니다.\n3. 12-09에 지운 Run-time 열 설명은 Figma 패널에 남아 있지 않아 칠할 곳이 없었습니다. 화면 MD에는 빨간 취소선으로 남아 있습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "BC4T-R030",
+  "case": "",
+  "takeover": null
+}

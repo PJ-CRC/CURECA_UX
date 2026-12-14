@@ -10,7 +10,7 @@ date: 2026.08.07
 author: 정다예
 client_mode: []
 user_type: [Service, Admin, User]
-policies: [POL-STA-001, POL-STA-002, POL-STA-003 · DS-0063, POL-STA-004, POL-SMP-002 · DS-0064, POL-COM-006]
+policies: [POL-STA-001, POL-STA-002, POL-STA-003, POL-STA-004, POL-SMP-002, POL-COM-006]
 basis: 2026-12-14 10:25 · history 32c1f1bc69
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-11 10:43
@@ -210,16 +210,16 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Test TAT(Turnaround Time) | 화면 1 · 케이스 Case 1-1 | LID-STA-023 |
 | Export | 화면 5 · 케이스 Case 1-1 | LID-EVT-023 |
 | Total Test TAT(Turnaround Time) | 화면 2 · 케이스 Case 1-1 | LID-STA-024 |
-| Total Test Count | 화면 2 · 케이스 Case 1-1 | |
+| Total Test Count | 화면 2 · 케이스 Case 1-1 | LID-STA-027 |
 | {n} hour | 화면 2 · 화면 3-2 · 케이스 Case 1-1 (n = 89.4 · 10 · 8 · 6 · 4 · 2 · 7.0) | LID-STA-025 |
 | Unit : hour | 화면 3-2 | LID-STA-026 |
 | Unit : count | 화면 3-3 | LID-STA-008 |
 | Test TAT | 화면 4 · 화면 6 · 케이스 Case 1-1 | LID-STA-004 |
 | Test Count | 화면 4 · 화면 6 · 케이스 Case 1-1 | LID-STA-002 |
-| Key Metrics | 화면 6 | |
+| Key Metrics | 화면 6 | LID-STA-070 |
 | Test Ratio | 화면 6 | LID-STA-003 |
 | Test Cost | 화면 6 | LID-STA-005 |
-| Filter Options | 화면 6 | |
+| Filter Options | 화면 6 | LID-STA-071 |
 | Date Range | 화면 6-1 | LID-STA-016 |
 | Daily | 화면 6-1 | LID-STA-017 |
 | Monthly | 화면 6-1 | LID-STA-018 |

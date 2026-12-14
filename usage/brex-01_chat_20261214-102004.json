@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261214-102004",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-14T10:20:04+09:00",
+  "from": "2026-12-14T09:17:33+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업 중에 문제가 발생했습니다. 중단된 지점부터 이어서 계속해 주세요.",
+  "turns": 14,
+  "models": {
+    "claude-opus-5-5": 140
+  },
+  "calls": 140,
+  "input": 306,
+  "cacheWrite": 1278742,
+  "cacheRead": 60291091,
+  "output": 198671,
+  "total": 61768810,
+  "usd": 26.2628
+}
