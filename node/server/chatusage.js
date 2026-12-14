@@ -39,7 +39,7 @@ function judge(tools, isProj, saved, t0, t1) {
     if (/use_figma$/.test(n)) { const k = nn(i.fileKey); if (k && isProj(k)) { o.figma = true; if (!o.fileKey) o.fileKey = k; } continue; }
     if (EDIT_TOOLS.test(n)) {
       const p = nn(i.file_path || i.notebook_path), m = DOC_PATH.exec(p);
-      if (m) { o.doc = true; if (m[2] && !o.team) o.team = m[2]; } else if (DEV_PATH.test(p)) o.dev = true;
+      if (m) { o.doc = true; if (!o.team) o.team = m[2] || 'cureca'; } else if (DEV_PATH.test(p)) o.dev = true;
     }
   }
   if (!o.doc && saved) { const s = saved(t0, t1); if (s) { o.doc = true; if (s.team && !o.team) o.team = s.team; } }

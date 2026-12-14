@@ -201,6 +201,9 @@ module.exports = function register(on, h) {
         // 바뀜 기준 = lastModified(고치면 바로 바뀜). version은 Figma가 버전 기록을 남길 때(수십 분 간격)만 바뀌어 붙여 넣은 화면을 못 알아챘다(2026-11-16)
         const j = await figma(`/files/${encodeURIComponent(key)}?depth=1`), v = nn(j && (j.lastModified || j.version));
         if (!v) continue;
+        /* 파일 이름도 확인할 때마다 맞춘다(2026-12-14): 목록을 다시 받을 때만 맞췄더니, 이름만 바꾸고 내용은 그대로인 파일(lastModified 그대로)은 탭에 옛 이름이 남았다 */
+        const fname = nn(j && j.name).trim();
+        if (fname) { core.syncTeamProjName(key, fname); if (p.name !== fname) { p.name = fname; h.saveProj(p); } }
         // 서버를 켠 뒤 처음 볼 때(2026-11-20): 예전에는 버전만 적고 넘어가, 꺼져 있던 동안 바뀐 프레임 목록이 다음 수정 때까지 예전 것으로 남았다.
         //  목록이 그 파일의 마지막 수정보다 오래됐으면 목록만 다시 받는다(캡처는 다시 받지 않는다 — 꺼져 있던 동안의 캡처는 Workbench가 구분을 열 때 자동 캡처로)
         if (!vers[key]) {

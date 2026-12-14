@@ -90,9 +90,10 @@ module.exports = function register(on, h) {
     return Object.assign({}, v, { busy: v.available ? busy(h) : '' });
   }, { readSafe: true });
   // POST /api/update {action:'apply'} — 사람이 [지금 업데이트]를 눌렀을 때
-  on('POST', '/api/update', async ({ body }) => {
+  on('POST', '/api/update', async ({ req, body }) => {
     const b = (await body()) || {};
     if (b.action !== 'apply') throw new Error('알 수 없는 동작입니다.');
+    if (req && core.anyWrite && !core.anyWrite(req)) throw new Error('읽기 권한만 있는 계정은 업데이트할 수 없습니다.');
     if (isDev()) throw new Error('개발용 깃 작업 폴더는 자동 업데이트하지 않습니다.');
     if (applying) throw new Error('이미 업데이트하는 중입니다.');
     const why = busy(h); if (why) throw new Error(why + ' 끝난 뒤 다시 눌러 주세요.');

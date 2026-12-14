@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="appnav.css">
 <script src="common.js"></script>
+<script src="mdview.js"></script>
 <style>
 :root{
   --code-bg:#f0f1f3; --shadow:0 1px 2px rgba(16,24,40,.05);
@@ -96,6 +97,10 @@ dialog.gd-dlg::backdrop{background:rgba(10,12,16,.45)}
 .spec-jobs:empty{display:none}
 /* 보기만 가능한 계정(UX 문서 · 쓰기 권한 없음): 만들기 버튼 숨김 */
 html.doc-ro #docNew,html.doc-ro #docImport{display:none!important}
+/* 새 문서 만들기 보류 질문(2026-12-14): 다른 화면과 같은 고르기 카드 */
+.mk-held{margin:0 0 14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--warn,#b7791f) 45%,transparent);border-radius:10px;background:var(--surface)}
+.mk-held h3{margin:0 0 6px;font-size:14px}.mk-held .af textarea{width:100%;box-sizing:border-box;min-height:34px;margin-top:8px;resize:vertical;font:inherit}
+html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
 /* 다른 팀 문서 가져오기(v0.13.1): 두 팀 이상 소속일 때만 보인다 */
 .gd-btn.sub{background:var(--surface);color:var(--accent)}
 :root[data-theme="dark"] .gd-btn.sub{color:var(--accent)}
@@ -235,6 +240,7 @@ html.doc-ro #docNew,html.doc-ro #docImport{display:none!important}
 
 <!-- 문서 종류 탭(카테고리): 종류를 늘릴 때는 탭을 하나 더하고 스크립트의 KINDS · ORDER에 추가한다(UX가이드 · 변경이력 외 패널은 스크립트가 만든다).
      문서는 .history/guides/{id}/meta.json의 kind로 나눈다(없으면 'guide' = UX가이드 · 'rule' 작업규칙 · 'policy' 정책서 · 'data' 기준데이터 · 'spec' 화면 정의서). 보기 화면은 모두 UX_Guide.html?g={id} -->
+<div id="mkHeld"></div>
 <div class="dtabs" role="tablist" aria-label="문서 종류">
   <button type="button" role="tab" id="tab-rule" data-doc="rule" aria-controls="doc-rule" aria-selected="true">작업규칙</button>
   <button type="button" role="tab" id="tab-policy" data-doc="policy" aria-controls="doc-policy" aria-selected="false" tabindex="-1">정책서</button>
@@ -335,7 +341,7 @@ html.doc-ro #docNew,html.doc-ro #docImport{display:none!important}
 <script>
 /* 작업자 이름(cux.user, 로그인하면 appnav.js가 계정 이름으로 고정) · UX 가이드 목록 */
 (function(){
-  var userInput = document.getElementById('cuxUser');
+  var userInput = document.getElementById('cuxUser'), lastJobs = [];
   try { userInput.value = localStorage.getItem('cux.user') || ''; } catch(e){}
   userInput.addEventListener('input', function(){ try { localStorage.setItem('cux.user', userInput.value.trim()); } catch(e){} });
 
@@ -376,9 +382,10 @@ html.doc-ro #docNew,html.doc-ro #docImport{display:none!important}
         var byKind = {}; docs.forEach(function(g){ var k = g.kind || 'guide'; (byKind[k] = byKind[k] || []).push(g); });
         var guides = byKind.guide || [];
         /* 만드는 중인 작업: UX가이드는 선택 막대 옆, 다른 카테고리(docKind)는 그 탭 위에 */
-        var making = all.filter(function(j){ return j.kind === 'guide' && j.status !== '완료'; });
+        var making = all.filter(function(j){ return j.kind === 'guide' && j.status !== '완료'; }); lastJobs = all;
         var jobs = making.filter(function(j){ return !j.docKind; });
         GEN.forEach(function(k){ $g('jobs-' + k).innerHTML = making.filter(function(j){ return j.docKind === k; }).map(jobChip).join(''); });
+        heldShow(making.filter(function(j){ return j.status === '보류'; }));
         /* 「수정 반영 확인 n」 칩은 없앰(2026-12-10): 같은 화면의 [문서 수정] 숫자가 같은 찾기 결과를 보여 겹쳤다 */
         var setupKey = parseFig(d[2] && d[2].state && d[2].state.figmaUrl) || '';
         /* 작업 기준은 카테고리마다(UX가이드 포함, 2026-11-20) 이 PC의 모든 프로젝트(Figma 파일)에 같이 적용된다(서버가 등록된 모든 파일에 넣고, 새 프로젝트도 같은 문서를 쓴다).
@@ -583,7 +590,7 @@ html.doc-ro #docNew,html.doc-ro #docImport{display:none!important}
       var title = it.type === 'doc' ? (it.docTitle || it.doc) + (it.section ? ' › ' + it.section : '') : it.type === 'proto' ? (it.name || it.proto) + (it.frame ? ' · ' + it.frame : '') : (it.frame || it.nodeId) + (it.page ? ' · ' + it.page : '');
       return '<li><i>' + t + '</i><b>' + esc(title) + '</b><span>' + esc(it.change || '') + '</span></li>';
     }
-    var CHK = { '완료': ['wait', '반영 여부 선택 전'], '반영': ['on', '수정 요청함'], '반영 안 함': ['', '반영 안 함'], '확인': ['wait', '찾는 중'], '진행 중': ['wait', '찾는 중'], '대기': ['wait', '찾기 대기'], '보류': ['', '보류'], '실패': ['', '실패'] };
+    var CHK = { '완료': ['wait', '반영 여부 선택 전'], '반영': ['on', '수정 요청함'], '반영 안 함': ['', '반영 안 함'], '확인': ['wait', '찾는 중'], '진행 중': ['wait', '찾는 중'], '대기': ['wait', '찾기 대기'], '보류': ['', '보류'], '실패': ['', '실패'], '닫음': ['', '닫음'], '취소': ['', '멈춤'] };
     function showLog(e){
       var g = e.g, K = KINDS[e.k] || { label: e.k }, h = '<h2>' + esc(g.title || g.id) + '</h2><div class="lg-meta">' +
         '<span class="w ' + e.w + '">' + (e.w === 'new' ? '생성' : e.w === 'file' ? '직접 수정' : '수정') + '</span><span>' + esc(K.label) + '</span><span>수정 일자 <b>' + esc(when(e.at)) + '</b></span>' +
@@ -608,7 +615,9 @@ html.doc-ro #docNew,html.doc-ro #docImport{display:none!important}
         if (e.r.req) h += '<h3>수정 요청</h3><p class="tx">' + esc(e.r.req) + '</p>';
         h += '<h3>바뀐 부분 <span class="muted" style="font-weight:400">(' + (e.file ? '<code>' + esc(docPath(g, e.file)) + '</code> · ' : '') + esc(e.prev === 'guide.md' ? '처음 내용' : e.prev) + ' → ' + esc(e.rev) + ')</span></h3><div class="lg-diff" id="logDiff"><div class="g">비교하는 중…</div></div>';
         var chks = e.r.checks || [];
-        h += '<h3>수정해야 할 화면 · 연관 항목</h3>' + (chks.length ? chks.map(function(c){
+        /* Claude가 고친 수정본(2026-12-14)은 찾기를 하지 않는다 - 영향 화면은 고칠 때 화면설계서 작업대기로 넘겼다 */
+        if (!chks.length && !e.r.direct && (e.r.jobId || e.r.chat) && String(e.r.at || '') >= '2026-12-14') h += '<h3>수정해야 할 화면 · 연관 항목</h3><p class="muted">Claude가 고칠 때 작업규칙대로 처리했습니다.</p>';
+        else h += '<h3>수정해야 할 화면 · 연관 항목</h3>' + (chks.length ? chks.map(function(c){
           var st = CHK[c.status] || ['', c.status || ''], its = c.items || [];
           return '<div class="lg-chk"><div><b>' + (c.scope === 'spec' ? '연관 항목 찾기' : '고칠 화면 찾기') + '</b><span class="st ' + st[0] + '">' + esc(st[1]) + '</span><span>' + esc(when(c.at)) + (c.by ? ' · 요청 ' + esc(c.by) : '') + (c.pc ? ' · ' + esc(c.pc) : '') + '</span></div>' +
             (its.length ? '<ul>' + its.map(itemLine).join('') + '</ul>' : '<p class="muted">' + esc(c.note || '고칠 곳이 없습니다.') + '</p>') + (c.status === '반영' && c.note ? '<p class="muted" style="margin-top:6px">' + esc(c.note) + '</p>' : '') + '</div>';
@@ -725,6 +734,30 @@ html.doc-ro #docNew,html.doc-ro #docImport{display:none!important}
     });
     function msg(t, err){ $g('gdMsg').textContent = t || ''; $g('gdMsg').className = 'gd-msg' + (err ? ' err' : ''); }
     /* 만드는 중 표시 한 개 */
+    /* 새 문서 만들기가 「보류」(Claude 질문)면 여기서 골라 답한다(2026-12-14 - 예전에는 칩에 「보류」만 보이고 답할 곳이 없었다).
+       답은 같은 작업 text에 덧붙여 「대기」로 되돌린다(ux-docs-new.md 1) */
+    var mkDrafts = {};
+    function heldShow(list){
+      var box = $g('mkHeld'); if (!box) return;
+      var sig = list.map(function(j){ return j.id + '|' + j.note; }).join('\n'); if (box.dataset.sig === sig) return;
+      var f = MKP.focusOf(box); box.dataset.sig = sig;
+      box.innerHTML = list.map(function(j){
+        return '<section class="mk-held" data-mkq="' + esc(j.id) + '"><h3>새 문서 만들기 · ' + esc(j.name) + ' - Claude 질문 (' + esc(j.id) + ')</h3>' + WBMD.card(WBMD.note(j.note || '')) +
+          '<div class="ask"><div class="af"><textarea rows="1" placeholder="덧붙일 답 (고른 답과 함께 보냄)" aria-label="덧붙일 답" data-mkdraft="' + esc(j.id) + '">' + esc(mkDrafts[j.id] || '') + '</textarea></div></div></section>';
+      }).join('');
+      [].forEach.call(box.querySelectorAll('[data-mkq]'), function(c){ MKP.decorate(c, c.dataset.mkq); }); MKP.refocus(box, f);
+    }
+    var MKP = WBMD.picker({ extra: function(id){ return mkDrafts[id]; }, warn: function(m){ WB.alert(m); }, send: function(id, text, btn){
+      var j = (lastJobs || []).filter(function(x){ return x.id === id; })[0]; if (!j) return; btn.disabled = true;
+      var who = (userInput && userInput.value.trim()) || '';
+      fetch('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'update', id: id, status: '대기', ask: null,
+        text: (j.text || '') + '\n\n(답 ' + new Date().toISOString().slice(0, 10) + (who ? ' · ' + who : '') + ')\n' + text, note: (j.note || '') + '\n\n(답함' + (who ? ' · ' + who : '') + ')' }) })
+        .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); delete mkDrafts[id]; MKP.clear(id); $g('mkHeld').dataset.sig = ''; load(); })
+        .catch(function(x){ btn.disabled = false; WB.alert(x.message || '서버에 연결할 수 없습니다.'); });
+    } });
+    document.addEventListener('click', function(e){ MKP.onClick(e); });
+    document.addEventListener('input', function(e){ var t = e.target.closest && e.target.closest('[data-mkdraft]'); if (t) { mkDrafts[t.dataset.mkdraft] = t.value; MKP.fit(t); } MKP.onInput(e); });
+    document.addEventListener('keydown', function(e){ MKP.onKey(e); });
     function jobChip(j){
       return '<span class="gd-st ' + (ST[j.status] || '') + '" title="' + esc(j.name + ' · ' + (j.note || (j.by ? j.by + ' · ' : '') + day(j.createdAt))) + '">' + esc(j.name) + ' ' + esc(j.status === '대기' ? '만들기 대기' : j.status === '진행 중' ? '만드는 중' : j.status) + '</span>';
     }

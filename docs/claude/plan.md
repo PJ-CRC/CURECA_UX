@@ -4,6 +4,14 @@
 
 작업 note는 `jobs.md` 「note 쓰는 법」대로 쓴다(첫 줄 결과 · 머리표 덩어리 · 보류면 질문 모양).
 
+**보류 · 다시 꺼내기 · 다시 열기 · 작업 기록 떼기**(화면이 보내는 sub, 2026-12-14 문서로 적음): `ds-hold`(보류로 미루기) · `ds-unhold`(다시 꺼내기) · `ds-reopen`(종료를 다시 열기)은 plan `{reason, date, by}` - 그 DS 파일의 상태를 바꾸고 4절 기록에 `{date} · {by}: {보류|다시 꺼냄|다시 엶} - {reason}` 한 줄, `list.md` 상태 칸을 맞춘다(그 팀 `discussions.md`에 다른 절차가 있으면 그것대로). `answer` · `answer-apply`에 `plan.release`(작업 기록 이름)가 있으면 그 DS 머리말의 `work`를 비우고(멈춘 · 끝난 작업 기록을 떼기) 5절 맨 아래 결정대로 반영한다.
+
+**회의록 요약 · 뽑기 · 주간 보고용 글의 보류 뒤 답**(2026-12-14): 사람이 골라 답하면 같은 일(`minutes` · `weekly`)이 새로 오고 `text` 끝에 `(J0xx 질문에 답 · 이름)` 줄과 답(`Q1: 값`)이 붙는다 - 앞 작업 note의 질문과 그 답대로 이어 한다.
+
+**새 논의 대상(ds-new) 완료 note**는 첫 줄에 만든 DS ID를 먼저 쓴다(화면이 note의 첫 DS ID로 「보기」를 단다).
+
+**보류 뒤 답**(2026-12-14): 논의 대상 작업을 「보류」(질문은 `ask.items`)로 두면 사람이 일정/작업 화면에서 골라 답한다. 그러면 같은 `sub` · 같은 `plan`에 `plan.reply`(답, `Q1: 값` 줄) · `plan.retry`(앞 작업 ID)를 붙인 작업이 새로 온다 - 앞 작업 note의 질문과 `plan.reply`를 함께 읽고(두 번째 답부터는 `plan.reply`에 앞 답들이 줄로 이어 붙어 있다) 그 답대로 이어서 한다(같은 질문을 다시 하지 않는다).
+
 ## 일정/작업 · 회의록
 
 - 회의록은 md 파일 `.history/minutes/{id}.md`(id `m{YYYYMMDD}-{6자}`)로 저장되고 작업 이력과 함께 깃으로 모든 PC에 공유된다. 머리말 `id · date(YYYY-MM-DD HH:MM) · title · attendees(회사마다 「 / 」로 이음) · by · createdAt · updatedBy · updatedAt`, 그 아래 본문(내용, `## 소제목` · `[주제]` 줄).

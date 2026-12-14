@@ -2181,7 +2181,10 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   /* 「보류」 요청 다시 진행: Claude 미연결 · Figma 인증 등으로 보류된 요청을 「대기」로 돌린다(답변은 비운다).
      「겹침 대기」는 다른 작업자 요청이 끝나면 감시가 알아서 이어 처리하므로 버튼을 두지 않는다 */
   // 넘겨 준 요청(handoff)은 다시 진행하지 않는다(2026-12-04): 다른 PC가 이어 처리 중이라 두 PC가 같은 요청을 처리하게 된다 - 종료 처리만
-  function canRetry(r){ return r.status === '보류' && !hasAsk(r) && !r.handoff && String(r.note || '').indexOf('겹침 대기') !== 0; }
+  /* 모델을 쓸 수 없어 보류된 요청(holdOnModel)은 같은 모델로 다시 해도 또 보류된다 - 다시 진행 대신 종료 처리 뒤 다른 모델로 새로 요청(2026-12-14) */
+  function canRetry(r){ return r.status === '보류' && !hasAsk(r) && !r.handoff && String(r.note || '').indexOf('겹침 대기') !== 0 && !/다른 모델을 골라/.test(String(r.note || '')); }
+  /* 질문(ask.items)이 있으면 「고른 답 보내기」 줄을 질문 아래에(2026-12-14 - 위에 있어 고른 뒤 다시 올라가 보내야 했다) */
+  function lateAsk(r){ return !!(r.ask && r.ask.items && r.ask.items.length); }
   /* Claude의 질문 · 선택지(ask {q, options:[{label, action?, ids?}], free}) — 답하면 요청에 쌓이고(replies) 다시 「대기」로 Claude가 이어서 처리한다.
      선택지 action: 없음(그 글을 답으로) · done(더 할 일 없이 완료) · delete(ids 요청을 지우고 완료). 입력 중인 답은 다시 그려도 남게 drafts에 둔다 */
   var drafts = {};
@@ -2215,10 +2218,12 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     return h + '<div class="ask" data-ask-id="' + esc(r.id) + '"><div class="aq">' + mdView(r.ask.q) + '</div>' + (opts ? '<div class="opts w-only">' + opts + '</div>' : '') +
       (free ? '<div class="af w-only"><textarea rows="1" placeholder="직접 답하기 (Enter 보내기 · Shift+Enter 줄 바꿈)" aria-label="' + esc(r.id) + ' 질문에 답하기" data-draft="' + esc(r.id) + '">' + esc(drafts[r.id] || '') + '</textarea><button type="button" data-send="' + esc(r.id) + '">보내기</button></div>' : '') + '</div>';
   }
+  var answering = {};   // 같은 답을 두 번 보내지 않게(2026-12-14 - Enter 두 번이면 두 번 갔다. 변경 이력과 같게)
   function answer(id, text, resolve, btn){
     if (!online) { say('로컬 서버가 꺼져 있어 보낼 수 없습니다. Figma AI Run을 실행해 주세요.', true); return Promise.resolve(); }
+    if (answering[id]) return Promise.resolve(); answering[id] = 1;
     if (btn) btn.disabled = true;
-    return post({action:'answer', id:id, text:text, resolve:!!resolve})
+    return post({action:'answer', id:id, text:text, resolve:!!resolve}).then(function(x){ delete answering[id]; return x; }, function(e){ delete answering[id]; throw e; })
       .then(function(){ delete drafts[id]; QP.clear(id); renderReqs(); say(id + (resolve ? ' 요청을 「완료」로 마쳤습니다.' : ' 답을 보냈습니다. 백그라운드 Claude가 이어서 처리합니다.')); })
       .catch(function(e){ if (btn) btn.disabled = false; say('답 보내기 실패: ' + e.message, true); });
   }
@@ -2297,8 +2302,8 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
         '<span class="sp"></span><span class="who">' + esc(r.author || '이름 없음') + '</span>' +
         '</div>' + (r.case ? '<div class="h"><span class="cs" title="' + esc(r.work ? '작업 기록 ' + r.work : '새 작업') + '">' + esc(String(r.type || '').replace(/^케이스 /, 'Case ')) + '</span>' + (r.work ? '<span class="who">' + esc(r.work) + '</span>' : '') + '</div>' : '') + '<div class="q" title="' + esc(r.text) + '">요청 · ' + esc(String(r.text || '').split('\n')[0]) + '</div>' +
         ((r.images || []).length ? '<div class="ims">' + r.images.map(function(m){ var ex = ((/\.([a-z0-9]+)$/i.exec(m.file || '') || [])[1] || '').toLowerCase(); if (!attImg(ex)) return '<a class="doc" href="' + esc(m.file) + '" target="_blank" rel="noopener" title="' + esc(m.name || '첨부') + ' · 원본 보기"><b>' + esc(ex.toUpperCase()) + '</b></a>'; return '<a href="' + esc(m.file) + '" target="_blank" rel="noopener" title="' + esc(m.name || '첨부 이미지') + ' · 원본 보기"><img loading="lazy" alt="첨부 이미지" src="' + esc(m.small || m.file) + '"></a>'; }).join('') + '</div>' : '') +
-        askOpenHtml(r) +
-        '<div class="a' + (r.note ? '' : ' wait') + (hasAsk(r) ? ' after-ask' : '') + '">' + (r.note ? (needsAnswer(r) || r.status === '보류' ? window.WBMD.card(noteHtml(r.note)) : noteHtml(r.note)) : esc(prevWait(r) || WAIT[r.status] || '')) + '</div>' + prevHtml(r) +
+        (lateAsk(r) ? '' : askOpenHtml(r)) +
+        '<div class="a' + (r.note ? '' : ' wait') + (hasAsk(r) ? ' after-ask' : '') + '">' + (r.note ? (needsAnswer(r) || r.status === '보류' ? window.WBMD.card(noteHtml(r.note)) : noteHtml(r.note)) : esc(prevWait(r) || WAIT[r.status] || '')) + '</div>' + (lateAsk(r) ? askOpenHtml(r) : '') + prevHtml(r) +
         rawHtml(r) +
         fixedHtml(r) +
         askHtml(r) +

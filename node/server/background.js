@@ -133,10 +133,11 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
       jj.version = (parseInt(jj.version, 10) || 0) + 1; core.writeJson(C.jobFile, jj);
     }
     // 오래 기다린 붙여넣기(2026-12-04): 「대기」는 시간이 가도 그대로라 며칠 뒤 플러그인이 켜지면 갑자기 Ctrl+V가 들어갔다 - 30분 넘게 대기면 「실패」로
-    const pasteOld = (x) => x && x.kind === 'transfer' && x.mode === 'paste' && x.status === '대기' && (Date.now() - (Date.parse(x.updatedAt || x.createdAt) || Date.now())) > 30 * 60000;
+    // 플러그인이 하는 채우기 · 글 수정(fill · text, 2026-12-14)도 오래 기다리면 며칠 뒤 파일을 열 때 옛 내용이 들어간다 - 30분 넘게 대기면 「실패」로
+    const pasteOld = (x) => x && ((x.kind === 'transfer' && x.mode === 'paste') || x.kind === 'fill' || x.kind === 'text') && x.status === '대기' && (Date.now() - (Date.parse(x.updatedAt || x.createdAt) || Date.now())) > 30 * 60000;
     if (jj && core.arr(jj.items).some(pasteOld)) {
       const now = core.now(), done = [];
-      for (const x of core.arr(jj.items)) if (pasteOld(x)) { x.status = '실패'; x.note = '30분 넘게 붙여넣기를 시작하지 못해 멈췄습니다(받는 파일을 연 플러그인이 없었음). 받는 파일을 Figma에서 열고 플러그인을 켠 뒤 비교 창에서 다시 보내세요'; x.updatedAt = now; done.push(x.id); }
+      for (const x of core.arr(jj.items)) if (pasteOld(x)) { x.status = '실패'; x.note = x.kind === 'transfer' ? '30분 넘게 붙여넣기를 시작하지 못해 멈췄습니다(받는 파일을 연 플러그인이 없었음). 받는 파일을 Figma에서 열고 플러그인을 켠 뒤 비교 창에서 다시 보내세요' : '30분 넘게 시작하지 못해 멈췄습니다(그 파일을 연 플러그인이 없었음). Figma에서 파일을 열고 플러그인을 켠 뒤 다시 요청하세요'; x.updatedAt = now; done.push(x.id); }
       jj.version = (parseInt(jj.version, 10) || 0) + 1; core.writeJson(C.jobFile, jj);
       log('오래 기다린 붙여넣기를 실패로: ' + done.join(', '));
     }
@@ -145,7 +146,10 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
       for (const x of core.arr(jj.items)) if (x && x.status === '진행 중' && old(x)) {
         // 옮기기 「만들기」는 되돌려 다시 하면 프레임이 두 번 생긴다 → 실패로(사람이 받는 파일을 확인하고 다시 보내기, 2026-11-17)
         if (x.kind === 'transfer' && (x.phase === 'build' || x.phase === 'pasting')) { x.status = '실패'; x.note = '만들다 10분 동안 소식이 없어 멈춤 — 받는 파일 작업 페이지에 일부가 만들어졌을 수 있습니다. 확인한 뒤 다시 보내세요'; }
+        // 채우기(fill)도 되돌려 다시 하면 행이 두 번 생긴다 → 실패로(2026-12-14 점검)
+        else if (x.kind === 'fill') { x.status = '실패'; x.note = '채우다 10분 동안 소식이 없어 멈춤 - 일부 행이 채워졌을 수 있습니다. Figma에서 확인한 뒤 다시 요청하세요.'; }
         else { x.status = '대기'; x.takenBy = ''; x.note = note; }
+        if (x.startedAt && h.closeRun) { h.closeRun(x, now); x.startedAt = ''; }   // 그때까지 쓴 사용량 구간을 남긴다(요청과 같게)
         x.updatedAt = now; done.push(x.id);
       }
       jj.version = (parseInt(jj.version, 10) || 0) + 1; core.writeJson(C.jobFile, jj);

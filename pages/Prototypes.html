@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="appnav.css">
 <script src="common.js"></script>
+<script src="mdview.js"></script>
 <style>
 
 *{box-sizing:border-box}
@@ -38,6 +39,9 @@ a.pcard:hover{border-color:var(--accent)}
 .chip.ok{background:var(--ok-soft);color:var(--ok)}
 .chip.warn{background:var(--warn-soft);color:var(--warn)}
 .chip.busy{background:var(--accent-soft);color:var(--accent)}
+/* 만들기 작업 카드의 질문 · 버튼(2026-12-14): 보류면 고르기 카드, 실패 · 취소면 다시 요청 · 목록에서 빼기, 만드는 중이면 멈추기 */
+.jcard .thumb{aspect-ratio:auto;min-height:60px;padding:10px 12px;display:block;text-align:left;color:var(--ink-2);font-size:13px;overflow:auto;max-height:420px}
+.jcard .jact{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.jcard .af textarea{width:100%;box-sizing:border-box;min-height:34px;margin-top:8px;resize:vertical;font:inherit}
 .chip.bad{background:var(--red-soft);color:var(--red)}
 .pwrap{position:relative;display:flex;min-width:0}
 .pwrap>.pcard{flex:1}
@@ -214,17 +218,31 @@ a.pcard:hover{border-color:var(--accent)}
   }
 
   var PROJ = [], JOBS = [], PROTOS = [], SHOTS = {}, online = false;
+  function postJ(body){ return fetch('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); return d; }); }
+  /* 만들기 보류 질문(2026-12-14): 골라 답하면 같은 작업에 답을 덧붙여 「대기」로(prototype.md 「보류(질문)」) */
+  var pDrafts = {};
+  var PQ = WBMD.picker({ extra: function(id){ return pDrafts[id]; }, warn: function(m){ toast(m); }, send: function(id, text, btn){
+    var j = JOBS.filter(function(x){ return x.id === id; })[0]; if (!j) return; btn.disabled = true;
+    postJ({ action: 'update', id: id, status: '대기', ask: null, text: (j.text || '') + '\n\n(답 ' + new Date().toISOString().slice(0, 10) + (who() ? ' · ' + who() : '') + ')\n' + text, note: (j.note || '') + '\n\n(답함' + (who() ? ' · ' + who() : '') + ')' })
+      .then(function(){ delete pDrafts[id]; PQ.clear(id); toast(id + ' 답을 보냈습니다. Claude가 이어서 만듭니다.'); load(); }, function(err){ btn.disabled = false; toast('보내지 못했습니다: ' + err.message); });
+  } });
+  document.addEventListener('click', function(e){ PQ.onClick(e); });
+  document.addEventListener('input', function(e){ var t = e.target.closest && e.target.closest('[data-pdraft]'); if (t) { pDrafts[t.dataset.pdraft] = t.value; PQ.fit(t); } PQ.onInput(e); });
+  document.addEventListener('keydown', function(e){ PQ.onKey(e); });
 
   /* ── 목록 ── */
   function render(){
     var busy = JOBS.filter(function(j){ return j.kind === 'prototype' && (j.status === '대기' || j.status === '진행 중'); });
-    var failed = JOBS.filter(function(j){ return j.kind === 'prototype' && (j.status === '실패' || j.status === '보류') && !PROTOS.some(function(p){ return p.jobId === j.id; }); }).slice(0, 3);
-    var syncing = {}; JOBS.forEach(function(j){ if ((j.kind === 'prototype-sync' || j.kind === 'prototype-edit') && (j.status === '대기' || j.status === '진행 중')) syncing[j.proto] = j; });
+    var failed = JOBS.filter(function(j){ return j.kind === 'prototype' && (j.status === '실패' || j.status === '보류' || j.status === '취소') && !PROTOS.some(function(p){ return p.jobId === j.id; }); }).slice(0, 5);
+    var syncing = {}, asking = {}; JOBS.forEach(function(j){ if ((j.kind === 'prototype-sync' || j.kind === 'prototype-edit') && (j.status === '대기' || j.status === '진행 중')) syncing[j.proto] = j; if (/^prototype-/.test(j.kind) && j.status === '보류' && j.proto) asking[j.proto] = j; });
     var h = '';
     busy.concat(failed).forEach(function(j){
-      var fr = j.frames || [];
-      h += '<div class="pcard"><div class="thumb">' + (j.status === '진행 중' ? 'Claude가 만드는 중…' : j.status === '대기' ? '요청 감시 중인 Claude를 기다리는 중' : esc(j.note || j.status)) + '</div><div class="bd">' +
-        '<div class="t"><b>' + esc(j.name) + '</b><span class="chip ' + (j.status === '실패' ? 'bad' : j.status === '보류' ? 'warn' : 'busy') + '">' + esc(j.status === '대기' || j.status === '진행 중' ? '만드는 중 · ' + j.status : j.status) + '</span></div>' +
+      var fr = j.frames || [], run = j.status === '대기' || j.status === '진행 중', held = j.status === '보류';
+      var act = run ? '<button class="btn w-only" type="button" data-jstop="' + esc(j.id) + '">멈추기</button>'
+        : (held ? '' : '<button class="btn primary w-only" type="button" data-jredo="' + esc(j.id) + '">같은 화면으로 다시 요청</button>') + '<button class="btn w-only" type="button" data-jdrop="' + esc(j.id) + '">목록에서 빼기</button>';
+      h += '<div class="pcard jcard"' + (held ? ' data-pq="' + esc(j.id) + '"' : '') + '><div class="thumb">' + (j.status === '진행 중' ? 'Claude가 만드는 중…' : j.status === '대기' ? '요청 감시 중인 Claude를 기다리는 중' : held ? WBMD.card(WBMD.note(j.note || '')) : '<div class="mdv">' + esc(j.note || j.status) + '</div>') +
+        (held ? '<div class="ask"><div class="af w-only"><textarea rows="1" placeholder="덧붙일 답 (고른 답과 함께 보냄)" aria-label="덧붙일 답" data-pdraft="' + esc(j.id) + '">' + esc(pDrafts[j.id] || '') + '</textarea></div></div>' : '') + '<div class="jact">' + act + '</div></div><div class="bd">' +
+        '<div class="t"><b>' + esc(j.name) + '</b><span class="chip ' + (j.status === '실패' || j.status === '취소' ? 'bad' : j.status === '보류' ? 'warn' : 'busy') + '">' + esc(j.status === '대기' || j.status === '진행 중' ? '만드는 중 · ' + j.status : j.status === '보류' ? '답 필요' : j.status) + '</span></div>' +
         '<div class="meta"><span>' + esc(j.id) + '</span><span>' + scrTxt(fr) + '</span><span>' + esc(j.env || '') + '</span><span>' + esc(fmt(j.createdAt)) + '</span></div></div></div>';
     });
     PROTOS.forEach(function(p){
@@ -234,14 +252,15 @@ a.pcard:hover{border-color:var(--accent)}
       var sh = p.shared, other = sh && !sh.mine;
       var chip = other ? '<span class="chip">팀 공유 · ' + esc(sh.by || sh.pc) + '</span>' :
         (sj ? '<span class="chip busy">' + (sj.kind === 'prototype-edit' ? '수정 중' : '맞추는 중') + '</span>' : st ? '<span class="chip warn">갱신 필요 ' + st + '</span>' : '')   /* 「최신」은 표시하지 않는다(2026-12-10): 손볼 것이 있을 때만 띄운다 */ +
-        (sh ? '<span class="chip' + (sh.outdated ? ' warn' : '') + '">' + (sh.outdated ? '다시 공유 필요' : '공유함') + '</span>' : '');
+        (sh ? '<span class="chip' + (sh.outdated ? ' warn' : '') + '">' + (sh.outdated ? '다시 공유 필요' : '공유함') + '</span>' : '') +
+        (!other && asking[p.id] ? '<span class="chip warn" title="Claude 질문이 있습니다 - 열어서 답하세요">답 필요</span>' : '');
       h += '<div class="pwrap"><a class="pcard" href="Prototype.html?id=' + encodeURIComponent(p.id) + '"><div class="thumb"' + (th ? ' style="background-image:url(&quot;' + esc(th) + '&quot;)"' : '') + '>' + (th ? '' : '미리보기 없음') + '</div><div class="bd">' +
         '<div class="t"><b>' + esc(p.name) + '</b>' + chip + '</div>' +
         '<div class="meta"><span>' + scrTxt(fr) + '</span><span>' + esc(fmt(p.updatedAt)) + '</span></div></div></a>' +
         (sj || other ? '' : '<button class="pdel w-only" type="button" data-del="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 지우기">지우기</button>') + '</div>';
     });
     h = h || '<div class="empty">아직 프로토타입이 없습니다. 「＋ 새 프로토타입」으로 화면을 골라 만들기를 요청하세요.</div>';
-    if (render.h !== h) { render.h = h; $('grid').innerHTML = h; }   // 5초마다 불러와도 같으면 다시 그리지 않는다(누르는 중인 카드가 바뀌지 않게)
+    if (render.h !== h) { var fq = PQ.focusOf($('grid')); render.h = h; $('grid').innerHTML = h; [].forEach.call($('grid').querySelectorAll('[data-pq]'), function(c){ PQ.decorate(c, c.dataset.pq); }); PQ.refocus($('grid'), fq); }   // 5초마다 불러와도 같으면 다시 그리지 않는다(누르는 중인 카드가 바뀌지 않게)
   }
   function load(){
     if (location.protocol === 'file:') { setSrv(false); $('grid').innerHTML = '<div class="empty">Figma AI Run 실행 후 http://localhost:8765/Prototypes.html 에서 열어 주세요.</div>'; return; }
@@ -388,6 +407,16 @@ a.pcard:hover{border-color:var(--accent)}
   });
   /* 카드의 「지우기」: 상세 화면의 「목록에서 지우기」와 같음(prototypes/_trash로 옮겨 되살릴 수 있음) */
   $('grid').addEventListener('click', function(e){
+    var jb = e.target.closest('button[data-jstop],button[data-jredo],button[data-jdrop]');
+    if (jb) {
+      var jid = jb.dataset.jstop || jb.dataset.jredo || jb.dataset.jdrop, j = JOBS.filter(function(x){ return x.id === jid; })[0]; if (!j) return;
+      if (jb.dataset.jstop) return WB.confirm(j.id + ' 만들기를 멈출까요?' + (j.status === '진행 중' ? '\nClaude가 만들던 것을 지금 멈춥니다.' : ''), { ok: '멈추기', danger: true }).then(function(ok){ if (!ok) return; jb.disabled = true;
+        postJ({ action: 'stop', id: j.id, by: who() }).then(function(){ toast(j.id + ' 멈췄습니다'); load(); }, function(err){ jb.disabled = false; toast('멈추지 못했습니다: ' + err.message); }); });
+      jb.disabled = true;
+      if (jb.dataset.jredo) return postJ({ action: 'add', kind: 'prototype', fileKey: j.fileKey, name: j.name, text: j.text || '', env: j.env, start: j.start, page: j.page, frames: j.frames || [], link: j.link || '', by: who() })
+        .then(function(d){ return postJ({ action: 'update', id: j.id, status: '확인', note: (j.note || '') + '\n\n(다시 요청: ' + d.job.id + ')' }).then(function(){ toast(d.job.id + ' 만들기를 다시 요청했습니다'); load(); }); }, function(err){ jb.disabled = false; toast('요청하지 못했습니다: ' + err.message); });
+      return postJ({ action: 'update', id: j.id, status: '확인', note: (j.note || '') + '\n\n(목록에서 뺌' + (who() ? ' · ' + who() : '') + ')' }).then(load, function(err){ jb.disabled = false; toast(err.message); });
+    }
     var b = e.target.closest('button[data-del]'); if (!b) return;
     e.preventDefault();
     var p = PROTOS.filter(function(x){ return x.id === b.dataset.del; })[0]; if (!p) return;

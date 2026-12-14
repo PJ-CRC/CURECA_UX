@@ -230,6 +230,56 @@ function teamProjFile(tid) { return path.join(teamCtx(tid).hist, 'config', 'proj
 function readTeamProjects(tid) { const d = readJson(teamProjFile(tid)); return arr(d && d.items).filter((x) => x && x.key); }
 function saveTeamProjects(tid, items) { writeJson(teamProjFile(tid), { items }); syncWant(); }
 /* 팀 프로젝트 이름을 Figma 파일 이름으로(2026-12-14): 등록 때 적은 이름이 남아 Figma에서 파일 이름을 바꿔도 탭에 옛 이름이 보였다 - 프레임 목록을 받을 때 맞춘다 */
+/* 질문 데이터(2026-12-14): Claude가 묻는 것은 모두 ask.items(질문마다 고를 값 2 ~ 6개)로 받는다. 예전에는 Claude가 note에 질문을 글로 적고
+   화면이 글 모양을 짐작해 고르기 버튼을 만들어, 모양이 조금만 달라도(값 사이에 표 등) 글로만 보였다.
+   askCheck: items를 검사 · 정리(틀리면 오류 - Claude가 고쳐 다시 보낸다), askMd: note의 질문 칸(「답해 주실 것」 · 「질문 대기」 머리표 아래)을 빼고
+   items로 정해진 한 모양의 질문 칸을 붙인다(pages/mdview.js가 늘 고르기 카드로 그리는 모양). 요청(R) · 작업(J)이 같이 쓴다 */
+function askCheck(ask, note) {
+  if (!ask || typeof ask !== 'object') return ask || null;
+  const cl = (t) => String(t == null ? '' : t).replace(/\s*\n\s*/g, ' ').trim();
+  const its = Array.isArray(ask.items) ? ask.items : [];
+  const qLine = /^\s*\**\s*Q\d{1,3}[.:]?\s+\S/m;
+  if (!its.length) {
+    if (qLine.test(String(ask.q || '')) || askInNote(note)) throw new Error('질문(Q○)은 ask.items로 보내세요: [{no, q, table?, options:[{t, rec?, why?, then?}] 2 ~ 6개, note?, basis?}]. note에 질문을 글로 적지 않습니다(docs/claude/requests.md 「요청마다」 4 「질문(ask)」).');
+    return ask;
+  }
+  const seen = new Set();
+  const items = its.map((x, k) => {
+    if (!x || !cl(x.q)) throw new Error(`ask.items[${k}]에 질문(q)이 없습니다.`);
+    const no = /^Q?\d{1,3}$/i.test(cl(x.no)) ? 'Q' + cl(x.no).replace(/\D/g, '') : 'Q' + (k + 1);
+    if (seen.has(no)) throw new Error(`ask.items 질문 번호가 겹칩니다: ${no}`); seen.add(no);
+    const opts = (Array.isArray(x.options) ? x.options : []).map((o) => typeof o === 'string' ? { t: o } : (o || {}))
+      .map((o) => ({ t: cl(o.t || o.label).replace(/\s*[(（]\s*추천[^)）]*[)）]\s*$/, ''), rec: !!o.rec, why: cl(o.why).replace(/[()（）]/g, ' ').replace(/\s+/g, ' ').trim(), then: cl(o.then) })).filter((o) => o.t);
+    if (opts.length < 2 || opts.length > 6) throw new Error(`${no}: 고를 값(options)은 2 ~ 6개여야 합니다(지금 ${opts.length}개). 값을 정할 수 없는 질문도 예상 답을 값으로 두세요 - 화면에 직접 입력 칸은 늘 있습니다.`);
+    if (opts.filter((o) => o.rec).length > 1) throw new Error(`${no}: 추천(rec)은 하나만 둡니다.`);
+    if (opts.some((o) => /^[A-Z]{1,2}\d{1,3}[.:]?\s/.test(o.t))) throw new Error(`${no}: 고를 값은 「Q1 」 · 「C2 」처럼 번호로 시작하지 않습니다.`);
+    const tb = String(x.table || '').trim();
+    if (tb && !tb.split('\n').every((l) => /^\|.*\|$/.test(l.trim()))) throw new Error(`${no}: table은 「| … |」 줄로만 씁니다.`);
+    return { no, q: cl(x.q), table: tb || undefined, options: opts, note: cl(x.note) || undefined, basis: cl(x.basis) || undefined };
+  });
+  // 번호 순서대로(작업규칙 「질문은 번호 순서대로」)
+  items.sort((a, b) => +a.no.slice(1) - +b.no.slice(1));
+  return Object.assign({}, ask, { items, q: cl(ask.q) || (items.length > 1 ? `${items[0].no} ~ ${items[items.length - 1].no}에 답해 주세요` : `${items[0].no}에 답해 주세요`) });
+}
+const ASK_HEAD = /^(?:#{1,4}\s+)?\**\s*(?:\[([^\]\n]{1,40})\]|(질문 대기|변경 확인|확인 필요|요청자 확인|사용자 확인 목록|결정할 것))/;
+function askSecOf(t) { const m = ASK_HEAD.exec(t); if (!m) { const b = /^\*\*([^*]+)\*\*:?$/.exec(t) || /^#{1,4}\s+(.+)$/.exec(t); return b ? /질문|답해|답할|물을/.test(b[1]) : null; } return /질문|답해|답할|물을/.test(m[1] || m[2] || ''); }
+// note 질문 칸 안에 「Q1 …」 줄이 있나(질문을 글로만 적었나)
+function askInNote(note) { let on = false; for (const l of String(note || '').replace(/\r/g, '').split('\n')) { if (!/^\s/.test(l)) { const sc = askSecOf(l.trim()); if (sc !== null) { on = sc; continue; } } if (on && (/^\s*\**\s*Q\d{1,3}[.:]?\s+\S/.test(l) || /^\|\s*\**\s*Q\d{1,3}\b/.test(l.trim()))) return true; } return false; }
+function askMd(note, ask) {
+  const its = ask && Array.isArray(ask.items) ? ask.items : []; note = String(note || ''); if (!its.length) return note;
+  const out = []; let drop = false;
+  for (const l of note.replace(/\r/g, '').split('\n')) { if (!/^\s/.test(l)) { const sc = askSecOf(l.trim()); if (sc !== null) drop = sc; } if (!drop) out.push(l); }
+  const md = ['**[답해 주실 것]**'];
+  for (const x of its) {
+    md.push(x.no + ' ' + x.q);
+    if (x.table) md.push('', x.table, '');
+    for (const o of x.options) { md.push('  - ' + o.t + (o.rec ? ' (추천' + (o.why ? ', ' + o.why : '') + ')' : '')); if (o.then) md.push('      고르면: ' + o.then); }
+    if (x.note) md.push('  ' + x.note);
+    if (x.basis) md.push('  근거: ' + x.basis);
+  }
+  return out.join('\n').replace(/\s+$/, '') + '\n\n' + md.join('\n');
+}
+
 function syncTeamProjName(key, name) {
   name = String(name || '').trim(); if (!key || !name) return;
   for (const tid of teamIds()) { const items = readTeamProjects(tid), it = items.find((x) => x.key === key); if (it && it.name !== name) { it.name = name; saveTeamProjects(tid, items); } }
@@ -303,4 +353,4 @@ function tocSig(m) {
 module.exports = { C, init, tocSig, readText, resetInfo, resetAt, preReset, resetFile, pcCode, pcCodes, reqUid, readJson, exists, listJson, now, arr, writeText, writeJson, rmGlob, syncWant, writeLogin, setPw, saveAccount, saveTeams, setMyTeam, meName, readSetup, readAccounts, readAccount, pwHash, testPw, hasAccounts, histReady,
   authRequired, needSync, currentUser, MENUS, MENU_KEYS, ALWAYS_KEYS, WRITE_KEYS, TEAM_MENUS, APPROVALS, APPROVE_KEYS, userWrites, userApproves, userMenus,
   isBrowser, canWrite, anyWrite, canApprove, roMsg, readTeams, fillTeamColors, teamIds, userTeams, myTeams, currentTeam, teamList, teamCtx, itemTeam, meInfo,
-  MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, saveTeamProjects, syncTeamProjName };
+  MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, saveTeamProjects, askCheck, askMd, askInNote, syncTeamProjName };
