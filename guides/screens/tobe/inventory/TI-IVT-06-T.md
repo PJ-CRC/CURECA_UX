@@ -6,7 +6,7 @@ title: Inventory Usage History
 path: Inventory > Usage History Tab
 type: Tab          # Page | Popup | Tab
 version: 2.1.18
-date: 2026.12.02
+date: 2026.12.14
 author: 최고관리자
 client_mode: []
 user_type: [Service, Admin, User]
@@ -23,7 +23,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 ---
 # TI-IVT-06-T Inventory Usage History
 
-- T/L 차이: 화면 같음(LNB 메뉴만 다름)
+- T/L 차이: 화면 같음(LNB 메뉴만 다름). 개수 표기는 T-IOS만 `{N} of {M} Items` 한 줄(노출 개수 Dropdown 왼쪽, Common UX COMM-5-g)
 - 원본: `Inventory_asis` 페이지 같은 이름 · 같은 Ver 프레임 둘 가운데 아래 프레임(3543:361388, 1단계 요청자 답 2026-11-27)
 - 호출하는 화면: 없음 (3 [Export]는 웹 브라우저 다운로드로 파일을 바로 내려받음)
 - 호출되는 곳: LNB > Inventory > Usage History Tab, [TI-IVT-01-T] 등 Inventory Tab 구성
@@ -137,8 +137,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | All · Consumable · Reagent | 화면 1 · 2 · 디스크립션 1 | LID-EVT-003 · LID-IVT-052 · LID-RUN-062 |
 | Select a module · Select a module first | 화면 1 | LID-IVT-036 · LID-IVT-037 |
 | Reset · Search | 화면 5 | LID-EVT-022 · LID-STN-016 |
-| Items | 화면 6 | LID-STN-006 |
-| {n} items | 화면 4 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
+| {N} of {M} Items | 화면 4 · 6 (N = 노출 개수 10 · 30 · 50 · 100, M = 486) | LID-STN-006 |
 | Export | 화면 3 | LID-EVT-023 |
 | No data to export · There is no data in the list to export. · OK | Alert_054 (디스크립션 3) | LID-IVT-152 · LID-IVT-153 · LID-RUN-011 |
 | Export failed · The file could not be saved. Check the save location and try again. · OK | Alert_053 (디스크립션 3) | LID-IVT-154 · LID-IVT-155 · LID-RUN-011 |
