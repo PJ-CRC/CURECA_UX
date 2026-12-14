@@ -2,8 +2,8 @@
   "id": "daye_R024",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-14T10:12:38+09:00",
+  "status": "보류",
+  "at": "2026-12-14T10:14:00+09:00",
   "createdAt": "2026-12-11T13:11:35+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "작업 진행해줘",
-  "note": "4단계 절차 1 — Chip/Filter Disabled 연결 고침 · 기계 검사\n\n작업 기준: basis 2026-12-11 13:12 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "케이스 3 · 4단계 · 20261211-정다예-sa-test-analytics — 사용자 확인 목록과 질의가 모두 풀렸고 기계 검사를 통과했습니다. 최종으로 UX 확정을 하시겠습니까?\n\n**[답해 주실 것]**\n- UX 확정: 「확정함」이면 기계 검사를 한 번 더 검토할지 여쭌 뒤 UX 확정을 기입합니다. 「아직」이면(고객 검토가 남음 등) 기다립니다.\n- UX 확정 때는 tobe 페이지에 업데이트 메모 등을 넣어야 해서, 확정하시면 작업 페이지를 **SA_Test Analytics_tobe(작업중)**으로 되돌려 주세요.\n\n**[한 일]**\n- Chip/Filter Disabled 변형(L · S)의 속성 연결(Front Text · Back Text · Show Icon · ↳ Icon)을 Unselected와 같게 고침. Test Cost 두 화면 칩 10개가 원래 폭(54 ~ 72)으로 돌아오고 아이콘이 사라짐.\n- 기계 검사(8화면): 기획 프레임 글꼴 Inter만, 패널 높이 ≤ 프레임, 라벨 · 사용자 확인 목록 0, 칩 넘침 없음, 02-02 단위 글 「(Unit : %, count)」 확인 — 통과.\n- 작업 기록 4단계 줄 · 이어 갈 곳 기입.\n\n규칙 점검: 4단계 절차 1 순서 4 기계 검사 통과 · 절차 3 물음 (케이스 3이라 기획 진행 표시는 바꾸지 않음)\n\n작업 기준: basis 2026-12-11 13:12 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "최종으로 UX 확정을 하시겠습니까?",
+    "options": [
+      {
+        "label": "확정함"
+      },
+      {
+        "label": "아직"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-11T13:21:36+09:00",
