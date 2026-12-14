@@ -4177,3 +4177,4 @@
 | 2026-12-13 |  | LID-CPW-008 | Profile | TI-CPW-01-P | 변경 (삭제 → 사용) |  | Receive alerts errors and warnings. | Profile Tobe · UI 문구 대조 확정 5번: Event Notifications를 UI처럼 토글 + 설명으로 (UI 기준) | Claude (정다예 요청) |
 | 2026-12-13 |  | ref: LID-STN-070 | Profile | TI-CPW-01-P | 변경 (사용 → 삭제) | On |  | Profile Tobe · UI 문구 대조 확정 5번: 라디오 → 토글로 바뀌어 On 글자 없음 (UI 기준) | Claude (정다예 요청) |
 | 2026-12-13 |  | ref: LID-STN-071 | Profile | TI-CPW-01-P | 변경 (사용 → 삭제) | Off |  | Profile Tobe · UI 문구 대조 확정 5번: 라디오 → 토글로 바뀌어 Off 글자 없음 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-14 |  | LID-EVT-026 | Event History | TI-EVT-01-P / LI-EVT-01-P | 추가 |  | Back to list | Event History UI ↔ UX 점검 (상세 팝업 Back to list 버튼 살림, 요청자 결정) · 삭제 줄을 다시 씀 | Claude (서보경 요청) |
