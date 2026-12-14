@@ -1,0 +1,14 @@
+{
+  "rev": "20261215-084852_brex-01-2",
+  "by": "서보경",
+  "at": "2026-12-15T08:48:52+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): Case 1. Chart 상세 데이터 Tooltip",
+  "base": "20261214-203335_brex-01-2",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "tobe/statistical-analysis/TI-STA-02-01.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}
