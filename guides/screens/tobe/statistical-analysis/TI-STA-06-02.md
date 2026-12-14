@@ -67,7 +67,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=59
   - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
   - 조회 기간 열의 개수가 8개 이상일 경우(또는 화면 해상도 대비 테이블 총 너비가 부모 컨테이너를 초과할 경우), 가로 스크롤 생성
 - <span style="color:red">노출</span> 항목
-  - <span style="color:red">Error Rate 단위 정보 (Unit : %)</span>
+  - <span style="color:red">Error Rate 단위 정보 Unit : %</span>
 - 공통 UX 참고 : COMM-5-g
 - 정책 참고 : POL-STA-003, POL-STA-006
 
@@ -142,13 +142,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=59
 | 3 | Tab | Run-time Trend / Error Rate Trend (선택) | 기존 원본 그대로 |
 | 4 | Segmented Control | Chart / Table (Table 선택) | 기존 원본 그대로 |
 | 7 | 버튼 | Export | 기존 원본 그대로 |
-| - | 영역 타이틀 | Error Rate Trend (Cumulative) | 기존 원본 그대로 |
+| - | 영역 타이틀 | Error Rate Trend(Cumulative) | 기존 원본, 괄호 앞 붙여 씀 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)) |
 | 1 | 합계 표 4열 | Consumable Storage (1) 10% · Consumable Storage (2) 11% · Consumable Storage (3) 13% · Consumable Storage (4) 16% | 기존 원본 값 그대로 (2-2 행 값의 평균), 이름 띄어 씀 (C12) |
-| 2 | 단위 | (Unit : %) | 기존 원본 그대로 |
-| 2-1 | 머리 행 (날짜 열 14개) | Module / 01-01 ~ 01-14 (01-01 ~ 01-07 7개가 보이고 01-08 ~ 01-14는 가로 스크롤) | 지어 씀: 기본 화면 예시 기간 Daily 전일 기준 최근 14일 (C3), 열 8개 이상이라 가로 스크롤 (POL-STA-003 규칙 6), 보이는 열 너비는 기존 원본 (asis 3543:440479) |
-| 2-2 | 표 4행 (보이는 7열) | Consumable Storage (1) 8 · 9 · 10 · 12 · 9 · 9 · 12 / (2) 8 · 10 · 10 · 13 · 14 · 10 · 13 / (3) 14 · 11 · 14 · 11 · 12 · 13 · 14 / (4) 15 · 16 · 16 · 15 · 16 · 16 · 16 (01-08 ~ 01-14는 같은 값을 되풀이) | 기존 원본 4행 그대로 (월 → 일 열), 뒤 7열은 TI-STA-06-01 3-3과 같은 값 |
-| 2-3 | Total 행 (보이는 7열) | 11 · 12 · 13 · 13 · 13 · 12 · 14 | 지어 씀: 총 가동 횟수가 Module마다 같다고 보고 4행 값의 평균을 반올림 (C10, 기존 원본 11 · 11 · 12 · 13 · 13 · 12 · 14) |
-| 5 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C3) |
+| 2 | 단위 | Unit : % | 기존 원본, 괄호 뺌 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)) |
+| 2-1 | 머리 행 (날짜 열 14개) | Module / 01/01 ~ 01/14 (01/01 ~ 01/07 7개가 보이고 01/08 ~ 01/14는 가로 스크롤) | 날짜 모양 UI 기준 (2026-12-14 Tobe · UI 문구 대조), 지어 씀: 기본 화면 예시 기간 Daily 전일 기준 최근 14일 (C3), 열 8개 이상이라 가로 스크롤 (POL-STA-003 규칙 6), 보이는 열 너비는 기존 원본 (asis 3543:440479) |
+| 2-2 | 표 4행 (보이는 7열) | Consumable Storage (1) 8% · 9% · 10% · 12% · 9% · 9% · 12% / (2) 8% · 10% · 10% · 13% · 14% · 10% · 13% / (3) 14% · 11% · 14% · 11% · 12% · 13% · 14% / (4) 15% · 16% · 16% · 15% · 16% · 16% · 16% (01/08 ~ 01/14는 같은 값을 되풀이) | 기존 원본 4행 값 (월 → 일 열), 값 뒤 % UI 기준 (2026-12-14 Tobe · UI 문구 대조), 뒤 7열은 TI-STA-06-01 3-3과 같은 값 |
+| 2-3 | Total 행 (보이는 7열) | 11% · 12% · 13% · 13% · 13% · 12% · 14% | 값 뒤 % UI 기준 (2026-12-14 Tobe · UI 문구 대조), 지어 씀: 총 가동 횟수가 Module마다 같다고 보고 4행 값의 평균을 반올림 (C10, 기존 원본 11 · 11 · 12 · 13 · 13 · 12 · 14) |
+| 5 | Date Range | Daily (선택) / Monthly, 2026-01-01 ~ 2026-01-14 (기간 한 칸) | 지어 씀 (C3), 기간 한 칸 UI 기준 (2026-12-14 Tobe · UI 문구 대조) |
 | 6 | Legend | Module (선택) / Unit, Consumable Storage Dropdown, Select All (선택) · Consumable Storage (1) ~ (4) (선택) | 기존 원본 그대로 |
 
 ## 화면 표기 글자
@@ -161,7 +161,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=59
 | Chart | 화면 4 | LID-STA-006 |
 | Table | 화면 4 | LID-STA-007 |
 | Export | 화면 7 | LID-EVT-023 |
-| Error Rate Trend (Cumulative) | 화면 영역 타이틀 | LID-STA-060 |
+| Error Rate Trend(Cumulative) | 화면 영역 타이틀 | LID-STA-060 |
 | Consumable Storage | 화면 1 · 화면 2-2 · 화면 6 | LID-EVT-049 |
 | Unit : % | 화면 2 | LID-STA-061 |
 | Module | 화면 2-1 · 화면 6 | LID-EVT-012 |

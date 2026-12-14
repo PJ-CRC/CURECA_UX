@@ -77,8 +77,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=59
 - 동작
   - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
 - <span style="color:red">노출</span> 항목
-  - 타이틀 : Error Rate Trend (Cumulative)
-  - <span style="color:red">Error Rate 단위 정보 : (Unit : %)</span>
+  - 타이틀 : <span style="color:red">Error Rate Trend(Cumulative)</span>
+  - <span style="color:red">Error Rate 단위 정보 : Unit : %</span>
   - 기간별/<span style="color:red">Module · Unit별 누적 Error Rate</span> 추이 차트 및 수치 정보
 - 정책 참고 : POL-STA-003, POL-STA-006
 
@@ -99,7 +99,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=59
 - 동작
   - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
   - 마우스 오버 시 해당 시점의 상세 데이터 <span style="color:red">Tooltip</span> 노출
-    - <span style="color:red">Tooltip 노출 항목 : 날짜, Total, Module · Unit별 Error Rate</span>
+    - <span style="color:red">Tooltip 노출 항목 : 날짜 · 요일, Module · Unit별 Error Rate</span>
 - <span style="color:red">노출</span> 항목
   - 선택 항목별 <span style="color:red">Error Rate</span> 기반의 단일 또는 다중 꺾은선 형태로 <span style="color:red">노출</span>
 - 케이스 참고 : <span style="color:red">TI-STA-06-01/Case > Case 1</span>
@@ -199,14 +199,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=59
 | 1 | Tab | Run-time Trend / Error Rate Trend (선택) | 기존 원본 그대로 |
 | 2 | Segmented Control | Chart (선택) / Table | 기존 원본 그대로, POL-STA-001 규칙 5 |
 | 6 | 버튼 | Export | 기존 원본 그대로 |
-| 3 | 영역 타이틀 · 단위 | Error Rate Trend (Cumulative) / (Unit : %) | 기존 원본 그대로 |
+| 3 | 영역 타이틀 · 단위 | Error Rate Trend(Cumulative) / Unit : % | 기존 원본, 타이틀 괄호 앞 붙여 씀 · 단위 괄호 뺌 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)) |
 | 3-4 | 누적 Error Rate 4개 | Consumable Storage (1) 10% · Consumable Storage (2) 11% · Consumable Storage (3) 13% · Consumable Storage (4) 16% | 기존 원본 값 그대로, 이름은 한 줄로 띄어 씀 (반영 대기 TI-STA-06-01-R08, C12) |
-| 3-1 | X축 날짜 14개 | 01-01 ~ 01-14 | 지어 씀: 기본 화면 예시 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C3), 모양은 TI-STA-05-01 3-1과 같음 |
-| 3-2 | Y축 | 30% · 25% · 20% · 15% · 10% · 0% | 기존 원본 그대로 |
+| 3-1 | X축 날짜 14개 | 01/01 ~ 01/14 | 날짜 모양 UI 기준 (2026-12-14 Tobe · UI 문구 대조), 지어 씀: 기본 화면 예시 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C3), 모양은 TI-STA-05-01 3-1과 같음 |
+| 3-2 | Y축 | 30 · 25 · 20 · 15 · 10 · 0 | 기존 원본 값, 눈금 뒤 % 뺌 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)) |
 | 3-3 | 꺾은선 4개 (점 14개씩, %) | (1) 8 · 9 · 10 · 12 · 9 · 9 · 12 · 8 · 9 · 10 · 12 · 9 · 9 · 12 / (2) 8 · 10 · 10 · 13 · 14 · 10 · 13 · 8 · 10 · 10 · 13 · 14 · 10 · 13 / (3) 14 · 11 · 14 · 11 · 12 · 13 · 14 · 14 · 11 · 14 · 11 · 12 · 13 · 14 / (4) 15 · 16 · 16 · 15 · 16 · 16 · 16 · 15 · 16 · 16 · 15 · 16 · 16 · 16 | 기존 원본 TI-STA-06-02 표 4행 값 7개를 두 번 (C3) |
-| 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C3) |
+| 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 ~ 2026-01-14 (기간 한 칸) | 지어 씀 (C3), 기간 한 칸 UI 기준 (2026-12-14 Tobe · UI 문구 대조) |
 | 5 | Legend | Module (선택) / Unit, Consumable Storage Dropdown, Select All (선택) · Consumable Storage (1) ~ (4) (선택) | 기존 원본 그대로 |
 | Case 1-1 | Module 이름 | `Consumable Storage (1)` 모양 (이름과 번호 사이 띄움), 누적 Error Rate · 차트 범례도 한 줄 | 반영 대기 TI-STA-06-01-R08 (C12) |
+| Case 1-1 | Tooltip | 01/04 Sun / Consumable Storage (1) 12% · (2) 13% · (3) 11% · (4) 15% (합계 줄 없음) | 날짜 · 요일, 합계 줄 뺌 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)) |
 
 ## 화면 표기 글자
 
@@ -218,9 +219,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=59
 | Chart | 화면 2 | LID-STA-006 |
 | Table | 화면 2 | LID-STA-007 |
 | Export | 화면 6 | LID-EVT-023 |
-| Error Rate Trend (Cumulative) | 화면 3 · 케이스 Case 1-1 · Case 2-1 | LID-STA-060 |
+| Error Rate Trend(Cumulative) | 화면 3 · 케이스 Case 1-1 · Case 2-1 | LID-STA-060 |
 | Unit : % | 화면 3 · 케이스 Case 1-1 | LID-STA-061 |
-| Total | 케이스 Case 1-1 | LID-SPT-023 |
+| Mon | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-009 |
+| Tue | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-010 |
+| Wed | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-011 |
+| Thu | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-012 |
+| Fri | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-013 |
+| Sat | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-014 |
+| Sun | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-015 |
 | Consumable Storage | 화면 3-4 · 화면 5 · 케이스 Case 1-1 · Case 2-1 | LID-EVT-049 |
 | Date Range | 화면 4 · 케이스 Case 2-1 | LID-STA-016 |
 | Daily | 화면 4 · 케이스 Case 2-1 | LID-STA-017 |

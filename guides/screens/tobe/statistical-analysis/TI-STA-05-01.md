@@ -75,7 +75,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=58
   - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
 - <span style="color:red">노출</span> 항목
   - 타이틀 : Run-time Trend
-  - <span style="color:red">Run-time</span> 단위 정보 : (Unit : hour)
+  - <span style="color:red">Run-time</span> 단위 정보 : <span style="color:red">Unit : hour</span>
   - 기간별/<span style="color:red">Module · Unit별 Run-time</span> 추이 차트 및 수치 정보
 - 정책 참고 : POL-STA-003, POL-STA-006
 
@@ -96,7 +96,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=58
 - 동작
   - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
   - 마우스 오버 시 해당 시점의 상세 데이터 <span style="color:red">Tooltip</span> 노출
-    - <span style="color:red">Tooltip 노출 항목 : 날짜, Total, Module · Unit별 Run-time</span>
+    - <span style="color:red">Tooltip 노출 항목 : 날짜 · 요일, Total, Module · Unit별 Run-time</span>
 - <span style="color:red">노출</span> 항목
   - 선택 항목별 <span style="color:red">Run-time</span> 기반의 단일 또는 다중 꺾은선 형태로 <span style="color:red">노출</span>
 - 케이스 참고 : TI-STA-05-01/Case > Case 1
@@ -257,15 +257,16 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=58
 | 1 | Tab | Run-time Trend (선택) / Error Rate Trend | 기존 원본 그대로 (Service 화면, POL-STA-001 규칙 3) |
 | 2 | Segmented Control | Chart (선택) / Table | 기존 원본 그대로, POL-STA-001 규칙 5 |
 | 6 | 버튼 | Export | 기존 원본 그대로 |
-| 3 | 영역 타이틀 · 단위 | Run-time Trend / (Unit : hour) | 기존 원본 그대로 |
+| 3 | 영역 타이틀 · 단위 | Run-time Trend / Unit : hour | 기존 원본, 단위 괄호 뺌 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)) |
 | 3-4 | 합계 | Total 214 / Sample Storage 214 | 지어 씀: 3-3 일별 값 14개의 합 (기존 원본 107은 7일 합) |
-| 3-1 | X축 날짜 14개 | 01-01 ~ 01-14 | 지어 씀: 기본 화면 예시 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C3), 모양은 기존 원본 (asis 3543:440042) |
-| 3-2 | Y축 | 20 hour · 16 hour · 12 hour · 8 hour · 4 hour · 0 hour | 기존 원본 그대로 |
+| 3-1 | X축 날짜 14개 | 01/01 ~ 01/14 | 날짜 모양 UI 기준 (2026-12-14 Tobe · UI 문구 대조), 지어 씀: 기본 화면 예시 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C3), 모양은 기존 원본 (asis 3543:440042) |
+| 3-2 | Y축 | 20 · 16 · 12 · 8 · 4 · 0 | 기존 원본 값, 눈금 뒤 단위 뺌 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)) |
 | 3-3 | 꺾은선 1개 (점 14개) | Sample Storage 14 · 15 · 16 · 17 · 14 · 14 · 17 · 15 · 16 · 14 · 17 · 16 · 15 · 14 | 앞 7개는 기존 원본 (asis TI-STA-05-02 Sample Storage 행), 뒤 7개는 지어 씀 (C3, 하루 24시간 안) |
-| 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C3) |
+| 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 ~ 2026-01-14 (기간 한 칸) | 지어 씀 (C3), 기간 한 칸 UI 기준 (2026-12-14 Tobe · UI 문구 대조) |
 | 5 | Legend | Module (선택) / Unit, Sample Storage Dropdown, Sample Storage (선택) | 기존 원본 그대로 (Sample Storage 1대, 같은 Type 1대는 번호 없이 COMM-4-a(1/4)) |
 | Case 1-1 · 3 · 4 · 5 · 6 · 7 · 8-1 | Module · Unit 이름 | `Consumable Storage (1)` 모양 (이름과 번호 사이 띄움), 차트 범례도 한 줄 | 반영 대기 TI-STA-05-01-R05 (C12) |
-| Case 5 | 합계 · 꺾은선 · Legend (조각: 차트 · 합계 · 조회 영역) | Total 301 / Consumable Storage (1) 53 · (2) 96 · (3) 70 · (4) 82, 꺾은선 4개 7점, X축 01-01 ~ 01-07, Legend Consumable Storage · Select All · Consumable Storage (1) ~ (4) | 기존 원본 그대로 (asis 같은 CID 프레임 3543:439821) |
+| Case 1-1 | Tooltip | 01/04 Sun / Total 41 / Consumable Storage (1) 9 · (2) 13 · (3) 11 · (4) 8 | 날짜 · 요일, Total과 값을 나눠 씀 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)) |
+| Case 5 | 합계 · 꺾은선 · Legend (조각: 차트 · 합계 · 조회 영역) | Total 301 / Consumable Storage (1) 53 · (2) 96 · (3) 70 · (4) 82, 꺾은선 4개 7점, X축 01/01 ~ 01/07, Legend Consumable Storage · Select All · Consumable Storage (1) ~ (4) | 기존 원본 그대로 (asis 같은 CID 프레임 3543:439821) |
 | Case 6 | 합계 · 꺾은선 · Legend (조각: 차트 · 합계 · 조회 영역) | Total 301 / High-throughput Extraction (1) ~ (4) / M9600 53 · 96 · 70 · 82, 꺾은선 4개 7점, Legend High-throughput Extraction · Select All · High-throughput Extraction (1) ~ (4) / M9600 | 기존 원본 그대로 (asis 3543:440692), 이름은 띄어 씀 (C12) |
 | Case 7 | 합계 · 꺾은선 · Legend (조각: 차트 · 합계 · 조회 영역) | Total 266 / Sample Pre-treatment (1) — Sample Aliquoting (Upper) 59 · Sample Processing (Lower) 50 / Sample Pre-treatment (2) — Sample Aliquoting (Upper) 84 · Sample Aliquoting (Lower) 73, 꺾은선 4개 7점, Legend Sample Pre-treatment · Select All · Sample Pre-treatment (1) · (2)와 Unit 4개 | 기존 원본 (asis 3543:440914) 합계 280 · 53 · 49 · 96 · 70을 TI-STA-05-02/Case > Case 3 표 행 합계로 맞춤 (C27) |
 | Case 8-1 | PCR Setup 목록 | PCR Setup (1) · PCR Setup (2) · PCR Setup (3) · PCR Setup (4) | 기존 원본 `PCR Setupe(3)` 오타 고침 (C24), 이름 `glossary/modules.csv` |
@@ -281,8 +282,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=58
 | Table | 화면 2 | LID-STA-007 |
 | Export | 화면 6 | LID-EVT-023 |
 | Unit : hour | 화면 3 · 케이스 Case 5 · Case 6 · Case 7 | LID-STA-026 |
-| {n} hour | 화면 3-2 (n = 20 · 16 · 12 · 8 · 4 · 0) | LID-STA-025 |
 | Total | 화면 3-4 · 케이스 Case 1-1 · Case 5 · Case 6 · Case 7 | LID-SPT-023 |
+| Mon | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-009 |
+| Tue | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-010 |
+| Wed | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-011 |
+| Thu | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-012 |
+| Fri | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-013 |
+| Sat | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-014 |
+| Sun | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-015 |
 | Date Range | 화면 4 | LID-STA-016 |
 | Daily | 화면 4 | LID-STA-017 |
 | Monthly | 화면 4 | LID-STA-018 |
