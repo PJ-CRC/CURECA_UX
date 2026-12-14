@@ -23,7 +23,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 ---
 # TI-SVS-01 Tube Setting
 
-- T/L 차이: T-IOS에만 [Add](3)와 노출 개수 Dropdown(2-1)이 있음. 목록 열 순서는 T · L 모두 `LIS Code | System Code`(2026-12-09 Q2 답). L은 번호가 당겨짐(T 4 목록 = L 3)
+- T/L 차이: T-IOS에만 [Add](3)와 노출 개수 Dropdown(2-1)이 있음. 목록 열 순서는 T · L 모두 `System Code | LIS Code`(2026-12-14 UI에 맞춤, 이전 2026-12-09 Q2 답은 LIS Code | System Code). L은 번호가 당겨짐(T 4 목록 = L 3)
 - 호출하는 화면: [TI-SVS-01-P] Tube Setting Details (3 [Add], 4-1 [상세 보기])
 - 호출되는 곳: LNB > Setting > Tube Setting
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음 (TI-SVS-01-R01 · TI-SVS-01-R02, 이번 작업에서 반영 중)
@@ -70,7 +70,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
   - 단, 디자인 영역 넘을 경우, 말줄임(...) 표기
 - 정렬 : <span style="color:red">Modified Date/Time</span> 내림차순
 - <span style="color:red">컬럼 항목</span>
-  - <span style="color:red">Tube Name, LIS Code, System Code, Socket Type, Height (mm), Cap Size (mm), Body Size (mm), Modified Date/Time, Details</span>
+  - <span style="color:red">Tube Name, System Code, LIS Code, Socket Type, Height (mm), Cap Diameter (mm), Body Diameter (mm), Modified Date/Time, Details</span>
 - 공통 UX 참고 : COMM-5-g
 - 케이스 참고 : TI-SVS-01/Case > Case 1
 
@@ -134,13 +134,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Reset | 화면 1-2 | LID-EVT-022 |
 | Search | 화면 1-2 | LID-STN-016 |
 | Items | 화면 2 | LID-STN-006 |
-| {n} items | 화면 2-1 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
 | Add | 화면 3 · 케이스 Case 1-1 · 케이스 Case 2-1 | LID-STN-042 |
 | Tube Name | 화면 4 | LID-STN-325 |
 | Socket Type | 화면 4 | LID-STN-326 |
 | Height (mm) | 화면 4 | LID-STN-327 |
-| Cap Size (mm) | 화면 4 | LID-STN-328 |
-| Body Size (mm) | 화면 4 | LID-STN-329 |
+| Cap Diameter (mm) | 화면 4 | LID-STN-328 |
+| Body Diameter (mm) | 화면 4 | LID-STN-329 |
 | Modified Date/Time | 화면 4 | LID-STN-010 |
 | Details | 화면 4 | LID-STN-012 |
 | No sample tube settings found. | 케이스 Case 1-1 | LID-STN-330 |
