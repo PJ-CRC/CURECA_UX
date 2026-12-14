@@ -29,7 +29,7 @@ started: 2026-12-11
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1 순서 3 — Common UX(comm-index.md · Chip/Filter State=Disabled) 마침(Q31 · Q32 풀림). Workbench 작업 페이지를 tobe로 되돌려 주기를 기다림. 되돌리면 04-01 · 04-02 Legend 칩 5개씩(RP1 · RP2 · GI-V · GI-P · STI-12)을 State=Disabled로 바꾸고 변경 확인 C41 · Q3 풀림 기입 → 라벨 · 목록 지움 → 절차 1 순서 4 기계 검사 (다시 읽을 곳: `flow/4-revise-verify.md` 절차 1 · 절차 공통 / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인")
+이어서 작업할 곳: 4단계 · 절차 1 순서 3 — 사용자 확인 목록 모두 반영함(Q3 풀림, C41 더함, 라벨 · 목록 모두 지움, 04-01 · 04-02 칩 10개 State=Disabled). Chip/Filter Disabled 변형(6416:13649 · 6416:13660)을 복제로 만들며 안쪽 요소 속성 연결(Front Text · Back Text · Show Icon · ↳ Icon)이 빠져 칩에 아이콘이 보임 → Workbench 작업 페이지를 Common UX로 바꿔 주기를 기다림. 바꾸면 연결을 Unselected 변형과 같게 고치고 칩 폭 확인 → 절차 1 순서 4 기계 검사 → UX 확정 물음 (다시 읽을 곳: `flow/4-revise-verify.md` 절차 1 순서 4 · 절차 3 / 작업 기록 "질문 대기" · "변경 확인")
 
 ## 요청
 

@@ -2,8 +2,8 @@
   "id": "daye_R024",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-14T10:10:17+09:00",
+  "status": "보류",
+  "at": "2026-12-14T10:11:45+09:00",
   "createdAt": "2026-12-11T13:11:35+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "작업 진행해줘",
-  "note": "4단계 절차 1 — Test Cost 칩 Disabled 반영 · 기계 검사\n\n작업 기준: basis 2026-12-11 13:12 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "케이스 3 · 4단계 · 20261211-정다예-sa-test-analytics — Test Cost 두 화면 칩 10개를 Disabled로 바꾸고 사용자 확인 목록을 모두 정리했습니다. 다만 제가 만든 Chip/Filter Disabled 변형에 속성 연결이 빠져 고쳐야 해서, 작업 페이지를 Common UX로 한 번 더 바꿔 주셔야 합니다.\n\n**[함께 해 주실 것]**\n- Workbench 작업 페이지를 **Common UX**로 바꿔 주세요. 고친 뒤 tobe 페이지를 다시 고칠 일은 없습니다(인스턴스는 컴포넌트를 따라 바뀝니다).\n\n**[한 일]**\n- Q3: TI-STA-04-01 · 04-02 Legend의 RP1 · RP2 · GI-V · GI-P · STI-12 칩을 State=Disabled로 바꿈. 변경 확인 C41(맞음)을 더하고 Q3 풀림을 기입, 화면 MD 값 칸에 적음.\n- 남은 라벨 · 사용자 확인 목록을 모두 지움(8화면 모두 목록 없음).\n\n**[찾은 것]**\n- Disabled 변형을 Unselected 변형 복제로 만들 때 안쪽 글 · 아이콘의 속성 연결(Front Text · Back Text · Show Icon · ↳ Icon)이 빠졌습니다. 그래서 Show Icon을 끈 칩에도 아이콘이 보여 칩 폭이 54 ~ 72 → 76으로 커졌습니다. Common UX에서 연결을 Unselected와 같게 고치면 풀립니다.\n\n규칙 점검: 4단계 절차 1 순서 3 지킴 (기계 검사는 컴포넌트를 고친 뒤)\n\n작업 기준: basis 2026-12-11 13:12 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "작업 페이지를 Common UX로 바꾼 뒤 알려 주세요",
+    "options": [
+      {
+        "label": "바꿨음"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-11T13:21:36+09:00",
