@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-100327",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T10:03:27+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Event History Ⓛ / Ⓣ ",
+  "frame": "LI-EVT-P (2.1 2차 기획)",
+  "nodeId": "1875:80724",
+  "type": "",
+  "text": "검색 영역 레이블 줄을 설명 줄로 바꿈",
+  "note": "1 검색 영역: 「레이블: Event ID, Code (입력칸 왼쪽)」 줄 뺌 (기존 「Event ID, Code: 정확히 일치하는 값만 노출」이 설명), 「레이블: Occurred Date (입력칸 왼쪽)」 → 「Occurred Date: Event 발생 일시 기준으로 기간 검색」 (빨간 글씨)\n근거: 요청자 결정 2026-12-14 (입력칸 위치 · 레이블 표기는 디스크립션에 쓰지 않고 설명으로)",
+  "shot": ""
+}
