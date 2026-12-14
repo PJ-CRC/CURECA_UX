@@ -1,6 +1,6 @@
-# 언어셋 · Alert / Confirm / Toast
+# 팝업 문구 · Alert / Confirm / Toast
 
-> 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
+> 원본입니다. **언어셋 DB(`language-set/db/`)와 별도로 관리하는 파일**입니다(2026-12-14, R042 하승현 요청 - `language-set/db/alert.md`에서 옮김). 항목을 더하거나 바꾸거나 지우면 같은 폴더 `popup-language-history.md`에 한 줄을 더합니다. 줄 모양(칸 · 상태 · 검증 상태 · 변경 값)은 `language-set/README.md`와 같고, ID · ref 규칙은 아래 이 파일의 별도 규칙을 따릅니다.
 
 - Alert · Confirm · Toast와 MS(Material Setup) Alert · Confirm · Toast의 제목 · 부제 · 버튼 글자 (2026-12-14, R037 하승현 요청). 기준은 Figma 「Alert / Confirm」 페이지 6개 섹션 = `alert/` 카탈로그(`alert-catalog.csv` · `alert-catalog-ms.csv` · `toast-catalog.csv` · `toast-catalog-ms.csv`). 사용 여부가 「삭제」(Figma 취소선)인 번호는 넣지 않음
 - **Alert · Confirm · Toast 팝업(MS 포함)은 언어셋 규칙을 따르지 않고 이 파일의 별도 규칙으로 관리**(2026-12-14, R041 하승현 정정). README 「고치는 법」 「더함」의 「같은 글자는 한 ID(`ref`)」와 공통 「참조 시트」를 이 파일에는 쓰지 않음
