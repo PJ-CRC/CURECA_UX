@@ -2,11 +2,11 @@
   "id": "brex-gram-2_R035",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-14T14:37:15+09:00",
+  "status": "대기",
+  "at": "2026-12-14T15:11:41+09:00",
   "createdAt": "2026-12-14T10:45:06+09:00",
   "by": "하승현",
-  "doneBy": "Claude",
+  "doneBy": "하승현",
   "pc": "BREX_GRAM_2",
   "reqId": "R035",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "화면 수정 진행해.\n작업 규칙대로 1단계부터 해야하는데, 이미 이전에 했으니, 바로 4단계부터 진행해줘.",
-  "note": "케이스 1 · 3 ~ 4단계 · 20261214-하승현-protocol-setting-ui-match — 3단계 화면 11개를 그리고 기계 검사를 통과했습니다. 4단계 사용자 확인 목록(질문 대기 2 · 변경 확인 13)을 확인해 주세요.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n**질문 대기 — 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 근거 |\n| --- | --- | --- | --- | --- | --- |\n| Q1 | Pre-Treatment Protocol (TI-STN-03-01-02) #7 · Extraction Protocol Setting View · Modify (TI-STN-03-02-02-V · M) #5 | 경로 표시를 없앤 뒤 목록 화면으로 어떻게 돌아가나요? | 지금 그린 대로 / 경로 표시 되살림 / 고객에게 물음 | 지금 그린 대로: 경로 표시 없음, 왼쪽 메뉴 Protocol Setting을 눌러 목록으로 · 경로 표시 되살림: 제목 아래 Protocol Setting 경로를 다시 둠(요청과 다름) · 고객에게 물음: 표시를 남기고 고객 UX 검토에서 정함 | Common UX COMM-5-b는 경로 표시로 상위 이동, 요청은 없앰 |\n| Q2 | Protocol Details (Modify) (TI-STN-03-01-02-01-M) #3-6 Process 드롭다운 | 공정을 바꿨을 때 그 행의 설정 값은 어떻게 되나요? | 지금 그린 대로 / 바꾸기 전 값 유지 / 고객에게 물음 | 지금 그린 대로: [Add]처럼 새 공정의 Sample별 Default Setting 값, 없으면 최소값 · 바꾸기 전 값 유지: 같은 이름 항목 값은 남기고 나머지는 Default · 고객에게 물음: 표시를 남기고 고객 UX 검토에서 정함 | 디스크립션은 [Add] 때 값만 정함, 정책서에 없음 |\n\n**변경 확인 — 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 근거 | 고를 것 |\n| --- | --- | --- | --- | --- | --- |\n| C1 | Pre-Treatment Protocol (TI-STN-03-01) #3 · Extraction Protocol (TI-STN-03-02) #3 · 두 Modify 팝업 #1 · Pre-Treatment Protocol 상세 (TI-STN-03-01-02) #6 (케이스 포함) | Items 1,000 | 10 of 1,000 Items (팝업 · 상세는 14 of 14 Items처럼 전체 = 노출) | Common UX COMM-5-g, 요건 2 | 맞음 / 되돌림 |\n| C2 | TI-STN-03-01 · TI-STN-03-02 #3-1 노출 개수 | 10 items (오른쪽) | 10 (개수 글 왼쪽 같은 줄) | COMM-5-g, 요건 3 | 맞음 / 되돌림 |\n| C3 | Extraction Protocol (TI-STN-03-02) #2-2 | [Reset] 버튼 | 없앰 (디스크립션 빨간 취소선, 케이스 함께) | 요건 1 | 맞음 / 되돌림 |\n| C4 | TI-STN-03-01 #5-6 (Case 1 · 3) · TI-STN-03-02 #5-6 (Case 1) · TI-STN-03-01-02 #5 | 목록 머리 맨 오른쪽 빈칸 | Details | 요건 4 | 맞음 / 되돌림 |\n| C5 | 두 Modify 팝업 제목 · TI-STN-03-01-02 제목 | Pre-Treatment Protocol Modify · Extraction Protocol Modify · Pre-Treatment Protocol Setting | Pre-Treatment Protocol · Extraction Protocol · Pre-Treatment Protocol | 요건 5 | 맞음 / 되돌림 |\n| C6 | Extraction Protocol Setting View · Modify 제목 | Extraction Protocol Setting | 없앰 | 요건 6 | 맞음 / 되돌림 |\n| C7 | TI-STN-03-01-02 #7 · TI-STN-03-02-02-V · M #5 | 경로 표시 Protocol Setting | 없앰 (빨간 취소선) | 요건 7 | 맞음 / 되돌림 |\n| C8 | Protocol Details View #4 · Modify #1 | 영역 제목 Information | 없앰 | 요건 8 | 맞음 / 되돌림 |\n| C9 | Protocol Details View #5 · Modify #2 (Case 1) · L-IOS (LI-STN-03-01-02-01) #3 | 0 ~ 3,600 (sec) · 0 ~ 20,000 (RCF) · 35 ~ 100 (ºC) | 0 ~ 3,600 · 0 ~ 20,000 · 35 ~ 100 | 요건 9 | 맞음 / 되돌림 |\n| C10 | Protocol Details View #6 · Modify #3 (Case 2 · 3) · L-IOS #4 | Time (min) (View · L 공정 7) · Incubation Time (sec) (Modify 공정 7) · Heating Temp. (ºC) (Modify 공정 6) | Time · Time · Heating Temp. (단위 (ºC)는 입력 칸 안) | 요건 10, 언어셋 LID-STN-261 · 262 | 맞음 / 되돌림 |\n| C11 | Protocol Details (Modify) #3-6 (Case 2 · 3) | 공정 번호 상자 + 이름 글 | 드롭다운 한 칸 「Process 7 Room temp. & Incubation」 (모든 공정 행) | 요건 11, Common UX COMM-5-h | 맞음 / 되돌림 |\n| C12 | Extraction Protocol Setting View #2 · Modify #1 · L-IOS (LI-STN-03-02-02) #2 | Plate 5 · 7 Name Not Used | N/A | 요건 12, DS-0065 · DS-0066 결정 | 맞음 / 되돌림 |\n| C13 | TI-STN-03-01-02 #1 · Extraction Protocol Setting View #1 · Modify #4 | 이름표 Protocol Name | 없앰, Protocol 이름만 | 요건 6 | 맞음 / 되돌림 |\n\n[한 일]\n- 3단계: 화면 11개(T 9 · L 2) 원본마다 `CID-복제본`을 아래에 두고 원본을 고침, 패널 디스크립션을 화면 MD대로(고친 글 빨간색, 없앤 블록 빨간 취소선), 케이스 프레임 함께 고침\n- 작업방: T 줄이 길어져 L-IOS 줄을 1672px 아래로, 메뉴 · 차수 보드 높이 맞춤, 기획 진행 표시 T · L `작업 중` (2026.12.14)\n- 마침 점검: 3-6 번호 표시가 드롭다운 글을 덮어 자리를 고친 뒤 통과. 용어 점검 새로 바꾼 말 없음\n- 판단해 그린 곳: Details가 칸에 안 들어가 상세 이동 열을 80px로 넓히고 옆 열을 줄임(목록 폭 그대로) / Protocol Details (Modify) 3-6의 Q2 · C11 라벨이 드롭다운 글 일부를 가림(놓을 빈자리가 없음)\n\n[확인 필요]\n- 답을 받으면 답대로 고친 뒤 기계 검사를 하고 기획 진행 표시를 `검토 중`으로 바꿉니다. 이어서 고객 UX 검토를 기다립니다.\n\n규칙 점검: 3단계 마침 점검(기계 검사 · 케이스 1 C1-1 · C1-2) 지킴. 화면 나눠 그리기: 서브에이전트 4개(목록 2 / 팝업 · Pre-Treatment 상세 3 / Protocol Details 3 / Extraction Setting 3)\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
@@ -69,15 +69,7 @@
     }
   ],
   "marks": [],
-  "ask": {
-    "q": "Q1 ~ Q2, C1 ~ C13에 답해 주세요",
-    "options": [
-      {
-        "label": "모두 지금 그린 대로 (Q1 · Q2 지금 그린 대로, C1 ~ C13 맞음)"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-14T10:50:06+09:00",
@@ -96,6 +88,12 @@
       "by": "하승현",
       "q": "Q4 ~ Q6에 답해 주세요",
       "text": "Q4: 이대로 결정 (N/A로)\nQ5: Plate 7도 N/A (View · Modify 같게)\nQ6: 넘어감"
+    },
+    {
+      "at": "2026-12-14T15:11:41+09:00",
+      "by": "하승현",
+      "q": "Q1 ~ Q2, C1 ~ C13에 답해 주세요",
+      "text": "Q1: UI와 동일하게 '< Pre-Treatment Protocol' 처리해줘\nQ2: 지금 그린 대로\nC1 ~ C13: 맞음"
     }
   ],
   "raws": [
@@ -128,8 +126,8 @@
   "work": "20261214-하승현-protocol-setting-ui-match",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-14T11:01:50+09:00",
-    "text": "케이스 1 · 1 ~ 2단계 · 20261214-하승현-protocol-setting-ui-match — 1단계 답(Q1 · Q2 L-IOS도 함께 고침)을 반영하고 근거를 대조했습니다. 정책과 다른 요청이 하나 있어 정해 주시면 3단계(화면 고치기)로 넘어갑니다.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ4 정책서 > POL-TST-007 M9600 Extraction Protocol 설정 제약 (규칙 1 · 4): 쓰지 않는 Plate 5 · 7 이름 표시\n  - 이대로 결정 (N/A로)\n      남는 문장: 「쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 N/A로 표시함」 (규칙 1의 배치도 Plate 5 N/A, Plate 7 N/A). 화면: Extraction Protocol Setting T · L 3개 화면 Plate 5 · 7 Name이 N/A\n  - 논의 중으로 둠\n      남는 문장: 지금 그대로 「… Not Used로 표시함」. 화면은 요청대로 N/A로 그리고 확인 필요 표시를 달아 둡니다\n  요청(R034 Q46 답 UI「N/A」)은 정책 규칙 4와 다릅니다. Sample Tracking Protocol Info 팝업은 12-12에 이미 N/A로 바꿨지만 정책 문장은 그대로입니다.\n  근거: POL-TST-007 규칙 1 · 4 / 요건 12 / DS-0065\n\nQ5 정책서 > POL-TST-007 (규칙 1): Extraction Protocol Setting (View) 화면의 Plate 7 이름\n  - Plate 7도 N/A (View · Modify 같게)\n      남는 문장: 규칙 1 배치 그대로(Plate 6 EB, Plate 7은 쓰지 않음). 화면: View Plate 7 Name N/A\n  - Plate 7을 EB로 (배치를 바꿈)\n      남는 문장: 「… Plate 6 EB, Plate 7 EB …」. 화면: View Plate 7 Name EB, 그 줄 값 · Heating 표시도 다시 정해야 함\n  - 논의 중으로 둠\n      남는 문장: 지금 그대로. 화면은 Plate 7 N/A로 그리고 확인 필요 표시를 달아 둡니다\n  요청 글의 「View의 Plate 7은 EB」는 UI 파일 View 화면 모습입니다. 정책은 Plate 배치를 고정(Plate 6 EB, Plate 7 쓰지 않음)으로 정해 두어, UI 예시가 잘못 그려진 것인지 배치가 바뀐 것인지 알 수 없습니다.\n  근거: POL-TST-007 규칙 1 · 3 / TI-STN-03-02-02-V #2 / DS-0066\n\nQ6 위 근거대로 3단계로 넘어갈까요?\n  - 넘어감\n      고르면: 요건 1 ~ 12대로 T-IOS 9개 · L-IOS 2개 화면 MD와 Figma를 고칩니다.\n  - 고칠 곳 있음\n\n**1. 요건마다 읽은 범위** (바뀐 것 없음)\n- 요건 5 · 9 · 10 (글자만): 용어집 · 언어셋 — R034에서 언어셋 DB 확정을 마쳐 바꿀 말 없음\n- 요건 1 · 4 · 6 · 8 (그 요소만): 바뀌는 요소에 걸린 정책 ID 없음, 용어집\n- 요건 2 · 3 (공통 기준): Common UX COMM-5-g — T-IOS `{N} of {M} Items` · 노출 개수 숫자만 · 개수 글 왼쪽 같은 줄, 요청과 같음\n- 요건 7 · 11 · 12 (정책 전부): POL-TST-006 · 007, 공통 정책 POL-COM-001 ~ 007, 권한 표, HT Extraction 장비 문서, 논의 대상 DS-0027 · 0028 · 0029 · 0045(모두 종료)\n\n**2. 대조에서 나온 것**\n- 기존 화면이 Common UX와 다름: 개수 표기 Items 1,000 → 10 of 1,000 Items, 드롭다운 10 items → 10 (요건 2 · 3, Common UX대로 고침)\n- 정책을 바꿔야 함: Plate 5 · 7 이름 Not Used → N/A (위 Q4), View Plate 7 EB (위 Q5)\n- 4단계 확인 목록에 올릴 것 2개: 경로 표시(Breadcrumb)를 없앤 뒤 목록 화면으로 돌아가는 방법, Process 드롭다운으로 공정을 바꿀 때 값\n\n**3. 정책 수정 범위**\n| # | 바꿈 / 더함 | 정책 | 변경 전 | 변경 후 (안) | 논의 대상 |\n| --- | --- | --- | --- | --- | --- |\n| 1 | 바꿈 | POL-TST-007 규칙 1 · 4 | Plate 5 · 7 Not Used | Plate 5 · 7 N/A | DS-0065 |\n| 2 | 바꿈 | POL-TST-007 규칙 1 | Plate 7 쓰지 않음 | Plate 7 EB (View 예시) | DS-0066 |\n\n**4. 영향 화면** (2단계에서 더한 것 없음) — 1단계의 Protocol Info 2개(TI-SPT-01-02 · 01-03)는 그대로\n\n규칙 점검: 1단계 마침 점검 통과(요청자 확인 2026-12-14), 2단계 절차 1 ~ 5 마침, 절차 6 확인 보냄\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n"
+    "at": "2026-12-14T14:37:15+09:00",
+    "text": "케이스 1 · 3 ~ 4단계 · 20261214-하승현-protocol-setting-ui-match — 3단계 화면 11개를 그리고 기계 검사를 통과했습니다. 4단계 사용자 확인 목록(질문 대기 2 · 변경 확인 13)을 확인해 주세요.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n**질문 대기 — 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 근거 |\n| --- | --- | --- | --- | --- | --- |\n| Q1 | Pre-Treatment Protocol (TI-STN-03-01-02) #7 · Extraction Protocol Setting View · Modify (TI-STN-03-02-02-V · M) #5 | 경로 표시를 없앤 뒤 목록 화면으로 어떻게 돌아가나요? | 지금 그린 대로 / 경로 표시 되살림 / 고객에게 물음 | 지금 그린 대로: 경로 표시 없음, 왼쪽 메뉴 Protocol Setting을 눌러 목록으로 · 경로 표시 되살림: 제목 아래 Protocol Setting 경로를 다시 둠(요청과 다름) · 고객에게 물음: 표시를 남기고 고객 UX 검토에서 정함 | Common UX COMM-5-b는 경로 표시로 상위 이동, 요청은 없앰 |\n| Q2 | Protocol Details (Modify) (TI-STN-03-01-02-01-M) #3-6 Process 드롭다운 | 공정을 바꿨을 때 그 행의 설정 값은 어떻게 되나요? | 지금 그린 대로 / 바꾸기 전 값 유지 / 고객에게 물음 | 지금 그린 대로: [Add]처럼 새 공정의 Sample별 Default Setting 값, 없으면 최소값 · 바꾸기 전 값 유지: 같은 이름 항목 값은 남기고 나머지는 Default · 고객에게 물음: 표시를 남기고 고객 UX 검토에서 정함 | 디스크립션은 [Add] 때 값만 정함, 정책서에 없음 |\n\n**변경 확인 — 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 근거 | 고를 것 |\n| --- | --- | --- | --- | --- | --- |\n| C1 | Pre-Treatment Protocol (TI-STN-03-01) #3 · Extraction Protocol (TI-STN-03-02) #3 · 두 Modify 팝업 #1 · Pre-Treatment Protocol 상세 (TI-STN-03-01-02) #6 (케이스 포함) | Items 1,000 | 10 of 1,000 Items (팝업 · 상세는 14 of 14 Items처럼 전체 = 노출) | Common UX COMM-5-g, 요건 2 | 맞음 / 되돌림 |\n| C2 | TI-STN-03-01 · TI-STN-03-02 #3-1 노출 개수 | 10 items (오른쪽) | 10 (개수 글 왼쪽 같은 줄) | COMM-5-g, 요건 3 | 맞음 / 되돌림 |\n| C3 | Extraction Protocol (TI-STN-03-02) #2-2 | [Reset] 버튼 | 없앰 (디스크립션 빨간 취소선, 케이스 함께) | 요건 1 | 맞음 / 되돌림 |\n| C4 | TI-STN-03-01 #5-6 (Case 1 · 3) · TI-STN-03-02 #5-6 (Case 1) · TI-STN-03-01-02 #5 | 목록 머리 맨 오른쪽 빈칸 | Details | 요건 4 | 맞음 / 되돌림 |\n| C5 | 두 Modify 팝업 제목 · TI-STN-03-01-02 제목 | Pre-Treatment Protocol Modify · Extraction Protocol Modify · Pre-Treatment Protocol Setting | Pre-Treatment Protocol · Extraction Protocol · Pre-Treatment Protocol | 요건 5 | 맞음 / 되돌림 |\n| C6 | Extraction Protocol Setting View · Modify 제목 | Extraction Protocol Setting | 없앰 | 요건 6 | 맞음 / 되돌림 |\n| C7 | TI-STN-03-01-02 #7 · TI-STN-03-02-02-V · M #5 | 경로 표시 Protocol Setting | 없앰 (빨간 취소선) | 요건 7 | 맞음 / 되돌림 |\n| C8 | Protocol Details View #4 · Modify #1 | 영역 제목 Information | 없앰 | 요건 8 | 맞음 / 되돌림 |\n| C9 | Protocol Details View #5 · Modify #2 (Case 1) · L-IOS (LI-STN-03-01-02-01) #3 | 0 ~ 3,600 (sec) · 0 ~ 20,000 (RCF) · 35 ~ 100 (ºC) | 0 ~ 3,600 · 0 ~ 20,000 · 35 ~ 100 | 요건 9 | 맞음 / 되돌림 |\n| C10 | Protocol Details View #6 · Modify #3 (Case 2 · 3) · L-IOS #4 | Time (min) (View · L 공정 7) · Incubation Time (sec) (Modify 공정 7) · Heating Temp. (ºC) (Modify 공정 6) | Time · Time · Heating Temp. (단위 (ºC)는 입력 칸 안) | 요건 10, 언어셋 LID-STN-261 · 262 | 맞음 / 되돌림 |\n| C11 | Protocol Details (Modify) #3-6 (Case 2 · 3) | 공정 번호 상자 + 이름 글 | 드롭다운 한 칸 「Process 7 Room temp. & Incubation」 (모든 공정 행) | 요건 11, Common UX COMM-5-h | 맞음 / 되돌림 |\n| C12 | Extraction Protocol Setting View #2 · Modify #1 · L-IOS (LI-STN-03-02-02) #2 | Plate 5 · 7 Name Not Used | N/A | 요건 12, DS-0065 · DS-0066 결정 | 맞음 / 되돌림 |\n| C13 | TI-STN-03-01-02 #1 · Extraction Protocol Setting View #1 · Modify #4 | 이름표 Protocol Name | 없앰, Protocol 이름만 | 요건 6 | 맞음 / 되돌림 |\n\n[한 일]\n- 3단계: 화면 11개(T 9 · L 2) 원본마다 `CID-복제본`을 아래에 두고 원본을 고침, 패널 디스크립션을 화면 MD대로(고친 글 빨간색, 없앤 블록 빨간 취소선), 케이스 프레임 함께 고침\n- 작업방: T 줄이 길어져 L-IOS 줄을 1672px 아래로, 메뉴 · 차수 보드 높이 맞춤, 기획 진행 표시 T · L `작업 중` (2026.12.14)\n- 마침 점검: 3-6 번호 표시가 드롭다운 글을 덮어 자리를 고친 뒤 통과. 용어 점검 새로 바꾼 말 없음\n- 판단해 그린 곳: Details가 칸에 안 들어가 상세 이동 열을 80px로 넓히고 옆 열을 줄임(목록 폭 그대로) / Protocol Details (Modify) 3-6의 Q2 · C11 라벨이 드롭다운 글 일부를 가림(놓을 빈자리가 없음)\n\n[확인 필요]\n- 답을 받으면 답대로 고친 뒤 기계 검사를 하고 기획 진행 표시를 `검토 중`으로 바꿉니다. 이어서 고객 UX 검토를 기다립니다.\n\n규칙 점검: 3단계 마침 점검(기계 검사 · 케이스 1 C1-1 · C1-2) 지킴. 화면 나눠 그리기: 서브에이전트 4개(목록 2 / 팝업 · Pre-Treatment 상세 3 / Protocol Details 3 / Extraction Setting 3)\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음"
   },
   "uid": "WBAH-R035",
   "case": "",
