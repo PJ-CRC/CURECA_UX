@@ -144,23 +144,23 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Test Analytics | 화면 제목 | |
-| Test Ratio | 화면 3 · 화면 5 | |
-| Export | 화면 4 | |
-| Total | 화면 1 · 화면 2-3 | |
+| Test Analytics | 화면 제목 | LID-STA-001 |
+| Test Ratio | 화면 3 · 화면 5 | LID-STA-003 |
+| Export | 화면 4 | LID-EVT-023 |
+| Total | 화면 1 · 화면 2-3 | LID-SPT-023 |
 | Unit : %, count | 화면 2 | |
-| Product | 화면 2-1 · 화면 5-2 | |
+| Product | 화면 2-1 · 화면 5-2 | LID-RUN-023 |
 | Key Metrics | 화면 5 | |
-| Test Count | 화면 5 | |
-| Test TAT | 화면 5 | |
-| Test Cost | 화면 5 | |
+| Test Count | 화면 5 | LID-STA-002 |
+| Test TAT | 화면 5 | LID-STA-004 |
+| Test Cost | 화면 5 | LID-STA-005 |
 | Filter Options | 화면 5 | |
-| Date Range | 화면 5-1 | |
-| Daily | 화면 5-1 | |
-| Monthly | 화면 5-1 | |
-| Legend | 화면 5-2 | |
-| Sample Type | 화면 5-2 | |
-| Select All | 화면 5-2 | |
-| View | 화면 5-3 | |
-| Chart | 화면 5-3 | |
-| Table | 화면 5-3 | |
+| Date Range | 화면 5-1 | LID-STA-016 |
+| Daily | 화면 5-1 | LID-STA-017 |
+| Monthly | 화면 5-1 | LID-STA-018 |
+| Legend | 화면 5-2 | LID-STA-019 |
+| Sample Type | 화면 5-2 | LID-STN-023 |
+| Select All | 화면 5-2 | LID-STA-020 |
+| View | 화면 5-3 | LID-STN-218 |
+| Chart | 화면 5-3 | LID-STA-006 |
+| Table | 화면 5-3 | LID-STA-007 |

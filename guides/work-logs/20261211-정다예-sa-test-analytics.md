@@ -29,7 +29,7 @@ started: 2026-12-11
 | 4. 수정 · 확인 | 2026-12-14 | 기계 검사 통과 (2026-12-14) | UX 확정 (2026-12-14) · 내부 검토 반영 (요청자 정다예 확정, 고객 검토 없음), 사용자 확인 목록 모두 반영 (Q1 ~ Q3 풀림, C40 · C41 더함), Common UX Chip/Filter State=Disabled 더함 (Q31 · Q32) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · UX 확정 기입함 (2026-12-14, 재설계 후 변경 내역 메모 8화면), 언어셋 정리할 차례 (다시 읽을 곳: 4단계 절차 4 / 작업 기록 "요건 목록" 대상 화면 · "언어셋")
+이어서 작업할 곳: 4단계 · 절차 4 언어셋 대조 적음 (2026-12-14), 요청자 확인 Q33 · Q34 답 기다림. UI 작업 대상 아님이라 UI팀에 넘길 것 없음 → 답 받으면 화면 표 · 언어셋 절 고친 뒤 4단계 남긴 것에 「UI 확정 해당 없음」 적고 절차 6 (다시 읽을 곳: 4단계 절차 4 순서 5 · 절차 6 / 작업 기록 "언어셋" · "요청자 확인")
 
 ## 요청
 
@@ -375,6 +375,35 @@ started: 2026-12-11
 
 ## 언어셋
 
+대조 2026-12-14 (언어셋 DB 읽기만, 고치는 일은 5단계). 공통 글자 규칙으로 8화면 표를 훑음: 어긋난 글자 없음(`Unit : …`의 소문자는 단위라 규칙 밖).
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 변경 | TI-STA-03-01 화면 2 · 케이스 Case 1-1 · TI-STA-03-02 화면 1 | LID-STA-027 | Total Test Counts → Total Test Count | O | 없음 |
+| 변경 | TI-STA-02-01 케이스 Case 1-1 | LID-STA-052 | Test Ratio (%) → Test Ratio | O | 있음 (LID-STA-003) |
+| 변경 | TI-STA-02-02 화면 2 | LID-STA-008 | Unit : count → Unit : %, count | O | 없음 |
+| 제거 | TI-STA-03-01 케이스 Case 1-1 (DB 비고: 필터 레이블) | LID-STA-019 | Legend | - (제거) | 있음 |
+| 제거 | TI-STA-03-01 케이스 Case 1-1 (DB 비고: 전체 선택 칩) | LID-STA-020 | Select All | - (제거) | 있음 |
+| DB 맞춤 (추가) | 8화면 화면 6 (Table 화면 5) | | Key Metrics | O | 없음 |
+| DB 맞춤 (추가) | 8화면 화면 6 (Table 화면 5) | | Filter Options | O | 없음 |
+| DB 맞춤 (CID 추가) | TI-STA-01-01 · 01-02 · 02-01 · 02-02 · 04-01 · 04-02 | LID-STN-218 | 1개 (View) | DB 그대로 | 있음 |
+| DB 맞춤 (CID 추가) | TI-STA-03-01 · 03-02 | LID-STA-016 · LID-STN-218 | 2개 (Date Range · View) | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | TI-STA-02-01 · 03-01 · 04-01 (DB 비고: 달력 요일 / X축 요일) | LID-STA-010 | Tue | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-STA-04-01 (DB 비고: Legend 탭 / 필터 레이블) | LID-RUN-023 | Product | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-STA-04-01 · 04-02 (DB 비고: Legend 탭) | LID-STN-023 | Sample Type | - (제거) | 있음 |
+
+- TI-STA-01-01 달력 글자 9개(LID-STA-009 ~ 015 · LID-STA-022 · LID-EVT-025)와 TI-STA-01-02 「Please select one or more legends.」(LID-STA-021)는 언어셋 DB CID에는 있는데 화면 표에 없음: 화면에 나오는 글자라 DB 맞춤 (제거)로 정하지 않고 "요청자 확인" Q33 · Q34에 적음.
+- Test Ratio (%)(LID-STA-052)는 TI-STA-02-01 케이스에서만 썼음. 다른 화면 표에 남아 있지 않아 `신규`가 아니라 `변경`.
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Total Test Count | txt | Gesamtanzahl Tests | Contagem Total de Testes | Recuento Total de Pruebas | Conteggio Totale Test | Nombre total de tests | AI 번역 | ES |
+| Unit : %, count | txt | Einheit: %, Anzahl | Unidade: %, contagem | Unidad: %, recuento | Unità: %, conteggio | Unité : %, nombre | AI 번역 | PT |
+| Key Metrics | title | Kennzahlen | Métricas Principais | Métricas Clave | Metriche Chiave | Indicateurs clés | AI 번역 | PT |
+| Filter Options | title | Filteroptionen | Opções de Filtro | Opciones de Filtro | Opzioni Filtro | Options de filtre | AI 번역 | ES |
+
 ## 요청자 확인
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
@@ -411,6 +440,8 @@ started: 2026-12-11
 | Q30 | 2026-12-11 | 2단계 · 절차 6 (단계 전환) | 3단계로 넘어갈지 | 요건 1 | | 넘어감 (정다예, 2026-12-11) |
 | Q31 | 2026-12-14 | 4단계 · 절차 1 (예외, Q3 답 「Disabled 모양 새로 만듦」) | Common UX `comm-index.md` COMM-5-f Type 1에 넣을 문장 (조건 「고를 수 없는 칩은 Disabled로 보여 주며 선택되지 않음」, 컴포넌트 속성 State(Unselected / Selected / Disabled)) | COMM-5-f Type 1, Chip/Filter `1167:11098` | 칩은 Unselected 모양 그대로 둠 | 2026-12-14 · 요청자 답: MD에만 넣음 → comm-index.md COMM-5-f Type 1 컴포넌트 줄에 State(Unselected / Selected / Disabled), 「속성 쓰는 법」(MD에만) 더함. Figma 프레임 글은 MD에만 두는 줄이라 고치지 않음(검토) |
 | Q32 | 2026-12-14 | 4단계 · 절차 1 (예외) | Chip/Filter Disabled 색 (바탕 흰색 · 테두리 #E1E6EC · 글 #B9C1C9 = Square Outlined Disabled / 바탕 #F8F9FC = Dropdown Disabled) | Chip/Filter `1167:11098` | Unselected 모양 그대로 둠 | 2026-12-14 · 요청자 답: 바탕 #F8F9FC · 테두리 #E1E6EC · 글 · 아이콘 #B9C1C9 (Dropdown Disabled와 같음) → Chip/Filter에 Size=L · S, State=Disabled 변형 더함 (6416:13649 · 6416:13660) |
+| Q33 | 2026-12-14 | 4단계 · 절차 4 | TI-STA-01-01 Date Range 달력 글자 9개(Mon ~ Sun · * Current Month : Total up to yesterday · Done, LID-STA-009 ~ 015 · 022 · LID-EVT-025)가 언어셋 DB CID에는 있고 화면 표에는 없음: 화면 표에 더할지, DB에서 이 CID를 뺄지 | TI-STA-01-01 화면 6-1 | | |
+| Q34 | 2026-12-14 | 4단계 · 절차 4 | 「Please select one or more legends.」(LID-STA-021)가 TI-STA-01-02 언어셋 DB CID에는 있고 화면 표에는 없음(TI-STA-01/Case Case 3-2 Table 모드에서 나옴): Legend가 있는 Table 화면(01-02 · 02-02 · 04-02) 표에 더할지, DB에서 01-02를 뺄지 | TI-STA-01-02 · 02-02 · 04-02 화면 5-2 | | |
 
 ## 이 작업의 논의 대상
 
