@@ -2,8 +2,8 @@
   "id": "brex-06_R032",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-14T14:01:31+09:00",
+  "status": "완료",
+  "at": "2026-12-14T14:03:06+09:00",
   "createdAt": "2026-12-14T10:51:42+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -18,11 +18,22 @@
   "type": "화면설계 작업 · 1단계 시작",
   "layout": "",
   "text": "화면설계서 작업대기 · Inventory · TI-IVT-06-T Inventory Usage History의 반영 대기 1항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n- TI-IVT-06-T-R01 [기준 자료 변경] 변경 전: 개수 표기 Items {N} + 노출 개수 Dropdown 「10 items」 (Items 오른쪽) → 변경 후: 노출 개수 Dropdown(숫자만, Default 10 · 10/30/50/100)을 왼쪽에 두고 「{N} of {M} Items」 한 줄. 디스크립션 · MD 표기 같이 (근거: Common UX COMM-5-g (2026-12-11 Test Order Tobe · UI 문구 대조로 수정))",
-  "note": "케이스 1 · 5단계 · 20261214-최고관리자-inventory-usage-count - 5단계 완료(최종 확인 · 정보 업데이트) 진행 중\n\n작업 기준: basis 2026-12-14 11:11 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서)",
-  "shot": "",
-  "shots": [],
+  "note": "케이스 1 · 5단계 · 20261214-최고관리자-inventory-usage-count - 5단계 완료하고 작업 기록을 닫았습니다(끝난 방식: 반영).\n\n**[한 일]**\n- 반영 대기: TI-IVT-06-T-R01 → `반영 완료 (2026-12-14)`, closed.md로 옮김\n- 영향 화면 반영 대기 새로 만듦: LI-IVT-06-T-R08 (Alert_054 · Alert_053 메인 마침표) · LI-IVT-06-T-R09 (Module-Unit 라벨 뺌)\n- 언어셋: LID-IVT-152 · 154 끝에 마침표(번역 포함) / LID-IVT-151 CID에서 TI-IVT-06-T 뺌 (LI-IVT-06-T는 계속 씀) / LID-IVT-150은 이미 삭제\n- 화면 변경 이력: 2.1.18 · TI-IVT-06-T 한 줄 (개수 표기 · Module-Unit 라벨 · Alert 마침표)\n- 해당 없음: IA(새 CID 없음) · User Type / Client Mode(표와 같음) · 정책(결정된 논의 대상 없음) · Alert / Confirm 페이지(고친 카탈로그 줄 없음)\n- 요청자 확인 3(짝 화면 LI-IVT-06-T 노출 개수): 답 「그대로 둠」 기입, 반영 대기 항목 만들지 않음\n- 영향 화면 Protocol Setting: 진행 중 작업 20261214-하승현-protocol-setting-ui-match(요건 2 · 3)에서 반영 중이라 해당 없음으로 기입\n\n**[참고]**\n- 반영 대기 · 언어셋은 앞 세션(11:27)이 넣고 작업 기록만 못 고친 채 끊겨, 이번에 확인만 하고 다시 넣지 않았습니다.\n- 이번 차례에 Figma는 고치지 않았습니다(4단계까지 고친 화면을 frames로 보냄).\n\n규칙 점검: 이번에 한 단계(5단계)의 마침 점검 지킴\n작업 기준: basis 2026-12-14 11:11 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "shot": "shots/brex-06_R032.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-06_R032.jpg",
+      "nodeId": "3903:7494",
+      "frame": "TI-IVT-06-T Inventory Usage History"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "3903:7494",
+      "name": "TI-IVT-06-T Inventory Usage History"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
