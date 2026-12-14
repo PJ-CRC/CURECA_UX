@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R035",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-14T19:30:48+09:00",
+  "status": "보류",
+  "at": "2026-12-14T19:34:09+09:00",
   "createdAt": "2026-12-14T10:45:06+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,13 +18,38 @@
   "type": "요청",
   "layout": "",
   "text": "화면 수정 진행해.\n작업 규칙대로 1단계부터 해야하는데, 이미 이전에 했으니, 바로 4단계부터 진행해줘.",
-  "note": "Q10 답(Modified by 규칙대로 고침) 반영 중: 4단계 UX 확정 뒤 수정 — 화면 MD → Figma 11개 화면\n\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
+  "note": "케이스 1 · 4단계 (UX 확정 뒤 수정) · 20261214-하승현-protocol-setting-ui-match — Q10 답대로 항목명을 Modified by로 고쳤습니다. 고친 것을 보시고 UX 확정을 다시 해 주세요.\n\n**[한 일]**\n- 11개 화면: 항목명 Modified By → Modified by (화면 · 케이스 화면 · 디스크립션 39곳, 디스크립션은 빨간 글씨)\n  - Pre-Treatment Protocol · Extraction Protocol: 검색 항목명 · 목록 머리 (2-1 · 5-3, Case 1 포함)\n  - Pre-Treatment / Extraction Protocol Modify: 목록 머리 (3, Case 포함)\n  - Pre-Treatment Protocol Setting: 상위 Protocol 정보 · 목록 머리 (1 · 4)\n  - Protocol Details (T View · Modify · L), Extraction Protocol Setting (T View · Modify · L): Sample · 상위 Protocol 정보 항목명\n- 업데이트 메모 v2.1.21 update에 한 줄씩 더함: 「항목명 Modified By → Modified by 표기 변경 (공통 글자 규칙)」\n- 화면 MD 11개 · 작업 기록 변경 확인 C16 (맞음) · 언어셋 줄 「변경 · Modified By → Modified by (표기 규칙) · LID-STN-009」을 더함\n  - 언어셋 DB는 완료 때 표기만 고침(번역 그대로). 같은 글자를 쓰는 Run · Sample Tracking 화면과 이번에 고치지 않은 짝 화면(L 목록 화면 등)은 완료 때 반영 대기로 남깁니다\n\n**[다음]**\n- UX 확정을 다시 하면 바뀐 화면만 UI팀에 넘길 것(Modified by 한 줄)을 드리고, UI팀 작업 · 고객 UI 검토를 기다립니다. Ver은 그대로 2.1.21입니다\n\n규칙 점검: 4단계 \"절차 공통: 화면 수정 규칙\"(변경 확인 줄 → 화면 MD → Figma) · 절차 3 \"UX 확정 뒤에 고칠 때\" 지킴. 화면 나눠 그리기 안 함 - 글자 한 단어만 고쳐 한 번의 호출로 끝남\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ12 Modified by로 고친 화면까지 보시고 최종으로 UX 확정을 다시 할까요?\n  - 확정함 (UX 확정 다시 기입)\n      고르면: UX 확정 날짜를 다시 적고, 바뀐 화면만 UI팀에 넘길 것을 드린 뒤 UI 확정 알림을 기다립니다.\n  - 아직 (더 볼 곳 있음)\n      고르면: 확정하지 않고 질의를 기다립니다. 고칠 곳을 적어 주세요.\n  UX 확정 뒤에 화면을 고쳐(항목명 Modified by), 규칙상 UX 확정을 다시 받아야 합니다. 그 밖에 남은 질문 · 변경 확인은 없습니다.\n  근거: 작업 기록 변경 확인 C16 · 요청자 확인 12",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q12에 답해 주세요",
+    "free": true,
+    "items": [
+      {
+        "no": "Q12",
+        "q": "Modified by로 고친 화면까지 보시고 최종으로 UX 확정을 다시 할까요?",
+        "options": [
+          {
+            "t": "확정함 (UX 확정 다시 기입)",
+            "rec": false,
+            "why": "",
+            "then": "UX 확정 날짜를 다시 적고, 바뀐 화면만 UI팀에 넘길 것을 드린 뒤 UI 확정 알림을 기다립니다."
+          },
+          {
+            "t": "아직 (더 볼 곳 있음)",
+            "rec": false,
+            "why": "",
+            "then": "확정하지 않고 질의를 기다립니다. 고칠 곳을 적어 주세요."
+          }
+        ],
+        "note": "UX 확정 뒤에 화면을 고쳐(항목명 Modified by), 규칙상 UX 확정을 다시 받아야 합니다. 그 밖에 남은 질문 · 변경 확인은 없습니다.",
+        "basis": "작업 기록 변경 확인 C16 · 요청자 확인 12"
+      }
+    ]
+  },
   "replies": [
     {
       "at": "2026-12-14T10:50:06+09:00",
