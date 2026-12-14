@@ -1,0 +1,36 @@
+{
+  "id": "anjongbeom-ui-macbookair-2-local_R011",
+  "kind": "request",
+  "reqId": "R011",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-14T13:09:29+09:00",
+  "from": "2026-12-14T13:07:53+09:00",
+  "by": "안종범",
+  "doneBy": "Claude",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "fileKey": "cDjaemHjetS7RcAHRUIMY5",
+  "fileName": "STAgora AI Workspace",
+  "page": "GMCS",
+  "frame": "",
+  "nodeId": "",
+  "text": "기획서 산출물 제작 가이드를 기반으로 내가 보낸 피그마의 페이지 내 SB를 취합해서 pdf를 생성해줘.",
+  "models": {
+    "claude-opus-5-5": 14
+  },
+  "calls": 14,
+  "input": 28,
+  "cacheWrite": 84139,
+  "cacheRead": 903983,
+  "output": 10615,
+  "total": 998765,
+  "usd": 1.0663,
+  "status": "보류",
+  "workMin": 1.6,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
