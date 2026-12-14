@@ -173,7 +173,7 @@ Modify 프레임
 | 보기 3 | Sample Type | Swab | 기존 원본 (`3543:618372`, glossary/sample-types.csv UI 표기) |
 | 보기 3 | Notes | Typing test · 0 / 200 Characters | 기존 원본 (`3543:618372`) |
 | Modify 2 | 목록 10행 (왼쪽) | 기존 원본 10행 그대로 / 10행 System Code SYS-010 | 기존 원본 (`3543:618663`, 10행 SYS-0010 오타 고침) |
-| Modify 1 ~ 4 | 입력란 Placeholder | Enter system code · Enter LIS code · Enter name · Enter manufacturer · Enter model · Enter catalog no. · Enter height · Enter Diameter (Cap · Body) · Enter notes | 기존 원본 (`3543:618663`), Placeholder 공통 글자 규칙 |
+| Modify 1 ~ 4 | 입력란 Placeholder | Enter system code · Enter LIS code · Enter name · Enter manufacturer · Enter model · Enter catalog no. · Enter height · Enter diameter (Cap · Body) · Enter notes | 기존 원본 (`3543:618663`), Placeholder 공통 글자 규칙 |
 | Modify 2-1 · 3 · 3-1 | Bottom Type · Group · No. · 배지 | None · Socket G10 · None · G10 | 기존 원본 (`3543:618663`), Default (디스크립션 3) |
 | Modify 4 | Sample Type | None | 디스크립션 4 Default (POL-TST-009 규칙 4, 변경 확인 C1) |
 | Case 1-1 | 새 행 · 상세 | 기존 원본 케이스 그대로 (Test Tube · SYS-001 · LIS-001 · Socket 11 …) | 기존 원본 케이스 (`3543:619002`) |
@@ -218,7 +218,7 @@ Modify 프레임
 | Enter model | 화면 Modify 2 | LID-STN-347 |
 | Enter catalog no. | 화면 Modify 2 | LID-STN-348 |
 | Enter height | 화면 Modify 2 | LID-STN-349 |
-| Enter Diameter | 화면 Modify 2 (Cap Diameter · Body Diameter 두 칸) | LID-STN-350 |
+| Enter diameter | 화면 Modify 2 (Cap Diameter · Body Diameter 두 칸) | LID-STN-350 |
 | Enter notes | 화면 Modify | LID-STN-351 |
 | Delete | 화면 4 | LID-STN-019 |
 | Modify | 화면 5 | LID-STN-041 |
