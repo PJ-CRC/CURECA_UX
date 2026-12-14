@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R035",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-14T19:34:09+09:00",
+  "status": "진행 중",
+  "at": "2026-12-14T19:36:03+09:00",
   "createdAt": "2026-12-14T10:45:06+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,38 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "화면 수정 진행해.\n작업 규칙대로 1단계부터 해야하는데, 이미 이전에 했으니, 바로 4단계부터 진행해줘.",
-  "note": "케이스 1 · 4단계 (UX 확정 뒤 수정) · 20261214-하승현-protocol-setting-ui-match — Q10 답대로 항목명을 Modified by로 고쳤습니다. 고친 것을 보시고 UX 확정을 다시 해 주세요.\n\n**[한 일]**\n- 11개 화면: 항목명 Modified By → Modified by (화면 · 케이스 화면 · 디스크립션 39곳, 디스크립션은 빨간 글씨)\n  - Pre-Treatment Protocol · Extraction Protocol: 검색 항목명 · 목록 머리 (2-1 · 5-3, Case 1 포함)\n  - Pre-Treatment / Extraction Protocol Modify: 목록 머리 (3, Case 포함)\n  - Pre-Treatment Protocol Setting: 상위 Protocol 정보 · 목록 머리 (1 · 4)\n  - Protocol Details (T View · Modify · L), Extraction Protocol Setting (T View · Modify · L): Sample · 상위 Protocol 정보 항목명\n- 업데이트 메모 v2.1.21 update에 한 줄씩 더함: 「항목명 Modified By → Modified by 표기 변경 (공통 글자 규칙)」\n- 화면 MD 11개 · 작업 기록 변경 확인 C16 (맞음) · 언어셋 줄 「변경 · Modified By → Modified by (표기 규칙) · LID-STN-009」을 더함\n  - 언어셋 DB는 완료 때 표기만 고침(번역 그대로). 같은 글자를 쓰는 Run · Sample Tracking 화면과 이번에 고치지 않은 짝 화면(L 목록 화면 등)은 완료 때 반영 대기로 남깁니다\n\n**[다음]**\n- UX 확정을 다시 하면 바뀐 화면만 UI팀에 넘길 것(Modified by 한 줄)을 드리고, UI팀 작업 · 고객 UI 검토를 기다립니다. Ver은 그대로 2.1.21입니다\n\n규칙 점검: 4단계 \"절차 공통: 화면 수정 규칙\"(변경 확인 줄 → 화면 MD → Figma) · 절차 3 \"UX 확정 뒤에 고칠 때\" 지킴. 화면 나눠 그리기 안 함 - 글자 한 단어만 고쳐 한 번의 호출로 끝남\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ12 Modified by로 고친 화면까지 보시고 최종으로 UX 확정을 다시 할까요?\n  - 확정함 (UX 확정 다시 기입)\n      고르면: UX 확정 날짜를 다시 적고, 바뀐 화면만 UI팀에 넘길 것을 드린 뒤 UI 확정 알림을 기다립니다.\n  - 아직 (더 볼 곳 있음)\n      고르면: 확정하지 않고 질의를 기다립니다. 고칠 곳을 적어 주세요.\n  UX 확정 뒤에 화면을 고쳐(항목명 Modified by), 규칙상 UX 확정을 다시 받아야 합니다. 그 밖에 남은 질문 · 변경 확인은 없습니다.\n  근거: 작업 기록 변경 확인 C16 · 요청자 확인 12",
+  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중\n\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q12에 답해 주세요",
-    "free": true,
-    "items": [
-      {
-        "no": "Q12",
-        "q": "Modified by로 고친 화면까지 보시고 최종으로 UX 확정을 다시 할까요?",
-        "options": [
-          {
-            "t": "확정함 (UX 확정 다시 기입)",
-            "rec": false,
-            "why": "",
-            "then": "UX 확정 날짜를 다시 적고, 바뀐 화면만 UI팀에 넘길 것을 드린 뒤 UI 확정 알림을 기다립니다."
-          },
-          {
-            "t": "아직 (더 볼 곳 있음)",
-            "rec": false,
-            "why": "",
-            "then": "확정하지 않고 질의를 기다립니다. 고칠 곳을 적어 주세요."
-          }
-        ],
-        "note": "UX 확정 뒤에 화면을 고쳐(항목명 Modified by), 규칙상 UX 확정을 다시 받아야 합니다. 그 밖에 남은 질문 · 변경 확인은 없습니다.",
-        "basis": "작업 기록 변경 확인 C16 · 요청자 확인 12"
-      }
-    ]
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-14T10:50:06+09:00",
@@ -98,6 +73,12 @@
       "by": "하승현",
       "q": "Q10에 답해 주세요. 「지금 그대로」면 이어서 UI팀 작업 · 고객 UI 검토(UI 확정 알림)를 기다립니다",
       "text": "Q10: Modified by (규칙대로 고침)"
+    },
+    {
+      "at": "2026-12-14T19:36:01+09:00",
+      "by": "하승현",
+      "q": "Q12에 답해 주세요",
+      "text": "Q12: 확정함 (UX 확정 다시 기입)"
     }
   ],
   "raws": [
@@ -130,8 +111,8 @@
   "work": "20261214-하승현-protocol-setting-ui-match",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-14T19:29:02+09:00",
-    "text": "케이스 1 · 4단계 절차 4 · 20261214-하승현-protocol-setting-ui-match — 언어셋을 정리하고 UI팀에 넘길 것을 만들었습니다. 「Modified By」 표기 한 가지만 답해 주세요.\n\n**[한 일]**\n- 언어셋: 바뀐 화면 표기 글자 신규 5 · 변경 4 · 제거 8줄, 언어셋 DB만 맞출 줄 3줄 (작업 기록 \"언어셋\")\n  - R034에서 언어셋 DB를 이미 화면에 맞춰 두어 대조는 모두 `있음`이거나 이미 지워짐, 새로 넣을 줄 없음\n- 화면 MD Language ID 채움: Details (LID-STN-012) · Time (LID-STN-261) · Heating Temp. (LID-STN-262) · sec (LID-STN-471) · (ºC) (LID-STN-502)\n- 공통 글자 규칙 점검: 테이블 항목명 `Modified By`가 전치사 소문자 규칙(12-14)과 다름 → 아래 질문\n\n**[UI팀에 넘길 것]** (복사해 UI팀에 넘겨 주세요. Q10이 「규칙대로 고침」이면 고친 뒤 다시 드립니다)\n\n[UX → UI 전달] Setting · Protocol Setting · Protocol Setting Tobe 화면을 Tobe · UI 대조 확정(R034)에 맞게 고침\nUX 확정: 2026-12-14 (요청자 확정, 고객 UX 검토 질의 없음)\n요청자: 하승현\n\n■ 1. 작업 범위 (UI 작업 대상)\n• TI-STN-03-01 · Pre-Treatment Protocol · 수정 · v2.1.21 · 개수 표기 · 노출 개수 숫자만 · 목록 머리 Details · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-10\n• TI-STN-03-02 · Extraction Protocol · 수정 · v2.1.21 · 검색 [Reset] 제거 · 개수 표기 · 노출 개수 · 목록 머리 Details · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-15\n• TI-STN-03-01-01 · Pre-Treatment Protocol Modify · 수정 · v2.1.21 · Popup 제목 · 개수 표기 · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-11\n• TI-STN-03-02-01 · Extraction Protocol Modify · 수정 · v2.1.21 · Popup 제목 · 개수 표기 · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-16\n• TI-STN-03-01-02 · Pre-Treatment Protocol Setting · 수정 · v2.1.21 · 제목을 뒤로 가기 버튼으로 · 경로 표시 · Protocol Name 이름표 제거 · 개수 표기 · Details · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-12\n• TI-STN-03-01-02-01-V · Protocol Details (View) · 수정 · v2.1.21 · Information 제거 · 범위 단위 제거 · Process 7 이름표 · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-13\n• LI-STN-03-01-02-01 · Protocol Details · 수정 · v2.1.21 · 범위 단위 제거 · Process 7 이름표 · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-21\n• TI-STN-03-01-02-01-M · Protocol Details (Modify) · 수정 · v2.1.21 · Information 제거 · 범위 단위 제거 · Process 6 · 7 이름표 · Process 드롭다운 · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-14\n• TI-STN-03-02-02-V · Extraction Protocol Setting (View) · 수정 · v2.1.21 · 제목 · 경로 표시 · Protocol Name 이름표 제거 · 뒤로 가기 버튼 · Plate 5 · 7 N/A · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-17\n• TI-STN-03-02-02-M · Extraction Protocol Setting (Modify) · 수정 · v2.1.21 · 위와 같음 · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-18\n• LI-STN-03-02-02 · Extraction Protocol Setting · 수정 · v2.1.21 · Plate 5 · 7 N/A · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-23\n\n■ 2. 변경 정보 (화면마다)\nPre-Treatment Protocol (TI-STN-03-01)\n• 수정: 개수 표기 (Items 1,000 → {N} of {M} Items) #3 (Case 1 포함)\n• 수정: 노출 개수 드롭다운 (10 items → 숫자만 10 · 30 · 50 · 100, 개수 글 왼쪽) #3-1\n• 추가: 목록 머리 Details #5-6 (Case 1 · 3 포함)\nExtraction Protocol (TI-STN-03-02)\n• 제거: 검색 영역 [Reset] #2-2\n• 수정: 개수 표기 (Items 25 → {N} of {M} Items) #3 (Case 1 포함)\n• 수정: 노출 개수 드롭다운 (10 items → 10) #3-1\n• 추가: 목록 머리 Details #5-6 (Case 1 포함)\nPre-Treatment Protocol Modify (TI-STN-03-01-01)\n• 수정: Popup 제목 (Pre-Treatment Protocol Modify → Pre-Treatment Protocol) #0\n• 수정: 개수 표기 (Items → {N} of {M} Items) #1 (Case 1 · 2 포함)\nExtraction Protocol Modify (TI-STN-03-02-01)\n• 수정: Popup 제목 (Extraction Protocol Modify → Extraction Protocol) #0\n• 수정: 개수 표기 (Items → {N} of {M} Items) #1\nPre-Treatment Protocol Setting (TI-STN-03-01-02)\n• 수정: 화면 제목 (Pre-Treatment Protocol Setting → 뒤로 가기 버튼 < Pre-Treatment Protocol, 선택 시 목록 TI-STN-03-01로) #0 · #8\n• 제거: 경로 표시 #7\n• 제거: Protocol Name 이름표 (Protocol명만) #1\n• 수정: 개수 표기 (Items → {N} of {M} Items) #6\n• 추가: 목록 머리 Details #5\nProtocol Details (TI-STN-03-01-02-01-V)\n• 제거: 영역 제목 Information #4\n• 수정: Process Guide 범위 뒤 단위 (0 ~ 3,600 (sec) → 0 ~ 3,600 · 0 ~ 20,000 (RCF) → 0 ~ 20,000 · 35 ~ 100 (ºC) → 35 ~ 100) #5\n• 수정: Process 7 이름표 (Time (min) → Time) #6\nProtocol Details (LI-STN-03-01-02-01)\n• 수정: Process Guide 범위 뒤 단위 (위와 같음) #3\n• 수정: Process 7 이름표 (Time (min) → Time) #4\nProtocol Details (Modify) (TI-STN-03-01-02-01-M)\n• 제거: 영역 제목 Information #1\n• 수정: Process Guide 범위 뒤 단위 (위와 같음) #2 (Case 1 포함)\n• 수정: 이름표 (Process 7 Incubation Time (sec) → Time · Process 6 Heating Temp. (ºC) → Heating Temp.) #3 (Case 2 · 3 포함)\n• 추가: Process 드롭다운 (값 Process 7 Room temp. & Incubation 모양) #3-6 (Case 2 · 3 포함)\nExtraction Protocol Setting (View) (TI-STN-03-02-02-V)\n• 제거: 화면 제목 Extraction Protocol Setting #0\n• 제거: 경로 표시 #5\n• 제거: Protocol Name 이름표 (Protocol명만) #1\n• 추가: 뒤로 가기 버튼 < Extraction Protocol (선택 시 목록 TI-STN-03-02로) #6\n• 수정: Plate 5 · 7 Name (Not Used → N/A, Action은 그대로) #2\nExtraction Protocol Setting (Modify) (TI-STN-03-02-02-M)\n• 제거: 화면 제목 Extraction Protocol Setting #0\n• 제거: 경로 표시 #5\n• 제거: Protocol Name 이름표 (Protocol명만) #4\n• 추가: 뒤로 가기 버튼 < Extraction Protocol (선택 시 목록 TI-STN-03-02로) #6\n• 수정: Plate 5 · 7 Name (Not Used → N/A) #1\nExtraction Protocol Setting (LI-STN-03-02-02)\n• 수정: Plate 5 · 7 Name (Not Used → N/A) #2\n\n■ 3. 언어셋 (바뀐 화면 표기 글자)\n• 변경 · TI-STN-03-01 · 03-02 · 03-01-01 · 03-02-01 · 03-01-02 · Items → {N} of {M} Items · LID-STN-006 → LID-EVT-044 · 가장 긴 언어 DE: {N} von {M} Einträgen\n  DE {N} von {M} Einträgen · PT {N} de {M} Itens · ES {N} de {M} Elementos · IT {N} di {M} Elementi · FR {N} sur {M} éléments\n• 변경 · TI-STN-03-01-01 · Pre-Treatment Protocol Modify → Pre-Treatment Protocol · LID-STN-464 → LID-STN-002 · 가장 긴 언어 IT: Protocollo di Pretrattamento\n  DE Vorbehandlungsprotokoll · PT Protocolo de Pré-tratamento · ES Protocolo de Pretratamiento · IT Protocollo di Pretrattamento · FR Protocole de prétraitement\n• 변경 · TI-STN-03-02-01 · Extraction Protocol Modify → Extraction Protocol · LID-STN-473 → LID-STN-003 · 가장 긴 언어 IT: Protocollo di Estrazione\n  DE Extraktionsprotokoll · PT Protocolo de Extração · ES Protocolo de Extracción · IT Protocollo di Estrazione · FR Protocole d'extraction\n• 변경 · TI-STN-03-01-02 · Pre-Treatment Protocol Setting → Pre-Treatment Protocol (뒤로 가기 버튼) · LID-STN-462 → LID-STN-002 · 가장 긴 언어 IT: Protocollo di Pretrattamento\n  DE Vorbehandlungsprotokoll · PT Protocolo de Pré-tratamento · ES Protocolo de Pretratamiento · IT Protocollo di Pretrattamento · FR Protocole de prétraitement\n• 신규 · TI-STN-03-01 · 03-02 · 03-01-02 · Details · LID-STN-012 · 가장 긴 언어 PT: Detalhes (ES · IT도 8자)\n  DE Details · PT Detalhes · ES Detalles · IT Dettagli · FR Détails\n• 신규 · TI-STN-03-02-02-V · M · Extraction Protocol (뒤로 가기 버튼) · LID-STN-003 · 가장 긴 언어 IT: Protocollo di Estrazione\n  DE Extraktionsprotokoll · PT Protocolo de Extração · ES Protocolo de Extracción · IT Protocollo di Estrazione · FR Protocole d'extraction\n• 신규 · TI-STN-03-01-02-01-V / LI-STN-03-01-02-01 · TI-STN-03-01-02-01-M · Time · LID-STN-261 · 가장 긴 언어 ES: Tiempo\n  DE Zeit · PT Tempo · ES Tiempo · IT Tempo · FR Temps\n• 신규 · TI-STN-03-01-02-01-M · Heating Temp. · LID-STN-262 · 가장 긴 언어 IT: Temperatura di riscaldamento\n  DE Heating Temp. · PT Heating Temp. · ES Heating Temp. · IT Temperatura di riscaldamento · FR Heating Temp.\n• 신규 · TI-STN-03-02-02-V · M / LI-STN-03-02-02 · N/A · LID-STN-061 · 번역 없음 (영어 그대로)\n• 제거 · TI-STN-03-01 · 03-02 · {n} items · LID-IVT-151\n• 제거 · TI-STN-03-02 · Reset · LID-EVT-022\n• 제거 · TI-STN-03-02-02-V · M · Extraction Protocol Setting · LID-STN-463\n• 제거 · TI-STN-03-01-02 · TI-STN-03-02-02-V · M · Protocol Setting (경로 표시) · LID-STN-001\n• 제거 · TI-STN-03-01-02-01-V · M · Information · LID-STN-481\n• 제거 · TI-STN-03-01-02 · TI-STN-03-02-02-V · M · Protocol Name · LID-STN-007\n• 제거 · TI-STN-03-01-02-01-V · M / LI-STN-03-01-02-01 · (sec) · (RCF) (Process Guide 범위 뒤 단위) · ID 없음\n• 제거 · LI-STN-03-01-02-01 · (ºC) (Process Guide 범위 뒤 단위) · LID-STN-502\n검증 상태: AI 번역 3줄 (법인 검토 전, 바뀔 수 있음)\n\n■ 4. 새로 그린 요소 (Common UX에 없어 UX에서 새로 그림)\n없음\n\n■ 5. 상태별 화면 (상태마다 모습이 다른 것)\n• TI-STN-03-01 Case 1 · 검색 결과 없음 정의 · 개수 0 of 0 Items · 목록 머리 Details\n• TI-STN-03-01 Case 3 · Copy본 명칭 정의 · 목록 머리 Details\n• TI-STN-03-02 Case 1 · 검색 결과 없음 정의 · 개수 0 of 0 Items · 목록 머리 Details\n• TI-STN-03-01-01 Case 1 · Protocol Name 필드 · 개수 표기\n• TI-STN-03-01-01 Case 2 · [Apply] 버튼 & [Applied] 플래그 · 개수 표기\n• TI-STN-03-01-02-01-M Case 1 · Process Guide 필드 정의 · 범위 뒤 단위 제거 · 설명 Process Number | Process Name\n• TI-STN-03-01-02-01-M Case 2 · 순서 변경 Case · 이름표 · Process 드롭다운\n• TI-STN-03-01-02-01-M Case 3 · Process 항목 추가 Case · 이름표 · Process 드롭다운\n\n■ 6. Alert · Toast (새로 생기거나 바뀐 것)\n없음\n\n**[언어셋 DB만 맞출 줄]** (화면 그대로, 완료 때 반영)\n- Protocol Details (LI-STN-03-01-02-01) sec: LID-STN-471에 이 화면을 더함\n- Protocol Details V · L Heating Temp. (LID-STN-262), V · M · L Incubation Time (LID-STN-263): 화면 이름표는 단위가 붙은 글자 그대로라 이 화면들을 뺌\n\n**[참고]**\n- Process 드롭다운 값 `Process 7 Room temp. & Incubation`은 언어셋 두 줄(Process {n} · Room temp. & Incubation)을 이은 글이라 묻지 않음\n- 언어셋 Heating Temp. (LID-STN-262) 번역이 IT만 있고 나머지 언어는 영어 그대로 (이번 작업 밖, 확인만 함)\n\n규칙 점검: 이번에 한 4단계 절차 4의 순서 1 ~ 5 지킴 (질문 1건은 순서 5에서 함께 물음, 4단계 마침 점검은 UI 확정 뒤 절차 6에서)\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ10 Protocol Setting 화면 11개의 테이블 항목명 「Modified By」를 공통 글자 규칙대로 「Modified by」로 고칠까요?\n\n| 화면 · 자리 | 화면 글자 | 언어셋 DB 글자 | 규칙대로 |\n| --- | --- | --- | --- |\n| Protocol Setting 11개 화면 · 검색 항목명 · 목록 머리 · 정보 항목명 | Modified By | Modified By (법인 검토 완료) | Modified by |\n\n  - Modified by (규칙대로 고침) (추천, Common UX 가이드 4장: 항목명 · 타이틀 · 버튼에서도 by · of 같은 전치사는 소문자 2026-12-14 정함)\n      고르면: 11개 화면 · 디스크립션을 Modified by로 고치고(UX 확정 뒤 수정), 언어셋은 완료 때 표기만 맞춥니다. 같은 글자를 쓰는 다른 메뉴 화면은 반영 대기로 남깁니다.\n  - Modified By (지금 그대로)\n      고르면: 화면 · 언어셋 모두 그대로 두고 UI팀 작업 · 고객 UI 검토를 기다립니다.\n  전치사 소문자 규칙이 오늘(12-14) 생겨, 그 전에 그린 화면과 언어셋 DB가 모두 Modified By입니다. 이 언어셋 줄은 Run · Sample Tracking 등 다른 메뉴도 같이 씁니다.\n  근거: Common UX 가이드 4장 공통 글자 규칙 · LID-STN-009 · 작업 기록 요청자 확인 10"
+    "at": "2026-12-14T19:34:09+09:00",
+    "text": "케이스 1 · 4단계 (UX 확정 뒤 수정) · 20261214-하승현-protocol-setting-ui-match — Q10 답대로 항목명을 Modified by로 고쳤습니다. 고친 것을 보시고 UX 확정을 다시 해 주세요.\n\n**[한 일]**\n- 11개 화면: 항목명 Modified By → Modified by (화면 · 케이스 화면 · 디스크립션 39곳, 디스크립션은 빨간 글씨)\n  - Pre-Treatment Protocol · Extraction Protocol: 검색 항목명 · 목록 머리 (2-1 · 5-3, Case 1 포함)\n  - Pre-Treatment / Extraction Protocol Modify: 목록 머리 (3, Case 포함)\n  - Pre-Treatment Protocol Setting: 상위 Protocol 정보 · 목록 머리 (1 · 4)\n  - Protocol Details (T View · Modify · L), Extraction Protocol Setting (T View · Modify · L): Sample · 상위 Protocol 정보 항목명\n- 업데이트 메모 v2.1.21 update에 한 줄씩 더함: 「항목명 Modified By → Modified by 표기 변경 (공통 글자 규칙)」\n- 화면 MD 11개 · 작업 기록 변경 확인 C16 (맞음) · 언어셋 줄 「변경 · Modified By → Modified by (표기 규칙) · LID-STN-009」을 더함\n  - 언어셋 DB는 완료 때 표기만 고침(번역 그대로). 같은 글자를 쓰는 Run · Sample Tracking 화면과 이번에 고치지 않은 짝 화면(L 목록 화면 등)은 완료 때 반영 대기로 남깁니다\n\n**[다음]**\n- UX 확정을 다시 하면 바뀐 화면만 UI팀에 넘길 것(Modified by 한 줄)을 드리고, UI팀 작업 · 고객 UI 검토를 기다립니다. Ver은 그대로 2.1.21입니다\n\n규칙 점검: 4단계 \"절차 공통: 화면 수정 규칙\"(변경 확인 줄 → 화면 MD → Figma) · 절차 3 \"UX 확정 뒤에 고칠 때\" 지킴. 화면 나눠 그리기 안 함 - 글자 한 단어만 고쳐 한 번의 호출로 끝남\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ12 Modified by로 고친 화면까지 보시고 최종으로 UX 확정을 다시 할까요?\n  - 확정함 (UX 확정 다시 기입)\n      고르면: UX 확정 날짜를 다시 적고, 바뀐 화면만 UI팀에 넘길 것을 드린 뒤 UI 확정 알림을 기다립니다.\n  - 아직 (더 볼 곳 있음)\n      고르면: 확정하지 않고 질의를 기다립니다. 고칠 곳을 적어 주세요.\n  UX 확정 뒤에 화면을 고쳐(항목명 Modified by), 규칙상 UX 확정을 다시 받아야 합니다. 그 밖에 남은 질문 · 변경 확인은 없습니다.\n  근거: 작업 기록 변경 확인 C16 · 요청자 확인 12"
   },
   "uid": "WBAH-R035",
   "case": "",
