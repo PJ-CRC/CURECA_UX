@@ -323,7 +323,7 @@
     top.appendChild(nb); pop.appendChild(top);
     var sec = function(title, n, items, kind, empty){
       var hd = document.createElement('div'); hd.className = 'hd'; var b = document.createElement('b'); b.textContent = title + (n ? ' ' + n : ''); hd.appendChild(b);
-      var ls = document.createElement('div'); ls.className = 'ls';
+      var ls = document.createElement('div'); ls.className = 'ls ls-' + kind;
       if (!items.length) { var e = document.createElement('p'); e.className = 'em'; e.textContent = empty; ls.appendChild(e); }
       items.slice(0, 30).forEach(function(x){ ls.appendChild(bellItem(kind, x)); });
       pop.appendChild(hd); pop.appendChild(ls); return hd;
