@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R034",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-14T10:29:25+09:00",
+  "status": "보류",
+  "at": "2026-12-14T10:31:16+09:00",
   "createdAt": "2026-12-14T09:50:42+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "Tobe · UI · 언어셋 화면 문구 비교해줘. 읽기만 하고 아무것도 고치지 마.\n \n[대상]\n- Tobe: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=6048-45749&t=8CiXvvOqwqxDUXQb-4\n- UI: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=6035-14309&t=8CiXvvOqwqxDUXQb-4\n \n[비교 방법]\n1. 화면에 보이는 UI 글자만 비교해. 아래는 빼:\n   - 「Frame 1」 패널 / Description 행, 화면 ID, 메모 · 사용자 확인 목록 · 질문 노트(한글 문장, Case n · 1-1. 같은 메모 글)\n   - 숨긴 노드\n2. 줄바꿈 · U+2028 · 여러 칸 띄어쓰기는 한 칸으로 맞춘 뒤 비교해.\n3. 같은 자리 글끼리 짝지어서 다른 것만 남겨. 한쪽에만 있으면 반대쪽은 (없음).\n4. 화면이 같은 T · L 짝은 한 줄로 합쳐 (TI · LI-xxx).\n\n[언어셋 대조]\n- `.history/guides/language-set/db/` 메뉴 파일 + common.md에서 상태가 「사용」인 줄의 English와 대조해.\n- 줄마다 언어셋 글자 + Language ID를 적고, 아래 셋 중 하나로 표시해:\n  Tobe와 같음 / UI와 같음 / 언어셋에 없음 (값 · 예시 · 이어 붙인 글)\n- 이름 뒤 번호 (1) · (2)는 값이니 빼고 대조해.\n \n[보여주는 법]\n- 파일로 만들지 말고 대화 안에 표(위젯)로 보여줘.\n- 줄마다: 번호 · 화면 · 위치 / Tobe 칸 | UI 칸 | 언어셋 칸 / 「직접」 버튼\n- Tobe · UI 칸을 누르면 선택돼. 처음부터 모두 Tobe로 골라 둬.\n- 작업(묶음)마다 「모두 Tobe」·「모두 UI」 버튼을 둬.\n- 맨 아래 「확정 내용 보내기」 버튼: 묶음별로 Tobe · UI · 직접 줄 번호를 정리해서 메시지 칸에 넣어 줘.\n- 자리가 헷갈릴 만한 줄은 Tobe · UI 양쪽을 캡처해서 보여줘.\n-LNB와 GNB는 제외하고 보여줘\n- 숫자 + 단위 조합인 경우, 숫자는 단어로 보지 않으며, 단위만 Language set 정리 대상이다. (줄바꿈 포함) \n\n[그 다음]\n- 내가 확정 내용을 보내면, 확정한 글자대로 언어셋 DB에 반영해 줘(변경 이력 포함).\n- UI 파일은 손대지 마. Tobe 화면을 고쳐야 하는 줄은 따로 모아서 물어봐.",
-  "note": "확정 답대로 언어셋 DB 반영 중\n\n작업 기준: basis 2026-12-14 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
+  "note": "확정 답(Q1 ~ Q48)대로 언어셋 DB를 고쳤습니다. 이제 Tobe 화면을 고칠지 정해 주세요(Figma · UI 파일은 손대지 않았습니다).\n\n[답해 주실 것]\nQ49 확정 글자에 맞게 Tobe 화면(Protocol Setting_tobe(완료))을 고칠까요?\n  - 새 화면설계 요청으로 고침 (추천, 디스크립션 · 화면 MD도 함께 바뀜)\n      고르면: 아래 목록을 요건으로 화면설계 요청을 새로 올려 주시면 1단계부터 진행합니다.\n  - 고치지 않음\n      고르면: 언어셋 DB만 바뀐 채로 끝냅니다. Tobe 화면은 확정 글자와 다르게 남습니다.\n  Reset 버튼 제거, 제목 바꿈, 이름표 제거처럼 글자만이 아니라 화면 구성과 디스크립션도 바뀌는 줄이 있습니다. 작업규칙은 이런 변경을 화면설계 흐름으로 처리하게 합니다.\n  근거: work-rules.md 「작업 시작 순서」 · 헌법 6조\n\n**Tobe 화면을 고쳐야 하는 줄 (UI 쪽을 고른 줄)**\n- TI-STN-03-02 검색: Reset 버튼 제거 (Q4)\n- 목록 · 팝업 개수 표기: Items {N} → {N} of {M} Items (Q5 · Q13 · Q20, TI-STN-03-01 · 03-02 · 03-01-01 · 03-02-01 · 03-01-02)\n- 노출 개수 드롭다운: 10 items(오른쪽) → 숫자만 10, 개수 글 앞으로 (Q6, TI-STN-03-01 · 03-02)\n- 표 머리 맨 오른쪽 Details 추가 (Q8 · Q22, TI-STN-03-01 · 03-02 · 03-01-02)\n- 팝업 제목: Pre-Treatment Protocol Modify → Pre-Treatment Protocol (Q11, TI-STN-03-01-01) · Extraction Protocol Modify → Extraction Protocol (Q12, TI-STN-03-02-01)\n- TI-STN-03-01-02: 제목 Pre-Treatment Protocol Setting → Pre-Treatment Protocol, 경로 표시 제거, Protocol Name 이름표 제거 (Q16 · Q17 · Q18)\n- TI-STN-03-01-02-01-V · -M: Information 제목 제거 (Q24), 공정 안내 범위 뒤 단위 (sec) (RCF) (ºC) 제거 (Q28)\n- TI-STN-03-01-02-01-V: 공정 7 이름표 Time (min) → Time (Q31)\n- TI-STN-03-01-02-01-M: 공정 이름 칸을 Process 드롭다운 + 「Process 7 Room temp. & Incubation」으로 (Q34), 공정 7 이름표 Incubation Time (sec) → Time (Q36), 공정 6 이름표를 Heating Temp. 한 줄만 (Q37)\n- TI-STN-03-02-02-V · -M: 제목 Extraction Protocol Setting · 경로 표시 · Protocol Name 이름표 제거 (Q40 · Q41), Plate 5 · 7 이름 Not Used → N/A (V의 Plate 7은 EB) (Q46)\n\n[한 일]\n- 언어셋 DB(`language-set/db/setting-protocol.md`), 항목 이력 8줄(`db/history.md`)\n  - 새 줄: LID-STN-502 「(ºC)」(온도 단위, 번역 안 함, V · M) (Q33 · Q38)\n  - CID 추가: LID-STN-002 Pre-Treatment Protocol(+TI-STN-03-01-01 · 03-01-02), LID-STN-003 Extraction Protocol(+TI-STN-03-02-01), LID-STN-471 sec(+V)\n  - 삭제(쓰는 화면 없음): LID-STN-464 Pre-Treatment Protocol Modify · LID-STN-473 Extraction Protocol Modify · LID-IVT-151 {n} items(ref) · LID-STN-056 Not use(Action 안 씀은 LID-MAS-472 Not Used)\n  - CID 빼기(LI 화면은 남아 줄은 사용): LID-STN-462 · 463 · 007 Protocol Name · 481 Information에서 TI 화면 제거. README 「고치는 법」대로 삭제가 아니어서 항목 이력 줄은 없고, 파일 문서 이력에 적었습니다.\n- 바꾸지 않은 줄: Tobe를 고른 줄은 언어셋 DB에 이미 같은 글자와 화면이 있어 그대로 두었습니다. Q39 rpm(LID-STN-028)은 이미 번역 안 함(-)이고 M 화면도 들어 있습니다. Q9 · Q15(예시 값), Q28 · Q48(숫자만)은 언어셋 대상이 아닙니다.\n\n[확인 필요]\n- C1 UI 파일의 공정 드롭다운 3번째 항목이 이탈리아어 「Process 3 Trasferisci Soprannatante」입니다. 확정 글자는 「Process 3 Transfer Supernatant」(LID-STN-032)이니 UI팀에 전달이 필요합니다(UI 파일은 손대지 않음).\n- C2 UI 파일에서 Tobe를 고른 줄(Modified by → Modified By, Process guide → Process Guide 등)도 UI 화면과 다릅니다. UI팀에 전달할 목록이 필요하면 말씀해 주세요.\n\n규칙 점검: 언어셋 원본 · 항목 이력은 README 「고치는 법」대로 고침, Tobe 화면은 작업규칙(화면설계 흐름) 때문에 고치지 않고 물음\n작업 기준: basis 2026-12-14 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q49 확정 글자에 맞게 Tobe 화면을 고칠까요?",
+    "options": [
+      {
+        "label": "새 화면설계 요청으로 고침"
+      },
+      {
+        "label": "고치지 않음"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-14T10:28:39+09:00",
