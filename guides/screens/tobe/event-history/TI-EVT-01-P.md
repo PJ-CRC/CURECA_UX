@@ -87,7 +87,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Updated Date/Time : 정보가 변경된 일시 / 표기 : YYYY-MM-DD hh:mm
   - Updated by : 정보를 변경한 사용자의 로그인 ID
   - 변경 이력이 없을 경우, 각 값 '-' 노출
-  - 레이블과 값을 따로 표기 (레이블 뒤 마침표 없음)
 - 정책 참고 : POL-EVT-002
 
 **5  [List] 버튼**
