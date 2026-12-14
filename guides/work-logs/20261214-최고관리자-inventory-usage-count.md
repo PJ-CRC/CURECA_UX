@@ -8,13 +8,13 @@ cid_system:
 figma: 작업방 `Inventory_tobe(작업중) - 대조완료` 페이지 (https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3859-91018)
 test: false
 basis_start: 2026-12-14 10:54 · history bd18aa6d10
-basis:
+basis: 2026-12-14 11:11 · history 8eb755283d
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-11 10:43
+  policy: CURECA 정책서 @2026-12-14 10:34
+  glossary: 기준데이터 @2026-12-14 10:36
+  screens: 화면 정의서 @2026-12-14 11:02
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-14 10:08
 started: 2026-12-14
 ---
 # 작업 기록: Inventory Usage History(TI-IVT-06-T) 개수 표기 · 노출 개수 Dropdown을 Common UX COMM-5-g 모양으로
