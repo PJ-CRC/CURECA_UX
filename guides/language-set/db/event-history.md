@@ -6,7 +6,7 @@
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| LID-EVT-001 |  | 사용 | 법인 검토 완료 | T/L | title | Event History | 이벤트 이력 | Ereignisverlauf | Histórico de Eventos | Historial de Eventos | Cronologia Eventi | Historique des événements |  | Popup 타이틀 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P |
+| LID-EVT-001 |  | 사용 | 법인 검토 완료 | T/L | title | Event History | 이벤트 이력 | Ereignisverlauf | Histórico de Eventos | Historial de Eventos | Cronologia Eventi | Historique des événements |  | Popup 타이틀 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-002 |  | 사용 | 법인 검토 완료 | T/L | txt | Event ID, Code | 이벤트 ID, 코드 | Event-ID, Code | ID do Evento, Código | ID del Evento, Código | ID Evento, Codice | ID événement, code |  | 필터 레이블 / 플레이스홀더 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-003 |  | 사용 | 법인 검토 완료 | T/L | txt | All | 전체 | Alle | Todos | Todos | Tutti | Tous |  | 옵션 선택 값 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-004 |  | 사용 | 법인 검토 완료 | T/L | txt | Type | 유형 | Typ | Tipo | Tipo | Tipo | Type |  | 필터 레이블 / 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |

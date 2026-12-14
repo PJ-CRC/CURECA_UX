@@ -101,7 +101,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - 클릭 시, Event Popup 닫힘
 
 **7  [Back to list] 버튼**
-- 위치 : Popup 왼쪽 위 (제목 위)
+- 위치 : Popup 왼쪽 위
 - 동작
   - 클릭 시, Event 목록으로 전환 : TI-EVT-P (5 [List]와 같음)
 - 공통 UX 참고 : COMM-5-c (Text Button Underline)
@@ -120,7 +120,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
-| - | 제목 | Event History | 기존 원본 `3543:47431` |
 | 1 | Event Info 표 | 기존 원본 그대로 (Event ID 235123 · Type Instrument · Occurred Date/Time 2025-09-29 15:57 · Event Code F180T001 · Level Error · Status Open · Description Pick Up Fail · Effect 2줄 · Recommended Action) | 기존 원본 `3543:47436` |
 | 2 | Module · Unit · Process | Flexible Extraction · STARlet · Nucleic Acid Extraction | 기존 원본 `3543:47488`, 반영 대기 TI-EVT-01-P-R01 (`glossary/modules.csv` · `module-units.csv`), Q4 답 (Module 1대면 번호 표기 안 함) |
 | 3 | Notes | (빈 칸) | 기존 원본 `3543:47506` |
@@ -131,7 +130,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Event History | 화면 제목 | LID-EVT-001 |
 | Event Info | 화면 1 | LID-EVT-029 |
 | Event ID | 화면 1 | LID-EVT-030 |
 | Type | 화면 1 | LID-EVT-004 |
