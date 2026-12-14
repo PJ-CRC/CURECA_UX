@@ -398,3 +398,4 @@
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 322칸 채움(그중 목록 글자로 3칸), 번역 수정 1칸 | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-12-09 | E 분류(안내 문구 `MSG`)를 새로 만들고 LID-COM-MSG-001 `No item found.` 추가 | Common UX COMM-5-g Case 1 No Data 문구, 사용자 요청 (정다예) |
 | 2026-12-09 | LID-COM-MSG-001 영어 `No item found.` → `No data available.`, 다섯 언어 번역 다시 붙임 | Common UX COMM-5-g Case 1 문구 변경 (표 밖에서도 쓰는 범용 문구로), 사용자 요청 (정다예) |
+| 2026-12-14 | D 버튼 8건 추가(LID-COM-BTN-020 ~ 027: Leave · Exit Program · Overwrite · Activate · Deactivate · Continue · Discard · Proceed, 번역은 Alert · Confirm 팝업 줄 그대로, AI 번역) | R040 팝업 버튼을 공통 D로 (하승현 결정) |
