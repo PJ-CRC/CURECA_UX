@@ -346,7 +346,9 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 - **크기**
   - L 40px · S 32px (높이, 예시는 L 기준)
 - **컴포넌트** (MD에만)
-  - Chip/Filter (Group/Button · Chip), 속성 Size(L / S) · Show Icon
+  - Chip/Filter (Group/Button · Chip), 속성 Size(L / S) · State(Unselected / Selected / Disabled) · Show Icon
+- **속성 쓰는 법** (MD에만, 2026-12-14 더함)
+  - State: 고른 칩은 Selected, 고르지 않은 칩은 Unselected, 고를 수 없는 칩은 Disabled(선택되지 않음)
 - **가르는 법** (MD에만)
   - 크기는 S를 씀
   - "컴포넌트 고르는 법" 1. 값을 고름을 봄
