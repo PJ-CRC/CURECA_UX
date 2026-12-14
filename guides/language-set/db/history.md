@@ -4181,3 +4181,11 @@
 | 2026-12-14 |  | LID-INS-060 | Instrument | TI-INS-01-T / LI-INS-01-T | 삭제 | View All |  | Tobe · UI 대조 확정 (2026-12-14): 장비 그림 버튼 대신 + 아이콘, UI 기준 | Claude (최고관리자 요청) |
 | 2026-12-14 |  | LID-INS-063 | Instrument | TI-INS-02-T / LI-INS-02-T | 삭제 | Lock Status |  | Tobe · UI 대조 확정 (2026-12-14): 오른쪽 상세 Door 표 머리글 없음, UI 기준 | Claude (최고관리자 요청) |
 | 2026-12-14 |  | LID-INS-019 | Instrument | TI-INS-02-T / LI-INS-02-T | 재사용 추가 |  | Error Rate | Tobe · UI 대조 확정 (2026-12-14): 오른쪽 상세 모듈 이름 아래 Error Rate, UI 기준 | Claude (최고관리자 요청) |
+| 2026-12-14 |  | ref: LID-IVT-151 | Protocol Setting | TI-STN-03-01 / TI-STN-03-02 | 삭제 | {n} items |  | Tobe · UI 대조 확정 (2026-12-14, Workbench R034): Q6: 노출 개수 드롭다운은 숫자만(10 ▼ of N Items), UI 기준 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-STN-002 | Protocol Setting | TI-STN-03-01-01 / TI-STN-03-01-02 | 재사용 추가 |  | Pre-Treatment Protocol | Tobe · UI 대조 확정 (2026-12-14, Workbench R034): Q11 · Q16: 팝업 · 화면 제목, UI 기준 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-STN-003 | Protocol Setting | TI-STN-03-02-01 | 재사용 추가 |  | Extraction Protocol | Tobe · UI 대조 확정 (2026-12-14, Workbench R034): Q12: 팝업 제목, UI 기준 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-STN-464 | Protocol Setting | TI-STN-03-01-01 | 삭제 | Pre-Treatment Protocol Modify |  | Tobe · UI 대조 확정 (2026-12-14, Workbench R034): Q11: 제목 Pre-Treatment Protocol (LID-STN-002)로, UI 기준 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-STN-473 | Protocol Setting | TI-STN-03-02-01 | 삭제 | Extraction Protocol Modify |  | Tobe · UI 대조 확정 (2026-12-14, Workbench R034): Q12: 제목 Extraction Protocol (LID-STN-003)로, UI 기준 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-STN-471 | Protocol Setting | TI-STN-03-01-02-01-V | 재사용 추가 |  | sec | Tobe · UI 대조 확정 (2026-12-14, Workbench R034): Q38 · Q33: 값 뒤 단위 sec, Tobe 기준 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-STN-056 | Protocol Setting | TI-STN-03-02-02-M | 삭제 | Not use |  | Tobe · UI 대조 확정 (2026-12-14, Workbench R034): Q47: Action 안 씀은 Not Used (LID-MAS-472), Tobe 기준 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-STN-502 | Protocol Setting | TI-STN-03-01-02-01-V / TI-STN-03-01-02-01-M | 추가 |  | (ºC) | Tobe · UI 대조 확정 (2026-12-14, Workbench R034): Q38 · Q33: 값 뒤 온도 단위, 단위만 언어셋 대상 · 번역 안 함, Tobe 기준 | Claude (하승현 요청) |
