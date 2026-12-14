@@ -216,7 +216,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | 6-1 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C2) |
 | 6-2 | Legend | Product (선택) / Sample Type, Select All (선택), RP1 ~ STI-12 10개 (선택) | 기존 원본 그대로 (등록된 검사 항목 예시, `glossary/test-items.csv`) |
 | 6-3 | View | Chart (선택) / Table | 기존 원본 그대로, POL-STA-001 규칙 5 |
-| Case 1-1 | Tooltip | 01-04 / Total 100%(5,850) (레이블 Total + 값 따로) / RP1 5%(300) · RP2 3%(150) · RP3 22%(1,300) · PB 26%(1,550) · GI-V 1%(50) · GI-B1 5%(300) · GI-B2 5%(280) · GI-P 27%(1,570) · Allplex HPV28 6%(350) · STI-12 0%(0) | 지어 씀: TI-STA-02-02 추이 표 01-04 열 (기존 원본 2026-04 · Total 52,750 · GI-V 1,550은 그 열 값과 달라 열 값으로, 비율 정수 1단계 답 Q5) |
+| Case 1-1 | Tooltip | 01-04 / Total 100%(5,850) (콜론 없음, 값 굵게) / RP1 5%(300) · RP2 3%(150) · RP3 22%(1,300) · PB 26%(1,550) · GI-V 1%(50) · GI-B1 5%(300) · GI-B2 5%(280) · GI-P 27%(1,570) · Allplex HPV28 6%(350) · STI-12 0%(0) | 지어 씀: TI-STA-02-02 추이 표 01-04 열 (기존 원본 2026-04 · Total 52,750 · GI-V 1,550은 그 열 값과 달라 열 값으로, 비율 정수 1단계 답 Q5) |
 | Case 1-1 | 케이스 조각 차트 타이틀 | Test Ratio | 본 화면 (1) 차트 타이틀과 같게 (기존 원본 조각은 Test Ratio (%)) |
 
 ## 화면 표기 글자
