@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-114815",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T11:48:15+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "PCR Plate_tobe(완료) - 대조중",
+  "frame": "LI-SPT-03-01/Case",
+  "nodeId": "5491:9163",
+  "type": "",
+  "text": "PCR Plate Tobe · UI 문구 대조 확정 반영",
+  "note": "UX 케이스 최종 검토: Multi-Selection H07 · 전체 선택 A08 행 Details 화살표가 칸 뒤에 가려진 것을 맨 위 레이어로 올림 (위치 · 크기 그대로)",
+  "shot": "shots/desktop-shje23r_20261213-114815.jpg"
+}

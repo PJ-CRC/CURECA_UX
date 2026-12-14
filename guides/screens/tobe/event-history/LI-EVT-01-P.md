@@ -97,9 +97,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - L-IOS Client Mode가 Main Mode일 때 활성화
   - Console Mode, MS Mode일 때 비활성화 (작성된 내용 노출)
 - 동작
-  - 텍스트 박스 클릭 시, 편집 상태로 전환되며 우측에 Save · Cancel 아이콘 노출
-  - Save 클릭 시, 입력 내용 저장 후 (4) Updated Date/Time, Updated by 갱신
-  - Cancel 클릭 시, 입력 내용 미반영
+  - 텍스트 박스 클릭 시, 편집 상태로 전환되며 우측에 [Cancel] · [Save] 버튼 노출
+  - [Save] 클릭 시, 입력 내용 저장 후 (4) Updated Date/Time, Updated by 갱신
+  - [Cancel] 클릭 시, 입력 내용 미반영
   - 300자 초과 입력 불가
 - 케이스 참고 : LI-EVT-01-P/Case > Case 1
 - 공통 UX 참고 : COMM-5-t
@@ -127,6 +127,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - 클릭 시, Event Popup 닫힘
   - (3) <span style="color:red">Notes</span> 입력 중 클릭 시, Confirm 노출 : Confirm_016
 
+**7  [Back to list] 버튼**
+- 위치 : Popup 왼쪽 위
+- 동작
+  - 클릭 시, Event 목록으로 전환 : LI-EVT-P (5 [List]와 같음)
+  - (3) <span style="color:red">Notes</span> 입력 중 클릭 시, Confirm 노출 : Confirm_016
+- 공통 UX 참고 : COMM-5-c (Text Button Underline)
+
 ## 케이스
 
 ### Case 1. Notes - Inline edit
@@ -141,9 +148,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 #### 1-2. Text box 클릭 시
 
-- 영역 활성화 되며 우측에 Cancel 및 Save Icon 노출
+- 영역 활성화 되며 우측에 [Cancel] · [Save] 버튼 노출
 
-#### 1-3. 입력 완료 후 Save Icon을 클릭 시
+#### 1-3. 입력 완료 후 [Save] 버튼을 클릭 시
 
 - 영역 비활성화 되며 입력된 내용만 노출됨
 
@@ -153,12 +160,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | --- | --- | --- | --- | --- |
 | 5 | Confirm | Confirm_016 | Notes 입력 중 [List] 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Event 목록으로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘 |
 | 6 | Confirm | Confirm_016 | Notes 입력 중 닫기 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Popup 닫힘 / Cancel 선택 시 → 해당 Confirm 닫힘 |
+| 7 | Confirm | Confirm_016 | Notes 입력 중 [Back to list] 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Event 목록으로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘 |
 
 ## 화면 예시 글자
 
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
-| - | 제목 | Event History | 기존 원본 (LI-EVT-01-P 기획 프레임 `3543:46640`) |
 | 1 | Event Info 표 | 기존 원본 그대로 (Event ID 235123 · Type Instrument · Event Code F180T001 · Level Error · Description Pick Up Fail · Effect 2줄 · Recommended Action) / Occurred Date/Time `2025-09-29 15:57` | 기존 원본 `3543:46640`, COMM-4-a(1/4) 일시 표기 |
 | 1-2 | Status Toggle | Open | 기존 원본 `3543:46640` |
 | 2 | Module · Unit · Process | Flexible Extraction · STARlet · Nucleic Acid Extraction | 기존 원본, 반영 대기 LI-EVT-01-P-R04 (`glossary/modules.csv` · `module-units.csv`), Q4 답 (Module 1대면 번호 표기 안 함) |
@@ -172,7 +179,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Event History | 화면 제목 | LID-EVT-001 |
 | Event Info | 화면 1 | LID-EVT-029 |
 | Event ID | 화면 1 | LID-EVT-030 |
 | Type | 화면 1 | LID-EVT-004 |
@@ -200,4 +206,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Updated Date/Time | 화면 4 | LID-EVT-027 |
 | Updated by | 화면 4 | LID-EVT-028 |
 | List | 화면 5 | LID-EVT-036 |
+| Back to list | 화면 7 | LID-EVT-026 |
 | {n}/{max} Characters | 케이스 Case 1-2 (n = 0, max = 300) | LID-EVT-035 |

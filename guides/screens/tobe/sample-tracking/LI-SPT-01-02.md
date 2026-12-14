@@ -54,6 +54,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
   - Pre-Treatment(전처리) 단계에서 적용된 <span style="color:red">Protocol</span> 정보
 - <span style="color:red">노출</span> 항목
   - Protocol Name
+    - <span style="color:red">표기 : 라벨 없이 Protocol 이름만 제목으로 노출</span>
     - <span style="color:red">그 Sample의 Run에 쓰인 Protocol 이름</span>
     - <span style="color:red">Run 준비의 Check Test Protocol 단계에서 고른 Protocol</span>
     - <span style="color:red">그 단계가 없었으면(Policy Setting의 Allow Protocol Changes Before Test가 Off이거나 Quick Start로 Run) Protocol Setting에서 Apply한 Protocol</span>
@@ -67,13 +68,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 - 정의
   - <span style="color:red">Protocol Setting</span> > Pre-Treatment Protocol Setting에서 설정한 정보 노출
 - <span style="color:red">노출</span> 항목
+  - <span style="color:red">Process Number, Process Name, Parameter Value</span>
+  - <span style="color:red">값이 없는 Parameter는 '-' 노출</span>
   - Process guide 참고 : <span style="color:red">LI-STN-03-01-02-01</span> / 세부정의
 - 정책 참고 : POL-TST-006
 
-**4  [Close] 버튼**
-- 클릭 시, 해당 <span style="color:red">Popup</span> 닫힘, 기존 진입 화면 유지
-
-**5  [X] 버튼**
+**4  [X] 버튼**
 - 클릭 시, <span style="color:red">Popup</span>이 닫힌 후 기존 화면 노출
 
 ## 케이스
@@ -91,7 +91,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 2 | 기본 정보 | Test Protocol AA · Admin 01 · 2026-03-24 10:24:56 | 기존 원본 (asis LI-SPT-01-02 `3543:167936`) |
-| 3 | Process 1 ~ 3 | Process 1 Vortexing rpm 1,000 Time (sec) 1,200 / Process 2 Centrifugation G Force (RCF) 1,000 Time (sec) 1,200 / Process 3 Transfer Supernatant | 기존 원본 3줄 그대로, `G Force (RCF)`는 TI-STN-03-01-02-01-V tobe 화면 글자 |
+| 3 | Process 1 ~ 3 | Process 1 Vortexing rpm 1,000 Time (sec) 1,200 / Process 2 Centrifugation G Force (RCF) 1,000 Time (sec) 1,200 / Process 3 Transfer Supernatant - - | 기존 원본 3줄 그대로, `G Force (RCF)`는 TI-STN-03-01-02-01-V tobe 화면 글자 |
 
 ## 화면 표기 글자
 
@@ -100,9 +100,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Protocol Info | 화면 제목 | LID-SPT-042 |
 | Pre-Treatment Protocol | 화면 1 | LID-STN-002 |
 | Extraction Protocol | 화면 1 | LID-STN-003 |
-| Protocol Name | 화면 2 | LID-STN-007 |
 | Modified By | 화면 2 | LID-STN-009 |
 | Modified Date/Time | 화면 2 | LID-STN-010 |
+| Process Number | 화면 3 | LID-STN-470 |
+| Process Name | 화면 3 | LID-STN-469 |
+| Parameter Value | 화면 3 | LID-STN-468 |
 | Process 1 | 화면 3 | LID-STN-026 |
 | Vortexing | 화면 3 | LID-STN-027 |
 | rpm | 화면 3 | LID-STN-028 |
@@ -112,4 +114,3 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | G Force (RCF) | 화면 3 | LID-STN-031 |
 | Process 3 | 화면 3 | LID-STN-026 |
 | Transfer Supernatant | 화면 3 | LID-STN-032 |
-| Close | 화면 4 | LID-EVT-039 |

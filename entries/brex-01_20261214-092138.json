@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-092138",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T09:21:38+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Event History_tobe(완료)",
+  "frame": "TI-EVT-01-P",
+  "nodeId": "3756:1924",
+  "type": "",
+  "text": "상세 팝업 Back to list 추가",
+  "note": "Popup 왼쪽 위(제목 위)에 [Back to list] 버튼(Common UX Text Button Underline M) 추가, 아래 내용 32px 내리고 Popup 높이 늘림. 디스크립션 번호 7 · Frame 1 디스크립션 7 추가\n근거: Event History UI ↔ UX 점검 (요청자 결정, 2026-12-14) · 언어셋 LID-EVT-026 · LID-STN-021 · LID-STN-022",
+  "shot": "shots/brex-01_20261214-092138.jpg"
+}

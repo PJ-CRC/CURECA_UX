@@ -105,6 +105,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
   - 현재 선택된 모든 <span style="color:red">Sample</span>을 <span style="color:red">Unselected</span> 상태로 일괄 변경
 
 **3  Plate 내 Samples 리스트**
+- <span style="color:red">제목 : Selected Plate Info</span>
 - 정의
   - Plate에서 Selected 상태인 Sample 정보 리스트
   - Selected 상태인 <span style="color:red">Sample이</span> 없을 경우 하위 문구 노출
@@ -134,6 +135,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
   - Well에 사용된 <span style="color:red">Reagent의 Product Name</span>
 - STAT
   - 선택된 <span style="color:red">Sample</span>의 응급 여/부 상태 정보
+- <span style="color:red">Details</span>
+  - <span style="color:red">클릭 시 [TI-SPT-01] Samples의 해당 Sample 정보로 이동</span>
 
 **4  [X] 버튼**
 - 클릭 시, 상세 정보 닫힘 (리스트 노출)
@@ -217,7 +220,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
-| - | 왼쪽 Plate 리스트 · 검색 영역 | TI-SPT-03과 같은 값 (Plate ID PL0006001 ~ PL0006010, 1행 Product Total 88 · STAT 13) | TI-SPT-03 화면 예시 글자 (같은 데이터는 같은 값) |
+| - | 왼쪽 Plate 리스트 · 검색 영역 | TI-SPT-03과 같은 값 (Plate ID PL0006001 ~ PL0006010, 1행 Sample Total 88 · STAT 13) | TI-SPT-03 화면 예시 글자 (같은 데이터는 같은 값) |
 | 1-1 | Plate Info | ID PL0006001 / Total Products 88 / STAT Products 13 | ID는 왼쪽 리스트 첫 행과 같게. Total Products는 Sample만 셈 88 (대조 8칸 제외, Q1의 답 · 변경 확인 C30). STAT Products 13은 기존 원본 (왼쪽 리스트 첫 행 STAT도 13으로 맞춤, Q4의 답 · C32) |
 | 2 | Plate (Well 96개) | 1열 A ~ H부터 차례로 RP1 Sample 21칸 A01 ~ E03 · NC F03 · PC G03, RP2 Sample 14칸 H03 ~ E05 · NC F05 · PC G05, RP3 Sample 29칸 H05 ~ D09 · NC E09 · PC F09, PB Sample 24칸 G09 ~ F12 · NC G12 · PC H12 (96칸 모두 사용, Disabled 없음). 색 RP1 bg1_blue · RP2 bg2_purple · RP3 bg3_yellow · PB bg4_green. Selected: A01 · F05 · G05 | 검토 질의 1 (RP 검사군 4개, 변경 확인 C26). 배치는 POL-SMP-012 규칙 3 · 6, 제품별 Sample 수 · 색 · Selected 제품은 기존 원본 판 |
 | 2-1 | 대조군 범례 | Negative · Positive | 기존 원본 |
@@ -243,9 +246,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Start Date | 화면 (검색 영역) | LID-SPT-037 |
 | Reset | 화면 (검색 영역) · 화면 2-4 · 케이스 Case 2 | LID-EVT-022 |
 | Search | 화면 (검색 영역) | LID-STN-016 |
-| Items | 화면 (왼쪽 리스트) | LID-STN-006 |
+| {N} of {M} Items | 화면 (왼쪽 리스트, N = 노출 개수 10 · 30 · 50 · 100, M = 486) | LID-EVT-044 |
 | Export | 화면 (왼쪽 리스트) | LID-EVT-023 |
-| Product | 화면 (왼쪽 리스트) · 화면 3-1 | LID-RUN-023 |
+| Sample | 화면 (왼쪽 리스트) | LID-SPT-022 |
+| Product | 화면 3-1 | LID-RUN-023 |
 | Total | 화면 (왼쪽 리스트) | LID-SPT-023 |
 | STAT | 화면 (왼쪽 리스트) · 화면 3-1 | LID-RUN-024 |
 | Progress | 화면 (왼쪽 리스트) · 화면 1 | LID-SPT-003 |
@@ -278,6 +282,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Negative control | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-SPT-044 |
 | Positive control | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-SPT-045 |
 | Please select a sample from the Plate. | 디스크립션 3 · 케이스 Case 2 | LID-SPT-030 |
+| Details | 화면 (왼쪽 리스트) · 화면 3-1 · 케이스 Case 2 · 케이스 Case 3 | LID-STN-012 |
+| Selected Plate Info | 화면 3 | LID-SPT-029 |
 | Module | 케이스 Case 1 | LID-EVT-012 |
 | PCR Setup | 케이스 Case 1 | LID-SPT-026 |
 | Plate Sealing | 케이스 Case 1 | LID-SPT-032 |

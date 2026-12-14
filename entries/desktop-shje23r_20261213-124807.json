@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-124807",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T12:48:07+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방(Part.2)",
+  "page": "Sample Tracking Ⓛ / Ⓣ",
+  "frame": "TI-SPT-03-01/Case",
+  "nodeId": "1897:304654",
+  "type": "",
+  "text": "PCR Plate Samples 리스트 Well No. 열 폭 조정",
+  "note": "Samples 리스트 Well No. 열 잘림 수정: Well No. 70→80, Sample ID 130→120 (위치 +10) — 표 4개 (Default · Multi-Selection · 전체 선택 · 대조군)",
+  "shot": "shots/desktop-shje23r_20261213-124807.jpg"
+}
