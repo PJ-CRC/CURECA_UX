@@ -377,13 +377,14 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 | 제거 | TI-STN-03-01-02 · TI-STN-03-02-02-V · TI-STN-03-02-02-M (DB 비고: 테이블 컬럼 값) | LID-STN-007 | Protocol Name | - (제거) | 있음 |
 | 제거 | TI-STN-03-01-02-01-V 화면 5 · TI-STN-03-01-02-01-M 화면 2 (Case 1 포함) · LI-STN-03-01-02-01 화면 3 (asis 화면 글자: Process Guide 범위 뒤 단위) | | (sec) · (RCF) | - (제거) | 없음 |
 | 제거 | LI-STN-03-01-02-01 화면 3 (asis 화면 글자: Process Guide 범위 뒤 단위. T V · M은 Process Setting에 `(ºC)`가 남아 제거 아님) | LID-STN-502 | (ºC) | - (제거) | 있음 (CID에 이 화면 없음) |
+| 변경 | 고친 화면 11개 (TI-STN-03-01 화면 2-1 · 5-3 · TI-STN-03-02 화면 2-1 · 5-3 · TI-STN-03-01-01 · TI-STN-03-02-01 화면 3 · TI-STN-03-01-02 화면 1 · 목록 머리 · TI-STN-03-01-02-01-V 화면 4 · TI-STN-03-01-02-01-M 화면 1 · TI-STN-03-02-02-V 화면 1 · TI-STN-03-02-02-M 화면 4 · LI-STN-03-01-02-01 화면 2 · LI-STN-03-02-02 화면 1, C16) | LID-STN-009 | Modified By → Modified by (표기 규칙) | O | 있음 (LID-STN-009) |
 | DB 맞춤 (CID 추가) | LI-STN-03-01-02-01 화면 4 | LID-STN-471 | 1개 (sec) | DB 그대로 | 있음 |
 | DB 맞춤 (제거) | TI-STN-03-01-02-01-V · LI-STN-03-01-02-01 (DB 비고: Process setting 값 레이블 단위 별도. V · L Process 6 이름표는 `Heating Temp. (ºC)` 그대로) | LID-STN-262 | Heating Temp. | - (제거) | 있음 |
 | DB 맞춤 (제거) | TI-STN-03-01-02-01-V · TI-STN-03-01-02-01-M · LI-STN-03-01-02-01 (같은 비고. 화면 이름표는 `Incubation Time (sec)` 그대로) | LID-STN-263 | Incubation Time | - (제거) | 있음 |
 
 - 바뀌지 않아 ID만 채운 줄: TI-STN-03-01-02-01-V `sec` (LID-STN-471) · `(ºC)` (LID-STN-502), TI-STN-03-01-02-01-M `(ºC)` (LID-STN-502). 화면 MD에 채운 ID: Details (LID-STN-012, T 셋) · M `Heating Temp.` (LID-STN-262) · `Time` (LID-STN-261) · L `sec` (LID-STN-471)
 - 줄로 옮기지 않은 것: C11 Process 드롭다운 값 `Process 7 Room temp. & Incubation`은 언어셋 줄 `Process {n}`(LID-STN-026)과 `Room temp. & Incubation`(LID-STN-038)을 띄어쓰기 하나로 이은 글이라 화면 MD 표에 이미 두 줄로 있음(화면 그대로). C14 뒤로 가기 버튼 글자는 제목과 같은 `Pre-Treatment Protocol`(위 변경 줄)
-- 공통 글자 규칙(Common UX 가이드 4장, 전치사 소문자 2026-12-14)과 다른 화면 글자: 테이블 항목명 `Modified By` (LID-STN-009, 고친 화면 11개 모두) → 요청자 확인 10. 그 밖 줄은 규칙대로이거나 규칙을 적용하지 않는 글자(검체 타입 · 공정 이름 · 단위)로 화면 = DB
+- 공통 글자 규칙(Common UX 가이드 4장, 전치사 소문자 2026-12-14)과 다른 화면 글자: 테이블 항목명 `Modified By` (LID-STN-009, 고친 화면 11개 모두) → 요청자 확인 10 답 「규칙대로 고침」으로 화면을 고침(C16), 위 `변경 (표기 규칙)` 줄. LID-STN-009는 Run · Sample Tracking `ref` 줄과 이번에 고치지 않은 Protocol Setting 화면(LI-STN-03-01 · LI-STN-03-02 · LI-STN-03-01-02)도 써서 5단계에서 그 화면들은 반영 대기로 남김(`language-set/README.md` 표기 규칙 줄). 그 밖 줄은 규칙대로이거나 규칙을 적용하지 않는 글자(검체 타입 · 공정 이름 · 단위)로 화면 = DB
 - 확인만 함(이번 작업 밖): LID-STN-262 `Heating Temp.` 번역이 IT만 있고 DE · PT · ES · FR은 영어 그대로(AI 번역)
 
 **새로 넣을 줄**: 없음 (대조 `없음`인 줄은 모두 `제거`)
