@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R035",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-14T10:58:51+09:00",
+  "status": "보류",
+  "at": "2026-12-14T11:00:18+09:00",
   "createdAt": "2026-12-14T10:45:06+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,13 +18,24 @@
   "type": "요청",
   "layout": "",
   "text": "화면 수정 진행해.\n작업 규칙대로 1단계부터 해야하는데, 이미 이전에 했으니, 바로 4단계부터 진행해줘.",
-  "note": "1단계 답 반영 · 2단계(근거 · 분석) 시작\n\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
+  "note": "케이스 1 · 1 ~ 2단계 · 20261214-하승현-protocol-setting-ui-match — 1단계 답(Q1 · Q2 L-IOS도 함께 고침)을 반영하고 근거를 대조했습니다. 정책과 다른 요청이 하나 있어 정해 주시면 3단계(화면 고치기)로 넘어갑니다.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ1 정책서 > POL-TST-007 M9600 Extraction Protocol 설정 제약 (규칙 1 · 4): 쓰지 않는 Plate 5 · 7 이름 표시\n  - 이대로 결정 (N/A로)\n      남는 문장: 「쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 N/A로 표시함」 (규칙 1의 배치도 Plate 5 N/A, Plate 7 N/A). 화면: Extraction Protocol Setting T · L 3개 화면 Plate 5 · 7 Name이 N/A\n  - 논의 중으로 둠\n      남는 문장: 지금 그대로 「… Not Used로 표시함」. 화면은 요청대로 N/A로 그리고 확인 필요 표시를 달아 둡니다\n  요청(R034 Q46 답 UI「N/A」)은 정책 규칙 4와 다릅니다. Sample Tracking Protocol Info 팝업은 12-12에 이미 N/A로 바꿨지만 정책 문장은 그대로입니다.\n  근거: POL-TST-007 규칙 1 · 4 / 요건 12 / DS-0065\n\nQ2 정책서 > POL-TST-007 (규칙 1): Extraction Protocol Setting (View) 화면의 Plate 7 이름\n  - Plate 7도 N/A (View · Modify 같게)\n      남는 문장: 규칙 1 배치 그대로(Plate 6 EB, Plate 7은 쓰지 않음). 화면: View Plate 7 Name N/A\n  - Plate 7을 EB로 (배치를 바꿈)\n      남는 문장: 「… Plate 6 EB, Plate 7 EB …」. 화면: View Plate 7 Name EB, 그 줄 값 · Heating 표시도 다시 정해야 함\n  - 논의 중으로 둠\n      남는 문장: 지금 그대로. 화면은 Plate 7 N/A로 그리고 확인 필요 표시를 달아 둡니다\n  요청 글의 「View의 Plate 7은 EB」는 UI 파일 View 화면 모습입니다. 정책은 Plate 배치를 고정(Plate 6 EB, Plate 7 쓰지 않음)으로 정해 두어, UI 예시가 잘못 그려진 것인지 배치가 바뀐 것인지 알 수 없습니다.\n  근거: POL-TST-007 규칙 1 · 3 / TI-STN-03-02-02-V #2 / DS-0066\n\nQ3 위 근거대로 3단계로 넘어갈까요?\n  - 넘어감\n      고르면: 요건 1 ~ 12대로 T-IOS 9개 · L-IOS 2개 화면 MD와 Figma를 고칩니다.\n  - 고칠 곳 있음\n\n**1. 요건마다 읽은 범위** (바뀐 것 없음)\n- 요건 5 · 9 · 10 (글자만): 용어집 · 언어셋 — R034에서 언어셋 DB 확정을 마쳐 바꿀 말 없음\n- 요건 1 · 4 · 6 · 8 (그 요소만): 바뀌는 요소에 걸린 정책 ID 없음, 용어집\n- 요건 2 · 3 (공통 기준): Common UX COMM-5-g — T-IOS `{N} of {M} Items` · 노출 개수 숫자만 · 개수 글 왼쪽 같은 줄, 요청과 같음\n- 요건 7 · 11 · 12 (정책 전부): POL-TST-006 · 007, 공통 정책 POL-COM-001 ~ 007, 권한 표, HT Extraction 장비 문서, 논의 대상 DS-0027 · 0028 · 0029 · 0045(모두 종료)\n\n**2. 대조에서 나온 것**\n- 기존 화면이 Common UX와 다름: 개수 표기 Items 1,000 → 10 of 1,000 Items, 드롭다운 10 items → 10 (요건 2 · 3, Common UX대로 고침)\n- 정책을 바꿔야 함: Plate 5 · 7 이름 Not Used → N/A (위 Q1), View Plate 7 EB (위 Q2)\n- 4단계 확인 목록에 올릴 것 2개: 경로 표시(Breadcrumb)를 없앤 뒤 목록 화면으로 돌아가는 방법, Process 드롭다운으로 공정을 바꿀 때 값\n\n**3. 정책 수정 범위**\n| # | 바꿈 / 더함 | 정책 | 변경 전 | 변경 후 (안) | 논의 대상 |\n| --- | --- | --- | --- | --- | --- |\n| 1 | 바꿈 | POL-TST-007 규칙 1 · 4 | Plate 5 · 7 Not Used | Plate 5 · 7 N/A | DS-0065 |\n| 2 | 바꿈 | POL-TST-007 규칙 1 | Plate 7 쓰지 않음 | Plate 7 EB (View 예시) | DS-0066 |\n\n**4. 영향 화면** (2단계에서 더한 것 없음) — 1단계의 Protocol Info 2개(TI-SPT-01-02 · 01-03)는 그대로\n\n규칙 점검: 1단계 마침 점검 통과(요청자 확인 2026-12-14), 2단계 절차 1 ~ 5 마침, 절차 6 확인 보냄\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q1 ~ Q3에 답해 주세요",
+    "options": [
+      {
+        "label": "Q1 이대로 결정, Q2 Plate 7도 N/A, Q3 넘어감"
+      },
+      {
+        "label": "Q1 · Q2 논의 중으로 둠, Q3 넘어감"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-14T10:50:06+09:00",
