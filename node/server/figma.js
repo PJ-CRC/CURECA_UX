@@ -137,7 +137,7 @@ module.exports = function register(on, h) {
     const body = { fileKey: key, fileName: nn(f && f.name), editablePageId: '', by: 'Figma API', pages };
     const p = h.ensureProj(key, '');
     core.writeText(path.join(h.projDir(key), 'catalog.json'), JSON.stringify(Object.assign({ savedAt: core.now() }, body)));
-    if (body.fileName) p.name = body.fileName;
+    if (body.fileName) { p.name = body.fileName; core.syncTeamProjName(key, body.fileName); }
     h.saveProj(p); h.setEditablePage(key, p.link);
     log(`목록 ${key.slice(0, 6)} 페이지 ${pages.length} · 프레임 ${pages.reduce((a, x) => a + x.frames.length, 0)}`);
     return { ok: true, pages: pages.length, frames: pages.reduce((a, x) => a + x.frames.length, 0) };

@@ -230,6 +230,11 @@ function itemTeam(e) { return (e && e.team) ? String(e.team) : 'cureca'; }
 function teamProjFile(tid) { return path.join(teamCtx(tid).hist, 'config', 'projects.json'); }
 function readTeamProjects(tid) { const d = readJson(teamProjFile(tid)); return arr(d && d.items).filter((x) => x && x.key); }
 function saveTeamProjects(tid, items) { writeJson(teamProjFile(tid), { items }); syncWant(); }
+/* 팀 프로젝트 이름을 Figma 파일 이름으로(2026-12-14): 등록 때 적은 이름이 남아 Figma에서 파일 이름을 바꿔도 탭에 옛 이름이 보였다 - 프레임 목록을 받을 때 맞춘다 */
+function syncTeamProjName(key, name) {
+  name = String(name || '').trim(); if (!key || !name) return;
+  for (const tid of teamIds()) { const items = readTeamProjects(tid), it = items.find((x) => x.key === key); if (it && it.name !== name) { it.name = name; saveTeamProjects(tid, items); } }
+}
 
 // ── 내 정보(Me-Info) ──
 function meInfo() {
@@ -299,4 +304,4 @@ function tocSig(m) {
 module.exports = { C, init, tocSig, readText, resetInfo, resetAt, preReset, resetFile, pcCode, pcCodes, reqUid, readJson, exists, listJson, now, arr, writeText, writeJson, rmGlob, syncWant, writeLogin, setPw, saveAccount, saveTeams, setMyTeam, meName, readSetup, readAccounts, readAccount, pwHash, testPw, hasAccounts, histReady,
   authRequired, needSync, currentUser, MENUS, MENU_KEYS, ALWAYS_KEYS, WRITE_KEYS, TEAM_MENUS, APPROVALS, APPROVE_KEYS, userWrites, userApproves, userMenus,
   isBrowser, canWrite, anyWrite, canApprove, roMsg, readTeams, fillTeamColors, teamIds, userTeams, myTeams, currentTeam, teamList, teamCtx, itemTeam, meInfo,
-  MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, saveTeamProjects };
+  MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, saveTeamProjects, syncTeamProjName };
