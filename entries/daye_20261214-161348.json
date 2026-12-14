@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-161348",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T16:13:48+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Instrument_tobe(완료) - 대조중",
+  "frame": "Description",
+  "nodeId": "6497:197016",
+  "type": "",
+  "text": "SA Instrument UI Description 장비 이름 띄어쓰기",
+  "note": "UI Description 프레임 장비 이름 Plate Sealing (1) ~ (3), Sealer (1) · (2), Universal PCR (1) ~ (3) 이름과 번호 사이 띄움 (7번 UX 기준)",
+  "shot": "shots/daye_20261214-161348.jpg"
+}
