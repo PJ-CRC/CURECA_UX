@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R040",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-14T20:38:19+09:00",
+  "status": "보류",
+  "at": "2026-12-14T20:39:23+09:00",
   "createdAt": "2026-12-14T20:16:41+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,13 +18,99 @@
   "type": "요청",
   "layout": "",
   "text": "얼럿, 컨펌, 토스트 팝업의 경우, 제목과 부제를 하나의 언어 ID 체계로 잡아서 정리해.",
-  "note": "답(상위 ID 카탈로그 번호 · 하위 ID -T/-S · ref) 받음. 반영하지 않고 문제점 분석 중\n\n작업 기준: basis 2026-12-14 20:25 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
+  "note": "작업규칙 CURECA 작업규칙대로 처리 (그 밖 - 언어셋) · 답 주신 체계(상위 ID = 카탈로그 번호, 하위 ID = `LID-ALT-{번호}-T/S`, 같은 문장은 ref)를 `language-set/db/alert.md`에 대 보고 문제점을 분석했습니다. 반영하지 않았습니다.\n\n**[분석 대상]** 팝업 137개(Alert · Confirm · Toast · MS Alert · MS Confirm · MS Toast)의 제목 · 부제 225줄\n\n**[막히는 문제 - 정해야 반영 가능]**\n1. **섹션끼리 번호가 겹침**: 카탈로그 번호는 섹션마다 001부터 시작해 34개 번호가 여러 섹션에 있습니다. 예: Alert_001 · Confirm_001 · Toast_001 · MS_Alert_001 · MS_Confirm_001 · MS_Toast_001이 모두 `LID-ALT-001-T`가 됩니다. → Q1\n2. **다른 메뉴 ID를 쓰던 16줄**: 지금은 다른 메뉴에 같은 문장이 있으면 그 ID를 다시 씁니다(예: Alert_001 부제 `LID-RUN-004`, MS_Toast 5줄 `LID-MAS-…`). 답의 ref는 팝업끼리만이라, 팝업 ID로 바꾸면 같은 영어 문장이 두 ID에 생깁니다(README 「같은 글자를 두 ID로 두지 않음」과 어긋남). 이 가운데 6줄은 `법인 검토 완료` 번역입니다. → Q2\n3. **버튼 9줄이 같은 번호 자리를 씀**: Leave(`LID-ALT-050`) · Log Out(`064`) · Discard(`090`) 등 버튼 9줄이 이미 ALT 번호를 갖고 있어, `LID-ALT-050`(버튼 Leave)과 `LID-ALT-050-T`(Alert_050 제목)처럼 번호 뜻이 섞입니다. → Q3\n\n**[반영하면 따라오는 것 - 묻지 않음, 반영 때 처리]**\n- **형식이 바뀜**: README 칸 규칙 `LID-{메뉴 글자 3}-{세 자리}`에 끝 글자(-T/-S)가 붙는 형식을 더해야 합니다. 4단계 언어셋 대조 · 엑셀 뽑기에서 ID를 이 형식으로도 읽게 README를 함께 고칩니다.\n- **ID가 카탈로그 번호에 묶임**: 팝업을 지우거나 번호를 다시 매기면 ID 뜻이 흔들립니다. ref 원래 줄(먼저 나온 팝업)이 지워져도 다른 팝업이 ref로 쓰고 있으면 그 줄은 `사용`으로 남겨야 합니다(예: Alert_031이 지워져도 Alert_040 제목이 `LID-ALT-031-T`를 씀). 지운 번호는 다시 쓰지 않습니다.\n- **ref 원래 줄 정하는 법**: 같은 문장이 9줄(예: Leave without saving? = Confirm_007 · Confirm_016 · MS_Confirm_024)에 있습니다. 섹션을 넘는 경우(Confirm ↔ MS_Confirm)의 「먼저」는 카탈로그 순서(Alert → Confirm → Toast → MS Alert → MS Confirm → MS Toast)로 정하겠습니다.\n- **제목 ↔ 부제가 같은 문장**: 지금은 없습니다. 생기면 제목 자리가 `-S` ID를 ref로 쓰게 되어 Type(`title` / `alt-txt`)이 자리와 다를 수 있습니다.\n- **이미 만든 218개 ID를 바꿈**: R037에서 오늘 만든 `LID-ALT-001 ~ 218`의 번호 뜻이 모두 바뀝니다. 화면 MD · 카탈로그에서 이 ID를 쓰는 곳은 아직 없어 화면 영향은 없습니다. 항목 이력에는 줄마다 `변경 (ID 변경)`이 남습니다. 아직 엑셀로 넘기지 않았으면 영향이 없고, 넘겼으면 받는 쪽에 옛 ID → 새 ID 표가 필요합니다.\n- **제목 · 부제가 없는 팝업**: 부제가 없는 팝업은 `-S` 없이 `-T`만 둡니다. 한 팝업에 제목 · 부제가 두 줄 이상인 경우는 지금 없습니다.\n\n규칙 점검: 요청자 지시(반영하지 말고 분석)대로 원본 · 이력을 고치지 않음\n작업 기준: basis 2026-12-14 20:45 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 섹션마다 겹치는 번호(Alert_001 · Confirm_001 등)를 ID에서 어떻게 나눌까요?\n\n| 상위 ID | 섹션 글자를 번호 앞에 | 섹션마다 메뉴 글자 |\n| --- | --- | --- |\n| Alert_001 | LID-ALT-A001-T | LID-ALT-001-T |\n| Confirm_001 | LID-ALT-C001-T | LID-CFM-001-T |\n| Toast_001 | LID-ALT-T001-T | LID-TST-001-T |\n| MS_Alert_001 | LID-ALT-MA001-T | LID-MSA-001-T |\n| MS_Confirm_001 | LID-ALT-MC001-T | LID-MSC-001-T |\n| MS_Toast_001 | LID-ALT-MT001-T | LID-MST-001-T |\n\n  - LID-CFM-001-T (섹션마다 메뉴 글자 3자: ALT · CFM · TST · MSA · MSC · MST) (추천, 기존 형식 LID-{글자 3}-{세 자리}를 그대로 지키고 끝 글자만 더함)\n      고르면: 섹션마다 메뉴 글자를 새로 정하고 README 메뉴 표에 적습니다.\n  - LID-ALT-C001-T (메뉴 글자는 ALT 하나, 번호 앞에 섹션 글자)\n      고르면: 번호 자리에 섹션 글자(A · C · T · MA · MC · MT)를 붙입니다.\n  카탈로그 번호가 섹션마다 001부터라 34개 번호가 겹칩니다. 답의 예시(LID-ALT-001-T)대로면 6개 팝업이 같은 ID가 됩니다.\n  근거: alert/ 카탈로그 4개 · language-set/README 칸\nQ2 다른 메뉴 화면에도 똑같은 문장이 있는 16줄은 어떻게 할까요?\n\n| 팝업 | 문장 | 지금 ID |\n| --- | --- | --- |\n| Alert_001 부제 | Loading Error. Check device status and try again. | LID-RUN-004 |\n| Alert_053 제목 | Export failed. | LID-IVT-154 |\n| Toast_003 제목 | Settings have been saved. | LID-STN-224 |\n| MS_Toast_001 제목 | The Lot grouping is complete. | LID-MAS-015 (법인 검토 완료) |\n\n  - 팝업 ID로 새로 줌 (LID-ALT-001-S, 번역 · 검증 상태는 원래 줄 그대로 복사)\n      고르면: 16줄을 팝업 체계 ID로 바꿉니다. 같은 영어가 메뉴 ID와 팝업 ID 두 곳에 있게 되고, README에 「팝업은 메뉴 ID를 ref로 쓰지 않음」 예외를 적습니다.\n  - 지금처럼 메뉴 ID를 ref로 씀 (LID-RUN-004 그대로)\n      고르면: 16줄은 그대로 두어 그 팝업만 체계가 섞입니다.\n  답에서 ref는 팝업끼리 같은 문장일 때만 정하셨습니다. 메뉴 화면과 같은 문장은 정해지지 않았습니다.\n  근거: LID-RUN-004 · INS-065 · IVT-152~155 · INS-059 · STN-449/450 · STN-224 · MAS-015/059/074/076/087/433\nQ3 버튼 글자 중 ALT 번호를 가진 9줄(Leave · Log Out · Discard 등)은 어떻게 둘까요?\n  - LID-ALT-B001 (버튼은 따로 B 번호로 다시 매김)\n      고르면: 버튼 9줄을 B 번호로 바꿔 팝업 번호와 섞이지 않게 합니다.\n  - LID-ALT-050 그대로 (버튼은 이번 범위 밖)\n      고르면: 버튼은 그대로 둡니다. LID-ALT-050(버튼)과 Alert_050 제목 ID처럼 번호가 비슷해 보일 수 있습니다.\n  요청은 제목 · 부제만 정했고, 버튼 9줄은 지금 LID-ALT-050 · 064 · 067 · 074 · 077 · 080 · 085 · 090 · 185입니다. OK · Cancel 같은 나머지 버튼은 메뉴 ID ref라 그대로입니다.\n  근거: alert.md btn 줄\nQ4 위 답대로 언어셋 DB에 바로 반영할까요?\n  - 반영 (alert.md · 항목 이력 · README를 고침)\n      고르면: Q1 ~ Q3 답대로 ID를 다시 매기고 이력 · README를 고친 뒤 완료합니다.\n  - 반영하지 않음 (분석만으로 끝냄)\n      고르면: 아무것도 고치지 않고 요청을 닫습니다.\n  이번에는 분석만 하라고 하셔서 고치지 않았습니다.",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "free": true,
+    "items": [
+      {
+        "no": "Q1",
+        "q": "섹션마다 겹치는 번호(Alert_001 · Confirm_001 등)를 ID에서 어떻게 나눌까요?",
+        "table": "| 상위 ID | 섹션 글자를 번호 앞에 | 섹션마다 메뉴 글자 |\n| --- | --- | --- |\n| Alert_001 | LID-ALT-A001-T | LID-ALT-001-T |\n| Confirm_001 | LID-ALT-C001-T | LID-CFM-001-T |\n| Toast_001 | LID-ALT-T001-T | LID-TST-001-T |\n| MS_Alert_001 | LID-ALT-MA001-T | LID-MSA-001-T |\n| MS_Confirm_001 | LID-ALT-MC001-T | LID-MSC-001-T |\n| MS_Toast_001 | LID-ALT-MT001-T | LID-MST-001-T |",
+        "options": [
+          {
+            "t": "LID-CFM-001-T (섹션마다 메뉴 글자 3자: ALT · CFM · TST · MSA · MSC · MST)",
+            "rec": true,
+            "why": "기존 형식 LID-{글자 3}-{세 자리}를 그대로 지키고 끝 글자만 더함",
+            "then": "섹션마다 메뉴 글자를 새로 정하고 README 메뉴 표에 적습니다."
+          },
+          {
+            "t": "LID-ALT-C001-T (메뉴 글자는 ALT 하나, 번호 앞에 섹션 글자)",
+            "rec": false,
+            "why": "",
+            "then": "번호 자리에 섹션 글자(A · C · T · MA · MC · MT)를 붙입니다."
+          }
+        ],
+        "note": "카탈로그 번호가 섹션마다 001부터라 34개 번호가 겹칩니다. 답의 예시(LID-ALT-001-T)대로면 6개 팝업이 같은 ID가 됩니다.",
+        "basis": "alert/ 카탈로그 4개 · language-set/README 칸"
+      },
+      {
+        "no": "Q2",
+        "q": "다른 메뉴 화면에도 똑같은 문장이 있는 16줄은 어떻게 할까요?",
+        "table": "| 팝업 | 문장 | 지금 ID |\n| --- | --- | --- |\n| Alert_001 부제 | Loading Error. Check device status and try again. | LID-RUN-004 |\n| Alert_053 제목 | Export failed. | LID-IVT-154 |\n| Toast_003 제목 | Settings have been saved. | LID-STN-224 |\n| MS_Toast_001 제목 | The Lot grouping is complete. | LID-MAS-015 (법인 검토 완료) |",
+        "options": [
+          {
+            "t": "팝업 ID로 새로 줌 (LID-ALT-001-S, 번역 · 검증 상태는 원래 줄 그대로 복사)",
+            "rec": false,
+            "why": "",
+            "then": "16줄을 팝업 체계 ID로 바꿉니다. 같은 영어가 메뉴 ID와 팝업 ID 두 곳에 있게 되고, README에 「팝업은 메뉴 ID를 ref로 쓰지 않음」 예외를 적습니다."
+          },
+          {
+            "t": "지금처럼 메뉴 ID를 ref로 씀 (LID-RUN-004 그대로)",
+            "rec": false,
+            "why": "",
+            "then": "16줄은 그대로 두어 그 팝업만 체계가 섞입니다."
+          }
+        ],
+        "note": "답에서 ref는 팝업끼리 같은 문장일 때만 정하셨습니다. 메뉴 화면과 같은 문장은 정해지지 않았습니다.",
+        "basis": "LID-RUN-004 · INS-065 · IVT-152~155 · INS-059 · STN-449/450 · STN-224 · MAS-015/059/074/076/087/433"
+      },
+      {
+        "no": "Q3",
+        "q": "버튼 글자 중 ALT 번호를 가진 9줄(Leave · Log Out · Discard 등)은 어떻게 둘까요?",
+        "options": [
+          {
+            "t": "LID-ALT-B001 (버튼은 따로 B 번호로 다시 매김)",
+            "rec": false,
+            "why": "",
+            "then": "버튼 9줄을 B 번호로 바꿔 팝업 번호와 섞이지 않게 합니다."
+          },
+          {
+            "t": "LID-ALT-050 그대로 (버튼은 이번 범위 밖)",
+            "rec": false,
+            "why": "",
+            "then": "버튼은 그대로 둡니다. LID-ALT-050(버튼)과 Alert_050 제목 ID처럼 번호가 비슷해 보일 수 있습니다."
+          }
+        ],
+        "note": "요청은 제목 · 부제만 정했고, 버튼 9줄은 지금 LID-ALT-050 · 064 · 067 · 074 · 077 · 080 · 085 · 090 · 185입니다. OK · Cancel 같은 나머지 버튼은 메뉴 ID ref라 그대로입니다.",
+        "basis": "alert.md btn 줄"
+      },
+      {
+        "no": "Q4",
+        "q": "위 답대로 언어셋 DB에 바로 반영할까요?",
+        "options": [
+          {
+            "t": "반영 (alert.md · 항목 이력 · README를 고침)",
+            "rec": false,
+            "why": "",
+            "then": "Q1 ~ Q3 답대로 ID를 다시 매기고 이력 · README를 고친 뒤 완료합니다."
+          },
+          {
+            "t": "반영하지 않음 (분석만으로 끝냄)",
+            "rec": false,
+            "why": "",
+            "then": "아무것도 고치지 않고 요청을 닫습니다."
+          }
+        ],
+        "note": "이번에는 분석만 하라고 하셔서 고치지 않았습니다."
+      }
+    ],
+    "q": "Q1 ~ Q4에 답해 주세요"
+  },
   "replies": [
     {
       "at": "2026-12-14T20:37:52+09:00",
