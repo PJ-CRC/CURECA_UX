@@ -169,6 +169,7 @@ started: 2026-12-14
 | 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
 | --- | --- | --- | --- | --- | --- |
 | 제거 | TI-IVT-06-T (DB 비고: 노출 개수 Dropdown) | LID-IVT-151 | {n} items | - (제거) | 있음 (LI-IVT-06-T는 계속 씀 - 5단계에서 CID 칸에서 TI-IVT-06-T만 뺌) |
+| 제거 | TI-IVT-06-T 화면 1 (DB 비고: 검색 조건 라벨, C2) | LID-IVT-150 | Module-Unit | - (제거) | 있음 (상태 이미 `삭제` 2026-12-14 - 5단계에서 할 일 없음) |
 
 - 같은 글자로 본 것: `10 of 486 Items` (`{N} of {M} Items`)는 Common UX COMM-5-g 「언어셋: Items(LID-STN-006) 한 줄로 적고 of는 따로 줄을 두지 않음」대로 Items(LID-STN-006)와 같은 글자. 이 줄 CID에 TI-IVT-06-T가 이미 있어 바뀌지 않음(옮기지 않음). 변경 확인 C1 `Items 486 → 10 of 486 Items`는 문구로 대어 보면 Items 그대로라 `변경`으로 두지 않음(규칙에 없어 판단, Common UX 언어셋 줄을 따름). 참고: Sample Tracking · Account Setting은 2026-12-13 UI 대조에서 `{N} of {M} Items`(LID-EVT-044)로 바꿈 - Common UX와 다름
 - 노출 개수 값 `10 · 30 · 50 · 100`은 숫자만이라 언어셋 대상 아님
