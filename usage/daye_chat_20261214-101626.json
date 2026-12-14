@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261214-101626",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-14T10:16:26+09:00",
+  "from": "2026-12-14T10:14:15+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Case에 있는 화면들도 새로그린 화면 기준으로 업데이트 해줘 (툴팁같이 없는 요소들은 기존꺼 그대로 가져다가 활용하고)",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 11
+  },
+  "calls": 11,
+  "input": 24,
+  "cacheWrite": 35076,
+  "cacheRead": 2156436,
+  "output": 10801,
+  "total": 2202337,
+  "usd": 0.928
+}
