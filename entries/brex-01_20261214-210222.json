@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-210222",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T21:02:22+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Statistical Analysis Ⓣ ",
+  "frame": "TI-STA-05 Complete",
+  "nodeId": "13090:120974",
+  "type": "",
+  "text": "SA_Test Forecasting 문구를 확정 글자로 맞춤 (Tobe · 작업방 UI · 기획)",
+  "note": "- Tobe TI-STA-05 · Case: (Unit : count) → Unit : count (4곳), X축 04-10 (Today) → Today (2곳), 디스크립션 「오늘 날짜 자리에 Today」 — 화면 MD · screen-history.md 먼저\n- 작업방 2.1 2차 UI (TI-STA-05 Complete · Section 9): 1 Weeks → 1 Week, HistoricalTest → Historical Test, ForcastedTest → Forecasted Test (각 5곳)\n- 작업방 2.1 2차 기획 TI-STA-05 · Case: (Unit : count) → Unit : count, 04-10 (Today) → Today, Forcasted Test → Forecasted Test, 디스크립션 Today 줄(빨간 글씨), 머리 Ver 2.1.21 · Date 2026.12.16",
+  "shot": ""
+}
