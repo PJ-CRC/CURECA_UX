@@ -4208,3 +4208,7 @@
 | 2026-12-14 |  | LID-STN-490 | Account Setting | TI-STN-05 / TI-STN-05-03-P/Case | 변경 (사용 → 삭제) | Service |  | Service 계정은 Account Setting 목록에 없음 (POL-ACC-001 규칙 6) · Service 행 · Case 3 지움, Profile ref 줄을 원본으로 올림 | Claude (정다예 요청) |
 | 2026-12-14 |  | ref: LID-STN-015 | Account Setting | TI-STN-05 / TI-STN-05/Case | 변경 (사용 → 삭제) | No results found. |  | 검색 결과 없음은 Common UX COMM-5-g Case 2 참고로 디스크립션에만 적음, Case 2 지움 | Claude (정다예 요청) |
 | 2026-12-14 |  | LID-STN-490 | Profile | TI-CPW-01-P / LI-CPW-01-P | 변경 (ref → 원본) | Service | Service | Account Setting 원본 줄 삭제로 Profile 줄을 원본으로 | Claude (정다예 요청) |
+| 2026-12-14 |  | LID-STA-060 | Statistical Analysis | TI-STA-06-01 / TI-STA-06-02 | 변경 (English) | Error Rate Trend (Cumulative) | Error Rate Trend(Cumulative) | SA Instrument Tobe · UI 문구 대조, UI 기준 | Claude (정다예 요청) |
+| 2026-12-14 |  | LID-STA-025 | Statistical Analysis | TI-STA-03-01 / TI-STA-03-02 | CID 변경 (TI-STA-05-01 뺌) | hour |  | TI-STA-05-01 Y축 눈금 단위 없음 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-14 |  | ref: LID-SPT-023 | Statistical Analysis | TI-STA-06-01 | CID 변경 (TI-STA-06-01 뺌) | Total |  | TI-STA-06-01 Tooltip 합계 줄 없음 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-14 |  | LID-STA-009 ~ LID-STA-015 | Statistical Analysis | TI-STA-06-01 | CID 변경 (TI-STA-06-01 더함) | Mon ~ Sun |  | TI-STA-05-01 · 06-01 Tooltip 날짜 뒤 요일 (UI 기준) | Claude (정다예 요청) |
