@@ -87,8 +87,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 - 정책 참고 : POL-COM-006, POL-INV-006
 
 **4  노출 개수(Dropdown)**
-- Default : 10 items
-- 드롭다운 리스트 항목 : 10 items, 30 items, 50 items, 100 items
+- Default : <span style="color:red">10</span>
+- <span style="color:red">표기 : 노출 개수 뒤에 of {전체 개수} Items 한 줄로 노출 (예 : 10 of 486 Items)</span>
+- 드롭다운 리스트 항목 : <span style="color:red">10, 30, 50, 100</span>
 - 공통 UX 참고 : COMM-5-g
 
 **5  [Reset] · [Search] 버튼**
@@ -98,6 +99,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 
 **6  Items**
 - 현재 리스트에 로드된 데이터 개수 노출
+- <span style="color:red">표기 : 노출 개수(Dropdown) 오른쪽에 of {전체 개수} Items 한 줄로 노출 (예 : 10 of 486 Items)</span>
 - 공통 UX 참고 : COMM-5-g
 
 **7  페이지네이션**
@@ -121,7 +123,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | --- | --- | --- | --- |
 | - | Tab | Summary / Overview / Consumables / Reagents / Waste Bin/Bottle / Usage History (선택) | POL-INV-001 정의 |
 | 1 | 검색 영역 | Item Type All / Name / Barcode / Module-Unit Select a module · Select a module first / 2026-03-17 ~ 2026-03-21 | 기존 원본 (아래 프레임), POL-INV-006 |
-| 6 · 4 · 3 | Items · 노출 개수 · Export | Items 486 / 10 items / Export | 기존 원본, Common UX COMM-5-g |
+| 4 · 6 · 3 | 노출 개수 · Items · Export | 10 / of 486 Items / Export | 기존 원본 (개수 486), Common UX COMM-5-g (노출 개수 Default 10 · `{N} of {M} Items` 한 줄), 반영 대기 TI-IVT-06-T-R01 |
 | 2 | 목록 10행 | 1 Reagent · 5X RP2 MOM, Real-time One-step Enzyme, 5X Real-time One-step Buffer · PR01ST0112314124124 · 100 · Plate Sealing (1) · Cold Storage · 2026-03-21 11:20:11 / 2 Reagent · 5X GI-B(I) MOM, EM2, RNase-free Water · PR01ST0123123123123 · 100 · Plate Sealing (1) · Cold Storage · 2026-03-21 09:10:11 / 3 Reagent · PBS Standard Tube · PR02PBS012312312312 · 48 · Consumable Storage (1) · Trolley · 2026-03-21 15:57:11 / 4 Consumable · 1000 μL Tip · 2359051231231241233 · 96 · Consumable Storage (1) · Trolley · 2026-03-20 15:57:11 / 5 Reagent · 5X GI-B(I) MOM, EM2, RNase-free Water · 2355411231241231233 · 100 · Plate Sealing (1) · Cold Storage · 2026-03-20 15:57:11 / 6 Consumable · Empty Standard Tube · PR01ST0112312412323 · 48 · Consumable Storage (1) · Trolley · 2026-03-20 15:57:11 / 7 Consumable · PCR Plate · PR01ST0112312412323 · 1 · PCR Setup (1) · PCR Plate Storage · 2026-03-20 15:57:11 / 8 Consumable · Wide Bore Tip · 235541125335353434 · 96 · Consumable Storage (1) · Trolley · 2026-03-20 15:57:11 / 9 Consumable · Wide Bore Tip · 2355411231412324423 · 96 · Consumable Storage (2) · Trolley · 2026-03-20 15:57:11 / 10 Reagent · 5X RP2 MOM, Real-time One-step Enzyme, 5X Real-time One-step Buffer · PR01ST0112341234511 · 100 · Plate Sealing (1) · Cold Storage · 2026-03-20 15:57:11 | 기존 원본 10행, 반영 대기 TI-IVT-06-T-R01 · R03 · R07, `module-units.csv` |
 | 7 | 페이지네이션 | 1 ~ 10 | 기존 원본 |
 
