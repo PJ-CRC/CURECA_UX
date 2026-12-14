@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261214-174902",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-14T17:49:02+09:00",
+  "from": "2026-12-14T17:04:26+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Outline Container로",
+  "turns": 9,
+  "models": {
+    "claude-opus-5-5": 71
+  },
+  "calls": 71,
+  "input": 158,
+  "cacheWrite": 254046,
+  "cacheRead": 15642544,
+  "output": 103836,
+  "total": 16000584,
+  "usd": 7.2382
+}
