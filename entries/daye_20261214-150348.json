@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-150348",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T15:03:48+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Account Setting_tobe(완료) - 대조완료",
+  "frame": "TI-STN-05 / TI-STN-05-03-P",
+  "nodeId": "5455:159",
+  "type": "",
+  "text": "Account Setting Service 계정 목록 미노출 · No results Common 참고",
+  "note": "정책 POL-ACC-001 규칙 6 (Service 계정은 Account Setting 목록에 노출하지 않음) · POL-ACC-002 규칙 9 (ID는 Service) · 11 · 12 반영. TI-STN-05: 1행 Service → Admin, Panel 1-2 · 2 · 2-1 고침, TI-STN-05/Case (Case 1 · 2) 지움, 데이터 없음은 COMM-5-g Case 2 참고. TI-STN-05-03-P: Panel 보기 0 · 1, 편집 1 고침, Case 3 지움. tobe MD · 언어셋(LID-STN-490 · LID-STN-015 삭제) 반영",
+  "shot": "shots/daye_20261214-150348.jpg"
+}
