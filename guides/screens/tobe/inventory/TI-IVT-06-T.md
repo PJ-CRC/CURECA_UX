@@ -51,6 +51,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 - Name(Text Input) : 입력값을 기준으로 부분 일치(Like) 검색 수행
 - Barcode(Text Input) : 입력값을 기준으로 부분 일치(Like) 검색 수행
 - Module-Unit 조합형(Combine Dropdown, Index형)
+  - <span style="color:red">라벨 없이 Select a module 칸만 노출</span>
   - Module name 선택 후 해당 Module의 Unit list 중에 선택할 수 있는 방식
   - Module : Module Name 기준으로 선택(오름차순)
   - Unit : 선택된 Module에 속한 Storage Unit 리스트를 호출하여 선택(오름차순)
@@ -122,7 +123,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | Tab | Summary / Overview / Consumables / Reagents / Waste Bin/Bottle / Usage History (선택) | POL-INV-001 정의 |
-| 1 | 검색 영역 | Item Type All / Name / Barcode / Module-Unit Select a module · Select a module first / 2026-03-17 ~ 2026-03-21 | 기존 원본 (아래 프레임), POL-INV-006 |
+| 1 | 검색 영역 | Item Type All / Name / Barcode / Select a module · Select a module first / 2026-03-17 ~ 2026-03-21 | 기존 원본 (아래 프레임), POL-INV-006 |
 | 4 · 6 · 3 | 노출 개수 · Items · Export | 10 / of 486 Items / Export | 기존 원본 (개수 486), Common UX COMM-5-g (노출 개수 Default 10 · `{N} of {M} Items` 한 줄), 반영 대기 TI-IVT-06-T-R01 |
 | 2 | 목록 10행 | 1 Reagent · 5X RP2 MOM, Real-time One-step Enzyme, 5X Real-time One-step Buffer · PR01ST0112314124124 · 100 · Plate Sealing (1) · Cold Storage · 2026-03-21 11:20:11 / 2 Reagent · 5X GI-B(I) MOM, EM2, RNase-free Water · PR01ST0123123123123 · 100 · Plate Sealing (1) · Cold Storage · 2026-03-21 09:10:11 / 3 Reagent · PBS Standard Tube · PR02PBS012312312312 · 48 · Consumable Storage (1) · Trolley · 2026-03-21 15:57:11 / 4 Consumable · 1000 μL Tip · 2359051231231241233 · 96 · Consumable Storage (1) · Trolley · 2026-03-20 15:57:11 / 5 Reagent · 5X GI-B(I) MOM, EM2, RNase-free Water · 2355411231241231233 · 100 · Plate Sealing (1) · Cold Storage · 2026-03-20 15:57:11 / 6 Consumable · Empty Standard Tube · PR01ST0112312412323 · 48 · Consumable Storage (1) · Trolley · 2026-03-20 15:57:11 / 7 Consumable · PCR Plate · PR01ST0112312412323 · 1 · PCR Setup (1) · PCR Plate Storage · 2026-03-20 15:57:11 / 8 Consumable · Wide Bore Tip · 235541125335353434 · 96 · Consumable Storage (1) · Trolley · 2026-03-20 15:57:11 / 9 Consumable · Wide Bore Tip · 2355411231412324423 · 96 · Consumable Storage (2) · Trolley · 2026-03-20 15:57:11 / 10 Reagent · 5X RP2 MOM, Real-time One-step Enzyme, 5X Real-time One-step Buffer · PR01ST0112341234511 · 100 · Plate Sealing (1) · Cold Storage · 2026-03-20 15:57:11 | 기존 원본 10행, 반영 대기 TI-IVT-06-T-R01 · R03 · R07, `module-units.csv` |
 | 7 | 페이지네이션 | 1 ~ 10 | 기존 원본 |
@@ -133,7 +134,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | --- | --- | --- |
 | Inventory | 화면 제목 | LID-IVT-001 |
 | Summary · Overview · Consumables · Reagents · Waste Bin/Bottle · Usage History | 화면 Tab | LID-IVT-002 · LID-IVT-003 · LID-RUN-044 · LID-SPT-043 · LID-IVT-053 · LID-IVT-004 |
-| Item Type · Name · Barcode · Module-Unit | 화면 1 | LID-IVT-038 · LID-STN-046 · LID-SPT-018 · LID-IVT-150 |
+| Item Type · Name · Barcode | 화면 1 | LID-IVT-038 · LID-STN-046 · LID-SPT-018 |
 | All · Consumable · Reagent | 화면 1 · 2 · 디스크립션 1 | LID-EVT-003 · LID-IVT-052 · LID-RUN-062 |
 | Select a module · Select a module first | 화면 1 | LID-IVT-036 · LID-IVT-037 |
 | Reset · Search | 화면 5 | LID-EVT-022 · LID-STN-016 |
