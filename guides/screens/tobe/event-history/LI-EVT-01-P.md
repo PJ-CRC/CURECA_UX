@@ -126,7 +126,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - 클릭 시, Event Popup 닫힘
   - (3) <span style="color:red">Notes</span> 입력 중 클릭 시, Confirm 노출 : Confirm_016
 
-**7  [Back to list] 버튼**
+**7  [Back to List] 버튼**
 - 위치 : Popup 왼쪽 위
 - 동작
   - 클릭 시, Event 목록으로 전환 : LI-EVT-P (5 [List]와 같음)
@@ -159,7 +159,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | --- | --- | --- | --- | --- |
 | 5 | Confirm | Confirm_016 | Notes 입력 중 [List] 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Event 목록으로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘 |
 | 6 | Confirm | Confirm_016 | Notes 입력 중 닫기 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Popup 닫힘 / Cancel 선택 시 → 해당 Confirm 닫힘 |
-| 7 | Confirm | Confirm_016 | Notes 입력 중 [Back to list] 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Event 목록으로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘 |
+| 7 | Confirm | Confirm_016 | Notes 입력 중 [Back to List] 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Event 목록으로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘 |
 
 ## 화면 예시 글자
 
@@ -205,5 +205,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Updated Date/Time | 화면 4 | LID-EVT-027 |
 | Updated by | 화면 4 | LID-EVT-028 |
 | List | 화면 5 | LID-EVT-036 |
-| Back to list | 화면 7 | LID-EVT-026 |
+| Back to List | 화면 7 | LID-EVT-026 |
 | Characters | 케이스 Case 1-2 (0 / 300 Characters의 Characters) | LID-EVT-035 |

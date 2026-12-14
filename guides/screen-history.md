@@ -221,3 +221,4 @@
 | - | 2026-12-14 | Setting / Tube Setting | 텍스트 변경: • 글자 수 표기 언어셋 대상을 Characters만으로 (LID-EVT-035 Characters)<br>• (Modify 2) Cap · Body 입력칸 Placeholder Enter cap size · Enter body size → Enter Diameter (두 칸 같음, UI · 언어셋 J210 기준) | LI-SVS-01-P | TI-SVS-01-P | 서보경 | Tube Setting Tobe · UI 문구 대조 확정 16 · 19번 |
 | - | 2026-12-14 | Event History | 텍스트 변경: • 글자 수 표기 언어셋 대상을 Characters만으로 (LID-EVT-035 {n}/{max} Characters → Characters, 화면 글자는 그대로) | LI-EVT-01-P | - | 서보경 | Tube Setting Tobe · UI 문구 대조 확정 16번 (같은 언어셋 줄) |
 | - | 2026-12-14 | Setting / Tube Setting | 텍스트 변경: • (Modify 2) Cap · Body 입력칸 Placeholder Enter Diameter → Enter diameter (Placeholder 공통 글자 규칙) | - | TI-SVS-01-P | 서보경 | 요청자 결정 · 언어셋 LID-STN-350 |
+| - | 2026-12-14 | Event History | 텍스트 변경: • (7) 버튼 글자 Back to list → Back to List (버튼 공통 글자 규칙, 전치사만 소문자) | LI-EVT-01-P | TI-EVT-01-P | 서보경 | 요청자 결정 · 언어셋 LID-EVT-026 |
