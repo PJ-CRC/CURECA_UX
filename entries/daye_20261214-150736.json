@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-150736",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T15:07:36+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Account Setting_tobe(완료) - 대조완료",
+  "frame": "TI-STN-05 / TI-STN-05-03-P",
+  "nodeId": "5473:3",
+  "type": "",
+  "text": "Account Setting 재설계 후 변경 내역 상자 맞춤",
+  "note": "TI-STN-05 · TI-STN-05-03-P 「재설계 후 변경 내역」 상자를 Service 계정 목록 미노출 · No results Common 참고 결정에 맞춤 (Service 추가 줄들 지움, Alert_055 조건 자기 계정만). policy/permission.md Service 설명에 ID Service · 목록 미노출 더함",
+  "shot": "shots/daye_20261214-150736.jpg"
+}
