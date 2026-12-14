@@ -6,8 +6,8 @@ title: Extraction Protocol
 path: Protocol Setting > Extraction Protocol
 type: Tab
 version: 2.0
-date: 2026.06.15
-author: BREX
+date: 2026.12.14
+author: 하승현
 client_mode: []
 user_type: [Service, Admin]
 policies: [POL-TST-006]
@@ -51,9 +51,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - Protocol Name(Text Input), Modified By(Text Input)
 - 정의 : 각 검색 필드 조건을 AND 조건으로 결합한 결과 노출
 
-**2-2  [Reset] 버튼**
-- 동작
-  - 선택 시 검색 조건 초기화 & 모든 Extraction Protocol 항목 노출
+**<span style="color:red">~~2-2  [Reset] 버튼~~</span>**
+- <span style="color:red">~~동작~~</span>
+  - <span style="color:red">~~선택 시 검색 조건 초기화 & 모든 Extraction Protocol 항목 노출~~</span>
 
 **2-3  [Search] 버튼**
 - 동작
