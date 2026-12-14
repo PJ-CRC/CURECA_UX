@@ -374,6 +374,14 @@
 | LID-COM-BTN-017 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Done | 완료 | Fertig | Concluído | Listo | Fine | Terminé | 완료 버튼 |  |
 | LID-COM-BTN-018 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | More | 더보기 | Mehr | Mais | Más | Altro | Plus | 더보기 버튼 |  |
 | LID-COM-BTN-019 | 사용 | AI 번역 | Common | T | btn | 번역 | Resend |  | Erneut senden | Reenviar | Reenviar | Reinvia | Renvoyer | LIS 결과 재전송 버튼 |  |
+| LID-COM-BTN-020 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Leave |  | Verlassen | Sair | Salir | Esci | Quitter | Leave 버튼 (Alert · Confirm 팝업) |  |
+| LID-COM-BTN-021 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Exit Program |  | Programm beenden | Sair do Programa | Salir del Programa | Esci dal Programma | Quitter le programme | Exit Program 버튼 (Alert · Confirm 팝업) |  |
+| LID-COM-BTN-022 | 사용 | AI 번역 | Common | T | btn | 번역 | Overwrite |  | Überschreiben | Substituir | Sobrescribir | Sovrascrivi | Écraser | Overwrite 버튼 (Alert · Confirm 팝업) |  |
+| LID-COM-BTN-023 | 사용 | AI 번역 | Common | T | btn | 번역 | Activate |  | Aktivieren | Ativar | Activar | Attiva | Activer | Activate 버튼 (Alert · Confirm 팝업) |  |
+| LID-COM-BTN-024 | 사용 | AI 번역 | Common | T | btn | 번역 | Deactivate |  | Deaktivieren | Desativar | Desactivar | Disattiva | Désactiver | Deactivate 버튼 (Alert · Confirm 팝업) |  |
+| LID-COM-BTN-025 | 사용 | AI 번역 | Common | T | btn | 번역 | Continue |  | Fortsetzen | Continuar | Continuar | Continua | Continuer | Continue 버튼 (Alert · Confirm 팝업) |  |
+| LID-COM-BTN-026 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Discard |  | Verwerfen | Descartar | Descartar | Scarta | Abandonner | Discard 버튼 (Alert · Confirm 팝업) |  |
+| LID-COM-BTN-027 | 사용 | AI 번역 | Common | L | btn | 번역 | Proceed |  | Fortfahren | Prosseguir | Proceder | Procedi | Poursuivre | Proceed 버튼 (Alert · Confirm 팝업) |  |
 
 ## E. 안내 문구
 
