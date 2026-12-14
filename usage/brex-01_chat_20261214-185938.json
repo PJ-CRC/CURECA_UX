@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261214-185938",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-14T18:59:38+09:00",
+  "from": "2026-12-14T18:11:14+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Tube Setting details — R01: Tobe · R02: Tobe · R03: Tobe · R04: UI · R05: UI · R…",
+  "turns": 12,
+  "models": {
+    "claude-opus-5-5": 108
+  },
+  "calls": 108,
+  "input": 244,
+  "cacheWrite": 215384,
+  "cacheRead": 63705405,
+  "output": 136149,
+  "total": 64057182,
+  "usd": 17.1881
+}
