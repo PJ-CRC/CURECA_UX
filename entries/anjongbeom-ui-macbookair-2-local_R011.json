@@ -2,11 +2,11 @@
   "id": "anjongbeom-ui-macbookair-2-local_R011",
   "kind": "request",
   "team": "stagora",
-  "status": "보류",
-  "at": "2026-12-14T13:09:28+09:00",
+  "status": "대기",
+  "at": "2026-12-14T13:20:01+09:00",
   "createdAt": "2026-12-14T13:07:27+09:00",
   "by": "안종범",
-  "doneBy": "Claude",
+  "doneBy": "안종범",
   "pc": "anjongbeom-ui-MacBookAir-2.local",
   "reqId": "R011",
   "fileKey": "cDjaemHjetS7RcAHRUIMY5",
@@ -18,25 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "기획서 산출물 제작 가이드를 기반으로 내가 보낸 피그마의 페이지 내 SB를 취합해서 pdf를 생성해줘.",
-  "note": "작업규칙 STAgora 작업규칙대로 처리\nGMCS 페이지 SB를 산출물로 모으기 전에 범위·자리·순서를 확인받으려고 계획을 정리했습니다(Figma는 아직 고치지 않음).\n\n[답해 주실 것]\nQ1 어느 메뉴까지 산출물에 넣을까요?\n  - GMCS 사용자 9개 + Administration 5개 전체 (추천, 요청이 「페이지 내 SB」 전체)\n      고르면: 14개 메뉴, 약 94프레임을 한 PDF로 만듭니다.\n  - GMCS 사용자 9개만\n      고르면: Administration 5개 메뉴는 빼고 만듭니다.\n  - Administration 5개만\n      고르면: 사용자 메뉴는 빼고 만듭니다.\n  GMCS 페이지에는 사용자 서비스(Master Data 제목 「GMCS」)와 관리자 서비스(「GMCS Administration」)가 함께 있습니다.\n  근거: 산출물_제작_가이드 2장\nQ2 산출물을 어느 페이지에 만들까요?\n  - 새 페이지 「산출물_GMCS」 · 「산출물_GMCS_PDF」 (추천, 기존 산출물을 건드리지 않음)\n      고르면: 새 페이지 2개를 산출물_PDF 다음에 만들고 그곳에만 복사합니다.\n  - 기존 「산출물」 페이지 아래쪽에 이어서\n      고르면: Secure Uploader 산출물 아래(메뉴 줄 간격 1000)에 GMCS 줄을 붙이고, 산출물_PDF는 GMCS만으로 새로 만듭니다.\n  - 기존 「산출물」 · 「산출물_PDF」를 비우고 GMCS로 교체\n      고르면: 지금 있는 Secure Uploader 산출물 29프레임을 지웁니다.\n  「산출물」 페이지에 이미 Secure Uploader(SU-COM · SU-LOG · SU-SGV) 산출물이 있습니다.\n  근거: 산출물_제작_가이드 2장 1 · 8.2\nQ3 메뉴 순서를 어떻게 할까요?\n  - 사용 흐름 순: Log-in → About GMCS → Pilot Test → Global Dashboard → Comprehensive Reports → Map Chart → My Dashboard → Referring Hospitals → 프로필 / 관리자: Log-in → Pilot Test Report → Dashboard → GMCS Growth Monitoring-All → Regional Growth Monitoring (추천, 가이드 예시처럼 로그인 먼저)\n      고르면: 로그인 메뉴를 맨 앞으로 옮기고 나머지는 캔버스 순서대로 둡니다.\n  - 캔버스 위→아래 순서 그대로\n      고르면: About GMCS → Pilot Test → Global Dashboard → Comprehensive Reports → Log-in → … 순서가 됩니다.\n  메뉴 순서는 LNB · 사용 흐름을 따르라고 되어 있는데, GMCS의 LNB 순서를 정한 문서를 찾지 못했습니다.\n  근거: 산출물_제작_가이드 2.1 · 3.1\nQ4 기획 화면이 아닌 자료 프레임을 넣을까요?\n  - 빼기: IA, Component, 샘플 리포트(GM-COR_샘플 리포트(EN) · RTI_Report_KR_주간리포트 · RTI_Report_KR_양정분산부인과), 이름 없는 프레임 (추천, 가이드 2.3 「기획서 외 자료」)\n      고르면: 디스크립션 있는 화면과 Flow · [공통] 유효성 메시지 · 공통 기능 설명만 넣습니다.\n  - 샘플 리포트는 넣기\n      고르면: 샘플 리포트 3개를 해당 메뉴 화면 뒤에 넣습니다.\n  근거: 산출물_제작_가이드 2.3\n\n[계획]\n**대상 (GMCS 페이지, Master Data 기준 14개 메뉴)**\n- About GMCS: GM-ABG(2)\n- Pilot Test: GM-PRS\n- Global Dashboard: GM-GLD\n- Comprehensive Reports: GM-COR, GM-PRS-VS-P\n- Log-in: 회원가입&로그인 Flow, [공통] 유효성 메시지, GM-LOG · GM-LOG-02 · 03 · RL · SU · SU-01 · SU-01-01/02-LP · PP · TR · LP-01 ~ 03\n- Map Chart: SB-2-a, GM-MAC, GM-MAC-CR-LP\n- My Dashboard: 공통 기능 설명, GM-DAS, GM-DAS-CR-T1 ~ T4-LP, LC-01-LP, GR, GSR\n- Referring Hospitals: GM-REH, REH-HD, REH-RR, REH-RSR\n- 프로필: GM-UI-01-LP, UI-01-LP-02, UI-01-01, UI-WD-01 · 02\n- (관리자) Log-in: 유효성 메시지, 로그인 Flow, GM-MLOG · 02-LP · 03 · LP-01, GM-MUI-01-LP · LP-01 · LP-02\n- (관리자) Pilot Test Report: GM-PRS · PRS-SR-LP · PRS-01 · PRS-01-LP, Layer Popup\n- (관리자) Dashboard: GM-MAD, GM-MAD-01 (LAB)\n- (관리자) GMCS Growth Monitoring-All: GM-RGMH\n- (관리자) Regional Growth Monitoring: GM-RGM, GM-RGM-01-LP\n- 각 메뉴 Master Data · Revision history 포함, Case는 화면 아래 세로로(모두 취소선인 Case 제외)\n\n**할 일 (산출물_제작_가이드 순서)**\n1. 원본은 그대로 두고 산출물 페이지에 복사, 3장 간격(가로 100 · Case 100/66 · 메뉴 1000)으로 배치, 표지 1장(서비스명 · 로고)\n2. 디스크립션 업데이트 표시 정리(버전 라벨 · 취소선 · 굵은 새 문구 · 빨간 배경 · 빈 행), ver 딱지 · 커넥터 제외\n3. Master Data 날짜 = 메뉴 마지막 컨펌 요청 날짜, 화면 · Case 프레임 높이 맞추기\n4. PDF 출력용 페이지에 8.3 순서로 한 줄 배치 → 프레임별 PDF를 받아 하나로 합쳐 `projects/cDjaemHjetS7RcAHRUIMY5/` 아래 PDF 파일로 저장(경로를 완료 답변에 적음)\n5. 7장 검수 체크리스트 결과 보고\n\n**예상 비용 · 시간**\n- 약 94프레임 기준 $270 · 1350분 (기록 부족 - 기본값(12-03 분석)). 이 일은 다시 그리기가 아니라 복사 · 글 정리라 실제는 이보다 적을 것으로 봅니다.\n- 프레임이 많아 한 번에 끝나지 않으면 메뉴 단위로 나눠 진행하고 진행 상황을 note에 남깁니다.\n\n[확인 필요]\nC1 산출물 페이지는 작업 페이지(GMCS) 밖이지만, 적용한 작업규칙의 「산출물_제작_가이드」가 정한 페이지라 그 범위만 고칩니다. GMCS 원본 프레임은 고치지 않습니다.\n\n작업 기준: basis 2026-12-14 13:20 · 작업규칙 STAgora 작업규칙 @원본 · 정책서 통합운영툴 로컬 서버 정책 · UX가이드 통합운영툴_Common-UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 glossary · 화면 정의서 UX-Kit(Component) 화면 정의서",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "이 계획대로 진행할까요? (Q1 ~ Q4에 답해 주세요)",
-    "options": [
-      {
-        "label": "진행 (추천안대로)"
-      },
-      {
-        "label": "범위 줄여서 진행"
-      }
-    ],
-    "free": true
-  },
-  "replies": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-14T13:20:01+09:00",
+      "by": "안종범",
+      "q": "이 계획대로 진행할까요? (Q1 ~ Q4에 답해 주세요)",
+      "text": "Q1: GMCS 사용자 9개 + Administration 5개 전체\nQ2: 새 페이지 「산출물_GMCS」 · 「산출물_GMCS_PDF」\nQ3: 캔버스 위→아래 순서 그대로\nQ4: 빼기: IA, Component, 샘플 리포트(GM-COR_샘플 리포트(EN) · RTI_Report_KR_주간리포트 · RTI_Report_KR_양정분산부인과), 이름 없는 프레임"
+    }
+  ],
   "raws": [
     {
       "at": "2026-12-14T13:09:35+09:00",
@@ -46,7 +42,10 @@
   ],
   "work": "",
   "handoff": null,
-  "prevNote": null,
+  "prevNote": {
+    "at": "2026-12-14T13:09:28+09:00",
+    "text": "작업규칙 STAgora 작업규칙대로 처리\nGMCS 페이지 SB를 산출물로 모으기 전에 범위·자리·순서를 확인받으려고 계획을 정리했습니다(Figma는 아직 고치지 않음).\n\n[답해 주실 것]\nQ1 어느 메뉴까지 산출물에 넣을까요?\n  - GMCS 사용자 9개 + Administration 5개 전체 (추천, 요청이 「페이지 내 SB」 전체)\n      고르면: 14개 메뉴, 약 94프레임을 한 PDF로 만듭니다.\n  - GMCS 사용자 9개만\n      고르면: Administration 5개 메뉴는 빼고 만듭니다.\n  - Administration 5개만\n      고르면: 사용자 메뉴는 빼고 만듭니다.\n  GMCS 페이지에는 사용자 서비스(Master Data 제목 「GMCS」)와 관리자 서비스(「GMCS Administration」)가 함께 있습니다.\n  근거: 산출물_제작_가이드 2장\nQ2 산출물을 어느 페이지에 만들까요?\n  - 새 페이지 「산출물_GMCS」 · 「산출물_GMCS_PDF」 (추천, 기존 산출물을 건드리지 않음)\n      고르면: 새 페이지 2개를 산출물_PDF 다음에 만들고 그곳에만 복사합니다.\n  - 기존 「산출물」 페이지 아래쪽에 이어서\n      고르면: Secure Uploader 산출물 아래(메뉴 줄 간격 1000)에 GMCS 줄을 붙이고, 산출물_PDF는 GMCS만으로 새로 만듭니다.\n  - 기존 「산출물」 · 「산출물_PDF」를 비우고 GMCS로 교체\n      고르면: 지금 있는 Secure Uploader 산출물 29프레임을 지웁니다.\n  「산출물」 페이지에 이미 Secure Uploader(SU-COM · SU-LOG · SU-SGV) 산출물이 있습니다.\n  근거: 산출물_제작_가이드 2장 1 · 8.2\nQ3 메뉴 순서를 어떻게 할까요?\n  - 사용 흐름 순: Log-in → About GMCS → Pilot Test → Global Dashboard → Comprehensive Reports → Map Chart → My Dashboard → Referring Hospitals → 프로필 / 관리자: Log-in → Pilot Test Report → Dashboard → GMCS Growth Monitoring-All → Regional Growth Monitoring (추천, 가이드 예시처럼 로그인 먼저)\n      고르면: 로그인 메뉴를 맨 앞으로 옮기고 나머지는 캔버스 순서대로 둡니다.\n  - 캔버스 위→아래 순서 그대로\n      고르면: About GMCS → Pilot Test → Global Dashboard → Comprehensive Reports → Log-in → … 순서가 됩니다.\n  메뉴 순서는 LNB · 사용 흐름을 따르라고 되어 있는데, GMCS의 LNB 순서를 정한 문서를 찾지 못했습니다.\n  근거: 산출물_제작_가이드 2.1 · 3.1\nQ4 기획 화면이 아닌 자료 프레임을 넣을까요?\n  - 빼기: IA, Component, 샘플 리포트(GM-COR_샘플 리포트(EN) · RTI_Report_KR_주간리포트 · RTI_Report_KR_양정분산부인과), 이름 없는 프레임 (추천, 가이드 2.3 「기획서 외 자료」)\n      고르면: 디스크립션 있는 화면과 Flow · [공통] 유효성 메시지 · 공통 기능 설명만 넣습니다.\n  - 샘플 리포트는 넣기\n      고르면: 샘플 리포트 3개를 해당 메뉴 화면 뒤에 넣습니다.\n  근거: 산출물_제작_가이드 2.3\n\n[계획]\n**대상 (GMCS 페이지, Master Data 기준 14개 메뉴)**\n- About GMCS: GM-ABG(2)\n- Pilot Test: GM-PRS\n- Global Dashboard: GM-GLD\n- Comprehensive Reports: GM-COR, GM-PRS-VS-P\n- Log-in: 회원가입&로그인 Flow, [공통] 유효성 메시지, GM-LOG · GM-LOG-02 · 03 · RL · SU · SU-01 · SU-01-01/02-LP · PP · TR · LP-01 ~ 03\n- Map Chart: SB-2-a, GM-MAC, GM-MAC-CR-LP\n- My Dashboard: 공통 기능 설명, GM-DAS, GM-DAS-CR-T1 ~ T4-LP, LC-01-LP, GR, GSR\n- Referring Hospitals: GM-REH, REH-HD, REH-RR, REH-RSR\n- 프로필: GM-UI-01-LP, UI-01-LP-02, UI-01-01, UI-WD-01 · 02\n- (관리자) Log-in: 유효성 메시지, 로그인 Flow, GM-MLOG · 02-LP · 03 · LP-01, GM-MUI-01-LP · LP-01 · LP-02\n- (관리자) Pilot Test Report: GM-PRS · PRS-SR-LP · PRS-01 · PRS-01-LP, Layer Popup\n- (관리자) Dashboard: GM-MAD, GM-MAD-01 (LAB)\n- (관리자) GMCS Growth Monitoring-All: GM-RGMH\n- (관리자) Regional Growth Monitoring: GM-RGM, GM-RGM-01-LP\n- 각 메뉴 Master Data · Revision history 포함, Case는 화면 아래 세로로(모두 취소선인 Case 제외)\n\n**할 일 (산출물_제작_가이드 순서)**\n1. 원본은 그대로 두고 산출물 페이지에 복사, 3장 간격(가로 100 · Case 100/66 · 메뉴 1000)으로 배치, 표지 1장(서비스명 · 로고)\n2. 디스크립션 업데이트 표시 정리(버전 라벨 · 취소선 · 굵은 새 문구 · 빨간 배경 · 빈 행), ver 딱지 · 커넥터 제외\n3. Master Data 날짜 = 메뉴 마지막 컨펌 요청 날짜, 화면 · Case 프레임 높이 맞추기\n4. PDF 출력용 페이지에 8.3 순서로 한 줄 배치 → 프레임별 PDF를 받아 하나로 합쳐 `projects/cDjaemHjetS7RcAHRUIMY5/` 아래 PDF 파일로 저장(경로를 완료 답변에 적음)\n5. 7장 검수 체크리스트 결과 보고\n\n**예상 비용 · 시간**\n- 약 94프레임 기준 $270 · 1350분 (기록 부족 - 기본값(12-03 분석)). 이 일은 다시 그리기가 아니라 복사 · 글 정리라 실제는 이보다 적을 것으로 봅니다.\n- 프레임이 많아 한 번에 끝나지 않으면 메뉴 단위로 나눠 진행하고 진행 상황을 note에 남깁니다.\n\n[확인 필요]\nC1 산출물 페이지는 작업 페이지(GMCS) 밖이지만, 적용한 작업규칙의 「산출물_제작_가이드」가 정한 페이지라 그 범위만 고칩니다. GMCS 원본 프레임은 고치지 않습니다.\n\n작업 기준: basis 2026-12-14 13:20 · 작업규칙 STAgora 작업규칙 @원본 · 정책서 통합운영툴 로컬 서버 정책 · UX가이드 통합운영툴_Common-UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 glossary · 화면 정의서 UX-Kit(Component) 화면 정의서"
+  },
   "uid": "4QN9-R011",
   "case": "",
   "takeover": null
