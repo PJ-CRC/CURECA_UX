@@ -8,13 +8,13 @@ cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4397-17867 (Protocol Setting_tobe(완료))
 test: false
 basis_start: 2026-12-14 10:55 · history 69ad7783fc
-basis:
+basis: 2026-12-14 15:40 · history 0ea3bdef38
 basis_versions:
-  rules:
-  policy:
-  glossary:
-  screens:
-  common_ux:
+  rules: CURECA 작업규칙 @2026-12-14 11:16
+  policy: CURECA 정책서 @2026-12-14 15:07
+  glossary: 기준데이터 @2026-12-14 15:02
+  screens: 화면 정의서 @2026-12-14 15:14
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-14 10:08
 started: 2026-12-14
 ---
 # 작업 기록: Protocol Setting Tobe 화면을 Tobe · UI 대조 확정(R034)에 맞게 고침
@@ -29,7 +29,7 @@ started: 2026-12-14
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 3 UX 확정함(요청자 확인 7) · UI 작업 줄 모두 대상(8) 기입, Ver(요청자 확인 9) 다시 물음 — 답 받으면 절차 3 순서 4(Ver 기입) → 5(업데이트 메모) → 6 · 7 · 8 (다시 읽을 곳: flow/4-revise-verify.md 절차 3 · 4 / reference-rules/description.md 5절 "업데이트 메모" · 7절 "화면 정보에 적는 값" / 작업 기록 "변경 확인")
+이어서 작업할 곳: 4단계 · 절차 3 순서 4 Ver 2.1.21 · Date 2026.12.15를 화면 MD 11개 머리말에 기입함, basis 기입함(기준 시점 뒤 바뀐 정책 · 기준데이터는 POL-ACC · permission.md · Account 언어셋뿐이라 이 작업과 무관) — 다음: 패널 화면 정보 Ver · Date 옮김 → 5(업데이트 메모) → 6 · 7 · 8 (다시 읽을 곳: flow/4-revise-verify.md 절차 3 · 4 / reference-rules/description.md 5절 "업데이트 메모" · 7절 "화면 정보에 적는 값" / 작업 기록 "변경 확인")
 
 ## 요청
 Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음 글은 4단계부터였으나 답(2026-12-14 10:50)으로 「R034 요청 글로 1단계부터 진행」. 고칠 내용은 R034(Tobe · UI · 언어셋 문구 비교, 2026-12-14 하승현 확정 답 Q1 ~ Q49) 답변의 [요청 글] 11줄. 언어셋 DB는 R034에서 이미 반영함(`language-set/db/setting-protocol.md` · `db/history.md`).
