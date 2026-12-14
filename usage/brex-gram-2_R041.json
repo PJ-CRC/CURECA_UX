@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R041",
+  "kind": "request",
+  "reqId": "R041",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-14T20:55:34+09:00",
+  "from": "2026-12-14T20:51:40+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting_tobe(완료) - 대조완료",
+  "frame": "",
+  "nodeId": "",
+  "text": "정정할게.\n얼럿, 컨펌, 토스트 팝업(MS 포함)은 언어셋 규칙에 따르지 않으며, 별도의 규칙을 가진다.\n1. 6가지의 ID 체계는 피그마 URL에 따라 동일하게 가져간다.\n2. 얼럿, 컨펌, 토스트 팝업 간의 ref는 설정하지 않는다.\n3. 기존 언어셋 db를 활용하여 5개 언어(독일, 포르투갈, 스페일, 이탈리아, 프랑스)를 번역하되, ref 처리하지 않는다. (즉, 기존 언어셋과 얼럿,컨펌,토스트팝업의 규칙은 별도로 관리함)\n\n이행할 수 없는 항목이 있으면 말해.",
+  "models": {
+    "claude-opus-5-5": 26
+  },
+  "calls": 26,
+  "input": 52,
+  "cacheWrite": 78501,
+  "cacheRead": 1841174,
+  "output": 18708,
+  "total": 1938435,
+  "usd": 1.3706,
+  "status": "완료",
+  "workMin": 3.9,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
