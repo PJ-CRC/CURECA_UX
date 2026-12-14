@@ -4739,3 +4739,193 @@
 | 2026-12-14 |  | ref: LID-COM-BTN-026 | Alert / Confirm / Toast | Confirm_035 / MS_Confirm_018 | 변경 (ID 변경) | Discard (LID-ALT-090) | Discard | R040 팝업 제목 · 부제 언어 ID 체계 정리 (상위 ID 카탈로그 번호, 하위 ID -T/-S) | Claude (하승현 요청) |
 | 2026-12-14 |  | LID-COM-BTN-027 | 공통 D. 버튼 |  | 추가 |  | Proceed | R040 팝업 제목 · 부제 언어 ID 체계 정리 (상위 ID 카탈로그 번호, 하위 ID -T/-S) | Claude (하승현 요청) |
 | 2026-12-14 |  | ref: LID-COM-BTN-027 | Alert / Confirm / Toast | MS_Confirm_019 | 변경 (ID 변경) | Proceed (LID-ALT-185) | Proceed | R040 팝업 제목 · 부제 언어 ID 체계 정리 (상위 ID 카탈로그 번호, 하위 ID -T/-S) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-040-T | Alert / Confirm / Toast | Alert_040 | 변경 (ID 변경) | Invalid file format. (ref: LID-ALT-031-T) | Invalid file format. | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-058-T | Alert / Confirm / Toast | Alert_058 | 변경 (ID 변경) | This code is already in use. (ref: LID-ALT-052-T) | This code is already in use. | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-016-T | Alert / Confirm / Toast | Confirm_016 | 변경 (ID 변경) | Leave without saving? (ref: LID-CFM-007-T) | Leave without saving? | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-008-S | Alert / Confirm / Toast | MS_Alert_008 | 변경 (ID 변경) | Verify the test order and try scanning the sample again. (ref: LID-MSA-007-S) | Verify the test order and try scanning the sample again. | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-035-S | Alert / Confirm / Toast | MS_Alert_035 | 변경 (ID 변경) | Reconfigure according to the manual. (ref: LID-MSA-033-S) | Reconfigure according to the manual. | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-012-S | Alert / Confirm / Toast | MS_Confirm_012 | 변경 (ID 변경) | Loaded trays will be unlinked, but their data remains valid. (ref: LID-MSC-006-S) | Loaded trays will be unlinked, but their data remains valid. | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-013-S | Alert / Confirm / Toast | MS_Confirm_013 | 변경 (ID 변경) | Loaded tubes will be unlinked. Reload them through their menu. (ref: LID-MSC-002-S) | Loaded tubes will be unlinked. Reload them through their menu. | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-024-T | Alert / Confirm / Toast | MS_Confirm_024 | 변경 (ID 변경) | Leave without saving? (ref: LID-CFM-007-T) | Leave without saving? | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-024-S | Alert / Confirm / Toast | MS_Confirm_024 | 변경 (ID 변경) | Your current progress will not be stored. (ref: LID-CFM-007-S) | Your current progress will not be stored. | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MST-017-T | Alert / Confirm / Toast | MS_Toast_017 | 변경 (ID 변경) | The scanned storage unit has been opened. (ref: LID-MST-012-T) | The scanned storage unit has been opened. | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-001-BP | Alert / Confirm / Toast | Alert_001 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-004-BP | Alert / Confirm / Toast | Alert_004 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-013-BP | Alert / Confirm / Toast | Alert_013 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-014-BP | Alert / Confirm / Toast | Alert_014 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-015-BP | Alert / Confirm / Toast | Alert_015 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-016-BP | Alert / Confirm / Toast | Alert_016 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-017-BP | Alert / Confirm / Toast | Alert_017 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-019-BP | Alert / Confirm / Toast | Alert_019 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-020-BP | Alert / Confirm / Toast | Alert_020 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-021-BP | Alert / Confirm / Toast | Alert_021 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-022-BP | Alert / Confirm / Toast | Alert_022 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-023-BP | Alert / Confirm / Toast | Alert_023 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-031-BP | Alert / Confirm / Toast | Alert_031 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-039-BP | Alert / Confirm / Toast | Alert_039 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-040-BP | Alert / Confirm / Toast | Alert_040 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-041-BP | Alert / Confirm / Toast | Alert_041 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-042-BP | Alert / Confirm / Toast | Alert_042 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-046-BP | Alert / Confirm / Toast | Alert_046 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-047-BP | Alert / Confirm / Toast | Alert_047 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-048-BP | Alert / Confirm / Toast | Alert_048 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-049-BP | Alert / Confirm / Toast | Alert_049 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-050-BP | Alert / Confirm / Toast | Alert_050 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-051-BP | Alert / Confirm / Toast | Alert_051 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-052-BP | Alert / Confirm / Toast | Alert_052 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-053-BP | Alert / Confirm / Toast | Alert_053 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-054-BP | Alert / Confirm / Toast | Alert_054 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-055-BP | Alert / Confirm / Toast | Alert_055 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-056-BP | Alert / Confirm / Toast | Alert_056 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-057-BP | Alert / Confirm / Toast | Alert_057 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-ALT-058-BP | Alert / Confirm / Toast | Alert_058 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-001-BP | Alert / Confirm / Toast | Confirm_001 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-002-BP | Alert / Confirm / Toast | Confirm_002 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-003-BP | Alert / Confirm / Toast | Confirm_003 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-008-BP | Alert / Confirm / Toast | Confirm_008 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-010-BP | Alert / Confirm / Toast | Confirm_010 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-012-BP | Alert / Confirm / Toast | Confirm_012 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-001-BP | Alert / Confirm / Toast | MS_Alert_001 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-002-BP | Alert / Confirm / Toast | MS_Alert_002 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-003-BP | Alert / Confirm / Toast | MS_Alert_003 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-004-BP | Alert / Confirm / Toast | MS_Alert_004 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-005-BP | Alert / Confirm / Toast | MS_Alert_005 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-007-BP | Alert / Confirm / Toast | MS_Alert_007 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-008-BP | Alert / Confirm / Toast | MS_Alert_008 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-009-BP | Alert / Confirm / Toast | MS_Alert_009 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-010-BP | Alert / Confirm / Toast | MS_Alert_010 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-011-BP | Alert / Confirm / Toast | MS_Alert_011 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-012-BP | Alert / Confirm / Toast | MS_Alert_012 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-013-BP | Alert / Confirm / Toast | MS_Alert_013 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-014-BP | Alert / Confirm / Toast | MS_Alert_014 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-015-BP | Alert / Confirm / Toast | MS_Alert_015 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-016-BP | Alert / Confirm / Toast | MS_Alert_016 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-017-BP | Alert / Confirm / Toast | MS_Alert_017 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-018-BP | Alert / Confirm / Toast | MS_Alert_018 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-019-BP | Alert / Confirm / Toast | MS_Alert_019 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-021-BP | Alert / Confirm / Toast | MS_Alert_021 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-022-BP | Alert / Confirm / Toast | MS_Alert_022 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-023-BP | Alert / Confirm / Toast | MS_Alert_023 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-024-BP | Alert / Confirm / Toast | MS_Alert_024 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-026-BP | Alert / Confirm / Toast | MS_Alert_026 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-027-BP | Alert / Confirm / Toast | MS_Alert_027 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-028-BP | Alert / Confirm / Toast | MS_Alert_028 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-029-BP | Alert / Confirm / Toast | MS_Alert_029 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-030-BP | Alert / Confirm / Toast | MS_Alert_030 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-031-BP | Alert / Confirm / Toast | MS_Alert_031 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-032-BP | Alert / Confirm / Toast | MS_Alert_032 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-033-BP | Alert / Confirm / Toast | MS_Alert_033 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-034-BP | Alert / Confirm / Toast | MS_Alert_034 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSA-035-BP | Alert / Confirm / Toast | MS_Alert_035 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-001-BP | Alert / Confirm / Toast | MS_Confirm_001 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-002-BP | Alert / Confirm / Toast | MS_Confirm_002 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-003-BP | Alert / Confirm / Toast | MS_Confirm_003 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-004-BP | Alert / Confirm / Toast | MS_Confirm_004 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-005-BP | Alert / Confirm / Toast | MS_Confirm_005 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-006-BP | Alert / Confirm / Toast | MS_Confirm_006 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-007-BP | Alert / Confirm / Toast | MS_Confirm_007 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-008-BP | Alert / Confirm / Toast | MS_Confirm_008 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-009-BP | Alert / Confirm / Toast | MS_Confirm_009 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-010-BP | Alert / Confirm / Toast | MS_Confirm_010 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-011-BP | Alert / Confirm / Toast | MS_Confirm_011 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-012-BP | Alert / Confirm / Toast | MS_Confirm_012 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-013-BP | Alert / Confirm / Toast | MS_Confirm_013 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-014-BP | Alert / Confirm / Toast | MS_Confirm_014 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-015-BP | Alert / Confirm / Toast | MS_Confirm_015 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-016-BP | Alert / Confirm / Toast | MS_Confirm_016 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-017-BP | Alert / Confirm / Toast | MS_Confirm_017 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-021-BP | Alert / Confirm / Toast | MS_Confirm_021 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-022-BP | Alert / Confirm / Toast | MS_Confirm_022 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-025-BP | Alert / Confirm / Toast | MS_Confirm_025 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-026-BP | Alert / Confirm / Toast | MS_Confirm_026 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-027-BP | Alert / Confirm / Toast | MS_Confirm_027 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-030-BP | Alert / Confirm / Toast | MS_Confirm_030 | 변경 (ID 변경) | OK (ref: LID-RUN-011) | OK | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-001-BS | Alert / Confirm / Toast | Confirm_001 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-002-BS | Alert / Confirm / Toast | Confirm_002 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-003-BS | Alert / Confirm / Toast | Confirm_003 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-008-BS | Alert / Confirm / Toast | Confirm_008 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-009-BS | Alert / Confirm / Toast | Confirm_009 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-013-BS | Alert / Confirm / Toast | Confirm_013 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-014-BS | Alert / Confirm / Toast | Confirm_014 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-015-BS | Alert / Confirm / Toast | Confirm_015 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-016-BS | Alert / Confirm / Toast | Confirm_016 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-018-BS | Alert / Confirm / Toast | Confirm_018 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-019-BS | Alert / Confirm / Toast | Confirm_019 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-020-BS | Alert / Confirm / Toast | Confirm_020 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-026-BS | Alert / Confirm / Toast | Confirm_026 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-028-BS | Alert / Confirm / Toast | Confirm_028 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-029-BS | Alert / Confirm / Toast | Confirm_029 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-030-BS | Alert / Confirm / Toast | Confirm_030 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-031-BS | Alert / Confirm / Toast | Confirm_031 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-033-BS | Alert / Confirm / Toast | Confirm_033 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-034-BS | Alert / Confirm / Toast | Confirm_034 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-035-BS | Alert / Confirm / Toast | Confirm_035 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-036-BS | Alert / Confirm / Toast | Confirm_036 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-001-BS | Alert / Confirm / Toast | MS_Confirm_001 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-002-BS | Alert / Confirm / Toast | MS_Confirm_002 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-003-BS | Alert / Confirm / Toast | MS_Confirm_003 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-004-BS | Alert / Confirm / Toast | MS_Confirm_004 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-005-BS | Alert / Confirm / Toast | MS_Confirm_005 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-006-BS | Alert / Confirm / Toast | MS_Confirm_006 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-007-BS | Alert / Confirm / Toast | MS_Confirm_007 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-008-BS | Alert / Confirm / Toast | MS_Confirm_008 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-009-BS | Alert / Confirm / Toast | MS_Confirm_009 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-010-BS | Alert / Confirm / Toast | MS_Confirm_010 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-011-BS | Alert / Confirm / Toast | MS_Confirm_011 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-012-BS | Alert / Confirm / Toast | MS_Confirm_012 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-013-BS | Alert / Confirm / Toast | MS_Confirm_013 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-014-BS | Alert / Confirm / Toast | MS_Confirm_014 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-015-BS | Alert / Confirm / Toast | MS_Confirm_015 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-016-BS | Alert / Confirm / Toast | MS_Confirm_016 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-017-BS | Alert / Confirm / Toast | MS_Confirm_017 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-018-BS | Alert / Confirm / Toast | MS_Confirm_018 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-019-BS | Alert / Confirm / Toast | MS_Confirm_019 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-020-BS | Alert / Confirm / Toast | MS_Confirm_020 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-021-BS | Alert / Confirm / Toast | MS_Confirm_021 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-022-BS | Alert / Confirm / Toast | MS_Confirm_022 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-023-BS | Alert / Confirm / Toast | MS_Confirm_023 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-024-BS | Alert / Confirm / Toast | MS_Confirm_024 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-025-BS | Alert / Confirm / Toast | MS_Confirm_025 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-026-BS | Alert / Confirm / Toast | MS_Confirm_026 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-027-BS | Alert / Confirm / Toast | MS_Confirm_027 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-028-BS | Alert / Confirm / Toast | MS_Confirm_028 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-029-BS | Alert / Confirm / Toast | MS_Confirm_029 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-030-BS | Alert / Confirm / Toast | MS_Confirm_030 | 변경 (ID 변경) | Cancel (ref: LID-STN-021) | Cancel | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-007-BP | Alert / Confirm / Toast | Confirm_007 | 변경 (ID 변경) | Leave (ref: LID-COM-BTN-020) | Leave | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-016-BP | Alert / Confirm / Toast | Confirm_016 | 변경 (ID 변경) | Leave (ref: LID-COM-BTN-020) | Leave | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-024-BP | Alert / Confirm / Toast | MS_Confirm_024 | 변경 (ID 변경) | Leave (ref: LID-COM-BTN-020) | Leave | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-007-BS | Alert / Confirm / Toast | Confirm_007 | 변경 (ID 변경) | Close (ref: LID-EVT-039) | Close | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-010-BS | Alert / Confirm / Toast | Confirm_010 | 변경 (ID 변경) | Close (ref: LID-EVT-039) | Close | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-012-BS | Alert / Confirm / Toast | Confirm_012 | 변경 (ID 변경) | Close (ref: LID-EVT-039) | Close | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-009-BP | Alert / Confirm / Toast | Confirm_009 | 변경 (ID 변경) | Confirm (ref: LID-MAS-436) | Confirm | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-013-BP | Alert / Confirm / Toast | Confirm_013 | 변경 (ID 변경) | Initialize (ref: LID-DAS-006) | Initialize | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-014-BP | Alert / Confirm / Toast | Confirm_014 | 변경 (ID 변경) | Stop (ref: LID-DAS-007) | Stop | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-015-BP | Alert / Confirm / Toast | Confirm_015 | 변경 (ID 변경) | Delete (ref: LID-STN-019) | Delete | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-026-BP | Alert / Confirm / Toast | Confirm_026 | 변경 (ID 변경) | Delete (ref: LID-STN-019) | Delete | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-036-BP | Alert / Confirm / Toast | Confirm_036 | 변경 (ID 변경) | Delete (ref: LID-STN-019) | Delete | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-018-BP | Alert / Confirm / Toast | Confirm_018 | 변경 (ID 변경) | Log Out (ref: LID-COM-MEN-042) | Log Out | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-019-BP | Alert / Confirm / Toast | Confirm_019 | 변경 (ID 변경) | Exit Program (ref: LID-COM-BTN-021) | Exit Program | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-020-BP | Alert / Confirm / Toast | Confirm_020 | 변경 (ID 변경) | Shut Down (ref: LID-LOG-028) | Shut Down | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-028-BP | Alert / Confirm / Toast | Confirm_028 | 변경 (ID 변경) | Overwrite (ref: LID-COM-BTN-022) | Overwrite | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-029-BP | Alert / Confirm / Toast | Confirm_029 | 변경 (ID 변경) | Activate (ref: LID-COM-BTN-023) | Activate | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-030-BP | Alert / Confirm / Toast | Confirm_030 | 변경 (ID 변경) | Deactivate (ref: LID-COM-BTN-024) | Deactivate | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-031-BP | Alert / Confirm / Toast | Confirm_031 | 변경 (ID 변경) | Resend (ref: LID-TMG-040) | Resend | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-032-BP | Alert / Confirm / Toast | Confirm_032 | 변경 (ID 변경) | Restart Now (ref: LID-STN-452) | Restart Now | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-032-BS | Alert / Confirm / Toast | Confirm_032 | 변경 (ID 변경) | Later (ref: LID-STN-451) | Later | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-033-BP | Alert / Confirm / Toast | Confirm_033 | 변경 (ID 변경) | Continue (ref: LID-COM-BTN-025) | Continue | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-034-BP | Alert / Confirm / Toast | Confirm_034 | 변경 (ID 변경) | Reset (ref: LID-EVT-022) | Reset | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-020-BP | Alert / Confirm / Toast | MS_Confirm_020 | 변경 (ID 변경) | Reset (ref: LID-EVT-022) | Reset | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-029-BP | Alert / Confirm / Toast | MS_Confirm_029 | 변경 (ID 변경) | Reset (ref: LID-EVT-022) | Reset | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-CFM-035-BP | Alert / Confirm / Toast | Confirm_035 | 변경 (ID 변경) | Discard (ref: LID-COM-BTN-026) | Discard | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-018-BP | Alert / Confirm / Toast | MS_Confirm_018 | 변경 (ID 변경) | Discard (ref: LID-COM-BTN-026) | Discard | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-019-BP | Alert / Confirm / Toast | MS_Confirm_019 | 변경 (ID 변경) | Proceed (ref: LID-COM-BTN-027) | Proceed | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-023-BP | Alert / Confirm / Toast | MS_Confirm_023 | 변경 (ID 변경) | Remove (ref: LID-MAS-180) | Remove | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-MSC-028-BP | Alert / Confirm / Toast | MS_Confirm_028 | 변경 (ID 변경) | Remove (ref: LID-MAS-180) | Remove | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-020 | 공통 D. 버튼 |  | 삭제 | Leave |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-021 | 공통 D. 버튼 |  | 삭제 | Exit Program |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-022 | 공통 D. 버튼 |  | 삭제 | Overwrite |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-023 | 공통 D. 버튼 |  | 삭제 | Activate |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-024 | 공통 D. 버튼 |  | 삭제 | Deactivate |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-025 | 공통 D. 버튼 |  | 삭제 | Continue |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-026 | 공통 D. 버튼 |  | 삭제 | Discard |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-027 | 공통 D. 버튼 |  | 삭제 | Proceed |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
