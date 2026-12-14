@@ -2,8 +2,8 @@
   "id": "brex-06_R032",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-14T11:05:17+09:00",
+  "status": "진행 중",
+  "at": "2026-12-14T11:05:37+09:00",
   "createdAt": "2026-12-14T10:51:42+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -18,23 +18,25 @@
   "type": "화면설계 작업 · 1단계 시작",
   "layout": "",
   "text": "화면설계서 작업대기 · Inventory · TI-IVT-06-T Inventory Usage History의 반영 대기 1항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n- TI-IVT-06-T-R01 [기준 자료 변경] 변경 전: 개수 표기 Items {N} + 노출 개수 Dropdown 「10 items」 (Items 오른쪽) → 변경 후: 노출 개수 Dropdown(숫자만, Default 10 · 10/30/50/100)을 왼쪽에 두고 「{N} of {M} Items」 한 줄. 디스크립션 · MD 표기 같이 (근거: Common UX COMM-5-g (2026-12-11 Test Order Tobe · UI 문구 대조로 수정))",
-  "note": "케이스 1 · 1 ~ 4단계 · 20261214-최고관리자-inventory-usage-count - 개수 표기를 「노출 개수 Dropdown + of {M} Items」 한 줄로 고쳤고, UX 확정 전 확인을 기다립니다.\n\n**[답해 주실 것]**\nQ4 이 작업을 최종 UX 확정할까요?\n  - UX 확정함\n      고르면: UX 확정 날짜를 적고, 화면 MD에 기준 시각을 남기고, 받은 Ver로 업데이트 메모를 만든 뒤 언어셋 정리로 넘어갑니다.\n  - 아직 (고객 검토 기다림)\n      고르면: 지금 그대로 두고 고객 검토 질의를 기다립니다.\n  사용자 확인 목록(질문 대기 · 변경 확인)과 검토 질의에 남은 것이 없습니다. 3단계 뒤로 고친 화면이 없어 기계 검사는 다시 하지 않습니다.\nQ5 UI팀에 넘길 작업인가요? (UX 확정함일 때만)\n  - 대상 (추천, 노출 개수 Dropdown 자리 · 모양과 화면 글자가 바뀜)\n      고르면: 바뀐 화면 · 글자를 UI팀에 넘길 것으로 만듭니다.\n  - 대상 아님\n      고르면: UI팀에 넘기지 않습니다.\n  디자인 화면은 읽지 않으므로, 디자인 화면에서 같은 표기를 쓰는 곳은 보지 못했습니다.\n  근거: TI-IVT-06-T #4 · #6\nQ6 이번 작업의 Ver을 알려 주세요. (UX 확정함일 때만, 지금 2.1.18)\n  - 직접 적음\n      고르면: 화면 MD 머리말 · 패널 Ver · 업데이트 메모 제목에 그 Ver을 씁니다.\nQ3 짝 화면 L-IOS Inventory Usage History의 노출 개수 Dropdown을 어떻게 할까요?\n  - 그대로 둠\n      고르면: L-IOS는 지금처럼 노출 개수 Dropdown(10 items)과 Items 486을 둡니다.\n  - 반영 대기로 남김\n      고르면: 완료 때 L-IOS 화면에 「노출 개수 Dropdown 빼고 Items {전체 개수}만」 반영 대기 항목을 만듭니다. 이번엔 고치지 않습니다.\n  - 이번 작업에서 함께 고침\n      고르면: L-IOS에서 노출 개수 Dropdown을 빼고 Items 486만 둡니다.\n  Common UX는 L-IOS는 노출 개수를 고르지 않고(고정) Items {전체 개수}로 쓰게 했는데, L-IOS 화면에는 노출 개수 Dropdown이 있습니다. 그 Dropdown 설명은 L-IOS 화면 MD에 빨간 글(지난 작업에서 고침)로 있어 일부러 넣었을 수 있습니다.\n  근거: LI-IVT-06-T #4 · #6, Common UX COMM-5-g\n\n**[한 일]**\n- 1단계: 요건 목록 확인 답(이대로 진행) 기입, 마침 점검 통과\n- 2단계: Common UX COMM-5-g를 근거로 대조, 정책 수정 범위 · 용어 바꿀 것 없음, 물을 것 없어 바로 3단계로\n- Inventory Usage History (TI-IVT-06-T) 화면 MD: #4 노출 개수 Default 10 · 항목 10, 30, 50, 100 · 표기 줄, #6 Items 표기 줄(빨간 글), 화면 예시 글자 `10 / of 486 Items`, 화면 표기 글자 `{N} of {M} Items` (LID-STN-006)\n- Figma: 노출 개수 Dropdown(숫자만 10, 너비 80)을 왼쪽에 두고 `of 486 Items` 한 줄로, 번호 표시 4 · 6 자리 맞춤, 패널 4 · 6줄 · Date 2026.12.14, 프레임 높이 1116, `TI-IVT-06-T-복제본` 만듦, 지난 작업 빨간 표시 되돌림\n- 기획 진행 표시(T-IOS): 검토 중 2026.12.14\n\n**[반영한 항목]**\n| 번호 | 기존 | 바꿔 그린 것 |\n| --- | --- | --- |\n| C1 | Items 486 + 노출 개수 Dropdown 10 items (Items 오른쪽) | 노출 개수 Dropdown 10 (숫자만) 왼쪽 + of 486 Items 한 줄 (반영 대기 TI-IVT-06-T-R01 값 그대로, 기계 검사로 확인) |\n\n**[참고]**\n- Dropdown은 Common UX 예시와 같은 변형(Label 위 · Label 끔)으로 바꿨습니다. 기존 변형은 너비를 줄일 수 없었습니다.\n- 번호 표시 6은 글자와 Dropdown 사이가 10px뿐이라 Dropdown 펼침 아이콘 위에 걸쳐 있습니다(글자는 덮지 않음).\n\n규칙 점검: 1 · 2 · 3단계 마침 점검 지킴, 4단계 절차 1 지킴. 화면 나눠 그리기 해당 없음(1개)\n\n작업 기준: basis 2026-12-14 10:54 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중\n\n작업 기준: basis 2026-12-14 10:54 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "Q3 ~ Q6에 답해 주세요",
-    "options": [],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-14T10:57:45+09:00",
       "by": "최고관리자",
       "q": "Q1 아래 요건 목록대로 진행하고 2단계로 넘어갈까요?",
       "text": "이대로 진행"
+    },
+    {
+      "at": "2026-12-14T11:05:36+09:00",
+      "by": "최고관리자",
+      "q": "Q3 ~ Q6에 답해 주세요",
+      "text": "Q4: UX 확정함\nQ5: 대상 아님"
     }
   ],
   "raws": [
@@ -52,8 +54,8 @@
   "work": "20261214-최고관리자-inventory-usage-count",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-14T10:55:27+09:00",
-    "text": "케이스 1 · 1단계 · 20261214-최고관리자-inventory-usage-count: 작업 기록을 만들고 요건 목록을 정리했습니다. 진행 여부를 골라 주세요.\n\n**[답해 주실 것]**\nQ1 아래 요건 목록대로 진행하고 2단계로 넘어갈까요?\n  - 이대로 진행 (추천, 반영 대기 항목 그대로)\n      고르면: 2단계(Common UX 기준 확인) → 3단계에서 Inventory Usage History (TI-IVT-06-T) 개수 줄을 「[10 ▾] 10 of 486 Items」 모양으로 고치고 디스크립션 #4 · #6 · 화면 MD를 맞춥니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 요건 목록을 고친 뒤 다시 확인받습니다.\n  짝 화면 L-IOS(LI-IVT-06-T)는 Common UX가 이 모양을 T-IOS만으로 정해 두어 고치지 않습니다. 같이 고쳐야 하면 「고칠 곳 있음」으로 알려 주세요.\n  근거: TI-IVT-06-T-R01 · Common UX COMM-5-g Type 1 번호 1 · 2\n\n**[요건 목록]**\n- 요건 1. 개수 표기와 노출 개수 Dropdown을 한 줄로 (반영 대기 TI-IVT-06-T-R01, 요청 글대로 「이번에 반영」)\n  - (현재) Items 486 + 노출 개수 Dropdown 「10 items」(Items 오른쪽) → (변경 후) 노출 개수 Dropdown(숫자만, 10 · 30 · 50 · 100, Default 10)을 왼쪽에, 「10 of 486 Items」 한 줄\n  - 공통 기준을 화면에 맞춤 · 지나가는 단계 1 → 2 → 3 → 4 → 5 · UI 작업 대상(배치 · 화면 글자 바뀜)\n  - Inventory Usage History (TI-IVT-06-T): 케이스 1, 고침\n  - Inventory Usage History (LI-IVT-06-T): 고치지 않음 (T-IOS만인 규칙)\n- 찾았지만 대상 아님: Item Details (TI-IVT-03-T-P · TI-IVT-04-T-P) - 개수 표기 · 노출 개수 Dropdown이 없음\n- 영향 화면 (다른 메뉴, 이 작업에 넣지 않음): TI-EVT-P · TI-INF-03-01 · TI-STN-08 · TI-SVS-01은 반영 대기 항목이 이미 있음 / Protocol Setting (TI-STN-03-01 · 03-02)은 반영 대기 없이 화면 MD에 「10 items」가 남아 있어 완료 때 확인\n- 반영 대기 TI-IVT-06-T-R01 상태를 「작업 중 (20261214-최고관리자-inventory-usage-count)」으로 바꿈\n\n[참고] 짝 화면 LI-IVT-06-T에는 노출 개수 Dropdown이 그려져 있으나 Common UX는 L-IOS를 「노출 개수 고정」으로 정해 두었습니다(이번 요건 밖).\n\n규칙 점검: 1단계 절차 1 ~ 4 지킴, 절차 5 답 기다림\n작업 기준: basis 2026-12-14 10:54 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서"
+    "at": "2026-12-14T11:05:17+09:00",
+    "text": "케이스 1 · 1 ~ 4단계 · 20261214-최고관리자-inventory-usage-count - 개수 표기를 「노출 개수 Dropdown + of {M} Items」 한 줄로 고쳤고, UX 확정 전 확인을 기다립니다.\n\n**[답해 주실 것]**\nQ4 이 작업을 최종 UX 확정할까요?\n  - UX 확정함\n      고르면: UX 확정 날짜를 적고, 화면 MD에 기준 시각을 남기고, 받은 Ver로 업데이트 메모를 만든 뒤 언어셋 정리로 넘어갑니다.\n  - 아직 (고객 검토 기다림)\n      고르면: 지금 그대로 두고 고객 검토 질의를 기다립니다.\n  사용자 확인 목록(질문 대기 · 변경 확인)과 검토 질의에 남은 것이 없습니다. 3단계 뒤로 고친 화면이 없어 기계 검사는 다시 하지 않습니다.\nQ5 UI팀에 넘길 작업인가요? (UX 확정함일 때만)\n  - 대상 (추천, 노출 개수 Dropdown 자리 · 모양과 화면 글자가 바뀜)\n      고르면: 바뀐 화면 · 글자를 UI팀에 넘길 것으로 만듭니다.\n  - 대상 아님\n      고르면: UI팀에 넘기지 않습니다.\n  디자인 화면은 읽지 않으므로, 디자인 화면에서 같은 표기를 쓰는 곳은 보지 못했습니다.\n  근거: TI-IVT-06-T #4 · #6\nQ6 이번 작업의 Ver을 알려 주세요. (UX 확정함일 때만, 지금 2.1.18)\n  - 직접 적음\n      고르면: 화면 MD 머리말 · 패널 Ver · 업데이트 메모 제목에 그 Ver을 씁니다.\nQ3 짝 화면 L-IOS Inventory Usage History의 노출 개수 Dropdown을 어떻게 할까요?\n  - 그대로 둠\n      고르면: L-IOS는 지금처럼 노출 개수 Dropdown(10 items)과 Items 486을 둡니다.\n  - 반영 대기로 남김\n      고르면: 완료 때 L-IOS 화면에 「노출 개수 Dropdown 빼고 Items {전체 개수}만」 반영 대기 항목을 만듭니다. 이번엔 고치지 않습니다.\n  - 이번 작업에서 함께 고침\n      고르면: L-IOS에서 노출 개수 Dropdown을 빼고 Items 486만 둡니다.\n  Common UX는 L-IOS는 노출 개수를 고르지 않고(고정) Items {전체 개수}로 쓰게 했는데, L-IOS 화면에는 노출 개수 Dropdown이 있습니다. 그 Dropdown 설명은 L-IOS 화면 MD에 빨간 글(지난 작업에서 고침)로 있어 일부러 넣었을 수 있습니다.\n  근거: LI-IVT-06-T #4 · #6, Common UX COMM-5-g\n\n**[한 일]**\n- 1단계: 요건 목록 확인 답(이대로 진행) 기입, 마침 점검 통과\n- 2단계: Common UX COMM-5-g를 근거로 대조, 정책 수정 범위 · 용어 바꿀 것 없음, 물을 것 없어 바로 3단계로\n- Inventory Usage History (TI-IVT-06-T) 화면 MD: #4 노출 개수 Default 10 · 항목 10, 30, 50, 100 · 표기 줄, #6 Items 표기 줄(빨간 글), 화면 예시 글자 `10 / of 486 Items`, 화면 표기 글자 `{N} of {M} Items` (LID-STN-006)\n- Figma: 노출 개수 Dropdown(숫자만 10, 너비 80)을 왼쪽에 두고 `of 486 Items` 한 줄로, 번호 표시 4 · 6 자리 맞춤, 패널 4 · 6줄 · Date 2026.12.14, 프레임 높이 1116, `TI-IVT-06-T-복제본` 만듦, 지난 작업 빨간 표시 되돌림\n- 기획 진행 표시(T-IOS): 검토 중 2026.12.14\n\n**[반영한 항목]**\n| 번호 | 기존 | 바꿔 그린 것 |\n| --- | --- | --- |\n| C1 | Items 486 + 노출 개수 Dropdown 10 items (Items 오른쪽) | 노출 개수 Dropdown 10 (숫자만) 왼쪽 + of 486 Items 한 줄 (반영 대기 TI-IVT-06-T-R01 값 그대로, 기계 검사로 확인) |\n\n**[참고]**\n- Dropdown은 Common UX 예시와 같은 변형(Label 위 · Label 끔)으로 바꿨습니다. 기존 변형은 너비를 줄일 수 없었습니다.\n- 번호 표시 6은 글자와 Dropdown 사이가 10px뿐이라 Dropdown 펼침 아이콘 위에 걸쳐 있습니다(글자는 덮지 않음).\n\n규칙 점검: 1 · 2 · 3단계 마침 점검 지킴, 4단계 절차 1 지킴. 화면 나눠 그리기 해당 없음(1개)\n\n작업 기준: basis 2026-12-14 10:54 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서"
   },
   "uid": "BC4T-R032",
   "case": "",
