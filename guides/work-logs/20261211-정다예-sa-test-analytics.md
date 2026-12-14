@@ -29,7 +29,7 @@ started: 2026-12-11
 | 4. 수정 · 확인 | 2026-12-14 | 기계 검사 통과 (2026-12-14) | 사용자 확인 목록 모두 반영 (Q1 ~ Q3 풀림, C40 · C41 더함), Common UX Chip/Filter State=Disabled 더함 (Q31 · Q32) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 사용자 확인 목록 반영함 · 기계 검사 통과 (2026-12-14), 미해결 항목 없음. UX 확정 여부 물음, 답 기다림 (다시 읽을 곳: `flow/4-revise-verify.md` 절차 3 / 작업 기록 "변경 확인" · "검토 질의")
+이어서 작업할 곳: 4단계 · 요청자 지시로 케이스 프레임 화면 조각을 새 화면 기준으로 다시 그림 (C42). Workbench 작업 페이지를 tobe로 바꿔 주기를 기다림. 바꾸면 조각마다 기획 프레임 화면(LNB · 패널 · 번호 표시 · 점선 상자 빼고 x 218 ~ 1919, y 0 ~ 1031)을 복제해 0.572배로 줄여 옛 조각 자리에 두고, 옛 조각의 Tooltip · 호버 선 · 로딩 · 안내 문구만 옮긴 뒤 옛 조각을 지움 → 기계 검사 → UX 확정 물음 (다시 읽을 곳: `flow/3-design.md` 4-6 · `flow/3-design-case3.md` 4-5 / 작업 기록 "변경 확인" C42)
 
 ## 요청
 
@@ -367,6 +367,7 @@ started: 2026-12-11
 | C39 | Test Ratio 케이스 조각 차트 타이틀 Test Ratio (%) | 본 화면과 같게 Test Ratio | `Test Ratio (%) → Test Ratio` | TI-STA-02-01 Case 1 | 기존 화면 (TI-STA-02-01 (1)) | T 단독 | O | 맞음 (2026-12-14) |
 | C40 | Test Ratio Table 추이 표 단위 (Unit : count) | 단위 (Unit : %, count), 디스크립션 #2 「검사 비율 · 건 수 단위 정보」 | `Unit : count → Unit : %, count` | TI-STA-02-02 #2 | Q2의 답 | T 단독 | O | 맞음 (2026-12-14) |
 | C41 | Test Cost Legend 단가 없는 칩 5개 (RP1 · RP2 · GI-V · GI-P · STI-12) State=Unselected | State=Disabled (Chip/Filter 새 변형) | `Unselected → Disabled` | TI-STA-04-01 #6-2 · TI-STA-04-02 #5-2 | Q3의 답 | T 단독 | O | 맞음 (2026-12-14) |
+| C42 | 케이스 프레임 화면 조각 (asis 화면 축소본: TI-STA-01/Case Case 1 · 2 · 3, TI-STA-02/Case Case 1, TI-STA-03/Case Case 1, TI-STA-04/Case Case 1) | 새로 그린 기획 프레임 화면(TI-STA-01-01 · 01-02 · 02-01 · 03-01 · 04-01) 축소본으로 바꿈. 새 화면에 없는 요소(차트 Tooltip · 호버 선 · 로딩 표시 · 안내 문구)는 기존 조각 것을 그대로 옮김 | | TI-STA-01-01 · 02-01 · 03-01 · 04-01 케이스 | 요청자 지시 (2026-12-14) | T 단독 | - | 맞음 (2026-12-14) |
 
 ## 검토 질의
 
