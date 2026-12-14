@@ -3,7 +3,7 @@ cid: TI-STN-03-01
 pair_cid: LI-STN-03-01
 tl_relation: 기능 추가
 title: Pre-Treatment Protocol
-path: Protocol Setting > Pre-Treatment Protocol
+path: Setting > Protocol Setting > Pre-Treatment Protocol
 type: Page
 version: 2.1.21
 date: 2026.12.15

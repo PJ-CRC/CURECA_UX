@@ -3,7 +3,7 @@ cid: TI-STN-03-02
 pair_cid: LI-STN-03-02
 tl_relation: 기능 추가
 title: Extraction Protocol
-path: Protocol Setting > Extraction Protocol
+path: Setting > Protocol Setting > Extraction Protocol
 type: Tab
 version: 2.1.21
 date: 2026.12.15
