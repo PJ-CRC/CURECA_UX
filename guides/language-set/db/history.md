@@ -4212,3 +4212,4 @@
 | 2026-12-14 |  | LID-STA-025 | Statistical Analysis | TI-STA-03-01 / TI-STA-03-02 | CID 변경 (TI-STA-05-01 뺌) | hour |  | TI-STA-05-01 Y축 눈금 단위 없음 (UI 기준) | Claude (정다예 요청) |
 | 2026-12-14 |  | ref: LID-SPT-023 | Statistical Analysis | TI-STA-06-01 | CID 변경 (TI-STA-06-01 뺌) | Total |  | TI-STA-06-01 Tooltip 합계 줄 없음 (UI 기준) | Claude (정다예 요청) |
 | 2026-12-14 |  | LID-STA-009 ~ LID-STA-015 | Statistical Analysis | TI-STA-06-01 | CID 변경 (TI-STA-06-01 더함) | Mon ~ Sun |  | TI-STA-05-01 · 06-01 Tooltip 날짜 뒤 요일 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-14 |  | ref: LID-IVT-151 | Tube Setting | TI-SVS-01 | 삭제 | {n} items |  | Tube Setting Tobe · UI 문구 대조 확정 7번: 개수 표기는 Items만 언어셋 대상, 노출 개수 Dropdown 값({n} items)은 대상 아님 | Claude (서보경 요청) |
