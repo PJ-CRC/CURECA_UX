@@ -2,8 +2,8 @@
   "id": "daye_R024",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-14T10:02:54+09:00",
+  "status": "보류",
+  "at": "2026-12-14T10:05:28+09:00",
   "createdAt": "2026-12-11T13:11:35+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "작업 진행해줘",
-  "note": "4단계 절차 1 — 사용자 확인 목록 답(Q1 ~ Q3 · C 11개) 반영 중\n\n작업 기준: basis 2026-12-11 13:12 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "케이스 3 · 4단계 · 20261211-정다예-sa-test-analytics — 답대로 Q1 · Q2와 변경 확인 11개를 반영했습니다. Q3(Disabled 칩)은 Common UX를 고치는 일이라 넣을 문장 · 색을 먼저 정하고, 작업 페이지를 바꿔 주셔야 이어 갈 수 있습니다.\n\n**[답해 주실 것]**\n\nQ31 Common UX Chips(COMM-5-f Filter Chip) 문서에 이 문장을 넣을까요?\n  - 이대로 넣음 (추천, 같은 페이지의 다른 컴포넌트도 State 속성으로 Disabled를 둠)\n      고르면: comm-index.md 조건 줄에 「고를 수 없는 칩은 Disabled로 보여 주며 선택되지 않음」, 컴포넌트 줄에 「속성 Size(L / S) · State(Unselected / Selected / Disabled) · Show Icon」을 넣고 Figma Common UX 프레임 글도 맞춥니다.\n  - 문장 고쳐서 넣음\n      고르면: 아래 「직접 입력」에 고칠 문장을 적어 주시면 그대로 넣습니다.\n  지금 Chip/Filter에는 State가 Unselected / Selected 둘뿐이고 Disabled 설명도 없습니다.\n  근거: COMM-5-f Type 1 · Chip/Filter 1167:11098 · Q3\n\nQ32 Disabled 칩은 어떤 색으로 만들까요?\n  - 바탕 흰색 · 테두리 #E1E6EC · 글 #B9C1C9 (추천, Square Outlined 버튼 Disabled와 같음)\n      고르면: Unselected 칩과 모양은 같고 글만 흐려집니다.\n  - 바탕 #F8F9FC · 테두리 #E1E6EC · 글 #B9C1C9 (Dropdown Disabled와 같음)\n      고르면: 바탕도 옅은 회색이 됩니다.\n  칩과 같은 묶음(Group/Button · Chip)의 버튼은 앞 모양, 입력 칸은 뒤 모양을 씁니다.\n  근거: Square 550:23829 · Dropdown 1187:11672\n\n**[함께 해 주실 것]**\n- 답을 보내기 전에 Workbench 작업 페이지를 **Common UX**로 바꿔 주세요(지금은 SA_Test Analytics_tobe(작업중)). Common UX 페이지를 고친 뒤 다시 tobe 페이지로 바꿔 달라고 한 번 더 여쭙니다(Test Cost 두 화면의 칩 5개씩을 Disabled로 바꾸려면 tobe 페이지를 고쳐야 합니다).\n\n**[한 일]**\n- Q1 따로 그리지 않음: 화면은 그대로 두고 질문만 풀었습니다.\n- Q2 (Unit : %, count): Test Ratio Table 단위 글과 패널 #2 디스크립션(빨간 글)을 바꾸고 화면 MD · 변경 확인 C40을 더했습니다.\n- C1 ~ C4 · C21 · C31 ~ C34 · C37 · C39 맞음: 작업 기록에 적고 라벨 · 목록을 지웠습니다. 사용자 확인 목록은 Test Cost 두 화면의 Q3만 남고, 나머지 6화면은 목록 프레임까지 지웠습니다.\n\n규칙 점검: 4단계 절차 1 순서 3까지 지킴 (기계 검사는 Q3을 마친 뒤 한 번에)\n\n작업 기준: basis 2026-12-11 13:12 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q31 · Q32에 답해 주세요 (작업 페이지를 Common UX로 바꾼 뒤)",
+    "options": [
+      {
+        "label": "추천대로 진행"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-11T13:21:36+09:00",
