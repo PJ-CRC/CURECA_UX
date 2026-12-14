@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-170935",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T17:09:35+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Inventory_tobe(완료)",
+  "frame": "TI-STA-07-01",
+  "nodeId": "6598:1232",
+  "type": "",
+  "text": "SA Inventory Date Range · Legend 토글 Outline Container로 통일",
+  "note": "Date Range · Legend 토글을 Square 버튼(이 방 · 외부 UI Kit v2.0) · Tab/Underline에서 Common UX COMM-5-s Type 3 Tab/Outline Container(M)로 바꿈. 선택 칸 Active, 나머지 Inactive. TI-STA-07-01 · 07-02 본 화면과 Case 10곳",
+  "shot": ""
+}
