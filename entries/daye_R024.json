@@ -2,8 +2,8 @@
   "id": "daye_R024",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-14T10:09:27+09:00",
+  "status": "진행 중",
+  "at": "2026-12-14T10:10:17+09:00",
   "createdAt": "2026-12-11T13:11:35+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,21 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "작업 진행해줘",
-  "note": "케이스 3 · 4단계 · 20261211-정다예-sa-test-analytics — Q31 · Q32 답대로 Common UX를 고쳤습니다. 작업 페이지를 tobe로 되돌려 주시면 Test Cost 두 화면의 칩을 Disabled로 바꾸고 기계 검사까지 마칩니다.\n\n**[함께 해 주실 것]**\n- Workbench 작업 페이지를 **SA_Test Analytics_tobe(작업중)**으로 되돌려 주세요.\n\n**[한 일]**\n- Q31 MD에만 넣음: comm-index.md COMM-5-f Filter Chip 컴포넌트 줄에 State(Unselected / Selected / Disabled)를 넣고, 「속성 쓰는 법」(MD에만)에 「고를 수 없는 칩은 Disabled(선택되지 않음)」을 더했습니다.\n- Figma에 넣을지 검토: Figma 프레임 글(정의 · 조건)은 MD에서 Figma와 같게 두는 줄이고, 이번 문장은 MD에만 두는 줄에 넣어 Figma 프레임 글은 고치지 않았습니다. 다만 Q3 「Disabled 모양 새로 만듦」대로 화면에 그리려면 컴포넌트 변형은 있어야 해서 Chip/Filter에 State=Disabled(L · S)를 더했습니다.\n- Q32: Disabled 변형 색은 바탕 #F8F9FC · 테두리 #E1E6EC · 글 · 아이콘 #B9C1C9 (Dropdown Disabled와 같음).\n\n규칙 점검: Common UX는 MD 먼저 고치고 Figma 맞춤 (sources.md)\n\n작업 기준: basis 2026-12-11 13:12 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "4단계 절차 1 — Test Cost 칩 Disabled 반영 · 기계 검사\n\n작업 기준: basis 2026-12-11 13:12 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "작업 페이지를 tobe로 되돌린 뒤 알려 주세요",
-    "options": [
-      {
-        "label": "되돌렸음"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-11T13:21:36+09:00",
