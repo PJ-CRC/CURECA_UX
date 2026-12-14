@@ -206,23 +206,23 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| Test Analytics | 화면 제목 | |
-| Test TAT(Turnaround Time) | 화면 1 · 케이스 Case 1-1 | |
-| Export | 화면 5 · 케이스 Case 1-1 | |
-| Total Test TAT(Turnaround Time) | 화면 2 · 케이스 Case 1-1 | |
+| Test Analytics | 화면 제목 | LID-STA-001 |
+| Test TAT(Turnaround Time) | 화면 1 · 케이스 Case 1-1 | LID-STA-023 |
+| Export | 화면 5 · 케이스 Case 1-1 | LID-EVT-023 |
+| Total Test TAT(Turnaround Time) | 화면 2 · 케이스 Case 1-1 | LID-STA-024 |
 | Total Test Count | 화면 2 · 케이스 Case 1-1 | |
-| {n} hour | 화면 2 · 화면 3-2 · 케이스 Case 1-1 (n = 89.4 · 10 · 8 · 6 · 4 · 2 · 7.0) | |
-| Unit : hour | 화면 3-2 | |
-| Unit : count | 화면 3-3 | |
-| Test TAT | 화면 4 · 화면 6 · 케이스 Case 1-1 | |
-| Test Count | 화면 4 · 화면 6 · 케이스 Case 1-1 | |
+| {n} hour | 화면 2 · 화면 3-2 · 케이스 Case 1-1 (n = 89.4 · 10 · 8 · 6 · 4 · 2 · 7.0) | LID-STA-025 |
+| Unit : hour | 화면 3-2 | LID-STA-026 |
+| Unit : count | 화면 3-3 | LID-STA-008 |
+| Test TAT | 화면 4 · 화면 6 · 케이스 Case 1-1 | LID-STA-004 |
+| Test Count | 화면 4 · 화면 6 · 케이스 Case 1-1 | LID-STA-002 |
 | Key Metrics | 화면 6 | |
-| Test Ratio | 화면 6 | |
-| Test Cost | 화면 6 | |
+| Test Ratio | 화면 6 | LID-STA-003 |
+| Test Cost | 화면 6 | LID-STA-005 |
 | Filter Options | 화면 6 | |
-| Date Range | 화면 6-1 | |
-| Daily | 화면 6-1 | |
-| Monthly | 화면 6-1 | |
-| View | 화면 6-2 | |
-| Chart | 화면 6-2 | |
-| Table | 화면 6-2 | |
+| Date Range | 화면 6-1 | LID-STA-016 |
+| Daily | 화면 6-1 | LID-STA-017 |
+| Monthly | 화면 6-1 | LID-STA-018 |
+| View | 화면 6-2 | LID-STN-218 |
+| Chart | 화면 6-2 | LID-STA-006 |
+| Table | 화면 6-2 | LID-STA-007 |
