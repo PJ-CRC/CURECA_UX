@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-092826",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T09:28:26+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Event History Ⓛ / Ⓣ ",
+  "frame": "LI-EVT-01-P Notes 케이스 (Section 12, 2.1 2차 UI)",
+  "nodeId": "7670:234866",
+  "type": "",
+  "text": "Notes Placeholder 마침표 뺌",
+  "note": "Enabled 상태 입력칸 「Enter action details.」 → 「Enter action details」, 케이스 설명 메모의 「‘Enter action Details.」 → 「‘Enter action details’」\n근거: UX가이드 4장 공통 글자 규칙 (Placeholder 마침표 없음) · 언어셋 LID-EVT-034",
+  "shot": ""
+}

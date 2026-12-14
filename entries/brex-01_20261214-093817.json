@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-093817",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T09:38:17+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Event History_tobe(완료)",
+  "frame": "TI-EVT-P",
+  "nodeId": "3719:6",
+  "type": "",
+  "text": "디스크립션을 화면 MD에 맞춤",
+  "note": "디스크립션 1 검색 영역에 「레이블 : Event ID, Code (입력칸 왼쪽)」 · 「레이블 : Occurred Date (입력칸 왼쪽)」, 3 목록 컬럼 항목에 「Details : 상세 보기 아이콘 … TI-EVT-01-P (행 클릭과 같음)」 줄 채움\n근거: 화면 MD (12-11 MD에 넣은 줄을 Frame 1에 옮김)",
+  "shot": "shots/brex-01_20261214-093817.jpg"
+}
