@@ -12,7 +12,7 @@
 | LID-LOG-003 | ref | 사용 | 법인 검토 완료 | T/L | txt | ID | ID | ID | - | - | - | - |  | 필드 레이블 읽기 전용 | Profile | TI-CPW-01-P / LI-CPW-01-P |
 | LID-STN-076 | ref | 사용 | AI 번역 | T/L | txt | Admin | - | - | - | - | - | - | LID-COM-SCD-050 | General 탭 ID 카드 계정 종류 (User Type) | Profile | TI-CPW-01-P / LI-CPW-01-P |
 | LID-STN-075 | ref | 사용 | AI 번역 | T/L | txt | User | 사용자 | Benutzer | Utilizador | Usuario | Utente | Utilisateur | LID-COM-SCD-051 | General 탭 ID 카드 계정 종류 (User Type) | Profile | TI-CPW-01-P / LI-CPW-01-P |
-| LID-STN-490 | ref | 사용 | AI 번역 | T | txt | Service |  | Service | Serviço | Servicio | Servizio | Service |  | General 탭 ID 카드 계정 종류 (User Type) | Profile | TI-CPW-01-P / LI-CPW-01-P |
+| LID-STN-490 |  | 사용 | AI 번역 | T | txt | Service |  | Service | Serviço | Servicio | Servizio | Service |  | General 탭 ID 카드 계정 종류 (User Type) | Profile | TI-CPW-01-P / LI-CPW-01-P |
 | LID-STN-046 | ref | 사용 | 법인 검토 완료 | T/L | txt | Name | 이름 | Name | Nome | Nombre | Nome | Nom | LID-COM-TRM-191 | 필드 레이블 | Profile | TI-CPW-01-P / LI-CPW-01-P |
 | LID-CPW-006 |  | 사용 | AI 번역 | T/L | txt | Email |  | E-Mail | E-mail | Correo electrónico | E-mail | E-mail |  | 필드 레이블 | Profile | TI-CPW-01-P / LI-CPW-01-P |
 | LID-STN-170 | ref | 사용 | 법인 검토 완료 | T | txt | Language | 언어 | Sprache | Idioma | Idioma | Lingua | Langue |  | General 탭 언어 항목 | Profile | TI-CPW-01-P |
@@ -52,3 +52,4 @@
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 20칸 채움 (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-12-13 | Profile Tobe · UI 문구 대조 확정 5 · 6번: ID 카드 계정 종류 Admin · User 사용으로, Service 줄 추가, Event Notifications 토글 설명 사용으로 · On / Off 삭제 (`db/history.md` 항목 이력 2026-12-13 줄) | 사용자 요청 (정다예) |
+| 2026-12-14 | LID-STN-490 Service ref 줄을 원본으로 올림 (Account Setting 원본 줄이 삭제됨, Profile에서 계속 씀) (`db/history.md` 항목 이력 2026-12-14 줄) | 사용자 요청 (정다예) |
