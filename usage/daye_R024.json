@@ -4,7 +4,7 @@
   "reqId": "R024",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-11T14:33:11+09:00",
+  "at": "2026-12-14T09:27:42+09:00",
   "from": "2026-12-11T13:12:30+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -16,22 +16,22 @@
   "nodeId": "",
   "text": "작업 진행해줘",
   "models": {
-    "claude-opus-5-5": 307,
-    "<synthetic>": 5
+    "claude-opus-5-5": 557,
+    "<synthetic>": 10
   },
-  "calls": 312,
-  "input": 593,
-  "cacheWrite": 1824185,
-  "cacheRead": 62053853,
-  "output": 398551,
-  "total": 64277182,
-  "usd": 31.9556,
+  "calls": 567,
+  "input": 1078,
+  "cacheWrite": 3214767,
+  "cacheRead": 109142474,
+  "output": 665216,
+  "total": 113023535,
+  "usd": 54.2389,
   "status": "대기",
-  "workMin": 36.1,
+  "workMin": 49.9,
   "stats": {
-    "sessions": 2,
+    "sessions": 3,
     "sizeCloses": 0,
-    "limits": 1,
+    "limits": 2,
     "errors": 0
   }
 }
