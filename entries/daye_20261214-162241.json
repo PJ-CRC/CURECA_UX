@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-162241",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T16:22:41+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Instrument_tobe(완료) - 대조중",
+  "frame": "TI-STA-05-01/Case",
+  "nodeId": "5898:1646",
+  "type": "",
+  "text": "TI-STA-05-01/Case Case 1 · 2 화면 조각 tobe 모양으로",
+  "note": "Case 1 · Case 2 화면 조각을 tobe 본 화면(머리)과 Case 5 조각을 복사해 다시 그림. Case 1: 01/04 Hover 선, Tooltip/Table 복사. Case 2: 차트 영역 비우고 Please select one or more legends. 안내, Legend 체크박스 Unselected",
+  "shot": "shots/daye_20261214-162241.jpg"
+}
