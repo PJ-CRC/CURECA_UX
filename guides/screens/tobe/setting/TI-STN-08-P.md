@@ -55,7 +55,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 **2-1  다른 Row의 Details**
 - 동작
   - 선택 시 패널 내용 변경
-  - Active · Inactive를 바꾸고 [Save] 없이 선택 시 바꾼 값 버림 (다시 묻지 않음)
+  - <span style="color:red">Active · Inactive를 바꾸고 [Save] 없이 선택 시 바꾼 값 버림 (다시 묻지 않음)</span>
 
 **3  File Details**
 - 정의
@@ -65,7 +65,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
   - Import Info : Registered Date/Time(YYYY-MM-DD hh:mm:ss), User ID(service)
   - Reagent 정보 : 파일 종류별 항목 (아래 「파일 종류별 노출 항목」)
 - Active(Active · Inactive 태그)
-  - Master : 최신 버전 강제 활성(Active 고정), [Active] · [Inactive] 버튼 미노출(변경 불가)
+  - Master : 최신 버전 강제 활성(Active 고정), [Active] · [Inactive] 버튼 <span style="color:red">미노출</span>(변경 불가)
   - Pretreatment · Extraction · PCR : 최신 버전 등록 시 최신 버전 자동 활성, [Active] · [Inactive]로 변경 가능
   - 같은 Reagent(<span style="color:red">File Type</span> · Product Name 동일)은 1개만 활성, 다른 버전을 Active로 바꾸면 기존 활성 버전은 Inactive로 전환
   - 변경 후 하단 [Save] 선택 시 반영
@@ -90,7 +90,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 **3-1  [닫기] 버튼**
 - 동작
   - 선택 시 패널 닫힘, [TI-STN-08] 목록으로 돌아가며 Row 활성화 해제
-  - Active · Inactive를 바꾸고 [Save] 없이 선택 시 바꾼 값 버림 (다시 묻지 않음)
+  - <span style="color:red">Active · Inactive를 바꾸고 [Save] 없이 선택 시 바꾼 값 버림 (다시 묻지 않음)</span>
 
 **4  [Delete] 버튼, [Save] 버튼**
 - [Delete] 버튼
@@ -107,7 +107,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
   - 동작
     - Active로 바꾼 뒤 선택 시 Confirm 노출 : Confirm_029
     - Inactive로 바꾼 뒤 선택 시 Confirm 노출 : Confirm_030
-    - 확인 시 반영 (Confirm_029의 [Activate]는 Toast 미노출)
+    - 확인 시 반영 <span style="color:red">(Confirm_029의 [Activate]는 Toast 미노출)</span>
 - 정책 참고 : POL-TST-008
 
 ## 케이스
