@@ -386,8 +386,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
 
   | 번호 | 영역 | 동작 |
   | --- | --- | --- |
-  | 1 | Items | 현재 리스트에 로드된 데이터 개수 표기<br>검색 조건 변경 시 즉시 업데이트 |
-  | 2 | 노출 개수 드롭다운 (T-IOS만) | Default 10 items (10·30·50·100 items)<br>선택 시 해당 개수로 즉시 업데이트 |
+  | 1 | Items | 현재 리스트에 로드된 데이터 개수 표기<br>T-IOS: `{노출 개수} of {전체 개수} Items` 한 줄 (예: 10 of 638 Items)<br>L-IOS: `Items {전체 개수}`<br>검색 조건 변경 시 즉시 업데이트 |
+  | 2 | 노출 개수 드롭다운 (T-IOS만) | Default 10 (10·30·50·100, 숫자만)<br>선택 시 해당 개수로 즉시 업데이트, 1페이지로 이동 |
   | 3 | 정렬 아이콘 | 선택 시 정렬 (COMM-5-r 참고) |
   | 4 | 데이터 행 | 말줄임 데이터 호버 시 전체 내용 툴팁 노출 (COMM-5-v 참고)<br>선택 시 Selected 상태로 표시 |
   | 5 | 페이지네이션 | 선택 시 해당 페이지로 이동 (COMM-5-l 참고) |
@@ -396,7 +396,8 @@ Figma 각 프레임 본문 왼쪽의 Type 제목과 라벨 줄(정의 · 형태 
   - Table/Header Cell · Table/Cell (Group/List · Card · Accordion · Table · Tab)
   - 높이: Table/Header Cell 36, Table/Cell 48 (L-IOS 노출 개수 10개가 1920×1080 안에 들어가게, 2026-12-02 54 → 48)
   - 노출 개수는 Basic Dropdown, 페이지는 Number Pagination, 말줄임은 Ellipsis Tooltip을 씀
-  - 노출 개수 드롭다운(T-IOS)은 Items 바로 오른쪽, 같은 줄에 둠(Figma COMM-5-g 예시)
+  - 노출 개수 드롭다운(T-IOS)은 개수 글자(`of {전체 개수} Items`) 왼쪽, 같은 줄에 둠(Figma COMM-5-g 예시, 2026-12-11 Test Order Tobe · UI 문구 대조로 UI 모양에 맞춤)
+  - 언어셋: `{N} of {M} Items`는 Items(LID-STN-006) 한 줄로 적고 「of」는 따로 줄을 두지 않음
 - **속성 쓰는 법** (MD에만, 2026-12-01 더함)
   - 표 전체가 아니라 칸마다 고름: 머리 줄 칸은 `Table/Header Cell`(Label, 정렬되는 칸은 Sort 켬), 글자만 있는 칸은 `Table/Cell`(선택된 줄은 State=Selected). 머리 칸과 그 열의 칸은 같은 Align으로 둠. 글자만이 아닌 칸(선택 컨트롤 · 뱃지 · 아이콘 · 상태 점 등)만 `flow/3-design.md` 결정표 3-1 "Common UX에 컴포넌트가 없을 때"대로 그림(케이스 3은 `flow/3-design-case3.md` 결정표 3-1)
 - **가르는 법** (MD에만)

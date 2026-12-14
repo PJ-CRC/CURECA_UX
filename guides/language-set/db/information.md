@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 120개, 사용 117개 · 삭제 3개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 121개, 사용 119개 · 삭제 2개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@
 | LID-INF-023 |  | 사용 | AI 번역 | T | txt | Batch ID |  | Batch-ID | ID do Batch | ID del Batch | ID Batch | ID du batch |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-INF-024 |  | 사용 | AI 번역 | T | txt | Run By |  | Ausgeführt von | Executado por | Ejecutado por | Eseguito da | Exécuté par |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-INF-025 |  | 사용 | AI 번역 | T | txt | Generated Date/Time |  | Erstellungsdatum/-zeit | Data/Hora de Geração | Fecha/Hora de Generación | Data/Ora di Generazione | Date/heure de génération |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
-| LID-STN-012 | ref | 삭제 | AI 번역 | T | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 테이블 컬럼 | Information |  |
+| LID-STN-012 | ref | 사용 | AI 번역 | T | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 테이블 컬럼 ([View] 열 제목) | Information | TI-INF-03-01 |
 | LID-STN-218 | ref | 사용 | AI 번역 | T | btn | View |  | Anzeigen | Ver | Ver | Visualizza | Afficher |  | 리포트 열람 버튼 | Information | TI-INF-03-01 |
 | LID-INF-027 |  | 사용 | AI 번역 | T | title | CURECA (Module Count by Type) |  | CURECA (Modulanzahl nach Typ) | CURECA (Número de Módulos por Tipo) | CURECA (Número de Módulos por Tipo) | CURECA (Numero Moduli per Tipo) | CURECA (nombre de modules par type) |  | 모듈 수 영역 타이틀 | Information | TI-INF-03-02 |
 | LID-INF-028 |  | 사용 | AI 번역 | T | title | Run Summary |  | Laufzusammenfassung | Resumo da Corrida | Resumen del Run | Riepilogo Run | Résumé du run |  | 영역 타이틀 | Information | TI-INF-03-02 |
@@ -51,7 +51,7 @@
 | LID-INF-029 |  | 사용 | AI 번역 | T | txt | Products (Total / Processed) |  | Produkte (Gesamt / Verarbeitet) | Produtos (Total / Processados) | Productos (Total / Procesados) | Prodotti (Totale / Elaborati) | Produits (total / traités) |  | 리포트 항목 | Information | TI-INF-03-02 |
 | LID-INF-031 |  | 사용 | AI 번역 | T | txt | Total TAT (Turnaround Time) |  | Gesamt-TAT (Bearbeitungszeit) | TAT Total (Tempo de Resposta) | TAT Total (Tiempo de Respuesta) | TAT Totale (Tempo di Risposta) | TAT total (délai d'exécution) |  | 리포트 항목 | Information | TI-INF-03-02 |
 | LID-RUN-024 | ref | 사용 | 법인 검토 완료 | T | txt | STAT | - | - | - | - | - | - |  | 응급 검체 표시 | Information | TI-INF-03-02 |
-| LID-TMG-028 | ref | 사용 | 법인 검토 완료 | T | txt | 00h 00m | 00시간 00분 | 00Std 00Min | 00h 00m | 00h 00m | 00h 00m | 00h 00m |  | 시간 표기 | Information | TI-INF-03-02 |
+| LID-TMG-028 | ref | 사용 | 법인 검토 완료 | T | txt | {h} h {m} m | 00시간 00분 | {h} Std {m} Min | {h} h {m} m | {h} h {m} m | {h} h {m} m | {h} h {m} m |  | 시간 표기 | Information | TI-INF-03-02 |
 | LID-INF-032 |  | 사용 | AI 번역 | T | title | Tests by Product Group |  | Tests nach Produktgruppe | Testes por Grupo de Produtos | Pruebas por Grupo de Productos | Test per Gruppo di Prodotti | Tests par groupe de produits |  | 영역 타이틀 | Information | TI-INF-03-02 |
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 도넛 차트 중앙 | Information | TI-INF-03-02 |
 | LID-INF-033 |  | 사용 | AI 번역 | T | txt | Group |  | Gruppe | Grupo | Grupo | Gruppo | Groupe |  | 테이블 컬럼 | Information | TI-INF-03-02 |
@@ -62,7 +62,7 @@
 | LID-STN-146 | ref | 사용 | 법인 검토 완료 | T | txt | No. | 번호 | Nr. | N.º | N.º | N. | N° |  | 순번 컬럼 | Information | TI-INF-03-02 |
 | LID-STN-026 | ref | 사용 | 법인 검토 완료 | T | txt | Process | 프로세스 | Prozess | Processo | Proceso | Processo | Processus |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-036 |  | 사용 | AI 번역 | T | txt | Product Status |  | Produktstatus | Estado do Produto | Estado del Producto | Stato Prodotto | Statut du produit |  | 테이블 컬럼 | Information | TI-INF-03-02 |
-| LID-LOG-009 | ref | 사용 | 법인 검토 완료 | T | txt | © Seegene Inc. All rights reserved. | - | - | - | - | - | - |  | 리포트 하단 저작권 | Information |  |
+| LID-LOG-009 | ref | 사용 | 법인 검토 완료 | T | txt | © Seegene Inc. All rights reserved. | - | - | - | - | - | - |  | 리포트 하단 저작권 | Information | TI-INF-03-02 |
 | LID-INF-038 |  | 사용 | AI 번역 | T | title | Run Events Summary |  | Zusammenfassung der Laufereignisse | Resumo dos Eventos da Corrida | Resumen de Eventos del Run | Riepilogo Eventi Run | Résumé des événements du run |  | 영역 타이틀 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
 | LID-INF-039 |  | 사용 | AI 번역 | T | title | Events by Type |  | Ereignisse nach Typ | Eventos por Tipo | Eventos por Tipo | Eventi per Tipo | Événements par type |  | 영역 타이틀 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
 | LID-EVT-004 | ref | 사용 | 법인 검토 완료 | T | txt | Type | 유형 | Typ | Tipo | Tipo | Tipo | Type |  | 테이블 컬럼 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 |
@@ -126,6 +126,7 @@
 | LID-INF-057 |  | 사용 | AI 번역 | T | txt | RP1, RP2, RP3, PB |  | - | - | - | - | - |  | 품목 이름 | Information | TI-INF-03-02 |
 | LID-INF-058 |  | 사용 | AI 번역 | T | txt | Pick Up Fail |  | Aufnahme fehlgeschlagen | Falha na coleta | Fallo de recogida | Prelievo non riuscito | Échec de la prise |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
 | LID-INF-059 |  | 사용 | AI 번역 | T | txt | Open the door |  | Öffnen Sie die Tür | Abra a porta | Abra la puerta | Aprire lo sportello | Ouvrez la porte |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
+| LID-INF-060 |  | 사용 | AI 번역 | T | btn | Filters | 필터 | Filter | Filtros | Filtros | Filtri | Filtres |  | 1280 목록 필터 버튼 (검색 조건 열고 닫기, Dropdown/Filter) | Information | TI-INF-03-01 |
 
 ## 변경 이력
 
@@ -134,3 +135,5 @@
 | 2026-11-17 | 언어셋 v0.05 엑셀 목록 시트에서 옮겨 원본으로 만듦 | 사용자 요청 (서보경) |
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 34칸 채움(그중 공통 글자로 3칸) (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
+| 2026-12-11 | Run Report Tobe · UI 문구 대조 확정 반영: LID-STN-012 Details 삭제 → 사용 (TI-INF-03-01 목록 [View] 열 제목), LID-LOG-009 CID TI-INF-03-02 채움 (`db/history.md` 항목 이력 2026-12-11 줄) | Run Report Tobe · UI 문구 대조 확정 3 · 10번 (UI 기준), 사용자 요청 (서보경) |
+| 2026-12-11 | 추가 1 (LID-INF-060 Filters, UI 1280 목록 필터 버튼) (`db/history.md` 항목 이력 2026-12-11 줄) | Run Report Tobe · UI 문구 대조 마지막 점검, 사용자 요청 (서보경) |

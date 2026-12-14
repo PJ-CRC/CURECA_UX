@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-181159",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T18:11:59+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Profile / Information Ⓛ / Ⓣ",
+  "frame": "TI-INF",
+  "nodeId": "711:97677",
+  "type": "",
+  "text": "Program Info UI 화면 문구를 Tobe · 언어셋에 맞춤",
+  "note": "UI 작업방 「Profile / Information Ⓛ / Ⓣ」 2.1 1차 영역 UI 화면 12개 (TI · LI 각 1920 3개 · 1280 3개)\n- TI · LI-INF (1920 · 1280): 화면 제목 Program Info 넣음 (Run Report 화면 제목과 같은 모양, 1280은 경로 Information + 제목) (LID-INF-049)\n- 소개 타이틀 · 부제 끝에 마침표 (LID-INF-003 · 004)\n- 버튼 · Popup 타이틀 Installation information → Installation Information (LID-INF-002)\n- 02-P 항목 Data reset → Data Reset (LID-INF-009)",
+  "shot": ""
+}

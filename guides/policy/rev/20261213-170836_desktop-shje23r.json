@@ -1,0 +1,14 @@
+{
+  "rev": "20261213-170836_desktop-shje23r",
+  "by": "정다예",
+  "at": "2026-12-13T17:08:36+09:00",
+  "note": "직접 수정(자동 기록): Service 계정은 1개뿐이고 새로 만들지 않음: 규칙 1 · 2 · 3(만들 수 있는 User Type은 Admin · User), 9(Service 계정 생성 · 삭제 불가), 11(Alert_055 조건은 자기 계정만), 12(「마지막」 → 「Service 계정」), summary 맞춤. Account Setting Tobe · UI 문구 대조 확정 4번 (2026-12-13, 정다예)",
+  "base": "20261208-151738_daye",
+  "pc": "DESKTOP-SHJE23R",
+  "req": "",
+  "jobId": "",
+  "file": "acc/POL-ACC-002.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

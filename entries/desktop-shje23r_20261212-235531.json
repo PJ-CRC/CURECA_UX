@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261212-235531",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-12T23:55:31+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Samples_tobe(완료) - 대조중",
+  "frame": "TI-SPT-01-03",
+  "nodeId": "5510:23",
+  "type": "",
+  "text": "Samples Tobe · UI 문구 대조 반영",
+  "note": "(2) Protocol Name 라벨 뺌, 이름만 (UI 기준)\n(3) Standby 표 첫 열 머리글 Plate 추가, Plate 5 · 7 Not Used → N/A (UI 기준)\n[Close] 버튼 뺌 (UI 기준), [X] 번호 5 → 4\n디스크립션 2 · 3 · 4 같이 고침",
+  "shot": "shots/desktop-shje23r_20261212-235531.jpg"
+}

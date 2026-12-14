@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 20개, 사용 19개 · 삭제 1개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 20개, 사용 20개 · 삭제 0개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -11,7 +11,7 @@
 | LID-INS-046 | ref | 사용 | AI 번역 | T | txt | Enable |  | Aktivieren | Ativar | Habilitar | Abilita | Activer |  | 스위치·라디오 옵션 값 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
 | LID-INS-047 | ref | 사용 | AI 번역 | T | txt | Disable |  | Deaktivieren | Desativar | Deshabilitar | Disabilita | Désactiver |  | 라디오 옵션 값 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
 | LID-STN-305 |  | 사용 | AI 번역 | T | title | SMTP Server |  | SMTP-Server | Servidor SMTP | Servidor SMTP | Server SMTP | Serveur SMTP |  | 영역 타이틀 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
-| LID-STN-306 |  | 삭제 | AI 번역 | T | txt | Server |  | Server | Servidor | Servidor | Server | Serveur |  | 필드 레이블 | SMTP Setting |  |
+| LID-STN-306 |  | 사용 | AI 번역 | T | txt | Server |  | Server | Servidor | Servidor | Server | Serveur |  | 필드 레이블 (SMTP Server 영역 안 서버 주소 칸) | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
 | LID-STN-307 |  | 사용 | AI 번역 | T | txt | Port Number |  | Portnummer | Número da Porta | Número de Puerto | Numero Porta | Numéro de port |  | 필드 레이블 LIS Setting Port와 다름 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
 | LID-STN-308 |  | 사용 | AI 번역 | T | title | SMTP Authentication |  | SMTP-Authentifizierung | Autenticação SMTP | Autenticación SMTP | Autenticazione SMTP | Authentification SMTP |  | 영역 타이틀 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
 | LID-STN-309 |  | 사용 | AI 번역 | T | txt | Authentication Status |  | Authentifizierungsstatus | Estado da Autenticação | Estado de Autenticación | Stato Autenticazione | Statut d'authentification |  | 필드 레이블 | SMTP Setting | TI-STN-06 / TI-STN-06/Case |
@@ -34,3 +34,4 @@
 | 2026-11-17 | 언어셋 v0.05 엑셀 목록 시트에서 옮겨 원본으로 만듦 | 사용자 요청 (서보경) |
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 5칸 채움 (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
+| 2026-12-11 | LID-STN-306 Server 삭제 → 사용 (SMTP Server 영역 안 서버 주소 칸 레이블, UI 기준) (`db/history.md` 항목 이력 2026-12-11 줄) | SMTP Setting Tobe · UI 문구 대조 확정 2번 (UI 기준), 사용자 요청 (서보경) |

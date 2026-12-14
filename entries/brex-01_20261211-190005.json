@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-190005",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T19:00:05+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SMTP Setting_tobe(완료)",
+  "frame": "TI-STN-06",
+  "nodeId": "5341:614",
+  "type": "",
+  "text": "SMTP Setting Tobe: SMTP Server 영역 타이틀 + Server 칸 레이블 (UI 기준), 디스크립션 맞춤",
+  "note": "- TI-STN-06 기본 · Case 1-1 · 2-1 · 3-1: Server 영역에 영역 타이틀 SMTP Server 추가, 칸 레이블 SMTP Server → Server, 아래 영역 45px 내림\n- 디스크립션 2: SMTP Server 영역 — 노출 항목 영역 타이틀 · Server · Port Number\n언어셋 LID-STN-306 Server 삭제 → 사용, 화면 MD · screen-history.md 먼저 고친 뒤 Figma 반영.",
+  "shot": "shots/brex-01_20261211-190005.jpg"
+}

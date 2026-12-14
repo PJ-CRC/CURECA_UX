@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261211-231738",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T23:17:38+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Test Status_tobe(완료) - 대조중",
+  "frame": "TI-TMG-02/Case",
+  "nodeId": "4479:370",
+  "type": "",
+  "text": "Test Status Tobe · UI 문구 대조 최종 검토 반영",
+  "note": "Case 3 Batch 탭 Batch(1) ~ (5) → BAT-2026-0901-005 ~ 001 (UI 기준)\n설명에 「탭 이름 : 해당 Batch의 Batch ID (Batch List 카드 순서와 같음)」 줄 더함",
+  "shot": "shots/desktop-shje23r_20261211-231738.jpg"
+}

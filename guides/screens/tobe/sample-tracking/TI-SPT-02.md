@@ -18,7 +18,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 ---
 # TI-SPT-02 96-DWP
 
-- T/L 차이: 3 [Export] 저장 방법(T는 웹 브라우저 다운로드, L은 경로 저장 · USB 저장 Popup)과 2-3 노출 개수 Dropdown(T만)이 다름. 화면 글자는 GNB · LNB와 노출 개수 Dropdown만 다름
+- T/L 차이: 3 [Export] 저장 방법(T는 웹 브라우저 다운로드, L은 경로 저장 · USB 저장 Popup)과 2-3 노출 개수 Dropdown(T만)이 다름. 화면 글자는 GNB · LNB와 목록 개수 표기(T는 노출 개수 Dropdown + of {M} Items, L은 Items {M})만 다름
 - 호출하는 화면: [TI-SPT-02-01] Details (2 행 클릭)
 - 호출되는 곳: LNB > Sample Tracking > 96-DWP
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
@@ -96,6 +96,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
   - 96-DWP가 Sample Pre-treatment <span style="color:red">Module</span>에 진입해 검사 전 <span style="color:red">Barcode</span>가 찍히는 시점
 - End Date/Time
   - 96-DWP가 PCR Setup <span style="color:red">Module</span>에서 작업 완료 후 <span style="color:red">Barcode</span>가 찍히는 시점
+- <span style="color:red">Details</span>
+  - <span style="color:red">클릭 시 Plate 상세 노출 : TI-SPT-02-01</span>
 - 정책 참고 : POL-SMP-002, POL-SMP-005, POL-SMP-010
 
 **2-2  Progress 상태 정보(Tooltip)**
@@ -104,9 +106,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 
 **2-3  노출 개수(Dropdown)**
 - <span style="color:red">기능 : 한 페이지에 노출할 Plate 개수 선택</span>
-- <span style="color:red">Default : 10 items</span>
+- <span style="color:red">Default : 10</span>
+- <span style="color:red">표기 : 노출 개수 뒤에 of {전체 개수} Items 한 줄로 노출 (예 : 10 of 486 Items)</span>
 - <span style="color:red">드롭다운 리스트 항목</span>
-  - <span style="color:red">10 items, 30 items, 50 items, 100 items</span>
+  - <span style="color:red">10, 30, 50, 100</span>
 - <span style="color:red">동작</span>
   - <span style="color:red">선택 시 해당 개수로 리스트 즉시 업데이트</span>
   - <span style="color:red">리스트 높이는 행 수에 맞춰 늘어나며 브라우저 스크롤</span>
@@ -146,9 +149,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 | --- | --- | --- | --- |
 | 1-2 | Status 선택값 | All | 기존 원본 (asis TI-SPT-02 `3543:190983` Text Data) |
 | 1-3 | Date 일자 유형 · 기간 | Start Date / 2026-03-05 ~ 2026-03-11 | 기존 원본 (같은 곳) |
-| 2 | Items | 486 | 기존 원본 (asis `Frame 2095588117`) |
+| 2 | Items | 노출 개수 10 · of 486 Items | 기존 원본 (asis `Frame 2095588117`) |
 | 2 | Plate 리스트 | 기존 원본 10행 그대로 (PL0005001 ~ PL0005020, Status Running · Completed · Failed) | asis `table/row-base` `3543:191005`. 상태값은 `glossary/status-values.csv` Plate 상태와 같음 |
-| 2-3 | 노출 개수 | 10 items | Common UX COMM-5-g Default |
+| 2-3 | 노출 개수 | 10 | Common UX COMM-5-g Default |
 | 4 | 페이지네이션 | 1 ~ 10 | 기존 원본 (asis `Page number`) |
 
 ## 화면 표기 글자
@@ -167,8 +170,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 | End Date | 디스크립션 1-3 | LID-SPT-038 |
 | Reset | 화면 1 | LID-EVT-022 |
 | Search | 화면 1 | LID-STN-016 |
-| Items | 화면 2 | LID-STN-006 |
-| {n} items | 화면 2-3 · 디스크립션 2-3 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
+| {N} of {M} Items | 화면 2 · 2-3 (N = 노출 개수 10 · 30 · 50 · 100, M = 486) | LID-EVT-044 |
 | Export | 화면 3 | LID-EVT-023 |
 | Sample | 화면 2-1 | LID-SPT-022 |
 | Total | 화면 2-1 | LID-SPT-023 |
@@ -176,6 +178,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 | Progress | 화면 2-1 | LID-SPT-003 |
 | Start Date/Time | 화면 2-1 | LID-TMG-004 |
 | End Date/Time | 화면 2-1 | LID-TMG-005 |
+| Details | 화면 2-1 | LID-STN-012 |
 | No results found. | 디스크립션 2 | LID-STN-015 |
 | Progress Status | 케이스 Case 1 | LID-SPT-004 |
 | Sample Preparation | 케이스 Case 1 | LID-SPT-024 |

@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261211-192150",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T19:21:50+09:00",
+  "from": "2026-12-11T17:09:22+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "System setting 메뉴 하자 Tobe · UI · 언어셋 화면 문구 비교해줘. 읽기만 하고 아무것도 고치지 마. [대상] - Tobe:…",
+  "turns": 26,
+  "models": {
+    "claude-opus-5-5": 227
+  },
+  "calls": 227,
+  "input": 512,
+  "cacheWrite": 504396,
+  "cacheRead": 85498256,
+  "output": 220639,
+  "total": 86223803,
+  "usd": 25.5496
+}
