@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261214-111107",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-14T11:11:07+09:00",
+  "from": "2026-12-14T10:23:20+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "그리고 작업한 작업방 디스크립션에 혹시 공통 commoux 참고 이런거나 정책 참고라고 쓴 것이 있으면 빼줘. 여기는 이전 commonux라서…",
+  "turns": 8,
+  "models": {
+    "claude-opus-5-5": 61
+  },
+  "calls": 61,
+  "input": 142,
+  "cacheWrite": 720999,
+  "cacheRead": 41679684,
+  "output": 87118,
+  "total": 42487943,
+  "usd": 15.8469
+}
