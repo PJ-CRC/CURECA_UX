@@ -145,6 +145,14 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
 .jobs .jstop{margin-left:6px;padding:1px 9px;min-height:0;font-size:12px;vertical-align:1px}
 .jobs .nt{display:block;margin-top:4px;color:var(--ink-2);font-size:13px;line-height:1.55}
 .jobs .nt .md p{margin:2px 0}
+/* 보류 작업 질문 고르기(2026-12-14): 변경 이력 · Workbench와 같은 고르기(mdview.js picker) - 예전에는 질문이 글로만 보여 답할 곳이 없었다 */
+.jobs .ask{margin-top:8px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--warn) 38%,transparent);border-radius:10px;background:var(--warn-soft)}
+.jobs .ask .qpk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.jobs .ask .qpk span{flex:1;min-width:160px}
+.jobs .ask .qpk button,.jobs .ask .af button{min-height:30px;padding:0 12px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer}
+.jobs .ask button:disabled{opacity:.5;cursor:default}
+.jobs .ask .af{display:flex;align-items:flex-end;gap:8px;margin-top:8px}
+.jobs .ask .af textarea{flex:1;min-width:0;box-sizing:border-box;min-height:34px;max-height:180px;resize:none;overflow-y:auto;font-family:inherit;line-height:1.45;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
 /* 오른쪽: 프로토타입 */
 #stageWrap{flex:1;min-width:0;display:flex;flex-direction:column}
 /* 왼쪽 칸(2026-12-10): 300px이라 글이 읽기 힘들어 기본 560px. [펼치기 ›]는 더 넓게 펼쳐 프로토타입 위를 덮고(가려도 됨),
@@ -366,18 +374,43 @@ body.side-over .sdt#sideFold{color:var(--accent);border-color:var(--accent)}
       : '<button class="btn primary w-only" type="button" data-share="share">팀에 공유</button>';
     if (render.sx !== stx + sact) { render.sx = stx + sact; $('shareTxt').textContent = stx; $('shareAct').innerHTML = sact; }
     $('figBtn').href = 'https://www.figma.com/design/' + P.fileKey + '/file' + (P.start ? '?node-id=' + P.start.replace(':', '-') : '');
-    var js = JOBS.slice(0, 5);
+    /* 끝나지 않은 작업(대기 · 진행 중 · 보류)은 늘 보이고, 끝난 것은 최근 것만(2026-12-14 - 새 작업 5개에 밀려 보류 질문이 사라졌다) */
+    var open = function(j){ return /^(대기|진행 중|보류)$/.test(j.status); }, js = JOBS.filter(open).concat(JOBS.filter(function(j){ return !open(j); }).slice(0, 5));
     $('jobSec').hidden = !js.length;
-    $('jobs').innerHTML = js.map(function(j){ return '<li><b>' + esc(j.id) + '</b> ' + esc({ 'prototype': '만들기', 'prototype-edit': '수정', 'prototype-sync': 'Figma 맞추기' }[j.kind] || j.kind) + ' · ' + esc(j.status) + ' · ' + esc(fmt(j.updatedAt)) + (j.status === '대기' || j.status === '진행 중' ? ' <button type="button" class="btn sm w-only jstop" data-jstop="' + esc(j.id) + '">취소</button>' : '') + (j.note ? '<div class="nt">' + (window.WBMD ? window.WBMD.note(j.note) : esc(j.note)) + '</div>' : '') + '</li>'; }).join('');
+    var jh = js.map(function(j){ return '<li data-pj="' + esc(j.id) + '"><b>' + esc(j.id) + '</b> ' + esc({ 'prototype': '만들기', 'prototype-edit': '수정', 'prototype-sync': 'Figma 맞추기' }[j.kind] || j.kind) + ' · ' + esc(j.status) + ' · ' + esc(fmt(j.updatedAt)) + (j.status === '대기' || j.status === '진행 중' ? ' <button type="button" class="btn sm w-only jstop" data-jstop="' + esc(j.id) + '">멈추기</button>' : j.status === '보류' ? ' <button type="button" class="btn sm w-only jstop" data-jclose="' + esc(j.id) + '" title="답하지 않고 이 작업을 닫습니다">닫기</button>' : (j.status === '실패' || j.status === '취소') && j.kind !== 'prototype' ? ' <button type="button" class="btn sm w-only jstop" data-jredo="' + esc(j.id) + '" title="같은 내용으로 다시 요청합니다">다시 요청</button>' : '') + (j.note ? '<div class="nt">' + (window.WBMD ? (j.status === '보류' ? window.WBMD.card(window.WBMD.note(j.note)) : window.WBMD.note(j.note)) : esc(j.note)) + '</div>' : '') +
+        (j.status === '보류' && !(P.shared && !P.shared.mine) ? '<div class="ask"><div class="af w-only"><textarea rows="1" placeholder="덧붙일 답 (고른 답과 함께 보냄)" aria-label="' + esc(j.id) + ' 덧붙일 답" data-pdraft="' + esc(j.id) + '">' + esc(pDrafts[j.id] || '') + '</textarea></div></div>' : '') + '</li>'; }).join('');
+    if (render.jx !== jh) { var fq = QP.focusOf($('jobs')); render.jx = jh; $('jobs').innerHTML = jh; js.forEach(function(j){ if (j.status !== '보류') return; var li = $('jobs').querySelector('[data-pj="' + j.id + '"]'); if (li) QP.decorate(li, j.id); }); QP.refocus($('jobs'), fq); }
     renderScr();
   }
+  var pDrafts = {};
+  var QP = window.WBMD.picker({ extra: function(id){ return pDrafts[id]; }, warn: function(m){ toast(m); }, send: function(id, text, btn){
+    var j = JOBS.filter(function(x){ return x.id === id; })[0]; if (!j) return; btn.disabled = true;
+    var who = store('cux.user') || '', one = text.replace(/\n+/g, ' / ');
+    /* 같은 종류로 잇는다(2026-12-14): 맞추기는 맞추기로(끝나면 맞춘 화면 표시), UX 문서 변경 확인은 머리말을 남긴다(끝나면 「UX 문서 바뀜」을 지움) */
+    var dk = /^\[UX 문서 변경 확인\]/.test(j.text || '') ? '[UX 문서 변경 확인] ' : '';
+    post('/api/jobs', { action: 'add', kind: j.kind === 'prototype-sync' ? 'prototype-sync' : 'prototype-edit', fileKey: P.fileKey, proto: P.id, name: j.name || P.name, text: dk + id + ' 이어서 - ' + one, frames: j.frames || [], by: who })
+      .then(function(){ return post('/api/jobs', { action: 'update', id: id, status: '확인', note: (j.note || '') + '\n\n(답함 · ' + who + ': ' + one + ')' }); })
+      .then(function(){ delete pDrafts[id]; QP.clear(id); toast(id + ' 답을 보냈습니다. Claude가 이어서 고칩니다.'); load(); }, function(err){ btn.disabled = false; toast('보내지 못했습니다: ' + err.message); });
+  } });
+  document.addEventListener('click', function(e){ QP.onClick(e); });
+  document.addEventListener('input', function(e){ var t = e.target.closest && e.target.closest('[data-pdraft]'); if (t) { pDrafts[t.dataset.pdraft] = t.value; QP.fit(t); } QP.onInput(e); });
+  document.addEventListener('keydown', function(e){ QP.onKey(e); });
+  /* 보류 닫기 · 실패 다시 요청(2026-12-14, UX 문서 화면과 같게) */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-jclose],[data-jredo]'); if (!b) return;
+    var id = b.dataset.jclose || b.dataset.jredo, j = JOBS.filter(function(x){ return x.id === id; })[0]; if (!j) return; b.disabled = true;
+    var who = store('cux.user') || '';
+    (b.dataset.jclose ? post('/api/jobs', { action: 'update', id: id, status: '확인', note: (j.note || '') + '\n\n(답하지 않고 닫음' + (who ? ' · ' + who : '') + ')' })
+      : post('/api/jobs', { action: 'add', kind: j.kind, fileKey: P.fileKey, proto: P.id, name: j.name || P.name, text: j.text || '', frames: j.frames || [], by: who }).then(function(){ return post('/api/jobs', { action: 'update', id: id, status: '확인', note: (j.note || '') + '\n\n(다시 요청함)' }); }))
+      .then(function(){ toast(b.dataset.jclose ? id + ' 닫았습니다' : id + ' 다시 요청했습니다'); load(); }, function(err){ b.disabled = false; toast(err.message); });
+  });
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-jstop]'); if (!b) return;
     var j = JOBS.filter(function(x){ return x.id === b.dataset.jstop; })[0]; if (!j) return;
     var what = { 'prototype': '만들기', 'prototype-edit': '수정', 'prototype-sync': 'Figma 맞추기' }[j.kind] || j.kind;
-    WB.confirm(j.id + ' ' + what + ' 작업을 취소할까요?' + (j.status === '진행 중' ? '\nClaude가 처리 중이면 멈추고, 그때까지 고친 것은 그대로 남습니다.' : ''), { ok: '취소하기', danger: true }).then(function(ok){
+    WB.confirm(j.id + ' ' + what + ' 작업을 멈출까요?' + (j.status === '진행 중' ? '\nClaude가 처리 중이면 멈추고, 그때까지 고친 것은 그대로 남습니다.' : ''), { ok: '멈추기', danger: true }).then(function(ok){
       if (!ok) return; b.disabled = true;
-      post('/api/jobs', { action: 'stop', id: j.id, by: store('cux.user') || '' }).then(function(){ toast(j.id + ' 취소했습니다'); load(); }, function(err){ b.disabled = false; toast('취소하지 못했습니다: ' + err.message); });
+      post('/api/jobs', { action: 'stop', id: j.id, by: store('cux.user') || '' }).then(function(){ toast(j.id + ' 멈췄습니다'); load(); }, function(err){ b.disabled = false; toast('멈추지 못했습니다: ' + err.message); });
     });
   });
   /* ── 갱신 필요 넓은 창(2026-12-10): 옆 칸(420px)에 121개 · 문서 설명을 펼쳐 놓아 읽기 어려웠다 →

@@ -559,7 +559,7 @@ module.exports = function register(on, h) {
           mmode = nn(b.mode) === 'extract' ? 'extract' : '';
           if (!mmode && !h.readNotes(T.minDir, nn(b.minute)).length) throw new Error('각자 작성한 내용이 아직 없습니다.');
           if (mmode && (core.readText(mf) || '').replace(/^---[\s\S]*?---/, '').trim().length < 10) throw new Error('회의록 내용(정리본)이 아직 없습니다.');
-          hit = items.find((x) => x.kind === 'minutes' && x.minute === nn(b.minute) && ['대기', '진행 중'].includes(x.status)) || null;
+          hit = items.find((x) => x.kind === 'minutes' && x.minute === nn(b.minute) && (nn(x.mode) === 'extract' ? 'extract' : '') === mmode && ['대기', '진행 중'].includes(x.status)) || null;
         }
         if (kind === 'plan') {
           nid = ''; key = '';
@@ -660,6 +660,7 @@ module.exports = function register(on, h) {
       case 'update': {
         hit = items.find((x) => x.id === b.id); if (!hit) throw new Error('작업을 찾지 못했습니다: ' + nn(b.id));
         if (!core.canWrite(req, [jobMenu(nn(hit.kind))])) throw new Error(core.roMsg(jobMenu(nn(hit.kind))));
+        const wasHeld = nn(hit.status) === '보류';
         // 사람이 멈춘 작업은 Claude가 다시 바꾸지 못한다(멈춘 줄 모르고 이어 하던 세션이 덮어쓰지 않게)
         if (nn(hit.status) === '취소' && hit.stopped && !core.isBrowser(req)) throw new Error(`사람이 멈춘 작업입니다: ${hit.id}. 처리하지 말고 멈추세요.`);
         if (nn(b.status) === '진행 중' && nn(hit.status) === '진행 중' && !b.force) throw new Error(`이미 진행 중인 작업입니다(다른 Claude 세션이 처리 중): ${hit.id}. 이 작업은 건너뛰세요.`);
@@ -672,10 +673,17 @@ module.exports = function register(on, h) {
         }
         if (b.status) hit.status = nn(b.status);
         if (b.note != null) hit.note = nn(b.note);
+        // 질문 데이터(2026-12-14): 작업도 요청과 같이 ask.items로 받아 note 질문 칸을 한 모양으로(UX 문서 보류 카드가 고르기 버튼으로 그린다)
+        if (!Object.prototype.hasOwnProperty.call(b, 'ask') && b.note != null && !core.isBrowser(req) && core.askInNote(b.note)) throw new Error('질문(Q○)은 ask.items로 보내세요: [{no, q, table?, options:[{t, rec?, why?, then?}] 2 ~ 6개, note?, basis?}]. note에 질문을 글로 적지 않습니다(docs/claude/requests.md 「요청마다」 4 「질문(ask)」).');
+        if (Object.prototype.hasOwnProperty.call(b, 'ask')) hit.ask = core.askCheck(b.ask, hit.note);
+        else if (b.status && nn(b.status) !== '보류') hit.ask = null;
+        if (hit.ask && Array.isArray(hit.ask.items) && hit.ask.items.length && (b.note != null || Object.prototype.hasOwnProperty.call(b, 'ask'))) hit.note = core.askMd(hit.note, hit.ask);
         if (b.guide) hit.guide = nn(b.guide);
         for (const f of ['revFrom', 'revTo', 'proto']) if (b[f]) hit[f] = f === 'proto' && typeof b[f] === 'object' ? nn(b[f].id) : nn(b[f]);   // proto는 {id}로 와도 id만
         if (b.items != null) hit.items = core.arr(b.items);
         if (b.result && typeof b.result === 'object') hit.result = b.result;   // fill: 만든 행 수 · 넘침 · 겹침 점검(플러그인)
+        // 보류 질문에 답하고 「대기」로 되돌릴 때(2026-12-14, 새 문서 만들기): 답을 작업 내용(text)에 덧붙인다. 화면에서 「보류」 작업에만
+        if (b.text != null && nn(b.text).trim() && core.isBrowser(req) && nn(b.status) === '대기' && wasHeld) hit.text = nn(b.text).trim().slice(0, 20000);
         hit.updatedAt = now;
         break;
       }
@@ -684,7 +692,8 @@ module.exports = function register(on, h) {
     // 끝난 캡처 작업은 최근 30개만, 전체는 300개까지
     let cn = 0; items = items.filter((x) => { if (x.kind === 'capture' && !['대기', '진행 중'].includes(x.status)) { cn++; return cn <= 30; } return true; });
     // 300개를 넘으면 오래된 것부터 버리되, 끝나지 않은 옮기기 작업은 남긴다(자동 캡처에 밀려 사라지지 않게, 2026-11-17)
-    if (items.length > 300) { let k = 0; items = items.filter((x) => (x.kind === 'transfer' && ['대기', '진행 중'].includes(x.status)) || ++k <= 300); }
+    // 끝나지 않은 작업(대기 · 진행 중 · 보류)은 종류와 상관없이 남긴다(2026-12-14 - 보류 질문 · 대기 작업이 밀려 사라졌다)
+    if (items.length > 300) { let k = 0; items = items.filter((x) => ['대기', '진행 중', '보류'].includes(x.status) || ++k <= 300); }
     core.writeJson(C.jobFile, { version: (parseInt(jj.version, 10) || 0) + 1, items });
     if (hit && hit.kind === 'guide-check' && ['add', 'update', 'stop'].includes(nn(b.action))) saveCheckLog(hit);
     if (hit && hit.kind === 'plan' && ['add', 'update', 'stop'].includes(nn(b.action))) planMark(hit);   // 다른 PC에 보이는 DS 처리 표시(2026-12-04)
@@ -707,7 +716,8 @@ module.exports = function register(on, h) {
         if (m && ids.size) { for (const fr of core.arr(m.frames)) if (fr && ids.has(nn(fr.nodeId))) fr.syncedAt = at; core.writeJson(mf, m); }
       } catch (e) {}
     } else if (b.action === 'update' && hit && /^prototype/.test(nn(hit.kind)) && nn(hit.status) === '완료' && hit.proto && h.protoSnapshot) {
-      try { h.protoSnapshot(nn(hit.proto)); } catch (e) {}
+      // UX 문서 변경 확인 수정은 기준 목록을 새로 찍지 않는다(2026-12-14 - 고르지 않은 「화면 추가됨」이 사라졌다, 맞추기와 같은 이유)
+      if (!(nn(hit.kind) === 'prototype-edit' && /^\[UX 문서 변경 확인\]/.test(nn(hit.text)))) { try { h.protoSnapshot(nn(hit.proto)); } catch (e) {} }
       // UX 문서 변경 확인(2026-12-10, Prototype.html [선택한 것 반영 요청]): 끝나면 그 화면들의 「UX 문서 바뀜」은 지금까지 것을 본 것으로(api.js stale key doc:{nodeId})
       if (nn(hit.kind) === 'prototype-edit' && /^\[UX 문서 변경 확인\]/.test(nn(hit.text)) && GID_RE.test(nn(hit.proto))) {
         try {
@@ -1259,13 +1269,13 @@ module.exports = function register(on, h) {
       if (md.length > 2000000) throw new Error('내용이 너무 깁니다.');
       const gm = core.readJson(path.join(T.guideRoot, gid, 'meta.json')) || {}, isFiles = gm.format === 'files';
       const g = core.arr(h.readGuides(T).items).find((x) => x.id === gid) || {};
-      let file = '', curRel = '', hasRev = false;
+      let file = '', curRel = '', hasRev = false, baseRev = '';   // baseRev: 고친 파일의 마지막 수정본(여러 파일 문서는 문서 전체 것이 아니라, 2026-12-14)
       if (isFiles) {
         file = nn(b.file).replace(/\\/g, '/');
         const fl = core.arr(g.fileList).find((x) => x.path === file);
         if (!file || !fl) throw new Error('고칠 파일을 찾지 못했습니다: ' + file);
-        curRel = fl.mdPath; hasRev = !!fl.rev;
-      } else { curRel = nn(g.mdPath); hasRev = !!g.rev; }
+        curRel = fl.mdPath; hasRev = !!fl.rev; baseRev = nn(fl.rev);
+      } else { curRel = nn(g.mdPath); hasRev = !!g.rev; baseRev = nn(g.rev); }
       const curAbs = path.join(C.root, ...curRel.split('/'));
       const now = String(core.readText(curAbs) || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
       if (nn(b.base).replace(/\r\n/g, '\n') !== now) { const e = new Error('그사이 다른 사람(또는 Claude)이 이 문서를 고쳤습니다. 새로 연 뒤 다시 고쳐 주세요.'); e.status = 409; throw e; }
@@ -1285,13 +1295,13 @@ module.exports = function register(on, h) {
         if (isFiles) core.writeText(path.join(rd, saved, ...file.replace(/\.\.\//g, '_up/').split('/')), md);
         else core.writeText(path.join(rd, saved + '.md'), md);
         h.keepFirst(path.join(T.guideRoot, gid), gm, file); h.writeOrig(h.origPath(path.join(T.guideRoot, gid), gm, file), md);   // 처음 내용을 남기고 원본 = 늘 최종, 수정본은 이력
-        core.writeJson(path.join(rd, saved + '.json'), { rev: saved, by: nn(b.by), at: core.now(), note: '직접 수정: ' + nn(b.name), base: nn(g.rev) || 'guide.md', pc: C.pcName, req: '(직접 수정)', jobId: '', file, direct: true, orig: true });
+        core.writeJson(path.join(rd, saved + '.json'), { rev: saved, by: nn(b.by), at: core.now(), note: '직접 수정: ' + nn(b.name), base: baseRev || 'guide.md', pc: C.pcName, req: '(직접 수정)', jobId: '', file, direct: true, orig: true });
       }
       // 작업 기록(완료) — 화면의 「수정을 마쳤습니다 · 연관 항목 찾기 요청」과 수정 요청 목록에 보이게
       const jj = core.readJson(C.jobFile) || { version: 0, items: [] }; let items = core.arr(jj.items).filter(Boolean);
       let n = seqNext(items, 'J');
       const at = core.now(), job = { id: 'J' + String(n).padStart(3, '0'), kind: 'guide-edit', team: T.team, fileKey: nn(gm.fileKey), nodeId: '', name: nn(b.name).trim() || file || gid, link: '', text: '(직접 수정)', guide: gid,
-        revFrom: hasRev ? nn(g.rev) : '', revTo: saved, items: [], status: '완료', note: '직접 수정 · ' + (nn(b.by) || C.pcName) + (direct ? ' · 원본 파일에 저장' : ' · 수정본 ' + saved), by: nn(b.by), takenBy: '', createdAt: at, updatedAt: at, direct: true };
+        revFrom: hasRev ? baseRev : '', revTo: saved, items: [], status: '완료', note: '직접 수정 · ' + (nn(b.by) || C.pcName) + (direct ? ' · 원본 파일에 저장' : ' · 수정본 ' + saved), by: nn(b.by), takenBy: '', createdAt: at, updatedAt: at, direct: true };
       if (file) job.file = file;
       items = [job].concat(items); if (items.length > 300) items = items.slice(0, 300);
       core.writeJson(C.jobFile, { version: (parseInt(jj.version, 10) || 0) + 1, items });
@@ -1531,12 +1541,50 @@ module.exports = function register(on, h) {
     throw new Error('알 수 없는 action: ' + act);
   });
 
+
+  /* POST /api/backlog {action:'add', rows:[{cid, kind, now, to, why}]} — 반영 대기 줄 더하기(2026-12-14): UX 문서 「연관 항목 찾기」에서 고른 화면을
+     Workbench 수정 요청으로 바로 보내지 않고 반영 대기(pending/open.md) → 화면설계서 작업대기로 보낸다(작업규칙 흐름대로 1단계부터 하게).
+     reference-rules/pending-changes.md 3절: ID = {CID}-R{open · closed 통틀어 가장 큰 번호 + 1}, 같은 CID 마지막 줄 다음(없으면 같은 메뉴 끝, 없으면 표 끝),
+     같은 CID · 같은 「변경 후」인 「대기」 줄이 있으면 새로 만들지 않고 근거 칸에 원인을 더한다. 메뉴 · 화면 이름은 같은 CID의 기존 줄, 없으면 화면 MD(머리말 path · title) */
+  function backlogAdd(req, b, T) {
+    if (!core.canWrite(req, ['guide']) && !core.canWrite(req, ['plan'])) throw new Error(core.roMsg('guide'));
+    const P = h.pendingPaths(T); if (!core.exists(P.open)) throw new Error('이 팀은 반영 대기 목록(pending/open.md)을 쓰지 않습니다.');
+    const cl = (t) => nn(t).replace(/[\r\n]+/g, ' ').replace(/(?<!\\)\|/g, '\\|').trim();
+    const rows = core.arr(b.rows).filter((r) => r && nn(r.cid).trim() && nn(r.to).trim()).slice(0, 100);
+    if (!rows.length) throw new Error('더할 줄이 없습니다(화면 CID · 변경 후가 있어야 합니다).');
+    const cells = (l) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((x) => x.trim());
+    const raw = String(core.readText(P.open) || ''), nl = /\r\n/.test(raw) ? '\r\n' : '\n', L = raw.split(/\r?\n/);
+    // 번호 · 메뉴 · 화면 이름은 표 머리에 기대지 않고 줄마다 읽는다(closed.md는 표 머리 위에 줄이 끼어 있기도 했다)
+    const all = (raw + '\n' + (core.exists(P.closed) ? String(core.readText(P.closed) || '') : '')).split(/\r?\n/).filter((l) => /^\s*\|/.test(l)).map(cells)
+      .map((c) => { const m = /^(.+)-R(\d+)$/.exec(c[0] || ''); return m ? { n: c[0], cid: m[1], no: +m[2], menu: c[1] || '', screen: String(c[2] || '').replace(/\s*\([^()]*\)\s*$/, '') } : null; }).filter(Boolean);
+    const spec = h.specDoc(T), heads = {};
+    const head = (cid) => { if (cid in heads) return heads[cid]; heads[cid] = null; if (spec) for (const f of h.specFiles(T, spec)) { if (path.basename(f.rel, '.md') !== cid) continue; const x = h.screenHead(core.readText(f.abs)); const v = { menu: String(x.fm.path || '').split('>')[0].trim(), title: x.title }; if (!heads[cid] || /^tobe\//.test(f.rel)) heads[cid] = v; } return heads[cid]; };
+    const out = [];
+    for (const r of rows) {
+      const cid = nn(r.cid).trim(), to = cl(r.to), why = cl(r.why) || '연관 항목 찾기';
+      const ti = L.findIndex((l) => { if (!/^\s*\|/.test(l)) return false; const c = cells(l); return (c[2] || '').endsWith('(' + cid + ')') && c[5] === to && /^대기/.test(c[c.length - 1]); });
+      if (ti >= 0) { const c = cells(L[ti]); if (!c[6].includes(why)) { c[6] = why + ', ' + c[6]; L[ti] = '| ' + c.join(' | ') + ' |'; } out.push({ id: c[0], merged: true }); continue; }
+      const same = all.filter((x) => x.cid === cid), hd = head(cid);
+      const menu = (same[0] && same[0].menu) || (hd && hd.menu) || '', title = (same[0] && same[0].screen) || (hd && hd.title) || cid;
+      let mx = 0; for (const x of same) mx = Math.max(mx, x.no || 0);
+      const id = cid + '-R' + String(mx + 1).padStart(2, '0');
+      const line = '| ' + [id, cl(menu), cl(title) + ' (' + cid + ')', cl(r.kind) || '기준 자료 변경', cl(r.now) || '-', to, why, '대기'].join(' | ') + ' |';
+      let at = -1, atMenu = -1, last = -1;
+      L.forEach((l, k) => { if (!/^\s*\|/.test(l) || /^\s*\|[\s:|-]+\|?\s*$/.test(l)) return; last = k; const c = cells(l); if ((c[2] || '').endsWith('(' + cid + ')')) at = k; if (menu && c[1] === menu) atMenu = k; });
+      L.splice((at >= 0 ? at : atMenu >= 0 ? atMenu : last) + 1, 0, line);
+      all.push({ n: id, cid, no: mx + 1, menu, screen: title }); out.push({ id });
+    }
+    core.writeText(P.open, L.join(nl)); core.syncWant();
+    return { ok: true, rows: out };
+  }
+
   // ── POST /api/backlog {action:'exclude', id, reason} — 화면설계서 작업대기에서 반영 대기 항목 제외(2026-12-04) ──
   //  규칙 저장소 reference-rules/pending-changes.md 4절: 상태를 「제외 (날짜, 이유)」로 바꾸고 그 줄을 내용 그대로 pending/open.md → pending/closed.md로 옮긴다
   //  (closed.md에서는 같은 CID의 마지막 줄 다음, 없으면 표 끝). 「대기」 항목만(작업 중은 그 작업에서 정한다). pending/open.md를 쓰는 팀만
   on('POST', '/api/backlog', async ({ req, body, T }) => {
     const b = await body();
-    if (!core.canWrite(req, ['plan'])) throw new Error(core.roMsg('plan'));
+    if (nn(b.action) === 'add') return backlogAdd(req, b, T);
+    if (!core.canWrite(req, ['plan']) && !core.canWrite(req, ['guide'])) throw new Error(core.roMsg('plan'));   // 더하기와 같은 권한(2026-12-14)
     if (nn(b.action) !== 'exclude') throw new Error('알 수 없는 action: ' + nn(b.action));
     const id = nn(b.id).trim(), why = nn(b.reason).replace(/[\r\n|]+/g, ' ').trim().slice(0, 200);
     if (!id) throw new Error('항목 ID가 없습니다.'); if (!why) throw new Error('제외하는 이유를 적어 주세요.');
@@ -1942,7 +1990,8 @@ module.exports = function register(on, h) {
       // 옛 링크로 되돌리지 않기(2026-11-25): 화면이 알던 링크(figmaUrlWas)와 지금 링크가 다르면 그사이 Workbench 작업 페이지 바꾸기 등으로 바뀐 것 — 거절하고 다시 보게 한다
       if (b.figmaUrl != null && b.figmaUrlWas != null && nn(b.figmaUrlWas) !== nn(s.figmaUrl) && nn(b.figmaUrl) !== nn(s.figmaUrl)) throw new Error(`작업 링크가 그사이 다른 곳에서 바뀌었습니다(지금: ${nn(s.figmaUrl) || '없음'}). 칸을 지금 값으로 다시 채웠으니 확인한 뒤 바꿀 때만 다시 누르세요.`);
       // 이미 정한 작업 링크를 바꾸면 작업 페이지가 바뀐다 - Workbench 쓰기 권한이 있어야(2026-12-08 점검: Workbench의 「작업 페이지로」는 막는데 여기는 열려 있었다). 처음 정하기는 그대로
-      if (b.figmaUrl != null && nn(s.figmaUrl) && nn(b.figmaUrl) !== nn(s.figmaUrl) && !core.canWrite(req, ['workbench'])) throw new Error(core.roMsg('workbench') + ' (작업 링크 바꾸기)');
+      // 비우기(시작 안내 [처음부터 다시])는 작업 페이지를 바꾸지 않으니 막지 않는다(2026-12-14)
+      if (b.figmaUrl != null && nn(b.figmaUrl) && nn(s.figmaUrl) && nn(b.figmaUrl) !== nn(s.figmaUrl) && !core.canWrite(req, ['workbench'])) throw new Error(core.roMsg('workbench') + ' (작업 링크 바꾸기)');
       for (const k of ['done', 'user', 'figmaUrl', 'autoAt', 'autoWatch']) if (b[k] != null) s[k] = b[k];
       // 시작 안내에서 고른 방법(2026-11-13): Figma 연결 = plugin | token, Claude 연결 = app | cli
       if (['plugin', 'token'].includes(nn(b.figmaWay))) s.figmaWay = nn(b.figmaWay);
@@ -1990,8 +2039,8 @@ module.exports = function register(on, h) {
         break;
       }
       case 'claude-cli': openClaudeCli(); break;
-      case 'agent-start': startAgent(); break;
-      case 'agent-stop': fs.rmSync(path.join(C.root, 'workbench', '.agent_restart'), { force: true }); core.writeText(path.join(C.root, 'workbench', '.agent_stop'), 'person ' + new Date().toISOString()); break;   // 사람이 멈춤(에이전트가 「중지 (사람)」으로 기록, 업데이트 다시 켜기 표시도 지움)
+      case 'agent-start': if (!core.anyWrite(req)) throw new Error('읽기 권한만 있는 계정은 감시를 켜고 끌 수 없습니다.'); startAgent(); break;
+      case 'agent-stop': if (!core.anyWrite(req)) throw new Error('읽기 권한만 있는 계정은 감시를 켜고 끌 수 없습니다.'); fs.rmSync(path.join(C.root, 'workbench', '.agent_restart'), { force: true }); core.writeText(path.join(C.root, 'workbench', '.agent_stop'), 'person ' + new Date().toISOString()); break;   // 사람이 멈춤(에이전트가 「중지 (사람)」으로 기록, 업데이트 다시 켜기 표시도 지움)
       default: throw new Error('알 수 없는 앱: ' + nn(b.app));
     }
     return { ok: true };
@@ -2114,9 +2163,11 @@ module.exports = function register(on, h) {
       }
       case 'update': {
         const hit = find();
+        // 감시가 맡기면서 먼저 「진행 중」으로 바꾼 요청(claim, 2026-12-14): 그 세션이 규칙대로 「진행 중」을 한 번 더 보내도 거절하지 않는다(10분 안 · 한 번)
+        if (nn(b.status) === '진행 중' && nn(hit.status) === '진행 중' && !b.force && hit.claimAt && !b.claim && Date.now() - (Date.parse(hit.claimAt) || 0) < 600000) { delete hit.claimAt; b.force = true; }
         if (nn(b.status) === '진행 중' && nn(hit.status) === '진행 중' && !b.force) throw new Error(`이미 진행 중인 요청입니다(다른 Claude 세션이 처리 중): ${hit.id}. 이 요청은 건너뛰세요.`);
         // 끝난 요청을 다시 집지 않기(2026-11-13 점검 F6, force로도 안 됨 2026-12-08): 「완료」를 Claude가 「진행 중」으로 바꾸려 하면 거절. 다시 하려면 사람이 Workbench 「다시 진행」(→ 대기)
-        if (nn(b.status) === '진행 중' && nn(hit.status) === '완료') throw new Error(`이미 끝난 요청입니다: ${hit.id}. 이 요청은 건너뛰세요(다시 하려면 Workbench에서 「다시 진행」).`);
+        if (nn(b.status) === '진행 중' && nn(hit.status) === '완료') throw new Error(`이미 끝난 요청입니다: ${hit.id}. 이 요청은 건너뛰세요(다시 하려면 새 요청으로).`);
         // 사람이 멈춘 요청: 「다시 진행」(→ 대기)으로 풀기 전에는 Claude가 진행 중 · 완료로 바꾸지 못한다(멈춘 줄 모르고 이어 하던 세션이 덮어쓰지 않게)
         //  2026-11-17: force로도 넘지 못하고, 멈춤을 푸는 것(→ 대기)은 화면(사람)에서만 — 끊겼다 이어 하던 Claude가 force · 대기로 풀던 구멍을 막음
         if (hit.stopped && nn(hit.status) === '보류') {
@@ -2131,10 +2182,12 @@ module.exports = function register(on, h) {
           hit.frames = fr.slice(0, 12);
         }
         const wasDone = nn(hit.status) === '완료';
-        if (Object.prototype.hasOwnProperty.call(b, 'ask')) hit.ask = b.ask;
+        if (!Object.prototype.hasOwnProperty.call(b, 'ask') && b.note != null && !core.isBrowser(req) && core.askInNote(b.note)) throw new Error('질문(Q○)은 ask.items로 보내세요: [{no, q, table?, options:[{t, rec?, why?, then?}] 2 ~ 6개, note?, basis?}]. note에 질문을 글로 적지 않습니다(docs/claude/requests.md 「요청마다」 4 「질문(ask)」).');
+        if (Object.prototype.hasOwnProperty.call(b, 'ask')) hit.ask = core.askCheck(b.ask, b.note != null ? b.note : hit.note);   // 질문은 ask.items로(틀리면 여기서 거절, 2026-12-14)
         else if (b.status && nn(b.status) !== nn(hit.status)) hit.ask = null;
         // 넘겨 준 요청(2026-12-04): 다른 PC가 이어 받아 처리 중인 요청을 「대기」로 돌리면 두 PC가 같은 요청을 처리한다 - 종료 처리만 된다
         if (nn(b.status) === '대기' && hit.handoff && nn(hit.status) !== '대기') throw new Error(`다른 PC(${nn(hit.handoff.pc) || nn(hit.handoff.by)})가 이어 받은 요청이라 다시 진행할 수 없습니다: ${hit.id}. 끝내려면 「종료 처리」를 쓰세요.`);
+        if (b.claim && nn(b.status) === '진행 중') hit.claimAt = now; else if (b.status) delete hit.claimAt;
         if (b.status) hit.status = nn(b.status);
         // 질문이 남은 「완료」(2026-12-04): 답을 기다리는 요청은 「보류」여야 「답할 것」 · 답 고르기에 나온다(requests-flow.md) - 「보류」로 바꿔 저장
         const askFix = !!(hit.ask && nn(hit.status) === '완료');
@@ -2153,6 +2206,7 @@ module.exports = function register(on, h) {
           }
           hit.note = nt;
         }
+        if (hit.ask && Array.isArray(hit.ask.items) && hit.ask.items.length && (b.note != null || Object.prototype.hasOwnProperty.call(b, 'ask'))) hit.note = core.askMd(hit.note, hit.ask);
         if (askFix && !/질문이 남아 「보류」로/.test(nn(hit.note))) hit.note = (nn(hit.note).replace(/\s+$/, '') + '\n\n(서버: 질문이 남아 「보류」로 저장했습니다 - 답을 받으면 이어 처리합니다.)').trim();
         if (b.text != null && nn(b.text).trim()) hit.text = nn(b.text).trim();
         // 이 요청이 이어 가는 작업 기록 이름(2026-11-18 이어 받기): 다른 PC가 같은 기록을 이어 받으면 서버가 이 요청에 표시한다
@@ -2177,6 +2231,8 @@ module.exports = function register(on, h) {
       }
       case 'answer': {
         const hit = find(); const txt = nn(b.text).trim(); if (!txt) throw new Error('답을 고르거나 입력해 주세요.');
+        // 답할 수 있는 때만(2026-12-14 점검 - 두 탭 · Enter 두 번으로 처리 중인 요청이 「대기」로 돌아갔다). 다른 PC로 보내는 답(handoffTick)과 같은 조건
+        if (!(nn(hit.status) === '보류' || (nn(hit.status) === '완료' && hit.ask)) || hit.stopped) throw new Error(`이미 답했거나 답할 수 없는 상태(「${nn(hit.status)}」)입니다: ${hit.id}. 화면을 새로 고쳐 확인하세요.`);
         const qq = hit.ask ? nn(hit.ask.q) : nn(hit.note);
         hit.replies = core.arr(hit.replies).filter(Boolean).concat([{ at: now, by: nn(b.by), q: qq, text: txt }]);
         hit.ask = null;
@@ -2217,6 +2273,7 @@ module.exports = function register(on, h) {
         if (prev === '진행 중' && hit.startedAt) h.closeRun(hit, now);
         const hm = now.slice(11, 16), who = nn(b.by) || core.meName() || '사람';   // 누가 멈췄는지: 로그인 계정 이름(없으면 시작 안내 이름)
         hit.status = '보류'; hit.ask = null; hit.stopped = { by: who, at: now, was: prev };
+        if (nn(hit.note).trim()) hit.prevNote = { at: nn(hit.updatedAt), text: nn(hit.note) };   // Claude의 마지막 보고를 남긴다(답할 때와 같게, 2026-12-14)
         hit.note = `멈춤 — ${who}가 ${hm}에 멈췄습니다.` + (prev === '진행 중' ? ' 그때까지 Figma에 반영된 것은 그대로입니다.' : '') + ' 다시 하려면 「다시 진행」을 누르세요.';
         hit.updatedAt = now; hit.updatedBy = who;
         if (prev === '진행 중') { try { const cf = path.join(C.root, 'workbench', '.agent_cancel'); const old = String(core.readText(cf) || ''); core.writeText(cf, (old ? old + '\n' : '') + hit.id); } catch (e) {} }
@@ -2256,6 +2313,7 @@ module.exports = function register(on, h) {
         items = [it].concat(items); histFromRequest(it); break;
       }
       case 'delete': {
+        { const d = items.find((i) => i.id === b.id); if (d && nn(d.status) === '진행 중') throw new Error(`처리 중인 요청은 지울 수 없습니다: ${d.id}. 먼저 멈추세요.`); }
         markDeleted(items.find((i) => i.id === b.id)); items = items.filter((i) => i.id !== b.id); histRemove(b.id);
         if (/^R\d+$/.test(nn(b.id))) core.rmGlob(attachDir, (x) => x.startsWith(b.id + '_'));
         break;

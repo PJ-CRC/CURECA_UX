@@ -118,19 +118,7 @@ button{cursor:pointer}
 .dt .ask .af{align-items:flex-end}
 .dt .ask .af textarea{flex:1;min-width:0;box-sizing:border-box;min-height:34px;max-height:180px;resize:none;overflow-y:auto;font-family:inherit;line-height:1.45;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13.5px;color:var(--ink)}
 /* 질문 고르기(2026-12-04, mdview.js picker - Workbench와 같은 모양) */
-.qpick .qblk .qopt{list-style:none;margin:6px 0 0 2.2em;padding-left:0}
-.qpick .qblk .qopt>li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;box-sizing:border-box;width:100%;min-height:30px;margin:0;padding:4px 10px 4px 27px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink-2);font-size:13px;line-height:1.4;font-weight:500;cursor:pointer;position:relative}
-.qpick .qblk .qopt>li .qsub{flex-basis:100%}
-.qpick .qblk .qopt>li::before{content:"";position:absolute;left:10px;top:15px;width:10px;height:10px;margin-top:-6px;border:1.5px solid var(--ink-3);border-radius:50%}
-.qpick .qblk .qopt>li:hover{border-color:var(--ink-3);color:var(--ink)}
-.qpick .qblk .qopt>li.sel{border-color:var(--accent);color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
-.qpick .qblk .qopt>li.sel::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
-.qpick .qblk .qopt>li+li{margin-top:5px}
-.qpick .qblk.qtd .qopt{margin:0;padding:0}
-.qpick .qblk.qc .qopt>li{white-space:nowrap}
-.qpick .qblk .qin{display:block;box-sizing:border-box;resize:none;overflow-y:auto;max-height:180px;font-family:inherit;line-height:1.4;width:100%;min-height:36px;margin-top:6px;padding:8px 10px;border:1px dashed var(--line-2);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
 /* 직접 입력 칸은 선택지 카드와 같은 왼쪽 끝(2026-12-07: 들여쓰기 2.2em이 빈 칸처럼 보였다) */
-.qpick .qblk .qin.on{border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
 .dt .ask .qpk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px dashed color-mix(in srgb,var(--warn) 38%,transparent);font-size:12.5px;color:var(--ink-2)}
 .dt .ask .qpk span{flex:1;min-width:180px}
 .dt .ask .qpk button{min-height:30px;padding:0 12px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer}
@@ -323,6 +311,8 @@ button{cursor:pointer}
     else if (r.handoff) h += '<p class="hoff">' + (r.status === '완료' ? '이어 받아 끝남' : '이어 받음') + ' — ' + esc((r.handoff.by || '다른 작업자') + (r.handoff.pc ? '(' + r.handoff.pc + ')' : '') + '의 ' + (r.handoff.uid || r.handoff.req || '') + '에서 작업 기록 「' + (r.work || '') + '」을 이어서 ' + (r.status === '완료' ? '마쳤습니다.' : '진행합니다.')) + '</p>';
     /* 답할 질문(2026-11-26): 답변은 간략한 보고서라 사람이 할 일을 먼저 */
     var asking = !!(r.ask && r.ask.q), qc = '';   // qc: 질문 고르기 카드 id(이 PC = 요청 ID, 다른 PC = e:항목) - 답할 수 있을 때만
+    /* 질문(ask.items)이 있으면 「고른 답 보내기」 줄을 질문 카드(Claude 답변) 아래에(2026-12-14, Workbench와 같게) */
+    var lateQ = !!(asking && r.ask.items && r.ask.items.length), h0 = h; h = '';
     if (asking) {
       h += '<div class="ask"><div class="aq">' + window.WBMD.view(r.ask.q) + '</div>';
       if (r.rid) {
@@ -343,6 +333,7 @@ button{cursor:pointer}
       } else h += '<p class="none">다른 PC(' + esc(r.pc || '') + ')의 요청이라 그 PC에서 답하거나, 아래 「이어서 진행」으로 이 PC에서 이어 받을 수 있습니다.</p>';
       h += '</div>';
     }
+    var askH = h; h = h0 + (lateQ ? '' : askH);
     /* 종료 처리(2026-12-03): 「보류」 · 「대기」 요청을 답 없이 닫는다. 이 PC 요청은 바로, 다른 PC 요청은 답처럼 그 PC로 보낸다 */
     if (r.isReq !== false && (r.rid || r.entry) && (r.status === '보류' || r.status === '대기') && !sentE[r.entry]) {
       h += '<p class="close-bar w-only"><button type="button" class="btn-close" ' + (r.rid ? 'data-close="' + esc(r.rid) + '"' : 'data-rclose="' + esc(r.entry) + '"') + '>종료 처리</button>' +
@@ -351,6 +342,7 @@ button{cursor:pointer}
     /* 답한 뒤(2026-12-04): 서버가 앞 보고를 prevNote로 남긴다 - 「아직 답변이 없습니다」 대신 이어 처리 대기 + 앞 보고 접어 두기 */
     var pv = !r.note && r.prevNote && r.prevNote.text && (r.status === '대기' || r.status === '진행 중');
     h += '<h3>Claude 답변</h3>' + (r.note ? '<div class="ans">' + (r.status === '보류' || asking ? window.WBMD.card(window.WBMD.note(r.note)) : window.WBMD.note(r.note)) + '</div>' : '<p class="none">' + (pv ? (r.status === '대기' ? '답을 받아 이어서 처리 대기' : '답을 받아 이어서 처리하고 있습니다…') : '아직 답변이 없습니다.') + '</p>');
+    if (lateQ) h += askH;
     if (pv) h += '<details class="raw"><summary>앞 보고 · ' + esc(fmt(r.prevNote.at)) + ' Claude 답변</summary><div class="rb"><div class="rx">' + window.WBMD.note(r.prevNote.text) + '</div></div></details>';
     var rawMd = function(s){ return esc(s).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<code>$1</code>'); };   // 원래 답변의 **굵게** · `코드`만 모양으로(나머지는 글 그대로)
     /* 「자세히」(2026-11-18): Claude가 그 차례에 남긴 원래 답변 전체(최근 것이 위). Workbench와 같은 값 */
@@ -437,7 +429,7 @@ button{cursor:pointer}
     busy['e:' + entry] = 1;
     if (b) b.disabled = true;
     return fetch('/api/answers', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({entry:entry, text:text, resolve:!!resolve, by:me()})})
-      .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); busy['e:' + entry] = 0; sentE[entry] = 1; delete drafts['e:' + entry]; QP.clear('e:' + entry); render(); })
+      .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); busy['e:' + entry] = 0; sentE[entry] = Date.now(); delete drafts['e:' + entry]; QP.clear('e:' + entry); render(); })
       .catch(function(err){ busy['e:' + entry] = 0; if (b) b.disabled = false; WB.alert('답 보내기 실패\n' + err.message); });
   }
   function me(){ return window.WB_ME && window.WB_ME.user ? window.WB_ME.user.name : ''; }
@@ -508,7 +500,7 @@ button{cursor:pointer}
       cl.disabled = true;
       (lid ? reqPost({action:'close', id:lid, reason:why}).then(function(){ done(); })
         : fetch('/api/answers', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({entry:rid2, close:true, reason:why, by:me()})})
-            .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); sentE[rid2] = 1; render(); }))
+            .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); sentE[rid2] = Date.now(); render(); }))
         .catch(function(err){ cl.disabled = false; WB.alert('종료 처리하지 못했습니다\n' + err.message); });
       return;
     }
@@ -567,7 +559,9 @@ button{cursor:pointer}
       // 보낸 답(2026-12-04): 그 PC가 아직 가져가지 않은 답이 있으면(sent) 새로 고친 뒤에도 답 칸을 잠근다
       fetch('/api/asks', {cache:'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {items:[]}; })
     ]).then(function(d){
-      var sg = ''; (d[2].items || []).forEach(function(a){ if (a.sent && a.entry && !sentE[a.entry]) { sentE[a.entry] = 1; sg = 'x'; } }); if (sg) sig = '';
+      /* 보낸 답이 전해지면(서버가 더 「보냄」으로 알리지 않으면) 다시 답할 수 있게 푼다(2026-12-14 - 그 PC가 새 질문을 해도 새로 고칠 때까지 답할 수 없었다) */
+      var sg = '', sentNow = {}; (d[2].items || []).forEach(function(a){ if (a.sent && a.entry) { sentNow[a.entry] = 1; if (!sentE[a.entry]) { sentE[a.entry] = Date.now(); sg = 'x'; } } });
+      Object.keys(sentE).forEach(function(k){ if (!sentNow[k] && Date.now() - sentE[k] > 120000) { delete sentE[k]; sg = 'x'; } }); if (sg) sig = '';
       setSrv(true); setSync(d[1]); window.HIST_SLUG = d[1].pcSlug || '';
       /* 팀(v0.13.0): 「내 작업 요청」도 지금 보는 팀 것만(예전 요청 = CURECA). 이력은 서버가 이미 그 팀 것만 준다 */
       if (d[1].team) d[0].items = (d[0].items || []).filter(function(r){ return (r.team || 'cureca') === d[1].team; });

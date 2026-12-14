@@ -997,6 +997,14 @@ on('GET', '/api/guides/gitlog', ({ q, T }) => {
     }
     delete it.revs;
   }
+  /* 자동 기록(policy.js, 원본이 커밋된 뒤 따로 남김)이 있는 원본 변경도 뺀다(2026-12-14 점검 - 「직접 수정」과 「수정(자동 기록)」 두 번 보였다).
+     같은 원본 파일 · 커밋 시각 15분 안의 auto 수정본이면 같은 수정 */
+  const autoOf = {};
+  const autos = (doc) => { if (autoOf[doc]) return autoOf[doc]; const out = autoOf[doc] = []; const dd = path.join(T.guideRoot, doc), m = core.readJson(path.join(dd, 'meta.json')); if (!m) return out;
+    let fl = []; try { fl = fs.readdirSync(path.join(dd, 'rev')).filter((f) => /\.json$/.test(f) && !/\.check-/.test(f)); } catch (e) {}
+    for (const f of fl) { const j = core.readJson(path.join(dd, 'rev', f)); if (j && j.auto) out.push({ orig: path.relative(T.guideRoot, origPath(dd, m, String(j.file || ''))).replace(/\\/g, '/'), at: Date.parse(j.at) || 0 }); }
+    return out; };
+  for (const it of items) { const t = Date.parse(it.at) || 0; it.files = it.files.filter((x) => !autos(x.path.split('/')[0]).some((r) => r.orig === x.path && Math.abs(r.at - t) < 15 * 60000)); }
   return { items: items.filter((x) => x.files.length), root: ".history/" + gp, since };   // root: 화면에 전체 경로로 보이게(2026-11-16)
 });
 on('GET', '/api/guides/gitfile', ({ q, T, res, send }) => {

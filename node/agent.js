@@ -129,6 +129,26 @@ async function holdOnModel(ids, model, why) {
   }
   return done;
 }
+/* 처리를 맡길 때 감시가 먼저 「진행 중」으로(2026-12-14 R032): Claude가 켜져 규칙 문서를 읽고 직접 바꾸기까지 30 ~ 50초 「대기」로 보였다.
+   요청(PENDING · RESUME)의 첫 번째만(Claude가 한 개씩 차례로 처리하므로 뒤 요청은 Claude가 그 차례에 바꾼다) - 바꾼 ID는 메시지에 적어 Claude가 다시 「진행 중」을 보내지 않게 한다(보내면 「이미 진행 중」으로 거절돼 건너뛴다) */
+// 감시가 「진행 중」으로 바꾸기 전의 note(2026-12-14 점검): 나눠서 이어 가기 · 사용 한도로 멈춤 등 「대기」로 돌릴 때 남긴 이어 갈 곳이 바뀌기 전 것을 Claude에게 넘긴다
+const CLAIM_NOTE = {};
+async function claimReqs(out) {
+  const ids = [];
+  for (const k of ['PENDING', 'RESUME']) { const m = new RegExp('^' + k + ' (.+)$', 'm').exec(out); if (m) ids.push(...m[1].split(',').map((s) => s.trim()).filter(Boolean)); }
+  const done = [];
+  for (const id of ids.slice(0, 1)) {
+    try {
+      { const was = ((readJson(path.join(WB, 'edit_requests.json')) || {}).items || []).find((x) => x && x.id === id); if (was && was.status === '대기' && was.note) CLAIM_NOTE[id] = String(was.note); else delete CLAIM_NOTE[id]; }
+      const r = await fetch(`http://127.0.0.1:${PORT}/api/requests`, { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify({ action: 'update', id, status: '진행 중', by: 'Claude', claim: true, note: 'Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중' }) });
+      if (r.ok) done.push(id); else log(`시작 표시 ${id} 건너뜀: ${r.status} ${(await r.text()).slice(0, 120)}`);
+    } catch (e) { log(`시작 표시 ${id} 실패: ${e.message}`); }
+  }
+  return done;
+}
+function claimHint(ids) {
+  return ids.length ? `\n[감시가 ${ids.join(', ')}을(를) 이미 「진행 중」으로 바꿔 두었다] 이 요청은 「진행 중」 update를 다시 보내지 말고(「이미 진행 중」으로 거절된다) 바로 처리를 시작한다. 지금 하는 일은 status 없이 note로만 적는다(requests.md 「요청마다」 1).` : '';
+}
 // 같은 오류로 계속 처리하지 못한 요청 · 작업을 멈춘다(2026-12-04): 요청은 「보류」, 작업은 「실패」
 async function holdOnRepeat(ids, why) {
   const done = [];
@@ -413,13 +433,13 @@ function details(out) {
         images: (r.images || []).length ? r.images.map((m) => Object.assign({ file: m.file, name: m.name }, m.text ? { text: m.text } : {})) : undefined,   // text: Office 첨부에서 서버가 뽑아 둔 글(이것을 읽는다)
         marks: (r.marks || []).length ? r.marks : undefined, shotAt: r.shotAt || undefined, fixRows: (r.fixRows || []).length ? r.fixRows : undefined,
         replies: (r.replies || []).length ? r.replies.slice(-3).map((x) => ({ at: x.at, by: x.by, q: cut(x.q, 400), text: cut(x.text, 1500) })) : undefined,
-        note: r.status === '대기' && r.note ? cut(r.note, 1500) : undefined };
+        note: r.status === '대기' && r.note ? cut(r.note, 1500) : CLAIM_NOTE[r.id] ? cut(CLAIM_NOTE[r.id], 1500) : undefined };
       lines.push(JSON.stringify(o));
     }
   }
   if (jb.length) {
     const items = ((readJson(path.join(WB, 'jobs.json')) || {}).items || []).filter(Boolean);
-    for (const id of jb) { const j = items.find((x) => x.id === id); if (j) lines.push(cut(JSON.stringify(j), 4000)); }
+    for (const id of jb) { const j = items.find((x) => x.id === id); if (j) lines.push(cut(JSON.stringify(j), 20000)); }   // 화면이 많은 작업(frames)이 4000자에서 잘려 다시 조회하지 말라는 지시와 부딪혔다(2026-12-14)
   }
   return lines.length ? '\n[요청 · 작업 내용 — 감시가 지금 파일에서 읽은 것. 처리를 시작할 때 다시 조회하지 말고 바로 쓴다]\n' + lines.join('\n') + '\n' : '';
 }
@@ -558,6 +578,7 @@ function scan() {
   const q = readJson(path.join(WB, 'jobs.json'));
   if (q) {
     let todo = (q.items || []).filter((x) => x && x.status === '대기' && x.kind !== 'text' && x.kind !== 'fill' && x.kind !== 'transfer' && (x.kind !== 'capture' || (!x.auto && Date.now() - (T(x.createdAt) || Date.now()) >= 20000)));
+    todo = order(todo);   // 오래된 작업부터(2026-12-14 - jobs.json은 새것이 앞이라 새 작업부터 처리했다)
     if (!pick && todo.length) pick = todo[0];
     if (pick) todo = todo.filter((x) => runOf(x) === runOf(pick));
     if (todo.length) out.push('JOBS ' + todo.map((x) => x.id).join(','));
@@ -719,11 +740,12 @@ async function main() {
     if (!S) { save('error', 'Claude 세션을 띄우지 못했습니다. 기록: workbench/.agent.log'); await sleep(30000); continue; }
     S.turnIds = out.match(/\b[RJ]\d{3,}\b/g) || [];
     if (!S.turns) agentEv(S.turnIds, 'session');
-    const turnStart = noteSnap(S.turnIds);
     St.ids = S.turnIds.slice(); St.act = now(); St.tool = '';
     const mTxt = (model ? ' · 모델 ' + model : '') + (effort ? ' · 강도 ' + effort : '');
     save('working', '처리 중: ' + out.split('\n').join(' · ') + mTxt + usTxt); log((cont ? '처리 시작(같은 세션에 이어서 계속): ' : resume ? '처리 시작(같은 세션에 답 보냄): ' : '처리 시작: ') + out + mTxt + usTxt);
-    let r = await sendTurn((cont ? makeCont(out) : resume ? makeResume(out) : makePrompt(out)) + await pluginHint(out));
+    const claimed = await claimReqs(out);
+    const turnStart = noteSnap(S.turnIds);   // 감시가 「진행 중」으로 바꾼 뒤에 찍는다(전에 찍으면 그 변경 때문에 늘 「진척 있음」이 되어 되풀이 막기가 안 걸렸다, 2026-12-14)
+    let r = await sendTurn((cont ? makeCont(out) : resume ? makeResume(out) : makePrompt(out)) + claimHint(claimed) + await pluginHint(out));
     log(`처리 끝 (ok ${r.ok}${r.ms ? ', ' + Math.round(r.ms / 1000) + '초' : ''})\n${r.text}`);
     if (r.ok && !r.cancelled && !r.dead) await saveRaw(S.turnIds || [], r.text);
     // 뒤에서 도는 서브에이전트를 두고 끝낸 차례(2026-12-02, WBAH-R018): 세션을 닫으면 서브에이전트도 꺼져 그리던 것이 사라지고

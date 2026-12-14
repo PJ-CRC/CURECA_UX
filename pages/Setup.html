@@ -618,7 +618,7 @@ a{color:var(--accent)}
       /* 2026-12-04: 로그인한 PC는 이름 칸이 잠겨(appnav) 다시 넣을 수 없으니 계정 이름은 남긴다 */
       var keep = window.WB_ME && WB_ME.user ? String(WB_ME.user.name || '') : '';
       $('userName').value = keep; $('figUrl').value = ''; opened = false; S.autoRan = false;
-      save({ done: false, user: keep, figmaUrl: '', checks: {}, autoAt: '' });
+      save({ done: false, user: keep, figmaUrl: '', checks: {}, autoAt: '' }).catch(function(e){ WB.alert('되돌리지 못했습니다: ' + e.message); });
     });
   };
 

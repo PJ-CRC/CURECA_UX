@@ -62,7 +62,7 @@
     return { n: n, q: q, opts: opts, note: '' };
   }
   function mdQHtml(no, qq){
-    return '<p class="hang qh"><b class="no">' + esc(mdNo(no)) + '</b>' + mdInline(qq.q) + '</p>' +
+    return '<p class="hang qh"><b class="no">' + esc(mdNo(no)) + '</b>' + mdInline(qq.q) + '</p>' + (qq.tbl || '') +
       '<ul class="qopt">' + qq.opts.map(function(o){ return '<li' + (o.rec ? ' class="rec"' : '') + ' data-v="' + esc(o.t) + '">' + mdInline(o.t) + (o.rec ? '<span class="recb">추천</span>' : '') + (o.sub ? ' <span class="qsub">' + mdInline(o.sub) + '</span>' : '') + (o.why ? ' <span class="qsub qwhy">추천 이유: ' + mdInline(o.why) + '</span>' : '') + '</li>'; }).join('') + '</ul>' +
       (qq.note ? '<p class="qnote">' + mdInline(qq.note) + '</p>' : '') +
       (qq.basis ? '<p class="qbasis">' + mdInline(qq.basis) + '</p>' : '');
@@ -148,7 +148,15 @@
         html += '<div class="mt"><table>' + body.map(function(r, k){ var tg = k === 0 && hasH ? 'th' : 'td', cs = cells(r); return '<tr>' + cs.map(function(c, x){ if (dropR && x === ri) return ''; return '<' + tg + (tg === 'th' && x === ci && dropR ? ' class="qth"' : '') + '>' + (tg === 'td' && x === ci ? (qTd(cs[0], c, ri >= 0 ? cs[ri] : '') || mdInline(c)) : mdInline(c)) + '</' + tg + '>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
         continue;
       }
-      var qp = !lists.length && /^(Q\d{1,3}[.:]?)\s+(.+)$/.exec(t), ql = qp && !mdQ(qp[2]) ? qLook(L, i + 1, 0) : null;
+      var qp = !lists.length && /^(Q\d{1,3}[.:]?)\s+(.+)$/.exec(t), ql = qp && !mdQ(qp[2]) ? qLook(L, i + 1, 0) : null, qtbl = '';
+      /* 질문 줄과 고를 값 사이에 표가 낀 질문(2026-12-14 R032 Q8: 「Q8 질문」 → 빈 줄 → 표 → 빈 줄 → 「  - 값」): 예전에는 표에서 끊겨 고르기 버튼이 없었다. 표는 질문 아래에 그대로 보인다 */
+      if (qp && !ql && !mdQ(qp[2])) {
+        var tj = i + 1; while (tj < L.length && !L[tj].trim()) tj++;
+        if (tj < L.length && /^\|.*\|$/.test(L[tj].trim())) {
+          var t0 = tj; while (tj < L.length && /^\|.*\|$/.test(L[tj].trim())) tj++; var t1 = tj; while (tj < L.length && !L[tj].trim()) tj++;
+          var ql3 = qLook(L, tj, 0); if (ql3) { var sv = qSec; qtbl = mdView(L.slice(t0, t1).join('\n')); qSec = sv; ql3.n += tj - (i + 1); ql = ql3; }
+        }
+      }
       if (ql) {   // 「Q1 질문」 줄 + 고를 값 줄(+ 들여 쓴 근거 한 줄)
         endAll(); i += ql.n; var qnote = '', qbasis = '';
         /* 값 줄 아래 2칸 들여 쓴 줄(2026-12-03 여러 줄): 「근거: …」는 맨 끝 작은 글씨(qbasis), 그 밖은 왜 묻는지(qnote, 카드에서는 질문 바로 아래에 보임) */
@@ -156,7 +164,7 @@
           var nl = L[++i].trim();
           if (/^근거\s*[:：]/.test(nl)) qbasis = qbasis ? qbasis + ' ' + nl.replace(/^근거\s*[:：]\s*/, '') : nl; else qnote = qnote ? qnote + ' ' + nl : nl;
         }
-        html += qBlk(qp[1], { q: qp[2], opts: ql.opts, note: qnote, basis: qbasis }); continue;
+        html += qBlk(qp[1], { q: qp[2], opts: ql.opts, note: qnote, basis: qbasis, tbl: qtbl }); continue;
       }
       var lm = /^(\s*)([-*•·]|\d+[.)])\s+(.*)$/.exec(l);
       if (lm) {
