@@ -2,8 +2,8 @@
   "id": "brex-06_R032",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-14T11:16:03+09:00",
+  "status": "보류",
+  "at": "2026-12-14T11:17:51+09:00",
   "createdAt": "2026-12-14T10:51:42+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -18,13 +18,17 @@
   "type": "화면설계 작업 · 1단계 시작",
   "layout": "",
   "text": "화면설계서 작업대기 · Inventory · TI-IVT-06-T Inventory Usage History의 반영 대기 1항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n- TI-IVT-06-T-R01 [기준 자료 변경] 변경 전: 개수 표기 Items {N} + 노출 개수 Dropdown 「10 items」 (Items 오른쪽) → 변경 후: 노출 개수 Dropdown(숫자만, Default 10 · 10/30/50/100)을 왼쪽에 두고 「{N} of {M} Items」 한 줄. 디스크립션 · MD 표기 같이 (근거: Common UX COMM-5-g (2026-12-11 Test Order Tobe · UI 문구 대조로 수정))",
-  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중\n\n작업 기준: basis 2026-12-14 11:11 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "케이스 1 · 4단계 · 20261214-최고관리자-inventory-usage-count - Q7 답대로 Module-Unit 라벨을 뺐고, UX 확정 뒤 화면이 바뀌어 UX 확정을 한 번 더 여쭙니다. Q8은 답이 빠져 다시 묻습니다.\n\n**[답해 주실 것]**\nQ8 Inventory Usage History (TI-IVT-06-T) #3 [Export] Alert 두 개의 메인 문구 끝에 마침표를 찍을까요?\n\n| 화면 (CID) · 자리 | 화면 글자 | 언어셋 DB 글자 | 규칙대로 |\n| --- | --- | --- | --- |\n| TI-IVT-06-T · Alert_054 메인 | No data to export | No data to export (LID-IVT-152 · AI 번역) | No data to export. |\n| TI-IVT-06-T · Alert_053 메인 | Export failed | Export failed (LID-IVT-154 · AI 번역) | Export failed. |\n\n  - 규칙대로 (마침표 찍음) (추천, Common UX 4장 「Alert · Confirm의 메인 · 서브 문구는 마침표」 · Alert 카탈로그 글자와 같음)\n      고르면: 화면 MD의 Alert 글자를 No data to export. · Export failed.로 고치고, 완료 때 언어셋 두 줄 표기를 같게 고칩니다(L-IOS도 같은 줄을 씀).\n  - 지금 그대로 (마침표 없음)\n      고르면: 화면 · 언어셋은 그대로 두고, Alert 카탈로그(마침표 있음)와 다르게 남습니다.\n  지난 답에 이 질문의 답이 없었습니다.\n  근거: TI-IVT-06-T Alert · Confirm · Toast 표, alert/alert-catalog.csv Alert_053 · Alert_054\nQ9 최종으로 UX 확정을 다시 할까요?\n  - UX 확정함\n      고르면: UX 확정 날짜를 오늘로 고쳐 적고 4단계를 닫은 뒤 5단계 완료로 갑니다.\n  - 아직 (검토 더 받음)\n      고르면: 지금 그대로 두고 검토 질의를 기다립니다.\n  UX 확정 뒤 Module-Unit 라벨을 빼서 규칙대로 다시 여쭙니다. 남은 확인 항목은 없습니다(Q8 빼고).\nQ10 기계 검사를 한 번 더 할까요? (Q9가 UX 확정함일 때만)\n  - 검사함\n      고르면: 이번에 고친 검색 영역 · 패널 #1을 3단계 기계 검사로 다시 봅니다.\n  - 하지 않음\n      고르면: 검사 없이 넘어갑니다.\n  지난 기계 검사 뒤에 라벨 하나를 뺐습니다.\n\n**[한 일]**\n- Inventory Usage History (TI-IVT-06-T) #1: Module-Unit 라벨을 빼고 Select a module 칸만 둠 (Q7 답, 변경 확인 C2 맞음)\n  - 화면 MD: 디스크립션 #1에 빨간 줄 「라벨 없이 Select a module 칸만 노출」, 화면 예시 글자 · 화면 표기 글자 표에서 Module-Unit 뺌\n  - Figma: Combine Dropdown 라벨 끔(칸 너비는 그대로라 다른 칸 자리 그대로), 패널 #1 빨간 줄, 패널이 길어져 기획 프레임 높이 1116 → 1140 · 복제본 · 섹션 맞춤\n- 언어셋: Module-Unit(LID-IVT-150)은 오늘 이미 지워져 완료 때 할 일 없음\n- L-IOS 화면은 Q3 답처럼 이번 작업 대상이 아니라 고치지 않았습니다\n- UI 작업은 대상 아님 그대로 둡니다(UI는 이미 라벨이 없음)\n\n규칙 점검: 4단계 절차 공통 수정 순서(변경 확인 줄 → 화면 MD → Figma) · 절차 3 「UX 확정 뒤에 고칠 때」대로 UX 확정 다시 물음, 빠진 Q8은 추천값으로 정하지 않고 다시 물음. 화면 나눠 그리기 해당 없음(1개)\n\n작업 기준: basis 2026-12-14 11:11 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q8 ~ Q10에 답해 주세요",
+    "options": [],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-14T10:57:45+09:00",
