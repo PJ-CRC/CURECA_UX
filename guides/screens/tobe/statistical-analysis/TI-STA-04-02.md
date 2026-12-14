@@ -144,12 +144,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Export | 화면 4 | LID-EVT-023 |
 | Unit : USD | 화면 2 | LID-STA-030 |
 | Product | 화면 2-1 | LID-RUN-023 |
-| Key Metrics | 화면 5 | |
+| Key Metrics | 화면 5 | LID-STA-070 |
 | Test Count | 화면 5 | LID-STA-002 |
 | Test Ratio | 화면 5 | LID-STA-003 |
 | Test TAT | 화면 5 | LID-STA-004 |
 | Test Cost | 화면 5 | LID-STA-005 |
-| Filter Options | 화면 5 | |
+| Filter Options | 화면 5 | LID-STA-071 |
 | Date Range | 화면 5-1 | LID-STA-016 |
 | Daily | 화면 5-1 | LID-STA-017 |
 | Monthly | 화면 5-1 | LID-STA-018 |

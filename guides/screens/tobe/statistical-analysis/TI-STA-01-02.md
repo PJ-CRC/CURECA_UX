@@ -149,11 +149,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Total | 화면 1 · 화면 2-3 | LID-SPT-023 |
 | Unit : count | 화면 2 | LID-STA-008 |
 | Product | 화면 2-1 · 화면 5-2 | LID-RUN-023 |
-| Key Metrics | 화면 5 | |
+| Key Metrics | 화면 5 | LID-STA-070 |
 | Test Ratio | 화면 5 | LID-STA-003 |
 | Test TAT | 화면 5 | LID-STA-004 |
 | Test Cost | 화면 5 | LID-STA-005 |
-| Filter Options | 화면 5 | |
+| Filter Options | 화면 5 | LID-STA-071 |
 | Date Range | 화면 5-1 | LID-STA-016 |
 | Daily | 화면 5-1 | LID-STA-017 |
 | Monthly | 화면 5-1 | LID-STA-018 |

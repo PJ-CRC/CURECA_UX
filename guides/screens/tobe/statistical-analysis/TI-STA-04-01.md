@@ -225,12 +225,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Test Cost (Average) | 화면 1 · 케이스 Case 1-1 | LID-STA-029 |
 | Export | 화면 5 | LID-EVT-023 |
 | Unit : USD | 화면 3-2 | LID-STA-030 |
-| Key Metrics | 화면 6 | |
+| Key Metrics | 화면 6 | LID-STA-070 |
 | Test Count | 화면 6 | LID-STA-002 |
 | Test Ratio | 화면 6 | LID-STA-003 |
 | Test TAT | 화면 6 | LID-STA-004 |
 | Test Cost | 화면 6 | LID-STA-005 |
-| Filter Options | 화면 6 | |
+| Filter Options | 화면 6 | LID-STA-071 |
 | Date Range | 화면 6-1 | LID-STA-016 |
 | Daily | 화면 6-1 | LID-STA-017 |
 | Monthly | 화면 6-1 | LID-STA-018 |
