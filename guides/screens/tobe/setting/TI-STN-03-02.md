@@ -181,7 +181,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Usage | 화면 5-2 | LID-STN-008 |
 | Modified Date/Time | 화면 5-4 | LID-STN-010 |
 | Copy | 화면 5-5 | LID-STN-011 |
-| Details | 화면 5-6 · 케이스 Case 1-1 | |
+| Details | 화면 5-6 · 케이스 Case 1-1 |LID-STN-012 |
 | SG protocol | 화면 5-1 | LID-STN-013 |
 | Applied | 화면 5-2 | LID-STN-014 |
 | No results found. | 케이스 Case 1-1 | LID-STN-015 |
