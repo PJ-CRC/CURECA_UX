@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261214-211232",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-14T21:12:32+09:00",
+  "from": "2026-12-14T20:18:30+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "이번에 'SA_Test Analytics' 화면 하자 https://www.figma.com/design/etCQFF3CTf1EA6C79d4BB…",
+  "turns": 13,
+  "models": {
+    "claude-opus-5-5": 96
+  },
+  "calls": 96,
+  "input": 214,
+  "cacheWrite": 1005732,
+  "cacheRead": 79609626,
+  "output": 106022,
+  "total": 80721594,
+  "usd": 26.0891
+}
