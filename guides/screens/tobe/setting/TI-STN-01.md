@@ -117,6 +117,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 
 **6-2  Allow Protocol Changes Before Test(Switch)**
 - Default : On
+- 표기 : Switch 안에 현재 값 On / Off 노출
 - 동작
   - 선택 시 Switch 비활성화
   - Off이면 Run 준비의 Check Test Protocol 단계(Run Preparation Step 2)를 건너뛰고 Protocol Setting에서 Apply한 Protocol 적용

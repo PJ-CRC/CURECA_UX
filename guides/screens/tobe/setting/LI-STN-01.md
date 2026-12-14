@@ -97,6 +97,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 
 **8-2  <span style="color:red">Allow Protocol Changes Before Test(Switch)</span>**
 - <span style="color:red">Default : On</span>
+- 표기 : Switch 안에 현재 값 On / Off 노출
 - <span style="color:red">Off이면 Run 준비의 Check Test Protocol 단계(Run Preparation Step 2)를 건너뛰고 Protocol Setting에서 Apply한 Protocol 적용</span>
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-TST-001
