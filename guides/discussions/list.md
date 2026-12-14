@@ -1,6 +1,6 @@
 # 논의 리스트
 
-> 항목 머리말에서 다시 만드는 보기입니다. 손으로 고치지 않습니다(`node/ds-list.js`). 마지막으로 만든 날: 2026-12-11
+> 항목 머리말에서 다시 만드는 보기입니다. 손으로 고치지 않습니다(`node/ds-list.js`). 마지막으로 만든 날: 2026-12-14
 
 각 줄: ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태
 
@@ -17,15 +17,11 @@
 
 ## 3. 논의 중 · 내부
 
-| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
-| --- | --- | --- | --- | --- | --- | --- |
+없음
 
 ## 4. 결정 · 작업 중
 
-| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
-| --- | --- | --- | --- | --- | --- | --- |
-| [DS-0063](DS-0063.md) | POL-STA-003 Test Analytics Legend 구분을 지표마다 나눔 (Test Cost는 Product만, Test TAT는 Legend 없음) | 내부 | POL-STA-003 | TI-STA-01-01, TI-STA-01-02, TI-STA-02-01, TI-STA-02-02, TI-STA-03-01, TI-STA-03-02, TI-STA-04-01, TI-STA-04-02 | 2026-12-11 | 결정 |
-| [DS-0064](DS-0064.md) | POL-SMP-002 cids에 Test TAT 화면(TI-STA-03-01 · TI-STA-03-02)을 더함 | 내부 | POL-SMP-002, POL-STA-004 | TI-STA-03-01, TI-STA-03-02 | 2026-12-11 | 결정 |
+없음
 
 ## 5. 보류
 
@@ -47,6 +43,8 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [DS-0064](DS-0064.md) | POL-SMP-002 cids에 Test TAT 화면(TI-STA-03-01 · TI-STA-03-02)을 더함 | 내부 | POL-SMP-002, POL-STA-004 | TI-STA-03-01, TI-STA-03-02 | 2026-12-11 | 종료 |
+| [DS-0063](DS-0063.md) | POL-STA-003 Test Analytics Legend 구분을 지표마다 나눔 (Test Cost는 Product만, Test TAT는 Legend 없음) | 내부 | POL-STA-003 | TI-STA-01-01, TI-STA-01-02, TI-STA-02-01, TI-STA-02-02, TI-STA-03-01, TI-STA-03-02, TI-STA-04-01, TI-STA-04-02 | 2026-12-11 | 종료 |
 | [DS-0062](DS-0062.md) | POL-STA-006 규칙 3이 가리키는 POL-STA-001 규칙 번호를 2에서 3으로 고침 | 내부 | POL-STA-006, POL-STA-001 | TI-STA-06-01, TI-STA-06-02 | 2026-12-10 | 종료 |
 | [DS-0061](DS-0061.md) | Usage & Cost Trend 산출 기준(한 줄 단위)에 Unit을 넣어 POL-INV-006 Usage History 기준과 맞춤 | 내부 | POL-STA-006, POL-INV-006 | TI-STA-07-01, TI-STA-07-02 | 2026-12-10 | 종료 |
 | [DS-0060](DS-0060.md) | SMTP Setting에서 Use SMTP Feature를 Enable에서 Disable로 바꾼 것도 변경으로 보고 [Save]로 저장함 | 내부 | POL-SYS-003 | TI-STN-06 | 2026-12-09 | 종료 |
