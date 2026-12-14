@@ -3,12 +3,13 @@
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
 - Alert · Confirm · Toast와 MS(Material Setup) Alert · Confirm · Toast의 제목 · 부제 · 버튼 글자 (2026-12-14, R037 하승현 요청). 기준은 Figma 「Alert / Confirm」 페이지 6개 섹션 = `alert/` 카탈로그(`alert-catalog.csv` · `alert-catalog-ms.csv` · `toast-catalog.csv` · `toast-catalog-ms.csv`). 사용 여부가 「삭제」(Figma 취소선)인 번호는 넣지 않음
-- **제목 · 부제 Language ID는 팝업 단위**(2026-12-14, R040 하승현 결정): 상위 ID = 카탈로그 번호(`Alert_001`), 하위 ID = `LID-{섹션 글자 3}-{카탈로그 번호 세 자리}-{T|S}`(T 제목 · S 부제, 예: `LID-ALT-001-T` · `LID-ALT-001-S`). 섹션 글자: Alert `ALT` · Confirm `CFM` · Toast `TST` · MS Alert `MSA` · MS Confirm `MSC` · MS Toast `MST`
-  - 문장 전체가 다른 팝업의 제목 또는 부제와 같으면 새 ID를 만들지 않고 먼저 나온 팝업의 ID를 `ref`로 다시 씀(팝업마다 한 줄). 「먼저」는 섹션 순서(Alert → Confirm → Toast → MS Alert → MS Confirm → MS Toast) · 번호 순서. ref로 쓰이는 줄은 원래 팝업이 지워져도 `사용`으로 두고, 지운 번호는 다시 쓰지 않음
-  - 다른 메뉴 파일에 같은 글자가 있어도 메뉴 ID를 `ref`로 쓰지 않고 팝업 ID를 줌(번역 · 검증 상태는 그 메뉴 줄 그대로 복사, 비고에 `같은 글자: LID-…`). README 「같은 글자는 한 ID」의 예외
-- **버튼**: 공통 D. 버튼(`LID-COM-BTN-…`)이나 다른 메뉴 줄을 `ref`로 다시 씀. 팝업에서만 쓰던 버튼(Leave · Exit Program · Overwrite · Activate · Deactivate · Continue · Discard · Proceed)은 R040에서 공통 D에 더함(`LID-COM-BTN-020 ~ 027`), Log Out은 공통 `LID-COM-MEN-042`
-- **CID 칸은 화면 CID가 아니라 카탈로그 번호**(`Alert_001` 등)입니다. 그 번호를 부르는 화면은 카탈로그의 「사용 화면」 칸에 있습니다. 비고에는 번호와 자리(제목 · 부제 · 버튼)를 적음
-- 행 257개 (새 줄 225 · ref 32), 사용 257 · 삭제 0. R037에서 만든 `LID-ALT-001 ~ 218`은 R040에서 위 체계로 바뀜(옛 ID → 새 ID는 `db/history.md` 항목 이력 `변경 (ID 변경)` 줄)
+- **Alert · Confirm · Toast 팝업(MS 포함)은 언어셋 규칙을 따르지 않고 이 파일의 별도 규칙으로 관리**(2026-12-14, R041 하승현 정정). README 「고치는 법」 「더함」의 「같은 글자는 한 ID(`ref`)」와 공통 「참조 시트」를 이 파일에는 쓰지 않음
+- **Language ID = 팝업 단위 · 6개 섹션 체계**(R040 · R041): 상위 ID = 카탈로그 번호(`Alert_001`, Figma 「Alert / Confirm」 페이지와 같음), 하위 ID = `LID-{섹션 글자 3}-{카탈로그 번호 세 자리}-{자리}`. 섹션 글자: Alert `ALT` · Confirm `CFM` · Toast `TST` · MS Alert `MSA` · MS Confirm `MSC` · MS Toast `MST`. 자리: `T` 제목 · `S` 부제 · `BP` Primary 버튼 · `BS` Secondary 버튼(카탈로그 「Primary 버튼」 · 「Secondary 버튼」 칸, 예: `LID-CFM-007-T` · `LID-CFM-007-BP`)
+  - **ref 없음**: 다른 팝업과 문장 · 버튼 글자가 같아도, 다른 메뉴 파일 · 공통(`LID-COM-…`)에 같은 글자가 있어도 `ref`로 다시 쓰지 않고 그 팝업의 ID를 새로 줌. 재사용 · 참조 시트 칸은 늘 비움
+  - **번역은 기존 언어셋 DB를 씀**: 같은 글자가 메뉴 · 공통 파일에 있으면 그 번역 · 검증 상태를 그대로 복사하고 비고에 `같은 글자: LID-…`(정보일 뿐 ref 아님). 없으면 기존 용어 · 표기 규칙(공통 A ~ D)대로 AI 번역
+  - 지운 팝업은 줄을 `삭제`로 두고, 지운 번호는 다시 쓰지 않음
+- **CID 칸은 화면 CID가 아니라 카탈로그 번호**(`Alert_001` 등)입니다. 그 번호를 부르는 화면은 카탈로그의 「사용 화면」 칸에 있습니다. 비고에는 번호와 자리(제목 · 부제 · Primary · Secondary 버튼)를 적음
+- 행 407개 (모두 새 ID · ref 0), 사용 407 · 삭제 0 — 제목 137 · 부제 98 · 버튼 172. R037의 `LID-ALT-001 ~ 218` → R040 팝업 ID, R040의 팝업끼리 ref 10줄 · 버튼 ref 22줄(팝업 172자리) → R041 팝업마다 자기 ID(옛 → 새는 `db/history.md` 항목 이력 `변경 (ID 변경)` 줄)
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

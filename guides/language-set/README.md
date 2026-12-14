@@ -42,7 +42,7 @@
 | [Dashboard](db/dashboard.md) | 54 | 45 | 9 | DAS |
 | [Dashboard (All)](db/dashboard-all.md) | 47 | 47 | 0 | DAS |
 | [Material Setup](db/material-setup.md) | 419 | 390 | 29 | IVT, MAS |
-| [Alert / Confirm / Toast](db/alert.md) | 257 | 257 | 0 | ALT · CFM · TST · MSA · MSC · MST (팝업 섹션마다) |
+| [Alert / Confirm / Toast](db/alert.md) | 407 | 407 | 0 | ALT · CFM · TST · MSA · MSC · MST (팝업 섹션마다) |
 
 - `db/alert.md`(2026-12-14, R037): Alert · Confirm · Toast와 MS Alert · Confirm · Toast(`alert/` 카탈로그 = Figma 「Alert / Confirm」 페이지)의 제목 · 부제 · 버튼 글자. 이 파일만 CID 칸에 화면 CID 대신 카탈로그 번호(`Alert_001` 등)를 적습니다(부르는 화면은 카탈로그 「사용 화면」 칸).
   - **제목 · 부제 ID는 팝업 단위**(R040): `LID-{섹션 글자}-{카탈로그 번호}-{T|S}`(예: `LID-ALT-001-T` 제목 · `LID-ALT-001-S` 부제). 다른 팝업과 문장 전체가 같을 때만 먼저 나온 팝업 ID를 `ref`로 쓰고, 다른 메뉴 파일에 같은 글자가 있어도 메뉴 ID를 다시 쓰지 않습니다(아래 "고치는 법" 「더함」의 예외). 버튼은 공통 D. 버튼 ID를 `ref`로 씁니다. 자세한 규칙은 `db/alert.md` 머리.
