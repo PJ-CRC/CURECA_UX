@@ -161,6 +161,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Legend | 화면 5-2 | LID-STA-019 |
 | Sample Type | 화면 5-2 | LID-STN-023 |
 | Select All | 화면 5-2 | LID-STA-020 |
+| Please select one or more legends. | 디스크립션 5-2 | LID-STA-021 |
 | View | 화면 5-3 | LID-STN-218 |
 | Chart | 화면 5-3 | LID-STA-006 |
 | Table | 화면 5-3 | LID-STA-007 |
