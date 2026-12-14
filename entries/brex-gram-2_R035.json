@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R035",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-14T19:37:47+09:00",
+  "status": "진행 중",
+  "at": "2026-12-14T19:40:53+09:00",
   "createdAt": "2026-12-14T10:45:06+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,44 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "화면 수정 진행해.\n작업 규칙대로 1단계부터 해야하는데, 이미 이전에 했으니, 바로 4단계부터 진행해줘.",
-  "note": "케이스 1 · 4단계 · 20261214-하승현-protocol-setting-ui-match — Q12 답(확정함)대로 UX 확정을 다시 기입하고, 바뀐 화면만 UI팀에 넘길 것을 만들었습니다.\n\n**[한 일]**\n- 작업 기록: \"단계\" 표 4단계 UX 확정 날짜 다시 기입 (2026-12-14, C16 뒤 다시 확정) · 요청자 확인 12 답 · 13(넘길 것 보여 줌) 기입\n- UI팀에 넘길 것: C16(Modified By → Modified by) 화면 11개 · 언어셋 LID-STN-009 한 줄만 담음\n- Figma · 화면 MD는 이번 차례에 고치지 않음 (C16은 앞 차례에 고침)\n\n**[UI팀에 넘길 것]** 아래를 복사해 UI팀에 넘겨 주세요.\n\n```text\n[UX → UI 전달] Setting · Protocol Setting · UX 확정 뒤 표기 수정 (Modified By → Modified by)\nUX 확정: 2026-12-14 (C16 고친 뒤 다시 확정)\n요청자: 하승현\n\n■ 1. 작업 범위 (UI 작업 대상)\n• TI-STN-03-01 · Pre-Treatment Protocol · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-10\n• TI-STN-03-02 · Extraction Protocol · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-15\n• TI-STN-03-01-01 · Pre-Treatment Protocol Modify · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-11\n• TI-STN-03-02-01 · Extraction Protocol Modify · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-16\n• TI-STN-03-01-02 · Pre-Treatment Protocol Setting · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-12\n• TI-STN-03-01-02-01-V · Protocol Details (View) · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-13\n• TI-STN-03-01-02-01-M · Protocol Details (Modify) · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-14\n• TI-STN-03-02-02-V · Extraction Protocol Setting (View) · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-17\n• TI-STN-03-02-02-M · Extraction Protocol Setting (Modify) · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-18\n• LI-STN-03-01-02-01 · Protocol Details · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-21\n• LI-STN-03-02-02 · Extraction Protocol Setting · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-23\n\n■ 2. 변경 정보 (화면마다)\nPre-Treatment Protocol (TI-STN-03-01)\n• 수정: 항목명 (Modified By → Modified by) #2-1 · #5-3 (Case 1 포함)\nExtraction Protocol (TI-STN-03-02)\n• 수정: 항목명 (Modified By → Modified by) #2-1 · #5-3 (Case 1 포함)\nPre-Treatment Protocol Modify (TI-STN-03-01-01)\n• 수정: 항목명 (Modified By → Modified by) #3\nExtraction Protocol Modify (TI-STN-03-02-01)\n• 수정: 항목명 (Modified By → Modified by) #3\nPre-Treatment Protocol Setting (TI-STN-03-01-02)\n• 수정: 항목명 (Modified By → Modified by) #1 · #4\nProtocol Details (View) (TI-STN-03-01-02-01-V)\n• 수정: 항목명 (Modified By → Modified by) #4\nProtocol Details (Modify) (TI-STN-03-01-02-01-M)\n• 수정: 항목명 (Modified By → Modified by) #1\nExtraction Protocol Setting (View) (TI-STN-03-02-02-V)\n• 수정: 항목명 (Modified By → Modified by) #1\nExtraction Protocol Setting (Modify) (TI-STN-03-02-02-M)\n• 수정: 항목명 (Modified By → Modified by) #4\nProtocol Details (LI-STN-03-01-02-01)\n• 수정: 항목명 (Modified By → Modified by) #2\nExtraction Protocol Setting (LI-STN-03-02-02)\n• 수정: 항목명 (Modified By → Modified by) #1\n\n■ 3. 언어셋 (바뀐 화면 표기 글자)\n• 변경 · 고친 화면 11개 · Modified By → Modified by (표기 규칙) · LID-STN-009 · 가장 긴 언어 PT: Modificado por\n  DE Bearbeiter · PT Modificado por · ES Modificado por · IT Modificato da · FR Modifié par\n검증 상태: AI 번역 0줄 (번역은 법인 검토 완료 그대로, 영어 표기만 바뀜)\n\n■ 4. 새로 그린 요소 (Common UX에 없어 UX에서 새로 그림)\n없음\n\n■ 5. 상태별 화면 (상태마다 모습이 다른 것)\n없음\n\n■ 6. Alert · Toast (새로 생기거나 바뀐 것)\n없음\n```\n\n**[다음]** UI팀 작업 · 고객 UI 검토를 기다립니다. 「UI 확정됨」을 알려 주시면 고객 UI 검토에서 바뀐 것을 UX에 맞추고(4단계 절차 5) 4단계를 닫은 뒤 5단계(완료)로 갑니다.\n\n규칙 점검: 이번에 한 단계의 마침 점검 지킴 (4단계 절차 3 \"UX 확정 뒤에 고칠 때\" — 다시 확정 · 바뀐 화면만 넘길 것. 4단계 마침 점검은 UI 확정 뒤)\n작업 기준: basis 2026-12-14 15:40 · 작업규칙 CURECA 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ14 UI팀 작업과 고객 UI 검토가 끝나 UI가 확정됐나요?\n  - UI 확정됨 (고객 UI 검토에서 바뀐 것 없음)\n      고르면: 4단계를 닫고 5단계(완료)로 갑니다.\n  - UI 확정됨 (바뀐 것 있음 - 직접 적음)\n      고르면: 적어 주신 것을 UX 화면설계에 맞춘 뒤 5단계로 갑니다.\n  - 아직 (계속 기다림)\n      고르면: 그대로 기다립니다.\n  UI팀 작업과 고객 UI 검토는 이 흐름 밖에서 진행됩니다. 바뀐 것이 있으면 무엇이 어떻게 바뀌었는지 글로 적어 주세요.\n  근거: 4단계 절차 5 · 요청자 확인 14",
+  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중\n\n작업 기준: basis 2026-12-14 15:40 · 작업규칙 CURECA 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "UI팀 작업 · 고객 UI 검토(UI 확정 알림)를 기다립니다. 확정되면 Q14에 답해 주세요",
-    "free": true,
-    "items": [
-      {
-        "no": "Q14",
-        "q": "UI팀 작업과 고객 UI 검토가 끝나 UI가 확정됐나요?",
-        "options": [
-          {
-            "t": "UI 확정됨 (고객 UI 검토에서 바뀐 것 없음)",
-            "rec": false,
-            "why": "",
-            "then": "4단계를 닫고 5단계(완료)로 갑니다."
-          },
-          {
-            "t": "UI 확정됨 (바뀐 것 있음 - 직접 적음)",
-            "rec": false,
-            "why": "",
-            "then": "적어 주신 것을 UX 화면설계에 맞춘 뒤 5단계로 갑니다."
-          },
-          {
-            "t": "아직 (계속 기다림)",
-            "rec": false,
-            "why": "",
-            "then": "그대로 기다립니다."
-          }
-        ],
-        "note": "UI팀 작업과 고객 UI 검토는 이 흐름 밖에서 진행됩니다. 바뀐 것이 있으면 무엇이 어떻게 바뀌었는지 글로 적어 주세요.",
-        "basis": "4단계 절차 5 · 요청자 확인 14"
-      }
-    ]
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-14T10:50:06+09:00",
@@ -110,6 +79,12 @@
       "by": "하승현",
       "q": "Q12에 답해 주세요",
       "text": "Q12: 확정함 (UX 확정 다시 기입)"
+    },
+    {
+      "at": "2026-12-14T19:40:53+09:00",
+      "by": "하승현",
+      "q": "UI팀 작업 · 고객 UI 검토(UI 확정 알림)를 기다립니다. 확정되면 Q14에 답해 주세요",
+      "text": "Q14: UI 확정됨 (고객 UI 검토에서 바뀐 것 없음)"
     }
   ],
   "raws": [
@@ -142,8 +117,8 @@
   "work": "20261214-하승현-protocol-setting-ui-match",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-14T19:34:09+09:00",
-    "text": "케이스 1 · 4단계 (UX 확정 뒤 수정) · 20261214-하승현-protocol-setting-ui-match — Q10 답대로 항목명을 Modified by로 고쳤습니다. 고친 것을 보시고 UX 확정을 다시 해 주세요.\n\n**[한 일]**\n- 11개 화면: 항목명 Modified By → Modified by (화면 · 케이스 화면 · 디스크립션 39곳, 디스크립션은 빨간 글씨)\n  - Pre-Treatment Protocol · Extraction Protocol: 검색 항목명 · 목록 머리 (2-1 · 5-3, Case 1 포함)\n  - Pre-Treatment / Extraction Protocol Modify: 목록 머리 (3, Case 포함)\n  - Pre-Treatment Protocol Setting: 상위 Protocol 정보 · 목록 머리 (1 · 4)\n  - Protocol Details (T View · Modify · L), Extraction Protocol Setting (T View · Modify · L): Sample · 상위 Protocol 정보 항목명\n- 업데이트 메모 v2.1.21 update에 한 줄씩 더함: 「항목명 Modified By → Modified by 표기 변경 (공통 글자 규칙)」\n- 화면 MD 11개 · 작업 기록 변경 확인 C16 (맞음) · 언어셋 줄 「변경 · Modified By → Modified by (표기 규칙) · LID-STN-009」을 더함\n  - 언어셋 DB는 완료 때 표기만 고침(번역 그대로). 같은 글자를 쓰는 Run · Sample Tracking 화면과 이번에 고치지 않은 짝 화면(L 목록 화면 등)은 완료 때 반영 대기로 남깁니다\n\n**[다음]**\n- UX 확정을 다시 하면 바뀐 화면만 UI팀에 넘길 것(Modified by 한 줄)을 드리고, UI팀 작업 · 고객 UI 검토를 기다립니다. Ver은 그대로 2.1.21입니다\n\n규칙 점검: 4단계 \"절차 공통: 화면 수정 규칙\"(변경 확인 줄 → 화면 MD → Figma) · 절차 3 \"UX 확정 뒤에 고칠 때\" 지킴. 화면 나눠 그리기 안 함 - 글자 한 단어만 고쳐 한 번의 호출로 끝남\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ12 Modified by로 고친 화면까지 보시고 최종으로 UX 확정을 다시 할까요?\n  - 확정함 (UX 확정 다시 기입)\n      고르면: UX 확정 날짜를 다시 적고, 바뀐 화면만 UI팀에 넘길 것을 드린 뒤 UI 확정 알림을 기다립니다.\n  - 아직 (더 볼 곳 있음)\n      고르면: 확정하지 않고 질의를 기다립니다. 고칠 곳을 적어 주세요.\n  UX 확정 뒤에 화면을 고쳐(항목명 Modified by), 규칙상 UX 확정을 다시 받아야 합니다. 그 밖에 남은 질문 · 변경 확인은 없습니다.\n  근거: 작업 기록 변경 확인 C16 · 요청자 확인 12"
+    "at": "2026-12-14T19:37:47+09:00",
+    "text": "케이스 1 · 4단계 · 20261214-하승현-protocol-setting-ui-match — Q12 답(확정함)대로 UX 확정을 다시 기입하고, 바뀐 화면만 UI팀에 넘길 것을 만들었습니다.\n\n**[한 일]**\n- 작업 기록: \"단계\" 표 4단계 UX 확정 날짜 다시 기입 (2026-12-14, C16 뒤 다시 확정) · 요청자 확인 12 답 · 13(넘길 것 보여 줌) 기입\n- UI팀에 넘길 것: C16(Modified By → Modified by) 화면 11개 · 언어셋 LID-STN-009 한 줄만 담음\n- Figma · 화면 MD는 이번 차례에 고치지 않음 (C16은 앞 차례에 고침)\n\n**[UI팀에 넘길 것]** 아래를 복사해 UI팀에 넘겨 주세요.\n\n```text\n[UX → UI 전달] Setting · Protocol Setting · UX 확정 뒤 표기 수정 (Modified By → Modified by)\nUX 확정: 2026-12-14 (C16 고친 뒤 다시 확정)\n요청자: 하승현\n\n■ 1. 작업 범위 (UI 작업 대상)\n• TI-STN-03-01 · Pre-Treatment Protocol · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-10\n• TI-STN-03-02 · Extraction Protocol · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-15\n• TI-STN-03-01-01 · Pre-Treatment Protocol Modify · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-11\n• TI-STN-03-02-01 · Extraction Protocol Modify · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-16\n• TI-STN-03-01-02 · Pre-Treatment Protocol Setting · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-12\n• TI-STN-03-01-02-01-V · Protocol Details (View) · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-13\n• TI-STN-03-01-02-01-M · Protocol Details (Modify) · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-14\n• TI-STN-03-02-02-V · Extraction Protocol Setting (View) · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-17\n• TI-STN-03-02-02-M · Extraction Protocol Setting (Modify) · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-18\n• LI-STN-03-01-02-01 · Protocol Details · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-21\n• LI-STN-03-02-02 · Extraction Protocol Setting · 수정 · v2.1.21 · 항목명 Modified By → Modified by · https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-23\n\n■ 2. 변경 정보 (화면마다)\nPre-Treatment Protocol (TI-STN-03-01)\n• 수정: 항목명 (Modified By → Modified by) #2-1 · #5-3 (Case 1 포함)\nExtraction Protocol (TI-STN-03-02)\n• 수정: 항목명 (Modified By → Modified by) #2-1 · #5-3 (Case 1 포함)\nPre-Treatment Protocol Modify (TI-STN-03-01-01)\n• 수정: 항목명 (Modified By → Modified by) #3\nExtraction Protocol Modify (TI-STN-03-02-01)\n• 수정: 항목명 (Modified By → Modified by) #3\nPre-Treatment Protocol Setting (TI-STN-03-01-02)\n• 수정: 항목명 (Modified By → Modified by) #1 · #4\nProtocol Details (View) (TI-STN-03-01-02-01-V)\n• 수정: 항목명 (Modified By → Modified by) #4\nProtocol Details (Modify) (TI-STN-03-01-02-01-M)\n• 수정: 항목명 (Modified By → Modified by) #1\nExtraction Protocol Setting (View) (TI-STN-03-02-02-V)\n• 수정: 항목명 (Modified By → Modified by) #1\nExtraction Protocol Setting (Modify) (TI-STN-03-02-02-M)\n• 수정: 항목명 (Modified By → Modified by) #4\nProtocol Details (LI-STN-03-01-02-01)\n• 수정: 항목명 (Modified By → Modified by) #2\nExtraction Protocol Setting (LI-STN-03-02-02)\n• 수정: 항목명 (Modified By → Modified by) #1\n\n■ 3. 언어셋 (바뀐 화면 표기 글자)\n• 변경 · 고친 화면 11개 · Modified By → Modified by (표기 규칙) · LID-STN-009 · 가장 긴 언어 PT: Modificado por\n  DE Bearbeiter · PT Modificado por · ES Modificado por · IT Modificato da · FR Modifié par\n검증 상태: AI 번역 0줄 (번역은 법인 검토 완료 그대로, 영어 표기만 바뀜)\n\n■ 4. 새로 그린 요소 (Common UX에 없어 UX에서 새로 그림)\n없음\n\n■ 5. 상태별 화면 (상태마다 모습이 다른 것)\n없음\n\n■ 6. Alert · Toast (새로 생기거나 바뀐 것)\n없음\n```\n\n**[다음]** UI팀 작업 · 고객 UI 검토를 기다립니다. 「UI 확정됨」을 알려 주시면 고객 UI 검토에서 바뀐 것을 UX에 맞추고(4단계 절차 5) 4단계를 닫은 뒤 5단계(완료)로 갑니다.\n\n규칙 점검: 이번에 한 단계의 마침 점검 지킴 (4단계 절차 3 \"UX 확정 뒤에 고칠 때\" — 다시 확정 · 바뀐 화면만 넘길 것. 4단계 마침 점검은 UI 확정 뒤)\n작업 기준: basis 2026-12-14 15:40 · 작업규칙 CURECA 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ14 UI팀 작업과 고객 UI 검토가 끝나 UI가 확정됐나요?\n  - UI 확정됨 (고객 UI 검토에서 바뀐 것 없음)\n      고르면: 4단계를 닫고 5단계(완료)로 갑니다.\n  - UI 확정됨 (바뀐 것 있음 - 직접 적음)\n      고르면: 적어 주신 것을 UX 화면설계에 맞춘 뒤 5단계로 갑니다.\n  - 아직 (계속 기다림)\n      고르면: 그대로 기다립니다.\n  UI팀 작업과 고객 UI 검토는 이 흐름 밖에서 진행됩니다. 바뀐 것이 있으면 무엇이 어떻게 바뀌었는지 글로 적어 주세요.\n  근거: 4단계 절차 5 · 요청자 확인 14"
   },
   "uid": "WBAH-R035",
   "case": "",
