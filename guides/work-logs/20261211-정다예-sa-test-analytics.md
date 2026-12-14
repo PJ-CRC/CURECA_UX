@@ -29,7 +29,7 @@ started: 2026-12-11
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1 순서 3 — Q1 · Q2 · C1 ~ C4 · C21 · C31 ~ C34 · C37 · C39 반영함(C40 더함, 라벨 · 목록 지움, 04-01 · 04-02 목록에 Q3만 남음). Q3 답 「Disabled 모양 새로 만듦」은 Common UX를 고치는 일이라 요청자 확인 Q31 · Q32 답과 Workbench 작업 페이지를 Common UX로 바꾸기를 기다림. 답 받으면 comm-index.md → Common UX 페이지 Chip/Filter State=Disabled(L · S) → 작업 페이지를 tobe로 되돌린 뒤 04-01 · 04-02 칩 5개씩 Disabled로 바꾸고 C41 · Q3 풀림 기입 → 절차 1 순서 4 기계 검사 (다시 읽을 곳: `flow/4-revise-verify.md` 절차 1 · 절차 공통 / `sources.md` Common UX 줄 / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인")
+이어서 작업할 곳: 4단계 · 절차 1 순서 3 — Common UX(comm-index.md · Chip/Filter State=Disabled) 마침(Q31 · Q32 풀림). Workbench 작업 페이지를 tobe로 되돌려 주기를 기다림. 되돌리면 04-01 · 04-02 Legend 칩 5개씩(RP1 · RP2 · GI-V · GI-P · STI-12)을 State=Disabled로 바꾸고 변경 확인 C41 · Q3 풀림 기입 → 라벨 · 목록 지움 → 절차 1 순서 4 기계 검사 (다시 읽을 곳: `flow/4-revise-verify.md` 절차 1 · 절차 공통 / 작업 기록 "질문 대기" · "변경 확인" · "요청자 확인")
 
 ## 요청
 
@@ -405,8 +405,8 @@ started: 2026-12-11
 | Q28 | 2026-12-11 | 2단계 · 절차 6 (질문 1) | POL-STA-003 정의 표 Test Analytics Legend 구분을 지표마다 나눔 | DS-0063 · TI-STA-03-01 · 03-02 · 04-01 · 04-02 #6-2 | | 이대로 결정 (정다예, 2026-12-11) |
 | Q29 | 2026-12-11 | 2단계 · 절차 6 (질문 1) | POL-SMP-002 cids에 TI-STA-03-01 · 03-02를 더함 | DS-0064 | | 이대로 결정 (정다예, 2026-12-11) |
 | Q30 | 2026-12-11 | 2단계 · 절차 6 (단계 전환) | 3단계로 넘어갈지 | 요건 1 | | 넘어감 (정다예, 2026-12-11) |
-| Q31 | 2026-12-14 | 4단계 · 절차 1 (예외, Q3 답 「Disabled 모양 새로 만듦」) | Common UX `comm-index.md` COMM-5-f Type 1에 넣을 문장 (조건 「고를 수 없는 칩은 Disabled로 보여 주며 선택되지 않음」, 컴포넌트 속성 State(Unselected / Selected / Disabled)) | COMM-5-f Type 1, Chip/Filter `1167:11098` | 칩은 Unselected 모양 그대로 둠 | |
-| Q32 | 2026-12-14 | 4단계 · 절차 1 (예외) | Chip/Filter Disabled 색 (바탕 흰색 · 테두리 #E1E6EC · 글 #B9C1C9 = Square Outlined Disabled / 바탕 #F8F9FC = Dropdown Disabled) | Chip/Filter `1167:11098` | Unselected 모양 그대로 둠 | |
+| Q31 | 2026-12-14 | 4단계 · 절차 1 (예외, Q3 답 「Disabled 모양 새로 만듦」) | Common UX `comm-index.md` COMM-5-f Type 1에 넣을 문장 (조건 「고를 수 없는 칩은 Disabled로 보여 주며 선택되지 않음」, 컴포넌트 속성 State(Unselected / Selected / Disabled)) | COMM-5-f Type 1, Chip/Filter `1167:11098` | 칩은 Unselected 모양 그대로 둠 | 2026-12-14 · 요청자 답: MD에만 넣음 → comm-index.md COMM-5-f Type 1 컴포넌트 줄에 State(Unselected / Selected / Disabled), 「속성 쓰는 법」(MD에만) 더함. Figma 프레임 글은 MD에만 두는 줄이라 고치지 않음(검토) |
+| Q32 | 2026-12-14 | 4단계 · 절차 1 (예외) | Chip/Filter Disabled 색 (바탕 흰색 · 테두리 #E1E6EC · 글 #B9C1C9 = Square Outlined Disabled / 바탕 #F8F9FC = Dropdown Disabled) | Chip/Filter `1167:11098` | Unselected 모양 그대로 둠 | 2026-12-14 · 요청자 답: 바탕 #F8F9FC · 테두리 #E1E6EC · 글 · 아이콘 #B9C1C9 (Dropdown Disabled와 같음) → Chip/Filter에 Size=L · S, State=Disabled 변형 더함 (6416:13649 · 6416:13660) |
 
 ## 이 작업의 논의 대상
 
