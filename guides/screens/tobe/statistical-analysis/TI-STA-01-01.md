@@ -251,6 +251,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Date Range | 화면 6-1 | LID-STA-016 |
 | Daily | 화면 6-1 | LID-STA-017 |
 | Monthly | 화면 6-1 | LID-STA-018 |
+| Mon | 화면 6-1 (달력) | LID-STA-009 |
+| Tue | 화면 6-1 (달력) | LID-STA-010 |
+| Wed | 화면 6-1 (달력) | LID-STA-011 |
+| Thu | 화면 6-1 (달력) | LID-STA-012 |
+| Fri | 화면 6-1 (달력) | LID-STA-013 |
+| Sat | 화면 6-1 (달력) | LID-STA-014 |
+| Sun | 화면 6-1 (달력) | LID-STA-015 |
+| * Current Month : Total up to yesterday | 화면 6-1 (월 달력) | LID-STA-022 |
+| Done | 화면 6-1 (달력) | LID-EVT-025 |
 | Legend | 화면 6-2 | LID-STA-019 |
 | Product | 화면 6-2 · 케이스 Case 4-1 | LID-RUN-023 |
 | Sample Type | 화면 6-2 · 케이스 Case 4-2 | LID-STN-023 |
