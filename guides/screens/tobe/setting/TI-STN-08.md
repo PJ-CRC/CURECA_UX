@@ -59,7 +59,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
   - 드롭다운 리스트 항목
     - Registered Date, Created Date
 - 기간 필드
-  - 「Select Date Range」 선택 시 Period Filters Popup 노출, [Apply] 후 「YYYY-MM-DD ~ YYYY-MM-DD」 노출
+  - 「<span style="color:red">Select date range</span>」 선택 시 Period Filters Popup 노출, [Apply] 후 「YYYY-MM-DD ~ YYYY-MM-DD」 노출
   - 최소 7일 ~ 최대 1년
 - 공통 UX 참고 : COMM-5-d
 
@@ -181,7 +181,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
 | --- | --- | --- | --- |
 | - | 화면 제목 | Assay Pack Setting | 기존 원본 (As Is TI-STN-08 3288:235198) |
 | 1-1 | File name · File type | Enter file name / All | 기존 원본 |
-| 1-2 | Period | Registered Date / Select Date Range | 기존 원본 |
+| 1-2 | Period | Registered Date / Select date range | 기존 원본 |
 | 2 | Items · 노출 개수 | 24 / 10 items | 기존 원본 |
 | 4 | 리스트 | 기존 원본 10행 그대로 | 기존 원본 (As Is TI-STN-08 table/row-base) |
 | 4 | Product Name (PCR 행) | Allplex™ GI-Bacteria(I) Assay | `glossary/test-items.csv` GI-B1 (기존 원본과 같음) |
@@ -205,7 +205,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
 | Period | 화면 1-2 | LID-STN-367 |
 | Registered Date | 화면 1-2 · 디스크립션 1-2 | LID-STN-368 |
 | Created Date | 디스크립션 1-2 | LID-STN-369 |
-| Select Date Range | 화면 1-2 | LID-STN-370 |
+| Select date range | 화면 1-2 | LID-STN-370 |
 | Active only | 화면 1-3 | LID-STN-371 |
 | Reset | 화면 1-4 | LID-EVT-022 |
 | Search | 화면 1-4 | LID-STN-016 |
