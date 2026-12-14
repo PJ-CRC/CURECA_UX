@@ -17,12 +17,12 @@
 | LID-EVT-044 | ref | 사용 | AI 번역 | T | txt | {N} of {M} Items |  | {N} von {M} Einträgen | {N} de {M} Itens | {N} de {M} Elementos | {N} di {M} Elementi | {N} sur {M} éléments |  | 목록 개수 | Account Setting | TI-STN-05 |
 | LID-STN-006 | ref | 삭제 | 법인 검토 완료 | T | txt | Items | 항목 | Einträge | Itens | Elementos | Elementi | Éléments |  | 목록 총 개수 | Account Setting |  |
 | LID-IVT-151 | ref | 삭제 | AI 번역 | T | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown (값은 숫자만, 10 ▼ of N Items) | Account Setting |  |
-| LID-STN-015 | ref | 사용 | 법인 검토 완료 | T/L | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 검색 결과 없음 | Account Setting | TI-STN-05 / TI-STN-05/Case |
+| LID-STN-015 | ref | 삭제 | 법인 검토 완료 | T/L | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 검색 결과 없음 | Account Setting | TI-STN-05 / TI-STN-05/Case |
 | LID-STN-019 | ref | 사용 | 법인 검토 완료 | T | btn | Delete | 삭제 | Löschen | Eliminar | Eliminar | Elimina | Supprimer | LID-COM-BTN-011 | 삭제 버튼 | Account Setting | TI-STN-05 |
 | LID-STN-080 |  | 사용 | 법인 검토 완료 | T | btn | Add User | 사용자 추가 | Benutzer hinzufügen | Adicionar Utilizador | Añadir Usuario | Aggiungi Utente | Ajouter un utilisateur |  | 사용자 추가 버튼 | Account Setting | TI-STN-05 |
 | LID-STN-073 |  | 사용 | 법인 검토 완료 | T | txt | User ID | 사용자 ID | Benutzer-ID | ID do Utilizador | ID de Usuario | ID Utente | ID utilisateur |  | 테이블 컬럼 | Account Setting | TI-STN-05 |
 | LID-STN-280 |  | 사용 | AI 번역 | T | txt | User Name |  | Benutzername | Nome do Utilizador | Nombre de Usuario | Nome Utente | Nom d'utilisateur |  | 테이블 컬럼 | Account Setting | TI-STN-05 |
-| LID-STN-490 |  | 사용 | AI 번역 | T | txt | Service |  | Service | Serviço | Servicio | Servizio | Service |  | User Type 값 | Account Setting | TI-STN-05 / TI-STN-05-03-P/Case |
+| LID-STN-490 |  | 삭제 | AI 번역 | T | txt | Service |  | Service | Serviço | Servicio | Servizio | Service |  | User Type 값 | Account Setting | TI-STN-05 / TI-STN-05-03-P/Case |
 | LID-CPW-006 | ref | 사용 | AI 번역 | T | txt | Email |  | E-Mail | E-mail | Correo electrónico | E-mail | E-mail |  | 테이블 컬럼 / 필드 레이블 | Account Setting | TI-STN-05 / TI-STN-05-01-P / TI-STN-05-03-P |
 | LID-STN-078 |  | 사용 | 법인 검토 완료 | T | txt | Registration Date | 등록일 | Registrierungsdatum | Data de Registo | Fecha de Registro | Data di Registrazione | Date d'inscription |  | 테이블 컬럼 | Account Setting | TI-STN-05 |
 | LID-STN-079 |  | 사용 | 법인 검토 완료 | T | txt | Last Login Date | 최근 로그인 일시 | Letztes Anmeldedatum | Data do Último Login | Fecha del Último Inicio de Sesión | Data Ultimo Accesso | Date de dernière connexion |  | 테이블 컬럼 | Account Setting | TI-STN-05 |

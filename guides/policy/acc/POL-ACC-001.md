@@ -33,7 +33,7 @@ replaced_by:
 3. 계정은 CURECA마다 따로 있음. 한 CURECA의 T-IOS에서 만든 계정은 그 CURECA의 T-IOS와 L-IOS에서 함께 씀 (POL-COM-005).
 4. Admin은 Tube Setting, Assay Pack Setting을 뺀 Setting 하위 메뉴를 씀.
 5. User Type이 Service일 때만 쓸 수 있는 기능: Tube Setting, Assay Pack Setting, Policy Setting의 NC/PC Dispensing Order·Sample Dispensing Options 영역, Error Rate 표시(POL-EQP-010), Management의 Enabled 변경(POL-EQP-009), [Exit](POL-ACC-004).
-6. Account Setting(TI-STN-05) 목록: User Type이 Admin인 사용자에게는 Service 계정을 빼고 보여 줌. User Type이 Service인 사용자에게는 모든 계정(Service · Admin · User)을 보여 줌.
+6. Account Setting(TI-STN-05) 목록에는 Service 계정을 보여 주지 않음. 로그인한 User Type과 관계없이 Admin · User 계정만 보여 줌.
 7. Admin은 다른 Admin 계정을 수정할 수 있음 (User Details, TI-STN-05-03-P).
 
 ## 예외
@@ -44,6 +44,7 @@ replaced_by:
 
 - 정책서_2026.08.28 "계정 유형", "등급별 접근 권한". "Admin은 Setting 메뉴 접근 불가"는 2026-10-30 결정으로 바꿈 (`policy/policy-backlog.md` 고칠 것 1)
 - 용어: 계정 유형·등급·Account Type → User Type (`glossary/terms.csv`)
+- 규칙 6: 2026-12-14 정다예 결정 (Account Setting 최종 확인, Service 계정은 상세가 없고 목록에서 뺌). PV-0002 고객 확인 CA-0003 답에 따라 다시 바뀔 수 있음
 
 ## 변경 이력
 
@@ -52,3 +53,4 @@ replaced_by:
 | | 2026-11-02 | 최초 작성 (이전 ID: 팀원 POL-SYS-01) | |
 | | 2026-11-05 | 규칙 6 · 7 추가 (Account Setting 목록 범위, Admin의 Admin 계정 수정). 반영 대기 줄: TI-STN-05-R04 · R05, TI-STN-05-03-P-R01 · R03 | PV-0002 (2026-11-05 승인, 서보경), CA-0003 |
 | | 2026-11-12 | 용어 Service Mode → L-IOS Client Mode, TSS Mode → MS Mode, 데이터 경로 `policy/client-mode-matrix.csv` · `policy/client-mode.md` (규칙 뜻은 그대로) | DS-0001 (2026-11-12, 서보경) |
+| | 2026-12-14 | 규칙 6: Service 계정은 로그인한 User Type과 관계없이 Account Setting 목록에 보여 주지 않음 (이전: Service로 로그인하면 Service 계정도 보여 줌). Account Setting 최종 확인 (2026-12-14, 정다예) | 정다예 결정 (2026-12-14) |
