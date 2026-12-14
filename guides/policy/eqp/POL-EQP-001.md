@@ -39,7 +39,7 @@ replaced_by:
 
 ## 예외
 
-- Dashboard는 공간이 부족해 Closed인 Door의 개수를 표시하지 않음. 상태값 Closed 자체는 그대로 있음.
+- L-IOS Dashboard(LI-DAS)는 Module마다 [Door] 버튼이 있어 공간이 부족하므로 Closed인 Door의 개수를 표시하지 않음. 상태값 Closed 자체는 그대로 있음. T-IOS Dashboard(TI-DAS)는 Open과 Closed 개수를 모두 표시함.
 
 ## 근거
 
@@ -55,3 +55,4 @@ replaced_by:
 | | 2026-11-12 | 상태 분류 이름 CURECA Status → Hardware Status로 바꿈 (뜻 그대로). CURECA Status는 장비 통합 상태의 영문 · 화면 라벨로 씀 | DS-0003 |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
 | | 2026-11-30 | 규칙 5: Door가 2개인 Module(Sample Pre-treatment) → Door가 여러 개인 Module(Sample Storage, Door가 여러 개인 제조사의 Sample Pre-treatment), Door 구성은 Module-Unit 표 (작업 기록 20261130-최고관리자-instrument) | DS-0018 |
+| | 2026-12-11 | 예외: Closed인 Door의 개수를 표시하지 않는 화면을 Dashboard 전체 → L-IOS Dashboard(LI-DAS)만으로 좁힘. T-IOS Dashboard(TI-DAS)는 UI 화면대로 Open · Closed 개수를 모두 표시 | 사용자 결정 (서보경), Dashboard Tobe · UI · 언어셋 최종 점검 |

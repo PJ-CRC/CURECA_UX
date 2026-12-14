@@ -49,8 +49,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - <span style="color:red">(5) Run 실행 시 적용되는 Protocol</span>
   - <span style="color:red">(6) Waste Bin/Bottle 상태</span>
 - <span style="color:red">동작</span>
-  - <span style="color:red">Consumable · Reagent 데이터 로딩 중 (3) ~ (6) 영역 자리에 Spinner 노출</span>
-  - <span style="color:red">로딩 중 Total Samples · STAT Samples 값 '-' 노출, [Quick Start] 버튼 비활성화</span>
+  - <span style="color:red">Consumable · Reagent 데이터 로딩 중 (2) ~ (6) 영역 자리에 Spinner 노출</span>
+  - <span style="color:red">로딩 중 [Quick Start] 버튼 비활성화</span>
 - <span style="color:red">Popup 유형 : Basic Popup (하단 [Cancel] · [Quick Start] 버튼)</span>
 - User Type : Service, Admin, User
 - L-IOS Client Mode : Main Mode, Console Mode
@@ -171,10 +171,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 2 | Total Samples · STAT Samples | 1,500 / 20 | 기존 원본 `3543:95285` · `3543:95301` |
 | 3 | 재고 상태별 항목 수 | Insufficient 10 / Low 20 / Sufficient 50 | 기존 원본 `3543:95380`, `status-values.csv` 재고 상태 |
 | 4 · 4-1 | 재고 상태별 항목 수 · 안내 문구 | Insufficient 2 / Low 30 / Sufficient 70, Expired reagents are discarded or returned unused, depending on the instrument. | 기존 원본 `3543:95317`, `status-values.csv` 재고 상태 |
-| 5 | Protocol | Pre-Treatment Protocol: Test Protocol AA (SG protocol) / Extraction Protocol: Test Protocol BB | 기존 원본 `3543:95353` |
+| 5 | Protocol | Pre-Treatment Protocol: Seegene Protocol (SG protocol) / Extraction Protocol: Test Protocol BB | 기존 원본 `3543:95353`, Seegene Protocol은 UI 기준 (2026-12-11 Tobe · UI 문구 대조) |
 | 6 | Waste Bin/Bottle 상태별 수 | Full 10 / Almost Full 20 / Available 50 | 기존 원본 `3543:95412`, `status-values.csv` 폐기함/폐액통 상태 |
 | 7 · 8 | 버튼 | Cancel / Quick Start | 기존 원본 `3543:95316` · `3543:95281` |
-| - | Case 1-1 Sample 수 | - / - | 기존 원본 케이스 `3543:95210` |
 
 ## 화면 표기 글자
 
@@ -182,8 +181,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | --- | --- | --- |
 | Quick Start | 화면 1 · 화면 8 · 케이스 Case 1-1 | LID-QUK-001 |
 | Check samples, consumables, and reagents for the run. | 화면 1 · 케이스 Case 1-1 | LID-QUK-002 |
-| Total Samples | 화면 2 · 케이스 Case 1-1 | LID-RUN-017 |
-| STAT Samples | 화면 2 · 케이스 Case 1-1 | LID-RUN-018 |
+| Total Samples | 화면 2 | LID-RUN-017 |
+| STAT Samples | 화면 2 | LID-RUN-018 |
 | Check Consumables Stock | 화면 3 | LID-QUK-003 |
 | Check Reagent Stock | 화면 4 | LID-QUK-004 |
 | Insufficient | 화면 3 · 화면 4 | LID-DAS-028 |
@@ -193,6 +192,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Check Test Protocol | 화면 5 | LID-RUN-014 |
 | Pre-Treatment Protocol | 화면 5 | LID-STN-002 |
 | Extraction Protocol | 화면 5 | LID-STN-003 |
+| Seegene Protocol | 화면 5 (Pre-Treatment Protocol 이름) | LID-RUN-065 |
 | SG protocol | 화면 5 | LID-STN-013 |
 | Check Waste Bin/Bottle | 화면 6 | LID-RUN-042 |
 | Full | 화면 6 | LID-DAS-030 |

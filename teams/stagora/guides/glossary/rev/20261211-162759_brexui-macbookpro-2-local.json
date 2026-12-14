@@ -1,0 +1,13 @@
+{
+  "rev": "20261211-162759_brexui-macbookpro-2-local",
+  "by": "Claude",
+  "reqBy": "유병규",
+  "at": "2026-12-11T16:27:59+09:00",
+  "note": "8. SecureUploader: 비어 있던 SecureUploader 문구 178행의 독일어·스페인어·이탈리아어·프랑스어·포르투갈어 번역 추가, 변경히스토리 v2.48",
+  "base": "20261211-095537_anjongbeom-ui-macbookair-2-local-29",
+  "pc": "BREXui-MacBookPro-2.local",
+  "req": "언어셋 › 표지-STAgora-언어셋: 8.SecureUploader 시트에서 german, Spanish, italian, French, Portuguese 언어 번역해서 채워줘.",
+  "jobId": "J049",
+  "file": "language-set/sheet11.csv",
+  "orig": true
+}

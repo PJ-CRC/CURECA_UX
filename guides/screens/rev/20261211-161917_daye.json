@@ -1,0 +1,14 @@
+{
+  "rev": "20261211-161917_daye",
+  "by": "정다예",
+  "at": "2026-12-11T16:19:17+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): LI-IVT-03-T-P Consumables Item details popup · 디스크립션 · 화면 표기 글자",
+  "base": "20261210-134503_brex-06-3",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "tobe/inventory/LI-IVT-03-T-P.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

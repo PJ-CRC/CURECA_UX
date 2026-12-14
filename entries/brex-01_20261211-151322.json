@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-151322",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T15:13:22+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Dashboard_tobe(완료) - 대조완료",
+  "frame": "TI-DAS",
+  "nodeId": "4385:157",
+  "type": "",
+  "text": "TI-DAS Door Status에 Closed 개수 더함",
+  "note": "Instrument Status 표 Door Status 칸에 모듈마다 Closed 줄을 더함 (Open · Closed 두 줄, UI 화면과 맞춤). 줄이 늘어난 만큼 Door Status 머리 칸 · 모듈 배경 · 카드 · 배경 · LNB 높이를 25px 늘림. Frame 1 디스크립션 5의 Door Status 줄도 고침\n근거: 사용자 결정 (2026-12-11) · POL-EQP-001 예외 바꿈 · 언어셋 LID-EVT-043",
+  "shot": "shots/brex-01_20261211-151322.jpg"
+}

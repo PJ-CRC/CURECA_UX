@@ -66,7 +66,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 정렬
   - Default : Modified Date/Time 기준 최신순(내림차순)
   - Default 조건 동일 시, User ID 기준 오름차순
-- <span style="color:red">노출 개수 : Default 10 items (10, 30, 50, 100 items)</span>
+- <span style="color:red">노출 개수 : Default 10 (10, 30, 50, 100)</span>
+- <span style="color:red">표기 : 노출 개수 뒤에 of {전체 개수} Items 한 줄로 노출 (예 : 10 of 638 Items)</span>
 - 동작
   - 특정 유저 행 클릭 시 <span style="color:red">User Details Popup 노출 : TI-STN-05-03-P</span>
   - <span style="color:red">데이터가 없을 경우 헤더는 유지하고 목록 영역에 안내 문구 노출 : No results found.</span>
@@ -94,6 +95,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - Modified Date/Time
   - 계정을 최종으로 수정한 일시 정보
   - Popup 내 [Save] 버튼 클릭 완료 시점
+- <span style="color:red">Details</span>
+  - <span style="color:red">클릭 시 User Details Popup 노출 : TI-STN-05-03-P</span>
 
 **3  [Delete] 버튼**
 - 정의 : User List를 단일 또는 다중 선택하여 삭제하는 기능
@@ -102,7 +105,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
   - 리스트 내 Checkbox에서 1개 이상의 항목이 선택되는 즉시
     - [Delete] 버튼이 Enabled 상태로 전환
   - [Delete] 버튼 클릭 시 Confirm 노출 : Confirm_015
-  - <span style="color:red">선택한 계정에 자기 계정이 있거나, 삭제 시 Service 계정이 하나도 남지 않을 경우</span>
+  - <span style="color:red">선택한 계정에 자기 계정이 있을 경우</span>
     - <span style="color:red">Confirm_015를 노출하지 않고 Alert 노출 : Alert_055</span>
     - <span style="color:red">선택한 계정을 하나도 삭제하지 않음</span>
 - 정책 참고 : POL-ACC-002
@@ -145,8 +148,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
-| 3 | Confirm | Confirm_015 | [Delete] 버튼 클릭 시 (선택한 계정에 자기 계정 · 마지막 Service 계정이 없을 때) | Delete 선택 시 → 해당 Confirm 닫힘 (User List에서 해당 계정 삭제) / Cancel 선택 시 → 해당 Confirm 닫힘 |
-| 3 | Alert | Alert_055 | [Delete] 버튼 클릭 시 선택한 계정에 자기 계정이 있거나, 삭제 시 Service 계정이 하나도 남지 않을 때 | OK 선택 시 → 해당 Alert 닫힘, 삭제하지 않음 |
+| 3 | Confirm | Confirm_015 | [Delete] 버튼 클릭 시 (선택한 계정에 자기 계정이 없을 때) | Delete 선택 시 → 해당 Confirm 닫힘 (User List에서 해당 계정 삭제) / Cancel 선택 시 → 해당 Confirm 닫힘 |
+| 3 | Alert | Alert_055 | [Delete] 버튼 클릭 시 선택한 계정에 자기 계정이 있을 때 | OK 선택 시 → 해당 Alert 닫힘, 삭제하지 않음 |
 
 ## 화면 예시 글자
 
@@ -155,8 +158,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | - | 화면 제목 | Account Setting | 기존 원본 (`Account Setting_asis` TI-STN-05 `3543:579110`) |
 | 1-1 | 검색 입력 칸 Placeholder | User ID, User Name, Email | 기존 원본 (`3543:579110`) |
 | 1-2 | User Type 선택 값 | All | 기존 원본 (`3543:579110`), 디스크립션 (1-2) Default |
-| 2 | Items | 638 | 기존 원본 (`3543:579110`) |
-| 2 | 노출 개수 | 10 items | COMM-5-g Type 1 번호 2 Default (C4) |
+| 2 | Items | 노출 개수 10 · of 638 Items | 기존 원본 (`3543:579110`), 모양은 UI 화면 (Tobe · UI 문구 대조) |
+| 2 | 노출 개수 | 10 | Common UX COMM-5-g Default |
 | 2-1 | 1행 | User 1 / Service / James Smith / john.doe@seegene.com / 2026-03-05 / 2026-03-07 / 2026-04-24 11:10:20 | 기존 원본 1행, User Type을 Service로 (반영 대기 TI-STN-05-R04 "화면 예시에 Service 계정 행") |
 | 2-1 | 2 ~ 4행 | User 2 ~ 4 / Admin / Michael Brown · Sarah Williams · David Jones / david.jones@seegene.com · - · - / 2026-03-05 / 2026-03-07 / 2026-04-24 11:10:20 | 기존 원본 2 ~ 4행 |
 | 2-1 | 5 ~ 10행 | User 5 ~ 10 / User / - · - · - · Jessica Miller · - · - / emily.j@seegene.com · sarah.williams@seegene.com · jessica.m@seegene.com · daniel.davis@seegene.com · - · - / 2026-03-05 / 2026-03-07 / 2026-04-24 11:10:20 | 기존 원본 5 ~ 10행 |
@@ -177,8 +180,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Admin | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | LID-STN-076 |
 | User | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | LID-STN-075 |
 | Search | 화면 1 | LID-STN-016 |
-| Items | 화면 2 | LID-STN-006 |
-| {n} items | 화면 2 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
+| {N} of {M} Items | 화면 2 (N = 노출 개수 10 · 30 · 50 · 100, M = 638) | LID-EVT-044 |
 | Delete | 화면 3 | LID-STN-019 |
 | Add User | 화면 4 | LID-STN-080 |
 | User ID | 화면 2-1 | LID-STN-073 |
@@ -187,4 +189,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Registration Date | 화면 2-1 | LID-STN-078 |
 | Last Login Date | 화면 2-1 | LID-STN-079 |
 | Modified Date/Time | 화면 2-1 | LID-STN-010 |
+| Details | 화면 2-1 | LID-STN-012 |
 | No results found. | 디스크립션 2 · 케이스 Case 2-1 | LID-STN-015 |

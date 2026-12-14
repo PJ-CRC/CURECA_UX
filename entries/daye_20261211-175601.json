@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-175601",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T17:56:01+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획-디자인 작업방 Part.2",
+  "page": "Run/Quick Start  Ⓛ ",
+  "frame": "LI-QUK",
+  "nodeId": "3373:196532",
+  "type": "",
+  "text": "파트2 Quick Start UX 디스크립션 화면 문구 현행화",
+  "note": "2.1 2차 LI-QUK 디스크립션을 바뀐 화면 문구에 맞춤: 서브 타이틀 끝 마침표, Total Samples · STAT Samples, 영역 타이틀 Check Consumables Stock · Check Reagent Stock · Check Test Protocol · Check Waste Bin/Bottle, nsufficient 오타 → Insufficient, 행 머리 Waste Bin/Bottle. 작업 페이지 미지정이라 이번만 정다예 허락으로 고침",
+  "shot": ""
+}

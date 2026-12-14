@@ -44,6 +44,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 - 정의
   - 입력 및 선택 후 [Search] 버튼 클릭 시, 해당되는 Event 노출
 - Event ID, Code(Text Input)
+  - 레이블 : Event ID, Code (입력칸 왼쪽)
   - 기능 : 입력값과 Event ID 또는 Code가 정확히 일치하는 Event 검색
   - Default : 빈 값
 - Type(Dropdown)
@@ -59,6 +60,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Default : All
   - 드롭다운 리스트 항목 : All, Open, Closed
 - 기간 검색(Period)
+  - 레이블 : Occurred Date (입력칸 왼쪽)
   - Default : 최근 7일 (오늘 포함)
   - 오늘 이후 날짜 선택 불가
   - 최대 선택 기간 : 1년
@@ -86,6 +88,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Level : Error, Warning
   - Occurred Date/Time : Event 발생 일시 / 표기 : YYYY-MM-DD hh:mm
   - Status : Open, Closed
+  - Details : 상세 보기 아이콘. 클릭 시 해당 Event의 Event Detail로 전환 : TI-EVT-01-P (행 클릭과 같음)
 - 동작
   - 행 클릭 시, 해당 Event의 Event Detail로 전환 : TI-EVT-01-P
   - 한 페이지에 (9) 노출 개수 Dropdown에서 선택한 개수만큼 노출
@@ -148,7 +151,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Event History | 화면 제목 | LID-EVT-001 |
-| Event ID, Code | 화면 1 | LID-EVT-002 |
+| Event ID, Code | 화면 1 (레이블 · 입력칸 글자) | LID-EVT-002 |
+| Occurred Date | 화면 1 (기간 레이블) | LID-EVT-015 |
 | Type | 화면 1 · 화면 3 | LID-EVT-004 |
 | Module | 화면 1 · 화면 3 | LID-EVT-012 |
 | Level | 화면 1 · 화면 3 | LID-EVT-014 |
@@ -173,14 +177,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Reset | 화면 1 | LID-EVT-022 |
 | Search | 화면 1 | LID-STN-016 |
 | Items | 화면 2 | LID-STN-006 |
-| {n} items | 화면 9 · 디스크립션 9 (n = 10, 30, 50, 100) | |
-| of | 화면 2 (`10 items of Items 1,112`) | |
 | No results found. | 디스크립션 3 | LID-STN-015 |
 | Export | 화면 6 | LID-EVT-023 |
 | Code | 화면 3 | LID-EVT-010 |
 | Description | 화면 3 | LID-EVT-011 |
 | Unit | 화면 3 | LID-EVT-013 |
 | Occurred Date/Time | 화면 3 | LID-EVT-016 |
+| Details | 화면 3 | LID-STN-012 |
 | Inbound Trolley | 화면 3 | LID-EVT-054 |
 | Outbound Trolley | 화면 3 | LID-EVT-055 |
 | Trolley | 화면 3 | LID-EVT-056 |

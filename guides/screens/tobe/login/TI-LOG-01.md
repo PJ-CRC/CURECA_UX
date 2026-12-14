@@ -73,6 +73,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 - 로그인 페이지에서만 노출
 - 표출 텍스트 : © Seegene Inc. All rights reserved.
 
+**7  Sign In 타이틀**
+- 표출 텍스트 : Sign In
+- 서브 타이틀 : Enter your ID and password to access page.
+
+**8  슬로건**
+- 표출 텍스트 : CURECA™
+- 슬로건 : Re-Architecting High-Multiplex Laboratories. From managing instruments to operating a laboratory that runs itself.
+
 ## 케이스
 
 ### Case 1. 아이디/비밀번호 오류 시
@@ -120,4 +128,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=40
 | Please enter your password | 화면 3 | LID-LOG-006 |
 | Sign In | 화면 4 · 케이스 Case 1-1 | LID-LOG-007 |
 | © Seegene Inc. All rights reserved. | 화면 6 | LID-LOG-009 |
+| Sign In | 화면 7 · 케이스 Case 1-1 | LID-LOG-001 |
+| Enter your ID and password to access page. | 화면 7 · 케이스 Case 1-1 | LID-LOG-002 |
+| CURECA™ | 화면 8 | LID-LOG-029 |
+| Re-Architecting High-Multiplex Laboratories. From managing instruments to operating a laboratory that runs itself. | 화면 8 | LID-LOG-008 |
 | Invalid ID or password. ({n}/10 attempts) | 케이스 Case 1-1 (n = 1) | LID-LOG-010 |

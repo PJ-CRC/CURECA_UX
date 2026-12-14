@@ -14,7 +14,7 @@ policies: [POL-STA-001, POL-STA-002, POL-STA-003 · DS-0063, POL-STA-004, POL-CO
 basis:
 basis_versions:
 source: tobe
-figma:
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=6059-22584
 ---
 # TI-STA-01-01 Test Count - Chart
 
@@ -51,6 +51,7 @@ figma:
     - 선택된 개별 검사 항목별, 조회 기간 내 누적 검사 건수 각각 <span style="color:red">노출</span>
     - <span style="color:red">~~마스터 코드 순서에 따라 좌→우 고정 배치~~</span>
     - <span style="color:red">Common UX 정렬 규칙을 따르고, 규칙이 없는 항목은 오름차순으로 좌→우 배치</span>
+- 공통 UX 참고 : COMM-5-g
 - 정책 참고 : POL-STA-003, POL-STA-004
 
 **3  검사 건수 추이 통계 영역**
@@ -99,6 +100,7 @@ figma:
 - 포맷 (Format) : .csv
 - 포함 데이터
   - <span style="color:red">Legend</span> 설정값, 필터 조건, 테이블 집계 결과값 등 화면 내 <span style="color:red">노출</span>된 전체 데이터셋 포함
+- 공통 UX 참고 : COMM-5-c
 - 정책 참고 : POL-STA-003, POL-COM-006
 
 **6  통계 지표 정보**
@@ -109,6 +111,7 @@ figma:
   - 데이터 로딩 시 화면 노출
 - 노출 항목
   - Test Count, Test Ratio, Test TAT, Test Cost
+- 공통 UX 참고 : COMM-5-s
 - 정책 참고 : POL-STA-001, POL-STA-003
 - 케이스 참고 : TI-STA-01/Case > Case 2
 
@@ -128,7 +131,7 @@ figma:
   - Monthly ➔ Daily 전환 시 데이터 상속 및 최대 범위 제한
     - 기존 선택된 월의 시작월 1일부터 <span style="color:red">종료월 말일과 어제 중 이른 날짜까지로</span> 일자 범위를 자동 변환
     - 단, 변환된 일자 범위가 Daily 최대 조회 한도(3개월/90일<span style="color:red">, 종료일 포함</span>)를 초과할 경우, <span style="color:red">종료일</span>을 기준으로 역산하여 최대 3개월(90일) 범위로 기간 노출
-- 공통 UX 참고 : COMM-5-d
+- 공통 UX 참고 : COMM-5-d, COMM-5-h
 - 정책 참고 : POL-STA-002
 
 **6-2  통계 대상(검사 항목) 선택 영역 : Legend**
@@ -146,7 +149,7 @@ figma:
     - Swab, Aspirate, BAL, Saliva, Sputum, Raw stool, Cary-blair, eNAT stool, Fecal swab, Thinprep, Surepath, Cellpreserv, Urine, Semen
 - 정렬 (노출 항목)
   - <span style="color:red">Common UX 정렬 규칙을 따르고, 규칙이 없는 항목은 오름차순</span>
-- 공통 UX 참고 : COMM-4-a
+- 공통 UX 참고 : COMM-4-a, COMM-5-f, COMM-5-q, COMM-5-s
 - 정책 참고 : POL-STA-003
 - 케이스 참고 : TI-STA-01/Case > Case 3, TI-STA-01/Case > Case 4
 
@@ -154,6 +157,7 @@ figma:
 - <span style="color:red">Default : Chart 선택</span>
 - Chart 선택 시 꺾은선 그래프로 <span style="color:red">노출</span>
 - Table 선택 시 표로 <span style="color:red">노출</span>
+- 공통 UX 참고 : COMM-5-s
 - 정책 참고 : POL-STA-001
 - 화면 참고 : TI-STA-01-01, TI-STA-01-02
 
@@ -214,10 +218,10 @@ figma:
 | --- | --- | --- | --- |
 | - | 화면 제목 | Test Analytics | 기존 원본 그대로 |
 | 1 | 차트 타이틀 · 버튼 | Test Count / Export | 기존 원본 그대로 |
-| 2 | 합계 표 (검사 항목 열 10개) | Total 731,400 / RP1 80,500 · RP2 67,400 · RP3 67,800 · PB 89,900 · GI-V 74,800 · GI-B1 74,800 · GI-B2 62,500 · GI-P 75,900 · Allplex HPV28 68,900 · STI-12 68,900 | 지어 씀: 3-3 일별 값 14개의 합 (앞 7일은 기존 원본 TI-STA-01-02 추이 표, 뒤 7일은 앞 7일 되풀이, C2). 검사 항목 이름 `glossary/test-items.csv` |
+| 2 | 합계 표 (검사 항목 열 10개) | Total 678,000 / RP1 75,000 · RP2 64,150 · RP3 64,550 · PB 81,900 · GI-V 69,900 · GI-B1 69,200 · GI-B2 56,850 · GI-P 69,900 · Allplex HPV28 65,650 · STI-12 60,900 | 지어 씀: 3-3 일별 값 14개의 합 (앞 7일은 기존 원본 TI-STA-01-02 추이 표, 뒤 7일은 앞 7일 되풀이, C2. TI-STA-01-02 추이 표와 같은 데이터 — 01-14는 데이터 없음, STI-12 01-10은 0, 1단계 답 Q3). 검사 항목 이름 `glossary/test-items.csv` |
 | 3-1 | X축 날짜 14개 | 01-01 ~ 01-14 | 지어 씀: 기본 조회 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C2), 모양은 기존 원본 (asis 3543:412518) |
 | 3-2 | Y축 | (Unit : count) / 10,000 · 8,000 · 6,000 · 4,000 · 2,000 · 0 | 기존 원본 그대로 |
-| 3-3 | 꺾은선 10개 (점 14개) | 검사 항목마다 기존 원본 TI-STA-01-02 추이 표 7일 값 → 뒤 7일 같은 값 되풀이 | 기존 원본 (asis TI-STA-01-02 추이 표) + 지어 씀 (C2) |
+| 3-3 | 꺾은선 10개 (점 13개) | 검사 항목마다 기존 원본 TI-STA-01-02 추이 표 7일 값 → 뒤 6일 같은 값 되풀이 (01-14는 데이터 없음이라 점 없음, STI-12 01-10은 0) | 기존 원본 (asis TI-STA-01-02 추이 표) + 지어 씀 (C2, TI-STA-01-02 추이 표와 같은 데이터) |
 | 4 | 차트 범례 | RP1 · RP2 · RP3 · PB · GI-V · GI-B1 · GI-B2 · GI-P · Allplex HPV28 · STI-12 | 기존 원본 그대로, `glossary/test-items.csv` |
 | 6 | Key Metrics | Test Count (선택) / Test Ratio / Test TAT / Test Cost | 기존 원본 그대로, POL-STA-001 규칙 4 |
 | 6-1 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C2) |

@@ -71,9 +71,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 - 정책 참고 : POL-SMP-002
 
 **2-1  노출 개수(Dropdown)**
-- Items 옆 단위 보기 UI
-  - 10 / 30 / 50 / 100 Items
-- Default : 10 Items
+- <span style="color:red">드롭다운 리스트 항목</span>
+  - <span style="color:red">10, 30, 50, 100</span>
+- <span style="color:red">Default : 10</span>
+- <span style="color:red">표기 : 노출 개수 뒤에 of {전체 개수} Items 한 줄로 노출 (예 : 10 of 98 Items)</span>
 - 선택 시 해당 개수로 즉시 갱신, 1페이지로 이동
 - 공통 UX 참고 : COMM-5-g
 
@@ -88,10 +89,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 - 유형 : Type 1 Number
 - 공통 UX 참고 : COMM-5-l
 
-**4  [Cancel] 버튼**
-- 클릭 시, 재전송 없이 Popup 닫힘
-
-**5  [Resend All] 버튼**
+**4  [Resend All] 버튼**
 - 리스트 대상 전체 항목(모든 페이지) 재전송
 - Checkbox 선택 여부와 무관
 - Default : 활성화 (재전송 대상이 없을 경우 비활성화)
@@ -99,7 +97,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
   - [Resend] 선택 시 → 전체 항목 LIS로 재전송 요청 & Alert 노출 : Alert_047
   - [Cancel] 선택 시 → Confirm 닫힘, 재전송하지 않음
 
-**6  [Resend Selected] 버튼**
+**5  [Resend Selected] 버튼**
 - 선택한 항목만 재전송
 - Default : 비활성화
 - 활성화 조건 : 1건 이상 선택된 경우
@@ -114,17 +112,17 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
-| 5 | Confirm | Confirm_031 | [Resend All] 선택 시 | Resend 선택 시 → 전체 항목 LIS로 재전송 요청 & Alert_047 노출 / Cancel 선택 시 → 변경 없음 |
-| 5 | Alert | Alert_047 | Confirm_031에서 [Resend] 선택 시 | OK 선택 시 → Alert 닫힘 & TI-TMG-01 리스트 갱신 |
-| 6 | Alert | Alert_047 | [Resend Selected] 선택 시 | OK 선택 시 → Alert 닫힘 & TI-TMG-01 리스트 갱신 |
+| 4 | Confirm | Confirm_031 | [Resend All] 선택 시 | Resend 선택 시 → 전체 항목 LIS로 재전송 요청 & Alert_047 노출 / Cancel 선택 시 → 변경 없음 |
+| 4 | Alert | Alert_047 | Confirm_031에서 [Resend] 선택 시 | OK 선택 시 → Alert 닫힘 & TI-TMG-01 리스트 갱신 |
+| 5 | Alert | Alert_047 | [Resend Selected] 선택 시 | OK 선택 시 → Alert 닫힘 & TI-TMG-01 리스트 갱신 |
 
 ## 화면 예시 글자
 
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
-| 2 | Items | 98 | 기존 원본 (TI-TMG-01-P `3543:102056`) |
+| 2 | Items | of 98 Items | 기존 원본 (TI-TMG-01-P `3543:102056`, 개수), 모양은 UI 화면 (Tobe · UI 문구 대조) |
 | 2 | 리스트 행 | 기존 원본 10행 그대로 (Sample ID · Product · Sample Type · Order Date · Start Date/Time · End Date/Time) | 기존 원본 (TI-TMG-01-P `3543:102056`). Product · Sample Type 값은 `glossary/test-items.csv` · `sample-types.csv`에 있음 |
-| 2-1 | 노출 개수 | 10 Items | 기존 원본 |
+| 2-1 | 노출 개수 | 10 | 기존 원본 |
 | 3 | 페이지 번호 | 1 ~ 10 | 기존 원본 |
 
 ## 화면 표기 글자
@@ -134,14 +132,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=45
 | Resend Results to LIS | 화면 1 | LID-TMG-045 |
 | The test results below failed to send to the LIS. Select the results to resend. | 화면 1 | LID-TMG-046 |
 | No failed results to resend. | 디스크립션 1 | LID-TMG-047 |
-| Items | 화면 2 | LID-STN-006 |
-| {n} Items | 화면 2-1 (n = 10 · 30 · 50 · 100) | LID-STN-006 |
+| {N} of {M} Items | 화면 2 · 2-1 (N = 노출 개수 10 · 30 · 50 · 100, M = 98) | LID-STN-006 |
 | Sample ID | 화면 2 | LID-RUN-019 |
 | Product | 화면 2 | LID-RUN-023 |
 | Sample Type | 화면 2 | LID-STN-023 |
 | Order Date | 화면 2 | LID-RUN-020 |
 | Start Date/Time | 화면 2 | LID-TMG-004 |
 | End Date/Time | 화면 2 | LID-TMG-005 |
-| Cancel | 화면 4 | LID-STN-021 |
-| Resend All | 화면 5 | LID-TMG-048 |
-| Resend Selected | 화면 6 | LID-TMG-049 |
+| Resend All | 화면 4 | LID-TMG-048 |
+| Resend Selected | 화면 5 | LID-TMG-049 |

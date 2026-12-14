@@ -2,24 +2,25 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 27개, 사용 27개 · 삭제 0개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 37개, 사용 35개 · 삭제 2개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | LID-CPW-005 |  | 사용 | AI 번역 | T/L | title | Profile |  | Profil | Perfil | Perfil | Profilo | Profil |  | Popup 타이틀 Profile로 바뀜 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P |
-| LID-STN-197 | ref | 사용 | AI 번역 | T/L | title | General | 일반 | Allgemein | Geral | General | Generale | Général |  | 탭 명 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P |
+| LID-STN-197 | ref | 사용 | 법인 검토 완료 | T/L | title | General | 일반 | Allgemein | Geral | General | Generale | Général |  | 탭 명 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P |
 | LID-CPW-001 |  | 사용 | 법인 검토 완료 | T/L | title | Change Password | 비밀번호 변경 | Passwort ändern | Alterar Senha | Cambiar Contraseña | Cambia Password | Changer le mot de passe |  | 탭 명 Popup 타이틀에서 탭으로 바뀜 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P |
-| LID-LOG-003 | ref | 사용 | AI 번역 | T/L | txt | ID | ID | ID | - | - | - | - |  | 필드 레이블 읽기 전용 | Profile | TI-CPW-01-P / LI-CPW-01-P |
-| LID-STN-076 | ref | 삭제 | AI 번역 | T/L | txt | Admin | - | - | - | - | - | - | LID-COM-SCD-050 | General 탭 계정 종류 배지 | Profile | TI-CPW-01-P / LI-CPW-01-P |
-| LID-STN-075 | ref | 삭제 | AI 번역 | T/L | txt | User | 사용자 | Benutzer | Utilizador | Usuario | Utente | Utilisateur | LID-COM-SCD-051 | General 탭 계정 종류 배지 | Profile | TI-CPW-01-P / LI-CPW-01-P |
-| LID-STN-046 | ref | 사용 | AI 번역 | T/L | txt | Name | 이름 | Name | Nome | Nombre | Nome | Nom | LID-COM-TRM-191 | 필드 레이블 | Profile | TI-CPW-01-P / LI-CPW-01-P |
+| LID-LOG-003 | ref | 사용 | 법인 검토 완료 | T/L | txt | ID | ID | ID | - | - | - | - |  | 필드 레이블 읽기 전용 | Profile | TI-CPW-01-P / LI-CPW-01-P |
+| LID-STN-076 | ref | 사용 | AI 번역 | T/L | txt | Admin | - | - | - | - | - | - | LID-COM-SCD-050 | General 탭 ID 카드 계정 종류 (User Type) | Profile | TI-CPW-01-P / LI-CPW-01-P |
+| LID-STN-075 | ref | 사용 | AI 번역 | T/L | txt | User | 사용자 | Benutzer | Utilizador | Usuario | Utente | Utilisateur | LID-COM-SCD-051 | General 탭 ID 카드 계정 종류 (User Type) | Profile | TI-CPW-01-P / LI-CPW-01-P |
+| LID-STN-490 | ref | 사용 | AI 번역 | T | txt | Service |  | Service | Serviço | Servicio | Servizio | Service |  | General 탭 ID 카드 계정 종류 (User Type) | Profile | TI-CPW-01-P / LI-CPW-01-P |
+| LID-STN-046 | ref | 사용 | 법인 검토 완료 | T/L | txt | Name | 이름 | Name | Nome | Nombre | Nome | Nom | LID-COM-TRM-191 | 필드 레이블 | Profile | TI-CPW-01-P / LI-CPW-01-P |
 | LID-CPW-006 |  | 사용 | AI 번역 | T/L | txt | Email |  | E-Mail | E-mail | Correo electrónico | E-mail | E-mail |  | 필드 레이블 | Profile | TI-CPW-01-P / LI-CPW-01-P |
-| LID-STN-170 | ref | 사용 | AI 번역 | T | txt | Language | 언어 | Sprache | Idioma | Idioma | Lingua | Langue |  | General 탭 언어 항목 | Profile | TI-CPW-01-P |
+| LID-STN-170 | ref | 사용 | 법인 검토 완료 | T | txt | Language | 언어 | Sprache | Idioma | Idioma | Lingua | Langue |  | General 탭 언어 항목 | Profile | TI-CPW-01-P |
 | LID-CPW-007 |  | 사용 | AI 번역 | T | txt | Event Notifications |  | Ereignisbenachrichtigungen | Notificações de eventos | Notificaciones de eventos | Notifiche eventi | Notifications d'événements |  | 필드 레이블 | Profile | TI-CPW-01-P |
-| LID-CPW-008 |  | 삭제 | AI 번역 | T | txt | Receive alerts errors and warnings. |  | Benachrichtigungen bei Fehlern und Warnungen erhalten. | Receber alertas de erros e avisos. | Recibir alertas de errores y advertencias. | Ricevi avvisi per errori e avvertenze. | Recevoir des alertes pour les erreurs et avertissements. |  | 스위치 설명 | Profile | TI-CPW-01-P |
+| LID-CPW-008 |  | 사용 | AI 번역 | T | txt | Receive alerts errors and warnings. |  | Benachrichtigungen bei Fehlern und Warnungen erhalten. | Receber alertas de erros e avisos. | Recibir alertas de errores y advertencias. | Ricevi avvisi per errori e avvertenze. | Recevoir des alertes pour les erreurs et avertissements. |  | 스위치 설명 | Profile | TI-CPW-01-P |
 | LID-CPW-009 |  | 사용 | AI 번역 | T/L | txt | Please enter a valid email address. |  | Bitte geben Sie eine gültige E-Mail-Adresse ein. | Insira um endereço de e-mail válido. | Introduzca una dirección de correo electrónico válida. | Inserisci un indirizzo e-mail valido. | Veuillez saisir une adresse e-mail valide. |  | 이메일 형식 오류 문구 | Profile | TI-CPW-01-P/Case / LI-CPW-01-P/Case |
-| LID-STN-021 | ref | 사용 | AI 번역 | T/L | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 취소 버튼 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P |
-| LID-STN-022 | ref | 사용 | AI 번역 | T/L | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 저장 버튼 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P |
+| LID-STN-021 | ref | 사용 | 법인 검토 완료 | T/L | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 취소 버튼 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P |
+| LID-STN-022 | ref | 사용 | 법인 검토 완료 | T/L | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 저장 버튼 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P |
 | LID-CPW-002 |  | 사용 | 법인 검토 완료 | T/L | txt | Current Password | 현재 비밀번호 | Aktuelles Passwort | Senha Atual | Contraseña Actual | Password Attuale | Mot de passe actuel |  | 필드 레이블 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P |
 | LID-CPW-003 |  | 사용 | 법인 검토 완료 | T/L | txt | Enter your current password |  | Aktuelles Passwort eingeben | Digite sua senha atual | Introduzca su contraseña actual | Inserisci la password attuale | Saisissez votre mot de passe actuel |  | 플레이스홀더 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P |
 | LID-LOG-013 | ref | 사용 | 법인 검토 완료 | T/L | txt | New Password | 새 비밀번호 | Neues Passwort | Nova Senha | Nueva Contraseña | Nuova Password | Nouveau mot de passe |  | 필드 레이블 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P |
@@ -40,8 +41,8 @@
 | LID-STN-446 | ref | 사용 | AI 번역 | T | txt | Italiano |  | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
 | LID-STN-447 | ref | 사용 | AI 번역 | T | txt | Português |  | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
 | LID-STN-448 | ref | 사용 | AI 번역 | T | txt | 한국어 |  | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
-| LID-STN-070 | ref | 사용 | 법인 검토 완료 | T | txt | On | 켜짐 | Ein | Ligado | Encendido | On | Activé | LID-COM-TRM-215 | General 탭 Event Notifications 옵션 값 | Profile | TI-CPW-01-P |
-| LID-STN-071 | ref | 사용 | 법인 검토 완료 | T | txt | Off | 꺼짐 | Aus | Desligado | Apagado | Off | Désactivé | LID-COM-TRM-216 | General 탭 Event Notifications 옵션 값 | Profile | TI-CPW-01-P |
+| LID-STN-070 | ref | 삭제 | 법인 검토 완료 | T | txt | On | 켜짐 | Ein | Ligado | Encendido | On | Activé | LID-COM-TRM-215 | General 탭 Event Notifications 옵션 값 | Profile | TI-CPW-01-P |
+| LID-STN-071 | ref | 삭제 | 법인 검토 완료 | T | txt | Off | 꺼짐 | Aus | Desligado | Apagado | Off | Désactivé | LID-COM-TRM-216 | General 탭 Event Notifications 옵션 값 | Profile | TI-CPW-01-P |
 
 ## 변경 이력
 
@@ -50,3 +51,4 @@
 | 2026-11-17 | 언어셋 v0.05 엑셀 목록 시트에서 옮겨 원본으로 만듦 | 사용자 요청 (서보경) |
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 20칸 채움 (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
+| 2026-12-13 | Profile Tobe · UI 문구 대조 확정 5 · 6번: ID 카드 계정 종류 Admin · User 사용으로, Service 줄 추가, Event Notifications 토글 설명 사용으로 · On / Off 삭제 (`db/history.md` 항목 이력 2026-12-13 줄) | 사용자 요청 (정다예) |

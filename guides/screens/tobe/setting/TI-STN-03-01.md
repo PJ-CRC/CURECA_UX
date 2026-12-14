@@ -6,12 +6,12 @@ title: Pre-Treatment Protocol
 path: Protocol Setting > Pre-Treatment Protocol
 type: Page
 version: 2.0
-date: 2026.06.15
-author: BREX
+date: 2026.12.11
+author: 하승현
 client_mode: []
 user_type: [Service, Admin]
 policies: [POL-TST-006]
-basis: 2026-12-03 10:32 · history f088a7ab5
+basis: 2026-12-11 16:06 · history 29e27e25ed
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-02 22:04
   policy: CURECA 정책서 @2026-11-30 19:08
@@ -60,13 +60,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 **3  Items 개수**
 - 정의 : Pre-Treatment Protocol 모든 항목 개수 총합 출력
-- <span style="color:red">최대 개수 : 제한 없음</span>
+- 최대 개수 : 제한 없음
+- <span style="color:red">표기 : (3-1) 노출 개수 뒤에 of {전체 개수} Items 한 줄로 노출 (예 : 10 of 1,000 Items)</span>
 - 공통 UX 참고 : COMM-5-g
 
 **3-1  노출 개수(Dropdown)**
-- Default : 10 items
+- <span style="color:red">위치 : (3) Items 개수 왼쪽, 같은 줄</span>
+- Default : <span style="color:red">10</span>
 - 드롭다운 리스트 항목
-  - 10 items, 30 items, 50 items, 100 items
+  - <span style="color:red">10, 30, 50, 100</span>
 - 공통 UX 참고 : COMM-5-g
 
 **4  [Edit] 버튼**
@@ -119,6 +121,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 케이스 참고 : TI-STN-03-01/Case > Case 3
 
 **5-6  상세 화면 이동 버튼**
+- <span style="color:red">컬럼 이름 : Details</span>
 - 동작
   - 선택 시 [TI-STN-03-01-02] 화면으로 이동
 
@@ -181,8 +184,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 2-1 | 검색 필드 Placeholder | Enter protocol name / Enter modified by | 기존 원본 (asis TI-STN-03-01 검색 영역) |
-| 3 | Items | 1,000 | 기존 원본 |
-| 3-1 | 노출 개수 | 10 items | Common UX COMM-5-g Default |
+| 3 | Items | of 1,000 Items | 기존 원본 (개수), 모양은 요청자 확인 3 답 (UI 모양) |
+| 3-1 | 노출 개수 | 10 | Common UX COMM-5-g Default |
 | 5 | 목록 | 기존 원본 10행 그대로 (Seegene Protocol · SG protocol · Applied · - · - / Test Protocol AA ~ II · - · Admin01 ~ 09 · 2026-03-24 10:24:56) | asis TI-STN-03-01 목록 |
 | 6 | Pagination | 기존 원본 그대로 (1 ~ 10) | asis TI-STN-03-01 |
 | Case 1 | 검색 결과 없음 | 기존 원본 그대로 (OAKS · 10000 · Items 0 · No results found.), 목록 머리는 본 화면 목록 머리와 같게 (원본 `No.` 열 → Protocol Name · Usage · Modified By · Modified Date/Time · Copy) | asis `TI-STN-03-01 / 세부정의` 2-3 |
@@ -201,8 +204,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Modified By | 화면 2-1 · 5-3 | LID-STN-009 |
 | Enter modified by | 화면 2-1 | LID-STN-005 |
 | Search | 화면 2-2 | LID-STN-016 |
-| Items | 화면 3 | LID-STN-006 |
-| {n} items | 화면 3-1 (n = 10 · 30 · 50 · 100) | LID-IVT-151 |
+| {N} of {M} Items | 화면 3 · 3-1 (N = 노출 개수 10 · 30 · 50 · 100, M = 1,000) | LID-STN-006 |
+| Details | 화면 5-6 (목록 머리) | |
 | Edit | 화면 4 | LID-STN-017 |
 | Usage | 화면 5-2 | LID-STN-008 |
 | Modified Date/Time | 화면 5-4 | LID-STN-010 |

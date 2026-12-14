@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-175440",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T17:54:40+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "LIS Setting_tobe(완료)",
+  "frame": "TI-STN-04-01-T",
+  "nodeId": "3893:19",
+  "type": "",
+  "text": "LIS Setting Tobe 디스크립션을 바뀐 화면에 맞춤",
+  "note": "- TI-STN-04-01-T #2: Transport Protocol(Dropdown) → (Radio Button), 「드롭다운 리스트 항목」 → 「선택 항목 : MLLP, HTTP」, 공통 UX COMM-5-h → COMM-5-q\n- TI-STN-04-01-T #4: 제목 T-IOS Network (Push Mode Only) → T-IOS Network, 정의에 「타이틀 아래 보조 문구 : Push Mode Only」 추가\n- TI-STN-04-02-T 우측 영역(Depth 구조): 노출 항목에 「Items : Products 목록에 보이는 Product 수 (검색하면 검색 결과 수)」 추가\n- TI-STN-04-01-T 프레임 높이 1190 → 1202 (디스크립션 잘림 방지)",
+  "shot": "shots/brex-01_20261211-175440.jpg"
+}

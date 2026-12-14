@@ -50,7 +50,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Event Level에 맞는 아이콘 노출 (Error, Warning)
 - 정책 참고 : POL-EVT-001
 
-**2  Code**
+**2  Event Code**
 - 정의
   - Event Code 노출
 
@@ -107,6 +107,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Event Message Popup이 2개 이상일 경우 노출(1개일 경우 미노출)
 - 노출 항목
   - 현재 보고 있는 메시지 순서 / 총 발생한 Event Message 개수
+  - 표기 : {n} / {m} Event
 - 정책 참고 : POL-EVT-003
 
 **12  [< >] 메시지 변경 버튼**
@@ -144,10 +145,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| {n}/{m} | 화면 11 (n = 1, m = 20) | |
+| {n} / {m} | 화면 11 (n = 1, m = 20) | |
+| Event | 화면 11 | LID-INS-018 |
 | Close All | 화면 10 | LID-EVT-046 |
-| Event Code: | 화면 2 | LID-EVT-041 |
-| Type: | 화면 3 | LID-EVT-004 |
+| Event Code | 화면 2 | LID-EVT-041 |
+| Type | 화면 3 | LID-EVT-004 |
 | Inventory | 화면 3 | LID-IVT-001 |
 | Instrument | 디스크립션 3 | LID-EVT-005 |
 | Sample | 디스크립션 3 | LID-SPT-022 |
@@ -157,8 +159,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Description | 화면 4 | LID-EVT-011 |
 | Effect | 화면 5 | LID-EVT-045 |
 | Recommended Action | 화면 6 | LID-EVT-031 |
-| Module: | 화면 7 | LID-EVT-012 |
-| Unit: | 화면 7 | LID-EVT-013 |
+| Module | 화면 7 | LID-EVT-012 |
+| Unit | 화면 7 | LID-EVT-013 |
 | High-throughput Extraction | 화면 7 | LID-EVT-051 |
 | M9600 | 화면 7 | LID-EVT-058 |
 | Close | 화면 8 | LID-EVT-039 |

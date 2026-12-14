@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-155446",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T15:54:46+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Dashboard Ⓛ / Ⓣ ",
+  "frame": "TI-DAS · TI-ADS GNB (2.1 2차 UI)",
+  "nodeId": "12526:294515",
+  "type": "",
+  "text": "GNB CURECA 이름 띄어쓰기",
+  "note": "「CURECA(1)」 → 「CURECA (1)」. 2.1 2차 UI 프레임 · 스켈레톤 · 케이스 16곳 (31개)\n근거: POL-COM-005 「CURECA (Index)」, 사용자 결정 (2026-12-11)",
+  "shot": ""
+}

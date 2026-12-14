@@ -6,12 +6,12 @@ title: Extraction Protocol
 path: Protocol Setting > Extraction Protocol
 type: Tab
 version: 2.0
-date: 2026.06.15
-author: BREX
+date: 2026.12.11
+author: 하승현
 client_mode: [Main Mode, Console Mode, MS Mode]
 user_type: [Service, Admin]
 policies: [POL-TST-006]
-basis: 2026-12-03 10:32 · history f088a7ab5
+basis: 2026-12-11 16:06 · history 29e27e25ed
 basis_versions:
   rules: CURECA 작업규칙 @2026-12-02 22:04
   policy: CURECA 정책서 @2026-11-30 19:08
@@ -97,6 +97,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 표기 : YYYY-MM-DD hh:mm:ss
 
 **4-5  상세 화면 이동 버튼**
+- <span style="color:red">컬럼 이름 : Details</span>
 - 동작
   - 선택 시 [LI-STN-03-02-02] 화면으로 이동
 
@@ -151,3 +152,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | SG protocol | 화면 4-1 | LID-STN-013 |
 | Applied | 화면 4-2 | LID-STN-014 |
 | No results found. | 케이스 Case 1-1 | LID-STN-015 |
+| Details | 화면 4-5 (목록 머리) | |

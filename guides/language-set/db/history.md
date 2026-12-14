@@ -6,6 +6,7 @@
 
 | 버전 | 날짜 | 내용 | 작성자 |
 | --- | --- | --- | --- |
+|  | 2026-12-11 | 원본 정리 (Claude): 재사용(`ref`) 줄의 검증 상태를 같은 ID의 원본 줄(재사용 아님 · 사용)과 같게 맞춤 194건 (AI 번역 → 법인 검토 완료 186 · 법인 검토 완료 → AI 번역 8, 메뉴 파일 20개). ref 줄은 원본의 글자 · 번역을 그대로 쓰므로 검증 상태도 원본을 따름(요청자 결정). 법인 검토(v0.06) 뒤 영어가 바뀐(`변경`) ID 99개는 원본 · ref 줄 모두 이미 AI 번역이라 그대로. 원본 줄이 `삭제`뿐인 ref 6줄은 tobe 화면 MD로 다시 보고: LID-STN-116(Information TI-INF-03-02에서 씀)은 Information ref 줄을 원본으로 올리고 검증 상태는 삭제된 원본(글자 · 번역 같음)의 법인 검토 완료를 따름, LID-SPT-043(Inventory 12개 화면 · TI-STN-01-01에서 씀)은 Inventory ref 줄을 원본으로 올리고 Policy Setting은 ref로 둠, LID-EVT-044는 쓰는 화면이 없어(그 화면들은 Items LID-STN-006을 씀) 그대로 둠 | 서보경 |
 | v0.06 | 2026-11-19 | 모듈·유닛 명칭 변경<br>A 시트 미번역 용어 추가: 적재 기물, 시약 구성품 정보<br>문장 속 미번역 용어 영어 유지<br>Material Setup 문구를 화면 설계서·디자인 기준으로 수정<br>법인 검토 표시(A열) 추가<br>원본 반영 (2026-11-19, Claude): A열에 추가 · 변경 표시가 있는 줄의 검증 상태를 `AI 번역`으로 (법인 검토 완료 → AI 번역 68건: 목록 55 · 공통 13). `검토`만 붙은 줄은 법인 번역에서 미번역 용어만 영어로 돌린 것이라 그대로 둠 | 하승현 |
 | v0.05 | 2026-11-17 | 2026.11.13 기준 화면 반영 (목록 시트 재작성)<br>추가·변경 항목 다국어 AI 번역 (법인 검토 전) | 하승현 |
 | v0.04 | 2026-10-07 | v2.0 개발사 공유에 따른 텍스트 수정 | 하승현 |
@@ -4058,3 +4059,121 @@
 | 2026-12-11 |  | LID-STN-370 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 재사용 추가 |  | Select date range | 작업 기록 20261211-최고관리자-assay-pack-unit-name · 5단계 언어셋 반영 (Workbench R028) (CID 추가) | Claude (최고관리자 작업) |
 | 2026-12-11 |  | LID-IVT-027 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 추가 |  | Fill Level | Tobe · UI 문구 대조 확정 (Inventory Waste 항목 이름) · 삭제 줄을 다시 씀 | Claude (최고관리자 요청) |
 | 2026-12-11 |  | LID-IVT-160 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 추가 |  | Prev | Tobe · UI 문구 대조 확정 (Inventory Status · Waste 페이지 이동) | Claude (최고관리자 요청) |
+| 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 번역 수정 (German) | Tür-Steuerung | Door-Steuerung | Dashboard ref 줄이 v0.06 법인 검토 번역(Door 미번역) 이전 값으로 남아 있어 원본 LID-INS-007(Instrument) 번역에 맞춤 (요청자 확인: Door만 씀) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 번역 수정 (Portuguese) | Controlo da Porta | Controlo da Door | Dashboard ref 줄이 v0.06 법인 검토 번역(Door 미번역) 이전 값으로 남아 있어 원본 LID-INS-007(Instrument) 번역에 맞춤 (요청자 확인: Door만 씀) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 번역 수정 (Spanish) | Control de Puerta | Control de Door | Dashboard ref 줄이 v0.06 법인 검토 번역(Door 미번역) 이전 값으로 남아 있어 원본 LID-INS-007(Instrument) 번역에 맞춤 (요청자 확인: Door만 씀) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 번역 수정 (French) | Contrôle de la door | Contrôle de la Door | Dashboard ref 줄이 v0.06 법인 검토 번역(Door 미번역) 이전 값으로 남아 있어 원본 LID-INS-007(Instrument) 번역에 맞춤 (요청자 확인: Door만 씀) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-INS-011 | Dashboard | LI-DAS | 변경 (ID 변경) | Door Control (LID-INS-007) | Door | Dashboard 5-2 버튼은 아이콘 + Door만 씀 (요청자 결정, 2026-12-11) · 삭제 줄을 다시 씀 | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-INS-007 | Dashboard | LI-DAS | 삭제 | Door Control |  | Dashboard 5-2 버튼을 LID-INS-011 Door로 바꿈 (요청자 결정, 2026-12-11) | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-LOG-002 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | Enter your ID and password to access page. | Tobe · UI 문구 대조 확정 (UX tobe 화면에 Sign In 타이틀 (7) 넣음) (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-LOG-008 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | Re-Architecting High-Multiplex Laboratories. From managing instruments to operating a laboratory that runs itself. | Tobe · UI 문구 대조 확정 (UX tobe 화면에 슬로건 (8) 넣음) (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-LOG-029 | Login | TI-LOG-01 / LI-LOG-01 | 재사용 추가 |  | CURECA™ | Tobe · UI 문구 대조 확정 (UX tobe 화면에 슬로건 (8) 넣음) (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-EVT-043 | Dashboard | TI-DAS | 재사용 추가 |  | Closed (삭제 → 사용) | TI-DAS Door Status에 Closed 개수 표시 (요청자 결정, POL-EQP-001 예외 바꿈) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-INS-016 | Dashboard | TI-DAS / LI-DAS | 삭제 | Status |  | Instrument Status 줄 머리글을 없애고 상태 아이콘으로 표기 (UI 화면과 같음, 요청자 결정) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-RUN-009 | Dashboard | TI-DAS / LI-DAS | 삭제 | Door Status |  | Instrument Status 줄 머리글을 없애고 상태 아이콘으로 표기 (UI 화면과 같음, 요청자 결정) | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-STN-012 | Protocol Setting | TI-STN-03-01 / TI-STN-03-02 / TI-STN-03-01-02 | 재사용 추가 |  | Details | Tobe · UI 문구 대조 확정 Q15 「UI」: 목록 표 맨 끝에 Details 열 (Workbench R032) (CID 추가) | Claude (하승현 요청) |
+| 2026-12-11 |  | LID-RUN-003 | Run | LI-RUN-P | 변경 | Sample Not Detected | Sample data load failed. | Tobe · UI 문구 대조 확정 (Run) · UI 문구에 Alert 마침표 규칙 적용 (Alert_001) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-004 | Run | LI-RUN-P | 변경 | No samples are docked or sample data cannot be loaded. Please check and try again. | Loading Error. Check device status and try again. | Tobe · UI 문구 대조 확정 (Run) · Alert_001 서브 문구 | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-065 | Run | LI-RUN-02-01 | 추가 |  | Seegene Protocol | Tobe · UI 문구 대조 확정 (Run) · UI 표 칸 글자 | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-SPT-015 | Run | LI-RUN-02 / LI-RUN-03 | 추가 |  | More | Tobe · UI 문구 대조 확정 (Run) · 삭제 줄을 다시 씀 (Item Details → More) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-IVT-137 | Run | LI-RUN-02 / LI-RUN-03 | 삭제 | Item Details |  | Tobe · UI 문구 대조 확정 (Run) · More로 바꿈 | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-STN-063 | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 | 삭제 | STEP |  | Tobe · UI 문구 대조 확정 (Run) · 단계 표시를 숫자로 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-IVT-144 | Run | LI-RUN-03 | 삭제 | #Sample Preparation |  | Tobe · UI 문구 대조 확정 (Run) · 태그를 # 없이 (LID-SPT-024) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-IVT-145 | Run | LI-RUN-03 | 삭제 | #Nucleic Acid Extraction |  | Tobe · UI 문구 대조 확정 (Run) · 태그를 # 없이 (LID-SPT-025) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-IVT-146 | Run | LI-RUN-03 | 삭제 | #PCR |  | Tobe · UI 문구 대조 확정 (Run) · 태그를 # 없이 (LID-SPT-033) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-044 | Run | LI-RUN-02 | 재사용 추가 |  | Consumables | Tobe · UI 문구 대조 확정 (Run) · UI 표 머리 (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-062 | Run | LI-RUN-03 | 재사용 추가 |  | Reagent | Tobe · UI 문구 대조 확정 (Run) · UI 표 머리 (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-EVT-012 | Run | LI-RUN-04 | 재사용 추가 |  | Module | Tobe · UI 문구 대조 확정 (Run) · UI 표 머리 (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-STN-006 | Inventory | LI-IVT-03-T-P / LI-IVT-04-T-P | 재사용 추가 |  | Items | Tobe · UI 문구 대조 확정 (Run) · UI 개수 라벨 (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-IVT-080 | Inventory | LI-IVT-04-T-P | 재사용 추가 |  | LB Tub (Prep) | Tobe · UI 문구 대조 확정 (Run) · UI 팝업 제목 자리 품목 이름 (CID 추가) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-IVT-075 | Inventory | LI-IVT-04-T-P | 재사용 삭제 | GI-V IC |  | Tobe · UI 문구 대조 확정 (Run) · 팝업 예시 품목을 LB Tub (Prep)로 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-EVT-015 | Event History | TI-EVT-P / LI-EVT-P | 추가 |  | Occurred Date | Event History Tobe · UI 문구 대조 확정 1번 (검색 영역 기간 필터 라벨, UI 기준) · 삭제 줄을 다시 씀 | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-RUN-003 | Run | LI-RUN-P | 변경 (표기 규칙) | Sample data load failed. | Sample Data Load Failed | Popup 영역 타이틀이라 단어마다 대문자 · 마침표 없음 (Alert 규칙 잘못 적용한 것 바로잡음, 정다예 지적) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-STN-012 | Event History | TI-EVT-P / LI-EVT-P | 재사용 추가 |  | Details (삭제 → 사용) | Event History Tobe · UI 문구 대조 확정 4번 (목록 Details 열, UI 기준) | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-EVT-041 | Event History | TI-EVT-01-P / LI-EVT-01-P | 재사용 추가 |  | Event Code | Event History Tobe · UI 문구 대조 확정 14번 (상세 팝업 Code → Event Code, LID-EVT-010 CID에서 01-P 뺌) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-INS-018 | Event History | TI-EVT-02-P / LI-EVT-02-P | 재사용 추가 |  | Event (삭제 → 사용) | Event History Tobe · UI 문구 대조 확정 24번 (알림 팝업 머리 {n} / {m} Event) | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-RUN-002 | Run | LI-RUN-P | 변경 (Type) | title | txt | Popup 안내 문구는 txt (정다예 확인) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-004 | Run | LI-RUN-P | 변경 (Type) | title | txt | Popup 안내 문구는 txt (정다예 확인) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-006 | Run | LI-RUN-P | 변경 (Type) | title | txt | Popup 안내 문구는 txt (정다예 확인) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-STN-022 | Event History | LI-EVT-01-P | 재사용 추가 |  | Save (삭제 → 사용) | Event History UI ↔ UX 점검 5번 (Notes 편집 상태의 Save 버튼, UI 기준) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-STN-021 | Event History | LI-EVT-01-P | 재사용 추가 |  | Cancel (삭제 → 사용) | Event History UI ↔ UX 점검 5번 (Notes 편집 상태의 Cancel 버튼, UI 기준) | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-RUN-054 | Run | LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Sufficient (enough stock). | Sufficient (enough stock) | 툴팁 범례는 상태값이라 마침표 없음 (정다예 결정, 앞선 마침표 추가를 되돌림) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-055 | Run | LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Low (partial shortage). | Low (partial shortage) | 툴팁 범례는 상태값이라 마침표 없음 (정다예 결정, 앞선 마침표 추가를 되돌림) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-RUN-056 | Run | LI-RUN-02 / LI-RUN-03 | 변경 (표기 규칙) | Insufficient (no stock). | Insufficient (no stock) | 툴팁 범례는 상태값이라 마침표 없음 (정다예 결정, 앞선 마침표 추가를 되돌림) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-RUN-065 | Quick Start | LI-QUK | 재사용 추가 |  | Seegene Protocol | Tobe · UI 문구 대조 확정 (Quick Start) · UI 기준 프로토콜 이름 | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-STN-012 | Information | TI-INF-03-01 | 재사용 추가 |  | Details (삭제 → 사용) | Run Report Tobe · UI 문구 대조 확정 3번 (목록 [View] 열 제목 Details, UI 기준) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-LOG-009 | Information | TI-INF-03-02 | 변경 (CID 추가) |  | © Seegene Inc. All rights reserved. | Run Report Tobe · UI 문구 대조 확정 10번 (리포트 페이지 아래 저작권, UI 기준) | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-INF-060 | Information | TI-INF-03-01 | 추가 |  | Filters | Run Report Tobe · UI 문구 대조 마지막 점검: UI 1280 목록(TI-TMG-01_filter_1280) 필터 버튼 글자가 언어셋에 없음. 우선 Run Report 기준으로 추가, 다른 1280 화면은 todo 5-14 | Claude (서보경 요청) |
+| 2026-12-11 |  | LID-STN-306 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 변경 (삭제 → 사용) |  | Server | SMTP Setting Tobe · UI 문구 대조 확정 2번: UI처럼 영역 타이틀 SMTP Server + 칸 레이블 Server (12-09 「화면에 없음」 삭제를 되돌림) | Claude (서보경 요청) |
+| 2026-12-11 |  | ref: LID-RUN-017 | Test Management | TI-TMG-01 / LI-TMG-01 | 삭제 | Total Samples |  | Test Order Tobe · UI 문구 대조 확정 1번: 요약 라벨 Samples로 (UI 기준, LID-SPT-001) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-010 | Test Management | TI-TMG-01 / LI-TMG-01 | 삭제 | Total Products |  | Test Order Tobe · UI 문구 대조 확정 1번: 요약 라벨 Products로 (UI 기준, LID-STN-273). Sample Tracking ref 줄은 그대로 사용 | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-SPT-001 | Test Management | TI-TMG-01 / LI-TMG-01 | 재사용 추가 |  | Samples | Test Order Tobe · UI 문구 대조 확정 1번: 요약 라벨 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-STN-273 | Test Management | TI-TMG-01 / LI-TMG-01 | 재사용 추가 |  | Products | Test Order Tobe · UI 문구 대조 확정 1번: 요약 라벨 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-INF-060 | Test Management | TI-TMG-01 / LI-TMG-01 | 재사용 추가 |  | Filters | Test Order Tobe · UI 문구 대조 확정 9번: UI 1280 목록 필터 버튼 (todo 5-14) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-008 | Test Management | TI-TMG-01 / LI-TMG-01 | 변경 (삭제 → 사용) |  | All Products | Test Order Tobe · UI 문구 대조 확정 9번: UI 1280 필터 패널 Dropdown 값 (1920은 All 그대로) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-EVT-019 | Test Management | TI-TMG-01 / LI-TMG-01 | 변경 (삭제 → 사용) |  | All Status | Test Order Tobe · UI 문구 대조 확정 9번: UI 1280 필터 패널 Dropdown 값 (1920은 All 그대로) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-015 | Test Management | LI-TMG-01 | 변경 (표기 규칙) | Imports from the connected USB drive | Imports from the connected USB drive. | Test Order Tobe · UI 문구 대조 확정 11번: Import · Export 옵션 설명은 안내 문구라 마침표 (UX가이드 4장), 다섯 언어 번역 끝 마침표도 더함 | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-017 | Test Management | LI-TMG-01 | 변경 (표기 규칙) | Imports from the path set in System Settings | Imports from the path set in System Settings. | Test Order Tobe · UI 문구 대조 확정 11번: Import · Export 옵션 설명은 안내 문구라 마침표 (UX가이드 4장), 다섯 언어 번역 끝 마침표도 더함 | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-020 | Test Management | LI-TMG-01 | 변경 (표기 규칙) | Saves to the connected USB drive | Saves to the connected USB drive. | Test Order Tobe · UI 문구 대조 확정 11번: Import · Export 옵션 설명은 안내 문구라 마침표 (UX가이드 4장), 다섯 언어 번역 끝 마침표도 더함 | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-021 | Test Management | LI-TMG-01 | 변경 (표기 규칙) | Saves to the path set in System Settings | Saves to the path set in System Settings. | Test Order Tobe · UI 문구 대조 확정 11번: Import · Export 옵션 설명은 안내 문구라 마침표 (UX가이드 4장), 다섯 언어 번역 끝 마침표도 더함 | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-TMG-020 | Sample Tracking | LI-SPT-01 / LI-SPT-02 / LI-SPT-03 | 변경 (표기 규칙) | Saves to the connected USB drive | Saves to the connected USB drive. | Test Order Tobe · UI 문구 대조 확정 11번 (ref 줄 같이, 화면은 반영 대기 LI-SPT-01-R09 · 02-R07 · 03-R08) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-TMG-021 | Sample Tracking | LI-SPT-01 / LI-SPT-02 / LI-SPT-03 | 변경 (표기 규칙) | Saves to the path set in System Settings | Saves to the path set in System Settings. | Test Order Tobe · UI 문구 대조 확정 11번 (ref 줄 같이) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-STN-021 | Test Management | TI-TMG-01-P | 삭제 | Cancel |  | Test Order Tobe · UI 문구 대조 확정 10번: Resend 팝업 [Cancel] 버튼 뺌 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-009 | Test Management | TI-TMG-01 / LI-TMG-01 | 변경 (삭제 → 사용) |  | All Sample Types | Test Order Tobe · UI 문구 대조 확정 9번: UI 1280 필터 패널 Dropdown 값 (UI 글자 All Sample Type → All Sample Types로 고쳐 맞춤) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-028 | Test Management | TI-TMG-02 / LI-TMG-02 | 변경 (표기 규칙) | 00h 00m | {h} h {m} m | Test Status Tobe · UI 문구 대조 확정 3번: UI 기준 시간 값 꼴, 독일어 {h} Std {m} Min, 나머지 네 언어 {h} h {m} m (ref 줄 Dashboard · Dashboard (All) · Information · Policy Setting 같이) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-032 | Test Management | TI-TMG-02 / LI-TMG-02 | 변경 (삭제 → 사용) |  | Start | Test Status Tobe · UI 문구 대조 확정 8번: Start Date/Time : → Start (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-033 | Test Management | TI-TMG-02 / LI-TMG-02 | 변경 (삭제 → 사용) |  | End | Test Status Tobe · UI 문구 대조 확정 8번: End Date/Time : → End (UI 기준) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-004 | Test Management | TI-TMG-02 / LI-TMG-02 | CID 삭제 | Start Date/Time |  | Test Status Tobe · UI 문구 대조 확정 8번: 화면은 Start (LID-TMG-032) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-005 | Test Management | TI-TMG-02 / LI-TMG-02 | CID 삭제 | End Date/Time |  | Test Status Tobe · UI 문구 대조 확정 8번: 화면은 End (LID-TMG-033) | Claude (정다예 요청) |
+| 2026-12-11 |  | ref: LID-SPT-003 | Test Management | TI-TMG-02 / LI-TMG-02 | 삭제 | Progress |  | Test Status Tobe · UI 문구 대조 확정 5 · 9번: 화면에 Progress 글자 없음 (Processed / Total, Batch 카드 Progress 라벨 뺌) | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-031 | Test Management | TI-TMG-02 / LI-TMG-02 | 삭제 | Batch |  | Test Status Tobe · UI 문구 대조 최종 검토: Case 3 Batch 탭 Batch(n) → Batch ID (UI 기준), 화면에서 안 씀 | Claude (정다예 요청) |
+| 2026-12-11 |  | LID-TMG-028 | Test Management | TI-TMG-02 / LI-TMG-02 | 변경 (표기 규칙) | {h} h {m} m | {h} h {m} m (시간이 0이면 {m} m) | Test Status Tobe · UI 문구 대조 최종 검토: UI 기준 시간이 0이면 시 뺌 (예: 0 h 58 m → 58 m), 비고에 적음 | Claude (정다예 요청) |
+| 2026-12-12 |  | ref: LID-STN-012 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-01-01 / LI-SPT-01-01 | 변경 (삭제 → 사용) |  | Details | Samples Tobe · UI 문구 대조 확정 3번: 목록 마지막 열 머리글 Details (UI 기준) | Claude (정다예 요청) |
+| 2026-12-12 |  | ref: LID-TMG-008 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 변경 (삭제 → 사용) |  | All Products | Samples Tobe · UI 문구 대조 확정 15번: 1280 필터 패널 Dropdown 값 (Test Order와 같게) | Claude (정다예 요청) |
+| 2026-12-12 |  | ref: LID-TMG-009 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 변경 (삭제 → 사용) |  | All Sample Types | Samples Tobe · UI 문구 대조 확정 15번: 1280 필터 패널 Dropdown 값 (UI 글자 All Sample Type → All Sample Types로 고쳐 맞춤) | Claude (정다예 요청) |
+| 2026-12-12 |  | ref: LID-EVT-019 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-02 / LI-SPT-02 / TI-SPT-03 / LI-SPT-03 | 변경 (삭제 → 사용) |  | All Status | Samples Tobe · UI 문구 대조 확정 15번: 1280 필터 패널 Dropdown 값 (SPT-02 · 03은 그 메뉴 대조 때 확인) | Claude (정다예 요청) |
+| 2026-12-12 |  | ref: LID-INF-060 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 추가 |  | Filters | Samples Tobe · UI 문구 대조 확정 15번: 1280 목록 필터 버튼 | Claude (정다예 요청) |
+| 2026-12-12 |  | ref: LID-STN-470 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 | 추가 |  | Process Number | Samples Tobe · UI 문구 대조 확정 6번: Pre-Treatment 공정 표 머리글 (UI Process number → Process Number) | Claude (정다예 요청) |
+| 2026-12-12 |  | ref: LID-STN-469 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 | 추가 |  | Process Name | Samples Tobe · UI 문구 대조 확정 6번: Pre-Treatment 공정 표 머리글 (UI Process name → Process Name) | Claude (정다예 요청) |
+| 2026-12-12 |  | ref: LID-STN-468 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 | 추가 |  | Parameter Value | Samples Tobe · UI 문구 대조 확정 6번: Pre-Treatment 공정 표 머리글 | Claude (정다예 요청) |
+| 2026-12-12 |  | ref: LID-STN-007 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 / TI-SPT-01-03 / LI-SPT-01-03 | 삭제 | Protocol Name |  | Samples Tobe · UI 문구 대조 확정 4번: 라벨 없이 Protocol 이름만 제목으로 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-12 |  | ref: LID-EVT-039 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 / TI-SPT-01-03 / LI-SPT-01-03 | 삭제 | Close |  | Samples Tobe · UI 문구 대조 확정 9번: Protocol Info 팝업 [Close] 버튼 뺌 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-12 |  | ref: LID-MAS-472 | Sample Tracking | TI-SPT-01-03 / LI-SPT-01-03 | 삭제 | Not Used |  | Samples Tobe · UI 문구 대조 확정 14번: 쓰지 않는 Plate Name · Action은 N/A (UI 기준, LID-STN-061) | Claude (정다예 요청) |
+| 2026-12-12 |  | ref: LID-IVT-151 | Sample Tracking | TI-SPT-01 | CID 삭제 | {n} items |  | Samples Tobe · UI 문구 대조 확정 2번: 노출 개수는 10 ▼ of 638 Items 꼴 (Dropdown 값은 숫자만, Test Order와 같게) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-EVT-044 | Sample Tracking | TI-SPT-02-01 | CID 추가 |  | {N} of {M} Items | 96-DWP Tobe · UI 문구 대조 확정 1번: 상세 왼쪽 목록도 10 ▼ of 486 Items 꼴 (UI 기준, Samples와 같게) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-IVT-151 | Sample Tracking | TI-SPT-02 | CID 삭제 | {n} items |  | 96-DWP Tobe · UI 문구 대조 확정 1번: 노출 개수 Dropdown 값은 숫자만 (UI 기준, Samples와 같게) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-012 | Sample Tracking | TI-SPT-02 / LI-SPT-02 / TI-SPT-02-01 / LI-SPT-02-01 | CID 추가 |  | Details | 96-DWP Tobe · UI 문구 대조 확정 2 · 5번: Plate 목록 · 상세 Sample 목록 마지막 열 머리글 Details (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-SPT-029 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 | 변경 (삭제 → 사용) |  | Selected Plate Info | 96-DWP Tobe · UI 문구 대조 확정 4번: 상세 Sample 목록 제목 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-INF-060 | Sample Tracking | TI-SPT-02 / LI-SPT-02 | CID 추가 |  | Filters | 96-DWP Tobe · UI 문구 대조 확정 8번: 1280 목록 필터 버튼 (1280 전용 글자) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-006 | Sample Tracking | TI-SPT-02 / TI-SPT-02-01 | CID 삭제 | Items |  | 96-DWP Tobe · UI 문구 대조 확정 1번: T 목록 개수 표기는 {N} of {M} Items (LID-EVT-044)로 바뀜 (최종 검토) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-INF-060 | Sample Tracking | TI-SPT-03 / LI-SPT-03 | CID 추가 |  | Filters | PCR Plate Tobe · UI 문구 대조 확정: 1280 목록 필터 버튼 (1280 전용 글자) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-EVT-044 | Sample Tracking | TI-SPT-03 / TI-SPT-03-01 | CID 추가 |  | {N} of {M} Items | PCR Plate Tobe · UI 문구 대조 확정 1번: T 목록 개수 표기는 10 ▼ of 486 Items 꼴 (96-DWP와 같게) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-IVT-151 | Sample Tracking | TI-SPT-03 | CID 삭제 | {n} items |  | PCR Plate Tobe · UI 문구 대조 확정 1번: 노출 개수 Dropdown 값은 숫자만 (UI 기준) — 남은 CID 없어 삭제 | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-006 | Sample Tracking | TI-SPT-03 / TI-SPT-03-01 | CID 삭제 | Items |  | PCR Plate Tobe · UI 문구 대조 확정 1번: T 목록 개수 표기는 {N} of {M} Items (LID-EVT-044)로 바뀜 | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-012 | Sample Tracking | TI-SPT-03 / LI-SPT-03 / TI-SPT-03-01 / LI-SPT-03-01 | CID 추가 |  | Details | PCR Plate Tobe · UI 문구 대조 확정 3 · 5번: Plate · Sample 목록 Details 열 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-SPT-029 | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 | CID 추가 |  | Selected Plate Info | PCR Plate Tobe · UI 문구 대조 확정 4번: Plate 내 Samples 리스트 제목 (UI 기준, 96-DWP와 같게) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-RUN-023 | Sample Tracking | TI-SPT-03 / LI-SPT-03 | CID 삭제 | Product |  | PCR Plate Plate 목록 묶음 열은 Product가 아니라 Sample (정다예 정정, 확정 2번 바로잡음) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-SPT-022 | Sample Tracking | TI-SPT-03 / LI-SPT-03 / TI-SPT-03-01 / LI-SPT-03-01 | CID 추가 |  | Sample | PCR Plate Plate 목록 묶음 열은 Product가 아니라 Sample (정다예 정정, 확정 2번 바로잡음) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-EVT-044 | Account Setting | TI-STN-05 | 변경 (삭제 → 사용) | {N} of {M} Items | {N} of {M} Items | Account Setting Tobe · UI 문구 대조 확정 1번: 목록 개수 표기를 [10 ▾] of {M} Items 한 줄로 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-006 | Account Setting | TI-STN-05 | 삭제 | Items |  | Account Setting Tobe · UI 문구 대조 확정 1번: 목록 개수 표기는 {N} of {M} Items (LID-EVT-044)로 바뀜 | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-IVT-151 | Account Setting | TI-STN-05 | 삭제 | {n} items |  | Account Setting Tobe · UI 문구 대조 확정 1번: 노출 개수 Dropdown 값은 숫자만 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-012 | Account Setting | TI-STN-05 | 변경 (삭제 → 사용) | Details | Details | Account Setting Tobe · UI 문구 대조 확정 2번: 목록 Details 열 머리글 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-STN-490 | Account Setting | TI-STN-05-01-P | CID 삭제 | Service |  | Account Setting Tobe · UI 문구 대조 확정 4번: Service 계정은 1개, 새로 만들지 않음 (Create New User User Type에서 Service 뺌) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-011 | Account Setting | TI-STN-05-01-P / TI-STN-05-03-P | 삭제 | Copy |  | Account Setting Tobe · UI 문구 대조 확정 5번: [Copy] 버튼 대신 입력칸 안 복사 아이콘 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-STN-288 | Account Setting | TI-STN-05-02-P/Case / TI-STN-05-03-P/Case | 변경 (삭제 → 사용) | Email Delivery Failed | Email Delivery Failed | Account Setting Tobe · UI 문구 대조 확정 9 · 17번: 메일 실패 팝업을 UI 구조(빨간 안내 상자)로 | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-STN-492 | Account Setting | TI-STN-05-02-P/Case | 삭제 | Account Created (Email Delivery Failed) |  | Account Setting Tobe · UI 문구 대조 확정 9 · 17번: 메일 실패 팝업을 UI 구조(빨간 안내 상자)로 바꿔 쓰지 않음 | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-STN-289 | Account Setting | TI-STN-05-02-P/Case | 삭제 | The user account has been successfully created, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. |  | Account Setting Tobe · UI 문구 대조 확정 9 · 17번: 메일 실패 팝업을 UI 구조(빨간 안내 상자)로 바꿔 쓰지 않음 | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-STN-493 | Account Setting | TI-STN-05-03-P/Case | 삭제 | Password Updated (Email Delivery Failed) |  | Account Setting Tobe · UI 문구 대조 확정 9 · 17번: 메일 실패 팝업을 UI 구조(빨간 안내 상자)로 바꿔 쓰지 않음 | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-STN-302 | Account Setting | TI-STN-05-03-P/Case | 삭제 | The password has been successfully updated, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. |  | Account Setting Tobe · UI 문구 대조 확정 9 · 17번: 메일 실패 팝업을 UI 구조(빨간 안내 상자)로 바꿔 쓰지 않음 | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-LOG-005 | Account Setting | TI-STN-05-02-P/Case | CID 추가 |  | Password | Account Setting Tobe · UI 문구 대조 확정 10번: 임시 비밀번호 칸 위 Password 라벨 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-STN-103 | Account Setting | TI-STN-05-02-P/Case / TI-STN-05-03-P/Case | 변경 (삭제 → 사용) | Copied! | Copied! | Account Setting Tobe · UI 문구 대조 확정 10번: 복사 아이콘 클릭 시 Copied! 툴팁 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-STN-498 | Account Setting | TI-STN-05 | 추가 |  | All User Type | Account Setting Tobe · UI 문구 대조 확정 3번: 1280 UI 전용 글자 언어셋에 넣음 | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-STN-499 | Account Setting | TI-STN-05-02-P/Case | 추가 |  | The new account has been successfully created. | Account Setting Tobe · UI 문구 대조 확정 9번: 메일 실패 팝업 서브 문구 (UI 구조) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-STN-500 | Account Setting | TI-STN-05-03-P/Case | 추가 |  | The password has been successfully updated. | Account Setting Tobe · UI 문구 대조 확정 17번: 비밀번호 변경 메일 실패 팝업 서브 문구 (UI 문구 맥락 바로잡음) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-STN-501 | Account Setting | TI-STN-05-02-P/Case / TI-STN-05-03-P/Case | 추가 |  | The temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | Account Setting Tobe · UI 문구 대조 확정 9 · 17번: 빨간 안내 상자 문장 (UI 문구 맥락 바로잡음) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-076 | Profile | TI-CPW-01-P / LI-CPW-01-P | 변경 (삭제 → 사용) |  | Admin | Profile Tobe · UI 문구 대조 확정 6번: ID 자리를 UI처럼 사용자 카드(계정 종류 + ID)로 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-075 | Profile | TI-CPW-01-P / LI-CPW-01-P | 변경 (삭제 → 사용) |  | User | Profile Tobe · UI 문구 대조 확정 6번: ID 카드 계정 종류 값 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-490 | Profile | TI-CPW-01-P / LI-CPW-01-P | 추가 |  | Service | Profile Tobe · UI 문구 대조 확정 6번: ID 카드 계정 종류 값 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | LID-CPW-008 | Profile | TI-CPW-01-P | 변경 (삭제 → 사용) |  | Receive alerts errors and warnings. | Profile Tobe · UI 문구 대조 확정 5번: Event Notifications를 UI처럼 토글 + 설명으로 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-070 | Profile | TI-CPW-01-P | 변경 (사용 → 삭제) | On |  | Profile Tobe · UI 문구 대조 확정 5번: 라디오 → 토글로 바뀌어 On 글자 없음 (UI 기준) | Claude (정다예 요청) |
+| 2026-12-13 |  | ref: LID-STN-071 | Profile | TI-CPW-01-P | 변경 (사용 → 삭제) | Off |  | Profile Tobe · UI 문구 대조 확정 5번: 라디오 → 토글로 바뀌어 Off 글자 없음 (UI 기준) | Claude (정다예 요청) |

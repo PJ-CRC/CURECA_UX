@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-153527",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T15:35:27+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Dashboard_tobe(완료) - 대조완료",
+  "frame": "LI-DAS",
+  "nodeId": "4385:163",
+  "type": "",
+  "text": "Instrument Status 모듈 열 넓힘 (112 → 140)",
+  "note": "카드 폭에 맞춰 모듈 8열을 140px씩 고르게 펼침(양옆 여백 같게). 모듈 이미지 · Event 아이콘 · 툴팁 · Door 버튼 · 상태 표(124px)를 열마다 함께 옮김\n근거: 사용자 요청 (2026-12-11, 다닥다닥해서 넓힘)",
+  "shot": "shots/brex-01_20261211-153527.jpg"
+}

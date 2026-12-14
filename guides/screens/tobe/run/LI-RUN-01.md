@@ -158,7 +158,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 화면 제목 | Run Preparation | 기존 원본 (`Run_asis` LI-RUN-01 `3543:76459`) |
-| 1 | 진행 상태 | STEP 1 Check Samples (현재) / STEP 2 Check Consumables / STEP 3 Check Reagents / STEP 4 Check Waste Bin/Bottle | 기존 원본 `3543:76499` ~ `3543:76654`, 공통 글자 규칙 |
+| 1 | 진행 상태 | 1 Check Samples (현재) / 2 Check Consumables / 3 Check Reagents / 4 Check Waste Bin/Bottle | 기존 원본 `3543:76499` ~ `3543:76654`, 공통 글자 규칙 |
 | 2-1 · 2-2 | Sample 정보 요약 | Total Samples 500 / STAT Samples 200 | 기존 원본 `3543:76469` · `3543:76478` |
 | 3 | 검색 영역 | Sample ID / Order Date / Select a date / STAT Only / Reset / Search | 기존 원본 `3543:76515`, 공통 글자 규칙 (Placeholder) |
 | 4 | Items | Items 500 | 기존 원본 `3543:76465` |
@@ -170,7 +170,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Run Preparation | 화면 제목 | LID-RUN-012 |
-| STEP {n} | 화면 1 (n = 1 · 2 · 3 · 4) | LID-STN-063 |
 | Check Samples | 화면 1 | LID-RUN-013 |
 | Check Consumables | 화면 1 | LID-RUN-015 |
 | Check Reagents | 화면 1 | LID-RUN-016 |
