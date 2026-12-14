@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-191918",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T19:19:18+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Profile / Information Ⓛ / Ⓣ",
+  "frame": "TI-INF-03-02",
+  "nodeId": "6089:662998",
+  "type": "",
+  "text": "UI 작업방 asis 기획 화면 디스크립션을 Tobe 변경 · 언어셋에 맞춤 (Profile / Information 페이지, 빨간 글씨 표시)",
+  "note": "- Program Info TI · LI-INF, -01-P, -02-P: Installation Information, Data Reset, 진입 경로 Information > Program Info · Program Info 내\n- Run Report TI-INF-03-01: 리스트 표출 항목에 Details 줄\n- Run Report TI-INF-03-02: 저작권 문구 줄, REPORT ID → Report ID, Not tested → Not Tested, 두 번째 Tests by Product Group → Tests by Process, Instrument Events 아래 「Error · Warning은 따로 번역」 줄\n확인 필요로 남김: [Run Start] 실행 메뉴 「Run Preparation」 ↔ Tobe 「Run 또는 Quick Start」",
+  "shot": ""
+}

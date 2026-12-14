@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261211-234703",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T23:47:03+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Test Status_tobe(완료) - 대조중",
+  "frame": "LI-TMG-02/Case",
+  "nodeId": "4483:28987",
+  "type": "",
+  "text": "Test Status Case 4 GNB 바꿈",
+  "note": "Case 4 화면 위 예전 상단 바(Network Status … ) → 지금 Navigation/GNB로 바꿈, 장비 상태 Ready",
+  "shot": "shots/desktop-shje23r_20261211-234703.jpg"
+}

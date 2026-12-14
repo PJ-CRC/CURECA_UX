@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-192146",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T19:21:46+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Profile / Information Ⓛ / Ⓣ",
+  "frame": "TI-INF-03-01",
+  "nodeId": "6071:650739",
+  "type": "",
+  "text": "UI 작업방 asis 기획 디스크립션 확인 2건 반영 (LIS 메뉴 정의 줄 제거, Run Report Run Start 메뉴 Tobe 문구)",
+  "note": "- LIS TI-STN-04-01-T 메뉴 정의: 상관없는 줄 「Default: All / 데이터: All, Error, Warning」 제거\n- Run Report TI-INF-03-01 · 03-02: Run Preparation 메뉴에서 [Run Start]를 실행한 계정 · 시점 → Run 또는 Quick Start에서 [Run Start]를 실행한 계정 · 요청한 시점 (Tobe 화면 MD와 같게, 빨간 글씨)",
+  "shot": ""
+}

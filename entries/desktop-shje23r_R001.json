@@ -12,6 +12,7 @@
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
   "fileName": "UX AI TEST",
   "page": "Setting  Ⓛ / Ⓣ_To Be",
+  "pageId": "",
   "frame": "",
   "nodeId": "",
   "type": "요청",
@@ -83,5 +84,9 @@
     }
   ],
   "work": "20261125-최고관리자-assay-pack",
-  "handoff": null
+  "handoff": null,
+  "prevNote": null,
+  "uid": "M9UP-R001",
+  "case": "",
+  "takeover": null
 }

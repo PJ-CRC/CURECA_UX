@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-122223",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T12:22:23+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "PCR Plate_tobe(완료) - 대조중",
+  "frame": "TI-SPT-03",
+  "nodeId": "5478:15030",
+  "type": "",
+  "text": "PCR Plate Tobe · UI 문구 대조 확정 반영",
+  "note": "정정: Plate 목록 묶음 열 Product → Sample, 디스크립션 2-1 Sample(Total / STAT) · Sample 단위 개수 (빨간 글자)",
+  "shot": "shots/desktop-shje23r_20261213-122223.jpg"
+}

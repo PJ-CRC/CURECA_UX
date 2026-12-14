@@ -24,7 +24,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 # TI-STN-05-03-P User Details
 
 - T/L 차이: T-IOS 단독 (T-IOS와 L-IOS의 통합 사용자 계정 상세, 짝 화면 없음)
-- 기획 프레임이 2개입니다: 보기(읽기 모드, 디스크립션 0 ~ 3)와 편집(디스크립션 0 ~ 7). asis(`3543:579535` · `3543:579605`)와 같게 두 프레임을 차례로 둡니다.
+- 기획 프레임이 2개입니다: 보기(읽기 모드, 디스크립션 0 ~ 4)와 편집(디스크립션 0 ~ 7). asis(`3543:579535` · `3543:579605`)와 같게 두 프레임을 차례로 둡니다.
 - 호출하는 화면: Confirm_007 (편집 6 [Cancel]), Confirm_010 (편집 7 [Save] 일반 정보 변경), 비밀번호 변경 완료 Popup (편집 7 [Save] → TI-STN-05-03-P/Case > Case 2)
 - 호출되는 곳: [TI-STN-05] 2 목록 행 클릭
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음 (TI-STN-05-03-P-R01 ~ R04, 이번 작업에서 반영 중)
@@ -71,6 +71,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 **3  [X] 버튼**
 - 클릭 시, Popup 닫힘 및 TI-STN-05 페이지 노출
 
+**<span style="color:red">4  [Cancel] 버튼</span>**
+- <span style="color:red">클릭 시, Popup 닫힘 및 TI-STN-05 페이지 노출</span>
+
 편집 프레임
 
 **0  User Details Popup**
@@ -85,8 +88,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 동작
   - Default : 사용자가 최종으로 설정한 User Type 활성화
   - User 또는 Admin 중 1개 User Type만 단일 선택 가능
-  - <span style="color:red">Service로 로그인 시 Service도 노출하여 User, Admin, Service 중 1개 User Type만 단일 선택 가능</span>
-  - <span style="color:red">남은 Service 계정이 하나뿐이면 그 계정의 User Type 라디오 비활성화</span>
+  - <span style="color:red">Service 계정은 User Type 라디오 비활성화 (Service 계정의 User Type은 바꿀 수 없음)</span>
 - 정책 참고 : POL-ACC-002
 - 케이스 참고 : TI-STN-05-03-P/Case > Case 3
 
@@ -191,11 +193,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
     - 숫자 (0-9) : 최소 1자 이상 필수 포함
     - <span style="color:red">특수문자는 넣지 않음</span>
   - 정책 참고 : POL-ACC-006
-- 1-3. [Copy] 버튼
+- 1-3. <span style="color:red">Copy Icon</span>
   - 정의
     - 사용자가 직접 입력했거나 [Generate] 버튼을 통해 자동 생성된 Password 필드의 비밀번호를 클립보드에 복사하는 편의 기능
   - 동작
-    - [Copy] 버튼 클릭 시, 해당 시점에 Password 입력 필드에
+    - <span style="color:red">Copy Icon</span> 클릭 시, 해당 시점에 Password 입력 필드에
       - 입력되어 있는 텍스트 문자열 전체를 사용자 PC/장치의
       - 클립보드로 즉시 복사
 - 1-4. Password 자동 생성 안내 문구
@@ -239,9 +241,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
     - 내용 : <span style="color:red">The password has been successfully updated. Please copy the generated password and deliver it to the user manually.</span>
 - 2. 임시 비밀번호 노출 필드
   - 사용자가 직접 입력 또는 자동 생성하여 편집한 비밀번호 노출
+  - <span style="color:red">라벨 : Password</span>
 - 2-1. Copy Icon
   - 동작
     - 버튼 클릭 시, <span style="color:red">(2)</span> 영역에 노출된 임시 비밀번호 문자열 전체를 사용자의 클립보드에 즉시 복사
+    - <span style="color:red">클릭 시 아이콘 위에 Tooltip 노출 : Copied!</span>
 - 2-2. Password 전달 안내 문구
   - 내용 : <span style="color:red">Once this window is closed, the temporary password cannot be displayed again.</span>
 - 3. [OK] 버튼
@@ -254,6 +258,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 이메일 전송 후 서버 다운 등 실시간 검증이 가능한 이슈로 메일 전송에 실패한 경우 노출 Popup
 - 이메일 주소 오기입 등으로 인한 메일 반송 등, 실시간 검증이 불가능한 예외 케이스는 시스템 내 별도의 피드백을 제공하지 않음
 - SMTP 설정 완료 및 이메일 입력이 전제되어야 함
+- <span style="color:red">1. Password 변경 완료 안내 문구 Popup</span>
+  - <span style="color:red">타이틀 및 상세 문구</span>
+    - <span style="color:red">타이틀 : Password Updated</span>
+    - <span style="color:red">내용 : The password has been successfully updated.</span>
+  - <span style="color:red">안내 상자 (Notice)</span>
+    - <span style="color:red">제목 : Email Delivery Failed</span>
+    - <span style="color:red">내용 : The temporary password email could not be sent. Please copy the password below and deliver it to the user manually.</span>
+- <span style="color:red">2. 임시 비밀번호 노출 필드 · 2-1. Copy Icon · 2-2. Password 전달 안내 문구 · 3. [OK] 버튼 : 1-2와 같음</span>
 
 ### Case 3. Service 계정 상세
 
@@ -265,9 +277,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 - User Type에 Service로 노출
 
-#### 3-2. 남은 Service 계정이 하나뿐인 계정의 [Edit] 버튼 선택 시
+#### 3-2. <span style="color:red">Service 계정의</span> [Edit] 버튼 선택 시
 
-- User Type 라디오 비활성화 (마지막 Service 계정의 User Type은 바꿀 수 없음)
+- User Type 라디오 비활성화 (<span style="color:red">Service 계정의</span> User Type은 바꿀 수 없음)
 
 ## Alert · Confirm · Toast
 
@@ -285,7 +297,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | 편집 1 ~ 5-1 | User Type · ID · Password · Name · Email · 안내 문구 | User / seegene1234 / Password Reset / John Doe / user1234@seegene.com / After creating an account, a temporary password will be automatically sent to email. | 기존 원본 (`Account Setting_asis` TI-STN-05-03-P 편집 `3543:579605`) |
 | Case 1-1 | Password | Passwords are encrypted for security | 기존 원본 케이스 (`3543:580559` Case 1-1, 원본 끝 마침표 뺌 — Placeholder 공통 글자 규칙) |
 | Case 3-1 | User Type | Service (User · Admin · Service 중 Service 선택, 읽기 모드) | 디스크립션 보기 (1) Service 계정은 Service로 노출 |
-| Case 3-2 | User Type | Service 선택 (User · Admin · Service 모두 비활성화) | 디스크립션 편집 (1) 남은 Service 계정이 하나뿐이면 비활성화 |
+| Case 3-2 | User Type | Service 선택 (User · Admin · Service 모두 비활성화) | 디스크립션 편집 (1) Service 계정은 비활성화 |
 
 ## 화면 표기 글자
 
@@ -297,7 +309,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Admin | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-076 |
 | Service | 케이스 Case 3-1 · 케이스 Case 3-2 | LID-STN-490 |
 | ID | 화면 1 · 화면 편집 2 · 케이스 Case 1 · 케이스 Case 3 | LID-LOG-003 |
-| Password | 화면 1 · 화면 편집 3 · 케이스 Case 1 · 케이스 Case 3 | LID-LOG-005 |
+| Password | 화면 1 · 화면 편집 3 · 케이스 Case 1 · 케이스 Case 2 1-2 · 케이스 Case 2 1-3 · 케이스 Case 3 | LID-LOG-005 |
 | Passwords are encrypted for security | 화면 1 · 디스크립션 1 · 케이스 Case 1-1 · 케이스 Case 3-1 | LID-STN-296 |
 | Name | 화면 1 · 화면 편집 4 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-046 |
 | Email | 화면 1 · 화면 편집 5 · 케이스 Case 1 · 케이스 Case 3 | LID-CPW-006 |
@@ -306,7 +318,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | After creating an account, a temporary password will be automatically sent to email. | 화면 편집 5-1 · 케이스 Case 1-2 · 케이스 Case 3-2 | LID-STN-282 |
 | Temporary Password | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | LID-STN-093 |
 | Generate | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | LID-STN-095 |
-| Copy | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | LID-STN-011 |
 | Enter a password manually or click the generate button. | 케이스 Case 1-3 · 디스크립션 Case 1-3 1-4 | LID-STN-094 |
 | Password Rules | 케이스 Case 1-3 (1-1) Tooltip (TI-STN-05-01-P/Case > Case 6) | LID-LOG-015 |
 | 8–64 characters are allowed. | 케이스 Case 1-3 (1-1) Tooltip (TI-STN-05-01-P/Case > Case 6) | LID-LOG-016 |
@@ -315,13 +326,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | SMTP setup required to auto-send temporary passwords to this email. | 디스크립션 편집 5-1 · 케이스 Case 1-3 | LID-STN-283 |
 | Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 1-4 | LID-LOG-019 |
 | Please enter a valid email address. | 케이스 Case 1-5 | LID-CPW-009 |
-| Cancel | 화면 편집 6 · 케이스 Case 1 · 케이스 Case 3-2 | LID-STN-021 |
+| Cancel | 화면 4 · 화면 편집 6 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-021 |
 | Save | 화면 편집 7 · 케이스 Case 1 · 케이스 Case 3-2 | LID-STN-022 |
 | Password Updated Successfully | 케이스 Case 2 1-1 | LID-STN-297 |
 | The password has been successfully updated, and the temporary password has been sent to the registered email address. | 케이스 Case 2 1-1 | LID-STN-298 |
 | OK | 케이스 Case 2 1-1 · 케이스 Case 2 1-2 · 케이스 Case 2 1-3 | LID-RUN-011 |
-| Password Updated | 케이스 Case 2 1-2 | LID-STN-299 |
+| Password Updated | 케이스 Case 2 1-2 · 케이스 Case 2 1-3 | LID-STN-299 |
 | The password has been successfully updated. Please copy the generated password and deliver it to the user manually. | 케이스 Case 2 1-2 | LID-STN-300 |
 | Once this window is closed, the temporary password cannot be displayed again. | 케이스 Case 2 1-2 · 케이스 Case 2 1-3 | LID-STN-290 |
-| Password Updated (Email Delivery Failed) | 케이스 Case 2 1-3 | LID-STN-493 |
-| The password has been successfully updated, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 2 1-3 | LID-STN-302 |
+| Copied! | 케이스 Case 2 1-2 | LID-STN-103 |
+| The password has been successfully updated. | 케이스 Case 2 1-3 | LID-STN-500 |
+| Email Delivery Failed | 케이스 Case 2 1-3 | LID-STN-288 |
+| The temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 2 1-3 | LID-STN-501 |

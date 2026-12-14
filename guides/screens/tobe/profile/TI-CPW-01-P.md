@@ -23,7 +23,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 ---
 # TI-CPW-01-P Profile (General)
 
-- T/L 차이: T-IOS에만 1-4 Language(Dropdown) · 1-5 Event Notifications(Radio Button)가 있음
+- T/L 차이: T-IOS에만 1-4 Language(Dropdown) · 1-5 Event Notifications(<span style="color:red">Toggle Switch</span>)가 있음
 - 호출하는 화면: [TI-CPW-02-P] Profile (Change Password) (1 Tab Change Password 클릭 시), Event Message Popup 예시 [TI-EVT-02-P] (1-5)
 - 호출되는 곳: LNB의 Profile 영역 클릭 시 (0)
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
@@ -52,6 +52,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 **1-1  ID (Read-only)**
 - 최초 계정 생성 시 DB에 저장된 사용자 ID 정보를 그대로 노출
+- <span style="color:red">사용자 아이콘 · 계정 종류(User Type) · ID를 카드 형태로 노출</span>
+- <span style="color:red">계정 종류 : Service, Admin, User</span>
 - 최초 생성 이후 변경이 불가하므로 비활성화 상태로 고정
 - 정책 참고 : POL-ACC-009, POL-ACC-002
 
@@ -92,10 +94,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - 공통 UX 참고 : COMM-5-h
 - 정책 참고 : POL-COM-004
 
-**1-5  Event Notifications(Radio Button)**
+**1-5  Event Notifications(<span style="color:red">Toggle Switch</span>)**
 - Default : On
+- <span style="color:red">안내 문구 : Receive alerts errors and warnings.</span>
 - 동작
-  - On · Off 가운데 하나만 선택
+  - <span style="color:red">토글로 On · Off 전환</span>
   - On 설정
     - Event 발생 시 Event Message Popup 노출
     - 노출 Popup 예시 : TI-EVT-02-P
@@ -133,7 +136,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 #### 1-1. 데이터 수정/변경 시 [Save] 버튼 활성화
 
-- General Tab(ID · Name · Email · Language English · Event Notifications On | Off), `Cancel | Save` 옆 `Disabled 상태`
+- General Tab(ID <span style="color:red">카드 (Admin · user1234)</span> · Name · Email · Language English · Event Notifications <span style="color:red">토글 On · Receive alerts errors and warnings.</span>), `Cancel | Save` 옆 `Disabled 상태`
 
 #### 1-2. 3개 필드 모두 최소 1자 이상 텍스트 입력 시, [Save] 버튼 활성화
 
@@ -163,10 +166,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1-1 | ID | user1234 | 반영 대기 TI-CPW-01-P-R02 (Email 예시와 같은 ID) |
+| 1-1 | <span style="color:red">계정 종류</span> | <span style="color:red">Admin</span> | <span style="color:red">UI 화면 (Tobe · UI 문구 대조)</span> |
 | 1-2 | Name | John Doe | 기존 원본 그대로 (Profile_asis TI-CPW-01-P 3543:496407) |
 | 1-3 | Email | user1234@seegene.com | 기존 원본 그대로 |
 | 1-4 | Language | English | POL-COM-004 Default |
-| 1-5 | Event Notifications | On 선택 | POL-EVT-003 Default |
+| 1-5 | Event Notifications | <span style="color:red">토글 On</span> | POL-EVT-003 Default |
 | Case 2-1 | Email | user1234seegene.com | 기존 원본 그대로 |
 
 ## 화면 표기 글자
@@ -177,6 +181,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | General | 화면 1 · 케이스 Case 1-1 | LID-STN-197 |
 | Change Password | 화면 1 · 케이스 Case 1-2 | LID-CPW-001 |
 | ID | 화면 1-1 · 케이스 Case 1-1 | LID-LOG-003 |
+| <span style="color:red">Admin</span> | <span style="color:red">화면 1-1 · 케이스 Case 1-1 · Case 2-1</span> | <span style="color:red">LID-STN-076</span> |
+| <span style="color:red">User</span> | <span style="color:red">디스크립션 1-1</span> | <span style="color:red">LID-STN-075</span> |
+| <span style="color:red">Service</span> | <span style="color:red">디스크립션 1-1</span> | <span style="color:red">LID-STN-490</span> |
 | Name | 화면 1-2 · 케이스 Case 1-1 | LID-STN-046 |
 | Email | 화면 1-3 · 케이스 Case 1-1 · Case 2-1 | LID-CPW-006 |
 | Language | 화면 1-4 · 케이스 Case 1-1 | LID-STN-170 |
@@ -188,8 +195,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Português | 디스크립션 1-4 | LID-STN-447 |
 | 한국어 | 디스크립션 1-4 | LID-STN-448 |
 | Event Notifications | 화면 1-5 · 케이스 Case 1-1 | LID-CPW-007 |
-| On | 화면 1-5 | LID-STN-070 |
-| Off | 화면 1-5 | LID-STN-071 |
+| <span style="color:red">Receive alerts errors and warnings.</span> | <span style="color:red">화면 1-5 · 케이스 Case 1-1 · Case 2-1</span> | <span style="color:red">LID-CPW-008</span> |
 | Cancel | 화면 2 · 케이스 Case 1 | LID-STN-021 |
 | Save | 화면 3 · 케이스 Case 1 | LID-STN-022 |
 | Current Password | 케이스 Case 1-2 | LID-CPW-002 |
