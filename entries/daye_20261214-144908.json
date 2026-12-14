@@ -14,6 +14,6 @@
   "nodeId": "5455:2428",
   "type": "",
   "text": "Account Setting UI 기준 업데이트",
-  "note": "Account Setting UI 기준 업데이트 (메일 실패 Popup)",
+  "note": "UX: Case 1-3 메일 실패 Popup 서브 문구(The new account has been successfully created.) 없앰, 빨간 안내 상자 내용 → The user account has been successfully created, but the temporary password email could not be sent. … (LID-STN-289), 디스크립션 1-3 맞춤. UI 2026-12-14 수동 수정 기준",
   "shot": "shots/daye_20261214-144908.jpg"
 }
