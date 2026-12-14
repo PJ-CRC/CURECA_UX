@@ -61,7 +61,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
     - User 생성 시 Name 필드에 입력한 정보
   - Email
     - User 생성 시 Email 필드에 입력한 정보
-- 케이스 참고 : TI-STN-05-03-P/Case > Case 3
 
 **2  [Edit] 버튼**
 - 클릭 시, ID를 제외한 모든 항목 활성화
