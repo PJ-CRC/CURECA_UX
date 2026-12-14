@@ -170,6 +170,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 
 - 1. Chart 상세 데이터 Tooltip
   - 노출 조건 : 차트 내 특정 시점(일별 막대 또는 월별 막대)에 마우스 호버 시 해당 마우스 포인터 위치를 기준으로 Tooltip 노출
+  - Tooltip 제목 : 날짜, 오늘이면 날짜 뒤에 요일과 (Today) 표기 (예: 04-10 Tue (Today), UI 기준)
 - 1-1. 시점 정보
   - 노출 항목 : 호버된 해당 일자 정보 노출
 - 1-2. 지표별 상세 정보
@@ -233,7 +234,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | 3-1 | Y축 | 10000 · 8000 · 6000 · 4000 · 2000 · 0, Unit : count | 기존 원본 그대로 |
 | 3-2 | X축 | 03-11 ~ 04-16 (2일 간격), Today (오늘 날짜 자리) | 기존 원본 그대로 |
 | 4 | 범례 | Actual / Forecast | 기존 원본 그대로 |
-| Case 1-1 | Tooltip | 04-10 / Test Count 4,000 | 기존 원본 그대로 |
+| Case 1-1 | Tooltip | 04-10 Tue (Today) / Test Count 4,000 | 기존 원본 그대로 |
 | Case 3-1 | 안내 문구 | Please select a target and forecast range. | 기존 원본 그대로 |
 
 ## 화면 표기 글자
