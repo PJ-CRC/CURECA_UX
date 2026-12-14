@@ -4218,3 +4218,13 @@
 | 2026-12-14 |  | ref: LID-EVT-035 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 변경 (원본 따름) | {n}/{max} Characters | Characters | Tube Setting Tobe · UI 문구 대조 확정 16번: 글자 수 표기는 숫자를 빼고 Characters만 언어셋 대상 (요청자 결정, Event History도 같은 줄) | Claude (서보경 요청) |
 | 2026-12-14 |  | LID-STN-350 | Tube Setting | TI-SVS-01-P | 변경 (표기 규칙) | Enter Diameter | Enter diameter | Placeholder는 문장 첫 글자만 대문자 (UX가이드 4장 공통 글자 규칙) · Tube Setting 대조 확정 19번 뒤 요청자 결정 | Claude (서보경 요청) |
 | 2026-12-14 |  | LID-EVT-026 | Event History | TI-EVT-01-P / LI-EVT-01-P | 변경 (표기 규칙) | Back to list | Back to List | 버튼 글자는 단어마다 첫 글자 대문자, 전치사 to만 소문자 (UX가이드 4장 공통 글자 규칙, 2026-12-14) · 요청자 결정 | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-116 | Policy Setting | LI-STN-01 | 재사용 추가 |  | Count (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 2번: L Analyze Breakpoint 개수 입력칸 레이블은 Count (T는 Setting count) | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-115 | Policy Setting | TI-STN-01 | CID 변경 (LI-STN-01 뺌) | Setting count | Setting count | Policy Setting Tobe · UI 문구 대조 확정 2번: L은 Count(LID-STN-116)로 따로 | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-219 | Policy Setting | TI-STN-01 | 재사용 추가 |  | Setting time (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 3번: T Test Cut-off Time 입력칸 글자 (UI 기준) | Claude (서보경 요청) |
+| 2026-12-14 |  | ref: LID-STN-261 | Policy Setting | LI-STN-01 | 재사용 추가 |  | Time (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 3번: L Test Cut-off Time 입력칸 글자 (UI 기준) | Claude (서보경 요청) |
+| 2026-12-14 |  | ref: LID-STN-070 | Policy Setting | TI-STN-01 / LI-STN-01 | 재사용 추가 |  | On (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 5번: Allow Protocol Changes Before Test 스위치 값 | Claude (서보경 요청) |
+| 2026-12-14 |  | ref: LID-STN-071 | Policy Setting | TI-STN-01 / LI-STN-01 | 재사용 추가 |  | Off (삭제 → 사용, 플랫폼 T/L) | Policy Setting Tobe · UI 문구 대조 확정 5번: Allow Protocol Changes Before Test 스위치 값 | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-489 | Policy Setting | TI-STN-01-02 / LI-STN-01-02 | 삭제 | Extraction Module Availability |  | Policy Setting Tobe · UI 문구 대조 확정 8번: 표 머리 묶음 뺌 (UI 기준) | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-159 | Policy Setting | TI-STN-01-03 | 재사용 추가 |  | Total TAT (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 13번: Comparison Simulation TAT 레이블 (UI 기준) | Claude (서보경 요청) |
+| 2026-12-14 |  | ref: LID-INF-031 | Policy Setting | TI-STN-01-03 | 삭제 | Total TAT (Turnaround Time) |  | Policy Setting Tobe · UI 문구 대조 확정 13번: Policy Setting은 Total TAT(LID-STN-159)로 | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-156 | Policy Setting | TI-STN-01-03 | 재사용 추가 |  | Comparison (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 12번: Comparison Simulation 비교 영역 제목 (UI 기준) | Claude (서보경 요청) |

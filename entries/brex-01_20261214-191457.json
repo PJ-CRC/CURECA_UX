@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-191457",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T19:14:57+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Policy Setting_tobe(완료) - 대조중",
+  "frame": "TI-STN-01-03",
+  "nodeId": "5082:9",
+  "type": "",
+  "text": "Policy Setting Tobe · UI 문구 대조 확정 반영",
+  "note": "합계 675 tests / 225 samples → 675 Tests / 225 Samples, Total TAT (Turnaround Time) → Total TAT (2곳)\n근거: Policy Setting Tobe · UI 문구 대조 확정 (2026-12-14) · 언어셋 setting-policy",
+  "shot": ""
+}
