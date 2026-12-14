@@ -63,7 +63,9 @@
     "../language-set/db/setting-tube.md",
     "../language-set/db/statistical-analysis.md",
     "../language-set/db/test-management.md",
-    "../language-set/db/history.md"
+    "../language-set/db/history.md",
+    "../alert/popup-language.md",
+    "../alert/popup-language-history.md"
   ],
   "filesDir": "",
   "format": "files",
@@ -134,10 +136,12 @@
     "../alert/alert-catalog.csv": "alert-catalog.csv",
     "../alert/alert-catalog-ms.csv": "alert-catalog-ms.csv",
     "../alert/toast-catalog-ms.csv": "toast-catalog-ms.csv",
-    "../alert/alert-catalog.md": "alert-catalog.md"
+    "../alert/alert-catalog.md": "alert-catalog.md",
+    "../alert/popup-language.md": "팝업 문구 (Alert · Confirm · Toast) · popup-language.md",
+    "../alert/popup-language-history.md": "팝업 문구 이력 · popup-language-history.md"
   },
   "updatedAt": "2026-11-26T06:17:27.270Z",
-  "note": "2026-11-20 CURECA_AI_20261120_8bceea1로 맞춤 / 2026-11-26 언어셋 원본(language-set/db/*.md, v0.06) 24개를 목록에 더함 / 2026-11-26 언어셋 README 더함 / 2026-11-26 언어셋 원본을 「언어셋」 묶음으로, 예전 엑셀 묶음은 「언어셋.xlsx」",
+  "note": "2026-11-20 CURECA_AI_20261120_8bceea1로 맞춤 / 2026-11-26 언어셋 원본(language-set/db/*.md, v0.06) 24개를 목록에 더함 / 2026-11-26 언어셋 README 더함 / 2026-11-26 언어셋 원본을 「언어셋」 묶음으로, 예전 엑셀 묶음은 「언어셋.xlsx」 / 2026-12-14 팝업 문구(alert/popup-language.md · 이력) 더함 - 언어셋 DB와 별도 (R042)",
   "books": {
     "language-set": {
       "title": "언어셋.xlsx",
