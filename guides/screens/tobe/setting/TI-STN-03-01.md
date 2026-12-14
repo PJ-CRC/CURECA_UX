@@ -190,7 +190,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | 6 | Pagination | 기존 원본 그대로 (1 ~ 10) | asis TI-STN-03-01 |
 | Case 1 | 검색 결과 없음 | 기존 원본 그대로 (OAKS · 10000 · No results found.), 개수 `Items 0` → `0 of 0 Items`, 목록 머리는 본 화면 목록 머리와 같게 (원본 `No.` 열 → Protocol Name · Usage · Modified By · Modified Date/Time · Copy · Details) | asis `TI-STN-03-01 / 세부정의` 2-3, 개수 표기 · Details는 본 화면 (3) · (5-6)과 같게 (Common UX COMM-5-g 번호 1) |
 | Case 2 | 정렬 예시 | 기존 원본 그대로 | asis `TI-STN-03-01 / 세부정의` 5 |
-| Case 3 | 복사본 예시 | 기존 원본 그대로 (Seegene Protocol_Copy · Seegene Protocol_Copy (1)) | asis `TI-STN-03-01 / 세부정의` 5-5 |
+| Case 3 | 복사본 예시 | 기존 원본 그대로 (Seegene Protocol_Copy · Seegene Protocol_Copy (1)), 목록 머리는 본 화면 목록 머리와 같게 (Details 포함) | asis `TI-STN-03-01 / 세부정의` 5-5, Details는 본 화면 (5-6)과 같게 |
 
 ## 화면 표기 글자
 
