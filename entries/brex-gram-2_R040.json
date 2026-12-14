@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R040",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-14T20:18:26+09:00",
+  "status": "진행 중",
+  "at": "2026-12-14T20:37:55+09:00",
   "createdAt": "2026-12-14T20:16:41+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,67 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "얼럿, 컨펌, 토스트 팝업의 경우, 제목과 부제를 하나의 언어 ID 체계로 잡아서 정리해.",
-  "note": "작업규칙 CURECA 작업규칙대로 처리 (그 밖 - 언어셋) · 「하나의 언어 ID 체계」가 어떤 모양인지 두 가지로 읽혀, 고치기 전에 여쭙니다(아직 아무것도 고치지 않았습니다).\n\n**[지금 상태]** `language-set/db/alert.md` (R037)\n- 제목 · 부제 225줄: 제목 132줄(Type `title`) · 부제 93줄(Type `alt-txt`)\n- 이 가운데 16줄은 다른 메뉴에 같은 글자가 있어 그 ID를 다시 씀(ref) → 한 팝업 안에서 제목은 `LID-ALT-…`, 부제는 `LID-RUN-…`처럼 체계가 섞임\n  - 예: Alert_001 제목 `LID-ALT-001` · 부제 `LID-RUN-004` / Alert_053 제목 `LID-IVT-154` · 부제 `LID-IVT-155` / Confirm_032 `LID-STN-449` · `LID-STN-450` / MS_Toast_001 · 003 · 004 · 006 · 008 제목 `LID-MAS-…`\n- 같은 글자를 여러 팝업이 함께 쓰는 줄 9개(예: `LID-ALT-014` Invalid file format. = Alert_031 · Alert_040, `LID-ALT-048` Leave without saving? = Confirm_007 · 016 · MS_Confirm_024)\n- 버튼 줄(OK · Cancel 등)은 이번 요청(제목 · 부제) 밖으로 보고 그대로 둡니다.\n\n**[답을 받으면]** 고른 체계로 `alert.md` 제목 · 부제 줄의 ID를 다시 매기고, 바뀐 ID마다 `db/history.md` 항목 이력(`변경 (ID 변경)`)을 남기고, `language-set/README.md`의 Alert 줄 설명을 맞춥니다. 번역 · 검증 상태는 그대로 둡니다. 화면 · Figma는 고치지 않습니다.\n\n규칙 점검: 작업규칙 「늘 지키는 것」(정해지지 않은 것은 만들어 쓰지 않고 질문) · 헌법 7조(모호하면 묻는다)대로 멈춤\n작업 기준: basis 2026-12-14 20:25 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Alert · Confirm · Toast의 제목과 부제를 어떤 모양의 언어 ID로 맞출까요?\n\n| 팝업 | 지금 | A. 팝업마다 ID 하나 | B. 모두 ALT 번호 |\n| --- | --- | --- | --- |\n| Alert_001 제목 | LID-ALT-001 | LID-ALT-001-T | LID-ALT-001 |\n| Alert_001 부제 | LID-RUN-004 (ref) | LID-ALT-001-S | LID-ALT-002 |\n| Alert_004 제목 | LID-ALT-002 | LID-ALT-002-T | LID-ALT-003 |\n\n  - LID-ALT-001-T / LID-ALT-001-S (팝업마다 번호 하나, 제목 · 부제는 끝 글자로 구분)\n      고르면: 팝업 번호 순서로 LID-ALT 번호를 하나씩 주고 제목 -T · 부제 -S를 붙입니다. ref 16줄도 새 ID로 바꿉니다.\n  - LID-ALT-001 / LID-ALT-002 (제목 · 부제 모두 ALT 새 번호, 팝업 순서로 이어 매김)\n      고르면: 다른 메뉴 ID를 다시 쓰던 제목 · 부제 16줄을 ALT 새 번호로 바꾸고, 팝업 순서대로 번호를 다시 매깁니다.\n  - LID-ALT 번호는 그대로, ref 16줄만 ALT 새 번호로 (219번부터)\n      고르면: 지금 번호는 두고 다른 메뉴 ID를 쓰던 16줄에만 새 번호를 붙입니다.\n  지금은 다른 메뉴에 같은 글자가 있으면 그 ID를 다시 쓰는 규칙(언어셋 README) 때문에 한 팝업 안에서 ID 체계가 섞여 있습니다. 「하나의 체계」가 팝업 단위로 묶는 것인지, 번호 체계만 ALT로 맞추는 것인지 정해진 것이 없습니다.\n  근거: language-set/db/alert.md · README 「고치는 법」 더함(ref)\nQ2 여러 팝업이 같은 제목 · 부제 글자를 쓸 때 ID를 어떻게 둘까요? (Q1에서 팝업마다 ID 하나가 아니면 답하지 않아도 됨)\n\n| 글자 | 쓰는 팝업 |\n| --- | --- |\n| Invalid file format. | Alert_031 · Alert_040 |\n| Leave without saving? | Confirm_007 · Confirm_016 · MS_Confirm_024 |\n| The scanned storage unit has been opened. | MS_Toast_012 · MS_Toast_017 |\n\n  - 팝업마다 따로 (같은 글자도 팝업별 ID)\n      고르면: 9개 글자를 쓰는 팝업마다 각자 -T · -S ID를 만듭니다(번역은 같게).\n  - 처음 나온 팝업 ID 하나로 함께 씀 (ref)\n      고르면: 처음 나온 팝업의 ID를 뒤 팝업이 ref로 다시 씁니다.\n  같은 글자를 9줄에서 여러 팝업이 함께 씁니다.\n  근거: LID-ALT-014 · 034 · 048 · 049 · 103 · 145 · 152 · 160 · 211",
+  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중\n\n작업 기준: basis 2026-12-14 20:25 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "free": true,
-    "items": [
-      {
-        "no": "Q1",
-        "q": "Alert · Confirm · Toast의 제목과 부제를 어떤 모양의 언어 ID로 맞출까요?",
-        "table": "| 팝업 | 지금 | A. 팝업마다 ID 하나 | B. 모두 ALT 번호 |\n| --- | --- | --- | --- |\n| Alert_001 제목 | LID-ALT-001 | LID-ALT-001-T | LID-ALT-001 |\n| Alert_001 부제 | LID-RUN-004 (ref) | LID-ALT-001-S | LID-ALT-002 |\n| Alert_004 제목 | LID-ALT-002 | LID-ALT-002-T | LID-ALT-003 |",
-        "options": [
-          {
-            "t": "LID-ALT-001-T / LID-ALT-001-S (팝업마다 번호 하나, 제목 · 부제는 끝 글자로 구분)",
-            "rec": false,
-            "why": "",
-            "then": "팝업 번호 순서로 LID-ALT 번호를 하나씩 주고 제목 -T · 부제 -S를 붙입니다. ref 16줄도 새 ID로 바꿉니다."
-          },
-          {
-            "t": "LID-ALT-001 / LID-ALT-002 (제목 · 부제 모두 ALT 새 번호, 팝업 순서로 이어 매김)",
-            "rec": false,
-            "why": "",
-            "then": "다른 메뉴 ID를 다시 쓰던 제목 · 부제 16줄을 ALT 새 번호로 바꾸고, 팝업 순서대로 번호를 다시 매깁니다."
-          },
-          {
-            "t": "LID-ALT 번호는 그대로, ref 16줄만 ALT 새 번호로 (219번부터)",
-            "rec": false,
-            "why": "",
-            "then": "지금 번호는 두고 다른 메뉴 ID를 쓰던 16줄에만 새 번호를 붙입니다."
-          }
-        ],
-        "note": "지금은 다른 메뉴에 같은 글자가 있으면 그 ID를 다시 쓰는 규칙(언어셋 README) 때문에 한 팝업 안에서 ID 체계가 섞여 있습니다. 「하나의 체계」가 팝업 단위로 묶는 것인지, 번호 체계만 ALT로 맞추는 것인지 정해진 것이 없습니다.",
-        "basis": "language-set/db/alert.md · README 「고치는 법」 더함(ref)"
-      },
-      {
-        "no": "Q2",
-        "q": "여러 팝업이 같은 제목 · 부제 글자를 쓸 때 ID를 어떻게 둘까요? (Q1에서 팝업마다 ID 하나가 아니면 답하지 않아도 됨)",
-        "table": "| 글자 | 쓰는 팝업 |\n| --- | --- |\n| Invalid file format. | Alert_031 · Alert_040 |\n| Leave without saving? | Confirm_007 · Confirm_016 · MS_Confirm_024 |\n| The scanned storage unit has been opened. | MS_Toast_012 · MS_Toast_017 |",
-        "options": [
-          {
-            "t": "팝업마다 따로 (같은 글자도 팝업별 ID)",
-            "rec": false,
-            "why": "",
-            "then": "9개 글자를 쓰는 팝업마다 각자 -T · -S ID를 만듭니다(번역은 같게)."
-          },
-          {
-            "t": "처음 나온 팝업 ID 하나로 함께 씀 (ref)",
-            "rec": false,
-            "why": "",
-            "then": "처음 나온 팝업의 ID를 뒤 팝업이 ref로 다시 씁니다."
-          }
-        ],
-        "note": "같은 글자를 9줄에서 여러 팝업이 함께 씁니다.",
-        "basis": "LID-ALT-014 · 034 · 048 · 049 · 103 · 145 · 152 · 160 · 211"
-      }
-    ],
-    "q": "Q1 ~ Q2에 답해 주세요"
-  },
-  "replies": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-14T20:37:52+09:00",
+      "by": "하승현",
+      "q": "Q1 ~ Q2에 답해 주세요",
+      "text": "제목과 부제의 ID의 상위 ID 채번 부여하며, 하위 ID 채번의 경우, 기존 규칙과 동일하게 해당 문장 전체가 다른 얼럿, 컨펌, 토스트 팝업의 제목 or 부제와 동일할 경우, ref 부여할 것\n예시)\n상위 ID : Alert_001\n하위 ID : LID-ALT-001-T(제목), LID-ALT-001-S(부제)\nAlert_001의 부제와 Alert_xxx의 부제가 동일할 경우, 아래와 같음\n상위 ID : Alert_xxx\n하위 ID : LID-ALT-xxx-T, LID-ALT-001-S (ref)\n\n바로 반영하지 말고 위와 같이 적용할 경우, 어떤 문제점이 있는지 분석해"
+    }
+  ],
   "raws": [
     {
       "at": "2026-12-14T20:18:34+09:00",
@@ -88,7 +42,10 @@
   ],
   "work": "",
   "handoff": null,
-  "prevNote": null,
+  "prevNote": {
+    "at": "2026-12-14T20:18:26+09:00",
+    "text": "작업규칙 CURECA 작업규칙대로 처리 (그 밖 - 언어셋) · 「하나의 언어 ID 체계」가 어떤 모양인지 두 가지로 읽혀, 고치기 전에 여쭙니다(아직 아무것도 고치지 않았습니다).\n\n**[지금 상태]** `language-set/db/alert.md` (R037)\n- 제목 · 부제 225줄: 제목 132줄(Type `title`) · 부제 93줄(Type `alt-txt`)\n- 이 가운데 16줄은 다른 메뉴에 같은 글자가 있어 그 ID를 다시 씀(ref) → 한 팝업 안에서 제목은 `LID-ALT-…`, 부제는 `LID-RUN-…`처럼 체계가 섞임\n  - 예: Alert_001 제목 `LID-ALT-001` · 부제 `LID-RUN-004` / Alert_053 제목 `LID-IVT-154` · 부제 `LID-IVT-155` / Confirm_032 `LID-STN-449` · `LID-STN-450` / MS_Toast_001 · 003 · 004 · 006 · 008 제목 `LID-MAS-…`\n- 같은 글자를 여러 팝업이 함께 쓰는 줄 9개(예: `LID-ALT-014` Invalid file format. = Alert_031 · Alert_040, `LID-ALT-048` Leave without saving? = Confirm_007 · 016 · MS_Confirm_024)\n- 버튼 줄(OK · Cancel 등)은 이번 요청(제목 · 부제) 밖으로 보고 그대로 둡니다.\n\n**[답을 받으면]** 고른 체계로 `alert.md` 제목 · 부제 줄의 ID를 다시 매기고, 바뀐 ID마다 `db/history.md` 항목 이력(`변경 (ID 변경)`)을 남기고, `language-set/README.md`의 Alert 줄 설명을 맞춥니다. 번역 · 검증 상태는 그대로 둡니다. 화면 · Figma는 고치지 않습니다.\n\n규칙 점검: 작업규칙 「늘 지키는 것」(정해지지 않은 것은 만들어 쓰지 않고 질문) · 헌법 7조(모호하면 묻는다)대로 멈춤\n작업 기준: basis 2026-12-14 20:25 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Alert · Confirm · Toast의 제목과 부제를 어떤 모양의 언어 ID로 맞출까요?\n\n| 팝업 | 지금 | A. 팝업마다 ID 하나 | B. 모두 ALT 번호 |\n| --- | --- | --- | --- |\n| Alert_001 제목 | LID-ALT-001 | LID-ALT-001-T | LID-ALT-001 |\n| Alert_001 부제 | LID-RUN-004 (ref) | LID-ALT-001-S | LID-ALT-002 |\n| Alert_004 제목 | LID-ALT-002 | LID-ALT-002-T | LID-ALT-003 |\n\n  - LID-ALT-001-T / LID-ALT-001-S (팝업마다 번호 하나, 제목 · 부제는 끝 글자로 구분)\n      고르면: 팝업 번호 순서로 LID-ALT 번호를 하나씩 주고 제목 -T · 부제 -S를 붙입니다. ref 16줄도 새 ID로 바꿉니다.\n  - LID-ALT-001 / LID-ALT-002 (제목 · 부제 모두 ALT 새 번호, 팝업 순서로 이어 매김)\n      고르면: 다른 메뉴 ID를 다시 쓰던 제목 · 부제 16줄을 ALT 새 번호로 바꾸고, 팝업 순서대로 번호를 다시 매깁니다.\n  - LID-ALT 번호는 그대로, ref 16줄만 ALT 새 번호로 (219번부터)\n      고르면: 지금 번호는 두고 다른 메뉴 ID를 쓰던 16줄에만 새 번호를 붙입니다.\n  지금은 다른 메뉴에 같은 글자가 있으면 그 ID를 다시 쓰는 규칙(언어셋 README) 때문에 한 팝업 안에서 ID 체계가 섞여 있습니다. 「하나의 체계」가 팝업 단위로 묶는 것인지, 번호 체계만 ALT로 맞추는 것인지 정해진 것이 없습니다.\n  근거: language-set/db/alert.md · README 「고치는 법」 더함(ref)\nQ2 여러 팝업이 같은 제목 · 부제 글자를 쓸 때 ID를 어떻게 둘까요? (Q1에서 팝업마다 ID 하나가 아니면 답하지 않아도 됨)\n\n| 글자 | 쓰는 팝업 |\n| --- | --- |\n| Invalid file format. | Alert_031 · Alert_040 |\n| Leave without saving? | Confirm_007 · Confirm_016 · MS_Confirm_024 |\n| The scanned storage unit has been opened. | MS_Toast_012 · MS_Toast_017 |\n\n  - 팝업마다 따로 (같은 글자도 팝업별 ID)\n      고르면: 9개 글자를 쓰는 팝업마다 각자 -T · -S ID를 만듭니다(번역은 같게).\n  - 처음 나온 팝업 ID 하나로 함께 씀 (ref)\n      고르면: 처음 나온 팝업의 ID를 뒤 팝업이 ref로 다시 씁니다.\n  같은 글자를 9줄에서 여러 팝업이 함께 씁니다.\n  근거: LID-ALT-014 · 034 · 048 · 049 · 103 · 145 · 152 · 160 · 211"
+  },
   "uid": "WBAH-R040",
   "case": "",
   "takeover": null
