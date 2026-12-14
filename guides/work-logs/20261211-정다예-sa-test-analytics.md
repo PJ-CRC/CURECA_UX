@@ -320,7 +320,7 @@ started: 2026-12-11
 | --- | --- | --- | --- | --- | --- |
 | Q1 | 조회 기간에 데이터가 하나도 없을 때 Chart의 차트 · 합계 영역에 보일 것 (정책 · Common UX에 없음, Table은 POL-STA-003 규칙 6 「0 / '-'」) 먼저 그림: 기존 | TI-STA-01-01 #2 · #3, TI-STA-02-01 #2 · #3, TI-STA-03-01 #2 · #3, TI-STA-04-01 #2 · #3 | | T 단독 | 2026-12-14 · 요청자 답: 따로 그리지 않음 (지금 그린 대로, 화면 바뀜 없음) |
 | Q2 | Test Ratio - Table 추이 표 단위 표기 (셀 값은 비율%(건수)인데 단위는 (Unit : count), 정해 둔 것 없음) 먼저 그림: 기존 | TI-STA-02-02 #2 | | T 단독 | 2026-12-14 · 요청자 답: (Unit : %, count) → C40 |
-| Q3 | Test Cost Legend의 단가 없는 검사 항목 모양 (Chip/Filter에 Disabled Variant가 없어 Unselected로 그림, 결정표 3-1) 먼저 그림: 가장 가까운 Variant | TI-STA-04-01 #6-2 · TI-STA-04-02 #5-2 | | T 단독 | |
+| Q3 | Test Cost Legend의 단가 없는 검사 항목 모양 (Chip/Filter에 Disabled Variant가 없어 Unselected로 그림, 결정표 3-1) 먼저 그림: 가장 가까운 Variant | TI-STA-04-01 #6-2 · TI-STA-04-02 #5-2 | | T 단독 | 2026-12-14 · 요청자 답: Disabled 모양 새로 만듦 → Common UX Chip/Filter State=Disabled 더함(Q31 · Q32), 두 화면 칩 5개씩 Disabled → C41 |
 
 ## 변경 확인
 
@@ -366,6 +366,7 @@ started: 2026-12-11
 | C38 | Test TAT 케이스 조각 오른쪽 조회 영역에 Legend 있음 | Legend 지움 (Test TAT는 Legend 없음) | `Legend → 없음` · `Select All → 없음` | TI-STA-03-01 Case 1 | DS-0063 (1단계 답 Q28) | T 단독 | O | 맞음 (요청자 답 Q28, 2026-12-11) |
 | C39 | Test Ratio 케이스 조각 차트 타이틀 Test Ratio (%) | 본 화면과 같게 Test Ratio | `Test Ratio (%) → Test Ratio` | TI-STA-02-01 Case 1 | 기존 화면 (TI-STA-02-01 (1)) | T 단독 | O | 맞음 (2026-12-14) |
 | C40 | Test Ratio Table 추이 표 단위 (Unit : count) | 단위 (Unit : %, count), 디스크립션 #2 「검사 비율 · 건 수 단위 정보」 | `Unit : count → Unit : %, count` | TI-STA-02-02 #2 | Q2의 답 | T 단독 | O | 맞음 (2026-12-14) |
+| C41 | Test Cost Legend 단가 없는 칩 5개 (RP1 · RP2 · GI-V · GI-P · STI-12) State=Unselected | State=Disabled (Chip/Filter 새 변형) | `Unselected → Disabled` | TI-STA-04-01 #6-2 · TI-STA-04-02 #5-2 | Q3의 답 | T 단독 | O | 맞음 (2026-12-14) |
 
 ## 검토 질의
 

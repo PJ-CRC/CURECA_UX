@@ -127,7 +127,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | 2-2 | 검사 항목 행 5개 | RP3 $4.80 · $7.40 · $3.20 · $6.40 · $6.60 · $6.90 · $5.50 / PB $4.00 · $6.50 · $5.10 · $4.60 · $5.20 · $4.00 · $7.30 / GI-B1 $5.50 · $5.60 · $5.00 · $7.20 · $8.10 · $5.00 · $2.80 / GI-B2 $5.50 · $5.10 · $7.50 · $3.50 · $6.30 · $3.10 · $4.40 / Allplex HPV28 $7.30 · $2.80 · $2.80 · $4.60 · $3.60 · $4.00 · $4.40 — 01-01 ~ 01-07, 01-08 ~ 01-14는 되풀이 | 기존 원본 (asis 3543:413693 추이 표 7개 열을 01-01 ~ 01-07로) + 지어 씀 (C2). Total 행 없음 (1단계 답 Q26) |
 | 5 | Key Metrics | Test Count / Test Ratio / Test TAT / Test Cost (선택) | 기존 원본 그대로, POL-STA-001 규칙 4 |
 | 5-1 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C2) |
-| 5-2 | Legend | Select All (기존 원본 상태 그대로), RP3 · PB · GI-B1 · GI-B2 · Allplex HPV28 (선택) / RP1 · RP2 · GI-V · GI-P · STI-12 (비활성) | TI-STA-04-01 (6-2)와 같음 (1단계 답 Q8) |
+| 5-2 | Legend | Select All (기존 원본 상태 그대로), RP3 · PB · GI-B1 · GI-B2 · Allplex HPV28 (선택) / RP1 · RP2 · GI-V · GI-P · STI-12 (비활성) | TI-STA-04-01 (6-2)와 같음 (1단계 답 Q8, 요청자 답 Q3 · C41) |
 | 5-3 | View | Chart / Table (선택) | 기존 원본 그대로 |
 
 ## 화면 표기 글자

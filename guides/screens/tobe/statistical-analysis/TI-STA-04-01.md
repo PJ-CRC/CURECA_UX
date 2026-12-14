@@ -208,7 +208,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | 4 | 차트 범례 | RP3 · PB · GI-B1 · GI-B2 · Allplex HPV28 | 기존 원본 그대로 |
 | 6 | Key Metrics | Test Count / Test Ratio / Test TAT / Test Cost (선택) | 기존 원본 그대로, POL-STA-001 규칙 4 |
 | 6-1 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C2) |
-| 6-2 | Legend | Select All (기존 원본 상태 그대로), RP3 · PB · GI-B1 · GI-B2 · Allplex HPV28 (선택) / RP1 · RP2 · GI-V · GI-P · STI-12 (비활성) | 기존 원본 항목 10개 그대로 (등록된 검사 항목 예시, `glossary/test-items.csv`). 단가가 없어 차트에서 빠진 5개는 비활성 (1단계 답 Q8) |
+| 6-2 | Legend | Select All (기존 원본 상태 그대로), RP3 · PB · GI-B1 · GI-B2 · Allplex HPV28 (선택) / RP1 · RP2 · GI-V · GI-P · STI-12 (비활성) | 기존 원본 항목 10개 그대로 (등록된 검사 항목 예시, `glossary/test-items.csv`). 단가가 없어 차트에서 빠진 5개는 비활성 (1단계 답 Q8), 모양은 Chip/Filter State=Disabled (요청자 답 Q3, C41) |
 | 6-3 | View | Chart (선택) / Table | 기존 원본 그대로, POL-STA-001 규칙 5 |
 | Case 1-1 | Tooltip | 01-04 / RP3 $6.40 · PB $4.60 · GI-B1 $7.20 · GI-B2 $3.50 · Allplex HPV28 $4.60 | 기존 원본 값 그대로, 날짜만 2026-04 → 01-04 ((3-3) 01-04 값과 같음, C2) |
 
