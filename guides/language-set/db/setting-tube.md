@@ -52,7 +52,7 @@
 | LID-STN-347 |  | 사용 | AI 번역 | T | txt | Enter model |  | Modell eingeben | Insira o Modelo | Introduzca el Modelo | Inserisci Modello | Saisissez le modèle |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
 | LID-STN-348 |  | 사용 | AI 번역 | T | txt | Enter catalog no. |  | Katalog-Nr. eingeben | Insira o N.º de Catálogo | Introduzca el N.º de Catálogo | Inserisci N. Catalogo | Saisissez le n° de catalogue |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
 | LID-STN-349 |  | 사용 | AI 번역 | T | txt | Enter height |  | Höhe eingeben | Insira a Altura | Introduzca la Altura | Inserisci Altezza | Saisissez la hauteur |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
-| LID-STN-350 |  | 사용 | AI 번역 | T | txt | Enter Diameter |  | Größe eingeben | Insira o Tamanho | Introduzca el Tamaño | Inserisci Dimensione | Saisissez la taille |  | 플레이스홀더. Cap·Body 공용 | Tube Setting | TI-SVS-01-P |
+| LID-STN-350 |  | 사용 | AI 번역 | T | txt | Enter diameter |  | Größe eingeben | Insira o Tamanho | Introduzca el Tamaño | Inserisci Dimensione | Saisissez la taille |  | 플레이스홀더. Cap·Body 공용 | Tube Setting | TI-SVS-01-P |
 | LID-STN-351 |  | 사용 | AI 번역 | T | txt | Enter notes |  | Notizen eingeben | Insira notas | Introduzca notas | Inserisci note | Saisissez des notes |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
 | LID-STN-021 | ref | 사용 | 법인 검토 완료 | T | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 편집 취소 버튼 | Tube Setting | TI-SVS-01-P |
 | LID-STN-022 | ref | 사용 | 법인 검토 완료 | T | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 저장 버튼 | Tube Setting | TI-SVS-01-P |
