@@ -31,10 +31,10 @@ replaced_by:
 6. 계정을 만들 때 Name과 Email은 필수가 아님. Email을 입력하면 이메일 형식을 검증함.
 7. SMTP가 연동되어 있고 Email을 입력했으면 임시 비밀번호를 그 이메일로 보냄. SMTP가 연동되지 않았거나 Email이 없거나 메일 전송에 실패하면 다른 안내를 보여 줌 (TI-STN-05-02-P/Case).
 8. 계정을 만든 뒤 ID는 바꿀 수 없음.
-9. Service 계정은 1개뿐이며, 새로 만들거나 지울 수 없음 (PV-0002, DS-0052).
+9. Service 계정은 1개뿐이며(ID는 Service), 새로 만들거나 지울 수 없음 (PV-0002, DS-0052).
 10. 자기 계정은 지울 수 없음 (PV-0002).
-11. Account Setting의 [Delete]로 지우려는 계정에 자기 계정이 들어 있으면 Alert_055를 띄우고 지우지 않음 (PV-0002). Service 계정은 Service로 로그인했을 때만 목록에 보이므로 늘 자기 계정에 해당함.
-12. Service 계정의 User Type은 다른 User Type으로 바꿀 수 없음.
+11. Account Setting의 [Delete]로 지우려는 계정에 자기 계정이 들어 있으면 Alert_055를 띄우고 지우지 않음 (PV-0002).
+12. Service 계정은 Account Setting 목록에 없어 User Details를 열 수 없으므로 User Type · 비밀번호 등을 바꿀 수 없음 (POL-ACC-001 규칙 6).
 
 ## 예외
 
@@ -48,6 +48,7 @@ replaced_by:
 - 규칙 9~11: PV-0002 (2026-11-05 승인, 고객 확인 CA-0003 기다림)
 - 규칙 2 · 3 · 9: DS-0052 (2026-12-08 결정, 2026-12-13 다시 결정: Service 계정은 1개, 새로 만들지 않음. 정다예)
 - 규칙 11 · 12: DS-0054 (2026-12-08 결정, 2026-12-13 「마지막」 → 「Service 계정」. 정다예. PV-0002 고객 확인 CA-0003 답에 따라 다시 바뀔 수 있음)
+- 규칙 9 (ID) · 11 · 12: 2026-12-14 정다예 결정 (Account Setting 최종 확인, Service 계정 ID는 Service, Service 계정은 목록에 없음)
 
 ## 변경 이력
 
@@ -58,3 +59,4 @@ replaced_by:
 | | 2026-11-30 | 규칙 11 · alerts의 Alert_047을 Alert_055로 고침. Alert 관리 페이지 V2.1.17이 Alert_047을 다른 문구(Resend requested)에 써서 이 Alert 번호만 바뀜. 정책 내용은 그대로 | Alert 카탈로그 v0.4 |
 | | 2026-12-08 | 규칙 2 · 3: 만들 수 있는 User Type을 Service는 Service · Admin · User, Admin은 Admin · User로 나눔 (이전: Service · Admin 모두 Admin · User). 규칙 12(마지막 Service 계정의 User Type 변경 불가) 추가. summary 맞춤. 작업 20261207-서보경-account-setting | DS-0052, DS-0054 |
 | | 2026-12-13 | Service 계정은 1개뿐이고 새로 만들지 않음: 규칙 1 · 2 · 3(만들 수 있는 User Type은 Admin · User), 9(Service 계정 생성 · 삭제 불가), 11(Alert_055 조건은 자기 계정만), 12(「마지막」 → 「Service 계정」), summary 맞춤. Account Setting Tobe · UI 문구 대조 확정 4번 (2026-12-13, 정다예) | DS-0052, DS-0054 |
+| | 2026-12-14 | 규칙 9에 Service 계정 ID(Service) 더함. 규칙 11 끝 문장(Service 계정은 Service로 로그인했을 때만 목록에 보임) 지움. 규칙 12: Service 계정은 목록에 없어 User Details를 열 수 없음 (POL-ACC-001 규칙 6). Account Setting 최종 확인 (2026-12-14, 정다예) | 정다예 결정 (2026-12-14) |

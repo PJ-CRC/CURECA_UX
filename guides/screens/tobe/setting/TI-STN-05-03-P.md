@@ -40,7 +40,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 노출 조건
   - Account Setting 내 List에서 하나의 User List 선택 시 노출
   - <span style="color:red">Admin은 다른 Admin 계정과 User 계정을 열어 수정 가능</span>
-    - <span style="color:red">Service 계정은 Admin으로 로그인 시 목록에 노출되지 않음 : TI-STN-05 (2)</span>
+    - <span style="color:red">Service 계정은 목록에 노출되지 않아 열 수 없음 : TI-STN-05 (2)</span>
 - User Type : Service, Admin
 - 정책 참고 : POL-ACC-001
 
@@ -53,7 +53,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 노출 항목
   - User Type
     - User 생성 시 설정한 User Type 정보
-    - <span style="color:red">Service 계정은 Service로 노출</span>
   - User ID
     - User 생성 시 ID 필드에 입력한 정보
   - Password
@@ -88,9 +87,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 동작
   - Default : 사용자가 최종으로 설정한 User Type 활성화
   - User 또는 Admin 중 1개 User Type만 단일 선택 가능
-  - <span style="color:red">Service 계정은 User Type 라디오 비활성화 (Service 계정의 User Type은 바꿀 수 없음)</span>
 - 정책 참고 : POL-ACC-002
-- 케이스 참고 : TI-STN-05-03-P/Case > Case 3
 
 **2  ID (Read-only)**
 - 최초 계정 생성 시 DB에 저장된 사용자 ID 정보를 그대로 노출
@@ -266,20 +263,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
     - <span style="color:red">내용 : The password has been successfully updated, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually.</span>
 - <span style="color:red">2. 임시 비밀번호 노출 필드 · 2-1. Copy Icon · 2-2. Password 전달 안내 문구 · 3. [OK] 버튼 : 1-2와 같음</span>
 
-### Case 3. Service 계정 상세
-
-- 디스크립션 번호 : 보기 1, 편집 1
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 요청자 (Q21, 로그인한 User Type에 따라 달라지는 곳을 케이스 화면으로 그림)
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
-
-#### 3-1. Service 계정 선택 시 (Service로 로그인)
-
-- User Type에 Service로 노출
-
-#### 3-2. <span style="color:red">Service 계정의</span> [Edit] 버튼 선택 시
-
-- User Type 라디오 비활성화 (<span style="color:red">Service 계정의</span> User Type은 바꿀 수 없음)
-
 ## Alert · Confirm · Toast
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
@@ -295,26 +278,23 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | 보기 1 | ID · Password · Name · Email | seegene1234 / Passwords are encrypted for security / John Doe / user1234@seegene.com | 기존 원본 (`3543:579535`) |
 | 편집 1 ~ 5-1 | User Type · ID · Password · Name · Email · 안내 문구 | User / seegene1234 / Password Reset / John Doe / user1234@seegene.com / After creating an account, a temporary password will be automatically sent to email. | 기존 원본 (`Account Setting_asis` TI-STN-05-03-P 편집 `3543:579605`) |
 | Case 1-1 | Password | Passwords are encrypted for security | 기존 원본 케이스 (`3543:580559` Case 1-1, 원본 끝 마침표 뺌 — Placeholder 공통 글자 규칙) |
-| Case 3-1 | User Type | Service (User · Admin · Service 중 Service 선택, 읽기 모드) | 디스크립션 보기 (1) Service 계정은 Service로 노출 |
-| Case 3-2 | User Type | Service 선택 (User · Admin · Service 모두 비활성화) | 디스크립션 편집 (1) Service 계정은 비활성화 |
 
 ## 화면 표기 글자
 
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
-| User Details | 화면 1 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-097 |
-| User Type | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-074 |
-| User | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-075 |
-| Admin | 화면 1 · 화면 편집 1 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-076 |
-| Service | 케이스 Case 3-1 · 케이스 Case 3-2 | LID-STN-490 |
-| ID | 화면 1 · 화면 편집 2 · 케이스 Case 1 · 케이스 Case 3 | LID-LOG-003 |
-| Password | 화면 1 · 화면 편집 3 · 케이스 Case 1 · 케이스 Case 2 1-2 · 케이스 Case 2 1-3 · 케이스 Case 3 | LID-LOG-005 |
-| Passwords are encrypted for security | 화면 1 · 디스크립션 1 · 케이스 Case 1-1 · 케이스 Case 3-1 | LID-STN-296 |
-| Name | 화면 1 · 화면 편집 4 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-046 |
-| Email | 화면 1 · 화면 편집 5 · 케이스 Case 1 · 케이스 Case 3 | LID-CPW-006 |
-| Edit | 화면 2 · 케이스 Case 1-1 · 케이스 Case 3-1 | LID-STN-017 |
-| Password Reset | 화면 편집 3 · 케이스 Case 1-2 · 케이스 Case 3-2 | LID-STN-098 |
-| After creating an account, a temporary password will be automatically sent to email. | 화면 편집 5-1 · 케이스 Case 1-2 · 케이스 Case 3-2 | LID-STN-282 |
+| User Details | 화면 1 · 케이스 Case 1 | LID-STN-097 |
+| User Type | 화면 1 · 화면 편집 1 · 케이스 Case 1 | LID-STN-074 |
+| User | 화면 1 · 화면 편집 1 · 케이스 Case 1 | LID-STN-075 |
+| Admin | 화면 1 · 화면 편집 1 · 케이스 Case 1 | LID-STN-076 |
+| ID | 화면 1 · 화면 편집 2 · 케이스 Case 1 | LID-LOG-003 |
+| Password | 화면 1 · 화면 편집 3 · 케이스 Case 1 · 케이스 Case 2 1-2 · 케이스 Case 2 1-3 | LID-LOG-005 |
+| Passwords are encrypted for security | 화면 1 · 디스크립션 1 · 케이스 Case 1-1 | LID-STN-296 |
+| Name | 화면 1 · 화면 편집 4 · 케이스 Case 1 | LID-STN-046 |
+| Email | 화면 1 · 화면 편집 5 · 케이스 Case 1 | LID-CPW-006 |
+| Edit | 화면 2 · 케이스 Case 1-1 | LID-STN-017 |
+| Password Reset | 화면 편집 3 · 케이스 Case 1-2 | LID-STN-098 |
+| After creating an account, a temporary password will be automatically sent to email. | 화면 편집 5-1 · 케이스 Case 1-2 | LID-STN-282 |
 | Temporary Password | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | LID-STN-093 |
 | Generate | 케이스 Case 1-3 · 케이스 Case 1-4 · 케이스 Case 1-5 | LID-STN-095 |
 | Enter a password manually or click the generate button. | 케이스 Case 1-3 · 디스크립션 Case 1-3 1-4 | LID-STN-094 |
@@ -325,8 +305,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | SMTP setup required to auto-send temporary passwords to this email. | 디스크립션 편집 5-1 · 케이스 Case 1-3 | LID-STN-283 |
 | Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. | 케이스 Case 1-4 | LID-LOG-019 |
 | Please enter a valid email address. | 케이스 Case 1-5 | LID-CPW-009 |
-| Cancel | 화면 4 · 화면 편집 6 · 케이스 Case 1 · 케이스 Case 3 | LID-STN-021 |
-| Save | 화면 편집 7 · 케이스 Case 1 · 케이스 Case 3-2 | LID-STN-022 |
+| Cancel | 화면 4 · 화면 편집 6 · 케이스 Case 1 | LID-STN-021 |
+| Save | 화면 편집 7 · 케이스 Case 1 | LID-STN-022 |
 | Password Updated Successfully | 케이스 Case 2 1-1 | LID-STN-297 |
 | The password has been successfully updated, and the temporary password has been sent to the registered email address. | 케이스 Case 2 1-1 | LID-STN-298 |
 | OK | 케이스 Case 2 1-1 · 케이스 Case 2 1-2 · 케이스 Case 2 1-3 | LID-RUN-011 |

@@ -54,14 +54,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 공통 UX 참고 : COMM-5-h
 - Default : All
 - 드롭다운 리스트 항목
-  - All, <span style="color:red">Service, </span>Admin, User
-  - <span style="color:red">Service는 Service로 로그인했을 때만 노출</span>
-- 케이스 참고 : TI-STN-05/Case > Case 1
+  - All, Admin, User
 
 **2  User 리스트**
-- 정의 : <span style="color:red">로그인한 User Type에 따라 노출하는 계정 리스트</span>
-  - <span style="color:red">Service로 로그인 시 : 모든 계정(Service, Admin, User) 노출</span>
-  - <span style="color:red">Admin으로 로그인 시 : Service 계정을 제외한 Admin, User 계정만 노출</span>
+- 정의 : <span style="color:red">Admin, User 계정 리스트</span>
+  - <span style="color:red">Service 계정은 로그인한 User Type과 관계없이 목록에 노출하지 않음</span>
 - 공통 UX 참고 : COMM-5-g
 - 정렬
   - Default : Modified Date/Time 기준 최신순(내림차순)
@@ -70,10 +67,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - <span style="color:red">표기 : 노출 개수 뒤에 of {전체 개수} Items 한 줄로 노출 (예 : 10 of 638 Items)</span>
 - 동작
   - 특정 유저 행 클릭 시 <span style="color:red">User Details Popup 노출 : TI-STN-05-03-P</span>
-  - <span style="color:red">데이터가 없을 경우 헤더는 유지하고 목록 영역에 안내 문구 노출 : No results found.</span>
+  - <span style="color:red">데이터가 없을 경우 : 공통 UX 참고 : COMM-5-g Case 2 (No Results)</span>
   - <span style="color:red">목록 머리 Checkbox 선택 시 지금 페이지의 행만 모두 선택</span>
 - 정책 참고 : POL-ACC-001
-- 케이스 참고 : TI-STN-05/Case > Case 1, TI-STN-05/Case > Case 2
 
 **2-1  리스트 노출 항목**
 - User ID
@@ -81,7 +77,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
   - 생성 시 중복 여부 체크 필요
 - User Type
   - User 생성 시 설정한 User Type 정보
-  - 노출 항목 : <span style="color:red">Service, </span>Admin, User
+  - 노출 항목 : Admin, User
 - User Name
   - User 생성 시 Name 필드에 입력한 정보
   - Null 값일 경우 ‘-’로 노출
@@ -120,29 +116,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 
 ## 케이스
 
-### Case 1. Admin으로 로그인했을 경우
-
-- 디스크립션 번호 : 1-2, 2
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 요청자 (Q21, 로그인한 User Type에 따라 달라지는 곳을 케이스 화면으로 그림)
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : -
-
-#### 1-1. Admin으로 로그인 시 User 리스트
-
-- Service 계정을 제외한 Admin, User 계정만 노출
-
-#### 1-2. Admin으로 로그인 시 User Type 드롭다운
-
-- 드롭다운 리스트 항목 : All, Admin, User (Service 미노출)
-
-### Case 2. 검색 결과가 없을 경우
-
-- 디스크립션 번호 : 2
-- 근거 (기존 원본 / 디스크립션 조건 / 요청자 / 기준 화면) : 디스크립션 조건
-- 종류 (1 ~ 6, 근거가 디스크립션 조건일 때) : 5
-
-#### 2-1. 검색 조건에 맞는 계정이 없을 때
-
-- 헤더는 유지하고 목록 영역에 안내 문구 노출
+없음
 
 ## Alert · Confirm · Toast
 
@@ -160,13 +134,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | 1-2 | User Type 선택 값 | All | 기존 원본 (`3543:579110`), 디스크립션 (1-2) Default |
 | 2 | Items | 노출 개수 10 · of 638 Items | 기존 원본 (`3543:579110`), 모양은 UI 화면 (Tobe · UI 문구 대조) |
 | 2 | 노출 개수 | 10 | Common UX COMM-5-g Default |
-| 2-1 | 1행 | User 1 / Service / James Smith / john.doe@seegene.com / 2026-03-05 / 2026-03-07 / 2026-04-24 11:10:20 | 기존 원본 1행, User Type을 Service로 (반영 대기 TI-STN-05-R04 "화면 예시에 Service 계정 행") |
+| 2-1 | 1행 | User 1 / Admin / James Smith / john.doe@seegene.com / 2026-03-05 / 2026-03-07 / 2026-04-24 11:10:20 | 기존 원본 1행 (Service 계정은 목록에 노출하지 않음, 2026-12-14) |
 | 2-1 | 2 ~ 4행 | User 2 ~ 4 / Admin / Michael Brown · Sarah Williams · David Jones / david.jones@seegene.com · - · - / 2026-03-05 / 2026-03-07 / 2026-04-24 11:10:20 | 기존 원본 2 ~ 4행 |
 | 2-1 | 5 ~ 10행 | User 5 ~ 10 / User / - · - · - · Jessica Miller · - · - / emily.j@seegene.com · sarah.williams@seegene.com · jessica.m@seegene.com · daniel.davis@seegene.com · - · - / 2026-03-05 / 2026-03-07 / 2026-04-24 11:10:20 | 기존 원본 5 ~ 10행 |
 | 5 | 페이지 | 1 ~ 10 | 기존 원본 (`3543:579110`) |
-| Case 1-1 | 1행 | User 2 / Admin / Michael Brown / david.jones@seegene.com / 2026-03-05 / 2026-03-07 / 2026-04-24 11:10:20 (Service 행 없이 기존 원본 2행부터) | 기존 원본 2 ~ 4행, 디스크립션 (2) Admin으로 로그인 시 |
-| Case 1-2 | 드롭다운 리스트 | All, Admin, User | 디스크립션 (1-2) |
-| Case 2-1 | 안내 문구 | No results found. | 언어셋 LID-STN-015 (검색 결과 없음) |
 
 ## 화면 표기 글자
 
@@ -175,10 +146,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Account Setting | 화면 제목 | LID-STN-072 |
 | User ID, User Name, Email | 화면 1-1 | LID-STN-279 |
 | User Type | 화면 1-2 · 화면 2-1 | LID-STN-074 |
-| All | 화면 1-2 · 디스크립션 1-2 · 케이스 Case 1-2 | LID-EVT-003 |
-| Service | 디스크립션 1-2 · 화면 2-1 | LID-STN-490 |
-| Admin | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | LID-STN-076 |
-| User | 디스크립션 1-2 · 화면 2-1 · 케이스 Case 1-1 · 케이스 Case 1-2 | LID-STN-075 |
+| All | 화면 1-2 · 디스크립션 1-2 | LID-EVT-003 |
+| Admin | 디스크립션 1-2 · 화면 2-1 | LID-STN-076 |
+| User | 디스크립션 1-2 · 화면 2-1 | LID-STN-075 |
 | Search | 화면 1 | LID-STN-016 |
 | {N} of {M} Items | 화면 2 (N = 노출 개수 10 · 30 · 50 · 100, M = 638) | LID-EVT-044 |
 | Delete | 화면 3 | LID-STN-019 |
@@ -190,4 +160,3 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Last Login Date | 화면 2-1 | LID-STN-079 |
 | Modified Date/Time | 화면 2-1 | LID-STN-010 |
 | Details | 화면 2-1 | LID-STN-012 |
-| No results found. | 디스크립션 2 · 케이스 Case 2-1 | LID-STN-015 |
