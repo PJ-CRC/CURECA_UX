@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-101955",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T10:19:55+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Dashboard  Ⓛ / Ⓣ ",
+  "frame": "LI-DAS (2.1 2차 기획)",
+  "nodeId": "13508:155102",
+  "type": "",
+  "text": "레이블 · 값 표기 줄 뺌",
+  "note": "3 Test Status의 「Total Batches는 레이블과 값을 나눠 표기 (Total Batches 3)」 줄 뺌\n근거: 요청자 결정 2026-12-14 (「레이블과 값을 따로 표기」 같은 표기 모양 줄은 디스크립션에 쓰지 않음)",
+  "shot": ""
+}

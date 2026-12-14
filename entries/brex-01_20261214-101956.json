@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-101956",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T10:19:56+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Event History_tobe(완료) - 대조중",
+  "frame": "TI-EVT-01-P",
+  "nodeId": "3756:1924",
+  "type": "",
+  "text": "레이블 · 값 표기 줄 뺌",
+  "note": "Frame 1 디스크립션 4의 「레이블과 값을 따로 표기 (레이블 뒤 마침표 없음)」 줄 뺌 (화면 MD와 같음)\n근거: 요청자 결정 2026-12-14 (「레이블과 값을 따로 표기」 같은 표기 모양 줄은 디스크립션에 쓰지 않음)",
+  "shot": "shots/brex-01_20261214-101956.jpg"
+}
