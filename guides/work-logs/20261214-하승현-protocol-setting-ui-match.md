@@ -347,6 +347,8 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 | C11 | 공정 이름 칸 (Process 번호 상자 + 이름 글) | Process(Dropdown) 추가, 값 `Process 7 Room temp. & Incubation` 모양 | (없음) → Process {n} {이름} 한 칸 | TI-STN-03-01-02-01-M #3-6 | 요청 (요건 11), COMM-5-h | X (T만, L은 Modify 없음) | O | 맞음 (2026-12-14) |
 | C12 | Plate 5 · 7 Name Not Used | N/A로 바꿈 | Not Used → N/A (Name 칸만, Action은 그대로) | TI-STN-03-02-02-V #2 · TI-STN-03-02-02-M #1 · LI-STN-03-02-02 #2 | 요청 (요건 12), DS-0065 · DS-0066 결정 | O | O | 맞음 (2026-12-14) |
 | C13 | 상위 Protocol 정보 Protocol Name 이름표 | 이름표 제거, Protocol명만 노출 | Protocol Name → (없음) | TI-STN-03-01-02 #1 · TI-STN-03-02-02-V #1 · TI-STN-03-02-02-M #4 | 요청 (요건 6) | X (T만) | O | 맞음 (2026-12-14) |
+| C14 | 화면 제목 Pre-Treatment Protocol (글자) | 제목 자리를 뒤로 가기 버튼(왼쪽 화살표 + Pre-Treatment Protocol, Text Button Basic M)으로, 선택 시 목록 [TI-STN-03-01]로 이동 | Pre-Treatment Protocol (제목) → < Pre-Treatment Protocol (뒤로 가기 버튼) | TI-STN-03-01-02 #8 | Q1의 답 | X (T만) | O | 맞음 (2026-12-14) |
+| C15 | (제목 · 경로 표시 없음, C6 · C7) | 화면 머리 왼쪽에 뒤로 가기 버튼(왼쪽 화살표 + Extraction Protocol), 선택 시 목록 [TI-STN-03-02]로 이동. UI 참고 화면 글자는 `Pre-Treatment Protocol`이지만 돌아가는 화면이 Extraction Protocol이라 그 이름으로 씀 | (없음) → < Extraction Protocol | TI-STN-03-02-02-V #6 · TI-STN-03-02-02-M #6 | Q1의 답, 호출 관계 (TI-STN-03-02 #5-6 → V, V #4 → M) | X (T만) | O | |
 
 ## 검토 질의
 
