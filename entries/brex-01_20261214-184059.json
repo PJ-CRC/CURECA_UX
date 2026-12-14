@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-184059",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T18:40:59+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Tube Setting_tobe(완료)- 대조중",
+  "frame": "TI-SVS-01 (본 화면 · 케이스 Case 1-1 · 2-1)",
+  "nodeId": "5567:365",
+  "type": "",
+  "text": "T 개수 표기 변경",
+  "note": "Items 100 + [10 items ▾] → [10 ▾] of 100 Items 한 줄 (Account Setting과 같은 모양), 노출 개수 Dropdown 값 10, Frame 1 디스크립션 2 표기 줄 · 2-1 Default · 항목 값 고침\n근거: Tube Setting UX · UI 점검 3번 (UI 기준, 요청자 결정 2026-12-14)",
+  "shot": "shots/brex-01_20261214-184059.jpg"
+}
