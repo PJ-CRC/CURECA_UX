@@ -295,6 +295,9 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .appnav-pop .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--nav-line);font-size:13.5px;color:var(--nav-ink)}
 .appnav-pop .hd button{border:1px solid var(--nav-line);background:var(--nav-chip);color:var(--nav-ink2);border-radius:7px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer}
 .appnav-pop .ls{overflow:auto;padding:4px 0;min-height:0;max-height:44vh}
+/* 답할 것은 알림이 많아도 줄어들지 않게(2026-12-14: 알림 목록에 밀려 「답할 것」이 반쯤 가려졌다) - 모자라면 알림 목록만 줄어 스크롤 */
+.appnav-pop .ls-a{flex-shrink:0;max-height:min(200px,26vh)}
+.appnav-pop .ls-n{flex:1 1 auto}
 .appnav-pop .it{display:block;padding:8px 14px;text-decoration:none;color:var(--nav-ink);border-left:3px solid transparent}
 .appnav-pop .it:hover{background:var(--nav-chip)}
 .appnav-pop .it.new{border-left-color:var(--nav-red)}

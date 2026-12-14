@@ -18,8 +18,11 @@ let seq = 0;
 function all() {
   let fs0 = []; try { fs0 = fs.readdirSync(DIR()).filter((f) => /\.json$/i.test(f)); } catch (e) {}
   const since = Date.now() - KEEP_DAYS * 86400000;
-  return fs0.map((f) => core.readJson(path.join(DIR(), f))).filter((o) => o && o.id && (Date.parse(o.at) || 0) >= since)
+  const list = fs0.map((f) => core.readJson(path.join(DIR(), f))).filter((o) => o && o.id && (Date.parse(o.at) || 0) >= since)
     .sort((x, y) => String(y.at).localeCompare(String(x.at)));
+  // 같은 key는 가장 먼저 만든 것 하나만(2026-12-14): 여러 PC가 같은 시각(금 16시 주간 요약)에 각자 만들면 깃으로 서로 받기 전이라 has()가 막지 못해 두 건이 됐다
+  const first = {}; for (const o of list) if (o.key) first[o.key] = o.id;   // 새것 → 옛것 순이라 마지막에 남는 것이 가장 먼저 만든 것
+  return list.filter((o) => !o.key || first[o.key] === o.id);
 }
 function has(key) { return !!key && all().some((o) => o.key === key); }
 // 서버 안에서 부른다. 같은 key가 있으면 null
@@ -40,6 +43,8 @@ function add(o) {
   return n;
 }
 // 이 PC 로그인 사용자에게 보이는 것: to가 '*' · 내 이름 · (관리자면) 'admin', 팀은 내 팀(빈 팀 = 모두)
+// 주간 요약은 팀마다 한 건이라 제목에 팀 이름을 붙인다(2026-12-14: 두 팀 계정에 같은 제목이 둘씩 보였다)
+function teamTitle(o) { const tm = core.teamList([String(o.team)])[0], nm = tm && tm.name ? tm.name : String(o.team); return String(o.title).includes(nm) ? o.title : o.title + ' · ' + nm; }
 function mine() {
   const me = core.meInfo(), u = me.user, teams = (me.teams || []).map((t) => String(t.id || t).toLowerCase());
   const name = u ? String(u.name || '') : String(core.meName() || ''), admin = u ? !!u.admin : true, uid = u ? String(u.id || '') : '';
@@ -50,7 +55,7 @@ function mine() {
   const ppl = people(), reach = (o) => ppl.some((p) => (o.fromId ? p.id === o.fromId : p.name === o.from));
   const items = all().filter((o) => (!o.pc || o.pc === C.pcSlug) && !(o.kind === 'message' && isMe(o.fromId, o.from)) && (o.to === '*' || isMe(o.toId, o.to) || (admin && o.to === 'admin')) &&
     (!o.team || !teams.length || teams.includes(String(o.team).toLowerCase())))
-    .map((o) => Object.assign({}, o, { read: rd.has(o.id) }, o.kind === 'message' ? { canReply: reach(o) } : {}));
+    .map((o) => Object.assign({}, o, { read: rd.has(o.id) }, o.kind === 'message' ? { canReply: reach(o) } : {}, o.kind === 'weekly' && o.team ? { title: teamTitle(o) } : {}));
   return { items, unread: items.filter((o) => !o.read).length };
 }
 /* 메시지(2026-12-03): 알림 창에서 사람끼리 짧은 글을 보낸다. 받는 사람 = 같은 팀 계정 이름 또는 '*'(지금 보는 팀 전체)

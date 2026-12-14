@@ -291,7 +291,13 @@ async function fillJob(job) {
   // 인스턴스(또는 노드) 안 이름으로 글 · 칠 바꾸기: texts{이름(#n): 값}, fills{이름(#n) | '.'(자기): '#RRGGBB'}
   const applyInner = async (node, texts, fills, label) => {
     const named = (type, k) => { const m = /^(.*?)(?:#(\d+))?$/.exec(k); return node.findAll(n => (!type || n.type === type) && n.name === m[1])[((m[2] | 0) || 1) - 1]; };
-    for (const k of Object.keys(texts || {})) { const t = named('TEXT', k); if (!t) throw new Error('글 노드를 찾지 못했습니다: ' + label + ' › ' + k); await fillText(t, texts[k]); }
+    /* 「이름#n」은 숨은 노드까지 레이어 순서로 센다. 숨은 글 노드에 쓰면 막는다(2026-12-14 R024: Description title의 숨은 Inbox#3을 빼고 세어 Ver · Date 값이 한 칸씩 밀림) */
+    const seen = (t) => { for (let p = t; p && p !== node; p = p.parent) if (p.visible === false) return false; return true; };
+    for (const k of Object.keys(texts || {})) {
+      const t = named('TEXT', k); if (!t) throw new Error('글 노드를 찾지 못했습니다: ' + label + ' › ' + k);
+      if (!seen(t)) { const nm = t.name, vis = node.findAll(n => n.type === 'TEXT' && n.name === nm).map((n, i) => seen(n) ? (i ? nm + '#' + (i + 1) : nm) : '').filter(Boolean); throw new Error('숨은 글 노드라 쓰지 않습니다: ' + label + ' › ' + k + ' (「#n」은 숨은 노드까지 셉니다. 보이는 것: ' + vis.join(' · ') + ')'); }
+      await fillText(t, texts[k]);
+    }
     for (const k of Object.keys(fills || {})) { const t = k === '.' ? node : named(null, k); if (!t || !('fills' in t)) throw new Error('칠할 노드를 찾지 못했습니다: ' + label + ' › ' + k); const c = hexRgb(fills[k]); if (c) t.fills = [{ type: 'SOLID', color: c }]; }
   };
   try {
