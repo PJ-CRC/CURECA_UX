@@ -4,7 +4,7 @@
   "reqId": "R011",
   "reqType": "요청",
   "team": "stagora",
-  "at": "2026-12-14T13:09:29+09:00",
+  "at": "2026-12-14T13:45:30+09:00",
   "from": "2026-12-14T13:07:53+09:00",
   "by": "안종범",
   "doneBy": "Claude",
@@ -16,21 +16,22 @@
   "nodeId": "",
   "text": "기획서 산출물 제작 가이드를 기반으로 내가 보낸 피그마의 페이지 내 SB를 취합해서 pdf를 생성해줘.",
   "models": {
-    "claude-opus-5-5": 14
+    "claude-opus-5-5": 105
   },
-  "calls": 14,
-  "input": 28,
-  "cacheWrite": 84139,
-  "cacheRead": 903983,
-  "output": 10615,
-  "total": 998765,
-  "usd": 1.0663,
-  "status": "보류",
-  "workMin": 1.6,
+  "calls": 105,
+  "input": 214,
+  "cacheWrite": 425362,
+  "cacheRead": 12158545,
+  "output": 120606,
+  "total": 12704727,
+  "usd": 7.6402,
+  "status": "완료",
+  "workMin": 26.9,
   "stats": {
     "sessions": 1,
     "sizeCloses": 0,
     "limits": 0,
     "errors": 0
-  }
+  },
+  "screens": 10
 }
