@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-203820",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T20:38:20+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Test Analytics_tobe(완료) - 대조중",
+  "frame": "TI-STA-03-01",
+  "nodeId": "6060:13804",
+  "type": "",
+  "text": "SA_Test Analytics Tobe TAT 화면 Date Range 레이블 뺌 (UI 기준)",
+  "note": "- TI-STA-03-01 · 03-01 Case · 03-02: 통계 일자 설정 영역의 Date Range 레이블 숨김 (Daily · Monthly 탭과 날짜 칸만)\n- 디스크립션 6-1 · 5-1 제목에서 「: Date Range」 빼고 「레이블 없음」 줄 추가\n언어셋 LID-STA-016 CID에서 03-01 · 03-02 뺌, 화면 MD 2개 · screen-history.md 먼저 고친 뒤 Figma 반영.",
+  "shot": ""
+}
