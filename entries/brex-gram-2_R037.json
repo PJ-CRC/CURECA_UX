@@ -26,7 +26,13 @@
   "marks": [],
   "ask": null,
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-14T20:04:58+09:00",
+      "text": "R037을 「완료」로 바꿨습니다. Figma 「Alert / Confirm」 페이지 6개 섹션(Alert · Confirm · Toast, MS Alert · MS Confirm · MS Toast)의 문구를 독일어 · 포르투갈어 · 스페인어 · 이탈리아어 · 프랑스어로 번역해 언어셋 DB에만 넣었습니다. Figma 화면은 고치지 않았습니다.\n\n**언어셋 DB에 넣은 것**\n- 새 파일 `language-set/db/alert.md`에 247줄을 넣었습니다.\n  - **새 줄 218개**: `LID-ALT-001 ~ 218`, 검증 상태는 「AI 번역」입니다. 한국어 칸은 요청대로 비워 두었습니다.\n  - **기존 번역을 다시 쓴 줄 29개**: OK · Cancel · Delete 같은 버튼과 이미 언어셋에 같은 영어 글자가 있던 문구입니다. 원래 메뉴의 ID와 번역을 그대로 가져왔습니다.\n  - Log Out 버튼은 공통 `LID-COM-MEN-042`의 번역을 따랐습니다.\n- `db/history.md`에 줄마다 이력 247줄을 더했고, `language-set/README.md` 메뉴 표에도 이 파일을 넣었습니다.\n\n**번역 기준**\n- Trolley · Tray · Socket · Tube · Tub · PCR Box · Door 같은 장비 용어는 공통 A ~ D처럼 영어 그대로 두었습니다.\n- 포르투갈어는 기존 DB처럼 유럽식으로 썼습니다.\n- slot · floor · storage와 상태값 · 버튼 이름은 기존 공통과 메뉴 파일의 번역을 그대로 썼습니다.\n- `{version}` · `{item}` 같은 자리 표시는 그대로 두었습니다.\n\n**확인해 주실 것** (요청 보고에도 C1 ~ C3로 적어 두었습니다)\n- **C1** Figma에서 취소선이 그어진 MS_Alert_006 · 020 · 025, MS_Toast_002는 넣지 않았습니다.\n- **C2** Language ID 앞 글자 `ALT`는 제가 새로 정했습니다. 이 파일만 CID 칸에 화면 ID 대신 카탈로그 번호(`Alert_001` 등)를 적었습니다. 다른 방식이 좋으면 알려 주세요.\n- **C3** MS_Confirm_026의 `{대상}`과 MS_Toast_003의 `[Type] - [UI 표기명]`은 실행할 때 값이 들어가는 자리로 보고 번역하지 않았습니다.",
+      "cut": false
+    }
+  ],
   "work": "",
   "handoff": null,
   "prevNote": null,
