@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-204803",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T20:48:03+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Statistical Analysis Ⓣ ",
+  "frame": "TI-STA-03-01",
+  "nodeId": "2138:1076807",
+  "type": "",
+  "text": "작업방 Test Analytics 2.1 2차 기획 디스크립션을 Tobe 변경에 맞춤 (빨간 글씨)",
+  "note": "- TI-STA-02-02 검사 비율 추이 통계 영역: 검사 건 수 단위 정보 (Unit : count) → 검사 비율 · 건 수 단위 정보 (Unit : %, count)\n- TI-STA-03-01 총 검사 시간 및 검사 건 수 정보 영역: Total Test TAT → Total Test TAT(Turnaround Time)\n- TI-STA-03-01 통계 일자 설정 영역 : Date Range → 통계 일자 설정 영역\n- 두 CID 머리 Ver 2.1.21 · Date 2026.12.16",
+  "shot": ""
+}
