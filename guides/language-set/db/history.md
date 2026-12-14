@@ -4481,3 +4481,4 @@
 | 2026-12-14 |  | LID-ALT-216 | Alert / Confirm / Toast | MS_Toast_017 | 추가 |  | Empty the Waste Bin, then press [Waste Bin] to confirm. | R037 Alert · Confirm · Toast · MS 카탈로그 번역 (Figma Alert / Confirm 페이지, 언어셋 DB만) | Claude (하승현 요청) |
 | 2026-12-14 |  | LID-ALT-217 | Alert / Confirm / Toast | MS_Toast_018 | 추가 |  | The {item} has been replaced. | R037 Alert · Confirm · Toast · MS 카탈로그 번역 (Figma Alert / Confirm 페이지, 언어셋 DB만) | Claude (하승현 요청) |
 | 2026-12-14 |  | LID-ALT-218 | Alert / Confirm / Toast | MS_Toast_018 | 추가 |  | Scan the {position}. | R037 Alert · Confirm · Toast · MS 카탈로그 번역 (Figma Alert / Confirm 페이지, 언어셋 DB만) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-STA-009 ~ LID-STA-015 | Statistical Analysis | TI-STA-07-01 | CID 변경 (TI-STA-07-01 더함) | Mon ~ Sun |  | SA Inventory Tobe · UI 문구 대조: TI-STA-07-01 Case 1-1 Tooltip 날짜 뒤 요일 (UI 기준, 요일은 실제 날짜대로 Mon) | Claude (정다예 요청) |
