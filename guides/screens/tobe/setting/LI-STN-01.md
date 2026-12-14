@@ -144,7 +144,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Establish priority settings for extraction devices to minimize test costs and TAT (Turnaround Time). | 화면 6 | LID-STN-112 |
 | Prioritize Cost Reduction | 화면 6 | LID-STN-113 |
 | Prioritize High-throughput Extraction for optimal number you entered or more samples; otherwise, prioritize Flexible Extraction. | 화면 6 | LID-STN-114 |
-| Setting count | 화면 6 | LID-STN-115 |
+| Count | 화면 6 | LID-STN-116 |
 | Analyze Breakpoint | 화면 3 | LID-STN-144 |
 | Prioritize TAT Reduction | 화면 6 | LID-STN-117 |
 | Minimize turnaround time by prioritizing High-throughput Extraction | 화면 6 | LID-STN-118 |
@@ -158,9 +158,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Additional configuration options for laboratory operations. | 화면 8 | LID-STN-126 |
 | Test Cut-off Time | 화면 8-1 | LID-STN-127 |
 | Sets the daily cut-off time for laboratory testing. | 화면 8-1 | LID-STN-128 |
+| Time | 화면 8-1 (입력칸 글자) | LID-STN-261 |
 | Allow Protocol Changes Before Test | 화면 8-2 | LID-STN-129 |
 | Allow editing protocol settings before testing. | 화면 8-2 | LID-STN-130 |
 | * If set to ‘OFF’, the protocol specified as ‘Apply’ in ‘Protocol Setting’ will be applied, and ‘Run Preparation Step. 2’ will be skipped. | 화면 8-2 | LID-STN-131 |
+| On | 화면 8-2 (Switch 값) | LID-STN-070 |
+| Off | 화면 8-2 (Switch 값) | LID-STN-071 |
 | NC/PC Dispensing Order | 화면 4 | LID-STN-132 |
 | Select the dispensing order of NC and PC on the PCR plate. | 화면 4 | LID-STN-133 |
 | NC-PC | 화면 4 | LID-STN-134 |
