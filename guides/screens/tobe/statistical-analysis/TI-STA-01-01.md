@@ -225,14 +225,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | 1 | 차트 타이틀 · 버튼 | Test Count / Export | 기존 원본 그대로 |
 | 2 | 합계 표 (검사 항목 열 10개) | Total 678,000 / RP1 75,000 · RP2 64,150 · RP3 64,550 · PB 81,900 · GI-V 69,900 · GI-B1 69,200 · GI-B2 56,850 · GI-P 69,900 · Allplex HPV28 65,650 · STI-12 60,900 | 지어 씀: 3-3 일별 값 14개의 합 (앞 7일은 기존 원본 TI-STA-01-02 추이 표, 뒤 7일은 앞 7일 되풀이, C2. TI-STA-01-02 추이 표와 같은 데이터 — 01-14는 데이터 없음, STI-12 01-10은 0, 1단계 답 Q3). 검사 항목 이름 `glossary/test-items.csv` |
 | 3-1 | X축 날짜 14개 | 01-01 ~ 01-14 | 지어 씀: 기본 조회 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C2), 모양은 기존 원본 (asis 3543:412518) |
-| 3-2 | Y축 | (Unit : count) / 10,000 · 8,000 · 6,000 · 4,000 · 2,000 · 0 | 기존 원본 그대로 |
+| 3-2 | Y축 | Unit : count / 10,000 · 8,000 · 6,000 · 4,000 · 2,000 · 0 | 기존 원본 그대로 |
 | 3-3 | 꺾은선 10개 (점 13개) | 검사 항목마다 기존 원본 TI-STA-01-02 추이 표 7일 값 → 뒤 6일 같은 값 되풀이 (01-14는 데이터 없음이라 점 없음, STI-12 01-10은 0) | 기존 원본 (asis TI-STA-01-02 추이 표) + 지어 씀 (C2, TI-STA-01-02 추이 표와 같은 데이터) |
 | 4 | 차트 범례 | RP1 · RP2 · RP3 · PB · GI-V · GI-B1 · GI-B2 · GI-P · Allplex HPV28 · STI-12 | 기존 원본 그대로, `glossary/test-items.csv` |
 | 6 | Key Metrics | Test Count (선택) / Test Ratio / Test TAT / Test Cost | 기존 원본 그대로, POL-STA-001 규칙 4 |
 | 6-1 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C2) |
 | 6-2 | Legend | Product (선택) / Sample Type, Select All (선택), RP1 ~ STI-12 10개 (선택) | 기존 원본 그대로 (등록된 검사 항목 예시, `glossary/test-items.csv`) |
 | 6-3 | View | Chart (선택) / Table | 기존 원본 그대로, POL-STA-001 규칙 5 |
-| Case 1-1 | Tooltip | 01-04 / Total : 52,750 / RP1 6,200 · RP2 4,750 · RP3 4,750 · PB 3,850 · GI-V 3,850 · GI-B1 3,900 · GI-B2 4,750 · GI-P 6,100 · Allplex HPV28 7,300 · STI-12 7,300 | 기존 원본 그대로 (01-04 열 합과 같음) |
+| Case 1-1 | Tooltip | 01-04 / Total 52,750 (레이블 Total + 값 따로) / RP1 6,200 · RP2 4,750 · RP3 4,750 · PB 3,850 · GI-V 3,850 · GI-B1 3,900 · GI-B2 4,750 · GI-P 6,100 · Allplex HPV28 7,300 · STI-12 7,300 | 기존 원본 그대로 (01-04 열 합과 같음) |
 
 ## 화면 표기 글자
 
@@ -243,11 +243,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Export | 화면 5 | LID-EVT-023 |
 | Total | 화면 2 · 케이스 Case 1-1 | LID-SPT-023 |
 | Unit : count | 화면 3-2 | LID-STA-008 |
-| Key Metrics | 화면 6 | LID-STA-070 |
 | Test Ratio | 화면 6 | LID-STA-003 |
 | Test TAT | 화면 6 | LID-STA-004 |
 | Test Cost | 화면 6 | LID-STA-005 |
-| Filter Options | 화면 6 | LID-STA-071 |
 | Date Range | 화면 6-1 | LID-STA-016 |
 | Daily | 화면 6-1 | LID-STA-017 |
 | Monthly | 화면 6-1 | LID-STA-018 |
@@ -264,7 +262,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Product | 화면 6-2 · 케이스 Case 4-1 | LID-RUN-023 |
 | Sample Type | 화면 6-2 · 케이스 Case 4-2 | LID-STN-023 |
 | Select All | 화면 6-2 | LID-STA-020 |
-| View | 화면 6-3 | LID-STN-218 |
 | Chart | 화면 6-3 | LID-STA-006 |
 | Table | 화면 6-3 | LID-STA-007 |
 | Please select one or more legends. | 디스크립션 6-2 · 케이스 Case 3-1 · 3-2 | LID-STA-021 |

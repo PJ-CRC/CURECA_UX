@@ -130,7 +130,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | - | 화면 제목 | Test Analytics | 기존 원본 그대로 |
 | 3 · 4 | 차트 타이틀 · 버튼 | Test Count / Export | 기존 원본 그대로 |
 | 1 | 합계 표 (검사 항목 열 10개) | Total 678,000 / RP1 75,000 · RP2 64,150 · RP3 64,550 · PB 81,900 · GI-V 69,900 · GI-B1 69,200 · GI-B2 56,850 · GI-P 69,900 · Allplex HPV28 65,650 · STI-12 60,900 | 지어 씀: (2-2) 행 합 (TI-STA-01-01 합계 표와 같음). 검사 항목 이름 `glossary/test-items.csv` |
-| 2 | 단위 | (Unit : count) | 기존 원본 그대로 |
+| 2 | 단위 | Unit : count | 기존 원본 그대로 |
 | 2-1 | 첫 열 머리 · 날짜 열 14개 | Product / 01-01 ~ 01-14 | 지어 씀: 기본 조회 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C2), 모양은 기존 원본 (asis 3543:412863) |
 | 2-2 | 검사 항목 행 10개 | 01-01 ~ 01-07 기존 원본 7일 값 그대로 / 01-08 ~ 01-13 01-01 ~ 01-06 값 되풀이 (STI-12 01-10만 0) / 01-14 모두 '-' | 기존 원본 (asis 3543:412863 추이 표) + 지어 씀 (C2, 0과 데이터 없음 구분 1단계 답 Q3) |
 | 2-3 | Total 행 | 54,400 · 55,150 · 43,700 · 52,750 · 60,550 · 49,350 · 49,800 · 54,400 · 55,150 · 40,100 · 52,750 · 60,550 · 49,350 · - | 지어 씀: 열 합 (기존 원본 01-05 ~ 01-07 60,950 · 48,400 · 53,600은 열 합과 달라 열 합으로 고침) |
@@ -149,11 +149,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Total | 화면 1 · 화면 2-3 | LID-SPT-023 |
 | Unit : count | 화면 2 | LID-STA-008 |
 | Product | 화면 2-1 · 화면 5-2 | LID-RUN-023 |
-| Key Metrics | 화면 5 | LID-STA-070 |
 | Test Ratio | 화면 5 | LID-STA-003 |
 | Test TAT | 화면 5 | LID-STA-004 |
 | Test Cost | 화면 5 | LID-STA-005 |
-| Filter Options | 화면 5 | LID-STA-071 |
 | Date Range | 화면 5-1 | LID-STA-016 |
 | Daily | 화면 5-1 | LID-STA-017 |
 | Monthly | 화면 5-1 | LID-STA-018 |
@@ -161,6 +159,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Sample Type | 화면 5-2 | LID-STN-023 |
 | Select All | 화면 5-2 | LID-STA-020 |
 | Please select one or more legends. | 디스크립션 5-2 · TI-STA-01/Case Case 3-2 | LID-STA-021 |
-| View | 화면 5-3 | LID-STN-218 |
 | Chart | 화면 5-3 | LID-STA-006 |
 | Table | 화면 5-3 | LID-STA-007 |

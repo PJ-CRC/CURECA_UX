@@ -117,7 +117,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | - | 화면 제목 | Test Analytics | 기존 원본 그대로 |
 | 3 · 4 | 차트 타이틀 · 버튼 | Test TAT(Turnaround Time) / Export | 기존 원본 그대로 |
 | 1 | 합계 표 (열 2개) | Total Test TAT(Turnaround Time) · Total Test Count / 89.4 hour · 71,960 | TI-STA-03-01 합계 표와 같음 (Total Test Counts → Total Test Count, 뒤 단계용 확인 항목 4 · 반영 대기 TI-STA-03-01-R03과 같게) |
-| 2 | 단위 | (Unit : hour, count) | 기존 원본 그대로 |
+| 2 | 단위 | Unit : hour, count | 기존 원본 그대로 |
 | 2-1 | 날짜 열 14개 | 01-01 ~ 01-14 | 지어 씀: 기본 조회 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C2), 모양은 기존 원본 (asis 3543:414089) |
 | 2-2 | 지표 행 2개 | Test TAT 8.0 · 7.0 · 8.5 · 4.0 · 7.0 · 5.2 · 5.0 / Test Count 3,080 · 5,500 · 6,100 · 3,000 · 4,200 · 8,200 · 5,900 — 01-01 ~ 01-07, 01-08 ~ 01-14는 되풀이 | 기존 원본 (asis 3543:414089 추이 표, Test TAT 소수점 첫째 자리 1단계 답 Q21) + 지어 씀 (C2) |
 | 5 | Key Metrics | Test Count / Test Ratio / Test TAT (선택) / Test Cost | 기존 원본 그대로, POL-STA-001 규칙 4 |
@@ -137,13 +137,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Unit : hour, count | 화면 2 | LID-STA-028 |
 | Test TAT | 화면 2-2 · 화면 5 | LID-STA-004 |
 | Test Count | 화면 2-2 · 화면 5 | LID-STA-002 |
-| Key Metrics | 화면 5 | LID-STA-070 |
 | Test Ratio | 화면 5 | LID-STA-003 |
 | Test Cost | 화면 5 | LID-STA-005 |
-| Filter Options | 화면 5 | LID-STA-071 |
 | Date Range | 화면 5-1 | LID-STA-016 |
 | Daily | 화면 5-1 | LID-STA-017 |
 | Monthly | 화면 5-1 | LID-STA-018 |
-| View | 화면 5-2 | LID-STN-218 |
 | Chart | 화면 5-2 | LID-STA-006 |
 | Table | 화면 5-2 | LID-STA-007 |

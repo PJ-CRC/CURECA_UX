@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 94개, 사용 94개 · 삭제 0개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 94개, 사용 91개 · 삭제 3개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -137,9 +137,9 @@
 | LID-IVT-098 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ Respiratory Panel 3 | - | - | - | - | - | - | LID-COM-TRM-094 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
 | LID-STA-068 |  | 사용 | AI 번역 | T | txt | {n} sets ({m} ea) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
 | LID-STA-069 |  | 사용 | AI 번역 | T | txt | Unit : %, count |  | Einheit: %, Anzahl | Unidade: %, contagem | Unidad: %, recuento | Unità: %, conteggio | Unité : %, nombre |  | 단위 | Statistical Analysis | TI-STA-02-02 |
-| LID-STA-070 |  | 사용 | AI 번역 | T | title | Key Metrics |  | Kennzahlen | Métricas Principais | Métricas Clave | Metriche Chiave | Indicateurs clés |  | Filter Options 위 지표 영역 타이틀 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
-| LID-STA-071 |  | 사용 | AI 번역 | T | title | Filter Options |  | Filteroptionen | Opções de Filtro | Opciones de Filtro | Opzioni Filtro | Options de filtre |  | 필터 영역 타이틀 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
-| LID-STN-218 | ref | 사용 | AI 번역 | T | btn | View |  | Anzeigen | Ver | Ver | Visualizza | Afficher |  | View 방식 레이블 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
+| LID-STA-070 |  | 삭제 | AI 번역 | T | title | Key Metrics |  | Kennzahlen | Métricas Principais | Métricas Clave | Metriche Chiave | Indicateurs clés |  | Filter Options 위 지표 영역 타이틀 · 2026-12-14 삭제 (UI에 영역 타이틀 · 레이블 없음, UI 기준) | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
+| LID-STA-071 |  | 삭제 | AI 번역 | T | title | Filter Options |  | Filteroptionen | Opções de Filtro | Opciones de Filtro | Opzioni Filtro | Options de filtre |  | 필터 영역 타이틀 · 2026-12-14 삭제 (UI에 영역 타이틀 · 레이블 없음, UI 기준) | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
+| LID-STN-218 | ref | 삭제 | AI 번역 | T | btn | View |  | Anzeigen | Ver | Ver | Visualizza | Afficher |  | View 방식 레이블 · 2026-12-14 삭제 (UI에 영역 타이틀 · 레이블 없음, UI 기준) | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
 
 ## 변경 이력
 
@@ -152,3 +152,4 @@
 | 2026-12-10 | 화면설계 5단계 반영: 재사용 줄 31개(TI-STA-07-01 · 07-02 Legend 품목 · 분류 · {n} ea), 새 줄 1개(LID-STA-068), CID를 더한 줄 1개(LID-IVT-001), CID에서 TI-STA-07-01을 뺀 줄 1개(LID-STA-010) (`db/history.md` 항목 이력 2026-12-10 줄) | 작업 기록 20261210-정다예-sa-inventory |
 | 2026-12-14 | SA Instrument Tobe · UI 문구 대조 (UI 기준, 정다예 결정): LID-STA-060 English `Error Rate Trend (Cumulative)` → `Error Rate Trend(Cumulative)`, LID-STA-025 hour CID에서 TI-STA-05-01 뺌 (Y축 눈금 단위 없음), LID-SPT-023 Total ref CID에서 TI-STA-06-01 뺌 (Tooltip 합계 줄 없음), LID-STA-009 ~ 015 요일 CID에 TI-STA-06-01 더함 (Tooltip 날짜 뒤 요일) (`db/history.md` 항목 이력 2026-12-14 줄) | 사용자 요청 (정다예) |
 | 2026-12-14 | SA Inventory Tobe · UI 문구 대조 (정다예 결정): LID-STA-009 ~ LID-STA-015 (Mon ~ Sun) CID에 TI-STA-07-01 더함 — Tooltip 날짜 뒤 요일 (UI 기준), LID-STA-068 English `{n} sets({m} ea)` → `{n} sets ({m} ea)` (괄호 앞 띄움, UI 기준 · COMM-4-b(5/5)) (`db/history.md` 항목 이력 2026-12-14 줄) | 사용자 요청 (정다예) |
+| 2026-12-14 | 삭제 3 (LID-STA-070 Key Metrics · LID-STA-071 Filter Options · ref LID-STN-218 View — UI에 영역 타이틀 · 레이블 없음) (`db/history.md` 항목 이력 2026-12-14 줄) | SA_Test Analytics Tobe · UI 문구 대조 확정 3번 (UI 기준), 사용자 요청 (서보경) |

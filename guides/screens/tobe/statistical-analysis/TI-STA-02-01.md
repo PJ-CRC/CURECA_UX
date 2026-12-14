@@ -209,14 +209,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | 1 · 5 | 차트 타이틀 · 버튼 | Test Ratio / Export | 기존 원본 그대로 |
 | 2 | 합계 표 (검사 항목 열 10개) | Total 100%(93,400) / RP1 10%(9,660) · RP2 9%(8,020) · RP3 14%(13,000) · PB 18%(17,100) · GI-V 1%(900) · GI-B1 10%(9,560) · GI-B2 7%(6,600) · GI-P 16%(14,900) · Allplex HPV28 10%(9,500) · STI-12 4%(4,160) | 지어 씀: TI-STA-02-02 추이 표 14일 행 합, 비율은 반올림 정수 (1단계 답 Q5). Total은 항목 건수 합 (1단계 답 Q17 — 반영 대기 R02 「변경 후」 46,750은 7일 합이고, 기존 원본 RP2 4,060 · 2026-03 열 6,600을 행 · 열 합 4,010 · 6,550으로 고치면 7일 46,700, 14일이라 93,400) |
 | 3-1 | X축 날짜 14개 | 01-01 ~ 01-14 | 지어 씀: 기본 조회 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C2), 모양은 TI-STA-01-01 |
-| 3-2 | Y축 | (Unit : count) / 10,000 · 8,000 · 6,000 · 4,000 · 2,000 · 0 | 기존 원본 그대로 |
+| 3-2 | Y축 | Unit : count / 10,000 · 8,000 · 6,000 · 4,000 · 2,000 · 0 | 기존 원본 그대로 |
 | 3-3 | 누적 막대 14개 (검사 항목 10개 쌓음) | 날마다 TI-STA-02-02 추이 표 그날 열의 항목 건수 | 기존 원본 (asis TI-STA-02-02 추이 표 7개 열을 01-01 ~ 01-07로) + 지어 씀 (C2, 01-08 ~ 01-14는 되풀이) |
 | 4 | 차트 범례 | RP1 · RP2 · RP3 · PB · GI-V · GI-B1 · GI-B2 · GI-P · Allplex HPV28 · STI-12 | 기존 원본 그대로, `glossary/test-items.csv` |
 | 6 | Key Metrics | Test Count / Test Ratio (선택) / Test TAT / Test Cost | 기존 원본 그대로, POL-STA-001 규칙 4 |
 | 6-1 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C2) |
 | 6-2 | Legend | Product (선택) / Sample Type, Select All (선택), RP1 ~ STI-12 10개 (선택) | 기존 원본 그대로 (등록된 검사 항목 예시, `glossary/test-items.csv`) |
 | 6-3 | View | Chart (선택) / Table | 기존 원본 그대로, POL-STA-001 규칙 5 |
-| Case 1-1 | Tooltip | 01-04 / Total : 100%(5,850) / RP1 5%(300) · RP2 3%(150) · RP3 22%(1,300) · PB 26%(1,550) · GI-V 1%(50) · GI-B1 5%(300) · GI-B2 5%(280) · GI-P 27%(1,570) · Allplex HPV28 6%(350) · STI-12 0%(0) | 지어 씀: TI-STA-02-02 추이 표 01-04 열 (기존 원본 2026-04 · Total 52,750 · GI-V 1,550은 그 열 값과 달라 열 값으로, 비율 정수 1단계 답 Q5) |
+| Case 1-1 | Tooltip | 01-04 / Total 100%(5,850) (레이블 Total + 값 따로) / RP1 5%(300) · RP2 3%(150) · RP3 22%(1,300) · PB 26%(1,550) · GI-V 1%(50) · GI-B1 5%(300) · GI-B2 5%(280) · GI-P 27%(1,570) · Allplex HPV28 6%(350) · STI-12 0%(0) | 지어 씀: TI-STA-02-02 추이 표 01-04 열 (기존 원본 2026-04 · Total 52,750 · GI-V 1,550은 그 열 값과 달라 열 값으로, 비율 정수 1단계 답 Q5) |
 | Case 1-1 | 케이스 조각 차트 타이틀 | Test Ratio | 본 화면 (1) 차트 타이틀과 같게 (기존 원본 조각은 Test Ratio (%)) |
 
 ## 화면 표기 글자
@@ -228,11 +228,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Export | 화면 5 | LID-EVT-023 |
 | Total | 화면 2 · 케이스 Case 1-1 | LID-SPT-023 |
 | Unit : count | 화면 3-2 | LID-STA-008 |
-| Key Metrics | 화면 6 | LID-STA-070 |
 | Test Count | 화면 6 | LID-STA-002 |
 | Test TAT | 화면 6 | LID-STA-004 |
 | Test Cost | 화면 6 | LID-STA-005 |
-| Filter Options | 화면 6 | LID-STA-071 |
 | Date Range | 화면 6-1 | LID-STA-016 |
 | Daily | 화면 6-1 | LID-STA-017 |
 | Monthly | 화면 6-1 | LID-STA-018 |
@@ -240,7 +238,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Product | 화면 6-2 · 케이스 Case 2-1 | LID-RUN-023 |
 | Sample Type | 화면 6-2 · 케이스 Case 2-2 | LID-STN-023 |
 | Select All | 화면 6-2 | LID-STA-020 |
-| View | 화면 6-3 | LID-STN-218 |
 | Chart | 화면 6-3 | LID-STA-006 |
 | Table | 화면 6-3 | LID-STA-007 |
 | Please select one or more legends. | 디스크립션 6-2 | LID-STA-021 |
