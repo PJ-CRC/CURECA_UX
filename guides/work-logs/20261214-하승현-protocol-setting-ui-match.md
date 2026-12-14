@@ -327,26 +327,26 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | 경로 표시(Breadcrumb)를 없앤 뒤 목록 화면(Pre-Treatment Protocol · Extraction Protocol)으로 돌아가는 방법 (COMM-5-b는 Breadcrumb로 상위 이동, 요청은 없앰. 먼저 그림: 요청대로 없애고 GNB · LNB Protocol Setting으로 이동) | TI-STN-03-01-02 #7 · TI-STN-03-02-02-V #5 · TI-STN-03-02-02-M #5 | | X (T만) | |
-| Q2 | Process 드롭다운으로 공정을 바꿀 때 Parameter 값 (디스크립션은 [Add] 때만 정함. 먼저 그림: [Add]와 같이 그 공정의 Sample별 Default Setting 값, 없으면 최소값) | TI-STN-03-01-02-01-M #3-6 (3단계에서 새 번호) | | X (T만) | |
+| Q1 | 경로 표시(Breadcrumb)를 없앤 뒤 목록 화면(Pre-Treatment Protocol · Extraction Protocol)으로 돌아가는 방법 (COMM-5-b는 Breadcrumb로 상위 이동, 요청은 없앰. 먼저 그림: 요청대로 없애고 GNB · LNB Protocol Setting으로 이동) | TI-STN-03-01-02 #7 · TI-STN-03-02-02-V #5 · TI-STN-03-02-02-M #5 | | X (T만) | 2026-12-14 하승현: UI와 같게 화면 제목 자리에 `< Pre-Treatment Protocol` 뒤로 가기 버튼 → C14 · C15 |
+| Q2 | Process 드롭다운으로 공정을 바꿀 때 Parameter 값 (디스크립션은 [Add] 때만 정함. 먼저 그림: [Add]와 같이 그 공정의 Sample별 Default Setting 값, 없으면 최소값) | TI-STN-03-01-02-01-M #3-6 (3단계에서 새 번호) | | X (T만) | 2026-12-14 하승현: 지금 그린 대로 (그 공정의 Sample별 Default Setting 값, 없으면 최소값) |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Items 1,000 (개수 글 오른쪽 숫자) | 개수 표기를 `{N} of {M} Items` 한 줄로 (COMM-5-g 번호 1) | Items → {N} of {M} Items | TI-STN-03-01 #3 (Case 1 포함) · TI-STN-03-02 #3 (Case 1 포함) · TI-STN-03-01-01 #1 (Case 1 · 2 포함) · TI-STN-03-02-01 #1 · TI-STN-03-01-02 #6 | COMM-5-g, 요건 2 | X (L은 Items 유지) | O | |
-| C2 | 노출 개수 10 items (오른쪽) | 노출 개수 드롭다운을 숫자만(10 · 30 · 50 · 100), 개수 글 왼쪽 같은 줄로 (COMM-5-g 번호 2) | 10 items → 10 | TI-STN-03-01 #3-1 · TI-STN-03-02 #3-1 | COMM-5-g, 요건 3 | X (L에 없음) | O | |
-| C3 | 검색 영역 [Reset] 버튼 | [Reset] 버튼 제거 (디스크립션 빨간 취소선, 화면에서 요소 · 번호 표시 뗌) | Reset → (없음) | TI-STN-03-02 #2-2 (Case 1 조각에 있으면 함께) | 요청 (요건 1) | X (L에 없음) | O | |
-| C4 | 목록 머리 맨 오른쪽(상세 화면 이동 열) 빈칸 | 머리 칸에 Details | (없음) → Details | TI-STN-03-01 #5-6 (Case 1 · 3 포함) · TI-STN-03-02 #5-6 (Case 1 포함) · TI-STN-03-01-02 #5 | 요청 (요건 4) | X (T만) | O | |
-| C5 | Popup · 화면 제목 | 제목 바꿈 | Pre-Treatment Protocol Modify → Pre-Treatment Protocol · Extraction Protocol Modify → Extraction Protocol · Pre-Treatment Protocol Setting → Pre-Treatment Protocol | TI-STN-03-01-01 #0 (제목) · TI-STN-03-02-01 #0 (제목) · TI-STN-03-01-02 #0 (제목) | 요청 (요건 5) | X (T만) | O | |
-| C6 | 화면 제목 Extraction Protocol Setting | 제목 제거 | Extraction Protocol Setting → (없음) | TI-STN-03-02-02-V #0 (제목) · TI-STN-03-02-02-M #0 (제목) | 요청 (요건 6) | X (T만) | O | |
-| C7 | 경로 표시(Breadcrumb) | 제거 (디스크립션 빨간 취소선, 화면에서 요소 · 번호 표시 뗌) | Protocol Setting (경로) → (없음) | TI-STN-03-01-02 #7 · TI-STN-03-02-02-V #5 · TI-STN-03-02-02-M #5 | 요청 (요건 7) | X (T만) | O | |
-| C8 | 영역 제목 Information | 제거 | Information → (없음) | TI-STN-03-01-02-01-V #4 · TI-STN-03-01-02-01-M #1 | 요청 (요건 8) | X (L은 그대로) | O | |
-| C9 | Process Guide 범위 뒤 단위 | 범위 뒤 단위를 뺌 | 0 ~ 3,600 (sec) → 0 ~ 3,600 · 0 ~ 20,000 (RCF) → 0 ~ 20,000 · 35 ~ 100 (ºC) → 35 ~ 100 | TI-STN-03-01-02-01-V #5 · TI-STN-03-01-02-01-M #2 (Case 1 포함) · LI-STN-03-01-02-01 #3 | 요청 (요건 9) | O | O | |
-| C10 | Process Setting 설정 항목 이름 | 이름표 글자 바꿈 | Time (min) → Time (V · L Process 7) · Incubation Time (sec) → Time (M Process 7) · Heating Temp. (ºC) → Heating Temp. (M Process 6) | TI-STN-03-01-02-01-V #6 · TI-STN-03-01-02-01-M #3 · LI-STN-03-01-02-01 #4 | 요청 (요건 10), 언어셋 LID-STN-261 · 262 | O (V · L Process 7 같음) | O | |
-| C11 | 공정 이름 칸 (Process 번호 상자 + 이름 글) | Process(Dropdown) 추가, 값 `Process 7 Room temp. & Incubation` 모양 | (없음) → Process {n} {이름} 한 칸 | TI-STN-03-01-02-01-M #3-6 | 요청 (요건 11), COMM-5-h | X (T만, L은 Modify 없음) | O | |
-| C12 | Plate 5 · 7 Name Not Used | N/A로 바꿈 | Not Used → N/A (Name 칸만, Action은 그대로) | TI-STN-03-02-02-V #2 · TI-STN-03-02-02-M #1 · LI-STN-03-02-02 #2 | 요청 (요건 12), DS-0065 · DS-0066 결정 | O | O | |
-| C13 | 상위 Protocol 정보 Protocol Name 이름표 | 이름표 제거, Protocol명만 노출 | Protocol Name → (없음) | TI-STN-03-01-02 #1 · TI-STN-03-02-02-V #1 · TI-STN-03-02-02-M #4 | 요청 (요건 6) | X (T만) | O | |
+| C1 | Items 1,000 (개수 글 오른쪽 숫자) | 개수 표기를 `{N} of {M} Items` 한 줄로 (COMM-5-g 번호 1) | Items → {N} of {M} Items | TI-STN-03-01 #3 (Case 1 포함) · TI-STN-03-02 #3 (Case 1 포함) · TI-STN-03-01-01 #1 (Case 1 · 2 포함) · TI-STN-03-02-01 #1 · TI-STN-03-01-02 #6 | COMM-5-g, 요건 2 | X (L은 Items 유지) | O | 맞음 (2026-12-14) |
+| C2 | 노출 개수 10 items (오른쪽) | 노출 개수 드롭다운을 숫자만(10 · 30 · 50 · 100), 개수 글 왼쪽 같은 줄로 (COMM-5-g 번호 2) | 10 items → 10 | TI-STN-03-01 #3-1 · TI-STN-03-02 #3-1 | COMM-5-g, 요건 3 | X (L에 없음) | O | 맞음 (2026-12-14) |
+| C3 | 검색 영역 [Reset] 버튼 | [Reset] 버튼 제거 (디스크립션 빨간 취소선, 화면에서 요소 · 번호 표시 뗌) | Reset → (없음) | TI-STN-03-02 #2-2 (Case 1 조각에 있으면 함께) | 요청 (요건 1) | X (L에 없음) | O | 맞음 (2026-12-14) |
+| C4 | 목록 머리 맨 오른쪽(상세 화면 이동 열) 빈칸 | 머리 칸에 Details | (없음) → Details | TI-STN-03-01 #5-6 (Case 1 · 3 포함) · TI-STN-03-02 #5-6 (Case 1 포함) · TI-STN-03-01-02 #5 | 요청 (요건 4) | X (T만) | O | 맞음 (2026-12-14) |
+| C5 | Popup · 화면 제목 | 제목 바꿈 | Pre-Treatment Protocol Modify → Pre-Treatment Protocol · Extraction Protocol Modify → Extraction Protocol · Pre-Treatment Protocol Setting → Pre-Treatment Protocol | TI-STN-03-01-01 #0 (제목) · TI-STN-03-02-01 #0 (제목) · TI-STN-03-01-02 #0 (제목) | 요청 (요건 5) | X (T만) | O | 맞음 (2026-12-14) |
+| C6 | 화면 제목 Extraction Protocol Setting | 제목 제거 | Extraction Protocol Setting → (없음) | TI-STN-03-02-02-V #0 (제목) · TI-STN-03-02-02-M #0 (제목) | 요청 (요건 6) | X (T만) | O | 맞음 (2026-12-14) |
+| C7 | 경로 표시(Breadcrumb) | 제거 (디스크립션 빨간 취소선, 화면에서 요소 · 번호 표시 뗌) | Protocol Setting (경로) → (없음) | TI-STN-03-01-02 #7 · TI-STN-03-02-02-V #5 · TI-STN-03-02-02-M #5 | 요청 (요건 7) | X (T만) | O | 맞음 (2026-12-14) |
+| C8 | 영역 제목 Information | 제거 | Information → (없음) | TI-STN-03-01-02-01-V #4 · TI-STN-03-01-02-01-M #1 | 요청 (요건 8) | X (L은 그대로) | O | 맞음 (2026-12-14) |
+| C9 | Process Guide 범위 뒤 단위 | 범위 뒤 단위를 뺌 | 0 ~ 3,600 (sec) → 0 ~ 3,600 · 0 ~ 20,000 (RCF) → 0 ~ 20,000 · 35 ~ 100 (ºC) → 35 ~ 100 | TI-STN-03-01-02-01-V #5 · TI-STN-03-01-02-01-M #2 (Case 1 포함) · LI-STN-03-01-02-01 #3 | 요청 (요건 9) | O | O | 맞음 (2026-12-14) |
+| C10 | Process Setting 설정 항목 이름 | 이름표 글자 바꿈 | Time (min) → Time (V · L Process 7) · Incubation Time (sec) → Time (M Process 7) · Heating Temp. (ºC) → Heating Temp. (M Process 6) | TI-STN-03-01-02-01-V #6 · TI-STN-03-01-02-01-M #3 · LI-STN-03-01-02-01 #4 | 요청 (요건 10), 언어셋 LID-STN-261 · 262 | O (V · L Process 7 같음) | O | 맞음 (2026-12-14) |
+| C11 | 공정 이름 칸 (Process 번호 상자 + 이름 글) | Process(Dropdown) 추가, 값 `Process 7 Room temp. & Incubation` 모양 | (없음) → Process {n} {이름} 한 칸 | TI-STN-03-01-02-01-M #3-6 | 요청 (요건 11), COMM-5-h | X (T만, L은 Modify 없음) | O | 맞음 (2026-12-14) |
+| C12 | Plate 5 · 7 Name Not Used | N/A로 바꿈 | Not Used → N/A (Name 칸만, Action은 그대로) | TI-STN-03-02-02-V #2 · TI-STN-03-02-02-M #1 · LI-STN-03-02-02 #2 | 요청 (요건 12), DS-0065 · DS-0066 결정 | O | O | 맞음 (2026-12-14) |
+| C13 | 상위 Protocol 정보 Protocol Name 이름표 | 이름표 제거, Protocol명만 노출 | Protocol Name → (없음) | TI-STN-03-01-02 #1 · TI-STN-03-02-02-V #1 · TI-STN-03-02-02-M #4 | 요청 (요건 6) | X (T만) | O | 맞음 (2026-12-14) |
 
 ## 검토 질의
 
