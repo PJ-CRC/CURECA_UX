@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-095809",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T09:58:09+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Event History Ⓛ / Ⓣ ",
+  "frame": "LI-EVT-02-P (2.1 2차 기획)",
+  "nodeId": "2741:50341",
+  "type": "",
+  "text": "작업방 2.1 2차 기획 화면 · 디스크립션을 Tobe 변경에 맞춤 (빨간 글씨)",
+  "note": "화면을 TI-EVT-02-P 기획 화면(Tobe 배치) 복제로 바꿈 (옛 Alarm_List는 숨김): 1 / 20 Event, 레이블 · 값 따로, Type Inventory / 디스크립션 2 · 11 TI와 같음 · Ver 2.1.21 · Date 2026.12.16\n근거: Dashboard · Event History Tobe · UI 문구 대조 확정과 UI ↔ UX 점검 (2026-12-11~14) · 디스크립션은 asis 중 바뀐 부분만 빨간 글씨 (바뀐 글자는 취소선)",
+  "shot": ""
+}
