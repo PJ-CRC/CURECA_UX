@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R042",
+  "kind": "request",
+  "reqId": "R042",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-14T21:02:26+09:00",
+  "from": "2026-12-14T20:59:52+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting_tobe(완료) - 대조완료",
+  "frame": "",
+  "nodeId": "",
+  "text": "md 파일 어디서 확인할 수 있는데?\n언어셋 db랑은 별도의 md 파일로 관리해주고 경로 알려줘.",
+  "models": {
+    "claude-opus-5-5": 21
+  },
+  "calls": 21,
+  "input": 42,
+  "cacheWrite": 75874,
+  "cacheRead": 1485370,
+  "output": 13488,
+  "total": 1574774,
+  "usd": 1.174,
+  "status": "완료",
+  "workMin": 2.5,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
