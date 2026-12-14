@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), Inventory T-IOS 다시 그리기 반영 (2026-11-27, R009). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). Fill Level 다시 씀 · Prev 추가 (2026-12-11, Tobe · UI 대조). Tobe · UI 대조 확정 (2026-12-14). 행 226개, 사용 195개 · 삭제 31개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), Inventory T-IOS 다시 그리기 반영 (2026-11-27, R009). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). Tobe · UI 대조 확정 (2026-12-14). 행 226개, 사용 195개 · 삭제 31개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -241,7 +241,6 @@
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 46칸 채움(그중 공통 글자로 3칸) (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-12-02 | 표기 규칙 2: LID-IVT-009 · ref LID-DAS-009 문장 끝 마침표 (작업 기록 20261130-서보경-dashboard 5단계) | 작업 기록 20261130-서보경-dashboard (서보경, R004) |
-| 2026-12-11 | Tobe · UI 문구 대조 확정 반영: LID-IVT-027 Fill Level 다시 씀(삭제 → 사용, CID TI · LI-IVT-01-T), LID-IVT-160 Prev 추가 (`db/history.md` 항목 이력) | 사용자 요청 (최고관리자) |
 | 2026-12-11 | Tobe · UI 문구 대조 확정 반영 (Run 페이지 LI-IVT-03-T-P · 04-T-P): LID-IVT-137 Item Details · LID-EVT-039 Close CID에서 빼고, LID-STN-006 Items · LID-IVT-080 LB Tub (Prep) CID 추가, LID-IVT-075 GI-V IC CID에서 LI-IVT-04-T-P 뺌 (`db/history.md` 항목 이력) | 사용자 요청 (정다예) |
 | 2026-12-11 | LID-RUN-054 · 055 · 056 범례 마침표 뺌 (상태값이라 마침표 없음, 정다예 결정) | 사용자 요청 (정다예) |
 | 2026-12-14 | Tobe · UI 디자인 대조 확정 반영: ref LID-EVT-039 Close · LID-IVT-150 Module-Unit 삭제, LID-IVT-137 Item Details CID에서 TI-IVT-03-T-P · 04-T-P 뺌 (`db/history.md` 항목 이력) | 사용자 요청 (최고관리자) |
