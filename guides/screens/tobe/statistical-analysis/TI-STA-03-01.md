@@ -129,7 +129,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 - 정책 참고 : POL-STA-001, POL-STA-003
 - 케이스 참고 : TI-STA-01/Case > Case 2
 
-**6-1  통계 일자 설정 영역 : Date Range**
+**6-1  통계 일자 설정 영역**
+- 레이블 없음 (Daily · Monthly 탭과 날짜 칸만, UI 기준)
 - Default : Daily <span style="color:red">Tab</span> 활성화, 전일 기준 최근 14일간 데이터 노출
 - Daily (일간 조회 정책)
   - Min Range : 최소 1일
@@ -218,7 +219,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Test Count | 화면 4 · 화면 6 · 케이스 Case 1-1 | LID-STA-002 |
 | Test Ratio | 화면 6 | LID-STA-003 |
 | Test Cost | 화면 6 | LID-STA-005 |
-| Date Range | 화면 6-1 | LID-STA-016 |
 | Daily | 화면 6-1 | LID-STA-017 |
 | Monthly | 화면 6-1 | LID-STA-018 |
 | Chart | 화면 6-2 | LID-STA-006 |

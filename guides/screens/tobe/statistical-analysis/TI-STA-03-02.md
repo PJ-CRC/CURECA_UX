@@ -90,7 +90,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 - 공통 UX 참고 : COMM-5-s
 - 화면 참고 : TI-STA-03-01
 
-**5-1  <span style="color:red">통계 일자 설정 영역 : Date Range</span>**
+**5-1  <span style="color:red">통계 일자 설정 영역</span>**
+- 레이블 없음 (Daily · Monthly 탭과 날짜 칸만, UI 기준)
 - <span style="color:red">TI-STA-03-01 (6-1)과 같음</span>
 - 공통 UX 참고 : COMM-5-d, COMM-5-h
 - 화면 참고 : TI-STA-03-01
@@ -139,7 +140,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Test Count | 화면 2-2 · 화면 5 | LID-STA-002 |
 | Test Ratio | 화면 5 | LID-STA-003 |
 | Test Cost | 화면 5 | LID-STA-005 |
-| Date Range | 화면 5-1 | LID-STA-016 |
 | Daily | 화면 5-1 | LID-STA-017 |
 | Monthly | 화면 5-1 | LID-STA-018 |
 | Chart | 화면 5-2 | LID-STA-006 |
