@@ -259,9 +259,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 - 이메일 주소 오기입 등으로 인한 메일 반송 등, 실시간 검증이 불가능한 예외 케이스는 시스템 내 별도의 피드백을 제공하지 않음
 - SMTP 설정 완료 및 이메일 입력이 전제되어야 함
 - <span style="color:red">1. Password 변경 완료 안내 문구 Popup</span>
-  - <span style="color:red">타이틀 및 상세 문구</span>
+  - <span style="color:red">타이틀</span>
     - <span style="color:red">타이틀 : Password Updated</span>
-    - <span style="color:red">내용 : The password has been successfully updated.</span>
   - <span style="color:red">안내 상자 (Notice)</span>
     - <span style="color:red">제목 : Email Delivery Failed</span>
     - <span style="color:red">내용 : The password has been successfully updated, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually.</span>
@@ -335,6 +334,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | The password has been successfully updated. Please copy the generated password and deliver it to the user manually. | 케이스 Case 2 1-2 | LID-STN-300 |
 | Once this window is closed, the temporary password cannot be displayed again. | 케이스 Case 2 1-2 · 케이스 Case 2 1-3 | LID-STN-290 |
 | Copied! | 케이스 Case 2 1-2 | LID-STN-103 |
-| The password has been successfully updated. | 케이스 Case 2 1-3 | LID-STN-500 |
 | Email Delivery Failed | 케이스 Case 2 1-3 | LID-STN-288 |
 | The password has been successfully updated, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 2 1-3 | LID-STN-302 |
