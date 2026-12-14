@@ -2,8 +2,8 @@
   "id": "daye_R024",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-14T10:27:27+09:00",
+  "status": "보류",
+  "at": "2026-12-14T10:29:37+09:00",
   "createdAt": "2026-12-11T13:11:35+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,13 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "작업 진행해줘",
-  "note": "4단계 절차 4 — 언어셋 정리\n\n작업 기준: basis 2026-12-14 10:25 · 작업규칙 CURECA 작업규칙 @2026-12-11 · 정책서 CURECA 정책서 @2026-12-13 · UX가이드 Common UX 가이드 @2026-12-14 · 기준데이터 기준데이터 @2026-12-14 · 화면 정의서 화면 정의서 @2026-12-14",
+  "note": "케이스 3 · 4단계 · 20261211-정다예-sa-test-analytics — 8화면 화면 표기 글자를 언어셋 DB와 대조해 작업 기록 「언어셋」 절에 적었습니다. 화면에 나오는데 화면 표에 빠진 글자 2묶음만 여쭙니다.\n\n**[답해 주실 것]**\n\nQ33 TI-STA-01-01 Date Range 달력 글자 9개를 어떻게 할까요?\n  - 화면 표에 더함 (추천, 달력을 열면 이 화면에 나오는 글자)\n      고르면: TI-STA-01-01 화면 표기 글자 표에 Mon ~ Sun · * Current Month : Total up to yesterday · Done을 더하고 ID(LID-STA-009 ~ 015 · 022 · LID-EVT-025)를 채웁니다.\n  - DB에서 이 화면을 뺌\n      고르면: 「DB 맞춤 (제거)」로 적어 5단계에서 언어셋 DB CID 칸에서 TI-STA-01-01을 뺍니다.\n  언어셋 DB CID에는 있는데 화면 표에는 없습니다(다른 차트 화면은 DB에도 달력 글자가 없음).\n\nQ34 「Please select one or more legends.」를 Table 화면 표에 더할까요?\n  - Legend가 있는 Table 화면(01-02 · 02-02 · 04-02) 표에 더함 (추천, Legend를 모두 해제하면 Table 모드에서도 나옴 — TI-STA-01/Case Case 3-2)\n      고르면: 세 화면 표에 더하고 ID(LID-STA-021)를 채우며, 02-02 · 04-02는 「DB 맞춤 (CID 추가)」로 적습니다.\n  - DB에서 01-02를 뺌\n      고르면: 「DB 맞춤 (제거)」로 적습니다.\n  지금 언어셋 DB에는 01-02만 있고 화면 표에는 없습니다.\n\n**[한 일]**\n- 공통 글자 규칙으로 8화면 표를 훑음: 어긋난 글자 없음.\n- 변경 3줄: Total Test Counts → Total Test Count (03-01 · 03-02), Test Ratio (%) → Test Ratio (02-01 케이스), Unit : count → Unit : %, count (02-02). 제거 2줄: TI-STA-03-01 케이스 Legend · Select All.\n- DB 맞춤: Key Metrics · Filter Options 추가(DB에 없음), View · Date Range CID 추가, X축 요일 Tue · 04-01 Product · Sample Type · 04-02 Sample Type 제거(화면에 없음).\n- 새로 넣을 줄 4개(Total Test Count · Unit : %, count · Key Metrics · Filter Options)에 AI 번역과 가장 긴 언어를 적음.\n- 8화면 화면 표에 Language ID 140칸 채움(변경 · 새 글자는 5단계에서).\n- UI 작업이 「대상 아님」이라 UI팀에 넘길 것은 만들지 않습니다(답 받은 뒤 4단계 남긴 것에 「UI 확정 해당 없음」).\n\n규칙 점검: 4단계 절차 4 순서 1 ~ 4 지킴 (언어셋 DB는 읽기만)\n\n작업 기준: basis 2026-12-14 10:25 · 작업규칙 CURECA 작업규칙 @2026-12-11 · 정책서 CURECA 정책서 @2026-12-13 · UX가이드 Common UX 가이드 @2026-12-14 · 기준데이터 기준데이터 @2026-12-14 · 화면 정의서 화면 정의서 @2026-12-14",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "q": "Q33 · Q34에 답해 주세요",
+    "options": [
+      {
+        "label": "추천대로 진행 (둘 다 화면 표에 더함)"
+      }
+    ],
+    "free": true
+  },
   "replies": [
     {
       "at": "2026-12-11T13:21:36+09:00",
