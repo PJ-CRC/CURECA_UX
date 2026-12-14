@@ -232,7 +232,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | 6-1 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C2) |
 | 6-2 | Legend | Product (선택) / Sample Type, Select All (선택), RP1 ~ STI-12 10개 (선택) | 기존 원본 그대로 (등록된 검사 항목 예시, `glossary/test-items.csv`) |
 | 6-3 | View | Chart (선택) / Table | 기존 원본 그대로, POL-STA-001 규칙 5 |
-| Case 1-1 | Tooltip | 01-04 / Total 52,750 (레이블 Total + 값 따로) / RP1 6,200 · RP2 4,750 · RP3 4,750 · PB 3,850 · GI-V 3,850 · GI-B1 3,900 · GI-B2 4,750 · GI-P 6,100 · Allplex HPV28 7,300 · STI-12 7,300 | 기존 원본 그대로 (01-04 열 합과 같음) |
+| Case 1-1 | Tooltip | 01-04 / Total 52,750 (콜론 없음, 값 굵게) / RP1 6,200 · RP2 4,750 · RP3 4,750 · PB 3,850 · GI-V 3,850 · GI-B1 3,900 · GI-B2 4,750 · GI-P 6,100 · Allplex HPV28 7,300 · STI-12 7,300 | 기존 원본 그대로 (01-04 열 합과 같음) |
 
 ## 화면 표기 글자
 
