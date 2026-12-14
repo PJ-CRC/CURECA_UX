@@ -1,7 +1,7 @@
 ---
 id: POL-TST-007
 title: M9600 Extraction Protocol 설정 제약
-summary: M9600의 Plate 1~8 배치는 최초 설정대로 고정하며(8번은 Tip), Heating이 있는 Plate 1·2·3·6에서만 온도를 설정하고 쓰지 않는 Plate는 Not Used로 표시함
+summary: M9600의 Plate 1~8 배치는 최초 설정대로 고정하며(8번은 Tip), Heating이 있는 Plate 1·2·3·6에서만 온도를 설정하고 쓰지 않는 Plate는 N/A로 표시함
 domain: TST
 menus: [Setting]
 cids: [TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-02-02, TI-SPT-01-03, LI-SPT-01-03]
@@ -22,10 +22,10 @@ replaced_by:
 
 ## 규칙
 
-1. Plate 배치는 최초 설정대로 고정하며 사용자가 바꿀 수 없음 (고객 요청): Plate 1 LB, Plate 2 WB1, Plate 3 WB2, Plate 4 MB, Plate 5 Not Used, Plate 6 EB, Plate 7 Not Used, Plate 8 Tip.
+1. Plate 배치는 최초 설정대로 고정하며 사용자가 바꿀 수 없음 (고객 요청): Plate 1 LB, Plate 2 WB1, Plate 3 WB2, Plate 4 MB, Plate 5 N/A, Plate 6 EB, Plate 7 N/A, Plate 8 Tip.
 2. Plate 8은 Spin Tip 전용임.
 3. Heating 시스템이 있는 Plate는 1, 2, 3, 6번이며, 이 Plate에서만 온도를 설정할 수 있음. 나머지 Plate는 온도 설정을 비활성화함.
-4. 쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 Not Used로 표시함.
+4. 쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 N/A로 표시함.
 
 ## 예외
 
@@ -44,3 +44,4 @@ replaced_by:
 | | 2026-11-02 | 최초 작성 (이전 ID: 팀원 POL-TST-06) | |
 | | 2026-11-02 | Plate 배치 고정과 Plate 8 Spin Tip 전용 추가 (규칙 1·2) | |
 | | 2026-12-08 | 걸린 화면(cids)에 TI-SPT-01-03 · LI-SPT-01-03를 더함 (Samples Details · Protocol Info 화면이 이 정책을 보여 줌). 규칙 문장은 그대로. 작업 기록 20261207-정다예-samples 5단계 | DS-0045 (정다예) |
+| | 2026-12-14 | 쓰지 않는 Plate 5 · 7 표시를 Not Used → N/A로 (규칙 1 · 4, summary). Plate 7은 쓰지 않음(배치 그대로). 작업 기록 20261214-하승현-protocol-setting-ui-match 5단계 | DS-0065 · DS-0066 (하승현) |

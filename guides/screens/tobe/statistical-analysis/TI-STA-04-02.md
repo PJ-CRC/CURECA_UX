@@ -127,7 +127,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | - | 화면 제목 | Test Analytics | 기존 원본 그대로 |
 | 3 · 4 | 차트 타이틀 · 버튼 | Test Cost (Average) / Export | 기존 원본 그대로 |
 | 1 | 합계 표 (검사 항목 열 5개) | RP3 · PB · GI-B1 · GI-B2 · Allplex HPV28 / $5.83 · $5.24 · $5.60 · $5.06 · $4.21 | TI-STA-04-01 합계 표와 같음 ((2-2) 14일 값 평균) |
-| 2 | 단위 | (Unit : USD) | 기존 원본 그대로 (통화 USD 기본값, POL-TST-003 규칙 1) |
+| 2 | 단위 | Unit : USD | 기존 원본 그대로 (통화 USD 기본값, POL-TST-003 규칙 1) |
 | 2-1 | 첫 열 머리 · 날짜 열 14개 | Product / 01-01 ~ 01-14 | 지어 씀: 기본 조회 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C2), 모양은 기존 원본 (asis 3543:413693) |
 | 2-2 | 검사 항목 행 5개 | RP3 $4.80 · $7.40 · $3.20 · $6.40 · $6.60 · $6.90 · $5.50 / PB $4.00 · $6.50 · $5.10 · $4.60 · $5.20 · $4.00 · $7.30 / GI-B1 $5.50 · $5.60 · $5.00 · $7.20 · $8.10 · $5.00 · $2.80 / GI-B2 $5.50 · $5.10 · $7.50 · $3.50 · $6.30 · $3.10 · $4.40 / Allplex HPV28 $7.30 · $2.80 · $2.80 · $4.60 · $3.60 · $4.00 · $4.40 — 01-01 ~ 01-07, 01-08 ~ 01-14는 되풀이 | 기존 원본 (asis 3543:413693 추이 표 7개 열을 01-01 ~ 01-07로) + 지어 씀 (C2). Total 행 없음 (1단계 답 Q26) |
 | 5 | Key Metrics | Test Count / Test Ratio / Test TAT / Test Cost (선택) | 기존 원본 그대로, POL-STA-001 규칙 4 |
@@ -144,18 +144,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Export | 화면 4 | LID-EVT-023 |
 | Unit : USD | 화면 2 | LID-STA-030 |
 | Product | 화면 2-1 | LID-RUN-023 |
-| Key Metrics | 화면 5 | LID-STA-070 |
 | Test Count | 화면 5 | LID-STA-002 |
 | Test Ratio | 화면 5 | LID-STA-003 |
 | Test TAT | 화면 5 | LID-STA-004 |
 | Test Cost | 화면 5 | LID-STA-005 |
-| Filter Options | 화면 5 | LID-STA-071 |
 | Date Range | 화면 5-1 | LID-STA-016 |
 | Daily | 화면 5-1 | LID-STA-017 |
 | Monthly | 화면 5-1 | LID-STA-018 |
 | Legend | 화면 5-2 | LID-STA-019 |
 | Select All | 화면 5-2 | LID-STA-020 |
 | Please select one or more legends. | 디스크립션 5-2 | LID-STA-021 |
-| View | 화면 5-3 | LID-STN-218 |
 | Chart | 화면 5-3 | LID-STA-006 |
 | Table | 화면 5-3 | LID-STA-007 |

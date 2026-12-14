@@ -129,7 +129,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
   - 텍스트 겹침 방지를 위해 라이브러리의 Auto-skip 기능 활성화 및 가로 폭에 따른 라벨 개수 자동 최적화
 - 노출 항목
   - 사용자가 조회한 예측 일자에 따른 과거 및 예측 일자 노출
-  - 오늘 날짜 라벨 하단에 (Today) 고정 문구 노출
+  - 오늘 날짜 자리에 Today 고정 문구 노출 (날짜 대신, UI 기준)
 - 정책 참고 : POL-STA-005
 
 **3-3  데이터 뷰 영역**
@@ -170,6 +170,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 
 - 1. Chart 상세 데이터 Tooltip
   - 노출 조건 : 차트 내 특정 시점(일별 막대 또는 월별 막대)에 마우스 호버 시 해당 마우스 포인터 위치를 기준으로 Tooltip 노출
+  - Tooltip 제목 : 날짜, 오늘이면 날짜 뒤에 요일과 (Today) 표기 (예: 04-10 Tue (Today), UI 기준)
 - 1-1. 시점 정보
   - 노출 항목 : 호버된 해당 일자 정보 노출
 - 1-2. 지표별 상세 정보
@@ -230,10 +231,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | 2-1 | Historical Test | Average 6,504 / Max 8,000 / Min 2,000 | 기존 원본 그대로 |
 | 2-2 | Forecasted Test | Average 7,604 / Max 9,500 / Min 3,800 | 기존 원본 그대로 (라벨 오타 고침, 반영 대기 TI-STA-05-R01) |
 | 2-3 | Predicted Change | 46% | (9,500 − 6,504) ÷ 6,504 ≈ 46% (반영 대기 TI-STA-05-R06) |
-| 3-1 | Y축 | 10000 · 8000 · 6000 · 4000 · 2000 · 0, (Unit : count) | 기존 원본 그대로 |
-| 3-2 | X축 | 03-11 ~ 04-16 (2일 간격), 04-10 (Today) | 기존 원본 그대로 |
+| 3-1 | Y축 | 10000 · 8000 · 6000 · 4000 · 2000 · 0, Unit : count | 기존 원본 그대로 |
+| 3-2 | X축 | 03-11 ~ 04-16 (2일 간격), Today (오늘 날짜 자리) | 기존 원본 그대로 |
 | 4 | 범례 | Actual / Forecast | 기존 원본 그대로 |
-| Case 1-1 | Tooltip | 04-10 / Test Count 4,000 | 기존 원본 그대로 |
+| Case 1-1 | Tooltip | 04-10 Tue (Today) / Test Count 4,000 | 기존 원본 그대로 |
 | Case 3-1 | 안내 문구 | Please select a target and forecast range. | 기존 원본 그대로 |
 
 ## 화면 표기 글자

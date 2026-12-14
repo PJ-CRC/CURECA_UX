@@ -2,8 +2,8 @@
 cid: LI-SPT-02-01
 pair_cid: TI-SPT-02-01
 tl_relation: 동일
-title: Details
-path: Sample Tracking > 96-DWP > Details
+title: 96-DWP Details
+path: Sample Tracking > 96-DWP > 96-DWP Details
 type: Popup
 version: 2.0
 date: 2026.06.15
@@ -16,11 +16,11 @@ basis_versions: rules CURECA 작업규칙 @2026-12-07 13:28 (3단계는 작업�
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5142-5
 ---
-# LI-SPT-02-01 Details
+# LI-SPT-02-01 96-DWP Details
 
 - T/L 차이: 없음 (디스크립션 · 케이스 모두 같음, 화면 글자는 GNB · LNB만 다름)
-- 호출하는 화면: [LI-SPT-01] Samples · [LI-SPT-01-01] Details (3 리스트 클릭)
-- 호출되는 곳: [LI-SPT-02] 96-DWP 리스트 행 클릭 (2), [LI-SPT-01-01] Details (5-1) [More]
+- 호출하는 화면: [LI-SPT-01] Samples · [LI-SPT-01-01] Sample Details (3 리스트 클릭)
+- 호출되는 곳: [LI-SPT-02] 96-DWP 리스트 행 클릭 (2), [LI-SPT-01-01] Sample Details (5-1) [More]
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
@@ -101,7 +101,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
   - 하나의 리스트 클릭 시 <span style="color:red">[LI-SPT-01] Samples의</span> 해당 <span style="color:red">Sample</span> 정보로 이동
   - 단, [Samples] 메뉴는 검사 단위로 표출되고 있어,
     - 해당 <span style="color:red">Sample</span>의 모든 검사 항목이 소팅된 상태로 노출
-    - 검사 항목 중 첫번째 항목의 상세<span style="color:red">([LI-SPT-01-01] Details)</span>가 펼쳐진 상태로 노출
+    - 검사 항목 중 첫번째 항목의 상세<span style="color:red">([LI-SPT-01-01] Sample Details)</span>가 펼쳐진 상태로 노출
 - 정렬
   - Well No. 기준으로 오름차순
 - 정책 참고 : POL-SMP-005

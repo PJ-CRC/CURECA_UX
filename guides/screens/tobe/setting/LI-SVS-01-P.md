@@ -72,7 +72,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | 0 | 화면 제목 · 검색 영역 · Items | Tube Setting / LIS Code (Enter LIS code) · System Code (Enter system code) / Items 100 | 기존 원본 (`Tube Setting_asis` LI-SVS-01-P `3543:619556`) |
 | 1 | 목록 10행 (왼쪽, 줄어든 목록) | 기존 원본 10행 그대로 / 10행 System Code SYS-010, 3행 선택 | 기존 원본 (`3543:619556`, 10행 SYS-0010 오타 고침). 개수 = 기존 원본 10행 |
 | 2 | Code Info | System Code SYS-001 · LIS Tube Code LIS-001 | 기존 원본 (`3543:619556`) |
-| 2 | Tube Info | Name Tube 3 · Manufacturer - · Model - · Catalog No. - · Height (mm) 100.000 · Cap Size (mm) 13.000 · Body Size (mm) 13.000 · Bottom Type Flat | 기존 원본 (`3543:619556`, 치수 필수 표시는 뺌 C7) |
+| 2 | Tube Info | Name Tube 3 · Manufacturer - · Model - · Catalog No. - · Height (mm) 100.000 · Cap Diameter (mm) 13.000 · Body Diameter (mm) 13.000 · Bottom Type Flat | 기존 원본 (`3543:619556`, 치수 필수 표시는 뺌 C7) |
 | 2 | Socket Type | 배지 G14 · Group Socket G10 · No. 4 | 기존 원본 (`3543:619556`) |
 | 2 | Sample Type | Type Swab | 기존 원본 (`3543:619556`, Type 필수 표시는 뺌 C1) |
 | 2 | Notes | Typing test · 0 / 200 Characters | 기존 원본 (`3543:619556`) |
@@ -92,8 +92,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Tube Name | 화면 목록 | LID-STN-325 |
 | Socket Type | 화면 목록 · 화면 2 | LID-STN-326 |
 | Height (mm) | 화면 목록 · 화면 2 | LID-STN-327 |
-| Cap Size (mm) | 화면 목록 · 화면 2 | LID-STN-328 |
-| Body Size (mm) | 화면 목록 · 화면 2 | LID-STN-329 |
+| Cap Diameter (mm) | 화면 목록 · 화면 2 | LID-STN-328 |
+| Body Diameter (mm) | 화면 목록 · 화면 2 | LID-STN-329 |
 | Modified Date/Time | 화면 목록 | LID-STN-010 |
 | Details | 화면 목록 | LID-STN-012 |
 | Tube Setting Details | 화면 2 | LID-STN-332 |
@@ -110,7 +110,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Sample Type | 화면 2 | LID-STN-023 |
 | Type | 화면 2 | LID-EVT-004 |
 | Notes | 화면 2 | LID-EVT-033 |
-| / 200 Characters | 화면 2 | LID-EVT-035 |
+| Characters | 화면 2 (0 / 200 Characters의 Characters) | LID-EVT-035 |
 | None | 화면 2 (Bottom Type · No. 값, 저장된 값이 보임) | LID-STN-268 |
 | Flat | 화면 2 | LID-STN-339 |
 | Round (U-bottom) | 화면 2 (Bottom Type 값, 저장된 값이 보임) | LID-STN-340 |

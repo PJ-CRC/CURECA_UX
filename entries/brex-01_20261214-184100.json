@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-184100",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T18:41:00+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Setting  Ⓛ / Ⓣ ",
+  "frame": "Tube Setting UI 편집 (2.1 2차) 13564:11146",
+  "nodeId": "13564:11146",
+  "type": "",
+  "text": "Cap Diameter 필수 표시 뺌",
+  "note": "Cap Diameter (mm) 레이블의 빨간 필수 점 숨김 (치수는 필수값 아님, UX와 같게)\n근거: Tube Setting UX · UI 점검 7번 (요청자 결정 2026-12-14)",
+  "shot": ""
+}

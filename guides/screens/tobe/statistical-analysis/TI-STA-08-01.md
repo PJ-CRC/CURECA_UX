@@ -70,7 +70,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=56
   - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
 - <span style="color:red">노출</span> 항목
   - 타이틀 : Event Trend
-  - 발생 건수 단위 정보 : (Unit : count)
+  - 발생 건수 단위 정보 : <span style="color:red">Unit : count</span>
   - 기간별/항목별 <span style="color:red">Event</span> 발생 건수 추이 차트 및 수치 정보
 - 정책 참고 : POL-STA-003
 
@@ -92,7 +92,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=56
 - 동작
   - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
   - 마우스 오버 시 해당 시점의 상세 데이터 <span style="color:red">Tooltip</span> 노출
-    - <span style="color:red">Tooltip 노출 항목 : 날짜, Total, 선택 항목별 Event 발생 건수</span>
+    - <span style="color:red">Tooltip 노출 항목 : 날짜 · 요일, Total, 선택 항목별 Event 발생 건수</span>
 - <span style="color:red">노출</span> 항목
   - 선택 항목별 <span style="color:red">Event</span> 발생 건수 기반의 단일 또는 다중 꺾은선 형태로 <span style="color:red">노출</span>
 - 케이스 참고 : TI-STA-08-01/Case > Case 1
@@ -222,15 +222,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=56
 | --- | --- | --- | --- |
 | 1 | Tab | Event Trend | 기존 원본 그대로 |
 | 2 | Segmented Control | Chart / Table (Chart 선택) | 기존 원본 그대로, POL-STA-001 규칙 5 |
-| 3 | 영역 타이틀 · 단위 | Event Trend / (Unit : count) | 기존 원본 그대로 |
-| 3-1 | X축 | 01-01 ~ 01-07 (7개) | 기존 원본 그대로 (asis 3543:471380) |
+| 3 | 영역 타이틀 · 단위 | Event Trend / Unit : count | 단위 괄호 뺌 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)) |
+| 3-1 | X축 | 01/01 ~ 01/07 (7개) | 날짜 모양 UI 기준 (2026-12-14 Tobe · UI 문구 대조), 기존 원본 (asis 3543:471380) |
 | 3-2 | Y축 | 25 · 20 · 15 · 10 · 5 · 0 | 기존 원본 그대로 (asis 3543:471421) |
 | 3-3 | 꺾은선 | 4줄 (Event Type 4개) | 기존 원본 그대로 (asis 3543:471440 · 471449 · 471458 · 471467) |
 | 3-4 | 합계 | Total 215 / Instrument 27 / Inventory 84 / Sample 61 / System 43 | 기존 원본 그대로 (asis 3543:471388), Event Type 값 status-values.csv |
-| 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-07 | 기존 원본 그대로 |
+| 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 ~ 2026-01-07 (기간 한 칸) | 기존 원본 값, 기간 한 칸 UI 기준 (2026-12-14 Tobe · UI 문구 대조) |
 | 5 | Legend | Event Type (선택) / Module, Select All · Instrument · Inventory · Sample · System 모두 선택 | 기존 원본 그대로, POL-STA-003 정의 (Event Type 값 status-values.csv) |
 | 6 | 버튼 | Export | 기존 원본 그대로 |
-| Case 1-1 | Tooltip · Legend · 합계 | 기존 원본 그대로 (Module 이름 띄어 씀: Consumable Storage (1) ~ (4), 합계 Consumable / Storage (1) → Consumable Storage (1)) | 기존 원본 (asis 3543:472514 · 3543:472773), glossary.md 표기 규칙 |
+| Case 1-1 | Tooltip · Legend · 합계 | Tooltip 01/04 Sun / Total 41 / Consumable Storage (1) 9 · (2) 13 · (3) 11 · (4) 8 — 날짜 · 요일, Total과 값을 나눠 씀 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)), 그 밖은 기존 원본 그대로 (Module 이름 띄어 씀: Consumable Storage (1) ~ (4), 합계 Consumable / Storage (1) → Consumable Storage (1)) | 기존 원본 (asis 3543:472514 · 3543:472773), glossary.md 표기 규칙 |
 | Case 2-1 | 안내 문구 | Please select one or more legends. | 기존 원본 그대로 |
 | Case 3-1 | Dropdown 목록 8개 | Sample Storage / Consumable Storage / Sample Pre-treatment / High-throughput Extraction / Flexible Extraction / PCR Setup / Plate Sealing / Universal PCR | 기존 원본 그대로, modules.csv |
 | Case 4-1 | Legend 8개 (Module Type마다 Select All + 4대) | Sample Storage (1) ~ (4) / Consumable Storage (1) ~ (4) / Sample Pre-treatment (1) ~ (4) / High-throughput Extraction (1) ~ (4) / Flexible Extraction (1) ~ (4) / PCR Setup (1) ~ (4) / Plate Sealing (1) ~ (4) / Universal PCR (1) ~ (4) | 기존 원본 8개 (이름과 번호 사이 띄어 씀, PCR Setupe → PCR Setup), glossary.md 표기 규칙 · modules.csv |
@@ -266,3 +266,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=56
 | PCR Setup | 케이스 Case 3-1 · Case 4-1 | LID-SPT-026 |
 | Plate Sealing | 케이스 Case 3-1 · Case 4-1 | LID-SPT-032 |
 | Universal PCR | 케이스 Case 3-1 · Case 4-1 | LID-EVT-053 |
+| Mon | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-009 |
+| Tue | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-010 |
+| Wed | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-011 |
+| Thu | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-012 |
+| Fri | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-013 |
+| Sat | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-014 |
+| Sun | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-015 |

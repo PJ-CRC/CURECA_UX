@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-210939",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T21:09:39+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획-디자인 작업방 Part.2",
+  "page": "Run/Quick Start  Ⓛ ",
+  "frame": "LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 / LI-IVT-03-T-P / LI-IVT-04-T-P / LI-QUK",
+  "nodeId": "6902:42518",
+  "type": "",
+  "text": "파트2 Run/Quick Start 디스크립션 바꾼 글자 빨간색",
+  "note": "2026-12-11 현행화 3건(Run UX · SG protocol 라벨 · Quick Start UX)에서 바꾼 글자만 빨간색으로 칠함 (40곳). 지운 것(SG protocol 라벨 문장, IVT [Close] 행, # 기호)은 칠할 글자가 없어 표시 안 함, [X] 6→5 번호는 칠하지 않음",
+  "shot": ""
+}

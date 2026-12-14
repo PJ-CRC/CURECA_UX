@@ -85,7 +85,7 @@ Modify 프레임
   - 선택 시 Confirm 노출 : Confirm_012
     - 기존 데이터 유지 & 화면 이탈
 
-**2  Height / Cap Size / Body Size**
+**2  Height / Cap Diameter / Body Diameter**
 - 필드 정의 : <span style="color:red">0보다 큰</span> 숫자만 입력 가능
 - 출력 : View 화면에서 소수점 셋째 자리까지 노출<span style="color:red">, 넷째 자리부터 버림</span>
   - ex 1) 15.12345 입력 시, ‘15.123’으로 출력
@@ -165,15 +165,15 @@ Modify 프레임
 
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
-| 0 | 화면 제목 · 검색 영역 · Items | Tube Setting / LIS Code (Enter LIS code) · System Code (Enter system code) / Items 100 | 기존 원본 (`Tube Setting_asis` TI-SVS-01-P 보기 `3543:618372` · Modify `3543:618663`) |
+| 0 | 화면 제목 · 검색 영역 · Items | Tube Setting / LIS Code (Enter LIS code) · System Code (Enter system code) / 10 of 100 Items | 기존 원본 (`Tube Setting_asis` TI-SVS-01-P 보기 `3543:618372` · Modify `3543:618663`) |
 | 보기 2 | 목록 10행 (왼쪽, 줄어든 목록) | 기존 원본 10행 그대로 / 10행 System Code SYS-010, 3행 선택 | 기존 원본 (`3543:618372`, 10행 SYS-0010 오타 고침). 개수 = 기존 원본 10행 |
 | 보기 3 | Code Info | System Code SYS-001 · LIS Tube Code LIS-001 | 기존 원본 (`3543:618372`), 칸 이름은 Q2 답 |
-| 보기 3 | Tube Info | Name Tube 3 · Manufacturer - · Model - · Catalog No. - · Height (mm) 100.000 · Cap Size (mm) 13.000 · Body Size (mm) 13.000 · Bottom Type Flat | 기존 원본 (`3543:618372`) |
+| 보기 3 | Tube Info | Name Tube 3 · Manufacturer - · Model - · Catalog No. - · Height (mm) 100.000 · Cap Diameter (mm) 13.000 · Body Diameter (mm) 13.000 · Bottom Type Flat | 기존 원본 (`3543:618372`) |
 | 보기 3 | Socket Type | 배지 G14 · Group Socket G10 · No. 4 | 기존 원본 (`3543:618372`) |
 | 보기 3 | Sample Type | Swab | 기존 원본 (`3543:618372`, glossary/sample-types.csv UI 표기) |
 | 보기 3 | Notes | Typing test · 0 / 200 Characters | 기존 원본 (`3543:618372`) |
 | Modify 2 | 목록 10행 (왼쪽) | 기존 원본 10행 그대로 / 10행 System Code SYS-010 | 기존 원본 (`3543:618663`, 10행 SYS-0010 오타 고침) |
-| Modify 1 ~ 4 | 입력란 Placeholder | Enter system code · Enter LIS code · Enter name · Enter manufacturer · Enter model · Enter catalog no. · Enter height · Enter cap size · Enter body size · Enter notes | 기존 원본 (`3543:618663`), Placeholder 공통 글자 규칙 |
+| Modify 1 ~ 4 | 입력란 Placeholder | Enter system code · Enter LIS code · Enter name · Enter manufacturer · Enter model · Enter catalog no. · Enter height · Enter diameter (Cap · Body) · Enter notes | 기존 원본 (`3543:618663`), Placeholder 공통 글자 규칙 |
 | Modify 2-1 · 3 · 3-1 | Bottom Type · Group · No. · 배지 | None · Socket G10 · None · G10 | 기존 원본 (`3543:618663`), Default (디스크립션 3) |
 | Modify 4 | Sample Type | None | 디스크립션 4 Default (POL-TST-009 규칙 4, 변경 확인 C1) |
 | Case 1-1 | 새 행 · 상세 | 기존 원본 케이스 그대로 (Test Tube · SYS-001 · LIS-001 · Socket 11 …) | 기존 원본 케이스 (`3543:619002`) |
@@ -195,8 +195,8 @@ Modify 프레임
 | Tube Name | 화면 목록 | LID-STN-325 |
 | Socket Type | 화면 목록 · 화면 3 · 화면 Modify 3 | LID-STN-326 |
 | Height (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | LID-STN-327 |
-| Cap Size (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | LID-STN-328 |
-| Body Size (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | LID-STN-329 |
+| Cap Diameter (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | LID-STN-328 |
+| Body Diameter (mm) | 화면 목록 · 화면 3 · 화면 Modify 2 | LID-STN-329 |
 | Modified Date/Time | 화면 목록 | LID-STN-010 |
 | Details | 화면 목록 | LID-STN-012 |
 | Tube Setting Details | 화면 3 · 화면 Modify 1 | LID-STN-332 |
@@ -212,14 +212,13 @@ Modify 프레임
 | Sample Type | 화면 3 · 화면 Modify 4 | LID-STN-023 |
 | Type | 화면 3 · 화면 Modify 4 | LID-EVT-004 |
 | Notes | 화면 3 · 화면 Modify | LID-EVT-033 |
-| / 200 Characters | 화면 3 · 화면 Modify | LID-EVT-035 |
+| Characters | 화면 3 · 화면 Modify (0 / 200 Characters의 Characters) | LID-EVT-035 |
 | Enter name | 화면 Modify 2 | LID-STN-345 |
 | Enter manufacturer | 화면 Modify 2 | LID-STN-346 |
 | Enter model | 화면 Modify 2 | LID-STN-347 |
 | Enter catalog no. | 화면 Modify 2 | LID-STN-348 |
 | Enter height | 화면 Modify 2 | LID-STN-349 |
-| Enter cap size | 화면 Modify 2 | LID-STN-495 |
-| Enter body size | 화면 Modify 2 | LID-STN-496 |
+| Enter diameter | 화면 Modify 2 (Cap Diameter · Body Diameter 두 칸) | LID-STN-350 |
 | Enter notes | 화면 Modify | LID-STN-351 |
 | Delete | 화면 4 | LID-STN-019 |
 | Modify | 화면 5 | LID-STN-041 |

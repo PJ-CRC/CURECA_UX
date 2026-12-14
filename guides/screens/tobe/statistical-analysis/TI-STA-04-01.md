@@ -208,7 +208,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | 1 · 5 | 차트 타이틀 · 버튼 | Test Cost (Average) / Export | 기존 원본 그대로 |
 | 2 | 합계 표 (검사 항목 열 5개) | RP3 · PB · GI-B1 · GI-B2 · Allplex HPV28 / $5.83 · $5.24 · $5.60 · $5.06 · $4.21 | 머리: 기존 원본 그대로 (단가가 있는 검사 항목 5개). 값: 지어 씀 — (3-3) 14일 값 평균, 소수점 둘째 자리 (기존 원본 $8.00 · $6.00 · $8.00 · $4.00 · $6.00은 추이 값 평균과 맞지 않음). 통화 USD는 Cost Setting 기본값 (POL-TST-003 규칙 1) |
 | 3-1 | X축 날짜 14개 | 01-01 ~ 01-14 | 지어 씀: 기본 조회 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C2), 모양은 TI-STA-01-01 |
-| 3-2 | Y축 | (Unit : USD) / $10.00 · $8.00 · $6.00 · $4.00 · $2.00 · 0 | 기존 원본 그대로 (통화 USD 기본값, POL-TST-003 규칙 1) |
+| 3-2 | Y축 | Unit : USD / $10.00 · $8.00 · $6.00 · $4.00 · $2.00 · 0 | 기존 원본 그대로 (통화 USD 기본값, POL-TST-003 규칙 1) |
 | 3-3 | 꺾은선 5개 (점 14개) | RP3 $4.80 · $7.40 · $3.20 · $6.40 · $6.60 · $6.90 · $5.50 / PB $4.00 · $6.50 · $5.10 · $4.60 · $5.20 · $4.00 · $7.30 / GI-B1 $5.50 · $5.60 · $5.00 · $7.20 · $8.10 · $5.00 · $2.80 / GI-B2 $5.50 · $5.10 · $7.50 · $3.50 · $6.30 · $3.10 · $4.40 / Allplex HPV28 $7.30 · $2.80 · $2.80 · $4.60 · $3.60 · $4.00 · $4.40 — 01-01 ~ 01-07, 01-08 ~ 01-14는 되풀이 | 기존 원본 (asis TI-STA-04-02 추이 표 7개 열을 01-01 ~ 01-07로) + 지어 씀 (C2) |
 | 4 | 차트 범례 | RP3 · PB · GI-B1 · GI-B2 · Allplex HPV28 | 기존 원본 그대로 |
 | 6 | Key Metrics | Test Count / Test Ratio / Test TAT / Test Cost (선택) | 기존 원본 그대로, POL-STA-001 규칙 4 |
@@ -225,18 +225,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Test Cost (Average) | 화면 1 · 케이스 Case 1-1 | LID-STA-029 |
 | Export | 화면 5 | LID-EVT-023 |
 | Unit : USD | 화면 3-2 | LID-STA-030 |
-| Key Metrics | 화면 6 | LID-STA-070 |
 | Test Count | 화면 6 | LID-STA-002 |
 | Test Ratio | 화면 6 | LID-STA-003 |
 | Test TAT | 화면 6 | LID-STA-004 |
 | Test Cost | 화면 6 | LID-STA-005 |
-| Filter Options | 화면 6 | LID-STA-071 |
 | Date Range | 화면 6-1 | LID-STA-016 |
 | Daily | 화면 6-1 | LID-STA-017 |
 | Monthly | 화면 6-1 | LID-STA-018 |
 | Legend | 화면 6-2 | LID-STA-019 |
 | Select All | 화면 6-2 | LID-STA-020 |
-| View | 화면 6-3 | LID-STN-218 |
 | Chart | 화면 6-3 | LID-STA-006 |
 | Table | 화면 6-3 | LID-STA-007 |
 | Please select one or more legends. | 디스크립션 6-2 | LID-STA-021 |

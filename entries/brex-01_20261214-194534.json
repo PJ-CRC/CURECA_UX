@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-194534",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T19:45:34+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Setting  Ⓛ / Ⓣ ",
+  "frame": "Protocol Details · Assay Pack File Details (2.1 2차 기획)",
+  "nodeId": "13877:343302",
+  "type": "",
+  "text": "상세 화면 이름 「대상 + Details」로 통일",
+  "note": "Protocol Details 경로 앞에 Setting > Protocol Setting > (3개), Assay Pack 상세 화면 Assay Pack Setting → Assay Pack File Details, 경로 … > Assay Pack File Details (4개, 빨간 글씨)\n근거: 요청자 결정 2026-12-14 — 상세 화면 이름은 「대상 + Details」 (IA 변경 기록 27 · 28번, ia/README.md 「화면 이름 쓰는 법」)",
+  "shot": ""
+}

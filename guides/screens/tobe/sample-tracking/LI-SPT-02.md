@@ -19,7 +19,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 # LI-SPT-02 96-DWP
 
 - T/L 차이: 3 [Export] 저장 방법(L은 경로 저장 · USB 저장 Popup, T는 웹 브라우저 다운로드)과 노출 개수(L은 10개 고정, T는 노출 개수 Dropdown)가 다름. 화면 글자는 GNB · LNB와 목록 개수 표기(L은 Items {M}, T는 노출 개수 Dropdown + of {M} Items)만 다름
-- 호출하는 화면: [LI-SPT-02-01] Details (2 행 클릭), Import/Export Popup COMM-5-m(2/4) (3 [Export])
+- 호출하는 화면: [LI-SPT-02-01] 96-DWP Details (2 행 클릭), Import/Export Popup COMM-5-m(2/4) (3 [Export])
 - 호출되는 곳: LNB > Sample Tracking > 96-DWP
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄

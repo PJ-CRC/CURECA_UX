@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-204104",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T20:41:04+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Statistical Analysis Ⓣ ",
+  "frame": "TI-STA-03-01 Complete",
+  "nodeId": "13035:122184",
+  "type": "",
+  "text": "SA_Test Analytics UI 2.1 2차 문구를 Tobe · 언어셋에 맞춤",
+  "note": "UI 작업방 「Statistical Analysis Ⓣ」 Test Analytics 2.1 2차 UI (Complete · Section 3)\n- TI-STA-02-02: 단위 Unit : count → Unit : %, count (LID-STA-069)\n- TI-STA-03-01: Total Test TAT → Total Test TAT(Turnaround Time) (LID-STA-024), 2곳\n- TI-STA-03-01 · 03-02: Total Test Counts → Total Test Count (LID-STA-027), 3곳",
+  "shot": ""
+}

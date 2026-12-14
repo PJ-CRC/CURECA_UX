@@ -44,7 +44,7 @@
 | LID-STN-146 | ref | 사용 | 법인 검토 완료 | T/L | txt | No. | 번호 | Nr. | N.º | N.º | N. | N° |  | Socket Type 하위 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-023 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample Type | 검체 유형 | Probentyp | Tipo de Amostra | Tipo de Muestra | Tipo di Campione | Type d'échantillon |  | 상세 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 | LID-EVT-033 | ref | 사용 | 법인 검토 완료 | T/L | txt | Notes | 메모 | Anmerkungen | Notas | Notas | Note | Notes |  | 상세 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
-| LID-EVT-035 | ref | 사용 | AI 번역 | T/L | txt | {n}/{max} Characters | 0/n자 | {n}/{max} Zeichen | {n}/{max} Caracteres | {n}/{max} Caracteres | {n}/{max} Caratteri | {n}/{max} caractères |  | 글자 수 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
+| LID-EVT-035 | ref | 사용 | AI 번역 | T/L | txt | Characters | 자 | Zeichen | Caracteres | Caracteres | Caratteri | caractères |  | 글자 수 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-019 | ref | 사용 | 법인 검토 완료 | T | btn | Delete | 삭제 | Löschen | Eliminar | Eliminar | Elimina | Supprimer | LID-COM-BTN-011 | 상세 삭제 버튼 | Tube Setting | TI-SVS-01-P |
 | LID-STN-041 | ref | 사용 | 법인 검토 완료 | T | btn | Modify | 수정 | Ändern | Modificar | Modificar | Modifica | Modifier | LID-COM-BTN-016 | 상세 수정 버튼 | Tube Setting | TI-SVS-01-P |
 | LID-STN-345 |  | 사용 | AI 번역 | T | txt | Enter name |  | Name eingeben | Insira o Nome | Introduzca el Nombre | Inserisci Nome | Saisissez le nom |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
@@ -52,11 +52,11 @@
 | LID-STN-347 |  | 사용 | AI 번역 | T | txt | Enter model |  | Modell eingeben | Insira o Modelo | Introduzca el Modelo | Inserisci Modello | Saisissez le modèle |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
 | LID-STN-348 |  | 사용 | AI 번역 | T | txt | Enter catalog no. |  | Katalog-Nr. eingeben | Insira o N.º de Catálogo | Introduzca el N.º de Catálogo | Inserisci N. Catalogo | Saisissez le n° de catalogue |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
 | LID-STN-349 |  | 사용 | AI 번역 | T | txt | Enter height |  | Höhe eingeben | Insira a Altura | Introduzca la Altura | Inserisci Altezza | Saisissez la hauteur |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
-| LID-STN-350 |  | 사용 | AI 번역 | T | txt | Enter Diameter |  | Größe eingeben | Insira o Tamanho | Introduzca el Tamaño | Inserisci Dimensione | Saisissez la taille |  | 플레이스홀더. Cap·Body 공용 | Tube Setting | TI-SVS-01-P |
+| LID-STN-350 |  | 사용 | AI 번역 | T | txt | Enter diameter |  | Größe eingeben | Insira o Tamanho | Introduzca el Tamaño | Inserisci Dimensione | Saisissez la taille |  | 플레이스홀더. Cap·Body 공용 | Tube Setting | TI-SVS-01-P |
 | LID-STN-351 |  | 사용 | AI 번역 | T | txt | Enter notes |  | Notizen eingeben | Insira notas | Introduzca notas | Inserisci note | Saisissez des notes |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
 | LID-STN-021 | ref | 사용 | 법인 검토 완료 | T | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 편집 취소 버튼 | Tube Setting | TI-SVS-01-P |
 | LID-STN-022 | ref | 사용 | 법인 검토 완료 | T | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 저장 버튼 | Tube Setting | TI-SVS-01-P |
-| LID-IVT-151 | ref | 사용 | AI 번역 | T | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Tube Setting | TI-SVS-01 |
+| LID-IVT-151 | ref | 삭제 | AI 번역 | T | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Tube Setting | |
 | LID-INF-033 | ref | 사용 | AI 번역 | T/L | txt | Group |  | Gruppe | Grupo | Grupo | Gruppo | Groupe |  | Socket Type 하위 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-494 |  | 사용 | AI 번역 | T/L | txt | LIS Tube Code |  | LIS-Tube-Code | Código de Tube LIS | Código de Tube LIS | Codice Tube LIS | Code de tube LIS |  | 상세 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-495 |  | 삭제 | AI 번역 | T | txt | Enter cap diameter | 캡 직경을 입력하세요 | Kappengröße eingeben | Insira o tamanho da tampa | Introduzca el tamaño de la tapa | Inserisci dimensione tappo | Saisissez la taille du bouchon |  | 플레이스홀더 (Cap Diameter) | Tube Setting |  |

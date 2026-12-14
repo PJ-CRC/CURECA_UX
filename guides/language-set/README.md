@@ -43,13 +43,15 @@
 | [Dashboard (All)](db/dashboard-all.md) | 47 | 47 | 0 | DAS |
 | [Material Setup](db/material-setup.md) | 419 | 390 | 29 | IVT, MAS |
 
+- **Alert · Confirm · Toast 팝업(MS 포함) 문구는 언어셋 DB가 아닙니다**(2026-12-14, R042): 언어셋 규칙과 별도로 관리하는 파일 `alert/popup-language.md`(팝업 문구)와 `alert/popup-language-history.md`(그 이력)에 둡니다. 예전 `db/alert.md`와 `db/history.md`의 팝업 이력 줄을 그리로 옮겼습니다. ID · ref 규칙은 `alert/popup-language.md` 머리.
+
 ## 칸
 
 **메뉴 파일 (`db/{메뉴}.md`)**
 
 | 칸 | 뜻 |
 | --- | --- |
-| Language ID | `LID-{메뉴 글자 3}-{세 자리}` (예: `LID-EVT-001`) |
+| Language ID | `LID-{메뉴 글자 3}-{세 자리}` (예: `LID-EVT-001`). 팝업 문구(`alert/popup-language.md`, 언어셋 DB 밖)는 `LID-{섹션 글자 3}-{카탈로그 번호 세 자리}-{T\|S\|BP\|BS}` (예: `LID-CFM-007-T`)라 메뉴 글자 ALT · CFM · TST · MSA · MSC · MST는 메뉴 파일에 쓰지 않음 |
 | 재사용 | `ref`면 다른 항목의 Language ID를 다시 쓴 줄(글자가 같음). 엑셀에서는 Language ID 칸에 `ref: LID-…`로 적혀 있던 줄 |
 | 상태 | `사용` / `삭제`. 지운 항목은 줄을 지우지 않고 `삭제`로 둠 |
 | 검증 상태 | `법인 검토 완료` / `AI 번역`. 번역을 법인이 검토했는지. v0.05에서 옮길 때: 엑셀 A열이 비어 있던 줄과 `삭제` 줄은 `법인 검토 완료`(삭제 줄은 법인 검토를 마친 글자가 이번에 지워진 것, 2026-11-17 확인), `추가` · `변경` 줄은 `AI 번역`(법인 검토 전). 고친 줄은 번역을 다시 붙였으면 `AI 번역`으로 |

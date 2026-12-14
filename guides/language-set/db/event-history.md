@@ -50,7 +50,7 @@
 | LID-EVT-018 |  | 삭제 | 법인 검토 완료 | T/L | txt | All Modules |  | Alle Module | Todos Módulos | Todos los módulos | Tutti i Moduli | Tous les modules |  | 옵션 선택 값 (All로 통일) | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-019 |  | 삭제 | 법인 검토 완료 | T/L | txt | All Status |  | Alle Status | Todos Estado | Todos los estados | Tutti gli Stati | Tous les états |  | 옵션 선택 값 (All로 통일) | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-020 |  | 삭제 | 법인 검토 완료 | T/L | txt | All Levels |  | Alle Stufen | Todos os Níveis | Todos los Niveles | Tutti i Livelli | Tous les niveaux |  | 옵션 선택 값 (All로 통일) | Event History | TI-EVT-P / LI-EVT-P |
-| LID-EVT-026 |  | 사용 | 법인 검토 완료 | T/L | btn | Back to list | 목록으로 | Zurück zur Liste | Voltar à Lista | Volver a la Lista | Torna all'Elenco | Retour à la liste |  | 목록 이동 버튼 | Event History | TI-EVT-01-P / LI-EVT-01-P |
+| LID-EVT-026 |  | 사용 | 법인 검토 완료 | T/L | btn | Back to List | 목록으로 | Zurück zur Liste | Voltar à Lista | Volver a la Lista | Torna all'Elenco | Retour à la liste |  | 목록 이동 버튼 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-027 |  | 사용 | 법인 검토 완료 | T/L | txt | Updated Date/Time | 업데이트 일시 | Aktualisierungsdatum/-zeit | Data/Hora de Atualização | Fecha/Hora de Actualización | Data/Ora Aggiornamento | Date/heure de mise à jour |  | 테이블 구분 값 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-028 |  | 사용 | 법인 검토 완료 | T/L | txt | Updated by | 수정자 | Aktualisiert von | Atualizado por | Actualizado por | Aggiornato da | Mis à jour par |  | 테이블 구분 값 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-029 |  | 사용 | 법인 검토 완료 | T/L | title | Event Info | 이벤트 정보 | Ereignisinformationen | Informações do Evento | Información del Evento | Informazioni Evento | Informations sur l'événement |  | Popup 영역 타이틀 | Event History | TI-EVT-01-P / LI-EVT-01-P |
@@ -61,7 +61,7 @@
 | LID-STN-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | Process | 프로세스 | Prozess | Processo | Proceso | Processo | Processus |  | 테이블 구분 값 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-033 |  | 사용 | 법인 검토 완료 | T/L | title | Notes | 메모 | Anmerkungen | Notas | Notas | Note | Notes |  | Popup 영역 타이틀 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-034 |  | 사용 | 법인 검토 완료 | L | txt | Enter action details | 조치 내용을 입력하십시오. | Maßnahmendetails eingeben | Detalhes da ação | Introduzca los detalles de la acción | Dettagli azione | Détails de l'action |  | 플레이스홀더 | Event History | LI-EVT-01-P |
-| LID-EVT-035 |  | 사용 | AI 번역 | L | txt | {n}/{max} Characters | 0/n자 | {n}/{max} Zeichen | {n}/{max} Caracteres | {n}/{max} Caracteres | {n}/{max} Caratteri | {n}/{max} caractères |  | 최대 글자 수 표기 | Event History | LI-EVT-01-P |
+| LID-EVT-035 |  | 사용 | AI 번역 | L | txt | Characters | 자 | Zeichen | Caracteres | Caracteres | Caratteri | caractères |  | 최대 글자 수 표기 | Event History | LI-EVT-01-P |
 | LID-EVT-036 |  | 사용 | 법인 검토 완료 | T/L | btn | List | 목록 | Liste | Lista | Lista | Elenco | Liste |  | 목록 이동 버튼 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-STN-021 | ref | 사용 | 법인 검토 완료 | L | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 메모 취소 버튼 | Event History | LI-EVT-01-P |
 | LID-STN-022 | ref | 사용 | 법인 검토 완료 | L | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 메모 저장 버튼 | Event History | LI-EVT-01-P |

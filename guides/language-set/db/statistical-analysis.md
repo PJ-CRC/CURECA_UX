@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 94개, 사용 94개 · 삭제 0개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 행 94개, 사용 91개 · 삭제 3개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -16,16 +16,16 @@
 | LID-EVT-023 | ref | 사용 | 법인 검토 완료 | T | btn | Export | 내보내기 | Exportieren | Exportar | Exportar | Esporta | Exporter | LID-COM-BTN-003 | 내보내기 버튼 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 / TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 / TI-STA-07-01 / TI-STA-07-02 / TI-STA-08-01 / TI-STA-08-02 |
 | LID-STA-008 |  | 사용 | 법인 검토 완료 | T | txt | Unit : count | 단위: 건 | Einheit: Anzahl | Unidade: contagem | Unidad: recuento | Unità: conteggio | Unité : nombre |  | 단위 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-03-01 / TI-STA-05 / TI-STA-07-01 / TI-STA-08-01 / TI-STA-08-02 |
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 누적 합계 / 툴팁 합계 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-02 / TI-STA-08-01 / TI-STA-08-02 |
-| LID-STA-016 |  | 사용 | 법인 검토 완료 | T | txt | Date Range | 기간 | Zeitraum | Período | Intervalo de Fechas | Intervallo Date | Plage de dates |  | 필터 레이블 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 / TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 / TI-STA-07-01 / TI-STA-07-02 / TI-STA-08-01 / TI-STA-08-02 |
+| LID-STA-016 |  | 사용 | 법인 검토 완료 | T | txt | Date Range | 기간 | Zeitraum | Período | Intervalo de Fechas | Intervallo Date | Plage de dates |  | 필터 레이블 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-04-01 / TI-STA-04-02 / TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 / TI-STA-07-01 / TI-STA-07-02 / TI-STA-08-01 / TI-STA-08-02 |
 | LID-STA-017 |  | 사용 | 법인 검토 완료 | T | txt | Daily | 일별 | Täglich | Diário | Diario | Giornaliero | Quotidien |  | Date Range 옵션 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 / TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 / TI-STA-07-01 / TI-STA-07-02 / TI-STA-08-01 / TI-STA-08-02 |
 | LID-STA-018 |  | 사용 | 법인 검토 완료 | T | txt | Monthly | 월별 | Monatlich | Mensal | Mensual | Mensile | Mensuel |  | Date Range 옵션 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 / TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 / TI-STA-07-01 / TI-STA-07-02 / TI-STA-08-01 / TI-STA-08-02 |
-| LID-STA-009 |  | 사용 | 법인 검토 완료 | T | txt | Mon | 월 | Mo | Seg | Lun | Lun | Lun |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 |
-| LID-STA-010 |  | 사용 | 법인 검토 완료 | T | txt | Tue | 화 | Di | Ter | Mar | Mar | Mar |  | 달력 요일 / X축 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 |
-| LID-STA-011 |  | 사용 | 법인 검토 완료 | T | txt | Wed | 수 | Mi | Qua | Mié | Mer | Mer |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 |
-| LID-STA-012 |  | 사용 | 법인 검토 완료 | T | txt | Thu | 목 | Do | Qui | Jue | Gio | Jeu |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 |
-| LID-STA-013 |  | 사용 | 법인 검토 완료 | T | txt | Fri | 금 | Fr | Sex | Vie | Ven | Ven |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 |
-| LID-STA-014 |  | 사용 | 법인 검토 완료 | T | txt | Sat | 토 | Sa | Sáb | Sáb | Sab | Sam |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 |
-| LID-STA-015 |  | 사용 | 법인 검토 완료 | T | txt | Sun | 일 | So | Dom | Dom | Dom | Dim |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 |
+| LID-STA-009 |  | 사용 | 법인 검토 완료 | T | txt | Mon | 월 | Mo | Seg | Lun | Lun | Lun |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 / TI-STA-07-01 |
+| LID-STA-010 |  | 사용 | 법인 검토 완료 | T | txt | Tue | 화 | Di | Ter | Mar | Mar | Mar |  | 달력 요일 / X축 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 / TI-STA-07-01 |
+| LID-STA-011 |  | 사용 | 법인 검토 완료 | T | txt | Wed | 수 | Mi | Qua | Mié | Mer | Mer |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 / TI-STA-07-01 |
+| LID-STA-012 |  | 사용 | 법인 검토 완료 | T | txt | Thu | 목 | Do | Qui | Jue | Gio | Jeu |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 / TI-STA-07-01 |
+| LID-STA-013 |  | 사용 | 법인 검토 완료 | T | txt | Fri | 금 | Fr | Sex | Vie | Ven | Ven |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 / TI-STA-07-01 |
+| LID-STA-014 |  | 사용 | 법인 검토 완료 | T | txt | Sat | 토 | Sa | Sáb | Sáb | Sab | Sam |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 / TI-STA-07-01 |
+| LID-STA-015 |  | 사용 | 법인 검토 완료 | T | txt | Sun | 일 | So | Dom | Dom | Dom | Dim |  | 달력 요일 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-06-01 / TI-STA-08-01 / TI-STA-07-01 |
 | LID-STA-022 |  | 사용 | 법인 검토 완료 | T | txt | * Current Month : Total up to yesterday | 이번 달: 어제까지의 누적 합계 | *Aktueller Monat: Summe bis gestern | *Mês Atual: Total até ontem | *Mes Actual: Total hasta ayer | *Mese Corrente: Totale fino a ieri | *Mois en cours : total jusqu'à hier |  | 월 달력 안내 문구 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-08-01 |
 | LID-EVT-025 | ref | 사용 | 법인 검토 완료 | T | btn | Done | 완료 | Fertig | Concluído | Listo | Fine | Terminé | LID-COM-BTN-017 | 달력 적용 버튼 | Statistical Analysis | TI-STA-01-01 / TI-STA-05-01 / TI-STA-08-01 |
 | LID-STA-019 |  | 사용 | 법인 검토 완료 | T | txt | Legend | 범례 | Legende | Legenda | Leyenda | Legenda | Légende |  | 필터 레이블 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-04-01 / TI-STA-04-02 / TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 / TI-STA-07-01 / TI-STA-07-02 / TI-STA-08-01 / TI-STA-08-02 |
@@ -135,11 +135,11 @@
 | LID-IVT-096 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ Respiratory Panel 1 | - | - | - | - | - | - | LID-COM-TRM-092 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
 | LID-IVT-097 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ Respiratory Panel 2 | - | - | - | - | - | - | LID-COM-TRM-093 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
 | LID-IVT-098 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ Respiratory Panel 3 | - | - | - | - | - | - | LID-COM-TRM-094 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
-| LID-STA-068 |  | 사용 | AI 번역 | T | txt | {n} sets({m} ea) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
+| LID-STA-068 |  | 사용 | AI 번역 | T | txt | {n} sets ({m} ea) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
 | LID-STA-069 |  | 사용 | AI 번역 | T | txt | Unit : %, count |  | Einheit: %, Anzahl | Unidade: %, contagem | Unidad: %, recuento | Unità: %, conteggio | Unité : %, nombre |  | 단위 | Statistical Analysis | TI-STA-02-02 |
-| LID-STA-070 |  | 사용 | AI 번역 | T | title | Key Metrics |  | Kennzahlen | Métricas Principais | Métricas Clave | Metriche Chiave | Indicateurs clés |  | Filter Options 위 지표 영역 타이틀 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
-| LID-STA-071 |  | 사용 | AI 번역 | T | title | Filter Options |  | Filteroptionen | Opções de Filtro | Opciones de Filtro | Opzioni Filtro | Options de filtre |  | 필터 영역 타이틀 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
-| LID-STN-218 | ref | 사용 | AI 번역 | T | btn | View |  | Anzeigen | Ver | Ver | Visualizza | Afficher |  | View 방식 레이블 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
+| LID-STA-070 |  | 삭제 | AI 번역 | T | title | Key Metrics |  | Kennzahlen | Métricas Principais | Métricas Clave | Metriche Chiave | Indicateurs clés |  | Filter Options 위 지표 영역 타이틀 · 2026-12-14 삭제 (UI에 영역 타이틀 · 레이블 없음, UI 기준) | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
+| LID-STA-071 |  | 삭제 | AI 번역 | T | title | Filter Options |  | Filteroptionen | Opções de Filtro | Opciones de Filtro | Opzioni Filtro | Options de filtre |  | 필터 영역 타이틀 · 2026-12-14 삭제 (UI에 영역 타이틀 · 레이블 없음, UI 기준) | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
+| LID-STN-218 | ref | 삭제 | AI 번역 | T | btn | View |  | Anzeigen | Ver | Ver | Visualizza | Afficher |  | View 방식 레이블 · 2026-12-14 삭제 (UI에 영역 타이틀 · 레이블 없음, UI 기준) | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
 
 ## 변경 이력
 
@@ -151,3 +151,6 @@
 | 2026-12-09 | 화면설계 5단계 반영: 재사용 줄 1개(LID-STN-015), CID에서 TI-STA-05를 뺀 줄 1개(LID-STA-010) (`db/history.md` 항목 이력 2026-12-09 줄) | 작업 기록 20261209-정다예-test-forecasting |
 | 2026-12-10 | 화면설계 5단계 반영: 재사용 줄 31개(TI-STA-07-01 · 07-02 Legend 품목 · 분류 · {n} ea), 새 줄 1개(LID-STA-068), CID를 더한 줄 1개(LID-IVT-001), CID에서 TI-STA-07-01을 뺀 줄 1개(LID-STA-010) (`db/history.md` 항목 이력 2026-12-10 줄) | 작업 기록 20261210-정다예-sa-inventory |
 | 2026-12-14 | SA Instrument Tobe · UI 문구 대조 (UI 기준, 정다예 결정): LID-STA-060 English `Error Rate Trend (Cumulative)` → `Error Rate Trend(Cumulative)`, LID-STA-025 hour CID에서 TI-STA-05-01 뺌 (Y축 눈금 단위 없음), LID-SPT-023 Total ref CID에서 TI-STA-06-01 뺌 (Tooltip 합계 줄 없음), LID-STA-009 ~ 015 요일 CID에 TI-STA-06-01 더함 (Tooltip 날짜 뒤 요일) (`db/history.md` 항목 이력 2026-12-14 줄) | 사용자 요청 (정다예) |
+| 2026-12-14 | SA Inventory Tobe · UI 문구 대조 (정다예 결정): LID-STA-009 ~ LID-STA-015 (Mon ~ Sun) CID에 TI-STA-07-01 더함 — Tooltip 날짜 뒤 요일 (UI 기준), LID-STA-068 English `{n} sets({m} ea)` → `{n} sets ({m} ea)` (괄호 앞 띄움, UI 기준 · COMM-4-b(5/5)) (`db/history.md` 항목 이력 2026-12-14 줄) | 사용자 요청 (정다예) |
+| 2026-12-14 | 삭제 3 (LID-STA-070 Key Metrics · LID-STA-071 Filter Options · ref LID-STN-218 View — UI에 영역 타이틀 · 레이블 없음) (`db/history.md` 항목 이력 2026-12-14 줄) | SA_Test Analytics Tobe · UI 문구 대조 확정 3번 (UI 기준), 사용자 요청 (서보경) |
+| 2026-12-14 | LID-STA-016 Date Range CID에서 TI-STA-03-01 · 03-02 뺌 (TAT 화면은 레이블 없음, UI 기준) (`db/history.md` 항목 이력 2026-12-14 줄) | SA_Test Analytics Tobe · UI 문구 대조 확정 4번, 사용자 요청 (서보경) |

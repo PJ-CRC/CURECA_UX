@@ -2,8 +2,8 @@
 cid: LI-EVT-01-P
 pair_cid: TI-EVT-01-P
 tl_relation: 기능 추가
-title: Event Detail
-path: Event History > Event Detail
+title: Event Details
+path: Event History > Event Details
 type: Popup
 version: 2.1.14
 date: 2026.12.02
@@ -21,7 +21,7 @@ basis_versions:
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3706-1258
 ---
-# LI-EVT-01-P Event Detail
+# LI-EVT-01-P Event Details
 
 - T/L 차이: L-IOS에만 1-2 Status Toggle(상태 변경)과 3 Notes 입력(Inline Editing)이 있음
 - 호출하는 화면: [LI-EVT-P] Event History 목록 (5 [List] 버튼)
@@ -31,7 +31,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 ## 디스크립션
 
-**0  Event Detail 화면**
+**0  Event Details 화면**
 - 정의
   - Event History의 특정 Event의 상세 정보가 노출되는 화면
 - 동작
@@ -126,7 +126,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - 클릭 시, Event Popup 닫힘
   - (3) <span style="color:red">Notes</span> 입력 중 클릭 시, Confirm 노출 : Confirm_016
 
-**7  [Back to list] 버튼**
+**7  [Back to List] 버튼**
 - 위치 : Popup 왼쪽 위
 - 동작
   - 클릭 시, Event 목록으로 전환 : LI-EVT-P (5 [List]와 같음)
@@ -159,7 +159,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | --- | --- | --- | --- | --- |
 | 5 | Confirm | Confirm_016 | Notes 입력 중 [List] 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Event 목록으로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘 |
 | 6 | Confirm | Confirm_016 | Notes 입력 중 닫기 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Popup 닫힘 / Cancel 선택 시 → 해당 Confirm 닫힘 |
-| 7 | Confirm | Confirm_016 | Notes 입력 중 [Back to list] 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Event 목록으로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘 |
+| 7 | Confirm | Confirm_016 | Notes 입력 중 [Back to List] 클릭 시 | Leave 선택 시 → 입력한 내용 미반영, Event 목록으로 이동 / Cancel 선택 시 → 해당 Confirm 닫힘 |
 
 ## 화면 예시 글자
 
@@ -205,5 +205,5 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Updated Date/Time | 화면 4 | LID-EVT-027 |
 | Updated by | 화면 4 | LID-EVT-028 |
 | List | 화면 5 | LID-EVT-036 |
-| Back to list | 화면 7 | LID-EVT-026 |
-| {n}/{max} Characters | 케이스 Case 1-2 (n = 0, max = 300) | LID-EVT-035 |
+| Back to List | 화면 7 | LID-EVT-026 |
+| Characters | 케이스 Case 1-2 (0 / 300 Characters의 Characters) | LID-EVT-035 |

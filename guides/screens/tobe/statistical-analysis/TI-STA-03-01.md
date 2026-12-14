@@ -129,7 +129,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 - 정책 참고 : POL-STA-001, POL-STA-003
 - 케이스 참고 : TI-STA-01/Case > Case 2
 
-**6-1  통계 일자 설정 영역 : Date Range**
+**6-1  통계 일자 설정 영역**
+- 레이블 없음 (Daily · Monthly 탭과 날짜 칸만, UI 기준)
 - Default : Daily <span style="color:red">Tab</span> 활성화, 전일 기준 최근 14일간 데이터 노출
 - Daily (일간 조회 정책)
   - Min Range : 최소 1일
@@ -192,8 +193,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | 1 · 5 | 차트 타이틀 · 버튼 | Test TAT(Turnaround Time) / Export | 기존 원본 그대로 |
 | 2 | 합계 표 (열 2개) | Total Test TAT(Turnaround Time) · Total Test Count / 89.4 hour · 71,960 | 머리: 기존 원본 (Total Test Counts → Total Test Count, 반영 대기 TI-STA-03-01-R03). 값: 지어 씀 — (3-4) 14일 Test TAT 합 · Test Count 합 (기존 원본 5.8 hour · 345,200은 평균 · 추이 값과 맞지 않아 합계로, 1단계 답 Q6) |
 | 3-1 | X축 날짜 14개 | 01-01 ~ 01-14 | 지어 씀: 기본 조회 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C2), 모양은 기존 원본 (asis 3543:413894) |
-| 3-2 | 좌측 Y축 | (Unit : hour) / 10 hour · 8 hour · 6 hour · 4 hour · 2 hour · 0 | 기존 원본 그대로 |
-| 3-3 | 우측 Y축 | (Unit : count) / 10,000 · 8,000 · 6,000 · 4,000 · 2,000 · 0 | 기존 원본 그대로 |
+| 3-2 | 좌측 Y축 | Unit : hour / 10 hour · 8 hour · 6 hour · 4 hour · 2 hour · 0 | 기존 원본 그대로 |
+| 3-3 | 우측 Y축 | Unit : count / 10,000 · 8,000 · 6,000 · 4,000 · 2,000 · 0 | 기존 원본 그대로 |
 | 3-4 | 꺾은선 1개 (점 14개) · 세로 막대 14개 | Test TAT 8.0 · 7.0 · 8.5 · 4.0 · 7.0 · 5.2 · 5.0 / Test Count 3,080 · 5,500 · 6,100 · 3,000 · 4,200 · 8,200 · 5,900 — 01-01 ~ 01-07, 01-08 ~ 01-14는 되풀이 | 기존 원본 (asis TI-STA-03-02 추이 표) + 지어 씀 (C2) |
 | 4 | 차트 범례 | Test TAT · Test Count | 기존 원본 그대로 |
 | 6 | Key Metrics | Test Count / Test Ratio / Test TAT (선택) / Test Cost | 기존 원본 그대로, POL-STA-001 규칙 4 |
@@ -216,13 +217,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 | Unit : count | 화면 3-3 | LID-STA-008 |
 | Test TAT | 화면 4 · 화면 6 · 케이스 Case 1-1 | LID-STA-004 |
 | Test Count | 화면 4 · 화면 6 · 케이스 Case 1-1 | LID-STA-002 |
-| Key Metrics | 화면 6 | LID-STA-070 |
 | Test Ratio | 화면 6 | LID-STA-003 |
 | Test Cost | 화면 6 | LID-STA-005 |
-| Filter Options | 화면 6 | LID-STA-071 |
-| Date Range | 화면 6-1 | LID-STA-016 |
 | Daily | 화면 6-1 | LID-STA-017 |
 | Monthly | 화면 6-1 | LID-STA-018 |
-| View | 화면 6-2 | LID-STN-218 |
 | Chart | 화면 6-2 | LID-STA-006 |
 | Table | 화면 6-2 | LID-STA-007 |

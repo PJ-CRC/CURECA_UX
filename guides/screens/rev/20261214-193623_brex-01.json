@@ -1,0 +1,14 @@
+{
+  "rev": "20261214-193623_brex-01",
+  "by": "서보경",
+  "at": "2026-12-14T19:36:23+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · LI-EVT-01-P Event Detail · 디스크립션 · LI-EVT-01-P Event Details",
+  "base": "20261214-182835_brex-01",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "tobe/event-history/LI-EVT-01-P.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

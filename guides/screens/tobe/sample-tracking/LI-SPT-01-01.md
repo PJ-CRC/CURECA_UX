@@ -2,8 +2,8 @@
 cid: LI-SPT-01-01
 pair_cid: TI-SPT-01-01
 tl_relation: 동일
-title: Details
-path: Sample Tracking > Samples > Details
+title: Sample Details
+path: Sample Tracking > Samples > Sample Details
 type: Popup
 version: 2.1.11
 date: 2026.10.08
@@ -21,7 +21,7 @@ basis_versions:
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5505-5721
 ---
-# LI-SPT-01-01 Details
+# LI-SPT-01-01 Sample Details
 
 - T/L 차이: 디스크립션은 같음. 화면 글자는 GNB · LNB와 General의 End Date/Time 예시 값(L `2024-07-01 10:30:00`, T `-`)만 다름
 - 호출하는 화면: [LI-SPT-01-02] · [LI-SPT-01-03] Protocol Info (8-1 [More]), [LI-SPT-02-01] 96-DWP Details (5-1 [More]), [LI-SPT-03-01] PCR Plate Details (6-1 [More])
@@ -31,7 +31,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 
 ## 디스크립션
 
-**0  <span style="color:red">Details</span> 화면**
+**0  <span style="color:red">Sample Details</span> 화면**
 - 정의
   - 검사 중 또는 검사 완료된 <span style="color:red">Sample</span>의 상세 정보를 볼 수 있는 화면
   - 기본 정보 및 단계별 정보 노출

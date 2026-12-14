@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-181353",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T18:13:53+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Tube Setting_tobe(완료)- 대조중",
+  "frame": "TI-SVS-01",
+  "nodeId": "5567:365",
+  "type": "",
+  "text": "Tube Setting Tobe · UI 문구 대조 확정 반영",
+  "note": "• Cap Size (mm) → Cap Diameter (mm), Body Size (mm) → Body Diameter (mm) (목록 열 · 팝업 레이블 · 디스크립션, 언어셋 LID-STN-328 · 329)\n• 목록 열 순서 LIS Code | System Code → System Code | LIS Code (본 화면 · 케이스 · 팝업 뒤 목록)\n근거: Tube Setting Tobe · UI 문구 대조 확정 4 · 5 · 8번 (UI 기준, 2026-12-14)",
+  "shot": "shots/brex-01_20261214-181353.jpg"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-201803",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T20:18:03+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Inventory_tobe(완료) - 대조중",
+  "frame": "TI-STA-07-01 · TI-STA-07-02",
+  "nodeId": "5798:76",
+  "type": "",
+  "text": "SA Inventory Tobe · UI 문구 대조 반영",
+  "note": "UI 기준(단위 괄호 · 기간 한 칸 · 01/01 · 수량 띄어쓰기 · Tooltip 요일 Mon)을 UX · MD · 언어셋에, UX 기준(Total Usage 231 ea · $2,272 · Y축 50~0 · Legend 순서 · ASL 뺌 · Anyplex™ II)을 UI에 반영",
+  "shot": "shots/daye_20261214-201803.jpg"
+}
