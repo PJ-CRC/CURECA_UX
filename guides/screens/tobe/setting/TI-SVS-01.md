@@ -53,12 +53,13 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 
 **2  Items 개수**
 - 정의 : Sample Tube 설정 완료한 모든 항목 개수 총합 출력
+- <span style="color:red">표기 : 노출 개수(2-1) 뒤에 of {전체 개수} Items 한 줄로 노출 (예 : 10 of 100 Items)</span>
 - 공통 UX 참고 : COMM-5-g
 
 **2-1  <span style="color:red">노출 개수(Dropdown)</span>**
-- <span style="color:red">Default : 10 items</span>
+- <span style="color:red">Default : 10</span>
 - <span style="color:red">드롭다운 리스트 항목</span>
-  - <span style="color:red">10 items, 30 items, 50 items, 100 items</span>
+  - <span style="color:red">10, 30, 50, 100</span>
 - <span style="color:red">공통 UX 참고 : COMM-5-g</span>
 
 **3  [Add] 버튼**
@@ -115,12 +116,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | --- | --- | --- | --- |
 | 0 | 화면 제목 | Tube Setting | 기존 원본 (`Tube Setting_asis` TI-SVS-01 `3543:618167`) |
 | 1-1 | 검색 조건 | LIS Code (Enter LIS code) · System Code (Enter system code) | 기존 원본 (`3543:618343`) |
-| 2 | Items | 100 | 기존 원본 (`3543:618355`) |
-| 2-1 | 노출 개수 | 10 items | COMM-5-g Type 1 Default |
+| 2 | Items | 노출 개수 10 · of 100 Items | 기존 원본 (`3543:618355`), 모양은 UI 화면 (Tube Setting UX · UI 점검 3번) |
+| 2-1 | 노출 개수 | 10 | COMM-5-g Type 1 Default |
 | 4 | 목록 10행 | 기존 원본 10행 그대로 / 10행 System Code SYS-010 | 기존 원본 (`3543:618171`, 10행 SYS-0010 오타 고침). 개수 = 기존 원본 10행 |
 | 5 | Pagination | 1 ~ 10 | 기존 원본 (`3543:618313`) |
-| Case 1-1 | Items · 안내 문구 | 0 / No sample tube settings found. · Click Add to create a new setting. | 기존 원본 케이스 (`3543:618924`) |
-| Case 2-1 | Items · 안내 문구 | 0 / No results found. | 기존 원본 케이스 (`3543:618963`) |
+| Case 1-1 | Items · 안내 문구 | 10 of 0 Items / No sample tube settings found. · Click Add to create a new setting. | 기존 원본 케이스 (`3543:618924`) |
+| Case 2-1 | Items · 안내 문구 | 10 of 0 Items / No results found. | 기존 원본 케이스 (`3543:618963`) |
 
 ## 화면 표기 글자
 
