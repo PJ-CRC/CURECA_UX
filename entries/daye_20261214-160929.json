@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-160929",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T16:09:29+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Instrument_tobe(완료) - 대조중",
+  "frame": "TI-STA-05-01",
+  "nodeId": "6497:197411",
+  "type": "",
+  "text": "SA Instrument UI 달력 요일 Thr → Thu",
+  "note": "TI-STA-05-01 달력 Case UI와 Description의 목요일 약어 Thr → Thu (언어셋 LID-STA-012와 같게)",
+  "shot": "shots/daye_20261214-160929.jpg"
+}
