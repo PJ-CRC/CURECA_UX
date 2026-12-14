@@ -45,7 +45,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 - 정의
   - 입력 및 선택 후 [Search] 버튼 클릭 시, 해당되는 Event 노출
 - Event ID, Code(Text Input)
-  - 레이블 : Event ID, Code (입력칸 왼쪽)
   - 기능 : 입력값과 Event ID 또는 Code가 정확히 일치하는 Event 검색
   - Default : 빈 값
 - Type(Dropdown)
@@ -61,7 +60,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Default : All
   - 드롭다운 리스트 항목 : All, Open, Closed
 - 기간 검색(Period)
-  - 레이블 : Occurred Date (입력칸 왼쪽)
+  - Occurred Date : Event 발생 일시 기준으로 기간 검색
   - Default : 최근 7일 (오늘 포함)
   - 오늘 이후 날짜 선택 불가
   - 최대 선택 기간 : 1년
