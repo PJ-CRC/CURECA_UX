@@ -3,7 +3,7 @@ cid: LI-STN-01-02
 pair_cid: TI-STN-01-02
 tl_relation: 기능 추가
 title: Extraction Module Usage Setting
-path: Policy Setting > Extraction Module Usage Setting
+path: Setting > Policy Setting > Extraction Module Usage Setting
 type: Popup
 version: 2.0
 date: 2026.06.15

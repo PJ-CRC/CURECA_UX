@@ -3,7 +3,7 @@ cid: LI-STN-01
 pair_cid: TI-STN-01
 tl_relation: 기능 추가
 title: Policy Setting
-path: Policy Setting
+path: Setting > Policy Setting
 type: Page
 version: 2.0
 date: 2026.06.15

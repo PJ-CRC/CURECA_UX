@@ -3,7 +3,7 @@ cid: LI-STN-01-04
 pair_cid: TI-STN-01-04
 tl_relation: 기능 추가
 title: Analyze Breakpoint
-path: Policy Setting > Analyze Breakpoint
+path: Setting > Policy Setting > Analyze Breakpoint
 type: Popup
 version: 2.0
 date: 2026.06.15

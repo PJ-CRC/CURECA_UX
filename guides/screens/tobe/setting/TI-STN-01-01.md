@@ -3,7 +3,7 @@ cid: TI-STN-01-01
 pair_cid:
 tl_relation: 단독
 title: Cost Setting
-path: Policy Setting > Cost Setting
+path: Setting > Policy Setting > Cost Setting
 type: Popup
 version: 2.0
 date: 2026.06.15
