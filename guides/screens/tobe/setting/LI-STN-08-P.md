@@ -3,7 +3,7 @@ cid: LI-STN-08-P
 pair_cid: TI-STN-08-P
 tl_relation: 기능 추가
 title: Assay Pack File Details
-path: Setting > Assay Pack Setting > Details
+path: Setting > Assay Pack Setting > Assay Pack File Details
 type: Popup
 version: 0.1.0
 date: 2026.10.22

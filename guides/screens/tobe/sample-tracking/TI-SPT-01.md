@@ -24,8 +24,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 # TI-SPT-01 Samples
 
 - T/L 차이: 3 [Export] 저장 방법(T는 웹 브라우저 다운로드, L은 경로 저장 · USB 저장 Popup)과 2-3 노출 개수 Dropdown(T만)이 다름. 화면 글자는 GNB · LNB와 노출 개수 Dropdown만 다름
-- 호출하는 화면: [TI-SPT-01-01] Details (2 행 클릭)
-- 호출되는 곳: LNB > Sample Tracking > Samples, [TI-SPT-02-01] · [TI-SPT-03-01] Details의 Sample 이동
+- 호출하는 화면: [TI-SPT-01-01] Sample Details (2 행 클릭)
+- 호출되는 곳: LNB > Sample Tracking > Samples, [TI-SPT-02-01] · [TI-SPT-03-01] PCR Plate Details의 Sample 이동
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 

@@ -25,7 +25,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 - T/L 차이: 디스크립션은 3 참고 화면 CID(T `TI-STN-03-01-02-01-M`, L `LI-STN-03-01-02-01`)만 다름. 화면 글자는 같음
 - 호출하는 화면: [TI-SPT-01-03] Protocol Info - Extraction Protocol (1 Extraction Protocol 탭)
-- 호출되는 곳: [TI-SPT-01-01] Details 8-1 [More], [TI-SPT-01-03] Pre-Treatment Protocol 탭 (1)
+- 호출되는 곳: [TI-SPT-01-01] Sample Details 8-1 [More], [TI-SPT-01-03] Pre-Treatment Protocol 탭 (1)
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
 
