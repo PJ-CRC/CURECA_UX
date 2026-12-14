@@ -110,7 +110,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Sample Type | 화면 2 | LID-STN-023 |
 | Type | 화면 2 | LID-EVT-004 |
 | Notes | 화면 2 | LID-EVT-033 |
-| / 200 Characters | 화면 2 | LID-EVT-035 |
+| Characters | 화면 2 (0 / 200 Characters의 Characters) | LID-EVT-035 |
 | None | 화면 2 (Bottom Type · No. 값, 저장된 값이 보임) | LID-STN-268 |
 | Flat | 화면 2 | LID-STN-339 |
 | Round (U-bottom) | 화면 2 (Bottom Type 값, 저장된 값이 보임) | LID-STN-340 |
