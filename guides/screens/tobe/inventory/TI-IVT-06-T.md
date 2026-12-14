@@ -79,7 +79,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 
 **3  [Export] 버튼**
 - 동작
-  - <span style="color:red">클릭 시 웹 브라우저 다운로드로 파일을 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 웹 브라우저 설정을 따름)</span>
+  - 클릭 시 웹 브라우저 다운로드로 파일을 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 웹 브라우저 설정을 따름)
   - 대상 범위 : 리스트에 노출된 데이터
   - 리스트에 내보낼 데이터가 없으면(0건) Alert_054 노출
   - 파일 저장에 실패하면 Alert_053 노출
@@ -112,7 +112,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 
 | 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
 | --- | --- | --- | --- | --- |
-| 3 | Alert | Alert_054 | [Export] 리스트에 내보낼 데이터가 없을 때(0건) | OK 선택 시 → 해당 Alert 닫힘, <span style="color:red">파일 내려받지 않음</span> |
+| 3 | Alert | Alert_054 | [Export] 리스트에 내보낼 데이터가 없을 때(0건) | OK 선택 시 → 해당 Alert 닫힘, 파일 내려받지 않음 |
 | 3 | Alert | Alert_053 | [Export] 파일 저장에 실패했을 때 | OK 선택 시 → 해당 Alert 닫힘, 파일 저장 안 됨 |
 
 ## 화면 예시 글자
