@@ -291,15 +291,17 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| TI-STN-03-01 (L 고치지 않음) | 1 | 2 · 3 · 4 | | | |
-| TI-STN-03-02 (L 고치지 않음) | 1 | 1 · 2 · 3 · 4 | | | |
-| TI-STN-03-01-01 (단독) | 1 | 2 · 5 | | | |
-| TI-STN-03-02-01 (단독) | 1 | 2 · 5 | | | |
-| TI-STN-03-01-02 (L 고치지 않음) | 1 | 2 · 4 · 5 · 6 · 7 | | | |
-| TI-STN-03-01-02-01-V / LI-STN-03-01-02-01 | 1 | 8 · 9 · 10 (L은 9 · 10) | | | |
-| TI-STN-03-01-02-01-M (L은 위 줄) | 1 | 8 · 9 · 10 · 11 | | | |
-| TI-STN-03-02-02-V / LI-STN-03-02-02 | 1 | 6 · 7 · 12 (L은 12) | | | |
-| TI-STN-03-02-02-M (L은 위 줄) | 1 | 6 · 7 · 12 | | | |
+| TI-STN-03-01 (L 고치지 않음) | 1 | 2 · 3 · 4 | [4442:10](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-10) | [4673:6726](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4673-6726) | 그림 · [Case 4675:24916](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-24916) · 복제본 6502:32232 |
+| TI-STN-03-02 (L 고치지 않음) | 1 | 1 · 2 · 3 · 4 | [4442:15](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-15) | [4673:6200](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4673-6200) | 그림 · [Case 4675:16677](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-16677) · 복제본 6502:38519 |
+| TI-STN-03-01-01 (단독) | 1 | 2 · 5 | [4442:11](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-11) | [4754:7202](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4754-7202) | 그림 · [Case 4755:6581](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4755-6581) · 복제본 6502:32976 |
+| TI-STN-03-02-01 (단독) | 1 | 2 · 5 | [4442:16](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-16) | [4675:29261](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-29261) | 그림 · 케이스 없음 · 복제본 6502:33064 |
+| TI-STN-03-01-02 (L 고치지 않음) | 1 | 2 · 4 · 5 · 6 · 7 | [4442:12](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-12) | [4754:6709](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4754-6709) | 그림 · 케이스 없음 · 복제본 6502:33152 |
+| TI-STN-03-01-02-01-V / LI-STN-03-01-02-01 | 1 | 8 · 9 · 10 (L은 9 · 10) | [4442:13](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-13) / [4442:21](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-21) | [4675:16018](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-16018) / [4675:24605](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-24605) | 그림 · 케이스 없음 · 복제본 6502:31980 / 6505:21983 |
+| TI-STN-03-01-02-01-M (L은 위 줄) | 1 | 8 · 9 · 10 · 11 | [4442:14](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-14) | [4675:27481](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-27481) | 그림 · [Case 4754:5282](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4754-5282) · 복제본 6502:35424 |
+| TI-STN-03-02-02-V / LI-STN-03-02-02 | 1 | 6 · 7 · 12 (L은 12) | [4442:17](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-17) / [4442:23](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-23) | [4675:2176](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-2176) / [4675:25356](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-25356) | 그림 · 케이스 없음 · 복제본 6502:31421 / 6502:37940 |
+| TI-STN-03-02-02-M (L은 위 줄) | 1 | 6 · 7 · 12 | [4442:18](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4442-18) | [4675:27849](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-27849) | 그림 · [Case 4754:7462](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4754-7462) · 복제본 6502:34228 |
+
+- 작업방 구성(4-5): T 줄 섹션이 길어져 L-IOS 줄(시스템 구분 · 기획 진행 표시 · L 섹션)을 1672px 아래로 옮겨 T · L 줄 사이 2000px, 메뉴 보드 · 차수 보드 높이를 L 줄 아래 끝(13165)까지, 기획 진행 표시 T · L을 `작업 중` · `SB-Update : 2026.12.14 (작업 중)`으로 (2026-12-14)
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
