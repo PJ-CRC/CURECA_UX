@@ -19,7 +19,6 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DS-0065](DS-0065.md) | M9600 쓰지 않는 Plate(5, 7) 이름 표기 (Not Used / Not used / N/A) | 내부 | POL-TST-007 | TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-02-02, TI-SPT-01-03, LI-SPT-01-03 | 2026-12-11 | 결정 |
 
 ## 4. 결정 · 작업 중
 
@@ -41,8 +40,8 @@
 | [DS-0033](DS-0033.md) | Today’s Orders의 Orders는 검체 수로 셈 | 내부 | POL-SMP-009 | TI-DAS, LI-DAS, TI-ADS | 2026-12-01 | 종료 |
 | [DS-0040](DS-0040.md) | MS_Alert_001을 첫 스캔 · 완료 화면에도 둘지, 위치 스캔 전 항목 교체 때 Toast | 내부 | POL-MAT-005 | LI-TSS-PSI-SAM-01-01, LI-TSS-PSI-SAM-01-04, LI-TSS-PSI-SAM-02-01, LI-TSS-PSI-SAM-02-02, LI-TSS-PSI-SAM-02-03, LI-TSS-PSI-SAM-03-01, LI-TSS-PSI-SAM-03-02, LI-TSS-PSI-SAM-03-03 | 2026-12-03 | 종료 |
 | [DS-0047](DS-0047.md) | STAT Sample을 「LIS에서 STAT 값으로 받은 Sample」로 고치고, STAT Storage에는 일반 Sample도 넣을 수 있게 정의를 바꿈 | 내부 | POL-SMP-008, POL-LOD-003, POL-SMP-004 | TI-INF-03-02, LI-TSS-DXI-01, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, LI-RUN-01, LI-QUK | 2026-12-08 | 종료 |
-| [DS-0052](DS-0052.md) | 계정 만들기에서 고를 수 있는 User Type — Service는 Service · Admin · User, Admin은 Admin · User | 내부 | POL-ACC-002 | TI-STN-05-01-P | 2026-12-08 | 종료 |
-| [DS-0054](DS-0054.md) | 마지막 Service 계정의 User Type은 바꿀 수 없음 | 내부 | POL-ACC-002 | TI-STN-05-03-P | 2026-12-08 | 종료 |
+| [DS-0052](DS-0052.md) | 계정 만들기에서 고를 수 있는 User Type — Service · Admin 모두 Admin · User (Service 계정은 1개, 새로 만들지 않음. 2026-12-13 다시 결정) | 내부 | POL-ACC-002 | TI-STN-05-01-P | 2026-12-13 | 종료 |
+| [DS-0054](DS-0054.md) | Service 계정의 User Type은 바꿀 수 없음 (2026-12-13 「마지막」 뺌) | 내부 | POL-ACC-002 | TI-STN-05-03-P | 2026-12-13 | 종료 |
 
 ## 종료 (따로 요청할 때만 보여 줌)
 

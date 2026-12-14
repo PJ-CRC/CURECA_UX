@@ -1,0 +1,30 @@
+{
+  "id": "desktop-shje23r_chat_20261213-124831",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-13T12:48:31+09:00",
+  "from": "2026-12-13T12:42:23+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "* 내가 수동으로 뺏어 * AI 방처럼 「Not Tested,」를 빨간 취소선으로 남기기 * 2 Plate 리스트의 「Items」와 「No re…",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 23
+  },
+  "calls": 23,
+  "input": 52,
+  "cacheWrite": 46178,
+  "cacheRead": 4331824,
+  "output": 19671,
+  "total": 4397725,
+  "usd": 1.6294
+}

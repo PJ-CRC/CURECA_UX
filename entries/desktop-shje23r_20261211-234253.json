@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261211-234253",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T23:42:53+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Test Status_tobe(완료) - 대조중",
+  "frame": "TI-TMG-02 (UI)",
+  "nodeId": "6202:48402",
+  "type": "",
+  "text": "Test Status UI 배치 ID 오타 고침",
+  "note": "UI 글자만 고침: 탭 BAT-2026-0901-0092 → BAT-2026-0901-002, BAT-20201 → BAT-2026-0901-001 (6202:48402 · 49442), 카드 제목 BAT-2026-0901-0013 → BAT-2026-0901-003 (6202:62730)",
+  "shot": "shots/desktop-shje23r_20261211-234253.jpg"
+}

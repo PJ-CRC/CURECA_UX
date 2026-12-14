@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 하승현
 menu: Setting · Protocol Setting (STN-03)
 cids: [TI-STN-03-01, TI-STN-03-02, TI-STN-03-01-01, TI-STN-03-02-01, TI-STN-03-01-02, TI-STN-03-01-02-01-V, TI-STN-03-01-02-01-M, TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-01, LI-STN-03-02, LI-STN-03-01-02, LI-STN-03-01-02-01, LI-STN-03-02-02]
@@ -24,17 +24,18 @@ started: 2026-12-11
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-11 | 요청자 확인 (2026-12-11) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | 2026-12-11 | 요청자 확인 (2026-12-11) | DS-0065 결정 (Not used) · C2 |
-| 3. 화면 설계 | | | |
-| 4. 수정 · 확인 | | | |
-| 5. 완료 | | | |
+| 2. 근거 · 분석 | 2026-12-11 | 요청자 확인 (2026-12-11) | ~~DS-0065 결정 (Not used)~~ 되돌림 (2026-12-14, R033: DS-0065 지움) · C2 |
+| 3. 화면 설계 | 2026-12-14 | 해당 없음 (요청 철회로 그리던 중 멈춤, R033) | 그린 화면은 4단계 절차 6에서 되돌림 |
+| 4. 수정 · 확인 | 2026-12-14 | 통과 (2026-12-14) — 요청을 반영하지 않기로 함: 원본을 복제본대로 되돌리고 복제본 지움, 이유는 "요청자 확인" 5 | UX 확정 해당 없음 · UI 확정 해당 없음 (요청 철회) |
+| 5. 완료 | 2026-12-14 | 통과 (2026-12-14) | 반영 안 함 (요청자가 요청 철회, Workbench R033) |
 
-이어서 작업할 곳: 3단계 · 화면 MD 모두 씀(14개), TI-STN-03-01부터 그릴 차례 — 서브에이전트에 나눠 그림, 결과 `workbench/tmp/sub/R032/` (다시 읽을 곳: flow/3-design-case1.md 4-1 흐름 · flow/3-design.md 4-4 / 작업 기록 "설계" 화면별 작업 · "질문 대기" · "변경 확인")
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-14) — 요청 철회(R033)로 반영하지 않고 닫음
 
 ## 요청
 - Workbench R032 (하승현, 2026-12-11): Protocol Setting Tobe · UI · 언어셋 화면 문구 대조. 2026-12-11 답(Q1 ~ Q64)에서 Tobe 화면을 UI처럼 고치기로 한 줄(앞 Q12 · Q13 · Q15 · Q21 · Q30 · Q33 ~ Q36 · Q45 · Q50 · Q51, 다시 물은 Q53 ~ Q64)을 이 작업으로 함. UI 파일은 고치지 않음.
 - 공유 파일: UI 화면 https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=6035-14309 (T-IOS-Desgin, Complete 화면), Tobe 화면 https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=6048-45749
 - 같은 요청에서 언어셋 DB(`setting-protocol.md`)는 2026-12-11에 쓰는 화면만 맞춤(LID-STN-012 Details CID 더함, LID-STN-006 Items T 화면 뺌, LID-EVT-022 Reset TI-STN-03-02 뺌). `Not used` 표기(Q62)는 이 작업 4 · 5단계 언어셋에서 반영.
+- **철회 (2026-12-14, Workbench R033, 하승현)**: 요청자가 R032 요청을 철회하고 관련 항목을 이전 버전으로 되돌려 달라고 함. Figma 기획 프레임 12개는 복제본대로 되돌리고 복제본 · 사용자 확인 목록 · 라벨을 지움, 케이스 프레임 6개에서 R032가 고친 곳(Details 머리, TI-STN-03-02 Case 1의 Reset · 개수 줄, M Case 2 · 3 Process 이름표)을 되돌림. 화면 MD 14개와 `setting-protocol.md`는 R032 바로 앞 수정본으로, `history.md`는 R032가 넣은 LID-STN-012 줄을 뺌. DS-0065는 지움(`_trash/20261214-R033_DS-0065.md`).
 
 ## 요건 목록
 
@@ -270,19 +271,21 @@ started: 2026-12-11
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| TI-STN-03-01 / LI-STN-03-01 | 1 | 2 · 3 (L은 3) | | | |
-| TI-STN-03-01-01 / - | 1 | 2 | | | |
+| TI-STN-03-01 / LI-STN-03-01 | 1 | 2 · 3 (L은 3) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-10) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-19) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4673-6726) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4675-26493) | 그림 · [T/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4675-24916) · [L/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4675-26658) |
+| TI-STN-03-01-01 / - | 1 | 2 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-11) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4754-7202) | 그림 · [T/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4755-6581) |
 | TI-STN-03-01-02 / LI-STN-03-01-02 | 1 | 2 · 3 (L은 3) | | | |
-| TI-STN-03-01-02-01-V / LI-STN-03-01-02-01 | 1 | 4 · 5 · 6 · 7 | | | |
-| TI-STN-03-01-02-01-M / - | 1 | 4 · 8 | | | |
-| TI-STN-03-02 / LI-STN-03-02 | 1 | 1 · 2 · 3 (L은 3) | | | |
-| TI-STN-03-02-01 / - | 1 | 2 | | | |
+| TI-STN-03-01-02-01-V / LI-STN-03-01-02-01 | 1 | 4 · 5 · 6 · 7 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-13) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-21) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4675-16018) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4675-24605) | 그림 · 케이스 프레임 없음 |
+| TI-STN-03-01-02-01-M / - | 1 | 4 · 8 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-14) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4675-27481) | 그림 · [T/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4754-5282) |
+| TI-STN-03-02 / LI-STN-03-02 | 1 | 1 · 2 · 3 (L은 3) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-15) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-22) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4673-6200) · [L](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4675-23337) | 그림 · [T/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4675-16677) · [L/Case](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4675-23506) |
+| TI-STN-03-02-01 / - | 1 | 2 | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4442-16) | [T](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=4675-29261) | 그림 · 케이스 프레임 없음 |
 | TI-STN-03-02-02-V / LI-STN-03-02-02 | 1 | 9 · 10 · 11 | | | |
 | TI-STN-03-02-02-M / - | 1 | 9 · 10 · 11 | | | |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| Process 이름표 (글 + 자동 배치 틀, Common UX에 없음 (Dropdown 인스턴스가 Label Position=Left 변형이라 위 이름표 칸이 없음, 같은 줄 다른 입력 이름표도 일반 글)) | Process(Dropdown) 위 이름 표시 | TI-STN-03-01-02-01-M #3 (기획 프레임 5개 · Case 조각 12개) | 신규로 만듦 | | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=6113-21267 |
+| Pagination 영역 (자동 배치 틀, 데이터 없는 틀) | Popup 목록 아래 Pagination 인스턴스를 가운데 두고 위 24 띄움 | TI-STN-03-02-01 #5 | 신규로 만듦 | | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=6113-22805 |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
@@ -291,6 +294,8 @@ started: 2026-12-11
 
 ### 찾은 것
 - 규칙에 없어 판단한 곳: 요건 2 Popup 두 화면은 목록 5행(기존 원본) 그대로 두고 아래에 Pagination을 더함 / TI-STN-03-01-02는 노출 개수 10에 맞춰 목록을 10행(1페이지)으로 줄이고 Pagination 2페이지 / 요건 9 Standby 표는 Plate마다 카드 모양이라, 카드 첫 칸(Plate n)에도 다른 칸처럼 이름표 「Plate」를 둠
+- 규칙에 없어 판단한 곳(3단계 그리기): 노출 개수 Dropdown 너비 130 → 80(값이 10으로 짧아짐, 너비는 배치가 정하지 않은 요소라 판단) / 라벨을 오른쪽에 두면 제목 · 행 화살표 · Pagination 버튼을 가리는 곳(TI-STN-03-01-01 #5 · TI-STN-03-01-02-01-V · M · LI-STN-03-01-02-01 · TI-STN-03-02 #5-6 · LI-STN-03-02 #4-5 · TI-STN-03-02-01 #5)은 번호 표시 왼쪽에 둠 / 케이스 조각에도 같은 요소가 있는 곳(TI-STN-03-02 · LI-STN-03-02 Case 1, TI-STN-03-01-02-01-M Case 2 · 3)은 함께 고치고 목록 문구 끝에 「… Case n에도 반영」
+- 원본과 다른 곳(고치지 않음, 요건 밖): TI-STN-03-01-02-01-M No. 5 rpm 입력 칸 단위가 (ºC) · No. 4 Heating Temp. 입력 칸 단위 (ºC) 괄호 표기 · Case 1 설명 e.g) 줄이 빨간 글 · Case 1 설명 머리 줄 대소문자(Process number | Process name)가 화면 MD와 다름 / LI-STN-03-01 LNB가 Sub menu로 보이고 Protocol Setting이 선택되지 않음
 
 ## 질문 대기
 
@@ -324,6 +329,7 @@ started: 2026-12-11
 | 2 | 2026-12-11 | 2단계 · 절차 6 (1) | POL-TST-007 규칙 1 · 4 쓰지 않는 Plate 이름: Plate 5만 N/A / Plate 5 · 7 모두 N/A / 논의 중으로 둠 | TI-STN-03-02-02-V · M · LI-STN-03-02-02 · DS-0065 | | 「이거 'Not used'로 확정해줘」 — Plate 5 · 7 모두 Not used (DS-0065 결정, 요건 11 바뀜) (2026-12-11) |
 | 3 | 2026-12-11 | 2단계 · 절차 6 (예외) | 목록 · Popup 개수 줄: 이 화면들만 UI 모양 / Common UX를 UI 모양으로 바꿈 / 지금 그대로 | 요건 2 · COMM-5-g · LID-EVT-044 | 정하지 않음 (3단계 전) | 이 화면들만 UI 모양 (Common UX는 그대로, 변경 확인 C2) (2026-12-11) |
 | 4 | 2026-12-11 | 2단계 · 절차 6 (넘어갈지) | 3단계로 넘어갈까요? | | | 넘어감 (2026-12-11) |
+| 5 | 2026-12-14 | 4단계 · 절차 6 (요청 철회) | (요청자가 먼저 알림) Workbench R033 「요청 철회, 관련 항목 이전 버전으로」 | 요건 1 ~ 11 | | 요청 전체를 반영하지 않음 — 원본을 되돌리고 닫음 (2026-12-14) |
 
 ## 이 작업의 논의 대상
 

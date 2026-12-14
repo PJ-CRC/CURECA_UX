@@ -92,6 +92,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
   - 현재 선택된 모든 <span style="color:red">Sample</span>을 <span style="color:red">Unselected</span> 상태로 일괄 변경
 
 **3  Plate 내 Samples 리스트**
+- <span style="color:red">제목 : Selected Plate Info</span>
 - 정의
   - Plate에서 Selected 상태인 Sample 정보 리스트
   - Selected 상태인 <span style="color:red">Sample이</span> 없을 경우 하위 문구 노출
@@ -117,6 +118,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
   - 상위 Sample <span style="color:red">Sample Type</span> 정보
 - STAT
   - 선택된 <span style="color:red">Sample</span>의 응급 여/부 상태 정보
+- <span style="color:red">Details</span>
+  - <span style="color:red">클릭 시 [LI-SPT-01] Samples의 해당 Sample 정보로 이동</span>
 
 **4  [X] 버튼**
 - 클릭 시, 상세 정보 닫힘 (리스트 노출)
@@ -258,6 +261,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=51
 | Sample ID | 화면 3-1 | LID-RUN-019 |
 | Product | 화면 3-1 | LID-RUN-023 |
 | Sample Type | 화면 3-1 | LID-STN-023 |
+| Details | 화면 3-1 · 케이스 Case 2 · 케이스 Case 3 | LID-STN-012 |
+| Selected Plate Info | 화면 3 | LID-SPT-029 |
 | RP1 | 화면 3 · 케이스 Case 2 · 케이스 Case 3 | LID-SPT-047 |
 | RP2 | 화면 3 · 케이스 Case 2 | LID-SPT-048 |
 | RP3 | 화면 3 · 케이스 Case 2 | LID-SPT-049 |

@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-183938",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T18:39:38+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Profile / Information Ⓛ / Ⓣ",
+  "frame": "TI-TMG-01 Complete",
+  "nodeId": "13312:20894",
+  "type": "",
+  "text": "Run Report UI 화면 문구를 Tobe · 언어셋에 맞춤",
+  "note": "UI 작업방 「Profile / Information Ⓛ / Ⓣ」 Run Report 2.1 2차 영역 UI 화면 (목록 1920 2개 · 1280 3개, 리포트 A4 9장), 54곳\n- 목록 검색 칸 안내 Enter Report ID, Batch ID, Run By → Report ID, Batch ID, Run By (LID-INF-015)\n- End Status Not tested → Not Tested (LID-DAS-019)\n- 리포트: REPORT ID → Report ID, 영역 타이틀 번호(1. 2. 3.) 뺌, (Total/Processed) → (Total / Processed), No → No., 품목 예시 GI-V, GI-B1, GI-B2, GI-P / STI-12, High-throughoutput → High-throughput Extraction, Universal PCR(1) → Universal PCR (1), Run-time (h) → Run-time(h)\n- Instrument Events는 UI에 이미 ( Error · Warning ) 범례가 따로 있어 그대로",
+  "shot": ""
+}

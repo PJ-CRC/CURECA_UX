@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-093816",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T09:38:16+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Dashboard_tobe",
+  "frame": "LI-DAS",
+  "nodeId": "4385:163",
+  "type": "",
+  "text": "디스크립션을 화면 MD에 맞춤",
+  "note": "디스크립션 5 Instrument Status에 「줄 머리글(Status · Door Status · Event) 없이 아이콘으로 구분 (UI 화면과 같음)」, 「공통 UX 참고 : COMM-5-j (Dot Label · Icon Label)」 줄 채움, 장비 모듈 상태 줄 끝 「(줄 머리글 없음)」 뺌\n근거: 화면 MD (12-11 MD에 넣은 줄을 Frame 1에 옮김)",
+  "shot": "shots/brex-01_20261214-093816.jpg"
+}

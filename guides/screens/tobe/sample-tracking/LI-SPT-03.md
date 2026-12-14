@@ -90,8 +90,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 **2-1  리스트 노출 항목**
 - Plate ID
   - PCR Setup 단계에서 찍힌 PCR Plate 정보
-- <span style="color:red">Product</span>(Total / STAT)
-  - 상위 Plate에 분주된 <span style="color:red">Product</span> 단위 개수 및 <span style="color:red">STAT</span> 개수
+- <span style="color:red">Sample</span>(Total / STAT)
+  - 상위 Plate에 분주된 <span style="color:red">Sample</span> 단위 개수 및 <span style="color:red">STAT</span> 개수
 - Progress
   - 전체 검사 프로세스 대비 단계별 진행 현황 정보
   - 상태 값 : COMM-4-a
@@ -102,6 +102,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
   - <span style="color:red">PCR Setup Module이 PCR Plate를 넘겨받아 그 Barcode를 읽은 시점</span>
 - End Date/Time
   - <span style="color:red">PCR 단계 작업이 끝나 PCR Plate가 Universal PCR Module에서 나온 시점</span>
+- <span style="color:red">Details</span>
+  - <span style="color:red">클릭 시 Plate 상세 노출 : LI-SPT-03-01</span>
 - 정책 참고 : POL-SMP-002, POL-SMP-005, POL-SMP-010
 
 **2-2  Progress 상태 정보(Tooltip)**
@@ -141,7 +143,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | 1-2 | Status 선택값 | All | 기존 원본 (asis LI-SPT-03 `3543:270296`) |
 | 1-3 | Date 일자 유형 · 기간 | Start Date / 2026-03-05 ~ 2026-03-11 | 기존 원본 (같은 곳) |
 | 2 | Items | 486 | 기존 원본 (같은 곳) |
-| 2 | Plate 리스트 10행 | 기존 원본 10행 / Plate ID PL0006001 ~ PL0006010 (1 ~ 10행 차례로), 1행 Product Total 88 · STAT 13 | 기존 원본 (같은 곳 리스트 행: Product 값 · Progress · Status · 일시는 그대로. 단 1행 Product Total은 Details Plate Info와 같은 Plate라 87 → 88 (C31), 1행 STAT도 Plate Info와 같게 21 → 13 (Q4의 답 · C32)). Plate ID는 반영 대기 TI-SPT-03-R03 값을 L도 같게(뒤 단계용 확인 항목 7). 행 수 = Common UX COMM-5-g Type 1 노출 개수 10(L-IOS 고정). Status는 `glossary/status-values.csv` Plate 상태 |
+| 2 | Plate 리스트 10행 | 기존 원본 10행 / Plate ID PL0006001 ~ PL0006010 (1 ~ 10행 차례로), 1행 Sample Total 88 · STAT 13 | 기존 원본 (같은 곳 리스트 행: Product 값 · Progress · Status · 일시는 그대로. 단 1행 Product Total은 Details Plate Info와 같은 Plate라 87 → 88 (C31), 1행 STAT도 Plate Info와 같게 21 → 13 (Q4의 답 · C32)). Plate ID는 반영 대기 TI-SPT-03-R03 값을 L도 같게(뒤 단계용 확인 항목 7). 행 수 = Common UX COMM-5-g Type 1 노출 개수 10(L-IOS 고정). Status는 `glossary/status-values.csv` Plate 상태 |
 | 4 | 페이지네이션 | 1 ~ 10 | 기존 원본 (같은 곳 `Page number`) |
 
 ## 화면 표기 글자
@@ -166,15 +168,16 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Choose where you want to save your file. | 디스크립션 3 (COMM-5-m(2/4) Popup 서브 문구, 반영 대기 LI-SPT-03-R07) | LID-TMG-019 |
 | Select Export Destination | 디스크립션 3 (COMM-5-m(2/4) Popup 타이틀) | LID-TMG-018 |
 | USB Drive | 디스크립션 3 (COMM-5-m(2/4) Popup 옵션) | LID-TMG-014 |
-| Saves to the connected USB drive | 디스크립션 3 (COMM-5-m(2/4) Popup USB Drive 옵션 설명) | LID-TMG-020 |
+| Saves to the connected USB drive. | 디스크립션 3 (COMM-5-m(2/4) Popup USB Drive 옵션 설명) | LID-TMG-020 |
 | Configured Drive | 디스크립션 3 (COMM-5-m(2/4) Popup 옵션) | LID-TMG-016 |
-| Saves to the path set in System Settings | 디스크립션 3 (COMM-5-m(2/4) Popup Configured Drive 옵션 설명) | LID-TMG-021 |
-| Product | 화면 2-1 | LID-RUN-023 |
+| Saves to the path set in System Settings. | 디스크립션 3 (COMM-5-m(2/4) Popup Configured Drive 옵션 설명) | LID-TMG-021 |
+| Sample | 화면 2-1 | LID-SPT-022 |
 | Total | 화면 2-1 | LID-SPT-023 |
 | STAT | 화면 2-1 | LID-RUN-024 |
 | Progress | 화면 2-1 | LID-SPT-003 |
 | Start Date/Time | 화면 2-1 | LID-TMG-004 |
 | End Date/Time | 화면 2-1 | LID-TMG-005 |
+| Details | 화면 2-1 | LID-STN-012 |
 | Progress Status | 케이스 Case 1 | LID-SPT-004 |
 | PCR Setup | 케이스 Case 1 | LID-SPT-026 |
 | Plate Sealing | 케이스 Case 1 | LID-SPT-032 |
