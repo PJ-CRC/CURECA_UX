@@ -42,6 +42,9 @@
 | [Dashboard](db/dashboard.md) | 54 | 45 | 9 | DAS |
 | [Dashboard (All)](db/dashboard-all.md) | 47 | 47 | 0 | DAS |
 | [Material Setup](db/material-setup.md) | 419 | 390 | 29 | IVT, MAS |
+| [Alert / Confirm / Toast](db/alert.md) | 247 | 247 | 0 | ALT (ref 29줄은 원래 메뉴 ID) |
+
+- `db/alert.md`(2026-12-14, R037): Alert · Confirm · Toast와 MS Alert · Confirm · Toast(`alert/` 카탈로그 = Figma 「Alert / Confirm」 페이지)의 제목 · 부제 · 버튼 글자. 이 파일만 CID 칸에 화면 CID 대신 카탈로그 번호(`Alert_001` 등)를 적습니다(부르는 화면은 카탈로그 「사용 화면」 칸).
 
 ## 칸
 
