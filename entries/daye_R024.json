@@ -2,8 +2,8 @@
   "id": "daye_R024",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-14T10:16:17+09:00",
+  "status": "진행 중",
+  "at": "2026-12-14T10:16:38+09:00",
   "createdAt": "2026-12-11T13:11:35+09:00",
   "by": "정다예",
   "doneBy": "Claude",
@@ -18,21 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "작업 진행해줘",
-  "note": "케이스 3 · 4단계 · 20261211-정다예-sa-test-analytics — 요청하신 대로 케이스 프레임의 화면 조각(지금은 asis 화면 축소본)을 새로 그린 화면 기준으로 바꿉니다. 작업 페이지가 Common UX라 tobe로 바꿔 주셔야 그릴 수 있습니다.\n\n**[함께 해 주실 것]**\n- Workbench 작업 페이지를 **SA_Test Analytics_tobe(작업중)**으로 바꿔 주세요.\n\n**[할 일]**\n- 바꿀 조각 7개: TI-STA-01/Case Case 1 (Tooltip) · Case 2 (로딩 중) · Case 3-1 · 3-2 (Legend 전체 해제, Chart · Table), TI-STA-02/Case Case 1, TI-STA-03/Case Case 1, TI-STA-04/Case Case 1.\n- 조각마다 새 기획 프레임 화면(LNB · 패널 · 번호 표시 빼고)을 같은 크기로 줄여 넣고, 새 화면에 없는 요소(차트 Tooltip · 호버 선 · 로딩 표시 · 안내 문구)는 기존 조각 것을 그대로 옮깁니다.\n- 이미 새 컴포넌트로 그린 Legend 조각과 오른쪽 큰 Tooltip은 그대로 둡니다.\n- 작업 기록 변경 확인 C42에 적어 두었습니다(요청자 지시, 업데이트 메모 -).\n\n작업 기준: basis 2026-12-11 13:12 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "note": "4단계 — 케이스 프레임 화면 조각 새 화면 기준으로 다시 그림 (C42)\n\n작업 기준: basis 2026-12-11 13:12 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 CURECA 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "q": "작업 페이지를 tobe로 바꾼 뒤 알려 주세요",
-    "options": [
-      {
-        "label": "바꿨음"
-      }
-    ],
-    "free": true
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-11T13:21:36+09:00",
