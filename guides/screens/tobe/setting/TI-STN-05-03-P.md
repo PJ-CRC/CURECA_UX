@@ -264,7 +264,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
     - <span style="color:red">내용 : The password has been successfully updated.</span>
   - <span style="color:red">안내 상자 (Notice)</span>
     - <span style="color:red">제목 : Email Delivery Failed</span>
-    - <span style="color:red">내용 : The temporary password email could not be sent. Please copy the password below and deliver it to the user manually.</span>
+    - <span style="color:red">내용 : The password has been successfully updated, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually.</span>
 - <span style="color:red">2. 임시 비밀번호 노출 필드 · 2-1. Copy Icon · 2-2. Password 전달 안내 문구 · 3. [OK] 버튼 : 1-2와 같음</span>
 
 ### Case 3. Service 계정 상세
@@ -337,4 +337,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Copied! | 케이스 Case 2 1-2 | LID-STN-103 |
 | The password has been successfully updated. | 케이스 Case 2 1-3 | LID-STN-500 |
 | Email Delivery Failed | 케이스 Case 2 1-3 | LID-STN-288 |
-| The temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 2 1-3 | LID-STN-501 |
+| The password has been successfully updated, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 2 1-3 | LID-STN-302 |

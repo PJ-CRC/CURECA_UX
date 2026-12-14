@@ -104,7 +104,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
     - <span style="color:red">내용 : The new account has been successfully created.</span>
   - <span style="color:red">안내 상자 (Notice)</span>
     - <span style="color:red">제목 : Email Delivery Failed</span>
-    - <span style="color:red">내용 : The temporary password email could not be sent. Please copy the password below and deliver it to the user manually.</span>
+    - <span style="color:red">내용 : The user account has been successfully created, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually.</span>
 - <span style="color:red">2. 임시 비밀번호 노출 필드 · 2-1. Copy Icon · 2-2. Password 전달 안내 문구 · 3. [OK] 버튼 · 4. [X] 버튼 : 1-2와 같음</span>
 
 ## Alert · Confirm · Toast
@@ -120,7 +120,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | 2 | 버튼 | OK | 기존 원본 (`3543:580928`) |
 | Case 1-1 | Popup | Account Created Successfully / The user account has been successfully created, and the temporary password has been sent to the registered email address. / OK | 기존 원본 케이스 (`3543:580489` Case 1) |
 | Case 1-2 | Popup | Account Created / The new account has been successfully created. Please copy the generated password and deliver it to the user manually. / Password / alks7j5d3lf / Copied! / Once this window is closed, the temporary password cannot be displayed again. / OK | 기존 원본 케이스 (`3543:580489` Case 1) |
-| Case 1-3 | Popup | Account Created / The new account has been successfully created. / Email Delivery Failed / The temporary password email could not be sent. Please copy the password below and deliver it to the user manually. / Password / alks7j5d3lf / Once this window is closed, the temporary password cannot be displayed again. / OK | 기존 원본 케이스 (`3543:580489` Case 1) |
+| Case 1-3 | Popup | Account Created / The new account has been successfully created. / Email Delivery Failed / The user account has been successfully created, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. / Password / alks7j5d3lf / Once this window is closed, the temporary password cannot be displayed again. / OK | 기존 원본 케이스 (`3543:580489` Case 1) |
 
 ## 화면 표기 글자
 
@@ -136,4 +136,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=54
 | Copied! | 케이스 Case 1-2 | LID-STN-103 |
 | The new account has been successfully created. | 케이스 Case 1-3 | LID-STN-499 |
 | Email Delivery Failed | 케이스 Case 1-3 | LID-STN-288 |
-| The temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 1-3 | LID-STN-501 |
+| The user account has been successfully created, but the temporary password email could not be sent. Please copy the password below and deliver it to the user manually. | 케이스 Case 1-3 | LID-STN-289 |
