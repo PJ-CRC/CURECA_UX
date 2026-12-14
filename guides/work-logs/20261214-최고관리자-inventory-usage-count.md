@@ -205,5 +205,19 @@ started: 2026-12-14
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: LI-IVT-06-T-R08 (Alert_054 · Alert_053 메인 마침표) · LI-IVT-06-T-R09 (Module-Unit 라벨 뺌)
+- 고친 카탈로그 줄: 없음 (Alert 카탈로그 글자는 이미 마침표 있음 - 화면 · 언어셋만 맞춤)
+
+**5단계 최종 확인 · 정보 업데이트 (2026-12-14)**
+
+| 항목 | 결과 |
+| --- | --- |
+| 이 작업의 논의 대상 | 없음 (`work`에 이 작업 기록 이름이 적힌 논의 대상 없음) |
+| CID · IA | 해당 없음 (새 CID · 바뀐 IA 내용 없음) |
+| User Type · L-IOS Client Mode | 해당 없음 (TI-IVT-06-T `user_type` Service · Admin · User = permission-matrix Inventory All O O O, T-IOS라 client_mode 없음) |
+| 반영 대기 | TI-IVT-06-T-R01 `반영 완료 (2026-12-14)` → closed.md / 새로 만듦 LI-IVT-06-T-R08 · R09 (영향 화면) |
+| 정책 | 해당 없음 (결정된 논의 대상 없음) |
+| 언어셋 | 변경 2 (LID-IVT-152 · 154 마침표) · 제거 2 (LID-IVT-151 CID에서 TI-IVT-06-T 뺌, LID-IVT-150 이미 삭제) → language-set/db/inventory.md · history.md 반영 |
+| 화면 변경 이력 | screen-history.md 2.1.18 · TI-IVT-06-T 한 줄 (C1 · C2 · C3) |
+| Alert / Confirm 페이지 | 해당 없음 (고친 카탈로그 줄 없음) |
+| 끝난 방식 | 반영 |
