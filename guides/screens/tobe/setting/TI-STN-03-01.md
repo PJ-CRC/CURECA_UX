@@ -6,8 +6,8 @@ title: Pre-Treatment Protocol
 path: Protocol Setting > Pre-Treatment Protocol
 type: Page
 version: 2.0
-date: 2026.06.15
-author: BREX
+date: 2026.12.14
+author: 하승현
 client_mode: []
 user_type: [Service, Admin]
 policies: [POL-TST-006]
@@ -60,13 +60,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 **3  Items 개수**
 - 정의 : Pre-Treatment Protocol 모든 항목 개수 총합 출력
-- <span style="color:red">최대 개수 : 제한 없음</span>
+- <span style="color:red">표기 : {노출 개수} of {전체 개수} Items (예: 10 of 1,000 Items), 검색 조건 변경 시 즉시 업데이트</span>
+- 최대 개수 : 제한 없음
 - 공통 UX 참고 : COMM-5-g
 
 **3-1  노출 개수(Dropdown)**
-- Default : 10 items
+- <span style="color:red">정의 : (3) Items 개수 앞, 같은 줄에 노출</span>
+- Default : <span style="color:red">10</span>
 - 드롭다운 리스트 항목
-  - 10 items, 30 items, 50 items, 100 items
+  - <span style="color:red">10, 30, 50, 100</span>
 - 공통 UX 참고 : COMM-5-g
 
 **4  [Edit] 버튼**
@@ -119,6 +121,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 케이스 참고 : TI-STN-03-01/Case > Case 3
 
 **5-6  상세 화면 이동 버튼**
+- <span style="color:red">정의 : 컬럼 머리에 Details 노출, 행마다 상세 화면 이동 버튼 노출</span>
 - 동작
   - 선택 시 [TI-STN-03-01-02] 화면으로 이동
 
