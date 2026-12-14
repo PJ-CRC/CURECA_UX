@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 화면설계 R014 반영 (2026-11-30). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). 행 117개, 사용 95개 · 삭제 22개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003). 화면설계 R014 반영 (2026-11-30). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). Tobe · UI 대조 확정 (2026-12-14). 행 117개, 사용 92개 · 삭제 25개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -50,10 +50,10 @@
 | LID-INS-015 |  | 사용 | 법인 검토 완료 | T/L | title | Module List | 모듈 목록 | Modulliste | Lista de Módulos | Lista de Módulos | Elenco Moduli | Liste des modules |  | 영역 타이틀 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-051 |  | 사용 | AI 번역 | T/L | txt | All Modules | 전체 모듈 | Alle Module | Todos Módulos | Todos los módulos | Tutti i Moduli | Tous les modules |  | 옵션 선택 값 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-EVT-012 | ref | 사용 | 법인 검토 완료 | T/L | txt | Module | 모듈 | Modul | Módulo | Módulo | Modulo | Module |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T |
-| LID-INS-016 |  | 사용 | 법인 검토 완료 | T/L | txt | Status | 상태 | Status | Estado | Estado | Stato | État |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T / TI-INS-01-T / LI-INS-01-T |
+| LID-INS-016 |  | 사용 | 법인 검토 완료 | T/L | txt | Status | 상태 | Status | Estado | Estado | Stato | État |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-017 |  | 사용 | 법인 검토 완료 | T/L | txt | Run-time(h) | 가동 시간(h) | Laufzeit (h) | Tempo de Execução (h) | Tiempo de Ejecución (h) | Tempo di Esecuzione (h) | Temps de fonctionnement (h) |  | 테이블 컬럼 값 | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-INS-018 |  | 사용 | 법인 검토 완료 | T/L | txt | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T / TI-INS-01-T / LI-INS-01-T |
-| LID-INS-019 |  | 사용 | 법인 검토 완료 | T/L | txt | Error Rate | 오류율 | Fehlerrate | Taxa de Erro | Tasa de Error | Tasso di Errore | Taux d'erreur |  | 테이블 컬럼 값 | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
+| LID-INS-019 |  | 사용 | 법인 검토 완료 | T/L | txt | Error Rate | 오류율 | Fehlerrate | Taxa de Erro | Tasa de Error | Tasso di Errore | Taux d'erreur |  | 테이블 컬럼 값 · 오른쪽 상세 모듈 이름 아래 (UI 기준) | Instrument | TI-INS-02-T / LI-INS-02-T / TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-INS-020 |  | 사용 | 법인 검토 완료 | T/L | txt | Device | 장비 | Gerät | Dispositivo | Dispositivo | Dispositivo | Appareil |  | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-EVT-013 | ref | 사용 | 법인 검토 완료 | T/L | txt | Unit | 유닛 | Einheit | Unidade | Unidad | Unità | Unité |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-021 |  | 사용 | 법인 검토 완료 | T/L | txt | Storage | - | Lager | Armazenamento | Almacenamiento | Deposito | Stockage |  | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
@@ -94,7 +94,7 @@
 | LID-SPT-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | PCR Setup | - | - | - | - | - | - | LID-COM-TRM-003 |  | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T / TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-SPT-032 | ref | 사용 | 법인 검토 완료 | T/L | txt | Plate Sealing | - | - | - | - | - | - | LID-COM-TRM-004 |  | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T / TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-EVT-053 | ref | 사용 | 법인 검토 완료 | T/L | txt | Universal PCR | - | - | - | - | - | - | LID-COM-TRM-014 |  | Instrument | TI-INS-01-T / LI-INS-01-T / LI-INS-01-P / TI-INS-02-T / LI-INS-02-T / TI-INS-02-01-P / LI-INS-02-01-P |
-| LID-RUN-009 | ref | 사용 | 법인 검토 완료 | T/L | title | Door Status | 도어 상태 | Door-Status | Estado da Door | Estado de la Door | Stato Door | État de la Door. |  |  | Instrument | TI-INS-01-T / LI-INS-01-T |
+| LID-RUN-009 | ref | 삭제 | 법인 검토 완료 | T/L | title | Door Status | 도어 상태 | Door-Status | Estado da Door | Estado de la Door | Stato Door | État de la Door. |  | Overview 표 행 이름 (UI 기준 행 이름 없음) | Instrument | TI-INS-01-T / LI-INS-01-T |
 | LID-IVT-066 | ref | 사용 | 법인 검토 완료 | T/L | txt | Waste Bin | - | - | - | - | - | - | LID-COM-TRM-045 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-IVT-069 | ref | 사용 | 법인 검토 완료 | T/L | txt | Tip Waste Bin (Upper) | - | - | - | - | - | - | LID-COM-TRM-048 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-IVT-116 | ref | 사용 | 법인 검토 완료 | T/L | txt | Liquid Waste Bottle (Upper) | - | - | - | - | - | - | LID-COM-TRM-052 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
@@ -115,10 +115,10 @@
 | LID-INS-057 |  | 사용 | 법인 검토 완료 | T/L | txt | Film Waste Bin (Lower) |  | - | - | - | - | - | LID-COM-TRM-051 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-058 |  | 사용 | 법인 검토 완료 | T | txt | Sealer |  | - | - | - | - | - | LID-COM-TRM-028 |  | Instrument | TI-INS-02-01-P |
 | LID-INS-059 |  | 사용 | AI 번역 | L | txt | Unlock the door? |  | Door entsperren? | Destravar a door? | ¿Desbloquear la door? | Sbloccare la door? | Déverrouiller la door ? |  |  | Instrument | LI-INS-01-P |
-| LID-INS-060 |  | 사용 | AI 번역 | T/L | btn | View All |  | Alle anzeigen | Ver tudo | Ver todo | Visualizza tutto | Tout afficher |  |  | Instrument | TI-INS-01-T / LI-INS-01-T |
+| LID-INS-060 |  | 삭제 | AI 번역 | T/L | btn | View All |  | Alle anzeigen | Ver tudo | Ver todo | Visualizza tutto | Tout afficher |  | UI 기준 버튼 대신 + 아이콘 | Instrument | TI-INS-01-T / LI-INS-01-T |
 | LID-INS-061 |  | 사용 | AI 번역 | L | txt | Door (Left) |  | - | - | - | - | - | LID-COM-TRM-229 | 디바이스 Door | Instrument | LI-INS-01-P |
 | LID-INS-062 |  | 사용 | AI 번역 | L | txt | Door (Right) |  | - | - | - | - | - | LID-COM-TRM-230 | 디바이스 Door | Instrument | LI-INS-01-P |
-| LID-INS-063 |  | 사용 | AI 번역 | T/L | txt | Lock Status |  | Sperrstatus | Estado de Bloqueio | Estado de Bloqueo | Stato Blocco | État de verrouillage |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-INS-063 |  | 삭제 | AI 번역 | T/L | txt | Lock Status |  | Sperrstatus | Estado de Bloqueio | Estado de Bloqueo | Stato Blocco | État de verrouillage |  | Door 표 머리글 (UI 기준 머리글 없음) | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-064 |  | 사용 | AI 번역 | T/L | txt | Current Temp. |  | Aktuelle Temp. | Temp. Atual | Temp. Actual | Temp. Attuale | Temp. actuelle |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-065 |  | 사용 | AI 번역 | L | txt | Please close the door. |  | Bitte schließen Sie die Door. | Feche a door. | Cierre la door. | Chiudi la door. | Veuillez fermer la door. |  |  | Instrument | LI-INS-01-P |
 | LID-INS-066 |  | 사용 | AI 번역 | L | txt | The door is open. |  | Die Door ist offen. | A door está aberta. | La door está abierta. | La door è aperta. | La door est ouverte. |  |  | Instrument | LI-INS-01-P |

@@ -4177,3 +4177,9 @@
 | 2026-12-13 |  | ref: LID-STN-070 | Profile | TI-CPW-01-P | 변경 (사용 → 삭제) | On |  | Profile Tobe · UI 문구 대조 확정 5번: 라디오 → 토글로 바뀌어 On 글자 없음 (UI 기준) | Claude (정다예 요청) |
 | 2026-12-13 |  | ref: LID-STN-071 | Profile | TI-CPW-01-P | 변경 (사용 → 삭제) | Off |  | Profile Tobe · UI 문구 대조 확정 5번: 라디오 → 토글로 바뀌어 Off 글자 없음 (UI 기준) | Claude (정다예 요청) |
 | 2026-12-14 |  | LID-EVT-026 | Event History | TI-EVT-01-P / LI-EVT-01-P | 추가 |  | Back to list | Event History UI ↔ UX 점검 (상세 팝업 Back to list 버튼 살림, 요청자 결정) · 삭제 줄을 다시 씀 | Claude (서보경 요청) |
+| 2026-12-14 |  | ref: LID-EVT-039 | Inventory | TI-IVT-03-T-P / TI-IVT-04-T-P | 삭제 | Close |  | Tobe · UI 대조 확정 (2026-12-14): 재고 상세 팝업에 Close 버튼 없음 (X만), UI 기준 | Claude (최고관리자 요청) |
+| 2026-12-14 |  | LID-IVT-150 | Inventory | TI-IVT-06-T / LI-IVT-06-T | 삭제 | Module-Unit |  | Tobe · UI 대조 확정 (2026-12-14): Usage History 검색 줄 라벨 없음, UI 기준 | Claude (최고관리자 요청) |
+| 2026-12-14 |  | ref: LID-RUN-009 | Instrument | TI-INS-01-T / LI-INS-01-T | 삭제 | Door Status |  | Tobe · UI 대조 확정 (2026-12-14): Overview 표 행 이름 없음, UI 기준 | Claude (최고관리자 요청) |
+| 2026-12-14 |  | LID-INS-060 | Instrument | TI-INS-01-T / LI-INS-01-T | 삭제 | View All |  | Tobe · UI 대조 확정 (2026-12-14): 장비 그림 버튼 대신 + 아이콘, UI 기준 | Claude (최고관리자 요청) |
+| 2026-12-14 |  | LID-INS-063 | Instrument | TI-INS-02-T / LI-INS-02-T | 삭제 | Lock Status |  | Tobe · UI 대조 확정 (2026-12-14): 오른쪽 상세 Door 표 머리글 없음, UI 기준 | Claude (최고관리자 요청) |
+| 2026-12-14 |  | LID-INS-019 | Instrument | TI-INS-02-T / LI-INS-02-T | 재사용 추가 |  | Error Rate | Tobe · UI 대조 확정 (2026-12-14): 오른쪽 상세 모듈 이름 아래 Error Rate, UI 기준 | Claude (최고관리자 요청) |

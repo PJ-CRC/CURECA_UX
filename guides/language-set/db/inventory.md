@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), Inventory T-IOS 다시 그리기 반영 (2026-11-27, R009). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). Fill Level 다시 씀 · Prev 추가 (2026-12-11, Tobe · UI 대조). 행 226개, 사용 197개 · 삭제 29개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), Inventory T-IOS 다시 그리기 반영 (2026-11-27, R009). 클라이언트 수정 표기 내역 반영 (2026-12-10, J204). Fill Level 다시 씀 · Prev 추가 (2026-12-11, Tobe · UI 대조). Tobe · UI 대조 확정 (2026-12-14). 행 226개, 사용 195개 · 삭제 31개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -71,7 +71,7 @@
 | LID-SPT-018 | ref | 사용 | 법인 검토 완료 | T/L | txt | Barcode | 바코드 | Barcode | Código de Barras | Código de Barras | Codice a Barre | Code-barres |  | 바코드 컬럼·플레이스홀더 | Inventory | TI-IVT-03-T-P / LI-IVT-03-T-P / TI-IVT-04-T-P / LI-IVT-04-T-P / TI-IVT-06-T / LI-IVT-06-T |
 | LID-IVT-047 |  | 사용 | AI 번역 | T/L | txt | Location In Storage |  | Position im Speicher | Localização no armazenamento | Ubicación en el almacenamiento | Posizione nel deposito | Emplacement dans le stockage |  | Popup 컬럼 | Inventory | TI-IVT-03-T-P / LI-IVT-03-T-P / TI-IVT-04-T-P / LI-IVT-04-T-P |
 | LID-IVT-048 |  | 사용 | AI 번역 | T/L | txt | Inbound Date |  | Eingangsdatum | Data de Entrada | Fecha de Entrada | Data di Ingresso | Date d'entrée |  | Popup 컬럼 | Inventory | TI-IVT-03-T-P / LI-IVT-03-T-P / TI-IVT-04-T-P / LI-IVT-04-T-P |
-| LID-EVT-039 | ref | 사용 | 법인 검토 완료 | T/L | btn | Close | 닫기 | Schließen | Fechar | Cerrar | Chiudi | Fermer | LID-COM-BTN-009 | Popup 닫기 | Inventory | TI-IVT-03-T-P / TI-IVT-04-T-P |
+| LID-EVT-039 | ref | 삭제 | 법인 검토 완료 | T/L | btn | Close | 닫기 | Schließen | Fechar | Cerrar | Chiudi | Fermer | LID-COM-BTN-009 | 화면에 [Close] 버튼 없음 (X만), UI 기준 | Inventory | TI-IVT-03-T-P / TI-IVT-04-T-P |
 | LID-RUN-049 | ref | 사용 | AI 번역 | T/L | txt | Reagents Type |  | Reagenztyp | Tipo de reagentes | Tipo de reactivos | Tipo di reagenti | Type de réactifs |  | 공정별 필터 라벨 | Inventory | TI-IVT-04-T / LI-IVT-04-T |
 | LID-RUN-048 | ref | 사용 | AI 번역 | T/L | title | Pretreatment Reagents |  | Vorbehandlungsreagenzien | Reagentes de Pré-tratamento | Reactivos de Pretratamiento | Reagenti di Pretrattamento | Réactifs de prétraitement |  | 시약 카드 제목 | Inventory | TI-IVT-04-T / LI-IVT-04-T |
 | LID-RUN-058 | ref | 사용 | AI 번역 | T/L | txt | Expired reagents are discarded or returned unused, depending on the instrument. |  | Abgelaufene Reagenzien werden je nach Gerät verworfen oder unbenutzt zurückgegeben. | Os reagentes expirados são descartados ou devolvidos sem utilização, dependendo do instrumento. | Los reactivos caducados se desechan o se devuelven sin usar, según el instrumento. | I reagenti scaduti vengono eliminati o restituiti inutilizzati, a seconda dello strumento. | Les réactifs expirés sont éliminés ou retournés inutilisés, selon l'instrument. |  | 유효기간 만료 안내 | Inventory | TI-IVT-04-T / LI-IVT-04-T |
@@ -208,7 +208,7 @@
 | LID-IVT-134 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} rack) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-135 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} sets) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-136 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} socket) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-03-T / LI-IVT-02-T / LI-IVT-03-T |
-| LID-IVT-137 |  | 사용 | AI 번역 | T/L | title | Item Details |  | Artikeldetails | Detalhes do item | Detalles del artículo | Dettagli articolo | Détails de l'article |  | Popup 제목 / 버튼 | Inventory | TI-IVT-03-T / TI-IVT-03-T-P / TI-IVT-04-T / TI-IVT-04-T-P / LI-IVT-03-T / LI-IVT-04-T |
+| LID-IVT-137 |  | 사용 | AI 번역 | T/L | title | Item Details |  | Artikeldetails | Detalhes do item | Detalles del artículo | Dettagli articolo | Détails de l'article |  | Popup 제목 / 버튼 | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T |
 | LID-IVT-138 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} sockets) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / LI-IVT-03-T |
 | LID-IVT-139 |  | 사용 | AI 번역 | T/L | txt | {n} DWPs |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T |
 | LID-IVT-140 |  | 사용 | AI 번역 | T/L | txt | {n} racks |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / LI-IVT-03-T |
@@ -221,7 +221,7 @@
 | LID-IVT-147 |  | 사용 | AI 번역 | T/L | txt | Waste Bin (Upper) |  | - | - | - | - | - |  | Unit 이름 | Inventory | TI-IVT-05-T / LI-IVT-05-T |
 | LID-IVT-148 |  | 사용 | AI 번역 | T/L | txt | Waste Bin (Lower) |  | - | - | - | - | - |  | Unit 이름 | Inventory | TI-IVT-05-T / LI-IVT-05-T |
 | LID-IVT-149 |  | 사용 | AI 번역 | T/L | txt | {n}% |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-05-T / LI-IVT-05-T |
-| LID-IVT-150 |  | 사용 | AI 번역 | T/L | txt | Module-Unit |  | Modul-Einheit | Módulo-Unidade | Módulo-Unidad | Modulo-Unità | Module-Unité |  | 검색 조건 라벨 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
+| LID-IVT-150 |  | 삭제 | AI 번역 | T/L | txt | Module-Unit |  | Modul-Einheit | Módulo-Unidade | Módulo-Unidad | Modulo-Unità | Module-Unité |  | 검색 조건 라벨 (UI 기준 라벨 없이 Placeholder만) | Inventory | TI-IVT-06-T / LI-IVT-06-T |
 | LID-IVT-151 |  | 사용 | AI 번역 | T/L | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Inventory | TI-IVT-06-T / LI-IVT-06-T |
 | LID-IVT-152 |  | 사용 | AI 번역 | T/L | title | No data to export |  | Keine Daten zum Exportieren | Sem dados para exportar | No hay datos para exportar | Nessun dato da esportare | Aucune donnée à exporter |  | Alert_054 제목 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
 | LID-IVT-153 |  | 사용 | AI 번역 | T/L | alt-txt | There is no data in the list to export. |  | Die Liste enthält keine Daten zum Exportieren. | Não existem dados na lista para exportar. | No hay datos en la lista para exportar. | Non ci sono dati nell'elenco da esportare. | Il n'y a aucune donnée à exporter dans la liste. |  | Alert_054 부제 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
