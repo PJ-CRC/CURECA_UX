@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-205247",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T20:52:47+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Event_tobe(완료) - 대조중",
+  "frame": "TI-STA-08-01 · TI-STA-08-02",
+  "nodeId": "5696:17029",
+  "type": "",
+  "text": "SA Event Tobe · UI 문구 대조 반영",
+  "note": "UI 기준(단위 괄호 · 기간 한 칸 · 01/01 · Tooltip 요일 · Total 나눔)을 UX · MD에, UX 기준(Select All · Module 번호 띄어쓰기 · Dropdown 8개 · Default Sample Storage · Tooltip 예시 값)을 UI에 반영",
+  "shot": "shots/daye_20261214-205247.jpg"
+}
