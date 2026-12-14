@@ -206,4 +206,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Updated by | 화면 4 | LID-EVT-028 |
 | List | 화면 5 | LID-EVT-036 |
 | Back to list | 화면 7 | LID-EVT-026 |
-| {n}/{max} Characters | 케이스 Case 1-2 (n = 0, max = 300) | LID-EVT-035 |
+| Characters | 케이스 Case 1-2 (0 / 300 Characters의 Characters) | LID-EVT-035 |

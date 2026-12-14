@@ -44,7 +44,7 @@
 | LID-STN-146 | ref | 사용 | 법인 검토 완료 | T/L | txt | No. | 번호 | Nr. | N.º | N.º | N. | N° |  | Socket Type 하위 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-023 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample Type | 검체 유형 | Probentyp | Tipo de Amostra | Tipo de Muestra | Tipo di Campione | Type d'échantillon |  | 상세 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 | LID-EVT-033 | ref | 사용 | 법인 검토 완료 | T/L | txt | Notes | 메모 | Anmerkungen | Notas | Notas | Note | Notes |  | 상세 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
-| LID-EVT-035 | ref | 사용 | AI 번역 | T/L | txt | {n}/{max} Characters | 0/n자 | {n}/{max} Zeichen | {n}/{max} Caracteres | {n}/{max} Caracteres | {n}/{max} Caratteri | {n}/{max} caractères |  | 글자 수 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
+| LID-EVT-035 | ref | 사용 | AI 번역 | T/L | txt | Characters | 자 | Zeichen | Caracteres | Caracteres | Caratteri | caractères |  | 글자 수 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-019 | ref | 사용 | 법인 검토 완료 | T | btn | Delete | 삭제 | Löschen | Eliminar | Eliminar | Elimina | Supprimer | LID-COM-BTN-011 | 상세 삭제 버튼 | Tube Setting | TI-SVS-01-P |
 | LID-STN-041 | ref | 사용 | 법인 검토 완료 | T | btn | Modify | 수정 | Ändern | Modificar | Modificar | Modifica | Modifier | LID-COM-BTN-016 | 상세 수정 버튼 | Tube Setting | TI-SVS-01-P |
 | LID-STN-345 |  | 사용 | AI 번역 | T | txt | Enter name |  | Name eingeben | Insira o Nome | Introduzca el Nombre | Inserisci Nome | Saisissez le nom |  | 플레이스홀더 | Tube Setting | TI-SVS-01-P |
