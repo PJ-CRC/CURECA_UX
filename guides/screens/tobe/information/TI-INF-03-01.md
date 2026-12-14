@@ -24,7 +24,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 # TI-INF-03-01 Run Report
 
 - T/L 차이: T-IOS 단독 (IA에 L 짝 없음)
-- 호출하는 화면: [TI-INF-03-02] Run Report Detail ((2-2) [View] → 브라우저 새 탭)
+- 호출하는 화면: [TI-INF-03-02] Run Report Details ((2-2) [View] → 브라우저 새 탭)
 - 호출되는 곳: LNB > Information > Run Report
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -111,7 +111,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - 정의
   - 생성된 리포트 문서를 브라우저 내장 PDF 뷰어를 통해 열람할 수 있는 기능 버튼
 - 동작
-  - <span style="color:red">선택 시 브라우저 새 탭(_blank)으로 Run Report Detail 노출 : TI-INF-03-02</span>
+  - <span style="color:red">선택 시 브라우저 새 탭(_blank)으로 Run Report Details 노출 : TI-INF-03-02</span>
   - <span style="color:red">리포트 문서를 브라우저 내장 PDF 뷰어로 보여 줌</span>
 
 **2-3  [Download] 버튼**

@@ -3,7 +3,7 @@ cid: TI-STN-01-03
 pair_cid:
 tl_relation: 단독
 title: Comparison Simulation
-path: Policy Setting > Comparison Simulation
+path: Setting > Policy Setting > Comparison Simulation
 type: Popup
 version: 2.0
 date: 2026.06.15
@@ -55,6 +55,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 - 정책 참고 : POL-TST-004
 
 **3  Cost or TAT 우선순위 정보**
+- <span style="color:red">영역 제목 : Comparison</span>
 - 노출 항목
   - (1-1) 해당 일자에 진행한 Test 중 Cost or TAT 우선순위에 따른 정보 노출
   - <span style="color:red">해당 일자에 진행한 Test가 없으면 Total Cost · Total TAT 값 자리에 `-` 노출</span>
@@ -92,13 +93,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Comparison Simulation | 화면 제목 | LID-STN-154 |
 | Order Date | 화면 1 | LID-RUN-020 |
 | Total | 화면 2 | LID-SPT-023 |
-| {n} Tests | 화면 2 (n = 675) | LID-STN-155 |
-| {n} Samples | 화면 2 (n = 225) | LID-SPT-001 |
+| Tests | 화면 2 (숫자와 따로, 675 Tests) | LID-STN-155 |
+| Samples | 화면 2 (숫자와 따로, 225 Samples) | LID-SPT-001 |
 | Product | 화면 2 | LID-RUN-023 |
 | Prioritize Cost Reduction | 화면 3 | LID-STN-113 |
 | Prioritize TAT Reduction | 화면 3 | LID-STN-117 |
 | Total Cost | 화면 3 | LID-STN-158 |
-| Total TAT (Turnaround Time) | 화면 3 | LID-INF-031 |
+| Comparison | 화면 3 (비교 영역 제목) | LID-STN-156 |
+| Total TAT | 화면 3 | LID-STN-159 |
 | Prioritize High-throughput Extraction for optimal number you entered or more samples; otherwise, prioritize Flexible Extraction. | 화면 3 | LID-STN-114 |
 | Minimize turnaround time by prioritizing High-throughput Extraction | 화면 3 | LID-STN-118 |
 | OK | 화면 4 | LID-RUN-011 |

@@ -24,7 +24,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 # TI-EVT-02-P Event Message
 
 - T/L 차이: 0 화면 정의만 다름(T-IOS는 Profile > General의 Event notifications 설정에 따라 노출). 1 ~ 12는 같음
-- 호출하는 화면: [TI-EVT-01-P] Event Detail (9 [View Details])
+- 호출하는 화면: [TI-EVT-01-P] Event Details (9 [View Details])
 - 호출되는 곳: Event 발생 시
 - 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
 - 화면 변경 이력: `screen-history.md`의 이 CID 줄
@@ -92,7 +92,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 **9  [View Details] 버튼**
 - 동작
-  - 클릭 시, Event Message Popup이 모두 닫히고 해당 Event의 Event Detail로 이동 : TI-EVT-01-P
+  - 클릭 시, Event Message Popup이 모두 닫히고 해당 Event의 Event Details로 이동 : TI-EVT-01-P
 - 정책 참고 : POL-EVT-003
 
 **10  [Close All] 버튼**

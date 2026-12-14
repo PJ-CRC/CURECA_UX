@@ -1,0 +1,30 @@
+{
+  "id": "desktop-shje23r_chat_20261213-230841",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-13T23:08:41+09:00",
+  "from": "2026-12-13T22:03:39+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "이건 뭐야",
+  "turns": 16,
+  "models": {
+    "claude-opus-5-5": 127
+  },
+  "calls": 127,
+  "input": 290,
+  "cacheWrite": 608054,
+  "cacheRead": 29652411,
+  "output": 116195,
+  "total": 30376950,
+  "usd": 13.12
+}

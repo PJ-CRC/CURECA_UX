@@ -3,7 +3,7 @@ cid: LI-STN-01
 pair_cid: TI-STN-01
 tl_relation: 기능 추가
 title: Policy Setting
-path: Policy Setting
+path: Setting > Policy Setting
 type: Page
 version: 2.0
 date: 2026.06.15
@@ -74,7 +74,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 - 케이스 참고 : LI-STN-01/Case > Case 1
 
 **6  <span style="color:red">Nucleic Acid Extraction Device Allocation Policy 영역</span>**
-- <span style="color:red">정의 : 설정된 추출 장치 할당 정책과 Setting count 조회</span>
+- <span style="color:red">정의 : 설정된 추출 장치 할당 정책과 Count 조회</span>
 - <span style="color:red">Default : Prioritize Cost Reduction</span>
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-TST-004
@@ -97,6 +97,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 
 **8-2  <span style="color:red">Allow Protocol Changes Before Test(Switch)</span>**
 - <span style="color:red">Default : On</span>
+- 표기 : Switch 안에 현재 값 On / Off 노출
 - <span style="color:red">Off이면 Run 준비의 Check Test Protocol 단계(Run Preparation Step 2)를 건너뛰고 Protocol Setting에서 Apply한 Protocol 적용</span>
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-TST-001
@@ -124,7 +125,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | 배너 문구 | You can configure the following settings in the T-IOS. | 기존 원본 (Policy Setting_asis LI-STN-01 `3543:522491`), 공통 글자 규칙 |
-| 6 | 선택 값 · Setting count | Prioritize Cost Reduction · 64 | POL-TST-004 Default, 기존 원본 |
+| 6 | 선택 값 · Count | Prioritize Cost Reduction · 64 | POL-TST-004 Default, 기존 원본 |
 | 7 | 선택 값 | Cyclic-CMTA | POL-TST-001 Default |
 | 8-1 | Test Cut-off Time | 06:00 | POL-TST-002 Default |
 | 8-2 | Allow Protocol Changes Before Test | On | POL-TST-001 Default (기존 원본 화면은 Off) |
@@ -144,7 +145,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Establish priority settings for extraction devices to minimize test costs and TAT (Turnaround Time). | 화면 6 | LID-STN-112 |
 | Prioritize Cost Reduction | 화면 6 | LID-STN-113 |
 | Prioritize High-throughput Extraction for optimal number you entered or more samples; otherwise, prioritize Flexible Extraction. | 화면 6 | LID-STN-114 |
-| Setting count | 화면 6 | LID-STN-115 |
+| Count | 화면 6 | LID-STN-116 |
 | Analyze Breakpoint | 화면 3 | LID-STN-144 |
 | Prioritize TAT Reduction | 화면 6 | LID-STN-117 |
 | Minimize turnaround time by prioritizing High-throughput Extraction | 화면 6 | LID-STN-118 |
@@ -158,9 +159,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Additional configuration options for laboratory operations. | 화면 8 | LID-STN-126 |
 | Test Cut-off Time | 화면 8-1 | LID-STN-127 |
 | Sets the daily cut-off time for laboratory testing. | 화면 8-1 | LID-STN-128 |
+| Time | 화면 8-1 (입력칸 글자) | LID-STN-261 |
 | Allow Protocol Changes Before Test | 화면 8-2 | LID-STN-129 |
 | Allow editing protocol settings before testing. | 화면 8-2 | LID-STN-130 |
 | * If set to ‘OFF’, the protocol specified as ‘Apply’ in ‘Protocol Setting’ will be applied, and ‘Run Preparation Step. 2’ will be skipped. | 화면 8-2 | LID-STN-131 |
+| On | 화면 8-2 (Switch 값) | LID-STN-070 |
+| Off | 화면 8-2 (Switch 값) | LID-STN-071 |
 | NC/PC Dispensing Order | 화면 4 | LID-STN-132 |
 | Select the dispensing order of NC and PC on the PCR plate. | 화면 4 | LID-STN-133 |
 | NC-PC | 화면 4 | LID-STN-134 |

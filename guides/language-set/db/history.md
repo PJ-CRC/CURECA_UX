@@ -6,6 +6,7 @@
 
 | 버전 | 날짜 | 내용 | 작성자 |
 | --- | --- | --- | --- |
+|  | 2026-12-14 | Alert · Confirm · Toast(MS 포함) 팝업 문구를 언어셋 DB에서 떼어 별도 파일로 옮김: `db/alert.md` → `alert/popup-language.md`, 이 파일 항목 이력의 팝업 줄 673개 → `alert/popup-language-history.md` (R042) | Claude (하승현 요청) |
 |  | 2026-12-11 | 원본 정리 (Claude): 재사용(`ref`) 줄의 검증 상태를 같은 ID의 원본 줄(재사용 아님 · 사용)과 같게 맞춤 194건 (AI 번역 → 법인 검토 완료 186 · 법인 검토 완료 → AI 번역 8, 메뉴 파일 20개). ref 줄은 원본의 글자 · 번역을 그대로 쓰므로 검증 상태도 원본을 따름(요청자 결정). 법인 검토(v0.06) 뒤 영어가 바뀐(`변경`) ID 99개는 원본 · ref 줄 모두 이미 AI 번역이라 그대로. 원본 줄이 `삭제`뿐인 ref 6줄은 tobe 화면 MD로 다시 보고: LID-STN-116(Information TI-INF-03-02에서 씀)은 Information ref 줄을 원본으로 올리고 검증 상태는 삭제된 원본(글자 · 번역 같음)의 법인 검토 완료를 따름, LID-SPT-043(Inventory 12개 화면 · TI-STN-01-01에서 씀)은 Inventory ref 줄을 원본으로 올리고 Policy Setting은 ref로 둠, LID-EVT-044는 쓰는 화면이 없어(그 화면들은 Items LID-STN-006을 씀) 그대로 둠 | 서보경 |
 | v0.06 | 2026-11-19 | 모듈·유닛 명칭 변경<br>A 시트 미번역 용어 추가: 적재 기물, 시약 구성품 정보<br>문장 속 미번역 용어 영어 유지<br>Material Setup 문구를 화면 설계서·디자인 기준으로 수정<br>법인 검토 표시(A열) 추가<br>원본 반영 (2026-11-19, Claude): A열에 추가 · 변경 표시가 있는 줄의 검증 상태를 `AI 번역`으로 (법인 검토 완료 → AI 번역 68건: 목록 55 · 공통 13). `검토`만 붙은 줄은 법인 번역에서 미번역 용어만 영어로 돌린 것이라 그대로 둠 | 하승현 |
 | v0.05 | 2026-11-17 | 2026.11.13 기준 화면 반영 (목록 시트 재작성)<br>추가·변경 항목 다국어 AI 번역 (법인 검토 전) | 하승현 |
@@ -4218,3 +4219,41 @@
 | 2026-12-14 |  | ref: LID-EVT-035 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 변경 (원본 따름) | {n}/{max} Characters | Characters | Tube Setting Tobe · UI 문구 대조 확정 16번: 글자 수 표기는 숫자를 빼고 Characters만 언어셋 대상 (요청자 결정, Event History도 같은 줄) | Claude (서보경 요청) |
 | 2026-12-14 |  | LID-STN-350 | Tube Setting | TI-SVS-01-P | 변경 (표기 규칙) | Enter Diameter | Enter diameter | Placeholder는 문장 첫 글자만 대문자 (UX가이드 4장 공통 글자 규칙) · Tube Setting 대조 확정 19번 뒤 요청자 결정 | Claude (서보경 요청) |
 | 2026-12-14 |  | LID-EVT-026 | Event History | TI-EVT-01-P / LI-EVT-01-P | 변경 (표기 규칙) | Back to list | Back to List | 버튼 글자는 단어마다 첫 글자 대문자, 전치사 to만 소문자 (UX가이드 4장 공통 글자 규칙, 2026-12-14) · 요청자 결정 | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-116 | Policy Setting | LI-STN-01 | 재사용 추가 |  | Count (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 2번: L Analyze Breakpoint 개수 입력칸 레이블은 Count (T는 Setting count) | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-115 | Policy Setting | TI-STN-01 | CID 변경 (LI-STN-01 뺌) | Setting count | Setting count | Policy Setting Tobe · UI 문구 대조 확정 2번: L은 Count(LID-STN-116)로 따로 | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-219 | Policy Setting | TI-STN-01 | 재사용 추가 |  | Setting time (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 3번: T Test Cut-off Time 입력칸 글자 (UI 기준) | Claude (서보경 요청) |
+| 2026-12-14 |  | ref: LID-STN-261 | Policy Setting | LI-STN-01 | 재사용 추가 |  | Time (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 3번: L Test Cut-off Time 입력칸 글자 (UI 기준) | Claude (서보경 요청) |
+| 2026-12-14 |  | ref: LID-STN-070 | Policy Setting | TI-STN-01 / LI-STN-01 | 재사용 추가 |  | On (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 5번: Allow Protocol Changes Before Test 스위치 값 | Claude (서보경 요청) |
+| 2026-12-14 |  | ref: LID-STN-071 | Policy Setting | TI-STN-01 / LI-STN-01 | 재사용 추가 |  | Off (삭제 → 사용, 플랫폼 T/L) | Policy Setting Tobe · UI 문구 대조 확정 5번: Allow Protocol Changes Before Test 스위치 값 | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-489 | Policy Setting | TI-STN-01-02 / LI-STN-01-02 | 삭제 | Extraction Module Availability |  | Policy Setting Tobe · UI 문구 대조 확정 8번: 표 머리 묶음 뺌 (UI 기준) | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-159 | Policy Setting | TI-STN-01-03 | 재사용 추가 |  | Total TAT (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 13번: Comparison Simulation TAT 레이블 (UI 기준) | Claude (서보경 요청) |
+| 2026-12-14 |  | ref: LID-INF-031 | Policy Setting | TI-STN-01-03 | 삭제 | Total TAT (Turnaround Time) |  | Policy Setting Tobe · UI 문구 대조 확정 13번: Policy Setting은 Total TAT(LID-STN-159)로 | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-156 | Policy Setting | TI-STN-01-03 | 재사용 추가 |  | Comparison (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 12번: Comparison Simulation 비교 영역 제목 (UI 기준) | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-003 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M | 재사용 추가 |  | Extraction Protocol | 작업 기록 20261214-하승현-protocol-setting-ui-match · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-14 |  | LID-STN-009 | Protocol Setting | TI-STN-03-01 / LI-STN-03-01 / TI-STN-03-02 / LI-STN-03-02 / TI-STN-03-01-01 / TI-STN-03-02-01 / TI-STN-03-01-02 / LI-STN-03-01-02 / TI-STN-03-01-02-01-V / TI-STN-03-01-02-01-M / LI-STN-03-01-02-01 / TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 | 변경 (표기 규칙) | Modified By | Modified by | 작업 기록 20261214-하승현-protocol-setting-ui-match · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-14 |  | LID-STN-263 | Protocol Setting | TI-STN-03-01-02-01-V / TI-STN-03-01-02-01-M / LI-STN-03-01-02-01 | 삭제 | Incubation Time |  | 작업 기록 20261214-하승현-protocol-setting-ui-match · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-14 |  | LID-STN-471 | Protocol Setting | LI-STN-03-01-02-01 | 재사용 추가 |  | sec | 작업 기록 20261214-하승현-protocol-setting-ui-match · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-14 |  | ref: LID-STN-009 | Run | LI-RUN-02-01 | 변경 (표기 규칙) | Modified By | Modified by | 작업 기록 20261214-하승현-protocol-setting-ui-match · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-14 |  | ref: LID-STN-009 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 / TI-SPT-01-03 / LI-SPT-01-03 | 변경 (표기 규칙) | Modified By | Modified by | 작업 기록 20261214-하승현-protocol-setting-ui-match · 5단계 언어셋 반영 | Claude (하승현 작업) |
+| 2026-12-14 |  | LID-STA-009 ~ LID-STA-015 | Statistical Analysis | TI-STA-07-01 | CID 변경 (TI-STA-07-01 더함) | Mon ~ Sun |  | SA Inventory Tobe · UI 문구 대조: TI-STA-07-01 Case 1-1 Tooltip 날짜 뒤 요일 (UI 기준, 요일은 실제 날짜대로 Mon) | Claude (정다예 요청) |
+| 2026-12-14 |  | LID-STA-068 | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 | 변경 (표기 규칙) | {n} sets({m} ea) | {n} sets ({m} ea) | SA Inventory Tobe · UI 문구 대조: 괄호 앞 띄움 (UI 기준, COMM-4-b(5/5) 형식 띄어쓰기) | Claude (정다예 요청) |
+| 2026-12-14 |  | LID-STA-070 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 | 삭제 | Key Metrics |  | SA_Test Analytics Tobe · UI 문구 대조 확정 3번: UI 기준, UI에 영역 타이틀 · 레이블 없음 (지표는 위쪽 탭, Chart/Table은 버튼만) | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STA-071 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 | 삭제 | Filter Options |  | SA_Test Analytics Tobe · UI 문구 대조 확정 3번: UI 기준, UI에 영역 타이틀 · 레이블 없음 (지표는 위쪽 탭, Chart/Table은 버튼만) | Claude (서보경 요청) |
+| 2026-12-14 |  | ref: LID-STN-218 | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 | 삭제 | View |  | SA_Test Analytics Tobe · UI 문구 대조 확정 3번: UI 기준, UI에 영역 타이틀 · 레이블 없음 (지표는 위쪽 탭, Chart/Table은 버튼만) | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STA-016 | Statistical Analysis | TI-STA-03-01 / TI-STA-03-02 | 변경 (CID 뺌) | Date Range |  | SA_Test Analytics Tobe · UI 문구 대조 확정 4번: TAT 화면은 기간 선택만 있고 Date Range 레이블 없음 (UI 기준, UX에서 뺌) | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-COM-BTN-020 | 공통 D. 버튼 |  | 추가 |  | Leave | R040 팝업 제목 · 부제 언어 ID 체계 정리 (상위 ID 카탈로그 번호, 하위 ID -T/-S) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-021 | 공통 D. 버튼 |  | 추가 |  | Exit Program | R040 팝업 제목 · 부제 언어 ID 체계 정리 (상위 ID 카탈로그 번호, 하위 ID -T/-S) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-022 | 공통 D. 버튼 |  | 추가 |  | Overwrite | R040 팝업 제목 · 부제 언어 ID 체계 정리 (상위 ID 카탈로그 번호, 하위 ID -T/-S) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-023 | 공통 D. 버튼 |  | 추가 |  | Activate | R040 팝업 제목 · 부제 언어 ID 체계 정리 (상위 ID 카탈로그 번호, 하위 ID -T/-S) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-024 | 공통 D. 버튼 |  | 추가 |  | Deactivate | R040 팝업 제목 · 부제 언어 ID 체계 정리 (상위 ID 카탈로그 번호, 하위 ID -T/-S) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-025 | 공통 D. 버튼 |  | 추가 |  | Continue | R040 팝업 제목 · 부제 언어 ID 체계 정리 (상위 ID 카탈로그 번호, 하위 ID -T/-S) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-026 | 공통 D. 버튼 |  | 추가 |  | Discard | R040 팝업 제목 · 부제 언어 ID 체계 정리 (상위 ID 카탈로그 번호, 하위 ID -T/-S) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-027 | 공통 D. 버튼 |  | 추가 |  | Proceed | R040 팝업 제목 · 부제 언어 ID 체계 정리 (상위 ID 카탈로그 번호, 하위 ID -T/-S) | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-020 | 공통 D. 버튼 |  | 삭제 | Leave |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-021 | 공통 D. 버튼 |  | 삭제 | Exit Program |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-022 | 공통 D. 버튼 |  | 삭제 | Overwrite |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-023 | 공통 D. 버튼 |  | 삭제 | Activate |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-024 | 공통 D. 버튼 |  | 삭제 | Deactivate |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-025 | 공통 D. 버튼 |  | 삭제 | Continue |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-026 | 공통 D. 버튼 |  | 삭제 | Discard |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-14 |  | LID-COM-BTN-027 | 공통 D. 버튼 |  | 삭제 | Proceed |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |

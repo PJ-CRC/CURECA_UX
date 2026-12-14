@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-195249",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T19:52:49+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Policy Setting_tobe(완료) - 대조중",
+  "frame": "LI-STN-01",
+  "nodeId": "5183:1101",
+  "type": "",
+  "text": "Prioritize Cost Reduction 라디오 겹침 고침",
+  "note": "4 Nucleic Acid Extraction Device Allocation Policy의 Prioritize Cost Reduction 줄: 양끝 맞춤(SPACE_BETWEEN)에 내용이 넓어 라디오와 제목이 겹치던 것을 간격 18 고정 + 글자 칸 남은 폭 채움으로 바꿈 (글자 · 값 변경 없음)\n근거: 요청자 지적 2026-12-14",
+  "shot": ""
+}

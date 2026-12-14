@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 하승현
 menu: Setting · Protocol Setting (STN-03)
 cids: [TI-STN-03-01, TI-STN-03-02, TI-STN-03-01-01, TI-STN-03-02-01, TI-STN-03-01-02, TI-STN-03-01-02-01-V, TI-STN-03-01-02-01-M, TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-01-02-01, LI-STN-03-02-02]
@@ -26,10 +26,10 @@ started: 2026-12-14
 | 1. 시작 · 요건 정의 | 2026-12-14 | 요청자 확인 (2026-12-14) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | 2026-12-14 | 요청자 확인 (2026-12-14) | DS-0065 · DS-0066 결정 |
 | 3. 화면 설계 | 2026-12-14 | 기계 검사 통과 (2026-12-14) | 화면 11개 (T 9 · L 2), 사용자 확인 목록 질문 대기 2 · 변경 확인 13. 용어 점검: 새로 바꾼 말 없음 |
-| 4. 수정 · 확인 | | | UX 확정 (2026-12-14) · Ver 2.1.21 (Date 2026.12.15) |
-| 5. 완료 | | | |
+| 4. 수정 · 확인 | 2026-12-14 | 통과 (2026-12-14) | UX 확정 (2026-12-14, C16 고친 뒤 다시 확정 2026-12-14 요청자 확인 12) · Ver 2.1.21 (Date 2026.12.15) · UI 확정 (2026-12-14, 고객 UI 검토에서 바뀐 것 없음 — 요청자 확인 14) · CID-복제본 11개 지움 |
+| 5. 완료 | 2026-12-14 | 통과 (2026-12-14) | 바뀌어 반영 (요건 12: View Plate 7도 N/A, 요청자 확인 5 · DS-0066) |
 
-이어서 작업할 곳: 4단계 · UX 확정 기입함, 언어셋 정리할 차례 (다시 읽을 곳: 4단계 절차 4 / 작업 기록 "요건 목록" 대상 화면 · "언어셋")
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-14)
 
 ## 요청
 Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음 글은 4단계부터였으나 답(2026-12-14 10:50)으로 「R034 요청 글로 1단계부터 진행」. 고칠 내용은 R034(Tobe · UI · 언어셋 문구 비교, 2026-12-14 하승현 확정 답 Q1 ~ Q49) 답변의 [요청 글] 11줄. 언어셋 DB는 R034에서 이미 반영함(`language-set/db/setting-protocol.md` · `db/history.md`).
@@ -198,8 +198,8 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 
 | 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
 | --- | --- | --- | --- | --- | --- |
-| Protocol Info - Pre-Treatment Protocol (TI-SPT-01-02) | 정다예 | 확인 필요 | 요건 5 (TI-STN-03-01-02 제목 Pre-Treatment Protocol Setting → Pre-Treatment Protocol) | 1단계 글자 · 디스크립션 #3 「Protocol Setting > Pre-Treatment Protocol Setting에서 설정한 정보 노출」 | 완료 때 만듦 |
-| Protocol Info - Extraction Protocol (TI-SPT-01-03) | 정다예 | 확인 필요 | 요건 6 (TI-STN-03-02-02 제목 Extraction Protocol Setting 없앰) | 1단계 글자 · 디스크립션 #3 「Protocol Setting > Extraction Protocol Setting에서 설정한 정보 노출」 | 완료 때 만듦 |
+| Protocol Info - Pre-Treatment Protocol (TI-SPT-01-02) | 정다예 | 확인 필요 | 요건 5 (TI-STN-03-01-02 제목 Pre-Treatment Protocol Setting → Pre-Treatment Protocol) | 1단계 글자 · 디스크립션 #3 「Protocol Setting > Pre-Treatment Protocol Setting에서 설정한 정보 노출」 | 만들지 않음 (2026-12-14, 5단계: IA 화면 이름 Pre-Treatment Protocol Setting 그대로라 디스크립션 경로 글은 맞음) |
+| Protocol Info - Extraction Protocol (TI-SPT-01-03) | 정다예 | 확인 필요 | 요건 6 (TI-STN-03-02-02 제목 Extraction Protocol Setting 없앰) | 1단계 글자 · 디스크립션 #3 「Protocol Setting > Extraction Protocol Setting에서 설정한 정보 노출」 | 만들지 않음 (2026-12-14, 5단계: IA 화면 이름 Extraction Protocol Setting 그대로라 디스크립션 경로 글은 맞음) |
 
 ## 읽은 화면
 
@@ -230,6 +230,8 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 | 3 | 1. 기능 정의가 안 된 요소: Process 드롭다운에서 공정을 바꾸면 값(Parameter)이 어떻게 되는지 디스크립션에 없음 (3-3 [Add]의 값 출력 규칙만 있음) | TI-STN-03-01-02-01-M #3 · #3-3 | 3단계 질문 대기 | Q2 |
 | 4 | 5. 대상 화면에서 찾은 고칠 점: 화면 MD 「화면 표기 글자」 표가 R034 언어셋 확정과 다름 (`{n} items` LID-IVT-151 삭제됨, `Pre-Treatment Protocol Modify` LID-STN-464 · `Extraction Protocol Modify` LID-STN-473 삭제됨, `Items` → `{N} of {M} Items` LID-EVT-044) | TI-STN-03-01 · 03-02 · 03-01-01 · 03-02-01 · 03-01-02 | 3단계 | 3단계로 (근거: language-set/db/setting-protocol.md R034 줄) |
 | 5 | 1. 기능 정의가 안 된 요소: 개수 표기 `{N} of {M} Items`의 N(지금 쪽에 보이는 개수)과 M(전체 개수)이 디스크립션 「Items 개수」 정의에 없음 (지금은 「모든 항목 개수 총합」만) | TI-STN-03-01 #3 · 03-02 #3 · 03-01-01 #1 · 03-02-01 #1 · 03-01-02 #6 | 3단계 | 근거로 풀림 (COMM-5-g Type 1 번호 1: `{노출 개수} of {전체 개수} Items`, 검색 조건 변경 시 즉시 업데이트) |
+
+| 6 | 5. 대상 화면에서 찾은 고칠 점 (4단계 C16): 짝 화면 LI-STN-03-01 · LI-STN-03-02 · LI-STN-03-01-02(작업 대상 X)에도 `Modified By`가 남음. 요청자 확인 10의 답은 이번에 고친 화면 11개만이라 고치지 않음 | LI-STN-03-01 · LI-STN-03-02 · LI-STN-03-01-02 · LID-STN-009 | 5단계 (언어셋 표기 규칙 반영 때 반영 대기 항목으로) |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -350,10 +352,44 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 | C13 | 상위 Protocol 정보 Protocol Name 이름표 | 이름표 제거, Protocol명만 노출 | Protocol Name → (없음) | TI-STN-03-01-02 #1 · TI-STN-03-02-02-V #1 · TI-STN-03-02-02-M #4 | 요청 (요건 6) | X (T만) | O | 맞음 (2026-12-14) |
 | C14 | 화면 제목 Pre-Treatment Protocol (글자) | 제목 자리를 뒤로 가기 버튼(왼쪽 화살표 + Pre-Treatment Protocol, Text Button Basic M)으로, 선택 시 목록 [TI-STN-03-01]로 이동 | Pre-Treatment Protocol (제목) → < Pre-Treatment Protocol (뒤로 가기 버튼) | TI-STN-03-01-02 #8 | Q1의 답 | X (T만) | O | 맞음 (2026-12-14) |
 | C15 | (제목 · 경로 표시 없음, C6 · C7) | 화면 머리 왼쪽에 뒤로 가기 버튼(왼쪽 화살표 + Extraction Protocol), 선택 시 목록 [TI-STN-03-02]로 이동. UI 참고 화면 글자는 `Pre-Treatment Protocol`이지만 돌아가는 화면이 Extraction Protocol이라 그 이름으로 씀 | (없음) → < Extraction Protocol | TI-STN-03-02-02-V #6 · TI-STN-03-02-02-M #6 | Q1의 답, 호출 관계 (TI-STN-03-02 #5-6 → V, V #4 → M) | X (T만) | O | 맞음 (2026-12-14) |
+| C16 | 항목명 Modified By (검색 항목 · 목록 머리 · 정보 노출 항목) | 전치사 소문자로 표기 고침 (UX 확정 뒤 수정) | Modified By → Modified by | TI-STN-03-01 #2-1 · 5-3 (Case 1 포함) · TI-STN-03-02 #2-1 · 5-3 (Case 1 포함) · TI-STN-03-01-01 #3 · TI-STN-03-02-01 #3 · TI-STN-03-01-02 #1 · 4 · TI-STN-03-01-02-01-V #4 · TI-STN-03-01-02-01-M #1 · TI-STN-03-02-02-V #1 · TI-STN-03-02-02-M #4 · LI-STN-03-01-02-01 #2 · LI-STN-03-02-02 #1 | 요청자 확인 10의 답, Common UX 가이드 4장 공통 글자 규칙 | O | O | 맞음 (2026-12-14) |
 
 ## 검토 질의
 
 ## 언어셋
+
+4단계 절차 4 (2026-12-14). 언어셋 DB는 R034에서 이미 화면에 맞춰 둔 줄이 많아 대조가 대부분 `있음`(5단계에서 이미 반영된 줄은 할 일 없음).
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 변경 | TI-STN-03-01 화면 3 · TI-STN-03-02 화면 3 (Case 1-1 포함) · TI-STN-03-01-01 화면 1 · TI-STN-03-02-01 화면 1 · TI-STN-03-01-02 화면 6 | LID-STN-006 | Items → {N} of {M} Items | O | 있음 (LID-EVT-044) |
+| 변경 | TI-STN-03-01-01 화면 제목 | LID-STN-464 | Pre-Treatment Protocol Modify → Pre-Treatment Protocol | O | 있음 (LID-STN-002) |
+| 변경 | TI-STN-03-02-01 화면 제목 | LID-STN-473 | Extraction Protocol Modify → Extraction Protocol | O | 있음 (LID-STN-003) |
+| 변경 | TI-STN-03-01-02 화면 8 (뒤로 가기 버튼, C5 · C14) | LID-STN-462 | Pre-Treatment Protocol Setting → Pre-Treatment Protocol | O | 있음 (LID-STN-002) |
+| 신규 | TI-STN-03-01 화면 5-6 · TI-STN-03-02 화면 5-6 (Case 1-1 포함) · TI-STN-03-01-02 화면 5 | LID-STN-012 | Details | O | 있음 |
+| 신규 | TI-STN-03-02-02-V 화면 6 · TI-STN-03-02-02-M 화면 6 (뒤로 가기 버튼, C15) | LID-STN-003 | Extraction Protocol | O | 있음 |
+| 신규 | TI-STN-03-01-02-01-V 화면 6 · LI-STN-03-01-02-01 화면 4 (Process 7, 바뀌기 전 `Time (min)`은 메뉴 파일에 없음) · TI-STN-03-01-02-01-M 화면 3 (Process 7, 바뀌기 전 `Incubation Time (sec)`이 화면 2 · 3에 남음) | LID-STN-261 | Time | O | 있음 |
+| 신규 | TI-STN-03-01-02-01-M 화면 3 (Process 6, 바뀌기 전 `Heating Temp. (ºC)`이 화면 2에 남음) | LID-STN-262 | Heating Temp. | O | 있음 |
+| 신규 | TI-STN-03-02-02-V 화면 2 · TI-STN-03-02-02-M 화면 1 · LI-STN-03-02-02 화면 2 (Plate 5 · 7 Name, 바뀌기 전 `Not Used`가 Action에 남음) | LID-STN-061 | N/A | - (메뉴 파일 줄에 번역 없음, 영어 그대로) | 있음 |
+| 제거 | TI-STN-03-01 · TI-STN-03-02 (DB 비고: 노출 개수 Dropdown) | ref: LID-IVT-151 | {n} items | - (제거) | 없음 (R034에서 이미 `삭제`) |
+| 제거 | TI-STN-03-02 (DB 비고: 초기화 버튼) | LID-EVT-022 | Reset | - (제거) | 있음 |
+| 제거 | TI-STN-03-02-02-V · TI-STN-03-02-02-M (DB 비고: 화면 제목) | LID-STN-463 | Extraction Protocol Setting | - (제거) | 있음 |
+| 제거 | TI-STN-03-01-02 · TI-STN-03-02-02-V · TI-STN-03-02-02-M (DB 비고: LNB 서브메뉴 — 이 화면들은 경로 표시 글자, C7) | LID-STN-001 | Protocol Setting | - (제거) | 있음 |
+| 제거 | TI-STN-03-01-02-01-V · TI-STN-03-01-02-01-M (DB 비고: 화면 2 / 화면 1 / 화면 4) | LID-STN-481 | Information | - (제거) | 있음 |
+| 제거 | TI-STN-03-01-02 · TI-STN-03-02-02-V · TI-STN-03-02-02-M (DB 비고: 테이블 컬럼 값) | LID-STN-007 | Protocol Name | - (제거) | 있음 |
+| 제거 | TI-STN-03-01-02-01-V 화면 5 · TI-STN-03-01-02-01-M 화면 2 (Case 1 포함) · LI-STN-03-01-02-01 화면 3 (asis 화면 글자: Process Guide 범위 뒤 단위) | | (sec) · (RCF) | - (제거) | 없음 |
+| 제거 | LI-STN-03-01-02-01 화면 3 (asis 화면 글자: Process Guide 범위 뒤 단위. T V · M은 Process Setting에 `(ºC)`가 남아 제거 아님) | LID-STN-502 | (ºC) | - (제거) | 있음 (CID에 이 화면 없음) |
+| 변경 | 고친 화면 11개 (TI-STN-03-01 화면 2-1 · 5-3 · TI-STN-03-02 화면 2-1 · 5-3 · TI-STN-03-01-01 · TI-STN-03-02-01 화면 3 · TI-STN-03-01-02 화면 1 · 목록 머리 · TI-STN-03-01-02-01-V 화면 4 · TI-STN-03-01-02-01-M 화면 1 · TI-STN-03-02-02-V 화면 1 · TI-STN-03-02-02-M 화면 4 · LI-STN-03-01-02-01 화면 2 · LI-STN-03-02-02 화면 1, C16) | LID-STN-009 | Modified By → Modified by (표기 규칙) | O | 있음 (LID-STN-009) |
+| DB 맞춤 (CID 추가) | LI-STN-03-01-02-01 화면 4 | LID-STN-471 | 1개 (sec) | DB 그대로 | 있음 |
+| DB 맞춤 (제거) | TI-STN-03-01-02-01-V · LI-STN-03-01-02-01 (DB 비고: Process setting 값 레이블 단위 별도. V · L Process 6 이름표는 `Heating Temp. (ºC)` 그대로) | LID-STN-262 | Heating Temp. | - (제거) | 있음 |
+| DB 맞춤 (제거) | TI-STN-03-01-02-01-V · TI-STN-03-01-02-01-M · LI-STN-03-01-02-01 (같은 비고. 화면 이름표는 `Incubation Time (sec)` 그대로) | LID-STN-263 | Incubation Time | - (제거) | 있음 |
+
+- 바뀌지 않아 ID만 채운 줄: TI-STN-03-01-02-01-V `sec` (LID-STN-471) · `(ºC)` (LID-STN-502), TI-STN-03-01-02-01-M `(ºC)` (LID-STN-502). 화면 MD에 채운 ID: Details (LID-STN-012, T 셋) · M `Heating Temp.` (LID-STN-262) · `Time` (LID-STN-261) · L `sec` (LID-STN-471)
+- 줄로 옮기지 않은 것: C11 Process 드롭다운 값 `Process 7 Room temp. & Incubation`은 언어셋 줄 `Process {n}`(LID-STN-026)과 `Room temp. & Incubation`(LID-STN-038)을 띄어쓰기 하나로 이은 글이라 화면 MD 표에 이미 두 줄로 있음(화면 그대로). C14 뒤로 가기 버튼 글자는 제목과 같은 `Pre-Treatment Protocol`(위 변경 줄)
+- 공통 글자 규칙(Common UX 가이드 4장, 전치사 소문자 2026-12-14)과 다른 화면 글자: 테이블 항목명 `Modified By` (LID-STN-009, 고친 화면 11개 모두) → 요청자 확인 10 답 「규칙대로 고침」으로 화면을 고침(C16), 위 `변경 (표기 규칙)` 줄. LID-STN-009는 Run · Sample Tracking `ref` 줄과 이번에 고치지 않은 Protocol Setting 화면(LI-STN-03-01 · LI-STN-03-02 · LI-STN-03-01-02)도 써서 5단계에서 그 화면들은 반영 대기로 남김(`language-set/README.md` 표기 규칙 줄). 그 밖 줄은 규칙대로이거나 규칙을 적용하지 않는 글자(검체 타입 · 공정 이름 · 단위)로 화면 = DB
+- 확인만 함(이번 작업 밖): LID-STN-262 `Heating Temp.` 번역이 IT만 있고 DE · PT · ES · FR은 영어 그대로(AI 번역)
+
+**새로 넣을 줄**: 없음 (대조 `없음`인 줄은 모두 `제거`)
 
 ## 요청자 확인
 
@@ -368,15 +404,20 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 | 7 | 2026-12-14 | 4단계 · 절차 3 (언제) | 최종으로 UX 확정을 할지 (확정함 / 아직), 고객 UX 검토 질의가 있으면 함께 | | | 확정함 (2026-12-14) |
 | 8 | 2026-12-14 | 4단계 · 절차 3 순서 3 | UI 작업 줄: 요건 1 ~ 12 모두 대상으로 둘지 (Q7 확정일 때) | 요건 1 ~ 12 | | 모두 대상 (2026-12-14) |
 | 9 | 2026-12-14 | 4단계 · 절차 3 순서 3 | 이번 작업의 Ver (Q7 확정일 때) | 고친 화면 11개 | | Ver 2.1.21 · 일자 26/12/15 (2026-12-14) |
+| 10 | 2026-12-14 | 4단계 · 절차 4 (예외) | 테이블 항목명 `Modified By`가 공통 글자 규칙(전치사 소문자, Common UX 가이드 4장 2026-12-14)과 다름: 규칙대로 `Modified by`로 고칠지 / 지금 그대로 둘지 | 고친 화면 11개 (TI-STN-03-01 #2-1 · 5-3 등) · LID-STN-009 | 화면 · 언어셋 모두 `Modified By` 그대로 | Modified by (규칙대로 고침) (2026-12-14) → C16 |
+| 11 | 2026-12-14 | 4단계 · 절차 4 (UI팀에 넘길 것을 보여 줌) | UI팀에 넘길 것 (templates/ui-handover.md) | 고친 화면 11개 | | 보여 줌 (2026-12-14) |
+| 12 | 2026-12-14 | 4단계 · 절차 3 "UX 확정 뒤에 고칠 때" | C16을 고친 뒤 최종으로 UX 확정을 다시 할지 (확정함 / 아직) | 고친 화면 11개 | | 확정함 (2026-12-14) |
+| 13 | 2026-12-14 | 4단계 · 절차 3 "UX 확정 뒤에 고칠 때" (UI팀에 넘길 것, 바뀐 화면만) | UX 다시 확정 뒤 바뀐 화면만 UI팀에 넘길 것 (templates/ui-handover.md, C16 · LID-STN-009) | 고친 화면 11개 | | 보여 줌 (2026-12-14) |
+| 14 | 2026-12-14 | 4단계 · 절차 5 (UI 확정 알림 기다림) | UI팀 작업 · 고객 UI 검토 뒤 UI 확정 알림 · 고객 UI 검토에서 바뀐 것 | 고친 화면 11개 | | UI 확정됨 (고객 UI 검토에서 바뀐 것 없음) (2026-12-14) |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
-| DS-0065 | 결정 | M9600 쓰지 않는 Plate 5 · 7 이름 Not Used → N/A (POL-TST-007 규칙 1 · 4) (2026-12-14 하승현) | |
-| DS-0066 | 결정 | View Plate 7 이름이 EB인지 → EB 아님, Plate 7도 N/A, 배치 그대로 (POL-TST-007 규칙 1) (2026-12-14 하승현) | |
+| DS-0065 | 결정 | M9600 쓰지 않는 Plate 5 · 7 이름 Not Used → N/A (POL-TST-007 규칙 1 · 4) (2026-12-14 하승현) | 정책서 POL-TST-007 규칙 1 · 4 고침, 종료 (2026-12-14) |
+| DS-0066 | 결정 | View Plate 7 이름이 EB인지 → EB 아님, Plate 7도 N/A, 배치 그대로 (POL-TST-007 규칙 1) (2026-12-14 하승현) | 정책 문장 그대로 (화면만), 종료 (2026-12-14) |
 
 ## 이 작업이 남긴 것
 
-- 다른 화면의 반영 대기 항목:
-- 고친 카탈로그 줄:
+- 다른 화면의 반영 대기 항목: LI-STN-03-01-R02 · LI-STN-03-02-R01 · LI-STN-03-01-02-R02 · LI-RUN-02-01-R10 · TI-SPT-01-02-R07 · LI-SPT-01-02-R06 · TI-SPT-01-03-R06 · LI-SPT-01-03-R05 (점검 발견: Modified By → Modified by, 언어셋 LID-STN-009 표기 규칙 변경의 다른 사용 화면)
+- 고친 카탈로그 줄: 없음

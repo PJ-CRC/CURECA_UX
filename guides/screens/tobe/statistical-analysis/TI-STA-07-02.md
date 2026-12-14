@@ -65,8 +65,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=58
   - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
   - 조회 기간 열의 개수가 8개 이상일 경우(또는 화면 해상도 대비 테이블 총 너비가 부모 컨테이너를 초과할 경우), 가로 스크롤 생성
 - <span style="color:red">노출</span> 항목
-  - <span style="color:red">Consumable/Reagent</span> 사용량 및 비용 단위 정보 (Unit : count, USD)
-    - <span style="color:red">사용량 단위는 (Unit : count), 품목별 세부 단위(sets, ea)는 Tooltip이나 Table에서 노출</span>
+  - <span style="color:red">Consumable/Reagent</span> 사용량 및 비용 단위 정보 <span style="color:red">Unit : count, USD</span>
+    - <span style="color:red">사용량 단위는 Unit : count, 품목별 세부 단위(sets, ea)는 Tooltip이나 Table에서 노출</span>
     - <span style="color:red">비용 통화는 Policy Setting > Cost Setting에서 고른 통화를 따름 (기본값 USD)</span>
 - 공통 UX 참고 : COMM-5-g
 - 정책 참고 : POL-STA-003, POL-STA-006, POL-TST-003
@@ -122,11 +122,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=58
 | - | 화면 제목 | Inventory | 기존 원본 그대로 |
 | - | Tab · Segmented Control | Usage & Cost Trend / Chart / Table (Table 선택) | 기존 원본 그대로 |
 | - | 영역 타이틀 | Usage & Cost Trend | 기존 원본 그대로 |
-| 1 | 합계 표 | Total Usage 231 sets(23,100 ea) / Total Cost $2,272 | 기존 원본 그대로, Total Cost는 2-2 Cost 행 합계와 맞춤 (기존 $2,279) |
-| 2 | 단위 | (Unit : count, USD) | 기존 원본 그대로 |
-| 2-1 | 머리 행 (날짜 열 7개) | (빈칸) / 01-01 ~ 01-07 | 기존 원본 그대로 |
-| 2-2 | 표 2행 | Usage 17 sets(1,700 ea) · 24 sets(2,400 ea) · 30 sets(3,000 ea) · 40 sets(4,000 ea) · 30 sets(3,000 ea) · 50 sets(5,000 ea) · 40 sets(4,000 ea) / Cost $166 · $235 · $312 · $388 · $291 · $478 · $402 | 기존 원본 2행 그대로 |
-| 3 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-07 | 기존 원본 그대로 |
+| 1 | 합계 표 | Total Usage 231 sets (23,100 ea) / Total Cost $2,272 | 괄호 앞 띄움 (UI 기준 (2026-12-14 Tobe · UI 문구 대조), COMM-4-b(5/5)), Total Cost는 2-2 Cost 행 합계와 맞춤 (기존 $2,279) |
+| 2 | 단위 | Unit : count, USD | 단위 괄호 뺌 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)) |
+| 2-1 | 머리 행 (날짜 열 7개) | (빈칸) / 01/01 ~ 01/07 | 날짜 모양 UI 기준 (2026-12-14 Tobe · UI 문구 대조) |
+| 2-2 | 표 2행 | Usage 17 sets (1,700 ea) · 24 sets (2,400 ea) · 30 sets (3,000 ea) · 40 sets (4,000 ea) · 30 sets (3,000 ea) · 50 sets (5,000 ea) · 40 sets (4,000 ea) / Cost $166 · $235 · $312 · $388 · $291 · $478 · $402 | 기존 원본 2행 값, 괄호 앞 띄움 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)) |
+| 3 | Date Range | Daily (선택) / Monthly, 2026-01-01 ~ 2026-01-07 (기간 한 칸) | 기존 원본 값, 기간 한 칸 UI 기준 (2026-12-14 Tobe · UI 문구 대조) |
 | 4 | Legend 목록 6개 | Reagent (선택) / Consumable, Sample Preparation Dropdown, LB Tub (Prep) (선택) · PBS Standard Tube · PBS Tub · Prelyser Standard Tube · Saline Standard Tube · Saline Tub | Reagent Tab 첫 분류 · 첫 품목 선택 (Q3의 답, C28), 목록은 TI-STA-07-01 Case 2 4-2 Sample Preparation 6개와 같음 (ASL Standard Tube 뺌 C26, 순서 C2) |
 | 5 | 버튼 | Export | 기존 원본 그대로 |
 
@@ -140,7 +140,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=58
 | Table | 화면 Segmented Control | LID-STA-007 |
 | Total Usage | 화면 1 | LID-STA-063 |
 | Total Cost | 화면 1 | LID-STN-158 |
-| {n} sets({m} ea) | 화면 1 · 화면 2-2 (n = 231 · 17 ~ 50, m = 23,100 · 1,700 ~ 5,000) | LID-STA-068 |
+| {n} sets ({m} ea) | 화면 1 · 화면 2-2 (n = 231 · 17 ~ 50, m = 23,100 · 1,700 ~ 5,000) | LID-STA-068 |
 | Unit : count, USD | 화면 2 | LID-STA-065 |
 | Usage | 화면 2-2 | LID-IVT-039 |
 | Cost | 화면 2-2 | LID-STA-064 |

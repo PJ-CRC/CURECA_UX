@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-205528",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T20:55:28+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Test Analytics_tobe(완료) - 대조중",
+  "frame": "TI-STA-01/Case",
+  "nodeId": "6355:15708",
+  "type": "",
+  "text": "SA_Test Analytics 최종 점검 — 남은 글자 정리",
+  "note": "- Tobe TI-STA-01 · 02/Case 화면 조각 툴팁 제목: Total : 52,750 · Total : 100%(5,850) → Total 52,750 · Total 100%(5,850) (콜론 뺌)\n- 작업방 2.1 2차 기획 TI-STA-01 · 02/Case: 툴팁 제목 Total : … → Total … 4곳, 차트 제목 Test Ratio (%) → Test Ratio (LID-STA-003)\n최종 점검: Tobe · 작업방 UI · 기획 화면 고정 글자가 언어셋과 같음 (제외로 정한 기획 화면 Key Metrics · Filter Options · View · Date Range 레이블, 이슈 Test Cost Legend 탭 빼고).",
+  "shot": ""
+}
