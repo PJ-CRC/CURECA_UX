@@ -4071,7 +4071,6 @@
 | 2026-12-11 |  | ref: LID-EVT-043 | Dashboard | TI-DAS | 재사용 추가 |  | Closed (삭제 → 사용) | TI-DAS Door Status에 Closed 개수 표시 (요청자 결정, POL-EQP-001 예외 바꿈) | Claude (서보경 요청) |
 | 2026-12-11 |  | ref: LID-INS-016 | Dashboard | TI-DAS / LI-DAS | 삭제 | Status |  | Instrument Status 줄 머리글을 없애고 상태 아이콘으로 표기 (UI 화면과 같음, 요청자 결정) | Claude (서보경 요청) |
 | 2026-12-11 |  | ref: LID-RUN-009 | Dashboard | TI-DAS / LI-DAS | 삭제 | Door Status |  | Instrument Status 줄 머리글을 없애고 상태 아이콘으로 표기 (UI 화면과 같음, 요청자 결정) | Claude (서보경 요청) |
-| 2026-12-11 |  | LID-STN-012 | Protocol Setting | TI-STN-03-01 / TI-STN-03-02 / TI-STN-03-01-02 | 재사용 추가 |  | Details | Tobe · UI 문구 대조 확정 Q15 「UI」: 목록 표 맨 끝에 Details 열 (Workbench R032) (CID 추가) | Claude (하승현 요청) |
 | 2026-12-11 |  | LID-RUN-003 | Run | LI-RUN-P | 변경 | Sample Not Detected | Sample data load failed. | Tobe · UI 문구 대조 확정 (Run) · UI 문구에 Alert 마침표 규칙 적용 (Alert_001) | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-RUN-004 | Run | LI-RUN-P | 변경 | No samples are docked or sample data cannot be loaded. Please check and try again. | Loading Error. Check device status and try again. | Tobe · UI 문구 대조 확정 (Run) · Alert_001 서브 문구 | Claude (정다예 요청) |
 | 2026-12-11 |  | LID-RUN-065 | Run | LI-RUN-02-01 | 추가 |  | Seegene Protocol | Tobe · UI 문구 대조 확정 (Run) · UI 표 칸 글자 | Claude (정다예 요청) |
