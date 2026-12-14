@@ -298,6 +298,13 @@ started: 2026-12-11
 | --- | --- |
 
 ### 찾은 것
+- Figma 그림 (2026-12-14, 서브에이전트 4개 · 결과 `workbench/tmp/sub/R024/`): 8화면 기획 프레임 · 케이스 프레임 4개(TI-STA-01 ~ 04/Case) · 패널 · 사용자 확인 목록 · 라벨을 채우기 작업 J467 · J469 ~ J472 · J484 ~ J490으로 넣음
+- 채우기 뒤 직접 고친 곳: 8화면 모두 패널 화면 정보 줄(Ver · Date / CID · 작성자) 글이 한 칸씩 밀려 들어가(채우기 「넘침 1」) use_figma로 바로잡음 — 도구 문제로 개발 요청 남김. 패널이 길어진 화면은 기획 프레임 높이를 패널에 맞추고 케이스 프레임을 기획 프레임 아래 100px로 옮기고 섹션 높이를 맞춤
+- 규칙에 없어 판단한 곳 (라벨): 네 방향 모두 글자를 가리는 번호(01-01 #2 · 01-02 #1 · 02-01 #2 · #3-1 · 02-02 #2-2 · 03-02 #2-2 · 케이스 1-1 · 1-2)는 description.md 5절대로 오른쪽에 둠. 그 밖은 글을 가리지 않는 쪽으로 옮김
+- 규칙에 없어 판단한 곳 (요소): TI-STA-01-02는 asis 01-02와 크기 · 자리가 같은 요소(바탕 · 제목 · 차트 타이틀 · [Export] · 합계 표 · 단위 글 · 조회 영역)를 asis에서 따와 그린 01-01 tobe에서 복제(기획 프레임 통째 복제 아님). TI-STA-02/Case Case 2 Legend 조각은 Common UX로 그린 01/Case Case 4 조각을 복제. 02-01 Case 1 확대 Tooltip은 Common UX Tooltip/Table(COMM-5-v Type 4, 점 색은 컴포넌트 기본)
+- 규칙에 없어 판단한 곳 (예시): 02-01 Case 1 조각은 Tooltip · 타이틀 밖도 조각 안 값끼리 맞게 X축 01-01 ~ 01-07 · 합계 표 · 조회 영역 Daily · 날짜를 바꿈(막대는 asis대로 7개). 01-01 · 03-01 · 04-01 케이스 조각 안 차트 · 합계 · 축 날짜는 asis 값 그대로(화면 MD Case 줄이 Tooltip 값만 정함). 02-02 · 01-02 추이 표는 가로 스크롤로 잘린 모양(스크롤바는 asis · Common UX에 그림이 없어 그리지 않음)
+- 표 첫 열: 04-02 추이 표 「Allplex HPV28」이 잘려 결정표 3-5대로 첫 열 131 · 날짜 열 73 (표 전체 폭 그대로). Table/Cell Align=Center 변형은 안쪽 글이 Text 속성에 묶여 있지 않아 글을 직접 바꿈(컴포넌트 문제)
+- 업데이트 메모: 01-01 · 02-01 · 03-01 · 04-01만 asis에 있어 옮김(02-01 ver는 remote라 같은 파일 ver 세트 `2535:65332`로 swap). 케이스 조각 안 옛 라이브러리(remote) 인스턴스는 같은 파일에 원본이 없어 asis 그대로 둠
 - 화면 MD 모두 씀 (2026-12-11, 이어 받은 세션): 8화면. TI-STA-01-01을 먼저 쓴 세션 뒤로 공통 UX 참고 번호(COMM-5-c · 5-f · 5-g · 5-h · 5-q · 5-s)를 더하고, 합계 · 3-3 예시를 0 · '-' 예시(C8)에 맞춰 고침
 - 규칙에 없어 판단한 곳 (컴포넌트): Key Metrics · Legend 구분(Product / Sample Type)은 서로 다른 콘텐츠로 바꾸므로 Tab/Underline(COMM-5-s Type 1), Daily / Monthly · Chart / Table은 같은 데이터의 보기 방식이라 Tab/Filled Container(Type 4), Legend 항목은 고르는 즉시 차트를 걸러 보여 주므로 Chip/Filter S(COMM-5-f, 칩 색은 차트 범례(4)가 따로 보여 주어 데이터가 아님), Select All은 Square Checkbox(COMM-5-q), 날짜는 Dropdown Type=Period(COMM-5-h Type 3), [Export]는 Square Outlined S(COMM-5-c), 합계 표 · 추이 표는 Table/Header Cell · Table/Cell(COMM-5-g)
 - 규칙에 없어 판단한 곳 (예시): Q3 「화면 예시 글자도 두 경우를 구분」대로 Test Count 데이터의 01-14를 데이터 없음('-'), STI-12 01-10을 0으로 둠(TI-STA-01-01 차트 · 합계도 같은 데이터). Test Ratio · TAT · Cost 케이스 Tooltip 날짜는 일별 예시(C2)에 맞춰 01-04 · 01-05로
