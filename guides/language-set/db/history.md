@@ -4227,3 +4227,4 @@
 | 2026-12-14 |  | LID-STN-489 | Policy Setting | TI-STN-01-02 / LI-STN-01-02 | 삭제 | Extraction Module Availability |  | Policy Setting Tobe · UI 문구 대조 확정 8번: 표 머리 묶음 뺌 (UI 기준) | Claude (서보경 요청) |
 | 2026-12-14 |  | LID-STN-159 | Policy Setting | TI-STN-01-03 | 재사용 추가 |  | Total TAT (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 13번: Comparison Simulation TAT 레이블 (UI 기준) | Claude (서보경 요청) |
 | 2026-12-14 |  | ref: LID-INF-031 | Policy Setting | TI-STN-01-03 | 삭제 | Total TAT (Turnaround Time) |  | Policy Setting Tobe · UI 문구 대조 확정 13번: Policy Setting은 Total TAT(LID-STN-159)로 | Claude (서보경 요청) |
+| 2026-12-14 |  | LID-STN-156 | Policy Setting | TI-STN-01-03 | 재사용 추가 |  | Comparison (삭제 → 사용) | Policy Setting Tobe · UI 문구 대조 확정 12번: Comparison Simulation 비교 영역 제목 (UI 기준) | Claude (서보경 요청) |

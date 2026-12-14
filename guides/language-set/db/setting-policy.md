@@ -76,7 +76,7 @@
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T | title | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 영역 타이틀 | Policy Setting | TI-STN-01-03 |
 | LID-STN-155 |  | 사용 | 법인 검토 완료 | T | txt | Tests | 검사 | Tests | Testes | Pruebas | Test | Tests |  | 당일 검사 개수 | Policy Setting | TI-STN-01-03 |
 | LID-SPT-001 | ref | 사용 | 법인 검토 완료 | T | txt | Samples | 검체 | Proben | Amostras | Muestras | Campioni | Échantillons | LID-COM-MEN-013 | 당일 검사한 샘플 개수 | Policy Setting | TI-STN-01-03 |
-| LID-STN-156 |  | 삭제 | 법인 검토 완료 | T | title | Comparison | 비교 | Vergleich | Comparação | Comparación | Confronto | Comparaison |  | 영역 타이틀 | Policy Setting |  |
+| LID-STN-156 |  | 사용 | 법인 검토 완료 | T | title | Comparison | 비교 | Vergleich | Comparação | Comparación | Confronto | Comparaison |  | 영역 타이틀 | Policy Setting | TI-STN-01-03 |
 | LID-STN-158 |  | 사용 | 법인 검토 완료 | T | txt | Total Cost | 총 비용 | Gesamtkosten | Custo Total | Coste Total | Costo Totale | Coût total |  | 전체 비용 | Policy Setting | TI-STN-01-03 |
 | LID-STN-159 |  | 사용 | 법인 검토 완료 | T | txt | Total TAT | 총 TAT | Gesamt-TAT | TAT Total | TAT Total | TAT Totale | TAT total |  | 전체 소요 시간 | Policy Setting | TI-STN-01-03 |
 | LID-TMG-028 | ref | 삭제 | AI 번역 | T | txt | {h} h {m} m | 00시간 00분 | {h} Std {m} Min | {h} h {m} m | {h} h {m} m | {h} h {m} m | {h} h {m} m |  | 소요 시간 표기 | Policy Setting |  |
