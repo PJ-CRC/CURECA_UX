@@ -4,7 +4,7 @@
   "reqId": "R029",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-14T10:20:57+09:00",
+  "at": "2026-12-14T10:23:35+09:00",
   "from": "2026-12-14T10:20:45+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -16,15 +16,15 @@
   "nodeId": "",
   "text": "https://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/1-2.-CURECA_%EA%B8%B0%ED%9A%8D-%EB%94%94%EC%9E%90%EC%9D%B8-%EC%9E%91%EC%97%85%EB%B0%A9-Part.2-?node-id=281-1520&t=3D8a2L6FtU29H8H5-1\n여기 2.1 2차 기획 화면 · 디스크립션을 Tobe 변경에 맞춰서 수정하고 빨간색으로 표기해줘",
   "models": {
-    "claude-opus-5-5": 9
+    "claude-opus-5-5": 12
   },
-  "calls": 9,
-  "input": 17,
-  "cacheWrite": 40893,
-  "cacheRead": 443019,
-  "output": 4247,
-  "total": 488176,
-  "usd": 0.5008,
+  "calls": 12,
+  "input": 25,
+  "cacheWrite": 45471,
+  "cacheRead": 624249,
+  "output": 7199,
+  "total": 676944,
+  "usd": 0.6327,
   "status": "보류",
   "workMin": 0.2,
   "stats": {
