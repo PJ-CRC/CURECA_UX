@@ -2,8 +2,8 @@
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 하승현
 menu: Setting · Protocol Setting (STN-03)
-cids: [TI-STN-03-01, TI-STN-03-02, TI-STN-03-01-01, TI-STN-03-02-01, TI-STN-03-01-02, TI-STN-03-01-02-01-V, TI-STN-03-01-02-01-M, TI-STN-03-02-02-V, TI-STN-03-02-02-M]
-policies: []
+cids: [TI-STN-03-01, TI-STN-03-02, TI-STN-03-01-01, TI-STN-03-02-01, TI-STN-03-01-02, TI-STN-03-01-02-01-V, TI-STN-03-01-02-01-M, TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-01-02-01, LI-STN-03-02-02]
+policies: [POL-TST-007]
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4397-17867 (Protocol Setting_tobe(완료))
 test: false
@@ -23,13 +23,13 @@ started: 2026-12-14
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
+| 1. 시작 · 요건 정의 | 2026-12-14 | 요청자 확인 (2026-12-14) | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5번 요건 목록 확인 질문 보냄(Workbench R035 「보류」, 요청자 확인 1 ~ 3), 답 받으면 "답을 받은 뒤"부터 (다시 읽을 곳: `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" / 작업 기록 "요건 목록" 요건 9 · 10 · 12 · "요청자 확인")
+이어서 작업할 곳: 2단계 · 절차 6 근거 확인 질문 보냄(Workbench R035 「보류」, 요청자 확인 4 ~ 6 = R035 Q4 ~ Q6), 답 받으면 "답을 받은 뒤"부터 — DS-0065 · DS-0066 결정 · 2단계 마침 점검 뒤 3단계 (다시 읽을 곳: `flow/2-evidence.md` 절차 6번 "답을 받은 뒤" / 작업 기록 "근거" 정책 수정 범위 · "이 작업의 논의 대상" · "요청자 확인")
 
 ## 요청
 Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음 글은 4단계부터였으나 답(2026-12-14 10:50)으로 「R034 요청 글로 1단계부터 진행」. 고칠 내용은 R034(Tobe · UI · 언어셋 문구 비교, 2026-12-14 하승현 확정 답 Q1 ~ Q49) 답변의 [요청 글] 11줄. 언어셋 DB는 R034에서 이미 반영함(`language-set/db/setting-protocol.md` · `db/history.md`).
@@ -151,7 +151,7 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 | --- | --- | --- | --- |
 | Protocol Details (View) (TI-STN-03-01-02-01-V) | 1 | O | |
 | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | 1 | O | |
-| **Protocol Details (LI-STN-03-01-02-01)** | 1 | 미정 | → 요청자 확인 1 |
+| Protocol Details (LI-STN-03-01-02-01) | 1 | O | 짝 화면 · 함께 고침 (요청자 답, 2026-12-14) |
 
 ### 요건 10. Process Setting 공정 이름표 글자를 바꿈 (View 공정 7 Time (min) → Time / Modify 공정 7 Incubation Time (sec) → Time, 공정 6 이름표는 Heating Temp. 한 줄만)
 - 요청 상태: 최초
@@ -163,7 +163,7 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 | --- | --- | --- | --- |
 | Protocol Details (View) (TI-STN-03-01-02-01-V) | 1 | O | |
 | Protocol Details (Modify) (TI-STN-03-01-02-01-M) | 1 | O | |
-| **Protocol Details (LI-STN-03-01-02-01)** | 1 | 미정 | → 요청자 확인 1 (L 화면 공정 7도 `Time (min)`) |
+| Protocol Details (LI-STN-03-01-02-01) | 1 | O | 짝 화면 · 함께 고침 (요청자 답, 2026-12-14). L 화면 공정 7 `Time (min)` → `Time` |
 
 ### 요건 11. Protocol Details (Modify) 공정 이름 칸을 Process 드롭다운 + 「Process 7 Room temp. & Incubation」으로
 - 요청 상태: 최초
@@ -186,7 +186,7 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 | --- | --- | --- | --- |
 | Extraction Protocol Setting (View) (TI-STN-03-02-02-V) | 1 | O | |
 | Extraction Protocol Setting (Modify) (TI-STN-03-02-02-M) | 1 | O | |
-| **Extraction Protocol Setting (LI-STN-03-02-02)** | 1 | 미정 | → 요청자 확인 2 |
+| Extraction Protocol Setting (LI-STN-03-02-02) | 1 | O | 짝 화면 · 함께 고침 (요청자 답, 2026-12-14) |
 
 작업이 지나가는 단계: 1 → 2 → 3 → 4 → 5
 
@@ -225,11 +225,11 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 경로 표시(Breadcrumb)를 없애면 상위 화면(TI-STN-03-01 · TI-STN-03-02)으로 돌아가는 길이 디스크립션에 남지 않음 (COMM-5-b) | TI-STN-03-01-02 #7 · TI-STN-03-02-02-V #5 · TI-STN-03-02-02-M #5 | 2단계 | |
-| 2 | 4. 요청과 기존 화면이 맞지 않는 곳: View의 Plate 7 이름을 EB로 하라는 요청이 POL-TST-007 Plate 배치(Plate 6 EB, Plate 7 Not Used)와 다름 | TI-STN-03-02-02-V #2 | 2단계 | |
-| 3 | 1. 기능 정의가 안 된 요소: Process 드롭다운에서 공정을 바꾸면 값(Parameter)이 어떻게 되는지 디스크립션에 없음 (3-3 [Add]의 값 출력 규칙만 있음) | TI-STN-03-01-02-01-M #3 · #3-3 | 3단계 질문 대기 | |
-| 4 | 5. 대상 화면에서 찾은 고칠 점: 화면 MD 「화면 표기 글자」 표가 R034 언어셋 확정과 다름 (`{n} items` LID-IVT-151 삭제됨, `Pre-Treatment Protocol Modify` LID-STN-464 · `Extraction Protocol Modify` LID-STN-473 삭제됨, `Items` → `{N} of {M} Items` LID-EVT-044) | TI-STN-03-01 · 03-02 · 03-01-01 · 03-02-01 · 03-01-02 | 3단계 | |
-| 5 | 1. 기능 정의가 안 된 요소: 개수 표기 `{N} of {M} Items`의 N(지금 쪽에 보이는 개수)과 M(전체 개수)이 디스크립션 「Items 개수」 정의에 없음 (지금은 「모든 항목 개수 총합」만) | TI-STN-03-01 #3 · 03-02 #3 · 03-01-01 #1 · 03-02-01 #1 · 03-01-02 #6 | 3단계 | |
+| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 경로 표시(Breadcrumb)를 없애면 상위 화면(TI-STN-03-01 · TI-STN-03-02)으로 돌아가는 길이 디스크립션에 남지 않음 (COMM-5-b) | TI-STN-03-01-02 #7 · TI-STN-03-02-02-V #5 · TI-STN-03-02-02-M #5 | 2단계 | Q1 |
+| 2 | 4. 요청과 기존 화면이 맞지 않는 곳: View의 Plate 7 이름을 EB로 하라는 요청이 POL-TST-007 Plate 배치(Plate 6 EB, Plate 7 Not Used)와 다름 | TI-STN-03-02-02-V #2 | 2단계 | DS-0066 (요청자 확인 5) |
+| 3 | 1. 기능 정의가 안 된 요소: Process 드롭다운에서 공정을 바꾸면 값(Parameter)이 어떻게 되는지 디스크립션에 없음 (3-3 [Add]의 값 출력 규칙만 있음) | TI-STN-03-01-02-01-M #3 · #3-3 | 3단계 질문 대기 | Q2 |
+| 4 | 5. 대상 화면에서 찾은 고칠 점: 화면 MD 「화면 표기 글자」 표가 R034 언어셋 확정과 다름 (`{n} items` LID-IVT-151 삭제됨, `Pre-Treatment Protocol Modify` LID-STN-464 · `Extraction Protocol Modify` LID-STN-473 삭제됨, `Items` → `{N} of {M} Items` LID-EVT-044) | TI-STN-03-01 · 03-02 · 03-01-01 · 03-02-01 · 03-01-02 | 3단계 | 3단계로 (근거: language-set/db/setting-protocol.md R034 줄) |
+| 5 | 1. 기능 정의가 안 된 요소: 개수 표기 `{N} of {M} Items`의 N(지금 쪽에 보이는 개수)과 M(전체 개수)이 디스크립션 「Items 개수」 정의에 없음 (지금은 「모든 항목 개수 총합」만) | TI-STN-03-01 #3 · 03-02 #3 · 03-01-01 #1 · 03-02-01 #1 · 03-01-02 #6 | 3단계 | 근거로 풀림 (COMM-5-g Type 1 번호 1: `{노출 개수} of {전체 개수} Items`, 검색 조건 변경 시 즉시 업데이트) |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -237,17 +237,69 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 
 ## 근거
 
+### 읽은 자료 목록
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 · 3 | Common UX | COMM-5-g Data Table Type 1 | 바뀐 기준이 정의된 곳 (요건 2 · 3, 경로 5) | O | TI-STN-03-01 · 03-02 개수 · 노출 개수 드롭다운, TI-STN-03-01-01 · 03-02-01 · 03-01-02 개수 | 번호 1 Items: 「T-IOS: `{노출 개수} of {전체 개수} Items` 한 줄 (예: 10 of 638 Items), 검색 조건 변경 시 즉시 업데이트」 / 번호 2 노출 개수 드롭다운(T-IOS만): 「Default 10 (10·30·50·100, 숫자만), 선택 시 해당 개수로 즉시 업데이트, 1페이지로 이동」 / 컴포넌트: 「드롭다운은 개수 글자(`of {전체 개수} Items`) 왼쪽, 같은 줄」 |
+| 2 · 3 | 정책 | POL-TST-006 | 그 기준을 쓰는 정책 (화면 머리말 policies, 규칙 7 개수) | O | 개수 표기의 전체 개수 | 규칙 7: 「Extraction Protocol은 최소 1개, 최대 25개임. Pre-Treatment Protocol은 최대 개수를 두지 않음」 |
+| 7 | Common UX | COMM-5-b Breadcrumb | 없애는 요소의 정의 | O | TI-STN-03-01-02 · 03-02-02-V · -M 경로 표시 | 정의: 「현재 위치를 안내하는 탐색 보조 도구로, 상위 계층으로 이동할 수 있는 경로 제공」, 조건: 「화면 Title 하단에 노출」 → 없애면 상위 이동 방법이 남지 않음 (Q1) |
+| 7 · 11 · 12 | 정책 | POL-TST-006 | ① 정책 cids · ② 화면 policies | O | Protocol Setting 화면 전체 | 규칙 1: 「추가(복사)·변경·수정·삭제는 T-IOS에서만 함. L-IOS는 조회만 함」 / 규칙 10: 「Sample Type별 Process는 최소 1개이며, 최대 개수를 두지 않음」 |
+| 12 | 정책 | POL-TST-007 | ① 정책 cids · ② 화면 policies | O | TI-STN-03-02-02-V · M, LI-STN-03-02-02 Standby 표 Plate 5 · 7 Name | 규칙 1: 「Plate 1 LB, Plate 2 WB1, Plate 3 WB2, Plate 4 MB, Plate 5 Not Used, Plate 6 EB, Plate 7 Not Used, Plate 8 Tip」 / 규칙 4: 「쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 Not Used로 표시함」 → 요청과 다름 (DS-0065 · DS-0066) |
+| 7 · 11 · 12 | 정책 | POL-COM-001 ~ 007 | 공통 정책 (정책 전부) | - | | (플랫폼 · 해상도 · Module · 언어 · 여러 대 · 내보내기 · 실시간 갱신 규칙이라 이 요건에 걸리지 않음) |
+| 7 · 11 · 12 | 기준 자료 | policy/permission-matrix.csv Protocol Setting 줄 | ④ POL-TST-006 data | - | | (「T-IOS에서 추가·변경·삭제 / L-IOS는 View」 — 이번 요건으로 바뀌지 않음) |
+| 12 | 장비 | policy/modules/ht-extraction.md | ⑤ 화면의 Module (M9600) | - | | (규칙 1 Plate 배치는 POL-TST-007을 가리킴, 정책 결정에 따라 5단계에서 맞춤) |
+| 11 | 논의 대상 | DS-0028 (종료) | POL-TST-006 규칙 10의 출처 | - | | (Process 개수 결정, 드롭다운 동작은 정하지 않음) |
+| 1 · 4 · 6 · 8 | 정책 | (바뀌는 요소 블록에 정책 ID 없음: TI-STN-03-02 #2-2, TI-STN-03-01 · 03-02 #5-6, TI-STN-03-01-02 #1 · #5, TI-STN-03-02-02-V/M #1 · #4, TI-STN-03-01-02-01-V #4 · -M #1) | ③ 화면 본문 | - | | (정책 ID 없음) |
+| 5 · 9 · 10 | 기준데이터 | glossary/terms.csv · language-set/db/setting-protocol.md | 가볍게 (용어 · 언어셋) | O | 제목 · 범위 · 이름표 글자 | 쓰지 않는 표현 없음. 언어셋: Pre-Treatment Protocol LID-STN-002 · Extraction Protocol LID-STN-003 (팝업 · 화면 제목 재사용), Time LID-STN-261, Heating Temp. (R034 확정) |
+
+### 관련 자료 없는 영역 · 요소
+
+| 화면 · 영역 · 요소 | 없는 것 (정책 / 기준데이터) | Common UX Type (COMM 번호 / 없음) | 2단계 처리 (C 번호 · Q 번호 / 3단계 요소 결정으로) |
+| --- | --- | --- | --- |
+| Protocol Details (Modify) (TI-STN-03-01-02-01-M) Process 드롭다운으로 공정을 바꿀 때 값 | 정책 · 기준데이터 | COMM-5-g (드롭다운 칸 모양만) | Q2 |
+| Pre-Treatment Protocol Setting · Extraction Protocol Setting 상위 화면으로 돌아가는 방법 (경로 표시를 없앤 뒤) | 정책 | COMM-5-b | Q1 |
+
+### 대조
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 요건 2 · TI-STN-03-01 · 03-02 · 03-01-01 · 03-02-01 · 03-01-02 · 개수 표기 | 기존 화면이 정책과 다름 (Common UX) | COMM-5-g 번호 1 | C1 |
+| 요건 3 · TI-STN-03-01 · 03-02 · 노출 개수 드롭다운 | 기존 화면이 정책과 다름 (Common UX) | COMM-5-g 번호 2 · 컴포넌트 | C2 |
+| 요건 7 · TI-STN-03-01-02 · 03-02-02-V · -M · 경로 표시 | 정책에 없음 (상위 이동 방법) | COMM-5-b 정의 | Q1 |
+| 요건 11 · TI-STN-03-01-02-01-M · Process 드롭다운 | 정책에 없음 (공정을 바꿀 때 값) | POL-TST-006 규칙 10 · 디스크립션 #3-3 | Q2 |
+| 요건 12 · TI-STN-03-02-02-V · M, LI-STN-03-02-02 · Plate 5 · 7 Name | 정책을 바꿔야 함 | POL-TST-007 규칙 1 · 4 | 정책 수정 범위 1, DS-0065 |
+| 요건 12 · TI-STN-03-02-02-V · Plate 7 EB | 정책을 바꿔야 함 | POL-TST-007 규칙 1 | 정책 수정 범위 2, DS-0066 |
+| 요건 1 · 4 · 5 · 6 · 8 · 9 · 10 | 정책에 있음 (걸린 규칙 없음, 요청대로 그림) | 용어집 · 언어셋 R034 | 3단계 |
+
+### 정책 수정 범위
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 바꿈 | POL-TST-007 규칙 1 · 4 | Plate 5 Not Used, Plate 7 Not Used / 「쓰지 않는 Plate 자리(5, 7)는 빈칸 대신 Not Used로 표시함」 | Plate 5 N/A, Plate 7 N/A / 「… N/A로 표시함」 | DS-0065 |
+| 2 | 바꿈 | POL-TST-007 규칙 1 | Plate 7 Not Used (쓰지 않음) | Plate 7 EB (UI View 예시) | DS-0066 |
+
+### 용어 목록
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| 없음 | | 요건 1 ~ 12 글자 (Details · N/A · Time · Heating Temp. · Pre-Treatment Protocol · Extraction Protocol · Process) 모두 용어집 · 언어셋에 있음 | | 2단계 |
+
 ## 설계
 
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | 경로 표시(Breadcrumb)를 없앤 뒤 목록 화면(Pre-Treatment Protocol · Extraction Protocol)으로 돌아가는 방법 (COMM-5-b는 Breadcrumb로 상위 이동, 요청은 없앰. 먼저 그림: 요청대로 없애고 GNB · LNB Protocol Setting으로 이동) | TI-STN-03-01-02 #7 · TI-STN-03-02-02-V #5 · TI-STN-03-02-02-M #5 | | X (T만) | |
+| Q2 | Process 드롭다운으로 공정을 바꿀 때 Parameter 값 (디스크립션은 [Add] 때만 정함. 먼저 그림: [Add]와 같이 그 공정의 Sample별 Default Setting 값, 없으면 최소값) | TI-STN-03-01-02-01-M #3 · #3-3 | | X (T만) | |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | Items 1,000 (개수 글 오른쪽 숫자) | 개수 표기를 `{N} of {M} Items` 한 줄로 (COMM-5-g 번호 1) | Items → {N} of {M} Items | TI-STN-03-01 #3 · TI-STN-03-02 #3 · TI-STN-03-01-01 #1 · TI-STN-03-02-01 #1 · TI-STN-03-01-02 #6 | COMM-5-g, 요건 2 | X (L은 Items 유지) | O | |
+| C2 | 노출 개수 10 items (오른쪽) | 노출 개수 드롭다운을 숫자만(10 · 30 · 50 · 100), 개수 글 왼쪽 같은 줄로 (COMM-5-g 번호 2) | 10 items → 10 | TI-STN-03-01 #3-1 · TI-STN-03-02 #3-1 | COMM-5-g, 요건 3 | X (L에 없음) | O | |
 
 ## 검토 질의
 
@@ -257,14 +309,19 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-12-14 | 1단계 · 절차 5 (질문 4) | 짝 화면 Protocol Details (LI-STN-03-01-02-01)도 Process Guide 범위 단위 제거(요건 9) · 공정 7 이름표 Time (min) → Time(요건 10)을 같게 고칠지 | LI-STN-03-01-02-01 #3 · #4 | | |
-| 2 | 2026-12-14 | 1단계 · 절차 5 (질문 4) | 짝 화면 Extraction Protocol Setting (LI-STN-03-02-02)도 Plate 5 · 7 이름 Not Used → N/A(요건 12)로 같게 고칠지 | LI-STN-03-02-02 #2 | | |
-| 3 | 2026-12-14 | 1단계 · 절차 5 (질문 7) | 요건 목록(요건 1 ~ 12)과 흐름(1 → 2 → 3 → 4 → 5)대로 진행하고 2단계로 넘어갈지 | | | |
+| 1 | 2026-12-14 | 1단계 · 절차 5 (질문 4) | 짝 화면 Protocol Details (LI-STN-03-01-02-01)도 Process Guide 범위 단위 제거(요건 9) · 공정 7 이름표 Time (min) → Time(요건 10)을 같게 고칠지 | LI-STN-03-01-02-01 #3 · #4 | | 함께 고침 (2026-12-14) |
+| 2 | 2026-12-14 | 1단계 · 절차 5 (질문 4) | 짝 화면 Extraction Protocol Setting (LI-STN-03-02-02)도 Plate 5 · 7 이름 Not Used → N/A(요건 12)로 같게 고칠지 | LI-STN-03-02-02 #2 | | 함께 고침 (2026-12-14) |
+| 3 | 2026-12-14 | 1단계 · 절차 5 (질문 7) | 요건 목록(요건 1 ~ 12)과 흐름(1 → 2 → 3 → 4 → 5)대로 진행하고 2단계로 넘어갈지 | | | 이대로 진행 (2단계로) (2026-12-14) |
+| 4 | 2026-12-14 | 2단계 · 절차 6 (질문 1) | POL-TST-007 규칙 1 · 4 쓰지 않는 Plate 5 · 7 이름 Not Used → N/A (이대로 결정 / 논의 중으로 둠) | DS-0065 · TI-STN-03-02-02-V · M · LI-STN-03-02-02 #2 | | |
+| 5 | 2026-12-14 | 2단계 · 절차 6 (질문 1) | POL-TST-007 규칙 1 View Plate 7 이름 (N/A / EB로 배치 바꿈 / 논의 중으로 둠) | DS-0066 · TI-STN-03-02-02-V #2 | | |
+| 6 | 2026-12-14 | 2단계 · 절차 6 (3단계로 넘어갈지) | 근거대로 3단계로 넘어갈지 | | | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0065 | 논의 중 | M9600 쓰지 않는 Plate 5 · 7 이름 Not Used → N/A (POL-TST-007 규칙 1 · 4) | |
+| DS-0066 | 논의 중 | View Plate 7 이름이 EB인지 (POL-TST-007 규칙 1) | |
 
 ## 이 작업이 남긴 것
 
