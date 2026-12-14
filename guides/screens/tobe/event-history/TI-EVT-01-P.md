@@ -2,8 +2,8 @@
 cid: TI-EVT-01-P
 pair_cid: LI-EVT-01-P
 tl_relation: 기능 추가
-title: Event Detail
-path: Event History > Event Detail
+title: Event Details
+path: Event History > Event Details
 type: Popup
 version: 2.1.14
 date: 2026.12.02
@@ -21,7 +21,7 @@ basis_versions:
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3706-1251
 ---
-# TI-EVT-01-P Event Detail
+# TI-EVT-01-P Event Details
 
 - T/L 차이: L-IOS(LI-EVT-01-P)는 1-2 Status Toggle(상태 변경)과 3 Notes 입력이 있음. T-IOS는 Status 값만 노출하고 Notes는 읽기 전용
 - 호출하는 화면: [TI-EVT-P] Event History 목록 (5 [List] 버튼)
@@ -31,7 +31,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 
 ## 디스크립션
 
-**0  Event Detail 화면**
+**0  Event Details 화면**
 - 정의
   - Event History의 특정 Event의 상세 정보가 노출되는 화면
 - 동작

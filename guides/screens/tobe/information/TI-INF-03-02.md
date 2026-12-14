@@ -2,7 +2,7 @@
 cid: TI-INF-03-02
 pair_cid:
 tl_relation: 단독
-title: Run Report Detail
+title: Run Report Details
 path: Information > Run Report
 type: Page
 version: 2.1.14
@@ -21,7 +21,7 @@ basis_versions:
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=5375-1687
 ---
-# TI-INF-03-02 Run Report Detail
+# TI-INF-03-02 Run Report Details
 
 - T/L 차이: T-IOS 단독 (IA에 L 짝 없음)
 - 호출하는 화면: 없음
@@ -31,7 +31,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 
 ## 디스크립션
 
-**0  Run Report Detail 화면**
+**0  Run Report Details 화면**
 - 정의
   - Run Report 목록에서 특정 리포트 선택 시 노출되는 상세 화면
 - User Type : <span style="color:red">Service, Admin, User</span>
