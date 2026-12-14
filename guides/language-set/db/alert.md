@@ -3,9 +3,12 @@
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
 - Alert · Confirm · Toast와 MS(Material Setup) Alert · Confirm · Toast의 제목 · 부제 · 버튼 글자 (2026-12-14, R037 하승현 요청). 기준은 Figma 「Alert / Confirm」 페이지 6개 섹션 = `alert/` 카탈로그(`alert-catalog.csv` · `alert-catalog-ms.csv` · `toast-catalog.csv` · `toast-catalog-ms.csv`). 사용 여부가 「삭제」(Figma 취소선)인 번호는 넣지 않음
-- Language ID 메뉴 글자 `ALT`. 같은 영어 글자가 다른 메뉴 파일에 이미 있으면 새 번호를 만들지 않고 그 ID를 `ref`로 다시 씀(번역 · 검증 상태는 원래 줄 그대로)
+- **제목 · 부제 Language ID는 팝업 단위**(2026-12-14, R040 하승현 결정): 상위 ID = 카탈로그 번호(`Alert_001`), 하위 ID = `LID-{섹션 글자 3}-{카탈로그 번호 세 자리}-{T|S}`(T 제목 · S 부제, 예: `LID-ALT-001-T` · `LID-ALT-001-S`). 섹션 글자: Alert `ALT` · Confirm `CFM` · Toast `TST` · MS Alert `MSA` · MS Confirm `MSC` · MS Toast `MST`
+  - 문장 전체가 다른 팝업의 제목 또는 부제와 같으면 새 ID를 만들지 않고 먼저 나온 팝업의 ID를 `ref`로 다시 씀(팝업마다 한 줄). 「먼저」는 섹션 순서(Alert → Confirm → Toast → MS Alert → MS Confirm → MS Toast) · 번호 순서. ref로 쓰이는 줄은 원래 팝업이 지워져도 `사용`으로 두고, 지운 번호는 다시 쓰지 않음
+  - 다른 메뉴 파일에 같은 글자가 있어도 메뉴 ID를 `ref`로 쓰지 않고 팝업 ID를 줌(번역 · 검증 상태는 그 메뉴 줄 그대로 복사, 비고에 `같은 글자: LID-…`). README 「같은 글자는 한 ID」의 예외
+- **버튼**: 공통 D. 버튼(`LID-COM-BTN-…`)이나 다른 메뉴 줄을 `ref`로 다시 씀. 팝업에서만 쓰던 버튼(Leave · Exit Program · Overwrite · Activate · Deactivate · Continue · Discard · Proceed)은 R040에서 공통 D에 더함(`LID-COM-BTN-020 ~ 027`), Log Out은 공통 `LID-COM-MEN-042`
 - **CID 칸은 화면 CID가 아니라 카탈로그 번호**(`Alert_001` 등)입니다. 그 번호를 부르는 화면은 카탈로그의 「사용 화면」 칸에 있습니다. 비고에는 번호와 자리(제목 · 부제 · 버튼)를 적음
-- 행 247개 (새 줄 218 · ref 29), 사용 247 · 삭제 0
+- 행 257개 (새 줄 225 · ref 32), 사용 257 · 삭제 0. R037에서 만든 `LID-ALT-001 ~ 218`은 R040에서 위 체계로 바뀜(옛 ID → 새 ID는 `db/history.md` 항목 이력 `변경 (ID 변경)` 줄)
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
