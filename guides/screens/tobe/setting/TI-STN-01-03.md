@@ -55,6 +55,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 - 정책 참고 : POL-TST-004
 
 **3  Cost or TAT 우선순위 정보**
+- <span style="color:red">영역 제목 : Comparison</span>
 - 노출 항목
   - (1-1) 해당 일자에 진행한 Test 중 Cost or TAT 우선순위에 따른 정보 노출
   - <span style="color:red">해당 일자에 진행한 Test가 없으면 Total Cost · Total TAT 값 자리에 `-` 노출</span>
@@ -98,6 +99,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | Prioritize Cost Reduction | 화면 3 | LID-STN-113 |
 | Prioritize TAT Reduction | 화면 3 | LID-STN-117 |
 | Total Cost | 화면 3 | LID-STN-158 |
+| Comparison | 화면 3 (비교 영역 제목) | LID-STN-156 |
 | Total TAT | 화면 3 | LID-STN-159 |
 | Prioritize High-throughput Extraction for optimal number you entered or more samples; otherwise, prioritize Flexible Extraction. | 화면 3 | LID-STN-114 |
 | Minimize turnaround time by prioritizing High-throughput Extraction | 화면 3 | LID-STN-118 |
