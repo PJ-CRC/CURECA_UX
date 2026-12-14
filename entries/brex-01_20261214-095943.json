@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-095943",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T09:59:43+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Event History Ⓛ / Ⓣ ",
+  "frame": "LI-EVT-01-P (2.1 2차 기획)",
+  "nodeId": "1875:80526",
+  "type": "",
+  "text": "새로 넣은 디스크립션에서 공통 UX 참고 뺌",
+  "note": "7 [Back to list] 칸의 「공통 UX 참고 : COMM-5-c」 줄 뺌\n근거: 작업방은 이전 Common UX 체계를 써서 새 COMM 번호를 넣지 않음 (요청자 결정 2026-12-14)",
+  "shot": ""
+}
