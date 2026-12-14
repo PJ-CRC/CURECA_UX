@@ -244,3 +244,4 @@
 | 2026-12-11 | Tobe · UI 문구 대조 확정 반영: LID-IVT-027 Fill Level 다시 씀(삭제 → 사용, CID TI · LI-IVT-01-T), LID-IVT-160 Prev 추가 (`db/history.md` 항목 이력) | 사용자 요청 (최고관리자) |
 | 2026-12-11 | Tobe · UI 문구 대조 확정 반영 (Run 페이지 LI-IVT-03-T-P · 04-T-P): LID-IVT-137 Item Details · LID-EVT-039 Close CID에서 빼고, LID-STN-006 Items · LID-IVT-080 LB Tub (Prep) CID 추가, LID-IVT-075 GI-V IC CID에서 LI-IVT-04-T-P 뺌 (`db/history.md` 항목 이력) | 사용자 요청 (정다예) |
 | 2026-12-11 | LID-RUN-054 · 055 · 056 범례 마침표 뺌 (상태값이라 마침표 없음, 정다예 결정) | 사용자 요청 (정다예) |
+| 2026-12-14 | Tobe · UI 디자인 대조 확정 반영: ref LID-EVT-039 Close · LID-IVT-150 Module-Unit 삭제, LID-IVT-137 Item Details CID에서 TI-IVT-03-T-P · 04-T-P 뺌 (`db/history.md` 항목 이력) | 사용자 요청 (최고관리자) |
