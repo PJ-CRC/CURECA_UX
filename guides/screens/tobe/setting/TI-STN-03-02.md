@@ -63,6 +63,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 **3  Items 개수**
 - 정의 : Extraction Protocol 모든 항목 개수 총합 출력
+- <span style="color:red">표기 : {노출 개수} of {전체 개수} Items (예: 10 of 25 Items), 검색 조건 변경 시 즉시 업데이트</span>
 - 최소/최대값
   - 최소 1개
   - 최대 25개
@@ -70,9 +71,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 정책 참고 : POL-TST-006
 
 **3-1  노출 개수(Dropdown)**
-- Default : 10 items
+- <span style="color:red">정의 : (3) Items 개수 앞, 같은 줄에 노출</span>
+- Default : <span style="color:red">10</span>
 - 드롭다운 리스트 항목
-  - 10 items, 30 items, 50 items, 100 items
+  - <span style="color:red">10, 30, 50, 100</span>
 - 공통 UX 참고 : COMM-5-g
 
 **4  [Edit] 버튼**
@@ -121,10 +123,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - 선택 시 해당 행 바로 아래(Index + 1)에 복사본 행 생성
   - 생성된 행은 목록에 바로 반영
   - 복사본 명칭 : 기존 Protocol명 + 언더바(_) + Copy, 동일 명칭 복사본이 있으면 맨 뒤 (N) 순번 부여(N은 1부터)
-  - <span style="color:red">Protocol이 최대 개수(25개)일 때 선택 시 Alert 노출 : Alert_057</span>
+  - Protocol이 최대 개수(25개)일 때 선택 시 Alert 노출 : Alert_057
 - 정책 참고 : POL-TST-006
 
 **5-6  상세 화면 이동 버튼**
+- <span style="color:red">정의 : 컬럼 머리에 Details 노출, 행마다 상세 화면 이동 버튼 노출</span>
 - 동작
   - 선택 시 [TI-STN-03-02-02-V] 화면으로 이동
 
@@ -155,8 +158,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 2-1 | 검색 필드 Placeholder | Enter protocol name / Enter modified by | 기존 원본 (asis TI-STN-03-02 검색 영역), 공통 글자 규칙 |
-| 3 | Items | 25 | 기존 원본 |
-| 3-1 | 노출 개수 | 10 items | Common UX COMM-5-g Default |
+| 3 | Items | 10 of 25 Items | 전체 개수 기존 원본, 노출 개수 = 노출 개수 Default 10 (Common UX COMM-5-g 번호 1) |
+| 3-1 | 노출 개수 | 10 | Common UX COMM-5-g Default |
 | 5 | 목록 | 기존 원본 10행 그대로 (SG-RESPI · SG protocol · Applied · - · - / Test Protocol AA ~ II · - · Admin01 ~ 09 · 2026-03-24 10:24:56) | asis TI-STN-03-02 목록 |
 | 6 | Pagination | 기존 원본 그대로 (1 ~ 3) | asis TI-STN-03-02 |
 | Case 1 | 검색 결과 없음 | asis `TI-STN-03-01 / 세부정의` 2-3 값 그대로 (OAKS · 10000 · Items 0 · No results found.), 목록 머리는 본 화면 목록 머리와 같게 | asis `TI-STN-03-01 / 세부정의` 2-3 (TI-STN-03-02가 가리킴) |
