@@ -960,7 +960,7 @@ module.exports = function register(on, h) {
     if (!txt.startsWith('{') || !b.pages) throw new Error('프레임 목록 형식이 아닙니다.');
     const p = ensureProj(key, '');
     core.writeText(path.join(h.projDir(key), 'catalog.json'), '{"savedAt":"' + core.now() + '",' + txt.slice(1));
-    if (b.fileName) p.name = nn(b.fileName);
+    if (b.fileName) { p.name = nn(b.fileName); core.syncTeamProjName(key, p.name); }
     saveProj(p);
     if (!setEditablePage(key, p.link) && b.editablePageId) {
       p.editablePageId = nn(b.editablePageId);
