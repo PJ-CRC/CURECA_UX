@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-182522",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T18:25:22+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Setting  Ⓛ / Ⓣ ",
+  "frame": "Tube Setting UI 1280 (2.1 2차) 13564:33004 · 34888 · 36781 · 13711:12758",
+  "nodeId": "13564:33004",
+  "type": "",
+  "text": "[이슈] 1280 목록 머리글 Body Diameter (mm) 칸 넘침",
+  "note": "1280 목록 표 머리글 「Body Diameter (mm)」(148px)가 칸 폭 139px보다 넓어 오른쪽 Modified Date/Time 칸에 겹침, 「Cap Diameter (mm)」도 칸에 꽉 참. 띄어쓰기 전(Body Diameter(mm) 144px)에도 넘쳤음. 칸 폭 · 글자 크기 · 줄바꿈 중 UI에서 정해야 함 (고치지 않고 이슈로 둠, 요청자 결정 2026-12-14)",
+  "shot": ""
+}
