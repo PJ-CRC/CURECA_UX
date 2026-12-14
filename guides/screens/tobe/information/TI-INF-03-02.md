@@ -3,7 +3,7 @@ cid: TI-INF-03-02
 pair_cid:
 tl_relation: 단독
 title: Run Report Details
-path: Information > Run Report
+path: Information > Run Report > Run Report Details
 type: Page
 version: 2.1.14
 date: 2026.10.30
