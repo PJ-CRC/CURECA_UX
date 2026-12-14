@@ -67,7 +67,9 @@ started: 2026-12-14
 | Run Report (TI-INF-03-01) | | 화면 변경 | 요건 1 | 1단계 Common UX 번호 | 이미 있음 (TI-INF-03-01-R01) |
 | Assay Pack Setting (TI-STN-08) | | 화면 변경 | 요건 1 | 1단계 Common UX 번호 | 이미 있음 (TI-STN-08-R01) |
 | Tube Setting (TI-SVS-01) | | 화면 변경 | 요건 1 | 1단계 Common UX 번호 | 이미 있음 (TI-SVS-01-R01) |
-| Protocol Setting (TI-STN-03-01 · TI-STN-03-02) | | 확인 필요 | 요건 1 | 1단계 Common UX 번호 (화면 MD에 `10 items`) | 완료 때 확인 (진행 중 작업 20261214-하승현-protocol-setting-ui-match 메뉴) |
+| Protocol Setting (TI-STN-03-01 · TI-STN-03-02) | 하승현 | 확인 필요 | 요건 1 | 1단계 Common UX 번호 (화면 MD에 `10 items`) | 해당 없음 (진행 중 작업 20261214-하승현-protocol-setting-ui-match 요건 2 · 3에서 반영, 화면 MD 이미 `{N} of {M} Items`, 2026-12-14 5단계 확인) |
+| Inventory Usage History (LI-IVT-06-T) | 최고관리자 | 화면 변경 | C3 (Alert 마침표, 요청자 확인 8) | 4단계 언어셋 대조 (LID-IVT-152 · 154 T/L 같은 줄) | 반영 대기 (LI-IVT-06-T-R08) |
+| Inventory Usage History (LI-IVT-06-T) | 최고관리자 | 화면 변경 | C2 (Module-Unit 라벨, 요청자 확인 7) | 4단계 언어셋 대조 (LID-IVT-150 T/L 삭제) | 반영 대기 (LI-IVT-06-T-R09) |
 
 ## 읽은 화면
 
@@ -187,7 +189,7 @@ started: 2026-12-14
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-14 | 1단계 · 절차 5번 (질문 6) | 이번 작업 화면의 반영 대기 항목 TI-IVT-06-T-R01을 반영할지 | TI-IVT-06-T #4 · #6 | | 반영 (2026-12-14, 요청 R032 글로 받음) |
 | 2 | 2026-12-14 | 1단계 · 절차 5번 (질문 7) | 요건 목록과 흐름(1 → 2 → 3 → 4 → 5)대로 진행할지, 2단계로 넘어갈지 | TI-IVT-06-T | | 이대로 진행 (2026-12-14) |
-| 3 | 2026-12-14 | 2단계 · 절차 3 (`예외`) | 짝 화면 Inventory Usage History (LI-IVT-06-T)에 노출 개수 Dropdown(`10 items`)이 있는데, Common UX COMM-5-g는 L-IOS 노출 개수 고정 · `Items {전체 개수}`임. L-IOS 화면을 어떻게 할지 | LI-IVT-06-T #4 · #6 | LI-IVT-06-T는 고치지 않고 그대로 둠 | |
+| 3 | 2026-12-14 | 2단계 · 절차 3 (`예외`) | 짝 화면 Inventory Usage History (LI-IVT-06-T)에 노출 개수 Dropdown(`10 items`)이 있는데, Common UX COMM-5-g는 L-IOS 노출 개수 고정 · `Items {전체 개수}`임. L-IOS 화면을 어떻게 할지 | LI-IVT-06-T #4 · #6 | LI-IVT-06-T는 고치지 않고 그대로 둠 | 그대로 둠 (2026-12-14, 「Q3은 1단계대로 그대로 둠」 R032) → 반영 대기 항목 만들지 않음 |
 | 4 | 2026-12-14 | 4단계 · 절차 3 (UX 확정) | 사용자 확인 목록과 질의가 모두 풀림. 최종으로 UX 확정을 할지 | TI-IVT-06-T | | UX 확정함 (2026-12-14) |
 | 5 | 2026-12-14 | 4단계 · 절차 3 순서 3 (UI 작업 줄) | 요건 1 UI 작업 줄: `대상` (노출 개수 Dropdown 자리 · 모양이 바뀌고, 화면 글자 `Items 486 → 10 of 486 Items`) | TI-IVT-06-T #4 · #6 | | 대상 아님 (2026-12-14) |
 | 6 | 2026-12-14 | 4단계 · 절차 3 순서 3 (Ver) | 이번 작업의 Ver (지금 2.1.18) | TI-IVT-06-T | | 버전 표기 안 함 (2026-12-14, 다시 물어 받음) → Ver 2.1.18 그대로(화면 MD `version` · 패널 Ver 안 고침), 새 Ver 업데이트 메모 만들지 않음 (20261208 instrument-overview 「버전 추가하지 않음」과 같게) |
