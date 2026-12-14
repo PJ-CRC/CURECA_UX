@@ -74,7 +74,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 - 케이스 참고 : LI-STN-01/Case > Case 1
 
 **6  <span style="color:red">Nucleic Acid Extraction Device Allocation Policy 영역</span>**
-- <span style="color:red">정의 : 설정된 추출 장치 할당 정책과 Setting count 조회</span>
+- <span style="color:red">정의 : 설정된 추출 장치 할당 정책과 Count 조회</span>
 - <span style="color:red">Default : Prioritize Cost Reduction</span>
 - 공통 UX 참고 : COMM-5-q
 - 정책 참고 : POL-TST-004
@@ -124,7 +124,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=50
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | 1 | 배너 문구 | You can configure the following settings in the T-IOS. | 기존 원본 (Policy Setting_asis LI-STN-01 `3543:522491`), 공통 글자 규칙 |
-| 6 | 선택 값 · Setting count | Prioritize Cost Reduction · 64 | POL-TST-004 Default, 기존 원본 |
+| 6 | 선택 값 · Count | Prioritize Cost Reduction · 64 | POL-TST-004 Default, 기존 원본 |
 | 7 | 선택 값 | Cyclic-CMTA | POL-TST-001 Default |
 | 8-1 | Test Cut-off Time | 06:00 | POL-TST-002 Default |
 | 8-2 | Allow Protocol Changes Before Test | On | POL-TST-001 Default (기존 원본 화면은 Off) |
