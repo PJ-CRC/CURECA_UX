@@ -2,11 +2,11 @@
   "id": "brex-gram-2_R035",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-14T15:11:41+09:00",
+  "status": "진행 중",
+  "at": "2026-12-14T15:11:52+09:00",
   "createdAt": "2026-12-14T10:45:06+09:00",
   "by": "하승현",
-  "doneBy": "하승현",
+  "doneBy": "Claude",
   "pc": "BREX_GRAM_2",
   "reqId": "R035",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,56 +18,11 @@
   "type": "요청",
   "layout": "",
   "text": "화면 수정 진행해.\n작업 규칙대로 1단계부터 해야하는데, 이미 이전에 했으니, 바로 4단계부터 진행해줘.",
-  "note": "",
+  "note": "4단계 절차 1: 답 반영 중 (Q1 뒤로 가기 제목, Q2 · C1 ~ C13 확인)\n\n작업 기준: basis 2026-12-14 10:55 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [
-    {
-      "nodeId": "4673:6726",
-      "name": "TI-STN-03-01"
-    },
-    {
-      "nodeId": "4673:6200",
-      "name": "TI-STN-03-02"
-    },
-    {
-      "nodeId": "4754:7202",
-      "name": "TI-STN-03-01-01"
-    },
-    {
-      "nodeId": "4675:29261",
-      "name": "TI-STN-03-02-01"
-    },
-    {
-      "nodeId": "4754:6709",
-      "name": "TI-STN-03-01-02"
-    },
-    {
-      "nodeId": "4675:16018",
-      "name": "TI-STN-03-01-02-01-V"
-    },
-    {
-      "nodeId": "4675:27481",
-      "name": "TI-STN-03-01-02-01-M"
-    },
-    {
-      "nodeId": "4675:2176",
-      "name": "TI-STN-03-02-02-V"
-    },
-    {
-      "nodeId": "4675:27849",
-      "name": "TI-STN-03-02-02-M"
-    },
-    {
-      "nodeId": "4675:24605",
-      "name": "LI-STN-03-01-02-01"
-    },
-    {
-      "nodeId": "4675:25356",
-      "name": "LI-STN-03-02-02"
-    }
-  ],
+  "frames": [],
   "marks": [],
   "ask": null,
   "replies": [
