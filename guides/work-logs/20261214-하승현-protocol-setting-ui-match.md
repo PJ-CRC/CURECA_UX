@@ -2,7 +2,7 @@
 status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 하승현
 menu: Setting · Protocol Setting (STN-03)
-cids: []
+cids: [TI-STN-03-01, TI-STN-03-02, TI-STN-03-01-01, TI-STN-03-02-01, TI-STN-03-01-02, TI-STN-03-01-02-01-V, TI-STN-03-01-02-01-M, TI-STN-03-02-02-V, TI-STN-03-02-02-M]
 policies: []
 cid_system:
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4397-17867 (Protocol Setting_tobe(완료))
@@ -23,13 +23,13 @@ started: 2026-12-14
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | |
+| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 |
 | 2. 근거 · 분석 | | | |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 요청 글 · 공유 파일에서 요건을 뽑고 대상 화면을 짚음
+이어서 작업할 곳: 1단계 · 절차 5번 요건 목록 확인 질문 보냄(Workbench R035 「보류」, 요청자 확인 1 ~ 3), 답 받으면 "답을 받은 뒤"부터 (다시 읽을 곳: `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" / 작업 기록 "요건 목록" 요건 9 · 10 · 12 · "요청자 확인")
 
 ## 요청
 Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음 글은 4단계부터였으나 답(2026-12-14 10:50)으로 「R034 요청 글로 1단계부터 진행」. 고칠 내용은 R034(Tobe · UI · 언어셋 문구 비교, 2026-12-14 하승현 확정 답 Q1 ~ Q49) 답변의 [요청 글] 11줄. 언어셋 DB는 R034에서 이미 반영함(`language-set/db/setting-protocol.md` · `db/history.md`).
@@ -198,8 +198,8 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 
 | 화면 (CID) | 작성자 | 영향 (화면 변경 / 디스크립션 변경 / 확인 필요) | 무엇 때문 (요건 번호 · 정책) | 찾은 곳 (1단계 글자 · Common UX 번호 · 호출 관계 / 2단계 정책) | 처리 (반영 대기 항목 ID) |
 | --- | --- | --- | --- | --- | --- |
-| Pre-Treatment Protocol Info (TI-SPT-01-02) | 정다예 | 확인 필요 | 요건 5 (TI-STN-03-01-02 제목 Pre-Treatment Protocol Setting → Pre-Treatment Protocol) | 1단계 글자 · 디스크립션 #3 「Protocol Setting > Pre-Treatment Protocol Setting에서 설정한 정보 노출」 | 완료 때 만듦 |
-| Extraction Protocol Info (TI-SPT-01-03) | 정다예 | 확인 필요 | 요건 6 (TI-STN-03-02-02 제목 Extraction Protocol Setting 없앰) | 1단계 글자 · 디스크립션 #3 「Protocol Setting > Extraction Protocol Setting에서 설정한 정보 노출」 | 완료 때 만듦 |
+| Protocol Info - Pre-Treatment Protocol (TI-SPT-01-02) | 정다예 | 확인 필요 | 요건 5 (TI-STN-03-01-02 제목 Pre-Treatment Protocol Setting → Pre-Treatment Protocol) | 1단계 글자 · 디스크립션 #3 「Protocol Setting > Pre-Treatment Protocol Setting에서 설정한 정보 노출」 | 완료 때 만듦 |
+| Protocol Info - Extraction Protocol (TI-SPT-01-03) | 정다예 | 확인 필요 | 요건 6 (TI-STN-03-02-02 제목 Extraction Protocol Setting 없앰) | 1단계 글자 · 디스크립션 #3 「Protocol Setting > Extraction Protocol Setting에서 설정한 정보 노출」 | 완료 때 만듦 |
 
 ## 읽은 화면
 
@@ -219,7 +219,7 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 | Pre-Treatment Protocol Setting (LI-STN-03-01-02) | 화면 MD · 기획 프레임 (짝 화면) | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4755-7502 |
 | Protocol Details (LI-STN-03-01-02-01) | 화면 MD · 기획 프레임 (짝 화면) | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-24605 |
 | Extraction Protocol Setting (LI-STN-03-02-02) | 화면 MD · 기획 프레임 (짝 화면) | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=4675-25356 |
-| Pre-Treatment Protocol Info (TI-SPT-01-02) · Extraction Protocol Info (TI-SPT-01-03) | 화면 MD 디스크립션 #3만 (호출 관계 · 같은 글자) | |
+| Protocol Info - Pre-Treatment Protocol (TI-SPT-01-02) · Protocol Info - Extraction Protocol (TI-SPT-01-03) | 화면 MD 디스크립션 #3만 (호출 관계 · 같은 글자) | |
 
 ## 뒤 단계용 확인 항목(claude)
 
@@ -257,6 +257,9 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-14 | 1단계 · 절차 5 (질문 4) | 짝 화면 Protocol Details (LI-STN-03-01-02-01)도 Process Guide 범위 단위 제거(요건 9) · 공정 7 이름표 Time (min) → Time(요건 10)을 같게 고칠지 | LI-STN-03-01-02-01 #3 · #4 | | |
+| 2 | 2026-12-14 | 1단계 · 절차 5 (질문 4) | 짝 화면 Extraction Protocol Setting (LI-STN-03-02-02)도 Plate 5 · 7 이름 Not Used → N/A(요건 12)로 같게 고칠지 | LI-STN-03-02-02 #2 | | |
+| 3 | 2026-12-14 | 1단계 · 절차 5 (질문 7) | 요건 목록(요건 1 ~ 12)과 흐름(1 → 2 → 3 → 4 → 5)대로 진행하고 2단계로 넘어갈지 | | | |
 
 ## 이 작업의 논의 대상
 
