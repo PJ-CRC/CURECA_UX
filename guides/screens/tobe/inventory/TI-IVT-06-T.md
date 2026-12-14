@@ -11,13 +11,13 @@ author: 최고관리자
 client_mode: []
 user_type: [Service, Admin, User]
 policies: [POL-INV-001, POL-INV-006, POL-COM-006, POL-EQP-009]
-basis: 2026-12-02 16:40 · history 7831eb82d
+basis: 2026-12-14 11:11 · history 8eb755283d
 basis_versions:
-  rules: CURECA 작업규칙 @2026-12-02 13:23
-  policy: CURECA 정책서 @2026-12-02 10:53
-  glossary: 기준데이터 @2026-11-30 19:08
-  screens: 화면 정의서 @2026-12-02 16:37
-  common_ux: Common UX (common-ux/comm-index.md) @2026-12-02 09:09
+  rules: CURECA 작업규칙 @2026-12-11 10:43
+  policy: CURECA 정책서 @2026-12-14 10:34
+  glossary: 기준데이터 @2026-12-14 10:36
+  screens: 화면 정의서 @2026-12-14 11:02
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-14 10:08
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7494
 ---
