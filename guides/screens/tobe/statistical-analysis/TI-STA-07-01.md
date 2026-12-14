@@ -70,8 +70,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
   - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
 - <span style="color:red">노출</span> 항목
   - Usage & Cost Trend
-  - 사용량 및 비용 단위 정보 : (Unit : count), (Unit : USD)
-    - <span style="color:red">사용량 단위는 (Unit : count), 품목별 세부 단위(sets, ea)는 Tooltip이나 Table에서 노출</span>
+  - 사용량 및 비용 단위 정보 : <span style="color:red">Unit : count</span>, <span style="color:red">Unit : USD</span>
+    - <span style="color:red">사용량 단위는 Unit : count, 품목별 세부 단위(sets, ea)는 Tooltip이나 Table에서 노출</span>
     - <span style="color:red">비용 통화는 Policy Setting > Cost Setting에서 고른 통화를 따름 (기본값 USD)</span>
   - <span style="color:red">Consumable/Reagent</span>별 사용량 및 비용 추이 차트 및 수치 정보
 - 정책 참고 : POL-STA-003, POL-STA-006, POL-TST-003
@@ -101,7 +101,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
 - 동작
   - Y축의 최소값은 0으로 고정하며, 최대값은 조회된 전체 사용량의 최고치에 따라 라이브러리가 자동 스케일링 하도록 설정
 - <span style="color:red">노출</span> 항목
-  - 좌측 상단 단위 정보 (Unit : count) 고정 텍스트
+  - 좌측 상단 단위 정보 <span style="color:red">Unit : count</span> 고정 텍스트
   - 사용량 단위 라벨 <span style="color:red">노출</span>
 - 정책 참고 : POL-STA-003, POL-STA-006
 
@@ -109,7 +109,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
 - 동작
   - Y축의 최소값은 0으로 고정하며, 최대값은 조회된 전체 비용 최고치에 따라 라이브러리가 자동 스케일링 하도록 설정
 - <span style="color:red">노출</span> 항목
-  - 우측 상단 단위 정보 (Unit : USD) <span style="color:red">노출</span>
+  - 우측 상단 단위 정보 <span style="color:red">Unit : USD</span> <span style="color:red">노출</span>
     - <span style="color:red">비용 통화는 Policy Setting > Cost Setting에서 고른 통화를 따름 (기본값 USD)</span>
   - 비용 라벨 <span style="color:red">노출</span>
 - 정책 참고 : POL-STA-003, POL-TST-003
@@ -118,7 +118,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
 - 동작
   - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
   - 마우스 오버 시 해당 시점의 상세 데이터 <span style="color:red">Tooltip</span> 노출
-    - <span style="color:red">Tooltip 노출 항목 : 날짜, Usage(품목별 세부 단위), Cost</span>
+    - <span style="color:red">Tooltip 노출 항목 : 날짜 · 요일, Usage(품목별 세부 단위), Cost</span>
 - <span style="color:red">노출</span> 항목
   - Total Usage
     - 좌측 Y축 기준의 단일 세로 막대 차트 형태로 <span style="color:red">노출</span>
@@ -219,16 +219,16 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
 | 2 | Segmented Control | Chart / Table (Chart 선택) | 기존 원본 그대로, POL-STA-001 규칙 5 |
 | 3 | 영역 타이틀 · 차트 범례 | Usage & Cost Trend / Usage · Cost | 기존 원본 그대로 |
 | 3-1 | 합계 표 | Total Usage 231 ea / Total Cost $2,272 | 지어 씀: 96-DWP(낱개 입고)는 `{수량} ea` (COMM-4-b(5/5)), 일별 값(3-5)의 합계 |
-| 3-2 | X축 | 01-01 ~ 01-07 (7개) | 기존 원본 그대로 (asis 3543:464264) |
-| 3-3 | 좌측 Y축 · 단위 | (Unit : count) / 50 · 40 · 30 · 20 · 10 · 0 | 단위는 기존 원본 그대로, 눈금은 지어 씀 (일별 사용량 17 ~ 50 ea에 맞춤, 기존 원본 5000 ~ 0을 같은 비율로) |
-| 3-4 | 우측 Y축 · 단위 | (Unit : USD) / $500 · $400 · $300 · $200 · $100 · 0 | 기존 원본 그대로 (통화 기본값 USD, POL-TST-003 규칙 1) |
+| 3-2 | X축 | 01/01 ~ 01/07 (7개) | 날짜 모양 UI 기준 (2026-12-14 Tobe · UI 문구 대조), 기존 원본 (asis 3543:464264) |
+| 3-3 | 좌측 Y축 · 단위 | Unit : count / 50 · 40 · 30 · 20 · 10 · 0 | 단위 괄호 뺌 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)), 눈금은 지어 씀 (일별 사용량 17 ~ 50 ea에 맞춤, 기존 원본 5000 ~ 0을 같은 비율로) |
+| 3-4 | 우측 Y축 · 단위 | Unit : USD / $500 · $400 · $300 · $200 · $100 · 0 | 단위 괄호 뺌 (UI 기준 (2026-12-14 Tobe · UI 문구 대조)), 값은 기존 원본 그대로 (통화 기본값 USD, POL-TST-003 규칙 1) |
 | 3-5 | 막대 · 꺾은선 | 막대 7개 17 · 24 · 30 · 40 · 30 · 50 · 40 ea / 꺾은선 7점 $166 · $235 · $312 · $388 · $291 · $478 · $402 | 막대 · 점 7개와 자리는 기존 원본 그대로 (asis 3543:464355), 값은 지어 씀 (기존 원본 비율 그대로, 단위 ea. 비용은 asis TI-STA-07-02 2-2 Cost 행) |
-| 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-07 | 기존 원본 그대로 |
+| 4 | Date Range | Daily (선택) / Monthly, 2026-01-01 ~ 2026-01-07 (기간 한 칸) | 기존 원본 값, 기간 한 칸 UI 기준 (2026-12-14 Tobe · UI 문구 대조) |
 | 5 | Legend 목록 9개 | Consumable (선택) / Reagent, 96-DWP (선택) · PCR Plate · 1000 μL Tip · 300 μL Tip · Wide Bore Tip · Empty Standard Tube · MM Tube · Sealing Film (비활성) · Stool Swab | `glossary/consumables.csv` Consumable 9개 UI 표기, 순서 COMM-4-b(3/5) 목록형 (C2), 첫 번째 선택 POL-STA-003 정의 (C6). Sealing Film 비활성은 지어 씀 (단가 없는 품목 예시, C5) |
 | 6 | 버튼 | Export | 기존 원본 그대로 |
-| Case 1-1 | 화면 조각 합계 | Total Usage 231 sets(23,100 ea) / Total Cost $2,279 | 기존 원본 본 화면 합계와 맞춤 (기존 조각 231 sets(23,100) · $2,279(231 box), 뒤 단계용 확인 항목 4) |
+| Case 1-1 | 화면 조각 합계 | Total Usage 231 sets (23,100 ea) / Total Cost $2,279 | 괄호 앞 띄움 (UI 기준 (2026-12-14 Tobe · UI 문구 대조), COMM-4-b(5/5)), 기존 원본 본 화면 합계와 맞춤 (기존 조각 231 sets(23,100) · $2,279(231 box), 뒤 단계용 확인 항목 4) |
 | Case 1-1 | 화면 조각 Legend 10개 | Allplex™ GI-Bacteria(I) Assay (선택) · Allplex™ GI-Bacteria(II) Assay · Allplex™ GI-Parasite Assay · Allplex™ GI-Virus Assay · Allplex™ HPV28 Detection · Allplex™ PneumoBacter Assay · Allplex™ Respiratory Panel 1 · Allplex™ Respiratory Panel 2 · Allplex™ Respiratory Panel 3 · Anyplex™ II STI-12 Detection | 기존 원본 10개 (첫 줄 선택 그대로), 순서 COMM-4-b(3/5) Product Name 오름차순 (C2), STI-12 이름 `glossary/test-items.csv` (C8) |
-| Case 1-1 | Tooltip | 01-05 / Usage 30 sets(3,000 ea) / Cost $291 | 기존 원본 그대로 |
+| Case 1-1 | Tooltip | 01/05 Mon / 30 sets (3,000 ea) Usage / $291 Cost | 기존 원본 값, 날짜 · 요일 · 값 뒤 이름 · 괄호 앞 띄움 UI 기준 (2026-12-14 Tobe · UI 문구 대조) (요일은 2026-01-05 실제 요일) |
 | Case 2 4-1 | Legend 목록 9개 | 96-DWP · PCR Plate · 1000 μL Tip · 300 μL Tip · Wide Bore Tip · Empty Standard Tube · MM Tube · Sealing Film · Stool Swab | 기존 원본 9개, 순서 COMM-4-b(3/5) 목록형 (C2) |
 | Case 2 4-2 | Legend Sample Preparation 6개 | LB Tub (Prep) · PBS Standard Tube · PBS Tub · Prelyser Standard Tube · Saline Standard Tube · Saline Tub | 기존 원본 7개에서 ASL Standard Tube를 뺌 (Q1의 답, C26), 순서 COMM-4-b(3/5) Product Name 오름차순 (C2) |
 | Case 2 4-2 | Legend Nucleic Acid Extraction 2개 | STARMag M96 Kit · STARMag Universal Cartridge Kit | 기존 원본 2개 그대로 |
@@ -248,7 +248,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
 | Total Usage | 화면 3-1 · 케이스 Case 1-1 | LID-STA-063 |
 | Total Cost | 화면 3-1 · 케이스 Case 1-1 | LID-STN-158 |
 | {n} ea | 화면 3-1 (n = 231) | LID-IVT-130 |
-| {n} sets({m} ea) | 케이스 Case 1-1 (n = 231 · 30, m = 23,100 · 3,000) | LID-STA-068 |
+| {n} sets ({m} ea) | 케이스 Case 1-1 (n = 231 · 30, m = 23,100 · 3,000) | LID-STA-068 |
 | Unit : count | 화면 3-3 | LID-STA-008 |
 | Unit : USD | 화면 3-4 | LID-STA-030 |
 | Date Range | 화면 4 | LID-STA-016 |
@@ -287,3 +287,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=57
 | Allplex™ Respiratory Panel 2 | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-097 |
 | Allplex™ Respiratory Panel 3 | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-098 |
 | Anyplex™ II STI-12 Detection | 케이스 Case 1-1 · Case 2 4-2 | LID-IVT-099 |
+| Mon | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-009 |
+| Tue | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-010 |
+| Wed | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-011 |
+| Thu | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-012 |
+| Fri | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-013 |
+| Sat | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-014 |
+| Sun | 케이스 Case 1-1 (Tooltip 날짜 뒤 요일) | LID-STA-015 |
