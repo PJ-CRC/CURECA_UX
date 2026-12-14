@@ -194,3 +194,4 @@
 | - | 2026-12-13 | Profile | 화면 변경 (UI 기준): • Case 1-1 General 탭 ID 카드 · Event Notifications 토글 | - | TI-CPW-02-P | 정다예 | Tobe · UI 문구 대조 확정 |
 | - | 2026-12-13 | Profile | 화면 변경 (UI 기준): • 1-1 ID 읽기 전용 입력칸 → 사용자 아이콘 · 계정 종류(Admin) · ID 카드 (Common UX User 아이콘) | - | LI-CPW-01-P | 정다예 | Tobe · UI 문구 대조 확정 |
 | - | 2026-12-13 | Profile | 화면 변경 (UI 기준): • Case 1-1 General 탭 ID 카드 | - | LI-CPW-02-P | 정다예 | Tobe · UI 문구 대조 확정 |
+| - | 2026-12-14 | Event History | 텍스트 변경: • (7) [Back to list] 버튼 추가 (Popup 왼쪽 위, 목록으로 전환, Text Button Underline)<br>• (3) Notes 편집 상태의 Save · Cancel을 아이콘 → [Cancel] · [Save] 글자 버튼으로 (L만) | LI-EVT-01-P | TI-EVT-01-P | 서보경 | Event History UI ↔ UX 점검 (요청자 결정) · 언어셋 LID-EVT-026 · LID-STN-021 · LID-STN-022 |

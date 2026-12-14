@@ -100,6 +100,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 - 동작
   - 클릭 시, Event Popup 닫힘
 
+**7  [Back to list] 버튼**
+- 위치 : Popup 왼쪽 위 (제목 위)
+- 동작
+  - 클릭 시, Event 목록으로 전환 : TI-EVT-P (5 [List]와 같음)
+- 공통 UX 참고 : COMM-5-c (Text Button Underline)
+
 ## 케이스
 
 없음 (`Event History_asis` 페이지에 TI-EVT-01-P 케이스 프레임 없음)
@@ -150,3 +156,4 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
 | Updated Date/Time | 화면 4 | LID-EVT-027 |
 | Updated by | 화면 4 | LID-EVT-028 |
 | List | 화면 5 | LID-EVT-036 |
+| Back to list | 화면 7 | LID-EVT-026 |
