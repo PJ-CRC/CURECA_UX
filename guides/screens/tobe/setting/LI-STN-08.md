@@ -79,14 +79,14 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
 
 **2  Items 개수**
 - Items : 등록된 파일 전체 건수 (검색 시 검색 결과 건수)
-- 노출 개수 : 10 items 고정
+- 노출 개수 : <span style="color:red">10 items 고정</span>
 - 공통 UX 참고 : COMM-5-g
 
 **4  Assay Pack 파일 리스트**
 - 정의 : 등록된 Assay Pack 파일 리스트
 - 정렬
   - Default : 등록 일시(Registered Date/Time) 기준 최신순(내림차순)
-  - 정렬 가능한 컬럼 항목 : Active
+  - <span style="color:red">정렬 가능한 컬럼 항목 : Active</span>
 - 컬럼 항목
   - Product Name : 파일의 제품 이름 (Master는 「Master Info」)
   - Version : 파일 버전
@@ -117,7 +117,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
   - 선택 시 File Details 패널이 목록 위에 겹쳐 노출 : LI-STN-08-P
 
 **5  Pagination**
-- Pagination 유형 : Type 1 Number (10개 단위)
+- <span style="color:red">Pagination 유형 : Type 1 Number</span> (10개 단위)
 - 공통 UX 참고 : COMM-5-l
 
 ## 케이스
