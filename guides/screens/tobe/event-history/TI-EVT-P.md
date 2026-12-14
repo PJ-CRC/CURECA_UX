@@ -59,7 +59,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=37
   - Default : All
   - 드롭다운 리스트 항목 : All, Open, Closed
 - 기간 검색(Period)
-  - Occurred Date : Event 발생 일시 기준으로 기간 검색
+  - 기능 : Event 발생 일시(Occurred Date) 기준으로 기간 검색
   - Default : 최근 7일 (오늘 포함)
   - 오늘 이후 날짜 선택 불가
   - 최대 선택 기간 : 1년
