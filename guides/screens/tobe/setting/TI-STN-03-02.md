@@ -48,7 +48,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 공통 UX 참고 : COMM-5-p
 
 **2-1  검색 필드**
-- Protocol Name(Text Input), Modified By(Text Input)
+- Protocol Name(Text Input), <span style="color:red">Modified by</span>(Text Input)
 - 정의 : 각 검색 필드 조건을 AND 조건으로 결합한 결과 노출
 
 **<span style="color:red">~~2-2  [Reset] 버튼~~</span>**
@@ -104,7 +104,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - [TI-STN-03-02-01] 화면에서 [Apply] 버튼 선택 후 저장한 경우 노출
 - 미사용 시 : 하이픈(-) 노출
 
-**5-3  Modified By**
+**5-3  <span style="color:red">Modified by</span>**
 - 정의 : 해당 Protocol의 마지막 편집자 ID 노출
   - 최초 생성 시 생성한 ID 노출
   - SG protocol은 하이픈(-) 노출
@@ -145,7 +145,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 #### 1-1. 검색 결과 없음
 
-- Protocol Name 검색 조건 & Modified By 검색 조건과 일치한 항목이 없을 경우, 검색 결과 없음 노출
+- Protocol Name 검색 조건 & <span style="color:red">Modified by</span> 검색 조건과 일치한 항목이 없을 경우, 검색 결과 없음 노출
 
 ## Alert · Confirm · Toast
 
@@ -173,7 +173,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Extraction Protocol | 화면 1 | LID-STN-003 |
 | Protocol Name | 화면 2-1 · 5-1 | LID-STN-007 |
 | Enter protocol name | 화면 2-1 | LID-STN-004 |
-| Modified By | 화면 2-1 · 5-3 | LID-STN-009 |
+| Modified by | 화면 2-1 · 5-3 | LID-STN-009 |
 | Enter modified by | 화면 2-1 | LID-STN-005 |
 | Search | 화면 2-3 | LID-STN-016 |
 | {N} of {M} Items | 화면 3 (N = 10, M = 25) · 케이스 Case 1-1 (N = 0, M = 0) | LID-STN-006 |

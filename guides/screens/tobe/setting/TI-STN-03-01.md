@@ -49,7 +49,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 공통 UX 참고 : COMM-5-p
 
 **2-1  검색 필드**
-- Protocol Name(Text Input), Modified By(Text Input)
+- Protocol Name(Text Input), <span style="color:red">Modified by</span>(Text Input)
 - 정의 : 각 검색 필드 조건을 AND 조건으로 결합한 결과 노출
 
 **2-2  [Search] 버튼**
@@ -99,7 +99,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - [TI-STN-03-01-01] 화면에서 [Apply] 버튼 선택 후 저장한 경우 노출
 - 미사용 시 : 하이픈(-) 노출
 
-**5-3  Modified By**
+**5-3  <span style="color:red">Modified by</span>**
 - 정의 : 해당 Protocol의 마지막 편집자 ID 노출
   - 최초 생성 시 생성한 ID 노출
   - SG protocol은 하이픈(-) 노출
@@ -139,7 +139,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 #### 1-1. 검색 결과 없음
 
-- Protocol Name 검색 조건 & Modified By 검색 조건과 일치한 항목이 없을 경우, 검색 결과 없음 노출
+- Protocol Name 검색 조건 & <span style="color:red">Modified by</span> 검색 조건과 일치한 항목이 없을 경우, 검색 결과 없음 노출
 
 ### Case 2. 목록 정렬 정의
 
@@ -188,7 +188,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | 3-1 | 노출 개수 | 10 | Common UX COMM-5-g Default |
 | 5 | 목록 | 기존 원본 10행 그대로 (Seegene Protocol · SG protocol · Applied · - · - / Test Protocol AA ~ II · - · Admin01 ~ 09 · 2026-03-24 10:24:56) | asis TI-STN-03-01 목록 |
 | 6 | Pagination | 기존 원본 그대로 (1 ~ 10) | asis TI-STN-03-01 |
-| Case 1 | 검색 결과 없음 | 기존 원본 그대로 (OAKS · 10000 · No results found.), 개수 `Items 0` → `0 of 0 Items`, 목록 머리는 본 화면 목록 머리와 같게 (원본 `No.` 열 → Protocol Name · Usage · Modified By · Modified Date/Time · Copy · Details) | asis `TI-STN-03-01 / 세부정의` 2-3, 개수 표기 · Details는 본 화면 (3) · (5-6)과 같게 (Common UX COMM-5-g 번호 1) |
+| Case 1 | 검색 결과 없음 | 기존 원본 그대로 (OAKS · 10000 · No results found.), 개수 `Items 0` → `0 of 0 Items`, 목록 머리는 본 화면 목록 머리와 같게 (원본 `No.` 열 → Protocol Name · Usage · Modified by · Modified Date/Time · Copy · Details) | asis `TI-STN-03-01 / 세부정의` 2-3, 개수 표기 · Details는 본 화면 (3) · (5-6)과 같게 (Common UX COMM-5-g 번호 1) |
 | Case 2 | 정렬 예시 | 기존 원본 그대로 | asis `TI-STN-03-01 / 세부정의` 5 |
 | Case 3 | 복사본 예시 | 기존 원본 그대로 (Seegene Protocol_Copy · Seegene Protocol_Copy (1)), 목록 머리는 본 화면 목록 머리와 같게 (Details 포함) | asis `TI-STN-03-01 / 세부정의` 5-5, Details는 본 화면 (5-6)과 같게 |
 
@@ -201,7 +201,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Extraction Protocol | 화면 1 | LID-STN-003 |
 | Protocol Name | 화면 2-1 · 5-1 | LID-STN-007 |
 | Enter protocol name | 화면 2-1 | LID-STN-004 |
-| Modified By | 화면 2-1 · 5-3 | LID-STN-009 |
+| Modified by | 화면 2-1 · 5-3 | LID-STN-009 |
 | Enter modified by | 화면 2-1 | LID-STN-005 |
 | Search | 화면 2-2 | LID-STN-016 |
 | {N} of {M} Items | 화면 3 (N = 10, M = 1,000) · 케이스 Case 1-1 (N = 0, M = 0) | LID-STN-006 |

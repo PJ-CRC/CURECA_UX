@@ -350,6 +350,7 @@ Workbench R035 (하승현, 2026-12-14). 「화면 수정 진행해」 — 처음
 | C13 | 상위 Protocol 정보 Protocol Name 이름표 | 이름표 제거, Protocol명만 노출 | Protocol Name → (없음) | TI-STN-03-01-02 #1 · TI-STN-03-02-02-V #1 · TI-STN-03-02-02-M #4 | 요청 (요건 6) | X (T만) | O | 맞음 (2026-12-14) |
 | C14 | 화면 제목 Pre-Treatment Protocol (글자) | 제목 자리를 뒤로 가기 버튼(왼쪽 화살표 + Pre-Treatment Protocol, Text Button Basic M)으로, 선택 시 목록 [TI-STN-03-01]로 이동 | Pre-Treatment Protocol (제목) → < Pre-Treatment Protocol (뒤로 가기 버튼) | TI-STN-03-01-02 #8 | Q1의 답 | X (T만) | O | 맞음 (2026-12-14) |
 | C15 | (제목 · 경로 표시 없음, C6 · C7) | 화면 머리 왼쪽에 뒤로 가기 버튼(왼쪽 화살표 + Extraction Protocol), 선택 시 목록 [TI-STN-03-02]로 이동. UI 참고 화면 글자는 `Pre-Treatment Protocol`이지만 돌아가는 화면이 Extraction Protocol이라 그 이름으로 씀 | (없음) → < Extraction Protocol | TI-STN-03-02-02-V #6 · TI-STN-03-02-02-M #6 | Q1의 답, 호출 관계 (TI-STN-03-02 #5-6 → V, V #4 → M) | X (T만) | O | 맞음 (2026-12-14) |
+| C16 | 항목명 Modified By (검색 항목 · 목록 머리 · 정보 노출 항목) | 전치사 소문자로 표기 고침 (UX 확정 뒤 수정) | Modified By → Modified by | TI-STN-03-01 #2-1 · 5-3 (Case 1 포함) · TI-STN-03-02 #2-1 · 5-3 (Case 1 포함) · TI-STN-03-01-01 #3 · TI-STN-03-02-01 #3 · TI-STN-03-01-02 #1 · 4 · TI-STN-03-01-02-01-V #4 · TI-STN-03-01-02-01-M #1 · TI-STN-03-02-02-V #1 · TI-STN-03-02-02-M #4 · LI-STN-03-01-02-01 #2 · LI-STN-03-02-02 #1 | 요청자 확인 10의 답, Common UX 가이드 4장 공통 글자 규칙 | O | O | 맞음 (2026-12-14) |
 
 ## 검토 질의
 
