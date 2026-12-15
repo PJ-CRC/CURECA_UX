@@ -153,8 +153,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
 </head>
 <body>
 <nav class="appnav" aria-label="도구 메뉴">
-  <b class="appnav-brand">BREX AI Run</b>
-  <a href="Setup.html">시작 안내</a>
+  <a class="appnav-brand" href="Home.html" title="홈">BREX AI Run</a>
   <a href="Work.html">일정/작업</a>
   <a href="Common_UX_Guide.html">UX 문서</a>
   <a href="Figma_Workbench.html">Figma Workbench</a>
@@ -218,7 +217,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
       <p class="sub" style="margin:-4px 0 12px">여러 팀을 고를 수 있습니다. 팀이 없으면 <span class="tag" style="margin:0">팀별</span> 메뉴(일정/작업 · UX 문서 · 변경 이력 · 사용량 통계)를 쓸 수 없습니다.</p>
       <div class="mh">메뉴 권한 <button type="button" id="allOn">전부 쓰기</button><button type="button" id="allRead">전부 읽기</button><button type="button" id="allOff">없음</button></div>
       <div class="menus" id="fMenus"></div>
-      <p class="sub" style="margin:-4px 0 12px">읽기는 보기만, 쓰기는 수정 요청 등 바꾸기까지 됩니다. 시작 안내 · 내 정보는 권한과 상관없이 모든 계정이 씁니다.</p>
+      <p class="sub" style="margin:-4px 0 12px">읽기는 보기만, 쓰기는 수정 요청 등 바꾸기까지 됩니다. 홈 · 설정(시작 안내 포함)는 권한과 상관없이 모든 계정이 씁니다.</p>
       <div class="mh" id="apH">승인 권한</div>
       <div class="menus" id="fApproves"></div>
       <p class="sub" id="apSub" style="margin:-4px 0 12px">메뉴 권한과 따로 줍니다(여러 명에게 줄 수 있음). 체크한 사람에게만 승인 · 반려 버튼이 보입니다.</p>
@@ -403,7 +402,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     if (sel) b.active = $('fActive').checked;
     /* 2026-12-08 점검: 연 때의 수정 시각을 보내 그사이 다른 관리자가 바꾼 것을 덮어쓰지 않게(서버가 다르면 거절) */
     if (sel) { var was = ITEMS.filter(function(x){ return x.id === sel; })[0]; b.base = was && was.updatedAt != null ? was.updatedAt : null; }
-    if (!sel && !menus.length && !(await WB.confirm('사용할 메뉴가 하나도 없습니다.\n로그인하면 「시작 안내」 · 「내 정보」만 보입니다. 이대로 만들까요?', { ok: '만들기' }))) return;
+    if (!sel && !menus.length && !(await WB.confirm('사용할 메뉴가 하나도 없습니다.\n로그인하면 「홈」 · 「설정(시작 안내 포함)」만 보입니다. 이대로 만들까요?', { ok: '만들기' }))) return;
     var cur = sel && ITEMS.filter(function(x){ return x.id === sel; })[0];
     var teamMenu = MENUS.filter(function(m){ return m.team && menus.indexOf(m.key) >= 0; }).map(function(m){ return m.label; });
     /* 2026-12-04: 「팀 프로젝트 링크 관리」는 소속 팀이 있어야 쓴다(core.js userMenus) */

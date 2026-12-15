@@ -298,7 +298,7 @@ function meInfo() {
     manages: req ? userManages(u) : MANAGE_KEYS.slice(),
     approves: req ? userApproves(u) : APPROVE_KEYS.slice(),
     menus: MENUS.map((m) => ({ key: m.key, label: m.label, page: m.pages[0], pages: m.pages, admin: !!m.admin, write: String(m.write || '') })),
-    allowed, writes: req ? userWrites(u) : WRITE_KEYS.slice(), first: first || 'Account.html',
+    allowed, writes: req ? userWrites(u) : WRITE_KEYS.slice(), first: 'Home.html', firstMenu: first || 'Account.html',   // 첫 화면 = 홈(2026-12-15, 메뉴가 아니라 로그인한 누구나)
     teams: teamList(myTeams()), team: currentTeam(), teamMenus: TEAM_MENUS.slice(),
     dev: exists(path.join(C.root, 'workbench', 'dev.flag')),   // 개발 PC만 「감시 상태」 메뉴(2026-11-19)
     pc: C.pcName };   // 이 PC 이름(2026-12-07): 수정본 기록의 pc와 맞춰 「이 PC에서 고친 문서」를 가린다(UX_Guide chgShow)

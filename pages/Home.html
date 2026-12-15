@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홈</title>
+<meta name="description" content="내가 답할 것 · Claude가 처리 중인 것 · 보류된 요청과 최근 내 요청, 프로젝트 · 알림을 한눈에 봅니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="appnav.css">
+<script src="common.js"></script>
+<script src="wbsched.js"></script>
+<style>
+/* Hallmark · page: Home (Workbench app screen) · genre: modern-minimal · scope: app · theme: project DESIGN.md (ink, five signals, flat desk) · signature: 내가 할 일 표 · date: 2026-12-15 */
+/* critique: 첫 검토(2026-12-15)에서 고침 - 카드 제목이 페이지 이름이라 서로 같아 보임 → 요청 글 요약을 제목으로 · 0인 상태 칸이 빈 곳으로 이동 → 0이면 누를 수 없게 · 사용 한도가 메뉴 배지와 겹침 → 80% 넘을 때만 · 「처리 중」이 이 PC만 셈 → 이름에 밝힘 · 빈 할 일 칸 → 숨김 · 갈 곳 없음 → 내 프로젝트 · 최근 알림 칸 */
+/* waive F7: 상태 표시(.st)는 DESIGN.md 다섯 상태색 규칙(옅은 바탕 + 진한 글자 알약)이라 알약 모양을 쓴다 */
+/* 홈(2026-12-15): 로고를 누르면 오는 첫 화면. 데이터는 이미 있는 API만 읽는다(새 저장 없음).
+   답할 것 GET /api/asks · 이 PC 요청 GET /api/requests · 팀 이력(다른 PC 요청 완료 · 보류) GET /api/history · 작업 GET /api/jobs
+   · 감시 GET /api/agent/live · 사용 한도 미룸 GET /api/agent/hold · 사용 한도 /workbench/.plan_usage.json · 프로젝트 GET /api/projects · 알림 GET /api/notices.
+   색은 DESIGN.md 다섯 상태색만, 카드는 그림자 없이 선 하나. 간격은 4px 단위 */
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--font)}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.app-head{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.app-head .app-head-t{flex:1;min-width:280px}
+.app-head h1{margin:0;font-size:26px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.app-head p{margin:4px 0 0;color:var(--ink-3)}
+.app-head .today{display:block;margin:0 0 4px;font-size:14px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.head-r{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.lim{display:flex;gap:20px}
+.lim[hidden]{display:none}
+.lim div{display:flex;flex-direction:column;gap:0;min-width:96px}
+.lim span{font-size:12.5px;color:var(--ink-3)}
+.lim b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+.lim b small{font-size:12.5px;font-weight:500;color:var(--ink-3);margin-left:4px}
+.lim .warn b{color:var(--warn)} .lim .off b{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.btn:focus-visible,.stat:focus-visible,.rq:focus-visible,.more:focus-visible,.pj a:focus-visible,.nt a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 알림 띠: 사용 한도로 미룸 · 감시 꺼짐 */
+.band{display:flex;align-items:center;gap:16px;margin:20px 0 0;padding:12px 16px;border-radius:var(--card-r);background:var(--warn-soft);color:var(--ink);border:1px solid color-mix(in oklch, var(--warn) 25%, transparent)}
+.band[hidden]{display:none}
+.band .tx{flex:1;min-width:0;color:var(--ink-2)}
+.band .tx b{color:var(--warn);margin-right:8px}
+
+/* 상태 4칸: 0이면 누를 수 없고 흐리게 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin:24px 0 var(--section-gap)}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:start;gap:4px 12px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface);text-decoration:none}
+.stat .st{grid-column:1;justify-self:start}
+.stat .n{grid-column:2;grid-row:1 / span 2;font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stat .s{grid-column:1;font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.stat:hover{border-color:var(--line-2);background:var(--surface-2)}
+.stat.zero .n{color:var(--ink-3);font-weight:600}
+/* 이번 달 완료 칸: 날마다 끝낸 내 요청 막대(오늘 진하게, 남은 날은 바닥 선만) */
+.spark{grid-column:1 / -1;display:block;width:100%;height:28px;margin-top:8px}
+.spark rect{fill:color-mix(in oklch, var(--ok) 55%, var(--surface))}
+.spark rect.today{fill:var(--ok)} .spark rect.zero{fill:var(--line)} .spark rect.later{fill:var(--line);opacity:.5}
+
+/* 상태 표시(옅은 바탕 + 같은 계열 진한 글자) */
+.st{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.st.wait{background:var(--wait-soft);color:var(--wait)}
+.st.prog{background:var(--prog-soft);color:var(--prog)}
+.st.warn{background:var(--warn-soft);color:var(--warn)}
+.st.ok{background:var(--ok-soft);color:var(--ok)}
+.st.red{background:var(--red-soft);color:var(--red)}
+
+/* 본문 두 칸: 왼쪽 할 일 · 요청, 오른쪽 프로젝트 · 알림 */
+/* 두 줄로 맞춤(2026-12-15): 윗줄 이번 주 일정 | 내 프로젝트는 같은 높이, 아랫줄 최근 내 요청 | 최근 알림은 위로 맞춤 */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"wk pj" "mine nt";column-gap:32px;align-items:start}
+.a-wk{grid-area:wk} .a-pj{grid-area:pj} .a-mine{grid-area:mine} .a-nt{grid-area:nt}
+.a-wk,.a-pj{align-self:stretch;display:flex;flex-direction:column}
+.a-wk[hidden],.a-pj[hidden]{display:none}
+.a-wk > .card,.a-pj > .card{flex:1;display:flex;flex-direction:column}
+.a-wk .wk-f{margin-top:auto}
+.sec{margin-bottom:var(--section-gap)}
+.sec[hidden]{display:none}
+.sec-h{display:flex;align-items:baseline;gap:8px;height:28px;margin:0 0 12px}
+.sec-h h2{margin:0;font-size:17px;font-weight:800;line-height:1.4}
+.sec-h .c{font-size:15px;font-weight:600;color:var(--ink-3)}
+.sec-h .sp{flex:1}
+.more{font-size:13.5px;font-weight:600;color:var(--ink-2);text-decoration:none;border-radius:4px}
+.more:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--card-r)}
+.empty{margin:0;padding:24px 20px;color:var(--ink-3);text-align:center}
+
+/* 내가 할 일 표 */
+.todo{width:100%;border-collapse:collapse;table-layout:fixed}
+.todo th{padding:12px 20px;font-size:13px;font-weight:600;color:var(--ink-3);text-align:left;border-bottom:1px solid var(--line)}
+.todo td{padding:12px 20px;border-bottom:1px solid var(--line);vertical-align:middle}
+.todo tr:last-child td{border-bottom:0}
+.todo .c-st{width:112px} .todo .c-at{width:96px} .todo .c-act{width:128px;text-align:right}
+.todo .t{display:flex;align-items:baseline;gap:8px;min-width:0}
+.todo .t b{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.todo .id{flex:none;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.todo .q{margin-top:2px;font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.todo .at{font-size:13px;color:var(--ink-3);white-space:nowrap}
+
+/* 최근 내 요청 카드: 제목 = 요청 글 요약, 아래 = 고친 곳 */
+.rqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.rq{display:flex;flex-direction:column;gap:12px;min-width:0;overflow:hidden;padding:0 20px 20px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface);text-decoration:none}
+a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
+.rq .top{display:flex;align-items:center;gap:8px}
+/* 요청 카드 썸네일: 요청 캡처 → 그 프레임 캡처 → 그 페이지 첫 프레임 캡처(Figma Workbench 프로젝트 캡처). 없으면 고친 곳 이름 */
+.rq .th{position:relative;display:flex;align-items:center;justify-content:center;height:120px;margin:0 -20px 4px;background:var(--surface-2);border-bottom:1px solid var(--line);overflow:hidden}
+.rq .th img.ld{opacity:0}
+.rq .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
+.rq .th span{padding:0 20px;font-size:12.5px;color:var(--ink-3);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.rq .id{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.rq .top .st{margin-left:auto}
+.rq h3{margin:0;font-size:15px;font-weight:700;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.5em;overflow-wrap:anywhere}
+.rq .ft{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);display:flex;gap:8px;min-width:0}
+.rq .ft span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 오른쪽: 내 프로젝트 · 최근 알림 (목록 한 칸, 줄 구분) */
+.a-pj .card,.a-nt .card{overflow:hidden}
+.pj,.nt{list-style:none;margin:0;padding:0}
+.pj li + li,.nt li + li{border-top:1px solid var(--line)}
+.pj a,.pj .x,.nt a{display:flex;flex-direction:column;gap:0;padding:12px 16px;text-decoration:none;min-width:0}
+/* 프로젝트 머리글자 칸: 파일 이름 첫 글자, 팀 색 8가지 중 파일마다 하나(appnav.css .tc0~7) */
+.pj a{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center}
+.pj .pi{grid-row:1 / span 2;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:var(--tc-bg);color:var(--tc-fg);font-size:16px;font-weight:800}
+.pj a:hover,.nt a:hover{background:var(--surface-2)}
+.pj b,.nt b{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;min-width:0}
+.pj b span,.nt b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj small,.nt small{font-size:12.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj .now{flex:none;font-size:12px;font-weight:600;padding:0 8px;border-radius:999px;background:var(--accent-soft);color:var(--ink-2)}
+.nt b{font-weight:500;color:var(--ink-2)}
+.nt li.new b{font-weight:700;color:var(--ink)}
+
+/* 이번 주 일정(2026-12-15): 일정/작업 › 주간 진행 현황의 요약. 시트는 서버가 마지막으로 받은 사본(cache=1)만 읽는다(새로 받기는 수십 초) */
+/* 이번 주 요일 더미(사용량 통계 종이 더미와 같은 말씨): 더미 높이 = 그날 마감인 업무 수, 아래 = 요일 · 마감 건수. 오늘은 테두리, 지난 날은 흐리게 */
+.wk-top{display:grid;grid-template-columns:minmax(0,1fr) 248px;border-bottom:1px solid var(--line)}
+.wk3{padding:12px 20px 8px;border-right:1px solid var(--line)}
+.wk3 svg{display:block;width:100%;height:148px;overflow:visible}
+.wk3 .top{fill:color-mix(in oklch, var(--surface), var(--prog) var(--p))}
+.wk3 .l{fill:color-mix(in oklch, color-mix(in oklch, var(--surface), var(--prog) var(--p)), var(--ink) 7%)}
+.wk3 .r{fill:color-mix(in oklch, color-mix(in oklch, var(--surface), var(--prog) var(--p)), var(--ink) 16%)}
+.wk3 .ln{fill:none;stroke:color-mix(in oklch, color-mix(in oklch, var(--surface), var(--prog) var(--p)), var(--ink) 24%);stroke-width:.6}
+/* 바닥판: 모든 요일에 깔리는 기본 색 판(마감 없는 날은 이 판만 보인다) */
+.wk3 .sh{fill:color-mix(in oklch, var(--ink) 9%, var(--surface))}
+.wk3 .day.lv0 .top{fill:color-mix(in oklch, var(--ink) 14%, var(--surface))}
+.wk3 .day.lv0 .l{fill:color-mix(in oklch, var(--ink) 18%, var(--surface))}
+.wk3 .day.lv0 .r{fill:color-mix(in oklch, var(--ink) 24%, var(--surface))}
+.wk3 .day.later{opacity:.35}
+.wk3 .num{font-size:10px;fill:var(--ink-2);font-weight:700;font-variant-numeric:tabular-nums}
+.wk3 .num{fill:var(--ink)} .wk3 .day.lv3 .num,.wk3 .day.lv4 .num{fill:var(--surface)}
+.wk3 .dow{font-size:10.5px;fill:var(--ink-3)} .wk3 .day.today .dow{fill:var(--ink);font-weight:800}
+.wk3 .cap{margin:4px 0 0;font-size:12px;color:var(--ink-3)}
+.wk-n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+.wk-n div:nth-child(n+3){border-top:1px solid var(--line)}
+.wk-n div:nth-child(2n){border-left:1px solid var(--line)}
+.wk-n div{display:flex;flex-direction:column;gap:0;padding:12px 20px}
+.wk-n span{font-size:12.5px;color:var(--ink-3)}
+.wk-n b{font-size:22px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+/* 마감 목록 캐러셀(2026-12-15): 한 줄 높이 고정 - 건수가 늘어도 카드 높이가 그대로. 5초마다 다음 건으로 옆으로 넘어가고, 마우스 · 키보드 포커스가 있으면 멈춘다 */
+.wk-c{display:flex;align-items:center;min-width:0}
+.wk-vp{flex:1;min-width:0;overflow:hidden}
+.wk-l{list-style:none;margin:0;padding:0;display:flex;transition:transform .45s ease}
+.wk-l li{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto 96px;align-items:center;gap:12px;padding:12px 20px}
+.wk-nav{flex:none;display:flex;align-items:center;gap:4px;padding:0 12px 0 4px}
+.wk-nav button{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink-2);font-size:15px;line-height:1;cursor:pointer}
+.wk-nav button:hover{border-color:var(--ink-3);color:var(--ink)}
+.wk-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.wk-nav span{min-width:36px;text-align:center;font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){ .wk-l{transition:none} }
+.wk-l .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.wk-l .t small{font-weight:400;color:var(--ink-3);margin-right:8px}
+.wk-l .d{font-size:13px;color:var(--ink-3);text-align:right;white-space:nowrap}
+.wk-f{margin:0;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+@media (max-width:1200px){ .cols{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"wk wk" "mine mine" "pj nt";column-gap:var(--gap)} }
+@media (max-width:1100px){ .stats,.rqs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:760px){ .wk-top{grid-template-columns:minmax(0,1fr)} .wk3{border-right:0;border-bottom:1px solid var(--line)} }
+@media (max-width:640px){ .stats,.rqs{grid-template-columns:minmax(0,1fr)} .cols{grid-template-columns:minmax(0,1fr);grid-template-areas:"wk" "mine" "pj" "nt"} .todo .c-at{display:none} .todo .c-st{width:88px} .todo .c-act{width:104px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<nav class="appnav" aria-label="도구 메뉴">
+  <a class="appnav-brand" href="Home.html" title="홈">BREX AI Run</a>
+  <a href="Work.html">일정/작업</a>
+  <a href="Common_UX_Guide.html">UX 문서</a>
+  <a href="Figma_Workbench.html">Figma Workbench</a>
+  <a href="Change_History.html">변경 이력</a>
+  <a href="Usage_Stats.html">사용량 통계</a>
+  <a href="Prototypes.html">프로토타입</a>
+  <span class="appnav-sp"></span>
+  <div class="appnav-right"></div>
+</nav>
+<main class="app-wrap">
+  <header class="app-head">
+    <div class="app-head-t">
+      <span class="today" id="today"></span>
+      <h1 id="hello">안녕하세요</h1>
+      <p id="lead">불러오는 중…</p>
+    </div>
+    <div class="head-r">
+      <div class="lim" id="lim" hidden></div>
+      <a class="btn primary" id="newReq" href="Figma_Workbench.html" hidden>수정 요청 하기</a>
+    </div>
+  </header>
+
+  <div class="band" id="band" role="status" hidden><span class="tx" id="bandTx"></span><a class="btn sm" id="bandGo" href="Figma_Workbench.html">Figma Workbench 열기</a></div>
+
+  <section class="stats" aria-label="지금 상태">
+    <div class="stat" id="sAsk" data-href="#todo"><span class="st warn">답할 것</span><span class="n">-</span><span class="s">&nbsp;</span></div>
+    <div class="stat" id="sRun" data-href="Figma_Workbench.html"><span class="st prog">이 PC 처리 중</span><span class="n">-</span><span class="s">&nbsp;</span></div>
+    <div class="stat" id="sHold" data-href="#todo"><span class="st warn">보류</span><span class="n">-</span><span class="s">&nbsp;</span></div>
+    <div class="stat" id="sDone" data-href="Change_History.html"><span class="st ok">이번 달 완료</span><span class="n">-</span><span class="s">&nbsp;</span></div>
+  </section>
+
+    <section class="sec" id="todo" aria-labelledby="todoH" hidden>
+      <div class="sec-h"><h2 id="todoH">내가 할 일</h2><span class="c" id="todoC"></span><span class="sp"></span><a class="more" id="todoMore" href="Change_History.html">변경 이력에서 모두 보기</a></div>
+      <div class="card" id="todoBox"></div>
+    </section>
+  <div class="cols">
+    <section class="sec a-wk" id="wkSec" aria-labelledby="wkH" hidden>
+      <div class="sec-h"><h2 id="wkH">이번 주 일정</h2><span class="c" id="wkRange"></span><span class="sp"></span><a class="more" href="Work.html?tab=weekly">주간 진행 현황</a></div>
+      <div class="card" id="wkBox"></div>
+    </section>
+    <section class="sec a-pj" id="pjSec" aria-labelledby="pjH" hidden>
+      <div class="sec-h"><h2 id="pjH">내 프로젝트</h2><span class="sp"></span></div>
+      <div class="card"><ul class="pj" id="pjList"></ul></div>
+    </section>
+    <section class="sec a-mine" aria-labelledby="mineH">
+      <div class="sec-h"><h2 id="mineH">최근 내 요청</h2><span class="sp"></span><a class="more" id="mineMore" href="Change_History.html">전체 요청 보기</a></div>
+      <div id="mine"><p class="empty card">불러오는 중…</p></div>
+    </section>
+    <section class="sec a-nt" aria-labelledby="ntH">
+      <div class="sec-h"><h2 id="ntH">최근 알림</h2><span class="sp"></span><a class="more" href="Account.html#notices">알림 내역</a></div>
+      <div class="card"><ul class="nt" id="ntList"><li><p class="empty">불러오는 중…</p></li></ul></div>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, esc = window.WB.esc;
+  var j = function(u){ return fetch(u, { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); };
+  var ST = { '대기': 'wait', '진행 중': 'prog', '보류': 'warn', '완료': 'ok', '실패': 'red' };
+  function ago(t){
+    var d = Date.parse(t); if (isNaN(d)) return '';
+    var m = Math.round((Date.now() - d) / 60000);
+    if (m < 1) return '방금'; if (m < 60) return m + '분 전'; if (m < 1440) return Math.round(m / 60) + '시간 전';
+    if (m < 2880) return '어제'; if (m < 10080) return Math.floor(m / 1440) + '일 전';
+    var x = new Date(d); return (x.getMonth() + 1) + '월 ' + x.getDate() + '일';
+  }
+  function left(t){
+    var m = Math.max(0, Math.round((Date.parse(t) - Date.now()) / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
+    return d ? d + '일 ' + h + '시간' : h ? h + '시간' : (m % 60) + '분';
+  }
+  function hm(t){ var d = new Date(t); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function first(s){ return String(s || '').split('\n').map(function(l){ return l.replace(/^[#>*\-\s]+/, '').trim(); }).filter(Boolean)[0] || ''; }
+  function where(x){ return x.frame ? x.frame + (x.page ? ' (' + x.page + ')' : '') : x.page || '페이지 전체'; }
+
+  Promise.all([j('/api/me'), j('/workbench/.plan_usage.json'), j('/api/asks'), j('/api/requests'), j('/api/history'), j('/api/jobs'), j('/api/agent/live'), j('/api/agent/hold'), j('/api/projects'), j('/api/notices')]).then(function(v){
+    var me = v[0] || {}, use = v[1], asks = (v[2] && v[2].items) || [], reqs = (v[3] && v[3].items) || [], hist = v[4] || {}, jobs = (v[5] && v[5].items) || [], live = v[6] || {}, hold = (v[7] || {}).hold;
+    var prj = v[8] || {}, nts = (v[9] && v[9].items) || [];
+    var allowed = me.allowed || [], can = function(k){ return !me.required || allowed.indexOf(k) >= 0; };
+    var canW = function(k){ return !me.required || (me.writes || []).indexOf(k) >= 0; };
+    var name = me.user ? me.user.name : (WB.store('cux.user') || '');
+    var team = me.team || 'cureca';
+
+    /* 인사 · 수정 요청 버튼. 사용 한도는 위쪽 메뉴 배지에 늘 있으니, 80% 넘은 창만 크게(검토 3) */
+    /* 날짜 · 시간대 인사 */
+    var now = new Date(), hr = now.getHours();
+    $('today').textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + '일월화수목금토'[now.getDay()] + '요일';
+    var hi = hr >= 5 && hr < 11 ? '좋은 아침이에요' : hr >= 11 && hr < 17 ? '좋은 오후예요' : hr >= 17 && hr < 22 ? '오늘도 수고 많으셨어요' : '늦게까지 수고 많으세요';
+    $('hello').textContent = name ? hi + ', ' + name + '님' : hi;
+    var ws = (use && use.windows) || [];
+    var limHtml = [[/^5-hour/, '5시간 한도'], [/^Weekly · all/, '주간 한도']].map(function(x){
+      var w = ws.filter(function(y){ return x[0].test(y.label); })[0]; if (!w || !(Date.parse(w.resetsAt) > Date.now())) return '';
+      var p = +w.percentUsed || 0; if (p < 80) return '';
+      return '<div class="' + (p >= 95 ? 'off' : 'warn') + '"><span>Claude ' + x[1] + '</span><b>' + p + '%<small>' + left(w.resetsAt) + ' 후 초기화</small></b></div>';
+    }).join('');
+    $('lim').innerHTML = limHtml; $('lim').hidden = !limHtml;
+    $('newReq').hidden = !(can('workbench') && canW('workbench'));
+
+    /* 내 요청: 이 PC 요청(지금 상태) + 팀 이력의 다른 PC 요청(완료 · 보류). 내 것 = 작성자가 나 */
+    var mineLocal = reqs.filter(function(x){ return (x.team || 'cureca') === team && (!name || x.author === name); }).map(function(x){
+      return { uid: x.uid || x.id, status: x.status, frame: x.frame, page: x.page, fileName: x.fileName, fileKey: x.fileKey, nodeId: x.nodeId, pageId: x.pageId, text: x.text, note: x.note, at: x.updatedAt || x.createdAt, entry: hist.pcSlug ? hist.pcSlug + '_' + x.id : '' };
+    });
+    var mineOther = (hist.items || []).filter(function(x){ return x.kind === 'request' && x.pc !== hist.pc && (!name || x.by === name); }).map(function(x){
+      return { uid: x.uid || x.reqId, status: x.status, frame: x.frame, page: x.page, fileName: x.fileName, fileKey: x.fileKey, nodeId: x.nodeId, pageId: x.pageId, text: x.text, note: x.note, at: x.at, entry: x.id, pc: x.pc };
+    });
+    var mine = mineLocal.concat(mineOther).sort(function(a, b){ return (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0); });
+
+    /* 상태 4칸: 0이면 누를 수 없고 화살표 없음(검토 2). 「처리 중」은 이 PC 것만 알 수 있어 이름에 밝힘(검토 4) */
+    var aTodo = asks.filter(function(x){ return !x.sent; }), aSent = asks.filter(function(x){ return x.sent; });
+    var run = reqs.filter(function(x){ return x.status === '진행 중'; }).length + jobs.filter(function(x){ return x.status === '진행 중'; }).length;
+    var wait = reqs.filter(function(x){ return x.status === '대기'; }).length + jobs.filter(function(x){ return x.status === '대기'; }).length;
+    var held = mine.filter(function(x){ return x.status === '보류'; });
+    var mon = new Date(); mon = new Date(mon.getFullYear(), mon.getMonth(), 1).getTime();
+    var done = mine.filter(function(x){ return x.status === '완료' && (Date.parse(x.at) || 0) >= mon; }).length;
+    function stat(id, n, sub, ok){
+      var el = $(id); el.querySelector('.n').textContent = n; el.querySelector('.s').textContent = sub; el.classList.toggle('zero', !n);
+      if (n && ok !== false) { var a = document.createElement('a'); a.className = el.className; a.id = el.id; a.href = el.dataset.href; a.innerHTML = el.innerHTML; el.replaceWith(a); }
+    }
+    stat('sAsk', aTodo.length, aTodo.length ? 'Claude가 내 답을 기다려요' : '기다리는 질문이 없어요');
+    stat('sRun', run, live.working ? (live.ids || []).join(' · ') + ' 처리 중' + (wait ? ', 대기 ' + wait + '건' : '') : wait ? '대기 ' + wait + '건' : '처리 중인 것이 없어요', can('workbench'));
+    stat('sHold', held.length, held.length ? '다시 진행할지 정해 주세요' : '보류된 요청이 없어요');
+    stat('sDone', done, '내 요청 · 모든 PC', can('history'));
+    (function(){
+      var y = now.getFullYear(), m = now.getMonth(), nd = new Date(y, m + 1, 0).getDate(), td = now.getDate(), per = [];
+      for (var d = 0; d < nd; d++) per.push(0);
+      mine.forEach(function(x){ var t = new Date(x.at); if (x.status === '완료' && t.getFullYear() === y && t.getMonth() === m) per[t.getDate() - 1]++; });
+      var mx = Math.max.apply(null, per) || 1, bw = 100 / nd, out = '';
+      per.forEach(function(v, i){
+        var later = i + 1 > td, h = later || !v ? 2 : 4 + v / mx * 24;
+        out += '<rect class="' + (later ? 'later' : !v ? 'zero' : i + 1 === td ? 'today' : '') + '" x="' + (i * bw + bw * .15).toFixed(2) + '" y="' + (28 - h).toFixed(1) + '" width="' + (bw * .7).toFixed(2) + '" height="' + h.toFixed(1) + '" rx="1"><title>' + (m + 1) + '/' + (i + 1) + ' ' + v + '건</title></rect>';
+      });
+      var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'spark'); sv.setAttribute('viewBox', '0 0 100 28'); sv.setAttribute('preserveAspectRatio', 'none');
+      sv.setAttribute('role', 'img'); sv.setAttribute('aria-label', '이번 달 날마다 끝낸 내 요청'); sv.innerHTML = out; $('sDone').appendChild(sv);
+    })();
+    if (!can('history')) { $('todoMore').hidden = $('mineMore').hidden = true; }
+    $('lead').textContent = aTodo.length || held.length ? '답할 것 ' + aTodo.length + '건, 보류 ' + held.length + '건을 먼저 보세요.' : run ? 'Claude가 ' + run + '건을 처리하고 있어요. 지금 내가 할 일은 없어요.' : '지금 내가 할 일은 없어요.';
+
+    /* 알림 띠: 사용 한도로 새 처리를 미룸 · 대기 요청이 있는데 감시가 꺼짐 */
+    if (hold && hold.phase === 'hold') {
+      $('bandTx').innerHTML = '<b>Claude ' + esc(hold.label || '') + ' 사용량 ' + esc(hold.pct) + '%</b>' + esc((hold.ids || []).join(', ')) + ' 처리를 미뤘어요. ' + esc(hold.hm || hm(hold.resetsAt)) + '에 초기화되면 이어서 하거나, Figma Workbench에서 지금 시작할 수 있어요.';
+      $('bandGo').hidden = !can('workbench'); $('band').hidden = false;
+    } else if (!live.alive && wait) {
+      $('bandTx').innerHTML = '<b>감시가 꺼져 있어요</b>대기 중인 요청 ' + wait + '건을 처리하지 않고 있어요. Figma AI Run을 다시 실행해 주세요.';
+      $('bandGo').hidden = true; $('band').hidden = false;
+    }
+
+    /* 내가 할 일: 답할 것 → 보류 → 답 보냄. 없으면 구역을 숨긴다(머리 문장이 같은 말을 함, 검토 5) */
+    var link = function(e){ return can('history') && e ? 'Change_History.html?entry=' + encodeURIComponent(e) : ''; };
+    var rows = aTodo.map(function(x){ return { id: x.uid || x.reqId, t: x.frame || x.page || '요청', q: x.q, at: x.at, st: ['warn', '답할 것'], act: '답하기', href: link(x.entry) }; })
+      .concat(held.map(function(x){ return { id: x.uid, t: first(x.text) || where(x), q: first(x.note), at: x.at, st: ['warn', '보류'], act: '다시 진행', href: link(x.entry) }; }))
+      .concat(aSent.map(function(x){ return { id: x.uid || x.reqId, t: x.frame || x.page || '요청', q: x.q, at: x.at, st: ['wait', '답 보냄'], act: '', href: '' }; }));
+    $('todo').hidden = !rows.length;
+    if (rows.length) {
+      $('todoC').textContent = rows.length;
+      $('todoBox').innerHTML = '<table class="todo"><thead><tr><th>요청</th><th class="c-st">상태</th><th class="c-at">받은 때</th><th class="c-act"><span class="sr-only">다음 행동</span></th></tr></thead><tbody>' +
+        rows.slice(0, 8).map(function(r){
+          return '<tr><td><div class="t"><span class="id">' + esc(r.id) + '</span><b title="' + esc(r.t) + '">' + esc(r.t) + '</b></div>' + (r.q ? '<div class="q" title="' + esc(r.q) + '">' + esc(first(r.q)) + '</div>' : '') + '</td>' +
+            '<td class="c-st"><span class="st ' + r.st[0] + '">' + r.st[1] + '</span></td><td class="c-at"><span class="at">' + esc(ago(r.at)) + '</span></td>' +
+            '<td class="c-act">' + (r.act && r.href ? '<a class="btn sm' + (r.st[1] === '답할 것' ? ' primary' : '') + '" href="' + esc(r.href) + '">' + r.act + '</a>' : '') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    /* 최근 내 요청 6건: 제목 = 요청 글 첫 줄, 아래 = 고친 곳(프레임 · 페이지)과 때. 파일 이름은 지금 작업 파일이 아닐 때만(검토 1) */
+    var workName = ((prj.projects || []).filter(function(p){ return p.key === prj.workKey; })[0] || {}).name || '';
+    var cards = mine.slice(0, 6);
+    $('mine').innerHTML = !cards.length ? '<p class="empty card">아직 낸 요청이 없어요. Figma Workbench에서 화면을 고르고 고칠 내용을 적으면 여기에 보여요.</p>' :
+      '<div class="rqs">' + cards.map(function(x){
+        var href = x.status === '대기' || x.status === '진행 중' ? (can('workbench') ? 'Figma_Workbench.html' : '') : link(x.entry);
+        var tag = href ? 'a' : 'div', t = first(x.text) || where(x), w = where(x) + (x.fileName && x.fileName !== workName ? ' · ' + x.fileName : '');
+        return '<' + tag + ' class="rq"' + (href ? ' href="' + esc(href) + '"' : '') + '><div class="th" data-i="' + cards.indexOf(x) + '"><span>' + esc(where(x)) + '</span></div><div class="top"><span class="id">' + esc(x.uid) + '</span><span class="st ' + (ST[x.status] || 'wait') + '">' + esc(x.status || '대기') + '</span></div>' +
+          '<h3 title="' + esc(t) + '">' + esc(t) + '</h3>' +
+          '<div class="ft"><span title="' + esc(w) + '">' + esc(w) + '</span><span>' + esc(ago(x.at)) + '</span></div></' + tag + '>';
+      }).join('') + '</div>';
+    thumbs(cards, hist);
+
+    /* 내 프로젝트: Figma Workbench 프로젝트 탭과 같은 목록 - 팀 프로젝트(늘 열림) 다음에 이 브라우저에서 열어 둔 탭(wb.tabs).
+       탭에서 [×]로 닫은 프로젝트는 보이지 않는다(누르면 다시 열리던 것, 2026-12-15). 탭을 한 번도 안 열었으면 작업 파일 하나 */
+    var tabs = []; try { tabs = JSON.parse(WB.store('wb.tabs') || '[]') || []; } catch(x){}
+    var tp = ((prj.team && prj.team.items) || []).map(function(t){ return t.key; });
+    var order = tp.concat(tabs.filter(function(k){ return tp.indexOf(k) < 0; }));
+    if (!order.length && prj.workKey) order = [prj.workKey];
+    var ps = order.map(function(k){ return (prj.projects || []).filter(function(x){ return x.key === k; })[0]; }).filter(Boolean);
+    if (ps.length && can('workbench')) {
+      ps = ps.slice(0, 5);
+      $('pjList').innerHTML = ps.map(function(p){
+        var ch = (String(p.name || p.key).match(/[A-Za-z0-9가-힣]/) || ['?'])[0].toUpperCase(), hs = 0; String(p.key).split('').forEach(function(c){ hs = (hs * 31 + c.charCodeAt(0)) % 997; });
+        return '<li><a href="Figma_Workbench.html?p=' + encodeURIComponent(p.key) + '"><span class="pi tc' + (hs % 8) + '" aria-hidden="true">' + esc(ch) + '</span><b><span>' + esc(p.name || p.key) + '</span>' + (tp.indexOf(p.key) >= 0 ? '<i class="now" style="font-style:normal">팀 프로젝트 ' + '①②③④⑤⑥⑦⑧⑨'.charAt(tp.indexOf(p.key)) + '</i>' : p.key === prj.workKey ? '<i class="now" style="font-style:normal">작업 파일</i>' : '') + '</b><small title="' + esc(p.editablePageName || '') + '">작업 페이지 ' + esc(p.editablePageName || '없음') + '</small></a></li>';
+      }).join('');
+      $('pjSec').hidden = false;
+    }
+
+    /* 이번 주 일정(2026-12-15): 일정 메뉴 권한이 있을 때만. 완료일(마감)이 이번 주인 업무만 - 요일 더미 · 상태별 수 · 마감 순 6건 */
+    if (can('plan')) weekly(me);
+
+    /* 최근 알림 3건(검토 7): 읽지 않은 것은 굵게, 전체는 설정 › 알림 내역 */
+    var nt3 = nts.slice(0, 3);
+    $('ntList').innerHTML = !nt3.length ? '<li><p class="empty">알림이 없어요.</p></li>' : nt3.map(function(x){
+      return '<li class="' + (x.read ? '' : 'new') + '"><a href="Account.html#notices"><b><span>' + esc(x.title) + '</span></b><small>' + esc(ago(x.at)) + (x.from ? ', ' + esc(x.from) : '') + '</small></a></li>';
+    }).join('');
+  });
+
+  /* 요일 더미 7개(사용량 통계 달력과 같은 비스듬한 종이 더미). 높이 = 마감 1건에 한 묶음(UNIT)씩, 4건에서 멈춤(그 위는 숫자로).
+     윗면 숫자 = 마감 건수, 아래 = 요일 · 날짜. 마감 없는 날은 바닥판만 */
+  function stacks(mon, due){
+    var S = window.WBSCHED, td = new Date(), t0 = S.day0(td).getTime(), cnt = [0, 0, 0, 0, 0, 0, 0];
+    due.forEach(function(it){ var i = Math.round((S.day0(it.end) - mon) / 864e5); if (i >= 0 && i < 7) cnt[i]++; });
+    var UNIT = 18, CAP = 4, W = 7 * 84, colW = 84, bw = 40, dx = 12, dy = 8, base = 96, ZM = UNIT * CAP, LV = [0, 40, 55, 68, 80], out = '';
+    for (var i = 0; i < 7; i++) {
+      var day = S.addD(mon, i), v = cnt[i], h = v ? Math.min(v, CAP) * UNIT : 3, x = i * colW + 6, lv = Math.min(4, v);
+      var cls = 'day lv' + lv + (day.getTime() === t0 ? ' today' : day.getTime() < t0 ? ' later' : '');
+      var pt = function(a){ return a.map(function(q){ return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); };
+      var fr = [[x, base - h], [x + bw, base - h], [x + bw, base], [x, base]], top = [[x, base - h], [x + dx, base - h - dy], [x + bw + dx, base - h - dy], [x + bw, base - h]], rs = [[x + bw, base - h], [x + bw + dx, base - h - dy], [x + bw + dx, base - dy], [x + bw, base]];
+      var ln = ''; for (var z = UNIT; z < h; z += UNIT) ln += '<polyline class="ln" points="' + pt([[x, base - z], [x + bw, base - z]]) + '"/>';
+      out += '<polygon class="sh" points="' + pt([[x - 4, base + 3], [x + bw + 4, base + 3], [x + bw + dx + 4, base - dy - 2], [x + dx - 4, base - dy - 2]]) + '"/>' +
+        '<g class="' + cls + '" style="--p:' + LV[lv] + '%"><title>' + (day.getMonth() + 1) + '/' + day.getDate() + ' 마감 ' + v + '건</title>' +
+        '<polygon class="l" points="' + pt(fr) + '"/>' + ln + '<polygon class="r" points="' + pt(rs) + '"/><polygon class="top" points="' + pt(top) + '"/>' +
+        '<text class="num" x="' + (x + (bw + dx) / 2).toFixed(1) + '" y="' + (base - h - dy / 2 + 4).toFixed(1) + '" text-anchor="middle">' + (v ? v : '') + '</text>' +
+        '<text class="dow" x="' + (x + bw / 2).toFixed(1) + '" y="' + (base + 16) + '" text-anchor="middle">' + '일월화수목금토'[day.getDay()] + ' ' + (day.getMonth() + 1) + '/' + day.getDate() + '</text></g>';
+    }
+    var vx = 6 - 4, vw = 6 * colW + bw + dx + 4 - vx + 6;
+    return '<svg viewBox="' + vx + ' ' + (base - ZM - 6 - dy - 8) + ' ' + vw + ' ' + (ZM + 6 + dy + 8 + 24) + '" preserveAspectRatio="xMidYMax meet" role="img" aria-label="이번 주 요일마다 마감인 업무">' + out + '</svg>';
+  }
+
+  /* 요청 카드 썸네일: 변경 이력 캡처 → 그 프레임의 Figma 캡처 → 그 페이지 첫 화면 캡처. 파일마다 catalog · 캡처 목록을 한 번만 읽는다 */
+  function thumbs(cards, hist){
+    var byId = {}; (hist.items || []).forEach(function(h){ byId[h.id] = h; });
+    var cat = {}, catOf = function(k){ return cat[k] || (cat[k] = Promise.all([j('/projects/' + encodeURIComponent(k) + '/catalog.json'), j('/projects/' + encodeURIComponent(k) + '/shots_meta.json')])); };
+    cards.forEach(function(x, i){
+      var el = document.querySelector('.rq .th[data-i="' + i + '"]'); if (!el) return;
+      var h = byId[x.entry] || {}, sh = (h.shots && h.shots[0] && h.shots[0].file) || h.shot;
+      var put = function(src){ if (!src) return; var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.className = 'ld'; im.onload = function(){ im.className = ''; }; im.onerror = function(){ im.remove(); }; im.src = src; el.appendChild(im); };
+      if (sh) return put('.history/' + sh);
+      var key = x.fileKey || h.fileKey, node = x.nodeId || h.nodeId, pid = x.pageId || h.pageId; if (!key) return;
+      catOf(key).then(function(v){
+        var c = v[0], meta = v[1] || {}, src = function(id){ var m = meta[id]; return m ? '/projects/' + encodeURIComponent(key) + '/shots/' + id.replace(':', '-') + '.' + (m.ext || 'png') + '?v=' + encodeURIComponent(m.at || '') : ''; };
+        if (node && meta[node]) return put(src(node));
+        var pg = c && (c.pages || []).filter(function(p){ return p.id === pid || p.name === (x.page || h.page); })[0]; if (!pg) return;
+        var fs = (pg.frames || []).filter(function(f){ return meta[f[0]] && f[2] <= 2600 && f[3] <= 4000; }).sort(function(a, b){ return (a[5] - b[5]) || (a[4] - b[4]); });
+        if (fs[0]) put(src(fs[0][0]));
+      });
+    });
+  }
+
+  /* 마감 목록 캐러셀: 5초마다 다음 건, 끝에서 처음으로. 마우스가 올라가 있거나 안에 포커스가 있으면 멈춘다. 화면이 숨으면(다른 탭) 넘기지 않는다 */
+  function carousel(n){
+    var box = document.querySelector('.wk-c'), ul = $('wkL'), i = 0, hold = false;
+    var show = function(k){
+      i = (k + n) % n; ul.style.transform = 'translateX(' + (-100 * i) + '%)'; $('wkPos').textContent = (i + 1) + ' / ' + n;
+      Array.prototype.forEach.call(ul.children, function(li, x){ if (x === i) li.removeAttribute('aria-hidden'); else li.setAttribute('aria-hidden', 'true'); });
+    };
+    box.addEventListener('click', function(e){ var b = e.target.closest('[data-mv]'); if (b) show(i + (+b.dataset.mv)); });
+    box.addEventListener('mouseenter', function(){ hold = true; }); box.addEventListener('mouseleave', function(){ hold = false; });
+    box.addEventListener('focusin', function(){ hold = true; }); box.addEventListener('focusout', function(){ hold = false; });
+    setInterval(function(){ if (!hold && !document.hidden) show(i + 1); }, 5000);
+  }
+
+  function weekly(me){
+    var S = window.WBSCHED, mon = S.monday(new Date()), ymd = function(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+    var md = function(d){ return (d.getMonth() + 1) + '/' + d.getDate() + '(' + '일월화수목금토'[d.getDay()] + ')'; };
+    $('wkRange').textContent = md(mon) + ' ~ ' + md(S.addD(mon, 6));
+    j('/api/sheet').then(function(conf){
+      var az = conf && conf.provider === 'azure', gid = conf && (conf.wbsGid || ((/[#&?]gid=(\d+)/.exec(conf.sheetUrl || '') || [])[1] || ''));
+      var on = conf && conf.configured && (!az || conf.azurePat || conf.azureShared);
+      return Promise.all([on ? j('/api/sheet/data?cache=1&' + (az ? 'azure=1' : 'style=1&gid=' + encodeURIComponent(gid))) : null, j('/api/weekly?week=' + ymd(mon))]).then(function(v){
+        var c = v[0] && v[0].cache && v[0].data, W = c ? S.items(c, (!az && conf.cols) || null) : null, ws = v[1];
+        var due = W ? W.items.filter(function(it){ return S.inWeek(it.end, mon); }).sort(function(a, b){ return a.end - b.end; }) : [];
+        var n = { prog: 0, review: 0, done: 0 }; due.forEach(function(it){ if (n[it.cat] != null) n[it.cat]++; });
+        var CL = { done: 'ok', review: 'warn', prog: 'prog' };
+        var h = '';
+        if (!on) h += '<p class="empty">일정이 아직 연결되지 않았어요. 일정/작업에서 구글 시트나 Azure DevOps를 연결하면 이번 주 마감 업무가 보여요.</p>';
+        else if (!W) h += '<p class="empty">일정 사본이 아직 없어요. 일정/작업 화면을 한 번 열면 받아 와요.</p>';
+        else {
+          h += '<div class="wk-top"><div class="wk3">' + stacks(mon, due) + '</div>' +
+            '<div class="wk-n"><div><span>이번 주 마감</span><b>' + due.length + '</b></div><div><span>진행 중</span><b>' + n.prog + '</b></div><div><span>리뷰 중(예정)</span><b>' + n.review + '</b></div><div><span>완료</span><b>' + n.done + '</b></div></div></div>';
+          h += due.length ? '<div class="wk-c"><div class="wk-vp"><ul class="wk-l" id="wkL" aria-live="off">' + due.map(function(it, k){
+            var t = (it.menu ? '<small>' + esc(it.menu) + '</small>' : '') + esc(it.task || '-');
+            return '<li' + (k ? ' aria-hidden="true"' : '') + '><span class="t" title="' + esc((it.menu ? it.menu + ' ' : '') + (it.task || '') + (it.owner ? ' / ' + it.owner : '')) + '">' + t + '</span><span class="st ' + (CL[it.cat] || 'wait') + '">' + esc(it.status || '-') + '</span><span class="d">' + md(it.end) + ' 마감</span></li>';
+          }).join('') + '</ul></div>' + (due.length > 1 ? '<div class="wk-nav"><button type="button" data-mv="-1" aria-label="이전 마감 업무">‹</button><span id="wkPos">1 / ' + due.length + '</span><button type="button" data-mv="1" aria-label="다음 마감 업무">›</button></div>' : '') + '</div>' : '<p class="empty">이번 주에 마감인 업무가 없어요.</p>';
+        }
+        if (ws && ws.requests) h += '<p class="wk-f">이번 주 변경: 끝난 요청 ' + ws.requests.length + '건, 작업 기록 ' + ws.workLogs.length + '건, 화면 변경 ' + ws.screens.length + '건, 언어셋 ' + ws.language.length + '줄, 정책서 ' + ws.policy.length + '건' + (c && v[0].cachedAt ? ' (일정은 ' + esc(String(v[0].cachedAt).slice(5, 16).replace('T', ' ')) + ' 사본)' : '') + '</p>';
+        $('wkBox').innerHTML = h; $('wkSec').hidden = false;
+        if (due.length > 1) carousel(due.length);
+      });
+    }).catch(function(){});
+  }
+})();
+</script>
+<script src="appnav.js" defer></script>
+</body>
+</html>

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>내 정보</title>
+<title>설정</title>
+<meta name="description" content="계정 정보 · 비밀번호 변경 · 메시지 · 알림 내역을 보고, 시작 안내로 갑니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="appnav.css">
 <script src="common.js"></script>
@@ -48,12 +49,33 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
 .pager{display:flex;gap:4px;justify-content:center;margin-top:12px}
 .pager button{min-width:30px;height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:13px;cursor:pointer}
 .pager button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:700}
+/* 설정(2026-12-15): 왼쪽 목록에서 고른 구역 하나만(주소 #account · #password · #message · #notices) */
+.set-sec[hidden]{display:none}
+.set-main .app-head{padding-top:0}
+.btn:focus-visible,.seg button:focus-visible,.nt-act:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 알림 내역 */
+.nt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.nt-bar .sp{flex:1}
+.seg{display:inline-flex;padding:3px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line)}
+.seg button{height:28px;padding:0 12px;border:0;border-radius:7px;background:none;font-size:13px;font-weight:600;color:var(--ink-3);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.nt{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.nt li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 4px;border-bottom:1px solid var(--line);cursor:default}
+.nt .t{display:flex;align-items:center;gap:8px;min-width:0;font-weight:500;color:var(--ink-2)}
+.nt li.new .t{font-weight:700;color:var(--ink)}
+.nt .t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt .k{flex:none;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-3)}
+.nt li.new .k.nw{background:var(--accent);color:var(--on-accent)}
+.nt .b{grid-column:1;white-space:pre-wrap;word-break:break-word;font-size:13.5px;line-height:1.55;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nt .m{grid-column:1;font-size:12.5px;color:var(--ink-3)}
+.nt .a{grid-column:2;grid-row:1 / span 3;display:flex;gap:6px;align-items:flex-start}
+.nt-act{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.nt-act:hover{border-color:var(--ink-3)}
 </style>
 </head>
 <body>
 <nav class="appnav" aria-label="도구 메뉴">
-  <b class="appnav-brand">BREX AI Run</b>
-  <a href="Setup.html">시작 안내</a>
+  <a class="appnav-brand" href="Home.html" title="홈">BREX AI Run</a>
   <a href="Work.html">일정/작업</a>
   <a href="Common_UX_Guide.html">UX 문서</a>
   <a href="Figma_Workbench.html">Figma Workbench</a>
@@ -63,8 +85,11 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
   <span class="appnav-sp"></span>
   <div class="appnav-right"><span class="badge" id="srv">확인 중…</span></div>
 </nav>
-<main class="app-wrap read">
-  <header class="app-head"><div class="app-head-t"><h1>내 정보</h1><p>계정 정보와 비밀번호를 확인 · 변경합니다. 이름 · 메뉴는 최고관리자가 바꿉니다.</p></div></header>
+<main class="app-wrap read set-layout">
+  <nav class="set-side" id="setSide"></nav>
+  <div class="set-main">
+  <header class="app-head"><div class="app-head-t"><h1 id="setH">계정 정보</h1><p id="setP">아이디 · 이름 · 소속 팀 · 쓸 수 있는 메뉴입니다. 이름 · 메뉴는 최고관리자가 바꿉니다.</p></div></header>
+  <div class="set-sec" data-sec="account">
   <section class="card">
     <h2>계정</h2>
     <dl>
@@ -75,12 +100,34 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
       <dt>관리 권한</dt><dd id="uManages">-</dd>
     </dl>
   </section>
+  </div>
+  <div class="set-sec" data-sec="message" hidden>
+  <section class="card" aria-labelledby="cmpH">
+    <h2 id="cmpH">메시지 보내기</h2>
+    <p class="hint">같은 팀 사람에게 보냅니다. 받는 사람은 위쪽 종 아이콘(알림)에서 봅니다. 아무도 고르지 않으면 우리 팀 전체에게 갑니다.</p>
+    <div class="wb-cmp" id="cmpHost"></div>
+  </section>
   <section class="card" aria-labelledby="sentH">
     <div class="row sent-h"><h2 id="sentH">보낸 메시지 <span class="cnt" id="sentCnt"></span></h2><span class="sp"></span><button class="btn sm" type="button" id="sentReload">새로 보기</button></div>
     <p class="hint">위쪽 메뉴 종 아이콘(알림)의 [메시지 보내기]로 보낸 것입니다. 최근 30일. 받는 사람이 읽었는지는 받는 PC에만 남아 여기서는 보이지 않습니다.</p>
     <div id="sentList"><p class="hint">불러오는 중…</p></div>
     <nav class="pager" id="sentPager" aria-label="보낸 메시지 페이지"></nav>
   </section>
+  </div>
+  <div class="set-sec" data-sec="notices" hidden>
+  <section class="card" aria-labelledby="ntH">
+    <h2 id="ntH" class="sr-only">알림 내역</h2>
+    <div class="nt-bar">
+      <div class="seg" role="group" aria-label="알림 거르기"><button type="button" data-nf="all" aria-pressed="true">전체</button><button type="button" data-nf="new" aria-pressed="false">읽지 않음</button><button type="button" data-nf="message" aria-pressed="false">메시지</button></div>
+      <span class="sp"></span>
+      <button class="btn sm" type="button" id="ntAll" hidden>모두 읽음</button>
+      <button class="btn sm" type="button" id="ntReload">새로 보기</button>
+    </div>
+    <div id="ntList"><p class="hint">불러오는 중…</p></div>
+    <nav class="pager" id="ntPager" aria-label="알림 내역 페이지"></nav>
+  </section>
+  </div>
+  <div class="set-sec" data-sec="password" hidden>
   <section class="card">
     <h2>비밀번호 변경</h2>
     <p class="hint">8자 이상. 바꾸면 다른 PC에서는 다시 로그인해야 합니다(이 PC는 그대로 유지).</p>
@@ -92,6 +139,8 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
       <div class="row"><button class="btn primary" id="pwBtn">비밀번호 변경</button><span class="msg" id="pwMsg" role="status"></span></div>
     </form>
   </section>
+  </div>
+  </div>
 </main>
 <script>
 (function(){
@@ -133,6 +182,65 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
     fetch('/api/notices/sent', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : { items: [] }; })
       .then(function(d){ SENT = d.items || []; renderSent(); }).catch(function(){ $('sentList').innerHTML = '<p class="hint" style="margin:0">불러오지 못했습니다.</p>'; });
   }
+  /* ── 설정 구역 고르기(2026-12-15): 주소 #account · #password · #message · #notices. 왼쪽 목록은 appnav.js(#setSide) ── */
+  var SEC = {
+    account: ['계정 정보', '아이디 · 이름 · 소속 팀 · 쓸 수 있는 메뉴입니다. 이름 · 메뉴는 최고관리자가 바꿉니다.'],
+    password: ['비밀번호 변경', '이 계정의 로그인 비밀번호를 바꿉니다.'],
+    message: ['메시지', '같은 팀 사람에게 메시지를 보내고, 보낸 메시지를 봅니다.'],
+    notices: ['알림 내역', '나에게 온 알림과 메시지입니다. 위쪽 종 아이콘(알림)과 같은 목록이고, 누르면 읽음으로 바뀝니다.']
+  };
+  var replyTo = '';
+  function showSec(){
+    var k = (location.hash || '').slice(1); if (!SEC[k]) k = 'account';
+    [].forEach.call(document.querySelectorAll('.set-sec'), function(el){ el.hidden = el.dataset.sec !== k; });
+    $('setH').textContent = SEC[k][0]; $('setP').textContent = SEC[k][1]; document.title = SEC[k][0] + ' · 설정';
+    if (k === 'message' && window.WB_COMPOSE && (!$('cmpHost').querySelector('.cmp') || replyTo)) { WB_COMPOSE($('cmpHost'), replyTo); replyTo = ''; }
+    if (k === 'notices') loadNt();
+  }
+  window.addEventListener('hashchange', showSec);
+  /* appnav.js(defer)가 WB_COMPOSE를 만든 뒤에 처음 그린다 */
+  window.addEventListener('DOMContentLoaded', showSec);
+  $('cmpHost').addEventListener('click', function(e){ if (e.target.closest('.cs')) setTimeout(loadSent, 1500); });
+  /* ── 알림 내역(2026-12-15): GET /api/notices 전체, 한 쪽 10건. 누르면 읽음(POST action read) ── */
+  var NT = [], ntF = 'all', ntPage = 1, NPER = 10;
+  var KIND = { message: '메시지', weekly: '주간 요약', conflict: '동시 수정', agent: '감시', devreq: '개발 요청', answer: '답변', request: '요청', capture: '캡처', update: '업데이트', error: '오류' };
+  function ntRows(){ return NT.filter(function(x){ return ntF === 'new' ? !x.read : ntF === 'message' ? x.kind === 'message' : true; }); }
+  function renderNt(){
+    var rows = ntRows(), unread = NT.filter(function(x){ return !x.read; }).length;
+    $('ntAll').hidden = !unread;
+    [].forEach.call(document.querySelectorAll('[data-nf]'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.nf === ntF)); if (b.dataset.nf === 'new') b.textContent = '읽지 않음' + (unread ? ' ' + unread : ''); });
+    if (!rows.length) { $('ntList').innerHTML = '<p class="hint" style="margin:0">' + (ntF === 'new' ? '읽지 않은 알림이 없습니다.' : ntF === 'message' ? '받은 메시지가 없습니다.' : '알림이 없습니다.') + '</p>'; $('ntPager').innerHTML = ''; return; }
+    var pages = Math.max(1, Math.ceil(rows.length / NPER)); if (ntPage > pages) ntPage = pages;
+    $('ntList').innerHTML = '<ul class="nt">' + rows.slice((ntPage - 1) * NPER, ntPage * NPER).map(function(x){
+      var act = '';
+      if (x.kind === 'message' && x.canReply !== false) act += '<button type="button" class="nt-act" data-rp="' + esc(x.fromId || x.from || '') + '" data-id="' + esc(x.id) + '">답장</button>';
+      if (x.link) act += '<a class="nt-act" href="' + esc(x.link) + '" data-id="' + esc(x.id) + '">열기</a>';
+      return '<li class="' + (x.read ? '' : 'new') + '" data-id="' + esc(x.id) + '"><div class="t">' + (x.read ? '' : '<b class="k nw">새 알림</b>') + '<b class="k">' + esc(KIND[x.kind] || '알림') + '</b><span>' + esc(x.title) + '</span></div>' +
+        (x.body ? '<div class="b">' + esc(x.body) + '</div>' : '') +
+        '<div class="m">' + fmtAt(x.at) + (x.from ? ' · ' + esc(x.from) : '') + (x.cc && x.cc.length > 1 ? ' · 함께 받은 사람 ' + esc(x.cc.join(', ')) : '') + '</div>' +
+        (act ? '<div class="a">' + act + '</div>' : '') + '</li>';
+    }).join('') + '</ul>';
+    var h = ''; for (var i = 1; i <= pages && pages > 1; i++) h += '<button type="button" data-np="' + i + '"' + (i === ntPage ? ' class="on" aria-current="page"' : '') + '>' + i + '</button>';
+    $('ntPager').innerHTML = h;
+  }
+  function loadNt(){
+    fetch('/api/notices', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : { items: [] }; })
+      .then(function(d){ NT = d.items || []; renderNt(); }).catch(function(){ $('ntList').innerHTML = '<p class="hint" style="margin:0">불러오지 못했습니다.</p>'; });
+  }
+  function ntRead(ids){
+    ids = ids.filter(function(id){ var x = NT.filter(function(y){ return y.id === id; })[0]; return x && !x.read; }); if (!ids.length) return;
+    NT.forEach(function(x){ if (ids.indexOf(x.id) >= 0) x.read = true; }); renderNt();
+    fetch('/api/notices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'read', ids: ids }) }).catch(function(){});
+  }
+  $('ntList').addEventListener('click', function(e){
+    var rp = e.target.closest('[data-rp]'), li = e.target.closest('li[data-id]'); if (!li) return;
+    ntRead([li.dataset.id]);
+    if (rp) { replyTo = rp.dataset.rp; location.hash = '#message'; }
+  });
+  $('ntPager').addEventListener('click', function(e){ var b = e.target.closest('[data-np]'); if (!b) return; ntPage = +b.dataset.np; renderNt(); });
+  document.querySelector('.seg').addEventListener('click', function(e){ var b = e.target.closest('[data-nf]'); if (!b) return; ntF = b.dataset.nf; ntPage = 1; renderNt(); });
+  $('ntAll').addEventListener('click', function(){ ntRead(NT.filter(function(x){ return !x.read; }).map(function(x){ return x.id; })); });
+  $('ntReload').addEventListener('click', loadNt);
   $('sentReload').addEventListener('click', loadSent);
   $('sentPager').addEventListener('click', function(e){ var b = e.target.closest('[data-sp]'); if (!b) return; sPage = +b.dataset.sp; renderSent(); });
   loadSent();
