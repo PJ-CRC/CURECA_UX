@@ -65,7 +65,8 @@
     "../language-set/db/test-management.md",
     "../language-set/db/history.md",
     "../alert/popup-language.md",
-    "../alert/popup-language-history.md"
+    "../alert/popup-language-history.md",
+    "../devhandoff/개발사전달-표기변경-내역.md"
   ],
   "filesDir": "",
   "format": "files",
@@ -138,9 +139,10 @@
     "../alert/toast-catalog-ms.csv": "toast-catalog-ms.csv",
     "../alert/alert-catalog.md": "alert-catalog.md",
     "../alert/popup-language.md": "팝업 문구 (Alert · Confirm · Toast) · popup-language.md",
-    "../alert/popup-language-history.md": "팝업 문구 이력 · popup-language-history.md"
+    "../alert/popup-language-history.md": "팝업 문구 이력 · popup-language-history.md",
+    "../devhandoff/개발사전달-표기변경-내역.md": "개발사 전달 · 화면 표기 글자 변경 내역 · 개발사전달-표기변경-내역.md"
   },
-  "updatedAt": "2026-11-26T06:17:27.270Z",
+  "updatedAt": "2026-12-15T10:24:50+09:00",
   "note": "2026-11-20 CURECA_AI_20261120_8bceea1로 맞춤 / 2026-11-26 언어셋 원본(language-set/db/*.md, v0.06) 24개를 목록에 더함 / 2026-11-26 언어셋 README 더함 / 2026-11-26 언어셋 원본을 「언어셋」 묶음으로, 예전 엑셀 묶음은 「언어셋.xlsx」 / 2026-12-14 팝업 문구(alert/popup-language.md · 이력) 더함 - 언어셋 DB와 별도 (R042)",
   "books": {
     "language-set": {
