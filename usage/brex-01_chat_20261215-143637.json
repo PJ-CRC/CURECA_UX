@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261215-143637",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T14:36:37+09:00",
+  "from": "2026-12-15T14:22:02+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "지금 개발사전달 표기 변경 내역에 있는 CID 기준 및 우리가 이번에 마침표, 띄어쓰기 점검한거 기준으로 원래 날짜를 2026.12.16일로 되…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 31
+  },
+  "calls": 31,
+  "input": 64,
+  "cacheWrite": 37060,
+  "cacheRead": 4090404,
+  "output": 19449,
+  "total": 4146977,
+  "usd": 1.5038
+}
