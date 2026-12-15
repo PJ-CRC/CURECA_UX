@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261215-085804",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T08:58:04+09:00",
+  "from": "2026-12-15T08:53:41+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "이제 그동안 한 것들 tobe md와 tobe 피그마 화면, 그리고 asis 작업방 피그마 화면, UI화면, 언어셋 최종 검토 진행해줘",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 16
+  },
+  "calls": 16,
+  "input": 32,
+  "cacheWrite": 895480,
+  "cacheRead": 13853221,
+  "output": 22971,
+  "total": 14771704,
+  "usd": 10.394
+}
