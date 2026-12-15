@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261215-115445",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T11:54:45+09:00",
+  "from": "2026-12-15T11:16:23+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "어디를 봐달라는거야 작업방이야 AI 방이야",
+  "turns": 5,
+  "models": {
+    "claude-opus-5-5": 46
+  },
+  "calls": 46,
+  "input": 98,
+  "cacheWrite": 551720,
+  "cacheRead": 10792228,
+  "output": 86397,
+  "total": 11430443,
+  "usd": 8.3005
+}
