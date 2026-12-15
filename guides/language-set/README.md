@@ -29,7 +29,7 @@
 | [Inventory](db/inventory.md) | 100 | 77 | 23 | IVT |
 | [Profile](db/profile.md) | 36 | 33 | 3 | CPW |
 | [Account Setting](db/setting-account.md) | 77 | 72 | 5 | STN |
-| [Protocol Setting](db/setting-protocol.md) | 111 | 109 | 2 | STN |
+| [Protocol Setting](db/setting-protocol.md) | 114 | 107 | 7 | STN |
 | [Policy Setting](db/setting-policy.md) | 94 | 78 | 16 | STN |
 | [System Setting](db/setting-system.md) | 41 | 26 | 15 | STN |
 | [LIS Setting](db/setting-lis.md) | 46 | 41 | 5 | STN |

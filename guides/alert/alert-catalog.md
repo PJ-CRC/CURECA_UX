@@ -124,3 +124,4 @@
 
 - Figma MS_Confirm_029 Note의 「Remove 선택 시」는 버튼(Reset)과 달라 Figma와 카탈로그 모두 「Reset 선택 시」로 고쳤습니다.
 - POL-MAT-009 규칙 5와 alerts는 아직 MS_Alert_006을 가리킵니다.
+  - 2026-12-15 DS-0015: 규칙 5를 「IC Tube가 없는 PCR box도 Lot 구성」으로 고쳐 MS_Alert_006을 가리키지 않습니다. MS_Alert_024 발생 조건의 「ㄴ IC Tube가 없는 PCR Box는 제외」도 뺐습니다.

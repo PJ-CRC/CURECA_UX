@@ -1,6 +1,6 @@
 # 논의 리스트
 
-> 항목 머리말에서 다시 만드는 보기입니다. 손으로 고치지 않습니다(`node/ds-list.js`). 마지막으로 만든 날: 2026-12-14
+> 항목 머리말에서 다시 만드는 보기입니다. 손으로 고치지 않습니다(`node/ds-list.js`). 마지막으로 만든 날: 2026-12-15
 
 각 줄: ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태
 
@@ -8,7 +8,6 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DS-0015](DS-0015.md) | PCR Reagent Lot 구성 때 IC Tube만이 아니라 박스 안의 모든 Tube를 Lot으로 묶음 | 고객 | POL-MAT-009, POL-MAT-008, POL-INV-007 | LI-TSS-LTG, LI-TSS-LTG-02-01, LI-TSS-LTG-02-02 | 2026-11-27 | 결정 |
 | [DS-0016](DS-0016.md) | MS Cap 채우기 완료 버튼명을 [Confirm refill]에서 [Confirm]으로 줄임 | 고객 | - | LI-TSS-DXI-08, LI-TSS-DXI-09 | 2026-11-27 | 결정 |
 
 ## 2. 논의 중 · 고객
@@ -82,6 +81,7 @@
 | [DS-0019](DS-0019.md) | T-IOS의 Log [Export]는 저장 경로를 고르지 않고 웹 브라우저 다운로드로 바로 내려받음 | 내부 | POL-SYS-004, POL-COM-006 | TI-STN-02, TI-EVT-P, TI-TMG-01, TI-SPT-01, TI-SPT-02, TI-SPT-03, TI-IVT-06-T, TI-STA-01-01, TI-STA-01-02, TI-STA-02-01, TI-STA-02-02, TI-STA-03-01, TI-STA-03-02, TI-STA-04-01, TI-STA-04-02, TI-STA-05-01, TI-STA-05-02, TI-STA-06-01, TI-STA-06-02, TI-STA-07-01, TI-STA-07-02, TI-STA-08-01, TI-STA-08-02, TI-INF-03-01 | 2026-11-30 | 종료 |
 | [DS-0018](DS-0018.md) | Door가 여러 개인 Module의 도어 열림 상태 표시 규칙에 Sample Storage를 넣고 Door 구성을 Module-Unit 표에 맞춤 | 내부 | POL-EQP-001, POL-EQP-008 | TI-INS-02-T, LI-INS-02-T | 2026-11-30 | 종료 |
 | [DS-0017](DS-0017.md) | Door는 Door Control의 [Lock]으로 잠그고, 닫아도 자동으로 잠기지 않음 (5초 자동 잠금 없앰) | 내부 | POL-EQP-008, POL-EQP-004 | LI-INS-01-P, LI-INS-02-T, LI-INS-01-T, LI-TSS-WBM-P | 2026-11-30 | 종료 |
+| [DS-0015](DS-0015.md) | PCR Reagent Lot 구성 때 IC Tube만이 아니라 박스 안의 모든 Tube를 Lot으로 묶음 | 고객 | POL-MAT-009, POL-MAT-008, POL-INV-007 | LI-TSS-LTG, LI-TSS-LTG-02-01, LI-TSS-LTG-02-02 | 2026-11-27 | 종료 |
 | [DS-0013](DS-0013.md) | POL-INV-002 cids에 Item details Popup(TI/LI-IVT-03-T-P, TI/LI-IVT-04-T-P)을 더함 | 내부 | POL-INV-002 | TI-IVT-03-T-P, LI-IVT-03-T-P, TI-IVT-04-T-P, LI-IVT-04-T-P | 2026-11-27 | 종료 |
 | [DS-0012](DS-0012.md) | Alert 카탈로그 Confirm_029 · Confirm_030 발생 조건을 POL-TST-008 규칙 6(File details에서 바꾸고 [Save])에 맞춤 | 내부 (최고관리자) | POL-TST-008 | TI-STN-08, TI-STN-08-P | 2026-11-25 | 종료 |
 | [DS-0011](DS-0011.md) | Empty Waste Bin은 Console Mode에서만 제공함 | 내부 | POL-INV-005, POL-LOD-005 | LI-IVT-05-T | 2026-11-25 | 종료 |

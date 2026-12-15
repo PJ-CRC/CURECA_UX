@@ -4257,3 +4257,7 @@
 | 2026-12-14 |  | LID-COM-BTN-025 | 공통 D. 버튼 |  | 삭제 | Continue |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
 | 2026-12-14 |  | LID-COM-BTN-026 | 공통 D. 버튼 |  | 삭제 | Discard |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
 | 2026-12-14 |  | LID-COM-BTN-027 | 공통 D. 버튼 |  | 삭제 | Proceed |  | R041 팝업 언어셋 별도 규칙 (팝업끼리 · 메뉴 · 공통 ref 없음, 팝업마다 자기 ID) - 팝업 전용으로 R040에서 더한 버튼, 쓰는 줄 없음 | Claude (하승현 요청) |
+| 2026-12-15 |  | ref: LID-MAS-472 | Protocol Setting | LI-STN-03-02-02 / TI-STN-03-02-02-M / TI-STN-03-02-02-V | 삭제 | Not Used |  | Workbench R046 (2026-12-15): Plate Action 「안 씀」을 Not Use로 되돌림 (R034 Q47 Not Used 취소, Material Setup LID-MAS-472는 그대로) | Claude (하승현 요청) |
+| 2026-12-15 |  | LID-STN-056 | Protocol Setting | LI-STN-03-02-02 / TI-STN-03-02-02-M / TI-STN-03-02-02-V | 변경 (ID 변경) | Not Used | Not Use | Workbench R046 (2026-12-15) Q1: Not Use (선택지 첫 글자 대문자). 삭제했던 줄을 다시 사용, 영어 Not use → Not Use (표기 규칙), 변경 (ID 변경): LID-MAS-472 → 이 ID | Claude (하승현 요청) |
+| 2026-12-15 |  | ref: LID-STN-056 | Sample Tracking |  | 변경 (표기 규칙) | Not use | Not Use | Workbench R046 - 원 줄 표기에 맞춤 (이 ref 줄은 삭제 상태 그대로) | Claude (하승현 요청) |
+| 2026-12-15 |  | LID-STN-503 | Protocol Setting | TI-STN-03-01-02-01-V / LI-STN-03-01-02-01 | 추가 |  | ºC | Workbench R046 (2026-12-15): 보기 화면 Process Setting 값 뒤 온도 단위는 괄호 없이 ºC (T View · Q2 L도 같게). LID-STN-502 (ºC)는 Modify(TI-STN-03-01-02-01-M)만 | Claude (하승현 요청) |

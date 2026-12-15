@@ -8,7 +8,7 @@ cids: [TI-IVT-04-T, LI-IVT-04-T, TI-IVT-04-T-P, LI-IVT-04-T-P, LI-RUN-03, LI-TSS
 status: 확정
 version:
 date: 2026-11-03
-sources: [정책서_2026.08.28 > 시약/소모품 사용 및 폐기 > 동일 Lot 사용, 씨젠 소모품·시약 261130 > PCR 시약, 2026-11-03 사용자 설명]
+sources: [정책서_2026.08.28 > 시약/소모품 사용 및 폐기 > 동일 Lot 사용, 씨젠 소모품·시약 261130 > PCR 시약, 2026-11-03 사용자 설명, DS-0015]
 provisional: []
 alerts: []
 data: [glossary/pcr-reagents.csv]
@@ -30,7 +30,7 @@ replaced_by:
 1. PCR Reagent는 한 박스에서 나온 구성품끼리만 묶어 씀. 다른 박스의 구성품과 섞어 쓰지 않음.
 2. IC는 Sample Preparation 단계에서 Sample에 먼저 분주되고, Nucleic Acid Extraction 단계를 거쳐 PCR 단계에서 반응함. Module 사이의 물리적 거리가 멀어서, IC만 박스에서 따로 빼 Tube 단위로 Prep 시스템의 Trolley에 넣음.
 3. IC를 뺀 나머지 구성품은 한 Socket에 담아 Set 단위로 Cold Storage에 넣음. MOM은 가장 중요한 구성품이며 반드시 Set에 넣음.
-4. IC는 다른 구성품과 Barcode 체계가 달라, 같은 박스에서 나온 IC임을 데이터로 묶기 위해 Lot 구성을 함 (Material Setup > Group Lots > Group PCR Reagent Kit). 자세한 절차는 POL-MAT-009.
+4. PCR Reagent는 IC만이 아니라 박스 안의 모든 Tube를 같은 박스에서 나온 것으로 데이터로 묶기 위해 Lot 구성을 함 (Material Setup > Group Lots > Group PCR Reagent Kit). IC는 다른 구성품과 Barcode 체계가 달라 이 묶음으로 같은 박스의 IC를 찾음. 자세한 절차는 POL-MAT-009.
 5. Lot이 같아도 서로 다른 Tube의 PCR Reagent를 섞어 쓰지 않음. 한 번에 필요한 양보다 남은 양이 적으면, 남은 양만으로 PCR Setup을 하고 모자란 양은 새 Tube에서 따로 만들어 PCR Setup을 함 (예: 50 rxns가 필요한데 20 rxns만 남았으면 20 rxns로 한 번, 새 100 rxns Tube에서 30 rxns로 한 번) (Teams 글 T08).
 6. Dx 시스템이 보낸 PCR Reagent 정보와 Lot 구성이 맞는 IC가 Prep 시스템에 하나도 없으면, Instrument가 Error Event Message를 보내고 Sample Pre-treatment가 멈춤. 맞는 IC 없이는 작업을 진행할 수 없기 때문임 (MT-20260821-01, 2026-11-06 사용자 확인).
 7. PCR Reagent는 남은 반응 수가 0 rxns가 되면 Instrument가 자동 폐기함. 반응 수가 남아 있어도(예: 10 rxns) 사용자가 빼고 싶으면 Material Setup의 [Remove]로 뺄 수 있음 (MT-20260821-01, 2026-11-06 사용자 확인. 버튼 이름 Delete → Remove).
@@ -61,3 +61,4 @@ replaced_by:
 | | 2026-11-06 | 맞는 IC가 없으면 Error로 멈춤(규칙 6), 0 rxns 자동 폐기 · 남아도 [Remove] 가능(규칙 7) | MT-20260821-01, 사용자 확인 |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
 | | 2026-11-30 | 인용 원본을 씨젠 소모품·시약 261130으로 바꿈 (PCR 시약 내용 같음) | `reference/updates/2026-11-30_소모품·시약.md` |
+| | 2026-12-15 | 규칙 4 고침: Lot 구성 대상을 IC만에서 PCR Reagent 박스 안의 모든 Tube로 넓힘 (2026-11-27 고객 회의) | DS-0015 |
