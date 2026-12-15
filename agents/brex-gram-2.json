@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-15T13:35:38+09:00",
+  "reportAt": "2026-12-15T13:36:38+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "working",
   "msg": "처리 중: PENDING R046 · 강도 medium",
-  "statusAt": "2026-12-15T13:35:31+09:00",
+  "statusAt": "2026-12-15T13:36:36+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -166,12 +166,20 @@
   ],
   "turns": [
     {
-      "at": "2026-12-15T13:30:27+09:00",
+      "at": "2026-12-15T13:36:36+09:00",
       "what": "PENDING R046 · 강도 medium",
-      "resume": false,
+      "resume": true,
       "end": "",
       "ok": null,
       "sec": null
+    },
+    {
+      "at": "2026-12-15T13:30:27+09:00",
+      "what": "PENDING R046 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-15T13:35:43+09:00",
+      "ok": true,
+      "sec": 314
     },
     {
       "at": "2026-12-15T13:26:11+09:00",
@@ -678,5 +686,5 @@
       "sec": 378
     }
   ],
-  "watcherAt": "2026-12-15T13:30:19+09:00"
+  "watcherAt": "2026-12-15T13:36:29+09:00"
 }
