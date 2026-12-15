@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261215-095527",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T09:55:27+09:00",
+  "from": "2026-12-15T09:28:47+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Status 그거 캡처로 확인해줘",
+  "turns": 5,
+  "models": {
+    "claude-opus-5-5": 43
+  },
+  "calls": 43,
+  "input": 98,
+  "cacheWrite": 157918,
+  "cacheRead": 14734868,
+  "output": 45577,
+  "total": 14938461,
+  "usd": 5.1222
+}
