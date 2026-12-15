@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261215-135607",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T13:56:07+09:00",
+  "from": "2026-12-15T12:21:13+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "This session is being continued from a previous conversation that ran out of con…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 6
+  },
+  "calls": 6,
+  "input": 14,
+  "cacheWrite": 64504,
+  "cacheRead": 524418,
+  "output": 2839,
+  "total": 591775,
+  "usd": 0.6778
+}
