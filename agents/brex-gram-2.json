@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-15T13:59:49+09:00",
+  "reportAt": "2026-12-15T14:00:50+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
   "os": "windows",
   "version": "0.40.0",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: PENDING R049 · 강도 medium",
-  "statusAt": "2026-12-15T13:59:42+09:00",
+  "status": "idle",
+  "msg": "요청을 기다리는 중",
+  "statusAt": "2026-12-15T14:00:43+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -169,9 +169,9 @@
       "at": "2026-12-15T13:58:59+09:00",
       "what": "PENDING R049 · 강도 medium",
       "resume": false,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-15T14:00:02+09:00",
+      "ok": true,
+      "sec": 61
     },
     {
       "at": "2026-12-15T13:57:20+09:00",
@@ -734,5 +734,5 @@
       "sec": 378
     }
   ],
-  "watcherAt": "2026-12-15T13:58:51+09:00"
+  "watcherAt": "2026-12-15T14:00:31+09:00"
 }
