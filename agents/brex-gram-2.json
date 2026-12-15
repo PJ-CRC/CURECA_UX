@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-15T17:43:34+09:00",
+  "reportAt": "2026-12-15T17:44:34+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
   "os": "windows",
   "version": "0.42.0",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: JOBS J889 · 강도 medium",
-  "statusAt": "2026-12-15T17:43:24+09:00",
+  "status": "idle",
+  "msg": "마지막 처리: JOBS J889 · 컨텍스트 21%",
+  "statusAt": "2026-12-15T17:44:19+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -164,9 +164,9 @@
       "at": "2026-12-15T17:35:11+09:00",
       "what": "JOBS J889 · 강도 medium",
       "resume": false,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-15T17:43:40+09:00",
+      "ok": true,
+      "sec": 506
     },
     {
       "at": "2026-12-15T17:28:42+09:00",
@@ -761,5 +761,5 @@
       "sec": 42
     }
   ],
-  "watcherAt": "2026-12-15T17:35:11+09:00"
+  "watcherAt": "2026-12-15T17:44:27+09:00"
 }
