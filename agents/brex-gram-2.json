@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-15T13:44:42+09:00",
+  "reportAt": "2026-12-15T13:45:42+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "마지막 처리: PENDING R046 · 컨텍스트 22%",
-  "statusAt": "2026-12-15T13:44:37+09:00",
+  "statusAt": "2026-12-15T13:45:37+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -702,5 +702,5 @@
       "sec": 378
     }
   ],
-  "watcherAt": "2026-12-15T13:44:25+09:00"
+  "watcherAt": "2026-12-15T13:45:25+09:00"
 }
