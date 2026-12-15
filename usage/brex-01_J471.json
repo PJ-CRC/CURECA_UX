@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J471",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T18:18:39+09:00",
+  "from": "2026-12-15T18:17:38+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "논의 대상: DS-0016 (J471)",
+  "models": {
+    "claude-opus-5-5": 15
+  },
+  "calls": 15,
+  "input": 28,
+  "cacheWrite": 75450,
+  "cacheRead": 1100006,
+  "output": 5969,
+  "total": 1181453,
+  "usd": 0.9431,
+  "status": "완료",
+  "workMin": 0.9
+}
