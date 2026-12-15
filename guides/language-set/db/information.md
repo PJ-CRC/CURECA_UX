@@ -39,7 +39,7 @@
 | LID-INF-021 |  | 사용 | AI 번역 | T | btn | Download |  | Herunterladen | Transferir | Descargar | Scarica | Télécharger |  | 다운로드 버튼 | Information | TI-INF-03-01 |
 | LID-INF-022 |  | 사용 | AI 번역 | T | txt | Report ID |  | Bericht-ID | ID do Relatório | ID del Informe | ID Report | ID du rapport |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-INF-023 |  | 사용 | AI 번역 | T | txt | Batch ID |  | Batch-ID | ID do Batch | ID del Batch | ID Batch | ID du batch |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
-| LID-INF-024 |  | 사용 | AI 번역 | T | txt | Run By |  | Ausgeführt von | Executado por | Ejecutado por | Eseguito da | Exécuté par |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
+| LID-INF-024 |  | 사용 | AI 번역 | T | txt | Run by |  | Ausgeführt von | Executado por | Ejecutado por | Eseguito da | Exécuté par |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-INF-025 |  | 사용 | AI 번역 | T | txt | Generated Date/Time |  | Erstellungsdatum/-zeit | Data/Hora de Geração | Fecha/Hora de Generación | Data/Ora di Generazione | Date/heure de génération |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-STN-012 | ref | 사용 | AI 번역 | T | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 테이블 컬럼 ([View] 열 제목) | Information | TI-INF-03-01 |
 | LID-STN-218 | ref | 사용 | AI 번역 | T | btn | View |  | Anzeigen | Ver | Ver | Visualizza | Afficher |  | 리포트 열람 버튼 | Information | TI-INF-03-01 |
