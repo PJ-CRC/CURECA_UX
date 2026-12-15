@@ -83,6 +83,20 @@ button{cursor:pointer}
 .crumb span{white-space:nowrap}
 .crumb code{font:12px "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-3);background:var(--surface-2);padding:1px 6px;border-radius:6px}
 .tools{display:flex;gap:4px;align-items:center;flex:none}
+/* 2026-12-15: 도구 묶음 구분선 · 더보기 메뉴 · 옵션은 입력 상자 도구 줄 · 답 표는 가로 스크롤 */
+.tsep{width:1px;height:18px;background:var(--line);margin:0 4px;flex:none}
+.tmore{position:relative}
+.tmore > summary{list-style:none;cursor:pointer}
+.tmore > summary::-webkit-details-marker{display:none}
+.tmore[open] > summary{background:var(--accent-soft)}
+.tmore:has(#liveBtn.on) > summary{border-color:var(--accent);font-weight:700}   /* 실시간이 켜져 있으면 닫힌 메뉴에서도 보이게 */
+.tmore-pop{position:absolute;right:0;top:calc(100% + 4px);z-index:30;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px var(--sh-2)}
+.tmore-pop .tbtn{justify-content:flex-start;width:100%}
+.cmp-box .cmp-opts{margin-left:0;flex-wrap:nowrap}
+.reqs .md table{display:block;overflow-x:auto;width:auto;max-width:100%}
+.reqs .md td,.reqs .md th{word-break:keep-all;white-space:nowrap}
+.reqs .md td:last-child{white-space:normal;min-width:200px}
+#reqs + *, .pbody > .w-only > .ro.pd{margin:0 0 8px}
 .tbtn{height:28px;min-width:28px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
 .tbtn:hover{border-color:var(--accent)}
 a.tbtn{color:var(--ink-2);text-decoration:none}
@@ -655,6 +669,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
         <div class="seg" id="rfilter"><button data-f="here" class="on">이 페이지</button><button data-f="recent" title="이 PC 요청 중 최근에 바뀐 10건(전체는 변경 이력)">최근 10건</button></div>
       </div>
       <div class="pbody">
+        <div class="w-only"><details class="ro pd" id="pdNote" hidden><summary id="pdSum"></summary><div id="pdList"></div></details></div>
         <ul class="reqs" id="reqs"></ul>
         <div class="actions" style="margin-top:6px">
           <button class="btn" id="copy">Claude 작업 요청문 복사</button>
@@ -670,25 +685,24 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
         <!-- 위 줄: 왼쪽 대상 프레임, 그 옆에 선택 옵션(유형 · 우선순위 · 레이아웃) -->
         <div class="cmp-top">
           <div class="target">대상 <span id="tgtPage" class="badge"></span> <b id="tgt"></b> <code id="tgtId" class="badge"></code> <button type="button" class="gen-btn" id="genBtn" aria-pressed="false" title="프레임 선택을 풀고 이 페이지 전체에 요청합니다(새 프레임 만들기 · 여러 화면 수정 · 질문). 선택된 프레임을 한 번 더 눌러도 됩니다">페이지 전체로</button><button type="button" class="gen-btn send-next w-only" id="sendNext" hidden></button><button type="button" class="gen-btn send-next" id="cmpNext" hidden title="① 이 프로젝트 작업 페이지를 기준으로, 다음 단계에 옮겼는지(Figma에서 복사해 붙여 넣은 화면 포함) · 옮긴 뒤 바뀌었는지 봅니다">비교</button></div>
+        </div>
+        <p class="ro" id="roNote" hidden></p>
+        <p class="ro ol" id="olNote" hidden></p>
+        <p class="ro xf" id="xferNote" role="status" aria-live="polite" hidden></p>
+        <p class="ro ga" id="gaNote" hidden></p>
+        <div class="mks" id="mks" hidden></div>
+        <div class="atts" id="atts" hidden><span id="attList" style="display:contents"></span></div>
+        <div class="cmp-box">
+          <button type="button" class="cmp-ico" id="attAdd" title="파일 첨부" aria-label="파일 첨부"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+          <button type="button" class="cmp-mark" id="markBtn" aria-pressed="false" title="수정할 부분 표시: 켜고 캡처 위를 드래그해 사각형을 그립니다(여러 개 · 상자는 끌어서 옮기고 모서리로 크기 조절 · Esc로 끄기)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1.5" stroke-dasharray="3 2"/></svg><span>영역 선택</span></button>
           <div class="cmp-opts">
             <!-- Workbench는 모든 팀이 같이 쓰므로 팀별 작업 흐름(케이스 · 단계 · 작업 기록)은 고르지 않는다(2026-11-17). 흐름은 Claude가 요청 글과 그 팀 작업규칙으로 정한다 -->
             <select id="rpri" class="opt-pri" aria-label="우선순위" title="우선순위"><option value="보통">우선순위 보통</option><option value="높음">우선순위 높음</option></select>
             <label class="opt-plan" title="고치기 전에 Claude가 대상 화면 · 예상 질문 · 예상 비용 · 시간을 먼저 보여 주고 「진행」을 받습니다. 대상 화면 5개 이상 · 페이지 전체 · 다시 그리기는 체크하지 않아도 먼저 보여 줍니다."><input type="checkbox" id="rplan"> 계획 먼저</label>
             <button type="button" class="lpick" id="lpick" aria-haspopup="dialog" aria-expanded="false" aria-controls="lpop"><img id="lpickImg" alt="" hidden><span id="lpickTxt">레이아웃 선택 안 함</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
           </div>
-        </div>
-        <p class="ro" id="roNote" hidden></p>
-        <p class="ro ol" id="olNote" hidden></p>
-        <p class="ro xf" id="xferNote" role="status" aria-live="polite" hidden></p>
-        <p class="ro ga" id="gaNote" hidden></p>
-        <details class="ro pd" id="pdNote" hidden><summary id="pdSum"></summary><div id="pdList"></div></details>
-        <div class="mks" id="mks" hidden></div>
-        <div class="atts" id="atts" hidden><span id="attList" style="display:contents"></span></div>
-        <div class="cmp-box">
-          <button type="button" class="cmp-ico" id="attAdd" title="파일 첨부" aria-label="파일 첨부"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
-          <button type="button" class="cmp-mark" id="markBtn" aria-pressed="false" title="수정할 부분 표시: 켜고 캡처 위를 드래그해 사각형을 그립니다(여러 개 · 상자는 끌어서 옮기고 모서리로 크기 조절 · Esc로 끄기)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1.5" stroke-dasharray="3 2"/></svg><span>영역 선택</span></button>
           <input type="file" id="attFile" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,.pdf,.txt,.md,.markdown,.csv,text/plain,text/markdown,text/csv,.xlsx,.docx,.pptx,.xls,.doc,.ppt" multiple hidden>
-          <textarea id="rtext" rows="1" aria-label="수정 요청 내용"></textarea>
+          <textarea id="rtext" rows="1" aria-label="수정 요청 내용" placeholder="고칠 내용을 적어 주세요. 화면을 고르면 그 화면에, 안 고르면 페이지 전체에 요청합니다 (Ctrl + Enter로 등록)"></textarea>
           <span class="cmp-model" data-wbm="bare"></span>
           <button type="button" class="cmp-send" id="add" title="요청 등록 (Ctrl + Enter)" aria-label="요청 등록"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg></button>
         </div>
@@ -728,16 +742,16 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
         <button class="tbtn w-only" id="capBtn" title="이 프레임 캡처 다시 받기 (Figma 토큰이 있으면 서버가 몇 초 안에, 없으면 Figma 플러그인 또는 Claude가 받음)">캡처</button>
         <button class="tbtn" id="prev" title="이전 페이지 (←)" aria-label="이전 페이지">‹</button>
         <button class="tbtn" id="next" title="다음 페이지 (→)" aria-label="다음 페이지">›</button>
-        <button class="tbtn" id="zoomOut" title="축소" aria-label="축소">−</button>
+        <span class="tsep" aria-hidden="true"></span><button class="tbtn" id="zoomOut" title="축소" aria-label="축소">−</button>
         <span class="zoomv" id="zoomv">100%</span>
         <button class="tbtn" id="zoomIn" title="확대" aria-label="확대">+</button>
         <button class="tbtn on" id="fitW" title="너비 맞춤">너비</button>
         <button class="tbtn" id="fitA" title="전체 맞춤">전체</button>
-        <button class="tbtn cm-btn" id="cmBtn" aria-pressed="false" title="Figma 댓글 보기 - 캡처 위에 핀으로" hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 2.5h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7l-3 2.5v-2.5H3a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z"/></svg>댓글<b id="cmN"></b></button>
+        <span class="tsep" aria-hidden="true"></span><button class="tbtn cm-btn" id="cmBtn" aria-pressed="false" title="Figma 댓글 보기 - 캡처 위에 핀으로" hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 2.5h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7l-3 2.5v-2.5H3a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z"/></svg>댓글<b id="cmN"></b></button>
         <label class="cm-res" id="cmResL" hidden title="해결된 댓글도 보기"><input type="checkbox" id="cmRes">해결됨</label>
         <button class="tbtn cm-add w-only" id="cmAdd" aria-pressed="false" title="Figma 댓글 쓰기 - 켜고 캡처에서 댓글을 달 자리를 누르세요(토큰 주인의 Figma 계정으로 올라갑니다, Esc로 끄기)" hidden>＋ 댓글</button>
-        <button class="tbtn" id="liveBtn" title="Figma 실시간 보기 (Figma 로그인 필요 · 무거움)">실시간</button>
-        <a class="tbtn" id="openFig" target="_blank" rel="noopener" title="Figma에서 이 프레임 열기">Figma ↗</a>
+        <details class="tmore"><summary class="tbtn" title="더보기" aria-label="더보기">더보기</summary><div class="tmore-pop"><button class="tbtn" id="liveBtn" title="Figma 실시간 보기 (Figma 로그인 필요 · 무거움)">실시간</button>
+        <a class="tbtn" id="openFig" target="_blank" rel="noopener" title="Figma에서 이 프레임 열기">Figma ↗</a></div></details>
       </div>
     </div>
     <div id="stage" class="grab">
@@ -1708,6 +1722,8 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   $('zoomOut').onclick = function(){ var m = stageMid(); zoomAt(zoom / 1.25, m[0], m[1]); };
   $('fitW').onclick = function(){ fit = 'w'; applyZoom(); };
   $('fitA').onclick = function(){ fit = 'a'; applyZoom(); };
+  /* 더보기 메뉴: 안의 버튼을 누르거나 바깥을 누르면 닫는다 */
+  document.addEventListener('click', function(e){ Array.prototype.forEach.call(document.querySelectorAll('.tmore[open]'), function(d){ if (!d.contains(e.target) || e.target.closest('.tmore-pop')) d.open = false; }); });
   $('liveBtn').onclick = function(){
     if (live || liveOnce) { live = false; liveOnce = false; } else live = true;
     if (!live) $('live').removeAttribute('src');

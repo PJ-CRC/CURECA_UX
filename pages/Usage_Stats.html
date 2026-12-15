@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Claude가 작업마다 쓴 토큰과 금액 환산을 날짜 · 작업자 · 작업별로 봅니다.">
 <title>사용량 통계</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="appnav.css">
 <script src="common.js"></script>
 <style>
+/* Hallmark · redesign: full · scope: app · theme: brand (Workbench appnav.css 토큰) · signature: 날짜별 금액 종이 더미 달력 · 2026-12-15 */
+/* critique: 색이 두 계열(파랑 달력 · 자주 도넛)로 갈려 있었고, 숫자 4개가 같은 무게라 금액이 묻혔고, 작업자 칸이 짧아 긴 표 옆이 비었다 */
 /* 그래프 색은 appnav.css 공통(A 잉크, 2026-11-18): 작업자 = --s1 ~ --s6(사람마다 같은 순서), 토큰 종류 = 한 계열 --t1 ~ --t4(진한 쪽이 캐시 읽기) */
 :root{
-  --c-cr:var(--t1); --c-cw:var(--t2); --c-out:var(--t3); --c-in:var(--t4);
+  --c-cr:var(--prog); --c-cw:color-mix(in oklch, var(--prog) 62%, var(--surface)); --c-out:color-mix(in oklch, var(--prog) 38%, var(--surface)); --c-in:color-mix(in oklch, var(--prog) 18%, var(--surface));
   --w0:var(--s1); --w1:var(--s2); --w2:var(--s3); --w3:var(--s4); --w4:var(--s5); --w5:var(--s6);
   --grid:var(--line);
 }
@@ -36,13 +39,35 @@ select{border:1px solid var(--line);background:var(--surface);border-radius:8px;
 .grid{display:grid;gap:var(--gap);margin-bottom:var(--gap)}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.g12{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.g12{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}
+.g12 > .card:first-child{position:sticky;top:72px}
+.g11{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+/* 책상(2026-12-15): 화면 바탕을 따뜻한 종이색으로, 달력은 테두리 없이 바탕 위에, 숫자 카드는 오른쪽에 살짝 기울여 띄움 */
+/* 금액 달력 패널(2026-12-15): 달력과 숫자 4개를 한 영역으로, 색은 화면 공통(--prog 파랑 · 회색) */
+.desk{display:grid;grid-template-columns:280px minmax(0,1fr) 260px;background:var(--surface);border:1px solid var(--line);border-radius:var(--card-r);margin-bottom:var(--gap);overflow:hidden}
+.deskcal{min-width:0;padding:var(--card-pad);background:linear-gradient(to bottom, var(--surface), var(--surface-2))}
+.deskcal .ch{margin-bottom:0}
+.side{display:flex;flex-direction:column;border-left:1px solid var(--line);min-width:0}
+.kpis{display:flex;flex-direction:column;flex:1}
+.kpi{flex:1;padding:16px 20px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.kpi + .kpi{border-top:1px solid var(--line)}
+.mixbox{padding:var(--card-pad);border-right:1px solid var(--line);min-width:0}
+.mixbox .donut{flex-direction:column;align-items:stretch;gap:16px;margin-top:12px}
+.mixbox .donut svg{align-self:center}
+.mixbox .ch h2{font-size:14px}
+.mixbox .donut svg{width:150px;height:150px}
+.kpi .k{color:var(--ink-3);font-size:13px}
+.kpi.lead{flex:1.4;background:color-mix(in oklch, var(--prog) 6%, var(--surface))}
+.kpi.lead .v{font-size:34px;color:var(--prog)}
+.kpi .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .s{color:var(--ink-3);font-size:12px;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){ .desk{grid-template-columns:minmax(0,1fr)} .side{border-left:0;border-top:1px solid var(--line)} .mixbox{border-right:0;border-bottom:1px solid var(--line)} .kpis{flex-direction:row;flex-wrap:wrap} .kpi{flex:1 1 200px} .kpi + .kpi{border-top:0;border-left:1px solid var(--line)} .g11{grid-template-columns:minmax(0,1fr)} }
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-r);padding:var(--card-pad);min-width:0}
 .card .k{color:var(--ink-3);font-size:13px}
 .card .v{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin-top:2px}
 .card .s{color:var(--ink-3);font-size:12px;font-variant-numeric:tabular-nums}
 .ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.ch h2{font-size:16px;margin:0;font-weight:800}
+.ch h2{font-size:16px;margin:0;font-weight:800;text-wrap:balance;min-width:0}
 .ch .sp{flex:1}
 .ch .meta{color:var(--ink-3);font-size:12.5px;font-variant-numeric:tabular-nums}
 .legend{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
@@ -73,6 +98,30 @@ select{border:1px solid var(--line);background:var(--surface);border-radius:8px;
 .wnav .lbl b{color:var(--ink);font-weight:700}
 .wnav .now{width:auto;padding:0 8px;font-size:12px}
 .bars .wempty{position:absolute;left:0;right:0;top:40%;text-align:center;color:var(--ink-3);font-size:12.5px}
+/* A' 종이 달력(2026-12-15 시안): 날짜 범위가 일 단위면 요일 x 주 등각 달력에 그날 금액만큼 종이 더미. 색 = 금액 4단계, 고른 날 = 윗면 테두리, 고른 · 가리킨 날 앞을 막는 더미는 비침 */
+.cal3{position:relative;height:520px}
+.cal3 svg{width:100%;height:100%;overflow:visible;display:block}
+.cal3 .col{cursor:pointer;outline:none;--p:0%}
+.cal3 .col .top{fill:color-mix(in oklch, var(--surface), var(--prog) var(--p))}
+.cal3 .yl{font-size:12px;fill:var(--ink-2);font-weight:700}
+.cal3 .col .l{fill:color-mix(in oklch, color-mix(in oklch, var(--surface), var(--prog) var(--p)), var(--ink) 7%)}
+.cal3 .col .r{fill:color-mix(in oklch, color-mix(in oklch, var(--surface), var(--prog) var(--p)), var(--ink) 16%)}
+.cal3 .col .ln{fill:none;stroke:color-mix(in oklch, color-mix(in oklch, var(--surface), var(--prog) var(--p)), var(--ink) 24%);stroke-width:.6}
+.cal3 .col .num{fill:var(--ink-3);font-size:11px;font-variant-numeric:tabular-nums;pointer-events:none}
+.cal3 .col.lv3 .num,.cal3 .col.lv4 .num{fill:var(--surface)}
+.cal3 .col.today .num{font-weight:800;fill:var(--ink)}
+.cal3 .col.lv3.today .num,.cal3 .col.lv4.today .num{fill:var(--surface)}
+.cal3 .col:hover .top,.cal3 .col:focus-visible .top{stroke:var(--ink-3);stroke-width:1.5}
+.cal3 .col.on .top{stroke:var(--ink);stroke-width:2.5}
+.cal3 .col.on .num{font-weight:800}
+.cal3 .col.ghost{opacity:.22}
+.cal3 .col{transition:opacity .15s ease}
+.cal3 .sh{fill:var(--sh-2);opacity:.5}
+.cal3 .dow{font-size:11.5px;fill:var(--ink-3)}
+.cal3 .dow.sun{fill:var(--red)}.cal3 .dow.sat{fill:var(--prog)}
+.lvl{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-2)}
+.lvl i{display:block;width:18px;height:10px;border-radius:2px;background:color-mix(in oklch, var(--surface), var(--prog) var(--p));box-shadow:inset 0 0 0 1px var(--line)}
+@media (prefers-reduced-motion:reduce){.cal3 .col{transition:none}}
 .tip{position:fixed;z-index:50;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 16px var(--sh-2);min-width:150px;font-variant-numeric:tabular-nums}
 .tip b{display:block;margin-bottom:2px}
 .tip .r{display:flex;justify-content:space-between;gap:12px;color:var(--ink-2)}
@@ -142,10 +191,10 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
 .pager button:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .note{color:var(--ink-3);font-size:12.5px;margin-top:var(--section-gap)}
 
-@media (max-width:1100px){ .g21,.g12{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:1100px){ .g21,.g12{grid-template-columns:minmax(0,1fr)} .g12 > .card:first-child{position:static} }
 @media (max-width:820px){ .g4{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:640px){
-  .card .v{font-size:20px}
+  .card .v, .kpi .v{font-size:20px}
   .bars{height:180px}
   #jobs table{min-width:0}
   #jobs .tbl{min-height:0}
@@ -193,26 +242,26 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
     </div>
   </header>
 
-  <!-- 1행: 숫자 4개 -->
-  <section class="grid g4" id="cards"></section>
-
-  <!-- 2행: A 날짜별 · B 토큰 종류 -->
-  <section class="grid g21">
-    <div class="card">
-      <div class="ch"><h2 id="dayTitle">날짜별 금액 환산</h2>
-        <div class="wnav" id="wnav"><span class="lbl" id="wkLbl"></span></div>
-        <span class="sp"></span><div class="legend" id="dayLegend"></div></div>
-      <div id="dayChart"></div>
-    </div>
-    <div class="card">
+  <!-- 1행: 날짜별 종이 달력(책상 위) + 오른쪽 떠 있는 숫자 카드 -->
+  <section class="desk">
+    <div class="mixbox">
       <div class="ch"><h2>토큰 종류 비율</h2><span class="sp"></span>
         <div class="seg sm" id="mixMode" aria-label="비율 기준"><button data-m="tok" class="on">토큰 수</button><button data-m="usd">금액</button></div>
       </div>
       <div id="mix"></div>
     </div>
+    <div class="deskcal">
+      <div class="ch"><h2 id="dayTitle">날짜별 금액 환산</h2>
+        <div class="wnav" id="wnav"><span class="lbl" id="wkLbl"></span></div>
+        <span class="sp"></span><div class="legend" id="dayLegend"></div></div>
+      <div id="dayChart"></div>
+    </div>
+    <div class="side">
+      <div class="kpis" id="cards" aria-live="polite"></div>
+    </div>
   </section>
 
-  <!-- 3행: C 작업자별 · D 작업별 -->
+  <!-- 2행: C 작업자별 · D 작업별 -->
   <section class="grid g12">
     <div class="card">
       <div class="ch"><h2>작업자별</h2><span class="sp"></span><span class="meta">금액 환산 큰 순 · 누르면 그 작업자만</span></div>
@@ -365,32 +414,79 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
   function mlab(k){ return k.slice(0, 4) + '.' + k.slice(5, 7); }   // 2026-11 → 2026.11
   function dowOf(k){ return DOW[new Date(k + 'T00:00').getDay()]; }
+  /* 종이 달력: 일 단위 범위는 요일 x 주, 월 단위(전체 · 62일 넘는 기간)는 월 x 해 격자에 그 칸 금액만큼 종이 더미
+     보는 각도(2026-12-15): 가로로 -20도 돌려(일요일 쪽이 앞 · 아래, 토요일 쪽이 뒤) 위에서 55도로 내려다본다 */
+  var LV = [0, 16, 38, 62, 86], PITCH = 64 * Math.PI / 180, CELL = 96;
   function renderDays(list){
-    var days = daysFor(), map = {}, workers = [], tday = byMonth() ? mkey(new Date()) : dkey(new Date()), MON = byMonth();
+    var MON = byMonth(), days = daysFor(), map = {}, tday = MON ? mkey(new Date()) : dkey(new Date());
     days.forEach(function(k){ map[k] = {n:0, total:0, usd:0, w:{}}; });
-    list.forEach(function(u){ var m = map[bucketOf(u)]; if (!m) return; var n = name(u); m.n++; m.total += +u.total || 0; m.usd += +u.usd || 0; m.w[n] = (m.w[n] || 0) + (+u.usd || 0); if (workers.indexOf(n) < 0) workers.push(n); });
-    workers.sort(function(a, b){ return (wcolor[a] || 0) - (wcolor[b] || 0); });
-    $('dayLegend').innerHTML = workers.map(function(n){ return '<span><b style="background:' + wc(n) + '"></b>' + esc(n) + '</span>'; }).join('');
-    var last = days[days.length - 1];
-    var wsum = days.reduce(function(a, k){ return a + map[k].usd; }, 0), wn = days.reduce(function(a, k){ return a + map[k].n; }, 0);
+    list.forEach(function(u){ var m = map[bucketOf(u)]; if (!m) return; var n = name(u); m.n++; m.total += +u.total || 0; m.usd += +u.usd || 0; m.w[n] = (m.w[n] || 0) + (+u.usd || 0); });
+    var last = days[days.length - 1], wsum = days.reduce(function(a, k){ return a + map[k].usd; }, 0), wn = days.reduce(function(a, k){ return a + map[k].n; }, 0);
     $('dayTitle').textContent = MON ? '월별 금액 환산' : '날짜별 금액 환산';
     $('wkLbl').innerHTML = (MON ? mlab(days[0]) + (days.length > 1 ? ' ~ ' + mlab(last) : '') : days[0].slice(5) + ' ~ ' + last.slice(5)) + ' · <b>' + (wsum ? usd(wsum) : '$0') + '</b>';
     $('wkLbl').title = MON ? days[0] + ' ~ ' + last + ' · ' + days.length + '개월 · 작업 ' + wn + '건' : days[0] + '(' + dowOf(days[0]) + ') ~ ' + last + '(' + dowOf(last) + ') · ' + days.length + '일 · 작업 ' + wn + '건';
-    var top = niceMax(Math.max.apply(null, days.map(function(k){ return map[k].usd; }))), h = '<div class="bars' + (day ? ' picked' : '') + '">';
-    if (!wn) h += '<div class="wempty">' + (period === 'week' ? '이번 주에는' : period === 'month' ? '이번 달에는' : period === 'custom' ? '이 기간에는' : '아직') + ' 기록된 사용량이 없습니다.</div>';
-    for (var g = 0; g <= 4; g++) h += '<div class="gl" style="bottom:' + (g * 25) + '%"><span>' + (g ? usd(top * g / 4) : '$0') + '</span></div>';
-    h += '<div class="cols' + (days.length > 7 ? ' many' : '') + '">' + days.map(function(k){
-      var m = map[k], seg = workers.filter(function(n){ return m.w[n]; }).map(function(n){ return '<i style="height:' + (m.w[n] / top * 100) + '%;background:' + wc(n) + '"></i>'; }).join('');
-      return '<div class="col' + (k === day ? ' on' : '') + '" data-d="' + k + '" role="button" tabindex="0" aria-label="' + k + ' ' + usd(m.usd) + '"><div class="stk" style="height:100%;justify-content:flex-start">' + seg + '</div></div>';
-    }).join('') + '</div></div>';
-    /* 날짜 글자: 7일이면 모두 「11-08 (일)」, 길면 고르게 몇 개만 「11-08」(일요일 빨강 · 토요일 파랑 · 오늘 굵게. 오늘은 늘 보임) */
-    if (MON) h += '<div class="xl' + (days.length > 7 ? ' many' : '') + '">' + days.map(function(k, i){ var show = i % Math.ceil(days.length / 15) === 0 || k === tday; return '<span class="' + (k === tday ? 'today' : '') + '">' + (show ? mlab(k) : '') + '</span>'; }).join('') + '</div>';
+    var cells, ncol, nrow, y0, mlabs = [];
+    if (MON) { y0 = +days[0].slice(0, 4); var y1 = +last.slice(0, 4); for (var yy = y0; yy <= y1; yy++) for (var mm = 1; mm <= 12; mm++) { var mk = yy + '-' + pad(mm); if (!map[mk]) map[mk] = {n:0, total:0, usd:0, w:{}}; } days = Object.keys(map).sort(); cells = days.map(function(k){ var mo = +k.slice(5) - 1; return { k: k, t: (mo + 1) + '월', i: mo % 6, j: (+k.slice(0, 4) - y0) * 2.5 + Math.floor(mo / 6), v: map[k].usd }; }); ncol = 6; nrow = cells[cells.length - 1].j + 1; }
     else {
-      var step = days.length <= 7 ? 1 : Math.ceil(days.length / 15);
-      h += '<div class="xl' + (days.length > 7 ? ' many' : '') + '">' + days.map(function(k, i){ var w = new Date(k + 'T00:00').getDay(), show = i % step === 0 || k === tday; return '<span class="' + (w === 0 ? 'sun' : w === 6 ? 'sat' : '') + (k === tday ? ' today' : '') + '">' + (show ? k.slice(5) + (days.length <= 7 ? ' (' + DOW[w] + ')' : '') : '') + '</span>'; }).join('') + '</div>';
-    }
-    $('dayChart').innerHTML = h;
-    $('dayChart').dataset.map = JSON.stringify(map);
+      /* 여러 달이면 달마다 7칸 달력을 옆으로 나란히(사이 한 칸 띄움), 달 이름은 블록 뒤쪽 위에 */
+      var rowOf = function(dt){ return Math.floor((dt.getDate() - 1 + new Date(dt.getFullYear(), dt.getMonth(), 1).getDay()) / 7); };
+      var mi = -1, pm = null, r0 = 0, lastJ = 0, GAP = 1;
+      cells = days.map(function(k){ var dt = new Date(k + 'T00:00'), m = k.slice(0, 7);
+        if (m !== pm) { mi++; pm = m; r0 = rowOf(dt); mlabs.push({ t: (dt.getMonth() + 1) + '월', i: mi * (7 + GAP) }); }
+        var j = rowOf(dt) - r0; if (j > lastJ) lastJ = j;
+        return { k: k, t: String(dt.getDate()), i: mi * (7 + GAP) + dt.getDay(), j: j, v: map[k].usd }; });
+      ncol = (mi + 1) * (7 + GAP) - GAP; nrow = lastJ + 1; if (mi < 1) mlabs = []; }
+    var mx = Math.max.apply(null, cells.map(function(c){ return c.v; })) || 1;
+    $('dayLegend').innerHTML = '<span class="lvl">적음' + LV.slice(1).map(function(p, n){ return '<i style="--p:' + p + '%" title="' + usd(mx * n / 4) + ' ~ ' + usd(mx * (n + 1) / 4) + '"></i>'; }).join('') + '많음 ' + usd(mx) + '</span>';
+    var rows = Math.round(nrow), EXT = rows <= 1 ? 3.2 : rows <= 2 ? 1.8 : rows <= 3 ? 1.3 : 0.95, ST = 1 + EXT;
+    cells.forEach(function(c){ c.j = c.j * ST; }); mlabs.forEach(function(L){ L.j = (L.j || 0) * ST; });
+    nrow = (nrow - 1) * ST + 1;
+    var host = $('dayChart'); if (!host.querySelector('.cal3')) host.innerHTML = '<div class="cal3"><svg role="img" aria-label="금액 달력"></svg></div>';
+    var svg = host.querySelector('svg'), box = svg.getBoundingClientRect(), H = box.height * 0.3, cs = 1, sn = 0, sp = Math.sin(PITCH), cp = Math.cos(PITCH);
+    /* 단위 크기: 바닥 네 모서리가 들어가게 맞춘다 */
+    var R = function(x, y){ var X = x - ncol / 2, Y = y - nrow / 2; return [X * cs - Y * sn, X * sn + Y * cs]; }, cor = [R(-0.6, -0.4 - EXT), R(ncol, -0.4 - EXT), R(ncol, nrow + (mlabs.length ? 1.6 : 0.9)), R(-0.6, nrow + (mlabs.length ? 1.6 : 0.9))];
+    var xs = cor.map(function(p){ return p[0]; }), ds = cor.map(function(p){ return p[1]; });
+    var spanX = Math.max.apply(null, xs) - Math.min.apply(null, xs), spanD = Math.max.apply(null, ds) - Math.min.apply(null, ds);
+    var u = Math.min(CELL, box.width * 0.98 / spanX, (box.height - 20) / (spanD * sp)), ZM = EXT * u * sp / cp * 0.9;
+    var ox = box.width / 2 - (Math.max.apply(null, xs) + Math.min.apply(null, xs)) / 2 * u, oy = box.height - 22 - Math.max.apply(null, ds) * u * sp;
+    var P = function(x, y, z){ var r = R(x, y); return [ox + r[0] * u, oy + r[1] * u * sp - z * cp]; };
+    var pts = function(a){ return a.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); };
+    cells.forEach(function(c){ c.depth = R(c.i + .5, c.j + .5)[1]; });
+    cells.sort(function(a, b){ return a.depth - b.depth; });
+    var out = '';
+    /* 축 글자: 앞쪽 가장자리에 요일(또는 월), 월 격자는 왼쪽에 해 */
+    for (var ci = 0; ci < (MON ? 0 : ncol); ci++) { var wd = MON ? ci : ci % 8; if (!MON && wd === 7) continue; var q = P(ci + .5, nrow, 0), lab = MON ? (ci + 1) + '월' : DOW[wd]; out += '<text class="dow' + (!MON && wd === 0 ? ' sun' : !MON && wd === 6 ? ' sat' : '') + '" x="' + q[0].toFixed(1) + '" y="' + (q[1] + 16).toFixed(1) + '" text-anchor="middle">' + lab + '</text>'; }
+    mlabs.forEach(function(L){ var qm = P(L.i + 3.5, nrow + .75, 0); out += '<text class="yl" x="' + qm[0].toFixed(1) + '" y="' + (qm[1] + 18).toFixed(1) + '" text-anchor="middle">' + L.t + '</text>'; });
+    if (MON) for (var yj = 0; yj * 2.5 < nrow; yj++) { var qy = P(-.35, yj * 2.5 * ST + ST / 2 + .5, 0); out += '<text class="yl" x="' + qy[0].toFixed(1) + '" y="' + (qy[1] + 4).toFixed(1) + '" text-anchor="end">' + (y0 + yj) + '</text>'; }
+    cells.forEach(function(c){
+      var h = c.v ? 4 + c.v / mx * ZM : 3, g = 0.1, i0 = c.i + g, j0 = c.j + g, i1 = c.i + 1 - g, j1 = c.j + 1 - g;
+      var A = P(i0, j0, h), B = P(i1, j0, h), Cc = P(i1, j1, h), D = P(i0, j1, h), A0 = P(i0, j0, 0), C0 = P(i1, j1, 0), D0 = P(i0, j1, 0);
+      /* 보이는 옆면: 앞(j1, 아래로 내려온 면)과 왼쪽(i0, 일요일 쪽) */
+      var lines = ''; for (var z = 6; z < h - 2; z += 6) lines += '<polyline class="ln" points="' + pts([P(i0, j1, z), P(i1, j1, z)]) + '"/>';
+      var mid = P((i0 + i1) / 2, (j0 + j1) / 2, h), lv = c.v ? Math.min(4, Math.ceil(c.v / mx * 4)) : 0;
+      var xsP = [A, B, Cc, D, A0, C0, D0].map(function(p){ return p[0]; }), ysP = [A, B, Cc, D, A0, C0, D0].map(function(p){ return p[1]; });
+      c.bb = [Math.min.apply(null, xsP), Math.min.apply(null, ysP), Math.max.apply(null, xsP), Math.max.apply(null, ysP)];
+      /* 뒤 칸 윗면을 가리는 더미는 유리처럼 비친다(가려진 날짜가 보이게) */
+      c.tb = [Math.min(A[0], D[0]), Math.min(A[1], B[1]), Math.max(B[0], Cc[0]), Math.max(D[1], Cc[1])];
+      c.glass = false && cells.some(function(o){ return o.tb && o !== c && o.depth < c.depth && o.tb[0] < c.bb[2] - 2 && o.tb[2] > c.bb[0] + 2 && o.tb[1] < c.bb[3] - 2 && o.tb[3] > c.bb[1] + 2; });
+      out += '<polygon class="sh" points="' + pts([P(i0 + .08, j0 + .1, 0), P(i1 + .08, j0 + .1, 0), P(i1 + .08, j1 + .1, 0), P(i0 + .08, j1 + .1, 0)]) + '"/>' +
+        '<g class="col lv' + lv + (c.glass ? ' glass' : '') + (c.k === tday ? ' today' : '') + (c.k === day ? ' on' : '') + '" style="--p:' + LV[lv] + '%" data-d="' + c.k + '" data-bb="' + c.bb.map(function(v){ return v.toFixed(0); }).join(',') + ',' + c.depth.toFixed(2) + '" role="button" tabindex="0" aria-label="' + c.k + ' ' + usd(c.v) + '">' +
+        '<polygon class="r" points="' + pts([D, Cc, C0, D0]) + '"/>' + lines +
+        '<polygon class="top" points="' + pts([A, B, Cc, D]) + '"/>' +
+        '<text class="num" x="' + mid[0].toFixed(1) + '" y="' + (mid[1] + 4).toFixed(1) + '" text-anchor="middle">' + c.t + '</text></g>';
+    });
+    svg.innerHTML = out;
+    host.dataset.map = JSON.stringify(map);
+    xray(day);
+  }
+  /* 고른 · 가리킨 칸보다 앞에 있으면서 화면에서 겹치는 더미를 비친다 */
+  function xray(k){
+    var svg = $('dayChart').querySelector('.cal3 svg'); if (!svg) return;
+    var t = k && svg.querySelector('.col[data-d="' + k + '"]'), a = t ? t.dataset.bb.split(',').map(Number) : null;
+    Array.prototype.forEach.call(svg.querySelectorAll('.col'), function(c){
+      var b = c.dataset.bb.split(',').map(Number), front = a && c !== t && b[4] > a[4] && b[0] < a[2] - 2 && b[2] > a[0] + 2 && b[1] < a[3] - 2 && b[3] > a[1] + 2 && b[1] < a[1] + 4;
+      c.classList.toggle('ghost', !!front);
+    });
   }
 
   function renderMix(list){
@@ -422,10 +518,10 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
     var base = base0.filter(inDay), list = list0.filter(inDay), s = sum(list);
     /* 금액 환산 중 종류별 비중(단가는 모델마다 달라 토큰 비율로 보여 준다) */
     $('cards').innerHTML =
-      '<div class="card"><div class="k">작업 수' + (day ? ' · ' + esc(day) + '만' : '') + '</div><div class="v">' + num(s.n) + '건</div><div class="s">API 호출 ' + num(s.calls) + '회</div></div>' +
-      '<div class="card"><div class="k">총 토큰</div><div class="v">' + short(s.total) + '</div><div class="s">입력 ' + short(s.input) + ' · 캐시 읽기 ' + short(s.cacheRead) + '</div></div>' +
-      '<div class="card"><div class="k">금액 환산 (API 단가)</div><div class="v">' + usd(s.usd) + '</div><div class="s">출력 ' + short(s.output) + ' · 캐시 쓰기 ' + short(s.cacheWrite) + '</div></div>' +
-      '<div class="card"><div class="k">작업당 평균</div><div class="v">' + (s.n ? usd(s.usd / s.n) : '-') + '</div><div class="s">' + (s.n ? short(Math.round(s.total / s.n)) + ' 토큰' : '') + '</div></div>';
+      '<div class="kpi lead"><div class="k">금액 환산 (API 단가)</div><div class="v">' + usd(s.usd) + '</div><div class="s">출력 ' + short(s.output) + ' · 캐시 쓰기 ' + short(s.cacheWrite) + '</div></div>' +
+      '<div class="kpi"><div class="k">작업 수' + (day ? ' · ' + esc(day) + '만' : '') + '</div><div class="v">' + num(s.n) + '건</div><div class="s">API 호출 ' + num(s.calls) + '회</div></div>' +
+      '<div class="kpi"><div class="k">총 토큰</div><div class="v">' + short(s.total) + '</div><div class="s">입력 ' + short(s.input) + ' · 캐시 읽기 ' + short(s.cacheRead) + '</div></div>' +
+      '<div class="kpi"><div class="k">작업당 평균</div><div class="v">' + (s.n ? usd(s.usd / s.n) : '-') + '</div><div class="s">' + (s.n ? short(Math.round(s.total / s.n)) + ' 토큰' : '') + '</div></div>';
 
     renderDays(list0);
     if (period !== 'custom') { var dd = daysFor(), a = dd[0], b = dd[dd.length - 1];
@@ -535,7 +631,9 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
     if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14;
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
   });
-  $('dayChart').addEventListener('mouseleave', function(){ $('tip').hidden = true; });
+  $('dayChart').addEventListener('mouseleave', function(){ $('tip').hidden = true; xray(day); });
+  $('dayChart').addEventListener('mouseover', function(e){ var c = e.target.closest('.cal3 .col'); if (c) xray(c.dataset.d); });
+  addEventListener('resize', function(){ if (items.length) renderDays(itemsNow()); });
 
   function load(first){
     if (location.protocol === 'file:') { setSrv(false); $('rows').innerHTML = '<tr><td colspan="10" class="empty">Figma AI Run 실행 후 http://localhost:8765/Usage_Stats.html 에서 열어 주세요.</td></tr>'; $('users').innerHTML = ''; return; }
