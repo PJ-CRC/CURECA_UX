@@ -66,7 +66,7 @@
 | LID-STN-053 |  | 사용 | 법인 검토 완료 | T/L | txt | Volume(μL) | 용량 (μL) | Volumen(µL) | Volume(µL) | Volumen(µL) | Volume(µL) | Volume(µL) | LID-COM-TRM-199 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-054 |  | 사용 | 법인 검토 완료 | T/L | txt | Keep Temp.(˚C) | 유지 온도 (℃) | Keep Temp.(°C) | Keep Temp.(°C) | Keep Temp.(°C) | Temperatura di mantenimento(°C) | Temp. de conservation (°C) | LID-COM-TRM-200 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-055 |  | 사용 | 법인 검토 완료 | T/L | txt | Action | 동작 | Aktion | Ação | Acción | Azione | Action | LID-COM-TRM-201 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
-| LID-STN-056 |  | 삭제 | 법인 검토 완료 | T/L | txt | Not use | 사용 안 함 | Nicht verwenden | Não usar | No usar | Non usare | Non utilisé | LID-COM-TRM-202 | Action 옵션 값 → Not Used (LID-MAS-472) | Protocol Setting |  |
+| LID-STN-056 |  | 사용 | 법인 검토 완료 | T/L | txt | Not Use | 사용 안 함 | Nicht verwenden | Não usar | No usar | Non usare | Non utilisé | LID-COM-TRM-202 | Action 옵션 값 (2026-12-15 R046 Not Used에서 되돌림) | Protocol Setting | LI-STN-03-02-02 / TI-STN-03-02-02-M / TI-STN-03-02-02-V |
 | LID-STN-057 |  | 사용 | 법인 검토 완료 | T/L | txt | For. | 정방향 | Vorwärts | Avanço | Avance | Avanti | Avant | LID-COM-TRM-203 | Action 옵션 값 | Protocol Setting | TI-STN-03-02-02-M |
 | LID-STN-058 |  | 사용 | 법인 검토 완료 | T/L | txt | For. U/D | 정방향 상/하 | Vorwärts Auf/Ab | Avanço Cima/Baixo | Avance Arriba/Abajo | Avanti Su/Giù | Avant Haut/Bas | LID-COM-TRM-204 | Action 옵션 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-059 |  | 사용 | 법인 검토 완료 | T/L | txt | Rev. | 역방향 | Rückwärts | Retrocesso | Retroceso | Indietro | Arrière | LID-COM-TRM-205 | Action 옵션 값 | Protocol Setting | TI-STN-03-02-02-M |
@@ -118,7 +118,8 @@
 | LID-STN-482 |  | 사용 | 법인 검토 완료 | T/L | noun | MB | - | - | - | - | - | - | LID-COM-TRM-195 | 화면 2 (Plate Name) / 화면 1 (Plate Name) | Protocol Setting | LI-STN-03-02-02 / TI-STN-03-02-02-M / TI-STN-03-02-02-V |
 | LID-STN-483 |  | 사용 | 법인 검토 완료 | T/L | txt | Step | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-EVT-022 | ref | 사용 | 법인 검토 완료 | T | btn | Reset | 초기화 | Zurücksetzen | Redefinir | Restablecer | Reimposta | Réinitialiser | LID-COM-BTN-001 | 초기화 버튼 | Protocol Setting | TI-STN-03-01-02-01-M |
-| LID-STN-502 |  | 사용 | AI 번역 | T | txt | (ºC) |  | - | - | - | - | - |  | 온도 단위 (값 뒤, 단위라 번역 안 함) | Protocol Setting | TI-STN-03-01-02-01-V / TI-STN-03-01-02-01-M |
+| LID-STN-502 |  | 사용 | AI 번역 | T | txt | (ºC) |  | - | - | - | - | - |  | 온도 단위 (입력 칸 뒤, 단위라 번역 안 함) | Protocol Setting | TI-STN-03-01-02-01-M |
+| LID-STN-503 |  | 사용 | AI 번역 | T/L | txt | ºC |  | - | - | - | - | - |  | 온도 단위 (보기 화면 값 뒤, 괄호 없음, 단위라 번역 안 함) | Protocol Setting | TI-STN-03-01-02-01-V / LI-STN-03-01-02-01 |
 
 ## 변경 이력
 
