@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261215-143117",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-15T14:31:17+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "파트2",
+  "page": "Run/Quick Start · Inventory · Sample Tracking · Profile / Information",
+  "frame": "LI-RUN-P · LI-RUN-02-01 · LI/TI-IVT-02-T · 03-T-P · 04-T-P · TI/LI-SPT-01-02 · 01-03 · TI-INF-03-01 · 03-02",
+  "nodeId": "300:30938",
+  "type": "",
+  "text": "전치사 소문자 (Common UX 4장 3글자 규칙) · 빨간색",
+  "note": "Location In Storage → Location in Storage, Test In Progress → Test in Progress, Modified By → Modified by, Run By → Run by, Detected On Trolley → Detected on Trolley. Run 22 · Inventory 30 · Sample Tracking 18 · Profile/Information 16곳 (UX · UI · 디스크립션), 바꾼 글자 빨간색. Pretendard 글 6곳(TI-INF-03-02 UI · Section 10 Run By)은 폰트를 못 불러와 못 고침",
+  "shot": ""
+}
