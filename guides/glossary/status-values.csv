@@ -24,9 +24,9 @@ Hardware Status,장비 모듈 도어 열림 상태,Door Unit,Open,Open,열림,,�
 Hardware Status,장비 모듈 도어 열림 상태,Door Unit,Closed,Closed,닫힘,,씨젠 상태 정보 261119 > 장비 상태; reference/status-values-unit-2026-10-30.png,Status/Door,Gray
 Hardware Status,저장 장치 도킹 상태,Storage Unit,Docked,Docked,도킹됨,,씨젠 상태 정보 261119 > 장비 상태; reference/status-values-unit-2026-10-30.png,Status/Docking,Gray
 Hardware Status,저장 장치 도킹 상태,Storage Unit,Undocked,Undocked,도킹 해제,,씨젠 상태 정보 261119 > 장비 상태; reference/status-values-unit-2026-10-30.png,Status/Docking,Orange
-System Status,폐기함/폐액통 상태 (Waste Bin/Bottle Status),Waste Bin/Bottle Unit,Available,Available,여유,폐기함/폐액통 적재율이 70% 미만이며 만재 센서가 작동하지 않은 경우,씨젠 상태 정보 261119 > 폐기함 상태; 2026-10-30 사용자 제공 표,Status/Waste Bin,Gray
-System Status,폐기함/폐액통 상태 (Waste Bin/Bottle Status),Waste Bin/Bottle Unit,AlmostFull,Almost Full,만재 임박,폐기함/폐액통 적재율이 70% 이상이며 만재 센서가 작동하지 않은 경우 (적재율은 최대 99%까지 표시),씨젠 상태 정보 261119 > 폐기함 상태; 2026-10-30 사용자 제공 표,Status/Waste Bin,Orange
-System Status,폐기함/폐액통 상태 (Waste Bin/Bottle Status),Waste Bin/Bottle Unit,Full,Full,가득 참,폐기함/폐액통의 만재 센서가 작동한 경우 (적재율 100%로 표시),씨젠 상태 정보 261119 > 폐기함 상태; 2026-10-30 사용자 제공 표,Status/Waste Bin,Red
+System Status,Waste Bin/Bottle 상태 (Waste Bin/Bottle Status),Waste Bin/Bottle Unit,Available,Available,여유,Waste Bin/Bottle 적재율이 70% 미만이며 만재 센서가 작동하지 않은 경우,씨젠 상태 정보 261119 > 폐기함 상태; 2026-10-30 사용자 제공 표,Status/Waste Bin,Gray
+System Status,Waste Bin/Bottle 상태 (Waste Bin/Bottle Status),Waste Bin/Bottle Unit,AlmostFull,Almost Full,만재 임박,Waste Bin/Bottle 적재율이 70% 이상이며 만재 센서가 작동하지 않은 경우 (적재율은 최대 99%까지 표시),씨젠 상태 정보 261119 > 폐기함 상태; 2026-10-30 사용자 제공 표,Status/Waste Bin,Orange
+System Status,Waste Bin/Bottle 상태 (Waste Bin/Bottle Status),Waste Bin/Bottle Unit,Full,Full,가득 참,Waste Bin/Bottle의 만재 센서가 작동한 경우 (적재율 100%로 표시),씨젠 상태 정보 261119 > 폐기함 상태; 2026-10-30 사용자 제공 표,Status/Waste Bin,Red
 Hardware Status,연결 상태,Module / Device Unit,Connected,Connected,-,Module 또는 Device가 시스템과 정상 연결된 상태,Common UX COMM-4-a(3/4); 2026-11-02 확인 (Module과 Device 모두),Status/Connection,Gray
 Hardware Status,연결 상태,Module / Device Unit,Disconnected,Disconnected,-,Module 또는 Device가 시스템과 미연결된 상태,Common UX COMM-4-a(3/4); 2026-11-02 확인 (Module과 Device 모두),Status/Connection,Red
 System Status,시약 만료 상태,Reagent,Valid,Valid,유효,만료일까지 30일 이상 남은 상태,씨젠 상태 정보 261119 > 재고 상태; 2026-10-30 사용자 제공 표; 2026-11-25 사용자 확인: 시스템에서 쓰지 않는 개념 값(화면 상태 표시 없음),-,-

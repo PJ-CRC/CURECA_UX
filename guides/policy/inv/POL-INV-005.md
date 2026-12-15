@@ -18,7 +18,7 @@ replaced_by:
 
 ## 정의
 
-- 폐기함/폐액통 상태 값과 정의는 `glossary/status-values.csv`의 폐기함/폐액통 상태(Waste Bin/Bottle Status)가 기준임: Available(적재율 70% 미만), Almost Full(70% 이상), Full(100%)
+- Waste Bin/Bottle 상태 값과 정의는 `glossary/status-values.csv`의 Waste Bin/Bottle 상태(Waste Bin/Bottle Status)가 기준임: Available(적재율 70% 미만), Almost Full(70% 이상), Full(100%)
 - Fill Level(%) = (지금까지 누적 사용 개수 ÷ 최대 수용 개수) × 100. 최대 수용 개수 예: Sealer Waste Bin은 버린 Film 20장, 만재 센서 있음 (Teams 글 2026-11-06 T08, 2026-11-06 사용자 확인)
 
 ## 규칙
@@ -60,3 +60,4 @@ replaced_by:
 | | 2026-11-25 | 규칙 5: 비움 처리는 Console Mode에서만으로 정함 (L-IOS Client Mode 기능 표) | DS-0011 |
 | | 2026-11-30 | cids에 TI-DAS · LI-DAS 더함 (Dashboard의 Inventory Status · Waste Bin/Bottle Status 영역이 이 정책을 씀. 규칙 문장은 그대로) | 사용자 결정 (서보경, 작업 기록 20261130-서보경-dashboard) |
 | | 2026-12-03 | 머리 alerts의 예전 ID Confirm_021 → MS_Confirm_025 (규칙 5의 [Confirm Empty] 비움 확인 「Confirm Waste Bin/Bottle emptied?」. 규칙 문장은 그대로) | 화면 정의서 LI-TSS-WBM-P (작업방 MS_Empty Waste Bin 페이지, 2026-12-03) |
+| | 2026-12-15 | 용어 폐기함/폐액통 상태 → Waste Bin/Bottle 상태 (Waste Bin/Bottle은 고유명사라 번역하지 않음. 값 · 규칙 뜻은 그대로) | 사용자 결정 (하승현, J212 Q1), `glossary/terms.csv` (J881) · J887 |

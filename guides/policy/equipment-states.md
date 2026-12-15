@@ -12,7 +12,7 @@
 | 장비 통합 상태 | CURECA 전체 | Not Initialized / Initializing / Ready / Running / Partial Running / Stopping / Paused / Error |
 | 장비 모듈 상태 | Module | Not Initialized / Initializing / Ready / Running / Stopping / Pausing / Paused / Error |
 | 검사 장치 상태 | Device Unit | Ready / Running / Error |
-| Unit Type별 상태 | Door, Storage, Waste Bin/Bottle Unit | 도어 잠금, 도어 열림, 저장 장치 도킹, 폐기함/폐액통 상태 |
+| Unit Type별 상태 | Door, Storage, Waste Bin/Bottle Unit | 도어 잠금, 도어 열림, 저장 장치 도킹, Waste Bin/Bottle 상태 |
 
 장비 통합 상태는 Module 상태들을 모아 정해집니다(4절).
 
