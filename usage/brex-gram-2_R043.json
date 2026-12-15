@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R043",
+  "kind": "request",
+  "reqId": "R043",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-15T09:43:39+09:00",
+  "from": "2026-12-15T09:42:24+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting_tobe(완료) - 대조완료",
+  "frame": "",
+  "nodeId": "",
+  "text": "Protocol Setting UI 및 언어셋이랑 비교했을 때, 수정된 항목 다른 작업방에서 동일하게 수정이 필요한데 어떻게 진행하면 되는데?\n다른 작업방 링크만 주면 되나?",
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 27,
+  "cacheWrite": 80409,
+  "cacheRead": 784523,
+  "output": 6652,
+  "total": 871611,
+  "usd": 0.9333,
+  "status": "완료",
+  "workMin": 1.2,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

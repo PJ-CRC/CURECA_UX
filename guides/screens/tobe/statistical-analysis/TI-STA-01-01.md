@@ -179,7 +179,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=60
 - 1. Chart 상세 데이터 Tooltip
   - 노출 조건 : 차트 내 특정 시점(<span style="color:red">일별 또는 월별 시점</span>)에 마우스 호버 시 해당 마우스 포인터 위치를 기준으로 <span style="color:red">Tooltip</span> 노출
 - 1-1. 시점 및 총합 정보
-  - 노출 항목 : 호버된 해당 일자 또는 월 정보 노출 / 선택된 검사 항목들의 해당 시점 기준 총 검사 건수 합산 값을 Total : 총 건수 형태로 노출
+  - 노출 항목 : 호버된 해당 일자 또는 월 정보 노출 / 선택된 검사 항목들의 해당 시점 기준 총 검사 건수 합산 값을 Total 총 건수 형태로 노출 (콜론 없음, 값 굵게)
 - 1-2. 개별 항목 리스트 정보
   - 노출 항목 : 해당 시점에 발생한 항목별 누적 검사 건수 수치 노출
 
