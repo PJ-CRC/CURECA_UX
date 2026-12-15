@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261215-143948",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-15T14:39:48+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "파트2",
+  "page": "Run/Quick Start · Inventory · Sample Tracking · Profile / Information",
+  "frame": "LI-RUN-P · LI-RUN-02-01 · LI/TI-IVT-02-T · 03-T-P · 04-T-P · TI/LI-SPT-01-02 · 01-03 · TI-INF-03-01 · 03-02",
+  "nodeId": "300:30938",
+  "type": "",
+  "text": "화면 글자 빨간색 되돌림 (디스크립션만 빨간색)",
+  "note": "앞서 칠한 빨간색 중 화면 · UI 글자 75곳을 원래 색으로 되돌림(Run 18 · Sample Tracking 14 · Profile/Information 17 · Inventory 26). 디스크립션의 바꾼 글자만 빨간색으로 남김",
+  "shot": ""
+}
