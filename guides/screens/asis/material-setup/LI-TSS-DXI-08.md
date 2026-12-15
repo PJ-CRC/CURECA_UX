@@ -24,6 +24,7 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-353127
 - 작업방에는 Load Materials 전용 페이지가 없고, Load Materials(DXI) 프레임 · 플로우가 `MS_Prepare Carrier(Load PCR Reagents)` 페이지에 함께 있음
 - L-IOS 전용. L-IOS Client Mode: Console Mode. LI-TSS-DXI의 [Refill Cartridge Cap]으로 여는 Popup. Flexible Extraction Module마다 Spare Cap 5개 보충을 확인
 - 관련 정책: POL-LOD-004
+- 관련 논의: DS-0016 (2026-11-27 고객 결정) - 버튼 Confirm refill → Confirm, 안내 문구 [Confirm]. 언어셋 v0.06 LID-MAS-436 · 438
 - 호출하는 화면: MS_Confirm_021, MS_Alert_032
 - 다른 프레임: 세부 정의 [365:353078](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-353078) (Module N대 / 1대 Case)
 - 프레임 뒤 화면 LNB에 「Empty Waste Bin」 메뉴가 더 있음
