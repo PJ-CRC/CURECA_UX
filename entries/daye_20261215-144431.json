@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261215-144431",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-15T14:44:31+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "파트2",
+  "page": "Run/Quick Start · Inventory",
+  "frame": "LI-RUN-03-P · LI/TI-IVT-03-T-P · LI/TI-IVT-04-T-P",
+  "nodeId": "6902:44534",
+  "type": "",
+  "text": "Location in storage → Location in Storage (빠진 곳)",
+  "note": "예전 표기(s 소문자)가 남아 있던 곳: 디스크립션 7곳(LI-RUN-03-P · LI-IVT-03-T-P · LI-IVT-04-T-P · TI-IVT-03-T-P ×2 · TI-IVT-04-T-P ×2, 빨간색) · 화면/UI 19곳(색 그대로)",
+  "shot": ""
+}
