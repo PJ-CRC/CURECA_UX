@@ -22,7 +22,7 @@ MS_Alert_020,Alert,Error,삭제,Trolley 선택 시 필요 수량을 이미 다 �
 MS_Alert_021,Alert,Progress,사용,데이터가 있는 Tub frame을 적재하는 경우 / ㄴ 안내 후 Tray slot 스캔으로 진행,Refill Tub spare caps and scan the tray slot.,,OK,,OK 선택 시 → 해당 Alert 닫힘 & Tray slot 스캔,LCR-01-03,
 MS_Alert_022,Alert,Error,사용,빈 소모품 Tray를 Trolley 2~6F에 적재하는 경우,This tray has no consumables or reagents loaded.,Load consumables or reagents into the tray and try again.,OK,,OK 선택 시 → 해당 Alert 닫힘,LCR-02-02,
 MS_Alert_023,Alert,Error,사용,소모품/시약이 적재된 Tray를 스캔한 뒤 소모품 Trolley 1F를 스캔한 경우,Trolley 1F is unavailable.,Please place the tray on a different floor.,OK,,OK 선택 시 → 해당 Alert 닫힘,LCR-02-02,
-MS_Alert_024,Alert,Error,사용,Lot 구성을 하지 않은 시약을 스캔한 경우 / ㄴ IC Tube가 없는 PCR Box는 제외,Lot Group mismatch.,Scan a reagent that matches the configured Lot group.,OK,,OK 선택 시 → 해당 Alert 닫힘,"PKI-03, LPR-03",
+MS_Alert_024,Alert,Error,사용,Lot 구성을 하지 않은 시약을 스캔한 경우,Lot Group mismatch.,Scan a reagent that matches the configured Lot group.,OK,,OK 선택 시 → 해당 Alert 닫힘,"PKI-03, LPR-03","2026-12-15 발생 조건에서 「ㄴ IC Tube가 없는 PCR Box는 제외」를 뺌: IC Tube가 없는 PCR Box도 Lot 구성 대상 (DS-0015, POL-MAT-008 규칙 4)"
 MS_Alert_025,Alert,Error,삭제,socket에 적재된 box와 유효기간이 다른 PCR Box를 스캔한 경우,Expiration date mismatch.,Only reagents with the same expiration date can be loaded into this socket.,OK,,OK 선택 시 → 해당 Alert 닫힘,LPR-03,Figma에서 취소선 · 「사용 안 함」 (ㄴ 유효기간이 달라도 적재 가능)
 MS_Alert_026,Alert,Error,사용,"storage 내부에서 소모품, 시약이 이동 중일 때 storage를 스캔한 경우",Consumables or reagents are currently being transferred.,Please wait and try again.,OK,,OK 선택 시 → 해당 Alert 닫힘,"DXI, WBM",
 MS_Alert_027,Alert,Error,사용,Storage가 열린 상태에서 다른 Storage 코드 스캔 시,Another storage is currently active.,Complete the task on the active storage before opening a new one.,OK,,OK 선택 시 → 해당 Alert 닫힘,"DXI-01~06, WBM",
