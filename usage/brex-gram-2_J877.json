@@ -1,0 +1,30 @@
+{
+  "id": "brex-gram-2_J877",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T16:50:47+09:00",
+  "from": "2026-12-15T16:49:27+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: 확인할 것 (J877)",
+  "models": {
+    "claude-opus-5-5": 18
+  },
+  "calls": 18,
+  "input": 35,
+  "cacheWrite": 95103,
+  "cacheRead": 1320660,
+  "output": 13822,
+  "total": 1429620,
+  "usd": 1.3015,
+  "status": "보류",
+  "workMin": 1.3
+}
