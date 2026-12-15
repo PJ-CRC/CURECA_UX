@@ -1,0 +1,30 @@
+{
+  "id": "brex-gram-2_J892",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T18:13:01+09:00",
+  "from": "2026-12-15T18:12:36+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: 팝업 문구 (Alert · Confirm · Toast) · popup-language.md (J892)",
+  "models": {
+    "claude-opus-5-5": 8
+  },
+  "calls": 8,
+  "input": 15,
+  "cacheWrite": 60279,
+  "cacheRead": 420125,
+  "output": 4373,
+  "total": 484792,
+  "usd": 0.6538,
+  "status": "완료",
+  "workMin": 0.3
+}
