@@ -2,8 +2,8 @@
   "id": "brex-gram-2_R046",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-15T13:37:11+09:00",
+  "status": "진행 중",
+  "at": "2026-12-15T13:39:28+09:00",
   "createdAt": "2026-12-15T13:30:26+09:00",
   "by": "하승현",
   "doneBy": "Claude",
@@ -18,51 +18,25 @@
   "type": "요청",
   "layout": "",
   "text": "기존 수정사항도 함께 공유할게.\n\nTI-STN-03-02-02-V Plate 7에 'Not used'가 아니라 'Not use'로 유지해.\n그리고 R044 기준대로 L-IOS 표에도 추가해 줘.\n아래 링크에서 UI 확인할 수 있어.\nL-ios UI 링크 : https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=6768-11973&t=cVqayD50HF9kKR6B-4",
-  "note": "Protocol Setting 말고도 `Not Use` · `Not Used`를 쓰는 곳은 셋(Material Setup · Sample Tracking · 공통 용어)과 정책서 문장입니다. 지금 화면에 `Not Used`로 남아 있는 곳은 Protocol Setting 밖에서는 Material Setup 한 곳뿐입니다.\n\n**[쓰는 곳]** (저장소 언어셋 DB · 화면 MD · 정책서 · 반영 대기 기준, 예전 · 휴지통 문서 뺌)\n\n| 자리 | 지금 글자 | 언어 ID | 상태 |\n| --- | --- | --- | --- |\n| Material Setup · View Trolley Info (LI-TSS-RGE-02) Standard Tube 상태값 | 화면 `Not used` → 언어셋 `Not Used` | LID-MAS-472 (이 ID의 원래 자리) | 반영 대기 LI-TSS-RGE-02-R11 (대기) |\n| Sample Tracking · Samples Protocol Info (TI · LI-SPT-01-03) Plate 5 · 7 Name · Action | 예전 `Not use` → 지금 `N/A` | LID-STN-061 (LID-MAS-472 ref는 12-12 삭제) | 2026-12-12 정다예 대조 확정 (UI 기준) |\n| Sample Tracking · Samples (TI · LI-SPT-01-02) | `Not use` 줄 삭제 | ref LID-STN-056 (12-08 삭제) | 화면에 안 씀 |\n| 공통 용어 | `Not use` (미사용) | LID-COM-TRM-202 | 사용 (설명: Action / 핵산 추출 셋팅 정보) |\n| 정책서 `policy/modules/ht-extraction.md` 28줄 M9600 Plate 배치 | `5 Not Used, 7 Not Used` | - | Plate 이름 글. POL-TST-007은 12-14에 N/A로 고쳤으나 이 줄은 남음 (R035 C1) |\n| Protocol Setting (TI-STN-03-02-02-V · M, LI-STN-03-02-02) Plate 5 · 7 Action · M 드롭다운 첫 선택지 | `Not Used` | ref LID-MAS-472 | R034 Q47 확정 |\n\n- 참고: LID-MAS-472는 Material Setup이 주인인 ID이고 Protocol Setting은 ref로 빌려 씁니다. Protocol Setting만 `Not use`로 되돌려도 Material Setup의 `Not Used`는 그대로 둘 수 있습니다(되돌리면 Protocol은 공통 용어 LID-COM-TRM-202에 걸린 LID-STN-056 `Not use`를 다시 씀).\n- Protocol Setting 밖에서 `Not use`를 지금 화면에 쓰는 곳은 없습니다.\n\n**[L-IOS 표]** 앞 차례에 7줄을 붙였습니다(Plate 5 · 7 Action 줄은 Q1 답 뒤에 T와 같게).\n\n이번에는 아무것도 고치지 않았습니다. Q1을 다시 골라 주세요.\n\n규칙 점검: 작업규칙 「질문 · 자료 찾기」로 저장소에서 찾아 답함. 고친 파일 없음\n작업 기준: basis 2026-12-15 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Extraction Protocol Setting의 Plate 7 Action 「안 씀」 글자를 어디까지 Not use로 둘까요?\n\n| 자리 | 2.1 2차 UI (개발) | 지금 확정 (언어셋 · Tobe) |\n| --- | --- | --- |\n| T Modify Plate 7 Action | Not use | Not Used |\n| T View Plate 7 Action | For. U/D | Not Used |\n| T Plate 5 Action (View · Modify) | For. U/D | Not Used |\n| L Plate 5 · 7 Action | For. U/D | Not Used |\n\n  - 전달 내역만: Not use 그대로 (T 표 Not use → Not Used 줄 지움)\n      고르면: 개발사에는 바꿀 것 없음으로 전달합니다. 언어셋 · Tobe 화면은 Not Used로 남아 개발 글자와 다릅니다.\n  - Protocol Setting 확정 글자를 Not use로 되돌림 (전달 내역 + 언어셋 + Tobe 화면)\n      고르면: T 표 줄을 지우고 Protocol Setting 언어셋을 LID-STN-056 Not use로 되돌립니다(Material Setup의 Not Used는 그대로). Tobe 화면 Plate 5 · 7 Action은 작업규칙대로 화면설계 요청(1단계부터)으로 고칩니다.\n  - View(TI-STN-03-02-02-V) Plate 7만 Not use, 나머지는 Not Used\n      고르면: View Plate 7 줄을 T 표에 따로 두고(For. U/D → Not use), 언어셋 · 화면은 그 자리만 나눕니다.\n  R034에서 Not Used로 확정해 언어셋 · 정책 · 화면에 반영해 두었는데, 이번 요청은 Not use 유지라 전달 문서만 고칠지 확정 글자까지 되돌릴지 정해야 합니다. 요청에 View(-V)라고 적혀 있으나 2.1 2차 UI의 Not use는 Modify 화면에만 있습니다.\n  근거: TI-STN-03-02-02-V · M · LI-STN-03-02-02 · LID-MAS-472 · LID-STN-056 · LID-COM-TRM-202 · R034 Q47 · R044",
+  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중\n\n작업 기준: basis 2026-12-15 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "free": true,
-    "items": [
-      {
-        "no": "Q1",
-        "q": "Extraction Protocol Setting의 Plate 7 Action 「안 씀」 글자를 어디까지 Not use로 둘까요?",
-        "table": "| 자리 | 2.1 2차 UI (개발) | 지금 확정 (언어셋 · Tobe) |\n| --- | --- | --- |\n| T Modify Plate 7 Action | Not use | Not Used |\n| T View Plate 7 Action | For. U/D | Not Used |\n| T Plate 5 Action (View · Modify) | For. U/D | Not Used |\n| L Plate 5 · 7 Action | For. U/D | Not Used |",
-        "options": [
-          {
-            "t": "전달 내역만: Not use 그대로 (T 표 Not use → Not Used 줄 지움)",
-            "rec": false,
-            "why": "",
-            "then": "개발사에는 바꿀 것 없음으로 전달합니다. 언어셋 · Tobe 화면은 Not Used로 남아 개발 글자와 다릅니다."
-          },
-          {
-            "t": "Protocol Setting 확정 글자를 Not use로 되돌림 (전달 내역 + 언어셋 + Tobe 화면)",
-            "rec": false,
-            "why": "",
-            "then": "T 표 줄을 지우고 Protocol Setting 언어셋을 LID-STN-056 Not use로 되돌립니다(Material Setup의 Not Used는 그대로). Tobe 화면 Plate 5 · 7 Action은 작업규칙대로 화면설계 요청(1단계부터)으로 고칩니다."
-          },
-          {
-            "t": "View(TI-STN-03-02-02-V) Plate 7만 Not use, 나머지는 Not Used",
-            "rec": false,
-            "why": "",
-            "then": "View Plate 7 줄을 T 표에 따로 두고(For. U/D → Not use), 언어셋 · 화면은 그 자리만 나눕니다."
-          }
-        ],
-        "note": "R034에서 Not Used로 확정해 언어셋 · 정책 · 화면에 반영해 두었는데, 이번 요청은 Not use 유지라 전달 문서만 고칠지 확정 글자까지 되돌릴지 정해야 합니다. 요청에 View(-V)라고 적혀 있으나 2.1 2차 UI의 Not use는 Modify 화면에만 있습니다.",
-        "basis": "TI-STN-03-02-02-V · M · LI-STN-03-02-02 · LID-MAS-472 · LID-STN-056 · LID-COM-TRM-202 · R034 Q47 · R044"
-      }
-    ],
-    "q": "Q1에 답해 주세요"
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-15T13:36:35+09:00",
       "by": "하승현",
       "q": "Q1에 답해 주세요",
       "text": "Q1: 답하기 전에 여기 말고 Not Use 또는 Not Used 사용하는 곳이 있는지 말해."
+    },
+    {
+      "at": "2026-12-15T13:39:28+09:00",
+      "by": "하승현",
+      "q": "Q1에 답해 주세요",
+      "text": "Q1: Protocol Setting 확정 글자를 Not use로 되돌림 (전달 내역 + 언어셋 + Tobe 화면)\nProtocol Setting 확정 글자를 Not Use로 되돌림 (전달 내역 + 언어셋 + Tobe 화면)\n그리고 [TI-STN-03-01-02-01-V] 여기 화면에서 Process Setting 영역에 있는 숫자 +'ºC' 항목은 괄호없이 'ºC'만 사용하는 걸로 유지해."
     }
   ],
   "raws": [
@@ -80,8 +54,8 @@
   "work": "",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-15T13:35:32+09:00",
-    "text": "L-IOS 표에 R044 기준대로 7줄을 붙였습니다. Plate 7 `Not use`는 어디까지 되돌릴지 정해 주시면 이어서 고치겠습니다.\n\n**[L-IOS 표에 붙인 줄]** (`devhandoff/개발사전달-표기변경-내역.md`, # 칸 `-`, 2.1 2차 L-IOS UI 6768:11973과 확정 언어셋 대조)\n\n| CID | 변경 내역 | 변경 전 (L UI) | 변경 후 (언어셋) |\n| --- | --- | --- | --- |\n| LI-STN-03-01 · 03-02 | 문구 추가 | (없음) | Protocol Name / Modified by (검색 레이블) |\n| LI-STN-03-01-02 · 03-01-02-01 | 띄어쓰기 변경 | Raw_stool / eNAT_stool / Fecal_swab | Raw stool / eNAT stool / Fecal swab |\n| LI-STN-03-01-02-01 | 대소문자 변경 | g force (RCF) | G Force (RCF) |\n| LI-STN-03-01-02-01 | 문구 추가 | Heating Temp. / Incubation Time / Time | Heating Temp. (ºC) / Incubation Time (sec) / Time (sec) |\n| LI-STN-03-01-02-01 | 문구 추가 | ºC | (ºC) |\n| LI-STN-03-02-02 | 대소문자 변경 | Mixing time(min) / Collect time(sec) / Vapor time(min) | Mixing Time(min) / Collect Time(sec) / Vapor Time(min) |\n| LI-STN-03-02-02 | 대소문자 변경 | TIP | Tip |\n\n**[뺀 것 · 확인할 것]** (문서 「확인할 것」에 적음)\n- L UI가 이미 언어셋과 같은 곳은 뺌: 빈 칸 안내 · Process Guide · Process Setting · 영역 제목 · Plate 5 · 7 이름 N/A · 부피 값 단위\n- C1 `(ºC)`(LID-STN-502)는 언어셋 화면 칸에 LI-STN-03-01-02-01이 없지만, L UX 화면이 T와 같이 `50 (ºC)`라 넣었습니다.\n- C2 L UI는 상세 화면을 「‹ 상위 탭」 + 프로토콜 이름 제목으로 그렸고, L UX에는 화면 제목 · 경로 · `Protocol Name` 이름표 · `Information` 제목이 있습니다. 배치 차이라 뺐습니다(T는 R034에서 이것들을 뺐음 - L도 맞출지 확인).\n- L Plate 5 · 7 Action(UI `For. U/D`, UX `Not Used`)은 아래 답을 받은 뒤 T와 같게 넣습니다.\n\n**[Plate 7 Not use]**\n- 지금 확정 상태: R034 Q47에서 Action 「안 씀」을 `Not Used`(LID-MAS-472)로 정해 언어셋 · 정책 · Tobe 화면(TI-STN-03-02-02-V · M, LI-STN-03-02-02 Plate 5 · 7 Action)이 모두 `Not Used`이고, 전달 내역 T 표에 `Not use → Not Used`(M) 줄이 있습니다.\n- 이번에는 전달 내역 T 표 · Figma · 언어셋을 고치지 않았습니다.\n\n규칙 점검: 작업규칙 「아직 새 문서가 없는 일」로 가려 R044 기준(전달 문서 맨 위 기준 · 팀원 추가하는 법)대로 L 줄만 붙임. 확정 글자를 바꾸는 일은 묻고 멈춤\n작업 기준: basis 2026-12-15 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Extraction Protocol Setting의 Plate 7 Action 「안 씀」 글자를 어디까지 Not use로 둘까요?\n\n| 자리 | 2.1 2차 UI (개발) | 지금 확정 (언어셋 · Tobe) |\n| --- | --- | --- |\n| T Modify Plate 7 Action | Not use | Not Used |\n| T View Plate 7 Action | For. U/D | Not Used |\n| T Plate 5 Action (View · Modify) | For. U/D | Not Used |\n| L Plate 5 · 7 Action | For. U/D | Not Used |\n\n  - 전달 내역만: Not use 그대로 (T 표 Not use → Not Used 줄 지움)\n      고르면: 개발사에는 바꿀 것 없음으로 전달합니다. 언어셋 · Tobe 화면은 Not Used로 남아 개발 글자와 다릅니다.\n  - 확정 글자를 Not use로 되돌림 (전달 내역 + 언어셋 + Tobe 화면)\n      고르면: T 표 줄을 지우고 언어셋을 LID-STN-056 Not use로 되돌리며, Tobe 화면 Plate 5 · 7 Action은 작업규칙대로 화면설계 요청(1단계부터)으로 고칩니다.\n  - View(TI-STN-03-02-02-V) Plate 7만 Not use, 나머지는 Not Used\n      고르면: View Plate 7 줄을 T 표에 따로 두고(For. U/D → Not use), 언어셋 · 화면은 그 자리만 나눕니다.\n  R034에서 Not Used로 확정해 언어셋 · 정책 · 화면에 반영해 두었는데, 이번 요청은 Not use 유지라 전달 문서만 고칠지 확정 글자까지 되돌릴지 정해야 합니다. 요청에 View(-V)라고 적혀 있으나 2.1 2차 UI의 Not use는 Modify 화면에만 있습니다.\n  근거: TI-STN-03-02-02-V · M · LI-STN-03-02-02 · LID-MAS-472 · LID-STN-056 · R034 Q47 · R044"
+    "at": "2026-12-15T13:37:11+09:00",
+    "text": "Protocol Setting 말고도 `Not Use` · `Not Used`를 쓰는 곳은 셋(Material Setup · Sample Tracking · 공통 용어)과 정책서 문장입니다. 지금 화면에 `Not Used`로 남아 있는 곳은 Protocol Setting 밖에서는 Material Setup 한 곳뿐입니다.\n\n**[쓰는 곳]** (저장소 언어셋 DB · 화면 MD · 정책서 · 반영 대기 기준, 예전 · 휴지통 문서 뺌)\n\n| 자리 | 지금 글자 | 언어 ID | 상태 |\n| --- | --- | --- | --- |\n| Material Setup · View Trolley Info (LI-TSS-RGE-02) Standard Tube 상태값 | 화면 `Not used` → 언어셋 `Not Used` | LID-MAS-472 (이 ID의 원래 자리) | 반영 대기 LI-TSS-RGE-02-R11 (대기) |\n| Sample Tracking · Samples Protocol Info (TI · LI-SPT-01-03) Plate 5 · 7 Name · Action | 예전 `Not use` → 지금 `N/A` | LID-STN-061 (LID-MAS-472 ref는 12-12 삭제) | 2026-12-12 정다예 대조 확정 (UI 기준) |\n| Sample Tracking · Samples (TI · LI-SPT-01-02) | `Not use` 줄 삭제 | ref LID-STN-056 (12-08 삭제) | 화면에 안 씀 |\n| 공통 용어 | `Not use` (미사용) | LID-COM-TRM-202 | 사용 (설명: Action / 핵산 추출 셋팅 정보) |\n| 정책서 `policy/modules/ht-extraction.md` 28줄 M9600 Plate 배치 | `5 Not Used, 7 Not Used` | - | Plate 이름 글. POL-TST-007은 12-14에 N/A로 고쳤으나 이 줄은 남음 (R035 C1) |\n| Protocol Setting (TI-STN-03-02-02-V · M, LI-STN-03-02-02) Plate 5 · 7 Action · M 드롭다운 첫 선택지 | `Not Used` | ref LID-MAS-472 | R034 Q47 확정 |\n\n- 참고: LID-MAS-472는 Material Setup이 주인인 ID이고 Protocol Setting은 ref로 빌려 씁니다. Protocol Setting만 `Not use`로 되돌려도 Material Setup의 `Not Used`는 그대로 둘 수 있습니다(되돌리면 Protocol은 공통 용어 LID-COM-TRM-202에 걸린 LID-STN-056 `Not use`를 다시 씀).\n- Protocol Setting 밖에서 `Not use`를 지금 화면에 쓰는 곳은 없습니다.\n\n**[L-IOS 표]** 앞 차례에 7줄을 붙였습니다(Plate 5 · 7 Action 줄은 Q1 답 뒤에 T와 같게).\n\n이번에는 아무것도 고치지 않았습니다. Q1을 다시 골라 주세요.\n\n규칙 점검: 작업규칙 「질문 · 자료 찾기」로 저장소에서 찾아 답함. 고친 파일 없음\n작업 기준: basis 2026-12-15 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Extraction Protocol Setting의 Plate 7 Action 「안 씀」 글자를 어디까지 Not use로 둘까요?\n\n| 자리 | 2.1 2차 UI (개발) | 지금 확정 (언어셋 · Tobe) |\n| --- | --- | --- |\n| T Modify Plate 7 Action | Not use | Not Used |\n| T View Plate 7 Action | For. U/D | Not Used |\n| T Plate 5 Action (View · Modify) | For. U/D | Not Used |\n| L Plate 5 · 7 Action | For. U/D | Not Used |\n\n  - 전달 내역만: Not use 그대로 (T 표 Not use → Not Used 줄 지움)\n      고르면: 개발사에는 바꿀 것 없음으로 전달합니다. 언어셋 · Tobe 화면은 Not Used로 남아 개발 글자와 다릅니다.\n  - Protocol Setting 확정 글자를 Not use로 되돌림 (전달 내역 + 언어셋 + Tobe 화면)\n      고르면: T 표 줄을 지우고 Protocol Setting 언어셋을 LID-STN-056 Not use로 되돌립니다(Material Setup의 Not Used는 그대로). Tobe 화면 Plate 5 · 7 Action은 작업규칙대로 화면설계 요청(1단계부터)으로 고칩니다.\n  - View(TI-STN-03-02-02-V) Plate 7만 Not use, 나머지는 Not Used\n      고르면: View Plate 7 줄을 T 표에 따로 두고(For. U/D → Not use), 언어셋 · 화면은 그 자리만 나눕니다.\n  R034에서 Not Used로 확정해 언어셋 · 정책 · 화면에 반영해 두었는데, 이번 요청은 Not use 유지라 전달 문서만 고칠지 확정 글자까지 되돌릴지 정해야 합니다. 요청에 View(-V)라고 적혀 있으나 2.1 2차 UI의 Not use는 Modify 화면에만 있습니다.\n  근거: TI-STN-03-02-02-V · M · LI-STN-03-02-02 · LID-MAS-472 · LID-STN-056 · LID-COM-TRM-202 · R034 Q47 · R044"
   },
   "uid": "WBAH-R046",
   "case": "",
