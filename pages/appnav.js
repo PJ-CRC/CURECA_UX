@@ -149,27 +149,45 @@
   }
   loadUsage(); setInterval(loadUsage, 60000); setInterval(drawUsage, 30000);
 
-  /* ── 시작 안내 경고: 6단계 중 안 된 것이 있으면 「시작 안내」 메뉴 옆에 붉은 「!」(마우스를 올리면 단계 목록) ──
+  /* ── 시작 안내 경고: 6단계 중 안 된 것이 있으면 [설정] 버튼과 설정 왼쪽 목록의 「시작 안내」 옆에 붉은 「!」(마우스를 올리면 단계 목록) ──
+     2026-12-15: 시작 안내는 위쪽 메뉴에서 빼고 설정 안으로 옮겼다
      완료 기준은 시작 안내 화면과 같은 공통 함수(common.js WB.setupMissing). 1분마다 다시 확인 */
   function setupMissing(d){ return window.WB && window.WB.setupMissing ? window.WB.setupMissing(d) : []; }
   /* 시작 안내 페이지는 상태가 바뀔 때마다 받은 값으로 바로 고친다: window.WB_SETUP_WARN({state, env}) */
   function setupWarn(data){
-    var a = nav.querySelector('a[href="Setup.html"]'); if (!a) return;
+    var els = [].slice.call(document.querySelectorAll('.appnav-acct .set-btn, #setSide a[href="Setup.html"]')); if (!els.length) return;
     (data ? Promise.resolve(data) : fetch('/api/setup', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; })).then(function(d){
       if (!d || !d.env) return;
-      var miss = setupMissing(d), w = a.querySelector('.appnav-warn');
-      if (!w) { w = document.createElement('span'); w.className = 'appnav-warn'; w.setAttribute('role', 'img'); a.appendChild(w); }
-      w.hidden = !miss.length; if (!miss.length) { a.removeAttribute('title'); return; }
-      w.textContent = '!';   // 개수는 마우스를 올리면(「! 2」는 작게 보면 12로 읽힌다)
-      w.setAttribute('aria-label', '시작 안내에서 안 된 단계 ' + miss.length + '개');
-      a.title = '시작 안내에서 안 된 단계가 있습니다:\n' + miss.join('\n');
+      var miss = setupMissing(d);
+      els.forEach(function(a){
+        var w = a.querySelector('.appnav-warn');
+        if (!w) { w = document.createElement('span'); w.className = 'appnav-warn'; w.setAttribute('role', 'img'); a.appendChild(w); }
+        if (!a.dataset.title0) a.dataset.title0 = a.title || ' ';
+        w.hidden = !miss.length; if (!miss.length) { a.title = a.dataset.title0.trim(); return; }
+        w.textContent = '!';   // 개수는 마우스를 올리면(「! 2」는 작게 보면 12로 읽힌다)
+        w.setAttribute('aria-label', '시작 안내에서 안 된 단계 ' + miss.length + '개');
+        a.title = '시작 안내에서 안 된 단계가 있습니다:\n' + miss.join('\n');
+      });
     }).catch(function(){});
   }
   window.WB_SETUP_WARN = setupWarn;
+  /* ── 설정 왼쪽 목록(2026-12-15): 설정 화면(Account.html)과 시작 안내(Setup.html)에 #setSide가 있으면 같은 목록을 채운다 ── */
+  var SET_ITEMS = [['Account.html#account', '계정 정보'], ['Account.html#password', '비밀번호 변경'], ['Account.html#message', '메시지'], ['Account.html#notices', '알림 내역'], ['Setup.html', '시작 안내']];
+  function setSide(){
+    var el = document.getElementById('setSide'); if (!el) return;
+    var here = location.pathname.replace(/^.*\//, ''), h = location.hash || '#account';
+    el.setAttribute('aria-label', '설정 목록');
+    el.innerHTML = '<p class="set-t">설정</p>' + SET_ITEMS.map(function(x){
+      var on = here === 'Setup.html' ? x[0] === 'Setup.html' : x[0] === here + h;
+      return '<a href="' + x[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + x[1] + '</a>';
+    }).join('');
+  }
+  setSide(); window.addEventListener('hashchange', setSide);
+  (function(){ var b = nav.querySelector('.appnav-brand'); if (!b) return; b.setAttribute('aria-label', '홈 (BREX AI Run)'); b.title = '홈'; if (/\/(Home\.html)?$/.test(location.pathname)) b.setAttribute('aria-current', 'page'); })();
   setupWarn(); setInterval(function(){ setupWarn(); }, 60000);
 
   /* ── 로그인 · 메뉴 권한 ──
-     계정이 있으면(.history/accounts) 로그인한 계정의 메뉴만 보이고, 오른쪽에 이름(내 정보) · 로그아웃.
+     계정이 있으면(.history/accounts) 로그인한 계정의 메뉴만 보이고, 오른쪽에 [설정] · 로그아웃.
      작업자 이름 칸은 계정 이름으로 고정한다(요청 · 이력의 작성자). 서버도 페이지 · API를 막는다(이 표시는 화면 정리) */
   /* ── 작업 데이터 용량 알림(2026-11-18): .history 전체(작업 이력 · 사용량 통계 · UX 문서 · 회의록 · 캡처 · 첨부 …, 깃으로 모든 PC에 공유)가
      0.9GB를 넘으면 상단 메뉴 오른쪽에 배지(1GB부터 붉게), 그리고 이력이 바뀌는 동작(요청 · 답하기 · UX 문서 · 회의록 · 사용량 · 계정 저장 등)을
@@ -281,6 +299,8 @@
     ta.addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) { e.preventDefault(); sendIt(); } });
     ta.focus();
   }
+  /* 설정 › 메시지(2026-12-15): 같은 쓰기 칸을 host(.wb-cmp) 안에 - to를 주면 그 사람을 고른다 */
+  window.WB_COMPOSE = function(host, to){ bellCompose(host, to); };
   function bellItem(kind, x){
     if (kind === 'n' && x.kind === 'message') {   // 받은 메시지: 글 전체 + [답장]
       var m = document.createElement('div'); m.className = 'it msg' + (!x.read ? ' new' : '');
@@ -415,7 +435,16 @@
         ag.appendChild(n); fitNav();
       }).catch(function(){});
     }
-    if (!m || !m.required) { wbBells(); return; }
+    if (!m || !m.required) {
+      var rt = nav.querySelector('.appnav-right');
+      if (rt && !rt.querySelector('.appnav-acct')) {   // 계정을 쓰지 않는 PC도 [설정]으로 시작 안내에 간다(2026-12-15)
+        var bx = document.createElement('span'); bx.className = 'appnav-acct';
+        bx.innerHTML = '<a class="set-btn" href="Account.html" title="메시지 · 알림 내역 · 시작 안내">설정</a>';
+        if (/(Account|Setup)\.html$/.test(location.pathname)) bx.firstChild.setAttribute('aria-current', 'page');
+        rt.appendChild(bx);
+      }
+      wbBells(); setupWarn(); return;
+    }
     if (!m.user) { location.replace('/Login.html?next=' + encodeURIComponent(location.pathname + location.search + location.hash)); return; }
     window.WB_ME = m;
     setupWarn();   // 계정을 알았으니 다시(로그인 이름 = 1단계, 읽기 전용 계정은 4 · 5단계 뺌 - common.js, 2026-12-04)
@@ -468,19 +497,20 @@
     }
     if (right) {
       var box = document.createElement('span'); box.className = 'appnav-acct';
-      box.innerHTML = '<a href="Account.html" title="내 정보 · 비밀번호 변경"></a><button type="button">로그아웃</button>';
-      box.firstChild.textContent = m.user.name + (m.user.admin ? ' · 관리자' : '');
-      if (/Account\.html$/.test(location.pathname)) box.firstChild.setAttribute('aria-current', 'page');
+      /* 2026-12-15: 「내 정보(이름)」 버튼을 [설정]으로 - 계정 정보 · 비밀번호 · 메시지 · 알림 내역 · 시작 안내 */
+      box.innerHTML = '<a class="set-btn" href="Account.html">설정</a><button type="button">로그아웃</button>';
+      box.firstChild.title = m.user.name + (m.user.admin ? ' (최고관리자)' : '') + ' · 계정 정보 · 비밀번호 · 메시지 · 알림 내역 · 시작 안내';
+      if (/(Account|Setup)\.html$/.test(location.pathname)) box.firstChild.setAttribute('aria-current', 'page');
       box.lastChild.onclick = function(){
         fetch('/api/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).then(function(){ location.replace('/Login.html'); });
       };
       right.appendChild(box);
     }
-    wbBells();
+    wbBells(); setupWarn();
     /* 작업자 이름 = 계정 이름 (입력 칸은 숨기고 값만 채워 페이지 스크립트가 그대로 쓰게) */
     try { localStorage.setItem('cux.user', m.user.name); } catch(x){}
     [].forEach.call(document.querySelectorAll('#cuxUser, #userName'), function(inp){
-      inp.value = m.user.name; inp.readOnly = true; inp.title = '로그인한 계정 이름(내 정보에서 확인)';
+      inp.value = m.user.name; inp.readOnly = true; inp.title = '로그인한 계정 이름(설정 › 계정 정보에서 확인)';
       inp.dispatchEvent(new Event('input', { bubbles: true }));
       var lab = inp.closest('.appnav-user'); if (lab) lab.hidden = true;
     });

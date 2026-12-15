@@ -162,8 +162,8 @@ async function handle(req, res) {
       if (M === 'POST' && browser && API_WRITE[p] && !core.canWrite(req, API_WRITE[p])) return sendJson(res, 403, { error: core.roMsg(API_WRITE[p][0]) });
     }
   }
-  // 계정을 쓰지 않는 곳: 시작 안내를 마쳤으면 UX 문서, 아니면 시작 안내
-  if (p === '/start') return redirect(res, core.readSetup().done ? '/Common_UX_Guide.html' : '/Setup.html');
+  // 계정을 쓰지 않는 곳: 시작 안내를 마쳤으면 홈(2026-12-15, 예전 UX 문서), 아니면 시작 안내
+  if (p === '/start') return redirect(res, core.readSetup().done ? '/Home.html' : '/Setup.html');
   if (p.startsWith('/api/')) {
     const h = apis.find(p, M);
     if (!h) return sendJson(res, 501, { error: '아직 Node 서버로 옮기지 않은 기능입니다: ' + M + ' ' + p });
