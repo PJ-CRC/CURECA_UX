@@ -227,6 +227,27 @@ module.exports = function (on, h) {
     touchCache.set(rel, { head: head.trim(), map });
     return map;
   }
+  /* 정책 「변경 이력」 표의 줄 → [{day: 'YYYY-MM-DD', cids: [변경 내용이 가리키는 화면 ID …]}] (2026-12-14) */
+  const CID_TOK = /\b[TL]I-[A-Z]{3}(?:-[0-9A-Z]+)*\b/g;
+  function histRows(text) {
+    const out = []; let on = false;
+    for (const l of String(text || '').split(/\r?\n/)) {
+      const hh = /^##\s+(.+)$/.exec(l); if (hh) { on = /^변경\s*이력/.test(hh[1].trim()); continue; }
+      if (!on || !/^\s*\|/.test(l)) continue;
+      const d = /(\d{4}-\d\d-\d\d)/.exec(l); if (!d) continue;
+      // 「변경 내용」 칸(3번째)만 본다 - 근거 칸의 화면, 「LI-…대로」(따라 고친 기준 화면)는 바뀐 화면이 아니다
+      const c = (l.split('|')[3] || '').replace(/\b[TL]I-[A-Z]{3}(?:-[0-9A-Z]+)*\s*대로/g, '');
+      out.push({ day: d[1], cids: uniq(c.match(CID_TOK) || []) });
+    }
+    return out;
+  }
+  const dayOf = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const cidHit = (tok, cid) => tok === cid || cid.startsWith(tok + '-');
+  /* 화면 정의서를 고친 날 이후 변경 이력 줄이 모두 다른 화면만 가리키면 이 화면은 고칠 것 없음 - 화면을 적지 않은 줄(규칙 변경)이 하나라도 있거나 줄을 못 찾으면 알림 */
+  function onlyOthers(rows, scrAt, cid) {
+    const day = scrAt ? dayOf(scrAt) : '', after = rows.filter((r) => r.day >= day);
+    return after.length > 0 && after.every((r) => r.cids.length && !r.cids.some((t) => cidHit(t, cid)));
+  }
   const okFile = (T) => path.join(T.hist, 'config', 'stale-ok.json');
   /* {byCid: {CID: [{pol, file, title, polAt, scrAt}]}, pol: {POL: polAt}, doc, spec} */
   async function staleMap(T) {
@@ -237,13 +258,14 @@ module.exports = function (on, h) {
     const scr = screenFiles(T, sdoc), rows = pendRows(T), ds = readDs(T), ok = core.readJson(okFile(T)) || {};
     for (const p of P.list) {
       const polAt = mean[relH(p.abs)] || 0; res.pol[p.id] = polAt; if (!polAt) continue;
-      const dsIds = ds.filter((d) => d.policies.includes(p.id)).map((d) => d.id);
+      const dsIds = ds.filter((d) => d.policies.includes(p.id)).map((d) => d.id), hr = histRows(core.readText(p.abs));
       for (const cid of listOf(p.fm.cids)) {
         const fl = scr[cid]; if (!fl) continue;   // 화면 정의서에 없는 화면
         let scrAt = 0; for (const f of fl) scrAt = Math.max(scrAt, touch[relH(f.abs)] || 0);
         let open = false;
         for (const r of rows) { if (r.cid !== cid || !rowHits(r, p.id, dsIds)) continue; if (!r.closed) open = true; else scrAt = Math.max(scrAt, doneAt(r.st)); }
         if (open || polAt <= scrAt + 30 * 60000) continue;   // 30분 안: 같은 작업이 화면 · 정책을 차례로 고친 것
+        if (onlyOthers(hr, scrAt, cid)) continue;   // 바뀐 내용이 다른 화면 것뿐
         const o = ok[cid + '|' + p.id]; if (o && (Date.parse(o.polAt) || 0) >= polAt) continue;
         (res.byCid[cid] = res.byCid[cid] || []).push({ pol: p.id, file: p.file, title: nn(p.fm.title), polAt: isoAt(polAt), scrAt: scrAt ? isoAt(scrAt) : '' });
       }

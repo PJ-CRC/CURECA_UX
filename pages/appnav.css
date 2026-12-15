@@ -27,6 +27,14 @@
   --prog:#1d5fb0; --prog-soft:#e6effb; --wait:#55585e; --wait-soft:#eeeff1;
   --s1:#c0603f; --s2:#665cb0; --s3:#2e957d; --s4:#c3962a; --s5:#b0577f; --s6:#5f7f3a; --s7:#4f7aa8; --s8:#8a6a52;
   --t1:#6e2a48; --t2:#a14c71; --t3:#cf8eab; --t4:#ecd0dc;
+  /* 2026-12-15 Hallmark 점검: 화면마다 직접 쓰던 색 · 글꼴을 토큰으로. 상태 색(빨강 · 주황) 위 글자는 --on-fill(다크에서는 어두운 글자 - 밝은 빨강 위 흰 글자 2.3:1이던 것) */
+  --font:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif; --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:Georgia,"Times New Roman",serif;
+  --on-fill:#ffffff; --paper:#ffffff; --paper-ink:#14171c; --scrim:rgba(10,12,16,.45); --scrim-strong:rgba(10,12,16,.8);
+  --sh-1:rgba(15,23,41,.08); --sh-2:rgba(15,23,41,.14); --sh-3:rgba(15,23,41,.22); --sh-4:rgba(0,0,0,.32);
+  --tip-bg:#1e232b; --tip-ink:#ffffff; --hl:#ffe27a; --hl-ink:#1c1d1f;
+  --add-bg:#e3f4e8; --add-ink:#14532d; --del-bg:#fdecea; --del-ink:#7f1d1d;
+  --dis-bg:#eeeff1; --dis-ink:#8b8e95; --dis-line:#e3e4e8;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -37,6 +45,10 @@
     --prog:#7fb0f0; --prog-soft:#1a2a40; --wait:#b4b6bb; --wait-soft:#2a2c30;
     --s1:#d9805f; --s2:#a39ae0; --s3:#4fb89d; --s4:#d6ad4c; --s5:#d27ea3; --s6:#88a85e; --s7:#7fa5cf; --s8:#b0917a;
     --t1:#e8a9c3; --t2:#c9739a; --t3:#9a4d70; --t4:#5e2a42;
+    --on-fill:#16171a; --sh-1:rgba(0,0,0,.3); --sh-2:rgba(0,0,0,.4); --sh-3:rgba(0,0,0,.5); --sh-4:rgba(0,0,0,.6);
+    --tip-bg:#ececee; --tip-ink:#16171a; --hl:#6b5a12; --hl-ink:#ececee;
+    --add-bg:#16301d; --add-ink:#a7f3c0; --del-bg:#3a1f1e; --del-ink:#fecaca;
+    --dis-bg:#232428; --dis-ink:#6e7076; --dis-line:#2e3035;
   }
 }
 :root[data-theme="dark"]{
@@ -47,6 +59,10 @@
   --prog:#7fb0f0; --prog-soft:#1a2a40; --wait:#b4b6bb; --wait-soft:#2a2c30;
   --s1:#d9805f; --s2:#9389d6; --s3:#4fb89d; --s4:#d6ad4c; --s5:#d27ea3; --s6:#88a85e; --s7:#7fa5cf; --s8:#b0917a;
   --t1:#e8a9c3; --t2:#c9739a; --t3:#9a4d70; --t4:#5e2a42;
+  --on-fill:#16171a; --sh-1:rgba(0,0,0,.3); --sh-2:rgba(0,0,0,.4); --sh-3:rgba(0,0,0,.5); --sh-4:rgba(0,0,0,.6);
+  --tip-bg:#ececee; --tip-ink:#16171a; --hl:#6b5a12; --hl-ink:#ececee;
+  --add-bg:#16301d; --add-ink:#a7f3c0; --del-bg:#3a1f1e; --del-ink:#fecaca;
+  --dis-bg:#232428; --dis-ink:#6e7076; --dis-line:#2e3035;
 }
 html{word-break:keep-all;overflow-wrap:break-word}
 /* 화면 읽기 프로그램에만 들리는 글(예: 제목이 화면에 따로 없는 Workbench의 h1) */
@@ -57,7 +73,7 @@ td:first-child code,th code{overflow-wrap:break-word}
 .md td:first-child code,.md th code{overflow-wrap:break-word}
 /* 글꼴 통일: 버튼 · 입력 칸 · 선택 상자도 본문 글꼴(브라우저 기본 글꼴로 나오지 않게), 코드 · 경로 글자는 한 가지 고정폭 글꼴 */
 button,input,select,textarea,optgroup{font-family:inherit}
-code,kbd,pre,samp,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:max(12px,.92em)}
+code,kbd,pre,samp,.mono{font-family:var(--mono);font-size:max(12px,.92em)}
 small{font-size:max(12px,.85em)}
 /* 클래스 없는 링크(문서 · 기록 안 링크): 브라우저 기본 파랑 대신 글자색 + 밑줄(다크 모드에서도 보이게, 2026-11-18). :where()라 화면 스타일이 이긴다 */
 :where(a:not([class])){color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line-2)}
@@ -95,7 +111,7 @@ small{font-size:max(12px,.85em)}
 }
 .appnav{position:sticky;top:0;z-index:40;box-sizing:border-box;flex:none;height:var(--nav-h);margin:0;padding:0 24px;
   display:flex;align-items:center;gap:4px;background:var(--nav-bg);border-bottom:1px solid var(--nav-line);
-  font:14px/1 Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;color:var(--nav-ink);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  font:14px/1 var(--font);color:var(--nav-ink);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
   -webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto}  /* 글자 렌더링 고정: 본문의 antialiased(일정/작업 · UX 문서)를 메뉴가 물려받지 않게, 2026-11-30 */
 .appnav::-webkit-scrollbar{display:none}
 /* 로고: 파란 입체 블록(그림 파일 없이 CSS로) */
@@ -113,9 +129,9 @@ small{font-size:max(12px,.85em)}
 .appnav .badge.on{background:var(--nav-ok-soft);color:var(--nav-ok);border-color:transparent}
 .appnav .badge.off{background:var(--nav-red-soft);color:var(--nav-red);border-color:transparent}
 /* 켜 둔 채 업데이트(2026-11-30): 새 버전이 있으면 버전 옆에 [업데이트] 버튼. 누를 때만 업데이트한다 */
-.appnav .appnav-upd{cursor:pointer;font:inherit;font-size:12px;font-weight:700;background:var(--nav-accent);color:#fff;border-color:transparent}
+.appnav .appnav-upd{cursor:pointer;font:inherit;font-size:12px;font-weight:700;background:var(--nav-accent);color:var(--on-accent);border-color:transparent}
 .appnav .appnav-upd:hover{filter:brightness(1.08)}
-.appnav .appnav-upd:disabled{opacity:.6;cursor:progress}
+.appnav .appnav-upd:disabled{background:var(--dis-bg);border-color:var(--dis-line);color:var(--dis-ink);cursor:progress}
 .appnav .appnav-upd:focus-visible{outline:2px solid var(--nav-accent);outline-offset:2px}
 .appnav .badge.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}   /* 작업 데이터 0.9GB 넘음(1GB부터 .off) */
 /* Claude 사용 한도: 배경에 사용률 막대, 80% 이상 주황 · 95% 이상 빨강, 오래된 값은 흐리게 */
@@ -132,7 +148,7 @@ small{font-size:max(12px,.85em)}
 .appnav-user{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--nav-ink3)}
 .appnav-user[hidden],.appnav a[hidden]{display:none}
 /* 시작 안내 6단계 중 안 된 것이 있으면 메뉴 옆 경고(appnav.js) */
-.appnav-warn{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;box-sizing:border-box;border-radius:999px;background:var(--nav-red);color:#fff;font-size:11px;font-weight:800;line-height:1}
+.appnav-warn{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;box-sizing:border-box;border-radius:999px;background:var(--nav-red);color:var(--on-fill);font-size:11px;font-weight:800;line-height:1}
 .appnav-warn[hidden]{display:none}
 /* 로그인한 계정: 이름(내 정보) · 로그아웃 */
 /* 읽기 · 쓰기 권한: 쓰기가 없는 메뉴 페이지는 html.perm-ro(appnav.js) — 바꾸는 버튼(.w-only)은 숨기고 보기 전용 안내(.ro-only)를 보인다 */
@@ -145,14 +161,14 @@ html.perm-ro .ro-only{display:block}
 .appnav-team b{font-weight:700;color:var(--nav-ink);padding-right:6px}
 .appnav-team select{height:30px;border:0;border-radius:6px;background:var(--nav-chip);color:var(--nav-ink);font:inherit;font-size:13.5px;font-weight:700;padding:0 6px;cursor:pointer}
 .appnav-team select:focus-visible{outline:2px solid var(--nav-accent);outline-offset:1px}
-/* 팀 색(서버가 팀을 만들 때 정한 번호 0~7, teams.json color): 상단 팀 표시 · 계정 관리 팀 칩이 같이 쓴다 */
-.tc0{--tc-bg:#e8f4ec;--tc-fg:#1f6b3a} .tc1{--tc-bg:#f3e8fd;--tc-fg:#7b3fbf} .tc2{--tc-bg:#fff1e0;--tc-fg:#b35900} .tc3{--tc-bg:#e6ebff;--tc-fg:#2747d8}
-.tc4{--tc-bg:#e0f4f7;--tc-fg:#0b7285} .tc5{--tc-bg:#fde8ef;--tc-fg:#b4235a} .tc6{--tc-bg:#f6f3dc;--tc-fg:#7a6400} .tc7{--tc-bg:#eceff3;--tc-fg:#4a5260}
-:root[data-theme="dark"] .tc0{--tc-bg:#16301d;--tc-fg:#56d364} :root[data-theme="dark"] .tc1{--tc-bg:#2e2340;--tc-fg:#c7a3f5} :root[data-theme="dark"] .tc2{--tc-bg:#38270f;--tc-fg:#f0a24f} :root[data-theme="dark"] .tc3{--tc-bg:#232c52;--tc-fg:#8ea2ff}
-:root[data-theme="dark"] .tc4{--tc-bg:#12303a;--tc-fg:#66d0e0} :root[data-theme="dark"] .tc5{--tc-bg:#3a1d29;--tc-fg:#f58bb0} :root[data-theme="dark"] .tc6{--tc-bg:#33300f;--tc-fg:#e3cc5c} :root[data-theme="dark"] .tc7{--tc-bg:#252a32;--tc-fg:#b4bcc8}
+/* 팀 색(2026-12-15: 상태 색과 겹치지 않게 DESIGN.md Series 진한 색으로) (서버가 팀을 만들 때 정한 번호 0~7, teams.json color): 상단 팀 표시 · 계정 관리 팀 칩이 같이 쓴다 */
+.tc0{--tc-bg:#f6e9e3;--tc-fg:#a8502f} .tc1{--tc-bg:#f3e8fd;--tc-fg:#7b3fbf} .tc2{--tc-bg:#f3eddc;--tc-fg:#7d5f12} .tc3{--tc-bg:#e6ebff;--tc-fg:#2747d8}
+.tc4{--tc-bg:#f4e6ec;--tc-fg:#8e4466} .tc5{--tc-bg:#fde8ef;--tc-fg:#b4235a} .tc6{--tc-bg:#e8eee0;--tc-fg:#4a6630} .tc7{--tc-bg:#eceff3;--tc-fg:#4a5260}
+:root[data-theme="dark"] .tc0{--tc-bg:#3a241b;--tc-fg:#e09a7d} :root[data-theme="dark"] .tc1{--tc-bg:#29253f;--tc-fg:#b3aaf0} :root[data-theme="dark"] .tc2{--tc-bg:#33290f;--tc-fg:#e0c070} :root[data-theme="dark"] .tc3{--tc-bg:#1d2a3a;--tc-fg:#9dbbe3}
+:root[data-theme="dark"] .tc4{--tc-bg:#37202b;--tc-fg:#e3a3c0} :root[data-theme="dark"] .tc5{--tc-bg:#15302a;--tc-fg:#7fd1bb} :root[data-theme="dark"] .tc6{--tc-bg:#232e18;--tc-fg:#a9c98a} :root[data-theme="dark"] .tc7{--tc-bg:#2f2722;--tc-fg:#cbb5a3}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .tc0{--tc-bg:#16301d;--tc-fg:#56d364} :root:not([data-theme="light"]) .tc1{--tc-bg:#2e2340;--tc-fg:#c7a3f5} :root:not([data-theme="light"]) .tc2{--tc-bg:#38270f;--tc-fg:#f0a24f} :root:not([data-theme="light"]) .tc3{--tc-bg:#232c52;--tc-fg:#8ea2ff}
-  :root:not([data-theme="light"]) .tc4{--tc-bg:#12303a;--tc-fg:#66d0e0} :root:not([data-theme="light"]) .tc5{--tc-bg:#3a1d29;--tc-fg:#f58bb0} :root:not([data-theme="light"]) .tc6{--tc-bg:#33300f;--tc-fg:#e3cc5c} :root:not([data-theme="light"]) .tc7{--tc-bg:#252a32;--tc-fg:#b4bcc8}
+  :root:not([data-theme="light"]) .tc0{--tc-bg:#3a241b;--tc-fg:#e09a7d} :root:not([data-theme="light"]) .tc1{--tc-bg:#29253f;--tc-fg:#b3aaf0} :root:not([data-theme="light"]) .tc2{--tc-bg:#33290f;--tc-fg:#e0c070} :root:not([data-theme="light"]) .tc3{--tc-bg:#1d2a3a;--tc-fg:#9dbbe3}
+  :root:not([data-theme="light"]) .tc4{--tc-bg:#37202b;--tc-fg:#e3a3c0} :root:not([data-theme="light"]) .tc5{--tc-bg:#15302a;--tc-fg:#7fd1bb} :root:not([data-theme="light"]) .tc6{--tc-bg:#232e18;--tc-fg:#a9c98a} :root:not([data-theme="light"]) .tc7{--tc-bg:#2f2722;--tc-fg:#cbb5a3}
 }
 .appnav-team select[class*="tc"],.appnav-team b[class*="tc"]{background:var(--tc-bg);color:var(--tc-fg)}
 .appnav-team b[class*="tc"]{height:30px;display:inline-flex;align-items:center;border-radius:6px;padding:0 10px}
@@ -163,10 +179,8 @@ html.perm-ro .ro-only{display:block}
 .appnav .appnav-acct a{height:40px;padding:0 16px;border:1px solid var(--nav-btn-line);border-radius:9px;background:var(--nav-bg);font-size:14px;font-weight:500}
 .appnav .appnav-acct a:hover{border-color:var(--nav-accent);background:var(--nav-bg)}
 .appnav .appnav-acct a[aria-current="page"]{border-color:var(--nav-accent);background:var(--nav-on)}
-.appnav-acct button{height:40px;padding:0 18px;border:1px solid var(--nav-accent);border-radius:9px;background:var(--nav-accent);color:var(--on-accent);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
-.appnav-acct button:hover{filter:brightness(1.08)}
-:root[data-theme="dark"] .appnav-acct button{color:#0f1115}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .appnav-acct button{color:#0f1115}}
+.appnav-acct button{height:40px;padding:0 18px;border:1px solid var(--nav-btn-line);border-radius:9px;background:var(--nav-bg);color:var(--nav-ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.appnav-acct button:hover{border-color:var(--nav-accent)}
 .appnav-user input{box-sizing:border-box;width:110px;height:30px;padding:0 8px;border:1px solid var(--nav-line);border-radius:7px;background:var(--nav-bg);color:var(--nav-ink);font:inherit;font-size:13px}
 @media (max-width:1280px){ .appnav{padding:0 16px;gap:2px} .appnav-brand{margin-right:20px} .appnav a{padding:0 12px;font-size:14px} }
 @media (max-width:760px){ .appnav-brand{display:none} .appnav a{padding:0 9px;font-size:13px} }
@@ -209,8 +223,8 @@ html.embed.low .app-head .app-head-t > p{display:none}
 .appnav.nav-c4 .appnav-acct a{display:block;max-width:96px;overflow:hidden;text-overflow:ellipsis;line-height:32px}
 
 /* 서버에 연결되지 않음(appnav.js, 2026-11-13): 화면 아래 가운데. 다시 되면 저절로 닫힌다 */
-.wb-off{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);
-  padding:12px 14px 12px 18px;border-radius:10px;background:var(--warn-soft);color:var(--warn);border:1px solid currentColor;font-size:13.5px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.wb-off{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);
+  padding:12px 14px 12px 18px;border-radius:10px;background:var(--warn-soft);color:var(--warn);border:1px solid currentColor;font-size:13.5px;line-height:1.5;box-shadow:0 6px 24px var(--sh-3)}
 .wb-off b{font-weight:700}
 .wb-off button{flex:none;height:32px;padding:0 14px;border-radius:8px;border:1px solid currentColor;background:var(--surface);color:var(--warn);font:inherit;font-weight:600;cursor:pointer}
 .wb-off button:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
@@ -258,7 +272,7 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .md li ul>li{padding-left:7px;color:var(--ink-2)}
 .md li ul>li+li{margin-top:4px}
 .md li ul>li::marker{color:var(--ink-3)}
-.md code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--surface-2);color:var(--ink);overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}   /* clone(2026-12-01): 줄이 바뀐 `코드`가 테두리 잘린 채 두 줄로 깨지던 것 - 줄마다 상자를 따로 닫는다 */
+.md code{font-family:var(--mono);font-size:.86em;padding:1px 5px;border:1px solid var(--line);border-radius:4px;background:var(--surface-2);color:var(--ink);overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}   /* clone(2026-12-01): 줄이 바뀐 `코드`가 테두리 잘린 채 두 줄로 깨지던 것 - 줄마다 상자를 따로 닫는다 */
 .md td code{overflow-wrap:break-word}
 .md .mt{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}   /* 표 바탕은 흰색(2026-12-01): 질문 상자(주의 색 바탕) 안에서도 표는 흰 바탕 */
 .md table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums}
@@ -286,10 +300,10 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .appnav-bells button{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--nav-btn-line);border-radius:9px;background:var(--nav-bg);color:var(--nav-ink2);cursor:pointer}
 .appnav-bells button:hover{border-color:var(--nav-accent);color:var(--nav-ink)}
 .appnav-bells button:focus-visible{outline:2px solid var(--nav-accent);outline-offset:2px}
-.appnav-bells .cnt{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--nav-red);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box}
+.appnav-bells .cnt{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--nav-red);color:var(--on-fill);font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box}
 .appnav-bells .cnt[hidden]{display:none}
 .appnav.nav-c3 .appnav-bells button{width:34px;height:34px}
-.appnav-pop{position:absolute;z-index:1000;width:min(380px,calc(100vw - 16px));max-height:min(480px,70vh);display:flex;flex-direction:column;background:var(--nav-bg);border:1px solid var(--nav-line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.appnav-pop{position:absolute;z-index:1000;width:min(380px,calc(100vw - 16px));max-height:min(480px,70vh);display:flex;flex-direction:column;background:var(--nav-bg);border:1px solid var(--nav-line);border-radius:10px;box-shadow:0 8px 24px var(--sh-2)}
 .appnav-pop .hd+.ls+.hd{border-top:1px solid var(--nav-line)}
 .appnav-pop .it.ask .t::before{content:"답할 것";display:inline-block;margin-right:6px;padding:0 6px;border-radius:999px;background:var(--nav-red-soft);color:var(--nav-red);font-size:11px;font-weight:700;line-height:17px;vertical-align:1px}
 .appnav-pop .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--nav-line);font-size:13.5px;color:var(--nav-ink)}
@@ -376,13 +390,13 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .appnav-pop .cmp .tob{display:flex;align-items:center;width:100%;height:30px;border:1px solid var(--nav-line);border-radius:6px;background:var(--nav-bg);color:var(--nav-ink);font:inherit;font-size:13px;padding:0 28px 0 8px;text-align:left;cursor:pointer;position:relative}
 .appnav-pop .cmp .tob span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .appnav-pop .cmp .tob::after{content:'';position:absolute;right:10px;top:50%;width:6px;height:6px;border:solid var(--nav-ink2);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg)}
-.appnav-pop .cmp .tod{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);max-height:240px;overflow:auto;padding:4px 0;border:1px solid var(--nav-line);border-radius:8px;background:var(--nav-bg);box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.appnav-pop .cmp .tod{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);max-height:240px;overflow:auto;padding:4px 0;border:1px solid var(--nav-line);border-radius:8px;background:var(--nav-bg);box-shadow:0 6px 18px var(--sh-2)}
 .appnav-pop .cmp .tod label{display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:13px;color:var(--nav-ink);cursor:pointer}
 .appnav-pop .cmp .tod label:hover{background:var(--nav-chip)}
 .appnav-pop .cmp .tod label:first-child{border-bottom:1px solid var(--nav-line);margin-bottom:2px}
 .appnav-pop .cmp .tod input{margin:0;width:15px;height:15px;accent-color:var(--nav-accent)}
 /* 새 메시지 토스트(2026-12-07): 화면 가운데 2초 */
-.wb-msgtoast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483000;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:min(360px,calc(100vw - 40px));max-width:min(520px,calc(100vw - 40px));padding:28px 44px;border-radius:18px;background:rgba(24,26,30,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.25);cursor:pointer;text-align:center}
+.wb-msgtoast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483000;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:min(360px,calc(100% - 40px));max-width:min(520px,calc(100% - 40px));padding:28px 44px;border-radius:18px;background:var(--tip-bg);color:var(--tip-ink);box-shadow:0 12px 32px var(--sh-3);cursor:pointer;text-align:center}
 .wb-msgtoast b{font-size:18px;font-weight:700}
 .wb-msgtoast span{font-size:14px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .wb-msgtoast.out{opacity:0;transition:opacity .3s}

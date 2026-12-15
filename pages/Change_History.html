@@ -23,7 +23,7 @@ button{cursor:pointer}
 .sync{font-size:13px;color:var(--ink-2)}
 .sync button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 12px;font-size:13px}
 .sync button:hover:not(:disabled){border-color:var(--accent)}
-.sync button:disabled{opacity:.5;cursor:default}
+.sync button:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .sync .msg{color:var(--ink-3);font-size:12.5px;max-width:260px}
 /* 거르기 막대 (한 줄) */
 .bar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--card-r);padding:12px 20px;margin-bottom:var(--gap)}
@@ -38,9 +38,9 @@ button{cursor:pointer}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
 .seg button{border:0;background:none;padding:5px 12px;font-size:13px;white-space:nowrap}
 .seg button+button{border-left:1px solid var(--line)}
-.seg button.on{background:var(--accent);color:var(--on-accent);font-weight:700}
-:root[data-theme="dark"] .seg button.on{color:#0f1115}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button.on{color:#0f1115}}
+.seg button.on{background:var(--accent-soft);color:var(--ink);font-weight:700}
+:root[data-theme="dark"] .seg button.on{color:var(--on-accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button.on{color:var(--on-accent)}}
 /* 목록 + 상세 */
 .split{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);align-items:start}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-r)}
@@ -94,7 +94,7 @@ button{cursor:pointer}
 .dt .retry{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12.5px;color:var(--ink-3)}
 .dt .retry button{padding:6px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-size:13px;font-weight:700;cursor:pointer}
 .dt .retry button:hover{background:var(--accent-soft)}
-.dt .retry button:disabled{opacity:.5;cursor:default}
+.dt .retry button:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .dt .retry.stop button{border-color:var(--red);color:var(--red)}
 .dt .retry.stop button:hover{background:var(--red-soft)}
 .dt .retry-other{margin-top:12px;font-size:12.5px}
@@ -109,7 +109,7 @@ button{cursor:pointer}
 .dt .ask .opt{padding:6px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);font-size:13px;font-weight:700;cursor:pointer}
 .dt .ask .opt:hover{background:var(--accent-soft)}
 .dt .ask .opt.del{border-color:var(--red);color:var(--red)}
-.dt .ask button:disabled{opacity:.5;cursor:default}
+.dt .ask button:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .dt .ask .af{display:flex;gap:8px;margin-top:9px}
 .dt .close-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0}
 .dt .close-bar .btn-close{padding:6px 14px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:600;cursor:pointer}
@@ -137,10 +137,10 @@ button{cursor:pointer}
 .pager:empty{display:none}
 .pager button{min-width:34px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px}
 .pager button:hover:not(:disabled){border-color:var(--accent)}
-.pager button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
-:root[data-theme="dark"] .pager button.on{color:#0f1115}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pager button.on{color:#0f1115}}
-.pager button:disabled{opacity:.35;cursor:default}
+.pager button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:700}
+:root[data-theme="dark"] .pager button.on{color:var(--on-accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pager button.on{color:var(--on-accent)}}
+.pager button:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .note{color:var(--ink-3);font-size:13px;margin:var(--section-gap) 0 0}
 .hoff{margin:8px 0 0;padding:8px 12px;border-radius:8px;background:var(--prog-soft);color:var(--prog);font-size:13px;font-weight:600}
 .raw{margin-top:8px;font-size:13px}
@@ -205,7 +205,7 @@ button{cursor:pointer}
   var wide = window.matchMedia('(min-width:900px)');
   var esc = window.WB.esc;   // 공통(common.js)
   function fmt(t){ return t ? t.replace('T', ' ').slice(0, 16) : ''; }
-  var ST = {'대기':'s-wait','진행 중':'s-prog','완료':'s-done','보류':'s-hold','Figma 반영':'s-done','가이드 저장':'s-prog','작업':'s-done'};
+  var ST = {'대기':'s-wait','진행 중':'s-prog','완료':'s-done','보류':'s-hold','Figma 반영':'s-done','가이드 저장':'s-done','작업':'s-done'};
   /* 상태 거르기: 요청이 아닌 작업 기록은 끝난 일이라 「완료」로 본다 */
   function stGroup(s){ return s === '작업' || s === 'Figma 반영' || s === '가이드 저장' ? '완료' : s; }
 
@@ -235,7 +235,7 @@ button{cursor:pointer}
     (reqs.items || []).forEach(function(r){ if (r.takeover && r.takeover.entry && r.status !== '완료') taken[r.takeover.entry] = r.uid || r.id; });
     (hist.items || []).forEach(function(h){
       logged[h.id] = 1;
-      var who = h.by || '—'; if (h.doneBy && h.doneBy !== h.by) who += ' → ' + h.doneBy;
+      var who = h.by || '-'; if (h.doneBy && h.doneBy !== h.by) who += ' → ' + h.doneBy;
       var first = String(h.text || '').split('\n')[0];
       var mine = String(h.id).indexOf(hist.pcSlug + '_') === 0;
       /* 배지: 요청(R0xx)은 다른 화면처럼 「요청」(2026-12-09, 사용량 통계 「요청 R015」와 「작업 HVT8-R015」로 달랐다) */
@@ -250,7 +250,7 @@ button{cursor:pointer}
     });
     (reqs.items || []).forEach(function(r){
       if (logged[hist.pcSlug + '_' + r.id]) return;
-      var who = r.author || '—'; if (r.updatedBy && r.updatedBy !== r.author) who += ' → ' + r.updatedBy;
+      var who = r.author || '-'; if (r.updatedBy && r.updatedBy !== r.author) who += ' → ' + r.updatedBy;
       out.push({key:'r:' + r.id, kind:'req', mine:true, rid:r.id, at:r.updatedAt || r.createdAt, status:r.status, who:who, people:[r.author, r.updatedBy],
         badge:'요청 ' + (r.uid || r.id), uid:r.uid || '', takeover:r.takeover, title:r.frame || r.id, frame:r.frame || '', page:r.page, file:r.fileName || '',
         type:r.type, layout:r.layout, text:r.text, note:r.note, raws:r.raws, handoff:r.handoff, work:r.work, ask:r.ask, replies:r.replies, nodeId:r.nodeId, fileKey:r.fileKey || '', pageId:r.pageId || '', frames:r.frames || [], prevNote:r.prevNote,
@@ -306,9 +306,9 @@ button{cursor:pointer}
     }
     if (r.text) h += '<h3>요청</h3><p class="req">' + esc(r.text) + '</p>';
     if ((r.images || []).length) h += '<div class="ims">' + r.images.map(function(m, i){ return '<a href="' + esc(m.full) + '" target="_blank" rel="noopener" title="첨부 이미지 ' + (i + 1) + ' 크게 보기"><img loading="lazy" alt="첨부 이미지 ' + (i + 1) + '" src="' + esc(m.src) + '"></a>'; }).join('') + '</div>';
-    if (r.takeover) h += '<p class="hoff">이어 받은 요청 — ' + esc((r.takeover.by || '다른 작업자') + (r.takeover.pc ? '(' + r.takeover.pc + ')' : '') + '의 ' + (r.takeover.uid || r.takeover.req || '') + '을 이어서 진행합니다. 원래 요청은 이 요청이 끝나면 함께 완료됩니다.') + '</p>';
-    if (r.handoff && r.handoff.take) h += '<p class="hoff">' + (r.status === '완료' ? '이어 받아 끝남' : '이어 받음') + ' — ' + esc((r.handoff.by || '다른 작업자') + (r.handoff.pc ? '(' + r.handoff.pc + ')' : '') + '가 ' + (r.handoff.uid || r.handoff.req || '') + '로 이어서 ' + (r.status === '완료' ? '마쳤습니다.' : '진행합니다.')) + '</p>';
-    else if (r.handoff) h += '<p class="hoff">' + (r.status === '완료' ? '이어 받아 끝남' : '이어 받음') + ' — ' + esc((r.handoff.by || '다른 작업자') + (r.handoff.pc ? '(' + r.handoff.pc + ')' : '') + '의 ' + (r.handoff.uid || r.handoff.req || '') + '에서 작업 기록 「' + (r.work || '') + '」을 이어서 ' + (r.status === '완료' ? '마쳤습니다.' : '진행합니다.')) + '</p>';
+    if (r.takeover) h += '<p class="hoff">이어 받은 요청 - ' + esc((r.takeover.by || '다른 작업자') + (r.takeover.pc ? '(' + r.takeover.pc + ')' : '') + '의 ' + (r.takeover.uid || r.takeover.req || '') + '을 이어서 진행합니다. 원래 요청은 이 요청이 끝나면 함께 완료됩니다.') + '</p>';
+    if (r.handoff && r.handoff.take) h += '<p class="hoff">' + (r.status === '완료' ? '이어 받아 끝남' : '이어 받음') + ' - ' + esc((r.handoff.by || '다른 작업자') + (r.handoff.pc ? '(' + r.handoff.pc + ')' : '') + '가 ' + (r.handoff.uid || r.handoff.req || '') + '로 이어서 ' + (r.status === '완료' ? '마쳤습니다.' : '진행합니다.')) + '</p>';
+    else if (r.handoff) h += '<p class="hoff">' + (r.status === '완료' ? '이어 받아 끝남' : '이어 받음') + ' - ' + esc((r.handoff.by || '다른 작업자') + (r.handoff.pc ? '(' + r.handoff.pc + ')' : '') + '의 ' + (r.handoff.uid || r.handoff.req || '') + '에서 작업 기록 「' + (r.work || '') + '」을 이어서 ' + (r.status === '완료' ? '마쳤습니다.' : '진행합니다.')) + '</p>';
     /* 답할 질문(2026-11-26): 답변은 간략한 보고서라 사람이 할 일을 먼저 */
     var asking = !!(r.ask && r.ask.q), qc = '';   // qc: 질문 고르기 카드 id(이 PC = 요청 ID, 다른 PC = e:항목) - 답할 수 있을 때만
     /* 질문(ask.items)이 있으면 「고른 답 보내기」 줄을 질문 카드(Claude 답변) 아래에(2026-12-14, Workbench와 같게) */
@@ -513,11 +513,11 @@ button{cursor:pointer}
     var opt = row && (row.ask.options || [])[+o.dataset.i]; if (!opt) return;
     if (opt.action === 'delete') {
       var ids = (opt.ids || []).filter(function(x){ return x !== rid; });
-      if (!ids.length || !(await WB.confirm(ids.join(', ') + ' 요청을 지울까요?\n첨부 이미지와 작업 이력도 함께 지워지고 되돌릴 수 없습니다.', { ok: '지우기', danger: true }))) return;
+      if (!ids.length || !(await WB.confirm(ids.join(', ') + ' 요청을 지울까요?\n첨부 이미지와 작업 이력도 함께 지워지고 되돌릴 수 없습니다.', { ok: '요청 지우기', cancel: '그대로 두기', danger: true }))) return;
       o.disabled = true;
       ids.reduce(function(p, x){ return p.then(function(){ return reqPost({action:'delete', id:x}); }); }, Promise.resolve())
         .then(function(){ return answer(rid, opt.label + ' (' + ids.join(', ') + ' 지움)', true, null); })
-        .catch(function(err){ o.disabled = false; WB.alert('지우기 실패: ' + err.message); });
+        .catch(function(err){ o.disabled = false; WB.alert('지우지 못했습니다: ' + err.message); });
       return;
     }
     answer(rid, opt.label, opt.action === 'done', o);
@@ -569,7 +569,7 @@ button{cursor:pointer}
       if (s !== sig) { sig = s; rows = build(d[0], d[1]); fillSelects();
         if (first && GO) { var gr = rows.filter(function(x){ return x.entry === GO || (x.rid && GO === (d[1].pcSlug || '') + '_' + x.rid); })[0]; if (gr) { q = gr.uid || gr.badge.replace(/^\S+ /, ''); $('q').value = q; sel = gr.key; open = !wide.matches; } GO = ''; }
         render(); }
-    }).catch(function(){ setSrv(false); if (first) $('rows').innerHTML = '<li class="empty">서버에 연결할 수 없습니다.</li>'; });
+    }).catch(function(){ setSrv(false); if (first) $('rows').innerHTML = '<li class="empty">서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.</li>'; });
   }
   /* 깃 동기화 상태: 받고 올리는 중 · 마지막 결과 */
   function setSync(h){

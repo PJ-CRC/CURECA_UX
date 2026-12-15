@@ -10,7 +10,7 @@
 <script src="mdview.js"></script>
 <style>
 :root{
-  --canvas:#dcdee2;   /* 작업대 회색 — 나머지 색은 appnav.css 공통(A 잉크) */
+  --canvas:#dcdee2;   /* 작업대 회색 - 나머지 색은 appnav.css 공통(A 잉크) */
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){ --canvas:#0d0e10;
@@ -20,7 +20,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;display:flex;flex-direction:column;overflow:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .badge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
@@ -53,9 +53,9 @@ button.chip:disabled{cursor:default}
 button.chip.warn:not(:disabled):hover{filter:brightness(.96);text-decoration:underline}
 .stale .lead2{margin:0 0 8px;font-size:12.5px;opacity:.9}
 /* 갱신 필요 넓은 창(2026-12-10) */
-.ckdlg{width:min(1100px,92vw);height:min(86vh,900px);padding:0;border:0;border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.ckdlg{width:min(1100px,92vw);height:min(86vh,900px);padding:0;border:0;border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:0 12px 40px var(--sh-3)}
 .ckdlg[open]{display:flex;flex-direction:column}
-.ckdlg::backdrop{background:rgba(10,14,20,.45)}
+.ckdlg::backdrop{background:var(--scrim)}
 .ckh{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px}
 .ckh h2{margin:0;font-size:17px}
 .ckbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 18px 10px;border-bottom:1px solid var(--line)}
@@ -132,9 +132,9 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
 .btn{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-size:13px;font-weight:600;white-space:nowrap}
 .btn:hover:not(:disabled){border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn.warn{background:var(--warn);border-color:var(--warn);color:#fff}
+.btn.warn{background:var(--warn);border-color:var(--warn);color:var(--on-fill)}
 .btn.danger{color:var(--red)}
-.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
 .msg{font-size:12.5px;color:var(--ink-3)}
 .jobs{list-style:none;margin:0;padding:0;font-size:12.5px;color:var(--ink-2)}
@@ -150,7 +150,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
 .jobs .ask .qpk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
 .jobs .ask .qpk span{flex:1;min-width:160px}
 .jobs .ask .qpk button,.jobs .ask .af button{min-height:30px;padding:0 12px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer}
-.jobs .ask button:disabled{opacity:.5;cursor:default}
+.jobs .ask button:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .jobs .ask .af{display:flex;align-items:flex-end;gap:8px;margin-top:8px}
 .jobs .ask .af textarea{flex:1;min-width:0;box-sizing:border-box;min-height:34px;max-height:180px;resize:none;overflow-y:auto;font-family:inherit;line-height:1.45;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink)}
 /* 오른쪽: 프로토타입 */
@@ -165,7 +165,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:
 #pv{position:relative}
 @media (min-width:761px){
   #side{flex-basis:560px}
-  body.side-over #side{position:absolute;left:0;top:0;bottom:0;width:min(900px,calc(100vw - 120px));z-index:5;box-shadow:6px 0 24px rgba(0,0,0,.18)}
+  body.side-over #side{position:absolute;left:0;top:0;bottom:0;width:min(900px,calc(100vw - 120px));z-index:5;box-shadow:6px 0 24px var(--sh-3)}
   body.side-over #stageWrap{margin-left:560px}
 }
 body.side-over .sdt#sideFold{color:var(--accent);border-color:var(--accent)}
@@ -177,7 +177,7 @@ body.side-over .sdt#sideFold{color:var(--accent);border-color:var(--accent)}
 .tbtn.on{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:700}
 #stage{flex:1;min-height:0;overflow:auto;background:var(--canvas);position:relative}
 #box{position:relative;margin:0 auto;transform-origin:0 0}
-#frame{border:0;background:#fff;display:block;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+#frame{border:0;background:var(--paper);display:block;box-shadow:0 2px 12px var(--sh-3)}
 .none{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--ink-2);text-align:center;padding:24px}
 .none[hidden]{display:none}
 .none b{color:var(--ink);font-size:15px}
@@ -248,7 +248,7 @@ body.side-over .sdt#sideFold{color:var(--accent);border-color:var(--accent)}
     <span class="sp"></span><span class="sel" id="ckSel"></span>
     <span data-wbm></span><button class="btn warn w-only" id="syncBtn">반영 요청</button><button class="btn w-only" id="ignoreBtn">무시</button>
   </div>
-  <div class="ckwrap"><table class="cktbl" id="ckTbl"><thead><tr><th class="c"></th><th>화면</th><th>종류</th><th>무엇이 바뀜</th><th>바뀐 때</th></tr></thead></table><p class="ckempty" id="ckEmpty" hidden>맞는 화면이 없습니다.</p></div>
+  <div class="ckwrap"><table class="cktbl" id="ckTbl"><thead><tr><th class="c"></th><th>화면</th><th>종류</th><th>무엇이 바뀜</th><th>바뀐 때</th></tr></thead></table><p class="ckempty" id="ckEmpty" hidden>맞는 화면이 없습니다. 검색어를 바꿔 보세요.</p></div>
   <p class="ckhint">Figma 화면은 맞추기로, UX 문서 변경은 수정 요청으로 보냅니다(Claude가 문서를 보고 프로토타입에 반영할 것이 있는지 정합니다). 무시한 것은 목록에서 빠지고, 다시 바뀌면 다시 보입니다. 화면 이름을 누르면 무엇이 바뀌었는지 펼칩니다.</p>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -484,7 +484,7 @@ body.side-over .sdt#sideFold{color:var(--accent);border-color:var(--accent)}
         frames: dsel.map(function(s){ return { nodeId: s.nodeId, name: s.name }; }),
         text: '[UX 문서 변경 확인] 아래 화면의 UX 문서가 바뀌었습니다. 바뀐 내용이 프로토타입 동작 · 글자에 영향이 있으면 고치고, 없으면 고치지 말고 note에 그렇게 적어 주세요.\n' +
           dsel.map(function(s){ return '- ' + s.name + ': ' + (s.docs || []).map(function(d){ return d.docTitle + ' ' + String(d.file || '').split('/').pop() + ' (' + d.rev + ') ' + (d.note || ''); }).join(' / '); }).join('\n') }));
-      Promise.all(reqs).then(function(ds){ toast(ds.map(function(d){ return d.job.id; }).join(' · ') + ' 요청했습니다'); $('chkDlg').close(); load(); }, function(err){ toast('요청 실패: ' + err.message); });
+      Promise.all(reqs).then(function(ds){ toast(ds.map(function(d){ return d.job.id; }).join(' · ') + ' 요청했습니다'); $('chkDlg').close(); load(); }, function(err){ toast('요청하지 못했습니다: ' + err.message); });
     } else if (e.target.closest('#ignoreBtn')) {
       var ig = picked(); if (!ig.length) { toast('무시할 항목을 골라 주세요'); return; }
       post('/api/prototypes', { action: 'ignore', id: P.id, items: ig.map(function(s){ return { nodeId: s.nodeId, at: s.at || '', add: !!s.add, gone: !!s.gone, doc: !!s.doc }; }) })
@@ -553,7 +553,7 @@ body.side-over .sdt#sideFold{color:var(--accent);border-color:var(--accent)}
     }).then(function(d){
       $('editText').value = ''; $('editMsg').textContent = ''; atts.forEach(function(a){ URL.revokeObjectURL(a.url); }); atts = []; renderAtts();
       toast(d.job.id + ' 수정을 요청했습니다' + ((d.job.files || []).length ? '(그림 ' + d.job.files.length + '장)' : '')); load();
-    }, function(err){ $('editMsg').textContent = '요청 실패: ' + err.message; }).then(function(){ btn.disabled = false; });
+    }, function(err){ $('editMsg').textContent = '요청하지 못했습니다: ' + err.message; }).then(function(){ btn.disabled = false; });
   });
   $('delBtn').addEventListener('click', function(){
     WB.confirm('「' + P.name + '」 프로토타입을 지울까요?\n지우면 다시 볼 수 없습니다.' + (P.shared && P.shared.mine ? '\n팀에 공유한 것도 함께 내려갑니다.' : ''), { ok: '지우기', danger: true }).then(function(ok){

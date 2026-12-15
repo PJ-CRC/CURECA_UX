@@ -49,7 +49,7 @@
     var t = document.getElementById('wbUpdNote');
     if (!t) { t = document.createElement('div'); t.id = 'wbUpdNote'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#14171c;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25)'; document.body.appendChild(t); }
     t.textContent = text;
-    if (btn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = '새로고침'; b.style.cssText = 'font:inherit;font-weight:700;background:#fff;color:#14171c;border:0;border-radius:7px;padding:4px 12px;cursor:pointer'; b.onclick = function(){ location.reload(); }; t.appendChild(b); }
+    if (btn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = '새로 보기'; b.style.cssText = 'font:inherit;font-weight:700;background:#fff;color:#14171c;border:0;border-radius:7px;padding:4px 12px;cursor:pointer'; b.onclick = function(){ location.reload(); }; t.appendChild(b); }
     /* 닫기(2026-12-04): 다시 실행 안내처럼 저절로 사라지지 않는 글은 사람이 닫는다 */
     if (closable) { var x = document.createElement('button'); x.type = 'button'; x.textContent = '닫기'; x.setAttribute('aria-label', '안내 닫기'); x.style.cssText = 'font:inherit;font-weight:700;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:7px;padding:4px 12px;cursor:pointer'; x.onclick = function(){ t.remove(); }; t.appendChild(x); }
     return t;
@@ -130,7 +130,7 @@
     var gone = hasReset && Date.parse(five.resetsAt) <= Date.now(), age = Math.round((Date.now() - Date.parse(usage.at)) / 60000), p = +five.percentUsed || 0;
     /* 초기화 시각이 지났으면 %는 알 수 없다(다음에 Claude가 깰 때 갱신) */
     /* 좁은 화면에서는 주간 · 남은 시간 순서로 접힌다(마우스를 올리면 전체) */
-    /* 어느 창이든 100%이고 아직 초기화 전이면(주간 한도 등) 그 창을 앞에 보인다 — 5시간만 보던 것(2026-11-18) */
+    /* 어느 창이든 100%이고 아직 초기화 전이면(주간 한도 등) 그 창을 앞에 보인다 - 5시간만 보던 것(2026-11-18) */
     var full = ws.filter(function(w){ return (+w.percentUsed || 0) >= 100 && Date.parse(w.resetsAt) > Date.now(); })[0];
     if (full) { usageEl.innerHTML = '<i style="width:100%"></i><b>Claude ' + (/^Weekly/.test(full.label) ? '주간 ' : '') + '한도 · ' + when(full.resetsAt) + ' 초기화</b>'; }
     else usageEl.innerHTML = '<i style="width:' + (gone ? 0 : Math.min(100, p)) + '%"></i>' + (gone ? '<b>Claude 한도 초기화됨 · 갱신 대기</b>' :
@@ -173,7 +173,7 @@
      작업자 이름 칸은 계정 이름으로 고정한다(요청 · 이력의 작성자). 서버도 페이지 · API를 막는다(이 표시는 화면 정리) */
   /* ── 작업 데이터 용량 알림(2026-11-18): .history 전체(작업 이력 · 사용량 통계 · UX 문서 · 회의록 · 캡처 · 첨부 …, 깃으로 모든 PC에 공유)가
      0.9GB를 넘으면 상단 메뉴 오른쪽에 배지(1GB부터 붉게), 그리고 이력이 바뀌는 동작(요청 · 답하기 · UX 문서 · 회의록 · 사용량 · 계정 저장 등)을
-     한 뒤에 팝업 — 모든 작업자에게, 이 브라우저에서 하루 한 번. 백업 · 보관 기간을 검토하라는 알림이다. 서버 값은 5분 동안 같다 */
+     한 뒤에 팝업 - 모든 작업자에게, 이 브라우저에서 하루 한 번. 백업 · 보관 기간을 검토하라는 알림이다. 서버 값은 5분 동안 같다 */
   var ST_HIST = /^\/api\/(requests|history|guides|minutes|usage|attach|shots|accounts|me\/password|teamprojects|sheet|transfer)(\?|$)/;
   var stLast = null;
   function stGB(n){ return (+n / 1073741824).toFixed(2) + 'GB'; }
@@ -403,7 +403,7 @@
 
   fetch('/api/me', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(m){
     storageWarn();   // 모든 작업자(2026-11-18)
-    /* 감시 상태: 개발 PC(workbench/dev.flag)만 — 다른 PC에는 메뉴가 없고 서버도 막는다(2026-11-19) */
+    /* 감시 상태: 개발 PC(workbench/dev.flag)만 - 다른 PC에는 메뉴가 없고 서버도 막는다(2026-11-19) */
     if (m && m.dev && !nav.querySelector('a[href="Agents.html"]')) {
       var ag = document.createElement('a'); ag.href = 'Agents.html'; ag.textContent = '감시 상태';
       if (/Agents\.html$/.test(location.pathname)) ag.setAttribute('aria-current', 'page');
@@ -420,7 +420,7 @@
     window.WB_ME = m;
     setupWarn();   // 계정을 알았으니 다시(로그인 이름 = 1단계, 읽기 전용 계정은 4 · 5단계 뺌 - common.js, 2026-12-04)
     var pageMenu = {}; (m.menus || []).forEach(function(x){ (x.pages || [x.page]).forEach(function(p){ pageMenu[p] = x.key; }); });
-    /* 읽기 · 쓰기: 이 페이지 메뉴의 쓰기 권한이 없으면 html.perm-ro — 페이지의 .w-only(수정 요청 등 바꾸는 버튼)를 숨기고 .ro-only 안내를 보인다(서버도 막는다) */
+    /* 읽기 · 쓰기: 이 페이지 메뉴의 쓰기 권한이 없으면 html.perm-ro - 페이지의 .w-only(수정 요청 등 바꾸는 버튼)를 숨기고 .ro-only 안내를 보인다(서버도 막는다) */
     window.WB_CAN_WRITE = function(k){ return (m.writes || []).indexOf(k) >= 0; };
     var curMenu = (m.menus || []).filter(function(x){ return x.key === pageMenu[location.pathname.replace(/^\//, '')]; })[0];
     var ro = !!(curMenu && curMenu.write && !window.WB_CAN_WRITE(curMenu.key));
@@ -429,7 +429,7 @@
       var p = (a.getAttribute('href') || '').split(/[?#]/)[0], k = pageMenu[p];
       if (k && m.allowed.indexOf(k) < 0) a.hidden = true;
     });
-    /* 계정 관리: 최고관리자, 또는 「팀 프로젝트 링크 관리」 권한이 있는 사람(서버 allowed에 accounts — 그 사람은 팀 프로젝트 칸만 봄) */
+    /* 계정 관리: 최고관리자, 또는 「팀 프로젝트 링크 관리」 권한이 있는 사람(서버 allowed에 accounts - 그 사람은 팀 프로젝트 칸만 봄) */
     if ((m.user.admin || (m.allowed || []).indexOf('accounts') >= 0) && !nav.querySelector('a[href="Accounts.html"]')) {
       var acc = document.createElement('a'); acc.href = 'Accounts.html'; acc.textContent = m.user.admin ? '계정 관리' : '프로젝트 관리';   // 권한만 있는 사람은 팀 프로젝트 칸만 보므로
       if (/Accounts\.html$/.test(location.pathname)) acc.setAttribute('aria-current', 'page');
@@ -443,7 +443,7 @@
     }
     /* 지금 보는 팀(이 PC): 한 팀이면 이름만, 여러 팀이면 고르기(바꾸면 새로 불러온다). 팀이 없으면 안내 */
     var teams = [].concat(m.teams || []);
-    /* 팀 색(서버가 정한 0~7, 없으면 목록 순서) — appnav.css .tc0~.tc7, 계정 관리 팀 칩과 같은 색 */
+    /* 팀 색(서버가 정한 0~7, 없으면 목록 순서) - appnav.css .tc0~.tc7, 계정 관리 팀 칩과 같은 색 */
     function tcol(t){ var i = teams.indexOf(t); return 'tc' + ((t && t.color != null ? +t.color : i) % 8); } window.WB_TEAM = m.team || ''; window.WB_TEAMS = teams;
     if (right && m.teams) {   // 팀을 모르는 예전 서버(다시 켜기 전)면 표시하지 않는다
       var tb = document.createElement('span'); tb.className = 'appnav-team';

@@ -104,7 +104,7 @@ Figma 데스크톱 앱에서 켜 두면 **Claude · Workbench와 연동**한다.
 - **설치 · 업데이트**: 처음에는 `dist\UX_AI_TEST_Workbench_v{버전}_Windows.zip`(맥은 `_Mac.zip`)을 풀어 `Figma AI Run`을 실행한다.
   - 그다음부터는 실행할 때마다 관리자가 배포한 새 버전(`release` 브랜치)을 확인해 자동으로 바꾼다.
   - 내 요청 · 캡처 · 설정은 그대로 남는다. 바뀌면 화면에 「새 버전으로 업데이트했습니다」가 한 번 뜨고, 상단 메뉴에 버전(`v0.1.0`)이 보인다.
-  - 배포는 관리자가 `tools\release.ps1 -Version x.y.z -Publish`로 한다(`docs/claude/dev.md` 「버전 · 배포」).
+  - 배포는 관리자가 `tools\release.ps1 -Version x.y.z -Publish`로 한다(`docs/claude/dev-release.md`).
 
 - **작업 이력은 깃으로 공유된다.** 각자 자기 PC에서 작업해도 누가 · 언제 · 어떤 프레임을 고쳤는지 「변경 이력 › 작업 이력 (공유)」에서 모두 본다.
   - 요청을 등록하거나 상태(대기 · 진행 중 · 보류 · 완료)가 바뀌면 서버가 이력 한 건(요청자 · 처리자 · PC · 상태 · 프레임 · 내용 · 메모)을 `.history/`에 남기고, 지우면 뺀다. 완료된 것에는 그때 캡처(원본 크기 JPG)를 붙인다.

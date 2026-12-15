@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/node/**)",
+      "Edit(./node/**)",
+      "Edit(/pages/**)",
+      "Edit(./pages/**)",
+      "Edit(/figma_plugin/**)",
+      "Edit(./figma_plugin/**)",
+      "Edit(/tools/**)",
+      "Edit(./tools/**)",
+      "Edit(/docs/claude/**)",
+      "Edit(./docs/claude/**)",
+      "Edit(/CLAUDE.md)",
+      "Edit(./CLAUDE.md)",
+      "Edit(/workbench/*.ps1)",
+      "Edit(./workbench/*.ps1)",
+      "Edit(/workbench/*.sh)",
+      "Edit(./workbench/*.sh)",
+      "Edit(/workbench/*.pl)",
+      "Edit(./workbench/*.pl)",
+      "Edit(/guide_server.ps1)",
+      "Edit(./guide_server.ps1)",
+      "Edit(/guide_server_mac.pl)",
+      "Edit(./guide_server_mac.pl)",
+      "Edit(/Figma AI Run.bat)",
+      "Edit(./Figma AI Run.bat)",
+      "Edit(/Figma AI Run (Terminal).command)",
+      "Edit(./Figma AI Run (Terminal).command)",
+      "Edit(/Figma AI Run.app/**)",
+      "Edit(./Figma AI Run.app/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(./.claude/settings.json)"
+    ]
+  }
+}

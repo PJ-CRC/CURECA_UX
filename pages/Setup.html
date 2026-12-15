@@ -39,7 +39,7 @@ a{color:var(--accent)}
 .snav li.opt.on .sn{background:var(--ok-soft);color:var(--ok);border-color:transparent}
 .step.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .step.cur .num{background:var(--accent);color:var(--on-accent);border-color:transparent}
-/* 연결 안 됨 · 오류(칩이 bad): 지금 단계 표시(파랑)보다 앞서 붉게 — 연결된 것처럼 보이지 않게 */
+/* 연결 안 됨 · 오류(칩이 bad): 지금 단계 표시(파랑)보다 앞서 붉게 - 연결된 것처럼 보이지 않게 */
 .step.bad{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
 .step.bad .num{background:var(--red);color:var(--surface);border-color:transparent}
 .step.bad .ttl small{color:var(--red)}
@@ -56,7 +56,7 @@ a{color:var(--accent)}
 .btn{height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
 .btn:hover{border-color:var(--accent)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .inp{height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:14px;flex:1;min-width:0}
 .inp:focus,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .path{display:flex;gap:6px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 12px;margin:8px 0}
@@ -79,8 +79,8 @@ a{color:var(--accent)}
 .cc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
 .cc-row + .cc-row{margin-top:8px}
 .cc-row code{font-size:12.5px;word-break:break-all}
-.cc-row code.ok{color:var(--ok, #1a7f37)}
-.cc-row code.bad{color:var(--red, #d93025)}
+.cc-row code.ok{color:var(--ok, var(--ok))}
+.cc-row code.bad{color:var(--red, var(--red))}
 .cc-row input{flex:1;min-width:220px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:12.5px "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .cc-look{margin-top:8px;font-size:12px;color:var(--ink-3)}
 .cc-look summary{cursor:pointer}
@@ -89,7 +89,7 @@ a{color:var(--accent)}
 .chk{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;margin-top:6px;cursor:pointer}
 .chk input{width:16px;height:16px;accent-color:var(--accent)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13px;margin:8px 0}
-.kv dt{color:var(--ink-3)} .kv dd{margin:0;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.kv dt{color:var(--ink-3)} .kv dd{margin:0;font-family:var(--mono);overflow-wrap:anywhere}
 .hint{color:var(--ink-3);font-size:12.5px}
 .end{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:var(--gap)}
 .pager{display:none}
@@ -104,7 +104,7 @@ a{color:var(--accent)}
   .snav .st{flex:1}
   .snav li.done .sn{background:var(--ok-soft);color:var(--ok);border-color:transparent}
   .snav li.cur .sn{background:var(--accent);color:var(--on-accent);border-color:transparent}
-  .snav li.bad .sn{background:var(--red);color:#fff;border-color:transparent}
+  .snav li.bad .sn{background:var(--red);color:var(--on-fill);border-color:transparent}
   .snav li.bad .st{color:var(--red);font-weight:700}
   .snav li.sel button{background:var(--accent-soft);color:var(--accent);font-weight:700}
   .snav .dd{flex:none;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
@@ -118,17 +118,17 @@ a{color:var(--accent)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 @media (max-width:600px){ .body{padding:0 16px 16px} .step>summary{padding:12px 14px} }
-/* 사용 매뉴얼 · FAQ 보기(같은 화면, 내려받기 없음). 쪽 그림 = docs/manual/p01~p25.jpg (Figma UX-AI-TEST 파일 「메뉴얼 (삭제 X)」 페이지의 「Figma AI Run 사용 매뉴얼 · FAQ」 섹션 2489:42676의 P01 ~ P25 프레임을 이름순으로 2배 캡처 · JPEG 품질 70, 2026-11-30 다시 받음 — Figma 매뉴얼을 고치면 그림도 다시 받고 아래 쪽 이름 목록(T)도 맞춘다) */
+/* 사용 매뉴얼 · FAQ 보기(같은 화면, 내려받기 없음). 쪽 그림 = docs/manual/p01~p25.jpg (Figma UX-AI-TEST 파일 「메뉴얼 (삭제 X)」 페이지의 「Figma AI Run 사용 매뉴얼 · FAQ」 섹션 2489:42676의 P01 ~ P25 프레임을 이름순으로 2배 캡처 · JPEG 품질 70, 2026-11-30 다시 받음 - Figma 매뉴얼을 고치면 그림도 다시 받고 아래 쪽 이름 목록(T)도 맞춘다) */
 .app-head-act{display:flex;align-items:center;gap:10px}
-.man{position:fixed;inset:0;z-index:1000;display:flex;background:rgba(10,12,16,.55)}
+.man{position:fixed;inset:0;z-index:1000;display:flex;background:var(--scrim)}
 .man[hidden]{display:none}
-.man-box{margin:auto;width:min(1440px,calc(100vw - 32px));height:calc(100vh - 32px);display:grid;grid-template-columns:240px 1fr;grid-template-rows:52px 1fr;background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.man-box{margin:auto;width:min(1440px,calc(100% - 32px));height:calc(100vh - 32px);display:grid;grid-template-columns:240px 1fr;grid-template-rows:52px 1fr;background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:0 20px 60px var(--sh-4)}
 .man-hd{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 12px 0 18px;border-bottom:1px solid var(--line)}
 .man-hd h2{margin:0;font-size:15px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .man-pg{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .man-ib{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink-2)}
 .man-ib:hover:not(:disabled){background:var(--surface-2)}
-.man-ib:disabled{opacity:.4;cursor:default}
+.man-ib:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .man-toc{margin:0;padding:10px 8px;list-style:none;overflow:auto;border-right:1px solid var(--line);background:var(--bg)}
 .man-toc button{width:100%;display:flex;gap:8px;padding:7px 10px;border:0;border-radius:7px;background:none;text-align:left;font-size:13px;line-height:1.4;color:var(--ink-2)}
 .man-toc button b{flex:none;width:22px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
@@ -137,7 +137,7 @@ a{color:var(--accent)}
 .man-toc button[aria-current="page"] b{color:var(--accent)}
 /* 가운데 맞춤은 그림의 margin:auto로: flex 가운데 맞춤은 크게 볼 때 왼쪽이 화면 밖으로 잘려 스크롤로도 못 봤다 */
 .man-view{overflow:auto;padding:20px;background:var(--surface-2)}
-.man-view img{display:block;margin:0 auto;width:100%;max-width:1123px;height:auto;aspect-ratio:1123/794;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:zoom-in}
+.man-view img{display:block;margin:0 auto;width:100%;max-width:1123px;height:auto;aspect-ratio:1123/794;background:var(--paper);border-radius:4px;box-shadow:0 1px 4px var(--sh-2);cursor:zoom-in}
 .man-view.zoom img{max-width:none;width:2246px;cursor:grab}
 .man-view.zoom.drag img{cursor:grabbing}
 .man-view.zoom{user-select:none}
@@ -210,14 +210,14 @@ a{color:var(--accent)}
         <li>오른쪽 위 <b>Share › Copy link</b> 또는 주소창의 링크를 복사합니다.</li>
         <li>아래 칸에 붙여 넣고 <b>확인</b>을 누릅니다.</li>
       </ol>
-      <div class="row"><input class="inp" id="figUrl" placeholder="https://www.figma.com/design/…" aria-label="Figma 링크"><button class="btn pri" id="figSave">확인</button></div>
+      <div class="row"><input class="inp" id="figUrl" placeholder="https://www.figma.com/design/…" aria-label="Figma 링크"><button class="btn pri" id="figSave">링크 저장</button></div>
       <div id="figInfo"></div>
     </div>
   </details>
 
-  <!-- 4: Figma 연결 — 플러그인 · 토큰 중 하나(2026-11-13, 둘 다 해도 된다) -->
+  <!-- 4: Figma 연결 - 플러그인 · 토큰 중 하나(2026-11-13, 둘 다 해도 된다) -->
   <details class="step" id="s4">
-    <summary><span class="num">4</span><span class="ttl">Figma 연결<small>플러그인 또는 토큰 중 하나 — 캡처 · 프레임 목록을 받는 방법</small></span><span class="chip" data-chip></span></summary>
+    <summary><span class="num">4</span><span class="ttl">Figma 연결<small>플러그인 또는 토큰 중 하나 - 캡처 · 프레임 목록을 받는 방법</small></span><span class="chip" data-chip></span></summary>
     <div class="body">
       <div class="way" role="radiogroup" aria-label="Figma 연결 방법"><button type="button" class="way-b" role="radio" data-way="token" aria-checked="false"><b>토큰</b><small>Figma 앱을 안 켜도 서버가 받음 · 댓글 보기/쓰기</small></button><button type="button" class="way-b" role="radio" data-way="plugin" aria-checked="false"><b>플러그인</b><small>Figma 데스크톱 앱에서 실행해 두기</small></button></div>
       <p class="hint">팀 프로젝트의 <b>다음 단계와 비교</b>(① → ②)는 토큰과 상관없이 <b>플러그인</b>이 합니다. 비교할 때는 두 파일을 Figma 데스크톱에서 열고(탭 두 개) 각각 플러그인을 켜 두세요(창은 최소화해도 됨). 비교 창의 「복사해 옮기기」는 이 PC가 Figma 창을 앞으로 가져와 복사 · 붙여넣기 키를 누릅니다(두 파일이 이 PC에 열려 있어야 함).</p>
@@ -225,7 +225,7 @@ a{color:var(--accent)}
         <p class="msg" id="tokMsg">확인 중…</p><span class="chip" id="tokChip" hidden></span>
 <ol>
         <li>Figma(웹 또는 앱) 왼쪽 위 내 계정 › <b>Settings › Security › Personal access tokens</b> › <b>Generate new token</b></li>
-        <li>이름은 아무거나(예: Figma AI Run), <b>만료</b> 기간은 Figma에서 정합니다(최대 90일). <b>그때 고른 기간을 아래 「만료」에도 똑같이 골라 주세요</b> — Figma가 만료일을 알려 주지 않아, 저장한 날부터 그 기간으로 남은 날(D-day)을 보여 줍니다.</li>
+        <li>이름은 아무거나(예: Figma AI Run), <b>만료</b> 기간은 Figma에서 정합니다(최대 90일). <b>그때 고른 기간을 아래 「만료」에도 똑같이 골라 주세요</b> - Figma가 만료일을 알려 주지 않아, 저장한 날부터 그 기간으로 남은 날(D-day)을 보여 줍니다.</li>
         <li>권한(Scopes)은 <b>File content: Read</b> · <b>File versions: Read</b> · <b>Comments: Read and write</b>만 고르고 나머지는 <b>No access</b>로 둡니다.</li>
         <li>만든 토큰(<code>figd_</code>로 시작)을 복사해 아래에 붙여 넣고 <b>저장</b>을 누릅니다. 토큰은 만들 때 한 번만 보이니 바로 붙여 넣으세요.</li>
       </ol>
@@ -256,9 +256,9 @@ a{color:var(--accent)}
     </div>
   </details>
 
-  <!-- 5: Claude 연결 — 앱 · CLI(백그라운드) 중 하나(2026-11-13, 둘 다 해도 된다 · 같은 요청을 두 번 처리하지 않는다) -->
+  <!-- 5: Claude 연결 - 앱 · CLI(백그라운드) 중 하나(2026-11-13, 둘 다 해도 된다 · 같은 요청을 두 번 처리하지 않는다) -->
   <details class="step" id="s5">
-    <summary><span class="num">5</span><span class="ttl">Claude 연결<small>앱 또는 CLI(백그라운드) 중 하나 — Claude가 요청을 받아 Figma에 반영</small></span><span class="chip" data-chip></span></summary>
+    <summary><span class="num">5</span><span class="ttl">Claude 연결<small>앱 또는 CLI(백그라운드) 중 하나 - Claude가 요청을 받아 Figma에 반영</small></span><span class="chip" data-chip></span></summary>
     <div class="body">
       <div class="way" role="radiogroup" aria-label="Claude 연결 방법"><button type="button" class="way-b" role="radio" data-way="app" aria-checked="false"><b>Claude 앱</b><small>앱 Code 탭에서 대화로 감시 · 창을 켜 두기</small></button><button type="button" class="way-b" role="radio" data-way="cli" aria-checked="false"><b>CLI (백그라운드)</b><small>창 없이 뒤에서 처리 · 실행할 때 자동 시작</small></button></div>
       <div class="way-p" data-pane="claude-app">
@@ -293,7 +293,7 @@ a{color:var(--accent)}
       <!-- Claude Code 위치: 찾은 경로를 보여 주고, 못 찾으면 터미널의 which claude(윈도우 where claude) 결과를 넣어 직접 지정 -->
       <div class="cc-path" id="ccBox">
         <div class="cc-row"><b>Claude Code 위치</b> <code id="ccFound">확인 중…</code></div>
-        <p class="msg bad" id="ccAppWarn" hidden>Claude 데스크톱 앱 안에 들어 있는 Claude Code를 쓰고 있습니다. 앱에서 로그아웃하면 백그라운드 감시도 같이 끊깁니다. Claude Code CLI를 따로 설치하면(터미널에서 <code>irm https://claude.ai/install.ps1 | iex</code> 후 <code>claude</code>로 한 번 로그인) 그것을 먼저 씁니다 — Figma AI Run을 다시 실행하면 바뀝니다.</p>
+        <p class="msg bad" id="ccAppWarn" hidden>Claude 데스크톱 앱 안에 들어 있는 Claude Code를 쓰고 있습니다. 앱에서 로그아웃하면 백그라운드 감시도 같이 끊깁니다. Claude Code CLI를 따로 설치하면(터미널에서 <code>irm https://claude.ai/install.ps1 | iex</code> 후 <code>claude</code>로 한 번 로그인) 그것을 먼저 씁니다 - Figma AI Run을 다시 실행하면 바뀝니다.</p>
         <div class="cc-row" id="ccSetRow">
           <input id="ccPath" type="text" spellcheck="false" autocomplete="off" placeholder="못 찾으면: 터미널에서 which claude 실행 → 나온 경로를 붙여 넣기">
           <button class="btn" id="ccSave" type="button">경로 저장</button>
@@ -309,7 +309,7 @@ a{color:var(--accent)}
       <div class="row" id="cliRow2" hidden>
         <button class="btn" data-launch="claude-cli">Claude 로그인 · Figma 연결</button>
         <button class="btn pri" data-launch="agent-start" id="agentStart">백그라운드 감시 시작</button>
-        <button class="btn" data-launch="agent-stop" id="agentStop">중지</button>
+        <button class="btn" data-launch="agent-stop" id="agentStop">멈추기</button>
       </div>
       <p class="msg" id="watchEnv"></p>
       <label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="autoWatch"> Figma AI Run을 실행할 때 백그라운드 감시를 자동으로 시작(CLI 방법을 고른 PC만)</label>
@@ -339,7 +339,7 @@ a{color:var(--accent)}
 
   <div class="end">
     <button class="btn" id="reset">처음부터 다시</button>
-    <button class="btn pri" id="finish">Workbench로 이동</button>
+    <button class="btn" id="finish">Workbench로 이동</button>
   </div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -364,6 +364,7 @@ a{color:var(--accent)}
     $(id).open = true;
     var i = steps.indexOf(id);
     $('prevStep').disabled = i <= 0; $('nextStep').disabled = i < 0 || i >= steps.length - 1;
+    var last = i >= steps.length - 1; $('nextStep').classList.toggle('pri', !last); $('finish').classList.toggle('pri', last);   // 채운 버튼은 한 화면에 하나(2026-12-15)
     if (scroll && wide.matches) { var top = $('steps').getBoundingClientRect().top; if (top < 60) window.scrollBy(0, top - 60); }
   }
 
@@ -514,7 +515,7 @@ a{color:var(--accent)}
       ag.alive ? (ag.status === 'login' || ag.status === 'figma' ? ['bad', ag.msg || '로그인이 필요합니다: 「Claude 로그인 · Figma 연결」을 눌러 /login · /mcp를 진행하세요.'] :
         ag.status === 'limit' ? ['wait', '백그라운드 감시: ' + (ag.msg || 'Claude 사용 한도에 걸려 쉬는 중')] :
         ag.status === 'error' ? ['bad', '백그라운드 감시: ' + (ag.msg || '오류')] :
-        ['ok', '✓ 백그라운드 감시 중 (창 없음) — ' + (ag.msg || '') + ' · ' + ago(ag.sec)]) :
+        ['ok', '✓ 백그라운드 감시 중 (창 없음) - ' + (ag.msg || '') + ' · ' + ago(ag.sec)]) :
       ag.status === 'error' && ag.msg ? ['bad', '백그라운드 감시가 오류로 꺼졌습니다: ' + ag.msg] :
       ag.status === 'stopped' ? [off, '백그라운드 감시가 중지되어 있습니다.' + (off === 'bad' ? ' 요청이 처리되지 않습니다.' : '') + ''] :
       ag.sec != null ? [off, '백그라운드 감시가 꺼져 있습니다.' + (off === 'bad' ? ' 요청이 처리되지 않습니다.' : '') + ' (마지막: ' + ago(ag.sec) + ')'] : [off, '백그라운드 감시가 꺼져 있습니다. 처음이면 1 → 2 순서로 진행하세요.']);
@@ -556,7 +557,7 @@ a{color:var(--accent)}
     return fetch(API + '/launch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function(r){ return r.json(); })
       .then(function(d){ toast(d.error ? d.error : DONE[app]); setTimeout(load, 800); return !d.error; })
-      .catch(function(){ toast('서버에 연결할 수 없습니다.'); return false; });
+      .catch(function(){ toast('서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.'); return false; });
   }
   /* 처음 연 PC: Claude · Figma 실행, 깃(없으면 설치 · 있으면 깃허브 연결)을 한 번에 시작한다 */
   function auto(){
@@ -604,14 +605,14 @@ a{color:var(--accent)}
   $('figSave').onclick = function(){
     var v = $('figUrl').value.trim();
     if (!parseFig(v)) { S.state.figmaUrl = v; renderFig(); $('figUrl').focus(); return; }
-    /* figmaUrlWas: 이 화면이 알던 지금 링크 — 그사이 다른 곳(Workbench 작업 페이지 바꾸기 · Claude)에서 바뀌었으면 서버가 거절한다 */
+    /* figmaUrlWas: 이 화면이 알던 지금 링크 - 그사이 다른 곳(Workbench 작업 페이지 바꾸기 · Claude)에서 바뀌었으면 서버가 거절한다 */
     var was = S.figShown != null ? S.figShown : (S.state.figmaUrl || '');
     save({ figmaUrl: v, figmaUrlWas: was }).then(function(){ S.figShown = v; toast('링크를 저장했습니다.'); }, function(x){ WB.alert(x.message); $('figUrl').value = ''; S.figShown = null; load(); });
   };
   $('figUrl').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('figSave').click(); });
   $('finish').onclick = function(){ save({ done: true }).then(function(){ location.href = 'Figma_Workbench.html'; }, function(){ location.href = 'Figma_Workbench.html'; }); };
   $('reset').onclick = function(){
-    WB.confirm('시작 안내를 처음으로 되돌릴까요?\n이 PC의 진행 상태(' + (window.WB_ME && WB_ME.user ? '' : '작업자 이름 · ') + '작업 링크 · 체크)가 지워집니다.', { ok: '되돌리기', danger: true }).then(function(ok){
+    WB.confirm('시작 안내를 처음으로 되돌릴까요?\n이 PC의 진행 상태(' + (window.WB_ME && WB_ME.user ? '' : '작업자 이름 · ') + '작업 링크 · 체크)가 지워집니다.', { ok: '처음으로 되돌리기', danger: true }).then(function(ok){
       if (!ok) return;
       /* 2026-12-04: 로그인한 PC는 이름 칸이 잠겨(appnav) 다시 넣을 수 없으니 계정 이름은 남긴다 */
       var keep = window.WB_ME && WB_ME.user ? String(WB_ME.user.name || '') : '';
@@ -649,8 +650,8 @@ a{color:var(--accent)}
     var u = d.user || {};
     $('tokMsg').innerHTML = on ? '연결됨 · <b>' + esc(u.handle || '') + '</b>' + (u.email ? ' (' + esc(u.email) + ')' : '') + ' · 토큰 …' + esc(d.last4) +
       (d.expires ? '<br>만료 ' + d.days + '일 · 만료일 <b>' + esc(d.expires) + '</b> · <b' + (dead || left === 0 ? ' style="color:var(--red)"' : soon ? ' style="color:var(--warn)"' : '') + '>' + dd + '</b>' +
-        (dead ? '' : left === 0 ? ' 오늘 만료됩니다' : soon ? ' 곧 만료됩니다 — 새 토큰을 만들어 두세요' : '') : '') +
-      (dead ? '<br><b style="color:var(--red)">만료됨' + (d.deadAt ? ' — Figma가 이 토큰을 거부했습니다(' + esc(String(d.deadAt).slice(0, 16).replace('T', ' ')) + ')' : '') + '. 새 토큰을 만들어 다시 넣어 주세요.</b>' : '') +
+        (dead ? '' : left === 0 ? ' 오늘 만료됩니다' : soon ? ' 곧 만료됩니다 - 새 토큰을 만들어 두세요' : '') : '') +
+      (dead ? '<br><b style="color:var(--red)">만료됨' + (d.deadAt ? ' - Figma가 이 토큰을 거부했습니다(' + esc(String(d.deadAt).slice(0, 16).replace('T', ' ')) + ')' : '') + '. 새 토큰을 만들어 다시 넣어 주세요.</b>' : '') +
       '<br>Claude가 Workbench 요청을 끝내면 고친 화면을 서버가 이 토큰으로 다시 캡처합니다.'
       : '토큰이 없습니다. 없어도 지금처럼 Figma 플러그인 · Claude가 캡처합니다.';
   }
@@ -662,7 +663,7 @@ a{color:var(--accent)}
       .catch(function(e){ $('tokMsg').textContent = '저장하지 못했습니다: ' + e.message; }).then(function(){ b.disabled = false; });
   };
   $('tokCheck').onclick = function(){ tokPost({ action: 'check' }).then(function(d){ toast('Figma 연결 정상 · ' + ((d.user && d.user.handle) || '')); }).catch(function(e){ $('tokMsg').textContent = '연결 확인 실패: ' + e.message; }); };
-  $('tokDel').onclick = function(){ WB.confirm('이 PC에 저장한 Figma 토큰을 지울까요?', { ok: '지우기', danger: true }).then(function(ok){ if (ok) tokPost({ action: 'clear' }).then(function(){ toast('Figma 토큰을 지웠습니다'); return tokLoad(); }).catch(function(e){ WB.alert(e.message); }); }); };
+  $('tokDel').onclick = function(){ WB.confirm('이 PC에 저장한 Figma 토큰을 지울까요?', { ok: '토큰 지우기', cancel: '그대로 두기', danger: true }).then(function(ok){ if (ok) tokPost({ action: 'clear' }).then(function(){ toast('Figma 토큰을 지웠습니다'); return tokLoad(); }).catch(function(e){ WB.alert(e.message); }); }); };
   $('tokExpDays').onchange = function(){ tokPost({ action: 'days', days: +this.value }).then(function(){ toast('만료 기간을 바꿨습니다'); return tokLoad(); }).catch(function(e){ WB.alert(e.message); }); };
   tokLoad();
 

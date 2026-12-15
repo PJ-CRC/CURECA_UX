@@ -43,7 +43,7 @@
 
   /* ── 시작 안내 6단계: 단계 이름과 완료 기준(시작 안내 화면 · 상단 메뉴 「시작 안내」 경고가 함께 쓴다) ──
      d = GET /api/setup 응답 {state, env} → 단계마다 true(완료) · false */
-  /* 2026-11-13 8단계 → 6단계: 4 Figma 연결 = 플러그인 또는 토큰, 5 Claude 연결 = 앱(Code 탭 대화로 감시) 또는 CLI(백그라운드) — 둘 중 하나면 완료 */
+  /* 2026-11-13 8단계 → 6단계: 4 Figma 연결 = 플러그인 또는 토큰, 5 Claude 연결 = 앱(Code 탭 대화로 감시) 또는 CLI(백그라운드) - 둘 중 하나면 완료 */
   WB.SETUP_STEPS = ['작업자 이름', 'Figma 로그인', '작업할 Figma 링크', 'Figma 연결(플러그인 또는 토큰)', 'Claude 연결(앱 또는 CLI)', '변경 이력 공유(깃허브)'];   // 2026-12-04 메뉴 「변경 이력」과 같은 이름
   WB.setupDone = function(d){
     var s = (d && d.state) || {}, e = (d && d.env) || {}, c = s.checks || {}, ag = e.agent || {};
@@ -160,11 +160,11 @@
   WB.prompt = function(msg, value, o){ o = Object.assign({}, o || {}); o.value = value; return dlgOpen('prompt', msg, o); };
 
   /* ── Claude 모델 · 노력 고르기(2026-11-24, Claude 앱 모델 메뉴와 같은 모양) ──
-     요청을 입력하는 곳마다 버튼 하나(<span data-wbm></span> → 「Opus 5.5 · 중간 ⌄」). 누르면 위(자리 없으면 아래)로 메뉴: 모델 목록(고른 것 ✓, 나머지는 숫자 — 숫자 키로도 고름),
+     요청을 입력하는 곳마다 버튼 하나(<span data-wbm></span> → 「Opus 5.5 · 중간 ⌄」). 누르면 위(자리 없으면 아래)로 메뉴: 모델 목록(고른 것 ✓, 나머지는 숫자 - 숫자 키로도 고름),
      「노력 ›」을 누르면 옆에 노력 목록(낮음 · 중간 추천 · 높음 · 엑스트라 · 최대). 고른 값은 이 브라우저에 하나씩 기억하고(모든 버튼이 같이 바뀜),
      Claude가 처리하는 요청 · 작업을 새로 만들 때(POST /api/requests · /api/jobs, action 'add') 본문에 model · effort로 붙는다(아래 fetch 감싸기).
      model 빈 값 = 기본(Opus). Fable은 사용 크레딧이 따로 있어야 해서 뺐다. 백그라운드 감시가 그 모델 · 노력(CLI --model · --effort)으로 처리한다(agent.js).
-     이름(버전)은 여기 한 곳에서만 고친다 — 모델 값은 CLI 별칭이라 새 판이 나오면 별칭이 그 판을 가리킨다 */
+     이름(버전)은 여기 한 곳에서만 고친다 - 모델 값은 CLI 별칭이라 새 판이 나오면 별칭이 그 판을 가리킨다 */
   WB.MODELS = [{ v: '', n: 'Opus 5.5' }, { v: 'sonnet', n: 'Sonnet 5.5' }, { v: 'haiku', n: 'Haiku 5.5' }];
   WB.EFFORTS = [{ v: 'low', n: '낮음' }, { v: 'medium', n: '중간', tag: '추천' }, { v: 'high', n: '높음' }, { v: 'xhigh', n: '엑스트라' }, { v: 'max', n: '최대', tag: '3.5× 이상 사용량', tagKind: 'warn' }];
   var PICK = { model: { key: 'wb.model', list: WB.MODELS, def: '' }, effort: { key: 'wb.effort', list: WB.EFFORTS, def: 'medium' } };
@@ -190,7 +190,7 @@
   var CSS = '.wbm-btn.wbm-btn.wbm-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink,#14171c);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}' +
     '.wbm-btn.wbm-btn.wbm-btn:hover,.wbm-btn.wbm-btn.wbm-btn[aria-expanded="true"]{background:var(--surface-2,#f2f3f5)}' +
     '.wbm-btn:focus-visible{outline:2px solid var(--accent,#2747d8);outline-offset:1px}' +
-    // 페이지의 넓은 규칙(예: UX 문서 `.ask-act span{overflow:hidden;text-overflow:ellipsis}`)이 버튼 안 글자를 자르지 않게 — 선택자를 겹쳐 더 세게
+    // 페이지의 넓은 규칙(예: UX 문서 `.ask-act span{overflow:hidden;text-overflow:ellipsis}`)이 버튼 안 글자를 자르지 않게 - 선택자를 겹쳐 더 세게
     '[data-wbm][data-wbm]{display:inline-flex;align-items:center;overflow:visible;text-overflow:clip;min-height:0;line-height:normal;white-space:nowrap;flex:none;max-width:none;width:auto}' +
     '.wbm-btn.wbm-btn span{flex:none;overflow:visible;text-overflow:clip;min-height:0;max-width:none;width:auto;line-height:normal;font-size:inherit;color:inherit;text-align:left;white-space:nowrap}' +
     '.wbm-btn.wbm-btn .wbm-e{color:var(--muted,#5b6270)}' +
@@ -277,7 +277,7 @@
   });
   window.addEventListener('resize', function(){ closeMenus(false); });
   window.addEventListener('scroll', function(e){ if (menu && !(menu.contains(e.target) || (sub && sub.contains(e.target)))) closeMenus(false); }, true);
-  // 화면에 <span data-wbm></span>만 두면 버튼이 들어간다 — 나중에 그린 곳도(MutationObserver)
+  // 화면에 <span data-wbm></span>만 두면 버튼이 들어간다 - 나중에 그린 곳도(MutationObserver)
   function fillPicks(root){ Array.prototype.forEach.call((root || document).querySelectorAll('[data-wbm]'), function(el){ if (!el.querySelector('.wbm-btn')) el.innerHTML = WB.modelPick(); }); }
   WB.fillModelPicks = fillPicks;
   function watchPicks(){ fillPicks(); try { new MutationObserver(function(ms){ for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { fillPicks(); return; } }).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
