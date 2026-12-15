@@ -1,0 +1,22 @@
+{
+  "id": "20261215-174312-brex-gram-2",
+  "at": "2026-12-15T17:43:12+09:00",
+  "pc": "BREX_GRAM_2",
+  "pcSlug": "brex-gram-2",
+  "user": "하승현",
+  "os": "windows",
+  "version": "0.42.0",
+  "team": "cureca",
+  "from": "J889",
+  "title": "언어셋 원본(db/*.md) → 엑셀 뽑기 도구 만들기 (README 「엑셀로 뽑기」 · todo 5-3)",
+  "problem": "J889에서 언어셋 원본을 첨부 엑셀(v0.06 양식) 모양으로 뽑아 달라는 요청을 받았다. 배포본 PC라 tools/에 도구를 둘 수 없어 workbench/tmp/j889/export.js(임시 스크립트, 첨부 xlsx를 틀로 써서 시트 XML만 바꿔 씀)로 만들었다.",
+  "fix": "workbench/tmp/j889/export.js · lib.js · cmp.js를 참고해 tools/ 또는 node/sheetbook/에 정식 도구로 둔다: 공통 A ~ E 시트(뒤에 Language ID · 검증 상태 칸), 목록 시트(뒤에 검증 상태 칸, A열 = 기준 버전 뒤 항목 이력의 추가 · 변경 · 변경 (ID 변경) · 삭제와 날짜, English 기존/수정 ver.), 틀 엑셀은 source/의 최신 버전. 결과 자리(language-set/export/)와 README 「엑셀로 뽑기」 「구성」 표도 함께 고친다.",
+  "files": [
+    ".history/guides/language-set/README.md",
+    "node/sheetbook/"
+  ],
+  "status": "열림",
+  "reply": "",
+  "doneAt": "",
+  "doneBy": ""
+}
