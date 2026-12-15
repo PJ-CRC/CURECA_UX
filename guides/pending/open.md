@@ -98,7 +98,6 @@
 | LI-TSS-DXI-08-R01 | Material Setup | Buffer Cartridge Cap Refill (LI-TSS-DXI-08) | 점검 발견 | 1-1 "디폴트 : 활성화"와 "활성화 조건 : 아래 정의 중 한 개 이상 만족 시" | 디폴트 비활성, 조건 충족 시 활성으로 정리 | 디스크립션 | 대기 (확인 필요) |
 | LI-TSS-DXI-08-R02 | Material Setup | Buffer Cartridge Cap Refill (LI-TSS-DXI-08) | 점검 발견 | 활성화 조건 "FEM 장비 내부에서 Cap 흡착 시, Cap이 없을 경우" | FEM = Flexible Extraction Module인지. 장비가 Cap 없음을 L-IOS에 알려 주는지 확인 | 디스크립션 1-1 | 대기 (확인 필요) |
 | LI-TSS-DXI-08-R03 | Material Setup | Buffer Cartridge Cap Refill (LI-TSS-DXI-08) | 점검 발견 | 닫기 버튼 없음 | Popup 닫기 정의 | 화면 글자 | 대기 (확인 필요) |
-| LI-TSS-DXI-08-R04 | Material Setup | Buffer Cartridge Cap Refill (LI-TSS-DXI-08) | 점검 발견 | 버튼 "Confirm refill", 안내 문구 "[Confirm Refill]" | 대소문자 통일 | 화면 글자 | 대기 |
 | LI-TSS-DXI-08-R05 | Material Setup | Buffer Cartridge Cap Refill (LI-TSS-DXI-08) | 기준 자료 변경 | "five Spare Caps" | Buffer Cartridge Cap 5 ea (1 set) — 품목 표에 없음 | LI-TSS-DXI-02 세부 정의, `glossary/consumables.csv` | 대기 (확인 필요) |
 | LI-TSS-DXI-08-R06 | Material Setup | Buffer Cartridge Cap Refill (LI-TSS-DXI-08) | 기준 자료 변경 | "모듈", "모듈 인덱스" | Module, Module index | `glossary/terms.csv` | 대기 |
 | LI-TSS-DXI-08-R07 | Material Setup | Buffer Cartridge Cap Refill (LI-TSS-DXI-08) | 논의 결정 | 메뉴 이탈 컨펌이 디스크립션에 없음 (공통이라 빠짐) | 디스크립션에 넣음: [Done] 전에 메뉴를 벗어나면 MS_Confirm_024 "Leave without saving?"를 보여 줌. Leave를 고르면 변경 예정 사항을 모두 버리고 나감. 화면을 그릴 때 기본으로 넣음 | `alert/alert-catalog-ms.csv` MS_Confirm_024, 2026-11-03 사용자 답변 (MS5) | 대기 |
@@ -109,7 +108,7 @@
 | LI-TSS-DXI-09-R04 | Material Setup | Tub Cap Refill (LI-TSS-DXI-09) | 기준 자료 변경 | 3 "‘재사용 가능 조건 = Y’" 정의가 없음 | 재사용 가능 조건(Tub 최대 사용 횟수 등) 정의 위치 | `glossary/consumables.csv` 최대 사용 횟수, RGE-02 "Cap needed" | 대기 (확인 필요) |
 | LI-TSS-DXI-09-R05 | Material Setup | Tub Cap Refill (LI-TSS-DXI-09) | 논의 결정 | 1F에 LB Tub, Tub Frame (1F는 빈 Tray 반환 전용 floor) | 디스크립션에 넣음: Tub는 어느 floor에 있든(1F 반환용 Tray에 돌아온 Tub 포함) 모두 Cap 보충 목록에 나옴. 화면 예시의 1F 줄은 그대로 둠 | 2026-11-03 사용자 답변 (MS1-a) | 대기 |
 | LI-TSS-DXI-09-R06 | Material Setup | Tub Cap Refill (LI-TSS-DXI-09) | 점검 발견 | 위치 구분자 "6F l E1" (소문자 l) | "6F / E1" 또는 "6F > E1" 등 구분자 정함 | 화면 글자 | 대기 |
-| LI-TSS-DXI-09-R07 | Material Setup | Tub Cap Refill (LI-TSS-DXI-09) | 점검 발견 | "Spare caps" (DXI-08은 v2.1.14에 "Spare Caps"로 바꿈), 버튼 "Confirm refill" / 문구 "[Confirm Refill]" | 대소문자 통일 | LI-TSS-DXI-08 버전 메모 | 대기 |
+| LI-TSS-DXI-09-R07 | Material Setup | Tub Cap Refill (LI-TSS-DXI-09) | 점검 발견 | "Spare caps" (DXI-08은 v2.1.14에 "Spare Caps"로 바꿈) | 대소문자 통일 | DS-0016 (버튼 · 안내 문구는 Confirm으로 바뀌어 뺌), LI-TSS-DXI-08 버전 메모 | 대기 |
 | LI-TSS-DXI-09-R08 | Material Setup | Tub Cap Refill (LI-TSS-DXI-09) | 점검 발견 | 4대 이상 Case Chip "(3)"이 두 번 | (4) | 오타 | 대기 |
 | LI-TSS-DXI-09-R09 | Material Setup | Tub Cap Refill (LI-TSS-DXI-09) | 점검 발견 | 닫기 버튼 없음. 1 디폴트 Chip 외 다른 Chip 선택 동작 정의 없음 | Popup 닫기, Chip 선택 시 목록 갱신 정의 | 화면 글자 | 대기 (확인 필요) |
 | LI-TSS-DXI-09-R10 | Material Setup | Tub Cap Refill (LI-TSS-DXI-09) | 기준 자료 변경 | "모듈", "Tub명" | Module, Tub 이름 | `glossary/terms.csv` | 대기 |
