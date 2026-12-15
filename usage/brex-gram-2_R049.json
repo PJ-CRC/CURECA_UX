@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R049",
+  "kind": "request",
+  "reqId": "R049",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-15T13:59:57+09:00",
+  "from": "2026-12-15T13:58:59+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting_tobe(완료) - 대조완료",
+  "frame": "",
+  "nodeId": "",
+  "text": "이거 다른 프로젝트에서 이어서 진행해야 하는데 어떻게 전달하면 되는데?",
+  "models": {
+    "claude-opus-5-5": 9
+  },
+  "calls": 9,
+  "input": 17,
+  "cacheWrite": 48621,
+  "cacheRead": 463661,
+  "output": 5521,
+  "total": 517820,
+  "usd": 0.5922,
+  "status": "완료",
+  "workMin": 0.9,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
