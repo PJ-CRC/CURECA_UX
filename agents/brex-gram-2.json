@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-15T11:20:21+09:00",
+  "reportAt": "2026-12-15T11:21:21+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "마지막 처리: JOBS J334 · 컨텍스트 28%",
-  "statusAt": "2026-12-15T11:20:13+09:00",
+  "statusAt": "2026-12-15T11:21:19+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -744,15 +744,7 @@
       "end": "2026-12-08T11:26:44+09:00",
       "ok": true,
       "sec": 175
-    },
-    {
-      "at": "2026-12-08T11:20:24+09:00",
-      "what": "PENDING R003 · 강도 medium",
-      "resume": false,
-      "end": "2026-12-08T11:22:32+09:00",
-      "ok": true,
-      "sec": 127
     }
   ],
-  "watcherAt": "2026-12-15T11:20:05+09:00"
+  "watcherAt": "2026-12-15T11:21:11+09:00"
 }
