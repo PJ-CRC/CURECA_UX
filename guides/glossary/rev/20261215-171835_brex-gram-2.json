@@ -1,0 +1,13 @@
+{
+  "rev": "20261215-171835_brex-gram-2",
+  "by": "Claude",
+  "reqBy": "하승현",
+  "at": "2026-12-15T17:18:35+09:00",
+  "note": "terms.csv: 상태값 표준어 「폐기함/폐액통 상태」 → 「Waste Bin/Bottle 상태」 (고유명사 미번역)",
+  "base": "20261204-172422_daye",
+  "pc": "BREX_GRAM_2",
+  "req": "terms.csv: J212 이어서 - Q1: Waste Bin/Bottle은 미번역 및 고유명사이므로 한국어 번역은 「Waste Bin/Bottle 상태」로 됨. /   답변이 안됐으면 다시 말해.",
+  "jobId": "J881",
+  "file": "terms.csv",
+  "orig": true
+}
