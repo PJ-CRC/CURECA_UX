@@ -58,7 +58,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
     - <span style="color:red">그 Sample의 Run에 쓰인 Protocol 이름</span>
     - <span style="color:red">Run 준비의 Check Test Protocol 단계에서 고른 Protocol</span>
     - <span style="color:red">그 단계가 없었으면(Policy Setting의 Allow Protocol Changes Before Test가 Off이거나 Quick Start로 Run) Protocol Setting에서 Apply한 Protocol</span>
-  - <span style="color:red">Modified By</span>
+  - <span style="color:red">Modified by</span>
     - 상위 <span style="color:red">Protocol</span> 정보를 최종으로 편집한 사용자 ID 정보
   - Modified Date/Time
     - 상위 <span style="color:red">Protocol</span> 정보를 최종으로 편집 후 저장한 일시 정보
@@ -103,7 +103,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=55
 | Protocol Info | 화면 제목 | LID-SPT-042 |
 | Pre-Treatment Protocol | 화면 1 | LID-STN-002 |
 | Extraction Protocol | 화면 1 | LID-STN-003 |
-| Modified By | 화면 2 | LID-STN-009 |
+| Modified by | 화면 2 | LID-STN-009 |
 | Modified Date/Time | 화면 2 | LID-STN-010 |
 | Standby State Setting Conditions | 화면 3 | LID-STN-043 |
 | Operation Conditions | 화면 3 | LID-STN-062 |

@@ -71,7 +71,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - 그 외 : 사용자가 Protocol 생성 시 입력한 Protocol 이름 정보
 - Usage
   - 사용자가 Applied 설정한 Protocol 노출
-- Modified By
+- Modified by
   - 해당 Protocol의 세부 데이터를 최종으로 수정한 사용자 ID 정보
 - Modified Date/Time
   - 해당 Protocol의 세부 데이터가 최종으로 수정된 일시 정보
@@ -154,7 +154,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Please load any additional consumables resulting from the protocol change into the trolley. | 화면 2-2 | LID-RUN-026 |
 | Protocol Name | 화면 2-1 · 3-1 | LID-STN-007 |
 | Usage | 화면 2-1 · 3-1 | LID-STN-008 |
-| Modified By | 화면 2-1 · 3-1 | LID-STN-009 |
+| Modified by | 화면 2-1 · 3-1 | LID-STN-009 |
 | Modified Date/Time | 화면 2-1 · 3-1 | LID-STN-010 |
 | Seegene Protocol | 화면 2-1 · 3-1 (Protocol Name 첫 행) | LID-RUN-065 |
 | SG protocol | 화면 2-1 · 3-1 (라벨) | LID-STN-013 |

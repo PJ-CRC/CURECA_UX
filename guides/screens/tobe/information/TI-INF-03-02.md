@@ -74,7 +74,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - Batch ID
   - Batch 고유 식별자 정보 노출
   - Test Status 메뉴의 Batch Card 내 ID와 동일 정보
-- Run By
+- Run by
   - 해당 Batch를 실행한 사용자의 User ID
   - <span style="color:red">Run 또는 Quick Start에서</span> [Run Start]를 실행한 계정
 - Start Date/Time
@@ -272,7 +272,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Universal PCR | 화면 1-3 · 화면 3-2 · 화면 3-3 · 화면 4-3 | LID-EVT-053 |
 | Run Summary | 화면 2 | LID-INF-028 |
 | Batch ID | 화면 2-1 | LID-INF-023 |
-| Run By | 화면 2-1 | LID-INF-024 |
+| Run by | 화면 2-1 | LID-INF-024 |
 | Start Date/Time | 화면 2-1 | LID-TMG-004 |
 | End Date/Time | 화면 2-1 | LID-TMG-005 |
 | Samples (Total / Processed) | 화면 2-1 | LID-INF-030 |
