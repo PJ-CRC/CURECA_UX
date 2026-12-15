@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261215-174926",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T17:49:26+09:00",
+  "from": "2026-12-15T17:38:30+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "개발사 전달 · 화면 표기 글자 변경 내역에 추가해야되는 부분이 있어 TI-STA-04-01> Test Cost에 Product/Sample T…",
+  "turns": 4,
+  "models": {
+    "claude-opus-5-5": 25
+  },
+  "calls": 25,
+  "input": 56,
+  "cacheWrite": 143183,
+  "cacheRead": 7278951,
+  "output": 13036,
+  "total": 7435226,
+  "usd": 2.8622
+}
