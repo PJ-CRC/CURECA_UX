@@ -2,11 +2,11 @@
   "id": "brex-gram-2_R046",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-15T13:40:09+09:00",
+  "status": "대기",
+  "at": "2026-12-15T13:40:39+09:00",
   "createdAt": "2026-12-15T13:30:26+09:00",
   "by": "하승현",
-  "doneBy": "Claude",
+  "doneBy": "하승현",
   "pc": "BREX_GRAM_2",
   "reqId": "R046",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,59 +18,13 @@
   "type": "요청",
   "layout": "",
   "text": "기존 수정사항도 함께 공유할게.\n\nTI-STN-03-02-02-V Plate 7에 'Not used'가 아니라 'Not use'로 유지해.\n그리고 R044 기준대로 L-IOS 표에도 추가해 줘.\n아래 링크에서 UI 확인할 수 있어.\nL-ios UI 링크 : https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=6768-11973&t=cVqayD50HF9kKR6B-4",
-  "note": "Q1 답(Protocol Setting 확정 글자를 되돌림)을 받았습니다. 그런데 답에 `Not use`와 `Not Use`가 함께 적혀 있어, 대소문자를 정해야 언어셋 · 전달 내역 · 화면을 고칠 수 있습니다.\n\n**[이어서 할 일]** (답을 받으면 한 번에)\n- 전달 내역 T 표 Plate 7 Action 줄 고침: `Not use`면 줄을 지우고, `Not Use`면 `Not use → Not Use` 대소문자 변경으로 둠. L 표에도 같은 기준으로 Plate 5 · 7 Action 줄\n- Protocol Setting 언어셋: LID-MAS-472 ref 줄 빼고 `Not use`(또는 `Not Use`) 줄로 되돌림, 항목 이력 남김 (Material Setup의 `Not Used`는 그대로)\n- TI-STN-03-01-02-01-V Process Setting 온도 단위는 괄호 없는 `ºC` 유지: 전달 내역 T 표 `ºC → (ºC)`(V) 줄 지움, 언어셋 LID-STN-502 `(ºC)`에서 V 화면 뺌\n- Tobe 화면(V · M · L Plate 5 · 7 Action, V 온도 단위)은 작업규칙대로 화면설계 요청 글을 만들어 드림\n\n이번에는 아무것도 고치지 않았습니다.\n\n규칙 점검: 확정 글자가 둘로 읽혀 만들어 쓰지 않고 물음 (헌법 7조)\n작업 기준: basis 2026-12-15 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Protocol Setting Plate Action 「안 씀」 글자의 대소문자를 어느 쪽으로 할까요?\n  - Not use (2.1 2차 UI · 예전 언어셋 그대로)\n      고르면: 개발 글자와 같아 전달 내역 T 표 줄을 지웁니다. 언어셋은 LID-STN-056 Not use를 되살립니다.\n  - Not Use (선택지 첫 글자 대문자)\n      고르면: 전달 내역 T 표를 Not use → Not Use 대소문자 변경으로 고치고, 언어셋은 Not Use 줄로 둡니다.\n  앞 답에 「Not use로 되돌림」과 「Not Use로 되돌림」이 함께 적혀 있습니다. 같은 드롭다운의 Not Used는 12-03에 공통 글자 규칙으로 첫 글자를 대문자로 바꾼 적이 있습니다.\n  근거: LID-STN-056 · LID-COM-TRM-202 · LID-MAS-472 · 언어셋 이력 2026-12-03 (표기 규칙)\nQ2 L-IOS Protocol Details(Process Setting) 온도 단위도 괄호 없이 ºC로 둘까요?\n\n| 화면 | 2.1 2차 UI | 지금 Tobe |\n| --- | --- | --- |\n| TI-STN-03-01-02-01-V (답 받음) | 50 ºC | 50 (ºC) → ºC 유지 |\n| TI-STN-03-01-02-01-M (입력 칸 뒤) | (없음) | (ºC) |\n| LI-STN-03-01-02-01 | 50 ºC | 50 (ºC) |\n\n  - L도 ºC (T View와 같게) (추천, L 화면은 T View처럼 보기 전용이고 UI도 같음)\n      고르면: 전달 내역 L 표 `ºC → (ºC)` 줄을 지웁니다. M은 (ºC) 그대로.\n  - L은 (ºC) 그대로\n      고르면: L 표 줄을 그대로 둡니다.\n  앞 차례 L 표에 `ºC → (ºC)` 줄을 넣었는데, 답은 T View 화면만 적혀 있습니다.\n  근거: LID-STN-502 · R046 L 표",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "free": true,
-    "items": [
-      {
-        "no": "Q1",
-        "q": "Protocol Setting Plate Action 「안 씀」 글자의 대소문자를 어느 쪽으로 할까요?",
-        "options": [
-          {
-            "t": "Not use (2.1 2차 UI · 예전 언어셋 그대로)",
-            "rec": false,
-            "why": "",
-            "then": "개발 글자와 같아 전달 내역 T 표 줄을 지웁니다. 언어셋은 LID-STN-056 Not use를 되살립니다."
-          },
-          {
-            "t": "Not Use (선택지 첫 글자 대문자)",
-            "rec": false,
-            "why": "",
-            "then": "전달 내역 T 표를 Not use → Not Use 대소문자 변경으로 고치고, 언어셋은 Not Use 줄로 둡니다."
-          }
-        ],
-        "note": "앞 답에 「Not use로 되돌림」과 「Not Use로 되돌림」이 함께 적혀 있습니다. 같은 드롭다운의 Not Used는 12-03에 공통 글자 규칙으로 첫 글자를 대문자로 바꾼 적이 있습니다.",
-        "basis": "LID-STN-056 · LID-COM-TRM-202 · LID-MAS-472 · 언어셋 이력 2026-12-03 (표기 규칙)"
-      },
-      {
-        "no": "Q2",
-        "q": "L-IOS Protocol Details(Process Setting) 온도 단위도 괄호 없이 ºC로 둘까요?",
-        "table": "| 화면 | 2.1 2차 UI | 지금 Tobe |\n| --- | --- | --- |\n| TI-STN-03-01-02-01-V (답 받음) | 50 ºC | 50 (ºC) → ºC 유지 |\n| TI-STN-03-01-02-01-M (입력 칸 뒤) | (없음) | (ºC) |\n| LI-STN-03-01-02-01 | 50 ºC | 50 (ºC) |",
-        "options": [
-          {
-            "t": "L도 ºC (T View와 같게)",
-            "rec": true,
-            "why": "L 화면은 T View처럼 보기 전용이고 UI도 같음",
-            "then": "전달 내역 L 표 `ºC → (ºC)` 줄을 지웁니다. M은 (ºC) 그대로."
-          },
-          {
-            "t": "L은 (ºC) 그대로",
-            "rec": false,
-            "why": "",
-            "then": "L 표 줄을 그대로 둡니다."
-          }
-        ],
-        "note": "앞 차례 L 표에 `ºC → (ºC)` 줄을 넣었는데, 답은 T View 화면만 적혀 있습니다.",
-        "basis": "LID-STN-502 · R046 L 표"
-      }
-    ],
-    "q": "Q1 ~ Q2에 답해 주세요"
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-15T13:36:35+09:00",
@@ -83,6 +37,12 @@
       "by": "하승현",
       "q": "Q1에 답해 주세요",
       "text": "Q1: Protocol Setting 확정 글자를 Not use로 되돌림 (전달 내역 + 언어셋 + Tobe 화면)\nProtocol Setting 확정 글자를 Not Use로 되돌림 (전달 내역 + 언어셋 + Tobe 화면)\n그리고 [TI-STN-03-01-02-01-V] 여기 화면에서 Process Setting 영역에 있는 숫자 +'ºC' 항목은 괄호없이 'ºC'만 사용하는 걸로 유지해."
+    },
+    {
+      "at": "2026-12-15T13:40:39+09:00",
+      "by": "하승현",
+      "q": "Q1 ~ Q2에 답해 주세요",
+      "text": "Q1: Not Use (선택지 첫 글자 대문자)\nQ2: L도 ºC (T View와 같게)"
     }
   ],
   "raws": [
@@ -105,8 +65,8 @@
   "work": "",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-15T13:37:11+09:00",
-    "text": "Protocol Setting 말고도 `Not Use` · `Not Used`를 쓰는 곳은 셋(Material Setup · Sample Tracking · 공통 용어)과 정책서 문장입니다. 지금 화면에 `Not Used`로 남아 있는 곳은 Protocol Setting 밖에서는 Material Setup 한 곳뿐입니다.\n\n**[쓰는 곳]** (저장소 언어셋 DB · 화면 MD · 정책서 · 반영 대기 기준, 예전 · 휴지통 문서 뺌)\n\n| 자리 | 지금 글자 | 언어 ID | 상태 |\n| --- | --- | --- | --- |\n| Material Setup · View Trolley Info (LI-TSS-RGE-02) Standard Tube 상태값 | 화면 `Not used` → 언어셋 `Not Used` | LID-MAS-472 (이 ID의 원래 자리) | 반영 대기 LI-TSS-RGE-02-R11 (대기) |\n| Sample Tracking · Samples Protocol Info (TI · LI-SPT-01-03) Plate 5 · 7 Name · Action | 예전 `Not use` → 지금 `N/A` | LID-STN-061 (LID-MAS-472 ref는 12-12 삭제) | 2026-12-12 정다예 대조 확정 (UI 기준) |\n| Sample Tracking · Samples (TI · LI-SPT-01-02) | `Not use` 줄 삭제 | ref LID-STN-056 (12-08 삭제) | 화면에 안 씀 |\n| 공통 용어 | `Not use` (미사용) | LID-COM-TRM-202 | 사용 (설명: Action / 핵산 추출 셋팅 정보) |\n| 정책서 `policy/modules/ht-extraction.md` 28줄 M9600 Plate 배치 | `5 Not Used, 7 Not Used` | - | Plate 이름 글. POL-TST-007은 12-14에 N/A로 고쳤으나 이 줄은 남음 (R035 C1) |\n| Protocol Setting (TI-STN-03-02-02-V · M, LI-STN-03-02-02) Plate 5 · 7 Action · M 드롭다운 첫 선택지 | `Not Used` | ref LID-MAS-472 | R034 Q47 확정 |\n\n- 참고: LID-MAS-472는 Material Setup이 주인인 ID이고 Protocol Setting은 ref로 빌려 씁니다. Protocol Setting만 `Not use`로 되돌려도 Material Setup의 `Not Used`는 그대로 둘 수 있습니다(되돌리면 Protocol은 공통 용어 LID-COM-TRM-202에 걸린 LID-STN-056 `Not use`를 다시 씀).\n- Protocol Setting 밖에서 `Not use`를 지금 화면에 쓰는 곳은 없습니다.\n\n**[L-IOS 표]** 앞 차례에 7줄을 붙였습니다(Plate 5 · 7 Action 줄은 Q1 답 뒤에 T와 같게).\n\n이번에는 아무것도 고치지 않았습니다. Q1을 다시 골라 주세요.\n\n규칙 점검: 작업규칙 「질문 · 자료 찾기」로 저장소에서 찾아 답함. 고친 파일 없음\n작업 기준: basis 2026-12-15 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Extraction Protocol Setting의 Plate 7 Action 「안 씀」 글자를 어디까지 Not use로 둘까요?\n\n| 자리 | 2.1 2차 UI (개발) | 지금 확정 (언어셋 · Tobe) |\n| --- | --- | --- |\n| T Modify Plate 7 Action | Not use | Not Used |\n| T View Plate 7 Action | For. U/D | Not Used |\n| T Plate 5 Action (View · Modify) | For. U/D | Not Used |\n| L Plate 5 · 7 Action | For. U/D | Not Used |\n\n  - 전달 내역만: Not use 그대로 (T 표 Not use → Not Used 줄 지움)\n      고르면: 개발사에는 바꿀 것 없음으로 전달합니다. 언어셋 · Tobe 화면은 Not Used로 남아 개발 글자와 다릅니다.\n  - Protocol Setting 확정 글자를 Not use로 되돌림 (전달 내역 + 언어셋 + Tobe 화면)\n      고르면: T 표 줄을 지우고 Protocol Setting 언어셋을 LID-STN-056 Not use로 되돌립니다(Material Setup의 Not Used는 그대로). Tobe 화면 Plate 5 · 7 Action은 작업규칙대로 화면설계 요청(1단계부터)으로 고칩니다.\n  - View(TI-STN-03-02-02-V) Plate 7만 Not use, 나머지는 Not Used\n      고르면: View Plate 7 줄을 T 표에 따로 두고(For. U/D → Not use), 언어셋 · 화면은 그 자리만 나눕니다.\n  R034에서 Not Used로 확정해 언어셋 · 정책 · 화면에 반영해 두었는데, 이번 요청은 Not use 유지라 전달 문서만 고칠지 확정 글자까지 되돌릴지 정해야 합니다. 요청에 View(-V)라고 적혀 있으나 2.1 2차 UI의 Not use는 Modify 화면에만 있습니다.\n  근거: TI-STN-03-02-02-V · M · LI-STN-03-02-02 · LID-MAS-472 · LID-STN-056 · LID-COM-TRM-202 · R034 Q47 · R044"
+    "at": "2026-12-15T13:40:09+09:00",
+    "text": "Q1 답(Protocol Setting 확정 글자를 되돌림)을 받았습니다. 그런데 답에 `Not use`와 `Not Use`가 함께 적혀 있어, 대소문자를 정해야 언어셋 · 전달 내역 · 화면을 고칠 수 있습니다.\n\n**[이어서 할 일]** (답을 받으면 한 번에)\n- 전달 내역 T 표 Plate 7 Action 줄 고침: `Not use`면 줄을 지우고, `Not Use`면 `Not use → Not Use` 대소문자 변경으로 둠. L 표에도 같은 기준으로 Plate 5 · 7 Action 줄\n- Protocol Setting 언어셋: LID-MAS-472 ref 줄 빼고 `Not use`(또는 `Not Use`) 줄로 되돌림, 항목 이력 남김 (Material Setup의 `Not Used`는 그대로)\n- TI-STN-03-01-02-01-V Process Setting 온도 단위는 괄호 없는 `ºC` 유지: 전달 내역 T 표 `ºC → (ºC)`(V) 줄 지움, 언어셋 LID-STN-502 `(ºC)`에서 V 화면 뺌\n- Tobe 화면(V · M · L Plate 5 · 7 Action, V 온도 단위)은 작업규칙대로 화면설계 요청 글을 만들어 드림\n\n이번에는 아무것도 고치지 않았습니다.\n\n규칙 점검: 확정 글자가 둘로 읽혀 만들어 쓰지 않고 물음 (헌법 7조)\n작업 기준: basis 2026-12-15 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Protocol Setting Plate Action 「안 씀」 글자의 대소문자를 어느 쪽으로 할까요?\n  - Not use (2.1 2차 UI · 예전 언어셋 그대로)\n      고르면: 개발 글자와 같아 전달 내역 T 표 줄을 지웁니다. 언어셋은 LID-STN-056 Not use를 되살립니다.\n  - Not Use (선택지 첫 글자 대문자)\n      고르면: 전달 내역 T 표를 Not use → Not Use 대소문자 변경으로 고치고, 언어셋은 Not Use 줄로 둡니다.\n  앞 답에 「Not use로 되돌림」과 「Not Use로 되돌림」이 함께 적혀 있습니다. 같은 드롭다운의 Not Used는 12-03에 공통 글자 규칙으로 첫 글자를 대문자로 바꾼 적이 있습니다.\n  근거: LID-STN-056 · LID-COM-TRM-202 · LID-MAS-472 · 언어셋 이력 2026-12-03 (표기 규칙)\nQ2 L-IOS Protocol Details(Process Setting) 온도 단위도 괄호 없이 ºC로 둘까요?\n\n| 화면 | 2.1 2차 UI | 지금 Tobe |\n| --- | --- | --- |\n| TI-STN-03-01-02-01-V (답 받음) | 50 ºC | 50 (ºC) → ºC 유지 |\n| TI-STN-03-01-02-01-M (입력 칸 뒤) | (없음) | (ºC) |\n| LI-STN-03-01-02-01 | 50 ºC | 50 (ºC) |\n\n  - L도 ºC (T View와 같게) (추천, L 화면은 T View처럼 보기 전용이고 UI도 같음)\n      고르면: 전달 내역 L 표 `ºC → (ºC)` 줄을 지웁니다. M은 (ºC) 그대로.\n  - L은 (ºC) 그대로\n      고르면: L 표 줄을 그대로 둡니다.\n  앞 차례 L 표에 `ºC → (ºC)` 줄을 넣었는데, 답은 T View 화면만 적혀 있습니다.\n  근거: LID-STN-502 · R046 L 표"
   },
   "uid": "WBAH-R046",
   "case": "",
