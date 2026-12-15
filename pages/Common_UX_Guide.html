@@ -31,15 +31,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Pretendard,-ap
 .gd-lab .gd-by{font-weight:400}
 .gd select{min-width:200px;max-width:280px;height:32px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px}
 #gdApply,.gd-apply{height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-#gdApply:disabled,.gd-apply:disabled{opacity:.4;cursor:default}
-:root[data-theme="dark"] #gdApply,:root[data-theme="dark"] .gd-apply{color:#0f1115}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #gdApply,:root:not([data-theme="light"]) .gd-apply{color:#0f1115}}
+#gdApply:disabled,.gd-apply:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
+:root[data-theme="dark"] #gdApply,:root[data-theme="dark"] .gd-apply{color:var(--on-accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #gdApply,:root:not([data-theme="light"]) .gd-apply{color:var(--on-accent)}}
 .gd-by{color:var(--ink-3);font-size:12.5px;white-space:nowrap}
 .gd-by:empty{display:none}
 .gd-btn{padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
-.gd-btn:disabled{opacity:.5;cursor:default}
-:root[data-theme="dark"] .gd-btn{color:#0f1115}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gd-btn{color:#0f1115}}
+.gd-btn:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
+:root[data-theme="dark"] .gd-btn{color:var(--on-accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gd-btn{color:var(--on-accent)}}
 .gd-jobs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
 .gd-jobs:empty{display:none}
 .gd-st{flex:none;display:inline-block;font-size:12px;font-weight:700;line-height:1.5;padding:0 6px;border-radius:999px;background:var(--surface);color:var(--ink-2)}
@@ -55,8 +55,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Pretendard,-ap
 /* 문서 보기 아래 여백을 줄여 목차 · 상세가 창 높이를 더 쓰게 */
 .app-wrap{padding-bottom:16px}
 .gd-view iframe{display:block;width:100%;height:var(--fit,calc(100vh - var(--nav-h) - 48px));min-height:360px;overflow:hidden;border:0;border-radius:var(--card-r);background:transparent}
-dialog.gd-dlg{border:1px solid var(--line);border-radius:14px;padding:0;width:min(640px,calc(100vw - 32px));background:var(--surface);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.25)}
-dialog.gd-dlg::backdrop{background:rgba(10,12,16,.45)}
+dialog.gd-dlg{border:1px solid var(--line);border-radius:14px;padding:0;width:min(640px,calc(100% - 32px));background:var(--surface);color:var(--ink);box-shadow:0 20px 50px var(--sh-3)}
+dialog.gd-dlg::backdrop{background:var(--scrim)}
 .gd-dlg form{padding:20px 22px}
 .gd-dlg h2,.gd-dlg h3{margin:0 0 4px;font-size:18px}
 .gd-dlg .gd-help{color:var(--ink-2);font-size:13.5px;margin:0 0 14px}
@@ -79,7 +79,7 @@ dialog.gd-dlg::backdrop{background:rgba(10,12,16,.45)}
 .gd-dlg .gd-act{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .gd-dlg .gd-act button{padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .gd-dlg .gd-act button.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
-.gd-dlg .gd-act button:disabled{opacity:.5;cursor:default}
+.gd-dlg .gd-act button:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 /* 참고 파일: 끌어다 놓기 · 눌러서 고르기, 고른 파일 목록(× 빼기) */
 .up-zone{display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;padding:16px;border:1.5px dashed var(--line);border-radius:10px;background:var(--surface-2);text-align:center;cursor:pointer}
 .up-zone b{font-size:13.5px}
@@ -98,7 +98,7 @@ dialog.gd-dlg::backdrop{background:rgba(10,12,16,.45)}
 /* 보기만 가능한 계정(UX 문서 · 쓰기 권한 없음): 만들기 버튼 숨김 */
 html.doc-ro #docNew,html.doc-ro #docImport{display:none!important}
 /* 새 문서 만들기 보류 질문(2026-12-14): 다른 화면과 같은 고르기 카드 */
-.mk-held{margin:0 0 14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--warn,#b7791f) 45%,transparent);border-radius:10px;background:var(--surface)}
+.mk-held{margin:0 0 14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--warn,var(--warn-fill)) 45%,transparent);border-radius:10px;background:var(--surface)}
 .mk-held h3{margin:0 0 6px;font-size:14px}.mk-held .af textarea{width:100%;box-sizing:border-box;min-height:34px;margin-top:8px;resize:vertical;font:inherit}
 html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
 /* 다른 팀 문서 가져오기(v0.13.1): 두 팀 이상 소속일 때만 보인다 */
@@ -151,7 +151,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
 .lg-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;border-bottom:1px solid var(--line)}
 .lg-quick button{min-height:26px;padding:0 10px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink-2);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .lg-quick button:hover{border-color:var(--ink-3);color:var(--ink)}
-.lg-quick button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.lg-quick button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:700}
 .lg-quick button[hidden]{display:none}
 .lg-grp{margin:0}
 .lg-grp>button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 16px;border:0;background:none;color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-align:left}
@@ -187,10 +187,8 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
 .lg-detail .muted{color:var(--ink-3);font-size:13px;margin:0}
 .lg-diff{margin:0;padding:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font:12.5px/1.55 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:420px;overflow:auto}
 .lg-diff div{padding:0 12px;white-space:pre-wrap;word-break:break-word}
-.lg-diff .a{background:#e3f4e8;color:#14532d}.lg-diff .d{background:#fdecea;color:#7f1d1d;text-decoration:line-through;text-decoration-color:rgba(127,29,29,.4)}
+.lg-diff .a{background:var(--add-bg);color:var(--add-ink)}.lg-diff .d{background:var(--del-bg);color:var(--del-ink);text-decoration:line-through;text-decoration-color:currentColor}
 .lg-diff .g{color:var(--ink-3);font-style:italic}
-:root[data-theme="dark"] .lg-diff .a{background:#16301d;color:#a7f3c0}:root[data-theme="dark"] .lg-diff .d{background:#3a1f1e;color:#fecaca}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lg-diff .a{background:#16301d;color:#a7f3c0}:root:not([data-theme="light"]) .lg-diff .d{background:#3a1f1e;color:#fecaca}}
 .lg-chk{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 10px}
 .lg-chk>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--ink-3);margin:0 0 6px}
 .lg-chk>div b{color:var(--ink);font-size:13px}
@@ -411,7 +409,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
            작업 기준이 없으면 맨 위에 「작업 기준 없음」(고를 수 없음)을 둔다.
            목록이 바뀌지 않았으면 다시 그리지 않는다(펼친 선택 상자가 닫히지 않게) */
         var sel = $g('gdSel');
-        var opts = (cur ? '' : '<option value="" disabled>적용한 UX가이드 없음 — 고르고 [적용]</option>') +
+        var opts = (cur ? '' : '<option value="" disabled>적용한 UX가이드 없음 - 고르고 [적용]</option>') +
           guides.map(function(g){ return '<option value="' + esc(g.id) + '">' + esc(g.title) + (g.id === cur ? ' (내 작업 기준)' : '') + '</option>'; }).join('');
         if (sel.dataset.opts !== opts) { sel.innerHTML = opts; sel.dataset.opts = opts; }
         if (document.activeElement !== sel) sel.value = viewId;
@@ -448,7 +446,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
       var K = KINDS[k];
       return '<div class="dpanel" role="tabpanel" id="doc-' + k + '" aria-labelledby="tab-' + k + '" hidden>' +
         '<h2 class="gd-name" id="name-' + k + '">' + esc(K.label) + '</h2>' +
-        '<section class="gd" id="bar-' + k + '" hidden><label class="gd-lab" for="sel-' + k + '" title="이 PC(나)의 모든 프로젝트(Figma 파일)에 적용됩니다. 이 PC의 Claude가 수정 요청을 처리할 때 적용한 ' + esc(K.label) + '만 따르고, 다른 작업자는 각자 고릅니다.">내 작업 기준 <span class="gd-by">(<b class="wfile">—</b>)</span></label>' +
+        '<section class="gd" id="bar-' + k + '" hidden><label class="gd-lab" for="sel-' + k + '" title="이 PC(나)의 모든 프로젝트(Figma 파일)에 적용됩니다. 이 PC의 Claude가 수정 요청을 처리할 때 적용한 ' + esc(K.label) + '만 따르고, 다른 작업자는 각자 고릅니다.">내 작업 기준 <span class="gd-by">(<b class="wfile">-</b>)</span></label>' +
         '<select id="sel-' + k + '" data-k="' + k + '"></select><button type="button" class="gd-apply" id="apply-' + k + '" data-k="' + k + '" disabled>적용</button><span class="gd-by" id="by-' + k + '"></span><span class="gd-jobs" id="jobs-' + k + '"></span></section>' +
         '<div class="gd-viewing" id="viewing-' + k + '"></div>' +
         '<div class="gd-view" id="view-' + k + '" hidden><iframe id="frame-' + k + '" title="' + esc(K.label) + '"></iframe></div>' +
@@ -494,7 +492,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
         body: JSON.stringify({ action: 'apply', kind: k, fileKey: workKey, guideId: id, by: userInput.value.trim() }) })
         .then(function(r){ return r.json(); })
         .then(function(d){ if (d.error) throw new Error(d.error); load(); })
-        .catch(function(x){ WB.alert(x.message || '서버에 연결할 수 없습니다.'); b.disabled = false; });
+        .catch(function(x){ WB.alert(x.message || '서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.'); b.disabled = false; });
     });
     /* 변경이력(UX가이드 보기처럼 왼쪽 목록 · 오른쪽 상세): 모든 카테고리 문서의 생성(createdAt) · 수정본(revs)을 카테고리별로 최신순.
        오른쪽은 고른 기록의 수정 일자 · 누가 · 문서 ID · 수정 내용(note) · 요청 글(req) · 바뀐 줄(이전 내용과 비교) · 수정해야 할 화면(checks) */
@@ -597,7 +595,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
         (e.by ? '<span>누가 <b>' + esc(e.by) + '</b></span>' : '') + '<a href="UX_Guide.html?g=' + encodeURIComponent(g.id) + '" title="문서 보기">문서 ID <b>' + esc(g.id) + '</b></a>' +
         (e.rev ? '<span>수정본 <b>' + esc(e.rev) + '</b></span>' : '') + '</div>';
       if (e.w === 'new') {
-        h += '<h3>만든 내용</h3><p class="tx">' + esc(g.summary || '—') + '</p>';
+        h += '<h3>만든 내용</h3><p class="tx">' + esc(g.summary || '-') + '</p>';
         if (g.request) h += '<h3>만들기 요청</h3><p class="tx">' + esc(g.request) + '</p>';
         if (g.link || (g.sources || []).length) h += '<h3>기준</h3><p class="tx">' + esc([g.link ? 'Figma ' + (g.fileName || '') + (g.scope ? ' › ' + g.scope : '') : '', (g.sources || []).length ? '참고 파일 ' + g.sources.join(', ') : ''].filter(Boolean).join('\n')) + '</p>';
       } else if (e.w === 'file') {
@@ -753,7 +751,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
       fetch('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'update', id: id, status: '대기', ask: null,
         text: (j.text || '') + '\n\n(답 ' + new Date().toISOString().slice(0, 10) + (who ? ' · ' + who : '') + ')\n' + text, note: (j.note || '') + '\n\n(답함' + (who ? ' · ' + who : '') + ')' }) })
         .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); delete mkDrafts[id]; MKP.clear(id); $g('mkHeld').dataset.sig = ''; load(); })
-        .catch(function(x){ btn.disabled = false; WB.alert(x.message || '서버에 연결할 수 없습니다.'); });
+        .catch(function(x){ btn.disabled = false; WB.alert(x.message || '서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.'); });
     } });
     document.addEventListener('click', function(e){ MKP.onClick(e); });
     document.addEventListener('input', function(e){ var t = e.target.closest && e.target.closest('[data-mkdraft]'); if (t) { mkDrafts[t.dataset.mkdraft] = t.value; MKP.fit(t); } MKP.onInput(e); });
@@ -833,7 +831,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
         body: JSON.stringify({ action: 'apply', kind: 'guide', fileKey: workKey, guideId: id, by: userInput.value.trim() }) })
         .then(function(r){ return r.json(); })
         .then(function(d){ if (d.error) throw new Error(d.error); curGuide = id; viewId = id; load(); })
-        .catch(function(x){ WB.alert(x.message || '서버에 연결할 수 없습니다.'); b.disabled = false; });
+        .catch(function(x){ WB.alert(x.message || '서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.'); b.disabled = false; });
     });
     $g('gdLink').addEventListener('input', function(){ this.classList.toggle('bad', !!this.value.trim() && !parseFig(this.value)); });
     $g('gdForm').addEventListener('submit', function(e){
@@ -847,7 +845,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
         fetch('/api/guides', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'template', kind: mkKind, name: name, by: by }) })
           .then(function(r){ return r.json(); })
           .then(function(d){ if (d.error) throw new Error(d.error); dlg.close(); location.href = 'UX_Guide.html?g=' + encodeURIComponent(d.created); })
-          .catch(function(x){ msg(x.message || '서버에 연결할 수 없습니다.', true); $g('gdSend').disabled = false; });
+          .catch(function(x){ msg(x.message || '서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.', true); $g('gdSend').disabled = false; });
         return;
       }
       if (!link && !ups.length) { msg('Figma 링크를 넣거나 참고 파일을 올려 주세요(둘 중 하나 이상).', true); $g('gdLink').focus(); return; }
@@ -862,11 +860,11 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
       })
         .then(function(r){ return r.json(); })
         .then(function(d){ if (d.error) throw new Error(d.error); dlg.close(); load(); })
-        .catch(function(x){ msg(x.message || '서버에 연결할 수 없습니다.', true); })
+        .catch(function(x){ msg(x.message || '서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.', true); })
         .then(function(){ $g('gdSend').disabled = false; });
     });
     selectDoc(new URLSearchParams(location.search).get('doc') || DOCS[0]);
-    /* 권한: 「UX 문서 · 쓰기」가 없으면 보기만 — 만들기 버튼을 숨긴다(서버도 막는다) */
+    /* 권한: 「UX 문서 · 쓰기」가 없으면 보기만 - 만들기 버튼을 숨긴다(서버도 막는다) */
     fetch('/api/me', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(m){
       var can = !m.required || (m.user && (m.writes || []).indexOf('guide') >= 0);
       document.documentElement.classList.toggle('doc-ro', !can);
@@ -895,7 +893,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
             '<small>' + esc(g.id) + (has ? ' · 이 팀에 이미 있음' : (g.updatedAt || g.createdAt ? ' · ' + day(g.updatedAt || g.createdAt) : '')) + '</small></label></li>';
         }).join('') : '<li class="im-empty">이 팀에 ' + esc(K.sbj) + ' 없습니다.</li>';
         imSync();
-      }).catch(function(x){ $g('imList').innerHTML = ''; imMsg(x.message || '서버에 연결할 수 없습니다.', true); });
+      }).catch(function(x){ $g('imList').innerHTML = ''; imMsg(x.message || '서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.', true); });
     }
     $g('docImport').onclick = function(){
       var K = KINDS[curDoc]; if (!K || !imTeams.length) return;
@@ -918,7 +916,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
           if (!(d.imported || []).length) { imMsg('가져오지 못했습니다: ' + sk.join(', '), true); imSync(); return; }
           $g('imDlg').close();
           (sk.length ? WB.alert('일부 문서를 가져오지 못했습니다\n' + sk.join(', ')) : Promise.resolve()).then(function(){ location.reload(); });
-        }).catch(function(x){ imMsg(x.message || '서버에 연결할 수 없습니다.', true); imSync(); });
+        }).catch(function(x){ imMsg(x.message || '서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.', true); imSync(); });
     });
     load(); setInterval(function(){ if (!document.hidden) load(); }, 10000);
   })();

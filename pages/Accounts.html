@@ -23,9 +23,9 @@ button{cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.sm{height:30px;padding:0 10px;font-size:13px}
 .btn.danger{color:var(--red)}
-.btn:disabled{opacity:.45;cursor:default}
-:root[data-theme="dark"] .btn.primary{color:#0f1115}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0f1115}}
+.btn:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
+:root[data-theme="dark"] .btn.primary{color:var(--on-accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:var(--on-accent)}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--gap);align-items:start}
 @media (max-width:1000px){.split{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-r)}
@@ -42,7 +42,7 @@ tr:last-child td{border-bottom:0}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:var(--surface-2)}
 tbody tr.on{background:var(--accent-soft)}
-td.id{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+td.id{font-family:var(--mono);font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:3px}
 .chip{font-size:12px;font-weight:700;padding:0 7px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
 .chip.adm{background:var(--accent-soft);color:var(--accent)}
@@ -65,10 +65,10 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:
 .seg label+label{border-left:1px solid var(--line)}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg span{display:block;padding:4px 11px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
-.seg input:checked+span{background:var(--accent);color:var(--on-accent)}
+.seg input:checked+span{background:var(--accent-soft);color:var(--ink);font-weight:700}
 .seg input[value=none]:checked+span{background:var(--surface-2);color:var(--ink-3)}
 .seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-2px}
-.seg input:disabled+span{opacity:.6;cursor:default}
+.seg input:disabled+span{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .chip.w{background:var(--accent-soft);color:var(--accent)}
 .chip.ap{background:color-mix(in srgb,var(--s2) 14%,var(--surface));color:var(--s2)}
 .mrow.ap{grid-template-columns:auto 1fr;cursor:pointer}
@@ -99,7 +99,7 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:
 .tlist{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .trow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
 .trow b{font-size:14px}
-.trow .tid{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--ink-3);margin-left:6px}
+.trow .tid{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:6px}
 .trow .tmeta{font-size:12px;color:var(--ink-3);margin-left:8px}
 .trow input{height:30px;border:1px solid var(--line);border-radius:7px;background:var(--surface);padding:0 8px;font-size:13.5px;width:100%;max-width:240px}
 .tadd{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -108,16 +108,16 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:
 .chip.tm{background:var(--ok-soft);color:var(--ok)}
 /* 팀 색: 팀을 만들 때 서버가 정한 번호(teams.json color 0~7). 색표는 appnav.css(.tc0~.tc7, 상단 팀 표시와 같음) */
 .chip.tm[class*="tc"]{background:var(--tc-bg);color:var(--tc-fg)}
-.tag{font-size:12px;font-weight:700;padding:0 6px;border-radius:999px;background:var(--ok-soft);color:var(--ok);margin-left:6px;vertical-align:1px}
+.tag{font-size:12px;font-weight:700;padding:0 6px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);margin-left:6px;vertical-align:1px}
 #tmsg{font-size:12.5px;margin-top:6px;min-height:18px}
 #tmsg.bad{color:var(--red)} #tmsg.ok{color:var(--ok)}
 /* 팀 프로젝트: 팀마다 Figma 파일을 작업 순서대로(1 → 2 → 3). 번호 동그라미 = 순서, 오른쪽 버튼 = 위로 · 아래로 · 이름 · 지우기 */
 .tproj{padding:16px 18px}
 .tp-team{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px}
 .tp-team button{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;font-weight:600;color:var(--ink-2)}
-.tp-team button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-:root[data-theme="dark"] .tp-team button[aria-pressed="true"]{color:#0f1115}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tp-team button[aria-pressed="true"]{color:#0f1115}}
+.tp-team button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:700}
+:root[data-theme="dark"] .tp-team button[aria-pressed="true"]{color:var(--on-accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tp-team button[aria-pressed="true"]{color:var(--on-accent)}}
 .tp-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
 .tp-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px 8px 8px;border:1px solid var(--line);border-radius:8px}
 .tp-n{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
@@ -174,7 +174,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     <div class="left">
     <!-- 팀 · 팀 프로젝트(2026-11-19 합침): 팀마다 접었다 펴고, 펴면 그 팀의 프로젝트(Figma 파일 · 작업 순서)를 고치고 더한다 -->
     <section class="card teams" aria-labelledby="teamsTitle">
-      <div class="teams-h"><h2 id="teamsTitle">팀 · 팀 프로젝트</h2><small>팀마다 일정/작업 · UX 문서 · 변경 이력 · 사용량 통계를 따로 씁니다. 팀을 펴면 그 팀이 함께 쓰는 Figma 파일(프로젝트)을 작업 순서대로 둡니다 — Workbench 탭이 이 순서로 보이고, 작업 페이지는 각자 고릅니다.</small></div>
+      <div class="teams-h"><h2 id="teamsTitle">팀 · 팀 프로젝트</h2><small>팀마다 일정/작업 · UX 문서 · 변경 이력 · 사용량 통계를 따로 씁니다. 팀을 펴면 그 팀이 함께 쓰는 Figma 파일(프로젝트)을 작업 순서대로 둡니다 - Workbench 탭이 이 순서로 보이고, 작업 페이지는 각자 고릅니다.</small></div>
       <div class="tlist" id="tlist"></div>
       <div class="tadd admin-only"><input id="tId" placeholder="팀 아이디 (영문 소문자, 예: lims)" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="새 팀 아이디"><input id="tName" placeholder="팀 이름" maxlength="30" aria-label="새 팀 이름"><button class="btn sm" type="button" id="tAdd">＋ 팀 추가</button></div>
       <div id="tmsg" role="status"></div>
@@ -241,7 +241,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
   function teamsOf(){ return [].map.call($('fTeams').querySelectorAll('input[name="tm"]:checked'), function(c){ return c.value; }); }
   function tsay(t, ok){ $('tmsg').textContent = t; $('tmsg').className = ok ? 'ok' : 'bad'; }
   /* 팀 · 팀 프로젝트(2026-11-19 합침): 팀마다 한 묶음. 머리를 누르면 펴고 접는다(편 팀은 이 페이지를 연 동안 기억).
-     편 팀 안에 그 팀의 프로젝트(Figma 파일 · 작업 순서) — 순서 ↑↓ · 고치기(이름 · 링크) · 지우기, 아래에 새 프로젝트(이름, 링크).
+     편 팀 안에 그 팀의 프로젝트(Figma 파일 · 작업 순서) - 순서 ↑↓ · 고치기(이름 · 링크) · 지우기, 아래에 새 프로젝트(이름, 링크).
      팀 이름 바꾸기 · 지우기 · 팀 추가는 최고관리자만, 프로젝트는 최고관리자 · 「팀 프로젝트 링크 관리」 권한(자기 팀) */
   var OPEN = {}, TPS = {}, tpEdit = null;   // TPS[팀] = { items, can, err, msg, ok }
   function tpHtml(tid){

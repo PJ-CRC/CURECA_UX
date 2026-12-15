@@ -1,12 +1,12 @@
-/* Claude 답변 서식(2026-11-26): Figma Workbench · 변경 이력이 같이 쓴다 — window.WBMD.view(글) · note(글) · inline(한 줄).
+/* Claude 답변 서식(2026-11-26): Figma Workbench · 변경 이력이 같이 쓴다 - window.WBMD.view(글) · note(글) · inline(한 줄).
    답변은 간략한 보고서: 사람이 할 일(질문 대기 · 변경 확인 등) 머리말을 눈에 띄게, 줄마다 띄우고, ▪ · – 목록, 번호 줄(Q1 · C1)은 내어 쓴다. 모양(CSS .md)은 appnav.css */
 (function(){
   var esc = window.WB.esc;
-  /* Claude 답변 서식(2026-11-26): 요약(note) · 질문(ask) · 원래 답변(자세히)에 같은 모양 — **굵게** · `코드` · 제목(#) · 글머리표(들여쓰기 2단) · 번호 목록 · 표 · 줄 바꿈 · 빈 줄 = 문단 */
+  /* Claude 답변 서식(2026-11-26): 요약(note) · 질문(ask) · 원래 답변(자세히)에 같은 모양 - **굵게** · `코드` · 제목(#) · 글머리표(들여쓰기 2단) · 번호 목록 · 표 · 줄 바꿈 · 빈 줄 = 문단 */
   // 사람이 할 일을 여는 말: 줄 맨 앞의 [머리표], 또는 대괄호 없이 「질문 대기 · 변경 확인 · 확인 필요 · 요청자 확인 · 사용자 확인 목록」으로 시작하는 줄
   var MD_ACT = /^(질문 대기|변경 확인|확인 필요|요청자 확인|사용자 확인 목록|결정할 것)(\s*[-–—:]\s*[^(（\n]{0,30})?/;
   function mdInline(s){ return esc(s).replace(/^\[([^\]\n]{1,24})\]\s*/, function(m0, t){ return '<b class="tag' + (/질문|확인|결정|답|요청자|할 일|보류|필요/.test(t) ? ' act' : '') + '">' + t + '</b> '; }).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<code>$1</code>'); }
-  /* 한 줄에 「 / 」로 이어 쓴 것(3개 이상, 조각마다 6자 넘음)은 목록으로 푼다 — 「머리말: 가 / 나 / 다」면 머리말 + 목록 */
+  /* 한 줄에 「 / 」로 이어 쓴 것(3개 이상, 조각마다 6자 넘음)은 목록으로 푼다 - 「머리말: 가 / 나 / 다」면 머리말 + 목록 */
   // 「」 · 『』 · () · [] · "" 밖의 sep로만 자른다(예: 「Setting Ⓛ / Ⓣ_To Be」 안의 「 / 」는 그대로)
   function mdSplitTop(t, sep){
     var parts = [], cur = '', dep = 0, q = false, s = String(t);
@@ -30,7 +30,7 @@
   // 번호 표시: Q1 · Q1: → Q1. (「1)」은 그대로)
   function mdNo(n){ return /\)$/.test(n) ? n : n.replace(/[.:]$/, '') + '.'; }
   /* 질문 줄(2026-11-26): 「Q1 질문 - 값 / 값 (추천: 값, 근거)」 → 질문 · 고를 값(▪, 추천 표시) · 덧붙임.
-     나눔은 괄호 밖의 「 - 」 · 「 — 」 가운데, 뒤에 괄호 밖 「 / 」가 있는 마지막 것. 끝의 「중 무엇으로 할지」는 질문 쪽으로 */
+     나눔은 괄호 밖의 「 - 」 · 「 - 」 가운데, 뒤에 괄호 밖 「 / 」가 있는 마지막 것. 끝의 「중 무엇으로 할지」는 질문 쪽으로 */
   function mdQ(body){
     var b = String(body), best = -1, sepLen = 0, seps = [' - ', ' — ', ' – '];
     seps.forEach(function(sp){ var idx = -1; while ((idx = b.indexOf(sp, idx + 1)) >= 0) { if (mdSplitTop(b.slice(idx + sp.length), ' / ').length >= 2 && idx > best) { best = idx; sepLen = sp.length; } } });
@@ -41,7 +41,7 @@
     var nm = /^(.*?)\s*[(（]([^()（）]*(?:[(（][^()（）]*[)）][^()（）]*)*)[)）]\s*$/.exec(last);
     if (nm && nm[1].trim()) { note = nm[2].trim(); last = nm[1].trim(); }
     var ask = /\s*(중\s*(?:무엇으로|어느\s*쪽으로?|무엇을|어떤\s*것으로)\s*(?:할지|정할지|고를지)?)$/.exec(last);
-    if (ask) { last = last.slice(0, ask.index).trim(); q += ' — ' + ask[1]; }
+    if (ask) { last = last.slice(0, ask.index).trim(); q += ' - ' + ask[1]; }
     opts[opts.length - 1] = last;
     var rec = /^추천\s*[:：]\s*([^,，]+)/.exec(note), recT = rec ? rec[1].trim() : '';
     if (rec) note = note.slice(rec[0].length).replace(/^\s*[,，]\s*/, '').trim();
@@ -106,7 +106,7 @@
     if (qq) return qBlk(qm[1], qq);
     var ab = mdQAB(t.replace(/^(?:Q\d{1,3}[.:]?|\d{1,2}[.)])\s+/, '')); if (ab) return qBlk('Q' + ab.n, ab);
     var s = mdSlash(t); if (s) return (s.head ? '<p>' + mdInline(s.head) + '</p>' : '') + mdSub(s.items);
-    var tb = /^\*\*(.+)\*\*$/.exec(t), t0 = tb ? tb[1] : t;   // 「**[4단계] 질문 대기 — …**」처럼 통째로 굵게 쓴 줄도
+    var tb = /^\*\*(.+)\*\*$/.exec(t), t0 = tb ? tb[1] : t;   // 「**[4단계] 질문 대기 - …**」처럼 통째로 굵게 쓴 줄도
     var pre = /^\[([^\]\n]{1,24})\]\s*/.exec(t0), rest = pre ? t0.slice(pre[0].length) : t0, am = MD_ACT.exec(rest);
     if (am) return '<p><b class="tag act">' + (pre ? esc(pre[1]) + ' · ' : '') + esc(am[0].replace(/\s+$/, '')) + '</b> ' + mdInline(rest.slice(am[0].length).replace(/^\s+/, '')) + '</p>';
     // Q 번호를 앞에 내어 쓰는 것은 고를 값이 있는 질문(qBlk)만(2026-12-01): 「[한 일] Q1 답을 받음」처럼 질문을 가리키는 줄까지 「Q1.」로 내어 쓰면 아래 질문 대기 Q1과 헷갈렸다 - 그런 줄은 글 그대로
@@ -210,7 +210,7 @@
     paras.forEach(function(p){
       p = p.trim(); if (!p) return;
       if (/^[-•·]\s+/.test(p)) { list.push(p.replace(/^[-•·]\s+/, '')); return; }
-      // 「 / 」 나누기는 여러 줄 note(mdSlash)와 같은 기준으로: 괄호 · 「」 밖에서만, 셋 이상이고 조각이 6자 이상일 때(2026-11-30 — 「중(A: … / B: … / C: …)」가 괄호 안에서 잘려 목록으로 깨지던 것)
+      // 「 / 」 나누기는 여러 줄 note(mdSlash)와 같은 기준으로: 괄호 · 「」 밖에서만, 셋 이상이고 조각이 6자 이상일 때(2026-11-30 - 「중(A: … / B: … / C: …)」가 괄호 안에서 잘려 목록으로 깨지던 것)
       var s = mdSlash(p);
       if (s) { flush(); if (s.head) html += '<p>' + esc(s.head) + '</p>'; s.items.forEach(function(x){ list.push(x); }); flush(); return; }
       flush(); html += '<p>' + esc(p) + '</p>';

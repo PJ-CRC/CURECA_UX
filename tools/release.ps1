@@ -52,13 +52,17 @@ foreach ($f in $wb) { $list.Add("workbench\$f") }
 # 프로토타입 · 프로젝트(Figma 파일)는 PC마다 따로라 넣지 않는다(기본 프로젝트 · 예시 프로토타입 없음)
 # 배포에서 뺄 docs 파일이 생기면 여기 정규식에 더한다
 $skip = '^node[\\/]tools[\\/]'   # 배포에서 뺄 파일: Node 서버 비교 시험 도구(개발 PC 전용)
-# .claude는 launch.json만(위 목록) 넣는다(2026-12-08 점검: 폴더째 넣어 나중에 생길 settings.json · worktrees 등이 확인 없이 모든 PC로 퍼질 수 있었다)
+# .claude는 launch.json(위 목록)과 배포본 전용 settings.json(아래)만 넣는다(2026-12-08 점검: 폴더째 넣어 나중에 생길 settings.json · worktrees 등이 확인 없이 모든 PC로 퍼질 수 있었다)
 foreach ($d in 'pages','node','docs','figma_plugin','Figma AI Run.app') {
   Get-ChildItem -LiteralPath (Join-Path $Src $d) -Recurse -File -Force | Where-Object { $_.Name -ne 'settings.local.json' } | ForEach-Object { $rel = $_.FullName.Substring($Src.Length + 1); if ($rel -notmatch $skip) { $list.Add($rel) } }
 }
 # 내용을 바꿔 넣는 파일: 수정 요청은 PC마다 따로 쌓이므로 빈 목록(저장소에 없어도 된다), README는 브랜치 안내 줄을 release용으로
 $readme = [IO.File]::ReadAllText((Join-Path $Src 'README.md'), $Utf8) -replace '(?m)^<!-- branch-line -->.*$', '<!-- branch-line -->> **이 브랜치: `release`** — 배포본. 직접 고치지 않는다. 작업자 PC가 자동 업데이트로 받는다.'
 $override = @{ 'workbench\edit_requests.json' = $Utf8.GetBytes('{"version":1,"items":[]}'); 'README.md' = $Utf8.GetBytes($readme) }
+# 배포본에만 .claude/settings.json(2026-12-15): 다른 PC의 Claude가 프로그램 · 규칙 파일을 Edit · Write로 고치지 못하게 막는다
+#  (CLAUDE.md 「프로그램 · 규칙 파일은 개발 PC에서만 고친다」 - 고칠 내용은 개발 요청으로). 개발 PC(깃 작업 폴더)에는 이 파일이 없어 고칠 수 있다.
+#  update 스크립트는 .claude/*를 없을 때만 놓으니, 이 파일을 바꿔도 이미 받은 PC에는 다시 덮어쓰지 않는다
+$override['.claude\settings.json'] = [IO.File]::ReadAllBytes((Join-Path $Src 'tools\release-claude-settings.json')); $list.Add('.claude\settings.json')
 foreach ($rel in $list) { if (-not $override.ContainsKey($rel) -and -not (Test-Path -LiteralPath (Join-Path $Src $rel))) { throw "없는 파일: $rel" } }
 $macLaunch = $Utf8.GetBytes("{`n  `"version`": `"0.0.1`",`n  `"configurations`": [`n    {`n      `"name`": `"guide-sync`",`n      `"runtimeExecutable`": `"bash`",`n      `"runtimeArgs`": [`"node/run_mac.sh`", `"--port`", `"8765`"],`n      `"port`": 8765`n    }`n  ]`n}`n")
 

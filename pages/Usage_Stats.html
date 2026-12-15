@@ -23,10 +23,10 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
 .seg button{border:0;background:none;padding:6px 12px;font-size:13px}
 .seg button+button{border-left:1px solid var(--line)}
-.seg button.on{background:var(--accent);color:var(--on-accent);font-weight:700}
+.seg button.on{background:var(--accent-soft);color:var(--ink);font-weight:700}
 .seg.sm button{padding:3px 9px;font-size:12px}
-:root[data-theme="dark"] .seg button.on{color:#0f1115}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button.on{color:#0f1115}}
+:root[data-theme="dark"] .seg button.on{color:var(--on-accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button.on{color:var(--on-accent)}}
 select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 10px;font-size:13px}
 /* 날짜 바로 고르기(2026-12-04): 시작일 ~ 종료일. 이번 주 · 이번 달 · 전체를 누르면 그 범위가 채워지고, 날짜를 고치면 버튼 선택이 풀린다 */
 .drange{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3);font-size:13px}
@@ -68,12 +68,12 @@ select{border:1px solid var(--line);background:var(--surface);border-radius:8px;
 /* 주 이동(일 ~ 토) */
 .wnav{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .wnav button{border:1px solid var(--line);background:var(--surface);border-radius:6px;width:26px;height:24px;padding:0;font-size:14px;line-height:1;color:var(--ink-2)}
-.wnav button:disabled{opacity:.35;cursor:default}
+.wnav button:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .wnav .lbl{min-width:118px;text-align:center}
 .wnav .lbl b{color:var(--ink);font-weight:700}
 .wnav .now{width:auto;padding:0 8px;font-size:12px}
 .bars .wempty{position:absolute;left:0;right:0;top:40%;text-align:center;color:var(--ink-3);font-size:12.5px}
-.tip{position:fixed;z-index:50;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:150px;font-variant-numeric:tabular-nums}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 16px var(--sh-2);min-width:150px;font-variant-numeric:tabular-nums}
 .tip b{display:block;margin-bottom:2px}
 .tip .r{display:flex;justify-content:space-between;gap:12px;color:var(--ink-2)}
 
@@ -136,10 +136,10 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
 .pager{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:14px;flex-wrap:wrap}
 .pager button{min-width:34px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px}
 .pager button:hover:not(:disabled){border-color:var(--accent)}
-.pager button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
-:root[data-theme="dark"] .pager button.on{color:#0f1115}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pager button.on{color:#0f1115}}
-.pager button:disabled{opacity:.35;cursor:default}
+.pager button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:700}
+:root[data-theme="dark"] .pager button.on{color:var(--on-accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pager button.on{color:var(--on-accent)}}
+.pager button:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .note{color:var(--ink-3);font-size:12.5px;margin-top:var(--section-gap)}
 
 @media (max-width:1100px){ .g21,.g12{grid-template-columns:minmax(0,1fr)} }
@@ -272,7 +272,7 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
   var RTYPES = ['Case 1 · 부분 수정', 'Case 2 · 신규 화면', 'Case 3 · 다시 그리기', '질문 · 그 밖'];
   function rtypeOf(u){ if (!u.reqId) return ''; var t = String(u.reqType || '').trim().replace(/^케이스 /, 'Case '); var m = /^(Case [123] · [^·]+?)\s*(·|$)/.exec(t); return m ? m[1] : (t || '(유형 없음)'); }
   function rtypeRank(u){ var t = rtypeOf(u), i = RTYPES.indexOf(t); return !t ? 999 : i >= 0 ? i : t === '(유형 없음)' ? 998 : 500; }
-  /* 작업 이름: 대화 작업(chat)의 예전 기록은 앞에 「채팅: 」이 붙고 80자에서 잘렸다 — 떼고, 잘린 것(80자)은 말줄임표(2026-11-30) */
+  /* 작업 이름: 대화 작업(chat)의 예전 기록은 앞에 「채팅: 」이 붙고 80자에서 잘렸다 - 떼고, 잘린 것(80자)은 말줄임표(2026-11-30) */
   function utext(u){
     var t = String(u.text || '').trim();
     if (u.chat) { t = t.replace(/^채팅:\s*/, ''); if (t.length >= 80 && !/…$/.test(t)) t = t.trim() + '…'; }
@@ -425,7 +425,7 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
       '<div class="card"><div class="k">작업 수' + (day ? ' · ' + esc(day) + '만' : '') + '</div><div class="v">' + num(s.n) + '건</div><div class="s">API 호출 ' + num(s.calls) + '회</div></div>' +
       '<div class="card"><div class="k">총 토큰</div><div class="v">' + short(s.total) + '</div><div class="s">입력 ' + short(s.input) + ' · 캐시 읽기 ' + short(s.cacheRead) + '</div></div>' +
       '<div class="card"><div class="k">금액 환산 (API 단가)</div><div class="v">' + usd(s.usd) + '</div><div class="s">출력 ' + short(s.output) + ' · 캐시 쓰기 ' + short(s.cacheWrite) + '</div></div>' +
-      '<div class="card"><div class="k">작업당 평균</div><div class="v">' + (s.n ? usd(s.usd / s.n) : '—') + '</div><div class="s">' + (s.n ? short(Math.round(s.total / s.n)) + ' 토큰' : '') + '</div></div>';
+      '<div class="card"><div class="k">작업당 평균</div><div class="v">' + (s.n ? usd(s.usd / s.n) : '-') + '</div><div class="s">' + (s.n ? short(Math.round(s.total / s.n)) + ' 토큰' : '') + '</div></div>';
 
     renderDays(list0);
     if (period !== 'custom') { var dd = daysFor(), a = dd[0], b = dd[dd.length - 1];

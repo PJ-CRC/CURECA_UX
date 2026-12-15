@@ -22,9 +22,9 @@ button{cursor:pointer}
 .btn{height:36px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:14px;font-weight:600;white-space:nowrap}
 .btn:hover:not(:disabled){border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-:root[data-theme="dark"] .btn.primary{color:#0f1115}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0f1115}}
-.btn:disabled{opacity:.45;cursor:default}
+:root[data-theme="dark"] .btn.primary{color:var(--on-accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:var(--on-accent)}}
+.btn:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 
 /* 목록: 카드 */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--gap)}
@@ -64,9 +64,9 @@ a.pcard:hover{border-color:var(--accent)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);align-self:flex-start}
 .seg button{border:0;background:none;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
 .seg button+button{border-left:1px solid var(--line)}
-.seg button.on{background:var(--accent);color:var(--on-accent)}
-:root[data-theme="dark"] .seg button.on{color:#0f1115}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button.on{color:#0f1115}}
+.seg button.on{background:var(--accent-soft);color:var(--ink);font-weight:700}
+:root[data-theme="dark"] .seg button.on{color:var(--on-accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button.on{color:var(--on-accent)}}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
 @media (max-width:900px){.pick{grid-template-columns:1fr}}
 .box{border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:0;min-width:0}
@@ -81,16 +81,16 @@ a.pcard:hover{border-color:var(--accent)}
 .frrow .fr{flex:1}
 .pv{flex:none;font:inherit;font-size:12px;padding:2px 9px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
 .pv:hover:not(:disabled){border-color:var(--ink-3);color:var(--ink)}
-.pv:disabled{opacity:.45;cursor:default}
+.pv:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .pv:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.pvbox{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:rgba(10,12,16,.72)}
+.pvbox{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--scrim-strong)}
 .pvbox[hidden]{display:none}
-.pvbar{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#fff;font-size:14px}
+.pvbar{display:flex;align-items:center;gap:10px;padding:10px 16px;color:var(--paper);font-size:14px}
 .pvbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pvbar button{font:inherit;font-size:13px;padding:4px 12px;border-radius:7px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
-.pvbar button:disabled{opacity:.35;cursor:default}
+.pvbar button{font:inherit;font-size:13px;padding:4px 12px;border-radius:7px;border:1px solid var(--line-2);background:transparent;color:var(--paper);cursor:pointer}
+.pvbar button:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .pvimg{flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:0 16px 16px}
-.pvimg img{max-width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.pvimg img{max-width:100%;height:auto;background:var(--paper);border-radius:6px;box-shadow:0 8px 30px var(--sh-4)}
 .fr{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:7px;font-size:13.5px;cursor:pointer;min-width:0}
 .fr:hover{background:var(--surface-2)}
 .fr input{flex:none;width:16px;height:16px;margin:0}
@@ -105,7 +105,7 @@ a.pcard:hover{border-color:var(--accent)}
 .sel label{flex:none;font-size:12px;color:var(--ink-2);display:flex;align-items:center;gap:3px}
 .ib{flex:none;width:26px;height:26px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:13px;line-height:1;padding:0}
 .ib:hover:not(:disabled){border-color:var(--accent)}
-.ib:disabled{opacity:.35;cursor:default}
+.ib:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .msg{font-size:13px;color:var(--ink-3)}
 .msg.bad{color:var(--red)}
@@ -184,7 +184,7 @@ a.pcard:hover{border-color:var(--accent)}
         <ul class="ls" id="pSel"></ul>
       </div>
     </div>
-    <label class="f" style="margin-bottom:12px">흐름 설명 (선택 — 비우면 Claude가 화면 디스크립션 · 작업 기준 문서로 짭니다)<textarea id="pFlow" placeholder="꼭 넣고 싶은 동작만 적어도 됩니다. 예)&#10;- 목록에서 행 클릭 → 상세 패널 열림&#10;- [Import] → 업로드 팝업 → 완료 시 토스트 후 목록 갱신"></textarea></label>
+    <label class="f" style="margin-bottom:12px">흐름 설명 (선택 - 비우면 Claude가 화면 디스크립션 · 작업 기준 문서로 짭니다)<textarea id="pFlow" placeholder="꼭 넣고 싶은 동작만 적어도 됩니다. 예)&#10;- 목록에서 행 클릭 → 상세 패널 열림&#10;- [Import] → 업로드 팝업 → 완료 시 토스트 후 목록 갱신"></textarea></label>
     <p class="hint">「화면」은 화면마다 HTML로, 「상태 · 케이스 · 흐름」은 그 화면의 상태 · 팝업과 흐름을 짤 때 참고로 씁니다. TI(T-IOS) · LI(L-IOS) 화면이 함께 있으면 둘 다 만들고 화면 밖 패널에서 바꿔 봅니다(한쪽만 원하면 다른 쪽을 빼세요). 화면이 많을수록 오래 걸리고, 사용량은 사용량 통계에 「프로토타입」으로 남습니다.</p>
     <div class="acts">
       <span data-wbm></span>
@@ -335,7 +335,7 @@ a.pcard:hover{border-color:var(--accent)}
           '<button type="button" class="pv" data-pv="' + esc(f[0]) + '" data-pvname="' + esc(f[1]) + '"' + (shotUrl(catKey, f[0], SHOTS[catKey]) ? '' : ' disabled title="캡처가 아직 없습니다(Workbench에서 이 프레임을 캡처하면 보입니다)"') + '>미리보기</button></li>';
       });
     });
-    $('pList').innerHTML = h || '<li class="grp">맞는 프레임이 없습니다.</li>';
+    $('pList').innerHTML = h || '<li class="grp">맞는 프레임이 없습니다. 검색어를 바꿔 보세요.</li>';
   }
   function envNow(){
     var s = {}; picked.forEach(function(p){ if (p.role === 'screen') { var e = envOf(p.name); if (e) s[e] = 1; } });
@@ -379,7 +379,7 @@ a.pcard:hover{border-color:var(--accent)}
     var it = pvList[i], u = shotUrl(catKey, it.id, SHOTS[catKey]);
     $('pvName').textContent = it.name; $('pvPos').textContent = (i + 1) + ' / ' + pvList.length;
     $('pvPrev').disabled = i === 0; $('pvNext').disabled = i === pvList.length - 1;
-    $('pvImg').innerHTML = u ? '<img src="' + esc(u) + '" alt="' + esc(it.name) + ' 캡처">' : '<p style="color:#fff;margin:40px auto">캡처가 아직 없습니다. Workbench에서 이 프레임을 캡처하면 보입니다.</p>';
+    $('pvImg').innerHTML = u ? '<img src="' + esc(u) + '" alt="' + esc(it.name) + ' 캡처">' : '<p style="color:var(--paper);margin:40px auto">캡처가 아직 없습니다. Workbench에서 이 프레임을 캡처하면 보입니다.</p>';
   }
   function pvClose(){ if (pvBox) pvBox.hidden = true; if (pvBack && pvBack.focus) pvBack.focus(); }
   $('pList').addEventListener('click', function(e){
@@ -449,7 +449,7 @@ a.pcard:hover{border-color:var(--accent)}
         toast(d.job.id + ' 만들기를 요청했습니다');
         picked = []; startId = ''; autoName = ''; $('pName').value = ''; $('pFlow').value = ''; msg.textContent = '';
         openNew(false); load();
-      }).catch(function(e){ msg.textContent = '요청 실패: ' + e.message; })
+      }).catch(function(e){ msg.textContent = '요청하지 못했습니다: ' + e.message; })
       .then(function(){ $('pSubmit').disabled = false; });
   });
 

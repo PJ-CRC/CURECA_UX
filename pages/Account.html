@@ -24,14 +24,14 @@ dd{margin:0;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chip{font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
 .chip small{font-size:11px;font-weight:600;opacity:.75;margin-left:4px}
-.chip.ro{background:var(--surface-2,#f1f3f6);color:var(--ink-2,#4a5260)}
+.chip.ro{background:var(--surface-2);color:var(--ink-2)}
 dd .hint{display:block;margin:4px 0 0;font-weight:400}
 label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:10px;max-width:360px}
 input{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:0 10px;font-size:14px}
 input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
 .btn{height:36px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:14px;font-weight:600;cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn:disabled{opacity:.5;cursor:default}
+.btn:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .msg{font-size:13px}
 .msg.bad{color:var(--red)} .msg.ok{color:var(--ok)}
@@ -47,7 +47,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
 .sent .b{margin-top:3px;white-space:pre-wrap;word-break:break-word;font-size:13.5px;line-height:1.55}
 .pager{display:flex;gap:4px;justify-content:center;margin-top:12px}
 .pager button{min-width:30px;height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:13px;cursor:pointer}
-.pager button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pager button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>

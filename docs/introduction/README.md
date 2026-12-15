@@ -156,7 +156,7 @@ docs/claude/              일의 종류별 처리 절차
   ├ ux-docs.md            UX 문서 작업
   ├ prototype.md          프로토타입
   ├ plan.md               일정/작업
-  └ dev.md                프로그램 · 운영
+  └ dev.md                프로그램 · 운영 (목차, 주제별 dev-*.md로 나눔)
 ```
 
 | 파일 | 역할 |
@@ -167,7 +167,7 @@ docs/claude/              일의 종류별 처리 절차
 | `ux-docs.md` | UX 문서 만들기 · 수정, 연관 항목 · 고칠 화면 찾기 |
 | `prototype.md` | 프로토타입 만들기 · 수정 · Figma 맞추기 |
 | `plan.md` | 회의록 요약, 논의 대상, 화면설계서 작업대기, 작업 기록 |
-| `dev.md` | 프로그램 수정 · 배포, 계정 · 권한, 서버 · 에이전트, 일정 연결 |
+| `dev.md` | 프로그램 문서 목차 · 준비 · 개발 요청 · 폴더 · 서버 API. 배포는 `dev-release.md`, 감시 · 알림은 `dev-agent.md`, 계정 · 권한 · 팀은 `dev-accounts.md`, 화면 동작 · 일정 연결은 `dev-screens.md` |
 
 ![규칙 파일 구조 2](p09.jpg)
 

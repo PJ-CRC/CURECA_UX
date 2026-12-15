@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="appnav.css">
 <script src="common.js"></script>
 <style>
-/* PC별 감시(백그라운드 에이전트) 상태 — 개발 PC(workbench/dev.flag)에서만 열린다(2026-11-19) */
+/* PC별 감시(백그라운드 에이전트) 상태 - 개발 PC(workbench/dev.flag)에서만 열린다(2026-11-19) */
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
 button{font:inherit;color:inherit}
@@ -42,6 +42,7 @@ td.c{text-align:center}
 .sub{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}
 .old{color:var(--warn);font-weight:700}
 .prob{color:var(--red)}
+.prob.lim{color:var(--warn)}   /* 사용 한도로 쉰 것은 오류가 아니라 주의(2026-12-15) */
 .none{color:var(--ink-3)}
 tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
 .det h3{font-size:12px;font-weight:700;color:var(--ink-3);margin:0 0 6px}
@@ -66,17 +67,17 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
 .dr-list .pager{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:4px;flex-wrap:wrap}
 .dr-list .pager button{min-width:34px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:13px;cursor:pointer}
 .dr-list .pager button:hover:not(:disabled){border-color:var(--accent)}
-.dr-list .pager button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff);font-weight:700}
-:root[data-theme="dark"] .dr-list .pager button.on{color:#0f1115}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dr-list .pager button.on{color:#0f1115}}
-.dr-list .pager button:disabled{opacity:.35;cursor:default}
+.dr-list .pager button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:700}
+:root[data-theme="dark"] .dr-list .pager button.on{color:var(--on-accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dr-list .pager button.on{color:var(--on-accent)}}
+.dr-list .pager button:disabled{background:var(--dis-bg)!important;border-color:var(--dis-line)!important;color:var(--dis-ink)!important;cursor:not-allowed}
 .dr-list .empty{border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface);margin:0}   /* 빈 목록도 흰 상자 안에(2026-11-30, 항목 상자와 같은 모양) */
 .dr-top{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .dr-top b{font-size:14px;flex:1;min-width:200px}
 .dr-meta{font-size:12px;color:var(--ink-3);margin:2px 0 8px}
 .dr-it h3{font-size:12px;font-weight:700;color:var(--ink-3);margin:10px 0 2px}
 .dr-it pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13px/1.6 inherit;font-family:inherit}
-.dr-files{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink-2)}
+.dr-files{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
 .dr-act{display:flex;gap:6px}
 .dr-reply{margin-top:8px;font-size:12.5px;color:var(--ink-2)}
 @media (max-width:560px){ .det li{grid-template-columns:1fr;gap:0} tr.det td{padding-left:16px} }
@@ -160,10 +161,10 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
         '<td class="nw"' + (stale ? ' style="color:var(--warn)"' : '') + '>' + ago(age) + '<span class="sub">' + hm(x.reportAt) + '</span></td>' +
         '<td class="nw">' + (older ? '<span class="old" title="이 PC(' + esc(mine) + ')보다 예전 버전">' + esc(x.version) + '</span>' + (gap >= 2 ? '<span class="sub" style="color:var(--red)">' + (gap >= 100 ? '앞자리 버전 차이' : gap + ' 버전 차이') + ' · ' + (x.notified == null ? '알림 대상' : x.notified ? '업데이트 알림 보냄' : '알림 안 보냄(' + (x.user ? '14일 넘게 소식 없음' : '작업자 이름 없음') + ')') + '</span>' : '<span class="sub">' + (gap ? gap + ' 버전 차이' : '업데이트 있음') + '</span>') : esc(x.version || '-')) + '</td>' +
         '<td class="nw">' + esc(cl) + '</td>' +
-        '<td>' + (er ? '<span class="prob">' + esc(er.text) + '</span><span class="sub">' + hm(er.at) + '</span>' : '<span class="none">없음</span>') + '</td></tr>';
+        '<td>' + (er ? '<span class="prob' + (/한도|limit/i.test(er.text) ? ' lim' : '') + '">' + esc(er.text) + '</span><span class="sub">' + hm(er.at) + '</span>' : '<span class="none">없음</span>') + '</td></tr>';
       if (op) {
         var ev = (x.events || []).map(function(e){ return '<li><time>' + hm(e.at) + '</time><span class="k-' + esc(e.kind) + '">' + esc(e.text) + '</span></li>'; }).join('');
-        var tu = (x.turns || []).map(function(t){ var r = t.ok === true ? '끝남' + (t.sec != null ? ' · ' + Math.round(t.sec / 60) + '분' : '') : t.stopped ? '사람이 멈춤' : t.ok === false ? '<span class="k-error">오류 응답</span>' : '끝 기록 없음(처리 중 · 끊김)'; return '<li><time>' + hm(t.at) + '</time><span>' + esc(t.what) + (t.resume ? ' (같은 세션에 답)' : '') + ' — ' + r + '</span></li>'; }).join('');
+        var tu = (x.turns || []).map(function(t){ var r = t.ok === true ? '끝남' + (t.sec != null ? ' · ' + Math.round(t.sec / 60) + '분' : '') : t.stopped ? '사람이 멈춤' : t.ok === false ? '<span class="k-error">오류 응답</span>' : '끝 기록 없음(처리 중 · 끊김)'; return '<li><time>' + hm(t.at) + '</time><span>' + esc(t.what) + (t.resume ? ' (같은 세션에 답)' : '') + ' - ' + r + '</span></li>'; }).join('');
         row += '<tr class="det" id="d-' + esc(x.slug) + '"><td colspan="6"><div class="det">' +
           '<h3>지금 상태 글</h3><p class="msg">' + esc(x.msg || '-') + (x.statusAt ? ' <span class="sub">' + hm(x.statusAt) + ' 기준</span>' : '') + '</p>' +
           '<h3>최근 7일 처리 ' + (x.turns || []).length + '건</h3>' + (tu ? '<ol>' + tu + '</ol>' : '<p class="msg none">기록 없음</p>') +
@@ -178,7 +179,7 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
   function load(){
     return fetch('/api/agents', { cache: 'no-store' }).then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || r.status); return d; }); })
       .then(function(d){ (d.items || []).forEach(tidy); D = d; $('srv').textContent = '서버 연결됨'; $('srv').className = 'badge on'; render(); })
-      .catch(function(e){ $('rows').innerHTML = '<tr><td colspan="6" class="empty">' + esc(e.message || '불러오지 못했습니다.') + '</td></tr>'; $('when').textContent = ''; });
+      .catch(function(e){ $('rows').innerHTML = '<tr><td colspan="6" class="empty">' + esc(e.message || '불러오지 못했습니다. 서버 연결을 확인하고 페이지를 다시 열어 주세요.') + '</td></tr>'; $('when').textContent = ''; });
   }
   $('showOld').addEventListener('change', render);
   $('rows').addEventListener('click', function(e){
@@ -199,7 +200,7 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
   });
   /* 개발 요청(2026-11-30): 다른 PC Claude가 남긴 「고칠 내용」. 처리 전이 위, 처리한 것은 고르면 보임 */
   //  처리 전(저장 값 「열림」)이 위, 처리한 것(반영함 · 안 함)은 「처리한 것도 보기」에서. 한 쪽에 5건씩 페이지로 넘김(2026-12-01, 예전에는 처리 전을 다 펼치고 처리한 것은 [더 보기]).
-  //  화면 이름은 「처리 전」(저장 값은 그대로 — 예전 버전 PC와 같게)
+  //  화면 이름은 「처리 전」(저장 값은 그대로 - 예전 버전 PC와 같게)
   var DR = [], DR_PER = 5, drPage = 1;
   var DRST = { '열림': 'warn', '반영함': 'ok', '안 함': 'wait' }, DRNAME = { '열림': '처리 전' };
   function drRender(){
@@ -227,7 +228,7 @@ tr.det td{background:var(--surface-2);padding:14px 16px 16px 34px}
   function drLoad(){
     return fetch('/api/devreq', { cache: 'no-store' }).then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || r.status); return d; }); })
       .then(function(d){ DR = d.items || []; drRender(); })
-      .catch(function(e){ $('drList').innerHTML = '<p class="empty">' + esc(e.message || '불러오지 못했습니다.') + '</p>'; });
+      .catch(function(e){ $('drList').innerHTML = '<p class="empty">' + esc(e.message || '불러오지 못했습니다. 서버 연결을 확인하고 페이지를 다시 열어 주세요.') + '</p>'; });
   }
   $('drAll').addEventListener('change', function(){ drPage = 1; drRender(); });
   $('drList').addEventListener('click', function(e){
