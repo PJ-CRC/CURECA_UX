@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261215-155524",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-15T15:55:24+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "작업방",
+  "page": "Run/Quick Start Ⓛ",
+  "frame": "LI-RUN-P",
+  "nodeId": "5513:108317",
+  "type": "",
+  "text": "작업방 2.1 1차 구역 표기 되돌림 (전치사 규칙)",
+  "note": "전치사 규칙 일괄 수정 때 2.1 1차 구역까지 바뀐 28곳을 원래 글자로 되돌림(2차만 반영 대상). Run/Quick Start: Detected on → Detected On 4곳(LI-RUN-P, Popup-case#4), Location in Storage → Location in storage 4곳(LI-RUN-03-P, LI-RUN-01-P, LI-IVT-04-T-P). Inventory: Location in Storage → Location in storage 20곳(LI · TI-IVT-03/04-T-P, LotModal). 1차 디스크립션에 칠했던 빨간색도 원래 색으로 되돌림(옛 LI-RUN-P 2.1.05 단락은 원래 빨간색이라 그대로). 2차 구역은 그대로.",
+  "shot": ""
+}
