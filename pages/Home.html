@@ -419,11 +419,11 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
     var sheet = !plan ? Promise.resolve(null) : j('/api/sheet').then(function(conf){
       var az = conf && conf.provider === 'azure', gid = conf && (conf.wbsGid || ((/[#&?]gid=(\d+)/.exec(conf.sheetUrl || '') || [])[1] || ''));
       var on = conf && conf.configured && (!az || conf.azurePat || conf.azureShared);
-      if (!on) { CAL.note = '일정이 아직 연결되지 않았어요. 일정/작업에서 구글 시트나 Azure DevOps를 연결하면 마감 업무가 함께 보여요.'; return null; }
+      if (!on) { CAL.note = '일정이 아직 연결되지 않았어요. 일정/작업에서 구글 시트나 Azure DevOps를 연결하면 여기에도 보여요.'; return null; }
       return j('/api/sheet/data?cache=1&' + (az ? 'azure=1' : 'style=1&gid=' + encodeURIComponent(gid))).then(function(r){
         var c = r && r.cache && r.data, W = c ? window.WBSCHED.items(c, (!az && conf.cols) || null) : null;
-        if (!W) { CAL.note = '일정 사본이 아직 없어요. 일정/작업 화면을 한 번 열면 마감 업무를 받아 와요.'; return null; }
-        CAL.note = r.cachedAt ? '마감 업무는 ' + String(r.cachedAt).slice(5, 16).replace('T', ' ') + ' 일정 사본 기준이에요.' : '';
+        if (!W) { CAL.note = '일정을 아직 받아 오지 않았어요. 일정/작업 화면을 한 번 열면 여기에도 보여요.'; return null; }
+        CAL.note = r.cachedAt ? '일정은 ' + String(r.cachedAt).slice(5, 16).replace('T', ' ') + ' 기준이에요. 날짜 칸에는 끝나는 날에 보여요.' : '';
         return W.items;
       });
     }).catch(function(){ return null; });
@@ -447,7 +447,7 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
       x.due.forEach(function(it){ ev.push('<span class="ev due ' + (CL[it.cat] || '') + '" title="' + esc((it.menu ? it.menu + ' ' : '') + (it.task || '') + ' · ' + (it.status || '')) + '">' + esc(it.task || it.menu || '-') + '</span>'); });
       x.memos.forEach(function(m){ ev.push('<span class="ev memo" title="' + esc(m.text) + '">' + esc(m.text.split('\n')[0]) + '</span>'); });
       var shown = ev.slice(0, 3).join('') + (ev.length > 3 ? '<span class="ev more">+' + (ev.length - 3) + '건 더</span>' : '');
-      var lab = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'[d.getDay()] + '요일' + (x.due.length ? ', 마감 ' + x.due.length + '건' : '') + (x.memos.length ? ', 메모 ' + x.memos.length + '건' : '');
+      var lab = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'[d.getDay()] + '요일' + (x.due.length ? ', 일정 ' + x.due.length + '건' : '') + (x.memos.length ? ', 메모 ' + x.memos.length + '건' : '');
       h += '<button type="button" class="day' + (i % 7 === 0 || i % 7 === 6 ? ' we' : '') + (t === t0 ? ' today' : t < t0 ? ' past' : '') + '" data-d="' + ymd(d) + '" aria-label="' + lab + '"><span class="dn">' + (d.getDate() === 1 || i === 0 ? (d.getMonth() + 1) + '/' : '') + d.getDate() + '</span>' + shown + '</button>';
     }
     h += '</div>' + (CAL.note ? '<p class="cal-f">' + esc(CAL.note) + '</p>' : '');
@@ -460,7 +460,7 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
     var p = DLG.date.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), x = dayItems(d);
     $('dlgH').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'[d.getDay()] + '요일';
     var h = '';
-    if (x.due.length) h += '<h3>마감 업무 ' + x.due.length + '건</h3><ul>' + x.due.map(function(it){
+    if (x.due.length) h += '<h3>일정 ' + x.due.length + '건</h3><ul>' + x.due.map(function(it){
       return '<li><span class="t">' + esc(it.task || '-') + (it.menu || it.owner ? '<small>' + esc([it.menu, it.owner].filter(Boolean).join(' / ')) + '</small>' : '') + '</span><span class="st ' + ({ done: 'ok', review: 'warn' }[it.cat] || 'prog') + '">' + esc(it.status || '-') + '</span></li>';
     }).join('') + '</ul>';
     h += '<h3>내 메모' + (x.memos.length ? ' ' + x.memos.length + '건' : '') + '</h3>' + (x.memos.length ? '<ul>' + x.memos.map(function(m){

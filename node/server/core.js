@@ -142,7 +142,7 @@ const APPROVALS = [];
 const APPROVE_KEYS = APPROVALS.map((a) => a.key);
 // 관리 권한(메뉴 · 승인 권한과 따로, 2026-11-16): 계정의 manages. teamProjects = 자기 소속 팀의 프로젝트(Figma 링크) 목록 · 순서 고치기.
 //  이 권한이 있으면 최고관리자가 아니어도 계정 관리 화면에 들어가지만 「팀 프로젝트」 칸만 보인다
-const MANAGES = [{ key: 'teamProjects', label: '팀 프로젝트 링크 관리', where: '계정 관리 › 팀 프로젝트 — 자기 소속 팀의 Figma 링크 추가 · 순서 · 지우기' }];
+const MANAGES = [{ key: 'teamProjects', label: '팀 프로젝트 링크 관리', where: '계정 관리 › 팀 프로젝트 - 자기 소속 팀의 Figma 링크 추가 · 순서 · 지우기' }];
 const MANAGE_KEYS = MANAGES.map((m) => m.key);
 const arr = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
