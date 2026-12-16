@@ -24,7 +24,7 @@
 | LID-INS-018 | ref | 사용 | 법인 검토 완료 | T | txt | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | 이벤트 아이콘 | Dashboard (All) | TI-ADS |
 | LID-EVT-005 | ref | 사용 | 법인 검토 완료 | T | txt | Instrument | 장비 | Instrument | Instrumento | Instrumento | Strumento | Instrument | LID-COM-MEN-016 | 연결 상태 | Dashboard (All) | TI-ADS |
 | LID-TMG-022 | ref | 사용 | 법인 검토 완료 | T | title | Test Status | 검사 상태 | Teststatus | Estado do Teste | Estado de la Prueba | Stato Test | Statut du test | LID-COM-MEN-011 | 영역 타이틀 | Dashboard (All) | TI-ADS |
-| LID-TMG-023 | ref | 사용 | 법인 검토 완료 | T | txt | Total Batches | 총 배치 수 | Batches Gesamt | Total de Batches | Total de Batches | Totale Batch | Total des batchs |  | 전체 Batch 수 | Dashboard (All) | TI-ADS |
+| LID-TMG-023 | ref | 사용 | 법인 검토 완료 | T | txt | Total Batches | 총 Batch 수 | Batches Gesamt | Total de Batches | Total de Batches | Totale Batch | Total des batchs |  | 전체 Batch 수 | Dashboard (All) | TI-ADS |
 | LID-TMG-024 | ref | 사용 | 법인 검토 완료 | T | txt | Remaining Time | 남은 시간 | Verbleibende Zeit | Tempo Restante | Tiempo Restante | Tempo Rimanente | Temps restant |  | 잔여 검사 시간 | Dashboard (All) | TI-ADS |
 | LID-TMG-026 | ref | 사용 | 법인 검토 완료 | T | txt | Elapsed | 경과 | Verstrichen | Decorrido | Transcurrido | Trascorso | Écoulé |  | 누적 검사 시간 | Dashboard (All) | TI-ADS |
 | LID-TMG-027 | ref | 사용 | 법인 검토 완료 | T | txt | Estimated Total | 예상 총 소요 시간 | Geschätzt gesamt | Total Estimado | Total Estimado | Totale Stimato | Total estimé |  | 총 예상 소요 시간 | Dashboard (All) | TI-ADS |

@@ -12,7 +12,7 @@
 | LID-DAS-015 |  | 사용 | AI 번역 | T/L | txt | In Progress | 진행 중 | In Bearbeitung | Em Andamento | En Curso | In Corso | En cours | LID-COM-SCD-010 | 주문 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-016 |  | 사용 | AI 번역 | T/L | txt | Completed | 완료 | Abgeschlossen | Concluído | Completado | Completato | Terminé | LID-COM-SCD-011 | 주문 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-TMG-022 | ref | 사용 | 법인 검토 완료 | T/L | title | Test Status | 검사 상태 | Teststatus | Estado do Teste | Estado de la Prueba | Stato Test | Statut du test | LID-COM-MEN-011 | 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
-| LID-TMG-023 | ref | 사용 | 법인 검토 완료 | T/L | txt | Total Batches | 총 배치 수 | Batches Gesamt | Total de Batches | Total de Batches | Totale Batch | Total des batchs |  | 전체 Batch 수 | Dashboard | TI-DAS / LI-DAS |
+| LID-TMG-023 | ref | 사용 | 법인 검토 완료 | T/L | txt | Total Batches | 총 Batch 수 | Batches Gesamt | Total de Batches | Total de Batches | Totale Batch | Total des batchs |  | 전체 Batch 수 | Dashboard | TI-DAS / LI-DAS |
 | LID-TMG-024 | ref | 사용 | 법인 검토 완료 | T/L | txt | Remaining Time | 남은 시간 | Verbleibende Zeit | Tempo Restante | Tiempo Restante | Tempo Rimanente | Temps restant |  | 잔여 검사 시간 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-003 |  | 삭제 | 법인 검토 완료 | T/L | txt | Elapsed Time |  | Verstrichene Zeit | Tempo Decorrido | Tiempo Transcurrido | Tempo Trascorso | Temps écoulé |  | 같은 문구 LID-TMG-026 과 합침, 아래 ref 행 | Dashboard | TI-DAS / LI-DAS |
 | LID-TMG-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | Elapsed | 경과 | Verstrichen | Decorrido | Transcurrido | Trascorso | Écoulé |  |  | Dashboard | TI-DAS / LI-DAS |
