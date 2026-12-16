@@ -33,7 +33,7 @@
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 검사 대상 항목 수량 | Dashboard (All) | TI-ADS |
 | LID-RUN-024 | ref | 사용 | 법인 검토 완료 | T | txt | STAT | - | - | - | - | - | - |  | 응급 검체 개수 | Dashboard (All) | TI-ADS |
 | LID-DAS-018 | ref | 사용 | AI 번역 | T | txt | Failed | 실패 | Fehlgeschlagen | Falhou | Fallido | Non Riuscito | Échoué | LID-COM-SCD-004 | 검체 상태 | Dashboard (All) | TI-ADS |
-| LID-DAS-019 | ref | 사용 | AI 번역 | T | txt | Not Tested | 검사 안됨 | Nicht Getestet | Não Testado | No Analizado | Non Testato | Non testé | LID-COM-SCD-006 | 검체 상태 | Dashboard (All) | TI-ADS |
+| LID-DAS-019 | ref | 사용 | AI 번역 | T | txt | Not Tested | 검사 안 됨 | Nicht Getestet | Não Testado | No Analizado | Non Testato | Non testé | LID-COM-SCD-006 | 검체 상태 | Dashboard (All) | TI-ADS |
 | LID-DAS-027 | ref | 사용 | AI 번역 | T | title | Inventory Status | 재고 상태 | Bestandsstatus | Estado do Inventário | Estado del Inventario | Stato Inventario | État de l'inventaire |  | 영역 타이틀 | Dashboard (All) | TI-ADS |
 | LID-DAS-028 | ref | 사용 | AI 번역 | T | txt | Insufficient | 부족 | Unzureichend | Insuficiente | Insuficiente | Insufficiente | Insuffisant | LID-COM-SCD-043 | 재고 상태 | Dashboard (All) | TI-ADS |
 | LID-DAS-029 | ref | 사용 | AI 번역 | T | txt | Low | 부족 임박 | Niedrig | Baixo | Bajo | Basso | Faible | LID-COM-SCD-045 | 재고 상태 | Dashboard (All) | TI-ADS |

@@ -24,7 +24,7 @@
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T/L | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 검사 대상 항목 수량 | Dashboard | TI-DAS / LI-DAS |
 | LID-RUN-024 | ref | 사용 | 법인 검토 완료 | T/L | txt | STAT | - | - | - | - | - | - |  | 응급 검체 개수 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-018 |  | 사용 | AI 번역 | T/L | txt | Failed | 실패 | Fehlgeschlagen | Falhou | Fallido | Non Riuscito | Échoué | LID-COM-SCD-004 | 검체 상태 | Dashboard | TI-DAS / LI-DAS |
-| LID-DAS-019 |  | 사용 | AI 번역 | T/L | txt | Not Tested | 검사 안됨 | Nicht Getestet | Não Testado | No Analizado | Non Testato | Non testé | LID-COM-SCD-006 | 검체 상태 | Dashboard | TI-DAS / LI-DAS |
+| LID-DAS-019 |  | 사용 | AI 번역 | T/L | txt | Not Tested | 검사 안 됨 | Nicht Getestet | Não Testado | No Analizado | Non Testato | Non testé | LID-COM-SCD-006 | 검체 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-SPT-015 | ref | 사용 | 법인 검토 완료 | T/L | btn | More | 더보기 | Mehr | Mais | Más | Altro | Plus | LID-COM-BTN-018 | 더보기 버튼 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-008 |  | 사용 | 법인 검토 완료 | T/L | title | Instrument Status | 장비 상태 | Gerätestatus | Estado do Instrumento | Estado del Instrumento | Stato Strumento | État de l'instrument |  | 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-020 |  | 사용 | AI 번역 | T/L | txt | Not Initialized | 초기화 필요 | Nicht initialisiert | Não Inicializado | No Inicializado | Non Inizializzato | Non initialisé | LID-COM-SCD-012 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |

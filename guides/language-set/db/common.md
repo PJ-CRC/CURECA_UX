@@ -301,7 +301,7 @@
 | LID-COM-SCD-003 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Running | 검사 중 | Läuft | Em Execução | En Ejecución | In Esecuzione | En cours | 검체/검사상태 |  |
 | LID-COM-SCD-004 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Failed | 실패 | Fehlgeschlagen | Falhou | Fallido | Non Riuscito | Échoué | 검체/검사상태 |  |
 | LID-COM-SCD-005 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Completed | 완료됨 | Abgeschlossen | Concluído | Completado | Completato | Terminé | 검체/검사상태 |  |
-| LID-COM-SCD-006 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Not Tested | 검사 안됨 | Nicht Getestet | Não Testado | No Analizado | Non Testato | Non testé | 검체/검사상태 |  |
+| LID-COM-SCD-006 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Not Tested | 검사 안 됨 | Nicht Getestet | Não Testado | No Analizado | Non Testato | Non testé | 검체/검사상태 |  |
 | LID-COM-SCD-007 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Not Ready | 준비 안 됨 | Nicht Bereit | Não disponivel | No Listo | Non Pronto | Non prêt | Run 실행가능상태 |  |
 | LID-COM-SCD-008 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Ready to Run | 준비 완료 | Startbereit | Pronto para Executar | Listo para Ejecutar | Pronto per Esecuzione | Prêt à exécuter | Run 실행가능상태 |  |
 | LID-COM-SCD-009 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Pending | 대기 중 | Ausstehend | Pendente | Pendiente | In Attesa | En attente | 검사 주문 상태 정보 |  |

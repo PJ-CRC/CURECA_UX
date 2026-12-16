@@ -29,7 +29,7 @@
 | LID-EVT-003 | ref | 사용 | 법인 검토 완료 | T | txt | All | 전체 | Alle | Todos | Todos | Tutti | Tous |  | 드롭다운 기본값 | Information | TI-INF-03-01 |
 | LID-TMG-039 | ref | 사용 | AI 번역 | T | txt | Completed | 완료됨 | Abgeschlossen | Concluído | Completado | Completato | Terminé | LID-COM-SCD-005 | 종료 상태값 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-DAS-018 | ref | 사용 | AI 번역 | T | txt | Failed | 실패 | Fehlgeschlagen | Falhou | Fallido | Non Riuscito | Échoué | LID-COM-SCD-004 | 종료 상태값 | Information | TI-INF-03-01 / TI-INF-03-02 |
-| LID-DAS-019 | ref | 사용 | AI 번역 | T | txt | Not Tested | 검사 안됨 | Nicht Getestet | Não Testado | No Analizado | Non Testato | Non testé | LID-COM-SCD-006 | 종료 상태값 | Information | TI-INF-03-01 / TI-INF-03-02 |
+| LID-DAS-019 | ref | 사용 | AI 번역 | T | txt | Not Tested | 검사 안 됨 | Nicht Getestet | Não Testado | No Analizado | Non Testato | Non testé | LID-COM-SCD-006 | 종료 상태값 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-INF-018 |  | 사용 | AI 번역 | T | txt | Partially Completed | 검사 부분 완료 | Teilweise abgeschlossen | Parcialmente Concluído | Parcialmente Completado | Parzialmente Completato | Partiellement terminé |  | 종료 상태값 | Information | TI-INF-03-01 |
 | LID-INF-019 |  | 사용 | AI 번역 | T | txt | Stopped | 검사 중지 | Gestoppt | Parado | Detenido | Arrestato | Arrêté |  | 종료 상태값 | Information | TI-INF-03-01 |
 | LID-INF-020 |  | 사용 | AI 번역 | T | txt | Generated Date | 생성 일자 | Erstellungsdatum | Data de Geração | Fecha de Generación | Data di Generazione | Date de génération |  | 기간 필터 레이블 | Information | TI-INF-03-01 |
