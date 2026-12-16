@@ -408,7 +408,11 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 
 /* ── 설정(2026-12-15): 왼쪽 목록(계정 정보 · 비밀번호 변경 · 메시지 · 알림 내역 · 시작 안내) + 오른쪽 내용.
    설정 화면(Account.html)과 시작 안내(Setup.html)가 같은 목록을 쓴다 - appnav.js가 #setSide를 채운다 ── */
-.set-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}
+/* 메뉴는 넓은 틀(page-max) 왼쪽 끝, 내용은 화면 가운데(2026-12-16: 메뉴 200px만큼 내용이 오른쪽으로 치우쳐 보였다) - 오른쪽에 메뉴와 같은 빈 칸을 둬 가운데를 맞춘다 */
+.app-wrap.read.set-layout{max-width:var(--page-max)}
+.set-layout{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,920px) minmax(0,1fr);gap:32px;align-items:start}
+.set-layout > .set-side{grid-column:1;justify-self:start;width:200px;max-width:100%}
+.set-layout > .set-main{grid-column:2}
 .set-side{position:sticky;top:calc(var(--nav-h) + 24px);display:flex;flex-direction:column;gap:2px}
 .set-side .set-t{margin:4px 12px 10px;font-size:13px;font-weight:700;color:var(--ink-3)}
 .set-side a{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:8px;color:var(--ink-2);font-size:14px;font-weight:500;text-decoration:none}
@@ -419,6 +423,7 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .set-main{min-width:0}
 @media (max-width:900px){
   .set-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+  .set-layout > .set-side,.set-layout > .set-main{grid-column:1;width:auto}
   .set-side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
   .set-side .set-t{display:none}
   .set-side a{height:34px}

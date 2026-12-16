@@ -767,6 +767,7 @@ html.doc-ro [data-staleok]{display:none}
       applied = d[0].applied || {};
       (d[1].projects || []).forEach(function(p){ names[p.key] = p.name; editPage[p.key] = p.editablePageName; });
       if (d[1].team) { TEAM = d[1].team.id || 'cureca'; TEAMKEYS = (d[1].team.items || []).map(function(x){ return x.key; }); }
+      WORKKEY = d[1].workKey || '';
       return G;
     });
   }
@@ -1218,13 +1219,22 @@ html.doc-ro [data-staleok]{display:none}
       .catch(function(x){ b.disabled = false; WB.alert(x.message || '되돌리지 못했습니다.'); });
   });
   /* 이 문서를 작업 기준으로 적용한 파일들: 공통 규칙(guideId) · 종류별 적용(docs.{종류}.id, 정의서 등) */
+  /* 적용 프로젝트 표시는 Figma Workbench에서 열어 둔 프로젝트만(2026-12-16): 팀 프로젝트 · 이 브라우저 탭(wb.tabs) · 작업 링크 파일.
+     적용은 이 PC에 등록된 모든 프로젝트 폴더에 채워지므로(fillApplied) 탭을 닫은 프로젝트도 남아 보였다. 탭을 한 번도 안 열었으면 전부 */
+  var WORKKEY = '';
+  function openKeys(ks){
+    var tabs = null; try { tabs = JSON.parse(WB.store('wb.tabs') || 'null'); } catch(x){}
+    if (!Array.isArray(tabs)) return ks;
+    var on = TEAMKEYS.concat(tabs, WORKKEY ? [WORKKEY] : []);
+    return ks.filter(function(k){ return on.indexOf(k) >= 0; });
+  }
   function appliedKeys(){ return Object.keys(applied).filter(function(k){ var a = applied[k] || {}, ds = a.docs || {}; return a.guideId === id || Object.keys(ds).some(function(t){ return ds[t] && ds[t].id === id; }); }); }
   function head(m){
     document.title = m.title || 'UX 문서';
     /* 돌아가기: 그 문서 카테고리의 탭으로 (?doc=kind, 없으면 UX가이드) */
     var bk = document.querySelector('.back'); if (bk) bk.href = 'Common_UX_Guide.html?doc=' + (m.kind || 'guide');
     $('title').textContent = m.title || id;
-    var pills = [], keys = appliedKeys();
+    var pills = [], keys = openKeys(appliedKeys());
     if (keys.length) pills.push('<span class="pill on" title="이 문서를 작업 기준으로 적용한 프로젝트(Figma 파일) - 이 PC의 Claude가 이 프로젝트를 고칠 때 이 문서를 따릅니다">적용 프로젝트 <b>' + esc(keys.map(function(k){ return names[k] || k.slice(0, 6); }).join(', ')) + '</b></span>');
     if (/^https:\/\//i.test(m.link || '')) pills.push('<a class="pill" href="' + esc(m.link) + '" target="_blank" rel="noopener">기준 Figma <b>열기 ↗</b></a>');
     pills.push('<span class="pill">' + (G && G.rev ? '수정일' : '작성일') + ' <b>' + esc(String((G && G.updatedAt) || m.updatedAt || '').slice(0, 10)) + '</b></span>');

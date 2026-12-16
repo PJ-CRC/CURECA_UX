@@ -909,6 +909,18 @@ on('POST', '/api/notices', async ({ res, body, sendJson }) => {
   }
   return sendJson(res, 400, { error: 'action은 read · send' });
 }, { readSafe: true });
+// 일정 메모(2026-12-16, memos.js): 홈 2주 달력의 내 메모. GET ?from=&to=(YYYY-MM-DD) · POST {action:add(date,text) | edit(id,text) | del(id)}
+on('GET', '/api/memos', ({ q }) => ({ items: require('./memos').list(q.from, q.to) }));
+on('POST', '/api/memos', async ({ res, body, sendJson }) => {
+  const b = (await body()) || {}, M = require('./memos');
+  if (C.readonly || !core.exists(C.histDir)) return sendJson(res, 403, { error: '이 PC에서는 메모를 저장할 수 없습니다(읽기 전용이거나 공유 폴더가 없음).' });
+  try {
+    if (b.action === 'add') return { ok: true, item: M.add(b) };
+    if (b.action === 'edit') return { ok: true, item: M.edit(b) };
+    if (b.action === 'del') return { ok: M.del(b.id) };
+  } catch (e) { return sendJson(res, 400, { error: e.message }); }
+  return sendJson(res, 400, { error: 'action은 add · edit · del' });
+});
 on('GET', '/api/notices/people', () => ({ items: require('./notices').people(), team: core.currentTeam() }));
 on('GET', '/api/notices/sent', () => ({ items: require('./notices').sent() }));   // 내 정보 「보낸 메시지」
 on('GET', '/api/storage', () => {
