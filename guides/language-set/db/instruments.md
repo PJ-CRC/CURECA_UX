@@ -62,7 +62,7 @@
 | LID-INS-024 |  | 삭제 | 법인 검토 완료 | T/L | txt | RT | 실온 | Raumtemperatur | Temp. Ambiente | Temp. Ambiente | Temp. Ambiente | Temp. ambiante |  | 저장소 유형 값 | Instrument |  |
 | LID-INS-025 |  | 삭제 | 법인 검토 완료 | T/L | txt | Refrigerator | 냉장 | Kühlschrank | Frigorífico | Frigorífico | Frigorifero | Réfrigérateur | LID-COM-SCD-032 | 저장소 유형 값 | Instrument |  |
 | LID-INS-026 |  | 삭제 | 법인 검토 완료 | T/L | txt | Temp | 온도 | Temp. | Temp. | Temp. | Temp. | Temp. |  | 테이블 컬럼 값 | Instrument |  |
-| LID-INS-054 |  | 사용 | AI 번역 | T/L | txt | No item. | 항목 없음 | Kein Artikel. | Nenhum item. | Ningún elemento. | Nessun articolo. | Aucun article. |  | Storage 표 값 (보관 항목 없음) | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-INS-054 |  | 사용 | AI 번역 | T/L | txt | No data available. |  | Keine Daten verfügbar. | Sem dados disponíveis. | No hay datos disponibles. | Nessun dato disponibile. | Aucune donnée disponible. |  | 데이터 없음 안내 (목록 · 표, Common UX COMM-5-g Case 1 No Data) | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-IVT-053 | ref | 사용 | AI 번역 | T/L | txt | Waste Bin/Bottle | - | - | - | - | - | - | LID-COM-TRM-044 | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-052 |  | 삭제 | AI 번역 | T/L | txt | Waste Status | 폐기 상태 | Abfallstatus | Estado dos Resíduos | Estado de Residuo | Stato Rifiuti | État des déchets |  | 테이블 컬럼 값 | Instrument |  |
 | LID-EVT-001 | ref | 사용 | 법인 검토 완료 | T/L | txt | Event History | 이벤트 이력 | Ereignisverlauf | Histórico de Eventos | Historial de Eventos | Cronologia Eventi | Historique des événements |  | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |

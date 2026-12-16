@@ -1,8 +1,8 @@
-# 언어셋 · 공통 (A ~ E)
+# 언어셋 · 공통 (A ~ D)
 
 > 원본입니다. 여러 화면에서 같은 뜻으로 쓰는 말의 번역 기준입니다. 목록(메뉴별 파일)의 "참조 시트" 칸이 이 파일의 "공통 키"를 가리킵니다. 고치면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- Language ID: `LID-COM-{분류}-{세 자리}`. 분류는 A 고유명사 / 용어집 `TRM` · B 메뉴 / 내비게이션 `MEN` · C 상태값 / 코드값 `SCD` · D 버튼 `BTN` · E 안내 문구 `MSG`이고, 번호는 분류마다 v0.05 순서대로 붙였습니다(2026-11-17). E는 원본에서 새로 만든 분류로 엑셀 공통 시트에는 아직 없습니다(2026-12-09). 목록(메뉴별 파일)의 "참조 시트" 칸이 이 ID를 가리킵니다.
+- Language ID: `LID-COM-{분류}-{세 자리}`. 분류는 A 고유명사 / 용어집 `TRM` · B 메뉴 / 내비게이션 `MEN` · C 상태값 / 코드값 `SCD` · D 버튼 `BTN`이고, 번호는 분류마다 v0.05 순서대로 붙였습니다(2026-11-17). E 안내 문구(`MSG`)는 2026-12-16에 없앴습니다. 안내 문구는 메뉴 파일에서 관리하고, 엑셀에 E 시트를 뽑지 않습니다. 목록(메뉴별 파일)의 "참조 시트" 칸이 이 ID를 가리킵니다.
 
 ## A. 고유명사 / 용어집
 
@@ -383,11 +383,11 @@
 | LID-COM-BTN-026 | 삭제 | AI 번역 | Common | T/L | btn | 번역 | Discard |  | Verwerfen | Descartar | Descartar | Scarta | Abandonner | Discard 버튼 (Alert · Confirm 팝업) |  |
 | LID-COM-BTN-027 | 삭제 | AI 번역 | Common | L | btn | 번역 | Proceed |  | Fortfahren | Prosseguir | Proceder | Procedi | Poursuivre | Proceed 버튼 (Alert · Confirm 팝업) |  |
 
-## E. 안내 문구
+## E. 안내 문구 (2026-12-16 없앰, 기록으로만 둠)
 
 | Language ID | 상태 | 검증 상태 | 구분 | 플랫폼 | Type | 번역 여부 | English | Korean | German | Portuguese | Spanish | Italian | French | 맥락 메모 | 비고 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| LID-COM-MSG-001 | 사용 | AI 번역 | Common | T/L | txt | 번역 | No data available. |  | Keine Daten verfügbar. | Sem dados disponíveis. | No hay datos disponibles. | Nessun dato disponibile. | Aucune donnée disponible. | 등록된 데이터가 없을 때 안내 문구 (표 · 카드 · 목록 등 영역 상관없음) | Common UX COMM-5-g Case 1 No Data |
+| LID-COM-MSG-001 | 삭제 | AI 번역 | Common | T/L | txt | 번역 | No data available. |  | Keine Daten verfügbar. | Sem dados disponíveis. | No hay datos disponibles. | Nessun dato disponibile. | Aucune donnée disponible. | 등록된 데이터가 없을 때 안내 문구 (표 · 카드 · 목록 등 영역 상관없음) | Common UX COMM-5-g Case 1 No Data |
 
 ## 변경 이력
 
@@ -400,3 +400,4 @@
 | 2026-12-09 | LID-COM-MSG-001 영어 `No item found.` → `No data available.`, 다섯 언어 번역 다시 붙임 | Common UX COMM-5-g Case 1 문구 변경 (표 밖에서도 쓰는 범용 문구로), 사용자 요청 (정다예) |
 | 2026-12-14 | D 버튼 8건 추가(LID-COM-BTN-020 ~ 027: Leave · Exit Program · Overwrite · Activate · Deactivate · Continue · Discard · Proceed, 번역은 Alert · Confirm 팝업 줄 그대로, AI 번역) | R040 팝업 버튼을 공통 D로 (하승현 결정) |
 | 2026-12-14 | D 버튼 8건(LID-COM-BTN-020 ~ 027) 상태 `삭제`: Alert · Confirm · Toast 팝업은 언어셋 규칙과 별도로 관리하고 공통 ref를 쓰지 않아 쓰는 줄이 없어짐 | R041 팝업 언어셋 별도 규칙 (하승현) |
+| 2026-12-16 | E 분류(안내 문구)를 없앰: LID-COM-MSG-001 상태 `삭제`, 문구 `No data available.`는 Instrument LID-INS-054로 옮김 | 안내 문구는 모두 목록(메뉴 파일)에서 관리 (2026-12-16 서보경 결정) |
