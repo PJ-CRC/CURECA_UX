@@ -11,7 +11,7 @@
 | LID-DAS-034 |  | 사용 | AI 번역 | T | txt | Change how this instrument appears on your dashboard. | 대시보드에 표시되는 장비 이름을 변경합니다. | Ändern Sie, wie dieses Gerät auf Ihrem Dashboard angezeigt wird. | Altere a forma como este instrumento aparece no seu painel. | Cambie cómo aparece este instrumento en su panel de control. | Modifica il modo in cui questo strumento appare nella dashboard. | Modifiez l'affichage de cet instrument sur votre tableau de bord. |  | Popup 안내 문구 | Dashboard (All) | TI-ADS-P |
 | LID-STN-021 | ref | 사용 | 법인 검토 완료 | T | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 취소 버튼 | Dashboard (All) | TI-ADS-P |
 | LID-STN-022 | ref | 사용 | 법인 검토 완료 | T | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | 저장 버튼 | Dashboard (All) | TI-ADS-P |
-| LID-DAS-035 |  | 사용 | AI 번역 | T | btn | Enter | 입력 | Öffnen | Entrar | Entrar | Entra | Entrer |  | 장비 Dashboard 이동 버튼 | Dashboard (All) | TI-ADS |
+| LID-DAS-035 |  | 사용 | AI 번역 | T | btn | Enter | 진입 | Öffnen | Entrar | Entrar | Entra | Entrer |  | 장비 Dashboard 이동 버튼 | Dashboard (All) | TI-ADS |
 | LID-DAS-001 | ref | 사용 | 법인 검토 완료 | T | title | Today’s Orders | 오늘의 오더 | Heutige Aufträge | Pedidos de Hoje | Solicitudes de Hoy | Ordini di Oggi | Commandes du jour |  | 영역 타이틀 | Dashboard (All) | TI-ADS |
 | LID-DAS-002 | ref | 사용 | 법인 검토 완료 | T | txt | Orders | 오더 | Aufträge | Pedidos | Solicitudes | Ordini | Commandes |  | 접수된 검사 주문 총합 | Dashboard (All) | TI-ADS |
 | LID-DAS-014 | ref | 사용 | AI 번역 | T | txt | Pending | 대기 중 | Ausstehend | Pendente | Pendiente | In Attesa | En attente | LID-COM-SCD-009 | 주문 상태 | Dashboard (All) | TI-ADS |

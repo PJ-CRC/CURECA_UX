@@ -248,8 +248,8 @@
 | LID-COM-MEN-003 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Material Setup | 검사 재료 준비 | Material-Setup | Configuração de Material | Configuración de Materiales | Configurazione Materiali | Configuration des matériaux | LNB 메뉴명 |  |
 | LID-COM-MEN-004 | 사용 | AI 번역 | Common | L | btn | 번역 | Group Lots | Lot 그룹화 | Lot-Gruppierung | Agrupamento de Lote | Agrupación de Lotes | Raggruppamento Lotti | Regroupement des lots | LNB 서브메뉴 |  |
 | LID-COM-MEN-005 | 사용 | AI 번역 | Common | L | btn | 번역 | Prepare Carrier | Carrier 준비 | Carrier vorbereiten | Preparar Carrier | Preparar Carrier | Prepara Carrier | Préparer le carrier | LNB 서브메뉴 |  |
-| LID-COM-MEN-006 | 사용 | AI 번역 | Common | L | btn | 번역 | Load Materials | Material 투입 | Materialien laden | Carregar Materiais | Cargar Materiales | Carica Materiali | Charger les matériaux | LNB 서브메뉴 |  |
-| LID-COM-MEN-007 | 사용 | AI 번역 | Common | L | btn | 번역 | Empty Waste Bin | 폐기함 비우기 | Waste Bin leeren | Esvaziar Waste Bin | Vaciar Waste Bin | Svuota Waste Bin | Vider le Waste Bin | LNB 서브메뉴 |  |
+| LID-COM-MEN-006 | 사용 | AI 번역 | Common | L | btn | 번역 | Load Materials | Material 장착 | Materialien laden | Carregar Materiais | Cargar Materiales | Carica Materiali | Charger les matériaux | LNB 서브메뉴 |  |
+| LID-COM-MEN-007 | 사용 | AI 번역 | Common | L | btn | 번역 | Empty Waste Bin | Waste Bin 비우기 | Waste Bin leeren | Esvaziar Waste Bin | Vaciar Waste Bin | Svuota Waste Bin | Vider le Waste Bin | LNB 서브메뉴 |  |
 | LID-COM-MEN-008 | 사용 | AI 번역 | Common | L | btn | 번역 | View Trolley Info | Trolley 정보 보기 | Trolley-Informationen anzeigen | Ver Informações do Trolley | Ver Información del Trolley | Visualizza Informazioni Trolley | Afficher les informations du Trolley | LNB 서브메뉴 |  |
 | LID-COM-MEN-009 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Test Management | 검사 관리 | Testverwaltung | Gestão de Testes | Gestión de Pruebas | Gestione Test | Gestion des tests | LNB 메뉴명 |  |
 | LID-COM-MEN-010 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Test Order | 검사 오더 | Testauftrag | Pedido de Teste | Orden de Prueba | Ordine Test | Demande de test | LNB 서브메뉴 |  |
@@ -276,7 +276,7 @@
 | LID-COM-MEN-031 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Tube Setting | Tube 설정 | Tube-Einstellungen | Configuração de Tubes | Configuración de Tubes | Impostazioni Tube | Paramètres des tubes | LNB 서브메뉴 |  |
 | LID-COM-MEN-032 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Assay Pack Setting | Assay Pack 설정 | Assay-Pack-Einstellungen | Configuração de Assay Pack | Configuración de Assay Pack | Impostazioni Assay Pack | Paramètres Assay Pack | LNB 서브메뉴 |  |
 | LID-COM-MEN-033 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Information | 정보 | Informationen | Informações | Información | Informazioni | Informations | LNB 버튼명 |  |
-| LID-COM-MEN-034 | 사용 | AI 번역 | Common | T | btn | 번역 | Run Report | 가동 보고서 | Laufbericht | Relatório da Corrida | Informe del Run | Report Run | Rapport de run | LNB 서브메뉴 |  |
+| LID-COM-MEN-034 | 사용 | AI 번역 | Common | T | btn | 번역 | Run Report | 검사 보고서 | Laufbericht | Relatório da Corrida | Informe del Run | Report Run | Rapport de run | LNB 서브메뉴 |  |
 | LID-COM-MEN-035 | 사용 | AI 번역 | Common | T | btn | 번역 | Program | 프로그램 | Programm | Programa | Programa | Programma | Programme | LNB 서브메뉴 |  |
 | LID-COM-MEN-036 | 사용 | AI 번역 | Common | T | btn | 번역 | Manual | 매뉴얼 | Handbuch | Manual | Manual | Manuale | Manuel | LNB 서브메뉴 |  |
 | LID-COM-MEN-037 | 사용 | 법인 검토 완료 | Common | L | btn | 번역 | Quick Start | 빠른 검사 시작 | Schnellstart | Início Rápido | Inicio Rápido | Avvio Rapido | Démarrage rapide | LNB 버튼명 |  |

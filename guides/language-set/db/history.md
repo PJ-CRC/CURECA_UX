@@ -5076,3 +5076,24 @@
 | 2026-12-16 |  | ref: LID-DAS-009 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 추가 (Korean) |  | 장비 가동 중이거나 Inbound Trolley가 도킹된 경우에만 표시됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-INS-039 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | Door를 닫고 [잠금] 버튼을 눌러 모듈 가동을 재개하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | ref: LID-INS-039 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | Door를 닫고 [잠금] 버튼을 눌러 모듈 가동을 재개하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-006 | 공통 B. 메뉴 / 내비게이션 |  | 번역 수정 (Korean) | Material 투입 | Material 장착 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-007 | 공통 B. 메뉴 / 내비게이션 |  | 번역 수정 (Korean) | 폐기함 비우기 | Waste Bin 비우기 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-034 | 공통 B. 메뉴 / 내비게이션 |  | 번역 수정 (Korean) | 가동 보고서 | 검사 보고서 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-320 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 수정 (Korean) | 튜브 설정 | Tube 설정 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-024 | Information | TI-INF-03-01 / TI-INF-03-02 | 번역 수정 (Korean) | 실행자 | 검사자 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-083 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 수정 (Korean) | Trolley Floor의 QR 코드를 스캔하세요. | Trolley 층의 QR 코드를 스캔하세요. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-083 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 수정 (Korean) | Trolley Floor의 QR 코드를 스캔하세요. | Trolley 층의 QR 코드를 스캔하세요. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-084 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 수정 (Korean) | 스캔한 Trolley Floor에 Tray를 장착하세요. | 스캔한 Trolley 층에 Tray를 장착하세요. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-084 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 수정 (Korean) | 스캔한 Trolley Floor에 Tray를 장착하세요. | 스캔한 Trolley 층에 Tray를 장착하세요. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-085 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 수정 (Korean) | Trolley 내 장착된 Floor 수 | Trolley 내 장착된 층 수 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-085 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 수정 (Korean) | Trolley 내 장착된 Floor 수 | Trolley 내 장착된 층 수 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-009 | Dashboard | TI-DAS / LI-DAS | 번역 수정 (Korean) | 장비 가동 중이거나 Inbound Trolley가 도킹된 경우에만 표시됩니다. | 장비 가동 중이거나 Inbound Trolley가 장착된 경우에만 표시됩니다. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-009 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 수정 (Korean) | 장비 가동 중이거나 Inbound Trolley가 도킹된 경우에만 표시됩니다. | 장비 가동 중이거나 Inbound Trolley가 장착된 경우에만 표시됩니다. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-041 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 수정 (Korean) | 장비 가동 중이거나 Inbound Trolley가 도킹된 경우에만 표시됩니다. | 장비 가동 중이거나 Inbound Trolley가 장착된 경우에만 표시됩니다. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-LOG-017 | Login | TI-LOG-01-P / LI-LOG-01-P | 번역 수정 (Korean) | 영문자(A-Z, a-z), 숫자(0-9), 특수문자를 사용할 수 있습니다. | 영문(A-Z, a-z), 숫자(0-9), 특수문자를 사용할 수 있습니다. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-LOG-017 | Profile | TI-CPW-02-P/Case / LI-CPW-02-P/Case | 번역 수정 (Korean) | 영문자(A-Z, a-z), 숫자(0-9), 특수문자를 사용할 수 있습니다. | 영문(A-Z, a-z), 숫자(0-9), 특수문자를 사용할 수 있습니다. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-LOG-017 | Account Setting | TI-STN-05-01-P/Case / TI-STN-05-03-P/Case | 번역 수정 (Korean) | 영문자(A-Z, a-z), 숫자(0-9), 특수문자를 사용할 수 있습니다. | 영문(A-Z, a-z), 숫자(0-9), 특수문자를 사용할 수 있습니다. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-058 | Material Setup | LI-TSS-PSI-SAM-01-04 / LI-TSS-PSI-SAM-02-03 / LI-TSS-PSI-SAM-03-03 | 번역 수정 (Korean) | 새 Sample | - | New 배지처럼 영어 그대로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-075 | Material Setup | LI-TSS-PSI-SAM-02-03 | 번역 수정 (Korean) | 새 Tray | - | New 배지처럼 영어 그대로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-075 | Material Setup | LI-TSS-PSI-LCR-01-04 | 번역 수정 (Korean) | 새 Tray | - | New 배지처럼 영어 그대로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-035 | Dashboard (All) | TI-ADS | 번역 수정 (Korean) | 입력 | 진입 | 장비 Dashboard로 들어가는 버튼이라 진입으로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |

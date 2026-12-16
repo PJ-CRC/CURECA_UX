@@ -6,7 +6,7 @@
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| LID-STN-320 |  | 사용 | AI 번역 | T/L | title | Tube Setting | 튜브 설정 | Tube-Einstellungen | Configuração de Tubes | Configuración de Tubes | Impostazioni Tube | Paramètres des tubes | LID-COM-MEN-031 | 화면 타이틀. 새 메뉴 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
+| LID-STN-320 |  | 사용 | AI 번역 | T/L | title | Tube Setting | Tube 설정 | Tube-Einstellungen | Configuração de Tubes | Configuración de Tubes | Impostazioni Tube | Paramètres des tubes | LID-COM-MEN-031 | 화면 타이틀. 새 메뉴 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-321 |  | 사용 | AI 번역 | T/L | txt | LIS Code | LIS 코드 | LIS-Code | Código LIS | Código LIS | Codice LIS | Code LIS |  | 검색 레이블·컬럼·상세 레이블 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-322 |  | 사용 | AI 번역 | T/L | txt | Enter LIS code | LIS 코드를 입력하세요 | LIS-Code eingeben | Insira o código LIS | Introduzca el código LIS | Inserisci il codice LIS | Saisissez le code LIS |  | 플레이스홀더 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-323 |  | 사용 | AI 번역 | T/L | txt | System Code | 시스템 코드 | Systemcode | Código do Sistema | Código del Sistema | Codice di Sistema | Code système |  | 검색 레이블·컬럼·상세 레이블 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P |
