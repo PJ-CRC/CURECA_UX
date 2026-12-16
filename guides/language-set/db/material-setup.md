@@ -50,7 +50,7 @@
 | LID-MAS-489 |  | 사용 | AI 번역 | L | txt | SD1 | - | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
 | LID-MAS-490 |  | 사용 | AI 번역 | L | txt | SD2 | - | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
 | LID-MAS-491 |  | 사용 | AI 번역 | L | txt | SD3 | - | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
-| LID-MAS-492 |  | 사용 | AI 번역 | L | txt | New PCR Box |  | Neue PCR Box | Nova PCR Box | Nueva PCR Box | Nuova PCR Box | Nouvelle PCR Box |  | 그림 표시 | Material Setup | LI-TSS-LTG-02-03 |
+| LID-MAS-492 |  | 사용 | AI 번역 | L | txt | New PCR Box | - | Neue PCR Box | Nova PCR Box | Nueva PCR Box | Nuova PCR Box | Nouvelle PCR Box |  | 그림 표시 | Material Setup | LI-TSS-LTG-02-03 |
 | LID-MAS-181 |  | 사용 | AI 번역 | L | title | Select positions to remove | 제거할 위치 선택 | Zu entfernende Positionen auswählen | Selecione as posições a remover | Seleccione las posiciones que desea quitar | Seleziona le posizioni da rimuovere | Sélectionnez les positions à retirer |  | Remove Popup 타이틀 | Material Setup | LI-TSS-CMP-01 |
 | LID-STA-020 | ref | 사용 | 법인 검토 완료 | L | txt | Select All | 전체 선택 | Alle auswählen | Selecionar Tudo | Seleccionar Todo | Seleziona Tutto | Tout sélectionner |  | Remove Popup 전체 선택 | Material Setup | LI-TSS-CMP-01 |
 | LID-INS-004 | ref | 사용 | 법인 검토 완료 | L | txt | Disabled | 비활성화 | Deaktiviert | Desativado | Deshabilitado | Disabilitato | Désactivé | LID-COM-SCD-024 | Remove Popup 범례 | Material Setup | LI-TSS-CMP-01 |
