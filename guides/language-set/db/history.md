@@ -5055,3 +5055,5 @@
 | 2026-12-16 |  | ref: LID-MAS-055 | Material Setup | LI-TSS-DXI-06 | 번역 추가 (Korean) |  | 필요한 수량을 모두 장착할 때까지 반복하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-MAS-057 | Material Setup | LI-TSS-PSI-SAM-01-03 | 번역 추가 (Korean) |  | Socket 내 사용 중인 Hole 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | ref: LID-MAS-057 | Material Setup | LI-TSS-PSI-PKI-03 | 번역 추가 (Korean) |  | Socket 내 사용 중인 Hole 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-070 | Material Setup | LI-TSS-PSI-SAM-02-02 | 번역 추가 (Korean) |  | 장착할 Tray Slot의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-070 | Material Setup | LI-TSS-PSI-LCR-01-03 | 번역 추가 (Korean) |  | 장착할 Tray Slot의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
