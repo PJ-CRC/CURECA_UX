@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_chat_20261216-103110",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-16T10:31:10+09:00",
+  "from": "2026-12-16T10:20:11+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "<artifact-content-authored-by-others/> The summarized conversation included Arti…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 19
+  },
+  "calls": 19,
+  "input": 40,
+  "cacheWrite": 255645,
+  "cacheRead": 4549309,
+  "output": 65092,
+  "total": 4870086,
+  "usd": 4.257
+}
