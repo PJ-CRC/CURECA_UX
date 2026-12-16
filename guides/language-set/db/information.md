@@ -51,7 +51,7 @@
 | LID-INF-029 |  | 사용 | AI 번역 | T | txt | Products (Total / Processed) | 제품 (전체 / 진행 완료) | Produkte (Gesamt / Verarbeitet) | Produtos (Total / Processados) | Productos (Total / Procesados) | Prodotti (Totale / Elaborati) | Produits (total / traités) |  | 리포트 항목 | Information | TI-INF-03-02 |
 | LID-INF-031 |  | 사용 | AI 번역 | T | txt | Total TAT (Turnaround Time) | 총 TAT (Turnaround Time) | Gesamt-TAT (Bearbeitungszeit) | TAT Total (Tempo de Resposta) | TAT Total (Tiempo de Respuesta) | TAT Totale (Tempo di Risposta) | TAT total (délai d'exécution) |  | 리포트 항목 | Information | TI-INF-03-02 |
 | LID-RUN-024 | ref | 사용 | 법인 검토 완료 | T | txt | STAT | - | - | - | - | - | - |  | 응급 검체 표시 | Information | TI-INF-03-02 |
-| LID-TMG-028 | ref | 사용 | 법인 검토 완료 | T | txt | {h} h {m} m | 00시간 00분 | {h} Std {m} Min | {h} h {m} m | {h} h {m} m | {h} h {m} m | {h} h {m} m |  | 시간 표기 | Information | TI-INF-03-02 |
+| LID-TMG-028 | ref | 사용 | 법인 검토 완료 | T | txt | {h} h {m} m | {h}시간 {m}분 | {h} Std {m} Min | {h} h {m} m | {h} h {m} m | {h} h {m} m | {h} h {m} m |  | 시간 표기 | Information | TI-INF-03-02 |
 | LID-INF-032 |  | 사용 | AI 번역 | T | title | Tests by Product Group | 제품군별 검사 | Tests nach Produktgruppe | Testes por Grupo de Produtos | Pruebas por Grupo de Productos | Test per Gruppo di Prodotti | Tests par groupe de produits |  | 영역 타이틀 | Information | TI-INF-03-02 |
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 도넛 차트 중앙 | Information | TI-INF-03-02 |
 | LID-INF-033 |  | 사용 | AI 번역 | T | txt | Group | 그룹 | Gruppe | Grupo | Grupo | Gruppo | Groupe |  | 테이블 컬럼 | Information | TI-INF-03-02 |
