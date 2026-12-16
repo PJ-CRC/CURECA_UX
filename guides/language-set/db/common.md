@@ -217,7 +217,7 @@
 | LID-COM-TRM-199 | 사용 | 법인 검토 완료 | Common | T/L | noun | 번역 | Volume(μL) | 용량 (μL) | Volumen(µL) | Volume(µL) | Volumen(µL) | Volume(µL) | Volume(µL) | 핵산 추출 셋팅 정보 | Volume만 번역 |
 | LID-COM-TRM-200 | 사용 | 법인 검토 완료 | Common | T/L | noun | 번역 | Keep Temp.(˚C) | 유지 온도 (˚C) | Keep Temp.(°C) | Keep Temp.(°C) | Keep Temp.(°C) | Temperatura di mantenimento(°C) | Temp. de conservation (°C) | 핵산 추출 셋팅 정보 | Keep Temperature만 번역 |
 | LID-COM-TRM-201 | 사용 | 법인 검토 완료 | Common | T/L | noun | 번역 | Action | 동작 | Aktion | Ação | Acción | Azione | Action | Action / 핵산 추출 셋팅 정보 |  |
-| LID-COM-TRM-202 | 사용 | 법인 검토 완료 | Common | T/L | noun | 번역 | Not use | 미사용 | Nicht verwenden | Não usar | No usar | Non usare | Non utilisé | Action / 핵산 추출 셋팅 정보 |  |
+| LID-COM-TRM-202 | 사용 | 법인 검토 완료 | Common | T/L | noun | 번역 | Not use | 사용 안 함 | Nicht verwenden | Não usar | No usar | Non usare | Non utilisé | Action / 핵산 추출 셋팅 정보 |  |
 | LID-COM-TRM-203 | 사용 | 법인 검토 완료 | Common | T/L | noun | 번역 | For. | 정방향 | Vorwärts | Avanço | Avance | Avanti | Avant | Action / 핵산 추출 셋팅 정보 |  |
 | LID-COM-TRM-204 | 사용 | 법인 검토 완료 | Common | T/L | noun | 번역 | For. U/D | 정방향 상/하 | Vorwärts Auf/Ab | Avanço Cima/Baixo | Avance Arriba/Abajo | Avanti Su/Giù | Avant Haut/Bas | Action / 핵산 추출 셋팅 정보 |  |
 | LID-COM-TRM-205 | 사용 | 법인 검토 완료 | Common | T/L | noun | 번역 | Rev. | 역방향 | Rückwärts | Retrocesso | Retroceso | Indietro | Arrière | Action / 핵산 추출 셋팅 정보 |  |
@@ -318,8 +318,8 @@
 | LID-COM-SCD-020 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Error | 오류 | Fehler | Erro | Error | Errore | Erreur | 장비구동상태 |  |
 | LID-COM-SCD-021 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Connected | 연결됨 | Verbunden | Ligado | Conectado | Connesso | Connecté | 장비구동상태_연결상태 |  |
 | LID-COM-SCD-022 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Disconnected | 연결 안 됨 | Getrennt | Desligado | Desconectado | Disconnesso | Déconnecté | 장비구동상태_연결상태 |  |
-| LID-COM-SCD-023 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Enabled | 사용 | Aktiviert | Ativado | Habilitado | Abilitato | Activé | 장비구동상태_사용상태 |  |
-| LID-COM-SCD-024 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Disabled | 사용 안 함 | Deaktiviert | Desativado | Deshabilitado | Disabilitato | Désactivé | 장비구동상태_사용상태 |  |
+| LID-COM-SCD-023 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Enabled | 활성화 | Aktiviert | Ativado | Habilitado | Abilitato | Activé | 장비구동상태_사용상태 |  |
+| LID-COM-SCD-024 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Disabled | 비활성화 | Deaktiviert | Desativado | Deshabilitado | Disabilitato | Désactivé | 장비구동상태_사용상태 |  |
 | LID-COM-SCD-025 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Locked | 잠김 | Gesperrt | Bloqueado | Bloqueado | Bloccato | Verrouillé | 장비구동상태_잠김상태 |  |
 | LID-COM-SCD-026 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Unlocked | 잠금 해제 | Entsperrt | Desbloqueado | Desbloqueado | Sbloccato | Déverrouillé | 장비구동상태_잠김상태 |  |
 | LID-COM-SCD-027 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Open | 열림 | Offen | Aberto | Abierto | Aperto | Ouvert | 장비구동상태_Door 상태 |  |
@@ -344,7 +344,7 @@
 | LID-COM-SCD-046 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Sufficient | 충분 | Ausreichend | Suficiente | Suficiente | Sufficiente | Suffisant | 소모품/시약 재고 상태 |  |
 | LID-COM-SCD-047 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Valid | 유효함 | Gültig | Válido | Válido | Valido | Valide | 시약유효기간상태 |  |
 | LID-COM-SCD-048 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Under 30 days | 30일 이내 만료 | Unter 30 Tagen | Menos de 30 Dias | Menos de 30 Días | Meno di 30 Giorni | Moins de 30 jours | 시약유효기간상태 |  |
-| LID-COM-SCD-049 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Expired | 만료 | Abgelaufen | Expirado | Caducado | Scaduto | Expiré | 시약 유효기간 상태 |  |
+| LID-COM-SCD-049 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Expired | 만료됨 | Abgelaufen | Expirado | Caducado | Scaduto | Expiré | 시약 유효기간 상태 |  |
 | LID-COM-SCD-050 | 사용 | AI 번역 | Common | T/L | txt | 미번역 | Admin | - | - | - | - | - | - | LNB 권한 표시 |  |
 | LID-COM-SCD-051 | 사용 | AI 번역 | Common | T/L | txt | 번역 | User | 사용자 | Benutzer | Utilizador | Usuario | Utente | Utilisateur | LNB 권한 표시 |  |
 | LID-COM-SCD-052 | 사용 | AI 번역 | Common | T/L | txt | 미번역 | Y | - | - | - | - | - | - | Y/N 코드값 (Data reset 등) |  |
