@@ -5063,3 +5063,8 @@
 | 2026-12-16 |  | ref: LID-MAS-084 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 추가 (Korean) |  | 스캔한 Trolley Floor에 Tray를 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-MAS-085 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 추가 (Korean) |  | Trolley 내 장착된 Floor 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | ref: LID-MAS-085 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 추가 (Korean) |  | Trolley 내 장착된 Floor 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-086 | Material Setup | LI-TSS-PSI-SAM-03-03 | 번역 추가 (Korean) |  | - | New 배지는 번역하지 않음, 영어 그대로 (첨부에서 새 / 새로 추가로 갈림, 2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-086 | Material Setup | LI-TSS-PSI-LCR-02-03 | 번역 추가 (Korean) |  | - | New 배지는 번역하지 않음, 영어 그대로 (첨부에서 새 / 새로 추가로 갈림, 2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-086 | Material Setup | LI-TSS-PSI-PKI-04 | 번역 추가 (Korean) |  | - | New 배지는 번역하지 않음, 영어 그대로 (첨부에서 새 / 새로 추가로 갈림, 2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-086 | Material Setup | LI-TSS-PSI-LPR-04 / LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | - | New 배지는 번역하지 않음, 영어 그대로 (첨부에서 새 / 새로 추가로 갈림, 2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-086 | Material Setup | LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | - | New 배지는 번역하지 않음, 영어 그대로 (첨부에서 새 / 새로 추가로 갈림, 2026-12-16 서보경 결정) | Claude (서보경 요청) |
