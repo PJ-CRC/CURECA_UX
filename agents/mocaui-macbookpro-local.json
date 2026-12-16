@@ -1,18 +1,28 @@
 {
-  "reportAt": "2026-12-16T17:02:30+09:00",
+  "reportAt": "2026-12-16T17:02:46+09:00",
   "pc": "Mocaui-MacBookPro.local",
   "slug": "mocaui-macbookpro-local",
   "user": "김목화",
   "os": "mac",
-  "version": "0.44.0",
-  "alive": false,
-  "status": "closed",
-  "msg": "PC 종료 · 서버 꺼짐",
-  "statusAt": "2026-12-16T17:02:30+09:00",
+  "version": "0.45.2",
+  "alive": true,
+  "status": "login",
+  "msg": "Claude CLI 로그인이 만료됐거나 되어 있지 않습니다. 시작 안내 5단계(CLI)의 「Claude 로그인 · Figma 연결」에서 /login으로 다시 로그인하세요. 그동안 요청은 「대기」로 둡니다.",
+  "statusAt": "2026-12-16T17:02:46+09:00",
   "claude": "앱 내장",
   "claudeWay": "",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-16T17:02:42+09:00",
+      "kind": "start",
+      "text": "감시 시작"
+    },
+    {
+      "at": "2026-12-16T17:02:38+09:00",
+      "kind": "stop",
+      "text": "감시 중지 (업데이트)"
+    },
     {
       "at": "2026-12-16T17:00:53+09:00",
       "kind": "error",
@@ -1500,16 +1510,6 @@
     },
     {
       "at": "2026-12-13T14:39:35+09:00",
-      "kind": "error",
-      "text": "준비 확인: CLI 로그인 안 됨"
-    },
-    {
-      "at": "2026-12-13T14:23:20+09:00",
-      "kind": "error",
-      "text": "준비 확인: CLI 로그인 안 됨"
-    },
-    {
-      "at": "2026-12-13T14:06:48+09:00",
       "kind": "error",
       "text": "준비 확인: CLI 로그인 안 됨"
     }
