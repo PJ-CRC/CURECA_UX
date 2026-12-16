@@ -50,7 +50,7 @@
 | LID-SPT-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | PCR Setup | - | - | - | - | - | - | LID-COM-TRM-003 | 검사 단계명 | Dashboard (All) | TI-ADS |
 | LID-SPT-032 | ref | 사용 | 법인 검토 완료 | T/L | txt | Plate Sealing | - | - | - | - | - | - | LID-COM-TRM-004 | 검사 단계명 | Dashboard (All) | TI-ADS |
 | LID-EVT-053 | ref | 사용 | 법인 검토 완료 | T/L | txt | Universal PCR | - | - | - | - | - | - | LID-COM-TRM-014 | A 미번역 모듈명 | Dashboard (All) | TI-ADS |
-| LID-LOG-028 | ref | 사용 | AI 번역 | T | btn | Shut Down |  | Herunterfahren | Encerrar | Apagar | Spegni | Éteindre | LID-COM-MEN-043 | LNB 시스템 종료 버튼 | Dashboard (All) | TI-ADS |
+| LID-LOG-028 | ref | 사용 | AI 번역 | T | btn | Shut Down | 시스템 종료 | Herunterfahren | Encerrar | Apagar | Spegni | Éteindre | LID-COM-MEN-043 | LNB 시스템 종료 버튼 | Dashboard (All) | TI-ADS |
 | LID-STN-076 | ref | 사용 | 법인 검토 완료 | T | txt | Admin | - | - | - | - | - | - | LID-COM-SCD-050 | LNB 권한 표시 | Dashboard (All) | TI-ADS |
 | LID-STN-075 | ref | 사용 | 법인 검토 완료 | T | txt | User | 사용자 | Benutzer | Utilizador | Usuario | Utente | Utilisateur | LID-COM-SCD-051 | LNB 권한 표시 | Dashboard (All) | TI-ADS |
 
