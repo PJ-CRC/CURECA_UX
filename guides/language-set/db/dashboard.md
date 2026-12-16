@@ -20,7 +20,7 @@
 | LID-TMG-027 | ref | 사용 | 법인 검토 완료 | T/L | txt | Estimated Total | 예상 총 소요 시간 | Geschätzt gesamt | Total Estimado | Total Estimado | Totale Stimato | Total estimé |  |  | Dashboard | TI-DAS / LI-DAS |
 | LID-TMG-028 | ref | 사용 | 법인 검토 완료 | T/L | txt | {h} h {m} m | 00시간 00분 | {h} Std {m} Min | {h} h {m} m | {h} h {m} m | {h} h {m} m | {h} h {m} m |  | 소요 시간 (숫자·단위 붙여 씀) | Dashboard | TI-DAS / LI-DAS |
 | LID-TMG-029 | ref | 삭제 | 법인 검토 완료 | T/L | txt | Processed/Total |  | Verarbeitet/Gesamt | Processado/Total | Procesado/Total | Elaborato/Totale | Traité/Total |  | Processed, Total로 분리 | Dashboard | TI-DAS / LI-DAS |
-| LID-DAS-017 |  | 사용 | AI 번역 | T/L | txt | Processed |  | Verarbeitet | Processados | Procesados | Elaborati | Traités |  | 검사 종료 항목 수량 | Dashboard | TI-DAS / LI-DAS |
+| LID-DAS-017 |  | 사용 | AI 번역 | T/L | txt | Processed | 처리 완료 | Verarbeitet | Processados | Procesados | Elaborati | Traités |  | 검사 종료 항목 수량 | Dashboard | TI-DAS / LI-DAS |
 | LID-SPT-023 | ref | 사용 | 법인 검토 완료 | T/L | txt | Total | 전체 | Gesamt | Total | Total | Totale | Total |  | 검사 대상 항목 수량 | Dashboard | TI-DAS / LI-DAS |
 | LID-RUN-024 | ref | 사용 | 법인 검토 완료 | T/L | txt | STAT | - | - | - | - | - | - |  | 응급 검체 개수 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-018 |  | 사용 | AI 번역 | T/L | txt | Failed | 실패 | Fehlgeschlagen | Falhou | Fallido | Non Riuscito | Échoué | LID-COM-SCD-004 | 검체 상태 | Dashboard | TI-DAS / LI-DAS |

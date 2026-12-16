@@ -5022,3 +5022,6 @@
 | 2026-12-16 |  | LID-TMG-042 | Test Management | TI-TMG-01 | 번역 추가 (Korean) |  | 성공 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 239행 | Claude (서보경 요청) |
 | 2026-12-16 |  | ref: LID-SPT-037 | Test Management | TI-TMG-01 / LI-TMG-01 | 번역 추가 (Korean) |  | 시작일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 281행 | Claude (서보경 요청) |
 | 2026-12-16 |  | ref: LID-SPT-038 | Test Management | TI-TMG-01 / LI-TMG-01 | 번역 추가 (Korean) |  | 종료일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 282행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-017 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | 처리 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-017 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | 처리 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-017 | Test Management | TI-TMG-02 / LI-TMG-02 | 번역 추가 (Korean) |  | 처리 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
