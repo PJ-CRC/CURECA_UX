@@ -13,6 +13,7 @@
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0067](DS-0067.md) | DX 소모품/시약 입고 정책 논의건 (사용 이력 있는 소모품 · 시약의 Dx 적재 제한) | 고객 | POL-LOD-002, POL-INV-007, POL-INV-004 | LI-TSS-DXI, LI-TSS-DXI-01, LI-TSS-DXI-02, LI-TSS-DXI-03, LI-TSS-DXI-04, LI-TSS-DXI-05, LI-TSS-DXI-06 | 2026-12-16 | 논의 중 |
+| [DS-0068](DS-0068.md) | STAT 운영 정책 논의 (DWP 배치 계획 기준 소모품 Trolley 구성 · 교체, STAT Storage용 소모품 Trolley 우선 투입) | 고객 | POL-MAT-007, POL-LOD-001, POL-LOD-003, POL-SMP-008 | LI-TSS-PSI-01, LI-TSS-DXI-01 | 2026-12-16 | 논의 중 |
 
 ## 3. 논의 중 · 내부
 
