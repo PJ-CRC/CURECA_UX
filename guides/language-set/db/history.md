@@ -5028,3 +5028,5 @@
 | 2026-12-16 |  | ref: LID-LOG-028 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | 시스템 종료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | ref: LID-LOG-028 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | 시스템 종료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-LOG-028 | Login | LI-LOG / LI-LOG-01 | 번역 추가 (Korean) |  | 시스템 종료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-041 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | 도어 잠금 해제를 위해 일시 정지 중입니다. 잠시 기다려 주세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-041 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | 도어 잠금 해제를 위해 일시 정지 중입니다. 잠시 기다려 주세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
