@@ -90,7 +90,7 @@
 | LID-DAS-031 | ref | 사용 | AI 번역 | L | txt | Almost Full | 만재 임박 | Fast voll | Quase Cheio | Casi Lleno | Quasi Pieno | Presque plein | LID-COM-SCD-036 | 폐기물 상태 칩 | Run | LI-RUN-04 |
 | LID-RUN-059 |  | 사용 | AI 번역 | L | txt | Available | 여유 | Verfügbar | Disponível | Disponible | Disponibile | Disponible | LID-COM-SCD-037 | 폐기물 상태 칩 | Run | LI-RUN-04 |
 | LID-EVT-013 | ref | 사용 | 법인 검토 완료 | L | txt | Unit | 유닛 | Einheit | Unidade | Unidad | Unità | Unité |  | 테이블 컬럼 값 | Run | LI-RUN-04 |
-| LID-RUN-060 |  | 사용 | AI 번역 | L | txt | Fill Level(%) | 충전율(%) | Füllstand(%) | Nível de Enchimento(%) | Nivel de Llenado(%) | Livello di Riempimento(%) | Niveau de remplissage(%) |  | 테이블 컬럼 값 | Run | LI-RUN-04 |
+| LID-RUN-060 |  | 사용 | AI 번역 | L | txt | Fill Level(%) | 만재율(%) | Füllstand(%) | Nível de Enchimento(%) | Nivel de Llenado(%) | Livello di Riempimento(%) | Niveau de remplissage(%) |  | 테이블 컬럼 값 | Run | LI-RUN-04 |
 | LID-IVT-031 | ref | 사용 | 법인 검토 완료 | L | txt | Last Emptied Date/Time | 마지막 비움 일시 | Letztes Leerungsdatum/-zeit | Data/Hora do Último Esvaziamento | Fecha/Hora del Último Vaciado | Data/Ora Ultimo Svuotamento | Date/heure de la dernière vidange |  | 테이블 컬럼 값 | Run | LI-RUN-04 |
 | LID-RUN-039 |  | 사용 | 법인 검토 완료 | L | btn | Run Start | 실행 시작 | Lauf starten | Iniciar Corrida | Iniciar Run | Avvia Run | Démarrer le run |  | Run 실행 버튼 | Run | LI-RUN-04 |
 | LID-IVT-137 | ref | 삭제 | AI 번역 | L | title | Item Details |  | Artikeldetails | Detalhes do item | Detalles del artículo | Dettagli articolo | Détails de l'article |  | Item Details 버튼 | Run | LI-RUN-02 / LI-RUN-03 |

@@ -5201,3 +5201,6 @@
 | 2026-12-16 |  | LID-STN-440 | Assay Pack Setting | TI-STN-08-01 | 번역 추가 (Korean) |  | json · 여러 파일 | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-STN-380 | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-STA-069 | Statistical Analysis | TI-STA-02-02 | 번역 추가 (Korean) |  | 단위: %, 건 | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-STA-061 · LID-STA-008 | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-MAS-492 | Material Setup | LI-TSS-LTG-02-03 | 번역 추가 (Korean) |  | - | New · PCR Box 모두 영어 그대로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-060 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-05-T / LI-IVT-05-T | 번역 수정 (Korean) | 충전율(%) | 만재율(%) | Fill Level은 폐기물이 찬 정도라 충전율 대신 만재율로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-060 | Run | LI-RUN-04 | 번역 수정 (Korean) | 충전율(%) | 만재율(%) | Fill Level은 폐기물이 찬 정도라 충전율 대신 만재율로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-027 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 추가 (Korean) |  | 만재율 | Fill Level은 폐기물이 찬 정도라 충전율 대신 만재율로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
