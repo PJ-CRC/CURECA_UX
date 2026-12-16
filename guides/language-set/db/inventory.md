@@ -193,34 +193,34 @@
 | LID-IVT-119 |  | 사용 | 법인 검토 완료 | T/L | txt | 5X GI-B(I) MOM | - | - | - | - | - | - | LID-COM-TRM-123 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-06-T / LI-IVT-06-T |
 | LID-IVT-120 |  | 사용 | 법인 검토 완료 | T/L | txt | Cold Storage | - | - | - | - | - | - | LID-COM-TRM-043 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-06-T / LI-IVT-06-T |
 | LID-IVT-121 |  | 사용 | 법인 검토 완료 | T/L | txt | PCR Plate Storage | - | - | - | - | - | - | LID-COM-TRM-041 | 화면 표기 글자 (공통 참조) | Inventory | TI-IVT-06-T / LI-IVT-06-T |
-| LID-IVT-122 |  | 사용 | AI 번역 | T/L | txt | DWP Waste Bin |  | - | - | - | - | - |  | Unit 이름 | Inventory | TI-IVT-01-T / LI-IVT-01-T |
-| LID-IVT-123 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} DWPs) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-04-T |
-| LID-IVT-124 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} racks) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-03-T / TI-IVT-03-T-P / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-03-T-P / LI-IVT-03-T |
-| LID-IVT-125 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} racks) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-04-T |
-| LID-IVT-126 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} rack) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-03-T / TI-IVT-03-T-P / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-03-T-P / LI-IVT-03-T |
-| LID-IVT-127 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} set) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-04-T |
-| LID-IVT-128 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} sets) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-04-T |
-| LID-IVT-129 |  | 사용 | AI 번역 | T/L | txt | Buffer Cartridge Cap |  | - | - | - | - | - |  | 품목 이름 | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
-| LID-IVT-130 |  | 사용 | AI 번역 | T/L | txt | {n} ea |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-03-T / LI-IVT-02-T / LI-IVT-03-T |
-| LID-IVT-131 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} DWP) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
-| LID-IVT-132 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} tubes) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / TI-IVT-04-T-P / LI-IVT-02-T / LI-IVT-04-T-P / LI-IVT-04-T |
-| LID-IVT-133 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} tube) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
-| LID-IVT-134 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} rack) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
-| LID-IVT-135 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} sets) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
-| LID-IVT-136 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} socket) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-03-T / LI-IVT-02-T / LI-IVT-03-T |
+| LID-IVT-122 |  | 사용 | AI 번역 | T/L | txt | DWP Waste Bin | - | - | - | - | - | - |  | Unit 이름 | Inventory | TI-IVT-01-T / LI-IVT-01-T |
+| LID-IVT-123 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} DWPs) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-04-T |
+| LID-IVT-124 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} racks) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-03-T / TI-IVT-03-T-P / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-03-T-P / LI-IVT-03-T |
+| LID-IVT-125 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} racks) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-04-T |
+| LID-IVT-126 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} rack) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-03-T / TI-IVT-03-T-P / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-03-T-P / LI-IVT-03-T |
+| LID-IVT-127 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} set) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-04-T |
+| LID-IVT-128 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} sets) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-04-T |
+| LID-IVT-129 |  | 사용 | AI 번역 | T/L | txt | Buffer Cartridge Cap | - | - | - | - | - | - |  | 품목 이름 | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
+| LID-IVT-130 |  | 사용 | AI 번역 | T/L | txt | {n} ea | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-03-T / LI-IVT-02-T / LI-IVT-03-T |
+| LID-IVT-131 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} DWP) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
+| LID-IVT-132 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} tubes) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / TI-IVT-04-T-P / LI-IVT-02-T / LI-IVT-04-T-P / LI-IVT-04-T |
+| LID-IVT-133 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} tube) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
+| LID-IVT-134 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} rack) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
+| LID-IVT-135 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} sets) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
+| LID-IVT-136 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} socket) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-03-T / LI-IVT-02-T / LI-IVT-03-T |
 | LID-IVT-137 |  | 사용 | AI 번역 | T/L | title | Item Details |  | Artikeldetails | Detalhes do item | Detalles del artículo | Dettagli articolo | Détails de l'article |  | Popup 제목 / 버튼 | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T |
-| LID-IVT-138 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} sockets) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / LI-IVT-03-T |
-| LID-IVT-139 |  | 사용 | AI 번역 | T/L | txt | {n} DWPs |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T |
-| LID-IVT-140 |  | 사용 | AI 번역 | T/L | txt | {n} racks |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / LI-IVT-03-T |
-| LID-IVT-141 |  | 사용 | AI 번역 | T/L | txt | {n} sets |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T |
-| LID-IVT-142 |  | 사용 | AI 번역 | T/L | txt | {n} rxns |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P |
-| LID-IVT-143 |  | 사용 | AI 번역 | T/L | txt | {n}/{m} |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P |
-| LID-IVT-144 |  | 사용 | AI 번역 | T/L | txt | #Sample Preparation |  | - | - | - | - | - |  | Reagents type Chip | Inventory | TI-IVT-04-T / LI-IVT-04-T |
-| LID-IVT-145 |  | 사용 | AI 번역 | T/L | txt | #Nucleic Acid Extraction |  | - | - | - | - | - |  | Reagents type Chip | Inventory | TI-IVT-04-T / LI-IVT-04-T |
-| LID-IVT-146 |  | 사용 | AI 번역 | T/L | txt | #PCR |  | - | - | - | - | - |  | Reagents type Chip | Inventory | TI-IVT-04-T / LI-IVT-04-T |
-| LID-IVT-147 |  | 사용 | AI 번역 | T/L | txt | Waste Bin (Upper) |  | - | - | - | - | - |  | Unit 이름 | Inventory | TI-IVT-05-T / LI-IVT-05-T |
-| LID-IVT-148 |  | 사용 | AI 번역 | T/L | txt | Waste Bin (Lower) |  | - | - | - | - | - |  | Unit 이름 | Inventory | TI-IVT-05-T / LI-IVT-05-T |
-| LID-IVT-149 |  | 사용 | AI 번역 | T/L | txt | {n}% |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-05-T / LI-IVT-05-T |
+| LID-IVT-138 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} sockets) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / LI-IVT-03-T |
+| LID-IVT-139 |  | 사용 | AI 번역 | T/L | txt | {n} DWPs | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T |
+| LID-IVT-140 |  | 사용 | AI 번역 | T/L | txt | {n} racks | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / LI-IVT-03-T |
+| LID-IVT-141 |  | 사용 | AI 번역 | T/L | txt | {n} sets | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T |
+| LID-IVT-142 |  | 사용 | AI 번역 | T/L | txt | {n} rxns | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P |
+| LID-IVT-143 |  | 사용 | AI 번역 | T/L | txt | {n}/{m} | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P |
+| LID-IVT-144 |  | 사용 | AI 번역 | T/L | txt | #Sample Preparation | - | - | - | - | - | - |  | Reagents type Chip | Inventory | TI-IVT-04-T / LI-IVT-04-T |
+| LID-IVT-145 |  | 사용 | AI 번역 | T/L | txt | #Nucleic Acid Extraction | - | - | - | - | - | - |  | Reagents type Chip | Inventory | TI-IVT-04-T / LI-IVT-04-T |
+| LID-IVT-146 |  | 사용 | AI 번역 | T/L | txt | #PCR | - | - | - | - | - | - |  | Reagents type Chip | Inventory | TI-IVT-04-T / LI-IVT-04-T |
+| LID-IVT-147 |  | 사용 | AI 번역 | T/L | txt | Waste Bin (Upper) | - | - | - | - | - | - |  | Unit 이름 | Inventory | TI-IVT-05-T / LI-IVT-05-T |
+| LID-IVT-148 |  | 사용 | AI 번역 | T/L | txt | Waste Bin (Lower) | - | - | - | - | - | - |  | Unit 이름 | Inventory | TI-IVT-05-T / LI-IVT-05-T |
+| LID-IVT-149 |  | 사용 | AI 번역 | T/L | txt | {n}% | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-05-T / LI-IVT-05-T |
 | LID-IVT-150 |  | 삭제 | AI 번역 | T/L | txt | Module-Unit |  | Modul-Einheit | Módulo-Unidade | Módulo-Unidad | Modulo-Unità | Module-Unité |  | 검색 조건 라벨 (UI 기준 라벨 없이 Placeholder만) | Inventory | TI-IVT-06-T / LI-IVT-06-T |
 | LID-IVT-151 |  | 사용 | AI 번역 | T/L | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Inventory | LI-IVT-06-T |
 | LID-IVT-152 |  | 사용 | AI 번역 | T/L | title | No data to export. |  | Keine Daten zum Exportieren. | Sem dados para exportar. | No hay datos para exportar. | Nessun dato da esportare. | Aucune donnée à exporter. |  | Alert_054 제목 | Inventory | TI-IVT-06-T / LI-IVT-06-T |

@@ -106,7 +106,7 @@
 | LID-STN-438 |  | 사용 | AI 번역 | T/L | txt | File Info |  | Dateiinformationen | Informações do ficheiro | Información del archivo | Informazioni file | Informations du fichier |  | File Details 정보 묶음 제목 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
 | LID-STN-439 |  | 사용 | AI 번역 | T/L | txt | Test Target Selectable |  | Testziel auswählbar | Alvo de Teste Selecionável | Diana de Prueba Seleccionable | Target Test selezionabile | Cible de test sélectionnable |  | PCR 파일 항목 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
 | LID-STN-440 |  | 사용 | AI 번역 | T | txt | json · Multiple files |  | json · Mehrere Dateien | json · Vários ficheiros | json · Varios archivos | json · Più file | json · Plusieurs fichiers |  | Import file Popup 파일 형식 안내 | Assay Pack Setting | TI-STN-08-01 |
-| LID-STN-441 |  | 사용 | AI 번역 | T | txt | {n} MB |  | - | - | - | - | - |  | Import file Popup 파일 크기 (단위 MB 미번역) | Assay Pack Setting | TI-STN-08-01 |
+| LID-STN-441 |  | 사용 | AI 번역 | T | txt | {n} MB | - | - | - | - | - | - |  | Import file Popup 파일 크기 (단위 MB 미번역) | Assay Pack Setting | TI-STN-08-01 |
 
 ## 변경 이력
 

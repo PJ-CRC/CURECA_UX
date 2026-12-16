@@ -61,7 +61,7 @@
 | LID-STN-494 |  | 사용 | AI 번역 | T/L | txt | LIS Tube Code |  | LIS-Tube-Code | Código de Tube LIS | Código de Tube LIS | Codice Tube LIS | Code de tube LIS |  | 상세 레이블 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 | LID-STN-495 |  | 삭제 | AI 번역 | T | txt | Enter cap diameter | 캡 직경을 입력하세요 | Kappengröße eingeben | Insira o tamanho da tampa | Introduzca el tamaño de la tapa | Inserisci dimensione tappo | Saisissez la taille du bouchon |  | 플레이스홀더 (Cap Diameter) | Tube Setting |  |
 | LID-STN-496 |  | 삭제 | AI 번역 | T | txt | Enter body diameter | 본체 직경을 입력하세요 | Korpusgröße eingeben | Insira o tamanho do corpo | Introduzca el tamaño del cuerpo | Inserisci dimensione corpo | Saisissez la taille du corps |  | 플레이스홀더 (Body Diameter) | Tube Setting |  |
-| LID-STN-497 |  | 사용 | AI 번역 | T/L | txt | Socket G{n} |  | - | - | - | - | - |  | Socket Type Group 값 (n = 10 ~ 50). Socket은 공통 미번역 LID-COM-TRM-225, G{n}은 코드 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
+| LID-STN-497 |  | 사용 | AI 번역 | T/L | txt | Socket G{n} | - | - | - | - | - | - |  | Socket Type Group 값 (n = 10 ~ 50). Socket은 공통 미번역 LID-COM-TRM-225, G{n}은 코드 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P |
 
 ## 변경 이력
 

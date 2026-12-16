@@ -44,12 +44,12 @@
 | LID-IVT-108 | ref | 사용 | 법인 검토 완료 | L | txt | RNase-free Water | - | - | - | - | - | - | LID-COM-TRM-125 | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
 | LID-MAS-484 |  | 사용 | AI 번역 | L | txt | Scan the reagents |  | Reagenzien scannen | Scanear os reagentes | Escanear los reactivos | Scansiona i reagenti | Scanner les réactifs |  | Step 2 명칭 | Material Setup | LI-TSS-LTG-02-01 / LI-TSS-LTG-02-02 / LI-TSS-LTG-02-03 |
 | LID-MAS-485 |  | 사용 | AI 번역 | L | txt | Reagent tubes |  | Reagenzröhrchen | Tubos de reagente | Tubos de reactivo | Provette di reagente | Tubes de réactif |  | 그림 표시 | Material Setup | LI-TSS-LTG-02-02 |
-| LID-MAS-486 |  | 사용 | AI 번역 | L | txt | MOM |  | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
+| LID-MAS-486 |  | 사용 | AI 번역 | L | txt | MOM | - | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
 | LID-MAS-487 |  | 사용 | 법인 검토 완료 | L | txt | EM1 | - | - | - | - | - | - | LID-COM-TRM-148 | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
-| LID-MAS-488 |  | 사용 | AI 번역 | L | txt | PC |  | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
-| LID-MAS-489 |  | 사용 | AI 번역 | L | txt | SD1 |  | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
-| LID-MAS-490 |  | 사용 | AI 번역 | L | txt | SD2 |  | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
-| LID-MAS-491 |  | 사용 | AI 번역 | L | txt | SD3 |  | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
+| LID-MAS-488 |  | 사용 | AI 번역 | L | txt | PC | - | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
+| LID-MAS-489 |  | 사용 | AI 번역 | L | txt | SD1 | - | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
+| LID-MAS-490 |  | 사용 | AI 번역 | L | txt | SD2 | - | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
+| LID-MAS-491 |  | 사용 | AI 번역 | L | txt | SD3 | - | - | - | - | - | - |  | 시약명 | Material Setup | LI-TSS-LTG-02-02 |
 | LID-MAS-492 |  | 사용 | AI 번역 | L | txt | New PCR Box |  | Neue PCR Box | Nova PCR Box | Nueva PCR Box | Nuova PCR Box | Nouvelle PCR Box |  | 그림 표시 | Material Setup | LI-TSS-LTG-02-03 |
 | LID-MAS-181 |  | 사용 | AI 번역 | L | title | Select positions to remove |  | Zu entfernende Positionen auswählen | Selecione as posições a remover | Seleccione las posiciones que desea quitar | Seleziona le posizioni da rimuovere | Sélectionnez les positions à retirer |  | Remove Popup 타이틀 | Material Setup | LI-TSS-CMP-01 |
 | LID-STA-020 | ref | 사용 | 법인 검토 완료 | L | txt | Select All | 전체 선택 | Alle auswählen | Selecionar Tudo | Seleccionar Todo | Seleziona Tutto | Tout sélectionner |  | Remove Popup 전체 선택 | Material Setup | LI-TSS-CMP-01 |
@@ -428,7 +428,7 @@
 | LID-MAS-472 |  | 사용 | AI 번역 | L | txt | Not Used |  | Nicht verwendet | Não utilizado | No usado | Non utilizzato | Non utilisé |  | Standard Tube 상태값 | Material Setup | LI-TSS-RGE-02 |
 | LID-MAS-473 |  | 사용 | AI 번역 | L | txt | Remaining PK/IC Tubes are available for use. |  | Die verbleibenden PK/IC Tubes können verwendet werden. | Os PK/IC Tubes restantes estão disponíveis para utilização. | Los PK/IC Tubes restantes están disponibles para su uso. | I PK/IC Tube rimanenti sono disponibili per l'uso. | Les PK/IC Tubes restants sont disponibles. |  | 가이드 텍스트 | Material Setup | LI-TSS-RGE-02 |
 | LID-MAS-474 |  | 사용 | AI 번역 | L | txt | * Note: Select a usable reagent to view remaining rxns count. |  | * Hinweis: Wählen Sie ein verwendbares Reagenz aus, um die Anzahl verbleibender Rxns anzuzeigen. | * Nota: Selecione um reagente utilizável para ver o número de rxns restantes. | * Nota: Seleccione un reactivo utilizable para ver el número de rxns restantes. | * Nota: seleziona un reagente utilizzabile per visualizzare il numero di rxns rimanenti. | * Remarque : sélectionnez un réactif utilisable pour afficher le nombre de rxns restantes. |  | PK/IC Tube 안내 노트 | Material Setup | LI-TSS-RGE-02 |
-| LID-IVT-142 | ref | 사용 | AI 번역 | L | txt | {n} rxns |  | - | - | - | - | - |  | PK/IC remaining 툴팁 (수량 · 단위 미번역) | Material Setup | LI-TSS-RGE-02 |
+| LID-IVT-142 | ref | 사용 | AI 번역 | L | txt | {n} rxns | - | - | - | - | - | - |  | PK/IC remaining 툴팁 (수량 · 단위 미번역) | Material Setup | LI-TSS-RGE-02 |
 | LID-MAS-475 |  | 사용 | AI 번역 | L | txt | Reload an available PK/IC Tube. |  | Ein verfügbares PK/IC Tube erneut laden. | Recarregue um PK/IC Tube disponível. | Vuelva a cargar un PK/IC Tube disponible. | Ricarica un PK/IC Tube disponibile. | Rechargez un PK/IC Tube disponible. |  | 가이드 텍스트 | Material Setup | LI-TSS-RGE-02 |
 | LID-MAS-476 |  | 사용 | AI 번역 | L | txt | Remaining Standard Tubes are available for use. |  | Die verbleibenden Standard Tubes können verwendet werden. | Os Standard Tubes restantes estão disponíveis para utilização. | Los Standard Tubes restantes están disponibles para su uso. | Gli Standard Tube rimanenti sono disponibili per l'uso. | Les Standard Tubes restants sont disponibles. |  | 가이드 텍스트 | Material Setup | LI-TSS-RGE-02 |
 | LID-MAS-477 |  | 사용 | AI 번역 | L | txt | Reload an available Standard Tube. |  | Ein verfügbares Standard Tube erneut laden. | Recarregue um Standard Tube disponível. | Vuelva a cargar un Standard Tube disponible. | Ricarica uno Standard Tube disponibile. | Rechargez un Standard Tube disponible. |  | 가이드 텍스트 | Material Setup | LI-TSS-RGE-02 |
