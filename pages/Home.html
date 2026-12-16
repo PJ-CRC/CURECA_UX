@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>홈</title>
-<meta name="description" content="내가 답할 것 · Claude가 처리 중인 것 · 보류된 요청과 최근 내 요청, 프로젝트 · 알림을 한눈에 봅니다.">
+<meta name="description" content="내가 답할 것 · Claude가 처리 중인 것 · 보류된 요청, 2주 일정 · 메모와 최근 내 요청 · 알림을 한눈에 봅니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="appnav.css">
 <script src="common.js"></script>
@@ -13,9 +13,9 @@
 /* Hallmark · page: Home (Workbench app screen) · genre: modern-minimal · scope: app · theme: project DESIGN.md (ink, five signals, flat desk) · signature: 내가 할 일 표 · date: 2026-12-15 */
 /* critique: 첫 검토(2026-12-15)에서 고침 - 카드 제목이 페이지 이름이라 서로 같아 보임 → 요청 글 요약을 제목으로 · 0인 상태 칸이 빈 곳으로 이동 → 0이면 누를 수 없게 · 사용 한도가 메뉴 배지와 겹침 → 80% 넘을 때만 · 「처리 중」이 이 PC만 셈 → 이름에 밝힘 · 빈 할 일 칸 → 숨김 · 갈 곳 없음 → 내 프로젝트 · 최근 알림 칸 */
 /* waive F7: 상태 표시(.st)는 DESIGN.md 다섯 상태색 규칙(옅은 바탕 + 진한 글자 알약)이라 알약 모양을 쓴다 */
-/* 홈(2026-12-15): 로고를 누르면 오는 첫 화면. 데이터는 이미 있는 API만 읽는다(새 저장 없음).
+/* 홈(2026-12-15): 로고를 누르면 오는 첫 화면. 2026-12-16: 맨 위 = 2주 달력(일정 시트 마감 + 내 메모 GET/POST /api/memos) | 지금 상태 4칸 세로 한 줄. 내 프로젝트 칸은 뺐다.
    답할 것 GET /api/asks · 이 PC 요청 GET /api/requests · 팀 이력(다른 PC 요청 완료 · 보류) GET /api/history · 작업 GET /api/jobs
-   · 감시 GET /api/agent/live · 사용 한도 미룸 GET /api/agent/hold · 사용 한도 /workbench/.plan_usage.json · 프로젝트 GET /api/projects · 알림 GET /api/notices.
+   · 감시 GET /api/agent/live · 사용 한도 미룸 GET /api/agent/hold · 사용 한도 /workbench/.plan_usage.json · 알림 GET /api/notices.
    색은 DESIGN.md 다섯 상태색만, 카드는 그림자 없이 선 하나. 간격은 4px 단위 */
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -43,7 +43,8 @@ a{color:inherit}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.primary:hover{background:var(--accent-hover)}
 .btn.sm{height:32px;padding:0 12px;font-size:13px}
-.btn:focus-visible,.stat:focus-visible,.rq:focus-visible,.more:focus-visible,.pj a:focus-visible,.nt a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn[hidden],.more[hidden]{display:none}
+.btn:focus-visible,.stat:focus-visible,.rq:focus-visible,.more:focus-visible,.nt a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* 알림 띠: 사용 한도로 미룸 · 감시 꺼짐 */
 .band{display:flex;align-items:center;gap:16px;margin:20px 0 0;padding:12px 16px;border-radius:var(--card-r);background:var(--warn-soft);color:var(--ink);border:1px solid color-mix(in oklch, var(--warn) 25%, transparent)}
@@ -51,13 +52,18 @@ a{color:inherit}
 .band .tx{flex:1;min-width:0;color:var(--ink-2)}
 .band .tx b{color:var(--warn);margin-right:8px}
 
-/* 상태 4칸: 0이면 누를 수 없고 흐리게 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin:24px 0 var(--section-gap)}
-.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:start;gap:4px 12px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface);text-decoration:none}
+/* 지금 상태 4칸(2026-12-16): 사용량 통계 오른쪽 숫자 칸처럼 한 카드 안에 세로 한 줄, 줄로 나눔. 0이면 누를 수 없고 흐리게 */
+.top{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:32px;align-items:stretch;margin-top:24px}
+.top > .sec{display:flex;flex-direction:column;min-width:0}
+.top > .sec > .card{flex:1}
+.side{display:flex;flex-direction:column;margin-bottom:var(--section-gap)}
+.stats{display:flex;flex-direction:column;overflow:hidden}
+.stat{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:center;gap:4px 12px;padding:16px 20px;text-decoration:none;min-width:0}
+.stat + .stat{border-top:1px solid var(--line)}
 .stat .st{grid-column:1;justify-self:start}
 .stat .n{grid-column:2;grid-row:1 / span 2;font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .stat .s{grid-column:1;font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-a.stat:hover{border-color:var(--line-2);background:var(--surface-2)}
+a.stat:hover{background:var(--surface-2)}
 .stat.zero .n{color:var(--ink-3);font-weight:600}
 /* 이번 달 완료 칸: 날마다 끝낸 내 요청 막대(오늘 진하게, 남은 날은 바닥 선만) */
 .spark{grid-column:1 / -1;display:block;width:100%;height:28px;margin-top:8px}
@@ -72,14 +78,9 @@ a.stat:hover{border-color:var(--line-2);background:var(--surface-2)}
 .st.ok{background:var(--ok-soft);color:var(--ok)}
 .st.red{background:var(--red-soft);color:var(--red)}
 
-/* 본문 두 칸: 왼쪽 할 일 · 요청, 오른쪽 프로젝트 · 알림 */
-/* 두 줄로 맞춤(2026-12-15): 윗줄 이번 주 일정 | 내 프로젝트는 같은 높이, 아랫줄 최근 내 요청 | 최근 알림은 위로 맞춤 */
-.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"wk pj" "mine nt";column-gap:32px;align-items:start}
-.a-wk{grid-area:wk} .a-pj{grid-area:pj} .a-mine{grid-area:mine} .a-nt{grid-area:nt}
-.a-wk,.a-pj{align-self:stretch;display:flex;flex-direction:column}
-.a-wk[hidden],.a-pj[hidden]{display:none}
-.a-wk > .card,.a-pj > .card{flex:1;display:flex;flex-direction:column}
-.a-wk .wk-f{margin-top:auto}
+/* 아래 두 칸: 왼쪽 최근 내 요청, 오른쪽 최근 알림 */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"mine nt";column-gap:32px;align-items:start}
+.a-mine{grid-area:mine} .a-nt{grid-area:nt}
 .sec{margin-bottom:var(--section-gap)}
 .sec[hidden]{display:none}
 .sec-h{display:flex;align-items:baseline;gap:8px;height:28px;margin:0 0 12px}
@@ -119,66 +120,69 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
 .rq .ft{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);display:flex;gap:8px;min-width:0}
 .rq .ft span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* 오른쪽: 내 프로젝트 · 최근 알림 (목록 한 칸, 줄 구분) */
-.a-pj .card,.a-nt .card{overflow:hidden}
-.pj,.nt{list-style:none;margin:0;padding:0}
-.pj li + li,.nt li + li{border-top:1px solid var(--line)}
-.pj a,.pj .x,.nt a{display:flex;flex-direction:column;gap:0;padding:12px 16px;text-decoration:none;min-width:0}
-/* 프로젝트 머리글자 칸: 파일 이름 첫 글자, 팀 색 8가지 중 파일마다 하나(appnav.css .tc0~7) */
-.pj a{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center}
-.pj .pi{grid-row:1 / span 2;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:var(--tc-bg);color:var(--tc-fg);font-size:16px;font-weight:800}
-.pj a:hover,.nt a:hover{background:var(--surface-2)}
-.pj b,.nt b{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;min-width:0}
-.pj b span,.nt b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pj small,.nt small{font-size:12.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pj .now{flex:none;font-size:12px;font-weight:600;padding:0 8px;border-radius:999px;background:var(--accent-soft);color:var(--ink-2)}
+/* 오른쪽: 최근 알림 (목록 한 칸, 줄 구분) */
+.a-nt .card{overflow:hidden}
+.nt{list-style:none;margin:0;padding:0}
+.nt li + li{border-top:1px solid var(--line)}
+.nt a{display:flex;flex-direction:column;gap:0;padding:12px 16px;text-decoration:none;min-width:0}
+.nt a:hover{background:var(--surface-2)}
+.nt b{display:flex;align-items:center;gap:8px;font-size:14px;min-width:0}
+.nt b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt small{font-size:12.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nt b{font-weight:500;color:var(--ink-2)}
 .nt li.new b{font-weight:700;color:var(--ink)}
 
-/* 이번 주 일정(2026-12-15): 일정/작업 › 주간 진행 현황의 요약. 시트는 서버가 마지막으로 받은 사본(cache=1)만 읽는다(새로 받기는 수십 초) */
-/* 이번 주 요일 더미(사용량 통계 종이 더미와 같은 말씨): 더미 높이 = 그날 마감인 업무 수, 아래 = 요일 · 마감 건수. 오늘은 테두리, 지난 날은 흐리게 */
-.wk-top{display:grid;grid-template-columns:minmax(0,1fr) 248px;border-bottom:1px solid var(--line)}
-.wk3{padding:12px 20px 8px;border-right:1px solid var(--line)}
-.wk3 svg{display:block;width:100%;height:148px;overflow:visible}
-.wk3 .top{fill:color-mix(in oklch, var(--surface), var(--prog) var(--p))}
-.wk3 .l{fill:color-mix(in oklch, color-mix(in oklch, var(--surface), var(--prog) var(--p)), var(--ink) 7%)}
-.wk3 .r{fill:color-mix(in oklch, color-mix(in oklch, var(--surface), var(--prog) var(--p)), var(--ink) 16%)}
-.wk3 .ln{fill:none;stroke:color-mix(in oklch, color-mix(in oklch, var(--surface), var(--prog) var(--p)), var(--ink) 24%);stroke-width:.6}
-/* 바닥판: 모든 요일에 깔리는 기본 색 판(마감 없는 날은 이 판만 보인다) */
-.wk3 .sh{fill:color-mix(in oklch, var(--ink) 9%, var(--surface))}
-.wk3 .day.lv0 .top{fill:color-mix(in oklch, var(--ink) 14%, var(--surface))}
-.wk3 .day.lv0 .l{fill:color-mix(in oklch, var(--ink) 18%, var(--surface))}
-.wk3 .day.lv0 .r{fill:color-mix(in oklch, var(--ink) 24%, var(--surface))}
-.wk3 .day.later{opacity:.35}
-.wk3 .num{font-size:10px;fill:var(--ink-2);font-weight:700;font-variant-numeric:tabular-nums}
-.wk3 .num{fill:var(--ink)} .wk3 .day.lv3 .num,.wk3 .day.lv4 .num{fill:var(--surface)}
-.wk3 .dow{font-size:10.5px;fill:var(--ink-3)} .wk3 .day.today .dow{fill:var(--ink);font-weight:800}
-.wk3 .cap{margin:4px 0 0;font-size:12px;color:var(--ink-3)}
-.wk-n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
-.wk-n div:nth-child(n+3){border-top:1px solid var(--line)}
-.wk-n div:nth-child(2n){border-left:1px solid var(--line)}
-.wk-n div{display:flex;flex-direction:column;gap:0;padding:12px 20px}
-.wk-n span{font-size:12.5px;color:var(--ink-3)}
-.wk-n b{font-size:22px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
-/* 마감 목록 캐러셀(2026-12-15): 한 줄 높이 고정 - 건수가 늘어도 카드 높이가 그대로. 5초마다 다음 건으로 옆으로 넘어가고, 마우스 · 키보드 포커스가 있으면 멈춘다 */
-.wk-c{display:flex;align-items:center;min-width:0}
-.wk-vp{flex:1;min-width:0;overflow:hidden}
-.wk-l{list-style:none;margin:0;padding:0;display:flex;transition:transform .45s ease}
-.wk-l li{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto 96px;align-items:center;gap:12px;padding:12px 20px}
-.wk-nav{flex:none;display:flex;align-items:center;gap:4px;padding:0 12px 0 4px}
-.wk-nav button{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink-2);font-size:15px;line-height:1;cursor:pointer}
-.wk-nav button:hover{border-color:var(--ink-3);color:var(--ink)}
-.wk-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.wk-nav span{min-width:36px;text-align:center;font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){ .wk-l{transition:none} }
-.wk-l .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.wk-l .t small{font-weight:400;color:var(--ink-3);margin-right:8px}
-.wk-l .d{font-size:13px;color:var(--ink-3);text-align:right;white-space:nowrap}
-.wk-f{margin:0;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
-@media (max-width:1200px){ .cols{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"wk wk" "mine mine" "pj nt";column-gap:var(--gap)} }
-@media (max-width:1100px){ .stats,.rqs{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width:760px){ .wk-top{grid-template-columns:minmax(0,1fr)} .wk3{border-right:0;border-bottom:1px solid var(--line)} }
-@media (max-width:640px){ .stats,.rqs{grid-template-columns:minmax(0,1fr)} .cols{grid-template-columns:minmax(0,1fr);grid-template-areas:"wk" "mine" "pj" "nt"} .todo .c-at{display:none} .todo .c-st{width:88px} .todo .c-act{width:104px} }
+/* 일정 2주 달력(2026-12-16): 이번 주 일요일부터 14일. 칸 = 그날 마감인 업무(일정 시트 사본) + 내 메모. 칸을 누르면 그날 목록 · 메모 추가.
+   마감 업무는 상태색 왼쪽 선, 메모는 연한 강조 바탕. 오늘은 날짜에 강조 원, 지난 날 날짜는 흐리게, 주말 칸은 옅은 바탕 */
+.cal-nav{display:inline-flex;gap:4px;margin-right:8px;align-self:center}
+.cal-nav .btn{min-width:32px;padding:0 10px}
+#wkBox{display:flex;flex-direction:column;overflow:hidden}
+.cal{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto 1fr 1fr}
+.cal .dw{padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--line)}
+.cal .dw.we{color:var(--ink-3)}
+.cal .day{display:flex;flex-direction:column;gap:4px;min-width:0;min-height:128px;padding:8px;border:0;border-bottom:1px solid var(--line);background:var(--surface);text-align:left;cursor:pointer;font:inherit;color:inherit}
+.cal .day:not(:nth-child(7n+1)){border-left:1px solid var(--line)}
+.cal .day:nth-last-child(-n+7){border-bottom:0}
+.cal .day.we{background:color-mix(in oklch, var(--ink) 2.5%, var(--surface))}
+.cal .day:hover{background:var(--surface-2)}
+.cal .day:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cal .dn{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-width:24px;height:24px;padding:0 6px;border-radius:999px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.cal .day.past .dn{color:var(--ink-3);font-weight:500}
+.cal .day.today .dn{background:var(--accent);color:var(--on-accent)}
+.ev{display:block;min-width:0;padding:2px 6px;border-radius:4px;font-size:12px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev.due{border-left:3px solid var(--prog);background:var(--prog-soft);color:var(--ink)}
+.ev.due.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.ev.due.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.ev.memo{background:var(--accent-soft);color:var(--ink)}
+.ev.more{padding:0 6px;color:var(--ink-3);background:none}
+.cal-f{margin:0;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+
+/* 날 목록 · 메모 창 */
+.dlg{width:min(440px, calc(100vw - 32px));padding:0;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface);color:var(--ink)}
+.dlg::backdrop{background:color-mix(in oklch, var(--ink) 35%, transparent)}
+.dlg-h{display:flex;align-items:center;gap:8px;margin:0;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dlg-h h2{flex:1;margin:0;font-size:17px;font-weight:800}
+.dlg-h .x{width:32px;height:32px;border:0;border-radius:6px;background:none;font-size:20px;line-height:1;color:var(--ink-3);cursor:pointer}
+.dlg-h .x:hover{background:var(--surface-2);color:var(--ink)}
+.dlg-b{max-height:50vh;overflow:auto;padding:4px 20px}
+.dlg-b h3{margin:12px 0 4px;font-size:13px;font-weight:600;color:var(--ink-3)}
+.dlg-b ul{list-style:none;margin:0;padding:0}
+.dlg-b li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.dlg-b li:last-child{border-bottom:0}
+.dlg-b li .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.dlg-b li .t small{display:block;font-size:12.5px;color:var(--ink-3)}
+.dlg-b .empty{padding:12px 0;text-align:left}
+.dlg-b .lk{border:0;background:none;padding:4px 6px;border-radius:4px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.dlg-b .lk:hover{background:var(--surface-2);color:var(--ink)}
+.dlg-f{display:flex;flex-direction:column;gap:8px;padding:16px 20px;border-top:1px solid var(--line)}
+.dlg-f label{font-size:13px;font-weight:600;color:var(--ink-3)}
+.dlg-f textarea{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;resize:vertical}
+.dlg-f textarea:focus-visible,.dlg-h .x:focus-visible,.dlg-b .lk:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.dlg-f .err{margin:0;font-size:13px;color:var(--red)}
+.dlg-a{display:flex;justify-content:flex-end;gap:8px}
+@media (max-width:1100px){ .top,.cols{grid-template-columns:minmax(0,1fr);grid-template-areas:"mine" "nt"} .stats{flex-direction:row;flex-wrap:wrap} .stat{flex:1 1 200px} .stat + .stat{border-top:0;border-left:1px solid var(--line)} .rqs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:760px){ .cal .day{min-height:88px;padding:4px} .ev{font-size:11px;padding:1px 4px} .cal-nav [data-cal="0"]{display:none} }
+@media (max-width:640px){ .rqs{grid-template-columns:minmax(0,1fr)} .stat{flex-basis:100%} .stat + .stat{border-left:0;border-top:1px solid var(--line)} .todo .c-at{display:none} .todo .c-st{width:88px} .todo .c-act{width:104px} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -209,26 +213,27 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
 
   <div class="band" id="band" role="status" hidden><span class="tx" id="bandTx"></span><a class="btn sm" id="bandGo" href="Figma_Workbench.html">Figma Workbench 열기</a></div>
 
-  <section class="stats" aria-label="지금 상태">
+  <div class="top">
+    <section class="sec a-wk" id="wkSec" aria-labelledby="wkH">
+      <div class="sec-h"><h2 id="wkH">일정</h2><span class="c" id="wkRange"></span><span class="sp"></span><span class="cal-nav"><button type="button" class="btn sm" data-cal="-14" aria-label="이전 2주">‹</button><button type="button" class="btn sm" data-cal="0">이번 주</button><button type="button" class="btn sm" data-cal="14" aria-label="다음 2주">›</button></span><a class="more" id="wkMore" href="Work.html?tab=weekly">주간 진행 현황</a></div>
+      <div class="card" id="wkBox"><p class="empty">불러오는 중…</p></div>
+    </section>
+    <section class="side" aria-labelledby="sideH">
+      <div class="sec-h"><h2 id="sideH">지금 상태</h2></div>
+      <div class="card stats">
     <div class="stat" id="sAsk" data-href="#todo"><span class="st warn">답할 것</span><span class="n">-</span><span class="s">&nbsp;</span></div>
     <div class="stat" id="sRun" data-href="Figma_Workbench.html"><span class="st prog">이 PC 처리 중</span><span class="n">-</span><span class="s">&nbsp;</span></div>
     <div class="stat" id="sHold" data-href="#todo"><span class="st warn">보류</span><span class="n">-</span><span class="s">&nbsp;</span></div>
     <div class="stat" id="sDone" data-href="Change_History.html"><span class="st ok">이번 달 완료</span><span class="n">-</span><span class="s">&nbsp;</span></div>
-  </section>
+      </div>
+    </section>
+  </div>
 
     <section class="sec" id="todo" aria-labelledby="todoH" hidden>
       <div class="sec-h"><h2 id="todoH">내가 할 일</h2><span class="c" id="todoC"></span><span class="sp"></span><a class="more" id="todoMore" href="Change_History.html">변경 이력에서 모두 보기</a></div>
       <div class="card" id="todoBox"></div>
     </section>
   <div class="cols">
-    <section class="sec a-wk" id="wkSec" aria-labelledby="wkH" hidden>
-      <div class="sec-h"><h2 id="wkH">이번 주 일정</h2><span class="c" id="wkRange"></span><span class="sp"></span><a class="more" href="Work.html?tab=weekly">주간 진행 현황</a></div>
-      <div class="card" id="wkBox"></div>
-    </section>
-    <section class="sec a-pj" id="pjSec" aria-labelledby="pjH" hidden>
-      <div class="sec-h"><h2 id="pjH">내 프로젝트</h2><span class="sp"></span></div>
-      <div class="card"><ul class="pj" id="pjList"></ul></div>
-    </section>
     <section class="sec a-mine" aria-labelledby="mineH">
       <div class="sec-h"><h2 id="mineH">최근 내 요청</h2><span class="sp"></span><a class="more" id="mineMore" href="Change_History.html">전체 요청 보기</a></div>
       <div id="mine"><p class="empty card">불러오는 중…</p></div>
@@ -238,6 +243,16 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
       <div class="card"><ul class="nt" id="ntList"><li><p class="empty">불러오는 중…</p></li></ul></div>
     </section>
   </div>
+  <dialog class="dlg" id="dayDlg" aria-labelledby="dlgH">
+    <form method="dialog" class="dlg-h"><h2 id="dlgH"></h2><button class="x" aria-label="닫기">×</button></form>
+    <div class="dlg-b" id="dlgBody"></div>
+    <div class="dlg-f">
+      <label for="memoTx">메모 추가</label>
+      <textarea id="memoTx" rows="2" maxlength="500" placeholder="예: 14시 디자인 리뷰"></textarea>
+      <p class="err" id="memoErr" role="alert" hidden></p>
+      <div class="dlg-a"><button type="button" class="btn sm" id="memoCancel" hidden>고치기 취소</button><button type="button" class="btn sm primary" id="memoSave">추가</button></div>
+    </div>
+  </dialog>
 </main>
 <script>
 (function(){
@@ -359,24 +374,8 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
       }).join('') + '</div>';
     thumbs(cards, hist);
 
-    /* 내 프로젝트: Figma Workbench 프로젝트 탭과 같은 목록 - 팀 프로젝트(늘 열림) 다음에 이 브라우저에서 열어 둔 탭(wb.tabs).
-       탭에서 [×]로 닫은 프로젝트는 보이지 않는다(누르면 다시 열리던 것, 2026-12-15). 탭을 한 번도 안 열었으면 작업 파일 하나 */
-    var tabs = []; try { tabs = JSON.parse(WB.store('wb.tabs') || '[]') || []; } catch(x){}
-    var tp = ((prj.team && prj.team.items) || []).map(function(t){ return t.key; });
-    var order = tp.concat(tabs.filter(function(k){ return tp.indexOf(k) < 0; }));
-    if (!order.length && prj.workKey) order = [prj.workKey];
-    var ps = order.map(function(k){ return (prj.projects || []).filter(function(x){ return x.key === k; })[0]; }).filter(Boolean);
-    if (ps.length && can('workbench')) {
-      ps = ps.slice(0, 5);
-      $('pjList').innerHTML = ps.map(function(p){
-        var ch = (String(p.name || p.key).match(/[A-Za-z0-9가-힣]/) || ['?'])[0].toUpperCase(), hs = 0; String(p.key).split('').forEach(function(c){ hs = (hs * 31 + c.charCodeAt(0)) % 997; });
-        return '<li><a href="Figma_Workbench.html?p=' + encodeURIComponent(p.key) + '"><span class="pi tc' + (hs % 8) + '" aria-hidden="true">' + esc(ch) + '</span><b><span>' + esc(p.name || p.key) + '</span>' + (tp.indexOf(p.key) >= 0 ? '<i class="now" style="font-style:normal">팀 프로젝트 ' + '①②③④⑤⑥⑦⑧⑨'.charAt(tp.indexOf(p.key)) + '</i>' : p.key === prj.workKey ? '<i class="now" style="font-style:normal">작업 파일</i>' : '') + '</b><small title="' + esc(p.editablePageName || '') + '">작업 페이지 ' + esc(p.editablePageName || '없음') + '</small></a></li>';
-      }).join('');
-      $('pjSec').hidden = false;
-    }
-
-    /* 이번 주 일정(2026-12-15): 일정 메뉴 권한이 있을 때만. 완료일(마감)이 이번 주인 업무만 - 요일 더미 · 상태별 수 · 마감 순 6건 */
-    if (can('plan')) weekly(me);
+    /* 일정 2주 달력(2026-12-16): 마감 업무는 일정 메뉴 권한이 있을 때만, 메모는 누구나(나만 보임) */
+    cal(can('plan'));
 
     /* 최근 알림 3건(검토 7): 읽지 않은 것은 굵게, 전체는 설정 › 알림 내역 */
     var nt3 = nts.slice(0, 3);
@@ -384,28 +383,6 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
       return '<li class="' + (x.read ? '' : 'new') + '"><a href="Account.html#notices"><b><span>' + esc(x.title) + '</span></b><small>' + esc(ago(x.at)) + (x.from ? ', ' + esc(x.from) : '') + '</small></a></li>';
     }).join('');
   });
-
-  /* 요일 더미 7개(사용량 통계 달력과 같은 비스듬한 종이 더미). 높이 = 마감 1건에 한 묶음(UNIT)씩, 4건에서 멈춤(그 위는 숫자로).
-     윗면 숫자 = 마감 건수, 아래 = 요일 · 날짜. 마감 없는 날은 바닥판만 */
-  function stacks(mon, due){
-    var S = window.WBSCHED, td = new Date(), t0 = S.day0(td).getTime(), cnt = [0, 0, 0, 0, 0, 0, 0];
-    due.forEach(function(it){ var i = Math.round((S.day0(it.end) - mon) / 864e5); if (i >= 0 && i < 7) cnt[i]++; });
-    var UNIT = 18, CAP = 4, W = 7 * 84, colW = 84, bw = 40, dx = 12, dy = 8, base = 96, ZM = UNIT * CAP, LV = [0, 40, 55, 68, 80], out = '';
-    for (var i = 0; i < 7; i++) {
-      var day = S.addD(mon, i), v = cnt[i], h = v ? Math.min(v, CAP) * UNIT : 3, x = i * colW + 6, lv = Math.min(4, v);
-      var cls = 'day lv' + lv + (day.getTime() === t0 ? ' today' : day.getTime() < t0 ? ' later' : '');
-      var pt = function(a){ return a.map(function(q){ return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); };
-      var fr = [[x, base - h], [x + bw, base - h], [x + bw, base], [x, base]], top = [[x, base - h], [x + dx, base - h - dy], [x + bw + dx, base - h - dy], [x + bw, base - h]], rs = [[x + bw, base - h], [x + bw + dx, base - h - dy], [x + bw + dx, base - dy], [x + bw, base]];
-      var ln = ''; for (var z = UNIT; z < h; z += UNIT) ln += '<polyline class="ln" points="' + pt([[x, base - z], [x + bw, base - z]]) + '"/>';
-      out += '<polygon class="sh" points="' + pt([[x - 4, base + 3], [x + bw + 4, base + 3], [x + bw + dx + 4, base - dy - 2], [x + dx - 4, base - dy - 2]]) + '"/>' +
-        '<g class="' + cls + '" style="--p:' + LV[lv] + '%"><title>' + (day.getMonth() + 1) + '/' + day.getDate() + ' 마감 ' + v + '건</title>' +
-        '<polygon class="l" points="' + pt(fr) + '"/>' + ln + '<polygon class="r" points="' + pt(rs) + '"/><polygon class="top" points="' + pt(top) + '"/>' +
-        '<text class="num" x="' + (x + (bw + dx) / 2).toFixed(1) + '" y="' + (base - h - dy / 2 + 4).toFixed(1) + '" text-anchor="middle">' + (v ? v : '') + '</text>' +
-        '<text class="dow" x="' + (x + bw / 2).toFixed(1) + '" y="' + (base + 16) + '" text-anchor="middle">' + '일월화수목금토'[day.getDay()] + ' ' + (day.getMonth() + 1) + '/' + day.getDate() + '</text></g>';
-    }
-    var vx = 6 - 4, vw = 6 * colW + bw + dx + 4 - vx + 6;
-    return '<svg viewBox="' + vx + ' ' + (base - ZM - 6 - dy - 8) + ' ' + vw + ' ' + (ZM + 6 + dy + 8 + 24) + '" preserveAspectRatio="xMidYMax meet" role="img" aria-label="이번 주 요일마다 마감인 업무">' + out + '</svg>';
-  }
 
   /* 요청 카드 썸네일: 변경 이력 캡처 → 그 프레임의 Figma 캡처 → 그 페이지 첫 화면 캡처. 파일마다 catalog · 캡처 목록을 한 번만 읽는다 */
   function thumbs(cards, hist){
@@ -427,48 +404,101 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
     });
   }
 
-  /* 마감 목록 캐러셀: 5초마다 다음 건, 끝에서 처음으로. 마우스가 올라가 있거나 안에 포커스가 있으면 멈춘다. 화면이 숨으면(다른 탭) 넘기지 않는다 */
-  function carousel(n){
-    var box = document.querySelector('.wk-c'), ul = $('wkL'), i = 0, hold = false;
-    var show = function(k){
-      i = (k + n) % n; ul.style.transform = 'translateX(' + (-100 * i) + '%)'; $('wkPos').textContent = (i + 1) + ' / ' + n;
-      Array.prototype.forEach.call(ul.children, function(li, x){ if (x === i) li.removeAttribute('aria-hidden'); else li.setAttribute('aria-hidden', 'true'); });
-    };
-    box.addEventListener('click', function(e){ var b = e.target.closest('[data-mv]'); if (b) show(i + (+b.dataset.mv)); });
-    box.addEventListener('mouseenter', function(){ hold = true; }); box.addEventListener('mouseleave', function(){ hold = false; });
-    box.addEventListener('focusin', function(){ hold = true; }); box.addEventListener('focusout', function(){ hold = false; });
-    setInterval(function(){ if (!hold && !document.hidden) show(i + 1); }, 5000);
-  }
-
-  function weekly(me){
-    var S = window.WBSCHED, mon = S.monday(new Date()), ymd = function(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
-    var md = function(d){ return (d.getMonth() + 1) + '/' + d.getDate() + '(' + '일월화수목금토'[d.getDay()] + ')'; };
-    $('wkRange').textContent = md(mon) + ' ~ ' + md(S.addD(mon, 6));
-    j('/api/sheet').then(function(conf){
+  /* 일정 2주 달력: 이번 주 일요일부터 14일(‹ › 로 2주씩 옮김). 칸 = 그날 마감 업무(일정 시트 사본, 상태색) + 내 메모.
+     칸을 누르면 그날 목록 창 - 메모 추가 · 고치기 · 지우기(POST /api/memos). 시트는 서버가 마지막으로 받은 사본(cache=1)만 읽는다 */
+  var CAL = { off: 0, plan: false, sheet: null, memos: [], items: null, note: '' };
+  var ymd = function(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  var md = function(d){ return (d.getMonth() + 1) + '/' + d.getDate() + '(' + '일월화수목금토'[d.getDay()] + ')'; };
+  var CL = { done: 'ok', review: 'warn', prog: '' };
+  function calStart(){ var S = window.WBSCHED, d = S.day0(new Date()); return S.addD(d, CAL.off - d.getDay()); }   /* 이번 주 일요일부터(2026-12-16) */
+  function cal(plan){
+    CAL.plan = plan; $('wkMore').hidden = !plan;
+    document.querySelector('.cal-nav').addEventListener('click', function(e){
+      var b = e.target.closest('[data-cal]'); if (!b) return; var v = +b.dataset.cal; CAL.off = v ? CAL.off + v : 0; calLoad();
+    });
+    var sheet = !plan ? Promise.resolve(null) : j('/api/sheet').then(function(conf){
       var az = conf && conf.provider === 'azure', gid = conf && (conf.wbsGid || ((/[#&?]gid=(\d+)/.exec(conf.sheetUrl || '') || [])[1] || ''));
       var on = conf && conf.configured && (!az || conf.azurePat || conf.azureShared);
-      return Promise.all([on ? j('/api/sheet/data?cache=1&' + (az ? 'azure=1' : 'style=1&gid=' + encodeURIComponent(gid))) : null, j('/api/weekly?week=' + ymd(mon))]).then(function(v){
-        var c = v[0] && v[0].cache && v[0].data, W = c ? S.items(c, (!az && conf.cols) || null) : null, ws = v[1];
-        var due = W ? W.items.filter(function(it){ return S.inWeek(it.end, mon); }).sort(function(a, b){ return a.end - b.end; }) : [];
-        var n = { prog: 0, review: 0, done: 0 }; due.forEach(function(it){ if (n[it.cat] != null) n[it.cat]++; });
-        var CL = { done: 'ok', review: 'warn', prog: 'prog' };
-        var h = '';
-        if (!on) h += '<p class="empty">일정이 아직 연결되지 않았어요. 일정/작업에서 구글 시트나 Azure DevOps를 연결하면 이번 주 마감 업무가 보여요.</p>';
-        else if (!W) h += '<p class="empty">일정 사본이 아직 없어요. 일정/작업 화면을 한 번 열면 받아 와요.</p>';
-        else {
-          h += '<div class="wk-top"><div class="wk3">' + stacks(mon, due) + '</div>' +
-            '<div class="wk-n"><div><span>이번 주 마감</span><b>' + due.length + '</b></div><div><span>진행 중</span><b>' + n.prog + '</b></div><div><span>리뷰 중(예정)</span><b>' + n.review + '</b></div><div><span>완료</span><b>' + n.done + '</b></div></div></div>';
-          h += due.length ? '<div class="wk-c"><div class="wk-vp"><ul class="wk-l" id="wkL" aria-live="off">' + due.map(function(it, k){
-            var t = (it.menu ? '<small>' + esc(it.menu) + '</small>' : '') + esc(it.task || '-');
-            return '<li' + (k ? ' aria-hidden="true"' : '') + '><span class="t" title="' + esc((it.menu ? it.menu + ' ' : '') + (it.task || '') + (it.owner ? ' / ' + it.owner : '')) + '">' + t + '</span><span class="st ' + (CL[it.cat] || 'wait') + '">' + esc(it.status || '-') + '</span><span class="d">' + md(it.end) + ' 마감</span></li>';
-          }).join('') + '</ul></div>' + (due.length > 1 ? '<div class="wk-nav"><button type="button" data-mv="-1" aria-label="이전 마감 업무">‹</button><span id="wkPos">1 / ' + due.length + '</span><button type="button" data-mv="1" aria-label="다음 마감 업무">›</button></div>' : '') + '</div>' : '<p class="empty">이번 주에 마감인 업무가 없어요.</p>';
-        }
-        if (ws && ws.requests) h += '<p class="wk-f">이번 주 변경: 끝난 요청 ' + ws.requests.length + '건, 작업 기록 ' + ws.workLogs.length + '건, 화면 변경 ' + ws.screens.length + '건, 언어셋 ' + ws.language.length + '줄, 정책서 ' + ws.policy.length + '건' + (c && v[0].cachedAt ? ' (일정은 ' + esc(String(v[0].cachedAt).slice(5, 16).replace('T', ' ')) + ' 사본)' : '') + '</p>';
-        $('wkBox').innerHTML = h; $('wkSec').hidden = false;
-        if (due.length > 1) carousel(due.length);
+      if (!on) { CAL.note = '일정이 아직 연결되지 않았어요. 일정/작업에서 구글 시트나 Azure DevOps를 연결하면 마감 업무가 함께 보여요.'; return null; }
+      return j('/api/sheet/data?cache=1&' + (az ? 'azure=1' : 'style=1&gid=' + encodeURIComponent(gid))).then(function(r){
+        var c = r && r.cache && r.data, W = c ? window.WBSCHED.items(c, (!az && conf.cols) || null) : null;
+        if (!W) { CAL.note = '일정 사본이 아직 없어요. 일정/작업 화면을 한 번 열면 마감 업무를 받아 와요.'; return null; }
+        CAL.note = r.cachedAt ? '마감 업무는 ' + String(r.cachedAt).slice(5, 16).replace('T', ' ') + ' 일정 사본 기준이에요.' : '';
+        return W.items;
       });
-    }).catch(function(){});
+    }).catch(function(){ return null; });
+    sheet.then(function(items){ CAL.items = items; calLoad(); });
   }
+  function calLoad(){
+    var S = window.WBSCHED, a = calStart(), b = S.addD(a, 13);
+    $('wkRange').textContent = md(a) + ' ~ ' + md(b);
+    j('/api/memos?from=' + ymd(a) + '&to=' + ymd(b)).then(function(r){ CAL.memos = (r && r.items) || []; calDraw(); });
+  }
+  function dayItems(d){
+    var S = window.WBSCHED, t = S.day0(d).getTime(), k = ymd(d);
+    var due = (CAL.items || []).filter(function(it){ return it.end && S.day0(it.end).getTime() === t; });
+    return { due: due, memos: CAL.memos.filter(function(m){ return m.date === k; }) };
+  }
+  function calDraw(){
+    var S = window.WBSCHED, a = calStart(), t0 = S.day0(new Date()).getTime(), h = '<div class="cal" role="grid" aria-label="2주 일정">';
+    '일월화수목금토'.split('').forEach(function(w, i){ h += '<div class="dw' + (i === 0 || i === 6 ? ' we' : '') + '" role="columnheader">' + w + '</div>'; });
+    for (var i = 0; i < 14; i++) {
+      var d = S.addD(a, i), t = d.getTime(), x = dayItems(d), ev = [];
+      x.due.forEach(function(it){ ev.push('<span class="ev due ' + (CL[it.cat] || '') + '" title="' + esc((it.menu ? it.menu + ' ' : '') + (it.task || '') + ' · ' + (it.status || '')) + '">' + esc(it.task || it.menu || '-') + '</span>'); });
+      x.memos.forEach(function(m){ ev.push('<span class="ev memo" title="' + esc(m.text) + '">' + esc(m.text.split('\n')[0]) + '</span>'); });
+      var shown = ev.slice(0, 3).join('') + (ev.length > 3 ? '<span class="ev more">+' + (ev.length - 3) + '건 더</span>' : '');
+      var lab = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'[d.getDay()] + '요일' + (x.due.length ? ', 마감 ' + x.due.length + '건' : '') + (x.memos.length ? ', 메모 ' + x.memos.length + '건' : '');
+      h += '<button type="button" class="day' + (i % 7 === 0 || i % 7 === 6 ? ' we' : '') + (t === t0 ? ' today' : t < t0 ? ' past' : '') + '" data-d="' + ymd(d) + '" aria-label="' + lab + '"><span class="dn">' + (d.getDate() === 1 || i === 0 ? (d.getMonth() + 1) + '/' : '') + d.getDate() + '</span>' + shown + '</button>';
+    }
+    h += '</div>' + (CAL.note ? '<p class="cal-f">' + esc(CAL.note) + '</p>' : '');
+    $('wkBox').innerHTML = h;
+  }
+
+  /* 날 창: 그날 마감 업무 · 내 메모, 메모 추가 · 고치기 · 지우기 */
+  var DLG = { date: '', edit: '' };
+  function dlgDraw(){
+    var p = DLG.date.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), x = dayItems(d);
+    $('dlgH').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'[d.getDay()] + '요일';
+    var h = '';
+    if (x.due.length) h += '<h3>마감 업무 ' + x.due.length + '건</h3><ul>' + x.due.map(function(it){
+      return '<li><span class="t">' + esc(it.task || '-') + (it.menu || it.owner ? '<small>' + esc([it.menu, it.owner].filter(Boolean).join(' / ')) + '</small>' : '') + '</span><span class="st ' + ({ done: 'ok', review: 'warn' }[it.cat] || 'prog') + '">' + esc(it.status || '-') + '</span></li>';
+    }).join('') + '</ul>';
+    h += '<h3>내 메모' + (x.memos.length ? ' ' + x.memos.length + '건' : '') + '</h3>' + (x.memos.length ? '<ul>' + x.memos.map(function(m){
+      return '<li><span class="t">' + esc(m.text).replace(/\n/g, '<br>') + '</span><button type="button" class="lk" data-ed="' + esc(m.id) + '">고치기</button><button type="button" class="lk" data-rm="' + esc(m.id) + '">지우기</button></li>';
+    }).join('') + '</ul>' : '<p class="empty">아직 메모가 없어요. 아래에 적으면 이 날 칸에 보여요.</p>');
+    $('dlgBody').innerHTML = h;
+  }
+  function dlgEdit(id){
+    DLG.edit = id || ''; var m = CAL.memos.filter(function(x){ return x.id === id; })[0];
+    $('memoTx').value = m ? m.text : ''; $('memoSave').textContent = m ? '저장' : '추가'; $('memoCancel').hidden = !m;
+    document.querySelector('.dlg-f label').textContent = m ? '메모 고치기' : '메모 추가'; $('memoErr').hidden = true;
+  }
+  function post(b){
+    return fetch('/api/memos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(o){ if (!r.ok) throw new Error(o.error || '저장하지 못했어요.'); return o; }); });
+  }
+  function fail(e){ $('memoErr').textContent = e.message; $('memoErr').hidden = false; }
+  $('wkBox').addEventListener('click', function(e){
+    var b = e.target.closest('.day'); if (!b) return;
+    DLG.date = b.dataset.d; dlgDraw(); dlgEdit(''); $('dayDlg').showModal(); $('memoTx').focus();
+  });
+  $('dlgBody').addEventListener('click', function(e){
+    var ed = e.target.closest('[data-ed]'), rm = e.target.closest('[data-rm]');
+    if (ed) { dlgEdit(ed.dataset.ed); $('memoTx').focus(); }
+    if (rm && confirm('이 메모를 지울까요?')) post({ action: 'del', id: rm.dataset.rm }).then(function(){
+      CAL.memos = CAL.memos.filter(function(x){ return x.id !== rm.dataset.rm; }); if (DLG.edit === rm.dataset.rm) dlgEdit(''); dlgDraw(); calDraw();
+    }).catch(fail);
+  });
+  $('memoCancel').addEventListener('click', function(){ dlgEdit(''); });
+  $('memoTx').addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('memoSave').click(); });
+  $('memoSave').addEventListener('click', function(){
+    var tx = $('memoTx').value.trim(); if (!tx) return fail(new Error('메모 내용을 적어 주세요.'));
+    var btn = $('memoSave'); btn.disabled = true;
+    post(DLG.edit ? { action: 'edit', id: DLG.edit, text: tx } : { action: 'add', date: DLG.date, text: tx }).then(function(o){
+      if (DLG.edit) CAL.memos = CAL.memos.map(function(x){ return x.id === o.item.id ? o.item : x; }); else CAL.memos.push(o.item);
+      dlgEdit(''); dlgDraw(); calDraw();
+    }).catch(fail).then(function(){ btn.disabled = false; });
+  });
 })();
 </script>
 <script src="appnav.js" defer></script>
