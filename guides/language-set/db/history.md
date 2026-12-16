@@ -5061,3 +5061,5 @@
 | 2026-12-16 |  | LID-MAS-124 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 추가 (Korean) |  | Tray에 빈 공간이 남아 있는 상태로 다음 화면으로 진행하려면 아래의 [완료] 버튼을 누르세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-MAS-084 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 추가 (Korean) |  | 스캔한 Trolley Floor에 Tray를 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | ref: LID-MAS-084 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 추가 (Korean) |  | 스캔한 Trolley Floor에 Tray를 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-085 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 추가 (Korean) |  | Trolley 내 장착된 Floor 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-085 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 추가 (Korean) |  | Trolley 내 장착된 Floor 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
