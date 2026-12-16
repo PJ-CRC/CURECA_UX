@@ -62,7 +62,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
     - PCR <span style="color:red">Reagent</span> : IC는 제품 개별 <span style="color:red">Barcode</span>, 그 외 <span style="color:red">Reagent</span>는 박스 rxns <span style="color:red">Barcode</span>
     - UC Kit : <span style="color:red">Tub</span> 대표 <span style="color:red">Barcode</span>(EB <span style="color:red">Tub</span> 기준 오른편에 부착)
     - 공통 UX 참고(COMM-4-b(1/5))
-  - <span style="color:red">Location In Storage</span> : 해당 <span style="color:red">Reagent</span>의 위치 값 노출
+  - <span style="color:red">Location in Storage</span> : 해당 <span style="color:red">Reagent</span>의 위치 값 노출
     - Trolley 경우 : Trolley ID / Tray Floor / Position
     - <span style="color:red">Dx 시스템 Storage의 Drawer</span> 경우 : <span style="color:red">Drawer</span> 위치값 단일 노출
   - Inbound Date : Material Setup 메뉴에서 Storage에 <span style="color:red">Reagent</span>를 입고한 일자 노출
@@ -119,7 +119,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=41
 | LB Tub (Prep) | 화면 1 (품목 이름) | LID-IVT-080 |
 | Items | 화면 3 (개수 라벨) | LID-STN-006 |
 | Remaining Qty · Expired | 화면 3 | LID-RUN-030 · LID-IVT-049 |
-| Location · Barcode · Location In Storage · Inbound Date · Expiration Date · Remaining Rxns · Used Counts | 화면 2-1 컬럼 | LID-RUN-050 · LID-SPT-018 · LID-IVT-047 · LID-IVT-048 · LID-RUN-037 · LID-IVT-050 · LID-IVT-051 |
+| Location · Barcode · Location in Storage · Inbound Date · Expiration Date · Remaining Rxns · Used Counts | 화면 2-1 컬럼 | LID-RUN-050 · LID-SPT-018 · LID-IVT-047 · LID-IVT-048 · LID-RUN-037 · LID-IVT-050 · LID-IVT-051 |
 | Consumable Storage | 화면 2-1 (Module 이름) | LID-EVT-049 |
 | Trolley | 화면 2-1 (Unit 이름) | LID-EVT-056 |
 | {n} rxns · {n} rxns ({m} tubes) · {n}/{m} | 화면 2-1 · 3 (n · m = 수량) | LID-IVT-142 · LID-IVT-132 · LID-IVT-143 |

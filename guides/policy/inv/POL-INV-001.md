@@ -24,7 +24,7 @@ replaced_by:
 | Overview | Module별 또는 전체 Module의 재고 현황 |
 | Consumables | Consumable별 Location, Capacity, Remaining Qty, Required Qty, 재고 상태 |
 | Reagents | Reagent별 Location, Remaining Qty, Required Qty, 재고 상태, Expiration Date 안내 |
-| Waste Bin/Bottle | Module별 Waste Bin/Bottle의 Fill Level과 폐기함/폐액통 상태 |
+| Waste Bin/Bottle | Module별 Waste Bin/Bottle의 Fill Level과 Waste Bin/Bottle 상태 |
 | Usage History | Consumable·Reagent 사용 이력 |
 
 ## 규칙
@@ -56,3 +56,4 @@ replaced_by:
 | | 2026-11-03 | 최초 작성 | |
 | | 2026-11-03 | Item details Popup은 Inventory 화면이고 Run에서도 부름 (IV8) | 사용자 확인 |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
+| | 2026-12-15 | 용어 폐기함/폐액통 상태 → Waste Bin/Bottle 상태 (Waste Bin/Bottle은 고유명사라 번역하지 않음. 값 · 규칙 뜻은 그대로) | 사용자 결정 (하승현, J212 Q1), `glossary/terms.csv` (J881) · J886 |

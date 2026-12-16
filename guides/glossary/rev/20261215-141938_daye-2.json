@@ -1,0 +1,14 @@
+{
+  "rev": "20261215-141938_daye-2",
+  "by": "정다예",
+  "at": "2026-12-15T14:19:38+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 언어셋 · Run",
+  "base": "20261214-194246_brex-gram-2",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "../language-set/db/run.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

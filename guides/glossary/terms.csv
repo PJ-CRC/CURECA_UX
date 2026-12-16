@@ -52,7 +52,7 @@ UI 요소,Tooltip,Tooltip,Common UX 툴팁 컴포넌트 (Info / Event / Ellipsis
 기물,DWP,DWP,Deep Well Plate. Plates 그룹에 포함 (예: 96-DWP),,,PCR Plate,Common UX COMM-4-b,확정,화면
 기능,Dashboard(All),Dashboard(All),"CURECA를 2대 이상 설치한 고객에게만 보이는 T-IOS 메뉴. 설치한 CURECA를 한 화면에 모아 요약해 보여 줌 (POL-COM-005)",,Dashboard (All); All Dashboard; Dashboard All,Dashboard: 상단에서 고른 CURECA 한 대의 대시보드,2026-11-04 결정,확정,화면
 UI 요소,Instrument Status,Instrument Status,Dashboard 등에서 Module의 구동 상태와 Door 상태 등 여러 상태값을 묶어 보여주는 영역의 제목. 하나의 상태값 이름이 아님,,,장비 통합 상태; 장비 모듈 상태; 검사 장치 상태,2026-10-30 사용자 설명,확정,화면
-상태값,폐기함/폐액통 상태,Waste Bin/Bottle Status,Waste Bin/Bottle Unit의 적재 상태,Available / Almost Full / Full (status-values.csv),폐기함 적재 상태; Waste Status,,2026-10-30 결정,확정,화면
+상태값,Waste Bin/Bottle 상태,Waste Bin/Bottle Status,Waste Bin/Bottle Unit의 적재 상태,Available / Almost Full / Full (status-values.csv),폐기함/폐액통 상태; 폐기함 적재 상태; Waste Status,,2026-10-30 결정; 2026-12-15 하승현 결정 (J212 Q1): Waste Bin/Bottle은 고유명사라 번역하지 않음. 한국어 표기 Waste Bin/Bottle 상태 (언어셋 LID-IVT-010 Korean),확정,화면
 상태값,연결 상태,Connected,Module과 Device Unit이 시스템과 연결되어 있는지 나타내는 상태 (둘 다 있음),Connected / Disconnected (status-values.csv),Device 연결 상태(Module까지 뜻할 때),검사 장치 상태; 장비 모듈 상태,Common UX COMM-4-a(3/4); 2026-11-02 확인,확정,화면
 상태값,재고 상태,(화면 라벨 확인 필요),Consumable·Reagent의 잔여 수량과 Run에 필요한 수량 비교에 따른 상태 (Consumable과 Reagent에 같은 값을 씀),Sufficient / Low / Insufficient (status-values.csv),Empty (Insufficient로 바뀜),시약 만료 상태,2026-10-30 사용자 제공 표; 2026-11-03 사용자 확인 (IV2·IV7),확정,문서
 기능,Assay Pack Setting,Assay Pack Setting,Setting 하위 메뉴. Main Mode에서만 제공,,AssayPack Setting,,화면 다수 표기 (Assay Pack Setting 159회); 2026-10-30,확정,화면

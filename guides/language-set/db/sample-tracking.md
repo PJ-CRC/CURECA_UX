@@ -98,7 +98,7 @@
 | LID-STN-053 | ref | 사용 | 법인 검토 완료 | T/L | txt | Volume(μL) | 용량 (μL) | Volumen(µL) | Volume(µL) | Volumen(µL) | Volume(µL) | Volume(µL) | LID-COM-TRM-199 | 테이블 컬럼 값 | Sample Tracking | TI-SPT-01-03 / LI-SPT-01-03 |
 | LID-STN-054 | ref | 사용 | 법인 검토 완료 | T/L | txt | Keep Temp.(˚C) | 유지 온도 (℃) | Keep Temp.(°C) | Keep Temp.(°C) | Keep Temp.(°C) | Temperatura di mantenimento(°C) | Temp. de conservation (°C) | LID-COM-TRM-200 | 테이블 컬럼 값 | Sample Tracking | TI-SPT-01-03 / LI-SPT-01-03 |
 | LID-STN-055 | ref | 사용 | 법인 검토 완료 | T/L | txt | Action | 동작 | Aktion | Ação | Acción | Azione | Action | LID-COM-TRM-201 | 테이블 컬럼 값 | Sample Tracking | TI-SPT-01-03 / LI-SPT-01-03 |
-| LID-STN-056 | ref | 삭제 | AI 번역 | T/L | txt | Not use | 사용 안 함 | Nicht verwenden | Não usar | No usar | Non usare | Non utilisé | LID-COM-TRM-202 | 설정 값 | Sample Tracking |  |
+| LID-STN-056 | ref | 삭제 | AI 번역 | T/L | txt | Not Use | 사용 안 함 | Nicht verwenden | Não usar | No usar | Non usare | Non utilisé | LID-COM-TRM-202 | 설정 값 | Sample Tracking |  |
 | LID-STN-058 | ref | 사용 | 법인 검토 완료 | T/L | txt | For. U/D | 정방향 상/하 | Vorwärts Auf/Ab | Avanço Cima/Baixo | Avance Arriba/Abajo | Avanti Su/Giù | Avant Haut/Bas | LID-COM-TRM-204 | 설정 값 | Sample Tracking | TI-SPT-01-03 / LI-SPT-01-03 |
 | LID-STN-061 | ref | 사용 | 법인 검토 완료 | T/L | txt | N/A | - | - | - | - | - | - |  | 설정 값 | Sample Tracking | TI-SPT-01-03 / LI-SPT-01-03 |
 | LID-STN-062 | ref | 사용 | 법인 검토 완료 | T/L | title | Operation Conditions | 동작 조건 | Betriebsbedingungen | Condições de Operação | Condiciones de Operación | Condizioni Operative | Conditions de fonctionnement |  | 영역 타이틀 | Sample Tracking | TI-SPT-01-03 / LI-SPT-01-03 |

@@ -26,7 +26,7 @@ replaced_by:
 | 장비 통합 상태 | CURECA 전체 | Not Initialized / Initializing / Ready / Running / Partial Running / Stopping / Paused / Error |
 | 장비 모듈 상태 | Module | Not Initialized / Initializing / Ready / Running / Stopping / Pausing / Paused / Error |
 | 검사 장치 상태 | Device Unit | Ready / Running / Error |
-| Unit Type별 상태 | Door Unit, Storage Unit, Waste Bin/Bottle Unit | 장비 모듈 도어 잠금 상태, 장비 모듈 도어 열림 상태, 저장 장치 도킹 상태, 폐기함/폐액통 상태 |
+| Unit Type별 상태 | Door Unit, Storage Unit, Waste Bin/Bottle Unit | 장비 모듈 도어 잠금 상태, 장비 모듈 도어 열림 상태, 저장 장치 도킹 상태, Waste Bin/Bottle 상태 |
 | 연결 상태 | Module, Device Unit | Connected / Disconnected |
 
 ## 규칙
@@ -56,3 +56,4 @@ replaced_by:
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
 | | 2026-11-30 | 규칙 5: Door가 2개인 Module(Sample Pre-treatment) → Door가 여러 개인 Module(Sample Storage, Door가 여러 개인 제조사의 Sample Pre-treatment), Door 구성은 Module-Unit 표 (작업 기록 20261130-최고관리자-instrument) | DS-0018 |
 | | 2026-12-11 | 예외: Closed인 Door의 개수를 표시하지 않는 화면을 Dashboard 전체 → L-IOS Dashboard(LI-DAS)만으로 좁힘. T-IOS Dashboard(TI-DAS)는 UI 화면대로 Open · Closed 개수를 모두 표시 | 사용자 결정 (서보경), Dashboard Tobe · UI · 언어셋 최종 점검 |
+| | 2026-12-15 | 용어 폐기함/폐액통 상태 → Waste Bin/Bottle 상태 (Waste Bin/Bottle은 고유명사라 번역하지 않음. 값 · 규칙 뜻은 그대로) | 사용자 결정 (하승현, J212 Q1), `glossary/terms.csv` (J881) · J884 |

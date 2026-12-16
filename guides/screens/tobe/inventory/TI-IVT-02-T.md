@@ -53,7 +53,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 **1-1  Sample Storage**
 - 노출 항목
   - Samples (Inbound Trolley) : <span style="color:red">Inbound Trolley</span>에 입고된 <span style="color:red">Sample</span> 수 노출
-  - Samples (Test In Progress) : 전처리 장비로 이동된 <span style="color:red">Sample</span> 수 노출
+  - Samples (Test in Progress) : 전처리 장비로 이동된 <span style="color:red">Sample</span> 수 노출
   - Samples (Outbound Trolley) : <span style="color:red">Outbound Trolley</span>에 회수된 <span style="color:red">Sample</span> 수 노출
 - 표기 방식
   - <span style="color:red">Sample</span> 수 (입고 단위) = N ea (M racks)
@@ -152,7 +152,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | --- | --- | --- | --- |
 | - | Tab | Summary / Overview (선택) / Consumables / Reagents / Waste Bin/Bottle / Usage History | POL-INV-001 정의, 반영 대기 TI-IVT-02-T-R01 |
 | 1-2 | Module 선택 6개 | All | 기존 원본 |
-| 1-1 | Sample Storage 3행 | Samples (Inbound Trolley) 0 ea (0 racks) / Samples (Test In Progress) 48 ea (1 rack) / Samples (Outbound Trolley) 912 ea (19 racks) | 기존 원본 3행, `glossary.md` 단수 · 복수 |
+| 1-1 | Sample Storage 3행 | Samples (Inbound Trolley) 0 ea (0 racks) / Samples (Test in Progress) 48 ea (1 rack) / Samples (Outbound Trolley) 912 ea (19 racks) | 기존 원본 3행, `glossary.md` 단수 · 복수 |
 | 1 | Consumable Storage 21행 | 기존 원본 21행 그대로 | `Inventory_asis` TI-IVT-02-T Consumable Storage 열 |
 | 1 | High-throughput Extraction 5행 | 기존 원본 5행 그대로 | 같은 프레임 High-throughput Extraction 열 |
 | 1 | Flexible Extraction 3행 | 기존 원본 3행 그대로 | 같은 프레임 Flexible Extraction 열 |
@@ -172,7 +172,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=39
 | Refresh | 화면 3 | LID-RUN-033 |
 | All | 화면 1-2 · 케이스 | LID-EVT-003 |
 | Sample Storage · Consumable Storage · High-throughput Extraction · Flexible Extraction · PCR Setup · Plate Sealing | 화면 1 (Module 열 제목) · 케이스 | LID-EVT-048 · LID-EVT-049 · LID-EVT-051 · LID-EVT-052 · LID-SPT-026 · LID-SPT-032 |
-| Samples (Inbound Trolley) · Samples (Test In Progress) · Samples (Outbound Trolley) | 화면 1-1 | LID-IVT-044 · LID-IVT-045 · LID-IVT-046 |
+| Samples (Inbound Trolley) · Samples (Test in Progress) · Samples (Outbound Trolley) | 화면 1-1 | LID-IVT-044 · LID-IVT-045 · LID-IVT-046 |
 | 96-DWP · 1000 μL Tip · 300 μL Tip · Wide Bore Tip · Empty Standard Tube · Stool Swab · LB DWP · GI-BP IC · GI-V IC · PB IC · RP-V IC · STI-12 IC · LB Tub · LB Tub (Prep) · PBS Tub · Saline Tub · ASL Standard Tube · PBS Standard Tube · PK Tube · Prelyser Standard Tube · Saline Standard Tube | 화면 1 Consumable Storage 열 (품목 이름) | LID-SPT-020 · LID-IVT-058 · LID-IVT-056 · LID-IVT-070 · LID-IVT-071 · LID-IVT-072 · LID-IVT-073 · LID-IVT-074 · LID-IVT-075 · LID-IVT-076 · LID-IVT-077 · LID-IVT-078 · LID-IVT-079 · LID-IVT-080 · LID-IVT-057 · LID-IVT-081 · LID-IVT-082 · LID-IVT-083 · LID-MAS-014 · LID-IVT-084 · LID-IVT-085 |
 | EB DWP · MB DWP · WB1 DWP · WB2 DWP · Spin Tip | 화면 1 High-throughput Extraction 열 | LID-IVT-055 · LID-IVT-054 · LID-IVT-086 · LID-IVT-087 · LID-IVT-088 |
 | MB Tube · BB Tub · EB Tub · WB1 Tub · WB2 Tub · WB3 Tub · Buffer Cartridge Cap | 화면 1 Flexible Extraction 열 | LID-MAS-013 · LID-IVT-059 · LID-IVT-063 · LID-IVT-060 · LID-IVT-061 · LID-IVT-062 · LID-IVT-129 |

@@ -108,6 +108,7 @@ replaced_by:
 - Teams 글 2026-11-06 (`reference/teams/2026-11-06-policy-notes.md`): T01 Prep Tub, T03 Cold Storage 이동 방식, T06 Buffer Cartridge 재사용, T09 Film 카운팅, T11 Buffer Cartridge Storage
 - Buffer Cartridge 재사용은 MT-20260904-01 "1회 사용 후 폐기 확정" 뒤에 다시 바뀐 것이며, Teams 글 T06 · T11이 최종 (2026-11-06 사용자 확인)
 - 2026-11-06 사용자 설명: STARlet Rack(Socket 2 ~ 4개 분량), Socket 돌려보내는 이유, 폐기 때 Cap을 닫는 이유, 다 쓴 Socket 리셋, Cold Storage는 Socket을 막지 못함, Cap 5개 단위
+- DS-0016 (2026-11-27 회의록 m20261127-ddd068): Cap 보충 버튼 이름 [Confirm] · [Confirm all]
 
 ## 변경 이력
 
@@ -120,3 +121,4 @@ replaced_by:
 | | 2026-11-06 | Buffer Cartridge는 전체 Run 스케줄에서 더 쓸 계획이 없을 때 돌려놓음 (규칙 14) | MT-20261006-01, 사용자 확인 |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
 | | 2026-12-04 | Sealer Film 규칙 8 · 9 · 11을 새 LI-TSS-DXI-07대로 고침: Apply 뒤 Toast 번호 MS_Toast_016 (규칙 8), MS_Confirm_018은 입력값이 있을 때만 (규칙 9), Storage를 닫을 때 3가지 - 변경 없음 / Apply한 Index 있음 MS_Toast_015 / Apply 안 함 MS_Alert_034 (규칙 11) | LI-TSS-DXI-07, J1128 |
+| | 2026-12-15 | 규칙 17 · 18 · 25 버튼 이름 [Confirm refill] → [Confirm], [Confirm all refills] → [Confirm all]의 근거로 고객 결정을 남김(문장은 2026-12-04에 고침) | DS-0016 |

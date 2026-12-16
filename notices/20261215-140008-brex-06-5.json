@@ -1,0 +1,12 @@
+{
+  "id": "20261215-140008-brex-06-5",
+  "at": "2026-12-15T14:00:08+09:00",
+  "to": "하승현",
+  "team": "",
+  "kind": "update",
+  "title": "Workbench 업데이트가 필요합니다",
+  "body": "BREX_GRAM_2의 Workbench가 v0.40.0입니다(최신 v0.42.0). 위쪽 메뉴의 [업데이트]를 누르거나 Figma AI Run을 다시 실행하세요.",
+  "link": "",
+  "from": "최고관리자",
+  "key": "ver:brex-gram-2:0.40.0"
+}

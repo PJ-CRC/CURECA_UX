@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261215-143619",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-15T14:36:19+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Dashboard · Event History · Profile / Information · Statistical Analysis · Setting",
+  "frame": "CID 머리 Date",
+  "nodeId": "",
+  "type": "",
+  "text": "작업방 asis 기획 CID 머리 Date 2026.12.16 → 2026.12.15",
+  "note": "MS(Material Setup) 뺀 전체 메뉴에서 머리 Date가 2026.12.16인 CID 35개를 2026.12.15로 맞춤. Dashboard 3 (TI-ADS · LI-DAS · TI-DAS), Event History 6 (TI · LI-EVT-P · -01-P · -02-P), Profile / Information 4 (TI · LI-INF-01-P · -02-P), Statistical Analysis 9 (TI-STA-01-01 · 01-02 · 02-01 · 02-02 · 03-01 · 03-02 · 04-01 · 04-02 · 05), Setting 13 (Policy TI-STN-01 · 01-01 ~ 01-04, LI-STN-01 · 01-02 · 01-04, Tube TI-SVS-01 · TI-SVS-01-P 2 · LI-SVS-01 · LI-SVS-01-P). Ver · 본문은 그대로.",
+  "shot": ""
+}

@@ -22,7 +22,7 @@
 ## 화면 이름 쓰는 법
 
 - **상세 화면(Popup · Page)의 이름은 「대상 + Details」로 씁니다.** 대상은 무엇의 상세인지 나타내는 명사(단수형)이고, Details는 늘 복수로 씁니다. 예: `Event Details`, `Sample Details`, `96-DWP Details`, `PCR Plate Details`, `Run Report Details`, `Protocol Details`, `Tube Setting Details`, `Assay Pack File Details`, `User Details`. 단수 `Detail`이나 대상 없는 `Details`만 쓰지 않습니다 (2026-12-14 정함, `change-requests.md` 27 · 28번).
-- 화면 이름은 그 화면에 보이는 제목(언어셋)과 같게 쓰고, tobe 화면 MD 머리말의 `title`과 `path` 마지막 칸도 같은 이름으로 씁니다. 대소문자는 UX가이드 4장 공통 글자 규칙(타이틀: 단어마다 첫 글자 대문자, 전치사 · 접속사는 소문자)을 따릅니다.
+- 화면 이름은 그 화면에 보이는 제목(언어셋)과 같게 쓰고, tobe 화면 MD 머리말의 `title`과 `path` 마지막 칸도 같은 이름으로 씁니다. 대소문자는 UX가이드 4장 공통 글자 규칙(타이틀: 단어마다 첫 글자 대문자, 3글자 이하 전치사 · 접속사는 소문자)을 따릅니다.
 
 ## 엑셀로 뽑기
 

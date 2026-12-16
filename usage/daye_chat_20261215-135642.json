@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261215-135642",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T13:56:42+09:00",
+  "from": "2026-12-15T13:04:03+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Account 1-3 디스크립션도 AI방대로 넣어줘",
+  "turns": 7,
+  "models": {
+    "claude-opus-5-5": 81
+  },
+  "calls": 81,
+  "input": 172,
+  "cacheWrite": 595335,
+  "cacheRead": 21783076,
+  "output": 97479,
+  "total": 22476062,
+  "usd": 11.0696
+}

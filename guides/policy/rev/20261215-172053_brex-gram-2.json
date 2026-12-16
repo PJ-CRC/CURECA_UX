@@ -1,0 +1,13 @@
+{
+  "rev": "20261215-172053_brex-gram-2",
+  "by": "Claude",
+  "reqBy": "Claude",
+  "at": "2026-12-15T17:20:53+09:00",
+  "note": "equipment-states.md: 폐기함/폐액통 (상태) → Waste Bin/Bottle (상태) 1줄",
+  "base": "20261211-151135_brex-01",
+  "pc": "BREX_GRAM_2",
+  "req": "equipment-states.md: [기준데이터 반영] 용어집 terms.csv 표준어 「폐기함/폐액통 상태」 → 「Waste Bin/Bottle 상태」로 바뀜 (J881, J212 Q1 결정: Waste Bin/Bottle은 고유명사라 번역하지 않음). 이 파일의 「폐기함/폐액통 상태」 · 「폐기함/폐액통」(상태 이름 · 적재율 설명)을 「Waste Bin/Bottle 상태」 · 「Waste Bin/Bottle」로 맞춤. 값(Available / Almost Full / Full)과 다른 내용은 그대로.",
+  "jobId": "J885",
+  "file": "equipment-states.md",
+  "orig": true
+}

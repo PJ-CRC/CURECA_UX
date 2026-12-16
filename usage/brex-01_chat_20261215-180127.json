@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261215-180127",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T18:01:27+09:00",
+  "from": "2026-12-15T17:11:06+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "확인할 것 지금 업데이트 되었따고 하는데 다시 봐줘",
+  "turns": 3,
+  "models": {
+    "claude-opus-5-5": 27
+  },
+  "calls": 27,
+  "input": 60,
+  "cacheWrite": 40932,
+  "cacheRead": 6810238,
+  "output": 22142,
+  "total": 6873372,
+  "usd": 2.1326
+}

@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_chat_20261215-164604",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T16:46:04+09:00",
+  "from": "2026-12-15T16:45:22+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "1번은 ui가 뭐로 되어 있지? 2번은 추천안 대로 3번은 Module Name, File Details 이 맞아",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 7
+  },
+  "calls": 7,
+  "input": 16,
+  "cacheWrite": 5747,
+  "cacheRead": 1888388,
+  "output": 2973,
+  "total": 1897124,
+  "usd": 0.4832
+}

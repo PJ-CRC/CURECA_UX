@@ -1,0 +1,30 @@
+{
+  "id": "brex-gram-2_J881",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T17:19:07+09:00",
+  "from": "2026-12-15T17:18:03+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: terms.csv (J881)",
+  "models": {
+    "claude-opus-5-5": 15
+  },
+  "calls": 15,
+  "input": 29,
+  "cacheWrite": 55071,
+  "cacheRead": 891940,
+  "output": 7732,
+  "total": 954772,
+  "usd": 0.7737,
+  "status": "완료",
+  "workMin": 1
+}

@@ -1,0 +1,13 @@
+{
+  "rev": "20261215-165020_brex-gram-2",
+  "by": "Claude",
+  "reqBy": "하승현",
+  "at": "2026-12-15T16:50:20+09:00",
+  "note": "확인할 것: Protocol Setting 확인 6건 답변 기록 (L Information 뺌 · 온도 단위 답변은 확인 중)",
+  "base": "20261215-155533_daye",
+  "pc": "BREX_GRAM_2",
+  "req": "확인할 것: Protocol Setting 이름 값 (하승현, 표에 넣음): Pre-Treatment 검체 종류 이름(Raw stool 등)과 Extraction Plate 이름(Tip · N/A)은 언어셋 · 정책(POL-TST-007)으로 정한 고정 글자로 보고 넣음. 데이터 영역(품목 이름)으로 보면 뺄지 확인.\n- 답변) 확인 완료. 언어셋 및 정책으로 정한 고정 글자 반영하는 것 맞음\n\nProtocol Setting Plate 5 · 7 Action (하승현, 표에 넣지 않음): 2.1 2차 UI는 Modify Plate 7만 Not use이고 Plate 5와 View Plate 7은 For. U/D로 그려져 있음. 그리기 실수로 보고 Modify Plate 7 Not use → Not Use만 넣음 (R046에서 Not Used 대신 Not Use로 정함) - For. U/D로 개발됐는지 확인.\n- 답변) 상관 없음. 해당 Action 항목에 노출될 수 있는 값임. \n\nProtocol Setting L-IOS (하승현, 2.1 2차 L-IOS UI 대조 후 6줄 넣음 - R046): L UI가 이미 언어셋과 같은 곳(빈 칸 안내 · Process Guide · Process Setting · 영역 제목 · Plate 5 · 7 이름 N/A · 부피 값 단위 없음 · 온도 단위 ºC)은 뺌.\n- 답변) 확인 완료\n\nProtocol Setting L-IOS 화면 구조 차이 (하승현, 표에 넣지 않음): L UI는 Pre-Treatment Protocol Setting · Extraction Protocol Setting을 「‹ 상위 탭 이름」 + 프로토콜 이름 제목으로 그렸고, L UX는 화면 제목(Pre-Treatment Protocol Setting · Extraction Protocol Setting, LID-STN-462 · 463) + 경로 표시 + Protocol Name 이름표, Protocol Details에 Information 제목(LID-STN-481)이 있음. 배치 차이로 보고 뺌 - T는 R034에서 제목 · 경로 · 이름표 · Information을 뺐으니 L도 맞출지 확인.\n- 답변) L도 Information 빼면 됨. 이상 확인 완료.\n\nProtocol Setting L-IOS Plate 5 · 7 Action (하승현, 표에 넣지 않음): L UI는 Plate 5 · 7 Action이 For. U/D(T View와 같음), 확정 글자는 Not Use(R046). L UI에 Not use 글자가 없어 T View처럼 그리기 실수로 보고 뺌 - For. U/D로 개발됐는지 확인.\n- 답변) 상관 없음. 해당 Action 항목에 노출될 수 있는 값임. \n\nProtocol Setting 온도 단위 (하승현, R046): 보기 화면(TI-STN-03-01-02-01-V · LI-STN-03-01-02-01) Process Setting 값 뒤 단위는 괄호 없는 ºC 그대로(LID-STN-503)로 정해 T · L 줄을 뺌. Modify(TI-STN-03-01-02-01-M) 입력 칸 뒤 (ºC)(LID-STN-502)는 그대로.\n- 답변) 유지함 (ºC), (sec) 와 같이 괄호 유무에 따른 언어셋 관리대상 아님.\n온도 단위도 언어셋 대상이 아님",
+  "jobId": "J877",
+  "file": "../devhandoff/개발사전달-표기변경-내역.md",
+  "orig": true
+}

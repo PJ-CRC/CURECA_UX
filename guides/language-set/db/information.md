@@ -23,7 +23,7 @@
 | LID-INF-012 |  | 사용 | AI 번역 | T | title | Run Report |  | Laufbericht | Relatório da Corrida | Informe del Run | Report Run | Rapport de run | LID-COM-MEN-034 | Information 하위 메뉴 | Information | TI-INF-03-01 |
 | LID-INF-013 |  | 사용 | AI 번역 | T | title | Program |  | Programm | Programa | Programa | Programma | Programme | LID-COM-MEN-035 | Information 하위 메뉴 | Information | TI-INF-03-01 |
 | LID-INF-014 |  | 사용 | AI 번역 | T | title | Manual |  | Handbuch | Manual | Manual | Manuale | Manuel | LID-COM-MEN-036 | Information 하위 메뉴 | Information | TI-INF-03-01 |
-| LID-INF-015 |  | 사용 | AI 번역 | T | txt | Report ID, Batch ID, Run By |  | Bericht-ID, Batch-ID, Ausgeführt von | ID do Relatório, ID do Batch, Executado por | ID del Informe, ID del Batch, Ejecutado por | ID Report, ID Batch, Eseguito da | ID du rapport, ID du batch, exécuté par |  | 검색 필드 레이블 | Information | TI-INF-03-01 |
+| LID-INF-015 |  | 사용 | AI 번역 | T | txt | Report ID, Batch ID, Run by |  | Bericht-ID, Batch-ID, Ausgeführt von | ID do Relatório, ID do Batch, Executado por | ID del Informe, ID del Batch, Ejecutado por | ID Report, ID Batch, Eseguito da | ID du rapport, ID du batch, exécuté par |  | 검색 필드 레이블 | Information | TI-INF-03-01 |
 | LID-INF-016 |  | 삭제 | AI 번역 | T | txt | Enter Report ID, Batch ID, Run By |  | Bericht-ID, Batch-ID, Ausgeführt von eingeben | Insira ID do Relatório, ID do Batch, Executado por | Introduzca ID del Informe, ID del Batch, Ejecutado por | Inserisci ID Report, ID Batch, Eseguito da | Saisissez l'ID du rapport, l'ID du batch, exécuté par |  | 검색 플레이스홀더 | Information |  |
 | LID-INF-017 |  | 사용 | AI 번역 | T | txt | End Status |  | Endstatus | Estado Final | Estado Final | Stato Finale | Statut final |  | 필터 레이블 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-EVT-003 | ref | 사용 | 법인 검토 완료 | T | txt | All | 전체 | Alle | Todos | Todos | Tutti | Tous |  | 드롭다운 기본값 | Information | TI-INF-03-01 |
@@ -39,7 +39,7 @@
 | LID-INF-021 |  | 사용 | AI 번역 | T | btn | Download |  | Herunterladen | Transferir | Descargar | Scarica | Télécharger |  | 다운로드 버튼 | Information | TI-INF-03-01 |
 | LID-INF-022 |  | 사용 | AI 번역 | T | txt | Report ID |  | Bericht-ID | ID do Relatório | ID del Informe | ID Report | ID du rapport |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-INF-023 |  | 사용 | AI 번역 | T | txt | Batch ID |  | Batch-ID | ID do Batch | ID del Batch | ID Batch | ID du batch |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
-| LID-INF-024 |  | 사용 | AI 번역 | T | txt | Run By |  | Ausgeführt von | Executado por | Ejecutado por | Eseguito da | Exécuté par |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
+| LID-INF-024 |  | 사용 | AI 번역 | T | txt | Run by |  | Ausgeführt von | Executado por | Ejecutado por | Eseguito da | Exécuté par |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-INF-025 |  | 사용 | AI 번역 | T | txt | Generated Date/Time |  | Erstellungsdatum/-zeit | Data/Hora de Geração | Fecha/Hora de Generación | Data/Ora di Generazione | Date/heure de génération |  | 컬럼 및 리포트 항목 | Information | TI-INF-03-01 / TI-INF-03-02 |
 | LID-STN-012 | ref | 사용 | AI 번역 | T | txt | Details | 상세 정보 | Details | Detalhes | Detalles | Dettagli | Détails |  | 테이블 컬럼 ([View] 열 제목) | Information | TI-INF-03-01 |
 | LID-STN-218 | ref | 사용 | AI 번역 | T | btn | View |  | Anzeigen | Ver | Ver | Visualizza | Afficher |  | 리포트 열람 버튼 | Information | TI-INF-03-01 |

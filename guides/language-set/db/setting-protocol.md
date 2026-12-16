@@ -2,7 +2,7 @@
 
 > 원본입니다. 고치는 법과 엑셀로 뽑는 법은 `language-set/README.md`. 항목을 더하거나 바꾸거나 지우면 `language-set/db/history.md` "항목 이력"에 한 줄을 더합니다.
 
-- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), 화면설계 5단계 반영 (2026-12-03, R022). Tobe · UI 대조 확정 반영 (2026-12-14, R034), 화면설계 5단계 반영 (2026-12-14, R035). 행 113개, 사용 106개 · 삭제 7개
+- 언어셋 v0.05 목록 시트에서 옮김 (2026-11-17), v0.06 반영 (2026-11-19), 한국어 · 첨부 반영 (2026-11-26, R003), 화면설계 5단계 반영 (2026-12-03, R022). Tobe · UI 대조 확정 반영 (2026-12-14, R034), 화면설계 5단계 반영 (2026-12-14, R035). 온도 단위 삭제 (2026-12-15, J878). 행 114개, 사용 105개 · 삭제 9개
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -66,7 +66,7 @@
 | LID-STN-053 |  | 사용 | 법인 검토 완료 | T/L | txt | Volume(μL) | 용량 (μL) | Volumen(µL) | Volume(µL) | Volumen(µL) | Volume(µL) | Volume(µL) | LID-COM-TRM-199 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-054 |  | 사용 | 법인 검토 완료 | T/L | txt | Keep Temp.(˚C) | 유지 온도 (℃) | Keep Temp.(°C) | Keep Temp.(°C) | Keep Temp.(°C) | Temperatura di mantenimento(°C) | Temp. de conservation (°C) | LID-COM-TRM-200 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-055 |  | 사용 | 법인 검토 완료 | T/L | txt | Action | 동작 | Aktion | Ação | Acción | Azione | Action | LID-COM-TRM-201 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
-| LID-STN-056 |  | 삭제 | 법인 검토 완료 | T/L | txt | Not use | 사용 안 함 | Nicht verwenden | Não usar | No usar | Non usare | Non utilisé | LID-COM-TRM-202 | Action 옵션 값 → Not Used (LID-MAS-472) | Protocol Setting |  |
+| LID-STN-056 |  | 사용 | 법인 검토 완료 | T/L | txt | Not Use | 사용 안 함 | Nicht verwenden | Não usar | No usar | Non usare | Non utilisé | LID-COM-TRM-202 | Action 옵션 값 (2026-12-15 R046 Not Used에서 되돌림) | Protocol Setting | LI-STN-03-02-02 / TI-STN-03-02-02-M / TI-STN-03-02-02-V |
 | LID-STN-057 |  | 사용 | 법인 검토 완료 | T/L | txt | For. | 정방향 | Vorwärts | Avanço | Avance | Avanti | Avant | LID-COM-TRM-203 | Action 옵션 값 | Protocol Setting | TI-STN-03-02-02-M |
 | LID-STN-058 |  | 사용 | 법인 검토 완료 | T/L | txt | For. U/D | 정방향 상/하 | Vorwärts Auf/Ab | Avanço Cima/Baixo | Avance Arriba/Abajo | Avanti Su/Giù | Avant Haut/Bas | LID-COM-TRM-204 | Action 옵션 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-STN-059 |  | 사용 | 법인 검토 완료 | T/L | txt | Rev. | 역방향 | Rückwärts | Retrocesso | Retroceso | Indietro | Arrière | LID-COM-TRM-205 | Action 옵션 값 | Protocol Setting | TI-STN-03-02-02-M |
@@ -90,7 +90,7 @@
 | LID-STN-457 |  | 사용 | 법인 검토 완료 | T/L | noun | Fecal swab | - | - | - | - | - | - | LID-COM-TRM-072 | 화면 2 (Sample Type 목록) | Protocol Setting | LI-STN-03-01-02 / TI-STN-03-01-02 |
 | LID-STN-458 |  | 사용 | 법인 검토 완료 | T/L | noun | Raw stool | - | - | - | - | - | - | LID-COM-TRM-069 | 화면 2 (Sample Type 목록) / 화면 2 (Sample Type 값) / 화면 1 (Sample Type 값) / 화면 4 (Sample Type 값) | Protocol Setting | LI-STN-03-01-02 / LI-STN-03-01-02-01 / TI-STN-03-01-02 / TI-STN-03-01-02-01-M / TI-STN-03-01-02-01-V |
 | LID-STN-459 |  | 사용 | 법인 검토 완료 | T/L | noun | eNAT stool | - | - | - | - | - | - | LID-COM-TRM-071 | 화면 2 (Sample Type 목록) | Protocol Setting | LI-STN-03-01-02 / TI-STN-03-01-02 |
-| LID-MAS-472 | ref | 사용 | AI 번역 | T/L | txt | Not Used |  | Nicht verwendet | Não utilizado | No usado | Non utilizzato | Non utilisé |  | Standard Tube 상태값 | Protocol Setting | LI-STN-03-02-02 / TI-STN-03-02-02-M / TI-STN-03-02-02-V |
+| LID-MAS-472 | ref | 삭제 | AI 번역 | T/L | txt | Not Used |  | Nicht verwendet | Não utilizado | No usado | Non utilizzato | Non utilisé |  | Standard Tube 상태값 → Action은 Not Use (LID-STN-056, R046) | Protocol Setting |  |
 | LID-STN-460 |  | 사용 | AI 번역 | T/L | txt | Enhanced |  | Erweitert | Avançado | Mejorado | Avanzato | Amélioré |  | 화면 2-1 / 화면 3-5 / 화면 3 | Protocol Setting | LI-STN-03-01-02 / TI-STN-03-01-02 / TI-STN-03-01-02-01-M / TI-STN-03-01-02-01-V |
 | LID-STN-461 |  | 사용 | AI 번역 | T/L | txt | Standard |  | Standard | Padrão | Estándar | Standard | Standard |  | 화면 3 | Protocol Setting | LI-STN-03-01-02 / TI-STN-03-01-02 |
 | LID-STN-462 |  | 사용 | AI 번역 | T/L | title | Pre-Treatment Protocol Setting |  | Vorbehandlungsprotokoll-Einstellungen | Configuração do Protocolo de Pré-tratamento | Configuración del Protocolo de Pretratamiento | Impostazioni Protocollo di Pretrattamento | Paramètres du protocole de prétraitement |  | 화면 제목 | Protocol Setting | LI-STN-03-01-02 |
@@ -118,7 +118,8 @@
 | LID-STN-482 |  | 사용 | 법인 검토 완료 | T/L | noun | MB | - | - | - | - | - | - | LID-COM-TRM-195 | 화면 2 (Plate Name) / 화면 1 (Plate Name) | Protocol Setting | LI-STN-03-02-02 / TI-STN-03-02-02-M / TI-STN-03-02-02-V |
 | LID-STN-483 |  | 사용 | 법인 검토 완료 | T/L | txt | Step | 단계 | Schritt | Etapa | Paso | Passo | Étape | LID-COM-TRM-207 | 핵산 추출 셋팅 정보 / 테이블 컬럼 값 | Protocol Setting | TI-STN-03-02-02-V / TI-STN-03-02-02-M / LI-STN-03-02-02 |
 | LID-EVT-022 | ref | 사용 | 법인 검토 완료 | T | btn | Reset | 초기화 | Zurücksetzen | Redefinir | Restablecer | Reimposta | Réinitialiser | LID-COM-BTN-001 | 초기화 버튼 | Protocol Setting | TI-STN-03-01-02-01-M |
-| LID-STN-502 |  | 사용 | AI 번역 | T | txt | (ºC) |  | - | - | - | - | - |  | 온도 단위 (값 뒤, 단위라 번역 안 함) | Protocol Setting | TI-STN-03-01-02-01-V / TI-STN-03-01-02-01-M |
+| LID-STN-502 |  | 삭제 | AI 번역 | T | txt | (ºC) |  | - | - | - | - | - |  | 온도 단위 (입력 칸 뒤) → 온도 단위는 언어셋 대상 아님 (J878) | Protocol Setting |  |
+| LID-STN-503 |  | 삭제 | AI 번역 | T/L | txt | ºC |  | - | - | - | - | - |  | 온도 단위 (보기 화면 값 뒤, 괄호 없음) → 온도 단위는 언어셋 대상 아님 (J878) | Protocol Setting |  |
 
 ## 변경 이력
 
@@ -129,3 +130,4 @@
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 70칸 채움(그중 공통 글자로 1칸), 번역 수정 1칸 (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-12-03 | 화면설계 5단계 언어셋 반영: 새 줄 30 · ref 줄 5 · 표기 규칙 · CID 정리 (`db/history.md` 항목 이력 2026-12-03 R022 줄) | 작업 기록 20261201-하승현-protocol-setting, 요청 R022 (하승현) |
 | 2026-12-14 | Tobe · UI 대조 확정 반영: 새 줄 1 · CID 추가 3 · 삭제 4 · CID 빼기 4 (`db/history.md` 항목 이력 2026-12-14 R034 줄) | Workbench R034 (하승현) |
+| 2026-12-15 | 온도 단위 LID-STN-502 `(ºC)` · 503 `ºC` 삭제 - 언어셋에는 괄호 안 단위만 기록, 온도 단위는 언어셋 대상 아님 (`db/history.md` 항목 이력 2026-12-15 J878 줄) | 개발사 전달 표기변경 내역 「확인할 것」 답 J877 · J878 (하승현) |

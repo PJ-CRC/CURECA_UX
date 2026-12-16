@@ -50,7 +50,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 - 공통 UX 참고 : COMM-5-p
 
 **2-1  검색 필드**
-- Protocol Name(Text Input), Modified By(Text Input)
+- Protocol Name(Text Input), Modified by(Text Input)
 - 정의 : 각 검색 필드 조건을 AND 조건으로 결합한 결과 노출
 
 **2-2  [Search] 버튼**
@@ -84,7 +84,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
   - T-IOS [TI-STN-03-01-01] 화면에서 [Apply] 선택 & 저장한 경우, 노출
 - 미사용 시 : 하이픈(-) 노출
 
-**4-3  Modified By**
+**4-3  Modified by**
 - 정의 : 해당 Protocol의 마지막 편집자 ID 노출
   - 최초 생성 시 생성한 ID 노출
   - SG protocol은 하이픈(-) 노출
@@ -113,7 +113,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 
 #### 1-1. 검색 결과 없음
 
-- Protocol Name 검색 조건 & Modified By 검색 조건과 일치한 항목이 없을 경우, 검색 결과 없음 노출
+- Protocol Name 검색 조건 & Modified by 검색 조건과 일치한 항목이 없을 경우, 검색 결과 없음 노출
 
 ### Case 2. 목록 정렬 정의
 
@@ -159,7 +159,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=44
 | Extraction Protocol | 화면 1 | LID-STN-003 |
 | Protocol Name | 화면 2-1 · 4-1 | LID-STN-007 |
 | Enter protocol name | 화면 2-1 | LID-STN-004 |
-| Modified By | 화면 2-1 · 4-3 | LID-STN-009 |
+| Modified by | 화면 2-1 · 4-3 | LID-STN-009 |
 | Enter modified by | 화면 2-1 | LID-STN-005 |
 | Search | 화면 2-2 | LID-STN-016 |
 | Items | 화면 3 | LID-STN-006 |

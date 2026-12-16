@@ -41,11 +41,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - 검색 조건에 따라 리스트 내 데이터를 필터링하여 조회하는 영역
 - 공통 UX 참고 : COMM-5-p
 
-**1-1  Report ID, Batch ID, Run By(Text Input)**
+**1-1  Report ID, Batch ID, Run by(Text Input)**
 - 기능
-  - 리포트 ID, Batch ID, <span style="color:red">실행한 User ID(Run By)</span>를 입력하여 데이터 조회
+  - 리포트 ID, Batch ID, <span style="color:red">실행한 User ID(Run by)</span>를 입력하여 데이터 조회
 - 동작
-  - 하위 리스트 내 Report ID, Batch ID, Run By 컬럼 대상으로 입력
+  - 하위 리스트 내 Report ID, Batch ID, Run by 컬럼 대상으로 입력
   - 입력한 텍스트가 DB와 완전 일치하는 항목만 리스트에 노출
   - 영문 입력 시 대소문자를 구분하지 않음
 
@@ -94,7 +94,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 - Batch ID
   - Batch 생성 시 부여되는 고유 ID
   - Test Status 메뉴의 Batch Card ID와 동일
-- Run By
+- Run by
   - 해당 Batch를 실행한 사용자의 User ID
   - <span style="color:red">Run 또는 Quick Start에서</span> [Run Start]를 실행한 계정
 - End Status
@@ -148,7 +148,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 화면 제목 | Run Report | 기존 원본 `Run Report_asis` TI-INF-03-01 (3543:503759) |
-| 1-1 | Text Input Placeholder | Report ID, Batch ID, Run By | 기존 원본 (3543:503762) |
+| 1-1 | Text Input Placeholder | Report ID, Batch ID, Run by | 기존 원본 (3543:503762) |
 | 1-2 | End Status 값 | All | 디스크립션 (1-2) Default |
 | 1-3 | Generated Date 값 | 2026-03-05 ~ 2026-03-11 | 기존 원본 (3543:503767) |
 | 2 | Items 개수 | 638 | 기존 원본 (3543:503772) |
@@ -161,7 +161,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Run Report | 화면 제목 | LID-INF-012 |
-| Report ID, Batch ID, Run By | 화면 1-1 | LID-INF-015 |
+| Report ID, Batch ID, Run by | 화면 1-1 | LID-INF-015 |
 | End Status | 화면 1-2 · 화면 2-1 | LID-INF-017 |
 | All | 화면 1-2 · 디스크립션 1-2 | LID-EVT-003 |
 | Completed | 디스크립션 1-2 · 화면 2-1 | LID-TMG-039 |
@@ -177,7 +177,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=53
 | Download | 화면 2-3 | LID-INF-021 |
 | Report ID | 화면 2-1 | LID-INF-022 |
 | Batch ID | 화면 2-1 | LID-INF-023 |
-| Run By | 화면 2-1 | LID-INF-024 |
+| Run by | 화면 2-1 | LID-INF-024 |
 | Generated Date/Time | 화면 2-1 | LID-INF-025 |
 | Details | 화면 2-1 ([View] 열 제목) | LID-STN-012 |
 | View | 화면 2-2 | LID-STN-218 |

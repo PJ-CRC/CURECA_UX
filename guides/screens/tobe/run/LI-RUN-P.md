@@ -39,7 +39,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 - 노출 항목
   - <span style="color:red">Sample Data Load Failed</span> 영역
   - Consumable Trolley Not Detected 영역
-  - <span style="color:red">No Tray Detected On Trolley 1F 영역</span>
+  - <span style="color:red">No Tray Detected on Trolley 1F 영역</span>
   - Network Status 영역
   - Door Status 영역
 - Popup 유형 : Basic Popup (단순 정보 전달)
@@ -73,11 +73,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
   - 내용 : The trolley is not docked or has no data. Please check and try again.
 - 정책 참고 : POL-SMP-007
 
-**4  No Tray Detected On Trolley 1F 영역**
+**4  No Tray Detected on Trolley 1F 영역**
 - 노출 조건
   - 도킹된 <span style="color:red">Consumable Trolley</span>에서 Consumable 데이터를 읽어온 상태에서, 1층에 Tray가 장착되어 있지 않은 경우
 - 고정 타이틀 및 상세 문구 노출 (데이터 상태에 따른 가변 없음)
-  - 타이틀 : No Tray Detected On Trolley 1F (Consumable Trolley)
+  - 타이틀 : No Tray Detected on Trolley 1F (Consumable Trolley)
   - 내용 : Please place an empty tray on trolley 1F and try again.
 - 정책 참고 : POL-SMP-007
 
@@ -153,7 +153,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=43
 | Loading Error. Check device status and try again. | 화면 2 | LID-RUN-004 |
 | Consumable Trolley Not Detected | 화면 3 | LID-RUN-063 |
 | The trolley is not docked or has no data. Please check and try again. | 화면 3 | LID-RUN-064 |
-| No Tray Detected On Trolley 1F (Consumable Trolley) | 화면 4 | LID-RUN-040 |
+| No Tray Detected on Trolley 1F (Consumable Trolley) | 화면 4 | LID-RUN-040 |
 | Please place an empty tray on trolley 1F and try again. | 화면 4 | LID-RUN-041 |
 | Network Status | 화면 5 | LID-RUN-005 |
 | Please check the network status. | 화면 5 | LID-RUN-006 |
