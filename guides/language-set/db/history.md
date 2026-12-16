@@ -5036,3 +5036,8 @@
 | 2026-12-16 |  | LID-RUN-054 | Run | LI-RUN-02 / LI-RUN-03 | 번역 추가 (Korean) |  | 충분 (재고 충분) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | ref: LID-RUN-055 | Inventory | LI-IVT-03-T / LI-IVT-04-T | 번역 추가 (Korean) |  | 부족 임박 (일부 부족) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-RUN-055 | Run | LI-RUN-02 / LI-RUN-03 | 번역 추가 (Korean) |  | 부족 임박 (일부 부족) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-056 | Inventory | LI-IVT-03-T / LI-IVT-04-T | 번역 추가 (Korean) |  | 부족 (재고 없음) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-056 | Run | LI-RUN-02 / LI-RUN-03 | 번역 추가 (Korean) |  | 부족 (재고 없음) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-157 | Inventory | TI-IVT-03-T / TI-IVT-04-T | 번역 추가 (Korean) |  | 충분 (재고 충분) | L-IOS 같은 툴팁 (LID-RUN-054 ~ 056)의 한국어와 같게 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-158 | Inventory | TI-IVT-03-T / TI-IVT-04-T | 번역 추가 (Korean) |  | 부족 임박 (일부 부족) | L-IOS 같은 툴팁 (LID-RUN-054 ~ 056)의 한국어와 같게 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-159 | Inventory | TI-IVT-03-T / TI-IVT-04-T | 번역 추가 (Korean) |  | 부족 (재고 없음) | L-IOS 같은 툴팁 (LID-RUN-054 ~ 056)의 한국어와 같게 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
