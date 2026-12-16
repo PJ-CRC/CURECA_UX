@@ -1807,6 +1807,8 @@ module.exports = function register(on, h) {
         if (nk !== k && items.some((x, j) => j !== i && x.key === nk)) throw new Error('이 팀에 이미 있는 Figma 파일입니다.');
         items[i].link = link; items[i].key = nk;
       }
+      // 일정 범위(2026-12-16): 일정의 메뉴 · 업무명에 이 말이 든 줄만 이 프로젝트 진척도로 센다. 비우면 팀 일정 전체
+      if (b.schedule != null) items[i].schedule = nn(b.schedule).trim().slice(0, 60);
     } else if (act === 'move') {
       if (i < 0) throw new Error('팀 프로젝트를 찾지 못했습니다.');
       const j = i + (parseInt(b.dir, 10) < 0 ? -1 : 1); if (j < 0 || j >= items.length) return { ok: true, items };
@@ -1839,6 +1841,11 @@ module.exports = function register(on, h) {
         if (!tname) throw new Error('팀 이름을 입력해 주세요.');
         if (teams.some((x) => nn(x.name) === tname && x.id !== tid)) throw new Error('같은 이름의 팀이 있습니다: ' + tname);
         t.name = tname;
+      } else if (act === 'team-managers') {
+        // 팀 관리자(2026-12-16): 그 팀 프로젝트 전체를 「프로젝트」 메뉴에서 본다(나중에 더한 프로젝트도)
+        if (!t) throw new Error('팀을 찾지 못했습니다: ' + tid);
+        const ids = new Set(core.readAccounts().filter((a) => !a.admin).map((a) => String(a.id).toLowerCase()));   // 최고관리자는 이미 모두 보니 빼고
+        t.managers = [...new Set(core.arr(b.managers).map((x) => nn(x).toLowerCase()).filter((x) => ids.has(x)))];
       } else if (act === 'team-delete') {
         if (!t) throw new Error('팀을 찾지 못했습니다: ' + tid);
         if (t.legacy) throw new Error(`「${t.name}」 팀은 지금까지의 데이터가 있는 팀이라 지울 수 없습니다.`);

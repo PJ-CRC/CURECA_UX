@@ -93,6 +93,13 @@ a.stat:hover{background:var(--surface-2)}
 .empty{margin:0;padding:24px 20px;color:var(--ink-3);text-align:center}
 
 /* 내가 할 일 표 */
+/* 할 일이 없을 때(2026-12-16): 빈 서류함 그림(Hairline, art/tray.js) + 안내 두 줄 */
+.todo-empty{display:flex;align-items:center;gap:28px;padding:8px 32px}
+.todo-empty[hidden],#todoBox[hidden]{display:none}
+.todo-empty .art{flex:none;width:230px;--hairline-plate:var(--surface)}
+.todo-empty .t{margin:0;font-size:17px;font-weight:800}
+.todo-empty .s{margin:6px 0 0;color:var(--ink-3)}
+@media (max-width:640px){.todo-empty{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 20px 20px}.todo-empty .art{width:200px}}
 .todo{width:100%;border-collapse:collapse;table-layout:fixed}
 .todo th{padding:12px 20px;font-size:13px;font-weight:600;color:var(--ink-3);text-align:left;border-bottom:1px solid var(--line)}
 .todo td{padding:12px 20px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -232,6 +239,7 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
     <section class="sec" id="todo" aria-labelledby="todoH" hidden>
       <div class="sec-h"><h2 id="todoH">내가 할 일</h2><span class="c" id="todoC"></span><span class="sp"></span><a class="more" id="todoMore" href="Change_History.html">변경 이력에서 모두 보기</a></div>
       <div class="card" id="todoBox"></div>
+      <div class="card todo-empty" id="todoEmpty" hidden><div class="art" data-art="tray" data-label="비어 있는 서류함"></div><div><p class="t">지금 내가 할 일은 없어요</p><p class="s">답할 질문이나 보류된 요청이 생기면 여기에 보여요.</p></div></div>
     </section>
   <div class="cols">
     <section class="sec a-mine" aria-labelledby="mineH">
@@ -345,14 +353,15 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
       $('bandGo').hidden = true; $('band').hidden = false;
     }
 
-    /* 내가 할 일: 답할 것 → 보류 → 답 보냄. 없으면 구역을 숨긴다(머리 문장이 같은 말을 함, 검토 5) */
+    /* 내가 할 일: 답할 것 → 보류 → 답 보냄. 없으면 빈 서류함 그림과 안내(2026-12-16, 예전에는 구역을 숨김) */
     var link = function(e){ return can('history') && e ? 'Change_History.html?entry=' + encodeURIComponent(e) : ''; };
     var rows = aTodo.map(function(x){ return { id: x.uid || x.reqId, t: x.frame || x.page || '요청', q: x.q, at: x.at, st: ['warn', '답할 것'], act: '답하기', href: link(x.entry) }; })
       .concat(held.map(function(x){ return { id: x.uid, t: first(x.text) || where(x), q: first(x.note), at: x.at, st: ['warn', '보류'], act: '다시 진행', href: link(x.entry) }; }))
       .concat(aSent.map(function(x){ return { id: x.uid || x.reqId, t: x.frame || x.page || '요청', q: x.q, at: x.at, st: ['wait', '답 보냄'], act: '', href: '' }; }));
-    $('todo').hidden = !rows.length;
+    $('todo').hidden = false;
+    $('todoC').textContent = rows.length;
+    $('todoBox').hidden = !rows.length; $('todoEmpty').hidden = !!rows.length;
     if (rows.length) {
-      $('todoC').textContent = rows.length;
       $('todoBox').innerHTML = '<table class="todo"><thead><tr><th>요청</th><th class="c-st">상태</th><th class="c-at">받은 때</th><th class="c-act"><span class="sr-only">다음 행동</span></th></tr></thead><tbody>' +
         rows.slice(0, 8).map(function(r){
           return '<tr><td><div class="t"><span class="id">' + esc(r.id) + '</span><b title="' + esc(r.t) + '">' + esc(r.t) + '</b></div>' + (r.q ? '<div class="q" title="' + esc(r.q) + '">' + esc(first(r.q)) + '</div>' : '') + '</td>' +
@@ -501,6 +510,9 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
   });
 })();
 </script>
+<script src="/pages/art/hairline-kernel.js"></script>   <!-- 홈은 /Home.html로도 열려서 그림 파일은 /pages/ 기준 주소(2026-12-16) -->
+<script src="/pages/art/host.js"></script>
+<script src="/pages/art/tray.js"></script>
 <script src="appnav.js" defer></script>
 </body>
 </html>

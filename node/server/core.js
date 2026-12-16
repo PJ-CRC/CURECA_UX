@@ -129,12 +129,14 @@ const MENUS = [
   { key: 'plan', label: '일정/작업', pages: ['Work.html'], write: '일정(구글 시트) 칸 수정, 시트 연결 설정' },
   { key: 'guide', label: 'UX 문서', pages: ['Common_UX_Guide.html', 'UX_Guide.html'], write: '새 가이드 · 정의서 만들기, 항목 수정 요청, 연관 항목 찾기 · 반영 요청' },
   { key: 'workbench', label: 'Figma Workbench', pages: ['Figma_Workbench.html'], write: '수정 요청 등록 · 답하기 · 다시 진행, 캡처 · 목록 요청, 프로젝트 추가 · 작업 페이지 바꾸기' },
+  // 프로젝트(2026-12-16): 팀 관리자(teams.json의 팀 managers)만 보는 메뉴 - 계정 관리의 메뉴 권한으로 고르지 않는다(managed)
+  { key: 'projects', label: '프로젝트', pages: ['Projects.html'], managed: true },
   { key: 'history', label: '변경 이력', pages: ['Change_History.html'], write: '보류 요청 다시 진행, Claude 질문에 답하기' },
   { key: 'usage', label: '사용량 통계', pages: ['Usage_Stats.html'] },
   { key: 'proto', label: '프로토타입', pages: ['Prototypes.html', 'Prototype.html'], write: '만들기 · 수정 요청, Figma 맞추기, 지우기' },
   { key: 'accounts', label: '계정 관리', pages: ['Accounts.html'], admin: true },
 ];
-const MENU_KEYS = MENUS.filter((m) => !m.admin && !m.always).map((m) => m.key);
+const MENU_KEYS = MENUS.filter((m) => !m.admin && !m.always && !m.managed).map((m) => m.key);
 const ALWAYS_KEYS = MENUS.filter((m) => m.always).map((m) => m.key);
 const WRITE_KEYS = MENUS.filter((m) => m.write).map((m) => m.key);
 const TEAM_MENUS = ['plan', 'guide', 'history', 'usage'];
@@ -161,6 +163,7 @@ function userMenus(a) {
   if (!a) return []; if (a.admin) return MENUS.map((m) => m.key);
   let p = pickMenus(a); if (!userTeams(a).length) p = p.filter((k) => !TEAM_MENUS.includes(k));
   if (userManages(a).includes('teamProjects') && userTeams(a).length) p = p.concat(['accounts']);   // 팀 프로젝트 칸만 보는 계정 관리
+  if (managedTeams(a).length) p = p.concat(['projects']);   // 팀 관리자로 지정된 사람(2026-12-16) - 프로젝트가 아직 없어도 메뉴는 보인다
   return MENUS.filter((m) => m.always || p.includes(m.key)).map((m) => m.key);
 }
 // 요청이 브라우저 화면에서 온 것인지(권한 검사는 이것만). Claude(curl) · Figma 플러그인(Origin null)은 그대로
@@ -229,6 +232,12 @@ function itemTeam(e) { return (e && e.team) ? String(e.team) : 'cureca'; }
    {items:[{key, name, link, addedAt, by}]} — 배열 순서가 곧 작업 순서. 작업 페이지는 PC마다(projects/{key}/project.json) 담당자가 고른다 */
 function teamProjFile(tid) { return path.join(teamCtx(tid).hist, 'config', 'projects.json'); }
 function readTeamProjects(tid) { const d = readJson(teamProjFile(tid)); return arr(d && d.items).filter((x) => x && x.key); }
+/* 팀 관리자(2026-12-16, teams.json의 팀 managers): 관리자로 지정된 팀의 프로젝트 전체 [{team, item, step}] - 최고관리자도 지정된 팀만(「전체」 보기는 화면에서 따로) */
+function managedTeams(a) { if (!a) return []; const id = String(a.id || '').toLowerCase(); return readTeams().filter((t) => arr(t.managers).some((m) => String(m).toLowerCase() === id)).map((t) => String(t.id)); }
+function managedProjects(a) {
+  const out = []; for (const tid of managedTeams(a)) readTeamProjects(tid).forEach((x, i) => out.push({ team: tid, item: x, step: i + 1 }));
+  return out;
+}
 function saveTeamProjects(tid, items) { writeJson(teamProjFile(tid), { items }); syncWant(); }
 /* 팀 프로젝트 이름을 Figma 파일 이름으로(2026-12-14): 등록 때 적은 이름이 남아 Figma에서 파일 이름을 바꿔도 탭에 옛 이름이 보였다 - 프레임 목록을 받을 때 맞춘다 */
 /* 질문 데이터(2026-12-14): Claude가 묻는 것은 모두 ask.items(질문마다 고를 값 2 ~ 6개)로 받는다. 예전에는 Claude가 note에 질문을 글로 적고
@@ -354,4 +363,4 @@ function tocSig(m) {
 module.exports = { C, init, tocSig, readText, resetInfo, resetAt, preReset, resetFile, pcCode, pcCodes, reqUid, readJson, exists, listJson, now, arr, writeText, writeJson, rmGlob, syncWant, writeLogin, setPw, saveAccount, saveTeams, setMyTeam, meName, readSetup, readAccounts, readAccount, pwHash, testPw, hasAccounts, histReady,
   authRequired, needSync, currentUser, MENUS, MENU_KEYS, ALWAYS_KEYS, WRITE_KEYS, TEAM_MENUS, APPROVALS, APPROVE_KEYS, userWrites, userApproves, userMenus,
   isBrowser, canWrite, anyWrite, canApprove, roMsg, readTeams, fillTeamColors, teamIds, userTeams, myTeams, currentTeam, teamList, teamCtx, itemTeam, meInfo,
-  MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, saveTeamProjects, askCheck, askMd, askInNote, syncTeamProjName };
+  MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, saveTeamProjects, managedProjects, managedTeams, askCheck, askMd, askInNote, syncTeamProjName };
