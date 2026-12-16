@@ -5204,3 +5204,6 @@
 | 2026-12-16 |  | ref: LID-RUN-060 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-05-T / LI-IVT-05-T | 번역 수정 (Korean) | 충전율(%) | 만재율(%) | Fill Level은 폐기물이 찬 정도라 충전율 대신 만재율로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-RUN-060 | Run | LI-RUN-04 | 번역 수정 (Korean) | 충전율(%) | 만재율(%) | Fill Level은 폐기물이 찬 정도라 충전율 대신 만재율로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-IVT-027 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 추가 (Korean) |  | 만재율 | Fill Level은 폐기물이 찬 정도라 충전율 대신 만재율로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-113 | Material Setup | LI-TSS-PSI-LCR-01-03-01 | 번역 수정 (Korean) | 화면에 표시된 대로 Cap과 Tub을 Tub Frame에 장착하세요. | 화면에 표시된 대로 Cap과 Tub를 Tub Frame에 장착하세요. | Tub(터브)에 맞는 조사로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-482 | Material Setup | LI-TSS-RGE-02 | 번역 수정 (Korean) | 잔여 Tub을 사용할 수 있습니다. | 잔여 Tub를 사용할 수 있습니다. | Tub(터브)에 맞는 조사로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-483 | Material Setup | LI-TSS-RGE-02 | 번역 수정 (Korean) | 사용 가능한 Tub을 다시 장착하고 Cap을 보충하세요. | 사용 가능한 Tub를 다시 장착하고 Cap을 보충하세요. | Tub(터브)에 맞는 조사로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
