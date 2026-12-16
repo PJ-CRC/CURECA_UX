@@ -243,14 +243,14 @@
 
 | Language ID | 상태 | 검증 상태 | 구분 | 플랫폼 | Type | 번역 여부 | English | Korean | German | Portuguese | Spanish | Italian | French | 맥락 메모 | 비고 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| LID-COM-MEN-001 | 사용 | AI 번역 | Common | T | btn | 번역 | Dashboard (All) |  | Dashboard (Alle) | Painel (Todos) | Panel de control (Todos) | Dashboard (Tutti) | Tableau de bord (tous) | LNB 메뉴명 |  |
+| LID-COM-MEN-001 | 사용 | AI 번역 | Common | T | btn | 번역 | Dashboard (All) | 대시보드 (전체) | Dashboard (Alle) | Painel (Todos) | Panel de control (Todos) | Dashboard (Tutti) | Tableau de bord (tous) | LNB 메뉴명 |  |
 | LID-COM-MEN-002 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Dashboard | 대시보드 | Dashboard | Painel | Panel de control | Dashboard | Tableau de bord | LNB 메뉴명 |  |
 | LID-COM-MEN-003 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Material Setup | 검사 재료 준비 | Material-Setup | Configuração de Material | Configuración de Materiales | Configurazione Materiali | Configuration des matériaux | LNB 메뉴명 |  |
-| LID-COM-MEN-004 | 사용 | AI 번역 | Common | L | btn | 번역 | Group Lots |  | Lot-Gruppierung | Agrupamento de Lote | Agrupación de Lotes | Raggruppamento Lotti | Regroupement des lots | LNB 서브메뉴 |  |
-| LID-COM-MEN-005 | 사용 | AI 번역 | Common | L | btn | 번역 | Prepare Carrier |  | Carrier vorbereiten | Preparar Carrier | Preparar Carrier | Prepara Carrier | Préparer le carrier | LNB 서브메뉴 |  |
-| LID-COM-MEN-006 | 사용 | AI 번역 | Common | L | btn | 번역 | Load Materials |  | Materialien laden | Carregar Materiais | Cargar Materiales | Carica Materiali | Charger les matériaux | LNB 서브메뉴 |  |
-| LID-COM-MEN-007 | 사용 | AI 번역 | Common | L | btn | 번역 | Empty Waste Bin |  | Waste Bin leeren | Esvaziar Waste Bin | Vaciar Waste Bin | Svuota Waste Bin | Vider le Waste Bin | LNB 서브메뉴 |  |
-| LID-COM-MEN-008 | 사용 | AI 번역 | Common | L | btn | 번역 | View Trolley Info |  | Trolley-Informationen anzeigen | Ver Informações do Trolley | Ver Información del Trolley | Visualizza Informazioni Trolley | Afficher les informations du Trolley | LNB 서브메뉴 |  |
+| LID-COM-MEN-004 | 사용 | AI 번역 | Common | L | btn | 번역 | Group Lots | Lot 그룹화 | Lot-Gruppierung | Agrupamento de Lote | Agrupación de Lotes | Raggruppamento Lotti | Regroupement des lots | LNB 서브메뉴 |  |
+| LID-COM-MEN-005 | 사용 | AI 번역 | Common | L | btn | 번역 | Prepare Carrier | Carrier 준비 | Carrier vorbereiten | Preparar Carrier | Preparar Carrier | Prepara Carrier | Préparer le carrier | LNB 서브메뉴 |  |
+| LID-COM-MEN-006 | 사용 | AI 번역 | Common | L | btn | 번역 | Load Materials | Material 투입 | Materialien laden | Carregar Materiais | Cargar Materiales | Carica Materiali | Charger les matériaux | LNB 서브메뉴 |  |
+| LID-COM-MEN-007 | 사용 | AI 번역 | Common | L | btn | 번역 | Empty Waste Bin | 폐기함 비우기 | Waste Bin leeren | Esvaziar Waste Bin | Vaciar Waste Bin | Svuota Waste Bin | Vider le Waste Bin | LNB 서브메뉴 |  |
+| LID-COM-MEN-008 | 사용 | AI 번역 | Common | L | btn | 번역 | View Trolley Info | Trolley 정보 보기 | Trolley-Informationen anzeigen | Ver Informações do Trolley | Ver Información del Trolley | Visualizza Informazioni Trolley | Afficher les informations du Trolley | LNB 서브메뉴 |  |
 | LID-COM-MEN-009 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Test Management | 검사 관리 | Testverwaltung | Gestão de Testes | Gestión de Pruebas | Gestione Test | Gestion des tests | LNB 메뉴명 |  |
 | LID-COM-MEN-010 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Test Order | 검사 오더 | Testauftrag | Pedido de Teste | Orden de Prueba | Ordine Test | Demande de test | LNB 서브메뉴 |  |
 | LID-COM-MEN-011 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Test Status | 검사 상태 | Teststatus | Estado do Teste | Estado de la Prueba | Stato Test | Statut du test | LNB 서브메뉴 |  |
@@ -265,32 +265,32 @@
 | LID-COM-MEN-020 | 사용 | 법인 검토 완료 | Common | T | btn | 번역 | Test Forecasting | 검사 예측 | Testprognose | Previsão de Testes | Previsión de Pruebas | Previsione Test | Prévision des tests | LNB 서브메뉴 |  |
 | LID-COM-MEN-021 | 사용 | AI 번역 | Common | T | btn | 번역 | Instrument | 장비 | Instrument | Instrumento | Instrumento | Strumento | Instrument | LNB 서브메뉴 |  |
 | LID-COM-MEN-022 | 사용 | AI 번역 | Common | T | btn | 번역 | Inventory | 재고 관리 | Inventar | Inventário | Inventario | Inventario | Inventaire | LNB 서브메뉴 |  |
-| LID-COM-MEN-023 | 사용 | AI 번역 | Common | T | btn | 번역 | Event |  | Ereignis | Evento | Evento | Evento | Événement | LNB 서브메뉴 |  |
+| LID-COM-MEN-023 | 사용 | AI 번역 | Common | T | btn | 번역 | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement | LNB 서브메뉴 |  |
 | LID-COM-MEN-024 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Setting | 설정 | Einstellungen | Configurações | Configuración | Impostazioni | Paramètrage | LNB 메뉴명 |  |
 | LID-COM-MEN-025 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Policy Setting | 정책 설정 | Richtlinieneinstellungen | Configuração da Política | Configuración de Políticas | Impostazioni Policy | Paramètres de politique | LNB 서브메뉴 |  |
 | LID-COM-MEN-026 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Protocol Setting | 프로토콜 설정 | Protokolleinstellungen | Configuração de Protocolo | Configuración de Protocolo | Impostazioni Protocollo | Paramètrage de protocole | LNB 서브메뉴 |  |
 | LID-COM-MEN-027 | 사용 | 법인 검토 완료 | Common | T | btn | 번역 | LIS Setting | LIS 설정 | LIS-Einstellungen | Configuração LIS | Configuración LIS | Impostazioni LIS | Paramètres du LIS | LNB 서브메뉴 |  |
 | LID-COM-MEN-028 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | System Setting | 시스템 설정 | Systemeinstellungen | Configuração do Sistema | Configuración del Sistema | Impostazioni di Sistema | Paramètrage du système | LNB 서브메뉴 |  |
 | LID-COM-MEN-029 | 사용 | 법인 검토 완료 | Common | T | btn | 번역 | Account Setting | 계정 설정 | Kontoeinstellungen | Configuração da Conta | Configuración de Cuenta | Impostazioni Account | Paramètres du compte | LNB 서브메뉴 |  |
-| LID-COM-MEN-030 | 사용 | AI 번역 | Common | T/L | btn | 번역 | SMTP Setting |  | SMTP-Einstellungen | Configuração SMTP | Configuración SMTP | Impostazioni SMTP | Paramètres SMTP | LNB 서브메뉴 |  |
-| LID-COM-MEN-031 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Tube Setting |  | Tube-Einstellungen | Configuração de Tubes | Configuración de Tubes | Impostazioni Tube | Paramètres des tubes | LNB 서브메뉴 |  |
-| LID-COM-MEN-032 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Assay Pack Setting |  | Assay-Pack-Einstellungen | Configuração de Assay Pack | Configuración de Assay Pack | Impostazioni Assay Pack | Paramètres Assay Pack | LNB 서브메뉴 |  |
+| LID-COM-MEN-030 | 사용 | AI 번역 | Common | T/L | btn | 번역 | SMTP Setting | SMTP 설정 | SMTP-Einstellungen | Configuração SMTP | Configuración SMTP | Impostazioni SMTP | Paramètres SMTP | LNB 서브메뉴 |  |
+| LID-COM-MEN-031 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Tube Setting | Tube 설정 | Tube-Einstellungen | Configuração de Tubes | Configuración de Tubes | Impostazioni Tube | Paramètres des tubes | LNB 서브메뉴 |  |
+| LID-COM-MEN-032 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Assay Pack Setting | Assay Pack 설정 | Assay-Pack-Einstellungen | Configuração de Assay Pack | Configuración de Assay Pack | Impostazioni Assay Pack | Paramètres Assay Pack | LNB 서브메뉴 |  |
 | LID-COM-MEN-033 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Information | 정보 | Informationen | Informações | Información | Informazioni | Informations | LNB 버튼명 |  |
-| LID-COM-MEN-034 | 사용 | AI 번역 | Common | T | btn | 번역 | Run Report |  | Laufbericht | Relatório da Corrida | Informe del Run | Report Run | Rapport de run | LNB 서브메뉴 |  |
-| LID-COM-MEN-035 | 사용 | AI 번역 | Common | T | btn | 번역 | Program |  | Programm | Programa | Programa | Programma | Programme | LNB 서브메뉴 |  |
-| LID-COM-MEN-036 | 사용 | AI 번역 | Common | T | btn | 번역 | Manual |  | Handbuch | Manual | Manual | Manuale | Manuel | LNB 서브메뉴 |  |
+| LID-COM-MEN-034 | 사용 | AI 번역 | Common | T | btn | 번역 | Run Report | 가동 보고서 | Laufbericht | Relatório da Corrida | Informe del Run | Report Run | Rapport de run | LNB 서브메뉴 |  |
+| LID-COM-MEN-035 | 사용 | AI 번역 | Common | T | btn | 번역 | Program | 프로그램 | Programm | Programa | Programa | Programma | Programme | LNB 서브메뉴 |  |
+| LID-COM-MEN-036 | 사용 | AI 번역 | Common | T | btn | 번역 | Manual | 매뉴얼 | Handbuch | Manual | Manual | Manuale | Manuel | LNB 서브메뉴 |  |
 | LID-COM-MEN-037 | 사용 | 법인 검토 완료 | Common | L | btn | 번역 | Quick Start | 빠른 검사 시작 | Schnellstart | Início Rápido | Inicio Rápido | Avvio Rapido | Démarrage rapide | LNB 버튼명 |  |
 | LID-COM-MEN-038 | 사용 | 법인 검토 완료 | Common | L | btn | 번역 | Run | 검사 실행 | Start | Executar | Ejecutar | Esegui | Exécuter | LNB 버튼명 |  |
-| LID-COM-MEN-039 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Profile |  | Profil | Perfil | Perfil | Profilo | Profil | LNB 버튼명 (프로필 메뉴) |  |
-| LID-COM-MEN-040 | 사용 | AI 번역 | Common | T/L | btn | 번역 | General |  | Allgemein | Geral | General | Generale | Général | LNB 버튼명 (프로필 메뉴) |  |
-| LID-COM-MEN-041 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Password |  | Passwort | Senha | Contraseña | Password | Mot de passe | LNB 버튼명 (프로필 메뉴) |  |
-| LID-COM-MEN-042 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Log Out |  | Abmelden | Terminar Sessão | Cerrar Sesión | Esci | Se déconnecter | LNB 버튼명 (프로필 메뉴) |  |
-| LID-COM-MEN-043 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Shut Down |  | Herunterfahren | Encerrar | Apagar | Spegni | Éteindre | LNB 시스템 종료 버튼 |  |
+| LID-COM-MEN-039 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Profile | 프로필 | Profil | Perfil | Perfil | Profilo | Profil | LNB 버튼명 (프로필 메뉴) |  |
+| LID-COM-MEN-040 | 사용 | AI 번역 | Common | T/L | btn | 번역 | General | 일반 | Allgemein | Geral | General | Generale | Général | LNB 버튼명 (프로필 메뉴) |  |
+| LID-COM-MEN-041 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Password | 비밀번호 | Passwort | Senha | Contraseña | Password | Mot de passe | LNB 버튼명 (프로필 메뉴) |  |
+| LID-COM-MEN-042 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Log Out | 로그아웃 | Abmelden | Terminar Sessão | Cerrar Sesión | Esci | Se déconnecter | LNB 버튼명 (프로필 메뉴) |  |
+| LID-COM-MEN-043 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Shut Down | 시스템 종료 | Herunterfahren | Encerrar | Apagar | Spegni | Éteindre | LNB 시스템 종료 버튼 |  |
 | LID-COM-MEN-044 | 사용 | AI 번역 | Common | T/L | txt | 미번역 | L-IOS | - | - | - | - | - | - | 시스템 구분 |  |
 | LID-COM-MEN-045 | 사용 | 법인 검토 완료 | Common | T/L | noun | 번역 | Instrument | 장비 | Instrument | Instrumento | Instrumento | Strumento | Instrument | GNB |  |
 | LID-COM-MEN-046 | 사용 | 법인 검토 완료 | Common | T/L | noun | 미번역 | T-IOS | - | - | - | - | - | - | GNB |  |
 | LID-COM-MEN-047 | 사용 | 법인 검토 완료 | Common | T/L | noun | 미번역 | D.A PC | - | - | - | - | - | - | GNB |  |
-| LID-COM-MEN-048 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Event |  | Ereignis | Evento | Evento | Evento | Événement | GNB |  |
+| LID-COM-MEN-048 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement | GNB |  |
 
 ## C. 상태값 / 코드값
 
@@ -311,8 +311,8 @@
 | LID-COM-SCD-013 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Initializing | 초기화 중 | Initialisierung | Inicializando | Inicializando | Inizializzazione | Initialisation | 장비구동상태 |  |
 | LID-COM-SCD-014 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Ready | 준비 완료 | Bereit | Disponivel | Listo | Pronto | Prêt | 장비구동상태 |  |
 | LID-COM-SCD-015 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Running | 가동 중 | Läuft | Em Execução | En Ejecución | In Esecuzione | En cours | 장비구동상태 |  |
-| LID-COM-SCD-016 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Paused |  | Pausiert | Em Pausa | En Pausa | In Pausa | En pause | 장비 구동 상태 |  |
-| LID-COM-SCD-017 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Pausing |  | Wird pausiert | Pausando | Pausando | Pausa in Corso | Mise en pause | Module 구동 상태 |  |
+| LID-COM-SCD-016 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Paused | 일시 정지됨 | Pausiert | Em Pausa | En Pausa | In Pausa | En pause | 장비 구동 상태 |  |
+| LID-COM-SCD-017 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Pausing | 일시 정지 중 | Wird pausiert | Pausando | Pausando | Pausa in Corso | Mise en pause | Module 구동 상태 |  |
 | LID-COM-SCD-018 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Stopping | 가동 중지 중 | Stoppt | Parando | Deteniéndose | Arresto in Corso | Arrêt en cours | 장비구동상태 |  |
 | LID-COM-SCD-019 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Partial Running | 일부 가동 중 | Teilweises Laufen | Execução Parcial | Ejecución Parcial | Esecuzione Parziale | Exécution partielle | 장비구동상태 |  |
 | LID-COM-SCD-020 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Error | 오류 | Fehler | Erro | Error | Errore | Erreur | 장비구동상태 |  |
@@ -331,8 +331,8 @@
 | LID-COM-SCD-033 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Normal | 정상 | Normal | Normal | Normal | Normale | Normal | 폐기물 상태 |  |
 | LID-COM-SCD-034 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Warning | 경고 | Warnung | Aviso | Advertencia | Avviso | Avertissement | 폐기물 상태 |  |
 | LID-COM-SCD-035 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Full | 가득 참 | Voll | Cheio | Lleno | Pieno | Plein | 폐기물 상태 |  |
-| LID-COM-SCD-036 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Almost Full |  | Fast voll | Quase Cheio | Casi Lleno | Quasi Pieno | Presque plein | 폐기물 상태 |  |
-| LID-COM-SCD-037 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Available |  | Verfügbar | Disponível | Disponible | Disponibile | Disponible | 폐기물 상태 |  |
+| LID-COM-SCD-036 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Almost Full | 만재 임박 | Fast voll | Quase Cheio | Casi Lleno | Quasi Pieno | Presque plein | 폐기물 상태 |  |
+| LID-COM-SCD-037 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Available | 여유 | Verfügbar | Disponível | Disponible | Disponibile | Disponible | 폐기물 상태 |  |
 | LID-COM-SCD-038 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Warning | 경고 | Warnung | Aviso | Advertencia | Avviso | Avertissement | Event 레벨 |  |
 | LID-COM-SCD-039 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Error | 오류 | Fehler | Erro | Error | Errore | Erreur | Event 레벨 |  |
 | LID-COM-SCD-040 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Open | 열림 | Offen | Aberto | Abierto | Aperto | Ouvert | Event 상태 |  |
@@ -340,8 +340,8 @@
 | LID-COM-SCD-042 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Normal | 정상 | Normal | Normal | Normal | Normale | Normal | 소모품/시약 재고 상태 |  |
 | LID-COM-SCD-043 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Insufficient | 부족 | Unzureichend | Insuficiente | Insuficiente | Insufficiente | Insuffisant | 소모품/시약 재고 상태 |  |
 | LID-COM-SCD-044 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Empty | 비어 있음 | Leer | Vazio | Vacío | Vuoto | Vide | 소모품/시약 재고 상태 |  |
-| LID-COM-SCD-045 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Low |  | Niedrig | Baixo | Bajo | Basso | Faible | 소모품/시약 재고 상태 |  |
-| LID-COM-SCD-046 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Sufficient |  | Ausreichend | Suficiente | Suficiente | Sufficiente | Suffisant | 소모품/시약 재고 상태 |  |
+| LID-COM-SCD-045 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Low | 부족 임박 | Niedrig | Baixo | Bajo | Basso | Faible | 소모품/시약 재고 상태 |  |
+| LID-COM-SCD-046 | 사용 | AI 번역 | Common | T/L | txt | 번역 | Sufficient | 충분 | Ausreichend | Suficiente | Suficiente | Sufficiente | Suffisant | 소모품/시약 재고 상태 |  |
 | LID-COM-SCD-047 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Valid | 유효함 | Gültig | Válido | Válido | Valido | Valide | 시약유효기간상태 |  |
 | LID-COM-SCD-048 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Under 30 days | 30일 이내 만료 | Unter 30 Tagen | Menos de 30 Dias | Menos de 30 Días | Meno di 30 Giorni | Moins de 30 jours | 시약유효기간상태 |  |
 | LID-COM-SCD-049 | 사용 | 법인 검토 완료 | Common | T/L | txt | 번역 | Expired | 만료 | Abgelaufen | Expirado | Caducado | Scaduto | Expiré | 시약 유효기간 상태 |  |
@@ -349,7 +349,7 @@
 | LID-COM-SCD-051 | 사용 | AI 번역 | Common | T/L | txt | 번역 | User | 사용자 | Benutzer | Utilizador | Usuario | Utente | Utilisateur | LNB 권한 표시 |  |
 | LID-COM-SCD-052 | 사용 | AI 번역 | Common | T/L | txt | 미번역 | Y | - | - | - | - | - | - | Y/N 코드값 (Data reset 등) |  |
 | LID-COM-SCD-053 | 사용 | AI 번역 | Common | T/L | txt | 미번역 | N | - | - | - | - | - | - | Y/N 코드값 (Data reset 등) |  |
-| LID-COM-SCD-054 | 사용 | AI 번역 | Common | T | txt | 번역 | Success |  | Erfolgreich | Sucesso | Exitoso | Riuscito | Réussi | LIS 전송 상태 |  |
+| LID-COM-SCD-054 | 사용 | AI 번역 | Common | T | txt | 번역 | Success | 성공 | Erfolgreich | Sucesso | Exitoso | Riuscito | Réussi | LIS 전송 상태 |  |
 
 ## D. 버튼
 
@@ -373,7 +373,7 @@
 | LID-COM-BTN-016 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Modify | 수정 | Ändern | Modificar | Modificar | Modifica | Modifier | 수정 버튼 |  |
 | LID-COM-BTN-017 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | Done | 완료 | Fertig | Concluído | Listo | Fine | Terminé | 완료 버튼 |  |
 | LID-COM-BTN-018 | 사용 | 법인 검토 완료 | Common | T/L | btn | 번역 | More | 더보기 | Mehr | Mais | Más | Altro | Plus | 더보기 버튼 |  |
-| LID-COM-BTN-019 | 사용 | AI 번역 | Common | T | btn | 번역 | Resend |  | Erneut senden | Reenviar | Reenviar | Reinvia | Renvoyer | LIS 결과 재전송 버튼 |  |
+| LID-COM-BTN-019 | 사용 | AI 번역 | Common | T | btn | 번역 | Resend | 재전송 | Erneut senden | Reenviar | Reenviar | Reinvia | Renvoyer | LIS 결과 재전송 버튼 |  |
 | LID-COM-BTN-020 | 삭제 | AI 번역 | Common | T/L | btn | 번역 | Leave |  | Verlassen | Sair | Salir | Esci | Quitter | Leave 버튼 (Alert · Confirm 팝업) |  |
 | LID-COM-BTN-021 | 삭제 | AI 번역 | Common | T/L | btn | 번역 | Exit Program |  | Programm beenden | Sair do Programa | Salir del Programa | Esci dal Programma | Quitter le programme | Exit Program 버튼 (Alert · Confirm 팝업) |  |
 | LID-COM-BTN-022 | 삭제 | AI 번역 | Common | T | btn | 번역 | Overwrite |  | Überschreiben | Substituir | Sobrescribir | Sovrascrivi | Écraser | Overwrite 버튼 (Alert · Confirm 팝업) |  |

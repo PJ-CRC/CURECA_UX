@@ -29,7 +29,7 @@
 | LID-RUN-024 | ref | 사용 | 법인 검토 완료 | T/L | txt | STAT | - | - | - | - | - | - |  | 응급 검체 개수 / 테이블 컬럼 값 | Test Management | TI-TMG-01 / LI-TMG-01 / TI-TMG-02 / LI-TMG-02 |
 | LID-TMG-010 |  | 삭제 | 법인 검토 완료 | T/L | txt | Total Products | 총 제품 수 | Produkte Gesamt | Total de Produtos | Total de Productos | Totale Prodotti | Total produits |  | 전체 검사 항목 개수 | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-SPT-001 | ref | 사용 | 법인 검토 완료 | T/L | txt | Samples | 검체 | Proben | Amostras | Muestras | Campioni | Échantillons | LID-COM-MEN-013 | 검사 오더 정보 요약 라벨 (전체 검체 개수) | Test Management | TI-TMG-01 / LI-TMG-01 |
-| LID-STN-273 | ref | 사용 | AI 번역 | T/L | txt | Products |  | Produkte | Produtos | Productos | Prodotti | Produits |  | 검사 오더 정보 요약 라벨 (전체 검사 항목 개수) | Test Management | TI-TMG-01 / LI-TMG-01 |
+| LID-STN-273 | ref | 사용 | AI 번역 | T/L | txt | Products | 제품 | Produkte | Produtos | Productos | Prodotti | Produits |  | 검사 오더 정보 요약 라벨 (전체 검사 항목 개수) | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-INF-060 | ref | 사용 | AI 번역 | T/L | btn | Filters | 필터 | Filter | Filtros | Filtros | Filtri | Filtres |  | 1280 목록 필터 버튼 (검색 조건 열고 닫기, Dropdown/Filter) | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-TMG-011 |  | 사용 | 법인 검토 완료 | T/L | txt | Canceled Only | 취소 건만 | Nur Storniert | Somente Cancelados | Solo Cancelados | Solo Annullati | Annulés uniquement |  | 필터 기능(체크박스) | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-RUN-022 | ref | 사용 | 법인 검토 완료 | T/L | txt | STAT Only | STAT만 | Nur STAT | Somente STAT | Solo STAT | Solo STAT | STAT uniquement |  | 필터 기능(체크박스) | Test Management | TI-TMG-01 / LI-TMG-01 |
@@ -37,9 +37,9 @@
 | LID-STN-016 | ref | 사용 | 법인 검토 완료 | T/L | btn | Search | 검색 | Suchen | Pesquisar | Buscar | Cerca | Rechercher | LID-COM-BTN-002 | 검색 버튼 | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-EVT-023 | ref | 사용 | 법인 검토 완료 | T/L | btn | Export | 내보내기 | Exportieren | Exportar | Exportar | Esporta | Exporter | LID-COM-BTN-003 | 내보내기 버튼 | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-TMG-035 |  | 사용 | AI 번역 | T/L | btn | Import | 가져오기 | Importieren | Importar | Importar | Importa | Importer | LID-COM-BTN-004 | 가져오기 버튼 | Test Management | TI-TMG-01 / LI-TMG-01 |
-| LID-TMG-040 |  | 사용 | AI 번역 | T | btn | Resend |  | Erneut senden | Reenviar | Reenviar | Reinvia | Renvoyer | LID-COM-BTN-019 | LIS 결과 재전송 버튼 | Test Management | TI-TMG-01 |
-| LID-TMG-041 |  | 사용 | AI 번역 | T | txt | Send Results (LIS) |  | Ergebnisse senden (LIS) | Enviar Resultados (LIS) | Enviar Resultados (LIS) | Invia Risultati (LIS) | Envoyer les résultats (LIS) |  | Test Order 표 컬럼 (LIS 전송 결과) | Test Management | TI-TMG-01 |
-| LID-TMG-042 |  | 사용 | AI 번역 | T | txt | Success |  | Erfolgreich | Sucesso | Exitoso | Riuscito | Réussi | LID-COM-SCD-054 | LIS 전송 상태 | Test Management | TI-TMG-01 |
+| LID-TMG-040 |  | 사용 | AI 번역 | T | btn | Resend | 재전송 | Erneut senden | Reenviar | Reenviar | Reinvia | Renvoyer | LID-COM-BTN-019 | LIS 결과 재전송 버튼 | Test Management | TI-TMG-01 |
+| LID-TMG-041 |  | 사용 | AI 번역 | T | txt | Send Results (LIS) | 결과 전송(LIS) | Ergebnisse senden (LIS) | Enviar Resultados (LIS) | Enviar Resultados (LIS) | Invia Risultati (LIS) | Envoyer les résultats (LIS) |  | Test Order 표 컬럼 (LIS 전송 결과) | Test Management | TI-TMG-01 |
+| LID-TMG-042 |  | 사용 | AI 번역 | T | txt | Success | 성공 | Erfolgreich | Sucesso | Exitoso | Riuscito | Réussi | LID-COM-SCD-054 | LIS 전송 상태 | Test Management | TI-TMG-01 |
 | LID-TMG-036 |  | 사용 | AI 번역 | T/L | txt | Ordered | 접수됨 | Bestellt | Solicitado | Solicitado | Ordinato | Commandé | LID-COM-SCD-001 | 검체 상태 | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-TMG-037 |  | 사용 | AI 번역 | T/L | txt | Ready | 준비됨 | Bereit | Pronto | Listo | Pronto | Prêt | LID-COM-SCD-002 | 검체 상태 | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-TMG-038 |  | 사용 | AI 번역 | T/L | txt | Running | 검사 중 | Läuft | Em Execução | En Ejecución | In Esecuzione | En cours | LID-COM-SCD-003 | 검체 상태 / 단계별 진행 상태 | Test Management | TI-TMG-01 / LI-TMG-01 / TI-TMG-02 / LI-TMG-02 |
@@ -80,8 +80,8 @@
 | LID-SPT-033 | ref | 사용 | 법인 검토 완료 | T/L | txt | PCR | - | - | - | - | - | - | LID-COM-TRM-005 | 검사 단계명 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-DAS-023 | ref | 사용 | AI 번역 | T/L | txt | Running | 가동 중 | Läuft | Em Execução | En Ejecución | In Esecuzione | En cours | LID-COM-SCD-015 | CURECA 구동 상태 | Test Management | TI-TMG-02 / LI-TMG-02 |
 | LID-STN-015 | ref | 사용 | 법인 검토 완료 | T/L | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 검색 결과 없음 | Test Management | TI-TMG-01 / LI-TMG-01 |
-| LID-SPT-037 | ref | 사용 | AI 번역 | T/L | txt | Start Date |  | Startdatum | Data de Início | Fecha de Inicio | Data di Inizio | Date de début |  | 일자 옵션 | Test Management | TI-TMG-01 / LI-TMG-01 |
-| LID-SPT-038 | ref | 사용 | AI 번역 | T/L | txt | End Date |  | Enddatum | Data de Término | Fecha de Fin | Data di Fine | Date de fin |  | 일자 옵션 | Test Management | TI-TMG-01 / LI-TMG-01 |
+| LID-SPT-037 | ref | 사용 | AI 번역 | T/L | txt | Start Date | 시작일 | Startdatum | Data de Início | Fecha de Inicio | Data di Inizio | Date de début |  | 일자 옵션 | Test Management | TI-TMG-01 / LI-TMG-01 |
+| LID-SPT-038 | ref | 사용 | AI 번역 | T/L | txt | End Date | 종료일 | Enddatum | Data de Término | Fecha de Fin | Data di Fine | Date de fin |  | 일자 옵션 | Test Management | TI-TMG-01 / LI-TMG-01 |
 | LID-STN-021 | ref | 삭제 | 법인 검토 완료 | T | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | 취소 버튼 | Test Management | TI-TMG-01-P |
 | LID-TMG-043 |  | 사용 | AI 번역 | T | txt | LIS Transmission |  | LIS-Übertragung | Transmissão LIS | Transmisión LIS | Trasmissione LIS | Transmission LIS |  | 필터 레이블 (LIS 전송 상태) | Test Management | TI-TMG-01 |
 | LID-TMG-044 |  | 사용 | AI 번역 | L | txt | Run Flow |  | Run-Ablauf | Fluxo do Run | Flujo del Run | Flusso del Run | Déroulement du Run |  | Sample 상태값 표 컬럼 (케이스) | Test Management | LI-TMG-01 |

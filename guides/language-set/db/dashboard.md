@@ -6,8 +6,8 @@
 
 | Language ID | 재사용 | 상태 | 검증 상태 | 플랫폼 | Type | English | Korean | German | Portuguese | Spanish | Italian | French | 참조 시트 | 비고 | Menu | CID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| LID-DAS-001 |  | 사용 | 법인 검토 완료 | T/L | title | Today’s Orders |  | Heutige Aufträge | Pedidos de Hoje | Solicitudes de Hoy | Ordini di Oggi | Commandes du jour |  | 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
-| LID-DAS-002 |  | 사용 | 법인 검토 완료 | T/L | txt | Orders |  | Aufträge | Pedidos | Solicitudes | Ordini | Commandes |  | 접수된 검사 주문 총합 | Dashboard | TI-DAS / LI-DAS |
+| LID-DAS-001 |  | 사용 | 법인 검토 완료 | T/L | title | Today’s Orders | 오늘의 오더 | Heutige Aufträge | Pedidos de Hoje | Solicitudes de Hoy | Ordini di Oggi | Commandes du jour |  | 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
+| LID-DAS-002 |  | 사용 | 법인 검토 완료 | T/L | txt | Orders | 오더 | Aufträge | Pedidos | Solicitudes | Ordini | Commandes |  | 접수된 검사 주문 총합 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-014 |  | 사용 | AI 번역 | T/L | txt | Pending | 대기 중 | Ausstehend | Pendente | Pendiente | In Attesa | En attente | LID-COM-SCD-009 | 주문 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-015 |  | 사용 | AI 번역 | T/L | txt | In Progress | 진행 중 | In Bearbeitung | Em Andamento | En Curso | In Corso | En cours | LID-COM-SCD-010 | 주문 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-016 |  | 사용 | AI 번역 | T/L | txt | Completed | 완료 | Abgeschlossen | Concluído | Completado | Completato | Terminé | LID-COM-SCD-011 | 주문 상태 | Dashboard | TI-DAS / LI-DAS |
@@ -26,17 +26,17 @@
 | LID-DAS-018 |  | 사용 | AI 번역 | T/L | txt | Failed | 실패 | Fehlgeschlagen | Falhou | Fallido | Non Riuscito | Échoué | LID-COM-SCD-004 | 검체 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-019 |  | 사용 | AI 번역 | T/L | txt | Not Tested | 검사 안됨 | Nicht Getestet | Não Testado | No Analizado | Non Testato | Non testé | LID-COM-SCD-006 | 검체 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-SPT-015 | ref | 사용 | 법인 검토 완료 | T/L | btn | More | 더보기 | Mehr | Mais | Más | Altro | Plus | LID-COM-BTN-018 | 더보기 버튼 | Dashboard | TI-DAS / LI-DAS |
-| LID-DAS-008 |  | 사용 | 법인 검토 완료 | T/L | title | Instrument Status |  | Gerätestatus | Estado do Instrumento | Estado del Instrumento | Stato Strumento | État de l'instrument |  | 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
+| LID-DAS-008 |  | 사용 | 법인 검토 완료 | T/L | title | Instrument Status | 장비 상태 | Gerätestatus | Estado do Instrumento | Estado del Instrumento | Stato Strumento | État de l'instrument |  | 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-020 |  | 사용 | AI 번역 | T/L | txt | Not Initialized | 초기화 필요 | Nicht initialisiert | Não Inicializado | No Inicializado | Non Inizializzato | Non initialisé | LID-COM-SCD-012 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-021 |  | 사용 | AI 번역 | T/L | txt | Initializing | 초기화 중 | Initialisierung | Inicializando | Inicializando | Inizializzazione | Initialisation | LID-COM-SCD-013 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-022 |  | 사용 | AI 번역 | T/L | txt | Ready | 준비 완료 | Bereit | Disponivel | Listo | Pronto | Prêt | LID-COM-SCD-014 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-023 |  | 사용 | AI 번역 | T/L | txt | Running | 가동 중 | Läuft | Em Execução | En Ejecución | In Esecuzione | En cours | LID-COM-SCD-015 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-024 |  | 사용 | AI 번역 | T/L | txt | Stopping | 가동 중지 중 | Stoppt | Parando | Deteniéndose | Arresto in Corso | Arrêt en cours | LID-COM-SCD-018 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-025 |  | 사용 | AI 번역 | T/L | txt | Partial Running | 일부 가동 중 | Teilweises Laufen | Execução Parcial | Ejecución Parcial | Esecuzione Parziale | Exécution partielle | LID-COM-SCD-019 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
-| LID-DAS-026 |  | 사용 | AI 번역 | T/L | txt | Paused |  | Pausiert | Em Pausa | En Pausa | In Pausa | En pause | LID-COM-SCD-016 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
+| LID-DAS-026 |  | 사용 | AI 번역 | T/L | txt | Paused | 일시 정지됨 | Pausiert | Em Pausa | En Pausa | In Pausa | En pause | LID-COM-SCD-016 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-EVT-037 | ref | 사용 | 법인 검토 완료 | T/L | txt | Error | 오류 | Fehler | Erro | Error | Errore | Erreur | LID-COM-SCD-020 | CURECA 구동 상태 | Dashboard | TI-DAS / LI-DAS |
-| LID-DAS-006 |  | 사용 | 법인 검토 완료 | L | btn | Initialize |  | Initialisieren | Inicializar | Inicializar | Inizializza | Initialiser |  | 장비 초기화 버튼 | Dashboard | LI-DAS |
-| LID-DAS-007 |  | 사용 | 법인 검토 완료 | L | btn | Stop |  | Stopp | Parar | Detener | Arresta | Arrêter |  | 구동 중단 버튼 | Dashboard | LI-DAS |
+| LID-DAS-006 |  | 사용 | 법인 검토 완료 | L | btn | Initialize | 초기화 | Initialisieren | Inicializar | Inicializar | Inizializza | Initialiser |  | 장비 초기화 버튼 | Dashboard | LI-DAS |
+| LID-DAS-007 |  | 사용 | 법인 검토 완료 | L | btn | Stop | 정지 | Stopp | Parar | Detener | Arresta | Arrêter |  | 구동 중단 버튼 | Dashboard | LI-DAS |
 | LID-INS-018 | ref | 사용 | 법인 검토 완료 | T/L | txt | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | 이벤트 아이콘 | Dashboard | TI-DAS / LI-DAS |
 | LID-EVT-005 | ref | 사용 | 법인 검토 완료 | T/L | txt | Instrument | 장비 | Instrument | Instrumento | Instrumento | Strumento | Instrument | LID-COM-MEN-016 | 연결 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-INS-007 | ref | 삭제 | 법인 검토 완료 | L | btn | Door Control | 도어 제어 | Door-Steuerung | Controlo da Door | Control de Door | Controllo Door | Contrôle de la Door |  | Door로 변경 (5-2 버튼은 LID-INS-011 Door) | Dashboard |  |
@@ -44,14 +44,14 @@
 | LID-EVT-042 | ref | 사용 | AI 번역 | T/L | txt | Open | 열림 | Offen | Aberto | Abierto | Aperto | Ouvert | LID-COM-SCD-027 | 문 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-EVT-043 | ref | 사용 | AI 번역 | T/L | txt | Closed | 닫힘 | Geschlossen | Fechado | Cerrado | Chiuso | Fermé | LID-COM-SCD-028 | 문 상태 (T-IOS만 Closed 개수 표시, POL-EQP-001) | Dashboard | TI-DAS |
 | LID-IVT-005 | ref | 삭제 | 법인 검토 완료 | T/L | title | Requirements for Run Completion |  | Anforderungen für den Laufabschluss | Requisitos para Conclusão da corrida | Requisitos para Completar el Run | Requisiti per il Completamento del Run | Exigences pour terminer le run |  | Inventory Status로 변경 | Dashboard | TI-DAS / LI-DAS |
-| LID-DAS-027 |  | 사용 | AI 번역 | T/L | title | Inventory Status |  | Bestandsstatus | Estado do Inventário | Estado del Inventario | Stato Inventario | État de l'inventaire |  | 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
+| LID-DAS-027 |  | 사용 | AI 번역 | T/L | title | Inventory Status | 재고 상태 | Bestandsstatus | Estado do Inventário | Estado del Inventario | Stato Inventario | État de l'inventaire |  | 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
 | LID-RUN-031 | ref | 사용 | 법인 검토 완료 | T/L | txt | Required Qty | 필요 수량 | Erforderliche Menge | Qtd. Necessária | Cant. Requerida | Qtà Richiesta | Qté requise |  | 필요 수량 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-028 |  | 사용 | AI 번역 | T/L | txt | Insufficient | 부족 | Unzureichend | Insuficiente | Insuficiente | Insufficiente | Insuffisant | LID-COM-SCD-043 | 재고 상태 | Dashboard | TI-DAS / LI-DAS |
-| LID-DAS-029 |  | 사용 | AI 번역 | T/L | txt | Low |  | Niedrig | Baixo | Bajo | Basso | Faible | LID-COM-SCD-045 | 재고 상태 | Dashboard | TI-DAS / LI-DAS |
+| LID-DAS-029 |  | 사용 | AI 번역 | T/L | txt | Low | 부족 임박 | Niedrig | Baixo | Bajo | Basso | Faible | LID-COM-SCD-045 | 재고 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-009 |  | 사용 | AI 번역 | T/L | txt | Shown only if system running or Inbound Trolley docked. |  | Nur angezeigt, wenn das System läuft oder der Inbound Trolley angedockt ist. | Apresentado apenas se o sistema estiver em execução ou o Inbound Trolley estiver acoplado. | Se muestra solo si el sistema está en ejecución o el Inbound Trolley está acoplado. | Visualizzato solo se il sistema è in esecuzione o l'Inbound Trolley è agganciato. | Affiché uniquement si le système fonctionne ou si l'Inbound Trolley est arrimé. |  | 재고 영역 미노출 안내 | Dashboard | TI-DAS / LI-DAS |
 | LID-IVT-010 | ref | 사용 | 법인 검토 완료 | T/L | title | Waste Bin/Bottle Status | Waste Bin/Bottle 상태 | Waste Bin/Bottle-Status | Estado do Waste Bin/Bottle | Estado del Waste Bin/Bottle | Stato Waste Bin/Bottle | État du Waste Bin/Bottle |  | 영역 타이틀 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-030 |  | 사용 | AI 번역 | T/L | txt | Full | 가득 참 | Voll | Cheio | Lleno | Pieno | Plein | LID-COM-SCD-035 | 폐기물 상태 | Dashboard | TI-DAS / LI-DAS |
-| LID-DAS-031 |  | 사용 | AI 번역 | T/L | txt | Almost Full |  | Fast voll | Quase Cheio | Casi Lleno | Quasi Pieno | Presque plein | LID-COM-SCD-036 | 폐기물 상태 | Dashboard | TI-DAS / LI-DAS |
+| LID-DAS-031 |  | 사용 | AI 번역 | T/L | txt | Almost Full | 만재 임박 | Fast voll | Quase Cheio | Casi Lleno | Quasi Pieno | Presque plein | LID-COM-SCD-036 | 폐기물 상태 | Dashboard | TI-DAS / LI-DAS |
 | LID-IVT-009 | ref | 사용 | 법인 검토 완료 | T/L | txt | No actions required. | 조치가 필요 없습니다. | Keine Maßnahmen erforderlich. | Nenhuma ação necessária. | No se requiere ninguna acción. | Nessuna azione richiesta. | Aucune action requise. |  | 표시 항목 없음 안내 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-010 |  | 삭제 | 법인 검토 완료 | L | alt-txt | Initialization in Progress |  | Initialisierung läuft | Inicialização em Andamento | Inicialización en Curso | Inizializzazione in Corso | Initialisation en cours |  | 초기화 Popup 메인 타이틀 | Dashboard | LI-DAS |
 | LID-DAS-011 |  | 삭제 | 법인 검토 완료 | L | alt-txt | Please wait while the system is being initialized. |  | Bitte warten, während das System initialisiert wird. | Aguarde enquanto o sistema é inicializado. | Espere mientras se inicializa el sistema. | Attendere durante l'inizializzazione del sistema. | Veuillez patienter pendant l'initialisation du système. |  | 초기화 Popup 서브 타이틀 | Dashboard | LI-DAS |
