@@ -250,15 +250,16 @@ table.sh td textarea{width:100%;min-width:140px;min-height:30px;padding:4px 6px;
 .mitem[aria-current="true"] b .mnc{background:var(--surface)}
 .mitem:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .mright{padding:24px 28px;min-height:360px}
-.mtop{display:flex;align-items:flex-start;gap:8px}
+.mtop{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
 .wlact{display:flex;gap:6px;flex:none;align-items:center}
-.mtop h3{flex:1;margin:0;font-size:20px;font-weight:800;line-height:1.4}
+.mtop h3{flex:1 1 260px;margin:0;font-size:20px;font-weight:800;line-height:1.4}
 .mtop h3 .h3pill{display:inline-block;margin-left:6px;vertical-align:3px}
 .mtop h3 .h3pill .pill{font-size:12.5px;font-weight:600}
 .matt{margin:6px 0 0;color:var(--ink-2);font-size:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .mcontent h4{margin:20px 0 8px;font-size:15px;font-weight:800}
 .mtext{white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.75}
-.mmeta{margin:24px 0 0;font-size:12px;color:var(--ink-3)}
+.mmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:24px 0 0;font-size:12px;color:var(--ink-3)}
+.mmeta p{flex:1 1 240px;margin:0}   /* 허브 연결 · 보내기는 아래 정보 줄 끝에 함께(위 줄은 고치는 버튼만) */
 .mmeta .linkbtn{border:0;background:none;padding:0;margin-left:2px;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 /* 작업대기 · 논의 대상 · 작업 기록 */
 .dstat{display:flex;align-items:center;gap:8px;width:100%}
@@ -272,6 +273,7 @@ button.pill{cursor:pointer;font:inherit;font-size:12.5px;font-weight:600}
 .mhead .pill.seg{margin-right:2px}
 .btn.bad{color:var(--bad);border-color:var(--bad);background:var(--surface)}
 .mtop .btn,.mtop .pill{flex:none}
+.btn.bad{color:var(--red)}   /* 지우기: 글자만 빨강(확인 창 [지우기]와 같은 뜻) */
 .h4{margin:22px 0 8px;font-size:15px;font-weight:800}
 .mdv{font-size:14px;line-height:1.7;word-break:break-word}
 .mdv p{margin:6px 0}
@@ -2204,7 +2206,7 @@ dialog::backdrop{background:var(--scrim)}
     var right;
     if (medit) {
       var e = medit;
-      right = '<form class="mform" id="mform"><h3>' + (e.id ? '회의록 수정' : '새 회의록') + '</h3>' +
+      right = '<form class="mform" id="mform"><h3>' + (e.id ? '회의록 수정' : e.copy ? '새 회의록 (「' + esc(e.copy) + '」 복사본)' : '새 회의록') + '</h3>' +
         '<div class="mrow"><label>일시<input type="datetime-local" id="mDate" required value="' + esc(String(e.date || '').replace(' ', 'T')) + '"></label>' +
         '<label class="grow">제목<input type="text" id="mTitle" required maxlength="120" value="' + esc(e.title || '') + '" placeholder="예: 화면 논의 및 질의사항"></label></div>' +
         '<label>참석자<textarea id="mAtt" rows="2" placeholder="줄마다 한 회사(예: 씨젠 - 김의식 차장, 노경민 차장)">' + esc(String(e.attendees || '').split(' / ').join('\n')) + '</textarea></label>' +
@@ -2214,16 +2216,16 @@ dialog::backdrop{background:var(--scrim)}
       var m = L.filter(function(x){ return x.id === msel; })[0];
       right = !m ? '<div class="wempty"><b>회의록이 없습니다</b><p>' + (W ? '[＋ 새 회의록]으로 작성하세요.' : '「일정/작업 · 쓰기」 권한이 있는 사람이 작성할 수 있습니다.') + '</p></div>' :
         '<div class="mview"><div class="mtop"><h3>' + fmtWhen(m.date) + ' ' + esc(m.title) + '</h3>' +
-          '<button class="btn sm" type="button" data-mhub title="' + esc(mHub ? 'BREX HUB 프로젝트 ' + mHub.project + '에 이 회의록을 추가합니다(허브 창에서 확인 뒤 추가)' : 'BREX HUB 프로젝트를 연결하고 이 회의록을 보냅니다') + '">BREX HUB 추가</button>' +
-          (W ?'<button class="btn sm" type="button" data-medit>수정</button><button class="btn sm" type="button" data-mdel>지우기</button>' : '') + '</div>' +
+          (W ?'<button class="btn sm" type="button" data-mcopy title="이 회의록의 제목 · 참석자 · 정리본을 채운 새 회의록을 엽니다(저장해야 만들어짐)">복사본 만들기</button><button class="btn sm" type="button" data-medit>수정</button><button class="btn sm bad" type="button" data-mdel>지우기</button>' : '') + '</div>' +
           (m.attendees ? '<p class="matt">참석: ' + esc(String(m.attendees).split(' / ').join(' · ')) + '</p>' : '') +
           // 정리본(본문): 각자 작성한 내용을 [요약 정리]로 Claude가 합쳐 쓴다(직접 [수정]해도 된다)
           '<div class="mcontent"><div class="msec"><h4>정리본</h4>' + sumBar(m, W) + '</div>' + heldQ(mjobs[m.id], W) +
             (m.summary ? '<p class="msum">요약 정리 · ' + esc(String(m.summary).replace('T', ' ').replace(/:\d\d\+\d\d:\d\d/, '')) + '</p>' : '') +
             (mbody(m.body) || '<p class="muted">아직 정리본이 없습니다. 참석자가 각자 작성한 뒤 [요약 정리]를 누르면 Claude가 합쳐 씁니다.</p>') + '</div>' +
           notesHtml(m, W) + relHtml(m, W) + heldQ(mxjobs[m.id], W) +
-          '<p class="mmeta">' + esc(m.by || '') + ' 등록' + (m.updatedBy && m.updatedAt !== m.createdAt ? ' · ' + esc(m.updatedBy) + ' ' + esc(String(m.updatedAt).slice(0, 16).replace('T', ' ')) + ' 수정' : '') + ' · .history/minutes/' + esc(m.id) + '.md' +
-            (mHub ? ' · BREX HUB ' + esc(mHub.project) + (W ? ' <button type="button" class="linkbtn" data-mhubset>바꾸기</button>' : '') : '') + '</p></div>';
+          '<div class="mmeta"><p>' + esc(m.by || '') + ' 등록' + (m.updatedBy && m.updatedAt !== m.createdAt ? ' · ' + esc(m.updatedBy) + ' ' + esc(String(m.updatedAt).slice(0, 16).replace('T', ' ')) + ' 수정' : '') + ' · .history/minutes/' + esc(m.id) + '.md' +
+            (mHub ? ' · BREX HUB ' + esc(mHub.project) + (W ? ' <button type="button" class="linkbtn" data-mhubset>바꾸기</button>' : '') : '') + '</p>' +
+            '<button class="btn sm" type="button" data-mhub title="' + esc(mHub ? 'BREX HUB 프로젝트 ' + mHub.project + '에 이 회의록을 추가합니다(허브 창에서 확인 뒤 추가)' : 'BREX HUB 프로젝트를 연결하고 이 회의록을 보냅니다') + '">BREX HUB 추가</button>' + '</div></div>';
     }
     mlKeep(el); el.innerHTML = '<div class="mgrid"><aside class="card mlist" aria-label="회의록 목록">' + left + '</aside><section class="card mright">' + right + '</section></div>';
     linkIds(el.querySelector('.mview'));   // 정리본 · 작성분 안의 PV · PD · CA · 정책 · 화면 ID를 링크로
@@ -2396,7 +2398,7 @@ dialog::backdrop{background:var(--scrim)}
   function mPick(id){ msel = id; mPin = true; medit = null; nedit = ''; ntext = null; try { var u = new URL(location.href); u.searchParams.set('m', id); history.replaceState(null, '', u); } catch(x){} renderMinutes(); }
   function nowLocal(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16).replace('T', ' ').replace(/:\d\d$/, ':00'); }
   document.addEventListener('click', async function(e){
-    var b = e.target.closest('[data-mid],[data-mnew],[data-medit],[data-mdel],[data-mcancel],[data-mimport],[data-mopen],[data-nnew],[data-nedit],[data-ncancel],[data-nsave],[data-msum]'); if (!b) return;
+    var b = e.target.closest('[data-mid],[data-mnew],[data-medit],[data-mcopy],[data-mdel],[data-mcancel],[data-mimport],[data-mopen],[data-nnew],[data-nedit],[data-ncancel],[data-nsave],[data-msum]'); if (!b) return;
     if (b.dataset.mopen) { select('minutes'); mPick(b.dataset.mopen); return; }
     if (b.dataset.mid != null) { if ((medit || (nedit && ntext !== null && $('nText') && $('nText').value !== ntext0)) && !(await WB.confirm('작성 중인 내용을 버리고 이동할까요?', { ok: '이동', danger: true }))) return; return mPick(b.dataset.mid); }
     // 각자 작성: 내 내용 쓰기 · 고치기 · 저장
@@ -2423,6 +2425,8 @@ dialog::backdrop{background:var(--scrim)}
     if (b.hasAttribute('data-mcancel')) { medit = null; return renderMinutes(); }
     var m = (mlist || []).filter(function(x){ return x.id === msel; })[0];
     if (b.hasAttribute('data-medit') && m) { medit = { id: m.id, date: m.date, title: m.title, attendees: m.attendees, body: m.body }; return renderMinutes(); }
+    // 복사본 만들기: 제목 · 참석자 · 정리본을 채운 새 회의록 작성 화면(일시는 지금, 각자 작성분 · 연결 항목은 옮기지 않음). [저장]해야 만들어진다
+    if (b.hasAttribute('data-mcopy') && m) { medit = { date: nowLocal(), title: String(m.title || '') + ' (복사본)', attendees: m.attendees, body: m.body, copy: m.title || '회의' }; return renderMinutes(); }
     if (b.hasAttribute('data-mdel') && m) {
       if (!(await WB.confirm('「' + m.title + '」 회의록을 지울까요?\n모든 작업자에게서 지워집니다.', { ok: '지우기', danger: true }))) return;
       api('/api/minutes', { action: 'delete', id: m.id }).then(function(){ msel = ''; return loadMd(); }).then(function(){ renderMinutes(); toast('회의록을 지웠습니다.'); }).catch(function(err){ WB.alert(err.message); });

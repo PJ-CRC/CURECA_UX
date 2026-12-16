@@ -27,6 +27,7 @@ button{cursor:pointer}
 :root[data-theme="dark"] .btn.primary{color:var(--on-accent)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:var(--on-accent)}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--gap);align-items:start}
+.split.one{grid-template-columns:minmax(0,1fr)}
 @media (max-width:1000px){.split{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-r)}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -34,7 +35,9 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-size:12.5px;color:var(--ink-3);font-weight:700;background:var(--surface-2)}
 tr:last-child td{border-bottom:0}
-.find{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{padding-left:24px}   /* 표 양 끝 여백: 카드 머리 · 찾기 줄과 같은 24px */
+th:last-child,td:last-child{padding-right:24px}
+.find{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid var(--line)}
 .find select,.find input{height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px}
 .find input{flex:1;min-width:160px;max-width:300px}
 .find select:focus,.find input:focus{outline:none;border-color:var(--accent)}
@@ -48,8 +51,38 @@ td.id{font-family:var(--mono);font-size:13px}
 .chip.adm{background:var(--accent-soft);color:var(--accent)}
 .chip.ok{background:var(--ok-soft);color:var(--ok)}
 .chip.off{background:var(--red-soft);color:var(--red)}
-.form{padding:20px 22px;position:sticky;top:calc(var(--nav-h) + 16px)}
+/* 계정 추가 · 수정 팝업(2026-12-16): 머리 · 아래 버튼은 고정, 가운데만 스크롤. 모양은 홈 팝업(.dlg)과 같음 */
+.fdlg{width:min(520px, calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface);color:var(--ink)}
+#fdlg{width:min(940px, calc(100vw - 32px));max-height:min(748px, calc(100vh - 48px))}
+#fdlg .form{max-height:min(746px, calc(100vh - 50px))}
+.fgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 28px;align-items:start}
+@media (max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.fgrid .mrow small{line-height:1.45}
+.fgrid .menus{gap:4px}
+.fgrid .mrow{padding:5px 10px}
+.fgrid label.f{margin-bottom:10px}
+.ftop{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;align-items:end}
+.ftop label.f{justify-content:flex-end}   /* 안내 글이 길어 줄이 바뀌어도 입력 칸은 한 줄로 */   /* 아이디 · 이름 · 비밀번호는 한 줄 */
+@media (max-width:760px){.ftop{grid-template-columns:minmax(0,1fr)}}
+.tdlg{width:min(480px, calc(100vw - 32px))}
+.fdlg::backdrop{background:color-mix(in oklch, var(--ink) 35%, transparent)}
+.fdlg[open]{display:flex;flex-direction:column}
+.form{display:flex;flex-direction:column;min-height:0;max-height:calc(100vh - 50px)}
+.fhead{padding:16px 20px 12px;border-bottom:1px solid var(--line)}
+.fbody{flex:1;min-height:0;overflow:auto;padding:14px 20px 4px}
+.ffoot{padding:12px 20px;border-top:1px solid var(--line)}
+.ffoot .msg{margin-top:6px;min-height:0}
+.ffoot .msg:empty{display:none}
 .form h2{margin:0 0 4px;font-size:17px}
+.fhead .t{display:flex;align-items:flex-start;gap:8px}
+.fhead h2{flex:1;min-width:0}
+.form .fhead .sub{margin:2px 0 0}
+.xbtn{flex:none;width:30px;height:30px;margin:-3px -8px 0 0;padding:0;border:0;border-radius:8px;background:none;color:var(--ink-3);display:flex;align-items:center;justify-content:center}
+.xbtn:hover{background:var(--surface-2);color:var(--ink)}
+.xbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.xbtn svg{width:16px;height:16px}
+#lmsg{font-size:12.5px}
+#lmsg.ok{color:var(--ok)} #lmsg.bad{color:var(--red)}
 .form .sub{margin:0 0 14px;font-size:12.5px;color:var(--ink-3)}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:12px}
 .f input{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:0 10px;font-size:14px;font-weight:400}
@@ -75,7 +108,10 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:
 .mrow.ap input{margin:0;width:16px;height:16px}
 .mrow.ap small{grid-column:2}
 .mh{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
-.mh button{border:0;background:none;color:var(--accent);font-size:12px;padding:0}
+.mh button{height:24px;padding:0 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink-2);font-size:12px;font-weight:600}
+.mh button:hover{border-color:var(--accent);color:var(--ink)}
+.mh button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mh button:first-of-type{margin-left:4px}
 .sw{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:14px}
 .sw input{width:16px;height:16px;margin:0}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -84,10 +120,12 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:
 .note{font-size:12.5px;color:var(--ink-3);background:var(--surface-2);border-radius:8px;padding:8px 12px;margin:0 0 var(--gap)}
 .left{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
 .teams{padding:16px 18px}
-.teams-h{display:flex;align-items:baseline;gap:4px 10px;margin:0 0 10px;flex-wrap:wrap}
+.teams-h{display:flex;align-items:flex-end;gap:8px 16px;margin:0 0 14px;flex-wrap:wrap}
+.teams-h .t{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:2px}
+#tmsg{margin:0}
 /* 작업 내역 초기화(2026-11-24, 최고관리자) */
 .reset{padding:16px 18px}
-.reset h2{margin:0 0 4px;font-size:15px}
+.reset h2{margin:0 0 4px;font-size:15px;color:var(--red)}
 .reset p{margin:0 0 10px;font-size:13px;color:var(--ink-2);line-height:1.6}
 .reset ul{margin:0 0 12px;padding-left:18px;font-size:13px;color:var(--ink-2);line-height:1.7}
 .reset .opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;font-size:13.5px}
@@ -95,8 +133,8 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:
 .reset .acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .reset .last{font-size:12.5px;color:var(--ink-3)}
 .teams-h h2{margin:0;font-size:15px;white-space:nowrap}
-.teams-h small{font-size:12.5px;color:var(--ink-3)}
-.tlist{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.teams-h small{font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.tlist{display:flex;flex-direction:column;gap:12px}
 .trow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
 .trow b{font-size:14px}
 .trow .tid{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:6px}
@@ -130,14 +168,15 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:
 .tp-row .ic{width:30px;padding:0;font-size:14px}
 .tp-empty{font-size:13px;color:var(--ink-3);padding:10px 0}
 /* 팀 묶음(2026-11-19): 머리(접기 · 펴기 버튼 + 팀 버튼) · 편 팀 안에 프로젝트 목록 · 추가 칸 */
-.tgrp{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-.tgrp > .trow{border:0;border-radius:10px}
-.tgrp.open > .trow{border-bottom:1px solid var(--line);border-radius:10px 10px 0 0;background:var(--surface-2)}
+/* 팀마다 카드 하나(2026-12-16) */
+.tgrp{border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface)}
+.tgrp > .trow{border:0;border-radius:var(--card-r);padding:12px 16px 12px 14px}
+.tgrp.open > .trow{border-bottom:1px solid var(--line);border-radius:var(--card-r) var(--card-r) 0 0}
 .ttg{display:flex;align-items:center;gap:6px;min-width:0;min-height:30px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .ttg svg{flex:none;width:14px;height:14px;color:var(--ink-3);transition:transform .15s;transform:rotate(-90deg)}
 .ttg[aria-expanded="true"] svg{transform:none}
 .ttg:hover .chip b{text-decoration:underline}
-.tbody{padding:10px 12px 12px}
+.tbody{padding:14px 16px 16px}
 .tbody .tp-list{margin-bottom:10px}
 .tp-row.editing .tp-t{gap:6px}
 .tp-row.editing .tp-t input{max-width:none;width:100%}
@@ -147,6 +186,25 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:
 #tpmsg.bad{color:var(--red)} #tpmsg.ok{color:var(--ok)}
 .chip.mg{background:var(--warn-soft);color:var(--warn)}
 /* 「팀 프로젝트 링크 관리」 권한만 있는 사람: 계정 · 팀 설정은 숨기고 팀 프로젝트 칸만 */
+/* 기능별 탭(2026-12-16): 계정 · 팀 · 프로젝트 · 작업 내역 초기화를 나눠 한 번에 하나만 보인다. 모양은 일정/작업 하위 메뉴(.dtabs)와 같음 */
+.dtabs{display:flex;gap:4px;box-shadow:inset 0 -1px 0 var(--line);margin:0 0 var(--gap);overflow-x:auto;overflow-y:hidden}
+.dtabs button{flex:none;padding:10px 16px;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink-2);font-size:14.5px;font-weight:600}
+.dtabs button:hover{color:var(--ink)}
+.dtabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.dtabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px 6px 0 0}
+.dtabs .cnt{margin-left:6px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.dtabs button.rs[aria-selected="true"]{color:var(--red);border-bottom-color:var(--red)}
+.panel[hidden]{display:none}
+.panel-one{max-width:860px;margin-inline:auto}   /* 팀 · 초기화 탭: 가운데 */
+.listh{display:flex;align-items:center;gap:10px;padding:16px 24px 0}
+.listh h2{margin:0;font-size:15px}
+.listh .btn{margin-left:auto}
+/* 팀 탭: 위는 지금 있는 팀(펴면 그 팀 프로젝트와 「프로젝트 추가」), 아래는 「새 팀 추가」 */
+.addbox{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.addbox h3,.tp-addh{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.tp-addh{margin:2px 0 6px}
+/* 초기화 탭: 되돌릴 수 없는 일이라 테두리를 빨강으로 */
+.reset{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
 body.limited .admin-only{display:none !important}
 body.limited .split{grid-template-columns:minmax(0,760px)}
 </style>
@@ -166,19 +224,19 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
 <main class="app-wrap wide">
   <header class="app-head">
     <div class="app-head-t"><h1 id="headH">계정 관리</h1><p id="headP">계정을 만들고 사용할 메뉴를 정합니다. 바꾼 내용은 몇 초 후 반영됩니다.</p></div>
-    <div class="app-head-act admin-only"><button class="btn primary" id="newBtn">＋ 계정 추가</button></div>
   </header>
+  <div class="dtabs admin-only" role="tablist" aria-label="계정 관리 메뉴" id="tabs">
+    <button type="button" role="tab" id="tab-accounts" data-tab="accounts" aria-controls="p-accounts">계정<span class="cnt" id="cntAcc"></span></button>
+    <button type="button" role="tab" id="tab-teams" data-tab="teams" aria-controls="p-teams">팀 · 프로젝트<span class="cnt" id="cntTeam"></span></button>
+    <button type="button" role="tab" id="tab-reset" data-tab="reset" aria-controls="p-reset" class="rs">작업 내역 초기화</button>
+  </div>
+  <!-- 계정: 왼쪽 목록(누르면 오른쪽에서 수정), 오른쪽 추가 · 수정 칸 -->
+  <div class="panel" id="p-accounts" role="tabpanel" aria-labelledby="tab-accounts">
   <p class="note admin-only">비밀번호는 해시로만 저장됩니다. 최고관리자 계정은 삭제 또는 중지할 수 없고, 모든 메뉴에 접근 가능합니다.</p>
-  <div class="split">
+  <div class="split one">
     <div class="left">
-    <!-- 팀 · 팀 프로젝트(2026-11-19 합침): 팀마다 접었다 펴고, 펴면 그 팀의 프로젝트(Figma 파일 · 작업 순서)를 고치고 더한다 -->
-    <section class="card teams" aria-labelledby="teamsTitle">
-      <div class="teams-h"><h2 id="teamsTitle">팀 · 팀 프로젝트</h2><small>팀마다 일정/작업 · UX 문서 · 변경 이력 · 사용량 통계를 따로 씁니다. 팀을 펴면 그 팀이 함께 쓰는 Figma 파일(프로젝트)을 작업 순서대로 둡니다 - Workbench 탭이 이 순서로 보이고, 작업 페이지는 각자 고릅니다.</small></div>
-      <div class="tlist" id="tlist"></div>
-      <div class="tadd admin-only"><input id="tId" placeholder="팀 아이디 (영문 소문자, 예: lims)" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="새 팀 아이디"><input id="tName" placeholder="팀 이름" maxlength="30" aria-label="새 팀 이름"><button class="btn sm" type="button" id="tAdd">＋ 팀 추가</button></div>
-      <div id="tmsg" role="status"></div>
-    </section>
     <section class="card admin-only">
+      <div class="listh"><h2>계정 목록</h2><span id="lmsg" role="status"></span><button class="btn sm primary" type="button" id="newBtn">＋ 새 계정</button></div>
       <div class="find" role="search">
         <select id="qTeam" aria-label="팀 필터"><option value="">팀 전체</option></select>
         <input id="q" type="search" placeholder="이름 · 아이디 검색" aria-label="이름 · 아이디 검색">
@@ -189,6 +247,61 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
         <tbody id="rows"><tr><td colspan="6">불러오는 중…</td></tr></tbody>
       </table></div>
     </section>
+    </div>
+  </div>
+  <!-- 계정 추가 · 수정 팝업: [＋ 새 계정] 또는 목록에서 계정을 누르면 연다 -->
+  <dialog class="fdlg admin-only" id="fdlg" aria-labelledby="fTitle">
+      <form class="form" id="form" autocomplete="off">
+        <div class="fhead"><div class="t"><h2 id="fTitle">계정 추가</h2><button type="button" class="xbtn" id="closeBtn" aria-label="닫기" title="닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+        <p class="sub" id="fSub">아이디는 만든 뒤 바꿀 수 없습니다.</p></div>
+        <div class="fbody fgrid">
+        <div class="ftop">
+        <label class="f"><span>아이디 <small>영문 소문자 · 숫자 · . _ - (3~32자)</small></span><input id="fId" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32"></label>
+        <label class="f">이름<input id="fName" maxlength="30"></label>
+        <label class="f"><span id="pwLabel">비밀번호 <small>8자 이상</small></span><input id="fPw" type="password" autocomplete="new-password"></label>
+        </div>
+        <div class="fcol">
+        <div class="mh">소속 팀</div>
+        <div class="menus" id="fTeams"></div>
+        <p class="sub" style="margin:-4px 0 12px">여러 팀을 고를 수 있습니다. 팀이 없으면 <span class="tag" style="margin:0">팀별</span> 메뉴(일정/작업 · UX 문서 · 변경 이력 · 사용량 통계)를 쓸 수 없습니다.</p>
+        <div class="mh" id="apH">승인 권한</div>
+        <div class="menus" id="fApproves"></div>
+        <p class="sub" id="apSub" style="margin:-4px 0 12px">메뉴 권한과 따로 줍니다(여러 명에게 줄 수 있음). 체크한 사람에게만 승인 · 반려 버튼이 보입니다.</p>
+        <div class="mh" id="mgH">관리 권한</div>
+        <div class="menus" id="fManages"></div>
+        <p class="sub" id="mgSub" style="margin:-4px 0 12px">메뉴 권한과 따로 줍니다. 받은 사람은 계정 관리에 들어와 자기 소속 팀의 그 항목만 고칩니다(계정 · 팀 설정은 보이지 않음).</p>
+        <label class="sw" id="activeRow"><input type="checkbox" id="fActive" checked> 사용 (끄면 로그인할 수 없음)</label>
+        </div>
+        <div class="fcol">
+        <div class="mh">메뉴 권한 <button type="button" id="allOn">전부 쓰기</button><button type="button" id="allRead">전부 읽기</button><button type="button" id="allOff">없음</button></div>
+        <div class="menus" id="fMenus"></div>
+        <p class="sub" style="margin:-4px 0 12px">읽기는 보기만, 쓰기는 수정 요청 등 바꾸기까지 됩니다. 홈 · 설정(시작 안내 포함)는 권한과 상관없이 모든 계정이 씁니다.</p>
+        </div>
+        </div>
+        <div class="ffoot"><div class="row"><button class="btn primary" id="saveBtn">저장</button><button class="btn" type="button" id="cancelBtn">취소</button><span style="flex:1"></span><button class="btn danger sm" type="button" id="delBtn" hidden>지우기</button></div>
+        <div class="msg" id="msg" role="status"></div></div>
+      </form>
+    </dialog>
+  </div>
+  <!-- 팀 · 프로젝트: 팀을 펴면 그 팀 프로젝트 · 프로젝트 추가, 맨 아래 새 팀 추가. 관리 권한만 있는 사람은 이 탭만 본다 -->
+  <div class="panel panel-one" id="p-teams" role="tabpanel" aria-labelledby="tab-teams" hidden>
+    <!-- 팀 · 팀 프로젝트(2026-11-19 합침): 팀마다 접었다 펴고, 펴면 그 팀의 프로젝트(Figma 파일 · 작업 순서)를 고치고 더한다 -->
+    <div class="teams-h"><div class="t"><h2 id="teamsTitle">팀 목록</h2><small>팀마다 일정/작업 · UX 문서 · 변경 이력 · 사용량 통계를 따로 씁니다. 팀을 펴면 그 팀이 함께 쓰는 Figma 파일(프로젝트)을 작업 순서대로 둡니다 - Workbench 탭이 이 순서로 보이고, 작업 페이지는 각자 고릅니다.</small></div><span id="tmsg" role="status"></span><button class="btn sm primary admin-only" type="button" id="tNew">＋ 새 팀</button></div>
+    <div class="tlist" id="tlist" aria-labelledby="teamsTitle"></div>
+    <!-- 새 팀 추가 팝업(2026-12-16): 아이디 · 이름을 넣고 [추가] -->
+    <dialog class="fdlg tdlg admin-only" id="tdlg" aria-labelledby="tdlgH">
+      <form class="form" id="tform" autocomplete="off">
+        <div class="fhead"><div class="t"><h2 id="tdlgH">새 팀 추가</h2><button type="button" class="xbtn" id="tClose" aria-label="닫기" title="닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+        <p class="sub">팀마다 일정/작업 · UX 문서 · 변경 이력 · 사용량 통계를 따로 씁니다. 아이디는 만든 뒤 바꿀 수 없습니다.</p></div>
+        <div class="fbody">
+          <label class="f"><span>팀 아이디 <small>영문 소문자 (예: lims)</small></span><input id="tId" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <label class="f">팀 이름<input id="tName" maxlength="30"></label>
+        </div>
+        <div class="ffoot"><div class="row"><button class="btn primary" id="tAdd">추가</button><button class="btn" type="button" id="tCancel">취소</button></div><div class="msg" id="tdmsg" role="status"></div></div>
+      </form>
+    </dialog>
+  </div>
+  <div class="panel panel-one" id="p-reset" role="tabpanel" aria-labelledby="tab-reset" hidden>
     <!-- 작업 내역 초기화(2026-11-24): 공유 이력을 지우고 모든 PC가 자기 요청 · 작업 목록을 한 번 비우게 하는 신호를 남긴다(POST /api/reset) -->
     <section class="card reset admin-only" aria-labelledby="rsTitle">
       <h2 id="rsTitle">작업 내역 초기화</h2>
@@ -205,29 +318,6 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
       </div>
       <div class="acts"><button type="button" class="btn danger" id="rsBtn">작업 내역 초기화</button><span class="last" id="rsLast"></span></div>
     </section>
-    </div>
-    <form class="card form admin-only" id="form" autocomplete="off">
-      <h2 id="fTitle">계정 추가</h2>
-      <p class="sub" id="fSub">아이디는 만든 뒤 바꿀 수 없습니다.</p>
-      <label class="f">아이디 <small>영문 소문자 · 숫자 · . _ - (3~32자)</small><input id="fId" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32"></label>
-      <label class="f">이름<input id="fName" maxlength="30"></label>
-      <label class="f"><span id="pwLabel">비밀번호 <small>8자 이상</small></span><input id="fPw" type="password" autocomplete="new-password"></label>
-      <div class="mh">소속 팀</div>
-      <div class="menus" id="fTeams"></div>
-      <p class="sub" style="margin:-4px 0 12px">여러 팀을 고를 수 있습니다. 팀이 없으면 <span class="tag" style="margin:0">팀별</span> 메뉴(일정/작업 · UX 문서 · 변경 이력 · 사용량 통계)를 쓸 수 없습니다.</p>
-      <div class="mh">메뉴 권한 <button type="button" id="allOn">전부 쓰기</button><button type="button" id="allRead">전부 읽기</button><button type="button" id="allOff">없음</button></div>
-      <div class="menus" id="fMenus"></div>
-      <p class="sub" style="margin:-4px 0 12px">읽기는 보기만, 쓰기는 수정 요청 등 바꾸기까지 됩니다. 홈 · 설정(시작 안내 포함)는 권한과 상관없이 모든 계정이 씁니다.</p>
-      <div class="mh" id="apH">승인 권한</div>
-      <div class="menus" id="fApproves"></div>
-      <p class="sub" id="apSub" style="margin:-4px 0 12px">메뉴 권한과 따로 줍니다(여러 명에게 줄 수 있음). 체크한 사람에게만 승인 · 반려 버튼이 보입니다.</p>
-      <div class="mh" id="mgH">관리 권한</div>
-      <div class="menus" id="fManages"></div>
-      <p class="sub" id="mgSub" style="margin:-4px 0 12px">메뉴 권한과 따로 줍니다. 받은 사람은 계정 관리에 들어와 자기 소속 팀의 그 항목만 고칩니다(계정 · 팀 설정은 보이지 않음).</p>
-      <label class="sw" id="activeRow"><input type="checkbox" id="fActive" checked> 사용 (끄면 로그인할 수 없음)</label>
-      <div class="row"><button class="btn primary" id="saveBtn">저장</button><button class="btn" type="button" id="cancelBtn">새로 입력</button><span style="flex:1"></span><button class="btn danger sm" type="button" id="delBtn" hidden>지우기</button></div>
-      <div class="msg" id="msg" role="status"></div>
-    </form>
   </div>
 </main>
 <script>
@@ -257,7 +347,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
           '<button class="btn sm" type="button" data-tpa="edit">고치기</button><button class="btn sm danger" type="button" data-tpa="del">지우기</button>';
       return '<li class="tp-row' + (ed ? ' editing' : '') + '" data-k="' + esc(p.key) + '"><span class="tp-n" aria-label="' + (i + 1) + '번째">' + (i + 1) + '</span><span class="tp-t">' + body + '</span><span class="row">' + act + '</span></li>';
     }).join('') : '<li class="tp-empty">아직 프로젝트가 없습니다.' + (s.can ? ' 아래에 이름과 Figma 파일 링크를 넣어 순서대로 추가하세요.' : '') + '</li>') + '</ol>';
-    if (s.can) h += '<div class="tadd tp-add"><input class="tp-new-name" placeholder="이름 (예: 1차 설계)" maxlength="60" aria-label="새 프로젝트 이름"><input class="tp-new-link" placeholder="Figma 파일 링크" autocomplete="off" spellcheck="false" aria-label="새 프로젝트 Figma 링크" style="flex:3 1 220px"><button class="btn sm" type="button" data-tpa="add">＋ 추가</button></div>';
+    if (s.can) h += '<p class="tp-addh">프로젝트 추가</p><div class="tadd tp-add"><input class="tp-new-name" placeholder="이름 (예: 1차 설계)" maxlength="60" aria-label="새 프로젝트 이름"><input class="tp-new-link" placeholder="Figma 파일 링크" autocomplete="off" spellcheck="false" aria-label="새 프로젝트 Figma 링크" style="flex:3 1 220px"><button class="btn sm" type="button" data-tpa="add">＋ 추가</button></div>';
     h += '<div class="tpmsg ' + (s.ok ? 'ok' : 'bad') + '" role="status">' + esc(s.msg || '') + '</div>';
     return h;
   }
@@ -297,19 +387,19 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
       $('srv').textContent = '서버 연결됨'; $('srv').className = 'badge on';
       /* 메뉴가 1개면 예전 서버가 배열 대신 글자로 보냈다 → 늘 배열로 */
       document.body.classList.toggle('limited', !!d.limited);   // 팀 줄을 그리기 전에(관리 권한만 있으면 팀 버튼 없이)
-      TEAMS = [].concat(d.teams || []); TLAB = {}; TEAMS.forEach(function(t, i){ TLAB[t.id] = t.name; TCOL[t.id] = t.color != null ? t.color % 8 : i % 8; }); renderTeams(); fillTeamFilter();
+      TEAMS = [].concat(d.teams || []); TLAB = {}; TEAMS.forEach(function(t, i){ TLAB[t.id] = t.name; TCOL[t.id] = t.color != null ? t.color % 8 : i % 8; }); renderTeams(); fillTeamFilter(); $('cntTeam').textContent = TEAMS.length;
       /* 처음에는 지금 보는 팀(상단, 없으면 첫 팀)을 펴 둔다. 편 팀은 프로젝트를 읽는다 */
       if (!Object.keys(OPEN).length) { var t0 = TEAMS.some(function(t){ return t.id === window.WB_TEAM; }) ? window.WB_TEAM : (TEAMS[0] && TEAMS[0].id); if (t0) OPEN[t0] = 1; }
       TEAMS.forEach(function(t){ if (OPEN[t.id]) tpLoad(t.id); });
       /* 「팀 프로젝트 링크 관리」 권한으로만 들어온 사람: 팀 프로젝트 칸만 */
       document.body.classList.toggle('limited', !!d.limited);
-      if (d.limited) { $('headH').textContent = '프로젝트 관리'; document.title = '프로젝트 관리 · BREX AI Run'; $('headP').textContent = '소속 팀의 프로젝트(Figma 파일)와 작업 순서를 정합니다. 계정 · 팀 설정은 최고관리자만 바꿉니다.'; return; }
+      if (d.limited) { showTab('teams'); $('headH').textContent = '프로젝트 관리'; document.title = '프로젝트 관리 · BREX AI Run'; $('headP').textContent = '소속 팀의 프로젝트(Figma 파일)와 작업 순서를 정합니다. 계정 · 팀 설정은 최고관리자만 바꿉니다.'; return; }
       MANS = [].concat(d.manages || []); MANS.forEach(function(m){ MLAB[m.key] = m.label; });
       $('fManages').innerHTML = MANS.map(function(m){ return '<label class="mrow ap"><input type="checkbox" name="mg" value="' + esc(m.key) + '"><b>' + esc(m.label) + '</b><small>' + esc(m.where || '') + '</small></label>'; }).join('');
       ['mgH', 'fManages', 'mgSub'].forEach(function(id){ $(id).style.display = MANS.length ? '' : 'none'; });
       $('fTeams').innerHTML = TEAMS.length ? TEAMS.map(function(t){
         return '<label class="mrow ap"><input type="checkbox" name="tm" value="' + esc(t.id) + '"><b>' + esc(t.name) + '</b><small>' + esc(t.id) + ' · 계정 ' + t.members + '개</small></label>';
-      }).join('') : '<p class="sub">팀이 없습니다. 왼쪽에서 먼저 팀을 만드세요.</p>';
+      }).join('') : '<p class="sub">팀이 없습니다. 「팀 · 프로젝트」 탭에서 먼저 팀을 만드세요.</p>';
       ITEMS = (d.items || []).map(function(a){ a.teams = [].concat(a.teams || []); a.menus = [].concat(a.menus || []); a.writes = [].concat(a.writes || []); a.approves = [].concat(a.approves || []); a.manages = [].concat(a.manages || []); return a; }); MENUS = [].concat(d.menus || []); MENUS.forEach(function(m){ LAB[m.key] = m.label; });
       /* 승인 권한(메뉴 권한과 따로): 항목마다 체크 */
       APPR = [].concat(d.approvals || []); APPR.forEach(function(p){ ALAB[p.key] = p.label; });
@@ -326,7 +416,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
           '<small>' + (m.write ? '쓰기: ' + esc(m.write) : '보기만 있는 메뉴입니다.') + '</small></div>';
       }).join('');
       renderRows();
-      if (keep && sel) pick(sel); else fresh();
+      if (keep && sel && isOpen()) pick(sel); else if (!(keep && isOpen())) fresh();
     }).catch(function(e){ $('rows').innerHTML = '<tr><td colspan="6">' + esc(e.message) + '</td></tr>'; });
   }
   /* 검색: 팀(최고관리자는 모든 팀) · 이름 · 아이디(대소문자 무시, 팀 이름도 글로 찾음) */
@@ -346,6 +436,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
   }
   function renderRows(){
     var list = shown(), filt = $('qTeam').value || $('q').value.trim();
+    $('cntAcc').textContent = ITEMS.length;
     $('qCount').textContent = filt ? list.length + ' / ' + ITEMS.length + '명' : ITEMS.length + '명';
     $('rows').innerHTML = list.map(function(a){
       return '<tr data-id="' + esc(a.id) + '" class="' + (sel === a.id ? 'on' : '') + '"><td class="id">' + esc(a.id) + '</td><td>' + esc(a.name) + (a.admin ? ' <span class="chip adm">최고관리자</span>' : '') + '</td>' +
@@ -373,22 +464,48 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     $('fId').value = ''; $('fId').readOnly = false; $('fName').value = ''; $('fPw').value = ''; $('fPw').placeholder = '';
     $('pwLabel').innerHTML = '비밀번호 <small>8자 이상</small>';
     setMenus(['workbench'], ['workbench'], false, false); setApproves([], false, false); setManages([], false, false); setTeams(TEAMS.length === 1 ? [TEAMS[0].id] : [], false, false); $('fActive').checked = true; $('activeRow').hidden = true; $('delBtn').hidden = true; say('');
-    $('cancelBtn').textContent = '새로 입력';   // 2026-12-04 고치는 중에는 「취소」(pick)
+    FSIG = formSig();
   }
   function pick(id){
     var a = ITEMS.filter(function(x){ return x.id === id; })[0]; if (!a) { fresh(); return; }
     sel = id; renderRows();
     $('fTitle').textContent = a.name + ' 수정'; $('fSub').textContent = a.admin ? '최고관리자: 이름 · 비밀번호만 바꿀 수 있습니다.' : '만든 날 ' + fmt(a.createdAt) + ' · 비밀번호 바꾼 날 ' + fmt(a.pwAt);
     $('fId').value = a.id; $('fId').readOnly = true; $('fName').value = a.name; $('fPw').value = ''; $('fPw').placeholder = '바꿀 때만 입력';
-    $('pwLabel').innerHTML = '비밀번호 초기화 <small>비우면 그대로 · 바꾸면 그 사람은 다시 로그인</small>';
+    $('pwLabel').innerHTML = '비밀번호 초기화 <small>바꾸면 그 사람은 다시 로그인</small>';
     setMenus(a.menus, a.writes, a.admin, a.admin); setApproves(a.approves, a.admin, a.admin); setManages(a.manages, a.admin, a.admin); setTeams(a.teams, a.admin, a.admin); $('fActive').checked = a.active; $('fActive').disabled = a.admin; $('activeRow').hidden = false; $('delBtn').hidden = a.admin; say('');
-    $('cancelBtn').textContent = '취소';
+    FSIG = formSig();
   }
+  /* 추가 · 수정 칸 열기 · 닫기. 고친 것이 있으면 버릴지 묻는다(FSIG = 연 때의 입력값) */
+  var FSIG = '';
+  function formSig(){ return [].map.call($('form').querySelectorAll('input'), function(i){ return i.type === 'checkbox' || i.type === 'radio' ? (i.checked ? 1 : 0) : i.value; }).join('|'); }
+  function isOpen(){ return $('fdlg').open; }
+  async function canLeave(){ return !isOpen() || formSig() === FSIG || await WB.confirm('작성 중인 내용을 버릴까요?', { ok: '버리기', danger: true }); }
+  function openForm(){ say(''); lsay(''); if (!isOpen()) $('fdlg').showModal(); $('fdlg').querySelector('.fbody').scrollTop = 0; }
+  function closeForm(){ if (isOpen()) $('fdlg').close(); fresh(); }
+  $('fdlg').addEventListener('cancel', async function(e){ e.preventDefault(); if (await canLeave()) closeForm(); });   // Esc
+  function lsay(t, ok){ $('lmsg').textContent = t; $('lmsg').className = ok ? 'ok' : t ? 'bad' : ''; }
+  $('closeBtn').addEventListener('click', async function(){ if (await canLeave()) closeForm(); });
   $('q').addEventListener('input', renderRows);
   $('qTeam').addEventListener('change', renderRows);
-  $('rows').addEventListener('click', function(e){ var r = e.target.closest('tr[data-id]'); if (r) pick(r.dataset.id); });
-  $('newBtn').addEventListener('click', function(){ fresh(); $('fId').focus(); });
-  $('cancelBtn').addEventListener('click', fresh);
+  $('rows').addEventListener('click', async function(e){ var r = e.target.closest('tr[data-id]'); if (!r || (isOpen() && sel === r.dataset.id)) return; if (!(await canLeave())) return; pick(r.dataset.id); openForm(); });
+  $('newBtn').addEventListener('click', async function(){ if (isOpen() && !sel) { $('fId').focus(); return; } if (!(await canLeave())) return; fresh(); openForm(); $('fId').focus(); });
+  /* 기능별 탭: 주소 ?tab=accounts|teams|reset. 관리 권한만 있는 사람(limited)은 늘 팀 · 프로젝트 */
+  var TAB = 'accounts';
+  function showTab(k, push){
+    if (document.body.classList.contains('limited')) k = 'teams';
+    if (!$('p-' + k)) k = 'accounts';
+    TAB = k;
+    ['accounts', 'teams', 'reset'].forEach(function(x){ $('p-' + x).hidden = x !== k; var b = $('tab-' + x); b.setAttribute('aria-selected', x === k ? 'true' : 'false'); b.tabIndex = x === k ? 0 : -1; });
+    if (push) { try { var u = new URL(location.href); u.searchParams.set('tab', k); history.replaceState(null, '', u); } catch(x){} }
+  }
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab, true); });
+  $('tabs').addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var ks = ['accounts', 'teams', 'reset'], i = ks.indexOf(TAB) + (e.key === 'ArrowRight' ? 1 : -1); i = (i + ks.length) % ks.length;
+    showTab(ks[i], true); $('tab-' + ks[i]).focus(); e.preventDefault();
+  });
+  showTab(new URLSearchParams(location.search).get('tab') || 'accounts');
+  $('cancelBtn').addEventListener('click', async function(){ if (await canLeave()) closeForm(); });
   function locked(){ return !!$('fMenus').querySelector('input:disabled'); }
   $('allOn').addEventListener('click', function(){ if (!locked()) setLevels(function(){ return 'write'; }); });
   $('allRead').addEventListener('click', function(){ if (!locked()) setLevels(function(){ return 'read'; }); });
@@ -412,21 +529,34 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     if (cur && b.name && cur.name !== b.name && !(await WB.confirm('이름을 「' + cur.name + '」에서 「' + b.name + '」(으)로 바꿀까요?\n알림 · 메시지의 받는 사람 · 보낸 사람은 새 이름으로 바꿉니다. 예전 이름으로 남은 요청 · 변경 이력의 작성자는 그대로라, 그 요청의 「답할 것」 알림은 새 이름에 보이지 않습니다(변경 이력에서 직접 답할 수 있음).', { ok: '이름 바꾸기' }))) return;
     if (!(cur && cur.admin) && !b.teams.length && teamMenu.length && !(await WB.confirm('소속 팀이 없습니다.\n' + teamMenu.join(' · ') + ' 메뉴는 쓸 수 없습니다. 이대로 저장할까요?', { ok: '저장' }))) return;
     $('saveBtn').disabled = true;
-    post(b).then(function(){ var id = b.id; return load(false).then(function(){ pick(id); say(sel === id && b.action === 'add' ? '계정을 만들었습니다. 아이디 · 비밀번호를 본인에게 알려 주세요.' : '저장했습니다.', true); }); })
+    post(b).then(function(){ var id = b.id; return load(false).then(function(){ closeForm(); lsay(b.action === 'add' ? '「' + id + '」 계정을 만들었습니다. 아이디 · 비밀번호를 본인에게 알려 주세요.' : '「' + id + '」 계정을 저장했습니다.', true); }); })
       .catch(function(err){ say(err.message); if (/그사이 다른 곳에서 이 계정이 바뀌었습니다/.test(err.message)) { var id = sel; return load(false).then(function(){ pick(id); say(err.message); }); } }).then(function(){ $('saveBtn').disabled = false; });
   });
   $('delBtn').addEventListener('click', async function(){
     if (!sel || !(await WB.confirm('「' + sel + '」 계정을 지울까요?\n지우면 그 사람은 로그인할 수 없습니다.', { ok: '지우기', danger: true }))) return;
-    post({ action: 'delete', id: sel }).then(function(){ return load(false); }).then(function(){ say('지웠습니다.', true); }).catch(function(err){ say(err.message); });
+    var did = sel; post({ action: 'delete', id: sel }).then(function(){ return load(false); }).then(function(){ closeForm(); lsay('「' + did + '」 계정을 지웠습니다.', true); }).catch(function(err){ say(err.message); });
   });
   /* 팀 추가 · 이름 바꾸기 · 지우기 */
   function teamPost(b, done){ return post(b).then(function(){ tEdit = null; return load(true); }).then(function(){ tsay(done, true); }).catch(function(err){ tsay(err.message); }); }
-  $('tAdd').addEventListener('click', function(){
+  /* 새 팀 추가 팝업 */
+  function tdsay(t){ $('tdmsg').textContent = t; $('tdmsg').className = 'msg bad'; }
+  function tdClose(force){
+    if (!force && ($('tId').value.trim() || $('tName').value.trim())) return WB.confirm('작성 중인 내용을 버릴까요?', { ok: '버리기', danger: true }).then(function(ok){ if (ok) tdClose(true); });
+    $('tdlg').close(); $('tId').value = ''; $('tName').value = ''; tdsay('');
+  }
+  $('tNew').addEventListener('click', function(){ tsay(''); tdsay(''); $('tdlg').showModal(); $('tId').focus(); });
+  $('tClose').addEventListener('click', function(){ tdClose(); });
+  $('tCancel').addEventListener('click', function(){ tdClose(); });
+  $('tdlg').addEventListener('cancel', function(e){ e.preventDefault(); tdClose(); });   // Esc
+  $('tform').addEventListener('submit', function(e){
+    e.preventDefault();
     var id = $('tId').value.trim().toLowerCase(), name = $('tName').value.trim();
-    if (!id || !name) { tsay('팀 아이디와 이름을 넣어 주세요.'); return; }
-    teamPost({ action: 'team-add', team: { id: id, name: name } }, '「' + name + '」 팀을 만들었습니다. 계정에서 소속 팀으로 고르세요.').then(function(){ if ($('tmsg').className === 'ok') { $('tId').value = ''; $('tName').value = ''; } });
+    if (!id || !name) { tdsay('팀 아이디와 이름을 넣어 주세요.'); (id ? $('tName') : $('tId')).focus(); return; }
+    $('tAdd').disabled = true;
+    post({ action: 'team-add', team: { id: id, name: name } }).then(function(){ OPEN[id] = 1; return load(true); })
+      .then(function(){ tdClose(true); tsay('「' + name + '」 팀을 만들었습니다. 계정에서 소속 팀으로 고르세요.', true); })
+      .catch(function(err){ tdsay(err.message); }).then(function(){ $('tAdd').disabled = false; });
   });
-  $('tName').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); $('tAdd').click(); } });
   $('tlist').addEventListener('click', function(e){
     var g = e.target.closest('[data-t]'); if (!g) return; var id = g.dataset.t, t = TEAMS.filter(function(x){ return x.id === id; })[0];
     var pb = e.target.closest('button[data-tpa]');
