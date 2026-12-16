@@ -73,6 +73,17 @@ function report(agentInfo) {
   lastBody = key; lastAt = Date.now();
   try { fs.mkdirSync(DIR(), { recursive: true }); core.writeJson(FILE(), Object.assign({ reportAt: core.now() }, body, { watcherAt: hb ? String(hb.at || '') : '' })); } catch (e) {}
 }
+// 서버가 꺼질 때(2026-12-16): 「꺼짐」을 남기고 바로 공유한다. 예전에는 아무것도 남기지 않아 PC를 끈 것과 고장 난 것이 「확인 필요」로 똑같이 보였다
+//  탭을 모두 닫아 끔(background.js) · 종료 신호(main.js, 맥 종료 · 로그아웃 등). 윈도우를 그냥 끄면 신호가 오지 않아 남지 않는다 - 화면이 마지막 상태로 가린다(Agents.html)
+function reportClosed(why) {
+  if (C.readonly || !core.exists(C.histDir)) return false;
+  try {
+    const o = core.readJson(FILE()) || {};
+    core.writeJson(FILE(), Object.assign(o, { reportAt: core.now(), pc: o.pc || C.pcName, slug: o.slug || C.pcSlug, user: o.user || core.meName(),
+      alive: false, status: 'closed', msg: String(why || '서버 꺼짐').slice(0, 200), statusAt: core.now() }));
+    core.syncWant(); return true;
+  } catch (e) { return false; }
+}
 // 개발 PC 보기: 모든 PC 파일(reportAt이 오래되면 그 PC 서버가 꺼져 있음)
 function list() {
   const out = [];
@@ -175,4 +186,4 @@ function reqSet(b) {
   }
   return o;
 }
-module.exports = { isDev, report, list, hide, noticeTick, reqAdd, reqList, reqSet };
+module.exports = { isDev, report, reportClosed, list, hide, noticeTick, reqAdd, reqList, reqSet };

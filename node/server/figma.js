@@ -290,6 +290,30 @@ module.exports = function register(on, h) {
     cmCache[key] = { t: Date.now(), v };
     return v;
   }
+  // GET /api/figma/texts?key=&ids=a,b[&depth=N] (2026-12-16, 토큰 줄이기): 프레임 · 섹션 아래 글자를 줄글로(node/wb.js figma).
+  //  Claude가 차례마다 2KB짜리 use_figma 읽기 코드를 새로 짜던 것을 대신한다. 토큰이 없으면 { token:false } - 그때는 use_figma로 읽는다
+  //  줄 모양: 들여쓰기(깊이) + [종류 id] 이름: 글자. 숨긴 노드는 뺀다. 인스턴스 · 프레임 · 그룹 줄은 글자가 든 것만 남긴다
+  on('GET', '/api/figma/texts', async ({ q }) => {
+    if (!nn(readTok().token)) return { token: false, text: '' };
+    const key = nn(q.get('key')) || h.workKey(); if (!h.testKey(key)) throw new Error('잘못된 파일 키입니다.');
+    const ids = nn(q.get('ids')).split(',').map((s) => s.trim().replace(/-/g, ':')).filter((s) => /^[\d:;I]+$/.test(s)).slice(0, 30);
+    if (!ids.length) throw new Error('ids(노드 id)가 필요합니다.');
+    const dp = parseInt(q.get('depth'), 10);
+    const r = await figma(`/files/${encodeURIComponent(key)}/nodes?ids=${encodeURIComponent(ids.join(','))}` + (dp > 0 ? `&depth=${dp}` : ''));
+    const one = (s) => String(s || '').replace(/[\u2028\r\n]+/g, ' ⏎ ').trim();
+    const out = [];
+    const walk = (n, d) => {
+      if (!n || n.visible === false) return [];
+      if (n.type === 'TEXT') return [`${'  '.repeat(d)}[T ${n.id}] ${one(n.name) === one(n.characters) ? '' : one(n.name) + ': '}${one(n.characters)}`];
+      const kids = []; for (const c of n.children || []) kids.push(...walk(c, d + 1));
+      if (!kids.length) return [];
+      const tag = n.type === 'INSTANCE' ? 'I' : n.type === 'SECTION' ? 'S' : n.type === 'COMPONENT' ? 'C' : n.type === 'GROUP' ? 'G' : 'F';
+      return [`${'  '.repeat(d)}[${tag} ${n.id}] ${one(n.name)}${n.absoluteBoundingBox && d === 0 ? ` (${Math.round(n.absoluteBoundingBox.width)}x${Math.round(n.absoluteBoundingBox.height)})` : ''}`, ...kids];
+    };
+    for (const id of ids) { const nd = r && r.nodes && r.nodes[id]; out.push(...(nd && nd.document ? walk(nd.document, 0) : [`[없음 ${id}]`])); }
+    let text = out.join('\n'); if (text.length > 200000) text = text.slice(0, 200000) + '\n… (20만 자에서 자름 - ids를 나눠 부르세요)';
+    return { token: true, text };
+  });
   // GET /api/figma/comments?key=: 토큰이 없으면 { token:false }
   on('GET', '/api/figma/comments', async ({ q }) => {
     if (!nn(readTok().token)) return { token: false, items: [] };

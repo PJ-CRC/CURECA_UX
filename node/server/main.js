@@ -23,6 +23,14 @@ if (LOG) {
 // 잡지 못한 오류로 서버가 꺼지지 않게(기록만)
 process.on('uncaughtException', (e) => console.error(`  [${core.now()}] 오류(잡지 못함): ${e && e.stack ? e.stack : e}`));
 process.on('unhandledRejection', (e) => console.error(`  [${core.now()}] 오류(잡지 못함): ${e && e.stack ? e.stack : e}`));
+// 종료 신호(2026-12-16): 맥 종료 · 로그아웃 · kill 때 「꺼짐」을 남기고 짧게 올린 뒤 끈다(감시 상태가 꺼진 PC를 「확인 필요」와 나눔). 한 번만
+let closing = false;
+for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(sig, () => {
+  if (closing) return; closing = true;
+  try { require('./agents').reportClosed('PC 종료 · 서버 꺼짐'); } catch (e) {}
+  const sy = require('./sync');
+  Promise.race([sy.waitIdle(5000).then(() => sy.runSync()), new Promise((r) => setTimeout(r, 8000))]).then(() => process.exit(0), () => process.exit(0));
+});
 const apis = require('./api');   // 옮긴 API(읽기 · 쓰기)
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp',
