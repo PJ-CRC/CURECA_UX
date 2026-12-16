@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261216-112648",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-16T11:26:48+09:00",
+  "from": "2026-12-16T11:24:53+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "맞아, 그걸로",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 10
+  },
+  "calls": 10,
+  "input": 24,
+  "cacheWrite": 71008,
+  "cacheRead": 1606783,
+  "output": 6838,
+  "total": 1684653,
+  "usd": 1.0263
+}
