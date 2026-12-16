@@ -222,7 +222,7 @@
 | LID-IVT-148 |  | 사용 | AI 번역 | T/L | txt | Waste Bin (Lower) | - | - | - | - | - | - |  | Unit 이름 | Inventory | TI-IVT-05-T / LI-IVT-05-T |
 | LID-IVT-149 |  | 사용 | AI 번역 | T/L | txt | {n}% | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-05-T / LI-IVT-05-T |
 | LID-IVT-150 |  | 삭제 | AI 번역 | T/L | txt | Module-Unit |  | Modul-Einheit | Módulo-Unidade | Módulo-Unidad | Modulo-Unità | Module-Unité |  | 검색 조건 라벨 (UI 기준 라벨 없이 Placeholder만) | Inventory | TI-IVT-06-T / LI-IVT-06-T |
-| LID-IVT-151 |  | 사용 | AI 번역 | T/L | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Inventory | LI-IVT-06-T |
+| LID-IVT-151 |  | 사용 | AI 번역 | T/L | txt | {n} items | {n}개 항목 | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Inventory | LI-IVT-06-T |
 | LID-IVT-152 |  | 사용 | AI 번역 | T/L | title | No data to export. |  | Keine Daten zum Exportieren. | Sem dados para exportar. | No hay datos para exportar. | Nessun dato da esportare. | Aucune donnée à exporter. |  | Alert_054 제목 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
 | LID-IVT-153 |  | 사용 | AI 번역 | T/L | alt-txt | There is no data in the list to export. |  | Die Liste enthält keine Daten zum Exportieren. | Não existem dados na lista para exportar. | No hay datos en la lista para exportar. | Non ci sono dati nell'elenco da esportare. | Il n'y a aucune donnée à exporter dans la liste. |  | Alert_054 부제 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
 | LID-IVT-154 |  | 사용 | AI 번역 | T/L | title | Export failed. |  | Export fehlgeschlagen. | Falha na exportação. | Error al exportar. | Esportazione non riuscita. | Échec de l'exportation. |  | Alert_053 제목 | Inventory | TI-IVT-06-T / LI-IVT-06-T |
@@ -231,7 +231,7 @@
 | LID-IVT-157 |  | 사용 | AI 번역 | T | txt | Sufficient(enough stock) | 충분 (재고 충분) | Ausreichend (genügend Bestand) | Suficiente (stock suficiente) | Suficiente (stock suficiente) | Sufficiente (scorte sufficienti) | Suffisant (stock suffisant) |  | Tooltip 재고 상태 | Inventory | TI-IVT-03-T / TI-IVT-04-T |
 | LID-IVT-158 |  | 사용 | AI 번역 | T | txt | Low(partial shortage) | 부족 임박 (일부 부족) | Niedrig (teilweiser Mangel) | Baixo (falta parcial) | Bajo (falta parcial) | Basso (carenza parziale) | Faible (manque partiel) |  | Tooltip 재고 상태 | Inventory | TI-IVT-03-T / TI-IVT-04-T |
 | LID-IVT-159 |  | 사용 | AI 번역 | T | txt | Insufficient(no stock). | 부족 (재고 없음) | Unzureichend (kein Bestand). | Insuficiente (sem stock). | Insuficiente (sin stock). | Insufficiente (nessuna scorta). | Insuffisant (aucun stock). |  | Tooltip 재고 상태 | Inventory | TI-IVT-03-T / TI-IVT-04-T |
-| LID-IVT-160 |  | 사용 | AI 번역 | T/L | btn | Prev |  | Zurück | Anterior | Anterior | Indietro | Précédent |  | 페이지 이동 (Inventory Status · Waste). Next는 LID-RUN-025 | Inventory | TI-IVT-01-T / LI-IVT-01-T |
+| LID-IVT-160 |  | 사용 | AI 번역 | T/L | btn | Prev | 이전 | Zurück | Anterior | Anterior | Indietro | Précédent |  | 페이지 이동 (Inventory Status · Waste). Next는 LID-RUN-025 | Inventory | TI-IVT-01-T / LI-IVT-01-T |
 
 ## 변경 이력
 

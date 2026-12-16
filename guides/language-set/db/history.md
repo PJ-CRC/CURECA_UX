@@ -5193,3 +5193,8 @@
 | 2026-12-16 |  | LID-STN-187 | System Setting | TI-STN-02 / LI-STN-02 | 번역 수정 (Korean) | 선택한 기간의 장치 상태, 검사 및 이벤트 이력, 재고 사용 내역, 상세 오류 정보, 로그인/로그아웃 활동을 포함한 시스템 활동 및 오류 로그를 내보냅니다. | 선택한 기간의 장비 상태, 검사 및 이벤트 이력, 재고 사용 내역, 상세 오류 정보, 로그인/로그아웃 활동을 포함한 시스템 활동 및 오류 로그를 내보냅니다. | device는 장치로 쓰되 이 문구만 예외로 장비 (시스템 전체 로그 설명, 2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-COM-MSG-001 | 공통 E. 안내 문구 |  | 삭제 | No data available. |  | 안내 문구는 목록에서 관리, 공통 E 분류 없앰 (2026-12-16 서보경 결정). 문구는 LID-INS-054로 옮김 | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-INS-054 | Instrument | TI-INS-02-T / LI-INS-02-T | 변경 | No item. | No data available. | 안내 문구는 목록에서 관리, 공통 E 분류 없앰 (2026-12-16 서보경 결정). 화면 MD는 이미 No data available. (COMM-5-g Case 1). 다섯 언어는 LID-COM-MSG-001 번역, 한국어 「항목 없음」은 비움 (새 영어의 한국어 정할 것) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-491 | Account Setting | TI-STN-05-01-P | 번역 추가 (Korean) |  | 올바른 이메일 주소를 입력하세요. | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-CPW-009 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-160 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 추가 (Korean) |  | 이전 | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-RUN-027 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-IVT-151 | Information | TI-INF-03-01 | 번역 추가 (Korean) |  | {n}개 항목 | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-EVT-044 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-151 | Inventory | LI-IVT-06-T | 번역 추가 (Korean) |  | {n}개 항목 | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-EVT-044 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-IVT-151 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P | 번역 추가 (Korean) |  | {n}개 항목 | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-EVT-044 | Claude (서보경 요청) |

@@ -100,7 +100,7 @@
 | LID-STN-434 |  | 사용 | AI 번역 | T/L | txt | Row | 행 | Zeile | Linha | Fila | Riga | Ligne |  | Socket 위치 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
 | LID-STN-435 |  | 사용 | AI 번역 | T/L | txt | Column | 열 | Spalte | Coluna | Columna | Colonna | Colonne |  | Socket 위치 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
 | LID-STN-022 | ref | 사용 | 법인 검토 완료 | T | btn | Save | 저장 | Speichern | Guardar | Guardar | Salva | Enregistrer | LID-COM-BTN-013 | Active 변경 저장 버튼 | Assay Pack Setting | TI-STN-08-P |
-| LID-IVT-151 | ref | 사용 | AI 번역 | T/L | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P |
+| LID-IVT-151 | ref | 사용 | AI 번역 | T/L | txt | {n} items | {n}개 항목 | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P |
 | LID-SPT-033 | ref | 사용 | 법인 검토 완료 | T/L | txt | PCR | - | - | - | - | - | - | LID-COM-TRM-005 | 검사 단계명 (File type 값) | Assay Pack Setting | TI-STN-08 / LI-STN-08 |
 | LID-STN-021 | ref | 사용 | 법인 검토 완료 | T | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | Import file Popup 취소 버튼 | Assay Pack Setting | TI-STN-08-01 |
 | LID-STN-438 |  | 사용 | AI 번역 | T/L | txt | File Info |  | Dateiinformationen | Informações do ficheiro | Información del archivo | Informazioni file | Informations du fichier |  | File Details 정보 묶음 제목 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |

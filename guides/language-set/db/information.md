@@ -90,7 +90,7 @@
 | LID-INF-049 |  | 사용 | AI 번역 | T/L | title | Program Info |  | Programminfo | Informações do programa | Información del programa | Informazioni sul programma | Informations sur le programme |  | 화면 제목 | Information | TI-INF / LI-INF |
 | LID-STN-015 | ref | 사용 | 법인 검토 완료 | T | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 검색 결과 없음 | Information | TI-INF-03-01 |
 | LID-STN-006 | ref | 사용 | 법인 검토 완료 | T | txt | Items | 항목 | Einträge | Itens | Elementos | Elementi | Éléments |  | 목록 총 개수 | Information | TI-INF-03-01 |
-| LID-IVT-151 | ref | 사용 | AI 번역 | T | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Information | TI-INF-03-01 |
+| LID-IVT-151 | ref | 사용 | AI 번역 | T | txt | {n} items | {n}개 항목 | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Information | TI-INF-03-01 |
 | LID-EVT-051 | ref | 사용 | 법인 검토 완료 | T | txt | High-throughput Extraction | - | - | - | - | - | - | LID-COM-TRM-009 | A 미번역 모듈명 | Information | TI-INF-03-02 |
 | LID-EVT-060 | ref | 사용 | 법인 검토 완료 | T | txt | CFX96 | - | - | - | - | - | - | LID-COM-TRM-029 | A 미번역 유닛 - 디바이스 | Information | TI-INF-03-02 |
 | LID-EVT-059 | ref | 사용 | 법인 검토 완료 | T | txt | STARlet | - | - | - | - | - | - | LID-COM-TRM-027 | A 미번역 유닛 - 디바이스 | Information | TI-INF-03-02 |
