@@ -22,6 +22,7 @@
 
 - 규칙은 CLAUDE.md 「프로그램 · 규칙 파일은 개발 PC에서만 고친다」. 배포는 깃 작업 폴더(`release.ps1`)라 개발 PC에서만 된다. 다른 PC의 프로그램 · 규칙 파일 수정은 2026-12-15부터 배포본에만 들어가는 `.claude/settings.json`(원본 `tools/release-claude-settings.json`, `permissions.deny`의 Edit 규칙)이 막는다 - 그 전에는 글 규칙뿐이라 막혀 있지 않았다. Edit · Write만 막으니 Bash로 고치는 것은 CLAUDE.md 규칙으로 막는다. update 스크립트는 `.claude/*`를 없을 때만 놓으므로, 이 파일을 바꾸면 이미 받은 PC에는 다시 들어가지 않는다(바꿀 일이 생기면 update 스크립트에서 이 파일만 덮어쓰게 고친다).
 - 저장: `.history/dev-requests/{YYYYMMDD-HHmmss}-{pcSlug}.json` 한 건에 파일 하나(깃 공유, 여러 PC가 같은 파일을 고치지 않게). 항목 `{id, at, pc, user, os, version, team, from, title, problem, fix, files[], status: 열림|반영함|안 함, reply, doneAt, doneBy}`. 코드는 `node/server/agents.js` 「개발 요청」.
+- 남기는 본문(CLAUDE.md에서 옮김, 2026-12-16): `{title(한 줄), problem(무슨 일이 있었나), fix(어느 파일을 어떻게), files, team, from(요청 · 작업 번호)}`. 개발 PC가 「감시 상태」에서 보고 고쳐 배포한다.
 - API: `POST /api/devreq` 남기기(모든 PC, 보기 전용 PC는 거절), `{action:'set', id, status, reply}` 처리 표시와 `GET /api/devreq` `{items, open}`은 개발 PC(`dev.flag`)만.
 - 화면: 개발 PC 「감시 상태」(`pages/Agents.html`) 맨 위 「개발 요청」 — 처리 전(저장 값 `열림`)은 모두, 「처리한 것도 보기」를 켜면 처리한 것(반영함 · 안 함)을 최근 20건씩 [더 보기](2026-11-30). [반영함] · [안 함](이유) · [처리 전으로]. 상단 메뉴 「감시 상태」 옆에 처리 전 수(`appnav.js`).
 - 개발 PC에서 처리할 때: 내용을 확인해 고치고(규칙이면 한 규칙은 한 문서에), 배포한 뒤 「반영함」.
@@ -29,7 +30,7 @@
 ## 폴더 · 서버 API (CLAUDE.md에서 옮김)
 
 - **프로그램 폴더**: 화면(html)과 공용 `appnav.js` · `appnav.css` · `common.js`는 `pages/`(주소는 폴더 이름 없이 `http://localhost:8765/Work.html`). 서버는 Node 한 벌 `node/server/`(v0.21.0~, 깃 동기화 `sync.js` · 사용량 `usage.js` 포함), 백그라운드 감시 `node/agent.js`. Figma AI Run이 처음 한 번 공식 Node를 받아 PC별 폴더에 두고 띄운다(`node/run_win.ps1` · `run_mac.sh`). PC별 폴더의 `server_mode.txt` = `ps`면 예전 서버(`guide_server.ps1` · 맥 `guide_server_mac.pl`, 대비용 — 기능은 고치지 않는다). 실행 파일은 맨 위, 업데이트 · 깃허브 연결 스크립트는 `workbench/`, 규칙 문서 `docs/claude/`, 매뉴얼 그림 `docs/manual/`, Figma 플러그인 `figma_plugin/`, 배포 도구 `tools/`.
-- **프로젝트 폴더** `projects/{fileKey}/`(PC마다 따로, 저장소 · 배포본에 넣지 않음): `project.json`(key · name · link 작업 링크 · editablePageId/Name · uxGuideLink), `catalog.json`(`pages[].frames: [nodeId, 이름, w, h, x, y, 섹션 이름?, 섹션 id?]`, `frames: null`은 아직 모르는 페이지), `labels.json`(있으면 화면 ID 제목 `titles` · 프레임 라벨 `labels`), `tools/`(Claude 그리기 도우미 스크립트 — `requests-figma.md` 「그리기 빠르게」), `components.md`(Claude가 쓰는 컴포넌트 메모 — `requests-figma.md` 「Figma 호출 · 컴포넌트」의 「컴포넌트 메모」), `shots/{nodeId의 :를 -로}.png|.jpg` + `shots_meta.json` `{nodeId: {at, w, h, by, name, ext}}`.
+- **프로젝트 폴더** `projects/{fileKey}/`(PC마다 따로, 저장소 · 배포본에 넣지 않음): `project.json`(key · name · link 작업 링크 · editablePageId/Name · uxGuideLink), `catalog.json`(`pages[].frames: [nodeId, 이름, w, h, x, y, 섹션 이름?, 섹션 id?]`, `frames: null`은 아직 모르는 페이지), `labels.json`(있으면 화면 ID 제목 `titles` · 프레임 라벨 `labels`), `tools/`(Claude 그리기 도우미 스크립트 — `requests-draw.md` 「그리기 빠르게」), `components.md`(Claude가 쓰는 컴포넌트 메모 — `requests-figma.md` 「Figma 호출 · 컴포넌트」의 「컴포넌트 메모」), `shots/{nodeId의 :를 -로}.png|.jpg` + `shots_meta.json` `{nodeId: {at, w, h, by, name, ext}}`.
 - **서버 API**(`node/server/api.js` GET · `writes.js` POST): requests · jobs · projects · catalog · shots · history · usage · guides · worklogs · backlog · prototypes · minutes · sheet · plan · figma · transfer · teamprojects · projsum · accounts · setup · storage · attach · upload · files.
   - 쓰기(POST)는 이 서버에서 연 페이지 · Figma 플러그인(Origin `null`) · Origin 없는 호출(Claude · curl)만 받는다. 다른 사이트에서 온 POST는 403.
   - Origin `null`(플러그인, 아무 사이트의 샌드박스 iframe도 같은 값)로 오는 `POST /api/jobs`는 플러그인 종류(capture · catalog · text · fill · transfer) 작업의 `take` · `update`만 받는다(2026-12-08 점검: 외부 페이지가 prototype · guide-edit 작업을 쌓아 감시 Claude에게 지시를 넣을 수 있었다). 작업을 쌓는 것(`add`)은 화면 · Claude 몫.
@@ -37,6 +38,10 @@
   - 프로토타입 보기(Prototype.html)는 프로토타입을 다른 출처(`127.0.0.1`)의 iframe으로 연다(2026-12-08) - 프로토타입 스크립트가 보는 사람 권한으로 쓰기 API를 부르지 못하게(위 Origin 확인에 막힘). 화면 이동 알림은 postMessage라 그대로.
   - 권한 표(`API_WRITE`)에 없는 쓰기도 안에서 확인한다: 작업 기록 추가(`/api/history` add, history · workbench 쓰기), 작업 집기(`take`) · 감시 순서 고르기(`/api/agent/hold`) · 서버 끄기(`/api/shutdown`)는 쓰기 권한이 하나라도 있어야, 이미 정한 작업 링크 바꾸기(`/api/setup` figmaUrl)는 workbench 쓰기. 계정 저장은 연 때의 `updatedAt`(`base`)이 다르면 거절.
   - 팀 안전장치: `?team=` 없이 `jobId`를 담은 문서 저장(`/api/guides save`)은 그 작업의 팀 문서로, 이미 있는 회의록 id의 저장 · 지우기는 그 회의록이 있는 팀으로 서버가 맞춘다.
+
+## 사용량 자동 기록 (CLAUDE.md에서 옮김, 2026-12-16)
+
+- Workbench 요청(R0xx)과 작업(J0xx)은 「진행 중」을 벗어날 때마다(작업은 2026-11-26부터), Claude 앱 대화는 Figma AI Run에 영향을 준 차례만 10분마다(`node/server/chatusage.js`) 서버가 남긴다. 제목은 서버가 사용량 통계의 종류 이름으로 붙인다(카테고리 이름 · 연관 항목 찾기 · 고칠 화면 찾기 · 회의록 요약 · 논의 대상 · 프로토타입 · 주간 요약).
 
 ## 작업 이력 공유 (깃)
 

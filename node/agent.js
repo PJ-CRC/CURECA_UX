@@ -293,9 +293,18 @@ function mcpArgs() {
     return ['--strict-mcp-config', '--mcp-config', f];
   } catch (e) { return []; }
 }
+// 이 PC 사용자가 따로 깐 플러그인 · 훅 · 스킬은 싣지 않는다(2026-12-16): 사용자 설정(~/.claude/settings.json)을 빼고(--setting-sources project,local)
+//  훅을 모두 끈다(disableAllHooks). superpowers · claude-mem처럼 세션마다 긴 글을 넣거나 도구마다 도는 훅이 감시 요청마다 붙어
+//  시작 토큰이 약 6.5만 → 4.8만(스킬 목록 181 → 24개)으로 준다. 이 폴더 규칙(.claude/settings.json · CLAUDE.md)과 Claude 로그인은 그대로
+function quietArgs() {
+  try {
+    const f = path.join(WB, '.agent_settings.json'); fs.writeFileSync(f, JSON.stringify({ disableAllHooks: true }), 'utf8');
+    return ['--setting-sources', 'project,local', '--settings', f];
+  } catch (e) { return []; }
+}
 function startSession(model, effort) {
   const c = claudeCmd((model ? ['--model', model] : []).concat(effort ? ['--effort', effort] : [], ['-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
-    '--allowedTools', 'Bash,PowerShell,Read,Write,Edit,Glob,Grep,TodoWrite,WebFetch,Skill,Agent,Task,mcp__figma,mcp__claude_ai_Figma']).concat(mcpArgs()));
+    '--allowedTools', 'Bash,PowerShell,Read,Write,Edit,Glob,Grep,TodoWrite,WebFetch,Skill,Agent,Task,mcp__figma,mcp__claude_ai_Figma']).concat(mcpArgs(), quietArgs()));
   let p;
   try { p = spawn(c.cmd, c.args, spawnOpt(c, { cwd: ROOT, env: Object.assign({}, process.env, { CLAUDE_AUTOCOMPACT_PCT_OVERRIDE: String(COMPACT) }) })); }
   catch (e) { log('세션 시작 실패: ' + e.message); return false; }
@@ -456,7 +465,7 @@ function makeResume(out) {
   return `[Workbench 요청 감시 결과 — 이 대화에서 질문을 남긴 요청에 답이 왔다]
 ${out}
 ${details(out)}
-이 대화에서 「보류」 + 질문으로 멈춘 요청에 사람이 답했다(위 replies의 마지막). 이 대화에서 이미 읽은 규칙 문서 · 화면 MD는 바뀌지 않았으면 다시 읽지 말되, 답대로 **다음 단계로 넘어가면 그 단계 문서는 작업규칙대로 처음부터 읽는다**(아직 읽지 않은 문서다 — 작업규칙이 읽으라고 정한 문서 · 범위는 줄이지 않는다). 작업 기록이 있으면 처음부터 읽지 말고 머리말 · 단계 표 · 이어 갈 곳 줄만 다시 읽어 내가 마지막에 쓴 것과 같은지만 본다(다르면 처음부터가 아니라 작업규칙의 「끊긴 작업 이어 가기」대로 — docs/claude/requests-flow.md 「같은 세션에서 이어 갈 때」). 그 답대로 하던 작업을 이어서 처리하라. 답이 「Q1: 값」 · 「Q2: 값」 · 「C1 ~ C3, C5: 맞음」 · 「C4: 되돌림」 줄 여럿이면 사람이 질문 · 변경 확인마다 한 번에 고른 것이다 - 이 차례에 모두 반영하고 질문마다 다시 묻지 않는다. **답을 받은 차례는 빠르게**(requests-flow.md 「답을 받은 차례」): 다음 질문이 있으면 그 질문(「보류」 + ask)부터 먼저 올리고, 답 기록 · 작업 기록 쓰기는 그 뒤에 한 번에 몰아서 한다. 처리 방식(「진행 중」 → 처리 → 「완료」 또는 「보류」 + ask, 캡처, frames, 사용자에게 대화로 묻지 않기, 끝나면 몇 줄 요약)은 앞과 같다.${readHint()}${ctxHint()}${usageHint()}`;
+이 대화에서 「보류」 + 질문으로 멈춘 요청에 사람이 답했다(위 replies의 마지막). 이 대화에서 이미 읽은 규칙 문서 · 화면 MD는 바뀌지 않았으면 다시 읽지 말되, 답대로 **다음 단계로 넘어가면 그 단계 문서는 작업규칙대로 처음부터 읽는다**(아직 읽지 않은 문서다 — 작업규칙이 읽으라고 정한 문서 · 범위는 줄이지 않는다). 작업 기록이 있으면 처음부터 읽지 말고 머리말 · 단계 표 · 이어 갈 곳 줄만 다시 읽어 내가 마지막에 쓴 것과 같은지만 본다(다르면 처음부터가 아니라 작업규칙의 「끊긴 작업 이어 가기」대로 — docs/claude/requests-flow.md 「같은 세션에서 이어 갈 때」). 그 답대로 하던 작업을 이어서 처리하라. 답이 「Q1: 값」 · 「Q2: 값」 · 「C1 ~ C3, C5: 맞음」 · 「C4: 되돌림」 줄 여럿이면 사람이 질문 · 변경 확인마다 한 번에 고른 것이다 - 이 차례에 모두 반영하고 질문마다 다시 묻지 않는다. **답을 받은 차례는 빠르게**(requests-ask.md 「답을 받은 차례는 빠르게」): 다음 질문이 있으면 그 질문(「보류」 + ask)부터 먼저 올리고, 답 기록 · 작업 기록 쓰기는 그 뒤에 한 번에 몰아서 한다. 처리 방식(「진행 중」 → 처리 → 「완료」 또는 「보류」 + ask, 캡처, frames, 사용자에게 대화로 묻지 않기, 끝나면 몇 줄 요약)은 앞과 같다.${readHint()}${ctxHint()}${usageHint()}`;
 }
 // 이어서 계속(2026-11-26): Claude가 사람에게 묻지 않고 요청을 「대기」로 돌려 차례를 끝냈는데 대화가 CONT_MAX 아래면, 새 세션을 띄우지 않고 같은 대화에 이어 보낸다
 function makeCont(out) {
@@ -472,7 +481,7 @@ const BG_RE = /(서브에이전트|하위 에이전트|subagent|백그라운드|
 function makeBgWait(out) {
   return `[Workbench 요청 감시 — 서브에이전트 결과 받기]
 ${out}
-방금 차례를 서브에이전트가 아직 도는 채로 끝냈다. 감시는 차례가 끝나면 세션을 닫고, 그러면 서브에이전트도 함께 꺼져 그리던 것이 사라진다(docs/claude/requests-figma.md 「결과를 받을 때까지 같은 차례에서 기다린다」). 지금 이 차례 안에서 서브에이전트 결과를 모두 받아라 - 이미 끝났으면 그 결과로, 아직이면 끝날 때까지 기다려서. 결과를 받을 수 없으면(이미 꺼졌으면) workbench/tmp/sub/{요청 ID}/의 결과 파일을 읽고 섹션마다 그려진 것을 먼저 보고, 남은 화면만 \`run_in_background\` 없이 Agent로 다시 맡겨 결과를 받는다. 결과를 받은 뒤 작업규칙대로(작업 기록 · note · 마침 점검) 이어서 처리하고, 이 차례도 서브에이전트 결과 없이 끝내지 않는다.${ctxHint()}${usageHint()}`;
+방금 차례를 서브에이전트가 아직 도는 채로 끝냈다. 감시는 차례가 끝나면 세션을 닫고, 그러면 서브에이전트도 함께 꺼져 그리던 것이 사라진다(docs/claude/requests-draw.md 「결과를 받을 때까지 같은 차례에서 기다린다」). 지금 이 차례 안에서 서브에이전트 결과를 모두 받아라 - 이미 끝났으면 그 결과로, 아직이면 끝날 때까지 기다려서. 결과를 받을 수 없으면(이미 꺼졌으면) workbench/tmp/sub/{요청 ID}/의 결과 파일을 읽고 섹션마다 그려진 것을 먼저 보고, 남은 화면만 \`run_in_background\` 없이 Agent로 다시 맡겨 결과를 받는다. 결과를 받은 뒤 작업규칙대로(작업 기록 · note · 마침 점검) 이어서 처리하고, 이 차례도 서브에이전트 결과 없이 끝내지 않는다.${ctxHint()}${usageHint()}`;
 }
 // 차례가 끝난 뒤 그 차례의 요청 중 「보류」 + 질문(ask)으로 답을 기다리는 것(겹침 대기는 빼고)
 // 요청 · 작업의 지금 note · status(차례 앞뒤로 견줘 진척을 본다)
