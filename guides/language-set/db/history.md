@@ -5097,3 +5097,18 @@
 | 2026-12-16 |  | LID-MAS-075 | Material Setup | LI-TSS-PSI-SAM-02-03 | 번역 수정 (Korean) | 새 Tray | - | New 배지처럼 영어 그대로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | ref: LID-MAS-075 | Material Setup | LI-TSS-PSI-LCR-01-04 | 번역 수정 (Korean) | 새 Tray | - | New 배지처럼 영어 그대로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-DAS-035 | Dashboard (All) | TI-ADS | 번역 수정 (Korean) | 입력 | 진입 | 장비 Dashboard로 들어가는 버튼이라 진입으로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-007 | Instrument | LI-INS-01-P / LI-INS-01-T | 번역 수정 (Korean) | 도어 제어 | Door 제어 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-007 | Instrument | LI-INS-01-P | 번역 수정 (Korean) | 도어 제어 | Door 제어 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-014 | Instrument | LI-INS-01-P | 번역 수정 (Korean) | 모든 도어 잠금 해제 | 모든 Door 잠금 해제 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-014 | Instrument | LI-INS-01-P | 번역 수정 (Korean) | 모든 도어 잠금 해제 | 모든 Door 잠금 해제 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-009 | Run | LI-RUN-P | 번역 수정 (Korean) | 도어 상태 | Door 상태 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-010 | Run | LI-RUN-P | 번역 수정 (Korean) | 모듈의 도어 열림 상태를 확인하십시오. | 모듈의 Door 열림 상태를 확인하십시오. | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-TRM-214 | 공통 A. 고유명사 / 용어집 |  | 번역 수정 (Korean) | 일시정지 | 일시 정지 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-016 | Material Setup | LI-TSS-LTG-01-02 | 번역 수정 (Korean) | 다른 Lot을 그룹화하려면 EB Tube 측면의 바코드를 스캔합니다. | 다른 Lot을 그룹화하려면 EB Tub 측면의 바코드를 스캔합니다. | 오타 · 빠진 기호 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-146 | Material Setup | LI-TSS-PSI-LMM-03 | 번역 수정 (Korean) | 다른 MM Tube을 구성하려면 [새로 추가] 버튼을 누르거나 새 Socket의 QR 코드를 스캔하세요. | 다른 MM Tube를 구성하려면 [새로 추가] 버튼을 누르거나 새 Socket의 QR 코드를 스캔하세요. | 오타 · 빠진 기호 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-086 | Account Setting | TI-STN-05-01-P/Case | 번역 수정 (Korean) | 영문 소문자(a-z), 숫자(0-9), 특수문자(, -)를 사용할 수 있습니다. | 영문 소문자(a-z), 숫자(0-9), 특수문자(_, -)를 사용할 수 있습니다. | 오타 · 빠진 기호 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-325 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 수정 (Korean) | 튜브 명칭 | Tube 명칭 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-334 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 수정 (Korean) | 튜브 정보 | Tube 정보 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-330 | Tube Setting | TI-SVS-01 / LI-SVS-01 | 번역 수정 (Korean) | 등록된 검체 튜브 설정이 없습니다. | 등록된 검체 Tube 설정이 없습니다. | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-022 | Instrument | TI-INS-02-T / LI-INS-02-T | 번역 수정 (Korean) | 도킹 상태 | 장착 상태 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-011 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 수정 (Korean) | 비워야 하는 폐기함은 상태 (Full 또는 Almost Full)에 따라 우선 순위가 높은 순으로 표시합니다. | 비워야 하는 Waste Bin/Bottle은 상태 (Full 또는 Almost Full)에 따라 우선 순위가 높은 순으로 표시합니다. | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |

@@ -229,7 +229,7 @@
 | LID-COM-TRM-211 | 사용 | AI 번역 | Common | T/L | noun | 번역 | Mixing Speed(rpm) | 혼합 속도 (rpm) | Mixing Geschwindigkeit (rpm) | Mixing Velocidade (rpm) | Mixing Velocidad (rpm) | Velocità di miscelazione (rpm) | Mixing Vitesse (rpm) | 핵산 추출 셋팅 정보 |  |
 | LID-COM-TRM-212 | 사용 | AI 번역 | Common | T/L | noun | 번역 | Collect Time(sec) | Collect 시간 (sec) | Collect Zeit (sec) | Collect Tempo (sec) | Collect Tiempo (sec) | Tempo di raccolta (sec) | Collect Temps (sec) | 핵산 추출 셋팅 정보 |  |
 | LID-COM-TRM-213 | 사용 | AI 번역 | Common | T/L | noun | 번역 | Vapor Time(min) | 증발 시간 (min) | Vapor Zeit (min) | Vapor Tempo (min) | Vapor Tiempo (min) | Tempo di evaporazione (min) | Vapor Temps (min) | 핵산 추출 셋팅 정보 |  |
-| LID-COM-TRM-214 | 사용 | 법인 검토 완료 | Common | T/L | noun | 번역 | Pause | 일시정지 | Pause | Pausa | Pausa | Pausa | Pause | 핵산 추출 셋팅 정보 |  |
+| LID-COM-TRM-214 | 사용 | 법인 검토 완료 | Common | T/L | noun | 번역 | Pause | 일시 정지 | Pause | Pausa | Pausa | Pausa | Pause | 핵산 추출 셋팅 정보 |  |
 | LID-COM-TRM-215 | 사용 | AI 번역 | Common | T/L | noun | 번역 | On | 켜짐 | Ein | Ligado | Encendido | On | Activé | Pause / 핵산 추출 셋팅 정보 |  |
 | LID-COM-TRM-216 | 사용 | AI 번역 | Common | T/L | noun | 번역 | Off | 꺼짐 | Aus | Desligado | Apagado | Off | Désactivé | Pause / 핵산 추출 셋팅 정보 |  |
 | LID-COM-TRM-223 | 사용 | AI 번역 | Common | T/L | noun | 미번역 | Trolley | - | - | - | - | - | - | 적재 기물 |  |
