@@ -1,17 +1,20 @@
 {
-    "items":  [
-                  {
-                      "id":  "cureca",
-                      "name":  "CURECA",
-                      "legacy":  true,
-                      "createdAt":  "2026-11-06T00:00:00+09:00",
-                      "by":  "system"
-                  },
-                  {
-                      "id":  "stagora",
-                      "name":  "STAgora",
-                      "createdAt":  "2026-11-06T17:01:54+09:00",
-                      "by":  "brex"
-                  }
-              ]
+  "items": [
+    {
+      "id": "cureca",
+      "name": "CURECA",
+      "legacy": true,
+      "createdAt": "2026-11-06T00:00:00+09:00",
+      "by": "system"
+    },
+    {
+      "id": "stagora",
+      "name": "STAgora",
+      "createdAt": "2026-11-06T17:01:54+09:00",
+      "by": "brex",
+      "managers": [
+        "mhkim"
+      ]
+    }
+  ]
 }
