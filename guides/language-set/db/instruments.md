@@ -15,7 +15,7 @@
 | LID-INS-003 |  | 사용 | 법인 검토 완료 | T/L | txt | Enabled | 활성화 | Aktiviert | Ativado | Habilitado | Abilitato | Activé | LID-COM-SCD-023 | Module 사용 여부 | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T / TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-INS-004 |  | 사용 | 법인 검토 완료 | T/L | txt | Disabled | 비활성화 | Deaktiviert | Desativado | Deshabilitado | Disabilitato | Désactivé | LID-COM-SCD-024 | Module 사용 여부 | Instrument | TI-INS-01-T / LI-INS-01-T |
 | LID-INS-005 |  | 사용 | 법인 검토 완료 | T/L | txt | Connected | 연결됨 | Verbunden | Ligado | Conectado | Connesso | Connecté | LID-COM-SCD-021 | Module 연결 여부 | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T |
-| LID-INS-006 |  | 사용 | 법인 검토 완료 | T/L | txt | Disconnected | 연결 끊김 | Getrennt | Desligado | Desconectado | Disconnesso | Déconnecté | LID-COM-SCD-022 | Module 연결 여부 | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T |
+| LID-INS-006 |  | 사용 | 법인 검토 완료 | T/L | txt | Disconnected | 연결 안 됨 | Getrennt | Desligado | Desconectado | Disconnesso | Déconnecté | LID-COM-SCD-022 | Module 연결 여부 | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T |
 | LID-DAS-022 | ref | 사용 | AI 번역 | T/L | txt | Ready | 준비 완료 | Bereit | Disponivel | Listo | Pronto | Prêt | LID-COM-SCD-014 | Module 구동 상태 | Instrument | TI-INS-01-T / LI-INS-01-T / LI-INS-01-P |
 | LID-DAS-023 | ref | 사용 | AI 번역 | T/L | txt | Running | 가동 중 | Läuft | Em Execução | En Ejecución | In Esecuzione | En cours | LID-COM-SCD-015 | Module 구동 상태 | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T / LI-INS-01-P |
 | LID-EVT-037 | ref | 사용 | 법인 검토 완료 | T/L | txt | Error | 오류 | Fehler | Erro | Error | Errore | Erreur | LID-COM-SCD-020 | Module 구동 상태 | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T / LI-INS-01-P |
@@ -54,7 +54,7 @@
 | LID-INS-017 |  | 사용 | 법인 검토 완료 | T/L | txt | Run-time(h) | 가동 시간(h) | Laufzeit (h) | Tempo de Execução (h) | Tiempo de Ejecución (h) | Tempo di Esecuzione (h) | Temps de fonctionnement (h) |  | 테이블 컬럼 값 | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-INS-018 |  | 사용 | 법인 검토 완료 | T/L | txt | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T / TI-INS-01-T / LI-INS-01-T |
 | LID-INS-019 |  | 사용 | 법인 검토 완료 | T/L | txt | Error Rate | 오류율 | Fehlerrate | Taxa de Erro | Tasa de Error | Tasso di Errore | Taux d'erreur |  | 테이블 컬럼 값 · 오른쪽 상세 모듈 이름 아래 (UI 기준) | Instrument | TI-INS-02-T / LI-INS-02-T / TI-INS-02-01-P / LI-INS-02-01-P |
-| LID-INS-020 |  | 사용 | 법인 검토 완료 | T/L | txt | Device | 장비 | Gerät | Dispositivo | Dispositivo | Dispositivo | Appareil |  | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-INS-020 |  | 사용 | 법인 검토 완료 | T/L | txt | Device | 장치 | Gerät | Dispositivo | Dispositivo | Dispositivo | Appareil |  | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-EVT-013 | ref | 사용 | 법인 검토 완료 | T/L | txt | Unit | 유닛 | Einheit | Unidade | Unidad | Unità | Unité |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-021 |  | 사용 | 법인 검토 완료 | T/L | txt | Storage | - | Lager | Armazenamento | Almacenamiento | Deposito | Stockage |  | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-022 |  | 사용 | 법인 검토 완료 | T/L | txt | Docking Status | 장착 상태 | Docking-Status | Estado de Acoplamento | Estado de Acoplamiento | Stato Aggancio | État d'arrimage |  | 테이블 컬럼 값 | Instrument | TI-INS-02-T / LI-INS-02-T |
