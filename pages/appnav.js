@@ -464,11 +464,11 @@
       if (/Accounts\.html$/.test(location.pathname)) acc.setAttribute('aria-current', 'page');
       var sp = nav.querySelector('.appnav-sp'); nav.insertBefore(acc, sp);
     }
-    /* 프로젝트(2026-12-16): 프로젝트 관리자로 지정된 사람만(서버 allowed에 projects) - 페이지마다 링크를 두지 않고 여기서 Figma Workbench 다음에 넣는다 */
+    /* 프로젝트(2026-12-16): 프로젝트 관리자로 지정된 사람만(서버 allowed에 projects) - 페이지마다 링크를 두지 않고 여기서 프로토타입 다음에 넣는다 */
     if ((m.allowed || []).indexOf('projects') >= 0 && !nav.querySelector('a[href="Projects.html"]')) {
-      var pj = document.createElement('a'); pj.href = 'Projects.html'; pj.textContent = '프로젝트';
+      var pj = document.createElement('a'); pj.href = 'Projects.html'; pj.textContent = '관리';
       if (/Projects\.html$/.test(location.pathname)) pj.setAttribute('aria-current', 'page');
-      var after = nav.querySelector('a[href="Figma_Workbench.html"]'); nav.insertBefore(pj, after ? after.nextSibling : nav.querySelector('.appnav-sp'));
+      var after = nav.querySelector('a[href="Prototypes.html"]') || nav.querySelector('a[href="Figma_Workbench.html"]'); nav.insertBefore(pj, after ? after.nextSibling : nav.querySelector('.appnav-sp'));   // 프로토타입 다음(2026-12-16)
     }
     var right = nav.querySelector('.appnav-right');
     if (right && ro) {

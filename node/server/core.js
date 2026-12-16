@@ -130,7 +130,7 @@ const MENUS = [
   { key: 'guide', label: 'UX 문서', pages: ['Common_UX_Guide.html', 'UX_Guide.html'], write: '새 가이드 · 정의서 만들기, 항목 수정 요청, 연관 항목 찾기 · 반영 요청' },
   { key: 'workbench', label: 'Figma Workbench', pages: ['Figma_Workbench.html'], write: '수정 요청 등록 · 답하기 · 다시 진행, 캡처 · 목록 요청, 프로젝트 추가 · 작업 페이지 바꾸기' },
   // 프로젝트(2026-12-16): 팀 관리자(teams.json의 팀 managers)만 보는 메뉴 - 계정 관리의 메뉴 권한으로 고르지 않는다(managed)
-  { key: 'projects', label: '프로젝트', pages: ['Projects.html'], managed: true },
+  { key: 'projects', label: '관리', pages: ['Projects.html'], managed: true },
   { key: 'history', label: '변경 이력', pages: ['Change_History.html'], write: '보류 요청 다시 진행, Claude 질문에 답하기' },
   { key: 'usage', label: '사용량 통계', pages: ['Usage_Stats.html'] },
   { key: 'proto', label: '프로토타입', pages: ['Prototypes.html', 'Prototype.html'], write: '만들기 · 수정 요청, Figma 맞추기, 지우기' },

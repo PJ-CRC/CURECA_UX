@@ -375,7 +375,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
   function mgHtml(t){
     var cur = [].concat(t.managers || []).map(function(x){ return String(x).toLowerCase(); });
     var people = ITEMS.filter(function(a){ return !a.admin && ([].concat(a.teams || []).indexOf(t.id) >= 0 || cur.indexOf(String(a.id).toLowerCase()) >= 0); });
-    return '<div class="mg-box"><p class="mg-h">팀 관리자<span>체크한 사람은 「프로젝트」 메뉴에서 이 팀 프로젝트 전체를 봅니다</span></p>' +
+    return '<div class="mg-box"><p class="mg-h">팀 관리자<span>체크한 사람은 「관리」 메뉴에서 이 팀 프로젝트 전체를 봅니다</span></p>' +
       (people.length ? '<div class="mg-list">' + people.map(function(a){ var id = String(a.id).toLowerCase();
         return '<label><input type="checkbox" class="mg-one" value="' + esc(id) + '"' + (cur.indexOf(id) >= 0 ? ' checked' : '') + '>' + esc(a.name || a.id) + '</label>'; }).join('') + '</div>'
         : '<p class="tp-meta">이 팀 계정이 없습니다. 계정 탭에서 소속 팀을 먼저 정하세요.</p>') +
