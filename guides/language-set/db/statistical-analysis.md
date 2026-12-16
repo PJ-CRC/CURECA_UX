@@ -102,9 +102,9 @@
 | LID-EVT-053 | ref | 사용 | 법인 검토 완료 | T/L | txt | Universal PCR | - | - | - | - | - | - | LID-COM-TRM-014 | Module 이름 (Case 조각) | Statistical Analysis | TI-STA-08-01 / TI-STA-05-01 |
 | LID-EVT-058 | ref | 사용 | 법인 검토 완료 | T | txt | M9600 | - | - | - | - | - | - | LID-COM-TRM-026 | Unit · Device 이름 (Case 조각) | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 |
 | LID-EVT-059 | ref | 사용 | 법인 검토 완료 | T | txt | STARlet | - | - | - | - | - | - | LID-COM-TRM-027 | Unit · Device 이름 (Case 조각) | Statistical Analysis | TI-STA-05-01 |
-| LID-INS-058 | ref | 사용 | 법인 검토 완료 | T | txt | Sealer |  | - | - | - | - | - | LID-COM-TRM-028 | Unit · Device 이름 (Case 조각) | Statistical Analysis | TI-STA-05-01 |
+| LID-INS-058 | ref | 사용 | 법인 검토 완료 | T | txt | Sealer | - | - | - | - | - | - | LID-COM-TRM-028 | Unit · Device 이름 (Case 조각) | Statistical Analysis | TI-STA-05-01 |
 | LID-EVT-060 | ref | 사용 | 법인 검토 완료 | T | txt | CFX96 | - | - | - | - | - | - | LID-COM-TRM-029 | Unit · Device 이름 (Case 조각) | Statistical Analysis | TI-STA-05-01 |
-| LID-IVT-130 | ref | 사용 | AI 번역 | T/L | txt | {n} ea |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Statistical Analysis | TI-STA-07-01 |
+| LID-IVT-130 | ref | 사용 | AI 번역 | T/L | txt | {n} ea | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Statistical Analysis | TI-STA-07-01 |
 | LID-IVT-099 | ref | 사용 | 법인 검토 완료 | T/L | txt | Anyplex™ II STI-12 Detection | - | - | - | - | - | - | LID-COM-TRM-101 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
 | LID-SPT-024 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample Preparation | - | - | - | - | - | - | LID-COM-TRM-001 | 검사 단계명 | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
 | LID-IVT-080 | ref | 사용 | 법인 검토 완료 | T/L | txt | LB Tub (Prep) | - | - | - | - | - | - | LID-COM-TRM-108 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
@@ -135,7 +135,7 @@
 | LID-IVT-096 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ Respiratory Panel 1 | - | - | - | - | - | - | LID-COM-TRM-092 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
 | LID-IVT-097 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ Respiratory Panel 2 | - | - | - | - | - | - | LID-COM-TRM-093 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
 | LID-IVT-098 | ref | 사용 | 법인 검토 완료 | T/L | txt | Allplex™ Respiratory Panel 3 | - | - | - | - | - | - | LID-COM-TRM-094 | 화면 표기 글자 (공통 참조) | Statistical Analysis | TI-STA-07-01 |
-| LID-STA-068 |  | 사용 | AI 번역 | T | txt | {n} sets ({m} ea) |  | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
+| LID-STA-068 |  | 사용 | AI 번역 | T | txt | {n} sets ({m} ea) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 |
 | LID-STA-069 |  | 사용 | AI 번역 | T | txt | Unit : %, count |  | Einheit: %, Anzahl | Unidade: %, contagem | Unidad: %, recuento | Unità: %, conteggio | Unité : %, nombre |  | 단위 | Statistical Analysis | TI-STA-02-02 |
 | LID-STA-070 |  | 삭제 | AI 번역 | T | title | Key Metrics |  | Kennzahlen | Métricas Principais | Métricas Clave | Metriche Chiave | Indicateurs clés |  | Filter Options 위 지표 영역 타이틀 · 2026-12-14 삭제 (UI에 영역 타이틀 · 레이블 없음, UI 기준) | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |
 | LID-STA-071 |  | 삭제 | AI 번역 | T | title | Filter Options |  | Filteroptionen | Opções de Filtro | Opciones de Filtro | Opzioni Filtro | Options de filtre |  | 필터 영역 타이틀 · 2026-12-14 삭제 (UI에 영역 타이틀 · 레이블 없음, UI 기준) | Statistical Analysis | TI-STA-01-01 / TI-STA-01-02 / TI-STA-02-01 / TI-STA-02-02 / TI-STA-03-01 / TI-STA-03-02 / TI-STA-04-01 / TI-STA-04-02 |

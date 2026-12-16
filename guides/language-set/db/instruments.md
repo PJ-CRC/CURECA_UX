@@ -99,8 +99,8 @@
 | LID-IVT-069 | ref | 사용 | 법인 검토 완료 | T/L | txt | Tip Waste Bin (Upper) | - | - | - | - | - | - | LID-COM-TRM-048 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-IVT-116 | ref | 사용 | 법인 검토 완료 | T/L | txt | Liquid Waste Bottle (Upper) | - | - | - | - | - | - | LID-COM-TRM-052 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-IVT-117 | ref | 사용 | 법인 검토 완료 | T/L | txt | Liquid Waste Bottle (Lower) | - | - | - | - | - | - | LID-COM-TRM-053 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
-| LID-IVT-147 | ref | 사용 | AI 번역 | T/L | txt | Waste Bin (Upper) |  | - | - | - | - | - |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
-| LID-IVT-148 | ref | 사용 | AI 번역 | T/L | txt | Waste Bin (Lower) |  | - | - | - | - | - |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-IVT-147 | ref | 사용 | AI 번역 | T/L | txt | Waste Bin (Upper) | - | - | - | - | - | - |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-IVT-148 | ref | 사용 | AI 번역 | T/L | txt | Waste Bin (Lower) | - | - | - | - | - | - |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-STA-057 | ref | 사용 | AI 번역 | T/L | txt | Sample Aliquoting (Upper) | - | - | - | - | - | - | LID-COM-TRM-024 |  | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-STA-058 | ref | 사용 | AI 번역 | T/L | txt | Sample Aliquoting (Lower) | - | - | - | - | - | - | LID-COM-TRM-025 |  | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-STA-059 | ref | 사용 | AI 번역 | T/L | txt | Sample Processing (Lower) | - | - | - | - | - | - | LID-COM-TRM-023 |  | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
@@ -110,14 +110,14 @@
 | LID-INF-010 | ref | 사용 | AI 번역 | T/L | txt | Y | - | - | - | - | - | - | LID-COM-SCD-052 |  | Instrument | TI-INS-02-01-P / LI-INS-02-01-P |
 | LID-INF-011 | ref | 사용 | AI 번역 | L | txt | N | - | - | - | - | - | - | LID-COM-SCD-053 |  | Instrument | LI-INS-02-01-P |
 | LID-IVT-010 | ref | 사용 | 법인 검토 완료 | T/L | title | Waste Bin/Bottle Status | Waste Bin/Bottle 상태 | Waste Bin/Bottle-Status | Estado do Waste Bin/Bottle | Estado del Waste Bin/Bottle | Stato Waste Bin/Bottle | État du Waste Bin/Bottle |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
-| LID-INS-055 |  | 사용 | 법인 검토 완료 | T/L | txt | Tip Waste Bin (Lower) |  | - | - | - | - | - | LID-COM-TRM-049 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
-| LID-INS-056 |  | 사용 | 법인 검토 완료 | T/L | txt | Film Waste Bin (Upper) |  | - | - | - | - | - | LID-COM-TRM-050 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
-| LID-INS-057 |  | 사용 | 법인 검토 완료 | T/L | txt | Film Waste Bin (Lower) |  | - | - | - | - | - | LID-COM-TRM-051 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
-| LID-INS-058 |  | 사용 | 법인 검토 완료 | T | txt | Sealer |  | - | - | - | - | - | LID-COM-TRM-028 |  | Instrument | TI-INS-02-01-P |
+| LID-INS-055 |  | 사용 | 법인 검토 완료 | T/L | txt | Tip Waste Bin (Lower) | - | - | - | - | - | - | LID-COM-TRM-049 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-INS-056 |  | 사용 | 법인 검토 완료 | T/L | txt | Film Waste Bin (Upper) | - | - | - | - | - | - | LID-COM-TRM-050 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-INS-057 |  | 사용 | 법인 검토 완료 | T/L | txt | Film Waste Bin (Lower) | - | - | - | - | - | - | LID-COM-TRM-051 |  | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-INS-058 |  | 사용 | 법인 검토 완료 | T | txt | Sealer | - | - | - | - | - | - | LID-COM-TRM-028 |  | Instrument | TI-INS-02-01-P |
 | LID-INS-059 |  | 사용 | AI 번역 | L | txt | Unlock the door? |  | Door entsperren? | Destravar a door? | ¿Desbloquear la door? | Sbloccare la door? | Déverrouiller la door ? |  |  | Instrument | LI-INS-01-P |
 | LID-INS-060 |  | 삭제 | AI 번역 | T/L | btn | View All |  | Alle anzeigen | Ver tudo | Ver todo | Visualizza tutto | Tout afficher |  | UI 기준 버튼 대신 + 아이콘 | Instrument | TI-INS-01-T / LI-INS-01-T |
-| LID-INS-061 |  | 사용 | AI 번역 | L | txt | Door (Left) |  | - | - | - | - | - | LID-COM-TRM-229 | 디바이스 Door | Instrument | LI-INS-01-P |
-| LID-INS-062 |  | 사용 | AI 번역 | L | txt | Door (Right) |  | - | - | - | - | - | LID-COM-TRM-230 | 디바이스 Door | Instrument | LI-INS-01-P |
+| LID-INS-061 |  | 사용 | AI 번역 | L | txt | Door (Left) | - | - | - | - | - | - | LID-COM-TRM-229 | 디바이스 Door | Instrument | LI-INS-01-P |
+| LID-INS-062 |  | 사용 | AI 번역 | L | txt | Door (Right) | - | - | - | - | - | - | LID-COM-TRM-230 | 디바이스 Door | Instrument | LI-INS-01-P |
 | LID-INS-063 |  | 삭제 | AI 번역 | T/L | txt | Lock Status |  | Sperrstatus | Estado de Bloqueio | Estado de Bloqueo | Stato Blocco | État de verrouillage |  | Door 표 머리글 (UI 기준 머리글 없음) | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-064 |  | 사용 | AI 번역 | T/L | txt | Current Temp. |  | Aktuelle Temp. | Temp. Atual | Temp. Actual | Temp. Attuale | Temp. actuelle |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-065 |  | 사용 | AI 번역 | L | txt | Please close the door. |  | Bitte schließen Sie die Door. | Feche a door. | Cierre la door. | Chiudi la door. | Veuillez fermer la door. |  |  | Instrument | LI-INS-01-P |

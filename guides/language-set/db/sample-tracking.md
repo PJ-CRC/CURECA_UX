@@ -163,7 +163,7 @@
 | LID-STN-476 | ref | 사용 | 법인 검토 완료 | T/L | noun | Semen | - | - | - | - | - | - | LID-COM-TRM-077 | 화면 2 (Sample Type 목록) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
 | LID-EVT-058 | ref | 사용 | 법인 검토 완료 | T/L | txt | M9600 | - | - | - | - | - | - | LID-COM-TRM-026 | A 미번역 유닛 - 디바이스 | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 |
 | LID-EVT-059 | ref | 사용 | 법인 검토 완료 | T/L | txt | STARlet | - | - | - | - | - | - | LID-COM-TRM-027 | A 미번역 유닛 - 디바이스 | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 |
-| LID-INS-058 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sealer |  | - | - | - | - | - | LID-COM-TRM-028 |  | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 |
+| LID-INS-058 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sealer | - | - | - | - | - | - | LID-COM-TRM-028 |  | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 |
 | LID-EVT-053 | ref | 사용 | 법인 검토 완료 | T/L | txt | Universal PCR | - | - | - | - | - | - | LID-COM-TRM-014 | A 미번역 모듈명 | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 / TI-SPT-03-01 / LI-SPT-03-01 |
 | LID-EVT-060 | ref | 사용 | 법인 검토 완료 | T/L | txt | CFX96 | - | - | - | - | - | - | LID-COM-TRM-029 | A 미번역 유닛 - 디바이스 | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 / TI-SPT-03-01 / LI-SPT-03-01 |
 | LID-EVT-056 | ref | 사용 | 법인 검토 완료 | T/L | txt | Trolley | - | - | - | - | - | - | LID-COM-TRM-021 | A 미번역 유닛 | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 |
@@ -185,26 +185,26 @@
 | LID-SPT-054 |  | 사용 | 법인 검토 완료 | T/L | txt | GI-P | - | - | - | - | - | - | LID-COM-TRM-061 | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-01-01 / LI-SPT-01-01 |
 | LID-SPT-055 |  | 사용 | 법인 검토 완료 | T/L | txt | Allplex HPV28 | - | - | - | - | - | - | LID-COM-TRM-062 | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-01-01 / LI-SPT-01-01 |
 | LID-SPT-056 |  | 사용 | 법인 검토 완료 | T/L | txt | STI-12 | - | - | - | - | - | - | LID-COM-TRM-063 | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-01-01 / LI-SPT-01-01 |
-| LID-SPT-057 |  | 사용 | AI 번역 | T/L | txt | SARS2 |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-058 |  | 사용 | AI 번역 | T/L | txt | SC2FabR |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-059 |  | 사용 | AI 번역 | T/L | txt | RVM |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-060 |  | 사용 | AI 번역 | T/L | txt | GI-H1 |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-061 |  | 사용 | AI 번역 | T/L | txt | GI-B1P |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-062 |  | 사용 | AI 번역 | T/L | txt | GI-EB |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-063 |  | 사용 | AI 번역 | T/L | txt | H.ClariR |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-064 |  | 사용 | AI 번역 | T/L | txt | Allplex HPV HR |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-065 |  | 사용 | AI 번역 | T/L | txt | Anyplex II HPV HR |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-066 |  | 사용 | AI 번역 | T/L | txt | STI-EA |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-067 |  | 사용 | AI 번역 | T/L | txt | CA |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-068 |  | 사용 | AI 번역 | T/L | txt | GU |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-069 |  | 사용 | AI 번역 | T/L | txt | VS |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-070 |  | 사용 | AI 번역 | T/L | txt | CGMT |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-071 |  | 사용 | AI 번역 | T/L | txt | NGDR |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-072 |  | 사용 | AI 번역 | T/L | txt | M.AziR |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-073 |  | 사용 | AI 번역 | T/L | txt | M.MoxiR |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-074 |  | 사용 | AI 번역 | T/L | txt | BV plus |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-075 |  | 사용 | AI 번역 | T/L | txt | STI-EAQ |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
-| LID-SPT-076 |  | 사용 | AI 번역 | T/L | txt | STI-7e |  | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-057 |  | 사용 | AI 번역 | T/L | txt | SARS2 | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-058 |  | 사용 | AI 번역 | T/L | txt | SC2FabR | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-059 |  | 사용 | AI 번역 | T/L | txt | RVM | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-060 |  | 사용 | AI 번역 | T/L | txt | GI-H1 | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-061 |  | 사용 | AI 번역 | T/L | txt | GI-B1P | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-062 |  | 사용 | AI 번역 | T/L | txt | GI-EB | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-063 |  | 사용 | AI 번역 | T/L | txt | H.ClariR | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-064 |  | 사용 | AI 번역 | T/L | txt | Allplex HPV HR | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-065 |  | 사용 | AI 번역 | T/L | txt | Anyplex II HPV HR | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-066 |  | 사용 | AI 번역 | T/L | txt | STI-EA | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-067 |  | 사용 | AI 번역 | T/L | txt | CA | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-068 |  | 사용 | AI 번역 | T/L | txt | GU | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-069 |  | 사용 | AI 번역 | T/L | txt | VS | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-070 |  | 사용 | AI 번역 | T/L | txt | CGMT | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-071 |  | 사용 | AI 번역 | T/L | txt | NGDR | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-072 |  | 사용 | AI 번역 | T/L | txt | M.AziR | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-073 |  | 사용 | AI 번역 | T/L | txt | M.MoxiR | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-074 |  | 사용 | AI 번역 | T/L | txt | BV plus | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-075 |  | 사용 | AI 번역 | T/L | txt | STI-EAQ | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
+| LID-SPT-076 |  | 사용 | AI 번역 | T/L | txt | STI-7e | - | - | - | - | - | - |  | 검사 항목 이름 (Product) | Sample Tracking | TI-SPT-01 / LI-SPT-01 |
 | LID-IVT-096 | ref | 사용 | 법인 검토 완료 | T | txt | Allplex™ Respiratory Panel 1 | - | - | - | - | - | - | LID-COM-TRM-092 | 화면 표기 글자 (공통 참조) | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 |
 | LID-IVT-097 | ref | 사용 | 법인 검토 완료 | T | txt | Allplex™ Respiratory Panel 2 | - | - | - | - | - | - | LID-COM-TRM-093 | 화면 표기 글자 (공통 참조) | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 |
 | LID-IVT-098 | ref | 사용 | 법인 검토 완료 | T | txt | Allplex™ Respiratory Panel 3 | - | - | - | - | - | - | LID-COM-TRM-094 | 화면 표기 글자 (공통 참조) | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 |

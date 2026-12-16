@@ -34,13 +34,13 @@
 | LID-CPW-004 |  | 사용 | 법인 검토 완료 | T/L | txt | The current password you entered is incorrect. | 입력한 현재 비밀번호가 올바르지 않습니다. | Das eingegebene Passwort ist falsch. | A senha atual inserida está incorreta. | La contraseña actual introducida es incorrecta. | La password attuale inserita non è corretta. | Le mot de passe actuel saisi est incorrect. |  | 현재 비밀번호 불일치 문구 | Profile | TI-CPW-02-P/Case / LI-CPW-02-P/Case |
 | LID-LOG-019 | ref | 사용 | 법인 검토 완료 | T/L | txt | Only 8-64 characters with English letters, numbers, and special characters (!@#$%^&*()_-+={}[]:;"'<>,.?/) are allowed. |  | Nur 8–64 Zeichen mit englischen Buchstaben, Zahlen und Sonderzeichen (!@#$%^&*()_-+={}[]:;"'<>,.?/) zulässig. | Somente 8–64 carateres com letras do alfabeto inglês, números e carateres especiais (!@#$%^&*()_-+={}[]:;"'<>,.?/) são permitidos. | Solo se permiten 8–64 caracteres con letras del alfabeto inglés, números y caracteres especiales (!@#$%^&*()_-+={}[]:;"'<>,.?/). | Sono consentiti solo 8–64 caratteri con lettere dell'alfabeto inglese, numeri e caratteri speciali (!@#$%^&*()_-+={}[]:;"'<>,.?/). | Le mot de passe doit comporter entre 8 et 64 caractères et ne contenir que des lettres de l’alphabet anglais, des chiffres et des caractères spéciaux (!@#$%^&*()_-+={}[]:;"'<>,.?/). |  | 비밀번호 규칙 오류 문구 | Profile | TI-CPW-02-P/Case / LI-CPW-02-P/Case |
 | LID-LOG-022 | ref | 사용 | 법인 검토 완료 | T/L | txt | Passwords do not match. | 비밀번호가 일치하지 않습니다. | Passwörter stimmen nicht überein. | As senhas não coincidem. | Las contraseñas no coinciden. | Le password non coincidono. | Les mots de passe ne correspondent pas. |  | 새 비밀번호 불일치 문구 | Profile | TI-CPW-02-P/Case / LI-CPW-02-P/Case |
-| LID-STN-443 | ref | 사용 | AI 번역 | T | txt | Deutsch |  | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
+| LID-STN-443 | ref | 사용 | AI 번역 | T | txt | Deutsch | - | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
 | LID-STN-171 | ref | 사용 | 법인 검토 완료 | T | txt | English | 영어 | Englisch | Inglês | Inglés | Inglese | Anglais |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
-| LID-STN-444 | ref | 사용 | AI 번역 | T | txt | Español |  | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
-| LID-STN-445 | ref | 사용 | AI 번역 | T | txt | Français |  | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
-| LID-STN-446 | ref | 사용 | AI 번역 | T | txt | Italiano |  | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
-| LID-STN-447 | ref | 사용 | AI 번역 | T | txt | Português |  | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
-| LID-STN-448 | ref | 사용 | AI 번역 | T | txt | 한국어 |  | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
+| LID-STN-444 | ref | 사용 | AI 번역 | T | txt | Español | - | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
+| LID-STN-445 | ref | 사용 | AI 번역 | T | txt | Français | - | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
+| LID-STN-446 | ref | 사용 | AI 번역 | T | txt | Italiano | - | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
+| LID-STN-447 | ref | 사용 | AI 번역 | T | txt | Português | - | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
+| LID-STN-448 | ref | 사용 | AI 번역 | T | txt | 한국어 | - | - | - | - | - | - |  | General 탭 Language 옵션 값 | Profile | TI-CPW-01-P |
 | LID-STN-070 | ref | 삭제 | 법인 검토 완료 | T | txt | On | 켜짐 | Ein | Ligado | Encendido | On | Activé | LID-COM-TRM-215 | General 탭 Event Notifications 옵션 값 | Profile | TI-CPW-01-P |
 | LID-STN-071 | ref | 삭제 | 법인 검토 완료 | T | txt | Off | 꺼짐 | Aus | Desligado | Apagado | Off | Désactivé | LID-COM-TRM-216 | General 탭 Event Notifications 옵션 값 | Profile | TI-CPW-01-P |
 

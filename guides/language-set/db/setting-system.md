@@ -48,12 +48,12 @@
 | LID-STN-191 |  | 삭제 | 법인 검토 완료 | T | txt | Please wait a moment. |  | Bitte einen Moment warten. | Aguarde um momento. | Espere un momento. | Attendere un momento. | Veuillez patienter un instant. |  | 복구 진행 안내 빠짐 | System Setting | TI-STN-02 |
 | LID-STN-192 |  | 삭제 | 법인 검토 완료 | T | txt | Restore completed successfully. |  | Wiederherstellung erfolgreich abgeschlossen. | Restauro concluído com sucesso. | Restauración completada con éxito. | Ripristino completato con successo. | Restauration terminée avec succès. |  | 복구 완료 안내 빠짐 | System Setting | TI-STN-02 |
 | LID-STN-442 |  | 사용 | AI 번역 | L | txt | Enter or select a folder path |  | Ordnerpfad eingeben oder auswählen | Introduza ou selecione o caminho da pasta | Introduzca o seleccione la ruta de la carpeta | Inserisci o seleziona il percorso della cartella | Saisissez ou sélectionnez le chemin du dossier |  | Path Placeholder | System Setting | LI-STN-02 |
-| LID-STN-443 |  | 사용 | AI 번역 | L | txt | Deutsch |  | - | - | - | - | - |  | Language 옵션 값 (언어 이름, 영어 그대로) | System Setting | LI-STN-02 |
-| LID-STN-444 |  | 사용 | AI 번역 | L | txt | Español |  | - | - | - | - | - |  | Language 옵션 값 (언어 이름, 영어 그대로) | System Setting | LI-STN-02 |
-| LID-STN-445 |  | 사용 | AI 번역 | L | txt | Français |  | - | - | - | - | - |  | Language 옵션 값 (언어 이름, 영어 그대로) | System Setting | LI-STN-02 |
-| LID-STN-446 |  | 사용 | AI 번역 | L | txt | Italiano |  | - | - | - | - | - |  | Language 옵션 값 (언어 이름, 영어 그대로) | System Setting | LI-STN-02 |
-| LID-STN-447 |  | 사용 | AI 번역 | L | txt | Português |  | - | - | - | - | - |  | Language 옵션 값 (언어 이름, 영어 그대로) | System Setting | LI-STN-02 |
-| LID-STN-448 |  | 사용 | AI 번역 | L | txt | 한국어 |  | - | - | - | - | - |  | Language 옵션 값 (언어 이름, 영어 그대로) | System Setting | LI-STN-02 |
+| LID-STN-443 |  | 사용 | AI 번역 | L | txt | Deutsch | - | - | - | - | - | - |  | Language 옵션 값 (언어 이름, 영어 그대로) | System Setting | LI-STN-02 |
+| LID-STN-444 |  | 사용 | AI 번역 | L | txt | Español | - | - | - | - | - | - |  | Language 옵션 값 (언어 이름, 영어 그대로) | System Setting | LI-STN-02 |
+| LID-STN-445 |  | 사용 | AI 번역 | L | txt | Français | - | - | - | - | - | - |  | Language 옵션 값 (언어 이름, 영어 그대로) | System Setting | LI-STN-02 |
+| LID-STN-446 |  | 사용 | AI 번역 | L | txt | Italiano | - | - | - | - | - | - |  | Language 옵션 값 (언어 이름, 영어 그대로) | System Setting | LI-STN-02 |
+| LID-STN-447 |  | 사용 | AI 번역 | L | txt | Português | - | - | - | - | - | - |  | Language 옵션 값 (언어 이름, 영어 그대로) | System Setting | LI-STN-02 |
+| LID-STN-448 |  | 사용 | AI 번역 | L | txt | 한국어 | - | - | - | - | - | - |  | Language 옵션 값 (언어 이름, 영어 그대로) | System Setting | LI-STN-02 |
 | LID-STN-449 |  | 사용 | AI 번역 | L | txt | Restart to apply the language? |  | Neu starten, um die Sprache anzuwenden? | Reiniciar para aplicar o idioma? | ¿Reiniciar para aplicar el idioma? | Riavviare per applicare la lingua? | Redémarrer pour appliquer la langue ? |  | Confirm_032 제목 | System Setting | LI-STN-02 |
 | LID-STN-450 |  | 사용 | AI 번역 | L | txt | The new language will be applied after L-IOS restarts. You can restart now or later. |  | Die neue Sprache wird nach dem Neustart von L-IOS übernommen. Sie können jetzt oder später neu starten. | O novo idioma será aplicado após o reinício do L-IOS. Pode reiniciar agora ou mais tarde. | El nuevo idioma se aplicará después de reiniciar L-IOS. Puede reiniciar ahora o más tarde. | La nuova lingua verrà applicata dopo il riavvio di L-IOS. Puoi riavviare ora o più tardi. | La nouvelle langue sera appliquée après le redémarrage de L-IOS. Vous pouvez redémarrer maintenant ou plus tard. |  | Confirm_032 부제 | System Setting | LI-STN-02 |
 | LID-STN-451 |  | 사용 | AI 번역 | L | btn | Later |  | Später | Mais tarde | Más tarde | Più tardi | Plus tard |  | Confirm_032 버튼 | System Setting | LI-STN-02 |

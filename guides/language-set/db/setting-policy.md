@@ -94,11 +94,11 @@
 | LID-EVT-051 | ref | 사용 | 법인 검토 완료 | T/L | txt | High-throughput Extraction | - | - | - | - | - | - | LID-COM-TRM-009 | A 미번역 모듈명 | Policy Setting | TI-STN-01-02 / LI-STN-01-02 / TI-STN-01-04 / LI-STN-01-04 |
 | LID-EVT-052 | ref | 사용 | 법인 검토 완료 | T/L | txt | Flexible Extraction | - | - | - | - | - | - | LID-COM-TRM-011 | A 미번역 모듈명 | Policy Setting | TI-STN-01-02 / LI-STN-01-02 / TI-STN-01-04 / LI-STN-01-04 |
 | LID-INF-031 | ref | 삭제 | AI 번역 | T | txt | Total TAT (Turnaround Time) |  | Gesamt-TAT (Bearbeitungszeit) | TAT Total (Tempo de Resposta) | TAT Total (Tiempo de Respuesta) | TAT Totale (Tempo di Risposta) | TAT total (délai d'exécution) |  | 리포트 항목 | Policy Setting |  |
-| LID-STN-484 |  | 사용 | 법인 검토 완료 | T/L | txt | 96-DWP |  | - | - | - | - | - | LID-COM-TRM-082 | 소모품 정보 | Policy Setting | TI-STN-01 / LI-STN-01 |
-| LID-STN-485 |  | 사용 | AI 번역 | T | txt | USD |  | - | - | - | - | - |  | 통화 코드 | Policy Setting | TI-STN-01-01 |
-| LID-STN-486 |  | 사용 | AI 번역 | T | txt | KRW |  | - | - | - | - | - |  | 통화 코드 | Policy Setting | TI-STN-01-01 |
-| LID-STN-487 |  | 사용 | AI 번역 | T | txt | EUR |  | - | - | - | - | - |  | 통화 코드 | Policy Setting | TI-STN-01-01 |
-| LID-STN-488 |  | 사용 | AI 번역 | T | txt | GBP |  | - | - | - | - | - |  | 통화 코드 | Policy Setting | TI-STN-01-01 |
+| LID-STN-484 |  | 사용 | 법인 검토 완료 | T/L | txt | 96-DWP | - | - | - | - | - | - | LID-COM-TRM-082 | 소모품 정보 | Policy Setting | TI-STN-01 / LI-STN-01 |
+| LID-STN-485 |  | 사용 | AI 번역 | T | txt | USD | - | - | - | - | - | - |  | 통화 코드 | Policy Setting | TI-STN-01-01 |
+| LID-STN-486 |  | 사용 | AI 번역 | T | txt | KRW | - | - | - | - | - | - |  | 통화 코드 | Policy Setting | TI-STN-01-01 |
+| LID-STN-487 |  | 사용 | AI 번역 | T | txt | EUR | - | - | - | - | - | - |  | 통화 코드 | Policy Setting | TI-STN-01-01 |
+| LID-STN-488 |  | 사용 | AI 번역 | T | txt | GBP | - | - | - | - | - | - |  | 통화 코드 | Policy Setting | TI-STN-01-01 |
 | LID-STN-489 |  | 삭제 | AI 번역 | T/L | title | Extraction Module Availability |  | Verfügbarkeit des Extraktionsmoduls | Disponibilidade do Módulo de Extração | Disponibilidad del Módulo de Extracción | Disponibilità Modulo Estrazione | Disponibilité du module d'extraction |  | 표 타이틀 | Policy Setting |  |
 
 ## 변경 이력

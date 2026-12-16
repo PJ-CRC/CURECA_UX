@@ -90,7 +90,7 @@
 | LID-IVT-062 | ref | 사용 | 법인 검토 완료 | T/L | txt | WB3 Tub | - | - | - | - | - | - | LID-COM-TRM-119 | 화면 표기 글자 (공통 참조) | Dashboard | TI-DAS / LI-DAS |
 | LID-IVT-063 | ref | 사용 | 법인 검토 완료 | T/L | txt | EB Tub | - | - | - | - | - | - | LID-COM-TRM-120 | 화면 표기 글자 (공통 참조) | Dashboard | TI-DAS / LI-DAS |
 | LID-IVT-120 | ref | 사용 | 법인 검토 완료 | T/L | txt | Cold Storage | - | - | - | - | - | - | LID-COM-TRM-043 | 화면 표기 글자 (공통 참조) | Dashboard | TI-DAS / LI-DAS |
-| LID-IVT-122 | ref | 사용 | AI 번역 | T/L | txt | DWP Waste Bin |  | - | - | - | - | - |  | Unit 이름 | Dashboard | TI-DAS / LI-DAS |
+| LID-IVT-122 | ref | 사용 | AI 번역 | T/L | txt | DWP Waste Bin | - | - | - | - | - | - |  | Unit 이름 | Dashboard | TI-DAS / LI-DAS |
 | LID-DAS-044 |  | 사용 | AI 번역 | L | alt-txt | Initialization in Progress |  | Initialisierung läuft | Inicialização em Andamento | Inicialización en Curso | Inizializzazione in Corso | Initialisation en cours |  | 초기화 진행 Popup (케이스 Case 2-1) | Dashboard | LI-DAS |
 | LID-DAS-045 |  | 사용 | AI 번역 | L | alt-txt | Please wait while the system is being initialized. |  | Bitte warten, während das System initialisiert wird. | Aguarde enquanto o sistema é inicializado. | Espere mientras se inicializa el sistema. | Attendere durante l'inizializzazione del sistema. | Veuillez patienter pendant l'initialisation du système. |  | 초기화 진행 Popup (케이스 Case 2-1) | Dashboard | LI-DAS |
 | LID-DAS-046 |  | 사용 | AI 번역 | L | alt-txt | Run(Test) Is Being Stopped |  | Run(Test) wird gestoppt | Run(Test) está sendo interrompido | Run(Prueba) se está deteniendo | Run(Test) in fase di arresto | Le Run (Test) est en cours d'arrêt |  | Stop 진행 Popup (케이스 Case 2-2) | Dashboard | LI-DAS |

@@ -115,15 +115,15 @@
 | LID-STA-057 | ref | 사용 | AI 번역 | T | txt | Sample Aliquoting (Upper) | - | - | - | - | - | - | LID-COM-TRM-024 | Unit 범례 값 | Information | TI-INF-03-02 |
 | LID-STA-058 | ref | 사용 | AI 번역 | T | txt | Sample Aliquoting (Lower) | - | - | - | - | - | - | LID-COM-TRM-025 | Unit 범례 값 | Information | TI-INF-03-02 |
 | LID-EVT-058 | ref | 사용 | 법인 검토 완료 | T | txt | M9600 | - | - | - | - | - | - | LID-COM-TRM-026 | A 미번역 유닛 - 디바이스 | Information | TI-INF-03-02 |
-| LID-INS-058 | ref | 사용 | 법인 검토 완료 | T | txt | Sealer |  | - | - | - | - | - | LID-COM-TRM-028 |  | Information | TI-INF-03-02 |
-| LID-INF-050 |  | 사용 | AI 번역 | T | txt | L-IOS |  | - | - | - | - | - | LID-COM-MEN-044 | SW 버전 이름 (시스템 구분) | Information | TI-INF-03-02 |
-| LID-INF-051 |  | 사용 | AI 번역 | T | txt | SG Viewer |  | - | - | - | - | - |  | SW 버전 이름 | Information | TI-INF-03-02 |
-| LID-INF-052 |  | 사용 | AI 번역 | T | txt | GI |  | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
-| LID-INF-053 |  | 사용 | AI 번역 | T | txt | HPV |  | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
-| LID-INF-054 |  | 사용 | AI 번역 | T | txt | RP |  | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
-| LID-INF-055 |  | 사용 | AI 번역 | T | txt | RTI |  | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
-| LID-INF-056 |  | 사용 | AI 번역 | T | txt | GI-V, GI-B1, GI-B2, GI-P |  | - | - | - | - | - |  | 품목 이름 | Information | TI-INF-03-02 |
-| LID-INF-057 |  | 사용 | AI 번역 | T | txt | RP1, RP2, RP3, PB |  | - | - | - | - | - |  | 품목 이름 | Information | TI-INF-03-02 |
+| LID-INS-058 | ref | 사용 | 법인 검토 완료 | T | txt | Sealer | - | - | - | - | - | - | LID-COM-TRM-028 |  | Information | TI-INF-03-02 |
+| LID-INF-050 |  | 사용 | AI 번역 | T | txt | L-IOS | - | - | - | - | - | - | LID-COM-MEN-044 | SW 버전 이름 (시스템 구분) | Information | TI-INF-03-02 |
+| LID-INF-051 |  | 사용 | AI 번역 | T | txt | SG Viewer | - | - | - | - | - | - |  | SW 버전 이름 | Information | TI-INF-03-02 |
+| LID-INF-052 |  | 사용 | AI 번역 | T | txt | GI | - | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
+| LID-INF-053 |  | 사용 | AI 번역 | T | txt | HPV | - | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
+| LID-INF-054 |  | 사용 | AI 번역 | T | txt | RP | - | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
+| LID-INF-055 |  | 사용 | AI 번역 | T | txt | RTI | - | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
+| LID-INF-056 |  | 사용 | AI 번역 | T | txt | GI-V, GI-B1, GI-B2, GI-P | - | - | - | - | - | - |  | 품목 이름 | Information | TI-INF-03-02 |
+| LID-INF-057 |  | 사용 | AI 번역 | T | txt | RP1, RP2, RP3, PB | - | - | - | - | - | - |  | 품목 이름 | Information | TI-INF-03-02 |
 | LID-INF-058 |  | 사용 | AI 번역 | T | txt | Pick Up Fail |  | Aufnahme fehlgeschlagen | Falha na coleta | Fallo de recogida | Prelievo non riuscito | Échec de la prise |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
 | LID-INF-059 |  | 사용 | AI 번역 | T | txt | Open the door |  | Öffnen Sie die Tür | Abra a porta | Abra la puerta | Aprire lo sportello | Ouvrez la porte |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
 | LID-INF-060 |  | 사용 | AI 번역 | T | btn | Filters | 필터 | Filter | Filtros | Filtros | Filtri | Filtres |  | 1280 목록 필터 버튼 (검색 조건 열고 닫기, Dropdown/Filter) | Information | TI-INF-03-01 |
