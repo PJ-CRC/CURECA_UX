@@ -285,7 +285,7 @@
 | LID-COM-MEN-040 | 사용 | AI 번역 | Common | T/L | btn | 번역 | General | 일반 | Allgemein | Geral | General | Generale | Général | LNB 버튼명 (프로필 메뉴) |  |
 | LID-COM-MEN-041 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Password | 비밀번호 | Passwort | Senha | Contraseña | Password | Mot de passe | LNB 버튼명 (프로필 메뉴) |  |
 | LID-COM-MEN-042 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Log Out | 로그아웃 | Abmelden | Terminar Sessão | Cerrar Sesión | Esci | Se déconnecter | LNB 버튼명 (프로필 메뉴) |  |
-| LID-COM-MEN-043 | 사용 | AI 번역 | Common | T/L | btn | 번역 | Shut Down | 시스템 종료 | Herunterfahren | Encerrar | Apagar | Spegni | Éteindre | LNB 시스템 종료 버튼 |  |
+| LID-COM-MEN-043 | 사용 | AI 번역 | Common | L | btn | 번역 | Shut Down | 시스템 종료 | Herunterfahren | Encerrar | Apagar | Spegni | Éteindre | LNB 시스템 종료 버튼 |  |
 | LID-COM-MEN-044 | 사용 | AI 번역 | Common | T/L | txt | 미번역 | L-IOS | - | - | - | - | - | - | 시스템 구분 |  |
 | LID-COM-MEN-045 | 사용 | 법인 검토 완료 | Common | T/L | noun | 번역 | Instrument | 장비 | Instrument | Instrumento | Instrumento | Strumento | Instrument | GNB |  |
 | LID-COM-MEN-046 | 사용 | 법인 검토 완료 | Common | T/L | noun | 미번역 | T-IOS | - | - | - | - | - | - | GNB |  |

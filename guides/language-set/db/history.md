@@ -5112,3 +5112,5 @@
 | 2026-12-16 |  | LID-STN-330 | Tube Setting | TI-SVS-01 / LI-SVS-01 | 번역 수정 (Korean) | 등록된 검체 튜브 설정이 없습니다. | 등록된 검체 Tube 설정이 없습니다. | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-INS-022 | Instrument | TI-INS-02-T / LI-INS-02-T | 번역 수정 (Korean) | 도킹 상태 | 장착 상태 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-IVT-011 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 수정 (Korean) | 비워야 하는 폐기함은 상태 (Full 또는 Almost Full)에 따라 우선 순위가 높은 순으로 표시합니다. | 비워야 하는 Waste Bin/Bottle은 상태 (Full 또는 Almost Full)에 따라 우선 순위가 높은 순으로 표시합니다. | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-LOG-028 | Dashboard (All) | TI-ADS | 삭제 | Shut Down |  | T-IOS 왼쪽 메뉴(LNB)에는 Shut Down이 없음 (2026-12-16 서보경 확인) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-LOG-028 | Dashboard | TI-DAS | 변경 (CID 뺌) | Shut Down |  | T-IOS 왼쪽 메뉴(LNB)에는 Shut Down이 없음 (2026-12-16 서보경 확인). L-IOS(LI-DAS)는 그대로, 플랫폼 T/L → L (공통 LID-COM-MEN-043도 L) | Claude (서보경 요청) |
