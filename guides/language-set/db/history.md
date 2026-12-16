@@ -5138,3 +5138,10 @@
 | 2026-12-16 |  | LID-STN-139 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | 검체 분주 방식을 선택합니다. DWP에 직접 분주하거나 standard tube를 거친 후 DWP에 분주할 수 있습니다. | 검체 분주 방식을 선택합니다. DWP에 직접 분주하거나 Standard Tube를 거친 후 DWP에 분주할 수 있습니다. | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-STN-142 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | standard tube를 거친 후 DWP에 분주합니다. | Standard Tube를 거친 후 DWP에 분주합니다. | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-MAS-421 | Material Setup / Instrument | LI-TSS-DXI / LI-TSS-DXI-08 / LI-TSS-DXI-09 / LI-TSS-WBM / LI-TSS-WBM-P | 번역 수정 (Korean) | 초록색 영역을 눌러 Module Door를 여세요. | 초록색 영역을 눌러 모듈 Door를 여세요. | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-105 | Policy Setting | TI-STN-01 | 번역 수정 (Korean) | 정책 설정은 장비 상태가 "초기화 필요" 또는 "준비됨"인 경우에만 사용할 수 있습니다. | 정책 설정은 장비 상태가 "초기화 필요" 또는 "준비 완료"인 경우에만 사용할 수 있습니다. | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-EVT-024 | Event History | LI-EVT-P | 번역 수정 (Korean) | 종료 처리 | 모두 종료 처리 | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-351 | Tube Setting | TI-SVS-01-P | 번역 수정 (Korean) | 비고를 입력하세요 | 메모를 입력하세요 | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-055 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 | 번역 수정 (Korean) | 검사 소요 시간 추이 | 가동 시간 추이 | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-048 | Information | TI-INF-03-02/Case1 | 번역 수정 (Korean) | 에러 이벤트가 발생하지 않았습니다. | 오류 이벤트가 발생하지 않았습니다. | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-175 | System Setting | LI-STN-02 | 번역 수정 (Korean) | 가져오기/내보내기 위치 | 내보내기/가져오기 위치 | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-431 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 수정 (Korean) | PCR Socket 구성요소 정보 | PCR Socket 구성품 정보 | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
