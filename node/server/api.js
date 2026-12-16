@@ -774,7 +774,7 @@ on('GET', '/api/accounts', ({ req }) => {
   const accts = core.readAccounts();
   const sorted = accts.slice().sort((x, y) => (x.admin ? 0 : 1) - (y.admin ? 0 : 1) || (String(x.id).toLowerCase() < String(y.id).toLowerCase() ? -1 : String(x.id).toLowerCase() > String(y.id).toLowerCase() ? 1 : 0));
   const teams = core.fillTeamColors(core.readTeams()).map((t) => ({ id: String(t.id), name: String(t.name || ''), legacy: !!t.legacy,
-    members: accts.filter((a) => !a.admin && core.userTeams(a).includes(String(t.id))).length, createdAt: String(t.createdAt || ''), color: parseInt(t.color, 10) }));
+    members: accts.filter((a) => !a.admin && core.userTeams(a).includes(String(t.id))).length, createdAt: String(t.createdAt || ''), color: parseInt(t.color, 10), managers: core.arr(t.managers) }));
   return { items: sorted.map(publicAccount), teams, teamMenus: core.TEAM_MENUS.slice(),
     menus: core.MENUS.filter((m) => core.MENU_KEYS.includes(m.key)).map((m) => ({ key: m.key, label: m.label, write: String(m.write || ''), team: core.TEAM_MENUS.includes(m.key) })),
     approvals: core.APPROVALS, manages: core.MANAGES };
@@ -785,6 +785,75 @@ on('GET', '/api/teamprojects', ({ req, T }) => {
   const items = core.readTeamProjects(T.team).map((p, i) => ({ ...p, step: i + 1, registered: !!readProj(p.key) }));
   const mineOk = !core.isBrowser(req) || !core.authRequired() || core.myTeams().includes(T.team);
   return { team: T.team, items, canEdit: core.canManage(req, 'teamProjects') && mineOk };
+});
+
+/* ── 프로젝트 요약(2026-12-16, Projects.html): GET /api/projsum?week=YYYY-MM-DD(그 주 아무 날) - 최고관리자는 모든 팀 프로젝트
+   팀마다(관리자로 지정된 팀, 최고관리자는 모든 팀) 그 팀 프로젝트 전체를 합친 이번 주 진행(날마다 들어온 요청 · 끝낸 요청, 채팅 작업 수는 따로) · 지난주와 비교 · 대기 · 보류 · 진척도(일정 완료율) · 최근 작업 3건.
+   요청 · 작업은 공유 변경 이력(.history/entries, 모든 PC), 진척도는 팀 일정의 마지막 사본(시트 · Azure)을 일정/작업 · 홈과 같은 해석(pages/wbsched.js)으로 센다.
+   일정 내용은 내보내지 않고 숫자만 준다 */
+let WBS = null;
+function wbsLib() {
+  if (WBS) return WBS;
+  const ctx = { window: {} }; require('vm').runInNewContext(core.readText(path.join(C.root, 'pages', 'wbsched.js')), ctx);
+  return (WBS = ctx.window.WBSCHED);
+}
+function teamSchedule(tid) {
+  const T = core.teamCtx(tid), cf = core.readJson(T.sheetConf) || {};
+  let data = null, at = '';
+  if (cf.provider === 'azure') {
+    const ck = path.join(T.sheetCache, 'azure.json');
+    if (core.exists(ck)) { data = core.readJson(ck); at = localIso(fs.statSync(ck).mtime); }
+    else { const sh = core.readJson(azShared(T)); if (sh && sh.data) { data = sh.data; at = sh.at ? localIso(new Date(sh.at)) : ''; } }
+  } else if (cf.wbsGid) {
+    const ck = path.join(T.sheetCache, String(cf.wbsGid).replace(/[^A-Za-z0-9가-힣_-]/g, '_') + '_.json');
+    if (core.exists(ck)) { data = core.readJson(ck); at = localIso(fs.statSync(ck).mtime); }
+  }
+  if (!data) return null;
+  try { const r = wbsLib().items(data, cf.provider === 'azure' ? null : (cf.cols || null), false); return r ? { items: r.items, at } : null; } catch (e) { return null; }
+}
+on('GET', '/api/projsum', ({ req, q }) => {
+  // 팀 단위(2026-12-16): 팀마다 카드 한 장 - 그 팀 프로젝트 전체의 요청 · 작업을 합치고, 진척도는 그 팀 일정 전체
+  const u = core.currentUser(), admin = core.isAdmin(req);
+  const accts = core.readAccounts(), nameOf = (id) => { const a = accts.find((x) => String(x.id).toLowerCase() === String(id).toLowerCase()); return a ? String(a.name || a.id) : String(id); };
+  const teams = core.fillTeamColors(core.readTeams());
+  const tids = admin || (!u && !core.authRequired()) ? teams.map((t) => String(t.id)) : u ? core.managedTeams(u) : [];
+  const base = q.get('week') ? new Date(q.get('week') + 'T00:00:00') : new Date();   // 주: 일요일 시작(홈 일정 달력과 같게)
+  const d0 = new Date(base.getFullYear(), base.getMonth(), base.getDate() - base.getDay()), DAY = 864e5;
+  const w0 = d0.getTime(), w1 = w0 + 7 * DAY, p0 = w0 - 7 * DAY, now = Date.now();
+  const ts = (v) => { const t = Date.parse(v || ''); return isNaN(t) ? 0 : t; };
+  const entries = readDirJson(C.histEntries).filter((e) => e && !core.preReset(e) && e.fileKey);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const OUT = /범위\s*제외|제외|drop|cancel|취소/i;   // 업무 범위 제외 · 취소 줄은 진척도에서 뺀다
+  const out = tids.map((team) => {
+    const t = teams.find((x) => String(x.id) === team) || {};
+    const projs = core.readTeamProjects(team), pname = {}; projs.forEach((x) => { pname[x.key] = String(x.name || x.key); });
+    const es = entries.filter((e) => pname[e.fileKey] != null && core.itemTeam(e) === team);
+    const inD = [0, 0, 0, 0, 0, 0, 0], doneD = [0, 0, 0, 0, 0, 0, 0]; let req = 0, done = 0, prevDone = 0, work = 0, wait = 0, hold = 0, last = 0;
+    for (const e of es) {
+      const at = ts(e.at), cr = e.kind === 'request' ? ts(e.createdAt) || at : 0, fin = e.kind === 'request' && e.status === '완료' ? at : 0;
+      if (e.kind === 'work' && at >= w0 && at < w1) work++;   // 채팅으로 바로 고친 것은 요청과 따로 센다
+      if (cr >= w0 && cr < w1) { inD[Math.floor((cr - w0) / DAY)]++; req++; }
+      if (fin >= w0 && fin < w1) { doneD[Math.floor((fin - w0) / DAY)]++; done++; }
+      if (fin >= p0 && fin < w0) prevDone++;
+      if (e.kind === 'request' && !e.stopped) { if (e.status === '보류') hold++; else if (e.status === '대기' || e.status === '진행 중') wait++; }
+      if (at > last) last = at;
+    }
+    const recent = es.slice().sort((a, b) => ts(b.at) - ts(a.at)).slice(0, 4).map((e) => ({
+      at: e.at, uid: e.kind === 'request' ? String(e.uid || e.reqId || '') : '', kind: e.kind, project: pname[e.fileKey],
+      text: String(e.text || e.frame || e.page || '').replace(/\s+/g, ' ').slice(0, 120), where: String(e.frame || e.page || ''),
+      status: e.kind === 'work' ? '작업' : String(e.status || ''), by: String(e.by || '') }));
+    let progress = null; const sc = teamSchedule(team);
+    if (sc) {
+      const rows = sc.items.filter((r) => !OUT.test(String(r.status || '')));
+      const n = rows.length, dn = rows.filter((r) => r.cat === 'done').length;
+      const late = rows.filter((r) => r.cat !== 'done' && r.end && new Date(r.end).getTime() < today.getTime()).length;
+      progress = { total: n, done: dn, pct: n ? Math.round(dn / n * 100) : 0, late, out: sc.items.length - n, at: sc.at };
+    }
+    return { team, teamName: String(t.name || team), color: parseInt(t.color, 10), managers: core.arr(t.managers).map(nameOf),
+      projects: projs.map((x, i) => ({ key: x.key, name: String(x.name || x.key), link: String(x.link || ''), step: i + 1 })),
+      week: { in: inD, done: doneD, req, doneN: done, prevDone, work }, wait, hold, lastAt: last ? localIso(new Date(last)) : '', recent, progress };
+  });
+  return { week: localIso(new Date(w0)).slice(0, 10), today: localIso(new Date(now)).slice(0, 10), admin, items: out };
 });
 
 // ── 문서 · 회의록 파일 여러 개를 한 번에 읽기(화면 로딩용, 바꾸지 않음) — .history/guides · minutes 아래만 ──

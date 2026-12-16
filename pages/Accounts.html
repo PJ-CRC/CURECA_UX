@@ -180,6 +180,21 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:
 .tbody .tp-list{margin-bottom:10px}
 .tp-row.editing .tp-t{gap:6px}
 .tp-row.editing .tp-t input{max-width:none;width:100%}
+/* 프로젝트 관리자 · 일정 범위(2026-12-16): 「프로젝트」 메뉴에서 이 프로젝트를 보는 계정, 진척도로 셀 일정 줄 */
+.tp-row .tp-meta{font-size:12px;color:var(--ink-3)}
+.tp-row .tp-meta b{font-size:12px;font-weight:600;color:var(--ink-2)}
+.tp-ed{display:flex;flex-direction:column;gap:6px;margin-top:4px;padding-top:8px;border-top:1px dashed var(--line)}
+.tp-ed .lb{font-size:12px;font-weight:600;color:var(--ink-3)}
+/* 팀 카드 [관리자 지정] 표: 사람마다 그 팀 프로젝트 중 맡을 것 */
+.mg-box{margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.mg-box .mg-h{margin:0 0 10px;font-size:13.5px;font-weight:700}
+.mg-box .mg-h span{font-weight:400;color:var(--ink-3);font-size:12.5px;margin-left:6px}
+.mg-list{display:flex;flex-wrap:wrap;gap:8px}
+.mg-list label{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;cursor:pointer}
+.mg-list label:has(input:checked){border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.mg-list label:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.mg-list input{width:15px;height:15px;margin:0}
+.mg-box .row{margin-top:12px;justify-content:flex-end}
 .tpmsg{font-size:12.5px;margin-top:6px;min-height:0}
 .tpmsg.ok{color:var(--ok)}.tpmsg.bad{color:var(--red)}
 #tpmsg{font-size:12.5px;margin-top:6px;min-height:18px}
@@ -338,8 +353,8 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     if (s.err) return '<p class="tp-empty">' + esc(s.err) + '</p>';
     var L = s.items, h = '<ol class="tp-list">' + (L.length ? L.map(function(p, i){
       var nm = p.name || ('Figma 파일 ' + p.key.slice(0, 6)), ed = tpEdit && tpEdit.t === tid && tpEdit.k === p.key;
-      var body = ed ? '<input class="tp-in-name" value="' + esc(p.name || '') + '" maxlength="60" placeholder="이름" aria-label="프로젝트 이름"><input class="tp-in-link" value="' + esc(p.link || '') + '" placeholder="Figma 파일 링크" aria-label="프로젝트 Figma 링크" spellcheck="false">'
-        : '<b>' + esc(nm) + '</b><a href="' + esc(/^https:\/\//i.test(p.link || '') ? p.link : '#') + '" target="_blank" rel="noopener" title="Figma에서 열기">' + esc(p.link) + '</a>';
+      var body = ed ? '<input class="tp-in-name" value="' + esc(p.name || '') + '" maxlength="60" placeholder="이름" aria-label="프로젝트 이름"><input class="tp-in-link" value="' + esc(p.link || '') + '" placeholder="Figma 파일 링크" aria-label="프로젝트 Figma 링크" spellcheck="false">' + tpExtra(tid, p)
+        : '<b>' + esc(nm) + '</b><a href="' + esc(/^https:\/\//i.test(p.link || '') ? p.link : '#') + '" target="_blank" rel="noopener" title="Figma에서 열기">' + esc(p.link) + '</a>' + tpMeta(p);
       var act = !s.can ? '' : ed
         ? '<button class="btn sm primary" type="button" data-tpa="save">저장</button><button class="btn sm" type="button" data-tpa="cancel">취소</button>'
         : '<button class="btn sm ic" type="button" data-tpa="up"' + (i ? '' : ' disabled') + ' aria-label="' + esc(nm) + ' 앞으로" title="앞 순서로">↑</button>' +
@@ -351,16 +366,32 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     h += '<div class="tpmsg ' + (s.ok ? 'ok' : 'bad') + '" role="status">' + esc(s.msg || '') + '</div>';
     return h;
   }
+  /* 진척도는 팀 일정 전체로 센다(2026-12-16) - 프로젝트마다 일정 범위를 두지 않는다 */
+  function tpMeta(){ return ''; }
+  function tpExtra(){ return ''; }
+  /* 팀 카드 [관리자 지정](2026-12-16, 최고관리자): 그 팀 계정 중 팀 관리자를 고른다 - 팀 프로젝트 전체를 「프로젝트」 메뉴에서 본다.
+     최고관리자는 늘 모두 보니 목록에 없다 */
+  var MG = {};
+  function mgHtml(t){
+    var cur = [].concat(t.managers || []).map(function(x){ return String(x).toLowerCase(); });
+    var people = ITEMS.filter(function(a){ return !a.admin && ([].concat(a.teams || []).indexOf(t.id) >= 0 || cur.indexOf(String(a.id).toLowerCase()) >= 0); });
+    return '<div class="mg-box"><p class="mg-h">팀 관리자<span>체크한 사람은 「프로젝트」 메뉴에서 이 팀 프로젝트 전체를 봅니다</span></p>' +
+      (people.length ? '<div class="mg-list">' + people.map(function(a){ var id = String(a.id).toLowerCase();
+        return '<label><input type="checkbox" class="mg-one" value="' + esc(id) + '"' + (cur.indexOf(id) >= 0 ? ' checked' : '') + '>' + esc(a.name || a.id) + '</label>'; }).join('') + '</div>'
+        : '<p class="tp-meta">이 팀 계정이 없습니다. 계정 탭에서 소속 팀을 먼저 정하세요.</p>') +
+      '<div class="row"><button class="btn sm primary" type="button" data-act="mgsave"' + (people.length ? '' : ' disabled') + '>저장</button><button class="btn sm" type="button" data-act="mgcancel">취소</button></div></div>';
+  }
   function renderTeams(){
     var limited = document.body.classList.contains('limited');
     $('tlist').innerHTML = TEAMS.map(function(t){
       var op = !!OPEN[t.id], n = TPS[t.id] && !TPS[t.id].err ? TPS[t.id].items.length : null;
-      var meta = [n != null ? '프로젝트 ' + n + '개' : '', limited ? '' : '계정 ' + t.members + '개', t.legacy ? '지금까지의 데이터' : ''].filter(Boolean).join(' · ');
+      var mgn = [].concat(t.managers || []).map(function(id){ var a = ITEMS.filter(function(x){ return String(x.id).toLowerCase() === String(id).toLowerCase(); })[0]; return a ? a.name || a.id : id; });
+      var meta = [n != null ? '프로젝트 ' + n + '개' : '', mgn.length ? '관리자 ' + mgn.join(', ') : '', limited ? '' : '계정 ' + t.members + '개', t.legacy ? '지금까지의 데이터' : ''].filter(Boolean).join(' · ');
       var head = tEdit === t.id
         ? '<div class="trow"><input id="tEditName" value="' + esc(t.name) + '" maxlength="30" aria-label="팀 이름"><span class="row"><button class="btn sm primary" type="button" data-act="tsave">저장</button><button class="btn sm" type="button" data-act="tcancel">취소</button></span></div>'
         : '<div class="trow"><button type="button" class="ttg" data-act="ttog" aria-expanded="' + op + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg><span class="chip tm tc' + (TCOL[t.id] || 0) + '"><b>' + esc(t.name) + '</b></span><span class="tid">' + esc(t.id) + '</span><span class="tmeta">' + esc(meta) + '</span></button>' +
-          (limited ? '' : '<span class="row"><button class="btn sm" type="button" data-act="tren">이름 바꾸기</button>' + (t.legacy ? '' : '<button class="btn sm danger" type="button" data-act="tdel"' + (t.members ? ' disabled title="계정에서 이 팀을 먼저 빼 주세요"' : '') + '>지우기</button>') + '</span>') + '</div>';
-      return '<div class="tgrp' + (op ? ' open' : '') + '" data-t="' + esc(t.id) + '">' + head + (op ? '<div class="tbody">' + tpHtml(t.id) + '</div>' : '') + '</div>';
+          (limited ? '' : '<span class="row"><button class="btn sm" type="button" data-act="mgopen"' + (MG[t.id] ? ' aria-pressed="true"' : '') + '>관리자 지정</button><button class="btn sm" type="button" data-act="tren">이름 바꾸기</button>' + (t.legacy ? '' : '<button class="btn sm danger" type="button" data-act="tdel"' + (t.members ? ' disabled title="계정에서 이 팀을 먼저 빼 주세요"' : '') + '>지우기</button>') + '</span>') + '</div>';
+      return '<div class="tgrp' + (op ? ' open' : '') + '" data-t="' + esc(t.id) + '">' + head + (op ? '<div class="tbody">' + (MG[t.id] && !limited ? mgHtml(t) : '') + tpHtml(t.id) + '</div>' : '') + '</div>';
     }).join('') || '<p class="sub">팀이 없습니다.</p>';
     var e = $('tEditName') || $('tlist').querySelector('.tp-row.editing .tp-in-name'); if (e) { e.focus(); e.select(); }
   }
@@ -393,7 +424,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
       TEAMS.forEach(function(t){ if (OPEN[t.id]) tpLoad(t.id); });
       /* 「팀 프로젝트 링크 관리」 권한으로만 들어온 사람: 팀 프로젝트 칸만 */
       document.body.classList.toggle('limited', !!d.limited);
-      if (d.limited) { showTab('teams'); $('headH').textContent = '프로젝트 관리'; document.title = '프로젝트 관리 · BREX AI Run'; $('headP').textContent = '소속 팀의 프로젝트(Figma 파일)와 작업 순서를 정합니다. 계정 · 팀 설정은 최고관리자만 바꿉니다.'; return; }
+      if (d.limited) { showTab('teams'); $('headH').textContent = '프로젝트 링크 관리'; document.title = '프로젝트 링크 관리 · BREX AI Run'; $('headP').textContent = '소속 팀의 프로젝트(Figma 파일)와 작업 순서를 정합니다. 계정 · 팀 설정은 최고관리자만 바꿉니다.'; return; }
       MANS = [].concat(d.manages || []); MANS.forEach(function(m){ MLAB[m.key] = m.label; });
       $('fManages').innerHTML = MANS.map(function(m){ return '<label class="mrow ap"><input type="checkbox" name="mg" value="' + esc(m.key) + '"><b>' + esc(m.label) + '</b><small>' + esc(m.where || '') + '</small></label>'; }).join('');
       ['mgH', 'fManages', 'mgSub'].forEach(function(id){ $(id).style.display = MANS.length ? '' : 'none'; });
@@ -572,13 +603,20 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
       else if (a === 'save') {
         var nm2 = row.querySelector('.tp-in-name').value.trim(), lk = row.querySelector('.tp-in-link').value.trim();
         if (lk.indexOf('figma.com/') < 0) { TPS[id].msg = 'Figma 파일 링크를 넣어 주세요.'; TPS[id].ok = false; renderTeams(); return; }
-        tpPost(id, { action: 'update', key: k, name: nm2, link: lk }, '프로젝트를 고쳤습니다.');
+        var ub = { action: 'update', key: k, name: nm2, link: lk };
+        tpPost(id, ub, '프로젝트를 고쳤습니다.');
       } else if (a === 'del' && p) WB.confirm('「' + (p.name || p.key) + '」을(를) 팀 프로젝트에서 뺄까요?\nFigma 파일과 각 PC의 캡처 · 변경 이력은 그대로입니다.', { ok: '빼기', danger: true }).then(function(ok){ if (ok) tpPost(id, { action: 'delete', key: k }, '팀 프로젝트에서 뺐습니다.'); });
       return;
     }
     var btn = e.target.closest('button[data-act]'); if (!btn) return;
     if (btn.dataset.act === 'ttog') { if (OPEN[id]) delete OPEN[id]; else { OPEN[id] = 1; if (!TPS[id]) tpLoad(id); } renderTeams(); var b2 = $('tlist').querySelector('[data-t="' + id + '"] .ttg'); if (b2) b2.focus(); }
     else if (btn.dataset.act === 'tren') { tEdit = id; renderTeams(); tsay(''); }
+    else if (btn.dataset.act === 'mgopen') { if (MG[id]) delete MG[id]; else { MG[id] = 1; OPEN[id] = 1; if (!TPS[id]) tpLoad(id); } renderTeams(); }
+    else if (btn.dataset.act === 'mgcancel') { delete MG[id]; renderTeams(); }
+    else if (btn.dataset.act === 'mgsave') {
+      var mg = [].map.call(g.querySelectorAll('.mg-one:checked'), function(c){ return c.value; });
+      post({ action: 'team-managers', team: { id: id }, managers: mg }).then(function(){ delete MG[id]; return load(true); }).then(function(){ tsay('「' + t.name + '」 팀 관리자를 저장했습니다.', true); }).catch(function(err){ tsay(err.message); });
+    }
     else if (btn.dataset.act === 'tcancel') { tEdit = null; renderTeams(); }
     else if (btn.dataset.act === 'tsave') teamPost({ action: 'team-update', team: { id: id, name: $('tEditName').value.trim() } }, '팀 이름을 바꿨습니다.');
     else if (btn.dataset.act === 'tdel' && t) WB.confirm('「' + t.name + '」 팀을 지울까요?', { ok: '지우기', danger: true }).then(function(ok){ if (ok) teamPost({ action: 'team-delete', team: { id: id } }, '팀을 지웠습니다.'); });
@@ -588,7 +626,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     var el = e.target; if (!el.classList) return;
     if (el.id === 'tEditName') { if (e.key === 'Enter') { e.preventDefault(); var s = $('tlist').querySelector('[data-act="tsave"]'); if (s) s.click(); } if (e.key === 'Escape') { tEdit = null; renderTeams(); } return; }
     if (el.classList.contains('tp-new-name') || el.classList.contains('tp-new-link')) { if (e.key === 'Enter') { e.preventDefault(); el.closest('.tp-add').querySelector('[data-tpa="add"]').click(); } return; }
-    if (el.classList.contains('tp-in-name') || el.classList.contains('tp-in-link')) { if (e.key === 'Enter') { e.preventDefault(); el.closest('.tp-row').querySelector('[data-tpa="save"]').click(); } if (e.key === 'Escape') { tpEdit = null; renderTeams(); } }
+    if (el.classList.contains('tp-in-name') || el.classList.contains('tp-in-link') || el.classList.contains('tp-in-sched')) { if (e.key === 'Enter') { e.preventDefault(); el.closest('.tp-row').querySelector('[data-tpa="save"]').click(); } if (e.key === 'Escape') { tpEdit = null; renderTeams(); } }
   });
   load(false);
 })();

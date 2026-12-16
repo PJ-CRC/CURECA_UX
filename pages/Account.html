@@ -155,7 +155,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
     var teams = m.teams || [], writes = m.user.writes || [];
     $('uTeams').textContent = m.user.admin ? '모든 팀 (최고관리자)' : teams.length ? teams.map(function(t){ return t.name; }).join(' · ') : '없음';
     $('uMenus').innerHTML = m.user.menus.map(function(k){
-      var x = mn[k] || {}, lb = k === 'accounts' && !m.user.admin ? '프로젝트 관리' : (x.label || k);
+      var x = mn[k] || {}, lb = k === 'accounts' && !m.user.admin ? '프로젝트 링크 관리' : (x.label || k);
       var lv = x.write ? (writes.indexOf(k) >= 0 ? '쓰기' : '읽기') : '';
       return '<span class="chip' + (lv === '읽기' ? ' ro' : '') + '"' + (x.write ? ' title="쓰기: ' + esc(x.write) + '"' : '') + '>' + esc(lb) + (lv ? '<small>' + lv + '</small>' : '') + '</span>';
     }).join('');

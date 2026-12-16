@@ -460,9 +460,15 @@
     });
     /* 계정 관리: 최고관리자, 또는 「팀 프로젝트 링크 관리」 권한이 있는 사람(서버 allowed에 accounts - 그 사람은 팀 프로젝트 칸만 봄) */
     if ((m.user.admin || (m.allowed || []).indexOf('accounts') >= 0) && !nav.querySelector('a[href="Accounts.html"]')) {
-      var acc = document.createElement('a'); acc.href = 'Accounts.html'; acc.textContent = m.user.admin ? '계정 관리' : '프로젝트 관리';   // 권한만 있는 사람은 팀 프로젝트 칸만 보므로
+      var acc = document.createElement('a'); acc.href = 'Accounts.html'; acc.textContent = m.user.admin ? '계정 관리' : '프로젝트 링크 관리';   // 2026-12-16: 새 「프로젝트」 메뉴와 헷갈리지 않게(예전 「프로젝트 관리」)   // 권한만 있는 사람은 팀 프로젝트 칸만 보므로
       if (/Accounts\.html$/.test(location.pathname)) acc.setAttribute('aria-current', 'page');
       var sp = nav.querySelector('.appnav-sp'); nav.insertBefore(acc, sp);
+    }
+    /* 프로젝트(2026-12-16): 프로젝트 관리자로 지정된 사람만(서버 allowed에 projects) - 페이지마다 링크를 두지 않고 여기서 Figma Workbench 다음에 넣는다 */
+    if ((m.allowed || []).indexOf('projects') >= 0 && !nav.querySelector('a[href="Projects.html"]')) {
+      var pj = document.createElement('a'); pj.href = 'Projects.html'; pj.textContent = '프로젝트';
+      if (/Projects\.html$/.test(location.pathname)) pj.setAttribute('aria-current', 'page');
+      var after = nav.querySelector('a[href="Figma_Workbench.html"]'); nav.insertBefore(pj, after ? after.nextSibling : nav.querySelector('.appnav-sp'));
     }
     var right = nav.querySelector('.appnav-right');
     if (right && ro) {
