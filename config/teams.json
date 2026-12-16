@@ -5,7 +5,11 @@
       "name": "CURECA",
       "legacy": true,
       "createdAt": "2026-11-06T00:00:00+09:00",
-      "by": "system"
+      "by": "system",
+      "managers": [
+        "bkseo",
+        "mhkim"
+      ]
     },
     {
       "id": "stagora",
