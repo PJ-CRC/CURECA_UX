@@ -21,7 +21,7 @@
 | LID-STN-371 |  | 사용 | AI 번역 | T/L | txt | Active only | 활성 항목만 | Nur aktive | Apenas ativos | Solo activos | Solo attivi | Actifs uniquement |  | 체크박스 필터 | Assay Pack Setting | TI-STN-08 / LI-STN-08 |
 | LID-EVT-022 | ref | 사용 | 법인 검토 완료 | T/L | btn | Reset | 초기화 | Zurücksetzen | Redefinir | Restablecer | Reimposta | Réinitialiser | LID-COM-BTN-001 | 검색 초기화 버튼 | Assay Pack Setting | TI-STN-08 / LI-STN-08 |
 | LID-STN-016 | ref | 사용 | 법인 검토 완료 | T/L | btn | Search | 검색 | Suchen | Pesquisar | Buscar | Cerca | Rechercher | LID-COM-BTN-002 | 검색 버튼 | Assay Pack Setting | TI-STN-08 / LI-STN-08 |
-| LID-EVT-044 | ref | 사용 | AI 번역 | T | txt | {N} of {M} Items |  | {N} von {M} Einträgen | {N} de {M} Itens | {N} de {M} Elementos | {N} di {M} Elementi | {N} sur {M} éléments |  | 목록 개수 | Assay Pack Setting | TI-STN-08 |
+| LID-EVT-044 | ref | 사용 | AI 번역 | T | txt | {N} of {M} Items | {M}개 중 {N}개 항목 | {N} von {M} Einträgen | {N} de {M} Itens | {N} de {M} Elementos | {N} di {M} Elementi | {N} sur {M} éléments |  | 목록 개수 | Assay Pack Setting | TI-STN-08 |
 | LID-STN-006 | ref | 사용 | 법인 검토 완료 | T/L | txt | Items | 항목 | Einträge | Itens | Elementos | Elementi | Éléments |  | 목록 총 개수 | Assay Pack Setting | LI-STN-08 / TI-STN-08 |
 | LID-STN-019 | ref | 사용 | 법인 검토 완료 | T | btn | Delete | 삭제 | Löschen | Eliminar | Eliminar | Elimina | Supprimer | LID-COM-BTN-011 | 목록·상세 삭제 버튼 | Assay Pack Setting | TI-STN-08 / TI-STN-08-P |
 | LID-TMG-035 | ref | 사용 | AI 번역 | T | btn | Import | 가져오기 | Importieren | Importar | Importar | Importa | Importer | LID-COM-BTN-004 | 가져오기 버튼·Popup 버튼 | Assay Pack Setting | TI-STN-08 / TI-STN-08-01 / TI-STN-08-P |

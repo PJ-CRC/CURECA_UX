@@ -14,7 +14,7 @@
 | LID-STN-076 |  | 사용 | 법인 검토 완료 | T | txt | Admin | - | - | - | - | - | - | LID-COM-SCD-050 | 사용자 타입 옵션 값 | Account Setting | TI-STN-05 / TI-STN-05-01-P / TI-STN-05-03-P |
 | LID-STN-077 |  | 삭제 | 법인 검토 완료 | T | txt | All User Types |  | Alle Benutzertypen | Todos os Tipos de Utilizador | Todos los Tipos de Usuario | Tutti i Tipi di Utente | Tous les types d'utilisateur |  | 드롭다운 기본값이 All로 바뀜 | Account Setting | TI-STN-05 |
 | LID-STN-016 | ref | 사용 | 법인 검토 완료 | T | btn | Search | 검색 | Suchen | Pesquisar | Buscar | Cerca | Rechercher | LID-COM-BTN-002 | 검색 버튼 | Account Setting | TI-STN-05 |
-| LID-EVT-044 | ref | 사용 | AI 번역 | T | txt | {N} of {M} Items |  | {N} von {M} Einträgen | {N} de {M} Itens | {N} de {M} Elementos | {N} di {M} Elementi | {N} sur {M} éléments |  | 목록 개수 | Account Setting | TI-STN-05 |
+| LID-EVT-044 | ref | 사용 | AI 번역 | T | txt | {N} of {M} Items | {M}개 중 {N}개 항목 | {N} von {M} Einträgen | {N} de {M} Itens | {N} de {M} Elementos | {N} di {M} Elementi | {N} sur {M} éléments |  | 목록 개수 | Account Setting | TI-STN-05 |
 | LID-STN-006 | ref | 삭제 | 법인 검토 완료 | T | txt | Items | 항목 | Einträge | Itens | Elementos | Elementi | Éléments |  | 목록 총 개수 | Account Setting |  |
 | LID-IVT-151 | ref | 삭제 | AI 번역 | T | txt | {n} items |  | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown (값은 숫자만, 10 ▼ of N Items) | Account Setting |  |
 | LID-STN-015 | ref | 삭제 | 법인 검토 완료 | T/L | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 검색 결과 없음 | Account Setting | TI-STN-05 / TI-STN-05/Case |
