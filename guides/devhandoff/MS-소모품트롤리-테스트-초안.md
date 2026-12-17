@@ -234,7 +234,7 @@
   - Prep이 DWP를 처리 중이면 지금 In Use Trolley에 배정된 DWP가 끝난 뒤, 쉬고 있으면 바로 STAT
 - Unlock 불가 = STAT Run Start 뒤 투입된 검체가 모두 반환되기 전까지 STAT Storage를 열 수 없음. Load Materials에서 STAT Storage QR을 스캔하면 막음 Alert (개선안 MS_Alert_037과 같음, 사용자)
 - STAT용 소모품 Trolley도 DWP 계획대로 여러 대 가능. 차례(1st · 2nd …)도 검체 Trolley와 같이 붙음 (사용자)
-- Run이 모두 끝나면 소모품 Trolley와의 연결은 자동으로 풀림. 다음은 새로 Select해서 구성하고, 남은 품목은 다시 스캔하면 새 몫으로 카운팅 (사용자. STAT · 검체 Trolley 모두 같음)
+- Run이 모두 끝나고 나온 소모품 Trolley는 빈 Trolley로 바뀜 (사용자). 연결은 자동으로 풀림. 다음은 새로 Select해서 구성하고, 남은 품목은 다시 스캔하면 새 몫으로 카운팅 (사용자. STAT · 검체 Trolley 모두 같음)
 - STAT Storage Door가 닫힐 때마다 LI-TSS-PSI-01에서 STAT Storage가 보여야 함 (사용자). **한 행**으로 보임. 이름은 「STAT Storage」 고정 (사용자)
   - 한 번에 STAT 묶음은 하나뿐(잠금 정책)이라 이름이 그 순간의 키. 지난 STAT과 섞이지 않게 내부에서는 STAT 묶음 ID를 둠 (첫 Socket 넣을 때 생성, Run이 끝나 연결이 풀리면 닫음, Run Start 뒤 Batch ID와 이어 붙임)
   - Run Start 뒤에도 STAT 검체가 모두 반환되기 전까지 목록에 남음 (검체 Trolley와 같음). 골랐을 때 View 여부는 Q-24
@@ -243,7 +243,7 @@
     - 변경 없이 닫으면 저장하지 않으므로 시각도 바뀌지 않음
   - 검체 수 컬럼은 두지 않음 (검체 Trolley 행에도 없음, 사용자)
 - STAT Storage 칸 수: 단디메카 4, 로체시스템즈 3 (사용자. POL-LOD-003 규칙 5 「3 또는 4」와 같음)
-- 논리적 점유 정책 삭제 (사용자)
+- 논리적 점유 정책 삭제 (현업 결정, 사용자 전달)
   - POL-LOD-003 규칙 4(Rack을 넣은 칸은 돌아올 때까지 다른 Rack을 넣을 수 없음) 삭제
   - 회수 안 된 칸에 넣으면 뜨던 「사용 중」 Alert도 삭제
   - 이유: Run Start 뒤 모두 반환될 때까지 STAT Storage가 잠기므로 칸마다 자리를 잡아 둘 필요가 없음
@@ -455,3 +455,26 @@
 - POL-MAT-007 규칙 1: Select 목록에 STAT Storage 한 행, 빈 검체 Trolley 제외
 - POL-MAT-006 규칙 10: STAT Storage의 Setup Date/Time = DXI-01 [Done] 시각
 - POL-SMP-007 규칙 2: 「읽은 Consumable 데이터」 = L-IOS에 구성된 데이터
+
+## 9. 현업 확인 (2026-12-18 예정)
+
+> 논의를 마무리하기 위한 질문. 순서대로 묻고, 답을 받으면 이 표의 「답」 칸과 해당 장을 고친다.
+
+| No | 질문 | 예시 · 설명 | 답 |
+|---|---|---|---|
+| 0 | **리셋안(1안)으로 확정하는지** | 12-17에 보낸 1안(리셋) / 2안(다시 계산) 질문의 답. 이 초안 전체가 리셋 가정. 리셋이면 개선안 4-0 · 4-3 · 9장을 고침(우리 쪽). 2안이면 장비사 답(DWP 계획이 더해지는지 / 새로 계산하는지)이 다시 필요 | |
+| 1 | **검체를 수정하면 구성된 소모품 Trolley를 리셋하는지** | 대상: 검체 Trolley · STAT Storage의 검체. 범위: **추가 · 변경(옮기기 · slot/floor 교체 · 같은 Trolley 안 층 이동 · 용도 바꾸기) · 제거(Remove)**. 구성된 소모품 Trolley가 있으면 리셋, 없으면 지금과 같음(매핑된 carrier · 소모품 carrier면 기존 연결을 끊고 옮길지 Confirm). 리셋 범위: 소모품 · PK/IC · PCR의 그 검체 Trolley 몫과 모든 차례가 풀림. PK/IC Tube ↔ Socket, PCR Box ↔ Socket 관계는 남고, 다시 스캔하면 새 몫으로 카운팅 | |
+| 2 | **Batch ID 기준으로 검체 수정을 막는지** | Run Start를 누르면 Batch ID가 생기고 그때부터 수정 불가. 앞 작업 때문에 대기 중, Sample Storage paused로 빼낸 경우도 막음. Run Start 전이면 장비에 장착돼 있어도 수정 가능(리셋). In use · Returned 소모품 Trolley는 리셋되지 않음 | |
+| 3 | **한 번 동의하면 다시 묻지 않는지** (Q-9) | 예: 구성 있는 검체 Trolley에 Tube 5개 추가 → 첫 번째만 묻고 [Done] 전까지 다시 묻지 않음. 다른 검체 Trolley의 소모품 Trolley가 새로 걸리면 다시 물음 | |
+| 4 | **Run Start 뒤 View 기능이 필요한지** (Q-24) | Batch ID가 생긴 검체 Trolley · STAT은 수정 불가. Select 팝업에서 골랐을 때 총 필요 소모품 · 시약과 소모품 Trolley별 필요 소모품 · 시약을 보기만 하는 View가 필요한지 (Trolley 선택 불가) | |
+| 5 | **리셋 안내 방식 (전달 · 제안)** (Q-11) | 지금: 리셋을 알리는 Event는 없고 수정 때 Confirm이 전부. 다른 작업자는 소모품 Trolley 상태값(빈 상태)으로 앎. 장착한 채 리셋된 Trolley는 [Run]을 누르면 LI-RUN-P에서 막힘. 제안: 나중에 Run Start 단계에서 소모품 Trolley 정보를 불러와 안내 | |
+
+- 빠진 것(DX): DX 적재는 현업이 준 내용이라 묻지 않음. 단 Q-34(바코드 없는 MM Tube의 「신규만」)는 따로 물어보기로 함 (사용자).
+
+### 9-1. 나중에 (Alert · Confirm 정리할 때 다시 꺼낼 것)
+
+- STAT 논리적 점유 삭제(현업 결정)에 따라 「회수 안 된 칸에 넣으면 뜨던 사용 중 Alert」 삭제. LI-TSS-DXI-01 1. 오류 Case 3)의 MS_Alert_028 사유 정리와 함께 (8-3)
+- 리셋 Confirm(한쪽 / 양쪽, 기존 MS_Confirm_001 · 004 · 005 · 007 · 008 · 009 · 012 · 023과 합친 판)
+- Batch ID Alert (X-0)
+- DX 「이미 쓴 항목」 Alert (7-2)
+- [Done] 뒤 결과 안내가 필요한지 (5-1)
