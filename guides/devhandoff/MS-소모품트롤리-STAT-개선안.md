@@ -392,6 +392,23 @@
 
 - 2026-12-17 추가: 소모품 쪽(B) 줄을 「Run 중인 검체 Trolley에 엮인 것은 상태와 관계없이 MS_Alert_038 불가」로 다시 씀(SAM-02-01 · 02-03 · 03-01 · 03-03, LCR-01-02 · 01-03 · 01-04 · 02-02, PKI-02 · 03 · 04).
 
+
+### 12-2. 테스트 3 · 리셋안 (2026-12-17, 비교용)
+
+- 위치: 같은 「여기」 페이지, 테스트 2 아래 섹션 「MS 리뉴얼 · 소모품 Trolley / STAT 디스크립션 (테스트 3 · 리셋안 2026-12-17)」(14326:11685). 같은 24개 화면을 새로 복제.
+- 리셋 범위: **검체 Trolley 단위 전체 리셋**(PK/IC · PCR · 소모품, 모든 차례) — 사용자 결정. 나머지는 리셋 기조 때 정한 기본안.
+
+| 구분 | 테스트 2 · 다시 계산 | 테스트 3 · 리셋안 |
+|---|---|---|
+| 검체가 바뀔 때 (추가 · Remove · Tray · Trolley 단위 옮기기 · 교체 · 용도 바꾸기 · STAT 넣기) | MS_Confirm_031 Recalculate — 실린 것 · 연결 유지, 필요 수량만 다시 계산, 모자라면 Loading | MS_Confirm_031 Reset — 그 검체 Trolley의 소모품 구성 전체 리셋, 차례 · Trolley Name 연결 삭제 |
+| Tube 옮기기 (A-2) | 다시 계산 Confirm | **불가** — MS_Alert_040 (This sample is linked to a consumable setup. / Remove it from its current position first, then load it again.) |
+| Socket에 Tube 추가 (A-1) | 다시 계산 Confirm (Socket 스캔 때 한 번) | **불가** — MS_Alert_041 (This socket is linked to a consumable setup. / Samples cannot be added. Use [Remove] to change samples.) |
+| 리셋 뒤 다시 구성 | 해당 없음 | 이미 실린 Socket · Rack을 다시 스캔하면 Popup 없이 새 몫으로 카운팅 (LCR-01-02 · 01-03 · 01-04 · 02-02, PKI-02 · 03 · 04) |
+| LCR-01-01 (1-2) | 다시 계산 때 연결 유지, 차례가 늘면 새 차례 | 리셋되면 새 계획으로 차례가 새로 생기고 이전 연결 삭제, 괄호 없이 차례만 |
+| 같은 것 | 소모품 쪽 B(Run 중이면 무조건 불가), A-17 · A-18, STAT 탭 · 잠금, 고르는 순간 계산, Ready가 아니면 진행 불가, 도킹 · 진행은 Event | 같음 |
+
+- MS_Alert_040 · 041은 테스트 3에서만 쓴 임시 번호(테스트 2의 036 · 039는 A-18 · A-17 불가에 씀).
+
 ## 13. 팀원 Claude에 붙여 넣을 프롬프트
 
 아래를 Claude 대화 첫 메시지(또는 작업 지시 앞)에 그대로 붙여 넣는다.
