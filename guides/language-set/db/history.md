@@ -6,6 +6,9 @@
 
 | 버전 | 날짜 | 내용 | 작성자 |
 | --- | --- | --- | --- |
+|  | 2026-12-16 | 원본 전체를 2026-12-15 엑셀(v0.07 표지)과 같은 양식으로 다시 뽑음: `export/CURECA_Language_Set_v0.07_261216.xlsx`. 바뀐 것은 2026-12-16 한국어 반영, T-IOS Shut Down 표기, E. 안내 문구 시트 없앰(문구는 LID-INS-054로). 엑셀 목록의 빈 한국어는 `추가 번역 필요`(번역할 것) 또는 `-`(삭제 줄 · 알럿 · 컨펌 · 진행 팝업)로 표시했고 원본은 빈칸 그대로임(엑셀을 돌려받을 때 이 표시를 한국어로 넣지 않음). 한국어가 필요한 항목은 따로 `export/CURECA_Language_Set_v0.07_한국어 추가 필요_261216.xlsx`로 뽑음(48개, 알럿 · 컨펌 12개와 진행 팝업 4개는 뺌) | Claude (서보경 요청) |
+|  | 2026-12-16 | 언어셋 첨부(CURECA_Language_Set_v0.06_한국어 반영)의 한국어를 비어 있던 칸에 반영: 535개 ID(655줄). 첨부 안에서 같은 ID의 한국어가 갈린 17개는 넣지 않고 하나씩 정함. 이미 있던 한국어는 바꾸지 않음 | Claude (서보경 요청) |
+|  | 2026-12-16 | 한국어 빈칸 점검 (엑셀 CURECA_Language_Set_v0.06_한국어 반영과 Language ID로 대조): 다섯 언어가 모두 `-`인 고유명사 · 코드 · 단위 표기 80개 ID(94줄)의 빈 한국어를 `-`로 채움. 엑셀에 있는 나머지 한국어는 아직 반영하지 않음 | Claude (서보경 요청) |
 |  | 2026-12-15 | 언어셋 첨부(CURECA_Language_Set_v0.06 - 복사본, 한국어 칸을 더한 v0.06)와 원본 대조 (J889): 공통 A ~ D · 목록 모두 이미 원본에 반영돼 있음(2026-11-26 R003 반영분과 같음). 한국어가 빈 2칸(LID-RUN-003 · 004)만 채움. 첨부와 원본이 다른 한국어 6칸(LID-EVT-035 · LID-QUK-001 · LID-IVT-010과 ref 줄)은 첨부 뒤 원본에서 고친 것이라 원본 그대로 둠. 원본 전체(README · 이력 제외)를 첨부 양식의 엑셀로 뽑음 | Claude (하승현 요청) |
 |  | 2026-12-14 | Alert · Confirm · Toast(MS 포함) 팝업 문구를 언어셋 DB에서 떼어 별도 파일로 옮김: `db/alert.md` → `alert/popup-language.md`, 이 파일 항목 이력의 팝업 줄 673개 → `alert/popup-language-history.md` (R042) | Claude (하승현 요청) |
 |  | 2026-12-11 | 원본 정리 (Claude): 재사용(`ref`) 줄의 검증 상태를 같은 ID의 원본 줄(재사용 아님 · 사용)과 같게 맞춤 194건 (AI 번역 → 법인 검토 완료 186 · 법인 검토 완료 → AI 번역 8, 메뉴 파일 20개). ref 줄은 원본의 글자 · 번역을 그대로 쓰므로 검증 상태도 원본을 따름(요청자 결정). 법인 검토(v0.06) 뒤 영어가 바뀐(`변경`) ID 99개는 원본 · ref 줄 모두 이미 AI 번역이라 그대로. 원본 줄이 `삭제`뿐인 ref 6줄은 tobe 화면 MD로 다시 보고: LID-STN-116(Information TI-INF-03-02에서 씀)은 Information ref 줄을 원본으로 올리고 검증 상태는 삭제된 원본(글자 · 번역 같음)의 법인 검토 완료를 따름, LID-SPT-043(Inventory 12개 화면 · TI-STN-01-01에서 씀)은 Inventory ref 줄을 원본으로 올리고 Policy Setting은 ref로 둠, LID-EVT-044는 쓰는 화면이 없어(그 화면들은 Items LID-STN-006을 씀) 그대로 둠 | 서보경 |
@@ -4271,3 +4274,936 @@
 | 2026-12-15 |  | LID-STN-503 | Protocol Setting | TI-STN-03-01-02-01-V / LI-STN-03-01-02-01 | 삭제 | ºC |  | 개발사 전달 표기변경 내역 「확인할 것」 답 (2026-12-15, J877 · J878): 언어셋에는 괄호 안 단위만 기록하고 온도 단위는 지움 (괄호 유무 · 온도 단위는 언어셋 대상 아님) | Claude (하승현 요청) |
 | 2026-12-15 |  | LID-RUN-003 | Run | LI-RUN-P | 번역 추가 (Korean) |  | 검체 데이터 로드 실패 | 언어셋 첨부 (J889, CURECA_Language_Set_v0.06 - 복사본) 목록 시트 104행 · 영어가 첨부와 같은 글자로 돌아와(2026-12-11) 첨부 한국어를 다시 채움 | Claude (하승현 요청) |
 | 2026-12-15 |  | LID-RUN-004 | Run | LI-RUN-P | 번역 추가 (Korean) |  | 로드 오류가 발생했습니다. 장치 상태를 확인한 후 다시 시도하십시오. | 언어셋 첨부 (J889, CURECA_Language_Set_v0.06 - 복사본) 목록 시트 105행 · 영어가 첨부와 같은 글자로 돌아와(2026-12-11) 첨부 한국어를 다시 채움 | Claude (하승현 요청) |
+| 2026-12-16 |  | ref: LID-IVT-122 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-058 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-050 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-051 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-052 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-053 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-054 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-055 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-056 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-057 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-IVT-147 | Instrument | TI-INS-02-T / LI-INS-02-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-IVT-148 | Instrument | TI-INS-02-T / LI-INS-02-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-055 | Instrument | TI-INS-02-T / LI-INS-02-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-056 | Instrument | TI-INS-02-T / LI-INS-02-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-057 | Instrument | TI-INS-02-T / LI-INS-02-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-058 | Instrument | TI-INS-02-01-P | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-061 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-062 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-122 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-123 | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-124 | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-03-T / TI-IVT-03-T-P / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-03-T-P / LI-IVT-03-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-125 | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-126 | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-03-T / TI-IVT-03-T-P / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-03-T-P / LI-IVT-03-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-127 | Inventory | TI-IVT-01-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-128 | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-129 | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-130 | Inventory | TI-IVT-02-T / TI-IVT-03-T / LI-IVT-02-T / LI-IVT-03-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-131 | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-132 | Inventory | TI-IVT-02-T / TI-IVT-04-T / TI-IVT-04-T-P / LI-IVT-02-T / LI-IVT-04-T-P / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-133 | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-134 | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-135 | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-136 | Inventory | TI-IVT-02-T / TI-IVT-03-T / LI-IVT-02-T / LI-IVT-03-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-138 | Inventory | TI-IVT-03-T / LI-IVT-03-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-139 | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-140 | Inventory | TI-IVT-03-T / LI-IVT-03-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-141 | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-142 | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-143 | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-144 | Inventory | TI-IVT-04-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-145 | Inventory | TI-IVT-04-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-146 | Inventory | TI-IVT-04-T / LI-IVT-04-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-147 | Inventory | TI-IVT-05-T / LI-IVT-05-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-148 | Inventory | TI-IVT-05-T / LI-IVT-05-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-149 | Inventory | TI-IVT-05-T / LI-IVT-05-T | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-486 | Material Setup | LI-TSS-LTG-02-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-488 | Material Setup | LI-TSS-LTG-02-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-489 | Material Setup | LI-TSS-LTG-02-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-490 | Material Setup | LI-TSS-LTG-02-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-491 | Material Setup | LI-TSS-LTG-02-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-IVT-142 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-443 | Profile | TI-CPW-01-P | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-444 | Profile | TI-CPW-01-P | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-445 | Profile | TI-CPW-01-P | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-446 | Profile | TI-CPW-01-P | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-447 | Profile | TI-CPW-01-P | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-448 | Profile | TI-CPW-01-P | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-058 | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-057 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-058 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-059 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-060 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-061 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-062 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-063 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-064 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-065 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-066 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-067 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-068 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-069 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-070 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-071 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-072 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-073 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-074 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-075 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-076 | Sample Tracking | TI-SPT-01 / LI-SPT-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-441 | Assay Pack Setting | TI-STN-08-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-484 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-485 | Policy Setting | TI-STN-01-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-486 | Policy Setting | TI-STN-01-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-487 | Policy Setting | TI-STN-01-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-488 | Policy Setting | TI-STN-01-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-443 | System Setting | LI-STN-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-444 | System Setting | LI-STN-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-445 | System Setting | LI-STN-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-446 | System Setting | LI-STN-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-447 | System Setting | LI-STN-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-448 | System Setting | LI-STN-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-497 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-058 | Statistical Analysis | TI-STA-05-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-IVT-130 | Statistical Analysis | TI-STA-07-01 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-068 | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 | 번역 추가 (Korean) |  | - | 한국어 빈칸 점검 (서보경 요청): 고유명사 · 코드 · 단위 표기라 영어 그대로 (다른 다섯 언어도 모두 -) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-001 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | 대시보드 (전체) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 5행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-004 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | Lot 그룹화 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 8행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-005 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | Carrier 준비 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 9행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-006 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | Material 투입 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 10행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-007 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | 폐기함 비우기 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 11행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-008 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | Trolley 정보 보기 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 12행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-023 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | 이벤트 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 27행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-030 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | SMTP 설정 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 34행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-031 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | Tube 설정 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 35행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-032 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | Assay Pack 설정 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 36행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-034 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | 가동 보고서 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 38행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-035 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | 프로그램 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 39행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-036 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | 매뉴얼 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 40행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-039 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | 프로필 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 43행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-040 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | 일반 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 44행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-041 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | 비밀번호 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 45행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-042 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | 로그아웃 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 46행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-043 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | 시스템 종료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 47행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-048 | 공통 B. 메뉴 / 내비게이션 |  | 번역 추가 (Korean) |  | 이벤트 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) B.메뉴_내비게이션 시트 52행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-SCD-016 | 공통 C. 상태값 / 코드값 |  | 번역 추가 (Korean) |  | 일시 정지됨 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) C.상태값_코드값 시트 20행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-SCD-017 | 공통 C. 상태값 / 코드값 |  | 번역 추가 (Korean) |  | 일시 정지 중 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) C.상태값_코드값 시트 21행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-SCD-036 | 공통 C. 상태값 / 코드값 |  | 번역 추가 (Korean) |  | 만재 임박 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) C.상태값_코드값 시트 40행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-SCD-037 | 공통 C. 상태값 / 코드값 |  | 번역 추가 (Korean) |  | 여유 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) C.상태값_코드값 시트 41행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-SCD-045 | 공통 C. 상태값 / 코드값 |  | 번역 추가 (Korean) |  | 부족 임박 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) C.상태값_코드값 시트 49행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-SCD-046 | 공통 C. 상태값 / 코드값 |  | 번역 추가 (Korean) |  | 충분 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) C.상태값_코드값 시트 50행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-SCD-054 | 공통 C. 상태값 / 코드값 |  | 번역 추가 (Korean) |  | 성공 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) C.상태값_코드값 시트 58행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-BTN-019 | 공통 D. 버튼 |  | 번역 추가 (Korean) |  | 재전송 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) D.버튼 시트 23행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-032 | Dashboard (All) | TI-ADS-P | 번역 추가 (Korean) |  | 표기명 편집 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1306행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-033 | Dashboard (All) | TI-ADS-P | 번역 추가 (Korean) |  | 표기명 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1307행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-034 | Dashboard (All) | TI-ADS-P | 번역 추가 (Korean) |  | 대시보드에 표시되는 장비 이름을 변경합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1308행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-035 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | 입력 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1311행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-001 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | 오늘의 오더 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1252행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-002 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | 오더 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1253행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-026 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | 일시 정지됨 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1020행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-027 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | 재고 상태 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 399행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-029 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | 부족 임박 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 150행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-031 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | 만재 임박 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 182행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-036 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | 장비 상태 및 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1340행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-037 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | (장비 단위: 대) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1341행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-001 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | 오늘의 오더 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1252행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-002 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | 오더 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1253행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-008 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | 장비 상태 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1272행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-026 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | 일시 정지됨 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1020행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-006 | Dashboard | LI-DAS | 번역 추가 (Korean) |  | 초기화 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1281행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-007 | Dashboard | LI-DAS | 번역 추가 (Korean) |  | 정지 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1282행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-027 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | 재고 상태 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 399행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-029 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | 부족 임박 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 150행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-031 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | 만재 임박 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 182행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-EVT-041 | Event History | TI-EVT-02-P / LI-EVT-02-P / TI-EVT-01-P / LI-EVT-01-P | 번역 추가 (Korean) |  | 이벤트 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 21행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-EVT-045 | Event History | TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P | 번역 추가 (Korean) |  | 영향 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 58행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-EVT-046 | Event History | TI-EVT-02-P / LI-EVT-02-P | 번역 추가 (Korean) |  | 모두 닫기 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 71행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-001 | Information | TI-INF / LI-INF / TI-INF-01-P / LI-INF-01-P | 번역 추가 (Korean) |  | Release 노트 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1171행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-002 | Information | TI-INF / LI-INF / TI-INF-02-P / LI-INF-02-P | 번역 추가 (Korean) |  | 설치 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1172행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-003 | Information | TI-INF / LI-INF | 번역 추가 (Korean) |  | 다중 검사실의 새로운 아키텍처 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1173행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-004 | Information | TI-INF / LI-INF | 번역 추가 (Korean) |  | 개별 장비 관리에서 자율 운영 검사실로 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1174행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-005 | Information | TI-INF / LI-INF | 번역 추가 (Korean) |  | CURECA™는 다중 검사실을 위한 새로운 기반을 구축합니다. 기존 자동화의 한계를 넘어, Seegene의 고도화된 다중 검사 기술을 하나의 통합된 모듈 시스템 아키텍처에 구현합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1175행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-006 | Information | TI-INF / LI-INF | 번역 추가 (Korean) |  | 검체 전처리, 핵산 추출 및 PCR 과정을 하나의 연속된 워크플로우로 연결하여 검사실 운영 절차를 간소화하고, 모듈 추가를 통해 유연하게 확장할 수 있습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1176행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-007 | Information | TI-INF / LI-INF | 번역 추가 (Korean) |  | 변화하는 검사실 요구사항에 맞춰 설계된 CURECA™는 신속한 프로세스 최적화와 장기적으로 안정적인 확장성을 제공합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1177행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-008 | Information | TI-INF-02-P / LI-INF-02-P | 번역 추가 (Korean) |  | 버전 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 913행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-009 | Information | TI-INF-02-P / LI-INF-02-P | 번역 추가 (Korean) |  | 데이터 초기화 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1182행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-012 | Information | TI-INF-03-01 | 번역 추가 (Korean) |  | 검사 보고서 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1185행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-013 | Information | TI-INF-03-01 | 번역 추가 (Korean) |  | 프로그램 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1186행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-014 | Information | TI-INF-03-01 | 번역 추가 (Korean) |  | 매뉴얼 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1187행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-015 | Information | TI-INF-03-01 | 번역 추가 (Korean) |  | 보고서 ID, 배치 ID, 검사자 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1188행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-017 | Information | TI-INF-03-01 / TI-INF-03-02 | 번역 추가 (Korean) |  | 종료 상태 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1190행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-018 | Information | TI-INF-03-01 | 번역 추가 (Korean) |  | 검사 부분 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1195행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-019 | Information | TI-INF-03-01 | 번역 추가 (Korean) |  | 검사 중지 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1196행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-020 | Information | TI-INF-03-01 | 번역 추가 (Korean) |  | 생성 일자 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1197행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-021 | Information | TI-INF-03-01 | 번역 추가 (Korean) |  | 다운로드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1201행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-022 | Information | TI-INF-03-01 / TI-INF-03-02 | 번역 추가 (Korean) |  | 보고서 ID | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1202행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-023 | Information | TI-INF-03-01 / TI-INF-03-02 | 번역 추가 (Korean) |  | 배치 ID | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1203행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-024 | Information | TI-INF-03-01 / TI-INF-03-02 | 번역 추가 (Korean) |  | 실행자 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1204행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-025 | Information | TI-INF-03-01 / TI-INF-03-02 | 번역 추가 (Korean) |  | 생성 일시 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1205행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-218 | Information | TI-INF-03-01 | 번역 추가 (Korean) |  | 보기 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 678행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-027 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | CURECA (유형별 모듈 수) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1208행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-028 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 실행 요약 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1209행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-030 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 검체 (전체 / 진행 완료) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1212행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-029 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 제품 (전체 / 진행 완료) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1213행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-031 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 총 TAT (Turnaround Time) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1214행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-032 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 제품군별 검사 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1217행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-033 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 그룹 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1219행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-034 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 비율 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1222행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-035 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 단계별 검사 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1223행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-036 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 제품 상태 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1226행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-038 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 | 번역 추가 (Korean) |  | 검사 이벤트 요약 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1228행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-039 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 | 번역 추가 (Korean) |  | 유형별 이벤트 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1229행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-040 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 | 번역 추가 (Korean) |  | 모듈 유형별 이벤트 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1237행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-041 | Information | TI-INF-03-02 / TI-INF-03-02/Case1 | 번역 추가 (Korean) |  | 이벤트 이력 (장비 유형만) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1238행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-042 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 모듈 / 유닛 동작 요약 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1244행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-043 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 모듈 / 유닛 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1245행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-044 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 해당 검사 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1247행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-045 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 누적 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1248행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-046 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 장비 이벤트 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1249행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-047 | Information | TI-INF-03-02 | 번역 추가 (Korean) |  | 00시간 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1250행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-048 | Information | TI-INF-03-02/Case1 | 번역 추가 (Korean) |  | 에러 이벤트가 발생하지 않았습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1251행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-026 | Instrument | TI-INS-01-T / LI-INS-01-T / LI-INS-01-P | 번역 추가 (Korean) |  | 일시 정지됨 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1020행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-029 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | 일시 정지 중 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1021행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-059 | Instrument | TI-INS-02-T / LI-INS-02-T | 번역 추가 (Korean) |  | 여유 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 183행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-053 | Instrument | LI-INS-01-P / LI-INS-02-T | 번역 추가 (Korean) |  | 잠금 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1042행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-040 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | 장비 가동 중에는 잠금을 해제할 수 없습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1045행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-054 | Instrument | TI-INS-02-T / LI-INS-02-T | 번역 추가 (Korean) |  | 항목 없음 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1063행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-043 | Instrument | TI-INS-02-T / LI-INS-02-T / TI-INS-02-01-P / LI-INS-02-01-P | 번역 추가 (Korean) |  | 관리 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1073행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-044 | Instrument | TI-INS-02-01-P / LI-INS-02-01-P | 번역 추가 (Korean) |  | 모듈 - 장치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1074행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-045 | Instrument | TI-INS-02-01-P / LI-INS-02-01-P | 번역 추가 (Korean) |  | 일련번호 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1075행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-046 | Instrument | TI-INS-02-01-P | 번역 추가 (Korean) |  | 활성화 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 989행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-047 | Instrument | TI-INS-02-01-P | 번역 추가 (Korean) |  | 비활성화 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 990행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-044 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-02-T / LI-IVT-02-T / TI-IVT-03-T / LI-IVT-03-T / TI-IVT-04-T / LI-IVT-04-T / TI-IVT-05-T / LI-IVT-05-T / TI-IVT-06-T / LI-IVT-06-T | 번역 추가 (Korean) |  | 소모품 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 153행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-043 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-02-T / LI-IVT-02-T / TI-IVT-03-T / LI-IVT-03-T / TI-IVT-04-T / LI-IVT-04-T / TI-IVT-05-T / LI-IVT-05-T / TI-IVT-06-T / LI-IVT-06-T | 번역 추가 (Korean) |  | 시약 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 382행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-027 | Inventory | LI-IVT-01-T / TI-IVT-01-T | 번역 추가 (Korean) |  | 재고 상태 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 399행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-041 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 추가 (Korean) |  | 장비 가동 중이거나 Inbound Trolley가 도킹된 경우에만 표시됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 402행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-042 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 추가 (Korean) |  | Run에 필요한 소모품 수량을 표시합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 403행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-029 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-03-T / LI-IVT-03-T / TI-IVT-04-T / LI-IVT-04-T | 번역 추가 (Korean) |  | 부족 임박 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 150행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-031 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-05-T / LI-IVT-05-T | 번역 추가 (Korean) |  | 만재 임박 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 182행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-060 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-05-T / LI-IVT-05-T | 번역 추가 (Korean) |  | 충전율(%) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 185행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-044 | Inventory | TI-IVT-02-T / LI-IVT-02-T | 번역 추가 (Korean) |  | 검체 (Inbound Trolley) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 426행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-045 | Inventory | TI-IVT-02-T / LI-IVT-02-T | 번역 추가 (Korean) |  | 검체 (검사 진행 중) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 427행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-046 | Inventory | TI-IVT-02-T / LI-IVT-02-T | 번역 추가 (Korean) |  | 검체 (Outbound Trolley) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 428행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-043 | Inventory | TI-IVT-03-T / LI-IVT-03-T / TI-IVT-04-T / LI-IVT-04-T | 번역 추가 (Korean) |  | 충분 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 151행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-045 | Inventory | TI-IVT-03-T / LI-IVT-03-T | 번역 추가 (Korean) |  | Plates | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 154행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-046 | Inventory | TI-IVT-03-T / LI-IVT-03-T | 번역 추가 (Korean) |  | Tips | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 155행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-050 | Inventory | TI-IVT-03-T / LI-IVT-03-T / TI-IVT-03-T-P / LI-IVT-03-T-P / TI-IVT-04-T / LI-IVT-04-T / TI-IVT-04-T-P / LI-IVT-04-T-P | 번역 추가 (Korean) |  | 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 159행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-052 | Inventory | TI-IVT-03-T / LI-IVT-03-T / TI-IVT-04-T / LI-IVT-04-T | 번역 추가 (Korean) |  | 용량이 고정된 Storage만 표시됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 164행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-053 | Inventory | TI-IVT-03-T / LI-IVT-03-T / TI-IVT-04-T / LI-IVT-04-T | 번역 추가 (Korean) |  | Run 가능 여부에 따라 상태가 결정됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 165행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-047 | Inventory | TI-IVT-03-T-P / LI-IVT-03-T-P / TI-IVT-04-T-P / LI-IVT-04-T-P | 번역 추가 (Korean) |  | 보관 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 455행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-048 | Inventory | TI-IVT-03-T-P / LI-IVT-03-T-P / TI-IVT-04-T-P / LI-IVT-04-T-P | 번역 추가 (Korean) |  | 입고일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 456행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-049 | Inventory | TI-IVT-04-T / LI-IVT-04-T | 번역 추가 (Korean) |  | 시약 유형 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 171행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-048 | Inventory | TI-IVT-04-T / LI-IVT-04-T | 번역 추가 (Korean) |  | 전처리 시약 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 172행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-058 | Inventory | TI-IVT-04-T / LI-IVT-04-T | 번역 추가 (Korean) |  | 유효기간이 만료된 시약은 모듈에 따라 폐기되거나 미사용 상태로 반환됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 180행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-050 | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P | 번역 추가 (Korean) |  | 시약 잔여량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 467행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-051 | Inventory | TI-IVT-04-T-P / LI-IVT-04-T-P | 번역 추가 (Korean) |  | 사용 횟수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 468행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-059 | Inventory | TI-IVT-05-T / LI-IVT-05-T | 번역 추가 (Korean) |  | 여유 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 183행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-LOG-008 | Login | TI-LOG / LI-LOG / TI-LOG-01 / LI-LOG-01 | 번역 추가 (Korean) |  | 다중 검사실의 새로운 아키텍처 개별 장비 관리에서 자율 운영 검사실로 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 79행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-001 | Material Setup | LI-TSS-LTG / LI-TSS-LTG-01-01 / LI-TSS-LTG-01-02 / LI-TSS-LTG-02-01 / LI-TSS-LTG-02-02 / LI-TSS-LTG-02-03 | 번역 추가 (Korean) |  | Lot 그룹화 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1345행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-002 | Material Setup | LI-TSS-LTG | 번역 추가 (Korean) |  | Lot 그룹화 항목 선택 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1346행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-003 | Material Setup | LI-TSS-LTG / LI-TSS-LTG-01-01 / LI-TSS-LTG-01-02 | 번역 추가 (Korean) |  | Universal Cartridge Kit 그룹화 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1347행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-004 | Material Setup | LI-TSS-LTG / LI-TSS-LTG-02-01 / LI-TSS-LTG-02-02 / LI-TSS-LTG-02-03 | 번역 추가 (Korean) |  | PCR Reagent Kit 그룹화 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1348행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-005 | Material Setup | LI-TSS-LTG-01-01 / LI-TSS-LTG-01-02 | 번역 추가 (Korean) |  | Lot 그룹화를 위한 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1349행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-006 | Material Setup | LI-TSS-LTG-01-01 / LI-TSS-LTG-01-02 / LI-TSS-LTG-02-01 / LI-TSS-LTG-02-02 / LI-TSS-LTG-02-03 | 번역 추가 (Korean) |  | Lot 그룹화 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1350행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-007 | Material Setup | LI-TSS-LTG-01-01 | 번역 추가 (Korean) |  | EB Tub 측면의 바코드를 스캔합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1352행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-008 | Material Setup | LI-TSS-LTG-01-01 | 번역 추가 (Korean) |  | EB Tub와 동일한 박스에 들어 있는 MB Tube의 바코드를 스캔합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1353행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-009 | Material Setup | LI-TSS-LTG-01-01 | 번역 추가 (Korean) |  | EB Tub와 동일한 박스에 들어 있는 PK Tube의 바코드를 스캔합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1354행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-010 | Material Setup | LI-TSS-LTG-01-01 / LI-TSS-LTG-02-02 | 번역 추가 (Korean) |  | Lot 그룹화 완료 후 아래의 [완료] 버튼을 클릭합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1355행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-011 | Material Setup | LI-TSS-LTG-01-01 / LI-TSS-LTG-01-02 | 번역 추가 (Korean) |  | Universal Cartridge Kit 그룹화 상세 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1356행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-180 | Material Setup | LI-TSS-PSI-SAM-01-03 / LI-TSS-PSI-SAM-02-02 / LI-TSS-PSI-SAM-03-02 / LI-TSS-CMP-01 / LI-TSS-PSI-LCR-01-03 / LI-TSS-PSI-LCR-02-02 / LI-TSS-PSI-PKI-03 / LI-TSS-PSI-LPR-03 / LI-TSS-DXI-01 / LI-TSS-DXI-02 / LI-TSS-DXI-03 / LI-TSS-DXI-04 / LI-TSS-DXI-05 / LI-TSS-DXI-06 | 번역 추가 (Korean) |  | 제거 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1360행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-015 | Material Setup | LI-TSS-LTG-01-02 / LI-TSS-LTG-02-03 | 번역 추가 (Korean) |  | Lot 그룹화가 완료되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1363행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-016 | Material Setup | LI-TSS-LTG-01-02 | 번역 추가 (Korean) |  | 다른 Lot을 그룹화하려면 EB Tube 측면의 바코드를 스캔합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1364행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-018 | Material Setup | LI-TSS-LTG-01-02 / LI-TSS-LTG-02-03 / LI-TSS-PSI-SAM-01-04 / LI-TSS-PSI-SAM-02-03 / LI-TSS-PSI-SAM-03-03 | 번역 추가 (Korean) |  | 새로 추가 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1366행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-019 | Material Setup | LI-TSS-LTG-01-02 / LI-TSS-LTG-02-03 / LI-TSS-PSI-SAM-01-04 / LI-TSS-PSI-SAM-02-03 / LI-TSS-PSI-SAM-03-03 | 번역 추가 (Korean) |  | 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1367행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-023 | Material Setup | LI-TSS-LTG-02-01 | 번역 추가 (Korean) |  | PCR Box의 바코드를 스캔합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1371행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-025 | Material Setup | LI-TSS-LTG-02-02 | 번역 추가 (Korean) |  | PCR Reagent Kit 그룹화 상세 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1373행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-181 | Material Setup | LI-TSS-CMP-01 | 번역 추가 (Korean) |  | 제거할 위치 선택 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1378행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-182 | Material Setup | LI-TSS-CMP-01 | 번역 추가 (Korean) |  | 선택 안 됨 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1381행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-183 | Material Setup | LI-TSS-CMP-01 / LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 선택됨 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1382행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-184 | Material Setup | LI-TSS-CMP-01 | 번역 추가 (Korean) |  | 첫 번째 PCR Box | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1383행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-185 | Material Setup | LI-TSS-CMP-01 | 번역 추가 (Korean) |  | 두 번째 PCR Box | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1384행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-030 | Material Setup | LI-TSS-PSI / LI-TSS-PSI-SAM / LI-TSS-PSI-SAM-01-01 / LI-TSS-PSI-SAM-01-02 / LI-TSS-PSI-SAM-01-03 / LI-TSS-PSI-SAM-01-04 / LI-TSS-PSI-SAM-02-01 / LI-TSS-PSI-SAM-02-02 / LI-TSS-PSI-SAM-02-03 / LI-TSS-PSI-SAM-03-01 / LI-TSS-PSI-SAM-03-02 / LI-TSS-PSI-SAM-03-03 | 번역 추가 (Korean) |  | Carrier 준비 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1386행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-031 | Material Setup | LI-TSS-PSI | 번역 추가 (Korean) |  | Carrier에 검사 재료를 장착하기 위한 안내를 선택합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1387행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-032 | Material Setup | LI-TSS-PSI / LI-TSS-PSI-SAM | 번역 추가 (Korean) |  | 검체를 Trolley에 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1388행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-033 | Material Setup | LI-TSS-PSI / LI-TSS-PSI-SAM / LI-TSS-PSI-SAM-01-01 / LI-TSS-PSI-SAM-01-02 / LI-TSS-PSI-SAM-01-03 / LI-TSS-PSI-SAM-01-04 | 번역 추가 (Korean) |  | 검체를 Socket에 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1389행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-034 | Material Setup | LI-TSS-PSI / LI-TSS-PSI-SAM / LI-TSS-PSI-SAM-02-01 / LI-TSS-PSI-SAM-02-02 / LI-TSS-PSI-SAM-02-03 | 번역 추가 (Korean) |  | Socket을 Tray에 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1390행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-035 | Material Setup | LI-TSS-PSI / LI-TSS-PSI-SAM / LI-TSS-PSI-SAM-03-01 / LI-TSS-PSI-SAM-03-02 / LI-TSS-PSI-SAM-03-03 | 번역 추가 (Korean) |  | Tray를 Trolley에 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1391행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-036 | Material Setup | LI-TSS-PSI | 번역 추가 (Korean) |  | 소모품 및 시약을 Trolley에 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1392행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-037 | Material Setup | LI-TSS-PSI | 번역 추가 (Korean) |  | 소모품 및 시약을 Tray에 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1393행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-038 | Material Setup | LI-TSS-PSI | 번역 추가 (Korean) |  | PK/IC Tube 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1394행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-039 | Material Setup | LI-TSS-PSI | 번역 추가 (Korean) |  | PCR 시약 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1395행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-040 | Material Setup | LI-TSS-PSI | 번역 추가 (Korean) |  | MM Tube 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1396행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-041 | Material Setup | LI-TSS-PSI-SAM-01-01 / LI-TSS-PSI-SAM-01-02 / LI-TSS-PSI-SAM-01-03 / LI-TSS-PSI-SAM-01-04 | 번역 추가 (Korean) |  | Sample tube 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1398행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-042 | Material Setup | LI-TSS-PSI-SAM-01-01 / LI-TSS-PSI-SAM-01-02 / LI-TSS-PSI-SAM-01-03 / LI-TSS-PSI-SAM-01-04 | 번역 추가 (Korean) |  | Socket 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1399행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-043 | Material Setup | LI-TSS-PSI-SAM-01-01 / LI-TSS-PSI-SAM-01-02 / LI-TSS-PSI-SAM-01-03 / LI-TSS-PSI-SAM-01-04 | 번역 추가 (Korean) |  | Sample tube 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1400행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-044 | Material Setup | LI-TSS-PSI-SAM-01-01 / LI-TSS-PSI-SAM-01-02 / LI-TSS-PSI-SAM-01-03 / LI-TSS-PSI-SAM-01-04 | 번역 추가 (Korean) |  | Socket 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1401행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-045 | Material Setup | LI-TSS-PSI-SAM-01-01 | 번역 추가 (Korean) |  | Sample tube의 바코드를 스캔하여 Socket 종류를 확인하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1402행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-047 | Material Setup | LI-TSS-PSI-SAM-01-02 / LI-TSS-PSI-SAM-01-03 | 번역 추가 (Korean) |  | 선택한 Socket | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1405행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-049 | Material Setup | LI-TSS-PSI-SAM-01-02 | 번역 추가 (Korean) |  | 화면에 표시된 Socket 종류를 확인하고 준비하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1407행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-050 | Material Setup | LI-TSS-PSI-SAM-01-02 | 번역 추가 (Korean) |  | Socket을 Rack에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1408행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-051 | Material Setup | LI-TSS-PSI-SAM-01-02 | 번역 추가 (Korean) |  | Socket의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1409행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-052 | Material Setup | LI-TSS-PSI-SAM-01-03 | 번역 추가 (Korean) |  | Sample tube의 바코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1410행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-053 | Material Setup | LI-TSS-PSI-SAM-01-03 | 번역 추가 (Korean) |  | 화면에 표시된 위치에 Sample을 장착해주세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1411행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-054 | Material Setup | LI-TSS-PSI-SAM-01-03 | 번역 추가 (Korean) |  | 이 Socket에 넣을 수 있는 다른 Sample의 바코드를 스캔한 후, 화면에 표시된 위치에 장착해주세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1412행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-056 | Material Setup | LI-TSS-PSI-SAM-01-03 | 번역 추가 (Korean) |  | Sample 장착이 완료되면 아래의 [완료] 버튼을 클릭하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1414행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-186 | Material Setup | LI-TSS-PSI-SAM-01-03 | 번역 추가 (Korean) |  | Sample Tube ID | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1416행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-058 | Material Setup | LI-TSS-PSI-SAM-01-04 / LI-TSS-PSI-SAM-02-03 / LI-TSS-PSI-SAM-03-03 | 번역 추가 (Korean) |  | 새 Sample | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1417행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-059 | Material Setup | LI-TSS-PSI-SAM-01-04 | 번역 추가 (Korean) |  | Socket 구성이 완료되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1418행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-060 | Material Setup | LI-TSS-PSI-SAM-01-04 | 번역 추가 (Korean) |  | 다른 Socket을 구성하려면 [새로 추가] 버튼을 클릭하거나 새 Sample tube의 바코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1419행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-062 | Material Setup | LI-TSS-PSI-SAM-02-01 / LI-TSS-PSI-SAM-02-02 / LI-TSS-PSI-SAM-02-03 | 번역 추가 (Korean) |  | Tray 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1421행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-063 | Material Setup | LI-TSS-PSI-SAM-02-01 / LI-TSS-PSI-SAM-02-02 / LI-TSS-PSI-SAM-02-03 | 번역 추가 (Korean) |  | 장착된 Socket 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1422행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-064 | Material Setup | LI-TSS-PSI-SAM-02-01 / LI-TSS-PSI-SAM-02-02 / LI-TSS-PSI-SAM-02-03 | 번역 추가 (Korean) |  | Tray 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1423행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-065 | Material Setup | LI-TSS-PSI-SAM-02-01 | 번역 추가 (Korean) |  | 빈 Tray의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1424행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-066 | Material Setup | LI-TSS-PSI-SAM-01-01 / LI-TSS-PSI-SAM-02-01 / LI-TSS-PSI-SAM-03-01 / LI-TSS-LTG-02-01 | 번역 추가 (Korean) |  | 스캔이 완료되면 다음 화면으로 이동합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1425행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-067 | Material Setup | LI-TSS-PSI-SAM-02-02 | 번역 추가 (Korean) |  | QR 코드: 오른쪽에 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1426행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-068 | Material Setup | LI-TSS-PSI-SAM-02-02 / LI-TSS-PSI-SAM-03-02 | 번역 추가 (Korean) |  | 1~3단계 반복 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1427행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-069 | Material Setup | LI-TSS-PSI-SAM-02-02 | 번역 추가 (Korean) |  | Sample이 장착된 Socket의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1428행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-071 | Material Setup | LI-TSS-PSI-SAM-02-02 | 번역 추가 (Korean) |  | QR 코드가 오른쪽을 향하도록 Socket을 Tray에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1430행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-073 | Material Setup | LI-TSS-PSI-SAM-02-02 | 번역 추가 (Korean) |  | Tray 내 장착된 Slot 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1433행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-075 | Material Setup | LI-TSS-PSI-SAM-02-03 | 번역 추가 (Korean) |  | 새 Tray | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1435행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-076 | Material Setup | LI-TSS-PSI-SAM-02-03 | 번역 추가 (Korean) |  | Tray 구성이 완료되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1436행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-077 | Material Setup | LI-TSS-PSI-SAM-02-03 | 번역 추가 (Korean) |  | 다른 Tray를 구성하려면 [새로 추가] 버튼을 누르거나 새 Tray의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1437행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-078 | Material Setup | LI-TSS-PSI-SAM-03-01 / LI-TSS-PSI-SAM-03-02 / LI-TSS-PSI-SAM-03-03 | 번역 추가 (Korean) |  | Trolley 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1438행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-079 | Material Setup | LI-TSS-PSI-SAM-03-01 / LI-TSS-PSI-SAM-03-02 / LI-TSS-PSI-SAM-03-03 | 번역 추가 (Korean) |  | 장착된 Tray 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1439행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-080 | Material Setup | LI-TSS-PSI-SAM-03-01 / LI-TSS-PSI-SAM-03-02 / LI-TSS-PSI-SAM-03-03 | 번역 추가 (Korean) |  | Trolley 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1440행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-081 | Material Setup | LI-TSS-PSI-SAM-03-01 | 번역 추가 (Korean) |  | 빈 Trolley의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1441행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-082 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 추가 (Korean) |  | Socket이 장착된 Tray의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1442행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-083 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 추가 (Korean) |  | Trolley Floor의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1443행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-087 | Material Setup | LI-TSS-PSI-SAM-03-03 | 번역 추가 (Korean) |  | Trolley 구성이 완료되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1447행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-088 | Material Setup | LI-TSS-PSI-SAM-03-03 | 번역 추가 (Korean) |  | 다른 Trolley를 구성하려면 [새로 추가] 버튼을 누르거나 새 Trolley의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1448행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-036 | Material Setup | LI-TSS-PSI-LCR | 번역 추가 (Korean) |  | 소모품 및 시약을 Trolley에 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1392행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-037 | Material Setup | LI-TSS-PSI-LCR / LI-TSS-PSI-LCR-01-01 / LI-TSS-PSI-LCR-01-02 / LI-TSS-PSI-LCR-01-03 / LI-TSS-PSI-LCR-01-04 | 번역 추가 (Korean) |  | 소모품 및 시약을 Tray에 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1393행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-035 | Material Setup | LI-TSS-PSI-LCR / LI-TSS-PSI-LCR-02-01 / LI-TSS-PSI-LCR-02-02 / LI-TSS-PSI-LCR-02-03 | 번역 추가 (Korean) |  | Tray를 Trolley에 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1391행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-089 | Material Setup | LI-TSS-PSI-01 | 번역 추가 (Korean) |  | Trolley 선택 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1453행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-090 | Material Setup | LI-TSS-PSI-01 | 번역 추가 (Korean) |  | Trolley 명칭 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1454행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-091 | Material Setup | LI-TSS-PSI-01 | 번역 추가 (Korean) |  | 셋업 일시 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1455행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-092 | Material Setup | LI-TSS-PSI-01 | 번역 추가 (Korean) |  | 건너뛰기 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1456행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-093 | Material Setup | LI-TSS-PSI-01 | 번역 추가 (Korean) |  | 선택 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1457행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-094 | Material Setup | LI-TSS-PSI-01 | 번역 추가 (Korean) |  | 잠시 기다려 주세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1458행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-095 | Material Setup | LI-TSS-PSI-01 | 번역 추가 (Korean) |  | 몇 분 정도 소요될 수 있습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1459행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-096 | Material Setup | LI-TSS-PSI-LCR-01-01 / LI-TSS-PSI-LCR-01-02 / LI-TSS-PSI-LCR-01-03 / LI-TSS-PSI-LCR-01-04 | 번역 추가 (Korean) |  | 필요 수량 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1461행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-062 | Material Setup | LI-TSS-PSI-LCR-01-01 / LI-TSS-PSI-LCR-01-02 / LI-TSS-PSI-LCR-01-03 / LI-TSS-PSI-LCR-01-04 | 번역 추가 (Korean) |  | Tray 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1421행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-147 | Material Setup | LI-TSS-PSI-LCR-01-01 / LI-TSS-PSI-LCR-01-02 / LI-TSS-PSI-LCR-01-03 / LI-TSS-PSI-LCR-01-04 | 번역 추가 (Korean) |  | Material 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1463행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-064 | Material Setup | LI-TSS-PSI-LCR-01-01 / LI-TSS-PSI-LCR-01-02 / LI-TSS-PSI-LCR-01-03 / LI-TSS-PSI-LCR-01-04 | 번역 추가 (Korean) |  | Tray 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1423행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-097 | Material Setup | LI-TSS-PSI-LCR-01-01 | 번역 추가 (Korean) |  | 시약 필요 수량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1465행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-098 | Material Setup | LI-TSS-PSI-LCR-01-01 | 번역 추가 (Korean) |  | 소모품 필요 수량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1466행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-099 | Material Setup | LI-TSS-PSI-LCR-01-01 | 번역 추가 (Korean) |  | 화면에 표시된 소모품 또는 시약 수량에 맞게 준비하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1467행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-100 | Material Setup | LI-TSS-PSI-LCR-01-01 | 번역 추가 (Korean) |  | 소모품 또는 시약 준비가 완료되면 아래의 [다음] 버튼을 누르세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1468행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-260 | Material Setup | LI-TSS-PSI-LCR-01-02 / LI-TSS-PSI-LCR-02-01 / LI-TSS-PSI-PKI-02 / LI-TSS-PSI-LPR-02 / LI-TSS-PSI-LMM-01 | 번역 추가 (Korean) |  | 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1470행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-065 | Material Setup | LI-TSS-PSI-LCR-01-02 | 번역 추가 (Korean) |  | 빈 Tray의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1424행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-066 | Material Setup | LI-TSS-PSI-LCR-01-02 / LI-TSS-PSI-LCR-02-01 / LI-TSS-PSI-PKI-02 | 번역 추가 (Korean) |  | 스캔이 완료되면 다음 화면으로 이동합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1425행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-101 | Material Setup | LI-TSS-PSI-LCR-01-02 / LI-TSS-PSI-LCR-01-03 / LI-TSS-PSI-LCR-01-04 / LI-TSS-PSI-PKI-02 / LI-TSS-PSI-PKI-03 / LI-TSS-PSI-PKI-04 | 번역 추가 (Korean) |  | 필요 수량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1473행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-068 | Material Setup | LI-TSS-PSI-LCR-01-03 / LI-TSS-PSI-LCR-02-02 | 번역 추가 (Korean) |  | 1~3단계 반복 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1427행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-102 | Material Setup | LI-TSS-PSI-LCR-01-03 | 번역 추가 (Korean) |  | 바코드: 오른쪽에 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1478행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-103 | Material Setup | LI-TSS-PSI-LCR-01-03 | 번역 추가 (Korean) |  | 소모품 또는 시약을 Rack에 장착하고(DWP 제외) QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1479행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-261 | Material Setup | LI-TSS-PSI-LCR-01-03 | 번역 추가 (Korean) |  | 참고: 재사용 가능한 Socket 또는 Tub Frame의 경우 QR 코드를 스캔한 후 2단계로 진행하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1480행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-104 | Material Setup | LI-TSS-PSI-LCR-01-03 | 번역 추가 (Korean) |  | 바코드가 오른쪽을 향하도록 Rack을 Tray에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1482행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-105 | Material Setup | LI-TSS-PSI-LCR-01-03 | 번역 추가 (Korean) |  | 필요 수량만큼 장착될 때까지 1~3단계를 반복한 후 [완료] 버튼을 누르세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1483행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-073 | Material Setup | LI-TSS-PSI-LCR-01-03 | 번역 추가 (Korean) |  | Tray 내 장착된 Slot 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1433행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-106 | Material Setup | LI-TSS-PSI-LCR-01-03 / LI-TSS-PSI-LCR-01-03-01 | 번역 추가 (Korean) |  | 1단계 안내 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1485행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-107 | Material Setup | LI-TSS-PSI-LCR-01-03 | 번역 추가 (Korean) |  | Standard Tube/Tub | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1486행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-108 | Material Setup | LI-TSS-PSI-LCR-01-03-01 | 번역 추가 (Korean) |  | Socket을 Rack에 장착한 후 Socket QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1491행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-109 | Material Setup | LI-TSS-PSI-LCR-01-03-01 | 번역 추가 (Korean) |  | 장착된 Standard Tube 중 하나의 바코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1492행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-110 | Material Setup | LI-TSS-PSI-LCR-01-03-01 | 번역 추가 (Korean) |  | 이 팝업을 닫고 2단계로 진행하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1493행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-111 | Material Setup | LI-TSS-PSI-LCR-01-03-01 | 번역 추가 (Korean) |  | Tub Frame을 Rack에 장착한 후 Tub Frame QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1495행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-112 | Material Setup | LI-TSS-PSI-LCR-01-03-01 | 번역 추가 (Korean) |  | Tub QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1496행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-113 | Material Setup | LI-TSS-PSI-LCR-01-03-01 | 번역 추가 (Korean) |  | 화면에 표시된 대로 Cap과 Tub을 Tub Frame에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1497행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-180 | Material Setup | LI-TSS-PSI-LCR-01-03-01 | 번역 추가 (Korean) |  | 제거 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1360행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-075 | Material Setup | LI-TSS-PSI-LCR-01-04 | 번역 추가 (Korean) |  | 새 Tray | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1435행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-076 | Material Setup | LI-TSS-PSI-LCR-01-04 | 번역 추가 (Korean) |  | Tray 구성이 완료되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1436행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-077 | Material Setup | LI-TSS-PSI-LCR-01-04 | 번역 추가 (Korean) |  | 다른 Tray를 구성하려면 [새로 추가] 버튼을 누르거나 새 Tray의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1437행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-018 | Material Setup | LI-TSS-PSI-LCR-01-04 / LI-TSS-PSI-LCR-02-03 / LI-TSS-PSI-PKI-04 | 번역 추가 (Korean) |  | 새로 추가 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1366행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-019 | Material Setup | LI-TSS-PSI-LCR-01-04 / LI-TSS-PSI-LCR-02-03 / LI-TSS-PSI-PKI-04 | 번역 추가 (Korean) |  | 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1367행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-078 | Material Setup | LI-TSS-PSI-LCR-02-01 / LI-TSS-PSI-LCR-02-02 / LI-TSS-PSI-LCR-02-03 | 번역 추가 (Korean) |  | Trolley 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1438행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-079 | Material Setup | LI-TSS-PSI-LCR-02-01 / LI-TSS-PSI-LCR-02-02 / LI-TSS-PSI-LCR-02-03 | 번역 추가 (Korean) |  | 장착된 Tray 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1439행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-080 | Material Setup | LI-TSS-PSI-LCR-02-01 / LI-TSS-PSI-LCR-02-02 / LI-TSS-PSI-LCR-02-03 | 번역 추가 (Korean) |  | Trolley 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1440행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-081 | Material Setup | LI-TSS-PSI-LCR-02-01 | 번역 추가 (Korean) |  | 빈 Trolley의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1441행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-265 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 추가 (Korean) |  | 소모품 또는 시약이 장착된 Tray의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1509행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-083 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 추가 (Korean) |  | Trolley Floor의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1443행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-263 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 추가 (Korean) |  | * 참고: Trolley 1F에는 빈 Tray만 장착할 수 있습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1512행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-087 | Material Setup | LI-TSS-PSI-LCR-02-03 | 번역 추가 (Korean) |  | Trolley 구성이 완료되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1447행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-088 | Material Setup | LI-TSS-PSI-LCR-02-03 | 번역 추가 (Korean) |  | 다른 Trolley를 구성하려면 [새로 추가] 버튼을 누르거나 새 Trolley의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1448행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-038 | Material Setup | LI-TSS-PSI-PKI-01 / LI-TSS-PSI-PKI-02 / LI-TSS-PSI-PKI-03 / LI-TSS-PSI-PKI-04 | 번역 추가 (Korean) |  | PK/IC Tube 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1394행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-115 | Material Setup | LI-TSS-PSI-PKI-01 / LI-TSS-PSI-PKI-02 / LI-TSS-PSI-PKI-03 / LI-TSS-PSI-PKI-04 | 번역 추가 (Korean) |  | PK/IC Tube 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1521행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-042 | Material Setup | LI-TSS-PSI-PKI-01 / LI-TSS-PSI-PKI-02 / LI-TSS-PSI-PKI-03 / LI-TSS-PSI-PKI-04 | 번역 추가 (Korean) |  | Socket 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1399행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-116 | Material Setup | LI-TSS-PSI-PKI-01 / LI-TSS-PSI-PKI-02 / LI-TSS-PSI-PKI-03 / LI-TSS-PSI-PKI-04 | 번역 추가 (Korean) |  | PK/IC Tube 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1523행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-044 | Material Setup | LI-TSS-PSI-PKI-01 / LI-TSS-PSI-PKI-02 / LI-TSS-PSI-PKI-03 / LI-TSS-PSI-PKI-04 | 번역 추가 (Korean) |  | Socket 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1401행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-117 | Material Setup | LI-TSS-PSI-PKI-01 | 번역 추가 (Korean) |  | PK Tube 필요 수량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1525행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-118 | Material Setup | LI-TSS-PSI-PKI-01 | 번역 추가 (Korean) |  | IC Tube 필요 수량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1526행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-119 | Material Setup | LI-TSS-PSI-PKI-01 | 번역 추가 (Korean) |  | 화면에 표시된 PK/IC Tube 수량에 맞게 준비하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1527행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-120 | Material Setup | LI-TSS-PSI-PKI-01 | 번역 추가 (Korean) |  | PK/IC Tube 준비가 완료되면 아래의 [다음] 버튼을 누르세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1528행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-121 | Material Setup | LI-TSS-PSI-PKI-02 | 번역 추가 (Korean) |  | 화면에 표시된 G10 Socket을 Rack에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1529행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-051 | Material Setup | LI-TSS-PSI-PKI-02 | 번역 추가 (Korean) |  | Socket의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1409행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-123 | Material Setup | LI-TSS-PSI-PKI-03 | 번역 추가 (Korean) |  | 스캔한 Tube를 표시된 Slot에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1534행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-264 | Material Setup | LI-TSS-PSI-PKI-03 | 번역 추가 (Korean) |  | 빈 Socket이 남아 있는 상태로 다음 화면으로 진행하려면 아래의 [완료] 버튼을 누르세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1535행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-126 | Material Setup | LI-TSS-PSI-PKI-04 | 번역 추가 (Korean) |  | PK/IC Tube 장착이 완료되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1538행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-127 | Material Setup | LI-TSS-PSI-PKI-04 | 번역 추가 (Korean) |  | 다른 PK/IC Tube를 구성하려면 [새로 추가] 버튼을 누르거나 새 Socket의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1539행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-039 | Material Setup | LI-TSS-PSI-LPR-01 / LI-TSS-PSI-LPR-02 / LI-TSS-PSI-LPR-03 / LI-TSS-PSI-LPR-04 | 번역 추가 (Korean) |  | PCR 시약 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1395행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-128 | Material Setup | LI-TSS-PSI-LPR-01 / LI-TSS-PSI-LPR-02 / LI-TSS-PSI-LPR-03 / LI-TSS-PSI-LPR-04 | 번역 추가 (Korean) |  | PCR 시약 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1541행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-042 | Material Setup | LI-TSS-PSI-LPR-01 / LI-TSS-PSI-LPR-02 / LI-TSS-PSI-LPR-03 / LI-TSS-PSI-LPR-04 / LI-TSS-PSI-LMM-01 / LI-TSS-PSI-LMM-02 / LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | Socket 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1399행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-129 | Material Setup | LI-TSS-PSI-LPR-01 / LI-TSS-PSI-LPR-02 / LI-TSS-PSI-LPR-03 / LI-TSS-PSI-LPR-04 | 번역 추가 (Korean) |  | PCR 시약 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1543행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-044 | Material Setup | LI-TSS-PSI-LPR-01 / LI-TSS-PSI-LPR-02 / LI-TSS-PSI-LPR-03 / LI-TSS-PSI-LPR-04 / LI-TSS-PSI-LMM-01 / LI-TSS-PSI-LMM-02 / LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | Socket 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1401행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-130 | Material Setup | LI-TSS-PSI-LPR-01 | 번역 추가 (Korean) |  | PCR 시약 필요 수량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1545행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-131 | Material Setup | LI-TSS-PSI-LPR-01 | 번역 추가 (Korean) |  | 화면에 표시된 시약 수량에 맞게 준비하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1546행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-132 | Material Setup | LI-TSS-PSI-LPR-01 | 번역 추가 (Korean) |  | 시약 준비가 완료되면 아래의 [다음] 버튼을 누르세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1547행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-133 | Material Setup | LI-TSS-PSI-LPR-02 | 번역 추가 (Korean) |  | PCR 시약용 Socket의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1549행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-066 | Material Setup | LI-TSS-PSI-LPR-02 / LI-TSS-PSI-LMM-01 | 번역 추가 (Korean) |  | 스캔이 완료되면 다음 화면으로 이동합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1425행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-101 | Material Setup | LI-TSS-PSI-LPR-02 / LI-TSS-PSI-LPR-03 / LI-TSS-PSI-LPR-04 | 번역 추가 (Korean) |  | 필요 수량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1473행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-135 | Material Setup | LI-TSS-PSI-LPR-03 | 번역 추가 (Korean) |  | PCR 시약 Box의 바코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1553행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-136 | Material Setup | LI-TSS-PSI-LPR-03 | 번역 추가 (Korean) |  | PCR Box를 표시된 Slot에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1554행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-137 | Material Setup | LI-TSS-PSI-LPR-03 | 번역 추가 (Korean) |  | PCR 시약 장착이 완료되면 아래의 [완료] 버튼을 누르세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1556행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-101 | Material Setup | LI-TSS-PSI-LPR-03 | 번역 추가 (Korean) |  | 필요 수량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1473행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-138 | Material Setup | LI-TSS-PSI-LPR-03 | 번역 추가 (Korean) |  | Socket 내 장착된 PCR Box 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1558행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-059 | Material Setup | LI-TSS-PSI-LPR-04 | 번역 추가 (Korean) |  | Socket 구성이 완료되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1418행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-139 | Material Setup | LI-TSS-PSI-LPR-04 | 번역 추가 (Korean) |  | 다른 PCR 시약 Box를 구성하려면 [새로 추가] 버튼을 누르거나 새 PCR 시약 Socket의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1563행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-101 | Material Setup | LI-TSS-PSI-LPR-04 | 번역 추가 (Korean) |  | 필요 수량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1473행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-018 | Material Setup | LI-TSS-PSI-LPR-04 / LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | 새로 추가 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1366행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-019 | Material Setup | LI-TSS-PSI-LPR-04 / LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1367행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-040 | Material Setup | LI-TSS-PSI-LMM-01 / LI-TSS-PSI-LMM-02 / LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | MM Tube 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1396행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-042 | Material Setup | LI-TSS-PSI-LMM-01 | 번역 추가 (Korean) |  | Socket 스캔 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1399행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-140 | Material Setup | LI-TSS-PSI-LMM-01 / LI-TSS-PSI-LMM-02 / LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | MM Tube 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1572행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-044 | Material Setup | LI-TSS-PSI-LMM-01 | 번역 추가 (Korean) |  | Socket 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1401행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-051 | Material Setup | LI-TSS-PSI-LMM-01 | 번역 추가 (Korean) |  | Socket의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1409행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-066 | Material Setup | LI-TSS-PSI-LMM-01 | 번역 추가 (Korean) |  | 스캔이 완료되면 다음 화면으로 이동합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1425행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-142 | Material Setup | LI-TSS-PSI-LMM-02 | 번역 추가 (Korean) |  | 화면에 표시된 대로 MM Tube 14개를 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1577행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-143 | Material Setup | LI-TSS-PSI-LMM-02 | 번역 추가 (Korean) |  | MM Tube 장착이 완료되면 아래의 [완료] 버튼을 누르세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1578행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-144 | Material Setup | LI-TSS-PSI-LMM-02 | 번역 추가 (Korean) |  | * 참고: MM Tube 14개를 반드시 장착해야 합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1579행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-145 | Material Setup | LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | MM Tube 장착이 완료되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1582행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-146 | Material Setup | LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | 다른 MM Tube을 구성하려면 [새로 추가] 버튼을 누르거나 새 Socket의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1583행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-018 | Material Setup | LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | 새로 추가 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1366행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-019 | Material Setup | LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1367행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-147 | Material Setup | LI-TSS-DXI / LI-TSS-DXI-01 / LI-TSS-DXI-02 / LI-TSS-DXI-03 / LI-TSS-DXI-04 / LI-TSS-DXI-05 / LI-TSS-DXI-06 / LI-TSS-DXI-07 / LI-TSS-DXI-08 / LI-TSS-DXI-09 | 번역 추가 (Korean) |  | Material 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1463행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-149 | Material Setup / Instrument | LI-TSS-DXI / LI-TSS-DXI-08 / LI-TSS-DXI-09 / LI-TSS-WBM / LI-TSS-WBM-P | 번역 추가 (Korean) |  | 해당 영역의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1591행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-420 | Material Setup / Instrument | LI-TSS-DXI / LI-TSS-DXI-08 / LI-TSS-DXI-09 / LI-TSS-WBM / LI-TSS-WBM-P | 번역 추가 (Korean) |  | 안내 보기 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1592행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-421 | Material Setup / Instrument | LI-TSS-DXI / LI-TSS-DXI-08 / LI-TSS-DXI-09 / LI-TSS-WBM / LI-TSS-WBM-P | 번역 추가 (Korean) |  | 초록색 영역을 눌러 Module Door를 여세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1593행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-422 | Material Setup / Instrument | LI-TSS-DXI / LI-TSS-DXI-08 / LI-TSS-DXI-09 / LI-TSS-WBM / LI-TSS-WBM-P | 번역 추가 (Korean) |  | 파란색 영역을 스캔하여 Storage를 여세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1594행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-150 | Material Setup / Instrument | LI-TSS-DXI / LI-TSS-DXI-08 / LI-TSS-DXI-09 / LI-TSS-WBM / LI-TSS-WBM-P | 번역 추가 (Korean) |  | QR 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1596행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-152 | Material Setup | LI-TSS-DXI / LI-TSS-DXI-08 / LI-TSS-DXI-09 | 번역 추가 (Korean) |  | Sealing Film 장착 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1598행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-423 | Material Setup | LI-TSS-DXI / LI-TSS-DXI-08 / LI-TSS-DXI-09 | 번역 추가 (Korean) |  | Cartridge Cap 보충 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1599행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-424 | Material Setup | LI-TSS-DXI / LI-TSS-DXI-08 / LI-TSS-DXI-09 | 번역 추가 (Korean) |  | Tub Cap 보충 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1600행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-067 | Material Setup | LI-TSS-DXI-01 / LI-TSS-DXI-06 | 번역 추가 (Korean) |  | QR 코드: 오른쪽에 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1426행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-102 | Material Setup | LI-TSS-DXI-04 / LI-TSS-DXI-05 | 번역 추가 (Korean) |  | 바코드: 오른쪽에 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1478행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-068 | Material Setup | LI-TSS-DXI-01 / LI-TSS-DXI-02 / LI-TSS-DXI-04 | 번역 추가 (Korean) |  | 1~3단계 반복 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1427행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-153 | Material Setup | LI-TSS-DXI-01 | 번역 추가 (Korean) |  | Socket의 바코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1605행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-154 | Material Setup | LI-TSS-DXI-01 / LI-TSS-DXI-02 / LI-TSS-DXI-04 / LI-TSS-DXI-06 | 번역 추가 (Korean) |  | 장착할 Storage Slot의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1606행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-155 | Material Setup | LI-TSS-DXI-01 | 번역 추가 (Korean) |  | QR 코드가 오른쪽을 향하도록 소모품 또는 Socket을 스캔한 위치에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1607행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-171 | Material Setup | LI-TSS-DXI-01 / LI-TSS-DXI-06 | 번역 추가 (Korean) |  | QR 코드가 오른쪽을 향하도록 Socket을 스캔한 위치에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1608행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-156 | Material Setup | LI-TSS-DXI-01 / LI-TSS-DXI-02 / LI-TSS-DXI-03 / LI-TSS-DXI-04 / LI-TSS-DXI-05 / LI-TSS-DXI-06 | 번역 추가 (Korean) |  | Door를 닫고 잠금 상태를 확인하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1610행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-158 | Material Setup | LI-TSS-DXI-01 / LI-TSS-DXI-02 / LI-TSS-DXI-03 / LI-TSS-DXI-04 / LI-TSS-DXI-05 / LI-TSS-DXI-06 | 번역 추가 (Korean) |  | Storage 내 장착된 Slot 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1612행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-159 | Material Setup | LI-TSS-DXI-02 | 번역 추가 (Korean) |  | 바코드: 앞쪽에 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1617행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-068 | Material Setup | LI-TSS-DXI-02 | 번역 추가 (Korean) |  | 1~3단계 반복 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1427행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-160 | Material Setup | LI-TSS-DXI-02 | 번역 추가 (Korean) |  | WB1 DWP의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1619행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-154 | Material Setup | LI-TSS-DXI-02 | 번역 추가 (Korean) |  | 장착할 Storage Slot의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1606행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-161 | Material Setup | LI-TSS-DXI-02 | 번역 추가 (Korean) |  | 바코드가 앞쪽을 향하도록 WB1 DWP를 스캔한 위치에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1621행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-156 | Material Setup | LI-TSS-DXI-02 | 번역 추가 (Korean) |  | Door를 닫고 잠금 상태를 확인하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1610행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-158 | Material Setup | LI-TSS-DXI-02 | 번역 추가 (Korean) |  | Storage 내 장착된 Slot 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1612행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-425 | Material Setup | LI-TSS-DXI-02 | 번역 추가 (Korean) |  | Spin Tip의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1629행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-426 | Material Setup | LI-TSS-DXI-02 | 번역 추가 (Korean) |  | 바코드가 앞쪽을 향하도록 Spin Tip을 스캔한 위치에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1630행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-101 | Material Setup | LI-TSS-DXI-02 / LI-TSS-DXI-03 / LI-TSS-DXI-04 / LI-TSS-DXI-05 / LI-TSS-DXI-07 | 번역 추가 (Korean) |  | 필요 수량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1473행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-427 | Material Setup | LI-TSS-DXI-02 / LI-TSS-DXI-03 / LI-TSS-DXI-04 / LI-TSS-DXI-05 / LI-TSS-DXI-06 / LI-TSS-DXI-07 | 번역 추가 (Korean) |  | 각 시약의 필요 수량을 확인하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1632행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-162 | Material Setup | LI-TSS-DXI-03 | 번역 추가 (Korean) |  | MB Tube의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1634행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-163 | Material Setup | LI-TSS-DXI-03 | 번역 추가 (Korean) |  | MB Tube를 Storage Slot에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1635행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-156 | Material Setup | LI-TSS-DXI-03 | 번역 추가 (Korean) |  | Door를 닫고 잠금 상태를 확인하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1610행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-158 | Material Setup | LI-TSS-DXI-03 | 번역 추가 (Korean) |  | Storage 내 장착된 Slot 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1612행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-102 | Material Setup | LI-TSS-DXI-04 | 번역 추가 (Korean) |  | 바코드: 오른쪽에 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1478행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-068 | Material Setup | LI-TSS-DXI-04 | 번역 추가 (Korean) |  | 1~3단계 반복 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1427행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-164 | Material Setup | LI-TSS-DXI-04 | 번역 추가 (Korean) |  | Buffer Cartridge Set의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1646행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-154 | Material Setup | LI-TSS-DXI-04 | 번역 추가 (Korean) |  | 장착할 Storage Slot의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1606행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-165 | Material Setup | LI-TSS-DXI-04 | 번역 추가 (Korean) |  | 바코드가 오른쪽을 향하도록 Buffer Cartridge Set을 스캔한 위치에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1648행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-156 | Material Setup | LI-TSS-DXI-04 | 번역 추가 (Korean) |  | Door를 닫고 잠금 상태를 확인하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1610행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-158 | Material Setup | LI-TSS-DXI-04 | 번역 추가 (Korean) |  | Storage 내 장착된 Slot 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1612행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-102 | Material Setup | LI-TSS-DXI-05 | 번역 추가 (Korean) |  | 바코드: 오른쪽에 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1478행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-166 | Material Setup | LI-TSS-DXI-05 | 번역 추가 (Korean) |  | 1000 μL Tip의 바코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1658행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-167 | Material Setup | LI-TSS-DXI-05 | 번역 추가 (Korean) |  | 바코드가 오른쪽을 향하도록 1000 μL Tip을 Storage에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1659행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-156 | Material Setup | LI-TSS-DXI-05 | 번역 추가 (Korean) |  | Door를 닫고 잠금 상태를 확인하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1610행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-158 | Material Setup | LI-TSS-DXI-05 | 번역 추가 (Korean) |  | Storage 내 장착된 Slot 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1612행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-428 | Material Setup | LI-TSS-DXI-05 | 번역 추가 (Korean) |  | PCR Plate의 바코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1667행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-429 | Material Setup | LI-TSS-DXI-05 | 번역 추가 (Korean) |  | 바코드가 오른쪽을 향하도록 PCR Plate를 Storage에 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1668행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-067 | Material Setup | LI-TSS-DXI-06 | 번역 추가 (Korean) |  | QR 코드: 오른쪽에 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1426행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-168 | Material Setup | LI-TSS-DXI-06 | 번역 추가 (Korean) |  | PCR 시약 Socket | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1671행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-169 | Material Setup | LI-TSS-DXI-06 | 번역 추가 (Korean) |  | MM Tube Socket | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1672행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-170 | Material Setup | LI-TSS-DXI-06 | 번역 추가 (Korean) |  | PCR 시약/MM Tube Socket의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1673행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-154 | Material Setup | LI-TSS-DXI-06 | 번역 추가 (Korean) |  | 장착할 Storage Slot의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1606행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-156 | Material Setup | LI-TSS-DXI-06 | 번역 추가 (Korean) |  | Door를 닫고 잠금 상태를 확인하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1610행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-430 | Material Setup | LI-TSS-DXI-06 | 번역 추가 (Korean) |  | PCR 시약 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1681행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-172 | Material Setup | LI-TSS-DXI-07 | 번역 추가 (Korean) |  | Film Tray를 꺼내세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1683행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-173 | Material Setup | LI-TSS-DXI-07 | 번역 추가 (Korean) |  | 노란색 스티커가 아래쪽을 향한 상태에서 Film 포장을 제거한 후 Film Tray에 Film을 채우세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1684행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-174 | Material Setup | LI-TSS-DXI-07 | 번역 추가 (Korean) |  | Film이 올바르게 장착되었는지 확인한 후 Film Tray를 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1685행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-175 | Material Setup | LI-TSS-DXI-07 | 번역 추가 (Korean) |  | 아래 입력란에 장착한 Sealing Film 수량을 입력하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1686행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-176 | Material Setup | LI-TSS-DXI-07 | 번역 추가 (Korean) |  | Sealer Door를 닫고 잠금 상태를 확인하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1687행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-177 | Material Setup | LI-TSS-DXI-07 | 번역 추가 (Korean) |  | 장착된 Film 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1689행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-178 | Material Setup | LI-TSS-DXI-07 | 번역 추가 (Korean) |  | 수량 입력 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1690행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-431 | Material Setup | LI-TSS-DXI-07 | 번역 추가 (Korean) |  | 잔여: {N} / 전체 Film: {M} | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1692행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-432 | Material Setup | LI-TSS-DXI-07 | 번역 추가 (Korean) |  | Plate Sealing 적용 Film 수 ({N}) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1695행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-433 | Material Setup | LI-TSS-DXI-07 | 번역 추가 (Korean) |  | 저장을 완료하려면 [완료]를 선택하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1696행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-434 | Material Setup | LI-TSS-DXI-08 | 번역 추가 (Korean) |  | Buffer Cartridge Cap 보충 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1699행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-435 | Material Setup | LI-TSS-DXI-08 / LI-TSS-DXI-09 | 번역 추가 (Korean) |  | 여분의 Cap | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1700행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-437 | Material Setup | LI-TSS-DXI-08 | 번역 추가 (Korean) |  | 모듈 Storage를 열고 여분의 Cap 5개를 보충하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1702행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-439 | Material Setup | LI-TSS-DXI-09 | 번역 추가 (Korean) |  | Tub Cap 보충 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1704행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-440 | Material Setup | LI-TSS-DXI-09 | 번역 추가 (Korean) |  | 보충 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1705행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-442 | Material Setup | LI-TSS-DXI-09 | 번역 추가 (Korean) |  | 모듈 Door를 열고 Trolley의 Tub 여분 Cap을 보충하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1707행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-443 | Material Setup / Instrument | LI-TSS-WBM / LI-TSS-WBM-P | 번역 추가 (Korean) |  | Waste Bin 비우기 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1708행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-444 | Material Setup / Instrument | LI-TSS-WBM / LI-TSS-WBM-P | 번역 추가 (Korean) |  | Waste Bin을 비울 Unit을 선택하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1709행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-446 | Material Setup | LI-TSS-WBM-P | 번역 추가 (Korean) |  | 전체 비우기 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1711행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-029 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | 일시 정지 중 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1021행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-053 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | 잠금 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1042행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-447 | Material Setup | LI-TSS-RGE-01 / LI-TSS-RGE-02 | 번역 추가 (Korean) |  | Trolley 정보 보기 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1724행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-448 | Material Setup | LI-TSS-RGE-01 / LI-TSS-RGE-02 | 번역 추가 (Korean) |  | Trolley 정보 보기 (Prep 소모품 Trolley 전용) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1725행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-449 | Material Setup | LI-TSS-RGE-01 | 번역 추가 (Korean) |  | Prep 소모품 Trolley | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1726행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-450 | Material Setup | LI-TSS-RGE-01 | 번역 추가 (Korean) |  | 소모품 Trolley를 스캔하거나 목록에서 선택하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1727행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-089 | Material Setup | LI-TSS-RGE-01 | 번역 추가 (Korean) |  | Trolley 선택 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1453행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-451 | Material Setup | LI-TSS-RGE-01 | 번역 추가 (Korean) |  | 아래에서 소모품 Trolley를 선택하면 상세 페이지에서 잔여 수량을 확인할 수 있습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1729행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-090 | Material Setup | LI-TSS-RGE-01 | 번역 추가 (Korean) |  | Trolley 명칭 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1454행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-452 | Material Setup | LI-TSS-RGE-01 | 번역 추가 (Korean) |  | 잔여 Slot 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1731행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-453 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | Trolley 층 및 Tray Slot 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1732행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-454 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 사용 가능한 시약 및 소모품과 관련된 안내를 확인하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1733행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-455 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | Trolley 층 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1734행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-456 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | Tray Slot | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1735행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-457 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | PK/IC Tube 사용 안내 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1736행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-458 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | Standard Tube 사용 안내 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1737행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-459 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | DWP 사용 안내 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1738행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-460 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | Tip/Swab 사용 안내 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1739행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-461 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | Tub 사용 안내 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1740행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-463 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 선택 가능 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1743행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-465 | Material Setup | LI-TSS-RGE-01 / LI-TSS-RGE-02 | 번역 추가 (Korean) |  | Case 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1744행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-466 | Material Setup | LI-TSS-RGE-01 / LI-TSS-RGE-02 | 번역 추가 (Korean) |  | Case | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1745행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-467 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 잔여: {N} | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1746행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-468 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | Cap 보충 필요 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1747행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-469 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 사용 가능(PK) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1748행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-470 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 사용 가능(IC) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1749행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-471 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 사용됨 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1750행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-472 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 미사용 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1751행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-473 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 잔여 PK/IC Tube를 사용할 수 있습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1752행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-474 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 참고: 사용 가능한 시약을 선택하면 잔여 Reaction 수를 확인할 수 있습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1753행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-475 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 사용 가능한 PK/IC Tube를 다시 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1754행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-476 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 잔여 Standard Tube를 사용할 수 있습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1755행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-477 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 사용 가능한 Standard Tube를 다시 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1756행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-478 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 잔여 DWP를 사용할 수 있습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1757행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-479 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 사용 가능한 DWP를 다시 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1758행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-480 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 잔여 Tip/Swab을 사용할 수 있습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1759행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-481 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 사용 가능한 Tip/Swab을 다시 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1760행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-482 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 잔여 Tub을 사용할 수 있습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1761행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-483 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 사용 가능한 Tub을 다시 장착하고 Cap을 보충하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1762행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-019 | Material Setup | LI-TSS-RGE-02 | 번역 추가 (Korean) |  | 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1367행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-CPW-005 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P | 번역 추가 (Korean) |  | 프로필 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 492행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-CPW-006 | Profile | TI-CPW-01-P / LI-CPW-01-P | 번역 추가 (Korean) |  | 이메일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 499행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-CPW-007 | Profile | TI-CPW-01-P | 번역 추가 (Korean) |  | 이벤트 알림 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 501행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-CPW-008 | Profile | TI-CPW-01-P | 번역 추가 (Korean) |  | 오류 및 경고 알림을 받습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 502행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-CPW-009 | Profile | TI-CPW-01-P/Case / LI-CPW-01-P/Case | 번역 추가 (Korean) |  | 올바른 이메일 주소를 입력하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 503행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-CPW-003 | Profile | TI-CPW-01-P / LI-CPW-01-P / TI-CPW-02-P / LI-CPW-02-P | 번역 추가 (Korean) |  | 현재 비밀번호를 입력하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 507행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-029 | Quick Start | LI-QUK | 번역 추가 (Korean) |  | 부족 임박 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 150행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-043 | Quick Start | LI-QUK | 번역 추가 (Korean) |  | 충분 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 151행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-058 | Quick Start | LI-QUK | 번역 추가 (Korean) |  | 유효기간이 만료된 시약은 모듈에 따라 폐기되거나 미사용 상태로 반환됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 180행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-042 | Quick Start | LI-QUK | 번역 추가 (Korean) |  | waste bin/bottle 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 122행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-031 | Quick Start | LI-QUK | 번역 추가 (Korean) |  | 만재 임박 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 182행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-059 | Quick Start | LI-QUK | 번역 추가 (Korean) |  | 여유 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 183행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-040 | Run | LI-RUN-P | 번역 추가 (Korean) |  | Trolley 1F(소모품 Trolley)에 Tray 없음 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 106행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-041 | Run | LI-RUN-P | 번역 추가 (Korean) |  | Trolley 1F에 빈 Tray를 놓은 후 다시 시도하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 107행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-042 | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 | 번역 추가 (Korean) |  | waste bin/bottle 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 122행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-029 | Run | LI-RUN-02 / LI-RUN-03 | 번역 추가 (Korean) |  | 부족 임박 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 150행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-043 | Run | LI-RUN-02 / LI-RUN-03 | 번역 추가 (Korean) |  | 충분 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 151행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-044 | Run | LI-RUN-02 | 번역 추가 (Korean) |  | 소모품 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 153행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-045 | Run | LI-RUN-02 | 번역 추가 (Korean) |  | Plates | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 154행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-046 | Run | LI-RUN-02 | 번역 추가 (Korean) |  | Tips | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 155행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-050 | Run | LI-RUN-02 / LI-RUN-03 | 번역 추가 (Korean) |  | 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 159행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-052 | Run | LI-RUN-02 / LI-RUN-03 | 번역 추가 (Korean) |  | 용량이 고정된 Storage만 표시됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 164행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-053 | Run | LI-RUN-02 / LI-RUN-03 | 번역 추가 (Korean) |  | Run 가능 여부에 따라 상태가 결정됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 165행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-049 | Run | LI-RUN-03 | 번역 추가 (Korean) |  | 시약 유형 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 171행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-048 | Run | LI-RUN-03 | 번역 추가 (Korean) |  | 전처리 시약 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 172행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-058 | Run | LI-RUN-03 | 번역 추가 (Korean) |  | 유효기간이 만료된 시약은 모듈에 따라 폐기되거나 미사용 상태로 반환됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 180행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-031 | Run | LI-RUN-04 | 번역 추가 (Korean) |  | 만재 임박 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 182행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-059 | Run | LI-RUN-04 | 번역 추가 (Korean) |  | 여유 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 183행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-060 | Run | LI-RUN-04 | 번역 추가 (Korean) |  | 충전율(%) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 185행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-037 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-02 / LI-SPT-02 / TI-SPT-03 / LI-SPT-03 / TI-SPT-02-01 / LI-SPT-02-01 / TI-SPT-03-01 / LI-SPT-03-01 | 번역 추가 (Korean) |  | 시작일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 281행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-038 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-02 / LI-SPT-02 / TI-SPT-03 / LI-SPT-03 | 번역 추가 (Korean) |  | 종료일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 282행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-039 | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 | 번역 추가 (Korean) |  | 투입 위치 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 323행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-009 | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 | 번역 추가 (Korean) |  | Trolley 명칭 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 325행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-040 | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 | 번역 추가 (Korean) |  | STAT Slot 번호 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 327행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-041 | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 | 번역 추가 (Korean) |  | Socket ID | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 328행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-042 | Sample Tracking | TI-SPT-01-01 / LI-SPT-01-01 / TI-SPT-01-02 / LI-SPT-01-02 / TI-SPT-01-03 / LI-SPT-01-03 | 번역 추가 (Korean) |  | 프로토콜 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 342행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-044 | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 | 번역 추가 (Korean) |  | 음성 대조군 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 390행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-045 | Sample Tracking | TI-SPT-03-01 / LI-SPT-03-01 | 번역 추가 (Korean) |  | 양성 대조군 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 391행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-182 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 / TI-SPT-03-01 / LI-SPT-03-01 | 번역 추가 (Korean) |  | 선택 안 됨 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1381행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-183 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 / TI-SPT-03-01 / LI-SPT-03-01 | 번역 추가 (Korean) |  | 선택됨 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1382행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-279 | Account Setting | TI-STN-05 | 번역 추가 (Korean) |  | 사용자 ID, 사용자 이름, 이메일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 520행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-280 | Account Setting | TI-STN-05 | 번역 추가 (Korean) |  | 사용자 이름 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 532행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-CPW-006 | Account Setting | TI-STN-05 / TI-STN-05-01-P / TI-STN-05-03-P | 번역 추가 (Korean) |  | 이메일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 499행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-088 | Account Setting | TI-STN-05-01-P / TI-STN-05-01-P/Case | 번역 추가 (Korean) |  | ID 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 542행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-089 | Account Setting | TI-STN-05-01-P/Case | 번역 추가 (Korean) |  | 영문 소문자, 숫자 및 특수문자(_, -)를 사용하여 4~32자로 입력하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 547행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-281 | Account Setting | TI-STN-05-01-P | 번역 추가 (Korean) |  | 이름을 입력하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 561행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-CPW-009 | Account Setting | TI-STN-05-01-P / TI-STN-05-01-P/Case / TI-STN-05-03-P/Case | 번역 추가 (Korean) |  | 올바른 이메일 주소를 입력하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 503행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-282 | Account Setting | TI-STN-05-01-P / TI-STN-05-01-P/Case / TI-STN-05-03-P | 번역 추가 (Korean) |  | 계정 생성 후 임시 비밀번호가 이메일로 자동 발송됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 563행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-283 | Account Setting | TI-STN-05-01-P/Case / TI-STN-05-03-P/Case | 번역 추가 (Korean) |  | 해당 이메일로 임시 비밀번호를 자동 발송하려면 SMTP 설정이 필요합니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 564행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-284 | Account Setting | TI-STN-05-02-P / TI-STN-05-02-P/Case | 번역 추가 (Korean) |  | 계정 생성 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 567행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-285 | Account Setting | TI-STN-05-02-P / TI-STN-05-02-P/Case | 번역 추가 (Korean) |  | 사용자 계정이 생성되었으며, 임시 비밀번호가 등록된 이메일 주소로 발송되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 568행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-286 | Account Setting | TI-STN-05-02-P/Case | 번역 추가 (Korean) |  | 계정 생성 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 569행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-287 | Account Setting | TI-STN-05-02-P/Case | 번역 추가 (Korean) |  | 새 계정이 생성되었습니다. 생성된 비밀번호를 복사하여 사용자에게 직접 전달하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 570행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-288 | Account Setting | TI-STN-05-02-P/Case / TI-STN-05-03-P/Case | 번역 추가 (Korean) |  | 이메일 발송 실패 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 571행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-289 | Account Setting | TI-STN-05-02-P/Case | 번역 추가 (Korean) |  | 사용자 계정이 생성되었지만 임시 비밀번호 이메일을 발송하지 못했습니다. 아래 비밀번호를 복사하여 사용자에게 직접 전달하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 572행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-103 | Account Setting | TI-STN-05-02-P/Case / TI-STN-05-03-P/Case | 번역 추가 (Korean) |  | 복사 완료! | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 574행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-290 | Account Setting | TI-STN-05-02-P/Case / TI-STN-05-03-P/Case | 번역 추가 (Korean) |  | 이 창을 닫으면 임시 비밀번호를 다시 확인할 수 없습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 575행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-296 | Account Setting | TI-STN-05-03-P / TI-STN-05-03-P/Case | 번역 추가 (Korean) |  | 보안을 위해 비밀번호는 암호화됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 584행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-297 | Account Setting | TI-STN-05-03-P/Case | 번역 추가 (Korean) |  | 비밀번호 변경 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 588행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-298 | Account Setting | TI-STN-05-03-P/Case | 번역 추가 (Korean) |  | 비밀번호가 변경되었으며, 임시 비밀번호가 등록된 이메일 주소로 발송되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 589행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-299 | Account Setting | TI-STN-05-03-P/Case | 번역 추가 (Korean) |  | 비밀번호 변경 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 590행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-300 | Account Setting | TI-STN-05-03-P/Case | 번역 추가 (Korean) |  | 비밀번호가 변경되었습니다. 생성된 비밀번호를 복사하여 사용자에게 직접 전달하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 591행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-302 | Account Setting | TI-STN-05-03-P/Case | 번역 추가 (Korean) |  | 비밀번호가 변경되었지만 임시 비밀번호 이메일을 발송하지 못했습니다. 아래 비밀번호를 복사하여 사용자에게 직접 전달하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 592행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-360 | Assay Pack Setting | TI-STN-08 / LI-STN-08 | 번역 추가 (Korean) |  | Assay Pack 설정 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 893행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-361 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 파일명 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 894행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-362 | Assay Pack Setting | TI-STN-08 / LI-STN-08 | 번역 추가 (Korean) |  | 파일명을 입력하세요 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 895행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-363 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 파일 유형 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 896행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-364 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | Master | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 898행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-365 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 전처리 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 899행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-366 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 추출 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 900행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-367 | Assay Pack Setting | TI-STN-08 / LI-STN-08 | 번역 추가 (Korean) |  | 기간 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 901행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-368 | Assay Pack Setting | TI-STN-08 / LI-STN-08 | 번역 추가 (Korean) |  | 등록일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 902행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-369 | Assay Pack Setting | TI-STN-08 / LI-STN-08 | 번역 추가 (Korean) |  | 생성일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 903행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-370 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 날짜 범위 선택 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 904행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-371 | Assay Pack Setting | TI-STN-08 / LI-STN-08 | 번역 추가 (Korean) |  | 활성 항목만 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 905행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INF-008 | Assay Pack Setting | TI-STN-08 / LI-STN-08 | 번역 추가 (Korean) |  | 버전 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 913행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-372 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 등록 일시 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 914행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-373 | Assay Pack Setting | TI-STN-08 / LI-STN-08 | 번역 추가 (Korean) |  | 생성 일시 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 915행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-374 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 활성 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 917행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-375 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 비활성 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 918행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-376 | Assay Pack Setting | TI-STN-08 / LI-STN-08 | 번역 추가 (Korean) |  | Master 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 920행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-377 | Assay Pack Setting | TI-STN-08 / LI-STN-08 | 번역 추가 (Korean) |  | 파일이 없습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 921행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-378 | Assay Pack Setting | TI-STN-08 | 번역 추가 (Korean) |  | 가져오기를 클릭하여 파일을 추가하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 922행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-379 | Assay Pack Setting | TI-STN-08-01 | 번역 추가 (Korean) |  | 파일 가져오기 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 924행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-380 | Assay Pack Setting | TI-STN-08-01 | 번역 추가 (Korean) |  | 파일: json · 여러 파일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 925행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-381 | Assay Pack Setting | TI-STN-08-01 | 번역 추가 (Korean) |  | 여기에 파일을 끌어다 놓거나 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 926행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-383 | Assay Pack Setting | TI-STN-08-01 | 번역 추가 (Korean) |  | 파일 선택 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 927행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-384 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 파일 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 929행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-385 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 파일 버전 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 930행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-386 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 파일 생성 일시 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 931행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-387 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 가져오기 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 932행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-388 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 검사 그룹 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 933행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-389 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 검사 그룹 ID | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 934행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-390 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 검사 그룹명 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 935행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-391 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 검사 그룹 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 936행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-392 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 검체 타입 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 937행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-393 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 검체 타입 ID | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 938행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-394 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 바코드 체계 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 941행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-395 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 바코드 체계 ID | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 942행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-396 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 바코드 체계 명칭 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 943행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-397 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 바코드 길이 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 944행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-398 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 유효기간 Segment 순서 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 945행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-399 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | Segment 정보 ({N}) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 946행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-400 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | Segment 순서 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 947행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-401 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | Segment 명칭 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 948행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-402 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | Segment 길이 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 949행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-403 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 품목 그룹 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 950행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-404 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 품목 그룹 ID | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 951행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-405 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 품목 그룹명 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 952행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-406 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | PCR 시약 Socket 구성품 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 953행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-407 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 구성품 ID | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 954행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-408 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 구성품 타입 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 955행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-409 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 색상 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 956행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-410 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 시약 기본 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 957행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-411 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 제품 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 958행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-412 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 최대 Reaction 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 959행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-413 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 최대 사용 가능 횟수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 960행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-414 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 바코드 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 961행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-415 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | Segment 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 962행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-416 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | Segment {N} | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 963행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-417 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 수량 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 964행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-148 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 수량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 727행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-418 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 개별 단위 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 966행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-419 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 묶음 단위 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 967행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-420 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 저장소 위치 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 968행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-423 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 구성품 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 971행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-424 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 구성품 명칭 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 972행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-425 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 구성품 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 973행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-426 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 검사 항목명 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 974행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-427 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 검사 항목 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 975행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-428 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 검사 타겟 명칭 ({N}) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 976행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-429 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 검체 타입 매핑 정보 ({N}) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 977행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-430 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 추출 장비별 사용 가능 여부 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 978행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-436 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 사용 가능 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 979행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-437 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 사용 불가 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 980행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-431 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | PCR Socket 구성요소 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 981행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-432 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 구성품 약어 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 982행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-433 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | Socket 위치 ({N}) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 983행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-434 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 행 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 984행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-435 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 추가 (Korean) |  | 열 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 985행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-193 | LIS Setting | TI-STN-04-01-T / TI-STN-04-02-T | 번역 추가 (Korean) |  | LIS 설정 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 797행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-264 | LIS Setting | TI-STN-04-01-T | 번역 추가 (Korean) |  | 오더 수신 모드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 808행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-267 | LIS Setting | TI-STN-04-01-T | 번역 추가 (Korean) |  | Push 모드만 사용 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 812행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-268 | LIS Setting | TI-STN-04-01-T | 번역 추가 (Korean) |  | 없음 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 814행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-269 | LIS Setting | TI-STN-04-01-T | 번역 추가 (Korean) |  | 포트 입력 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 818행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-270 | LIS Setting | TI-STN-04-02-T | 번역 추가 (Korean) |  | Target 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 826행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-271 | LIS Setting | TI-STN-04-02-T | 번역 추가 (Korean) |  | 검체 유형 또는 LIS 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 828행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-272 | LIS Setting | TI-STN-04-02-T | 번역 추가 (Korean) |  | 검사 또는 LIS 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 829행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-273 | LIS Setting | TI-STN-04-02-T | 번역 추가 (Korean) |  | 제품 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 837행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-274 | LIS Setting | TI-STN-04-02-T | 번역 추가 (Korean) |  | Target 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 838행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-275 | LIS Setting | TI-STN-04-02-T | 번역 추가 (Korean) |  | 제품명 또는 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 839행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-276 | LIS Setting | TI-STN-04-02-T | 번역 추가 (Korean) |  | Target 또는 LIS 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 840행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-277 | LIS Setting | TI-STN-04-02-T | 번역 추가 (Korean) |  | {N}개 Target | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 841행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-278 | LIS Setting | TI-STN-04-02-T | 번역 추가 (Korean) |  | LIS Target 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 842행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-105 | Policy Setting | TI-STN-01 | 번역 추가 (Korean) |  | 정책 설정은 장비 상태가 "초기화 필요" 또는 "준비됨"인 경우에만 사용할 수 있습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 673행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-106 | Policy Setting | LI-STN-01 | 번역 추가 (Korean) |  | T-IOS에서 다음 설정을 할 수 있습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 674행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-218 | Policy Setting | LI-STN-01 | 번역 추가 (Korean) |  | 보기 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 678행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-219 | Policy Setting | TI-STN-01 | 번역 추가 (Korean) |  | 설정 시간 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 701행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-261 | Policy Setting | LI-STN-01 | 번역 추가 (Korean) |  | 시간 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 624행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-044 | Policy Setting | TI-STN-01-01 | 번역 추가 (Korean) |  | 소모품 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 153행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-SPT-043 | Policy Setting | TI-STN-01-01 | 번역 추가 (Korean) |  | 시약 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 382행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-148 | Policy Setting | TI-STN-01-01 | 번역 추가 (Korean) |  | 수량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 727행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-260 | Protocol Setting | TI-STN-03-01-02 / LI-STN-03-01-02 | 번역 추가 (Korean) |  | 프로토콜 유형 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 620행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-261 | Protocol Setting | TI-STN-03-01-02-01-V / TI-STN-03-01-02-01-M / LI-STN-03-01-02-01 | 번역 추가 (Korean) |  | 시간 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 624행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-262 | Protocol Setting | TI-STN-03-01-02-01-M | 번역 추가 (Korean) |  | 가열 온도 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 625행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-343 | Protocol Setting | LI-STN-03-01-02 / TI-STN-03-01-02 | 번역 추가 (Korean) |  | 사용자 정의 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 876행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-303 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | SMTP 설정 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 987행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-304 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | SMTP 기능 사용 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 988행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-046 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | 활성화 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 989행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-047 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | 비활성화 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 990행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-305 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | SMTP 서버 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 991행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-306 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | 서버 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 992행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-307 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | 포트 번호 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 993행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-308 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | SMTP 인증 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 994행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-309 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | 인증 상태 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 995행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-310 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | 확인 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 998행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-311 | SMTP Setting | TI-STN-06 | 번역 추가 (Korean) |  | 사용자 ID와 비밀번호가 정상적으로 인증되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 999행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-312 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | 사용자 ID 또는 비밀번호가 올바르지 않습니다. 확인 후 다시 시도해 주세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1000행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-313 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | 보안 방식 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1001행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-314 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | 암호화 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1002행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-268 | SMTP Setting | TI-STN-06 / TI-STN-06/Case | 번역 추가 (Korean) |  | 없음 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 814행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-168 | System Setting | TI-STN-02 / LI-STN-02 | 번역 추가 (Korean) |  | 시스템 설정 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 756행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-176 | System Setting | LI-STN-02 | 번역 추가 (Korean) |  | 경로: | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 767행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-177 | System Setting | LI-STN-02 | 번역 추가 (Korean) |  | 파일을 가져오거나 내보낼 네트워크 위치를 설정하세요. 로컬 드라이브(예: C: 또는 D:)에 저장하는 것은 권장하지 않습니다 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 768행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-187 | System Setting | TI-STN-02 / LI-STN-02 | 번역 추가 (Korean) |  | 선택한 기간의 장비 상태, 검사 및 이벤트 이력, 재고 사용 내역, 상세 오류 정보, 로그인/로그아웃 활동을 포함한 시스템 활동 및 오류 로그를 내보냅니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 773행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-224 | System Setting | TI-STN-02_Toast / LI-STN-02_Toast | 번역 추가 (Korean) |  | 설정이 저장되었습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 774행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-320 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 튜브 설정 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 843행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-321 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | LIS 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 844행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-322 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | LIS 코드를 입력하세요 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 845행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-323 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 시스템 코드 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 846행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-324 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 시스템 코드를 입력하세요 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 847행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-325 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 튜브 명칭 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 853행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-326 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | Socket 유형 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 854행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-327 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 높이 (mm) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 855행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-330 | Tube Setting | TI-SVS-01 / LI-SVS-01 | 번역 추가 (Korean) |  | 등록된 검체 튜브 설정이 없습니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 860행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-331 | Tube Setting | TI-SVS-01 | 번역 추가 (Korean) |  | 추가를 클릭하여 새 설정을 생성하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 861행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-333 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 코드 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 864행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-334 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 튜브 정보 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 865행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-335 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 제조사 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 867행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-336 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 모델 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 868행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-337 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 카탈로그 번호 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 869행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-338 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 바닥 형태 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 870행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-268 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 없음 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 814행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-339 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 평면형 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 872행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-340 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 원형 (U형 바닥) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 873행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-341 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 원추형 (V형 바닥) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 874행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-342 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 스커트형 원추형 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 875행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-343 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 사용자 정의 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 876행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-345 | Tube Setting | TI-SVS-01-P | 번역 추가 (Korean) |  | 명칭을 입력하세요 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 884행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-346 | Tube Setting | TI-SVS-01-P | 번역 추가 (Korean) |  | 제조사를 입력하세요 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 885행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-347 | Tube Setting | TI-SVS-01-P | 번역 추가 (Korean) |  | 모델을 입력하세요 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 886행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-348 | Tube Setting | TI-SVS-01-P | 번역 추가 (Korean) |  | 카탈로그 번호를 입력하세요 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 887행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-349 | Tube Setting | TI-SVS-01-P | 번역 추가 (Korean) |  | 높이를 입력하세요 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 888행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-351 | Tube Setting | TI-SVS-01-P | 번역 추가 (Korean) |  | 비고를 입력하세요 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 890행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INF-033 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 추가 (Korean) |  | 그룹 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1219행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-050 | Statistical Analysis | TI-STA-01,2-01 / TI-STA-05_Skeleton | 번역 추가 (Korean) |  | 데이터 불러오는 중... | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1114행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-051 | Statistical Analysis | TI-STA-01,2-01 / TI-STA-05_Skeleton | 번역 추가 (Korean) |  | 콘텐츠를 불러오는 동안 잠시 기다려 주세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1115행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-053 | Statistical Analysis | TI-STA-05 | 번역 추가 (Korean) |  | 주 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1129행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-054 | Statistical Analysis | TI-STA-05 | 번역 추가 (Korean) |  | {Product} 검사 건수 예측 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1136행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-039 | Statistical Analysis | TI-STA-05 | 번역 추가 (Korean) |  | 과거 검사 건수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1137행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-043 | Statistical Analysis | TI-STA-05 | 번역 추가 (Korean) |  | 예측 검사 건수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1141행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-055 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 | 번역 추가 (Korean) |  | 검사 소요 시간 추이 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1148행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-056 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 | 번역 추가 (Korean) |  | 오류율 추이 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1149행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-060 | Statistical Analysis | TI-STA-06-01 / TI-STA-06-02 | 번역 추가 (Korean) |  | 누적 오류율 추이 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1155행 · 영어는 표기(대소문자 · 띄어쓰기 · 문장 부호)만 다름 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-061 | Statistical Analysis | TI-STA-06-01 / TI-STA-06-02 | 번역 추가 (Korean) |  | 단위: % | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1156행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-062 | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 | 번역 추가 (Korean) |  | 사용량 및 비용 추이 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1157행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-063 | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 | 번역 추가 (Korean) |  | 총 사용량 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1160행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-064 | Statistical Analysis | TI-STA-07-01 / TI-STA-07-02 | 번역 추가 (Korean) |  | 비용 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1163행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-065 | Statistical Analysis | TI-STA-07-02 | 번역 추가 (Korean) |  | 단위: 건, USD | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1164행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-066 | Statistical Analysis | TI-STA-08-01 / TI-STA-08-02 | 번역 추가 (Korean) |  | 이벤트 발생 추이 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1165행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-067 | Statistical Analysis | TI-STA-08-01 / TI-STA-08-02 | 번역 추가 (Korean) |  | 이벤트 유형 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 1166행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-273 | Test Management | TI-TMG-01 / LI-TMG-01 | 번역 추가 (Korean) |  | 제품 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 837행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-TMG-040 | Test Management | TI-TMG-01 | 번역 추가 (Korean) |  | 재전송 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 237행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-TMG-041 | Test Management | TI-TMG-01 | 번역 추가 (Korean) |  | 결과 전송(LIS) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 238행 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-TMG-042 | Test Management | TI-TMG-01 | 번역 추가 (Korean) |  | 성공 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 239행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-SPT-037 | Test Management | TI-TMG-01 / LI-TMG-01 | 번역 추가 (Korean) |  | 시작일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 281행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-SPT-038 | Test Management | TI-TMG-01 / LI-TMG-01 | 번역 추가 (Korean) |  | 종료일 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 목록 시트 282행 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-017 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | 처리 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-017 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | 처리 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-017 | Test Management | TI-TMG-02 / LI-TMG-02 | 번역 추가 (Korean) |  | 처리 완료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-LOG-028 | Dashboard (All) | TI-ADS | 번역 추가 (Korean) |  | 시스템 종료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-LOG-028 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | 시스템 종료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-LOG-028 | Login | LI-LOG / LI-LOG-01 | 번역 추가 (Korean) |  | 시스템 종료 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-041 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | 도어 잠금 해제를 위해 일시 정지 중입니다. 잠시 기다려 주세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-041 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | 도어 잠금 해제를 위해 일시 정지 중입니다. 잠시 기다려 주세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-041 | Instrument | LI-INS-01-P | 번역 수정 (Korean) | 도어 잠금 해제를 위해 일시 정지 중입니다. 잠시 기다려 주세요. | Door 잠금 해제를 위해 일시 정지 중입니다. 잠시 기다려 주세요. | Door는 영어 그대로, 일시 정지는 띄어 씀 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-041 | Instrument | LI-INS-01-P | 번역 수정 (Korean) | 도어 잠금 해제를 위해 일시 정지 중입니다. 잠시 기다려 주세요. | Door 잠금 해제를 위해 일시 정지 중입니다. 잠시 기다려 주세요. | Door는 영어 그대로, 일시 정지는 띄어 씀 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-054 | Inventory | LI-IVT-03-T / LI-IVT-04-T | 번역 추가 (Korean) |  | 충분 (재고 충분) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-054 | Run | LI-RUN-02 / LI-RUN-03 | 번역 추가 (Korean) |  | 충분 (재고 충분) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-055 | Inventory | LI-IVT-03-T / LI-IVT-04-T | 번역 추가 (Korean) |  | 부족 임박 (일부 부족) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-055 | Run | LI-RUN-02 / LI-RUN-03 | 번역 추가 (Korean) |  | 부족 임박 (일부 부족) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-056 | Inventory | LI-IVT-03-T / LI-IVT-04-T | 번역 추가 (Korean) |  | 부족 (재고 없음) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-056 | Run | LI-RUN-02 / LI-RUN-03 | 번역 추가 (Korean) |  | 부족 (재고 없음) | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-157 | Inventory | TI-IVT-03-T / TI-IVT-04-T | 번역 추가 (Korean) |  | 충분 (재고 충분) | L-IOS 같은 툴팁 (LID-RUN-054 ~ 056)의 한국어와 같게 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-158 | Inventory | TI-IVT-03-T / TI-IVT-04-T | 번역 추가 (Korean) |  | 부족 임박 (일부 부족) | L-IOS 같은 툴팁 (LID-RUN-054 ~ 056)의 한국어와 같게 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-159 | Inventory | TI-IVT-03-T / TI-IVT-04-T | 번역 추가 (Korean) |  | 부족 (재고 없음) | L-IOS 같은 툴팁 (LID-RUN-054 ~ 056)의 한국어와 같게 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-LOG-019 | Login | TI-LOG-01-P / LI-LOG-01-P | 번역 추가 (Korean) |  | 영문, 숫자 및 특수문자(!@#$%^&*()_-+={}[]:;"'<>,.?/)를 사용하여 8~64자로 입력하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-LOG-019 | Profile | TI-CPW-02-P/Case / LI-CPW-02-P/Case | 번역 추가 (Korean) |  | 영문, 숫자 및 특수문자(!@#$%^&*()_-+={}[]:;"'<>,.?/)를 사용하여 8~64자로 입력하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-LOG-019 | Account Setting | TI-STN-05-01-P/Case / TI-STN-05-03-P/Case | 번역 추가 (Korean) |  | 영문, 숫자 및 특수문자(!@#$%^&*()_-+={}[]:;"'<>,.?/)를 사용하여 8~64자로 입력하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-055 | Material Setup | LI-TSS-PSI-SAM-01-03 / LI-TSS-PSI-SAM-02-02 / LI-TSS-PSI-SAM-03-02 | 번역 추가 (Korean) |  | 필요한 수량을 모두 장착할 때까지 반복하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-055 | Material Setup | LI-TSS-PSI-LCR-02-02 / LI-TSS-PSI-PKI-03 | 번역 추가 (Korean) |  | 필요한 수량을 모두 장착할 때까지 반복하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-055 | Material Setup | LI-TSS-PSI-LPR-03 | 번역 추가 (Korean) |  | 필요한 수량을 모두 장착할 때까지 반복하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-055 | Material Setup | LI-TSS-DXI-01 / LI-TSS-DXI-02 / LI-TSS-DXI-03 / LI-TSS-DXI-04 / LI-TSS-DXI-05 / LI-TSS-DXI-06 | 번역 추가 (Korean) |  | 필요한 수량을 모두 장착할 때까지 반복하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-055 | Material Setup | LI-TSS-DXI-02 | 번역 추가 (Korean) |  | 필요한 수량을 모두 장착할 때까지 반복하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-055 | Material Setup | LI-TSS-DXI-03 | 번역 추가 (Korean) |  | 필요한 수량을 모두 장착할 때까지 반복하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-055 | Material Setup | LI-TSS-DXI-04 | 번역 추가 (Korean) |  | 필요한 수량을 모두 장착할 때까지 반복하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-055 | Material Setup | LI-TSS-DXI-05 | 번역 추가 (Korean) |  | 필요한 수량을 모두 장착할 때까지 반복하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-055 | Material Setup | LI-TSS-DXI-06 | 번역 추가 (Korean) |  | 필요한 수량을 모두 장착할 때까지 반복하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-057 | Material Setup | LI-TSS-PSI-SAM-01-03 | 번역 추가 (Korean) |  | Socket 내 사용 중인 Hole 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-057 | Material Setup | LI-TSS-PSI-PKI-03 | 번역 추가 (Korean) |  | Socket 내 사용 중인 Hole 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-070 | Material Setup | LI-TSS-PSI-SAM-02-02 | 번역 추가 (Korean) |  | 장착할 Tray Slot의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-070 | Material Setup | LI-TSS-PSI-LCR-01-03 | 번역 추가 (Korean) |  | 장착할 Tray Slot의 QR 코드를 스캔하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-124 | Material Setup | LI-TSS-PSI-SAM-02-02 / LI-TSS-PSI-SAM-03-02 | 번역 추가 (Korean) |  | Tray에 빈 공간이 남아 있는 상태로 다음 화면으로 진행하려면 아래의 [완료] 버튼을 누르세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-124 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 추가 (Korean) |  | Tray에 빈 공간이 남아 있는 상태로 다음 화면으로 진행하려면 아래의 [완료] 버튼을 누르세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-084 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 추가 (Korean) |  | 스캔한 Trolley Floor에 Tray를 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-084 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 추가 (Korean) |  | 스캔한 Trolley Floor에 Tray를 장착하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-085 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 추가 (Korean) |  | Trolley 내 장착된 Floor 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-085 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 추가 (Korean) |  | Trolley 내 장착된 Floor 수 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-086 | Material Setup | LI-TSS-PSI-SAM-03-03 | 번역 추가 (Korean) |  | - | New 배지는 번역하지 않음, 영어 그대로 (첨부에서 새 / 새로 추가로 갈림, 2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-086 | Material Setup | LI-TSS-PSI-LCR-02-03 | 번역 추가 (Korean) |  | - | New 배지는 번역하지 않음, 영어 그대로 (첨부에서 새 / 새로 추가로 갈림, 2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-086 | Material Setup | LI-TSS-PSI-PKI-04 | 번역 추가 (Korean) |  | - | New 배지는 번역하지 않음, 영어 그대로 (첨부에서 새 / 새로 추가로 갈림, 2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-086 | Material Setup | LI-TSS-PSI-LPR-04 / LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | - | New 배지는 번역하지 않음, 영어 그대로 (첨부에서 새 / 새로 추가로 갈림, 2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-086 | Material Setup | LI-TSS-PSI-LMM-03 | 번역 추가 (Korean) |  | - | New 배지는 번역하지 않음, 영어 그대로 (첨부에서 새 / 새로 추가로 갈림, 2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-EVT-044 | Sample Tracking | TI-SPT-02 / TI-SPT-02-01 / TI-SPT-03 / TI-SPT-03-01 | 번역 추가 (Korean) |  | {M}개 중 {N}개 항목 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-EVT-044 | Account Setting | TI-STN-05 | 번역 추가 (Korean) |  | {M}개 중 {N}개 항목 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-EVT-044 | Assay Pack Setting | TI-STN-08 | 번역 추가 (Korean) |  | {M}개 중 {N}개 항목 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-EVT-044 | Protocol Setting | TI-STN-03-01 / TI-STN-03-01-01 / TI-STN-03-01-02 / TI-STN-03-02 / TI-STN-03-02-01 | 번역 추가 (Korean) |  | {M}개 중 {N}개 항목 | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-009 | Dashboard | TI-DAS / LI-DAS | 번역 추가 (Korean) |  | 장비 가동 중이거나 Inbound Trolley가 도킹된 경우에만 표시됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-009 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 추가 (Korean) |  | 장비 가동 중이거나 Inbound Trolley가 도킹된 경우에만 표시됩니다. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-039 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | Door를 닫고 [잠금] 버튼을 눌러 모듈 가동을 재개하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-039 | Instrument | LI-INS-01-P | 번역 추가 (Korean) |  | Door를 닫고 [잠금] 버튼을 눌러 모듈 가동을 재개하세요. | 언어셋 첨부 (CURECA_Language_Set_v0.06_한국어 반영) 안에서 갈린 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-006 | 공통 B. 메뉴 / 내비게이션 |  | 번역 수정 (Korean) | Material 투입 | Material 장착 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-007 | 공통 B. 메뉴 / 내비게이션 |  | 번역 수정 (Korean) | 폐기함 비우기 | Waste Bin 비우기 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MEN-034 | 공통 B. 메뉴 / 내비게이션 |  | 번역 수정 (Korean) | 가동 보고서 | 검사 보고서 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-320 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 수정 (Korean) | 튜브 설정 | Tube 설정 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-024 | Information | TI-INF-03-01 / TI-INF-03-02 | 번역 수정 (Korean) | 실행자 | 검사자 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-083 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 수정 (Korean) | Trolley Floor의 QR 코드를 스캔하세요. | Trolley 층의 QR 코드를 스캔하세요. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-083 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 수정 (Korean) | Trolley Floor의 QR 코드를 스캔하세요. | Trolley 층의 QR 코드를 스캔하세요. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-084 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 수정 (Korean) | 스캔한 Trolley Floor에 Tray를 장착하세요. | 스캔한 Trolley 층에 Tray를 장착하세요. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-084 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 수정 (Korean) | 스캔한 Trolley Floor에 Tray를 장착하세요. | 스캔한 Trolley 층에 Tray를 장착하세요. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-085 | Material Setup | LI-TSS-PSI-SAM-03-02 | 번역 수정 (Korean) | Trolley 내 장착된 Floor 수 | Trolley 내 장착된 층 수 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-085 | Material Setup | LI-TSS-PSI-LCR-02-02 | 번역 수정 (Korean) | Trolley 내 장착된 Floor 수 | Trolley 내 장착된 층 수 | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-009 | Dashboard | TI-DAS / LI-DAS | 번역 수정 (Korean) | 장비 가동 중이거나 Inbound Trolley가 도킹된 경우에만 표시됩니다. | 장비 가동 중이거나 Inbound Trolley가 장착된 경우에만 표시됩니다. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-009 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 수정 (Korean) | 장비 가동 중이거나 Inbound Trolley가 도킹된 경우에만 표시됩니다. | 장비 가동 중이거나 Inbound Trolley가 장착된 경우에만 표시됩니다. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-041 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 수정 (Korean) | 장비 가동 중이거나 Inbound Trolley가 도킹된 경우에만 표시됩니다. | 장비 가동 중이거나 Inbound Trolley가 장착된 경우에만 표시됩니다. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-LOG-017 | Login | TI-LOG-01-P / LI-LOG-01-P | 번역 수정 (Korean) | 영문자(A-Z, a-z), 숫자(0-9), 특수문자를 사용할 수 있습니다. | 영문(A-Z, a-z), 숫자(0-9), 특수문자를 사용할 수 있습니다. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-LOG-017 | Profile | TI-CPW-02-P/Case / LI-CPW-02-P/Case | 번역 수정 (Korean) | 영문자(A-Z, a-z), 숫자(0-9), 특수문자를 사용할 수 있습니다. | 영문(A-Z, a-z), 숫자(0-9), 특수문자를 사용할 수 있습니다. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-LOG-017 | Account Setting | TI-STN-05-01-P/Case / TI-STN-05-03-P/Case | 번역 수정 (Korean) | 영문자(A-Z, a-z), 숫자(0-9), 특수문자를 사용할 수 있습니다. | 영문(A-Z, a-z), 숫자(0-9), 특수문자를 사용할 수 있습니다. | 같은 영어의 한국어 표기를 하나로 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-058 | Material Setup | LI-TSS-PSI-SAM-01-04 / LI-TSS-PSI-SAM-02-03 / LI-TSS-PSI-SAM-03-03 | 번역 수정 (Korean) | 새 Sample | - | New 배지처럼 영어 그대로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-075 | Material Setup | LI-TSS-PSI-SAM-02-03 | 번역 수정 (Korean) | 새 Tray | - | New 배지처럼 영어 그대로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-MAS-075 | Material Setup | LI-TSS-PSI-LCR-01-04 | 번역 수정 (Korean) | 새 Tray | - | New 배지처럼 영어 그대로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-035 | Dashboard (All) | TI-ADS | 번역 수정 (Korean) | 입력 | 진입 | 장비 Dashboard로 들어가는 버튼이라 진입으로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-007 | Instrument | LI-INS-01-P / LI-INS-01-T | 번역 수정 (Korean) | 도어 제어 | Door 제어 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-007 | Instrument | LI-INS-01-P | 번역 수정 (Korean) | 도어 제어 | Door 제어 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-014 | Instrument | LI-INS-01-P | 번역 수정 (Korean) | 모든 도어 잠금 해제 | 모든 Door 잠금 해제 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-INS-014 | Instrument | LI-INS-01-P | 번역 수정 (Korean) | 모든 도어 잠금 해제 | 모든 Door 잠금 해제 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-009 | Run | LI-RUN-P | 번역 수정 (Korean) | 도어 상태 | Door 상태 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-010 | Run | LI-RUN-P | 번역 수정 (Korean) | 모듈의 도어 열림 상태를 확인하십시오. | 모듈의 Door 열림 상태를 확인하십시오. | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-TRM-214 | 공통 A. 고유명사 / 용어집 |  | 번역 수정 (Korean) | 일시정지 | 일시 정지 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-016 | Material Setup | LI-TSS-LTG-01-02 | 번역 수정 (Korean) | 다른 Lot을 그룹화하려면 EB Tube 측면의 바코드를 스캔합니다. | 다른 Lot을 그룹화하려면 EB Tub 측면의 바코드를 스캔합니다. | 오타 · 빠진 기호 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-146 | Material Setup | LI-TSS-PSI-LMM-03 | 번역 수정 (Korean) | 다른 MM Tube을 구성하려면 [새로 추가] 버튼을 누르거나 새 Socket의 QR 코드를 스캔하세요. | 다른 MM Tube를 구성하려면 [새로 추가] 버튼을 누르거나 새 Socket의 QR 코드를 스캔하세요. | 오타 · 빠진 기호 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-086 | Account Setting | TI-STN-05-01-P/Case | 번역 수정 (Korean) | 영문 소문자(a-z), 숫자(0-9), 특수문자(, -)를 사용할 수 있습니다. | 영문 소문자(a-z), 숫자(0-9), 특수문자(_, -)를 사용할 수 있습니다. | 오타 · 빠진 기호 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-325 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 수정 (Korean) | 튜브 명칭 | Tube 명칭 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-334 | Tube Setting | TI-SVS-01-P / LI-SVS-01-P | 번역 수정 (Korean) | 튜브 정보 | Tube 정보 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-330 | Tube Setting | TI-SVS-01 / LI-SVS-01 | 번역 수정 (Korean) | 등록된 검체 튜브 설정이 없습니다. | 등록된 검체 Tube 설정이 없습니다. | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-022 | Instrument | TI-INS-02-T / LI-INS-02-T | 번역 수정 (Korean) | 도킹 상태 | 장착 상태 | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-011 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 수정 (Korean) | 비워야 하는 폐기함은 상태 (Full 또는 Almost Full)에 따라 우선 순위가 높은 순으로 표시합니다. | 비워야 하는 Waste Bin/Bottle은 상태 (Full 또는 Almost Full)에 따라 우선 순위가 높은 순으로 표시합니다. | 정한 한국어 표기에 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-LOG-028 | Dashboard (All) | TI-ADS | 삭제 | Shut Down |  | T-IOS 왼쪽 메뉴(LNB)에는 Shut Down이 없음 (2026-12-16 서보경 확인) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-LOG-028 | Dashboard | TI-DAS | 변경 (CID 뺌) | Shut Down |  | T-IOS 왼쪽 메뉴(LNB)에는 Shut Down이 없음 (2026-12-16 서보경 확인). L-IOS(LI-DAS)는 그대로, 플랫폼 T/L → L (공통 LID-COM-MEN-043도 L) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-131 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | * 'OFF'로 설정 시 ‘Protocol Setting’에서 ‘Apply’로 지정된 프로토콜이 적용되며, ‘Run Preparation Step. 4’는 생략됩니다. | * 'OFF'로 설정 시 ‘Protocol Setting’에서 ‘Apply’로 지정된 프로토콜이 적용되며, ‘Run Preparation Step. 2’는 생략됩니다. | 영어 · POL-TST-001 규칙 8(DS-0024)과 같게 Step 2로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-TMG-028 | Dashboard (All) | TI-ADS | 번역 수정 (Korean) | 00시간 00분 | {h}시간 {m}분 | 영어의 변수 {h} · {m} 자리를 넣음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-TMG-028 | Dashboard | TI-DAS / LI-DAS | 번역 수정 (Korean) | 00시간 00분 | {h}시간 {m}분 | 영어의 변수 {h} · {m} 자리를 넣음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-TMG-028 | Information | TI-INF-03-02 | 번역 수정 (Korean) | 00시간 00분 | {h}시간 {m}분 | 영어의 변수 {h} · {m} 자리를 넣음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-TMG-028 | Test Management | TI-TMG-02 / LI-TMG-02 | 번역 수정 (Korean) | 00시간 00분 | {h}시간 {m}분 | 영어의 변수 {h} · {m} 자리를 넣음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-177 | System Setting | LI-STN-02 | 번역 수정 (Korean) | 파일을 가져오거나 내보낼 네트워크 위치를 설정하세요. 로컬 드라이브(예: C: 또는 D:)에 저장하는 것은 권장하지 않습니다 | 파일을 가져오거나 내보낼 네트워크 위치를 설정하세요. 로컬 드라이브(예: C: 또는 D:)에 저장하는 것은 권장하지 않습니다. | 표기 · 문장 부호 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-014 | Inventory | TI-IVT-02-T / LI-IVT-02-T | 번역 수정 (Korean) | 장착된 trolley가 없습니다. | 장착된 Trolley가 없습니다. | 표기 · 문장 부호 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-042 | Quick Start | LI-QUK | 번역 수정 (Korean) | waste bin/bottle 확인 | Waste Bin/Bottle 확인 | 표기 · 문장 부호 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-042 | Run | LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 | 번역 수정 (Korean) | waste bin/bottle 확인 | Waste Bin/Bottle 확인 | 표기 · 문장 부호 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-SCD-006 | 공통 C. 상태값 / 코드값 |  | 번역 수정 (Korean) | 검사 안됨 | 검사 안 됨 | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-019 | Dashboard (All) | TI-ADS | 번역 수정 (Korean) | 검사 안됨 | 검사 안 됨 | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-DAS-019 | Dashboard | TI-DAS / LI-DAS | 번역 수정 (Korean) | 검사 안됨 | 검사 안 됨 | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-019 | Information | TI-INF-03-01 / TI-INF-03-02 | 번역 수정 (Korean) | 검사 안됨 | 검사 안 됨 | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-019 | Sample Tracking | TI-SPT-01 / LI-SPT-01 / TI-SPT-01-01 / LI-SPT-01-01 | 번역 수정 (Korean) | 검사 안됨 | 검사 안 됨 | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-DAS-019 | Test Management | TI-TMG-01 / LI-TMG-01 / TI-TMG-02 / LI-TMG-02 | 번역 수정 (Korean) | 검사 안됨 | 검사 안 됨 | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-SPT-027 | Sample Tracking | TI-SPT-02-01 / LI-SPT-02-01 / TI-SPT-03-01 / LI-SPT-03-01 | 번역 수정 (Korean) | Plate 상세정보 | Plate 상세 정보 | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-166 | Policy Setting | TI-STN-01-04 / LI-STN-01-03 / LI-STN-01-04 | 번역 수정 (Korean) | 적은 비용으로 적은 검체를 처리하는데 적합합니다. 단, 검체 수가 증가할수록 TAT가 증가할 수 있습니다. | 적은 비용으로 적은 검체를 처리하는 데 적합합니다. 단, 검체 수가 증가할수록 TAT가 증가할 수 있습니다. | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-053 | Material Setup | LI-TSS-PSI-SAM-01-03 | 번역 수정 (Korean) | 화면에 표시된 위치에 Sample을 장착해주세요. | 화면에 표시된 위치에 Sample을 장착해 주세요. | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-054 | Material Setup | LI-TSS-PSI-SAM-01-03 | 번역 수정 (Korean) | 이 Socket에 넣을 수 있는 다른 Sample의 바코드를 스캔한 후, 화면에 표시된 위치에 장착해주세요. | 이 Socket에 넣을 수 있는 다른 Sample의 바코드를 스캔한 후, 화면에 표시된 위치에 장착해 주세요. | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-091 | Account Setting | TI-STN-05-01-P | 번역 수정 (Korean) | ID 중복 확인을 해주세요. | ID 중복 확인을 해 주세요. | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-026 | Run | LI-RUN-02-01 | 번역 수정 (Korean) | 프로토콜 변경에 따라 추가된 소모품을 trolley에 적재하십시오. | 프로토콜 변경에 따라 추가된 소모품을 Trolley에 적재하십시오. | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-139 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | 검체 분주 방식을 선택합니다. DWP에 직접 분주하거나 standard tube를 거친 후 DWP에 분주할 수 있습니다. | 검체 분주 방식을 선택합니다. DWP에 직접 분주하거나 Standard Tube를 거친 후 DWP에 분주할 수 있습니다. | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-142 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | standard tube를 거친 후 DWP에 분주합니다. | Standard Tube를 거친 후 DWP에 분주합니다. | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-421 | Material Setup / Instrument | LI-TSS-DXI / LI-TSS-DXI-08 / LI-TSS-DXI-09 / LI-TSS-WBM / LI-TSS-WBM-P | 번역 수정 (Korean) | 초록색 영역을 눌러 Module Door를 여세요. | 초록색 영역을 눌러 모듈 Door를 여세요. | 띄어쓰기 · 대소문자 · 표기 바로잡음 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-105 | Policy Setting | TI-STN-01 | 번역 수정 (Korean) | 정책 설정은 장비 상태가 "초기화 필요" 또는 "준비됨"인 경우에만 사용할 수 있습니다. | 정책 설정은 장비 상태가 "초기화 필요" 또는 "준비 완료"인 경우에만 사용할 수 있습니다. | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-EVT-024 | Event History | LI-EVT-P | 번역 수정 (Korean) | 종료 처리 | 모두 종료 처리 | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-351 | Tube Setting | TI-SVS-01-P | 번역 수정 (Korean) | 비고를 입력하세요 | 메모를 입력하세요 | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-055 | Statistical Analysis | TI-STA-05-01 / TI-STA-05-02 / TI-STA-06-01 / TI-STA-06-02 | 번역 수정 (Korean) | 검사 소요 시간 추이 | 가동 시간 추이 | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-048 | Information | TI-INF-03-02/Case1 | 번역 수정 (Korean) | 에러 이벤트가 발생하지 않았습니다. | 오류 이벤트가 발생하지 않았습니다. | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-175 | System Setting | LI-STN-02 | 번역 수정 (Korean) | 가져오기/내보내기 위치 | 내보내기/가져오기 위치 | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-431 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 수정 (Korean) | PCR Socket 구성요소 정보 | PCR Socket 구성품 정보 | 영어 · 같은 말의 다른 한국어와 맞춤 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-020 | Instrument | TI-INS-02-T / LI-INS-02-T | 번역 수정 (Korean) | 장비 | 장치 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-007 | Run | LI-RUN-02-01 | 번역 수정 (Korean) | 프로토콜 이름 | 프로토콜 명칭 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-007 | Protocol Setting | TI-STN-03-01 / LI-STN-03-01 / TI-STN-03-02 / LI-STN-03-02 / TI-STN-03-01-01 / TI-STN-03-02-01 / LI-STN-03-01-02 / LI-STN-03-02-02 | 번역 수정 (Korean) | 프로토콜 이름 | 프로토콜 명칭 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-004 | Protocol Setting | TI-STN-03-01 / LI-STN-03-01 / TI-STN-03-02 / LI-STN-03-02 | 번역 수정 (Korean) | 프로토콜 이름 입력 | 프로토콜 명칭 입력 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-025 | Protocol Setting | TI-STN-03-01-02-01-V / TI-STN-03-01-02-01-M / LI-STN-03-01-02-01 | 번역 수정 (Korean) | 프로세스 가이드 | 프로세스 안내 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-392 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 수정 (Korean) | 검체 타입 정보 | 검체 유형 정보 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-393 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 수정 (Korean) | 검체 타입 ID | 검체 유형 ID | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-429 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 수정 (Korean) | 검체 타입 매핑 정보 ({N}) | 검체 유형 매핑 정보 ({N}) | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-032 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 | 번역 수정 (Korean) | 상층액 이동 | 상등액 이동 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-032 | Protocol Setting | TI-STN-03-01-02-01-V / TI-STN-03-01-02-01-M / LI-STN-03-01-02-01 | 번역 수정 (Korean) | 상층액 이동 | 상등액 이동 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-STN-033 | Sample Tracking | TI-SPT-01-02 / LI-SPT-01-02 | 번역 수정 (Korean) | 상층액 제거 | 상등액 제거 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-033 | Protocol Setting | TI-STN-03-01-02-01-V / TI-STN-03-01-02-01-M / LI-STN-03-01-02-01 | 번역 수정 (Korean) | 상층액 제거 | 상등액 제거 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-006 | Instrument | TI-INS-01-T / LI-INS-01-T / TI-INS-02-T / LI-INS-02-T | 번역 수정 (Korean) | 연결 끊김 | 연결 안 됨 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-SCD-023 | 공통 C. 상태값 / 코드값 |  | 번역 수정 (Korean) | 사용 | 활성화 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-SCD-024 | 공통 C. 상태값 / 코드값 |  | 번역 수정 (Korean) | 사용 안 함 | 비활성화 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-TRM-202 | 공통 A. 고유명사 / 용어집 |  | 번역 수정 (Korean) | 미사용 | 사용 안 함 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-SCD-049 | 공통 C. 상태값 / 코드값 |  | 번역 수정 (Korean) | 만료 | 만료됨 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 전달) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-110 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | 각 검사에 사용할 추출 장비를 선택합니다. | 각 검사에 사용할 추출 장치를 선택합니다. | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-111 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | 핵산 추출 장비 배정 정책 | 핵산 추출 장치 배정 정책 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-112 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | 검사 비용 및 TAT(검사 소요 시간)를 최소화하기 위한 추출 장비 우선 순위를 설정합니다. | 검사 비용 및 TAT(검사 소요 시간)를 최소화하기 위한 추출 장치 우선 순위를 설정합니다. | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-153 | Policy Setting | TI-STN-01-02 / LI-STN-01-02 | 번역 수정 (Korean) | 각 검사에 사용할 수 있는 장비를 선택합니다. 추출 장비를 하나 이상 선택해야 하며, 여러 장비를 선택할 수 있습니다. | 각 검사에 사용할 수 있는 장치를 선택합니다. 추출 장치를 하나 이상 선택해야 하며, 여러 장치를 선택할 수 있습니다. | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-164 | Policy Setting | TI-STN-01-04 / LI-STN-01-03 / LI-STN-01-04 | 번역 수정 (Korean) | 최적의 장비 할당을 위한 검체 수 분기점을 표시합니다. | 최적의 장치 할당을 위한 검체 수 분기점을 표시합니다. | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-167 | Policy Setting | TI-STN-01-04 / LI-STN-01-03 / LI-STN-01-04 | 번역 수정 (Korean) | Break point가 되는 검체 수는 각 장비에 입력된 비용을 기준으로 산정됩니다. | Break point가 되는 검체 수는 각 장치에 입력된 비용을 기준으로 산정됩니다. | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-187 | System Setting | TI-STN-02 / LI-STN-02 | 번역 수정 (Korean) | 선택한 기간의 장비 상태, 검사 및 이벤트 이력, 재고 사용 내역, 상세 오류 정보, 로그인/로그아웃 활동을 포함한 시스템 활동 및 오류 로그를 내보냅니다. | 선택한 기간의 장치 상태, 검사 및 이벤트 이력, 재고 사용 내역, 상세 오류 정보, 로그인/로그아웃 활동을 포함한 시스템 활동 및 오류 로그를 내보냅니다. | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-430 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 수정 (Korean) | 추출 장비별 사용 가능 여부 | 추출 장치별 사용 가능 여부 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-446 | Material Setup | LI-TSS-WBM-P | 번역 수정 (Korean) | 전체 비우기 확인 | 전체 비움 확인 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-408 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 수정 (Korean) | 구성품 타입 | 구성품 유형 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-TMG-023 | Dashboard (All) | TI-ADS | 번역 수정 (Korean) | 총 배치 수 | 총 Batch 수 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-TMG-023 | Dashboard | TI-DAS / LI-DAS | 번역 수정 (Korean) | 총 배치 수 | 총 Batch 수 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-TMG-023 | Test Management | TI-TMG-02 / LI-TMG-02 | 번역 수정 (Korean) | 총 배치 수 | 총 Batch 수 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-023 | Information | TI-INF-03-01 / TI-INF-03-02 | 번역 수정 (Korean) | 배치 ID | Batch ID | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INF-015 | Information | TI-INF-03-01 | 번역 수정 (Korean) | 보고서 ID, 배치 ID, 검사자 | 보고서 ID, Batch ID, 검사자 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-428 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P | 번역 수정 (Korean) | 검사 타겟 명칭 ({N}) | 검사 Target 명칭 ({N}) | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-124 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | 타겟 특이적 Magnetic Bead 추출 | Target 특이적 Magnetic Bead 추출 | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-135 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | Negative Control을 먼저 분주한 후 Positive Control을 분주합니다. | 음성 대조군을 먼저 분주한 후 양성 대조군을 분주합니다. | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-137 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | Positive Control을 먼저 분주한 후 Negative Control을 분주합니다. | 양성 대조군을 먼저 분주한 후 음성 대조군을 분주합니다. | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-328 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 수정 (Korean) | 캡 직경 (mm) | Cap 직경 (mm) | 같은 영어의 한국어를 하나로 정함 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-187 | System Setting | TI-STN-02 / LI-STN-02 | 번역 수정 (Korean) | 선택한 기간의 장치 상태, 검사 및 이벤트 이력, 재고 사용 내역, 상세 오류 정보, 로그인/로그아웃 활동을 포함한 시스템 활동 및 오류 로그를 내보냅니다. | 선택한 기간의 장비 상태, 검사 및 이벤트 이력, 재고 사용 내역, 상세 오류 정보, 로그인/로그아웃 활동을 포함한 시스템 활동 및 오류 로그를 내보냅니다. | 문맥에 맞게 고침 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-114 | Policy Setting | TI-STN-01 / LI-STN-01 / TI-STN-01-03 | 번역 수정 (Korean) | 입력한 최적 검체 수 이상인 경우 High-throughput Extraction 장비를 우선하고, 미만인 경우 Flexible Extraction 장비를 우선합니다. | 입력한 최적 검체 수 이상인 경우 High-throughput Extraction 모듈을 우선하고, 미만인 경우 Flexible Extraction 모듈을 우선합니다. | High-throughput · Flexible Extraction은 모듈 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-118 | Policy Setting | TI-STN-01 / LI-STN-01 / TI-STN-01-03 | 번역 수정 (Korean) | High-throughput Extraction 장비를 우선하여 검사 소요 시간을 최소화합니다. | High-throughput Extraction 모듈을 우선하여 검사 소요 시간을 최소화합니다. | High-throughput Extraction은 모듈 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-110 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | 각 검사에 사용할 추출 장치를 선택합니다. | 각 검사에 사용할 추출 모듈을 선택합니다. | 추출 장치는 모듈, LID-STN-109와 같게 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-329 | Tube Setting | TI-SVS-01 / LI-SVS-01 / TI-SVS-01-P / LI-SVS-01-P | 번역 수정 (Korean) | 본체 직경 (mm) | Body 직경 (mm) | 문맥에 맞게 고침 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-110 | Policy Setting | TI-STN-01 / LI-STN-01 | 번역 수정 (Korean) | 각 검사에 사용할 추출 모듈을 선택합니다. | 각 검사에 사용할 추출 장치를 선택합니다. | 영어가 device인 문구는 장치로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-187 | System Setting | TI-STN-02 / LI-STN-02 | 번역 수정 (Korean) | 선택한 기간의 장비 상태, 검사 및 이벤트 이력, 재고 사용 내역, 상세 오류 정보, 로그인/로그아웃 활동을 포함한 시스템 활동 및 오류 로그를 내보냅니다. | 선택한 기간의 장치 상태, 검사 및 이벤트 이력, 재고 사용 내역, 상세 오류 정보, 로그인/로그아웃 활동을 포함한 시스템 활동 및 오류 로그를 내보냅니다. | 영어가 device인 문구는 장치로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-187 | System Setting | TI-STN-02 / LI-STN-02 | 번역 수정 (Korean) | 선택한 기간의 장치 상태, 검사 및 이벤트 이력, 재고 사용 내역, 상세 오류 정보, 로그인/로그아웃 활동을 포함한 시스템 활동 및 오류 로그를 내보냅니다. | 선택한 기간의 장비 상태, 검사 및 이벤트 이력, 재고 사용 내역, 상세 오류 정보, 로그인/로그아웃 활동을 포함한 시스템 활동 및 오류 로그를 내보냅니다. | device는 장치로 쓰되 이 문구만 예외로 장비 (시스템 전체 로그 설명, 2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-COM-MSG-001 | 공통 E. 안내 문구 |  | 삭제 | No data available. |  | 안내 문구는 목록에서 관리, 공통 E 분류 없앰 (2026-12-16 서보경 결정). 문구는 LID-INS-054로 옮김 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-INS-054 | Instrument | TI-INS-02-T / LI-INS-02-T | 변경 | No item. | No data available. | 안내 문구는 목록에서 관리, 공통 E 분류 없앰 (2026-12-16 서보경 결정). 화면 MD는 이미 No data available. (COMM-5-g Case 1). 다섯 언어는 LID-COM-MSG-001 번역, 한국어 「항목 없음」은 비움 (새 영어의 한국어 정할 것) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-491 | Account Setting | TI-STN-05-01-P | 번역 추가 (Korean) |  | 올바른 이메일 주소를 입력하세요. | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-CPW-009 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-160 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 추가 (Korean) |  | 이전 | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-RUN-027 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-IVT-151 | Information | TI-INF-03-01 | 번역 추가 (Korean) |  | {n}개 항목 | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-EVT-044 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-151 | Inventory | LI-IVT-06-T | 번역 추가 (Korean) |  | {n}개 항목 | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-EVT-044 | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-IVT-151 | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P | 번역 추가 (Korean) |  | {n}개 항목 | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-EVT-044 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STN-440 | Assay Pack Setting | TI-STN-08-01 | 번역 추가 (Korean) |  | json · 여러 파일 | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-STN-380 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-STA-069 | Statistical Analysis | TI-STA-02-02 | 번역 추가 (Korean) |  | 단위: %, 건 | 기존 번역과 같은 말로 채움 (2026-12-16 서보경 결정): LID-STA-061 · LID-STA-008 | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-492 | Material Setup | LI-TSS-LTG-02-03 | 번역 추가 (Korean) |  | - | New · PCR Box 모두 영어 그대로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | ref: LID-RUN-060 | Inventory | TI-IVT-01-T / LI-IVT-01-T / TI-IVT-05-T / LI-IVT-05-T | 번역 수정 (Korean) | 충전율(%) | 만재율(%) | Fill Level은 폐기물이 찬 정도라 충전율 대신 만재율로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-RUN-060 | Run | LI-RUN-04 | 번역 수정 (Korean) | 충전율(%) | 만재율(%) | Fill Level은 폐기물이 찬 정도라 충전율 대신 만재율로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-IVT-027 | Inventory | TI-IVT-01-T / LI-IVT-01-T | 번역 추가 (Korean) |  | 만재율 | Fill Level은 폐기물이 찬 정도라 충전율 대신 만재율로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-113 | Material Setup | LI-TSS-PSI-LCR-01-03-01 | 번역 수정 (Korean) | 화면에 표시된 대로 Cap과 Tub을 Tub Frame에 장착하세요. | 화면에 표시된 대로 Cap과 Tub를 Tub Frame에 장착하세요. | Tub(터브)에 맞는 조사로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-482 | Material Setup | LI-TSS-RGE-02 | 번역 수정 (Korean) | 잔여 Tub을 사용할 수 있습니다. | 잔여 Tub를 사용할 수 있습니다. | Tub(터브)에 맞는 조사로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-16 |  | LID-MAS-483 | Material Setup | LI-TSS-RGE-02 | 번역 수정 (Korean) | 사용 가능한 Tub을 다시 장착하고 Cap을 보충하세요. | 사용 가능한 Tub를 다시 장착하고 Cap을 보충하세요. | Tub(터브)에 맞는 조사로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |

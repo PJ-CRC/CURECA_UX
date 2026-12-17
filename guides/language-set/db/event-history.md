@@ -18,7 +18,7 @@
 | LID-SPT-022 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sample | 검체 | Probe | Amostra | Muestra | Campione | Échantillon |  | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-009 |  | 사용 | 법인 검토 완료 | T/L | txt | System | 시스템 | System | Sistema | Sistema | Sistema | Système |  | 이벤트 타입 옵션 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-010 |  | 사용 | 법인 검토 완료 | T/L | txt | Code | 코드 | Code | Código | Código | Codice | Code |  | 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P |
-| LID-EVT-041 |  | 사용 | AI 번역 | T/L | txt | Event Code |  | Ereigniscode | Código do Evento | Código del Evento | Codice Evento | Code de l'événement |  | 테이블 구분 값 | Event History | TI-EVT-02-P / LI-EVT-02-P / TI-EVT-01-P / LI-EVT-01-P |
+| LID-EVT-041 |  | 사용 | AI 번역 | T/L | txt | Event Code | 이벤트 코드 | Ereigniscode | Código do Evento | Código del Evento | Codice Evento | Code de l'événement |  | 테이블 구분 값 | Event History | TI-EVT-02-P / LI-EVT-02-P / TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-011 |  | 사용 | 법인 검토 완료 | T/L | txt | Description | 설명 | Beschreibung | Descrição | Descripción | Descrizione | Description |  | 테이블 컬럼 값 / 구분 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-012 |  | 사용 | 법인 검토 완료 | T/L | txt | Module | 모듈 | Modul | Módulo | Módulo | Modulo | Module |  | 필터 레이블 / 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-013 |  | 사용 | 법인 검토 완료 | T/L | txt | Unit | 유닛 | Einheit | Unidade | Unidad | Unità | Unité |  | 필터 레이블 / 테이블 컬럼 값 | Event History | TI-EVT-P / LI-EVT-P / TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
@@ -37,7 +37,7 @@
 | LID-EVT-022 |  | 사용 | 법인 검토 완료 | T/L | btn | Reset | 초기화 | Zurücksetzen | Redefinir | Restablecer | Reimposta | Réinitialiser | LID-COM-BTN-001 | 초기화 버튼 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-STN-016 | ref | 사용 | 법인 검토 완료 | T/L | btn | Search | 검색 | Suchen | Pesquisar | Buscar | Cerca | Rechercher | LID-COM-BTN-002 | 검색 버튼 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-EVT-023 |  | 사용 | 법인 검토 완료 | T/L | btn | Export | 내보내기 | Exportieren | Exportar | Exportar | Esporta | Exporter | LID-COM-BTN-003 | 내보내기 버튼 | Event History | TI-EVT-P / LI-EVT-P |
-| LID-EVT-024 |  | 사용 | AI 번역 | L | btn | Mark All as Closed | 종료 처리 | Alle als geschlossen markieren | Marcar Todos como Fechados | Marcar Todos como Cerrados | Segna Tutti come Chiusi | Tout marquer comme fermé |  | 일괄 Closed 처리 버튼 | Event History | LI-EVT-P |
+| LID-EVT-024 |  | 사용 | AI 번역 | L | btn | Mark All as Closed | 모두 종료 처리 | Alle als geschlossen markieren | Marcar Todos como Fechados | Marcar Todos como Cerrados | Segna Tutti come Chiusi | Tout marquer comme fermé |  | 일괄 Closed 처리 버튼 | Event History | LI-EVT-P |
 | LID-RUN-021 | ref | 사용 | 법인 검토 완료 | T/L | txt | Select a date | 날짜 선택 | Datum auswählen | Selecione uma data | Seleccione una fecha | Seleziona una data | Sélectionner une date |  | 캘린더 타이틀 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-STA-015 | ref | 사용 | 법인 검토 완료 | T/L | txt | Sun | 일 | So | Dom | Dom | Dom | Dim |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-STA-009 | ref | 사용 | 법인 검토 완료 | T/L | txt | Mon | 월 | Mo | Seg | Lun | Lun | Lun |  | 달력 요일 | Event History | TI-EVT-P / LI-EVT-P |
@@ -55,7 +55,7 @@
 | LID-EVT-028 |  | 사용 | 법인 검토 완료 | T/L | txt | Updated by | 수정자 | Aktualisiert von | Atualizado por | Actualizado por | Aggiornato da | Mis à jour par |  | 테이블 구분 값 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-029 |  | 사용 | 법인 검토 완료 | T/L | title | Event Info | 이벤트 정보 | Ereignisinformationen | Informações do Evento | Información del Evento | Informazioni Evento | Informations sur l'événement |  | Popup 영역 타이틀 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-EVT-030 |  | 사용 | 법인 검토 완료 | T/L | txt | Event ID | 이벤트 ID | Event-ID | ID do Evento | ID de Evento | ID Evento | ID événement |  | 테이블 구분 값 | Event History | TI-EVT-01-P / LI-EVT-01-P |
-| LID-EVT-045 |  | 사용 | AI 번역 | T/L | txt | Effect |  | Auswirkung | Efeito | Efecto | Effetto | Effet |  | 테이블 구분 값 | Event History | TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
+| LID-EVT-045 |  | 사용 | AI 번역 | T/L | txt | Effect | 영향 | Auswirkung | Efeito | Efecto | Effetto | Effet |  | 테이블 구분 값 | Event History | TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-031 |  | 사용 | 법인 검토 완료 | T/L | txt | Recommended Action | 권장 조치 | Empfohlene Maßnahme | Ação Recomendada | Acción Recomendada | Azione Consigliata | Action recommandée |  | 테이블 구분 값 | Event History | TI-EVT-01-P / LI-EVT-01-P / TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-032 |  | 사용 | 법인 검토 완료 | T/L | title | Instrument Info | 장비 정보 | Geräteinformationen | Informações do Instrumento | Información del Instrumento | Informazioni Strumento | Informations sur l'instrument |  | Popup 영역 타이틀 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-STN-026 | ref | 사용 | 법인 검토 완료 | T/L | txt | Process | 프로세스 | Prozess | Processo | Proceso | Processo | Processus |  | 테이블 구분 값 | Event History | TI-EVT-01-P / LI-EVT-01-P |
@@ -68,7 +68,7 @@
 | LID-INS-018 | ref | 사용 | 법인 검토 완료 | T/L | title | Event | 이벤트 | Ereignis | Evento | Evento | Evento | Événement |  | Popup 타이틀 | Event History | TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-039 |  | 사용 | 법인 검토 완료 | T/L | btn | Close | 닫기 | Schließen | Fechar | Cerrar | Chiudi | Fermer | LID-COM-BTN-009 | 닫기 버튼 | Event History | TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-040 |  | 사용 | 법인 검토 완료 | T/L | btn | View Details | 상세 보기 | Details anzeigen | Ver Detalhes | Ver Detalles | Visualizza Dettagli | Voir les détails |  | 상세 보기 버튼 | Event History | TI-EVT-02-P / LI-EVT-02-P |
-| LID-EVT-046 |  | 사용 | AI 번역 | T/L | btn | Close All |  | Alle schließen | Fechar Tudo | Cerrar Todo | Chiudi Tutto | Tout fermer |  | 전체 닫기 버튼 | Event History | TI-EVT-02-P / LI-EVT-02-P |
+| LID-EVT-046 |  | 사용 | AI 번역 | T/L | btn | Close All | 모두 닫기 | Alle schließen | Fechar Tudo | Cerrar Todo | Chiudi Tutto | Tout fermer |  | 전체 닫기 버튼 | Event History | TI-EVT-02-P / LI-EVT-02-P |
 | LID-EVT-047 |  | 삭제 | AI 번역 | T/L | title | Resolution Notes |  | Lösungsnotizen | Notas de Resolução | Notas de Resolución | Note di Risoluzione | Notes de résolution |  | Popup 영역 타이틀 | Event History | TI-EVT-01-P / LI-EVT-01-P |
 | LID-STN-015 | ref | 사용 | 법인 검토 완료 | T/L | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 검색 결과 없음 | Event History | TI-EVT-P / LI-EVT-P |
 | LID-SPT-025 | ref | 사용 | 법인 검토 완료 | T/L | txt | Nucleic Acid Extraction | - | - | - | - | - | - | LID-COM-TRM-002 | 검사 단계명 | Event History | TI-EVT-01-P / LI-EVT-01-P |

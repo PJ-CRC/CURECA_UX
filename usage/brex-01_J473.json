@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J473",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-16T10:03:35+09:00",
+  "from": "2026-12-16T10:01:48+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "논의 대상: DS-0067 (J473)",
+  "models": {
+    "claude-opus-5-5": 9
+  },
+  "calls": 9,
+  "input": 18,
+  "cacheWrite": 54134,
+  "cacheRead": 504737,
+  "output": 4470,
+  "total": 563359,
+  "usd": 0.6235,
+  "status": "확인 대기",
+  "workMin": 1.7
+}

@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261216-134333",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-16T13:43:33+09:00",
+  "from": "2026-12-16T13:06:45+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "어제 뽑은 엑셀 방식으로 지금까지 우리가 업데이트한거 반영해서 다시 뽑아주고 그 옆에 탭에 한국어 추가 필요한 것도 탭으로 하나 구성해서 작업해…",
+  "turns": 7,
+  "models": {
+    "claude-opus-5-5": 31
+  },
+  "calls": 31,
+  "input": 76,
+  "cacheWrite": 72182,
+  "cacheRead": 18061660,
+  "output": 35408,
+  "total": 18169326,
+  "usd": 4.8983
+}
