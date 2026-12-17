@@ -423,6 +423,18 @@ function keepFirst(dd, m, file) {
   const cur = core.readText(origPath(dd, m, file)); if (cur == null) return;
   fs.mkdirSync(path.dirname(fp), { recursive: true }); core.writeText(fp, cur);
 }
+/* 깃으로 받은 문서 정보(meta.files · filesDir · 수정본 file)는 다른 PC가 쓴 것이다(2026-12-17 보안 점검 F1 · F3):
+   경로에 「\」 · 드라이브 · 절대 경로가 있거나, 실제 위치(링크를 따라간 곳)가 UX 문서 폴더(guideRoot) 밖이면 원본으로 옮기지 않는다.
+   문서 폴더 밖이지만 UX 문서 폴더 안인 파일(../flow/…)은 그대로 된다 */
+const badRel = (s) => /\\|\0|^\/|^[A-Za-z]:/.test(String(s == null ? '' : s));
+function realIn(root, p) {
+  let r; try { r = fs.realpathSync(root); } catch (e) { return false; }
+  let cur = path.resolve(p), tail = '';
+  for (;;) {   // 아직 없는 파일이면 있는 조상까지 올라가 그 실제 위치로 본다
+    try { const rp = path.join(fs.realpathSync(cur), tail); const rel = path.relative(r, rp); return !!rel && !rel.startsWith('..') && !path.isAbsolute(rel); }
+    catch (e) { const up = path.dirname(cur); if (up === cur) return false; tail = path.join(path.basename(cur), tail); cur = up; }
+  }
+}
 function writeOrig(abs, text) {
   const prev = core.readText(abs) || '', bom = /^﻿/.test(prev) ? '﻿' : '';
   const body = String(text).replace(/^﻿/, '');
@@ -480,6 +492,8 @@ function readGuides(T) {
       const ip = path.join(rd, r.rev + '.json'), was = revInfoCache.get(ip); if (was && was.orig) return;
       const info = core.readJson(ip) || {};
       if (info.orig) { revInfoCache.set(ip, info); return; }
+      if (file != null && (badRel(file) || badRel(m.filesDir))) return;   // 이상한 경로는 옮기지 않는다(F1 · F3)
+      if (!realIn(rd, src) || !realIn(T.guideRoot, origPath(dd, m, file)) || !realIn(rd, firstPath(dd, m, file))) return;
       const t = core.readText(src); if (t == null) return;
       keepFirst(dd, m, file);   // 처음 내용부터 남기고
       if (writeOrig(origPath(dd, m, file), t)) promoted++;
@@ -1130,6 +1144,10 @@ const AZ_MAX = 1000;
 function azureConf(T) {
   const cf = core.readJson(T.sheetConf) || {}, az = cf.azure || {};
   if (cf.provider !== 'azure' || !az.org || !az.project) throw new Error('Azure DevOps가 연결되지 않았습니다. [일정 연결]에서 조직 · 프로젝트를 넣어 주세요.');
+  // sheet.json은 깃으로 다른 PC에서도 온다 - 저장할 때(writes.js)와 같은 형식이 아니면 토큰을 보내지 않는다(2026-12-17 보안 점검 F2)
+  const org = String(az.org).replace(/\/+$/, '');
+  if (!/^https:\/\/(dev\.azure\.com\/[^/\s?#@]+|[A-Za-z0-9-]+\.visualstudio\.com)$/.test(org)) throw new Error('조직 주소가 https://dev.azure.com/{조직} 또는 https://{조직}.visualstudio.com 형식이 아니어서 토큰을 보내지 않았습니다. [일정 연결]에서 조직을 확인해 주세요.');
+  az.org = org;
   const pat = String((core.readJson(path.join(C.setupDir, 'azure_pat.json')) || {})[T.team] || '');
   if (!pat) throw new Error('이 PC에 Azure DevOps 토큰이 없습니다. [일정 연결]에서 각자 개인 액세스 토큰(PAT)을 넣어 주세요.');
   return { az, pat };

@@ -41,7 +41,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg'
 //  화면은 같은 서버에서 열려 이 머리글이 필요 없고, Figma 플러그인(iframe, Origin 'null')에만 'null'을 돌려준다
 function send(res, code, type, body, extra) {
   if (res.headersSent) return;
-  const cors = res._acao ? { 'Access-Control-Allow-Origin': res._acao, 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' } : {};
+  const cors = res._acao ? { 'Access-Control-Allow-Origin': res._acao, 'Access-Control-Allow-Headers': 'Content-Type, X-WB-Key', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' } : {};
   res.writeHead(code, Object.assign({ 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }, cors, extra || {}));
   res.end(body);
 }
@@ -70,11 +70,27 @@ function serveStatic(res, rel) {
     // 업로드 · 공유된 HTML · SVG(첨부, 문서 폴더의 파일)는 Workbench 주소에서 그대로 열리면 그 안의 스크립트가 로그인한 사람 권한으로 API를
     //  부를 수 있다(2026-12-04 점검) → 스크립트를 막는 샌드박스로 연다. 프로토타입은 빼다: 샌드박스(따로 된 출처)에서는 자기 화면 파일(screens/)을
     //  불러오는 것을 브라우저가 막아 화면이 비었다. 프로토타입은 팀 PC의 Claude가 만든 것만 들어온다
-    const ext = path.extname(f).toLowerCase(), proto = /^(\.history\/)?prototypes\//.test(relN), shared = !proto && /^(\.history|projects)\//.test(relN);
+    //  프로토타입도(2026-12-17 보안 점검 F5): 깃으로 다른 PC의 것이 들어온다. 화면에서는 Prototype.html · ProtoView.html이 내용을 읽어 샌드박스 iframe으로 열고
+    //  화면 파일을 대신 읽어 준다(protoframe.js) → 파일 주소를 바로 열 때는 스크립트를 막는다
+    const ext = path.extname(f).toLowerCase(), shared = /^(\.history|projects|prototypes)\//.test(relN);
     const extra = shared && (ext === '.html' || ext === '.htm' || ext === '.svg') ? { 'Content-Security-Policy': 'sandbox' } : {};
     fs.readFile(f, (e2, buf) => e2 ? send(res, 500, 'text/plain', 'read error') : send(res, 200, TYPES[ext] || (ext === '.htm' ? TYPES['.html'] : 'application/octet-stream'), buf, extra));
   });
 }
+
+// ── Figma 플러그인 연결 키(2026-12-17 보안 점검 F4) ──
+//  Origin 'null'은 아무 웹 페이지의 샌드박스 iframe도 보낼 수 있어 플러그인인지 알 수 없다 → PC마다 한 번 연결해 받은 키(X-WB-Key)가 맞을 때만 플러그인으로 본다.
+//  연결: 플러그인이 코드(8자)를 만들어 POST /api/plugin/pair → 브라우저에서 PluginPair.html?code=…를 열어 사람이 [허용](같은 출처 · 로그인한 사람)
+//   → 플러그인이 GET /api/plugin/pair?code=…로 키를 받아 Figma에 보관. 키 목록은 이 PC 설정 폴더(plugin_keys.json)에만 있다
+const crypto = require('crypto');
+const PAIR = new Map();   // 코드 → { at, key } (10분)
+const pairFile = () => path.join(C.setupDir, 'plugin_keys.json');
+function pluginKeyOk(k) {
+  k = String(k || ''); if (k.length < 32) return false;
+  const kb = Buffer.from(k);
+  return core.arr((core.readJson(pairFile()) || {}).keys).some((x) => { const b = Buffer.from(String(x && x.key || '')); return b.length === kb.length && crypto.timingSafeEqual(b, kb); });
+}
+function pairGc() { for (const [c, v] of PAIR) if (Date.now() - v.at > 10 * 60000) PAIR.delete(c); }
 
 // 메뉴별 API(읽기 권한 확인) · 쓰기 API(쓰기 권한 확인) — 기존 서버의 $api · $wmap과 같게
 const API_MENU = { '/api/usage': 'usage', '/api/prototypes': 'proto', '/api/accounts': 'accounts', '/api/sheet': 'plan', '/api/sheet/data': 'plan', '/api/minutes': 'plan',
@@ -102,13 +118,30 @@ async function handle(req, res) {
   if (String(req.headers.origin) === 'null') {
     const PLUGIN_GET = ['/api/projects', '/api/setup', '/api/jobs', '/api/jobs/wait', '/api/transfer', '/api/catalog'], PLUGIN_POST = ['/api/jobs', '/api/shots', '/api/transfer', '/api/catalog'];
     if (p.startsWith('/api/')) {
-      const ok = req.method === 'OPTIONS' ? PLUGIN_POST.includes(p) || PLUGIN_GET.includes(p) : req.method === 'POST' ? PLUGIN_POST.includes(p) : PLUGIN_GET.includes(p);
+      const ok = p === '/api/plugin/pair' || (req.method === 'OPTIONS' ? PLUGIN_POST.includes(p) || PLUGIN_GET.includes(p) : req.method === 'POST' ? PLUGIN_POST.includes(p) : PLUGIN_GET.includes(p));
       if (!ok) return sendJson(res, 403, { error: '허용되지 않은 요청입니다.' });
       res._acao = 'null';
+      // 연결 키가 맞아야 플러그인(F4). 사전 확인(OPTIONS)에는 키가 실리지 않는다
+      if (req.method !== 'OPTIONS' && p !== '/api/plugin/pair' && !pluginKeyOk(req.headers['x-wb-key'])) return sendJson(res, 401, { error: 'Figma 플러그인 연결이 필요합니다.', pair: true });
     }
   }
   const q = u.searchParams, M = req.method;
   if (M === 'OPTIONS') return send(res, 204, 'text/plain', '');
+  // 플러그인 연결(F4): 코드 올리기 · 키 받기는 플러그인(Origin null)만, 허용은 이 서버에서 연 화면(로그인한 사람)만
+  if (p === '/api/plugin/pair' && String(req.headers.origin) === 'null') {
+    pairGc();
+    if (M === 'POST') {
+      const b = await bodyJson(req).catch(() => ({})), code = String(b.code || '');
+      if (!/^[A-Z0-9]{8}$/.test(code)) return sendJson(res, 400, { error: '연결 코드가 잘못되었습니다.' });
+      if (PAIR.size >= 20) PAIR.delete(PAIR.keys().next().value);
+      if (!PAIR.has(code)) PAIR.set(code, { at: Date.now() });
+      return sendJson(res, 200, { ok: true });
+    }
+    const e = PAIR.get(String(q.get('code') || ''));
+    if (!e) return sendJson(res, 200, { gone: true });
+    if (!e.key) return sendJson(res, 200, { wait: true });
+    PAIR.delete(String(q.get('code'))); return sendJson(res, 200, { key: e.key });
+  }
   // Figma 플러그인(iframe)은 Origin이 'null'로 온다 → 플러그인이 마지막으로 닿은 시각(자동 캡처 · 시작 안내 4단계)
   if (String(req.headers.origin) === 'null' && p.startsWith('/api/')) C.pluginSeen = Date.now();
   // 쓰기(POST)는 이 서버에서 연 페이지 · Figma 플러그인(Origin null) · Origin 없는 호출(Claude · curl)만
@@ -172,6 +205,21 @@ async function handle(req, res) {
   }
   // 계정을 쓰지 않는 곳: 시작 안내를 마쳤으면 홈(2026-12-15, 예전 UX 문서), 아니면 시작 안내
   if (p === '/start') return redirect(res, core.readSetup().done ? '/Home.html' : '/Setup.html');
+  // 플러그인 연결 허용(F4): PluginPair.html의 [허용]. 같은 출처 화면에서만(위 POST Origin 확인), Figma Workbench 쓰기 권한이 있는 사람만
+  if (p === '/api/plugin/pair/check' && M === 'GET') { pairGc(); return sendJson(res, 200, { pending: PAIR.has(String(q.get('code') || '')) }); }
+  if (p === '/api/plugin/pair/approve' && M === 'POST') {
+    if (!browser) return sendJson(res, 403, { error: '화면에서만 허용할 수 있습니다.' });
+    if (!core.canWrite(req, ['workbench'])) return sendJson(res, 403, { error: core.roMsg('workbench') });
+    pairGc();
+    const b = await bodyJson(req), code = String(b.code || ''), e = PAIR.get(code);
+    if (!e) return sendJson(res, 400, { error: '이 연결 코드를 찾지 못했습니다(10분이 지났거나 이미 연결됨). Figma 플러그인에서 다시 눌러 주세요.' });
+    if (!e.key) {
+      const key = crypto.randomBytes(24).toString('hex'), usr = core.currentUser();
+      const keys = core.arr((core.readJson(pairFile()) || {}).keys).concat([{ key, at: core.now(), by: usr ? String(usr.name || usr.id || '') : '' }]).slice(-20);
+      core.writeJson(pairFile(), { keys }); e.key = key;
+    }
+    return sendJson(res, 200, { ok: true });
+  }
   if (p.startsWith('/api/')) {
     const h = apis.find(p, M);
     if (!h) return sendJson(res, 501, { error: '아직 Node 서버로 옮기지 않은 기능입니다: ' + M + ' ' + p });
