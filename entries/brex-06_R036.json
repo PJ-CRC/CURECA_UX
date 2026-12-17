@@ -2,11 +2,11 @@
   "id": "brex-06_R036",
   "kind": "request",
   "team": "cureca",
-  "status": "대기",
-  "at": "2026-12-17T15:02:23+09:00",
+  "status": "보류",
+  "at": "2026-12-17T15:02:54+09:00",
   "createdAt": "2026-12-17T14:21:00+09:00",
   "by": "최고관리자",
-  "doneBy": "최고관리자",
+  "doneBy": "Claude",
   "pc": "BREX_06",
   "reqId": "R036",
   "fileKey": "etCQFF3CTf1EA6C79d4BBf",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "인벤토리에 Tub spare cap 추가\nLB Tub (Prep) 아래는 LB Tub (Prep) spare cap 이렇게 각 종류별 아래에 위치해야 해\n시스템에서 spare cap 사용 후 recap하여 트롤리나 storage에 반환되면 L-IOS에 메세지를 주기로 해서 그때 required Qty에 표시될거야",
-  "note": "",
+  "note": "케이스 1 · 4단계 · 20261217-최고관리자-inventory-spare-cap - UX 확정을 받았습니다. 미해결 항목이 없고, 기계 검사 뒤로 고친 화면이 없어 기계 검사는 다시 하지 않습니다. UX 확정을 기입하려면 UI 작업 줄과 이번 작업의 Ver이 필요합니다.\n\n- 디자인 화면은 읽지 않으므로, 디자인 화면에서 같은 항목을 다르게 그린 곳은 보지 못했습니다.\n\n규칙 점검: 다르게 한 것 — asis · tobe 두 페이지에 그림 (요청자 확인 3 · 8 · 9) / 화면 나눠 그리기 안 함 - 화면 2개\n\n작업 기준: basis 2026-12-17 14:24 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens))\n\n**[답해 주실 것]**\nQ11 요건 1 (Tub 아래 Spare Cap 항목) UI 작업 줄 - TI · LI-IVT-04-T #2-3 좌측 카드에 줄 4개, #3-1 우측 상세에 카드 3개가 더해짐\n  - 대상 (추천, 화면 요소 줄 · 카드 가 더해짐)\n  - 대상 아님\nQ12 요건 2 (Spare Cap Required Qty 표시 기준) UI 작업 줄 - TI · LI-IVT-04-T #2-5 · #3-6 디스크립션만 바뀜\n  - 대상 아님 (추천, 디스크립션만 바뀜 값은 요건 1의 줄에 들어감)\n  - 대상\nQ13 이번 작업의 Ver을 알려 주세요 (TI · LI-IVT-04-T 지금 2.1.18). 다른 값이면 직접 적어 주세요\n  - 2.1.19\n  - 2.1.18 그대로",
   "shot": "",
   "shots": [],
   "images": [],
@@ -30,18 +30,69 @@
     {
       "nodeId": "4122:4828",
       "name": "LI-IVT-04-T"
-    },
-    {
-      "nodeId": "3543:383847",
-      "name": "TI-IVT-04-T (asis)"
-    },
-    {
-      "nodeId": "3543:362694",
-      "name": "LI-IVT-04-T (asis)"
     }
   ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "free": true,
+    "items": [
+      {
+        "no": "Q11",
+        "q": "요건 1 (Tub 아래 Spare Cap 항목) UI 작업 줄 - TI · LI-IVT-04-T #2-3 좌측 카드에 줄 4개, #3-1 우측 상세에 카드 3개가 더해짐",
+        "options": [
+          {
+            "t": "대상",
+            "rec": true,
+            "why": "화면 요소 줄 · 카드 가 더해짐",
+            "then": ""
+          },
+          {
+            "t": "대상 아님",
+            "rec": false,
+            "why": "",
+            "then": ""
+          }
+        ]
+      },
+      {
+        "no": "Q12",
+        "q": "요건 2 (Spare Cap Required Qty 표시 기준) UI 작업 줄 - TI · LI-IVT-04-T #2-5 · #3-6 디스크립션만 바뀜",
+        "options": [
+          {
+            "t": "대상 아님",
+            "rec": true,
+            "why": "디스크립션만 바뀜 값은 요건 1의 줄에 들어감",
+            "then": ""
+          },
+          {
+            "t": "대상",
+            "rec": false,
+            "why": "",
+            "then": ""
+          }
+        ]
+      },
+      {
+        "no": "Q13",
+        "q": "이번 작업의 Ver을 알려 주세요 (TI · LI-IVT-04-T 지금 2.1.18). 다른 값이면 직접 적어 주세요",
+        "options": [
+          {
+            "t": "2.1.19",
+            "rec": false,
+            "why": "",
+            "then": ""
+          },
+          {
+            "t": "2.1.18 그대로",
+            "rec": false,
+            "why": "",
+            "then": ""
+          }
+        ]
+      }
+    ],
+    "q": "Q11 ~ Q13에 답해 주세요"
+  },
   "replies": [
     {
       "at": "2026-12-17T14:28:55+09:00",
