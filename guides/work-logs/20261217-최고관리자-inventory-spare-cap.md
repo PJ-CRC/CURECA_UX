@@ -29,7 +29,7 @@ started: 2026-12-17
 | 4. 수정 · 확인 | | | UX 확정 (2026-12-17) |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · UX 확정 기입함 (2026-12-17, Ver 2.1.18 그대로, tobe T · L에 v2.1.18 update 메모 추가), 언어셋 정리할 차례. LB Tub Spare Cap 상세 카드는 요청자가 보류 (다시 읽을 곳: 4단계 절차 4 / 작업 기록 "요건 목록" 대상 화면 · "언어셋")
+이어서 작업할 곳: 4단계 · UI팀에 넘길 것을 보여 줌 (2026-12-17) (다시 읽을 곳: 4단계 절차 5 / 작업 기록 "검토 질의" · "언어셋"). LB Tub Spare Cap 상세 카드는 요청자가 보류
 
 ## 요청
 
@@ -203,6 +203,23 @@ started: 2026-12-17
 ## 검토 질의
 
 ## 언어셋
+
+| 변경 상태 | CID · 출처 | Language ID | English (변경은 변경 전 → 변경 후) | 번역 대상 (O / - 이유) | 언어셋 DB 대조 |
+| --- | --- | --- | --- | --- | --- |
+| 신규 | TI-IVT-04-T · LI-IVT-04-T 화면 2-3 · 3-1 (품목 이름) | | LB Tub (Prep) Spare Cap | - (품목 이름, LID-IVT-129 Buffer Cartridge Cap · 공통 Tub 이름처럼 미번역) | 없음 |
+| 신규 | TI-IVT-04-T · LI-IVT-04-T 화면 2-3 · 3-1 (품목 이름) | | PBS Tub Spare Cap | - (품목 이름) | 없음 |
+| 신규 | TI-IVT-04-T · LI-IVT-04-T 화면 2-3 · 3-1 (품목 이름) | | Saline Tub Spare Cap | - (품목 이름) | 없음 |
+| 신규 | TI-IVT-04-T · LI-IVT-04-T 화면 2-3 · 3-1 (품목 이름) | | LB Tub Spare Cap | - (품목 이름) | 없음 |
+| 신규 | TI-IVT-04-T · LI-IVT-04-T 화면 2-5 · 3-6 (Spare Cap Required Qty, n = 수량) | LID-IVT-130 | {n} ea | - (단위 미번역, LID-IVT-130) | 있음 |
+
+**새로 넣을 줄**
+
+| English | Type | German | Portuguese | Spanish | Italian | French | 검증 상태 | 가장 긴 언어 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LB Tub (Prep) Spare Cap | txt | - | - | - | - | - | AI 번역 | - (미번역, 23자) |
+| PBS Tub Spare Cap | txt | - | - | - | - | - | AI 번역 | - (미번역) |
+| Saline Tub Spare Cap | txt | - | - | - | - | - | AI 번역 | - (미번역) |
+| LB Tub Spare Cap | txt | - | - | - | - | - | AI 번역 | - (미번역) |
 
 ## 요청자 확인
 
