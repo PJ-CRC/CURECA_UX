@@ -29,7 +29,7 @@ started: 2026-12-17
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 시작 (2단계 마침 점검 끝남). 그릴 순서: Inventory_asis(작업중)의 TI-IVT-04-T · LI-IVT-04-T 먼저, 다 그리면 「보류」로 작업 페이지를 Inventory_tobe(작업중) - 대조완료로 바꿔 달라고 한 뒤 tobe 섹션(3903:7491 · 4122:4827)에 그림 (요청자 확인 8)
+이어서 작업할 곳: 3단계 · 화면 MD 모두 씀 (TI-IVT-04-T · LI-IVT-04-T), Inventory_asis(작업중)의 TI-IVT-04-T부터 그릴 차례. asis 다 그리면 「보류」로 작업 페이지를 Inventory_tobe(작업중) - 대조완료로 바꿔 달라고 한 뒤 tobe 섹션에 그림 (다시 읽을 곳: flow/3-design-case1.md 4-1 · 4-3 · 4-5 · flow/3-design.md 4-4 · 4-5 / 작업 기록 "요건 목록" · "설계" · "질문 대기" Q1 ~ Q4 · "변경 확인" C1 · C2, 화면 MD screens/tobe/inventory/TI-IVT-04-T.md · LI-IVT-04-T.md 2-3 · 2-5 · 3-6 · 화면 예시 글자)
 
 ## 요청
 
@@ -159,6 +159,26 @@ started: 2026-12-17
 
 ## 설계
 
+### 화면별 작업
+| T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
+| --- | --- | --- | --- | --- | --- |
+| Inventory Reagent (TI-IVT-04-T) / (LI-IVT-04-T) · Inventory_asis(작업중) | 1 | 1 · 2 | | | 화면 MD 고침, 그리기 전 (요청자 확인 8: asis 먼저) |
+| Inventory Reagent (TI-IVT-04-T) / (LI-IVT-04-T) · Inventory_tobe(작업중) - 대조완료 | 1 | 1 · 2 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7491 · node-id=4122-4827 | | 그리기 전 (asis를 다 그린 뒤 작업 페이지를 tobe로 바꿔 받아 그림) |
+
+### 컴포넌트 없이 그린 요소
+| 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
+| --- | --- | --- | --- | --- | --- |
+
+### 근거로 풀린 것
+| 질문 | 푼 근거 |
+| --- | --- |
+| Spare Cap 수량 단위 | DS-0014 2026-12-07 고객 답 「1회 사용하면 Required Qty 1 ea」 → {n} ea |
+
+### 찾은 것
+- 화면 MD: TI-IVT-04-T · LI-IVT-04-T 직전 버전 빨간 표시를 검정으로 되돌림 (case1 4-2의 1). Spare Cap은 카드 내 항목(2-3)이라 새 번호를 두지 않음 (case1 결정표 3-3: 영역 안 항목 줄, 새 요소 번호 아님)
+- 규칙에 없어 판단한 곳: Spare Cap 우측 상세는 다른 품목처럼 개별 카드로 두고 Location은 그 Tub과 같게, Capacity 없음, [Item Details]는 두지 않음 (Cap은 Barcode가 없어 Item details(Barcode 단위, POL-INV-004 규칙 7)에 보여 줄 것이 없음). 4단계에서 사용자 확인 목록과 함께 보여 줌
+- 그리는 곳: 공통 4-5는 「그리는 곳은 {메뉴}_tobe 하나」이나 요청자 확인 3 · 8 답(두 페이지 모두, asis 먼저)대로 함
+
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
@@ -172,6 +192,8 @@ started: 2026-12-17
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | Pretreatment Reagents · STARMag Universal Cartridge Kit 카드에 Tub Spare Cap 항목 없음 | LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub 바로 아래에 {Tub 이름} Spare Cap 줄 추가 (좌측 카드 · 우측 상세 카드) | 없음 → LB Tub (Prep) Spare Cap · PBS Tub Spare Cap · Saline Tub Spare Cap · LB Tub Spare Cap | TI-IVT-04-T · LI-IVT-04-T #2-3 · #3-1 | DS-0014 결정 (요청자 확인 4 · 5 · 6), POL-LOD-004 규칙 23 바꿈 (요청자 확인 7) | O | O | |
+| C2 | Required Qty 산출 방식에 Spare Cap 기준 없음 | Spare Cap Required Qty: Recap 후 반환 메시지를 받으면 쓴 개수만큼 표시 (1회 = 1 ea) | 없음 → {n} ea | TI-IVT-04-T · LI-IVT-04-T #2-5 · #3-6 | DS-0014 결정, POL-INV-003 규칙 9 더함 (요청자 확인 7) | O | O | |
 
 ## 검토 질의
 
