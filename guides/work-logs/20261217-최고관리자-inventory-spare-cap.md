@@ -25,11 +25,11 @@ started: 2026-12-17
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-17 | 요청자 확인 (2026-12-17) | 겹치는 다른 작업: 없음 (같은 메뉴 작업 기록 20261127 · 20261130 · 20261202 · 20261214는 `이어서 작업할 곳:`이 5단계 끝남) |
 | 2. 근거 · 분석 | 2026-12-17 | 요청자 확인 (2026-12-17) | DS-0014 결정 (요청자 확인 4), 용어집 Spare Cap 더함 |
-| 3. 화면 설계 | | | |
+| 3. 화면 설계 | 2026-12-17 | 기계 검사 통과 (2026-12-17) | asis · tobe 두 페이지의 TI-IVT-04-T · LI-IVT-04-T, 사용자 확인 목록 질문 대기 4 · 변경 확인 2 |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · asis · tobe 두 페이지의 TI-IVT-04-T · LI-IVT-04-T 모두 그림 (2026-12-17), 3단계 마침 점검(flow/3-design.md 4-6 ~ 4-9)과 「완료」 보고 차례. LB Tub Spare Cap 상세 카드는 요청자가 보류 (다시 읽을 곳: flow/3-design.md 4-6 ~ 4-9 / 작업 기록 "설계" "찾은 것" · "질문 대기" Q1 ~ Q4 · "변경 확인" C1 · C2)
+이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록(질문 대기 Q1 ~ Q4 · 변경 확인 C1 · C2)을 보여 주고 답을 기다림 (「보류」 2026-12-17). LB Tub Spare Cap 상세 카드는 요청자가 보류 (다시 읽을 곳: flow/4-revise-verify.md 절차 1 · "절차 공통: 화면 수정 규칙" / 작업 기록 "질문 대기" · "변경 확인", asis · tobe 두 페이지 모두 고침)
 
 ## 요청
 
@@ -163,7 +163,7 @@ started: 2026-12-17
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
 | Inventory Reagent (TI-IVT-04-T) / (LI-IVT-04-T) · Inventory_asis(작업중) | 1 | 1 · 2 | 섹션 없음 (asis 페이지는 기획 프레임이 페이지 바로 아래) | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-383847 · node-id=3543-362694 | 그림 (2026-12-17). 복제본 TI-IVT-04-T-복제본 `6916:8928` · LI-IVT-04-T-복제본 `6917:8207` (원본 아래 200px), 사용자 확인 목록 T `6917:8095` · L `6917:9724` (원본 오른쪽 5px). 케이스 프레임 없음 |
-| Inventory Reagent (TI-IVT-04-T) / (LI-IVT-04-T) · Inventory_tobe(작업중) - 대조완료 | 1 | 1 · 2 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7491 · node-id=4122-4827 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3926-2 · node-id=4122-4828 | 그림 (2026-12-17). 복제본 TI-IVT-04-T-복제본 `6920:8432` · LI-IVT-04-T-복제본 `6922:8007` (원본 아래 200px), 사용자 확인 목록 T `6921:7996` · L `6922:9819` (업데이트 메모 아래 30px). 케이스 프레임 없음 |
+| Inventory Reagent (TI-IVT-04-T) / (LI-IVT-04-T) · Inventory_tobe(작업중) - 대조완료 | 1 | 1 · 2 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7491 · node-id=4122-4827 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3926-2 · node-id=4122-4828 | 그림 (2026-12-17). 복제본 TI-IVT-04-T-복제본 `6920:8432` · LI-IVT-04-T-복제본 `6922:8007` (원본 아래 200px), 사용자 확인 목록 T `6923:9062` · L `6923:9194` (업데이트 메모 아래 30px). 케이스 프레임 없음 |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
@@ -180,7 +180,7 @@ started: 2026-12-17
 - 화면 MD: TI-IVT-04-T · LI-IVT-04-T 직전 버전 빨간 표시를 검정으로 되돌림 (case1 4-2의 1). Spare Cap은 카드 내 항목(2-3)이라 새 번호를 두지 않음 (case1 결정표 3-3: 영역 안 항목 줄, 새 요소 번호 아님)
 - 규칙에 없어 판단한 곳: Spare Cap 우측 상세는 다른 품목처럼 개별 카드로 두고 Location은 그 Tub과 같게, Capacity 없음, [Item Details]는 두지 않음 (Cap은 Barcode가 없어 Item details(Barcode 단위, POL-INV-004 규칙 7)에 보여 줄 것이 없음). 4단계에서 사용자 확인 목록과 함께 보여 줌
 - asis 그림 (2026-12-17, 규칙에 없어 판단한 곳): 우측 상세는 asis 화면이 Pretreatment Reagents 카드만 보여 주므로 LB Tub (Prep) · PBS Tub · Saline Tub Spare Cap 카드 3개만 더함(LB Tub Spare Cap 상세는 이 화면에 나오지 않음). Spare Cap 카드 Required Qty는 Location 첫 줄에 수량, 둘째 줄 '-' (Location별 수량 근거 없음), Capacity · Remaining Qty 빈칸. 좌측 Status 아이콘은 Buffer Cartridge Cap 줄 그대로(Q3). 옛 원본 패널의 직전 빨간 글(T · L 각 4곳)은 검정으로 되돌림. 2-3 번호 표시는 줄을 더해 밀린 만큼(153px) 내림
-- tobe 그림 (2026-12-17): 좌측 카드는 Common UX Card/Table 컴포넌트라 Item 변형을 늘려(Pretreatment 7 → 10, Universal Cartridge Kit 5 → 6) 줄을 넣고 기존 줄 값 · Status는 그대로 옮김. 우측 카드 · 패널 줄 · 라벨은 asis와 같음. Spare Cap 카드 Required Qty 칸이 좁아지지 않게 너비 123 고정. 패널이 길어져 기획 프레임 높이를 패널에 맞춤(T 3046 → 3166, L 3070 → 3190), 2-7 번호 표시 90px 내림. 직전 버전 빨간 글(T · L 각 69곳, 코드 없음)은 검정으로 되돌림. L 원본에 남아 있던 끝난 작업(20261130-최고관리자-inventory)의 풀린 Q1 라벨 2개와 빈 사용자 확인 목록 틀을 지움(이번 Q1과 번호가 겹침, 복제본에는 남음)
+- tobe 그림 (2026-12-17): 좌측 카드는 Common UX Card/Table 컴포넌트라 Item 변형을 늘려(Pretreatment 7 → 10, Universal Cartridge Kit 5 → 6) 줄을 넣고 기존 줄 값 · Status는 그대로 옮김. 우측 카드 · 패널 줄 · 라벨은 asis와 같음. Spare Cap 카드 Required Qty 칸이 좁아지지 않게 너비 123 고정. 패널이 길어져 기획 프레임 높이를 패널에 맞춤(T 3046 → 3166, L 3070 → 3190), 2-7 번호 표시 90px 내림. tobe에는 2-7 Reagents Type 번호가 있어 Q4 라벨을 1 · 2-7 두 곳에 둠(asis는 2-7 없음). 직전 버전 빨간 글(T · L 각 69곳, 코드 없음)은 검정으로 되돌림. L 원본에 남아 있던 끝난 작업(20261130-최고관리자-inventory)의 풀린 Q1 라벨 2개와 빈 사용자 확인 목록 틀을 지움(이번 Q1과 번호가 겹침, 복제본에는 남음)
 - LB Tub Spare Cap 상세 카드: 요청자가 「일단 보류」 (2026-12-17) - 화면에 Universal Cartridge Kit 상세가 펼쳐져 있지 않아 지금은 그리지 않음
 - 그리는 곳: 공통 4-5는 「그리는 곳은 {메뉴}_tobe 하나」이나 요청자 확인 3 · 8 답(두 페이지 모두, asis 먼저)대로 함
 
