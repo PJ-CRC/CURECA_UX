@@ -3,9 +3,9 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 최고관리자
 menu: Inventory (IVT)
 cids: [TI-IVT-04-T, LI-IVT-04-T]
-policies: []
+policies: [POL-LOD-004, POL-INV-003]
 cid_system:
-figma: 작업방 (UX AI 작업방, etCQFF3CTf1EA6C79d4BBf) · 요청 페이지 Inventory_asis(작업중). 대상 화면의 작업방 섹션은 Inventory_tobe(작업중) - 대조완료 페이지 (요청자 확인 3으로 물음)
+figma: 작업방 (UX AI 작업방, etCQFF3CTf1EA6C79d4BBf) · Inventory_tobe(작업중) - 대조완료 와 Inventory_asis(작업중) 두 페이지 모두 (요청자 확인 3 답)
 test: false
 basis_start: 2026-12-17 14:24 · history 0592919a99
 basis:
@@ -23,13 +23,13 @@ started: 2026-12-17
 
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
-| 1. 시작 · 요건 정의 | | | 겹치는 다른 작업: 없음 (같은 메뉴 작업 기록 20261127 · 20261130 · 20261202 · 20261214는 `이어서 작업할 곳:`이 5단계 끝남) |
-| 2. 근거 · 분석 | | | |
+| 1. 시작 · 요건 정의 | 2026-12-17 | 요청자 확인 (2026-12-17) | 겹치는 다른 작업: 없음 (같은 메뉴 작업 기록 20261127 · 20261130 · 20261202 · 20261214는 `이어서 작업할 곳:`이 5단계 끝남) |
+| 2. 근거 · 분석 | | | DS-0014 결정 (요청자 확인 4), 용어집 Spare Cap 더함 |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5번 요건 목록 확인 질문을 보냄 (Workbench R036 「보류」). 요청자 확인 1 ~ 6 답 받으면 절차 5번 "답을 받은 뒤"부터 (다시 읽을 곳: `flow/1-requirements.md` 절차 5번 · "마침 점검" / 작업 기록 "요건 목록" · "요청자 확인")
+이어서 작업할 곳: 2단계 · 절차 6 근거 확인 질문(요청자 확인 7, 그릴 순서)을 보냄 (Workbench R036 「보류」). 답 받으면 절차 6 "답을 받은 뒤"로 마침 점검 기입 → 3단계 (flow/3-design.md · flow/3-design-case1.md 처음부터) (다시 읽을 곳: flow/2-evidence.md 절차 6 · "마침 점검" / 작업 기록 "근거" · "질문 대기" · "요청자 확인")
 
 ## 요청
 
@@ -52,8 +52,8 @@ started: 2026-12-17
 | --- | --- | --- | --- |
 | Inventory Reagent (TI-IVT-04-T) | 1 | O | 요청 글 「LB Tub (Prep) 아래」 항목이 있는 화면 (Pretreatment Reagents 카드) |
 | Inventory Reagent (LI-IVT-04-T) | 1 | O | 짝 화면 · 함께 고침 (두 화면에 같은 기능, tl_relation 동일) |
-| **Inventory Overview (TI-IVT-02-T)** | 1 | 미정 | → 요청자 확인 1 |
-| **Inventory Overview (LI-IVT-02-T)** | 1 | 미정 | → 요청자 확인 1 |
+| Inventory Overview (TI-IVT-02-T) | 1 | X | 찾은 화면 · 넣지 않음 (요청자 답, 2026-12-17) |
+| Inventory Overview (LI-IVT-02-T) | 1 | X | 찾은 화면 · 넣지 않음 (요청자 답, 2026-12-17) |
 
 ### 요건 2. Spare Cap의 Required Qty는 시스템이 Spare Cap을 쓴 뒤 Recap해 Trolley · Storage로 반환하면 L-IOS로 오는 메시지를 받을 때 표시함
 - 요청 상태: 최초
@@ -95,10 +95,10 @@ started: 2026-12-17
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 1. 기능 정의가 안 된 요소: 새 Spare Cap 줄의 Remaining Qty 표기(DS-0014 제안 「Remaining Qty를 보여 주지 않음」) · 수량 단위(Buffer Cartridge Cap은 `15 ea (3 sets)`) · Status · 우측 상세 Location · Capacity · [Item Details] 유무 | TI-IVT-04-T · LI-IVT-04-T #2-3 · #2-4 · #2-5 · #3 | 2단계 (POL-INV-002 · 003, POL-LOD-004 규칙 13), 못 풀면 3단계 질문 대기 | |
-| 2 | 4. 요청과 기존 기록이 맞지 않는 곳: DS-0014 2026-12-07 고객 답 「Spare Cap은 다 쓴 시점에 바로 업데이트(반환 시점 아님), 1회 사용하면 Required Qty 1 ea」 ↔ 요청 글 「Recap하여 Trolley · Storage에 반환되면 L-IOS에 메시지 → 그때 Required Qty에 표시」. 요청대로 하고 2단계에서 정책 문장으로 정리 | TI-IVT-04-T · LI-IVT-04-T #2-5 · #3-6, DS-0014 | 2단계 | |
-| 3 | 4. 요청과 기존 화면이 맞지 않는 곳: Buffer Cartridge Cap이 Universal Cartridge Kit 카드 맨 아래에 따로 있음. DS-0014 1절 「기존 Universal Cartridge Kit의 Spare Cap에도 같은 위치 · 표기 방식 적용」 (요청자 확인 5 답에 따라) | TI-IVT-04-T · LI-IVT-04-T #2-3 | 2단계 | |
-| 4 | 1. 기능 정의가 안 된 요소: Spare Cap 줄이 Reagents Type 필터 · Status Chip 건수에 들어가는지 | TI-IVT-04-T · LI-IVT-04-T #1 · #2-7 | 3단계 질문 대기 | |
+| 1 | 1. 기능 정의가 안 된 요소: 새 Spare Cap 줄의 Remaining Qty 표기(DS-0014 제안 「Remaining Qty를 보여 주지 않음」) · 수량 단위(Buffer Cartridge Cap은 `15 ea (3 sets)`) · Status · 우측 상세 Location · Capacity · [Item Details] 유무 | TI-IVT-04-T · LI-IVT-04-T #2-3 · #2-4 · #2-5 · #3 | 2단계 (POL-INV-002 · 003, POL-LOD-004 규칙 13), 못 풀면 3단계 질문 대기 | 수량 단위 {n} ea 근거로 풀림 (DS-0014 2026-12-07 「1회 사용하면 Required Qty 1 ea」) · Remaining Qty Q2 · Status Q3 · Location · Capacity · [Item Details] 3단계로 |
+| 2 | 4. 요청과 기존 기록이 맞지 않는 곳: DS-0014 2026-12-07 고객 답 「Spare Cap은 다 쓴 시점에 바로 업데이트(반환 시점 아님), 1회 사용하면 Required Qty 1 ea」 ↔ 요청 글 「Recap하여 Trolley · Storage에 반환되면 L-IOS에 메시지 → 그때 Required Qty에 표시」. 요청대로 하고 2단계에서 정책 문장으로 정리 | TI-IVT-04-T · LI-IVT-04-T #2-5 · #3-6, DS-0014 | 2단계 | 근거로 풀림 (요청 글대로, DS-0014 결정 2026-12-17 요청자 확인 4) |
+| 3 | 4. 요청과 기존 화면이 맞지 않는 곳: Buffer Cartridge Cap이 Universal Cartridge Kit 카드 맨 아래에 따로 있음. DS-0014 1절 「기존 Universal Cartridge Kit의 Spare Cap에도 같은 위치 · 표기 방식 적용」 (요청자 확인 5 답에 따라) | TI-IVT-04-T · LI-IVT-04-T #2-3 | 2단계 | 근거로 풀림 (요청자 확인 5: Trolley 재사용 Tub 4종만, Buffer Cartridge Cap은 그대로) |
+| 4 | 1. 기능 정의가 안 된 요소: Spare Cap 줄이 Reagents Type 필터 · Status Chip 건수에 들어가는지 | TI-IVT-04-T · LI-IVT-04-T #1 · #2-7 | 3단계 질문 대기 | Q4 |
 
 ## 대상 화면의 반영 대기 항목
 
@@ -106,12 +106,67 @@ started: 2026-12-17
 
 ## 근거
 
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, -면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 · 2 | 논의 대상 | DS-0014 | cids에 TI-IVT-04-T · LI-IVT-04-T, 같은 주제 | O | Inventory Reagent (TI-IVT-04-T · LI-IVT-04-T) #2-3 · #2-5 · #3-6 | 결정 (2026-12-17, 최고관리자, 요청자 확인 4): Spare Cap은 Tub 바로 아래. Recap 후 반환 메시지를 받으면 Required Qty에 표시. 2026-12-07 고객 답 「1회 사용하면 Required Qty 1 ea」 |
+| 1 | 정책 | POL-LOD-004 | DS-0014 policies, 규칙 20 · 21 · 23이 Inventory Cap 표기 | O | #2-3 카드 내 항목 | 규칙 13: Buffer Cartridge Cap은 5개 단위 표기. 규칙 20: Universal Cartridge Kit에 Buffer Cartridge Cap 항목. 규칙 21: Prep Tub는 Trolley로 돌아오면 Cap 보충 Event. 규칙 23: 「Prep Tub의 Cap은 Inventory 관리 항목으로 두지 않음」 → 바꿈 (정책 수정 범위 1) |
+| 1 · 2 | 정책 | POL-INV-003 | 정책 cids, 화면 머리말 | O | #2-5 · #3-6 Required Qty, #2-6 Status | 정의: Required Qty = 필요 수량 - Remaining Qty. 규칙 2: Required Qty · Status는 Inbound Trolley 도킹 또는 Batch 진행 중일 때 표시, 아니면 '-'. 규칙 5: Remaining Qty · Required Qty 모두 0이면 숨김 |
+| 1 | 정책 | POL-INV-002 | 정책 cids, 화면 머리말 | O | #2-4 · #3-5 Remaining Qty | 규칙 5: Consumable {수량} ea ({n} {단위}). 규칙 7: 여분의 Cap이 없는 Reagent(재사용할 Tub 등)도 Remaining Qty에 넣음 |
+| 1 | 정책 | POL-INV-004 | 정책 cids | O | #3-7 [Item Details] | 규칙 5: Tub를 다시 쓰려면 여분의 Cap을 넣어 입고함. 규칙 7: Item details는 Barcode 단위 |
+| 1 | 정책 | POL-INV-001 · 006 · 007, POL-EQP-009 | 정책 cids · 화면 머리말 | - | | (화면 구성 · Usage History · PCR 구성 · Enabled 기준이라 Spare Cap 항목에 바뀌는 것 없음) |
+| 2 | 정책 | POL-COM-001 ~ 007, POL-EQP-001 · 002, policy/equipment-states.md | 강도 「정책 전부 + 장비 · Alert · 권한」 | - | | (Spare Cap 표시와 이어진 공통 · 장비 상태 규칙 없음. 재고는 System Status) |
+| 2 | Alert | alert/alert-catalog-ms.csv MS_Alert_021 · MS_Confirm_022 | Cap 보충 Alert | - | | (Material Setup Cap 보충 화면 것. Inventory에는 Alert 없음) |
+| 1 | 권한 | policy/permission-matrix.csv · client-mode-matrix.csv Inventory 줄 | 강도 | - | | (Inventory는 모든 User Type · Mode가 같음, 바뀌는 것 없음) |
+| 1 | 기준데이터 | glossary/consumables.csv LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub | Spare Cap을 둘 Tub | O | #2-3 · #3-2 | 네 Tub 모두 저장 위치 Consumable Storage > Trolley. LB Tub (Prep) · PBS Tub · Saline Tub은 Pretreatment Reagents, LB Tub은 STARMag Universal Cartridge Kit |
+
+**관련 자료 없는 영역 · 요소**
+
+| 화면 · 영역 · 요소 | 없는 것 (정책 / 기준데이터) | Common UX Type (COMM 번호 / 없음) | 2단계 처리 (C 번호 · Q 번호 / 3단계 요소 결정으로) |
+| --- | --- | --- | --- |
+| Spare Cap 줄의 Remaining Qty | 정책 (Cap 재고를 세는지 없음) | COMM-4-b(5/5) | Q2 |
+| Spare Cap 줄의 Status | 정책 | COMM-4-b | Q3 |
+| Spare Cap 줄의 Reagents Type · Status Chip 건수 포함 | 정책 | COMM-5-f | Q4 |
+| Spare Cap 우측 상세 Location · Capacity · [Item Details] | 정책 · 기준데이터 (Cap 품목 줄 없음) | COMM-5-e | 3단계 요소 결정으로 |
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 요건 1 · TI-IVT-04-T · LI-IVT-04-T #2-3 Tub 아래 Spare Cap 항목 | 정책을 바꿔야 함 | POL-LOD-004 규칙 23 「Prep Tub의 Cap은 Inventory 관리 항목으로 두지 않음」 | 정책 수정 범위 1 · 3 (DS-0014 결정) |
+| 요건 1 · 같은 곳 항목 이름 | 정책에 없음 (용어집에 없음) | glossary/terms.csv | 요청자 확인 6 답 「{Tub 이름} Spare Cap」, 용어집에 더함 (정책 수정 범위 4) |
+| 요건 2 · #2-5 · #3-6 Spare Cap Required Qty | 정책에 없음 | POL-INV-003에 Cap 기준 없음 | 정책 수정 범위 2 (DS-0014 결정) |
+| 요건 2 · #2-5 · #3-6 표시 조건 | 논의 대상에 이미 있음 (결정) · 규칙 2와의 관계는 정해지지 않음 | POL-INV-003 규칙 2 (도킹 · Batch 조건) | Q1 |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 바꿈 | POL-LOD-004 규칙 23 | 그래서 Prep Tub의 Cap은 Inventory 관리 항목으로 두지 않음. | Trolley로 입고하는 재사용 Tub(LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub)의 여분의 Cap은 Inventory Reagents Tab에서 그 Tub 바로 아래 「{Tub 이름} Spare Cap」 항목으로 보여 줌. Buffer Cartridge Cap(규칙 20)은 그대로. | DS-0014 |
+| 2 | 더함 | POL-INV-003 규칙 9 | 없음 | Spare Cap의 Required Qty는 Instrument가 Spare Cap을 쓴 뒤 Recap해 Tub를 Trolley · Storage로 반환하고 L-IOS에 메시지를 보낸 때 보여 줌. 한 번 쓰면 1 ea. | DS-0014 |
+| 3 | 바꿈 | POL-LOD-004 cids | LI-TSS-DXI-06 ~ 09 | TI-IVT-04-T · LI-IVT-04-T 더함 (규칙 20 · 23이 Inventory 항목을 정함) | DS-0014 |
+| 4 | 더함 | glossary/terms.csv Spare Cap | 없음 | Spare Cap: 재사용 Tub를 다시 닫는 여분의 Cap. 화면 라벨 {Tub 이름} Spare Cap (2026-12-17 더함) | DS-0014 |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| spare cap · Spare cap · _Spare Cap | Spare Cap ({Tub 이름} Spare Cap) | 요청 글, DS-0014, LI-TSS-DXI-09 | 요청자 확인 6 답으로 glossary/terms.csv에 더함 (2026-12-17) | 2단계 |
+| recap | Recap (여분의 Cap으로 Tub를 다시 닫음) | 요청 글 | 디스크립션 설명 글에만 씀, 화면 글자 아님 | 2단계 |
+| 트롤리 | Trolley | 요청 글 | 기존 표준어 | 2단계 |
+
+
 ## 설계
 
 ## 질문 대기
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
+| Q1 | Spare Cap Required Qty 표시 조건이 Inbound Trolley 도킹 · Batch 진행 조건(POL-INV-003 규칙 2)과 상관없이 반환 메시지만으로 정해지는지 (먼저 그림: 반환 메시지를 받으면 표시, 규칙 2 조건이 아닐 때는 다른 품목처럼 '-') | TI-IVT-04-T · LI-IVT-04-T #2-5 · #3-6 | DS-0014 | O | |
+| Q2 | Spare Cap 줄의 Remaining Qty 표기 (정책 없음. 먼저 그림: 기존 Buffer Cartridge Cap 줄처럼 빈칸) | TI-IVT-04-T · LI-IVT-04-T #2-4 · #3-5 | | O | |
+| Q3 | Spare Cap 줄의 Status (정책 없음. 먼저 그림: Required Qty가 있으면 다른 품목과 같은 재고 상태 규칙) | TI-IVT-04-T · LI-IVT-04-T #2-6 | | O | |
+| Q4 | Spare Cap 줄을 Reagents Type 필터 · Status Chip 건수에 넣는지 (먼저 그림: 그 Tub과 같은 Reagents Type, 건수에 넣음) | TI-IVT-04-T · LI-IVT-04-T #1 · #2-7 | | O | |
 
 ## 변경 확인
 
@@ -126,17 +181,19 @@ started: 2026-12-17
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-12-17 | 1단계 · 절차 5 (질문 5) | Inventory Overview Tab에도 Tub Spare Cap 항목을 넣을지 (Overview Consumable Storage 열에 LB Tub (Prep) 등 Tub이, Flexible Extraction 열에 Buffer Cartridge Cap이 있음) | TI-IVT-02-T · LI-IVT-02-T #1 | | |
-| 2 | 2026-12-17 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 | 요건 1 · 2 | | |
-| 3 | 2026-12-17 | 예외 | 어디에 그릴지: 대상 화면의 작업방 섹션은 Inventory_tobe(작업중) - 대조완료 페이지에 있고, Workbench 작업 페이지는 Inventory_asis(작업중) (작업규칙상 asis는 읽기만) | TI-IVT-04-T · LI-IVT-04-T 머리말 `figma` | 1 · 2단계는 Figma를 고치지 않아 영향 없음 | |
-| 4 | 2026-12-17 | 예외 | 보류 중인 논의 대상 DS-0014를 이번 요청 글 내용으로 결정할지 | DS-0014, POL-INV-002 · 003, POL-LOD-004 | 논의 대상은 고치지 않음 | |
-| 5 | 2026-12-17 | 예외 | Spare Cap 항목을 둘 Tub 범위 | TI-IVT-04-T · LI-IVT-04-T #2-3 | | |
-| 6 | 2026-12-17 | 예외 | Spare Cap 항목 이름 표기 (용어집에 Spare Cap 없음) | TI-IVT-04-T · LI-IVT-04-T #2-3, `glossary/` | | |
+| 1 | 2026-12-17 | 1단계 · 절차 5 (질문 5) | Inventory Overview Tab에도 Tub Spare Cap 항목을 넣을지 (Overview Consumable Storage 열에 LB Tub (Prep) 등 Tub이, Flexible Extraction 열에 Buffer Cartridge Cap이 있음) | TI-IVT-02-T · LI-IVT-02-T #1 | | 넣지 않음 (2026-12-17) |
+| 2 | 2026-12-17 | 1단계 · 절차 5 (질문 7) | 요건 목록과 흐름대로 진행하고 2단계로 넘어갈지 | 요건 1 · 2 | | 이대로 진행, 2단계로 (2026-12-17) |
+| 3 | 2026-12-17 | 예외 | 어디에 그릴지: 대상 화면의 작업방 섹션은 Inventory_tobe(작업중) - 대조완료 페이지에 있고, Workbench 작업 페이지는 Inventory_asis(작업중) (작업규칙상 asis는 읽기만) | TI-IVT-04-T · LI-IVT-04-T 머리말 `figma` | 1 · 2단계는 Figma를 고치지 않아 영향 없음 | 둘 다 반영 (tobe · asis 두 페이지 모두) (2026-12-17) |
+| 4 | 2026-12-17 | 예외 | 보류 중인 논의 대상 DS-0014를 이번 요청 글 내용으로 결정할지 | DS-0014, POL-INV-002 · 003, POL-LOD-004 | 논의 대상은 고치지 않음 | 결정 (Spare Cap은 Tub 바로 아래, Recap 후 반환 메시지를 받으면 Required Qty에 표시) (2026-12-17) |
+| 5 | 2026-12-17 | 예외 | Spare Cap 항목을 둘 Tub 범위 | TI-IVT-04-T · LI-IVT-04-T #2-3 | | Trolley 재사용 Tub 4종 (LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub) (2026-12-17) |
+| 6 | 2026-12-17 | 예외 | Spare Cap 항목 이름 표기 (용어집에 Spare Cap 없음) | TI-IVT-04-T · LI-IVT-04-T #2-3, `glossary/` | | LB Tub (Prep) Spare Cap (2026-12-17) |
+| 7 | 2026-12-17 | 2단계 · 절차 6 (예외) | 두 페이지에 그리는 순서: Claude는 Workbench 작업 페이지(지금 Inventory_asis(작업중))만 고칠 수 있음 | TI-IVT-04-T · LI-IVT-04-T (tobe 3903:7491 · 4122:4827) | 그리지 않음 | |
 
 ## 이 작업의 논의 대상
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0014 | 결정 | Spare Cap은 Tub 바로 아래, Recap 후 반환 메시지를 받으면 Required Qty에 표시 (정책 수정 범위 1 ~ 4) | |
 
 ## 이 작업이 남긴 것
 
