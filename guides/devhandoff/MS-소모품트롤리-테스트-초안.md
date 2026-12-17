@@ -122,6 +122,8 @@
     - 수정할 때마다 안내 (스캔 · [Remove]마다, 사용자)
     - 옮기기: 장착 화면에서 **옮길 검체 항목을 스캔할 때** 안내. Tube면 Tube, Socket이면 Socket, Tray면 Tray, Trolley면 Trolley를 스캔할 때 (사용자)
       - Case 1. 구성 있는 검체 항목 → 구성 없는 carrier: 옮기기 전 검체에 구성된 소모품 Trolley를 리셋할지 물음
+      - 첫 Tube 추가: 화면 흐름이 Tube 스캔(SAM-01-01) → Socket 스캔(SAM-01-02)이라 Tube 스캔 때는 들어갈 Socket을 모름 → **Socket 스캔 때 안내**. 두 번째 Tube부터는 Q-9대로 (사용자)
+      - Tube 옮기기: 옮길 Tube 스캔(SAM-01-01 · 03 · 04) 때 빠지는 쪽(A쪽)을 안내(MS_Confirm_001과 합침), 받는 쪽은 Socket 스캔(SAM-01-02) 때 안내 (받는 쪽 소모품 Trolley가 새로 걸리므로)
       - Case 2. 구성 있는 검체 항목 → 구성 있는 carrier: 옮기기 전 검체에 구성된 소모품 Trolley와 받는 쪽 carrier에 구성된 소모품 Trolley를 모두 리셋할지 물음 (검체 Trolley가 리셋되는 것이 아님)
     - 추가 · 제거: 대상에 연결된 소모품 Trolley가 리셋되는지 모두 물음 (사용자)
       - 한쪽만 구성 있으면 그쪽 소모품 Trolley 리셋을, 양쪽 모두 구성 있으면 양쪽 소모품 Trolley 리셋을 물음
@@ -176,11 +178,12 @@
 | R-7 | 검체 Tray · Trolley | 변경 | 구성 있는 검체 Tray · Trolley를 소모품용으로 바꿔 씀 | 바꿔 쓸 Tray · Trolley 스캔 (기존 용도 바꾸기 Confirm과 합침) | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley). 그 Tray · Trolley에 있던 검체 Socket · Tray는 연결이 풀려 검체 Trolley에서 빠짐 |
 | D-1 | STAT Storage | 추가 | 구성 있는 STAT Storage에 새 Socket을 넣음 | 넣는 Socket 스캔 | 리셋 (STAT용 소모품 Trolley) |
 | D-2 | STAT Storage | 추가 | 구성 있는 STAT Storage의 Socket에 새 Tube를 꽂음 | 넣는 Tube 스캔 | 리셋 (STAT용 소모품 Trolley) |
-| D-3 | STAT Storage | 변경 | 검체 Tray의 Socket을 STAT Storage로 옮김 | 옮길 Socket 스캔 | 리셋 (검체 Trolley · STAT 중 구성 있는 쪽 모두) |
+| D-3 | STAT Storage | 변경 | 검체 Tray의 Socket을 STAT Storage로 옮김 | 옮길 Socket 스캔 | 구성 없음: MS_Confirm_004와 같은 Confirm (Tray 연결을 끊고 STAT slot으로 옮길지. STAT slot = Tray slot과 같은 역할, 사용자) / 구성 있음: 그 Confirm과 리셋 Confirm을 하나로 (검체 Trolley · STAT 중 구성 있는 쪽 모두) |
 | D-4 | STAT Storage | 변경 | STAT Storage의 Socket을 검체 Tray로 옮김 | 옮길 Socket 스캔 | 리셋 (STAT · 검체 Trolley 중 구성 있는 쪽 모두) |
 | D-5 | STAT Storage | 제거 | 구성 있는 STAT Storage에서 Socket [Remove] | [Remove] | 리셋 (STAT용 소모품 Trolley) |
 | D-6 | STAT Storage | 제거 | 구성 있는 STAT Storage의 Socket에서 Tube [Remove] | [Remove] | 리셋 (STAT용 소모품 Trolley) |
 | D-7 | STAT Storage | 모두 | STAT Run Start 뒤 Load Materials에서 STAT Storage QR 스캔 | - | 불가, 막음 Alert (투입된 검체가 모두 반환되기 전까지. 6-2 Unlock 불가) |
+| X-0 | 모든 carrier | 모두 | Batch ID가 있는 검체 Trolley의 Tube · Socket · Tray · Trolley를 스캔 | 스캔 | 막음 Alert (새로 필요, 사용자). 지금은 도킹된 Trolley Alert만 있어 Sample Storage paused로 빼낸 Trolley를 막을 수 없음 |
 | X-1 | 모든 carrier | 모두 | 검체 Trolley가 장비에서 running 중 | - | 수정 불가 (Batch ID 있음. In use · Returned 소모품 Trolley는 리셋 안 됨) |
 | X-2 | 모든 carrier | 모두 | Run Start를 눌렀지만 앞 작업 때문에 대기 중 | - | 수정 불가 (Batch ID 있음) (사용자) |
 | X-3 | 모든 carrier | 모두 | Sample Storage paused로 검체 Trolley를 빼냄 | - | 수정 불가 (Batch ID 있음) (사용자) |
