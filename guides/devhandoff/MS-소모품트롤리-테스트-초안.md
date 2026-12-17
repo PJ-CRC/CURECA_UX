@@ -141,44 +141,51 @@
 - 동시 작업 없음: MS는 한 PC에서만 작업하므로, 소모품 Trolley 구성 도중 다른 곳에서 검체가 바뀌는 경우는 없음 (사용자)
 - 화면 문구에 「Reset」을 그대로 써도 됨 (Group Lots의 Reset과 같은 말, 사용자)
 - 용도 바꾸기(검체 Tray · Trolley를 소모품용으로)도 리셋. 그 안의 검체는 연결이 풀려 검체 Trolley에서 빠짐 (사용자)
-- 검체 Trolley에 Batch ID가 있으면(Run Start 뒤, 대기 중 · paused 포함) 수정 불가. STAT Storage는 STAT Run Start 뒤 투입된 검체가 모두 반환되기 전까지 열 수 없음
-- STAT Storage도 같은 규칙
+- 검체 Trolley에 Batch ID가 있으면(Run Start 뒤, 대기 중 · paused 포함) 수정 불가
+- STAT Storage도 같은 규칙. STAT Run Start 뒤에는 투입된 검체가 모두 반환되기 전까지 열 수 없음 (6-2)
 - Run Start는 검체 Trolley와 소모품 Trolley를 함께 넣어야 누를 수 있음. 이전 검체 Trolley와 지금 검체의 소모품 Trolley처럼 짝이 맞지 않게 넣으면 Event 알림 (사용자)
   - 리셋된 검체 Trolley의 옛 소모품 Trolley를 넣어도 짝이 맞지 않으므로 Event 알림
 
 ### 5-2. 시나리오
 
-결과 칸의 「리셋」 = 미리 안내 → 동의 시 진행 → [Done] 때 구성 있는 쪽 소모품 Trolley 리셋.
+결과 칸의 「리셋」 = 안내(Confirm) → 동의하면 진행 → [Done] 때 구성 있는 쪽의 **소모품 Trolley** 리셋 (검체 Trolley가 리셋되는 것이 아님).
 
-| No | carrier | 동작 | 상황 | 결과 |
-|---|---|---|---|---|
-| S-1 | Socket | 추가 | 구성 있는 검체 Trolley의 Socket에 Tube를 더 꽂음 | 리셋 (그 검체 Trolley) |
-| S-2 | Socket | 변경 | 구성 있는 쪽 Socket의 Tube를 다른 Socket으로 옮김 | 리셋 (구성 있는 쪽 모두) |
-| S-3 | Socket | 변경 | 구성 없는 쪽 Tube를 구성 있는 쪽 Socket으로 옮겨 옴 | 리셋 (받는 쪽) |
-| S-4 | Socket | 제거 | 구성 있는 쪽 Socket에서 Tube [Remove] | 리셋 |
-| T-1 | Tray | 추가 | 구성 있는 쪽 Tray 빈 slot에 Socket을 넣음 | 리셋 |
-| T-2 | Tray | 변경 | 구성 있는 쪽 Tray의 Socket을 다른 Tray로 옮김 | 리셋 (구성 있는 쪽 모두) |
-| T-3 | Tray | 변경 | 구성 없는 쪽 Socket을 구성 있는 쪽 Tray로 옮겨 옴 | 리셋 (받는 쪽) |
-| T-4 | Tray | 변경 | 구성 있는 쪽 Tray slot에 다른 Socket을 넣어 기존 Socket이 빠짐 | 리셋 (구성 있는 쪽 모두) |
-| T-5 | Tray | 제거 | 구성 있는 쪽 Tray에서 Socket [Remove] | 리셋 |
-| R-1 | 검체 Trolley | 추가 | 구성 있는 검체 Trolley의 빈 floor에 Tray를 넣음 | 리셋 |
-| R-2 | 검체 Trolley | 변경 | 구성 있는 검체 Trolley의 Tray를 다른 검체 Trolley로 옮김 | 리셋 (구성 있는 쪽 모두) |
-| R-3 | 검체 Trolley | 변경 | 구성 없는 검체 Trolley의 Tray를 구성 있는 쪽으로 옮겨 옴 | 리셋 (받는 쪽) |
-| R-4 | 검체 Trolley | 변경 | 구성 있는 검체 Trolley floor에 다른 Tray를 넣어 기존 Tray가 빠짐 | 리셋 (구성 있는 쪽 모두) |
-| R-5 | 검체 Trolley | 변경 | 같은 검체 Trolley 안에서 층만 옮김 | 리셋 (사용자) |
-| R-6 | 검체 Trolley | 제거 | 구성 있는 검체 Trolley에서 Tray [Remove] | 리셋 |
-| R-7 | 검체 Tray · Trolley | 변경 | 구성 있는 검체 Tray · Trolley를 소모품용으로 바꿔 씀 | 리셋. 그 Tray · Trolley에 있던 검체 Socket · Tray는 연결이 풀려 검체 Trolley에서 빠짐 (지금 MS_Confirm_009 · 012와 같음) |
-| D-1 | STAT Storage | 추가 | 구성 있는 STAT Storage에 Socket을 넣음 | 리셋 (STAT용 소모품 Trolley) |
-| D-2 | STAT Storage | 추가 | 구성 있는 STAT Storage의 Socket에 Tube를 더 꽂음 | 리셋 (STAT용 소모품 Trolley) |
-| D-3 | STAT Storage | 변경 | 검체 Tray의 Socket을 STAT Storage로 옮김 | 리셋 (검체 Trolley · STAT 중 구성 있는 쪽 모두) |
-| D-4 | STAT Storage | 변경 | STAT Storage의 Socket을 검체 Tray로 옮김 | 리셋 (구성 있는 쪽 모두) |
-| D-5 | STAT Storage | 제거 | 구성 있는 STAT Storage에서 Socket [Remove] | 리셋 (STAT용 소모품 Trolley) |
-| D-6 | STAT Storage | 모두 | STAT Run Start 뒤 STAT Storage를 열려 함 | 불가 (투입된 검체가 모두 반환되기 전까지) |
-| X-1 | 모든 carrier | 모두 | 검체 Trolley가 장비에서 running 중 | 수정 불가 (Batch ID 있음. In use · Returned 소모품 Trolley는 리셋 안 됨) |
-| X-2 | 모든 carrier | 모두 | Run Start를 눌렀지만 앞 작업 때문에 대기 중 | 수정 불가 (Batch ID 있음, 사용자) |
-| X-3 | 모든 carrier | 모두 | 장비에 장착됨, Run Start 전 (Batch ID 없음) | 수정 가능. 리셋 (사용자). 그 뒤 [Run]을 누르면 LI-RUN-P로 막음 (5-3) |
-| X-4 | 모든 carrier | 모두 | Batch ID 있음 (Sample Storage paused로 빼낸 경우 포함) | 수정 불가 (사용자) |
-| N-1 | 모든 carrier | 모두 | 양쪽 모두 구성 없음 | 지금 동작 그대로 |
+- 리셋되는 것은 Ready · Loading 소모품 Trolley (리셋 조건 1 · 2)
+- 안내는 수정할 때마다. 단, 한 번 동의한 소모품 Trolley는 [Done] 전까지 다시 묻지 않음 (**보류 Q-9**)
+- 기존 Confirm(사용 중인 carrier 옮기기, 용도 바꾸기)과 겹치면 Confirm 하나로 합침
+- 취소하면 스캔 취소, 현재 화면 유지. [Done] 전에 메뉴를 벗어나면 아무것도 반영 안 됨
+- 「A쪽」 = 옮기기 전 검체에 구성된 소모품 Trolley, 「받는 쪽」 = 받는 carrier에 구성된 소모품 Trolley
+
+| No | carrier | 동작 | 상황 | 안내 시점 | 결과 |
+|---|---|---|---|---|---|
+| S-1 | Socket | 추가 | 구성 있는 검체 Trolley의 Socket에 새 Tube를 꽂음 | 넣는 Tube 스캔 | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley) |
+| S-2 | Socket | 변경 | 구성 있는 쪽 Tube를 다른 Socket으로 옮김 | 옮길 Tube 스캔 | 받는 쪽 구성 없음: 리셋 (A쪽, Case 1) / 받는 쪽 구성 있음: 리셋 (A쪽 + 받는 쪽, Case 2) |
+| S-3 | Socket | 변경 | 구성 없는 쪽 Tube를 구성 있는 쪽 Socket으로 옮겨 옴 | 옮길 Tube 스캔 | 리셋 (받는 쪽) |
+| S-4 | Socket | 제거 | 구성 있는 쪽 Socket에서 Tube [Remove] | [Remove] | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley) |
+| T-1 | Tray | 추가 | 구성 있는 쪽 Tray 빈 slot에 새 Socket을 넣음 | 넣는 Socket 스캔 | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley) |
+| T-2 | Tray | 변경 | 구성 있는 쪽 Socket을 다른 Tray로 옮김 | 옮길 Socket 스캔 | 받는 쪽 구성 없음: 리셋 (A쪽, Case 1) / 받는 쪽 구성 있음: 리셋 (A쪽 + 받는 쪽, Case 2) |
+| T-3 | Tray | 변경 | 구성 없는 쪽 Socket을 구성 있는 쪽 Tray로 옮겨 옴 | 옮길 Socket 스캔 | 리셋 (받는 쪽) |
+| T-4 | Tray | 변경 | 구성 있는 쪽 Tray slot에 다른 Socket을 넣어 기존 Socket이 빠짐 | 넣는 Socket 스캔 | 리셋 (빠지는 쪽 · 받는 쪽 중 구성 있는 쪽 모두) |
+| T-5 | Tray | 제거 | 구성 있는 쪽 Tray에서 Socket [Remove] | [Remove] | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley) |
+| R-1 | 검체 Trolley | 추가 | 구성 있는 검체 Trolley의 빈 floor에 새 Tray를 넣음 | 넣는 Tray 스캔 | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley) |
+| R-2 | 검체 Trolley | 변경 | 구성 있는 쪽 Tray를 다른 검체 Trolley로 옮김 | 옮길 Tray 스캔 | 받는 쪽 구성 없음: 리셋 (A쪽, Case 1) / 받는 쪽 구성 있음: 리셋 (A쪽 + 받는 쪽, Case 2) |
+| R-3 | 검체 Trolley | 변경 | 구성 없는 검체 Trolley의 Tray를 구성 있는 쪽으로 옮겨 옴 | 옮길 Tray 스캔 | 리셋 (받는 쪽) |
+| R-4 | 검체 Trolley | 변경 | 구성 있는 검체 Trolley floor에 다른 Tray를 넣어 기존 Tray가 빠짐 | 넣는 Tray 스캔 | 리셋 (빠지는 쪽 · 받는 쪽 중 구성 있는 쪽 모두) |
+| R-5 | 검체 Trolley | 변경 | 같은 검체 Trolley 안에서 층만 옮김 | 옮길 Tray 스캔 | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley) (사용자) |
+| R-6 | 검체 Trolley | 제거 | 구성 있는 검체 Trolley에서 Tray [Remove] | [Remove] | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley) |
+| R-7 | 검체 Tray · Trolley | 변경 | 구성 있는 검체 Tray · Trolley를 소모품용으로 바꿔 씀 | 바꿔 쓸 Tray · Trolley 스캔 (기존 용도 바꾸기 Confirm과 합침) | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley). 그 Tray · Trolley에 있던 검체 Socket · Tray는 연결이 풀려 검체 Trolley에서 빠짐 |
+| D-1 | STAT Storage | 추가 | 구성 있는 STAT Storage에 새 Socket을 넣음 | 넣는 Socket 스캔 | 리셋 (STAT용 소모품 Trolley) |
+| D-2 | STAT Storage | 추가 | 구성 있는 STAT Storage의 Socket에 새 Tube를 꽂음 | 넣는 Tube 스캔 | 리셋 (STAT용 소모품 Trolley) |
+| D-3 | STAT Storage | 변경 | 검체 Tray의 Socket을 STAT Storage로 옮김 | 옮길 Socket 스캔 | 리셋 (검체 Trolley · STAT 중 구성 있는 쪽 모두) |
+| D-4 | STAT Storage | 변경 | STAT Storage의 Socket을 검체 Tray로 옮김 | 옮길 Socket 스캔 | 리셋 (STAT · 검체 Trolley 중 구성 있는 쪽 모두) |
+| D-5 | STAT Storage | 제거 | 구성 있는 STAT Storage에서 Socket [Remove] | [Remove] | 리셋 (STAT용 소모품 Trolley) |
+| D-6 | STAT Storage | 제거 | 구성 있는 STAT Storage의 Socket에서 Tube [Remove] | [Remove] | 리셋 (STAT용 소모품 Trolley) |
+| D-7 | STAT Storage | 모두 | STAT Run Start 뒤 Load Materials에서 STAT Storage QR 스캔 | - | 불가, 막음 Alert (투입된 검체가 모두 반환되기 전까지. 6-2 Unlock 불가) |
+| X-1 | 모든 carrier | 모두 | 검체 Trolley가 장비에서 running 중 | - | 수정 불가 (Batch ID 있음. In use · Returned 소모품 Trolley는 리셋 안 됨) |
+| X-2 | 모든 carrier | 모두 | Run Start를 눌렀지만 앞 작업 때문에 대기 중 | - | 수정 불가 (Batch ID 있음) (사용자) |
+| X-3 | 모든 carrier | 모두 | Sample Storage paused로 검체 Trolley를 빼냄 | - | 수정 불가 (Batch ID 있음) (사용자) |
+| X-4 | 모든 carrier | 모두 | 장비에 장착됨, Run Start 전 (Batch ID 없음) | 위 행과 같음 | 수정 가능, 리셋 (사용자). 그 뒤 [Run]을 누르면 LI-RUN-P로 막음 (5-3) |
+| N-1 | 모든 carrier | 모두 | 양쪽 모두 구성 없음 | - | 지금 동작 그대로 (사용 중인 carrier 스캔 시 지금 Confirm) |
 
 ### 5-3. 리셋 뒤
 
