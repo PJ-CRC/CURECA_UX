@@ -321,6 +321,7 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .appnav-pop .ls-n{flex:1 1 auto}
 .appnav-pop .it{display:block;padding:8px 14px;text-decoration:none;color:var(--nav-ink);border-left:3px solid transparent}
 .appnav-pop .it:hover{background:var(--nav-chip)}
+.appnav-pop .it.more{text-align:center;font-size:12.5px;font-weight:600;color:var(--nav-ink2)}
 .appnav-pop .it.new{border-left-color:var(--nav-red)}
 .appnav-pop .it .t{display:block;font-size:13px;font-weight:600;line-height:1.45}
 .appnav-pop .it .s{display:block;margin-top:2px;font-size:12px;line-height:1.45;color:var(--nav-ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

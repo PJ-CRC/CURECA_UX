@@ -345,7 +345,9 @@
       var hd = document.createElement('div'); hd.className = 'hd'; var b = document.createElement('b'); b.textContent = title + (n ? ' ' + n : ''); hd.appendChild(b);
       var ls = document.createElement('div'); ls.className = 'ls ls-' + kind;
       if (!items.length) { var e = document.createElement('p'); e.className = 'em'; e.textContent = empty; ls.appendChild(e); }
-      items.slice(0, 30).forEach(function(x){ ls.appendChild(bellItem(kind, x)); });
+      var max = kind === 'n' ? 10 : 30;   // 알림은 최신 10개만(2026-12-17), 나머지는 [설정 → 알림 내역]
+      items.slice(0, max).forEach(function(x){ ls.appendChild(bellItem(kind, x)); });
+      if (kind === 'n' && items.length > max) { var mo = document.createElement('a'); mo.className = 'it more'; mo.href = 'Account.html#notices'; mo.textContent = '알림 내역 전체 보기 (' + items.length + '개)'; ls.appendChild(mo); }
       pop.appendChild(hd); pop.appendChild(ls); return hd;
     };
     /* 답을 이미 보낸 것(그 PC 반영 대기)은 따로 묶고 숫자에서 뺀다(2026-12-04) */
@@ -632,7 +634,7 @@
   var box = document.createElement('div'); box.className = 'cl-chat'; box.hidden = true;
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Claude');
   box.innerHTML = '<div class="cl-hd"><span class="cl-ico">' + STAR + '</span><b>Claude</b><span class="cl-sub">찾기 · 안내</span><button type="button" class="cl-x" aria-label="닫기">×</button></div>' +
-    '<div class="cl-log" aria-live="polite"><div class="cl-m cl-bot">무엇을 찾을까요? 「12월 setting 수정 내역」처럼 달 · 메뉴로 변경 이력을 찾거나, 기능이 어디 있는지 물어보세요.</div></div>' +
+    '<div class="cl-log" aria-live="polite"><div class="cl-m cl-bot">무엇을 찾을까요?<br>「12월 setting 수정 내역」처럼 달 · 메뉴로 변경 이력을 찾거나, 기능이 어디 있는지 물어보세요.</div></div>' +
     '<div class="cl-sug"><button type="button">이번 달 수정 내역</button><button type="button">회의록은 어디서 봐?</button><button type="button">요청은 어떻게 등록해?</button></div>' +
     '<form class="cl-in"><input type="text" aria-label="Claude에게 묻기" maxlength="500"><button type="submit">보내기</button></form>';
   var fab = document.createElement('button'); fab.type = 'button'; fab.className = 'cl-fab'; fab.innerHTML = STAR;

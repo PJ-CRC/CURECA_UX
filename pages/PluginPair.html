@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figma 플러그인 연결</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* Figma 플러그인 연결 허용(2026-12-17 보안 점검 F4): 플러그인이 보여 주는 코드와 같을 때만 [허용] - 서버가 플러그인에 연결 키를 준다(main.js) */
+:root{
+  --bg:#f5f3ee; --surface:#ffffff; --ink:#1c1d1f; --ink-2:#3a3c41; --ink-3:#64676e; --line:#e3e4e8; --accent:#1c1d1f; --on-accent:#ffffff;
+  --red:#b3261e; --ok:#1e7b46; --font:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif; --sh-1:rgba(15,23,41,.08); --dis-bg:#eeeff1; --dis-ink:#8b8e95;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121315; --surface:#1b1c1f; --ink:#ececee; --ink-2:#c3c4c8; --ink-3:#9a9ca2; --line:#2e3035; --accent:#ececee; --on-accent:#16171a; --red:#ff8a80; --ok:#7bd49c; --sh-1:rgba(0,0,0,.3); --dis-bg:#232428; --dis-ink:#6e7076; }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--font);display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:32px 28px 28px;box-shadow:0 8px 28px var(--sh-1)}
+h1{margin:0 0 6px;font-size:21px;font-weight:800}
+.sub{margin:0 0 18px;color:var(--ink-3);font-size:13px}
+.code{font:800 30px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.18em;text-align:center;padding:14px 0;border:1px dashed var(--line);border-radius:10px;margin-bottom:16px}
+button{width:100%;height:44px;border:0;border-radius:9px;background:var(--accent);color:var(--on-accent);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+button:disabled{background:var(--dis-bg);color:var(--dis-ink);cursor:not-allowed}
+.msg{min-height:20px;margin:12px 0 0;font-size:13px}
+.msg.err{color:var(--red)} .msg.ok{color:var(--ok);font-weight:700}
+.foot{margin:16px 0 0;color:var(--ink-3);font-size:12px;line-height:1.55}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Figma 플러그인 연결</h1>
+  <p class="sub">Figma의 Common UX Sync 플러그인에 보이는 코드가 아래와 같을 때만 허용하세요.</p>
+  <div class="code" id="code">-</div>
+  <button id="ok" disabled>허용</button>
+  <p class="msg" id="msg" role="status"></p>
+  <p class="foot">허용하면 이 PC의 Workbench가 그 플러그인을 믿고 캡처 · 작업을 주고받습니다. 내가 누르지 않은 연결 요청이면 이 창을 닫으세요.</p>
+</main>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var code = String(new URLSearchParams(location.search).get('code') || '').toUpperCase();
+  var msg = function(t, cls){ $('msg').textContent = t; $('msg').className = 'msg' + (cls ? ' ' + cls : ''); };
+  if (!/^[A-Z0-9]{8}$/.test(code)) { msg('연결 코드가 없습니다. Figma 플러그인에서 다시 눌러 주세요.', 'err'); return; }
+  $('code').textContent = code.slice(0, 4) + ' ' + code.slice(4);
+  fetch('/api/plugin/pair/check?code=' + code, { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
+    if (d && d.pending) $('ok').disabled = false;
+    else msg((d && d.error) || '이 코드는 이미 연결되었거나 10분이 지났습니다. Figma 플러그인에서 다시 눌러 주세요.', 'err');
+  }).catch(function(){ msg('Workbench 서버에 닿지 못했습니다.', 'err'); });
+  $('ok').addEventListener('click', function(){
+    $('ok').disabled = true;
+    fetch('/api/plugin/pair/approve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })
+      .then(function(r){ return r.json(); }).then(function(d){
+        if (d.error) { msg(d.error, 'err'); return; }
+        msg('연결했습니다. Figma로 돌아가면 플러그인이 곧 초록(RUN)으로 바뀝니다. 이 창은 닫아도 됩니다.', 'ok');
+      }).catch(function(e){ msg('허용하지 못했습니다: ' + e.message, 'err'); $('ok').disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

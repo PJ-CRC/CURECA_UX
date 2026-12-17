@@ -423,6 +423,10 @@ async function fillJob(job) {
 }
 figma.ui.onmessage = async msg => {
   try {
+    // Workbench 연결 키(2026-12-17 보안 점검 F4): Figma에 보관 · 꺼내기, 허용 화면은 기본 브라우저로 연다
+    if (msg.type === 'get-wbkey') { let key = ''; try { key = String((await figma.clientStorage.getAsync('wbKey')) || ''); } catch (e) {} figma.ui.postMessage({ type: 'wbkey', reqId: msg.reqId, key }); return; }
+    if (msg.type === 'set-wbkey') { await figma.clientStorage.setAsync('wbKey', String(msg.key || '')); figma.ui.postMessage({ type: 'wbkey-set', reqId: msg.reqId }); return; }
+    if (msg.type === 'open-url') { if (/^http:\/\/localhost:8765\/PluginPair\.html\?code=[A-Z0-9]{8}$/.test(String(msg.url))) figma.openExternal(msg.url); figma.ui.postMessage({ type: 'opened', reqId: msg.reqId }); return; }
     if (msg.type === 'fill') { figma.ui.postMessage(Object.assign({ type: 'fill-done', reqId: msg.reqId }, await fillJob(msg.job))); return; }
     if (msg.type === 'catalog') {
       if (JSON.stringify(msg.link || null) !== JSON.stringify(link)) { link = msg.link || null; linkPageId = null; }

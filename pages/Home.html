@@ -13,7 +13,7 @@
 /* Hallmark · page: Home (Workbench app screen) · genre: modern-minimal · scope: app · theme: project DESIGN.md (ink, five signals, flat desk) · signature: 내가 할 일 표 · date: 2026-12-15 */
 /* critique: 첫 검토(2026-12-15)에서 고침 - 카드 제목이 페이지 이름이라 서로 같아 보임 → 요청 글 요약을 제목으로 · 0인 상태 칸이 빈 곳으로 이동 → 0이면 누를 수 없게 · 사용 한도가 메뉴 배지와 겹침 → 80% 넘을 때만 · 「처리 중」이 이 PC만 셈 → 이름에 밝힘 · 빈 할 일 칸 → 숨김 · 갈 곳 없음 → 내 프로젝트 · 최근 알림 칸 */
 /* waive F7: 상태 표시(.st)는 DESIGN.md 다섯 상태색 규칙(옅은 바탕 + 진한 글자 알약)이라 알약 모양을 쓴다 */
-/* 홈(2026-12-15): 로고를 누르면 오는 첫 화면. 2026-12-16: 맨 위 = 2주 달력(일정 시트 마감 + 내 메모 GET/POST /api/memos) | 지금 상태 4칸 세로 한 줄. 내 프로젝트 칸은 뺐다.
+/* 홈(2026-12-15): 로고를 누르면 오는 첫 화면. 2026-12-16: 맨 위 = 2주 달력(일정 시트 마감 + 팀 메모 GET/POST /api/memos, 2026-12-17 팀 공유) | 지금 상태 4칸 세로 한 줄. 내 프로젝트 칸은 뺐다.
    답할 것 GET /api/asks · 이 PC 요청 GET /api/requests · 팀 이력(다른 PC 요청 완료 · 보류) GET /api/history · 작업 GET /api/jobs
    · 감시 GET /api/agent/live · 사용 한도 미룸 GET /api/agent/hold · 사용 한도 /workbench/.plan_usage.json · 알림 GET /api/notices.
    색은 DESIGN.md 다섯 상태색만, 카드는 그림자 없이 선 하나. 간격은 4px 단위 */
@@ -37,6 +37,7 @@ a{color:inherit}
 .lim span{font-size:12.5px;color:var(--ink-3)}
 .lim b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
 .lim b small{font-size:12.5px;font-weight:500;color:var(--ink-3);margin-left:4px}
+.lim .ok{background:var(--surface);border:1px solid var(--line)}
 .lim .warn b{color:var(--warn)} .lim .off b{color:var(--red)}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--ink-3)}
@@ -161,6 +162,7 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
 .ev.due.ok{border-left-color:var(--ok);background:var(--ok-soft)}
 .ev.due.warn{border-left-color:var(--warn);background:var(--warn-soft)}
 .ev.memo{background:var(--accent-soft);color:var(--ink)}
+.ev.memo .by{color:var(--ink-3)}
 .ev.more{padding:0 6px;color:var(--ink-3);background:none}
 .cal-f{margin:0;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
 
@@ -297,10 +299,11 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
     var hi = hr >= 5 && hr < 11 ? '좋은 아침이에요' : hr >= 11 && hr < 17 ? '좋은 오후예요' : hr >= 17 && hr < 22 ? '오늘도 수고 많으셨어요' : '늦게까지 수고 많으세요';
     $('hello').textContent = name ? hi + ', ' + name + '님' : hi;
     var ws = (use && use.windows) || [];
-    var limHtml = [[/^5-hour/, '5시간 한도'], [/^Weekly · all/, '주간 한도']].map(function(x){
+    /* 5시간 한도는 늘 보이고(2026-12-17 사용자 요청), 주간 한도는 80% 넘을 때만 */
+    var limHtml = [[/^5-hour/, '5시간 한도', true], [/^Weekly · all/, '주간 한도', false]].map(function(x){
       var w = ws.filter(function(y){ return x[0].test(y.label); })[0]; if (!w || !(Date.parse(w.resetsAt) > Date.now())) return '';
-      var p = +w.percentUsed || 0; if (p < 80) return '';
-      return '<div class="' + (p >= 95 ? 'off' : 'warn') + '"><span>Claude ' + x[1] + '</span><b>' + p + '%<small>' + left(w.resetsAt) + ' 후 초기화</small></b></div>';
+      var p = +w.percentUsed || 0; if (p < 80 && !x[2]) return '';
+      return '<div class="' + (p >= 95 ? 'off' : p >= 80 ? 'warn' : 'ok') + '"><span>Claude ' + x[1] + '</span><b>' + p + '%<small>' + left(w.resetsAt) + ' 후 초기화</small></b></div>';
     }).join('');
     $('lim').innerHTML = limHtml; $('lim').hidden = !limHtml;
     $('newReq').hidden = !(can('workbench') && canW('workbench'));
@@ -413,7 +416,7 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
     });
   }
 
-  /* 일정 2주 달력: 이번 주 일요일부터 14일(‹ › 로 2주씩 옮김). 칸 = 그날 마감 업무(일정 시트 사본, 상태색) + 내 메모.
+  /* 일정 2주 달력: 이번 주 일요일부터 14일(‹ › 로 2주씩 옮김). 칸 = 그날 마감 업무(일정 시트 사본, 상태색) + 팀 메모(남이 적은 것은 이름을 붙이고 읽기만).
      칸을 누르면 그날 목록 창 - 메모 추가 · 고치기 · 지우기(POST /api/memos). 시트는 서버가 마지막으로 받은 사본(cache=1)만 읽는다 */
   var CAL = { off: 0, plan: false, sheet: null, memos: [], items: null, note: '' };
   var ymd = function(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
@@ -454,7 +457,7 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
     for (var i = 0; i < 14; i++) {
       var d = S.addD(a, i), t = d.getTime(), x = dayItems(d), ev = [];
       x.due.forEach(function(it){ ev.push('<span class="ev due ' + (CL[it.cat] || '') + '" title="' + esc((it.menu ? it.menu + ' ' : '') + (it.task || '') + ' · ' + (it.status || '')) + '">' + esc(it.task || it.menu || '-') + '</span>'); });
-      x.memos.forEach(function(m){ ev.push('<span class="ev memo" title="' + esc(m.text) + '">' + esc(m.text.split('\n')[0]) + '</span>'); });
+      x.memos.forEach(function(m){ var by = !m.mine && m.by ? m.by : ''; ev.push('<span class="ev memo" title="' + esc((by ? by + ': ' : '') + m.text) + '">' + (by ? '<span class="by">' + esc(by) + '</span> ' : '') + esc(m.text.split('\n')[0]) + '</span>'); });
       var shown = ev.slice(0, 3).join('') + (ev.length > 3 ? '<span class="ev more">+' + (ev.length - 3) + '건 더</span>' : '');
       var lab = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'[d.getDay()] + '요일' + (x.due.length ? ', 일정 ' + x.due.length + '건' : '') + (x.memos.length ? ', 메모 ' + x.memos.length + '건' : '');
       h += '<button type="button" class="day' + (i % 7 === 0 || i % 7 === 6 ? ' we' : '') + (t === t0 ? ' today' : t < t0 ? ' past' : '') + '" data-d="' + ymd(d) + '" aria-label="' + lab + '"><span class="dn">' + (d.getDate() === 1 || i === 0 ? (d.getMonth() + 1) + '/' : '') + d.getDate() + '</span>' + shown + '</button>';
@@ -463,7 +466,7 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
     $('wkBox').innerHTML = h;
   }
 
-  /* 날 창: 그날 마감 업무 · 내 메모, 메모 추가 · 고치기 · 지우기 */
+  /* 날 창: 그날 마감 업무 · 팀 메모(내 것만 고치기 · 지우기), 메모 추가 · 고치기 · 지우기 */
   var DLG = { date: '', edit: '' };
   function dlgDraw(){
     var p = DLG.date.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), x = dayItems(d);
@@ -472,9 +475,9 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
     if (x.due.length) h += '<h3>일정 ' + x.due.length + '건</h3><ul>' + x.due.map(function(it){
       return '<li><span class="t">' + esc(it.task || '-') + (it.menu || it.owner ? '<small>' + esc([it.menu, it.owner].filter(Boolean).join(' / ')) + '</small>' : '') + '</span><span class="st ' + ({ done: 'ok', review: 'warn' }[it.cat] || 'prog') + '">' + esc(it.status || '-') + '</span></li>';
     }).join('') + '</ul>';
-    h += '<h3>내 메모' + (x.memos.length ? ' ' + x.memos.length + '건' : '') + '</h3>' + (x.memos.length ? '<ul>' + x.memos.map(function(m){
-      return '<li><span class="t">' + esc(m.text).replace(/\n/g, '<br>') + '</span><button type="button" class="lk" data-ed="' + esc(m.id) + '">고치기</button><button type="button" class="lk" data-rm="' + esc(m.id) + '">지우기</button></li>';
-    }).join('') + '</ul>' : '<p class="empty">아직 메모가 없어요. 아래에 적으면 이 날 칸에 보여요.</p>');
+    h += '<h3>팀 메모' + (x.memos.length ? ' ' + x.memos.length + '건' : '') + '</h3>' + (x.memos.length ? '<ul>' + x.memos.map(function(m){
+      return '<li><span class="t">' + esc(m.text).replace(/\n/g, '<br>') + (m.by ? '<small>' + esc(m.by) + (m.mine ? ' (나)' : '') + '</small>' : '') + '</span>' + (m.mine ? '<button type="button" class="lk" data-ed="' + esc(m.id) + '">고치기</button><button type="button" class="lk" data-rm="' + esc(m.id) + '">지우기</button>' : '') + '</li>';
+    }).join('') + '</ul>' : '<p class="empty">아직 메모가 없어요. 아래에 적으면 이 날 칸에 보이고, 같은 팀 사람도 함께 봐요.</p>');
     $('dlgBody').innerHTML = h;
   }
   function dlgEdit(id){

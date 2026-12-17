@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="appnav.css">
 <script src="common.js"></script>
 <script src="mdview.js"></script>
+<script src="protoframe.js"></script>
 <style>
 :root{
   --canvas:#dcdee2;   /* 작업대 회색 - 나머지 색은 appnav.css 공통(A 잉크) */
@@ -265,19 +266,18 @@ body.side-over .sdt#sideFold{color:var(--accent);border-color:var(--accent)}
   var W = 1920, H = 1080;
 
   /* 프로토타입 안의 화면 이동: 주소 #s={nodeId(:는 -)} · 프로토타입이 parent에 {type:'proto-screen', nodeId}로 알린다(만드는 규칙: CLAUDE.md) */
-  /* 프로토타입은 Workbench와 다른 출처(127.0.0.1)로 연다(2026-12-08 점검): 같은 출처(localhost)에서 샌드박스 없이 열려, 깃으로 들어온 프로토타입의
-     스크립트가 보는 사람 권한으로 계정 · 초기화 API를 부를 수 있었다. 다른 출처면 서버가 쓰기(POST)를 막는다(main.js Origin 확인).
-     화면 이동 알림은 postMessage(대상 '*')라 그대로 온다 */
-  function protoBase(){ var h = location.hostname === '127.0.0.1' ? 'localhost' : '127.0.0.1'; return location.protocol + '//' + h + (location.port ? ':' + location.port : '') + '/'; }
+  /* 프로토타입은 샌드박스 iframe(따로 된 출처)으로 연다(2026-12-17 보안 점검 F5, protoframe.js): 예전에는 다른 호스트(127.0.0.1)로 열어 쓰기만 막혔고,
+     깃으로 들어온 프로토타입의 스크립트가 보는 사람 권한으로 API를 읽을 수 있었다. 화면 파일은 이 화면이 대신 읽어 준다.
+     화면 이동 알림은 postMessage(대상 '*')라 그대로 온다. 누를 때마다 새로 읽는다(#s=는 열릴 때만 읽음) */
   function show(nodeId){
     cur = nodeId || '';
-    var src = protoBase() + P.dir + '/' + (P.entry || 'index.html') + (cur ? '#s=' + cur.replace(':', '-') : '');
-    /* 같은 페이지에서 #s= 만 바뀌면 브라우저가 다시 읽지 않아(프로토타입은 열릴 때만 #s=를 읽음) 목록을 눌러도 화면이 그대로였다 → 누를 때마다 새로 읽게 */
-    $('frame').src = protoBase() + P.dir + '/' + (P.entry || 'index.html') + '?r=' + Date.now() + (cur ? '#s=' + cur.replace(':', '-') : ''); $('newWin').href = src;
+    var hash = cur ? 's=' + cur.replace(':', '-') : '';
+    window.WBProto.load($('frame'), P.dir, P.entry || 'index.html', hash).catch(function(e){ toast(e.message); });
+    $('newWin').href = 'ProtoView.html?dir=' + encodeURIComponent(P.dir) + '&entry=' + encodeURIComponent(P.entry || 'index.html') + (hash ? '&h=' + encodeURIComponent(hash) : '');
     renderScr();
   }
   window.addEventListener('message', function(e){
-    var m = e.data; if (!m || m.type !== 'proto-screen') return;
+    var m = e.data; if (!m || m.type !== 'proto-screen' || e.source !== $('frame').contentWindow) return;
     cur = String(m.nodeId || ''); renderScr();
     if (m.width && m.height) { W = m.width; H = m.height; size(); }
   });
