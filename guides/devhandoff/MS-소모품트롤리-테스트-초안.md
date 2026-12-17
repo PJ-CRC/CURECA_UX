@@ -44,7 +44,7 @@
 ### 3-1. 구성 · 잠금
 
 - STAT용 소모품 Trolley를 따로 구성함 (STAT용 PK/IC도 여기에).
-- STAT Storage에 검체를 넣고 소모품을 1개라도 구성한 뒤 검체를 더 넣으면 → 다시 계산 Confirm (4장).
+- STAT Storage에 검체를 넣고 소모품을 1개라도 구성한 뒤 검체를 더 넣으면 → 리셋 (5장 D-1 · D-2, 테스트 초안에서 고침. 개선안 원본은 다시 계산)
 - STAT Run Start 뒤에는 그 검체가 회수될 때까지 STAT Storage에 검체를 넣을 수 없음 (고객). Load Materials에서 STAT Storage QR을 스캔하면 막음 Alert (4장 D).
 
 ### 3-2. 처리 순서
@@ -216,4 +216,11 @@
 
 ### 6-2. 정리
 
-(질문 답을 받아 채움)
+- 선택 팝업 = Select Trolley Popup(LI-TSS-PSI-01). 검체 항목(검체 Trolley · STAT Storage)을 고르는 팝업으로, STAT Storage Door를 열고 닫아 검체를 넣은 뒤 STAT Storage를 골라 필요 개수를 확인함. **이번 수정 범위** (사용자)
+- Run Start(STAT [Run]) 때 [In Use] 다음 순번 = 3-2 처리 순서와 같음 (사용자)
+  - Prep이 DWP를 처리 중이면 지금 In Use Trolley에 배정된 DWP가 끝난 뒤, 쉬고 있으면 바로 STAT
+- Unlock 불가 = STAT Run Start 뒤 투입된 검체가 모두 반환되기 전까지 STAT Storage를 열 수 없음. Load Materials에서 STAT Storage QR을 스캔하면 막음 Alert (개선안 MS_Alert_037과 같음, 사용자)
+- 논리적 점유 정책 삭제 (사용자)
+  - POL-LOD-003 규칙 4(Rack을 넣은 칸은 돌아올 때까지 다른 Rack을 넣을 수 없음) 삭제
+  - 회수 안 된 칸에 넣으면 뜨던 「사용 중」 Alert도 삭제
+  - 이유: Run Start 뒤 모두 반환될 때까지 STAT Storage가 잠기므로 칸마다 자리를 잡아 둘 필요가 없음
