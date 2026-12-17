@@ -25,10 +25,13 @@
   - 허브 쪽 받기 스크립트는 허브 담당자가 `meeting.html` 끝에 넣고 기존 배포를 「새 버전」으로 다시 배포해야 한다(2026-12-08 요청, 넣었는지는 사용자에게 확인).
 - **태그(2026-12-17)**: 회의록 머리말 `tags: Admin, 검사실`(쉼표 구분, 앞의 `#`은 뗌, 12개까지). `save`에 `tags`를 보내면 바꾸고, 안 보내면 원래 값을 둔다. 작성 화면에 [태그] 칸과 이 팀이 자주 쓴 태그 단추(눌러 넣고 빼기), 보기 화면 제목 아래 태그. [BREX HUB 추가] 때 `tags`로 함께 보낸다.
 - **유형(2026-12-17)**: 머리말 `mtype: 내부|고객`(허브 회의록 유형). `save`의 `mtype`, 안 보내면 원래 값(처음이면 내부). 작성 화면 일시 옆 [유형], 보기 화면 태그 앞, 허브로 `type`.
-- **BREX HUB 가져오기 · 같은 회의록 고치기(2026-12-17)**: `save`에 `hubId`(예: `MTG-…`, id 없이)를 주면 머리말에 남는다. 같은 `hubId` 회의록이 있으면(없으면 허브 ID가 없거나 `HUBMD-`인 같은 날짜 · 같은 제목 회의록) 새로 만들지 않고 그 회의록을 고친다 - 바뀐 것이 없으면 `{unchanged:true}`, 고쳤으면 `{updated:true}`. 등록자 · 등록 시각 · 요약 기록 · 각자 작성분은 그대로. `{action:'hubid', id, hubId}` = 허브 ID만 붙이기.
-  - 화면: 회의록 목록 위 [BREX HUB 가져오기](쓰기 권한) - 허브 창을 `…&wbExport=1`로 열고 `brexhub-export-ready` → `{type:'wb-export', project, from, to}` → `brexhub-export {items:[{id, title, date, time, type, tags, author, md}]}`. md에서 `---` 뒤를 본문, `## 참석자` 줄을 참석자로.
-  - [BREX HUB 추가]도 `meeting.hubId`를 보내 허브가 같은 회의록을 고치게 하고, `brexhub-done.id`를 회의록에 남긴다.
-  - 허브 쪽 코드(Code.gs `wbExportMeetings`, meeting.html 보내기 · 받기 스크립트): `workbench/tmp/brexhub/wb-sync.md`(이 PC에만). 허브 담당자가 넣고 다시 배포해야 동작한다.
+- **BREX HUB 주고받기 v2(2026-12-17)**: 허브 규격 「AI RUN ↔ BREX Hub 회의록 연동 규격 v2」(허브는 BREX가 구현, 허브 파일은 주고받지 않음). 보내기 · 가져오기 모두 허브 창 `…&wbImport=1` 하나(Work.html `hubOpen` · `hubOp`).
+  - 허브 준비 `brexhub-ready {version:2, features:['create','update','get']}`. version이 없으면 예전 허브 - 가져오기는 막고, 허브 ID가 있는 회의록 보내기도 막는다(허브에 같은 회의록이 하나 더 생기므로).
+  - [BREX HUB 추가]: `wb-meeting {meeting:{title, date, time, type, tags, body}}`. 회의록에 허브 ID(`hubId`, MTG-…)가 있으면 `id` · `updatedAt`(`hubAt`)을 넣어 그 허브 회의록을 고친다(본문은 통째로 바뀜). 응답 `brexhub-done {mode, id, updatedAt}` → `{action:'hubid', id, hubId, hubAt}`로 남김.
+  - [BREX HUB 가져오기]: `wb-get`(허브에서 회의록을 고름, `{id}`면 그 회의록) → `brexhub-meeting {meeting:{id, title, date, time, type, tags[], body, updatedAt}}` → `save`에 `hubId` · `hubAt`. 참석자는 본문 「## 참석자」 목록에서. 여러 건(허브에 요청 중, `features`에 `'get-many'`): `meetings:[…]`도 받고, 크면 `part` · `parts`로 나눠 온 것을 마지막까지 모아 저장한 뒤 「새로 · 내용 고침 · 그대로」 건수를 알린다(요청서 `workbench/tmp/brexhub/hub-request-multi-get.md`, 이 PC에만).
+  - 저장(`save`, id 없이 `hubId`): 같은 `hubId` 회의록이 있으면(없으면 허브 ID가 없거나 `HUBMD-`인 같은 날짜 · 같은 제목) 그 회의록을 고친다 - 바뀐 것이 없으면 `{unchanged:true}`(hubAt만 바뀌면 hubAt만 고침), 고쳤으면 `{updated:true}`. 등록자 · 등록 시각 · 요약 기록 · 각자 작성분은 그대로.
+  - 그 밖의 응답: `brexhub-received`(받음) · `-conflict`(허브에서 그사이 고침 → [최신 내용 가져오기]로 `wb-get {id}`) · `-busy` · `-cancel` · `-error {code:'cowrite'|…, message}`. 창을 연 프로젝트 회의록만 다룬다.
+  - 보안 메모(허브): 씨젠은 NDA 고객 - 가져온 회의록의 [요약 정리] · [정책 · 논의 뽑기]는 이 PC의 Claude로 보낸다(정할 일).
 - Claude가 회의록을 쓰거나 고칠 때도 이 API를 쓴다.
 - **각자 작성**: 참석자마다 자기 내용을 `.history/minutes/{id}.notes/{작성자 ID}.md`(머리말 author · authorId · updatedAt + 본문)에 쓴다. `POST /api/minutes {action:'note', id, body}`(로그인 계정 ID, 없으면 PC 이름. 빈 글이면 지움). `GET /api/minutes`의 item마다 `notes:[{author, authorId, updatedAt, body}]`, 맨 위 `me`.
 - **요약 정리(작업 대기열 kind `minutes`)**: 화면의 [요약 정리]가 `{kind:'minutes', minute:{회의록 ID}, name, text, by}` 작업을 쌓는다(`JOBS`에 나온다). 처리:
