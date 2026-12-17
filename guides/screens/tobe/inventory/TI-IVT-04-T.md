@@ -11,13 +11,13 @@ author: 이상헌
 client_mode: []
 user_type: [Service, Admin, User]
 policies: [POL-INV-001, POL-INV-002, POL-INV-003, POL-INV-004, POL-INV-006, POL-INV-007, POL-LOD-004, POL-EQP-009, DS-0014]
-basis: 2026-11-27 15:53 · history c133247fe
+basis: 2026-12-17 15:05 · history c16c17963
 basis_versions:
-  rules: CURECA 작업규칙 @2026-11-27 11:34
-  policy: CURECA 정책서 @2026-11-27 15:31
-  glossary: 기준데이터 @2026-11-26 15:17
-  screens: 화면 정의서 @2026-11-27 15:45
-  common_ux: Common UX (common-ux/comm-index.md) @2026-11-25 16:08
+  rules: CURECA 작업규칙 @2026-11-25 20:02
+  policy: CURECA 정책서 @2026-12-15 18:20
+  glossary: 기준데이터 @2026-12-17 14:34
+  screens: 화면 정의서 @2026-12-17 14:37
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-14 10:08
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7491
 ---
