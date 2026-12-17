@@ -192,6 +192,10 @@ table.sh th,table.sh td{padding:4px 8px;border-right:1px solid var(--line);borde
 table.sh td{min-width:56px}
 /* 세부 일정 접기 · 펼치기(주간보고 일정표) */
 table.sh .wtog{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin:0 6px 0 0;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);font-size:11px;line-height:1;vertical-align:-2px;cursor:pointer}
+table.sh .wver{padding:1px 6px;border:1px solid transparent;border-radius:6px;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+table.sh .wver:hover{border-color:var(--accent);color:var(--accent)}
+table.sh .wver[aria-expanded="true"]{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+table.sh .wver:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 table.sh .wtog:hover{border-color:var(--accent);color:var(--accent)}
 table.sh .wtog[aria-expanded="true"]{background:var(--accent-soft)}
 /* 간트 날짜 열: 「11/13」 같은 두 자리 날짜가 잘리지 않는 폭 */
@@ -230,6 +234,7 @@ table.sh td textarea{width:100%;min-width:140px;min-height:30px;padding:4px 6px;
 .mlist{padding:12px;max-height:calc(100vh - 260px);overflow:auto;position:sticky;top:12px}
 .mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 10px;min-height:44px;box-sizing:border-box}   /* 버튼이 숨어도(보기 전용) 높이가 같게 */
 /* 목록 머리: 거르기는 늘 왼쪽부터(새 항목 버튼이 없어도), 버튼은 오른쪽 끝 */
+.mhbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .mhead.pvh{justify-content:flex-start;gap:4px;flex-wrap:wrap}
 .mimport{width:100%;margin-bottom:8px}
 .mrange{display:flex;align-items:center;gap:6px;padding:0 6px 6px}
@@ -255,6 +260,12 @@ table.sh td textarea{width:100%;min-width:140px;min-height:30px;padding:4px 6px;
 .mtop h3{flex:1 1 260px;margin:0;font-size:20px;font-weight:800;line-height:1.4}
 .mtop h3 .h3pill{display:inline-block;margin-left:6px;vertical-align:3px}
 .mtop h3 .h3pill .pill{font-size:12.5px;font-weight:600}
+.mtags{margin:6px 0 0}
+.mtags .chip.mty{background:transparent;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.mtags .chip,.mtagsug .chip{font-family:inherit}
+.mtagsug{display:flex;flex-wrap:wrap;gap:4px;margin:-6px 0 14px}
+.mtagsug button.chip{border:0;cursor:pointer;font-family:inherit}
+.mtagsug button.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent,#fff)}
 .matt{margin:6px 0 0;color:var(--ink-2);font-size:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .mcontent h4{margin:20px 0 8px;font-size:15px;font-weight:800}
 .mtext{white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.75}
@@ -354,8 +365,10 @@ button.pill{cursor:pointer;font:inherit;font-size:12.5px;font-weight:600}
 .nedit textarea{display:block;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;line-height:1.6;resize:vertical;margin-bottom:8px}
 .mform h3{margin:0 0 12px;font-size:18px;font-weight:800}
 .mform label{display:block;margin:0 0 12px;font-size:13px;font-weight:700}
-.mform input,.mform textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:400}
+.mform input,.mform textarea,.mform select{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:400}
 .mform textarea{resize:vertical;line-height:1.6}
+.mform input:not([type=checkbox]):not([type=radio]),.mform select{box-sizing:border-box;height:40px;padding-top:0;padding-bottom:0}
+.mform select{min-width:88px}
 /* 후속 확인 답하기(2026-12-04): 그대로 맞음 · 바뀜 고르기 */
 .fq{margin:0 0 12px;font-size:13px;color:var(--ink-2)}
 .fchoice{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}
@@ -622,7 +635,7 @@ dialog::backdrop{background:var(--scrim)}
   function loadPvs(){ return Promise.resolve(); }
 
   /* ── 일정 탭(시트 그대로 · 고치기) ── */
-  var fq = '', fcat = '', showG = false, wexp = {};   // wexp: 펼친 세부 일정(작업명 key)
+  var fq = '', fcat = '', showG = false, wexp = {}, verKeys = {};   // verKeys: 버전 → 그 버전 작업명 key들(버전 칸을 누르면 모두 펼침, 2026-12-17)   // wexp: 펼친 세부 일정(작업명 key)
   var fver = null, fpart = '';   // 주간보고 일정표(STAgora 등) 버전 · Part 거르기(2026-11-24, wbs.pick). fver null = 아직 고르지 않음 → 최신 버전
   function notConnected(){
     return '<div class="wempty"><b>일정이 아직 연결되지 않았습니다</b><p>일정은 연결한 원본(구글 시트 또는 Azure DevOps)을 그대로 보여 주고, 여기서 고치면 원본에 바로 들어갑니다.</p>' +
@@ -698,7 +711,7 @@ dialog::backdrop{background:var(--scrim)}
     // 줄: 머리말 줄 + 내용 줄(숨긴 줄 · 빈 줄 빼고, 찾기 · 거르기)
     var hrows = T.rows.filter(function(ri){ return (!hidR[ri] || showG) && cols.some(function(j){ return val(ri, j).trim() || bg(ri, j); }); });
     // 세부 일정(주간보고 일정표): 작업명 줄 아래 접힌 줄 - ▸를 누른 작업명만 펼친다. 세부 줄은 펼친 작업명 줄이 보일 때만
-    var kidOf = {}, subOf = {}; (wbs.kids || []).forEach(function(k){ kidOf[k.row] = k; (k.rows || []).forEach(function(r){ subOf[r] = k; }); });
+    var kidOf = {}, subOf = {}; verKeys = {}; (wbs.kids || []).forEach(function(k){ kidOf[k.row] = k; (k.rows || []).forEach(function(r){ subOf[r] = k; }); if (pv) { var vv = val(k.row, pv.col); (verKeys[vv] = verKeys[vv] || []).push(k.key); } });
     var brows = [], shownRow = {};
     function rowHas(r, s){ return (V[r] || []).join(' ').toLowerCase().indexOf(s) >= 0; }
     // 찾는 글 하이라이트(2026-11-25): 글자를 찾는 글 앞뒤로 나눠 각각 이스케이프하고 맞는 곳만 <mark>로(대소문자 무시)
@@ -751,6 +764,7 @@ dialog::backdrop{background:var(--scrim)}
       // DevOps 링크(ID · 작업명 칸): 글자만 링크로 - 작업명 앞 펼침 버튼(▸)은 링크 밖에 둔다
       if (tag === 'td' && v && lnk[src[0] + ',' + src[1]]) body = '<a class="ln" href="' + esc(lnk[src[0] + ',' + src[1]]) + '" target="_blank" rel="noopener" title="Azure DevOps에서 열기">' + body + '</a>';
       if (tag === 'td' && kidOf[i] && j === W.cols.task) { var kk = kidOf[i], on = !!wexp[kk.key]; body = '<button type="button" class="wtog" data-wt="' + esc(kk.key) + '" aria-expanded="' + on + '" aria-label="세부 일정 ' + (on ? '접기' : '펼치기') + '" title="세부 일정 ' + (on ? '접기' : '펼치기') + ' (' + kk.rows.length + '건)">' + (on ? '▾' : '▸') + '</button>' + body; }
+      if (tag === 'td' && pv && j === pv.col && v && !subOf[i] && (verKeys[v] || []).length) { var vk = verKeys[v], von = vk.every(function(k){ return wexp[k]; }); body = '<button type="button" class="wver" data-wv="' + esc(v) + '" aria-expanded="' + von + '" title="' + esc(v) + ' 작업명 ' + vk.length + '개 세부 일정 모두 ' + (von ? '접기' : '펼치기') + '">' + hx(v) + '</button>'; }
       // DevOps 상태 색(주간보고 일정표, 2026-11-25): DevOps가 정한 상태 색으로 「● 상태」. 아주 밝은 색(To Do 노랑 등)은 글자만 진하게 해 읽히게
       if (tag === 'td' && dv[i + ',' + j] && v && SC[v]) { body = '<span class="stc"><i style="background:' + SC[v] + '"></i><b style="color:' + inkOf(SC[v]) + '">' + hx(v) + '</b></span>'; }
       else if (tag === 'td' && dv[i + ',' + j]) { var c = chip(v); body = v ? (c ? '<span class="dd' + (c[2] ? ' bd' : '') + '" style="background:' + c[0] + ';color:' + c[1] + (c[2] ? ';border-color:' + c[2] : '') + '">' + hx(v) + '</span>' : '<span class="dd plain">' + hx(v) + '</span>') : ''; }
@@ -856,17 +870,18 @@ dialog::backdrop{background:var(--scrim)}
   function sqRender(){ clearTimeout(sqT); sqT = setTimeout(function(){ renderSchedule(true); }, 150); }
   document.addEventListener('input', function(e){ if (e.target.id === 'sq') { fq = e.target.value; if (e.isComposing) return; sqRender(); } });
   document.addEventListener('compositionend', function(e){ if (e.target.id === 'sq') { fq = e.target.value; sqRender(); } });
-  // 세부 일정 ▸/▾: 그 작업명의 UX · UI 작업 줄을 펼치고 접는다(스크롤 위치는 그대로)
+  // 세부 일정 ▸/▾: 그 작업명의 UX · UI 작업 줄을 펼치고 접는다(스크롤 위치는 그대로). 버전 칸을 누르거나 버전 거르기에서 버전을 고르면 그 버전 작업명을 모두 펼치고, 「버전 전체」로 돌리면 모두 접는다(2026-12-17)
   document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('[data-wt]'); if (!b) return;
+    var b = e.target.closest && e.target.closest('[data-wt],[data-wv]'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     var k = b.dataset.wt, box = $('sheetBox'), sl = box ? box.scrollLeft : 0, st = box ? box.scrollTop : 0;
+    if (b.dataset.wv != null) { var vk = verKeys[b.dataset.wv] || [], all = vk.every(function(x){ return wexp[x]; }); vk.forEach(function(x){ if (all) delete wexp[x]; else wexp[x] = 1; }); renderSchedule(); box = $('sheetBox'); if (box) { box.scrollLeft = sl; box.scrollTop = st; } var vb = document.querySelector('[data-wv="' + (window.CSS && CSS.escape ? CSS.escape(b.dataset.wv) : b.dataset.wv) + '"]'); if (vb) vb.focus({ preventScroll: true }); return; }
     if (wexp[k]) delete wexp[k]; else wexp[k] = 1;
     renderSchedule();
     box = $('sheetBox'); if (box) { box.scrollLeft = sl; box.scrollTop = st; }
     var nb = document.querySelector('[data-wt="' + (window.CSS && CSS.escape ? CSS.escape(k) : k) + '"]'); if (nb) nb.focus({ preventScroll: true });
   }, true);
-  document.addEventListener('change', function(e){ if (e.target.id === 'sc') { fcat = e.target.value; renderSchedule(); } else if (e.target.id === 'sv') { fver = e.target.value; renderSchedule(); } else if (e.target.id === 'sp') { fpart = e.target.value; renderSchedule(); } else if (e.target.id === 'sg') { showG = e.target.checked; renderSchedule(); } });
+  document.addEventListener('change', function(e){ if (e.target.id === 'sc') { fcat = e.target.value; renderSchedule(); } else if (e.target.id === 'sv') { fver = e.target.value; if (!fver) wexp = {}; if (fver) (verKeys[fver] || []).forEach(function(k){ wexp[k] = 1; }); renderSchedule(); if (fver && !(verKeys[fver] || []).length) { renderSchedule(); (verKeys[fver] || []).forEach(function(k){ wexp[k] = 1; }); renderSchedule(); } } else if (e.target.id === 'sp') { fpart = e.target.value; renderSchedule(); } else if (e.target.id === 'sg') { showG = e.target.checked; renderSchedule(); } });
   // 칸 고치기
   document.addEventListener('click', function(e){
     var td = e.target.closest('table.sh td.ed'); if (!td || td.querySelector('textarea,select')) return;
@@ -2173,7 +2188,7 @@ dialog::backdrop{background:var(--scrim)}
   }
   function renderMinutes(){
     var el = $('body-minutes'); if (!el) return;
-    if (medit && $('mform')) { medit.date = $('mDate').value.replace('T', ' '); medit.title = $('mTitle').value; medit.attendees = $('mAtt').value.split('\n').join(' / '); medit.body = $('mBody').value; }   // 다시 그려도 쓰던 글 유지
+    if (medit && $('mform')) { medit.date = $('mDate').value.replace('T', ' '); medit.title = $('mTitle').value; medit.attendees = $('mAtt').value.split('\n').join(' / '); medit.tags = $('mTags').value; medit.mtype = $('mType').value; medit.body = $('mBody').value; }   // 다시 그려도 쓰던 글 유지
     if (nedit && $('nText')) ntext = $('nText').value;   // 다시 그려도 쓰던 내 작성분 유지
     var ALLM = mlist || [], W = canWrite();
     setCnt('minutes', mlist ? ALLM.length : null);
@@ -2189,7 +2204,7 @@ dialog::backdrop{background:var(--scrim)}
     L.forEach(function(m){ var k = String(m.date || '').slice(0, 7); if (!gm[k]) { gm[k] = []; groups.push(k); } gm[k].push(m); });
     var thisY = String(new Date().getFullYear());
     var ranged = !!(mFrom || mTo);
-    var left = '<div class="mhead"><b>회의록 ' + (ranged ? L.length + ' / ' + ALLM.length : ALLM.length) + '건</b>' + (W ? '<button class="btn sm primary" type="button" data-mnew>＋ 새 회의록</button>' : '') + '</div>' +
+    var left = '<div class="mhead"><b>회의록 ' + (ranged ? L.length + ' / ' + ALLM.length : ALLM.length) + '건</b>' + (W ? '<span class="mhbtns"><button class="btn sm" type="button" data-mhubget title="' + esc(mHub ? 'BREX HUB 프로젝트 ' + mHub.project + '의 회의록을 가져옵니다(같은 회의록은 내용만 고침)' : 'BREX HUB 프로젝트를 연결하고 회의록을 가져옵니다') + '">BREX HUB 가져오기</button><button class="btn sm primary" type="button" data-mnew>＋ 새 회의록</button></span>' : '') + '</div>' +
       // 기간 선택: 시작일 ~ 종료일, 빠른 선택(이번 주 · 이번 달 · 최근 3개월), 초기화
       '<div class="mrange" role="group" aria-label="기간으로 찾기"><input type="date" id="mFrom" value="' + esc(mFrom) + '" aria-label="시작일"' + (mTo ? ' max="' + esc(mTo) + '"' : '') + '><span>~</span><input type="date" id="mTo" value="' + esc(mTo) + '" aria-label="종료일"' + (mFrom ? ' min="' + esc(mFrom) + '"' : '') + '></div>' +
       '<div class="mquick">' + [['week', '이번 주'], ['month', '이번 달'], ['3m', '최근 3개월']].map(function(q){ return '<button type="button" class="pill' + (mQuick === q[0] ? ' on' : '') + '" data-mq="' + q[0] + '">' + q[1] + '</button>'; }).join('') +
@@ -2208,8 +2223,10 @@ dialog::backdrop{background:var(--scrim)}
       var e = medit;
       right = '<form class="mform" id="mform"><h3>' + (e.id ? '회의록 수정' : e.copy ? '새 회의록 (「' + esc(e.copy) + '」 복사본)' : '새 회의록') + '</h3>' +
         '<div class="mrow"><label>일시<input type="datetime-local" id="mDate" required value="' + esc(String(e.date || '').replace(' ', 'T')) + '"></label>' +
+        '<label>유형<select id="mType">' + ['내부', '고객'].map(function(x){ return '<option' + ((e.mtype || '내부') === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label>' +
         '<label class="grow">제목<input type="text" id="mTitle" required maxlength="120" value="' + esc(e.title || '') + '" placeholder="예: 화면 논의 및 질의사항"></label></div>' +
         '<label>참석자<textarea id="mAtt" rows="2" placeholder="줄마다 한 회사(예: 씨젠 - 김의식 차장, 노경민 차장)">' + esc(String(e.attendees || '').split(' / ').join('\n')) + '</textarea></label>' +
+        '<label>태그<input type="text" id="mTags" maxlength="200" value="' + esc(e.tags || '') + '" placeholder="쉼표로 구분(예: Admin, 검사실)" autocomplete="off"></label>' + tagSug(e.tags) +
         '<label>내용<textarea id="mBody" rows="18" placeholder="[주제] 로 묶어 쓰면 목록에 주제가 보입니다. 「## 기타」처럼 쓰면 소제목이 됩니다.">' + esc(e.body || '') + '</textarea></label>' + impHtml() +
         '<div class="macts"><span class="muted" id="mMsg" role="status"></span><button class="btn" type="button" data-mcancel>취소</button><button class="btn primary" type="submit"' + (mbusy ? ' disabled' : '') + '>저장</button></div></form>';
     } else {
@@ -2217,6 +2234,7 @@ dialog::backdrop{background:var(--scrim)}
       right = !m ? '<div class="wempty"><b>회의록이 없습니다</b><p>' + (W ? '[＋ 새 회의록]으로 작성하세요.' : '「일정/작업 · 쓰기」 권한이 있는 사람이 작성할 수 있습니다.') + '</p></div>' :
         '<div class="mview"><div class="mtop"><h3>' + fmtWhen(m.date) + ' ' + esc(m.title) + '</h3>' +
           (W ?'<button class="btn sm" type="button" data-mcopy title="이 회의록의 제목 · 참석자 · 정리본을 채운 새 회의록을 엽니다(저장해야 만들어짐)">복사본 만들기</button><button class="btn sm" type="button" data-medit>수정</button><button class="btn sm bad" type="button" data-mdel>지우기</button>' : '') + '</div>' +
+          (m.mtype || m.tags ? '<p class="mtags">' + (m.mtype ? '<span class="chip mty">' + esc(m.mtype) + '</span>' : '') + tagList(m.tags).map(function(t){ return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</p>' : '') +
           (m.attendees ? '<p class="matt">참석: ' + esc(String(m.attendees).split(' / ').join(' · ')) + '</p>' : '') +
           // 정리본(본문): 각자 작성한 내용을 [요약 정리]로 Claude가 합쳐 쓴다(직접 [수정]해도 된다)
           '<div class="mcontent"><div class="msec"><h4>정리본</h4>' + sumBar(m, W) + '</div>' + heldQ(mjobs[m.id], W) +
@@ -2331,7 +2349,7 @@ dialog::backdrop{background:var(--scrim)}
   });
   /* [BREX HUB 추가](2026-12-08): 팀이 연결한 BREX Hub 프로젝트로 회의록을 보낸다.
      - 허브 창을 {base}?p={프로젝트}&pt=meetings&t=projects&wbImport=1 로 연다. 허브 meeting.html의 받기 스크립트가 「brexhub-ready」를 보내면
-       회의명 · 회의일 · 시간 · 유형 · 본문을 넘기고(wb-meeting), 허브는 확인 창 → createWebMeeting → 편집 화면(received · done · cancel · error로 알려 옴)
+       회의명 · 회의일 · 시간 · 유형 · 태그 · 본문을 넘기고(wb-meeting), 허브는 확인 창 → createWebMeeting → 편집 화면(received · done · cancel · error로 알려 옴)
      - 저장은 누른 사람 브라우저의 brex.kr 계정 권한. 허브에 받기 스크립트가 없거나 응답이 없으면 복사해 둔 본문을 붙여 넣는다(누를 때 먼저 복사)
      - 본문 = 「## 참석자」(회사마다 한 줄) + 정리본. 정리본이 없으면 각자 작성분을 이름별로 붙인다 */
   function hubText(m){
@@ -2358,14 +2376,17 @@ dialog::backdrop{background:var(--scrim)}
   }
   var hubSend = null;   // 보내는 중 {w, meeting, sent, timer}
   window.addEventListener('message', function(e){
-    var d = e.data || {}, H = hubSend; if (!H || typeof d.type !== 'string' || d.type.indexOf('brexhub-') !== 0) return;
+    var d = e.data || {}, H = hubSend; if (!H || typeof d.type !== 'string' || d.type.indexOf('brexhub-') !== 0 || d.type.indexOf('brexhub-export') === 0) return;
     if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
     var mine = false; try { mine = e.source === H.w || e.source.top === H.w; } catch(x){}
     if (!mine) return;
     if (d.type === 'brexhub-ready') { if (!H.sent) { H.sent = true; e.source.postMessage({ type: 'wb-meeting', meeting: H.meeting }, e.origin); } return; }
     if (d.type === 'brexhub-received') { clearTimeout(H.timer); toast('허브 창에서 [추가]를 누르면 회의록이 추가됩니다.'); return; }
     hubSend = null; clearTimeout(H.timer); clearInterval(H.watch);
-    if (d.type === 'brexhub-done') toast('BREX HUB에 「' + H.meeting.title + '」 회의록을 추가했습니다.');
+    if (d.type === 'brexhub-done') {
+      toast('BREX HUB에 「' + H.meeting.title + '」 회의록을 ' + (d.updated ? '고쳤습니다.' : '추가했습니다.'));
+      var hid = String(d.id || ''); if (/^[A-Za-z]+-[A-Za-z0-9]+$/.test(hid) && hid !== H.meeting.hubId) api('/api/minutes', { action: 'hubid', id: H.meeting.wbId, hubId: hid }).then(function(){ return loadMd(); }).then(renderMinutes).catch(function(){});
+    }
     else if (d.type === 'brexhub-cancel') toast('BREX HUB 추가를 취소했습니다.');
     else if (d.type === 'brexhub-error') WB.alert('BREX HUB에 추가하지 못했습니다.\n' + (d.message || '') + '\n\n본문은 복사해 두었으니 허브 [새 회의록]에 붙여 넣어도 됩니다.');
   });
@@ -2380,10 +2401,11 @@ dialog::backdrop{background:var(--scrim)}
     }
     // 회의 시간(2026-12-09): 일시의 시각(「2026-12-08 14:00」 → 「14:00」)을 time으로 함께 보낸다. 허브는 「14:00」 · 「14:00-15:30」을 받고, 없거나 틀리면 시간 없이 저장한다(끝 시각은 회의록에 칸이 없어 보내지 않음)
     var tm = /\b(\d{1,2}:\d{2})/.exec(String(m.date || '').slice(10));
-    var meeting = { title: m.title || '회의', date: String(m.date || '').slice(0, 10), time: tm ? tm[1] : '', type: '내부', tags: '', body: hubText(m), wbId: m.id };
+    var meeting = { title: m.title || '회의', date: String(m.date || '').slice(0, 10), time: tm ? tm[1] : '', type: m.mtype || '내부', tags: tagList(m.tags).join(', '), body: hubText(m), wbId: m.id, hubId: /^HUBMD-/.test(m.hubId || '') ? '' : (m.hubId || '') };   // hubId: 허브에 이미 있는 회의록이면 허브가 그 회의록을 고친다
     var copied = copyNow(meeting.body);
     var url = mHub.base + '?p=' + encodeURIComponent(mHub.project) + '&pt=meetings&t=projects&wbImport=1';
     var w = window.open(url, 'brexhub');
+    if (hubGet) { clearTimeout(hubGet.timer); hubGet = null; }
     if (!w) { WB.alert('허브 창을 열지 못했습니다(브라우저가 새 창을 막음). 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.' + (copied ? '\n본문은 복사해 두었습니다.' : '')); return; }
     if (hubSend) { clearTimeout(hubSend.timer); clearInterval(hubSend.watch); }
     /* 45초가 지나도 허브 창의 응답은 계속 받는다(2026-12-08 점검: Google 로그인 · 계정 선택으로 늦게 준비된 허브의 응답을 버렸다). 안내만 하고, 창이 닫히면 정리한다 */
@@ -2394,6 +2416,75 @@ dialog::backdrop{background:var(--scrim)}
       toast('허브가 응답하지 않습니다(받기 기능이 아직 없거나 로그인 필요). ' + (copied ? '본문을 복사해 두었으니 ' : '') + '허브 [새 회의록]에 회의명 「' + meeting.title + '」, 회의일 ' + meeting.date + '로 만들고 본문에 붙여 넣으세요.');
     }, 45000) };
     toast('BREX HUB 창을 열었습니다. 허브에서 확인 창이 뜨면 [추가]를 누르세요.');
+  });
+  /* 태그(2026-12-17): 쉼표로 구분. 아래에 이 팀이 자주 쓴 태그를 눌러 넣고 뺄 수 있다. 허브로 보낼 때 tags로 함께 보낸다 */
+  function tagList(s){ return String(s || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean); }
+  function tagSug(cur){
+    var c = {}; (mlist || []).forEach(function(m){ tagList(m.tags).forEach(function(t){ c[t] = (c[t] || 0) + 1; }); });
+    var top = Object.keys(c).sort(function(a, b){ return c[b] - c[a] || a.localeCompare(b); }).slice(0, 10); if (!top.length) return '';
+    var has = tagList(cur);
+    return '<div class="mtagsug" aria-label="자주 쓴 태그">' + top.map(function(t){ return '<button type="button" class="chip" data-mtag="' + esc(t) + '" aria-pressed="' + (has.indexOf(t) >= 0) + '">' + esc(t) + '</button>'; }).join('') + '</div>';
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-mtag]'), f = $('mTags'); if (!b || !f) return;
+    var t = b.getAttribute('data-mtag'), l = tagList(f.value), i = l.indexOf(t);
+    if (i >= 0) l.splice(i, 1); else l.push(t);
+    f.value = l.join(', '); b.setAttribute('aria-pressed', String(i < 0));
+  });
+  document.addEventListener('input', function(e){
+    if (!e.target || e.target.id !== 'mTags') return; var l = tagList(e.target.value);
+    document.querySelectorAll('[data-mtag]').forEach(function(b){ b.setAttribute('aria-pressed', String(l.indexOf(b.getAttribute('data-mtag')) >= 0)); });
+  });
+  /* [BREX HUB 가져오기](2026-12-17): 팀이 연결한 허브 프로젝트의 회의록을 가져온다. 허브 창을 …&wbExport=1로 열고, 허브가 「brexhub-export-ready」를 보내면
+     「wb-export」를 보낸다 → 허브 확인 창 → 「brexhub-export」 {items:[{id, title, date, time, type, tags, author, md}]}. 회의록마다 hubId를 붙여 save:
+     같은 허브 회의록(또는 같은 날짜 · 제목)이 있으면 그 회의록 내용을 고치고(바뀐 것이 없으면 그대로), 없으면 새로 만든다. 직접 쓴 회의록 · 각자 작성분은 건드리지 않는다 */
+  var hubGet = null;
+  function hubMd(md){
+    md = String(md || '').replace(/\r\n/g, '\n'); var cut = md.indexOf('\n---\n'), body = (cut >= 0 ? md.slice(cut + 5) : md).replace(/^\n+/, '').replace(/\s+$/, '');
+    var att = [], sec = /^#{2,3}\s*참석자[^\n]*\n([\s\S]*?)(?=^#{1,3}\s|(?![\s\S]))/m.exec(body);
+    if (sec) att = sec[1].split('\n').map(function(l){ return l.replace(/^\s*[-*]\s*/, '').trim(); }).filter(Boolean);
+    return { body: body, attendees: att.join('\n') };
+  }
+  function hubImport(items){
+    items = (items || []).filter(function(x){ return x && /^[A-Za-z]+-[A-Za-z0-9]+$/.test(String(x.id || '')) && /^\d{4}-\d{2}-\d{2}/.test(String(x.date || '')); });
+    if (!items.length) { toast('가져올 회의록이 없습니다.'); return; }
+    var c = { add: 0, upd: 0, same: 0, bad: [] }, k = 0;
+    toast('BREX HUB 회의록 ' + items.length + '건을 가져오는 중…');
+    (function next(){
+      if (k >= items.length) {
+        loadMd().then(renderMinutes);
+        var msg = 'BREX HUB 회의록 ' + items.length + '건: 새로 ' + c.add + '건, 내용 고침 ' + c.upd + '건, 그대로 ' + c.same + '건';
+        if (c.bad.length) WB.alert(msg + '\n\n가져오지 못한 회의록 ' + c.bad.length + '건:\n' + c.bad.join('\n')); else toast(msg + '.');
+        return;
+      }
+      var x = items[k++], p = hubMd(x.md), tm = /(\d{1,2}:\d{2})/.exec(String(x.time || ''));
+      api('/api/minutes', { action: 'save', hubId: x.id, title: String(x.title || '회의').trim(), date: String(x.date).slice(0, 10) + (tm ? ' ' + tm[1].padStart(5, '0') : ''),
+        attendees: p.attendees, body: p.body, tags: String(x.tags || ''), mtype: x.type === '고객' ? '고객' : '내부' })
+        .then(function(j){ if (j.unchanged) c.same++; else if (j.updated) c.upd++; else c.add++; }, function(err){ c.bad.push((x.date || '') + ' ' + (x.title || x.id) + ' - ' + err.message); })
+        .then(next);
+    })();
+  }
+  window.addEventListener('message', function(e){
+    var d = e.data || {}, G = hubGet; if (!G || typeof d.type !== 'string' || d.type.indexOf('brexhub-') !== 0) return;
+    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
+    var mine = false; try { mine = e.source === G.w || e.source.top === G.w; } catch(x){}
+    if (!mine) return;
+    if (d.type === 'brexhub-export-ready') { if (!G.sent) { G.sent = true; e.source.postMessage({ type: 'wb-export', project: mHub && mHub.project, from: '', to: '' }, e.origin); } return; }
+    if (['brexhub-export', 'brexhub-cancel', 'brexhub-error'].indexOf(d.type) < 0) return;
+    hubGet = null; clearTimeout(G.timer);
+    if (d.type === 'brexhub-export') hubImport(d.items);
+    else if (d.type === 'brexhub-cancel') toast('BREX HUB 가져오기를 취소했습니다.');
+    else WB.alert('BREX HUB에서 회의록을 가져오지 못했습니다.\n' + (d.message || ''));
+  });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('[data-mhubget]')) return;
+    if (!mHub) { hubSet().then(function(ok){ if (ok) toast('BREX HUB 프로젝트를 연결했습니다. [BREX HUB 가져오기]를 다시 누르세요.'); }); return; }
+    var w = window.open(mHub.base + '?p=' + encodeURIComponent(mHub.project) + '&pt=meetings&t=projects&wbExport=1', 'brexhub');
+    if (!w) { WB.alert('허브 창을 열지 못했습니다(브라우저가 새 창을 막음). 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.'); return; }
+    if (hubSend) { clearTimeout(hubSend.timer); clearInterval(hubSend.watch); hubSend = null; }
+    if (hubGet) clearTimeout(hubGet.timer);
+    hubGet = { w: w, sent: false, timer: setTimeout(function(){ if (hubGet && hubGet.w === w && !hubGet.sent) toast('허브가 응답하지 않습니다. 허브에 가져오기 기능이 아직 없거나 로그인이 필요합니다.'); }, 45000) };
+    toast('BREX HUB 창을 열었습니다. 허브에서 확인 창이 뜨면 [확인]을 누르세요.');
   });
   function mPick(id){ msel = id; mPin = true; medit = null; nedit = ''; ntext = null; try { var u = new URL(location.href); u.searchParams.set('m', id); history.replaceState(null, '', u); } catch(x){} renderMinutes(); }
   function nowLocal(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16).replace('T', ' ').replace(/:\d\d$/, ':00'); }
@@ -2421,12 +2512,12 @@ dialog::backdrop{background:var(--scrim)}
         .catch(function(err){ b.disabled = false; WB.alert(err.message); });
       return;
     }
-    if (b.hasAttribute('data-mnew')) { medit = { date: nowLocal(), title: '', attendees: '', body: '' }; return renderMinutes(); }
+    if (b.hasAttribute('data-mnew')) { medit = { date: nowLocal(), title: '', attendees: '', tags: '', mtype: '내부', body: '' }; return renderMinutes(); }
     if (b.hasAttribute('data-mcancel')) { medit = null; return renderMinutes(); }
     var m = (mlist || []).filter(function(x){ return x.id === msel; })[0];
-    if (b.hasAttribute('data-medit') && m) { medit = { id: m.id, date: m.date, title: m.title, attendees: m.attendees, body: m.body }; return renderMinutes(); }
+    if (b.hasAttribute('data-medit') && m) { medit = { id: m.id, date: m.date, title: m.title, attendees: m.attendees, tags: m.tags || '', mtype: m.mtype || '내부', body: m.body }; return renderMinutes(); }
     // 복사본 만들기: 제목 · 참석자 · 정리본을 채운 새 회의록 작성 화면(일시는 지금, 각자 작성분 · 연결 항목은 옮기지 않음). [저장]해야 만들어진다
-    if (b.hasAttribute('data-mcopy') && m) { medit = { date: nowLocal(), title: String(m.title || '') + ' (복사본)', attendees: m.attendees, body: m.body, copy: m.title || '회의' }; return renderMinutes(); }
+    if (b.hasAttribute('data-mcopy') && m) { medit = { date: nowLocal(), title: String(m.title || '') + ' (복사본)', attendees: m.attendees, tags: m.tags || '', mtype: m.mtype || '내부', body: m.body, copy: m.title || '회의' }; return renderMinutes(); }
     if (b.hasAttribute('data-mdel') && m) {
       if (!(await WB.confirm('「' + m.title + '」 회의록을 지울까요?\n모든 작업자에게서 지워집니다.', { ok: '지우기', danger: true }))) return;
       api('/api/minutes', { action: 'delete', id: m.id }).then(function(){ msel = ''; return loadMd(); }).then(function(){ renderMinutes(); toast('회의록을 지웠습니다.'); }).catch(function(err){ WB.alert(err.message); });
@@ -2449,9 +2540,9 @@ dialog::backdrop{background:var(--scrim)}
   document.addEventListener('submit', function(e){
     if (e.target.id !== 'mform') return; e.preventDefault();
     var d = $('mDate').value.replace('T', ' ');
-    medit.date = d; medit.title = $('mTitle').value; medit.attendees = $('mAtt').value.split('\n').join(' / '); medit.body = $('mBody').value;
+    medit.date = d; medit.title = $('mTitle').value; medit.attendees = $('mAtt').value.split('\n').join(' / '); medit.tags = $('mTags').value; medit.mtype = $('mType').value; medit.body = $('mBody').value;
     mbusy = true; $('mMsg').textContent = '저장하는 중…';
-    api('/api/minutes', { action: 'save', id: medit.id || '', date: d, title: medit.title, attendees: $('mAtt').value, body: medit.body }).then(function(j){
+    api('/api/minutes', { action: 'save', id: medit.id || '', date: d, title: medit.title, attendees: $('mAtt').value, tags: medit.tags, mtype: medit.mtype, body: medit.body }).then(function(j){
       mbusy = false; medit = null; msel = j.item && j.item.id; mPin = true; return loadMd();
     }).then(function(){ mPick(msel); toast('회의록을 저장했습니다. 모든 작업자에게 공유됩니다.'); if (cur === 'weekly') renderWeekly(); })
       .catch(function(err){ mbusy = false; var m = $('mMsg'); if (m) m.textContent = err.message; });

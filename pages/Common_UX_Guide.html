@@ -352,6 +352,9 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
     function day(t){ return t ? String(t).slice(0, 10) : ''; }
     /* 작업 기준 가이드: 시작 안내 작업 링크의 파일마다 하나(링크가 없으면 고를 수 없다). 이 PC(나)에만 적용되고, 이 PC의 Claude가 요청을 처리할 때 따른다 */
     var workKey = '', workName = '', guideMap = {}, curGuide = '', viewId = null;
+    /* 탭 안 문서 보기(iframe)는 그 탭을 열 때만 불러온다(2026-12-17): 예전엔 다섯 탭을 한꺼번에 불러 한 번 열 때 50MB 넘게 받고 화면 정의서가 16초 걸렸다 */
+    var curDoc = new URLSearchParams(location.search).get('doc') || 'rule';
+    function frameSrc(fr, doc, src){ fr.dataset.src = src; if (doc === curDoc && fr.getAttribute('src') !== src) fr.setAttribute('src', src); }
     /* 본문: 고른 가이드의 보기 화면(끼워 넣기). 만든 가이드가 하나도 없으면 안내만 */
     function show(){
       var on = !!viewId;
@@ -359,7 +362,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
       $g('gdView').hidden = !on;
       if (on) {
         var src = 'UX_Guide.html?g=' + encodeURIComponent(viewId) + '&embed=1';
-        if ($g('gdFrame').getAttribute('src') !== src) $g('gdFrame').setAttribute('src', src);
+        frameSrc($g('gdFrame'), 'guide', src);
       }
       var title = viewId && guideMap[viewId] ? guideMap[viewId].title : 'UX가이드';
       $g('gdName2').textContent = title;
@@ -473,7 +476,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
         ? '<span>「<b>' + esc(m[view].title) + '</b>」를 보기만 하는 중입니다. [적용]을 누르면 이 문서가 내 작업 기준이 됩니다.</span>' + (cur ? '<button type="button" data-back="' + k + '">내 작업 기준 보기</button>' : '')
         : '<span>「작업 기준 없음」을 고른 상태입니다. [적용]을 누르면 Claude가 ' + esc(KINDS[k].obj) + ' 보지 않습니다.</span>' + (cur ? '<button type="button" data-back="' + k + '">내 작업 기준 보기</button>' : '');
       $g('view-' + k).hidden = !view;
-      if (view) { var src = 'UX_Guide.html?g=' + encodeURIComponent(view) + '&embed=1'; if ($g('frame-' + k).getAttribute('src') !== src) $g('frame-' + k).setAttribute('src', src); } fitPage();
+      if (view) frameSrc($g('frame-' + k), k, 'UX_Guide.html?g=' + encodeURIComponent(view) + '&embed=1'); fitPage();
     }
     $g('genPanels').addEventListener('change', function(e){
       var sel = e.target.closest('select[data-k]'); if (!sel) return;
@@ -708,7 +711,8 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
     }
     window.addEventListener('resize', fitPage);
     /* 문서 종류 탭: 주소 ?doc=rule|policy|guide|data|spec|log 로 바로 열 수 있다. 만들기 버튼은 그 탭 카테고리로(변경이력에서는 숨김) */
-    var DOCS = ORDER, curDoc = 'rule', imTeams = [], imCur = '';   // imTeams: 문서를 가져올 수 있는 다른 소속 팀(/api/me)
+    var DOCS = ORDER, imTeams = [], imCur = '';
+    curDoc = new URLSearchParams(location.search).get('doc') || DOCS[0];   // imTeams: 문서를 가져올 수 있는 다른 소속 팀(/api/me)
     function selectDoc(doc, focus){
       if (DOCS.indexOf(doc) < 0) doc = DOCS[0];
       curDoc = doc;
@@ -721,6 +725,8 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
       var nb = $g('docNew'); nb.hidden = !KINDS[doc]; $g('docImport').hidden = !KINDS[doc] || !imTeams.length;
       if (KINDS[doc]) nb.textContent = '＋ 새 ' + KINDS[doc].label + ' 만들기';
       try { var u = new URL(location.href); if (doc === DOCS[0]) u.searchParams.delete('doc'); else u.searchParams.set('doc', doc); history.replaceState(null, '', u); } catch(x){}
+      var fr = doc === 'guide' ? $g('gdFrame') : $g('frame-' + doc);
+      if (fr && fr.dataset.src && fr.getAttribute('src') !== fr.dataset.src) fr.setAttribute('src', fr.dataset.src);
       fitPage();
     }
     document.querySelector('.dtabs').addEventListener('click', function(e){ var b = e.target.closest('[data-doc]'); if (b) selectDoc(b.dataset.doc); });
