@@ -29,7 +29,7 @@ started: 2026-12-17
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 절차 6 근거 확인 질문(요청자 확인 7, 그릴 순서)을 보냄 (Workbench R036 「보류」). 답 받으면 절차 6 "답을 받은 뒤"로 마침 점검 기입 → 3단계 (flow/3-design.md · flow/3-design-case1.md 처음부터) (다시 읽을 곳: flow/2-evidence.md 절차 6 · "마침 점검" / 작업 기록 "근거" · "질문 대기" · "요청자 확인")
+이어서 작업할 곳: 2단계 · 절차 6 근거 확인 질문(요청자 확인 7 정책 문장 · 8 그릴 순서)을 보냄 (Workbench R036 「보류」). 답 받으면 절차 6 "답을 받은 뒤"로 마침 점검 기입 → 3단계 (flow/3-design.md · flow/3-design-case1.md 처음부터) (다시 읽을 곳: flow/2-evidence.md 절차 6 · "마침 점검" / 작업 기록 "근거" · "질문 대기" · "요청자 확인")
 
 ## 요청
 
@@ -187,7 +187,8 @@ started: 2026-12-17
 | 4 | 2026-12-17 | 예외 | 보류 중인 논의 대상 DS-0014를 이번 요청 글 내용으로 결정할지 | DS-0014, POL-INV-002 · 003, POL-LOD-004 | 논의 대상은 고치지 않음 | 결정 (Spare Cap은 Tub 바로 아래, Recap 후 반환 메시지를 받으면 Required Qty에 표시) (2026-12-17) |
 | 5 | 2026-12-17 | 예외 | Spare Cap 항목을 둘 Tub 범위 | TI-IVT-04-T · LI-IVT-04-T #2-3 | | Trolley 재사용 Tub 4종 (LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub) (2026-12-17) |
 | 6 | 2026-12-17 | 예외 | Spare Cap 항목 이름 표기 (용어집에 Spare Cap 없음) | TI-IVT-04-T · LI-IVT-04-T #2-3, `glossary/` | | LB Tub (Prep) Spare Cap (2026-12-17) |
-| 7 | 2026-12-17 | 2단계 · 절차 6 (예외) | 두 페이지에 그리는 순서: Claude는 Workbench 작업 페이지(지금 Inventory_asis(작업중))만 고칠 수 있음 | TI-IVT-04-T · LI-IVT-04-T (tobe 3903:7491 · 4122:4827) | 그리지 않음 | |
+| 7 | 2026-12-17 | 2단계 · 절차 6 (질문 1) | 정책 수정 범위 1 ~ 3을 이대로 결정할지 (POL-LOD-004 규칙 23 바꿈 · cids, POL-INV-003 규칙 9 더함) | POL-LOD-004 · POL-INV-003, DS-0014 | | |
+| 8 | 2026-12-17 | 2단계 · 절차 6 (예외) | 두 페이지에 그리는 순서: Claude는 Workbench 작업 페이지(지금 Inventory_asis(작업중))만 고칠 수 있음 | TI-IVT-04-T · LI-IVT-04-T (tobe 3903:7491 · 4122:4827) | 그리지 않음 | |
 
 ## 이 작업의 논의 대상
 
