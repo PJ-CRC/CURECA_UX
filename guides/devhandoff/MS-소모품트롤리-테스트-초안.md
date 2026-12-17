@@ -89,61 +89,63 @@
 
 ## 5. 검체가 바뀔 때 · 소모품 Trolley 리셋 (테스트)
 
-> 이 장은 **리셋으로 간다는 가정**의 시나리오. 동작만 적고 Alert · Confirm은 다루지 않음.
+> 이 장은 **리셋으로 간다는 가정**의 시나리오. 동작만 적고 팝업 코드는 다루지 않음.
 
-### 5-1. 기본 규칙
+### 5-1. 기본 규칙 (2026-12-17 사용자)
 
-- 전제: 그 검체 Trolley · STAT Storage에 소모품 구성이 있음 (「연결 있음」)
-- 검체가 **추가**되면 → 연결된 소모품 Trolley **전체 리셋**
-  - 범위: 소모품 Trolley에 적재되는 것 모두 (소모품 · PK/IC)
-  - 모든 차례, 차례와 Trolley Name 연결 삭제
-- 연결 있는 검체 Trolley 간의 **변경(옮기기 · 교체)은 불가**
-- 검체가 **삭제(Remove)**되면 → 현업 답변 대기
-  - 필요 항목만 충족되면 장비를 돌릴 수 있어 우선 관련 없음으로 봄
+- 「연결 있음」 = 그 검체 Trolley · STAT Storage에 소모품 구성이 있음
+- **연결 없는 검체끼리**는 추가 · 변경 · 제거 모두 가능 (지금 동작 그대로)
+- **한쪽이라도 연결 있으면** 추가 · 변경 · 제거 불가
+  - 변경 = 옮겨 옴 · 옮겨 감 · slot · floor 교체 · STAT에 넣기 · 용도 바꾸기
+- **Remove만 가능**하고, 리셋으로 이어짐
+  - [Remove] 버튼을 누를 때 미리 안내: 연결된 소모품 Trolley가 있어 수정하면 리셋됨, 그래도 진행할지 물음
+  - 동의하면 Remove 진행
+  - 마지막에 [Done]을 누를 때 리셋 반영 (결과로 반영)
+  - [Done] 전에 메뉴를 벗어나면 Remove · 리셋 모두 반영 안 됨
+- 리셋 범위: 소모품 Trolley에 적재되는 것 모두 (소모품 · PK/IC). 모든 차례, 차례와 Trolley Name 연결 삭제. PCR은 5-4 Q-2
+- 리셋된 뒤에는 그 검체 Trolley가 「연결 없음」이 되어, 추가 · 변경이 다시 가능
 - STAT Storage도 같은 규칙
-- 리셋 · 옮기기는 [Done] 때 반영 (확인 필요)
-- 연결 없으면 지금 동작 그대로
 
 ### 5-2. 시나리오
 
 | No | carrier | 동작 | 상황 | 결과 |
 |---|---|---|---|---|
-| S-1 | Socket | 추가 | 연결 있는 검체 Trolley의 Socket에 Tube를 더 꽂음 | 그 검체 Trolley의 소모품 Trolley 전체 리셋 |
-| S-2 | Socket | 변경 | 연결 있는 검체 Trolley의 Socket에 꽂힌 Tube를 다른 Socket으로 옮김 | 불가 |
-| S-3 | Socket | 변경 | 다른 Socket의 Tube를 연결 있는 검체 Trolley의 Socket으로 옮겨 옴 | 확인 필요 (옮기는 쪽이 연결 없으면 추가로 볼지) |
-| S-4 | Socket | 삭제 | 연결 있는 검체 Trolley의 Socket에서 Tube Remove | 현업 답변 대기 |
-| T-1 | Tray | 추가 | 연결 있는 검체 Trolley의 Tray 빈 slot에 Socket을 넣음 | 전체 리셋 |
-| T-2 | Tray | 변경 | 연결 있는 검체 Trolley의 Tray에 있던 Socket을 다른 Tray로 옮김 | 불가 |
-| T-3 | Tray | 변경 | 다른 Tray의 Socket을 연결 있는 검체 Trolley의 Tray로 옮겨 옴 | 확인 필요 (S-3과 같음) |
-| T-4 | Tray | 변경 | 연결 있는 검체 Trolley의 Tray slot에 다른 Socket을 넣어 기존 Socket이 빠짐 (slot 교체) | 불가 |
-| T-5 | Tray | 삭제 | 연결 있는 검체 Trolley의 Tray에서 Socket Remove | 현업 답변 대기 |
-| R-1 | 검체 Trolley | 추가 | 연결 있는 검체 Trolley의 빈 floor에 Tray를 넣음 | 전체 리셋 |
+| S-1 | Socket | 추가 | 연결 있는 검체 Trolley의 Socket에 Tube를 더 꽂음 | 불가 |
+| S-2 | Socket | 변경 | 연결 있는 쪽 Socket의 Tube를 다른 Socket으로 옮김 | 불가 |
+| S-3 | Socket | 변경 | 연결 없는 쪽 Tube를 연결 있는 쪽 Socket으로 옮겨 옴 | 불가 |
+| S-4 | Socket | 제거 | 연결 있는 쪽 Socket에서 Tube [Remove] | 미리 안내 → 동의 시 Remove → [Done] 때 리셋 |
+| T-1 | Tray | 추가 | 연결 있는 쪽 Tray 빈 slot에 Socket을 넣음 | 불가 |
+| T-2 | Tray | 변경 | 연결 있는 쪽 Tray의 Socket을 다른 Tray로 옮김 | 불가 |
+| T-3 | Tray | 변경 | 연결 없는 쪽 Socket을 연결 있는 쪽 Tray로 옮겨 옴 | 불가 |
+| T-4 | Tray | 변경 | 연결 있는 쪽 Tray slot에 다른 Socket을 넣어 기존 Socket이 빠짐 | 불가 |
+| T-5 | Tray | 제거 | 연결 있는 쪽 Tray에서 Socket [Remove] | 미리 안내 → 동의 시 Remove → [Done] 때 리셋 |
+| R-1 | 검체 Trolley | 추가 | 연결 있는 검체 Trolley의 빈 floor에 Tray를 넣음 | 불가 |
 | R-2 | 검체 Trolley | 변경 | 연결 있는 검체 Trolley의 Tray를 다른 검체 Trolley로 옮김 | 불가 |
-| R-3 | 검체 Trolley | 변경 | 다른 검체 Trolley의 Tray를 연결 있는 검체 Trolley로 옮겨 옴 | 확인 필요 (S-3과 같음) |
-| R-4 | 검체 Trolley | 변경 | 연결 있는 검체 Trolley의 floor에 다른 Tray를 넣어 기존 Tray가 빠짐 (floor 교체) | 불가 |
-| R-5 | 검체 Trolley | 변경 | 같은 검체 Trolley 안에서 층만 옮김 | 변화 없음 (검체 그대로라 계획 그대로) |
-| R-6 | 검체 Trolley | 삭제 | 연결 있는 검체 Trolley에서 Tray Remove | 현업 답변 대기 |
-| D-1 | STAT Storage | 추가 | 연결 있는 STAT Storage에 Socket을 넣음 | STAT용 소모품 Trolley 전체 리셋 |
-| D-2 | STAT Storage | 추가 | 연결 있는 STAT Storage의 Socket에 Tube를 더 꽂음 | STAT용 소모품 Trolley 전체 리셋 |
-| D-3 | STAT Storage | 변경 | 연결 있는 검체 Trolley의 Tray에 있던 Socket을 STAT Storage로 옮김 | 불가 |
-| D-4 | STAT Storage | 변경 | 연결 없는 검체 Trolley의 Socket을 연결 있는 STAT Storage로 옮겨 옴 | 확인 필요 (S-3과 같음) |
-| D-5 | STAT Storage | 변경 | 연결 있는 STAT Storage의 Socket을 검체 Tray로 옮김 | 불가 |
-| D-6 | STAT Storage | 삭제 | 연결 있는 STAT Storage에서 Socket Remove | 현업 답변 대기 |
-| D-7 | STAT Storage | 모두 | STAT Run Start 뒤 STAT Storage를 열려 함 | 불가 (투입된 검체가 모두 반환되기 전까지) |
+| R-3 | 검체 Trolley | 변경 | 연결 없는 검체 Trolley의 Tray를 연결 있는 쪽으로 옮겨 옴 | 불가 |
+| R-4 | 검체 Trolley | 변경 | 연결 있는 검체 Trolley floor에 다른 Tray를 넣어 기존 Tray가 빠짐 | 불가 |
+| R-5 | 검체 Trolley | 변경 | 같은 검체 Trolley 안에서 층만 옮김 | 확인 필요 (5-4 Q-4) |
+| R-6 | 검체 Trolley | 제거 | 연결 있는 검체 Trolley에서 Tray [Remove] | 미리 안내 → 동의 시 Remove → [Done] 때 리셋 |
+| R-7 | 검체 Tray · Trolley | 변경 | 연결 있는 검체 Tray · Trolley를 소모품용으로 바꿔 씀 (용도 바꾸기) | 불가 |
+| D-1 | STAT Storage | 추가 | 연결 있는 STAT Storage에 Socket을 넣음 | 불가 |
+| D-2 | STAT Storage | 추가 | 연결 있는 STAT Storage의 Socket에 Tube를 더 꽂음 | 불가 |
+| D-3 | STAT Storage | 변경 | 검체 Tray의 Socket을 STAT Storage로 옮김 (어느 한쪽이라도 연결 있음) | 불가 |
+| D-4 | STAT Storage | 변경 | 연결 있는 STAT Storage의 Socket을 검체 Tray로 옮김 | 불가 |
+| D-5 | STAT Storage | 제거 | 연결 있는 STAT Storage에서 Socket [Remove] | 미리 안내 → 동의 시 Remove → [Done] 때 STAT용 소모품 Trolley 리셋 |
+| D-6 | STAT Storage | 모두 | STAT Run Start 뒤 STAT Storage를 열려 함 | 불가 (투입된 검체가 모두 반환되기 전까지) |
+| N-1 | 모든 carrier | 모두 | 양쪽 모두 연결 없음 | 지금 동작 그대로 |
 
 ### 5-3. 리셋 뒤
 
+- 그 검체 Trolley · STAT Storage는 「연결 없음」이 되어 추가 · 변경이 다시 가능
 - Select 팝업에서 다시 고르면 새 계획으로 차례가 새로 생김 (괄호 없이 차례만)
 - 리셋 전에 실려 있던 Rack · Socket을 다시 스캔하면 새 차례 몫으로 카운팅
 - 다시 구성하지 않은 옛 소모품 Trolley는 차례 연결이 없음 → 도킹하면 진행 불가 (Event)
-- 검체가 늘어 차례가 늘거나, 줄어 차례가 줄어도 새 계획대로 차례가 다시 생김
 
 ### 5-4. 확인 필요
 
 | No | 질문 |
 |---|---|
-| Q-1 | 리셋은 [Done] 때 반영하는지 (지금 Remove · Group Lots Reset은 [Done] 때 반영) |
-| Q-2 | 연결 없는 carrier의 검체를 연결 있는 쪽으로 옮겨 오면 「추가」(리셋)인지 「변경」(불가)인지 (S-3 · T-3 · R-3 · D-4) |
-| Q-3 | PCR 시약은 소모품 Trolley에 실리지 않으므로(PCR Socket으로 Cold Storage) 리셋 범위에서 빼는지 |
-| Q-4 | 검체 Tray · Trolley를 소모품용으로 바꿔 쓸 때(용도 바꾸기)는 리셋인지 불가인지 |
-| Q-5 | 삭제(Remove) 처리 — 현업 답변 대기 |
+| Q-1 | 연결 있는 검체 Trolley에 검체를 **더하려면** 어떻게 하나? 추가가 모두 막혀 있어 Remove를 하지 않으면 리셋할 길이 없음. 소모품 구성 쪽에 「구성 리셋」을 따로 둘지, 추가도 Remove처럼 미리 안내 → [Done] 때 리셋으로 열지 |
+| Q-2 | PCR 처리. PCR Box는 이미 스캔해 구성해 둔 것이라 리셋하면 다시 구성이 힘들고, 연결만 끊으면 나중에 찾기 어려움 |
+| Q-3 | 장비사: 검체가 줄 때 남는 소모품 Trolley의 DWP 배정이 유지되는지 (유지되면 Remove 뒤 소모품도 리셋 없이 갈 여지가 있음) |
+| Q-4 | 같은 검체 Trolley 안에서 층만 옮기는 것(R-5)도 막는지. 개선안 4-0은 검체가 그대로라 계획 그대로로 봄 |
