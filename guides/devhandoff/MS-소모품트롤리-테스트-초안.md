@@ -102,13 +102,12 @@
   - Run Start를 누르면 Batch ID가 생김. **Batch ID가 있는 검체 Trolley는 수정 불가** (사용자)
     - 검체 Trolley를 장착하는 모듈은 Sample Storage. Sample Storage가 paused면 검체 Trolley를 빼낼 수 있지만, Batch ID가 있으므로 수정 불가
   - Run Start 전이면 장비에 장착되어 있어도 수정 가능 (사용자)
-  - **보류 (Q-8, 현업 확인 예정)**: 장비에 장착되어 running 중인 검체 Trolley는 수정을 막는 정책이 먼저 (사용자)
-  - **보류 (Q-8)**: Run Start를 눌렀어도 앞 작업 때문에 대기 중이면 수정 가능 (사용자)
+  - 앞 작업 때문에 대기 중이어도 Run Start를 눌렀으면(Batch ID 생성) 수정 불가 (사용자)
 - 검체 변경(옮기기 · slot · floor 교체, 같은 Trolley 안 층 이동 포함)도 리셋 (사용자)
-- 리셋되는 조건: 아래 둘을 모두 만족할 때 (사용자. 조건 1은 **보류 Q-8**)
-  - 조건 1. 검체 Trolley가 Run Start 전이거나, Run Start를 눌렀지만 앞 작업 때문에 대기 중
+- 리셋되는 조건: 아래 둘을 모두 만족할 때 (사용자)
+  - 조건 1. 검체 Trolley가 Run Start 전 (Batch ID 없음)
   - 조건 2. 소모품 Trolley 상태가 Ready 또는 Loading
-  - In use · Returned 소모품 Trolley는 리셋하지 않음. 그 검체 Trolley가 running 중이라 수정 자체가 막히기 때문
+  - In use · Returned 소모품 Trolley는 리셋하지 않음. 그 검체 Trolley는 Batch ID가 있어 수정 자체가 막히기 때문
 
 **정리**
 
@@ -138,7 +137,7 @@
 - 리셋 범위: 소모품 Trolley에 적재된 것 모두(소모품 · PK/IC · PCR의 검체 Trolley 몫), 모든 차례, 차례와 Trolley Name 연결 삭제
   - PK/IC Tube ↔ Socket, PCR Box ↔ Socket 관계는 유지
 - 용도 바꾸기(검체 Tray · Trolley를 소모품용으로)도 리셋. 그 안의 검체는 연결이 풀려 검체 Trolley에서 빠짐 (사용자)
-- **보류 (Q-8)**: 검체 Trolley가 running 중이면 수정 불가 (대기 중이면 가능). STAT Storage는 STAT Run Start 뒤 투입된 검체가 모두 반환되기 전까지 열 수 없음
+- 검체 Trolley에 Batch ID가 있으면(Run Start 뒤, 대기 중 · paused 포함) 수정 불가. STAT Storage는 STAT Run Start 뒤 투입된 검체가 모두 반환되기 전까지 열 수 없음
 - STAT Storage도 같은 규칙
 - Run Start는 검체 Trolley와 소모품 Trolley를 함께 넣어야 누를 수 있음. 이전 검체 Trolley와 지금 검체의 소모품 Trolley처럼 짝이 맞지 않게 넣으면 Event 알림 (사용자)
   - 리셋된 검체 Trolley의 옛 소모품 Trolley를 넣어도 짝이 맞지 않으므로 Event 알림
@@ -171,8 +170,8 @@
 | D-4 | STAT Storage | 변경 | STAT Storage의 Socket을 검체 Tray로 옮김 | 리셋 (구성 있는 쪽 모두) |
 | D-5 | STAT Storage | 제거 | 구성 있는 STAT Storage에서 Socket [Remove] | 리셋 (STAT용 소모품 Trolley) |
 | D-6 | STAT Storage | 모두 | STAT Run Start 뒤 STAT Storage를 열려 함 | 불가 (투입된 검체가 모두 반환되기 전까지) |
-| X-1 | 모든 carrier | 모두 | 검체 Trolley가 장비에서 running 중 | **보류 (Q-8)**. 안: 수정 불가 (In use · Returned 소모품 Trolley는 리셋 안 됨) |
-| X-2 | 모든 carrier | 모두 | Run Start를 눌렀지만 앞 작업 때문에 대기 중 | **보류 (Q-8)**. 안: 수정 가능. Ready · Loading 소모품 Trolley 리셋 |
+| X-1 | 모든 carrier | 모두 | 검체 Trolley가 장비에서 running 중 | 수정 불가 (Batch ID 있음. In use · Returned 소모품 Trolley는 리셋 안 됨) |
+| X-2 | 모든 carrier | 모두 | Run Start를 눌렀지만 앞 작업 때문에 대기 중 | 수정 불가 (Batch ID 있음, 사용자) |
 | X-3 | 모든 carrier | 모두 | 장비에 장착됨, Run Start 전 (Batch ID 없음) | 수정 가능. 리셋 (사용자) |
 | X-4 | 모든 carrier | 모두 | Batch ID 있음 (Sample Storage paused로 빼낸 경우 포함) | 수정 불가 (사용자) |
 | N-1 | 모든 carrier | 모두 | 양쪽 모두 구성 없음 | 지금 동작 그대로 |
@@ -193,7 +192,6 @@
 
 | No | 질문 |
 |---|---|
-| Q-8 | 현업: 장비에서 running 중인 검체 Trolley는 수정 불가로 막는지, Run Start 뒤 대기 중이면 수정 가능한지 (X-1 · X-2, 리셋 조건 1) |
 | Q-9 | 현업: 한 번 리셋에 동의한 소모품 Trolley는 [Done] 전까지 다시 묻지 않아도 되는지 (사용자 안: 다시 묻지 않음) |
 | Q-11 | 현업 전달(제안): 나중에 Run Start 단계에서 소모품 Trolley 정보를 불러와 리셋 · 미구성 상태를 안내하면 좋겠음 |
 | Q-3 | 장비사: 검체가 줄 때 남는 소모품 Trolley의 DWP 배정이 유지되는지 (참고용, 리셋안에서는 영향 작음) |
