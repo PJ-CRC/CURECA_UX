@@ -29,7 +29,7 @@ started: 2026-12-17
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 MD 모두 씀 (TI-IVT-04-T · LI-IVT-04-T), Inventory_asis(작업중)의 TI-IVT-04-T부터 그릴 차례. asis 다 그리면 「보류」로 작업 페이지를 Inventory_tobe(작업중) - 대조완료로 바꿔 달라고 한 뒤 tobe 섹션에 그림 (다시 읽을 곳: flow/3-design-case1.md 4-1 · 4-3 · 4-5 · flow/3-design.md 4-4 · 4-5 / 작업 기록 "요건 목록" · "설계" · "질문 대기" Q1 ~ Q4 · "변경 확인" C1 · C2, 화면 MD screens/tobe/inventory/TI-IVT-04-T.md · LI-IVT-04-T.md 2-3 · 2-5 · 3-6 · 화면 예시 글자)
+이어서 작업할 곳: 3단계 · Inventory_asis(작업중)의 TI-IVT-04-T · LI-IVT-04-T 그림 (2026-12-17), 작업 페이지를 Inventory_tobe(작업중) - 대조완료로 바꿔 달라고 「보류」함. 바뀌면 tobe 섹션의 TI-IVT-04-T부터 그릴 차례 (asis에서 한 것과 같게: 복제본 → Spare Cap 줄 4 · 카드 → 패널 2-3 · 2-5 · 3-6 빨간 줄 → 라벨 · 목록, 설계 "찾은 것"의 asis 그림 줄 참고) (다시 읽을 곳: flow/3-design-case1.md 4-1 · 4-3 · 4-5 · flow/3-design.md 4-4 · 4-5 / 작업 기록 "요건 목록" · "설계" · "질문 대기" Q1 ~ Q4 · "변경 확인" C1 · C2, 화면 MD screens/tobe/inventory/TI-IVT-04-T.md · LI-IVT-04-T.md 2-3 · 2-5 · 3-6 · 화면 예시 글자)
 
 ## 요청
 
@@ -162,12 +162,14 @@ started: 2026-12-17
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| Inventory Reagent (TI-IVT-04-T) / (LI-IVT-04-T) · Inventory_asis(작업중) | 1 | 1 · 2 | | | 화면 MD 고침, 그리기 전 (요청자 확인 8: asis 먼저) |
+| Inventory Reagent (TI-IVT-04-T) / (LI-IVT-04-T) · Inventory_asis(작업중) | 1 | 1 · 2 | 섹션 없음 (asis 페이지는 기획 프레임이 페이지 바로 아래) | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-383847 · node-id=3543-362694 | 그림 (2026-12-17). 복제본 TI-IVT-04-T-복제본 `6916:8928` · LI-IVT-04-T-복제본 `6917:8207` (원본 아래 200px), 사용자 확인 목록 T `6917:8095` · L `6917:9724` (원본 오른쪽 5px). 케이스 프레임 없음 |
 | Inventory Reagent (TI-IVT-04-T) / (LI-IVT-04-T) · Inventory_tobe(작업중) - 대조완료 | 1 | 1 · 2 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3903-7491 · node-id=4122-4827 | | 그리기 전 (asis를 다 그린 뒤 작업 페이지를 tobe로 바꿔 받아 그림) |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
 | --- | --- | --- | --- | --- | --- |
+| Spare Cap 줄 (좌측 카드 항목 줄) | Tub Spare Cap의 Remaining · Required Qty · Status 한 줄 | TI-IVT-04-T · LI-IVT-04-T #2-3 (줄 4) | 기존 화면에서 따옴 (같은 화면 Buffer Cartridge Cap 줄) | 700×41, 가로 배치 (이름 · Remaining 빈칸 · Required · Status 아이콘 18) | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=6916-9806 |
+| Spare Cap 카드 (우측 상세 카드) | Tub Spare Cap의 Location · Capacity · Remaining · Required Qty | TI-IVT-04-T · LI-IVT-04-T #3-1 (카드 3) | 기존 화면에서 따옴 (같은 화면 PBS Tub 카드, [Item details] 숨김) | 833×170, 제목 줄 + Location 2줄 × 3칸 | https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=6916-9842 |
 
 ### 근거로 풀린 것
 | 질문 | 푼 근거 |
@@ -177,6 +179,7 @@ started: 2026-12-17
 ### 찾은 것
 - 화면 MD: TI-IVT-04-T · LI-IVT-04-T 직전 버전 빨간 표시를 검정으로 되돌림 (case1 4-2의 1). Spare Cap은 카드 내 항목(2-3)이라 새 번호를 두지 않음 (case1 결정표 3-3: 영역 안 항목 줄, 새 요소 번호 아님)
 - 규칙에 없어 판단한 곳: Spare Cap 우측 상세는 다른 품목처럼 개별 카드로 두고 Location은 그 Tub과 같게, Capacity 없음, [Item Details]는 두지 않음 (Cap은 Barcode가 없어 Item details(Barcode 단위, POL-INV-004 규칙 7)에 보여 줄 것이 없음). 4단계에서 사용자 확인 목록과 함께 보여 줌
+- asis 그림 (2026-12-17, 규칙에 없어 판단한 곳): 우측 상세는 asis 화면이 Pretreatment Reagents 카드만 보여 주므로 LB Tub (Prep) · PBS Tub · Saline Tub Spare Cap 카드 3개만 더함(LB Tub Spare Cap 상세는 이 화면에 나오지 않음). Spare Cap 카드 Required Qty는 Location 첫 줄에 수량, 둘째 줄 '-' (Location별 수량 근거 없음), Capacity · Remaining Qty 빈칸. 좌측 Status 아이콘은 Buffer Cartridge Cap 줄 그대로(Q3). 옛 원본 패널의 직전 빨간 글(T · L 각 4곳)은 검정으로 되돌림. 2-3 번호 표시는 줄을 더해 밀린 만큼(153px) 내림
 - 그리는 곳: 공통 4-5는 「그리는 곳은 {메뉴}_tobe 하나」이나 요청자 확인 3 · 8 답(두 페이지 모두, asis 먼저)대로 함
 
 ## 질문 대기
@@ -210,6 +213,7 @@ started: 2026-12-17
 | 5 | 2026-12-17 | 예외 | Spare Cap 항목을 둘 Tub 범위 | TI-IVT-04-T · LI-IVT-04-T #2-3 | | Trolley 재사용 Tub 4종 (LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub) (2026-12-17) |
 | 6 | 2026-12-17 | 예외 | Spare Cap 항목 이름 표기 (용어집에 Spare Cap 없음) | TI-IVT-04-T · LI-IVT-04-T #2-3, `glossary/` | | LB Tub (Prep) Spare Cap (2026-12-17) |
 | 7 | 2026-12-17 | 2단계 · 절차 6 (질문 1) | 정책 수정 범위 1 ~ 3을 이대로 결정할지 (POL-LOD-004 규칙 23 바꿈 · cids, POL-INV-003 규칙 9 더함) | POL-LOD-004 · POL-INV-003, DS-0014 | | 이대로 결정 (완료 때 정책서에 반영) (2026-12-17) |
+| 9 | 2026-12-17 | 3단계 · 4-5 (예외) | asis를 다 그려, Workbench 작업 페이지를 Inventory_tobe(작업중) - 대조완료로 바꿔 줄지 | TI-IVT-04-T · LI-IVT-04-T (tobe 3903:7491 · 4122:4827) | tobe는 그리지 않음 | |
 | 8 | 2026-12-17 | 2단계 · 절차 6 (예외) | 두 페이지에 그리는 순서: Claude는 Workbench 작업 페이지(지금 Inventory_asis(작업중))만 고칠 수 있음 | TI-IVT-04-T · LI-IVT-04-T (tobe 3903:7491 · 4122:4827) | 그리지 않음 | asis 먼저 그림 → 다 그리면 작업 페이지를 tobe로 바꿔 줌 (2026-12-17) |
 
 ## 이 작업의 논의 대상
