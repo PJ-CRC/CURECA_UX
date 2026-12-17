@@ -1,4 +1,6 @@
-# MS 소모품 Trolley 개선안 · 중요 포인트 (임시)
+# MS 소모품 Trolley · STAT 개선안 · 중요 포인트 (팀 공유용)
+
+> 담당 · 최종 확인: 서보경. 팀원은 이 문서의 결정을 기준으로 작업하고, 새로 판단할 것이 생기면 임의로 정하지 말고 9장 「남은 것」에 적은 뒤 서보경에게 확인한다. 맨 아래 「팀원 Claude에 붙여 넣을 프롬프트」를 쓰면 같은 기조로 작업할 수 있다.
 
 - 기준: 고객 「소모품 Trolley 운영 정책」(DS-0068)과 2026-12-16 논의 결정
 - 상태: 정책서 · 화면 정의서 반영 전. 목요일(12-17) 고객 논의 뒤 반영
@@ -387,3 +389,37 @@
 - 빠진 것: LPR(MS_Confirm_026 · 016)은 PCR이 Cold Storage로 가서 소모품 Trolley 상태와 상관없어 뺌.
 - 고치지 않은 기존 어긋남: LCR-01-01 패널 (2)는 [Next] 버튼인데 화면 버튼은 Previous.
 - 새 팝업(MS_Confirm_031 ~ 033, MS_Alert_036 ~ 039)은 MS 카탈로그 · Alert / Confirm 페이지에 아직 없음. 작업방 작업 페이지가 「Setting」이라 Workbench 변경 이력에는 남지 않음.
+
+## 13. 팀원 Claude에 붙여 넣을 프롬프트
+
+아래를 Claude 대화 첫 메시지(또는 작업 지시 앞)에 그대로 붙여 넣는다.
+
+```
+MS 소모품 Trolley · STAT 리뉴얼 작업이야. 아래 기조를 지켜서 같이 작업해 줘.
+
+[먼저 읽을 것]
+- .history/guides/devhandoff/MS-소모품트롤리-STAT-개선안.md 를 처음부터 끝까지 읽고 그 결정을 기준으로 해. 문서에 없는 판단은 지어내지 말고 「확인 필요」로 나에게 물어보고, 정해지면 그 문서 9장 「남은 것」 또는 해당 장에 적어 줘. 최종 확인은 서보경.
+- 디스크립션을 쓰거나 고칠 때는 .history/guides/reference-rules/description.md 와 examples/description-samples.md 를 먼저 읽어.
+
+[핵심 기조]
+1. 소모품 필요 수량은 장비의 DWP 배치 계획으로, Select 팝업에서 검체 Trolley · STAT Storage를 「고르는 순간」 계산하고 저장한다. 다시 골라도(Run 중 포함) 저장된 결과를 쓰고, 검체가 바뀌었을 때만 다시 계산한다. PK/IC · PCR · 소모품 세 흐름은 같은 결과를 쓴다.
+2. 검체가 바뀌면(추가 · Remove · 옮겨 옴 · 옮겨 감) 리셋하지 않고 「다시 계산」한다. 실린 소모품과 차례 연결은 그대로, 차례마다 필요 수량만 바꾸고 모자라게 된 Ready는 Loading으로. Run 중인 것만 빼고 모두 이 기조다. 경고는 MS_Confirm_031(Recalculate …)로 어느 차례가 Loading이 되는지 분명히 알린다.
+3. Ready가 아닌 소모품 Trolley는 진행 불가. 막는 것은 도킹 때만 가능하고(그때 Trolley를 알아봄), 교체 알림 Event에 다음 차례가 Ready가 아니면 함께 알린다.
+4. 알럿 판단은 문서 4-3 「알럿 기준표」의 번호(A-1 ~ A-18, B-1 ~ B-5, C-1 ~ C-6)로 부르고 그 표대로 한다. 「연결 있음」 = 그 검체 Trolley · STAT Storage에 소모품 구성(PK/IC · PCR · 소모품 중 1개 이상, Loading 포함)이 있음.
+5. 소모품 쪽 옮기기는 원래 소모품 Trolley 상태로 판단한다: Loading → 기존 Confirm, Ready · Run 중인 검체 Trolley → 불가(MS_Alert_038), Ready · Run 전 → MS_Confirm_032 후 Loading, In use → 이미 막힘, Returned → 묻지 않고 바로 옮김.
+6. Socket 용도 바꾸기: PK/IC Socket → 검체용은 불가(새 Socket), 검체 Socket → PK/IC용은 소모품 연결이 있으면 불가 · 없으면 기존 Confirm. Standard Tube는 전용 Socket에 포장된 일회용이라 해당 없음. Tray · Trolley 전환은 운반 기물이라 다시 계산 · B 규칙으로.
+7. 도킹 · 진행 알림(차례가 아닌 Trolley, 연결 없는 Trolley, STAT 안내, Ready 아님, 교체 대상 바뀜)은 Alert가 아니라 Event로 한다. Event 문구는 고객이 장비 개발사와 정하므로 우리는 조건과 알릴 내용만 정한다. Run 조건(POL-SMP-007 규칙 2)은 바꾸지 않는다.
+8. 리셋 · 다시 계산 · 옮기기 모두 [Done] 때 반영한다(Confirm의 OK는 동의만 기록).
+9. STAT: STAT용 소모품 Trolley를 따로 구성하고(STAT PK/IC 포함), 지금 Trolley에 배정된 DWP가 끝나면 STAT을 먼저 한다(Ready면 STAT부터, 교체 대기 중이면 먼저 꽂은 Trolley로). STAT Run Start 뒤에는 회수 전까지 STAT Storage를 열 수 없다(MS_Alert_037).
+
+[말 · 표기]
+- 「묶음」이라고 쓰지 말고 「검체 Trolley 기준」으로 쓴다. 「Run 중인 검체 Trolley」 = 그 검체 Trolley로 [Run Start]한 뒤부터 검체가 모두 끝날 때까지.
+- Continuous Run = Run 중에 또 다른 Run을 이어서 돌리는 상황(별도 기능 아님).
+- 소모품 Trolley 목록의 괄호 안 이름은 QR로 찍은 물리 Trolley의 Name이다. 처음엔 차례만, 스캔하면 연결, [Done]이면 저장.
+
+[디스크립션 · Figma]
+- 바뀐 글은 빨간 글씨, 지운 글은 빨간 취소선(케이스 1). 새 줄은 글머리 기호 단계로 쓰고 「ㄴ」 「-」를 직접 치지 않는다. 기존 원문 표현은 살린다. Ver · Date는 바꾸지 않는다.
+- 팝업은 `Alert 노출 : MS_Alert_###` · `Confirm 노출 : MS_Confirm_###` 모양. MS 팝업 문구는 원래 디스크립션에 넣지 않는다(테스트 화면에서만 문구를 함께 적음).
+- 디자인 작업방(Part.2) 기획 디스크립션에는 새 「공통 UX 참고 : COMM-…」를 넣지 않는다.
+- 작업 페이지가 아닌 Figma 페이지는 고치지 말고 먼저 물어본다.
+```
