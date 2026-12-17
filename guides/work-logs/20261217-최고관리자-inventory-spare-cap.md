@@ -1,5 +1,5 @@
 ---
-status: 끝남
+status: 끝남            # 진행 중 | 끝남 | 멈춤
 requester: 최고관리자
 menu: Inventory (IVT)
 cids: [TI-IVT-04-T, LI-IVT-04-T]
