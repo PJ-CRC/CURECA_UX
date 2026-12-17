@@ -273,3 +273,185 @@
   - PCR 시약: 최대 사용 횟수 3회(구성품별 maxUsageCount), Expiration Date 확인 (POL-INV-004)
 - Tip: Storage 안의 버퍼 공간에 거치해 쓰다가 수량을 다 쓰면 장비가 자동으로 Waste Bin에 폐기 (사용자)
   - 사용자에게 따로 알리지 않음 (사용자)
+
+## 8. 바뀌는 화면 (CID별, 테스트)
+
+> 기준: `screens/asis/material-setup` · `screens/asis/run` 디스크립션 원문의 항목 번호 · Case. 「구분」 = 수정(원문 줄을 바꿈) · 추가(원문에 없는 줄을 더함) · 삭제. 「리셋 Confirm」 = 5-2 머리말의 안내(문구 · 코드 나중). 「Batch ID Alert」 = X-0의 새 Alert.
+
+### 8-1. 검체 적재
+
+**LI-TSS-PSI-SAM-01-01 Scan the sample tube**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. Sample 스캔 > 정상 > Case 1) | 수정 | 다른 socket에 적재된 Sample 스캔 → MS_Confirm_001 | 원래 socket이 구성 없음: MS_Confirm_001 그대로 / 구성 있음: MS_Confirm_001과 리셋 Confirm(A쪽)을 하나로 |
+| 1. Sample 스캔 > 오류 | 추가 | - | Case 4) Batch ID가 있는 검체 Trolley의 Sample 스캔 → Batch ID Alert |
+
+**LI-TSS-PSI-SAM-01-02 Scan the socket**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. 전용 Socket 노출 > Socket 스캔 > 정상 | 추가 | Case 1) PK/IC · Standard Tube socket → MS_Confirm_002 | Case 2) 스캔한 socket이 구성 있는 검체 Trolley · STAT Storage에 있음 → 리셋 Confirm(받는 쪽). 첫 Tube 추가는 여기서 안내 (S-1 · S-3 · D-2) |
+| 1. … > 오류 | 추가 | - | Case 3) Batch ID가 있는 검체 Trolley의 socket 스캔 → Batch ID Alert |
+
+**LI-TSS-PSI-SAM-01-03 Insert the sample tube**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. Samples 스캔 > 정상 > Case 1) | 수정 | 다른 socket Sample → MS_Confirm_001 | SAM-01-01 1. Case 1)과 같음 |
+| 1. Samples 스캔 > 정상 | 추가 | - | 구성 있는 socket에 Tube를 더 넣을 때 다시 묻지 않음 (02에서 동의, **보류 Q-9**) |
+| 1. Samples 스캔 > 오류 | 추가 | - | Case 8) Batch ID가 있는 검체 Trolley의 Sample 스캔 → Batch ID Alert |
+| 2-1. [Remove] | 수정 | → LI-TSS-CMP-01 | → LI-TSS-CMP-01. 구성 있는 socket이면 CMP-01에서 리셋 Confirm (8-1 CMP-01) |
+| 3. [Done] > 정상 | 추가 | Socket & 하위 Samples 데이터 저장 | + 동의한 소모품 Trolley 리셋 반영 |
+
+**LI-TSS-PSI-SAM-01-04 Confirm the socket**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. New Sample tube 스캔 > 정상 > Case 1) | 수정 | 다른 socket Sample → MS_Confirm_001 | SAM-01-01 1. Case 1)과 같음 |
+| 1. … > 오류 | 추가 | - | Case 4) Batch ID Alert |
+
+**LI-TSS-PSI-SAM-02-01 Scan the tray**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. Tray 스캔 | 추가 | 빈 tray · 검체 tray → 02-02 / Case 1) 소모품 tray → MS_Confirm_003 | Case 2) Batch ID가 있는 검체 Trolley의 Tray → Batch ID Alert |
+
+**LI-TSS-PSI-SAM-02-02 Scan loaded socket**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. > 정상 > Case 1) | 수정 | 이미 Tray에 적재된 socket → MS_Confirm_004 | 양쪽 구성 없음: 004 그대로 / 한쪽 이상 구성 있음: 004와 리셋 Confirm을 하나로 (Case 1 · 2, T-2 · T-3) |
+| 1. > 정상 > Case 2) | 수정 | socket이 있는 slot → MS_Confirm_005 | 구성 없음: 005 그대로 / 구성 있음: 005와 리셋 Confirm을 하나로 (T-4) |
+| 1. > 정상 | 추가 | - | Case 3) 구성 있는 Tray에 새 socket 스캔 → 리셋 Confirm (T-1) |
+| 1. > 오류 | 추가 | - | Case 4) Batch ID가 있는 검체 Trolley의 socket → Batch ID Alert |
+| 2-1. [Remove] | 수정 | → LI-TSS-CMP-01 | 구성 있는 Tray면 CMP-01에서 리셋 Confirm (T-5) |
+| 3. [Done] | 추가 | Tray & 하위 Socket 데이터 저장 | + 동의한 소모품 Trolley 리셋 반영 |
+
+**LI-TSS-PSI-SAM-02-03 Confirm the tray**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. New tray 스캔 | 추가 | - | Batch ID가 있는 검체 Trolley의 Tray → Batch ID Alert |
+
+**LI-TSS-PSI-SAM-03-01 Scan the trolley**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. Trolley 스캔 | 추가 | 빈 · 검체 trolley → 03-02 / Case 1) 소모품 trolley → MS_Confirm_006 | Case 2) Batch ID가 있는 검체 Trolley (Sample Storage paused로 빼낸 것 포함) → Batch ID Alert |
+
+**LI-TSS-PSI-SAM-03-02 Scan loaded tray**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. > 정상 > Case 1) | 수정 | 이미 Trolley에 적재된 Tray → MS_Confirm_007 | 구성 없음: 007 그대로 / 구성 있음: 007과 리셋 Confirm을 하나로. **같은 Trolley 안 층 이동도 리셋** (R-2 · R-3 · R-5) |
+| 1. > 정상 > Case 2) | 수정 | Tray가 있는 floor → MS_Confirm_008 | 구성 없음: 008 그대로 / 구성 있음: 008과 리셋 Confirm을 하나로 (R-4) |
+| 1. > 정상 | 추가 | - | Case 3) 구성 있는 검체 Trolley에 새 Tray 스캔 → 리셋 Confirm (R-1) |
+| 1. > 오류 | 추가 | - | Case 5) Batch ID가 있는 검체 Trolley의 Tray → Batch ID Alert |
+| 2-1. [Remove] | 수정 | → LI-TSS-CMP-01 | 구성 있는 검체 Trolley면 CMP-01에서 리셋 Confirm (R-6) |
+| 3. [Done] | 추가 | Trolley & 하위 Tray 데이터 저장 | + 동의한 소모품 Trolley 리셋 반영. Tray를 모두 빼 빈 검체 Trolley가 되면 LI-TSS-PSI-01 목록에서 빠짐 (Q-13) |
+
+**LI-TSS-PSI-SAM-03-03 Confirm the trolley**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. New trolley 스캔 | 추가 | - | Batch ID가 있는 검체 Trolley → Batch ID Alert |
+
+**LI-TSS-CMP-01 Select positions to remove**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 3. [Remove] | 수정 | → MS_Confirm_023 → MS_Alert_033 | 구성 있는 검체(Socket · Tray · 검체 Trolley · STAT Storage)에서 빼면 MS_Confirm_023 대신 리셋 Confirm (023과 하나로). 구성 없으면 023 그대로 (S-4 · T-5 · R-6 · D-5 · D-6) |
+
+### 8-2. Select 팝업 · 소모품 구성
+
+**LI-TSS-PSI-01 Select Trolley** (개선안 6-1의 STAT 탭 포함)
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. Trolley 목록 > 노출 조건 | 추가 | 검체 구성이 완료된 trolley & 마지막 socket이 회수 trolley 반환 전 | + STAT Storage: STAT 검체가 있고 모두 반환되기 전이면 **한 행** / + 검체가 하나도 없는 검체 Trolley는 빠짐 |
+| 1. > 출력 | 추가 | Trolley name · Setup Date/Time | STAT Storage 행의 이름은 「STAT Storage」 고정 |
+| 1-1. Setup Date/Time | 추가 | SAM-03-02 [Done] 시점, 마지막 [Done] 기준 | STAT Storage는 LI-TSS-DXI-01 [Done] 시점(storage를 물리적으로 닫은 것 포함). 변경 없이 닫으면 갱신 안 됨 |
+| 3. [Select] | 추가 | → PKI-01 / LPR-01 / LCR-01-01 | Batch ID가 있는 행을 골랐을 때 View만 할지 (**보류 Q-24**) |
+
+**LI-TSS-PSI-LCR-01-01 Check required quantities** (개선안 오른쪽 차례 목록 기준)
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. 노출 정의 | 추가 | 그 trolley에 필요한 소모품 · 시약 개수 | 리셋된 뒤 다시 고르면 새 계획으로 차례가 새로 생김. 괄호(Trolley Name) 없이 차례만, 상태 없음. 사용자는 여기서 상태값으로 리셋을 알아봄 (5-3) |
+
+**LI-TSS-PSI-LCR-01-02 Scan the tray**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. Tray 스캔 > Case 1) | 수정 | 검체 적재 tray → MS_Confirm_009 | 구성 없음: 009 그대로 / 구성 있는 검체 Trolley의 Tray: 009와 리셋 Confirm을 하나로 (R-7) |
+| 1. Tray 스캔 > Case 2) | 수정 | 다른 검체 Trolley 몫 소모품 Tray → MS_Confirm_026 | 리셋된 Tray는 몫이 없으므로 026 없이 새 몫으로 카운팅 |
+
+**LI-TSS-PSI-LCR-02-01 Scan the trolley**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. Trolley 스캔 > Case 1) | 수정 | 검체 적재 trolley → MS_Confirm_012 | 구성 없음: 012 그대로 / 구성 있음: 012와 리셋 Confirm을 하나로 (R-7) |
+
+**LI-TSS-PSI-PKI-02 Scan the socket**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. > Case 2) | 수정 | 다른 검체 Trolley 몫 PK/IC socket → MS_Confirm_026 | 리셋된 socket은 몫이 없으므로 026 없이 새 몫으로 카운팅. Tube ↔ Socket 관계가 남아 있어 PKI-03에서 Tube를 다시 스캔하지 않음 |
+
+- LI-TSS-PSI-LPR-01 ~ 04: 바뀌는 것 없음 (PCR Box ↔ Socket 관계 유지, Cold Storage로 넣으므로 소모품 Trolley 리셋과 무관).
+
+### 8-3. Load Materials (STAT · DX)
+
+**LI-TSS-DXI Load Materials**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. QR code 영역 스캔 > 오류 | 추가 | MS_Alert_026 · 001 · 031 | STAT Run Start 뒤 STAT Storage QR 스캔 → 막음 Alert (개선안 MS_Alert_037, D-7) |
+
+**LI-TSS-DXI-01 STAT Storage**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. > 정상 | 추가 | - | Case 1) 검체 Tray에 매핑된 socket 스캔 → MS_Confirm_004와 같은 Confirm(Tray 연결을 끊고 STAT slot으로 옮길지). 검체 Trolley · STAT 중 구성 있는 쪽이 있으면 리셋 Confirm과 하나로 (D-3) |
+| 1. > 정상 | 추가 | - | Case 2) 구성 있는 STAT Storage에 새 socket 스캔 → 리셋 Confirm (D-1) |
+| 1. > 오류 > Case 3) | 수정 | 사용 중인 위치값 → MS_Alert_028 | 논리적 점유 삭제: 「회수 안 된 칸」 사유는 빠지고 실제로 socket이 있는 위치만 (6-2) |
+| 2-1. [Remove] | 수정 | → LI-TSS-CMP-01 | 구성 있는 STAT이면 CMP-01에서 리셋 Confirm (D-5) |
+| 3. [Done] | 추가 | STAT 데이터 저장 | + 동의한 STAT용 소모품 Trolley 리셋 반영 / + 이 시각이 LI-TSS-PSI-01의 Setup Date/Time |
+
+**LI-TSS-DXI-02 DWP/Spin Tip storage**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. > 오류 | 추가 | Case 1) 만료 003 ~ Case 6) 가득 참 030 | 이미 쓴 DWP · Spin Tip 스캔 → 새 Alert (신규만, 7-2) |
+
+**LI-TSS-DXI-05 Tip/PCR Plate storage**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 2. > 오류 | 추가 | Case 1) 폐기 004 ~ Case 4) 가득 참 030 | 이미 쓴 Tip Rack · PCR Plate 스캔 → 새 Alert (신규만, 7-2) |
+| 3. 카운팅 조건 | 확인 | Tip or PCR Plate 스캔 시 카운팅 추가 | Tip을 버퍼 공간으로 옮겼을 때 칸이 비는지 (**확인 Q-33**) |
+
+**LI-TSS-DXI-06 Cold Storage**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 1. > 오류 | 확인 | - | MM Tube socket의 「신규만」을 어떻게 지킬지 (**현업 Q-34**). PCR 시약은 재장착 허용이라 그대로 |
+
+- LI-TSS-DXI-03 MB Tube · LI-TSS-DXI-04 Buffer Cartridge: 바뀌는 것 없음 (재장착 허용. 사용량을 넘으면 자동 폐기 → 지금 MS_Alert_004로 막힘).
+- LI-TSS-DXI-07 Sealer Film: 바뀌는 것 없음 (제외).
+
+### 8-4. Run
+
+**LI-RUN-P Notifications Before Run Preparation**
+
+| 항목 | 구분 | 원문 | 바뀔 것 |
+|---|---|---|---|
+| 3. 소모품 트롤리 감지 실패 알림 > 노출 조건 | 수정 | Consumables Trolley 도킹 시 읽어온 소모품 데이터가 없는 경우 | 도킹된 Consumables Trolley에 L-IOS에 구성된 소모품 데이터가 없는 경우 (리셋된 Trolley 포함). [Run]을 누르는 순간 판단 (5-3) |
+
+### 8-5. 함께 바뀌는 정책서
+
+- POL-LOD-003 규칙 4 삭제 (논리적 점유)
+- POL-MAT-007 규칙 1: Select 목록에 STAT Storage 한 행, 빈 검체 Trolley 제외
+- POL-MAT-006 규칙 10: STAT Storage의 Setup Date/Time = DXI-01 [Done] 시각
+- POL-SMP-007 규칙 2: 「읽은 Consumable 데이터」 = L-IOS에 구성된 데이터
