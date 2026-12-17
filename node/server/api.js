@@ -841,13 +841,14 @@ function teamSchedule(tid) {
   if (!data) return null;
   try { const r = wbsLib().items(data, cf.provider === 'azure' ? null : (cf.cols || null), false); return r ? { items: r.items, at } : null; } catch (e) { return null; }
 }
-on('GET', '/api/projsum', ({ req, q }) => {
+on('GET', '/api/projsum', ({ req, q }) => projSum(req, q.get('week')));
+function projSum(req, weekArg) {
   // 팀 단위(2026-12-16): 팀마다 카드 한 장 - 그 팀 프로젝트 전체의 요청 · 작업을 합치고, 진척도는 그 팀 일정 전체
   const u = core.currentUser(), admin = core.isAdmin(req);
   const accts = core.readAccounts(), nameOf = (id) => { const a = accts.find((x) => String(x.id).toLowerCase() === String(id).toLowerCase()); return a ? String(a.name || a.id) : String(id); };
   const teams = core.fillTeamColors(core.readTeams());
   const tids = admin || (!u && !core.authRequired()) ? teams.map((t) => String(t.id)) : u ? core.managedTeams(u) : [];
-  const base = q.get('week') ? new Date(q.get('week') + 'T00:00:00') : new Date();   // 주: 일요일 시작(홈 일정 달력과 같게)
+  const base = weekArg ? new Date(weekArg + 'T00:00:00') : new Date();   // 주: 일요일 시작(홈 일정 달력과 같게)
   const d0 = new Date(base.getFullYear(), base.getMonth(), base.getDate() - base.getDay()), DAY = 864e5;
   const w0 = d0.getTime(), w1 = w0 + 7 * DAY, p0 = w0 - 7 * DAY, now = Date.now();
   const ts = (v) => { const t = Date.parse(v || ''); return isNaN(t) ? 0 : t; };
@@ -884,7 +885,7 @@ on('GET', '/api/projsum', ({ req, q }) => {
       week: { in: inD, done: doneD, req, doneN: done, prevDone, work }, wait, hold, lastAt: last ? localIso(new Date(last)) : '', recent, progress };
   });
   return { week: localIso(new Date(w0)).slice(0, 10), today: localIso(new Date(now)).slice(0, 10), admin, items: out };
-});
+}
 
 // ── 문서 · 회의록 파일 여러 개를 한 번에 읽기(화면 로딩용, 바꾸지 않음) — .history/guides · minutes 아래만 ──
 //  팀(2026-11-13 점검): `.history/guides/…` · `minutes/…`는 지금 팀 위치로 읽는다(예전에는 늘 CURECA를 읽어 다른 팀 화면에 CURECA 문서가 보였다).
@@ -1509,7 +1510,7 @@ on('GET', '/api/sheet/data', async ({ q, T, res, send, sendJson }) => {
 });
 
 // 쓰기 API(2단계)
-const helpers = { pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key) => require('./keys').showTab(key), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, sheetCheck, isStageDoc, specDoc, specFiles, pendingPaths, readPendingTable, screenHead, readWorkLog, firstPath, setupEnv: () => { envCache = null; return setupEnv(); } };
+const helpers = { projSum, teamSchedule, pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key) => require('./keys').showTab(key), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, sheetCheck, isStageDoc, specDoc, specFiles, pendingPaths, readPendingTable, screenHead, readWorkLog, firstPath, setupEnv: () => { envCache = null; return setupEnv(); } };
 require('./figma')(on, helpers);   // Figma 토큰(REST API) — 캡처. writes.js가 요청 완료 때 helpers.figmaAfterDone을 부른다
 require('./writes')(on, helpers);
 require('./assist')(on, helpers);   // Claude 채팅(2026-12-17)
