@@ -17,7 +17,7 @@
 5. Tube 단위는 연결된 것을 옮기거나 더할 수 없고, Socket · Tray 단위로 옮기면 이전 검체 Trolley까지 다시 계산함(4-2).
 6. 다시 계산 · 옮기기는 모두 **[Done] 때 반영**함 (지금 기조 유지).
 7. **Run 중인 검체 Trolley**의 Ready 소모품 Trolley에서는 품목을 빼 갈 수 없음. Run 전이면 교환할 수 있고 빼 간 쪽은 Loading으로 돌아감.
-8. Returned Trolley에 남은 품목은 **묻지 않고 그대로** 다시 씀.
+8. Run 중인 검체 Trolley에 엮인 소모품 Trolley의 품목은 **상태와 관계없이 다른 곳으로 옮길 수 없음**. Returned Trolley에 남은 품목은 그 검체 Trolley의 Run이 끝나면 **묻지 않고 그대로** 다시 씀.
 
 ---
 
@@ -93,7 +93,7 @@
 | ~~C~~ | ~~Tube 단위 옮기기 · 추가 불가~~ → **A-1 · A-2로 다시 계산 Confirm** (2026-12-17 사용자 결정) | — | 리셋이 없어져 막을 이유가 약해짐, 단위마다 규칙이 하나로 맞음 |
 | D | STAT Run Start 뒤 STAT Storage는 회수될 때까지 열 수 없음 | 막음 Alert — MS_Alert_037 | Run Start 순간 STAT DWP가 배치 순서에 들어감. 그 뒤 검체가 바뀌면 진행 중인 계획과 STAT Trolley가 맞지 않음 |
 
-- 남는 「불가」는 D(STAT 잠금)와 소모품 쪽 B-2(Run 중 Ready)뿐.
+- 남는 「불가」는 D(STAT 잠금), 소모품 쪽 B-1(Run 중인 검체 Trolley에 엮인 것), Socket 용도 바꾸기 A-17 · A-18.
 
 ### 4-2. 단위별 정리 (2026-12-17 사용자 정리)
 
@@ -154,11 +154,11 @@
 
 | No | 상태 | 처리 |
 |---|---|---|
-| B-1 | Loading | 지금처럼 옮기기 Confirm (MS_Confirm_010 · 011 · 007 · 008 · 026 · 014) |
-| B-2 | Ready · Run 중인 검체 Trolley | 불가 — MS_Alert_038 |
-| B-3 | Ready · Run 전인 검체 Trolley | MS_Confirm_032 → 원래 소모품 Trolley Loading |
-| B-4 | In use | 이미 막힘 (도킹된 Trolley Alert) |
-| B-5 | Returned | Popup 없이 바로 옮김 |
+| B-1 | **Run 중인 검체 Trolley에 엮인 소모품 Trolley (상태 무관: Loading · Ready · In use · Returned)** | **불가** — MS_Alert_038 (2026-12-17 사용자: 무조건 불가) |
+| B-2 | Run 전 · Loading | 지금처럼 옮기기 Confirm (MS_Confirm_010 · 011 · 007 · 008 · 026 · 014) |
+| B-3 | Run 전 · Ready | MS_Confirm_032 → 원래 소모품 Trolley Loading |
+| B-4 | In use | 이미 막힘 (도킹된 Trolley Alert) — Run 중이므로 B-1에도 해당 |
+| B-5 | 검체 Trolley의 Run이 끝난 뒤 · Returned | Popup 없이 바로 옮김 |
 
 **C. 도킹 · 진행 → Event로 (2026-12-17 사용자 결정)**
 
@@ -204,11 +204,11 @@
 
 | 품목이 있는 소모품 Trolley | 처리 |
 |---|---|
-| Loading | 지금처럼 옮기기 Confirm → [Done] 때 반영. 원래 Trolley는 Loading 그대로 |
-| **Ready · Run 중인 검체 Trolley** | **막음 Alert** — 「준비가 끝난 Trolley(3rd Trolley)에 있는 품목이에요. 바꾸려면 그 Trolley 화면에서 고치세요」 뜻 |
-| Ready · Run 전인 검체 Trolley | 옮기기 Confirm — 어느 Trolley가 Loading으로 바뀌는지 보여 줌(예: 「Sample Trolley B의 3rd Trolley가 Loading으로 바뀌어요」). [Done] 때 원래 Trolley를 Loading으로 |
+| **Run 중인 검체 Trolley에 엮인 것 (상태 무관)** | **막음 Alert** — MS_Alert_038 (2026-12-17 사용자: 무조건 불가) |
+| Run 전 · Loading | 지금처럼 옮기기 Confirm → [Done] 때 반영. 원래 Trolley는 Loading 그대로 |
+| Run 전 · Ready | 옮기기 Confirm — 어느 Trolley가 Loading으로 바뀌는지 보여 줌(예: 「Sample Trolley B의 3rd Trolley가 Loading으로 바뀌어요」). [Done] 때 원래 Trolley를 Loading으로 |
 | In use | 이미 막힘 (도킹된 Trolley 스캔 Alert, POL-LOD-001 규칙 12) |
-| Returned | **묻지 않고 바로** 새 Trolley로 적재. 원래 연결은 끊어져도 됨 |
+| 검체 Trolley의 Run이 끝난 뒤 · Returned | **묻지 않고 바로** 새 Trolley로 적재. 원래 연결은 끊어져도 됨 |
 
 - 왜 Run 중 · Run 전을 나누나: 막는 이유는 「Ready라고 표시된 Trolley가 말없이 모자라게 되는 것」. Run 중인 검체 Trolley의 Ready 소모품 Trolley는 교체 알림이 뜨면 바로 넣어야 해서, 빼 가면 교체 순간에 모자란 것을 알게 되고 장비가 멈춤. Run 전이면 다시 채울 시간이 있고, Loading으로 되돌려 보여 주면 「Ready = 지금 다 차 있음」이 지켜짐. Run 중인 검체 Trolley나 STAT이 급할 때 꺼내 쓰는 쓰임도 있음 (사용자 제안).
 - Returned를 묻지 않는 이유: 일이 끝난 Trolley에서 가져가는 것은 당연한 일. 지금 규칙(연결이 남은 것은 Confirm으로 묻고 바꿈, POL-MAT-010 규칙 6)의 예외이고, 「데이터가 있는 게 정상이면 Confirm 없이 진행」(POL-MAT-003 규칙 1)과 같은 종류.
@@ -274,7 +274,7 @@
 | 2 | MS_Alert_036 | A-18: 검체 흐름에서 PK/IC Tube가 담긴 Socket 스캔 | Alert · Error | This socket is in use for PK/IC tubes. | Use an empty socket. | OK |
 | 7 | MS_Alert_039 | A-17: PK/IC 흐름에서 소모품 구성과 연결된 검체 Socket 스캔 | Alert · Error | This socket is linked to a consumable setup. | Use an empty socket. | OK |
 | 3 | MS_Alert_037 | STAT 잠금(D): STAT Run Start 뒤 STAT Storage QR을 스캔할 때 | Alert · Error | The STAT Storage cannot be opened now. | STAT samples are being tested. Try again after they are returned. | OK |
-| 4 | MS_Alert_038 | Run 중인 검체 Trolley의 Ready 소모품 Trolley에 있는 품목을 스캔할 때 | Alert · Error | This item is on a ready trolley ({소모품 Trolley}). | To change it, select that trolley and edit it there. | OK |
+| 4 | MS_Alert_038 | Run 중인 검체 Trolley에 엮인 소모품 Trolley의 품목을 다른 곳에서 스캔할 때 (상태 무관) | Alert · Error | This item is assigned to a sample trolley in progress. | It cannot be moved until the run is complete. | OK |
 | 5 | MS_Confirm_032 | Run 전인 검체 Trolley의 Ready 소모품 Trolley에서 품목을 옮길 때 | Confirm · Warning | Move this item from a ready trolley? | {검체 Trolley} – {소모품 Trolley} will change to Loading. | OK / Cancel |
 | 6 | MS_Confirm_033 | 소모품 구성이 없는 검체 Tray의 Socket을 STAT에 넣을 때 | Confirm · Warning | Move this socket to the STAT Storage? | The previous tray link will be removed. | OK / Cancel |
 
@@ -406,7 +406,7 @@ MS 소모품 Trolley · STAT 리뉴얼 작업이야. 아래 기조를 지켜서 
 2. 검체가 바뀌면(추가 · Remove · 옮겨 옴 · 옮겨 감) 리셋하지 않고 「다시 계산」한다. 실린 소모품과 차례 연결은 그대로, 차례마다 필요 수량만 바꾸고 모자라게 된 Ready는 Loading으로. Run 중인 것만 빼고 모두 이 기조다. 경고는 MS_Confirm_031(Recalculate …)로 어느 차례가 Loading이 되는지 분명히 알린다.
 3. Ready가 아닌 소모품 Trolley는 진행 불가. 막는 것은 도킹 때만 가능하고(그때 Trolley를 알아봄), 교체 알림 Event에 다음 차례가 Ready가 아니면 함께 알린다.
 4. 알럿 판단은 문서 4-3 「알럿 기준표」의 번호(A-1 ~ A-18, B-1 ~ B-5, C-1 ~ C-6)로 부르고 그 표대로 한다. 「연결 있음」 = 그 검체 Trolley · STAT Storage에 소모품 구성(PK/IC · PCR · 소모품 중 1개 이상, Loading 포함)이 있음.
-5. 소모품 쪽 옮기기는 원래 소모품 Trolley 상태로 판단한다: Loading → 기존 Confirm, Ready · Run 중인 검체 Trolley → 불가(MS_Alert_038), Ready · Run 전 → MS_Confirm_032 후 Loading, In use → 이미 막힘, Returned → 묻지 않고 바로 옮김.
+5. 소모품 쪽 옮기기: Run 중인 검체 Trolley에 엮인 소모품 Trolley의 품목은 상태와 관계없이 다른 곳으로 옮길 수 없다(MS_Alert_038). Run 전이면 Loading → 기존 Confirm, Ready → MS_Confirm_032 후 Loading. 검체 Trolley의 Run이 끝난 Returned 품목은 묻지 않고 바로 옮긴다.
 6. Socket 용도 바꾸기: PK/IC Socket → 검체용은 불가(새 Socket), 검체 Socket → PK/IC용은 소모품 연결이 있으면 불가 · 없으면 기존 Confirm. Standard Tube는 전용 Socket에 포장된 일회용이라 해당 없음. Tray · Trolley 전환은 운반 기물이라 다시 계산 · B 규칙으로.
 7. 도킹 · 진행 알림(차례가 아닌 Trolley, 연결 없는 Trolley, STAT 안내, Ready 아님, 교체 대상 바뀜)은 Alert가 아니라 Event로 한다. Event 문구는 고객이 장비 개발사와 정하므로 우리는 조건과 알릴 내용만 정한다. Run 조건(POL-SMP-007 규칙 2)은 바꾸지 않는다.
 8. 리셋 · 다시 계산 · 옮기기 모두 [Done] 때 반영한다(Confirm의 OK는 동의만 기록).
