@@ -29,7 +29,7 @@ started: 2026-12-17
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 4단계 · 절차 1 사용자 확인 목록(질문 대기 Q1 ~ Q4 · 변경 확인 C1 · C2)을 보여 주고 답을 기다림 (「보류」 2026-12-17). LB Tub Spare Cap 상세 카드는 요청자가 보류 (다시 읽을 곳: flow/4-revise-verify.md 절차 1 · "절차 공통: 화면 수정 규칙" / 작업 기록 "질문 대기" · "변경 확인", asis · tobe 두 페이지 모두 고침)
+이어서 작업할 곳: 4단계 · 사용자 확인 목록 반영함(Q1 ~ Q4 지금 그린 대로, C1 · C2 맞음, 화면 바뀐 것 없음 · 3단계 기계 검사 결과 그대로), UX 확정 여부를 물을 차례. LB Tub Spare Cap 상세 카드는 요청자가 보류 (다시 읽을 곳: flow/4-revise-verify.md 절차 2 · 3 / 작업 기록 "질문 대기" · "변경 확인" · "검토 질의")
 
 ## 요청
 
@@ -188,17 +188,17 @@ started: 2026-12-17
 
 | 번호 (Q) | 질문 | 관련된 곳 (CID · 디스크립션 번호) | 논의 대상 | T · L 같음 | 풀린 날 · 어떻게 |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | Spare Cap Required Qty 표시 조건이 Inbound Trolley 도킹 · Batch 진행 조건(POL-INV-003 규칙 2)과 상관없이 반환 메시지만으로 정해지는지 (먼저 그림: 반환 메시지를 받으면 표시, 규칙 2 조건이 아닐 때는 다른 품목처럼 '-') | TI-IVT-04-T · LI-IVT-04-T #2-5 · #3-6 | DS-0014 | O | |
-| Q2 | Spare Cap 줄의 Remaining Qty 표기 (정책 없음. 먼저 그림: 기존 Buffer Cartridge Cap 줄처럼 빈칸) | TI-IVT-04-T · LI-IVT-04-T #2-4 · #3-5 | | O | |
-| Q3 | Spare Cap 줄의 Status (정책 없음. 먼저 그림: Required Qty가 있으면 다른 품목과 같은 재고 상태 규칙) | TI-IVT-04-T · LI-IVT-04-T #2-6 | | O | |
-| Q4 | Spare Cap 줄을 Reagents Type 필터 · Status Chip 건수에 넣는지 (먼저 그림: 그 Tub과 같은 Reagents Type, 건수에 넣음) | TI-IVT-04-T · LI-IVT-04-T #1 · #2-7 | | O | |
+| Q1 | Spare Cap Required Qty 표시 조건이 Inbound Trolley 도킹 · Batch 진행 조건(POL-INV-003 규칙 2)과 상관없이 반환 메시지만으로 정해지는지 (먼저 그림: 반환 메시지를 받으면 표시, 규칙 2 조건이 아닐 때는 다른 품목처럼 '-') | TI-IVT-04-T · LI-IVT-04-T #2-5 · #3-6 | DS-0014 | O | 2026-12-17 · 지금 그린 대로 (요청자 답) |
+| Q2 | Spare Cap 줄의 Remaining Qty 표기 (정책 없음. 먼저 그림: 기존 Buffer Cartridge Cap 줄처럼 빈칸) | TI-IVT-04-T · LI-IVT-04-T #2-4 · #3-5 | | O | 2026-12-17 · 지금 그린 대로 (요청자 답) |
+| Q3 | Spare Cap 줄의 Status (정책 없음. 먼저 그림: Required Qty가 있으면 다른 품목과 같은 재고 상태 규칙) | TI-IVT-04-T · LI-IVT-04-T #2-6 | | O | 2026-12-17 · 지금 그린 대로 (요청자 답) |
+| Q4 | Spare Cap 줄을 Reagents Type 필터 · Status Chip 건수에 넣는지 (먼저 그림: 그 Tub과 같은 Reagents Type, 건수에 넣음) | TI-IVT-04-T · LI-IVT-04-T #1 · #2-7 | | O | 2026-12-17 · 지금 그린 대로 (요청자 답) |
 
 ## 변경 확인
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Pretreatment Reagents · STARMag Universal Cartridge Kit 카드에 Tub Spare Cap 항목 없음 | LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub 바로 아래에 {Tub 이름} Spare Cap 줄 추가 (좌측 카드 · 우측 상세 카드) | 없음 → LB Tub (Prep) Spare Cap · PBS Tub Spare Cap · Saline Tub Spare Cap · LB Tub Spare Cap | TI-IVT-04-T · LI-IVT-04-T #2-3 · #3-1 | DS-0014 결정 (요청자 확인 4 · 5 · 6), POL-LOD-004 규칙 23 바꿈 (요청자 확인 7) | O | O | |
-| C2 | Required Qty 산출 방식에 Spare Cap 기준 없음 | Spare Cap Required Qty: Recap 후 반환 메시지를 받으면 쓴 개수만큼 표시 (1회 = 1 ea) | 없음 → {n} ea | TI-IVT-04-T · LI-IVT-04-T #2-5 · #3-6 | DS-0014 결정, POL-INV-003 규칙 9 더함 (요청자 확인 7) | O | O | |
+| C1 | Pretreatment Reagents · STARMag Universal Cartridge Kit 카드에 Tub Spare Cap 항목 없음 | LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub 바로 아래에 {Tub 이름} Spare Cap 줄 추가 (좌측 카드 · 우측 상세 카드) | 없음 → LB Tub (Prep) Spare Cap · PBS Tub Spare Cap · Saline Tub Spare Cap · LB Tub Spare Cap | TI-IVT-04-T · LI-IVT-04-T #2-3 · #3-1 | DS-0014 결정 (요청자 확인 4 · 5 · 6), POL-LOD-004 규칙 23 바꿈 (요청자 확인 7) | O | O | 맞음 (2026-12-17) |
+| C2 | Required Qty 산출 방식에 Spare Cap 기준 없음 | Spare Cap Required Qty: Recap 후 반환 메시지를 받으면 쓴 개수만큼 표시 (1회 = 1 ea) | 없음 → {n} ea | TI-IVT-04-T · LI-IVT-04-T #2-5 · #3-6 | DS-0014 결정, POL-INV-003 규칙 9 더함 (요청자 확인 7) | O | O | 맞음 (2026-12-17) |
 
 ## 검토 질의
 
