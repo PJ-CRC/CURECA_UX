@@ -410,7 +410,7 @@ MS 소모품 Trolley · STAT 리뉴얼 작업이야. 아래 기조를 지켜서 
 6. Socket 용도 바꾸기: PK/IC Socket → 검체용은 불가(새 Socket), 검체 Socket → PK/IC용은 소모품 연결이 있으면 불가 · 없으면 기존 Confirm. Standard Tube는 전용 Socket에 포장된 일회용이라 해당 없음. Tray · Trolley 전환은 운반 기물이라 다시 계산 · B 규칙으로.
 7. 도킹 · 진행 알림(차례가 아닌 Trolley, 연결 없는 Trolley, STAT 안내, Ready 아님, 교체 대상 바뀜)은 Alert가 아니라 Event로 한다. Event 문구는 고객이 장비 개발사와 정하므로 우리는 조건과 알릴 내용만 정한다. Run 조건(POL-SMP-007 규칙 2)은 바꾸지 않는다.
 8. 리셋 · 다시 계산 · 옮기기 모두 [Done] 때 반영한다(Confirm의 OK는 동의만 기록).
-9. STAT: STAT용 소모품 Trolley를 따로 구성하고(STAT PK/IC 포함), 지금 Trolley에 배정된 DWP가 끝나면 STAT을 먼저 한다(Ready면 STAT부터, 교체 대기 중이면 먼저 꽂은 Trolley로). STAT Run Start 뒤에는 회수 전까지 STAT Storage를 열 수 없다(MS_Alert_037).
+9. STAT: STAT용 소모품 Trolley를 따로 구성하고(STAT PK/IC 포함), 지금 Trolley에 배정된 DWP가 끝나면 STAT을 먼저 한다(장비가 대기 상태에서 함께 넣으면 STAT부터, 교체 대기 중이면 먼저 꽂은 Trolley로). STAT Run Start 뒤에는 회수 전까지 STAT Storage를 열 수 없다(MS_Alert_037).
 
 [말 · 표기]
 - 「묶음」이라고 쓰지 말고 「검체 Trolley 기준」으로 쓴다. 「Run 중인 검체 Trolley」 = 그 검체 Trolley로 [Run Start]한 뒤부터 검체가 모두 끝날 때까지.
