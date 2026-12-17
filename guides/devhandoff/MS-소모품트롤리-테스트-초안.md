@@ -99,7 +99,7 @@
   - 단, 소모품 Trolley 리셋할 경우, 하위에 구성된 PK/IC Tube와 Socket 그리고 PCR Box와 Socket 데이터 관계는 유지한다.
     - 어느 검체 Trolley 몫인지는 풀림. 다시 구성할 때 Socket을 스캔하면 새 몫으로 카운팅 (Tube · Box는 다시 스캔하지 않음)
 - 검체 Trolley Run 시작 후, 수정 불가
-- 검체 변경(옮기기 · slot · floor 교체)도 리셋 (사용자)
+- 검체 변경(옮기기 · slot · floor 교체, 같은 Trolley 안 층 이동 포함)도 리셋 (사용자)
 
 **정리**
 
@@ -135,7 +135,7 @@
 | R-2 | 검체 Trolley | 변경 | 구성 있는 검체 Trolley의 Tray를 다른 검체 Trolley로 옮김 | 리셋 (구성 있는 쪽 모두) |
 | R-3 | 검체 Trolley | 변경 | 구성 없는 검체 Trolley의 Tray를 구성 있는 쪽으로 옮겨 옴 | 리셋 (받는 쪽) |
 | R-4 | 검체 Trolley | 변경 | 구성 있는 검체 Trolley floor에 다른 Tray를 넣어 기존 Tray가 빠짐 | 리셋 (구성 있는 쪽 모두) |
-| R-5 | 검체 Trolley | 변경 | 같은 검체 Trolley 안에서 층만 옮김 | 확인 필요 Q-4 |
+| R-5 | 검체 Trolley | 변경 | 같은 검체 Trolley 안에서 층만 옮김 | 리셋 (사용자) |
 | R-6 | 검체 Trolley | 제거 | 구성 있는 검체 Trolley에서 Tray [Remove] | 리셋 |
 | R-7 | 검체 Tray · Trolley | 변경 | 구성 있는 검체 Tray · Trolley를 소모품용으로 바꿔 씀 | 불가 (확인 필요 Q-5) |
 | D-1 | STAT Storage | 추가 | 구성 있는 STAT Storage에 Socket을 넣음 | 리셋 (STAT용 소모품 Trolley) |
@@ -158,5 +158,4 @@
 | No | 질문 |
 |---|---|
 | Q-3 | 장비사: 검체가 줄 때 남는 소모품 Trolley의 DWP 배정이 유지되는지 (참고용, 리셋안에서는 영향 작음) |
-| Q-4 | 같은 검체 Trolley 안에서 층만 옮기는 것(R-5)도 리셋하는지. 개선안 4-0은 검체가 그대로라 계획 그대로로 봄 |
 | Q-5 | 용도 바꾸기(R-7)는 불가가 맞는지. 다른 변경은 모두 리셋으로 정함 |
