@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261216-114930",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-16T11:49:30+09:00",
+  "from": "2026-12-16T11:16:58+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "우리 지금 AI방 Common UX에 다른 파일의 라이브러리가 연결되어있는게 있는지 전체적으로 검토해보자",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 43
+  },
+  "calls": 43,
+  "input": 92,
+  "cacheWrite": 195088,
+  "cacheRead": 7027582,
+  "output": 79143,
+  "total": 7301905,
+  "usd": 4.5494
+}
