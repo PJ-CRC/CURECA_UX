@@ -137,6 +137,9 @@
   - [Done] 전에 메뉴를 벗어나면 아무것도 반영 안 됨
 - 리셋 범위: 소모품 Trolley에 적재된 것 모두(소모품 · PK/IC · PCR의 검체 Trolley 몫), 모든 차례, 차례와 Trolley Name 연결 삭제
   - PK/IC Tube ↔ Socket, PCR Box ↔ Socket 관계는 유지
+  - 앞 검체 Trolley가 쓰고 남은 품목(Returned 잔여)을 실어 구성한 소모품 Trolley도 똑같이 리셋. 다시 스캔하면 새 몫으로 카운팅 (사용자)
+- 동시 작업 없음: MS는 한 PC에서만 작업하므로, 소모품 Trolley 구성 도중 다른 곳에서 검체가 바뀌는 경우는 없음 (사용자)
+- 화면 문구에 「Reset」을 그대로 써도 됨 (Group Lots의 Reset과 같은 말, 사용자)
 - 용도 바꾸기(검체 Tray · Trolley를 소모품용으로)도 리셋. 그 안의 검체는 연결이 풀려 검체 Trolley에서 빠짐 (사용자)
 - 검체 Trolley에 Batch ID가 있으면(Run Start 뒤, 대기 중 · paused 포함) 수정 불가. STAT Storage는 STAT Run Start 뒤 투입된 검체가 모두 반환되기 전까지 열 수 없음
 - STAT Storage도 같은 규칙
