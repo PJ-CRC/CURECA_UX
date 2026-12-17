@@ -97,6 +97,7 @@
 
 - 검체 항목 추가 및 제거 시, 구성되어 있는 소모품 Trolley는 모두 리셋한다.
   - 단, 소모품 Trolley 리셋할 경우, 하위에 구성된 PK/IC Tube와 Socket 그리고 PCR Box와 Socket 데이터 관계는 유지한다.
+    - 어느 검체 Trolley 몫인지는 풀림. 다시 구성할 때 Socket을 스캔하면 새 몫으로 카운팅 (Tube · Box는 다시 스캔하지 않음)
 - 검체 Trolley Run 시작 후, 수정 불가
 
 **이전 정리 (위 결정과 맞춰 볼 것)**
