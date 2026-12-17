@@ -4,7 +4,7 @@
   "reqId": "R036",
   "reqType": "요청",
   "team": "cureca",
-  "at": "2026-12-17T14:35:17+09:00",
+  "at": "2026-12-17T14:36:35+09:00",
   "from": "2026-12-17T14:21:01+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -16,21 +16,22 @@
   "nodeId": "",
   "text": "인벤토리에 Tub spare cap 추가\nLB Tub (Prep) 아래는 LB Tub (Prep) spare cap 이렇게 각 종류별 아래에 위치해야 해\n시스템에서 spare cap 사용 후 recap하여 트롤리나 storage에 반환되면 L-IOS에 메세지를 주기로 해서 그때 required Qty에 표시될거야",
   "models": {
-    "claude-opus-5-5": 58
+    "claude-opus-5-5": 72,
+    "<synthetic>": 1
   },
-  "calls": 58,
-  "input": 116,
-  "cacheWrite": 305987,
-  "cacheRead": 10603904,
-  "output": 64333,
-  "total": 10974340,
-  "usd": 5.8558,
+  "calls": 73,
+  "input": 146,
+  "cacheWrite": 383888,
+  "cacheRead": 11653457,
+  "output": 68268,
+  "total": 12105759,
+  "usd": 6.7677,
   "status": "대기",
-  "workMin": 10.2,
+  "workMin": 11.2,
   "stats": {
-    "sessions": 1,
+    "sessions": 2,
     "sizeCloses": 0,
-    "limits": 0,
+    "limits": 1,
     "errors": 0
   }
 }
