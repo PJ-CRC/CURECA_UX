@@ -172,7 +172,7 @@
 | D-6 | STAT Storage | 모두 | STAT Run Start 뒤 STAT Storage를 열려 함 | 불가 (투입된 검체가 모두 반환되기 전까지) |
 | X-1 | 모든 carrier | 모두 | 검체 Trolley가 장비에서 running 중 | 수정 불가 (Batch ID 있음. In use · Returned 소모품 Trolley는 리셋 안 됨) |
 | X-2 | 모든 carrier | 모두 | Run Start를 눌렀지만 앞 작업 때문에 대기 중 | 수정 불가 (Batch ID 있음, 사용자) |
-| X-3 | 모든 carrier | 모두 | 장비에 장착됨, Run Start 전 (Batch ID 없음) | 수정 가능. 리셋 (사용자) |
+| X-3 | 모든 carrier | 모두 | 장비에 장착됨, Run Start 전 (Batch ID 없음) | 수정 가능. 리셋 (사용자). 그 뒤 [Run]을 누르면 LI-RUN-P로 막음 (5-3) |
 | X-4 | 모든 carrier | 모두 | Batch ID 있음 (Sample Storage paused로 빼낸 경우 포함) | 수정 불가 (사용자) |
 | N-1 | 모든 carrier | 모두 | 양쪽 모두 구성 없음 | 지금 동작 그대로 |
 
@@ -186,6 +186,8 @@
   - 사용자는 검체 항목을 선택해 소모품 Trolley 상태값으로 확인
 - Select 팝업에서 다시 고르면 새 계획으로 차례가 새로 생김 (괄호 없이 차례만)
 - 리셋 전에 실려 있던 Rack · Socket을 다시 스캔하면 새 차례 몫으로 카운팅
+- 장착한 채로 리셋된 뒤 [Run]을 누르면 Run 준비로 넘어가지 않고 LI-RUN-P에 문제 항목을 보여 줌 (POL-SMP-007 규칙 2 「도킹했는데 읽은 Consumable 데이터가 없음」. 「읽은 데이터」 = L-IOS에 구성된 데이터, 사용자 2026-12-17)
+  - 검사는 [Run]을 누르는 순간에 하므로 장착 뒤 리셋돼도 걸림. 버튼 비활성이 아니라 누르면 팝업으로 막음
 - 다시 구성하지 않은 옛 소모품 Trolley는 차례 연결이 없음 → 도킹하면 진행 불가 (Event)
 
 ### 5-4. 확인 필요
