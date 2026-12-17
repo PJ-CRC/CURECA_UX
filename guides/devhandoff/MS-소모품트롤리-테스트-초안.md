@@ -202,6 +202,8 @@
 | Q-9 | 현업: 한 번 리셋에 동의한 소모품 Trolley는 [Done] 전까지 다시 묻지 않아도 되는지 (사용자 안: 다시 묻지 않음) |
 | Q-11 | 현업 전달(제안): 나중에 Run Start 단계에서 소모품 Trolley 정보를 불러와 리셋 · 미구성 상태를 안내하면 좋겠음 |
 | Q-24 | 보류(확인): Run Start(= Batch ID 생성)를 선택한 뒤 그 검체 Trolley 또는 STAT은 수정할 수 없는데, View 기능이 필요한지. View 기능은 장착된 검체를 소화하기 위한 총 소모품/시약과 소모품 Trolley별 필요 소모품/시약 정보를 볼 수만 있음 (Trolley 선택 불가). STAT · 검체 Trolley 모두 해당 |
+| Q-33 | 확인: Tip을 Storage 안 버퍼 공간으로 옮기면 Storage 적재 칸에서 빠지는지(그 칸에 새 Tip을 넣을 수 있음), 아니면 다 쓰고 폐기될 때까지 그 칸을 쓰는 중으로 보는지 |
+| Q-34 | 확인: 바코드가 없는 품목(MM Tube, Sealing Film)은 「신규만」을 어떻게 지키는지 (막지 않음 / 다른 방법) |
 | Q-3 | 장비사: 검체가 줄 때 남는 소모품 Trolley의 DWP 배정이 유지되는지 (참고용, 리셋안에서는 영향 작음) |
 
 ## 6. STAT Storage (테스트)
@@ -250,5 +252,13 @@
 - 재장착 = 쓰고 돌아온(재사용) 항목을 다시 장착하는 것. 재장착할 수 있는 것은 MB Tube · Buffer Cartridge · PCR 시약 3가지뿐 (사용자)
 - 그 외 항목은 신규 소모품/시약만 장착할 수 있음 (사용자)
   - 이미 쓴 항목을 스캔하면 Alert로 막음 (사용자). 새 Alert가 필요할 수 있음, 문구 · 코드는 나중에
+  - 「이미 쓴 항목」 판단: 낱개 · Rack · 박스 바코드나 사용량으로 막음 (사용자)
+    - 바코드 단위는 품목 표 `glossary/consumables.csv` 「바코드 고유 코드 · 바코드 체계」를 따름. 예: Tip은 Rack 바코드(Part Number 6 + Lot Number 7 + Production Identifier 5), PCR Plate는 낱개(알파벳 1 + 숫자 6), DWP는 낱개(카탈로그 번호 8 + LOT 6 + 일련번호 5)
+    - 사용 이력: 로봇팔이 Storage에서 옮기기 시작하면 Out, 폐기하면 Usage History에 Unit + Barcode + Usage로 남음 (POL-INV-006 규칙 1 · 2)
+    - 바코드가 없는 품목(MM Tube, Sealing Film)은 바코드로 막을 수 없음 → 확인 필요 Q-34
+- 재장착 3가지의 조건
+  - MB Tube: 사용량으로 확인. 최대 사용 횟수 10회(품목 표), Decapping할 때마다 1회 셈(POL-INV-004 규칙 2), 넘으면 Instrument가 자동 폐기(규칙 3). 바코드는 씨젠이 부착해 관리(「UC96, MB01」, 품목 표 비고) (사용자)
+  - Buffer Cartridge Tub: Cap을 보충한 뒤 [Confirm]으로 기록, 최대 사용 횟수 10회 (POL-LOD-004 규칙 13 ~ 19, 품목 표)
+  - PCR 시약: 최대 사용 횟수 3회(구성품별 maxUsageCount), Expiration Date 확인 (POL-INV-004)
 - Tip: Storage 안의 버퍼 공간에 거치해 쓰다가 수량을 다 쓰면 장비가 자동으로 Waste Bin에 폐기 (사용자)
   - 사용자에게 따로 알리지 않음 (사용자)
