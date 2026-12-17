@@ -3,7 +3,7 @@
   "kind": "request",
   "team": "cureca",
   "status": "완료",
-  "at": "2026-12-17T15:11:30+09:00",
+  "at": "2026-12-17T15:23:22+09:00",
   "createdAt": "2026-12-17T14:21:00+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "인벤토리에 Tub spare cap 추가\nLB Tub (Prep) 아래는 LB Tub (Prep) spare cap 이렇게 각 종류별 아래에 위치해야 해\n시스템에서 spare cap 사용 후 recap하여 트롤리나 storage에 반환되면 L-IOS에 메세지를 주기로 해서 그때 required Qty에 표시될거야",
-  "note": "Inventory Reagents Tab에 Tub Spare Cap 항목을 더하고 Required Qty 표시 기준을 정해 완료했습니다 (케이스 1 · v2.1.18, 작업 기록 20261217-최고관리자-inventory-spare-cap 끝남).\n\n**[한 일]**\n- TI-IVT-04-T · LI-IVT-04-T (2-3): LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub 바로 아래 Spare Cap 항목 추가\n- 같은 화면 (3-1): Tub Spare Cap 상세 카드 추가 (Location은 그 Tub과 같음)\n- 같은 화면 (2-5) · (3-6): Spare Cap Required Qty는 Recap 후 반환 메시지를 받으면 쓴 개수만큼 (1회 = 1 ea)\n- asis 페이지 같은 화면에도 그림 (요청자 확인 3), 복제본은 asis · tobe 모두 지움\n\n**[문서 반영]**\n- 정책서: POL-LOD-004 규칙 23 바꿈 · cids 더함, POL-INV-003 규칙 9 더함, modules/consumable-storage 6 맞춤\n- 논의 대상: DS-0014 종료\n- 언어셋: LID-IVT-161 ~ 164 (Spare Cap 이름 4개, 미번역 품목 이름) 추가, LID-IVT-130 {n} ea에 CID 더함\n- 화면 변경 이력: 2.1.18 한 줄\n- IA · 반영 대기 · User Type · Alert 카탈로그: 해당 없음\n\n**[확인 필요]**\n- LB Tub Spare Cap 상세 카드에 더 넣을 것은 요청자가 보류함 - 필요하면 새 요청으로\n\n규칙 점검: 다르게 한 것 - asis · tobe 두 페이지에 그림 (요청자 확인 3 · 8 · 9)\n작업 기준: basis 2026-12-17 15:05 · 작업규칙 CURECA 작업규칙 @2026-11-25 20:02 · 정책서 CURECA 정책서 @2026-12-15 18:20 · UX가이드 Common UX (common-ux/comm-index.md) · 기준데이터 기준데이터 @2026-12-17 14:34 · 화면 정의서 화면 정의서 @2026-12-17 14:37",
+  "note": "Inventory Reagents Tab에 Tub Spare Cap 항목을 더하고 Required Qty 표시 기준을 정해 완료했습니다 (케이스 1 · v2.1.18, 작업 기록 20261217-최고관리자-inventory-spare-cap 끝남).\n\n**[한 일]**\n- TI-IVT-04-T · LI-IVT-04-T (2-3): LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub 바로 아래 Spare Cap 항목 추가\n- 같은 화면 (3-1): Tub Spare Cap 상세 카드 추가 (Location은 그 Tub과 같음)\n- 같은 화면 (2-5) · (3-6): Spare Cap Required Qty는 Recap 후 반환 메시지를 받으면 쓴 개수만큼 (1회 = 1 ea)\n- asis 페이지 같은 화면에도 그림 (요청자 확인 3), 복제본은 asis · tobe 모두 지움\n\n**[문서 반영]**\n- 정책서: POL-LOD-004 규칙 23 바꿈 · cids 더함, POL-INV-003 규칙 9 더함, modules/consumable-storage 6 맞춤\n- 논의 대상: DS-0014 종료\n- 언어셋: LID-IVT-161 ~ 164 (Spare Cap 이름 4개, 미번역 품목 이름) 추가, LID-IVT-130 {n} ea에 CID 더함\n- 화면 변경 이력: 2.1.18 한 줄\n- IA · 반영 대기 · User Type · Alert 카탈로그: 해당 없음\n\n\n규칙 점검: 다르게 한 것 - asis · tobe 두 페이지에 그림 (요청자 확인 3 · 8 · 9)\n작업 기준: basis 2026-12-17 15:05 · 작업규칙 CURECA 작업규칙 @2026-11-25 20:02 · 정책서 CURECA 정책서 @2026-12-15 18:20 · UX가이드 Common UX (common-ux/comm-index.md) · 기준데이터 기준데이터 @2026-12-17 14:34 · 화면 정의서 화면 정의서 @2026-12-17 14:37",
   "shot": "shots/brex-06_R036.jpg",
   "shots": [
     {

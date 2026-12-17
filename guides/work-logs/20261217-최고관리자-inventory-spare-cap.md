@@ -29,7 +29,7 @@ started: 2026-12-17
 | 4. 수정 · 확인 | 2026-12-17 | 통과 (2026-12-17) | UX 확정 (2026-12-17) · 내부 검토 반영 (요청자가 Workbench R036에서 확정, 고객 UX 검토 질의 없음) · UI 확정 (2026-12-17, 고객 UI 검토에서 바뀐 것 없음) · 복제본 지움 (asis · tobe) |
 | 5. 완료 | 2026-12-17 | 통과 (2026-12-17) | 반영 · 정책 POL-LOD-004 규칙 23 · POL-INV-003 규칙 9 · 언어셋 LID-IVT-161 ~ 164 추가 · 화면 변경 이력 2.1.18 |
 
-이어서 작업할 곳: 5단계 · 끝남 (2026-12-17). LB Tub Spare Cap 상세 카드는 요청자가 보류 (새 요청으로)
+이어서 작업할 곳: 5단계 · 끝남 (2026-12-17)
 
 ## 요청
 
@@ -181,7 +181,7 @@ started: 2026-12-17
 - 규칙에 없어 판단한 곳: Spare Cap 우측 상세는 다른 품목처럼 개별 카드로 두고 Location은 그 Tub과 같게, Capacity 없음, [Item Details]는 두지 않음 (Cap은 Barcode가 없어 Item details(Barcode 단위, POL-INV-004 규칙 7)에 보여 줄 것이 없음). 4단계에서 사용자 확인 목록과 함께 보여 줌
 - asis 그림 (2026-12-17, 규칙에 없어 판단한 곳): 우측 상세는 asis 화면이 Pretreatment Reagents 카드만 보여 주므로 LB Tub (Prep) · PBS Tub · Saline Tub Spare Cap 카드 3개만 더함(LB Tub Spare Cap 상세는 이 화면에 나오지 않음). Spare Cap 카드 Required Qty는 Location 첫 줄에 수량, 둘째 줄 '-' (Location별 수량 근거 없음), Capacity · Remaining Qty 빈칸. 좌측 Status 아이콘은 Buffer Cartridge Cap 줄 그대로(Q3). 옛 원본 패널의 직전 빨간 글(T · L 각 4곳)은 검정으로 되돌림. 2-3 번호 표시는 줄을 더해 밀린 만큼(153px) 내림
 - tobe 그림 (2026-12-17): 좌측 카드는 Common UX Card/Table 컴포넌트라 Item 변형을 늘려(Pretreatment 7 → 10, Universal Cartridge Kit 5 → 6) 줄을 넣고 기존 줄 값 · Status는 그대로 옮김. 우측 카드 · 패널 줄 · 라벨은 asis와 같음. Spare Cap 카드 Required Qty 칸이 좁아지지 않게 너비 123 고정. 패널이 길어져 기획 프레임 높이를 패널에 맞춤(T 3046 → 3166, L 3070 → 3190), 2-7 번호 표시 90px 내림. tobe에는 2-7 Reagents Type 번호가 있어 Q4 라벨을 1 · 2-7 두 곳에 둠(asis는 2-7 없음). 직전 버전 빨간 글(T · L 각 69곳, 코드 없음)은 검정으로 되돌림. L 원본에 남아 있던 끝난 작업(20261130-최고관리자-inventory)의 풀린 Q1 라벨 2개와 빈 사용자 확인 목록 틀을 지움(이번 Q1과 번호가 겹침, 복제본에는 남음)
-- LB Tub Spare Cap 상세 카드: 요청자가 「일단 보류」 (2026-12-17) - 화면에 Universal Cartridge Kit 상세가 펼쳐져 있지 않아 지금은 그리지 않음
+- LB Tub Spare Cap 상세 카드: 그리지 않음 - Universal Cartridge Kit 카드를 고른 상태는 다른 케이스라 이번 화면에 없음 (2026-12-17, 요청자 확인)
 - 그리는 곳: 공통 4-5는 「그리는 곳은 {메뉴}_tobe 하나」이나 요청자 확인 3 · 8 답(두 페이지 모두, asis 먼저)대로 함
 
 ## 질문 대기
