@@ -99,10 +99,10 @@
   - 단, 소모품 Trolley 리셋할 경우, 하위에 구성된 PK/IC Tube와 Socket 그리고 PCR Box와 Socket 데이터 관계는 유지한다.
     - 어느 검체 Trolley 몫인지는 풀림. 다시 구성할 때 Socket을 스캔하면 새 몫으로 카운팅 (Tube · Box는 다시 스캔하지 않음)
 - 검체 Trolley Run 시작 후, 수정 불가
-  - 장비에 장착되어 running 중인 검체 Trolley는 수정을 막는 정책이 먼저 (사용자)
-  - Run Start를 눌렀어도 앞 작업 때문에 대기 중이면 수정 가능 (사용자)
+  - **보류 (Q-8, 현업 확인 예정)**: 장비에 장착되어 running 중인 검체 Trolley는 수정을 막는 정책이 먼저 (사용자)
+  - **보류 (Q-8)**: Run Start를 눌렀어도 앞 작업 때문에 대기 중이면 수정 가능 (사용자)
 - 검체 변경(옮기기 · slot · floor 교체, 같은 Trolley 안 층 이동 포함)도 리셋 (사용자)
-- 리셋되는 조건: 아래 둘을 모두 만족할 때 (사용자)
+- 리셋되는 조건: 아래 둘을 모두 만족할 때 (사용자. 조건 1은 **보류 Q-8**)
   - 조건 1. 검체 Trolley가 Run Start 전이거나, Run Start를 눌렀지만 앞 작업 때문에 대기 중
   - 조건 2. 소모품 Trolley 상태가 Ready 또는 Loading
   - In use · Returned 소모품 Trolley는 리셋하지 않음. 그 검체 Trolley가 running 중이라 수정 자체가 막히기 때문
@@ -119,8 +119,11 @@
   - 진행 전에 미리 안내: 연결된 소모품 Trolley가 있어 수정하면 리셋됨, 그래도 진행할지 물음
     - 수정할 때마다 안내 (스캔 · [Remove]마다, 사용자)
     - 옮기기: 장착 화면에서 **옮길 검체 항목을 스캔할 때** 안내. Tube면 Tube, Socket이면 Socket, Tray면 Tray, Trolley면 Trolley를 스캔할 때 (사용자)
-      - Case 1. 구성 있는 검체 항목 → 구성 없는 carrier: 옮기기 전 검체의 소모품 Trolley를 리셋할지 물음
-      - Case 2. 구성 있는 검체 항목 → 구성 있는 carrier: 옮기기 전 검체의 소모품 Trolley와 받는 쪽 소모품 Trolley를 모두 리셋할지 물음
+      - Case 1. 구성 있는 검체 항목 → 구성 없는 carrier: 옮기기 전 검체에 구성된 소모품 Trolley를 리셋할지 물음
+      - Case 2. 구성 있는 검체 항목 → 구성 있는 carrier: 옮기기 전 검체에 구성된 소모품 Trolley와 받는 쪽 carrier에 구성된 소모품 Trolley를 모두 리셋할지 물음 (검체 Trolley가 리셋되는 것이 아님)
+    - 추가 · 제거: 대상에 연결된 소모품 Trolley가 리셋되는지 모두 물음 (사용자)
+      - 한쪽만 구성 있으면 그쪽 소모품 Trolley 리셋을, 양쪽 모두 구성 있으면 양쪽 소모품 Trolley 리셋을 물음
+      - 구성 없는 항목을 구성 있는 carrier로 넣는 경우(S-3 · T-3 · R-3), 새 항목 추가(S-1 · T-1 · R-1)도 같음
     - 취소하면 기존과 같음: 스캔 취소, 현재 화면 유지 (사용자)
     - [Done] 뒤 결과 안내가 필요한지는 팝업 문구를 보고 정함 (사용자)
   - 동의하면 진행하고, [Done]을 누를 때 리셋 반영
@@ -128,7 +131,7 @@
 - 리셋 범위: 소모품 Trolley에 적재된 것 모두(소모품 · PK/IC · PCR의 검체 Trolley 몫), 모든 차례, 차례와 Trolley Name 연결 삭제
   - PK/IC Tube ↔ Socket, PCR Box ↔ Socket 관계는 유지
 - 용도 바꾸기(검체 Tray · Trolley를 소모품용으로)도 리셋. 그 안의 검체는 연결이 풀려 검체 Trolley에서 빠짐 (사용자)
-- 검체 Trolley가 running 중이면 수정 불가 (대기 중이면 가능). STAT Storage는 STAT Run Start 뒤 투입된 검체가 모두 반환되기 전까지 열 수 없음
+- **보류 (Q-8)**: 검체 Trolley가 running 중이면 수정 불가 (대기 중이면 가능). STAT Storage는 STAT Run Start 뒤 투입된 검체가 모두 반환되기 전까지 열 수 없음
 - STAT Storage도 같은 규칙
 - Run Start는 검체 Trolley와 소모품 Trolley를 함께 넣어야 누를 수 있음. 이전 검체 Trolley와 지금 검체의 소모품 Trolley처럼 짝이 맞지 않게 넣으면 Event 알림 (사용자)
   - 리셋된 검체 Trolley의 옛 소모품 Trolley를 넣어도 짝이 맞지 않으므로 Event 알림
@@ -161,8 +164,8 @@
 | D-4 | STAT Storage | 변경 | STAT Storage의 Socket을 검체 Tray로 옮김 | 리셋 (구성 있는 쪽 모두) |
 | D-5 | STAT Storage | 제거 | 구성 있는 STAT Storage에서 Socket [Remove] | 리셋 (STAT용 소모품 Trolley) |
 | D-6 | STAT Storage | 모두 | STAT Run Start 뒤 STAT Storage를 열려 함 | 불가 (투입된 검체가 모두 반환되기 전까지) |
-| X-1 | 모든 carrier | 모두 | 검체 Trolley가 장비에서 running 중 | 수정 불가 (In use · Returned 소모품 Trolley는 리셋 안 됨) |
-| X-2 | 모든 carrier | 모두 | Run Start를 눌렀지만 앞 작업 때문에 대기 중 | 수정 가능. Ready · Loading 소모품 Trolley 리셋 |
+| X-1 | 모든 carrier | 모두 | 검체 Trolley가 장비에서 running 중 | **보류 (Q-8)**. 안: 수정 불가 (In use · Returned 소모품 Trolley는 리셋 안 됨) |
+| X-2 | 모든 carrier | 모두 | Run Start를 눌렀지만 앞 작업 때문에 대기 중 | **보류 (Q-8)**. 안: 수정 가능. Ready · Loading 소모품 Trolley 리셋 |
 | N-1 | 모든 carrier | 모두 | 양쪽 모두 구성 없음 | 지금 동작 그대로 |
 
 ### 5-3. 리셋 뒤
@@ -175,5 +178,5 @@
 
 | No | 질문 |
 |---|---|
-| Q-7 | 구성 없는 검체 항목을 구성 있는 carrier로 옮길 때(S-3 · T-3 · R-3), 새 Tube · Socket · Tray를 추가할 때 안내를 언제 띄우는지 (넣는 항목 스캔 때로 같은지) |
+| Q-8 | 현업: 장비에서 running 중인 검체 Trolley는 수정 불가로 막는지, Run Start 뒤 대기 중이면 수정 가능한지 (X-1 · X-2, 리셋 조건 1) |
 | Q-3 | 장비사: 검체가 줄 때 남는 소모품 Trolley의 DWP 배정이 유지되는지 (참고용, 리셋안에서는 영향 작음) |
