@@ -2,8 +2,8 @@
   "id": "brex-06_R036",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-17T14:48:36+09:00",
+  "status": "보류",
+  "at": "2026-12-17T14:57:57+09:00",
   "createdAt": "2026-12-17T14:21:00+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -18,13 +18,144 @@
   "type": "요청",
   "layout": "",
   "text": "인벤토리에 Tub spare cap 추가\nLB Tub (Prep) 아래는 LB Tub (Prep) spare cap 이렇게 각 종류별 아래에 위치해야 해\n시스템에서 spare cap 사용 후 recap하여 트롤리나 storage에 반환되면 L-IOS에 메세지를 주기로 해서 그때 required Qty에 표시될거야",
-  "note": "케이스 1 · 3단계 - 작업 페이지 tobe 확인, tobe 화면 그리기 시작\n\n작업 기준: basis 2026-12-17 14:24 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens))",
+  "note": "케이스 1 · 4단계 · 20261217-최고관리자-inventory-spare-cap - asis · tobe 두 페이지의 TI-IVT-04-T · LI-IVT-04-T에 Tub Spare Cap을 다 그렸습니다(3단계 기계 검사 통과). 사용자 확인 목록(질문 대기 4 · 변경 확인 2)에 답해 주세요.\n\n**한 일 (tobe)**\n- 좌측 카드: Card/Table 줄 수를 늘려 LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub 아래에 Spare Cap 줄 4개 (1 ea · 2 ea · 1 ea · 1 ea)\n- 우측 상세: LB Tub (Prep) · PBS Tub · Saline Tub Spare Cap 카드 3개\n- 패널 2-3 · 2-5 · 3-6 빨간 줄, 직전 버전 빨간 글은 검정으로 되돌림. 패널이 길어져 프레임 높이를 패널에 맞춤\n- L 원본에 남아 있던 끝난 작업(20261130 Inventory)의 풀린 Q1 라벨 2개와 빈 목록 틀을 지움 (이번 Q1과 번호가 겹침, 복제본에는 남음)\n- LB Tub Spare Cap 상세 카드는 말씀대로 보류\n\n규칙 점검: 다르게 한 것 — 작업규칙은 tobe 페이지 하나에 그리지만 요청자 확인 3 · 8 · 9 답대로 asis · tobe 두 페이지에 그림 / 화면 나눠 그리기 안 함 - 화면 2개\n\n작업 기준: basis 2026-12-17 14:24 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens))\n\n**[답해 주실 것]**\nQ1 TI · LI-IVT-04-T #2-5 · #3-6 - Spare Cap Required Qty를 Trolley 도킹 · Batch 진행 조건과 상관없이 반환 메시지만으로 표시할지\n  - 반환 메시지만으로 표시 (지금 그린 대로) (추천, DS-0014 결정 · POL-INV-003 규칙 9가 반환 메시지를 기준으로 함)\n  - 다른 품목처럼 도킹 · Batch 조건일 때만 표시\n      고르면: 2-5 · 3-6 노출 조건에 Spare Cap도 같은 조건을 적습니다.\n  근거: DS-0014\nQ2 TI · LI-IVT-04-T #2-4 · #3-5 - Spare Cap 줄 · 카드의 Remaining Qty 표기\n  - 빈칸 (지금 그린 대로) (추천, 기존 Buffer Cartridge Cap 줄이 빈칸)\n  - '-'로 표기\n      고르면: Remaining Qty 칸에 '-'를 넣습니다.\nQ3 TI · LI-IVT-04-T #2-6 - Spare Cap 줄의 Status\n  - 다른 품목과 같은 재고 상태 규칙 (지금 그린 대로) (추천, 정책이 없어 기존 규칙을 따름)\n  - Status 표시 안 함\n      고르면: Spare Cap 줄의 Status 아이콘을 숨깁니다.\nQ4 TI · LI-IVT-04-T #1 · #2-7 - Spare Cap 줄을 Reagents Type 필터 · Status Chip 건수에 넣을지\n  - 그 Tub과 같은 Reagents Type, 건수에 넣음 (지금 그린 대로) (추천, Tub에 딸린 항목)\n  - 건수에서 뺌\n      고르면: 1 · 2-7 디스크립션에 Spare Cap은 건수에서 뺀다고 적습니다.\nQ5 TI · LI-IVT-04-T #2-3 · #3-1 - 각 Tub 바로 아래 「{Tub 이름} Spare Cap」 항목 · 상세 카드 추가 (DS-0014 결정)\n  - 맞음 (추천, 요건대로 그림)\n  - 되돌림\n      고르면: 기존 화면대로 되돌립니다.\nQ6 TI · LI-IVT-04-T #2-5 · #3-6 - Spare Cap Required Qty 산출 기준 추가 (Recap 후 반환 메시지를 받으면 쓴 개수만큼, 1회 = 1 ea, POL-INV-003 규칙 9)\n  - 맞음 (추천, 요건대로 그림)\n  - 되돌림\n      고르면: 기존 화면대로 되돌립니다.",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "3926:2",
+      "name": "TI-IVT-04-T"
+    },
+    {
+      "nodeId": "4122:4828",
+      "name": "LI-IVT-04-T"
+    },
+    {
+      "nodeId": "3543:383847",
+      "name": "TI-IVT-04-T (asis)"
+    },
+    {
+      "nodeId": "3543:362694",
+      "name": "LI-IVT-04-T (asis)"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "free": true,
+    "items": [
+      {
+        "no": "Q1",
+        "q": "TI · LI-IVT-04-T #2-5 · #3-6 - Spare Cap Required Qty를 Trolley 도킹 · Batch 진행 조건과 상관없이 반환 메시지만으로 표시할지",
+        "options": [
+          {
+            "t": "반환 메시지만으로 표시 (지금 그린 대로)",
+            "rec": true,
+            "why": "DS-0014 결정 · POL-INV-003 규칙 9가 반환 메시지를 기준으로 함",
+            "then": ""
+          },
+          {
+            "t": "다른 품목처럼 도킹 · Batch 조건일 때만 표시",
+            "rec": false,
+            "why": "",
+            "then": "2-5 · 3-6 노출 조건에 Spare Cap도 같은 조건을 적습니다."
+          }
+        ],
+        "basis": "DS-0014"
+      },
+      {
+        "no": "Q2",
+        "q": "TI · LI-IVT-04-T #2-4 · #3-5 - Spare Cap 줄 · 카드의 Remaining Qty 표기",
+        "options": [
+          {
+            "t": "빈칸 (지금 그린 대로)",
+            "rec": true,
+            "why": "기존 Buffer Cartridge Cap 줄이 빈칸",
+            "then": ""
+          },
+          {
+            "t": "'-'로 표기",
+            "rec": false,
+            "why": "",
+            "then": "Remaining Qty 칸에 '-'를 넣습니다."
+          }
+        ]
+      },
+      {
+        "no": "Q3",
+        "q": "TI · LI-IVT-04-T #2-6 - Spare Cap 줄의 Status",
+        "options": [
+          {
+            "t": "다른 품목과 같은 재고 상태 규칙 (지금 그린 대로)",
+            "rec": true,
+            "why": "정책이 없어 기존 규칙을 따름",
+            "then": ""
+          },
+          {
+            "t": "Status 표시 안 함",
+            "rec": false,
+            "why": "",
+            "then": "Spare Cap 줄의 Status 아이콘을 숨깁니다."
+          }
+        ]
+      },
+      {
+        "no": "Q4",
+        "q": "TI · LI-IVT-04-T #1 · #2-7 - Spare Cap 줄을 Reagents Type 필터 · Status Chip 건수에 넣을지",
+        "options": [
+          {
+            "t": "그 Tub과 같은 Reagents Type, 건수에 넣음 (지금 그린 대로)",
+            "rec": true,
+            "why": "Tub에 딸린 항목",
+            "then": ""
+          },
+          {
+            "t": "건수에서 뺌",
+            "rec": false,
+            "why": "",
+            "then": "1 · 2-7 디스크립션에 Spare Cap은 건수에서 뺀다고 적습니다."
+          }
+        ]
+      },
+      {
+        "no": "Q5",
+        "q": "TI · LI-IVT-04-T #2-3 · #3-1 - 각 Tub 바로 아래 「{Tub 이름} Spare Cap」 항목 · 상세 카드 추가 (DS-0014 결정)",
+        "options": [
+          {
+            "t": "맞음",
+            "rec": true,
+            "why": "요건대로 그림",
+            "then": ""
+          },
+          {
+            "t": "되돌림",
+            "rec": false,
+            "why": "",
+            "then": "기존 화면대로 되돌립니다."
+          }
+        ]
+      },
+      {
+        "no": "Q6",
+        "q": "TI · LI-IVT-04-T #2-5 · #3-6 - Spare Cap Required Qty 산출 기준 추가 (Recap 후 반환 메시지를 받으면 쓴 개수만큼, 1회 = 1 ea, POL-INV-003 규칙 9)",
+        "options": [
+          {
+            "t": "맞음",
+            "rec": true,
+            "why": "요건대로 그림",
+            "then": ""
+          },
+          {
+            "t": "되돌림",
+            "rec": false,
+            "why": "",
+            "then": "기존 화면대로 되돌립니다."
+          }
+        ]
+      }
+    ],
+    "q": "Q1 ~ Q6에 답해 주세요"
+  },
   "replies": [
     {
       "at": "2026-12-17T14:28:55+09:00",
