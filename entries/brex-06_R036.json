@@ -2,8 +2,8 @@
   "id": "brex-06_R036",
   "kind": "request",
   "team": "cureca",
-  "status": "보류",
-  "at": "2026-12-17T14:32:37+09:00",
+  "status": "진행 중",
+  "at": "2026-12-17T14:33:29+09:00",
   "createdAt": "2026-12-17T14:21:00+09:00",
   "by": "최고관리자",
   "doneBy": "Claude",
@@ -18,70 +18,25 @@
   "type": "요청",
   "layout": "",
   "text": "인벤토리에 Tub spare cap 추가\nLB Tub (Prep) 아래는 LB Tub (Prep) spare cap 이렇게 각 종류별 아래에 위치해야 해\n시스템에서 spare cap 사용 후 recap하여 트롤리나 storage에 반환되면 L-IOS에 메세지를 주기로 해서 그때 required Qty에 표시될거야",
-  "note": "케이스 1 · 2단계 · 20261217-최고관리자-inventory-spare-cap - 1단계 답을 반영하고 근거 · 정책을 대조했습니다. 위 질문 2개에 답해 주시면 3단계(그리기)로 넘어갑니다.\n\n**[1단계 답 반영]**\n- Overview 탭은 넣지 않음, Reagents 탭 T-IOS · L-IOS만 고침\n- 논의 대상 DS-0014를 오늘 날짜로 「결정」으로 바꿈 (결정 문장: Trolley 재사용 Tub 4종 바로 아래 `{Tub 이름} Spare Cap`, Recap 후 반환 메시지를 받으면 Required Qty 표시, Buffer Cartridge Cap은 그대로)\n- 용어집에 Spare Cap을 더함 (화면 라벨 `{Tub 이름} Spare Cap`)\n\n**[대조 결과]**\n- 정책을 바꿔야 함: POL-LOD-004 규칙 23 「Prep Tub의 Cap은 Inventory 관리 항목으로 두지 않음」이 요청과 반대 → Q7\n- 정책에 없음: Spare Cap Required Qty 표시 기준 → POL-INV-003 규칙 9로 더함 (Q7)\n- 수량 단위는 `{n} ea` (12-07 고객 답 「1회 사용하면 1 ea」)\n\n**[영향 화면]** 2단계에서 더한 것 없음\n\n규칙 점검: 2단계 절차 1 ~ 5 지킴, 절차 6 질문 보냄 (마침 점검은 답을 받은 뒤)\n작업 기준: basis 2026-12-17 14:24 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)\n\n**[답해 주실 것]**\nQ7 Spare Cap 결정에 맞춰 정책서 두 곳을 아래처럼 바꿀까요?\n\n| 정책 | 지금 | 바뀐 뒤 |\n| --- | --- | --- |\n| Cold Storage PCR Socket, Sealer Film, Cap 보충 (규칙 23) | Prep Tub의 Cap은 Inventory 관리 항목으로 두지 않음 | Trolley로 입고하는 재사용 Tub(LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub)의 여분의 Cap은 Inventory Reagents 탭에서 그 Tub 바로 아래 「{Tub 이름} Spare Cap」 항목으로 보여 줌. Buffer Cartridge Cap은 그대로 |\n| Required Qty와 재고 상태 (규칙 9 새로) | 없음 | Spare Cap의 Required Qty는 Instrument가 Spare Cap을 쓴 뒤 Recap해 Tub를 Trolley · Storage로 반환하고 L-IOS에 메시지를 보낸 때 보여 줌. 한 번 쓰면 1 ea |\n\n  - 이대로 결정 (완료 때 정책서에 반영) (추천, Q4에서 결정한 DS-0014 내용을 그대로 옮긴 문장)\n      고르면: 화면은 바뀐 문장대로 그리고, 완료 때 정책서 두 곳과 적용 화면 목록을 고칩니다.\n  - 논의 중으로 둠 (지금 문장 그대로)\n      고르면: 정책서는 그대로 두고 화면의 Spare Cap 줄에 질문 대기 라벨을 붙여 그립니다.\n  근거: POL-LOD-004 규칙 23 · cids, POL-INV-003 규칙 9, DS-0014\nQ8 두 페이지에 그리는 순서를 어떻게 할까요?\n  - asis 먼저 그림 → 다 그리면 작업 페이지를 tobe로 바꿔 줌 (추천, 지금 작업 페이지로 바로 시작할 수 있음)\n      고르면: asis 화면(T · L)에 먼저 그리고 「보류」로 알리면, 작업 페이지를 tobe로 바꿔 주신 뒤 tobe에 그립니다.\n  - tobe 먼저 그림 (지금 작업 페이지를 tobe로 바꿔 둠)\n      고르면: 작업 페이지를 Inventory_tobe(작업중) - 대조완료로 바꿔 두시면 tobe부터 그리고, 다 그린 뒤 asis로 다시 바꿔 달라고 알립니다.\n  - tobe만 그림 (작업 페이지를 tobe로 바꿔 둠)\n      고르면: asis는 그대로 두고 tobe 화면만 고칩니다.\n  Q3 답대로 Inventory_tobe(작업중) - 대조완료와 Inventory_asis(작업중) 두 페이지 모두 고칩니다. Claude는 Workbench 작업 페이지 하나만 고칠 수 있고, 지금 작업 페이지는 Inventory_asis(작업중)입니다.\n  근거: TI-IVT-04-T · LI-IVT-04-T (tobe 3903:7491 · 4122:4827, asis 3543:383580 · 3543:362427 등)",
+  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중\n\n작업 기준: basis 2026-12-17 14:24 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "free": true,
-    "items": [
-      {
-        "no": "Q7",
-        "q": "Spare Cap 결정에 맞춰 정책서 두 곳을 아래처럼 바꿀까요?",
-        "table": "| 정책 | 지금 | 바뀐 뒤 |\n| --- | --- | --- |\n| Cold Storage PCR Socket, Sealer Film, Cap 보충 (규칙 23) | Prep Tub의 Cap은 Inventory 관리 항목으로 두지 않음 | Trolley로 입고하는 재사용 Tub(LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub)의 여분의 Cap은 Inventory Reagents 탭에서 그 Tub 바로 아래 「{Tub 이름} Spare Cap」 항목으로 보여 줌. Buffer Cartridge Cap은 그대로 |\n| Required Qty와 재고 상태 (규칙 9 새로) | 없음 | Spare Cap의 Required Qty는 Instrument가 Spare Cap을 쓴 뒤 Recap해 Tub를 Trolley · Storage로 반환하고 L-IOS에 메시지를 보낸 때 보여 줌. 한 번 쓰면 1 ea |",
-        "options": [
-          {
-            "t": "이대로 결정 (완료 때 정책서에 반영)",
-            "rec": true,
-            "why": "Q4에서 결정한 DS-0014 내용을 그대로 옮긴 문장",
-            "then": "화면은 바뀐 문장대로 그리고, 완료 때 정책서 두 곳과 적용 화면 목록을 고칩니다."
-          },
-          {
-            "t": "논의 중으로 둠 (지금 문장 그대로)",
-            "rec": false,
-            "why": "",
-            "then": "정책서는 그대로 두고 화면의 Spare Cap 줄에 질문 대기 라벨을 붙여 그립니다."
-          }
-        ],
-        "basis": "POL-LOD-004 규칙 23 · cids, POL-INV-003 규칙 9, DS-0014"
-      },
-      {
-        "no": "Q8",
-        "q": "두 페이지에 그리는 순서를 어떻게 할까요?",
-        "options": [
-          {
-            "t": "asis 먼저 그림 → 다 그리면 작업 페이지를 tobe로 바꿔 줌",
-            "rec": true,
-            "why": "지금 작업 페이지로 바로 시작할 수 있음",
-            "then": "asis 화면(T · L)에 먼저 그리고 「보류」로 알리면, 작업 페이지를 tobe로 바꿔 주신 뒤 tobe에 그립니다."
-          },
-          {
-            "t": "tobe 먼저 그림 (지금 작업 페이지를 tobe로 바꿔 둠)",
-            "rec": false,
-            "why": "",
-            "then": "작업 페이지를 Inventory_tobe(작업중) - 대조완료로 바꿔 두시면 tobe부터 그리고, 다 그린 뒤 asis로 다시 바꿔 달라고 알립니다."
-          },
-          {
-            "t": "tobe만 그림 (작업 페이지를 tobe로 바꿔 둠)",
-            "rec": false,
-            "why": "",
-            "then": "asis는 그대로 두고 tobe 화면만 고칩니다."
-          }
-        ],
-        "note": "Q3 답대로 Inventory_tobe(작업중) - 대조완료와 Inventory_asis(작업중) 두 페이지 모두 고칩니다. Claude는 Workbench 작업 페이지 하나만 고칠 수 있고, 지금 작업 페이지는 Inventory_asis(작업중)입니다.",
-        "basis": "TI-IVT-04-T · LI-IVT-04-T (tobe 3903:7491 · 4122:4827, asis 3543:383580 · 3543:362427 등)"
-      }
-    ],
-    "q": "Q7 ~ Q8에 답해 주세요"
-  },
+  "ask": null,
   "replies": [
     {
       "at": "2026-12-17T14:28:55+09:00",
       "by": "최고관리자",
       "q": "Q1 ~ Q6에 답해 주세요",
       "text": "Q1: 넣지 않음 (Reagents 탭만)\nQ2: 이대로 진행 (2단계로)\nQ3: 둘 다 반영\nQ4: 결정 (Spare Cap은 Tub 바로 아래, Recap 후 반환 메시지를 받으면 Required Qty에 표시)\nQ5: Trolley 재사용 Tub 4종 (LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub)\nQ6: LB Tub (Prep) Spare Cap"
+    },
+    {
+      "at": "2026-12-17T14:33:27+09:00",
+      "by": "최고관리자",
+      "q": "Q7 ~ Q8에 답해 주세요",
+      "text": "Q7: 이대로 결정 (완료 때 정책서에 반영)\nQ8: asis 먼저 그림 → 다 그리면 작업 페이지를 tobe로 바꿔 줌"
     }
   ],
   "raws": [
@@ -99,8 +54,8 @@
   "work": "20261217-최고관리자-inventory-spare-cap",
   "handoff": null,
   "prevNote": {
-    "at": "2026-12-17T14:25:56+09:00",
-    "text": "케이스 1 · 1단계 · 20261217-최고관리자-inventory-spare-cap - 요건 목록을 정리했습니다. 위 질문에 답해 주시면 이어서 진행합니다.\n\n**[요건 목록]**\n- 요건 1. Reagents Tab의 각 Tub 바로 아래에 그 Tub의 Spare Cap 항목을 더함 (예: LB Tub (Prep) 아래 LB Tub (Prep) Spare Cap)\n  - 정책을 읽고 값 · 노출 조건을 정함 · UI 작업 대상\n  - Inventory Reagent (TI-IVT-04-T) · (LI-IVT-04-T): 고침 (기존 화면 부분 수정)\n  - Inventory Overview (TI-IVT-02-T) · (LI-IVT-02-T): 미정 → Q1\n- 요건 2. Spare Cap의 Required Qty는 시스템이 Spare Cap을 쓴 뒤 Recap해 Trolley · Storage로 반환하면 L-IOS로 오는 메시지를 받을 때 표시함\n  - 장비 동작과 이어져 정책 · 장비 기준까지 읽음 · UI 작업 대상 아님 (디스크립션만)\n  - Inventory Reagent (TI-IVT-04-T) · (LI-IVT-04-T): 고침\n- 작업이 지나가는 단계: 1 → 2 → 3 → 4 → 5\n\n**[찾았지만 대상 아님]**\n- Reagent Item details (TI-IVT-04-T-P · LI-IVT-04-T-P): 품목 상세 Popup이라 그대로. Spare Cap 줄에 [Item Details]를 둘지는 3단계에서 정함\n- Refill Tub Cap (LI-TSS-DXI-09): Spare Cap 보충 확인 Popup. 하는 일이 달라 그대로\n\n**[영향 화면]** 없음 - 같은 글자 · 호출 관계로 찾았으나 다른 메뉴에서 맞춰 고칠 화면이 없음 (정책으로 찾는 화면은 2단계)\n\n**[반영 대기 항목]** 대상 화면에 대기 항목 없음\n\n**[참고]**\n- 같은 주제의 논의 대상 DS-0014가 보류 중입니다 (Q4).\n- 겹치는 진행 중 작업 없음.\n\n규칙 점검: 1단계 절차 1 ~ 4 지킴, 절차 5 질문 보냄 (마침 점검은 답을 받은 뒤)\n작업 기준: basis 2026-12-17 14:24 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)\n\n**[답해 주실 것]**\nQ1 Inventory Overview 탭에도 Tub Spare Cap 항목을 넣을까요?\n  - 넣음 (Overview에도 Tub 아래 Spare Cap 줄)\n      고르면: Inventory Overview T-IOS · L-IOS도 이번 작업에서 고칩니다.\n  - 넣지 않음 (Reagents 탭만)\n      고르면: Overview는 그대로 둡니다.\n  Overview는 Module 열마다 품목과 남은 수량을 보여 줍니다. Consumable Storage 열에 LB Tub (Prep) · PBS Tub 등이, Flexible Extraction 열에 Buffer Cartridge Cap이 있습니다. Overview에는 Required Qty 열이 없습니다.\n  근거: TI-IVT-02-T · LI-IVT-02-T #1\nQ2 위 요건 목록대로 진행하고 다음 단계(근거 · 정책 확인)로 넘어갈까요?\n  - 이대로 진행 (2단계로)\n      고르면: 정책서 · 기준 자료를 읽고 Spare Cap의 값 · 노출 조건을 정리합니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 요건 목록을 고친 뒤 다시 확인받습니다.\nQ3 Figma는 어느 페이지에 그릴까요?\n  - Inventory_tobe(작업중) - 대조완료에 그림 (Workbench 관리에서 작업 페이지를 바꿔 둠) (추천, 작업규칙상 기존 화면 부분 수정은 tobe 페이지의 화면을 고치고 asis는 읽기만 함)\n      고르면: 작업 페이지를 바꿔 주시면 3단계에서 tobe 화면을 고칩니다.\n  - Inventory_asis(작업중)에 그림\n      고르면: asis 페이지의 기존 화면을 고칩니다 (tobe 화면은 그대로 남음).\n  고칠 Inventory Reagent 화면은 「Inventory_tobe(작업중) - 대조완료」 페이지에 있습니다. 요청은 「Inventory_asis(작업중)」(Workbench 작업 페이지)로 왔는데, 작업규칙에서 asis 페이지는 읽기만 하는 원본입니다. Claude는 작업 페이지만 고칠 수 있습니다.\n  근거: TI-IVT-04-T 3903:7491 · LI-IVT-04-T 4122:4827\nQ4 보류 중인 논의 대상 DS-0014(Spare Cap 위치와 부족 표기)를 이번 요청 내용으로 결정할까요?\n  - 결정 (Spare Cap은 Tub 바로 아래, Recap 후 반환 메시지를 받으면 Required Qty에 표시) (추천, 요청 글 「L-IOS에 메세지를 주기로 해서」)\n      고르면: DS-0014에 오늘 날짜로 결정 줄을 적고, 완료 때 정책서에 반영합니다.\n  - 아직 논의 중 (화면은 그리고 질문 대기로 표시)\n      고르면: DS-0014는 논의 중으로 두고 화면에 질문 대기 라벨을 붙여 그립니다.\n  DS-0014는 「고객사 확인」으로 12-10에 보류됐습니다. 12-07 고객 답은 「다 쓴 시점에 바로 업데이트(반환 시점 아님), 1회 사용하면 Required Qty 1 ea」였고, 이번 요청은 「Recap해 Trolley · Storage에 반환되면 L-IOS에 메시지 → 그때 Required Qty에 표시」입니다. 정책서는 결정된 것만 고칩니다.\n  근거: DS-0014 · POL-INV-002 · POL-INV-003 · POL-LOD-004\nQ5 어느 Tub 아래에 Spare Cap 항목을 둘까요?\n\n| 카드 | 지금 Tub 항목 |\n| --- | --- |\n| Pretreatment Reagents | LB Tub (Prep) · PBS Tub · Saline Tub |\n| STARMag Universal Cartridge Kit | BB Tub, EB Tub, WB1 Tub, WB2 Tub, WB3 Tub (한 줄) · LB Tub · (맨 아래 Buffer Cartridge Cap 15 ea (3 sets)) |\n\n  - Trolley 재사용 Tub 4종 (LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub) (추천, Refill Tub Cap 화면이 Spare Cap을 채우는 Tub으로 PBS Tub · Saline Tub · LB Tub Prep · LB Tub을 둠)\n      고르면: 네 Tub 바로 아래에 각각 Spare Cap 줄을 더합니다. Buffer Cartridge Cap은 그대로.\n  - Pretreatment Reagents 3종만 (LB Tub (Prep) · PBS Tub · Saline Tub)\n      고르면: Pretreatment 카드 세 Tub 아래에만 더합니다.\n  - 4종 + Buffer Cartridge Cap을 BB~WB3 Tub 줄 바로 아래로 옮김\n      고르면: DS-0014 1절처럼 Universal Cartridge Kit의 Cap도 같은 위치로 맞춥니다.\n  근거: TI-IVT-04-T · LI-IVT-04-T #2-3 · LI-TSS-DXI-09 · DS-0014\nQ6 Spare Cap 항목 이름을 어떻게 적을까요?\n  - LB Tub (Prep) Spare Cap (추천, Cartridge Cap Refill 화면에서 spare caps를 Spare Caps로 대문자 정리함)\n      고르면: 모든 Tub을 「{Tub 이름} Spare Cap」으로 적습니다.\n  - LB Tub (Prep) spare cap (요청 글 그대로)\n      고르면: 「{Tub 이름} spare cap」으로 적습니다.\n  - LB Tub (Prep)_Spare Cap (DS-0014 예시)\n      고르면: 「{Tub 이름}_Spare Cap」으로 적습니다.\n  용어집에 Spare Cap이 없어 화면에 쓰기 전에 용어집에 올립니다.\n  근거: LI-TSS-DXI-08 · DS-0014 · glossary"
+    "at": "2026-12-17T14:32:37+09:00",
+    "text": "케이스 1 · 2단계 · 20261217-최고관리자-inventory-spare-cap - 1단계 답을 반영하고 근거 · 정책을 대조했습니다. 위 질문 2개에 답해 주시면 3단계(그리기)로 넘어갑니다.\n\n**[1단계 답 반영]**\n- Overview 탭은 넣지 않음, Reagents 탭 T-IOS · L-IOS만 고침\n- 논의 대상 DS-0014를 오늘 날짜로 「결정」으로 바꿈 (결정 문장: Trolley 재사용 Tub 4종 바로 아래 `{Tub 이름} Spare Cap`, Recap 후 반환 메시지를 받으면 Required Qty 표시, Buffer Cartridge Cap은 그대로)\n- 용어집에 Spare Cap을 더함 (화면 라벨 `{Tub 이름} Spare Cap`)\n\n**[대조 결과]**\n- 정책을 바꿔야 함: POL-LOD-004 규칙 23 「Prep Tub의 Cap은 Inventory 관리 항목으로 두지 않음」이 요청과 반대 → Q7\n- 정책에 없음: Spare Cap Required Qty 표시 기준 → POL-INV-003 규칙 9로 더함 (Q7)\n- 수량 단위는 `{n} ea` (12-07 고객 답 「1회 사용하면 1 ea」)\n\n**[영향 화면]** 2단계에서 더한 것 없음\n\n규칙 점검: 2단계 절차 1 ~ 5 지킴, 절차 6 질문 보냄 (마침 점검은 답을 받은 뒤)\n작업 기준: basis 2026-12-17 14:24 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)\n\n**[답해 주실 것]**\nQ7 Spare Cap 결정에 맞춰 정책서 두 곳을 아래처럼 바꿀까요?\n\n| 정책 | 지금 | 바뀐 뒤 |\n| --- | --- | --- |\n| Cold Storage PCR Socket, Sealer Film, Cap 보충 (규칙 23) | Prep Tub의 Cap은 Inventory 관리 항목으로 두지 않음 | Trolley로 입고하는 재사용 Tub(LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub)의 여분의 Cap은 Inventory Reagents 탭에서 그 Tub 바로 아래 「{Tub 이름} Spare Cap」 항목으로 보여 줌. Buffer Cartridge Cap은 그대로 |\n| Required Qty와 재고 상태 (규칙 9 새로) | 없음 | Spare Cap의 Required Qty는 Instrument가 Spare Cap을 쓴 뒤 Recap해 Tub를 Trolley · Storage로 반환하고 L-IOS에 메시지를 보낸 때 보여 줌. 한 번 쓰면 1 ea |\n\n  - 이대로 결정 (완료 때 정책서에 반영) (추천, Q4에서 결정한 DS-0014 내용을 그대로 옮긴 문장)\n      고르면: 화면은 바뀐 문장대로 그리고, 완료 때 정책서 두 곳과 적용 화면 목록을 고칩니다.\n  - 논의 중으로 둠 (지금 문장 그대로)\n      고르면: 정책서는 그대로 두고 화면의 Spare Cap 줄에 질문 대기 라벨을 붙여 그립니다.\n  근거: POL-LOD-004 규칙 23 · cids, POL-INV-003 규칙 9, DS-0014\nQ8 두 페이지에 그리는 순서를 어떻게 할까요?\n  - asis 먼저 그림 → 다 그리면 작업 페이지를 tobe로 바꿔 줌 (추천, 지금 작업 페이지로 바로 시작할 수 있음)\n      고르면: asis 화면(T · L)에 먼저 그리고 「보류」로 알리면, 작업 페이지를 tobe로 바꿔 주신 뒤 tobe에 그립니다.\n  - tobe 먼저 그림 (지금 작업 페이지를 tobe로 바꿔 둠)\n      고르면: 작업 페이지를 Inventory_tobe(작업중) - 대조완료로 바꿔 두시면 tobe부터 그리고, 다 그린 뒤 asis로 다시 바꿔 달라고 알립니다.\n  - tobe만 그림 (작업 페이지를 tobe로 바꿔 둠)\n      고르면: asis는 그대로 두고 tobe 화면만 고칩니다.\n  Q3 답대로 Inventory_tobe(작업중) - 대조완료와 Inventory_asis(작업중) 두 페이지 모두 고칩니다. Claude는 Workbench 작업 페이지 하나만 고칠 수 있고, 지금 작업 페이지는 Inventory_asis(작업중)입니다.\n  근거: TI-IVT-04-T · LI-IVT-04-T (tobe 3903:7491 · 4122:4827, asis 3543:383580 · 3543:362427 등)"
   },
   "uid": "BC4T-R036",
   "case": "",
