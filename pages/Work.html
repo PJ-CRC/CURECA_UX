@@ -181,10 +181,12 @@ tr.bldet>td{background:var(--surface-2);padding:4px 12px 14px}
 .hbar{position:absolute;left:1px;border-left:1px solid var(--line);right:11px;top:0;height:12px;overflow-x:auto;overflow-y:hidden;z-index:6;background:color-mix(in srgb,var(--surface-2) 85%,transparent);border-bottom:1px solid var(--line)}
 .hbar::-webkit-scrollbar{height:12px}
 .hbar>div{height:1px}
-table.sh thead th.mft{cursor:pointer;white-space:nowrap;text-align:left !important;color:var(--ink)}
+table.sh thead th.mft{cursor:pointer;white-space:nowrap;text-align:left !important;color:var(--ink);overflow:visible;z-index:3}   /* 「2027년 1월 ▾」가 옆 빈 칸 위로 이어 보이게 */
 table.sh thead th.mft:hover{color:var(--accent);text-decoration:underline}
-table.sh .mf,table.sh .mfh{width:46px;min-width:46px !important;max-width:46px;box-sizing:border-box}
-table.sh .mf{font-size:0 !important;padding:0}
+table.sh .ysep{border-left:3px solid var(--ink)}   /* STAgora 일정: 해가 바뀌는 곳(2026-12-17) */
+/* 접은 달(2026-12-17, 구글 시트의 숨긴 열처럼): 글 없이 얇은 세로선만, 누르면 펼침 */
+table.sh .mf,table.sh .mfh{width:6px !important;min-width:6px !important;max-width:6px !important;box-sizing:border-box;padding:0 !important;font-size:0 !important;background:#a9adb5 !important;border-right-color:#a9adb5;cursor:pointer;overflow:hidden}
+table.sh .mf:hover,table.sh .mfh:hover{background:var(--accent) !important}
 table.sh thead tr.hbrow th{height:12px;padding:0;min-width:0;line-height:0;font-size:0}   /* 막대 자리: 머리말 맨 아래 빈 줄(본문 첫 줄을 가리지 않게) */
 .hbar[hidden]{display:none}
 table.sh{border-collapse:separate;border-spacing:0;font-size:12.5px;width:max-content;min-width:100%}
@@ -757,7 +759,10 @@ dialog::backdrop{background:var(--scrim)}
     }
     function cell(tag, i, j, sp){
       var s = sp && sp[i + ',' + j]; if (s === 'x') return '';
-      var src = s && s.src ? s.src.split(',') : [i, j], v = val(+src[0], +src[1]), b = bg(+src[0], +src[1]), f = (FC[src[0]] || [])[src[1]] || '', w = (FW[src[0]] || [])[src[1]];
+      var src = s && s.src ? s.src.split(',') : [i, j];
+      // STAgora: 글 칸 이름(Part · ID · 메뉴 …)은 머리말 맨 아래 줄(요일 줄)에 - 위 두 줄(달 · 날짜)은 비운다(2026-12-17)
+      if (tag === 'th' && wbs && wbs.azure && !T.gantt[j] && hrows.length > 1 && !(s && s.src)) src = i === hrows[hrows.length - 1] ? [hrows[0], j] : [-1, j];
+      var v = +src[0] < 0 ? '' : val(+src[0], +src[1]), b = +src[0] < 0 ? '' : bg(+src[0], +src[1]), f = (FC[src[0]] || [])[src[1]] || '', w = (FW[src[0]] || [])[src[1]];
       var cls = [], st = [];
       if (T.gantt[j]) cls.push('g'); if (j === todayC) cls.push('today');
       // STAgora 일정 칸 너비 고정(2026-12-17): 자동 너비면 버전 거르기로 날짜 칸 수가 바뀔 때 글 칸 너비가 달라졌다
@@ -818,21 +823,50 @@ dialog::backdrop{background:var(--scrim)}
     var groups = [], cur = null, F = mfGet();
     hr[di].querySelectorAll('th.g').forEach(function(c){ var m = /^(\d{1,2})\/\d{1,2}$/.exec(c.textContent.trim()); if (!m) return; if (!cur || cur.m !== m[1]) { cur = { m: m[1], cols: [] }; groups.push(cur); } cur.cols.push(+c.dataset.c); });
     var rows = Array.prototype.slice.call(box.querySelectorAll('tr'));
-    groups.forEach(function(g){
+    var carry = '';   // 해가 적힌 달을 접으면 그 해는 다음 펼친 달 글에 붙인다
+    var lead = null, leads = [];   // 잇달아 접은 달 묶음(선 하나)
+    groups.forEach(function(g, gi){
       var first = g.cols[0], on = !!F[g.m], mh = hr[di - 1].querySelector('[data-c="' + first + '"]');
-      if (mh) { mh.dataset.mf = g.m; mh.classList.add('mft'); mh.title = g.m + '월 ' + (on ? '펼치기' : '접기'); mh.textContent = g.m + '월 ' + (on ? '▸' : '▾'); }
-      if (!on || g.cols.length < 2) return;
+      // 해(2026-12-17): 서버가 첫 달 · 해가 바뀐 달에 「2027년 1월」로 보낸다 → 글에 해를 남기고, 해가 바뀐 달 앞에는 굵은 세로선
+      var yr = mh ? (/(\d{4})년/.exec(mh.textContent) || [])[1] || '' : '';
+      var name = (yr ? yr + '년 ' : '') + g.m + '월';
+      if (yr && gi > 0) rows.forEach(function(tr){ var x = tr.querySelector('[data-c="' + first + '"]'); if (x) x.classList.add('ysep'); });
+      if (on) { if (yr) carry = yr; }
+      else {
+        var ly = yr || carry; carry = '';
+        if (mh) {
+          mh.dataset.mf = g.m; mh.classList.add('mft'); mh.title = (ly ? ly + '년 ' : '') + g.m + '월 접기';
+          // 달 칸이 글보다 좁으면(범위 처음 · 끝의 1~2일짜리 달) 짧게 쓰고, 해는 다음 달 글에 넘긴다 - 옆 달 이름과 겹치지 않게(2026-12-17)
+          var gw = 0; g.cols.forEach(function(c){ var d = hr[di].querySelector('[data-c="' + c + '"]'); if (d) gw += d.offsetWidth; });
+          var tries = [(ly ? ly + '년 ' : '') + g.m + '월 ▾', g.m + '월 ▾', g.m + '월'], k = 0;
+          mh.textContent = tries[0];
+          while (k < tries.length - 1 && mh.scrollWidth > gw - 4) mh.textContent = tries[++k];
+          if (k > 0 && ly) carry = ly;
+        }
+        return;
+      }
+      // 접은 달: 그 달 칸을 모두 감추고 첫 칸만 얇은 선으로 남긴다(구글 시트의 숨긴 열처럼). 선을 누르면 펼침
+      //  잇달아 접은 달은 선 하나로 합친다(2026-12-17 - 달마다 선이 붙어 두꺼운 띠가 됐다). 그 선을 누르면 합친 달을 모두 펼친다
+      var join = lead && lead.next === gi;
       rows.forEach(function(tr){
-        var fc = tr.querySelector('[data-c="' + first + '"]'), paint = '';
-        for (var k = 1; k < g.cols.length; k++) { var x = tr.querySelector('[data-c="' + g.cols[k] + '"]'); if (!x || x.colSpan > 1) continue; if (!paint && x.style.background) paint = x.style.background; x.style.display = 'none'; }
-        if (fc && fc !== mh) { fc.classList.add('mf'); if (fc.tagName === 'TD' && !fc.style.background && paint) fc.style.background = paint; }
-        if (fc && fc === mh) fc.classList.add('mfh');
+        for (var k = join ? 0 : 1; k < g.cols.length; k++) { var x = tr.querySelector('[data-c="' + g.cols[k] + '"]'); if (!x || x.colSpan > 1) continue; x.style.display = 'none'; }
+        if (join) return;
+        var fc = tr.querySelector('[data-c="' + first + '"]');
+        if (fc && fc.colSpan === 1) { fc.classList.add(fc === mh ? 'mfh' : 'mf'); fc.style.removeProperty('background'); }
       });
+      if (mh && !join) mh.textContent = '';
+      if (join) { lead.ms.push(g.m); lead.to = name; } else { lead = { first: first, ms: [g.m], from: name, to: '' }; leads.push(lead); }
+      lead.next = gi + 1;
+    });
+    leads.forEach(function(L){
+      box.querySelectorAll('[data-c="' + L.first + '"]').forEach(function(c){ if (c.colSpan !== 1) return; c.dataset.mf = L.ms.join(','); c.title = L.from + (L.to ? ' ~ ' + L.to : '') + ' 펼치기'; });
     });
   }
   document.addEventListener('click', function(e){
-    var h = e.target.closest && e.target.closest('#sheetBox th[data-mf]'); if (!h) return;
-    var F = mfGet(), m = h.dataset.mf; if (F[m]) delete F[m]; else F[m] = 1;
+    var h = e.target.closest && e.target.closest('#sheetBox [data-mf]'); if (!h) return;   // 접은 달의 선(머리말 · 본문 어디든)도 누르면 펼침
+    // 합친 선(「9,10,11」)은 그 달을 모두 펼친다
+    var F = mfGet(), ms = String(h.dataset.mf).split(','), all = ms.every(function(m){ return F[m]; });
+    ms.forEach(function(m){ if (all) delete F[m]; else F[m] = 1; });
     try { localStorage.setItem('wk.mfold', JSON.stringify(F)); } catch (x) {}
     renderSchedule(true);
   });

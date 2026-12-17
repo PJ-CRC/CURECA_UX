@@ -1283,7 +1283,8 @@ async function azureWbs(T, cx) {
   const hrs = (xs) => { const o = xs.filter((x) => x && x.oe != null), c = xs.filter((x) => x && x.cw != null); if (!o.length && !c.length) return ''; const f = (n) => String(Math.round(n * 10) / 10); return (o.length ? f(o.reduce((a, x) => a + x.oe, 0)) : '-') + ' → ' + (c.length ? f(c.reduce((a, x) => a + x.cw, 0)) : '-'); };
   const ymd = (d) => d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : '';
   const H0 = L.slice(), H1 = L.map(() => ''), H2 = L.map(() => '');
-  days.forEach((d, k) => { H0.push(k === 0 || d.getMonth() !== days[k - 1].getMonth() ? (d.getMonth() + 1) + '월' : ''); H1.push((d.getMonth() + 1) + '/' + d.getDate()); H2.push(WBS_DAYS[d.getDay()]); });
+  // 달 칸: 첫 달과 해가 바뀐 달(1월)에는 해도 적는다(2026-12-17, 「2027년 1월」 - 화면은 그 앞에 굵은 선)
+  days.forEach((d, k) => { const nm = k === 0 || d.getMonth() !== days[k - 1].getMonth(), ny = k === 0 || d.getFullYear() !== days[k - 1].getFullYear(); H0.push(nm ? (ny ? d.getFullYear() + '년 ' : '') + (d.getMonth() + 1) + '월' : ''); H1.push((d.getMonth() + 1) + '/' + d.getDate()); H2.push(WBS_DAYS[d.getDay()]); });
   const values = [H0, H1, H2], bg = [[], [], []], dv = [], fw = [[], [], []], fc = [[], [], []], mg = [], kids = [];
   L.forEach((_, j) => { fw[0][j] = true; });
   const UXC = '#d9ead3', UIC = '#cfe2f3', BOTH = '#b7dcc8', SUBC = '#5f6368';
