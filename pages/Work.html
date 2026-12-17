@@ -188,6 +188,7 @@ table.sh .mf{font-size:0 !important;padding:0}
 table.sh thead tr.hbrow th{height:12px;padding:0;min-width:0;line-height:0;font-size:0}   /* 막대 자리: 머리말 맨 아래 빈 줄(본문 첫 줄을 가리지 않게) */
 .hbar[hidden]{display:none}
 table.sh{border-collapse:separate;border-spacing:0;font-size:12.5px;width:max-content;min-width:100%}
+.sheetw.stg table.sh{min-width:0}   /* STAgora: 칸 너비 고정 - 남는 자리로 글 칸을 늘리지 않음 */
 table.sh th,table.sh td{padding:4px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);max-width:300px;vertical-align:middle;white-space:pre-wrap;word-break:break-word;line-height:1.45}
 table.sh td{min-width:56px}
 /* 세부 일정 접기 · 펼치기(주간보고 일정표) */
@@ -235,6 +236,10 @@ table.sh td textarea{width:100%;min-width:140px;min-height:30px;padding:4px 6px;
 .mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 10px;min-height:44px;box-sizing:border-box}   /* 버튼이 숨어도(보기 전용) 높이가 같게 */
 /* 목록 머리: 거르기는 늘 왼쪽부터(새 항목 버튼이 없어도), 버튼은 오른쪽 끝 */
 .mhbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+/* BREX HUB 단추(2026-12-17): 허브 보라(--s2)로 구분 */
+.btn.hub{color:var(--s2);border-color:color-mix(in srgb,var(--s2) 45%,var(--line));background:color-mix(in srgb,var(--s2) 9%,var(--surface))}
+.btn.hub:hover{color:var(--s2);border-color:var(--s2);background:color-mix(in srgb,var(--s2) 16%,var(--surface))}
+.btn.hub:focus-visible{outline:2px solid var(--s2);outline-offset:2px}
 .mhead.pvh{justify-content:flex-start;gap:4px;flex-wrap:wrap}
 .mimport{width:100%;margin-bottom:8px}
 .mrange{display:flex;align-items:center;gap:6px;padding:0 6px 6px}
@@ -659,6 +664,7 @@ dialog::backdrop{background:var(--scrim)}
       '<a class="cb-open" href="' + esc(url) + '" target="_blank" rel="noopener" title="' + (isAzure() ? 'Azure DevOps에서 열기' : '구글 시트에서 열기') + '">원본 열기 <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M12 9.5V13H3V4h3.5"/></svg></a>' +
       '<span class="sp"></span>' + (canWrite() ? '<button type="button" class="cb-set w-only" data-act="conn" title="일정을 가져올 곳(구글 시트 · Azure DevOps)을 바꿉니다"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/></svg>연결 바꾸기</button>' : '') + '</div>';
   }
+  var SCW = { 'Part': 84, 'ID': 64, '메뉴(User Story)': 280, '작업명': 340, '버전': 64, '시작일': 96, '완료일': 96, '시간(예상 → 실적)': 112, '담당자': 88, '상태': 124 };
   function renderSchedule(bodyOnly){
     var el = $('body-schedule'); if (!el) return;
     var head = '<h2>일정</h2>' + (TABS[0].about ? '<p class="intro">' + esc(TABS[0].about) + '</p>' : '');
@@ -754,6 +760,8 @@ dialog::backdrop{background:var(--scrim)}
       var src = s && s.src ? s.src.split(',') : [i, j], v = val(+src[0], +src[1]), b = bg(+src[0], +src[1]), f = (FC[src[0]] || [])[src[1]] || '', w = (FW[src[0]] || [])[src[1]];
       var cls = [], st = [];
       if (T.gantt[j]) cls.push('g'); if (j === todayC) cls.push('today');
+      // STAgora 일정 칸 너비 고정(2026-12-17): 자동 너비면 버전 거르기로 날짜 칸 수가 바뀔 때 글 칸 너비가 달라졌다
+      if (wbs && wbs.azure && !T.gantt[j] && hrows.length) { var cwx = SCW[String(val(hrows[0], j)).trim()]; if (cwx) st.push('width:' + cwx + 'px;min-width:' + cwx + 'px;max-width:' + cwx + 'px'); }
       if (cen[j]) cls.push('c');
       if (tag === 'td') { var last = s && s.r > 1 ? brows[bi[i] + s.r - 1] : i; if (vend[last]) cls.push('vb'); else if (pend[last]) cls.push('pb'); }
       if (tag === 'td') { if (fx[i + ',' + j]) cls.push('fx'); else if (edit && !T.gantt[j]) cls.push('ed'); }
@@ -2204,7 +2212,7 @@ dialog::backdrop{background:var(--scrim)}
     L.forEach(function(m){ var k = String(m.date || '').slice(0, 7); if (!gm[k]) { gm[k] = []; groups.push(k); } gm[k].push(m); });
     var thisY = String(new Date().getFullYear());
     var ranged = !!(mFrom || mTo);
-    var left = '<div class="mhead"><b>회의록 ' + (ranged ? L.length + ' / ' + ALLM.length : ALLM.length) + '건</b>' + (W ? '<span class="mhbtns"><button class="btn sm" type="button" data-mhubget title="' + esc(mHub ? 'BREX HUB 프로젝트 ' + mHub.project + '의 회의록을 가져옵니다(같은 회의록은 내용만 고침)' : 'BREX HUB 프로젝트를 연결하고 회의록을 가져옵니다') + '">BREX HUB 가져오기</button><button class="btn sm primary" type="button" data-mnew>＋ 새 회의록</button></span>' : '') + '</div>' +
+    var left = '<div class="mhead"><b>회의록 ' + (ranged ? L.length + ' / ' + ALLM.length : ALLM.length) + '건</b>' + (W ? '<span class="mhbtns"><button class="btn sm hub" type="button" data-mhubget title="' + esc(mHub ? 'BREX HUB 프로젝트 ' + mHub.project + '의 회의록을 가져옵니다(같은 회의록은 내용만 고침)' : 'BREX HUB 프로젝트를 연결하고 회의록을 가져옵니다') + '">BREX HUB 가져오기</button><button class="btn sm primary" type="button" data-mnew>＋ 새 회의록</button></span>' : '') + '</div>' +
       // 기간 선택: 시작일 ~ 종료일, 빠른 선택(이번 주 · 이번 달 · 최근 3개월), 초기화
       '<div class="mrange" role="group" aria-label="기간으로 찾기"><input type="date" id="mFrom" value="' + esc(mFrom) + '" aria-label="시작일"' + (mTo ? ' max="' + esc(mTo) + '"' : '') + '><span>~</span><input type="date" id="mTo" value="' + esc(mTo) + '" aria-label="종료일"' + (mFrom ? ' min="' + esc(mFrom) + '"' : '') + '></div>' +
       '<div class="mquick">' + [['week', '이번 주'], ['month', '이번 달'], ['3m', '최근 3개월']].map(function(q){ return '<button type="button" class="pill' + (mQuick === q[0] ? ' on' : '') + '" data-mq="' + q[0] + '">' + q[1] + '</button>'; }).join('') +
@@ -2243,7 +2251,7 @@ dialog::backdrop{background:var(--scrim)}
           notesHtml(m, W) + relHtml(m, W) + heldQ(mxjobs[m.id], W) +
           '<div class="mmeta"><p>' + esc(m.by || '') + ' 등록' + (m.updatedBy && m.updatedAt !== m.createdAt ? ' · ' + esc(m.updatedBy) + ' ' + esc(String(m.updatedAt).slice(0, 16).replace('T', ' ')) + ' 수정' : '') + ' · .history/minutes/' + esc(m.id) + '.md' +
             (mHub ? ' · BREX HUB ' + esc(mHub.project) + (W ? ' <button type="button" class="linkbtn" data-mhubset>바꾸기</button>' : '') : '') + '</p>' +
-            '<button class="btn sm" type="button" data-mhub title="' + esc(mHub ? 'BREX HUB 프로젝트 ' + mHub.project + '에 이 회의록을 추가합니다(허브 창에서 확인 뒤 추가)' : 'BREX HUB 프로젝트를 연결하고 이 회의록을 보냅니다') + '">BREX HUB 추가</button>' + '</div></div>';
+            '<button class="btn sm hub" type="button" data-mhub title="' + esc(mHub ? 'BREX HUB 프로젝트 ' + mHub.project + '에 이 회의록을 추가합니다(허브 창에서 확인 뒤 추가)' : 'BREX HUB 프로젝트를 연결하고 이 회의록을 보냅니다') + '">BREX HUB 추가</button>' + '</div></div>';
     }
     mlKeep(el); el.innerHTML = '<div class="mgrid"><aside class="card mlist" aria-label="회의록 목록">' + left + '</aside><section class="card mright">' + right + '</section></div>';
     linkIds(el.querySelector('.mview'));   // 정리본 · 작성분 안의 PV · PD · CA · 정책 · 화면 ID를 링크로
@@ -2374,21 +2382,90 @@ dialog::backdrop{background:var(--scrim)}
         .catch(function(err){ WB.alert(err.message); return false; });
     });
   }
-  var hubSend = null;   // 보내는 중 {w, meeting, sent, timer}
+  /* BREX HUB 주고받기 v2(2026-12-17, 허브 규격 「AI RUN ↔ BREX Hub 회의록 연동 규격 v2」 - plan.md): 허브 창 …&wbImport=1 하나로 보내기 · 가져오기.
+     허브 준비 brexhub-ready {version:2, features:['create','update','get']} → 보내기 wb-meeting(meeting.id가 있으면 그 허브 회의록 고치기, updatedAt 함께) · 가져오기 wb-get({id} 있으면 그 회의록)
+     응답 brexhub-received · -done {mode, id, updatedAt} · -meeting {meeting} · -conflict · -busy · -cancel · -error {code, message}. version이 없으면 예전 허브(추가만 됨)
+     허브 ID · updatedAt은 회의록 머리말 hubId · hubAt에 남긴다(다음에 고칠 때 보냄). 창을 연 프로젝트 회의록만 다룰 수 있다 */
+  var hubOp = null;   // 하는 중 {kind:'send'|'get', w, meeting, wbId, copied, getId, sent, timer, watch}
+  function hubEnd(){ var H = hubOp; if (!H) return; clearTimeout(H.timer); clearInterval(H.watch); hubOp = null; }
+  function hubOpen(kind, o){
+    var w = window.open(mHub.base + '?p=' + encodeURIComponent(mHub.project) + '&pt=meetings&t=projects&wbImport=1', 'brexhub');
+    if (!w) { WB.alert('허브 창을 열지 못했습니다(브라우저가 새 창을 막음). 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.' + (o.copied ? '\n본문은 복사해 두었습니다.' : '')); return; }
+    hubEnd();
+    /* 45초가 지나도 허브 창의 응답은 계속 받는다(Google 로그인 · 계정 선택으로 늦게 준비될 수 있음). 안내만 하고, 창이 닫히면 정리한다 */
+    var H = hubOp = Object.assign({ kind: kind, w: w, sent: false }, o);
+    H.timer = setTimeout(function(){
+      if (hubOp !== H) return;
+      H.watch = setInterval(function(){ var c = true; try { c = w.closed; } catch (x) {} if (c && hubOp === H) hubEnd(); }, 3000);
+      if (H.sent) return;   // 허브가 받았으면 사람이 허브 창에서 확인하기를 기다리는 중
+      toast(kind === 'get' ? '허브가 응답하지 않습니다. 허브 로그인이 필요하거나 허브가 아직 가져오기를 지원하지 않습니다.'
+        : '허브가 응답하지 않습니다(로그인 필요 등). ' + (H.copied ? '본문을 복사해 두었으니 ' : '') + '허브 [새 회의록]에 회의명 「' + H.meeting.title + '」, 회의일 ' + H.meeting.date + '로 만들고 본문에 붙여 넣으세요.');
+    }, 45000);
+    toast(kind === 'get' ? 'BREX HUB 창을 열었습니다. 허브에서 회의록을 고르고 [보내기]를 누르세요.' : 'BREX HUB 창을 열었습니다. 허브에서 확인 창이 뜨면 확인을 누르세요.');
+  }
+  function hubAttOf(body){   // 본문 「## 참석자」 아래 목록 → 참석자(줄마다 한 명)
+    var sec = /^#{2,3}\s*참석자[^\n]*\n([\s\S]*?)(?=^#{1,3}\s|(?![\s\S]))/m.exec(body);
+    return sec ? sec[1].split('\n').map(function(l){ return l.replace(/^\s*[-*]\s*/, '').trim(); }).filter(function(l){ return l && l !== '-'; }).join('\n') : '';
+  }
+  function hubSave(x){   // 허브에서 받은 회의록 한 건 저장: 같은 허브 ID(없으면 허브 ID 없는 같은 날짜 · 제목) 회의록이 있으면 그 회의록을 고친다
+    var body = String(x.body || '').replace(/\r\n/g, '\n').replace(/\s+$/, ''), tm = /(\d{1,2}:\d{2})/.exec(String(x.time || ''));
+    return api('/api/minutes', { action: 'save', hubId: String(x.id), hubAt: x.updatedAt, title: String(x.title || '회의').trim(), date: String(x.date).slice(0, 10) + (tm ? ' ' + tm[1].padStart(5, '0') : ''),
+      attendees: hubAttOf(body), body: body, tags: Array.isArray(x.tags) ? x.tags.join(', ') : String(x.tags || ''), mtype: x.type === '고객' ? '고객' : '내부' });
+  }
   window.addEventListener('message', function(e){
-    var d = e.data || {}, H = hubSend; if (!H || typeof d.type !== 'string' || d.type.indexOf('brexhub-') !== 0 || d.type.indexOf('brexhub-export') === 0) return;
+    var d = e.data || {}, H = hubOp; if (!H || typeof d.type !== 'string' || d.type.indexOf('brexhub-') !== 0) return;
     if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
     var mine = false; try { mine = e.source === H.w || e.source.top === H.w; } catch(x){}
     if (!mine) return;
-    if (d.type === 'brexhub-ready') { if (!H.sent) { H.sent = true; e.source.postMessage({ type: 'wb-meeting', meeting: H.meeting }, e.origin); } return; }
-    if (d.type === 'brexhub-received') { clearTimeout(H.timer); toast('허브 창에서 [추가]를 누르면 회의록이 추가됩니다.'); return; }
-    hubSend = null; clearTimeout(H.timer); clearInterval(H.watch);
-    if (d.type === 'brexhub-done') {
-      toast('BREX HUB에 「' + H.meeting.title + '」 회의록을 ' + (d.updated ? '고쳤습니다.' : '추가했습니다.'));
-      var hid = String(d.id || ''); if (/^[A-Za-z]+-[A-Za-z0-9]+$/.test(hid) && hid !== H.meeting.hubId) api('/api/minutes', { action: 'hubid', id: H.meeting.wbId, hubId: hid }).then(function(){ return loadMd(); }).then(renderMinutes).catch(function(){});
+    if (d.type === 'brexhub-ready') {
+      if (H.sent) return; H.sent = true;
+      var v2 = +d.version >= 2, feat = Array.isArray(d.features) ? d.features : [];
+      if (H.kind === 'get') {
+        if (!v2 || feat.indexOf('get') < 0) { hubEnd(); WB.alert('이 BREX HUB는 아직 회의록 가져오기를 지원하지 않습니다(허브 v2 필요).'); return; }
+        e.source.postMessage(H.getId ? { type: 'wb-get', id: H.getId } : { type: 'wb-get' }, e.origin); return;
+      }
+      if (H.meeting.id && (!v2 || feat.indexOf('update') < 0)) { hubEnd(); WB.alert('이 BREX HUB는 아직 회의록 고치기를 지원하지 않습니다(허브 v2 필요).\n그대로 보내면 허브에 같은 회의록이 하나 더 생겨 보내지 않았습니다.'); return; }
+      e.source.postMessage({ type: 'wb-meeting', meeting: H.meeting }, e.origin); return;
     }
-    else if (d.type === 'brexhub-cancel') toast('BREX HUB 추가를 취소했습니다.');
-    else if (d.type === 'brexhub-error') WB.alert('BREX HUB에 추가하지 못했습니다.\n' + (d.message || '') + '\n\n본문은 복사해 두었으니 허브 [새 회의록]에 붙여 넣어도 됩니다.');
+    if (d.type === 'brexhub-received') { clearTimeout(H.timer); toast(H.kind === 'get' ? '허브 창에서 확인하면 회의록을 가져옵니다.' : H.meeting.id ? '허브 창에서 확인하면 허브 회의록을 고칩니다.' : '허브 창에서 [추가]를 누르면 회의록이 추가됩니다.'); return; }
+    if (['brexhub-done', 'brexhub-meeting', 'brexhub-conflict', 'brexhub-busy', 'brexhub-cancel', 'brexhub-error'].indexOf(d.type) < 0) return;
+    /* 여러 건(2026-12-17, 허브에 요청 중 - features 'get-many'): meetings:[…], 크면 part · parts로 나눠 옴 → 마지막 묶음까지 모아 한 번에 저장 */
+    if (d.type === 'brexhub-meeting' && H.kind === 'get' && Array.isArray(d.meetings) && +d.parts > 1 && +d.part < +d.parts) {
+      H.acc = (H.acc || []).concat(d.meetings); clearTimeout(H.timer); toast('BREX HUB 회의록을 받는 중… (' + d.part + ' / ' + d.parts + ')'); return;
+    }
+    hubEnd();
+    if (d.type === 'brexhub-done' && H.kind === 'send') {
+      toast('BREX HUB에 「' + H.meeting.title + '」 회의록을 ' + (d.mode === 'update' ? '고쳤습니다.' : '추가했습니다.') + ' 허브 창은 닫아도 됩니다.');
+      var hid = String(d.id || '');
+      if (/^[A-Za-z]+-[A-Za-z0-9]+$/.test(hid)) api('/api/minutes', { action: 'hubid', id: H.wbId, hubId: hid, hubAt: d.updatedAt }).then(function(){ return loadMd(); }).then(renderMinutes).catch(function(){});
+    }
+    else if (d.type === 'brexhub-meeting' && H.kind === 'get') {
+      var list = (H.acc || []).concat(Array.isArray(d.meetings) ? d.meetings : d.meeting ? [d.meeting] : []);
+      var ok = list.filter(function(x){ return x && /^[A-Za-z]+-[A-Za-z0-9]+$/.test(String(x.id || '')) && /^\d{4}-\d{2}-\d{2}/.test(String(x.date || '')); });
+      if (!ok.length) { WB.alert('허브가 보낸 회의록이 올바르지 않습니다(회의록 ID · 회의일 없음).'); return; }
+      var c = { add: 0, upd: 0, same: 0, bad: list.length - ok.length, err: [] }, last = '', k = 0;
+      if (ok.length > 1) toast('BREX HUB 회의록 ' + ok.length + '건을 저장하는 중…');
+      (function next(){
+        if (k < ok.length) {
+          var x = ok[k++];
+          return hubSave(x).then(function(j){ if (j.unchanged) c.same++; else if (j.updated) c.upd++; else c.add++; if (j.item && j.item.id) last = String(j.item.id); },
+            function(err){ c.err.push((x.date || '') + ' ' + (x.title || x.id) + ' - ' + err.message); }).then(next);
+        }
+        loadMd().then(function(){ if (last) mPick(last); else renderMinutes(); });
+        var msg = ok.length === 1 && !c.err.length ? '「' + (ok[0].title || '') + '」 ' + (c.same ? '회의록은 바뀐 것이 없습니다.' : c.upd ? '회의록을 허브 내용으로 고쳤습니다.' : '회의록을 가져왔습니다.')
+          : 'BREX HUB 회의록 ' + list.length + '건: 새로 ' + c.add + '건, 내용 고침 ' + c.upd + '건, 그대로 ' + c.same + '건' + (c.bad ? ', 형식 오류 ' + c.bad + '건' : '');
+        if (c.err.length) WB.alert(msg + '\n\n저장하지 못한 회의록 ' + c.err.length + '건:\n' + c.err.join('\n')); else toast(msg + ' 허브 창은 닫아도 됩니다.');
+      })();
+    }
+    else if (d.type === 'brexhub-conflict') {
+      WB.confirm('BREX HUB에서 그사이 다른 사람이 이 회의록을 고쳤습니다.\n허브의 최신 내용을 먼저 가져와 확인한 뒤 다시 보내 주세요.', { ok: '최신 내용 가져오기' })
+        .then(function(ok){ if (ok && mHub) hubOpen('get', { getId: String(d.id || H.meeting.id) }); });
+    }
+    else if (d.type === 'brexhub-busy') toast('허브 창이 다른 요청을 처리하는 중입니다. 끝난 뒤 다시 눌러 주세요.');
+    else if (d.type === 'brexhub-cancel') toast(H.kind === 'get' ? 'BREX HUB 가져오기를 취소했습니다.' : 'BREX HUB 보내기를 취소했습니다.');
+    else if (d.type === 'brexhub-error') WB.alert((H.kind === 'get' ? 'BREX HUB에서 회의록을 가져오지 못했습니다.' : 'BREX HUB에 보내지 못했습니다.') + '\n' +
+      (d.code === 'cowrite' ? 'Google Docs로 함께 쓰는 중인 회의록이라 지금은 고칠 수 없습니다. 공동 작성을 마친 뒤 다시 보내 주세요.' : (d.message || '')) +
+      (H.kind === 'send' && H.copied && d.code !== 'cowrite' ? '\n\n본문은 복사해 두었으니 허브 [새 회의록]에 붙여 넣어도 됩니다.' : ''));
   });
   document.addEventListener('click', function(e){
     if (e.target.closest('[data-mhubset]')) { hubSet(); return; }
@@ -2401,21 +2478,10 @@ dialog::backdrop{background:var(--scrim)}
     }
     // 회의 시간(2026-12-09): 일시의 시각(「2026-12-08 14:00」 → 「14:00」)을 time으로 함께 보낸다. 허브는 「14:00」 · 「14:00-15:30」을 받고, 없거나 틀리면 시간 없이 저장한다(끝 시각은 회의록에 칸이 없어 보내지 않음)
     var tm = /\b(\d{1,2}:\d{2})/.exec(String(m.date || '').slice(10));
-    var meeting = { title: m.title || '회의', date: String(m.date || '').slice(0, 10), time: tm ? tm[1] : '', type: m.mtype || '내부', tags: tagList(m.tags).join(', '), body: hubText(m), wbId: m.id, hubId: /^HUBMD-/.test(m.hubId || '') ? '' : (m.hubId || '') };   // hubId: 허브에 이미 있는 회의록이면 허브가 그 회의록을 고친다
-    var copied = copyNow(meeting.body);
-    var url = mHub.base + '?p=' + encodeURIComponent(mHub.project) + '&pt=meetings&t=projects&wbImport=1';
-    var w = window.open(url, 'brexhub');
-    if (hubGet) { clearTimeout(hubGet.timer); hubGet = null; }
-    if (!w) { WB.alert('허브 창을 열지 못했습니다(브라우저가 새 창을 막음). 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.' + (copied ? '\n본문은 복사해 두었습니다.' : '')); return; }
-    if (hubSend) { clearTimeout(hubSend.timer); clearInterval(hubSend.watch); }
-    /* 45초가 지나도 허브 창의 응답은 계속 받는다(2026-12-08 점검: Google 로그인 · 계정 선택으로 늦게 준비된 허브의 응답을 버렸다). 안내만 하고, 창이 닫히면 정리한다 */
-    hubSend = { w: w, meeting: meeting, sent: false, timer: setTimeout(function(){
-      if (!hubSend || hubSend.w !== w) return;
-      hubSend.watch = setInterval(function(){ var c = true; try { c = w.closed; } catch (x) {} if (c && hubSend && hubSend.w === w) { clearInterval(hubSend.watch); hubSend = null; } }, 3000);
-      if (hubSend.sent) return;   // 허브가 받았으면 사람이 [추가]를 누르기를 기다리는 중
-      toast('허브가 응답하지 않습니다(받기 기능이 아직 없거나 로그인 필요). ' + (copied ? '본문을 복사해 두었으니 ' : '') + '허브 [새 회의록]에 회의명 「' + meeting.title + '」, 회의일 ' + meeting.date + '로 만들고 본문에 붙여 넣으세요.');
-    }, 45000) };
-    toast('BREX HUB 창을 열었습니다. 허브에서 확인 창이 뜨면 [추가]를 누르세요.');
+    // 허브 v2: 허브 ID(MTG-…)가 있으면 id · updatedAt을 함께 보내 그 허브 회의록을 고친다(본문은 통째로 바뀜, 그사이 허브에서 고쳤으면 허브가 경고)
+    var meeting = { title: m.title || '회의', date: String(m.date || '').slice(0, 10), time: tm ? tm[1] : '', type: m.mtype || '내부', tags: tagList(m.tags).join(', '), body: hubText(m) };
+    if (/^[A-Za-z]+-[A-Za-z0-9]+$/.test(m.hubId || '') && !/^HUBMD-/.test(m.hubId)) { meeting.id = m.hubId; if (/^\d+$/.test(String(m.hubAt || ''))) meeting.updatedAt = +m.hubAt; }
+    hubOpen('send', { meeting: meeting, wbId: m.id, copied: copyNow(meeting.body) });
   });
   /* 태그(2026-12-17): 쉼표로 구분. 아래에 이 팀이 자주 쓴 태그를 눌러 넣고 뺄 수 있다. 허브로 보낼 때 tags로 함께 보낸다 */
   function tagList(s){ return String(s || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean); }
@@ -2435,56 +2501,11 @@ dialog::backdrop{background:var(--scrim)}
     if (!e.target || e.target.id !== 'mTags') return; var l = tagList(e.target.value);
     document.querySelectorAll('[data-mtag]').forEach(function(b){ b.setAttribute('aria-pressed', String(l.indexOf(b.getAttribute('data-mtag')) >= 0)); });
   });
-  /* [BREX HUB 가져오기](2026-12-17): 팀이 연결한 허브 프로젝트의 회의록을 가져온다. 허브 창을 …&wbExport=1로 열고, 허브가 「brexhub-export-ready」를 보내면
-     「wb-export」를 보낸다 → 허브 확인 창 → 「brexhub-export」 {items:[{id, title, date, time, type, tags, author, md}]}. 회의록마다 hubId를 붙여 save:
-     같은 허브 회의록(또는 같은 날짜 · 제목)이 있으면 그 회의록 내용을 고치고(바뀐 것이 없으면 그대로), 없으면 새로 만든다. 직접 쓴 회의록 · 각자 작성분은 건드리지 않는다 */
-  var hubGet = null;
-  function hubMd(md){
-    md = String(md || '').replace(/\r\n/g, '\n'); var cut = md.indexOf('\n---\n'), body = (cut >= 0 ? md.slice(cut + 5) : md).replace(/^\n+/, '').replace(/\s+$/, '');
-    var att = [], sec = /^#{2,3}\s*참석자[^\n]*\n([\s\S]*?)(?=^#{1,3}\s|(?![\s\S]))/m.exec(body);
-    if (sec) att = sec[1].split('\n').map(function(l){ return l.replace(/^\s*[-*]\s*/, '').trim(); }).filter(Boolean);
-    return { body: body, attendees: att.join('\n') };
-  }
-  function hubImport(items){
-    items = (items || []).filter(function(x){ return x && /^[A-Za-z]+-[A-Za-z0-9]+$/.test(String(x.id || '')) && /^\d{4}-\d{2}-\d{2}/.test(String(x.date || '')); });
-    if (!items.length) { toast('가져올 회의록이 없습니다.'); return; }
-    var c = { add: 0, upd: 0, same: 0, bad: [] }, k = 0;
-    toast('BREX HUB 회의록 ' + items.length + '건을 가져오는 중…');
-    (function next(){
-      if (k >= items.length) {
-        loadMd().then(renderMinutes);
-        var msg = 'BREX HUB 회의록 ' + items.length + '건: 새로 ' + c.add + '건, 내용 고침 ' + c.upd + '건, 그대로 ' + c.same + '건';
-        if (c.bad.length) WB.alert(msg + '\n\n가져오지 못한 회의록 ' + c.bad.length + '건:\n' + c.bad.join('\n')); else toast(msg + '.');
-        return;
-      }
-      var x = items[k++], p = hubMd(x.md), tm = /(\d{1,2}:\d{2})/.exec(String(x.time || ''));
-      api('/api/minutes', { action: 'save', hubId: x.id, title: String(x.title || '회의').trim(), date: String(x.date).slice(0, 10) + (tm ? ' ' + tm[1].padStart(5, '0') : ''),
-        attendees: p.attendees, body: p.body, tags: String(x.tags || ''), mtype: x.type === '고객' ? '고객' : '내부' })
-        .then(function(j){ if (j.unchanged) c.same++; else if (j.updated) c.upd++; else c.add++; }, function(err){ c.bad.push((x.date || '') + ' ' + (x.title || x.id) + ' - ' + err.message); })
-        .then(next);
-    })();
-  }
-  window.addEventListener('message', function(e){
-    var d = e.data || {}, G = hubGet; if (!G || typeof d.type !== 'string' || d.type.indexOf('brexhub-') !== 0) return;
-    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
-    var mine = false; try { mine = e.source === G.w || e.source.top === G.w; } catch(x){}
-    if (!mine) return;
-    if (d.type === 'brexhub-export-ready') { if (!G.sent) { G.sent = true; e.source.postMessage({ type: 'wb-export', project: mHub && mHub.project, from: '', to: '' }, e.origin); } return; }
-    if (['brexhub-export', 'brexhub-cancel', 'brexhub-error'].indexOf(d.type) < 0) return;
-    hubGet = null; clearTimeout(G.timer);
-    if (d.type === 'brexhub-export') hubImport(d.items);
-    else if (d.type === 'brexhub-cancel') toast('BREX HUB 가져오기를 취소했습니다.');
-    else WB.alert('BREX HUB에서 회의록을 가져오지 못했습니다.\n' + (d.message || ''));
-  });
+  /* [BREX HUB 가져오기](2026-12-17, 허브 v2): 허브 창에서 회의록을 골라 보내면(wb-get → brexhub-meeting) hubSave로 저장 - 위 「BREX HUB 주고받기 v2」 */
   document.addEventListener('click', function(e){
     if (!e.target.closest('[data-mhubget]')) return;
     if (!mHub) { hubSet().then(function(ok){ if (ok) toast('BREX HUB 프로젝트를 연결했습니다. [BREX HUB 가져오기]를 다시 누르세요.'); }); return; }
-    var w = window.open(mHub.base + '?p=' + encodeURIComponent(mHub.project) + '&pt=meetings&t=projects&wbExport=1', 'brexhub');
-    if (!w) { WB.alert('허브 창을 열지 못했습니다(브라우저가 새 창을 막음). 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.'); return; }
-    if (hubSend) { clearTimeout(hubSend.timer); clearInterval(hubSend.watch); hubSend = null; }
-    if (hubGet) clearTimeout(hubGet.timer);
-    hubGet = { w: w, sent: false, timer: setTimeout(function(){ if (hubGet && hubGet.w === w && !hubGet.sent) toast('허브가 응답하지 않습니다. 허브에 가져오기 기능이 아직 없거나 로그인이 필요합니다.'); }, 45000) };
-    toast('BREX HUB 창을 열었습니다. 허브에서 확인 창이 뜨면 [확인]을 누르세요.');
+    hubOpen('get', {});
   });
   function mPick(id){ msel = id; mPin = true; medit = null; nedit = ''; ntext = null; try { var u = new URL(location.href); u.searchParams.set('m', id); history.replaceState(null, '', u); } catch(x){} renderMinutes(); }
   function nowLocal(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16).replace('T', ' ').replace(/:\d\d$/, ':00'); }

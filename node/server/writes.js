@@ -1416,7 +1416,9 @@ module.exports = function register(on, h) {
       const hid = nn(b.hubId).trim(); if (!/^[A-Za-z]+-[A-Za-z0-9]+$/.test(hid)) throw new Error('허브 회의록 ID가 올바르지 않습니다.');
       if (!id || !core.exists(mf)) throw new Error('회의록을 찾지 못했습니다.');
       let t0 = core.readText(mf).replace(/\r\n/g, '\n'); const hm = /^---\n([\s\S]*?)\n---\n/.exec(t0); if (!hm) throw new Error('회의록 형식이 올바르지 않습니다.');
-      const head = hm[1].split('\n').filter((l) => !/^hubId:/.test(l)).concat('hubId: ' + hid).join('\n');
+      // hubAt(2026-12-17, 허브 v2): 허브가 돌려준 updatedAt(숫자). 다음에 고칠 때 함께 보내 허브가 그사이 수정을 알아본다
+      const hat = /^\d{6,}$/.test(String(b.hubAt == null ? '' : b.hubAt).trim()) ? String(b.hubAt).trim() : '';
+      const head = hm[1].split('\n').filter((l) => !/^hubId:/.test(l) && !(hat && /^hubAt:/.test(l))).concat('hubId: ' + hid).concat(hat ? ['hubAt: ' + hat] : []).join('\n');
       core.writeText(mf, '---\n' + head + '\n---\n' + t0.slice(hm[0].length)); core.syncWant();
       return { ok: true, item: h.readMinute(mf) };
     }
@@ -1443,12 +1445,16 @@ module.exports = function register(on, h) {
     // hubId(2026-12-17): BREX Hub에서 가져온 회의록의 허브 ID(MTG-…). 같은 허브 회의록을 두 번 가져오지 않게. 한 번 붙으면 저장해도 남는다
     const hubId = (/^[A-Za-z]+-[A-Za-z0-9]+$/.test(nn(b.hubId).trim()) ? nn(b.hubId).trim() : '') || (old ? nn(old.hubId) : '');
     // tags(2026-12-17): 쉼표로 구분한 태그(허브 회의록 태그와 같은 뜻). 보내지 않으면 원래 값을 둔다
+    const hubAt = /^\d{6,}$/.test(String(b.hubAt == null ? '' : b.hubAt).trim()) ? String(b.hubAt).trim() : (old ? nn(old.hubAt) : '');
     const tags = b.tags == null ? (old ? nn(old.tags) : '') : [...new Set(nn(b.tags).split(/[,\n]/).map((x) => x.trim().replace(/^#+/, '').trim()).filter(Boolean))].slice(0, 12).join(', ');
     // mtype(2026-12-17): 회의 유형 내부 · 고객(허브 회의록 유형과 같다). 보내지 않으면 원래 값, 처음이면 내부
     const mtype = ['내부', '고객'].includes(nn(b.mtype).trim()) ? nn(b.mtype).trim() : (old && old.mtype) || '내부';
     const body1 = nn(b.body).replace(/\r\n/g, '\n').replace(/\s+$/, '');
-    if (hubMatch && old && nn(old.title) === title && nn(old.date) === date && nn(old.attendees) === att && nn(old.body) === body1 && nn(old.tags) === tags && (old.mtype || '내부') === mtype && nn(old.hubId) === hubId) return { ok: true, unchanged: true, item: old };
-    const txt = `---\nid: ${id}\ndate: ${date}\ntitle: ${title}\nattendees: ${att}\nby: ${by}\ncreatedAt: ${created}\nupdatedBy: ${me}\nupdatedAt: ${now}\nsummary: ${sum}\n` + `mtype: ${mtype}\n` + (tags ? `tags: ${tags}\n` : '') + (hubId ? `hubId: ${hubId}\n` : '') + '---\n' + nn(b.body).replace(/\r\n/g, '\n').replace(/\s+$/, '') + '\n';
+    if (hubMatch && old && nn(old.title) === title && nn(old.date) === date && nn(old.attendees) === att && nn(old.body) === body1 && nn(old.tags) === tags && (old.mtype || '내부') === mtype && nn(old.hubId) === hubId) {
+      if (nn(old.hubAt) !== hubAt) { const mf2 = path.join(T.minDir, id + '.md'); let t0 = core.readText(mf2).replace(/\r\n/g, '\n'); const hm = /^---\n([\s\S]*?)\n---\n/.exec(t0); if (hm) { core.writeText(mf2, '---\n' + hm[1].split('\n').filter((l) => !/^hubAt:/.test(l)).concat(hubAt ? ['hubAt: ' + hubAt] : []).join('\n') + '\n---\n' + t0.slice(hm[0].length)); core.syncWant(); } }
+      return { ok: true, unchanged: true, item: h.readMinute(path.join(T.minDir, id + '.md')) };
+    }
+    const txt = `---\nid: ${id}\ndate: ${date}\ntitle: ${title}\nattendees: ${att}\nby: ${by}\ncreatedAt: ${created}\nupdatedBy: ${me}\nupdatedAt: ${now}\nsummary: ${sum}\n` + `mtype: ${mtype}\n` + (tags ? `tags: ${tags}\n` : '') + (hubId ? `hubId: ${hubId}\n` : '') + (hubId && hubAt ? `hubAt: ${hubAt}\n` : '') + '---\n' + nn(b.body).replace(/\r\n/g, '\n').replace(/\s+$/, '') + '\n';
     core.writeText(path.join(T.minDir, id + '.md'), txt);
     core.syncWant();
     return { ok: true, updated: hubMatch || undefined, item: h.readMinute(path.join(T.minDir, id + '.md')) };
