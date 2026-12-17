@@ -4,7 +4,7 @@ title: Cold Storage PCR Socket, Sealer Film, Cap 보충
 summary: Cold Storage의 PCR Socket은 Tube만 STARlet으로 옮겨 쓰고 Cap이 꽂힌 Socket은 Storage로 돌아오며, Sealer Film은 Module Index별로 개수를 입력해 Apply하고, 재사용하는 Buffer Cartridge Tub와 Prep Tub는 Cap을 보충한 뒤 [Confirm]으로 기록함
 domain: LOD
 menus: [Material Setup]
-cids: [LI-TSS-DXI-06, LI-TSS-DXI-07, LI-TSS-DXI-08, LI-TSS-DXI-09]
+cids: [LI-TSS-DXI-06, LI-TSS-DXI-07, LI-TSS-DXI-08, LI-TSS-DXI-09, TI-IVT-04-T, LI-IVT-04-T]
 status: 확정
 version:
 date: 2026-11-06
@@ -70,7 +70,7 @@ replaced_by:
 
 21. Prep Consumable Trolley로 입고하는 Tub도 Buffer Cartridge처럼 한 번 쓴 뒤 여분의 Cap을 넣어야 다시 씀. 재사용하려고 Trolley로 돌아오면 Cap 보충 Event Message를 띄움.
 22. Prep 시스템은 Tub를 쓰기 전에 여분의 Cap이 있는지 확인하므로, 쓰는 중에 Error가 나지 않음. 단, 지금 써야 하는데 Cap이 없어 쓸 수 없으면 Error가 남.
-23. 그래서 Prep Tub의 Cap은 Inventory 관리 항목으로 두지 않음.
+23. Trolley로 입고하는 재사용 Tub(LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub)의 여분의 Cap은 Inventory Reagents Tab에서 그 Tub 바로 아래 「{Tub 이름} Spare Cap」 항목으로 보여 줌. Buffer Cartridge Cap(규칙 20)은 그대로 (DS-0014).
 24. Consumable Storage Trolley에 있는 재사용 가능 Tub를 목록으로 보여 줌. Tub는 어느 floor에 있든(1F 반환용 Tray에 돌아온 Tub 포함) 모두 나옴. 정렬은 Trolley floor 내림차순, slot 오름차순임.
 25. 항목별 [Confirm]이나 [Confirm all]을 누르면 MS_Confirm_022를 보여 줌. 항목별 [Confirm]에서 OK를 고르면 그 항목의 Cap 보충을 완료로 기록하고 그 버튼을 비활성으로 하고, [Confirm all]에서 OK를 고르면 목록의 모든 항목의 Cap 보충을 완료로 기록하고 [Confirm all]을 비활성으로 함. 이때부터 Instrument는 그 Tub를 다시 쓸 수 있는 것으로 봄. [Confirm all]은 목록에 [Confirm]이 활성인 항목이 하나 이상 있으면 활성화됨. 저장에 실패하면 MS_Alert_032를 보여 줌.
 26. Load Consumables and Reagents에서 데이터가 있는 Tub Frame을 다시 적재하면 Cap 보충 안내(MS_Alert_021)를 보여 줌 (POL-MAT-007 규칙 8).
@@ -122,3 +122,4 @@ replaced_by:
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
 | | 2026-12-04 | Sealer Film 규칙 8 · 9 · 11을 새 LI-TSS-DXI-07대로 고침: Apply 뒤 Toast 번호 MS_Toast_016 (규칙 8), MS_Confirm_018은 입력값이 있을 때만 (규칙 9), Storage를 닫을 때 3가지 - 변경 없음 / Apply한 Index 있음 MS_Toast_015 / Apply 안 함 MS_Alert_034 (규칙 11) | LI-TSS-DXI-07, J1128 |
 | | 2026-12-15 | 규칙 17 · 18 · 25 버튼 이름 [Confirm refill] → [Confirm], [Confirm all refills] → [Confirm all]의 근거로 고객 결정을 남김(문장은 2026-12-04에 고침) | DS-0016 |
+| | 2026-12-17 | 규칙 23 바꿈: Prep Tub의 Cap을 Inventory 관리 항목으로 두지 않던 것을, Trolley 재사용 Tub 4종의 여분의 Cap을 Inventory Reagents Tab에서 그 Tub 바로 아래 「{Tub 이름} Spare Cap」 항목으로 보여 주도록 바꿈. cids에 TI-IVT-04-T · LI-IVT-04-T 더함 | DS-0014 |
