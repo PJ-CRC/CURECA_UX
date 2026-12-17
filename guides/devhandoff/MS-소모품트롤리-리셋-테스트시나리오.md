@@ -11,19 +11,25 @@
   - 수정 여부를 묻는 Confirm 노출
   - 수정 시, 관련 소모품 Trolley 전체 Reset
 - 소모품 Trolley가 구성된 검체 Trolley 간의 교체도 불가
+- 대상 carrier (Q1-1 · Q1-5 답)
+  - 검체가 적재된 모든 carrier: Socket에 Tube, Tray에 검체 Socket, Trolley에 검체 Tray를 추가하거나 변경할 때
+  - 교체 불가도 Tube · Socket · Tray 모두 해당
+- Reset 범위 (Q1-3 답)
+  - 소모품 Trolley에 적재되는 것 모두: 소모품 · PK/IC
+- 교체 불가 시 Alert로 막음 (Q1-6 답)
+- STAT Storage도 같은 규칙 (Q1-7 답)
+- 검체 Remove
+  - 기존 소모품 Trolley에 필요 항목만 충족되면 장비를 돌릴 수 있으므로 우선 관련 없음으로 봄
+  - 현업 답변 오면 확정
 
 **질문**
 
-- Q1-1. 「검체 Trolley 스캔 시」는 어느 단위까지인가요? Trolley를 스캔할 때만인가요, 아니면 그 Trolley에 속한 Tray · Socket을 스캔할 때(Tube 추가, Socket을 Tray에 넣기)도 같은가요?
-- Q1-2. Confirm에서 OK를 누르면 Reset은 바로 되나요, [Done] 때 되나요?
-- Q1-3. 「관련 소모품 Trolley 전체」에 PK/IC · PCR 구성도 들어가나요?
-- Q1-4. 「검체 Trolley 간의 교체 불가」는 어느 경우인가요?
-  - (가) 구성된 Trolley끼리만 불가
-  - (나) 구성된 Trolley ↔ 구성 안 된 Trolley도 불가
-- Q1-5. 교체 대상은 Tray · Socket · Tube 중 무엇인가요?
-- Q1-6. 교체가 불가할 때 Alert로 막나요?
-- Q1-7. STAT Storage도 소모품이 구성되어 있으면 같은 규칙(Confirm → Reset)인가요?
-- Q1-8. 검체 Remove는 현업 답변 오면 작성 (보류).
+- Q1-2. Confirm에서 OK를 누르면 Reset이 바로 되나요, [Done]을 눌러야 되나요? (기존 Remove · Group Lots Reset Confirm은 OK 때 기록, [Done] 때 반영)
+- Q1-3-2. PCR 시약은 소모품 Trolley가 아니라 PCR Socket으로 Cold Storage에 들어가요. Reset 범위에서 빼면 되나요?
+- Q1-4-2. 「수정」(Confirm → Reset)과 「교체」(불가)를 아래처럼 나누면 맞나요?
+  - 수정: 구성된 검체 Trolley 쪽에 빈 자리로 Tube · Socket · Tray를 **추가**
+  - 교체: 구성된 검체 Trolley에 있던 Tube · Socket · Tray를 다른 곳으로 **옮기거나**, 자리를 **바꿔 끼움**(slot · floor 교체)
+  - 구성 안 된 검체 Trolley에 있던 것을 구성된 쪽으로 옮겨 오면 → 수정(Reset)인가요, 교체(불가)인가요?
 
 ## 2. STAT Storage
 
