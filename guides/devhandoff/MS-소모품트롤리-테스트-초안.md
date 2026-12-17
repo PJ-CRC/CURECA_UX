@@ -202,7 +202,6 @@
 | Q-9 | 현업: 한 번 리셋에 동의한 소모품 Trolley는 [Done] 전까지 다시 묻지 않아도 되는지 (사용자 안: 다시 묻지 않음) |
 | Q-11 | 현업 전달(제안): 나중에 Run Start 단계에서 소모품 Trolley 정보를 불러와 리셋 · 미구성 상태를 안내하면 좋겠음 |
 | Q-24 | 보류(확인): Run Start(= Batch ID 생성)를 선택한 뒤 그 검체 Trolley 또는 STAT은 수정할 수 없는데, View 기능이 필요한지. View 기능은 장착된 검체를 소화하기 위한 총 소모품/시약과 소모품 Trolley별 필요 소모품/시약 정보를 볼 수만 있음 (Trolley 선택 불가). STAT · 검체 Trolley 모두 해당 |
-| Q-26 | 미정: LI-TSS-PSI-01에서 STAT Storage를 몇 행으로 보일지 (제안: 한 행, 이름 「STAT Storage」 고정. 내부 키는 STAT 묶음 ID). Setup Date/Time은 [Done] 시각으로 정함 |
 | Q-3 | 장비사: 검체가 줄 때 남는 소모품 Trolley의 DWP 배정이 유지되는지 (참고용, 리셋안에서는 영향 작음) |
 
 ## 6. STAT Storage (테스트)
@@ -224,7 +223,9 @@
 - Unlock 불가 = STAT Run Start 뒤 투입된 검체가 모두 반환되기 전까지 STAT Storage를 열 수 없음. Load Materials에서 STAT Storage QR을 스캔하면 막음 Alert (개선안 MS_Alert_037과 같음, 사용자)
 - STAT용 소모품 Trolley도 DWP 계획대로 여러 대 가능. 차례(1st · 2nd …)도 검체 Trolley와 같이 붙음 (사용자)
 - Run이 모두 끝나면 소모품 Trolley와의 연결은 자동으로 풀림. 다음은 새로 Select해서 구성하고, 남은 품목은 다시 스캔하면 새 몫으로 카운팅 (사용자. STAT · 검체 Trolley 모두 같음)
-- STAT Storage Door가 닫힐 때마다 LI-TSS-PSI-01에서 STAT Storage가 보여야 함 (사용자). 어떻게 보일지(행 수 · 구분 값)는 미정 → Q-26
+- STAT Storage Door가 닫힐 때마다 LI-TSS-PSI-01에서 STAT Storage가 보여야 함 (사용자). **한 행**으로 보임. 이름은 「STAT Storage」 고정 (사용자)
+  - 한 번에 STAT 묶음은 하나뿐(잠금 정책)이라 이름이 그 순간의 키. 지난 STAT과 섞이지 않게 내부에서는 STAT 묶음 ID를 둠 (첫 Socket 넣을 때 생성, Run이 끝나 연결이 풀리면 닫음, Run Start 뒤 Batch ID와 이어 붙임)
+  - Run Start 뒤에도 STAT 검체가 모두 반환되기 전까지 목록에 남음 (검체 Trolley와 같음). 골랐을 때 View 여부는 Q-24
   - Setup Date/Time = STAT Storage 화면(LI-TSS-DXI-01)의 [Done] 시각 (사용자 2026-12-17)
     - 근거: 검체 Trolley는 [Done] 시각이 Setup Date/Time (POL-MAT-006 규칙 10). LI-TSS-DXI-01은 storage를 물리적으로 닫으면 [Done]과 같은 동작 → 결국 「변경을 저장하며 Door를 닫은 마지막 시각」
     - 변경 없이 닫으면 저장하지 않으므로 시각도 바뀌지 않음
