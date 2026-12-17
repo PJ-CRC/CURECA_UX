@@ -1,107 +1,61 @@
-# MS 소모품 Trolley · 리셋 기준 테스트 시나리오 (테스트용)
+# MS 소모품 Trolley · 리셋 기준 초안 (테스트용)
 
-> 상태: 테스트 (2026-12-17). 고객 답을 받기 전, **1안 · 리셋으로 간다는 가정**으로 쓴 시나리오. 확정이 아니므로 정책서 · 화면 정의서 · 작업 기록에 반영하지 않음.
-> 기준: `MS-소모품트롤리-STAT-개선안.md` 4-3 알럿 기준표, 12-2 테스트 3 · 리셋안. 이 문서에 없는 판단은 맨 아래 「확인 필요」에 둠. 최종 확인: 서보경.
+> 상태: 테스트 초안 (2026-12-17). 고객 답을 받기 전, **리셋으로 간다는 가정**의 초안. 확정이 아니므로 정책서 · 화면 정의서 · 작업 기록에 반영하지 않음.
+> 초안 본문은 사용자가 준 글. 질문은 각 절 아래 「질문」에 두고, 답을 받으면 본문에 반영함. 최종 확인: 서보경.
 
 ---
 
-## 0. 전제 · 말
+## 1. 소모품 Trolley가 구성된 검체 Trolley 수정
 
-- **연결 있음** = 그 검체 Trolley · STAT Storage에 소모품 구성이 있음 (PK/IC · PCR · 소모품 중 1개 이상, Loading 포함).
-- **리셋** = 그 검체 Trolley(또는 STAT Storage)에 엮인 소모품 구성 **전체**를 지움.
-  - PK/IC · PCR · 소모품, 모든 차례
-  - 차례와 소모품 Trolley Name(0000-0000) 연결 삭제
-  - 다음에 Select 팝업에서 고르면 새 계획으로 차례가 새로 생김 (괄호 없이 차례만)
-- **Run 중인 검체 Trolley** = [Run Start] 뒤부터 그 검체가 모두 끝날 때까지. STAT Storage는 STAT Run Start 뒤부터 회수 전까지.
-- **반영 시점**: 리셋 · 옮기기는 모두 **[Done] 때 반영**. Confirm의 OK는 동의만 기록. [Done] 전에 메뉴를 벗어나면(MS_Confirm_024) 아무것도 바뀌지 않음.
-- **표기 예**: 검체 Trolley `A(0000-0000)` · `B(0000-0000)`, 소모품 Trolley `1st Trolley (0001-0001)`.
-- 리셋 Confirm은 테스트 3과 같이 **MS_Confirm_031 (Reset)** 으로 부름. 문구는 미정(확인 필요 1).
+- 소모품 Trolley가 구성된 검체 Trolley 스캔 시, Confirm 노출 필요
+  - 수정 여부를 묻는 Confirm 노출
+  - 수정 시, 관련 소모품 Trolley 전체 Reset
+- 소모품 Trolley가 구성된 검체 Trolley 간의 교체도 불가
 
-## 1. 검체 쪽 (A) — 리셋 기준
+**질문**
 
-| No | 화면 | 전제 | 동작 | 기대 결과 |
-|---|---|---|---|---|
-| R-A-1 | SAM-01-02 | Socket이 연결 있는 검체 Trolley(A)에 적재됨 | Tube를 더 꽂으려고 그 Socket 스캔 | **불가** — MS_Alert_041. Socket에 Tube 추가 안 됨 |
-| R-A-1' | SAM-01-02 | 연결 없음 | 〃 | 지금처럼 추가 |
-| R-A-2 | SAM-01-01 · 03 · 04 | Tube가 연결 있는 A의 Socket에 꽂혀 있음 | 그 Tube를 다른 Socket에서 스캔(옮기기) | **불가** — MS_Alert_040. 먼저 [Remove] 뒤 다시 적재 |
-| R-A-2' | 〃 | 연결 없음 | 〃 | 지금처럼 MS_Confirm_001 |
-| R-A-3 | CMP-01 | 연결 있는 A의 Socket | Tube [Remove] | MS_Confirm_031(Reset, A) → OK → [Done] 때 A의 소모품 구성 전체 리셋 |
-| R-A-4 | SAM-02-02 | Socket이 연결 있는 A의 Tray에 있음 | 그 Socket을 다른 Tray에서 스캔(옮겨 옴) | MS_Confirm_031(Reset, A) → [Done] 때 A 리셋 |
-| R-A-5 | SAM-02-02 | 받는 Tray가 연결 있는 B에 있음 | Socket 추가 | MS_Confirm_031(Reset, B) → [Done] 때 B 리셋 |
-| R-A-4·5 | SAM-02-02 | 옮기는 쪽 A, 받는 쪽 B 둘 다 연결 있음 | Socket 옮겨 옴 | MS_Confirm_031 하나에 A · B 함께 → [Done] 때 A · B 모두 리셋 |
-| R-A-6 | SAM-02-02 | 연결 있는 A의 Tray slot에 Socket이 있음 | 그 slot에 다른 Socket 스캔(교체) | MS_Confirm_031(Reset, A) → [Done] 때 A 리셋 |
-| R-A-7 | CMP-01 | 연결 있는 A의 Tray | Socket [Remove] | MS_Confirm_031(Reset, A) |
-| R-A-8 | SAM-03-02 | Tray가 연결 있는 A에 있음 | 그 Tray를 다른 검체 Trolley에서 스캔(옮겨 옴) | MS_Confirm_031(Reset, A, 받는 쪽도 연결 있으면 함께) |
-| R-A-9 | SAM-03-02 | 연결 있는 A | 같은 A 안에서 층만 옮김 | 리셋 없음 — MS_Confirm_007 그대로 |
-| R-A-10 | SAM-03-02 | 받는 검체 Trolley B가 연결 있음 | Tray 추가 | MS_Confirm_031(Reset, B) |
-| R-A-11 | SAM-03-02 | 연결 있는 A의 floor에 Tray가 있음 | 그 floor에 다른 Tray 스캔(교체) | MS_Confirm_031(Reset, A) |
-| R-A-12 | CMP-01 | 연결 있는 A | Tray [Remove] | MS_Confirm_031(Reset, A) |
-| R-A-13 | LCR-01-02 · 04, LCR-02-01 · 03 | 연결 있는 A의 검체 Tray · Trolley | 소모품용으로 스캔(용도 바꾸기) | MS_Confirm_031(Reset, A). 연결 없으면 지금처럼 MS_Confirm_009 · 012 |
-| R-A-0 | 위 모든 Confirm | — | Cancel | 스캔 취소, 현재 화면 유지 (기존 스캔 Confirm과 같음) |
-| R-A-00 | 위 모든 Confirm | OK 뒤 | [Done] 누르지 않고 메뉴 이탈 | MS_Confirm_024 → Leave 시 리셋 · 옮기기 모두 반영 안 됨 |
+- Q1-1. 「검체 Trolley 스캔 시」는 어느 단위까지인가요? Trolley를 스캔할 때만인가요, 아니면 그 Trolley에 속한 Tray · Socket을 스캔할 때(Tube 추가, Socket을 Tray에 넣기)도 같은가요?
+- Q1-2. Confirm에서 OK를 누르면 Reset은 바로 되나요, [Done] 때 되나요?
+- Q1-3. 「관련 소모품 Trolley 전체」에 PK/IC · PCR 구성도 들어가나요?
+- Q1-4. 「검체 Trolley 간의 교체 불가」는 어느 경우인가요?
+  - (가) 구성된 Trolley끼리만 불가
+  - (나) 구성된 Trolley ↔ 구성 안 된 Trolley도 불가
+- Q1-5. 교체 대상은 Tray · Socket · Tube 중 무엇인가요?
+- Q1-6. 교체가 불가할 때 Alert로 막나요?
+- Q1-7. STAT Storage도 소모품이 구성되어 있으면 같은 규칙(Confirm → Reset)인가요?
+- Q1-8. 검체 Remove는 현업 답변 오면 작성 (보류).
 
-## 2. 리셋 뒤 다시 구성
+## 2. STAT Storage
 
-| No | 화면 | 전제 | 동작 | 기대 결과 |
-|---|---|---|---|---|
-| R-R-1 | PSI-01 | A가 리셋됨 | Select 팝업에서 A 선택 | 새로 계산. 오른쪽 목록 차례만(괄호 없음), 상태 없음 |
-| R-R-2 | LCR-01-01 | 〃 | 오른쪽 목록 확인 | 이전 차례 · Trolley Name 연결 없음 |
-| R-R-3 | LCR-01-02 · 01-03 · 01-04 · 02-02 | 리셋 전 A의 소모품 Trolley에 실려 있던 Rack · Tray | 새 차례 구성 중 그 품목 스캔 | **Popup 없이** 새 차례 몫으로 카운팅 |
-| R-R-4 | PKI-02 · 03 · 04 | 리셋 전 A에 실린 PK/IC Socket · Tube | 〃 | Popup 없이 새 몫으로 카운팅 |
-| R-R-5 | 도킹 | 리셋 뒤 다시 구성하지 않은 옛 소모품 Trolley | 장비에 도킹 | C-2 Event (차례 연결이 없는 소모품 Trolley, 배정 DWP 없음) — 진행 불가 |
-| R-R-6 | PSI-01 | 검체가 줄어 차례가 줄어듦 (예: 4대 → 2대) | 리셋 뒤 다시 선택 | 새 계획대로 1st · 2nd만 생김. 옛 3 · 4번 Trolley는 연결 없음 → 도킹 시 R-R-5 |
+- 검체 Trolley 선택 팝업에 노출
+  - 시점 : STAT Storage Door 열고 닫을 때 노출
+  - 검체 Trolley 선택 팝업에서 STAT의 필요 소모품/시약 개수 확인 및 파악 가능
+- Run Start 선택 시, 현재 장착된 소모품 Trolley 바로 다음 순번에 STAT 소모품 Trolley 위치
+  - 기존 소모품 Trolley 순번에서 [In Use] 상태인 Trolley 바로 다음 순번으로 배치됨
+- Run Start 버튼 선택 시 → STAT Storage는 투입된 검체가 모두 반환되기 전까지 Unlock 불가
+- 논리적 점유 정책 삭제
+  - 장비 사용 중 & 적재된 위치에 없음 상태를 뜻함 = 케이스 발현 불가로 삭제
 
-## 3. STAT Storage
+**질문**
 
-| No | 화면 | 전제 | 동작 | 기대 결과 |
-|---|---|---|---|---|
-| R-S-1 | DXI-01 | STAT Storage 연결 있음, STAT Run 전 | Socket 추가 | MS_Confirm_031(Reset, STAT Storage) → [Done] 때 STAT용 소모품 구성 리셋 |
-| R-S-2 | DXI-01 · CMP-01 | 〃 | Socket [Remove] | MS_Confirm_031(Reset, STAT Storage) |
-| R-S-3 | DXI-01 | A 연결 있음, STAT 연결 있음 | A의 Tray에 있던 Socket을 STAT에 넣음 | MS_Confirm_031에 A · STAT Storage 함께 → [Done] 때 둘 다 리셋 |
-| R-S-4 | DXI-01 | A 연결 있음, STAT 연결 없음 | 〃 | MS_Confirm_031(Reset, A) |
-| R-S-5 | DXI-01 | A 연결 없음, STAT 연결 있음 | 〃 | 확인 필요 3 |
-| R-S-6 | DXI-01 | 둘 다 연결 없음 | 〃 | MS_Confirm_033 → [Done] 때 Tray 연결 해제, STAT으로 이동 |
-| R-S-7 | SAM-01-02 | Socket이 연결 있는 STAT Storage에 있음 | Tube 추가하려고 Socket 스캔 | 불가 — MS_Alert_041 (R-A-1과 같음, 확인 필요 4) |
-| R-S-8 | DXI | STAT Run Start 뒤 | STAT Storage QR 스캔 | 불가 — MS_Alert_037 (회수 전까지) |
+- Q2-1. 「Door 열고 닫을 때 노출」은 Door를 닫아 적재가 저장된 뒤에 선택 팝업에 STAT이 보인다는 뜻인가요? 열려 있는 동안은 안 보이나요?
+- Q2-2. STAT에 검체가 없으면 선택 팝업에 STAT을 안 보이게 하나요, 빈 상태로 보이나요?
+- Q2-3. Run Start 때 [In Use]인 소모품 Trolley가 없으면 STAT 소모품 Trolley는 몇 번째에 놓이나요?
+  - 예: 교체 대기 중이거나, Run 전에 함께 넣은 경우
+- Q2-4. Unlock 불가 중에 STAT Storage QR을 스캔하면 Alert로 막나요?
+- Q2-5. 「논리적 점유 정책」은 POL-LOD-003의 그 내용(STAT은 검체만, 논리적 점유)을 가리키나요?
 
-## 4. 소모품 쪽 (B) — 리셋안에서도 같음
+## 3. DX 적재
 
-옮기는 품목이 **원래 있던 소모품 Trolley 상태**로 판단.
+- MB Tube, Buffer Cartridge, PCR 시약은 잔여 소모품 및 시약의 재장착 허용함
+- 그 외 소모품/시약은 신규 물품만 장착 허용함
+  - Tip은 기능장치 버퍼 공간에 거치하여 사용하며, 사용 완료 후 자동 폐기 처리됨
 
-| No | 화면 | 전제 | 동작 | 기대 결과 |
-|---|---|---|---|---|
-| R-B-1 | LCR-01-02 · 03 · 04, LCR-02-02, PKI-02 · 03 · 04, SAM-02-01 · 03, SAM-03-01 · 03 | 원래 Trolley가 Run 중인 검체 Trolley(STAT 포함)에 엮임, 상태 무관 | 그 품목을 다른 곳에서 스캔 | 불가 — MS_Alert_038 |
-| R-B-2 | 〃 | Run 전 · Loading | 〃 | 지금처럼 옮기기 Confirm (010 · 011 · 007 · 008 · 026 · 014 · 003 · 006) → [Done] 때 반영, 원래 Trolley Loading 그대로 |
-| R-B-3 | 〃 | Run 전 · Ready | 〃 | MS_Confirm_032 ({검체 Trolley} – {소모품 Trolley}는 원래 쪽) → [Done] 때 원래 Trolley Loading |
-| R-B-4 | 〃 | In use (도킹됨) | 〃 | 이미 막힘 — 도킹된 Trolley Alert |
-| R-B-5 | 〃 | Run 끝난 뒤 · Returned | 〃 | Popup 없이 바로 옮김 |
-| R-B-6 | LCR-01-03 | 자기 Ready Trolley 화면 | [Remove]로 필요 수량보다 모자라게 함 | Popup 없음, [Done] 때 Ready → Loading |
+**질문**
 
-## 5. Socket 용도 바꾸기
-
-| No | 화면 | 전제 | 동작 | 기대 결과 |
-|---|---|---|---|---|
-| R-U-1 | SAM-01-02 | PK/IC Tube가 담긴 Socket | 검체 흐름에서 스캔 | 불가 — MS_Alert_036, 새 Socket 사용 |
-| R-U-2 | PKI-02 · 04 | 연결 있는 검체 Socket | PK/IC 흐름에서 스캔 | 불가 — MS_Alert_039, 새 Socket 사용 |
-| R-U-3 | PKI-02 · 04 | 연결 없는 검체 Socket | 〃 | 지금처럼 MS_Confirm_013 |
-
-## 6. 도킹 · 진행 (Event, 리셋안에서도 같음)
-
-| No | 상황 | 기대 결과 |
-|---|---|---|
-| R-C-1 | 차례가 아닌 소모품 Trolley 도킹 | C-1 Event: 지금 차례 Trolley 이름 |
-| R-C-2 | 차례 연결 없는 Trolley 도킹 (리셋 뒤 옛 Trolley 포함) | C-2 Event: 구성되지 않음, 진행 불가 |
-| R-C-3 | STAT용 Trolley 도킹, STAT [Run] 전 | C-3 Event: STAT [Run]을 누르면 진행 |
-| R-C-4 | Ready 아닌 Trolley 도킹 | C-4 Event: 진행 불가, 모자란 품목 |
-| R-C-5 | 교체 대상이 바뀜 (3번 → STAT) | C-5 Event: 새 대상 이름 |
-| R-C-6 | 교체 알림 때 다음 차례가 Ready 아님 | C-6 Event: 교체 알림에 함께 |
-
-## 7. 확인 필요
-
-1. **MS_Confirm_031 (Reset) 문구**: 개선안 6-3의 문구는 다시 계산(Recalculate)용. 리셋용 Main · Sub · 버튼 문구가 없음.
-2. **Remove도 리셋하는지**: 고객 답 대기. 장비사 답이 「바뀐 만큼만 줄어듦」이고 고객이 원하면 Remove(R-A-3 · 7 · 12, R-S-2)는 리셋 없이 진행하고 없어진 차례만 연결 해제. 이 문서는 우선 **리셋**으로 씀.
-3. **R-S-5**: 검체 Trolley는 연결 없음, STAT은 연결 있음일 때 MS_Confirm_033과 MS_Confirm_031 중 무엇을 띄울지 (둘 다인지).
-4. **R-S-7**: STAT Storage에 있는 Socket에도 Tube 추가 불가(MS_Alert_041)를 그대로 적용하는지. 기준표 A-1은 검체 Trolley 기준으로만 적혀 있음.
-5. **R-A-0 Cancel 동작**: 개선안에 없음. 기존 스캔 Confirm의 「현재 화면 유지」로 씀.
-6. **STAT Socket을 검체 Tray로 옮기는 반대 방향**: 개선안에 없어 시나리오에 넣지 않음.
-7. **리셋 뒤 옛 소모품 Trolley를 도킹 전에 알릴지**: 지금은 도킹 때 C-2 Event로만 막힘 (고객 질문 4번).
+- Q3-1. 「DX 적재」는 어느 메뉴 · 장치인가요? Load Materials(LI-TSS-DXI)의 Dx 쪽 Storage를 말하나요?
+- Q3-2. 「MB Tube」가 맞는 이름인가요? 기준데이터의 품목 이름과 맞추려고 여쭤봐요.
+- Q3-3. 신규만 허용하는 품목에 사용한 것을 스캔하면 Alert로 막나요?
+- Q3-4. 신규인지 사용한 것인지는 무엇으로 가리나요? L-IOS의 사용 정보(잔여량 · 사용 횟수)로 보나요?
+- Q3-5. 개선안 1장은 반환된 품목을 모두 다시 쓴다고 되어 있어요(고객 운영 정책서 3.8-2). 이 초안은 세 품목만 다시 쓰는데, 소모품 Trolley로 반환된 품목에도 이 제한이 걸리나요?
+- Q3-6. Tip은 자동 폐기되니 소모품 Trolley 1F로 반환되지 않나요?
