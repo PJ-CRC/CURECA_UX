@@ -1,5 +1,5 @@
 {
-  "at": 1797471680255,
+  "at": 1797471845889,
   "pc": "BREX_06",
   "by": "최고관리자",
   "data": {
@@ -19582,11 +19582,6 @@
       ],
       [
         3,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/20025"
-      ],
-      [
-        3,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19441"
       ],
@@ -19616,19 +19611,9 @@
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19945"
       ],
       [
-        6,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/20025"
-      ],
-      [
         7,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/20012"
-      ],
-      [
-        7,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/20025"
       ],
       [
         7,
@@ -19652,11 +19637,6 @@
       ],
       [
         9,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/20025"
-      ],
-      [
-        9,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19436"
       ],
@@ -19674,11 +19654,6 @@
         11,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18289"
-      ],
-      [
-        11,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/20025"
       ],
       [
         11,
@@ -19702,11 +19677,6 @@
       ],
       [
         13,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/20025"
-      ],
-      [
-        13,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19902"
       ],
@@ -19724,11 +19694,6 @@
         15,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19902"
-      ],
-      [
-        15,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/20025"
       ],
       [
         15,
@@ -19752,11 +19717,6 @@
       ],
       [
         17,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/20025"
-      ],
-      [
-        17,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19952"
       ],
@@ -19774,11 +19734,6 @@
         19,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18976"
-      ],
-      [
-        19,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19644"
       ],
       [
         19,
@@ -19802,11 +19757,6 @@
       ],
       [
         21,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19644"
-      ],
-      [
-        21,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18977"
       ],
@@ -19827,11 +19777,6 @@
       ],
       [
         23,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19644"
-      ],
-      [
-        23,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18977"
       ],
@@ -19849,11 +19794,6 @@
         25,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19167"
-      ],
-      [
-        25,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19644"
       ],
       [
         25,
@@ -19887,11 +19827,6 @@
       ],
       [
         28,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19644"
-      ],
-      [
-        28,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19167"
       ],
@@ -19922,11 +19857,6 @@
       ],
       [
         31,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19644"
-      ],
-      [
-        31,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19614"
       ],
@@ -19944,11 +19874,6 @@
         33,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19358"
-      ],
-      [
-        33,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19644"
       ],
       [
         33,
@@ -19972,11 +19897,6 @@
       ],
       [
         35,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19644"
-      ],
-      [
-        35,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/13619"
       ],
@@ -19994,11 +19914,6 @@
         37,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/15006"
-      ],
-      [
-        37,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19644"
       ],
       [
         37,
@@ -20022,11 +19937,6 @@
       ],
       [
         39,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19644"
-      ],
-      [
-        39,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18844"
       ],
@@ -20047,11 +19957,6 @@
       ],
       [
         41,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19141"
-      ],
-      [
-        41,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/14673"
       ],
@@ -20069,11 +19974,6 @@
         43,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16973"
-      ],
-      [
-        43,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19141"
       ],
       [
         43,
@@ -20107,11 +20007,6 @@
       ],
       [
         46,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19141"
-      ],
-      [
-        46,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18762"
       ],
@@ -20129,11 +20024,6 @@
         48,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18912"
-      ],
-      [
-        48,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19141"
       ],
       [
         48,
@@ -20157,11 +20047,6 @@
       ],
       [
         50,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19141"
-      ],
-      [
-        50,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18996"
       ],
@@ -20182,11 +20067,6 @@
       ],
       [
         52,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19141"
-      ],
-      [
-        52,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18997"
       ],
@@ -20204,11 +20084,6 @@
         54,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18852"
-      ],
-      [
-        54,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/19141"
       ],
       [
         54,
@@ -20242,11 +20117,6 @@
       ],
       [
         57,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
-      ],
-      [
-        57,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17525"
       ],
@@ -20274,11 +20144,6 @@
         60,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17696"
-      ],
-      [
-        60,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
       ],
       [
         60,
@@ -20312,11 +20177,6 @@
       ],
       [
         63,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
-      ],
-      [
-        63,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18217"
       ],
@@ -20344,11 +20204,6 @@
         66,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18217"
-      ],
-      [
-        66,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
       ],
       [
         66,
@@ -20382,11 +20237,6 @@
       ],
       [
         69,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
-      ],
-      [
-        69,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18572"
       ],
@@ -20417,11 +20267,6 @@
       ],
       [
         72,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
-      ],
-      [
-        72,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17909"
       ],
@@ -20441,19 +20286,9 @@
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18298"
       ],
       [
-        74,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
-      ],
-      [
         75,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18359"
-      ],
-      [
-        75,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
       ],
       [
         75,
@@ -20486,19 +20321,9 @@
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18364"
       ],
       [
-        78,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
-      ],
-      [
         79,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18371"
-      ],
-      [
-        79,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
       ],
       [
         80,
@@ -20506,19 +20331,9 @@
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18373"
       ],
       [
-        80,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
-      ],
-      [
         81,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18380"
-      ],
-      [
-        81,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
       ],
       [
         82,
@@ -20526,19 +20341,9 @@
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18452"
       ],
       [
-        82,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/18561"
-      ],
-      [
         83,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
-      ],
-      [
-        83,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
       ],
       [
         83,
@@ -20572,11 +20377,6 @@
       ],
       [
         86,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
-      ],
-      [
-        86,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
@@ -20604,11 +20404,6 @@
         89,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
-      ],
-      [
-        89,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
       ],
       [
         89,
@@ -20642,11 +20437,6 @@
       ],
       [
         92,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
-      ],
-      [
-        92,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
@@ -20674,11 +20464,6 @@
         95,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
-      ],
-      [
-        95,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
       ],
       [
         95,
@@ -20712,11 +20497,6 @@
       ],
       [
         98,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
-      ],
-      [
-        98,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
@@ -20744,11 +20524,6 @@
         101,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
-      ],
-      [
-        101,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
       ],
       [
         101,
@@ -20782,11 +20557,6 @@
       ],
       [
         104,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
-      ],
-      [
-        104,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
@@ -20814,11 +20584,6 @@
         107,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
-      ],
-      [
-        107,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
       ],
       [
         107,
@@ -20852,11 +20617,6 @@
       ],
       [
         110,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
-      ],
-      [
-        110,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
@@ -20884,11 +20644,6 @@
         113,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
-      ],
-      [
-        113,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
       ],
       [
         113,
@@ -20922,11 +20677,6 @@
       ],
       [
         116,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
-      ],
-      [
-        116,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
@@ -20954,11 +20704,6 @@
         119,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
-      ],
-      [
-        119,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
       ],
       [
         119,
@@ -20992,11 +20737,6 @@
       ],
       [
         122,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
-      ],
-      [
-        122,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
       ],
@@ -21024,11 +20764,6 @@
         125,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/16574"
-      ],
-      [
-        125,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
       ],
       [
         125,
@@ -21062,11 +20797,6 @@
       ],
       [
         128,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
-      ],
-      [
-        128,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17697"
       ],
@@ -21087,11 +20817,6 @@
       ],
       [
         130,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
-      ],
-      [
-        130,
         3,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17743"
       ],
@@ -21109,11 +20834,6 @@
         132,
         1,
         "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17938"
-      ],
-      [
-        132,
-        4,
-        "https://dev.azure.com/SG-Collaboration-Projects/STAgora/_workitems/edit/17985"
       ],
       [
         132,
@@ -21514,7 +21234,7 @@
         ]
       }
     ],
-    "at": 1797471680252,
+    "at": 1797471845886,
     "readonly": true,
     "azure": true,
     "wbs": true,
