@@ -99,6 +99,9 @@
   - 단, 소모품 Trolley 리셋할 경우, 하위에 구성된 PK/IC Tube와 Socket 그리고 PCR Box와 Socket 데이터 관계는 유지한다.
     - 어느 검체 Trolley 몫인지는 풀림. 다시 구성할 때 Socket을 스캔하면 새 몫으로 카운팅 (Tube · Box는 다시 스캔하지 않음)
 - 검체 Trolley Run 시작 후, 수정 불가
+  - Run Start를 누르면 Batch ID가 생김. **Batch ID가 있는 검체 Trolley는 수정 불가** (사용자)
+    - 검체 Trolley를 장착하는 모듈은 Sample Storage. Sample Storage가 paused면 검체 Trolley를 빼낼 수 있지만, Batch ID가 있으므로 수정 불가
+  - Run Start 전이면 장비에 장착되어 있어도 수정 가능 (사용자)
   - **보류 (Q-8, 현업 확인 예정)**: 장비에 장착되어 running 중인 검체 Trolley는 수정을 막는 정책이 먼저 (사용자)
   - **보류 (Q-8)**: Run Start를 눌렀어도 앞 작업 때문에 대기 중이면 수정 가능 (사용자)
 - 검체 변경(옮기기 · slot · floor 교체, 같은 Trolley 안 층 이동 포함)도 리셋 (사용자)
@@ -170,6 +173,8 @@
 | D-6 | STAT Storage | 모두 | STAT Run Start 뒤 STAT Storage를 열려 함 | 불가 (투입된 검체가 모두 반환되기 전까지) |
 | X-1 | 모든 carrier | 모두 | 검체 Trolley가 장비에서 running 중 | **보류 (Q-8)**. 안: 수정 불가 (In use · Returned 소모품 Trolley는 리셋 안 됨) |
 | X-2 | 모든 carrier | 모두 | Run Start를 눌렀지만 앞 작업 때문에 대기 중 | **보류 (Q-8)**. 안: 수정 가능. Ready · Loading 소모품 Trolley 리셋 |
+| X-3 | 모든 carrier | 모두 | 장비에 장착됨, Run Start 전 (Batch ID 없음) | 수정 가능. 리셋 (사용자) |
+| X-4 | 모든 carrier | 모두 | Batch ID 있음 (Sample Storage paused로 빼낸 경우 포함) | 수정 불가 (사용자) |
 | N-1 | 모든 carrier | 모두 | 양쪽 모두 구성 없음 | 지금 동작 그대로 |
 
 ### 5-3. 리셋 뒤
