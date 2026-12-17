@@ -280,7 +280,9 @@
       if (c.value === '*') { if (c.checked) toBoxes(sel).forEach(function(x){ if (x !== c) x.checked = false; }); }
       toLabel(sel);
     });
-    f.addEventListener('click', function(e){ if (!tod.hidden && !sel.contains(e.target)) openTo(false); });
+    // 드롭다운 밖 어디를 눌러도 닫는다(2026-12-17 - 예전에는 보내기 칸 안을 눌러야만 닫혀, 설정 › 메시지 화면에서는 열린 채로 남았다)
+    var outside = function(e){ if (!sel.isConnected) { document.removeEventListener('pointerdown', outside, true); return; } if (!tod.hidden && !sel.contains(e.target)) openTo(false); };
+    document.addEventListener('pointerdown', outside, true);
     f.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !tod.hidden) { e.stopPropagation(); openTo(false); tob.focus(); } });
     if (bellPeople) fill(); else fetch('/api/notices/people', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : { items: [] }; }).then(function(d){ bellPeople = d.items || []; fill(); }).catch(function(){ bellPeople = []; });
     var sendIt = function(){
@@ -701,7 +703,7 @@
       busy = true; var w = add('cl-bot', '<span class="cl-dots" aria-label="답을 기다리는 중"><i></i><i></i><i></i></span>');
       fetch('/api/assist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: t, from: here }) })
         .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.error || '답을 받지 못했습니다.'); return j; }); })
-        .then(function(j){ w.innerHTML = (j.ai ? '<span class="cl-tag cl-ai">AI 답</span>' : '') + esc(j.answer) + links(j.links); })
+        .then(function(j){ w.innerHTML = (j.ai ? '<span class="cl-tag cl-ai">AI 답</span>' : '') + esc(j.answer).replace(/\n/g, '<br>') + links(j.links); })
         .catch(function(e){ w.innerHTML = '<span class="cl-err">' + esc(e.message || '답을 받지 못했습니다.') + '</span>'; })
         .then(function(){ busy = false; log.scrollTop = log.scrollHeight; });
     });
