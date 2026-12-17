@@ -10,7 +10,7 @@ date: 2026.11.19
 author: 이상헌
 client_mode: []
 user_type: [Service, Admin, User]
-policies: [POL-INV-001, POL-INV-002, POL-INV-003, POL-INV-004, POL-INV-006, POL-INV-007, POL-LOD-004, POL-EQP-009, DS-0014]
+policies: [POL-INV-001, POL-INV-002, POL-INV-003, POL-INV-004, POL-INV-006, POL-INV-007, POL-LOD-004, POL-EQP-009]
 basis: 2026-12-17 15:05 · history c16c17963
 basis_versions:
   rules: CURECA 작업규칙 @2026-11-25 20:02
