@@ -140,8 +140,23 @@ on('GET', '/api/history', ({ q, T }) => {
   // 고유 ID(PC 코드 + 요청 번호, 2026-11-27): 기록에 없으면(예전 기록) 그 PC의 코드로. 코드를 아직 모르는 PC(예전 버전)는 비워 둔다
   core.pcCode(); const codes = core.pcCodes();
   for (const e of items) if (e.kind === 'request' && !e.uid && e.reqId) e.uid = core.reqUid(String(e.id || '').replace(/_R\d+$/, ''), e.reqId, codes);
-  return { pc: C.pcName, pcSlug: C.pcSlug, pcCode: core.pcCode(), team: all ? '' : T.team, syncing: !!(st && st.busy) || !!(helpers.isLoginOpen && helpers.isLoginOpen()), sync: st, items };
+  return { pc: C.pcName, pcSlug: C.pcSlug, pcCode: core.pcCode(), team: all ? '' : T.team, syncing: !!(st && st.busy) || !!(helpers.isLoginOpen && helpers.isLoginOpen()), sync: st, items, ...(all ? {} : specScreens(T)) };
 });
+/* 화면 정의서의 화면 ID → 화면명 · 메뉴(폴더)와 메뉴 순서(meta.menuOrder)(2026-12-17, 변경 이력 「메뉴」 고르기). tobe를 먼저, 1분 동안 다시 읽지 않는다 */
+const SCR_CACHE = {};
+function specScreens(T) {
+  const id = specDoc(T); if (!id) return {};
+  const k = T.team + '|' + id, c = SCR_CACHE[k]; if (c && Date.now() - c.at < 60000) return c.v;
+  const map = {}, tobe = {}, menu = {};
+  for (const f of specFiles(T, id)) {
+    const cid = path.basename(f.rel, '.md'), tb = /^tobe\//.test(f.rel); if (map[cid] && tobe[cid] && !tb) continue;
+    const h = screenHead(core.readText(f.abs)), id2 = String(h.fm.cid || cid); map[id2] = h.title; tobe[cid] = tb;
+    const parts = f.rel.replace(/\\/g, '/').split('/'); if (parts.length >= 3) menu[id2] = parts[parts.length - 2];
+  }
+  const meta = core.readJson(path.join(T.guideRoot, id, 'meta.json')) || {};
+  const v = { screens: map, screenMenu: menu, menuOrder: Array.isArray(meta.menuOrder) ? meta.menuOrder : [] };
+  SCR_CACHE[k] = { at: Date.now(), v }; return v;
+}
 /* 케이스 채우기(2026-12-07): 기록에 case가 없으면(12-07 전 기록 · 다른 PC 예전 버전) 같은 이름의 작업 이력 note 첫 줄에서 읽는다(usage.js caseOf).
    요청 유형이 비었거나 「요청」뿐이면 케이스 이름으로(사용량 통계 요청 유형 · 유형순) */
 const CASE_NAME = { 1: 'Case 1 · 부분 수정', 2: 'Case 2 · 신규 화면', 3: 'Case 3 · 다시 그리기' };
@@ -1230,10 +1245,15 @@ async function azureWbs(T, cx) {
       const num = (x) => (x == null || x === '' ? null : +x);
       p[kind] = { id: k.id, title: t, who: azWho(k.fields['System.AssignedTo']), st: azState(k.fields['System.State']), raw: String(k.fields['System.State'] || ''), s: d0(k.fields[sf]), e: d0(k.fields[ef]), oe: num(k.fields[OE]), cw: num(k.fields[CW]) };
     });
-    const sl = { part: wbsPart(s.group), ver: s.ver, id: s.id, menu: String(f['System.Title'] || ''), s: d0(f[sf]), e: d0(f[ef]), st: azState(f['System.State']), raw: String(f['System.State'] || ''), who: azWho(f['System.AssignedTo']) };
+    // Part 「All」(2026-12-17): 채널 업무를 All 보고서에 다 넣으므로 User Story 제목의 두 번째 [대괄호]로 채널을 나눈다(「[기획][운영팀]…」 → 운영팀). 없으면 All 그대로
+    let pt = wbsPart(s.group); if (/^all$/i.test(pt)) { const c2 = /^\s*\[[^\]]*\]\s*\[([^\]]+)\]/.exec(String(f['System.Title'] || '')); if (c2 && c2[1].trim()) pt = c2[1].trim(); }
+    const sl = { part: pt, ver: s.ver, id: s.id, menu: String(f['System.Title'] || ''), s: d0(f[sf]), e: d0(f[ef]), st: azState(f['System.State']), raw: String(f['System.State'] || ''), who: azWho(f['System.AssignedTo']) };
     if (!pairs.length) lines.push(Object.assign({ name: '', UX: null, UI: null, solo: true }, sl));
     pairs.sort((a, b) => ((a.UX || a.UI).s || 0) - ((b.UX || b.UI).s || 0)).forEach((p) => lines.push(Object.assign({}, sl, p)));
   });
+  // 같은 버전 안에서 Part끼리 모은다(그 버전에서 처음 나온 순서, 원래 순서는 유지) - 제목으로 나눈 채널이 섞여 나오지 않게
+  { const vo = {}, po = {}; reps.forEach((x, i) => { vo[x.ver] = i; }); lines.forEach((l) => { const k = l.ver + '|' + l.part; if (!(k in po)) po[k] = Object.keys(po).length; });
+    const ix = new Map(lines.map((l, i) => [l, i])); lines.sort((a, b) => (vo[a.ver] - vo[b.ver]) || (po[a.ver + '|' + a.part] - po[b.ver + '|' + b.part]) || (ix.get(a) - ix.get(b))); }
   // ⑤ 간트 범위: 가장 이른 시작 주 월요일 ~ 가장 늦은 끝(오늘 포함), 평일만, 최대 26주
   const all = []; lines.forEach((l) => [l.UX, l.UI].forEach((x) => { if (x) { if (x.s) all.push(x.s); if (x.e) all.push(x.e); } }));
   const today = d0(new Date()); all.push(today);
@@ -1472,6 +1492,7 @@ on('GET', '/api/sheet/data', async ({ q, T, res, send, sendJson }) => {
 const helpers = { pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key) => require('./keys').showTab(key), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, sheetCheck, isStageDoc, specDoc, specFiles, pendingPaths, readPendingTable, screenHead, readWorkLog, firstPath, setupEnv: () => { envCache = null; return setupEnv(); } };
 require('./figma')(on, helpers);   // Figma 토큰(REST API) — 캡처. writes.js가 요청 완료 때 helpers.figmaAfterDone을 부른다
 require('./writes')(on, helpers);
+require('./assist')(on, helpers);   // Claude 채팅(2026-12-17)
 require('./policy')(on, helpers);   // 정책 변경 내역 · 모아 보기 · 화면 뒤처짐 · 직접 수정 자동 수정본(2026-12-07)
 require('./selfupdate')(on, helpers);   // 켜 둔 채 업데이트(2026-11-30, 위쪽 메뉴 [지금 업데이트])
 

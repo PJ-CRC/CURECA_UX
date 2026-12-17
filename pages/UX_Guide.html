@@ -756,9 +756,12 @@ html.doc-ro [data-staleok]{display:none}
   marked.use({ renderer: { html: function(h){ return esc(typeof h === 'string' ? h : h && h.text); } } });
 
   /* 가이드 정보(지금 내용 위치 · 수정 이력 · 작업 기준) → meta.json · 지금 내용 */
+  /* 문서 목록(/api/guides, 0.5MB 넘음)은 몇 초 안에 다시 부르면 받은 것을 같이 쓴다(2026-12-17, 처음 열 때 세 번 받던 것) */
+  var guidesP = null, guidesAt = 0;
+  function guidesList(){ if (!guidesP || Date.now() - guidesAt > 4000) { guidesAt = Date.now(); guidesP = fetch('/api/guides', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : {}; }); guidesP.catch(function(){ guidesP = null; }); } return guidesP; }
   function info(){
     return Promise.all([
-      fetch('/api/guides', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : {}; }),
+      guidesList(),
       fetch('/api/projects', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
     ]).then(function(d){
       G = (d[0].items || []).filter(function(x){ return x.id === id; })[0] || null;
@@ -3201,7 +3204,7 @@ html.doc-ro [data-staleok]{display:none}
   function fixes(){
     return Promise.all([
       fetch('/api/jobs', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : { items: [] }; }).catch(function(){ return { items: [] }; }),
-      fetch('/api/guides', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
+      guidesList().catch(function(){ return {}; })
     ]).then(function(d){
       var all = (d[0].items || []).filter(function(j){ return j.guide === id && myTeam(j); }), open = ['대기', '진행 중', '완료', '보류', '실패'];
       var g = (d[1].items || []).filter(function(x){ return x.id === id; })[0];

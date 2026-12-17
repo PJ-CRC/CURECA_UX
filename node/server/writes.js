@@ -1411,22 +1411,47 @@ module.exports = function register(on, h) {
       else core.writeText(nf, `---\nauthor: ${meName()}\nauthorId: ${h.noteKey()}\nupdatedAt: ${core.now()}\n---\n${nb}\n`);
       core.syncWant(); return { ok: true, notes: h.readNotes(T.minDir, id) };
     }
+    /* 허브 ID만 붙이기(2026-12-17): [BREX HUB 추가]로 보낸 뒤 허브가 돌려준 회의록 ID(MTG-…)를 남겨, 다음에 보낼 때 · 가져올 때 같은 회의록으로 맞춘다 */
+    if (b.action === 'hubid') {
+      const hid = nn(b.hubId).trim(); if (!/^[A-Za-z]+-[A-Za-z0-9]+$/.test(hid)) throw new Error('허브 회의록 ID가 올바르지 않습니다.');
+      if (!id || !core.exists(mf)) throw new Error('회의록을 찾지 못했습니다.');
+      let t0 = core.readText(mf).replace(/\r\n/g, '\n'); const hm = /^---\n([\s\S]*?)\n---\n/.exec(t0); if (!hm) throw new Error('회의록 형식이 올바르지 않습니다.');
+      const head = hm[1].split('\n').filter((l) => !/^hubId:/.test(l)).concat('hubId: ' + hid).join('\n');
+      core.writeText(mf, '---\n' + head + '\n---\n' + t0.slice(hm[0].length)); core.syncWant();
+      return { ok: true, item: h.readMinute(mf) };
+    }
     if (b.action !== 'save') throw new Error('알 수 없는 작업입니다.');
     const date = nn(b.date).trim().replace(/T/g, ' ');
     if (!/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(date)) throw new Error('일시를 넣어 주세요(예: 2026-11-03 10:00).');
     const title = nn(b.title).replace(/[\r\n]+/g, ' ').trim(); if (!title) throw new Error('제목을 넣어 주세요.');
     const att = nn(b.attendees).split(/\r?\n/).map((x) => x.trim()).filter(Boolean).join(' / ');
-    let old = null;
+    let old = null, hubMatch = false;
+    /* 허브에서 가져오기(2026-12-17): hubId가 같은 회의록이 있으면 그 회의록을 고친다(새로 만들지 않음). 없으면 허브 ID가 없거나 파일로 옮긴(HUBMD-) 회의록 중
+       같은 날짜 · 같은 제목을 같은 회의록으로 본다. 등록자 · 등록 시각 · 요약 기록 · 각자 작성분은 그대로 */
+    if (!id && /^[A-Za-z]+-[A-Za-z0-9]+$/.test(nn(b.hubId).trim())) {
+      const hid = nn(b.hubId).trim(), day = date.slice(0, 10);
+      const all = (() => { try { return fs.readdirSync(T.minDir); } catch (e) { return []; } })().filter((n) => /\.md$/i.test(n)).map((n) => h.readMinute(path.join(T.minDir, n))).filter(Boolean);
+      const dup = all.find((x) => x.hubId === hid) || all.find((x) => (!x.hubId || /^HUBMD-/.test(x.hubId)) && String(x.date || '').slice(0, 10) === day && nn(x.title).trim() === title);
+      if (dup) { id = String(dup.id); hubMatch = true; }
+    }
     if (!id) id = 'm' + date.replace(/[^0-9]/g, '').slice(0, 8) + '-' + crypto.randomUUID().replace(/-/g, '').slice(0, 6);
     else old = h.readMinute(path.join(T.minDir, id + '.md'));
     let me = meName(); const now = core.now();
     if (!browser && b.by) me = nn(b.by);
     const created = old ? nn(old.createdAt) : now, by = old ? nn(old.by) : me;
     const sum = b.summary ? `${now} · ` + nn(b.summary).replace(/[\r\n]+/g, ' ') : old ? nn(old.summary) : '';
-    const txt = `---\nid: ${id}\ndate: ${date}\ntitle: ${title}\nattendees: ${att}\nby: ${by}\ncreatedAt: ${created}\nupdatedBy: ${me}\nupdatedAt: ${now}\nsummary: ${sum}\n---\n` + nn(b.body).replace(/\r\n/g, '\n').replace(/\s+$/, '') + '\n';
+    // hubId(2026-12-17): BREX Hub에서 가져온 회의록의 허브 ID(MTG-…). 같은 허브 회의록을 두 번 가져오지 않게. 한 번 붙으면 저장해도 남는다
+    const hubId = (/^[A-Za-z]+-[A-Za-z0-9]+$/.test(nn(b.hubId).trim()) ? nn(b.hubId).trim() : '') || (old ? nn(old.hubId) : '');
+    // tags(2026-12-17): 쉼표로 구분한 태그(허브 회의록 태그와 같은 뜻). 보내지 않으면 원래 값을 둔다
+    const tags = b.tags == null ? (old ? nn(old.tags) : '') : [...new Set(nn(b.tags).split(/[,\n]/).map((x) => x.trim().replace(/^#+/, '').trim()).filter(Boolean))].slice(0, 12).join(', ');
+    // mtype(2026-12-17): 회의 유형 내부 · 고객(허브 회의록 유형과 같다). 보내지 않으면 원래 값, 처음이면 내부
+    const mtype = ['내부', '고객'].includes(nn(b.mtype).trim()) ? nn(b.mtype).trim() : (old && old.mtype) || '내부';
+    const body1 = nn(b.body).replace(/\r\n/g, '\n').replace(/\s+$/, '');
+    if (hubMatch && old && nn(old.title) === title && nn(old.date) === date && nn(old.attendees) === att && nn(old.body) === body1 && nn(old.tags) === tags && (old.mtype || '내부') === mtype && nn(old.hubId) === hubId) return { ok: true, unchanged: true, item: old };
+    const txt = `---\nid: ${id}\ndate: ${date}\ntitle: ${title}\nattendees: ${att}\nby: ${by}\ncreatedAt: ${created}\nupdatedBy: ${me}\nupdatedAt: ${now}\nsummary: ${sum}\n` + `mtype: ${mtype}\n` + (tags ? `tags: ${tags}\n` : '') + (hubId ? `hubId: ${hubId}\n` : '') + '---\n' + nn(b.body).replace(/\r\n/g, '\n').replace(/\s+$/, '') + '\n';
     core.writeText(path.join(T.minDir, id + '.md'), txt);
     core.syncWant();
-    return { ok: true, item: h.readMinute(path.join(T.minDir, id + '.md')) };
+    return { ok: true, updated: hubMatch || undefined, item: h.readMinute(path.join(T.minDir, id + '.md')) };
   });
 
   // ── POST /api/reset {confirm:'초기화', usage, worklogs, transfer, num} — 작업 내역 초기화(최고관리자, 2026-11-24) ──

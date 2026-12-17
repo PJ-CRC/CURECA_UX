@@ -617,3 +617,93 @@
     try { navigator.sendBeacon('/api/bye', JSON.stringify({ id: pageId })); } catch(x){}
   });
 })();
+
+/* ── Claude 채팅(2026-12-17): 우측 하단 버튼(길잡이 별) → 채팅창. 찾기 · 안내만 한다(아무것도 바꾸지 않음).
+   1) 빠른 찾기(화면 안, AI 없음): 「12월 setting 수정」 같은 달 · 메뉴 → 변경 이력 건수 + [변경 이력에서 보기](?menu= &month=),
+      페이지 이름(사용량 · 회의록 · 정책서 …) → 그 페이지로.
+   2) 못 알아들은 말만 POST /api/assist(이 PC의 Claude, 몇 초 · 사용량 듦).
+   Figma Workbench(작업 화면이 넓게 필요) · 로그인 · 불러오는 중 · 다른 페이지 안에 끼운 보기(iframe)에서는 띄우지 않는다 ── */
+(function(){
+  if (location.protocol === 'file:' || window.top !== window) return;
+  var here = (location.pathname.split('/').pop() || 'Home.html');
+  if (/^(Figma_Workbench|Login|Loading)\.html$/i.test(here) || !document.querySelector('.appnav')) return;
+  var STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5c3-1 5.5-3.2 7.4-6.4" stroke-dasharray="0.1 3.2"/><path d="M15.5 3.5c.4 3.1 2 4.7 5 5-3 .4-4.6 2-5 5-.4-3-2-4.6-5-5 3-.3 4.6-1.9 5-5z" fill="currentColor" stroke="none"/></svg>';
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var box = document.createElement('div'); box.className = 'cl-chat'; box.hidden = true;
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Claude');
+  box.innerHTML = '<div class="cl-hd"><span class="cl-ico">' + STAR + '</span><b>Claude</b><span class="cl-sub">찾기 · 안내</span><button type="button" class="cl-x" aria-label="닫기">×</button></div>' +
+    '<div class="cl-log" aria-live="polite"><div class="cl-m cl-bot">무엇을 찾을까요? 「12월 setting 수정 내역」처럼 달 · 메뉴로 변경 이력을 찾거나, 기능이 어디 있는지 물어보세요.</div></div>' +
+    '<div class="cl-sug"><button type="button">이번 달 수정 내역</button><button type="button">회의록은 어디서 봐?</button><button type="button">요청은 어떻게 등록해?</button></div>' +
+    '<form class="cl-in"><input type="text" aria-label="Claude에게 묻기" maxlength="500"><button type="submit">보내기</button></form>';
+  var fab = document.createElement('button'); fab.type = 'button'; fab.className = 'cl-fab'; fab.innerHTML = STAR;
+  fab.setAttribute('aria-label', 'Claude에게 묻기'); fab.setAttribute('aria-expanded', 'false'); fab.title = 'Claude에게 묻기 (찾기 · 안내)';
+  document.body.appendChild(box); document.body.appendChild(fab);
+  var log = box.querySelector('.cl-log'), inp = box.querySelector('input');
+  function toggle(open){ box.hidden = !open; fab.setAttribute('aria-expanded', String(open)); if (open) inp.focus(); }
+  fab.onclick = function(){ toggle(box.hidden); };
+  box.querySelector('.cl-x').onclick = function(){ toggle(false); fab.focus(); };
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !box.hidden) { toggle(false); fab.focus(); } });
+  function add(cls, html){ var d = document.createElement('div'); d.className = 'cl-m ' + cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+  function links(ls){ return ls && ls.length ? '<div class="cl-go">' + ls.map(function(l){ return '<a href="' + esc(l.href) + '">' + esc(l.label) + '</a>'; }).join('') + '</div>' : ''; }
+
+  /* 빠른 찾기 */
+  var MENU_KO = { '설정': 'setting', '세팅': 'setting', '재고': 'inventory', '인벤토리': 'inventory', '런': 'run', '실행': 'run', '로그인': 'login', '프로필': 'profile', '대시보드': 'dashboard', '장비': 'instrument', '기기': 'instrument', '이벤트': 'event-history', '정보': 'information', '퀵스타트': 'quick-start', '테스트': 'test-management', '샘플': 'sample-tracking', '통계': 'statistical-analysis' };
+  var PAGE_KW = [
+    [/사용량|비용|토큰/, '사용량 통계', 'Usage_Stats.html'], [/회의록/, '회의록', 'Work.html?tab=minutes'], [/일정|시트/, '일정/작업', 'Work.html?tab=schedule'],
+    [/정책서/, 'UX 문서 › 정책서', 'Common_UX_Guide.html?doc=policy'], [/화면\s*정의서/, 'UX 문서 › 화면 정의서', 'Common_UX_Guide.html?doc=spec'], [/작업\s*규칙/, 'UX 문서 › 작업규칙', 'Common_UX_Guide.html?doc=rule'],
+    [/기준\s*데이터/, 'UX 문서 › 기준데이터', 'Common_UX_Guide.html?doc=data'], [/ux\s*가이드/i, 'UX 문서 › UX가이드', 'Common_UX_Guide.html?doc=guide'], [/감시/, '감시 상태', 'Agents.html'],
+    [/프로토타입/, '프로토타입', 'Prototypes.html'], [/계정|권한|비밀번호/, '계정 관리', 'Accounts.html'], [/진척|관리\s*메뉴|팀\s*현황/, '관리', 'Projects.html'], [/변경\s*이력|작업\s*이력/, '변경 이력', 'Change_History.html']
+  ];
+  var hist = null;
+  function getHist(){ return hist || (hist = fetch('/api/history', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ hist = null; return {}; })); }
+  function menuOf(H, frame){
+    var f = String(frame || '').split('/')[0].trim(), S = H.screens || {}, k = S[f] != null ? f : '';
+    if (!k) Object.keys(S).forEach(function(id){ if (f.indexOf(id + '-') === 0 && id.length > k.length) k = id; });
+    return k ? (H.screenMenu || {})[k] || '' : '';
+  }
+  function monthOf(t){
+    var now = new Date(), y = now.getFullYear(), m = 0;
+    if (/이번\s*달/.test(t)) m = now.getMonth() + 1;
+    else if (/지난\s*달/.test(t)) { m = now.getMonth(); if (!m) { m = 12; y--; } }
+    else { var x = /(?:(\d{4})\s*년\s*)?(\d{1,2})\s*월/.exec(t); if (x && +x[2] >= 1 && +x[2] <= 12) { m = +x[2]; y = x[1] ? +x[1] : (m > now.getMonth() + 1 ? y - 1 : y); } }
+    return m ? y + '-' + (m < 10 ? '0' : '') + m : '';
+  }
+  function quick(t){
+    var mon = monthOf(t), histy = /수정|변경|이력|내역|고친|바꾼|작업/.test(t);
+    return getHist().then(function(H){
+      var menu = '', low = t.toLowerCase();
+      (H.menuOrder || []).forEach(function(x){ if (low.indexOf(x) >= 0 && x.length > menu.length) menu = x; });
+      if (!menu) Object.keys(MENU_KO).forEach(function(a){ if (t.indexOf(a) >= 0) menu = MENU_KO[a]; });
+      if (menu && !(H.menuOrder || []).length) menu = '';
+      if (mon || (menu && histy)) {
+        var rows = (H.items || []).filter(function(e){ return (!mon || String(e.at || '').slice(0, 7) === mon) && (!menu || menuOf(H, e.frame) === menu); });
+        var by = {}; rows.forEach(function(e){ var f = String(e.frame || '').split('/')[0].trim(); if (f) by[f] = (by[f] || 0) + 1; });
+        var top = Object.keys(by).sort(function(a, b){ return by[b] - by[a]; }).slice(0, 3);
+        var label = (mon ? (+mon.slice(5)) + '월 ' : '') + (menu || '전체 메뉴');
+        var q = [menu ? 'menu=' + encodeURIComponent(menu) : '', mon ? 'month=' + mon : ''].filter(Boolean).join('&');
+        return { html: '<span class="cl-tag cl-fast">빠른 찾기</span>' + esc(label) + ' 수정 내역은 <b>' + rows.length + '건</b>입니다.' +
+          (top.length ? '<ul>' + top.map(function(f){ return '<li>' + esc(f) + ' ' + by[f] + '건</li>'; }).join('') + '</ul>' : '') +
+          links([{ label: '변경 이력에서 보기', href: 'Change_History.html' + (q ? '?' + q : '') }]) };
+      }
+      var hit = PAGE_KW.filter(function(p){ return p[0].test(t); });
+      if (hit.length === 1 && /어디|열어|가고|보고|찾|이동|메뉴|페이지/.test(t)) return { html: '<span class="cl-tag cl-fast">빠른 찾기</span>「' + esc(hit[0][1]) + '」에서 볼 수 있어요.' + links([{ label: hit[0][1] + ' 열기', href: hit[0][2] }]) };
+      return null;
+    });
+  }
+  var busy = false;
+  function ask(t){
+    if (busy) return; t = String(t || '').trim(); if (!t) return;
+    add('cl-me', esc(t));
+    quick(t).then(function(r){
+      if (r) { add('cl-bot', r.html); return; }
+      busy = true; var w = add('cl-bot', '<span class="cl-dots" aria-label="답을 기다리는 중"><i></i><i></i><i></i></span>');
+      fetch('/api/assist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: t, from: here }) })
+        .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.error || '답을 받지 못했습니다.'); return j; }); })
+        .then(function(j){ w.innerHTML = (j.ai ? '<span class="cl-tag cl-ai">AI 답</span>' : '') + esc(j.answer) + links(j.links); })
+        .catch(function(e){ w.innerHTML = '<span class="cl-err">' + esc(e.message || '답을 받지 못했습니다.') + '</span>'; })
+        .then(function(){ busy = false; log.scrollTop = log.scrollHeight; });
+    });
+  }
+  box.querySelector('form').onsubmit = function(e){ e.preventDefault(); var t = inp.value; inp.value = ''; ask(t); };
+  box.querySelector('.cl-sug').onclick = function(e){ var b = e.target.closest('button'); if (b) ask(b.textContent); };
+})();

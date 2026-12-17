@@ -436,7 +436,7 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
         return { k: k, t: String(dt.getDate()), i: mi * (7 + GAP) + dt.getDay(), j: j, v: map[k].usd }; });
       ncol = (mi + 1) * (7 + GAP) - GAP; nrow = lastJ + 1; if (mi < 1) mlabs = []; }
     var mx = Math.max.apply(null, cells.map(function(c){ return c.v; })) || 1;
-    $('dayLegend').innerHTML = '<span class="lvl">적음' + LV.slice(1).map(function(p, n){ return '<i style="--p:' + p + '%" title="' + usd(mx * n / 4) + ' ~ ' + usd(mx * (n + 1) / 4) + '"></i>'; }).join('') + '많음 ' + usd(mx) + '</span>';
+    $('dayLegend').innerHTML = '<span class="lvl">적음' + LV.slice(1).map(function(p, n){ return '<i style="--p:' + p + '%" title="' + usd(mx * n / 4) + ' ~ ' + usd(mx * (n + 1) / 4) + '"></i>'; }).join('') + '많음</span>';
     var rows = Math.round(nrow), EXT = rows <= 1 ? 3.2 : rows <= 2 ? 1.8 : rows <= 3 ? 1.3 : 0.95, ST = 1 + EXT;
     cells.forEach(function(c){ c.j = c.j * ST; }); mlabs.forEach(function(L){ L.j = (L.j || 0) * ST; });
     nrow = (nrow - 1) * ST + 1;

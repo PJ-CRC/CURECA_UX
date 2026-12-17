@@ -183,7 +183,8 @@ button{cursor:pointer}
       <button data-f="all" class="on">전체</button><button data-f="work">작업 이력 (공유)</button><button data-f="req">내 작업 요청</button>
     </div>
     <select id="whoSel" aria-label="작업자"><option value="">작업자 전체</option></select>
-    <select id="frameSel" aria-label="화면"><option value="">화면 전체</option></select>
+    <select id="frameSel" aria-label="메뉴"><option value="">메뉴 전체</option></select>
+    <select id="monSel" aria-label="기간"><option value="">기간 전체</option></select>
   </div>
   <div class="split">
     <section class="card listcard" aria-label="이력 목록">
@@ -193,11 +194,10 @@ button{cursor:pointer}
     </section>
     <aside class="card panel dt" id="detail" aria-live="polite"></aside>
   </div>
-  <p class="note">작업 이력은 요청을 등록하거나 상태(대기 · 진행 중 · 보류 · 완료)가 바뀔 때마다 남고, 깃(history 브랜치)으로 다른 작업자 PC와 맞춥니다(5초마다 확인, 이 화면도 5초마다 새로 그립니다). 요청을 지우면 이력에서도 빠집니다. 수정자는 「요청자 → 처리자」, 상세의 PC는 작업한 PC입니다. 캡처는 완료된 작업에만 붙습니다. 「내 작업 요청」은 이 PC에서 등록한 요청(모든 상태)입니다. Figma에서 직접 고친 내용은 Figma의 버전 기록(File › Show version history)에서 확인하세요.</p>
 </main>
 <script>
 (function(){
-  var PER = 10, BLOCK = 10, page = 1, filter = 'all', stF = '', q = '', whoF = '', frameF = '', rows = [], sig = '', sel = null, open = false;
+  var PER = 10, BLOCK = 10, page = 1, filter = 'all', stF = '', q = '', whoF = '', frameF = new URLSearchParams(location.search).get('menu') || '', monF = (function(m){ m = String(m || ''); return /^\d{4}-\d{2}$/.test(m) ? m : ''; })(new URLSearchParams(location.search).get('month')), rows = [], sig = '', sel = null, open = false;
   var $ = function(id){ return document.getElementById(id); };
   /* Workbench 목록 아래 링크(2026-12-04): ?p=파일 키 &node=프레임 · &page=페이지 id로 그 화면 · 페이지 요청만(다른 PC 것 포함) */
   var UP = new URLSearchParams(location.search), NF = { p: UP.get('p') || '', node: UP.get('node') || '', page: UP.get('page') || '' };
@@ -266,9 +266,33 @@ button{cursor:pointer}
     return cur;
   }
   function uniq(a){ var m = {}; return a.filter(function(x){ if (!x || m[x]) return false; m[x] = 1; return true; }).sort(function(x, y){ return x.localeCompare(y, 'ko'); }); }
+  var SCR = {}, SCRM = {}, MORD = [];   // 화면 ID → 화면명 · 메뉴, 메뉴 순서(/api/history)
+  /* 기록 → 화면 ID: 프레임 이름에서 「/Case」 같은 뒤를 떼고, 정의서에 그 ID가 있으면 그 화면, 없으면 정의서 화면 ID로 시작하는 가장 긴 것(LI-SPT-02-01 → LI-SPT-02). 못 찾으면 「정의서에 없는 화면」 */
+  var SCRK = {}, SCR_IDS = [];
+  function scrKey(r){
+    var f = String(r.frame || '').split('/')[0].trim(); if (!f) return '';
+    if (f in SCRK) return SCRK[f];
+    var k = SCR[f] != null ? f : '';
+    if (!k) SCR_IDS.forEach(function(id){ if (f.indexOf(id + '-') === 0 && id.length > k.length) k = id; });
+    return (SCRK[f] = k || '_etc');
+  }
+  function menuKey(r){ var k = scrKey(r); return k && k !== '_etc' ? (SCRM[k] || '_etc') : k; }
   function fillSelects(){
     whoF = fillSel('whoSel', uniq([].concat.apply([], rows.map(function(r){ return r.people || []; }))), '작업자', whoF);
-    frameF = fillSel('frameSel', uniq(rows.map(function(r){ return r.frame; })), '화면', frameF);
+    // 화면 단위(2026-12-17): 프레임 이름에서 상태 · 케이스(「/Case」 등)를 떼고 화면 정의서의 화면 ID로 묶는다. 이름은 「ID 화면명」
+    // 메뉴 단위(2026-12-17): 화면 정의서의 메뉴(폴더)로 묶고 정의서 메뉴 순서대로. 옆 숫자는 그 메뉴 기록 수
+    var cnt = {}; rows.forEach(function(r){ var k = menuKey(r); if (k) cnt[k] = (cnt[k] || 0) + 1; });
+    var mi = function(k){ var i = MORD.indexOf(k); return i < 0 ? 999 : i; };
+    var keys = Object.keys(cnt).filter(function(k){ return k !== '_etc'; }).sort(function(a, b){ return mi(a) - mi(b) || (a < b ? -1 : 1); }), etc = !!cnt._etc;
+    if (etc) keys.push('_etc');
+    var opts = '<option value="">메뉴 전체</option>' + keys.map(function(k){ return '<option value="' + esc(k) + '"' + (k === frameF ? ' selected' : '') + '>' + esc((k === '_etc' ? '정의서에 없는 화면 · 공통' : k) + ' (' + cnt[k] + ')') + '</option>'; }).join('');
+    if ($('frameSel').innerHTML !== opts) $('frameSel').innerHTML = opts;
+    if (frameF && keys.indexOf(frameF) < 0 && SCR_IDS.length) { $('frameSel').value = ''; frameF = ''; }
+    // 기간(2026-12-17, Claude 채팅 「n월 OO메뉴」에서 ?month=YYYY-MM으로 열 때도): 기록이 있는 달만, 최근 달부터
+    var mons = uniq(rows.map(function(r){ return String(r.at || '').slice(0, 7); }).filter(function(m){ return /^\d{4}-\d{2}$/.test(m); })).sort().reverse();
+    var mo = '<option value="">기간 전체</option>' + mons.map(function(m){ return '<option value="' + m + '"' + (m === monF ? ' selected' : '') + '>' + m.slice(0, 4) + '년 ' + (+m.slice(5)) + '월</option>'; }).join('');
+    if ($('monSel').innerHTML !== mo) $('monSel').innerHTML = mo;
+    $('monSel').value = monF;
   }
 
   function listed(){
@@ -277,7 +301,8 @@ button{cursor:pointer}
       if (filter === 'req' ? !r.mine : filter === 'work' && r.kind !== 'work') return false;
       if (stF && stGroup(r.status) !== stF) return false;
       if (whoF && (r.people || []).indexOf(whoF) < 0) return false;
-      if (frameF && r.frame !== frameF) return false;
+      if (frameF && menuKey(r) !== frameF) return false;
+      if (monF && String(r.at || '').slice(0, 7) !== monF) return false;
       if (NF.p && r.fileKey && r.fileKey !== NF.p) return false;
       if (NF.node && r.nodeId !== NF.node && !(r.frames || []).some(function(x){ return x && x.nodeId === NF.node; })) return false;
       if (NF.page && r.pageId !== NF.page) return false;
@@ -547,6 +572,7 @@ button{cursor:pointer}
   $('q').addEventListener('input', function(){ q = this.value; reset(); });
   $('whoSel').addEventListener('change', function(){ whoF = this.value; reset(); });
   $('frameSel').addEventListener('change', function(){ frameF = this.value; reset(); });
+  $('monSel').addEventListener('change', function(){ monF = this.value; reset(); });
   (wide.addEventListener ? wide.addEventListener.bind(wide, 'change') : wide.addListener.bind(wide))(function(){ render(); });
 
   var GO = new URLSearchParams(location.search).get('entry') || '';   // 「답할 것」에서 열 때(2026-12-03)
@@ -558,6 +584,7 @@ button{cursor:pointer}
       // 보낸 답(2026-12-04): 그 PC가 아직 가져가지 않은 답이 있으면(sent) 새로 고친 뒤에도 답 칸을 잠근다
       fetch('/api/asks', {cache:'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {items:[]}; })
     ]).then(function(d){
+      if (d[1] && d[1].screens) { SCR = d[1].screens; SCRM = d[1].screenMenu || {}; MORD = d[1].menuOrder || []; SCR_IDS = Object.keys(SCR); SCRK = {}; }
       /* 보낸 답이 전해지면(서버가 더 「보냄」으로 알리지 않으면) 다시 답할 수 있게 푼다(2026-12-14 - 그 PC가 새 질문을 해도 새로 고칠 때까지 답할 수 없었다) */
       var sg = '', sentNow = {}; (d[2].items || []).forEach(function(a){ if (a.sent && a.entry) { sentNow[a.entry] = 1; if (!sentE[a.entry]) { sentE[a.entry] = Date.now(); sg = 'x'; } } });
       Object.keys(sentE).forEach(function(k){ if (!sentNow[k] && Date.now() - sentE[k] > 120000) { delete sentE[k]; sg = 'x'; } }); if (sg) sig = '';
