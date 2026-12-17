@@ -104,7 +104,9 @@
 **정리**
 
 - 「구성 있음」 = 그 검체 Trolley · STAT Storage에 소모품 구성이 있음
-- 구성 없는 검체끼리의 추가 · 변경 · 제거는 지금 동작 그대로
+- 구성 없는 검체는 기존 플로우와 동일 (사용자)
+  - 추가 · 교체 · 제거 가능
+  - 사용 중인 carrier를 스캔하면 지금처럼 Confirm 노출
 - 구성 있는 검체의 추가 · 변경 · 제거는 모두 가능하고, 구성 있는 쪽의 소모품 Trolley를 리셋함
   - 옮기기 · 교체는 빠지는 쪽과 받는 쪽 중 구성 있는 쪽 모두 리셋
   - 진행 전에 미리 안내: 연결된 소모품 Trolley가 있어 수정하면 리셋됨, 그래도 진행할지 물음
@@ -112,7 +114,7 @@
   - [Done] 전에 메뉴를 벗어나면 아무것도 반영 안 됨
 - 리셋 범위: 소모품 Trolley에 적재된 것 모두(소모품 · PK/IC · PCR의 검체 Trolley 몫), 모든 차례, 차례와 Trolley Name 연결 삭제
   - PK/IC Tube ↔ Socket, PCR Box ↔ Socket 관계는 유지
-- 용도 바꾸기(검체 Tray · Trolley를 소모품용으로)는 불가 (사용자 Q4, 확인 필요 Q-5)
+- 용도 바꾸기(검체 Tray · Trolley를 소모품용으로)도 리셋. 그 안의 검체는 연결이 풀려 검체 Trolley에서 빠짐 (사용자)
 - 검체 Trolley Run 시작 후 수정 불가. STAT Storage는 STAT Run Start 뒤 투입된 검체가 모두 반환되기 전까지 열 수 없음
 - STAT Storage도 같은 규칙
 
@@ -137,7 +139,7 @@
 | R-4 | 검체 Trolley | 변경 | 구성 있는 검체 Trolley floor에 다른 Tray를 넣어 기존 Tray가 빠짐 | 리셋 (구성 있는 쪽 모두) |
 | R-5 | 검체 Trolley | 변경 | 같은 검체 Trolley 안에서 층만 옮김 | 리셋 (사용자) |
 | R-6 | 검체 Trolley | 제거 | 구성 있는 검체 Trolley에서 Tray [Remove] | 리셋 |
-| R-7 | 검체 Tray · Trolley | 변경 | 구성 있는 검체 Tray · Trolley를 소모품용으로 바꿔 씀 | 불가 (확인 필요 Q-5) |
+| R-7 | 검체 Tray · Trolley | 변경 | 구성 있는 검체 Tray · Trolley를 소모품용으로 바꿔 씀 | 리셋. 그 Tray · Trolley에 있던 검체 Socket · Tray는 연결이 풀려 검체 Trolley에서 빠짐 (지금 MS_Confirm_009 · 012와 같음) |
 | D-1 | STAT Storage | 추가 | 구성 있는 STAT Storage에 Socket을 넣음 | 리셋 (STAT용 소모품 Trolley) |
 | D-2 | STAT Storage | 추가 | 구성 있는 STAT Storage의 Socket에 Tube를 더 꽂음 | 리셋 (STAT용 소모품 Trolley) |
 | D-3 | STAT Storage | 변경 | 검체 Tray의 Socket을 STAT Storage로 옮김 | 리셋 (검체 Trolley · STAT 중 구성 있는 쪽 모두) |
@@ -158,4 +160,3 @@
 | No | 질문 |
 |---|---|
 | Q-3 | 장비사: 검체가 줄 때 남는 소모품 Trolley의 DWP 배정이 유지되는지 (참고용, 리셋안에서는 영향 작음) |
-| Q-5 | 용도 바꾸기(R-7)는 불가가 맞는지. 다른 변경은 모두 리셋으로 정함 |
