@@ -261,7 +261,7 @@
 - Run이 끝나도 소모품 Trolley는 리셋되지 않음 (사용자 2026-12-18, 12-17의 「빈 Trolley로 바뀜」을 고침). 다 쓴 품목만 시스템이 Rack → Tray → Trolley 순으로 자동 리셋하고(POL-MAT-010 규칙 1 ~ 3 · 5), 남은 품목은 Trolley · Tray 위치값을 유지함. 모두 다 쓰면 빈 Trolley가 됨. 남은 품목을 다른 Trolley에 다시 스캔하면 새 몫으로 카운팅 (STAT · 검체 Trolley 모두 같음)
 - STAT Storage Door가 닫힐 때마다 LI-TSS-PSI-01에서 STAT Storage가 보여야 함 (사용자). **한 행**으로 보임. 이름은 「STAT Storage」 고정 (사용자)
   - 한 번에 STAT 묶음은 하나뿐(잠금 정책)이라 이름이 그 순간의 키. 지난 STAT과 섞이지 않게 내부에서는 STAT 묶음 ID를 둠 (첫 Socket 넣을 때 생성, Run이 끝나 연결이 풀리면 닫음, Run Start 뒤 Batch ID와 이어 붙임)
-  - Run Start 뒤에도 STAT 검체가 모두 반환되기 전까지 목록에 남음 (검체 Trolley와 같음). 골랐을 때 View 여부는 Q-24
+  - Run Start 뒤에도 STAT 검체가 모두 반환되기 전까지 목록에 남음 (검체 Trolley와 같음). 골랐을 때 Ready · Loading · 상태 없음 차례 적재 가능 (Q-24, 사용자 2026-12-18)
   - Setup Date/Time = STAT Storage 화면(LI-TSS-DXI-01)의 [Done] 시각 (사용자 2026-12-17)
     - 근거: 검체 Trolley는 [Done] 시각이 Setup Date/Time (POL-MAT-006 규칙 10). LI-TSS-DXI-01은 storage를 물리적으로 닫으면 [Done]과 같은 동작 → 결국 「변경을 저장하며 Door를 닫은 마지막 시각」
     - 변경 없이 닫으면 저장하지 않으므로 시각도 바뀌지 않음
@@ -392,7 +392,7 @@
 | 1. Trolley 목록 > 노출 조건 | 추가 | 검체 구성이 완료된 trolley & 마지막 socket이 회수 trolley 반환 전 | + STAT Storage: STAT 검체가 있고 모두 반환되기 전이면 **한 행** / + 검체가 하나도 없는 검체 Trolley는 빠짐 |
 | 1. > 출력 | 추가 | Trolley name · Setup Date/Time | STAT Storage 행의 이름은 「STAT Storage」 고정 |
 | 1-1. Setup Date/Time | 추가 | SAM-03-02 [Done] 시점, 마지막 [Done] 기준 | STAT Storage는 LI-TSS-DXI-01 [Done] 시점(storage를 물리적으로 닫은 것 포함). 변경 없이 닫으면 갱신 안 됨 |
-| 3. [Select] | 추가 | → PKI-01 / LPR-01 / LCR-01-01 | Batch ID가 있는 행을 골랐을 때 View만 할지 (**보류 Q-24**) |
+| 3. [Select] | 추가 | → PKI-01 / LPR-01 / LCR-01-01 | Batch ID가 있는 행도 고를 수 있음. 검체 수정만 막히고 Ready · Loading · 상태 없음 차례는 적재 가능 (사용자 2026-12-18, Q-24) |
 
 **LI-TSS-PSI-LCR-01-01 Check required quantities** (개선안 오른쪽 차례 목록 기준)
 
@@ -486,20 +486,20 @@
 
 ## 9. 현업 확인 (2026-12-18 예정)
 
-> 이미 정한 것: 리셋안(1안) · Run 중 다음 차례 채우기 허용 · 덜 채운 Trolley 도킹 허용(장비 부족 Event) · Tip 칸 점유(Q-33) · [Previous] → LI-TSS-PSI
+> **이미 정한 것**: 리셋안(1안) · Run Start 뒤에도 검체 항목을 골라 Ready · Loading · 상태 없음 차례를 적재할 수 있음(Q-24) · 리셋은 수정한 사람에게 Confirm으로만 알리고 다른 작업자에게는 알리지 않음(Q-11) · Run 중 다음 차례 채우기 허용 · 덜 채운 Trolley 도킹 허용(장비 부족 Event) · Tip 칸 점유(Q-33) · [Previous] → LI-TSS-PSI
 >
-> **전제**: 소모품 Trolley 구성 = 검체로 계산한 DWP 계획. 검체가 하나만 바뀌어도 차례별 구성이 통째로 바뀔 수 있음.
+> **전제**: 소모품 Trolley 구성 = 검체로 계산한 DWP 계획.
 
 | No | 질문 | 기획 안 | 이유 | 안 하면 | 답 |
 |---|---|---|---|---|---|
-| 1 | 검체 수정 시 소모품 Trolley 리셋 | 넣기 · 옮기기 · [Remove](검체 Trolley · STAT 자체 포함) → 전 차례 리셋. Tube↔Socket · Box↔Socket은 유지 | 검체가 바뀌면 계획이 바뀜. 빼기도 차례 배정이 다시 짜임. 자체 [Remove]는 연결 대상이 사라짐 | 맞지 않는 구성으로 투입 → 부족 · 남음. 주인 없는 Trolley · PK/IC · PCR 몫이 남음 | |
-| 2 | 수정 기준 = Batch ID | Batch ID 있음 → 수정 불가. 없음 → 장착돼 있어도 수정 · 리셋, [Run]은 LI-RUN-P가 막음 | 계획은 Run Start 때 확정됨. 장착은 물리 상태일 뿐 | 대기 중 수정 시 장비 계획과 검체가 어긋남 | |
-| 3 | 리셋 Confirm 한 번만 (Q-9) | 첫 수정 때 한 번, [Done] · 이탈까지 기억. 다른 검체 Trolley가 걸리면 다시 | 같은 Trolley면 몇 번 고쳐도 결과가 같음 | 스캔마다 팝업 / 모르고 리셋 | |
-| 4 | Run Start 뒤에도 골라서 채우기 (Q-24) | Batch ID 있어도 선택 가능. 검체 수정만 막고 다음 차례 적재는 가능 | Batch ID는 검체 수정만 막음. Run 중 교체에 다음 차례가 필요 | 교체 때 Run이 멈춤 | |
-| 5 | 리셋을 다른 작업자에게 알리기 (Q-11) | 지금: 배지 + LI-RUN-P. 나중: Run Start 단계에서 안내 | Confirm은 수정한 사람만 봄 | [Run] 때야 알고 다시 적재 | |
-| 6 | In use 기준 (도킹의 뜻) | 문 닫혀 장비가 인식한 동안 In use. 빼면 Ready · Loading · Returned로 다시 매김 | 도킹 중엔 Lock이라 손댈 수 없음. 교체 뒤 [Run]을 안 누름 | 모듈 기준이면 덜 찬 Trolley가 Ready로 보임. LCR-01-01 In use 선택 가능 여부도 이 답으로 정함 | |
-| 7 | 쓰다 뺀 Trolley의 남은 필요 수량 | 남은 DWP 몫만 셈 | 처리한 몫은 다시 필요 없음 | 늘 Loading → 불필요한 재적재 | |
-| 8 | PCR 리셋 · Lot 찾기 팝업 (5-4) | 몫만 끊고 Box↔Socket 유지. IC · Socket 스캔으로 같은 Lot PCR 위치 안내(3곳) | Box↔Socket은 Lot 그룹핑 결과. 리셋 뒤 Lot을 눈으로 못 찾음 | Lot 재그룹핑 필요 / 다른 Lot 조합 투입 | |
+| 1 | 검체 Trolley · STAT이 수정되면 DWP 계획을 **새로 짜는지, 기존 계획에 + a 하는지** (장비사) | 새로 짠다고 보고 리셋(1안) | 리셋의 근거. 새로 짜면 차례별 구성이 통째로 바뀜 | + a라면 리셋 없이 더하는 방식도 가능해 1안 근거가 약해짐 | |
+| 2 | 검체를 **[Remove]해도** 소모품 Trolley를 리셋하는지 | Tube · Socket · Tray [Remove], 검체 Trolley · STAT 자체 [Remove] 모두 리셋 | 빼도 차례 배정이 다시 짜임. 자체 [Remove]는 연결 대상이 사라짐 | 남은 구성이 새 계획과 안 맞음. 주인 없는 Trolley · PK/IC · PCR 몫이 남음 | |
+| 3 | 리셋 범위 | 넣기 · 옮기기 · 빼기 모두, 구성된 소모품 Trolley 전 차례 리셋. Tube↔Socket · Box↔Socket 관계는 유지 | 검체와 관계없는 물리 결합 · Lot 그룹핑 결과 | 관계까지 끊으면 다시 꽂고 Lot 그룹핑을 다시 해야 함 | |
+| 4 | 검체 수정 기준 = Batch ID | Batch ID 있음 → 수정 불가. 없음 → 장착돼 있어도 수정 · 리셋, [Run]은 LI-RUN-P가 막음 | 계획은 Run Start 때 확정됨. 장착은 물리 상태일 뿐 | 대기 중 수정 시 장비 계획과 검체가 어긋남 | |
+| 5 | 리셋 Confirm 한 번만 (Q-9) | 첫 수정 때 한 번, [Done] · 이탈까지 기억. 다른 검체 Trolley가 걸리면 다시 | 같은 Trolley면 몇 번 고쳐도 결과가 같음 | 스캔마다 팝업 / 모르고 리셋 | |
+| 6 | PCR 리셋 · Lot 찾기 팝업 (5-4) | 몫만 끊고 Box↔Socket 유지. IC · Socket 스캔으로 같은 Lot PCR 위치 안내(3곳) | 리셋 뒤 IC와 PCR의 Lot을 눈으로 못 찾음 | 다른 Lot 조합으로 투입 | |
+| 7 | In use 기준 (도킹의 뜻) | 문 닫혀 장비가 인식한 동안 In use. 빼면 Ready · Loading · Returned로 다시 매김 | 도킹 중엔 Lock이라 손댈 수 없음. 교체 뒤 [Run]을 안 누름 | 모듈 기준이면 덜 찬 Trolley가 Ready로 보임. LCR-01-01에서 In use 차례 선택 가능 여부도 이 답으로 정함 | |
+| 8 | 쓰다 뺀 Trolley의 **남은 필요 수량**을 어떻게 세는지, **장비사가 어떻게 알려 줄 수 있는지** (장비사) | 남은 DWP 몫만 셈. 장비가 처리한 DWP · 남은 몫을 L-IOS에 넘겨 LCR-01-01 · View Trolley Info에 보여 줌 | 처리한 몫은 다시 필요 없음. L-IOS는 장비가 알려 줘야 앎 | 늘 Loading → 불필요한 재적재. 장비가 못 주면 7번의 Ready · Loading을 가를 수 없음 | |
 
 - 빠진 것(DX): DX 적재는 현업이 준 내용이라 위 표에서는 묻지 않음 (사용자). 열려 있는 DX 확인은 9-0.
 
