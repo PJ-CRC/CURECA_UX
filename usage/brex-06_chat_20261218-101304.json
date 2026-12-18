@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_chat_20261218-101304",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-18T10:13:04+09:00",
+  "from": "2026-12-18T10:12:33+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "지금 점검 시작",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 6,
+  "cacheWrite": 81523,
+  "cacheRead": 280265,
+  "output": 1121,
+  "total": 362915,
+  "usd": 0.7307
+}
