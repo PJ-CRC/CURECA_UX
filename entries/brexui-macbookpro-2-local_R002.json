@@ -2,8 +2,8 @@
   "id": "brexui-macbookpro-2-local_R002",
   "kind": "request",
   "team": "stagora",
-  "status": "보류",
-  "at": "2026-12-18T10:51:54+09:00",
+  "status": "진행 중",
+  "at": "2026-12-18T10:53:58+09:00",
   "createdAt": "2026-12-18T10:49:42+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -18,65 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "의견을 물어볼게 있어\nLR-PRT/Case6을 Test Classification > All 인 화면으로 변경하는게 개발할때 안헷갈리지 않을까?\nTest Classification > Comprehensive Panel 이 화면은 별도 케이스로 빼고",
-  "note": "작업규칙 STAgora 작업규칙대로 처리\n의견: 바꾸는 것이 좋습니다. Case 6을 Test Classification **All** 검색 결과 화면으로 두고, Comprehensive Panel 검색 화면은 하위 케이스로 빼는 구성을 권합니다. Figma는 아직 고치지 않았습니다(아래 질문에 답을 주시면 반영).\n\n**[의견 근거]**\n- **기본값과 대표 화면이 어긋남**: (3.1.1) Test Classification Default가 All인데, Case 6 대표 화면은 Comprehensive Panel 선택 상태라 개발이 Comprehensive Panel 화면을 기준 화면으로 볼 수 있습니다.\n- **All 검색 결과를 그린 화면이 없음**: (4.1)에 「All이면 Comprehensive Panel · Other Panels 건수 표시」 규칙은 있지만, 그 상태를 그린 프레임이 없습니다(Case 6-1은 검색 전 `-` 표시만).\n- **리스트도 한쪽만 보임**: 지금 Case 6 리스트는 Comprehensive Panel 행만 있어, All일 때 두 구분이 섞여 정렬되는 모습((4.4) 정렬 Test Classification)을 볼 수 없습니다.\n- 작업규칙 「10. 기획서 작성 정책」 9장 케이스 순서(같은 범위면 정상 흐름 먼저)와도 맞습니다.\n\n**[제안 구성]**\n\n| 지금 | 바꾼 뒤 |\n| --- | --- |\n| (없음) | Case 6. Test Classification 검색 화면 (All 검색 결과) - (3.1.1) ~ (4.4) 디스크립션은 이 프레임에 그대로 |\n| Case 6-1. default (검색 전) | Case 6-1 그대로 |\n| Case 6. Comprehensive Panel + Disease All | Case 6-2. Comprehensive Panel 검색 화면 (질환별 건수) - 달라지는 점만 설명 |\n| Case 6-2. 구분별 건수 미표시 | Case 6-3 |\n| Case 6-3. 조회된 리포트 0건 | Case 6-4 |\n\n**[번호를 바꿔도 되는지]**\n- Case 6 묶음은 v1.1이고 Revision History 「컨펌 요청」 · 「통합 공유」가 모두 `-`라 아직 공유 · 전달 전입니다.\n- 9장 「개발 전달 전에 케이스를 추가하거나 지우면 순서대로 번호를 다시 매김」, 13-1 주의 「통합 공유 전 같은 버전 안에서 다시 고친 내용」대로 v1.1 라벨 · Revision History 행을 최종 구성으로 고쳐 쓰면 됩니다(취소선 기록 없음).\n\n**[바꾸면 함께 고칠 곳]**\n- Case 6: 와이어프레임 Test Classification All · Disease All(비활성), 검색 결과 카드 구분별 건수 Comprehensive Panel N / Other Panels N, 리스트 예시 행, 배너 제목\n- 새 Case 6-2: 지금 Case 6 와이어프레임을 옮겨 쓰고, 설명 박스는 「화면 : Comprehensive Panel + Disease All로 검색한 경우」와 (4.1) 질환별 건수만\n- (4.1) 참고의 케이스 참조(번호 · 제목), Case 6-3(지금 6-2)의 「[Case 6. …] (4.4)와 같음」 참조\n- 케이스별 v1.1 라벨, Revision History v1.1 행(LR-PRT Case6 ~ Case6-4), 배너 · 프레임 이름\n- 새 UI 문구는 없어 언어셋 영향은 없을 것으로 봅니다.\n\n작업 기준: basis 2026-12-18 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 기준데이터 (glossary) · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Test Classification 검색 케이스 구성을 바꿀까요?\n  - Case 6 = All 검색 결과, Comprehensive Panel은 Case 6-2로 (뒤 케이스 번호 하나씩 밀림) (추천, 아직 통합 공유 전이라 9장 케이스 순서대로 번호를 다시 매길 수 있음)\n      고르면: Case 6 ~ 6-4로 다시 구성하고 참조 · v1.1 라벨 · Revision History를 최종 구성으로 고쳐 씁니다.\n  - Case 6 = All 검색 결과, Comprehensive Panel은 맨 뒤 Case 6-4로 (6-1 ~ 6-3 번호 유지)\n      고르면: 기존 케이스 번호는 그대로 두고 Comprehensive Panel 케이스만 뒤에 붙입니다.\n  - 지금 구성 유지 (고치지 않음)\n      고르면: Figma는 고치지 않고 이 요청을 마칩니다.\n  지금 Case 6은 Comprehensive Panel 선택 상태라 기본값(All)과 다르고, All 검색 결과를 그린 화면이 없습니다.\n  근거: LR-PRT/Case6 · Case6-1 ~ 6-3 · (3.1.1) (4.1) (4.4) · 작업규칙 10. 기획서 작성 정책 9장 · 13-1\nQ2 All 검색 결과 화면의 리스트 예시 행은 어떻게 채울까요?\n  - Comprehensive Panel 행과 Other Panels 행을 섞어서 (Other Panels의 Disease는 기준데이터 약어 예시) (추천, All 결과에서 두 구분이 섞여 정렬되는 모습을 개발이 바로 볼 수 있음)\n      고르면: 리스트 예시 행 일부를 Other Panels 행으로 바꿉니다.\n  - 지금처럼 Comprehensive Panel 행만\n      고르면: 리스트는 지금 Case 6 그대로 두고 카드 · 조건만 바꿉니다.\n  (1번에서 「지금 구성 유지」면 답하지 않아도 됩니다.)\n  근거: LR-PRT/Case6 (4.4)",
+  "note": "답(Q1 번호 다시 매김 · Q2 행 섞기)대로 Case 6 묶음 다시 구성 중\n\n작업 기준: basis 2026-12-18 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 기준데이터 (glossary) · 화면 정의서 없음",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "free": true,
-    "items": [
-      {
-        "no": "Q1",
-        "q": "Test Classification 검색 케이스 구성을 바꿀까요?",
-        "options": [
-          {
-            "t": "Case 6 = All 검색 결과, Comprehensive Panel은 Case 6-2로 (뒤 케이스 번호 하나씩 밀림)",
-            "rec": true,
-            "why": "아직 통합 공유 전이라 9장 케이스 순서대로 번호를 다시 매길 수 있음",
-            "then": "Case 6 ~ 6-4로 다시 구성하고 참조 · v1.1 라벨 · Revision History를 최종 구성으로 고쳐 씁니다."
-          },
-          {
-            "t": "Case 6 = All 검색 결과, Comprehensive Panel은 맨 뒤 Case 6-4로 (6-1 ~ 6-3 번호 유지)",
-            "rec": false,
-            "why": "",
-            "then": "기존 케이스 번호는 그대로 두고 Comprehensive Panel 케이스만 뒤에 붙입니다."
-          },
-          {
-            "t": "지금 구성 유지 (고치지 않음)",
-            "rec": false,
-            "why": "",
-            "then": "Figma는 고치지 않고 이 요청을 마칩니다."
-          }
-        ],
-        "note": "지금 Case 6은 Comprehensive Panel 선택 상태라 기본값(All)과 다르고, All 검색 결과를 그린 화면이 없습니다.",
-        "basis": "LR-PRT/Case6 · Case6-1 ~ 6-3 · (3.1.1) (4.1) (4.4) · 작업규칙 10. 기획서 작성 정책 9장 · 13-1"
-      },
-      {
-        "no": "Q2",
-        "q": "All 검색 결과 화면의 리스트 예시 행은 어떻게 채울까요?",
-        "options": [
-          {
-            "t": "Comprehensive Panel 행과 Other Panels 행을 섞어서 (Other Panels의 Disease는 기준데이터 약어 예시)",
-            "rec": true,
-            "why": "All 결과에서 두 구분이 섞여 정렬되는 모습을 개발이 바로 볼 수 있음",
-            "then": "리스트 예시 행 일부를 Other Panels 행으로 바꿉니다."
-          },
-          {
-            "t": "지금처럼 Comprehensive Panel 행만",
-            "rec": false,
-            "why": "",
-            "then": "리스트는 지금 Case 6 그대로 두고 카드 · 조건만 바꿉니다."
-          }
-        ],
-        "note": "(1번에서 「지금 구성 유지」면 답하지 않아도 됩니다.)",
-        "basis": "LR-PRT/Case6 (4.4)"
-      }
-    ],
-    "q": "Q1 ~ Q2에 답해 주세요"
-  },
-  "replies": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-18T10:53:53+09:00",
+      "by": "유병규",
+      "q": "Q1 ~ Q2에 답해 주세요",
+      "text": "Q1: Case 6 = All 검색 결과, Comprehensive Panel은 Case 6-2로 (뒤 케이스 번호 하나씩 밀림)\nQ2: Comprehensive Panel 행과 Other Panels 행을 섞어서 (Other Panels의 Disease는 기준데이터 약어 예시)"
+    }
+  ],
   "raws": [
     {
       "at": "2026-12-18T10:52:02+09:00",
@@ -86,7 +42,10 @@
   ],
   "work": "",
   "handoff": null,
-  "prevNote": null,
+  "prevNote": {
+    "at": "2026-12-18T10:51:54+09:00",
+    "text": "작업규칙 STAgora 작업규칙대로 처리\n의견: 바꾸는 것이 좋습니다. Case 6을 Test Classification **All** 검색 결과 화면으로 두고, Comprehensive Panel 검색 화면은 하위 케이스로 빼는 구성을 권합니다. Figma는 아직 고치지 않았습니다(아래 질문에 답을 주시면 반영).\n\n**[의견 근거]**\n- **기본값과 대표 화면이 어긋남**: (3.1.1) Test Classification Default가 All인데, Case 6 대표 화면은 Comprehensive Panel 선택 상태라 개발이 Comprehensive Panel 화면을 기준 화면으로 볼 수 있습니다.\n- **All 검색 결과를 그린 화면이 없음**: (4.1)에 「All이면 Comprehensive Panel · Other Panels 건수 표시」 규칙은 있지만, 그 상태를 그린 프레임이 없습니다(Case 6-1은 검색 전 `-` 표시만).\n- **리스트도 한쪽만 보임**: 지금 Case 6 리스트는 Comprehensive Panel 행만 있어, All일 때 두 구분이 섞여 정렬되는 모습((4.4) 정렬 Test Classification)을 볼 수 없습니다.\n- 작업규칙 「10. 기획서 작성 정책」 9장 케이스 순서(같은 범위면 정상 흐름 먼저)와도 맞습니다.\n\n**[제안 구성]**\n\n| 지금 | 바꾼 뒤 |\n| --- | --- |\n| (없음) | Case 6. Test Classification 검색 화면 (All 검색 결과) - (3.1.1) ~ (4.4) 디스크립션은 이 프레임에 그대로 |\n| Case 6-1. default (검색 전) | Case 6-1 그대로 |\n| Case 6. Comprehensive Panel + Disease All | Case 6-2. Comprehensive Panel 검색 화면 (질환별 건수) - 달라지는 점만 설명 |\n| Case 6-2. 구분별 건수 미표시 | Case 6-3 |\n| Case 6-3. 조회된 리포트 0건 | Case 6-4 |\n\n**[번호를 바꿔도 되는지]**\n- Case 6 묶음은 v1.1이고 Revision History 「컨펌 요청」 · 「통합 공유」가 모두 `-`라 아직 공유 · 전달 전입니다.\n- 9장 「개발 전달 전에 케이스를 추가하거나 지우면 순서대로 번호를 다시 매김」, 13-1 주의 「통합 공유 전 같은 버전 안에서 다시 고친 내용」대로 v1.1 라벨 · Revision History 행을 최종 구성으로 고쳐 쓰면 됩니다(취소선 기록 없음).\n\n**[바꾸면 함께 고칠 곳]**\n- Case 6: 와이어프레임 Test Classification All · Disease All(비활성), 검색 결과 카드 구분별 건수 Comprehensive Panel N / Other Panels N, 리스트 예시 행, 배너 제목\n- 새 Case 6-2: 지금 Case 6 와이어프레임을 옮겨 쓰고, 설명 박스는 「화면 : Comprehensive Panel + Disease All로 검색한 경우」와 (4.1) 질환별 건수만\n- (4.1) 참고의 케이스 참조(번호 · 제목), Case 6-3(지금 6-2)의 「[Case 6. …] (4.4)와 같음」 참조\n- 케이스별 v1.1 라벨, Revision History v1.1 행(LR-PRT Case6 ~ Case6-4), 배너 · 프레임 이름\n- 새 UI 문구는 없어 언어셋 영향은 없을 것으로 봅니다.\n\n작업 기준: basis 2026-12-18 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 기준데이터 (glossary) · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Test Classification 검색 케이스 구성을 바꿀까요?\n  - Case 6 = All 검색 결과, Comprehensive Panel은 Case 6-2로 (뒤 케이스 번호 하나씩 밀림) (추천, 아직 통합 공유 전이라 9장 케이스 순서대로 번호를 다시 매길 수 있음)\n      고르면: Case 6 ~ 6-4로 다시 구성하고 참조 · v1.1 라벨 · Revision History를 최종 구성으로 고쳐 씁니다.\n  - Case 6 = All 검색 결과, Comprehensive Panel은 맨 뒤 Case 6-4로 (6-1 ~ 6-3 번호 유지)\n      고르면: 기존 케이스 번호는 그대로 두고 Comprehensive Panel 케이스만 뒤에 붙입니다.\n  - 지금 구성 유지 (고치지 않음)\n      고르면: Figma는 고치지 않고 이 요청을 마칩니다.\n  지금 Case 6은 Comprehensive Panel 선택 상태라 기본값(All)과 다르고, All 검색 결과를 그린 화면이 없습니다.\n  근거: LR-PRT/Case6 · Case6-1 ~ 6-3 · (3.1.1) (4.1) (4.4) · 작업규칙 10. 기획서 작성 정책 9장 · 13-1\nQ2 All 검색 결과 화면의 리스트 예시 행은 어떻게 채울까요?\n  - Comprehensive Panel 행과 Other Panels 행을 섞어서 (Other Panels의 Disease는 기준데이터 약어 예시) (추천, All 결과에서 두 구분이 섞여 정렬되는 모습을 개발이 바로 볼 수 있음)\n      고르면: 리스트 예시 행 일부를 Other Panels 행으로 바꿉니다.\n  - 지금처럼 Comprehensive Panel 행만\n      고르면: 리스트는 지금 Case 6 그대로 두고 카드 · 조건만 바꿉니다.\n  (1번에서 「지금 구성 유지」면 답하지 않아도 됩니다.)\n  근거: LR-PRT/Case6 (4.4)"
+  },
   "uid": "N765-R002",
   "case": "",
   "takeover": null
