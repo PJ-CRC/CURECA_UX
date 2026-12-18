@@ -322,7 +322,7 @@
 | 항목 | 구분 | 원문 | 바뀔 것 |
 |---|---|---|---|
 | 1. Samples 스캔 > 정상 > Case 1) | 수정 | 다른 socket Sample → MS_Confirm_001 | SAM-01-01 1. Case 1)과 같음 |
-| 1. Samples 스캔 > 정상 | 추가 | - | 구성 있는 socket에 Tube를 더 넣을 때 다시 묻지 않음 (02에서 동의, **보류 Q-9**) |
+| 1. Samples 스캔 > 정상 | 추가 | - | 구성 있는 socket에 Tube를 더 넣을 때 다시 묻지 않음 (02에서 동의, Q-9 확정) |
 | 1. Samples 스캔 > 오류 | 추가 | - | Case 8) Batch ID가 있는 검체 Trolley의 Sample 스캔 → Batch ID Alert |
 | 2-1. [Remove] | 수정 | → LI-TSS-CMP-01 | → LI-TSS-CMP-01. 구성 있는 socket이면 CMP-01에서 리셋 Confirm (8-1 CMP-01) |
 | 3. [Done] > 정상 | 추가 | Socket & 하위 Samples 데이터 저장 | + 동의한 소모품 Trolley 리셋 반영 |
@@ -486,6 +486,8 @@
 - POL-MAT-007 규칙 1: Select 목록에 STAT Storage 한 행, 빈 검체 Trolley 제외
 - POL-MAT-006 규칙 10: STAT Storage의 Setup Date/Time = DXI-01 [Done] 시각
 - POL-SMP-007 규칙 2: 「읽은 Consumable 데이터」 = L-IOS에 구성된 데이터
+- POL-LOD-001 규칙 12: 도킹된 소모품 Trolley는 그 모듈(Consumable Storage)이 Paused일 때만 스캔 가능, 그 밖은 Alert (9-2 ②)
+- (나중에 정식 반영 때 물어봄) POL-LOD-001 정의 · 규칙 10 · 11, status-values.csv: 도킹(운반 장비)과 Lock(Door)을 나눔 (9-2 ③)
 
 ## 9. 현업 확인 (2026-12-18 답 받음)
 
@@ -522,7 +524,7 @@
 | No | 볼 것 | 답 · 확인 결과 |
 |---|---|---|
 | ① | In use → Loading(불량)은 도킹된 채로인지 | **도킹된 채로 Loading 배지**. 문을 닫으면 장비가 Error로 거르고, 안 닫으면 Loading이라 필요 수량을 채우게 유도 (사용자 2026-12-18) |
-| ② | Paused에서 In use를 고르면 무엇을 할 수 있는지 | 먼저 규칙 12를 봄. 출처는 11-05 회의 한 줄 「도킹된 트롤리 스캔 시 불가하다는 알럿 노출 필요」(MT-20261105-01). 11-06에 「추가 예정」으로 들어감. **검체 · 소모품 Trolley 구분이 없고**, 그래서 POL-LOD-001 질문 1(어느 흐름에서 띄울지 · Alert ID)로 열려 있음. 화면에는 아직 없음. **Alert ID도 만들어지지 않음**(alert-catalog-ms.csv에 도킹 스캔 Alert 없음) → **어느 Trolley 뜻인지 현업 확인 필요** |
+| ② | Paused에서 In use를 고르면 무엇을 할 수 있는지 | 먼저 규칙 12를 봄. 출처는 11-05 회의 한 줄 「도킹된 트롤리 스캔 시 불가하다는 알럿 노출 필요」(MT-20261105-01). 11-06에 「추가 예정」으로 들어감. **검체 · 소모품 Trolley 구분이 없고**, 그래서 POL-LOD-001 질문 1(어느 흐름에서 띄울지 · Alert ID)로 열려 있음. 화면에는 아직 없음. **Alert ID도 만들어지지 않음**(alert-catalog-ms.csv에 도킹 스캔 Alert 없음) → **결정 (사용자 2026-12-18)**: 소모품 Trolley는 **도킹돼 있고 그 모듈 상태가 Paused일 때만** 스캔 가능. 그 밖의 도킹된 Trolley 스캔은 Alert (ID는 Alert 정리 때) |
 | ③ | 모듈 상태를 L-IOS가 받는지 | **받음**. 장비 모듈 상태(Running · Paused 등, POL-EQP-001, 씨젠 상태 정보 261119). 소모품 Trolley 모듈 = Consumable Storage. 단, 아래 「③ 걸리는 것」 |
 | ④ | PK/IC 첫 차례에만 표기 → 모든 차례 | 정책을 마친 뒤 Figma와 함께 한 번에 고침 (사용자 2026-12-18) |
 
