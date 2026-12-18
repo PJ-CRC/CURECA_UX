@@ -354,7 +354,21 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
     var workKey = '', workName = '', guideMap = {}, curGuide = '', viewId = null;
     /* 탭 안 문서 보기(iframe)는 그 탭을 열 때만 불러온다(2026-12-17): 예전엔 다섯 탭을 한꺼번에 불러 한 번 열 때 50MB 넘게 받고 화면 정의서가 16초 걸렸다 */
     var curDoc = new URLSearchParams(location.search).get('doc') || 'rule';
-    function frameSrc(fr, doc, src){ fr.dataset.src = src; if (doc === curDoc && fr.getAttribute('src') !== src) fr.setAttribute('src', src); }
+    /* 다른 화면에서 문서 · 항목으로 바로 올 때(2026-12-18): ?doc=kind&g=문서&px=hist#항목 - 그 탭에서 그 문서를 보고, 처음 한 번만 항목 · 변경 내역을 연다.
+       주소에서는 g · px · #을 바로 지운다(새로 고침해도 내 작업 기준 그대로) */
+    var GO = (function(){
+      var q = new URLSearchParams(location.search), g = q.get('g'); if (!g) return null;
+      var o = { doc: q.get('doc') || 'guide', g: g, extra: (q.get('px') ? '&px=' + encodeURIComponent(q.get('px')) : '') + location.hash };
+      try { var u = new URL(location.href); u.searchParams.delete('g'); u.searchParams.delete('px'); u.hash = ''; history.replaceState(null, '', u); } catch(x){}
+      return o;
+    })();
+    function goView(doc, ids){ if (!GO || GO.doc !== doc || ids.indexOf(GO.g) < 0) return ''; GO.used = 1; return GO.g; }
+    /* 같은 문서면 다시 넣지 않는다(탭 안에서 옮겨 간 항목 · 처음 연 #항목을 다시 그릴 때 날리지 않게) */
+    function frameSrc(fr, doc, src){
+      if (fr.dataset.base === src) return; fr.dataset.base = src;
+      if (GO && GO.used && GO.doc === doc && src.indexOf('g=' + encodeURIComponent(GO.g) + '&') >= 0) { src += GO.extra; GO = null; }
+      fr.dataset.src = src; if (doc === curDoc) fr.setAttribute('src', src);
+    }
     /* 본문: 고른 가이드의 보기 화면(끼워 넣기). 만든 가이드가 하나도 없으면 안내만 */
     function show(){
       var on = !!viewId;
@@ -406,6 +420,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
         curGuide = cur;
         /* 처음 열 때는 내 작업 기준 가이드, 작업 기준이 없으면 첫 가이드를 보여 준다 */
         var first = guides.length ? guides[0].id : '';
+        if (viewId === null) viewId = goView('guide', Object.keys(guideMap)) || null;
         if (viewId === null || !guideMap[viewId]) viewId = cur || first;
         /* 선택 상자 = 보고 있는 가이드. 고르면 바로 그 가이드를 보여 주고, [적용]을 눌러야 내 작업 기준이 된다.
            작업 기준이 없으면 맨 위에 「작업 기준 없음」(고를 수 없음)을 둔다.
@@ -459,6 +474,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
       var m = kMap[k] = {}; list.forEach(function(s){ m[s.id] = s; }); kSa[k] = sa;
       var cur = kCur[k] = sa && sa.id && m[sa.id] ? sa.id : '';   // 지운 문서면 작업 기준 없음
       /* 처음 열 때는 내 작업 기준, 없으면 첫 문서를 보여 준다. 「작업 기준 없음」(빈 값)을 고르면 아무것도 보이지 않는다 */
+      if (kView[k] === undefined) kView[k] = goView(k, Object.keys(m)) || undefined;
       if (kView[k] === undefined || (kView[k] && !m[kView[k]])) kView[k] = cur || (list[0] ? list[0].id : '');
       var view = kView[k];
       $g('empty-' + k).hidden = !!list.length;

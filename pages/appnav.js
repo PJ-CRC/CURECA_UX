@@ -112,6 +112,13 @@
   /* ── Claude 사용 한도 (이 PC 작업자 본인) ── */
   var usage = null, usageEl = null;
   var LABEL = { '5-hour limit': '5시간 한도', 'Weekly · all models': '주간 (전체 모델)' };
+  /* 초기화 시각(2026-12-18 사용자 요청 - 「n시간 후」 대신 정확한 시각): 오늘 15:00 · 내일 15:00 · 12/20(토) 15:00 */
+  function resetAt(t){
+    var d = new Date(t); if (isNaN(d)) return '';
+    var hm = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2), n = new Date(), day = function(x){ return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+    var gap = Math.round((day(d) - day(n)) / 864e5);
+    return gap <= 0 ? hm : gap === 1 ? '내일 ' + hm : (d.getMonth() + 1) + '/' + d.getDate() + '(' + '일월화수목금토'[d.getDay()] + ') ' + hm;
+  }
   function left(t){
     var m = Math.max(0, Math.round((Date.parse(t) - Date.now()) / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
     return d ? d + '일 ' + h + '시간' : h ? h + '시간 ' + (m % 60) + '분' : (m % 60) + '분';
@@ -134,7 +141,7 @@
     var full = ws.filter(function(w){ return (+w.percentUsed || 0) >= 100 && Date.parse(w.resetsAt) > Date.now(); })[0];
     if (full) { usageEl.innerHTML = '<i style="width:100%"></i><b>Claude ' + (/^Weekly/.test(full.label) ? '주간 ' : '') + '한도 · ' + when(full.resetsAt) + ' 초기화</b>'; }
     else usageEl.innerHTML = '<i style="width:' + (gone ? 0 : Math.min(100, p)) + '%"></i>' + (gone ? '<b>Claude 한도 초기화됨 · 갱신 대기</b>' :
-      '<b>Claude ' + p + '%</b>' + (hasReset ? '<b class="rs"> · ' + left(five.resetsAt) + ' 후 초기화</b>' : '') +
+      '<b>Claude ' + p + '%</b>' + (hasReset ? '<b class="rs"> · ' + resetAt(five.resetsAt) + ' 초기화</b>' : '') +
       (week && Date.parse(week.resetsAt) > Date.now() ? '<b class="wk"> · 주간 ' + (+week.percentUsed || 0) + '%</b>' : ''));
     usageEl.hidden = false;
     usageEl.className = 'badge appnav-usage' + (full ? ' off' : gone || age > 180 ? ' old' : p >= 95 ? ' off' : p >= 80 ? ' warn' : '');

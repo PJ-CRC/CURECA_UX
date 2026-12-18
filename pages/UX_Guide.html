@@ -1062,7 +1062,7 @@ html.doc-ro [data-staleok]{display:none}
       }
       FILES = FILEMAP = null;
       return Promise.all([metaP, fetch(g.mdPath || base + 'guide.md', { cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.text(); })]);
-    }).then(function(d){ meta = d[0]; head(meta); fit(); delShow(); if (d[2]) return pendLoad().then(function(){ scBuild(d[2]); fixes(); staleLoad(); }); build(d[1], keepSec); fixes(); itemDates(); tocEdShow(); }, function(e){ if (e) console.error('UX 문서 불러오기 실패', e); fail('이 가이드를 찾지 못했습니다: ' + id); });
+    }).then(function(d){ meta = d[0]; if (toTabs(meta)) return; head(meta); fit(); delShow(); if (d[2]) return pendLoad().then(function(){ scBuild(d[2]); fixes(); staleLoad(); }); build(d[1], keepSec); fixes(); itemDates(); tocEdShow(); }, function(e){ if (e) console.error('UX 문서 불러오기 실패', e); fail('이 가이드를 찾지 못했습니다: ' + id); });
   }
   /* 권한: 「UX 문서 · 쓰기」가 없으면 보기만 - 수정 요청 버튼 · 수정 반영 안내(연관 항목 찾기 등)를 숨긴다(서버도 막는다) */
   fetch('/api/me', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(m){
@@ -1232,6 +1232,14 @@ html.doc-ro [data-staleok]{display:none}
     return ks.filter(function(k){ return on.indexOf(k) >= 0; });
   }
   function appliedKeys(){ return Object.keys(applied).filter(function(k){ var a = applied[k] || {}, ds = a.docs || {}; return a.guideId === id || Object.keys(ds).some(function(t){ return ds[t] && ds[t].id === id; }); }); }
+  /* 따로 열면(embed 아님) UX 문서 화면의 그 카테고리 탭으로 보낸다(2026-12-18 사용자 요청 「기존 화면이 있는데 왜 다른 화면으로 가는거야」).
+     어디서 링크를 걸든 같은 화면 - 문서(g) · 변경 내역(px) · 항목(#)은 그대로 넘겨 탭 안에서 연다 */
+  function toTabs(m){
+    if (document.documentElement.classList.contains('embed')) return false;
+    var px = new URLSearchParams(location.search).get('px') || '';
+    location.replace('Common_UX_Guide.html?doc=' + encodeURIComponent(m.kind || 'guide') + '&g=' + encodeURIComponent(id) + (px ? '&px=' + encodeURIComponent(px) : '') + location.hash);
+    return true;
+  }
   function head(m){
     document.title = m.title || 'UX 문서';
     /* 돌아가기: 그 문서 카테고리의 탭으로 (?doc=kind, 없으면 UX가이드) */
