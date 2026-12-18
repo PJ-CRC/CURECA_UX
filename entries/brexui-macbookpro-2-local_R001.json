@@ -111,7 +111,13 @@
     "q": "Q1 ~ Q4에 답해 주세요"
   },
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-18T10:27:16+09:00",
+      "text": "R001(LR-PRT Case 6 ~ 6-3 검수)을 마쳤고, 사람이 정해야 할 곳이 있어 「보류」로 두고 질문 4개를 남겼습니다. Figma는 고치지 않았습니다.\n\n**본 화면과 맞지 않는 곳 (작업규칙 1-5에 따라 확인 요청)**\n- **탭 상태:** 본 화면 (3.1)에서는 Test Classification 탭이 선택할 수 없는 상태(v0.3)이고, 조회 범위에도 「Test Classification 검색 삭제」로 적혀 있습니다. 그런데 Case 6은 이 탭으로 검색하는 화면입니다.\n- **처음 값:** Test Classification 드롭다운의 처음 값이 Case 6 설명에는 All, Case 6-1 설명과 와이어프레임에는 Comprehensive Panel로 서로 다릅니다.\n\n**와이어프레임 예시 값 · 버튼**\n- Case 6은 Reports가 80인데 Found Sample IDs와 Total이 90입니다. Found Sample IDs는 Reports보다 클 수 없고, Total은 Reports와 같아야 합니다.\n- Case 6-1 · 6-2의 상단 버튼이 [Print]로 되어 있습니다. 설명과 본 화면에는 [Download]입니다.\n\n**기획서 작성 정책과 다른 표기**\n- Case 6은 본 화면 번호 대신 1 ~ 6을 새로 매겼습니다.\n- Case 6과 6-2에는 첫 줄 `화면 :`(어떤 조건의 화면인지)이 없습니다.\n- GI 정식 이름이 언어셋과 다릅니다(`Gastrointestinal Infections` → 언어셋은 `Gastrointestinal Tract Infections`).\n- 새로 만든 Case 6-1에 취소선 문구가 남아 있습니다.\n- Case 6 ~ 6-3 옆에 업데이트 라벨이 없고, Revision History에도 이번 행이 없습니다.\n- 그 밖에 참조 표기, 띄어쓰기, 케이스 순서 등이 있으며 전체 목록은 Workbench 답변에 있습니다.\n\n**언어셋에 없는 문구:** Case 6-1 안내 문구 1개와 Case 6 툴팁 문구 2개입니다.\n\n**맞는 것:** 케이스 이름 형식, 참조한 케이스 제목, 카드 라벨과 구분명, 0건 안내 문구, 구분별 건수를 보이는 조건은 맞습니다.\n\n남긴 질문은 네 가지입니다.\n- **Q1:** Test Classification 검색을 다시 쓰는지\n- **Q2:** 드롭다운 처음 값\n- **Q3:** Case 6 번호를 본 화면 번호로 바꿀지\n- **Q4:** 찾은 곳을 Figma에서 고칠지(고치면 라벨과 Revision History는 v1.1 · 12/18로 남깁니다)\n\nUX가이드가 이 PC에 적용되어 있지 않아 Common UX 기준은 보지 않았습니다. 이 점은 답변 끝에 적어 두었습니다.",
+      "cut": false
+    }
+  ],
   "work": "",
   "handoff": null,
   "prevNote": null,
