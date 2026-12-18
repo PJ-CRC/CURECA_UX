@@ -95,6 +95,8 @@
 - **반환 위치** (사용자 2026-12-18): 돌아온 품목은 1F Tray의 slot 순서대로 놓임. 빈 Tray면 A1부터, A1에 무언가 있으면 A2 … (Tray 위치값 기준)
 - **Returned Trolley를 새 차례로 쓸 때** (사용자 2026-12-18): 남은 품목이 있는 Returned Trolley를 다른 검체 Trolley · STAT의 새 차례로 스캔하면(LCR-02-01) 지금처럼 신규 작업 Confirm을 띄움(POL-MAT-010 규칙 4, MS_Confirm_012 계열). OK면 이전 차례와의 연결이 풀리고 새 차례로 연결됨. 개선안 5-2 「Returned는 묻지 않음」은 품목을 옮길 때만 해당
 - 차례 목록(LCR-01-01)에서는 **Returned만 선택 불가**(사용 완료). In use · Ready · Loading · 상태 없음은 들어가 고칠 수 있음. 소모품 Trolley 수정은 검체 수정이 아니라 Batch ID 규칙과 충돌 없음 (사용자 2026-12-18)
+- Run 중에도 아직 도킹하지 않은 다음 차례 소모품 Trolley(Loading)는 더 채울 수 있음. 채워서 Ready로 바꿔 놓아야 교체해 돌릴 수 있으므로 막지 않음 (사용자 2026-12-18). 개선안 B-1(Run 중인 검체 Trolley에 엮인 소모품 Trolley는 상태와 관계없이 불가, MS_Alert_038)은 빼기 · 옮기기만 막는 것으로 읽음
+- 필요 수량을 다 채우지 못한 소모품 Trolley(Loading)도 도킹할 수 있음. 장비가 소모품 · 시약이 모자란다는 Event 알림을 띄움 (사용자 2026-12-18, POL-INV-003)
 
 ## 5. 검체가 바뀔 때 · 소모품 Trolley 리셋 (테스트)
 
@@ -497,8 +499,6 @@
 | 6 | **In use는 무엇을 기준으로 정하는지 (도킹의 뜻)** | 기획 안과 현업이 「도킹」을 다르게 이해하고 있어 확인 필요. 기획 쪽 제안: Trolley가 장비에 물리적으로 도킹된 동안 In use(모듈이 Paused여도 In use). 도킹이 풀리면(문을 열고 Trolley를 뺌) 다시 매김 — 남은 필요 수량을 다 채웠으면 Ready, 모자라면 Loading, 배정된 DWP가 다 끝났으면 Returned. 모듈 상태(Running = In use, Paused = Ready)를 따르면, 쓰다 멈춘 Trolley가 다 차 있지 않은데 Ready가 되어 「Ready = 지금 다 차 있음」이 깨짐. 근거: POL-LOD-001 규칙 4(Run 중에도 언제든 교체) · 규칙 12(도킹된 Trolley 스캔 Alert). 리셋 여부는 Batch ID로만 정하므로 이 답과 상관없음(상태 배지 표시 문제). **이 답을 보고 정할 것**: LCR-01-01에서 In use 차례를 선택 불가로 막을지. 기획 쪽 생각은 트롤리 선택 단계에서 막는 것. 이유는 도킹된 Trolley는 스캔 Alert(POL-LOD-001 규칙 12)이고, 트레이 스캔 뒤 화면의 필요 수량은 그 차례 전체 수량이라 트레이별 적재 내용을 보여 줄 수 없기 때문 (사용자 2026-12-18, 현업 답 뒤 다시 논의) | |
 | 7 | **쓰다 뺀 소모품 Trolley의 「남은 필요 수량」을 어떻게 세는지** (전달함) | 이미 처리한 DWP 몫을 빼고 남은 몫만 필요 수량으로 보는지. 6번에서 도킹이 풀릴 때 Ready / Loading을 가르는 기준이 됨 | |
 | 8 | **PCR 리셋과 「IC ↔ PCR Lot 찾기」 기능** (5-4) | ① 검체 수정으로 리셋되면 PCR socket과 검체 Trolley · STAT의 연결(몫)만 끊고 Socket ↔ PCR Box 관계는 유지. 다시 쓸 때는 Cold Storage에서 [Remove]로 꺼내 Load PCR Reagents에서 새 대상을 고르고 Socket만 스캔 → [Done](Box 재스캔 없음) → 다시 적재. ② 리셋 뒤 IC Tube와 PCR의 Lot을 눈으로 알 수 없으므로, IC Tube · PCR socket을 스캔해 같은 Lot의 PCR 위치(Cold Storage 칸, Socket A · B)를 알려 주는 팝업을 Group Lots · Load PK/IC Tubes · Load PCR Reagents에 둠. 폐기(폐기 처리 · 만료 · 0 rxns · 최대 사용 횟수)면 IC 사용 불가 안내. 이 방향에 동의하는지 | |
-| 9 | **Run 중에 다음 차례 소모품 Trolley(도킹 전 · Loading)를 더 채울 수 있는지** | 예: 1번 Trolley로 Run이 도는 동안 2번(Loading)에 모자란 품목을 더 담음. 개선안 B-1(Run 중인 검체 Trolley에 엮인 소모품 Trolley는 상태와 관계없이 불가, MS_Alert_038)은 빼기 · 옮기기만 막는 것으로 보고, 채우기는 허용하는지 (기획 쪽 제안: 허용. 막으면 2번을 채울 방법이 없음) | |
-| 10 | **필요 수량을 다 채우지 못한 소모품 Trolley(Loading)를 도킹할 수 있는지** | 막음 / 받아 주고 모자라는 시점에 Inventory Event(POL-INV-003)로 알림 중 어느 쪽인지. 6번(도킹하면 In use)과 이어짐 | |
 
 - 빠진 것(DX): DX 적재는 현업이 준 내용이라 위 표에서는 묻지 않음 (사용자). 열려 있는 DX 확인은 9-0.
 
