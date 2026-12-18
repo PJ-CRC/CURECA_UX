@@ -51,7 +51,13 @@
     "q": "Q1에 답해 주세요"
   },
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-18T13:42:13+09:00",
+      "text": "R006은 반영하지 않고 「보류」로 두었습니다. Figma는 고치지 않았습니다.\n\n- **보류한 이유**: 요청 페이지는 「Report History」인데, 이 파일에서 지금 고칠 수 있는 페이지(작업 페이지)는 「Patient Report」입니다. STAgora 작업규칙에도 다른 페이지를 고쳐도 되는 예외가 없습니다.\n- **요청 내용**: LR-RTH와 LR-PTH-01-P 두 화면에 「* 표시: 첫 줄에 날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>」 한 줄을 넣는 것입니다.\n- **남긴 질문 Q1**: 선택지는 「작업 페이지를 Report History로 바꿨음 (이어서 진행)」과 「반영하지 않음 (요청 닫기)」 두 가지입니다. Workbench에서 작업 페이지를 Report History로 바꾸고 첫 번째를 고르면, 그 두 화면에 안내 줄을 넣습니다.",
+      "cut": false
+    }
+  ],
   "work": "",
   "handoff": null,
   "prevNote": null,

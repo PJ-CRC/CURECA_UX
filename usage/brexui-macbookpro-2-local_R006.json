@@ -1,0 +1,36 @@
+{
+  "id": "brexui-macbookpro-2-local_R006",
+  "kind": "request",
+  "reqId": "R006",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-18T13:42:09+09:00",
+  "from": "2026-12-18T13:41:40+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Report History",
+  "frame": "",
+  "nodeId": "",
+  "text": "LR-RTH, LR-PTH-01-P 이 2개 페이지에도 \n* 표시: 첫 줄에 날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)> 추가 필요해",
+  "models": {
+    "claude-opus-5-5": 7
+  },
+  "calls": 7,
+  "input": 14,
+  "cacheWrite": 34706,
+  "cacheRead": 241436,
+  "output": 2628,
+  "total": 278784,
+  "usd": 0.3786,
+  "status": "보류",
+  "workMin": 0.5,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
