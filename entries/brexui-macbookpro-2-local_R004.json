@@ -2,8 +2,8 @@
   "id": "brexui-macbookpro-2-local_R004",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-18T13:32:06+09:00",
+  "status": "완료",
+  "at": "2026-12-18T13:33:24+09:00",
   "createdAt": "2026-12-18T13:29:19+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -18,11 +18,31 @@
   "type": "요청",
   "layout": "",
   "text": "C1.\n맞아  COMM-4-a에서 다룰꺼야\nC2.\nLR-PRT-01-P의 v1.1(12/17)는 벌써 공유 됬어 1.2(12/18)로 만들어야돼\nC3.\n인지 했어",
-  "note": "LR-PRT-01-P v1.1(12/17) 공유됨 → 12/18 수정분을 v1.2로 바꾸는 중 (Figma 고치기)",
-  "shot": "",
-  "shots": [],
+  "note": "작업규칙 STAgora 작업규칙대로 처리 — LR-PRT-01-P의 12/18 수정(COMM-4-a 참조 추가)을 v1.2로 옮기고, 이미 공유된 v1.1은 12/17 그대로 되돌렸습니다.\n\n**고친 곳 (LR-PRT-01-P)**\n- 헤더: Ver 1.1 → 1.2 (Date 2026.12.18 그대로)\n- `*` 표시: `[v1.1_12/18 : 날짜 및 숫자 기본 정책 참고 추가]` → `[v1.2_12/18 : …]`\n- (1.1) 리포트 보기 · 현재 페이지 위치: v1.1 안내 날짜 12/18 → `12/17`로 되돌림 (R003에서 바꾼 것)\n- 화면 옆 라벨\n  - v1.1 라벨: `v1.1 update : 12/17`로 되돌리고 `[*] 날짜 및 숫자 기본 정책 참고 추가` 줄은 뺌\n  - v1.2 라벨 새로 붙임 (v1.1 라벨 바로 아래, v0.2 변형(파랑)): `v1.2 update : 12/18` / `[*] 날짜 및 숫자 기본 정책 참고 추가`\n- Revision History\n  - v1.2 LR-PRT-01-P 행 추가 (맨 위): `[*] 날짜 및 숫자 기본 정책 참고 추가`, 요청인 · 담당자 유병규\n  - v1.1 LR-PRT-01-P 행: `[*]` 줄을 빼고 [1-1] · [1-1-2]만 남김, 통합 공유 `-` → `2026-12-17`\n\n[확인 필요]\n- C1 v1.1 행 「통합 공유」 날짜는 답(「v1.1(12/17)는 벌써 공유」)으로 미루어 `2026-12-17`로 넣었습니다. 실제 공유한 날짜가 다르면 알려 주세요\n- C2 13-1 「버전 단위」는 페이지(Patient Report)별 버전이지만, 답대로 LR-PRT-01-P만 v1.2로 올렸습니다. LR-PRT · LR-PRT-03 · 04 · 05 · LR-PRT Case6 ~ 6-4의 v1.1(12/18) 행은 통합 공유 전으로 보고 그대로 두었습니다. 이 화면들의 v1.1도 공유됐다면 v1.2로 바꿔야 합니다\n\n[한 일]\n- 답 C1(COMM-4-a에서 다룸) · C3(인지): 고칠 것 없음\n- 언어셋: UI 문구 변경 없음 (버전 표기만) → 반영할 것 없음\n- 기존 글 · 라벨 · 표 행 고치기라 채우기 작업이 아니라 use_figma로 함. 캡처 2장은 Figma 토큰이 없어 Claude가 올림\n\n규칙 점검: 화면 나눠 그리기 안 함 - 화면 1개와 Revision History만 고침\n작업 기준: basis 2026-12-18 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 기준데이터 (glossary) · 화면 정의서 없음",
+  "shot": "shots/brexui-macbookpro-2-local_R004.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R004.jpg",
+      "nodeId": "1:33544",
+      "frame": "LR-PRT-01-P"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R004-2.jpg",
+      "nodeId": "1:12565",
+      "frame": "Revision history"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "1:33544",
+      "name": "LR-PRT-01-P"
+    },
+    {
+      "nodeId": "1:12565",
+      "name": "Revision history"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [],
