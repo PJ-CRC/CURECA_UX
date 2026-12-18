@@ -25,7 +25,7 @@ replaced_by:
 | --- | --- | --- |
 | Sufficient | 잔여 수량 ≥ 필요 수량 | 부족 없음 |
 | Low | 잔여 수량이 필요 수량보다 1개 이상 적음 (예: 1000개 필요, 999개 이하) | 지금 Run은 계속할 수 있음 |
-| Insufficient | 잔여 수량 0 | 그 품목을 쓰는 단계에서 Error가 생겨 Run이 중단됨 |
+| Insufficient | 잔여 수량 0 (Spare Cap은 규칙 10) | 그 품목을 쓰는 단계에서 Error가 생겨 Run이 중단됨 |
 
 ## 규칙
 
@@ -42,6 +42,7 @@ replaced_by:
 7. Summary의 Inventory Status는 부족한 Consumable·Reagent를 Insufficient, Low 순으로, 같은 상태에서는 부족 수량이 많은 순으로, 같으면 Name 오름차순으로 보여 줌. 한 페이지에 6개씩 보여 줌. 요약 카드도 Insufficient와 Low로 나눔.
 8. Summary에서 규칙 2의 조건이 모두 아니면 "Shown only if system running or Inbound Trolley docked"를, 부족한 품목이 없으면 "No actions required"를 보여 줌.
 9. Spare Cap(POL-LOD-004 규칙 23)의 Required Qty는 Instrument가 Spare Cap을 쓴 뒤 Recap해 Tub를 Trolley · Storage로 반환하고 L-IOS에 메시지를 보낸 때 보여 줌. 한 번 쓰면 1 ea (DS-0014).
+10. Spare Cap의 Status는 Required Qty가 있으면 Low로 보여 주고, Instrument가 Spare Cap 부족 이벤트 알림을 보내면 Insufficient로 바꿈.
 
 ## 예외
 
@@ -60,6 +61,7 @@ replaced_by:
 | | 2026-11-03 | 최초 작성 (이전 ID: 팀원 POL-RGT-09) | |
 | | 2026-11-03 | 재고 상태 정의, Reagent 적용, Required Qty 노출 조건, Empty → Insufficient 정함 (IV1, IV2, IV3, IV7) | 사용자 확인 |
 | | 2026-12-17 | 규칙 9 더함: Spare Cap Required Qty를 보여 주는 때 (Recap 후 반환 메시지, 1회 = 1 ea) | DS-0014 |
+| | 2026-12-18 | 규칙 10 더함: Spare Cap Status (Required Qty가 있으면 Low, Instrument의 Spare Cap 부족 이벤트 알림을 받으면 Insufficient). 정의 표 Insufficient에 규칙 10 표시 | 사용자 결정 |
 | | 2026-11-03 | Status도 Required Qty와 같은 조건에서 보여 줌 (IV3-a) | 사용자 확인 |
 | | 2026-11-06 | 필요 수량은 진행 중인 Run 포함, Run 준비와 같은 기준 | 사용자 확인 |
 | | 2026-11-06 | 도킹하면 Run Start 전에도 표시 · Event는 Run Start 뒤(규칙 3-1), STAT은 닫을 때 다시 계산(규칙 3-2) | MT-20260923-01, MT-20260929-01 |
