@@ -180,6 +180,7 @@
 | R-5 | 검체 Trolley | 변경 | 같은 검체 Trolley 안에서 층만 옮김 | 옮길 Tray 스캔 | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley) (사용자) |
 | R-6 | 검체 Trolley | 제거 | 구성 있는 검체 Trolley에서 Tray [Remove] | [Remove] | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley) |
 | R-7 | 검체 Tray · Trolley | 변경 | 구성 있는 검체 Tray · Trolley를 소모품용으로 바꿔 씀 | 바꿔 쓸 Tray · Trolley 스캔 (기존 용도 바꾸기 Confirm과 합침) | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley). 그 Tray · Trolley에 있던 검체 Socket · Tray는 연결이 풀려 검체 Trolley에서 빠짐 |
+| R-8 | 검체 Trolley | 제거 | 구성 있는 검체 Trolley 자체를 [Remove] | [Remove] | 리셋 (그 검체 Trolley에 구성된 소모품 Trolley) (사용자 2026-12-18) |
 | D-1 | STAT Storage | 추가 | 구성 있는 STAT Storage에 새 Socket을 넣음 | 넣는 Socket 스캔 | 리셋 (STAT용 소모품 Trolley) |
 | D-2 | STAT Storage | 추가 | 구성 있는 STAT Storage의 Socket에 새 Tube를 꽂음 | 넣는 Tube 스캔 | 리셋 (STAT용 소모품 Trolley) |
 | D-3 | STAT Storage | 변경 | 검체 Tray의 Socket을 STAT Storage로 옮김 | 옮길 Socket 스캔 | 구성 없음: MS_Confirm_004와 같은 Confirm (Tray 연결을 끊고 STAT slot으로 옮길지. STAT slot = Tray slot과 같은 역할, 사용자) / 구성 있음: 그 Confirm과 리셋 Confirm을 하나로 (검체 Trolley · STAT 중 구성 있는 쪽 모두) |
@@ -187,6 +188,7 @@
 | D-5 | STAT Storage | 제거 | 구성 있는 STAT Storage에서 Socket [Remove] | [Remove] | 리셋 (STAT용 소모품 Trolley) |
 | D-6 | STAT Storage | 제거 | 구성 있는 STAT Storage의 Socket에서 Tube [Remove] | [Remove] | 리셋 (STAT용 소모품 Trolley) |
 | D-7 | STAT Storage | 모두 | STAT Run Start 뒤 Load Materials에서 STAT Storage QR 스캔 | - | 불가, 막음 Alert (투입된 검체가 모두 반환되기 전까지. 6-1 Unlock 불가) |
+| D-8 | STAT Storage | 제거 | 구성 있는 STAT Storage 자체를 [Remove] (Run Start 전) | [Remove] | 리셋 (STAT용 소모품 Trolley) (사용자 2026-12-18) |
 | X-0 | 모든 carrier | 모두 | Batch ID가 있는 검체 Trolley(running 중 · 앞 작업 때문에 대기 중 · Sample Storage paused로 빼냄)의 Tube · Socket · Tray · Trolley를 스캔 | 스캔 | 수정 불가, 막음 Alert (새로 필요, 사용자). 지금은 도킹된 Trolley Alert만 있어 paused로 빼낸 Trolley를 막을 수 없음. In use · Returned 소모품 Trolley는 리셋 안 됨 |
 | X-1 | 모든 carrier | 모두 | 장비에 장착됨, Run Start 전 (Batch ID 없음) | S · T · R · D 행과 같음 | 수정 가능, 리셋 (사용자). 그 뒤 [Run]을 누르면 LI-RUN-P로 막음 (5-3) |
 | N-1 | 모든 carrier | 모두 | 양쪽 모두 구성 없음 | - | 지금 동작 그대로 (사용 중인 carrier 스캔 시 지금 Confirm) |
@@ -287,6 +289,7 @@
   - Buffer Cartridge Tub: Cap을 보충한 뒤 [Confirm]으로 기록, 최대 사용 횟수 10회 (POL-LOD-004 규칙 13 ~ 19, 품목 표)
   - PCR 시약: 최대 사용 횟수 3회(구성품별 maxUsageCount), Expiration Date 확인 (POL-INV-004)
 - Tip: Storage 안의 버퍼 공간에 거치해 쓰다가 수량을 다 쓰면 장비가 자동으로 Waste Bin에 폐기 (사용자)
+  - 버퍼 공간으로 옮겨도 다 쓰고 폐기될 때까지 원래 적재 칸을 점유함. 그 칸을 스캔하면 지금의 점유 Alert가 뜸 (사용자 2026-12-18, Q-33)
   - 사용자에게 따로 알리지 않음 (사용자)
 
 ## 8. 바뀌는 화면 (CID별, 테스트)
@@ -395,7 +398,7 @@
 |---|---|---|---|
 | 1. 노출 정의 | 추가 | 그 trolley에 필요한 소모품 · 시약 개수 | 리셋된 뒤 다시 고르면 새 계획으로 차례가 새로 생김. 괄호(Trolley Name) 없이 차례만, 상태 없음. 사용자는 여기서 상태값으로 리셋을 알아봄 (5-3) |
 | (1-2) Choose the trolley to load | 추가 | (없음) | 차례를 투입 순서대로. 처음엔 차례만, 한 사이클(Trolley 스캔 → 적재 → [Done])을 마치면 Trolley Name. 상태 배지 (없음) · Loading · Ready · In use · Returned. **Returned만 선택 불가**(사용 완료). In use · Ready · Loading · 상태 없음은 들어가 고칠 수 있음 — 소모품 Trolley 수정은 검체 수정이 아니라 Batch ID 규칙과 충돌 없음 (사용자 2026-12-18) |
-| 2. [Next] → [Previous] | 수정 | [Next] → LCR-01-02 | 화면엔 [Previous]만. → LI-TSS-PSI-01 (이동 화면은 추정, 확인 필요) |
+| 2. [Next] → [Previous] | 수정 | [Next] → LCR-01-02 | 화면엔 [Previous]만. → LI-TSS-PSI (사용자 2026-12-18) |
 
 **LI-TSS-PSI-LCR-01-02 Scan the tray**
 
@@ -453,7 +456,7 @@
 | 항목 | 구분 | 원문 | 바뀔 것 |
 |---|---|---|---|
 | 2. > 오류 | 추가 | Case 1) 폐기 004 ~ Case 4) 가득 참 030 | 이미 쓴 Tip Rack · PCR Plate 스캔 → 새 Alert (신규만, 7-1) |
-| 3. 카운팅 조건 | 확인 | Tip or PCR Plate 스캔 시 카운팅 추가 | Tip을 버퍼 공간으로 옮겼을 때 칸이 비는지 (**확인 Q-33**) |
+| 3. 카운팅 조건 | 확인 | Tip or PCR Plate 스캔 시 카운팅 추가 | Tip을 버퍼 공간으로 옮겨도 다 쓰고 폐기될 때까지 그 칸을 점유. 그 칸을 스캔하면 지금의 점유 Alert (Q-33 답) |
 
 **LI-TSS-DXI-06 Cold Storage**
 
@@ -486,7 +489,7 @@
 | No | 질문 | 예시 · 설명 | 답 |
 |---|---|---|---|
 | 0 | **리셋안(1안)으로 확정하는지** | 12-17에 보낸 1안(리셋) / 2안(다시 계산) 질문의 답. 이 초안 전체가 리셋 가정. 리셋이면 개선안 4-0 · 4-3 · 9장을 고침(우리 쪽). 2안이면 장비사 답(DWP 계획이 더해지는지 / 새로 계산하는지)이 다시 필요 | 1안(리셋) 확정 (현업, 2026-12-18) |
-| 1 | **검체를 수정하면 구성된 소모품 Trolley를 리셋하는지** | 대상: 검체 Trolley · STAT Storage의 검체. 범위: **추가 · 변경(옮기기 · slot/floor 교체 · 같은 Trolley 안 층 이동 · 용도 바꾸기) · 제거(Remove)**. 구성된 소모품 Trolley가 있으면 리셋, 없으면 지금과 같음(매핑된 carrier · 소모품 carrier면 기존 연결을 끊고 옮길지 Confirm). 리셋 범위: 소모품 · PK/IC · PCR의 그 검체 Trolley 몫과 모든 차례가 풀림. PK/IC Tube ↔ Socket, PCR Box ↔ Socket 관계는 남고, 다시 스캔하면 새 몫으로 카운팅 | |
+| 1 | **검체를 수정하면 구성된 소모품 Trolley를 리셋하는지** | 대상: 검체 Trolley · STAT Storage의 검체. 범위: **추가 · 변경(옮기기 · slot/floor 교체 · 같은 Trolley 안 층 이동 · 용도 바꾸기) · 제거(검체 Trolley · STAT Storage 자체를 [Remove]하는 경우 포함, R-8 · D-8) · Remove)**. 구성된 소모품 Trolley가 있으면 리셋, 없으면 지금과 같음(매핑된 carrier · 소모품 carrier면 기존 연결을 끊고 옮길지 Confirm). 리셋 범위: 소모품 · PK/IC · PCR의 그 검체 Trolley 몫과 모든 차례가 풀림. PK/IC Tube ↔ Socket, PCR Box ↔ Socket 관계는 남고, 다시 스캔하면 새 몫으로 카운팅 | |
 | 2 | **Batch ID 기준으로 검체 수정을 막는지** | Run Start를 누르면 Batch ID가 생기고 그때부터 수정 불가. 앞 작업 때문에 대기 중, Sample Storage paused로 빼낸 경우도 막음. Run Start 전이면 장비에 장착돼 있어도 수정 가능하고, 구성된 소모품 Trolley는 상태와 관계없이 리셋(도킹된 In use 포함, 그 뒤 [Run]은 LI-RUN-P에서 막음) | |
 | 3 | **한 번 동의하면 다시 묻지 않는지** (Q-9) | 예: 구성 있는 검체 Trolley에 Tube 5개 추가 → 첫 번째만 묻고 [Done] 전까지 다시 묻지 않음. 다른 검체 Trolley의 소모품 Trolley가 새로 걸리면 다시 물음 | |
 | 4 | **Run Start 뒤 View 기능이 필요한지** (Q-24) | Batch ID가 생긴 검체 Trolley · STAT은 수정 불가. Select 팝업에서 골랐을 때 총 필요 소모품 · 시약과 소모품 Trolley별 필요 소모품 · 시약을 보기만 하는 View가 필요한지 (Trolley 선택 불가) | |
@@ -504,7 +507,7 @@
 | No | 누구 | 질문 | 답 |
 |---|---|---|---|
 | Q-34 | 현업 (사용자가 따로 물음) | 바코드가 없는 MM Tube는 「신규만」을 어떻게 지키는지 (막지 않음 / 다른 방법) | |
-| Q-33 | 확인 | Tip을 Storage 안 버퍼 공간으로 옮기면 Storage 적재 칸에서 빠지는지(그 칸에 새 Tip을 넣을 수 있음), 아니면 다 쓰고 폐기될 때까지 그 칸을 쓰는 중으로 보는지 | |
+| Q-33 | 확인 | Tip을 Storage 안 버퍼 공간으로 옮기면 Storage 적재 칸에서 빠지는지(그 칸에 새 Tip을 넣을 수 있음), 아니면 다 쓰고 폐기될 때까지 그 칸을 쓰는 중으로 보는지 | 다 쓰고 폐기될 때까지 점유. 그 칸을 스캔하면 지금의 점유 Alert (사용자 2026-12-18) |
 | Q-3 | 장비사 | 검체가 줄 때 남는 소모품 Trolley의 DWP 배정이 유지되는지 (참고용, 리셋안에서는 영향 작음) | |
 
 ### 9-1. 나중에 (Alert · Confirm 정리할 때 다시 꺼낼 것)
