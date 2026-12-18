@@ -2,11 +2,11 @@
   "id": "brexui-macbookpro-2-local_R006",
   "kind": "request",
   "team": "stagora",
-  "status": "보류",
-  "at": "2026-12-18T13:42:07+09:00",
+  "status": "대기",
+  "at": "2026-12-18T13:42:43+09:00",
   "createdAt": "2026-12-18T13:41:40+09:00",
   "by": "유병규",
-  "doneBy": "Claude",
+  "doneBy": "유병규",
   "pc": "BREXui-MacBookPro-2.local",
   "reqId": "R006",
   "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
@@ -18,39 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "LR-RTH, LR-PTH-01-P 이 2개 페이지에도 \n* 표시: 첫 줄에 날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)> 추가 필요해",
-  "note": "작업규칙 STAgora 작업규칙대로 처리 — Report History 페이지는 보기 전용이라 반영하지 않았습니다.\n\n[확인 필요]\n- C1 Report History 페이지는 보기 전용입니다. 담당자 확인 필요\n  - 이 파일의 지금 작업 페이지(수정 가능 페이지)는 「1:4426 Patient Report」입니다.\n  - 작업규칙에도 다른 페이지를 고치는 예외가 없습니다.\n- 요청 내용: LR-RTH · LR-PTH-01-P 두 화면에 「* 표시: 첫 줄에 날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>」 추가\n\n작업 기준: basis 2026-12-18 13:45 · 작업규칙 STAgora 작업규칙 (작업규칙_STAgora-작업규칙) · 정책서 없음 · UX가이드 없음 · 기준데이터 glossary · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Report History 페이지를 고치려면 어떻게 할까요?\n  - 작업 페이지를 Report History로 바꿨음 (이어서 진행)\n      고르면: Report History의 두 화면에 안내 줄을 추가합니다.\n  - 반영하지 않음 (요청 닫기)\n      고르면: Figma는 고치지 않고 요청을 마칩니다.\n  Workbench에서 이 파일의 작업 페이지는 Patient Report라서, 다른 페이지는 읽기만 할 수 있습니다.\n  근거: LR-RTH · LR-PTH-01-P · editablePageName=Patient Report",
+  "note": "",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "items": [
-      {
-        "no": "Q1",
-        "q": "Report History 페이지를 고치려면 어떻게 할까요?",
-        "options": [
-          {
-            "t": "작업 페이지를 Report History로 바꿨음 (이어서 진행)",
-            "rec": false,
-            "why": "",
-            "then": "Report History의 두 화면에 안내 줄을 추가합니다."
-          },
-          {
-            "t": "반영하지 않음 (요청 닫기)",
-            "rec": false,
-            "why": "",
-            "then": "Figma는 고치지 않고 요청을 마칩니다."
-          }
-        ],
-        "note": "Workbench에서 이 파일의 작업 페이지는 Patient Report라서, 다른 페이지는 읽기만 할 수 있습니다.",
-        "basis": "LR-RTH · LR-PTH-01-P · editablePageName=Patient Report"
-      }
-    ],
-    "free": true,
-    "q": "Q1에 답해 주세요"
-  },
-  "replies": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-18T13:42:43+09:00",
+      "by": "유병규",
+      "q": "Q1에 답해 주세요",
+      "text": "Q1: 작업 페이지를 Report History로 바꿨음 (이어서 진행)"
+    }
+  ],
   "raws": [
     {
       "at": "2026-12-18T13:42:13+09:00",
@@ -60,7 +42,10 @@
   ],
   "work": "",
   "handoff": null,
-  "prevNote": null,
+  "prevNote": {
+    "at": "2026-12-18T13:42:07+09:00",
+    "text": "작업규칙 STAgora 작업규칙대로 처리 — Report History 페이지는 보기 전용이라 반영하지 않았습니다.\n\n[확인 필요]\n- C1 Report History 페이지는 보기 전용입니다. 담당자 확인 필요\n  - 이 파일의 지금 작업 페이지(수정 가능 페이지)는 「1:4426 Patient Report」입니다.\n  - 작업규칙에도 다른 페이지를 고치는 예외가 없습니다.\n- 요청 내용: LR-RTH · LR-PTH-01-P 두 화면에 「* 표시: 첫 줄에 날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>」 추가\n\n작업 기준: basis 2026-12-18 13:45 · 작업규칙 STAgora 작업규칙 (작업규칙_STAgora-작업규칙) · 정책서 없음 · UX가이드 없음 · 기준데이터 glossary · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Report History 페이지를 고치려면 어떻게 할까요?\n  - 작업 페이지를 Report History로 바꿨음 (이어서 진행)\n      고르면: Report History의 두 화면에 안내 줄을 추가합니다.\n  - 반영하지 않음 (요청 닫기)\n      고르면: Figma는 고치지 않고 요청을 마칩니다.\n  Workbench에서 이 파일의 작업 페이지는 Patient Report라서, 다른 페이지는 읽기만 할 수 있습니다.\n  근거: LR-RTH · LR-PTH-01-P · editablePageName=Patient Report"
+  },
   "uid": "N765-R006",
   "case": "",
   "takeover": null
