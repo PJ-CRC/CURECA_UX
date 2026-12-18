@@ -15,7 +15,10 @@ body{margin:0;color:var(--ink);font:14px/1.6 var(--font)}
 .head .t{flex:1;min-width:260px}
 .head h1{margin:0;font-size:26px;font-weight:800;line-height:1.3}
 .head p{margin:4px 0 0;color:var(--ink-3)}
-.wnav{display:flex;gap:6px}
+.wnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.drange{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3);font-size:13px;margin-left:4px}
+.drange input{font:inherit;font-size:13px;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:8px;height:34px;padding:0 8px;box-sizing:border-box;color-scheme:light dark}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}
 .btn.ic{width:34px;padding:0;font-size:16px}
 .btn:disabled{background:var(--surface-2);border-color:transparent;color:var(--ink-3);cursor:not-allowed}
@@ -54,7 +57,7 @@ body{margin:0;color:var(--ink);font:14px/1.6 var(--font)}
 .bar{position:relative;flex:1;height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--ok)}
 .pnote{margin:6px 0 0;color:var(--ink-3);font-size:12.5px}
-.mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:64px;border-bottom:1px solid var(--line)}
+.mini{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:6px;align-items:end;height:64px;border-bottom:1px solid var(--line)}
 .mini .d{display:flex;gap:2px;align-items:flex-end;justify-content:center;height:100%}
 .mini .d i{width:8px;border-radius:2px 2px 0 0;background:color-mix(in srgb,var(--ink-3) 45%,transparent)}
 .mini .d i.done{background:var(--ok)}
@@ -64,8 +67,9 @@ body{margin:0;color:var(--ink);font:14px/1.6 var(--font)}
 .leg span{display:inline-flex;align-items:center;gap:5px}
 .leg i{width:8px;height:8px;border-radius:2px;background:color-mix(in srgb,var(--ink-3) 45%,transparent)}
 .leg i.done{background:var(--ok)}
-.mlab{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:4px;font-size:11px;color:var(--ink-3);text-align:center}
+.mlab{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:6px;margin-top:4px;font-size:11px;color:var(--ink-3);text-align:center}
 .mlab .today{color:var(--ink);font-weight:700}
+.mlab span{white-space:nowrap}
 .wsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:10px;font-size:12.5px;color:var(--ink-3)}
 .wsum b{color:var(--ink);font-size:15px;margin-left:4px;font-variant-numeric:tabular-nums}
 .recent{margin:0;padding:0;list-style:none}
@@ -111,7 +115,8 @@ body{margin:0;color:var(--ink);font:14px/1.6 var(--font)}
       <h1>관리</h1>
       <p id="sub">불러오는 중…</p>
     </div>
-    <div class="wnav" aria-label="주 이동"><button class="btn" type="button" id="wPrev">지난주</button><button class="btn" type="button" id="wNow">이번 주</button><button class="btn" type="button" id="wNext">다음 주</button></div>
+    <div class="wnav" role="group" aria-label="기간"><button class="btn" type="button" data-pre="prev">지난주</button><button class="btn" type="button" data-pre="week">이번 주</button><button class="btn" type="button" data-pre="month">이번 달</button><button class="btn" type="button" data-pre="d30">최근 30일</button>
+      <span class="drange"><input type="date" id="pFrom" aria-label="시작일"><span>~</span><input type="date" id="pTo" aria-label="종료일"></span></div>
   </header>
 
   <div class="alerts" id="alerts"></div>
@@ -122,7 +127,7 @@ body{margin:0;color:var(--ink);font:14px/1.6 var(--font)}
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); }, esc = window.WB.esc;
-  var D = ['일', '월', '화', '수', '목', '금', '토'], week = '', data = null;
+  var D = ['일', '월', '화', '수', '목', '금', '토'], rng = null, pre = 'week', data = null;   // 기간(2026-12-18): rng = {from, to}, 없으면 이번 주
   function addDays(ymd, n){ var d = new Date(ymd + 'T00:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function md(ymd){ var p = ymd.split('-'); return (+p[1]) + '/' + (+p[2]); }
   function ago(t){
@@ -132,15 +137,20 @@ body{margin:0;color:var(--ink);font:14px/1.6 var(--font)}
   var STC = { '완료': 'ok', '작업': '', '보류': 'warn', '대기': '', '진행 중': 'prog' };
   function load(){
     $('pl').setAttribute('aria-busy', 'true');
-    fetch('/api/projsum' + (week ? '?week=' + week : ''), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
+    fetch('/api/projsum' + (rng ? '?from=' + rng.from + '&to=' + rng.to : ''), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
       if (d.error) throw new Error(d.error);
       data = d; render();
     }).catch(function(e){ $('pl').innerHTML = '<p class="empty">불러오지 못했습니다. ' + esc(e.message) + '</p>'; }).then(function(){ $('pl').removeAttribute('aria-busy'); });
   }
   function render(){
-    var d = data, L = d.items || [], w0 = d.week, w1 = addDays(w0, 6), thisWk = d.today >= w0 && d.today <= w1;
-    $('sub').textContent = (d.admin ? '모든 팀 ' : '내가 관리하는 팀 ') + L.length + '개 · ' + (thisWk ? '이번 주 ' : '') + md(w0) + '(일) ~ ' + md(w1) + '(토)';
-    $('wNow').disabled = thisWk; $('wNext').disabled = d.today <= w1;
+    var d = data, L = d.items || [], w0 = d.from || d.week, w1 = d.to || addDays(w0, 6);
+    var dow = function(ymd){ return D[new Date(ymd + 'T00:00:00').getDay()]; };
+    var PN = { prev: '지난주', week: '이번 주', month: '이번 달', d30: '최근 30일' };
+    $('sub').textContent = (d.admin ? '모든 팀 ' : '내가 관리하는 팀 ') + L.length + '개 · ' + (pre ? PN[pre] + ' ' : '') + md(w0) + '(' + dow(w0) + ') ~ ' + md(w1) + '(' + dow(w1) + ')' + (d.days && d.days !== 7 ? ' · ' + d.days + '일' : '');
+    $('pFrom').value = w0; $('pTo').value = w1;
+    [].forEach.call(document.querySelectorAll('[data-pre]'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.pre === pre)); });
+    var PW = pre === 'week' || pre === 'prev' ? PN[pre] : '이 기간';   // 칸 제목 · 문구에 쓰는 기간 이름
+    var PV = d.days === 7 ? '지난주보다' : '앞 기간보다';
     $('cnt').textContent = L.length ? L.length + '개' : '';
     // 확인할 것: 프로젝트를 모두 합친 수. 마감 지남은 같은 일정을 보는 프로젝트끼리 한 번만
     var sum = { hold: 0, wait: 0, done: 0, prev: 0, late: 0, idle: 0 };
@@ -154,7 +164,7 @@ body{margin:0;color:var(--ink);font:14px/1.6 var(--font)}
       al('warn', '보류', sum.hold, 'Claude 질문에 답을 기다리거나 멈춘 요청', by(function(p){ return p.hold; })) +
       al('prog', '대기 · 진행 중', sum.wait, 'Claude가 처리할 차례인 요청', by(function(p){ return p.wait; })) +
       al('red', '마감 지남', sum.late, '일정에서 끝날 날이 지났는데 완료가 아닌 일', by(function(p){ return p.progress ? p.progress.late : 0; })) +
-      al('ok', (thisWk ? '이번 주' : '그 주') + ' 완료', sum.done, '끝낸 요청, 지난주보다 ' + (df > 0 ? '+' : '') + df, by(function(p){ return p.week.doneN; }));
+      al('ok', PW + ' 완료', sum.done, '끝낸 요청, ' + PV + ' ' + (df > 0 ? '+' : '') + df, by(function(p){ return p.week.doneN; }));
     // 맨 위 칸: 팀이 둘 이상이면 숫자가 어느 팀 것인지 팀별로 적는다(2026-12-16)
     function by(f){ if (L.length < 2) return ''; return L.map(function(p){ return [p, f(p)]; }).filter(function(x){ return x[1]; }).sort(function(a, b){ return b[1] - a[1]; }).map(function(x){ return '<span class="chip tm tc' + (x[0].color || 0) + '">' + esc(x[0].teamName) + ' ' + x[1] + '</span>'; }).join(''); }
     if (!L.length) {
@@ -163,17 +173,24 @@ body{margin:0;color:var(--ink);font:14px/1.6 var(--font)}
       return;
     }
     var mx = 1; L.forEach(function(p){ p.week.in.concat(p.week.done).forEach(function(v){ if (v > mx) mx = v; }); });
-    var ti = thisWk ? Math.round((Date.parse(d.today + 'T00:00:00') - Date.parse(w0 + 'T00:00:00')) / 864e5) : 7;
-    $('pl').innerHTML = L.map(function(p){ return card(p, mx, ti, thisWk); }).join('');
+    // 막대 칸(bins, 서버): 14일 이하는 하루씩, 길면 며칠씩 묶음. 오늘이 든 칸 = ti, 그 뒤는 아직
+    var bins = d.bins || D.map(function(_, i){ return { start: addDays(w0, i), days: 1 }; }), ti = -1;
+    bins.forEach(function(b, i){ if (d.today >= b.start && d.today <= addDays(b.start, b.days - 1)) ti = i; });
+    if (ti < 0) ti = d.today < w0 ? -1 : bins.length;
+    $('pl').innerHTML = L.map(function(p){ return card(p, mx, ti, bins, PW, PV); }).join('');
   }
   function al(c, k, n, s, b){ return '<div class="card al' + (n ? '' : ' zero') + '"><div class="k"><span class="st ' + c + '">' + k + '</span><span class="n">' + n + '</span></div><p>' + esc(s) + '</p>' + (b ? '<p class="by">' + b + '</p>' : '') + '</div>'; }
-  function card(p, mx, ti, thisWk){
+  function card(p, mx, ti, bins, PW, PV){
     var w = p.week, h = function(v){ return v ? Math.max(4, Math.round(v / mx * 100)) : 0; };
-    var bars = D.map(function(_, i){
-      var fut = i > ti, t = D[i] + ' · 들어온 요청 ' + w.in[i] + ' · 끝낸 요청 ' + w.done[i];
-      return '<div class="d' + (fut ? ' fut' : '') + '" title="' + (fut ? D[i] + ' · 아직' : t) + '"><i style="height:' + h(w.in[i]) + '%"></i><i class="done" style="height:' + h(w.done[i]) + '%"></i></div>';
+    var one = bins.length === 7 && bins.every(function(b){ return b.days === 1; });   // 한 주(7일)는 요일, 그 밖은 날짜
+    var nm = function(b){ return one ? D[new Date(b.start + 'T00:00:00').getDay()] : md(b.start); };
+    var full = function(b){ return b.days > 1 ? md(b.start) + ' ~ ' + md(addDays(b.start, b.days - 1)) : md(b.start) + '(' + D[new Date(b.start + 'T00:00:00').getDay()] + ')'; };
+    var bars = bins.map(function(b, i){
+      var fut = i > ti, t = full(b) + ' · 들어온 요청 ' + (w.in[i] || 0) + ' · 끝낸 요청 ' + (w.done[i] || 0);
+      return '<div class="d' + (fut ? ' fut' : '') + '" title="' + (fut ? full(b) + ' · 아직' : t) + '"><i style="height:' + h(w.in[i]) + '%"></i><i class="done" style="height:' + h(w.done[i]) + '%"></i></div>';
     }).join('');
-    var lab = D.map(function(x, i){ return '<span' + (i === ti ? ' class="today"' : '') + '>' + x + '</span>'; }).join('');
+    var step = bins.length > 10 ? 2 : 1;   // 칸이 많으면 날짜 글자는 하나 걸러
+    var lab = bins.map(function(b, i){ return '<span' + (i === ti ? ' class="today"' : '') + '>' + (i % step ? '' : nm(b)) + '</span>'; }).join('');
     var df = w.doneN - w.prevDone;
     var pr = p.progress, prog = pr ? '<div class="pct"><div class="bar"><i style="width:' + pr.pct + '%"></i></div><b>' + pr.pct + '%</b></div><p class="pnote">일정 ' + pr.total + '건 중 ' + pr.done + '건 완료' + (pr.out ? ' · 업무 범위 제외 ' + pr.out + '건은 빼고' : '') + '</p>'
       : '<p class="pnote">일정이 연결되지 않았거나 아직 받은 일정이 없어요.</p>';
@@ -182,13 +199,13 @@ body{margin:0;color:var(--ink);font:14px/1.6 var(--font)}
     }).join('') + '</ul>' : '<p class="pnote">아직 작업 기록이 없어요.</p>';
     var flags = [];
     if (p.hold) flags.push(['warn', '보류 ' + p.hold]); if (p.wait) flags.push(['prog', '대기 · 진행 ' + p.wait]); if (pr && pr.late) flags.push(['red', '마감 지남 ' + pr.late]);
-    if (!w.req && !w.doneN && !w.work) flags.push(['', (thisWk ? '이번 주' : '그 주') + ' 작업 없음']);
+    if (!w.req && !w.doneN && !w.work) flags.push(['', PW + ' 작업 없음']);
     return '<section class="card pc">' +
       '<div><h3><span class="chip tm tc' + (p.color || 0) + '">' + esc(p.teamName) + '</span></h3><p class="who">' + (p.managers.length ? '관리자 ' + esc(p.managers.join(', ')) : '관리자 없음') + '</p>' +
         (p.projects.length ? '<ol class="steps">' + p.projects.map(function(x){ return '<li><span class="n">' + x.step + '</span>' + (/^https:\/\//i.test(x.link) ? '<a href="' + esc(x.link) + '" target="_blank" rel="noopener" title="Figma에서 열기">' + esc(x.name) + '</a>' : esc(x.name)) + '</li>'; }).join('') + '</ol>' : '<p class="pnote">아직 Figma 파일이 없어요.</p>') +
         '<p class="lab">진척도</p>' + prog + '</div>' +
-      '<div><div class="labrow"><p class="lab">' + (thisWk ? '이번 주' : '그 주') + ' 진행</p><span class="leg"><span><i></i>들어온 요청</span><span><i class="done"></i>완료</span></span></div><div class="mini">' + bars + '</div><div class="mlab">' + lab + '</div>' +
-        '<div class="wsum"><span>요청<b>' + w.req + '</b></span><span>완료<b>' + w.doneN + '</b></span><span>지난주보다<b>' + (df > 0 ? '+' : '') + df + '</b></span>' + (w.work ? '<span>채팅 작업<b>' + w.work + '</b></span>' : '') + '</div></div>' +
+      '<div><div class="labrow"><p class="lab">' + PW + ' 진행</p><span class="leg"><span><i></i>들어온 요청</span><span><i class="done"></i>완료</span></span></div><div class="mini" style="--n:' + bins.length + '">' + bars + '</div><div class="mlab" style="--n:' + bins.length + '">' + lab + '</div>' +
+        '<div class="wsum"><span>요청<b>' + w.req + '</b></span><span>완료<b>' + w.doneN + '</b></span><span>' + PV + '<b>' + (df > 0 ? '+' : '') + df + '</b></span>' + (w.work ? '<span>채팅 작업<b>' + w.work + '</b></span>' : '') + '</div></div>' +
       '<div><p class="lab">최근 작업' + (p.lastAt ? ' · ' + ago(p.lastAt) : '') + '</p>' + rec + '</div>' +
       '<div class="pc-foot">' + flags.map(function(f){ return '<span class="st ' + f[0] + '">' + esc(f[1]) + '</span>'; }).join('') + '<span class="sp"></span>' +
         '<a class="btn sm flag" href="Work.html?tab=schedule" data-team="' + esc(p.team) + '">일정 보기</a><a class="btn sm tlink" href="Change_History.html" data-team="' + esc(p.team) + '">변경 이력</a></div>' +
@@ -203,9 +220,23 @@ body{margin:0;color:var(--ink);font:14px/1.6 var(--font)}
       .then(function(d){ if (d.error) throw new Error(d.error); location.href = a.getAttribute('href'); })
       .catch(function(err){ window.WB.alert('이 팀 일정을 열 수 없습니다.\n' + err.message); });
   });
-  $('wPrev').onclick = function(){ week = addDays((data && data.week) || '', -7); load(); };
-  $('wNext').onclick = function(){ week = addDays((data && data.week) || '', 7); load(); };
-  $('wNow').onclick = function(){ week = ''; load(); };
+  /* 기간 고르기(2026-12-18): 다음 주는 볼 것이 없어 뺐다. 미리 정한 기간 + 직접(시작일 ~ 종료일, 최대 366일) */
+  function today(){ var t = new Date(); return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
+  function setPre(k){
+    var t = today(), sun = addDays(t, -new Date(t + 'T00:00:00').getDay());
+    pre = k;
+    rng = k === 'week' ? null : k === 'prev' ? { from: addDays(sun, -7), to: addDays(sun, -1) } : k === 'month' ? { from: t.slice(0, 8) + '01', to: t } : { from: addDays(t, -29), to: t };
+    load();
+  }
+  [].forEach.call(document.querySelectorAll('[data-pre]'), function(b){ b.onclick = function(){ setPre(b.dataset.pre); }; });
+  function setRange(){
+    var a = $('pFrom').value, b = $('pTo').value; if (!a || !b) return;
+    if (a > b) { var x = a; a = b; b = x; }   // 거꾸로 고르면 바꿔 넣는다
+    if ((Date.parse(b) - Date.parse(a)) / 864e5 > 365) a = addDays(b, -365);   // 1년까지
+    pre = ''; rng = { from: a, to: b }; load();
+  }
+  $('pFrom').addEventListener('change', setRange);
+  $('pTo').addEventListener('change', setRange);
   load();
 })();
 </script>

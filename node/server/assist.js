@@ -29,7 +29,7 @@ const OK_HREF = new RegExp('^(' + PAGES.map((p) => p[0].replace('.', '\\.')).joi
    - 팀: 소속 팀(최고관리자는 모든 팀). 일정 미완료는 소속 팀 일정(일정/작업 화면과 같은 해석)
    - 관리 숫자(진척도 · 이번 주 요청 · 완료 · 보류 · 최근 작업)는 관리 화면과 같은 권한(/api/projsum: 맡은 팀, 최고관리자는 전체)
    - 요청: 공유 변경 이력의 요청 중 끝나지 않은 것(대기 · 진행 중 · 보류) 목록과 상태별 수. 일정 내용은 이름 · 상태 · 마감 · 담당만 */
-const day = (v) => { const d = new Date(v); return isNaN(d) ? '' : d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const day = (v) => { if (v == null || v === '' || v === 0) return ''; const d = new Date(v); return isNaN(d) || d.getFullYear() < 2000 ? '' : d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };   // 빈 마감(0)이 1970-01-01로 나가던 것(2026-12-18)
 const cut = (v, n) => { v = String(v || '').replace(/\s+/g, ' ').trim(); return v.length > n ? v.slice(0, n) + '…' : v; };
 function snapshot(req, h) {
   const L = [], admin = core.isAdmin(req), u = core.currentUser();
@@ -46,16 +46,30 @@ function snapshot(req, h) {
     if (p) {
       const pr = p.progress, w = p.week;
       if (pr) L.push('진척도(관리 화면): ' + pr.pct + '% = 일정 ' + pr.total + '건 중 ' + pr.done + '건 완료 (업무 범위 제외 ' + pr.out + '건 빼고), 마감 지남 ' + pr.late + '건, 일정 사본 ' + day(pr.at));
-      L.push('이번 주(' + ps.week + '~): 요청 ' + w.req + ' · 완료 ' + w.doneN + ' (지난주 완료 ' + w.prevDone + ') · 채팅 작업 ' + w.work + ' · 지금 보류 ' + p.hold + ' · 대기/진행 ' + p.wait);
+      L.push('이번 주(' + ps.from + ' ~ ' + ps.to + ', 관리 화면과 같음): 새로 들어온 요청 ' + w.req + '건 · 끝낸 요청 ' + w.doneN + '건(지난주 끝낸 요청 ' + w.prevDone + '건) · 채팅으로 바로 고친 작업 ' + w.work + '건 · 지금 보류 ' + p.hold + '건 · 대기/진행 중 ' + p.wait + '건');
       core.arr(p.recent).forEach((r) => L.push('- 최근: ' + day(r.at) + ' ' + (r.uid || r.kind) + ' [' + r.status + '] ' + cut(r.project, 30) + ' · ' + cut(r.text, 60) + (r.by ? ' (' + r.by + ')' : '')));
     }
     let sc = null; try { sc = h.teamSchedule ? h.teamSchedule(tid) : null; } catch (e) {}
     if (sc) {
-      const open = sc.items.filter((r) => r.cat !== 'done' && !OUT.test(String(r.status || '')));
-      L.push('일정 미완료 ' + open.length + '건 (일정/작업 화면 기준, 작업명 줄만):');
-      open.slice(0, 25).forEach((r) => { const late = r.end && new Date(r.end).getTime() < today.getTime(); L.push('- ' + cut(r.task, 70) + (r.menu ? ' (' + cut(r.menu, 30) + ')' : '') + ' · ' + (r.status || '-') + ' · 마감 ' + (day(r.end) || '-') + (late ? ' (지남)' : '') + ' · ' + cut(r.owner || r.uxOwner, 30)); });
+      const isLate = (r) => !!day(r.end) && new Date(r.end).getTime() < today.getTime();
+      const open = sc.items.filter((r) => r.cat !== 'done' && !OUT.test(String(r.status || '')))
+        .sort((a, b) => (isLate(b) - isLate(a)) || String(day(a.end) || '9').localeCompare(String(day(b.end) || '9')));   // 마감 지난 것 먼저, 마감 빠른 순
+      const nLate = open.filter(isLate).length, nNoEnd = open.filter((r) => !day(r.end)).length;
+      L.push('일정 미완료 ' + open.length + '건 = 마감 지남 ' + nLate + '건 + 마감 전 ' + (open.length - nLate - nNoEnd) + '건 + 마감 없음 ' + nNoEnd + '건 (일정/작업 화면 기준, 마감 지난 것부터 ' + Math.min(25, open.length) + '줄):');
+      open.slice(0, 25).forEach((r) => { const late = isLate(r); L.push('- ' + cut(r.task, 70) + (r.menu ? ' (' + cut(r.menu, 30) + ')' : '') + ' · ' + (r.status || '-') + ' · 마감 ' + (day(r.end) || '-') + (late ? ' (지남)' : '') + ' · ' + cut(r.owner || r.uxOwner, 30)); });
       if (open.length > 25) L.push('- …외 ' + (open.length - 25) + '건');
     } else L.push('일정: 연결된 일정이 없거나 아직 받지 않음');
+  }
+  /* 달별 변경 이력(2026-12-18): 변경 이력 화면 · 빠른 찾기와 같은 기준(그 팀 기록 전체 = 요청 + 채팅 작업). 이번 달 · 지난달, 사람별 수 */
+  const allE = core.listJson(C.histEntries).map((n) => core.readJson(path.join(C.histEntries, n))).filter((e) => e && !core.preReset(e) && (e.kind === 'request' || e.kind === 'work'));
+  const ym = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), m0 = ym(today), m1 = ym(new Date(today.getFullYear(), today.getMonth() - 1, 1));
+  L.push('', '## 달별 변경 이력 (변경 이력 화면 · 빠른 찾기와 같은 기준: 그 팀 기록 = 요청 + 채팅 작업, 기록 시각 기준)');
+  for (const tid of mine) for (const mo of [m0, m1]) {
+    const es = allE.filter((e) => String(core.itemTeam(e)) === tid && String(e.at || '').slice(0, 7) === mo);
+    if (!es.length) { L.push('- ' + tname(tid) + ' ' + mo + ': 0건'); continue; }
+    const rq = es.filter((e) => e.kind === 'request'), who = {};
+    es.forEach((e) => { const k = String(e.by || e.author || '(이름 없음)'); who[k] = (who[k] || 0) + 1; });
+    L.push('- ' + tname(tid) + ' ' + mo + ': ' + es.length + '건 (요청 ' + rq.length + ' · 채팅 작업 ' + (es.length - rq.length) + ') · 사람별: ' + Object.keys(who).sort((a, b) => who[b] - who[a]).map((k) => k + ' ' + who[k]).join(', '));
   }
   // 요청은 공유 변경 이력(.history/entries, 모든 PC)에서 - 이 PC의 요청 파일은 이 PC 것만 있다
   const reqs = core.listJson(C.histEntries).map((n) => core.readJson(path.join(C.histEntries, n))).filter((r) => r && r.kind === 'request' && !core.preReset(r) && mine.includes(String(core.itemTeam(r))));
@@ -72,7 +86,7 @@ function prompt(q, from, data) {
     '너는 「Figma AI Run」(사내 UX 작업 도구) 전용 도우미다. 한국어로 짧게 답한다(목록이면 줄마다 한 항목, 6줄 안).',
     '규칙:',
     '1. 먼저 아래 「지금 데이터」에서 답을 찾는다. 있으면 이름 · 수 · 상태 · 마감까지 구체적으로 답한다. 데이터에 있는 것을 「볼 수 없다」고 하지 않는다.',
-    '2. 데이터에 없으면 그 정보를 볼 수 있는 페이지와 보는 법을 안내한다. 지어내지 않는다.',
+    '2. 데이터에 없으면 그 정보를 볼 수 있는 페이지와 보는 법을 안내한다. 지어내지 않는다. 숫자는 데이터에 적힌 것을 그대로 쓰고, 목록에 보이는 줄만으로 범위 · 날짜 · 합계를 새로 만들지 않는다(목록은 일부만 보일 수 있다). 숫자를 말할 때는 무엇을 센 것인지(어느 팀 · 기간 · 기준)를 한 마디 붙인다.',
     '3. 이 프로그램(요청 · 작업 · 일정 · 진척도 · UX 문서 · 회의록 · 프로토타입 · 변경 이력 · 사용량 · 계정 · 설정 등)과 상관없는 질문이면 answer를 「이 창은 Figma AI Run 안의 일 · 데이터만 답합니다.」로 하고 links는 비운다.',
     '4. 아무것도 직접 바꾸지 않는다.',
     '페이지 목록(파일 | 이름 | 하는 일):',

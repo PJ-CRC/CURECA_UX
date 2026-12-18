@@ -184,7 +184,7 @@
     var el = document.getElementById('setSide'); if (!el) return;
     var here = location.pathname.replace(/^.*\//, ''), h = location.hash || '#account';
     el.setAttribute('aria-label', '설정 목록');
-    el.innerHTML = '<p class="set-t">설정</p>' + SET_ITEMS.map(function(x){
+    el.innerHTML = SET_ITEMS.map(function(x){
       var on = here === 'Setup.html' ? x[0] === 'Setup.html' : x[0] === here + h;
       return '<a href="' + x[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + x[1] + '</a>';
     }).join('');
@@ -310,6 +310,8 @@
   }
   /* 설정 › 메시지(2026-12-15): 같은 쓰기 칸을 host(.wb-cmp) 안에 - to를 주면 그 사람을 고른다 */
   window.WB_COMPOSE = function(host, to){ bellCompose(host, to); };
+  /* 알림 링크는 이 사이트 페이지만 연다(javascript: 등은 버림, 2026-12-18 보안 점검 4번 F1) - 서버 notices.js safeLink와 같은 규칙 */
+  var nLink = function(v){ v = String(v == null ? '' : v).trim(); return /^[A-Za-z0-9_\-]+\.html(?:[?#][^\s<>"'`\\]*)?$/.test(v) ? v : ''; };
   function bellItem(kind, x){
     if (kind === 'n' && x.kind === 'message') {   // 받은 메시지: 글 전체 + [답장]
       var m = document.createElement('div'); m.className = 'it msg' + (!x.read ? ' new' : '');
@@ -330,18 +332,20 @@
       var ct = document.createElement('span'); ct.className = 't'; ct.textContent = x.title;
       var cb = document.createElement('span'); cb.className = 'b'; cb.textContent = x.body || '';
       var cf = document.createElement('span'); cf.className = 's'; cf.textContent = String(x.at || '').slice(5, 16).replace('T', ' ') + ' · ' + (x.from || '') + ' ';
-      if (x.link) { var co = document.createElement('a'); co.className = 'rp'; co.href = x.link; co.textContent = '문서 열기'; co.onclick = function(ev){ ev.stopPropagation(); bellRead([x.id]); }; cf.appendChild(co); }
+      var cl = nLink(x.link);   // 이 사이트 페이지만(2026-12-18 보안 점검 4번 F1)
+      if (cl) { var co = document.createElement('a'); co.className = 'rp'; co.href = cl; co.textContent = '문서 열기'; co.onclick = function(ev){ ev.stopPropagation(); bellRead([x.id]); }; cf.appendChild(co); }
       c.appendChild(ct); c.appendChild(cb); c.appendChild(cf);
       c.onclick = function(){ if (!x.read) bellRead([x.id]); };
       return c;
     }
     var a = document.createElement('a'); a.className = 'it' + (kind === 'n' && !x.read ? ' new' : '') + (kind === 'a' ? ' ask' : '');
-    a.href = kind === 'n' ? (x.link || '#') : 'Change_History.html?entry=' + encodeURIComponent(x.entry);   // 이 PC · 다른 PC 요청 모두 변경 이력에서 답한다
+    var nl = kind === 'n' ? nLink(x.link) : '';
+    a.href = kind === 'n' ? (nl || '#') : 'Change_History.html?entry=' + encodeURIComponent(x.entry);   // 이 PC · 다른 PC 요청 모두 변경 이력에서 답한다
     var t = document.createElement('span'); t.className = 't'; t.textContent = kind === 'n' ? x.title : ((x.uid || x.reqId) + ' · ' + (x.frame || x.page || '요청'));
     var s = document.createElement('span'); s.className = 's';
     s.textContent = kind === 'n' ? ((x.body || '').split('\n')[0] + ' · ' + String(x.at || '').slice(5, 16).replace('T', ' ')) : ((x.q || '').split('\n')[0] + (x.local ? '' : ' · ' + (x.pc || '다른 PC')));
     a.appendChild(t); a.appendChild(s);
-    if (kind === 'n') a.onclick = function(ev){ if (!x.link) ev.preventDefault(); bellRead([x.id]); };
+    if (kind === 'n') a.onclick = function(ev){ if (!nl) ev.preventDefault(); bellRead([x.id]); };
     return a;
   }
   function bellPanel(btn){
@@ -679,25 +683,37 @@
     else { var x = /(?:(\d{4})\s*년\s*)?(\d{1,2})\s*월/.exec(t); if (x && +x[2] >= 1 && +x[2] <= 12) { m = +x[2]; y = x[1] ? +x[1] : (m > now.getMonth() + 1 ? y - 1 : y); } }
     return m ? y + '-' + (m < 10 ? '0' : '') + m : '';
   }
+  /* 빠른 찾기 답(2026-12-18 다시 봄): 숫자는 「지금 보는 팀 · 그 달 변경 이력 전체(요청 + 채팅 작업)」이고, 목록은 그중 기록이 많은 화면 3개다.
+     예전 답은 기준을 말하지 않아 「전체 531건인데 목록 3개를 더하면 42건」처럼 보였다. 답에 기준 · 나눔(요청 · 채팅 작업 · 화면 없는 기록)을 함께 적는다.
+     부르는 조건: 이력 말(수정 · 변경 · 이력 · 내역 · 고친 · 바꾼)이 있고 달이나 메뉴가 있을 때, 또는 메뉴 + 달. 달만 있는 다른 질문(「12월 회의록 어디서 봐?」)은 페이지 찾기로.
+     메뉴 이름은 낱말로만 맞춘다(「그런」 속 「런」 · 「running」 속 「run」을 메뉴로 보던 것) */
+  function word(t, w){ return new RegExp('(^|[^0-9A-Za-z가-힣]|월)' + w.replace(/[-]/g, '\\-') + '(?=$|[^0-9A-Za-z가-힣]|메뉴|화면|수정|변경|내역|이력|에서|에|의|은|는|을|를|이|가|도)', 'i').test(t); }
   function quick(t){
-    var mon = monthOf(t), histy = /수정|변경|이력|내역|고친|바꾼|작업/.test(t);
+    var mon = monthOf(t), histy = /수정|변경|이력|내역|고친|바꾼/.test(t);
     return getHist().then(function(H){
-      var menu = '', low = t.toLowerCase();
-      (H.menuOrder || []).forEach(function(x){ if (low.indexOf(x) >= 0 && x.length > menu.length) menu = x; });
-      if (!menu) Object.keys(MENU_KO).forEach(function(a){ if (t.indexOf(a) >= 0) menu = MENU_KO[a]; });
+      var menu = '';
+      (H.menuOrder || []).forEach(function(x){ if (word(t, x) && x.length > menu.length) menu = x; });
+      if (!menu) Object.keys(MENU_KO).forEach(function(k){ if (word(t, k)) menu = MENU_KO[k]; });
       if (menu && !(H.menuOrder || []).length) menu = '';
-      if (mon || (menu && histy)) {
+      if ((histy && (mon || menu)) || (mon && menu)) {
         var rows = (H.items || []).filter(function(e){ return (!mon || String(e.at || '').slice(0, 7) === mon) && (!menu || menuOf(H, e.frame) === menu); });
-        var by = {}; rows.forEach(function(e){ var f = String(e.frame || '').split('/')[0].trim(); if (f) by[f] = (by[f] || 0) + 1; });
-        var top = Object.keys(by).sort(function(a, b){ return by[b] - by[a]; }).slice(0, 3);
-        var label = (mon ? (+mon.slice(5)) + '월 ' : '') + (menu || '전체 메뉴');
+        var req = rows.filter(function(e){ return e.kind === 'request'; }), work = rows.length - req.length;
+        var reqDone = req.filter(function(e){ return e.status === '완료'; }).length;
+        var by = {}, noScr = 0; rows.forEach(function(e){ var f = String(e.frame || '').split('/')[0].trim(); if (f) by[f] = (by[f] || 0) + 1; else noScr++; });
+        var top = Object.keys(by).sort(function(a, b){ return by[b] - by[a] || a.localeCompare(b); }).slice(0, 3);
+        var tm = (window.WB_ME && (window.WB_ME.teams || []).filter(function(x){ return x.id === H.team; })[0] || {}).name || String(H.team || '').toUpperCase();
+        var label = (mon ? (mon.slice(0, 4) !== String(new Date().getFullYear()) ? mon.slice(0, 4) + '년 ' : '') + (+mon.slice(5)) + '월 ' : '') + (menu ? menu + ' 메뉴' : '');
         var q = [menu ? 'menu=' + encodeURIComponent(menu) : '', mon ? 'month=' + mon : ''].filter(Boolean).join('&');
-        return { html: '<span class="cl-tag cl-fast">빠른 찾기</span>' + esc(label) + ' 수정 내역은 <b>' + rows.length + '건</b>입니다.' +
-          (top.length ? '<ul>' + top.map(function(f){ return '<li>' + esc(f) + ' ' + by[f] + '건</li>'; }).join('') + '</ul>' : '') +
+        var parts = [];
+        if (req.length) parts.push('요청 ' + req.length + '건' + (req.length !== reqDone ? '(완료 ' + reqDone + ' · 아직 ' + (req.length - reqDone) + ')' : ''));
+        if (work) parts.push('채팅으로 바로 고친 작업 ' + work + '건');
+        return { html: '<span class="cl-tag cl-fast">빠른 찾기</span>' + esc(tm) + ' 팀 ' + esc(label ? label + ' ' : '') + '변경 이력은 <b>' + rows.length + '건</b>입니다.' +
+          (parts.length ? '<br>' + esc(parts.join(' · ')) : '') +
+          (top.length ? '<br>기록이 많은 화면 ' + top.length + '개' + (noScr ? ' (화면 하나가 아닌 페이지 단위 기록 ' + noScr + '건은 빼고 셈)' : '') + ':<ul>' + top.map(function(f){ return '<li>' + esc(f) + ' ' + by[f] + '건</li>'; }).join('') + '</ul>' : '') +
           links([{ label: '변경 이력에서 보기', href: 'Change_History.html' + (q ? '?' + q : '') }]) };
       }
       var hit = PAGE_KW.filter(function(p){ return p[0].test(t); });
-      if (hit.length === 1 && /어디|열어|가고|보고|찾|이동|메뉴|페이지/.test(t)) return { html: '<span class="cl-tag cl-fast">빠른 찾기</span>「' + esc(hit[0][1]) + '」에서 볼 수 있어요.' + links([{ label: hit[0][1] + ' 열기', href: hit[0][2] }]) };
+      if (hit.length === 1 && /어디|열어|가고|보고|봐|찾|이동|메뉴|페이지/.test(t)) return { html: '<span class="cl-tag cl-fast">빠른 찾기</span>「' + esc(hit[0][1]) + '」에서 볼 수 있어요.' + links([{ label: hit[0][1] + ' 열기', href: hit[0][2] }]) };
       return null;
     });
   }

@@ -386,7 +386,9 @@ module.exports = function (on, h) {
     if (ad != null) for (const ch of ad.split('\x01').slice(1)) { const ls = ch.split('\n'); for (const f of ls.slice(1)) { const x = f.trim(); if (x) added.set(x, ls[0].trim()); } }   // 뒤(오래된 것)가 남는다
     return { dirty, last, added };
   }
-  async function autoRevFile(dd, m, file, ctx) {
+  async function autoRevFile(T, dd, m, file, ctx) {
+    /* 깃으로 받은 meta.json(files · filesDir)의 경로가 UX 문서 폴더 · rev/ 밖이면(「..\\」 포함) 읽지도 쓰지도 않는다(2026-12-18 보안 점검 3번 F1) */
+    if (!h.docPathsOk(T, dd, m, file || '', [{ root: path.join(dd, 'rev'), p: snapPath(path.join(dd, 'rev'), 'x', file) }])) return false;
     const abs = h.origPath(dd, m, file || ''); let st; try { st = fs.statSync(abs); } catch (e) { return false; }
     if (seen.get(abs) === st.mtimeMs) return false;
     const rd = path.join(dd, 'rev'), last = lastRevOf(rd, file), cur = core.readText(abs); if (cur == null) return false;
@@ -427,7 +429,7 @@ module.exports = function (on, h) {
           const name = m.id; if (/^[_.]/.test(name)) continue;
           const dd = path.join(T.guideRoot, name);
           const files = m.format === 'files' ? core.arr(m.fileList).map((f) => String(f.path)).filter((f) => !/^[_.]/.test(path.basename(f))) : [null];
-          for (const f of files) { try { if (await autoRevFile(dd, m, f, ctx)) made++; } catch (e) { log(`자동 수정본 오류(${name}/${f || ''}): ${e.message}`); } }
+          for (const f of files) { try { if (await autoRevFile(T, dd, m, f, ctx)) made++; } catch (e) { log(`자동 수정본 오류(${name}/${f || ''}): ${e.message}`); } }
         }
       }
     } finally { busy = false; }
