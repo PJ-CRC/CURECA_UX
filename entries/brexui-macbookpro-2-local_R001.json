@@ -2,8 +2,8 @@
   "id": "brexui-macbookpro-2-local_R001",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-18T10:24:14+09:00",
+  "status": "보류",
+  "at": "2026-12-18T10:27:03+09:00",
   "createdAt": "2026-12-18T10:23:01+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -18,13 +18,98 @@
   "type": "요청",
   "layout": "",
   "text": "LR-PRT/Case6, LR-PRT/Case6-1, LR-PRT/Case6-2, LR-PRT/Case6-3을 추가 했어\n내용이 맞는지 확인해줘",
-  "note": "작업규칙 STAgora 작업규칙대로 처리\nLR-PRT/Case6 ~ Case6-3 검수 중(디스크립션 읽음, 본 화면 · 와이어프레임 대조 중)",
+  "note": "LR-PRT Case 6 ~ 6-3을 검수했습니다. 0건 문구 · 카드 라벨 · 케이스 제목은 맞지만, 본 화면과 맞지 않는 곳 2개와 고칠 표기가 있습니다. Figma는 고치지 않았습니다.\n작업규칙 STAgora 작업규칙대로 처리 (10. 기획서 작성 정책 14장 검수)\n\n**[확인 필요] 논리가 맞지 않는 곳 (질문 Q1 · Q2)**\n- C1 본 화면 (3.1)은 [Test Classification] 탭이 비활성(선택 불가, v0.3)이고 * 조회 범위에도 「Test Classification 검색 삭제」로 되어 있는데, Case 6은 이 탭으로 검색하는 화면입니다\n- C2 Test Classification 기본값이 Case 6 (1)은 `Default : All`, Case 6-1 · 와이어프레임은 Comprehensive Panel입니다. Case 6-1의 「(뷰 전용)」도 뜻이 분명하지 않습니다\n\n**[확인 필요] 와이어프레임 예시 값 · 버튼**\n- Case 6: Reports 80인데 Found Sample IDs 90 · Total 90\n  - Found Sample IDs(리포트가 있는 Sample ID 수)는 Reports보다 클 수 없고, Total은 Reports와 같아야 합니다\n- Case 6: Detected Analytes가 모든 행 빨간 `00` (예시 값 확인)\n- Case 6-1 · 6-2: 상단 버튼이 [Print]. 디스크립션 · 본 화면(v0.4)은 [Download]\n\n**[고칠 표기] 기획서 작성 정책과 다른 곳**\n- Case 6 (1) ~ (6): 본 화면과 다른 번호 사용 (Q3)\n  - 케이스 설명 박스는 본 화면 번호를 그대로 씀: Test Date (3.3), [Search] (3.4), 검색 결과 카드 (4.1), 리스트 (4.2) ~ (4.5) (3장 · 9장)\n- Case 6 · 6-2: 설명 첫 줄 `화면 :`(어떤 조건의 화면인지) 없음 (9장)\n- Case 6 (2) Disease\n  - GI Full name `Gastrointestinal Infections` → 언어셋 `Gastrointestinal Tract Infections` (LR-title-91)\n  - `약어(Full name)` → `약어 (Full name)`: 영문 뒤 괄호 띄움, 같은 항목 안에서도 두 모양 (6장)\n  - `Other Panels : All, Disease` → 어떤 값인지 분명히 (예: All, Disease 약어 목록)\n  - HPV + STI 순서가 Admin 설정으로 바뀐다(예: STI + HPV)고 했는데, (5) 순서 · LR-PRT (4.4) 정렬 · 카드 라벨 `Sexually Transmitted Infections & HPV`는 고정\n- Case 6 (3) · (6): `Patient Report (LR-PRT) (3.3)과 동일` → 같은 화면 번호 `(3.3)` + 핵심 한 줄 (5장 · 8장)\n- Case 6 (4) [Search] 버튼: `노출` 단계 없음 (4장)\n- Case 6 (5)\n  - 케이스 참조에 조건 없음 → `조건 : [Case 6-1. …]` (9장)\n  - ` Found Sample IDs` 앞 공백, `$N,NNN$  Other Panels` 두 칸\n- Case 6-1\n  - 취소선 `RTI, ABI, GTI` 남아 있음 → 새 케이스에는 이전 문구 · 취소선을 넣지 않음 (13-1)\n  - 괄호 보충 설명 `(구분별 건수 : …)` → 아래 줄로 (5장)\n- Case 6-3\n  - `or Other panel으로` → `또는 Other Panels로`\n  - `Case 6 검색 결과 리스트와 동일` → `[Case 6. Test Classification 검색 화면] (6)` (8장)\n- 케이스 순서: 6-3(구분별 건수 미표시, 상태 변형)이 6-2(0건, 빈 상태)보다 앞 (9장, 개발 전달 전이면)\n- 업데이트 표시 없음: Case 6 ~ 6-3 옆 `Update history` 라벨(`케이스 추가 : …`)과 Revision History 행 없음 (13-1)\n  - Revision History에는 v0.2 Case6 · Case6-1 행만 있음. 페이지 최신 v1.1(통합 공유 전)이라 고치면 v1.1 · 12/18\n\n**[언어셋] 언어셋에 없는 문구 (4-6 등록 대상)**\n- Case 6-1 `Select a test classification and search.`\n- Case 6 (1) 툴팁 `Comprehensive Panel refers to …` / `Other Panels includes …`\n\n**[맞음]**\n- 케이스 배너 · 프레임 이름 형식, (5) 참고의 케이스 제목이 배너와 같음\n- 카드 라벨 Reports · Found Sample IDs, 구분명 3개가 언어셋과 같음 (LR-txt-40 · 38, LR-title-89 ~ 91)\n- Case 6-2 0건 표시와 `No data available for the selected conditions.` (Common-txt-31)\n- 구분별 건수 표시 조건((5) · Case 6-3)이 서로 맞음\n\n**[참고]**\n- 본 화면 (4.1)은 `Report`, 언어셋 · Case 6은 `Reports`\n- 다른 화면에 v1.1 라벨(12/17)이 있는데 Revision History에 v1.1 행 없음\n- UX가이드가 이 PC에 적용되지 않아 Common UX 기준은 보지 않았습니다 (필요하면 UX 문서에서 적용)\n\n작업 기준: basis 2026-12-18 10:40 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 기준데이터 (glossary) · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 Test Classification 탭으로 검색하는 기능을 다시 쓰나요?\n  - 다시 씀 (탭 활성)\n      고르면: 본 화면 (3.1) 탭 비활성 줄과 * 조회 범위를 고치고 업데이트 표시를 남깁니다.\n  - 아직 비활성 (나중 기능)\n      고르면: 본 화면은 그대로 두고, Case 6 ~ 6-3에 미확정 표시 (확인 필요)를 붙입니다.\n  본 화면에는 이 탭이 비활성(선택 불가)이고 이 검색은 지운 것으로 되어 있는데, 새로 넣은 Case 6은 이 탭으로 검색하는 화면입니다.\n  근거: LR-PRT (3.1) · * 조회 범위 [v0.3_11/30] · LR-PRT/Case6\nQ2 Test Classification 드롭다운 처음 값은 무엇인가요?\n  - Comprehensive Panel (지금 와이어프레임)\n      고르면: Case 6 (1) Default를 Comprehensive Panel로 고칩니다.\n  - All (지금 Case 6 디스크립션)\n      고르면: Case 6-1 디스크립션 · 와이어프레임을 All로 고치고 카드 구분을 두 가지로 바꿉니다.\n  Case 6 디스크립션은 All, Case 6-1 디스크립션 · 와이어프레임은 Comprehensive Panel입니다. All이면 Disease는 비활성이고 카드에 Comprehensive Panel · Other Panels 건수가 나옵니다.\n  근거: LR-PRT/Case6 (1) · LR-PRT/Case6-1\nQ3 Case 6 디스크립션 번호를 본 화면 번호로 바꿀까요?\n  - 본 화면 번호로 (Test Date 3.3, Search 3.4, 카드 4.1, 리스트 4.2 ~ 4.5) (추천, 10. 기획서 작성 정책 3장 · 9장)\n      고르면: 배지와 디스크립션 번호를 바꾸고 드롭다운 두 개에는 (3.1) 아래 번호를 붙입니다.\n  - 지금 1 ~ 6 그대로\n      고르면: 번호는 두고 다른 표기만 고칩니다.\n  정책은 케이스 설명 박스에 본 화면 번호를 그대로 쓰게 합니다. Test Classification · Disease 드롭다운은 본 화면에 없는 요소라 새 번호가 필요합니다.\n  근거: 10. 기획서 작성 정책 3장 · 9장 설명 박스\nQ4 검수에서 찾은 곳을 Figma에서 고칠까요?\n  - 모두 고침 (Q1 ~ Q3 답대로)\n      고르면: 목록대로 고치고 라벨 · Revision History를 남깁니다. 언어셋에 없는 문구는 따로 알려 드립니다.\n  - 목록만 보고 직접 고침\n      고르면: Figma는 고치지 않고 이 요청을 끝냅니다.\n  고치면 Case 6 ~ 6-3 디스크립션 · 와이어프레임 예시 값 · 버튼과 업데이트 라벨 · Revision History(v1.1 · 12/18)를 함께 맞춥니다.\n  근거: R001 검수 목록",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "items": [
+      {
+        "no": "Q1",
+        "q": "Test Classification 탭으로 검색하는 기능을 다시 쓰나요?",
+        "options": [
+          {
+            "t": "다시 씀 (탭 활성)",
+            "rec": false,
+            "why": "",
+            "then": "본 화면 (3.1) 탭 비활성 줄과 * 조회 범위를 고치고 업데이트 표시를 남깁니다."
+          },
+          {
+            "t": "아직 비활성 (나중 기능)",
+            "rec": false,
+            "why": "",
+            "then": "본 화면은 그대로 두고, Case 6 ~ 6-3에 미확정 표시 (확인 필요)를 붙입니다."
+          }
+        ],
+        "note": "본 화면에는 이 탭이 비활성(선택 불가)이고 이 검색은 지운 것으로 되어 있는데, 새로 넣은 Case 6은 이 탭으로 검색하는 화면입니다.",
+        "basis": "LR-PRT (3.1) · * 조회 범위 [v0.3_11/30] · LR-PRT/Case6"
+      },
+      {
+        "no": "Q2",
+        "q": "Test Classification 드롭다운 처음 값은 무엇인가요?",
+        "options": [
+          {
+            "t": "Comprehensive Panel (지금 와이어프레임)",
+            "rec": false,
+            "why": "",
+            "then": "Case 6 (1) Default를 Comprehensive Panel로 고칩니다."
+          },
+          {
+            "t": "All (지금 Case 6 디스크립션)",
+            "rec": false,
+            "why": "",
+            "then": "Case 6-1 디스크립션 · 와이어프레임을 All로 고치고 카드 구분을 두 가지로 바꿉니다."
+          }
+        ],
+        "note": "Case 6 디스크립션은 All, Case 6-1 디스크립션 · 와이어프레임은 Comprehensive Panel입니다. All이면 Disease는 비활성이고 카드에 Comprehensive Panel · Other Panels 건수가 나옵니다.",
+        "basis": "LR-PRT/Case6 (1) · LR-PRT/Case6-1"
+      },
+      {
+        "no": "Q3",
+        "q": "Case 6 디스크립션 번호를 본 화면 번호로 바꿀까요?",
+        "options": [
+          {
+            "t": "본 화면 번호로 (Test Date 3.3, Search 3.4, 카드 4.1, 리스트 4.2 ~ 4.5)",
+            "rec": true,
+            "why": "10. 기획서 작성 정책 3장 · 9장",
+            "then": "배지와 디스크립션 번호를 바꾸고 드롭다운 두 개에는 (3.1) 아래 번호를 붙입니다."
+          },
+          {
+            "t": "지금 1 ~ 6 그대로",
+            "rec": false,
+            "why": "",
+            "then": "번호는 두고 다른 표기만 고칩니다."
+          }
+        ],
+        "note": "정책은 케이스 설명 박스에 본 화면 번호를 그대로 쓰게 합니다. Test Classification · Disease 드롭다운은 본 화면에 없는 요소라 새 번호가 필요합니다.",
+        "basis": "10. 기획서 작성 정책 3장 · 9장 설명 박스"
+      },
+      {
+        "no": "Q4",
+        "q": "검수에서 찾은 곳을 Figma에서 고칠까요?",
+        "options": [
+          {
+            "t": "모두 고침 (Q1 ~ Q3 답대로)",
+            "rec": false,
+            "why": "",
+            "then": "목록대로 고치고 라벨 · Revision History를 남깁니다. 언어셋에 없는 문구는 따로 알려 드립니다."
+          },
+          {
+            "t": "목록만 보고 직접 고침",
+            "rec": false,
+            "why": "",
+            "then": "Figma는 고치지 않고 이 요청을 끝냅니다."
+          }
+        ],
+        "note": "고치면 Case 6 ~ 6-3 디스크립션 · 와이어프레임 예시 값 · 버튼과 업데이트 라벨 · Revision History(v1.1 · 12/18)를 함께 맞춥니다.",
+        "basis": "R001 검수 목록"
+      }
+    ],
+    "free": true,
+    "q": "Q1 ~ Q4에 답해 주세요"
+  },
   "replies": [],
   "raws": [],
   "work": "",
