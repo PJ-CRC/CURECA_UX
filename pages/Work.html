@@ -195,6 +195,8 @@ table.sh th,table.sh td{padding:4px 8px;border-right:1px solid var(--line);borde
 table.sh td{min-width:56px}
 /* 세부 일정 접기 · 펼치기(주간보고 일정표) */
 table.sh .wtog{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin:0 6px 0 0;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);font-size:11px;line-height:1;vertical-align:-2px;cursor:pointer}
+/* 펼친 세부 줄(UX · UI 작업)은 옅은 파랑 바탕으로 작업명 줄과 나눠 본다(2026-12-18 사용자 요청). 간트 막대(칸에 직접 준 색)는 그대로 */
+table.sh tr.wsub>td,table.sh tr.wsub>td.fz{background:color-mix(in srgb,var(--prog-soft) 60%,var(--surface))}
 table.sh .wver{padding:1px 6px;border:1px solid transparent;border-radius:6px;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 table.sh .wver:hover{border-color:var(--accent);color:var(--accent)}
 table.sh .wver[aria-expanded="true"]{background:var(--accent-soft);color:var(--accent);text-decoration:none}
@@ -204,6 +206,9 @@ table.sh .wtog[aria-expanded="true"]{background:var(--accent-soft)}
 /* 간트 날짜 열: 「11/13」 같은 두 자리 날짜가 잘리지 않는 폭 */
 table.sh .g{min-width:40px;width:40px;max-width:40px;padding:2px 0;text-align:center;font-size:12px;white-space:nowrap;overflow:hidden}
 table.sh thead th.g{font-weight:600}
+/* 날짜 칸 세로선: 회색 선은 색칠한 일정 칸 위에서 안 보여(2026-12-18 사용자 「어떤건 선이 있고 어떤건 왜 없어」), 글자색을 옅게 섞은 반투명 선으로 - 흰 칸 · 색 칸 모두 같은 선 */
+table.sh tbody td.g{border-left:1px solid color-mix(in srgb,var(--ink) 11%,transparent);border-right-color:color-mix(in srgb,var(--ink) 11%,transparent)}
+table.sh tbody td.g:not(.pb):not(.vb){border-bottom-color:color-mix(in srgb,var(--ink) 11%,transparent)}   /* 가로선도 같은 선(Part · 버전 구분 굵은 선은 그대로) */
 table.sh .today{box-shadow:inset 2px 0 0 var(--red)}
 table.sh .fz{position:sticky;z-index:1;background:var(--surface)}
 table.sh thead .fz{z-index:4;background:var(--surface-2)}
@@ -786,7 +791,7 @@ dialog::backdrop{background:var(--scrim)}
     }
     var hs = spans(hrows), bs = spans(brows);
     var th = hrows.map(function(ri){ return '<tr><th class="rn">' + (ri + 1) + '</th>' + cols.map(function(j){ return cell('th', ri, j, hs); }).join('') + '</tr>'; }).join('');
-    var tb = brows.map(function(i){ return '<tr><td class="rn">' + (i + 1) + '</td>' + cols.map(function(j){ return cell('td', i, j, bs); }).join('') + '</tr>'; }).join('');
+    var tb = brows.map(function(i){ return '<tr' + (subOf[i] ? ' class="wsub"' : '') + '><td class="rn">' + (i + 1) + '</td>' + cols.map(function(j){ return cell('td', i, j, bs); }).join('') + '</tr>'; }).join('');
     var stg = !!wbs.azure;   // STAgora(DevOps 일정)만: 요일 아래 좌우 막대 · 담당자까지 고정 · 월 접기(2026-12-10)
     var body = '<div class="sheetw' + (stg ? ' stg' : '') + '">' + (stg ? '<div class="hbar" id="sheetHbar" aria-hidden="true"><div></div></div>' : '') + '<div class="sheet" id="sheetBox"><table class="sh"><thead>' + th + (stg ? '<tr class="hbrow"><th class="rn"></th><th colspan="' + cols.length + '"></th></tr>' : '') + '</thead><tbody>' + (tb || '<tr><td class="rn"></td><td colspan="' + cols.length + '" class="muted">맞는 줄이 없습니다. 검색어를 바꾸거나 필터를 지워 보세요.</td></tr>') + '</tbody></table></div></div>' +
       '<p class="rule">' + shown.toLocaleString() + '줄' + ((wbs.hr || []).length && !showG ? ' · 시트에서 숨긴 줄 ' + wbs.hr.length + '개 빠짐' : '') + (todayC >= 0 ? ' · 빨간 선 = 오늘' : '') + '</p>';

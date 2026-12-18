@@ -276,9 +276,12 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
     if (m < 2880) return '어제'; if (m < 10080) return Math.floor(m / 1440) + '일 전';
     var x = new Date(d); return (x.getMonth() + 1) + '월 ' + x.getDate() + '일';
   }
-  function left(t){
-    var m = Math.max(0, Math.round((Date.parse(t) - Date.now()) / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
-    return d ? d + '일 ' + h + '시간' : h ? h + '시간' : (m % 60) + '분';
+  /* 초기화 시각(2026-12-18 사용자 요청 - 「n시간 후」 대신 정확한 시각): 오늘 15:00 · 내일 15:00 · 12/20(토) 15:00 */
+  function resetAt(t){
+    var d = new Date(t); if (isNaN(d)) return '';
+    var hm = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2), n = new Date(), day = function(x){ return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+    var gap = Math.round((day(d) - day(n)) / 864e5);
+    return gap <= 0 ? hm : gap === 1 ? '내일 ' + hm : (d.getMonth() + 1) + '/' + d.getDate() + '(' + '일월화수목금토'[d.getDay()] + ') ' + hm;
   }
   function hm(t){ var d = new Date(t); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function first(s){ return String(s || '').split('\n').map(function(l){ return l.replace(/^[#>*\-\s]+/, '').trim(); }).filter(Boolean)[0] || ''; }
@@ -303,7 +306,7 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
     var limHtml = [[/^5-hour/, '5시간 한도', true], [/^Weekly · all/, '주간 한도', false]].map(function(x){
       var w = ws.filter(function(y){ return x[0].test(y.label); })[0]; if (!w || !(Date.parse(w.resetsAt) > Date.now())) return '';
       var p = +w.percentUsed || 0; if (p < 80 && !x[2]) return '';
-      return '<div class="' + (p >= 95 ? 'off' : p >= 80 ? 'warn' : 'ok') + '"><span>Claude ' + x[1] + '</span><b>' + p + '%<small>' + left(w.resetsAt) + ' 후 초기화</small></b></div>';
+      return '<div class="' + (p >= 95 ? 'off' : p >= 80 ? 'warn' : 'ok') + '"><span>Claude ' + x[1] + '</span><b>' + p + '%<small>' + resetAt(w.resetsAt) + ' 초기화</small></b></div>';
     }).join('');
     $('lim').innerHTML = limHtml; $('lim').hidden = !limHtml;
     $('newReq').hidden = !(can('workbench') && canW('workbench'));
