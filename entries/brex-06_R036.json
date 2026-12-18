@@ -1,0 +1,124 @@
+{
+  "id": "brex-06_R036",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-17T15:23:22+09:00",
+  "createdAt": "2026-12-17T14:21:00+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "reqId": "R036",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Inventory_asis(작업중)",
+  "pageId": "3543:360786",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "인벤토리에 Tub spare cap 추가\nLB Tub (Prep) 아래는 LB Tub (Prep) spare cap 이렇게 각 종류별 아래에 위치해야 해\n시스템에서 spare cap 사용 후 recap하여 트롤리나 storage에 반환되면 L-IOS에 메세지를 주기로 해서 그때 required Qty에 표시될거야",
+  "note": "Inventory Reagents Tab에 Tub Spare Cap 항목을 더하고 Required Qty 표시 기준을 정해 완료했습니다 (케이스 1 · v2.1.18, 작업 기록 20261217-최고관리자-inventory-spare-cap 끝남).\n\n**[한 일]**\n- TI-IVT-04-T · LI-IVT-04-T (2-3): LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub 바로 아래 Spare Cap 항목 추가\n- 같은 화면 (3-1): Tub Spare Cap 상세 카드 추가 (Location은 그 Tub과 같음)\n- 같은 화면 (2-5) · (3-6): Spare Cap Required Qty는 Recap 후 반환 메시지를 받으면 쓴 개수만큼 (1회 = 1 ea)\n- asis 페이지 같은 화면에도 그림 (요청자 확인 3), 복제본은 asis · tobe 모두 지움\n\n**[문서 반영]**\n- 정책서: POL-LOD-004 규칙 23 바꿈 · cids 더함, POL-INV-003 규칙 9 더함, modules/consumable-storage 6 맞춤\n- 논의 대상: DS-0014 종료\n- 언어셋: LID-IVT-161 ~ 164 (Spare Cap 이름 4개, 미번역 품목 이름) 추가, LID-IVT-130 {n} ea에 CID 더함\n- 화면 변경 이력: 2.1.18 한 줄\n- IA · 반영 대기 · User Type · Alert 카탈로그: 해당 없음\n\n\n규칙 점검: 다르게 한 것 - asis · tobe 두 페이지에 그림 (요청자 확인 3 · 8 · 9)\n작업 기준: basis 2026-12-17 15:05 · 작업규칙 CURECA 작업규칙 @2026-11-25 20:02 · 정책서 CURECA 정책서 @2026-12-15 18:20 · UX가이드 Common UX (common-ux/comm-index.md) · 기준데이터 기준데이터 @2026-12-17 14:34 · 화면 정의서 화면 정의서 @2026-12-17 14:37",
+  "shot": "shots/brex-06_R036.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-06_R036.jpg",
+      "nodeId": "3926:2",
+      "frame": "TI-IVT-04-T"
+    },
+    {
+      "file": "shots/brex-06_R036-2.jpg",
+      "nodeId": "4122:4828",
+      "frame": "LI-IVT-04-T"
+    },
+    {
+      "file": "shots/brex-06_R036-3.jpg",
+      "nodeId": "3543:383847",
+      "frame": "TI-IVT-04-T (asis)"
+    },
+    {
+      "file": "shots/brex-06_R036-4.jpg",
+      "nodeId": "3543:362694",
+      "frame": "LI-IVT-04-T (asis)"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "3926:2",
+      "name": "TI-IVT-04-T"
+    },
+    {
+      "nodeId": "4122:4828",
+      "name": "LI-IVT-04-T"
+    },
+    {
+      "nodeId": "3543:383847",
+      "name": "TI-IVT-04-T (asis)"
+    },
+    {
+      "nodeId": "3543:362694",
+      "name": "LI-IVT-04-T (asis)"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-17T14:28:55+09:00",
+      "by": "최고관리자",
+      "q": "Q1 ~ Q6에 답해 주세요",
+      "text": "Q1: 넣지 않음 (Reagents 탭만)\nQ2: 이대로 진행 (2단계로)\nQ3: 둘 다 반영\nQ4: 결정 (Spare Cap은 Tub 바로 아래, Recap 후 반환 메시지를 받으면 Required Qty에 표시)\nQ5: Trolley 재사용 Tub 4종 (LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub)\nQ6: LB Tub (Prep) Spare Cap"
+    },
+    {
+      "at": "2026-12-17T14:33:27+09:00",
+      "by": "최고관리자",
+      "q": "Q7 ~ Q8에 답해 주세요",
+      "text": "Q7: 이대로 결정 (완료 때 정책서에 반영)\nQ8: asis 먼저 그림 → 다 그리면 작업 페이지를 tobe로 바꿔 줌"
+    },
+    {
+      "at": "2026-12-17T14:59:20+09:00",
+      "by": "최고관리자",
+      "q": "Q1 ~ Q6에 답해 주세요",
+      "text": "Q1: 반환 메시지만으로 표시 (지금 그린 대로)\nQ2: 빈칸 (지금 그린 대로)\nQ3: 다른 품목과 같은 재고 상태 규칙 (지금 그린 대로)\nQ4: 그 Tub과 같은 Reagents Type, 건수에 넣음 (지금 그린 대로)\nQ5: 맞음\nQ6: 맞음"
+    },
+    {
+      "at": "2026-12-17T15:02:23+09:00",
+      "by": "최고관리자",
+      "q": "Q10에 답해 주세요",
+      "text": "Q10: UX 확정함"
+    },
+    {
+      "at": "2026-12-17T15:03:25+09:00",
+      "by": "최고관리자",
+      "q": "Q11 ~ Q13에 답해 주세요",
+      "text": "Q11: 대상\nQ12: 대상 아님\nQ13: 2.1.18 그대로"
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-17T14:26:05+09:00",
+      "text": "R036은 작업규칙의 1단계(요건 정의)까지 했고, 요건 목록 확인 질문 6개를 남긴 채 **「보류」**로 두었습니다. 작업규칙에서 1단계 끝은 요청자 확인을 받는 곳이라, Figma는 아직 고치지 않았습니다.\n\n- **작업 기록**: `work-logs/20261217-최고관리자-inventory-spare-cap.md`를 새로 만들고 요청에 연결했습니다.\n- **요건 1**: Reagents 탭(T-IOS · L-IOS)에서 각 Tub 바로 아래에 「{Tub 이름} Spare Cap」 항목을 더합니다. 지금은 기존 화면 부분 수정으로 잡았고, Overview 탭에도 넣을지는 Q1로 물었습니다.\n- **요건 2**: 시스템이 Spare Cap을 Recap해 Trolley · Storage로 반환하면 L-IOS로 메시지가 오고, 그때 Required Qty에 표시합니다. 디스크립션만 바뀝니다.\n- **같은 주제의 논의 대상**: DS-0014(Spare Cap 위치와 부족 표기)가 12-10부터 보류 중입니다. 12-07 고객 답은 「다 쓴 시점에 바로 업데이트(반환 시점 아님)」였는데, 이번 요청은 「반환 메시지를 받을 때 표시」라서 서로 다릅니다. 이번 요청대로 결정할지 Q4로 물었습니다.\n- **그릴 페이지 문제**: 고칠 화면은 「Inventory_tobe(작업중) - 대조완료」 페이지에 있습니다. 그런데 Workbench 작업 페이지는 「Inventory_asis(작업중)」이고, 작업규칙에서 asis 페이지는 읽기만 하는 원본입니다. 어디에 그릴지 Q3으로 물었고, 작업 페이지를 tobe로 바꾸는 쪽을 추천했습니다.\n- **나머지 질문**:\n  - Q2: 이대로 2단계로 넘어갈지\n  - Q5: 어느 Tub 아래에 둘지. Refill Tub Cap 화면을 근거로 LB Tub (Prep) · PBS Tub · Saline Tub · LB Tub 4종을 추천했습니다.\n  - Q6: 항목 이름 표기. 「LB Tub (Prep) Spare Cap」을 추천했고, 용어집에 Spare Cap이 없어 화면에 쓰기 전에 먼저 올립니다.\n- 대상 화면에 반영 대기 항목은 없고, 겹치는 진행 중 작업도 없습니다.\n\n답이 오면 작업 기록의 「이어서 작업할 곳」 줄대로 1단계 마무리(답 반영 · 마침 점검)부터 이어 갑니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-17T14:32:49+09:00",
+      "text": "R036은 1단계 답을 반영하고 2단계(근거 · 정책 대조)를 마쳤습니다. 2단계 확인 질문 2개를 남긴 채 다시 **「보류」**로 두었고, Figma는 아직 고치지 않았습니다.\n\n**1단계 답 반영**\n- 고칠 화면은 Reagents 탭 T-IOS · L-IOS 두 개로 정했습니다. Overview 탭은 넣지 않기로 했습니다.\n- 논의 대상 DS-0014를 「보류」에서 「결정」으로 바꾸고, 오늘 날짜로 결정 문장과 이 작업 기록 이름을 적었습니다. 논의 대상 목록(`discussions/list.md`)도 같이 고쳤습니다.\n- 용어집(`glossary/terms.csv`)에 Spare Cap을 새 용어로 더했습니다. 화면 라벨은 「{Tub 이름} Spare Cap」입니다.\n\n**2단계 대조에서 나온 것**\n- 정책서 POL-LOD-004 규칙 23은 「Prep Tub의 Cap은 Inventory 관리 항목으로 두지 않음」이라 이번 요청과 정반대입니다. 이 규칙을 바꾸고 적용 화면 목록에 Reagents 탭을 더해야 합니다.\n- Spare Cap의 Required Qty를 언제 보여 주는지는 정책서에 없어서, POL-INV-003에 규칙 9로 새로 더하는 안을 만들었습니다.\n- 수량 단위는 12-07 고객 답(「1회 사용하면 1 ea」)을 근거로 `{n} ea`로 정했습니다.\n- 정책이 없어 정하지 못한 4가지는 질문 대기 Q1 ~ Q4로 적어 두었습니다. 3단계에서 먼저 그려 두고 4단계에서 한 번에 확인받습니다:\n  - Q1: Spare Cap 표시 조건과 기존 노출 조건(Trolley 도킹 · Batch 진행 중)의 관계\n  - Q2: Remaining Qty 칸 (먼저 그림: 지금 Buffer Cartridge Cap 줄처럼 빈칸)\n  - Q3: Status 칸\n  - Q4: Reagents Type 필터와 Status 건수에 넣는지\n- 대조한 내용과 정책 수정 범위는 작업 기록 「근거」 절에 모두 적었습니다.\n\n**답을 기다리는 질문**\n- **Q7**: 위 정책서 두 곳을 이 문장대로 결정할지. 「이대로 결정」을 추천했습니다. Q4에서 결정한 내용을 그대로 옮긴 문장이기 때문입니다.\n- **Q8**: 두 페이지에 그리는 순서. Q3 답이 「둘 다 반영」이었는데, 저는 Workbench 작업 페이지 하나만 고칠 수 있고 지금은 asis 페이지입니다. 「asis에 먼저 그리고, 다 그리면 작업 페이지를 tobe로 바꿔 받아 tobe에 그림」을 추천했습니다.\n\n답이 오면 2단계 마침 점검을 적고 3단계(그리기)로 넘어갑니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-17T14:35:28+09:00",
+      "text": "R036은 3단계에서 화면 MD까지 쓰고 그리기 직전에 끊었습니다. 대화가 30만 토큰을 넘으면 그리기 전에 새 세션으로 넘기는 규칙에 따른 것이고, Figma는 아직 고치지 않았습니다. note 첫 줄을 「새 세션 · 3단계 그리기부터」로 적어 「대기」로 돌려 두었으니, 감시가 새 세션으로 이어 갑니다.\n\n- **답 반영 (Q7 · Q8)**: 정책서 두 곳(POL-LOD-004 규칙 23 바꿈, POL-INV-003 규칙 9 더함)은 「이대로 결정」으로 적었고, 실제 정책서 반영은 5단계 완료 때 합니다. 그리는 순서는 asis 먼저, 그다음 tobe입니다. 2단계 마침 점검도 적었습니다.\n- **화면 MD 수정 (TI-IVT-04-T · LI-IVT-04-T)**:\n  - 직전 버전의 빨간 표시를 검정으로 되돌렸습니다.\n  - 카드 내 항목(#2-3)에 「재사용 Tub 4종 바로 아래 {Tub 이름} Spare Cap」 줄을 더했습니다.\n  - Required Qty(#2-5 · #3-6)에 「Recap 후 반환 메시지를 받으면 쓴 개수만큼 표시, 1회 = 1 ea」 줄을 더했습니다.\n  - 화면 예시 글자 표와 화면 표기 글자 표에 Spare Cap 4줄과 `{n} ea`를 더했고, 머리말 정책 목록에 DS-0014를 붙였습니다.\n- **작업 기록**: 「설계」 절(화면별 작업, 판단한 곳)과 변경 확인 C1 · C2를 적었습니다. 「이어서 작업할 곳」은 「asis의 TI-IVT-04-T부터 그릴 차례」로 고쳐 두었습니다.\n- **규칙에 없어 제가 정한 곳**: Spare Cap 오른쪽 상세는 다른 품목처럼 카드 하나씩 두고, Location은 그 Tub과 같게 하고 Capacity는 비웠습니다. [Item Details] 버튼은 두지 않았는데, Cap에는 Barcode가 없어 상세 Popup에 보여 줄 것이 없기 때문입니다. 4단계에서 사용자 확인 목록과 함께 보여 드립니다.\n- **작업규칙과 다르게 한 것**: 작업규칙은 「그리는 곳은 tobe 페이지 하나」이지만, 요청자 답(Q3 · Q8)대로 asis와 tobe 두 페이지에 그리기로 했습니다. 이 내용은 note의 규칙 점검 줄에 적었습니다.\n\n새 세션은 asis 페이지의 T · L 화면을 그린 뒤, 작업 페이지를 tobe로 바꿔 달라고 「보류」로 요청하고 tobe에도 그리게 됩니다.",
+      "cut": false
+    }
+  ],
+  "work": "20261217-최고관리자-inventory-spare-cap",
+  "handoff": null,
+  "prevNote": {
+    "at": "2026-12-17T15:02:54+09:00",
+    "text": "케이스 1 · 4단계 · 20261217-최고관리자-inventory-spare-cap - UX 확정을 받았습니다. 미해결 항목이 없고, 기계 검사 뒤로 고친 화면이 없어 기계 검사는 다시 하지 않습니다. UX 확정을 기입하려면 UI 작업 줄과 이번 작업의 Ver이 필요합니다.\n\n- 디자인 화면은 읽지 않으므로, 디자인 화면에서 같은 항목을 다르게 그린 곳은 보지 못했습니다.\n\n규칙 점검: 다르게 한 것 — asis · tobe 두 페이지에 그림 (요청자 확인 3 · 8 · 9) / 화면 나눠 그리기 안 함 - 화면 2개\n\n작업 기준: basis 2026-12-17 14:24 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens))\n\n**[답해 주실 것]**\nQ11 요건 1 (Tub 아래 Spare Cap 항목) UI 작업 줄 - TI · LI-IVT-04-T #2-3 좌측 카드에 줄 4개, #3-1 우측 상세에 카드 3개가 더해짐\n  - 대상 (추천, 화면 요소 줄 · 카드 가 더해짐)\n  - 대상 아님\nQ12 요건 2 (Spare Cap Required Qty 표시 기준) UI 작업 줄 - TI · LI-IVT-04-T #2-5 · #3-6 디스크립션만 바뀜\n  - 대상 아님 (추천, 디스크립션만 바뀜 값은 요건 1의 줄에 들어감)\n  - 대상\nQ13 이번 작업의 Ver을 알려 주세요 (TI · LI-IVT-04-T 지금 2.1.18). 다른 값이면 직접 적어 주세요\n  - 2.1.19\n  - 2.1.18 그대로"
+  },
+  "uid": "BC4T-R036",
+  "case": "",
+  "takeover": null
+}
