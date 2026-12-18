@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-17T19:13:04+09:00",
+  "reportAt": "2026-12-18T14:02:46+09:00",
   "pc": "BREXui-MacBookPro-2.local",
   "slug": "brexui-macbookpro-2-local",
   "user": "유병규",
   "os": "mac",
-  "version": "0.46.2",
-  "alive": false,
-  "status": "dead",
-  "msg": "마지막 처리: JOBS J050 · 컨텍스트 8%",
-  "statusAt": "2026-12-17T18:55:21+09:00",
+  "version": "0.46.4",
+  "alive": true,
+  "status": "idle",
+  "msg": "R007 질문 답을 기다리는 중(14:48까지 이어서 처리) · 컨텍스트 12%",
+  "statusAt": "2026-12-18T14:02:30+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -26,6 +26,94 @@
   ],
   "turns": [
     {
+      "at": "2026-12-18T13:50:12+09:00",
+      "what": "PENDING R007 · 강도 high · Claude 5시간 사용량 85%(15:30 초기화) — 중간에 끊길 수 있음",
+      "resume": false,
+      "end": "2026-12-18T13:53:15+09:00",
+      "ok": true,
+      "sec": 182
+    },
+    {
+      "at": "2026-12-18T13:43:29+09:00",
+      "what": "PENDING R006 · 강도 high",
+      "resume": true,
+      "end": "2026-12-18T13:48:21+09:00",
+      "ok": true,
+      "sec": 291
+    },
+    {
+      "at": "2026-12-18T13:42:45+09:00",
+      "what": "PENDING R006 · 강도 high",
+      "resume": true,
+      "end": "2026-12-18T13:43:17+09:00",
+      "ok": true,
+      "sec": 32
+    },
+    {
+      "at": "2026-12-18T13:41:40+09:00",
+      "what": "PENDING R006 · 강도 high",
+      "resume": false,
+      "end": "2026-12-18T13:42:13+09:00",
+      "ok": true,
+      "sec": 31
+    },
+    {
+      "at": "2026-12-18T13:34:46+09:00",
+      "what": "PENDING R005 · 강도 high",
+      "resume": false,
+      "end": "2026-12-18T13:38:35+09:00",
+      "ok": true,
+      "sec": 227
+    },
+    {
+      "at": "2026-12-18T13:29:19+09:00",
+      "what": "PENDING R004 · 강도 high",
+      "resume": false,
+      "end": "2026-12-18T13:33:36+09:00",
+      "ok": true,
+      "sec": 253
+    },
+    {
+      "at": "2026-12-18T13:09:36+09:00",
+      "what": "PENDING R003 · 강도 high",
+      "resume": false,
+      "end": "2026-12-18T13:16:50+09:00",
+      "ok": true,
+      "sec": 435
+    },
+    {
+      "at": "2026-12-18T10:53:54+09:00",
+      "what": "PENDING R002 · 강도 high",
+      "resume": true,
+      "end": "2026-12-18T10:58:44+09:00",
+      "ok": true,
+      "sec": 289
+    },
+    {
+      "at": "2026-12-18T10:49:43+09:00",
+      "what": "PENDING R002 · 강도 high",
+      "resume": false,
+      "end": "2026-12-18T10:52:02+09:00",
+      "ok": true,
+      "sec": 138
+    },
+    {
+      "at": "2026-12-18T10:28:44+09:00",
+      "what": "PENDING R001 · 강도 high",
+      "resume": true,
+      "end": "2026-12-18T10:37:31+09:00",
+      "ok": true,
+      "sec": 527
+    },
+    {
+      "at": "2026-12-18T10:23:02+09:00",
+      "what": "PENDING R001 · 강도 high",
+      "resume": false,
+      "end": "2026-12-18T10:27:16+09:00",
+      "ok": true,
+      "sec": 252
+    },
+    {
       "at": "2026-12-17T16:41:01+09:00",
       "what": "JOBS J050",
       "resume": false,
@@ -42,5 +130,5 @@
       "sec": 603
     }
   ],
-  "watcherAt": "2026-12-17T18:55:21+09:00"
+  "watcherAt": "2026-12-18T14:02:30+09:00"
 }
