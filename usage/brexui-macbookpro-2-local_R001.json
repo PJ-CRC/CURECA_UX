@@ -4,7 +4,7 @@
   "reqId": "R001",
   "reqType": "요청",
   "team": "stagora",
-  "at": "2026-12-18T10:27:05+09:00",
+  "at": "2026-12-18T10:37:15+09:00",
   "from": "2026-12-18T10:23:02+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -16,21 +16,22 @@
   "nodeId": "",
   "text": "LR-PRT/Case6, LR-PRT/Case6-1, LR-PRT/Case6-2, LR-PRT/Case6-3을 추가 했어\n내용이 맞는지 확인해줘",
   "models": {
-    "claude-opus-5-5": 27
+    "claude-opus-5-5": 62
   },
-  "calls": 27,
-  "input": 51,
-  "cacheWrite": 165376,
-  "cacheRead": 2606033,
-  "output": 24917,
-  "total": 2796377,
-  "usd": 2.3428,
-  "status": "보류",
-  "workMin": 4,
+  "calls": 62,
+  "input": 118,
+  "cacheWrite": 251069,
+  "cacheRead": 10112031,
+  "output": 79475,
+  "total": 10442693,
+  "usd": 5.6209,
+  "status": "완료",
+  "workMin": 12.5,
   "stats": {
     "sessions": 1,
     "sizeCloses": 0,
     "limits": 0,
     "errors": 0
-  }
+  },
+  "screens": 6
 }
