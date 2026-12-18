@@ -498,8 +498,9 @@
 | 4 | 검체 수정 기준 = Batch ID | Batch ID 있음 → 수정 불가. 없음 → 장착돼 있어도 수정 · 리셋, [Run]은 LI-RUN-P가 막음 | 계획은 Run Start 때 확정됨. 장착은 물리 상태일 뿐 | 대기 중 수정 시 장비 계획과 검체가 어긋남 | |
 | 5 | 리셋 Confirm 한 번만 (Q-9) | 첫 수정 때 한 번, [Done] · 이탈까지 기억. 다른 검체 Trolley가 걸리면 다시 | 같은 Trolley면 몇 번 고쳐도 결과가 같음 | 스캔마다 팝업 / 모르고 리셋 | |
 | 6 | PCR 리셋 · Lot 찾기 팝업 (5-4) | 몫만 끊고 Box↔Socket 유지. IC · Socket 스캔으로 같은 Lot PCR 위치 안내(3곳) | 리셋 뒤 IC와 PCR의 Lot을 눈으로 못 찾음 | 다른 Lot 조합으로 투입 | |
-| 7 | In use 기준 (도킹의 뜻) | 문 닫혀 장비가 인식한 동안 In use. 빼면 Ready · Loading · Returned로 다시 매김 | 도킹 중엔 Lock이라 손댈 수 없음. 교체 뒤 [Run]을 안 누름 | 모듈 기준이면 덜 찬 Trolley가 Ready로 보임. LCR-01-01에서 In use 차례 선택 가능 여부도 이 답으로 정함 | |
-| 8 | 쓰다 뺀 Trolley의 **남은 필요 수량**을 어떻게 세는지, **장비사가 어떻게 알려 줄 수 있는지** (장비사) | 남은 DWP 몫만 셈. 장비가 처리한 DWP · 남은 몫을 L-IOS에 넘겨 LCR-01-01 · View Trolley Info에 보여 줌 | 처리한 몫은 다시 필요 없음. L-IOS는 장비가 알려 줘야 앎 | 늘 Loading → 불필요한 재적재. 장비가 못 주면 7번의 Ready · Loading을 가를 수 없음 | |
+| 7 | In use 기준 (도킹의 뜻) | 문 닫혀 장비가 인식한 동안 In use. 빼면 Ready · Loading · Returned로 다시 매김 | 도킹 중엔 Lock이라 손댈 수 없음. 교체 뒤 [Run]을 안 누름 | 모듈 기준이면 덜 찬 Trolley가 Ready로 보임. 이 답이 8번(어디서 막을지)의 전제 | |
+| 8 | Run 선택(= Batch ID 생성) 뒤 **소모품 Trolley를 어디까지 보여 줄지** | 도킹된 차례(In use)는 **LCR-01-01 차례 선택에서 막음**(Returned처럼 회색, 선택 불가). Ready · Loading · 상태 없음 차례는 들어가 적재 가능 | 다음 화면에서 막으면 들어가도 할 일이 없음: 도킹된 Trolley는 스캔 시 Alert(POL-LOD-001 규칙 12), 품목은 장비 안이라 스캔 불가, 트레이 스캔 뒤 화면은 그 차례 전체 필요 수량만 보여 트레이별 내용도 못 봄 | 소모품 · 시약 스캔 화면에서 막으면 들어갔다 막히는 흐름. 남은 수량은 View Trolley Info에서 봄 | |
+| 9 | 쓰다 뺀 Trolley의 **남은 필요 수량**을 어떻게 세는지, **장비사가 어떻게 알려 줄 수 있는지** (장비사) | 남은 DWP 몫만 셈. 장비가 처리한 DWP · 남은 몫을 L-IOS에 넘겨 LCR-01-01 · View Trolley Info에 보여 줌 | 처리한 몫은 다시 필요 없음. L-IOS는 장비가 알려 줘야 앎 | 늘 Loading → 불필요한 재적재. 장비가 못 주면 7번의 Ready · Loading을 가를 수 없음 | |
 
 - 빠진 것(DX): DX 적재는 현업이 준 내용이라 위 표에서는 묻지 않음 (사용자). 열려 있는 DX 확인은 9-0.
 
