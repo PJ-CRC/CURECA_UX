@@ -2,8 +2,8 @@
   "id": "brexui-macbookpro-2-local_R002",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-18T10:53:58+09:00",
+  "status": "완료",
+  "at": "2026-12-18T10:58:35+09:00",
   "createdAt": "2026-12-18T10:49:42+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -18,11 +18,58 @@
   "type": "요청",
   "layout": "",
   "text": "의견을 물어볼게 있어\nLR-PRT/Case6을 Test Classification > All 인 화면으로 변경하는게 개발할때 안헷갈리지 않을까?\nTest Classification > Comprehensive Panel 이 화면은 별도 케이스로 빼고",
-  "note": "답(Q1 번호 다시 매김 · Q2 행 섞기)대로 Case 6 묶음 다시 구성 중\n\n작업 기준: basis 2026-12-18 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 기준데이터 (glossary) · 화면 정의서 없음",
-  "shot": "",
-  "shots": [],
+  "note": "작업규칙 STAgora 작업규칙대로 처리\n답(Q1 번호 다시 매김 · Q2 행 섞기)대로 Case 6을 Test Classification All 검색 결과로 바꾸고, Comprehensive Panel 검색 화면을 Case 6-2로 뺐습니다.\n\n**[고친 것]**\n- **Case 6. Test Classification 검색 화면**: Comprehensive Panel 선택 상태 → All 검색 결과\n  - 필터: Test Classification `All`, Disease `All` 비활성(Disabled)\n  - 검색 결과 카드 구분별 건수: 질환 3줄 → `Comprehensive Panel 52` / `Other Panels 28` (Reports 80 그대로)\n  - 리스트: S26-1015-0229 · 0226 · 0224 행을 Other Panels로(Disease RP · HPV · GI, 기준데이터 검사군 약어)\n  - `*` 화면 : [Test Classification] 탭 선택 시 → [Test Classification] 탭에서 Test Classification All로 검색한 경우\n  - (4.1) 참고: Case 6-2 참조 줄 추가, 6-2 → 6-3 · 6-3 → 6-4 번호 고침\n- **Case 6-2. Test Classification 검색 화면 - Comprehensive Panel** (새 케이스): 지금까지의 Case 6 와이어프레임을 옮김, 배지는 4-1만, 설명 박스는 달라지는 점만(화면 : Comprehensive Panel, Disease All로 검색한 경우 / 구분별 건수 질환 3개 / 리스트는 Case 6 (4.4)와 같음)\n- **Case 6-3 · 6-4**: 지금까지의 6-2(구분별 건수 미표시) · 6-3(0건)을 번호만 바꿈(배너 · 프레임 이름), 새 6-2 자리만큼 아래로 옮김\n- **라벨**: Case 6-2에 `v1.1 update : 12/18 / 케이스 추가 : Test Classification 검색 화면 - Comprehensive Panel` 추가, 6-3 · 6-4 라벨은 프레임과 함께 옮김\n- **Revision History v1.1**: `LR-PRT Case6-2` 케이스 추가 행 넣음, 기존 행 Case6-2 → Case6-3, Case6-3 → Case6-4\n\n**[참고]**\n- 아직 통합 공유 전(v1.1 「통합 공유」 `-`)이라 9장 · 13-1 주의대로 번호를 다시 매기고 라벨 · Revision History를 최종 구성으로 고쳐 썼습니다(취소선 기록 없음, 날짜는 이미 12/18).\n- Revision History 새 행은 다른 v1.1 행처럼 케이스 순서(Case6 → 6-1 → 6-2 → 6-3 → 6-4)로 두었습니다.\n- 본 화면 LR-PRT의 [Case 6. Test Classification 검색 화면] 참조는 제목이 같아 그대로입니다. 새 UI 문구가 없어 언어셋 영향은 없습니다.\n- 설명 패널 글은 기존 Description 행을 복제해 줄 서식을 그대로 둔 채 글만 바꾸는 일이라 채우기 작업이 아니라 use_figma로 고쳤습니다. 서버에 Figma 토큰이 없어 캡처는 Claude가 올렸습니다.\n\n규칙 점검: 화면 나눠 그리기 안 함 - Case 6 묶음이 한 열에 이어져 있고 참조 · 번호를 함께 고침\n작업 기준: basis 2026-12-18 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 기준데이터 (glossary) · 화면 정의서 없음",
+  "shot": "shots/brexui-macbookpro-2-local_R002.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R002.jpg",
+      "nodeId": "1:48959",
+      "frame": "LR-PRT/Case6"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R002-2.jpg",
+      "nodeId": "32:3369",
+      "frame": "LR-PRT/Case6-2"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R002-3.jpg",
+      "nodeId": "1:49518",
+      "frame": "LR-PRT/Case6-3"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R002-4.jpg",
+      "nodeId": "1:49423",
+      "frame": "LR-PRT/Case6-4"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R002-5.jpg",
+      "nodeId": "1:12565",
+      "frame": "Revision history"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "1:48959",
+      "name": "LR-PRT/Case6"
+    },
+    {
+      "nodeId": "32:3369",
+      "name": "LR-PRT/Case6-2"
+    },
+    {
+      "nodeId": "1:49518",
+      "name": "LR-PRT/Case6-3"
+    },
+    {
+      "nodeId": "1:49423",
+      "name": "LR-PRT/Case6-4"
+    },
+    {
+      "nodeId": "1:12565",
+      "name": "Revision history"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
