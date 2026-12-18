@@ -489,7 +489,7 @@
 | No | 질문 | 예시 · 설명 | 답 |
 |---|---|---|---|
 | 0 | **리셋안(1안)으로 확정하는지** | 12-17에 보낸 1안(리셋) / 2안(다시 계산) 질문의 답. 이 초안 전체가 리셋 가정. 리셋이면 개선안 4-0 · 4-3 · 9장을 고침(우리 쪽). 2안이면 장비사 답(DWP 계획이 더해지는지 / 새로 계산하는지)이 다시 필요 | 1안(리셋) 확정 (현업, 2026-12-18) |
-| 1 | **검체를 수정하면 구성된 소모품 Trolley를 리셋하는지** | 대상: 검체 Trolley · STAT Storage의 검체. 범위: **추가 · 변경(옮기기 · slot/floor 교체 · 같은 Trolley 안 층 이동 · 용도 바꾸기) · 제거(검체 Trolley · STAT Storage 자체를 [Remove]하는 경우 포함, R-8 · D-8) · Remove)**. 구성된 소모품 Trolley가 있으면 리셋, 없으면 지금과 같음(매핑된 carrier · 소모품 carrier면 기존 연결을 끊고 옮길지 Confirm). 리셋 범위: 소모품 · PK/IC · PCR의 그 검체 Trolley 몫과 모든 차례가 풀림. PK/IC Tube ↔ Socket, PCR Box ↔ Socket 관계는 남고, 다시 스캔하면 새 몫으로 카운팅 | |
+| 1 | **검체를 수정하면 구성된 소모품 Trolley를 리셋하는지** | 대상: 검체 Trolley · STAT Storage의 검체. 범위: **추가 · 변경(옮기기 · slot/floor 교체 · 같은 Trolley 안 층 이동 · 용도 바꾸기) · 제거(Remove)**. 구성 있는 검체 Trolley · STAT Storage 자체를 [Remove]해도 리셋(R-8 · D-8). 구성된 소모품 Trolley가 있으면 리셋, 없으면 지금과 같음(매핑된 carrier · 소모품 carrier면 기존 연결을 끊고 옮길지 Confirm). 리셋 범위: 소모품 · PK/IC · PCR의 그 검체 Trolley 몫과 모든 차례가 풀림. PK/IC Tube ↔ Socket, PCR Box ↔ Socket 관계는 남고, 다시 스캔하면 새 몫으로 카운팅 | |
 | 2 | **Batch ID 기준으로 검체 수정을 막는지** | Run Start를 누르면 Batch ID가 생기고 그때부터 수정 불가. 앞 작업 때문에 대기 중, Sample Storage paused로 빼낸 경우도 막음. Run Start 전이면 장비에 장착돼 있어도 수정 가능하고, 구성된 소모품 Trolley는 상태와 관계없이 리셋(도킹된 In use 포함, 그 뒤 [Run]은 LI-RUN-P에서 막음) | |
 | 3 | **한 번 동의하면 다시 묻지 않는지** (Q-9) | 예: 구성 있는 검체 Trolley에 Tube 5개 추가 → 첫 번째만 묻고 [Done] 전까지 다시 묻지 않음. 다른 검체 Trolley의 소모품 Trolley가 새로 걸리면 다시 물음 | |
 | 4 | **Run Start 뒤 View 기능이 필요한지** (Q-24) | Batch ID가 생긴 검체 Trolley · STAT은 수정 불가. Select 팝업에서 골랐을 때 총 필요 소모품 · 시약과 소모품 Trolley별 필요 소모품 · 시약을 보기만 하는 View가 필요한지 (Trolley 선택 불가) | |
