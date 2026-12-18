@@ -214,7 +214,8 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
     $('ntList').innerHTML = '<ul class="nt">' + rows.slice((ntPage - 1) * NPER, ntPage * NPER).map(function(x){
       var act = '';
       if (x.kind === 'message' && x.canReply !== false) act += '<button type="button" class="nt-act" data-rp="' + esc(x.fromId || x.from || '') + '" data-id="' + esc(x.id) + '">답장</button>';
-      if (x.link) act += '<a class="nt-act" href="' + esc(x.link) + '" data-id="' + esc(x.id) + '">열기</a>';
+      var lk = (function(v){ v = String(v == null ? '' : v).trim(); return /^[A-Za-z0-9_\-]+\.html(?:[?#][^\s<>"'`\\]*)?$/.test(v) ? v : ''; })(x.link);   // 이 사이트 페이지만(2026-12-18 보안 점검 4번 F1)
+      if (lk) act += '<a class="nt-act" href="' + esc(lk) + '" data-id="' + esc(x.id) + '">열기</a>';
       return '<li class="' + (x.read ? '' : 'new') + '" data-id="' + esc(x.id) + '"><div class="t">' + (x.read ? '' : '<b class="k nw">새 알림</b>') + '<b class="k">' + esc(KIND[x.kind] || '알림') + '</b><span>' + esc(x.title) + '</span></div>' +
         (x.body ? '<div class="b">' + esc(x.body) + '</div>' : '') +
         '<div class="m">' + fmtAt(x.at) + (x.from ? ' · ' + esc(x.from) : '') + (x.cc && x.cc.length > 1 ? ' · 함께 받은 사람 ' + esc(x.cc.join(', ')) : '') + '</div>' +

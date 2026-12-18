@@ -13,6 +13,9 @@ const DIR = () => path.join(C.histDir, 'notices');
 const READ = () => path.join(C.root, 'workbench', 'notice_read.json');
 const KEEP_DAYS = 30;
 const cut = (v, n) => String(v == null ? '' : v).replace(/\r\n/g, '\n').trim().slice(0, n);
+/* 알림 링크는 이 사이트의 페이지(「이름.html」 · 「이름.html?…」 · 「#…」)만(2026-12-18 보안 점검 4번 F1): 깃으로 받은 다른 PC 알림에
+   javascript: 같은 주소가 있으면 누를 때 Workbench 안에서 스크립트가 돌았다. 아니면 링크를 비운다 */
+const safeLink = (v) => { const s = String(v == null ? '' : v).trim(); return /^[A-Za-z0-9_\-]+\.html(?:[?#][^\s<>"'`\\]*)?$/.test(s) ? s : ''; };
 let seq = 0;
 
 function all() {
@@ -33,7 +36,7 @@ function add(o) {
   const d = new Date(), p = (n) => String(n).padStart(2, '0');
   const id = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${C.pcSlug}-${++seq}`;
   const n = { id, at: core.now(), to: cut(o.to || '*', 60), team: cut(o.team, 40), kind: cut(o.kind, 40), title, body: cut(o.body, 2000),
-    link: cut(o.link, 300), from: cut(o.from || core.meName() || C.pcName, 60), key };
+    link: safeLink(cut(o.link, 300)), from: cut(o.from || core.meName() || C.pcName, 60), key };
   // 2026-12-04: 계정 아이디도 남긴다 - 이름을 바꿔도 받는 사람 · 보낸 사람을 찾게(이름만 있으면 이름을 바꾼 계정에 안 보였다)
   if (o.toId) n.toId = cut(o.toId, 40);
   if (o.fromId) n.fromId = cut(o.fromId, 40);
@@ -55,7 +58,7 @@ function mine() {
   const ppl = people(), reach = (o) => ppl.some((p) => (o.fromId ? p.id === o.fromId : p.name === o.from));
   const items = all().filter((o) => (!o.pc || o.pc === C.pcSlug) && !(o.kind === 'message' && isMe(o.fromId, o.from)) && (o.to === '*' || isMe(o.toId, o.to) || (admin && o.to === 'admin')) &&
     (!o.team || !teams.length || teams.includes(String(o.team).toLowerCase())))
-    .map((o) => Object.assign({}, o, { read: rd.has(o.id) }, o.kind === 'message' ? { canReply: reach(o) } : {}, o.kind === 'weekly' && o.team ? { title: teamTitle(o) } : {}));
+    .map((o) => Object.assign({}, o, { read: rd.has(o.id), link: safeLink(o.link) }, o.kind === 'message' ? { canReply: reach(o) } : {}, o.kind === 'weekly' && o.team ? { title: teamTitle(o) } : {}));
   return { items, unread: items.filter((o) => !o.read).length };
 }
 /* 메시지(2026-12-03): 알림 창에서 사람끼리 짧은 글을 보낸다. 받는 사람 = 같은 팀 계정 이름 또는 '*'(지금 보는 팀 전체)

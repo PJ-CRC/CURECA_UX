@@ -435,6 +435,15 @@ function realIn(root, p) {
     catch (e) { const up = path.dirname(cur); if (up === cur) return false; tail = path.join(path.basename(cur), tail); cur = up; }
   }
 }
+/* 고치기 · 직접 수정(writes.js direct · save) · 자동 수정본(policy.js autoRevFile)도 같은 확인을 거친다(2026-12-18 보안 점검 2번 · 3번 F1):
+   원본 · 처음 내용 · 수정본 자리가 UX 문서 폴더(guideRoot) · 그 문서의 rev/ 밖이면 쓰지 않는다. rev/가 아직 없으면 문서 폴더로 보고 rev/ 아래인지 따진다 */
+function docPathsOk(T, dd, m, file, extra) {
+  if (m.format === 'files' && (badRel(file) || badRel(m.filesDir))) return false;
+  const rd = path.join(dd, 'rev');
+  const inRd = (p) => core.exists(rd) ? realIn(rd, p) : (realIn(dd, p) && (() => { const r = path.relative(path.resolve(rd), path.resolve(p)); return !!r && !r.startsWith('..') && !path.isAbsolute(r); })());
+  if (!realIn(T.guideRoot, origPath(dd, m, file)) || !inRd(firstPath(dd, m, file))) return false;
+  return core.arr(extra).every((x) => x && x.root && x.p && (path.resolve(x.root) === path.resolve(rd) ? inRd(x.p) : realIn(x.root, x.p)));
+}
 function writeOrig(abs, text) {
   const prev = core.readText(abs) || '', bom = /^﻿/.test(prev) ? '﻿' : '';
   const body = String(text).replace(/^﻿/, '');
@@ -840,36 +849,46 @@ function teamSchedule(tid) {
   if (!data) return null;
   try { const r = wbsLib().items(data, cf.provider === 'azure' ? null : (cf.cols || null), false); return r ? { items: r.items, at } : null; } catch (e) { return null; }
 }
-on('GET', '/api/projsum', ({ req, q }) => projSum(req, q.get('week')));
-function projSum(req, weekArg) {
+on('GET', '/api/projsum', ({ req, q }) => projSum(req, q.get('week'), q.get('from'), q.get('to')));
+/* 기간(2026-12-18): from · to(YYYY-MM-DD, 둘 다 포함)를 주면 그 기간, 없으면 week가 든 주(일 ~ 토). 비교는 바로 앞 같은 길이 기간.
+   막대는 14개까지: 14일 이하는 하루씩, 길면 며칠씩 묶는다(bins: 칸마다 시작 날짜 · 날 수) */
+function projSum(req, weekArg, fromArg, toArg) {
   // 팀 단위(2026-12-16): 팀마다 카드 한 장 - 그 팀 프로젝트 전체의 요청 · 작업을 합치고, 진척도는 그 팀 일정 전체
   const u = core.currentUser(), admin = core.isAdmin(req);
   const accts = core.readAccounts(), nameOf = (id) => { const a = accts.find((x) => String(x.id).toLowerCase() === String(id).toLowerCase()); return a ? String(a.name || a.id) : String(id); };
   const teams = core.fillTeamColors(core.readTeams());
   const tids = admin || (!u && !core.authRequired()) ? teams.map((t) => String(t.id)) : u ? core.managedTeams(u) : [];
-  const base = weekArg ? new Date(weekArg + 'T00:00:00') : new Date();   // 주: 일요일 시작(홈 일정 달력과 같게)
-  const d0 = new Date(base.getFullYear(), base.getMonth(), base.getDate() - base.getDay()), DAY = 864e5;
-  const w0 = d0.getTime(), w1 = w0 + 7 * DAY, p0 = w0 - 7 * DAY, now = Date.now();
+  const ymd = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) && !isNaN(Date.parse(v + 'T00:00:00')) ? new Date(v + 'T00:00:00') : null;
+  const DAY = 864e5; let d0, nd, custom = false;
+  const f0 = ymd(fromArg), t0 = ymd(toArg);
+  if (f0 && t0 && t0 >= f0) { d0 = f0; nd = Math.min(366, Math.round((t0 - f0) / DAY) + 1); custom = true; }
+  else { const base = ymd(weekArg) || new Date(); d0 = new Date(base.getFullYear(), base.getMonth(), base.getDate() - base.getDay()); nd = 7; }   // 주: 일요일 시작(홈 일정 달력과 같게)
+  const at0 = (i) => new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i).getTime();   // 서머타임이 없어도 날짜로 센다
+  const w0 = d0.getTime(), w1 = at0(nd), p0 = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() - nd).getTime(), now = Date.now();
+  const per = Math.max(1, Math.ceil(nd / 14)), nb = Math.ceil(nd / per);
+  const bins = Array.from({ length: nb }, (_, i) => ({ start: localIso(new Date(at0(i * per))).slice(0, 10), days: Math.min(per, nd - i * per) }));
+  const binOf = (t) => Math.min(nb - 1, Math.floor(Math.floor((t - w0) / DAY) / per));
   const ts = (v) => { const t = Date.parse(v || ''); return isNaN(t) ? 0 : t; };
-  const entries = readDirJson(C.histEntries).filter((e) => e && !core.preReset(e) && e.fileKey);
+  const entries = readDirJson(C.histEntries).filter((e) => e && !core.preReset(e));
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const OUT = /범위\s*제외|제외|drop|cancel|취소/i;   // 업무 범위 제외 · 취소 줄은 진척도에서 뺀다
   const out = tids.map((team) => {
     const t = teams.find((x) => String(x.id) === team) || {};
     const projs = core.readTeamProjects(team), pname = {}; projs.forEach((x) => { pname[x.key] = String(x.name || x.key); });
-    const es = entries.filter((e) => pname[e.fileKey] != null && core.itemTeam(e) === team);
-    const inD = [0, 0, 0, 0, 0, 0, 0], doneD = [0, 0, 0, 0, 0, 0, 0]; let req = 0, done = 0, prevDone = 0, work = 0, wait = 0, hold = 0, last = 0;
+    /* Figma 파일이 없는 요청(UX 문서 · 기준데이터 반영 등)도 그 팀 일로 센다(2026-12-18): 예전에는 빠져 관리 화면 보류 2건 · 변경 이력 · Claude 찾기 3건으로 달랐다 */
+    const es = entries.filter((e) => (!e.fileKey || pname[e.fileKey] != null) && core.itemTeam(e) === team);
+    const inD = new Array(nb).fill(0), doneD = new Array(nb).fill(0); let req = 0, done = 0, prevDone = 0, work = 0, wait = 0, hold = 0, last = 0;
     for (const e of es) {
       const at = ts(e.at), cr = e.kind === 'request' ? ts(e.createdAt) || at : 0, fin = e.kind === 'request' && e.status === '완료' ? at : 0;
       if (e.kind === 'work' && at >= w0 && at < w1) work++;   // 채팅으로 바로 고친 것은 요청과 따로 센다
-      if (cr >= w0 && cr < w1) { inD[Math.floor((cr - w0) / DAY)]++; req++; }
-      if (fin >= w0 && fin < w1) { doneD[Math.floor((fin - w0) / DAY)]++; done++; }
+      if (cr >= w0 && cr < w1) { inD[binOf(cr)]++; req++; }
+      if (fin >= w0 && fin < w1) { doneD[binOf(fin)]++; done++; }
       if (fin >= p0 && fin < w0) prevDone++;
       if (e.kind === 'request' && !e.stopped) { if (e.status === '보류') hold++; else if (e.status === '대기' || e.status === '진행 중') wait++; }
       if (at > last) last = at;
     }
     const recent = es.slice().sort((a, b) => ts(b.at) - ts(a.at)).slice(0, 4).map((e) => ({
-      at: e.at, uid: e.kind === 'request' ? String(e.uid || e.reqId || '') : '', kind: e.kind, project: pname[e.fileKey],
+      at: e.at, uid: e.kind === 'request' ? String(e.uid || e.reqId || '') : '', kind: e.kind, project: pname[e.fileKey] || '',
       text: String(e.text || e.frame || e.page || '').replace(/\s+/g, ' ').slice(0, 120), where: String(e.frame || e.page || ''),
       status: e.kind === 'work' ? '작업' : String(e.status || ''), by: String(e.by || '') }));
     let progress = null; const sc = teamSchedule(team);
@@ -883,7 +902,7 @@ function projSum(req, weekArg) {
       projects: projs.map((x, i) => ({ key: x.key, name: String(x.name || x.key), link: String(x.link || ''), step: i + 1 })),
       week: { in: inD, done: doneD, req, doneN: done, prevDone, work }, wait, hold, lastAt: last ? localIso(new Date(last)) : '', recent, progress };
   });
-  return { week: localIso(new Date(w0)).slice(0, 10), today: localIso(new Date(now)).slice(0, 10), admin, items: out };
+  return { week: localIso(new Date(w0)).slice(0, 10), from: localIso(new Date(w0)).slice(0, 10), to: localIso(new Date(w1 - DAY)).slice(0, 10), days: nd, custom, bins, today: localIso(new Date(now)).slice(0, 10), admin, items: out };
 }
 
 // ── 문서 · 회의록 파일 여러 개를 한 번에 읽기(화면 로딩용, 바꾸지 않음) — .history/guides · minutes 아래만 ──
@@ -991,7 +1010,7 @@ on('POST', '/api/answers', async ({ res, body, sendJson }) => {
   // 두 번 보내기 막기(2026-12-04): 그 PC가 아직 가져가지 않은 답이 있으면 거절(새로 고침 뒤 다시 보내 두 답이 반영되던 것)
   try { if (fs.readdirSync(path.join(C.histDir, 'answers')).some((n) => n.startsWith(slug + '_' + e.reqId + '_') && n.endsWith('.json'))) return sendJson(res, 409, { error: '이 요청에 보낸 답이 아직 그 PC에 반영되지 않았습니다(그 PC가 켜지면 1분 안에 반영). 다시 보내지 않아도 됩니다.' }); } catch (er) {}
   const d = new Date(), p = (n) => String(n).padStart(2, '0'), ts = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
-  const a = { to: slug, reqId: String(e.reqId), entry: id, text: txt.slice(0, 8000), resolve: close || !!b.resolve, close, by: String(b.by || myName() || C.pcName), pc: C.pcName, at: core.now() };
+  const a = { to: slug, reqId: String(e.reqId), entry: id, text: txt.slice(0, 8000), resolve: close || !!b.resolve, close, by: String((core.hasAccounts() && myName()) || b.by || myName() || C.pcName), pc: C.pcName, at: core.now() };
   const dir = path.join(C.histDir, 'answers'); fs.mkdirSync(dir, { recursive: true });
   core.writeJson(path.join(dir, `${slug}_${e.reqId}_${ts}.json`), a); core.syncWant();
   return { ok: true, sent: a };
@@ -1509,7 +1528,7 @@ on('GET', '/api/sheet/data', async ({ q, T, res, send, sendJson }) => {
 });
 
 // 쓰기 API(2단계)
-const helpers = { projSum, teamSchedule, pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key) => require('./keys').showTab(key), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, sheetCheck, isStageDoc, specDoc, specFiles, pendingPaths, readPendingTable, screenHead, readWorkLog, firstPath, setupEnv: () => { envCache = null; return setupEnv(); } };
+const helpers = { projSum, teamSchedule, pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key) => require('./keys').showTab(key), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, docPathsOk, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, sheetCheck, isStageDoc, specDoc, specFiles, pendingPaths, readPendingTable, screenHead, readWorkLog, firstPath, setupEnv: () => { envCache = null; return setupEnv(); } };
 require('./figma')(on, helpers);   // Figma 토큰(REST API) — 캡처. writes.js가 요청 완료 때 helpers.figmaAfterDone을 부른다
 require('./writes')(on, helpers);
 require('./assist')(on, helpers);   // Claude 채팅(2026-12-17)

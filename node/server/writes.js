@@ -171,6 +171,8 @@ module.exports = function register(on, h) {
       if (!a || a.to !== C.pcSlug || !nn(a.text).trim()) { done('형식이 맞지 않음'); continue; }
       const x = items.find((i) => i.id === nn(a.reqId)); x0 = x || null;
       if (!x) { done('요청 없음'); continue; }
+      /* 보낸 사람 확인(2026-12-18 보안 점검 4번 F2): 계정을 쓰면 답한 사람(by)이 그 요청 팀의 쓰는 계정이어야 한다 - 깃에 아무 이름으로나 쓴 답을 받지 않게 */
+      if (core.hasAccounts() && !core.readAccounts().some((ac) => ac.active !== false && String(ac.name || '') === nn(a.by) && core.userTeams(ac).includes(core.itemTeam(x)))) { done('보낸 사람이 이 요청 팀 계정이 아님'); continue; }
       // 종료 처리(close)는 보류 · 대기 · 멈춘 요청도 닫는다. 답은 「보류」(멈추지 않은)만
       //  2026-12-04: 질문이 남은 「완료」(예전 데이터)도 답을 기다리는 것으로 본다
       if (a.close ? !['보류', '대기'].includes(nn(x.status)) : (!(nn(x.status) === '보류' || (nn(x.status) === '완료' && x.ask)) || x.stopped)) { done(`「${nn(x.status)}」라 반영하지 않음`); continue; }
@@ -1277,6 +1279,8 @@ module.exports = function register(on, h) {
         curRel = fl.mdPath; hasRev = !!fl.rev; baseRev = nn(fl.rev);
       } else { curRel = nn(g.mdPath); hasRev = !!g.rev; baseRev = nn(g.rev); }
       const curAbs = path.join(C.root, ...curRel.split('/'));
+      /* 깃으로 받은 meta.json(files · filesDir)의 경로가 UX 문서 폴더 밖이면 쓰지 않는다(2026-12-18 보안 점검 2번 F1) */
+      if (!h.docPathsOk(T, path.join(T.guideRoot, gid), gm, file, [{ root: T.guideRoot, p: curAbs }, { root: path.join(T.guideRoot, gid, 'rev'), p: path.join(T.guideRoot, gid, 'rev', 'x', ...file.replace(/\.\.\//g, '_up/').split('/')) }])) throw new Error('문서 경로가 UX 문서 폴더 밖을 가리켜 저장하지 않았습니다: ' + (file || gid));
       const now = String(core.readText(curAbs) || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
       if (nn(b.base).replace(/\r\n/g, '\n') !== now) { const e = new Error('그사이 다른 사람(또는 Claude)이 이 문서를 고쳤습니다. 새로 연 뒤 다시 고쳐 주세요.'); e.status = 409; throw e; }
       if (md === now) throw new Error('바뀐 내용이 없습니다.');
@@ -1326,6 +1330,8 @@ module.exports = function register(on, h) {
         // 본문 파일(meta.main — 예: UX가이드 「Common UX 가이드.md」)도 받는다(2026-11-26 — 화면에는 보이는데 files에 없어 고칠 수 없던 것)
         const mainOk = !!gm.main && file === nn(gm.main) && !/\.\./.test(file);
         if (!file || !(core.arr(gm.files).includes(file) || newOk || stageOk || mainOk)) throw new Error(`고칠 파일을 정해 주세요(file: ${core.arr(gm.files).concat(gm.main ? [gm.main] : []).join(', ')}).`);
+        /* 깃으로 받은 meta.json(files · filesDir)의 경로가 UX 문서 폴더 밖이면 쓰지 않는다(2026-12-18 보안 점검 2번 F1) */
+        if (!h.docPathsOk(T, path.join(T.guideRoot, gid), gm, file, [{ root: path.join(T.guideRoot, gid, 'rev'), p: path.join(T.guideRoot, gid, 'rev', 'x', ...file.replace(/\.\.\//g, '_up/').split('/')) }])) throw new Error('문서 경로가 UX 문서 폴더 밖을 가리켜 저장하지 않았습니다: ' + (file || gid));
         core.writeText(path.join(rd, rev, ...file.replace(/\.\.\//g, '_up/').split('/')), md.replace(/\r\n/g, '\n'));
       } else core.writeText(path.join(rd, rev + '.md'), md.replace(/\r\n/g, '\n'));
       h.keepFirst(path.join(T.guideRoot, gid), gm, file);   // 처음 내용을 남긴 뒤

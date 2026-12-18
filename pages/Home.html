@@ -302,8 +302,8 @@ a.rq:hover{border-color:var(--line-2);background:var(--surface-2)}
     var hi = hr >= 5 && hr < 11 ? '좋은 아침이에요' : hr >= 11 && hr < 17 ? '좋은 오후예요' : hr >= 17 && hr < 22 ? '오늘도 수고 많으셨어요' : '늦게까지 수고 많으세요';
     $('hello').textContent = name ? hi + ', ' + name + '님' : hi;
     var ws = (use && use.windows) || [];
-    /* 5시간 한도는 늘 보이고(2026-12-17 사용자 요청), 주간 한도는 80% 넘을 때만 */
-    var limHtml = [[/^5-hour/, '5시간 한도', true], [/^Weekly · all/, '주간 한도', false]].map(function(x){
+    /* 5시간 한도(2026-12-17) · 주간 한도(2026-12-18) 모두 늘 보인다(사용자 요청) */
+    var limHtml = [[/^5-hour/, '5시간 한도', true], [/^Weekly · all/, '주간 한도', true]].map(function(x){
       var w = ws.filter(function(y){ return x[0].test(y.label); })[0]; if (!w || !(Date.parse(w.resetsAt) > Date.now())) return '';
       var p = +w.percentUsed || 0; if (p < 80 && !x[2]) return '';
       return '<div class="' + (p >= 95 ? 'off' : p >= 80 ? 'warn' : 'ok') + '"><span>Claude ' + x[1] + '</span><b>' + p + '%<small>' + resetAt(w.resetsAt) + ' 초기화</small></b></div>';
