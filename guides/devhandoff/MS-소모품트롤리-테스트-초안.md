@@ -92,6 +92,7 @@
   - (6) [Add new]는 반복 작업 버튼이면서 저장을 겸함. [Add new]를 누르고 화면을 나가면 **Loading**. (7)에서 [Done] 없이 나가도 **Loading**
   - (7) [Done]을 눌러야 **Ready**
   - **In use** (현업 2026-12-18): Trolley를 운반하는 장비 버튼을 눌러 도킹하면 In use. 장비 안 불량(코드 인식 불가 등)으로 필요 수량이 모자라게 되면 **Loading**으로 바꿈
+- 검체 Trolley를 골라 구성한 소모품 Trolley 목록과 STAT을 골라 구성한 소모품 Trolley 목록은 **섞이지 않음** (사용자 2026-12-18)
 - **PK/IC** (현업 2026-12-18): 모든 차례 Trolley floor에 적재 가능. 첫 차례 외의 required quantity는 장비가 줌 (지금은 첫 차례에만 PK/IC 표기)
 - **Returned** (사용자 2026-12-18): DWP 배치 계획상 그 차례 소모품 Trolley의 소모품 · 시약을 더 쓰지 않게 되면 Returned. 품목이 일부 남아 있어도 Returned이고, 다음 차례 Trolley로 바꾸라는 Event 알림이 뜸
 - **반환 위치** (사용자 2026-12-18): 돌아온 품목은 1F Tray의 slot 순서대로 놓임. 빈 Tray면 A1부터, A1에 무언가 있으면 A2 … (Tray 위치값 기준)
@@ -260,6 +261,7 @@
 - Run Start(STAT [Run]) 때 [In Use] 다음 순번 = 3-2 처리 순서와 같음 (사용자)
   - Prep이 DWP를 처리 중이면 지금 In Use Trolley에 배정된 DWP가 끝난 뒤, 쉬고 있으면 바로 STAT
 - Unlock 불가 = STAT Run Start 뒤 투입된 검체가 모두 반환되기 전까지 STAT Storage를 열 수 없음. Load Materials에서 STAT Storage QR을 스캔하면 막음 Alert (개선안 MS_Alert_037과 같음, 사용자)
+- STAT용 소모품 Trolley 목록은 검체 Trolley 쪽 목록과 섞이지 않음 (4-2) (사용자 2026-12-18)
 - STAT용 소모품 Trolley도 DWP 계획대로 여러 대 가능. 차례(1st · 2nd …)도 검체 Trolley와 같이 붙음 (사용자)
 - Run이 끝나도 소모품 Trolley는 리셋되지 않음 (사용자 2026-12-18, 12-17의 「빈 Trolley로 바뀜」을 고침). 다 쓴 품목만 시스템이 Rack → Tray → Trolley 순으로 자동 리셋하고(POL-MAT-010 규칙 1 ~ 3 · 5), 남은 품목은 Trolley · Tray 위치값을 유지함. 모두 다 쓰면 빈 Trolley가 됨. 남은 품목을 다른 Trolley에 다시 스캔하면 새 몫으로 카운팅 (STAT · 검체 Trolley 모두 같음)
 - STAT Storage Door가 닫힐 때마다 LI-TSS-PSI-01에서 STAT Storage가 보여야 함 (사용자). **한 행**으로 보임. 이름은 「STAT Storage」 고정 (사용자)
@@ -530,15 +532,44 @@
 
 **③ 도킹 ≠ Lock** (사용자 2026-12-18): Lock · Unlock은 **Door** 컨트롤, 도킹 · 언도킹은 **운반 장비** 컨트롤로 서로 다름. 그래서 Door를 Unlock해 모듈이 Paused여도 도킹은 그대로 → In use 유지, 「Paused면 선택 가능」과 맞음. 단, 정책서가 둘을 섞어 씀 → 고칠 곳: POL-LOD-001 정의(Docked = Door 닫힘) · 규칙 10(문을 닫으면 자동 도킹) · 규칙 11(Unlock하면 도킹을 풂), `glossary/status-values.csv` 저장 장치 도킹 상태
 
-### 9-3. 디스크립션 전에 정할 것 (사용자에게 물음, 2026-12-18)
+### 9-3. 디스크립션 전에 정할 것 (2026-12-18)
 
-| No | 질문 | 기획 안 | 걸리는 화면 |
+| No | 질문 | 답 · 기획 안 | 걸리는 화면 |
 |---|---|---|---|
-| P-1 | Paused에서 도킹된 소모품 Trolley를 스캔한 뒤 **무엇을 할 수 있는지** | 모자란 것 **채우기만**. 빼기 · 옮기기는 불가(B-1). [Done]하면 도킹 중이라 **In use**로 돌아감 | LCR-02-01 · 01-03 · 02-02 |
-| P-2 | LCR-01-01에서 막는 기준을 **배지가 아니라 「도킹 + 모듈 Running」**으로 볼지 | 그렇게 봄. 도킹된 Loading(불량)도 모듈이 Running이면 선택 불가, Paused면 선택 가능 | LCR-01-01 |
-| P-3 | Paused에서 들어가 작업하던 중 Lock해서 **Running으로 돌아가면** | [Done] 때 모듈 상태를 다시 봐서 Running이면 Alert, 반영 안 함 | LCR-01-03 · 02-02 |
-| P-4 | 쓰다 뺀(언도킹) Trolley의 배지 · 수량을 **장비사 답 전까지** 어떻게 쓸지 | 지금 디스크립션에는 「남은 필요 수량은 장비 정보 기준 (장비사 확인 중)」으로 두고, 배지는 남은 몫이 모자라면 Loading | LCR-01-01 · View Trolley Info |
-| P-5 | PK/IC 필요 수량이 **0인 차례**에서 PK/IC 행을 보일지 | 0이면 행을 안 보임 (지금 첫 차례만 보이던 것과 같은 결과) | LCR-01-03 |
+| P-1 | 도킹된 소모품 Trolley에 들어가 무엇을 할 수 있는지 | **추가 · 제거 · 옮기기 모두 가능**. 필요 수량을 못 채우면 [Done] 불가. 그대로 돌리면 장비가 소모품 · 시약 부족 Error를 띄움 (사용자 2026-12-18) | LCR-02-01 · 01-03 · 02-02 |
+| P-2 | LCR-01-01에서 도킹된 차례를 고를 수 있는 모듈 상태 | 아래 표 (기획 안, 확인 필요) | LCR-01-01 |
+| P-3 | Paused에서 작업하던 중 Lock해서 Running으로 돌아가면 | 아래 「P-3」 (확인 필요) | LCR-01-03 · 02-02 |
+| P-4 | 쓰다 뺀(언도킹) Trolley의 배지 · 남은 수량 | 아래 「P-4」 지금 기준 안 (확인 필요) | LCR-01-01 · View Trolley Info |
+| P-5 | PK/IC 필요 수량이 0인 차례의 PK/IC 행 | **보이지 않음** (사용자 2026-12-18) | LCR-01-03 |
+
+**P-2. 모듈 상태별 선택 (기획 안)** — 소모품 Trolley 모듈 = Consumable Storage. 소모품 부족은 모듈 **Error**(status-values.csv 정의)
+
+| 모듈 상태 | 선택 | 이유 |
+|---|---|---|
+| Not Initialized | 가능 | 가동 전 |
+| Initializing | 불가 | 모든 기능 제한 (POL-EQP-003 규칙 2) |
+| Ready | 가능 | 가동하지 않음 (Run 전 · Run 끝난 뒤) |
+| Running | 불가 | 쓰는 중 (현업 답) |
+| Pausing | 불가 | 작업 단위를 마치는 중, 곧 Paused (POL-EQP-004 규칙 3) |
+| Paused | 가능 | 현업 답 |
+| Stopping | 불가 | 모든 기능 일시 제한 (POL-EQP-003 규칙 4) |
+| Error | 가능 | 소모품 부족 Error를 풀려면 채워야 함. Door를 풀어도 Error 유지 (POL-EQP-004 규칙 1) |
+
+- 확인 필요: ① 고장 Error(부족이 아닌 Error)에서도 고를 수 있게 할지 ② 연결 끊김(Disconnected) · 시스템 오류로 모듈 상태를 모를 때
+- 줄이면: **모듈이 움직이는 중(Running · Pausing · Initializing · Stopping)이면 선택 불가**, 나머지는 가능
+
+**P-3. 작업 중 Lock** — Paused에서 들어가 실물을 바꾸고 [Done] 전에 Lock하면, 모듈이 Running으로 돌아가(POL-EQP-004 규칙 7) 장비가 **옛 구성 데이터로 다시 돎**. 실물과 데이터가 어긋남. 실제로는 「넣고 → 문 닫고 Lock → PC에서 [Done]」 순서가 자연스러워 자주 생김
+- A. [Done] 때 Running이면 막음 Alert → 다시 Unlock해야 [Done]. 데이터는 안전하지만 번거롭고, 그사이 장비는 옛 데이터로 돎
+- B. Running이어도 [Done] 반영 → 장비가 바뀐 데이터를 언제 다시 읽는지에 달림
+- C. L-IOS 작업 중에는 Lock을 막음 → Door Control은 장비 쪽이라 L-IOS가 막을 수 있는지 모름
+- 장비사 확인: **장비가 소모품 구성 데이터를 언제 읽는지**(도킹 · Lock 때 한 번 / 품목을 집을 때마다). 집을 때마다면 B, 한 번이면 A
+
+**P-4. 쓰다 뺀 Trolley (지금 기준 안)** — 장비사 답 전까지
+- Returned 전에 뺀 차례는 남은 DWP가 아직 그 차례에 배정돼 있음 → 차례 연결 유지
+- L-IOS가 아는 것: 그 차례의 계획 필요 수량(고를 때 계산, 2장), 실린 품목(다 쓴 것은 자동 리셋 POL-MAT-010, 사용 정보는 L-IOS가 관리)
+- 그래서 **차례 전체 필요 수량 대비 지금 실린 수량**으로 Ready · Loading을 가름 → 이미 쓴 몫까지 다시 요구해 **대부분 Loading, 더 실음**. 넘치게 실린 것은 Returned 때 1F로 돌아오므로 부족 Error보다 안전
+- Inventory Overview의 Required Qty(POL-INV-003, 장비가 줌)는 품목 · 위치 단위라 그 차례 몫으로 나눌 수 없어 쓰지 않음
+- 장비사가 남은 몫을 주면 그때 「남은 몫 대비」로 바꿈
 
 ### 9-1. 나중에 (Alert · Confirm 정리할 때 다시 꺼낼 것)
 
