@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261218-135852",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-18T13:58:52+09:00",
+  "from": "2026-12-18T13:52:14+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "예시를 준거고 저 3 부분의 넓이 규칙을 정할꺼야",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 20
+  },
+  "calls": 20,
+  "input": 46,
+  "cacheWrite": 52309,
+  "cacheRead": 2689055,
+  "output": 22967,
+  "total": 2764377,
+  "usd": 1.4158
+}
