@@ -486,19 +486,96 @@
 
 ## 9. 현업 확인 (2026-12-18 예정)
 
-> 논의를 마무리하기 위한 질문. 순서대로 묻고, 답을 받으면 이 표의 「답」 칸과 해당 장을 고친다.
+> 질문마다 「확인할 것 → 기획 안 → 예시 → 영향 받는 항목 → 답이 없거나 다를 때 리스크」 순서. 답을 받으면 「답」 줄과 영향 받는 항목을 고친다.
+> 이미 정한 것(질문에서 뺌): 0. 리셋안(1안) 확정(현업 12-18) · Run 중 다음 차례 Trolley 채우기 허용 · 덜 채운 Trolley 도킹 허용(장비 부족 Event) · Tip 칸 점유(Q-33) · LCR-01-01 [Previous] → LI-TSS-PSI (4-2 · 7-1 · 8-2)
 
-| No | 질문 | 예시 · 설명 | 답 |
-|---|---|---|---|
-| 0 | **리셋안(1안)으로 확정하는지** | 12-17에 보낸 1안(리셋) / 2안(다시 계산) 질문의 답. 이 초안 전체가 리셋 가정. 리셋이면 개선안 4-0 · 4-3 · 9장을 고침(우리 쪽). 2안이면 장비사 답(DWP 계획이 더해지는지 / 새로 계산하는지)이 다시 필요 | 1안(리셋) 확정 (현업, 2026-12-18) |
-| 1 | **검체를 수정하면 구성된 소모품 Trolley를 리셋하는지** | 대상: 검체 Trolley · STAT Storage의 검체. 범위: **추가 · 변경(옮기기 · slot/floor 교체 · 같은 Trolley 안 층 이동 · 용도 바꾸기) · 제거(Remove)**. 구성 있는 검체 Trolley · STAT Storage 자체를 [Remove]해도 리셋(R-8 · D-8). 구성된 소모품 Trolley가 있으면 리셋, 없으면 지금과 같음(매핑된 carrier · 소모품 carrier면 기존 연결을 끊고 옮길지 Confirm). 리셋 범위: 소모품 · PK/IC · PCR의 그 검체 Trolley 몫과 모든 차례가 풀림. PK/IC Tube ↔ Socket, PCR Box ↔ Socket 관계는 남고, 다시 스캔하면 새 몫으로 카운팅 | |
-| 2 | **Batch ID 기준으로 검체 수정을 막는지** | Run Start를 누르면 Batch ID가 생기고 그때부터 수정 불가. 앞 작업 때문에 대기 중, Sample Storage paused로 빼낸 경우도 막음. Run Start 전이면 장비에 장착돼 있어도 수정 가능하고, 구성된 소모품 Trolley는 상태와 관계없이 리셋(도킹된 In use 포함, 그 뒤 [Run]은 LI-RUN-P에서 막음) | |
-| 3 | **한 번 동의하면 다시 묻지 않는지** (Q-9) | 예: 구성 있는 검체 Trolley에 Tube 5개 추가 → 첫 번째만 묻고 [Done] 전까지 다시 묻지 않음. 다른 검체 Trolley의 소모품 Trolley가 새로 걸리면 다시 물음 | |
-| 4 | **Run Start 뒤 View 기능이 필요한지** (Q-24) | Batch ID가 생긴 검체 Trolley · STAT은 수정 불가. Select 팝업에서 골랐을 때 총 필요 소모품 · 시약과 소모품 Trolley별 필요 소모품 · 시약을 보기만 하는 View가 필요한지 (Trolley 선택 불가) | |
-| 5 | **리셋 안내 방식 (전달 · 제안)** (Q-11) | 지금: 리셋을 알리는 Event는 없고 수정 때 Confirm이 전부. 다른 작업자는 소모품 Trolley 상태값(빈 상태)으로 앎. 장착한 채 리셋된 Trolley는 [Run]을 누르면 LI-RUN-P에서 막힘. 제안: 나중에 Run Start 단계에서 소모품 Trolley 정보를 불러와 안내 | |
-| 6 | **In use는 무엇을 기준으로 정하는지 (도킹의 뜻)** | 기획 안과 현업이 「도킹」을 다르게 이해하고 있어 확인 필요. 기획 쪽 제안: Trolley가 장비에 물리적으로 도킹된 동안 In use(모듈이 Paused여도 In use). 도킹이 풀리면(문을 열고 Trolley를 뺌) 다시 매김 — 남은 필요 수량을 다 채웠으면 Ready, 모자라면 Loading, 배정된 DWP가 다 끝났으면 Returned. 모듈 상태(Running = In use, Paused = Ready)를 따르면, 쓰다 멈춘 Trolley가 다 차 있지 않은데 Ready가 되어 「Ready = 지금 다 차 있음」이 깨짐. 근거: POL-LOD-001 규칙 4(Run 중에도 언제든 교체) · 규칙 12(도킹된 Trolley 스캔 Alert). 리셋 여부는 Batch ID로만 정하므로 이 답과 상관없음(상태 배지 표시 문제). **이 답을 보고 정할 것**: LCR-01-01에서 In use 차례를 선택 불가로 막을지. 기획 쪽 생각은 트롤리 선택 단계에서 막는 것. 이유는 도킹된 Trolley는 스캔 Alert(POL-LOD-001 규칙 12)이고, 트레이 스캔 뒤 화면의 필요 수량은 그 차례 전체 수량이라 트레이별 적재 내용을 보여 줄 수 없기 때문 (사용자 2026-12-18, 현업 답 뒤 다시 논의) | |
-| 7 | **쓰다 뺀 소모품 Trolley의 「남은 필요 수량」을 어떻게 세는지** (전달함) | 이미 처리한 DWP 몫을 빼고 남은 몫만 필요 수량으로 보는지. 6번에서 도킹이 풀릴 때 Ready / Loading을 가르는 기준이 됨 | |
-| 8 | **PCR 리셋과 「IC ↔ PCR Lot 찾기」 기능** (5-4) | ① 검체 수정으로 리셋되면 PCR socket과 검체 Trolley · STAT의 연결(몫)만 끊고 Socket ↔ PCR Box 관계는 유지. 다시 쓸 때는 Cold Storage에서 [Remove]로 꺼내 Load PCR Reagents에서 새 대상을 고르고 Socket만 스캔 → [Done](Box 재스캔 없음) → 다시 적재. ② 리셋 뒤 IC Tube와 PCR의 Lot을 눈으로 알 수 없으므로, IC Tube · PCR socket을 스캔해 같은 Lot의 PCR 위치(Cold Storage 칸, Socket A · B)를 알려 주는 팝업을 Group Lots · Load PK/IC Tubes · Load PCR Reagents에 둠. 폐기(폐기 처리 · 만료 · 0 rxns · 최대 사용 횟수)면 IC 사용 불가 안내. 이 방향에 동의하는지 | |
+#### 1. 검체를 수정하면 구성된 소모품 Trolley를 리셋하는지 · 리셋 범위
+
+| 항목 | 내용 |
+|---|---|
+| 확인할 것 | 리셋하는 행동과 리셋되는 것 · 남는 것의 범위가 맞는지 |
+| 기획 안 | **리셋하는 행동**: 추가 / 변경(옮기기 · slot · floor 교체 · 같은 Trolley 안 층 이동 · 용도 바꾸기) / 제거(Tube · Socket · Tray [Remove], 검체 Trolley · STAT Storage 자체 [Remove])<br>**리셋되는 것**: 그 검체 Trolley · STAT에 구성된 소모품 Trolley 전부(모든 차례)와 PK/IC · PCR 몫<br>**남는 것**: PK/IC Tube ↔ Socket, PCR Box ↔ Socket 관계 (다시 스캔하면 새 몫으로 셈) |
+| 예시 | 검체 Trolley A에 1st(Ready) · 2nd(Loading)가 구성됨 → A에 Tube 1개 추가 → [Done] 때 1st · 2nd 모두 상태 없음, 차례를 새 계획으로 다시 보여 줌 |
+| 영향 받는 항목 | 5-1 · 5-2 시나리오(S · T · R · D), 검체 적재 화면 · LI-TSS-CMP-01의 리셋 Confirm, LCR-01-01 차례 목록, 리셋 Confirm 통합(MS_Confirm_001 · 004 · 005 · 007 · 008 · 009 · 012 · 023), POL-MAT-010 규칙 5 예외 |
+| 리스크 | 리셋하지 않으면 바뀐 검체 수와 소모품 구성이 맞지 않아 Run 중 부족 Event가 나거나 품목이 남음. 범위가 다르면(예: 층 이동은 리셋 안 함) 시나리오 표와 Confirm 조건을 다시 짜야 함 |
+| 답 | |
+
+#### 2. Batch ID(Run Start)를 검체 수정 · 리셋의 기준으로 하는지
+
+| 항목 | 내용 |
+|---|---|
+| 확인할 것 | 「수정할 수 있는가」를 장착 여부가 아니라 Batch ID 유무로 가르는지 |
+| 기획 안 | **Batch ID 있음**(Run 중 · 앞 작업 때문에 대기 · Sample Storage paused로 빼냄): 검체 수정 불가, 막음 Alert<br>**Batch ID 없음**: 장비에 장착돼 있어도 수정 가능. 구성된 소모품 Trolley는 상태와 관계없이 리셋(도킹된 In use 포함). 그 상태로 [Run]을 누르면 LI-RUN-P에서 막음<br>소모품 Trolley 적재는 검체 수정이 아니라 이 기준과 관계없음 |
+| 예시 | 검체 Trolley A와 1st 소모품 Trolley를 도킹, Run Start 전 → A에 Tube 추가 가능, 1st 리셋 → [Run] 누르면 LI-RUN-P에서 막힘<br>Run Start를 눌러 대기 중 → A의 Tube를 스캔하면 막음 Alert |
+| 영향 받는 항목 | X-0(새 Alert) · X-1, LI-RUN-P, 5-1 리셋 조건, 9-1 Batch ID Alert, LI-TSS-PSI-01에서 Batch ID 있는 행을 골랐을 때 흐름 |
+| 리스크 | 기준이 「장착 여부」면 장착 뒤 Run Start 전에는 수정이 막혀 운용이 불편함. 대기 중 수정을 허용하면 장비가 이미 받은 계획과 실제 검체가 달라짐 |
+| 답 | |
+
+#### 3. 리셋 Confirm을 한 번 동의하면 다시 묻지 않는지 (Q-9)
+
+| 항목 | 내용 |
+|---|---|
+| 확인할 것 | 같은 작업 안에서 리셋 Confirm을 몇 번 띄우는지 |
+| 기획 안 | 첫 수정 때만 묻고 [Done]을 누르거나 메뉴를 나갈 때까지 기억. 다른 검체 Trolley의 소모품 Trolley가 새로 걸리면 다시 물음. 반영은 [Done] 때 |
+| 예시 | A에 Tube 5개 추가 → 첫 Tube에서만 Confirm. 이어서 B의 Tray를 A로 옮기면 B 몫 Confirm을 한 번 더 |
+| 영향 받는 항목 | 5-1 안내 규칙, 리셋 Confirm 노출 조건, 각 적재 화면 디스크립션의 Confirm 줄 |
+| 리스크 | 매번 물으면 스캔마다 팝업이 떠 반복 작업이 느려짐. 한 번도 안 물으면 리셋되는 줄 모르고 진행함 |
+| 답 | |
+
+#### 4. Run Start 뒤 LI-TSS-PSI-01에서 고를 수 있는지 (Q-24)
+
+| 항목 | 내용 |
+|---|---|
+| 확인할 것 | Batch ID가 있는 검체 Trolley · STAT 행을 골랐을 때 무엇을 할 수 있는지 |
+| 기획 안 | 골라서 LCR-01-01로 들어감. 검체 수정은 막히지만(2번), 아직 도킹하지 않은 다음 차례 소모품 Trolley는 채울 수 있음(Run 중 채우기 허용 결정과 같음). 따로 View 전용 화면은 두지 않음 |
+| 예시 | A로 Run 중, 1st 사용 중 → 작업자가 PSI-01에서 A를 골라 2nd(Loading)를 채워 Ready로 만듦 |
+| 영향 받는 항목 | LI-TSS-PSI-01 3. [Select], LCR-01-01 차례 선택 가능 범위(6번과 이어짐), 개선안 B-1(빼기 · 옮기기만 막음으로 읽음) |
+| 리스크 | 행을 막으면 Run 중 다음 차례를 채울 길이 없어 교체 때 Run이 멈춤. View만 두면 같은 이유로 채울 수 없음 |
+| 답 | |
+
+#### 5. 리셋을 다른 작업자에게 어떻게 알리는지 (Q-11)
+
+| 항목 | 내용 |
+|---|---|
+| 확인할 것 | 수정한 사람 말고 다른 작업자가 리셋을 아는 방법 |
+| 기획 안 | 지금: 수정한 사람에게 Confirm만. 다른 작업자는 LCR-01-01 배지(상태 없음)로 앎. 장착한 채 리셋된 Trolley는 [Run]에서 LI-RUN-P로 막힘<br>제안(나중): Run Start 단계에서 소모품 Trolley 정보를 불러와 안내 |
+| 예시 | 작업자 1이 1st를 Ready로 채워 둠 → 작업자 2가 A에 검체 추가 → 1st 리셋 → 작업자 1은 모르고 1st를 도킹 → [Run]에서 막힘 |
+| 영향 받는 항목 | Event 정책(POL-EVT), LI-RUN-P 문구, Run Start 화면, 9-1 [Done] 뒤 결과 안내 |
+| 리스크 | 알림이 없으면 [Run]을 누른 뒤에야 알아 다시 적재하는 시간이 듦. Event를 새로 두면 Event 정의 · 문구가 추가로 필요함 |
+| 답 | |
+
+#### 6. In use는 무엇을 기준으로 바뀌는지 (도킹의 뜻)
+
+| 항목 | 내용 |
+|---|---|
+| 확인할 것 | 「도킹」을 문을 닫아 장비가 Trolley를 인식한 상태로 보는지, 모듈이 돌고 있는 상태로 보는지 |
+| 기획 안 | **물리적 도킹 기준**: 문을 닫아 장비가 인식한 동안 In use(모듈이 Paused여도 In use). 빼면 다시 매김: 남은 필요 수량을 다 채웠으면 Ready, 모자라면 Loading, 배정된 DWP가 끝났으면 Returned<br>장비 인식(08-28 회의): 단디메카 = 센서, 문 닫으면 자동 Lock · 도킹 / 로체시스템즈 = QR 확인 · 걸쇠<br>다른 안: 모듈 상태(Running = In use, Paused = Ready) |
+| 예시 | 1st로 Run 중, 다 써서 교체 알림 → 1st Returned → 2nd를 넣고 문을 닫음 → 2nd In use, Run이 이어짐([Run] 버튼 없음) |
+| 영향 받는 항목 | LCR-01-01 상태 배지와 **In use 차례 선택 가능 여부**(기획 생각: 선택 불가 — 도킹된 Trolley는 스캔 Alert(POL-LOD-001 규칙 12)이고, 트레이 스캔 뒤 화면은 그 차례 전체 수량만 보여 트레이별 내용을 볼 수 없음), View Trolley Info 표시, 7번 |
+| 리스크 | 모듈 상태 기준이면 쓰다 멈춘 덜 찬 Trolley가 Ready로 보여 그대로 다시 투입 → Run 중 부족. In use를 선택할 수 있게 두면 다음 단계 스캔에서 막혀 들어가도 할 수 있는 게 없음 |
+| 답 | |
+
+#### 7. 쓰다 뺀 소모품 Trolley의 「남은 필요 수량」을 어떻게 세는지 (전달함)
+
+| 항목 | 내용 |
+|---|---|
+| 확인할 것 | 빼낸 Trolley의 필요 수량을 차례 전체로 볼지, 아직 처리하지 않은 DWP 몫만으로 볼지 |
+| 기획 안 | 남은 DWP 몫만 필요 수량으로 봄 |
+| 예시 | 1st에 Tip 96개 필요 → 60개 쓰고 뺌(36개 남음), 남은 DWP 몫 30개 → 남은 몫 기준: Ready / 전체 기준: Loading(96개 기준 60개 모자람) |
+| 영향 받는 항목 | 6번 다시 매기기(Ready · Loading), LCR-01-01 왼쪽 필요 수량, LCR-01-03 [Done] 활성 조건, View Trolley Info |
+| 리스크 | 전체 기준이면 쓰다 뺀 Trolley가 거의 늘 Loading이 되어 필요 없는 재적재가 생김. 정하지 않으면 개발이 임의로 정함 |
+| 답 | |
+
+#### 8. PCR 리셋 방식과 「IC ↔ PCR Lot 찾기」 기능 (5-4)
+
+| 항목 | 내용 |
+|---|---|
+| 확인할 것 | ① 리셋 때 PCR에서 무엇을 끊는지 ② Lot을 찾는 새 팝업을 두는지 |
+| 기획 안 | ① PCR socket ↔ 검체 Trolley · STAT 연결(몫)만 끊고 Socket ↔ PCR Box 관계는 유지. 다시 쓸 때: Load Materials(LI-TSS-DXI-06) [Remove] → 꺼냄 → Load PCR Reagents에서 새 대상 선택 → Socket만 스캔 → [Done] → Cold Storage에 다시 적재<br>② IC Tube 스캔 → 같은 Lot PCR이 Cold Storage 안이면 위치(칸 · Socket A/B), 밖이면 Socket 스캔으로 유도, 폐기(폐기 · 만료 · 0 rxns · 최대 사용 횟수)면 IC 사용 불가, Socket에 담기지 않았으면 그룹핑 항목 없음. Socket 스캔 → 같은 Lot(A/B) / 다른 Lot만 / 빈 Socket을 다르게 안내. 들어가는 곳: Group Lots · Load PK/IC Tubes · Load PCR Reagents |
+| 예시 | 검체 추가로 리셋 → IC Tube가 남았는데 어느 PCR과 같은 Lot인지 눈으로 알 수 없음 → 팝업에서 IC Tube 스캔 → 「B3 · Socket A」 |
+| 영향 받는 항목 | LI-TSS-PSI-LPR-02(끊긴 Socket은 MS_Confirm_026 없음, Box 재스캔 없음), LI-TSS-DXI-06 [Remove], Group Lots · PKI · LPR 화면의 팝업 진입, 새 문구 · Alert |
+| 리스크 | Box 관계까지 끊으면 PCR Box 재스캔 · Lot 다시 그룹핑이 필요해 작업이 늘어남. 팝업이 없으면 다른 Lot 조합으로 투입해 Run에서 Lot Group mismatch가 나거나 결과에 영향 |
+| 답 | |
 
 - 빠진 것(DX): DX 적재는 현업이 준 내용이라 위 표에서는 묻지 않음 (사용자). 열려 있는 DX 확인은 9-0.
 
