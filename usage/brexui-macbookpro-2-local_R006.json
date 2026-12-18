@@ -4,7 +4,7 @@
   "reqId": "R006",
   "reqType": "요청",
   "team": "stagora",
-  "at": "2026-12-18T13:43:15+09:00",
+  "at": "2026-12-18T13:48:14+09:00",
   "from": "2026-12-18T13:41:40+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -16,21 +16,22 @@
   "nodeId": "",
   "text": "LR-RTH, LR-PTH-01-P 이 2개 페이지에도 \n* 표시: 첫 줄에 날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)> 추가 필요해",
   "models": {
-    "claude-opus-5-5": 14
+    "claude-opus-5-5": 48
   },
-  "calls": 14,
-  "input": 27,
-  "cacheWrite": 49254,
-  "cacheRead": 621439,
-  "output": 6332,
-  "total": 677052,
-  "usd": 0.6451,
-  "status": "보류",
-  "workMin": 0.9,
+  "calls": 48,
+  "input": 93,
+  "cacheWrite": 163775,
+  "cacheRead": 4903190,
+  "output": 36243,
+  "total": 5103301,
+  "usd": 3.0161,
+  "status": "완료",
+  "workMin": 5.6,
   "stats": {
     "sessions": 1,
     "sizeCloses": 0,
     "limits": 0,
     "errors": 0
-  }
+  },
+  "screens": 4
 }
