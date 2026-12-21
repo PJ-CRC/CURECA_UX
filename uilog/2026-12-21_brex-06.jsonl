@@ -385,3 +385,7 @@
 {"at":"2026-12-21T06:41:50.098Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"reload"}
 {"at":"2026-12-21T06:43:49.650Z","pc":"brex-06","team":"stagora","sid":"mxwwsnpu32jy","t":"view","page":"Work","tab":"schedule","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-21T06:44:06.776Z","pc":"brex-06","team":"stagora","sid":"mxwwsnpu32jy","t":"click","page":"Work","tab":"schedule","label":"세부 일정 펼치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:44:06.036Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"reload"}
+{"at":"2026-12-21T06:44:08.370Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"세부 일정 펼치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:44:09.241Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"세부 일정 접기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:44:26.916Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"reload"}
