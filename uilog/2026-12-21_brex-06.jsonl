@@ -23,3 +23,7 @@
 {"at":"2026-12-21T01:05:30.773Z","pc":"brex-06","team":"cureca","sid":"mxwkk8gvkvc4","t":"view","page":"Account","tab":"","from":"Home","fromTab":"","via":"reload"}
 {"at":"2026-12-21T01:05:32.015Z","pc":"brex-06","team":"cureca","sid":"mxwkk8gvkvc4","t":"click","page":"Account","tab":"","label":"더 보기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T01:05:34.596Z","pc":"brex-06","team":"cureca","sid":"mxwkk8gvkvc4","t":"click","page":"Account","tab":"","label":"더 보기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T01:06:42.865Z","pc":"brex-06","team":"cureca","sid":"mxwkk8gvkvc4","t":"click","page":"Account","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-21T01:06:42.923Z","pc":"brex-06","team":"cureca","sid":"mxwkk8gvkvc4","t":"view","page":"Work","tab":"schedule","from":"Account","fromTab":"","via":"nav"}
+{"at":"2026-12-21T01:07:13.755Z","pc":"brex-06","team":"stagora","sid":"mxwkk8gvkvc4","t":"view","page":"Home","tab":"","from":"Login","fromTab":"","via":"direct"}
+{"at":"2026-12-21T01:07:16.382Z","pc":"brex-06","team":"stagora","sid":"mxwkk8gvkvc4","t":"click","page":"Home","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
