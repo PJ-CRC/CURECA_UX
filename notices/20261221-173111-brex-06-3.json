@@ -1,0 +1,12 @@
+{
+  "id": "20261221-173111-brex-06-3",
+  "at": "2026-12-21T17:31:11+09:00",
+  "to": "admin",
+  "team": "",
+  "kind": "agent",
+  "title": "안종범 PC 감시가 멈춰 있습니다",
+  "body": "anjongbeom-ui-MacBookAir-2.local · Claude 로그인 필요 · 1시간째. 그 PC로 온 요청은 「대기」로 남습니다. 자세한 것은 개발 PC의 「감시 상태」에서 볼 수 있습니다.",
+  "link": "",
+  "from": "최고관리자",
+  "key": "agent:anjongbeom-ui-macbookair-2-local:login:2026-12-21"
+}
