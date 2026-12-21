@@ -201,7 +201,7 @@
 | LID-IVT-127 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} set) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-04-T |
 | LID-IVT-128 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} sets) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-01-T / TI-IVT-02-T / TI-IVT-04-T / LI-IVT-01-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-129 |  | 사용 | AI 번역 | T/L | txt | Buffer Cartridge Cap | - | - | - | - | - | - |  | 품목 이름 | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
-| LID-IVT-130 |  | 사용 | AI 번역 | T/L | txt | {n} ea | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-03-T / LI-IVT-02-T / LI-IVT-03-T |
+| LID-IVT-130 |  | 사용 | AI 번역 | T/L | txt | {n} ea | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-03-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-03-T / LI-IVT-04-T |
 | LID-IVT-131 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} DWP) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-132 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} tubes) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / TI-IVT-04-T-P / LI-IVT-02-T / LI-IVT-04-T-P / LI-IVT-04-T |
 | LID-IVT-133 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} tube) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
@@ -232,6 +232,10 @@
 | LID-IVT-158 |  | 사용 | AI 번역 | T | txt | Low(partial shortage) | 부족 임박 (일부 부족) | Niedrig (teilweiser Mangel) | Baixo (falta parcial) | Bajo (falta parcial) | Basso (carenza parziale) | Faible (manque partiel) |  | Tooltip 재고 상태 | Inventory | TI-IVT-03-T / TI-IVT-04-T |
 | LID-IVT-159 |  | 사용 | AI 번역 | T | txt | Insufficient(no stock). | 부족 (재고 없음) | Unzureichend (kein Bestand). | Insuficiente (sem stock). | Insuficiente (sin stock). | Insufficiente (nessuna scorta). | Insuffisant (aucun stock). |  | Tooltip 재고 상태 | Inventory | TI-IVT-03-T / TI-IVT-04-T |
 | LID-IVT-160 |  | 사용 | AI 번역 | T/L | btn | Prev | 이전 | Zurück | Anterior | Anterior | Indietro | Précédent |  | 페이지 이동 (Inventory Status · Waste). Next는 LID-RUN-025 | Inventory | TI-IVT-01-T / LI-IVT-01-T |
+| LID-IVT-161 |  | 사용 | AI 번역 | T/L | txt | LB Tub (Prep) Spare Cap | - | - | - | - | - | - |  | 품목 이름 (Tub Spare Cap, DS-0014) | Inventory | TI-IVT-04-T / LI-IVT-04-T |
+| LID-IVT-162 |  | 사용 | AI 번역 | T/L | txt | PBS Tub Spare Cap | - | - | - | - | - | - |  | 품목 이름 (Tub Spare Cap, DS-0014) | Inventory | TI-IVT-04-T / LI-IVT-04-T |
+| LID-IVT-163 |  | 사용 | AI 번역 | T/L | txt | Saline Tub Spare Cap | - | - | - | - | - | - |  | 품목 이름 (Tub Spare Cap, DS-0014) | Inventory | TI-IVT-04-T / LI-IVT-04-T |
+| LID-IVT-164 |  | 사용 | AI 번역 | T/L | txt | LB Tub Spare Cap | - | - | - | - | - | - |  | 품목 이름 (Tub Spare Cap, DS-0014) | Inventory | TI-IVT-04-T / LI-IVT-04-T |
 
 ## 변경 이력
 

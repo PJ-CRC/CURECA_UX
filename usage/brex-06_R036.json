@@ -1,0 +1,39 @@
+{
+  "id": "brex-06_R036",
+  "kind": "request",
+  "reqId": "R036",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-17T15:23:25+09:00",
+  "from": "2026-12-17T14:21:01+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Inventory_asis(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "인벤토리에 Tub spare cap 추가\nLB Tub (Prep) 아래는 LB Tub (Prep) spare cap 이렇게 각 종류별 아래에 위치해야 해\n시스템에서 spare cap 사용 후 recap하여 트롤리나 storage에 반환되면 L-IOS에 메세지를 주기로 해서 그때 required Qty에 표시될거야",
+  "models": {
+    "claude-opus-5-5": 171,
+    "<synthetic>": 1
+  },
+  "calls": 172,
+  "input": 356,
+  "cacheWrite": 779729,
+  "cacheRead": 37581602,
+  "output": 170075,
+  "total": 38531762,
+  "usd": 17.1571,
+  "status": "완료",
+  "workMin": 29.6,
+  "stats": {
+    "sessions": 2,
+    "sizeCloses": 0,
+    "limits": 1,
+    "errors": 0
+  },
+  "screens": 4,
+  "case": "1"
+}

@@ -5207,3 +5207,8 @@
 | 2026-12-16 |  | LID-MAS-113 | Material Setup | LI-TSS-PSI-LCR-01-03-01 | 번역 수정 (Korean) | 화면에 표시된 대로 Cap과 Tub을 Tub Frame에 장착하세요. | 화면에 표시된 대로 Cap과 Tub를 Tub Frame에 장착하세요. | Tub(터브)에 맞는 조사로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-MAS-482 | Material Setup | LI-TSS-RGE-02 | 번역 수정 (Korean) | 잔여 Tub을 사용할 수 있습니다. | 잔여 Tub를 사용할 수 있습니다. | Tub(터브)에 맞는 조사로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
 | 2026-12-16 |  | LID-MAS-483 | Material Setup | LI-TSS-RGE-02 | 번역 수정 (Korean) | 사용 가능한 Tub을 다시 장착하고 Cap을 보충하세요. | 사용 가능한 Tub를 다시 장착하고 Cap을 보충하세요. | Tub(터브)에 맞는 조사로 (2026-12-16 서보경 결정) | Claude (서보경 요청) |
+| 2026-12-17 |  | LID-IVT-161 | Inventory | TI-IVT-04-T / LI-IVT-04-T | 추가 |  | LB Tub (Prep) Spare Cap | 20261217-최고관리자-inventory-spare-cap (R036) | Claude (최고관리자 요청) |
+| 2026-12-17 |  | LID-IVT-162 | Inventory | TI-IVT-04-T / LI-IVT-04-T | 추가 |  | PBS Tub Spare Cap | 20261217-최고관리자-inventory-spare-cap (R036) | Claude (최고관리자 요청) |
+| 2026-12-17 |  | LID-IVT-163 | Inventory | TI-IVT-04-T / LI-IVT-04-T | 추가 |  | Saline Tub Spare Cap | 20261217-최고관리자-inventory-spare-cap (R036) | Claude (최고관리자 요청) |
+| 2026-12-17 |  | LID-IVT-164 | Inventory | TI-IVT-04-T / LI-IVT-04-T | 추가 |  | LB Tub Spare Cap | 20261217-최고관리자-inventory-spare-cap (R036) | Claude (최고관리자 요청) |
+| 2026-12-17 |  | LID-IVT-130 | Inventory | TI-IVT-04-T / LI-IVT-04-T | 재사용 추가 |  | {n} ea | 20261217-최고관리자-inventory-spare-cap (R036) | Claude (최고관리자 요청) |

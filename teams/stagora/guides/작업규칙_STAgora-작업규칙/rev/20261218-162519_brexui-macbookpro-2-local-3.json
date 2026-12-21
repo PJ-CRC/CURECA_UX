@@ -1,0 +1,13 @@
+{
+  "rev": "20261218-162519_brexui-macbookpro-2-local-3",
+  "by": "Claude",
+  "reqBy": "유병규",
+  "at": "2026-12-18T16:25:19+09:00",
+  "note": "2. 변경 이력: 시스템 확인 16번 반영 줄 추가",
+  "base": "20261208-155524_brexui-macbookpro-2-local-2",
+  "pc": "BREXui-MacBookPro-2.local",
+  "req": "시스템 확인: 시스템 확인 16번 반영 -",
+  "jobId": "J257",
+  "file": "2. 변경 이력.md",
+  "orig": true
+}

@@ -1,0 +1,14 @@
+{
+  "rev": "20261217-150959_brex-06-3",
+  "by": "Claude",
+  "reqBy": "최고관리자",
+  "at": "2026-12-17T15:09:59+09:00",
+  "note": "6번 Prep Tub Cap 문장을 POL-LOD-004 규칙 23 바뀐 대로 맞춤 - DS-0014, R036",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "R036",
+  "jobId": "",
+  "file": "modules/consumable-storage.md",
+  "orig": true,
+  "work": "작업 기록"
+}

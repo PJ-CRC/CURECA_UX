@@ -1,5 +1,5 @@
 ---
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+status: 멈춤
 requester: 하승현
 menu: Setting · Tube Setting (SVS)
 cids: [TI-SVS-01-P]
@@ -29,7 +29,9 @@ started: 2026-12-11
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 1단계 · 절차 5번 요건 목록 확인 질문 보냄(Workbench R031 「보류」), 답 받으면 "답을 받은 뒤"부터 (다시 읽을 곳: `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "요청자 확인" · "대상 화면의 반영 대기 항목")
+멈춤 (2026-12-17 · 서보경): 완료. 반영 대기의 `작업 중` 항목은 모두 `대기`로 되돌림. 다시 하려면 일정/작업 「작업 기록」에서 [다시 시작]
+
+(멈추기 전) 이어서 작업할 곳: 1단계 · 절차 5번 요건 목록 확인 질문 보냄(Workbench R031 「보류」), 답 받으면 "답을 받은 뒤"부터 (다시 읽을 곳: `flow/1-requirements.md` 절차 5번 "답을 받은 뒤" · "대상 화면의 반영 대기 항목 틀" / 작업 기록 "요청자 확인" · "대상 화면의 반영 대기 항목")
 
 ## 요청
 - Workbench 요청 R031 (2026-12-11 13:05, 하승현): 「기준데이터 반영」 — 기준데이터 수정(언어셋 이력 `language-set/db/history.md` · 원본 `language-set/db/setting-tube.md`, J210, 수정본 20261211-113358_brex-gram-2)에 맞게 화면을 고침. 화면 Modify 2의 Cap · Body 입력 안내 두 칸(지금 Enter cap · body 글자, LID-STN-495 · 496)을 모두 공용 「Enter Diameter」(LID-STN-350)로 바꾸고, 화면 MD 「화면 표기 글자」 두 줄도 English · Language ID를 같이 고침(반영 대기 TI-SVS-01-P-R03).
