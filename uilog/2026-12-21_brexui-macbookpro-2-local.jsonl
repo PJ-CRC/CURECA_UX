@@ -29,3 +29,9 @@
 {"at":"2026-12-21T06:22:09.435Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxwvapyu7jxn","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-21T06:22:09.873Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxwvapyu7jxn","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
 {"at":"2026-12-21T06:22:09.992Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxwvapyu7jxn","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-21T08:13:59.656Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxx00m3silck","t":"click","page":"Work","tab":"schedule","label":"논의 대상#","key":"tab-decisions","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T08:13:59.662Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxx00m3silck","t":"tab","page":"Work","tab":"decisions","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-21T08:14:02.849Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxx00m3silck","t":"click","page":"Work","tab":"decisions","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T08:14:02.861Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxx00m3silck","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"decisions","via":"tab"}
+{"at":"2026-12-21T08:14:04.653Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxx00m3silck","t":"click","page":"Work","tab":"minutes","label":"＋ 새 회의록","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T08:14:18.753Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxx00m3silck","t":"click","page":"Work","tab":"minutes","label":"임상의","key":"","el":"button","area":"main","to":""}
