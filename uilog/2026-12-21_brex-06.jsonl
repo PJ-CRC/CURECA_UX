@@ -13,3 +13,7 @@
 {"at":"2026-12-21T01:03:56.583Z","pc":"brex-06","team":"cureca","sid":"mxwkk8gvkvc4","t":"click","page":"Home","tab":"","label":"모두 읽음","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-21T01:03:57.497Z","pc":"brex-06","team":"cureca","sid":"mxwkk8gvkvc4","t":"click","page":"Home","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-21T01:03:59.147Z","pc":"brex-06","team":"cureca","sid":"mxwkk8gvkvc4","t":"click","page":"Home","tab":"","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-21T01:03:59.185Z","pc":"brex-06","team":"cureca","sid":"mxwkk8gvkvc4","t":"view","page":"Account","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-21T01:04:00.678Z","pc":"brex-06","team":"cureca","sid":"mxwkk8gvkvc4","t":"click","page":"Account","tab":"","label":"알림 내역","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-21T01:04:03.918Z","pc":"brex-06","team":"cureca","sid":"mxwkk8gvkvc4","t":"click","page":"Account","tab":"","label":"메시지","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T01:04:05.464Z","pc":"brex-06","team":"cureca","sid":"mxwkk8gvkvc4","t":"click","page":"Account","tab":"","label":"전체","key":"","el":"button","area":"main","to":""}
