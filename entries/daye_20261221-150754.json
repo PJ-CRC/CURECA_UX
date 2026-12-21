@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-150754",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T15:07:54+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-03-01 (SA 공통 구조안)",
+  "nodeId": "7045:15283",
+  "type": "",
+  "text": "TI-STA-03-01 SA 공통 구조안 차트 눈금 맞춤",
+  "note": "막대 · 선을 새 눈금에 맞춤(막대 아래 0 눈금에 붙음)",
+  "shot": "shots/daye_20261221-150754.jpg"
+}
