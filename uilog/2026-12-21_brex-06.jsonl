@@ -150,3 +150,7 @@
 {"at":"2026-12-21T05:07:06.442Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"변경 이력에서 모두 보기","key":"todoMore","el":"a","area":"main","to":"Change_History"}
 {"at":"2026-12-21T05:07:06.515Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Change_History","tab":"","from":"Home","fromTab":"","via":"link"}
 {"at":"2026-12-21T05:07:14.814Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Change_History","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":""}
+{"at":"2026-12-21T05:07:16.002Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Change_History","tab":"","from":"Change_History","fromTab":"","via":"direct"}
+{"at":"2026-12-21T05:07:21.339Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Change_History","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-21T05:07:21.446Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Change_History","fromTab":"","via":"nav"}
+{"at":"2026-12-21T05:07:24.593Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
