@@ -2,3 +2,7 @@
 {"at":"2026-12-21T06:12:28.713Z","pc":"brex-gram-2","team":"cureca","sid":"mxwvnyvn42zf","t":"click","page":"Home","tab":"","label":"확인","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-21T06:12:31.340Z","pc":"brex-gram-2","team":"cureca","sid":"mxwvnyvn42zf","t":"click","page":"Home","tab":"","label":"답할 것#Claude가 내 답을 기다려요","key":"sAsk","el":"a","area":"main","to":""}
 {"at":"2026-12-21T06:12:35.162Z","pc":"brex-gram-2","team":"cureca","sid":"mxwvnyvn42zf","t":"click","page":"Home","tab":"","label":"답하기","key":"","el":"a","area":"main","to":"Change_History"}
+{"at":"2026-12-21T06:12:35.766Z","pc":"brex-gram-2","team":"cureca","sid":"mxwvnyvn42zf","t":"view","page":"Change_History","tab":"","from":"Home","fromTab":"","via":"link"}
+{"at":"2026-12-21T06:12:51.548Z","pc":"brex-gram-2","team":"cureca","sid":"mxwvnyvn42zf","t":"click","page":"Change_History","tab":"","label":"종료 처리","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:12:57.894Z","pc":"brex-gram-2","team":"cureca","sid":"mxwvnyvn42zf","t":"click","page":"Change_History","tab":"","label":"종료 처리","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-21T06:13:14.388Z","pc":"brex-gram-2","team":"cureca","sid":"mxwvnyvn42zf","t":"click","page":"Change_History","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
