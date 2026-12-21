@@ -181,7 +181,7 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
   }
 
   let chatAt = Date.now() + 120000, chatBusy = false;
-  let handAt = Date.now() + 20000, agAt = Date.now() + 15000, azAt = Date.now() + 90000, azBusy = false;
+  let handAt = Date.now() + 20000, agAt = Date.now() + 15000, azAt = Date.now() + 90000, azBusy = false, spAt = Date.now() + 120000, spBusy = false;
   setInterval(() => {
     try { wakeCheck(); } catch (e) {}
     if (Date.now() >= staleAt) { staleAt = Date.now() + 60000; try { freeStale(); } catch (e) { errLog('멈춘 진행 중 확인', e); } }
@@ -203,6 +203,16 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
           }
         } catch (e) { errLog('Azure 일정 받기', e); }
         azBusy = false;
+      })();
+    }
+    // 토큰 없는 PC도 시트로 보내기(2026-12-21): 10분마다 팀 공유 일정 사본이 시트에 아직 안 들어갔으면 보낸다(api.azureSharedPush)
+    if (Date.now() >= spAt && !spBusy) {
+      spAt = Date.now() + 10 * 60000; spBusy = true;
+      (async () => {
+        try { const api = require('./api'), core = require('./core');
+          for (const tid of core.teamIds()) { try { await api.azureSharedPush(core.teamCtx(tid)); } catch (e) { errLog('시트로 보내기(' + tid + ')', e); } }
+        } catch (e) { errLog('시트로 보내기', e); }
+        spBusy = false;
       })();
     }
     // 채팅 작업 사용량(2026-11-26): 10분마다 Claude 앱 대화 중 Figma AI Run에 영향을 준 차례만 사용량으로 남긴다(chatusage.js)
