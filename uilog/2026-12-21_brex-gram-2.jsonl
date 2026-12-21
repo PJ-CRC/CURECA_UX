@@ -12,3 +12,6 @@
 {"at":"2026-12-21T06:13:21.448Z","pc":"brex-gram-2","team":"cureca","sid":"mxwvnyvn42zf","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ SH#-MS-얼럿 수정 테스트 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
 {"at":"2026-12-21T06:13:28.156Z","pc":"brex-gram-2","team":"cureca","sid":"mxwvnyvn42zf","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지를 작업 페이지로","key":"pgMk","el":"button","area":"main","to":""}
 {"at":"2026-12-21T06:13:29.097Z","pc":"brex-gram-2","team":"cureca","sid":"mxwvnyvn42zf","t":"click","page":"Figma_Workbench","tab":"","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-21T08:20:56.631Z","pc":"brex-gram-2","team":"cureca","sid":"mxx09juf7l4q","t":"click","page":"Figma_Workbench","tab":"","label":"#UX AI 작업방Protocol Setting_tobe(완료) - 대조완료","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T08:20:56.720Z","pc":"brex-gram-2","team":"cureca","sid":"mxx09juf7l4q","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-21T08:20:57.215Z","pc":"brex-gram-2","team":"cureca","sid":"mxx09juf7l4q","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
