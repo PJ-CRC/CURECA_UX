@@ -87,3 +87,4 @@
 {"at":"2026-12-21T04:08:31.960Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"메시지","key":"","el":"a","area":"main","to":""}
 {"at":"2026-12-21T04:08:42.146Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"이미지 # 빼기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T04:08:49.729Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-21T04:08:49.778Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Account","fromTab":"","via":"nav"}
