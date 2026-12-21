@@ -284,6 +284,7 @@ table.sh td textarea{width:100%;min-width:140px;min-height:30px;padding:4px 6px;
 .mtagsug button.chip{border:0;cursor:pointer;font-family:inherit}
 .mtagsug button.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent,#fff)}
 .matt{margin:6px 0 0;color:var(--ink-2);font-size:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.matt{display:flex;gap:8px;line-height:1.6}.matt .ml{flex:none;color:var(--ink-3)}
 .mcontent h4{margin:20px 0 8px;font-size:15px;font-weight:800}
 .mtext{white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.75}
 .mmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:24px 0 0;font-size:12px;color:var(--ink-3)}
@@ -2325,7 +2326,7 @@ dialog::backdrop{background:var(--scrim)}
         '<div class="mview"><div class="mtop"><h3>' + fmtWhen(m.date) + ' ' + esc(m.title) + '</h3>' +
           (W ?'<button class="btn sm" type="button" data-mcopy title="이 회의록의 제목 · 참석자 · 정리본을 채운 새 회의록을 엽니다(저장해야 만들어짐)">복사본 만들기</button><button class="btn sm" type="button" data-medit>수정</button><button class="btn sm bad" type="button" data-mdel>지우기</button>' : '') + '</div>' +
           (m.mtype || m.tags ? '<p class="mtags">' + (m.mtype ? '<span class="chip mty">' + esc(m.mtype) + '</span>' : '') + tagList(m.tags).map(function(t){ return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</p>' : '') +
-          (m.attendees ? '<p class="matt">참석: ' + esc(String(m.attendees).split(' / ').join(' · ')) + '</p>' : '') +
+          (m.attendees ? '<div class="matt"><span class="ml">참석</span><span>' + String(m.attendees).split(' / ').map(function(x){ return esc(x); }).join('<br>') + '</span></div>' : '')   /* 참석자는 입력한 줄 그대로(2026-12-21) */ +
           // 정리본(본문): 각자 작성한 내용을 [요약 정리]로 Claude가 합쳐 쓴다(직접 [수정]해도 된다)
           '<div class="mcontent"><div class="msec"><h4>정리본</h4>' + sumBar(m, W) + '</div>' + heldQ(mjobs[m.id], W) +
             (m.summary ? '<p class="msum">요약 정리 · ' + esc(String(m.summary).replace('T', ' ').replace(/:\d\d\+\d\d:\d\d/, '')) + '</p>' : '') +

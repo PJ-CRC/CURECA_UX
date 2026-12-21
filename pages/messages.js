@@ -32,15 +32,15 @@
   /* ── 목록 ── */
   function load(){ return who().then(function(){ return j('/api/notices/threads'); }).then(function(d){ S.items = d.items || []; draw(); }).catch(function(e){ $('mRows').innerHTML = '<p class="hint" style="margin:0">' + esc(e.message) + '</p>'; }); }
   function draw(){
-    var all = S.items || [], inb = all.filter(function(x){ return !x.mine; }), outb = all.filter(function(x){ return x.mine; });
+    var all = S.items || [], inb = all.filter(function(x){ return !x.mine; }), outb = all.filter(function(x){ return x.mine || x.replied; });   // 보낸 = 내가 처음 쓴 묶음 + 내가 답장한 묶음(2026-12-21, 메일 보낸편지함처럼)
     var cnt = function(a){ var n = a.filter(function(x){ return x.unread; }).length; return n ? '<span class="n">' + n + '</span>' : ''; };
-    [].forEach.call(document.querySelectorAll('#mList [data-box]'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.box === S.box)); b.innerHTML = (b.dataset.box === 'in' ? '받은 메시지' + cnt(inb) : '보낸 메시지' + cnt(outb)); });
+    [].forEach.call(document.querySelectorAll('#mList [data-box]'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.box === S.box)); b.innerHTML = (b.dataset.box === 'in' ? '받은 메시지' + cnt(inb) : '보낸 메시지' + cnt(outb.filter(function(x){ return x.mine; }))); });
     [].forEach.call(document.querySelectorAll('#mList [data-st]'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.st === S.st)); });
     var rows = (S.box === 'in' ? inb : outb).filter(function(x){ return S.st === 'all' || x.status === S.st; });
     if (!rows.length) { $('mRows').innerHTML = '<p class="hint" style="margin:0">' + (S.st !== 'all' ? '이 상태의 메시지가 없습니다.' : S.box === 'in' ? '받은 메시지가 없습니다. 최근 30일 것만 보입니다.' : '보낸 메시지가 없습니다. [메시지 쓰기]로 같은 팀 사람에게 요청을 보내 보세요.') + '</p>'; $('mPager').innerHTML = ''; return; }
     var pages = Math.max(1, Math.ceil(rows.length / PER)); if (S.page > pages) S.page = pages;
     $('mRows').innerHTML = '<ul class="ml">' + rows.slice((S.page - 1) * PER, S.page * PER).map(function(x){
-      var w = S.box === 'in' ? x.from + (x.toMe ? '' : ' → ' + x.to) : x.to;
+      var w = S.box === 'in' ? x.from + (x.toMe ? '' : ' → ' + x.to) : x.mine ? x.to : x.from + '(답장)';
       var st = ST[x.status], lastBy = x.n ? nm(x.last.from) + ': ' : '';
       return '<li class="' + (x.unread ? 'new' : '') + '" tabindex="0" data-th="' + esc(x.id) + '"><span class="who" title="' + esc(w) + '">' + esc(w) + '</span>' +
         '<span class="sub"><span class="tt">' + esc(x.subj) + '</span>' + (x.n ? '<span class="rc">답장 ' + x.n + '</span>' : '') + '</span>' +
