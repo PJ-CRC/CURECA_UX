@@ -109,3 +109,4 @@
 {"at":"2026-12-21T04:26:41.662Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"원본 열기","key":"","el":"a","area":"main","to":"external"}
 {"at":"2026-12-21T04:26:45.555Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"보낸 시트","key":"","el":"a","area":"main","to":"external"}
 {"at":"2026-12-21T04:27:02.949Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"연결 바꾸기","key":"conn","el":"button","area":"main","to":""}
+{"at":"2026-12-21T04:30:41.290Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"닫기","key":"","el":"button","area":"dialog","to":""}
