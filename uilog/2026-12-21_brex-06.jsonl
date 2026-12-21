@@ -506,3 +506,32 @@
 {"at":"2026-12-21T07:33:25.357Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-21T07:33:25.406Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Figma_Workbench","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
 {"at":"2026-12-21T07:33:28.365Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"STAgora&CURECA 세미나 자료Instrument Ⓛ / Ⓣ _re #×","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T07:33:28.412Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-21T07:33:30.976Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 CURECA 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-21T07:33:38.970Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"UX AI 작업방Inventory_tobe(완료) - 대조완료×","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T07:33:39.015Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-21T07:33:45.413Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-21T07:33:45.645Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Usage_Stats","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-21T07:33:49.044Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Usage_Stats","tab":"","from":"Usage_Stats","fromTab":"","via":"reload"}
+{"at":"2026-12-21T07:34:08.980Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Usage_Stats","tab":"","label":"이번 달","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T07:34:16.818Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Usage_Stats","tab":"","label":"이번 주","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T07:34:19.556Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Usage_Stats","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
+{"at":"2026-12-21T07:34:19.608Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Projects","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
+{"at":"2026-12-21T07:34:22.248Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Projects","tab":"","label":"프로토타입","key":"","el":"a","area":"nav","to":"Prototypes"}
+{"at":"2026-12-21T07:34:22.672Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Prototypes","tab":"","from":"Projects","fromTab":"","via":"nav"}
+{"at":"2026-12-21T07:34:23.920Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Prototypes","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-21T07:34:23.956Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Accounts","tab":"","from":"Prototypes","fromTab":"","via":"nav"}
+{"at":"2026-12-21T07:34:24.762Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Accounts","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-21T07:34:24.800Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Agents","tab":"","from":"Accounts","fromTab":"","via":"nav"}
+{"at":"2026-12-21T07:34:51.709Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Agents","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-21T07:34:51.752Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-21T07:34:54.913Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T07:34:54.917Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-21T07:34:56.029Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"minutes","label":"논의 대상#","key":"tab-decisions","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T07:34:56.031Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"tab","page":"Work","tab":"decisions","from":"Work","fromTab":"minutes","via":"tab"}
+{"at":"2026-12-21T07:34:57.065Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"decisions","label":"작업 기록#","key":"tab-worklogs","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T07:34:57.068Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"tab","page":"Work","tab":"worklogs","from":"Work","fromTab":"decisions","via":"tab"}
+{"at":"2026-12-21T07:34:57.852Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"worklogs","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T07:34:57.855Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"worklogs","via":"tab"}
+{"at":"2026-12-21T07:34:59.093Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"backlog","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T07:34:59.096Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"backlog","via":"tab"}
