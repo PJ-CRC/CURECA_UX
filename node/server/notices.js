@@ -194,7 +194,7 @@ function summarize(t, v) {
   const to = r.to === '*' ? '팀 전체' : r.cc && r.cc.length ? r.cc.join(', ') : r.to;
   const lines = String(last.body || '').split('\n').map((x) => x.trim()).filter(Boolean);
   const lastTxt = (legacy && t.list.length === 1 ? lines.slice(1).join(' ') : lines[0]) || (last.close ? '끝남으로 바꿨습니다.' : last.img && last.img.length ? '(이미지)' : '');
-  return { id: t.id, subj: r.subj || cut(line1(r.body), 60) || '(제목 없음)', from: r.from, fromId: r.fromId || '', to, team: r.team || '', mine: v.isMe(r.fromId, r.from),
+  return { id: t.id, subj: r.subj || cut(line1(r.body), 60) || '(제목 없음)', from: r.from, fromId: r.fromId || '', to, team: r.team || '', mine: v.isMe(r.fromId, r.from), replied: t.list.some((x) => x !== rx && v.isMe(x.m.fromId, x.m.from)),
     toMe: rx.toMe || v.isMe(r.fromId, r.from), due: r.due || '', refs: r.refs || [], status, n: t.list.length - 1, at: last.at, startAt: r.at,
     last: { from: last.from, body: cut(lastTxt, 140), close: !!last.close }, unread: t.list.some((x) => x.unread), ids: [].concat(...t.list.map((x) => x.ids)) };
 }
