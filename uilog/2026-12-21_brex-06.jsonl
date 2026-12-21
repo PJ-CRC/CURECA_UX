@@ -297,3 +297,5 @@
 {"at":"2026-12-21T05:21:34.174Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Prototypes","tab":"","from":"Projects","fromTab":"","via":"nav"}
 {"at":"2026-12-21T05:21:35.923Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Prototypes","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
 {"at":"2026-12-21T05:21:36.482Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Prototypes","fromTab":"","via":"nav"}
+{"at":"2026-12-21T05:30:18.123Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Claude에게 묻기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:30:21.626Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"닫기","key":"","el":"button","area":"dialog","to":""}
