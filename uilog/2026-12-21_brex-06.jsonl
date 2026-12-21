@@ -745,3 +745,18 @@
 {"at":"2026-12-21T08:58:39.098Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"tab","page":"Common_UX_Guide","tab":"spec","from":"Common_UX_Guide","fromTab":"data","via":"tab"}
 {"at":"2026-12-21T08:58:45.844Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"AS IS#","key":"","el":"tab","area":"doc","to":""}
 {"at":"2026-12-21T08:58:47.255Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"To Be#","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-21T08:58:50.652Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"▸dashboard#","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-21T08:58:51.559Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"Dashboard L-IOSLI-DAS반영 대기 #정책 변경 #","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-21T08:58:53.187Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"Dashboard T-IOSTI-DAS반영 대기 #정책 변경 #","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-21T08:58:55.506Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"▸dashboard-all#","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-21T08:58:56.195Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"Dashboard(All) T-IOSTI-ADS반영 대기 #정책 변경 #","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-21T08:58:56.930Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"Edit Display Name Popup T-IOSTI-ADS-P","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-21T08:58:58.347Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"▸dashboard-all#","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-21T08:58:59.142Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"▸dashboard#","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-21T08:59:05.217Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-21T08:59:00.717Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"▸quick-start#","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-21T08:59:01.303Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"Quick Start L-IOSLI-QUK반영 대기 #정책 변경 #","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-21T08:59:02.517Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"▸quick-start#","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-21T08:59:05.274Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Home","tab":"","from":"Common_UX_Guide","fromTab":"spec","via":"nav"}
+{"at":"2026-12-21T08:59:08.323Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"안희수 PC 감시가 멈춰 있습니다#분 전, 최고관리자","key":"","el":"a","area":"main","to":"Account"}
+{"at":"2026-12-21T08:59:09.785Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
