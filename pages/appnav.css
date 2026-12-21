@@ -328,23 +328,19 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .appnav-pop .em{margin:0;padding:16px 14px;font-size:13px;color:var(--nav-ink3)}
 /* 알림 창 메시지(2026-12-03): 위 [메시지 보내기], 쓰는 칸, 받은 메시지 글 전체 · [답장] */
 .appnav-pop .tp{display:flex;justify-content:flex-end;padding:8px 14px 0}
-.appnav-pop .tp button,.appnav-pop .rp,:is(.appnav-pop,.wb-cmp) .cmp .cx{border:1px solid var(--nav-line);background:var(--nav-chip);color:var(--nav-ink2);border-radius:7px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
-.appnav-pop .tp button:hover,.appnav-pop .rp:hover{border-color:var(--nav-accent);color:var(--nav-ink)}
-:is(.appnav-pop,.wb-cmp) .cmp{display:flex;flex-direction:column;gap:8px;margin:8px 14px 4px;padding:10px;border:1px solid var(--nav-line);border-radius:8px;background:var(--nav-chip)}
-:is(.appnav-pop,.wb-cmp) .cmp label{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--nav-ink2)}
-:is(.appnav-pop,.wb-cmp) .cmp select{flex:1;height:30px;border:1px solid var(--nav-line);border-radius:6px;background:var(--nav-bg);color:var(--nav-ink);font:inherit;font-size:13px;padding:0 6px}
-:is(.appnav-pop,.wb-cmp) .cmp textarea{resize:vertical;min-height:60px;border:1px solid var(--nav-line);border-radius:6px;background:var(--nav-bg);color:var(--nav-ink);font:inherit;font-size:13px;line-height:1.5;padding:6px 8px}
+/* 위 [메시지 쓰기] · 아래 [받은 메시지 모두 보기] [알림 내역](2026-12-21: 메시지 쓰기 · 답장은 설정 › 메시지에서) */
+.appnav-pop .pbtn{border:1px solid var(--nav-line);background:var(--nav-chip);color:var(--nav-ink2);border-radius:7px;padding:3px 10px;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.appnav-pop .pbtn:hover{border-color:var(--nav-accent);color:var(--nav-ink)}
+.appnav-pop .pbtn:focus-visible{outline:2px solid var(--nav-accent);outline-offset:2px}
+.appnav-pop .pf{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;border-top:1px solid var(--nav-line)}
+/* 메시지 묶음 한 줄(2026-12-21): 「메시지 · 답장」 + 제목 + 보낸 사람 · 첫 줄 */
+.appnav-pop .it.msg2 .k{display:block;font-size:11.5px;font-weight:700;color:var(--nav-accent)}
+.appnav-pop .rp{border:1px solid var(--nav-line);background:var(--nav-chip);color:var(--nav-ink2);border-radius:7px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.appnav-pop .rp:hover{border-color:var(--nav-accent);color:var(--nav-ink)}
 /* 메시지 이미지(2026-12-21): 붙여 넣은 그림(보내기 전) · 받은 메시지의 그림 */
-:is(.appnav-pop,.wb-cmp) .cmp .cimg{display:flex;flex-wrap:wrap;gap:6px}
-:is(.appnav-pop,.wb-cmp) .cmp .ci{position:relative;display:block}
-:is(.appnav-pop,.wb-cmp) .cmp .ci img{display:block;height:64px;max-width:120px;object-fit:cover;border:1px solid var(--nav-line);border-radius:6px}
-:is(.appnav-pop,.wb-cmp) .cmp .ci button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;padding:0;border:1px solid var(--nav-line);border-radius:999px;background:var(--nav-bg);color:var(--nav-ink);font-size:13px;line-height:1;cursor:pointer}
-:is(.appnav-pop,.wb-cmp) .cmp .ci button:focus-visible,.mimg a:focus-visible{outline:2px solid var(--nav-accent);outline-offset:2px}
+.mimg a:focus-visible{outline:2px solid var(--nav-accent);outline-offset:2px}
 .mimg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
 .mimg img{display:block;height:72px;max-width:160px;object-fit:cover;border:1px solid var(--nav-line, var(--line));border-radius:6px;background:var(--surface-2)}
-:is(.appnav-pop,.wb-cmp) .cmp .cb{display:flex;align-items:center;gap:6px}
-:is(.appnav-pop,.wb-cmp) .cmp .msg{flex:1;font-size:12px;color:var(--nav-ink3)}
-:is(.appnav-pop,.wb-cmp) .cmp .cs{border:1px solid var(--nav-accent);background:var(--nav-accent);color:var(--on-accent);border-radius:7px;padding:3px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .appnav-pop .it.msg{cursor:default}
 .appnav-pop .it.msg .b{display:block;margin-top:3px;font-size:12.5px;line-height:1.5;color:var(--nav-ink2);white-space:pre-wrap;word-break:break-word}
 .appnav-pop .it.msg .s{white-space:normal}
@@ -354,10 +350,8 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 /* 페이지 CSS가 위쪽 메뉴 · 알림 창에 새지 않게(2026-12-03): 내 정보 등 페이지의 전역 label · select · textarea 규칙이
    팀 라벨(「팀」이 위로 뜸)과 메시지 쓰는 칸에 걸렸다. 표시(display)는 화면 폭 규칙(.lb 숨김)이 정하므로 건드리지 않는다 */
 .appnav .appnav-team .lb{flex-direction:row;position:static;margin:0;padding:0;max-width:none;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit;cursor:default}
-.appnav-pop label,:is(.appnav-pop,.wb-cmp) .cmp label{flex-direction:row;position:static;margin:0;padding:0;max-width:none;min-height:0;font-weight:400;line-height:1.4;cursor:default}
+.appnav-pop label{flex-direction:row;position:static;margin:0;padding:0;max-width:none;min-height:0;font-weight:400;line-height:1.4;cursor:default}
 .appnav-pop select,.appnav-pop textarea,.appnav-pop button{margin:0;max-width:none;box-shadow:none;letter-spacing:normal}
-:is(.appnav-pop,.wb-cmp) .cmp select{width:auto;min-width:0}
-:is(.appnav-pop,.wb-cmp) .cmp textarea{width:100%;height:auto;box-sizing:border-box}
 /* 질문 카드(2026-12-03, mdview.js WBMD.card): 고를 질문이 있는 답변 = 요약 → 「답해 주실 것」 카드 → 나머지 · 규칙 점검은 접음 */
 .md .qcard{margin:12px 0 4px;padding:12px 14px 14px;border:2px solid color-mix(in srgb,var(--warn) 55%,transparent);border-radius:12px;background:var(--surface)}
 .md .qcard>.qcard-h{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--warn)}
@@ -399,18 +393,6 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 .md details.nrest.ntail>summary{font-weight:500;color:var(--ink-3)}
 .md ul.qopt .qwhy{color:var(--ok)}
 .md .qcard ul.qopt .qwhy{display:block;margin-top:2px}
-/* 메시지 받는 사람 여러 명(2026-12-07): 드롭다운을 열어 체크 */
-:is(.appnav-pop,.wb-cmp) .cmp .tor{display:flex;align-items:center;gap:8px}
-:is(.appnav-pop,.wb-cmp) .cmp .tol{flex:none;font-size:12.5px;color:var(--nav-ink2)}
-:is(.appnav-pop,.wb-cmp) .cmp .to{position:relative;flex:1;min-width:0}
-:is(.appnav-pop,.wb-cmp) .cmp .tob{display:flex;align-items:center;width:100%;height:30px;border:1px solid var(--nav-line);border-radius:6px;background:var(--nav-bg);color:var(--nav-ink);font:inherit;font-size:13px;padding:0 28px 0 8px;text-align:left;cursor:pointer;position:relative}
-:is(.appnav-pop,.wb-cmp) .cmp .tob span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-:is(.appnav-pop,.wb-cmp) .cmp .tob::after{content:'';position:absolute;right:10px;top:50%;width:6px;height:6px;border:solid var(--nav-ink2);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg)}
-:is(.appnav-pop,.wb-cmp) .cmp .tod{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);max-height:240px;overflow:auto;padding:4px 0;border:1px solid var(--nav-line);border-radius:8px;background:var(--nav-bg);box-shadow:0 6px 18px var(--sh-2)}
-:is(.appnav-pop,.wb-cmp) .cmp .tod label{display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:13px;color:var(--nav-ink);cursor:pointer}
-:is(.appnav-pop,.wb-cmp) .cmp .tod label:hover{background:var(--nav-chip)}
-:is(.appnav-pop,.wb-cmp) .cmp .tod label:first-child{border-bottom:1px solid var(--nav-line);margin-bottom:2px}
-:is(.appnav-pop,.wb-cmp) .cmp .tod input{margin:0;width:15px;height:15px;accent-color:var(--nav-accent)}
 /* 새 메시지 토스트(2026-12-07): 화면 가운데 2초 */
 .wb-msgtoast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483000;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:min(360px,calc(100% - 40px));max-width:min(520px,calc(100% - 40px));padding:28px 44px;border-radius:18px;background:var(--tip-bg);color:var(--tip-ink);box-shadow:0 12px 32px var(--sh-3);cursor:pointer;text-align:center}
 .wb-msgtoast b{font-size:18px;font-weight:700}
@@ -438,12 +420,6 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
   .set-side{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
   .set-side a{height:34px}
 }
-/* 설정 › 메시지: 알림 창의 메시지 쓰기 칸을 그대로 쓴다(appnav.js WB_COMPOSE) */
-.wb-cmp{--nav-bg:var(--surface);--nav-line:var(--line);--nav-ink:var(--ink);--nav-ink2:var(--ink-2);--nav-ink3:var(--ink-3);--nav-chip:var(--surface-2);--nav-accent:var(--accent)}
-.wb-cmp .cmp{margin:0;padding:14px;gap:10px}
-.wb-cmp .cmp textarea{min-height:96px;font-size:14px}
-.wb-cmp .cmp .cx{display:none}
-.wb-cmp .cmp .cs{padding:6px 16px;font-size:13px}
 
 /* ── Claude 채팅(2026-12-17, appnav.js 끝) ── */
 .cl-fab{position:fixed;right:40px;bottom:40px;z-index:900;width:68px;height:68px;border-radius:50%;border:0;color:var(--on-fill);cursor:pointer;display:grid;place-items:center;transition:transform .18s,box-shadow .18s;
