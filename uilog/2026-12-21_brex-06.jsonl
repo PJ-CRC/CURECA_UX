@@ -349,3 +349,6 @@
 {"at":"2026-12-21T06:01:18.929Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Usage_Stats","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
 {"at":"2026-12-21T06:01:18.968Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Change_History","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
 {"at":"2026-12-21T06:01:21.164Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Change_History","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-21T06:01:21.211Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Figma_Workbench","tab":"","from":"Change_History","fromTab":"","via":"nav"}
+{"at":"2026-12-21T06:01:29.084Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-21T06:01:29.158Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
