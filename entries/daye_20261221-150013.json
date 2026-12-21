@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-150013",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T15:00:13+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-01-02 (SA 공통 구조안)",
+  "nodeId": "7043:15305",
+  "type": "",
+  "text": "TI-STA-01-02 SA 공통 구조안 새로 그림",
+  "note": "TI-STA-01-02 원본 아래에 SA 공통 구조안(Test Count 표 보기)을 그림. 지표 탭 왼쪽 최상단, Chart / Table 왼쪽 위, Export 같은 줄 오른쪽, 카드 오른쪽 합계 칸, 오른쪽 패널 Date Range 기간 칸 하나 · Legend 체크박스 목록. 기존 화면은 그대로, 디스크립션은 아직 없음.",
+  "shot": "shots/daye_20261221-150013.jpg"
+}
