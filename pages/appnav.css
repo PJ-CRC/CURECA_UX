@@ -334,6 +334,14 @@ a.btn:not(.primary):not(.bad){color:var(--ink)}
 :is(.appnav-pop,.wb-cmp) .cmp label{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--nav-ink2)}
 :is(.appnav-pop,.wb-cmp) .cmp select{flex:1;height:30px;border:1px solid var(--nav-line);border-radius:6px;background:var(--nav-bg);color:var(--nav-ink);font:inherit;font-size:13px;padding:0 6px}
 :is(.appnav-pop,.wb-cmp) .cmp textarea{resize:vertical;min-height:60px;border:1px solid var(--nav-line);border-radius:6px;background:var(--nav-bg);color:var(--nav-ink);font:inherit;font-size:13px;line-height:1.5;padding:6px 8px}
+/* 메시지 이미지(2026-12-21): 붙여 넣은 그림(보내기 전) · 받은 메시지의 그림 */
+:is(.appnav-pop,.wb-cmp) .cmp .cimg{display:flex;flex-wrap:wrap;gap:6px}
+:is(.appnav-pop,.wb-cmp) .cmp .ci{position:relative;display:block}
+:is(.appnav-pop,.wb-cmp) .cmp .ci img{display:block;height:64px;max-width:120px;object-fit:cover;border:1px solid var(--nav-line);border-radius:6px}
+:is(.appnav-pop,.wb-cmp) .cmp .ci button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;padding:0;border:1px solid var(--nav-line);border-radius:999px;background:var(--nav-bg);color:var(--nav-ink);font-size:13px;line-height:1;cursor:pointer}
+:is(.appnav-pop,.wb-cmp) .cmp .ci button:focus-visible,.mimg a:focus-visible{outline:2px solid var(--nav-accent);outline-offset:2px}
+.mimg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.mimg img{display:block;height:72px;max-width:160px;object-fit:cover;border:1px solid var(--nav-line, var(--line));border-radius:6px;background:var(--surface-2)}
 :is(.appnav-pop,.wb-cmp) .cmp .cb{display:flex;align-items:center;gap:6px}
 :is(.appnav-pop,.wb-cmp) .cmp .msg{flex:1;font-size:12px;color:var(--nav-ink3)}
 :is(.appnav-pop,.wb-cmp) .cmp .cs{border:1px solid var(--nav-accent);background:var(--nav-accent);color:var(--on-accent);border-radius:7px;padding:3px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}

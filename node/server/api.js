@@ -357,6 +357,10 @@ on('GET', '/api/minutes', ({ T }) => {
 });
 
 // ── 일정 연결(Sheet-Conf) — 비밀값(token · 웹 앱 주소)은 내보내지 않는다. Azure 토큰은 이 PC에 있는지만 ──
+on('GET', '/api/sheet/push-body', ({ req, q, T }) => {
+  if (!core.canWrite(req, ['plan'])) return { due: false, reason: 'perm' };
+  return pushForBrowser(T, q.get('force') === '1');
+});
 on('GET', '/api/sheet', ({ req, T }) => {
   const cf = core.readJson(T.sheetConf) || {};
   const prov = cf.provider === 'azure' ? 'azure' : 'google';
@@ -365,7 +369,9 @@ on('GET', '/api/sheet', ({ req, T }) => {
   return { provider: prov, azure: cf.azure === undefined ? null : cf.azure, azurePat: !!String(pat[T.team] || ''), azureShared: sh && sh.data ? { at: sh.at, pc: sh.pc, by: sh.by } : null,
     configured: prov === 'azure' ? !!(cf.azure && cf.azure.org && cf.azure.project) : !!(cf.webapp && cf.token),
     sheetUrl: String(cf.sheetUrl || ''), wbsGid: String(cf.wbsGid || ''), minutes: String(cf.minutes || ''), cols: cf.cols === undefined ? null : cf.cols,
-    by: String(cf.by || ''), at: String(cf.at || ''), canWrite: core.canWrite(req, ['plan']) };
+    by: String(cf.by || ''), at: String(cf.at || ''), canWrite: core.canWrite(req, ['plan']),
+    // 시트로 보내기(2026-12-21): 비밀값은 내보내지 않고 넣었는지만. last = 이 PC가 마지막으로 보낸 결과
+    push: cf.push ? { sheetUrl: String(cf.push.sheetUrl || ''), gid: String(cf.push.gid || ''), webapp: String(cf.push.webapp || ''), token: !!cf.push.token, last: (core.readJson(pushState()) || {})[T.team] || null } : null };
 });
 
 // ── UX 문서(Read-Guides · Applied-Docs · Fill-Applied · Apply-Keys) ──
@@ -1018,6 +1024,11 @@ on('POST', '/api/answers', async ({ res, body, sendJson }) => {
 });
 // 알림(2026-12-03, notices.js): 이 PC 로그인 사용자에게 온 것 · 읽음 표시
 on('GET', '/api/notices', () => require('./notices').mine());
+// 메시지 이미지(2026-12-21): 받은 사람 · 보낸 사람만
+on('GET', '/api/notices/img', ({ q, res, send, sendJson }) => {
+  const p = require('./notices').imgFile(q.get('f')); if (!p) return sendJson(res, 404, { error: '이미지를 찾지 못했습니다.' });
+  const ext = path.extname(p).slice(1); send(res, 200, ext === 'jpg' ? 'image/jpeg' : 'image/' + ext, fs.readFileSync(p));
+});
 on('POST', '/api/notices', async ({ res, body, sendJson }) => {
   const b = (await body()) || {};
   if (b.action === 'read') return { ok: true, read: require('./notices').markRead(b.ids) };
@@ -1355,7 +1366,7 @@ async function azureWbs(T, cx) {
   }
   // 거르기(2026-11-24): 버전(최신부터) · Part 목록과 그 열 — 일정 탭의 버전 · Part 선택
   const vers = reps.map((x) => x.ver).filter((x) => x && lines.some((l) => l.ver === x));
-  return { name: String(rf['System.Title'] || '') + (sprint ? ' (' + sprint + ')' : '') + (vers.length > 1 ? ' 외 ' + (vers.length - 1) + '주' : ''), values, bg, dv, fw, fc, mg, ln, fzc: 9, kids, at: Date.now(), readonly: true, azure: true, wbs: true,   // kids: 접는 세부 줄 [{row: 작업명 줄, key, rows: [세부 줄]}]
+  return { name: String(rf['System.Title'] || '') + (sprint ? ' (' + sprint + ')' : '') + (vers.length > 1 ? ' 외 ' + (vers.length - 1) + '주' : ''), values, bg, dv, fw, fc, mg, ln, fzc: G0, kids,   /* 고정 열: 상태까지(2026-12-21 STAgora 요청 - 날짜부터 가로 스크롤, 예전 담당자까지) */ at: Date.now(), readonly: true, azure: true, wbs: true,   // kids: 접는 세부 줄 [{row: 작업명 줄, key, rows: [세부 줄]}]
     pick: { stateColors, ver: { col: VC, list: vers }, part: { col: 0, list: parts, colors: PCOL },
       // 간트 날짜(2026-11-24): 버전을 고르면 그 버전 줄의 시작일 ~ 완료일 밖 날짜 열을 숨긴다 — 날짜 열 시작 · 날짜들 · 시작일/완료일 열
       gantt: { col: G0, days: days.map(ymd), s: L.indexOf('시작일'), e: L.indexOf('완료일') } },
@@ -1485,9 +1496,105 @@ on('POST', '/api/azure/wiki', async ({ req, body, T }) => {
 //  토큰이 없는 PC는 그 사본을 보기 전용으로 본다 — 토큰은 공유하지 않는다. 내용이 바뀌었거나 1시간이 지났을 때만 써서 이력 동기화를 늘리지 않는다
 const azShared = (T) => path.join(path.dirname(T.sheetConf), 'azure_shared.json');
 const hasAzPat = (T) => !!String((core.readJson(path.join(C.setupDir, 'azure_pat.json')) || {})[T.team] || '');
+/* ── 일정을 구글 시트로 보내기(2026-12-21, STAgora 「AI Run의 일정을 시트로 보내」) ──
+   DevOps로 연결된 팀이 팀 설정 push {sheetUrl, gid, webapp, token}을 넣으면, 화면 일정표(작업명 줄 + 접는 Task 줄)를 그 시트 탭에 통째로 쓴다
+   (그 시트에 tools/google-sheet-bridge.gs를 깔아 둔 웹 앱의 put). [시트로 보내기] 또는 이 PC가 DevOps 일정을 새로 받을 때(10분에 한 번까지, 바뀌었거나 1시간 지났을 때) */
+const pushState = () => path.join(C.setupDir, 'sheet_push.json');
+function pushPayload(d) {
+  /* 머리말 4줄(2026-12-21): 해(2026년) · 달(9월) · 날짜 · 요일. 화면 데이터는 3줄(달 칸에 「2026년 9월」)이라 해 줄을 맨 위에 넣고 아래를 한 줄씩 내린다 */
+  const V0 = core.arr(d.values), G0 = Number(d.fzc) || 0, L = V0[0] || [], C = L.length, H = 4, sh = (r) => r + 1;
+  const yr = [], mo = [];
+  L.forEach((h, j) => { const m = j >= G0 ? /^(\d{4})년\s*(.*)$/.exec(String(h || '')) : null; yr[j] = j < G0 ? h : (m ? m[1] + '년' : ''); mo[j] = j < G0 ? '' : (m ? m[2] : String(h || '')); });
+  for (let j = G0, last = ''; j < C; j++) { if (yr[j] && yr[j] === last) yr[j] = ''; else if (yr[j]) last = yr[j]; }   // 해는 바뀌는 첫 칸에만
+  const V = [yr, mo].concat(V0.slice(1)), R = V.length;
+  const XS = L.indexOf('상태'), IDC = L.indexOf('ID'), SC = Object.assign({}, (d.pick && d.pick.stateColors) || {});
+  Object.keys(SC).forEach((k) => { if (/^resolved$/i.test(k)) SC[k] = '#626262'; });
+  const rowOf = (old, i) => (i === 0 ? [] : (core.arr(old)[i - 1] || []).slice());   // 새 줄 i ← 예전 줄 i-1 (0은 새 해 줄)
+  const sub = new Set(); const groups = core.arr(d.kids).map((k) => { const rs = core.arr(k.rows).map(sh).sort((a, b) => a - b); rs.forEach((r) => sub.add(r)); return rs.length ? [rs[0], rs.length] : null; }).filter(Boolean);
+  const link = {}; core.arr(d.ln).forEach((x) => { if (x[1] === IDC && /^https:\/\//.test(String(x[2]))) link[sh(x[0])] = String(x[2]); });
+  const esc = (v) => { const s = v == null ? '' : String(v); return /^[=+\-@]/.test(s) ? "'" + s : s; };
+  const values = V.map((r, i) => core.arr(r).map((v, j) => (j === IDC && link[i] && /^\d+$/.test(String(v)) ? '=HYPERLINK("' + link[i].replace(/"/g, '') + '","' + v + '")' : esc(v))));
+  const bg = V.map((r, i) => { const b = i < H ? [] : rowOf(d.bg, i); if (sub.has(i)) for (let j = 1; j < C; j++) if (!b[j]) b[j] = '#e7e7e7'; return b; });   // Task 줄은 화면처럼 날짜 칸까지 회색(일정 막대 색은 그대로)
+  const fc = V.map((r, i) => { const c = i < H ? [] : rowOf(d.fc, i); if (i >= H && XS >= 0 && SC[r[XS]]) c[XS] = SC[r[XS]]; return c; });
+  const fw = V.map((r, i) => (i < H ? [] : rowOf(d.fw, i).map((x) => (x ? 1 : 0))));
+  const W = { 'Part': 84, 'ID': 64, '메뉴(User Story)': 280, '작업명': 340, '버전': 64, '시작일': 96, '완료일': 96, '시간(예상 → 실적)': 112, '담당자': 88, '상태': 124 }, widths = {};
+  L.forEach((h, j) => { widths[j] = j < G0 ? (W[h] || 90) : 40; });   // 화면 칸 너비(Work.html SCW · 날짜 40)
+  /* 화면 일정표 모양: 머리말 #f6f6f7 · 글자 #3a3c41 굵게 · 칸 이름은 4줄을 합쳐 가운데, 해 · 달은 그만큼 합쳐 왼쪽, 날짜 · 요일 가운데.
+     내용은 메뉴 · 작업명만 왼쪽, 나머지 가운데(2026-12-21 요청). 칸 선(고정 #e3e4e8 · 날짜 #e6e6e7), Part 묶음 끝 줄 아래 #a3a6ab,
+     글자 #1c1d1f, 상태는 그 색 굵게, 내용은 줄바꿈, 머리말 줄 높이 26px, 시트 눈금선 숨김 */
+  const mg = core.arr(d.mg).filter((m) => m[0] >= 3).map((m) => [sh(m[0]), m[1], m[2], m[3]]);
+  /* 버전 고르기(2026-12-21): 칸 이름은 화면처럼 맨 아래 머리 줄에(위 3줄은 한 덩어리로 합친 빈 칸). 「버전」 칸 이름이 드롭다운이라
+     고르면 시트 스크립트(onEdit)가 바로 맞춘다(시트 기본 필터는 바꿔도 스크립트가 알 수 없어 쓰지 않음).
+     필터로 버전을 거르면 시트 스크립트가 1분 안에 그 버전 일정(시작일 ~ 완료일)이 없는 달 열을 숨긴다(필터를 바꿔도 스크립트가 바로 실행되지 않음) */
+  const VC = L.indexOf('버전'), PG = (d.pick && d.pick.gantt) || null, PV = (d.pick && d.pick.ver) || null;
+  for (let j = 0; j < G0; j++) { values[H - 1][j] = values[0][j]; values[0][j] = ''; }
+  mg.push([0, 0, H - 1, G0]);
+  if (VC >= 0) for (let i = H; i < R; i++) { const v = String(values[i][VC] || ''); if (/^[\d.]+$/.test(v)) values[i][VC] = "'" + v; }   // 버전은 글자로(12.10이 숫자 12.1이 되지 않게)
+  [0, 1].forEach((i) => { for (let j = G0; j < C;) { let k = j + 1; while (k < C && !String(V[i][k] || '')) k++; if (k - j > 1 && V[i][j]) mg.push([i, j, 1, k - j]); j = k; } });
+  for (let i = 0; i < H; i++) for (let j = 0; j < C; j++) { bg[i][j] = '#f6f6f7'; fc[i][j] = i < 2 && j >= G0 ? '#1c1d1f' : '#3a3c41'; fw[i][j] = 1; }
+  for (let i = H; i < R; i++) for (let j = 0; j < C; j++) if (!fc[i][j]) fc[i][j] = '#1c1d1f';
+  if (XS >= 0) for (let i = H; i < R; i++) if (SC[V[i][XS]]) fw[i][XS] = 1;
+  const LEFT = new Set(['메뉴(User Story)', '작업명']), fmt = [];   // 내용은 메뉴 · 작업명만 왼쪽, 나머지 가운데(2026-12-21 요청)
+  fmt.push({ r: 0, c: 0, nr: R, nc: C, ha: 'center', va: 'middle', border: { color: '#e6e6e7' } });
+  fmt.push({ r: 0, c: 0, nr: R, nc: G0, border: { color: '#e3e4e8' } });
+  fmt.push({ r: 0, c: 0, nr: H, nc: C, border: { color: '#e3e4e8' } });
+  fmt.push({ r: 0, c: G0, nr: 2, nc: C - G0, ha: 'left' });
+  L.forEach((h, j) => { if (LEFT.has(h)) fmt.push({ r: H, c: j, nr: R - H, nc: 1, ha: 'left' }); });
+  fmt.push({ r: H, c: 0, nr: R - H, nc: G0, wrap: true });   // 줄바꿈: 칸 너비를 넘는 글은 줄을 바꾸고 줄 높이는 시트가 맞춤(내용 줄 높이는 고정하지 않음)
+  core.arr(d.mg).forEach((m) => { if (m[1] === 0 && m[0] >= 3) fmt.push({ r: sh(m[0]) + m[2] - 1, c: 0, nr: 1, nc: C, border: { bottom: true, color: '#a3a6ab', style: 'SOLID_MEDIUM' } }); });
+  // 버전 사이 선(2026-12-21, 화면 「버전 전체」의 진한 겹선처럼): 새 버전 첫 줄 위에 - 아래쪽 Task 줄이 접혀도 보이게 위 선으로(Part 선보다 뒤라 덮음)
+  { const vc = L.indexOf('버전'); if (vc >= 0) for (let i = H + 1; i < R; i++) { const a0 = String(V[i - 1][vc] || ''), b0 = String(V[i][vc] || ''); if (a0 && b0 && a0 !== b0) fmt.push({ r: i, c: 0, nr: 1, nc: C, border: { top: true, color: '#1c1d1f', style: 'DOUBLE' } }); } }
+  fmt.push({ r: H - 1, c: 0, nr: 1, nc: C, border: { bottom: true, color: '#c9cbd1' } });
+  // 달 사이 굵은 검정 선(2026-12-21): 달이 바뀌는 날짜 열 왼쪽(첫 달 앞 고정 칸 경계는 빼고), 머리말 달 줄부터 끝까지
+  if (PG && PG.days) PG.days.forEach((dd, k) => { if (k > 0 && String(dd).slice(0, 7) !== String(PG.days[k - 1]).slice(0, 7)) fmt.push({ r: 1, c: PG.col + k, nr: R - 1, nc: 1, border: { left: true, color: '#000000', style: 'SOLID_MEDIUM' } }); });
+  // 작업명 펼치기(2026-12-21): Task 줄이 있는 작업명은 앞에 ▸(펼치면 ▾) - 시트에서 그 칸을 누르면 스크립트(onSelectionChange)가 펼치고 접는다
+  const TC = L.indexOf('작업명'), kids = [];
+  core.arr(d.kids).forEach((k) => { const rs = core.arr(k.rows).map(sh).sort((a, b) => a - b); if (!rs.length || TC < 0) return; const pr = sh(k.row); kids.push([pr, rs[0], rs.length]); values[pr][TC] = '▸ ' + String(values[pr][TC] || '').replace(/^[▸▾]\s*/, ''); });
+  // 달 열 묶음: 달마다 [첫 열, 열 수, 'yyyy-MM'] - 시트에서 [−] / [+]로 접고 펼침, 버전을 고르면 그 버전 일정이 없는 달은 접힘
+  const months = []; if (PG && PG.days) PG.days.forEach((dd, k) => { const ym = String(dd).slice(0, 7), lm = months[months.length - 1]; if (lm && lm[2] === ym) lm[1]++; else months.push([PG.col + k, 1, ym]); });
+  const ctl = VC >= 0 && PG && PG.days ? { r: H - 1, c: VC, all: '버전', list: core.arr(PV && PV.list), s: PG.s, e: PG.e, from: H, t: TC, kids, months } : null;
+  // 묶음은 달의 둘째 날부터(시트는 맞붙은 열 묶음을 하나로 합친다). 접으면 첫날 열 하나만 남는다(화면의 접은 달 선처럼)
+  return { ctl, colGroups: months.filter((m) => m[1] > 1).map((m) => [m[0] + 1, m[1] - 1]), values, bg, fc, fw, mg, groups, fzr: H, fzc: G0, widths, fmt, rowH: [[0, H, 26]], autoRows: [[H, R - H]], grid: false };
+}
+async function azurePush(T, d, force) {
+  const cf = core.readJson(T.sheetConf) || {}, p = cf.push || {};
+  if (!p.webapp || !p.token || !p.gid) { if (force) throw new Error('시트로 보내기가 아직 설정되지 않았습니다. [연결 바꾸기]에서 보낼 시트 · 웹 앱 주소 · 비밀값을 넣어 주세요.'); return null; }
+  if (!d || !d.values) { const ck = path.join(T.sheetCache, 'azure.json'); d = core.readJson(ck) || ((core.readJson(azShared(T)) || {}).data); }
+  if (!d || !d.values) throw new Error('보낼 일정이 아직 없습니다. 일정 탭을 한 번 열어 DevOps 일정을 받아 주세요.');
+  const st = core.readJson(pushState()) || {}, me = st[T.team] || {}, body = pushPayload(d), sig = require('crypto').createHash('sha1').update(JSON.stringify(body)).digest('hex');
+  if (!force && me.wall && Date.now() - me.wall < 86400000) return null;   // 회사 계정만 여는 웹 앱: 서버는 못 보냄 - 일정 탭을 연 브라우저가 보낸다(pushForBrowser)
+  if (!force && (Date.now() - (me.tryAt || 0) < 600000 || (me.sig === sig && Date.now() - (me.at || 0) < 3600000))) return null;
+  me.tryAt = Date.now(); st[T.team] = me; core.writeJson(pushState(), st);
+  let r; try { r = await fetch(String(p.webapp), { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify(Object.assign({ token: String(p.token), action: 'put', gid: String(p.gid) }, body)), redirect: 'follow', signal: AbortSignal.timeout(90000) }); }
+  catch (e) { me.error = '구글 시트에 닿지 못했습니다: ' + e.message; core.writeJson(pushState(), st); throw new Error(me.error); }
+  const t = await r.text(); let o = null; try { o = JSON.parse(t); } catch (e) {}
+  // 구글 로그인 화면(401 · HTML): 웹 앱 액세스가 회사 계정만이면 서버는 로그인 없이 부르므로 막힌다
+  if (!o && (r.status === 401 || r.status === 403 || /^\s*</.test(t))) { me.wall = Date.now(); me.error = '시트 웹 앱이 구글 로그인을 요구합니다. Apps Script [배포] › 배포 관리 › 수정에서 액세스 권한을 「모든 사용자」로 바꿔 주세요(비밀값 TOKEN이 맞는 요청만 받습니다).'; core.writeJson(pushState(), st); throw new Error(me.error); }
+  if (!o || o.error || !o.ok) { me.error = (o && o.error) || ('시트 웹 앱이 알 수 없는 답을 했습니다(웹 앱 주소 · 배포 「모든 사용자」를 확인): ' + t.slice(0, 120).replace(/\s+/g, ' ')); core.writeJson(pushState(), st); throw new Error(me.error); }
+  Object.assign(me, { wall: 0, at: Date.now(), sig, error: '', rows: o.rows, by: core.meName() || C.pcName }); core.writeJson(pushState(), st);
+  return { ok: true, rows: o.rows, cols: o.cols, name: o.name, at: me.at };
+}
+/* 브라우저가 보내기(2026-12-21): 웹 앱이 회사 계정만 열려 있으면(서버는 구글 로그인 불가) 일정 탭을 연 브라우저가
+   그 사람의 구글 로그인으로 보낸다. 보낼 표 · 주소 · 비밀값을 「일정/작업 · 쓰기」 권한이 있는 화면에만 준다.
+   due: 10분에 한 번까지, 바뀌었거나 1시간 지났을 때(force면 늘). 결과는 브라우저가 읽을 수 없어 「보냄(확인 안 됨)」으로 남긴다 */
+function pushForBrowser(T, force) {
+  const cf = core.readJson(T.sheetConf) || {}, p = cf.push || {};
+  if (!p.webapp || !p.token || !p.gid) return { due: false, reason: 'off' };
+  const d = core.readJson(path.join(T.sheetCache, 'azure.json')) || ((core.readJson(azShared(T)) || {}).data);
+  if (!d || !d.values) return { due: false, reason: 'nodata' };
+  const me = (core.readJson(pushState()) || {})[T.team] || {}, body = pushPayload(d), sig = require('crypto').createHash('sha1').update(JSON.stringify(body)).digest('hex');
+  const due = !!force || (!!me.wall && Date.now() - (me.bAt || 0) >= 600000 && (me.bSig !== sig || Date.now() - (me.bAt || 0) >= 3600000));
+  return due ? { due: true, webapp: String(p.webapp), body: Object.assign({ token: String(p.token), action: 'put', gid: String(p.gid) }, body), sig, rows: body.values.length } : { due: false, reason: me.wall ? 'recent' : 'server' };
+}
+function pushedByBrowser(T, sig) {
+  const st = core.readJson(pushState()) || {}, me = st[T.team] || {};
+  Object.assign(me, { bAt: Date.now(), bSig: String(sig || ''), bBy: core.meName() || C.pcName }); st[T.team] = me; core.writeJson(pushState(), st);
+  return { ok: true, at: me.bAt };
+}
 async function azureRefresh(T) {
   const d = await azureItems(T), txt = JSON.stringify(d);
   if (C.readonly) return d;
+  azurePush(T, d, false).catch(() => {});   // 시트로 보내기가 설정돼 있으면 뒤에서(실패는 [연결 바꾸기]에 보임)
   const ck = path.join(T.sheetCache, 'azure.json'); fs.mkdirSync(path.dirname(ck), { recursive: true }); fs.writeFileSync(ck, txt, 'utf8');
   try {
     const f = azShared(T), old = core.readJson(f) || {}, key = (x) => JSON.stringify(Object.assign({}, x, { at: 0 }));
@@ -1535,7 +1642,7 @@ on('GET', '/api/sheet/data', async ({ q, T, res, send, sendJson }) => {
 });
 
 // 쓰기 API(2단계)
-const helpers = { projSum, teamSchedule, pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key) => require('./keys').showTab(key), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, docPathsOk, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, sheetCheck, isStageDoc, specDoc, specFiles, pendingPaths, readPendingTable, screenHead, readWorkLog, firstPath, setupEnv: () => { envCache = null; return setupEnv(); } };
+const helpers = { azurePush, pushedByBrowser, projSum, teamSchedule, pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key) => require('./keys').showTab(key), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, docPathsOk, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, sheetCheck, isStageDoc, specDoc, specFiles, pendingPaths, readPendingTable, screenHead, readWorkLog, firstPath, setupEnv: () => { envCache = null; return setupEnv(); } };
 require('./figma')(on, helpers);   // Figma 토큰(REST API) — 캡처. writes.js가 요청 완료 때 helpers.figmaAfterDone을 부른다
 require('./writes')(on, helpers);
 require('./assist')(on, helpers);   // Claude 채팅(2026-12-17)

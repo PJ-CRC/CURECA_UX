@@ -67,6 +67,12 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
 .nt .k{flex:none;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-3)}
 .nt li.new .k.nw{background:var(--accent);color:var(--on-accent)}
 .nt .b{grid-column:1;white-space:pre-wrap;word-break:break-word;font-size:13.5px;line-height:1.55;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* 긴 본문(2026-12-21 사용자 「내용이 짤리네」): 3줄 넘으면 [더 보기]로 펼친다 */
+.nt li.open .b{display:block;-webkit-line-clamp:unset;overflow:visible}
+.nt-more{grid-column:1;justify-self:start;padding:0;border:0;background:none;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer}
+.nt-more:hover{text-decoration:underline}
+.nt-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.nt .nt-img{grid-column:1}
 .nt .m{grid-column:1;font-size:12.5px;color:var(--ink-3)}
 .nt .a{grid-column:2;grid-row:1 / span 3;display:flex;gap:6px;align-items:flex-start}
 .nt-act{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
@@ -168,12 +174,14 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
   /* 보낸 메시지(2026-12-03): GET /api/notices/sent, 한 쪽에 5건(넘으면 페이지 번호) */
   var SENT = [], sPage = 1, PER = 5;
   function fmtAt(t){ var d = new Date(t); if (isNaN(d)) return esc(t || ''); var p = function(n){ return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  /* 메시지 그림(2026-12-21): appnav.js WB_MSG_IMGS와 같은 모양 */
+  function imgsHtml(list){ var w = window.WB_MSG_IMGS && window.WB_MSG_IMGS(list); return w ? '<div class="nt-img">' + w.outerHTML + '</div>' : ''; }
   function renderSent(){
     $('sentCnt').textContent = SENT.length ? SENT.length + '건' : '';
     if (!SENT.length) { $('sentList').innerHTML = '<p class="hint" style="margin:0">보낸 메시지가 없습니다.</p>'; $('sentPager').innerHTML = ''; return; }
     var pages = Math.max(1, Math.ceil(SENT.length / PER)); if (sPage > pages) sPage = pages;
     $('sentList').innerHTML = '<ul class="sent">' + SENT.slice((sPage - 1) * PER, sPage * PER).map(function(x){
-      return '<li><div class="h"><span class="to">받는 사람 · ' + esc(x.to === '*' ? '팀 전체' + (x.team ? ' (' + x.team + ')' : '') : x.to) + '</span><time>' + fmtAt(x.at) + '</time></div><div class="b">' + esc(x.body) + '</div></li>';
+      return '<li><div class="h"><span class="to">받는 사람 · ' + esc(x.to === '*' ? '팀 전체' + (x.team ? ' (' + x.team + ')' : '') : x.to) + '</span><time>' + fmtAt(x.at) + '</time></div><div class="b">' + esc(x.body) + '</div>' + imgsHtml(x.img) + '</li>';
     }).join('') + '</ul>';
     var h = ''; for (var i = 1; i <= pages && pages > 1; i++) h += '<button type="button" data-sp="' + i + '"' + (i === sPage ? ' class="on" aria-current="page"' : '') + '>' + i + '</button>';
     $('sentPager').innerHTML = h;
@@ -216,14 +224,17 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
       if (x.kind === 'message' && x.canReply !== false) act += '<button type="button" class="nt-act" data-rp="' + esc(x.fromId || x.from || '') + '" data-id="' + esc(x.id) + '">답장</button>';
       var lk = (function(v){ v = String(v == null ? '' : v).trim(); return /^[A-Za-z0-9_\-]+\.html(?:[?#][^\s<>"'`\\]*)?$/.test(v) ? v : ''; })(x.link);   // 이 사이트 페이지만(2026-12-18 보안 점검 4번 F1)
       if (lk) act += '<a class="nt-act" href="' + esc(lk) + '" data-id="' + esc(x.id) + '">열기</a>';
-      return '<li class="' + (x.read ? '' : 'new') + '" data-id="' + esc(x.id) + '"><div class="t">' + (x.read ? '' : '<b class="k nw">새 알림</b>') + '<b class="k">' + esc(KIND[x.kind] || '알림') + '</b><span>' + esc(x.title) + '</span></div>' +
-        (x.body ? '<div class="b">' + esc(x.body) + '</div>' : '') +
+      return '<li class="' + (x.read ? '' : 'new') + (ntOpen[x.id] ? ' open' : '') + '" data-id="' + esc(x.id) + '"><div class="t">' + (x.read ? '' : '<b class="k nw">새 알림</b>') + '<b class="k">' + esc(KIND[x.kind] || '알림') + '</b><span>' + esc(x.title) + '</span></div>' +
+        (x.body ? '<div class="b">' + esc(x.body) + '</div><button type="button" class="nt-more" hidden>더 보기</button>' : '') + imgsHtml(x.img) +
         '<div class="m">' + fmtAt(x.at) + (x.from ? ' · ' + esc(x.from) : '') + (x.cc && x.cc.length > 1 ? ' · 함께 받은 사람 ' + esc(x.cc.join(', ')) : '') + '</div>' +
         (act ? '<div class="a">' + act + '</div>' : '') + '</li>';
     }).join('') + '</ul>';
+    /* 3줄에서 잘린 본문만 [더 보기] */
+    [].forEach.call($('ntList').querySelectorAll('.nt li'), function(li){ var b = li.querySelector('.b'), m = li.querySelector('.nt-more'); if (!b || !m) return; if (ntOpen[li.dataset.id]) { m.hidden = false; m.textContent = '접기'; } else if (b.scrollHeight > b.clientHeight + 2) m.hidden = false; });
     var h = ''; for (var i = 1; i <= pages && pages > 1; i++) h += '<button type="button" data-np="' + i + '"' + (i === ntPage ? ' class="on" aria-current="page"' : '') + '>' + i + '</button>';
     $('ntPager').innerHTML = h;
   }
+  var ntOpen = {};   // [더 보기]로 펼친 알림(다시 그려도 그대로)
   function loadNt(){
     fetch('/api/notices', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : { items: [] }; })
       .then(function(d){ NT = d.items || []; renderNt(); }).catch(function(){ $('ntList').innerHTML = '<p class="hint" style="margin:0">불러오지 못했습니다.</p>'; });
@@ -235,6 +246,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
   }
   $('ntList').addEventListener('click', function(e){
     var rp = e.target.closest('[data-rp]'), li = e.target.closest('li[data-id]'); if (!li) return;
+    if (e.target.closest('.nt-more')) { ntOpen[li.dataset.id] = !ntOpen[li.dataset.id]; renderNt(); }
     ntRead([li.dataset.id]);
     if (rp) { replyTo = rp.dataset.rp; location.hash = '#message'; }
   });
