@@ -602,3 +602,6 @@
 {"at":"2026-12-21T08:00:50.609Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"tab","page":"Work","tab":"worklogs","from":"Work","fromTab":"decisions","via":"tab"}
 {"at":"2026-12-21T08:00:52.708Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"worklogs","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
 {"at":"2026-12-21T08:00:52.711Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"worklogs","via":"tab"}
+{"at":"2026-12-21T08:00:57.455Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"backlog","label":"Instruments(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T08:01:00.395Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"backlog","label":"Inventory(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T08:01:31.970Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"backlog","label":"Event History(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
