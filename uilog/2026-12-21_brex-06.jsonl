@@ -228,3 +228,6 @@
 {"at":"2026-12-21T05:18:09.922Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-21T05:18:12.056Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"view","page":"Work","tab":"schedule","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-21T05:18:22.198Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 STAgora 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:18:32.001Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-21T05:18:32.142Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-21T05:18:34.859Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
