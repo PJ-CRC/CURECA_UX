@@ -464,3 +464,12 @@
 {"at":"2026-12-21T06:56:22.329Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Home","tab":"","from":"Account","fromTab":"","via":"nav"}
 {"at":"2026-12-21T06:56:24.528Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-21T06:59:39.317Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-21T06:59:39.375Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-21T06:59:58.121Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Agents","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-21T06:59:58.168Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Figma_Workbench","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-21T06:59:59.515Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"STAgora&CURECA 세미나 자료Instrument Ⓛ / Ⓣ _re #×","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T06:59:59.562Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-21T07:00:00.835Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 CURECA 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-21T07:00:04.405Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 CURECA 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-21T07:00:05.861Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-21T07:00:08.799Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Home","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
