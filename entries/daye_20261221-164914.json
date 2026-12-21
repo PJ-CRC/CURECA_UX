@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-164914",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T16:49:14+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-03/Case",
+  "nodeId": "7052:17583",
+  "type": "",
+  "text": "TI-STA-03/Case 툴팁 점 색 넣음",
+  "note": "새 구조 버전 Case 1 툴팁에 항목 점을 켜고 차트 색으로 맞춤: Test TAT #f54900(주황 선), Test Count #fcc852(노란 막대).",
+  "shot": "shots/daye_20261221-164914.jpg"
+}

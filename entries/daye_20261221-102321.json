@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-102321",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T10:23:21+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Run_tobe(완료) -대조완료",
+  "frame": "LI-RUN-02/Case",
+  "nodeId": "4332:9198",
+  "type": "",
+  "text": "Case 간격 규칙 반영 (60 / 20)",
+  "note": "LI-RUN-02/Case: Case 제목 ↔ 소제목 30 → 60, 소제목 ↔ 화면 12 → 20(설명 글 없음). 프레임 높이 519 → 557, 섹션도 38 늘림.",
+  "shot": "shots/daye_20261221-102321.jpg"
+}

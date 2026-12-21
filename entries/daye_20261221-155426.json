@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-155426",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T15:54:26+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-03/Case",
+  "nodeId": "7052:17582",
+  "type": "",
+  "text": "TI-STA-03/Case 번호 배지 겹침 고침",
+  "note": "새 구조 버전 TI-STA-03/Case에서 툴팁 번호 1과 1-1 배지가 서로 겹쳐 1-1을 1 배지 아래(4 간격)로 내림(y401 → 412). 1-1이 툴팁 날짜 줄 옆에 옴. 다른 Case 3개(01 · 02 · 04)는 겹침 없음.",
+  "shot": ""
+}

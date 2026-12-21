@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-150432",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T15:04:32+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-03-01 (SA 공통 구조안)",
+  "nodeId": "7045:15283",
+  "type": "",
+  "text": "TI-STA-03-01 SA 공통 구조안 틀어짐 고침",
+  "note": "오른쪽 축 숫자가 합계 칸과 겹치던 것 고침, 합계 칸 폭 160, 점선 영역 맞춤. 차트 칸 오른쪽 끝을 1339로 맞춰 합계 칸(1351)과 12 띄움.",
+  "shot": "shots/daye_20261221-150432.jpg"
+}
