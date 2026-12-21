@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-151138",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T15:11:38+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-03-02 (SA 공통 구조안)",
+  "nodeId": "7045:15937",
+  "type": "",
+  "text": "TI-STA-03-02 SA 공통 구조안 표 날짜 열 폭 맞춤",
+  "note": "날짜 열 폭 126 → 134.3(940 / 7)으로 바꿔 01-01 ~ 01-07이 표 폭에 딱 맞게 보이고 잘린 열이 없게 함. 나머지 열은 아래 가로 스크롤바로 표시.",
+  "shot": "shots/daye_20261221-151138.jpg"
+}
