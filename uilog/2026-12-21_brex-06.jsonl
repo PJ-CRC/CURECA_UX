@@ -433,3 +433,10 @@
 {"at":"2026-12-21T06:53:17.806Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"보낸 메시지","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T06:53:20.034Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"받은 메시지","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T06:53:23.207Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"← 받은 메시지","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-21T06:53:44.057Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"보낸 메시지","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:53:45.969Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"답 기다림","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:53:46.592Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"답 기다림","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:53:47.102Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"끝남","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:53:47.754Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"답함","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:53:48.204Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"전체","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:53:48.939Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"받은 메시지","key":"","el":"button","area":"main","to":""}
