@@ -2108,14 +2108,28 @@ module.exports = function register(on, h) {
           if (!/^https:\/\/(dev\.azure\.com\/[^/\s]+|[A-Za-z0-9-]+\.visualstudio\.com)$/.test(org)) throw new Error('조직 주소는 https://dev.azure.com/{조직} 또는 https://{조직}.visualstudio.com 형식입니다.');
           if (!nn(az.project).trim()) throw new Error('프로젝트 이름을 넣어 주세요.');
           const cf = Object.assign({}, old, { provider: 'azure', azure: { org, project: nn(az.project).trim(), scope: nn(az.scope).trim(), startField: nn(az.startField).trim(), endField: nn(az.endField).trim(), doneStates: nn(az.doneStates).trim(), report: nn(az.report).trim().slice(0, 80) }, by: meName(), at: core.now() });   // report: 주간보고 WBS(2026-11-19) — 이 제목의 최신 「… / All」 주간보고로 일정표
+          // 시트로 보내기(2026-12-21): {sheetUrl(탭 링크), webapp, token} - 비밀값은 비우면 그대로, 시트 주소를 비우면 끔
+          if (b.push !== undefined) {
+            const pp = b.push || {}, op = old.push || {}, su = nn(pp.sheetUrl).trim();
+            if (!su) delete cf.push;
+            else {
+              const gm = /[#&?]gid=(\d+)/.exec(su); if (!/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]+/.test(su) || !gm) throw new Error('보낼 시트는 탭 링크(…/spreadsheets/d/…/edit?gid=…)로 넣어 주세요.');
+              let wa = nn(pp.webapp).trim() || nn(op.webapp); if (!/^https:\/\/script\.google\.com\/(a\/macros\/[A-Za-z0-9.-]+|macros)\/s\/[A-Za-z0-9_-]+\/exec$/.test(wa)) throw new Error('웹 앱 주소는 https://script.google.com/macros/s/…/exec(회사 계정이면 …/a/macros/회사/s/…/exec) 형식입니다.');
+              const tk = nn(pp.token).trim() || nn(op.token); if (!tk) throw new Error('시트 웹 앱의 비밀값(TOKEN)을 넣어 주세요.');
+              cf.push = { sheetUrl: su, gid: gm[1], webapp: wa, token: tk };
+            }
+          }
           core.writeJson(T.sheetConf, cf); core.syncWant(); return { ok: true };
         }
-        let wa = nn(b.webapp).trim(); if (wa && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(wa)) throw new Error('웹 앱 주소는 https://script.google.com/macros/s/…/exec 형식입니다.');
+        let wa = nn(b.webapp).trim(); if (wa && !/^https:\/\/script\.google\.com\/(a\/macros\/[A-Za-z0-9.-]+|macros)\/s\/[A-Za-z0-9_-]+\/exec$/.test(wa)) throw new Error('웹 앱 주소는 https://script.google.com/macros/s/…/exec 형식입니다.');
         if (!wa) wa = nn(old.webapp);
         let tk = nn(b.token).trim(); if (!tk) tk = nn(old.token);
         core.writeJson(T.sheetConf, { provider: 'google', sheetUrl: nn(b.sheetUrl).trim(), webapp: wa, token: tk, wbsGid: nn(b.wbsGid).trim(), minutes: nn(b.minutes).trim(), cols: b.cols === undefined ? null : b.cols, azure: old.azure === undefined ? null : old.azure, by: meName(), at: core.now() });
         core.syncWant(); return { ok: true };
       }
+      // 시트로 보내기(2026-12-21): 지금 일정표를 설정한 시트 탭에 바로 쓴다
+      case 'push': return h.azurePush(T, null, true);
+      case 'pushed': return h.pushedByBrowser(T, b.sig);   // 브라우저가 시트로 보냈음(결과는 못 읽음)
       case 'pat': {
         const f = path.join(C.setupDir, 'azure_pat.json'), pt = core.readJson(f) || {}, v = nn(b.pat).trim();
         if (v) pt[T.team] = v; else delete pt[T.team];

@@ -86,6 +86,8 @@ table.t td.nw{white-space:nowrap}
 .connbar .cb-src b{font-weight:600;color:var(--ink)}
 .connbar .cb-open{display:inline-flex;align-items:center;gap:3px;color:var(--accent);text-decoration:none;font-weight:600}
 .connbar .cb-open:hover{text-decoration:underline}
+.connbar .cb-push{font-size:12px;color:var(--ink-3)}
+.connbar .cb-push.bad{color:var(--red)}
 .connbar .sp{flex:1}
 .connbar .cb-set{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px;border:0;border-radius:7px;background:transparent;color:var(--ink-3);font:inherit;font-size:12.5px;cursor:pointer}
 .connbar .cb-set:hover{background:var(--surface);color:var(--ink)}
@@ -196,7 +198,10 @@ table.sh td{min-width:56px}
 /* 세부 일정 접기 · 펼치기(주간보고 일정표) */
 table.sh .wtog{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin:0 6px 0 0;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);font-size:11px;line-height:1;vertical-align:-2px;cursor:pointer}
 /* 펼친 세부 줄(UX · UI 작업)은 옅은 파랑 바탕으로 작업명 줄과 나눠 본다(2026-12-18 사용자 요청). 간트 막대(칸에 직접 준 색)는 그대로 */
-table.sh tr.wsub>td,table.sh tr.wsub>td.fz{background:color-mix(in srgb,var(--prog-soft) 60%,var(--surface))}
+table.sh tr.wsub>td,table.sh tr.wsub>td.fz{background:var(--wsub)}   /* Task 줄 회색 #E7E7E7(2026-12-21 STAgora 요청, 예전 옅은 파랑) */
+:root{--wsub:#e7e7e7}
+:root[data-theme="dark"]{--wsub:#2a2c30}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--wsub:#2a2c30}}
 table.sh .wver{padding:1px 6px;border:1px solid transparent;border-radius:6px;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 table.sh .wver:hover{border-color:var(--accent);color:var(--accent)}
 table.sh .wver[aria-expanded="true"]{background:var(--accent-soft);color:var(--accent);text-decoration:none}
@@ -506,6 +511,14 @@ dialog::backdrop{background:var(--scrim)}
       <label for="fReport">주간보고로 일정표(WBS) 만들기</label>
       <input id="fReport" type="text" placeholder="예: [주간보고 UX/UI] - 비우면 작업 항목 목록">
       <p class="muted" style="margin:4px 0 0;font-size:12.5px">넣으면 이 제목의 가장 최근 스프린트 「… / All」 주간보고의 <b>주요 일정</b>(User Story)과 그 아래 [UX] · [UI] 작업으로 일정표를 만듭니다. 새 스프린트 주간보고가 생기면 저절로 그것을 씁니다. 「가져올 범위」는 쓰지 않습니다.</p>
+      <h3 class="dsub">구글 시트로 보내기 (선택 · 공유)</h3>
+      <p class="muted" style="margin:0;font-size:12.5px">넣으면 이 일정표(작업명 줄 + 접힌 Task 줄)를 그 시트 탭에 통째로 씁니다. DevOps 일정을 새로 받을 때(10분에 한 번까지) 저절로, 또는 일정 위 [시트로 보내기]로. 그 시트에 <b>tools/google-sheet-bridge.gs</b>를 Apps Script 웹 앱으로 깔아 두어야 합니다(파일 맨 위 설치 방법). 탭 내용은 매번 지우고 다시 씁니다.</p>
+      <label for="fPushUrl">보낼 시트 탭 링크</label>
+      <input id="fPushUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/…/edit?gid=… (비우면 보내지 않음)">
+      <div class="row2">
+        <div><label for="fPushWa">시트 웹 앱 주소</label><input id="fPushWa" type="url" placeholder="https://script.google.com/macros/s/…/exec"></div>
+        <div><label for="fPushTk">웹 앱 비밀값(TOKEN)</label><input id="fPushTk" type="password" autocomplete="off" spellcheck="false"></div>
+      </div>
       <h3 class="dsub">내 토큰 (이 PC에만)</h3>
       <ol>
         <li>DevOps 오른쪽 위 사용자 설정 › Personal access tokens › New Token</li>
@@ -620,7 +633,16 @@ dialog::backdrop{background:var(--scrim)}
     if (!conf || !conf.configured || (isAzure() && !conf.azurePat && !conf.azureShared)) { wbs = null; return Promise.resolve(); }   // 토큰이 없어도 팀 공유 사본이 있으면 그것을 본다
     loading.wbs = true; sheetFresh.wbs = false; renderSchedule();
     return cacheFirst(isAzure() ? 'azure=1' : 'style=1&gid=' + encodeURIComponent(gidOf()), function(d){ wbs = d; }, 'wbs', function(){ renderSchedule(); if (cur === 'weekly') renderWeekly(); })
-      .then(function(){ loading.wbs = false; });
+      .then(function(){ loading.wbs = false; if (isAzure() && sheetFresh.wbs && conf && conf.push && canWrite()) browserPush(false); });
+  }
+  /* 브라우저가 시트로 보내기(2026-12-21): 시트 웹 앱이 회사 계정만 열려 있으면 서버는 못 보내니, 이 브라우저(그 사람의 구글 로그인)가 보낸다.
+     구글은 답을 다른 사이트에 보여 주지 않아(no-cors) 성공 여부는 못 읽는다 - 「보냄」만 남기고 시트에서 확인 */
+  function browserPush(force){
+    return api('/api/sheet/push-body' + (force ? '?force=1' : '')).then(function(p){
+      if (!p || !p.due) return { skip: p && p.reason };
+      return fetch(p.webapp, { method: 'POST', mode: 'no-cors', credentials: 'include', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p.body) })
+        .then(function(){ return api('/api/sheet', { action: 'pushed', sig: p.sig }).then(function(){ return { sent: true, rows: p.rows }; }); });
+    });
   }
   function loadMins(){
     if (!conf || !conf.configured || isAzure()) { mins = null; return Promise.resolve(); }
@@ -662,6 +684,14 @@ dialog::backdrop{background:var(--scrim)}
   }
   /* 연결 줄(2026-11-24): 일정 · 주간 진행 현황 탭 맨 위 - 어디에 연결됐는지, [원본 열기 ↗], 쓰기 권한이면 [연결 바꾸기].
      예전에는 페이지 머리에 「일정 연결 · 새로고침 · 원본 열기」가 함께 있어 회의록 · 논의 대상 탭에서도 보였다 */
+  /* 시트로 보내기(2026-12-21): 팀 설정에 보낼 시트가 있으면 [시트로 보내기] + 마지막으로 보낸 때 · 실패 */
+  function pushBtn(){
+    var p = isAzure() && conf.push; if (!p) return '';
+    var l = p.last || {}, bw = !!l.wall, t = bw ? (l.bAt ? '브라우저로 보냄 ' + new Date(l.bAt).toLocaleString() + (l.bBy ? ' · ' + l.bBy : '') + ' (결과는 시트에서 확인)' : '회사 계정 웹 앱이라 일정 탭을 연 브라우저가 보냅니다') : l.error ? '보내지 못함: ' + l.error : l.at ? '마지막으로 보냄 ' + new Date(l.at).toLocaleString() : '아직 보내지 않음';
+    return '<a class="cb-open" href="' + esc(p.sheetUrl) + '" target="_blank" rel="noopener">보낸 시트</a>' +
+      (canWrite() ? '<button type="button" class="cb-set w-only" data-act="push" title="' + esc(t) + '">시트로 보내기</button>' : '') +
+      '<span class="cb-push' + (l.error && !bw ? ' bad' : '') + '" role="status" title="' + esc(t) + '">' + esc(bw ? (l.bAt ? '시트 ' + new Date(l.bAt).toLocaleTimeString().replace(/:\d\d$/, '') + ' 보냄(브라우저)' : '') : l.error ? '시트로 보내지 못함' : l.at ? '시트 ' + new Date(l.at).toLocaleTimeString().replace(/:\d\d$/, '') + ' 보냄' : '') + '</span>';
+  }
   function connBar(){
     if (!conf || !conf.configured) return '';
     var az = conf.azure || {}, url = isAzure() ? azUrl() : sheetUrl();
@@ -669,7 +699,7 @@ dialog::backdrop{background:var(--scrim)}
     return '<div class="connbar"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 6h12M6 6v7.5"/></svg>' +
       '<span class="cb-src">' + src + '</span>' +
       '<a class="cb-open" href="' + esc(url) + '" target="_blank" rel="noopener" title="' + (isAzure() ? 'Azure DevOps에서 열기' : '구글 시트에서 열기') + '">원본 열기 <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M12 9.5V13H3V4h3.5"/></svg></a>' +
-      '<span class="sp"></span>' + (canWrite() ? '<button type="button" class="cb-set w-only" data-act="conn" title="일정을 가져올 곳(구글 시트 · Azure DevOps)을 바꿉니다"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/></svg>연결 바꾸기</button>' : '') + '</div>';
+      pushBtn() + '<span class="sp"></span>' + (canWrite() ? '<button type="button" class="cb-set w-only" data-act="conn" title="일정을 가져올 곳(구글 시트 · Azure DevOps)을 바꿉니다"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/></svg>연결 바꾸기</button>' : '') + '</div>';
   }
   var SCW = { 'Part': 84, 'ID': 64, '메뉴(User Story)': 280, '작업명': 340, '버전': 64, '시작일': 96, '완료일': 96, '시간(예상 → 실적)': 112, '담당자': 88, '상태': 124 };
   function renderSchedule(bodyOnly){
@@ -682,7 +712,8 @@ dialog::backdrop{background:var(--scrim)}
     if (loading.wbs && !wbs) { el.innerHTML = head + '<p class="muted">일정을 읽는 중…</p>'; return; }
     if (!wbs || !wbs.values) { el.innerHTML = head + srcNote(wbs || { error: '값이 없습니다.' }); return; }
     var W = wbsItems(wbs), T = W.T, V = wbs.values, set = function(l){ var o = {}; (l || []).forEach(function(p){ o[Array.isArray(p) ? p[0] + ',' + p[1] : p] = 1; }); return o; };
-    var SC = (wbs.pick && wbs.pick.stateColors) || {};
+    /* 상태 색: DevOps 작업 유형의 상태 색. Resolved는 회색 #626262(2026-12-21 STAgora 요청 - DevOps 기본 파랑은 진행 중과 헷갈림) */
+    var SC = Object.assign({}, (wbs.pick && wbs.pick.stateColors) || {}); Object.keys(SC).forEach(function(k){ if (/^resolved$/i.test(k)) SC[k] = '#626262'; }); if (!SC.Resolved) SC.Resolved = '#626262';
     var lnk = {}; (wbs.ln || []).forEach(function(x){ if (String(x[2] || '').indexOf('https://') === 0) lnk[x[0] + ',' + x[1]] = x[2]; });   // ID → DevOps 링크(주간보고 일정표)
     var fx = set(wbs.fx), dv = set(wbs.dv), hidR = set(wbs.hr), hidC = set(wbs.hc), BG = wbs.bg || [], FC = wbs.fc || [], FW = wbs.fw || [];
     var byRow = {}; (showG ? wbsItems(wbs, true) : W).items.forEach(function(it){ byRow[it.row] = it; });   // 숨긴 행을 보일 때는 그 행도 상태로 거를 수 있게
@@ -887,7 +918,8 @@ dialog::backdrop{background:var(--scrim)}
       // 고정 열 = 시트 열 번호가 fzc보다 작은 칸. 줄마다 그 칸들을 왼쪽에 붙인다(병합 칸은 그 줄의 첫 칸 위치 기준)
       var pos = {}, x = left;
       // 고정 영역: 화면 폭의 60%를 넘으면 그 앞 열까지만 고정(간트가 보이게). STAgora는 날짜 칸이 320px은 보이게(담당자까지 고정, 2026-12-10)
-      var lim = stg ? box.clientWidth - 320 : box.clientWidth * 0.6, stop = false;
+      /* 2026-12-21: 상태까지 고정(STAgora 요청) - 날짜 칸은 200px(평일 4칸쯤)만 남겨도 되게(예전 320px이면 1920 화면에서 상태가 빠졌다) */
+      var lim = stg ? box.clientWidth - 200 : box.clientWidth * 0.6, stop = false;
       if (first) first.querySelectorAll('[data-c]').forEach(function(c){ var j = +c.dataset.c; if (stop || j >= fzc || +c.colSpan > 1) return; if (x + c.offsetWidth > lim) { stop = true; return; } pos[j] = x; x += c.offsetWidth; });
       fzw = x;
       box.querySelectorAll('[data-c]').forEach(function(c){ var j = +c.dataset.c; if (j < fzc && pos[j] != null) { c.classList.add('fz'); c.style.left = pos[j] + 'px'; if (j === Math.max.apply(null, Object.keys(pos).map(Number))) c.classList.add('fz-end'); } });
@@ -1155,6 +1187,16 @@ dialog::backdrop{background:var(--scrim)}
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-wk],[data-mt],[data-mtgo],[data-act]'); if (!b) return;
     if (b.dataset.act === 'conn') return openDlg();
+    if (b.dataset.act === 'push') {   // 시트로 보내기(2026-12-21)
+      var st = b.parentNode.querySelector('.cb-push'); b.disabled = true; if (st) { st.className = 'cb-push'; st.textContent = '시트로 보내는 중…'; }
+      api('/api/sheet', { action: 'push' }).then(function(r){ if (st) st.textContent = '시트에 ' + (r.rows || 0) + '줄 보냄'; return loadConf(); },
+        function(err){
+          if (!/구글 로그인/.test(err.message)) { if (st) { st.className = 'cb-push bad'; st.textContent = '보내지 못함: ' + err.message; } return loadConf(); }
+          return browserPush(true).then(function(r){ if (st) st.textContent = r && r.sent ? '이 브라우저로 ' + r.rows + '줄 보냄 · 시트에서 확인' : '보낼 일정이 없습니다'; },
+            function(e){ if (st) { st.className = 'cb-push bad'; st.textContent = '브라우저로도 보내지 못함: ' + e.message; } }).then(loadConf);
+        }).then(function(){ b.disabled = false; });
+      return;
+    }
     if (b.dataset.wk != null) { var d = +b.dataset.wk; week = d ? addD(week, d * 7) : monday(new Date()); mtIdx = 0; renderWeekly(); var f = document.querySelector('[data-wk="' + (d || 1) + '"]'); if (f) f.focus(); return; }
     var M = meetings(), cnt = M ? M.items.filter(function(m){ return inWeek(m.date, week); }).length : 0; if (!cnt) return;
     if (b.dataset.mt != null) mtIdx = (mtIdx + +b.dataset.mt + cnt) % cnt; else mtIdx = +b.dataset.mtgo;
@@ -2179,6 +2221,7 @@ dialog::backdrop{background:var(--scrim)}
     var az = (conf && conf.azure) || {};
     $('fOrg').value = az.org || ''; $('fProj').value = az.project || ''; $('fScope').value = az.scope || '';
     $('fStartF').value = az.startField || ''; $('fEndF').value = az.endField || ''; $('fDone').value = az.doneStates || ''; $('fReport').value = az.report || '';
+    var pu = (conf && conf.push) || {}; $('fPushUrl').value = pu.sheetUrl || ''; $('fPushWa').value = pu.webapp || ''; $('fPushTk').value = ''; $('fPushTk').placeholder = pu.token ? '저장되어 있음 · 바꿀 때만 입력' : '시트 Apps Script의 TOKEN';
     $('fPat').value = ''; $('fPat').placeholder = conf && conf.azurePat ? '이 PC에 저장되어 있음 · 바꿀 때만 입력' : '이 PC에만 저장됩니다';
     setProv(conf && conf.provider === 'azure' ? 'azure' : 'google');
     $('dlg').showModal(); gsText = ''; gsLoad().catch(function(){});
@@ -2641,7 +2684,7 @@ dialog::backdrop{background:var(--scrim)}
       var org = $('fOrg').value.trim().replace(/\/+$/, ''), prj = $('fProj').value.trim(), pat = $('fPat').value.trim();
       if (!/^https:\/\/(dev\.azure\.com\/[^\/\s]+|[A-Za-z0-9-]+\.visualstudio\.com)$/.test(org)) { $('dlgMsg').textContent = '조직 주소는 https://dev.azure.com/{조직} 형식입니다.'; $('fOrg').focus(); return; }
       if (!prj) { $('dlgMsg').textContent = '프로젝트 이름을 넣어 주세요.'; $('fProj').focus(); return; }
-      var abody = { action: 'config', provider: 'azure', azure: { org: org, project: prj, scope: $('fScope').value.trim(), startField: $('fStartF').value.trim(), endField: $('fEndF').value.trim(), doneStates: $('fDone').value.trim(), report: $('fReport').value.trim() } };
+      var abody = { action: 'config', provider: 'azure', azure: { org: org, project: prj, scope: $('fScope').value.trim(), startField: $('fStartF').value.trim(), endField: $('fEndF').value.trim(), doneStates: $('fDone').value.trim(), report: $('fReport').value.trim() }, push: { sheetUrl: $('fPushUrl').value.trim(), webapp: $('fPushWa').value.trim(), token: $('fPushTk').value.trim() } };
       $('dlgSave').disabled = true; $('dlgMsg').textContent = '저장하는 중…';
       var hasPat = !!pat || !!(conf && conf.azurePat), saved = '저장했습니다 · 팀 설정은 이 팀 작업자 모두에게 공유됩니다' + (pat ? ', 토큰은 이 PC에만 저장했습니다' : '');
       api('/api/sheet', abody).then(function(){ return pat ? api('/api/sheet', { action: 'pat', pat: pat }) : null; }).then(function(){

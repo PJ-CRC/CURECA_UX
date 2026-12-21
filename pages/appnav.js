@@ -353,7 +353,7 @@
     f = document.createElement('div'); f.className = 'cmp';
     f.innerHTML = '<div class="tor"><span class="tol">받는 사람</span><div class="to"><button type="button" class="tob" aria-haspopup="true" aria-expanded="false"><span>우리 팀 전체</span></button>' +
       '<div class="tod" role="group" aria-label="받는 사람(여러 명 고를 수 있음)" hidden><label><input type="checkbox" value="*" checked> 우리 팀 전체</label></div></div></div>' +
-      '<textarea rows="3" maxlength="1000" placeholder="보낼 글 (Ctrl+Enter 보내기)" aria-label="보낼 글"></textarea>' +
+      '<textarea rows="3" maxlength="1000" placeholder="보낼 글 (Ctrl+Enter 보내기 · 이미지는 Ctrl+V로 붙여 넣기)" aria-label="보낼 글"></textarea><div class="cimg" hidden></div>' +
       '<div class="cb"><span class="msg" role="status"></span><button type="button" class="cx">취소</button><button type="button" class="cs">보내기</button></div>';
     pop.insertBefore(f, pop.querySelector('.hd'));
     var sel = f.querySelector('.to'), ta = f.querySelector('textarea'), msg = f.querySelector('.msg'), bs = f.querySelector('.cs');
@@ -371,22 +371,44 @@
     document.addEventListener('pointerdown', outside, true);
     f.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !tod.hidden) { e.stopPropagation(); openTo(false); tob.focus(); } });
     if (bellPeople) fill(); else fetch('/api/notices/people', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : { items: [] }; }).then(function(d){ bellPeople = d.items || []; fill(); }).catch(function(){ bellPeople = []; });
+    /* 이미지 붙여 넣기(2026-12-21): 4장까지. 큰 그림은 긴 변 1600px JPG로 줄여 보낸다(서버는 한 장 5MB까지) */
+    var imgs = [], cimg = f.querySelector('.cimg');
+    var drawImgs = function(){ cimg.hidden = !imgs.length; cimg.innerHTML = ''; imgs.forEach(function(u, k){ var w = document.createElement('span'); w.className = 'ci'; var im = document.createElement('img'); im.src = u; im.alt = '붙여 넣은 이미지 ' + (k + 1); var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', '이미지 ' + (k + 1) + ' 빼기'); x.onclick = function(){ imgs.splice(k, 1); drawImgs(); }; w.appendChild(im); w.appendChild(x); cimg.appendChild(w); }); };
+    var shrink = function(file, done){
+      var rd = new FileReader(); rd.onload = function(){ var u = rd.result, im = new Image(); im.onload = function(){ var W = im.naturalWidth, H = im.naturalHeight, m = Math.max(W, H);
+        if (m <= 1600 && file.size <= 1.5 * 1024 * 1024) return done(u);
+        var k = Math.min(1, 1600 / m), c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); done(c.toDataURL('image/jpeg', 0.85)); };
+        im.onerror = function(){ done(null); }; im.src = u; }; rd.readAsDataURL(file);
+    };
+    ta.addEventListener('paste', function(e){
+      var fs0 = Array.prototype.slice.call((e.clipboardData && e.clipboardData.items) || []).filter(function(it){ return it.kind === 'file' && /^image\/(png|jpeg|gif|webp)$/.test(it.type); }).map(function(it){ return it.getAsFile(); }).filter(Boolean);
+      if (!fs0.length) return; e.preventDefault();
+      fs0.forEach(function(file){ if (imgs.length >= 4) { msg.textContent = '이미지는 4장까지 붙일 수 있습니다.'; return; } shrink(file, function(u){ if (!u) { msg.textContent = '이미지를 읽지 못했습니다.'; return; } if (imgs.length < 4) { imgs.push(u); drawImgs(); msg.textContent = ''; } }); });
+    });
     var sendIt = function(){
-      var body = ta.value.trim(); if (!body) { msg.textContent = '보낼 글을 적어 주세요.'; ta.focus(); return; }
+      var body = ta.value.trim(); if (!body && !imgs.length) { msg.textContent = '보낼 글을 적거나 이미지를 붙여 넣어 주세요.'; ta.focus(); return; }
       bs.disabled = true; msg.textContent = '보내는 중…';
       fetch('/api/notices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify((function(){
         var ks = picked(sel), ps = (bellPeople || []).filter(function(x){ return ks.indexOf(pKey(x)) >= 0; });
-        if (!ps.length) return { action: 'send', to: '*', body: body };
-        if (ps.length === 1) return { action: 'send', to: ps[0].name, toId: ps[0].id || '', body: body };
-        return { action: 'send', toIds: ps.map(function(p){ return p.id; }), body: body };
+        if (!ps.length) return { action: 'send', to: '*', body: body, images: imgs };
+        if (ps.length === 1) return { action: 'send', to: ps[0].name, toId: ps[0].id || '', body: body, images: imgs };
+        return { action: 'send', toIds: ps.map(function(p){ return p.id; }), body: body, images: imgs };
       })()) })
-        .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); var n = picked(sel).length; ta.value = ''; msg.textContent = (n > 1 ? n + '명에게 ' : '') + '보냈습니다. 받는 사람 PC에 이력 공유로 1 ~ 2분 안에 보입니다.'; bs.disabled = false; })
+        .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); var n = picked(sel).length; ta.value = ''; imgs = []; drawImgs(); msg.textContent = (n > 1 ? n + '명에게 ' : '') + '보냈습니다. 받는 사람 PC에 이력 공유로 1 ~ 2분 안에 보입니다.'; bs.disabled = false; })
         .catch(function(e){ msg.textContent = '보내지 못했습니다: ' + e.message; bs.disabled = false; });
     };
     bs.onclick = sendIt; f.querySelector('.cx').onclick = function(){ f.remove(); };
     ta.addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) { e.preventDefault(); sendIt(); } });
     ta.focus();
   }
+  /* 메시지 그림(2026-12-21): 작은 그림 줄, 누르면 새 탭에 원본. 받은 목록 · 보낸 목록 · 알림 창이 같이 쓴다 */
+  window.WB_MSG_IMGS = function(list){
+    list = (list || []).filter(function(n){ return /^[A-Za-z0-9_-]+\.(png|jpg|gif|webp)$/.test(n); }); if (!list.length) return null;
+    var w = document.createElement('span'); w.className = 'mimg';
+    list.forEach(function(n, k){ var a = document.createElement('a'); a.href = '/api/notices/img?f=' + encodeURIComponent(n); a.target = '_blank'; a.rel = 'noopener'; a.onclick = function(ev){ ev.stopPropagation(); };
+      var im = document.createElement('img'); im.src = a.href; im.alt = '메시지 이미지 ' + (k + 1); im.loading = 'lazy'; a.appendChild(im); w.appendChild(a); });
+    return w;
+  };
   /* 설정 › 메시지(2026-12-15): 같은 쓰기 칸을 host(.wb-cmp) 안에 - to를 주면 그 사람을 고른다 */
   window.WB_COMPOSE = function(host, to){ bellCompose(host, to); };
   /* 알림 링크는 이 사이트 페이지만 연다(javascript: 등은 버림, 2026-12-18 보안 점검 4번 F1) - 서버 notices.js safeLink와 같은 규칙 */
@@ -402,7 +424,7 @@
       if (x.canReply === false) { var nr = document.createElement('span'); nr.className = 'nr'; nr.textContent = '· 답장할 수 없음'; nr.title = '보낸 사람이 같은 팀 계정 목록에 없어 답장할 수 없습니다(다른 팀 · 사용 중지된 계정 · 계정 없는 PC).'; mf.appendChild(nr); }
       else { var rp = document.createElement('button'); rp.type = 'button'; rp.className = 'rp'; rp.textContent = '답장';
         rp.onclick = function(ev){ ev.stopPropagation(); bellRead([x.id]); bellCompose(m.closest('.appnav-pop'), x.fromId || x.from); };
-        mf.appendChild(rp); } m.appendChild(mt); m.appendChild(mb); m.appendChild(mf);
+        mf.appendChild(rp); } m.appendChild(mt); m.appendChild(mb); var mi = window.WB_MSG_IMGS(x.img); if (mi) m.appendChild(mi); m.appendChild(mf);
       m.onclick = function(){ if (!x.read) bellRead([x.id]); };
       return m;
     }
