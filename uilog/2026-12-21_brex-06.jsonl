@@ -302,3 +302,6 @@
 {"at":"2026-12-21T05:43:04.702Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-21T05:43:05.502Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Home","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
 {"at":"2026-12-21T05:43:26.910Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"알림 내역","key":"","el":"a","area":"main","to":"Account"}
+{"at":"2026-12-21T05:43:26.953Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Account","tab":"","from":"Home","fromTab":"","via":"link"}
+{"at":"2026-12-21T05:43:29.010Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-21T05:43:29.497Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Home","tab":"","from":"Account","fromTab":"","via":"nav"}
