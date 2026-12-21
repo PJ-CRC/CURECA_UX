@@ -112,3 +112,6 @@
 {"at":"2026-12-21T04:30:41.290Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"닫기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-21T04:37:49.085Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"reload"}
 {"at":"2026-12-21T04:38:24.628Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-21T04:38:24.702Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Usage_Stats","tab":"","from":"Work","fromTab":"schedule","via":"nav"}
+{"at":"2026-12-21T04:38:26.862Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Usage_Stats","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-21T04:38:26.916Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Usage_Stats","fromTab":"","via":"nav"}
