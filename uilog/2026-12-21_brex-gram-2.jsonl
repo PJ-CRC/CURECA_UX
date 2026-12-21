@@ -15,3 +15,4 @@
 {"at":"2026-12-21T08:20:56.631Z","pc":"brex-gram-2","team":"cureca","sid":"mxx09juf7l4q","t":"click","page":"Figma_Workbench","tab":"","label":"#UX AI 작업방Protocol Setting_tobe(완료) - 대조완료","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
 {"at":"2026-12-21T08:20:56.720Z","pc":"brex-gram-2","team":"cureca","sid":"mxx09juf7l4q","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-21T08:20:57.215Z","pc":"brex-gram-2","team":"cureca","sid":"mxx09juf7l4q","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-21T08:21:00.389Z","pc":"brex-gram-2","team":"cureca","sid":"mxx09juf7l4q","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
