@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-152144",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T15:21:44+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-02/Case",
+  "nodeId": "7052:17065",
+  "type": "",
+  "text": "TI-STA-02/Case 새 구조 버전 섹션 만듦",
+  "note": "새 섹션 TI-STA-02-01의 Case를 새 화면 기준으로 다시 만듦. Case 1 화면 조각을 새 화면으로 바꾸고 호버 상자 · 커서를 새 막대 자리로 옮김. Case 2 Legend 2개를 새 체크박스 Legend로 바꿈. 글은 그대로.",
+  "shot": ""
+}
