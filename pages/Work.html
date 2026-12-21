@@ -512,7 +512,7 @@ dialog::backdrop{background:var(--scrim)}
       <input id="fReport" type="text" placeholder="예: [주간보고 UX/UI] - 비우면 작업 항목 목록">
       <p class="muted" style="margin:4px 0 0;font-size:12.5px">넣으면 이 제목의 가장 최근 스프린트 「… / All」 주간보고의 <b>주요 일정</b>(User Story)과 그 아래 [UX] · [UI] 작업으로 일정표를 만듭니다. 새 스프린트 주간보고가 생기면 저절로 그것을 씁니다. 「가져올 범위」는 쓰지 않습니다.</p>
       <h3 class="dsub">구글 시트로 보내기 (선택 · 공유)</h3>
-      <p class="muted" style="margin:0;font-size:12.5px">넣으면 이 일정표(작업명 줄 + 접힌 Task 줄)를 그 시트 탭에 통째로 씁니다. DevOps 일정을 새로 받을 때(10분에 한 번까지) 저절로, 또는 일정 위 [시트로 보내기]로. 그 시트에 <b>tools/google-sheet-bridge.gs</b>를 Apps Script 웹 앱으로 깔아 두어야 합니다(파일 맨 위 설치 방법). 탭 내용은 매번 지우고 다시 씁니다.</p>
+      <p class="muted" style="margin:0;font-size:12.5px">넣으면 이 일정표(작업명 줄 + 접힌 Task 줄)를 그 시트 탭에 통째로 씁니다. 토큰 있는 PC가 DevOps 일정을 새로 받을 때(10분에 한 번까지) 저절로 - 그 PC가 못 보냈으면 토큰 없는 PC가 팀 공유 일정으로 대신 보냅니다 - 또는 일정 위 [시트로 보내기]로. 그 시트에 <b>tools/google-sheet-bridge.gs</b>를 Apps Script 웹 앱으로 깔아 두어야 합니다(파일 맨 위 설치 방법). 탭 내용은 매번 지우고 다시 씁니다.</p>
       <label for="fPushUrl">보낼 시트 탭 링크</label>
       <input id="fPushUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/…/edit?gid=… (비우면 보내지 않음)">
       <div class="row2">

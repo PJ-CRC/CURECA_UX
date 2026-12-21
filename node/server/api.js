@@ -1499,6 +1499,8 @@ const hasAzPat = (T) => !!String((core.readJson(path.join(C.setupDir, 'azure_pat
    DevOps로 연결된 팀이 팀 설정 push {sheetUrl, gid, webapp, token}을 넣으면, 화면 일정표(작업명 줄 + 접는 Task 줄)를 그 시트 탭에 통째로 쓴다
    (그 시트에 tools/google-sheet-bridge.gs를 깔아 둔 웹 앱의 put). [시트로 보내기] 또는 이 PC가 DevOps 일정을 새로 받을 때(10분에 한 번까지, 바뀌었거나 1시간 지났을 때) */
 const pushState = () => path.join(C.setupDir, 'sheet_push.json');
+// 팀 공유 「시트에 들어간 일정」 기록(2026-12-21): 어느 PC가 보냈든 {sig, at, by, pc} - 토큰 없는 PC가 같은 일정을 또 보내지 않게
+const pushedShared = (T) => path.join(path.dirname(T.sheetConf), 'sheet_pushed.json');
 function pushPayload(d) {
   /* 머리말 4줄(2026-12-21): 해(2026년) · 달(9월) · 날짜 · 요일. 화면 데이터는 3줄(달 칸에 「2026년 9월」)이라 해 줄을 맨 위에 넣고 아래를 한 줄씩 내린다 */
   const V0 = core.arr(d.values), G0 = Number(d.fzc) || 0, L = V0[0] || [], C = L.length, H = 4, sh = (r) => r + 1;
@@ -1555,14 +1557,16 @@ function pushPayload(d) {
   // 묶음은 달의 둘째 날부터(시트는 맞붙은 열 묶음을 하나로 합친다). 접으면 첫날 열 하나만 남는다(화면의 접은 달 선처럼)
   return { ctl, colGroups: months.filter((m) => m[1] > 1).map((m) => [m[0] + 1, m[1] - 1]), values, bg, fc, fw, mg, groups, fzr: H, fzc: G0, widths, fmt, rowH: [[0, H, 26]], autoRows: [[H, R - H]], grid: false };
 }
-async function azurePush(T, d, force) {
+async function azurePush(T, d, force, opt) {
   const cf = core.readJson(T.sheetConf) || {}, p = cf.push || {};
   if (!p.webapp || !p.token || !p.gid) { if (force) throw new Error('시트로 보내기가 아직 설정되지 않았습니다. [연결 바꾸기]에서 보낼 시트 · 웹 앱 주소 · 비밀값을 넣어 주세요.'); return null; }
   if (!d || !d.values) { const ck = path.join(T.sheetCache, 'azure.json'); d = core.readJson(ck) || ((core.readJson(azShared(T)) || {}).data); }
   if (!d || !d.values) throw new Error('보낼 일정이 아직 없습니다. 일정 탭을 한 번 열어 DevOps 일정을 받아 주세요.');
   const st = core.readJson(pushState()) || {}, me = st[T.team] || {}, body = pushPayload(d), sig = require('crypto').createHash('sha1').update(JSON.stringify(body)).digest('hex');
   if (!force && me.wall && Date.now() - me.wall < 86400000) return null;   // 회사 계정만 여는 웹 앱: 서버는 못 보냄 - 일정 탭을 연 브라우저가 보낸다(pushForBrowser)
-  if (!force && (Date.now() - (me.tryAt || 0) < 600000 || (me.sig === sig && Date.now() - (me.at || 0) < 3600000))) return null;
+  const ps = core.readJson(pushedShared(T)) || {};
+  if (!force && opt && opt.onlyNew && ps.sig === sig) return null;   // 토큰 없는 PC: 이미 시트에 들어간 일정이면 안 보냄
+  if (!force && (Date.now() - (me.tryAt || 0) < 600000 || ((me.sig === sig && Date.now() - (me.at || 0) < 3600000) || (ps.sig === sig && Date.now() - (ps.at || 0) < 3600000)))) return null;
   me.tryAt = Date.now(); st[T.team] = me; core.writeJson(pushState(), st);
   let r; try { r = await fetch(String(p.webapp), { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify(Object.assign({ token: String(p.token), action: 'put', gid: String(p.gid) }, body)), redirect: 'follow', signal: AbortSignal.timeout(90000) }); }
   catch (e) { me.error = '구글 시트에 닿지 못했습니다: ' + e.message; core.writeJson(pushState(), st); throw new Error(me.error); }
@@ -1571,6 +1575,7 @@ async function azurePush(T, d, force) {
   if (!o && (r.status === 401 || r.status === 403 || /^\s*</.test(t))) { me.wall = Date.now(); me.error = '시트 웹 앱이 구글 로그인을 요구합니다. Apps Script [배포] › 배포 관리 › 수정에서 액세스 권한을 「모든 사용자」로 바꿔 주세요(비밀값 TOKEN이 맞는 요청만 받습니다).'; core.writeJson(pushState(), st); throw new Error(me.error); }
   if (!o || o.error || !o.ok) { me.error = (o && o.error) || ('시트 웹 앱이 알 수 없는 답을 했습니다(웹 앱 주소 · 배포 「모든 사용자」를 확인): ' + t.slice(0, 120).replace(/\s+/g, ' ')); core.writeJson(pushState(), st); throw new Error(me.error); }
   Object.assign(me, { wall: 0, at: Date.now(), sig, error: '', rows: o.rows, by: core.meName() || C.pcName }); core.writeJson(pushState(), st);
+  if (!C.readonly) { try { core.writeJson(pushedShared(T), { sig, at: me.at, by: me.by, pc: C.pcName, rows: o.rows }); } catch (e) {} }
   return { ok: true, rows: o.rows, cols: o.cols, name: o.name, at: me.at };
 }
 /* 브라우저가 보내기(2026-12-21): 웹 앱이 회사 계정만 열려 있으면(서버는 구글 로그인 불가) 일정 탭을 연 브라우저가
@@ -1589,6 +1594,15 @@ function pushedByBrowser(T, sig) {
   const st = core.readJson(pushState()) || {}, me = st[T.team] || {};
   Object.assign(me, { bAt: Date.now(), bSig: String(sig || ''), bBy: core.meName() || C.pcName }); st[T.team] = me; core.writeJson(pushState(), st);
   return { ok: true, at: me.bAt };
+}
+/* 토큰 없는 PC도 보내기(2026-12-21, 「토큰 없는 PC도 공유 사본 바뀌면 시트로 보내게」): 팀 공유 사본(azure_shared.json)이 바뀌었는데
+   시트에 들어간 기록(sheet_pushed.json)과 다르면 보낸다. 토큰 있는 PC가 받자마자 보내므로, 사본이 10분 넘게 지나도 그대로일 때만(그 PC가 못 보냈을 때 대신) */
+async function azureSharedPush(T) {
+  if (C.readonly || hasAzPat(T)) return null;
+  const cf = core.readJson(T.sheetConf) || {}; if (cf.provider !== 'azure' || !(cf.push || {}).webapp) return null;
+  const sh = core.readJson(azShared(T)); if (!sh || !sh.data || !sh.data.values) return null;
+  if (Date.now() - Number(sh.at || 0) < 600000) return null;
+  return azurePush(T, sh.data, false, { onlyNew: true });
 }
 async function azureRefresh(T) {
   const d = await azureItems(T), txt = JSON.stringify(d);
@@ -1648,4 +1662,4 @@ require('./assist')(on, helpers);   // Claude 채팅(2026-12-17)
 require('./policy')(on, helpers);   // 정책 변경 내역 · 모아 보기 · 화면 뒤처짐 · 직접 수정 자동 수정본(2026-12-07)
 require('./selfupdate')(on, helpers);   // 켜 둔 채 업데이트(2026-11-30, 위쪽 메뉴 [지금 업데이트])
 
-module.exports = { helpers, find, routes, testKey, projDir, readProj, keyOf, workKey, azureRefresh, hasAzPat };
+module.exports = { helpers, find, routes, testKey, projDir, readProj, keyOf, workKey, azureRefresh, azureSharedPush, hasAzPat };
