@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-154514",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T15:45:14+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-02-02",
+  "nodeId": "7062:19382",
+  "type": "",
+  "text": "TI-STA-02-02 새 구조 버전 번호 배지 겹침 고침",
+  "note": "표 화면: 지표 탭 번호(5)를 탭 왼쪽 바깥으로, 2 · 2-1 · 2-2 · 2-3을 표 첫 열 글자 왼쪽 바깥으로 옮기고 2와 2-1이 겹치지 않게 2를 위로 올림. 디스크립션 글은 그대로.",
+  "shot": "shots/daye_20261221-154514.jpg"
+}
