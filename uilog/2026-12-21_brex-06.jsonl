@@ -204,3 +204,7 @@
 {"at":"2026-12-21T05:16:21.426Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"문서","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T05:16:21.490Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"문서기준데이터","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T05:16:21.490Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"일정","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:16:21.546Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"일정Inventory","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:16:32.470Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-21T05:16:32.540Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"schedule","via":"nav"}
+{"at":"2026-12-21T05:16:34.847Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"#STAgora&CURECA 세미나 자료Instrument Ⓛ / Ⓣ _re #","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
