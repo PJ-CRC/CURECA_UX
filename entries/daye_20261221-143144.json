@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-143144",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T14:31:44+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-04/Case",
+  "nodeId": "6355:12579",
+  "type": "",
+  "text": "통계 지표 툴팁 강조 상자 여백 12로 통일",
+  "note": "TI-STA-04/Case: 툴팁(Tooltip/Table)을 둘러싼 강조 상자를 툴팁 사방 12 여백으로 맞춤(307×202 → 264×188). 상자 모서리 번호 1은 다른 프레임과 같은 자리(모서리 -11, -11)로. 툴팁 높이는 줄 수에 따라 다른 그대로. 작업 페이지 전환 없이 정다예 요청으로 반영.",
+  "shot": "shots/daye_20261221-143144.jpg"
+}
