@@ -1,3 +1,7 @@
 {"at":"2026-12-21T06:01:53.141Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxwvapyu7jxn","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-21T06:03:16.315Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxwvapyu7jxn","t":"click","page":"Home","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
 {"at":"2026-12-21T06:03:16.382Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxwvapyu7jxn","t":"view","page":"Work","tab":"schedule","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-21T06:03:58.348Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxwvapyu7jxn","t":"click","page":"Work","tab":"schedule","label":"Claude에게 묻기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:04:00.852Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxwvapyu7jxn","t":"click","page":"Work","tab":"schedule","label":"닫기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-21T06:04:04.885Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxwvapyu7jxn","t":"click","page":"Work","tab":"schedule","label":"세부 일정 펼치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:04:06.193Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxwvapyu7jxn","t":"click","page":"Work","tab":"schedule","label":"세부 일정 접기","key":"","el":"button","area":"main","to":""}
