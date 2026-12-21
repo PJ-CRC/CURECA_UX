@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261221-161218",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-21T16:12:18+09:00",
+  "from": "2026-12-21T14:29:14+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "96-DWP 연결선도 맞춰줘",
+  "turns": 25,
+  "models": {
+    "claude-opus-5-5": 166
+  },
+  "calls": 166,
+  "input": 390,
+  "cacheWrite": 529673,
+  "cacheRead": 41039405,
+  "output": 222060,
+  "total": 41791528,
+  "usd": 16.888
+}
