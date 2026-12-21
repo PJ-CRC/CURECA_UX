@@ -379,3 +379,5 @@
 {"at":"2026-12-21T06:39:39.990Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-21T06:41:13.316Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-21T06:41:14.336Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"메시지일정 > Relate 확인 필요사항김목화 · 일정 > Relate 확인 필요사항 · #:#","key":"","el":"a","area":"dialog","to":"Account"}
+{"at":"2026-12-21T06:41:14.545Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Account","tab":"","from":"Figma_Workbench","fromTab":"","via":"link"}
+{"at":"2026-12-21T06:41:46.969Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
