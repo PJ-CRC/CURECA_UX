@@ -615,3 +615,7 @@
 {"at":"2026-12-21T08:11:20.239Z","pc":"brex-06","team":"cureca","sid":"mxwzx73jcv2q","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-21T08:11:33.172Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Home","tab":"","from":"Work","fromTab":"decisions","via":"reload"}
 {"at":"2026-12-21T08:13:09.749Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Home","tab":"","from":"Work","fromTab":"decisions","via":"reload"}
+{"at":"2026-12-21T08:32:52.808Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-21T08:32:54.450Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"안종범 PC 감시가 멈춰 있습니다anjongbeom-ui-MacBookAir-#.local · Claude","key":"","el":"a","area":"dialog","to":""}
+{"at":"2026-12-21T08:32:56.326Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"안종범 PC 감시가 멈춰 있습니다anjongbeom-ui-MacBookAir-#.local · Claude","key":"","el":"a","area":"dialog","to":""}
+{"at":"2026-12-21T08:32:57.481Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"모두 읽음","key":"","el":"button","area":"dialog","to":""}
