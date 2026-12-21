@@ -287,3 +287,6 @@
 {"at":"2026-12-21T05:20:23.383Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Change_History","tab":"","label":"작업Case 간격 규칙 반영 (# / # / #)작업#-#-# #:# · 정다예 → Claude · TI-S","key":"h:daye_20261221-131228","el":"button","area":"main","to":""}
 {"at":"2026-12-21T05:20:24.852Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Change_History","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-21T05:20:24.937Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Home","tab":"","from":"Change_History","fromTab":"","via":"nav"}
+{"at":"2026-12-21T05:21:23.683Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-21T05:21:23.721Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Accounts","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-21T05:21:24.890Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Accounts","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
