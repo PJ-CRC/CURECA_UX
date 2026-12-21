@@ -54,3 +54,5 @@
 {"at":"2026-12-21T01:12:45.233Z","pc":"brex-06","team":"stagora","sid":"mxwkk8gvkvc4","t":"click","page":"Work","tab":"schedule","label":"원본 열기","key":"","el":"a","area":"main","to":"external"}
 {"at":"2026-12-21T01:13:23.486Z","pc":"brex-06","team":"stagora","sid":"mxwkk8gvkvc4","t":"click","page":"Work","tab":"schedule","label":"세부 일정 펼치기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T01:13:27.505Z","pc":"brex-06","team":"stagora","sid":"mxwkk8gvkvc4","t":"click","page":"Work","tab":"schedule","label":"세부 일정 접기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T01:13:30.733Z","pc":"brex-06","team":"stagora","sid":"mxwkk8gvkvc4","t":"click","page":"Work","tab":"schedule","label":"세부 일정 펼치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T01:13:32.591Z","pc":"brex-06","team":"stagora","sid":"mxwkk8gvkvc4","t":"click","page":"Work","tab":"schedule","label":"세부 일정 접기","key":"","el":"button","area":"main","to":""}
