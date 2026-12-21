@@ -204,3 +204,15 @@
 {"at":"2026-12-21T05:16:21.426Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"문서","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T05:16:21.490Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"문서기준데이터","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T05:16:21.490Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"일정","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:16:21.546Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"일정Inventory","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:16:32.470Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-21T05:16:32.540Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"schedule","via":"nav"}
+{"at":"2026-12-21T05:16:34.847Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"#STAgora&CURECA 세미나 자료Instrument Ⓛ / Ⓣ _re #","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T05:16:32.610Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"보내기","key":"mwSend","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:16:34.897Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-21T05:16:36.437Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 STAgora 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:16:46.585Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"답장 보내기","key":"mvSend","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:16:47.036Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 STAgora 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:16:51.745Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 CURECA 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:17:06.384Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"보낸 메시지#","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:17:06.604Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
