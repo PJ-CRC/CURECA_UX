@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-21T14:14:28+09:00",
+  "reportAt": "2026-12-21T14:15:30+09:00",
   "pc": "K100261119024",
   "slug": "k100261119024",
   "user": "안희수",
@@ -7,12 +7,17 @@
   "version": "0.47.3",
   "alive": true,
   "status": "login",
-  "msg": "Claude CLI 로그인이 만료됐거나 되어 있지 않습니다. 시작 안내 5단계(CLI)의 「Claude 로그인 · Figma 연결」에서 /login으로 다시 로그인하세요. 그동안 요청은 「대기」로 둡니다.",
-  "statusAt": "2026-12-21T14:14:28+09:00",
+  "msg": "Claude Code CLI에 로그인되어 있지 않습니다. 시작 안내 5단계(CLI) 「Claude 로그인 · Figma 연결」 창에서 /login을 하세요.",
+  "statusAt": "2026-12-21T14:15:28+09:00",
   "claude": "앱 내장",
   "claudeWay": "",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-21T14:15:28+09:00",
+      "kind": "error",
+      "text": "준비 확인: CLI 로그인 안 됨"
+    },
     {
       "at": "2026-12-21T14:10:22+09:00",
       "kind": "start",
