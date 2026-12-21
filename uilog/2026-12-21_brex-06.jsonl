@@ -547,3 +547,4 @@
 {"at":"2026-12-21T07:44:26.621Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Prototypes","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
 {"at":"2026-12-21T07:44:27.970Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Prototypes","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
 {"at":"2026-12-21T07:44:28.003Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Projects","tab":"","from":"Prototypes","fromTab":"","via":"nav"}
+{"at":"2026-12-21T07:44:47.515Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Projects","tab":"","label":"변경 이력","key":"","el":"a","area":"main","to":"Change_History"}
