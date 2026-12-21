@@ -216,3 +216,8 @@
 {"at":"2026-12-21T05:16:51.745Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 CURECA 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
 {"at":"2026-12-21T05:17:06.384Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"보낸 메시지#","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T05:17:06.604Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-21T05:17:30.702Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"view","page":"Account","tab":"","from":"Account","fromTab":"","via":"reload"}
+{"at":"2026-12-21T05:17:32.852Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-21T05:17:40.558Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-21T05:17:42.618Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"메시지 · 답장[테스트] 메시지 묶음 확인이상헌 · 확인했습니다. 기준데이터 쪽으로 맞추겠습니다. · #:#","key":"","el":"a","area":"dialog","to":"Account"}
+{"at":"2026-12-21T05:17:42.840Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Account","tab":"","from":"Figma_Workbench","fromTab":"","via":"link"}
