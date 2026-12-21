@@ -10,5 +10,11 @@
     "report": "[주간보고 UX/UI]"
   },
   "by": "최고관리자",
-  "at": "2026-12-21T10:35:23+09:00"
+  "at": "2026-12-21T10:42:42+09:00",
+  "push": {
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/1mZAn3UbjyBqaDW9pMBafsRrdnHjqwb1Ouk6radVK4KI/edit?gid=1520826906#gid=1520826906",
+    "gid": "1520826906",
+    "webapp": "https://script.google.com/a/macros/brex.kr/s/AKfycbwCczcE_sUx91fkUYD0ZrPdtPPL4jzdF8361iTK_BPrMgtOT4O-t6whGFN7TxWzHxnxuQ/exec",
+    "token": "e4ad438bc93cb86ce2d62d9524733caa4532a90b25e0d829"
+  }
 }
