@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-111759",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T11:17:59+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Assay Pack_tobe(완료) - 대조완료",
+  "frame": "TI-STN-08-P/Case",
+  "nodeId": "3851:73691",
+  "type": "",
+  "text": "Case 간격 규칙 반영 (60 / 20 / 20)",
+  "note": "TI-STN-08-P/Case (Case 1~4): 제목 ↔ 소제목 40 → 60, 소제목 ↔ 설명 16 → 20, 설명 ↔ 화면 19 → 20. 소제목 줄 사이 간격은 그대로. 프레임 높이 8960 → 9060, 섹션도 같은 만큼 조정.",
+  "shot": ""
+}

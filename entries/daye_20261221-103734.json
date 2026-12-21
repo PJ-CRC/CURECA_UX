@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-103734",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T10:37:34+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Dashboard_tobe(완료) - 대조완료",
+  "frame": "LI-DAS/Case",
+  "nodeId": "4395:1864",
+  "type": "",
+  "text": "Case 간격 규칙 반영 (60 / 20 / 20)",
+  "note": "LI-DAS/Case Case 2 (2-1 ~ 2-3): 소제목 ↔ 설명 16 → 20, 나머지 간격은 이미 맞음. Case 1(TI-DAS/Case · LI-DAS/Case)은 이미 60 / 20으로 맞아 그대로. 프레임 높이 2508 → 2520, 섹션도 12 늘림.",
+  "shot": ""
+}

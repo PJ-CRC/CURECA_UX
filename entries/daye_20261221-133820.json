@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-133820",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T13:38:20+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Instrument_tobe(완료) - 대조완료",
+  "frame": "TI-INS-02-T · TI-INS-02-01-P · LI-INS-01-T · LI-INS-01-P · LI-INS-02-T · LI-INS-02-01-P /Case",
+  "nodeId": "",
+  "type": "",
+  "text": "Case 설명 글자 스펙 통일 (Inter Regular 14 · 줄 높이 140% · #333333)",
+  "note": "이 페이지 Case 프레임(TI-INS-02-T · TI-INS-02-01-P · LI-INS-01-T · LI-INS-01-P · LI-INS-02-T · LI-INS-02-01-P /Case)의 설명 글자를 Inter Regular 14 · 줄 높이 140% · 자간 0% · 왼쪽 위 정렬 · #333333으로 맞춤. 빨강 · 파랑 강조색과 굵게는 그대로. 설명 높이가 바뀐 만큼 아래 화면을 옮겨 설명 ↔ 화면 20 유지, 프레임 · 섹션 높이 조정. 작업 페이지 하나만 고치는 규칙의 예외로, 정다예 요청에 따라 tobe 페이지 전체를 작업 페이지 전환 없이 한 번에 반영.",
+  "shot": ""
+}
