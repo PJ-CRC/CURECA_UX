@@ -226,3 +226,5 @@
 {"at":"2026-12-21T05:17:45.834Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"back"}
 {"at":"2026-12-21T05:17:53.038Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"보낸 메시지#","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T05:18:09.922Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-21T05:18:12.056Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"view","page":"Work","tab":"schedule","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-21T05:18:22.198Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 STAgora 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
