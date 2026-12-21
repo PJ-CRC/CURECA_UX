@@ -760,3 +760,7 @@
 {"at":"2026-12-21T08:59:05.274Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Home","tab":"","from":"Common_UX_Guide","fromTab":"spec","via":"nav"}
 {"at":"2026-12-21T08:59:08.323Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"안희수 PC 감시가 멈춰 있습니다#분 전, 최고관리자","key":"","el":"a","area":"main","to":"Account"}
 {"at":"2026-12-21T08:59:09.785Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-21T08:59:09.941Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Account","tab":"","from":"Home","fromTab":"","via":"link"}
+{"at":"2026-12-21T08:59:21.568Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
+{"at":"2026-12-21T08:59:21.600Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Projects","tab":"","from":"Account","fromTab":"","via":"nav"}
+{"at":"2026-12-21T08:59:22.520Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Projects","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
