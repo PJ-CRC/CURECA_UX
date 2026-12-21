@@ -115,3 +115,5 @@
 {"at":"2026-12-21T04:38:24.702Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Usage_Stats","tab":"","from":"Work","fromTab":"schedule","via":"nav"}
 {"at":"2026-12-21T04:38:26.862Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Usage_Stats","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
 {"at":"2026-12-21T04:38:26.916Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Usage_Stats","fromTab":"","via":"nav"}
+{"at":"2026-12-21T04:43:27.281Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-21T04:43:30.334Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
