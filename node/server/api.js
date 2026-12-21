@@ -1058,6 +1058,45 @@ on('POST', '/api/memos', async ({ res, body, sendJson }) => {
 });
 on('GET', '/api/notices/people', () => ({ items: require('./notices').people(), team: core.currentTeam() }));
 on('GET', '/api/notices/sent', () => ({ items: require('./notices').sent() }));   // 내 정보 「보낸 메시지」
+// 메시지 묶음(2026-12-21): 받은 · 보낸 묶음 목록, 한 묶음 보기
+on('GET', '/api/notices/threads', () => ({ items: require('./notices').threads() }));
+on('GET', '/api/notices/thread', ({ q, res, sendJson }) => { const t = require('./notices').thread(q.get('id')); return t || sendJson(res, 404, { error: '메시지를 찾지 못했습니다(지난 30일 것만 남습니다).' }); });
+/* 메시지 「관련」 고르기(2026-12-21): 지금 팀의 요청 · 화면 · 문서 · 일정 가운데 q가 든 것(각 최대 12개). link는 이 사이트 페이지 */
+on('GET', '/api/notices/refs', ({ q, T }) => {
+  const k = String(q.get('q') || '').trim().toLowerCase(), hit = (t) => !k || String(t).toLowerCase().includes(k), out = [], MAX = 12;
+  const push = (t, label, link) => { if (out.filter((x) => x.t === t).length < MAX && label && hit(label)) out.push({ t, label: String(label).slice(0, 80), link }); };
+  // 요청: 이 PC 요청 목록(새것이 위)
+  const reqs = core.arr((core.readJson(C.reqFile) || {}).items).filter((r) => !r.team || String(r.team).toLowerCase() === String(T.team).toLowerCase());
+  for (const r of reqs.slice().sort((a, b) => String(b.id).localeCompare(String(a.id), 'en', { numeric: true }))) push('req', r.id + ' ' + (r.frame || String(r.text || '').split('\n')[0]).trim(), 'Change_History.html?entry=' + encodeURIComponent(r.uid || r.id));
+  // 화면: 팀 프로젝트의 작업 페이지 프레임
+  for (const tp of core.readTeamProjects(T.team)) {
+    if (!testKey(tp.key)) continue;
+    const cat = core.readJson(path.join(projDir(tp.key), 'catalog.json')); if (!cat) continue;
+    const ep = (readProj(tp.key) || {}).editablePageId || cat.editablePageId;   // 작업 페이지(지금 고른 것)
+    for (const pg of core.arr(cat.pages)) if (pg.id === ep || (!ep && pg.editable)) for (const fr of core.arr(pg.frames)) push('screen', String(fr[1] || ''), 'Figma_Workbench.html?p=' + encodeURIComponent(tp.key));
+  }
+  // 문서: 팀 규칙 저장소의 문서(지운 것 · 옛 폴더 빼고)
+  for (const name of dirNames(T.guideRoot)) {
+    if (/^(_|old-)/.test(name)) continue;
+    const m = core.readJson(path.join(T.guideRoot, name, 'meta.json')); if (m && m.title) push('doc', m.title, 'UX_Guide.html?g=' + encodeURIComponent(name));
+  }
+  // 일정: 마지막으로 받은 일정(작업명 칸이 있는 표)
+  const sc = core.readJson(T.sheetConf) || {};
+  let data = null;
+  if (sc.provider === 'azure') data = core.readJson(path.join(T.sheetCache, 'azure.json')) || ((core.readJson(azShared(T)) || {}).data);
+  else { try { const fsn = fs.readdirSync(T.sheetCache).filter((n) => /\.json$/i.test(n) && !/회의록/.test(n)).map((n) => ({ n, t: fs.statSync(path.join(T.sheetCache, n)).mtimeMs })).sort((a, b) => b.t - a.t); if (fsn[0]) data = core.readJson(path.join(T.sheetCache, fsn[0].n)); } catch (e) {} }
+  const V = data && Array.isArray(data.values) ? data.values : [];
+  const hi = V.slice(0, 4).findIndex((row) => core.arr(row).some((c) => /작업명|업무명/.test(String(c))));
+  if (hi >= 0) {
+    const H = V[hi].map(String), ci = H.findIndex((c) => /작업명|업무명/.test(c)), mi = H.findIndex((c) => /^메뉴/.test(c)), seen = new Set();
+    for (const row of V.slice(hi + 1)) {
+      const nm = String(row[ci] || '').trim(); if (!nm || seen.has(nm)) continue; seen.add(nm);
+      const mn = mi >= 0 ? String(row[mi] || '').trim() : '';
+      push('sched', (mn ? '[' + mn + '] ' : '') + nm, 'Work.html?tab=schedule&q=' + encodeURIComponent(nm));
+    }
+  }
+  return { items: out };
+});
 on('GET', '/api/storage', () => {
   if (!storeVal || Date.now() - storeAt >= 300000) {
     const kinds = {}; let total = 0, files = 0;
@@ -1279,21 +1318,43 @@ async function azureWbs(T, cx) {
     const st = await azureCall(cx, 'GET', base + 'workitems?ids=' + stories.slice(i, i + 200).map((x) => x.id).join(',') + '&$expand=relations&errorPolicy=omit&' + v);
     core.arr(st && st.value).forEach((w) => { if (w) sById[w.id] = w; });
   }
-  const kidIds = []; stories.forEach((s) => { const w = sById[s.id]; s.kids = core.arr(w && w.relations).filter((r) => r.rel === 'System.LinkTypes.Hierarchy-Forward').map((r) => +String(r.url).split('/').pop()).filter(Boolean); kidIds.push(...s.kids); });
+  // 하위 작업(Child)과 함께 Related로 이은 작업도 읽는다(2026-12-21 - [UX] Task를 Related로만 이은 경우가 있음). Related는 아래 ④에서 Task이고 [UX] · [UI] 제목이며 다른 User Story의 하위 작업이 아닐 때만 쓴다
+  const relOf = (w, rel) => core.arr(w && w.relations).filter((r) => r.rel === rel).map((r) => +String(r.url).split('/').pop()).filter(Boolean);
+  const kidIds = []; stories.forEach((s) => { const w = sById[s.id]; s.kids = relOf(w, 'System.LinkTypes.Hierarchy-Forward'); s.rels = relOf(w, 'System.LinkTypes.Related').filter((id) => !s.kids.includes(id)); kidIds.push(...s.kids, ...s.rels); });
+  const childOf = new Set(); stories.forEach((s) => s.kids.forEach((id) => childOf.add(id)));
+  stories.forEach((s) => { s.kids = s.kids.concat(s.rels.filter((id) => !childOf.has(id) && !sById[id])); });
   const kById = {}, OE = 'Microsoft.VSTS.Scheduling.OriginalEstimate', CW = 'Microsoft.VSTS.Scheduling.CompletedWork';
   let kf = ['System.Id', 'System.Title', 'System.State', 'System.AssignedTo', 'System.WorkItemType', sf, ef, OE, CW];
-  for (let i = 0; i < kidIds.length; i += 200) {
+  const readKids = async (ids) => { for (let i = 0; i < ids.length; i += 200) {
     let r;
-    try { r = await azureCall(cx, 'POST', base + 'workitemsbatch?' + v, { ids: kidIds.slice(i, i + 200), fields: kf, errorPolicy: 'omit' }); }
-    catch (e) { if (!/TF51535|field|필드/i.test(e.message) || kf.length === 7) throw e; kf = kf.slice(0, 7); r = await azureCall(cx, 'POST', base + 'workitemsbatch?' + v, { ids: kidIds.slice(i, i + 200), fields: kf, errorPolicy: 'omit' }); }   // 시간 필드가 없는 프로세스면 시간 없이
+    try { r = await azureCall(cx, 'POST', base + 'workitemsbatch?' + v, { ids: ids.slice(i, i + 200), fields: kf, errorPolicy: 'omit' }); }
+    catch (e) { if (!/TF51535|field|필드/i.test(e.message) || kf.length === 7) throw e; kf = kf.slice(0, 7); r = await azureCall(cx, 'POST', base + 'workitemsbatch?' + v, { ids: ids.slice(i, i + 200), fields: kf, errorPolicy: 'omit' }); }   // 시간 필드가 없는 프로세스면 시간 없이
     core.arr(r && r.value).forEach((w) => { if (w) kById[w.id] = w; });
+  } };
+  await readKids(kidIds);
+  // [UX] 작업에 Related로 이은 [UI] 작업(또는 그 반대)도 그 User Story에 넣는다(2026-12-21 - [UI] Task가 User Story가 아니라 [UX] Task에만 이어진 경우가 있음). 한 단계만
+  const uxui = (k) => k && /^task$/i.test(String(k.fields['System.WorkItemType'] || '')) && /^\s*\[(UX|UI)[^\]]*\]/i.test(String(k.fields['System.Title'] || ''));
+  const ownKids = {}; stories.forEach((s) => s.kids.forEach((id) => { if (uxui(kById[id])) ownKids[id] = s; }));
+  const hop = Object.keys(ownKids).map(Number), more = [];
+  for (let i = 0; i < hop.length; i += 200) {
+    const r = await azureCall(cx, 'GET', base + 'workitems?ids=' + hop.slice(i, i + 200).join(',') + '&$expand=relations&errorPolicy=omit&' + v);
+    core.arr(r && r.value).forEach((w) => { if (!w) return; const s = ownKids[w.id];
+      relOf(w, 'System.LinkTypes.Related').forEach((id) => { if (s.kids.includes(id) || childOf.has(id) || sById[id] || ownKids[id]) return; s.kids.push(id); s.rels.push(id); more.push(id); }); });
   }
+  await readKids([...new Set(more)].filter((id) => !kById[id]));
+  // Related로 넣은 작업에 상위(Parent)가 있으면 그 User Story의 작업이라 뺀다(일정에 없는 다른 User Story 작업이 끌려오지 않게)
+  const relIds = [...new Set([].concat(...stories.map((s) => s.rels)))].filter((id) => uxui(kById[id])), owned = new Set();
+  for (let i = 0; i < relIds.length; i += 200) {
+    const r = await azureCall(cx, 'GET', base + 'workitems?ids=' + relIds.slice(i, i + 200).join(',') + '&$expand=relations&errorPolicy=omit&' + v);
+    core.arr(r && r.value).forEach((w) => { if (w && relOf(w, 'System.LinkTypes.Hierarchy-Reverse').length) owned.add(w.id); });
+  }
+  stories.forEach((s) => { s.kids = s.kids.filter((id) => !(s.rels.includes(id) && owned.has(id))); });
   // ④ 줄 만들기: User Story마다 [UX] · [UI] 작업을 같은 이름끼리 한 줄로(UX 담당 · 상태 / UI 담당 · 상태)
   const d0 = (x) => { if (!x) return null; const d = new Date(x); return isNaN(d) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
   const lines = [];
   stories.forEach((s) => {
     const w = sById[s.id]; if (!w) return; const f = w.fields || {}, pairs = [], byKey = {};
-    s.kids.map((id) => kById[id]).filter(Boolean).forEach((k) => {
+    s.kids.map((id) => kById[id]).filter((k) => k && (!s.rels.includes(k.id) || /^task$/i.test(String(k.fields['System.WorkItemType'] || '')))).forEach((k) => {
       const t = String(k.fields['System.Title'] || ''), mm = /^\s*\[(UX|UI)[^\]]*\]\s*/i.exec(t); if (!mm) return;   // [UX] · [UI] 작업만(개발 · 요청 작업은 뺀다)
       const kind = mm[1].toUpperCase(), name = t.slice(mm[0].length).trim(), kk = name.toLowerCase();
       let p = byKey[kk]; if (!p || p[kind]) { p = { name }; pairs.push(p); byKey[kk] = p; }

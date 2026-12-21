@@ -593,7 +593,7 @@ button{cursor:pointer}
       if (d[1].team) d[0].items = (d[0].items || []).filter(function(r){ return (r.team || 'cureca') === d[1].team; });
       var s = d[0].version + '/' + (d[1].items || []).map(function(h){ return h.id + h.at + h.note + (h.raws || []).length + h.shot + (h.shots || []).length; }).join('|');
       if (s !== sig) { sig = s; rows = build(d[0], d[1]); fillSelects();
-        if (first && GO) { var gr = rows.filter(function(x){ return x.entry === GO || (x.rid && GO === (d[1].pcSlug || '') + '_' + x.rid); })[0]; if (gr) { q = gr.uid || gr.badge.replace(/^\S+ /, ''); $('q').value = q; sel = gr.key; open = !wide.matches; } GO = ''; }
+        if (first && GO) { var gr = rows.filter(function(x){ return x.entry === GO || (x.uid && x.uid === GO) || (x.rid && GO === (d[1].pcSlug || '') + '_' + x.rid); })[0]; if (gr) { q = gr.uid || gr.badge.replace(/^\S+ /, ''); $('q').value = q; sel = gr.key; open = !wide.matches; } GO = ''; }   // uid: 메시지 「관련 요청」 링크(2026-12-21)
         render(); }
     }).catch(function(){ setSrv(false); if (first) $('rows').innerHTML = '<li class="empty">서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.</li>'; });
   }

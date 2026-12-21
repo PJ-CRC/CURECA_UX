@@ -333,74 +333,13 @@
      60초마다(탭이 보일 때만) · 탭으로 돌아오면 다시 셈. 하루 처음 열 때 읽지 않은 알림이 있으면 한 번 알린다 */
   var bells = null, bellBusy = false, bellData = { n: { items: [], unread: 0 }, a: { items: [] } };
   var BELL_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
-  /* 메시지(2026-12-03): 알림 창 위 [메시지 보내기] → 받는 사람(같은 팀 사람 · 팀 전체) + 글. 받은 메시지는 글 전체와 [답장] */
-  var bellPeople = null;
-  /* 받는 사람은 계정 아이디로 고른다(2026-12-04, 이름을 바꿔도 닿게). to = 아이디 또는 이름(아이디 없는 예전 메시지의 답장) */
-  function pKey(p){ return p.id || p.name; }
-  /* 여러 명 고르기(2026-12-07): 받는 사람 드롭다운을 열어 체크 - 「우리 팀 전체」 또는 사람 여럿. 사람을 체크하면 팀 전체가 풀리고, 팀 전체를 체크하면 사람이 풀린다. 아무도 안 고르면 팀 전체.
-     닫힌 버튼에는 고른 사람(「우리 팀 전체」 · 「서보경, 정다예」 · 「서보경 외 2명」) */
-  function toBoxes(box){ return Array.prototype.slice.call(box.querySelectorAll('input[type=checkbox]')); }
-  function picked(box){ return toBoxes(box).filter(function(c){ return c.checked && c.value !== '*'; }).map(function(c){ return c.value; }); }
-  function toLabel(box){
-    var ks = picked(box), nm = (bellPeople || []).filter(function(x){ return ks.indexOf(pKey(x)) >= 0; }).map(function(x){ return x.name; });
-    box.querySelector('.tob span').textContent = !nm.length ? '우리 팀 전체' : nm.length <= 2 ? nm.join(', ') : nm[0] + ' 외 ' + (nm.length - 1) + '명';
-    toBoxes(box).forEach(function(c){ if (c.value === '*') c.checked = !nm.length; });
-  }
-  function pickTo(box, to){ if (!to) return; var p = (bellPeople || []).filter(function(x){ return x.id === to || x.name === to; })[0]; if (!p) return;
-    toBoxes(box).forEach(function(c){ c.checked = c.value === pKey(p); }); toLabel(box); }
-  function bellCompose(pop, to){
-    var f = pop.querySelector('.cmp'); if (f) { if (to) { pickTo(f.querySelector('.to'), to); f.querySelector('textarea').focus(); } else f.remove(); return; }
-    f = document.createElement('div'); f.className = 'cmp';
-    f.innerHTML = '<div class="tor"><span class="tol">받는 사람</span><div class="to"><button type="button" class="tob" aria-haspopup="true" aria-expanded="false"><span>우리 팀 전체</span></button>' +
-      '<div class="tod" role="group" aria-label="받는 사람(여러 명 고를 수 있음)" hidden><label><input type="checkbox" value="*" checked> 우리 팀 전체</label></div></div></div>' +
-      '<textarea rows="3" maxlength="1000" placeholder="보낼 글 (Ctrl+Enter 보내기 · 이미지는 Ctrl+V로 붙여 넣기)" aria-label="보낼 글"></textarea><div class="cimg" hidden></div>' +
-      '<div class="cb"><span class="msg" role="status"></span><button type="button" class="cx">취소</button><button type="button" class="cs">보내기</button></div>';
-    pop.insertBefore(f, pop.querySelector('.hd'));
-    var sel = f.querySelector('.to'), ta = f.querySelector('textarea'), msg = f.querySelector('.msg'), bs = f.querySelector('.cs');
-    var tob = sel.querySelector('.tob'), tod = sel.querySelector('.tod');
-    var fill = function(){ (bellPeople || []).forEach(function(p){ var l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.value = pKey(p); l.appendChild(c); l.appendChild(document.createTextNode(' ' + p.name)); tod.appendChild(l); }); pickTo(sel, to); };
-    var openTo = function(on){ tod.hidden = !on; tob.setAttribute('aria-expanded', String(on)); };
-    tob.onclick = function(){ openTo(tod.hidden); };
-    tod.addEventListener('change', function(e){
-      var c = e.target; if (!c || c.type !== 'checkbox') return;
-      if (c.value === '*') { if (c.checked) toBoxes(sel).forEach(function(x){ if (x !== c) x.checked = false; }); }
-      toLabel(sel);
-    });
-    // 드롭다운 밖 어디를 눌러도 닫는다(2026-12-17 - 예전에는 보내기 칸 안을 눌러야만 닫혀, 설정 › 메시지 화면에서는 열린 채로 남았다)
-    var outside = function(e){ if (!sel.isConnected) { document.removeEventListener('pointerdown', outside, true); return; } if (!tod.hidden && !sel.contains(e.target)) openTo(false); };
-    document.addEventListener('pointerdown', outside, true);
-    f.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !tod.hidden) { e.stopPropagation(); openTo(false); tob.focus(); } });
-    if (bellPeople) fill(); else fetch('/api/notices/people', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : { items: [] }; }).then(function(d){ bellPeople = d.items || []; fill(); }).catch(function(){ bellPeople = []; });
-    /* 이미지 붙여 넣기(2026-12-21): 4장까지. 큰 그림은 긴 변 1600px JPG로 줄여 보낸다(서버는 한 장 5MB까지) */
-    var imgs = [], cimg = f.querySelector('.cimg');
-    var drawImgs = function(){ cimg.hidden = !imgs.length; cimg.innerHTML = ''; imgs.forEach(function(u, k){ var w = document.createElement('span'); w.className = 'ci'; var im = document.createElement('img'); im.src = u; im.alt = '붙여 넣은 이미지 ' + (k + 1); var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', '이미지 ' + (k + 1) + ' 빼기'); x.onclick = function(){ imgs.splice(k, 1); drawImgs(); }; w.appendChild(im); w.appendChild(x); cimg.appendChild(w); }); };
-    var shrink = function(file, done){
-      var rd = new FileReader(); rd.onload = function(){ var u = rd.result, im = new Image(); im.onload = function(){ var W = im.naturalWidth, H = im.naturalHeight, m = Math.max(W, H);
-        if (m <= 1600 && file.size <= 1.5 * 1024 * 1024) return done(u);
-        var k = Math.min(1, 1600 / m), c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); done(c.toDataURL('image/jpeg', 0.85)); };
-        im.onerror = function(){ done(null); }; im.src = u; }; rd.readAsDataURL(file);
-    };
-    ta.addEventListener('paste', function(e){
-      var fs0 = Array.prototype.slice.call((e.clipboardData && e.clipboardData.items) || []).filter(function(it){ return it.kind === 'file' && /^image\/(png|jpeg|gif|webp)$/.test(it.type); }).map(function(it){ return it.getAsFile(); }).filter(Boolean);
-      if (!fs0.length) return; e.preventDefault();
-      fs0.forEach(function(file){ if (imgs.length >= 4) { msg.textContent = '이미지는 4장까지 붙일 수 있습니다.'; return; } shrink(file, function(u){ if (!u) { msg.textContent = '이미지를 읽지 못했습니다.'; return; } if (imgs.length < 4) { imgs.push(u); drawImgs(); msg.textContent = ''; } }); });
-    });
-    var sendIt = function(){
-      var body = ta.value.trim(); if (!body && !imgs.length) { msg.textContent = '보낼 글을 적거나 이미지를 붙여 넣어 주세요.'; ta.focus(); return; }
-      bs.disabled = true; msg.textContent = '보내는 중…';
-      fetch('/api/notices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify((function(){
-        var ks = picked(sel), ps = (bellPeople || []).filter(function(x){ return ks.indexOf(pKey(x)) >= 0; });
-        if (!ps.length) return { action: 'send', to: '*', body: body, images: imgs };
-        if (ps.length === 1) return { action: 'send', to: ps[0].name, toId: ps[0].id || '', body: body, images: imgs };
-        return { action: 'send', toIds: ps.map(function(p){ return p.id; }), body: body, images: imgs };
-      })()) })
-        .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); var n = picked(sel).length; ta.value = ''; imgs = []; drawImgs(); msg.textContent = (n > 1 ? n + '명에게 ' : '') + '보냈습니다. 받는 사람 PC에 이력 공유로 1 ~ 2분 안에 보입니다.'; bs.disabled = false; })
-        .catch(function(e){ msg.textContent = '보내지 못했습니다: ' + e.message; bs.disabled = false; });
-    };
-    bs.onclick = sendIt; f.querySelector('.cx').onclick = function(){ f.remove(); };
-    ta.addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) { e.preventDefault(); sendIt(); } });
-    ta.focus();
-  }
+  /* 붙여 넣은 그림 줄이기(2026-12-21): 긴 변 1600px JPG로(서버는 한 장 5MB까지). 설정 › 메시지의 쓰기 · 답장 칸이 쓴다 */
+  window.WB_IMG_SHRINK = function(file, done){
+    var rd = new FileReader(); rd.onload = function(){ var u = rd.result, im = new Image(); im.onload = function(){ var W = im.naturalWidth, H = im.naturalHeight, m = Math.max(W, H);
+      if (m <= 1600 && file.size <= 1.5 * 1024 * 1024) return done(u);
+      var k = Math.min(1, 1600 / m), c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); done(c.toDataURL('image/jpeg', 0.85)); };
+      im.onerror = function(){ done(null); }; im.src = u; }; rd.readAsDataURL(file);
+  };
   /* 메시지 그림(2026-12-21): 작은 그림 줄, 누르면 새 탭에 원본. 받은 목록 · 보낸 목록 · 알림 창이 같이 쓴다 */
   window.WB_MSG_IMGS = function(list){
     list = (list || []).filter(function(n){ return /^[A-Za-z0-9_-]+\.(png|jpg|gif|webp)$/.test(n); }); if (!list.length) return null;
@@ -409,22 +348,16 @@
       var im = document.createElement('img'); im.src = a.href; im.alt = '메시지 이미지 ' + (k + 1); im.loading = 'lazy'; a.appendChild(im); w.appendChild(a); });
     return w;
   };
-  /* 설정 › 메시지(2026-12-15): 같은 쓰기 칸을 host(.wb-cmp) 안에 - to를 주면 그 사람을 고른다 */
-  window.WB_COMPOSE = function(host, to){ bellCompose(host, to); };
   /* 알림 링크는 이 사이트 페이지만 연다(javascript: 등은 버림, 2026-12-18 보안 점검 4번 F1) - 서버 notices.js safeLink와 같은 규칙 */
   var nLink = function(v){ v = String(v == null ? '' : v).trim(); return /^[A-Za-z0-9_\-]+\.html(?:[?#][^\s<>"'`\\]*)?$/.test(v) ? v : ''; };
   function bellItem(kind, x){
-    if (kind === 'n' && x.kind === 'message') {   // 받은 메시지: 글 전체 + [답장]
-      var m = document.createElement('div'); m.className = 'it msg' + (!x.read ? ' new' : '');
-      var mt = document.createElement('span'); mt.className = 't'; mt.textContent = x.title;
-      var mb = document.createElement('span'); mb.className = 'b'; mb.textContent = x.body || '';
-      if (x.cc && x.cc.length > 1) { var mc = document.createElement('span'); mc.className = 's'; mc.textContent = '함께 받은 사람: ' + x.cc.join(', '); mb.appendChild(document.createElement('br')); mb.appendChild(mc); }
-      var mf = document.createElement('span'); mf.className = 's'; mf.textContent = String(x.at || '').slice(5, 16).replace('T', ' ') + ' ';
-      /* 보낸 사람이 같은 팀 계정 목록에 없으면(다른 팀 · 사용 중지 · 계정 없는 PC) [답장] 대신 안내(2026-12-04, 서버 canReply) */
-      if (x.canReply === false) { var nr = document.createElement('span'); nr.className = 'nr'; nr.textContent = '· 답장할 수 없음'; nr.title = '보낸 사람이 같은 팀 계정 목록에 없어 답장할 수 없습니다(다른 팀 · 사용 중지된 계정 · 계정 없는 PC).'; mf.appendChild(nr); }
-      else { var rp = document.createElement('button'); rp.type = 'button'; rp.className = 'rp'; rp.textContent = '답장';
-        rp.onclick = function(ev){ ev.stopPropagation(); bellRead([x.id]); bellCompose(m.closest('.appnav-pop'), x.fromId || x.from); };
-        mf.appendChild(rp); } m.appendChild(mt); m.appendChild(mb); var mi = window.WB_MSG_IMGS(x.img); if (mi) m.appendChild(mi); m.appendChild(mf);
+    if (kind === 'n' && x.kind === 'message') {   // 메시지(2026-12-21 묶음): 「메시지 · 새 요청 / 답장 / 끝남」 + 제목 + 보낸 사람 · 첫 줄. 누르면 설정 › 메시지의 그 묶음(답장은 거기서)
+      var m = document.createElement('a'); m.className = 'it msg2' + (!x.read ? ' new' : ''); m.href = 'Account.html#message/' + encodeURIComponent(x.th || x.grp || x.id);
+      var mk = document.createElement('span'); mk.className = 'k'; mk.textContent = '메시지' + (x.close ? ' · 끝남' : x.th ? ' · 답장' : x.subj ? ' · 새 요청' : '');   // 제목 없는 예전 메시지는 「메시지」만
+      var mt = document.createElement('span'); mt.className = 't'; mt.textContent = x.subj || String(x.body || '').split('\n')[0].slice(0, 60) || x.title;
+      var due = x.due && !x.th ? (x.due < new Date().toISOString().slice(0, 10) ? '기한 ' + x.due.slice(5) + ' 지남' : '기한 ' + x.due.slice(5)) : '';
+      var ms = document.createElement('span'); ms.className = 's'; ms.textContent = [x.from || '', String(x.body || '').split('\n')[0].slice(0, 60), due, String(x.at || '').slice(11, 16)].filter(Boolean).join(' · ');
+      m.appendChild(mk); m.appendChild(mt); m.appendChild(ms);
       m.onclick = function(){ if (!x.read) bellRead([x.id]); };
       return m;
     }
@@ -453,7 +386,7 @@
     var old = document.querySelector('.appnav-pop'); if (old) { old.remove(); return; }
     var pop = document.createElement('div'); pop.className = 'appnav-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', '알림');
     var top = document.createElement('div'); top.className = 'tp';
-    var nb = document.createElement('button'); nb.type = 'button'; nb.textContent = '메시지 보내기'; nb.onclick = function(){ bellCompose(pop); };
+    var nb = document.createElement('a'); nb.className = 'pbtn'; nb.href = 'Account.html#message/write'; nb.textContent = '메시지 쓰기';
     top.appendChild(nb); pop.appendChild(top);
     var sec = function(title, n, items, kind, empty){
       var hd = document.createElement('div'); hd.className = 'hd'; var b = document.createElement('b'); b.textContent = title + (n ? ' ' + n : ''); hd.appendChild(b);
@@ -474,6 +407,9 @@
       all.onclick = function(){ bellRead(bellData.n.items.filter(function(x){ return !x.read; }).map(function(x){ return x.id; })); pop.remove(); };
       nh.appendChild(all);
     }
+    var ft = document.createElement('div'); ft.className = 'pf';   // 2026-12-21: 메시지 · 알림 내역으로
+    ft.innerHTML = '<a class="pbtn" href="Account.html#message">받은 메시지 모두 보기</a><a class="pbtn" href="Account.html#notices">알림 내역</a>';
+    pop.appendChild(ft);
     document.body.appendChild(pop);
     var r = btn.getBoundingClientRect(); pop.style.top = (r.bottom + 6 + window.scrollY) + 'px'; pop.style.left = Math.max(8, Math.min(r.right - pop.offsetWidth, window.innerWidth - pop.offsetWidth - 8)) + 'px';
   }
@@ -519,10 +455,10 @@
     if (skip) return;
     var old = document.querySelector('.wb-msgtoast'); if (old) old.remove();
     var t = document.createElement('div'); t.className = 'wb-msgtoast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
-    var b = document.createElement('b'); b.textContent = nw.length === 1 ? (nw[0].from || '누군가') + '님의 메시지가 왔습니다' : '메시지 ' + nw.length + '건이 왔습니다';
-    var p = document.createElement('span'); p.textContent = nw.length === 1 ? String(nw[0].body || '').split('\n')[0].slice(0, 60) : nw.map(function(x){ return x.from; }).filter(function(v, i, a){ return a.indexOf(v) === i; }).join(', ');
+    var b = document.createElement('b'); b.textContent = nw.length === 1 ? (nw[0].from || '누군가') + '님의 ' + (nw[0].th ? '답장이' : '메시지가') + ' 왔습니다' : '메시지 ' + nw.length + '건이 왔습니다';
+    var p = document.createElement('span'); p.textContent = nw.length === 1 ? (nw[0].subj || String(nw[0].body || '').split('\n')[0]).slice(0, 60) : nw.map(function(x){ return x.from; }).filter(function(v, i, a){ return a.indexOf(v) === i; }).join(', ');
     t.appendChild(b); if (p.textContent) t.appendChild(p);
-    t.onclick = function(){ t.remove(); var bt = bells && bells.querySelector('button'); if (bt && !document.querySelector('.appnav-pop')) bellPanel(bt); };
+    t.onclick = function(){ t.remove(); if (nw.length === 1) { bellRead([nw[0].id]); location.href = 'Account.html#message/' + encodeURIComponent(nw[0].th || nw[0].grp || nw[0].id); return; } var bt = bells && bells.querySelector('button'); if (bt && !document.querySelector('.appnav-pop')) bellPanel(bt); };
     document.body.appendChild(t);
     setTimeout(function(){ t.classList.add('out'); setTimeout(function(){ t.remove(); }, 300); }, 2000);
   }

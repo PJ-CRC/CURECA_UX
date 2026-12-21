@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>설정</title>
-<meta name="description" content="계정 정보 · 비밀번호 변경 · 메시지 · 알림 내역을 보고, 시작 안내로 갑니다.">
+<meta name="description" content="계정 정보 · 비밀번호 변경 · 메시지(받은 · 보낸 · 답장) · 알림 내역을 보고, 시작 안내로 갑니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="appnav.css">
 <script src="common.js"></script>
@@ -37,15 +37,86 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
 .msg{font-size:13px}
 .msg.bad{color:var(--red)} .msg.ok{color:var(--ok)}
 .hint{font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
-/* 보낸 메시지(2026-12-03) */
-.sent-h{margin-bottom:6px} .sent-h h2{margin:0} .sent-h .sp{flex:1}
-.sent-h .cnt{font-size:12.5px;font-weight:600;color:var(--ink-3)}
 .btn.sm{height:30px;padding:0 12px;font-size:13px}
-.sent{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.sent li{padding:10px 2px;border-bottom:1px solid var(--line)}
-.sent .h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
-.sent .to{font-weight:700;color:var(--ink)}
-.sent .b{margin-top:3px;white-space:pre-wrap;word-break:break-word;font-size:13.5px;line-height:1.55}
+.sp{flex:1}
+/* 메시지(2026-12-21 묶음): 목록 · 보기 · 쓰기 */
+.m-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.seg .n{margin-left:4px;font-size:12px;color:var(--accent)}
+.st{flex:none;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.st.wait{background:var(--warn-soft,#fff4d6);color:var(--warn,#9a6700)}
+.st.ans{background:var(--accent-soft);color:var(--accent)}
+.st.done{background:var(--surface-2);color:var(--ink-3)}
+.lk{display:inline-flex;align-items:center;gap:4px;max-width:100%;font-size:12px;font-weight:600;padding:1px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink-2);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.lk b{color:var(--ink-3);font-weight:600}
+a.lk:hover{border-color:var(--ink-3)}
+.due{font-size:12px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+.due.over{color:var(--red)}
+.ml{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ml li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ml li:hover{background:var(--surface-2)}
+.ml li:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ml .who{font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ml .sub{display:flex;align-items:center;gap:8px;min-width:0}
+.ml .sub .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.ml .sub .rc{flex:none;font-size:12px;color:var(--ink-3)}
+.ml .pv{grid-column:2;min-width:0;font-size:12.5px;color:var(--ink-3);display:flex;gap:8px;align-items:center}
+.ml .pv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ml .r{grid-column:3;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ml .tm{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.ml li.new .who,.ml li.new .sub .tt{font-weight:700;color:var(--ink)}
+.ml li.new{box-shadow:inset 3px 0 0 var(--accent)}
+.m-back{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;margin-bottom:10px}
+.m-back:hover{color:var(--ink)}
+.vh{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+.vh h2{margin:0;font-size:18px;line-height:1.4;word-break:break-word}
+.vm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+.th{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.th li{padding:14px 2px;border-bottom:1px solid var(--line)}
+.th .h{display:flex;align-items:baseline;gap:8px;font-size:12.5px;color:var(--ink-3)}
+.th .h b{font-size:13.5px;color:var(--ink)}
+.th .h .me{font-size:11.5px;font-weight:700;padding:0 7px;border-radius:999px;background:var(--surface-2);color:var(--ink-3)}
+.th .b{margin-top:6px;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.65}
+.th .cl{margin-top:6px;font-size:13px;color:var(--ink-3)}
+.rp{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.m-ta{display:block;width:100%;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 10px;font:inherit;font-size:14px;line-height:1.55}
+.m-ta:focus,.m-in:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.rp .m-ta{min-height:64px}
+.rp .rb{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+label.chk{display:inline-flex;flex-direction:row;align-items:center;gap:6px;margin:0;max-width:none;font-size:13px;font-weight:500;color:var(--ink-2)}
+label.chk input{height:auto;width:15px;margin:0;accent-color:var(--accent)}
+.fm{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px 14px;align-items:center}
+.fm .l{font-size:13px;font-weight:700;color:var(--ink-2)}
+.fm .l small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px}
+.fm .l.top{align-self:start;padding-top:8px}
+.m-in{height:38px;width:100%}
+.fm .m-ta{min-height:150px}
+.tos{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:4px 8px}
+.tos:focus-within{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.tos .p{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:600;padding:1px 2px 1px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.tos .p button,.lks .lk button{border:0;background:none;padding:0 5px;cursor:pointer;color:inherit;font-size:14px;line-height:1}
+.tos input{flex:1;min-width:160px;height:28px;border:0;padding:0 2px;background:none;font-size:13px}
+.tos input:focus{outline:0}
+.pp{position:absolute;z-index:5;left:-1px;right:-1px;top:calc(100% + 4px);max-height:240px;overflow:auto;margin:0;padding:4px 0;list-style:none;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.pp li{padding:6px 12px;font-size:13px;cursor:pointer}
+.pp li[aria-selected="true"],.pp li:hover{background:var(--surface-2)}
+.pp .em{color:var(--ink-3);cursor:default}
+.lks{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lks .lk{padding-right:2px}
+.rf{grid-column:2;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2)}
+.rf .rfb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.rf .rfb input{flex:1;min-width:180px;height:30px;font-size:13px}
+.rf ul{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto}
+.rf li button{display:flex;gap:8px;align-items:center;width:100%;padding:6px 8px;border:0;border-radius:6px;background:none;text-align:left;font-size:13px;cursor:pointer}
+.rf li button:hover,.rf li button:focus-visible{background:var(--surface)}
+.rf li button b{flex:none;font-size:12px;color:var(--ink-3);font-weight:600;width:28px}
+.rf li button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cimg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cimg[hidden]{display:none}
+.cimg .ci{position:relative}
+.cimg .ci img{display:block;height:64px;max-width:120px;object-fit:cover;border:1px solid var(--line);border-radius:6px}
+.cimg .ci button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:12px;line-height:1;cursor:pointer}
+.fb{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+@media (max-width:720px){ .ml li{grid-template-columns:minmax(0,1fr) auto} .ml .who{grid-column:1} .ml .sub,.ml .pv{grid-column:1} .ml .r{grid-column:2;grid-row:1 / span 3} .fm{grid-template-columns:minmax(0,1fr)} .rf{grid-column:1} .fm .l.top{padding-top:0} }
 .pager{display:flex;gap:4px;justify-content:center;margin-top:12px}
 .pager button{min-width:30px;height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:13px;cursor:pointer}
 .pager button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:700}
@@ -108,16 +179,40 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
   </section>
   </div>
   <div class="set-sec" data-sec="message" hidden>
-  <section class="card" aria-labelledby="cmpH">
-    <h2 id="cmpH">메시지 보내기</h2>
-    <p class="hint">같은 팀 사람에게 보냅니다. 받는 사람은 위쪽 종 아이콘(알림)에서 봅니다. 아무도 고르지 않으면 우리 팀 전체에게 갑니다.</p>
-    <div class="wb-cmp" id="cmpHost"></div>
+  <!-- 목록 -->
+  <section class="card" id="mList" aria-label="메시지 목록">
+    <div class="m-bar">
+      <div class="seg" role="group" aria-label="편지함"><button type="button" data-box="in" aria-pressed="true">받은 메시지</button><button type="button" data-box="out" aria-pressed="false">보낸 메시지</button></div>
+      <div class="seg" role="group" aria-label="상태"><button type="button" data-st="all" aria-pressed="true">전체</button><button type="button" data-st="wait" aria-pressed="false">답 기다림</button><button type="button" data-st="answered" aria-pressed="false">답함</button><button type="button" data-st="done" aria-pressed="false">끝남</button></div>
+      <span class="sp"></span>
+      <a class="btn primary" href="#message/write" id="mNew" style="display:inline-flex;align-items:center;text-decoration:none">메시지 쓰기</a>
+    </div>
+    <div id="mRows"><p class="hint">불러오는 중…</p></div>
+    <nav class="pager" id="mPager" aria-label="메시지 페이지"></nav>
   </section>
-  <section class="card" aria-labelledby="sentH">
-    <div class="row sent-h"><h2 id="sentH">보낸 메시지 <span class="cnt" id="sentCnt"></span></h2><span class="sp"></span><button class="btn sm" type="button" id="sentReload">새로 보기</button></div>
-    <p class="hint">위쪽 메뉴 종 아이콘(알림)의 [메시지 보내기]로 보낸 것입니다. 최근 30일. 받는 사람이 읽었는지는 받는 PC에만 남아 여기서는 보이지 않습니다.</p>
-    <div id="sentList"><p class="hint">불러오는 중…</p></div>
-    <nav class="pager" id="sentPager" aria-label="보낸 메시지 페이지"></nav>
+  <!-- 보기 · 답장 -->
+  <section class="card" id="mView" aria-label="메시지 보기" hidden></section>
+  <!-- 쓰기 -->
+  <section class="card" id="mWrite" aria-labelledby="mwH" hidden>
+    <a class="m-back" href="#message" id="mwBack">← 받은 메시지</a>
+    <h2 id="mwH" style="margin:0 0 16px;font-size:16px">메시지 쓰기</h2>
+    <div class="fm">
+      <span class="l" id="mwToL">받는 사람</span>
+      <div class="tos" id="mwTos"><input id="mwTo" autocomplete="off" placeholder="이름 찾기 · 비우면 우리 팀 전체" aria-labelledby="mwToL" role="combobox" aria-expanded="false" aria-controls="mwPp"><ul class="pp" id="mwPp" role="listbox" tabindex="-1" hidden></ul></div>
+      <label class="l" for="mwSubj">제목</label>
+      <input class="m-in" id="mwSubj" maxlength="120" placeholder="무엇을 부탁하거나 알리는지 한 줄로">
+      <span class="l">관련<small>선택</small></span>
+      <div class="lks" id="mwRefs"><button class="btn sm" type="button" id="mwRefBtn" aria-expanded="false">+ 요청 · 화면 · 문서 · 일정 걸기</button></div>
+      <div class="rf" id="mwRf" hidden>
+        <div class="rfb"><div class="seg" role="group" aria-label="종류"><button type="button" data-rt="" aria-pressed="true">전체</button><button type="button" data-rt="req" aria-pressed="false">요청</button><button type="button" data-rt="screen" aria-pressed="false">화면</button><button type="button" data-rt="doc" aria-pressed="false">문서</button><button type="button" data-rt="sched" aria-pressed="false">일정</button></div><input id="mwRq" type="search" placeholder="찾기" aria-label="관련 항목 찾기"></div>
+        <ul id="mwRl"></ul>
+      </div>
+      <label class="l" for="mwDue">기한<small>선택</small></label>
+      <input class="m-in" id="mwDue" type="date" style="max-width:200px">
+      <label class="l top" for="mwBody">내용</label>
+      <div><textarea class="m-ta" id="mwBody" maxlength="2000" placeholder="보낼 내용 (Ctrl+Enter 보내기 · 그림은 Ctrl+V로 붙여 넣기)"></textarea><div class="cimg" id="mwImg" hidden></div></div>
+    </div>
+    <div class="fb"><span class="msg" id="mwMsg" role="status">받는 사람은 위쪽 종 아이콘(알림)에서 바로 봅니다.</span><span class="sp"></span><a class="btn" href="#message" style="display:inline-flex;align-items:center;text-decoration:none">취소</a><button class="btn primary" type="button" id="mwSend">보내기</button></div>
   </section>
   </div>
   <div class="set-sec" data-sec="notices" hidden>
@@ -171,44 +266,26 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
     var MG = { teamProjects: '팀 프로젝트 링크 관리' };
     $('uManages').textContent = m.user.admin ? '모두 (최고관리자)' : (m.user.manages || []).length ? m.user.manages.map(function(k){ return MG[k] || k; }).join(' · ') + (teams.length ? '' : ' (소속 팀이 없어 지금은 쓸 수 없음)') : '없음';
   }).catch(function(){ $('srv').textContent = '서버 없음'; $('srv').className = 'badge off'; });
-  /* 보낸 메시지(2026-12-03): GET /api/notices/sent, 한 쪽에 5건(넘으면 페이지 번호) */
-  var SENT = [], sPage = 1, PER = 5;
   function fmtAt(t){ var d = new Date(t); if (isNaN(d)) return esc(t || ''); var p = function(n){ return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
   /* 메시지 그림(2026-12-21): appnav.js WB_MSG_IMGS와 같은 모양 */
   function imgsHtml(list){ var w = window.WB_MSG_IMGS && window.WB_MSG_IMGS(list); return w ? '<div class="nt-img">' + w.outerHTML + '</div>' : ''; }
-  function renderSent(){
-    $('sentCnt').textContent = SENT.length ? SENT.length + '건' : '';
-    if (!SENT.length) { $('sentList').innerHTML = '<p class="hint" style="margin:0">보낸 메시지가 없습니다.</p>'; $('sentPager').innerHTML = ''; return; }
-    var pages = Math.max(1, Math.ceil(SENT.length / PER)); if (sPage > pages) sPage = pages;
-    $('sentList').innerHTML = '<ul class="sent">' + SENT.slice((sPage - 1) * PER, sPage * PER).map(function(x){
-      return '<li><div class="h"><span class="to">받는 사람 · ' + esc(x.to === '*' ? '팀 전체' + (x.team ? ' (' + x.team + ')' : '') : x.to) + '</span><time>' + fmtAt(x.at) + '</time></div><div class="b">' + esc(x.body) + '</div>' + imgsHtml(x.img) + '</li>';
-    }).join('') + '</ul>';
-    var h = ''; for (var i = 1; i <= pages && pages > 1; i++) h += '<button type="button" data-sp="' + i + '"' + (i === sPage ? ' class="on" aria-current="page"' : '') + '>' + i + '</button>';
-    $('sentPager').innerHTML = h;
-  }
-  function loadSent(){
-    fetch('/api/notices/sent', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : { items: [] }; })
-      .then(function(d){ SENT = d.items || []; renderSent(); }).catch(function(){ $('sentList').innerHTML = '<p class="hint" style="margin:0">불러오지 못했습니다.</p>'; });
-  }
   /* ── 설정 구역 고르기(2026-12-15): 주소 #account · #password · #message · #notices. 왼쪽 목록은 appnav.js(#setSide) ── */
   var SEC = {
     account: ['계정 정보', '아이디 · 이름 · 소속 팀 · 쓸 수 있는 메뉴입니다. 이름 · 메뉴는 최고관리자가 바꿉니다.'],
     password: ['비밀번호 변경', '이 계정의 로그인 비밀번호를 바꿉니다.'],
-    message: ['메시지', '같은 팀 사람에게 메시지를 보내고, 보낸 메시지를 봅니다.'],
+    message: ['메시지', '같은 팀 사람과 요청을 주고받습니다. 답장은 그 메시지 아래에 이어집니다.'],
     notices: ['알림 내역', '나에게 온 알림과 메시지입니다. 위쪽 종 아이콘(알림)과 같은 목록이고, 누르면 읽음으로 바뀝니다.']
   };
-  var replyTo = '';
   function showSec(){
-    var k = (location.hash || '').slice(1); if (!SEC[k]) k = 'account';
+    var hs = (location.hash || '').slice(1), k = hs.split('/')[0]; if (!SEC[k]) k = 'account';   // #message/{묶음} · #message/write(2026-12-21)
     [].forEach.call(document.querySelectorAll('.set-sec'), function(el){ el.hidden = el.dataset.sec !== k; });
     $('setH').textContent = SEC[k][0]; $('setP').textContent = SEC[k][1]; document.title = SEC[k][0] + ' · 설정';
-    if (k === 'message' && window.WB_COMPOSE && (!$('cmpHost').querySelector('.cmp') || replyTo)) { WB_COMPOSE($('cmpHost'), replyTo); replyTo = ''; }
+    if (k === 'message' && window.WB_MSG) WB_MSG.route(hs.slice(k.length + 1));
     if (k === 'notices') loadNt();
   }
   window.addEventListener('hashchange', showSec);
-  /* appnav.js(defer)가 WB_COMPOSE를 만든 뒤에 처음 그린다 */
+  /* appnav.js(defer)가 WB_MSG_IMGS를 만든 뒤에 처음 그린다 */
   window.addEventListener('DOMContentLoaded', showSec);
-  $('cmpHost').addEventListener('click', function(e){ if (e.target.closest('.cs')) setTimeout(loadSent, 1500); });
   /* ── 알림 내역(2026-12-15): GET /api/notices 전체, 한 쪽 10건. 누르면 읽음(POST action read) ── */
   var NT = [], ntF = 'all', ntPage = 1, NPER = 10;
   var KIND = { message: '메시지', weekly: '주간 요약', conflict: '동시 수정', agent: '감시', devreq: '개발 요청', answer: '답변', request: '요청', capture: '캡처', update: '업데이트', error: '오류' };
@@ -221,7 +298,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
     var pages = Math.max(1, Math.ceil(rows.length / NPER)); if (ntPage > pages) ntPage = pages;
     $('ntList').innerHTML = '<ul class="nt">' + rows.slice((ntPage - 1) * NPER, ntPage * NPER).map(function(x){
       var act = '';
-      if (x.kind === 'message' && x.canReply !== false) act += '<button type="button" class="nt-act" data-rp="' + esc(x.fromId || x.from || '') + '" data-id="' + esc(x.id) + '">답장</button>';
+      if (x.kind === 'message') act += '<a class="nt-act" href="#message/' + esc(encodeURIComponent(x.th || x.grp || x.id)) + '" data-id="' + esc(x.id) + '">메시지 보기</a>';   // 답장은 메시지 보기에서(2026-12-21)
       var lk = (function(v){ v = String(v == null ? '' : v).trim(); return /^[A-Za-z0-9_\-]+\.html(?:[?#][^\s<>"'`\\]*)?$/.test(v) ? v : ''; })(x.link);   // 이 사이트 페이지만(2026-12-18 보안 점검 4번 F1)
       if (lk) act += '<a class="nt-act" href="' + esc(lk) + '" data-id="' + esc(x.id) + '">열기</a>';
       return '<li class="' + (x.read ? '' : 'new') + (ntOpen[x.id] ? ' open' : '') + '" data-id="' + esc(x.id) + '"><div class="t">' + (x.read ? '' : '<b class="k nw">새 알림</b>') + '<b class="k">' + esc(KIND[x.kind] || '알림') + '</b><span>' + esc(x.title) + '</span></div>' +
@@ -245,18 +322,14 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
     fetch('/api/notices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'read', ids: ids }) }).catch(function(){});
   }
   $('ntList').addEventListener('click', function(e){
-    var rp = e.target.closest('[data-rp]'), li = e.target.closest('li[data-id]'); if (!li) return;
+    var li = e.target.closest('li[data-id]'); if (!li) return;
     if (e.target.closest('.nt-more')) { ntOpen[li.dataset.id] = !ntOpen[li.dataset.id]; renderNt(); }
     ntRead([li.dataset.id]);
-    if (rp) { replyTo = rp.dataset.rp; location.hash = '#message'; }
   });
   $('ntPager').addEventListener('click', function(e){ var b = e.target.closest('[data-np]'); if (!b) return; ntPage = +b.dataset.np; renderNt(); });
   document.querySelector('.seg').addEventListener('click', function(e){ var b = e.target.closest('[data-nf]'); if (!b) return; ntF = b.dataset.nf; ntPage = 1; renderNt(); });
   $('ntAll').addEventListener('click', function(){ ntRead(NT.filter(function(x){ return !x.read; }).map(function(x){ return x.id; })); });
   $('ntReload').addEventListener('click', loadNt);
-  $('sentReload').addEventListener('click', loadSent);
-  $('sentPager').addEventListener('click', function(e){ var b = e.target.closest('[data-sp]'); if (!b) return; sPage = +b.dataset.sp; renderSent(); });
-  loadSent();
   $('pwForm').addEventListener('submit', function(e){
     e.preventDefault(); var msg = $('pwMsg'); msg.className = 'msg bad';
     if ($('nw').value !== $('nw2').value) { msg.textContent = '새 비밀번호가 서로 다릅니다.'; return; }
@@ -270,5 +343,6 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:tra
 })();
 </script>
 <script src="appnav.js" defer></script>
+<script src="messages.js" defer></script>
 </body>
 </html>

@@ -39,7 +39,7 @@ function saveImgs(list) {
 // 이 사람이 볼 수 있는 그림인지(받은 메시지 · 보낸 메시지에 있는 것만) → 파일 경로
 function imgFile(f) {
   const nm = imgName(f); if (!nm) return '';
-  const ok = mine().items.some((o) => core.arr(o.img).includes(nm)) || sent().some((o) => core.arr(o.img).includes(nm));
+  const ok = mine().items.some((o) => core.arr(o.img).includes(nm)) || msgView().msgs.some((o) => core.arr(o.img).includes(nm));
   const p = path.join(IMG_DIR(), nm); return ok && fs.existsSync(p) ? p : '';
 }
 
@@ -68,6 +68,12 @@ function add(o) {
   if (o.grp) { n.grp = cut(o.grp, 40); n.cc = core.arr(o.cc).slice(0, 50).map((x) => cut(x, 60)); }   // 여러 명에게 보낸 메시지(2026-12-07)
   if (o.pc) n.pc = cut(o.pc, 80);
   const im = core.arr(o.img).map(imgName).filter(Boolean).slice(0, IMG_N); if (im.length) n.img = im;   // 2026-12-04: 이 PC(slug)에서만 보이는 알림(이름 없는 PC가 남긴 개발 요청의 결과)
+  // 메시지 묶음(2026-12-21): 제목 · 기한 · 관련 · 묶음(th = 처음 메시지) · 끝냄
+  if (o.subj) n.subj = cut(o.subj, 120);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(String(o.due || ''))) n.due = String(o.due);
+  const rf = cleanRefs(o.refs); if (rf.length) n.refs = rf;
+  if (o.th) n.th = cut(o.th, 80);
+  if (o.close) n.close = true;
   try { fs.mkdirSync(DIR(), { recursive: true }); core.writeJson(path.join(DIR(), id + '.json'), n); core.syncWant(); } catch (e) { return null; }
   return n;
 }
@@ -100,31 +106,111 @@ function people() {
   return core.readAccounts().filter((a) => a.active !== false && a.name && a.name !== me && core.userTeams(a).some((t) => mine.includes(String(t))))
     .map((a) => ({ id: String(a.id), name: String(a.name) })).sort((x, y) => x.name.localeCompare(y.name, 'ko'));
 }
+/* 메시지 묶음(2026-12-21 사용자 요청 「메일처럼 - 제목 · 답장 · 상태」): 처음 메시지(제목 · 관련 · 기한)와 그 답장을 한 묶음(th)으로 본다.
+   - 저장은 그대로 한 건에 파일 하나(여러 명이면 사람마다 한 건, 같은 grp). 답장은 묶음의 다른 사람 모두에게 같은 방식으로 보낸다(th = 처음 메시지의 grp || id)
+   - 상태는 따로 저장하지 않고 묶음에서 셈: 끝냄(close)이 있으면 「끝남」, 마지막 글이 처음 보낸 사람 것이면 「답 기다림」, 아니면 「답함」
+   - 끝냄은 답장 한 건(close:true, 글 없어도 됨) - 누가 언제 끝냈는지 남고, 여러 PC가 같은 파일을 고치지 않는다 */
+const REF_T = { req: '요청', screen: '화면', doc: '문서', sched: '일정' };
+function cleanRefs(list) {
+  return core.arr(list).slice(0, 5).map((r) => (r && REF_T[r.t] ? { t: r.t, label: cut(r.label, 80), link: safeLink(cut(r.link, 300)) } : null)).filter((r) => r && r.label);
+}
+// 받는 사람(사람 목록 · 없으면 팀 전체)에게 같은 내용을 보낸다. 여러 명이면 사람마다 한 건(같은 grp)
+function deliver(ps, team, base) {
+  const u = core.meInfo().user, me = myNameNow() || C.pcName;
+  const common = Object.assign({ kind: 'message', from: me, fromId: u ? u.id : '' }, base);
+  if (!ps) { const n = add(Object.assign({ to: '*', team }, common)); if (!n) throw new Error('보내지 못했습니다(이력 공유 폴더를 쓸 수 없음).'); return n; }
+  if (ps.length === 1) { const n = add(Object.assign({ to: ps[0].name, toId: ps[0].id, team: '' }, common)); if (!n) throw new Error('보내지 못했습니다(이력 공유 폴더를 쓸 수 없음).'); return n; }
+  const grp = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), cc = ps.map((p) => p.name);
+  const out = ps.map((p) => add(Object.assign({ to: p.name, toId: p.id, team: '', grp, cc }, common)));
+  if (out.some((n) => !n)) throw new Error('일부를 보내지 못했습니다(이력 공유 폴더를 쓸 수 없음).');
+  return out[0];
+}
 function send(b) {
-  const me = myNameNow(), body = cut(b.body, 1000), u = core.meInfo().user;
-  let to = cut(b.to, 60);
-  if (!body && !core.arr(b.images).length) throw new Error('보낼 글을 적거나 이미지를 붙여 넣어 주세요.');
-  const img = saveImgs(b.images);
+  const me = myNameNow() || C.pcName, body = cut(b.body, 2000), close = !!b.close;
+  if (!body && !core.arr(b.images).length && !close) throw new Error('보낼 글을 적거나 이미지를 붙여 넣어 주세요.');
+  if (b.th) return reply(b, body, close);
+  const subj = cut(b.subj, 120) || cut(body.split('\n')[0], 60) || '(제목 없음)';
+  const extra = { subj, due: b.due, refs: b.refs };
   // 여러 명에게(2026-12-07): toIds = 계정 아이디 목록. 사람마다 한 건씩 남기고(받는 사람 · 읽음이 사람마다 따로), 같은 grp로 묶어 받는 사람 모두(cc)를 함께 적는다
   if (Array.isArray(b.toIds) && b.toIds.length > 1) {
     const ps = people(), ids = [...new Set(b.toIds.map(String))].slice(0, 50);
     const got = ids.map((id) => ps.find((x) => x.id === id));
     const miss = ids.filter((id, i) => !got[i]);
     if (miss.length) throw new Error('받는 사람을 찾지 못했습니다: ' + miss.join(', ') + '. 같은 팀 계정이 아니거나 사용 중지됐을 수 있습니다.');
-    const grp = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), cc = got.map((p) => p.name);
-    const out = got.map((p) => add({ to: p.name, toId: p.id, team: '', kind: 'message', title: `${me || C.pcName}님의 메시지 (${cc.length}명에게)`, body, from: me || C.pcName, fromId: u ? u.id : '', grp, cc, img }));
-    if (out.some((n) => !n)) throw new Error('일부를 보내지 못했습니다(이력 공유 폴더를 쓸 수 없음).');
-    return out[0];
+    const img = saveImgs(b.images);
+    return deliver(got, '', Object.assign({ title: me + '님의 메시지 (' + got.length + '명에게)', body, img }, extra));
   }
   if (Array.isArray(b.toIds) && b.toIds.length === 1) b = Object.assign({}, b, { toId: String(b.toIds[0]), to: '' });
+  const to = cut(b.to, 60);
   // 받는 사람: 아이디(toId)를 먼저, 없으면 이름(2026-12-04)
-  const p = to === '*' && !b.toId ? null : people().find((x) => (b.toId ? x.id === String(b.toId) : x.name === to));
-  if ((to !== '*' || b.toId) && !p) throw new Error('받는 사람을 찾지 못했습니다' + (to ? ': ' + to : '') + '. 같은 팀 계정이 아니거나 이름이 바뀌었을 수 있습니다.');
-  if (p) to = p.name;
-  const team = to === '*' ? core.currentTeam() : '';
-  const n = add({ to, toId: p ? p.id : '', team, kind: 'message', title: `${me || C.pcName}님의 메시지` + (to === '*' ? ' (팀 전체)' : ''), body, from: me || C.pcName, fromId: u ? u.id : '', img });
-  if (!n) throw new Error('보내지 못했습니다(이력 공유 폴더를 쓸 수 없음).');
-  return n;
+  const p = (to === '*' || !to) && !b.toId ? null : people().find((x) => (b.toId ? x.id === String(b.toId) : x.name === to));
+  if ((to && to !== '*' || b.toId) && !p) throw new Error('받는 사람을 찾지 못했습니다' + (to ? ': ' + to : '') + '. 같은 팀 계정이 아니거나 이름이 바뀌었을 수 있습니다.');
+  const img = saveImgs(b.images);
+  return deliver(p ? [p] : null, core.currentTeam(), Object.assign({ title: me + '님의 메시지' + (p ? '' : ' (팀 전체)'), body, img }, extra));
+}
+// 답장 · 끝냄: 묶음의 처음 메시지에 있던 사람(보낸 사람 + 받은 사람) 가운데 나를 뺀 모두에게. 팀 전체에 보낸 것은 다시 팀 전체로
+function reply(b, body, close) {
+  const F = findThread(String(b.th)); if (!F) throw new Error('답할 메시지를 찾지 못했습니다(지난 ' + KEEP_DAYS + '일 것만 남습니다).');
+  const r = F.root, me = myNameNow() || C.pcName, v = F.v;
+  let ps = null;
+  if (!(r.to === '*' && !r.grp)) {
+    const copies = r.grp ? all().filter((o) => o.grp === r.grp) : [r];
+    const keys = [{ id: r.fromId, name: r.from }].concat(copies.map((o) => ({ id: o.toId, name: o.to }))).filter((k) => !v.isMe(k.id, k.name));
+    const ppl = people(), seen = new Set();
+    ps = keys.map((k) => ppl.find((p) => (k.id ? p.id === k.id : p.name === k.name))).filter((p) => p && !seen.has(p.id) && seen.add(p.id));
+    if (!ps.length) throw new Error('답장을 받을 사람이 같은 팀 계정 목록에 없습니다(다른 팀 · 사용 중지된 계정 · 계정 없는 PC).');
+  }
+  const img = saveImgs(b.images);
+  return deliver(ps, r.team || core.currentTeam(), { title: close ? me + '님이 끝남으로 바꿈' : me + '님의 답장' + (ps && ps.length > 1 ? ' (' + ps.length + '명에게)' : ps ? '' : ' (팀 전체)'), body, img, subj: r.subj || F.s.subj, th: F.s.id, close });
+}
+// 내가 볼 수 있는 메시지: 받은 것(mine) · 내가 보낸 것 · 함께 보는 계정(ALSO)이 보낸 것
+function msgView() {
+  const u = core.meInfo().user, uid = u ? String(u.id || '') : '', name = myNameNow();
+  const isMe = (id, nm) => (uid && id ? id === uid : !!name && nm === name);
+  const also = Object.keys(ALSO).filter((k) => uid && ALSO[k].includes(uid));
+  const inbox = mine().items.filter((o) => o.kind === 'message'), rd = new Map(inbox.map((o) => [o.id, !!o.read]));
+  const msgs = all().filter((o) => o.kind === 'message' && (!o.pc || o.pc === C.pcSlug) && (rd.has(o.id) || isMe(o.fromId, o.from) || (!!o.fromId && also.includes(o.fromId))));
+  return { msgs, rd, isMe, also };
+}
+const line1 = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean)[0] || '';
+function groupThreads(v) {
+  const L = new Map();   // 한 건(여러 명에게 보낸 것은 grp로 하나)
+  for (const o of v.msgs) {
+    const k = o.grp || o.id; let x = L.get(k);
+    if (!x) L.set(k, x = { key: k, m: o, ids: [], unread: false, toMe: false });
+    if (v.rd.has(o.id)) { x.ids.push(o.id); if (!v.rd.get(o.id)) x.unread = true; if (o.to === '*' || v.isMe(o.toId, o.to)) x.toMe = true; }
+  }
+  const T = new Map();
+  for (const x of L.values()) { const th = x.m.th || x.key; let t = T.get(th); if (!t) T.set(th, t = { id: th, list: [] }); t.list.push(x); }
+  return [...T.values()];
+}
+const sameP = (a, b) => (a.fromId && b.fromId ? a.fromId === b.fromId : a.from === b.from);
+function summarize(t, v) {
+  t.list.sort((a, b) => String(a.m.at).localeCompare(String(b.m.at)));
+  const rx = t.list.find((x) => x.key === t.id) || t.list[0], r = rx.m, last = t.list[t.list.length - 1].m;
+  // 예전 메시지(제목 없이 보낸 짧은 글, 2026-12-21 전)는 상태를 매기지 않는다(none) - 모두 「답 기다림」으로 남으면 할 일처럼 보인다
+  const legacy = !r.subj && !t.list.some((x) => x.m.th);
+  const status = legacy ? 'none' : t.list.some((x) => x.m.close) ? 'done' : sameP(last, r) ? 'wait' : 'answered';
+  const to = r.to === '*' ? '팀 전체' : r.cc && r.cc.length ? r.cc.join(', ') : r.to;
+  const lines = String(last.body || '').split('\n').map((x) => x.trim()).filter(Boolean);
+  const lastTxt = (legacy && t.list.length === 1 ? lines.slice(1).join(' ') : lines[0]) || (last.close ? '끝남으로 바꿨습니다.' : last.img && last.img.length ? '(이미지)' : '');
+  return { id: t.id, subj: r.subj || cut(line1(r.body), 60) || '(제목 없음)', from: r.from, fromId: r.fromId || '', to, team: r.team || '', mine: v.isMe(r.fromId, r.from),
+    toMe: rx.toMe || v.isMe(r.fromId, r.from), due: r.due || '', refs: r.refs || [], status, n: t.list.length - 1, at: last.at, startAt: r.at,
+    last: { from: last.from, body: cut(lastTxt, 140), close: !!last.close }, unread: t.list.some((x) => x.unread), ids: [].concat(...t.list.map((x) => x.ids)) };
+}
+function threads() { const v = msgView(); return groupThreads(v).map((t) => summarize(t, v)).sort((a, b) => String(b.at).localeCompare(String(a.at))); }
+function findThread(id) {
+  const v = msgView(), t = groupThreads(v).find((x) => x.id === id); if (!t) return null;
+  const s = summarize(t, v), rx = t.list.find((x) => x.key === t.id) || t.list[0];
+  return { v, t, s, root: rx.m };
+}
+// 한 묶음 보기: 처음 메시지 + 답장(오래된 것이 위). 답장할 수 있는지(받을 사람이 같은 팀 계정 목록에 있는지)도
+function thread(id) {
+  const F = findThread(String(id || '')); if (!F) return null;
+  const r = F.root, ppl = people();
+  const canReply = r.to === '*' && !r.grp ? true : [{ id: r.fromId, name: r.from }].concat((r.grp ? all().filter((o) => o.grp === r.grp) : [r]).map((o) => ({ id: o.toId, name: o.to })))
+    .some((k) => !F.v.isMe(k.id, k.name) && ppl.some((p) => (k.id ? p.id === k.id : p.name === k.name)));
+  return { thread: F.s, canReply, msgs: F.t.list.map((x) => ({ id: x.m.id, at: x.m.at, from: x.m.from, mine: F.v.isMe(x.m.fromId, x.m.from), body: x.m.body || '', img: x.m.img || [], close: !!x.m.close })) };
 }
 // 보낸 메시지(2026-12-03, 내 정보): 내가 보낸 메시지(최근 30일, 새것이 위). 받는 사람이 읽었는지는 PC마다 따로 남아 알 수 없다
 function sent() {
@@ -154,4 +240,4 @@ function rename(id, from, to) {
   if (n) core.syncWant();
   return n;
 }
-module.exports = { add, has, all, mine, markRead, people, send, sent, rename, imgFile };
+module.exports = { add, has, all, mine, markRead, people, send, sent, rename, imgFile, threads, thread };
