@@ -231,3 +231,11 @@
 {"at":"2026-12-21T05:18:32.001Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
 {"at":"2026-12-21T05:18:32.142Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-21T05:18:34.859Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
+{"at":"2026-12-21T05:18:35.284Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Change_History","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-21T05:18:40.506Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Change_History","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-21T05:18:40.784Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Usage_Stats","tab":"","from":"Change_History","fromTab":"","via":"nav"}
+{"at":"2026-12-21T05:18:41.684Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Usage_Stats","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
+{"at":"2026-12-21T05:18:41.749Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Change_History","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
+{"at":"2026-12-21T05:18:42.570Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Change_History","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-21T05:18:42.639Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Figma_Workbench","tab":"","from":"Change_History","fromTab":"","via":"nav"}
+{"at":"2026-12-21T05:18:43.687Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Figma_Workbench","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
