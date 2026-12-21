@@ -5,6 +5,85 @@
    3. 이 PC 작업자의 Claude 사용 한도(5시간 · 주간 %, 초기화까지 남은 시간)를 버전 앞에 표시한다.
       Claude가 깰 때마다 workbench/.plan_usage.json에 적는다(CLAUDE.md). %는 그때 값, 남은 시간은 여기서 계산한다.
    작업할 Figma 파일 · 페이지는 시작 안내 3단계의 작업 링크로만 정한다(상단 메뉴에서 고르지 않는다). */
+/* ── 메뉴 이용 기록(2026-12-21): 어떤 화면에서 어떤 버튼을 누르고 어디로 옮겨 가는지만 서버에 남긴다(node/server/uilog.js).
+   기록만 한다 - 화면 동작은 바뀌지 않는다. 머문 시간 · 입력한 글 · 사람 이름은 남기지 않는다.
+   - view: 페이지를 열 때(어디서 · 어떻게: 위쪽 메뉴 nav · 화면 안 링크 link · 뒤로 back · 새로 고침 reload · 바로 direct)
+   - tab: 같은 페이지 안에서 탭을 바꿀 때(일정/작업 ?tab= · UX 문서 ?doc=)
+   - click: 버튼 · 링크 · 탭 · 펼치기를 누를 때(그 글자, 숫자는 #)
+   - 30분 넘게 아무것도 안 하면 다음 것은 새 묶음(sid) ── */
+(function(){
+  if (location.protocol === 'file:' || !window.fetch) return;
+  var EMBED = window.top !== window && (function(){ try { return window.top.location.origin === location.origin; } catch(e){ return false; } })();
+  var DEF = { Work: 'schedule', Common_UX_Guide: 'rule' };   // 주소에 탭이 없을 때의 첫 탭
+  function pageOf(loc){ return decodeURIComponent(String(loc.pathname || '').split('/').pop().replace(/\.html?$/i, '')) || 'Common_UX_Guide'; }
+  function tabOf(loc, pg){ var q = new URLSearchParams(loc.search || ''); return q.get('tab') || q.get('doc') || DEF[pg] || ''; }
+  /* 안쪽 틀(UX 문서 탭 안의 문서 보기)에서 누른 것은 바깥 화면 · 탭으로 센다 */
+  var host = EMBED ? window.top.location : location;
+  function here(){ var pg = pageOf(host); return { page: pg, tab: tabOf(host, pg) }; }
+  function sid(){
+    var o = null, now = Date.now(); try { o = JSON.parse(localStorage.getItem('wb.uilog.sid') || 'null'); } catch(e){}
+    if (!o || now - o.last > 30 * 60000) o = { id: now.toString(36) + Math.random().toString(36).slice(2, 6) };
+    o.last = now; try { localStorage.setItem('wb.uilog.sid', JSON.stringify(o)); } catch(e){}
+    return o.id;
+  }
+  var Q = [];
+  function push(o){ o.at = new Date().toISOString(); o.sid = sid(); Q.push(o); if (Q.length >= 50) flush(); }
+  function flush(beacon){
+    if (!Q.length) return; var body = JSON.stringify({ items: Q.splice(0, Q.length) });
+    try {
+      if (beacon && navigator.sendBeacon) navigator.sendBeacon('/api/uilog', new Blob([body], { type: 'application/json' }));
+      else fetch('/api/uilog', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function(){});
+    } catch(e){}
+  }
+  setInterval(flush, 10000);
+  window.addEventListener('pagehide', function(){ flush(true); });
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(true); });
+
+  /* 페이지 열기: 누른 링크가 남긴 표시(10초 안, 새 탭으로 연 것도)로 어디서 왔는지, 없으면 referrer */
+  var cur = here();
+  /* 따로 연 문서 화면(UX_Guide)은 곧바로 UX 문서 탭으로 넘어가니(2026-12-18) 세지 않고, 넘어간 화면이 어디서 왔는지 받는다 */
+  if (!EMBED && cur.page !== 'UX_Guide') {
+    var nx = null; try { nx = JSON.parse(localStorage.getItem('wb.uilog.next') || 'null'); localStorage.removeItem('wb.uilog.next'); } catch(e){}
+    var nt = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type || '';
+    var v = { t: 'view', page: cur.page, tab: cur.tab, from: '', fromTab: '', via: 'direct' };
+    if (nt === 'reload') v.via = 'reload';
+    else if (nt === 'back_forward') v.via = 'back';
+    else if (nx && Date.now() - nx.at < 10000) { v.from = nx.page; v.fromTab = nx.tab; v.via = nx.via; }
+    if (v.via !== 'link' && v.via !== 'nav' && document.referrer) { try { var r = new URL(document.referrer); if (r.origin === location.origin) { v.from = pageOf(r); v.fromTab = tabOf(r, v.from); } } catch(e){} }
+    push(v);
+    /* 탭 바꾸기: 화면이 주소의 ?tab= · ?doc=를 바꿀 때 */
+    ['replaceState', 'pushState'].forEach(function(fn){
+      var orig = history[fn]; if (!orig) return;
+      history[fn] = function(){ var r = orig.apply(this, arguments), now = here(); if (now.tab !== cur.tab) { push({ t: 'tab', page: now.page, tab: now.tab, from: cur.page, fromTab: cur.tab, via: 'tab' }); } cur = now; return r; };
+    });
+  }
+
+  /* 누르기: 버튼 · 링크 · 탭 · 펼치기만(입력칸은 빼고). 글자는 숫자를 #으로 바꿔 같은 버튼끼리 모이게 */
+  var SEL = 'button, a[href], [role="tab"], [role="menuitem"], [role="button"], summary, [data-doc]';
+  function label(el){
+    var t = el.getAttribute('aria-label') || el.textContent || el.getAttribute('title') || el.value || '';
+    t = String(t).replace(/\s+/g, ' ').trim().replace(/\d+/g, '#');
+    return t.slice(0, 60) || ('<' + el.tagName.toLowerCase() + '>');
+  }
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest && e.target.closest(SEL); if (!el || el.closest('input, textarea, select')) return;
+    var h = here(), area = el.closest('.appnav') ? 'nav' : el.closest('dialog, [role="dialog"], .modal') ? 'dialog' : EMBED ? 'doc' : 'main';
+    var key = el.id || el.getAttribute('data-doc') || el.getAttribute('data-act') || el.getAttribute('data-k') || el.name || '';
+    var o = { t: 'click', page: h.page, tab: h.tab, label: label(el), key: key, el: el.getAttribute('role') || el.tagName.toLowerCase(), area: area, to: '' };
+    /* 다른 페이지로 가는 링크면 다음 페이지가 어디서 · 어떻게 왔는지 알게 남긴다 */
+    if (el.tagName === 'A' && el.href) {
+      try {
+        var u = new URL(el.href, location.href);
+        if (u.origin === location.origin && /\.html?$|\/$/i.test(u.pathname) && pageOf(u) !== pageOf(location)) {
+          o.to = pageOf(u);
+          localStorage.setItem('wb.uilog.next', JSON.stringify({ at: Date.now(), page: h.page, tab: h.tab, via: area === 'nav' ? 'nav' : 'link' }));
+        } else if (u.origin !== location.origin) o.to = 'external';
+      } catch(x){}
+    }
+    push(o);
+  }, true);
+})();
+
 (function(){
   var nav = document.querySelector('.appnav'); if (!nav || location.protocol === 'file:') return;
 
