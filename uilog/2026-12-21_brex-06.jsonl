@@ -111,3 +111,4 @@
 {"at":"2026-12-21T04:27:02.949Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"연결 바꾸기","key":"conn","el":"button","area":"main","to":""}
 {"at":"2026-12-21T04:30:41.290Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"닫기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-21T04:37:49.085Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"reload"}
+{"at":"2026-12-21T04:38:24.628Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
