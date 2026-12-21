@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-161209",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T16:12:09+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-01/Case",
+  "nodeId": "7052:15678",
+  "type": "",
+  "text": "TI-STA-01/Case 새 구조 버전 화면 조각 맞춤",
+  "note": "Case 3-2(Legend 전체 해제 · Table 모드) 화면 조각에 01-02와 같은 가로 스크롤바를 표 아래에 넣음(날짜 열 14개, 8개 이상 가로 스크롤 규칙).",
+  "shot": ""
+}
