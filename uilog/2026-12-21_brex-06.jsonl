@@ -189,3 +189,5 @@
 {"at":"2026-12-21T05:11:40.585Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Change_History","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
 {"at":"2026-12-21T05:11:40.637Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Change_History","fromTab":"","via":"nav"}
 {"at":"2026-12-21T05:14:14.814Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"view","page":"Account","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-21T05:15:06.968Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"+ 요청 · 화면 · 문서 · 일정 걸기","key":"mwRefBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:15:07.780Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"요청R# https://www.figma.com/design/etCQFF#CTf#EA#C#d#BBf/UX-A","key":"","el":"button","area":"main","to":""}
