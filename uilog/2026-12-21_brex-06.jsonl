@@ -440,3 +440,8 @@
 {"at":"2026-12-21T06:53:47.754Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"답함","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T06:53:48.204Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"전체","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T06:53:48.939Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"받은 메시지","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:54:10.572Z","pc":"brex-06","team":"stagora","sid":"mxwwsnpu32jy","t":"click","page":"Account","tab":"","label":"보낸 메시지","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:54:20.591Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"← 받은 메시지","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-21T06:54:19.320Z","pc":"brex-06","team":"stagora","sid":"mxwwsnpu32jy","t":"view","page":"Account","tab":"","from":"Account","fromTab":"","via":"reload"}
+{"at":"2026-12-21T06:54:22.672Z","pc":"brex-06","team":"stagora","sid":"mxwwsnpu32jy","t":"click","page":"Account","tab":"","label":"보낸 메시지","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:54:32.434Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
