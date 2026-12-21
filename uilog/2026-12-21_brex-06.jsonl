@@ -194,3 +194,8 @@
 {"at":"2026-12-21T05:15:34.805Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"view","page":"Account","tab":"","from":"Account","fromTab":"","via":"reload"}
 {"at":"2026-12-21T05:15:35.801Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"+ 요청 · 화면 · 문서 · 일정 걸기","key":"mwRefBtn","el":"button","area":"main","to":""}
 {"at":"2026-12-21T05:15:36.605Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"문서","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:15:49.850Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"문서","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:15:49.955Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"문서기준데이터","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:15:49.956Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"일정","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:15:50.062Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"일정Inventory","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:15:50.063Z","pc":"brex-06","team":"cureca","sid":"mxwsrhjl10qx","t":"click","page":"Account","tab":"","label":"+ 요청 · 화면 · 문서 · 일정 걸기","key":"mwRefBtn","el":"button","area":"main","to":""}
