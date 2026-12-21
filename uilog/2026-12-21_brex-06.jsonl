@@ -94,3 +94,5 @@
 {"at":"2026-12-21T04:19:39.869Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"연결 바꾸기","key":"conn","el":"button","area":"main","to":""}
 {"at":"2026-12-21T04:20:10.417Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"닫기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-21T04:22:18.455Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Account","fromTab":"","via":"reload"}
+{"at":"2026-12-21T04:24:47.868Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T04:24:47.874Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
