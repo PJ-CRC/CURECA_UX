@@ -391,3 +391,12 @@
 {"at":"2026-12-21T06:44:26.916Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"reload"}
 {"at":"2026-12-21T06:44:47.843Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"reload"}
 {"at":"2026-12-21T06:47:07.304Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"reload"}
+{"at":"2026-12-21T06:50:00.515Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"reload"}
+{"at":"2026-12-21T06:50:04.433Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"[Localization] 서비스 기본 언어 및 표기 기준 변경 적용","key":"","el":"a","area":"main","to":"external"}
+{"at":"2026-12-21T06:50:09.810Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-21T06:50:11.551Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"메시지일정 > Relate 확인 필요사항김목화 · 일정 > Relate 확인 필요사항 · #:#","key":"","el":"a","area":"dialog","to":"Account"}
+{"at":"2026-12-21T06:50:11.609Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Account","tab":"","from":"Work","fromTab":"schedule","via":"link"}
+{"at":"2026-12-21T06:50:14.927Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"back"}
+{"at":"2026-12-21T06:50:20.237Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"세부 일정 펼치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:50:24.473Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"세부 일정 접기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:50:18.994Z","pc":"brex-06","team":"stagora","sid":"mxwwsnpu32jy","t":"view","page":"Account","tab":"","from":"","fromTab":"","via":"direct"}
