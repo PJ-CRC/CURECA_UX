@@ -391,3 +391,5 @@
 {"at":"2026-12-21T06:44:26.916Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"reload"}
 {"at":"2026-12-21T06:44:47.843Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"reload"}
 {"at":"2026-12-21T06:47:07.304Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"reload"}
+{"at":"2026-12-21T06:50:00.515Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"reload"}
+{"at":"2026-12-21T06:50:04.433Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"[Localization] 서비스 기본 언어 및 표기 기준 변경 적용","key":"","el":"a","area":"main","to":"external"}
