@@ -1,0 +1,6 @@
+{"at":"2026-12-21T05:10:06.450Z","pc":"k100261119024","team":"stagora","sid":"mxwtg4tu6w6e","t":"view","page":"Setup","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-21T05:10:16.623Z","pc":"k100261119024","team":"stagora","sid":"mxwtg4tu6w6e","t":"click","page":"Setup","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-21T05:10:26.313Z","pc":"k100261119024","team":"stagora","sid":"mxwtg4tu6w6e","t":"view","page":"Work","tab":"schedule","from":"Setup","fromTab":"","via":"nav"}
+{"at":"2026-12-21T05:10:46.931Z","pc":"k100261119024","team":"stagora","sid":"mxwtg4tu6w6e","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T05:10:46.935Z","pc":"k100261119024","team":"stagora","sid":"mxwtg4tu6w6e","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-21T05:10:48.532Z","pc":"k100261119024","team":"stagora","sid":"mxwtg4tu6w6e","t":"click","page":"Work","tab":"minutes","label":"#-#-#(목) #:# · Local 데일리 스크럼작성자 - 유병규 외 #명요약 전","key":"","el":"button","area":"main","to":""}
