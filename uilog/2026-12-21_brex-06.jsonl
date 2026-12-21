@@ -650,3 +650,4 @@
 {"at":"2026-12-21T08:38:49.060Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"작업 기록#","key":"tab-worklogs","el":"tab","area":"main","to":""}
 {"at":"2026-12-21T08:38:49.065Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"tab","page":"Work","tab":"worklogs","from":"Work","fromTab":"schedule","via":"tab"}
 {"at":"2026-12-21T08:38:51.122Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"worklogs","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-21T08:38:51.181Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Home","tab":"","from":"Work","fromTab":"worklogs","via":"nav"}
