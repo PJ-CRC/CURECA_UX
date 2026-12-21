@@ -1027,6 +1027,12 @@ on('POST', '/api/notices', async ({ res, body, sendJson }) => {
   }
   return sendJson(res, 400, { error: 'action은 read · send' });
 }, { readSafe: true });
+// 메뉴 이용 기록(2026-12-21, uilog.js): 화면(appnav.js)이 모아 보낸 페이지 이동 · 버튼 클릭을 .history/uilog/에 덧붙인다. 기록만(보는 화면 없음)
+on('POST', '/api/uilog', async ({ body }) => {
+  let b = {}; try { b = (await body()) || {}; } catch (e) { return { ok: false }; }
+  return { ok: true, n: require('./uilog').add(b.items) };
+});
+
 // 일정 메모(2026-12-16, memos.js): 홈 2주 달력의 내 메모. GET ?from=&to=(YYYY-MM-DD) · POST {action:add(date,text) | edit(id,text) | del(id)}
 on('GET', '/api/memos', ({ q }) => ({ items: require('./memos').list(q.from, q.to) }));
 on('POST', '/api/memos', async ({ res, body, sendJson }) => {

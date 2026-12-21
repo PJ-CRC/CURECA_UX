@@ -44,6 +44,15 @@
 
 - Workbench 요청(R0xx)과 작업(J0xx)은 「진행 중」을 벗어날 때마다(작업은 2026-11-26부터), Claude 앱 대화는 Figma AI Run에 영향을 준 차례만 10분마다(`node/server/chatusage.js`) 서버가 남긴다. 제목은 서버가 사용량 통계의 종류 이름으로 붙인다(카테고리 이름 · 연관 항목 찾기 · 고칠 화면 찾기 · 회의록 요약 · 논의 대상 · 프로토타입 · 주간 요약).
 
+## 메뉴 이용 기록 (2026-12-21)
+
+- 유저 플로우를 고치려고 **기록만** 남긴다(보는 화면 없음, 화면 동작 · 메뉴 순서는 바뀌지 않음). 데이터를 보고 무엇을 고칠지는 사람이 정한다.
+- `appnav.js` 맨 위 묶음이 모아 `POST /api/uilog {items}`로 보내고(10초마다 · 떠날 때), `node/server/uilog.js`가 `.history/uilog/{YYYY-MM-DD}_{PC}.jsonl`에 한 줄씩 덧붙인다(깃 동기화로 모든 PC 것이 모임).
+  - `t:view` 페이지 열기(`from` · `fromTab` · `via`: nav 위쪽 메뉴 · link 화면 안 링크 · back · reload · direct), `t:tab` 같은 페이지 안 탭 바꾸기(일정/작업 `?tab=` · UX 문서 `?doc=`), `t:click` 버튼 · 링크 · 탭 누르기(`label` 숫자는 #, `key` id 등, `area` nav · main · dialog · doc, 다른 페이지로 가면 `to`).
+  - `sid`: 30분 넘게 아무것도 안 누르면 새 묶음(한 작업에 몇 페이지를 거쳤나 세는 단위). 머문 시간은 재지 않는다.
+  - 사람 이름 · 계정 · 입력한 글은 남기지 않는다(PC · 팀만). 지우는 기간은 아직 없다.
+- 분석해 달라고 하면 이 파일들을 node로 모아 화면별 많이 누른 버튼, 자주 이어지는 이동, 탭별 이용 · 탭 순서, 한 묶음의 페이지 이동 수를 보고한다.
+
 ## 작업 이력 공유 (깃)
 
 - 작업 이력은 `.history/`(한 건 한 파일: `entries/{PC}_{요청 ID}.json`, `shots/`, 토큰 사용량 `usage/{PC}_{요청 ID}.json`, UX 가이드 `guides/{id}/`(수정본 `rev/`). 작업 기준 가이드 선택은 PC마다 따로라 공유하지 않는다)에 쌓이고, 서버가 `workbench/git_remote.txt`의 저장소(모든 PC가 같은 하나, 지금은 `PJ-CRC/CURECA_UX`, 2026-11-03 `sh94-hub/UX_AI_TEST`에서 옮김) **`history` 브랜치**로 받고 올린다(2026-11-16~ 서버 안 `node/server/sync.js`가 돈다 — 이력이 생기면 바로, 그 밖에는 5초마다 확인. 윈도우 · 맥 같은 코드. 처음 깃허브 연결(로그인 창)만 예전 `workbench/history_sync.ps1` · `.sh -Interactive`가 하고, 그동안 `.history_sync.lock`으로 서버 동기화가 쉰다).
