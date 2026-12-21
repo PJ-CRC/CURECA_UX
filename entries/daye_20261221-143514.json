@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-143514",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T14:35:14+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-01-01",
+  "nodeId": "6355:12023",
+  "type": "",
+  "text": "통계 지표 탭 위치를 02 화면처럼 위로",
+  "note": "TI-STA-01-01: 오른쪽 조회 패널의 통계 지표 탭(Test Count · Test Ratio · Test TAT · Test Cost)을 TI-STA-02 화면과 같게 맞춤(패널 위 → 탭 글자 74 → 32, 탭 → Date Range 95 → 53). 숨겨진 Key Metrics · Filter Options 자리만큼 비어 있던 간격을 없애고, 아래 요소와 패널 왼쪽 번호 6-1 · 6-2 · 6-3도 같은 만큼 위로 옮김. 작업 페이지 전환 없이 정다예 요청으로 반영.",
+  "shot": "shots/daye_20261221-143514.jpg"
+}
