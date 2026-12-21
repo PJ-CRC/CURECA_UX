@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-145110",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T14:51:10+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-01-01 (SA 공통 구조안)",
+  "nodeId": "7040:17549",
+  "type": "",
+  "text": "TI-STA-01-01 SA 공통 구조안 새로 그림",
+  "note": "SA_Event 화면 틀(TI-STA-08-01)을 복제해 Test Analytics 내용으로 채운 안을 TI-STA-01/Case 아래에 그림(기존 화면은 그대로). ① 지표 탭 4개(Test Count · Ratio · TAT · Cost) 왼쪽 최상단, ② Chart / Table 왼쪽 위, ⑥ Export 같은 줄 오른쪽, ③ 카드 차트 오른쪽에 Total 678,000과 항목 10개 색 · 값, 위 합계 표 · 아래 범례 줄 없앰, ④ Date Range 기간 칸 하나, ⑤ Legend Product / Sample Type + Select All 체크박스 목록. 오른쪽 디스크립션은 아직 없음.",
+  "shot": "shots/daye_20261221-145110.jpg"
+}

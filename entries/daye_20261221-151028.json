@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-151028",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T15:10:28+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-04-02 (SA 공통 구조안)",
+  "nodeId": "7046:15853",
+  "type": "",
+  "text": "TI-STA-04-02 SA 공통 구조안 표 가로 스크롤로 다시 그림",
+  "note": "디스크립션 「조회 기간 열의 개수가 8개 이상일 경우 가로 스크롤 생성」에 맞춰 표를 다시 그림. 첫 열(Product) 144 고정, 날짜 열 126씩 14개, 표 폭 1084 안에서 01-08 열이 반쯤 잘려 보이게 하고 표 아래 날짜 열 쪽에 가로 스크롤바(Scroll Bar_Large, Complete 화면과 같은 부품)를 둠.",
+  "shot": "shots/daye_20261221-151028.jpg"
+}

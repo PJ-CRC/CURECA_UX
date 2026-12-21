@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-150613",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T15:06:13+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-02-01 (SA 공통 구조안)",
+  "nodeId": "7043:16257",
+  "type": "",
+  "text": "TI-STA-02-01 SA 공통 구조안 막대 위치 고침",
+  "note": "막대 14개가 격자 안 고정 틀 밖으로 밀려 마지막 막대(01-14)가 합계 칸을 덮던 것을 고침. 막대마다 x축 날짜 가운데에 맞춰 다시 놓음 — 마지막 막대 오른쪽 끝 1362 → 1305, 합계 칸은 1351부터.",
+  "shot": "shots/daye_20261221-150613.jpg"
+}

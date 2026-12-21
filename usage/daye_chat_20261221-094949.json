@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261221-094949",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-21T09:49:49+09:00",
+  "from": "2026-12-21T09:24:15+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "맞아 저렇게 해줘 그리고 이 페이지 말고도 모든 tobe들 case 점검해주고 저렇게 반영해줘",
+  "turns": 4,
+  "models": {
+    "claude-opus-5-5": 20
+  },
+  "calls": 20,
+  "input": 46,
+  "cacheWrite": 19698,
+  "cacheRead": 4144714,
+  "output": 13426,
+  "total": 4177884,
+  "usd": 1.2552
+}

@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-105936",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T10:59:36+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "96-DWP_tobe(완료) - 대조완료",
+  "frame": "LI-SPT-02-01/Case",
+  "nodeId": "5152:3509",
+  "type": "",
+  "text": "Case 간격 규칙 반영 (60 / 20 / 20)",
+  "note": "LI-SPT-02-01/Case: Case 1(두 열) 30 / 16 / 34·46 → 60 / 20 / 20, Case 2 제목 ↔ 소제목 44 → 60 · 소제목 ↔ 표/화면 24 → 20(줄 사이 간격 그대로, 강조 원 · 화살표 · 연결선 함께), Case 3 44 / 16 / 30 → 60 / 20 / 20. 프레임 높이 3746 → 3776, 섹션도 같은 만큼 조정.",
+  "shot": "shots/daye_20261221-105936.jpg"
+}
