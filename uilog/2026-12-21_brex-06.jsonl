@@ -476,3 +476,7 @@
 {"at":"2026-12-21T07:03:08.200Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Home","tab":"","from":"Figma_Workbench","fromTab":"","via":"reload"}
 {"at":"2026-12-21T07:03:36.879Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-21T07:03:38.433Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"메시지일정 > Relate 확인 필요사항김목화 · 일정 > Relate 확인 필요사항 · #:#","key":"","el":"a","area":"dialog","to":"Account"}
+{"at":"2026-12-21T07:03:38.469Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Account","tab":"","from":"Home","fromTab":"","via":"link"}
+{"at":"2026-12-21T07:03:42.377Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-21T07:03:43.361Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"메시지감사감솨용...김목화 · 감사감솨용... · #:#","key":"","el":"a","area":"dialog","to":""}
+{"at":"2026-12-21T07:03:45.821Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
