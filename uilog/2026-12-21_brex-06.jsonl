@@ -309,3 +309,5 @@
 {"at":"2026-12-21T05:54:39.954Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"schedule","from":"Home","fromTab":"","via":"nav"}
 {"at":"2026-12-21T05:54:40.738Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
 {"at":"2026-12-21T05:54:40.740Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-21T05:54:51.824Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"minutes","label":"#-#-#(화) #:# · MS 소모품 트롤리 리뉴얼 화면 리뷰작성자 - 정다예 외 #명화면 피드백, 기타","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:54:52.581Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"minutes","label":"#-#-#(금) #:# · Inventory 및 MS 소모품 트롤리 리뉴얼 화면 리뷰작성자 - 정다예Inve","key":"","el":"button","area":"main","to":""}
