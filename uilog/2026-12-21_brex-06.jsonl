@@ -6,3 +6,4 @@
 {"at":"2026-12-21T01:01:29.982Z","pc":"brex-06","team":"stagora","sid":"mxwkk8gvkvc4","t":"click","page":"Account","tab":"","label":"메시지","key":"","el":"a","area":"main","to":""}
 {"at":"2026-12-21T01:01:30.926Z","pc":"brex-06","team":"stagora","sid":"mxwkk8gvkvc4","t":"click","page":"Account","tab":"","label":"알림 내역","key":"","el":"a","area":"main","to":""}
 {"at":"2026-12-21T01:01:37.946Z","pc":"brex-06","team":"stagora","sid":"mxwkk8gvkvc4","t":"click","page":"Account","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-21T01:01:37.987Z","pc":"brex-06","team":"stagora","sid":"mxwkk8gvkvc4","t":"view","page":"Work","tab":"schedule","from":"Account","fromTab":"","via":"nav"}
