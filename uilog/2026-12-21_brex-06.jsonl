@@ -619,3 +619,5 @@
 {"at":"2026-12-21T08:32:54.450Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"안종범 PC 감시가 멈춰 있습니다anjongbeom-ui-MacBookAir-#.local · Claude","key":"","el":"a","area":"dialog","to":""}
 {"at":"2026-12-21T08:32:56.326Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"안종범 PC 감시가 멈춰 있습니다anjongbeom-ui-MacBookAir-#.local · Claude","key":"","el":"a","area":"dialog","to":""}
 {"at":"2026-12-21T08:32:57.481Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"모두 읽음","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-21T08:34:40.208Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Home","tab":"","from":"Work","fromTab":"decisions","via":"reload"}
+{"at":"2026-12-21T08:34:48.660Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Home","tab":"","label":"이번 달 완료#내 요청 · 모든 PC#/# #건#/# #건#/# #건#/# #건#/# #건#/# #건#/#","key":"sDone","el":"a","area":"main","to":"Change_History"}
