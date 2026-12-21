@@ -141,3 +141,6 @@
 {"at":"2026-12-21T04:52:28.411Z","pc":"brex-06","team":"stagora","sid":"mxwsrhjl10qx","t":"view","page":"_mock_messages","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-21T04:52:28.722Z","pc":"brex-06","team":"stagora","sid":"mxwsrhjl10qx","t":"view","page":"_mock_messages","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-21T04:53:24.718Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"알림 내역","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-21T04:53:28.423Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"답장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T04:53:31.888Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"메시지","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-21T04:53:32.473Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Account","tab":"","label":"알림 내역","key":"","el":"a","area":"main","to":""}
