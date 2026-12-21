@@ -1,0 +1,19 @@
+{
+  "id": "brex-06_20261218-101300",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-18T10:13:00+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Inventory_tobe(완료) - 대조완료",
+  "frame": "LI-IVT-04-T",
+  "nodeId": "4122:4828",
+  "type": "",
+  "text": "STARMag Universal Cartridge Kit 표 행 순서 변경",
+  "note": "LI-IVT-04-T STARMag Universal Cartridge Kit 표(Card/Table 인스턴스) 행 순서를 BB Tub… · Buffer Cartridge Cap · LB Tub · LB Tub Spare Cap · MB Tube · PK Tube로 바꿈. 인스턴스는 그대로 두고 행 내용(품목 · 남은 수량 · 필요 수량)을 옮김.",
+  "shot": "shots/brex-06_20261218-101300.jpg"
+}

@@ -1,0 +1,13 @@
+{
+  "rev": "20261218-162519_brexui-macbookpro-2-local",
+  "by": "Claude",
+  "reqBy": "유병규",
+  "at": "2026-12-18T16:25:19+09:00",
+  "note": "10. 기획서 작성 정책: 디자이너 전달 · 컨펌 요청 · 통합 공유는 사람이 하고 Claude는 완료 note에 적는다 (시스템 확인 16번)",
+  "base": "20261208-155524_brexui-macbookpro-2-local",
+  "pc": "BREXui-MacBookPro-2.local",
+  "req": "시스템 확인: 시스템 확인 16번 반영 -",
+  "jobId": "J257",
+  "file": "10. 기획서 작성 정책.md",
+  "orig": true
+}

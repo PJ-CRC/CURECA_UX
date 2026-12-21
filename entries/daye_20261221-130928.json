@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-130928",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T13:09:28+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Profile_tobe(완료) -대조완료",
+  "frame": "TI-CPW-02-P/Case",
+  "nodeId": "5325:715",
+  "type": "",
+  "text": "Case 간격 규칙 반영 (60 / 20 / 20)",
+  "note": "TI-CPW-02-P/Case: Case 1(두 열): 제목 ↔ 소제목 69 → 60, 소제목 ↔ 화면 29 → 20. Case 2(세 열): 제목 ↔ 소제목 77 → 60, 소제목 ↔ 화면 34 → 20. Case 3: 제목 ↔ 소제목 77 → 60, 소제목 ↔ 툴팁 64 → 20. 화살표 · 안내 글은 화면과 함께. 프레임 높이 2528 → 2418, 섹션도 같은 만큼 조정.",
+  "shot": "shots/daye_20261221-130928.jpg"
+}

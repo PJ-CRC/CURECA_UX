@@ -1,0 +1,89 @@
+{
+  "id": "brexui-macbookpro-2-local_R005",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-18T13:38:22+09:00",
+  "createdAt": "2026-12-18T13:34:45+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "reqId": "R005",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "pageId": "1:4426",
+  "frame": "Revision history",
+  "nodeId": "1:12565",
+  "type": "요청",
+  "layout": "",
+  "text": "LR-PRT-01-P 제외한 나머지 1.1도 1.2로 변경 필요해",
+  "note": "작업규칙 STAgora 작업규칙대로 처리 — LR-PRT-01-P 말고 다른 화면에 남아 있던 v1.1(12/18) 표기를 모두 v1.2로 바꿨습니다. LR-PRT-01-P의 v1.1(12/17, 공유됨)은 그대로 두었습니다.\n\n**고친 곳** (날짜 12/18은 그대로)\n- Revision History\n  - v1.1 → v1.2 행 10개: LR-PRT-03 · LR-PRT-03 Case6 · LR-PRT-04 · LR-PRT-05 · LR-PRT · LR-PRT Case6 · Case6-1 · Case6-2 · Case6-3 · Case6-4\n  - 순서: 최신 버전을 위로 두려고 LR-PRT-01-P v1.1 행을 v1.2 행들 아래(v1.0 행 바로 위)로 옮김\n- 헤더 Ver 1.1 → 1.2: LR-PRT · LR-PRT-03 · LR-PRT-04 · LR-PRT-05\n- 디스크립션 안내 `[v1.1_12/18 : …]` → `[v1.2_12/18 : …]` 11곳\n  - LR-PRT 3곳, LR-PRT-03 3곳, LR-PRT-04 2곳, LR-PRT-05 3곳\n- 화면 옆 라벨 9개: `v1.1 update : 12/18` → `v1.2 update : 12/18`\n  - 대상: LR-PRT · LR-PRT/Case6 · 6-1 · 6-2 · 6-3 · 6-4 · LR-PRT-03 · 04 · 05\n  - 변형(색) v0.1 → v0.2: LR-PRT-01-P의 v1.2 라벨과 같은 색으로 맞춤. 앞 버전 라벨과는 색이 다름\n\n[확인 필요]\n- C1 라벨 색은 페이지 v1.2와 같게 v0.2 변형(파랑)으로 바꿨습니다. v1.1 변형(v0.1)을 그대로 두길 원하면 알려 주세요\n- C2 LR-PRT/Case6 ~ 6-4는 라벨만 바꿨고 프레임 안은 고치지 않았습니다(헤더 Ver 없음). 그래서 캡처를 새로 올리지 않았습니다\n\n[한 일]\n- 언어셋: UI 문구 변경 없음(버전 표기만) → 반영할 것 없음\n- 기존 글과 라벨 변형만 바꾸는 일이라 채우기 작업이 아니라 use_figma로 함. 라벨 글과 서식은 변형을 바꾼 뒤에도 그대로인지 확인함\n- 캡처 5장(Revision history · LR-PRT · LR-PRT-03 · 04 · 05): 서버에 Figma 토큰이 없어 Claude가 올림\n\n규칙 점검: 화면 나눠 그리기 안 함 - 버전 글자만 고쳐 스크립트 한 번이 빠름 · 13-1 버전 단위(헤더 Ver · 안내 · 라벨 · Revision History 같은 버전 · 날짜) 맞춤\n작업 기준: basis 2026-12-18 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 기준데이터 (glossary) · 화면 정의서 없음",
+  "shot": "shots/brexui-macbookpro-2-local_R005.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R005.jpg",
+      "nodeId": "1:12565",
+      "frame": "Revision history"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R005-2.jpg",
+      "nodeId": "1:33126",
+      "frame": "LR-PRT"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R005-3.jpg",
+      "nodeId": "1:48092",
+      "frame": "LR-PRT-03"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R005-4.jpg",
+      "nodeId": "1:46399",
+      "frame": "LR-PRT-04"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R005-5.jpg",
+      "nodeId": "1:49718",
+      "frame": "LR-PRT-05"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "1:12565",
+      "name": "Revision history"
+    },
+    {
+      "nodeId": "1:33126",
+      "name": "LR-PRT"
+    },
+    {
+      "nodeId": "1:48092",
+      "name": "LR-PRT-03"
+    },
+    {
+      "nodeId": "1:46399",
+      "name": "LR-PRT-04"
+    },
+    {
+      "nodeId": "1:49718",
+      "name": "LR-PRT-05"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-18T13:38:35+09:00",
+      "text": "R005은 완료로 처리했습니다. LR-PRT-01-P를 뺀 나머지 화면에 남아 있던 v1.1(12/18) 표기를 모두 v1.2로 바꿨습니다. 날짜 12/18은 그대로이고, 이미 공유된 LR-PRT-01-P의 v1.1(12/17)은 건드리지 않았습니다.\n\n- **Revision History:** v1.1 행 10개를 v1.2로 바꿨습니다(LR-PRT-03 · 03 Case6 · 04 · 05 · LR-PRT · LR-PRT Case6 ~ 6-4). 최신 버전이 위에 오도록 LR-PRT-01-P v1.1 행은 v1.2 행들 아래, v1.0 행 바로 위로 옮겼습니다.\n- **헤더 Ver 1.1 → 1.2:** LR-PRT · 03 · 04 · 05 네 화면입니다.\n- **디스크립션 안내 11곳:** `[v1.1_12/18 : …]`를 `[v1.2_12/18 : …]`로 바꿨습니다.\n- **화면 옆 라벨 9개:** `v1.2 update : 12/18`로 바꿨습니다.\n  - 요청에는 없었지만 라벨 색을 v0.1 변형에서 v0.2 변형(파랑)으로 바꿨습니다. LR-PRT-01-P의 v1.2 라벨과 같은 색입니다. v1.1 때 색을 그대로 두길 원하면 되돌려야 하니 note에 확인할 점(C1)으로 남겼습니다.\n  - 변형을 바꾼 뒤에도 라벨 글과 서식이 그대로인지 확인했습니다.\n- 요청은 Revision history 프레임만 가리켰지만 헤더 · 안내 · 라벨도 함께 고쳤습니다. 작업규칙이 이 네 곳의 버전과 날짜를 같게 맞추라고 정하고 있기 때문입니다.\n\n**캡처:** 서버에 Figma 토큰이 없어 직접 5장(Revision history · LR-PRT · 03 · 04 · 05)을 올렸습니다. LR-PRT/Case6 ~ 6-4는 프레임 밖에 있는 라벨만 바꿔서 새로 캡처하지 않았습니다(C2).\n\nUI 문구는 바뀌지 않아 언어셋에 반영할 것은 없고, 이 파일에 맞춰야 할 프로토타입도 없습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "N765-R005",
+  "case": "",
+  "takeover": null
+}
