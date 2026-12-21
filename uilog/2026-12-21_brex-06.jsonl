@@ -157,3 +157,8 @@
 {"at":"2026-12-21T05:07:24.666Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Change_History","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
 {"at":"2026-12-21T05:07:33.438Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Change_History","tab":"","from":"Change_History","fromTab":"","via":"reload"}
 {"at":"2026-12-21T05:07:37.569Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Change_History","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-21T05:07:37.644Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Usage_Stats","tab":"","from":"Change_History","fromTab":"","via":"nav"}
+{"at":"2026-12-21T05:07:42.443Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Usage_Stats","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
+{"at":"2026-12-21T05:07:42.520Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Change_History","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
+{"at":"2026-12-21T05:07:46.572Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Change_History","tab":"","from":"Usage_Stats","fromTab":"","via":"reload"}
+{"at":"2026-12-21T05:07:48.054Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Change_History","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
