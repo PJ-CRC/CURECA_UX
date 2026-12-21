@@ -184,3 +184,4 @@
 {"at":"2026-12-21T05:08:28.113Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Accounts","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
 {"at":"2026-12-21T05:08:28.206Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Accounts","fromTab":"","via":"nav"}
 {"at":"2026-12-21T05:08:30.298Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
+{"at":"2026-12-21T05:08:30.695Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Change_History","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
