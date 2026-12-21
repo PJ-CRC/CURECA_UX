@@ -4,3 +4,9 @@
 {"at":"2026-12-21T05:10:46.931Z","pc":"k100261119024","team":"stagora","sid":"mxwtg4tu6w6e","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
 {"at":"2026-12-21T05:10:46.935Z","pc":"k100261119024","team":"stagora","sid":"mxwtg4tu6w6e","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
 {"at":"2026-12-21T05:10:48.532Z","pc":"k100261119024","team":"stagora","sid":"mxwtg4tu6w6e","t":"click","page":"Work","tab":"minutes","label":"#-#-#(목) #:# · Local 데일리 스크럼작성자 - 유병규 외 #명요약 전","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T05:44:57.580Z","pc":"k100261119024","team":"stagora","sid":"mxwuoycso0tn","t":"view","page":"Work","tab":"minutes","from":"Setup","fromTab":"","via":"reload"}
+{"at":"2026-12-21T05:45:00.433Z","pc":"k100261119024","team":"stagora","sid":"mxwuoycso0tn","t":"click","page":"Work","tab":"minutes","label":"논의 대상#","key":"tab-decisions","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T05:45:00.434Z","pc":"k100261119024","team":"stagora","sid":"mxwuoycso0tn","t":"tab","page":"Work","tab":"decisions","from":"Work","fromTab":"minutes","via":"tab"}
+{"at":"2026-12-21T05:45:01.299Z","pc":"k100261119024","team":"stagora","sid":"mxwuoycso0tn","t":"click","page":"Work","tab":"decisions","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-21T05:45:01.304Z","pc":"k100261119024","team":"stagora","sid":"mxwuoycso0tn","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"decisions","via":"tab"}
+{"at":"2026-12-21T05:45:02.384Z","pc":"k100261119024","team":"stagora","sid":"mxwuoycso0tn","t":"click","page":"Work","tab":"minutes","label":"#-#-#(월) #:# · Admin > master data 셋팅 구현 점검 (검사실)작성자 - 김목화SG","key":"","el":"button","area":"main","to":""}
