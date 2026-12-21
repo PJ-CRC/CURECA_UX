@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-160205",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T16:02:05+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-01-01",
+  "nodeId": "7062:17917",
+  "type": "",
+  "text": "TI-STA-01-01 새 구조 버전 디스크립션 · 화면 맞춤",
+  "note": "(2) 합계 정보: 표 · 열 · 너비 · 좌→우 문장을 「차트 오른쪽 합계 칸, 위→아래」로 고침. (4) 차트 범례: 「합계 칸 색 막대가 범례 역할(차트 아래 범례 줄 없음)」 정의 추가. (6-2) Legend: 「[Select All] 버튼」을 「[Select All] 체크박스」로 고침. 고친 글은 옛 줄 빨간 취소선, 새 줄 빨간 글.",
+  "shot": "shots/daye_20261221-160205.jpg"
+}
