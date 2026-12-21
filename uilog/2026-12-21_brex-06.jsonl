@@ -716,3 +716,4 @@
 {"at":"2026-12-21T08:52:36.369Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-21T08:53:01.603Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Claude에게 묻기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T08:53:02.960Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Claude에게 묻기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T08:57:54.086Z","pc":"brex-06","team":"cureca","sid":"mxwr422i2qo3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
