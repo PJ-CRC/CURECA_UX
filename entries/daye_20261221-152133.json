@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-152133",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T15:21:33+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-03-02",
+  "nodeId": "7045:15937",
+  "type": "",
+  "text": "TI-STA-03-02 새 구조 버전 섹션 만듦",
+  "note": "기존 섹션 줄 아래(y7200)에 같은 이름 · 같은 x 자리 · 같은 크기의 새 섹션을 만들어 옮김(기존 섹션에서 빼고 기존 섹션 높이는 원래대로 되돌림). ver도 같은 자리에 복제. 화면 프레임 이름을 원본과 같게 하고 2252 폭으로 넓혀 원본 디스크립션(Frame 1)을 그대로 복제. Event에서 온 번호 배지를 지우고 원본 번호 배지를 복제해 새 화면의 해당 요소 자리로 옮김(글은 그대로).",
+  "shot": "shots/daye_20261221-152133.jpg"
+}
