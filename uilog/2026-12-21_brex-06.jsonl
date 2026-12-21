@@ -454,3 +454,7 @@
 {"at":"2026-12-21T06:55:45.421Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"minutes","label":"#-#-#(목) #:# · Local 데일리 스크럼작성자 - 유병규","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T06:55:46.486Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"minutes","label":"#-#-#(월) #:# · Admin > master data 셋팅 구현 점검 (검사실)작성자 - 김목화SG","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-21T06:55:46.951Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"minutes","label":"#-#-#(목) #:# · 미적용 시약 신규화면 개발-설명작성자 - 김목화참석자, #\\. 안건","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:55:49.088Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"minutes","label":"#-#-#(월) #:# · Admin > master data 셋팅 구현 점검 (검사실)작성자 - 김목화SG","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:55:58.868Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"minutes","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-21T06:55:59.857Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"minutes","label":"메시지감사감솨용...김목화 · 감사감솨용... · #:#","key":"","el":"a","area":"dialog","to":"Account"}
+{"at":"2026-12-21T06:55:59.908Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Account","tab":"","from":"Work","fromTab":"minutes","via":"link"}
