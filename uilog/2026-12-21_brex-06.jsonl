@@ -450,3 +450,7 @@
 {"at":"2026-12-21T06:54:33.837Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
 {"at":"2026-12-21T06:55:04.151Z","pc":"brex-06","team":"stagora","sid":"mxwwsnpu32jy","t":"view","page":"Work","tab":"minutes","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-21T06:55:05.732Z","pc":"brex-06","team":"stagora","sid":"mxwwsnpu32jy","t":"click","page":"Work","tab":"minutes","label":"#-#-#(월) #:# · Admin > master data 셋팅 구현 점검 (검사실)작성자 - 김목화SG","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:55:37.354Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"view","page":"Work","tab":"minutes","from":"Account","fromTab":"","via":"reload"}
+{"at":"2026-12-21T06:55:45.421Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"minutes","label":"#-#-#(목) #:# · Local 데일리 스크럼작성자 - 유병규","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:55:46.486Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"minutes","label":"#-#-#(월) #:# · Admin > master data 셋팅 구현 점검 (검사실)작성자 - 김목화SG","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-21T06:55:46.951Z","pc":"brex-06","team":"stagora","sid":"mxwr422i2qo3","t":"click","page":"Work","tab":"minutes","label":"#-#-#(목) #:# · 미적용 시약 신규화면 개발-설명작성자 - 김목화참석자, #\\. 안건","key":"","el":"button","area":"main","to":""}
