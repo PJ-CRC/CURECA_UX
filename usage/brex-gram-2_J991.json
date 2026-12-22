@@ -1,0 +1,30 @@
+{
+  "id": "brex-gram-2_J991",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-22T18:17:53+09:00",
+  "from": "2026-12-22T18:17:19+09:00",
+  "by": "Claude",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: toast-catalog-ms.csv (MS Toast 카탈로그) (J991)",
+  "models": {
+    "claude-opus-5-6": 3
+  },
+  "calls": 3,
+  "input": 5,
+  "cacheWrite": 67488,
+  "cacheRead": 236474,
+  "output": 2955,
+  "total": 306922,
+  "usd": 0.6463,
+  "status": "실패",
+  "workMin": 0.5
+}
