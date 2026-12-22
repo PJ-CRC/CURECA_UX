@@ -1,0 +1,31 @@
+{
+  "id": "brex-gram-2_J988",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-22T17:51:55+09:00",
+  "from": "2026-12-22T17:51:44+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: 언어셋.xlsx › 목록 (J988)",
+  "models": {
+    "claude-opus-5-6": 3,
+    "claude-opus-5-5": 5
+  },
+  "calls": 8,
+  "input": 16,
+  "cacheWrite": 71974,
+  "cacheRead": 310913,
+  "output": 2483,
+  "total": 385386,
+  "usd": 0.6877,
+  "status": "진행중",
+  "workMin": 0.1
+}
