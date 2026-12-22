@@ -1,0 +1,35 @@
+{
+    "id":  "brex-gram-2_R055",
+    "kind":  "request",
+    "team":  "cureca",
+    "status":  "대기",
+    "at":  "2026-12-22T15:31:37+09:00",
+    "createdAt":  "2026-12-22T15:31:37+09:00",
+    "by":  "하승현",
+    "doneBy":  "하승현",
+    "pc":  "BREX_GRAM_2",
+    "reqId":  "R055",
+    "fileKey":  "etCQFF3CTf1EA6C79d4BBf",
+    "fileName":  "UX AI 작업방",
+    "page":  "Protocol Setting_tobe(완료) - 대조완료",
+    "frame":  "",
+    "nodeId":  "",
+    "type":  "요청",
+    "layout":  "",
+    "text":  "언어셋.xlsx 포맷을 수정할거야.\n어떻게 변경할 건지 말해주면 반영할 수 있는 판단해줘.",
+    "note":  "",
+    "shot":  "",
+    "shots":  [
+
+              ],
+    "images":  [
+
+               ],
+    "frames":  [
+
+               ],
+    "ask":  null,
+    "replies":  [
+
+                ]
+}
