@@ -321,3 +321,4 @@
 {"at":"2026-12-22T07:36:54.282Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"tab","page":"Work","tab":"worklogs","from":"Work","fromTab":"decisions","via":"tab"}
 {"at":"2026-12-22T07:36:59.633Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Work","tab":"worklogs","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
 {"at":"2026-12-22T07:36:59.706Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"worklogs","via":"nav"}
+{"at":"2026-12-22T07:37:20.192Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"worklogs","via":"reload"}
