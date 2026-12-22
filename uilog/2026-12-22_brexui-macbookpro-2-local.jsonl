@@ -43,3 +43,5 @@
 {"at":"2026-12-22T06:14:01.385Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Account","tab":"","label":"메시지","key":"","el":"a","area":"main","to":""}
 {"at":"2026-12-22T06:14:01.969Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Account","tab":"","label":"알림 내역","key":"","el":"a","area":"main","to":""}
 {"at":"2026-12-22T06:14:03.538Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Account","tab":"","label":"시작 안내","key":"","el":"a","area":"main","to":"Setup"}
+{"at":"2026-12-22T06:14:03.588Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
+{"at":"2026-12-22T06:14:06.511Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Setup","tab":"","label":"계정 정보","key":"","el":"a","area":"main","to":"Account"}
