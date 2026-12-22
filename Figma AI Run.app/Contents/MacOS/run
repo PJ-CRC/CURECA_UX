@@ -31,7 +31,8 @@ free_port() {
 
 # 실행할 때마다 서버를 새로 띄운다: 떠 있던 Workbench 서버(예전 · 지금 버전 모두)를 끄고 시작
 # → 화면이 이상하면 앱을 닫았다 다시 열기만 하면 된다
-free_port
+# (예비 서버에서 돌아가기를 시험하는 동안에는 끄지 않는다 - 아래 WB_RECOVER)
+[ -n "$WB_RECOVER" ] || free_port
 
 # 작업 폴더 = 이 앱이 들어 있는 폴더
 APP="$(cd "$(dirname "$0")/../.." && pwd -P)"
@@ -51,13 +52,46 @@ if [ ! -f "$ROOT/guide_server_mac.pl" ]; then
   /usr/bin/xattr -dr com.apple.quarantine "$ROOT" 2>/dev/null
 fi
 mkdir -p "$SUPPORT" "$(dirname "$LOG")"
+FALL="$ROOT/workbench/.fallback.json"
+note() { echo "$(date '+%F %T') $1" >> "$SUPPORT/launch.log"; }
+
+# ── 예비 서버에서 Node 서버로 돌아가기(2026-12-22, workbench/launch_win.ps1 -Recover와 같게): 예비 서버(WB_RECOVER = 그 PID)가 떠 있는 동안만 돈다 ──
+#  Node 서버를 다른 포트 · 읽기 전용으로 띄워 보고, 응답하면 처리 중이 아닐 때 이 스크립트를 다시 불러(WB_RESTARTED) 바꾼다
+if [ -n "$WB_RECOVER" ]; then
+  srv() { kill -0 "$WB_RECOVER" 2>/dev/null; }
+  busy() {
+    /usr/bin/grep -Eq '"status" *: *"진행 중"' "$ROOT/workbench/edit_requests.json" "$ROOT/workbench/jobs.json" 2>/dev/null && return 0
+    [ -n "$(/usr/bin/find "$ROOT/workbench/.agent.json" -mmin -3 2>/dev/null)" ] && /usr/bin/grep -Eq '"status" *: *"working"' "$ROOT/workbench/.agent.json"
+  }
+  try_node() {
+    V="$(tr -d '[:space:]' < "$ROOT/node/NODE_VERSION")"; N="$SUPPORT/node/$V/bin/node"
+    [ -x "$N" ] || /bin/bash "$ROOT/node/run_mac.sh" --no-start >> "$LOG.node-setup" 2>&1
+    [ -x "$N" ] || return 1
+    env -u UXAI_LAUNCH "$N" "$ROOT/node/server/main.js" --port 8799 --root "$ROOT" --readonly --log "$SUPPORT/node_test.log" > /dev/null 2>&1 < /dev/null &
+    T=$!; R=1
+    for _ in $(seq 1 60); do sleep 1; kill -0 $T 2>/dev/null || break; /usr/bin/curl -s --max-time 5 "http://127.0.0.1:8799/api/projects" | /usr/bin/grep -q '"defaultKey"' && { R=0; break; }; done
+    kill -9 $T 2>/dev/null; wait $T 2>/dev/null; return $R
+  }
+  W=180
+  while :; do
+    for _ in $(seq 1 $(( W / 5 ))); do sleep 5; srv || exit 0; done
+    try_node || { W=1800; continue; }
+    while busy; do sleep 15; srv || exit 0; done
+    srv || exit 0
+    note 'Node 서버가 다시 떠 예비 서버에서 바꿈'
+    unset WB_RECOVER; WB_RESTARTED=1 exec /bin/bash "$0"
+  done
+fi
 
 # 실행 중 화면: 서버가 뜨기 전에 바로 pages/Loading.html(file://)을 연다. 지금 단계를 workbench/.launch_progress.js에 쓰면 그 화면이 보여 주고,
 #  서버가 응답하면 그 화면이 /start로 넘어간다(여기서 브라우저를 다시 열지 않는다)
 prog() { printf 'window.WB_LAUNCH = {"step":"%s","text":"%s","error":"%s"};\n' "$1" "$2" "$3" > "$ROOT/workbench/.launch_progress.js" 2>/dev/null; }
-prog stop
-[ -f "$ROOT/pages/Loading.html" ] && /usr/bin/open "$ROOT/pages/Loading.html"
-prog update
+if [ -z "$WB_RESTARTED" ]; then
+  rm -f "$FALL"
+  prog stop
+  [ -f "$ROOT/pages/Loading.html" ] && /usr/bin/open "$ROOT/pages/Loading.html"
+  prog update
+fi
 
 PERL=/usr/bin/perl
 [ -x "$PERL" ] || PERL="$(command -v perl)"
@@ -69,7 +103,7 @@ fi
 cd "$ROOT" || exit 1
 # 자동 업데이트: 관리자가 배포한 새 버전이 있으면 받아서 프로그램 파일을 바꾼다(workbench/update.sh)
 #  인터넷 · 로그인 문제로 안 되면 지금 버전으로 실행한다. 이 스크립트도 바뀔 수 있어 아래는 새 서버 파일로 띄운다
-[ -f "$ROOT/workbench/update.sh" ] && /bin/bash "$ROOT/workbench/update.sh" > /dev/null 2>&1
+[ -z "$WB_RESTARTED" ] && [ -f "$ROOT/workbench/update.sh" ] && /bin/bash "$ROOT/workbench/update.sh" > /dev/null 2>&1
 # 서버(v0.21.0~): Node 서버(node/server/main.js). Node.js는 설치하지 않고 처음 한 번 공식 사이트에서 받아 둔다(node/run_mac.sh --no-start)
 #  Node를 못 받거나 Node 서버가 뜨지 않으면 예전 서버(guide_server_mac.pl)로. 예전 서버로 고정하려면 "$SUPPORT/server_mode.txt"에 ps
 # 서버에 이번 실행만의 값을 넘기고, 서버가 포트를 잡은 뒤 PC별 폴더에 그 값을 적었는지 본다(node/server/main.js launched).
@@ -79,8 +113,8 @@ mine() { [ "$(cat "$READY" 2>/dev/null)" = "$UXAI_LAUNCH" ]; }
 # 예전 서버(Perl)는 값을 적지 않는다: 포트를 잡고 있는 것이 이 계정이 띄운 것인지 본다(다른 계정 것은 lsof에 보이지 않는다)
 mine_ps() { [ -n "$(holders)" ] && /usr/bin/pgrep -u "$(id -u)" -f guide_server_mac.pl > /dev/null 2>&1; }
 wait_up() { for _ in $(seq 1 $(( $1 * 4 ))); do sleep 0.25; up && ${2:-mine} && return 0; done; return 1; }
-MODE=node; [ "$(tr -d '[:space:]' < "$SUPPORT/server_mode.txt" 2>/dev/null | tr 'A-Z' 'a-z')" = "ps" ] && MODE=ps
-[ -f "$ROOT/node/run_mac.sh" ] || MODE=ps
+WHY=''; MODE=node; [ "$(tr -d '[:space:]' < "$SUPPORT/server_mode.txt" 2>/dev/null | tr 'A-Z' 'a-z')" = "ps" ] && { MODE=ps; WHY='예비 서버를 쓰도록 정해 둠(server_mode.txt)'; }
+[ -f "$ROOT/node/run_mac.sh" ] || { MODE=ps; WHY='Node 실행 파일이 없음(node/run_mac.sh)'; }
 OK=0
 if [ "$MODE" = node ]; then
   VER="$(tr -d '[:space:]' < "$ROOT/node/NODE_VERSION")"
@@ -92,18 +126,30 @@ if [ "$MODE" = node ]; then
   fi
   prog node
   # 받은 Node가 이 Mac에서 돌지 않으면(오래된 macOS 등) 기다리지 않고 바로 예전 서버로
-  if [ -x "$NODE" ] && ! "$NODE" -v > /dev/null 2>&1; then echo "$(date '+%F %T') Node가 이 Mac에서 실행되지 않아 예전 서버로 띄움($("$NODE" -v 2>&1 | head -1))" >> "$SUPPORT/launch.log"; NODE=""; fi
+  if [ -x "$NODE" ] && ! "$NODE" -v > /dev/null 2>&1; then WHY='Node가 이 Mac에서 실행되지 않음'; note "$WHY($("$NODE" -v 2>&1 | head -1))"; NODE=""; fi
   if [ -n "$NODE" ] && [ -x "$NODE" ]; then
     prog start
     # 앱이 끝나도 서버가 계속 돌도록 완전히 떼어 낸다
     ( nohup "$NODE" "$ROOT/node/server/main.js" --port "$PORT" --root "$ROOT" --log "$LOG" > /dev/null 2>&1 < /dev/null & )
-    if wait_up 20; then OK=1; else /usr/bin/pkill -f "node/server/main.js --port $PORT" 2>/dev/null; echo "$(date '+%F %T') Node 서버가 20초 안에 뜨지 않아 예전 서버로 띄움" >> "$SUPPORT/launch.log"; fi
-  else echo "$(date '+%F %T') Node를 받지 못해 예전 서버로 띄움" >> "$SUPPORT/launch.log"; fi
+    if wait_up 45; then OK=1; else
+      # 한 번 더 띄워 본다(2026-12-22: 한 번 20초만 기다려, 켠 직후 느린 PC가 예비 서버로 넘어갔다)
+      /usr/bin/pkill -f "node/server/main.js --port $PORT" 2>/dev/null; sleep 0.5; cp "$LOG" "$SUPPORT/server.node-fail.log" 2>/dev/null
+      ( nohup "$NODE" "$ROOT/node/server/main.js" --port "$PORT" --root "$ROOT" --log "$LOG" > /dev/null 2>&1 < /dev/null & )
+      if wait_up 30; then OK=1; else /usr/bin/pkill -f "node/server/main.js --port $PORT" 2>/dev/null; WHY='Node 서버가 두 번 다 응답하지 않음'; note "$WHY"; cp "$LOG" "$SUPPORT/server.node-fail.log" 2>/dev/null; fi
+    fi
+  elif [ -z "$WHY" ]; then WHY='Node를 받지 못함'; note "$WHY"; fi
 fi
+[ $OK = 1 ] && rm -f "$FALL"
 if [ $OK = 0 ]; then
   prog start '예전 서버로 시작'
   ( nohup "$PERL" ./guide_server_mac.pl "$PORT" > "$LOG" 2>&1 < /dev/null & )
+  # 까닭을 적어 예비 서버가 감시 상태로 공유하게 한다. tries = 돌아가기로 바꿨는데 또 안 된 횟수(3번이면 더 바꾸지 않는다)
+  TRIES=0; [ -n "$WB_RESTARTED" ] && [ -f "$FALL" ] && TRIES=$(( $(/usr/bin/sed -nE 's/.*"tries": *([0-9]+).*/\1/p' "$FALL" | head -1) + 1 ))
+  Z="$(date +%z)"; printf '{"at": "%s%s:%s", "reason": "%s", "detail": "", "tries": %s}\n' "$(date +%FT%T)" "${Z%??}" "${Z#???}" "$WHY" "$TRIES" > "$FALL"
   wait_up 15 mine_ps && OK=1
+  if [ $OK = 1 ] && [ "$MODE" = node ] && [ "$TRIES" -lt 3 ]; then
+    P="$(holders | head -1)"; [ -n "$P" ] && ( WB_RECOVER="$P" WB_RESTARTED= nohup /bin/bash "$0" > /dev/null 2>&1 < /dev/null & )
+  fi
 fi
 if [ $OK = 1 ]; then prog open; [ -f "$ROOT/pages/Loading.html" ] || /usr/bin/open "$URL/start"; exit 0; fi   # 실행 중 화면이 /start로 넘어간다
 prog start '' "Workbench 서버를 시작하지 못했습니다. 다시 실행해 보고, 그래도 안 되면 기록 파일을 담당자에게 보내 주세요: $LOG"

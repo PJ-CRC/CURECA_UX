@@ -184,6 +184,8 @@ tr.det td{background:var(--surface-2);padding:16px 16px 16px 36px}
     $('rows').innerHTML = L.length ? L.map(function(x){
       var age = sec(x.reportAt), stale = age != null && age > STALE, st = ST[stOf(x)] || ['알 수 없음', 'wait'], op = !!OPEN[x.slug];
       var gn = gone(x), stHtml = gn === 'closed' ? '<span class="st wait">꺼짐</span><span class="sub">' + esc(x.msg || '서버 꺼짐') + '</span>' : gn === 'off' ? '<span class="st wait">꺼진 것 같음</span><span class="sub">마지막 상태 정상 · 소식 끊김</span>' : gn === 'lost' ? '<span class="st warn">알 수 없음</span><span class="sub">' + esc((ST[stOf(x)] || ['처리 중'])[0]) + ' 상태에서 소식 끊김</span>' : '<span class="st ' + st[1] + '">' + esc(st[0]) + '</span>' + (x.autoWatch === false && stOf(x) !== 'off' ? '<span class="sub">자동 시작 끔</span>' : '');
+      /* 예비 서버(2026-12-22): Node 서버가 뜨지 않아 예전 서버로 도는 PC. 켜져 있지만 일부 기능이 안 되니 「확인 필요」로 센다 */
+      if (x.fallback && !gn) stHtml = '<span class="st warn">예비 서버</span><span class="sub">' + esc(st[0]) + '</span>';
       var er = (x.events || []).filter(function(e){ return e.kind === 'error' || e.kind === 'limit'; })[0];
       var older = mine && x.version && vcmp(x.version, mine) < 0, gap = older ? (x.behind != null ? x.behind : vgap(x.version, mine)) : 0;   // behind: 서버가 센 가운데 자리 차이(앞자리가 다르면 ×100)
       // 시작 안내 5단계에서 고른 연결 방법(앱 Code 탭 · CLI 백그라운드). CLI면 어느 CLI인지(앱 내장 · 따로 설치, 2026-12-04 - 문서와 맞게)
@@ -199,6 +201,8 @@ tr.det td{background:var(--surface-2);padding:16px 16px 16px 36px}
         var ev = (mo ? evA : evA.slice(0, DET_N)).map(function(e){ return '<li><time>' + hm(e.at) + '</time><span class="k-' + esc(e.kind) + '">' + esc(e.text) + '</span></li>'; }).join('');
         var tu = (mo ? tuA : tuA.slice(0, DET_N)).map(function(t){ var r = t.ok === true ? '끝남' + (t.sec != null ? ' · ' + Math.round(t.sec / 60) + '분' : '') : t.stopped ? '사람이 멈춤' : t.ok === false ? '<span class="k-error">오류 응답</span>' : '끝 기록 없음(처리 중 · 끊김)'; return '<li><time>' + hm(t.at) + '</time><span>' + esc(t.what) + (t.resume ? ' (같은 세션에 답)' : '') + ' - ' + r + '</span></li>'; }).join('');
         row += '<tr class="det" id="d-' + esc(x.slug) + '"><td colspan="6"><div class="det">' +
+          (x.fallback ? '<h3>예비 서버로 동작 중</h3><p class="msg">' + esc(x.fallback.reason || '까닭 기록 없음') + (x.fallback.detail ? ' - ' + esc(x.fallback.detail) : '') + (x.fallback.at ? ' <span class="sub">' + hm(x.fallback.at) + '부터</span>' : '') + '</p>' +
+            '<p class="msg"><span class="sub">Figma 플러그인 · 새 기능이 안 될 수 있습니다. 원래 서버가 다시 뜨면 저절로 돌아갑니다. 계속 이러면 그 PC에서 Figma AI Run을 다시 실행하세요.</span></p>' : '') +
           '<h3>지금 상태 글</h3><p class="msg">' + esc(x.msg || '-') + (x.statusAt ? ' <span class="sub">' + hm(x.statusAt) + ' 기준</span>' : '') + '</p>' +
           '<h3>최근 7일 처리 ' + (x.turns || []).length + '건</h3>' + (tu ? '<ol>' + tu + '</ol>' + (!mo && tuA.length > DET_N ? '<p class="more"><button type="button" class="btn" data-more="' + esc(x.slug) + '">' + (tuA.length - DET_N) + '건 더 보기</button></p>' : '') : '<p class="msg none">기록 없음</p>') +
           '<h3>끊김 · 오류 · 시작 · 중지 (최근 7일 ' + (x.events || []).length + '건)</h3>' + (ev ? '<ol>' + ev + '</ol>' + (!mo && evA.length > DET_N ? '<p class="more"><button type="button" class="btn" data-more="' + esc(x.slug) + '">' + (evA.length - DET_N) + '건 더 보기</button></p>' : '') : '<p class="msg none">기록 없음</p>') +
@@ -210,9 +214,9 @@ tr.det td{background:var(--surface-2);padding:16px 16px 16px 36px}
     $('when').textContent = 'PC ' + L.length + '대 · ' + hm(D.now) + ' 기준 (30초마다 새로 봄)';
     /* 요약 칸(2026-12-15): 보이는 PC 기준 */
     var on = 0, chk = 0, old = 0, off = 0;
-    L.forEach(function(x){ var gn = gone(x), k = ST[stOf(x)] || ['', 'wait']; if (gn === 'lost') chk++; else if (gn) off++; else if (k[1] === 'ok') on++; else if (k[1] !== 'wait' || stOf(x) === 'stopped') chk++; if (mine && x.version && vcmp(x.version, mine) < 0) old++; });
+    L.forEach(function(x){ var gn = gone(x), k = ST[stOf(x)] || ['', 'wait']; if (gn === 'lost') chk++; else if (gn) off++; else if (x.fallback) chk++; else if (k[1] === 'ok') on++; else if (k[1] !== 'wait' || stOf(x) === 'stopped') chk++; if (mine && x.version && vcmp(x.version, mine) < 0) old++; });
     sumSet('sOn', on, 'PC ' + L.length + '대 중' + (off ? ' · 꺼짐 ' + off : ''));
-    sumSet('sChk', chk, chk ? '오류 · 연결 필요 · 일하던 중 소식 끊김' : '없음');
+    sumSet('sChk', chk, chk ? '오류 · 연결 · 예비 서버 · 끊김' : '없음');
     sumSet('sOld', old, mine ? '이 PC ' + mine + '보다 예전' : '');
   }
   function load(){

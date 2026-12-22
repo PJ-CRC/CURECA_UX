@@ -1234,6 +1234,29 @@ sub page_post {
   }
   return { ok => JSON::PP::true, pages => scalar(keys %pages) };
 }
+# 감시 상태 남기기(2026-12-22, guide_server.ps1 Report-State와 같게): 예비 서버로 돌아도 .history/agents/{PC}.json을 남겨 「꺼진 것 같음」으로 보이지 않게 한다
+#  파일 이름은 Node 서버(core.js pcSlug)와 같게 「.local」을 떼지 않는다
+my ($report_at, $report_key, $report_last) = (time + 15, '', 0);
+sub report_state {
+  return unless -d $HIST_DIR;
+  my $pc = decode('UTF-8', hostname()); (my $slug = lc $pc) =~ s/[^a-z0-9-]/-/g;
+  my $dir = "$HIST_DIR/agents"; my $f = "$dir/$slug.json"; return if -l $dir || -l $f;
+  my $rd = sub { my $o = eval { read_json($_[0]) }; return ref $o eq 'HASH' ? $o : {}; };
+  my ($old, $fb, $raw, $s, $a, $age) = ($rd->($f), $rd->("$ROOT/workbench/.fallback.json"), $rd->($AGENT_FILE), read_setup(), agent_info(), watch_age());
+  my $auto = !(exists $s->{autoWatch} && defined $s->{autoWatch} && !$s->{autoWatch});
+  my $way = str($s->{claudeWay}); $way = str($old->{claudeWay}) if $way eq '';
+  my $st = $a->{alive} ? $a->{status} : (defined $age && $age < 90) ? 'app' : $way eq 'app' ? 'appwait' : !$auto ? 'off' : $a->{status} eq 'stopped' ? 'stopped' : $a->{status} ne '' ? 'dead' : 'none';
+  my $ver = trim(read_bytes("$ROOT/VERSION")); my $user = str(me_name());
+  my $key = join('|', $ver, $st, $a->{msg}, $user, str($fb->{at}));   # statusAt은 계속 바뀌어 비교에서 뺀다
+  return if $key eq $report_key && time - $report_last < 600;
+  make_path($dir);
+  write_json($f, { reportAt => now_iso(), pc => $pc, slug => $slug, user => $user, os => 'mac', version => $ver,
+    alive => $a->{alive} ? JSON::PP::true : JSON::PP::false, status => $st, msg => $a->{msg}, statusAt => str($raw->{at}),
+    claude => str($old->{claude}), claudeWay => $way, autoWatch => $auto ? JSON::PP::true : JSON::PP::false,
+    fallback => { at => str($fb->{at}), reason => str($fb->{reason}), detail => str($fb->{detail}) },
+    events => ref $old->{events} eq 'ARRAY' ? $old->{events} : [], turns => ref $old->{turns} eq 'ARRAY' ? $old->{turns} : [] });
+  ($report_key, $report_last, $sync_want) = ($key, time, 1);
+}
 sub idle_check {
   # 20초마다 알리던 탭이 150초 동안 소식이 없으면(브라우저 강제 종료 등) 닫힌 것으로 본다
   for (keys %pages) { delete $pages{$_} if time - $pages{$_} > 150; }
@@ -1740,5 +1763,6 @@ while (1) {
   # 1초마다 확인: 여기서 난 오류(die)가 서버 전체를 끄지 않게 기록만 하고 계속한다
   eval { sync_tick(); 1 } or log_err('이력 동기화', $@);
   if (time >= $auto_watch_at) { $auto_watch_at = time + 120; my $f = $auto_watch_first; $auto_watch_first = 0; eval { auto_watch($f); 1 } or log_err('감시 자동 시작', $@); }
+  if (time >= $report_at) { $report_at = time + 60; eval { report_state(); 1 } or log_err('감시 상태 남기기', $@); }
   eval { idle_check(); 1 } or log_err('탭 확인', $@);
 }
