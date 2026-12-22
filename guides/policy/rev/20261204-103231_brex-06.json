@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-103231_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T10:32:31+09:00",
+  "note": "회의 결정 대조표: 3절 27줄 정책서 칸 · 상태를 DS-0043 결정대로 고침",
+  "base": "meeting-trace.md",
+  "pc": "BREX_06",
+  "req": "회의 결정 대조표: 3절 27줄(08-20 Tip · MB Tube 전체 리셋)의 정책서 칸 「POL-LOD-002 규칙 12 ([Remove] 없음)」을 「POL-MAT-004 규칙 9 · POL-LOD-002 규칙 12 (MS_Confirm_028로 모두 제거, DS-0043)」로, 상태 「확인 (전체 리셋이 지금도 있는지)」를 「반영」으로 고칩니다.",
+  "jobId": "J1186",
+  "file": "meeting-trace.md",
+  "orig": true
+}

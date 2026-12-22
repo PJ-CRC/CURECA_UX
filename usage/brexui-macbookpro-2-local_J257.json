@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J257",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-18T16:25:40+09:00",
+  "from": "2026-12-18T16:24:47+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 시스템 확인 (J257)",
+  "models": {
+    "claude-opus-5-5": 7
+  },
+  "calls": 7,
+  "input": 14,
+  "cacheWrite": 26909,
+  "cacheRead": 391328,
+  "output": 6340,
+  "total": 424591,
+  "usd": 0.4204,
+  "status": "완료",
+  "workMin": 0.8
+}

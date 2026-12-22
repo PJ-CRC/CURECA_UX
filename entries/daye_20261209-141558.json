@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261209-141558",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-09T14:15:58+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "COMM-5-g",
+  "nodeId": "1350:8241",
+  "type": "",
+  "text": "COMM-5-g No Data 정의 · 조건 No item found. 기준으로",
+  "note": "Case 1 No Data 정의: 목록 영역 내 안내 문구(No item found.) 노출. 조건: SB별로 다른 안내 문구를 쓰는 경우 그 SB에 작성되어 있음 (comm-index.md와 맞춤)",
+  "shot": "shots/daye_20261209-141558.jpg"
+}

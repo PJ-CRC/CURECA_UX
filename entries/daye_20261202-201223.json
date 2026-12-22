@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261202-201223",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T20:12:23+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "P-Components (PC)",
+  "nodeId": "2009:29955",
+  "type": "",
+  "text": "아이콘 원본 983개를 P-Components > Group/Icon으로 옮김",
+  "note": "Iconography 프레임 맨 위 Guide-Header(다른 라이브러리 인스턴스)를 지움. Iconography의 아이콘 원본 983개를 P-Components (PC) > Group/Icon 안 카테고리별 줄 13개(Icon/Dummy 3 · Interface 68 · Arrow 42 · User 44 · File & Folder 124 · Image & Photo 82 · Date & Time 96 · Layout 101 · Chart & Graphs 46 · Device & Electronic 105 · Shopping & Ecommerce 74 · Communication 96 · Finance & Payment 102)로 옮김. 각 줄은 제목 글(Inter Semi Bold 18) + row(가로 줄바꿈, 간격 32). Group/Icon 너비를 다른 그룹과 같은 7200으로 고정. Iconography 프레임에는 보기용 격자 인스턴스 · 빈 원본 틀 · Component Guide & History가 남음.",
+  "shot": "shots/daye_20261202-201223.jpg"
+}

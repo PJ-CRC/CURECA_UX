@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-223221",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T22:32:21+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방(Part.2)",
+  "page": "Setting  Ⓛ / Ⓣ ",
+  "frame": "TI-STN-05",
+  "nodeId": "568:57371",
+  "type": "",
+  "text": "Account Setting 디스크립션 화면 요소 설명 추가",
+  "note": "디스크립션 추가(Sample 방식, 빨간색 표시): 2 표기 : 노출 개수 뒤에 of {전체 개수} Items 한 줄로 노출 추가, 상세 팝업 계정 상세 팝업 TI-STN-05-02-P → User Details Popup TI-STN-05-03-P / 2-1 Details 항목 추가 (클릭 시 User Details Popup 노출 : TI-STN-05-03-P)",
+  "shot": "shots/desktop-shje23r_20261213-223221.jpg"
+}

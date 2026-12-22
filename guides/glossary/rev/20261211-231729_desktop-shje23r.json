@@ -1,0 +1,14 @@
+{
+  "rev": "20261211-231729_desktop-shje23r",
+  "by": "정다예",
+  "at": "2026-12-11T23:17:29+09:00",
+  "note": "직접 수정(자동 기록): Claude (정다예 요청)",
+  "base": "20261211-230014_desktop-shje23r",
+  "pc": "DESKTOP-SHJE23R",
+  "req": "",
+  "jobId": "",
+  "file": "../language-set/db/test-management.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

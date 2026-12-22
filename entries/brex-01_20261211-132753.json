@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-132753",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T13:27:53+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Login Ⓛ / Ⓣ ",
+  "frame": "TI-LOG-01-P_1280",
+  "nodeId": "2106:616441",
+  "type": "",
+  "text": "Login 2.1 2차 디자인 화면 표기 글자 언어셋 맞춤",
+  "note": "Placeholder 마침표 삭제: Please enter a valid password · Repeat the password (LID-LOG-014 · 021)\n근거: tobe 화면 MD · 언어셋 · UI 설계 3곳 대조 (2026-12-11) A번",
+  "shot": ""
+}

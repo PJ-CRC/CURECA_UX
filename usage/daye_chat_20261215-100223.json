@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261215-100223",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T10:02:23+09:00",
+  "from": "2026-12-15T08:53:32+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "<pasted_content id=\"2621\"> * Login * Run * Quick Start * Test Order * Test Statu…",
+  "turns": 4,
+  "models": {
+    "claude-opus-5-5": 111
+  },
+  "calls": 111,
+  "input": 234,
+  "cacheWrite": 538282,
+  "cacheRead": 27744444,
+  "output": 186544,
+  "total": 28469504,
+  "usd": 13.587
+}

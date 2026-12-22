@@ -1,0 +1,13 @@
+{
+  "rev": "20261208-155524_brexui-macbookpro-2-local",
+  "by": "Claude",
+  "reqBy": "유병규",
+  "at": "2026-12-08T15:55:24+09:00",
+  "note": "13-1 업데이트 표시: 「함께 고칠 것」에 UI 문구가 바뀌면 언어셋(7개 언어)도 13장 「이름 변경」대로 함께 반영 한 줄 더함 (J013 의견 ③ 남은 부분)",
+  "base": "20261208-151529_brexui-macbookpro-2-local",
+  "pc": "BREXui-MacBookPro-2.local",
+  "req": "10. 기획서 작성 정책: 의견 1, 2 너의 의견을 따를게",
+  "jobId": "J041",
+  "file": "10. 기획서 작성 정책.md",
+  "orig": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "brex-gram-2_R019",
+  "kind": "request",
+  "reqId": "R019",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-03T09:15:38+09:00",
+  "from": "2026-12-02T17:12:14+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Protocol Setting_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "내가 선택한 값으로 반영해줘.\n아래는 추가 의견이야.\n1. C6 - 새 Confirm_036 텍스트 Would you like to delete?로 해줘\n2. C18~21 확인할 수 없어.",
+  "models": {
+    "claude-opus-5-5": 32
+  },
+  "calls": 32,
+  "input": 66,
+  "cacheWrite": 180110,
+  "cacheRead": 2351549,
+  "output": 14613,
+  "total": 2546338,
+  "usd": 2.2037
+}

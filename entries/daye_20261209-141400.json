@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261209-141400",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-09T14:14:00+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "COMM-5-g",
+  "nodeId": "1350:8241",
+  "type": "",
+  "text": "COMM-5-g No Data · No Results 두 케이스로 되돌림",
+  "note": "합친 것(No item found.)을 되돌려 Case 1 No Data(등록된 데이터 없음, 문구는 메뉴마다 SB에 작성) · Case 2 No Results(조회 · 검색 결과 없음, No results found.)로 다시 나눔 (comm-index.md와 맞춤)",
+  "shot": "shots/daye_20261209-141400.jpg"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-194533",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T19:45:33+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Event History Ⓛ / Ⓣ ",
+  "frame": "TI · LI-EVT-01-P · -P · -02-P (2.1 2차 기획)",
+  "nodeId": "1875:44254",
+  "type": "",
+  "text": "상세 화면 이름 「대상 + Details」로 통일",
+  "note": "머리 칸 Event History Detail → Event Details, 경로 Event History > Event Details, 디스크립션 Event Detail → Event Details (빨간 글씨)\n근거: 요청자 결정 2026-12-14 — 상세 화면 이름은 「대상 + Details」 (IA 변경 기록 27 · 28번, ia/README.md 「화면 이름 쓰는 법」)",
+  "shot": ""
+}

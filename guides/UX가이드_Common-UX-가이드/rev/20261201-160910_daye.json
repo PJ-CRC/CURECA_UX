@@ -1,0 +1,12 @@
+{
+  "rev": "20261201-160910_daye",
+  "by": "Claude",
+  "at": "2026-12-01T16:09:10+09:00",
+  "note": "COMM-5-e Type 2 · 3: Status 아이콘 목록에 Full · Almost Full · Available, Fill Level 레이어 · 속성(Fill Level · Column 2 Value) 줄 추가",
+  "base": "20261201-160209_daye",
+  "pc": "DAYE",
+  "req": "Card/Table · Header Table에 Waste 상태 아이콘 · Fill Level 칸을 더한 것에 맞춰 컴포넌트 · 속성 쓰는 법 줄 맞춤 - 작업 기록 20261130-정다예-run 대화, 정다예 (2026-12-01)",
+  "jobId": "",
+  "file": "../common-ux/comm-index.md",
+  "orig": true
+}

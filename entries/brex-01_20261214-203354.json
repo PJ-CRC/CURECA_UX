@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-203354",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T20:33:54+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Test Analytics_tobe(완료) - 대조중",
+  "frame": "TI-STA-01-01",
+  "nodeId": "6355:12023",
+  "type": "",
+  "text": "SA_Test Analytics Tobe 화면을 UI 기준으로 맞춤 (단위 괄호 · 패널 타이틀 · Total)",
+  "note": "- TI-STA-01-01 ~ 04-02 · Case: 차트 단위 (Unit : count) 등 → Unit : count (괄호 뺌, 16곳)\n- 오른쪽 패널 영역 타이틀 Key Metrics · Filter Options · View 레이블 숨김 (UI에 없음)\n- Case 툴팁 Total : 52,750 · Total : 100%(5,850) → Total 52,750 · Total 100%(5,850) (콜론 뺌, 값 굵게)\n언어셋 LID-STA-070 · 071 · ref LID-STN-218 삭제, 화면 MD 8개 · screen-history.md 먼저 고친 뒤 Figma 반영.",
+  "shot": ""
+}

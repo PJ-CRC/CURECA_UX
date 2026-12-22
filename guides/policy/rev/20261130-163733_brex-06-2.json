@@ -1,0 +1,13 @@
+{
+  "rev": "20261130-163733_brex-06-2",
+  "by": "최고관리자",
+  "at": "2026-11-30T16:37:33+09:00",
+  "note": "직접 수정(자동 기록): Error일 때 Door를 여는 경우를 고객 확인 목록에 올림 (예외, CA-0010) / Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 / 규칙 1: Error인 Module은 Door 잠금이 해제돼도 Error 유지 (씨젠 261119 장비 모듈 상태 처리 조건, MT-20260922-01) / 규칙 7: \"Door가 닫히고 5초 뒤 ",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "eqp/POL-EQP-004.md",
+  "orig": true,
+  "auto": true
+}

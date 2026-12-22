@@ -1,0 +1,28 @@
+{
+  "id": "brexui-macbookpro-2-local_J006",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-02T13:21:22+09:00",
+  "from": "2026-12-02T13:21:02+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 14. 검수 체크리스트 (J006)",
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 6,
+  "cacheWrite": 3580,
+  "cacheRead": 354937,
+  "output": 2298,
+  "total": 360821,
+  "usd": 0.1456
+}

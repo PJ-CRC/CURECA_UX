@@ -1,0 +1,12 @@
+{
+  "id": "20261211-103859-brex-06-1",
+  "at": "2026-12-11T10:38:59+09:00",
+  "to": "admin",
+  "team": "",
+  "kind": "agent",
+  "title": "김목화 PC 감시가 멈춰 있습니다",
+  "body": "Mocaui-MacBookPro.local · Claude 로그인 필요 · 1시간째. 그 PC로 온 요청은 「대기」로 남습니다. 자세한 것은 개발 PC의 「감시 상태」에서 볼 수 있습니다.",
+  "link": "",
+  "from": "최고관리자",
+  "key": "agent:mocaui-macbookpro-local:login:2026-12-11"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "brex-01_R016",
+  "kind": "request",
+  "reqId": "R016",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-08T10:11:52+09:00",
+  "from": "2026-12-08T09:04:46+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Run Report_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "Run Report 메뉴 옮겨줘\n이전 페이지 https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-503421&t=A24gth7iZYatL0sD-1",
+  "models": {
+    "claude-opus-5-5": 190
+  },
+  "calls": 190,
+  "input": 366,
+  "cacheWrite": 845368,
+  "cacheRead": 37310770,
+  "output": 221671,
+  "total": 38378175,
+  "usd": 18.66,
+  "status": "보류",
+  "workMin": 35.9,
+  "stats": {
+    "sessions": 3,
+    "sizeCloses": 2,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 3,
+  "case": "3"
+}

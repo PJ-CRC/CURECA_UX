@@ -1,0 +1,30 @@
+{
+  "id": "desktop-shje23r_chat_20261126-032014",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-26T03:20:14+09:00",
+  "from": "2026-11-26T01:24:30+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "SA_Instrument부터",
+  "turns": 22,
+  "models": {
+    "claude-opus-5-5": 160
+  },
+  "calls": 160,
+  "input": 366,
+  "cacheWrite": 683057,
+  "cacheRead": 84700862,
+  "output": 386520,
+  "total": 85770805,
+  "usd": 30.1365
+}

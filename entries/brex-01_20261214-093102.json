@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-093102",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T09:31:02+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Event History_tobe(완료)",
+  "frame": "TI-EVT-01-P",
+  "nodeId": "3756:1924",
+  "type": "",
+  "text": "상세 팝업 제목 Event History 뺌 (UI에 맞춤)",
+  "note": "제목 「Event History」를 지우고 그 자리에 Back to list만 남김, 아래 내용 32px 올리고 Popup 높이 줄임. Frame 1 디스크립션 7 위치 문구에서 「(제목 위)」 뺌\n근거: Event History UI ↔ UX 점검 (요청자 결정: UX가 UI에 맞춤, 2026-12-14) · 언어셋 LID-EVT-001 CID에서 01-P 뺌",
+  "shot": "shots/brex-01_20261214-093102.jpg"
+}

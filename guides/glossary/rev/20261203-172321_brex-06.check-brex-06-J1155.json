@@ -1,0 +1,19 @@
+{
+  "jobId": "J1155",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-04T10:21:38+09:00",
+  "status": "반영",
+  "note": "수정 요청 1건 등록: J1165",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "screens",
+      "docTitle": "화면 정의서 · LI-TSS-RGE-02 View Trolley Info",
+      "section": "케이스",
+      "change": "안내 문구 칸의 「To use available {PK/IC Tube · Standard Tubes · DWP · Tip/Swab · Tub}, click [Delete] on the tray loading guide screen.」 5문장은 Figma 세부정의에서 숨긴 레이어(visible 꺼짐) 문구라 화면에 보이지 않습니다. 이 문장을 빼거나 「(숨김)」으로 표시합니다 - 어느 쪽인지 수정 요청 때 적어 주세요(언어셋에는 넣지 않았음)."
+    }
+  ]
+}

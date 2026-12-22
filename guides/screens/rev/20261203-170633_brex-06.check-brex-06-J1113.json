@@ -1,0 +1,44 @@
+{
+  "jobId": "J1113",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-03T17:16:08+09:00",
+  "status": "반영",
+  "note": "수정 요청 3건 등록: J1118, J1119, J1120",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../ia/ia-screens.csv",
+      "change": "LI-TSS-RGE-02 행 이름이 「Check the trolley floor and tray section」입니다. 새 화면 정의서 · 언어셋(LID-MAS-453)은 「Check the trolley floor and tray slot」이니 section → slot으로 맞춥니다."
+    },
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../language-set/db/material-setup.md",
+      "change": "LI-TSS-RGE-02 새 세부정의의 handling guide 팝업 문구 「To use available {PK/IC Tube · Standard Tubes · DWP · Tip/Swab · Tub}, click [Delete] on the tray loading guide screen.」 5개와 (3-3) PK/IC remaining 툴팁 「{N} rxns」가 언어셋 RGE-02 묶음에 없습니다. 실제 노출 문구인지 확인해 더합니다(겹친 레이어 문구 「The available PK/IC Tubes are displayed on the screen.」 · 「Reconfigure the socket …」는 예전에도 빠져 있었음)."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:237521",
+      "frame": "LI-TSS-RGE-01",
+      "change": "스캔 목록이 「소모품 Trolley 스캔 → RGE-02」 하나뿐입니다. 새 화면 정의서대로 그 밖 코드(검체 Trolley · 빈 Trolley 포함) 스캔 → MS_Alert_001을 더합니다."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:237591",
+      "frame": "LI-TSS-RGE-02",
+      "change": "새 (3-3) PK/IC remaining 툴팁이 없습니다. PK/IC Tube를 고르면 Usable 시약 중 slot 오름차순 첫 칸에 툴팁(예: 100 rxns)을 보이고, 다른 칸을 고르면 그 칸으로 옮기게 더합니다(그림이 없으면 note에 남김)."
+    }
+  ]
+}

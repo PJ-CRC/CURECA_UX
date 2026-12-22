@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-102610",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T10:26:10+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Profile / Information Ⓛ / Ⓣ",
+  "frame": "TI-INF-03-01",
+  "nodeId": "6071:650739",
+  "type": "",
+  "text": "UI 작업방 Run Report asis 디스크립션에서 공통 UX 참고 줄 제거",
+  "note": "작업방은 예전 Common UX 체계라 「공통 UX 참고 : COMM-…」 줄을 뺌 (정책 참고는 없었음)\n- TI-INF-03-01: 검색 영역 COMM-5-s, End Status COMM-5-f(1/2), Generated Date COMM-5-d(1/5), Report 리스트 COMM-5-m, 리스트 표출 항목 End Status COMM-4-a, 페이지네이션 COMM-5-i\n- TI-INF-03-02: Batch 종료 상태 COMM-4-a, Batch 기본 정보 COMM-4-a, Tests by Product Group COMM-4-b\n다른 11개 CID(System · LIS · SMTP · Program Info)에는 해당 줄 없음.",
+  "shot": ""
+}

@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261214-085521",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-14T08:55:21+09:00",
+  "from": "2026-12-14T08:48:21+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "고친 CID에 디스크립션 위쪽에 Date 있는 곳에 2026.12.16 으로 변경해줘",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 10
+  },
+  "calls": 10,
+  "input": 24,
+  "cacheWrite": 561661,
+  "cacheRead": 5451414,
+  "output": 7848,
+  "total": 6020947,
+  "usd": 5.7406
+}

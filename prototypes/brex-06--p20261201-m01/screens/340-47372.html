@@ -1,0 +1,18 @@
+<!-- LI-TSS-LTG-01-01 · Scan for Lot grouping (Figma 디자인 340:47372, 설계서 340:73545)
+     바탕 = Figma 그대로(img/base-0101.png, Remove · Done 버튼과 스캔 표시 원만 투명하게 해서 받음).
+     바뀌는 것만 HTML: 스캔 표시(회색 원 Load_black / 체크 Comp, 40×40), [Remove](Tertiary_1Button_28 1769,700 75×28), [Done](Primary_1Button_52 1658,964 210×52)
+     동작 = 화면 정의서 디스크립션 1 ~ 3, POL-MAT-009 -->
+<img class="base" src="img/base-0101.png" alt="">
+<div data-dyn></div>
+<button class="hot" aria-label="Group Lots" data-go="340:47337" data-leave="1" style="left:50px;top:215px;width:220px;height:28px"></button>
+<script>
+SCR['340:47372'] = { render: function(el){
+  var k = 'uck', it = KITS[k].items, xs = [1357,1549,1740], n = scannedCount(k), all = n === it.length;
+  var h = it.map(function(t, i){ return '<img class="dot" src="img/dot-' + (ST[k][t[0]] ? 'check' : 'gray') + '.png" alt="" style="left:' + xs[i] + 'px;top:811px">'; }).join('') +
+    '<button class="btn t28" data-rm style="left:1769px;top:700px;width:75px"' + (n ? '' : ' disabled') + '>Remove</button>' +
+    '<button class="btn p52" data-done style="left:1658px;top:964px;width:210px"' + (all ? '' : ' disabled') + '>Done</button>';
+  var d = el.querySelector('[data-dyn]'); d.innerHTML = h;
+  d.querySelector('[data-rm]').onclick = function(){ go('340:74169', k); };
+  d.querySelector('[data-done]').onclick = function(){ done(k); };
+} };
+</script>

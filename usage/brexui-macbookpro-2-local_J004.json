@@ -1,0 +1,28 @@
+{
+  "id": "brexui-macbookpro-2-local_J004",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-02T13:21:42+09:00",
+  "from": "2026-12-02T13:21:27+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 1-2. 작성 순서 (J004)",
+  "models": {
+    "claude-opus-5-5": 2
+  },
+  "calls": 2,
+  "input": 4,
+  "cacheWrite": 1626,
+  "cacheRead": 243826,
+  "output": 1135,
+  "total": 246591,
+  "usd": 0.0845
+}

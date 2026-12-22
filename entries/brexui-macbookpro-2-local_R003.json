@@ -1,0 +1,98 @@
+{
+  "id": "brexui-macbookpro-2-local_R003",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-18T13:16:38+09:00",
+  "createdAt": "2026-12-18T13:09:36+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "reqId": "R003",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "pageId": "1:4426",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "LR-PRT, LR-PRT-01-P, LR-PRT-03, LR-PRT-04, LR-PRT-05\n[*] 표시 첫번째에 \n날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)> 넣어줘\n그리고\nLR-PRT-03/Case6 삭제해줘",
+  "note": "작업규칙 STAgora 작업규칙대로 처리 — 5개 화면 `*` 표시 첫 줄에 날짜·숫자 기본 정책 Common UX 참조를 넣고, LR-PRT-03/Case6을 지웠습니다(v1.1_12/18, 통합 공유 전 버전).\n\n**고친 곳**\n- LR-PRT · LR-PRT-01-P · LR-PRT-03 · LR-PRT-04 · LR-PRT-05 `*` 표시: 첫 줄에 `날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>` 추가 (굵게, common 페이지 COMM-4-a 프레임 링크·밑줄)\n- LR-PRT-03/Case6 (언어별 날짜 표시): 프레임과 옆 v0.2 라벨 삭제\n- Case 6 참조 7곳: ` - [Case 6. 언어별 날짜 표시]` 부분만 회색 취소선, 줄 나머지는 굵게\n  - LR-PRT-03 `*` 표시 (날짜 · 분석 기간), (1) Header 리포트 생성일, (4) 분석 기간\n  - LR-PRT-04 (8) 분석 기간\n  - LR-PRT-05 `*` 표시 (날짜 · 분석 기간), (1) Header 리포트 생성일, (4) 분석 기간\n- 업데이트 표시: 고친 항목마다 `[v1.1_12/18 : …]` 빨간 안내와 배경을 넣음 / 헤더 Ver 1.1 · Date 2026.12.18 (LR-PRT-01-P · 03 · 04 · 05)\n- 화면 옆 라벨: LR-PRT · LR-PRT-01-P는 기존 v1.1 라벨에 한 줄 추가, LR-PRT-03 · 04 · 05는 v1.1 라벨 새로 붙임 (사람이 v1.1에 쓴 v0.1 변형과 같은 변형)\n- Revision History: v1.1 행 5개 추가 (LR-PRT-01-P, LR-PRT-03, LR-PRT-03 Case6 `케이스 삭제 : 언어별 날짜 표시`, LR-PRT-04, LR-PRT-05), LR-PRT v1.1 행에 한 줄 추가\n\n[확인 필요]\n- C1 Case 6을 지워서 언어별 날짜 형식 표(표 1)는 이제 화면설계서에 없습니다. `언어별 날짜 형식 (예 : November 23, 2026)` 줄은 남겨 두었으니, 이 내용을 COMM-4-a가 다루는지 확인해 주세요\n- C2 LR-PRT-01-P의 v1.1(12/17) 안내 2개와 라벨 날짜를 12/18로 맞췄습니다(13-1 주의: 통합 공유 전 같은 버전은 마지막 날짜로). Revision History에 없던 LR-PRT-01-P v1.1 행에는 그 라벨 내용([1-1] · [1-1-2])도 함께 적었습니다\n- C3 Case6은 v0.2에서 통합 공유된 케이스라 삭제 기록을 남겼습니다. 이미 개발에 전달했다면 케이스 번호는 바꾸지 않았습니다(마지막 케이스라 다른 번호는 그대로)\n\n[한 일]\n- 언어셋: UI 문구는 바뀌지 않아(디스크립션 · 케이스 삭제만) 반영할 것 없음\n- 관련 정책서 · Common UX 문서는 이 PC에 적용되어 있지 않음. 요청이 정책서 「11. Common UX와 화면 디스크립션의 관계」(날짜·숫자 표기는 Common UX 참조)와 맞음\n- 기존 글 수정 · 라벨 복제 · 표 행 복제는 fill로 할 수 없어 use_figma로 함. 캡처는 Figma 토큰이 없어 Claude가 6장 올림\n\n규칙 점검: 화면 나눠 그리기 안 함 - 화면마다 글 몇 줄만 고쳐 한 번의 스크립트가 빠름 · 디스크립션 넘침 없음(프레임 높이 그대로)\n작업 기준: basis 2026-12-18 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 glossary · 화면 정의서 없음",
+  "shot": "shots/brexui-macbookpro-2-local_R003.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R003.jpg",
+      "nodeId": "1:33126",
+      "frame": "LR-PRT"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R003-2.jpg",
+      "nodeId": "1:33544",
+      "frame": "LR-PRT-01-P"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R003-3.jpg",
+      "nodeId": "1:48092",
+      "frame": "LR-PRT-03"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R003-4.jpg",
+      "nodeId": "1:46399",
+      "frame": "LR-PRT-04"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R003-5.jpg",
+      "nodeId": "1:49718",
+      "frame": "LR-PRT-05"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R003-6.jpg",
+      "nodeId": "1:12565",
+      "frame": "Revision history"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "1:33126",
+      "name": "LR-PRT"
+    },
+    {
+      "nodeId": "1:33544",
+      "name": "LR-PRT-01-P"
+    },
+    {
+      "nodeId": "1:48092",
+      "name": "LR-PRT-03"
+    },
+    {
+      "nodeId": "1:46399",
+      "name": "LR-PRT-04"
+    },
+    {
+      "nodeId": "1:49718",
+      "name": "LR-PRT-05"
+    },
+    {
+      "nodeId": "1:12565",
+      "name": "Revision history"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-18T13:16:50+09:00",
+      "text": "R003을 완료로 닫았습니다. 다섯 화면의 `*` 표시 첫 줄에 날짜·숫자 정책 참조를 넣었고, LR-PRT-03/Case6은 지웠습니다. 모두 v1.1(12/18)로 표시했습니다. v1.1은 아직 통합 공유 전인 버전입니다.\n\n**고친 곳**\n- **다섯 화면 `*` 표시**: LR-PRT, LR-PRT-01-P, LR-PRT-03, LR-PRT-04, LR-PRT-05에 첫 줄로 `날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>`를 굵게 넣었습니다. 같은 파일 common 페이지에 COMM-4-a 프레임이 있어서 링크와 밑줄도 걸었습니다.\n- **LR-PRT-03/Case6 (언어별 날짜 표시)**: 프레임과 그 옆 v0.2 라벨을 지웠습니다.\n- **Case 6을 가리키던 7곳**: 참조 부분(` - [Case 6. 언어별 날짜 표시]`)만 회색 취소선으로 남기고, 줄 나머지는 굵게 했습니다.\n  - LR-PRT-03: `*` 표시 두 줄, (1) Header, (4) 분석 기간\n  - LR-PRT-04: (8) 분석 기간\n  - LR-PRT-05: `*` 표시 두 줄, (1) Header, (4) 분석 기간\n- **업데이트 표시**:\n  - 고친 항목마다 빨간 `[v1.1_12/18 : …]` 안내와 배경을 넣었습니다.\n  - 헤더를 Ver 1.1, Date 2026.12.18로 바꿨습니다.\n  - 화면 옆 v1.1 라벨: LR-PRT, LR-PRT-01-P는 기존 라벨에 한 줄을 더했고, LR-PRT-03·04·05에는 새로 붙였습니다.\n  - Revision History: v1.1 행 5개를 더했고, 그중 하나는 `LR-PRT-03 Case6 – 케이스 삭제 : 언어별 날짜 표시`입니다. 기존 LR-PRT v1.1 행에는 한 줄을 더했습니다.\n\n**담당자가 확인할 것** (Workbench note에 적어 두었습니다)\n- **언어별 날짜 형식**: Case 6을 지워서 언어별 날짜 형식 표가 화면설계서에서 빠졌습니다. `언어별 날짜 형식 (예 : November 23, 2026)` 줄은 남겨 두었으니, 이 내용을 COMM-4-a가 다루는지 확인이 필요합니다.\n- **요청 밖에서 맞춘 것**: 사람이 12/17에 남긴 LR-PRT-01-P v1.1 안내 2개와 라벨 날짜를 12/18로 바꿨습니다. 같은 버전을 공유 전에 다시 고치면 날짜를 마지막 날로 맞춘다는 작업규칙 때문입니다. Revision History에 빠져 있던 LR-PRT-01-P v1.1 행에도 그 라벨 내용을 함께 적었습니다.\n- **개발 전달 여부**: Case6은 v0.2에서 이미 통합 공유된 케이스라 삭제 기록을 남겼습니다. 마지막 케이스여서 다른 케이스 번호는 바뀌지 않았습니다.\n\n**그 밖**\n- 디스크립션과 케이스만 바뀌고 UI 문구는 그대로라 언어셋은 고칠 것이 없습니다.\n- 이 PC에 Figma 토큰이 없어서 고친 프레임 6개(다섯 화면과 Revision history)는 제가 직접 캡처해 올렸습니다.\n- 갱신이 필요한 프로토타입은 없습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "N765-R003",
+  "case": "",
+  "takeover": null
+}

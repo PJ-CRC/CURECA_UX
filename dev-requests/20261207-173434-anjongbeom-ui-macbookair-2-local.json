@@ -1,0 +1,21 @@
+{
+  "id": "20261207-173434-anjongbeom-ui-macbookair-2-local",
+  "at": "2026-12-07T17:34:34+09:00",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "pcSlug": "anjongbeom-ui-macbookair-2-local",
+  "user": "안종범",
+  "os": "mac",
+  "version": "0.33.11",
+  "team": "stagora",
+  "from": "J222",
+  "title": "시트 묶음(meta.books)을 한 대분류 아래 하위 항목으로 묶어 보이기",
+  "problem": "J222(STAgora 기준데이터): 「전달용 언어셋」 아래에 어드민 · 검사실 · 리포트 엑셀을 하위로 두라는 요청. 지금 보기 화면은 묶음마다 ## 대분류 하나라 하위로 못 묶어, 제목을 「전달용 언어셋 › 어드민」처럼 세 대분류로 나란히 두었다.",
+  "fix": "pages/UX_Guide.html combine(): meta.books.{key}.group(예: '전달용 언어셋')이 있으면 같은 group의 묶음을 ## group 하나 아래 ### 항목(bookChunk lv 3)으로 넣기. FILEMAP · 엑셀 다운로드(xlsxKey)가 ### 항목에서도 맞는지 확인.",
+  "files": [
+    "pages/UX_Guide.html"
+  ],
+  "status": "반영함",
+  "reply": "v0.34.2에서 meta.bookGroups를 읽게 고쳤습니다(대분류 하나 아래 묶음마다 ### 항목, 이름은 names). 업데이트하면 STAgora 기준데이터가 「전달용 언어셋 › 어드민 · 검사실 · 리포트」로 보입니다. 같은 버전에서 원본 엑셀의 그림도 시트에 보이게 했습니다(그림 데이터는 이미 넣어 둠).",
+  "doneAt": "2026-12-07T17:59:42+09:00",
+  "doneBy": "최고관리자"
+}

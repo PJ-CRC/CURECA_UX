@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261211-213850",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T21:38:50+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Test Order_tobe(완료) - 대조중",
+  "frame": "TI-TMG-01",
+  "nodeId": "4537:28970",
+  "type": "",
+  "text": "Test Order Tobe · UI 문구 대조 반영 (UX TI)",
+  "note": "요약 라벨 Total Samples · Total Products → Samples · Products (UI 기준). 개수 표기 Items 638 + 노출 개수 10 Items → 노출 개수 10 + of 638 Items 한 줄 (UI 기준). 디스크립션 2-2 · 3과 tobe MD · 언어셋(LID-SPT-001 · LID-STN-273 재사용, LID-RUN-017 · LID-TMG-010 삭제) · 화면 변경 이력 같이 고침",
+  "shot": "shots/desktop-shje23r_20261211-213850.jpg"
+}

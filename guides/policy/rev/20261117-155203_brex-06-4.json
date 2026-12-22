@@ -1,0 +1,13 @@
+{
+  "rev": "20261117-155203_brex-06-4",
+  "by": "최고관리자",
+  "at": "2026-11-17T15:52:03+09:00",
+  "note": "직접 수정(자동 기록): 정의 표: Group Lots와 Prepare Carrier의 Consumable·Reagent 준비(Load Consumables and Reagents into Trolley, Load PK/IC Tubes, Load PCR Reagents, Load MM Tubes)는 Console Mode, Load Samples into Trolley는 MS Mode(이전 TSS Mode), View Trolley Info 줄 추가(Console Mode). 용어 Service Mode → L-IOS Client Mode, 데이터 경로 바꿈",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "mat/POL-MAT-001.md",
+  "orig": true,
+  "auto": true
+}

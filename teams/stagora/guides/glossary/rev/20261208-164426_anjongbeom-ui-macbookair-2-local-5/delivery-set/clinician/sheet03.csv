@@ -1,0 +1,18 @@
+"Disease group tabs, assay info and global filter",,,,,,,,,,,,,,,,
+"Screen ID: CL-TRE  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+25,A,"Tabs, assay info, global filter and region tabs (CL-TRE Case 2-5)",Text,Continent,대륙,Kontinent,,Continente,,Continente,,Continent,,Continente,,Common-txt-95 (shared)
+26,A,"Tabs, assay info, global filter and region tabs (CL-TRE Case 2-5)",Text,Country,국가,Land,,País,,Paese,,Pays,,País,,Common-txt-96 (shared)
+27,A,"Tabs, assay info, global filter and region tabs (CL-TRE Case 2-5)",Text,Region,지역,Region,,Región,,Regione,,Région,,Região,,Common-txt-37 (shared)
+28,A,"Tabs, assay info, global filter and region tabs (CL-TRE Case 2-5)",Text,All,전체,Alle,,Todos,,Tutti,,Tous,,Todos,,Common-txt-55 (shared)
+,,,,,,,,,,,,,,,,
+Strings not in the language set,,,,,,,,,,,,,,,,
+"These strings are shown on the screens below but were not found in the language set (candidates for new strings). They have no red number on the images. ""Figma frame ID"" gives the name of the Figma frame that contains the string.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),Figma frame ID
+N5,A,"Tabs, assay info, global filter and region tabs (CL-TRE Case 2-5)",Button,,내 관심사 설정,,,,,,,,,,,CL-TRE/Case1
+N6,A,"Tabs, assay info, global filter and region tabs (CL-TRE Case 2-5)",Text,,1일,,,,,,,,,,,CL-TRE/Case1
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+"Image A – Tabs, assay info, global filter and region tabs (CL-TRE Case 2-5)",,,,,,,,,,,,,,,,

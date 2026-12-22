@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-165408",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T16:54:08+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Instrument_tobe(완료) - 대조완료",
+  "frame": "TI-STA-06-01/Case",
+  "nodeId": "5912:3256",
+  "type": "",
+  "text": "TI-STA-06-01/Case 툴팁 · 합계 칸 색을 차트 선 색으로 맞춤",
+  "note": "Case 1의 오른쪽 툴팁 점, 화면 조각 안 작은 툴팁 점, 화면 조각 합계 칸 막대를 차트 선 색 기준으로 바꿈: Consumable Storage (1) #eda766(주황), (2) #72ca8a(초록), (3) #b08eed(보라), (4) #ec8fb5(분홍). 이전에는 (1) 파랑 · (2) 분홍 · (3) 초록 · (4) 보라였음.",
+  "shot": "shots/daye_20261221-165408.jpg"
+}

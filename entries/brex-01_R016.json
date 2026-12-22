@@ -1,0 +1,104 @@
+{
+  "id": "brex-01_R016",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-09T17:09:36+09:00",
+  "createdAt": "2026-12-08T09:04:09+09:00",
+  "by": "서보경",
+  "doneBy": "정다예",
+  "pc": "BREX_01",
+  "reqId": "R016",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Run Report_tobe(작업중)",
+  "pageId": "5354:12616",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "Run Report 메뉴 옮겨줘\n이전 페이지 https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-503421&t=A24gth7iZYatL0sD-1",
+  "note": "이어 받아 끝남 — 정다예(DAYE) HVT8-R017에서 작업 기록 「20261208-서보경-run-report」을 마쳤습니다.\n케이스 3 · 2 ~ 4단계 · 20261208-서보경-run-report — 2단계 답 반영, 3단계로 두 화면을 Run Report_tobe에 다시 그렸습니다. 4단계 사용자 확인 목록에 답해 주세요.\n\n[답해 주실 것]\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n**질문 대기 — 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 추천 | 근거 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Q1 | Run Report Detail · Tests by Product Group 표 Ratio | 비율(%)을 어떻게 정수로 만들까요? | 반올림 / 버림 / 지금 그대로 | 반올림: 「소수점 첫째 자리에서 반올림한 정수」 (예 38.6% → 39%) · 버림: 「소수점 아래를 버린 정수」 (예 38.6% → 38%) · 지금 그대로: 「소수점 없이 정수 또는 반올림」 두 표현이 함께 남음 | | TI-INF-03-02 (2-2), 정책 · Common UX에 없음 |\n| Q2 | Run Report Detail · CURECA (Module Count by Type) | Module 대수를 무엇으로 셀까요? | 등록된 대수 / 사용 중인 대수 / 지금 그대로 | 등록된 대수: 「장비 구성에 등록된 타입별 실제 대수」만 남김 · 사용 중인 대수: 「사용중인 Module을 기준으로 카운팅」만 남김 · 지금 그대로: 두 문장이 함께 남음 | 등록된 대수 (Module 문서: 8종을 모두 갖춘 시스템만 지원, 장비 구성은 자동 설정) | TI-INF-03-02 (1-3) · (3-2), policy/modules |\n| Q3 | Run Report · 목록 | 검색 결과가 없을 때 목록에 보일 문구는? | No results found. / No reports found. / 직접 적음 | No results found.: 목록 자리에 「No results found.」 · No reports found.: 목록 자리에 「No reports found.」 · 직접 적음: 적어 주신 문구 | | TI-INF-03-01 (2), Common UX No Data는 화면마다 정함 |\n| Q4 | Run Report Detail · Instrument Error 이력 표 제목 | 기획 화면과 Case 1의 표 제목이 다릅니다. 어느 쪽으로 맞출까요? | Instrument Error-Level Event History / Event History (Instrument Type Only) / 지금 그대로 | Instrument Error-Level…: 기획 화면 제목도 이것으로 · Event History (Instrument…): Case 1 제목도 이것으로 · 지금 그대로: 둘이 다른 채로 둠 | Instrument Error-Level Event History (디스크립션: Instrument 타입이면서 Error 등급만 보여 줌) | TI-INF-03-02 (3-3) · Case 1 |\n| Q24 | Run Report · 검색 칸 안내 글 | 「Report ID, Batch ID, Run By」를 그대로 둘까요? (안내 글은 첫 글자만 대문자 규칙) | 지금 그대로 / 첫 글자만 대문자 | 지금 그대로: 「Report ID, Batch ID, Run By」 (목록 컬럼 이름 그대로) · 첫 글자만 대문자: 「Report ID, batch ID, run by」 | | TI-INF-03-01 (1-1), Common UX 4장 공통 글자 규칙 |\n\n**변경 확인 — 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 근거 | 고를 것 |\n| --- | --- | --- | --- | --- | --- |\n| C1 | Run Report (2-1) · Run Report Detail (2-1) Run By · Start Date/Time | Run Preparation 메뉴에서 [Run Start]를 실행한 계정 · 시점 | Run 또는 Quick Start에서 [Run Start]를 실행한 계정 · 요청한 시점 | POL-SMP-002 · POL-SMP-004 | 맞음 / 되돌림 |\n| C2 | Run Report Detail (2-1) End Date/Time | 해당 배치가 종료된 시점 | Batch의 마지막 Sample 결과를 L-IOS가 D.A PC에서 받은 시점 | POL-SMP-002 | 맞음 / 되돌림 |\n| C3 | Run Report Detail (3-3) 목록 Module | High-throughoutput Extraction · Universal PCR(1) | High-throughput Extraction · Universal PCR (1) | 기준데이터 Module 이름 · 띄어쓰기 | 맞음 / 되돌림 |\n| C4 | Run Report Detail (4-3) Flexible Extraction 아래 Unit | Flexible Extraction | STARlet | 기준데이터 Module · Unit | 맞음 / 되돌림 |\n| C5 | Run Report Detail (3-3) Universal PCR (1)의 Unit | Outbound Trolley | CFX96 (1) | 기준데이터 (Universal PCR에는 Trolley 없음) | 맞음 / 되돌림 |\n| C6 | Run Report (2) 검색 결과 없음 | 정의 없음 | 머리 줄은 두고 목록 자리에 안내 문구 (문구는 Q3) | Common UX No Data | 맞음 / 되돌림 |\n| C7 | Run Report Detail (1-1) 머리 | REPORT ID | Report ID | 목록 컬럼과 같게 · 대소문자 규칙 | 맞음 / 되돌림 |\n| C8 | Run Report Detail (4-3) Current Run Run-time | 29 h 15 m (시간 · 분) | 29 h (분은 버림) | POL-EQP-005 규칙 4 · Q21 답 | 맞음 / 되돌림 |\n\n[한 일]\n- 2단계: Q20 · Q22 이대로 결정(DS-0047 STAT Sample 정의 · DS-0049 정책서 메뉴 이름 · cids, 정책서는 완료 때 반영), Q21 예외 두지 않음 → DS-0048 종료, Current Run도 h만(C8)\n- 3단계: 화면 MD 2개 새로 씀, Run Report_tobe에 섹션 2개(TI-INF-03-01 · TI-INF-03-02) · Case 1 프레임 · 메뉴 표시 · 메뉴/차수 보드\n  - TI-INF-03-01: 검색 · 목록 · 페이지를 Common UX(Text Input · Dropdown · Square · Table/Header Cell · Table/Cell · Square Checkbox · Status/Batch · Pagination)로\n  - TI-INF-03-02: 리포트 본문은 원본에서 따옴(글꼴 Inter), End Status만 Status/Batch로\n- 사용자 확인 목록: 질문 대기 4 · 변경 확인 8 (확인 대기), 예외 질문 Q24\n- 반영한 항목(이미 확인됨, 고르지 않음): C9 ~ C11 [Reset] · [Search] · 노출 개수 · 체크박스 · Pagination 설명(Common UX) / C12 ~ C26 반영 대기 항목 그대로(User Type, 배치 완료 상태, 리포트 생성 일시, Run By, [View] 새 탭, 리포트 표기, [Download] 브라우저 다운로드, 화면 이름 Run Report Detail, Tests by Process, 도넛 차트 줄 취소선, 단, Not Tested, Error · Warning 등급, SW 4종, Samples Total · STAT) / C27 번호 표시 4-1 → 4-3\n\n[확인 필요]\n- 원본 번호 표시 (2-2) · (2-3) · (3-1) · (3-2) · (3-3)이 제목 앞 「❖」를 덮어 글자 바로 왼쪽으로 조금 옮겼습니다.\n\n규칙 점검: 2 · 3단계 마침 점검 지킴 (화면 2개라 나눠 그리기 안 함). 3단계 기계 검사 통과\n\n작업 기준: basis 2026-12-08 09:05 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "shot": "shots/brex-01_R016.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-01_R016.jpg",
+      "nodeId": "5370:7",
+      "frame": "TI-INF-03-01"
+    },
+    {
+      "file": "shots/brex-01_R016-2.jpg",
+      "nodeId": "5375:1688",
+      "frame": "TI-INF-03-02"
+    },
+    {
+      "file": "shots/brex-01_R016-3.jpg",
+      "nodeId": "5375:3777",
+      "frame": "TI-INF-03-02/Case"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "5370:7",
+      "name": "TI-INF-03-01"
+    },
+    {
+      "nodeId": "5375:1688",
+      "name": "TI-INF-03-02"
+    },
+    {
+      "nodeId": "5375:3777",
+      "name": "TI-INF-03-02/Case"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-08T09:32:57+09:00",
+      "by": "서보경",
+      "q": "Q1 ~ Q19에 답해 주세요",
+      "text": "Q1: 지금 그대로\nQ2: 안대로 넣음\nQ3: 안대로 넣음\nQ4: 안대로 넣음\nQ5: 안대로 넣음\nQ6: 안대로 넣음\nQ7: 안 1 새 탭에 상세 화면\nQ8: 지금 그대로\nQ9: 「리포트」로 맞춤\nQ10: 안대로 넣음\nQ11: 안대로 넣음\nQ12: 지움\nQ13: 안대로 넣음\nQ14: 안대로 넣음\nQ15: 안대로 넣음\nQ16: 안대로 넣음\nQ17: 안을 잘못 줬어. 트롤리로 입고되면 트롤리만 배치에 포함되는거고, 트롤리에 적재된  STAT이 있으면 그 STAT 값을 가진 검체수를 말하는 거고, STAT Strorage로 검체가 입고 됐을 경우, 아예 따로 배치가 생성되는 구조야(정책서 참고해봐). STAT 스토리지에서도 일반 검체도 들어올 수 있고, STAT 검체도 들어올 수 있어. \n  STAT검체라는 것은 LIS를 통해 검체를 받을 때, 해당 값이 체크되서 오는 검체들을 말하는거고, STAT 스토리지는 STAT만 넣는 구조가 아니라, 그 스토리지 명이 STAT 스토리지인거야. 그래서 응급으로 검사하는 건을 넣는거라는 거지, 꼭 STAT 검체만 넣는다는 의미가 아니야.\nQ18: 바꾸지 않음\nQ19: 이대로 진행"
+    },
+    {
+      "at": "2026-12-08T09:47:53+09:00",
+      "by": "서보경",
+      "q": "Q20 ~ Q23에 답해 주세요",
+      "text": "Q20: 이대로 결정\nQ21: 아니야 정책대로 Run-time은 h만 표기하는 것으로 변경해줘. 분단위는 버림으로 다시 처리해줘\nQ22: 이대로 결정\nQ23: 넘어감"
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-08T09:08:39+09:00",
+      "text": "R016(Run Report 메뉴 옮기기)은 1단계(요건 정리)까지 마치고 「보류」로 두었습니다. 질문 19개에 답을 받아야 2단계로 넘어갑니다. Figma는 아직 고치지 않았습니다. 다시 그리는 일은 3단계에서 합니다.\n\n**처리 방식**\n- 앞선 「○○ 메뉴 옮겨줘」 요청들과 같이, CURECA 작업규칙의 화면설계 케이스 3(예전 화면을 새 페이지에 다시 그리기)으로 1단계부터 시작했습니다.\n- 대상은 Run Report (TI-INF-03-01)과 Run Report Detail (TI-INF-03-02) 두 화면입니다. 둘 다 T-IOS 화면이고 L-IOS 짝 화면은 없습니다.\n- 진행 중인 다른 작업 기록과 겹치는 것은 없습니다. 다른 메뉴에서 같이 고칠 화면도 찾지 못했습니다.\n\n**한 일**\n- 작업 기록 `work-logs/20261208-서보경-run-report.md`를 만들어 요청에 연결했습니다.\n- 두 화면의 새 화면 문서를 `screens/tobe/information/`에 빈 틀로 만들었습니다.\n- 반영 대기 항목 하나(TI-INF-03-02-R07, 빈 번호 채우기)는 케이스 3 규칙과 맞지 않아 묻지 않고 제외했습니다. 「끝난 반영 대기 항목」 목록(`pending/closed.md`)으로 옮겼습니다.\n- 3단계에서 고칠 점 8개는 작업 기록에만 적었습니다. 예를 들면 Module 이름 오타 「High-throughoutput」, Flexible Extraction 아래 Unit 이름(STARlet이어야 함), 이벤트 표 제목이 화면과 케이스에서 다른 것입니다.\n\n**답이 필요한 것 (Q1 ~ Q19)**\n- 두 화면에 남아 있던 반영 대기 항목 18개를 질문으로 올렸습니다(Q1 ~ Q18).\n- Q19는 이 요건 목록대로 진행해 2단계로 넘어갈지 묻는 질문입니다.\n- Q7([View]를 누르면 무엇이 열리는지)과 Q17(Samples Total에 STAT Storage를 넣을지)은 근거 자료가 없어 추천을 달지 않았습니다. 「추천대로 진행」으로만 답이 오면 이 두 질문만 다시 묻게 됩니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-08T09:42:21+09:00",
+      "text": "R016(Run Report 메뉴 옮기기)은 2단계에서 다시 「보류」로 두었습니다. 정책서와 다른 답이 3건 나와 결정을 받아야 하고, 질문 Q20 ~ Q23을 Workbench에 올렸습니다. 이번 차례에는 Figma를 고치지 않았습니다. 파일과 작업 페이지 「Run Report_tobe(작업중)」가 열리는 것까지만 확인했습니다.\n\n**1단계 마침 (Q1 ~ Q19 답 반영)**\n- 반영 대기 항목 15건을 「작업 중」으로 두고, 3건(R01 · R07 · R12)은 「바꾸지 않음」 답대로 제외해 닫았습니다.\n- Q17은 고쳐 주신 설명대로 적었습니다.\n  - Total: 이 Batch에 포함되어 검사된 전체 Sample 수\n  - STAT: 그중 LIS에서 STAT 값으로 받은 Sample 수\n  - STAT Storage로 넣으면 Batch가 따로 생긴다는 점(POL-SMP-004 규칙 3)은 정책서와 같습니다.\n\n**2단계 근거 · 분석**\n- 근거, 대조, 용어 목록을 작업 기록에 적었습니다.\n- 기존 화면과 다르게 그릴 곳 7건(C1 ~ C7)을 정리했습니다. 4단계에서 확인받습니다.\n  - Run By · Start/End Date/Time 설명을 POL-SMP-002에 맞춤\n  - 화면 예시의 Module · Unit 이름 고침 (Universal PCR에는 Trolley가 없음)\n  - 머리 「REPORT ID」 → 「Report ID」\n  - 검색 결과가 없을 때 안내 문구 추가\n- 정책 · Common UX에 없는 것 2건(Ratio 반올림, Module 대수 기준)은 질문 대기 Q1 · Q2로 두었습니다.\n\n**보류 이유: 정책서와 다른 곳 3건**\n논의 대상 DS-0047 ~ DS-0049를 「논의 중」으로 만들었습니다.\n- **Q20:** STAT Sample 정의. Q17 답과 지금 정책서 정의(POL-SMP-008 · POL-LOD-003)가 다릅니다.\n- **Q21:** Run-time 표기. Q18에서 바꾸지 않기로 하셨는데, POL-EQP-005 규칙 4는 시간 단위만 씁니다. 이 질문에는 추천을 두지 않았습니다.\n- **Q22:** 정책서와 권한 표의 메뉴 이름 「Report」를 IA대로 「Run Report」로 맞출지\n- **Q23:** 3단계(화면 그리기)로 넘어갈지\n\nSTAT 정의가 바뀌면 Test Order, Test Status, Run, Quick Start, STAT Storage 적재 화면도 맞춰야 합니다. 이 화면들은 작업 완료 때 반영 대기로 남깁니다.\n\n답을 받은 뒤 이어 갈 곳은 작업 기록 `20261208-서보경-run-report`의 「이어서 작업할 곳」 줄에 적어 두었습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-08T10:12:03+09:00",
+      "text": "R016은 「보류」로 두었습니다. 4단계 사용자 확인 목록에 대한 사용자 답을 기다립니다.\n\n**이번에 한 일**\n- **2단계 마무리**: Q20 · Q22 답대로 DS-0047(STAT Sample 정의)과 DS-0049(정책서의 메뉴 이름 · 걸린 화면 목록)를 「결정」으로 바꿨습니다. 정책서에는 작업을 완료할 때 반영합니다. Q21 답으로 DS-0048은 예외를 두지 않고 닫았고, 화면의 Current Run도 정책대로 h만 보이고 분은 버립니다(C8).\n- **3단계**:\n  - To-Be 화면 MD 2개(TI-INF-03-01 · TI-INF-03-02)를 새로 썼습니다.\n  - Run Report_tobe 페이지에 두 화면의 섹션, Case 1 프레임, 메뉴 표시, 메뉴 보드 · 차수 보드를 그렸습니다.\n  - 목록 화면(TI-INF-03-01)의 검색 · 목록 · 페이지는 Common UX 컴포넌트로 그렸습니다.\n  - 상세 화면(TI-INF-03-02)의 리포트 본문은 원본에서 그대로 따왔고 글꼴만 Inter로 바꿨습니다. End Status 태그만 Common UX 컴포넌트로 바꿨습니다.\n  - 마침 점검(기계 검사)을 통과했습니다.\n- **4단계 절차 1번**: 답할 것으로 질문 대기 Q1 ~ Q4, 예외 질문 Q24, 변경 확인 C1 ~ C8을 올렸습니다.\n\n**사용자가 고를 것**\n- **Q1**: 비율(%)을 반올림할지 버릴지\n- **Q2**: Module 대수를 등록된 대수로 셀지 사용 중인 대수로 셀지\n- **Q3**: 검색 결과가 없을 때 목록에 보일 문구\n- **Q4**: 기획 화면과 Case 1에서 서로 다른 Error 이력 표 제목을 어느 쪽으로 맞출지\n- **Q24**: 검색 칸 안내 글 「Report ID, Batch ID, Run By」의 대소문자를 그대로 둘지\n- **C1 ~ C8**: 바꿔 그린 곳마다 맞음 / 되돌림\n\n**알아 둘 것**\n- 작업 기록 첫 줄이 앞선 처리에서 답 표 조각으로 깨져 있었습니다. 표에는 같은 답이 이미 들어 있어 머리말만 되살렸습니다.\n- 03-01 패널 채우기는 첫 번째(J397)가 플러그인 연결 오류로 실패해 다시 보냈고, 두 번째(J401)는 끝났습니다. 03-02(J400)도 끝났습니다.\n- 원본의 번호 표시 (2-2) · (2-3) · (3-1) · (3-2) · (3-3)이 제목 앞 「❖」 글자를 덮고 있어, 글자 바로 왼쪽으로 24 ~ 26px 옮겼습니다. 같은 내용을 note의 [확인 필요]에도 적었습니다.\n- 원본 화면의 번호 표시 「4-1」은 디스크립션 번호 「4-3」과 달라서 4-3으로 맞췄습니다(C27).\n\n답을 받으면 작업 기록의 「이어서 작업할 곳」 줄(4단계 절차 1번)부터 이어서 처리합니다.",
+      "cut": false
+    }
+  ],
+  "work": "20261208-서보경-run-report",
+  "handoff": {
+    "by": "정다예",
+    "pc": "DAYE",
+    "req": "R017",
+    "uid": "HVT8-R017",
+    "status": "완료",
+    "at": "2026-12-09T17:08:56+09:00"
+  },
+  "prevNote": {
+    "at": "2026-12-08T09:42:11+09:00",
+    "text": "케이스 3 · 1 ~ 2단계 · 20261208-서보경-run-report — 1단계 답(Q1 ~ Q19)을 반영하고 2단계 근거 · 분석을 마쳤습니다. 정책을 바꿔야 하는 곳 3건에 답해 주시면 3단계(화면 그리기)로 넘어갑니다.\n\n**[답해 주실 것]**\n위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\nQ20 정책서 > POL-SMP-008 STAT 검사 (정의) · POL-LOD-003 STAT Storage (정의)\n  - 이대로 결정 (추천, Q17 답과 같게)\n      고르면: 「STAT Sample: LIS에서 오더를 받을 때 STAT 값이 체크되어 온 Sample」 · 「STAT Storage: 응급으로 검사할 Sample을 넣는 Storage. STAT Sample뿐 아니라 일반 Sample도 넣을 수 있음」. 먼저 처리 · 별도 Batch · 96-DWP 나눔 규칙은 「STAT Storage에 넣은 Sample」 기준으로 고쳐 씀. Run Report Detail은 Q17 답대로 그리고, STAT Sample 수를 보여 주는 Test Order · Test Status · Run · Quick Start · STAT Storage 적재 화면은 완료 때 반영 대기로 남김\n  - 논의 중으로 둠\n      고르면: 정책서는 「STAT Sample: STAT Storage로 넣는 응급 Sample」 그대로. Run Report Detail #2-1은 Q17 답대로 그리되 질문 대기 표시로 남김\n  Q17 답(STAT은 LIS 값, STAT Storage에는 일반 Sample도 넣음)이 지금 정책서 정의와 다릅니다. 별도 Batch가 생기는 것(POL-SMP-004 규칙 3)은 답과 같습니다.\n  근거: DS-0047 · POL-SMP-008 정의 · POL-LOD-003 정의 · 예전 논의 PD-0003\n\nQ21 정책서 > POL-EQP-005 Run-time (규칙 4)\n  - 이대로 결정 (Q18 답과 같게)\n      고르면: 규칙 4 뒤에 「단, Run Report Detail의 Current Run(배치 하나의 가동 시간)은 시간 · 분(h · m)으로 표시하고 초는 버림. 예: 29 h 15 m」을 더함. 화면은 Current Run 29 h 15 m · Cumulative 32,850 h 그대로\n  - 논의 중으로 둠\n      고르면: 정책서는 「Run-time은 시간(h) 단위로 표시하고 분은 버림」 그대로. 화면은 h · m로 그리되 질문 대기 표시로 남김\n  Q18에서 Run-time 표기를 바꾸지 않기로 하셔서, 정책서와 화면이 다르게 됩니다.\n  근거: DS-0048 · POL-EQP-005 규칙 4 · TI-INF-03-02 #4-3\n\nQ22 정책서 > POL-COM-006 파일 내보내기 형식 (규칙 2) · POL-SMP-004 Batch와 Batch 카드 (규칙 4) · 권한 표\n  - 이대로 결정 (추천, Q1 답 · IA와 같게)\n      고르면: 「Run Report(Information > Run Report)」, 권한 표 메뉴 이름 「Run Report」, Event 정책(POL-EVT-001) 걸린 화면에 Run Report Detail 더함. 화면은 그대로\n  - 논의 중으로 둠\n      고르면: 「Run Report(Information > Report)」 · 권한 표 「Report」 그대로. 화면은 그대로\n  Q1에서 화면 이름 · 경로를 Run Report로 두기로 하셔서 정책서 표기만 맞추는 것입니다.\n  근거: DS-0049 · `policy/permission-matrix.csv` 24행\n\nQ23 3단계(화면 그리기)로 넘어갈까요?\n  - 넘어감\n      고르면: Run Report_tobe(작업중) 페이지에 Run Report · Run Report Detail을 새 규칙 · Common UX로 다시 그립니다.\n  - 고칠 곳 있음\n      고르면: 적어 주신 대로 근거를 고친 뒤 다시 확인받습니다.\n\n**[1. 요건마다 읽은 강도]**\n- 요건 1 (Run Report 메뉴 옮겨 다시 그림): 케이스 3 — 화면에 걸린 정책 · 기준 자료 · 권한 표, 정책 · 기준 자료가 없는 요소만 Common UX 조건\n\n**[2. 대조 결과 — 기존 화면과 다르게 그릴 곳 (4단계에서 확인받음)]**\n- Run Report #2-1 Run By · Run Report Detail #2-1 Run By · Start Date/Time: 「Run Preparation 메뉴에서」 → 「Run 또는 Quick Start에서 [Run Start]」 (POL-SMP-002)\n- Run Report Detail #2-1 End Date/Time: 「해당 배치가 종료된 시점」 → 「Batch의 마지막 Sample 결과를 L-IOS가 D.A PC에서 받은 시점」 (POL-SMP-002)\n- Run Report Detail #3-3 화면 예시: High-throughoutput → High-throughput, Universal PCR(1) → Universal PCR (1), Universal PCR의 Unit Outbound Trolley → CFX96 (1) (Universal PCR에는 Trolley 없음)\n- Run Report Detail #4-3 화면 예시: Flexible Extraction 아래 Unit 줄 → STARlet\n- Run Report Detail #1-1 머리: REPORT ID → Report ID\n- Run Report #2 목록: 검색 결과가 없을 때 머리 줄은 두고 안내 문구 (Common UX COMM-5-g)\n- 정책에 없음 (4단계에서 물음): Run Report Detail #2-2 Ratio 반올림 · 합이 100%가 아닐 때, #1-3 Module 대수 기준(등록 대수 / 사용 중인 Module)\n\n**[3. 정책 수정 범위]**\n- DS-0047 STAT Sample 정의 (Q20)\n- DS-0048 Run Report Current Run Run-time h · m (Q21)\n- DS-0049 정책서 Run Report 메뉴 이름 · 걸린 화면 (Q22)\n\n**[4. 영향 화면 — 완료 때 반영 대기로 남김]**\n- Test Order (TI-TMG-01 · LI-TMG-01), Test Status (TI-TMG-02 · LI-TMG-02), Run (LI-RUN-01), Quick Start (LI-QUK), STAT Storage 적재 (LI-TSS-DXI-01): STAT Sample 정의(DS-0047)가 결정되면 확인\n\n**[5. 2단계에서 요건 목록에 더한 화면]**\n- 없음 — 정책으로 찾은 화면이 모두 다른 메뉴\n\n**[한 일]**\n- 1단계: 요청자 확인 Q1 ~ Q19 답 기입, 반영 대기 15건 「작업 중」, 3건(R01 · R07 · R12) 「제외 (바꾸지 않음)」로 닫음. Q17은 답대로 「Total : 이 Batch에 포함되어 검사된 전체 Sample 수 · STAT : 그중 LIS에서 STAT으로 받은 Sample 수」로 적음\n- 2단계: 근거 · 대조 · 용어 목록 기입, 변경 확인 C1 ~ C7 · 질문 대기 Q1 · Q2, 논의 대상 DS-0047 ~ DS-0049 만듦 (논의 중)\n\n규칙 점검: 1단계 마침 점검 지킴 (요청자 확인 2026-12-08). 2단계 절차 1 ~ 5 진행, 절차 6 질문 보냄 — 마침 점검은 답을 받은 뒤\n작업 기준: basis 2026-12-08 09:05 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
+  },
+  "uid": "JKSB-R016",
+  "case": "",
+  "takeover": null
+}

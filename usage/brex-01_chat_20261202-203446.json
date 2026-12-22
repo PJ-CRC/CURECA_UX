@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261202-203446",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T20:34:46+09:00",
+  "from": "2026-12-02T20:27:23+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "A는 반영해주고, B는 묻는 모양은 이미 정의하지 않았어? 어디에 추가하겠다는거야?",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 9
+  },
+  "calls": 9,
+  "input": 22,
+  "cacheWrite": 15248,
+  "cacheRead": 4848169,
+  "output": 8754,
+  "total": 4872193,
+  "usd": 1.2668
+}

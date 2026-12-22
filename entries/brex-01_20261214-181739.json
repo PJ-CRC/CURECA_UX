@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-181739",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T18:17:39+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Tube Setting_tobe(완료)- 대조중",
+  "frame": "TI-SVS-01-P (Modify)",
+  "nodeId": "5574:2898",
+  "type": "",
+  "text": "Placeholder Enter diameter 소문자",
+  "note": "Modify 2 Cap · Body 입력칸 Placeholder Enter Diameter → Enter diameter\n근거: Placeholder 공통 글자 규칙 (문장 첫 글자만 대문자) · 언어셋 LID-STN-350 · 요청자 결정 2026-12-14",
+  "shot": "shots/brex-01_20261214-181739.jpg"
+}

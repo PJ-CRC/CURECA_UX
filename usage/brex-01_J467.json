@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J467",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T11:25:47+09:00",
+  "from": "2026-12-11T11:24:44+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "연관 항목 찾기: 정책서 (J467)",
+  "models": {
+    "claude-opus-5-5": 11
+  },
+  "calls": 11,
+  "input": 21,
+  "cacheWrite": 56435,
+  "cacheRead": 613166,
+  "output": 6862,
+  "total": 676484,
+  "usd": 0.7114,
+  "status": "완료",
+  "workMin": 1
+}

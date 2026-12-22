@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261203-182556",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-03T18:25:56+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "daye_re",
+  "frame": "daye_re",
+  "nodeId": "5029:241188",
+  "type": "",
+  "text": "daye_re 테스트 1 그림 모두 지움",
+  "note": "3단계 다시 쓰기 시험 그리기(테스트 1, Event History)로 만든 섹션 6개(TI-EVT-P · LI-EVT-P · TI-EVT-01-P · LI-EVT-01-P · TI-EVT-02-P · LI-EVT-02-P, 모두 (테스트 1))와 작업방 틀 6개(시스템 구분 T-IOS · L-IOS, 진행상태-기획 T-IOS · L-IOS, 메뉴 보드, 차수 보드)를 지움. 페이지는 빈 상태.",
+  "shot": ""
+}

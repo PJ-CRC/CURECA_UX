@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-172139",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T17:21:39+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Account Setting_tobe(완료) - 대조중",
+  "frame": "TI-STN-05-02-P/Case",
+  "nodeId": "5455:2428",
+  "type": "",
+  "text": "Account Setting UX 다른 라이브러리 연결 끊기 (정정)",
+  "note": "UX: 이 방 Common UX 아이콘에서 온 색 스타일은 괜찮아서 원래대로 되돌림 (79곳, Common UX 원본과 같은 스타일). 원본과 다른 색으로 덮여 있던 아이콘 8곳은 고정값 그대로",
+  "shot": "shots/desktop-shje23r_20261213-172139.jpg"
+}

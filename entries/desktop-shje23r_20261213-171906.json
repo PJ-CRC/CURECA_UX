@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-171906",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T17:19:06+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Account Setting_tobe(완료) - 대조중",
+  "frame": "TI-STN-05-02-P/Case",
+  "nodeId": "5455:2428",
+  "type": "",
+  "text": "Account Setting UX 다른 라이브러리 연결 끊기",
+  "note": "UX: 다른 라이브러리 연결 끊음 (모양 그대로) — Popup Middle Text · Info Box · Tool Tip 분리(안 아이콘은 이 방 로컬 아이콘으로), 색 · 간격 변수와 글자 · 색 스타일 고정값으로",
+  "shot": "shots/desktop-shje23r_20261213-171906.jpg"
+}

@@ -1,0 +1,14 @@
+{
+  "rev": "20261211-143525_brex-01",
+  "by": "서보경",
+  "at": "2026-12-11T14:35:25+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 언어셋 · Dashboard (All)",
+  "base": "20261210-154330_brex-gram-2-3",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "../language-set/db/dashboard-all.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

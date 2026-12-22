@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261211-105126",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T10:51:26+09:00",
+  "from": "2026-12-11T09:52:01+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "일단 그전에 지금 보니깐 약간 피그마페이지, 화면 md, 알럿 카달로그 불일치 건을 말하는 것일까요? > 팀원분이 이 얘기를 했는데 현황 좀 검…",
+  "turns": 17,
+  "models": {
+    "claude-opus-5-5": 147
+  },
+  "calls": 147,
+  "input": 334,
+  "cacheWrite": 427374,
+  "cacheRead": 38098904,
+  "output": 159581,
+  "total": 38686193,
+  "usd": 14.2317
+}

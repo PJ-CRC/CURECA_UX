@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-100808",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T10:08:08+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Alert / Confirm",
+  "frame": "MS Confirm (Material Setup)",
+  "nodeId": "5917:7739",
+  "type": "",
+  "text": "MS_Confirm_029 Note 버튼 이름을 Reset으로 고침",
+  "note": "Alert / Confirm 페이지 MS Confirm 표: MS_Confirm_029 Note 「Remove 선택 시 → …」를 버튼(Reset)에 맞게 「Reset 선택 시 → …」로 고침. 같은 날 MS 카탈로그(alert-catalog-ms.csv · toast-catalog-ms.csv)를 Figma MS 섹션 기준으로 맞춤(MS_Alert_035 · MS_Confirm_029 · 030 추가, MS_Alert_006 · MS_Toast_002 삭제, MS_Alert_005 · MS_Toast_001 사용 화면, MS_Confirm_018 조건 · MS_Toast_003 비고).",
+  "shot": ""
+}

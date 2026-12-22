@@ -1,0 +1,13 @@
+{
+  "rev": "20261130-200337_brex-01",
+  "by": "서보경",
+  "at": "2026-11-30T20:03:37+09:00",
+  "note": "직접 수정(자동 기록): 필요 수량은 진행 중인 Run 포함, Run 준비와 같은 기준 / 도킹하면 Run Start 전에도 표시 · Event는 Run Start 뒤(규칙 3-1), STAT은 닫을 때 다시 계산(규칙 3-2) / cids에 TI-DAS · LI-DAS 더함 (Dashboard의 Inventory Status · Waste Bin/Bottle Status 영역이 이 정책을 씀. 규칙 문장은 그대로)",
+  "base": "",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "inv/POL-INV-003.md",
+  "orig": true,
+  "auto": true
+}

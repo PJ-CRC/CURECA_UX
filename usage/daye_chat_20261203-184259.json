@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261203-184259",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T18:42:59+09:00",
+  "from": "2026-12-03T18:16:38+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": ".history/guides/작업규칙_CURECA-3단계-다시쓰기/_인계.md 읽고, 6절 기억(맨 끝 「12-03 더한 · 고친 기억」과 「1…",
+  "turns": 5,
+  "models": {
+    "claude-opus-5-5": 57
+  },
+  "calls": 57,
+  "input": 124,
+  "cacheWrite": 266602,
+  "cacheRead": 9927695,
+  "output": 29863,
+  "total": 10224284,
+  "usd": 4.7161
+}

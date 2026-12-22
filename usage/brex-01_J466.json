@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J466",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T16:36:57+09:00",
+  "from": "2026-12-10T16:36:21+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "회의록 요약: 잔여 업무 공유 및 MS 소모품 트롤리 관련 논의 (J466)",
+  "models": {
+    "claude-opus-5-5": 5
+  },
+  "calls": 5,
+  "input": 10,
+  "cacheWrite": 48926,
+  "cacheRead": 224598,
+  "output": 3712,
+  "total": 277246,
+  "usd": 0.5106,
+  "status": "완료",
+  "workMin": 0.5
+}

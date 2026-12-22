@@ -1,0 +1,36 @@
+{
+  "id": "brex-01_R027",
+  "kind": "request",
+  "reqId": "R027",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-11T13:06:06+09:00",
+  "from": "2026-12-11T11:31:24+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Dashboard_tobe(완료)",
+  "frame": "",
+  "nodeId": "",
+  "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=5970-2245&t=A24gth7iZYatL0sD-1\nhttps://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-%EC%9E%91%EC%97%85%EB%B0%A9?node-id=5970-3641&t=A24gth7iZYatL0sD-1\n\n각각 UI 설계서야. 이것과도 비교해도 다른 점 찾아줘 그리고 나서 JKSB-R026 확인 필요 사항 이거 하나씩 나랑 해결해가자",
+  "models": {
+    "claude-opus-5-5": 54
+  },
+  "calls": 54,
+  "input": 112,
+  "cacheWrite": 200409,
+  "cacheRead": 4975372,
+  "output": 39291,
+  "total": 5215184,
+  "usd": 3.3846,
+  "status": "완료",
+  "workMin": 3.9,
+  "stats": {
+    "sessions": 2,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

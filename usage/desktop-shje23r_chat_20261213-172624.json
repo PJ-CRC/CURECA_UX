@@ -1,0 +1,30 @@
+{
+  "id": "desktop-shje23r_chat_20261213-172624",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-13T17:26:24+09:00",
+  "from": "2026-12-13T16:10:51+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Account Setting_tobe(완료) - 대조중 진행해줘",
+  "turns": 11,
+  "models": {
+    "claude-opus-5-5": 269
+  },
+  "calls": 269,
+  "input": 558,
+  "cacheWrite": 865381,
+  "cacheRead": 63798515,
+  "output": 248201,
+  "total": 64912655,
+  "usd": 24.649
+}

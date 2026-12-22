@@ -1,0 +1,36 @@
+{
+  "id": "brex-01_R029",
+  "kind": "request",
+  "reqId": "R029",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-11T13:23:55+09:00",
+  "from": "2026-12-11T13:21:40+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Dashboard_tobe(완료) - 대조완료",
+  "frame": "",
+  "nodeId": "",
+  "text": "JKSB-R028이 작업에서 전체가 아니라 Dashborad만 확인해줘",
+  "models": {
+    "claude-opus-5-5": 22
+  },
+  "calls": 22,
+  "input": 43,
+  "cacheWrite": 113361,
+  "cacheRead": 1857253,
+  "output": 17997,
+  "total": 1988654,
+  "usd": 1.6385,
+  "status": "완료",
+  "workMin": 2.2,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

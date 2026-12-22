@@ -1,0 +1,12 @@
+{
+  "rev": "20261207-160717_anjongbeom-ui-macbookair-2-local-2",
+  "by": "Claude",
+  "at": "2026-12-07T16:07:17+09:00",
+  "note": "시스템 확인 20번: 4-b Workbench · node판에 맞춰 「못 함」(결과 파일 전달 · 언어셋 사본 최신화)으로 고침",
+  "base": "20261207-155106_anjongbeom-ui-macbookair-2-local",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "req": "0. 개요: 파이썬 없이 Workbench에서 xlsx 결과물을 뱉을 수 있도록 내용을 정리해서 4-b. 문서를 만들어줘.",
+  "jobId": "J218",
+  "file": "시스템 확인.md",
+  "orig": true
+}

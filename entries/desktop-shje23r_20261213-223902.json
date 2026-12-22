@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-223902",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T22:39:02+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Profile_tobe(완료) -대조중",
+  "frame": "TI-CPW-01-P",
+  "nodeId": "6333:107567",
+  "type": "",
+  "text": "Profile UI 문구 대조 확정 반영 (UX 기준)",
+  "note": "UI: 프레임 이름 TI-CPW-P → TI-CPW-01-P, Languge → Language, Event notifications → Event Notifications (글자만)",
+  "shot": "shots/desktop-shje23r_20261213-223902.jpg"
+}

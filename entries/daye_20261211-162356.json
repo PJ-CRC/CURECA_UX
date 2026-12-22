@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-162356",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T16:23:56+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Run_tobe(완료)",
+  "frame": "LI-RUN-P / LI-RUN-01 / LI-RUN-02-01 / LI-RUN-02 / LI-RUN-03 / LI-RUN-04 / LI-IVT-03-T-P / LI-IVT-04-T-P",
+  "nodeId": "4321:29621",
+  "type": "",
+  "text": "Run Tobe · UI 문구 대조 반영 (UX)",
+  "note": "Alert_001 문구, 진행 상태 숫자만, [Item Details] → [More], 툴팁 라벨 [ ] 형식, 칩 # 뺌, Seegene Protocol 첫 행, Inventory 상세 팝업 제목 · Items · [Close] 뺌",
+  "shot": "shots/daye_20261211-162356.jpg"
+}

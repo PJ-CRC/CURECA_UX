@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261214-153743",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-14T15:37:43+09:00",
+  "from": "2026-12-14T14:50:39+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "어제 다른 계정으로 Account Setting_tobe(완료) - 대조완료 < 이부분 작업 진행했어 작업은 완료된 상태이고 최종 확인해줘",
+  "turns": 9,
+  "models": {
+    "claude-opus-5-5": 71
+  },
+  "calls": 71,
+  "input": 156,
+  "cacheWrite": 462590,
+  "cacheRead": 17403318,
+  "output": 65346,
+  "total": 17931410,
+  "usd": 8.4889
+}

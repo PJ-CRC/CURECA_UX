@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1112",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T17:06:56+09:00",
+  "from": "2026-12-03T17:04:30+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "화면 정의서: LI-TSS-RGE-01 View Trolley Info (J1112)",
+  "models": {
+    "claude-opus-5-5": 20
+  },
+  "calls": 20,
+  "input": 38,
+  "cacheWrite": 81071,
+  "cacheRead": 2191485,
+  "output": 15117,
+  "total": 2287711,
+  "usd": 1.3894,
+  "workMin": 2.4
+}

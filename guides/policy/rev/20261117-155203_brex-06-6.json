@@ -1,0 +1,13 @@
+{
+  "rev": "20261117-155203_brex-06-6",
+  "by": "최고관리자",
+  "at": "2026-11-17T15:52:03+09:00",
+  "note": "직접 수정(자동 기록): 용어 Service Mode → L-IOS Client Mode, TSS Mode → MS Mode, 데이터 경로 `policy/client-mode-matrix.csv` · `policy/client-mode.md` (규칙 뜻은 그대로)",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "tst/POL-TST-008.md",
+  "orig": true,
+  "auto": true
+}

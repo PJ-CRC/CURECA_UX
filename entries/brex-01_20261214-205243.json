@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-205243",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T20:52:43+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Statistical Analysis Ⓣ ",
+  "frame": "TI-STA-01-01",
+  "nodeId": "2138:1075431",
+  "type": "",
+  "text": "작업방 asis 기획 화면 글자를 확정 글자로 맞춤 (마침표 · 대소문자 · 띄어쓰기 · 단어)",
+  "note": "2.1 2차 기획 화면 (Program Info는 2.1 1차)\n- System TI · LI-STN-02 · LI Case: 분 → min, *Automatically locks … → *Automatically logs out after a period of inactivity., Languge → Language\n- Program Info TI · LI-INF: 배지 TIOS · LIOS → T-IOS · L-IOS / TI · LI-INF-02-P: Installation information → Installation Information, Data reset → Data Reset\n- Dashboard (All) TI-ADS 카드 3장: Instrument Status → Instrument Status&Info (Instrument Info 제목 숨김), (Unit: ea) → (Instrument Unit : ea)\n- Event History LI-EVT-01-P: Resolution Notes → Notes (3곳)\n- Test Analytics 8개 · Case: (Unit : …) → Unit : … (02-02는 Unit : %, count), Total Test Counts → Total Test Count\n- 바뀐 CID 머리 Ver 2.1.21 · Date 2026.12.16\n제외(요청자 결정): Key Metrics · Filter Options · View 레이블, TAT Date Range 레이블",
+  "shot": ""
+}

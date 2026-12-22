@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J472",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-16T09:24:44+09:00",
+  "from": "2026-12-16T09:23:44+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "논의 대상: ds-new (J472)",
+  "models": {
+    "claude-opus-5-5": 10
+  },
+  "calls": 10,
+  "input": 19,
+  "cacheWrite": 78082,
+  "cacheRead": 585999,
+  "output": 4790,
+  "total": 668890,
+  "usd": 0.8377,
+  "status": "완료",
+  "workMin": 0.9
+}

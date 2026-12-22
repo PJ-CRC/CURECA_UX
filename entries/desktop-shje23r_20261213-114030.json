@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-114030",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T11:40:30+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "PCR Plate_tobe(완료) - 대조중",
+  "frame": "Section 88",
+  "nodeId": "6279:9346",
+  "type": "",
+  "text": "PCR Plate Tobe · UI 문구 대조 확정 반영",
+  "note": "UI 케이스(1280 TI): 모듈 이름 괄호 앞 띄움, 세 번째 모듈 PCR Setup(2) → Universal PCR (2), Case 2 표 검체 분주 여부 → Sample 분주 여부 · 웰 → Well (UX 기준)",
+  "shot": "shots/desktop-shje23r_20261213-114030.jpg"
+}

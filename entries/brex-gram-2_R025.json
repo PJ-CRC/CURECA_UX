@@ -1,0 +1,72 @@
+{
+  "id": "brex-gram-2_R025",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-08T13:25:47+09:00",
+  "createdAt": "2026-12-03T16:06:50+09:00",
+  "by": "하승현",
+  "doneBy": "하승현",
+  "pc": "BREX_GRAM_2",
+  "reqId": "R025",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Policy Setting_tobe(작업중)",
+  "pageId": "3741:13057",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-522140\n\n위 링크, 작업 페이지에 작업 진행해줘.",
+  "note": "종료 처리 — 더 하지 않고 닫았습니다 (하승현).\n\n새로 설치해 요청 목록에서 빠졌던 요청을 변경 이력에서 되살렸습니다(2026-12-08 13:13, 그때 「보류」).\n\n케이스 3 · 3 ~ 4단계 · 20261203-하승현-policy-setting — 8개 화면을 다 그리고 기계 검사를 통과했습니다. 사용자 확인 목록(질문 12 · 변경 확인 13)에 답해 주세요.\n\n[답해 주실 것]\n\n위 내용에서 바꿀 곳이 있으면 함께 말씀해 주세요.\n\n**질문 대기 — 답을 정해 주실 것**\n\n| 번호 | 화면 · 위치 | 질문 | 고를 것 | 답마다 하는 일 | 추천 | 근거 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Q1 | Cost Setting (TI-STN-01-01) #1 통화 Dropdown | 통화를 바꿀 때 이미 입력한 Cost 값을 어떻게 할까요? | 지금 그대로 / 숫자 그대로 · 통화 표시만 바꿈 / 환율로 환산 / 고객에게 물음 | 지금 그대로: 디스크립션 「선택 값으로 출력 변경 & 통화 모두 반영」 그대로 · 숫자 그대로 · 통화 표시만 바꿈: 입력한 숫자는 두고 USD → KRW처럼 단위만 바뀐다고 씀 · 환율로 환산: 입력 값을 새 통화로 바꿔 보여 준다고 씀 · 고객에게 물음: 표시를 남기고 고객 검토로 넘김 | | POL-TST-003 규칙 1 |\n| Q2 | Comparison Simulation (TI-STN-01-03) #2 · #3 | 고른 날에 진행한 검사가 없을 때 무엇을 보여 줄까요? | 지금 그대로 / 값을 0으로 / 값을 - 로 / 고객에게 물음 | 지금 그대로: 빈 날 정의 없음(검사가 있는 날 모습만) · 값을 0으로: Total 0 tests / 0 samples, 비용 · TAT 0으로 씀 · 값을 - 로: 숫자 자리에 「-」를 씀 · 고객에게 물음: 표시를 남김 | | POL-TST-004 규칙 4, 기존 원본에 없음 |\n| Q3 | Cost Setting (TI-STN-01-01) #5 · Extraction Module Usage Setting (TI-STN-01-02) #2 [Close] | 값을 바꾼 뒤 [Apply] 없이 [Close]로 닫으면 다시 물을까요? | 지금 그대로 / 닫기 전에 Confirm으로 물음 / 고객에게 물음 | 지금 그대로: 바로 닫힘 · 닫기 전에 Confirm으로 물음: Alert 카탈로그에 Popup 닫기용 Confirm 줄을 새로 더하고 디스크립션에 씀 · 고객에게 물음: 표시를 남김 | | 카탈로그에 메뉴 이탈용 Confirm_016만 있음 |\n| Q4 | Analyze Breakpoint (TI-STN-01-04 #3 · LI-STN-01-04 #4) 그래프 | Breakpoint 계산 방식과 그래프 축 · 범례 · Breakpoint 표시를 어떻게 정의할까요? | 지금 그대로 / 고객에게 물음 / 직접 적음 | 지금 그대로: 기존 그래프 그림 + 정책 규칙 3 문장만 씀 · 고객에게 물음: 표시를 남김 · 직접 적음: 적어 주신 정의를 디스크립션에 씀 | | POL-TST-004 규칙 3 (계산 방식 정의 없음), TI-STN-01-04-R01 |\n| Q5 | Policy Setting (LI-STN-01) #3 Analyze Breakpoint | L-IOS에서 Cost Setting을 하지 않았을 때 Analyze Breakpoint를 누르면 무엇을 보여 줄까요? | 지금 그대로 / T-IOS처럼 Alert_046 / 고객에게 물음 | 지금 그대로: 바로 Analyze Breakpoint Popup · T-IOS처럼 Alert_046: Cost Setting이 없으면 Alert_046을 띄운다고 씀(카탈로그 사용 화면에 LI-STN-01 더함) · 고객에게 물음: 표시를 남김 | | POL-TST-003 규칙 5 |\n| Q6 | Policy Setting (TI-STN-01 #4 · LI-STN-01 #6) · Comparison Simulation (TI-STN-01-03 #3) | Prioritize TAT Reduction 설명 글을 하나로 맞출까요? | 지금 그대로 / Policy Setting 글로 맞춤 / Comparison Simulation 글로 맞춤 | 지금 그대로: 「Minimize turnaround time by prioritizing High-throughput Extraction」(Policy Setting) · 「… High-throughput Extraction for device allocation.」(Comparison Simulation) · Policy Setting 글로 맞춤: Comparison Simulation 끝 「for device allocation.」을 뺌 · Comparison Simulation 글로 맞춤: Policy Setting 두 화면 끝에 「for device allocation.」을 더함 | | 뒤 단계용 확인 항목 7 |\n| Q7 | Extraction Module Usage Setting (TI-STN-01-02) Case 1 | Checkbox 해제 Case 그림의 열 순서를 본 화면과 맞출까요? | 지금 그대로 / 본 화면 순서로 | 지금 그대로: Case는 Flexible Extraction → High-throughput Extraction · 본 화면 순서로: Case도 High-throughput Extraction → Flexible Extraction | | 뒤 단계용 확인 항목 8 |\n| Q8 | Analyze Breakpoint (TI-STN-01-04 #1 · LI-STN-01-04 #2) 닫기 버튼 | 같은 닫기 동작인 버튼 글자를 하나로 맞출까요? | 지금 그대로 / 둘 다 Close / 둘 다 OK | 지금 그대로: T [OK] · L [Close] · 둘 다 Close: T [OK] → [Close] · 둘 다 OK: L [Close] → [OK] | | 뒤 단계용 확인 항목 12 |\n| Q9 | Cost Setting (TI-STN-01-01) Case 1 Reagents 목록 9 · 10행 | Reagents 예시 9 · 10행 이름을 기준데이터 표기로 바꿀까요? | 지금 그대로 / 기준데이터 표기로 | 지금 그대로: 「STARMag Universal Cartridge Kit 96 rxns/set」 · 「Allplex_GI-B1_Assay」 · 기준데이터 표기로: 「Allplex_GI-B1_Assay」 → 「Allplex™ GI-Bacteria(I) Assay」, STARMag은 기준데이터에 구성품(96 rxns/tub)만 있어 그대로 | | glossary/consumables.csv · pcr-reagents.csv |\n| Q10 | Policy Setting (TI-STN-01 #4-2 · LI-STN-01 #6) Setting count 입력란 | 입력란 라벨을 어디에 둘까요? | 지금 그대로 / 왼쪽으로 | 지금 그대로: 라벨 「Setting count」가 입력란 위 · 왼쪽으로: 라벨을 입력란 왼쪽에 둠 | 왼쪽으로 (Common UX 가르는 법) | COMM-5-t Text Input 가르는 법 |\n| Q11 | Policy Setting (LI-STN-01) 0 왼쪽 메뉴 | L-IOS 왼쪽 메뉴 Setting 아래에 Policy Setting이 없습니다. Common UX 메뉴를 IA대로 고칠까요? | 지금 그대로 / Common UX 메뉴를 IA대로 고침 | 지금 그대로: 화면 왼쪽 메뉴에 「Sub menu」가 보이고 Policy Setting 선택 표시 없음 · Common UX 메뉴를 IA대로 고침: Common UX Navigation/LNB L-IOS 변형을 고치도록 담당자에게 넘기고(「Figma에 맞출 것」 줄), 고쳐지면 Policy Setting을 선택 표시 | | Navigation/LNB L-IOS 변형, ia/ia-screens.csv |\n| Q23 | Policy Setting_tobe 페이지 차수 보드 | 차수 보드에 적을 릴리즈 차수를 알려 주세요. | 지금 그대로 / 직접 적음 | 지금 그대로: 「2.1 2차」(asis 보드 값) · 직접 적음: 적어 주신 값으로 바꿈 | | 작업규칙 공통 4 (요청자가 알려 주는 값) |\n\n**변경 확인 — 맞는지만 봐 주실 것**\n\n| 번호 | 화면 · 위치 | 기존 | 바꿔 그린 것 | 근거 | 고를 것 |\n| --- | --- | --- | --- | --- | --- |\n| C1 | Policy Setting (TI-STN-01) #1 배너 | (변경 전) 늘 보임 | (변경 후) 장비 통합 상태가 Not Initialized · Ready가 아닐 때만 보임 | POL-TST-001 규칙 3 | 맞음 / 되돌림 |\n| C2 | Policy Setting (TI-STN-01) #1 비활성 범위 | (변경 전) (2) ~ (7) 기능 버튼 | (변경 후) (2) ~ (9) 모든 기능 버튼 · 입력 | POL-TST-001 규칙 3 | 맞음 / 되돌림 |\n| C3 | Policy Setting (TI-STN-01 #6-2 · LI-STN-01 #8-2) Allow Protocol Changes Before Test | (변경 전) 화면 예시 Off | (변경 후) On (기본 On) | POL-TST-001 규칙 8 | 맞음 / 되돌림 |\n| C4 | 같은 곳 안내 글 | (변경 전) ‘Run Preparation Step. 4’ will be skipped. | (변경 후) ‘Run Preparation Step. 2’ will be skipped. | POL-TST-001 규칙 8, DS-0024 | 맞음 / 되돌림 |\n| C5 | Policy Setting (TI-STN-01) #9 [Save] | (변경 전) 저장 없이 다른 메뉴로 나갈 때 정의 없음 | (변경 후) 값을 바꾼 뒤 [Save] 없이 나가면 Confirm_016 | Alert 카탈로그 Confirm_016 (System Setting · LIS Setting과 같게) | 맞음 / 되돌림 |\n| C10 | Extraction Module Usage Setting (TI-STN-01-02 · LI-STN-01-02) #1 검사 항목 표 | (변경 전) 예시 10개, Default 표는 그림 | (변경 후) 30개 중 보이는 10행 + 스크롤, Default를 디스크립션에 씀 | glossary/test-items.csv, TI-STN-01-02-R02 | 맞음 / 되돌림 |\n| C22 | Cost Setting (TI-STN-01-01) Case 1 Reagents | (변경 전) ASL Standard Tube · 100 rxns/rack · LB Tub 96 rxns/rack | (변경 후) Prelyser Standard Tube · 100 rxns/set · 96 rxns/tub | glossary/consumables.csv | 맞음 / 되돌림 |\n| C31 | Policy Setting (TI-STN-01 · LI-STN-01) #1 배너 모양 | (변경 전) 주황 배너 · 알림 아이콘 | (변경 후) Common UX Info Box | COMM-5-i | 맞음 / 되돌림 |\n| C32 | Policy Setting (TI-STN-01 #6-2 · LI-STN-01 #8-2) Switch | (변경 전) Switch 큰 것(L) | (변경 후) Common UX Toggle Switch Basic · M | COMM-5-q | 맞음 / 되돌림 |\n| C33 | Popup 화면 6개 (TI-STN-01-01 ~ 04 · LI-STN-01-02 · LI-STN-01-04) 0 | (변경 전) 왼쪽 메뉴를 두고 콘텐츠만 어둡게 | (변경 후) 왼쪽 메뉴 없이 화면 전체를 어둡게(Dim) | 작업규칙 3단계 공통 3-9 (Popup은 Dim만) | 맞음 / 되돌림 |\n| C34 | Extraction Module Usage Setting (TI-STN-01-02 · LI-STN-01-02) #1 표 칸 | (변경 전) 행 높이 40 · 흰 머리 칸 · Product 열 120 | (변경 후) Common UX 표 칸: 행 48 · 회색 머리 칸 Bold · Product 열 150 | COMM-5-g Table/Header Cell · Table/Cell | 맞음 / 되돌림 |\n| C35 | Extraction Module Usage Setting (TI-STN-01-02 #1-1 · LI-STN-01-02 #1) Alert 배너 | (변경 전) 노란 안내 띠 · 주황 아이콘 · 11px | (변경 후) Common UX Info Box (13px, 긴 문구 2줄) | COMM-5-i | 맞음 / 되돌림 |\n| C36 | Comparison Simulation (TI-STN-01-03) #1 Simulation Type | (변경 전) 회색 글자 「Order Date」 | (변경 후) Dropdown (Order Date) | COMM-5-h, 기존 디스크립션 「Simulation Type(Dropdown)」 | 맞음 / 되돌림 |\n\n[반영한 항목] (3단계에서 확인됨 - 고르지 않아도 됩니다. 이상한 줄이 있으면 번호로 알려 주세요)\n- C6 · C7: 검사 항목 표기 RP1A → RP1 · Allplex_HPV28 → Allplex HPV28 · RB → PB · HPV28 → Allplex HPV28\n- C8 · C9: Tip ㎕ → μL, 수량 24 ea/rack → 24 ea (1 rack), MM Tube 14 ea (1 socket)\n- C11 ~ C14: 패널 화면 이름 · 이동 화면 · CID · 「장비 상태」 → 「장비 통합 상태」 (반영 대기 항목)\n- C15 ~ C20: 디스크립션에 시 · 분 입력 범위 · Protocol 선택지 · Off 뜻 · User Type 표현 · Reagents 탭 · 「얼럿 배너」 → 「Alert 배너」 (반영 대기 항목)\n- C21: 안내 문구 오타 increase → increases\n- C23 ~ C26: 화면에 보이는데 번호 · 설명이 없던 곳에 번호 · 설명 더함 (LI-STN-01 #6 ~ #8-2, Analyze Breakpoint, LI-STN-01-02, Consumables 컬럼)\n- C27 ~ C30: 공통 글자 규칙(마침표 · 대소문자) 적용\n\n[한 일]\n- 화면 8개(T 5 · L 3) 그림: 앞 차례 서브에이전트 4개가 그린 것을 이어 받아 TI-STN-01-03 패널 · 라벨 · 확인 목록을 직접 그림(플러그인 채우기 J199가 10분 넘게 끝나지 않음)\n- 임시 번호를 작업 기록 번호로: C31 ~ C36 · Q10 · Q11 새로 만듦\n- 마침 점검에서 고친 것: TI-STN-01 · LI-STN-01 안내 글 Step. 4 → 2와 PCR 설명 마침표(화면 MD대로), 칸보다 넓은 글 상자 24개를 칸에 맞춤, 라벨 5개를 번호 표시 5px 옆으로, TI/LI-STN-01-04 패널 Date · 작성자 칸 바로잡음, LI-STN-01-04에 잘못 복제된 업데이트 메모 지움\n- TI-STN-01 패널이 길어 케이스 프레임 · 섹션 높이 · L-IOS 줄 · 메뉴/차수 보드를 다시 맞춤\n- 작업 기록: 질문 대기 · 변경 확인 표, 설계(화면별 작업 · 컴포넌트 없이 그린 요소 31줄 · 찾은 것), 3단계 「기계 검사 통과 (2026-12-04)」\n\n규칙 점검: 3단계 「하지 않는 것」 · 마침 점검 지킴. 화면 나눠 그리기: 서브에이전트 4개(앞 차례, 8개 화면) - 이번 차례는 이어 받아 남은 1개 화면 패널만 직접 그림. 다르게 한 것 - 플러그인 채우기가 멈춰 TI-STN-01-03은 use_figma로 채움(jobs.md 「fill」 6)\n작업 기준: basis 2026-12-03 16:09 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 · 화면 정의서 화면 정의서",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-03T16:54:23+09:00",
+      "by": "하승현",
+      "q": "Q1 ~ Q20에 답해 주세요 (요건 목록 확인 · 반영 대기 항목)",
+      "text": "Q1: 안대로 넣음\nQ2: 안대로 넣음\nQ3: 안대로 넣음\nQ4: 이미 없음 · 반영 완료로 닫음\nQ5: 안대로 넣음\nQ6: 안대로 넣음\nQ7: 안대로 넣음\nQ8: 안대로 넣음\nQ9: 안대로 넣음\nQ10: 안대로 넣음\nQ11: 안대로 넣음\nQ12: 안대로 넣음\nQ13: 안대로 넣음\nQ14: 안대로 넣음\nQ15: 안대로 넣음\nQ16: 안대로 넣음\nQ17: 안대로 넣음\nQ18: 바꾸지 않음\nQ19: 반영\nQ20: 이대로 진행"
+    },
+    {
+      "at": "2026-12-03T17:05:59+09:00",
+      "by": "하승현",
+      "q": "Q21 ~ Q22에 답해 주세요",
+      "text": "Q21: 그림\nQ22: 이대로 진행"
+    },
+    {
+      "at": "2026-12-08T13:25:47+09:00",
+      "by": "하승현",
+      "q": "Q1 ~ Q11 · Q23 · C1 ~ C5 · C10 · C22 · C31 ~ C36에 답해 주세요",
+      "text": "종료 처리",
+      "close": true
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-03T16:11:46+09:00",
+      "text": "R025는 작업규칙 1단계 확인 질문까지 마치고 「보류」로 두었습니다. Figma는 아직 그리지 않았고, 요청자가 답하면 2단계로 넘어갑니다.\n\n- **대상**: 링크는 `Policy Setting_asis` 페이지 전체입니다. 그래서 Policy Setting 메뉴 8화면을 작업 페이지 `Policy Setting_tobe(작업중)`(지금 비어 있음)에 다시 그리는 일로 정리했습니다(케이스 3).\n  - T-IOS 5개: TI-STN-01, 01-01, 01-02, 01-03, 01-04\n  - L-IOS 3개: LI-STN-01, 01-02, 01-04\n- **만든 것**:\n  - 작업 기록 `work-logs/20261203-하승현-policy-setting.md`\n  - `screens/tobe/setting/`에 8개 화면 문서의 빈 틀\n- **물은 것(Q1 ~ Q20)**:\n  - Q1 ~ Q19는 이 화면들에 쌓여 있던 반영 대기 항목입니다(IA 번호 · 화면 이름 맞춤, 정책 반영, 소모품 · 검사 항목 표기, Breakpoint 계산 방식 정의 등). 항목마다 고르면 화면에 남는 글을 함께 적었습니다.\n  - Q20은 이 요건 목록대로 진행할지입니다. 예상 비용 약 $52 · 120분을 붙였는데, 기록이 부족해 쓴 기본값입니다.\n- **다른 작업과 겹침**: 없습니다.\n- **2 · 3단계로 넘긴 것**: 통화를 바꿀 때 값이 어떻게 되는지, 저장하지 않고 나갈 때 다시 묻는 확인 창이 없는 점, 6-2 디폴트가 디스크립션(On)과 화면(Off)에서 다른 점 등 12건입니다. 작업 기록에만 적고 요청자에게는 보이지 않았습니다.\n- **asis에서 빠진 것**: 「M9600 / STARlet에 따른 디폴트 시약 Setting 정의」 표가 글자로 추출되지 않았습니다. 2단계에서 기준데이터 `glossary/test-items.csv`의 같은 값으로 대신 봅니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-03T17:03:14+09:00",
+      "text": "R025는 「보류」 상태입니다. 1단계 답(Q1 ~ Q20)을 반영했고 2단계(근거 · 분석)를 마쳤습니다. 작업규칙이 이 단계에서 물어보게 한 질문 두 개(Q21 · Q22)를 Workbench에 올려 두었습니다. Figma는 아직 고치지 않았습니다.\n\n**1단계 답 반영**\n- 「안대로 넣음」과 Q19 「반영」으로 답한 반영 대기 17개를 「작업 중」으로 바꿨습니다. 고를 값이 있던 항목은 고른 글을 「변경 후」 칸에 채웠습니다.\n- Q4(L-IOS Policy Setting의 Cost Setting)는 「반영 완료 (이미 없음)」으로 닫았습니다.\n- Q18(Policy Setting 패널 Ver · 작성자)은 「바꾸지 않음」이라 「제외」로 닫았습니다.\n- 작업 기록 1단계를 「요청자 확인 (2026-12-03)」으로 마쳤습니다.\n\n**2단계 결과 (작업 기록 근거 절에 기입)**\n- **정책과 달라 바꿔 그릴 곳 (C1 ~ C9):**\n  - Policy Setting 배너: 늘 보이던 것을 장비 통합 상태가 Not Initialized · Ready가 아닐 때만 보이게 합니다.\n  - 그 상태에서 비활성으로 두는 범위: ② ~ ⑦에서 ② ~ ⑨ 모든 기능으로 넓힙니다.\n  - Allow Protocol Changes Before Test: 화면 예시 토글을 Off에서 On으로, 안내 글의 「Run Preparation Step. 4」를 「Step. 2」로 바꿉니다.\n  - 값을 바꾸고 저장하지 않은 채 다른 메뉴로 나가면 「Leave without saving?」 확인창(Confirm_016)을 띄웁니다.\n  - 검사 항목 · Tip 이름 · 수량 표기는 1단계 답대로 바꿉니다.\n- **정책 · 기준 자료에 없어 4단계에서 물을 것 (Q1 ~ Q5):** 통화를 바꿀 때 입력한 값 환산, Comparison Simulation에서 검사가 없는 날, 팝업을 [Close]로 닫을 때 다시 묻기, Breakpoint 계산 방식, L-IOS에서 Cost Setting 없이 Analyze Breakpoint를 누를 때입니다. 답을 받기 전까지는 기존 화면대로 그립니다.\n- **정책 수정 범위 · 영향 화면:** 없습니다.\n\n**답을 기다리는 질문**\n- **Q21:** Admin이 볼 때의 Policy Setting 화면(NC/PC Dispensing Order · Sample Dispensing Options 영역이 없음)을 케이스 화면으로 따로 그릴지\n- **Q22:** 3단계(화면 설계)로 넘어갈지\n\n작업 기록의 「이어서 작업할 곳」 줄에는 2단계 절차 6 「답을 받은 뒤」부터 이어 가도록 적어 두었습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-04T14:46:41+09:00",
+      "text": "R025는 「보류」로 두고 질문을 올렸고, J198은 끝냈습니다.\n\n**R025 (Policy Setting 다시 그리기)**\n- 3단계를 마쳤습니다. 화면 8개(T-IOS 5 · L-IOS 3)를 모두 그렸고 3단계 마침 점검(규칙에 정한 기계 검사)을 통과했습니다. 작업 기록 3단계 줄에 「기계 검사 통과 (2026-12-04)」를 적었습니다.\n- 4단계 첫 확인으로 사용자 확인 목록을 Workbench에 올렸습니다. 질문 12개(Q1 ~ Q11, Q23)와 변경 확인 13개(C1 ~ C5, C10, C22, C31 ~ C36)입니다. 답이 오면 작업 기록의 「이어서 작업할 곳」 줄부터 이어 갑니다.\n- 앞 세션이 다 못 한 TI-STN-01-03 패널 · 라벨 · 확인 목록은 직접 그렸습니다. 플러그인 채우기(J199)가 10분 넘게 끝나지 않아 「실패」로 바꾸고, 플러그인이 만들다 만 노드는 지웠습니다.\n  - 플러그인이 그 작업을 나중에 다시 가져가면 같은 행이 겹쳐 생길 수 있는데, 끝낸 뒤 다시 확인하지는 않았습니다.\n- 서브에이전트가 붙인 임시 번호는 작업 기록 번호로 바꿨습니다. 변경 확인 C31 ~ C36과 질문 Q10 · Q11이 새로 생겼습니다.\n- Popup 화면 6개는 왼쪽 메뉴 없이 화면 전체를 어둡게 그렸습니다(작업규칙의 「Popup은 Dim만」). 6개 모두 같은 변경이라 C33 한 줄로 묶었습니다.\n- 앞 세션 결과에 있던 잘못을 고쳤습니다.\n  - TI-STN-01은 패널이 길어지면서 케이스 프레임과 겹쳐 있었습니다. 케이스 프레임을 아래로 옮기고 섹션 높이, L-IOS 줄 위치, 메뉴 · 차수 보드 높이를 다시 맞췄습니다.\n  - TI-STN-01 · LI-STN-01 화면 글이 화면 MD와 달랐습니다. `Run Preparation Step. 4`를 `Step. 2`로, PCR 설명 글 끝에 마침표를 넣었습니다.\n  - 그 밖에: 칸보다 넓은 글 상자 24개를 칸에 맞췄고, 라벨 5개를 번호 표시 바로 옆으로 옮겼습니다. 두 Analyze Breakpoint 화면의 패널 날짜 · 작성자 칸을 바로잡았고, LI-STN-01-04에 잘못 복제된 업데이트 메모를 지웠습니다.\n- 작업 기록 「컴포넌트 없이 그린 요소」 표에 31줄을 적었습니다. TI-STN-01 · LI-STN-01의 6줄은 서브에이전트 결과 파일이 없어, 원본과 그린 프레임을 다시 비교해 채웠습니다.\n\n**J198 (ia-screens.csv 수정)**\n- 요청대로 LI-TSS-LTG-02-01은 Scan the PCR Box, 02-02는 Scan the reagents로 이름을 고쳤고, 02-03 Confirm the Lot grouping 줄을 더했습니다. 수정본으로 저장해 UX 문서 변경이력에 남습니다.\n- 반영 대기 목록에 3줄을 더했습니다. 02-01은 화면 이름과 경로, 02-02와 02-03은 경로입니다. 02-01과 02-02의 옛 경로 항목 2개는 새 항목으로 바뀌어 「제외」로 닫았습니다.\n- asis 화면 MD에서는 02-02와 02-03 이름이 이미 새 IA와 같아, 화면 이름 항목은 02-01에만 만들었습니다.\n- 반영 대기 항목 LI-TSS-LTG-02-02-R01은 새 IA와 맞지 않지만 그대로 두었습니다. 단계 표시를 「STEP 1 Scan the IC tube, STEP 2 Confirm the IC setup」으로 하라는 항목인데, 단계 이름과 개수가 아직 정해지지 않았습니다. 그 화면을 작업할 때 1단계에서 확인해야 합니다.",
+      "cut": false
+    }
+  ],
+  "work": "20261203-하승현-policy-setting",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "WBAH-R025",
+  "case": "",
+  "takeover": null
+}

@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_J1212",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T09:25:00+09:00",
+  "from": "2026-12-10T09:23:13+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "연관 항목 찾기: 기준데이터 (J1212)",
+  "models": {
+    "claude-opus-5-5": 19
+  },
+  "calls": 19,
+  "input": 36,
+  "cacheWrite": 90341,
+  "cacheRead": 1489611,
+  "output": 9822,
+  "total": 1589810,
+  "usd": 1.2172,
+  "status": "완료",
+  "workMin": 1.7
+}

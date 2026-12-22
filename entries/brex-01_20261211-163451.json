@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-163451",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T16:34:51+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Event History_tobe(완료)",
+  "frame": "TI-EVT-01-P",
+  "nodeId": "3756:1924",
+  "type": "",
+  "text": "상세 팝업 Event Code · 수정 정보 줄",
+  "note": "Code 머리 칸 → Event Code. 「Updated Date/Time. … / Updated by. …」 한 글자를 레이블 · 값 따로(마침표 없음)로 나눠 같은 자리(오른쪽 끝). Frame 1 디스크립션 1 · 4 고침\n근거: Event History Tobe · UI 문구 대조 확정 (2026-12-11)",
+  "shot": "shots/brex-01_20261211-163451.jpg"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-163450",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T16:34:50+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Event History_tobe(완료)",
+  "frame": "TI-EVT-P",
+  "nodeId": "3719:6",
+  "type": "",
+  "text": "목록 팝업 필터 레이블 · Details 열",
+  "note": "Event ID, Code · 기간(Occurred Date) 필터 Label 켬(Common UX Text Input · Dropdown Label Position=Left), 필터 폭 다시 나눔. 표 맨 오른쪽 Details 열: 머리 Table/Header Cell(Center, Sort 끔), 칸은 Table/Cell 값에 맞춘 틀 + File&Electronic/Paper 아이콘(UI와 같음), Description 열 80 줄임\n근거: Event History Tobe · UI 문구 대조 확정 (2026-12-11)",
+  "shot": "shots/brex-01_20261211-163450.jpg"
+}

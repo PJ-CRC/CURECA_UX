@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261211-230043",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T23:00:43+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Test Status_tobe(완료) - 대조중",
+  "frame": "TI-TMG-02/Case",
+  "nodeId": "4479:370",
+  "type": "",
+  "text": "Test Status Tobe · UI 문구 대조 반영",
+  "note": "Case 1 설명 Start · End\nCase 2 빈 값 Remaining Time -:- · Elapsed · Estimated Total - m · 단계 -%\nCase 3 Batch(n)\n시간 값 · 콜론 · 괄호 UI 기준",
+  "shot": "shots/desktop-shje23r_20261211-230043.jpg"
+}

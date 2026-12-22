@@ -1,0 +1,26 @@
+{
+  "jobId": "J1210",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-10T10:00:08+09:00",
+  "status": "반영 안 함",
+  "note": "화면 2개를 화면설계서 작업대기로 옮김(TI-INS-02-T-R12 · LI-INS-02-T-R11) - 화면 반영은 작업대기에서 합니다",
+  "scope": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "revFrom": "20261207-160917_daye",
+  "text": "「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 컴포넌트 고르는 법 · COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 컴포넌트 고르는 법 · COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 컴포넌트 고르는 법 · COMM-5-g Data Table\n「Common UX」 직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): COMM-5-g Data Table",
+  "items": [
+    {
+      "nodeId": "4231:5715",
+      "frame": "TI-INS-02-T",
+      "page": "Instrument_tobe(완료)",
+      "change": "Module 목록 디스크립션의 「데이터가 없을 때 목록 영역에 No item. 문구 노출」을 COMM-5-g Case 1 No Data 기준 문구 `No data available.`로 바꿉니다. 이 목록은 검색이 없어 Case 2 No Results는 해당 없습니다. 이 화면만의 문구로 일부러 No item.을 쓴 것이면 그대로 둡니다."
+    },
+    {
+      "nodeId": "4235:16516",
+      "frame": "LI-INS-02-T",
+      "page": "Instrument_tobe(완료)",
+      "change": "Module 목록 디스크립션의 「데이터가 없을 때 목록 영역에 No item. 문구 노출」을 COMM-5-g Case 1 No Data 기준 문구 `No data available.`로 바꿉니다. 이 목록은 검색이 없어 Case 2 No Results는 해당 없습니다. 이 화면만의 문구로 일부러 No item.을 쓴 것이면 그대로 둡니다."
+    }
+  ]
+}

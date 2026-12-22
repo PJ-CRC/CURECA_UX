@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-124328",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T12:43:28+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방(Part.2)",
+  "page": "Sample Tracking Ⓛ / Ⓣ",
+  "frame": "LI-SPT-03",
+  "nodeId": "1897:310802",
+  "type": "",
+  "text": "PCR Plate 작업방 디스크립션 보완 (Not Tested · No results found)",
+  "note": "1-2 드롭다운 리스트 항목 Not Tested, 빨간 취소선 (삭제 표시) / 2 Plate 리스트에 Items : 조회된 Plate 개수 표기, 데이터가 없을 경우 헤더는 유지하고 리스트 영역에 안내 문구 노출 - No results found. 추가 (빨간색)",
+  "shot": "shots/desktop-shje23r_20261213-124328.jpg"
+}

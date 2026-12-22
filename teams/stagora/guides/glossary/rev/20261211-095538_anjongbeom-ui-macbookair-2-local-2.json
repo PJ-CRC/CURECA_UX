@@ -1,0 +1,13 @@
+{
+  "rev": "20261211-095538_anjongbeom-ui-macbookair-2-local-2",
+  "by": "Claude",
+  "reqBy": "안종범",
+  "at": "2026-12-11T09:55:38+09:00",
+  "note": "언어셋 › 99. 임상의 리포트-보관: 새 엑셀(v2.47_261210)로 덮어씀",
+  "base": "language-set/sheet13.csv",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "req": "언어셋 › 표지-STAgora-언어셋: 이게 언어셋 최신 버전이야. 이 버전으로 기준데이터 내 언어셋을 overwrite해줘.",
+  "jobId": "J280",
+  "file": "language-set/sheet13.csv",
+  "orig": true
+}

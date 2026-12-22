@@ -1,0 +1,14 @@
+{
+  "rev": "20261214-103227_daye-2",
+  "by": "정다예",
+  "at": "2026-12-14T10:32:27+09:00",
+  "note": "직접 수정(자동 기록): 정의 표 Test Analytics 줄을 지표마다 나눔: Test Count · Test Ratio는 Product / Sample Type, Test Cost는 Product만, Test TAT는 Legend 없음",
+  "base": "20261210-105315_daye",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "sta/POL-STA-003.md",
+  "orig": true,
+  "auto": true,
+  "work": "R024"
+}

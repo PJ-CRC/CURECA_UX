@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J463",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T09:34:01+09:00",
+  "from": "2026-12-10T09:33:13+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "화면 정의서: LI-SPT-02 96-DWP (J463)",
+  "models": {
+    "claude-opus-5-5": 9
+  },
+  "calls": 9,
+  "input": 17,
+  "cacheWrite": 24908,
+  "cacheRead": 708810,
+  "output": 4855,
+  "total": 738590,
+  "usd": 0.4382,
+  "status": "완료",
+  "workMin": 0.7
+}

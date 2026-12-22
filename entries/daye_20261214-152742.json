@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-152742",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T15:27:42+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획-디자인 작업방 Part.2",
+  "page": "Setting  Ⓛ / Ⓣ ",
+  "frame": "TI-STN-05-03-P/Case",
+  "nodeId": "2997:277841",
+  "type": "",
+  "text": "파트2 Account Setting UX 디스크립션 화면 문구 현행화",
+  "note": "2.1 2차 TI-STN-05-03-P/Case 디스크립션을 바뀐 화면 문구에 맞춤: 비밀번호 변경 완료 팝업 타이틀 Temporary Password Issued → Password Updated, 내용 문구, Password 전달 안내 문구 → Once this window is closed, the temporary password cannot be displayed again. 작업 페이지 미지정이라 이번만 정다예 허락으로 고침",
+  "shot": ""
+}

@@ -8,7 +8,7 @@ cids: [TI-IVT-03-T-P, LI-IVT-03-T-P, TI-IVT-04-T, LI-IVT-04-T, TI-IVT-04-T-P, LI
 status: 확정
 version:
 date: 2026-11-03
-sources: [정책서_2026.08.28 > 시약/소모품 사용 및 폐기 > 시약 폐기, 시약 유효기간 관리, 시약 보관 및 재사용, 시약 만료 상태값 정의, 씨젠 소모품·시약 261102 > 최대 사용 횟수, TI-IVT-03-T-P·04-T-P·04-T 3-3 디스크립션, POL-SMP-007 규칙 3, 팀원 POL-RGT-01·02·03·08, 2026-11-03 사용자 확인 (IV4), 씨젠 Assay Pack 명세 R06 > maxUsageCount]
+sources: [정책서_2026.08.28 > 시약/소모품 사용 및 폐기 > 시약 폐기, 시약 유효기간 관리, 시약 보관 및 재사용, 시약 만료 상태값 정의, 씨젠 소모품·시약 261130 > 최대 사용 횟수, TI-IVT-03-T-P·04-T-P·04-T 3-3 디스크립션, POL-SMP-007 규칙 3, 팀원 POL-RGT-01·02·03·08, 2026-11-03 사용자 확인 (IV4), 씨젠 Assay Pack 명세 R06 > maxUsageCount]
 provisional: []
 alerts: []
 data: [glossary/status-values.csv, glossary/consumables.csv, glossary/pcr-reagents.csv]
@@ -19,7 +19,7 @@ replaced_by:
 ## 정의
 
 - 시약 만료 상태 값과 정의는 `glossary/status-values.csv`의 시약 만료 상태가 기준임: Valid, Under 30 days, Expired
-- Used Counts: Reagent를 Decapping한 횟수 / 최대 사용 횟수. 최대 사용 횟수는 Assay Pack에 담긴 구성품별 값(maxUsageCount)을 따름 (POL-TST-008). 검증과 화면 예시에는 품목 표(`glossary/consumables.csv`, `glossary/pcr-reagents.csv`)의 값을 씀 (예: PCR Reagent 구성품 3회, Tub 10회, 전처리 Standard Tube 1회)
+- Used Counts: Reagent를 Decapping한 횟수 / 최대 사용 횟수. 최대 사용 횟수는 Assay Pack에 담긴 구성품별 값(maxUsageCount)을 따름 (POL-TST-008). 검증과 화면 예시에는 품목 표(`glossary/consumables.csv`, `glossary/pcr-reagents.csv`)의 값을 씀 (예: PCR Reagent 구성품 3회, 추출 Tub · Tube 10회, 전처리 Tub 100회, 전처리 Standard Tube 1회)
 
 ## 규칙
 
@@ -67,3 +67,4 @@ replaced_by:
 | | 2026-11-03 | 전처리 용기별 Reagent 사용 규칙 추가 (이전 ID: 팀원 POL-RGT-05) | 8월 정책서 |
 | | 2026-11-06 | 규칙 5: 반환 품목을 Tip · Stool Swab과 Tub · Tube · PK · IC로 나눠 정함 | Teams 글 T12 |
 | | 2026-11-06 | 사용 횟수 기준을 흡입에서 Decapping으로 바꿈 (규칙 2) | MT-20260825-01, 사용자 확인 |
+| | 2026-11-30 | 정의 Used Counts 예시: 전처리 Tub(PBS · Saline · LB Tub (Prep)) 최대 사용 횟수 10회 → 100회. 인용 원본을 씨젠 소모품·시약 261130으로 바꿈 | 씨젠 소모품·시약 261130, `reference/updates/2026-11-30_소모품·시약.md`, 사용자 확인 |

@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-154106",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T15:41:06+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-01-02",
+  "nodeId": "7062:18417",
+  "type": "",
+  "text": "TI-STA-01-02 새 구조 버전 화면 프레임 다시 만듦",
+  "note": "디스크립션이 프레임 밖으로 잘려 안 보이던 문제로, 원본 프레임을 복제한 틀(2252 폭 · 원본 디스크립션 포함)에 새 화면 요소와 번호 배지를 그대로 옮기고 이전 프레임은 지움.",
+  "shot": "shots/daye_20261221-154106.jpg"
+}

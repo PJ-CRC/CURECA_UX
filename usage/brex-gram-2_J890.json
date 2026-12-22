@@ -1,0 +1,30 @@
+{
+  "id": "brex-gram-2_J890",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T17:46:16+09:00",
+  "from": "2026-12-15T17:46:10+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: 공통 (A ~ D) · common.md (J890)",
+  "models": {
+    "claude-opus-5-5": 12
+  },
+  "calls": 12,
+  "input": 23,
+  "cacheWrite": 64456,
+  "cacheRead": 741622,
+  "output": 5103,
+  "total": 811204,
+  "usd": 0.7661,
+  "status": "완료",
+  "workMin": 0
+}

@@ -1,0 +1,13 @@
+{
+  "rev": "20261210-165339_brex-gram-2-2",
+  "by": "Claude",
+  "reqBy": "하승현",
+  "at": "2026-12-10T16:53:39+09:00",
+  "note": "항목 이력: J207 반영 24줄",
+  "base": "20261210-160820_daye-2",
+  "pc": "BREX_GRAM_2",
+  "req": "언어셋 이력 · history.md: J206 이어서 - Q1: 이미지대로 Reset으로 설정. Group Lots 화면만 Remove에서 Reset으로 버튼명 변경 / Q2: IC Tube만 말하는 건지 뜻이 바뀐 3개의 다섯 언어가 뭔지 답해 / Q3: 계획대로 반영",
+  "jobId": "J207",
+  "file": "../language-set/db/history.md",
+  "orig": true
+}

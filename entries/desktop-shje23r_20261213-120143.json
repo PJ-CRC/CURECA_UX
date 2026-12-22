@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-120143",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T12:01:43+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방(Part.2)",
+  "page": "Sample Tracking Ⓛ / Ⓣ",
+  "frame": "TI-SPT-03-01",
+  "nodeId": "1897:306131",
+  "type": "",
+  "text": "PCR Plate 작업방 디스크립션 현행화",
+  "note": "1 · 3-1 참조 TI-SPT-02-01/Case → TI-SPT-03-01/Case / 2-4 비선택Unselected → Unselected / 3 제목 : Selected Plate Info 추가, Sample가 → Sample이 / 3-1 Details 추가 : 클릭 시 [TI-SPT-01] Samples의 해당 Sample 정보로 이동 (빨간색)",
+  "shot": "shots/desktop-shje23r_20261213-120143.jpg"
+}

@@ -1,0 +1,12 @@
+{
+  "rev": "20261130-182750_daye",
+  "by": "Claude",
+  "at": "2026-11-30T18:27:50+09:00",
+  "note": "공통 3-2: Size 높이 기준을 필드 높이(같은 Size Label Position=Left)로, 라벨 위 Variant는 라벨이 보일 때만 원본 높이",
+  "base": "20261130-182515_daye",
+  "pc": "DAYE",
+  "req": "Label Position=Top Variant에서 라벨을 숨기면 규칙상 원본 64px로 읽히는 구멍 — 높이 기준을 필드 높이(같은 Size Label Position=Left)로 (사용자 요청 2026-11-30)",
+  "jobId": "",
+  "file": "../flow/3-design.md",
+  "orig": true
+}

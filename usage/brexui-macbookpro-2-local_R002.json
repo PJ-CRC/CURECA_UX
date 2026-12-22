@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R002",
+  "kind": "request",
+  "reqId": "R002",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-18T10:58:37+09:00",
+  "from": "2026-12-18T10:49:43+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "frame": "LR-PRT/Case6-1",
+  "nodeId": "1:49328",
+  "text": "의견을 물어볼게 있어\nLR-PRT/Case6을 Test Classification > All 인 화면으로 변경하는게 개발할때 안헷갈리지 않을까?\nTest Classification > Comprehensive Panel 이 화면은 별도 케이스로 빼고",
+  "models": {
+    "claude-opus-5-5": 49
+  },
+  "calls": 49,
+  "input": 98,
+  "cacheWrite": 158049,
+  "cacheRead": 5210734,
+  "output": 44708,
+  "total": 5413589,
+  "usd": 3.2011,
+  "status": "완료",
+  "workMin": 6.9,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 5
+}

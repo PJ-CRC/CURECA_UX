@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1129",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T09:42:00+09:00",
+  "from": "2026-12-04T09:41:48+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: Buffer Cartridge (DXI-08) (Teams 글 T06 · T11) (J1129)",
+  "models": {
+    "claude-opus-5-5": 1
+  },
+  "calls": 1,
+  "input": 2,
+  "cacheWrite": 1653,
+  "cacheRead": 105636,
+  "output": 768,
+  "total": 108059,
+  "usd": 0.0497,
+  "workMin": 0.1
+}

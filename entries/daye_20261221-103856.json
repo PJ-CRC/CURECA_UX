@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-103856",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T10:38:56+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Inventory_tobe(완료) - 대조완료",
+  "frame": "TI-STA-07-01/Case",
+  "nodeId": "5808:444",
+  "type": "",
+  "text": "Case 간격 규칙 반영 (60 / 20 / 20)",
+  "note": "TI-STA-07-01/Case Case 1: Case 제목 ↔ 소제목 20 → 60, 소제목 ↔ 설명 10 → 20, 설명 ↔ 화면 20 그대로. Case 2(설명이 소제목 위에 있는 모양)는 규칙이 정해지지 않아 그대로. 프레임 높이 1805 → 1855, 섹션도 50 늘림.",
+  "shot": "shots/daye_20261221-103856.jpg"
+}

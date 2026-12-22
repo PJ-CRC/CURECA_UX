@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-165151_daye",
+  "by": "Claude",
+  "at": "2026-12-03T16:51:51+09:00",
+  "note": "POL-MAT-008: MS_Alert_025와 같은 Expiration Date 조건 뺌, MS_Confirm_026 · 027 넣음(규칙 11)",
+  "base": "POL-MAT-008.md",
+  "pc": "DAYE",
+  "req": "mat/POL-MAT-008.md: 채팅 요청 — 2026-12-03 Figma MS Alert · Confirm 섹션으로 다시 정리한 MS 카탈로그(alert/alert-catalog-ms.csv)에 맞춰 정책서 고침",
+  "jobId": "",
+  "file": "mat/POL-MAT-008.md",
+  "orig": true
+}

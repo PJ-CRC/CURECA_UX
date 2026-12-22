@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-100545",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T10:05:45+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Event History_tobe(완료) - 대조중",
+  "frame": "LI-EVT-P",
+  "nodeId": "3751:579",
+  "type": "",
+  "text": "검색 영역 레이블 줄을 설명으로 바꿈",
+  "note": "디스크립션 1 검색 영역: 「레이블 : Event ID, Code (입력칸 왼쪽)」 줄 뺌 (기능 줄이 설명), 기간 검색(Period)의 「레이블 : Occurred Date (입력칸 왼쪽)」 → 「기능 : Event 발생 일시(Occurred Date) 기준으로 기간 검색」 (화면 MD와 같음)\n근거: 요청자 결정 2026-12-14 · reference-rules/description.md 자주 쓰는 라벨 「기능」",
+  "shot": "shots/brex-01_20261214-100545.jpg"
+}

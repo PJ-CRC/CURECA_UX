@@ -1,0 +1,12 @@
+{
+  "rev": "20261207-111159_daye",
+  "by": "Claude",
+  "at": "2026-12-07T11:11:59+09:00",
+  "note": "COMM-5-j Type 4 Dot Label 가르는 법: STAT 점 그리는 법은 3단계 결정표 3-1(케이스 3은 기존 화면에서 따옴)",
+  "base": "20261204-172421_daye",
+  "pc": "DAYE",
+  "req": "Dot Label 가르는 법 STAT 점 문장: 기존 화면에서 따옴을 케이스 3으로 좁히고 케이스 1 · 2는 3단계 결정표 3-1을 가리킴 (정다예 채팅 2026-12-07)",
+  "jobId": "",
+  "file": "../common-ux/comm-index.md",
+  "orig": true
+}

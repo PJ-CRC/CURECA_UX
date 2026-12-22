@@ -1,0 +1,284 @@
+Quality Control – Internal Quality Control Report (Report tab),,,,,,,,,,,,,,,,
+"Screen ID: LA-IQC, LA-IQC-T1, CL-REP-01-P  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+24,A,Report tab before a search (empty state),Title / label,Quality Control,품질 관리,Qualitätskontrolle,,Control de calidad,,Controllo qualità,,Contrôle qualité,,Controle de qualidade,,LA-title-3
+25,A,Report tab before a search (empty state),Text,Internal Quality Control Report,내부정도관리 보고서,Interner Qualitätskontrollbericht,,Informe de control de calidad interno,,Rapporto di controllo qualità interno,,Rapport de contrôle de qualité interne,,Relatório de controlo de qualidade interno,,LA-txt-139
+26,A,Report tab before a search (empty state),Title / label,Period,기간,Zeitraum,,Período,,Periodo,,Période,,Período,,LA-title-39
+27,A,Report tab before a search (empty state),Title / label,Disease,Disease,Krankheit,,Enfermedad,,Malattia,,Maladie,,Doença,,LA-title-51
+27.1,A,Tooltip next to the Disease drop-down title,Text,Diseases without experimental data cannot be selected.,실험 데이터가 없는 Disease는 선택할 수 없습니다.,Krankheiten ohne experimentelle Daten können nicht ausgewählt werden.,,No se pueden seleccionar enfermedades sin datos experimentales.,,Non è possibile selezionare malattie prive di dati sperimentali.,,Les maladies sans données expérimentales ne peuvent pas être sélectionnées.,,Doenças sem dados experimentais não podem ser selecionadas.,,LA-txt-218
+28,A,Report tab before a search (empty state),Title / label,Assay,Assay,Assay,,Ensayo,,Saggio,,Test,,Ensaio,,LA-title-52
+28.1,A,Tooltip next to the Assay drop-down title,Text,Assays without experimental data cannot be selected.,실험 데이터가 없는 Assay는 선택할 수 없습니다.,Assays ohne experimentelle Daten können nicht ausgewählt werden.,,No se pueden seleccionar ensayos sin datos experimentales.,,Non è possibile selezionare saggi privi di dati sperimentali.,,Les analyses sans données expérimentales ne peuvent pas être sélectionnées.,,Ensaios sem dados experimentais não podem ser selecionados.,,LA-txt-219
+29,A,Report tab before a search (empty state),Text,QC Criteria Settings,품질 관리 기준 설정,QC-Kriterien-Einstellungen,,Configuración de criterios de CC,,Impostazioni dei criteri di QC,,Paramètres des critères de CQ,,Definições de critérios de CQ,,LA-txt-140
+30,A,Report tab before a search (empty state),Text,Monthly Internal Quality Control Report,월간 내부정도관리 보고서,Monatlicher interner Qualitätskontrollbericht,,Informe mensual de control de calidad interno,,Rapporto mensile di controllo qualità interno,,Rapport mensuel de contrôle de qualité interne,,Relatório mensal de controlo de qualidade interno,,LA-txt-141
+31,A,Report tab before a search (empty state),Text,Test Period,테스트 기간,Testzeitraum,,Período de prueba,,Periodo del test,,Période de test,,Período de teste,,LA-txt-142
+32,A,Report tab before a search (empty state),Text,Institution,기관,Einrichtung,,Institución,,Istituzione,,Établissement,,Instituição,,Common-txt-221 (shared)
+33,A,Report tab before a search (empty state),Text,Report,보고서,Bericht,,Informe,,Rapporto,,Rapport,,Relatório,,LA-txt-144
+34,A,Report tab before a search (empty state),Text,Daily QC Log,일일 품질 관리 기록,Tägliches QC-Protokoll,,Registro diario de CC,,Registro CQ giornaliero,,Registre CQ quotidien,,Registro diário de CQ,,LA-txt-217
+35,A,Report tab before a search (empty state),Text,QC Chart,품질 관리 차트,QC-Diagramm,,Gráfico de CC,,Grafico QC,,Graphique de CQ,,Gráfico de CQ,,LA-txt-145
+36,A,Report tab before a search (empty state),Text,"The Internal Quality Control Report is generated based on the selected Period, Disease and Assay. Please select the search criteria to view the report.","내부정도관리 보고서는 선택한 기간, Disease, Assay 기준으로 생성됩니다. 조회 조건을 선택하여 리포트를 확인해 주세요.","Der interne Qualitätskontrollbericht wird basierend auf dem ausgewählten Zeitraum, der Krankheit und dem Assay erstellt. Bitte wählen Sie die Suchkriterien aus, um den Bericht anzuzeigen.",,"El informe de control de calidad interno se genera según el período, la enfermedad y el ensayo seleccionados. Seleccione los criterios de búsqueda para ver el informe.",,"Il report del controllo qualità interno viene generato in base a periodo, malattia e saggio selezionati. Selezionare i criteri di ricerca per visualizzare il report.",,"Le rapport de contrôle de qualité interne est généré en fonction de la période, de la maladie et de l'essai sélectionnés. Veuillez sélectionner les critères de recherche pour afficher le rapport.",,"O relatório de controle de qualidade interno é gerado com base no período, doença e ensaio selecionados. Selecione os critérios de pesquisa para visualizar o relatório.",,LA-txt-186
+37,A,Report tab before a search (empty state),Title / label,C-Lab Dashboard,C-Lab 대시보드,C-Lab-Dashboard,,Panel de C-Lab,,Dashboard C-Lab,,Tableau de bord C-Lab,,Painel C-Lab,,Common-title-6 (shared)
+38,A,Report tab before a search (empty state),Title / label,QC Dashboard,QC 대시보드,QC-Dashboard,,Panel de control de CC,,Cruscotto QC,,Tableau de bord CQ,,Painel de QC,,LA-title-247
+39,A,Report tab before a search (empty state),Title / label,Anomaly Detection,이상 탐지,Anomalieerkennung,,Detección de anomalías,,Rilevamento anomalie,,Détection des anomalies,,Deteção de anomalias,,LA-title-248
+40,A,Report tab before a search (empty state),Title / label,Internal Quality Control Report,내부정도관리 보고서,Interner Qualitätskontrollbericht,,Informe de control de calidad interno,,Rapporto di controllo qualità interno,,Rapport de contrôle de qualité interne,,Relatório de controle de qualidade interno,,Common-title-343 (shared)
+41,A,Report tab before a search (empty state),Title / label,Result Data Management,검사 결과 데이터 관리,Ergebnisdatenverwaltung,,Gestión de datos de resultados,,Gestione dei dati dei risultati,,Gestion des données de résultats,,Gerenciamento de dados de resultados,,Common-title-7 (shared)
+42,A,Report tab before a search (empty state),Title / label,Syndromic Insights,신드로믹 인사이트,Syndromische Einblicke,,Insights sindrómicos,,Insight sindromici,,Insights syndromiques,,Insights sindrômicos,,Common-title-8 (shared)
+43,A,Report tab before a search (empty state),Title / label,Help Center,고객센터,Hilfezentrum,,Centro de ayuda,,Centro assistenza,,Centre d’aide,,Central de ajuda,,Common-title-5 (shared)
+44,A,Report tab before a search (empty state),Text,English,,,,,,,,,,,,Common-txt-428 (shared)
+45,A,Report tab before a search (empty state),Text,Logout,로그아웃,Abmelden,,Cerrar sesión,,Disconnetti,,Se déconnecter,,Terminar sessão,,Common-txt-65 (shared)
+46,A,Report tab before a search (empty state),Title / label,Privacy Policy,개인정보 처리방침,Datenschutzrichtlinie,,Política de privacidad,,Informativa sulla privacy,,Politique de confidentialité,,Política de Privacidade,,Common-title-231 (shared)
+47,B,Report tab with data,Text,Information,정보,Information,,Información,,Informazioni,,Information,,Informação,,LA-txt-146
+48,B,Report tab with data,Button,Edit,수정,Bearbeiten,,Editar,,Modifica,,Modifier,,Editar,,Common-btn-132 (shared)
+49,B,Report tab with data,Button,Save,저장,Speichern,,Guardar,,Salva,,Enregistrer,,Guardar,,Common-btn-117 (shared)
+49.1,B,Toast when saving the information fails,Text,Failed to save information.,정보 저장에 실패했습니다.,Fehler beim Speichern der Informationen.,,Error al guardar la información.,,Impossibile salvare le informazioni.,,Échec de l'enregistrement des informations.,,Falha ao salvar as informações.,,LA-txt-237
+50,B,Report tab with data,Text,Reagent,시약,Reagenz,,Reactivo,,Reagente,,Réactif,,Reagente,,LA-txt-242
+51,B,Report tab with data,Text,Manufacturer,제조사,Hersteller,,Fabricante,,Produttore,,Fabricant,,Fabricante,,LA-txt-243
+52,B,Report tab with data,Text,Fluorescence of target,타겟별 형광 채널 정보,Fluoreszenz des Targets,,Fluorescencia del objetivo,,Fluorescenza del target,,Fluorescence de la cible,,Fluorescência do alvo,,LA-txt-149
+53,B,Report tab with data,Text,Instrument,장비,Gerät,,Instrumento,,Strumento,,Instrument,,Instrumento,,LA-txt-143
+53.1,B,Placeholder of the Instrument field in edit mode,Text,Please enter an Instrument.,장비를 입력해 주세요.,Bitte geben Sie ein Instrument ein.,,"Por favor, introduzca un instrumento.",,Inserire uno strumento.,,Veuillez saisir un instrument.,,"Por favor, insira um instrumento.",,LA-txt-241
+54,B,Report tab with data,Text,Date,검사 수행 일자,Datum,,Fecha,,Data,,Date,,Data,,LA-txt-148
+55,B,Report tab with data,Text,Lot No.,시약 제조번호,Chargen-Nr.,,N.º de lote,,N. lotto,,N° de lot,,N.º de lote,,LA-txt-150
+56,B,Report tab with data,Text,Exp. date,시약 사용기한,Verfallsdatum,,Fecha de caducidad,,Data di scadenza,,Date d'expiration,,Data de validade,,LA-txt-151
+57,B,Report tab with data,Text,QC Summary,품질 관리 요약,QC-Zusammenfassung,,Resumen de CC,,Riepilogo QC,,Résumé du CQ,,Resumo de CQ,,LA-txt-152
+58,B,Report tab with data,Text,No data available,데이터 없음,Keine Daten verfügbar,,No hay datos disponibles,,Nessun dato disponibile,,Aucune donnée n'est disponible.,,Não há dados disponíveis,,LA-txt-245
+59,B,Report tab with data,Text,Mean,평균,Mittelwert,,Media,,Media,,Moyenne,,Média,,LA-txt-67
+60,B,Report tab with data,Text,-1SD,-1SD,-1SD,,-1SD,,-1SD,,-1SD,,-1SD,,LA-txt-153
+61,B,Report tab with data,Text,+1SD,+1SD,+1SD,,+1SD,,+1SD,,+1SD,,+1SD,,LA-txt-154
+62,B,Report tab with data,Text,-2SD,-2SD,-2SD,,-2SD,,-2SD,,-2SD,,-2SD,,LA-txt-155
+63,B,Report tab with data,Text,+2SD,+2SD,+2SD,,+2SD,,+2SD,,+2SD,,+2SD,,LA-txt-156
+64,B,Report tab with data,Text,-3SD,-3SD,-3SD,,-3SD,,-3SD,,-3SD,,-3SD,,LA-txt-157
+65,B,Report tab with data,Text,+3SD,+3SD,+3SD,,+3SD,,+3SD,,+3SD,,+3SD,,LA-txt-158
+66,B,Report tab with data,Text,CV(%),CV(%),CV(%),,CV(%),,CV(%),,CV(%),,CV(%),,LA-txt-159
+67,B,Report tab with data,Text,Quality Control Criteria,정도 관리 기준,Qualitätskontrollkriterien,,Criterios de control de calidad,,Criteri di controllo qualità,,Critères de contrôle de qualité,,Critérios de controle de qualidade,,LA-txt-160
+68,B,Report tab with data,Text,Internal Quality Control Material Criteria,내부정도관리 물질 기준,Kriterien für internes Qualitätskontrollmaterial,,Criterios del material de control de calidad interno,,Criteri del materiale di controllo qualità interno,,Critères du matériel de contrôle de qualité interne,,Critérios do material de controle de qualidade interno,,LA-txt-161
+69,B,Report tab with data,Text,Patient Specimen Reporting Criteria,환자 검체 보고 기준,Kriterien für die Berichterstattung von Patientenproben,,Criterios de notificación de muestras de pacientes,,Criteri di refertazione dei campioni di pazienti,,Critères de rapport des échantillons de patients,,Critérios de relatório de amostras de pacientes,,LA-txt-162
+70,C,Editing Lot No. / Exp. date and saving,Text,Please enter an Exp. date,시약 사용기한을 입력해주세요,Bitte geben Sie ein Verfallsdatum ein,,"Por favor, introduzca una fecha de caducidad",,Si prega di inserire una data di scadenza,,Veuillez saisir une date d'expiration,,"Por favor, insira uma data de validade",,LA-txt-165
+71,C,Editing Lot No. / Exp. date and saving,Text,Please enter a Lot No.,시약 제조번호를 입력해주세요,Bitte geben Sie eine Lot-Nr. ein,,"Por favor, introduzca un número de lote",,Si prega di inserire un numero di lotto,,Veuillez saisir un número de lot,,"Por favor, insira um número de lote",,LA-txt-164
+72,C,Editing Lot No. / Exp. date and saving,Text,Not applicable,산출불가/적용불가,Gegenstandslos,,No aplicable,,Privo di oggetto,,Sans objet,,Não se aplica,,LA-txt-246
+73,C,Editing Lot No. / Exp. date and saving,Text,Information has been successfully saved.,정보가 저장되었습니다.,Informationen wurden erfolgreich gespeichert.,,La información se ha guardado correctamente.,,Le informazioni sono state salvate con successo.,,Les informations ont été enregistrées avec succès.,,As informações foram salvas com sucesso.,,LA-txt-220
+74,D,Popup: generating PDF,Title / label,Generate PDF,PDF 생성,PDF generieren,,Generar PDF,,Genera PDF,,Générer le PDF,,Gerar PDF,,LA-title-175
+75,D,Popup: generating PDF,Text,"We are generating your report.
+ Please stay on this page until it’s finished.","리포트를 생성하고 있습니다.
+ 생성 완료 시까지 창을 유지해 주세요.","Ihr Bericht wird erstellt.
+ Bitte bleiben Sie auf dieser Seite, bis der Vorgang abgeschlossen ist.",,"Estamos generando su informe.
+ Por favor, permanezca en esta página hasta que finalice.",,"Stiamo generando il tuo report.
+ Rimani su questa pagina fino al termine.",,"Nous générons votre rapport.
+ Veuillez rester sur cette page jusqu'à la fin du processus.",,"Estamos gerando seu relatório.
+ Por favor, permaneça nesta página até que termine.",,LA-txt-176
+76,E,Popup: PDF generated,Button,Download,다운로드,Herunterladen,,Descargar,,Scarica,,Télécharger,,Transferir,,Common-btn-159 (shared)
+77,E,Popup: PDF generated,Text,"The report has been successfully generated.
+ Please click the button below to start the download.","리포트 생성이 완료되었습니다.
+ 아래 버튼을 클릭하여 다운로드해 주세요.","Der Bericht wurde erfolgreich erstellt.
+ Bitte klicken Sie auf die Schaltfläche unten, um den Download zu starten.",,"El informe se ha generado con éxito.
+ Por favor, haga clic en el botón de abajo para iniciar la descarga.",,"Il report è stato generato con successo.
+ Clicca sul pulsante qui sotto per avviare il download.",,"Le rapport a été généré avec succès.
+ Veuillez cliquer sur le bouton ci-dessous pour lancer le téléchargement.",,"O relatório foi gerado com sucesso.
+ Clique no botão abaixo para iniciar o download.",,LA-txt-177
+78,F,Popup: PDF generation failed,Button,Retry,다시 시도,Erneut versuchen,,Reintentar,,Riprova,,Réessayer,,Tentar novamente,,Common-btn-111 (shared)
+79,F,Popup: PDF generation failed,Text,"An error occurred while generating the report.
+ Please try again in a moment.","리포트 생성 중 오류가 발생했습니다.
+ 잠시 후 다시 시도해 주세요.","Beim Erstellen des Berichts ist ein Fehler aufgetreten.
+ Bitte versuchen Sie es in einem Moment erneut.",,"Se ha producido un error al generar el informe.
+ Por favor, inténtelo de nuevo en un momento.",,"Si è verificato un errore durante la generazione del report.
+ Riprova tra un momento.",,"Une erreur s'est produite lors de la génération du rapport.
+ Veuillez réessayer dans un instant.",,"Ocorreu um erro ao gerar o relatório.
+ Por favor, tente novamente em um momento.",,LA-txt-178
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Report tab before a search (empty state),,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Report tab with data,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image C – Editing Lot No. / Exp. date and saving,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image D – Popup: generating PDF,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image E – Popup: PDF generated,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image F – Popup: PDF generation failed,,,,,,,,,,,,,,,,

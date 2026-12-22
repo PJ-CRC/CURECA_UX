@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-150130_daye",
+  "by": "정다예",
+  "at": "2026-12-03T15:01:30+09:00",
+  "note": "COMM-5-q Switch 조건: 상태값을 바꾸면 Basic+Label, 기능 켜고 끄기는 Basic, Figma에 맞출 것 한 줄",
+  "base": "",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "../common-ux/comm-index.md",
+  "orig": true
+}

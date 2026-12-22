@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-142924",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T14:29:24+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Dashboard-all_tobe(완료)",
+  "frame": "TI-ADS",
+  "nodeId": "4906:190",
+  "type": "",
+  "text": "TI-ADS Test Status 「Total Batches 5」 라벨 · 값 나눔",
+  "note": "한 텍스트 「Total Batches 5」 → 라벨 「Total Batches」(Regular) + 값 「5」(Bold)를 가로 자동 레이아웃(간격 4)으로 나눔. 장비 카드 3장 모두\n근거: 언어셋 LID-TMG-023 「Total Batches」, Dashboard (All) 문구 비교 확정(2026-12-11)",
+  "shot": "shots/brex-01_20261211-142924.jpg"
+}

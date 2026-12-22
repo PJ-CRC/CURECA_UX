@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1173",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:28:19+09:00",
+  "from": "2026-12-04T10:27:58+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "연관 항목 찾기: 화면 정의서 (J1173)",
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 5,
+  "cacheWrite": 4945,
+  "cacheRead": 442846,
+  "output": 3253,
+  "total": 451049,
+  "usd": 0.1932,
+  "workMin": 0.3
+}

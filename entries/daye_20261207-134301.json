@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261207-134301",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-07T13:43:01+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX-AI-TEST",
+  "page": "Common UX",
+  "frame": "COMM-5-e",
+  "nodeId": "1407:9058",
+  "type": "",
+  "text": "COMM-5-e Card 조건을 MD에 맞춤",
+  "note": "Type 2 Table Card 조건에 「필요 시 줄을 구분선으로 묶음 지어 나누고, 묶음마다 열 제목 줄을 둠」 더함. Type 3 Header Table Card 조건을 「필요 시 제목 아래 Tag, 줄 오른쪽 Status 아이콘 사용 / Button 없음 (연관 정보를 이어 보려면 Table Card)」로 바꿈 (comm-index.md 2026-12-01 고친 것을 Figma에 반영)",
+  "shot": "shots/daye_20261207-134301.jpg"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "daye_R015",
+  "kind": "request",
+  "reqId": "R015",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-09T10:05:28+09:00",
+  "from": "2026-12-08T11:17:53+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "PCR Plate_tobe(1단계 완료 > 작업대기)",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업 이어서",
+  "models": {
+    "claude-opus-5-5": 545,
+    "<synthetic>": 1
+  },
+  "calls": 546,
+  "input": 1056,
+  "cacheWrite": 2428033,
+  "cacheRead": 103835197,
+  "output": 547595,
+  "total": 106811881,
+  "usd": 51.1474,
+  "status": "완료",
+  "workMin": 80.1,
+  "stats": {
+    "sessions": 8,
+    "sizeCloses": 5,
+    "limits": 1,
+    "errors": 0
+  },
+  "screens": 12,
+  "case": "3"
+}

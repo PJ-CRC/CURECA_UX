@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261203-101315",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T10:13:15+09:00",
+  "from": "2026-12-03T09:34:31+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "이대로 하기",
+  "turns": 3,
+  "models": {
+    "claude-opus-5-5": 14
+  },
+  "calls": 14,
+  "input": 34,
+  "cacheWrite": 12558,
+  "cacheRead": 3665962,
+  "output": 11079,
+  "total": 3689633,
+  "usd": 1.0554
+}

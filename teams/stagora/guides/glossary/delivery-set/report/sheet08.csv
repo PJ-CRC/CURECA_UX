@@ -1,0 +1,12 @@
+Test Insight Report (general tests),,,,,,,,,,,,,,,,
+"Screen ID: LR-PRT-05  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+1,A,Report page 1,Title / label,Test Insight Report,일반 검사 인사이트 리포트,Test-Erkenntnisbericht,,Informe de información de la prueba,,Report di insight del test,,Rapport d'analyse du test,,Relatório de insights do teste,,LR-title-224
+2,A,Report page 1,Text,$Disease$ testing identified $N$ detected analytes.,"$Disease$ 검사 결과, 총 $N$건의 Analyte가 검출되었습니다.",Der $Disease$-Test hat $N$ nachgewiesene Analyten ergeben.,,La prueba de $Disease$ identificó $N$ analitos detectados.,,Il test $Disease$ ha identificato $N$ analiti rilevati.,,Le test $Disease$ a identifié $N$ analytes détectés.,,O teste de $Disease$ identificou $N$ analitos detetados.,,LR-txt-225
+2.1,A,Results sentence when only 1 analyte is detected (singular),Text,$Disease$ testing identified 1 detected analyte.,"$Disease$ 검사 결과, 총 1건의 Analyte가 검출되었습니다.",Der $Disease$-Test hat 1 nachgewiesenen Analyten ergeben.,,La prueba de $Disease$ identificó 1 analito detectado.,,Il test $Disease$ ha identificato 1 analita rilevato.,,Le test $Disease$ a identifié 1 analyte détecté.,,O teste de $Disease$ identificou 1 analito detetado.,,LR-txt-226
+3,A,Report page 1,Text,Parasite,기생충,Parasit,,Parásito,,Parassita,,Parasite,,Parasita,,LR-txt-227
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Report page 1,,,,,,,,,,,,,,,,

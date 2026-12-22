@@ -1,0 +1,36 @@
+{
+  "id": "brex-01_R023",
+  "kind": "request",
+  "reqId": "R023",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-08T18:40:00+09:00",
+  "from": "2026-12-08T18:39:46+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Samples_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "JKSB-R020 / JKSB-R021 / JKSB-R022 작업하지 않은거니, 해당 이력 제거해줘.",
+  "models": {
+    "claude-opus-5-5": 17
+  },
+  "calls": 17,
+  "input": 32,
+  "cacheWrite": 52035,
+  "cacheRead": 992995,
+  "output": 5197,
+  "total": 1050259,
+  "usd": 0.7189,
+  "status": "완료",
+  "workMin": 0.2,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

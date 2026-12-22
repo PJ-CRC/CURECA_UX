@@ -1,0 +1,28 @@
+{
+  "id": "brex-gram-2_R024",
+  "kind": "request",
+  "reqId": "R024",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-03T14:58:36+09:00",
+  "from": "2026-12-03T14:58:12+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Protocol Setting_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "R018 수정할 게.\n이거 Applied된 항목 삭제 가능 여부 확인하지 못했으니, 대기로 남겨줘.",
+  "models": {
+    "claude-opus-5-5": 11
+  },
+  "calls": 11,
+  "input": 23,
+  "cacheWrite": 34087,
+  "cacheRead": 491066,
+  "output": 3584,
+  "total": 528760,
+  "usd": 0.4427
+}

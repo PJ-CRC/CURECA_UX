@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261130-145605",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-30T14:56:05+09:00",
+  "from": "2026-11-30T13:07:32+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "채팅: 1. 바꿔야되는게 맞아 근데 우선 언어셋은 4단계에서 반영되도록 규칙이 추가되었을꺼야 이걸 한번 검토하고 진행하던 하자 2. 그대로 두자 3. ",
+  "turns": 18,
+  "models": {
+    "claude-sonnet-5-5": 126
+  },
+  "calls": 126,
+  "input": 288,
+  "cacheWrite": 377734,
+  "cacheRead": 87432176,
+  "output": 228053,
+  "total": 88038251,
+  "usd": 21.2785
+}

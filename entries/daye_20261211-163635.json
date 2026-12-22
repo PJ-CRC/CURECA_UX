@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-163635",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T16:36:35+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Common UX",
+  "frame": "Card/Table",
+  "nodeId": "574:10871",
+  "type": "",
+  "text": "Common UX Card/Table에 Selected 상태 · Tag 오른쪽",
+  "note": "Card/Table(COMM-5-e Type 2 Table Card)에 State 속성(Default · Selected, Selected는 Card/Header Table과 같은 파란 테두리) 40개 변형 추가, Title Group을 가로로 바꿔 Tag를 제목 오른쪽에 둠. COMM-5-e 프레임 Table Card 조건 글자도 comm-index.md와 같게 맞춤",
+  "shot": ""
+}

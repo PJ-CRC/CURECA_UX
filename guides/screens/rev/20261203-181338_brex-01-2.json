@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-181338_brex-01-2",
+  "by": "Claude",
+  "at": "2026-12-03T18:13:38+09:00",
+  "note": "LI-TSS-PSI-SAM-03-02: 관련 정책에 POL-SMP-011(DWP 배치 규칙) 더함",
+  "base": "asis/material-setup/LI-TSS-PSI-SAM-03-02.md",
+  "pc": "BREX_01",
+  "req": "DWP 배치 규칙을 MS 검체 적재 메뉴와 연계 — 2026-12-03 사용자(서보경) 대화 요청",
+  "jobId": "",
+  "file": "asis/material-setup/LI-TSS-PSI-SAM-03-02.md",
+  "orig": true
+}

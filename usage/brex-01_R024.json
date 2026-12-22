@@ -1,0 +1,37 @@
+{
+  "id": "brex-01_R024",
+  "kind": "request",
+  "reqId": "R024",
+  "reqType": "화면설계 작업 · 1단계 시작",
+  "team": "cureca",
+  "at": "2026-12-08T18:52:27+09:00",
+  "from": "2026-12-08T18:49:48+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "Samples_tobe(완료)",
+  "frame": "LI-SPT-01 Samples",
+  "nodeId": "5505:5720",
+  "text": "화면설계서 작업대기 · Sample Tracking · LI-SPT-01 Samples의 반영 대기 1항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n- LI-SPT-01-R08 [점검 발견] 변경 전: Export Popup 서브 문구 \"Choose where you want to save your file\" (LID-TMG-019, 마침표 없음) → 변경 후: Choose where you want to save your file. (공통 글자 규칙: Popup 서브 문구는 마침표를 찍음. 언어셋 LID-TMG-019는 2026-12-07에 고침) (근거: Common UX 4장 공통 글자 규칙 (원인 LI-TMG-01, 작업 기록 20261201-서보경-test-order))",
+  "models": {
+    "claude-opus-5-5": 21
+  },
+  "calls": 21,
+  "input": 39,
+  "cacheWrite": 150032,
+  "cacheRead": 2291535,
+  "output": 18191,
+  "total": 2459797,
+  "usd": 2.0225,
+  "status": "보류",
+  "workMin": 2.6,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "case": "1"
+}

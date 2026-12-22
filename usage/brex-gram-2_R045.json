@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R045",
+  "kind": "request",
+  "reqId": "R045",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-15T13:27:25+09:00",
+  "from": "2026-12-15T13:26:13+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting_tobe(완료) - 대조완료",
+  "frame": "",
+  "nodeId": "",
+  "text": "L-IOS 수정사항은 없는데 L-IOS UI 링크를 안줘서 그렇나?",
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 27,
+  "cacheWrite": 56299,
+  "cacheRead": 748179,
+  "output": 5594,
+  "total": 810099,
+  "usd": 0.712,
+  "status": "완료",
+  "workMin": 1.2,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

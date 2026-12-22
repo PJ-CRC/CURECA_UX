@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-171204",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T17:12:04+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Test Analytics_tobe(완료)",
+  "frame": "TI-STA-01-01",
+  "nodeId": "6600:5492",
+  "type": "",
+  "text": "SA Test Analytics Date Range · Legend 토글 Outline Container로 통일",
+  "note": "Date Range 토글(Tab/Filled Container) · Legend 토글(Tab/Underline)을 Common UX COMM-5-s Type 3 Tab/Outline Container(M)로 바꿈. 선택 칸 Active, 나머지 Inactive. View(Chart / Table)는 그대로. TI-STA-01 ~ 04 본 화면과 Case 25곳",
+  "shot": ""
+}

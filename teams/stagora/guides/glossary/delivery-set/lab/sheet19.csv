@@ -1,0 +1,11 @@
+Open Source notices (local server),,,,,,,,,,,,,,,,
+"Screen ID: CM-LOG-OS  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+241,A,Open Source page (CM-LOG-OS),Text,Open Source Notices,오픈소스 고지,Open-Source-Hinweise,,Avisos de código abierto,,Note sul software open source,,Mentions relatives aux logiciels open source,,Avisos de código aberto,,Common-txt-625 (shared)
+242,A,Open Source page (CM-LOG-OS),Text,This notice provides copyright and license information for the open-source software used in this software.,본 소프트웨어에 사용된 오픈소스와 관련 저작권 및 라이선스 정보를 안내합니다.,Dieser Hinweis enthält Urheberrechts- und Lizenzinformationen zu der in dieser Software verwendeten Open-Source-Software.,,Este aviso proporciona información sobre derechos de autor y licencias del software de código abierto utilizado en este software.,,Questa informativa fornisce informazioni sul copyright e sulle licenze relative al software open source utilizzato in questo software.,,Cette notice fournit les informations relatives aux droits d’auteur et aux licences des logiciels open source utilisés dans ce logiciel.,,Este aviso fornece informações sobre direitos autorais e licenças do software de código aberto utilizado neste software.,,Common-txt-626 (shared)
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Open Source page (CM-LOG-OS),,,,,,,,,,,,,,,,

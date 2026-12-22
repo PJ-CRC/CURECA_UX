@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1095",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T14:30:39+09:00",
+  "from": "2026-12-03T14:29:05+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "화면 정의서: LI-TSS-PSI (J1095)",
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 25,
+  "cacheWrite": 56652,
+  "cacheRead": 1532300,
+  "output": 8887,
+  "total": 1597864,
+  "usd": 0.9375,
+  "workMin": 1.5
+}

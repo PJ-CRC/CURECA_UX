@@ -1,0 +1,41 @@
+{
+  "id": "daye_R010",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-02T11:19:14+09:00",
+  "createdAt": "2026-12-02T11:18:15+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "R010",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Test Status_tobe(3단계 완료>작업대기)",
+  "pageId": "4379:101133",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "궁금한게 장비 통합상태가 Paused 라는거는 모든 모듈이 Paused 상태일때 아니야?",
+  "note": "꼭 그렇지는 않습니다. **Run 중**에는 Paused인 Module이 1대 이상이고 나머지가 모두 Paused 또는 Ready면 장비 통합 상태가 Paused입니다. **Run 중이 아닐 때**만 모든 Module이 Paused여야 Paused가 됩니다.\n\n**[근거]**\n- POL-EQP-002 규칙 3: 통합 상태가 Running 또는 Partial Running일 때 Paused인 Module이 1대 이상이고 나머지가 모두 Paused 또는 Ready면 Paused로 바뀜\n- POL-EQP-002 규칙 5: Run 중이 아닐 때(예: Ready) 일부 Module만 Paused면 통합 상태는 그대로이고, 모든 Module이 Paused일 때만 Paused\n- `policy/equipment-states.md` 상태 표 Paused 행 · `integrated-state-transitions.csv` 전환 14 · 15(씨젠 상태 정보 261119): 「Paused 모듈 1개 이상 AND 모든 모듈이 Paused 또는 Ready」\n- 참고: Running 또는 Pausing인 Module이 하나라도 남아 있으면 Paused가 아니라 Partial Running입니다(규칙 2)\n\n**[변경 내력]**\n- 2026-11-02에는 씨젠 전환표대로 「모든 Module이 Paused」였고, 2026-11-19 씨젠 상태 정보 261119를 반영하며 지금 조건(Paused 1대 이상 + 나머지 Paused 또는 Ready)으로 바뀌었습니다(DS-0005). 그래서 예전 기준으로 기억하셨을 수 있습니다.\n\n질문에 답만 했고 Figma · 문서는 고치지 않았습니다.\n\n작업 기준: basis 2026-12-02 11:20 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-02T11:19:19+09:00",
+      "text": "R010은 「완료」로 바꿨고, 질문에 답만 했습니다. Figma와 문서는 고치지 않았습니다.\n\n**답: 꼭 그렇지는 않습니다.**\n- **Run 중**(통합 상태가 Running 또는 Partial Running일 때): Paused인 Module이 1대 이상이고 나머지가 모두 Paused 또는 Ready면 장비 통합 상태가 Paused가 됩니다. 근거는 POL-EQP-002 규칙 3과 `integrated-state-transitions.csv` 전환 14 · 15입니다(씨젠 상태 정보 261119).\n- **Run 중이 아닐 때**(예: Ready): 모든 Module이 Paused여야만 Paused가 되고, 일부만 Paused면 통합 상태는 그대로입니다(POL-EQP-002 규칙 5).\n- Running 또는 Pausing인 Module이 하나라도 남아 있으면 Paused가 아니라 Partial Running입니다(규칙 2).\n- 2026-11-02에는 조건이 「모든 Module이 Paused」였습니다. 2026-11-19에 씨젠 상태 정보 261119를 반영하면서 지금 조건으로 바뀌었습니다(DS-0005). 그래서 예전 조건으로 기억하셨을 수 있다고 note에 함께 적었습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "uid": "HVT8-R010",
+  "case": "",
+  "takeover": null
+}

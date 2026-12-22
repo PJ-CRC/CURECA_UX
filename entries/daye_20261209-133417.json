@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261209-133417",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-09T13:34:17+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "COMM-5-g",
+  "nodeId": "1350:8241",
+  "type": "",
+  "text": "COMM-5-g No Data 안내 문구 수정",
+  "note": "No Data 정의에 안내 문구(No results found.)를 적고, 예시의 「안내 문구 노출 영역」을 No results found.로 바꿈. 조건을 「SB별로 다른 안내 문구를 쓰는 경우 그 SB에 작성되어 있음」으로 바꿈 (comm-index.md와 맞춤)",
+  "shot": "shots/daye_20261209-133417.jpg"
+}

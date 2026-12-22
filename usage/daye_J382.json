@@ -1,0 +1,30 @@
+{
+  "id": "daye_J382",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T09:37:01+09:00",
+  "from": "2026-12-11T09:35:34+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "연관 항목 찾기: 기준데이터 (J382)",
+  "models": {
+    "claude-opus-5-5": 15
+  },
+  "calls": 15,
+  "input": 29,
+  "cacheWrite": 77682,
+  "cacheRead": 1064927,
+  "output": 8422,
+  "total": 1151060,
+  "usd": 1.003,
+  "status": "완료",
+  "workMin": 1.4
+}

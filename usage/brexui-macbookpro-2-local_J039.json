@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J039",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T15:15:03+09:00",
+  "from": "2026-12-08T15:14:47+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 13-1. 업데이트 표시 (J039)",
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 6,
+  "cacheWrite": 3237,
+  "cacheRead": 301866,
+  "output": 2268,
+  "total": 307377,
+  "usd": 0.1317,
+  "status": "완료",
+  "workMin": 0.2
+}

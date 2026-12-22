@@ -1,0 +1,155 @@
+---
+cid: TI-STA-04-02
+pair_cid:
+tl_relation: 단독   # 동일 | 권한 차이 | 기능 추가 | 단독
+title: Test Cost - Table
+path: Statistical Analysis > Test Analytics
+type: Tab          # Page | Popup | Tab
+version: 2.0
+date: 2026.06.15
+author: 정다예
+client_mode: []
+user_type: [Service, Admin, User]
+policies: [POL-STA-001, POL-STA-002, POL-STA-003 · DS-0063, POL-STA-004, POL-TST-003, POL-COM-006]
+basis:
+basis_versions:
+source: tobe
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=6059-22591
+---
+# TI-STA-04-02 Test Cost - Table
+
+- T/L 차이: T-IOS 단독 (IA에 L 짝 없음)
+- 호출하는 화면: [TI-STA-04-01] Test Cost - Chart ((5-3) Chart 선택), [TI-STA-01-01] Test Count - Chart · [TI-STA-02-01] Test Ratio - Chart · [TI-STA-03-01] Test TAT - Chart ((5) Key Metrics)
+- 호출되는 곳: [TI-STA-04-01] (6-3) Table 선택
+- 반영 대기 항목: `pending/open.md`에서 이 CID로 찾음
+- 화면 변경 이력: `screen-history.md`의 이 CID 줄
+
+## 디스크립션
+
+**0  Test Analytics _ Test Cost 화면**
+- 정의
+  - 사용자가 조회한 기간 내 검사 항목별 평균 비용의 변동 추이 정보 제공
+  - <span style="color:red">검사 항목에 매핑된 필수 Consumable 또는 Reagent 중 단가(Cost)가 하나라도 설정되지 않은 검사 항목은 Table에서 제외하고, (5-2) Legend의 해당 항목은 비활성으로 노출</span>
+- User Type : Service, Admin, User
+- 정책 참고 : POL-STA-001, POL-STA-004, POL-TST-003
+
+**1  검사 항목별 평균 비용 정보 영역**
+- 아래 참고 화면과 내용 동일
+- 공통 UX 참고 : COMM-5-g
+- 화면 참고 : TI-STA-04-01
+
+**2  검사 비용 추이 통계 영역**
+- 정의
+  - 사용자가 선택한 필터 조건에 따른 검사 비용 추이 통계 영역
+- 동작
+  - 우측 조회 영역 설정 시 즉시 화면에 실시간으로 반영
+  - 조회 기간 열의 개수가 8개 이상일 경우(또는 화면 해상도 대비 테이블 총 너비가 부모 컨테이너를 초과할 경우), 가로 스크롤 생성
+- <span style="color:red">노출</span> 항목
+  - <span style="color:red">~~검사 비용 단위 정보 (Unit : USD)~~</span>
+  - <span style="color:red">검사 비용 단위 정보 (Unit : 통화), Cost Setting에서 고른 통화(KRW, USD, EUR, GBP)를 따름</span>
+  - <span style="color:red">평균 비용 표에는 Total 행을 두지 않음</span>
+- 공통 UX 참고 : COMM-5-g
+- 정책 참고 : POL-STA-003, POL-TST-003
+
+**2-1  Legend 구분 및 날짜 영역**
+- <span style="color:red">노출</span> 항목
+  - 첫 번째 열 헤더 고정
+    - Product
+  - 데이터 열 (타임라인 축)
+    - 사용자가 설정한 조회 기간 일자별/월별 날짜 <span style="color:red">노출</span>
+
+**2-2  검사 항목별 평균 비용 정보 영역**
+- 동작
+  - 필터에서 선택한 검사 항목 노출
+  - <span style="color:red">~~마스터 코드 순서에 따라 위에서 아래로 정렬되어 노출~~</span>
+  - <span style="color:red">Common UX 정렬 규칙을 따르고, 규칙이 없는 항목은 오름차순으로 위에서 아래로 정렬되어 노출</span>
+- <span style="color:red">노출</span> 항목
+  - 각 셀 데이터는 금액 형태로 노출
+    - <span style="color:red">~~(통화 기호 $ 필수 적용 및 소수점 둘째 자리까지 표출)~~</span>
+    - <span style="color:red">고른 통화의 기호 적용, KRW는 소수점 없이, 그 밖의 통화는 소수점 둘째 자리까지 노출</span>
+  - 데이터가 0인 경우에도 생략하지 않고 <span style="color:red">~~$0.00~~</span> <span style="color:red">고른 통화 형식의 0</span> 포맷으로 노출
+  - <span style="color:red">데이터가 없을 경우 '-'로 표기</span>
+  - 단, 필터에서 선택된 검사 항목이 1개 미만일 경우, 안내 문구 노출
+- 정책 참고 : POL-STA-003, POL-STA-004, POL-TST-003
+- 케이스 참고 : TI-STA-01/Case > Case 3
+
+**3  <span style="color:red">차트 타이틀</span>**
+- <span style="color:red">TI-STA-04-01 (1)과 같음</span>
+- 화면 참고 : TI-STA-04-01
+
+**4  <span style="color:red">[Export] 버튼</span>**
+- <span style="color:red">TI-STA-04-01 (5)와 같음</span>
+- <span style="color:red">클릭 시 웹 브라우저 다운로드로 바로 내려받음 (저장 경로를 고르지 않음, 저장 위치는 브라우저 설정을 따름)</span>
+- <span style="color:red">포맷 (Format) : .csv</span>
+- 공통 UX 참고 : COMM-5-c
+- 정책 참고 : POL-STA-003, POL-COM-006
+- 화면 참고 : TI-STA-04-01
+
+**5  <span style="color:red">통계 지표 정보</span>**
+- <span style="color:red">TI-STA-04-01 (6)과 같음</span>
+- 공통 UX 참고 : COMM-5-s
+- 화면 참고 : TI-STA-04-01
+
+**5-1  <span style="color:red">통계 일자 설정 영역 : Date Range</span>**
+- <span style="color:red">TI-STA-04-01 (6-1)과 같음</span>
+- 공통 UX 참고 : COMM-5-d, COMM-5-h
+- 화면 참고 : TI-STA-04-01
+
+**5-2  <span style="color:red">통계 대상(검사 항목) 선택 영역 : Legend</span>**
+- <span style="color:red">TI-STA-04-01 (6-2)와 같음</span>
+- 공통 UX 참고 : COMM-4-a, COMM-5-f, COMM-5-q
+- 화면 참고 : TI-STA-04-01
+
+**5-3  <span style="color:red">차트 형태 선택 영역</span>**
+- <span style="color:red">TI-STA-04-01 (6-3)과 같음</span>
+- 공통 UX 참고 : COMM-5-s
+- 화면 참고 : TI-STA-04-01
+
+## 케이스
+
+없음 (이 화면만의 케이스 없음. (2-2)는 TI-STA-01-01의 `TI-STA-01/Case` Case 3을 가리킴)
+
+## Alert · Confirm · Toast
+
+| 디스크립션 번호 | 종류 (Alert / Confirm / Toast) | 코드 | 언제 | 버튼 동작 |
+| --- | --- | --- | --- | --- |
+| 없음 | | | | |
+
+## 화면 예시 글자
+
+| 디스크립션 번호 | 요소 | 예시 값 | 기준 |
+| --- | --- | --- | --- |
+| - | 화면 제목 | Test Analytics | 기존 원본 그대로 |
+| 3 · 4 | 차트 타이틀 · 버튼 | Test Cost (Average) / Export | 기존 원본 그대로 |
+| 1 | 합계 표 (검사 항목 열 5개) | RP3 · PB · GI-B1 · GI-B2 · Allplex HPV28 / $5.83 · $5.24 · $5.60 · $5.06 · $4.21 | TI-STA-04-01 합계 표와 같음 ((2-2) 14일 값 평균) |
+| 2 | 단위 | (Unit : USD) | 기존 원본 그대로 (통화 USD 기본값, POL-TST-003 규칙 1) |
+| 2-1 | 첫 열 머리 · 날짜 열 14개 | Product / 01-01 ~ 01-14 | 지어 씀: 기본 조회 기간 Daily 전일 기준 최근 14일 (POL-STA-002 규칙 1, C2), 모양은 기존 원본 (asis 3543:413693) |
+| 2-2 | 검사 항목 행 5개 | RP3 $4.80 · $7.40 · $3.20 · $6.40 · $6.60 · $6.90 · $5.50 / PB $4.00 · $6.50 · $5.10 · $4.60 · $5.20 · $4.00 · $7.30 / GI-B1 $5.50 · $5.60 · $5.00 · $7.20 · $8.10 · $5.00 · $2.80 / GI-B2 $5.50 · $5.10 · $7.50 · $3.50 · $6.30 · $3.10 · $4.40 / Allplex HPV28 $7.30 · $2.80 · $2.80 · $4.60 · $3.60 · $4.00 · $4.40 — 01-01 ~ 01-07, 01-08 ~ 01-14는 되풀이 | 기존 원본 (asis 3543:413693 추이 표 7개 열을 01-01 ~ 01-07로) + 지어 씀 (C2). Total 행 없음 (1단계 답 Q26) |
+| 5 | Key Metrics | Test Count / Test Ratio / Test TAT / Test Cost (선택) | 기존 원본 그대로, POL-STA-001 규칙 4 |
+| 5-1 | Date Range | Daily (선택) / Monthly, 2026-01-01 · 2026-01-14 | 지어 씀 (C2) |
+| 5-2 | Legend | Select All (기존 원본 상태 그대로), RP3 · PB · GI-B1 · GI-B2 · Allplex HPV28 (선택) / RP1 · RP2 · GI-V · GI-P · STI-12 (비활성) | TI-STA-04-01 (6-2)와 같음 (1단계 답 Q8) |
+| 5-3 | View | Chart / Table (선택) | 기존 원본 그대로 |
+
+## 화면 표기 글자
+
+| 화면 표기 글자 (영어) | 출처 | Language ID |
+| --- | --- | --- |
+| Test Analytics | 화면 제목 | |
+| Test Cost (Average) | 화면 3 | |
+| Export | 화면 4 | |
+| Unit : USD | 화면 2 | |
+| Product | 화면 2-1 | |
+| Key Metrics | 화면 5 | |
+| Test Count | 화면 5 | |
+| Test Ratio | 화면 5 | |
+| Test TAT | 화면 5 | |
+| Test Cost | 화면 5 | |
+| Filter Options | 화면 5 | |
+| Date Range | 화면 5-1 | |
+| Daily | 화면 5-1 | |
+| Monthly | 화면 5-1 | |
+| Legend | 화면 5-2 | |
+| Select All | 화면 5-2 | |
+| View | 화면 5-3 | |
+| Chart | 화면 5-3 | |
+| Table | 화면 5-3 | |

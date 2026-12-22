@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261209-093723",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-09T09:37:23+09:00",
+  "from": "2026-12-09T09:34:30+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "SA_Test Forecasting_tobe 작업 진행해줘",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 8,
+  "cacheWrite": 151992,
+  "cacheRead": 431053,
+  "output": 1504,
+  "total": 584557,
+  "usd": 1.3323
+}

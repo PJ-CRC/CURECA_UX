@@ -1,0 +1,12 @@
+{
+  "rev": "20261130-190844_brex-01",
+  "by": "Claude",
+  "at": "2026-11-30T19:08:44+09:00",
+  "note": "consumables.csv · pcr-reagents.csv 출처 버전 261130",
+  "base": "glossary.md",
+  "pc": "BREX_01",
+  "req": "씨젠 「CURECA 소모품 및 시약 정보_261130」 새 버전 반영 (2026-11-30 사용자 요청 · 확인)",
+  "jobId": "",
+  "file": "glossary.md",
+  "orig": true
+}

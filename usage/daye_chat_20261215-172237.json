@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261215-172237",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T17:22:37+09:00",
+  "from": "2026-12-15T16:44:54+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "* Run LI-RUN-02-01 `Modified by` (정다예, 표에 넣지 않음): 12-11 대조에서 UX 기준 `Modified By`…",
+  "turns": 4,
+  "models": {
+    "claude-opus-5-5": 34
+  },
+  "calls": 34,
+  "input": 74,
+  "cacheWrite": 302333,
+  "cacheRead": 9023402,
+  "output": 128335,
+  "total": 9454144,
+  "usd": 6.7903
+}

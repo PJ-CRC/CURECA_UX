@@ -1,0 +1,30 @@
+{
+  "id": "desktop-shje23r_chat_20261126-033922",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-11-26T03:39:22+09:00",
+  "from": "2026-11-26T03:27:12+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "응 고쳐줘 그리고 asis 화면 MD 쓸때도 API 거쳤자나 얘는 꼭 안거칠 필요가 있는거야?",
+  "turns": 5,
+  "models": {
+    "claude-sonnet-5-5": 17
+  },
+  "calls": 17,
+  "input": 44,
+  "cacheWrite": 21388,
+  "cacheRead": 2137082,
+  "output": 12462,
+  "total": 2170976,
+  "usd": 0.6377
+}

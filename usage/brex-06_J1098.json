@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1098",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T14:42:06+09:00",
+  "from": "2026-12-03T14:36:10+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "화면 정의서: LI-TSS-PSI-LCR Load Consumables and Reagents into Trolley (J1098)",
+  "models": {
+    "claude-opus-5-5": 24
+  },
+  "calls": 24,
+  "input": 46,
+  "cacheWrite": 162213,
+  "cacheRead": 2617965,
+  "output": 45837,
+  "total": 2826061,
+  "usd": 2.7382,
+  "workMin": 5.9
+}

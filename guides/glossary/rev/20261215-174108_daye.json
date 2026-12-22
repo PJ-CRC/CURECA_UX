@@ -1,0 +1,14 @@
+{
+  "rev": "20261215-174108_daye",
+  "by": "정다예",
+  "at": "2026-12-15T17:41:08+09:00",
+  "note": "T-IOS: SA_Test Analytics Test Cost (TI-STA-04-01 · 04-02) Legend 탭 「Product / Sample Type」 문구 삭제 줄 더함 (2.1 2차 UI에만 있던 탭을 UI에서 지움, DS-0063) · 추가 기록 1줄 (정다예, T 1 · L 0)",
+  "base": "20261215-171250_brex-01",
+  "pc": "DAYE",
+  "req": "TI-STA-04-01 > Test Cost에 Product/Sample Type 삭제했어 언어셋이랑 다봐줘 (기존 UX에는 없었고 UI 쪽에 있었는데 삭제)",
+  "jobId": "",
+  "file": "../devhandoff/개발사전달-표기변경-내역.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261202-200632",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T20:06:32+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "Iconography",
+  "nodeId": "4864:19367",
+  "type": "",
+  "text": "Common UX 아이콘을 Iconography 모음집 원본으로 교체",
+  "note": "Iconography 모음집에서 다른 라이브러리를 가리키던 아이콘을 로컬 컴포넌트로 만듦: Device&Electronic/Airdrop_Solid · Device&Electronic/Airplay_Solid · Finance&Payment/CreditCard_Refresh_Solid(격자 인스턴스도 새 원본으로), Device&Electronic/Microphone_Slash_Solid 안의 원격 microphone-slash-01은 연결을 끊어 원본 안에 둠. Common UX 페이지의 기존 아이콘(P-Components > Group/Icon 31개) 사용 570곳을 같은 이름의 Iconography 원본으로 바꿈(레이어 구조 · 색 같음). Square · Basic · Dropdown · Toast · Info Box · Tab/Filled Container Item · Square Text Badge 등의 아이콘 바꾸기 기본값 · 추천값도 새 원본으로 따라옴. 다른 페이지 352곳과 기존 31개 원본은 그대로.",
+  "shot": "shots/daye_20261202-200632.jpg"
+}

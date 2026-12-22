@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-174840",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T17:48:40+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Quick Start_tobe(완료) - 대조중",
+  "frame": "LI-QUK / LI-QUK_Loading / LI-QUK_1280 / LI-QUK_Loading_1280",
+  "nodeId": "6043:58676",
+  "type": "",
+  "text": "Quick Start UI 문구 맞춤 (UX 기준)",
+  "note": "LI-QUK UI 1920 · 1280 · Loading: 서브 타이틀 끝 마침표, 영역 제목 Check Consumables Stock · Check Reagent Stock · Check Test Protocol · Check Waste Bin/Bottle Title Case, Test Protocol BB 끝 공백 지움",
+  "shot": "shots/daye_20261211-174840.jpg"
+}

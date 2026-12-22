@@ -1,0 +1,42 @@
+{
+  "id": "brex-gram-2_R044",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-15T11:28:21+09:00",
+  "createdAt": "2026-12-15T11:22:30+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "reqId": "R044",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting_tobe(완료) - 대조완료",
+  "pageId": "4397:17867",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "개발사에 넘길 「화면 표기 글자 변경 내역」에 이 창에서 대조 · 확정한 내용을 추가해줘.\n \n파일: .history/guides/devhandoff/개발사전달-표기변경-내역.md\n \n1. 먼저 이 파일을 Read로 읽고, 맨 위 기준(> 줄)과 「팀원 추가하는 법」을 그대로 따라.\n \n2. 이 창에서 확정한 변경 중 아래 기준에 맞는 줄만 골라.\n   - 변경 후 = 이번에 확정한 언어셋 글자\n   - 변경 전 = 개발사가 실제로 개발에 넣었을 글자. 아래 순서로 정해.\n     ① 작업방 2.1 2차 UI 화면에 그 화면 · 케이스가 있으면 UI 글자\n     ② 없으면 2.1 2차 기획 화면에 그려진 글자\n     ③ 거기에도 없으면 2.1 2차 기획 디스크립션에 적힌 글자\n     이번 작업 중 작업방 UI · 기획을 고쳤으면, 고치기 전 글자(Workbench 변경 이력의 note)를 변경 전으로 써.\n   - 2.1 1차 화면은 보지 않아. 2.1 2차가 없는 메뉴만 2.1 1차로 봐.\n \n3. 아래는 넣지 마.\n   - 변경 전 글자가 이미 언어셋과 같은 것. 예: UI가 이미 맞았는데 UX만 달라서 UX를 고친 것.\n     단, UI에 없는 케이스라서 UX 글자가 변경 전이면 UX를 고친 것도 넣어.\n   - 데이터가 표기되는 영역: 상태 값(Not tested 등), 모듈 · 유닛 · 품목 · 장비 이름, 수량 · 시간 · 날짜 값, 이벤트 메시지\n     단, 드롭다운 · 달력처럼 하드코딩되는 고정 선택지는 넣어.\n   - 1920 화면이 맞고 1280 화면만 틀린 것\n   - 글자가 아닌 것(필수 표시 점, 배치), UI 그리기 실수(칸 글자가 서로 바뀐 것 등)\n \n4. T-IOS · L-IOS 표 맨 끝에 같은 칸으로 붙여.\n   - 칸: # · 메뉴명 · IA 화면 이름 · CID · 변경 내역 · 변경 전 · 변경 후 · 비고\n   - # 칸은 「-」로 둬.\n   - IA 화면 이름은 ia/ia-screens.csv와 같게 써. 상세 화면은 「대상 + Details」야.\n   - 변경 내역은 다음 중에서 써: 단어 변경 · 대소문자 변경 · 마침표 변경 · 띄어쓰기 변경 · 오탈자 수정 · 문구 추가 · 문구 삭제. 여러 개면 「 · 」로 이어.\n   - 비고에는 어느 자리인지(항목명 · 버튼 · 안내 문구 등)와 언어셋 ID를 적어.\n   - T와 L에 둘 다 있으면 표마다 따로 한 줄씩 써.\n \n5. 애매해서 판단이 필요한 것만 「확인할 것」에 한 줄로 남겨. 뺀 줄 목록은 만들지 마.\n \n6. 맨 아래 「추가 기록」 표에 한 줄 남겨: 날짜 · 내 이름 · 메뉴 · T 줄 수 · L 줄 수\n \n7. 다른 사람 줄은 고치거나 지우지 마.\n   저장할 때 「파일이 바뀌었다」고 하면 몇 초 뒤 다시 읽고, 내 줄이 없으면 끝에 다시 붙여.\n \n다 하면 추가한 줄을 T · L 표로 보여주고, 뺀 것 중 애매했던 것이 있으면 따로 알려줘.",
+  "note": "Protocol Setting 대조 · 확정 내용(R034 Tobe · UI 대조, R035 화면 수정)에서 기준에 맞는 줄을 개발사 전달 표기 변경 내역에 붙였습니다(T 19줄 · L 0줄).\n\n**[추가한 줄 - T-IOS]** (`devhandoff/개발사전달-표기변경-내역.md`, # 칸 `-`)\n\n| IA 화면 이름 | CID | 변경 내역 | 변경 전 | 변경 후 |\n| --- | --- | --- | --- | --- |\n| Protocol Setting > Pre-Treatment Protocol | TI-STN-03-01 | 대소문자 | Enter protocol Name | Enter protocol name |\n| Pre-Treatment · Extraction Protocol | TI-STN-03-01 · 03-02 | 문구 추가 | (없음) | Modified by (검색 레이블) |\n| Protocol Setting > Extraction Protocol | TI-STN-03-02 | 문구 추가 | Modified by | Enter modified by |\n| Pre-Treatment Protocol Setting · Protocol Details | TI-STN-03-01-02 · V · M | 띄어쓰기 | Raw_stool / eNAT_stool / Fecal_swab | Raw stool / eNAT stool / Fecal swab |\n| Protocol Details | V · M | 대소문자 | Process guide | Process Guide |\n| Protocol Details | V · M | 대소문자 | g force (RCF) | G Force (RCF) |\n| Protocol Details | V · M | 대소문자 | Process setting | Process Setting |\n| Protocol Details | V | 문구 추가 | (없음) | Default / Enhanced |\n| Protocol Details | V | 문구 추가 | Heating Temp. / Incubation Time / Time | Heating Temp. (ºC) / Incubation Time (sec) / Time (sec) |\n| Protocol Details | V | 문구 추가 | ºC | (ºC) |\n| Protocol Details | M | 단어 변경 | Process 3 Trasferisci Soprannatante | Process 3 Transfer Supernatant |\n| Protocol Details | M | 문구 삭제 · 추가 | (sec) / (없음) | sec / (ºC) |\n| Protocol Details | M | 문구 추가 | (없음) | rpm |\n| Extraction Protocol Setting | V · M | 대소문자 | Standby state setting conditions / Operation conditions | Standby State Setting Conditions / Operation Conditions |\n| Extraction Protocol Setting | V · M | 대소문자 | Mixing time(min) 등 3개 | Mixing Time(min) 등 3개 |\n| Extraction Protocol Setting | V · M | 대소문자 | TIP | Tip |\n| Extraction Protocol Setting | V | 단어 변경 | EB (Plate 7) | N/A |\n| Extraction Protocol Setting | M | 단어 변경 | Not use (Plate 7 Action) | Not Used |\n| Extraction Protocol Setting | M | 문구 삭제 | 600(μL) | 600 |\n\n**[추가한 줄 - L-IOS]** 없음 (R034는 T-IOS UI만 대조함)\n\n**[뺀 것]**\n- UI 글자를 고른 줄(Items 표기 · Details · 제목 · Reset · 이름표 · 단위 제거 · Time · N/A 등): 2.1 2차 UI가 이미 확정 글자\n- Modified By → Modified by(C16): UI가 이미 Modified by\n- 예시 값(SG-RESPI 등), 03-02 검색 결과 없음(UX = 언어셋), Alert · Confirm · Toast 번역(R037 ~ R041, 팝업 카탈로그 따로 관리)\n\n**[확인 필요]** (문서 「확인할 것」에 3줄 남김)\n- C1 검체 종류 이름 · Plate 이름(Tip · N/A)을 고정 글자로 보고 넣음 - 품목 이름(데이터)으로 보면 뺄지\n- C2 Plate 5 · View Plate 7 Action이 UI에 For. U/D로 그려져 있어 그리기 실수로 보고 넣지 않음 - For. U/D로 개발됐는지\n- C3 L-IOS: L 화면 UX도 T와 같게 고쳤지만 2.1 2차 L-IOS UI를 대조하지 않아 변경 전을 정할 수 없어 넣지 않음\n- 참고: R034 때 쓴 UI 노드(6035:14309)는 지금 작업방에 없어, R034 비교표(UI 글자)를 변경 전으로 씀\n\n규칙 점검: 문서 맨 위 기준 · 「팀원 추가하는 법」대로 붙임, 다른 사람 줄은 고치지 않음(저장 중 다른 PC 추가 기록 줄과 합쳐짐 - 내 줄 남은 것 확인). Figma는 열림 확인만 함\n작업 기준: basis 2026-12-15 11:30 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-15T11:28:38+09:00",
+      "text": "R044를 「완료」로 닫았습니다. Protocol Setting 대조 · 확정 내용에서 기준에 맞는 줄을 `.history/guides/devhandoff/개발사전달-표기변경-내역.md`에 붙였고, T-IOS 19줄 · L-IOS 0줄입니다. Figma는 고치지 않았고 파일이 열리는지만 확인했습니다.\n\n**어디서 가져왔나**\n- 변경 전은 R034의 Tobe · UI 비교표(48줄)에 적힌 UI 글자입니다. 그때 비교한 UI 노드(6035:14309)는 지금 작업방에 없어서 비교표에 남은 글자를 그대로 썼습니다.\n- 변경 후는 R035의 확정 글자입니다.\n\n**추가한 줄 — T-IOS** (19줄)\n\n| 화면 | CID | 변경 내역 | 변경 전 | 변경 후 |\n| --- | --- | --- | --- | --- |\n| Pre-Treatment Protocol | TI-STN-03-01 | 대소문자 변경 | Enter protocol Name | Enter protocol name |\n| Pre-Treatment · Extraction Protocol | TI-STN-03-01 · 03-02 | 문구 추가 | (없음) | Modified by (검색 레이블) |\n| Extraction Protocol | TI-STN-03-02 | 문구 추가 | Modified by | Enter modified by |\n| Pre-Treatment Protocol Setting · Protocol Details | TI-STN-03-01-02 · V · M | 띄어쓰기 변경 | Raw_stool / eNAT_stool / Fecal_swab | Raw stool / eNAT stool / Fecal swab |\n| Protocol Details | V · M | 대소문자 변경 | Process guide | Process Guide |\n| Protocol Details | V · M | 대소문자 변경 | g force (RCF) | G Force (RCF) |\n| Protocol Details | V · M | 대소문자 변경 | Process setting | Process Setting |\n| Protocol Details | V | 문구 추가 | (없음) | Default / Enhanced |\n| Protocol Details | V | 문구 추가 | Heating Temp. / Incubation Time / Time | Heating Temp. (ºC) / Incubation Time (sec) / Time (sec) |\n| Protocol Details | V | 문구 추가 | ºC | (ºC) |\n| Protocol Details | M | 단어 변경 | Process 3 Trasferisci Soprannatante | Process 3 Transfer Supernatant |\n| Protocol Details | M | 문구 삭제 · 문구 추가 | (sec) / (없음) | sec / (ºC) |\n| Protocol Details | M | 문구 추가 | (없음) | rpm |\n| Extraction Protocol Setting | V · M | 대소문자 변경 | Standby state setting conditions / Operation conditions | Standby State Setting Conditions / Operation Conditions |\n| Extraction Protocol Setting | V · M | 대소문자 변경 | Mixing time(min) / Collect time(sec) / Vapor time(min) | Mixing Time(min) / Collect Time(sec) / Vapor Time(min) |\n| Extraction Protocol Setting | V · M | 대소문자 변경 | TIP | Tip |\n| Extraction Protocol Setting | V | 단어 변경 | EB (Plate 7) | N/A |\n| Extraction Protocol Setting | M | 단어 변경 | Not use (Plate 7 Action) | Not Used |\n| Extraction Protocol Setting | M | 문구 삭제 | 600(μL) | 600 |\n\n**추가한 줄 — L-IOS**: 없습니다.\n\n**뺀 것 중 애매했던 것** (문서 「확인할 것」에 3줄 남겼습니다)\n1. **검체 종류 이름과 Plate 이름(Raw stool · Tip · N/A)은 표에 넣었습니다.** 언어셋과 정책서(POL-TST-007)에 정해진 고정 글자로 봤습니다. 품목 이름 같은 데이터로 보면 이 줄들은 빼야 합니다.\n2. **Plate 5와 View Plate 7의 Action은 넣지 않았습니다.** UI에 `For. U/D`로 그려져 있어 그리기 실수로 봤습니다. 개발이 `For. U/D`로 넣었다면 이 줄도 추가해야 합니다.\n3. **L-IOS는 한 줄도 넣지 않았습니다.** L 화면 UX도 T와 같게 고쳤습니다(범위 뒤 단위 빼기 · Time · N/A · Modified by). 하지만 R034는 T-IOS UI만 비교해서 L-IOS UI 글자를 몰라 변경 전을 정할 수 없었습니다. L UI가 T UI와 같다면 넣을 줄이 없습니다.\n\n**넣지 않은 나머지** (뺀 줄 목록은 문서에 만들지 않았습니다)\n- UI 글자로 확정한 줄과 Modified By → Modified by는 UI가 이미 확정 글자와 같았습니다.\n- 예시 값(SG-RESPI 등)은 데이터라 뺐습니다.\n- Alert · Confirm · Toast 번역(R037 ~ R041)은 팝업 문구를 Alert 카탈로그에서 따로 관리하는 방식에 맞춰 뺐습니다.\n\n저장하는 동안 다른 PC에서 「추가 기록」에 줄 하나가 더해졌습니다. 내 줄이 남아 있는 것과 다른 사람 줄을 건드리지 않은 것을 확인했습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "WBAH-R044",
+  "case": "",
+  "takeover": null
+}

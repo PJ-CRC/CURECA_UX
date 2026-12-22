@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-210550",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T21:05:50+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Statistical Analysis Ⓣ",
+  "frame": "TI-STA-05-01 ~ 06-02 Complete (1920 · 1280)",
+  "nodeId": "13160:126598",
+  "type": "",
+  "text": "파트2 Instrument UI 1920 · 1280 수정",
+  "note": "AI방 UI와 같게: Select all → Select All 27곳, Module · Unit 이름 번호 띄어쓰기 · 슬래시 앞뒤 띄움 71곳 (예: High-throughput Extraction (1) / M9600, CFX96 (1)), 06-02 타이틀 Error Rate Trend(Cumulative) 2곳",
+  "shot": ""
+}

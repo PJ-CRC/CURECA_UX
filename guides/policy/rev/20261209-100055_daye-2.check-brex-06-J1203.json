@@ -1,0 +1,13 @@
+{
+  "jobId": "J1203",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-09T10:23:15+09:00",
+  "status": "닫음",
+  "note": "연관 항목 없음: 6개 정책 모두 걸린 화면(cids) 목록만 늘었고 규칙 문장은 그대로라 고칠 화면 · 문서 · 프로토타입이 없습니다.\n[참고]\n- 비교: POL-SMP-001 · POL-SMP-007 · POL-TST-006 · POL-TST-007(12-08 18:43), POL-SMP-002 · POL-SMP-005(12-09 10:00)는 frontmatter cids 한 줄과 「변경 이력」 한 줄만 더해졌습니다 (.history 깃 기록 94072696b · 151b8158f)\n- 화면 정의서: 더한 CID의 To-Be 화면 MD가 이미 그 정책을 policies · 「정책 참고」로 걸고 있어 cids와 맞습니다 - TI/LI-SPT-01-01(POL-SMP-001), TI/LI-SPT-01-02 · 01-03(POL-SMP-007 · POL-TST-006, 01-03은 POL-TST-007도), TI/LI-SPT-03-01(POL-SMP-002 · POL-SMP-005) (screens/tobe/sample-tracking/)\n- 화면: 작업에 기준 파일(fileKey)이 없고 규칙이 바뀌지 않아 Figma는 읽지 않았습니다\n- 프로토타입: 이 화면들을 쓰는 프로토타입이 없습니다",
+  "scope": "spec",
+  "fileKey": "",
+  "revFrom": "20261125-110901_brex-06-8",
+  "text": "「POL-SMP-001 Sample 상태와 전환」 직접 수정(자동 기록): 걸린 화면(cids)에 TI-SPT-01-01 · LI-SPT-01-01를 더함 (Samples Details · Protocol Info 화면이 이 정책을 보여 줌). 규칙 문장은 그대로. 작업 기록 20261207-정다예-samples 5단계\n「POL-SMP-007 Run 준비와 시작 조건」 직접 수정(자동 기록): 걸린 화면(cids)에 TI-SPT-01-02 · TI-SPT-01-03 · LI-SPT-01-02 · LI-SPT-01-03를 더함 (Samples Details · Protocol Info 화면이 이 정책을 보여 줌). 규칙 문장은 그대로. 작업 기록 20261207-정다예-samples 5단계\n「POL-TST-006 Protocol Setting」 직접 수정(자동 기록): 걸린 화면(cids)에 TI-SPT-01-02 · TI-SPT-01-03 · LI-SPT-01-02 · LI-SPT-01-03를 더함 (Samples Details · Protocol Info 화면이 이 정책을 보여 줌). 규칙 문장은 그대로. 작업 기록 20261207-정다예-samples 5단계\n「POL-TST-007 M9600 Extraction Protocol 설정 제약」 직접 수정(자동 기록): 걸린 화면(cids)에 TI-SPT-01-03 · LI-SPT-01-03를 더함 (Samples Details · Protocol Info 화면이 이 정책을 보여 줌). 규칙 문장은 그대로. 작업 기록 20261207-정다예-samples 5단계\n「POL-SMP-002 검사 시작·종료 시각」 직접 수정(자동 기록): 걸린 화면(cids)에 PCR Plate Details(TI-SPT-03-01 · LI-SPT-03-01)를 더함. 규칙 문장은 그대로\n「POL-SMP-005 Sample 단위와 Product 단위 표기」 직접 수정(자동 기록): 걸린 화면(cids)에 PCR Plate Details(TI-SPT-03-01 · LI-SPT-03-01)를 더함. 규칙 문장은 그대로",
+  "items": []
+}

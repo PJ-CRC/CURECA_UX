@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-095940",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T09:59:40+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Alert / Confirm",
+  "frame": "Confirm",
+  "nodeId": "4180:33206",
+  "type": "",
+  "text": "Confirm_029 · 030 발생 조건을 DS-0012 결정대로 고침",
+  "note": "Alert / Confirm 페이지 Confirm 표: Confirm_029 · 030 Case를 「Assay Pack File Details(TI-STN-08-P)에서 비활성 / 활성 버전을 [Active] / [Inactive]로 바꾸고 [Save]를 선택한 경우 (POL-TST-008 규칙 6)」로 고침(이전: 목록에서 Active 토글을 켠 / 끈 경우). Confirm_029 Note에서 「& Toast」 · 「Master는 Alert_045」를 뺌(DS-0012, 20261126 assay-pack 작업 Q2 · C13). 알럿 카탈로그와 같게 맞춤.",
+  "shot": "shots/daye_20261211-095940.jpg"
+}

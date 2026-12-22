@@ -1,0 +1,14 @@
+{
+  "rev": "20261217-150959_brex-06",
+  "by": "Claude",
+  "reqBy": "최고관리자",
+  "at": "2026-12-17T15:09:59+09:00",
+  "note": "규칙 23 바꿈 (Tub Spare Cap을 Inventory 항목으로), cids 더함 - DS-0014, R036",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "R036",
+  "jobId": "",
+  "file": "lod/POL-LOD-004.md",
+  "orig": true,
+  "work": "작업 기록"
+}

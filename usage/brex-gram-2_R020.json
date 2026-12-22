@@ -1,0 +1,28 @@
+{
+  "id": "brex-gram-2_R020",
+  "kind": "request",
+  "reqId": "R020",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-03T09:35:55+09:00",
+  "from": "2026-12-03T09:35:05+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Protocol Setting_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "Q1~3은 나중에 내가 작성해놓을 게.\n현재 어디까지 진행이 됐는지, 그 전에 보류된 항목이 있는지 확인해주고 말해줘.",
+  "models": {
+    "claude-opus-5-5": 14
+  },
+  "calls": 14,
+  "input": 29,
+  "cacheWrite": 64253,
+  "cacheRead": 816459,
+  "output": 5528,
+  "total": 886269,
+  "usd": 0.788
+}

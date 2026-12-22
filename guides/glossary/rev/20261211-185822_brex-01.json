@@ -1,0 +1,14 @@
+{
+  "rev": "20261211-185822_brex-01",
+  "by": "서보경",
+  "at": "2026-12-11T18:58:22+09:00",
+  "note": "직접 수정(자동 기록): SMTP Setting Tobe · UI 문구 대조 확정 2번 (UI 기준), 사용자 요청 (서보경)",
+  "base": "20261211-143525_brex-01-16",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "../language-set/db/setting-smtp.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

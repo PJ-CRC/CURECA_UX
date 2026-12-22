@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261130-192209",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-11-30T19:22:09+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "Progress Step/Vertical Item",
+  "nodeId": "1289:12272",
+  "type": "",
+  "text": "Progress Step/Vertical Item 대기 색 Gray300으로 맞춤",
+  "note": "- Vertical Item Upcoming(Line On/Off): 연결선 · 번호 원 Gray200 → Gray300 (Horizontal 대기 바와 같게, DY가 바꾼 Horizontal에 맞춤)\n- Common UX 가이드 5-n 그림 다시 받음, 선 색 한 줄 추가",
+  "shot": ""
+}

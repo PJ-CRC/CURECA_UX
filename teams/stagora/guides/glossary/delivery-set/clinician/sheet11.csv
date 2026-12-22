@@ -1,0 +1,35 @@
+Hospital vs Regional Trends - dashboard,,,,,,,,,,,,,,,,
+"Screen ID: CL-TRE  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+161,A,Hospital vs Regional Trends (CL-TRE),Title / label,Trend Insight - My Institution,우리병원 vs 지역트렌드,Mein Krankenhaus - regionale Trends,,Mi hospital - tendencias regionales,,Il mio ospedale - tendenze regionali,,Mon hôpital - tendances régionales,,O meu hospital - tendências regionais,,Common-title-4 (shared)
+162,A,Hospital vs Regional Trends (CL-TRE),Button,Reset My Interests,내 관심사 재설정,Meine Interessen zurücksetzen,,Restablecer mis intereses,,Reimposta i miei interessi,,Réinitialiser mes intérêts,,Redefinir meus interesses,,Common-btn-115 (shared)
+163,A,Hospital vs Regional Trends (CL-TRE),Text,Period,기간,Zeitraum,,Período,,Periodo,,Période,,Período,,Common-txt-69 (shared)
+164,A,Hospital vs Regional Trends (CL-TRE),Button,1 week,1주일,1 Woche,,1 semana,,1 settimana,,1 semaine,,1 semana,,Common-btn-108 (shared)
+165,A,Hospital vs Regional Trends (CL-TRE),Button,1 month,1개월,1 Monat,,1 mes,,1 mese,,1 mois,,1 mês,,Common-btn-107 (shared)
+166,A,Hospital vs Regional Trends (CL-TRE),Button,3 months,3개월,3 Monate,,3 meses,,3 mesi,,3 mois,,3 meses,,Common-btn-110 (shared)
+167,A,Hospital vs Regional Trends (CL-TRE),Button,1 year,1년,1 Jahr,,1 año,,1 anno,,1 an,,1 ano,,Common-btn-109 (shared)
+168,A,Hospital vs Regional Trends (CL-TRE),Text,Location,위치,Standort,,Ubicación,,Posizione,,Emplacement,,Localização,,Common-txt-36 (shared)
+169,A,Hospital vs Regional Trends (CL-TRE),Text,Detection cases,검출 수,Anzahl der Nachweise,,Número de detecciones,,Numero di rilevamenti,,Nombre de détections,,Número de deteções,,Common-txt-28 (shared)
+170,A,Hospital vs Regional Trends (CL-TRE),Text,Total tests,총 검사 수,Anzahl der Tests,,Número de pruebas,,Numero di test,,Nombre de tests,,Número de testes,,Common-txt-48 (shared)
+171,A,Hospital vs Regional Trends (CL-TRE),Text,Single detections,단독 검출 수,Anzahl der Einzelnachweise,,Número de detecciones únicas,,Numero di rilevamenti singoli,,Nombre de détections uniques,,Número de deteções únicas,,Common-txt-98 (shared)
+172,A,Hospital vs Regional Trends (CL-TRE),Text,Multi-detections,동시 검출 수,Anzahl der Koinfektionen,,Número de detecciones simultáneas,,Numero di rilevamenti simultanei,,Nombre de co-détections,,Número de deteções simultâneas,,Common-txt-66 (shared)
+173,A,Hospital vs Regional Trends (CL-TRE),Title / label,Top Detected Analytes,Analyte 검출 순위,Top nachgewiesene Analyten,,Analitos más detectados,,Analiti più rilevati,,Analytes les plus détectés,,Analitos mais detectados,,CL-title-156
+174,A,Hospital vs Regional Trends (CL-TRE),Title / label,Detection Trend,검출 트렌드,Nachweistrend,,Tendencia de detección,,Trend di rilevamento,,Tendance de détection,,Tendência de deteção,,Common-title-9 (shared)
+175,A,Hospital vs Regional Trends (CL-TRE),Text,Analysis by Gender/Age,성별/연령별 분석,Analyse nach Geschlecht/Alter,,Análisis por género/edad,,Analisi per genere/età,,Analyse par sexe/âge,,Análise por gênero/idade,,CL-txt-163
+176,A,Hospital vs Regional Trends (CL-TRE),Text,Untested analytes,비의뢰 analytes,Nicht getestete Analyten,,Analitos no analizados,,Analiti non testati,,Analytes non testés,,Analitos não testados,,CL-txt-138
+177,A,Hospital vs Regional Trends (CL-TRE),Text,Tested analytes,의뢰 analytes,Angeforderte Analyte,,Analitos solicitados,,Analiti richiesti,,Analytes demandés,,Analitos solicitados,,CL-txt-125
+178,A,Hospital vs Regional Trends (CL-TRE),Text,Detection rate,검출률,Nachweisrate,,Tasa de detección,,Tasso di rilevamento,,Taux de détection,,Taxa de deteção,,Common-txt-26 (shared)
+179,A,Hospital vs Regional Trends (CL-TRE),Text,Detection (%),검출률(%),Nachweisrate (%),,Tasa de detección (%),,Tasso di rilevamento (%),,Taux de détection (%),,Taxa de deteção (%),,Common-txt-27 (shared)
+,,,,,,,,,,,,,,,,
+Strings not in the language set,,,,,,,,,,,,,,,,
+"These strings are shown on the screens below but were not found in the language set (candidates for new strings). They have no red number on the images. ""Figma frame ID"" gives the name of the Figma frame that contains the string.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),Figma frame ID
+N23,A,Hospital vs Regional Trends (CL-TRE),Tooltip,"Allplex™ GI-Bacteria (II) includes : STEC, EPEC (eaeA) | ETEC (lt/st) | E. coli O157 | EAEC (aggR) | Hypervirulent Clostridium difficile",,,,,,,,,,,,Hospital vs Regional Trends Dashboard
+N24,A,Hospital vs Regional Trends (CL-TRE),Tooltip,GI-Bacteria(I)+GI-Bacteria(II) Test includes : Allplex™ GI-Virus Assay | Allplex™ GI-Bacteria(I) Assay | Allplex™ GI-Bacteria(II) Assay,,,,,,,,,,,,Hospital vs Regional Trends Dashboard
+N25,A,Hospital vs Regional Trends (CL-TRE),Chart label,Single-detection,,,,,,,,,,,,Hospital vs Regional Trends Dashboard
+N26,A,Hospital vs Regional Trends (CL-TRE),Chart label,Multi,,,,,,,,,,,,Hospital vs Regional Trends Dashboard
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Hospital vs Regional Trends (CL-TRE),,,,,,,,,,,,,,,,

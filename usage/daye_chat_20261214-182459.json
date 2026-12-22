@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261214-182459",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-14T18:24:59+09:00",
+  "from": "2026-12-14T18:23:16+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "우리 대소문자 규칙에 by · of · in · and 같은 전치사 · 접속사를 예외로 둔다. 라는 규칙 추가해줘 작업 규칙에",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 16
+  },
+  "calls": 16,
+  "input": 34,
+  "cacheWrite": 27811,
+  "cacheRead": 5441625,
+  "output": 9140,
+  "total": 5478610,
+  "usd": 1.4937
+}

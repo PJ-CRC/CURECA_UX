@@ -1,0 +1,13 @@
+{
+  "rev": "20261208-143251_anjongbeom-ui-macbookair-2-local-2",
+  "by": "Claude",
+  "reqBy": "안종범",
+  "at": "2026-12-08T14:32:51+09:00",
+  "note": "2. 변경 이력: J275 4-b 갱신 줄 추가",
+  "base": "20261208-132620_brexui-macbookpro-2-local-2",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "req": "4-b. 전달용 언어셋 제작: 아래 규칙 추가해줘.\n- oppacity 0% 처리된 Text는 검출하지 않도록 정책 추가\n- 없는 문장 -> Figma frame id 비고란 추가해서 기록\n- 없는 문장 -> 화면에서 검출된 문구(E, F열)을 빨간색 글씨 + bold 처리\n- 화면에 존재하지만 없는 문장은 시트마다 테이블 하단에 새로 컬럼 따서 정리해줘. (이미지 위)\n- 없는 문장 존재할 때, How to read 시트에 없는 문장 컬럼 및 갯수 표시.",
+  "jobId": "J275",
+  "file": "2. 변경 이력.md",
+  "orig": true
+}

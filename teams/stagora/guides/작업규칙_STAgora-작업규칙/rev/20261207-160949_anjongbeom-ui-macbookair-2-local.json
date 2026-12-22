@@ -1,0 +1,12 @@
+{
+  "rev": "20261207-160949_anjongbeom-ui-macbookair-2-local",
+  "by": "Claude",
+  "at": "2026-12-07T16:09:49+09:00",
+  "note": "4-b-2 준비할 것: Workbench 프로젝트 줄을 「검토할 서비스 페이지를 작업 페이지로 지정한 뒤 요청한다」로 바꿈",
+  "base": "20261207-160717_anjongbeom-ui-macbookair-2-local",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "req": "4-b. 전달용 언어셋 제작: J219 이어서 - Q1: 고치기: 그 줄을 「검토할 서비스 페이지를 작업 페이지로 지정한 뒤 요청한다」로 바꿉니다(이 작업에 「고치기」로 수정 요청).",
+  "jobId": "J220",
+  "file": "4-b. 전달용 언어셋 제작.md",
+  "orig": true
+}

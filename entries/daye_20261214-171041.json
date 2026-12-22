@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-171041",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T17:10:41+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Event_tobe(완료)",
+  "frame": "TI-STA-08-01",
+  "nodeId": "6599:1442",
+  "type": "",
+  "text": "SA Event Date Range · Legend 토글 Outline Container로 통일",
+  "note": "Date Range · Legend 토글을 Square 버튼(이 방)에서 Common UX COMM-5-s Type 3 Tab/Outline Container(M)로 바꿈. 선택 칸 Active, 나머지 Inactive. TI-STA-08-01 · 08-02 본 화면과 Case 17곳",
+  "shot": ""
+}

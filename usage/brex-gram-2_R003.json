@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R003",
+  "kind": "request",
+  "reqId": "R003",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-08T11:22:25+09:00",
+  "from": "2026-12-08T11:21:52+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Policy Setting_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업 WBAH-R025\n이거 보류 항목 답변해서 제출했는데 왜 반영이 안돼?",
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 5,
+  "cacheWrite": 4700,
+  "cacheRead": 248191,
+  "output": 4790,
+  "total": 257686,
+  "usd": 0.1831,
+  "status": "완료",
+  "workMin": 0.5,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

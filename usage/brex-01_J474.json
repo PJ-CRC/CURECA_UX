@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J474",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-16T14:00:23+09:00",
+  "from": "2026-12-16T13:59:23+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "논의 대상: ds-new (J474)",
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 25,
+  "cacheWrite": 59059,
+  "cacheRead": 733229,
+  "output": 6826,
+  "total": 799139,
+  "usd": 0.7557,
+  "status": "완료",
+  "workMin": 0.9
+}

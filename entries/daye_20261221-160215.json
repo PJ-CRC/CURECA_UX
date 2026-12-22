@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-160215",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T16:02:15+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-03-02",
+  "nodeId": "7062:20177",
+  "type": "",
+  "text": "TI-STA-03-02 새 구조 버전 디스크립션 · 화면 맞춤",
+  "note": "화면: Date Range 레이블 숨김(디스크립션 5-1 「레이블 없음」대로). 고친 글은 옛 줄 빨간 취소선, 새 줄 빨간 글.",
+  "shot": "shots/daye_20261221-160215.jpg"
+}

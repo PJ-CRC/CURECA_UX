@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-102848",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T10:28:48+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Profile / Information Ⓛ / Ⓣ",
+  "frame": "TI-INF-03-01",
+  "nodeId": "6071:650739",
+  "type": "",
+  "text": "(되돌림) UI 작업방 Run Report asis 디스크립션 공통 UX 참고 9줄 원래대로 복원",
+  "note": "앞선 기록 「공통 UX 참고 줄 제거」는 잘못 — 지운 9줄은 원래 작업방에 있던 글이라 원래 자리 · 모양(라벨 검정, COMM 번호 파란색)으로 되돌림.\n- TI-INF-03-01: COMM-5-s, COMM-5-f(1/2), COMM-5-d(1/5), COMM-5-m, COMM-4-a, COMM-5-i\n- TI-INF-03-02: COMM-4-a ×2, COMM-4-b\n이번에 Claude가 고친 부분(빨간 글씨)에는 공통 UX 참고 · 정책 참고가 없어 지운 것 없음.",
+  "shot": ""
+}

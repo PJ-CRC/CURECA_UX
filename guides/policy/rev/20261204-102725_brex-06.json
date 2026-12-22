@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-102725_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T10:27:25+09:00",
+  "note": "POL-MAT-007 규칙 1: DS-0041 결정 반영(Select Trolley 목록 = 마지막 Socket 회수 Trolley 반환 전)",
+  "base": "20261203-165150_daye-2",
+  "pc": "BREX_06",
+  "req": "규칙: J1102 이어서 - Q1: 마지막 socket을 회수 trolley에 돌려놓기 전까지 (새 화면 조건)",
+  "jobId": "J1175",
+  "file": "mat/POL-MAT-007.md",
+  "orig": true
+}

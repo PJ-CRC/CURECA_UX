@@ -1,0 +1,30 @@
+{
+  "id": "desktop-shje23r_chat_20261213-122734",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-13T12:27:34+09:00",
+  "from": "2026-12-13T02:09:42+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기존 작업방 디스크립션 검토해줘",
+  "turns": 18,
+  "models": {
+    "claude-opus-5-5": 236
+  },
+  "calls": 236,
+  "input": 516,
+  "cacheWrite": 895313,
+  "cacheRead": 57162556,
+  "output": 226577,
+  "total": 58284962,
+  "usd": 23.1286
+}

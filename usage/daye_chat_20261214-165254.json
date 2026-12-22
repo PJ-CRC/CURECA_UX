@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261214-165254",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-14T16:52:54+09:00",
+  "from": "2026-12-14T15:54:49+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "1~5 : UI 기준 6,7 : UX 기준 8 : UI 기준 9 : UI 기준 10 : 무슨 말인지 더 자세하게 설명해줘",
+  "turns": 10,
+  "models": {
+    "claude-opus-5-5": 97
+  },
+  "calls": 97,
+  "input": 214,
+  "cacheWrite": 453908,
+  "cacheRead": 27190492,
+  "output": 180776,
+  "total": 27825390,
+  "usd": 12.6857
+}

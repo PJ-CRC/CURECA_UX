@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-210932",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T21:09:32+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Test Forecasting_tobe(완료) - 대조중",
+  "frame": "TI-STA-05/Case",
+  "nodeId": "5596:492",
+  "type": "",
+  "text": "SA_Test Forecasting 차트 Tooltip 제목에 (Today) 표기 (UI 기준) — Tobe · 작업방 기획",
+  "note": "- Tobe TI-STA-05/Case 1-1 Tooltip 제목 2곳: 04-10 → 04-10 Tue (Today)\n- 작업방 2.1 2차 기획 TI-STA-05/Case Tooltip 제목 2곳: 04-10 → 04-10 Tue (Today)\n- 화면 MD TI-STA-05: Case 1 「Tooltip 제목 : 날짜, 오늘이면 요일과 (Today)」 줄, 예시 04-10 Tue (Today) · screen-history.md 먼저\n날짜 · 요일은 값, Today는 LID-STA-049.",
+  "shot": ""
+}

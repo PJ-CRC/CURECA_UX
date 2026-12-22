@@ -1,0 +1,13 @@
+{
+  "jobId": "J213",
+  "pc": "BREX_GRAM_2",
+  "by": "하승현",
+  "at": "2026-12-11T13:03:22+09:00",
+  "status": "닫음",
+  "note": "화면 0 · 문서 0 · 프로토타입 0 — J209의 LID-MAS-021 · 024 · 028 영어 · 번역 변경을 다른 문서 · 프로토타입에서 찾았고, 새로 고칠 곳은 없었습니다.\n\n[찾은 것]\n- 없음\n\n[참고]\n- 화면: 이 작업에 기준 파일(fileKey)이 없어 화면 목록은 만들지 않았습니다. 바뀐 화면 02-01 ~ 02-03은 반영 대기 목록에 이미 있습니다(pending/open.md LI-TSS-LTG-02-01-R13 · 02-02-R10 · 02-03-R02, 근거에 J209).\n- 화면 정의서: LI-TSS-LTG-02-01.md 제목 「Scan the IC Tube」는 반영 대기 LI-TSS-LTG-02-01-R12(J198, 화면 이름 Scan the PCR Box)로 이미 잡혀 있어 넣지 않았습니다.\n- 바꾸기 전 글자(Scan the IC Tube · IC Tube barcode in the PCR Box · another IC setup)를 쓰는 다른 UX 문서는 언어셋 history.md(이력)와 sheet07.csv(v0.05 목록 시트 원본)뿐입니다. 언어셋 기준은 language-set/db 파일이라 넣지 않았습니다.\n- 알럿 목록 · 정책서(POL-MAT-*)의 「IC Tube」는 소모품 이름이라 이번 화면 글자 변경과 관계없습니다.\n- 프로토타입 brex-06--p20261201-m01: LTG-02-01 · 02-02 화면(340:47576 · 340:47816)은 Figma 캡처 그림이라 글자를 따로 갖고 있지 않습니다. 반영 대기 줄대로 Figma 화면을 고친 뒤 「지금 반영」(prototype-sync)으로 맞추면 됩니다.",
+  "scope": "spec",
+  "fileKey": "",
+  "revFrom": "20261210-165339_brex-gram-2-2",
+  "text": "「언어셋 이력 · history.md」 J208 Q2 답(번역도 같이 바꿈)대로 뜻이 바뀐 3줄의 영어 · 다섯 언어 번역 · 화면(CID)을 바꿨습니다. J206 ~ J209의 Group PCR Reagent Kit 화면 변경 반영이 모두 끝났습니다.\n\n[고친 것]\n- LID-MAS-021 (STEP 1 이름): Scan the IC Tube → Scan the PCR Box, 화면 02-01 · 02-02 · 02-03 (material-setup.md)\n- LID-MAS-024 (02-02 안내 첫 문장): Scan the IC Tube barcode in the PCR Box. → Scan the reagent tubes barcode in the PCR Box., 화면 02-01 → 02-02 (material-setup.md)\n- LID-MAS-028 (02-03 완료 안내 둘째 문장): … another IC setup, … → If you need to set up another lot grouping, scan the barcode on the new PCR Box., 화면 02-02 → 02-03 (material-setup.md)\n- 다섯 언어(DE · PT · ES · IT · FR): J206 [반영 계획] '영어 변경'의 번역안 그대로, 검증 상태 'AI 번역'\n- 머리말: 'J209' 한 줄 더함. 행 · 사용 · 삭제 수는 그대로(433 · 401 · 32)\n- 항목 이력: '변경' 3줄 (history.md)\n- 반영 대기 3줄(LTG-02-01-R13 · 02-02-R10 · 02-03-R02)의 'J207 Q2 답 뒤 반영'을 'J209에서 영어 · 번역 변경'으로 바꾸고 근거에 J209를 더함 (pending/open.md)\n\n[참고]\n- 세 글자 모두 다른 메뉴 · 공통(common.md)에 같은 글자가 없어 ID는 그대로 두고 줄을 고쳤습니다.\n- 연관 항목 찾기는 J205 답대로 다음 주에 눌러 주시면 됩니다.",
+  "items": []
+}

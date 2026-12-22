@@ -1,0 +1,13 @@
+{
+  "rev": "20261117-155158_brex-06-2",
+  "by": "최고관리자",
+  "at": "2026-11-17T15:51:58+09:00",
+  "note": "직접 수정(자동 기록): 규칙 6: L-IOS에서 설정을 바꾸는 모드를 Main Mode만 → 모든 L-IOS Client Mode로 (L-IOS Client 시스템별 기능 분류의 System Setting이 All 한 행, 세 모드 O). 용어 · 데이터 경로 바꿈",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "acc/POL-ACC-008.md",
+  "orig": true,
+  "auto": true
+}

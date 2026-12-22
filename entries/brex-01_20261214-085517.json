@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-085517",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T08:55:17+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Setting  Ⓛ / Ⓣ ",
+  "frame": "TI-STN-06",
+  "nodeId": "502:45075",
+  "type": "",
+  "text": "UI 작업방 asis 기획 화면 디스크립션 Ver → 2.1.21 (디스크립션을 고친 CID만)",
+  "note": "- Setting 페이지: TI · LI-STN-02 (2.1.17), TI-STN-04-01-T (2.1.01), TI-STN-04-02-T (2.1.12), TI-STN-06 (2.1.11)\n- Profile / Information 페이지: TI-INF · TI-INF-01-P · TI-INF-02-P · LI-INF-01-P · LI-INF-02-P (2.0), LI-INF (1.0), TI-INF-03-01 · 03-02 (2.1.14)\n모두 → 2.1.21.",
+  "shot": ""
+}

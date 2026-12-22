@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261202-132330",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T13:23:30+09:00",
+  "from": "2026-12-02T13:20:56+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "그렇게 넣어줘. 지금 필요할 거 같아",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 28,
+  "cacheWrite": 26246,
+  "cacheRead": 8581093,
+  "output": 16910,
+  "total": 8624277,
+  "usd": 2.2645
+}

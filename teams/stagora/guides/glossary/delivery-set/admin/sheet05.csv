@@ -1,0 +1,142 @@
+Labs – Hospitals tab,,,,,,,,,,,,,,,,
+"Screen ID: AD-LAB-03-T, AD-LAB-03-01-P, AD-LAB-03-02-P  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+104,A,Hospitals tab,Title / label,Hospitals,병원 관리,,,,,,,,,,,Admin-title-144
+105,A,Hospitals tab,Title / label,Users,사용자 관리,,,,,,,,,,,Admin-title-145
+106,A,Hospitals tab,Title / label,Invitation,초대 관리,,,,,,,,,,,Admin-title-146
+107,A,Hospitals tab,Title / label,Relationship Managers,검사실 담당자 관리,,,,,,,,,,,Admin-title-147
+108,A,Hospitals tab,Text,Data provide,데이터 제공 동의,,,,,,,,,,,Admin-txt-149
+109,A,Hospitals tab,Text,Hospital name,병원명,,,,,,,,,,,Admin-txt-558
+110,A,Hospitals tab,Text,Please enter hospital name,병원명을 입력해주세요,,,,,,,,,,,Admin-txt-151
+111,A,Hospitals tab,Title / label,Lab,Lab,,,,,,,,,,,Admin-title-152
+112,A,Hospitals tab,Text,Medical no.,병원번호,,,,,,,,,,,Admin-txt-1238
+112.1,A,Edit Hospital pop-up: message when the medical no. (9) already exists on save,Text,Medical number already exists.,이미 존재하는 병원번호입니다.,,,,,,,,,,,Admin-txt-1247
+113,A,Hospitals tab,Title / label,Reg. Date,등록일,,,,,,,,,,,Admin-title-159
+114,A,Hospitals tab,Text,Registered,등록완료,,,,,,,,,,,Admin-txt-515
+115,A,Hospitals tab,Title / label,No,No,,,,,,,,,,,Admin-title-82
+116,A,Hospitals tab,Text,Not Registered,미등록,,,,,,,,,,,Admin-txt-1240
+117,A,Hospitals tab,Text,Yes,예,,,,,,,,,,,Admin-txt-662
+118,A,Hospitals tab,Title / label,Quarantined Data,격리 데이터,,,,,,,,,,,Admin-title-1179
+119,A,Hospitals tab,Text,"For privacy, the medical no. is stored in a protected form and cannot be displayed.",개인정보 보호를 위해 병원번호는 표시되지 않습니다.,,,,,,,,,,,Admin-txt-1239
+120,A,Hospitals tab,Button,Delete,삭제,Löschen,,Eliminar,,Elimina,,Supprimer,,Excluir,,Common-btn-257 (shared)
+121,B,Edit Hospital pop-up,Title / label,Edit Hospital,병원 수정,,,,,,,,,,,Admin-title-935
+122,B,Edit Hospital pop-up,Text,Reason for Deactivation,비활성화 사유,Grund für die Deaktivierung,,Motivo de la desactivación,,Motivo della disattivazione,,Motif de la désactivation,,Motivo da desativação,,Common-txt-289 (shared)
+123,B,Edit Hospital pop-up,Text,Please select reason,사유를 선택해주세요,,,,,,,,,,,Admin-txt-729
+124,B,Edit Hospital pop-up,Text,Enter manually,직접 입력,,,,,,,,,,,Admin-txt-163
+125,B,Edit Hospital pop-up,Text,Please enter the reason for deactivation,비활성화 사유를 직접 입력해주세요,,,,,,,,,,,Admin-txt-164
+126,B,Edit Hospital pop-up,Title / label,Deactivate Hospital,병원 비활성화,Krankenhaus deaktivieren,,Desactivar hospital,,Disattiva ospedale,,Désactiver l'hôpital,,Desativar hospital,,Common-title-292 (shared)
+127,B,Edit Hospital pop-up,Message,"Are you sure you want to deactivate this hospital?
+Clinicians affiliated with this hospital will also be deactivated.",선택한 병원을 비활성화하시겠습니까?,"Sind Sie sicher, dass Sie dieses Krankenhaus deaktivieren möchten?
+Die diesem Krankenhaus zugeordneten Kliniker werden ebenfalls deaktiviert.",,"¿Está seguro de que desea desactivar este hospital?
+Los clínicos afiliados a este hospital también serán desactivados.",,"Sei sicuro di voler disattivare questo ospedale?
+Anche i clinici affiliati a questo ospedale saranno disattivati.",,"Voulez-vous vraiment désactiver cet hôpital ?
+Les cliniciens affiliés à cet hôpital seront également désactivés.",,"Tem certeza de que deseja desativar este hospital?
+Os médicos afiliados a este hospital também serão desativados.",,Common-alt-txt-293 (shared)
+128,C,Add Hospitals pop-up,Title / label,Add Hospital,병원 추가,,,,,,,,,,,Admin-title-924
+129,C,Add Hospitals pop-up,Text,"Please enter hopsital, address",병원명 또는 주소를 입력해주세요,,,,,,,,,,,Admin-txt-934
+130,C,Add Hospitals pop-up,Button,Apply,적용,Anwenden,,Aplicar,,Applica,,Appliquer,,Aplicar,,Common-btn-118 (shared)
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Hospitals tab,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Edit Hospital pop-up,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image C – Add Hospitals pop-up,,,,,,,,,,,,,,,,

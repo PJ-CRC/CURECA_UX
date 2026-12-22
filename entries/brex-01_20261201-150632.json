@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261201-150632",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-01T15:06:32+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Event History_tobe(완료)",
+  "frame": "TI-EVT-01-P",
+  "nodeId": "3756:1924",
+  "type": "",
+  "text": "Event History_tobe 원본 없는 예전 컴포넌트 다시 그림",
+  "note": "이 파일에 원본이 없던 예전 컴포넌트 82개를 규칙대로 다시 그림(모양 유지).\n- 상세(TI/LI-EVT-01-P · Case): ⛔️ Item_Basic Data Table 47칸 → Table/Header Cell(항목명, 너비 192) · Table/Cell(값), 행 높이 원래대로. Divider Line(Black) 17개 → Common UX Divider(Horizontal)\n- Notes 입력칸 4개: 다른 파일 라이브러리 Basic 세트에서 새로 만듦(같은 State · 글 · 크기)\n- Event Message 팝업(TI/LI-EVT-02-P): Popup/Resource · Popup Middle Text는 프레임으로 직접 그림, Icon/Popup Status → Common UX Status=Error, 숨은 예전 버튼 정리, [Close]·[View Details] Square XL → L(Popup 규칙)\n- 남은 사본 연결: Notes(Basic, 다른 파일 라이브러리)만",
+  "shot": "shots/brex-01_20261201-150632.jpg"
+}

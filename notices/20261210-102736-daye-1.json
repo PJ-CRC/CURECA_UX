@@ -1,0 +1,12 @@
+{
+  "id": "20261210-102736-daye-1",
+  "at": "2026-12-10T10:27:36+09:00",
+  "to": "*",
+  "team": "cureca",
+  "kind": "conflict",
+  "title": "문서가 다른 PC와 동시에 고쳐졌습니다 (1개)",
+  "body": "- guides/discussions/list.md: DAYE에서 고친 내용으로 맞춤 · 진 쪽 내용: .history/conflicts/kept/20261210-102734_daye/guides/discussions/list.md\n\n두 PC가 거의 같은 때 같은 파일을 고쳐 한쪽 내용만 남았습니다. 진 쪽 내용을 열어 보고 빠진 것이 있으면 다시 넣어 주세요.",
+  "link": "Work.html?tab=decisions",
+  "from": "DAYE",
+  "key": "conflict:20261210-102734_daye:cureca"
+}

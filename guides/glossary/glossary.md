@@ -5,19 +5,19 @@
 | 파일 | 내용 |
 | --- | --- |
 | [terms.csv](terms.csv) | 용어 |
-| [status-values.csv](status-values.csv) | 상태값. 분류 칸으로 Hardware Status(장비 자체의 상태)와 System Status(소프트웨어가 관리하는 상태)를 나눔. 구동 상태값 3단계 (장비 통합 상태 / 장비 모듈 상태 / 검사 장치 상태)와 Unit Type별 상태값 (도어 잠금, 도어 열림, 저장 장치 도킹, 폐기함/폐액통, 연결 상태, Storage Type), Sample·Plate·검사 배치 상태, 시약 만료, 재고, 이벤트 상태·등급·종류 |
+| [status-values.csv](status-values.csv) | 상태값. 분류 칸으로 Hardware Status(장비 자체의 상태)와 System Status(소프트웨어가 관리하는 상태)를 나눔. 구동 상태값 3단계 (장비 통합 상태 / 장비 모듈 상태 / 검사 장치 상태)와 Unit Type별 상태값 (도어 잠금, 도어 열림, 저장 장치 도킹, Waste Bin/Bottle, 연결 상태, Storage Type), Sample·Plate·검사 배치 상태, 시약 만료, 재고, 이벤트 상태·등급·종류. "컴포넌트" · "Color" 칸은 화면에 그릴 Common UX 상태 컴포넌트와 그 Variant의 색(UX-AI-TEST P-Components (PC) `1801:15821` Group/Status · Badge, `-`면 상태 컴포넌트 없음) |
 | [test-items.csv](test-items.csv) | 검사 항목 30개 (UI 표기, 코드, 시약 제품, 검사군, Target Masking, 추출 장치 사용 가능 여부) |
 | [sample-types.csv](sample-types.csv) | 검체 타입 14개와 검사군별 사용 가능 여부 |
 | [modules.csv](modules.csv) | Module 8종 (코드명, 영문·한글 UI 표기, 검사 단계) |
 | [module-units.csv](module-units.csv) | Module별 Unit 52개 (코드명, 영문·한글 UI 표기, Unit Type, 수량) |
 | [test-stages.csv](test-stages.csv) | 검사 단계 5개와 담당 Module |
-| [consumables.csv](consumables.csv) | Consumable 9개와 Reagent(전처리 6개, 추출 2개 제품의 구성품 14개)의 코드명, UI 표기, 저장 위치, 수량 단위, 장착 형태, 최대 사용 횟수, 품목 그룹, Barcode (씨젠 소모품·시약 261102) |
-| [pcr-reagents.csv](pcr-reagents.csv) | PCR Reagent 30개 제품의 구성품 173개 (구성품 이름, 저장 위치, 수량 단위, 최대 사용 횟수, Barcode, rxns 코드) (씨젠 소모품·시약 261102) |
+| [consumables.csv](consumables.csv) | Consumable 9개와 Reagent(전처리 6개, 추출 2개 제품의 구성품 14개)의 코드명, UI 표기, 저장 위치, 수량 단위, 장착 형태, 최대 사용 횟수, 품목 그룹, Barcode (씨젠 소모품·시약 261130) |
+| [pcr-reagents.csv](pcr-reagents.csv) | PCR Reagent 30개 제품의 구성품 173개 (구성품 이름, 저장 위치, 수량 단위, 최대 사용 횟수, Barcode, rxns 코드) (씨젠 소모품·시약 261130) |
 | [review-v0.md](review-v0.md) | v0 검토표와 결정 근거 |
 
 **품목 표의 용도 (2026-11-03):** `consumables.csv`의 Consumable 행은 Consumable의 기준입니다. Reagent(전처리·추출·PCR)는 실제로 Assay Pack(POL-TST-008, `reference/customer/assay-pack/`)이 정한 구조와 값으로 Instrument에 들어옵니다. 그래서 Reagent 행은 기준으로 쓰지 않고 두 가지로만 씁니다: (1) Assay Pack으로 들어온 Reagent 정보를 검증하는 자료, (2) 화면설계에 넣는 실제 데이터(구성품 이름, 수량 단위, 저장 위치, Barcode 등)
 
-각 표의 출처는 근거 칸에 적습니다. 씨젠 원본에서 온 내용은 `씨젠 <문서 약칭> <버전> > <시트>` 형식으로 인용합니다(`reference/customer/README.md`).
+각 표의 출처는 근거 칸에 적습니다. 씨젠 원본에서 온 내용은 `씨젠 <문서 약칭> <버전> > <시트>` 형식으로 인용합니다(`reference/customer/README.md`). Module · Unit · 상태값 · 검사 단계 표의 한글 UI 표기는 씨젠 상태 정보 260921 · 261021에 있던 값입니다. 261119부터 씨젠 문서에 한글 칸이 없어, 새로 생긴 Unit의 한글 칸은 비워 둡니다.
 
 용어집의 표준어 중 화면 라벨로 쓰이는 것은 언어셋(`language-set/`)의 문구와 연결합니다. 연결 방식은 다국어 작업 때 정합니다.
 
@@ -45,7 +45,7 @@
 
 | 규칙 | 예 | 근거 |
 | --- | --- | --- |
-| 이름과 번호(인덱스) 사이는 띄어 씁니다 | PCR Setup (1), Sample Preparation (1), Prep Consumable Storage (1), CFX96 (1) | 2026-10-30 결정 |
+| 이름과 번호(인덱스) 사이는 띄어 씁니다 | PCR Setup (1), Sample Pre-treatment (1), Consumable Storage (1), CFX96 (1) | 2026-10-30 결정 |
 | 검사 항목명은 UI 표기 목록을 따릅니다. 씨젠 원본 UI 표기와 다르면 사용자 제공 목록이 우선 | GI-B1, GI-H1, Allplex HPV HR, Anyplex II HPV HR | [test-items.csv](test-items.csv), 2026-10-30·11-02 결정 |
 | 버튼·라벨 대소문자 | (주간 미팅에서 결정) | 협의 대기 PD-0001 |
 | Consumable 수량: `{수량} ea ({n} {단위})`. 낱개 입고는 `{수량} ea` | 96 ea (1 rack), 480 ea (5 racks), 3 ea | Common UX COMM-4-b |

@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261209-142411",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-09T14:24:11+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "COMM-5-g",
+  "nodeId": "1350:8241",
+  "type": "",
+  "text": "COMM-5-g No Data 문구 No data available.",
+  "note": "Case 1 No Data 정의 · 예시 문구 No item found. → No data available. (comm-index.md, 언어셋 LID-COM-MSG-001과 맞춤)",
+  "shot": "shots/daye_20261209-142411.jpg"
+}

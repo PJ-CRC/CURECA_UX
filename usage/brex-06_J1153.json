@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1153",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:18:38+09:00",
+  "from": "2026-12-04T10:18:21+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: ../alert/alert-catalog-ms.csv (J1153)",
+  "models": {
+    "claude-opus-5-5": 2
+  },
+  "calls": 2,
+  "input": 4,
+  "cacheWrite": 2139,
+  "cacheRead": 142068,
+  "output": 1373,
+  "total": 145584,
+  "usd": 0.073,
+  "workMin": 0.2
+}

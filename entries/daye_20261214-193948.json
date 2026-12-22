@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-193948",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T19:39:48+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Instrument_tobe(완료) - 대조중",
+  "frame": "Description",
+  "nodeId": "6497:197016",
+  "type": "",
+  "text": "SA Instrument UI Description CFX96 띄어쓰기",
+  "note": "최종 검토에서 찾은 UI Description(Universal PCR 하위 드롭다운 케이스)의 CFX96(1) ~ CFX96(4)를 CFX96 (1) ~ CFX96 (4)로 고침(7곳, Module명 띄어쓰기 UX 기준). MD · UX · 언어셋은 그대로",
+  "shot": "shots/daye_20261214-193948.jpg"
+}

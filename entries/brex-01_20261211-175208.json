@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261211-175208",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T17:52:08+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Setting  Ⓛ / Ⓣ ",
+  "frame": "LI-STN-02 Complete",
+  "nodeId": "13505:230169",
+  "type": "",
+  "text": "System Setting UI 화면 문구를 Tobe · 언어셋에 맞춤",
+  "note": "UI 작업방 System 영역(2.1 2차) UI 화면 16개 + Description 2개\n- 60 minutes → 60 min (LID-STN-173), 드롭다운 예시 5 · 10 · 15 · 20 min\n- Automatically locks the system … → *Automatically logs out after a period of inactivity. (LID-STN-174)\n- Languge → Language (LID-STN-170)\n- 안내문 「* 」 띄어쓰기 없앰 (LID-STN-177 · 187) — 1920 화면 16곳은 UI팀이 UI 표기로 되돌림\n달력 요일 Thr는 UI팀이 고치기로 함.",
+  "shot": ""
+}

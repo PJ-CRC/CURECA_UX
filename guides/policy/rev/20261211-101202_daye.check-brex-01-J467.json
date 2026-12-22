@@ -1,0 +1,42 @@
+{
+  "jobId": "J467",
+  "pc": "BREX_01",
+  "by": "서보경",
+  "at": "2026-12-11T11:25:41+09:00",
+  "status": "완료",
+  "note": "POL-MAT-009 수정(규칙 4 · 5 · 9)과 연관된 문서 항목 4개를 찾았습니다(화면 0 · 문서 4 · 프로토타입 0).\n\n[바뀐 규칙]\n- 규칙 4: Lot을 구성한 PCR box를 다시 스캔하면 MS_Confirm_030으로 다시 구성할지 물음([OK]면 기존 Lot을 풀고 스캔 가이드로, [Done]에서 반영)\n- 규칙 5: IC Tube 없는 PCR box의 MS_Alert_006을 뺌(Lot 없이 Load PCR Reagents에서 바로 적재는 그대로)\n- 규칙 9(새): [Reset] → MS_Confirm_029 → [Reset]이면 모두 제거 예정 기록 + MS_Alert_035, 반영은 [Done]\n- alerts: MS_Alert_006 빼고 035 · MS_Confirm_029 · 030 더함\n\n[찾은 곳]\n- 기준데이터 alert-catalog.md 7절: 「POL-MAT-009가 아직 MS_Alert_006을 가리킴」 메모가 이제 맞지 않음\n- 기준데이터 alert-catalog-ms.csv: MS_Confirm_030 사용 화면에 LTG-02-03이 빠짐\n- 화면 정의서 LI-TSS-LTG-02-02 · LTG-01-01: 「호출하는 화면」에 MS_Alert_035가 없음(02-02는 MS_ 접두사도 빠짐)\n\n[참고]\n- 작업 기준 파일(fileKey)이 없어 Figma 화면은 찾지 않았습니다.\n- 화면 MD LTG-02-01 · 02-02는 MS_Alert_006을 이미 취소선으로 두었고, POL-MAT-008 규칙 4(IC 없는 PCR box는 Lot 없이 적재)는 새 규칙 5와 맞습니다.\n- 반영 대기 LI-TSS-LTG-02-01-R08(근거 MS_Alert_006 부제)은 Alert가 삭제되어 근거만 POL-MAT-009 규칙 5로 바꾸면 됩니다 - 화면설계 흐름에서 정리 (pending/open.md)\n- 프로토타입(assay-pack)은 Group Lots 화면을 쓰지 않습니다.",
+  "scope": "spec",
+  "fileKey": "",
+  "revFrom": "20261120-154856_brex-06-8",
+  "text": "「POL-MAT-009 Group Lots (Lot 구성)」 직접 수정(자동 기록): 규칙 4 · 5를 고치고 규칙 9를 더함: Figma MS 섹션 변경(MS_Alert_006 삭제, MS_Confirm_029 · 030 · MS_Alert_035 추가)에 맞춤 (정다예 요청)",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "7. MS 카탈로그 (2026-12-03 다시 정리)",
+      "change": "alert-catalog.md 「2026-12-11 Figma 다시 대조」 끝 줄 「POL-MAT-009 규칙 5와 alerts는 아직 MS_Alert_006을 가리킵니다.」는 이번 정책 수정으로 풀렸으니 지우거나 「2026-12-11 POL-MAT-009에 반영함」으로 바꿉니다."
+    },
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "alert-catalog-ms.csv",
+      "change": "MS_Confirm_030의 사용 화면이 「LTG-02-01」뿐인데, 화면 MD LI-TSS-LTG-02-03(1. PCR Box 오류 Case 2)도 MS_Confirm_030을 부릅니다. 사용 화면에 LTG-02-03을 더할지 확인해 맞춥니다(정책 규칙 4 괄호의 화면도 함께)."
+    },
+    {
+      "type": "doc",
+      "doc": "screens",
+      "docTitle": "화면 정의서",
+      "section": "LI-TSS-LTG-02-02 Scan the reagents",
+      "change": "규칙 9에 따라 [Reset] → MS_Confirm_029 → [Reset]이면 MS_Alert_035(Reset 완료)가 이어지니, 「호출하는 화면」의 「Confirm_029 (Reset)」을 「MS_Confirm_029 (Reset), MS_Alert_035 (Reset 완료)」로 맞춥니다(디스크립션 원문은 그대로)."
+    },
+    {
+      "type": "doc",
+      "doc": "screens",
+      "docTitle": "화면 정의서",
+      "section": "LI-TSS-LTG-01-01 Scan for Lot grouping",
+      "change": "규칙 9에 따라 「호출하는 화면」에 MS_Alert_035 (Reset 완료, MS_Confirm_029 [Reset] 뒤)를 더합니다(디스크립션 원문은 그대로)."
+    }
+  ]
+}

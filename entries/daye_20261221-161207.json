@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261221-161207",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-21T16:12:07+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SA_Test Analytics_tobe(완료) - 대조완료",
+  "frame": "TI-STA-04/Case",
+  "nodeId": "7052:17773",
+  "type": "",
+  "text": "TI-STA-04/Case 새 구조 버전 화면 조각 맞춤",
+  "note": "Case 1 화면 조각을 04-01에 맞춤: 단가 없는 Legend 항목 RP1 · RP2 · GI-V · GI-P · STI-12 체크박스를 Disabled로.",
+  "shot": ""
+}

@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J038",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-08T15:15:24+09:00",
+  "from": "2026-12-08T15:14:58+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 15. Claude에게 맡길 때 (J038)",
+  "models": {
+    "claude-opus-5-5": 2
+  },
+  "calls": 2,
+  "input": 4,
+  "cacheWrite": 2874,
+  "cacheRead": 206007,
+  "output": 2914,
+  "total": 211799,
+  "usd": 0.1225,
+  "status": "완료",
+  "workMin": 0.4
+}

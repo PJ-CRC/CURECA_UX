@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261211-175605",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T17:56:05+09:00",
+  "from": "2026-12-11T16:10:52+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "1번 : 숫자 1 ~ 5는 UI, Check Samples · Check Consumables · Check Reagents · Check Wa…",
+  "turns": 45,
+  "models": {
+    "claude-opus-5-5": 224
+  },
+  "calls": 224,
+  "input": 536,
+  "cacheWrite": 528740,
+  "cacheRead": 56042705,
+  "output": 195950,
+  "total": 56767931,
+  "usd": 19.3596
+}

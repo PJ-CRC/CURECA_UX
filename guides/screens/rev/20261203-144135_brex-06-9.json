@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-144135_brex-06-9",
+  "by": "Claude",
+  "at": "2026-12-03T14:41:35+09:00",
+  "note": "LI-TSS-PSI-LCR-02-03: #. Confirm the trolley(MS_Toast_008 · 스캔 가능 항목 MS_Alert_001) 추가, 1에 「빈 trolley or 소모품/시약 적재 trolley」, 「OK 선택 시」 줄 빠짐",
+  "base": "LI-TSS-PSI-LCR-02-03.md",
+  "pc": "BREX_06",
+  "req": "LI-TSS-PSI-LCR-02-03: 이 페이지 기준으로 해당되는 화면 정의서들 전부 수정해줘(AS IS만 해당)\n(화면 정의서만!)\n\n그리고 어떻게 수정했는지 정리해서 알려주고\n(Figma: MS_Prepare Carrier(Load consumables and reagents into trolley) 페이지 365:258188)",
+  "jobId": "J1098",
+  "file": "asis/material-setup/LI-TSS-PSI-LCR-02-03.md",
+  "orig": true
+}

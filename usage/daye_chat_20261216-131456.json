@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261216-131456",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-16T13:14:56+09:00",
+  "from": "2026-12-16T13:11:37+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "tobe 페이지 (외부 인스턴스 합계 약 26,500개) > 이런일이 발생한 이유가 뭐야? 케이스를 그릴때 기존 케이스를 그대로 복사하는 규칙으…",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 8
+  },
+  "calls": 8,
+  "input": 18,
+  "cacheWrite": 227881,
+  "cacheRead": 1908323,
+  "output": 10261,
+  "total": 2146483,
+  "usd": 2.41
+}

@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_chat_20261221-154607",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-21T15:46:07+09:00",
+  "from": "2026-12-21T15:27:35+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "<local-command-stdout>Compacted </local-command-stdout>",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 76
+  },
+  "calls": 76,
+  "input": 174,
+  "cacheWrite": 362517,
+  "cacheRead": 21175946,
+  "output": 32056,
+  "total": 21570693,
+  "usd": 7.7771
+}

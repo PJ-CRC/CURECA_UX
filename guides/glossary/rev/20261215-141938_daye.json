@@ -1,0 +1,14 @@
+{
+  "rev": "20261215-141938_daye",
+  "by": "정다예",
+  "at": "2026-12-15T14:19:38+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 언어셋 · Inventory",
+  "base": "20261214-112731_brex-06",
+  "pc": "DAYE",
+  "req": "",
+  "jobId": "",
+  "file": "../language-set/db/inventory.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

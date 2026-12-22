@@ -19,7 +19,7 @@
 | 9 | 검사군: RP(RP1~RVM 7개), GI(GI-V~H.ClariR 8개), HPV(3개), RTI(STI-12~STI-7e 12개)와 검사군별 사용 가능 검체 타입. 8월 정책서 "PCR Regents 조합 검사 정책"(호흡기 4개·소화기 4개만 조합, STI-12·HPV28 단독)과 다르므로 TST 정책을 쓸 때 조합 규칙을 판정받아 반영 | 2026-11-02 (원본 확인) | `glossary/test-items.csv`, `glossary/sample-types.csv`, 씨젠 검사 항목 261022 **닫힘: POL-TST-010 (2026-11-02, HPV·RTI 조합은 확인 중)** |
 | 10 | 검사 항목별 추출 장치(M9600, STARlet) 사용 가능 여부는 기본값이며 T-IOS에서 바꿀 수 있고, 최소 1개는 사용 가능이어야 한다 | 2026-11-02 (원본 확인) | `glossary/test-items.csv`, 씨젠 검사 항목 261022 > 검사 항목별 추출 장치 매핑 정보 **닫힘: POL-TST-005 (2026-11-02)** |
 | 11 | Not Tested (Sample 상태): 검사 시작 후 Ready 상태였던 검체가 Prep 장비에서 검사가 진행되지 못한 채 회수된 상태. 원인은 1) 바코드 훼손으로 인식 불가 2) Socket 내 위치에 등록된 바코드와 불일치 | 2026-11-02 | 사용자 결정 (팀원 Q7 정의를 통합 표현으로, 씨젠 상태 정보 261021 정의를 원인으로). `glossary/status-values.csv` **닫힘: POL-SMP-001 (2026-11-02)** |
-| 12 | Error 모듈 복구: Error 처리 후 문을 닫으면 자동으로 검사 가능 상태를 확인하고, 정상이면 Module 상태가 Ready로 돌아간다. 정상이 아닐 때 동작은 미정 (팀원 Q22) | 2026-11-02 | 팀원 정책 POL-INS-06 (팀원 쪽 사용자 확인 2026-10-29). EQP . 정상이 아닐 때 동작은 고객 논의 CA-0002 |
+| 12 | Error 모듈 복구: Error 처리 후 문을 닫으면 자동으로 검사 가능 상태를 확인하고, 정상이면 Module 상태가 Ready로 돌아간다. 정상이 아닐 때 동작은 미정 (팀원 Q22) | 2026-11-02 | 팀원 정책 POL-INS-06 (팀원 쪽 사용자 확인 2026-10-29). EQP . 정상이 아닐 때 동작은 고객 논의 CA-0002 → **반영 (2026-11-25):** DS-0009, POL-EQP-002 규칙 4-1 · POL-EQP-004 규칙 1 (복구가 끝나지 않으면 Error 유지) |
 | 13 | Trolley 구성 리셋 시점과 범위 (아래 "13번 상세") | 2026-11-02 | 팀원 정책 POL-MAT-06 (팀원 쪽 사용자 전달 2026-10-28). MAT. 연관 화면 미정 (팀원 Q21) **닫힘: POL-MAT-010 (2026-11-03)** |
 | 14 | 검사 배치 완료 상태(Completed, Failed, Not Tested, Partially Completed, Stopped)는 가동 리포트 메뉴용 상태값. Test Status 화면(TI-TMG-02, LI-TMG-02)에는 우선 넣지 않는다 | 2026-11-02 | 팀원 정책 POL-SMP-11 (고객사 협의, 팀원 쪽 사용자 전달 2026-11-02). SMP **닫힘: POL-SMP-004 규칙 4 (2026-11-02)** |
 | 15 | STAT 상태의 검체 = 응급 검체 | 2026-11-02 | 팀원 Q8 (팀원 쪽 사용자 확인 2026-10-15). SMP, LOD (STAT Storage 최우선 처리와 함께 검토) **닫힘: POL-SMP-008 (2026-11-02)** |
@@ -39,7 +39,7 @@
 | 9 | 오타: PCR Regents, 페기물함, 상태갑싱, 유통기한 | PCR Reagents, Waste Bin, 상태값이, Expiration Date | 용어집 |
 | 10 | 큐레카(QREKA) | CURECA | 용어집 **닫힘: POL-SYS-001 (2026-11-02)** |
 | 11 | 만료 시약 검사 불가: Run 준비 단계에서 만료 Reagent가 있으면 Run Start 불가 | 제약 없앰. Instrument가 Reagent를 쓰기 직전 Barcode로 Expiration Date를 확인해 지났으면 자동 폐기 **닫힘: POL-SMP-007 규칙 3 (2026-11-02)** | 2026-11-02 사용자 전달 (SM2-a) |
-| 12 | Material Setup > PCR Reagents 소켓 구성 정책: "PCR Box 내 IC(Internal Control)는 분리되어 STAT Storage로 입고" | IC는 PCR box에서 분리해 Prep 시스템 Trolley(Prep Consumable Storage > Trolley)로 입고 **닫힘: POL-INV-007 (2026-11-03)** | 2026-11-03 사용자 확인 (8월 정책서는 이전 내역). STAT Storage 입고 대상 목록의 "PCR Reagent 내의 IC"도 LOD 정책 때 함께 확인 |
+| 12 | Material Setup > PCR Reagents 소켓 구성 정책: "PCR Box 내 IC(Internal Control)는 분리되어 STAT Storage로 입고" | IC는 PCR box에서 분리해 Prep 시스템 Trolley(Consumable Storage > Trolley)로 입고 **닫힘: POL-INV-007 (2026-11-03)** | 2026-11-03 사용자 확인 (8월 정책서는 이전 내역). STAT Storage 입고 대상 목록의 "PCR Reagent 내의 IC"도 LOD 정책 때 함께 확인 |
 | 13 | 트롤리 도킹 & Drawer Loading > STAT Storage 입고 및 회수 정책: STAT 전용 입고 대상에 Sample in socket, Trolley에 구성되는 모든 소모품·시약, PK Tube, IC. STAT에 입고된 소모품·시약을 먼저 소모 | STAT Storage는 Sample Socket만 받음. 소모품·시약 관련 문장은 지움 **닫힘: POL-LOD-003 (2026-11-03)** | 2026-11-03 사용자 확인 (MS14) |
 
 ## 13번 상세: Trolley 구성 리셋

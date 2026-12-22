@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261207-183313",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-07T18:33:13+09:00",
+  "from": "2026-12-07T17:57:29+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Test Order 작업 이어서 하자",
+  "turns": 7,
+  "models": {
+    "claude-opus-5-5": 122
+  },
+  "calls": 122,
+  "input": 258,
+  "cacheWrite": 406969,
+  "cacheRead": 27443284,
+  "output": 93592,
+  "total": 27944103,
+  "usd": 10.6173
+}

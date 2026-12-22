@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261202-214105",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T21:41:05+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "LIS Setting_tobe(완료)",
+  "frame": "TI-STN-04-02-T",
+  "nodeId": "3911:1145",
+  "type": "",
+  "text": "Code Mapping 목록 No. 열 56으로",
+  "note": "「목록」 표의 No. 열(머리 1 · 칸 7)을 48 → 56으로 넓히고 Target Code 열을 306 → 298로 줄임(표 폭 그대로). 02 ~ 07이 말줄임(…)이 되지 않게.",
+  "shot": "shots/daye_20261202-214105.png"
+}

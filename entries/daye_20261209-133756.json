@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261209-133756",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-09T13:37:56+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "COMM-5-g",
+  "nodeId": "1350:8241",
+  "type": "",
+  "text": "COMM-5-g No Data · No Results 케이스 나눔",
+  "note": "No Data는 등록된 데이터가 없는 경우로 바꾸고 안내 문구는 메뉴마다 SB에 작성으로 둠(예시 글 「안내 문구 노출 영역」). No Results 케이스를 새로 더함: 조회 · 검색 조건에 맞는 데이터가 없는 경우, 안내 문구 No results found., SB별로 다른 문구는 그 SB에 작성 (comm-index.md와 맞춤)",
+  "shot": "shots/daye_20261209-133756.jpg"
+}

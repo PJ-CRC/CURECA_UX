@@ -1,0 +1,30 @@
+{
+  "id": "daye_J350",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T09:33:40+09:00",
+  "from": "2026-12-10T09:33:13+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "고칠 화면 찾기: Common UX 가이드 (J350)",
+  "models": {
+    "claude-opus-5-5": 4
+  },
+  "calls": 4,
+  "input": 8,
+  "cacheWrite": 5731,
+  "cacheRead": 361922,
+  "output": 3397,
+  "total": 371058,
+  "usd": 0.1862,
+  "status": "완료",
+  "workMin": 0.4
+}

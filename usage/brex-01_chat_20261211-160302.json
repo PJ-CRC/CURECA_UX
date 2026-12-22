@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261211-160302",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T16:03:02+09:00",
+  "from": "2026-12-11T14:17:10+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업 메뉴 Dashboard (all) Tobe · UI · 언어셋 화면 문구 비교해줘. 읽기만 하고 아무것도 고치지 마. [대상] - Tobe…",
+  "turns": 18,
+  "models": {
+    "claude-opus-5-5": 199
+  },
+  "calls": 199,
+  "input": 438,
+  "cacheWrite": 453952,
+  "cacheRead": 87670467,
+  "output": 244720,
+  "total": 88369577,
+  "usd": 26.0619
+}

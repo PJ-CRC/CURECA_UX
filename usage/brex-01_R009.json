@@ -1,0 +1,38 @@
+{
+  "id": "brex-01_R009",
+  "kind": "request",
+  "reqId": "R009",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-07T19:13:24+09:00",
+  "from": "2026-12-02T16:58:20+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "SMTP Setting_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "SMTP setting 메뉴 옮겨주되, 2단계까지하고 멈춰줘\n\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-595084&t=IZQQjTvEOD02fTit-1",
+  "models": {
+    "claude-opus-5-5": 156,
+    "<synthetic>": 1
+  },
+  "calls": 157,
+  "input": 304,
+  "cacheWrite": 795020,
+  "cacheRead": 25561240,
+  "output": 146869,
+  "total": 26503433,
+  "usd": 14.411,
+  "status": "보류",
+  "workMin": 24.5,
+  "stats": {
+    "sessions": 2,
+    "sizeCloses": 0,
+    "limits": 1,
+    "errors": 0
+  },
+  "case": "3"
+}

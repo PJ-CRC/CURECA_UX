@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1090",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T14:27:27+09:00",
+  "from": "2026-12-03T14:25:16+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "연관 항목 찾기: 화면 정의서 (J1090)",
+  "models": {
+    "claude-opus-5-5": 24
+  },
+  "calls": 24,
+  "input": 46,
+  "cacheWrite": 82322,
+  "cacheRead": 1831542,
+  "output": 12806,
+  "total": 1926716,
+  "usd": 1.2812,
+  "workMin": 2.1
+}

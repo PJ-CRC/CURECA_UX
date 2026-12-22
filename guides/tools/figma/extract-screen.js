@@ -1,5 +1,5 @@
-// 기존 작업방 기획 화면(오른쪽 화면 정보·디스크립션 패널이 있는 2252px 프레임)을 MD 본문으로 옮긴다.
-// 사용: 아래 CONFIG를 채워 use_figma(fileKey=기존 작업방)의 code로 실행한다. Figma는 읽기만 한다.
+// 작업방 {메뉴}_asis 페이지의 기획 화면(오른쪽 화면 정보·디스크립션 패널이 있는 2252px 프레임)을 MD 본문으로 옮긴다(2026-11-25~, 예전에는 기존 작업방 Part.2).
+// 사용: 아래 CONFIG(pageId = 그 메뉴의 _asis 페이지)를 채워 use_figma(fileKey=작업방)의 code로 실행한다. Figma는 읽기만 한다. region은 쓰지 않는다(_asis에는 최신 화면만 있음).
 // 규칙: old-rules/screen-spec.md 3절. 결과는 20KB 제한이 있어 한 번에 2개 프레임 정도만 넣는다. GNB(위 72px), LNB(왼쪽 250px)는 따로 묶는다.
 const CONFIG = {
   pageId: '281:1770',
@@ -29,7 +29,7 @@ const out = [];
 
 for (const cfg of CONFIG.frames) {
   const F = await figma.getNodeByIdAsync(cfg.id);
-  // 케이스 1 복제본(`CID-복제본`)은 원복용 사본이라 화면 MD 추출의 근거로 쓰지 않음 (flow/3-design.md, 2026-11-12)
+  // 케이스 1 복제본(`CID-복제본`)은 원복용 사본이라 화면 MD 추출의 근거로 쓰지 않음 (flow/3-design-case1.md 4-3, 2026-11-12)
   if (F.name.endsWith('-복제본')) { out.push('<!-- 건너뜀: ' + F.name + ' (복제본) -->'); continue; }
   const [fx, fy] = absXY(F);
   // 취소선 글자는 제거된 항목이라 ~~ ~~로 감싸 구분함 (old-rules/screen-spec.md 3절)
@@ -37,12 +37,16 @@ for (const cfg of CONFIG.frames) {
     try { return n.getStyledTextSegments(['textDecoration']).map(g => g.textDecoration === 'STRIKETHROUGH' && g.characters.trim() ? '~~' + g.characters + '~~' : g.characters).join(''); }
     catch (e) { return n.characters; }
   };
-  const toT = n => { const [x, y] = absXY(n); return { x: x - fx, y: y - fy, s: clean(strike(n)).trim() }; };
-  const texts = F.findAll(n => n.type === 'TEXT' && n.visible !== false).map(toT).filter(t => t.s !== '');
+  // 번호 표시(Description Number 컴포넌트) 안의 글자인지. 화면 글자에서는 이것만 거름 (글자 모양으로 거르면 숫자 · 날짜도 빠짐, todo T19 · T32)
+  const inMark = n => { for (let p = n.parent; p && p !== F; p = p.parent) if (p.type === 'INSTANCE' && p.name === 'Description Number') return true; return false; };
+  const toT = n => { const [x, y] = absXY(n); return { x: x - fx, y: y - fy, h: n.height, mark: inMark(n), s: clean(strike(n)).trim() }; };
+  // 숨긴 부모 안 글자도 숨은 글자로 봄: 프레임 F까지 부모를 거슬러 올라가며 visible === false가 하나라도 있으면 뺀다(2026-12-04)
+  const shown = n => { for (let p = n; p && p !== F; p = p.parent) if (p.visible === false) return false; return true; };
+  const texts = F.findAll(n => n.type === 'TEXT' && shown(n)).map(toT).filter(t => t.s !== '');
 
   // 화면 정보와 디스크립션 (오른쪽 패널: 프레임 바로 아래 자식 중 x >= 1915인 것)
   const panelNodes = F.children.filter(c => 'findAll' in c && absXY(c)[0] - fx >= SCREEN_W - 5);
-  let panel = sortRead([].concat(...panelNodes.map(c => c.findAll(n => n.type === 'TEXT' && n.visible !== false).map(toT))).filter(t => t.s !== ''));
+  let panel = sortRead([].concat(...panelNodes.map(c => c.findAll(n => n.type === 'TEXT' && shown(n)).map(toT))).filter(t => t.s !== ''));
   // 패널이 자식 프레임으로 묶여 있지 않으면 x >= 1915인 글자를 패널로 봄
   if (!panel.some(t => t.s === 'Ver')) panel = sortRead(texts.filter(t => t.x >= SCREEN_W - 5));
   const meta = {}; const desc = []; let cur = null;
@@ -54,16 +58,19 @@ for (const cfg of CONFIG.frames) {
   }
 
   // 화면 글자 (기본 화면 영역만, 줄 단위)
-  const all = sortRead(texts.filter(t => t.x < SCREEN_W - 5 && t.y < SCREEN_H));
+  const all = sortRead(texts.filter(t => !t.mark && t.x < SCREEN_W - 5 && t.y < SCREEN_H));
   // 공통 영역: GNB(위 72px), LNB(왼쪽 250px)는 한 줄로 묶음
   const gnb = all.filter(t => t.y < 72), lnb = all.filter(t => t.y >= 72 && t.x < 250);
-  const scr = all.filter(t => t.y >= 72 && t.x >= 250);
-  const rows = []; let lastY = null;
+  const scr = all.filter(t => t.y >= 72 && t.x >= 250).sort((a, b) => a.y - b.y || a.x - b.x);
+  // 행: 세로 범위가 지금 행과 절반 이상 겹치면 같은 행 (8px 반올림은 높이가 조금 다른 글자를 다른 행으로 떼어 냄)
+  const rows = [];
   for (const t of scr) {
-    if (MARK.test(t.s)) continue;
-    const s = t.s.replace(/\n+/g, ' / ');
-    if (lastY !== null && Math.round(t.y / 8) === lastY) rows[rows.length - 1].push(s); else { rows.push([s]); lastY = Math.round(t.y / 8); }
+    const top = t.y, bot = t.y + t.h, r = rows[rows.length - 1];
+    const ov = r ? Math.min(bot, r.bot) - Math.max(top, r.top) : -1;
+    if (r && ov >= Math.min(t.h, r.bot - r.top) / 2) { r.items.push(t); r.top = Math.min(r.top, top); r.bot = Math.max(r.bot, bot); }
+    else rows.push({ top, bot, items: [t] });
   }
+  for (const r of rows) r.items = r.items.sort((a, b) => a.x - b.x).map(t => t.s.replace(/\n+/g, ' / '));
   const cases = texts.filter(t => t.x < SCREEN_W - 5 && t.y >= SCREEN_H && /^case/i.test(t.s)).map(t => t.s.replace(/\n+/g, ' '));
 
   // 사용 컴포넌트 (기본 화면 영역의 가장 바깥 인스턴스)
@@ -92,7 +99,7 @@ for (const cfg of CONFIG.frames) {
   md.push('\n### 화면 글자\n');
   if (gnb.length) md.push('- (GNB) ' + gnb.map(t => t.s.replace(/\n+/g, ' ')).join(' | '));
   if (lnb.length) md.push('- (LNB) ' + lnb.map(t => t.s.replace(/\n+/g, ' ')).join(' | '));
-  md.push(rows.slice(0, 120).map(r => '- ' + r.join(' | ')).join('\n') + (rows.length > 120 ? '\n- (이하 ' + (rows.length - 120) + '줄 생략)' : ''));
+  md.push(rows.slice(0, 120).map(r => '- ' + r.items.join(' | ')).join('\n') + (rows.length > 120 ? '\n- (이하 ' + (rows.length - 120) + '줄 생략)' : ''));
   md.push('\n### 사용 컴포넌트\n');
   md.push(Object.entries(comp).sort((a, b) => b[1] - a[1]).slice(0, 40).map(([k, v]) => k + ' (' + v + ')').join(', ') || '없음');
   md.push('\n### 디스크립션 (원문)\n');

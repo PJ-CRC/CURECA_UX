@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261207-131443",
+  "kind": "work",
+  "chat": "figma",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-07T13:14:43+09:00",
+  "from": "2026-12-07T13:06:33+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "비고에 정책id는 제거해줘",
+  "turns": 4,
+  "models": {
+    "claude-opus-5-5": 20
+  },
+  "calls": 20,
+  "input": 48,
+  "cacheWrite": 362688,
+  "cacheRead": 7179944,
+  "output": 33288,
+  "total": 7575968,
+  "usd": 5.0034
+}

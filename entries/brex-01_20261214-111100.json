@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-111100",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T11:11:00+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획 디자인 작업방 (Part.2)",
+  "page": "Event History Ⓛ / Ⓣ ",
+  "frame": "TI-EVT-01-P 1280",
+  "nodeId": "2005:892650",
+  "type": "",
+  "text": "작업방 2.1 2차 UI 잔재 글자 정리 (이미 바뀐 이름 · 글자)",
+  "note": "- Dashboard: Description 예시 카드 2곳 「Requirements for Run Completion」 → 「Inventory Status」 (12545:48038 · Case 13714:133452 안 Description) — UX v2.1.14에서 이미 바뀐 이름\n- Event History 1280: LI-EVT-01-P · TI-EVT-01-P(4562:571445 · 7639:113615) 「/ 500 Characters」 → 「/ 300 Characters」, TI-EVT-01-P 1280(2005:892650) 「Code」 → 「Event Code」 — 1920 화면은 이미 바뀐 글자\n다국어 테스트 보드는 그대로 둠 (요청자 결정).",
+  "shot": ""
+}

@@ -9,14 +9,14 @@ PCR Plate를 Film으로 실링합니다. PCR Reagent를 보관하는 Cold Storag
 ## Unit (`glossary/module-units.csv`)
 
 - Device: Sealer (1) · (2)
-- Storage: Sealer Film Storage (1) · (2), Cold Storage (28칸: 행 7 × 열 4)
+- Storage: Sealer Film Storage (1) · (2), Cold Storage (28칸: 행 7 × 열 4. PCR 시약 Socket 24칸, MM Tube Socket 4칸으로 고정, 2026-12-03 사용자 확인)
 - Waste: Sealer Waste Bin (1) · (2)
 - Door
 
 ## 다루는 것
 
 - Sealing Film (기본 100 ea, 입력 항목) (`glossary/consumables.csv`)
-- Cold Storage: PCR Reagent 구성품(PCR box용 PCR Socket), MM Tube Socket (`glossary/pcr-reagents.csv`, POL-LOD-002 DXI-06)
+- Cold Storage: PCR Reagent 구성품(PCR box용 PCR Socket, 24칸), MM Tube Socket(Socket 하나에 MM Tube 14개, 4칸) (`glossary/pcr-reagents.csv`, POL-LOD-002 DXI-06, POL-MAT-008 규칙 10)
 
 ## 흐름에서
 

@@ -1,0 +1,22 @@
+{
+  "id": "20261202-113055-brex-01",
+  "at": "2026-12-02T11:30:55+09:00",
+  "pc": "BREX_01",
+  "user": "서보경",
+  "os": "windows",
+  "version": "0.32.52",
+  "team": "cureca",
+  "from": "R004 평가 2 (모호한 답을 추천값으로 반영)",
+  "title": "Workbench 「보내기」가 고른 답(Q 값)을 빼고 보냄 · Q 줄 없는 답을 추천값으로 반영함",
+  "problem": "R004(2026-12-02 09:32): 요청자가 질문 Q17 ~ Q22의 값을 고른 뒤 아래 입력 칸에 「고른 답 확인해주고, 그리고 디스크립션 문구 빨간색 제거해줘」를 쓰고 「보내기」를 누름. pages/Figma_Workbench.html sendDraft()는 입력 글만 answer()로 보내고 picks(고른 값)를 버림. 고른 값은 「고른 답 한 번에 보내기」(qSend)로만 감. 그래서 Claude에게 `Q17: 값` 줄 없이 글만 도착함. Claude는 docs/claude/requests-flow.md 28줄(「답이 `Q1: 값` 줄로 오면 모두 반영」)에 Q 줄이 없을 때의 규칙이 없어, 작업 기록에 「`Q: 값` 줄이 오지 않아 처음 골라 둔 추천값」으로 Q17 ~ Q22를 반영함. 요청자 답 「추천답으로 하다니, 아니야」 → 같은 질문이 세 번 더 오감(09:39 · 09:42 · 10:00).",
+  "fix": "1) pages/Figma_Workbench.html sendDraft(): 그 요청에 고른 값(picks · qtyped)이 있으면 qSend와 같이 `Qn: 값` 줄을 앞에 붙여 함께 보냄(또는 「고른 답이 있습니다. 함께 보낼까요?」를 묻고 보냄). 질문(qpick)이 있는 요청에서 고른 값 없이 글만 보낼 때도 Q 번호마다 답이 비었다는 안내. 2) docs/claude/requests-flow.md 28줄 근처에 한 줄: 「답에 `Q1: 값` 줄이 없거나 일부 Q가 빠지면, 빠진 Q는 추천값으로 반영하지 않는다. 글이 고른 답을 가리키거나(「고른 답 확인」 등) 답을 정할 수 없으면, 받은 글로 한 일만 하고 빠진 Q 번호만 다시 묻는다(「보류」 + `ask`).」 3) docs/claude/requests.md 「note」 질문 형식 설명에도 같은 뜻을 가리키는 말(필요하면).",
+  "files": [
+    "pages/Figma_Workbench.html",
+    "docs/claude/requests-flow.md",
+    "docs/claude/requests.md"
+  ],
+  "status": "반영함",
+  "reply": "",
+  "doneAt": "2026-12-02T13:05:59+09:00",
+  "doneBy": "최고관리자"
+}

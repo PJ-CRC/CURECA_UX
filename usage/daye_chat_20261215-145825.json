@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261215-145825",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-15T14:58:25+09:00",
+  "from": "2026-12-15T14:24:49+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "제 메뉴들 중에 작업방 디스크립션 수정된 화면들이 디스크립션 상단 영역에 Ver이 2.1.21로 작성이 되어있는지 Date는 2026.12.15…",
+  "turns": 7,
+  "models": {
+    "claude-opus-5-5": 27
+  },
+  "calls": 27,
+  "input": 64,
+  "cacheWrite": 164673,
+  "cacheRead": 5915308,
+  "output": 39204,
+  "total": 6119249,
+  "usd": 3.2848
+}

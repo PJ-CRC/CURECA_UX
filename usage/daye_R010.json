@@ -1,0 +1,28 @@
+{
+  "id": "daye_R010",
+  "kind": "request",
+  "reqId": "R010",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-02T11:19:16+09:00",
+  "from": "2026-12-02T11:18:50+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Test Status_tobe(3단계 완료>작업대기)",
+  "frame": "",
+  "nodeId": "",
+  "text": "궁금한게 장비 통합상태가 Paused 라는거는 모든 모듈이 Paused 상태일때 아니야?",
+  "models": {
+    "claude-opus-5-5": 11
+  },
+  "calls": 11,
+  "input": 23,
+  "cacheWrite": 42872,
+  "cacheRead": 530985,
+  "output": 4590,
+  "total": 578470,
+  "usd": 0.5411
+}

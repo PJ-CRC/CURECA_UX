@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261207-182932",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-07T18:29:32+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Test Order_tobe(완료)",
+  "frame": "TI-TMG-01",
+  "nodeId": "4537:28970",
+  "type": "",
+  "text": "Test Order 4단계 UX 확정 · 언어셋 정리 (작업 기록 20261201-서보경-test-order)",
+  "note": "TI-TMG-01: #4 [Resend Results] 버튼 글자를 Resend로 변경(요청자 확인 13 · C20), 패널 디스크립션 #4 같이 고침",
+  "shot": "shots/daye_20261207-182932.jpg"
+}

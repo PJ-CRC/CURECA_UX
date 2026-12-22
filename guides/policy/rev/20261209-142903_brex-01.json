@@ -1,0 +1,13 @@
+{
+  "rev": "20261209-142903_brex-01",
+  "by": "서보경",
+  "at": "2026-12-09T14:29:03+09:00",
+  "note": "직접 수정(자동 기록): 규칙 2 필수 항목 보탬, 규칙 3 정렬 기준 등록일 → Modified Date/Time, 규칙 7 코드 중복 · 규칙 8 치수 범위 더함, 예외 절 정리, `alerts`에 Confirm_036 · Alert_058 더함",
+  "base": "20261117-155203_brex-06-7",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "tst/POL-TST-009.md",
+  "orig": true,
+  "auto": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261202-214127",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T21:41:27+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "P-Components (PC)",
+  "nodeId": "1349:12217",
+  "type": "",
+  "text": "Table/Cell · Table/Header Cell 정렬 Variant 추가",
+  "note": "Table/Cell: Align(Left · Center · Right) × State Variant 9개로 늘림. 글 상자를 칸 너비 채움 + 한 줄 말줄임(최대 줄 수 1)으로 바꿈. Table/Header Cell: 컴포넌트 세트로 묶고 Align(Left · Center · Right) Variant 추가(칸 정렬). 기존 인스턴스는 Align=Left로 그대로 이어짐. 근거: 레이아웃 구조 가이드 「테이블 텍스트 정렬」, 3단계 다시 쓰기 결정표 3-5.",
+  "shot": "shots/daye_20261202-214127.png"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-192859",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T19:28:59+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Setting  Ⓛ / Ⓣ ",
+  "frame": "TI-STN-01 (2.1 2차 기획)",
+  "nodeId": "13860:357197",
+  "type": "",
+  "text": "Policy Setting 2.1 2차 기획 화면 · 디스크립션을 확정에 맞춤",
+  "note": "화면 PCR 안내 끝 마침표, Step. 4 → Step. 2 / 경로 Setting > Policy Setting (빨간 글씨) · Ver 2.1.21 · Date 2026.12.16\n근거: Policy Setting Tobe · UI 문구 대조 확정 (2026-12-14) · IA ia-screens.csv · 디스크립션은 바뀐 부분만 빨간 글씨",
+  "shot": ""
+}

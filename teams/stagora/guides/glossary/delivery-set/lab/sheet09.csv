@@ -1,0 +1,67 @@
+Syndromic Insights – Detection Trend by Analyte,,,,,,,,,,,,,,,,
+"Screen ID: LA-SYN-T1  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+162,A,Detection Trend by Analyte,Title / label,Detection Trend by Analyte,Analyte별 검출 추이,Nachweistrend nach Analyten,,Tendencia de detección por analito,,Andamento del rilevamento per analita,,Tendance de détection par analyte,,Tendência de detecção por analito,,LA-title-32
+162.1,A,Label on the Syndromic Insights screen (well-based analysis),Text,Well-Based Analysis,웰(Well) 기반 분석,Well-basierte Analyse,,Análisis basado en pozo,,Analisi basata su pozzetto,,Analyse basée sur le puits,,Análise baseada em poço,,LA-txt-122
+162.2,A,Explanation of the well-based analysis,Text,"Results are calculated per well. Each well reaction is counted individually, even if multiple wells originate from the same sample",결과는 웰(well)별로 계산됩니다. 동일한 검체에서 시작된 여러 웰이 있더라도 각 웰의 반응은 개별적으로 카운트됩니다.,"Ergebnisse werden pro Well berechnet. Jede Well-Reaktion wird einzeln gezählt, auch wenn mehrere Wells aus derselben Probe stammen",,"Los resultados se calculan por pozo. Cada reacción de pozo se cuenta individualmente, incluso si varios pozos provienen de la misma muestra",,"I risultati sono calcolati per pozzetto. Ogni reazione di pozzetto viene conteggiata singolarmente, anche se più pozzetti provengono dallo stesso campione",,"Les résultats sont calculés par puits. Chaque réaction de puits est comptée individuellement, même si plusieurs puits proviennent du même échantillon",,"Os resultados são calculados por poço. Cada reação de poço é contada individualmente, mesmo que vários poços provenham da mesma amostra",,LA-txt-117
+163,A,Detection Trend by Analyte,Title / label,Year-over-Year Change in Detection Rate,전년 대비 검출률 변화,Veränderung der Nachweisrate im Jahresvergleich,,Cambio interanual en la tasa de detección,,Variazione anno su anno del tasso di rilevamento,,Variation du taux de détection d’une année sur l’autre,,Variação anual da taxa de detecção,,LA-title-35
+164,A,Detection Trend by Analyte,Title / label,Quarterly Detection Rate Top 10,분기별 검출률 Top 10,Top 10 der vierteljährlichen Nachweisrate,,Top 10 de tasa de detección trimestral,,Top 10 del tasso di rilevamento trimestrale,,Top 10 du taux de détection trimestriel,,Top 10 da taxa de detecção trimestral,,LA-title-34
+165,A,Detection Trend by Analyte,Title / label,Multi-detection Rate by Analyte,Analyte별 다중 검출률,Mehrfachnachweisrate nach Analyten,,Tasa de detección múltiple por analito,,Tasso di rilevamento multiplo per analita,,Taux de détection multiple par analyte,,Taxa de detecção múltipla por analito,,LA-title-33
+166,A,Detection Trend by Analyte,Button,1 week,1주일,1 Woche,,1 semana,,1 settimana,,1 semaine,,1 semana,,Common-btn-108 (shared)
+167,A,Detection Trend by Analyte,Button,1 month,1개월,1 Monat,,1 mes,,1 mese,,1 mois,,1 mês,,Common-btn-107 (shared)
+168,A,Detection Trend by Analyte,Button,3 months,3개월,3 Monate,,3 meses,,3 mesi,,3 mois,,3 meses,,Common-btn-110 (shared)
+169,A,Detection Trend by Analyte,Button,1 year,1년,1 Jahr,,1 año,,1 anno,,1 an,,1 ano,,Common-btn-109 (shared)
+170,A,Detection Trend by Analyte,Button,Export,내보내기,Exportieren,,Exportar,,Esporta,,Exporter,,Exportar,,Common-btn-153 (shared)
+171,A,Detection Trend by Analyte,Text,Legend,범례,Legende,,Leyenda,,Legenda,,Légende,,Legenda,,LA-txt-113
+172,A,Detection Trend by Analyte,Text,Detection rate,검출률,Nachweisrate,,Tasa de detección,,Tasso di rilevamento,,Taux de détection,,Taxa de deteção,,Common-txt-26 (shared)
+173,A,Detection Trend by Analyte,Text,Valid Cases,유효 건수,Gültige Fälle,,Casos válidos,,Casi validi,,Cas valides,,Casos válidos,,LA-txt-120
+174,A,Detection Trend by Analyte,Text,Positive Cases,양성 건수,Positive Fälle,,Casos positivos,,Casi positivi,,Cas positifs,,Casos positivos,,LA-txt-115
+175,A,Detection Trend by Analyte,Text,Negative Cases,음성 건수,Negative Fälle,,Casos negativos,,Casi negativi,,Cas négatifs,,Casos negativos,,Common-txt-189 (shared)
+176,B,Popup: chart image export,Text,Image downloaded successfully.,이미지가 성공적으로 다운로드되었습니다.,Bild erfolgreich heruntergeladen.,,Imagen descargada correctamente.,,Immagine scaricata con successo.,,Image téléchargée avec succès.,,Imagem baixada com sucesso.,,LA-txt-112
+177,B,Popup: chart image export,Text,Image download failed.,이미지 다운로드에 실패했습니다.,Bild-Download fehlgeschlagen.,,Error al descargar la imagen.,,Download dell’immagine non riuscito.,,Échec du téléchargement de l’image.,,Falha ao baixar a imagem.,,LA-txt-111
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Detection Trend by Analyte,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Popup: chart image export,,,,,,,,,,,,,,,,

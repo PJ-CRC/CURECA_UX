@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R047",
+  "kind": "request",
+  "reqId": "R047",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-15T13:50:00+09:00",
+  "from": "2026-12-15T13:48:39+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting_tobe(완료) - 대조완료",
+  "frame": "",
+  "nodeId": "",
+  "text": "개발 수정 사항에 아래 항목 정확히 어디 말하는 건데? 표기해봐\n\nHeating Temp. / Incubation Time / Time\tHeating Temp. (ºC) / Incubation Time (sec) / Time (sec)\t공정 6 · 공정 1 값 항목명 (단위를 항목명 뒤에) · LID-STN-036 · 037 · 029",
+  "models": {
+    "claude-opus-5-5": 10
+  },
+  "calls": 10,
+  "input": 21,
+  "cacheWrite": 79453,
+  "cacheRead": 617290,
+  "output": 7267,
+  "total": 704031,
+  "usd": 0.9045,
+  "status": "완료",
+  "workMin": 1.3,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

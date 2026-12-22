@@ -1,0 +1,28 @@
+{
+  "id": "brexui-macbookpro-2-local_J012",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-02T13:20:11+09:00",
+  "from": "2026-12-02T13:19:40+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 2. 변경 이력 (J012)",
+  "models": {
+    "claude-opus-5-5": 5
+  },
+  "calls": 5,
+  "input": 10,
+  "cacheWrite": 8235,
+  "cacheRead": 526237,
+  "output": 3665,
+  "total": 538147,
+  "usd": 0.2445
+}

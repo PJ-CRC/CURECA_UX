@@ -1,0 +1,61 @@
+{
+  "jobId": "J1136",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-04T10:16:21+09:00",
+  "status": "반영",
+  "note": "수정 요청 7건 등록: J1146, J1147, J1148, J1149, J1150, J1151, J1152",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "screens",
+      "docTitle": "LI-TSS-PSI-SAM-01-01 Scan the sample tube",
+      "section": "LI-TSS-PSI-SAM-01-01 Scan the sample tube",
+      "change": "머리 줄 「관련 정책: POL-MAT-003, POL-MAT-006」에 POL-MAT-005를 더합니다. POL-MAT-005 cids에 이 화면이 들어갔고(DS-0040 1-A), 규칙 7이 이 화면의 「스캔 가능 항목 외 → MS_Alert_001」을 정합니다. 디스크립션은 이미 결정대로라 그대로 둡니다."
+    },
+    {
+      "type": "doc",
+      "doc": "screens",
+      "docTitle": "LI-TSS-PSI-SAM-01-02 Scan the socket",
+      "section": "LI-TSS-PSI-SAM-01-02 Scan the socket",
+      "change": "머리 줄 「관련 정책: POL-MAT-003, POL-MAT-006」에 POL-MAT-005를 더합니다. POL-MAT-005 cids에 이 화면이 들어갔고(DS-0040 1-A), 규칙 7이 이 화면의 「스캔 가능 항목 외 → MS_Alert_001」을 정합니다. 디스크립션은 이미 결정대로라 그대로 둡니다."
+    },
+    {
+      "type": "doc",
+      "doc": "screens",
+      "docTitle": "LI-TSS-PSI-SAM-01-04 Confirm the socket",
+      "section": "LI-TSS-PSI-SAM-01-04 Confirm the socket",
+      "change": "머리 줄 「관련 정책: POL-MAT-003, POL-MAT-006」에 POL-MAT-005를 더합니다. POL-MAT-005 cids에 이 화면이 들어갔고(DS-0040 1-A), 규칙 7이 이 화면의 「스캔 가능 항목 외 → MS_Alert_001」을 정합니다. 디스크립션은 이미 결정대로라 그대로 둡니다."
+    },
+    {
+      "type": "doc",
+      "doc": "screens",
+      "docTitle": "LI-TSS-PSI-SAM-02-01 Scan the tray",
+      "section": "LI-TSS-PSI-SAM-02-01 Scan the tray",
+      "change": "머리 줄 「관련 정책: POL-MAT-003, POL-MAT-006」에 POL-MAT-005를 더합니다. POL-MAT-005 cids에 이 화면이 들어갔고(DS-0040 1-A), 규칙 7이 이 화면의 「스캔 가능 항목 외 → MS_Alert_001」을 정합니다. 디스크립션은 이미 결정대로라 그대로 둡니다."
+    },
+    {
+      "type": "doc",
+      "doc": "screens",
+      "docTitle": "LI-TSS-PSI-SAM-02-03 Confirm the tray",
+      "section": "LI-TSS-PSI-SAM-02-03 Confirm the tray",
+      "change": "머리 줄 「관련 정책: POL-MAT-003, POL-MAT-006」에 POL-MAT-005를 더합니다. POL-MAT-005 cids에 이 화면이 들어갔고(DS-0040 1-A), 규칙 7이 이 화면의 「스캔 가능 항목 외 → MS_Alert_001」을 정합니다. 디스크립션은 이미 결정대로라 그대로 둡니다."
+    },
+    {
+      "type": "doc",
+      "doc": "screens",
+      "docTitle": "LI-TSS-PSI-SAM-03-01 Scan the trolley",
+      "section": "LI-TSS-PSI-SAM-03-01 Scan the trolley",
+      "change": "머리 줄 「관련 정책: POL-MAT-003, POL-MAT-006」에 POL-MAT-005를 더합니다. POL-MAT-005 cids에 이 화면이 들어갔고(DS-0040 1-A), 규칙 7이 이 화면의 「스캔 가능 항목 외 → MS_Alert_001」을 정합니다. 디스크립션은 이미 결정대로라 그대로 둡니다."
+    },
+    {
+      "type": "doc",
+      "doc": "screens",
+      "docTitle": "LI-TSS-PSI-SAM-03-03 Confirm the trolley",
+      "section": "LI-TSS-PSI-SAM-03-03 Confirm the trolley",
+      "change": "머리 줄 「관련 정책: POL-MAT-003, POL-MAT-006」에 POL-MAT-005를 더합니다. POL-MAT-005 cids에 이 화면이 들어갔고(DS-0040 1-A), 규칙 7이 이 화면의 「스캔 가능 항목 외 → MS_Alert_001」을 정합니다. 디스크립션은 이미 결정대로라 그대로 둡니다."
+    }
+  ]
+}

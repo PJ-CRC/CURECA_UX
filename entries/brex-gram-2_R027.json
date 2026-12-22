@@ -1,0 +1,42 @@
+{
+  "id": "brex-gram-2_R027",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-08T13:27:19+09:00",
+  "createdAt": "2026-12-08T13:26:32+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "reqId": "R027",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Policy Setting_tobe(작업중)",
+  "pageId": "3741:13057",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "작업 종료된 거?",
+  "note": "네, Policy Setting 작업(20261203-하승현-policy-setting)은 종료되었습니다.\n\n**확인한 것**\n- 작업 기록: 상태 「끝남」, 끝난 방식 「반영」 (R004에서 5단계 정보 업데이트를 마치고 닫음, 2026-12-08 13:09)\n- 5단계에서 한 일: 반영 대기 17개 반영 · 1개 제외, 언어셋 DB 정리(새 Language ID LID-STN-484 ~ 489), 화면 변경 이력 5줄, Alert / Confirm 사용 화면 정리\n- 앞 요청 WBAH-R025 · R026은 「종료 처리」로 닫혀 있고, 이 작업에서 남은 「작업 중」 반영 대기 항목은 없습니다.\n\n[참고]\n- 이 요청은 질문이라 Figma와 문서는 고치지 않았습니다.\n- Protocol Setting 페이지의 R018은 아직 「보류」로 남아 있습니다(이 작업과는 별개).\n\n작업 기준: basis 2026-12-08 13:30 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-08T13:27:23+09:00",
+      "text": "R027을 「완료」로 닫았습니다. 「작업 종료된 거?」라는 질문에는 Workbench 답변으로 **네, 종료됐다**고 남겼습니다.\n\n- **근거:** Policy Setting 작업 기록(`20261203-하승현-policy-setting`)의 상태가 「끝남」이고, 끝난 방식은 「반영」입니다. 그 전 요청 R004가 5단계 정보 업데이트를 마치고 12월 8일 13:09에 이 기록을 닫았습니다.\n- **남은 일:** 이 작업에서 「작업 중」으로 남은 반영 대기 항목은 없습니다. 앞 요청 R025와 R026도 「종료 처리」로 닫혀 있습니다.\n- **별도 안내:** Protocol Setting 페이지의 R018은 아직 「보류」라는 점도 참고로 적었습니다. 이 작업과는 별개입니다.\n- **고친 것:** 질문에 답하는 요청이라 Figma와 문서는 고치지 않았습니다. 그래서 「완료」를 보낼 때 고친 프레임 목록은 비워서 보냈습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "WBAH-R027",
+  "case": "",
+  "takeover": null
+}

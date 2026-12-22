@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261211-153931",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-11T15:39:31+09:00",
+  "from": "2026-12-11T14:34:05+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Login_tobe(완료) - 대조중 페이지 부터 진행하자",
+  "turns": 9,
+  "models": {
+    "claude-opus-5-5": 83
+  },
+  "calls": 83,
+  "input": 188,
+  "cacheWrite": 173298,
+  "cacheRead": 17863693,
+  "output": 72720,
+  "total": 18109899,
+  "usd": 6.4143
+}

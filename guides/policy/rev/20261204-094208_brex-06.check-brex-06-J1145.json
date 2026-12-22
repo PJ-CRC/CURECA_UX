@@ -1,0 +1,35 @@
+{
+  "jobId": "J1145",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-04T10:16:39+09:00",
+  "status": "반영",
+  "note": "수정 요청 2건 등록: J1153, J1154",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../alert/alert-catalog-ms.csv",
+      "change": "MS_Confirm_018 조건 칸이 「Apply하지 않고 다른 모듈 인덱스를 선택한 경우」입니다. 새 POL-LOD-004 규칙 9 · LI-TSS-DXI-07 Case 2대로 「입력값이 있고 Apply하지 않은 채 다른 모듈 인덱스를 선택한 경우」로 맞춥니다."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "POL-LOD-004 Cold Storage PCR Socket, Sealer Film, Cap 보충",
+      "section": "근거",
+      "change": "규칙 11이 이제 MS_Alert_034 · MS_Toast_015를, 규칙 8이 MS_Toast_016을 부르는데 머리의 alerts: [MS_Confirm_018 ~ 022, MS_Alert_032]와 근거의 「alert-catalog-ms.csv MS_Confirm_018 ~ 022」에 없습니다. alerts에 MS_Alert_034를 더하고 근거에 MS_Alert_034 · toast-catalog-ms.csv MS_Toast_015 · 016을 더합니다. 변경 이력에도 2026-12-04 줄(규칙 8 · 9 · 11, J1128)이 없어 함께 더합니다."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:216192",
+      "frame": "LI-TSS-DXI-07 (Applied)",
+      "change": "모듈 인덱스(Plate Sealing (1))를 누르면 어느 상태에서나 MS_Confirm_018이 뜹니다(index.html act 'index'). 새 규칙 9는 입력값이 있는데 Apply하지 않았을 때만이니, Apply 뒤 입력칸이 비워진 (Applied) 화면에서는 MS_Confirm_018을 띄우지 않게 고칩니다(다른 인덱스 화면 그림은 없으니 그대로 둠)."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261203-155743",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-03T15:57:43+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "COMM-5-m(4/4)",
+  "nodeId": "1277:8114",
+  "type": "",
+  "text": "Popup Type 4 Progress 추가",
+  "note": "comm-index COMM-5-m Type 4 Progress(시스템 처리 중 모든 메뉴 진입 · 동작을 막는 버튼 없는 팝업, asis Dashboard 「초기화 진행 중 팝업」)를 먼저 고친 뒤 Figma에 맞춤. Popup/Alert에 Type=Progress(Status=Progress, Footer 없음, Body 아래 여백 48) Variant 추가, COMM-5-m(4/4)에 Type 4 블록(정의 · 조건 · 예시) 추가.",
+  "shot": "shots/daye_20261203-155743.jpg"
+}

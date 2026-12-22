@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-163750",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T16:37:50+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Run_tobe(완료) -대조중",
+  "frame": "LI-RUN-02 / LI-RUN-03 / LI-RUN-04",
+  "nodeId": "4335:4656",
+  "type": "",
+  "text": "Run 고른 카드 Selected 적용",
+  "note": "LI-RUN-02 Tips · LI-RUN-03 Pretreatment Reagents · LI-RUN-04 Sample Pre-treatment 카드에 Card/Table State=Selected 켬 (Common UX에 더한 상태). Tag는 제목 오른쪽으로 바뀜. RUN-03 · 04 화면 높이를 길어진 카드 목록에 맞춤",
+  "shot": "shots/daye_20261211-163750.jpg"
+}

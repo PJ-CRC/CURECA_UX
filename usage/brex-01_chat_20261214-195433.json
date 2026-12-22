@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261214-195433",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-14T19:54:33+09:00",
+  "from": "2026-12-14T19:12:39+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "Policy Setting details — R01: Tobe · R02: 직접 · R02 (other): L은 그럼 다르게 추가되어야해. 언어…",
+  "turns": 11,
+  "models": {
+    "claude-opus-5-5": 95
+  },
+  "calls": 95,
+  "input": 226,
+  "cacheWrite": 175801,
+  "cacheRead": 76770191,
+  "output": 121145,
+  "total": 77067363,
+  "usd": 19.1843
+}

@@ -1,0 +1,275 @@
+Result Data Management,,,,,,,,,,,,,,,,
+"Screen ID: LA-MAN, LA-MAN-02  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+112,A,Result list,Title / label,C-Lab,C-Lab,C-Lab,,C-Lab,,C-Lab,,C-Lab,,C-Lab,,LA-title-1
+113,A,Result list,Text,Click to select a disease,Disease 선택,"Klicken Sie, um eine Krankheit auszuwählen",,Haga clic para seleccionar una enfermedad,,Clicca per selezionare una malattia,,Cliquez pour sélectionner une maladie,,Clique para selecionar uma doença,,LA-txt-86
+113.1,A,Summary of the selected diseases (shown on hover),Text,Selected Disease :,선택된 Disease,Ausgewählte Krankheit :,,Enfermedad seleccionada :,,Malattia selezionata :,,Maladie sélectionnée :,,Doença selecionada :,,LA-txt-216
+113.2,A,Summary of the selected assays (shown on hover),Text,Selected Assay :,선택된 Assay :,Ausgewählter Assay :,,Ensayo seleccionado :,,Test selezionato :,,Test sélectionné :,,Ensaio selecionado :,,LA-txt-95
+114,A,Result list,Button,Apply,적용,Anwenden,,Aplicar,,Applica,,Appliquer,,Aplicar,,Common-btn-118 (shared)
+115,A,Result list,Text,Total run,총 Run 수,Gesamtanzahl der Runs,,Total de ejecuciones,,Totale run,,Total des exécutions,,Total de execuções,,LA-txt-96
+116,A,Result list,Text,Total samples,총 검체 수,Gesamtanzahl der Proben,,Total de muestras,,Totale campioni,,Nombre total d’échantillons,,Total de amostras,,Common-txt-197 (shared)
+117,A,Result list,Button,Include in Statistics,통계 반영,In Statistik einbeziehen,,Incluir en estadísticas,,Includi nelle statistiche,,Inclure dans les statistiques,,Incluir nas estatísticas,,LA-btn-284
+117.1,A,Title of the alert for [Include in Statistics],Title / label,Inclusion Notice,포함 알림,Einschluss-Hinweis,,Aviso de inclusión,,Avviso di inclusione,,Avis d'inclusion,,Aviso de inclusão,,Common-title-214 (shared)
+117.2,A,Alert message when the selected data cannot be included,Message,Only data marked as 'Excluded' or 'Partially Included'  can be included.,'제외' 또는 '부분 포함'으로 표시된 데이터만 포함할 수 있습니다.,"Nur Daten, die als 'Ausgeschlossen' oder 'Teilweise eingeschlossen' markiert sind, können eingeschlossen werden.",,Solo se pueden incluir los datos marcados como 'Excluido' o 'Parcialmente incluido'.,,È possibile includere solo i dati contrassegnati come 'Escluso' o 'Parzialmente incluso'.,,Seules les données marquées comme 'Exclu' ou 'Partiellement inclus' peuvent être incluses.,,Apenas dados marcados como 'Excluído' ou 'Parcialmente incluído' podem ser incluídos.,,Common-alt-txt-177 (shared)
+117.3,A,Alert message when no item is selected,Message,Select an item from the list and click button.,목록에서 항목을 선택하고 버튼을 클릭해 주세요.,Wählen Sie einen Artikel aus der Liste aus und klicken Sie auf die Schaltfläche.,,Seleccione un elemento de la lista y haga clic en el botón.,,Seleziona un elemento dall'elenco e fai clic sul pulsante.,,Sélectionnez un élément dans la liste et cliquez sur le bouton.,,Selecione um item da lista e clique no botão.,,Common-alt-txt-178 (shared)
+118,A,Result list,Button,Exclude from Statistics,통계 제외,Aus Statistik ausschließen,,Excluir de estadísticas,,Escludi dalle statistiche,,Exclure des statistiques,,Excluir das estatísticas,,LA-btn-285
+118.1,A,Title of the alert for [Exclude from Statistics],Title / label,Exclusion Notice,제외 알림,Ausschluss-Hinweis,,Aviso de exclusión,,Avviso di esclusione,,Avis d'exclusion,,Aviso de exclusão,,Common-title-213 (shared)
+118.2,A,Alert message when the selected data cannot be excluded,Message,Only data marked as 'Included' or 'Partially Included' can be excluded.,'포함' 또는 '부분 포함'으로 표시된 데이터만 제외할 수 있습니다.,"Nur Daten, die als 'Eingeschlossen' oder 'Teilweise eingeschlossen' markiert sind, können ausgeschlossen werden.",,Solo se pueden excluir los datos marcados como 'Incluido' o 'Parcialmente incluido'.,,È possibile escludere solo i dati contrassegnati come 'Incluso' o 'Parzialmente incluso'.,,Seules les données marquées comme 'Inclus' ou 'Partiellement inclus' peuvent être exclues.,,Apenas dados marcados como 'Incluído' ou 'Parcialmente incluído' podem ser excluídos.,,Common-alt-txt-176 (shared)
+119,A,Result list,Text,All,전체,Alle,,Todos,,Tutti,,Tous,,Todos,,Common-txt-55 (shared)
+120,A,Result list,Text,Invalid,무효,Ungültig,,Inválido,,Non valido,,Invalide,,Inválido,,LA-txt-193
+121,A,Result list,Text,Valid,유효,Gültig,,Válido,,Valido,,Valide,,Válido,,LA-txt-97
+122,A,Result list,Title / label,Completed date,완료일,Abschlussdatum,,Fecha de finalización,,Data di completamento,,Date de finalisation,,Data de conclusão,,LA-title-17
+123,A,Result list,Title / label,Instrument No.,장비 번호,Gerätenummer,,Número de instrumento,,Numero dello strumento,,Numéro de l’instrument,,Número do instrumento,,LA-title-50
+124,A,Result list,Title / label,Run ID,Run ID,Run-ID,,ID de ejecución,,ID esecuzione,,ID d’exécution,,ID de execução,,LA-title-19
+125,A,Result list,Title / label,Positive count,양성 건수,Anzahl positiv,,Conteo positivo,,Conteggio positivo,,Nombre positif,,Contagem positiva,,LA-title-18
+126,A,Result list,Title / label,Samples,검체 수,Proben,,Muestras,,Campioni,,Échantillons,,Amostras,,LA-title-20
+127,A,Result list,Title / label,Validity,유효성,Gültigkeit,,Validez,,Validità,,Validité,,Validade,,LA-title-22
+128,A,Result list,Title / label,Statistics inclusion,통계 반영 여부,Statistik-Einbeziehung,,Inclusión en estadísticas,,Inclusione nelle statistiche,,Inclusion dans les statistiques,,Inclusão nas estatísticas,,LA-title-21
+129,A,Result list,Text,Partially Included,부분 반영,Teilweise einbezogen,,Parcialmente incluido,,Parzialmente incluso,,Partiellement inclus,,Parcialmente incluído,,LA-txt-93
+130,A,Result list,Text,Included,반영,Inbegriffen,,Incluido,,Incluso,,Inclus,,Incluído,,LA-txt-233
+131,A,Result list,Text,Excluded,제외,Ausgeschlossen,,Excluido,,Escluso,,Exclu,,Excluído,,LA-txt-234
+132,A,Result list,Text,Analyte,Analyte,Analyt,,Analito,,Analita,,Analyte,,Analito,,Common-txt-56 (shared)
+133,A,Result list,Text,Negative count,음성 건수,Anzahl negativ,,Conteo negativo,,Conteggio negativo,,Nombre négatif,,Contagem negativa,,LA-txt-92
+134,A,Result list,Text,NC,NC,NC,,NC,,NC,,NC,,NC,,LA-txt-91
+135,A,Result list,Text,PC,PC,PC,,PC,,PC,,PC,,PC,,LA-txt-94
+136,B,Result details,Title / label,Result Details,결과 상세,Ergebnisdetails,,Detalles de resultados,,Dettagli dei risultati,,Détails des résultats,,Detalhes dos resultados,,LA-title-104
+137,B,Result details,Text,Negative,음성,Negativ,,Negativo,,Negativo,,Négatif,,Negativo,,LA-txt-102
+138,B,Result details,Text,Positive,양성,Positiv,,Positivo,,Positivo,,Positif,,Positivo,,LA-txt-103
+139,B,Result details,Text,Select all,전체 선택,Alle auswählen,,Seleccionar todo,,Seleziona tutto,,Tout sélectionner,,Selecionar tudo,,Common-txt-40 (shared)
+140,B,Result details,Text,"Results $N,NNN$","총 결과 $N,NNN$건","Ergebnisse $N,NNN$",,"Resultados $N,NNN$",,"Risultati $N,NNN$",,"Résultats $N,NNN$",,"Resultados $N,NNN$",,LA-txt-105
+141,B,Result details,Button,Excel,Excel,Excel,,Excel,,Excel,,Excel,,Excel,,Common-btn-157 (shared)
+141.1,B,Toast after the Excel file is downloaded,Text,Excel file downloaded successfully.,엑셀 파일이 성공적으로 다운로드되었습니다.,Excel-Datei erfolgreich heruntergeladen.,,Archivo de Excel descargado correctamente.,,File Excel scaricato con successo.,,Fichier Excel téléchargé avec succès.,,Arquivo Excel baixado com sucesso.,,LA-txt-100
+141.2,B,Toast when the Excel download fails,Text,Excel file download failed.,엑셀 파일 다운로드에 실패했습니다.,Excel-Datei-Download fehlgeschlagen.,,Error al descargar el archivo de Excel.,,Download del file Excel non riuscito.,,Échec du téléchargement du fichier Excel.,,Falha ao baixar o arquivo Excel.,,LA-txt-99
+142,B,Result details,Text,"Well ID, Sample ID","Well ID, 검체 ID","Well-ID, Proben-ID",,"ID de pozo, ID de muestra",,"ID pozzetto, ID campione",,"ID du puits, ID de l’échantillon",,"ID do poço, ID da amostra",,LA-txt-108
+143,B,Result details,Text,IC to Top,IC를 위로 이동,IC nach oben,,IC al inicio,,IC in alto,,IC en haut,,IC para o topo,,LA-txt-101
+144,B,Result details,Title / label,Well ID,Well ID,Well-ID,,ID del pozo,,ID del pozzetto,,ID du puits,,ID do poço,,LA-title-53
+145,B,Result details,Title / label,Sample ID,검체 ID,Proben-ID,,ID de la muestra,,ID del campione,,ID de l’échantillon,,ID da amostra,,LA-title-54
+146,B,Result details,Title / label,Sample/Control,검체·대조물질 구분,Probentyp,,Tipo de muestra,,Tipo di campione,,Type d’échantillon,,Tipo de amostra,,LA-title-27
+147,B,Result details,Title / label,Result,결과,Ergebnis,,Resultado,,Risultato,,Résultat,,Resultado,,LA-title-25
+148,B,Result details,Title / label,Value,측정값,Wert,,Valor,,Valore,,Valeur,,Valor,,LA-title-28
+149,B,Result details,Title / label,Result measure,결과 단위,Ergebniswert,,Medida del resultado,,Misura del risultato,,Mesure du résultat,,Medida do resultado,,LA-title-26
+150,B,Result details,Title / label,Auto interpretation (for Sample),자동 해석 (검체용),Automatische Interpretation (für Probe),,Interpretación automática (para muestra),,Interpretazione automatica (per campione),,Interprétation automatique (pour l’échantillon),,Interpretação automática (para amostra),,LA-title-24
+151,B,Result details,Title / label,Statistical inclusion,통계 반영,Statistische Einbeziehung,,Inclusión estadística,,Inclusione statistica,,Inclusion statistique,,Inclusão estatística,,LA-title-55
+151.1,B,Title of the alert when saving inclusion changes (Result Details),Message,Statistics Update Notice,통계 업데이트 공지,Hinweis zur Statistikaktualisierung,,Aviso de actualización de estadísticas,,Avviso di aggiornamento delle statistiche,,Avis de mise à jour des statistiques,,Aviso de atualização de estatísticas,,LA-alt-txt-106
+151.2,B,Same title as above (another key with the same English),Title / label,Statistics Update Notice,통계 업데이트 안내,Hinweis zur Statistikaktualisierung,,Aviso de actualización de estadísticas,,Avviso aggiornamento statistiche,,Avis de mise à jour des statistiques,,Aviso de atualização de estatísticas,,Common-title-216 (shared)
+151.3,B,Message of the alert when saving inclusion changes,Message,"Apply changes to the statistics service. 
+Do you wish to proceed?","통계 서비스에 변경 사항을 적용합니다.
+진행하시겠습니까?","Änderungen auf den Statistikdienst anwenden.
+Möchten Sie fortfahren?",,"Aplicar cambios al servicio de estadísticas.
+¿Desea continuar?",,"Applica le modifiche al servizio statistiche.
+Vuoi procedere?",,"Appliquer les modifications au service de statistiques.
+Souhaitez-vous continuer ?",,"Aplicar alterações ao serviço de estatísticas.
+Deseja continuar?",,Common-alt-txt-179 (shared)
+151.4,B,Toast after [Confirm] (changes saved),Text,The changes have been successfully saved.,변경 사항이 성공적으로 저장되었습니다.,Änderungen wurden erfolgreich gespeichert.,,Los cambios se han guardado correctamente.,,Le modifiche sono state salvate con successo.,,Les modifications ont été enregistrées avec succès.,,As alterações foram salvas com sucesso.,,LA-txt-107
+152,B,Result details,Text,Positive Control,양성 대조군 (PC),Positive Kontrolle,,Control positivo,,Controllo positivo,,Contrôle positif,,Controle positivo,,LA-txt-71
+153,C,Result details: no data,Text,No data found for the selected criteria.,선택한 조건에 맞는 데이터가 없습니다.,Keine Daten für die ausgewählten Kriterien gefunden.,,No se encontraron datos para los criterios seleccionados.,,Nessun dato trovato per i criteri selezionati.,,Aucune donnée trouvée pour les critères sélectionnés.,,Nenhum dado encontrado para os critérios selecionados.,,LA-txt-57
+154,D,Result details: plate well failed to load,Text,Failed to load data.,데이터를 불러오지 못했습니다.,Fehler beim Laden der Daten.,,Error al cargar los datos.,,Caricamento dati fallito.,,Échec du chargement des données.,,Falha ao carregar os dados.,,Common-txt-104 (shared)
+155,E,Result details: edit mode,Button,Cancel,취소,Abbrechen,,Cancelar,,Annulla,,Annuler,,Cancelar,,Common-btn-119 (shared)
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Result list,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Result details,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image C – Result details: no data,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image D – Result details: plate well failed to load,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image E – Result details: edit mode,,,,,,,,,,,,,,,,

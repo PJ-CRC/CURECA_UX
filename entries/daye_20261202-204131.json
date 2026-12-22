@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261202-204131",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-02T20:41:31+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Common UX",
+  "frame": "Group/Icon",
+  "nodeId": "2009:29955",
+  "type": "",
+  "text": "Group/Icon 같은 이름 아이콘 3개 이름 바꿈",
+  "note": "아이콘을 레이어 이름으로 찾게 하려고 같은 이름 3쌍 중 한쪽씩 이름을 바꿈: 4864:22733 Layout/Align_Right_05 → Layout/Align_Left_05(왼쪽 막대로 가는 화살표), 4864:23043 Layout/Align_Right_04_Outlined → Layout/Align_Right_06_Outlined(상자 안 세로줄), 4864:23053 Layout/Align_Right_04_Solid → Layout/Align_Right_06_Solid. 세 원본 모두 사용처 0. Group/Icon 983개 이름이 이제 모두 하나뿐.",
+  "shot": "shots/daye_20261202-204131.jpg"
+}

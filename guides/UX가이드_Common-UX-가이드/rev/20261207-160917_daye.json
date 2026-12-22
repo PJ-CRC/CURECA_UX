@@ -1,0 +1,12 @@
+{
+  "rev": "20261207-160917_daye",
+  "by": "Claude",
+  "at": "2026-12-07T16:09:17+09:00",
+  "note": "쓰인 컴포넌트: Figma 예시의 사용 중지 컴포넌트를 바꾼 것 반영(3-a(1/2) Dropdown/Item, 5-o Tab/Underline)",
+  "base": "20261207-160713_daye",
+  "pc": "DAYE",
+  "req": "Common UX 예시 화면 사용 중지 컴포넌트 바꾸기 (정다예 채팅 2026-12-07)",
+  "jobId": "",
+  "file": "../common-ux/comm-index.md",
+  "orig": true
+}

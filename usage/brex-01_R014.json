@@ -1,0 +1,37 @@
+{
+  "id": "brex-01_R014",
+  "kind": "request",
+  "reqId": "R014",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-07T16:38:22+09:00",
+  "from": "2026-12-07T16:34:44+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Account Setting_tobe(작업중)",
+  "frame": "",
+  "nodeId": "",
+  "text": "Account Setting 메뉴 옮겨줘. 2단계까지만 진행할꺼야.\n이전 작업페이지: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-578958&t=A24gth7iZYatL0sD-1",
+  "models": {
+    "claude-opus-5-5": 26
+  },
+  "calls": 26,
+  "input": 51,
+  "cacheWrite": 151155,
+  "cacheRead": 2595035,
+  "output": 28442,
+  "total": 2774683,
+  "usd": 2.2973,
+  "status": "보류",
+  "workMin": 3.6,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "case": "3"
+}

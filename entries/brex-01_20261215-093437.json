@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261215-093437",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-15T09:34:37+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Setting  Ⓛ / Ⓣ ",
+  "frame": "LI-STN-01 (2.1 2차 기획)",
+  "nodeId": "6596:295919",
+  "type": "",
+  "text": "Allow Protocol Changes 스위치 On",
+  "note": "스위치를 Off 예시에서 Default 상태 On으로 (T: Selected, L: Disabled Selected), 값 글자 On\n근거: POL-TST-001 Default On · Tobe와 같게 (요청자 결정 2026-12-15)",
+  "shot": ""
+}

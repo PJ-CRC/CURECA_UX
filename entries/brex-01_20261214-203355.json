@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-203355",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T20:33:55+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Test Analytics_tobe(완료) - 대조중",
+  "frame": "TI-STA-04-01 Complete",
+  "nodeId": "6680:86942",
+  "type": "",
+  "text": "[이슈] SA_Test Analytics Test Cost Legend 탭 (Product · Sample Type) — 디자인 수정 뒤 다시 결정",
+  "note": "UI TI-STA-04-01 · 04-02 Complete에만 Legend 탭 「Product · Sample Type」이 있고 Tobe에는 없음. 언어셋 Product(LID-RUN-023)는 CID 04-02만, Sample Type(LID-STN-023)은 04 CID 없음.\n요청자 결정 (2026-12-14): 디자인 수정하고 다시 이야기 — 고치지 않고 이슈로 둠.",
+  "shot": ""
+}

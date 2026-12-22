@@ -1,0 +1,102 @@
+{
+  "id": "brex-gram-2_R018",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-08T13:28:19+09:00",
+  "createdAt": "2026-12-01T09:49:21+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "reqId": "R018",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Protocol Setting_tobe(작업중)",
+  "pageId": "4397:17867",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3543-538613\n\n위 피그마 링크 참고하여 단계별로 진행해줘.",
+  "note": "케이스 3 · 5단계 끝남 · 20261201-하승현-protocol-setting — Q1 ~ Q3는 이미 고객 답을 받아 반영했고 작업도 끝났습니다(2026-12-03, R022). 더 답하실 것은 없습니다.\n\n**[Q1 ~ Q3가 무엇이었나]**\n- Q1 Pre-Treatment Protocol을 최대 몇 개까지 만들 수 있나\n  - 고객 답: **제한 없음** → TI-STN-03-01 #3 · TI-STN-03-01-01 #1 · LI-STN-03-01 #3 `최대 개수 : 제한 없음` (C29, DS-0027 결정)\n- Q2 Sample Type별 Process를 최대 몇 개까지 넣을 수 있나 (기존 「N개 (수정 필요)」)\n  - 고객 답: **제한 없음** → TI-STN-03-01-02-01-M #3 `최대 : 제한 없음` (C30, DS-0028 결정)\n- Q3 사용 중(Applied)인 Protocol을 삭제할 수 있나\n  - 고객 답: **삭제 안 됨** — 다른 Protocol로 바꿔 Apply한 뒤 삭제. Applied 행은 체크박스 비활성화 → TI-STN-03-01-01 · TI-STN-03-02-01 #2 (C31, DS-0029 결정)\n\n**[상태]**\n- 4단계(UX 확정 · UI 확정)와 5단계 완료까지 2026-12-03에 마쳤고, 작업 기록은 「끝남」입니다. 이 요청은 고객 검토를 기다리던 채로 남아 있어 닫습니다.\n- 이번 차례에 Figma · 문서는 고치지 않았습니다.\n\n규칙 점검: 작업 기록 확인만 함(고친 것 없음)",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-01T10:45:04+09:00",
+      "by": "하승현",
+      "q": "[1단계] 요건 목록과 반영 대기 항목 Q1 ~ Q11에 답해 주세요.",
+      "text": "Q1: IA와 CID가 다를 경우, 다시 물어봐줘.\nQ2: 반영\nQ3: 바꾸지 않음\nQ4: 안 1\nQ5: 신규 Confirm 번호 부여 필요.\nQ6: 딴 건 반영해주는데, 'TI-STN-03-01' 여기 이 항목은 정확히 어느 항목인지 다시 말해줘.\nQ7: 이거 지금 버전과 '안1' 버전과 뭐가 다른 건지 말해줘.\nQ8: 모름 · 고객 확인\nQ9: 모름 · 고객 확인\nQ10: IA대로 TI-STN-03-02-01\nQ11: 이대로 진행"
+    },
+    {
+      "at": "2026-12-01T11:04:40+09:00",
+      "by": "하승현",
+      "q": "[1단계] Q12 ~ Q19에 답해 주세요 (IA CID · TI-STN-03-01 상태 조건 · SG protocol 표시).",
+      "text": "Q12: IA대로\nQ13: IA대로\nQ14: IA대로\nQ15: T-IOS 표시\nQ16: IA대로\nQ17: IA대로\nQ18: 반영 · [Modify]까지\nQ19: 안 1: #2 `SG protocol 행 체크박스 비활성 (선택 불가)`, #3-1 `SG protocol은 이름을 입력 필드 없이 글로 노출 (수정 불가)`을 더함 → SG protocol은 고를 수도, 이름을 바꿀 수도 없음. 다른 행과 [Apply]는 그대로 (TI-STN-03-02-01도 같음)"
+    },
+    {
+      "at": "2026-12-01T11:31:03+09:00",
+      "by": "하승현",
+      "q": "[2단계] Q20 DS-0029 사용 중인 Protocol 삭제를 골라 주세요. 답하시면 3단계로 넘어갑니다.",
+      "text": "논의 중으로 둠"
+    },
+    {
+      "at": "2026-12-02T17:17:12+09:00",
+      "by": "하승현",
+      "q": "[4단계] 사용자 확인 목록 Q1 ~ Q10 · C1 ~ C11 · C22 · C23과 모아 둔 질문 Q21에 답해 주세요.",
+      "text": "Q1: 고객에게 물음\nQ2: 고객에게 물음\nQ3: 고객에게 물음\nQ4: 두지 않음\nQ5: 개발사에 공유되어 있음\nQ6: 비활성\nQ7: 0 ~ 60\nQ8: Heating Plate만\nQ9: Alert 노출\nQ10: 보이지 않음\nQ21: Common UX 담당에게 맡김\nC1 ~ C11, C22 ~ C23: 맞음"
+    },
+    {
+      "at": "2026-12-03T09:18:01+09:00",
+      "by": "하승현",
+      "q": "Q11 · Q22에 답해 주시고, 고객 UX 검토를 기다립니다(질의나 Q1 ~ Q3 고객 답을 적어 주세요).",
+      "text": "Q11: 새 Alert 안대로\nQ22: Common UX 담당에게 맡김"
+    },
+    {
+      "at": "2026-12-08T13:27:46+09:00",
+      "by": "하승현",
+      "q": "고객 UX 검토를 기다립니다. 질의나 Q1 ~ Q3 고객 답을 적어 주세요.",
+      "text": "이거 Q1~3이 뭐였지?"
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-01T15:03:11+09:00",
+      "text": "R018 3단계 그리기는 아직 진행 중이고, 끝난 화면은 없습니다.\n\n- **이어 받은 상태:** 앞 세션이 화면을 나눠 그리다 끊겨, 확인해 보니 Protocol Setting_tobe 페이지의 섹션 14개가 모두 비어 있었습니다. 자리 표시(시스템 구분 · 기획 진행 표시 · 보드)만 남아 있습니다.\n- **지금 하는 일:** 앞 세션 계획대로 4묶음으로 나눠 Figma에 다시 그리고 있습니다.\n  - Pre-Treatment 목록 · Modify · Setting (5개)\n  - Protocol Details V · L · M (3개)\n  - Extraction 목록 · Modify (3개)\n  - Extraction Setting V · L · M (3개)\n- **끊기지 않게:** 요청 note를 4분마다 갱신해 10분 뒤 「대기」로 되돌아가지 않게 했습니다. 작업 기록의 이어서 작업할 곳 줄에는 다시 그리는 중인 사정을 적었습니다.\n\n4묶음이 다 돌아오면 다음 순서로 이어 갑니다.\n1. 결과를 작업 기록 「설계」에 적습니다.\n2. 섹션 배치 · 보드 높이를 맞춥니다.\n3. 용어 점검과 마침 점검(기계 검사)을 합니다.\n4. 3단계 보고와 4단계 사용자 확인 목록을 「보류」로 올립니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-02T15:05:55+09:00",
+      "text": "R018 is on hold (보류, waiting for the requester). Step 3 (화면 설계) is finished: the machine check (기계 검사) passed, and the step-4 user-check list (사용자 확인 목록) is now posted for 하승현 to answer.\n\n**Where things stood:** the last session had stopped at its usage limit. 11 of the 14 sections were drawn. Three sections were still empty (TI-STN-03-01-01, TI-STN-03-01-02, LI-STN-03-01-02), and two drawn screens had no case frame (TI-STN-03-01-02-01-M and TI-STN-03-02-02-M).\n\n**What this session did:**\n- **Drawing:** split across 3 sub-agents, run in the foreground until all returned. Together they drew the three empty screens and the two missing case frames.\n- **Lost table:** the \"컴포넌트 없이 그린 요소\" table from the earlier sub-agents was lost. A 4th, read-only sub-agent rebuilt it from what is in Figma, and I wrote it into the work log.\n- **Fixes from the machine check:**\n  - TI-STN-03-02-02-M: Plate names were wrapping onto two lines. Plate 5's Name read `N/A` instead of `Not Used`. The Action dropdowns cut `Not Used` short.\n  - Plain-frame cells were changed to Common UX `Table/Cell`: the Operation Conditions No. and Plate columns in TI-STN-03-02-02-M, and the empty columns in the two L-IOS lists.\n  - Layout: section heights adjusted; the L-IOS row moved down to keep the 2,000px gap below the tallest T-IOS section; menu and phase boards stretched to the new height.\n  - Smaller fixes: frame height, one number marker covering text.\n- **Work log:** step 3 is marked done, and the resume line now points to step 4, procedure 1.\n\n**One rule I did not follow:** the Figma plugin was on, so panel rows, lists and labels should have gone through `fill` jobs. The sub-agents wrote them directly with `use_figma`, the same way the first 11 screens were built. This is written in the note's 규칙 점검 line.\n\n**Questions waiting for the requester:**\n- **Questions:** Q1–Q10. Q1–Q3 are already open with the customer as DS-0027, DS-0028 and DS-0029.\n- **Changes to confirm:** C1–C11, C22 and C23, each to be answered \"맞음\" (correct) or \"되돌림\" (revert).\n- **Q21 (new):** on all five L-IOS screens, the side menu under Setting shows a \"Sub menu\" placeholder and no Protocol Setting, which doesn't match the IA. The work rules say to fix this in the shared Common UX menu component. That page is read-only in this request, so I left it and asked whether to hand it to the Common UX owner.\n\nNo captures were taken yet: they run when the request is marked done (완료), and this one is on hold.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-03T09:14:05+09:00",
+      "text": "R018은 4단계 사용자 확인 목록 답을 화면에 반영하고 기계 검사를 통과한 뒤 「보류」로 두었습니다. 요청자가 Q11 · Q22에 답하고, 고객 UX 검토가 끝나야 이어 갈 수 있습니다.\n\n**반영한 것**\n- **이미 되어 있던 것:** 끊기기 전 세션이 화면 MD(C24 ~ C27)와 Figma 사용자 확인 라벨 · 목록 정리를 해 두었습니다. 라벨 · 목록에는 Q1 · Q2 · Q3 · Q11만 남아 있습니다.\n- **C26이 빠져 있던 곳:** Extraction Protocol Setting Modify(TI-STN-03-02-02-M) 화면에서 Step 1 · 6(Plate 4)의 Temp.가 아직 `0` 입력칸이어서 `N/A`로 바꿨습니다. 같은 화면 Case 2-2 표와 글에도 빨간 글 `(Plate 1 ~ 3, Plate 6 Step만. 나머지 Plate Step은 N/A)`를 더했습니다.\n- **화면 MD 정리:** 3단계에서 「4단계에서 정리」로 남긴 V · L 화면 예시 글자 1의 「오른쪽 위에도 같은 값」을 정리했습니다. 원본에서 가려져 그리지 않은 둘째 정보 줄입니다.\n\n**기계 검사에서 고친 것**\n- 패널이 길어진 기획 프레임 두 개(TI-STN-03-01-02-01-M · TI-STN-03-02)의 높이를 12 늘렸습니다. 같은 섹션의 Case 프레임, L-IOS 줄, 메뉴 · 차수 보드도 함께 맞췄습니다.\n- Plate 이름 · N/A · 날짜 글 상자가 칸 밖으로 나와 있던 것을 칸 폭에 맞췄습니다.\n- Extraction Protocol Setting View(TI-STN-03-02-02-V)와 L-IOS(LI-STN-03-02-02)의 Operation Conditions 표 칸 96개가 모두 「Text」로 보였습니다. Common UX `Table/Cell`의 가운데 · 오른쪽 정렬 변형 6개에서 글이 Text 속성에 연결돼 있지 않은 것이 원인입니다. Common UX 페이지는 이 요청에서 보기 전용이라 컴포넌트는 그대로 두고, 이 화면들의 칸 글만 값으로 직접 맞췄습니다.\n- 다시 돌린 검사에서 고친 화면 6개 모두 문제가 없었습니다.\n\n**요청자에게 물은 것 (「보류」)**\n- **Q11:** Protocol이 25개일 때 [Copy]를 누르면 띄울 Alert. 카탈로그에 맞는 Alert이 없어 Alert_057 문구 안을 만들어 보였고, 지은 문구라 추천은 두지 않았습니다.\n- **Q22:** 위 `Table/Cell` 컴포넌트 고침을 Common UX 담당에게 맡길지. 맡기지 않으면 다른 화면에서 같은 변형을 쓸 때 다시 「Text」로 보일 수 있습니다.\n- **고객 UX 검토:** 질의와 Q1 ~ Q3 고객 답(DS-0027 · DS-0028 · DS-0029)을 기다립니다.\n\n작업 기록에는 이번에 한 일, 요청자 확인 22, 다음에 이어 갈 곳 줄을 적었습니다. 고친 프레임 6개는 「보류」 update에 `frames`로 함께 보냈습니다. 서버 캡처 토큰은 살아 있지만, 서버가 캡처하는 것은 「완료」 때 보낸 `frames`라 「보류」에서도 캡처되는지는 확인하지 못했습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-03T09:22:18+09:00",
+      "text": "R018에 Q11 · Q22 답을 반영했습니다. 작업 기록이 아직 열려 있어 「완료」가 아니라 「보류」로 두었고, 고객 UX 검토를 기다리는 질문을 다시 올렸습니다.\n\n**Q11 (Alert 노출 · 새 Alert 안대로)**\n- Alert 카탈로그(`alert/alert-catalog.csv`)에 **Alert_057**을 더했습니다.\n  - 등급: Warning\n  - 문구: 「Maximum number of protocols reached.」 / 「You can save up to 25 protocols. Delete a protocol and try again.」\n  - 버튼: OK (누르면 닫히고 목록은 그대로)\n- 화면 MD `TI-STN-03-02.md`의 #5-5 끝에 `: Alert_057`을 붙이고, 「Alert · Confirm · Toast」 표와 호출하는 화면 줄에도 더했습니다.\n- 작업 기록에 C28(맞음, 2026-12-03)을 더하고, Q11 줄에 풀린 날을 적었습니다. 「이 작업이 남긴 것」에도 Alert_057 새 줄을 적었습니다.\n- Figma에서 패널 #5-5 글에 Alert_057을 넣었고, Q11 라벨과 확인 목록을 지웠습니다. 이 화면에 남은 항목이 없어 목록 프레임도 함께 지웠습니다.\n- 패널 글이 한 줄 늘어 기획 프레임 높이를 12 늘렸고, 케이스 프레임과 섹션도 같이 맞췄습니다.\n\n**Q22 (Common UX 담당에게 맡김)**\n- 요청자 확인 22에 답을 적었습니다. Common UX 컴포넌트는 고치지 않았고, 이 작업 화면은 직접 맞춘 글 그대로 둡니다.\n\n**기계 검사**\n- 고친 화면 TI-STN-03-02를 4단계 규칙대로 다시 검사했고 통과했습니다.\n- 요청자가 답할 항목은 이제 모두 풀렸습니다.\n\n**남은 것**\n- Q1 · Q2 · Q3(DS-0027 · DS-0028 · DS-0029)는 고객 답을 기다리고 있어 라벨과 목록을 남겨 두었습니다.\n- 「보류」 질문 내용: 고객 UX 검토 질의나 Q1 ~ Q3 고객 답을 적어 달라는 것입니다. 선택지는 「질의 없음 - UX 확정으로」와 「고객 질의 적음」입니다.\n- 작업 기록의 이어 갈 곳 줄도 이 상태로 고쳤습니다.\n- 캡처는 서버 토큰이 살아 있어 서버가 찍습니다. 대상은 TI-STN-03-02 프레임(`4673:6200`) 하나로 함께 보냈습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-08T13:28:24+09:00",
+      "text": "R018을 「완료」로 닫았습니다. 요청자의 마지막 답은 Q1 ~ Q3가 무엇이었는지 묻는 질문이었고, 그 내용은 작업 기록에서 찾아 답변(note)에 적었습니다.\n\n- **Q1** Pre-Treatment Protocol을 최대 몇 개까지 만들 수 있나 → 고객 답은 「제한 없음」\n- **Q2** Sample Type마다 Process를 최대 몇 개까지 넣을 수 있나 → 고객 답은 「제한 없음」\n- **Q3** 사용 중(Applied)인 Protocol을 삭제할 수 있나 → 고객 답은 「삭제 안 됨」. 다른 Protocol을 Apply한 뒤에 지울 수 있고, Applied 행의 체크박스는 비활성화\n\n세 답은 2026-12-03에 다른 요청 R022에서 이미 반영됐습니다. 작업 기록 `20261201-하승현-protocol-setting`도 5단계까지 마쳐 「끝남」 상태입니다. R018만 고객 검토를 기다리는 「보류」로 남아 있었기 때문에 다시 묻지 않고 닫았습니다.\n\n이번에는 Figma와 문서를 고치지 않아서 `frames`를 비워 보냈고, 캡처와 변경 이력도 새로 생기지 않습니다.",
+      "cut": false
+    }
+  ],
+  "work": "20261201-하승현-protocol-setting",
+  "handoff": null,
+  "prevNote": {
+    "at": "2026-12-08T13:13:06+09:00",
+    "text": "새로 설치해 요청 목록에서 빠졌던 요청을 변경 이력에서 되살렸습니다(2026-12-08 13:13, 그때 「보류」).\n\n케이스 3 · 4단계 · 20261201-하승현-protocol-setting — Q11 · Q22 답을 반영하고 기계 검사를 통과했습니다. 요청자가 답할 항목은 모두 풀렸고, 고객 UX 검토를 기다립니다.\n\n**[반영]**\n- Extraction Protocol (TI-STN-03-02) #5-5 [Copy]: Protocol이 25개일 때 Alert 노출 → `Alert 노출 : Alert_057` (C28, Q11의 답)\n  - Alert 카탈로그 새 줄 Alert_057 (Warning): Maximum number of protocols reached. / You can save up to 25 protocols. Delete a protocol and try again. / OK (닫힘, 목록 유지)\n  - 화면 MD 「Alert · Confirm · Toast」 표 · 호출하는 화면 줄에 더함\n- Q11 사용자 확인 라벨 · 사용자 확인 목록을 지움 (이 화면에 남은 항목이 없어 목록 프레임도 지움)\n- 패널 글이 한 줄 늘어 기획 프레임 높이 +12 (케이스 프레임 · 섹션 함께)\n- Q22 (요청자 확인 22): Common UX 담당에게 맡김으로 기록 — `Table/Cell` Center · Right 변형은 그대로, 이 작업 화면은 직접 맞춘 글 그대로 둠\n\n**[기계 검사]**\n- TI-STN-03-02 다시 검사 통과 (Alert 코드 표 · 화면 MD = 패널 · 라벨/목록 1:1 · 패널 높이 · 섹션 여백)\n\n**[기다림]**\n- 고객 UX 검토: 질의가 있으면 적어 주세요.\n- Q1 Pre-Treatment Protocol 최대 개수 (DS-0027) · Q2 Sample Type별 Process 최대 개수 (DS-0028) · Q3 사용 중 Protocol 삭제 (DS-0029)는 고객 답을 기다림 (라벨 · 목록 남김)\n- 세 질문이 풀리고 질의가 없으면 UX 확정 여부를 묻습니다.\n\n규칙 점검: 4단계 절차 1 순서 3 · 4 「해결 시 처리」 · 기계 검사 지킴. 기획 진행 표시는 케이스 3이라 바꾸지 않음. 화면 나눠 그리기 해당 없음 - 고친 화면 1개\n\n작업 기준: basis 2026-12-01 09:55 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 정책서 @원본 · UX가이드 Common UX 가이드 (UX가이드_Common) · 기준데이터 없음 · 화면 정의서 없음"
+  },
+  "uid": "WBAH-R018",
+  "case": "",
+  "takeover": null
+}

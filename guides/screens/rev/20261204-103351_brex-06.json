@@ -1,0 +1,12 @@
+{
+  "rev": "20261204-103351_brex-06",
+  "by": "Claude",
+  "at": "2026-12-04T10:33:51+09:00",
+  "note": "LI-TSS-RGE-02 케이스: 안내 문구 칸의 「To use available …, click [Delete] …」 5문장 뒤에 (숨김) 표시 (J1165 Q1 답)",
+  "base": "20261203-170633_brex-06-2",
+  "pc": "BREX_06",
+  "req": "케이스: J1165 이어서 - Q1: (숨김) 표시",
+  "jobId": "J1182",
+  "file": "asis/material-setup/LI-TSS-RGE-02.md",
+  "orig": true
+}

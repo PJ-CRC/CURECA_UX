@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-185230",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T18:52:30+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Setting  Ⓛ / Ⓣ ",
+  "frame": "LI-SVS-01-P (2.1 2차 기획)",
+  "nodeId": "8376:350368",
+  "type": "",
+  "text": "기획 디스크립션 머리 칸 화면 이름 · 경로를 IA에 맞춤",
+  "note": "화면 → Tube Setting Details, 경로 Setting > Tube Setting > Tube Setting Details (빨간 글씨), 화면 Sample Type의 Type * → Type (필수 아님, tobe MD C1과 같게)\n근거: IA ia-screens.csv (Tube Setting · Tube Setting Details, 2026-12-14 IA 변경 기록 26번) · 요청자 결정",
+  "shot": ""
+}

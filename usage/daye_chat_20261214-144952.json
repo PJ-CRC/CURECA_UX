@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261214-144952",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-14T14:49:52+09:00",
+  "from": "2026-12-14T14:39:30+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "오늘 수동으로 고친 부분이 있어 이거 기준으로 모두 업데이트 해야대 Account Setting_tobe(완료) - 대조완료에 UI 기준으로 U…",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-5": 43
+  },
+  "calls": 43,
+  "input": 92,
+  "cacheWrite": 109331,
+  "cacheRead": 8157245,
+  "output": 39504,
+  "total": 8306172,
+  "usd": 3.2965
+}

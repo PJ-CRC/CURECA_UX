@@ -6,7 +6,7 @@
 
 | User Type | 누가 갖나 | 권한 | 계정 생성 |
 | --- | --- | --- | --- |
-| Service | 장비를 설치·셋팅하는 고객사 직원 | 숨겨진 기능까지 모든 메뉴 | 최초 설치 때는 Service 계정만 있음. 설치 후 고객사에서 고객용 Admin 계정을 만들어 전달 (User 계정도 만들 수 있음) |
+| Service | 장비를 설치·셋팅하는 고객사 직원 | 숨겨진 기능까지 모든 메뉴 | 최초 설치 때 있는 Service 계정 1개뿐 (ID는 Service, 새로 만들거나 지울 수 없음, Account Setting 목록에 보이지 않아 User Type 등도 바꿀 수 없음 — POL-ACC-001 규칙 6, 2026-12-14). 설치 후 고객사에서 고객용 Admin 계정을 만들어 전달 (User 계정도 만들 수 있음) |
 | Admin | 장비를 구매한 기관의 관리자 | 운영 관리 메뉴 (Protocol 셋팅, 계정 셋팅 등) | Admin·User 계정 생성 (신규 계정 기본값 User, 둘 중 하나 선택) |
 | User | 구매 기관에서 검사를 하는 사용자 | 권한이 부여된 기본 메뉴와 기능만 | 없음 |
 
@@ -23,7 +23,7 @@
 
 ## 3. 요약 (2026-10-30)
 
-- **모든 User Type:** Event History (Status Control, Note Writing 포함), Run의 Check Test Protocol 단계, Quick Start, Test Management, Sample Tracking, Instrument Door Control, Inventory, Information > Program
+- **모든 User Type:** Event History (Status Control, Note Writing 포함), Run의 Check Test Protocol 단계, Quick Start, Test Management, Sample Tracking, Instrument Door Control, Inventory, Information > Program, Information > Run Report (T-IOS만, 2026-11-02 SM7; 2026-12-09 메뉴 이름 DS-0049)
 - **Service와 Admin (User 제외):** Setting > Policy Setting, Protocol Setting, System Setting, Account Setting, SMTP Setting
 - **Service만:** Setting > Tube Setting, Assay Pack Setting, Policy Setting의 NC/PC Dispensing Order·Sample Dispensing Options 영역, Instrument의 Error Rate 표시, [Exit]
 - **Check Test Protocol 단계:** User Type과 관계없이 모두 쓸 수 있습니다. 다만 이 단계를 Run 준비 단계에 넣을지는 Setting에서 정하며, 사용으로 설정했을 때만 단계에 나옵니다. 이 설정은 Setting에 들어갈 수 있는 Service와 Admin만 바꿀 수 있습니다.

@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261214-193428",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T19:34:28+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "kI8nm6HBJsfBa4fbReZwgh",
+  "fileName": "1-2. CURECA_기획/디자인 작업방(Part.2)",
+  "page": "Setting  Ⓛ / Ⓣ ",
+  "frame": "LI-STN-01-04 (2.1 2차 기획)",
+  "nodeId": "6596:295707",
+  "type": "",
+  "text": "Analyze Breakpoint 버튼 Close → OK",
+  "note": "화면 버튼 Close → OK, 디스크립션 「~~[Close]~~ [OK] 버튼」 (빨간 글씨)\n근거: Tobe · UI와 같게 (요청자 결정 2026-12-14)",
+  "shot": ""
+}

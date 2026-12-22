@@ -1,7 +1,7 @@
 ---
 id: POL-LOD-003
 title: STAT Storage
-summary: STAT Storage는 Sample Socket만 받으며, 사용자 접근 공간 4칸과 Buffer 공간 8칸으로 나뉘고, Run 중에 넣은 STAT Sample은 Trolley의 Sample보다 먼저 검사하고, 쓴 Sample은 사용자 접근 공간으로만 돌아옴
+summary: STAT Storage는 Sample Socket만 받으며, 사용자 접근 공간 4칸과 Buffer 공간 8칸으로 나뉘고, Run 중에 STAT Storage에 넣은 Sample은 Trolley의 Sample보다 먼저 검사하고, 쓴 Sample은 사용자 접근 공간으로만 돌아옴
 domain: LOD
 menus: [Material Setup, Run]
 cids: [LI-TSS-DXI-01, LI-RUN-01]
@@ -18,8 +18,8 @@ replaced_by:
 
 ## 정의
 
-- STAT Storage: Sample Preparation Module의 Storage. 사용자 접근 공간과 Buffer 공간(8칸)으로 나뉨. 사용자 접근 공간은 Sample Preparation 제조사에 따라 단디메카 4칸, 로체시스템즈 3칸으로 운영할 예정임 (Teams 글 T13. 원문 "반디"는 단디메카의 오타, 2026-11-06 사용자 확인)
-- STAT Sample: STAT Storage로 넣는 응급 Sample (POL-SMP-008)
+- STAT Storage: Sample Pre-treatment Module의 Storage. 사용자 접근 공간과 Buffer 공간(8칸)으로 나뉨. 사용자 접근 공간은 Sample Pre-treatment 제조사에 따라 단디메카 4칸, 로체시스템즈 3칸으로 운영할 예정임 (Teams 글 T13. 원문 "반디"는 단디메카의 오타, 2026-11-06 사용자 확인)
+- STAT Sample: LIS에서 오더를 받을 때 STAT(응급) 값이 체크되어 온 Sample (POL-SMP-008). STAT Storage에는 STAT Sample뿐 아니라 일반 Sample도 넣을 수 있음
 
 ## 규칙
 
@@ -41,7 +41,7 @@ replaced_by:
 ## 질문
 
 1. ~~"반디"가 어느 제조사인지, 화면에 반영해야 하는지~~ → 단디메카. 화면은 같고 칸 수 영역만 3 · 4 (규칙 5, 2026-11-06 답)
-2. (규칙 4) 돌아올 때까지 막힌 칸을 스캔하면 띄울 알럿 ID, 화면에서 막힌 칸을 어떻게 보여 주는지
+2. (규칙 4) 돌아올 때까지 막힌 칸을 스캔하면 띄울 Alert ID, 화면에서 막힌 칸을 어떻게 보여 주는지
 3. 사용자 접근 공간이 모두 막혀 있으면 STAT Sample을 넣을 수 없는지
 
 ## 근거
@@ -59,3 +59,5 @@ replaced_by:
 | | 2026-11-03 | 최초 작성 (이전 ID: 팀원 POL-DCK-04) | |
 | | 2026-11-03 | STAT Storage는 Sample Socket만 (MS14) | 사용자 답변 |
 | | 2026-11-06 | 사용자 접근 공간 칸 수를 제조사별로(단디메카 4 · 로체시스템즈 3칸), Rack이 돌아올 칸은 비워 둠 (규칙 4), 화면은 칸 수 영역만 다름 (규칙 5) | Teams 글 T13, 사용자 확인 |
+| | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
+| | 2026-12-09 | STAT Sample 정의를 「LIS에서 STAT 값이 체크되어 온 Sample」로 바꾸고, STAT Storage에는 일반 Sample도 넣을 수 있음을 더함. 요약의 먼저 검사하는 대상을 STAT Storage에 넣은 Sample로 고침 | DS-0047 (작업 기록 20261208-서보경-run-report) |

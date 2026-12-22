@@ -1,0 +1,13 @@
+{
+  "rev": "20261117-155203_brex-06-7",
+  "by": "최고관리자",
+  "at": "2026-11-17T15:52:03+09:00",
+  "note": "직접 수정(자동 기록): Sample Type 선택 입력(규칙 4), LIS Tube Type 유무에 따라 찾는 방법(규칙 5 · 6), 이유 · 질문 더함 / 용어 Service Mode → L-IOS Client Mode, TSS Mode → MS Mode, 데이터 경로 `policy/client-mode-matrix.csv` · `policy/client-mode.md` (규칙 뜻은 그대로)",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "tst/POL-TST-009.md",
+  "orig": true,
+  "auto": true
+}

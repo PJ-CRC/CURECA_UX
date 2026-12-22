@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261214-160746",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-14T16:07:46+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "SA_Instrument_tobe(완료) - 대조중",
+  "frame": "TI-STA-05-01 / 05-02 / 06-01 / 06-02",
+  "nodeId": "5890:3",
+  "type": "",
+  "text": "SA Instrument Tobe · UI 문구 대조 반영",
+  "note": "UI 기준: 단위 괄호 뺌, Y축 눈금 단위 뺌, 날짜 01/01, 기간 한 칸, Tooltip 요일 · Total 나눔(06-01 합계 줄 없음), Error Rate Trend(Cumulative), 06-02 값 %. UX 기준: UI Select All, Module 이름 띄어쓰기. 언어셋 LID-STA-060 · 025 · SPT-023 · 요일 CID, tobe MD 4개, UX 화면 · Case · Panel, UI 반영",
+  "shot": "shots/daye_20261214-160746.jpg"
+}

@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-160826_daye",
+  "by": "Claude",
+  "at": "2026-12-03T16:08:26+09:00",
+  "note": "alert-catalog-ms.csv: Figma MS Alert · MS Confirm 섹션 기준으로 다시 씀 (Alert 34 · Confirm 28, 이전 ID 칸 뺌)",
+  "base": "alert-catalog-ms.csv",
+  "pc": "DAYE",
+  "req": "../alert/alert-catalog-ms.csv: 채팅 요청 — Figma에 새로 올린 MS Alert · Confirm · Toast 섹션으로 MS 카탈로그를 다시 정리 (예전 Alert-ms · Confirm-ms는 잘못된 파일)",
+  "jobId": "",
+  "file": "../alert/alert-catalog-ms.csv",
+  "orig": true
+}

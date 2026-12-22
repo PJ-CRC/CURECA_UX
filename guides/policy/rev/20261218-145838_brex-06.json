@@ -1,0 +1,14 @@
+{
+  "rev": "20261218-145838_brex-06",
+  "by": "Claude",
+  "reqBy": "최고관리자",
+  "at": "2026-12-18T14:58:38+09:00",
+  "note": "규칙 10 더함: Spare Cap Status (Low, 이벤트 알림 받으면 Insufficient)",
+  "base": "",
+  "pc": "BREX_06",
+  "req": "",
+  "jobId": "",
+  "file": "inv/POL-INV-003.md",
+  "orig": true,
+  "chat": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1100",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-03T14:56:46+09:00",
+  "from": "2026-12-03T14:49:31+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "화면 정의서: LI-TSS-PSI Prepare Carrier (J1100)",
+  "models": {
+    "claude-opus-5-5": 38
+  },
+  "calls": 38,
+  "input": 71,
+  "cacheWrite": 161129,
+  "cacheRead": 4584990,
+  "output": 49773,
+  "total": 4795963,
+  "usd": 3.2018,
+  "workMin": 7.2
+}

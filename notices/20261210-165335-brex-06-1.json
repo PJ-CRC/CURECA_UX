@@ -1,0 +1,12 @@
+{
+  "id": "20261210-165335-brex-06-1",
+  "at": "2026-12-10T16:53:35+09:00",
+  "to": "안종범",
+  "team": "",
+  "kind": "update",
+  "title": "Workbench 업데이트가 필요합니다",
+  "body": "anjongbeom-ui-MacBookAir-2.local의 Workbench가 v0.37.5입니다(최신 v0.39.0). 위쪽 메뉴의 [업데이트]를 누르거나 Figma AI Run을 다시 실행하세요.",
+  "link": "",
+  "from": "최고관리자",
+  "key": "ver:anjongbeom-ui-macbookair-2-local:0.37.5"
+}

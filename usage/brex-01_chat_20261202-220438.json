@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261202-220438",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-02T22:04:38+09:00",
+  "from": "2026-12-02T22:03:30+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "이렇게 해보자 업데이트해줘.",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 5
+  },
+  "calls": 5,
+  "input": 12,
+  "cacheWrite": 9676,
+  "cacheRead": 2764801,
+  "output": 8033,
+  "total": 2782522,
+  "usd": 0.7911
+}

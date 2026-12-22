@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261204-180502",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T18:05:02+09:00",
+  "from": "2026-12-04T16:24:34+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "앞으로는 없을 것 같아 그냥 제외해줘",
+  "turns": 20,
+  "models": {
+    "claude-opus-5-5": 177
+  },
+  "calls": 177,
+  "input": 398,
+  "cacheWrite": 298992,
+  "cacheRead": 40381265,
+  "output": 109944,
+  "total": 40790599,
+  "usd": 12.6687
+}

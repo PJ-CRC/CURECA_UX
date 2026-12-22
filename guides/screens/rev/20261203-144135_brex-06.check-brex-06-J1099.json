@@ -1,0 +1,70 @@
+{
+  "jobId": "J1099",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-03T16:57:05+09:00",
+  "status": "반영",
+  "note": "수정 요청 7건 등록: J1103, J1104, J1105, J1106, J1107, J1108, J1109",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../alert/alert-catalog-ms.csv",
+      "change": "MS_Confirm_026이 카탈로그에서는 「Confirm Waste Bin/bottle emptied?」(Inventory)인데 새 LCR-01-02 · 01-04 디스크립션은 「다른 검체 Trolley를 골라 적재한 소모품 Tray 스캔」에 씁니다. MS_Confirm_027(Trolley 선택 & 필요 항목 외 소모품/시약, LCR-01-03 · 01-03-01)은 카탈로그에 없습니다. 또 MS_Alert_001 확인할 점(첫 스캔 화면 제외 · 소모품 Tray 필요 목록 외 항목)이 새 LCR(01-02 · 01-04 · 02-01 · 02-03 모두 MS_Alert_001, 필요 항목 외는 MS_Confirm_027)과 다르고, MS_Alert_020 사용 화면에서 LCR-01-03 · 01-03-01이 빠졌습니다. 「삭제」로 둔 MS_Alert_004 · 021 · 022 · 032와 MS_Confirm_007 ~ 012는 새 LCR 디스크립션이 아직 부릅니다. MS_Confirm_023(「delete … sections」, Delete | Close) · MS_Alert_033(「The deletion is complete.」)도 LI-TSS-CMP-01 세부 정의(「remove … slots/floors」, Cancel | Remove)와 다릅니다. 실제 Alert / Confirm 페이지와 대조해 ID · 사용 화면 · 사용 여부를 맞춥니다."
+    },
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../alert/toast-catalog-ms.csv",
+      "change": "MS_Toast_003 확인할 점에 새 LCR-01-03 세부 정의의 「Skip이면 Sub title의 M(필요 수량) 미노출」이 없고, LCR-01-03-01은 「팝업 유지 & MS_Toast_003」입니다. MS_Toast_006 · 008(완료 화면 진입), 009 · 010 · 011 사용 화면은 새 디스크립션과 같으니 확인만 합니다."
+    },
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../ia/ia-screens.csv",
+      "change": "화면 이름이 새 화면 정의서 제목과 다릅니다: LI-TSS-PSI-LCR-01-01 「Check the Consumable & reagent」 → 「Check required quantities」, LCR-01-03 「Scan loaded socket」 → 「Load materials」, LCR-01-04 「Confirm the socket」 → 「Confirm the tray」, LI-TSS-CMP-01 「Select positions to delete」 → 「Select positions to remove」."
+    },
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../language-set/db/material-setup.md",
+      "change": "LCR-01-03-01(STEP 1. Guide 팝업) 아래 버튼이 새 프레임 원문에서 「Remove」인데 언어셋은 LID-RUN-011 「OK」로 적혀 있습니다. Figma 글자가 맞는지(오기인지) 확인한 뒤 언어셋 또는 화면 정의서 한쪽을 맞춥니다. 「Load Materials」(LID-MAS-147)와 화면 제목 「Load materials」의 대소문자도 확인합니다."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "POL-MAT-007 Consumable·Reagent 적재 (Tray, Trolley)",
+      "change": "규칙 3(필요 목록 외 MS_Alert_001 · 다 채운 항목 MS_Alert_020)이 새 LCR-01-03과 다릅니다 - 필요 항목 외는 MS_Confirm_027, 필요 수량을 넘어도 그대로 적재(06/05), MS_Alert_020 없음. 규칙 7(Guide 팝업 중 MS_Alert_020)도 MS_Toast_010 · 011 · MS_Confirm_027로 바뀌었고, 규칙 9에 「다른 검체 Trolley를 골라 적재한 Tray → MS_Confirm_026」이 없습니다. 규칙 1의 Select Trolley 목록 조건(Run Start 전)은 LI-TSS-PSI-01 새 노출 조건(검체 trolley 마지막 socket이 회수 trolley 반환 전)과 다르고, 예외의 「필요 수량 초과 허용 · 현업 문의 중」과 alerts 목록도 맞춰야 합니다. 정해지지 않은 정책이면 논의 대상으로 올립니다."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "POL-MAT-003 신규 작업 Confirm (용도 전환, 위치 교체, 새 위치로 옮김)",
+      "change": "Consumable Tray(LCR-01) 흐름에 A · B · C 외 Confirm 둘이 새로 생겼습니다: MS_Confirm_026(다른 검체 Trolley 몫으로 적재한 소모품 Tray 스캔, LCR-01-02 · 01-04)과 MS_Confirm_027(Trolley 선택 & 필요 항목 외, LCR-01-03 · 01-03-01, Case 1이면 010 → 027 연속). 표 · 규칙에 넣을지 정합니다(카탈로그에서 007 ~ 012가 「삭제」인 것도 함께)."
+    },
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "POL-MAT-005 스캔 순서와 하이라이팅 적재",
+      "change": "규칙 7은 MS_Alert_001을 각 흐름 첫 스캔 화면에 넣지 않는다고 하는데, 새 LCR 디스크립션은 첫 스캔 화면(LCR-01-02 · 02-01)과 완료 화면(01-04 · 02-03)에도 「스캔 가능 항목 외 → MS_Alert_001」을 둡니다(SAM과 같은 차이, J1090). 또 「Consumable Tray 필요 목록 외 항목 → MS_Alert_001」은 MS_Confirm_027로 바뀌었습니다."
+    },
+    {
+      "type": "proto",
+      "proto": "p20261201-m01",
+      "name": "Material Setup",
+      "fileKey": "eCzV8BJIXt1MGdKr3S4fgI",
+      "nodeId": "340:171573",
+      "frame": "LI-TSS-PSI-LCR",
+      "change": "LCR 화면(LCR · 01-01 ~ 02-03 · Select Trolley)이 Page 12의 예전 프레임(340:…) 그림입니다. 화면 정의서가 MS_Prepare Carrier(Load consumables and reagents into trolley) 페이지 새 프레임(365:294909 ~ 365:297583)으로 바뀌었으니 스텝 이름(Check required quantities · Load materials)과 Toast · Confirm 흐름을 새 프레임 기준으로 맞출지 확인하고 맞춥니다(prototype-sync)."
+    }
+  ]
+}

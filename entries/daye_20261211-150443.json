@@ -1,0 +1,19 @@
+{
+  "id": "daye_20261211-150443",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-11T15:04:43+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Login_tobe(완료) - 대조중",
+  "frame": "LI-LOG-01",
+  "nodeId": "4076:23402",
+  "type": "",
+  "text": "LI-LOG-01 레이아웃 맞춤 (오른쪽 카드 · 왼쪽 정렬)",
+  "note": "정다예가 바꾼 LI-LOG-01 구조(로그인 영역 오른쪽, 로고 · 타이틀 · 서브 타이틀 왼쪽 정렬, 버튼 400 폭, 슬로건 x 252) 기준으로 TI-LOG-01을 같은 좌표로 맞추고, TI · LI-LOG-01/Case 화면 조각도 같은 정렬(로고 · 타이틀 왼쪽, 버튼 400 폭)로 고침. 글자 · 번호 바뀜 없음.",
+  "shot": "shots/daye_20261211-150443.jpg"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1176",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:27:09+09:00",
+  "from": "2026-12-04T10:26:36+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: 규칙 (J1176)",
+  "models": {
+    "claude-opus-5-5": 3
+  },
+  "calls": 3,
+  "input": 5,
+  "cacheWrite": 5038,
+  "cacheRead": 385046,
+  "output": 3729,
+  "total": 393818,
+  "usd": 0.1919,
+  "workMin": 0.5
+}

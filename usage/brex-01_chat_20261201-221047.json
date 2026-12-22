@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261201-221047",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T22:10:47+09:00",
+  "from": "2026-12-01T22:07:44+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정다예 기준으로 정책을 두고, 나머지 팀원들이 이야기를 덧대서 이런 이슈를 줄일 수 있는지 테스트 돌려서 최적의 rule 찾아봐봐",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 7
+  },
+  "calls": 7,
+  "input": 16,
+  "cacheWrite": 29620,
+  "cacheRead": 2587253,
+  "output": 18888,
+  "total": 2635777,
+  "usd": 1.1322
+}

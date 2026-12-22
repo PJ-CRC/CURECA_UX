@@ -1,0 +1,19 @@
+{
+  "id": "desktop-shje23r_20261213-171029",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-13T17:10:29+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DESKTOP-SHJE23R",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Account Setting_tobe(완료) - 대조중",
+  "frame": "TI-STN-05-02-P/Case",
+  "nodeId": "5455:2428",
+  "type": "",
+  "text": "Account Setting Tobe · UI 문구 대조 확정 반영",
+  "note": "UX: 1-2 Password 라벨 · Copied! Tooltip, 1-3 메일 실패 Popup을 UI 구조로(Account Created / The new account has been successfully created. + 빨간 안내 상자 Email Delivery Failed), 디스크립션 맞춤",
+  "shot": "shots/desktop-shje23r_20261213-171029.jpg"
+}

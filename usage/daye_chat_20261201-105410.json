@@ -1,0 +1,30 @@
+{
+  "id": "daye_chat_20261201-105410",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-01T10:54:10+09:00",
+  "from": "2026-12-01T10:52:04+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "그렇게 고쳐",
+  "turns": 1,
+  "models": {
+    "claude-opus-5-5": 11
+  },
+  "calls": 11,
+  "input": 26,
+  "cacheWrite": 15830,
+  "cacheRead": 1317665,
+  "output": 7755,
+  "total": 1341276,
+  "usd": 0.5454
+}

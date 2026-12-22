@@ -1,0 +1,13 @@
+{
+  "rev": "20261126-173612_anjongbeom-ui-macbookair-2-local",
+  "by": "안종범",
+  "at": "2026-11-26T17:36:12+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 표 내용",
+  "base": "20261120-111938_anjongbeom-ui-macbookair-2-local",
+  "pc": "anjongbeom-ui-MacBookAir-2.local",
+  "req": "",
+  "jobId": "",
+  "file": "language-set/sheet02.csv",
+  "orig": true,
+  "auto": true
+}

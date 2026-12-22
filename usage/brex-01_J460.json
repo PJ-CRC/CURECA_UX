@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J460",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-10T09:35:15+09:00",
+  "from": "2026-12-10T09:34:47+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "정책서: 3. 요약 (2026-10-30) (J460)",
+  "models": {
+    "claude-opus-5-5": 4
+  },
+  "calls": 4,
+  "input": 8,
+  "cacheWrite": 10722,
+  "cacheRead": 415782,
+  "output": 2296,
+  "total": 428808,
+  "usd": 0.2149,
+  "status": "완료",
+  "workMin": 0.4
+}

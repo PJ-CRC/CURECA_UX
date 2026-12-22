@@ -1,0 +1,12 @@
+{
+  "rev": "20261207-135138_daye",
+  "by": "Claude",
+  "at": "2026-12-07T13:51:38+09:00",
+  "note": "Figma에만 있던 정의 줄(동작 · 크기 · Case · 참고)을 MD에 옮김: 5-d · 5-f · 5-h · 5-j · 5-k · 5-m(1/4) · 5-o · 5-s",
+  "base": "20261207-111159_daye",
+  "pc": "DAYE",
+  "req": "Common UX MD ↔ Figma 검토에서 Figma에만 있던 정의 줄 옮기기 (정다예 채팅 2026-12-07)",
+  "jobId": "",
+  "file": "../common-ux/comm-index.md",
+  "orig": true
+}

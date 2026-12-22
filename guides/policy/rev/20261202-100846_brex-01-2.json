@@ -1,0 +1,13 @@
+{
+  "rev": "20261202-100846_brex-01-2",
+  "by": "서보경",
+  "at": "2026-12-02T10:08:46+09:00",
+  "note": "직접 수정(자동 기록): 규칙 5를 화면 · 영역별로 나눠 명시: Event History 목록 요약의 Items는 Status와 관계없이 검색 결과 전체 개수, Open은 그중 Open 개수, 그 밖의 화면은 Open만 셈 (예전 문장이 Items까지 Open만 세는 것으로 읽혀 화면과 어긋남) / 규칙 6 한 건만 보여 주는 영역은 Error Level 최신 건 우선(없으면 Warning 최신 건), 아이콘도 그 Level",
+  "base": "",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "evt/POL-EVT-001.md",
+  "orig": true,
+  "auto": true
+}

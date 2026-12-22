@@ -1,0 +1,20 @@
+Language set review – Clinician service,,,,
+,,,,
+Purpose,Please review the existing translations of each English string. English is the source (default) language.,,,
+How to read,"1) Each screen has its own sheet. The table of strings is at the top. The images below the table (""Reference images"") show the screen.",,,
+,"2) Red numbers on the images match the ""No."" column in the table.",,,
+,"3) Each string is numbered only once in this file, where it first appears. Later images and sheets show only new strings.",,,
+How to comment,"Write your comment in the ""Comment"" column of your language. If the translation is fine, leave it empty or write ""OK"".",,,
+Placeholders,"Values in curly braces or between $ signs (e.g. {title}, $N$) are replaced by a name or a number. Do not translate placeholders, and keep them in the sentence.",,,
+Do not translate,"Numbers, dates, IDs and the product name STAgora.",,,
+String ID,"Internal ID for the development team. ""(shared)"" marks a string shared with other services. No action needed.",,,
+Not in language set,"17 strings are shown on the screens but were not found in the language set. Each sheet lists them in red under ""Strings not in the language set"" (below the table, above the images), with the name of the Figma frame in ""Figma frame ID"".",,,
+,,,,
+Sheets,,,,
+Sheet,Screen,Screen ID,Strings on images,Not in language set
+01 Trends Dashboard,Hospital vs Regional Trends - dashboard,CL-TRE,24,4
+02 Tabs & Global Filter,"Disease group tabs, assay info and global filter",CL-TRE,4,2
+03 Local Filter,Local filter and no-data states,CL-TRE,1,5
+04 Chart Tabs,Bar chart by tab,CL-TRE,18,0
+05 No-data Cases,Result cases without data,CL-TRE,6,1
+06 HPV & SNP,HPV and SNP cases,CL-TRE,7,5

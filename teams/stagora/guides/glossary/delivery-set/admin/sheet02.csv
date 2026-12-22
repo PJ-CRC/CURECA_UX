@@ -1,0 +1,103 @@
+Labs – Lab Info tab,,,,,,,,,,,,,,,,
+"Screen ID: AD-LAB, AD-LAB-01-T, COM-03  ·  Reference images are below the table. Red numbers on the images = ""No."" in the table",,,,,,,,,,,,,,,,
+"Numbers with a decimal point (e.g. 4.1) are strings that appear only in certain cases (e.g. an option list, a message, an alert or a toast after an action), so they may not be visible in the reference images. The ""Screen area"" column says when they appear.",,,,,,,,,,,,,,,,
+No.,Image,Screen area,UI element,English (source),Korean (ko-KR),de-DE,Comment (de-DE),es-ES,Comment (es-ES),it-IT,Comment (it-IT),fr-FR,Comment (fr-FR),pt-PT,Comment (pt-PT),String ID
+1,A,Lab Info tab,Title / label,All Labs,Lab 목록,,,,,,,,,,,Admin-title-71
+1.1,A,Message in lab list 1 when there is no lab,Text,Please add the new lab.,Lab을 추가해주세요,,,,,,,,,,,Admin-txt-79
+2,A,Lab Info tab,Text,Status,상태,,,,,,,,,,,Admin-txt-150
+3,A,Lab Info tab,Text,Service,서비스,,,,,,,,,,,Admin-txt-1244
+4,A,Lab Info tab,Text,All,전체,Alle,,Todos,,Tutti,,Tous,,Todos,,Common-txt-55 (shared)
+4.1,A,Option of drop-down list 4 (Service),Text,STAgora Cloud Service,STAgora 클라우드 서비스,,,,,,,,,,,Admin-txt-1245
+5,A,Lab Info tab,Button,Add Lab,Lab 추가,Labor hinzufügen,,Añadir laboratorio,,Aggiungi laboratorio,,Ajouter un laboratoire,,Adicionar laboratório,,Common-btn-256 (shared)
+6,A,Lab Info tab,Text,Please enter lab name,Lab을 검색해주세요,,,,,,,,,,,Admin-txt-10
+7,A,Lab Info tab,Title / label,Lab Info,검사실 정보,,,,,,,,,,,Admin-title-72
+8,A,Lab Info tab,Title / label,Relay Server Info,릴레이 서버 정보,,,,,,,,,,,Admin-title-73
+9,A,Lab Info tab,Text,IP Access Control,IP 접근 제어,,,,,,,,,,,Admin-txt-532
+10,A,Lab Info tab,Title / label,GMCS Settings,GMCS 설정,,,,,,,,,,,Admin-title-912
+11,A,Lab Info tab,Text,Config,설정,,,,,,,,,,,Admin-txt-608
+12,A,Lab Info tab,Text,Lab ID,Lab ID,,,,,,,,,,,Admin-txt-74
+13,A,Lab Info tab,Text,Domain,도메인,,,,,,,,,,,Admin-txt-293
+14,A,Lab Info tab,Text,Corporate,법인,,,,,,,,,,,Admin-txt-410
+15,A,Lab Info tab,Title / label,Continent,대륙,,,,,,,,,,,Admin-title-873
+16,A,Lab Info tab,Title / label,Country,국가,,,,,,,,,,,Admin-title-874
+17,A,Lab Info tab,Text,Province / City,시/도,,,,,,,,,,,Admin-txt-415
+18,A,Lab Info tab,Text,Address,주소,,,,,,,,,,,Admin-txt-76
+19,A,Lab Info tab,Text,Geotag,위/경도,,,,,,,,,,,Admin-txt-77
+20,A,Lab Info tab,Text,Phone number,휴대폰 번호,,,,,,,,,,,Admin-txt-78
+21,A,Lab Info tab,Text,Email,이메일,,,,,,,,,,,Admin-txt-23
+22,A,Lab Info tab,Text,Select if the hospital has an on-site laboratory.,병원 내 검사실이 있는 경우 선택해 주세요.,,,,,,,,,,,Admin-txt-1085
+23,A,Lab Info tab,Text,Hospital,병원,,,,,,,,,,,Admin-txt-12
+24,A,Lab Info tab,Text,SG Viewer Premium,SG Viewer 프리미엄,,,,,,,,,,,Admin-txt-1246
+25,A,Lab Info tab,Button,Edit,수정,Bearbeiten,,Editar,,Modifica,,Modifier,,Editar,,Common-btn-132 (shared)
+26,A,Lab Info tab,Title / label,Labs,검사실 관리,,,,,,,,,,,Admin-title-1
+27,A,Lab Info tab,Title / label,FAQ,FAQ,,,,,,,,,,,Admin-title-3
+28,A,Lab Info tab,Title / label,Inquiries,문의내역 관리,,,,,,,,,,,Admin-title-2
+29,A,Lab Info tab,Title / label,Master Data,마스터 관리,,,,,,,,,,,Admin-title-7
+30,A,Lab Info tab,Text,Product,상품,,,,,,,,,,,Admin-txt-445
+31,A,Lab Info tab,Title / label,Admin Log,관리자 로그,,,,,,,,,,,Admin-title-5
+32,A,Lab Info tab,Title / label,Admin,관리자 계정 관리,,,,,,,,,,,Admin-title-6
+33,A,Lab Info tab,Title / label,Privacy Policy,개인정보 처리방침,,,,,,,,,,,Admin-title-1129
+34,A,Lab Info tab,Text,Audit Log,보안 로그,,,,,,,,,,,Admin-txt-1090
+35,A,Lab Info tab,Text,English,영어,,,,,,,,,,,Admin-txt-846
+36,A,Lab Info tab,Button,Logout,로그아웃,,,,,,,,,,,Admin-btn-679
+37,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Text,Lab name,Lab 이름,,,,,,,,,,,Admin-txt-89
+38,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Text,"Notice
+Country code is automatically filled based on the selected country.
+Lab code must be 4 uppercase letters (A–Z).","유의사항
+국가코드는 선택한 국가의 코드가 자동으로 채워집니다.
+Lab 코드는 영어 대문자(A-Z) 4자리로 입력합니다.",,,,,,,,,,,Admin-txt-88
+39,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Text,Please select country code,국가 코드를 선택해주세요,,,,,,,,,,,Admin-txt-96
+40,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Text,Please enter phone number,휴대폰 번호를 입력해주세요,,,,,,,,,,,Admin-txt-97
+41,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Button,Cancel,취소,Abbrechen,,Cancelar,,Annulla,,Annuler,,Cancelar,,Common-btn-119 (shared)
+42,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Button,Save,저장,Speichern,,Guardar,,Salva,,Enregistrer,,Guardar,,Common-btn-117 (shared)
+43,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Title / label,Save Changes,변경사항 저장,Änderungen speichern,,Guardar cambios,,Salva modifiche,,Enregistrer les modifications,,Salvar alterações,,Common-title-280 (shared)
+44,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Message,You can switch tabs after saving your changes. Would you like to save your changes?,"수정된 내용을 저장해야, 탭 간 이동이 가능합니다. 변경사항을 저장하시겠습니까?",Sie können den Tab erst nach dem Speichern Ihrer Änderungen wechseln. Möchten Sie Ihre Änderungen speichern?,,Podrá cambiar de pestaña después de guardar los cambios. ¿Desea guardar los cambios?,,È possibile cambiare scheda solo dopo aver salvato le modifiche. Salvare le modifiche?,,Vous pourrez changer d'onglet après avoir enregistré vos modifications. Souhaitez-vous enregistrer vos modifications ?,,Você poderá alternar entre as abas após salvar suas alterações. Deseja salvar as alterações?,,Common-alt-txt-281 (shared)
+45,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Button,Confirm,확인,Bestätigen,,Confirmar,,Conferma,,Confirmer,,Confirmar,,Common-btn-122 (shared)
+46,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Title / label,Status Changes,상태 변경,,,,,,,,,,,Admin-title-965
+47,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Message,Do you really want to change the status?,상태를 변경하시겠습니까?,,,,,,,,,,,Admin-alt-txt-966
+48,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Title / label,Delete Hospital,병원 삭제,,,,,,,,,,,Admin-title-1086
+49,B,Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),Message,Do you really want to delete hospital? Multi role user will also be removed.,병원을 삭제하시겠습니까? 통합 회원도 함께 삭제됩니다.,,,,,,,,,,,Admin-alt-txt-1087
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Reference images,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image A – Lab Info tab,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+Image B – Lab Info – edit mode and pop-ups (AD-LAB-01-01-T),,,,,,,,,,,,,,,,

@@ -1,0 +1,29 @@
+{
+  "id": "brex-06_J1163",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-04T10:22:31+09:00",
+  "from": "2026-12-04T10:21:50+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "연관 항목 찾기: 기준데이터 (J1163)",
+  "models": {
+    "claude-opus-5-5": 8
+  },
+  "calls": 8,
+  "input": 15,
+  "cacheWrite": 8997,
+  "cacheRead": 553075,
+  "output": 3755,
+  "total": 565842,
+  "usd": 0.2578,
+  "workMin": 0.6
+}

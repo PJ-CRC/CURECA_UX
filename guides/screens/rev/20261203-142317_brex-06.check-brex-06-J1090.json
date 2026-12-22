@@ -1,0 +1,47 @@
+{
+  "jobId": "J1090",
+  "pc": "BREX_06",
+  "by": "최고관리자",
+  "at": "2026-12-03T14:28:30+09:00",
+  "status": "반영",
+  "note": "수정 요청 5건 등록: J1091, J1092, J1093, J1094, J1095",
+  "scope": "spec",
+  "fileKey": "",
+  "items": [
+    {
+      "type": "doc",
+      "doc": "policy",
+      "docTitle": "정책서",
+      "section": "POL-MAT-005 스캔 순서와 하이라이팅 적재",
+      "change": "규칙 7은 MS_Alert_001을 「각 흐름의 첫 스캔 화면에는 넣지 않음」이라 하는데, 새 SAM 디스크립션은 첫 스캔 화면(SAM-01-01 · 02-01 · 03-01)과 완료 화면(01-04 · 02-03 · 03-03)까지 모든 화면에 「스캔 가능 항목 외 → MS_Alert_001」을 둡니다. 또 규칙 1은 위치 스캔 전 다른 항목으로 바꾸면 「스캔 완료 Toast」라 하는데, SAM-02-02 · 03-02는 이 경우 MS_Toast_018(The {item} has been replaced.)입니다. Figma 기준으로 규칙 7 · 1을 맞출지 정해 반영합니다(정해지지 않았으면 논의 대상으로)."
+    },
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../alert/alert-catalog-ms.csv",
+      "change": "MS_Alert_001 「확인할 점」의 「첫 스캔 화면 등 그 밖의 화면에는 넣지 않음」이 새 SAM 디스크립션(모든 SAM 화면에 MS_Alert_001)과 다릅니다. MS_Alert_011은 「삭제」인데 SAM-01-03 디스크립션 오류 Case 4가 아직 MS_Alert_011을 부르고, SAM-01-02에서는 빠졌으니 「사용 화면」을 「SAM-01-03, PKI-03, LPR-03」으로 고치고 사용 여부를 확인할 점에 적습니다."
+    },
+    {
+      "type": "doc",
+      "doc": "glossary",
+      "docTitle": "기준데이터",
+      "section": "../ia/ia-screens.csv",
+      "change": "LI-TSS-PSI-SAM-01-04 · 02-03 · 03-03 화면 이름이 「Confirm the socket scan」 · 「Confirm the tray scan」 · 「Confirm the trolley scan」입니다. 화면 정의서 제목(패널 화면 칸)대로 「Confirm the socket」 · 「Confirm the tray」 · 「Confirm the trolley」로 바꿉니다(LCR-01-04 · 02-03과 같은 이름)."
+    },
+    {
+      "type": "doc",
+      "doc": "screens",
+      "docTitle": "화면 정의서",
+      "section": "LI-TSS-CMP-01",
+      "change": "SAM-01-03 · 02-02 · 03-02 줄의 figma 링크가 예전 파일(kI8nm6…, 8011:131866 · 8011:132675 · 8011:132946)을 가리킵니다. SAM 화면 정의서처럼 MS_Prepare Carrier(Load Samples into Trolley) 페이지의 Remove 팝업 프레임으로 링크 · 노드를 바꾸고, SAM 화면 디스크립션에 새로 들어간 「Remove 시 해당 항목 카운팅 차감」이 이 문서 정의와 맞는지 확인합니다."
+    },
+    {
+      "type": "doc",
+      "doc": "screens",
+      "docTitle": "화면 정의서",
+      "section": "LI-TSS-PSI",
+      "change": "같은 페이지(MS_Prepare Carrier(Load Samples into Trolley))에 있는 공통 화면인데 이번에 고치지 않아 figma 링크 · 머리 문장이 예전 기준입니다. SAM 화면 정의서처럼 이 페이지 프레임 원문(화면 글자 GNB · LNB, 사용 컴포넌트, 디스크립션)으로 다시 맞춥니다."
+    }
+  ]
+}

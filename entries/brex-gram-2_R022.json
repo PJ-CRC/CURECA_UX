@@ -1,0 +1,112 @@
+{
+  "id": "brex-gram-2_R022",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-03T14:28:38+09:00",
+  "createdAt": "2026-12-03T10:15:12+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "reqId": "R022",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Protocol Setting_tobe(작업중)",
+  "pageId": "4397:17867",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "Q1~3 답변.\n\nQ1. 최대 개수 제한 없음\nQ2. 최대 개수 제한 없음\nQ3. 사용 중인 프로토콜 삭제 안 됨, 다른 프로토콜로 수정한 뒤, Apply 할 수 있도록 수정. Applied 처리된 Row는 체크박스 비활성화(선택할 수 없음)",
+  "note": "케이스 3 · 1 ~ 5단계 · 20261201-하승현-protocol-setting — 5단계를 마치고 작업 기록을 닫았습니다 (끝난 방식: 반영).\n\n**이번 차례에 고친 곳**\n- Alert / Confirm 페이지: Confirm_009 Menu (CID) → `Setting (LI-STN-02, TI-SVS-01-P)` (Q28)\n- 언어셋: `LID-STN-063` Step → **STEP** (Run · Material Setup · Sample Tracking, ref 줄 11개 함께) / Protocol Setting 테이블 컬럼 값 Step은 새 줄 `LID-STN-483`으로 나눔 (Q29)\n- 화면 MD: LI-STN-03-02-02 · TI-STN-03-02-02-V · TI-STN-03-02-02-M 「화면 표기 글자」 Step → LID-STN-483\n- 반영 대기: STEP → Step 29개 · 이 작업 화면 Step → STEP 3개 제외로 closed.md, TI-SPT-01-02-R06 · LI-SPT-01-02-R05에서 STEP 부분만 뺌\n\n**5단계 정보 업데이트 전체**\n| 순서 | 결과 |\n| --- | --- |\n| IA | 해당 없음 (새 CID · IA 변경 없음) |\n| 반영 대기 | 17개 반영 완료로 closed.md |\n| User Type · L-IOS Client Mode | 해당 없음 (표와 화면 MD 같음) |\n| 정책 | POL-TST-006 규칙 7 고침 · 9 · 10 추가, DS-0027 ~ 0029 종료 |\n| 언어셋 | 새 줄 31 (LID-STN-453 ~ 483) · 표기 규칙 반영, history.md 기록 |\n| 화면 변경 이력 | 9줄 (14화면) |\n| Alert / Confirm 페이지 | Confirm_036 · Alert_057 새 줄, Confirm_010 · 012 · Alert_017 사용 화면 더함, Confirm_009 사용 화면 뺌 |\n\n**남긴 것**\n- 다른 화면의 반영 대기 3개: TI-SPT-01-02-R06 · LI-SPT-01-02-R05 (Standby State Setting Conditions · Operation Conditions), LI-TSS-RGE-02-R11 (Not Used)\n\n규칙 점검: 5단계 「하지 않는 것」 · 마침 점검 지킴 (앞 세션이 묻지 않고 바꾼 LID-STN-063은 요청자 확인 29로 바로잡음)\n작업 기준: basis 2026-12-03 10:32 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의 (screens)",
+  "shot": "shots/brex-gram-2_R022.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-gram-2_R022.jpg",
+      "nodeId": "4180:33206",
+      "frame": "Confirm"
+    },
+    {
+      "file": "shots/brex-gram-2_R022-2.jpg",
+      "nodeId": "4180:32805",
+      "frame": "Alert"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "4180:33206",
+      "name": "Confirm"
+    },
+    {
+      "nodeId": "4180:32805",
+      "name": "Alert"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-03T10:28:16+09:00",
+      "by": "하승현",
+      "q": "Q23 UX 확정 여부(확정하면 Q24 기계 검사 · Q25 UI 작업 대상도)를 골라 주세요.",
+      "text": "Q23: 확정함\nQ24: 검토함\nQ25: 대상"
+    },
+    {
+      "at": "2026-12-03T10:47:18+09:00",
+      "by": "하승현",
+      "q": "UI팀 작업 · 고객 UI 검토를 기다립니다. Q26 답과, UI가 확정되면 「UI 확정됨」을 골라 주세요(고객 UI 검토에서 바뀐 글자 · 요소가 있으면 함께 적어 주세요).",
+      "text": "UI 확정됨 (바뀐 것 없음)"
+    },
+    {
+      "at": "2026-12-03T10:54:07+09:00",
+      "by": "하승현",
+      "q": "요청자 확인 Q26(Protocol Details (Modify) 표 머리 `Process number` · `Process name` 대소문자)을 골라 주세요. 답을 받으면 4단계를 닫고 5단계로 넘어갑니다.",
+      "text": "Q26: 규칙대로"
+    },
+    {
+      "at": "2026-12-03T14:08:03+09:00",
+      "by": "하승현",
+      "q": "Q28(Confirm_009 줄에서 이 작업 CID 둘을 뺄지)을 골라 주세요. 답을 받으면 5단계를 마치고 작업 기록을 닫습니다.",
+      "text": "Q28: 뺌"
+    },
+    {
+      "at": "2026-12-03T14:26:27+09:00",
+      "by": "하승현",
+      "q": "Q29(LID-STN-063 표기 Step / STEP)를 골라 주세요. 답대로 반영하고 작업 기록을 닫습니다.",
+      "text": "Q29: STEP으로 해주고 protocol setting 화면에서의 'Step'은 컬럼 구분 값이기 때문에 현황 유지해줘. 대기로 두지 마."
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-03T10:39:23+09:00",
+      "text": "R022 is now 「보류」. 하승현's answers are applied, UX 확정 is recorded, and the request is waiting on one new question (Q26) and the UI team.\n\n**What was done (work log `20261201-하승현-protocol-setting`, 4단계 procedures 3–4)**\n- **Answers applied:** Q23 UX 확정함, Q24 기계 검사 검토함, Q25 UI 작업 대상.\n- **Machine check:** I re-checked the 5 screens changed after procedure 1, plus their Case frames. All passed and nothing needed fixing. One Case frame link in the work log had a wrong node ID (4754:6581); I corrected it to 4755:6581.\n- **UX 확정 (2026-12-03):** Recorded in the step table. The 화면 기준 (basis and basis_versions) is now in the work log header and in all 14 screen MDs. Requirement 1's UI 작업 changed from 대상 아님 to 대상.\n- **Update memos:** Added a grey 「재설계 후 변경 내역」 memo next to the panel on 13 screens. Protocol Details on L-IOS got none because nothing on it changed. As the case 3 rules say, I left the planning progress marker and Ver unchanged.\n- **Language set:** I compared the screen text tables against the language set DB and wrote the 「언어셋」 section: 57 rows, plus 14 new rows with AI translations. I filled 241 Language IDs in the screen MDs.\n  - Some text that appears on screen was missing from the MD tables, so the earlier machine check should have caught it: the list screen titles, 14 Sample Types, 5 Plate Names and Raw stool. I added these rows.\n- **UI handover:** Filled in the template and put it in the Workbench note. Following the case 3 rule, it only covers the work scope and the language set.\n\n**Open items**\n- **Q26 (요청자 확인 26):** The header text `Process number` and `Process name` in the Protocol Details (Modify) Case 1-1 field table doesn't follow the 공통 글자 규칙. The recommended answer is 규칙대로 (Process Number / Process Name).\n- **Waiting on the UI team and the customer's UI review.** The `ask` offers 「UI 확정됨」 to close this stretch. When the answer comes in, work continues from procedure 5.\n- **Two language-set changes that reach other screens.** Both are applied in 5단계:\n  - Eight existing language-set rows will have their capitalisation changed to match the screens.\n  - Not Used will reuse the Material Setup row (`Not used`, LID-MAS-472) with its capitalisation fixed. The Material Setup screen that uses that row (LI-TSS-RGE-02) will be added to the pending-changes list.\n\nThe request stays 「보류」 rather than 「완료」 because the work log is still open, so no frames were sent for capture.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-03T10:48:45+09:00",
+      "text": "R022는 UI 확정까지 반영했고, 4단계를 닫기 전에 답이 비어 있는 질문 하나(Q26)가 남아 **「보류」**로 두었습니다. Figma는 고치지 않았습니다.\n\n- **UI 확정 반영**: 마지막 답 「UI 확정됨 (바뀐 것 없음)」대로 작업 기록 4단계 줄에 `UI 확정 (2026-12-03)`을 적었습니다. 고객 UI 검토에서 바뀐 글자나 요소가 없어 화면은 손대지 않았습니다.\n- **4단계 닫기 전 점검**: 질문 대기 · 변경 확인 · 검토 질의는 모두 풀렸습니다. 요청자 확인 26만 답이 비어 있습니다. 지난 답에 `Q26: 값` 줄이 없어서, 규칙대로 추천값으로 정하지 않았습니다.\n- **다시 물은 것 (Q26)**: Protocol Details (Modify) (TI-STN-03-01-02-01-M) 표 머리 `Process number` · `Process name`을 어떻게 쓸지입니다. 고를 값은 「규칙대로」(`Process Number` · `Process Name`, 추천) / 「화면 글자로」 / 「직접 적음」입니다. 질문은 Workbench에 표로 올렸습니다.\n- **작업 기록**: 4단계 줄, 요청자 확인 27 답 칸, `이어서 작업할 곳:` 줄을 고쳤습니다. 이어서 작업할 곳 줄에는 Q26 답이 오면 할 일을 적어 두었습니다. 고치는 답이면 화면을 고치고 그 글자만 언어셋 정리를 다시 한 뒤, 4단계를 닫고 5단계로 넘어갑니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-03T14:03:14+09:00",
+      "text": "R022는 아직 끝나지 않았습니다. Q28 답을 받아야 해서 「보류」로 두었습니다.\n\n- **화면 변경 이력**: 14화면에 대한 줄 9개가 `screen-history.md`에 이미 들어가 있는 것을 확인했습니다.\n- **Alert / Confirm 페이지**: Confirm_036 · Alert_057 새 줄과 Confirm_010 · Confirm_012 · Alert_017 사용 화면 CID가 Figma 표에 이미 들어가 있었습니다. 앞 세션이 사용 한도로 멈추기 전에 넣어 두고 작업 기록에는 적지 못한 것으로 보입니다. 이번에 Figma에서 고친 것은 없고, 작업 기록에 「Figma 반영 (2026-12-03)」을 적었습니다.\n- **Q28 (Confirm_009)**: 카탈로그에서는 Confirm_009 사용 화면에서 `TI-STN-03-01-01` · `TI-STN-03-01-02-01-M`을 뺐지만, Figma 표에는 두 CID가 아직 남아 있습니다. 5단계 규칙은 사용 화면 칸에 CID를 더하는 것만 정해 두어서, 빼지 않고 요청자 확인 28로 물었습니다. 선택지는 「뺌」(추천) / 「그대로」입니다.\n- **작업 기록**: `이어서 작업할 곳:` 줄을 고쳐 두었습니다. 답을 받으면 거기서 이어 갑니다. 「뺌」이면 Confirm_009를 고친 뒤 마침 점검을 하고 작업 기록을 닫습니다. 완료할 때 Alert · Confirm 표 프레임(`4180:32805` · `4180:33206`)을 `frames`에 함께 보냅니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-03T14:09:48+09:00",
+      "text": "R022는 Q28을 반영했지만, 마침 점검에서 언어셋 표기 충돌이 나와 다시 「보류」로 두고 Q29를 올렸습니다. 작업 기록은 아직 닫지 않았습니다.\n\n- **Q28 반영**: Alert / Confirm 페이지에서 Confirm_009 줄 Menu (CID) 칸을 `Setting (LI-STN-02, TI-SVS-01-P)`로 고쳤습니다(`TI-STN-03-01-01` · `TI-STN-03-01-02-01-M` 뺌). 작업 기록의 요청자 확인 28과 「고친 카탈로그 줄」에도 적었습니다.\n- **마침 점검 통과**:\n  - 단계 표 1 ~ 4단계가 채워져 있고, IA는 바뀐 것이 없습니다.\n  - 이 작업 이름으로 「작업 중」인 반영 대기 항목은 없고, 반영 완료 17개는 `pending/closed.md`에 있습니다.\n  - 영향 화면은 없고, DS-0027 ~ 29는 종료돼 있습니다.\n  - 화면 변경 이력과 Alert / Confirm 페이지도 맞습니다.\n- **Q29로 물은 것 (`LID-STN-063`)**:\n  - 12월 2일 Run 작업(20261130-정다예-run)은 요청자 확인 5에 따라 이 줄을 「STEP」으로 바꿨습니다. 그러면서 이 작업 화면 3개에 Step → STEP 반영 대기를 남겼고, 이 항목은 아직 「대기」입니다.\n  - 그런데 이 작업 5단계 앞 세션이 묻지 않고 「Step」으로 되돌렸고, Run · Material Setup · Sample Tracking 화면에 STEP → Step 반영 대기 32개를 만들었습니다.\n  - 문서끼리 부딪쳐 5단계 규칙대로 담당자에게 「Step / STEP」을 물었습니다. 언어셋과 반영 대기는 답이 올 때까지 지금 그대로 둡니다.\n- **답이 오면**: 「Step」이면 이 작업 화면의 반영 대기 3개를 제외로 닫습니다. 「STEP」이면 언어셋을 STEP으로 되돌리고 반영 대기 32개를 제외로 닫습니다. 그다음 「이 작업이 남긴 것」을 채워 작업 기록을 닫습니다. 완료할 때 Alert · Confirm 표 프레임(`4180:32805` · `4180:33206`)을 `frames`에 함께 보냅니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-03T14:28:48+09:00",
+      "text": "R022를 「완료」로 바꾸고 작업 기록(20261201-하승현-protocol-setting)을 「끝남」으로 닫았습니다. 끝난 방식은 「반영」이고, 5단계 마침 점검은 모두 통과했습니다.\n\nQ29 답(「STEP」, Protocol Setting의 「Step」은 지금대로, 대기로 두지 않음)대로 아래처럼 반영했습니다.\n\n- **언어셋**: `LID-STN-063`을 「STEP」으로 되돌렸습니다. Run · Material Setup · Sample Tracking이 같이 쓰는 ref 줄 11개도 함께 바꿨습니다.\n- **Protocol Setting의 「Step」**: 한 Language ID에 두 표기를 둘 수 없어서, 이 화면 셋(LI-STN-03-02-02 · TI-STN-03-02-02-V · TI-STN-03-02-02-M)의 「Step」만 새 줄 `LID-STN-483`으로 나눴습니다. 세 화면 MD의 「화면 표기 글자」 표도 새 ID로 바꿨고, `history.md`에 두 줄을 적었습니다.\n- **`LID-STN-063` 원래 줄**: 이 세 화면을 빼고 나면 CID 칸이 비지만, 다른 메뉴에서 그대로 쓰고 있어 「사용」 상태로 두었습니다. 비고에 「Protocol Setting 화면은 LID-STN-483」을 적어 두었습니다.\n- **반영 대기 32개 제외**:\n  - 앞 세션이 다른 화면에 만든 STEP → Step 29개\n  - 이 작업 화면에 걸려 있던 Step → STEP 3개(LI-STN-03-02-02-R02 · TI-STN-03-02-02-V-R02 · TI-STN-03-02-02-M-R02)\n\n  모두 `pending/closed.md`로 옮겼습니다.\n- **반영 대기 2개 수정**: TI-SPT-01-02-R06 · LI-SPT-01-02-R05는 다른 글자(Standby State Setting Conditions · Operation Conditions)도 함께 걸려 있어 지우지 않고, STEP 부분만 뺐습니다.\n- **Confirm_009 (Q28)**: Alert / Confirm 페이지에서 Menu 칸을 `Setting (LI-STN-02, TI-SVS-01-P)`로 고쳤습니다.\n\n「완료」에 Confirm 표(`4180:33206`)와 Alert 표(`4180:32805`)를 `frames`로 보내 서버가 캡처하게 했습니다. 다른 화면에 남은 반영 대기는 3개(TI-SPT-01-02-R06 · LI-SPT-01-02-R05 · LI-TSS-RGE-02-R11)이고, 맞추기가 필요한 프로토타입은 없습니다.",
+      "cut": false
+    }
+  ],
+  "work": "20261201-하승현-protocol-setting",
+  "handoff": null,
+  "uid": "WBAH-R022",
+  "case": "",
+  "takeover": null
+}

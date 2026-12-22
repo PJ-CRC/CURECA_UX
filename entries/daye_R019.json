@@ -1,0 +1,115 @@
+{
+  "id": "daye_R019",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-10T10:30:07+09:00",
+  "createdAt": "2026-12-10T10:11:43+09:00",
+  "by": "정다예",
+  "doneBy": "Claude",
+  "pc": "DAYE",
+  "reqId": "R019",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI TEST",
+  "page": "Profile_tobe(작업중)",
+  "pageId": "5302:11895",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "작업 이어서 진행",
+  "note": "케이스 3 · 4 ~ 5단계 · 20261207-서보경-profile — UX 확정을 적고 5단계 완료까지 마쳐 작업 기록을 닫았습니다 · 서보경의 작업 이어 받음\n\n**4단계 (UX 확정 2026-12-10)**\n- UX 확정 기입, UI 작업 줄: 대상 아님 (Q12 답대로)\n- Figma: 네 화면에 「재설계 후 변경 내역」 업데이트 메모 추가(회색, 옮겨 온 메모 아래)\n  - Profile (General) T: (1-3) Email 입력 조건 추가 · (3) 저장 완료 Alert / L: (3)\n  - Profile (Change Password) T · L: (1-2) New Password 조건 삭제 · (3) 저장 완료 Alert\n- 작업 기준(basis)을 작업 기록과 화면 MD 넷에 적음\n- 언어셋 정리: 화면 MD 「화면 표기 글자」 표에 Language ID를 모두 채움, UI팀에 넘길 것은 만들지 않음(UI 확정 해당 없음)\n\n**5단계 (완료)**\n\n| 문서 | 반영한 것 |\n| --- | --- |\n| 정책서 POL-COM-004 | 규칙 2: L-IOS는 System Setting, T-IOS는 Profile > General의 Language에서 고름 / 규칙 6 추가: T-IOS Language는 로그인한 계정의 T-IOS에만, [Save] 하면 바로 적용, L-IOS에는 적용 안 함 / 걸린 화면에 TI-CPW-01-P (DS-0046 종료) |\n| 반영 대기 | Profile 네 화면 11항목 → 반영 완료 (closed.md로 옮김), 새로 만든 항목 없음 |\n| 언어셋 | Event notifications → Event Notifications, Enter your current password(Placeholder 마침표 뺌), CID 더함 14줄(Language 목록 · On · Off는 Profile에 ref 줄), 화면에 없는 Admin · User · 스위치 설명 3줄 삭제 — 이력 20줄 |\n| 화면 변경 이력 | Profile (General) · Profile (Change Password) 2줄 (T · L 짝 함께) |\n| Alert / Confirm 페이지 | Alert_017 줄 사용 화면 칸에 Profile (TI-CPW-01-P, TI-CPW-02-P, LI-CPW-01-P, LI-CPW-02-P) 더함 |\n| IA · User Type / L-IOS Client Mode 표 | 해당 없음 (새 CID · 바뀐 값 없음) |\n\n[확인 필요]\n- POL-COM-004 머리말의 summary · menus도 결정에 맞춰 고침(「T-IOS는 Profile > General」, menus에 Profile). 결정 문장에는 규칙 2 · 규칙 6 · cids만 있었습니다.\n- UI 작업 줄은 규칙상 「대상」(화면 표기 글자가 바뀜)이었으나 답대로 「대상 아님」으로 적었습니다. UI팀에 따로 알릴 것이 있으면 Tooltip 제목 · 마침표, Event Notifications, ID 예시 값입니다.\n\n규칙 점검: 4단계 절차 3 · 4 · 6, 5단계 절차 1 ~ 3 마침 점검 지킴 (기획 진행 표시는 케이스 3이라 바꾸지 않음, 모아 둔 질문 없음)\n작업 기준: basis 2026-12-10 10:25 · 작업규칙 CURECA 작업규칙 (rules) @2026-12-10 10:19 · 정책서 CURECA 정책서 (policy) @2026-12-10 10:17 · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) @2026-12-10 09:55 · 화면 정의서 화면 정의서 (screens) @2026-12-10 09:59",
+  "shot": "shots/daye_R019.jpg",
+  "shots": [
+    {
+      "file": "shots/daye_R019.jpg",
+      "nodeId": "5320:3",
+      "frame": "TI-CPW-01-P"
+    },
+    {
+      "file": "shots/daye_R019-2.jpg",
+      "nodeId": "5322:13612",
+      "frame": "TI-CPW-02-P"
+    },
+    {
+      "file": "shots/daye_R019-3.jpg",
+      "nodeId": "5326:923",
+      "frame": "LI-CPW-01-P"
+    },
+    {
+      "file": "shots/daye_R019-4.jpg",
+      "nodeId": "5326:1334",
+      "frame": "LI-CPW-02-P"
+    },
+    {
+      "file": "shots/daye_R019-5.jpg",
+      "nodeId": "4180:32805",
+      "frame": "Alert 표 (Alert / Confirm)"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "5320:3",
+      "name": "TI-CPW-01-P"
+    },
+    {
+      "nodeId": "5322:13612",
+      "name": "TI-CPW-02-P"
+    },
+    {
+      "nodeId": "5326:923",
+      "name": "LI-CPW-01-P"
+    },
+    {
+      "nodeId": "5326:1334",
+      "name": "LI-CPW-02-P"
+    },
+    {
+      "nodeId": "4180:32805",
+      "name": "Alert 표 (Alert / Confirm)"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-10T10:20:05+09:00",
+      "by": "정다예",
+      "q": "Q1 · Q2 · Q4와 C1 ~ C3에 답해 주세요",
+      "text": "Q1: Popup만 닫힘\nQ2: 묻지 않고 옮김\nQ4: 그대로 둠\nC1 ~ C3: 맞음"
+    },
+    {
+      "at": "2026-12-10T10:22:27+09:00",
+      "by": "정다예",
+      "q": "Q11 · Q12에 답해 주세요",
+      "text": "Q11: UX 확정\nQ12: 대상 아님"
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-10T10:14:50+09:00",
+      "text": "R019는 「보류」로 두었습니다. Profile 화면 작업이 사용자 확인 목록 답을 기다리는 곳이라, 답을 받아야 이어 갈 수 있습니다.\n\n- **이어 받은 작업**: 이 페이지(Profile_tobe(작업중))에 열려 있는 작업 기록은 `20261207-서보경-profile` 하나라서, 요청에 이 기록을 연결하고 서보경 님의 작업을 이어 받았습니다. 지금 4단계 절차 1에서 Q1 · Q2 · Q4 · C1 ~ C3 답을 기다리는 중입니다.\n- **확인한 것**:\n  - Figma의 사용자 확인 목록 · 라벨이 작업 기록과 같습니다.\n  - 작업 시작(2026-12-07) 뒤 바뀐 정책 · 기준데이터 중 이 화면에 걸린 것은 없습니다. POL-ACC-006 규칙 5가 바뀌었지만 계정 생성 [Generate]에만 해당합니다.\n  - 이 화면들에 새로 생긴 반영 대기 항목도 없습니다.\n- **작업 기록 고침**: 파일 맨 앞(머리말보다 앞)에 「맞음 (기계 검사, 2026-12-07)」 6개가 잘못 붙어 있었습니다. 이것을 C4 ~ C9의 답 칸으로 옮겼습니다. Figma에 C4 ~ C9 확인 표시가 없어 3단계에서 이미 확인된 항목으로 봤는데, 이건 추정입니다. 그래서 Workbench 답변에 「확인 필요」로 적어 두었습니다. 이어 받은 사람과 날짜도 기록에 남겼습니다.\n- **Workbench에 올린 질문**:\n  - 질문 대기 Q1 · Q2 · Q4: [Leave] 뒤 어디로 가는지, 값을 바꾼 채 Tab을 옮길 때, 저장 완료 뒤 Popup을 닫는지\n  - 변경 확인 C1 ~ C3: 맞음 / 되돌림\n  - 3단계에서 이미 확인된 C4 ~ C15는 따로 표로 보여 두었습니다.\n- Figma와 화면 MD는 고치지 않았습니다. 답을 받으면 작업 기록 → 화면 MD → Figma 순서로 고칩니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-10T10:22:34+09:00",
+      "text": "R019는 다시 「보류」로 두었습니다. 받은 답은 모두 반영했고, 이제 UX 확정 여부(Q11)와 UI 작업 대상 여부(Q12) 답을 기다립니다.\n\n- **반영한 답**:\n  - Q1 · Q2 · Q4는 모두 「지금 그린 대로」라 화면 내용은 바뀌지 않았습니다.\n  - C1 ~ C3는 「맞음」으로 적었습니다.\n  - 작업 기록의 질문 대기 · 변경 확인 표에 답과 날짜(2026-12-10)를 적었습니다.\n- **Figma**: 네 화면(TI-CPW-01-P · TI-CPW-02-P · LI-CPW-01-P · LI-CPW-02-P)에서 풀린 사용자 확인 라벨 19개와 비게 된 사용자 확인 목록 4개를 지웠습니다. 작업 페이지에 남은 확인 표시는 없습니다.\n- **건너뛴 것**:\n  - 기계 검사는 다시 하지 않았습니다. 화면 내용이 바뀌지 않아 3단계 결과(2026-12-07 통과)를 그대로 씁니다.\n  - 기획 진행 표시는 바꾸지 않았습니다. 케이스 3은 바꾸지 않는 규칙입니다.\n- **새로 올린 질문**:\n  - Q11: 최종으로 UX 확정을 할지(UX 확정 / 아직, 고객 UX 검토 기다림)\n  - Q12: UI팀 작업 대상으로 넘길지. 1단계에는 「대상 아님」을 적어 두었지만, 실제로 화면 표기 글자가 바뀌어 규칙상 「대상」입니다(Tooltip 제목, Event Notifications 라벨, ID 예시 값).\n- **미리 찾아 본 것**: 다음 차례에 물을 것은 없습니다.\n  - 언어셋에서 화면과 다른 글자는 모두 공통 글자 규칙대로 언어셋을 화면에 맞추면 됩니다.\n  - 5단계에 반영할 POL-COM-004와 부딪치는 정책도 없습니다.\n- 작업 기록의 「이어서 작업할 곳」 줄은 Q11 답에 따라 어디서부터 이어 갈지로 고쳐 두었습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-10T10:30:22+09:00",
+      "text": "R019를 「완료」로 닫았습니다. 받은 답(Q11 UX 확정 · Q12 UI 작업 대상 아님)대로 4단계를 마치고 5단계까지 진행해, 작업 기록 `20261207-서보경-profile`을 「끝남」으로 닫았습니다.\n\n**4단계**\n- UX 확정(2026-12-10)을 적었습니다. UI 작업 줄은 답대로 「대상 아님」으로 적었고, UI팀에 넘길 것은 만들지 않았습니다(UI 확정 해당 없음).\n- Figma: Profile 네 화면에 회색 「재설계 후 변경 내역」 업데이트 메모를 넣었습니다. 내용은 Email 입력 조건 추가, New Password 조건 삭제, 저장 완료 Alert입니다. 플러그인 채우기 작업으로 넣었고 넘침 · 겹침은 없습니다.\n- 작업 기준(basis)을 작업 기록과 화면 MD 4개에 적었습니다.\n- 화면 MD의 「화면 표기 글자」 표에 Language ID를 모두 채웠습니다.\n\n**5단계**\n- **정책서 POL-COM-004**: DS-0046 결정을 반영했습니다(규칙 2 고침, 규칙 6 추가, 걸린 화면에 TI-CPW-01-P). DS-0046은 종료하고 논의 리스트를 다시 만들었습니다.\n- **반영 대기**: Profile 11항목을 「반영 완료」로 바꿔 closed.md로 옮겼습니다. 다른 화면에 새로 생긴 항목은 없습니다.\n- **언어셋 DB**: Profile 메뉴 파일에 반영하고 이력 20줄을 남겼습니다.\n  - Event Notifications 표기를 화면에 맞췄습니다.\n  - Placeholder 「Enter your current password」의 끝 마침표를 뺐습니다.\n  - 이 화면 CID를 14줄에 더했습니다.\n  - 화면에 없는 3줄은 「삭제」로 바꿨습니다.\n- **화면 변경 이력**: 2줄을 더했습니다.\n- **Alert / Confirm 페이지**: Alert_017 줄의 사용 화면 칸에 Profile CID 4개를 더했습니다.\n- IA와 User Type / L-IOS Client Mode 표는 바뀌는 것이 없어 해당 없습니다.\n- 5단계 마침 점검을 통과했습니다.\n\n**확인 필요** (Workbench 답변에도 적었습니다)\n- POL-COM-004 머리말의 summary와 menus도 결정에 맞춰 고쳤습니다. 결정 문장에는 규칙 2 · 규칙 6 · 걸린 화면만 있었습니다.\n- UI 작업 줄은 규칙상으로는 「대상」입니다(화면 표기 글자가 바뀜). 답대로 「대상 아님」으로 적었습니다.\n\nFigma 토큰이 없어 서버가 캡처하지 않으므로, 고친 프레임 5개(화면 4개와 Alert 표)를 직접 캡처해 올렸습니다. 다시 맞출 프로토타입은 없습니다.",
+      "cut": false
+    }
+  ],
+  "work": "20261207-서보경-profile",
+  "handoff": null,
+  "prevNote": {
+    "at": "2026-12-10T10:22:10+09:00",
+    "text": "케이스 3 · 4단계 · 20261207-서보경-profile — 사용자 확인 목록 답을 모두 반영했습니다. UX 확정 여부를 골라 주세요 · 서보경의 작업 이어 받음\n\n[4단계] UX 확정을 확인해 주세요\n사용자 확인 목록과 질의가 모두 풀렸습니다. 위 내용에서 바꿀 곳이 있으면 말씀해 주세요.\n\n[답해 주실 것]\n\nQ11 최종으로 UX 확정을 할까요?\n  - UX 확정\n      고르면: 4단계에 UX 확정(오늘)을 적고 업데이트 메모 · 언어셋 정리 · UI팀에 넘길 것으로 이어 갑니다.\n  - 아직 (고객 UX 검토 기다림)\n      고르면: 지금 상태로 두고 고객 UX 검토 질의를 기다립니다. 질의가 오면 이 요청에 적어 주세요.\n  사용자 확인 목록과 검토 질의에 남은 항목이 없습니다. 고객 검토 없이 확정하면 그 근거(예: 내부 검토로 확정)를 함께 적어 주세요.\n  근거: flow/4-revise-verify.md 절차 3\n\nQ12 이번 작업을 UI팀 작업 대상으로 넘길까요? (Q11이 「아직」이면 답하지 않아도 됩니다)\n  - 대상\n      고르면: 바뀐 화면 표기 글자를 UI팀에 넘길 것으로 만듭니다(Profile (Change Password) Tooltip 제목 「Password rules → Password Rules」 · 문구 끝 마침표, Profile (General) T-IOS 라벨 「Event notifications → Event Notifications」, ID 예시 값 「John Doe → user1234」).\n  - 대상 아님\n      고르면: UI팀에 넘기지 않고, 언어셋만 정리합니다.\n  1단계에는 케이스 3 기본값으로 「대상 아님」을 적어 두었으나, 실제로 화면 표기 글자가 바뀌어 규칙상 「대상」입니다. 디자인 화면은 읽지 않아 디자인에서 이 글자를 쓰는 곳은 보지 못했습니다.\n  근거: TI-CPW-01-P · LI-CPW-01-P #1-1 (C4) · TI-CPW-02-P · LI-CPW-02-P #1-3 Case 3-1 (C9) · TI-CPW-01-P #1-5 (C15)\n\n[한 일]\n- 사용자 확인 목록 답 반영: Q1 Popup만 닫힘 · Q2 묻지 않고 옮김 · Q4 그대로 둠(모두 지금 그린 대로라 화면 내용은 바뀌지 않음), C1 ~ C3 맞음\n- Figma: 네 화면(TI-CPW-01-P · TI-CPW-02-P · LI-CPW-01-P · LI-CPW-02-P)에서 풀린 사용자 확인 라벨 19개와 항목이 남지 않은 사용자 확인 목록 4개를 지움\n- 기계 검사: 화면 내용이 바뀌지 않아 3단계 결과(2026-12-07 통과) 그대로\n- 기획 진행 표시: 케이스 3이라 바꾸지 않음\n- 미리 찾아 본 것(다음 차례에 물을 것 없음):\n  - 언어셋: 「Event Notifications」는 언어셋과 대소문자만 달라 언어셋을 화면에 맞춤, 「Enter your current password」는 Placeholder라 언어셋 끝 마침표를 뺌, Admin · User · 「Receive alerts errors and warnings.」는 언어셋에만 있어 이 화면 표시를 지움 — 모두 공통 글자 규칙대로라 묻지 않음\n  - 5단계에 반영할 정책: POL-COM-004(DS-0046 결정)와 부딪치는 정책 없음(POL-SYS-004도 T-IOS에는 Language를 두지 않음)\n\n규칙 점검: 4단계 절차 1 지킴(답 반영 → 라벨 · 목록 지움, 화면 변경 없어 기계 검사는 3단계 결과)\n작업 기준: basis 2026-12-10 10:13 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 CURECA 정책서 (policy) · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 화면 정의서 (screens)"
+  },
+  "uid": "HVT8-R019",
+  "case": "",
+  "takeover": null
+}

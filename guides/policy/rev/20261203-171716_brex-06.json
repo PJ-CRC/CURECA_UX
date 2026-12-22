@@ -1,0 +1,12 @@
+{
+  "rev": "20261203-171716_brex-06",
+  "by": "Claude",
+  "at": "2026-12-03T17:17:16+09:00",
+  "note": "POL-INV-005: alerts Confirm_021 → MS_Confirm_025, 변경 이력 한 줄",
+  "base": "POL-INV-005.md",
+  "pc": "BREX_06",
+  "req": "POL-INV-005 Waste Bin/Bottle 상태와 Fill Level: [화면 정의서 반영] 「화면 정의서」 화면 정의서 수정(「LI-TSS-WBM Empty Waste Bin」 AS IS 화면 정의서 3개(LI-TSS-WBM · WBM-P는 다시 씀, LI-INS-01-P는 Empty Waste Bin 프레임만 더함)를 MS_Empty Waste Bin 페이지 프레임 원문대로 고쳤습니다.\n\n[고친 것]\n- WBM · WBM-P 공통: figma 링크를 예전 파일(kI8nm6…)에서 이 페이지 프레임으로 바꾸고 figma_region 뺌, 머리 문장을 「작업방 MS_Empty Waste Bin 페이지, 2026-12-03」으로, 화면 글자에 GNB · LNB 실제 글, 사용 컴포넌트에 GNB · LNB 컴포넌트까지, 화면 글자 「waste bin」 → 「Waste Bin」 · 「Universal Pcr」 → 「Universal PCR」\n- LI-TSS-WBM: 1 QR 스캔을 새 원문대로(토스트 → MS_Toast_017, 오류 Case 1 storage QR 외 코드 → MS_Alert_001 추가, Case 2 Alert_034 → MS_Alert_026, Case 3 열린 상태에서 다른 storage QR → MS_Alert_027 추가), 호출하는 화면에 새 Toast · Alert, 다른 프레임(맞춤형_단디메카)을 365:270515로(Unlock 2 · QR 5). path는 그대로 두고 패널 경로 「TSS > Empty Waste Bin」은 설명 줄에 (365:270298)\n- LI-TSS-WBM-P: path를 패널대로 「Empty Waste Bin > Confirm Empty」, 1 드롭다운 모듈 이름(Sample Pre-treatment · Universal PCR), 2 · 4 Confirm_021 → MS_Confirm_025 · 「페기함」 → 「폐기함」 · 「저장 실패 시 MS_Alert_032」 추가, 세부정의 프레임의 MS_Confirm_025 팝업 문구(Confirm Waste Bin/Bottle emptied? · Fill level will reset to 0% · Cancel | OK) 추가 (365:270740, 세부 365:271645)\n- LI-TSS-WBM-P의 예전 「다른 프레임」(Door Control 팝업 2개)과 그 디스크립션은 이 페이지에서 프레임 이름이 LI-INS-01-P라 LI-INS-01-P로 옮김\n- LI-INS-01-P(instrument): 주 프레임 · 본문은 그대로 두고, 다른 프레임 줄과 「Empty Waste Bin 진입 (다른 프레임)」 절(로체 · 단디메카 프레임 표, 화면 글자, 사용 컴포넌트, 디스크립션 # · 1 원문)을 끝에 더함 (365:271034 · 365:271341)\n\n[참고]\n- 그대로 둔 것: client_mode · user_type · policies · 관련 정책, 버전 · 날짜 · 버전 메모(원문과 같음)\n- 원문 그대로 옮겨 확인이 필요해 보이는 곳: Door control 프레임 안내 문구가 「닫고 5초 후 자동 Lock」(LI-INS-01-P 본문은 [Lock]을 눌러야 잠김으로 바뀜). inventory LI-IVT-05-T 문서는 Confirm_021을 WBM-P와 공용으로 적고 있으나 화면 정의서 범위 밖 메뉴라 고치지 않음\n- 반영 대기 줄은 더하지 않음(화면 정의서 수정이라 해당 없음). 화면 정의서만 고쳤고 Figma는 읽기만 함\n- 수정본 3개(20261203-170830_brex-06 · -2, 20261203-170831_brex-06). revFrom · revTo는 요청 파일 LI-TSS-WBM 기준)에 맞게 고쳐 주세요. 머리의 alerts: [Confirm_021]은 예전 ID입니다. 비움 확인(규칙 5, [Confirm Empty])은 새 LI-TSS-WBM-P에서 MS_Confirm_025(Confirm Waste Bin/Bottle emptied?)입니다. MS_Confirm_025로 바꿀지 확인해 맞춥니다(inventory LI-IVT-05-T 화면 정의서는 아직 Confirm_021을 씀).",
+  "jobId": "J1116",
+  "file": "inv/POL-INV-005.md",
+  "orig": true
+}
