@@ -183,3 +183,4 @@
 {"at":"2026-12-22T06:29:32.803Z","pc":"brex-06","team":"cureca","sid":"mxybq58jbkwf","t":"view","page":"Agents","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-22T06:29:37.831Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"BREXui-MacBookPro.local이상헌 · 맥","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T06:29:54.689Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-22T06:30:59.128Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
