@@ -1,2 +1,11 @@
 {"at":"2026-12-22T01:02:00.694Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"view","page":"Setup","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-22T01:02:17.904Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Setup","tab":"","label":"# Claude 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T01:02:24.721Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Setup","tab":"","label":"확인","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T01:02:27.834Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Setup","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-22T01:02:28.799Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"view","page":"Work","tab":"schedule","from":"Setup","fromTab":"","via":"nav"}
+{"at":"2026-12-22T01:02:29.760Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T01:02:29.761Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-22T01:02:31.685Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Work","tab":"minutes","label":"＋ 새 회의록","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T01:04:00.257Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Work","tab":"minutes","label":"Admin","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T01:04:14.721Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T01:04:19.141Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
