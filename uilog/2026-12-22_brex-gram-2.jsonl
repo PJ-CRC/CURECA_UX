@@ -93,3 +93,4 @@
 {"at":"2026-12-22T08:12:25.857Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"목록","key":"","el":"tab","area":"doc","to":""}
 {"at":"2026-12-22T08:13:33.405Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"다음 ›언어셋","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-22T08:13:35.201Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"▸언어셋.xlsx","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-22T08:14:07.698Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"Claude에게 수정 요청","key":"askSend","el":"button","area":"doc","to":""}
