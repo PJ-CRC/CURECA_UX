@@ -268,3 +268,16 @@
 {"at":"2026-12-22T07:08:13.844Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-22T07:08:14.292Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Agents","fromTab":"","via":"nav"}
 {"at":"2026-12-22T07:08:22.260Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Home","tab":"","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-22T07:08:27.876Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:09:18.549Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-22T07:09:18.589Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Account","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:09:20.372Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Account","tab":"","label":"시작 안내","key":"","el":"a","area":"main","to":"Setup"}
+{"at":"2026-12-22T07:09:20.416Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
+{"at":"2026-12-22T07:09:21.339Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Setup","tab":"","label":"✓# 작업할 Figma 링크","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:09:22.150Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Setup","tab":"","label":"✓# Figma 연결D-#","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:09:22.517Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Setup","tab":"","label":"✓# Claude 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:09:32.095Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Setup","tab":"","label":"#Claude 연결앱 또는 CLI(백그라운드) 중 하나 - Claude가 요청을 받아 Figma에 반영CLI","key":"","el":"summary","area":"main","to":""}
+{"at":"2026-12-22T07:09:32.342Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Setup","tab":"","label":"Claude 앱앱 Code 탭에서 대화로 감시 · 창을 켜 두기","key":"","el":"radio","area":"main","to":""}
+{"at":"2026-12-22T07:09:34.990Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Setup","tab":"","label":"CLI (백그라운드)창 없이 뒤에서 처리 · 실행할 때 자동 시작","key":"","el":"radio","area":"main","to":""}
+{"at":"2026-12-22T07:09:36.265Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Setup","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-22T07:09:36.950Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Setup","fromTab":"","via":"nav"}
