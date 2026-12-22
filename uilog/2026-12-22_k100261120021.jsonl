@@ -25,3 +25,10 @@
 {"at":"2026-12-22T06:18:59.553Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"닫기","key":"manX","el":"button","area":"dialog","to":""}
 {"at":"2026-12-22T06:29:58.898Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"토큰Figma 앱을 안 켜도 서버가 받음 · 댓글 보기/쓰기","key":"","el":"radio","area":"main","to":""}
 {"at":"2026-12-22T06:29:59.713Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"# 작업할 Figma 링크","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:30:45.064Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"링크 저장","key":"figSave","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:31:00.568Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"Figma 앱에서 열기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:31:11.515Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"다음 단계","key":"nextStep","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:31:16.765Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"# Claude 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:31:22.251Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"CLI (백그라운드)창 없이 뒤에서 처리 · 실행할 때 자동 시작","key":"","el":"radio","area":"main","to":""}
+{"at":"2026-12-22T06:31:24.797Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"찾아본 곳(PATH)","key":"","el":"summary","area":"main","to":""}
+{"at":"2026-12-22T06:31:32.884Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"Claude 로그인 · Figma 연결","key":"","el":"button","area":"main","to":""}
