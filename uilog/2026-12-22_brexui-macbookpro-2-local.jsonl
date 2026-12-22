@@ -36,3 +36,4 @@
 {"at":"2026-12-22T05:51:34.886Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"tab","page":"Work","tab":"weekly","from":"Work","fromTab":"schedule","via":"tab"}
 {"at":"2026-12-22T05:51:41.134Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Work","tab":"weekly","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
 {"at":"2026-12-22T05:51:41.136Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"weekly","via":"tab"}
+{"at":"2026-12-22T05:52:01.062Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Work","tab":"minutes","label":"#-#-#(목) #:# · Local 데일리 스크럼작성자 - 유병규","key":"","el":"button","area":"main","to":""}
