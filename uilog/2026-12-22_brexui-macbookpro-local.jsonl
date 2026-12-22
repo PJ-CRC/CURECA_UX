@@ -22,3 +22,4 @@
 {"at":"2026-12-22T05:50:48.918Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyabc21zydn","t":"click","page":"Figma_Workbench","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
 {"at":"2026-12-22T05:50:49.121Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyabc21zydn","t":"view","page":"Change_History","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-22T05:50:50.371Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyabc21zydn","t":"click","page":"Change_History","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-22T05:50:50.498Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyabc21zydn","t":"view","page":"Usage_Stats","tab":"","from":"Change_History","fromTab":"","via":"nav"}
