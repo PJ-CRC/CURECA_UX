@@ -311,3 +311,4 @@
 {"at":"2026-12-22T07:18:24.863Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Home","tab":"","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
 {"at":"2026-12-22T07:18:26.773Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"nav"}
 {"at":"2026-12-22T07:21:53.720Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-22T07:22:00.092Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
