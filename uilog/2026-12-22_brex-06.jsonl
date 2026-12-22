@@ -381,3 +381,4 @@
 {"at":"2026-12-22T08:02:10.968Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"tab","page":"Work","tab":"worklogs","from":"Work","fromTab":"decisions","via":"tab"}
 {"at":"2026-12-22T08:02:12.796Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Work","tab":"worklogs","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
 {"at":"2026-12-22T08:02:12.799Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"worklogs","via":"tab"}
+{"at":"2026-12-22T08:09:48.869Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Work","tab":"backlog","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
