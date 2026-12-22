@@ -30,3 +30,4 @@
 {"at":"2026-12-22T05:45:24.474Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
 {"at":"2026-12-22T05:45:24.527Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-22T05:45:26.110Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-22T05:45:26.158Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
