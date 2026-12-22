@@ -1,0 +1,58 @@
+,C. 상태값 / 코드값,,,,,,,,,,,,,,
+,개발 enum 코드에 대응하는 상태 텍스트. 번역 일관성이 가장 중요한 항목 — 반드시 용어집(A)과 함께 검토.,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,Language ID,구분,플랫폼,Type,번역 여부,비고,English,Korean,German,Portuguese,Spanish,Italian,French,맥락 메모,검증 상태
+,COM-SCD-001,Common,T/L,txt,번역,,Ordered,접수됨,Bestellt,Solicitado,Solicitado,Ordinato,Commandé,검체/검사상태,법인 검토 완료
+,COM-SCD-002,Common,T/L,txt,번역,,Ready,준비됨,Bereit,Pronto,Listo,Pronto,Prêt,검체/검사상태,법인 검토 완료
+,COM-SCD-003,Common,T/L,txt,번역,,Running,검사 중,Läuft,Em Execução,En Ejecución,In Esecuzione,En cours,검체/검사상태,법인 검토 완료
+,COM-SCD-004,Common,T/L,txt,번역,,Failed,실패,Fehlgeschlagen,Falhou,Fallido,Non Riuscito,Échoué,검체/검사상태,법인 검토 완료
+,COM-SCD-005,Common,T/L,txt,번역,,Completed,완료됨,Abgeschlossen,Concluído,Completado,Completato,Terminé,검체/검사상태,법인 검토 완료
+,COM-SCD-006,Common,T/L,txt,번역,,Not Tested,검사 안 됨,Nicht Getestet,Não Testado,No Analizado,Non Testato,Non testé,검체/검사상태,법인 검토 완료
+,COM-SCD-007,Common,T/L,txt,번역,,Not Ready,준비 안 됨,Nicht Bereit,Não disponivel,No Listo,Non Pronto,Non prêt,Run 실행가능상태,법인 검토 완료
+,COM-SCD-008,Common,T/L,txt,번역,,Ready to Run,준비 완료,Startbereit,Pronto para Executar,Listo para Ejecutar,Pronto per Esecuzione,Prêt à exécuter,Run 실행가능상태,법인 검토 완료
+,COM-SCD-009,Common,T/L,txt,번역,,Pending,대기 중,Ausstehend,Pendente,Pendiente,In Attesa,En attente,검사 주문 상태 정보,법인 검토 완료
+,COM-SCD-010,Common,T/L,txt,번역,,In Progress,진행 중,In Bearbeitung,Em Andamento,En Curso,In Corso,En cours,검사 주문 상태 정보,법인 검토 완료
+,COM-SCD-011,Common,T/L,txt,번역,,Completed,완료,Abgeschlossen,Concluído,Completado,Completato,Terminé,검사 주문 상태 정보,법인 검토 완료
+,COM-SCD-012,Common,T/L,txt,번역,,Not Initialized,초기화 필요,Nicht initialisiert,Não Inicializado,No Inicializado,Non Inizializzato,Non initialisé,장비구동상태,법인 검토 완료
+,COM-SCD-013,Common,T/L,txt,번역,,Initializing,초기화 중,Initialisierung,Inicializando,Inicializando,Inizializzazione,Initialisation,장비구동상태,법인 검토 완료
+,COM-SCD-014,Common,T/L,txt,번역,,Ready,준비 완료,Bereit,Disponivel,Listo,Pronto,Prêt,장비구동상태,법인 검토 완료
+,COM-SCD-015,Common,T/L,txt,번역,,Running,가동 중,Läuft,Em Execução,En Ejecución,In Esecuzione,En cours,장비구동상태,법인 검토 완료
+,COM-SCD-016,Common,T/L,txt,번역,,Paused,일시 정지됨,Pausiert,Em Pausa,En Pausa,In Pausa,En pause,장비 구동 상태,AI 번역
+,COM-SCD-017,Common,T/L,txt,번역,,Pausing,일시 정지 중,Wird pausiert,Pausando,Pausando,Pausa in Corso,Mise en pause,Module 구동 상태,AI 번역
+,COM-SCD-018,Common,T/L,txt,번역,,Stopping,가동 중지 중,Stoppt,Parando,Deteniéndose,Arresto in Corso,Arrêt en cours,장비구동상태,법인 검토 완료
+,COM-SCD-019,Common,T/L,txt,번역,,Partial Running,일부 가동 중,Teilweises Laufen,Execução Parcial,Ejecución Parcial,Esecuzione Parziale,Exécution partielle,장비구동상태,법인 검토 완료
+,COM-SCD-020,Common,T/L,txt,번역,,Error,오류,Fehler,Erro,Error,Errore,Erreur,장비구동상태,법인 검토 완료
+,COM-SCD-021,Common,T/L,txt,번역,,Connected,연결됨,Verbunden,Ligado,Conectado,Connesso,Connecté,장비구동상태_연결상태,법인 검토 완료
+,COM-SCD-022,Common,T/L,txt,번역,,Disconnected,연결 안 됨,Getrennt,Desligado,Desconectado,Disconnesso,Déconnecté,장비구동상태_연결상태,법인 검토 완료
+,COM-SCD-023,Common,T/L,txt,번역,,Enabled,활성화,Aktiviert,Ativado,Habilitado,Abilitato,Activé,장비구동상태_사용상태,법인 검토 완료
+,COM-SCD-024,Common,T/L,txt,번역,,Disabled,비활성화,Deaktiviert,Desativado,Deshabilitado,Disabilitato,Désactivé,장비구동상태_사용상태,법인 검토 완료
+,COM-SCD-025,Common,T/L,txt,번역,,Locked,잠김,Gesperrt,Bloqueado,Bloqueado,Bloccato,Verrouillé,장비구동상태_잠김상태,법인 검토 완료
+,COM-SCD-026,Common,T/L,txt,번역,,Unlocked,잠금 해제,Entsperrt,Desbloqueado,Desbloqueado,Sbloccato,Déverrouillé,장비구동상태_잠김상태,법인 검토 완료
+,COM-SCD-027,Common,T/L,txt,번역,,Open,열림,Offen,Aberto,Abierto,Aperto,Ouvert,장비구동상태_Door 상태,법인 검토 완료
+,COM-SCD-028,Common,T/L,txt,번역,,Closed,닫힘,Geschlossen,Fechado,Cerrado,Chiuso,Fermé,장비구동상태_Door 상태,법인 검토 완료
+,COM-SCD-029,Common,T/L,txt,번역,,Docked,장착됨,Angedockt,Acoplado,Acoplado,Agganciato,Arrimé,장비구동상태_Docking 상태,법인 검토 완료
+,COM-SCD-030,Common,T/L,txt,번역,,Undocked,분리됨,Nicht Angedockt,Desacoplado,Desacoplado,Sganciato,Non arrimé,장비구동상태_Docking 상태,법인 검토 완료
+,COM-SCD-031,Common,T/L,txt,번역,,Room Temp.,실온,Raumtemperatur,Temp. Ambiente,Temp. Ambiente,Temp. Ambiente,Temp. ambiante,장비구동상태_저장소온도상태,법인 검토 완료
+,COM-SCD-032,Common,T/L,txt,번역,,Refrigerator,냉장,Kühlschrank,Frigorífico,Frigorífico,Frigorifero,Réfrigérateur,장비구동상태_저장소온도상태,법인 검토 완료
+,COM-SCD-033,Common,T/L,txt,번역,,Normal,정상,Normal,Normal,Normal,Normale,Normal,폐기물 상태,법인 검토 완료
+,COM-SCD-034,Common,T/L,txt,번역,,Warning,경고,Warnung,Aviso,Advertencia,Avviso,Avertissement,폐기물 상태,법인 검토 완료
+,COM-SCD-035,Common,T/L,txt,번역,,Full,가득 참,Voll,Cheio,Lleno,Pieno,Plein,폐기물 상태,법인 검토 완료
+,COM-SCD-036,Common,T/L,txt,번역,,Almost Full,만재 임박,Fast voll,Quase Cheio,Casi Lleno,Quasi Pieno,Presque plein,폐기물 상태,AI 번역
+,COM-SCD-037,Common,T/L,txt,번역,,Available,여유,Verfügbar,Disponível,Disponible,Disponibile,Disponible,폐기물 상태,AI 번역
+,COM-SCD-038,Common,T/L,txt,번역,,Warning,경고,Warnung,Aviso,Advertencia,Avviso,Avertissement,Event 레벨,법인 검토 완료
+,COM-SCD-039,Common,T/L,txt,번역,,Error,오류,Fehler,Erro,Error,Errore,Erreur,Event 레벨,법인 검토 완료
+,COM-SCD-040,Common,T/L,txt,번역,,Open,열림,Offen,Aberto,Abierto,Aperto,Ouvert,Event 상태,법인 검토 완료
+,COM-SCD-041,Common,T/L,txt,번역,,Closed,닫힘,Geschlossen,Fechado,Cerrado,Chiuso,Fermé,Event 상태,법인 검토 완료
+,COM-SCD-042,Common,T/L,txt,번역,,Normal,정상,Normal,Normal,Normal,Normale,Normal,소모품/시약 재고 상태,법인 검토 완료
+,COM-SCD-043,Common,T/L,txt,번역,,Insufficient,부족,Unzureichend,Insuficiente,Insuficiente,Insufficiente,Insuffisant,소모품/시약 재고 상태,법인 검토 완료
+,COM-SCD-044,Common,T/L,txt,번역,,Empty,비어 있음,Leer,Vazio,Vacío,Vuoto,Vide,소모품/시약 재고 상태,법인 검토 완료
+,COM-SCD-045,Common,T/L,txt,번역,,Low,부족 임박,Niedrig,Baixo,Bajo,Basso,Faible,소모품/시약 재고 상태,AI 번역
+,COM-SCD-046,Common,T/L,txt,번역,,Sufficient,충분,Ausreichend,Suficiente,Suficiente,Sufficiente,Suffisant,소모품/시약 재고 상태,AI 번역
+,COM-SCD-047,Common,T/L,txt,번역,,Valid,유효함,Gültig,Válido,Válido,Valido,Valide,시약유효기간상태,법인 검토 완료
+,COM-SCD-048,Common,T/L,txt,번역,,Under 30 days,30일 이내 만료,Unter 30 Tagen,Menos de 30 Dias,Menos de 30 Días,Meno di 30 Giorni,Moins de 30 jours,시약유효기간상태,법인 검토 완료
+,COM-SCD-049,Common,T/L,txt,번역,,Expired,만료됨,Abgelaufen,Expirado,Caducado,Scaduto,Expiré,시약 유효기간 상태,법인 검토 완료
+,COM-SCD-050,Common,T/L,txt,미번역,,Admin,-,-,-,-,-,-,LNB 권한 표시,AI 번역
+,COM-SCD-051,Common,T/L,txt,번역,,User,사용자,Benutzer,Utilizador,Usuario,Utente,Utilisateur,LNB 권한 표시,AI 번역
+,COM-SCD-052,Common,T/L,txt,미번역,,Y,-,-,-,-,-,-,Y/N 코드값 (Data reset 등),AI 번역
+,COM-SCD-053,Common,T/L,txt,미번역,,N,-,-,-,-,-,-,Y/N 코드값 (Data reset 등),AI 번역
+,COM-SCD-054,Common,T,txt,번역,,Success,성공,Erfolgreich,Sucesso,Exitoso,Riuscito,Réussi,LIS 전송 상태,AI 번역
