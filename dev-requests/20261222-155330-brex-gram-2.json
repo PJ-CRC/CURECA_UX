@@ -1,0 +1,21 @@
+{
+  "id": "20261222-155330-brex-gram-2",
+  "at": "2026-12-22T15:53:30+09:00",
+  "pc": "BREX_GRAM_2",
+  "pcSlug": "brex-gram-2",
+  "user": "하승현",
+  "os": "windows",
+  "version": "",
+  "team": "cureca",
+  "from": "R056",
+  "title": "언어셋 엑셀 뽑기 도구(langset2xlsx.js)에 공통 시트 A ~ D 새 양식(R056) 넣기",
+  "problem": "하승현 요청 R056으로 언어셋 엑셀 공통 시트 A ~ D 양식 규칙이 바뀜(language-set/README.md 「엑셀로 뽑기」 「공통 시트 A ~ D 양식」). 이 PC는 개발 PC가 아니라 도구를 workbench/tmp에 복사해(r056_ls2x.js, 바뀐 부분은 r056_common.js) 돌렸고 node/sheetbook/langset2xlsx.js는 그대로임. R052 때 바꾼 것(E 안내 문구 시트 빼기, 빈 한국어 표시 --prev, valOf inlineStr 읽기, files[n] 없을 때)도 도구에 아직 없음.",
+  "fix": "node/sheetbook/langset2xlsx.js commonSheet를 새 양식으로: 칸 차례 A 표시 · B Language ID(LID- 뺌) · C 구분 · D 플랫폼 · E Type · F 번역 여부 · G 비고 · H English · I Korean · J~N 다섯 언어 · O 맥락 메모 · P 검증 상태 / A열 표시는 늘 날짜(버전 빈 이력에 없으면 전체 항목 이력의 마지막 날짜), 추가 초록 · 변경 주황 · 삭제 빨강(styles.xml에 fill · font · xf 더함) / 모든 칸 wrapText, 행 높이 최소 25(글 길이로 어림해 늘림) / 1~4행은 그 행 A칸의 fill을 행 전체(row s + customFormat, 칸마다 fill만 바꿈) / H~N 글이면 left, -면 center / 데이터 검증 번역 여부 F열. 참고 구현: 다른 PC workbench/tmp/r056_common.js. 목록 시트는 그대로(A ~ D 먼저 적용).",
+  "files": [
+    "node/sheetbook/langset2xlsx.js"
+  ],
+  "status": "열림",
+  "reply": "",
+  "doneAt": "",
+  "doneBy": ""
+}
