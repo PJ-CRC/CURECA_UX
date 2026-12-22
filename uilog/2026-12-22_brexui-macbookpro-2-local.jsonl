@@ -80,3 +80,4 @@
 {"at":"2026-12-22T08:59:36.968Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T08:59:45.889Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T09:00:47.804Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"view","page":"Work","tab":"minutes","from":"Common_UX_Guide","fromTab":"rule","via":"reload"}
+{"at":"2026-12-22T09:01:26.991Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
