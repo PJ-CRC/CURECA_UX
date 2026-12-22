@@ -102,3 +102,4 @@
 {"at":"2026-12-22T06:04:40.547Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Account","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
 {"at":"2026-12-22T06:04:40.603Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Change_History","tab":"","from":"Account","fromTab":"","via":"nav"}
 {"at":"2026-12-22T06:28:40.326Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Agents","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-22T06:28:59.804Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Agents","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
