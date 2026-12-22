@@ -5,3 +5,5 @@
 {"at":"2026-12-22T00:02:15.633Z","pc":"brex-01","team":"cureca","sid":"mxxxvy8fe03i","t":"tab","page":"Common_UX_Guide","tab":"rule","from":"Common_UX_Guide","fromTab":"policy","via":"tab"}
 {"at":"2026-12-22T00:02:17.447Z","pc":"brex-01","team":"cureca","sid":"mxxxvy8fe03i","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
 {"at":"2026-12-22T00:02:40.320Z","pc":"brex-01","team":"cureca","sid":"mxxxvy8fe03i","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"direct"}
+{"at":"2026-12-22T00:29:03.476Z","pc":"brex-01","team":"cureca","sid":"mxxxvy8fe03i","t":"click","page":"Work","tab":"schedule","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-22T00:29:06.635Z","pc":"brex-01","team":"cureca","sid":"mxxxvy8fe03i","t":"click","page":"Work","tab":"schedule","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
