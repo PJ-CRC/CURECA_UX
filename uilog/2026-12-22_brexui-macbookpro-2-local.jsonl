@@ -12,3 +12,4 @@
 {"at":"2026-12-22T05:45:52.642Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Common_UX_Guide","tab":"rule","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-22T05:45:52.808Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"view","page":"Home","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
 {"at":"2026-12-22T05:46:01.236Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Home","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-22T05:46:19.988Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Home","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
