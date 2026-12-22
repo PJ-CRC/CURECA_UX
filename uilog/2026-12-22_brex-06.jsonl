@@ -37,3 +37,5 @@
 {"at":"2026-12-22T01:36:09.351Z","pc":"brex-06","team":"cureca","sid":"mxy18t3d5z01","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
 {"at":"2026-12-22T01:36:09.359Z","pc":"brex-06","team":"cureca","sid":"mxy18t3d5z01","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
 {"at":"2026-12-22T01:36:12.492Z","pc":"brex-06","team":"cureca","sid":"mxy18t3d5z01","t":"click","page":"Work","tab":"minutes","label":"＋ 새 회의록","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T01:37:50.291Z","pc":"brex-06","team":"cureca","sid":"mxy18t3d5z01","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Work","fromTab":"minutes","via":"direct"}
+{"at":"2026-12-22T01:37:52.007Z","pc":"brex-06","team":"cureca","sid":"mxy18t3d5z01","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
