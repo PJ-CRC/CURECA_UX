@@ -297,3 +297,6 @@
 {"at":"2026-12-22T07:12:06.474Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Change_History","fromTab":"","via":"nav"}
 {"at":"2026-12-22T07:12:09.361Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"rule","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-22T07:12:09.905Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-22T07:15:09.533Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Home","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-22T07:15:09.577Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Work","tab":"schedule","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:15:11.634Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Work","tab":"schedule","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
