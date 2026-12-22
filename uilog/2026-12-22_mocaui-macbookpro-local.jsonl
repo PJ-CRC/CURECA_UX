@@ -7,3 +7,6 @@
 {"at":"2026-12-22T01:13:38.577Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxy0eos4jm8u","t":"view","page":"Work","tab":"schedule","from":"Account","fromTab":"","via":"reload"}
 {"at":"2026-12-22T01:13:39.996Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxy0eos4jm8u","t":"view","page":"Work","tab":"schedule","from":"Account","fromTab":"","via":"reload"}
 {"at":"2026-12-22T01:13:52.623Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxy0eos4jm8u","t":"view","page":"Work","tab":"schedule","from":"Account","fromTab":"","via":"reload"}
+{"at":"2026-12-22T02:24:15.037Z","pc":"mocaui-macbookpro-local","team":"cureca","sid":"mxy2yoxplyal","t":"view","page":"Work","tab":"schedule","from":"Work","fromTab":"schedule","via":"reload"}
+{"at":"2026-12-22T02:24:17.069Z","pc":"mocaui-macbookpro-local","team":"cureca","sid":"mxy2yoxplyal","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T02:24:17.074Z","pc":"mocaui-macbookpro-local","team":"cureca","sid":"mxy2yoxplyal","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
