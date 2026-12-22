@@ -129,3 +129,5 @@
 {"at":"2026-12-22T05:53:30.013Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Usage_Stats","fromTab":"","via":"reload"}
 {"at":"2026-12-22T05:53:58.250Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
 {"at":"2026-12-22T05:53:58.332Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:00:18.776Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 화면 설계 - 공통","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-22T06:00:19.961Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 화면 설계 - 공통","key":"","el":"button","area":"doc","to":""}
