@@ -80,3 +80,4 @@
 {"at":"2026-12-22T04:41:13.483Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
 {"at":"2026-12-22T04:41:15.668Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
 {"at":"2026-12-22T04:41:17.423Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:28:29.460Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
