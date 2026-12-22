@@ -44,3 +44,4 @@
 {"at":"2026-12-22T01:37:54.378Z","pc":"brex-06","team":"cureca","sid":"mxy18t3d5z01","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
 {"at":"2026-12-22T01:38:16.212Z","pc":"brex-06","team":"cureca","sid":"mxy18t3d5z01","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T01:40:24.211Z","pc":"brex-06","team":"cureca","sid":"mxy18t3d5z01","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T01:55:36.910Z","pc":"brex-06","team":"cureca","sid":"mxy18t3d5z01","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
