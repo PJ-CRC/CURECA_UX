@@ -66,3 +66,10 @@
 {"at":"2026-12-22T06:55:47.470Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
 {"at":"2026-12-22T06:55:51.647Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"view","page":"Figma_Workbench","tab":"","from":"Setup","fromTab":"","via":"nav"}
 {"at":"2026-12-22T06:55:59.886Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-22T06:56:09.820Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:56:18.804Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Common_UX_Guide","tab":"rule","label":"적용","key":"apply-rule","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:56:20.029Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Common_UX_Guide","tab":"rule","label":"취소","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:56:23.284Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Common_UX_Guide","tab":"rule","label":"적용","key":"apply-rule","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:56:24.316Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Common_UX_Guide","tab":"rule","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:56:27.098Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Common_UX_Guide","tab":"rule","label":"정책서","key":"tab-policy","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T06:56:27.099Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"tab","page":"Common_UX_Guide","tab":"policy","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
