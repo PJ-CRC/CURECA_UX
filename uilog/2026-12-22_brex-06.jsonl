@@ -94,3 +94,4 @@
 {"at":"2026-12-22T05:32:03.047Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Figma_Workbench","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
 {"at":"2026-12-22T05:32:17.813Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-22T05:32:18.418Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:33:34.878Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Home","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
