@@ -48,3 +48,6 @@
 {"at":"2026-12-22T05:47:43.728Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"click","page":"Accounts","tab":"","label":"Claude에게 묻기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T05:48:27.288Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"click","page":"Accounts","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-22T05:48:27.333Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"view","page":"Figma_Workbench","tab":"","from":"Accounts","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:17:11.209Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxydfee7blrb","t":"view","page":"Work","tab":"schedule","from":"","fromTab":"","via":"back"}
+{"at":"2026-12-22T07:17:11.215Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxydfee7blrb","t":"view","page":"Work","tab":"schedule","from":"","fromTab":"","via":"back"}
+{"at":"2026-12-22T07:17:10.687Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxydfee7blrb","t":"view","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"back"}
