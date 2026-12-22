@@ -281,3 +281,5 @@
 {"at":"2026-12-22T07:09:34.990Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Setup","tab":"","label":"CLI (백그라운드)창 없이 뒤에서 처리 · 실행할 때 자동 시작","key":"","el":"radio","area":"main","to":""}
 {"at":"2026-12-22T07:09:36.265Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Setup","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-22T07:09:36.950Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Setup","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:10:34.940Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Home","tab":"","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-22T07:10:34.979Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"nav"}
