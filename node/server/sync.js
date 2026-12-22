@@ -217,7 +217,7 @@ async function syncOnce() {
   // 이 PC의 새 이력 커밋
   await git(['add', '-A', '.']);
   if ((await git(['diff', '--cached', '--quiet'])).code) {
-    const c = await git(id.concat(['commit', '-q', '-m', `history: ${C.pcName} ${core.now().slice(0, 16).replace('T', ' ')}`])); if (c.code) done(false, '커밋 실패: ' + last(c.out));
+    const c = await git(id.concat(['commit', '-q', '-m', `history: ${C.pcName} ${core.now().slice(0, 16).replace('T', ' ')}`])); if (c.code && (await git(['diff', '--cached', '--quiet'])).code) done(false, '커밋 실패: ' + last(c.out));   // 그 사이 [깃허브 연결]이 먼저 커밋했으면(nothing to commit) 실패가 아니다(2026-12-22)
     hasHead = true;
   }
   if (!hasHead) done(true, '깃허브에 연결했습니다. 아직 공유된 이력이 없습니다.');

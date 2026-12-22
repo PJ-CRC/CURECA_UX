@@ -119,7 +119,8 @@ sync_once() {
   # 이 PC의 새 이력 커밋
   git -C "$H" add -A .
   if ! git -C "$H" diff --cached --quiet; then
-    out=$(git "${id[@]}" -C "$H" commit -q -m "history: $(hostname -s) $(date '+%Y-%m-%d %H:%M')" 2>&1) || done_ false "커밋 실패: $(last "$out")"
+    # 그 사이 서버의 자동 공유가 먼저 커밋했으면(nothing to commit) 실패가 아니다 - 이어서 받고 올린다(2026-12-22)
+    out=$(git "${id[@]}" -C "$H" commit -q -m "history: $(hostname -s) $(date '+%Y-%m-%d %H:%M')" 2>&1) || git -C "$H" diff --cached --quiet || done_ false "커밋 실패: $(last "$out")"
     has_head=1
   fi
   [ $has_head -eq 1 ] || done_ true "깃허브에 연결했습니다. 아직 공유된 이력이 없습니다."
