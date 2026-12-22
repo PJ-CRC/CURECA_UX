@@ -235,6 +235,20 @@ sub requests_post {
     $hit->{updatedAt} = $now;
     $hit->{updatedBy} = str($b->{by}) if str($b->{by}) ne '';
     hist_from_request($hit);
+  } elsif ($act eq 'raw' || $act eq 'agentEvent') {
+    # 원래 답변 · 감시가 센 일(2026-12-22, node/server/writes.js raw · agentEvent와 같게): 상태 · 변경 시각은 바꾸지 않는다
+    my %want = map { str($_) => 1 } grep { str($_) =~ /\AR\d+\z/ } @{ ref $b->{ids} eq 'ARRAY' ? $b->{ids} : [] };
+    my @hits = grep { $want{ str($_->{id}) } } @items;
+    if ($act eq 'raw') {
+      my $txt = trim($b->{text}); die "원래 답변이 비어 있습니다.\n" unless length $txt;
+      for my $hit (@hits) {
+        my @rw = ((grep { ref $_ eq 'HASH' } @{ ref $hit->{raws} eq 'ARRAY' ? $hit->{raws} : [] }), { at => $now, text => substr($txt, 0, 20000), cut => length($txt) > 20000 ? JSON::PP::true : JSON::PP::false });
+        shift @rw while @rw > 5; $hit->{raws} = \@rw; hist_from_request($hit);
+      }
+    } else {
+      my $k = { session => 'sessions', sizeClose => 'sizeCloses', limit => 'limits', error => 'errors' }->{ str($b->{kind}) } or die "kind는 session · sizeClose · limit · error\n";
+      for my $hit (@hits) { my $o = ref $hit->{stats} eq 'HASH' ? $hit->{stats} : {}; $hit->{stats} = { map { $_ => ($o->{$_} || 0) + ($_ eq $k ? 1 : 0) } qw(sessions sizeCloses limits errors) }; }
+    }
   } elsif ($act eq 'delete') {
     @items = grep { str($_->{id}) ne str($b->{id}) } @items; hist_remove($b->{id});
     unlink glob(quotemeta("$ATTACH_DIR/" . str($b->{id})) . '_*') if str($b->{id}) =~ /^R\d+$/;
@@ -535,7 +549,8 @@ sub hist_from_request {
   save_hist_entry($name, { id => $name, kind => 'request', team => item_team($r), status => str($r->{status}), at => str($r->{updatedAt}), createdAt => str($r->{createdAt}), by => str($r->{author}), doneBy => str($r->{updatedBy}), pc => $PC_NAME,
     reqId => str($r->{id}), fileKey => str($r->{fileKey}), fileName => str($r->{fileName}), page => str($r->{page}), frame => str($r->{frame}), nodeId => str($r->{nodeId}),
     type => str($r->{type}), layout => str($r->{layout}), text => str($r->{text}), note => str($r->{note}), shot => $shot, shots => \@shots, images => \@att, frames => \@frm,
-    ask => (ref $r->{ask} eq 'HASH' ? $r->{ask} : undef), replies => [ grep { ref $_ eq 'HASH' } @{ ref $r->{replies} eq 'ARRAY' ? $r->{replies} : [] } ] });
+    ask => (ref $r->{ask} eq 'HASH' ? $r->{ask} : undef), replies => [ grep { ref $_ eq 'HASH' } @{ ref $r->{replies} eq 'ARRAY' ? $r->{replies} : [] } ],
+    raws => [ grep { ref $_ eq 'HASH' } @{ ref $r->{raws} eq 'ARRAY' ? $r->{raws} : [] } ] });
 }
 # 첨부 이미지: 먼저 올린 임시 파일(/api/attach)을 요청 ID 이름으로 옮긴다(최대 5장)
 #  원본 workbench/req_images/{id}_{n}.{ext}, 줄인 사본(긴 변 1600 JPG, 브라우저가 만든다) {id}_{n}_s.jpg

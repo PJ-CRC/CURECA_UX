@@ -217,7 +217,7 @@ function Hist-FromRequest($r) {
     id = $name; kind = 'request'; team = (Item-Team $r); status = [string]$r.status; at = [string]$r.updatedAt; createdAt = [string]$r.createdAt; by = [string]$r.author; doneBy = [string]$r.updatedBy; pc = $PcName
     reqId = [string]$r.id; fileKey = [string]$r.fileKey; fileName = [string]$r.fileName; page = [string]$r.page; frame = [string]$r.frame; nodeId = [string]$r.nodeId
     type = [string]$r.type; layout = [string]$r.layout; text = [string]$r.text; note = [string]$r.note; shot = $shot; shots = @($shots); images = $att
-    frames = @($r.frames | Where-Object { $_ }); ask = $r.ask; replies = @($r.replies | Where-Object { $_ })
+    frames = @($r.frames | Where-Object { $_ }); ask = $r.ask; replies = @($r.replies | Where-Object { $_ }); raws = @($r.raws | Where-Object { $_ })
   })
 }
 # 시트 웹 앱 주소는 깃으로 온 설정이라 부를 때마다 모양을 본다(보안 점검 5번 F30)
@@ -840,6 +840,8 @@ function SendJson($c, [int]$code, $obj) { Send $c $code 'application/json; chars
 $types = @{ '.html'='text/html; charset=utf-8'; '.png'='image/png'; '.jpg'='image/jpeg'; '.jpeg'='image/jpeg'; '.gif'='image/gif'; '.webp'='image/webp';'.css'='text/css'; '.js'='application/javascript'; '.json'='application/json; charset=utf-8'; '.md'='text/plain; charset=utf-8'; '.csv'='text/plain; charset=utf-8'; '.gs'='text/plain; charset=utf-8' }
 $l = New-Object System.Net.HttpListener
 $l.Prefixes.Add("http://localhost:$Port/")
+# 백그라운드 감시 · wb.js는 127.0.0.1로 부른다: 등록하지 않으면 윈도우가 400(Invalid Hostname)으로 거절해 원래 답변이 저장되지 않았다(2026-12-22)
+$l.Prefixes.Add("http://127.0.0.1:$Port/")
 try { $l.Start() } catch {
   Write-Host "  포트 $Port 를 이미 다른 프로그램(다른 서버 창)이 쓰고 있습니다. 열려 있는 서버 창을 닫고 다시 실행하세요." -ForegroundColor Red
   exit 1
@@ -1919,6 +1921,23 @@ while ($l.IsListening) {
           $hit.updatedAt = $now
           if ($body.by) { $hit | Add-Member -NotePropertyName updatedBy -NotePropertyValue ([string]$body.by) -Force }
           Hist-FromRequest $hit
+        }
+        # 원래 답변 · 감시가 센 일(2026-12-22, node/server/writes.js raw · agentEvent와 같게): 상태 · 변경 시각은 바꾸지 않는다
+        'raw' {
+          $txt = ([string]$body.text).Trim(); if (-not $txt) { throw '원래 답변이 비어 있습니다.' }
+          $one = [pscustomobject]@{ at = $now; text = $txt.Substring(0, [Math]::Min(20000, $txt.Length)); cut = ($txt.Length -gt 20000) }
+          foreach ($hit in @($items | Where-Object { [string]$_.id -match '^R\d+$' -and @($body.ids) -contains [string]$_.id })) {
+            $hit | Add-Member -NotePropertyName raws -NotePropertyValue @((@($hit.raws | Where-Object { $_ }) + $one) | Select-Object -Last 5) -Force
+            Hist-FromRequest $hit
+          }
+        }
+        'agentEvent' {
+          $k = @{ session = 'sessions'; sizeClose = 'sizeCloses'; limit = 'limits'; error = 'errors' }[[string]$body.kind]
+          if (-not $k) { throw 'kind는 session · sizeClose · limit · error' }
+          foreach ($hit in @($items | Where-Object { [string]$_.id -match '^R\d+$' -and @($body.ids) -contains [string]$_.id })) {
+            $s0 = [ordered]@{ sessions = 0; sizeCloses = 0; limits = 0; errors = 0 }; foreach ($q in @($s0.Keys)) { if ($hit.stats) { $s0[$q] = [int]$hit.stats.$q } }
+            $s0[$k]++; $hit | Add-Member -NotePropertyName stats -NotePropertyValue ([pscustomobject]$s0) -Force
+          }
         }
         'delete' {
           $items = @($items | Where-Object { $_.id -ne $body.id }); Hist-Remove $body.id

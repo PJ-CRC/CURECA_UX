@@ -28,12 +28,14 @@ button{font:inherit;color:inherit}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn:focus-visible,.pc-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--card-r);background:var(--surface)}
-table{width:100%;min-width:960px;border-collapse:collapse;font-size:13px}
-td.prob-c{min-width:260px}
+/* 컬럼 폭은 colgroup으로 고정(2026-12-22): 글 길이로 나뉘면 긴 오류 글 하나에 표 전체 폭이 바뀌었다 */
+table{width:100%;min-width:960px;table-layout:fixed;border-collapse:collapse;font-size:13px}
+td.prob-c,.pc-tg b{overflow-wrap:anywhere}
 th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 th{font-size:12px;font-weight:700;color:var(--ink-3);white-space:nowrap;background:var(--surface-2)}
 tr:last-child td{border-bottom:0}
 td.nw{white-space:nowrap}
+td.nw .sub{white-space:normal}
 td.c{text-align:center}
 .pc-tg{display:inline-flex;align-items:flex-start;gap:6px;border:0;background:none;padding:0;cursor:pointer;text-align:left}
 .pc-tg svg{width:14px;height:14px;margin-top:3px;flex:none;transition:transform .15s}
@@ -126,6 +128,7 @@ tr.det td{background:var(--surface-2);padding:16px 16px 16px 36px}
   <h2 class="sec-h" id="pcH">PC별 감시</h2>
   <div class="bar"><span id="when" role="status"></span><span class="sp"></span><label class="chk"><input type="checkbox" id="showOld"> 오래된 PC도 보기 <span id="oldCnt"></span></label><button class="btn" type="button" id="reload">새로 보기</button></div>
   <div class="tbl-scroll"><table>
+    <colgroup><col style="width:21%"><col style="width:18%"><col style="width:11%"><col style="width:12%"><col style="width:13%"><col style="width:25%"></colgroup>
     <thead><tr><th scope="col">PC · 작업자</th><th scope="col">감시</th><th scope="col">마지막 소식</th><th scope="col">버전</th><th scope="col">Claude</th><th scope="col">최근 문제</th></tr></thead>
     <tbody id="rows"><tr><td colspan="6" class="empty">불러오는 중…</td></tr></tbody>
   </table></div>
@@ -163,6 +166,8 @@ tr.det td{background:var(--surface-2);padding:16px 16px 16px 36px}
     (x.turns || []).forEach(function(r){ if (r.ok === false && byPerson(Date.parse(r.end) || 0)) r.stopped = true; });
     return x;
   }
+  /* 「최근 문제」 칸은 짧게(2026-12-22): 서버가 돌려준 HTML · 응답 글은 빼고 번호만. 전체 글은 줄을 펼치면 보인다 */
+  function brief(t){ t = String(t || ''); var m = /^(.*?실패): (\d{3})(?=\s|$)/.exec(t); if (m) return m[1] + ' (' + m[2] + ')'; t = t.replace(/\s*<(!doctype|html)[\s\S]*$/i, ''); return t.length > 90 ? t.slice(0, 90) + '…' : t; }
   function sec(t){ var x = Date.parse(t || ''); return isNaN(x) ? null : Math.round((Date.now() - x) / 1000); }
   function ago(s){ if (s == null) return '-'; if (s < 60) return '방금'; if (s < 3600) return Math.floor(s / 60) + '분 전'; if (s < 86400) return Math.floor(s / 3600) + '시간 전'; return Math.floor(s / 86400) + '일 전'; }
   function hm(t){ var d = new Date(t); if (isNaN(d)) return esc(t || ''); var p = function(n){ return (n < 10 ? '0' : '') + n; }; return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
@@ -195,7 +200,7 @@ tr.det td{background:var(--surface-2);padding:16px 16px 16px 36px}
         '<td class="nw"' + (gn === 'lost' ? ' style="color:var(--warn)"' : '') + '>' + ago(age) + '<span class="sub">' + hm(x.reportAt) + '</span></td>' +
         '<td class="nw">' + (older ? '<span class="old" title="이 PC(' + esc(mine) + ')보다 예전 버전">' + esc(x.version) + '</span>' + (gap >= 2 ? '<span class="sub" style="color:var(--red)">' + (gap >= 100 ? '앞자리 버전 차이' : gap + ' 버전 차이') + ' · ' + (x.notified == null ? '알림 대상' : x.notified ? '업데이트 알림 보냄' : '알림 안 보냄(' + (x.user ? '14일 넘게 소식 없음' : '작업자 이름 없음') + ')') + '</span>' : '<span class="sub">' + (gap ? gap + ' 버전 차이' : '업데이트 있음') + '</span>') : esc(x.version || '-')) + '</td>' +
         '<td class="nw">' + esc(cl) + '</td>' +
-        '<td class="prob-c">' + (er ? '<span class="prob' + ((sec(er.at) || 0) > PAST ? ' past' : /한도|limit/i.test(er.text) ? ' lim' : '') + '">' + esc(er.text) + '</span><span class="sub">' + hm(er.at) + ((sec(er.at) || 0) > PAST ? ' (지난 일)' : '') + '</span>' : '<span class="none">없음</span>') + '</td></tr>';
+        '<td class="prob-c">' + (er ? '<span class="prob' + ((sec(er.at) || 0) > PAST ? ' past' : /한도|limit/i.test(er.text) ? ' lim' : '') + '">' + esc(brief(er.text)) + '</span><span class="sub">' + hm(er.at) + ((sec(er.at) || 0) > PAST ? ' (지난 일)' : '') + '</span>' : '<span class="none">없음</span>') + '</td></tr>';
       if (op) {
         var mo = !!MORE[x.slug], evA = x.events || [], tuA = x.turns || [];
         var ev = (mo ? evA : evA.slice(0, DET_N)).map(function(e){ return '<li><time>' + hm(e.at) + '</time><span class="k-' + esc(e.kind) + '">' + esc(e.text) + '</span></li>'; }).join('');
