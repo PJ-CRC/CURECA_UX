@@ -30,3 +30,4 @@
 {"at":"2026-12-22T06:46:12.504Z","pc":"anjongbeom-ui-macbookair-2-local","team":"stagora","sid":"mxycbhplz8wu","t":"click","page":"Home","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
 {"at":"2026-12-22T06:46:12.625Z","pc":"anjongbeom-ui-macbookair-2-local","team":"stagora","sid":"mxycbhplz8wu","t":"view","page":"Work","tab":"schedule","from":"Home","fromTab":"","via":"nav"}
 {"at":"2026-12-22T06:46:16.607Z","pc":"anjongbeom-ui-macbookair-2-local","team":"stagora","sid":"mxycbhplz8wu","t":"click","page":"Work","tab":"schedule","label":"연결 바꾸기","key":"conn","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:37:26.642Z","pc":"anjongbeom-ui-macbookair-2-local","team":"stagora","sid":"mxye5gmq0kp7","t":"view","page":"Work","tab":"schedule","from":"Home","fromTab":"","via":"back"}
