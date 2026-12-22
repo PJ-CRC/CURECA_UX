@@ -108,3 +108,5 @@
 {"at":"2026-12-22T09:25:36.038Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"decisions","via":"tab"}
 {"at":"2026-12-22T09:25:37.929Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"논의 대상#","key":"tab-decisions","el":"tab","area":"main","to":""}
 {"at":"2026-12-22T09:25:37.931Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"tab","page":"Work","tab":"decisions","from":"Work","fromTab":"minutes","via":"tab"}
+{"at":"2026-12-22T09:25:48.460Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"decisions","label":"Figma 변경 표기의 버전명은 무엇으로 쓸까DS-# · 내부 · #-#-#논의 중정리안 확인 대기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T09:25:49.337Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"decisions","label":"정책 변경처럼 여러 단계인 일은 어떻게 이어 갈까DS-# · 내부 · #-#-#논의 중","key":"","el":"button","area":"main","to":""}
