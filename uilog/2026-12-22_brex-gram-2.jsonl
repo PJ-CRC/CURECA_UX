@@ -68,3 +68,22 @@
 {"at":"2026-12-22T07:45:10.994Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"확인함","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-22T07:45:14.637Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"문서이력","key":"","el":"tab","area":"doc","to":""}
 {"at":"2026-12-22T07:45:15.496Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"A.고유명사_용어집","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-22T07:45:22.671Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"문서 수정#","key":"editBtn","el":"button","area":"doc","to":""}
+{"at":"2026-12-22T07:45:25.054Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"확인함","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-22T07:45:27.939Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"A.고유명사_용어집","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-22T07:45:28.469Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"B.메뉴_내비게이션","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-22T07:45:29.003Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"C.상태값_코드값","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-22T07:45:29.759Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"B.메뉴_내비게이션","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-22T07:45:31.325Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"D.버튼","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-22T07:45:32.177Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"목록","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-22T07:45:33.303Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"목록","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-22T07:45:40.627Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-22T07:45:40.750Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"view","page":"Figma_Workbench","tab":"","from":"Common_UX_Guide","fromTab":"data","via":"nav"}
+{"at":"2026-12-22T07:46:02.305Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지 화면에 반영할 항목대기 #","key":"pdSum","el":"summary","area":"main","to":""}
+{"at":"2026-12-22T07:46:09.022Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지 화면에 반영할 항목대기 #","key":"pdSum","el":"summary","area":"main","to":""}
+{"at":"2026-12-22T07:46:14.881Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-22T07:46:14.953Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:46:16.555Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"rule","label":"기준데이터","key":"tab-data","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T07:46:16.555Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"tab","page":"Common_UX_Guide","tab":"data","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-22T07:46:23.147Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"▸언어셋.xlsx","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-22T07:46:26.942Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"문서 수정#","key":"editBtn","el":"button","area":"doc","to":""}
