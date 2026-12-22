@@ -32,3 +32,5 @@
 {"at":"2026-12-22T06:31:22.251Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"CLI (백그라운드)창 없이 뒤에서 처리 · 실행할 때 자동 시작","key":"","el":"radio","area":"main","to":""}
 {"at":"2026-12-22T06:31:24.797Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"찾아본 곳(PATH)","key":"","el":"summary","area":"main","to":""}
 {"at":"2026-12-22T06:31:32.884Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"Claude 로그인 · Figma 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:33:08.941Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"# 변경 이력 공유 (깃허브 연결)","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:33:09.842Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"깃허브 연결","key":"","el":"button","area":"main","to":""}
