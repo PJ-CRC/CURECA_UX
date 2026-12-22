@@ -10,3 +10,9 @@
 {"at":"2026-12-22T01:04:14.721Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T01:04:19.141Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T01:04:56.972Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Work","tab":"minutes","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-22T01:04:58.674Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"view","page":"Usage_Stats","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
+{"at":"2026-12-22T01:05:10.286Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Usage_Stats","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-22T01:05:10.625Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"view","page":"Work","tab":"schedule","from":"Usage_Stats","fromTab":"","via":"nav"}
+{"at":"2026-12-22T01:05:11.686Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T01:05:11.687Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-22T01:05:14.722Z","pc":"k100261119024","team":"stagora","sid":"mxy00xkn9o4v","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
