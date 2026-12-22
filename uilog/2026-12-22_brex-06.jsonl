@@ -141,3 +141,6 @@
 {"at":"2026-12-22T06:16:38.712Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"schedule","via":"reload"}
 {"at":"2026-12-22T06:17:44.110Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"schedule","via":"reload"}
 {"at":"2026-12-22T06:19:09.350Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"schedule","via":"reload"}
+{"at":"2026-12-22T06:20:55.448Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"schedule","via":"reload"}
+{"at":"2026-12-22T06:21:07.161Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-22T06:21:07.209Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Accounts","tab":"","from":"Agents","fromTab":"","via":"nav"}
