@@ -226,3 +226,5 @@
 {"at":"2026-12-22T06:58:59.891Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"tab","page":"Common_UX_Guide","tab":"data","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
 {"at":"2026-12-22T06:59:05.382Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"data","label":"▸언어셋","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-22T06:59:07.083Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"data","label":"공통 (A ~ D)","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-22T06:59:31.001Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"data","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-22T06:59:31.384Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Common_UX_Guide","fromTab":"data","via":"nav"}
