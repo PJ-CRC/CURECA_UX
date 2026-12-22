@@ -1,0 +1,31 @@
+,D. 버튼,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,Language ID,구분,플랫폼,Type,번역 여부,비고,English,Korean,German,Portuguese,Spanish,Italian,French,맥락 메모,검증 상태
+,COM-BTN-001,Common,T/L,btn,번역,,Reset,초기화,Zurücksetzen,Redefinir,Restablecer,Reimposta,Réinitialiser,초기화 버튼,법인 검토 완료
+,COM-BTN-002,Common,T/L,btn,번역,,Search,검색,Suchen,Pesquisar,Buscar,Cerca,Rechercher,검색 버튼,법인 검토 완료
+,COM-BTN-003,Common,T/L,btn,번역,,Export,내보내기,Exportieren,Exportar,Exportar,Esporta,Exporter,내보내기 버튼,법인 검토 완료
+,COM-BTN-004,Common,T/L,btn,번역,,Import,가져오기,Importieren,Importar,Importar,Importa,Importer,가져오기 버튼,법인 검토 완료
+,COM-BTN-005,Common,T/L,btn,번역,,Refresh,새로고침,Aktualisieren,Atualizar,Actualizar,Aggiorna,Actualiser,새로고침 버튼,법인 검토 완료
+,COM-BTN-006,Common,T/L,btn,번역,,Next,다음,Weiter,Próximo,Siguiente,Avanti,Suivant,다음 화면 이동 버튼,법인 검토 완료
+,COM-BTN-007,Common,T/L,btn,번역,,Previous,이전,Zurück,Anterior,Anterior,Indietro,Précédent,이전 화면 이동 버튼,법인 검토 완료
+,COM-BTN-008,Common,T/L,btn,번역,,Cancel,취소,Abbrechen,Cancelar,Cancelar,Annulla,Annuler,취소 버튼,법인 검토 완료
+,COM-BTN-009,Common,T/L,btn,번역,,Close,닫기,Schließen,Fechar,Cerrar,Chiudi,Fermer,화면 이탈 버튼,법인 검토 완료
+,COM-BTN-010,Common,T/L,btn,번역,,OK,확인,OK,OK,OK,OK,OK,확인 버튼,법인 검토 완료
+,COM-BTN-011,Common,T/L,btn,번역,,Delete,삭제,Löschen,Eliminar,Eliminar,Elimina,Supprimer,삭제 버튼,법인 검토 완료
+,COM-BTN-012,Common,T/L,btn,번역,,Apply,적용,Übernehmen,Aplicar,Aplicar,Applica,Appliquer,반영/적용 버튼,법인 검토 완료
+,COM-BTN-013,Common,T/L,btn,번역,,Save,저장,Speichern,Guardar,Guardar,Salva,Enregistrer,저장 버튼,법인 검토 완료
+,COM-BTN-014,Common,T/L,btn,번역,,Add,추가,Hinzufügen,Adicionar,Añadir,Aggiungi,Ajouter,추가 버튼,법인 검토 완료
+,COM-BTN-015,Common,T/L,btn,번역,,Edit,편집,Bearbeiten,Editar,Editar,Modifica,Modifier,편집 버튼,법인 검토 완료
+,COM-BTN-016,Common,T/L,btn,번역,,Modify,수정,Ändern,Modificar,Modificar,Modifica,Modifier,수정 버튼,법인 검토 완료
+,COM-BTN-017,Common,T/L,btn,번역,,Done,완료,Fertig,Concluído,Listo,Fine,Terminé,완료 버튼,법인 검토 완료
+,COM-BTN-018,Common,T/L,btn,번역,,More,더보기,Mehr,Mais,Más,Altro,Plus,더보기 버튼,법인 검토 완료
+,COM-BTN-019,Common,T,btn,번역,,Resend,재전송,Erneut senden,Reenviar,Reenviar,Reinvia,Renvoyer,LIS 결과 재전송 버튼,AI 번역
+삭제 (2026-12-14),COM-BTN-020,Common,T/L,btn,번역,,Leave,,Verlassen,Sair,Salir,Esci,Quitter,Leave 버튼 (Alert · Confirm 팝업),AI 번역
+삭제 (2026-12-14),COM-BTN-021,Common,T/L,btn,번역,,Exit Program,,Programm beenden,Sair do Programa,Salir del Programa,Esci dal Programma,Quitter le programme,Exit Program 버튼 (Alert · Confirm 팝업),AI 번역
+삭제 (2026-12-14),COM-BTN-022,Common,T,btn,번역,,Overwrite,,Überschreiben,Substituir,Sobrescribir,Sovrascrivi,Écraser,Overwrite 버튼 (Alert · Confirm 팝업),AI 번역
+삭제 (2026-12-14),COM-BTN-023,Common,T,btn,번역,,Activate,,Aktivieren,Ativar,Activar,Attiva,Activer,Activate 버튼 (Alert · Confirm 팝업),AI 번역
+삭제 (2026-12-14),COM-BTN-024,Common,T,btn,번역,,Deactivate,,Deaktivieren,Desativar,Desactivar,Disattiva,Désactiver,Deactivate 버튼 (Alert · Confirm 팝업),AI 번역
+삭제 (2026-12-14),COM-BTN-025,Common,T,btn,번역,,Continue,,Fortsetzen,Continuar,Continuar,Continua,Continuer,Continue 버튼 (Alert · Confirm 팝업),AI 번역
+삭제 (2026-12-14),COM-BTN-026,Common,T/L,btn,번역,,Discard,,Verwerfen,Descartar,Descartar,Scarta,Abandonner,Discard 버튼 (Alert · Confirm 팝업),AI 번역
+삭제 (2026-12-14),COM-BTN-027,Common,L,btn,번역,,Proceed,,Fortfahren,Prosseguir,Proceder,Procedi,Poursuivre,Proceed 버튼 (Alert · Confirm 팝업),AI 번역

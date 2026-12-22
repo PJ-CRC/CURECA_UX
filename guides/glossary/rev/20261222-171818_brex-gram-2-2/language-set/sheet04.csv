@@ -1,0 +1,52 @@
+,B. 메뉴 / 내비게이션,,,,,,,,,,,,,,
+,"LNB·GNB 메뉴명, 탭명 등 내비게이션 구조 항목. 화면 전환 텍스트이므로 일관성 필수.",,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+,Language ID,구분,플랫폼,Type,번역 여부,비고,English,Korean,German,Portuguese,Spanish,Italian,French,맥락 메모,검증 상태
+,COM-MEN-001,Common,T,btn,번역,,Dashboard (All),대시보드 (전체),Dashboard (Alle),Painel (Todos),Panel de control (Todos),Dashboard (Tutti),Tableau de bord (tous),LNB 메뉴명,AI 번역
+,COM-MEN-002,Common,T/L,btn,번역,,Dashboard,대시보드,Dashboard,Painel,Panel de control,Dashboard,Tableau de bord,LNB 메뉴명,법인 검토 완료
+,COM-MEN-003,Common,T/L,btn,번역,,Material Setup,검사 재료 준비,Material-Setup,Configuração de Material,Configuración de Materiales,Configurazione Materiali,Configuration des matériaux,LNB 메뉴명,법인 검토 완료
+,COM-MEN-004,Common,L,btn,번역,,Group Lots,Lot 그룹화,Lot-Gruppierung,Agrupamento de Lote,Agrupación de Lotes,Raggruppamento Lotti,Regroupement des lots,LNB 서브메뉴,AI 번역
+,COM-MEN-005,Common,L,btn,번역,,Prepare Carrier,Carrier 준비,Carrier vorbereiten,Preparar Carrier,Preparar Carrier,Prepara Carrier,Préparer le carrier,LNB 서브메뉴,AI 번역
+,COM-MEN-006,Common,L,btn,번역,,Load Materials,Material 장착,Materialien laden,Carregar Materiais,Cargar Materiales,Carica Materiali,Charger les matériaux,LNB 서브메뉴,AI 번역
+,COM-MEN-007,Common,L,btn,번역,,Empty Waste Bin,Waste Bin 비우기,Waste Bin leeren,Esvaziar Waste Bin,Vaciar Waste Bin,Svuota Waste Bin,Vider le Waste Bin,LNB 서브메뉴,AI 번역
+,COM-MEN-008,Common,L,btn,번역,,View Trolley Info,Trolley 정보 보기,Trolley-Informationen anzeigen,Ver Informações do Trolley,Ver Información del Trolley,Visualizza Informazioni Trolley,Afficher les informations du Trolley,LNB 서브메뉴,AI 번역
+,COM-MEN-009,Common,T/L,btn,번역,,Test Management,검사 관리,Testverwaltung,Gestão de Testes,Gestión de Pruebas,Gestione Test,Gestion des tests,LNB 메뉴명,법인 검토 완료
+,COM-MEN-010,Common,T/L,btn,번역,,Test Order,검사 오더,Testauftrag,Pedido de Teste,Orden de Prueba,Ordine Test,Demande de test,LNB 서브메뉴,법인 검토 완료
+,COM-MEN-011,Common,T/L,btn,번역,,Test Status,검사 상태,Teststatus,Estado do Teste,Estado de la Prueba,Stato Test,Statut du test,LNB 서브메뉴,법인 검토 완료
+,COM-MEN-012,Common,T/L,btn,번역,,Sample Tracking,검체 추적,Probenverfolgung,Rastreamento de Amostras,Seguimiento de Muestras,Tracciamento Campioni,Suivi des échantillons,LNB 메뉴명,법인 검토 완료
+,COM-MEN-013,Common,T/L,btn,번역,,Samples,검체,Proben,Amostras,Muestras,Campioni,Échantillons,LNB 서브메뉴,법인 검토 완료
+,COM-MEN-014,Common,T/L,btn,미번역,,96-DWP,-,-,-,-,-,-,LNB 서브메뉴,법인 검토 완료
+,COM-MEN-015,Common,T/L,btn,미번역,,PCR Plate,-,-,-,-,-,-,LNB 서브메뉴,법인 검토 완료
+,COM-MEN-016,Common,T/L,btn,번역,,Instrument,장비,Instrument,Instrumento,Instrumento,Strumento,Instrument,LNB 메뉴명,법인 검토 완료
+,COM-MEN-017,Common,T/L,btn,번역,,Inventory,재고 관리,Inventar,Inventário,Inventario,Inventario,Inventaire,LNB 메뉴명,법인 검토 완료
+,COM-MEN-018,Common,T,btn,번역,,Statistical Analysis,통계 분석,Statistische Analyse,Análise Estatística,Análisis Estadístico,Analisi Statistica,Analyse statistique,LNB 메뉴명,법인 검토 완료
+,COM-MEN-019,Common,T,btn,번역,,Test Analytics,검사 분석,Testanalyse,Análise de Testes,Análisis de Pruebas,Analisi Test,Analyse des tests,LNB 서브메뉴,법인 검토 완료
+,COM-MEN-020,Common,T,btn,번역,,Test Forecasting,검사 예측,Testprognose,Previsão de Testes,Previsión de Pruebas,Previsione Test,Prévision des tests,LNB 서브메뉴,법인 검토 완료
+,COM-MEN-021,Common,T,btn,번역,,Instrument,장비,Instrument,Instrumento,Instrumento,Strumento,Instrument,LNB 서브메뉴,AI 번역
+,COM-MEN-022,Common,T,btn,번역,,Inventory,재고 관리,Inventar,Inventário,Inventario,Inventario,Inventaire,LNB 서브메뉴,AI 번역
+,COM-MEN-023,Common,T,btn,번역,,Event,이벤트,Ereignis,Evento,Evento,Evento,Événement,LNB 서브메뉴,AI 번역
+,COM-MEN-024,Common,T/L,btn,번역,,Setting,설정,Einstellungen,Configurações,Configuración,Impostazioni,Paramètrage,LNB 메뉴명,법인 검토 완료
+,COM-MEN-025,Common,T/L,btn,번역,,Policy Setting,정책 설정,Richtlinieneinstellungen,Configuração da Política,Configuración de Políticas,Impostazioni Policy,Paramètres de politique,LNB 서브메뉴,법인 검토 완료
+,COM-MEN-026,Common,T/L,btn,번역,,Protocol Setting,프로토콜 설정,Protokolleinstellungen,Configuração de Protocolo,Configuración de Protocolo,Impostazioni Protocollo,Paramètrage de protocole,LNB 서브메뉴,법인 검토 완료
+,COM-MEN-027,Common,T,btn,번역,,LIS Setting,LIS 설정,LIS-Einstellungen,Configuração LIS,Configuración LIS,Impostazioni LIS,Paramètres du LIS,LNB 서브메뉴,법인 검토 완료
+,COM-MEN-028,Common,T/L,btn,번역,,System Setting,시스템 설정,Systemeinstellungen,Configuração do Sistema,Configuración del Sistema,Impostazioni di Sistema,Paramètrage du système,LNB 서브메뉴,법인 검토 완료
+,COM-MEN-029,Common,T,btn,번역,,Account Setting,계정 설정,Kontoeinstellungen,Configuração da Conta,Configuración de Cuenta,Impostazioni Account,Paramètres du compte,LNB 서브메뉴,법인 검토 완료
+,COM-MEN-030,Common,T/L,btn,번역,,SMTP Setting,SMTP 설정,SMTP-Einstellungen,Configuração SMTP,Configuración SMTP,Impostazioni SMTP,Paramètres SMTP,LNB 서브메뉴,AI 번역
+,COM-MEN-031,Common,T/L,btn,번역,,Tube Setting,Tube 설정,Tube-Einstellungen,Configuração de Tubes,Configuración de Tubes,Impostazioni Tube,Paramètres des tubes,LNB 서브메뉴,AI 번역
+,COM-MEN-032,Common,T/L,btn,번역,,Assay Pack Setting,Assay Pack 설정,Assay-Pack-Einstellungen,Configuração de Assay Pack,Configuración de Assay Pack,Impostazioni Assay Pack,Paramètres Assay Pack,LNB 서브메뉴,AI 번역
+,COM-MEN-033,Common,T/L,btn,번역,,Information,정보,Informationen,Informações,Información,Informazioni,Informations,LNB 버튼명,법인 검토 완료
+,COM-MEN-034,Common,T,btn,번역,,Run Report,검사 보고서,Laufbericht,Relatório da Corrida,Informe del Run,Report Run,Rapport de run,LNB 서브메뉴,AI 번역
+,COM-MEN-035,Common,T,btn,번역,,Program,프로그램,Programm,Programa,Programa,Programma,Programme,LNB 서브메뉴,AI 번역
+,COM-MEN-036,Common,T,btn,번역,,Manual,매뉴얼,Handbuch,Manual,Manual,Manuale,Manuel,LNB 서브메뉴,AI 번역
+,COM-MEN-037,Common,L,btn,번역,,Quick Start,빠른 검사 시작,Schnellstart,Início Rápido,Inicio Rápido,Avvio Rapido,Démarrage rapide,LNB 버튼명,법인 검토 완료
+,COM-MEN-038,Common,L,btn,번역,,Run,검사 실행,Start,Executar,Ejecutar,Esegui,Exécuter,LNB 버튼명,법인 검토 완료
+,COM-MEN-039,Common,T/L,btn,번역,,Profile,프로필,Profil,Perfil,Perfil,Profilo,Profil,LNB 버튼명 (프로필 메뉴),AI 번역
+,COM-MEN-040,Common,T/L,btn,번역,,General,일반,Allgemein,Geral,General,Generale,Général,LNB 버튼명 (프로필 메뉴),AI 번역
+,COM-MEN-041,Common,T/L,btn,번역,,Password,비밀번호,Passwort,Senha,Contraseña,Password,Mot de passe,LNB 버튼명 (프로필 메뉴),AI 번역
+,COM-MEN-042,Common,T/L,btn,번역,,Log Out,로그아웃,Abmelden,Terminar Sessão,Cerrar Sesión,Esci,Se déconnecter,LNB 버튼명 (프로필 메뉴),AI 번역
+,COM-MEN-043,Common,L,btn,번역,,Shut Down,시스템 종료,Herunterfahren,Encerrar,Apagar,Spegni,Éteindre,LNB 시스템 종료 버튼,AI 번역
+,COM-MEN-044,Common,T/L,txt,미번역,,L-IOS,-,-,-,-,-,-,시스템 구분,AI 번역
+,COM-MEN-045,Common,T/L,noun,번역,,Instrument,장비,Instrument,Instrumento,Instrumento,Strumento,Instrument,GNB,법인 검토 완료
+,COM-MEN-046,Common,T/L,noun,미번역,,T-IOS,-,-,-,-,-,-,GNB,법인 검토 완료
+,COM-MEN-047,Common,T/L,noun,미번역,,D.A PC,-,-,-,-,-,-,GNB,법인 검토 완료
+,COM-MEN-048,Common,T/L,txt,번역,,Event,이벤트,Ereignis,Evento,Evento,Evento,Événement,GNB,AI 번역
