@@ -15,3 +15,8 @@
 {"at":"2026-12-22T00:12:42.856Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"view","page":"Home","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
 {"at":"2026-12-22T00:19:10.816Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"click","page":"Home","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
 {"at":"2026-12-22T00:19:11.066Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T00:19:52.224Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"click","page":"Agents","tab":"","label":"Mocaui-MacBookPro.local김목화 · 맥","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T00:19:55.540Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"click","page":"Agents","tab":"","label":"Mocaui-MacBookPro.local김목화 · 맥","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T00:19:56.297Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"click","page":"Agents","tab":"","label":"Mocaui-MacBookPro.local김목화 · 맥","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T00:19:57.677Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"click","page":"Agents","tab":"","label":"Mocaui-MacBookPro.local김목화 · 맥","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T00:19:59.837Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"click","page":"Agents","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
