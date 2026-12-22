@@ -23,3 +23,11 @@
 {"at":"2026-12-22T05:50:49.121Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyabc21zydn","t":"view","page":"Change_History","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-22T05:50:50.371Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyabc21zydn","t":"click","page":"Change_History","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
 {"at":"2026-12-22T05:50:50.498Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyabc21zydn","t":"view","page":"Usage_Stats","tab":"","from":"Change_History","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:51:37.916Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Setup","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-22T05:51:46.152Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"확인","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T05:51:47.895Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-22T05:51:50.866Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"모두 읽음","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T05:52:24.507Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"# 변경 이력 공유 (깃허브 연결)","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:52:30.006Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"# Claude 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:52:31.071Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"# 변경 이력 공유 (깃허브 연결)","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:52:32.104Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"깃허브 연결","key":"","el":"button","area":"main","to":""}
