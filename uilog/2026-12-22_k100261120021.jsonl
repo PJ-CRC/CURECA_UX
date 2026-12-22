@@ -1,0 +1,9 @@
+{"at":"2026-12-22T06:15:25.167Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"view","page":"Home","tab":"","from":"Login","fromTab":"","via":"direct"}
+{"at":"2026-12-22T06:15:49.309Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"view","page":"Setup","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-22T06:15:56.484Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-22T06:16:00.179Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"view","page":"Account","tab":"","from":"Setup","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:16:02.460Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Account","tab":"","label":"시작 안내!","key":"","el":"a","area":"main","to":"Setup"}
+{"at":"2026-12-22T06:16:04.689Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
+{"at":"2026-12-22T06:16:06.713Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"✓# 작업자 이름","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:16:08.008Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"✓# Figma 로그인","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:16:09.889Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"# 작업할 Figma 링크","key":"","el":"button","area":"main","to":""}
