@@ -43,3 +43,5 @@
 {"at":"2026-12-22T05:56:08.011Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Home","tab":"","label":"설정!","key":"","el":"a","area":"nav","to":"Account"}
 {"at":"2026-12-22T05:56:08.089Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Account","tab":"","from":"Home","fromTab":"","via":"nav"}
 {"at":"2026-12-22T05:56:09.439Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Account","tab":"","label":"시작 안내!","key":"","el":"a","area":"main","to":"Setup"}
+{"at":"2026-12-22T05:56:09.493Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
+{"at":"2026-12-22T05:56:16.777Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"Claude 로그인 · Figma 연결","key":"","el":"button","area":"main","to":""}
