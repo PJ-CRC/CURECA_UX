@@ -80,3 +80,41 @@
 {"at":"2026-12-22T04:41:13.483Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
 {"at":"2026-12-22T04:41:15.668Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
 {"at":"2026-12-22T04:41:17.423Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:28:29.460Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-22T05:28:29.614Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Figma_Workbench","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-22T05:28:31.244Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"#STAgora&CURECA 세미나 자료Instrument Ⓛ / Ⓣ _re #","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T05:28:33.489Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-22T05:28:35.625Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 CURECA 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:29:40.659Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 STAgora 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:29:51.775Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"#UX AI 작업방Inventory_tobe(완료) - 대조완료","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T05:29:51.824Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-22T05:31:54.584Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-22T05:31:54.940Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Usage_Stats","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:32:03.000Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Usage_Stats","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-22T05:32:03.047Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Figma_Workbench","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:32:17.813Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-22T05:32:18.418Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:33:34.878Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Home","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-22T05:33:34.922Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:33:41.800Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"Mocaui-MacBookPro.local김목화 · 맥","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:33:44.259Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"Mocaui-MacBookPro.local김목화 · 맥","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:33:51.534Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-22T05:33:51.579Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Figma_Workbench","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:33:53.590Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-22T05:33:54.148Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:33:58.465Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-22T05:33:58.510Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:35:58.269Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"#STAgora&CURECA 세미나 자료Instrument Ⓛ / Ⓣ _re #","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T05:35:58.868Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-22T05:36:01.254Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 CURECA 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:36:08.213Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"김","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:36:19.180Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"닫기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T05:36:21.528Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"유","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:36:27.490Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"유","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:36:33.092Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"유","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:36:37.076Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"유","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:36:42.130Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 STAgora 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:36:48.439Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"#UX AI 작업방Inventory_tobe(완료) - 대조완료","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T05:36:48.491Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-22T05:36:51.176Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-22T05:36:51.222Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Work","tab":"schedule","from":"Figma_Workbench","fromTab":"","via":"nav"}

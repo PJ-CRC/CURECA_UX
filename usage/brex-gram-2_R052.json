@@ -1,0 +1,29 @@
+{
+    "id":  "brex-gram-2_R052",
+    "kind":  "request",
+    "reqId":  "R052",
+    "reqType":  "요청",
+    "team":  "cureca",
+    "at":  "2026-12-22T14:27:15+09:00",
+    "from":  "2026-12-22T14:24:48+09:00",
+    "by":  "하승현",
+    "doneBy":  "Claude",
+    "pc":  "BREX_GRAM_2",
+    "fileKey":  "etCQFF3CTf1EA6C79d4BBf",
+    "fileName":  "UX AI 작업방",
+    "page":  "Protocol Setting_tobe(완료) - 대조완료",
+    "frame":  "",
+    "nodeId":  "",
+    "text":  "언어셋 원본을 엑셀로 다시 뽑아 줘",
+    "models":  {
+                   "claude-opus-5-6":  13,
+                   "claude-opus-5-5":  18
+               },
+    "calls":  31,
+    "input":  59,
+    "cacheWrite":  150360,
+    "cacheRead":  3185825,
+    "output":  30330,
+    "total":  3366574,
+    "usd":  2.4469
+}
