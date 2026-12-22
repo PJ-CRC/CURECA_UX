@@ -124,7 +124,7 @@
 | LID-INF-055 |  | 사용 | AI 번역 | T | txt | RTI | - | - | - | - | - | - |  | 검사군 이름 | Information | TI-INF-03-02 |
 | LID-INF-056 |  | 사용 | AI 번역 | T | txt | GI-V, GI-B1, GI-B2, GI-P | - | - | - | - | - | - |  | 품목 이름 | Information | TI-INF-03-02 |
 | LID-INF-057 |  | 사용 | AI 번역 | T | txt | RP1, RP2, RP3, PB | - | - | - | - | - | - |  | 품목 이름 | Information | TI-INF-03-02 |
-| LID-INF-058 |  | 사용 | AI 번역 | T | txt | Pick Up Fail |  | Aufnahme fehlgeschlagen | Falha na coleta | Fallo de recogida | Prelievo non riuscito | Échec de la prise |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
+| LID-INF-058 |  | 사용 | AI 번역 | T | txt | Pick Up Fail | 백업 실패 | Aufnahme fehlgeschlagen | Falha na coleta | Fallo de recogida | Prelievo non riuscito | Échec de la prise |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
 | LID-INF-059 |  | 사용 | AI 번역 | T | txt | Open the door | Door를 여세요 | Öffnen Sie die Tür | Abra a porta | Abra la puerta | Aprire lo sportello | Ouvrez la porte |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
 | LID-INF-060 |  | 사용 | AI 번역 | T | btn | Filters | 필터 | Filter | Filtros | Filtros | Filtri | Filtres |  | 1280 목록 필터 버튼 (검색 조건 열고 닫기, Dropdown/Filter) | Information | TI-INF-03-01 |
 
