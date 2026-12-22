@@ -1,2 +1,10 @@
 {"at":"2026-12-22T00:37:08.126Z","pc":"brex-gram-2","team":"cureca","sid":"mxxz4xwe90cy","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-22T00:37:15.967Z","pc":"brex-gram-2","team":"cureca","sid":"mxxz4xwe90cy","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-22T07:37:55.561Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-22T07:38:02.961Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Home","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-22T07:38:03.025Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:38:04.768Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"rule","label":"기준데이터","key":"tab-data","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T07:38:04.769Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"tab","page":"Common_UX_Guide","tab":"data","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-22T07:38:12.529Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"▸언어셋.xlsx","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-22T07:38:15.237Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"문서이력","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-22T07:38:16.083Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"A.고유명사_용어집","key":"","el":"tab","area":"doc","to":""}
