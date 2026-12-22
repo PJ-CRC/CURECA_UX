@@ -177,3 +177,5 @@
 {"at":"2026-12-22T06:26:35.941Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"nav"}
 {"at":"2026-12-22T06:26:53.377Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"BREXui-MacBookPro.local이상헌 · 맥","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T06:26:56.826Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"BREXui-MacBookPro.local이상헌 · 맥","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:28:10.184Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-22T06:28:13.004Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
