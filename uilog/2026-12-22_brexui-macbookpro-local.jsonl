@@ -96,3 +96,5 @@
 {"at":"2026-12-22T06:04:10.132Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Home","tab":"","label":"회의록은 어디서 봐?","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-22T06:04:11.602Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Home","tab":"","label":"요청은 어떻게 등록해?","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-22T06:04:24.989Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Home","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
+{"at":"2026-12-22T06:04:25.057Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Change_History","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:04:37.809Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Change_History","tab":"","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
