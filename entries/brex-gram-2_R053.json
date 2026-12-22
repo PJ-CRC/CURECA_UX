@@ -2,11 +2,11 @@
     "id":  "brex-gram-2_R053",
     "kind":  "request",
     "team":  "cureca",
-    "status":  "대기",
-    "at":  "2026-12-22T14:48:11+09:00",
+    "status":  "진행 중",
+    "at":  "2026-12-22T14:48:30+09:00",
     "createdAt":  "2026-12-22T14:48:11+09:00",
     "by":  "하승현",
-    "doneBy":  "하승현",
+    "doneBy":  "Claude",
     "pc":  "BREX_GRAM_2",
     "reqId":  "R053",
     "fileKey":  "etCQFF3CTf1EA6C79d4BBf",
@@ -17,7 +17,7 @@
     "type":  "요청",
     "layout":  "",
     "text":  "이거 어떻게 다운받는데?",
-    "note":  "",
+    "note":  "요청 내용(다운로드 방법 질문) 확인 중",
     "shot":  "",
     "shots":  [
 
