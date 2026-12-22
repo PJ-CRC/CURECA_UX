@@ -46,3 +46,7 @@
 {"at":"2026-12-22T05:56:09.493Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
 {"at":"2026-12-22T05:56:16.777Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"Claude 로그인 · Figma 연결","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T05:57:30.261Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-22T05:57:30.351Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Home","tab":"","from":"Setup","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:57:36.609Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Home","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-22T05:57:36.692Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Usage_Stats","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:57:40.583Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Usage_Stats","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
