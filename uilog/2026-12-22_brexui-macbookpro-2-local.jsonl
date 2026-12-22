@@ -130,3 +130,4 @@
 {"at":"2026-12-22T09:27:32.457Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Figma_Workbench","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
 {"at":"2026-12-22T09:27:32.497Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"view","page":"Change_History","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-22T09:27:36.141Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Change_History","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-22T09:27:36.190Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"view","page":"Usage_Stats","tab":"","from":"Change_History","fromTab":"","via":"nav"}
