@@ -155,7 +155,8 @@ function Sync-Once {
   if ($code) {
     $args2 = $id + @('-C', $H, 'commit', '-q', '-m', ('history: ' + [Environment]::MachineName + ' ' + (Get-Date).ToString('yyyy-MM-dd HH:mm')))
     $o = G @args2
-    if ($code) { Done $false ('커밋 실패: ' + (Last $o)) }
+    # 그 사이 서버의 자동 공유가 먼저 커밋했으면(nothing to commit) 실패가 아니다 - 이어서 받고 올린다(2026-12-22, 첫 연결 때 「커밋 실패: nothing to commit」)
+    if ($code) { G -C $H diff --cached --quiet | Out-Null; if ($code) { Done $false ('커밋 실패: ' + (Last $o)) } }
     $hasHead = $true
   }
   if (-not $hasHead) { Done $true '깃허브에 연결했습니다. 아직 공유된 이력이 없습니다.' }
