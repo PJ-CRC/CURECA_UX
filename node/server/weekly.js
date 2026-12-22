@@ -23,7 +23,7 @@ function range(week) {
 }
 const cells = (ln) => ln.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|').map((c) => c.trim());
 const plain = (s) => String(s || '').replace(/<br\s*\/?>/gi, ' ').replace(/&nbsp;/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-function git(a) { try { const r = spawnSync('git', a, { encoding: 'buffer', timeout: 15000, windowsHide: true, maxBuffer: 32 * 1024 * 1024 }); return r.status === 0 ? r.stdout.toString('utf8') : ''; } catch (e) { return ''; } }
+function git(a) { try { const r = spawnSync(require('./sync').gitBin() || 'git', a, { encoding: 'buffer', timeout: 15000, windowsHide: true, maxBuffer: 32 * 1024 * 1024 }); return r.status === 0 ? r.stdout.toString('utf8') : ''; } catch (e) { return ''; } }
 
 function data(T, week) {
   const R = range(week), inR = (s) => { const d = String(s || '').slice(0, 10); return d >= R.from && d <= R.to; };

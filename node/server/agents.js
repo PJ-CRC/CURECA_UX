@@ -78,7 +78,9 @@ function report(agentInfo) {
 function reportClosed(why) {
   if (C.readonly || !core.exists(C.histDir)) return false;
   try {
-    const o = core.readJson(FILE()) || {};
+    // 아는 칸만 옮긴다(2026-12-22 보안 점검 5번 F39: 이 파일이 링크로 바뀌어 있으면 다른 파일의 내용까지 공유됐다)
+    const old = (core.plainIn(FILE()) && core.readJson(FILE())) || {}, o = {};
+    for (const k of ['pc', 'slug', 'user', 'os', 'version', 'claude', 'claudeWay', 'autoWatch', 'events', 'turns', 'watcherAt']) if (old[k] !== undefined) o[k] = old[k];
     core.writeJson(FILE(), Object.assign(o, { reportAt: core.now(), pc: o.pc || C.pcName, slug: o.slug || C.pcSlug, user: o.user || core.meName(),
       alive: false, status: 'closed', msg: String(why || '서버 꺼짐').slice(0, 200), statusAt: core.now() }));
     core.syncWant(); return true;

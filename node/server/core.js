@@ -54,6 +54,31 @@ function readJson(f) {
   }
 }
 function exists(f) { try { fs.accessSync(f); return true; } catch (e) { return false; } }
+/* 깃으로 받은 폴더(.history)에 든 링크를 따라가지 않기(2026-12-22 보안 점검 5번). 동기화가 링크를 만들지 않지만(sync.js SAFE), 읽고 쓰는 곳에서도 한 번 더 본다
+   inHist: 있는 조상까지 올라가 본 실제 위치가 .history 안인지. plainIn: 거기에 더해 그 파일이 링크가 아닌지(아직 없는 파일은 됨) */
+function inHist(p) {
+  let root; try { root = fs.realpathSync(C.histDir); } catch (e) { return false; }
+  let cur = path.resolve(p), tail = '';
+  for (;;) {
+    let there = false; try { fs.lstatSync(cur); there = true; } catch (e) {}
+    if (there) { try { const r = path.relative(root, path.join(fs.realpathSync(cur), tail)); return !r.startsWith('..') && !path.isAbsolute(r); } catch (e) { return false; } }   // 있는데 실제 위치를 모름 = 끊긴 링크
+    const up = path.dirname(cur); if (up === cur) return false; tail = path.join(path.basename(cur), tail); cur = up;
+  }
+}
+function plainIn(p) { try { if (!fs.lstatSync(p).isFile()) return false; } catch (e) { if (e.code !== 'ENOENT') return false; } return inHist(p); }
+/* 시트 웹 앱 주소는 깃으로 공유하는 설정(sheet.json)에서 온다 - 저장할 때만이 아니라 부를 때마다 모양을 본다(보안 점검 5번 F30: 이 PC · 사내 주소로 요청을 보내게 할 수 있었다) */
+const WEBAPP_RE = /^https:\/\/script\.google\.com\/(a\/macros\/[A-Za-z0-9.-]+|macros)\/s\/[A-Za-z0-9_-]+\/exec$/;
+const okWebapp = (u) => WEBAPP_RE.test(String(u || ''));
+/* Claude Code 경로로 받는 것(보안 점검 5번 F38 · F42 ~ F44): 이름이 claude이고, 이 PC의 다른 계정이 파일을 놓을 수 없는 자리(내 폴더 · 프로그램 폴더)에 있는 파일만.
+   서버는 이 PC의 다른 계정이 부른 요청을 가리지 못해, 아무 프로그램이나 적으면 Workbench를 켠 사람 권한으로 실행됐다 */
+function okClaudePath(p) {
+  p = String(p || ''); if (!path.isAbsolute(p) || /^[\\/]{2}/.test(p) || /[\0-\x1f"]/.test(p)) return false;
+  if (!(C.isMac ? /^claude$/ : /^claude\.(exe|cmd|bat)$/i).test(path.basename(p))) return false;
+  let rp; try { rp = fs.realpathSync(path.dirname(p)); } catch (e) { return false; }
+  const E = process.env, roots = C.isMac ? [os.homedir(), '/usr/local', '/opt/homebrew', '/opt/local', '/Applications']
+    : [os.homedir(), E.LOCALAPPDATA, E.APPDATA, E.ProgramFiles, E['ProgramFiles(x86)'], E.ProgramW6432];
+  return roots.filter(Boolean).some((r) => { let x = r; try { x = fs.realpathSync(r); } catch (e) {} const d = path.relative(x, rp); return !d.startsWith('..') && !path.isAbsolute(d); });
+}
 function listJson(dir) { try { return fs.readdirSync(dir).filter((n) => n.toLowerCase().endsWith('.json')); } catch (e) { return []; } }
 // 기존 서버의 Now: yyyy-MM-ddTHH:mm:ss+09:00(지역 시간)
 function now() {
@@ -321,9 +346,11 @@ function resetFile() { return path.join(C.histDir, 'config', 'reset.json'); }
 function resetInfo() {
   let m = 0; try { m = fs.statSync(resetFile()).mtimeMs; } catch (e) { m = 0; }
   if (m !== resetCache.m) { const j = m ? readJson(resetFile()) : null; resetCache = { m, info: j, at: j && j.at ? (Date.parse(j.at) || 0) : 0 }; }
+  // 앞날로 적힌 초기화 신호는 따르지 않는다(2026-12-22 보안 점검 5번 F24: 앞날이면 새로 만드는 요청까지 계속 「초기화 앞」이 된다). PC 시계 차이 10분까지는 됨
+  if (resetCache.at > Date.now() + 600000) return null;
   return resetCache.info;
 }
-function resetAt() { resetInfo(); return resetCache.at; }
+function resetAt() { return resetInfo() ? resetCache.at : 0; }
 // 변경 이력 하나가 초기화 앞의 것인지(만든 시각, 없으면 마지막 시각)
 function preReset(e) { const t = resetAt(); if (!t || !e) return false; const x = Date.parse(e.createdAt || e.at || '') || 0; return x > 0 && x < t; }
 
@@ -359,7 +386,7 @@ function tocSig(m) {
   m = m || {}; const pick = {}; for (const k of ['files', 'titles', 'tocGroups', 'fileGroups', 'bookGroups', 'layout']) pick[k] = m[k] === undefined ? null : m[k];
   return crypto.createHash('sha1').update(JSON.stringify(pick)).digest('hex').slice(0, 16);
 }
-module.exports = { C, init, tocSig, readText, resetInfo, resetAt, preReset, resetFile, pcCode, pcCodes, reqUid, readJson, exists, listJson, now, arr, writeText, writeJson, rmGlob, syncWant, writeLogin, setPw, saveAccount, saveTeams, setMyTeam, meName, readSetup, readAccounts, readAccount, pwHash, testPw, hasAccounts, histReady,
+module.exports = { C, init, inHist, plainIn, okWebapp, okClaudePath, tocSig, readText, resetInfo, resetAt, preReset, resetFile, pcCode, pcCodes, reqUid, readJson, exists, listJson, now, arr, writeText, writeJson, rmGlob, syncWant, writeLogin, setPw, saveAccount, saveTeams, setMyTeam, meName, readSetup, readAccounts, readAccount, pwHash, testPw, hasAccounts, histReady,
   authRequired, needSync, currentUser, MENUS, MENU_KEYS, ALWAYS_KEYS, WRITE_KEYS, TEAM_MENUS, APPROVALS, APPROVE_KEYS, userWrites, userApproves, userMenus,
   isBrowser, canWrite, anyWrite, canApprove, roMsg, readTeams, fillTeamColors, teamIds, userTeams, myTeams, currentTeam, teamList, teamCtx, itemTeam, meInfo,
   MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, saveTeamProjects, managedProjects, managedTeams, askCheck, askMd, askInNote, syncTeamProjName };

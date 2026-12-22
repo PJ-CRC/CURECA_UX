@@ -33,7 +33,8 @@ function git(args, o) {
   o = o || {};
   return new Promise((res) => {
     try {
-      execFile('git', args, { cwd: C.histDir, env: ENV || (ENV = require('./sync').gitEnv()), windowsHide: true, maxBuffer: 256 * 1024 * 1024, encoding: 'buffer', timeout: o.timeout || 60000 },
+      const bin = require('./sync').gitBin(); if (!bin) return res(null);   // 이름만으로 띄우지 않는다(sync.js gitBin)
+      execFile(bin, args, { cwd: C.histDir, env: ENV || (ENV = require('./sync').gitEnv()), windowsHide: true, maxBuffer: 256 * 1024 * 1024, encoding: 'buffer', timeout: o.timeout || 60000 },
         (e, out) => res(e ? null : out.toString('utf8')));
     } catch (e) { res(null); }
   });

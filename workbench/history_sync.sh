@@ -16,6 +16,8 @@ INTER=0; LOOP=0; SPID=0
 [ "$1" = "--interactive" ] && INTER=1
 [ "$1" = "--loop" ] && { LOOP=1; SPID="${2:-0}"; }
 [ $INTER = 1 ] || export GIT_TERMINAL_PROMPT=0
+# 깃으로 받은 내용은 다른 PC가 쓴 것이다(2026-12-22 보안 점검 5번, node/server/sync.js SAFE와 같은 값): 심볼릭 링크를 만들지 않고, 훅 · LFS를 쓰지 않는다
+export GIT_CONFIG_PARAMETERS="'core.symlinks=false' 'core.hooksPath=/dev/null' 'core.fsmonitor=false' 'filter.lfs.smudge=' 'filter.lfs.clean=' 'filter.lfs.process=' 'filter.lfs.required=false'"
 
 now_iso() { date +%Y-%m-%dT%H:%M:%S%z | sed -E 's/([0-9]{2})([0-9]{2})$/\1:\2/'; }
 json_str() { local s=${1//\\/\\\\}; s=${s//\"/\\\"}; printf '%s' "$s" | tr '\n\r\t' '   '; }
@@ -49,7 +51,7 @@ last() { printf '%s' "$1" | grep -v '^[[:space:]]*$' | tail -n 1; }
 #  진 쪽 파일은 conflicts/kept/{시각}_{PC}/{경로}, 파일마다 conflicts/{PC}.log. id(깃 사용자)는 sync_once 것
 resolve_conflict() {
   git -C "$H" rebase --abort >/dev/null 2>&1
-  out=$(git -C "$H" fetch -q origin history 2>&1) || done_ false "받기(fetch) 실패: $(last "$out")"
+  out=$(git -C "$H" fetch -q origin refs/heads/history 2>&1) || done_ false "받기(fetch) 실패: $(last "$out")"
   local lt rt mine win lose who stamp slug f how kept lines="" n=0 t tmp dst
   lt=$(git -C "$H" log -1 --format=%ct HEAD 2>/dev/null || echo 0)
   rt=$(git -C "$H" log -1 --format=%ct FETCH_HEAD 2>/dev/null || echo 0)
@@ -103,7 +105,7 @@ sync_once() {
 
   has_head=0; git -C "$H" rev-parse -q --verify HEAD >/dev/null 2>&1 && has_head=1
   if [ $remote -eq 0 ]; then
-    out=$(git -C "$H" fetch -q origin history 2>&1) || done_ false "받기(fetch) 실패: $(last "$out")"
+    out=$(git -C "$H" fetch -q origin refs/heads/history 2>&1) || done_ false "받기(fetch) 실패: $(last "$out")"
     # 처음 받는 PC: 원격 이력 위에서 시작한다(이 PC 파일은 그대로 남는다)
     if [ $has_head -eq 0 ]; then out=$(git -C "$H" checkout -q -f -B history FETCH_HEAD 2>&1) || done_ false "받기 실패: $(last "$out")"; has_head=1; fi
   fi
@@ -126,11 +128,11 @@ sync_once() {
   while :; do
     if [ $remote -eq 0 ]; then
       # 이름 바뀜 짐작을 끈다(no-renames, 윈도우와 같게)
-      if ! out=$(git "${id[@]}" -c merge.renames=false -C "$H" pull -q --rebase -X no-renames origin history 2>&1); then
+      if ! out=$(git "${id[@]}" -c merge.renames=false -C "$H" pull -q --rebase -X no-renames origin refs/heads/history 2>&1); then
         resolve_conflict
       fi
     fi
-    out=$(git -C "$H" push -q -u origin history 2>&1) && break
+    out=$(git -C "$H" push -q -u origin refs/heads/history:refs/heads/history 2>&1) && break
     if [ $try -lt 3 ] && printf '%s' "$out" | grep -qiE 'rejected|fetch first|non-fast-forward|failed to push some refs'; then remote=0; sleep "0.$((3 * try))"; try=$((try + 1)); continue; fi
     done_ false "올리기(push) 실패: $(last "$out")"
   done

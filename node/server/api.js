@@ -352,7 +352,9 @@ on('GET', '/api/minutes', ({ T }) => {
   let names = []; try { names = fs.readdirSync(T.minDir).filter((n) => n.toLowerCase().endsWith('.md')); } catch (e) {}
   const list = names.map((n) => { const m = readMinute(path.join(T.minDir, n)); if (m) m.notes = readNotes(T.minDir, String(m.id)); return m; }).filter(Boolean);
   // hub: 팀이 회의록을 보낼 BREX Hub 프로젝트({팀}/config/hub.json {base, project, by, at}, 2026-12-08)
-  const hb = core.readJson(path.join(T.hist, 'config', 'hub.json'));
+  //  깃으로 온 값이라 읽을 때도 주소 모양을 본다(2026-12-22 보안 점검 5번 F26: javascript: 주소면 Workbench 화면에서 스크립트가 돌았다)
+  let hb = core.readJson(path.join(T.hist, 'config', 'hub.json'));
+  if (hb && !(/^https:\/\/(brex\.kr\/hub\/?|script\.google\.com\/(a\/macros\/[A-Za-z0-9.-]+\/s|macros\/s)\/[A-Za-z0-9_-]+\/exec)$/.test(String(hb.base || '')) && /^(PRJ|SPC)-[A-Za-z0-9_-]{4,40}$/.test(String(hb.project || '')))) hb = null;
   return { items: sortDescPS(list, (x) => String(x.date || '')), me: noteKey(), hub: hb && hb.base && hb.project ? { base: String(hb.base), project: String(hb.project), by: String(hb.by || ''), at: String(hb.at || '') } : null };
 });
 
@@ -434,6 +436,9 @@ function keepFirst(dd, m, file) {
    문서 폴더 밖이지만 UX 문서 폴더 안인 파일(../flow/…)은 그대로 된다 */
 const badRel = (s) => /\\|\0|^\/|^[A-Za-z]:/.test(String(s == null ? '' : s));
 function realIn(root, p) {
+  // 기준 폴더 자체가 링크로 바뀌어 있으면(팀 guides 폴더를 프로그램 폴더로 건 링크 등) 모든 파일이 「안」으로 보였다(2026-12-22 보안 점검 5번 F5 · F6)
+  if (!path.relative(C.histDir, path.resolve(root)).startsWith('..') && !core.inHist(root)) return false;
+  try { const a = fs.realpathSync(C.histDir), l = path.relative(C.histDir, path.resolve(root)); if (!l.startsWith('..') && !path.isAbsolute(l) && fs.realpathSync(root).toLowerCase() !== path.join(a, l).toLowerCase()) return false; } catch (e) { return false; }
   let r; try { r = fs.realpathSync(root); } catch (e) { return false; }
   let cur = path.resolve(p), tail = '';
   for (;;) {   // 아직 없는 파일이면 있는 조상까지 올라가 그 실제 위치로 본다
@@ -485,7 +490,7 @@ function revOk(p) { if (revOkCache.has(p)) return true; const ok = core.exists(p
 function readGuides(T) {
   const list = []; let promoted = 0;
   for (const name of dirNames(T.guideRoot)) {
-    if (name === '_apply') continue;
+    if (name === '_apply' || name.startsWith('.')) continue;
     const dd = path.join(T.guideRoot, name), m = core.readJson(path.join(dd, 'meta.json')); if (!m) continue;
     m.tocSig = core.tocSig(m);   // 목차 지문(목차 저장 때 그사이 바뀌었는지 본다 - writes.js toc). files를 바꾸기 전 meta.json 그대로
     m.id = name;   // 문서 ID = 폴더 이름(이름을 바꾼 문서도 폴더 기준)
@@ -1148,7 +1153,7 @@ on('GET', '/api/plan/files', ({ q, T }) => {
 
 // ── UX 문서 깃 기록(직접 수정 보기): gitlog · gitfile ──
 function gitUtf8(a) {
-  try { const r = spawnSync('git', a, { encoding: 'buffer', timeout: 15000, windowsHide: true, maxBuffer: 64 * 1024 * 1024 });
+  try { const r = spawnSync(require('./sync').gitBin() || 'git', a, { encoding: 'buffer', timeout: 15000, windowsHide: true, maxBuffer: 64 * 1024 * 1024 });
     return r.status === 0 ? r.stdout.toString('utf8') : ''; } catch (e) { return ''; }
 }
 on('GET', '/api/guides/gitlog', ({ q, T }) => {
@@ -1621,6 +1626,7 @@ function pushPayload(d) {
 async function azurePush(T, d, force, opt) {
   const cf = core.readJson(T.sheetConf) || {}, p = cf.push || {};
   if (!p.webapp || !p.token || !p.gid) { if (force) throw new Error('시트로 보내기가 아직 설정되지 않았습니다. [연결 바꾸기]에서 보낼 시트 · 웹 앱 주소 · 비밀값을 넣어 주세요.'); return null; }
+  if (!core.okWebapp(p.webapp)) { if (force) throw new Error('보낼 시트의 웹 앱 주소가 구글 Apps Script 주소가 아닙니다. [연결 바꾸기]에서 다시 넣어 주세요.'); return null; }
   if (!d || !d.values) { const ck = path.join(T.sheetCache, 'azure.json'); d = core.readJson(ck) || ((core.readJson(azShared(T)) || {}).data); }
   if (!d || !d.values) throw new Error('보낼 일정이 아직 없습니다. 일정 탭을 한 번 열어 DevOps 일정을 받아 주세요.');
   const st = core.readJson(pushState()) || {}, me = st[T.team] || {}, body = pushPayload(d), sig = require('crypto').createHash('sha1').update(JSON.stringify(body)).digest('hex');
@@ -1644,7 +1650,7 @@ async function azurePush(T, d, force, opt) {
    due: 10분에 한 번까지, 바뀌었거나 1시간 지났을 때(force면 늘). 결과는 브라우저가 읽을 수 없어 「보냄(확인 안 됨)」으로 남긴다 */
 function pushForBrowser(T, force) {
   const cf = core.readJson(T.sheetConf) || {}, p = cf.push || {};
-  if (!p.webapp || !p.token || !p.gid) return { due: false, reason: 'off' };
+  if (!p.webapp || !p.token || !p.gid || !core.okWebapp(p.webapp)) return { due: false, reason: 'off' };
   const d = core.readJson(path.join(T.sheetCache, 'azure.json')) || ((core.readJson(azShared(T)) || {}).data);
   if (!d || !d.values) return { due: false, reason: 'nodata' };
   const me = (core.readJson(pushState()) || {})[T.team] || {}, body = pushPayload(d), sig = require('crypto').createHash('sha1').update(JSON.stringify(body)).digest('hex');
@@ -1701,6 +1707,7 @@ on('GET', '/api/sheet/data', async ({ q, T, res, send, sendJson }) => {
   if (q.get('cache') && core.exists(ck)) return send(res, 200, 'application/json; charset=utf-8', '{"cache":true,"cachedAt":"' + localIso(fs.statSync(ck).mtime) + '","data":' + core.readText(ck) + '}');
   const cf = core.readJson(T.sheetConf) || {};
   if (!cf.webapp || !cf.token) return sendJson(res, 502, { error: '구글 시트가 아직 연결되지 않았습니다. 일정/작업의 [시트 연결]에서 웹 앱 주소와 비밀값을 넣어 주세요.' });
+  if (!core.okWebapp(cf.webapp)) return sendJson(res, 502, { error: '시트 연결 설정의 웹 앱 주소가 구글 Apps Script 주소가 아닙니다. [시트 연결]에서 주소를 다시 넣어 주세요.' });
   sq.token = String(cf.token);
   let txt;
   try {

@@ -34,11 +34,16 @@ if [ -f workbench/update.sh ]; then
   sed -nE 's/.*"message": *"(.*)",?$/  \1/p' workbench/.update.json 2>/dev/null
 fi
 
+# 서버에 이번 실행만의 값을 넘기고, 서버가 포트를 잡은 뒤 PC별 폴더에 그 값을 적었는지 본다(node/server/main.js launched).
+#  8765에서 정해진 글자만 답하면 열던 것 - 같은 맥의 다른 계정이 가짜 로그인 화면을 띄울 수 있었다(2026-12-22 보안 점검 5번 F52 · F54)
+SUPPORT="$HOME/Library/Application Support/UX_AI_TEST_Workbench"
+UXAI_LAUNCH="$(uuidgen)"; export UXAI_LAUNCH; READY="$SUPPORT/server_ready.txt"; rm -f "$READY"
+mine() { [ "$(cat "$READY" 2>/dev/null)" = "$UXAI_LAUNCH" ] || { [ -n "$(holders)" ] && pgrep -u "$(id -u)" -f guide_server_mac.pl > /dev/null 2>&1; }; }
 # 서버가 실제로 응답하면 브라우저 열기(최대 15초)
 (
   for _ in $(seq 1 60); do
     sleep 0.25
-    if curl -s --max-time 1 "http://127.0.0.1:$PORT/api/projects" | grep -q '"defaultKey"'; then open "http://localhost:$PORT/start"; exit 0; fi
+    if curl -s --max-time 1 "http://127.0.0.1:$PORT/api/projects" | grep -q '"defaultKey"' && mine; then open "http://localhost:$PORT/start"; exit 0; fi
   done
   echo ""; echo "  서버가 15초 안에 응답하지 않았습니다. 이 창의 내용을 담당자에게 보내 주세요."
 ) &

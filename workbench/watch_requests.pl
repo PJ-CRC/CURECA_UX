@@ -22,7 +22,9 @@ my $heart = "$FindBin::Bin/.watcher.json";
 my $jobs = "$FindBin::Bin/jobs.json";
 sub iso_epoch {
   my ($s) = @_; return undef unless defined $s && $s =~ /^(\d+)-(\d+)-(\d+)T(\d+):(\d+):(\d+)(?:\.\d+)?([+-])(\d\d):(\d\d)$/;
-  return timegm($6, $5, $4, $3, $2 - 1, $1) - ($8 * 3600 + $9 * 60) * ($7 eq '+' ? 1 : -1);
+  my ($y, $mo, $d, $h, $mi, $s2, $sg, $oh, $om) = ($1, $2, $3, $4, $5, $6, $7, $8, $9);
+  my $t = eval { timegm($s2, $mi, $h, $d, $mo - 1, $y) }; return undef unless defined $t;   # 없는 날짜면 못 읽은 것으로(예전에는 스크립트가 끝났다)
+  return $t - ($oh * 3600 + $om * 60) * ($sg eq '+' ? 1 : -1);
 }
 my $hist_dir = "$FindBin::Bin/../.history/entries";
 (my $slug = Encode::decode('UTF-8', hostname())) =~ s/\.local$//; $slug = lc $slug; $slug =~ s/[^a-z0-9-]/-/g;   # 서버(guide_server_mac.pl)와 같은 PC 이름 규칙
@@ -30,7 +32,10 @@ sub others {
   my @o; opendir(my $dh, $hist_dir) or return ();
   for my $f (grep { /\.json$/ && index($_, "${slug}_") != 0 } readdir $dh) {
     open(my $h, '<:raw', "$hist_dir/$f") or next; local $/; my $d = <$h>; close $h; $d =~ s/^\xEF\xBB\xBF//;
-    my $e = eval { decode_json($d) } or next;
+    my $e = eval { decode_json($d) }; next unless ref $e eq 'HASH';   # 깃으로 온 파일이라 모양이 다를 수 있다
+    $_ = ref $_ ? '' : $_ for values %$e;
+    # 이 출력이 Claude에게 보내는 글이 되므로 id는 모양이 맞을 때만 그대로 적는다(2026-12-22 보안 점검 5번 F32)
+    $e->{id} = Encode::encode('UTF-8', '(형식이 맞지 않는 ID)') unless ($e->{id} // '') =~ /\A[A-Za-z0-9_-]{1,60}\z/;
     next unless ($e->{kind} // '') eq 'request' && (($e->{status} // '') eq '대기' || ($e->{status} // '') eq '진행 중');
     my $at = iso_epoch($e->{at}) // next; next if time - $at > 3600;
     push @o, $e;
@@ -65,7 +70,7 @@ while (time < $until) {
   if (open(my $h, '<:raw', $file)) {
     local $/; my $d = <$h>; close $h; $d =~ s/^\xEF\xBB\xBF//;
     my $j = eval { decode_json($d) };
-    if ($j) {
+    if (ref $j eq 'HASH') {
       my @wait = order grep { ref $_ eq 'HASH' && defined $_->{status} && $_->{status} eq '대기' } @{ $j->{items} || [] };
       my @held = order grep { ref $_ eq 'HASH' && ($_->{status} // '') eq '보류' && index($_->{note} // '', '겹침 대기') == 0 } @{ $j->{items} || [] };
       my @others = (@wait || @held) ? others() : ();
@@ -81,7 +86,7 @@ while (time < $until) {
   if (open(my $h, '<:raw', $jobs)) {
     local $/; my $d = <$h>; close $h; $d =~ s/^\xEF\xBB\xBF//;
     my $q = eval { decode_json($d) };
-    if ($q) {
+    if (ref $q eq 'HASH') {
       my @todo = grep { ref $_ eq 'HASH' && ($_->{status} // '') eq '대기' && ($_->{kind} // '') ne 'text' && (($_->{kind} // '') ne 'capture' || (!$_->{auto} && time - (iso_epoch($_->{createdAt}) // time) >= 20)) } @{ $q->{items} || [] };
       push @out, 'JOBS ' . join(',', map { $_->{id} } @todo) if @todo;
     }

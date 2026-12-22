@@ -40,7 +40,8 @@ async function check(force) {
     //  처음 설치한 PC는 .update가 아직 없으니 update 스크립트와 같은 모양으로 만들어 둔다(받은 것은 그 스크립트가 이어 쓴다)
     if (!core.exists(path.join(U(), '.git'))) { try { fs.mkdirSync(U(), { recursive: true }); } catch (e) {} await git(['-C', U(), 'init', '-q'], { cwd: C.root, timeout: 15000 }); await git(['-C', U(), 'remote', 'add', 'origin', url], { cwd: C.root, timeout: 15000 }); }
     if (core.exists(path.join(U(), '.git'))) {
-      const f = await git(['-C', U(), 'fetch', '-q', '--depth', '1', 'origin', 'release'], { cwd: C.root, timeout: 120000 });
+      // 이름을 다 적는다(refs/heads/…): 짧은 이름은 같은 이름의 태그가 있으면 태그를 먼저 받는다(2026-12-22 보안 점검 5번 F7)
+      const f = await git(['-C', U(), 'fetch', '-q', '--no-tags', '--depth', '1', 'origin', 'refs/heads/release'], { cwd: C.root, timeout: 120000 });
       if (f.code === 0) { const s = await git(['-C', U(), 'show', 'FETCH_HEAD:VERSION'], { cwd: C.root, timeout: 15000 }); if (s.code === 0) v.latest = s.out.trim(); }
     }
     return v;

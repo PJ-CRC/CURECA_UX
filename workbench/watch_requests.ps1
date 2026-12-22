@@ -18,11 +18,13 @@ function Others {
       try { $e = [IO.File]::ReadAllText($f.FullName, $utf8) | ConvertFrom-Json } catch { continue }
       if ($e.kind -ne 'request' -or ($e.status -ne '대기' -and $e.status -ne '진행 중')) { continue }
       try { if (((Get-Date) - [DateTimeOffset]::Parse($e.at).LocalDateTime).TotalMinutes -gt 60) { continue } } catch { continue }
+      if ($e -is [array]) { continue }
       $o += $e
     }
   }
   return $o
 }
+# 다른 PC 기록의 id는 깃으로 온 글이라 모양이 맞을 때만 그대로 적는다(이 출력이 Claude에게 보내는 글이 된다, 2026-12-22 보안 점검 5번 F31)
 # 시각 읽기: 못 읽으면 $null
 function T($s) { try { return [DateTimeOffset]::Parse([string]$s) } catch { return $null } }
 # 겹침: 같은 파일 · 프레임에 다른 PC 요청이 「진행 중」이거나, 내 요청보다 **먼저 등록한** 「대기」 요청
@@ -61,7 +63,7 @@ while ((Get-Date) -lt $until) {
     $others = @(); if ($wait.Count -or $held.Count) { $others = Others }
     if ($wait.Count -gt 0) {
       $out += 'PENDING ' + (($wait | ForEach-Object { $_.id }) -join ',')
-      foreach ($r in $wait) { foreach ($c in (Overlap $r $others)) { $out += 'CONFLICT ' + $r.id + ' ' + $c.id + ' ' + $(if ($c.status -eq '진행 중') { 'in-progress' } else { 'waiting' }) } }
+      foreach ($r in $wait) { foreach ($c in (Overlap $r $others)) { $out += 'CONFLICT ' + $r.id + ' ' + $(if ([string]$c.id -cmatch '\A[A-Za-z0-9_-]{1,60}\z') { [string]$c.id } else { '(형식이 맞지 않는 ID)' }) + ' ' + $(if ($c.status -eq '진행 중') { 'in-progress' } else { 'waiting' }) } }
     }
     # @( )로 감싼다: 겹침이 1개면 함수 결과가 배열이 아닌 하나로 풀려 .Count가 비어(PowerShell 5.1) 겹침이 풀린 것으로 잘못 봤다
     $free = @($held | Where-Object { -not @(Overlap $_ $others).Count })

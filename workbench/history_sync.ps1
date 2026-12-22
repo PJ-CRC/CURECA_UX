@@ -19,6 +19,8 @@ $Utf8 = New-Object Text.UTF8Encoding $false
 # git 출력(한글 파일 이름)을 UTF-8로 읽는다(충돌 파일 목록 · 진 쪽 파일 꺼내기)
 try { [Console]::OutputEncoding = $Utf8 } catch { }
 $env:GIT_TERMINAL_PROMPT = '0'
+# 깃으로 받은 내용은 다른 PC가 쓴 것이다(2026-12-22 보안 점검 5번, node/server/sync.js SAFE와 같은 값): 심볼릭 링크를 만들지 않고, 훅 · LFS를 쓰지 않는다
+$env:GIT_CONFIG_PARAMETERS = "'core.symlinks=false' 'core.hooksPath=/dev/null' 'core.fsmonitor=false' 'filter.lfs.smudge=' 'filter.lfs.clean=' 'filter.lfs.process=' 'filter.lfs.required=false'"
 if (-not $Interactive) { $env:GCM_INTERACTIVE = 'Never' }
 # 서버가 뜬 뒤 git을 설치했으면 PATH에 아직 없다
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
@@ -67,7 +69,7 @@ function Last($s) { $l = @($s -split "`n" | Where-Object { $_.Trim() }); if ($l.
 #  $id(깃 사용자)는 부른 쪽(Sync-Once) 것을 그대로 쓴다
 function Resolve-Conflict {
   G -C $H rebase --abort | Out-Null
-  $o = G -C $H fetch -q origin history
+  $o = G -C $H fetch -q origin refs/heads/history
   if ($code) { Done $false ('받기(fetch) 실패: ' + (Last $o)) }
   $lt = 0; $rt = 0
   try { $lt = [long](G -C $H log -1 --format=%ct HEAD); $rt = [long](G -C $H log -1 --format=%ct FETCH_HEAD) } catch { }
@@ -132,7 +134,7 @@ function Sync-Once {
   G -C $H rev-parse -q --verify HEAD | Out-Null
   $hasHead = ($code -eq 0)
   if ($remote -eq 0) {
-    $o = G -C $H fetch -q origin history
+    $o = G -C $H fetch -q origin refs/heads/history
     if ($code) { Done $false ('받기(fetch) 실패: ' + (Last $o)) }
     # 처음 받는 PC: 원격 이력 위에서 시작한다(이 PC 파일은 그대로 남는다)
     if (-not $hasHead) { $o = G -C $H checkout -q -f -B history FETCH_HEAD; if ($code) { Done $false ('받기 실패: ' + (Last $o)) }; $hasHead = $true }
@@ -141,6 +143,8 @@ function Sync-Once {
   # 커밋 · pull(rebase)에 쓸 깃 사용자 (설정이 없으면 Workbench 작업자 이름 · PC 이름으로)
   $id = @()
   $who = $env:WB_USER; if (-not $who) { $who = [Environment]::MachineName }
+  # 이름은 깃으로 공유하는 계정 파일에서 온다. PowerShell 5.1은 인자 속 큰따옴표를 그대로 넘겨 git 옵션(-c …)으로 갈라질 수 있어 뺀다(보안 점검 5번 F35)
+  $who = ($who -replace '["\\\x00-\x1f]', '').Trim(); if (-not $who) { $who = 'Workbench' }
   $n = G -C $H config user.name; if (-not $n) { $id += '-c', "user.name=$who" }
   $m = G -C $H config user.email; if (-not $m) { $id += '-c', 'user.email=workbench@localhost' }
 
@@ -159,11 +163,11 @@ function Sync-Once {
   for ($try = 1; $true; $try++) {
     if ($remote -eq 0) {
       # 이름 바뀜 짐작을 끈다(no-renames): 지운 파일과 새 파일이 비슷해도 「같은 파일 이름만 바뀜」으로 보고 내용을 옮겨 합치지 않게(2026-11-13 STAgora 작업규칙 4절이 섞임)
-      $args2 = $id + @('-c', 'merge.renames=false', '-C', $H, 'pull', '-q', '--rebase', '-X', 'no-renames', 'origin', 'history')
+      $args2 = $id + @('-c', 'merge.renames=false', '-C', $H, 'pull', '-q', '--rebase', '-X', 'no-renames', 'origin', 'refs/heads/history')
       $o = G @args2
       if ($code) { Resolve-Conflict }
     }
-    $o = G -C $H push -q -u origin history
+    $o = G -C $H push -q -u origin refs/heads/history:refs/heads/history
     if (-not $code) { break }
     if ($try -lt 3 -and $o -match 'rejected|fetch first|non-fast-forward|failed to push some refs') { $remote = 0; Start-Sleep -Milliseconds (300 * $try); continue }
     Done $false ('올리기(push) 실패: ' + (Last $o))

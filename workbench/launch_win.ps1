@@ -42,15 +42,24 @@ if (-not $Restarted -and (Test-Path $upd)) {
   }
 }
 
-function Wait-Up([int]$sec) {
+# 서버에 이번 실행만의 값을 넘기고, 서버가 포트를 잡은 뒤 PC별 폴더에 그 값을 적었는지 본다(node/server/main.js launched).
+#  예전에는 8765에서 정해진 글자만 답하면 Workbench로 보고 열어, 같은 PC의 다른 계정이 가짜 로그인 화면을 띄울 수 있었다(2026-12-22 보안 점검 5번 F53)
+$Token = [guid]::NewGuid().ToString('N'); $env:UXAI_LAUNCH = $Token; $Ready = Join-Path $LogDir 'server_ready.txt'
+Remove-Item $Ready -Force -ErrorAction SilentlyContinue
+$script:Srv = $null
+function Is-Mine([switch]$Ps) {
+  if ($Ps) { return ($script:Srv -and -not $script:Srv.HasExited) }   # 예전 서버는 포트를 못 잡으면 바로 끝난다
+  try { return ([IO.File]::ReadAllText($Ready)).Trim() -eq $Token } catch { return $false }
+}
+function Wait-Up([int]$sec, [switch]$Ps) {
   for ($i = 0; $i -lt $sec * 4; $i++) {
     Start-Sleep -Milliseconds 250
-    try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 1 "http://localhost:$Port/api/projects"; if ($r.Content -match '"defaultKey"') { return $true } } catch {}
+    try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 1 "http://localhost:$Port/api/projects"; if ($r.Content -match '"defaultKey"' -and (Is-Mine -Ps:$Ps)) { return $true } } catch {}
   }
   return $false
 }
 function Start-PsServer {
-  Start-Process powershell -WindowStyle Hidden -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + (Join-Path $Root 'guide_server.ps1') + '"'), '-Port', $Port, '-LogFile', ('"' + $Log + '"'))
+  $script:Srv = Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + (Join-Path $Root 'guide_server.ps1') + '"'), '-Port', $Port, '-LogFile', ('"' + $Log + '"'))
 }
 
 # 서버 고르기: 기본 Node. server_mode.txt = ps면 예전 서버
@@ -79,7 +88,7 @@ if ($mode -eq 'node') {
     }
   } else { try { Add-Content -Path (Join-Path $LogDir 'launch.log') -Value ((Get-Date).ToString('s') + ' Node를 받지 못해 예전 서버로 띄움') -Encoding UTF8 } catch {} }
 }
-if (-not $ok) { Prog 'start' '예전 서버로 시작'; Start-PsServer; $ok = Wait-Up 15 }
+if (-not $ok) { Prog 'start' '예전 서버로 시작'; Start-PsServer; $ok = Wait-Up 15 -Ps }
 if ($ok) { Prog 'open'; if (-not (Test-Path $Loading)) { Start-Process "http://localhost:$Port/start" }; exit 0 }   # 실행 중 화면이 /start로 넘어간다
 Prog 'start' '' ('Workbench 서버를 시작하지 못했습니다. 다시 실행해 보고, 그래도 안 되면 기록 파일을 담당자에게 보내 주세요: ' + $Log)
 

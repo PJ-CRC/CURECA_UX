@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<link rel="icon" type="image/png" href="favicon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Claude가 작업마다 쓴 토큰과 금액 환산을 날짜 · 작업자 · 작업별로 봅니다.">
@@ -290,9 +291,10 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
   var $ = function(id){ return document.getElementById(id); };
   var esc = window.WB.esc;   // 공통(common.js)
   function fmt(t){ return t ? t.replace('T', ' ').slice(0, 16) : ''; }
-  function num(n){ return (n || 0).toLocaleString('ko-KR'); }
+  /* 숫자 칸도 깃으로 온 값이라 숫자로 바꾼 뒤 그린다(글자가 들어 있으면 그대로 화면 코드가 됐다, 2026-12-22 보안 점검 5번 F20) */
+  function num(n){ return (Number(n) || 0).toLocaleString('ko-KR'); }
   /* 큰 수는 만 · 억 단위로 */
-  function short(n){ n = n || 0; return n >= 1e8 ? (n / 1e8).toFixed(2) + '억' : n >= 1e4 ? (n / 1e4).toFixed(1) + '만' : num(n); }
+  function short(n){ n = Number(n) || 0; return n >= 1e8 ? (n / 1e8).toFixed(2) + '억' : n >= 1e4 ? (n / 1e4).toFixed(1) + '만' : num(n); }
   /* 처리 · 특이사항(2026-12-03): 실제 처리 시간(workMin = 「진행 중」 구간 합), 감시가 센 새 세션 · 큰 대화로 닫음 · 한도 · 오류(stats),
      특이사항 = $50 넘음 · 한도 2번 이상 · 새 세션 3번 이상 · 오류 · 같은 화면을 이틀 안에 다시 요청. 2026-12-03 전 기록에는 처리 시간 · 횟수가 없다 */
   function opsHtml(u, all){
@@ -310,7 +312,7 @@ td.ops .fl.r{background:var(--red-soft);color:var(--red)}
     }
     return (h.length ? esc(h.join(' · ')) : (u.reqId ? '<span class="sub">기록 없음</span>' : '')) + (fl.length ? '<br>' + fl.map(function(f){ return '<span class="fl' + (f[0] ? ' ' + f[0] : '') + '">' + esc(f[1]) + '</span>'; }).join('') : '');
   }
-  function usd(v){ v = v || 0; return '$' + (v >= 100 ? v.toFixed(0) : v >= 1 ? v.toFixed(2) : v.toFixed(3)); }
+  function usd(v){ v = Number(v) || 0; return '$' + (v >= 100 ? v.toFixed(0) : v >= 1 ? v.toFixed(2) : v.toFixed(3)); }
   function name(u){ return u.by || '(이름 없음)'; }
 
   /* 작업 종류: 요청(R0xx)은 reqId, 그 밖은 Claude가 남긴 제목 앞말(CLAUDE.md 「공통 규칙 › 사용량」)로 나눈다 */

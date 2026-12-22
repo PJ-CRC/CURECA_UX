@@ -56,8 +56,10 @@ OLD_LIST="$ROOT/workbench/.update_old.$$"; NEW_LIST="$ROOT/workbench/.update_new
 [ -e "$U/.git" ] && git -C "$U" -c core.quotepath=false ls-files > "$OLD_LIST" 2>/dev/null
 if [ ! -e "$U/.git" ]; then mkdir -p "$U" && git -C "$U" init -q && git -C "$U" remote add origin "$url"
 elif [ "$(git -C "$U" remote get-url origin)" != "$url" ]; then git -C "$U" remote set-url origin "$url"; fi
-out=$(git -C "$U" fetch -q --depth 1 origin release 2>&1) || done_ false "새 버전을 받지 못했습니다. $(printf '%s' "$out" | tail -n 1)"
-out=$(git -C "$U" checkout -q -f -B release FETCH_HEAD 2>&1) || done_ false "새 버전을 풀지 못했습니다. $(printf '%s' "$out" | tail -n 1)"
+#  이름을 다 적고(refs/heads/…) 받은 커밋이 위에서 확인한 것과 같은지 본다(2026-12-22 보안 점검 5번): 짧은 이름은 같은 이름의 태그를 먼저 받아, 보호되지 않은 태그 하나로 프로그램을 바꿀 수 있었다
+out=$(git -C "$U" fetch -q --no-tags --depth 1 origin refs/heads/release 2>&1) || done_ false "새 버전을 받지 못했습니다. $(printf '%s' "$out" | tail -n 1)"
+[ "$(git -C "$U" rev-parse --verify FETCH_HEAD 2>/dev/null)" = "$sha" ] || done_ false "받은 버전이 배포된 버전과 달라 바꾸지 않았습니다. 다음 실행 때 다시 합니다."
+out=$(git -C "$U" -c core.hooksPath=/dev/null checkout -q -f -B release "$sha" 2>&1) || done_ false "새 버전을 풀지 못했습니다. $(printf '%s' "$out" | tail -n 1)"
 
 # 3. 프로그램 파일 바꾸기
 from=$(ver); n=0; fail=0

@@ -111,6 +111,7 @@ my $e = { id => $name, kind => $meta{kind}, reqId => $meta{reqId}, reqType => $m
   models => \%models, calls => $s{calls}, input => $s{input}, cacheWrite => $s{cacheWrite}, cacheRead => $s{cacheRead}, output => $s{output},
   total => $s{input} + $s{cacheWrite} + $s{cacheRead} + $s{output}, usd => sprintf('%.4f', $s{usd}) + 0 };
 make_path("$ROOT/.history/usage");
+die "링크라 쓰지 않습니다: $name\n" if -l "$ROOT/.history/usage" || -l "$ROOT/.history/usage/$name.json";   # 깃으로 온 링크를 따라 쓰지 않게
 open(my $w, '>:raw', "$ROOT/.history/usage/$name.json") or die "쓸 수 없습니다: $name\n"; print $w $OUT->encode($e); close $w;
 if (open(my $n, '>:raw', "$ROOT/workbench/.history_sync_now")) { print $n iso(time); close $n; }
 printf "USAGE %s calls=%d input=%d cacheWrite=%d cacheRead=%d output=%d usd=%s\n", $name, @s{qw(calls input cacheWrite cacheRead output)}, $e->{usd};

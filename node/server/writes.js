@@ -19,6 +19,9 @@ module.exports = function register(on, h) {
   const ATT_IMG_MAX = 7.5 * 1024 * 1024, ATT_DOC_MAX = 30 * 1024 * 1024;
   const ATT_RE = /^[0-9a-f]{32}\.(png|jpg|gif|webp|pdf|txt|md|csv|docx|xlsx|pptx)$/;
 
+  const noLink = (p) => { try { return !fs.lstatSync(p).isSymbolicLink(); } catch (e) { return false; } };   // 복사할 때 심볼릭 링크 빼기
+  // 맥 터미널에 넘기는 명령: 셸 따옴표(sq) · AppleScript 글자(as) - 폴더 · 파일 이름에 따옴표가 있어도 명령으로 읽히지 않게(보안 점검 5번 F43)
+  const sq = (x) => "'" + String(x).replace(/'/g, "'\\''") + "'", as = (x) => '"' + String(x).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
   // 그림을 JPG(품질 85, 흰 바탕)로: 윈도우 System.Drawing(기존 서버와 같은 결과), 맥 sips. 안 되면 원본 그대로 복사(기존과 같음)
   function toJpeg(src, dst) {
     try {
@@ -63,7 +66,7 @@ module.exports = function register(on, h) {
       n++; const src = a.small ? path.join(C.root, String(a.small)) : '';
       if (!src || !core.exists(src)) continue;
       const dst = path.join(histAttach, `${name}_${n}.jpg`);
-      if (!core.exists(dst)) { fs.mkdirSync(histAttach, { recursive: true }); fs.copyFileSync(src, dst); }
+      if (!core.exists(dst)) { if (!core.plainIn(dst)) continue; fs.mkdirSync(histAttach, { recursive: true }); fs.copyFileSync(src, dst, fs.constants.COPYFILE_EXCL); }   // 끊긴 링크를 따라 다른 곳에 만들지 않게(보안 점검 5번 F4)
       att.push('attach/' + path.basename(dst));
     }
     saveHistEntry(name, { id: name, kind: 'request', team: core.itemTeam(r), status: nn(r.status), at: nn(r.updatedAt), createdAt: nn(r.createdAt), by: nn(r.author), doneBy: nn(r.updatedBy), pc: C.pcName,
@@ -162,8 +165,9 @@ module.exports = function register(on, h) {
     const ad = path.join(C.histDir, 'answers');
     let afs = []; try { afs = fs.readdirSync(ad).filter((n) => n.endsWith('.json') && n.startsWith(C.pcSlug + '_')).sort(); } catch (e) {}
     for (const n of afs) {
-      const f = path.join(ad, n), a = core.readJson(f);
-      const done = (why) => { try { const o = Object.assign({}, a || {}, { result: why, doneAt: core.now() }); fs.mkdirSync(path.join(ad, 'done'), { recursive: true }); core.writeJson(path.join(ad, 'done', n), o); fs.rmSync(f, { force: true }); core.syncWant(); } catch (e) {}
+      const f = path.join(ad, n), a = core.plainIn(f) ? core.readJson(f) : null;
+      const done = (why) => { try { const o = {}; for (const k of ['to', 'reqId', 'by', 'pc', 'text', 'close', 'resolve', 'at']) if (a && a[k] !== undefined) o[k] = a[k]; Object.assign(o, { result: why, doneAt: core.now() });   // 아는 칸만(보안 점검 5번 F3)
+        fs.mkdirSync(path.join(ad, 'done'), { recursive: true }); core.writeJson(path.join(ad, 'done', n), o); fs.rmSync(f, { force: true }); core.syncWant(); } catch (e) {}
         // 반영 못 한 답(2026-12-04): 보낸 사람은 모르고 지나갔다 - 그 사람에게 알림을 남긴다
         if (why !== '반영' && a && nn(a.by)) { try { require('./notices').add({ to: nn(a.by), team: x0 ? core.itemTeam(x0) : '', kind: 'answer', key: 'answer-fail-' + n, title: `${C.pcName}의 ${nn(a.reqId)}에 보낸 ${a.close ? '종료 처리' : '답'}을 반영하지 못했습니다`, body: `이유: ${why}
 보낸 글: ${nn(a.text).slice(0, 300)}`, link: 'Change_History.html', from: C.pcName }); } catch (e) {} } };
@@ -179,7 +183,11 @@ module.exports = function register(on, h) {
       x.replies = core.arr(x.replies).filter(Boolean).concat([{ at: core.now(), by: nn(a.by), q: x.ask ? nn(x.ask.q) : nn(x.note), text: nn(a.text).trim(), from: nn(a.pc), close: !!a.close || undefined }]);
       x.ask = null;
       if (a.close) { x.status = '완료'; x.stopped = null; x.note = `종료 처리 — 더 하지 않고 닫았습니다 (${nn(a.by) || '사람'} · ${nn(a.pc)}${nn(a.text).replace(/^종료 처리( - )?/, '') ? ' · ' + nn(a.text).replace(/^종료 처리( - )?/, '') : ''}).` + (nn(x.note) ? '\n\n' + nn(x.note) : ''); }
-      else if (a.resolve) x.status = '완료'; else { if (nn(x.note).trim()) x.prevNote = { at: nn(x.updatedAt), text: nn(x.note) }; x.status = '대기'; x.note = ''; }   // prevNote: 앞 보고를 남김(2026-12-04)
+      else if (a.resolve) x.status = '완료';
+      /* 변경 이력에서 되살린 요청(restored)은 다른 PC의 답만으로 시작하지 않는다(2026-12-22 보안 점검 5번 F10): 요청도 답도 깃으로 온 것이라, 둘을 꾸며 올리면
+         사람이 누르지 않아도 이 PC의 Claude가 그 글대로 일을 시작했다. 답은 남기고 「보류」로 두며, 이 PC에서 [다시 진행]을 눌러야 이어 간다 */
+      else if (x.restored) { x.status = '보류'; x.note = `다른 PC에서 답이 왔습니다(${nn(a.by) || '사람'} · ${nn(a.pc)}). 요청 내용과 답을 확인한 뒤 [다시 진행]을 누르면 이어 합니다.` + (nn(x.note) ? '\n\n' + nn(x.note) : ''); }
+      else { if (nn(x.note).trim()) x.prevNote = { at: nn(x.updatedAt), text: nn(x.note) }; x.status = '대기'; x.note = ''; }   // prevNote: 앞 보고를 남김(2026-12-04)
       x.updatedAt = core.now(); x.updatedBy = nn(a.by); histFromRequest(x); changed = true; done('반영');
     }
     const open = items.filter((x) => !x.stopped && (nn(x.status) === '보류' || nn(x.status) === '대기'));
@@ -275,7 +283,7 @@ module.exports = function register(on, h) {
       if (nn(e.pc) && nn(e.pc) !== C.pcName) continue;
       const imgs = []; let k = 0;
       for (const a of core.arr(e.images).filter(Boolean)) {
-        const src = path.join(C.histDir, nn(a)); if (!/^attach\/[^\\/]+\.jpg$/.test(nn(a)) || !core.exists(src)) continue;
+        const src = path.join(C.histDir, nn(a)); if (!/^attach\/[^\\/]+\.jpg$/.test(nn(a)) || !core.exists(src) || !core.plainIn(src)) continue;   // 링크는 복사하지 않는다(보안 점검 5번 F2)
         k++; const f = `${id}_${k}.jpg`; fs.mkdirSync(attachDir, { recursive: true }); fs.copyFileSync(src, path.join(attachDir, f));
         imgs.push({ file: 'workbench/req_images/' + f, small: 'workbench/req_images/' + f, name: '첨부 ' + k, size: fs.statSync(path.join(attachDir, f)).size });
       }
@@ -302,6 +310,12 @@ module.exports = function register(on, h) {
     if (!force && done.at === info.at) return null;
     const t = core.resetAt(), before = (x) => { const v = Date.parse(nn(x && (x.createdAt || x.updatedAt))) || 0; return !v || v < t; };
     const out = { at: info.at, requests: 0, jobs: 0 };
+    /* 비우기 전 사본(2026-12-22 보안 점검 5번 F24): 초기화 신호는 깃으로 오는 파일이라 누가 올렸는지 확인할 수 없다. 요청 · 작업 목록과 첨부 원본은 이 PC에만 있으므로
+       workbench/.reset_backup/{시각}/에 옮겨 두고 최근 3번만 남긴다(되돌리기는 사람이) */
+    const bkRoot = path.join(C.root, 'workbench', '.reset_backup'), bk = path.join(bkRoot, core.now().slice(0, 19).replace(/[-:]/g, '').replace('T', '-'));
+    const keepAtt = (id) => { let ns = []; try { ns = fs.readdirSync(attachDir).filter((f2) => f2.startsWith(id + '_')); } catch (e) {} for (const f2 of ns) { fs.mkdirSync(path.join(bk, 'req_images'), { recursive: true }); fs.renameSync(path.join(attachDir, f2), path.join(bk, 'req_images', f2)); } };
+    for (const f0 of [C.reqFile, C.jobFile]) if (core.exists(f0)) { fs.mkdirSync(bk, { recursive: true }); fs.copyFileSync(f0, path.join(bk, path.basename(f0))); }
+    try { for (const d of fs.readdirSync(bkRoot).sort().slice(0, -3)) fs.rmSync(path.join(bkRoot, d), { recursive: true, force: true }); } catch (e) {}
     // 요청
     const r = core.readJson(C.reqFile);
     const fresh = !!info.num;   // 번호도 처음부터
@@ -311,7 +325,7 @@ module.exports = function register(on, h) {
       const gone = all.filter(before), keep = all.filter((x) => !before(x));
       const cancel = gone.filter((x) => nn(x.status) === '진행 중').map((x) => x.id);
       if (cancel.length) { try { const cf = path.join(C.root, 'workbench', '.agent_cancel'); const old = String(core.readText(cf) || ''); core.writeText(cf, (old ? old + '\n' : '') + cancel.join('\n')); } catch (e) {} }
-      for (const x of gone) core.rmGlob(attachDir, (f2) => f2.startsWith(nn(x.id) + '_'));
+      for (const x of gone) if (/^R\d+$/.test(nn(x.id))) keepAtt(nn(x.id));
       if (gone.length) { r.items = keep; r.version = (parseInt(r.version, 10) || 0) + 1; core.writeJson(C.reqFile, r); }
       out.requests = gone.length;
     }
@@ -1113,13 +1127,14 @@ module.exports = function register(on, h) {
         const s = path.join(srcRoot, gid), d = path.join(T.guideRoot, gid);
         if (!core.exists(path.join(s, 'meta.json'))) { skip.push(gid + '(원본 없음)'); continue; }
         if (core.exists(d)) { skip.push(gid + '(이미 있음)'); continue; }
-        fs.mkdirSync(T.guideRoot, { recursive: true }); fs.cpSync(s, d, { recursive: true });
+        if (!core.inHist(path.join(s, 'meta.json')) || !core.inHist(d)) { skip.push(gid + '(폴더가 링크)'); continue; }
+        fs.mkdirSync(T.guideRoot, { recursive: true }); fs.cpSync(s, d, { recursive: true, filter: noLink });
         core.rmGlob(path.join(d, 'rev'), (x) => /\.check-.*\.json$/i.test(x));
         const m = core.readJson(path.join(d, 'meta.json'));
         for (const p of core.arr(m.files)) {
           if (!nn(p).startsWith('../') || /\.\.\/.*\.\./.test(nn(p))) continue;
           const rel = nn(p).slice(3), sf = path.join(srcRoot, rel), df = path.join(T.guideRoot, rel);
-          try { if (fs.statSync(sf).isFile() && !core.exists(df)) { fs.mkdirSync(path.dirname(df), { recursive: true }); fs.copyFileSync(sf, df); } } catch (e) {}
+          try { if (/[\\\0]/.test(rel)) continue; if (core.plainIn(sf) && fs.statSync(sf).isFile() && !core.exists(df) && core.plainIn(df) && !path.relative(T.guideRoot, df).startsWith('..')) { fs.mkdirSync(path.dirname(df), { recursive: true }); fs.copyFileSync(sf, df); } } catch (e) {}
         }
         m.importedFrom = { team: from, id: gid, at: core.now(), by: who };
         core.writeJson(path.join(d, 'meta.json'), m);
@@ -1473,6 +1488,7 @@ module.exports = function register(on, h) {
   //  num이면 요청 · 작업 번호도 처음부터(R001 · J001, 2026-11-25) — 사용량 기록 파일 이름이 {PC}_{요청 번호}라 사용량을 함께 지울 때만 받는다(안 지우면 새 번호가 옛 기록을 덮어씀)
   //  남기는 것: 계정 · 팀 · 팀 프로젝트 · 시트 연결 · UX 문서(작업 기록 말고) · 회의록 · 감시 상태(agents)
   on('POST', '/api/reset', async ({ req, body }) => {
+    if (!core.isBrowser(req)) throw new Error('작업 내역 초기화는 계정 관리 화면에서만 할 수 있습니다.');   // 모든 PC의 목록을 비우는 신호라 curl 등은 받지 않는다(보안 점검 5번 F24)
     if (!core.isAdmin(req)) throw new Error('최고관리자만 작업 내역을 초기화할 수 있습니다.');
     const b = await body();
     if (nn(b.confirm) !== '초기화') throw new Error('확인 글자가 맞지 않습니다. 「초기화」를 입력하세요.');
@@ -1709,7 +1725,7 @@ module.exports = function register(on, h) {
       let nid = '', k = 1; do { nid = `p${day}-m${String(k++).padStart(2, '0')}`; } while (core.exists(path.join(C.protoRoot, nid)));
       const dst = path.join(C.protoRoot, nid);
       fs.mkdirSync(C.protoRoot, { recursive: true });
-      fs.cpSync(A.d, dst, { recursive: true });
+      fs.cpSync(A.d, dst, { recursive: true, filter: noLink });   // 공유된 프로토타입 안의 링크는 옮기지 않는다(보안 점검 5번 F37)
       for (const f of ['share.json']) fs.rmSync(path.join(dst, f), { force: true });
       const imgA = path.join(dst, 'img'), renamed = {}, refs = [];
       let added = 0, same = 0;
@@ -1717,10 +1733,10 @@ module.exports = function register(on, h) {
         const bShort = (B.key.split('-').pop() || 'b').replace(/[^A-Za-z0-9]/g, '').slice(0, 12) || 'b';
         // 그림: 겹치는 이름은 내용이 같으면 그대로, 다르면 이름을 바꿔 둔다
         const ren = {}, imgB = path.join(B.d, 'img');
-        if (core.exists(imgB)) {
+        if (core.exists(imgB) && noLink(imgB)) {
           fs.mkdirSync(imgA, { recursive: true });
           for (const f of fs.readdirSync(imgB)) {
-            const s = path.join(imgB, f); if (!fs.statSync(s).isFile()) continue;
+            const s = path.join(imgB, f); if (!fs.lstatSync(s).isFile()) continue;
             let to = f; const t = path.join(imgA, f);
             if (core.exists(t) && !fs.readFileSync(t).equals(fs.readFileSync(s))) { to = bShort + '-' + f; let n = 2; while (core.exists(path.join(imgA, to))) to = bShort + '-' + (n++) + '-' + f; ren[f] = to; }
             if (!core.exists(path.join(imgA, to))) fs.copyFileSync(s, path.join(imgA, to));
@@ -1729,13 +1745,13 @@ module.exports = function register(on, h) {
         const fix = (txt) => { for (const [f, to] of Object.entries(ren)) txt = txt.split('img/' + f).join('img/' + to); return txt; };
         const mref = path.join(dst, 'merge', B.key); fs.mkdirSync(path.join(mref, 'screens'), { recursive: true });
         const sB = path.join(B.d, 'screens');
-        if (core.exists(sB)) for (const f of fs.readdirSync(sB)) {
-          if (!/\.html$/.test(f)) continue;
+        if (core.exists(sB) && noLink(sB)) for (const f of fs.readdirSync(sB)) {
+          if (!/\.html$/.test(f) || !noLink(path.join(sB, f))) continue;
           const txt = fix(fs.readFileSync(path.join(sB, f), 'utf8'));
           if (core.exists(path.join(dst, 'screens', f))) { fs.writeFileSync(path.join(mref, 'screens', f), txt); same++; }
           else { fs.mkdirSync(path.join(dst, 'screens'), { recursive: true }); fs.writeFileSync(path.join(dst, 'screens', f), txt); added++; }
         }
-        if (core.exists(path.join(B.d, 'index.html'))) fs.writeFileSync(path.join(mref, 'index.html'), fix(fs.readFileSync(path.join(B.d, 'index.html'), 'utf8')));
+        if (core.exists(path.join(B.d, 'index.html')) && noLink(path.join(B.d, 'index.html'))) fs.writeFileSync(path.join(mref, 'index.html'), fix(fs.readFileSync(path.join(B.d, 'index.html'), 'utf8')));
         if (Object.keys(ren).length) renamed[B.key] = ren;
         refs.push('merge/' + B.key);
       }
@@ -1999,7 +2015,7 @@ module.exports = function register(on, h) {
       }
       const p = spawn(process.execPath, args, { cwd: C.root, stdio: 'ignore', windowsHide: true, detached: true }); p.on('error', () => {}); p.unref(); return;
     }
-    if (C.isMac) detach('/bin/sh', ['-c', `nohup perl '${path.join(C.root, 'workbench', 'agent.pl')}' '${cc}' >/dev/null 2>&1 &`]);
+    if (C.isMac) detach('/bin/sh', ['-c', `nohup perl ${sq(path.join(C.root, 'workbench', 'agent.pl'))} ${sq(cc)} >/dev/null 2>&1 &`]);
     else detach('powershell', ['-NoProfile', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', '-File', path.join(C.root, 'workbench', 'agent.ps1'), '-Claude', cc]);
   }
   function openClaudeCli() {
@@ -2017,7 +2033,7 @@ module.exports = function register(on, h) {
       p.on('error', () => { clearTimeout(t); done(out); }); p.on('close', () => { clearTimeout(t); done(out); });
     };
     cli(['mcp', 'list'], (o) => { if (!/^(claude\.ai )?figma/mi.test(o)) cli(['mcp', 'add', '--transport', 'http', '--scope', 'user', 'figma', 'https://mcp.figma.com/mcp'], (o2) => console.log(`  [${core.now()}] Figma MCP 등록: ` + String(o2).replace(/\s+/g, ' ').slice(0, 160))); });
-    if (C.isMac) spawn('osascript', ['-e', `tell application "Terminal" to do script "cd '${C.root}' && '${cc}'"`, '-e', 'tell application "Terminal" to activate'], { detached: true, stdio: 'ignore' }).unref();
+    if (C.isMac) spawn('osascript', ['-e', 'tell application "Terminal" to do script ' + as(`cd ${sq(C.root)} && ${sq(cc)}`), '-e', 'tell application "Terminal" to activate'], { detached: true, stdio: 'ignore' }).unref();
     else {
       // 창을 닫으면 감시가 바로 다시 확인하게(2026-12-02): 창을 연 순간 확인하면 아직 로그인 전이라 「안 됨」 → 2분 뒤에야 다시 봐서,
       //  로그인하고 창을 닫아도 연결이 안 된 것처럼 보이고 창을 한 번 더 띄워야 했다. .agent_recheck = 세션은 그대로, 준비 확인만 다시
@@ -2043,7 +2059,8 @@ module.exports = function register(on, h) {
       if (b.checks) s.checks = b.checks;
       if (b.claudePath != null) {
         let cp = (nn(b.claudePath).split(/\r?\n/).find((x) => x.trim()) || '').trim().replace(/^"+|"+$/g, '');
-        if (cp) { let ok = false; try { ok = fs.statSync(cp).isFile(); } catch (e) {} if (!ok) throw new Error(`그 경로에서 Claude Code를 찾지 못했습니다: ${cp} (where claude 결과를 그대로 붙여 넣으세요)`); }
+        if (cp) { let ok = false; try { ok = fs.statSync(cp).isFile(); } catch (e) {} if (!ok) throw new Error(`그 경로에서 Claude Code를 찾지 못했습니다: ${cp} (where claude 결과를 그대로 붙여 넣으세요)`);
+          if (!core.okClaudePath(cp)) throw new Error(`Claude Code 경로로 쓸 수 없는 자리입니다: ${cp} (내 사용자 폴더나 프로그램 폴더에 설치된 claude만 됩니다. 비워 두면 저절로 찾습니다)`); }
         s.claudePath = cp;
       }
       s.updatedAt = core.now(); core.writeJson(C.setupFile, s);
@@ -2077,7 +2094,7 @@ module.exports = function register(on, h) {
       case 'git-login': {
         if (loginProc && loginProc.exitCode == null) throw new Error('깃허브 연결 창이 이미 열려 있습니다.');
         const env = Object.assign({}, process.env, { WB_USER: nn(core.readSetup().user) });
-        if (C.isMac) spawn('osascript', ['-e', `tell application "Terminal" to do script "bash '${path.join(C.root, 'workbench', 'github_login.sh')}'"`, '-e', 'tell application "Terminal" to activate'], { detached: true, stdio: 'ignore', env }).unref();
+        if (C.isMac) spawn('osascript', ['-e', 'tell application "Terminal" to do script ' + as('bash ' + sq(path.join(C.root, 'workbench', 'github_login.sh'))), '-e', 'tell application "Terminal" to activate'], { detached: true, stdio: 'ignore', env }).unref();
         else { loginProc = openWin('깃허브 연결', 'powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(C.root, 'workbench', 'github_login.ps1')], { wait: true, env }); loginProc.on('error', () => {}); loginProc.unref(); }
         break;
       }
@@ -2094,6 +2111,7 @@ module.exports = function register(on, h) {
   async function sheetCall(T, q) {
     const cf = core.readJson(T.sheetConf) || {};
     if (!cf.webapp || !cf.token) throw new Error('구글 시트가 아직 연결되지 않았습니다. 일정/작업의 [시트 연결]에서 웹 앱 주소와 비밀값을 넣어 주세요.');
+    if (!core.okWebapp(cf.webapp)) throw new Error('시트 연결 설정의 웹 앱 주소가 구글 Apps Script 주소가 아니라 보내지 않았습니다. [시트 연결]에서 주소를 다시 넣어 주세요.');
     q.token = nn(cf.token);
     let r; try { r = await fetch(nn(cf.webapp), { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify(q), redirect: 'follow', signal: AbortSignal.timeout(60000) }); }
     catch (e) { throw new Error('구글 시트에 닿지 못했습니다: ' + e.message); }
@@ -2231,6 +2249,7 @@ module.exports = function register(on, h) {
           if (!core.isBrowser(req)) throw new Error(`사람이 멈춘 요청입니다: ${hit.id}. 처리하지 말고 멈추세요(다시 하려면 사람이 Workbench에서 「다시 진행」).`);
           if (nn(b.status) === '대기') hit.stopped = null;
         }
+        if (nn(b.status) === '대기' && core.isBrowser(req)) delete hit.restored;   // 사람이 이 PC에서 다시 진행 - 이제 다른 PC의 답도 그대로 받는다
         if (b.status === '진행 중' && hit.status !== '진행 중') { hit.startedAt = now; hit.frames = []; }
         // 처리 구간(runs): 「진행 중」이 끝날 때마다 쌓아, 보류 · 대기로 갔다가 다시 한 요청도 사용량을 모두 더한다(usage.ps1 · F7)
         if (b.status && nn(b.status) !== '진행 중' && nn(hit.status) === '진행 중' && hit.startedAt) h.closeRun(hit, now);
@@ -2294,7 +2313,7 @@ module.exports = function register(on, h) {
         hit.replies = core.arr(hit.replies).filter(Boolean).concat([{ at: now, by: nn(b.by), q: qq, text: txt }]);
         hit.ask = null;
         // 앞 보고 남기기(2026-12-04): 답하면 note가 비워져 Claude의 앞 보고가 사라졌다 - prevNote로 두고 화면에서 접어 보인다
-        if (b.resolve) hit.status = '완료'; else { if (nn(hit.note).trim()) hit.prevNote = { at: nn(hit.updatedAt), text: nn(hit.note) }; hit.status = '대기'; hit.note = ''; }
+        if (b.resolve) hit.status = '완료'; else { if (nn(hit.note).trim()) hit.prevNote = { at: nn(hit.updatedAt), text: nn(hit.note) }; hit.status = '대기'; hit.note = ''; delete hit.restored; }
         hit.updatedAt = now; if (b.by) hit.updatedBy = nn(b.by);
         histFromRequest(hit); break;
       }
@@ -2355,7 +2374,7 @@ module.exports = function register(on, h) {
         // 첨부: 변경 이력의 줄인 사본(attach/{이름}_n.jpg)을 이 요청 이름으로(원본 PDF · 글은 그 PC에만 있어 옮기지 못한다)
         const imgs = []; let k = 0;
         for (const a of core.arr(e.images).filter(Boolean)) {
-          const src = path.join(C.histDir, nn(a)); if (!/^attach\/[^\\/]+\.jpg$/.test(nn(a)) || !core.exists(src)) continue;
+          const src = path.join(C.histDir, nn(a)); if (!/^attach\/[^\\/]+\.jpg$/.test(nn(a)) || !core.exists(src) || !core.plainIn(src)) continue;
           k++; const f = `${rid}_${k}.jpg`; fs.mkdirSync(attachDir, { recursive: true }); fs.copyFileSync(src, path.join(attachDir, f));
           imgs.push({ file: 'workbench/req_images/' + f, small: 'workbench/req_images/' + f, name: '이어 받은 첨부 ' + k, size: fs.statSync(path.join(attachDir, f)).size });
         }

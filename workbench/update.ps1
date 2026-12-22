@@ -59,9 +59,12 @@ if (-not (Test-Path (Join-Path $U '.git'))) {
   New-Item -ItemType Directory -Force $U | Out-Null
   G -C $U init -q | Out-Null; G -C $U remote add origin $url | Out-Null
 } elseif ((G -C $U remote get-url origin) -ne $url) { G -C $U remote set-url origin $url | Out-Null }
-$o = G -C $U fetch -q --depth 1 origin release
+#  이름을 다 적고(refs/heads/…) 받은 커밋이 위에서 확인한 것과 같은지 본다(2026-12-22 보안 점검 5번): 짧은 이름은 같은 이름의 태그를 먼저 받아, 보호되지 않은 태그 하나로 프로그램을 바꿀 수 있었다
+$o = G -C $U fetch -q --no-tags --depth 1 origin refs/heads/release
 if ($code) { Done $false ('새 버전을 받지 못했습니다. ' + (($o -split "`n")[-1])) }
-$o = G -C $U checkout -q -f -B release FETCH_HEAD
+$got = G -C $U rev-parse --verify FETCH_HEAD
+if ($code -or $got -ne $sha) { Done $false '받은 버전이 배포된 버전과 달라 바꾸지 않았습니다. 다음 실행 때 다시 합니다.' }
+$o = G -C $U -c core.hooksPath=/dev/null checkout -q -f -B release $sha
 if ($code) { Done $false ('새 버전을 풀지 못했습니다. ' + (($o -split "`n")[-1])) }
 
 # 3. 프로그램 파일 바꾸기

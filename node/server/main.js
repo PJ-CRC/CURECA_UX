@@ -20,6 +20,8 @@ if (LOG) {
   const ws = fs.createWriteStream(LOG, { flags: 'a' }); const w = (s) => { try { ws.write(s + '\n'); } catch (e) {} };
   for (const k of ['log', 'error']) { const o = console[k].bind(console); console[k] = (...a) => { const s = a.map(String).join(' '); w(s); try { o(s); } catch (e) {} }; }
 }
+// 윈도우: 이 서버가 띄우는 프로그램을 작업 폴더에서 먼저 찾지 않게(깃으로 받은 폴더에 같은 이름의 exe가 있어도 실행하지 않음, 2026-12-22 보안 점검 5번 F9)
+if (process.platform === 'win32') process.env.NoDefaultCurrentDirectoryInExePath = '1';
 // 잡지 못한 오류로 서버가 꺼지지 않게(기록만)
 process.on('uncaughtException', (e) => console.error(`  [${core.now()}] 오류(잡지 못함): ${e && e.stack ? e.stack : e}`));
 process.on('unhandledRejection', (e) => console.error(`  [${core.now()}] 오류(잡지 못함): ${e && e.stack ? e.stack : e}`));
@@ -65,6 +67,11 @@ function serveStatic(res, rel) {
   // 한 번 더: 실제로 열 파일의 위치로 숨김 데이터인지 본다(대소문자 무시)
   const relN = path.relative(C.root, path.resolve(f)).replace(/\\/g, '/').toLowerCase();
   if (/^(\.git|\.claude|node_modules)(\/|$)/.test(relN) || /^\.history\/(config|accounts|\.git)(\/|$)/.test(relN) || /^\.history\/teams\/[^/]+\/config(\/|$)/.test(relN)) return send(res, 404, 'text/plain', 'not found');
+  // .history는 화면이 바로 읽는 폴더만 내보낸다(2026-12-22 보안 점검 5번 F16 · F50): 사용량 · 메시지 · 메모 · 변경 이력 등은 권한을 보는 API로만 준다.
+  //  충돌 사본(conflicts/kept)에는 계정 · 시트 연결 파일의 사본도 들어갈 수 있다
+  if (/^\.history(\/|$)/.test(relN) && !/^\.history\/(teams\/[^/]+\/)?(guides|minutes|prototypes|attach|shots)\//.test(relN)) return send(res, 404, 'text/plain', 'not found');
+  // 공유된 폴더 안의 링크를 따라 이 폴더 밖 파일을 읽지 않는다
+  if (/^(\.history|projects|prototypes)\//.test(relN)) { let ok = false; try { ok = path.relative(fs.realpathSync(C.root), fs.realpathSync(f)).replace(/\\/g, '/').toLowerCase() === relN; } catch (e) {} if (!ok) return send(res, 404, 'text/plain', 'not found'); }
   fs.stat(f, (err, st) => {
     if (err || !st.isFile()) return send(res, 404, 'text/plain', 'not found');
     // 업로드 · 공유된 HTML · SVG(첨부, 문서 폴더의 파일)는 Workbench 주소에서 그대로 열리면 그 안의 스크립트가 로그인한 사람 권한으로 API를
@@ -232,6 +239,13 @@ async function handle(req, res) {
   return serveStatic(res, p.replace(/^\/+/, ''));
 }
 
+/* 실행 스크립트가 준 값(UXAI_LAUNCH)을 이 PC 설정 폴더(다른 계정은 못 쓰는 곳)에 적어 「내가 띄운 서버가 포트를 잡았다」는 것을 알린다(2026-12-22 보안 점검 5번 F52 ~ F54):
+   예전에는 8765에서 정해진 글자만 답하면 Workbench로 보고 브라우저를 열어, 같은 PC의 다른 계정이 가짜 로그인 화면을 띄울 수 있었다 */
+function launched() {
+  const v = String(process.env.UXAI_LAUNCH || ''); if (!/^[A-Za-z0-9-]{16,64}$/.test(v)) return;
+  const t = () => { if (!server6.listening && !no6) return void setTimeout(t, 100);   // ::1까지 잡아야 준비된 것
+    try { fs.mkdirSync(C.setupDir, { recursive: true }); fs.writeFileSync(path.join(C.setupDir, 'server_ready.txt'), v, 'utf8'); } catch (e) {} }; t();
+}
 const server = http.createServer((req, res) => { handle(req, res).catch((e) => { try { sendJson(res, 400, { error: e.message }); } catch (x) {} }); });
 // 켜 둔 채 업데이트로 다시 띄운 서버(UXAI_RESTART, selfupdate.js)는 예전 서버가 포트를 놓을 때까지 0.25초마다 최대 20초 다시 시도한다
 let portTries = 0;
@@ -240,9 +254,21 @@ server.on('error', (e) => { if (e.code === 'EADDRINUSE' && process.env.UXAI_REST
 server.on('clientError', (err, sock) => { try { sock.destroy(); } catch (e) {} });
 // 내 PC 안에서만(127.0.0.1). localhost가 IPv6(::1)로 먼저 풀리는 브라우저 · 도구도 바로 닿게 ::1에도 같은 서버를 연다(없으면 그냥 넘어감)
 const server6 = http.createServer((req, res) => { handle(req, res).catch((e) => { try { sendJson(res, 400, { error: e.message }); } catch (x) {} }); });
-server6.on('error', () => {}); server6.on('clientError', (err, sock) => { try { sock.destroy(); } catch (e) {} });
+/* ::1을 다른 프로그램이 먼저 잡고 있으면 localhost로 연 브라우저가 그쪽으로 붙어, 로그인 비밀번호 · 토큰이 넘어갈 수 있다(2026-12-22 보안 점검 5번 F56)
+   → IPv4와 같게 잠깐(5초) 다시 해 보고 안 되면 알리고 끝낸다. IPv6가 없는 PC(다른 오류)는 그냥 넘어간다 */
+let port6Tries = 0, no6 = false;
+server6.on('error', (e) => {
+  if (e.code !== 'EADDRINUSE') { no6 = true; return; }
+  if (port6Tries++ < (process.env.UXAI_RESTART ? 80 : 20)) { setTimeout(() => { if (!server6.listening) try { server6.listen(C.port, '::1'); } catch (x) {} }, 250); return; }
+  // 정말 다른 프로그램이 받고 있을 때만 끝낸다(까닭 없이 못 여는 PC가 있어, 붙어 보고 받는 것이 없으면 그냥 넘어간다)
+  const s = require('net').connect({ port: C.port, host: '::1', timeout: 1500 });
+  s.on('connect', () => { s.destroy(); console.error(`  포트 ${C.port}(IPv6 localhost)를 이미 다른 프로그램이 쓰고 있어 끝냅니다. 그 프로그램을 끄고 다시 실행하세요.`); process.exit(1); });
+  s.on('error', () => { no6 = true; }); s.on('timeout', () => { s.destroy(); no6 = true; });
+});
+server6.on('clientError', (err, sock) => { try { sock.destroy(); } catch (e) {} });
 server6.listen(C.port, '::1');
 server.listen(C.port, '127.0.0.1', () => {
+  launched();
   console.log(`\n  UX AI TEST Workbench (Node ${process.version}) — http://localhost:${C.port}/`);
   console.log(`  데이터 폴더: ${C.root}${C.readonly ? '  (읽기 전용: 쓰기 · 깃 동기화 · 감시 꺼짐)' : ''}`);
   console.log(`  PC별 설정: ${C.setupFile}\n`);
