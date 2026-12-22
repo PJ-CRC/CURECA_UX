@@ -43,3 +43,6 @@
 {"at":"2026-12-22T05:47:24.873Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"view","page":"Accounts","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
 {"at":"2026-12-22T05:47:27.909Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"click","page":"Accounts","tab":"","label":"프로젝트 링크 관리","key":"","el":"a","area":"nav","to":""}
 {"at":"2026-12-22T05:47:27.965Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"view","page":"Accounts","tab":"","from":"Accounts","fromTab":"","via":"direct"}
+{"at":"2026-12-22T05:47:37.976Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"click","page":"Accounts","tab":"","label":"Claude에게 묻기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:47:43.084Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"click","page":"Accounts","tab":"","label":"Claude에게 묻기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:47:43.728Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"click","page":"Accounts","tab":"","label":"Claude에게 묻기","key":"","el":"button","area":"main","to":""}
