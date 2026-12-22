@@ -144,3 +144,4 @@
 {"at":"2026-12-22T09:08:55.903Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"▸언어셋","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-22T09:08:57.361Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"▸팝업 문구 (Alert · Confirm · Toast)","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-22T09:08:59.797Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"확인함","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-22T09:10:45.493Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"Claude에게 수정 요청","key":"askSend","el":"button","area":"doc","to":""}
