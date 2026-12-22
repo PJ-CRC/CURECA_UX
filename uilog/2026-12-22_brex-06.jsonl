@@ -185,3 +185,22 @@
 {"at":"2026-12-22T06:29:54.689Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
 {"at":"2026-12-22T06:30:59.128Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
 {"at":"2026-12-22T06:32:19.536Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-22T06:32:34.321Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-22T06:32:37.017Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"DESKTOP-SHJE#R정다예 · 윈도우","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:32:38.772Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"목록에서 빼기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:32:40.903Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"빼기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:33:46.560Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-22T06:33:46.606Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Account","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:33:47.730Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Account","tab":"","label":"알림 내역","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-22T06:33:48.315Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Account","tab":"","label":"시작 안내","key":"","el":"a","area":"main","to":"Setup"}
+{"at":"2026-12-22T06:33:48.358Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
+{"at":"2026-12-22T06:34:16.365Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Setup","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
+{"at":"2026-12-22T06:34:16.405Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Projects","tab":"","from":"Setup","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:34:18.135Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Projects","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-22T06:34:18.172Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Projects","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:34:32.430Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-22T06:34:33.564Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-22T06:34:34.283Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-22T06:34:34.331Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Account","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:34:35.867Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Account","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-22T06:34:37.305Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Projects","fromTab":"","via":"back"}
