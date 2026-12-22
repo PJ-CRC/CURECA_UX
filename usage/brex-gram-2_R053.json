@@ -1,0 +1,29 @@
+{
+    "id":  "brex-gram-2_R053",
+    "kind":  "request",
+    "reqId":  "R053",
+    "reqType":  "요청",
+    "team":  "cureca",
+    "at":  "2026-12-22T14:49:32+09:00",
+    "from":  "2026-12-22T14:48:30+09:00",
+    "by":  "하승현",
+    "doneBy":  "Claude",
+    "pc":  "BREX_GRAM_2",
+    "fileKey":  "etCQFF3CTf1EA6C79d4BBf",
+    "fileName":  "UX AI 작업방",
+    "page":  "Protocol Setting_tobe(완료) - 대조완료",
+    "frame":  "",
+    "nodeId":  "",
+    "text":  "이거 어떻게 다운받는데?",
+    "models":  {
+                   "claude-opus-5-5":  9,
+                   "claude-opus-5-6":  5
+               },
+    "calls":  14,
+    "input":  29,
+    "cacheWrite":  59097,
+    "cacheRead":  771605,
+    "output":  8566,
+    "total":  839297,
+    "usd":  0.7985
+}
