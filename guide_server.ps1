@@ -873,6 +873,32 @@ function Idle-Check {
   Stop-Server 'Workbench 탭을 모두 닫아 서버를 껐습니다.'
 }
 
+# 감시 상태 남기기(2026-12-22): 예비 서버는 .history/agents/{PC}.json을 쓰지 않아, 켜져 있는 PC가 개발 PC 「감시 상태」에 「꺼진 것 같음」으로 보였다.
+#  node/server/agents.js report와 같은 자리 · 같은 칸(처리 · 오류 기록은 있던 것을 그대로 둠)에 fallback {at, reason, detail}을 더한다. 1분마다 보고 바뀌었거나 10분이 지났을 때만 쓴다
+$ReportAt = (Get-Date).AddSeconds(15); $ReportKey = ''; $ReportLast = [datetime]::MinValue
+function Report-State {
+  if (-not (Test-Path $HistDir)) { return }
+  $dir = P $HistDir 'agents'; $f = P $dir ($PcSlug + '.json')
+  foreach ($x in $dir, $f) { $i = Get-Item -LiteralPath $x -Force -ErrorAction SilentlyContinue; if ($i -and ($i.Attributes -band [IO.FileAttributes]::ReparsePoint)) { return } }   # 링크면 쓰지 않는다
+  $read = { param($p) try { [IO.File]::ReadAllText($p, $Utf8) | ConvertFrom-Json } catch { $null } }
+  $old = & $read $f; $fb = & $read (P $Root 'workbench' '.fallback.json'); $raw = & $read $AgentFile
+  $a = Agent-Info; $s = Read-Setup; $age = Watch-Age
+  $way = [string]$s.claudeWay; if (-not $way -and $old) { $way = [string]$old.claudeWay }
+  $st = if ($a.alive) { $a.status } elseif ($null -ne $age -and $age -lt 90) { 'app' } elseif ($way -eq 'app') { 'appwait' } elseif ($s.autoWatch -eq $false) { 'off' } elseif ($a.status -eq 'stopped') { 'stopped' } elseif ($a.status) { 'dead' } else { 'none' }
+  $ver = ''; try { $ver = [IO.File]::ReadAllText((P $Root 'VERSION')).Trim() } catch {}
+  $o = [ordered]@{ pc = $PcName; slug = $PcSlug; user = [string](Me-Name); os = $(if ($IsMac) { 'mac' } else { 'windows' }); version = $ver
+    alive = [bool]$a.alive; status = $st; msg = [string]$a.msg; statusAt = $(if ($raw) { [string]$raw.at } else { '' })
+    claude = $(if ($old) { [string]$old.claude } else { '' }); claudeWay = $way; autoWatch = ($s.autoWatch -ne $false)
+    fallback = [ordered]@{ at = $(if ($fb) { [string]$fb.at } else { '' }); reason = $(if ($fb) { [string]$fb.reason } else { '' }); detail = $(if ($fb) { [string]$fb.detail } else { '' }) }
+    events = @($(if ($old) { $old.events }) | Where-Object { $_ }); turns = @($(if ($old) { $old.turns }) | Where-Object { $_ }) }
+  $key = "$ver|$st|$($o.msg)|$($o.user)|$($o.fallback.at)"   # statusAt은 계속 바뀌어 비교에서 뺀다
+  if ($key -eq $script:ReportKey -and ((Get-Date) - $script:ReportLast).TotalMinutes -lt 10) { return }
+  $w = [ordered]@{ reportAt = (Now) }; foreach ($k in $o.Keys) { $w[$k] = $o[$k] }
+  if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force $dir | Out-Null }
+  [IO.File]::WriteAllText($f, ($w | ConvertTo-Json -Depth 6), $Utf8)
+  $script:ReportKey = $key; $script:ReportLast = Get-Date; $script:SyncWant = $true
+}
+
 # 윈도우 바로가기(v0.20.0): 설치 폴더 · 바탕 화면에 아이콘 붙은 「Figma AI Run」 바로가기를 만든다(누르면 Figma AI Run.bat)
 #  - exe는 서명이 없으면 윈도우 11 스마트 앱 컨트롤이 막아(2026-11-11 확인) 바로가기로 아이콘을 붙인다
 #  - 바로가기에는 그 PC의 폴더 위치가 들어가 배포본에 넣지 못하므로 켤 때마다 확인해 없거나 다른 곳을 가리키면 새로 만든다(폴더를 옮겨도 맞춰짐)
@@ -929,6 +955,7 @@ while ($l.IsListening) {
   try {
     Sync-Tick
     if ((Get-Date) -ge $AutoWatchAt) { $AutoWatchAt = (Get-Date).AddSeconds(120); $af = $AutoWatchFirst; $AutoWatchFirst = $false; Auto-Watch $af }
+    if ((Get-Date) -ge $ReportAt) { $ReportAt = (Get-Date).AddSeconds(60); try { Report-State } catch { Log-Err '감시 상태 남기기' $_ } }
     if ($SheetPending.Count) { Sheet-Tick }
     if (-not $ar) { $ar = $l.BeginGetContext($null, $null) }
     if (-not $ar.AsyncWaitHandle.WaitOne($(if ($SheetPending.Count) { 200 } else { 1000 }))) { Idle-Check; continue }

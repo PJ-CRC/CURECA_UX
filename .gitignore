@@ -20,6 +20,7 @@ workbench/notice_read.json
 workbench/.usage_go
 workbench/.usage_wait
 workbench/.agent_stop
+workbench/.fallback.json
 workbench/.agent_renew
 workbench/.agent.lock
 workbench/.installed
