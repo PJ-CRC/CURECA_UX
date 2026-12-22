@@ -201,3 +201,6 @@
 {"at":"2026-12-22T06:34:32.430Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-22T06:34:33.564Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-22T06:34:34.283Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-22T06:34:34.331Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Account","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:34:35.867Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Account","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-22T06:34:37.305Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Projects","fromTab":"","via":"back"}
