@@ -1,18 +1,23 @@
 {
-  "reportAt": "2026-12-22T16:52:21+09:00",
+  "reportAt": "2026-12-22T16:53:21+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
   "os": "windows",
   "version": "0.47.9",
-  "alive": false,
-  "status": "app",
-  "msg": "중지됨 (업데이트로 새 코드로 다시 켜는 중)",
-  "statusAt": "2026-12-22T16:52:16+09:00",
-  "claude": "따로 설치",
+  "alive": true,
+  "status": "idle",
+  "msg": "마지막 처리: JOBS J984 · 컨텍스트 8%",
+  "statusAt": "2026-12-22T16:53:11+09:00",
+  "claude": "",
   "claudeWay": "cli",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-22T16:52:23+09:00",
+      "kind": "start",
+      "text": "감시 시작"
+    },
     {
       "at": "2026-12-22T16:52:16+09:00",
       "kind": "stop",
@@ -289,5 +294,5 @@
       "sec": 187
     }
   ],
-  "watcherAt": "2026-12-22T16:52:12+09:00"
+  "watcherAt": "2026-12-22T16:53:17+09:00"
 }
