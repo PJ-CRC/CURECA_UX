@@ -91,3 +91,7 @@
 {"at":"2026-12-22T06:04:00.100Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-22T06:04:00.200Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
 {"at":"2026-12-22T06:04:05.028Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Figma_Workbench","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-22T06:04:05.119Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Home","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:04:06.901Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Home","tab":"","label":"Claude에게 묻기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:04:10.132Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Home","tab":"","label":"회의록은 어디서 봐?","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:04:11.602Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Home","tab":"","label":"요청은 어떻게 등록해?","key":"","el":"button","area":"dialog","to":""}
