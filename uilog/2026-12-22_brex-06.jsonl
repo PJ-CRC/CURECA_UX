@@ -144,3 +144,12 @@
 {"at":"2026-12-22T06:20:55.448Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"schedule","via":"reload"}
 {"at":"2026-12-22T06:21:07.161Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
 {"at":"2026-12-22T06:21:07.209Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Accounts","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:21:11.325Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"schedule","via":"back"}
+{"at":"2026-12-22T06:21:14.586Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"BREXui-MacBookPro.local이상헌 · 맥","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:21:18.826Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"BREXui-MacBookPro.local이상헌 · 맥","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:21:21.529Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"schedule","via":"reload"}
+{"at":"2026-12-22T06:21:36.177Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"schedule","via":"reload"}
+{"at":"2026-12-22T06:21:52.466Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"schedule","via":"reload"}
+{"at":"2026-12-22T06:21:56.320Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"schedule","via":"reload"}
+{"at":"2026-12-22T06:21:58.585Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"BREXui-MacBookPro.local이상헌 · 맥","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:21:59.574Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"BREXui-MacBookPro.local이상헌 · 맥","key":"","el":"button","area":"main","to":""}
