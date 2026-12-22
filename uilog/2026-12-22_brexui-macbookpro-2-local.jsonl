@@ -37,3 +37,9 @@
 {"at":"2026-12-22T05:51:41.134Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Work","tab":"weekly","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
 {"at":"2026-12-22T05:51:41.136Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"weekly","via":"tab"}
 {"at":"2026-12-22T05:52:01.062Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Work","tab":"minutes","label":"#-#-#(목) #:# · Local 데일리 스크럼작성자 - 유병규","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:13:58.971Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Work","tab":"minutes","label":"설정!","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-22T06:13:59.033Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"view","page":"Account","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
+{"at":"2026-12-22T06:14:00.718Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Account","tab":"","label":"비밀번호 변경","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-22T06:14:01.385Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Account","tab":"","label":"메시지","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-22T06:14:01.969Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Account","tab":"","label":"알림 내역","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-22T06:14:03.538Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Account","tab":"","label":"시작 안내","key":"","el":"a","area":"main","to":"Setup"}
