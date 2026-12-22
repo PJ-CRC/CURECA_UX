@@ -87,3 +87,4 @@
 {"at":"2026-12-22T07:46:16.555Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"tab","page":"Common_UX_Guide","tab":"data","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
 {"at":"2026-12-22T07:46:23.147Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"▸언어셋.xlsx","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-22T07:46:26.942Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"문서 수정#","key":"editBtn","el":"button","area":"doc","to":""}
+{"at":"2026-12-22T07:46:54.193Z","pc":"brex-gram-2","team":"cureca","sid":"mxy7oo8c7gi1","t":"click","page":"Common_UX_Guide","tab":"data","label":"A.고유명사_용어집","key":"","el":"tab","area":"doc","to":""}
