@@ -7,3 +7,15 @@
 {"at":"2026-12-22T06:16:06.713Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"✓# 작업자 이름","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T06:16:08.008Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"✓# Figma 로그인","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T06:16:09.889Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"# 작업할 Figma 링크","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:17:49.947Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"# Figma 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:17:50.541Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"# Claude 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:17:51.233Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"# Figma 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:18:14.132Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"매뉴얼","key":"manBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:18:20.852Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"다음 쪽","key":"manNext","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:18:21.438Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"다음 쪽","key":"manNext","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:18:22.672Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"#상단 메뉴","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:18:23.302Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"#단계 Claude 앱","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:18:23.608Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"#시작 안내 #·#단계","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:18:24.019Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"#단계 Figma 토큰","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:18:28.158Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"#단계 Claude 앱","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:18:34.572Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"#시작 안내 한눈에","key":"","el":"button","area":"dialog","to":""}
