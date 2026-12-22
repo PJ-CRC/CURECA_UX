@@ -2,8 +2,8 @@
     "id":  "brex-gram-2_R053",
     "kind":  "request",
     "team":  "cureca",
-    "status":  "진행 중",
-    "at":  "2026-12-22T14:48:30+09:00",
+    "status":  "완료",
+    "at":  "2026-12-22T14:49:31+09:00",
     "createdAt":  "2026-12-22T14:48:11+09:00",
     "by":  "하승현",
     "doneBy":  "Claude",
@@ -17,7 +17,7 @@
     "type":  "요청",
     "layout":  "",
     "text":  "이거 어떻게 다운받는데?",
-    "note":  "요청 내용(다운로드 방법 질문) 확인 중",
+    "note":  "질문 답변 — 방금 R052에서 새로 뽑은 언어셋 엑셀(`CURECA_Language_Set_v0.07_261222.xlsx`)을 받는 방법으로 보고 답합니다. Workbench 화면에는 이 파일을 받는 버튼이 없어, 아래 둘 중 편한 방법으로 받으시면 됩니다.\n\n**방법 1. 주소로 바로 받기 (가장 쉬움)**\n1. Workbench가 켜진 이 PC(BREX_GRAM_2)에서 크롬 · 엣지의 새 탭을 엽니다.\n2. 아래 주소를 복사해 주소창에 붙여 넣고 Enter를 누릅니다.\n\n`http://localhost:8765/.history/guides/language-set/export/CURECA_Language_Set_v0.07_261222.xlsx`\n\n3. 「다운로드」 폴더에 받아진 파일을 엽니다.\n\n**방법 2. 폴더에서 바로 열기**\n1. 키보드에서 `Windows 키 + E`로 파일 탐색기를 엽니다.\n2. 아래 경로를 복사해 탐색기 맨 위 주소창에 붙여 넣고 Enter를 누릅니다.\n\n`C:\\Users\\cmy\\OneDrive\\Desktop\\UX_AI_TEST_Workbench_v0.11.0_Windows\\UX_AI_TEST_Workbench\\.history\\guides\\language-set\\export`\n\n3. 끝이 `261222`인 엑셀을 바탕 화면 등에 **복사한 뒤** 복사본을 엽니다. 이 폴더는 다른 PC와 공유되니 원래 파일은 고치지 마세요.\n\n**[참고]**\n- UX 문서 › 기준데이터 「언어셋」의 [엑셀 다운로드] 버튼은 예전(v0.03) 내용이라 이 파일이 아닙니다.\n- 다른 파일을 말씀하신 것이면 파일 이름이나 화면 이름을 적어 새 요청으로 보내 주세요.\n- Figma · 문서는 고치지 않았습니다.\n\n작업 기준: basis 2026-12-22 14:48 · 작업규칙 CURECA 작업규칙 (rules) · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음",
     "shot":  "",
     "shots":  [
 
