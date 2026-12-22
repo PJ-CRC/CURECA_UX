@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R008",
+  "kind": "request",
+  "reqId": "R008",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-22T15:29:26+09:00",
+  "from": "2026-12-22T15:26:46+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "q1QkD0i2MPyGQOSFsH8Krf",
+  "fileName": "2. STAgora - Seegene Viewer (premium 기획작업)",
+  "page": "🎯 SB&DE",
+  "frame": "",
+  "nodeId": "",
+  "text": "v1.2 update : 12/18 업데이트 항목들\nRevision History 업데이트 해줘",
+  "models": {
+    "claude-opus-5-5": 27
+  },
+  "calls": 27,
+  "input": 53,
+  "cacheWrite": 107202,
+  "cacheRead": 2043174,
+  "output": 14480,
+  "total": 2164909,
+  "usd": 1.5561,
+  "status": "완료",
+  "workMin": 2.6,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 1
+}
