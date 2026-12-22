@@ -358,3 +358,5 @@
 {"at":"2026-12-22T07:53:19.372Z","pc":"brex-06","team":"stagora","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
 {"at":"2026-12-22T07:53:33.589Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Home","fromTab":"","via":"reload"}
 {"at":"2026-12-22T07:57:53.001Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Home","tab":"","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-22T07:57:53.039Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:57:55.005Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"안 함","key":"","el":"button","area":"main","to":""}
