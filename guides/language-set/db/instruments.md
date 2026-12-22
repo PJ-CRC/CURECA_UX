@@ -62,7 +62,7 @@
 | LID-INS-024 |  | 삭제 | 법인 검토 완료 | T/L | txt | RT | 실온 | Raumtemperatur | Temp. Ambiente | Temp. Ambiente | Temp. Ambiente | Temp. ambiante |  | 저장소 유형 값 | Instrument |  |
 | LID-INS-025 |  | 삭제 | 법인 검토 완료 | T/L | txt | Refrigerator | 냉장 | Kühlschrank | Frigorífico | Frigorífico | Frigorifero | Réfrigérateur | LID-COM-SCD-032 | 저장소 유형 값 | Instrument |  |
 | LID-INS-026 |  | 삭제 | 법인 검토 완료 | T/L | txt | Temp | 온도 | Temp. | Temp. | Temp. | Temp. | Temp. |  | 테이블 컬럼 값 | Instrument |  |
-| LID-INS-054 |  | 사용 | AI 번역 | T/L | txt | No data available. |  | Keine Daten verfügbar. | Sem dados disponíveis. | No hay datos disponibles. | Nessun dato disponibile. | Aucune donnée disponible. |  | 데이터 없음 안내 (목록 · 표, Common UX COMM-5-g Case 1 No Data) | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-INS-054 |  | 사용 | AI 번역 | T/L | txt | No data available. | 데이터가 없습니다. | Keine Daten verfügbar. | Sem dados disponíveis. | No hay datos disponibles. | Nessun dato disponibile. | Aucune donnée disponible. |  | 데이터 없음 안내 (목록 · 표, Common UX COMM-5-g Case 1 No Data) | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-IVT-053 | ref | 사용 | AI 번역 | T/L | txt | Waste Bin/Bottle | - | - | - | - | - | - | LID-COM-TRM-044 | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-052 |  | 삭제 | AI 번역 | T/L | txt | Waste Status | 폐기 상태 | Abfallstatus | Estado dos Resíduos | Estado de Residuo | Stato Rifiuti | État des déchets |  | 테이블 컬럼 값 | Instrument |  |
 | LID-EVT-001 | ref | 사용 | 법인 검토 완료 | T/L | txt | Event History | 이벤트 이력 | Ereignisverlauf | Histórico de Eventos | Historial de Eventos | Cronologia Eventi | Historique des événements |  | 구분 텍스트 | Instrument | TI-INS-02-T / LI-INS-02-T |
@@ -119,7 +119,7 @@
 | LID-INS-061 |  | 사용 | AI 번역 | L | txt | Door (Left) | - | - | - | - | - | - | LID-COM-TRM-229 | 디바이스 Door | Instrument | LI-INS-01-P |
 | LID-INS-062 |  | 사용 | AI 번역 | L | txt | Door (Right) | - | - | - | - | - | - | LID-COM-TRM-230 | 디바이스 Door | Instrument | LI-INS-01-P |
 | LID-INS-063 |  | 삭제 | AI 번역 | T/L | txt | Lock Status |  | Sperrstatus | Estado de Bloqueio | Estado de Bloqueo | Stato Blocco | État de verrouillage |  | Door 표 머리글 (UI 기준 머리글 없음) | Instrument | TI-INS-02-T / LI-INS-02-T |
-| LID-INS-064 |  | 사용 | AI 번역 | T/L | txt | Current Temp. |  | Aktuelle Temp. | Temp. Atual | Temp. Actual | Temp. Attuale | Temp. actuelle |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
+| LID-INS-064 |  | 사용 | AI 번역 | T/L | txt | Current Temp. | 현재 온도 | Aktuelle Temp. | Temp. Atual | Temp. Actual | Temp. Attuale | Temp. actuelle |  |  | Instrument | TI-INS-02-T / LI-INS-02-T |
 | LID-INS-065 |  | 사용 | AI 번역 | L | txt | Please close the door. |  | Bitte schließen Sie die Door. | Feche a door. | Cierre la door. | Chiudi la door. | Veuillez fermer la door. |  |  | Instrument | LI-INS-01-P |
 | LID-INS-066 |  | 사용 | AI 번역 | L | txt | The door is open. |  | Die Door ist offen. | A door está aberta. | La door está abierta. | La door è aperta. | La door est ouverte. |  |  | Instrument | LI-INS-01-P |
 | LID-INS-067 |  | 사용 | AI 번역 | L | txt | Close the door, then press Lock again. |  | Schließen Sie die Door und drücken Sie dann erneut „Sperren“. | Feche a door e prima novamente 'Bloquear'. | Cierre la door y vuelva a pulsar 'Bloquear'. | Chiudi la door e premi di nuovo 'Blocca'. | Fermez la door, puis appuyez à nouveau sur « Verrouiller ». |  |  | Instrument | LI-INS-01-P |
@@ -132,3 +132,4 @@
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 57칸 채움(그중 공통 글자로 10칸, 재사용 줄에 원래 줄 글자로 2칸) (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-11-30 | 화면설계 작업 20261130-최고관리자-instrument 5단계 언어셋 반영: 새 줄 13 · ref 줄 24 · CID 더함 · 빼기 · 표기 규칙 3줄 · 삭제 14줄 (`db/history.md` 항목 이력 2026-11-30 R014 줄) | Workbench R014 (최고관리자) |
+| 2026-12-22 | 언어셋 첨부 한국어 반영: 빈 한국어 2칸 채움 (`db/history.md` 항목 이력 2026-12-22 줄) | 언어셋 첨부 이미지, 사용자 요청 R050 (하승현) |

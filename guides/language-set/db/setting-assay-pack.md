@@ -103,8 +103,8 @@
 | LID-IVT-151 | ref | 사용 | AI 번역 | T/L | txt | {n} items | {n}개 항목 | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Assay Pack Setting | TI-STN-08 / LI-STN-08 / TI-STN-08-P |
 | LID-SPT-033 | ref | 사용 | 법인 검토 완료 | T/L | txt | PCR | - | - | - | - | - | - | LID-COM-TRM-005 | 검사 단계명 (File type 값) | Assay Pack Setting | TI-STN-08 / LI-STN-08 |
 | LID-STN-021 | ref | 사용 | 법인 검토 완료 | T | btn | Cancel | 취소 | Abbrechen | Cancelar | Cancelar | Annulla | Annuler | LID-COM-BTN-008 | Import file Popup 취소 버튼 | Assay Pack Setting | TI-STN-08-01 |
-| LID-STN-438 |  | 사용 | AI 번역 | T/L | txt | File Info |  | Dateiinformationen | Informações do ficheiro | Información del archivo | Informazioni file | Informations du fichier |  | File Details 정보 묶음 제목 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
-| LID-STN-439 |  | 사용 | AI 번역 | T/L | txt | Test Target Selectable |  | Testziel auswählbar | Alvo de Teste Selecionável | Diana de Prueba Seleccionable | Target Test selezionabile | Cible de test sélectionnable |  | PCR 파일 항목 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
+| LID-STN-438 |  | 사용 | AI 번역 | T/L | txt | File Info | 파일 정보 | Dateiinformationen | Informações do ficheiro | Información del archivo | Informazioni file | Informations du fichier |  | File Details 정보 묶음 제목 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
+| LID-STN-439 |  | 사용 | AI 번역 | T/L | txt | Test Target Selectable | 검사 Target 선택 가능 | Testziel auswählbar | Alvo de Teste Selecionável | Diana de Prueba Seleccionable | Target Test selezionabile | Cible de test sélectionnable |  | PCR 파일 항목 레이블 | Assay Pack Setting | TI-STN-08-P / LI-STN-08-P |
 | LID-STN-440 |  | 사용 | AI 번역 | T | txt | json · Multiple files | json · 여러 파일 | json · Mehrere Dateien | json · Vários ficheiros | json · Varios archivos | json · Più file | json · Plusieurs fichiers |  | Import file Popup 파일 형식 안내 | Assay Pack Setting | TI-STN-08-01 |
 | LID-STN-441 |  | 사용 | AI 번역 | T | txt | {n} MB | - | - | - | - | - | - |  | Import file Popup 파일 크기 (단위 MB 미번역) | Assay Pack Setting | TI-STN-08-01 |
 
@@ -116,3 +116,4 @@
 | 2026-11-19 | 언어셋 v0.06 반영 (`db/history.md` 항목 이력 v0.06 줄) | 언어셋 v0.06 (하승현), 사용자 요청 (서보경) |
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 14칸 채움(그중 공통 글자로 1칸) (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-11-27 | 화면설계 5단계 반영: 새 줄 4개(LID-STN-438 ~ 441), 재사용 줄 3개(LID-IVT-151 · LID-SPT-033 · LID-STN-021), CID 추가 4줄(LID-STN-006 · 361 · 363 · LID-TMG-035) (`db/history.md` 항목 이력 2026-11-27 줄) | 작업 기록 20261126-최고관리자-assay-pack, Workbench R011 (최고관리자) |
+| 2026-12-22 | 언어셋 첨부 한국어 반영: 빈 한국어 2칸 채움 (`db/history.md` 항목 이력 2026-12-22 줄) | 언어셋 첨부 이미지, 사용자 요청 R050 (하승현) |

@@ -1,0 +1,4 @@
+{"at":"2026-12-22T04:40:49.294Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy7ubny9ouw","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-22T05:20:08.799Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Home","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-22T05:20:08.861Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"view","page":"Work","tab":"schedule","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:20:09.134Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Work","tab":"schedule","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}

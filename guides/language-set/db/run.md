@@ -49,7 +49,7 @@
 | LID-STN-009 | ref | 사용 | 법인 검토 완료 | L | txt | Modified by | 수정자 | Bearbeiter | Modificado por | Modificado por | Modificato da | Modifié par |  | 테이블 컬럼 값 | Run | LI-RUN-02-01 |
 | LID-STN-010 | ref | 사용 | 법인 검토 완료 | L | txt | Modified Date/Time | 수정 일시 | Änderungsdatum/-zeit | Data/Hora de Modificação | Fecha/Hora de Modificación | Data/Ora Modifica | Date/heure de modification |  | 테이블 컬럼 값 | Run | LI-RUN-02-01 |
 | LID-STN-013 | ref | 사용 | 법인 검토 완료 | L | txt | SG protocol | SG 프로토콜 | SG Protokoll | Protocolo SG | Protocolo SG | Protocollo SG | Protocole SG |  | 씨젠 프로토콜 표시 | Run | LI-RUN-02-01 |
-| LID-RUN-065 |  | 사용 | AI 번역 | L | txt | Seegene Protocol |  | Seegene-Protokoll | Protocolo Seegene | Protocolo Seegene | Protocollo Seegene | Protocole Seegene |  | 프로토콜 표 칸 (씨젠 프로토콜, 아이콘 + 글자) | Run | LI-RUN-02-01 / LI-QUK |
+| LID-RUN-065 |  | 사용 | AI 번역 | L | txt | Seegene Protocol | Seegene 프로토콜 | Seegene-Protokoll | Protocolo Seegene | Protocolo Seegene | Protocollo Seegene | Protocole Seegene |  | 프로토콜 표 칸 (씨젠 프로토콜, 아이콘 + 글자) | Run | LI-RUN-02-01 / LI-QUK |
 | LID-STN-014 | ref | 사용 | 법인 검토 완료 | L | txt | Applied | 적용됨 | Angewendet | Aplicado | Aplicado | Applicato | Appliqué |  | 적용 여부 값 | Run | LI-RUN-02-01 |
 | LID-STN-003 | ref | 사용 | 법인 검토 완료 | L | title | Extraction Protocol | 추출 프로토콜 | Extraktionsprotokoll | Protocolo de Extração | Protocolo de Extracción | Protocollo di Estrazione | Protocole d'extraction |  | 영역 타이틀 | Run | LI-RUN-02-01 |
 | LID-RUN-028 |  | 삭제 | 법인 검토 완료 | L | txt | Stock Status |  | Lagerbestand | Estado do stock | Estado del Inventario | Stato Scorte | État du stock |  | 같은 문구 LID-EVT-017 과 합침, 아래 ref 행 | Run | LI-RUN-02 / LI-RUN-03 |
@@ -111,8 +111,8 @@
 | LID-SPT-032 | ref | 사용 | 법인 검토 완료 | L | txt | Plate Sealing | - | - | - | - | - | - | LID-COM-TRM-004 | Module 카드 제목 | Run | LI-RUN-04 |
 | LID-IVT-066 | ref | 사용 | 법인 검토 완료 | L | txt | Waste Bin | - | - | - | - | - | - | LID-COM-TRM-045 | Unit 이름 | Run | LI-RUN-04 |
 | LID-IVT-067 | ref | 사용 | 법인 검토 완료 | L | txt | Liquid Waste Bottle | - | - | - | - | - | - | LID-COM-TRM-046 | Unit 이름 | Run | LI-RUN-04 |
-| LID-RUN-063 |  | 사용 | AI 번역 | L | title | Consumable Trolley Not Detected |  | Verbrauchsmaterial-Trolley nicht erkannt | Trolley de Consumíveis Não Detetado | Trolley de Consumibles No Detectado | Trolley Materiali di Consumo Non Rilevato | Trolley de consommables non détecté |  | Popup 영역 타이틀 | Run | LI-RUN-P |
-| LID-RUN-064 |  | 사용 | AI 번역 | L | txt | The trolley is not docked or has no data. Please check and try again. |  | Der Trolley ist nicht angedockt oder enthält keine Daten. Bitte prüfen und erneut versuchen. | O trolley não está acoplado ou não tem dados. Verifique e tente novamente. | El trolley no está acoplado o no tiene datos. Compruébelo e inténtelo de nuevo. | Il trolley non è agganciato o non contiene dati. Controlla e riprova. | Le trolley n'est pas amarré ou ne contient aucune donnée. Veuillez vérifier et réessayer. |  | Popup 안내 문구 | Run | LI-RUN-P |
+| LID-RUN-063 |  | 사용 | AI 번역 | L | title | Consumable Trolley Not Detected | 소모품 Trolley 없음 | Verbrauchsmaterial-Trolley nicht erkannt | Trolley de Consumíveis Não Detetado | Trolley de Consumibles No Detectado | Trolley Materiali di Consumo Non Rilevato | Trolley de consommables non détecté |  | Popup 영역 타이틀 | Run | LI-RUN-P |
+| LID-RUN-064 |  | 사용 | AI 번역 | L | txt | The trolley is not docked or has no data. Please check and try again. | Trolley가 장착되지 않았거나 데이터가 없습니다. 확인 후 다시 시도해 주세요. | Der Trolley ist nicht angedockt oder enthält keine Daten. Bitte prüfen und erneut versuchen. | O trolley não está acoplado ou não tem dados. Verifique e tente novamente. | El trolley no está acoplado o no tiene datos. Compruébelo e inténtelo de nuevo. | Il trolley non è agganciato o non contiene dati. Controlla e riprova. | Le trolley n'est pas amarré ou ne contient aucune donnée. Veuillez vérifier et réessayer. |  | Popup 안내 문구 | Run | LI-RUN-P |
 
 ## 변경 이력
 
@@ -125,3 +125,4 @@
 | 2026-12-11 | LID-RUN-002 · 004 · 006 Type title → txt (Popup 안내 문구, 정다예 확인) | 사용자 요청 (정다예) |
 | 2026-12-11 | LID-RUN-054 · 055 · 056 범례 마침표 뺌 (상태값이라 마침표 없음, 정다예 결정) | 사용자 요청 (정다예) |
 | 2026-12-11 | LID-RUN-065 Seegene Protocol CID에 LI-QUK 더함 (Quick Start에서 재사용) | Tobe · UI 문구 대조 확정 (Quick Start), 사용자 요청 (정다예) |
+| 2026-12-22 | 언어셋 첨부 한국어 반영: 빈 한국어 3칸 채움 (`db/history.md` 항목 이력 2026-12-22 줄) | 언어셋 첨부 이미지, 사용자 요청 R050 (하승현) |
