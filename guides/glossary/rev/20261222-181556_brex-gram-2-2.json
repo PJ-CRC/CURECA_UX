@@ -1,0 +1,13 @@
+{
+  "rev": "20261222-181556_brex-gram-2-2",
+  "by": "Claude",
+  "reqBy": "하승현",
+  "at": "2026-12-22T18:15:56+09:00",
+  "note": "팝업 문구 이력: J989 추가 27줄 · 삭제 4줄 이력",
+  "base": "popup-language-history.md",
+  "pc": "BREX_GRAM_2",
+  "req": "팝업 문구 (Alert · Confirm · Toast) · popup-language.md: 위 3개 링크 열어서 확인하고 추가 및 수정된 항목 반영해줘. 링크 확인 안되면 말해주고 (MS_Alert · MS_Confirm · MS_Toast Figma 링크)",
+  "jobId": "J989",
+  "file": "../alert/popup-language-history.md",
+  "orig": true
+}
