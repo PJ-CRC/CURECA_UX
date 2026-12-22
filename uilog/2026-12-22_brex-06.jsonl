@@ -92,3 +92,5 @@
 {"at":"2026-12-22T05:31:54.940Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Usage_Stats","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-22T05:32:03.000Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Usage_Stats","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-22T05:32:03.047Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Figma_Workbench","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:32:17.813Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-22T05:32:18.418Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
