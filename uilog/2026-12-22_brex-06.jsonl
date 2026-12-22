@@ -230,3 +230,21 @@
 {"at":"2026-12-22T06:59:31.384Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Common_UX_Guide","fromTab":"data","via":"nav"}
 {"at":"2026-12-22T07:05:25.794Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-22T07:05:27.045Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:05:37.696Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Home","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
+{"at":"2026-12-22T07:05:37.739Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Projects","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:05:38.521Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Projects","tab":"","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-22T07:05:38.574Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Projects","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:05:52.929Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-22T07:05:52.999Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Work","tab":"schedule","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:05:55.759Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Work","tab":"schedule","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-22T07:05:55.885Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Work","fromTab":"schedule","via":"nav"}
+{"at":"2026-12-22T07:06:21.020Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Home","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
+{"at":"2026-12-22T07:06:21.092Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Projects","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:06:22.293Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Projects","tab":"","label":"프로토타입","key":"","el":"a","area":"nav","to":"Prototypes"}
+{"at":"2026-12-22T07:06:27.118Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Prototypes","tab":"","from":"Projects","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:06:33.334Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Prototypes","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-22T07:06:33.728Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Home","tab":"","from":"Prototypes","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:06:36.704Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Home","tab":"","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-22T07:06:36.776Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:06:46.977Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-22T07:07:00.262Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
