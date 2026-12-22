@@ -1,0 +1,29 @@
+{
+    "id":  "brex-gram-2_R054",
+    "kind":  "request",
+    "reqId":  "R054",
+    "reqType":  "요청",
+    "team":  "cureca",
+    "at":  "2026-12-22T15:05:54+09:00",
+    "from":  "2026-12-22T15:03:20+09:00",
+    "by":  "하승현",
+    "doneBy":  "Claude",
+    "pc":  "BREX_GRAM_2",
+    "fileKey":  "etCQFF3CTf1EA6C79d4BBf",
+    "fileName":  "UX AI 작업방",
+    "page":  "Protocol Setting_tobe(완료) - 대조완료",
+    "frame":  "",
+    "nodeId":  "",
+    "text":  "언어셋 DB 최신본 \u0027.xlsx\u0027에 반영해줘.",
+    "models":  {
+                   "claude-opus-5-6":  10,
+                   "claude-opus-5-5":  16
+               },
+    "calls":  26,
+    "input":  52,
+    "cacheWrite":  148174,
+    "cacheRead":  2066110,
+    "output":  21145,
+    "total":  2235481,
+    "usd":  2.0217
+}
