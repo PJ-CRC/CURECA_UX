@@ -86,3 +86,8 @@
 {"at":"2026-12-22T06:01:15.722Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"tab","page":"Common_UX_Guide","tab":"spec","from":"Common_UX_Guide","fromTab":"data","via":"tab"}
 {"at":"2026-12-22T06:01:16.734Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Common_UX_Guide","tab":"spec","label":"적용","key":"apply-spec","el":"button","area":"main","to":""}
 {"at":"2026-12-22T06:01:18.045Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Common_UX_Guide","tab":"spec","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:03:57.940Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Common_UX_Guide","tab":"spec","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-22T06:03:58.043Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Home","tab":"","from":"Common_UX_Guide","fromTab":"spec","via":"nav"}
+{"at":"2026-12-22T06:04:00.100Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-22T06:04:00.200Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:04:05.028Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Figma_Workbench","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
