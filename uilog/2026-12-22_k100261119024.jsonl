@@ -26,3 +26,4 @@
 {"at":"2026-12-22T04:05:33.657Z","pc":"k100261119024","team":"stagora","sid":"mxy6kq98t1i1","t":"click","page":"Work","tab":"minutes","label":"＋ 새 회의록","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T05:20:12.309Z","pc":"k100261119024","team":"stagora","sid":"mxy98yz9xmwf","t":"click","page":"Work","tab":"minutes","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
 {"at":"2026-12-22T05:20:32.895Z","pc":"k100261119024","team":"stagora","sid":"mxy98yz9xmwf","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Work","fromTab":"minutes","via":"direct"}
+{"at":"2026-12-22T05:46:47.714Z","pc":"k100261119024","team":"stagora","sid":"mxy98yz9xmwf","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
