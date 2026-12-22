@@ -1,0 +1,13 @@
+{
+  "rev": "20261222-175238_brex-gram-2",
+  "by": "Claude",
+  "reqBy": "하승현",
+  "at": "2026-12-22T17:52:38+09:00",
+  "note": "목록: 한국어(J)열 노란 배경 55칸 삭제 - 서식(sheet07.styles.json)만 바꾸고 표 내용은 그대로",
+  "base": "20261222-171821_brex-gram-2",
+  "pc": "BREX_GRAM_2",
+  "req": "언어셋.xlsx › 목록: A열에서 추가, 삭제, 변경에 대한 상태값 가지고 있으니, 노란 bg 삭제해.",
+  "jobId": "J988",
+  "file": "language-set/sheet07.csv",
+  "orig": true
+}
