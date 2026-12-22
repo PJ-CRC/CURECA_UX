@@ -1,0 +1,35 @@
+{
+    "id":  "brex-gram-2_R056",
+    "kind":  "request",
+    "team":  "cureca",
+    "status":  "대기",
+    "at":  "2026-12-22T15:47:56+09:00",
+    "createdAt":  "2026-12-22T15:47:56+09:00",
+    "by":  "하승현",
+    "doneBy":  "하승현",
+    "pc":  "BREX_GRAM_2",
+    "reqId":  "R056",
+    "fileKey":  "etCQFF3CTf1EA6C79d4BBf",
+    "fileName":  "UX AI 작업방",
+    "page":  "Protocol Setting_tobe(완료) - 대조완료",
+    "frame":  "",
+    "nodeId":  "",
+    "type":  "요청",
+    "layout":  "",
+    "text":  "언어셋.xlsx 업데이트 시, 규칙 수정 건으로 아래 내용을 따른다.\n1. \u0027Language ID\u0027 열을 B열로 옮기고 기존 열을 우측으로 한 칸 씩 옮긴다.\n2.  \u0027비고\u0027 열을 \u0027번역 여부\u0027 열과 \u0027English\u0027 열 사이로 옮긴다.\n3. Language ID 체계에서 \u0027LID\u0027를 제외한다. → ex) LID-COM-TRM-001 \u003e COM-TRM-001\n4. A열 상태에서 몇 월, 며칠에 추가, 삭제, 변경 되었는지 기재한다. \n- 상태 값에 따라 고유 색상을 넣는다. (추가 - 초록 / 변경 - 주황 / 삭제 - 빨강)\n5. 셀 너비 값을 초과하는 건 자동 줄바꿈처리한다.\n6. Row의 최소 높이값은 25로 설정한다.\n7. A1 row 색상을 Row 1에 공통 적용한다. \u0026 A2, A3의 색상을 Row 2, 3에 공통 적용한다. \u0026 A4 색상을 Row 4에 공통 적용한다.\n8. English ~ French 열은 텍스트가 있는 경우 왼쪽 정렬, 하이픈(-)인 경우 중앙 정렬한다.\n9. A~ D시트에 우선 적용한다.",
+    "note":  "",
+    "shot":  "",
+    "shots":  [
+
+              ],
+    "images":  [
+
+               ],
+    "frames":  [
+
+               ],
+    "ask":  null,
+    "replies":  [
+
+                ]
+}
