@@ -131,3 +131,7 @@
 {"at":"2026-12-22T05:53:58.332Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Agents","fromTab":"","via":"nav"}
 {"at":"2026-12-22T06:00:18.776Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 화면 설계 - 공통","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-22T06:00:19.961Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 화면 설계 - 공통","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-22T06:00:26.209Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-22T06:00:20.825Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 화면 설계 - 공통","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-22T06:00:22.078Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 화면 설계 - 공통","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-22T06:00:26.314Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
