@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J259",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-22T18:07:47+09:00",
+  "from": "2026-12-22T18:07:23+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "회의록 요약: 검사실 주간 미팅 & Local 데일리 스크럼 (J259)",
+  "models": {
+    "claude-opus-5-5": 4
+  },
+  "calls": 4,
+  "input": 8,
+  "cacheWrite": 46470,
+  "cacheRead": 115790,
+  "output": 2912,
+  "total": 165180,
+  "usd": 0.4532,
+  "status": "완료",
+  "workMin": 0.3
+}
