@@ -31,9 +31,9 @@ if ($Publish) {
   $cur = ([IO.File]::ReadAllText((Join-Path $Src 'VERSION'))).Trim()
   if ($cur -ne $Version) { throw "VERSION($cur)이 배포 버전($Version)과 다릅니다. VERSION을 $Version 으로 고쳐 커밋 · 푸시한 뒤 배포하세요." }
   $br = G -C $Src rev-parse --abbrev-ref HEAD
-  G -C $Src fetch -q origin $br | Out-Null
+  G -C $Src fetch -q origin "refs/heads/${br}:refs/remotes/origin/$br" | Out-Null
   if ($code) { throw "원격의 $br 브랜치를 확인하지 못했습니다. 먼저 푸시하세요." }
-  $ahead = G -C $Src rev-list --count "origin/$br..HEAD"
+  $ahead = G -C $Src rev-list --count "refs/remotes/origin/$br..HEAD"
   if ($ahead -ne '0') { throw "$br 에 푸시하지 않은 커밋이 $ahead 개 있습니다. 먼저 푸시한 뒤 배포하세요." }
   Write-Host "  $br $(G -C $Src rev-parse --short HEAD) (원격과 같음)으로 배포합니다."
   $ErrorActionPreference = 'Stop'
@@ -70,6 +70,8 @@ $macLaunch = $Utf8.GetBytes("{`n  `"version`": `"0.0.1`",`n  `"configurations`":
 $demoRep = @()
 if ($Demo) {
   foreach ($x in 'workbench\git_remote.txt', 'docs\Workbench_Setup_Other_PC.md') { [void]$list.Remove($x) }
+  # 매뉴얼 · 소개 그림은 실제 화면이라 직원 이름 · 메일 · 고객 화면 · Figma 주소가 보인다 - 그림은 글자를 바꿀 수 없으니 뺀다(2026-12-22 보안 점검 5번 F46)
+  [void]$list.RemoveAll([Predicate[string]] { param($p) $p -match '^docs[\\/](manual|introduction)[\\/].*\.(png|jpe?g|gif|webp|pdf)$' })
   $now = (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss') + '+09:00'
   # 최고관리자 계정: 서버와 같은 PBKDF2-SHA256(100000회, 32바이트, base64) - 원문은 넣지 않는다
   $salt = New-Object byte[] 16; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($salt)
@@ -91,7 +93,9 @@ if ($Demo) {
   if (Test-Path $seed) { Get-ChildItem -LiteralPath $seed -Recurse -File -Force | ForEach-Object { $override[$_.FullName.Substring($seed.Length + 1)] = [IO.File]::ReadAllBytes($_.FullName) } }
   foreach ($k in @($override.Keys)) { if (-not $list.Contains($k)) { $list.Add($k) } }
   # 글자 바꾸기(순서대로): 회사 저장소 · 팀 · 사람 이름, PC별 설정 폴더 이름
-  $demoRep = @(@('PJ-CRC/CURECA_UX', 'example-org/DEMO_UX'), @('PJ-CRC', 'example-org'), @('sh94-hub', 'example-user'), @('CURECA', 'DEMO'), @('STAgora', 'SAMPLE'), @('서보경', '작업자'), @('UX_AI_TEST_Workbench', 'UX_AI_TEST_Workbench_Demo'),
+  $demoRep = @(@('PJ-CRC/CURECA_UX', 'example-org/DEMO_UX'), @('PJ-CRC', 'example-org'), @('sh94-hub', 'example-user'), @('CURECA', 'DEMO'), @('STAgora', 'SAMPLE'), @('서보경', '작업자'), @('정다예', '작업자'), @('이상헌', '작업자'), @('김목화', '작업자'), @('씨젠', '고객사'),
+    @('1S5tPFtNn77FLcaVBvWFO-Z48St2NxovfOoldWf6jO1w', 'SHEET_ID'),   # 회사 일정 시트 ID · 직원 · 고객사 이름(2026-12-22 보안 점검 5번 F47)
+    @('UX_AI_TEST_Workbench', 'UX_AI_TEST_Workbench_Demo'),
     # 포트 8766 · 플러그인 이름(2026-12-01): 같은 PC에서 실제 Workbench(8765)와 동시에 켜도 서로 끄거나 엉키지 않게(Figma AI Run 체험판.bat)
     @('8765', '8766'), @('"name": "Common UX Sync"', '"name": "Common UX Sync (체험판)"'), @('common-ux-color-sync-local', 'common-ux-color-sync-local-demo'))
 }
@@ -128,8 +132,14 @@ if ($Publish) {
   if (-not (Test-Path (Join-Path $R '.git'))) { New-Item -ItemType Directory -Force $R | Out-Null; G -C $R init -q | Out-Null; G -C $R remote add origin $url | Out-Null }
   else { G -C $R remote set-url origin $url | Out-Null }
   G -C $R config core.autocrlf false | Out-Null; G -C $R config core.filemode false | Out-Null
-  $ls = G -C $R ls-remote --exit-code --heads origin release
-  if ($code -eq 0) { G -C $R fetch -q origin release | Out-Null; G -C $R checkout -q -f -B release FETCH_HEAD | Out-Null; if ($code) { throw '원격 release를 받지 못했습니다.' } }
+  # 이름을 다 적는다(refs/heads/release): 같은 이름의 태그가 있으면 짧은 이름은 태그를 먼저 받는다(2026-12-22 보안 점검 5번 F55)
+  $ls = G -C $R ls-remote --exit-code origin refs/heads/release
+  if ($code -eq 0) {
+    $rsha = ($ls -split '\s+')[0]
+    G -C $R fetch -q --no-tags origin refs/heads/release | Out-Null
+    if ($code -or (G -C $R rev-parse --verify FETCH_HEAD) -ne $rsha) { throw '원격 release를 받지 못했습니다(받은 커밋이 원격과 다름).' }
+    G -C $R checkout -q -f -B release $rsha | Out-Null; if ($code) { throw '원격 release를 받지 못했습니다.' }
+  }
   elseif ($code -eq 2) { G -C $R update-ref -d refs/heads/release | Out-Null; G -C $R symbolic-ref HEAD refs/heads/release | Out-Null }   # 이력 없이 새 release
   else { throw "저장소에 연결하지 못했습니다: $ls" }
   $tags = G -C $R ls-remote --tags origin "refs/tags/v$Version"
@@ -149,7 +159,7 @@ if ($Publish) {
   $o = G -c "user.name=$nm" -c "user.email=$em" -C $R commit -q -m "v$Version"
   if ($code) { throw "커밋 실패: $o" }
   G -C $R tag -f "v$Version" | Out-Null   # 같은 버전을 다른 저장소에도 올릴 때 이번 커밋을 가리키게
-  $o = G -C $R push -q origin release "refs/tags/v$Version"
+  $o = G -C $R push -q origin refs/heads/release:refs/heads/release "refs/tags/v$Version"
   if ($code) { throw "올리기 실패: $o" }
   $sha = G -C $R rev-parse HEAD
   $ErrorActionPreference = 'Stop'

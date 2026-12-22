@@ -37,6 +37,15 @@
   - Host 머리글이 `localhost` · `127.0.0.1` · `[::1]`이 아니면 403(2026-12-08, DNS rebinding 막기). 정적 경로의 `.` 칸은 검사 전에 없앤다.
   - **플러그인 연결 키**(2026-12-17 보안 점검 F4): Origin `null` 요청은 `X-WB-Key`가 이 PC의 키 목록(설정 폴더 `plugin_keys.json`, 최근 20개)에 있어야 받는다(없으면 401 `{pair:true}`, OPTIONS는 키 없이). 연결은 PC마다 한 번: 플러그인 원이 파랑 「연결」 → 누르면 8자 코드를 `POST /api/plugin/pair`에 올리고 기본 브라우저로 `PluginPair.html?code=…`를 연다 → 사람이 코드를 확인하고 [허용](`POST /api/plugin/pair/approve`, 이 서버 화면 · Figma Workbench 쓰기 권한) → 플러그인이 `GET /api/plugin/pair?code=`로 키를 받아 Figma `clientStorage`(`wbKey`)에 둔다. 코드는 서버 메모리에 10분.
   - **프로토타입은 샌드박스로**(2026-12-17 보안 점검 F5): `prototypes/` · `.history/prototypes/`의 HTML · SVG도 `Content-Security-Policy: sandbox`로 내보낸다(파일 주소를 바로 열면 스크립트가 돌지 않음). 보기는 `Prototype.html` · 새 창 `ProtoView.html`이 `protoframe.js`로 index.html을 읽어 `sandbox="allow-scripts"` iframe(srcdoc, `<base>`는 그 폴더)에 넣고, 프로토타입의 `fetch`는 부모가 그 프로토타입 폴더 안 파일만 대신 읽어 준다. `localStorage`는 메모리 저장소로 바뀐다. 화면 이동 알림(postMessage)은 그대로. 예전(2026-12-08)에는 다른 호스트(`127.0.0.1`)로 열어 쓰기만 막혔고 API 읽기는 열려 있었다.
+  - **깃으로 받은 것은 다른 PC가 쓴 것으로 다룬다**(2026-12-22 보안 점검 5번). 새 코드도 아래를 지킨다.
+    - git은 `sync.js`의 `git()` · `gitBin()` · `gitEnv()`로만 부른다(절대 경로로 실행, 심볼릭 링크 · 훅 · LFS 끔 - `SAFE`). `history_sync.ps1` · `.sh`에도 같은 값(`GIT_CONFIG_PARAMETERS`)이 있으니 함께 고친다. 브랜치는 `refs/heads/…`로 다 적는다(같은 이름의 태그를 먼저 받지 않게). 업데이트는 받은 커밋이 `ls-remote`로 본 것과 같을 때만 바꾼다.
+    - `.history` 파일을 읽어 옮기거나 덧붙일 때는 `core.plainIn`(링크 아님 · .history 안), 폴더는 `core.inHist`로 확인한다. 받은 객체를 통째로 다시 쓰지 않고 아는 칸만 옮긴다.
+    - `.history`에서 웹으로 바로 내보내는 폴더는 `guides` · `minutes` · `prototypes` · `attach` · `shots`(팀 폴더 포함)뿐이다. 그 밖은 API로만 준다.
+    - 시트 웹 앱 주소(`core.okWebapp`) · 허브 주소는 저장할 때뿐 아니라 읽을 때도 모양을 본다. Claude Code 경로는 `core.okClaudePath`(내 폴더 · 프로그램 폴더의 claude)만 받는다.
+    - 변경 이력에서 되살린 요청(`restored`)은 다른 PC의 답만으로 시작하지 않고 「보류」로 둔다 - 이 PC에서 [다시 진행]을 눌러야 한다.
+    - 작업 내역 초기화 신호는 앞날 시각이면 따르지 않고, 비우기 전에 요청 · 작업 목록 · 첨부 원본을 `workbench/.reset_backup/{시각}/`에 남긴다(최근 3번). `POST /api/reset`은 화면에서만.
+    - 실행 스크립트는 서버에 이번 실행만의 값(`UXAI_LAUNCH`)을 넘기고, 서버가 포트를 잡은 뒤 PC별 폴더 `server_ready.txt`에 적은 값이 같을 때만 브라우저를 연다. 예비 서버(ps1 · pl)는 Figma 플러그인(Origin `null`)을 받지 않는다.
+    - 시험용 서버는 `WB_NO_SHORTCUT=1`로 띄운다(바탕 화면 바로가기를 시험용 폴더로 바꾸지 않게).
   - 권한 표(`API_WRITE`)에 없는 쓰기도 안에서 확인한다: 작업 기록 추가(`/api/history` add, history · workbench 쓰기), 작업 집기(`take`) · 감시 순서 고르기(`/api/agent/hold`) · 서버 끄기(`/api/shutdown`)는 쓰기 권한이 하나라도 있어야, 이미 정한 작업 링크 바꾸기(`/api/setup` figmaUrl)는 workbench 쓰기. 계정 저장은 연 때의 `updatedAt`(`base`)이 다르면 거절.
   - 팀 안전장치: `?team=` 없이 `jobId`를 담은 문서 저장(`/api/guides save`)은 그 작업의 팀 문서로, 이미 있는 회의록 id의 저장 · 지우기는 그 회의록이 있는 팀으로 서버가 맞춘다.
 

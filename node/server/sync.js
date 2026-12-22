@@ -28,8 +28,15 @@ const VIEW = /^((?:teams\/[a-z][a-z0-9-]{1,31}\/)?guides\/discussions)\/list\.md
 const HUMAN = /^(?:teams\/([a-z][a-z0-9-]{1,31})\/)?(guides|minutes)\/(.+)$/;
 class Done extends Error {}
 
+/* 깃으로 받은 내용은 다른 PC가 쓴 것이다(2026-12-22 보안 점검 5번). 모든 git 호출에 아래 설정을 환경 변수로 붙이고(gitEnv), .history 저장소 설정에도 적어 둔다(harden)
+   - core.symlinks=false: 올라온 심볼릭 링크를 실제 링크로 만들지 않는다(맥에서 링크를 따라 프로그램 파일을 덮어쓰거나 토큰 파일을 읽어 올릴 수 있었다)
+   - core.hooksPath · core.fsmonitor: 저장소 안에 놓인 훅 · 프로그램을 실행하지 않는다
+   - filter.lfs.*: history는 LFS를 쓰지 않는다. 받은 .lfsconfig가 정한 주소로 요청이 나가지 않게 끈다 */
+const SAFE = [['core.symlinks', 'false'], ['core.hooksPath', '/dev/null'], ['core.fsmonitor', 'false'],
+  ['filter.lfs.smudge', ''], ['filter.lfs.clean', ''], ['filter.lfs.process', ''], ['filter.lfs.required', 'false']];
 function gitEnv() {
-  const env = Object.assign({}, process.env, { GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'Never' });
+  const env = Object.assign({}, process.env, { GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'Never',
+    GIT_CONFIG_PARAMETERS: [process.env.GIT_CONFIG_PARAMETERS || ''].concat(SAFE.map(([k, v]) => `'${k}=${v}'`)).join(' ').trim() });   // git -c와 같은 값(옛 git도 읽는다)
   if (process.platform === 'win32') {
     const add = [path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Git', 'cmd'), path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Git', 'cmd')].filter((d) => core.exists(path.join(d, 'git.exe')));
     if (add.length) env.PATH = add.join(';') + ';' + (env.PATH || env.Path || '');
@@ -37,12 +44,27 @@ function gitEnv() {
   return env;
 }
 let ENV = null;
+/* git 실행 파일의 절대 경로: 이름만으로 띄우면 윈도우가 작업 폴더(.history)를 PATH보다 먼저 찾아, history 브랜치에 올라온 git.exe가 실행될 수 있었다(보안 점검 5번 F9).
+   PATH의 절대 경로 폴더에서 찾는다. 아직 없으면(나중에 설치) 다음에 다시 찾는다 */
+let BIN = '';
+function gitBin() {
+  if (process.platform !== 'win32') return 'git';
+  if (BIN && core.exists(BIN)) return BIN;
+  ENV = gitEnv(); BIN = '';
+  for (const d of String(ENV.PATH || ENV.Path || '').split(';').map((x) => x.trim().replace(/^"|"$/g, ''))) {
+    if (!/^[A-Za-z]:[\\/]/.test(d)) continue;
+    const r = path.relative(C.histDir, d); if (!r || (!r.startsWith('..') && !path.isAbsolute(r))) continue;
+    const f = path.join(d, 'git.exe'); if (core.exists(f)) return (BIN = f);
+  }
+  return '';
+}
 // git 실행: {code, out(표준 + 오류, 앞뒤 공백 뺌)}. 기본 2분에서 끊는다
 function git(args, o) {
   o = o || {};
   return new Promise((res) => {
     let out = '', done = false;
-    let p; try { p = spawn('git', args, { cwd: o.cwd || H(), env: ENV || (ENV = gitEnv()), windowsHide: true }); } catch (e) { return res({ code: -1, out: e.message }); }
+    const bin = gitBin(); if (!bin) return res({ code: -1, out: 'git이 설치돼 있지 않습니다.' });
+    let p; try { p = spawn(bin, args, { cwd: o.cwd || H(), env: ENV || (ENV = gitEnv()), windowsHide: true }); } catch (e) { return res({ code: -1, out: e.message }); }
     const t = setTimeout(() => { if (!done) { try { p.kill(); } catch (e) {} } }, o.timeout || 120000);
     p.stdout.on('data', (d) => { out += d.toString('utf8'); }); p.stderr.on('data', (d) => { out += d.toString('utf8'); });
     p.on('error', (e) => { if (done) return; done = true; clearTimeout(t); res({ code: -1, out: e.message }); });
@@ -52,7 +74,8 @@ function git(args, o) {
 const last = (s) => { const l = String(s || '').split('\n').map((x) => x.trim()).filter(Boolean); return l.length ? l[l.length - 1] : ''; };
 function hasGit() {
   if (C.isMac) { try { if (String(spawnSync('/usr/bin/xcode-select', ['-p'], { encoding: 'utf8' }).stdout || '').trim()) return true; } catch (e) {} try { return spawnSync('which', ['brew']).status === 0; } catch (e) { return false; } }
-  try { return spawnSync('git', ['--version'], { env: ENV || (ENV = gitEnv()), windowsHide: true }).status === 0; } catch (e) { return false; }
+  const bin = gitBin(); if (!bin) return false;
+  try { return spawnSync(bin, ['--version'], { env: ENV || (ENV = gitEnv()), windowsHide: true }).status === 0; } catch (e) { return false; }
 }
 
 function loadSt() {
@@ -79,6 +102,20 @@ function who() {
   });
 }
 const slug = () => String(C.pcName).replace(/\.local$/i, '').toLowerCase().replace(/[^a-z0-9-]/g, '-');
+/* .history 저장소에 안전 설정을 적어 두고(Claude · 사람이 그 폴더에서 git을 바로 써도 같게), 예전에 실제 링크로 풀린 것이 있으면 글 파일로 되돌린다. 서버를 켠 뒤 한 번 */
+let hardened = false;
+async function harden() {
+  if (hardened) return;
+  for (const [k, v] of SAFE) { if ((await git(['config', '--local', k, v])).code) return; }
+  const ls = await git(['-c', 'core.quotePath=false', 'ls-files', '-s', '-z']); if (ls.code) return;
+  for (const l of ls.out.split('\0')) {
+    const m = /^120000 \S+ \d\t([\s\S]+)$/.exec(l); if (!m) continue;
+    const f = path.join(H(), ...m[1].split('/')); let lk = false; try { lk = fs.lstatSync(f).isSymbolicLink(); } catch (e) {}
+    if (!lk) continue;
+    try { fs.unlinkSync(f); await git(['checkout', '--', m[1]]); log('깃 동기화: 공유된 심볼릭 링크를 풀었습니다: ' + m[1]); } catch (e) { return; }
+  }
+  hardened = true;
+}
 function stamp() { return core.now().slice(0, 19).replace(/[-:]/g, '').replace('T', '-'); }
 
 // 받아 합치기(2026-11-27): pull --rebase 대신 fetch + merge. rebase는 도중에 작업 폴더의 파일을 잠깐 예전 모양으로 바꾸고,
@@ -86,7 +123,7 @@ function stamp() { return core.now().slice(0, 19).replace(/[-:]/g, '').replace('
 //  merge는 받은 쪽이 바꾼 파일만 건드리고, 이 PC에서 고치는 중인 파일과 겹치면 아무것도 바꾸지 않고 멈춘다 → 다음 차례에 그 파일을 먼저 커밋하고 다시 받는다.
 //  충돌(두 PC가 같은 파일의 줄을 고침)은 파일 통째로 나중에 저장한 쪽 것, 진 쪽 파일은 conflicts/kept에
 async function pullMerge(id) {
-  let r = await git(['fetch', '-q', 'origin', 'history']); if (r.code) done(false, '받기(fetch) 실패: ' + last(r.out));
+  let r = await git(['fetch', '-q', 'origin', 'refs/heads/history']); if (r.code) done(false, '받기(fetch) 실패: ' + last(r.out));
   const lt = parseInt((await git(['log', '-1', '--format=%ct', 'HEAD'])).out, 10) || 0, rt = parseInt((await git(['log', '-1', '--format=%ct', 'FETCH_HEAD'])).out, 10) || 0;
   const mine = lt >= rt, win = mine ? 2 : 3, lose = 5 - win, whoWin = mine ? '이 PC' : '다른 PC';   // merge에서 2 = 이 PC, 3 = 받은 쪽
   r = await git(id.concat(['-c', 'merge.renames=false', 'merge', '-q', '-X', 'no-renames', '-m', `history: 받아 합침 ${C.pcName} ${core.now().slice(0, 16).replace('T', ' ')}`, 'FETCH_HEAD']));
@@ -103,7 +140,7 @@ async function pullMerge(id) {
     const t = gen ? { code: 1 } : await git(['checkout-index', '--stage=' + lose, '--temp', '--', f]);
     if (!t.code && t.out) {
       const tmp = path.join(H(), t.out.split('\t')[0]), dst = path.join(H(), 'conflicts', 'kept', tag, ...f.split('/'));
-      try { fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.renameSync(tmp, dst); kept = `, 진 쪽: conflicts/kept/${tag}/${f}`; } catch (e) { try { fs.rmSync(tmp, { force: true }); } catch (x) {} }
+      try { if (!core.inHist(dst)) throw new Error('링크'); fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.renameSync(tmp, dst); kept = `, 진 쪽: conflicts/kept/${tag}/${f}`; } catch (e) { try { fs.rmSync(tmp, { force: true }); } catch (x) {} }
     }
     let how;
     if ((await git(['cat-file', '-e', `:${win}:${f}`])).code) { await git(['rm', '-q', '-f', '--', f]); how = '지움'; }
@@ -117,7 +154,7 @@ async function pullMerge(id) {
   if (lines.length) {
     try {
       const lf = path.join(H(), 'conflicts', slug() + '.log'); fs.mkdirSync(path.dirname(lf), { recursive: true });
-      fs.appendFileSync(lf, `[${core.now()}] 충돌 → 나중에 저장한 ${whoWin} 내용으로 맞춤(파일 ${lines.length}개)\n${lines.join('\n')}\n`, 'utf8');
+      if (core.plainIn(lf)) fs.appendFileSync(lf, `[${core.now()}] 충돌 → 나중에 저장한 ${whoWin} 내용으로 맞춤(파일 ${lines.length}개)\n${lines.join('\n')}\n`, 'utf8');
       core.syncWant();   // 기록 · 진 쪽 파일을 바로 올리게
     } catch (e) {}
   }
@@ -152,6 +189,7 @@ async function syncOnce() {
   if (!url) done(false, '공유할 깃 저장소 주소가 없어 이 PC에만 저장합니다. (workbench/git_remote.txt)', true);
   if (!core.exists(path.join(H(), '.git'))) { await git(['init', '-q']); await git(['remote', 'add', 'origin', url]); await git(['symbolic-ref', 'HEAD', 'refs/heads/history']); }
   else if ((await git(['remote', 'get-url', 'origin'])).out.trim() !== url) await git(['remote', 'set-url', 'origin', url]);
+  await harden();
   // 지난 합치기가 도중에 멈췄으면(merge 뒤 충돌 맞춤 전에 서버가 꺼짐 - 업데이트 다시 띄우기 · 종료) 먼저 되돌린다(2026-12-08 점검):
   //  그대로 두면 아래 add -A · commit이 충돌 표시(<<<<<<<)가 든 파일을 올려 모든 PC의 teams.json · 계정 파일이 깨질 수 있었다
   // git 자체 잠금(index.lock)이 10분 넘게 남았으면 끊긴 git이 남긴 것 - 지운다(그대로면 add가 조용히 실패하고 계속 「실패」였다)
@@ -170,7 +208,7 @@ async function syncOnce() {
   }
   let hasHead = (await git(['rev-parse', '-q', '--verify', 'HEAD'])).code === 0;
   if (remote === 0) {
-    const f = await git(['fetch', '-q', 'origin', 'history']); if (f.code) done(false, '받기(fetch) 실패: ' + last(f.out));
+    const f = await git(['fetch', '-q', 'origin', 'refs/heads/history']); if (f.code) done(false, '받기(fetch) 실패: ' + last(f.out));
     if (!hasHead) { const c = await git(['checkout', '-q', '-f', '-B', 'history', 'FETCH_HEAD']); if (c.code) done(false, '받기 실패: ' + last(c.out)); hasHead = true; }
   }
   const id = await who();
@@ -184,7 +222,7 @@ async function syncOnce() {
   // 받고(pull) 올린다(push). 그 사이 다른 PC가 먼저 올려 거절되면 바로 다시(최대 3번)
   for (let tr = 1; ; tr++) {
     if (remote === 0) await pullMerge(id);
-    const ps = await git(['push', '-q', '-u', 'origin', 'history']);
+    const ps = await git(['push', '-q', '-u', 'origin', 'refs/heads/history:refs/heads/history']);
     if (!ps.code) break;
     if (tr < 3 && /rejected|fetch first|non-fast-forward|failed to push some refs/i.test(ps.out)) { remote = 0; await new Promise((r) => setTimeout(r, 300 * tr)); continue; }
     done(false, '올리기(push) 실패: ' + last(ps.out));
@@ -237,4 +275,4 @@ function waitIdle(ms) {
   const until = Date.now() + (ms || 30000);
   return new Promise((res) => { const t = () => (!busy || Date.now() > until ? res(!busy) : setTimeout(t, 200)); t(); });
 }
-module.exports = { start, runSync, waitIdle, git, gitEnv: () => ENV || (ENV = gitEnv()) };
+module.exports = { start, runSync, waitIdle, git, gitBin, gitEnv: () => ENV || (ENV = gitEnv()) };

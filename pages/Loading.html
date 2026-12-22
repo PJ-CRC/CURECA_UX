@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<link rel="icon" type="image/png" href="favicon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BREX AI Run 준비 중</title>
@@ -70,8 +71,9 @@ h1{margin:0;font-size:18px;font-weight:800}
     };
     document.head.appendChild(s);
   }
-  // 서버가 응답하면 넘어간다(no-cors: 응답 내용은 못 보지만 닿으면 성공)
+  // 실행 스크립트가 「열기」까지 왔을 때만 넘어간다(2026-12-22 보안 점검 5번 F52): 닿기만 하면 넘어가면, 8765를 먼저 잡은 다른 프로그램의 화면이 열릴 수 있었다
   function ping(){
+    if (lastStep !== 'open') return;
     fetch('http://localhost:' + PORT + '/VERSION?' + Date.now(), { mode: 'no-cors', cache: 'no-store' }).then(function(){
       if (done) return; done = true; show('open'); location.replace('http://localhost:' + PORT + '/start');
     }).catch(function(){});

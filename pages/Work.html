@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<link rel="icon" type="image/png" href="favicon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>일정/작업</title>
@@ -2316,7 +2317,7 @@ dialog::backdrop{background:var(--scrim)}
         '<div class="mrow"><label>일시<input type="datetime-local" id="mDate" required value="' + esc(String(e.date || '').replace(' ', 'T')) + '"></label>' +
         '<label>유형<select id="mType">' + ['내부', '고객'].map(function(x){ return '<option' + ((e.mtype || '내부') === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label>' +
         '<label class="grow">제목<input type="text" id="mTitle" required maxlength="120" value="' + esc(e.title || '') + '" placeholder="예: 화면 논의 및 질의사항"></label></div>' +
-        '<label>참석자<textarea id="mAtt" rows="2" placeholder="줄마다 한 회사(예: 씨젠 - 김의식 차장, 노경민 차장)">' + esc(String(e.attendees || '').split(' / ').join('\n')) + '</textarea></label>' +
+        '<label>참석자<textarea id="mAtt" rows="2" placeholder="줄마다 한 회사(예: 고객사 - 홍길동 차장, 김철수 과장)">' + esc(String(e.attendees || '').split(' / ').join('\n')) + '</textarea></label>' +
         '<label>태그<input type="text" id="mTags" maxlength="200" value="' + esc(e.tags || '') + '" placeholder="쉼표로 구분(예: Admin, 검사실)" autocomplete="off"></label>' + tagSug(e.tags) +
         '<label>내용<textarea id="mBody" rows="18" placeholder="[주제] 로 묶어 쓰면 목록에 주제가 보입니다. 「## 기타」처럼 쓰면 소제목이 됩니다.">' + esc(e.body || '') + '</textarea></label>' + impHtml() +
         '<div class="macts"><span class="muted" id="mMsg" role="status"></span><button class="btn" type="button" data-mcancel>취소</button><button class="btn primary" type="submit"' + (mbusy ? ' disabled' : '') + '>저장</button></div></form>';
@@ -2472,6 +2473,7 @@ dialog::backdrop{background:var(--scrim)}
   var hubOp = null;   // 하는 중 {kind:'send'|'get', w, meeting, wbId, copied, getId, sent, timer, watch}
   function hubEnd(){ var H = hubOp; if (!H) return; clearTimeout(H.timer); clearInterval(H.watch); hubOp = null; }
   function hubOpen(kind, o){
+    if (!/^https:\/\//.test(String(mHub && mHub.base || ''))) { WB.alert('BREX HUB 주소가 맞지 않습니다. 허브 프로젝트 주소를 다시 넣어 주세요.'); return; }
     var w = window.open(mHub.base + '?p=' + encodeURIComponent(mHub.project) + '&pt=meetings&t=projects&wbImport=1', 'brexhub');
     if (!w) { WB.alert('허브 창을 열지 못했습니다(브라우저가 새 창을 막음). 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.' + (o.copied ? '\n본문은 복사해 두었습니다.' : '')); return; }
     hubEnd();

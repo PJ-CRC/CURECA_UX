@@ -220,7 +220,10 @@ function Hist-FromRequest($r) {
     frames = @($r.frames | Where-Object { $_ }); ask = $r.ask; replies = @($r.replies | Where-Object { $_ })
   })
 }
+# 시트 웹 앱 주소는 깃으로 온 설정이라 부를 때마다 모양을 본다(보안 점검 5번 F30)
+$WebappRe = '\Ahttps://script\.google\.com/(a/macros/[A-Za-z0-9.-]+|macros)/s/[A-Za-z0-9_-]+/exec\z'
 function Hist-Remove($id) {
+  if ([string]$id -cnotmatch '\AR\d+\z') { throw '요청 번호가 맞지 않습니다.' }   # 경로 글자 · *로 다른 파일을 지우지 못하게(F27)
   $name = $PcSlug + '_' + [string]$id
   Remove-Item (P $HistEntries ($name + '.json')), (P $HistShots ($name + '.*')), (P $HistShots ($name + '-*')), (P $HistAttach ($name + '_*')) -Force -ErrorAction SilentlyContinue
   $script:SyncWant = $true
@@ -580,6 +583,7 @@ function Me-Name { $u = Current-User; if ($u) { return [string]$u.name }; return
 function Sheet-Call($q) {
   $cf = Sheet-Conf
   if (-not $cf.webapp -or -not $cf.token) { throw '구글 시트가 아직 연결되지 않았습니다. 일정/작업의 [시트 연결]에서 웹 앱 주소와 비밀값을 넣어 주세요.' }
+  if ([string]$cf.webapp -notmatch $WebappRe) { throw '시트 연결 설정의 웹 앱 주소가 구글 Apps Script 주소가 아닙니다.' }
   $q.token = [string]$cf.token
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
   try {
@@ -593,6 +597,7 @@ $SheetHttp = $null; $SheetPending = New-Object System.Collections.ArrayList
 function Sheet-Start($c, $q, [string]$ck) {
   $cf = Sheet-Conf
   if (-not $cf.webapp -or -not $cf.token) { SendJson $c 502 @{ error = '구글 시트가 아직 연결되지 않았습니다. 일정/작업의 [시트 연결]에서 웹 앱 주소와 비밀값을 넣어 주세요.' }; return }
+  if ([string]$cf.webapp -notmatch $WebappRe) { SendJson $c 502 @{ error = '시트 연결 설정의 웹 앱 주소가 구글 Apps Script 주소가 아닙니다.' }; return }
   $q.token = [string]$cf.token
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
   if (-not $script:SheetHttp) { $script:SheetHttp = New-Object System.Net.Http.HttpClient; $script:SheetHttp.Timeout = [TimeSpan]::FromSeconds(90) }
@@ -767,7 +772,7 @@ function Open-ClaudeCli {
   # claude.ai 계정의 Figma 커넥터가 있으면 그걸 쓴다(로그인 뒤 자동). 없을 때만 Figma MCP를 직접 등록
   try { $list = (& $cc mcp list 2>&1 | Out-String); if ($list -notmatch '(?mi)^(claude\.ai )?figma') { & $cc mcp add --transport http --scope user figma https://mcp.figma.com/mcp 2>&1 | Out-Null } } catch {}
   if ($IsMac) { & osascript -e ('tell application "Terminal" to do script "cd ' + "'" + $Root + "' && '" + $cc + "'" + '"') -e 'tell application "Terminal" to activate' }
-  else { Start-Process 'powershell' -WorkingDirectory $Root -ArgumentList ('-NoExit -Command & ''' + $cc + '''') }
+  else { Start-Process 'powershell' -WorkingDirectory $Root -ArgumentList ('-NoExit -Command & ''' + ($cc -replace "'", "''") + '''') }
   # 이 창에서 /login · /mcp를 하면 백그라운드 세션은 예전 상태 그대로다 → 에이전트가 버리고 다음 요청 때 새로 띄운다
   try { [IO.File]::WriteAllText($AgentRenew, (Get-Date).ToString('o'), $Utf8) } catch {}
 }
@@ -824,9 +829,8 @@ function Get-SetupEnv {
 function Send($c, [int]$code, [string]$type, [byte[]]$bytes) {
   $c.Response.StatusCode = $code
   $c.Response.ContentType = $type
-  $c.Response.Headers.Add('Access-Control-Allow-Origin', '*')
-  $c.Response.Headers.Add('Access-Control-Allow-Headers', 'Content-Type')
-  $c.Response.Headers.Add('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+  # 다른 사이트가 응답을 읽지 못하게 Access-Control-Allow-Origin을 붙이지 않는다(2026-12-22 보안 점검 5번 F13)
+  $c.Response.Headers.Add('X-Content-Type-Options', 'nosniff')
   $c.Response.Headers.Add('Cache-Control', 'no-store')
   if ($bytes) { $c.Response.OutputStream.Write($bytes, 0, $bytes.Length) }
   $c.Response.Close()
@@ -942,6 +946,13 @@ while ($l.IsListening) {
   try {
     $req = $c.Request
     $path = [Uri]::UnescapeDataString($req.Url.AbsolutePath)
+    # 경로를 한 모양으로 맞춘 뒤 검사한다(//.history/… · \ · 끝의 점 · 짧은 이름으로 아래 막기를 비켜 가지 못하게, 2026-12-22 보안 점검 5번 F34)
+    $path = ($path -replace '\\', '/') -replace '/{2,}', '/'; while ($path -match '/\./') { $path = $path -replace '/\./', '/' }
+    if ($path -notlike '/api/*' -and ($path -match '[~:\x00]' -or $path -match '[. ](/|$)')) { Send $c 404 'text/plain' $Utf8.GetBytes('not found'); continue }
+    if ($path -match '^/(\.git|\.claude|\.update|\.release|node_modules)(/|$)') { Send $c 404 'text/plain' $Utf8.GetBytes('not found'); continue }
+    if ($path -match '^/\.history(/|$)' -and $path -notmatch '^/\.history/(teams/[^/]+/)?(guides|minutes|prototypes|attach|shots)/') { Send $c 404 'text/plain' $Utf8.GetBytes('not found'); continue }
+    # Origin 'null'은 아무 웹 페이지의 샌드박스 iframe도 보낼 수 있다. 이 예비 서버에는 플러그인 연결 키가 없으니 받지 않는다(F17 - 플러그인은 Node 서버에서만)
+    if ([string]$req.Headers['Origin'] -eq 'null' -and $path -like '/api/*') { SendJson $c 403 @{ error = '예비 서버에서는 Figma 플러그인을 쓸 수 없습니다.' }; continue }
     if ($req.HttpMethod -eq 'OPTIONS') { Send $c 204 'text/plain' $null; continue }
     # Figma 플러그인(iframe)은 Origin이 'null'로 온다 → 플러그인 연결 확인용
     if ($req.Headers['Origin'] -eq 'null' -and $path -like '/api/*') { $PluginSeen = Get-Date }
@@ -1138,6 +1149,12 @@ while ($l.IsListening) {
         if ($null -ne $body.claudePath) {
           $cp = (([string]$body.claudePath) -split "`r?`n" | Where-Object { $_.Trim() } | Select-Object -First 1); $cp = "$cp".Trim().Trim('"')   # 빈 값이면 Select 결과가 AutomationNull이라 [string]으로 바꿔도 null
           if ($cp -and -not (Test-Path -LiteralPath $cp -PathType Leaf)) { throw "그 경로에서 Claude Code를 찾지 못했습니다: $cp (where claude 결과를 그대로 붙여 넣으세요)" }
+          # 내 폴더 · 프로그램 폴더의 claude만(2026-12-22 보안 점검 5번 F44: 이 PC의 다른 계정이 놓은 프로그램을 내 권한으로 띄우지 않게)
+          if ($cp) {
+            $full = [IO.Path]::GetFullPath($cp); $okp = $false
+            foreach ($rt in $env:USERPROFILE, $env:LOCALAPPDATA, $env:APPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:HOME) { if ($rt -and $full.StartsWith($rt.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { $okp = $true } }
+            if (-not $okp -or [IO.Path]::GetFileName($full) -notmatch '^claude(\.(exe|cmd|bat))?$') { throw "Claude Code 경로로 쓸 수 없는 자리입니다: $cp" }
+          }
           $s | Add-Member -NotePropertyName claudePath -NotePropertyValue $cp -Force
         }
         $s | Add-Member -NotePropertyName updatedAt -NotePropertyValue (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz') -Force

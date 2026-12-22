@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<link rel="icon" type="image/png" href="favicon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>시작 안내</title>
@@ -441,6 +442,7 @@ a{color:var(--accent)}
     srv.textContent = S.online ? '서버 연결됨' : '서버 없음';
     srv.className = 'badge ' + (S.online ? 'on' : 'off');
     $('srvNote').hidden = S.online;
+    if (S.env && S.env.demo && $('manBtn')) $('manBtn').hidden = true;   // DEMO-ONLY 체험판에는 매뉴얼 그림을 넣지 않는다(실제 화면이라 직원 · 고객 정보가 보임)
     if (S.env && S.env.demo && steps.indexOf('s8') >= 0) { steps.splice(steps.indexOf('s8'), 1); $('s8').hidden = true; var nv = $('nav-s8'); if (nv) nv.hidden = true; if (sel === 's8') sel = null; var sl = $('stepsLine'); sl.textContent = sl.textContent.replace('6단계', '5단계'); sl.title = sl.title.replace('6단계', '5단계'); $('autoHint').innerHTML = '<b>체험판</b>입니다. 처음 열면 <b>Claude · Figma를 자동으로 실행</b>하고, 끝난 단계는 저절로 체크됩니다. 작업 이력은 이 PC에만 저장되고 자동 업데이트는 없습니다.'; }   // DEMO-ONLY 체험판: 6단계(깃허브) 없음
     var st = status(), n = 0, cur = null;
     steps.forEach(function(id){

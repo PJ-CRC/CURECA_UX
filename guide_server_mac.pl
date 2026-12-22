@@ -90,7 +90,7 @@ sub parse_iso {
   my $t = timegm($6, $5, $4, $3, $2 - 1, $1); my $off = ($8 * 3600 + $9 * 60) * ($7 eq '+' ? 1 : -1); return $t - $off;
 }
 sub read_bytes { my ($f) = @_; open(my $h, '<:raw', $f) or return undef; local $/; my $d = <$h>; close $h; return $d; }
-sub write_bytes { my ($f, $d) = @_; open(my $h, '>:raw', $f) or die "파일을 쓸 수 없습니다: $f\n"; print $h $d; close $h; }
+sub write_bytes { my ($f, $d) = @_; die "링크라 쓰지 않습니다: $f\n" if -l $f; open(my $h, '>:raw', $f) or die "파일을 쓸 수 없습니다: $f\n"; print $h $d; close $h; }
 sub read_json { my ($f) = @_; my $d = read_bytes($f); return undef unless defined $d; $d =~ s/^\xEF\xBB\xBF//; return $JSON->decode($d); }
 sub write_json { my ($f, $o) = @_; write_bytes($f, $JSON->encode($o)); }
 sub str { my ($v) = @_; return defined $v ? "$v" : ''; }
@@ -306,10 +306,12 @@ sub me_name { my $u = current_user(); return $u ? str($u->{name}) : str(read_set
 sub sheet_call {
   my ($q) = @_; my $cf = sheet_conf();
   die "구글 시트가 아직 연결되지 않았습니다. 일정/작업의 [시트 연결]에서 웹 앱 주소와 비밀값을 넣어 주세요.\n" unless str($cf->{webapp}) ne '' && str($cf->{token}) ne '';
+  # 깃으로 온 설정이라 부를 때마다 모양을 본다: 「-」로 시작하면 curl 옵션이 됐다(2026-12-22 보안 점검 5번 F12)
+  die "시트 연결 설정의 웹 앱 주소가 구글 Apps Script 주소가 아닙니다.\n" unless str($cf->{webapp}) =~ m{\Ahttps://script\.google\.com/(?:a/macros/[A-Za-z0-9.-]+|macros)/s/[A-Za-z0-9_-]+/exec\z};
   $q->{token} = str($cf->{token});
   make_path($SHEET_CACHE); my $tmp = "$SHEET_CACHE/.req_$$.json";
   write_bytes($tmp, JSON::PP->new->utf8->encode($q));
-  open(my $p, '-|', 'curl', '-sS', '-L', '--max-time', '60', '-H', 'Content-Type: application/json; charset=utf-8', '--data-binary', "\@$tmp", str($cf->{webapp}))
+  open(my $p, '-|', 'curl', '-sS', '-L', '--max-time', '60', '-H', 'Content-Type: application/json; charset=utf-8', '--data-binary', "\@$tmp", '--proto', '=https', '--url', str($cf->{webapp}))
     or do { unlink $tmp; die "curl을 실행하지 못했습니다.\n" };
   binmode $p; local $/; my $txt = <$p>; close $p; my $rc = $?; unlink $tmp;
   die "구글 시트에 닿지 못했습니다(curl " . ($rc >> 8) . ").\n" if $rc;
@@ -813,7 +815,7 @@ sub accounts_post {
   } else { die "알 수 없는 작업: $act\n"; }
   return { ok => JSON::PP::true };
 }
-sub hist_remove { my ($id) = @_; my $name = $PC_SLUG . '_' . str($id); unlink "$HIST_ENTRIES/$name.json"; hist_shots_rm($name); unlink glob(quotemeta("$HIST_ATTACH/$name") . '_*'); $sync_want = 1; }
+sub hist_remove { my ($id) = @_; die "요청 번호가 맞지 않습니다.\n" unless str($id) =~ m{\AR\d+\z}; my $name = $PC_SLUG . '_' . str($id); unlink "$HIST_ENTRIES/$name.json"; hist_shots_rm($name); unlink glob(quotemeta("$HIST_ATTACH/$name") . '_*'); $sync_want = 1; }
 # 시작할 때: 이력에 없거나 내용(상태 · 시각)이 다른 요청을 맞춘다
 sub hist_backfill {
   return unless -f $REQ_FILE; my $r = eval { read_json($REQ_FILE) } or return;
@@ -1125,12 +1127,14 @@ sub agent_info {
   return { alive => $alive ? JSON::PP::true : JSON::PP::false, stopping => ($alive && -f $AGENT_STOP) ? JSON::PP::true : JSON::PP::false,
     sec => $sec, status => str($o->{status}), msg => str($o->{msg}), host => str($o->{host}) };
 }
+# 셸 명령에 넣는 글: 작은따옴표로 감싸고 안의 작은따옴표를 풀어 쓴다(2026-12-22 보안 점검 5번 F42)
+sub shq { my $s = str($_[0]); $s =~ s/'/'\\''/g; return "'$s'"; }
 sub start_agent {
   my $cc = find_claude_code();
   die "Claude Code를 찾지 못했습니다. Claude 데스크톱 앱(Code 탭)을 한 번 열거나 Claude Code를 설치해 주세요.\n" unless $cc;
   die "이미 백그라운드 감시 중입니다.\n" if agent_info()->{alive};
   unlink $AGENT_STOP;
-  system("nohup perl '$ROOT/workbench/agent.pl' '$cc' >/dev/null 2>&1 &");
+  system('nohup perl ' . shq("$ROOT/workbench/agent.pl") . ' ' . shq($cc) . ' >/dev/null 2>&1 &');
 }
 # 중지: 지금 처리 중인 요청은 마치고 끝난다
 sub stop_agent { write_bytes($AGENT_STOP, now_iso()); }
@@ -1138,10 +1142,10 @@ sub stop_agent { write_bytes($AGENT_STOP, now_iso()); }
 sub open_claude_cli {
   my $cc = find_claude_code();
   die "Claude Code를 찾지 못했습니다. Claude 데스크톱 앱(Code 탭)을 한 번 열거나 Claude Code를 설치해 주세요.\n" unless $cc;
-  my $list = `'$cc' mcp list 2>&1`;
+  my $qc = shq($cc); my $list = `$qc mcp list 2>&1`;
   # claude.ai 계정의 Figma 커넥터가 있으면 그걸 쓴다(로그인 뒤 자동). 없을 때만 Figma MCP를 직접 등록
-  system("'$cc' mcp add --transport http --scope user figma https://mcp.figma.com/mcp >/dev/null 2>&1") unless $list =~ /^(claude\.ai )?figma/mi;
-  osa_terminal("cd '$ROOT' && '$cc'", 'claude_code');
+  system("$qc mcp add --transport http --scope user figma https://mcp.figma.com/mcp >/dev/null 2>&1") unless $list =~ /^(claude\.ai )?figma/mi;
+  osa_terminal('cd ' . shq($ROOT) . " && $qc", 'claude_code');
   # 이 창에서 /login · /mcp를 하면 백그라운드 세션은 예전 상태 그대로다 → 에이전트가 버리고 다음 요청 때 새로 띄운다
   write_bytes($AGENT_RENEW, now_iso());
 }
@@ -1172,6 +1176,8 @@ sub setup_post {
       if ($p ne '' && $p !~ m{^~?/[^'"\s]*$}) { my ($m) = $p =~ m{(~?/[^'"\s]*/claude)\b}; $p = $m if defined $m; }
       $p =~ s{^~}{$ENV{HOME}};
       die "그 경로에서 Claude Code를 찾지 못했습니다: $p (터미널에서 which claude 결과를 그대로 붙여 넣으세요)\n" if $p ne '' && !(-x encode('UTF-8', $p) && !-d encode('UTF-8', $p));
+      # 내 폴더 · 프로그램 폴더의 claude만(이 맥의 다른 계정이 놓은 프로그램을 내 권한으로 띄우지 않게)
+      die "Claude Code 경로로 쓸 수 없는 자리입니다: $p\n" if $p ne '' && ($p =~ m{(^|/)\.\.(/|$)|['"\x00-\x1f]} || $p !~ m{/claude\z} || !grep { index($p, "$_/") == 0 } (decode('UTF-8', $ENV{HOME} || '/nonexistent'), '/usr/local', '/opt/homebrew', '/opt/local', '/Applications'));
       $s->{claudePath} = $p;
     }
     $s->{checks} = $b->{checks} if ref $b->{checks} eq 'HASH';
@@ -1245,8 +1251,8 @@ sub respond {
   my %txt = (200 => 'OK', 204 => 'No Content', 302 => 'Found', 400 => 'Bad Request', 403 => 'Forbidden', 404 => 'Not Found', 502 => 'Bad Gateway');
   $body = '' unless defined $body;
   my $h = "HTTP/1.1 $code " . ($txt{$code} || 'OK') . "\r\nContent-Type: $type\r\nContent-Length: " . length($body) . "\r\n" .
-    "Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Headers: Content-Type\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\n" .
-    "Cache-Control: no-store\r\nConnection: close\r\n" . ($extra || '') . "\r\n";
+    # 다른 사이트가 응답을 읽지 못하게 Access-Control-Allow-Origin을 붙이지 않는다(2026-12-22 보안 점검 5번 F14)
+    "X-Content-Type-Options: nosniff\r\nCache-Control: no-store\r\nConnection: close\r\n" . ($extra || '') . "\r\n";
   my $out = $h . $body; my $off = 0;
   $sock->blocking(1);
   while ($off < length $out) { my $w = syswrite($sock, $out, 65536, $off); last unless defined $w && $w > 0; $off += $w; }
@@ -1256,7 +1262,16 @@ sub respond_json { my ($sock, $code, $obj) = @_; respond($sock, $code, 'applicat
 sub handle {
   my ($sock, $method, $target, $hdr, $raw) = @_;
   (my $path = $target) =~ s/\?.*$//; $path =~ s/%([0-9A-Fa-f]{2})/chr(hex($1))/eg;
+  # 이 PC 주소로 온 요청만(DNS rebinding 막기, 2026-12-22 보안 점검 5번 F25)
+  return respond($sock, 403, 'text/plain', 'forbidden host') if ($hdr->{host} // '') !~ /\A(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?\z/i;
+  # 경로를 한 모양으로 맞춘 뒤 검사한다(//.history/… · 대소문자 · \ 로 아래 막기를 비켜 가지 못하게, F19 · F21)
+  $path =~ s{\\}{/}g; $path =~ s{/{2,}}{/}g; 1 while $path =~ s{/\./}{/};
+  return respond($sock, 404, 'text/plain', 'not found') if $path !~ m{^/api/} && $path =~ m{(^|/)\.\.(/|$)|\0};
+  return respond($sock, 404, 'text/plain', 'not found') if $path =~ m{^/(?:\.git|\.claude|\.update|\.release|node_modules)(?:/|$)}i;
+  return respond($sock, 404, 'text/plain', 'not found') if $path =~ m{^/\.history(?:/|$)}i && $path !~ m{^/\.history/(?:teams/[^/]+/)?(?:guides|minutes|prototypes|attach|shots)/};
   return respond($sock, 204, 'text/plain', '') if $method eq 'OPTIONS';
+  # Origin 'null'은 아무 웹 페이지의 샌드박스 iframe도 보낼 수 있다. 이 예비 서버에는 플러그인 연결 키가 없으니 받지 않는다(F18 - 플러그인은 Node 서버에서만)
+  return respond_json($sock, 403, { error => '예비 서버에서는 Figma 플러그인을 쓸 수 없습니다.' }) if ($hdr->{origin} // '') eq 'null' && $path =~ m{^/api/};
   my $origin = $hdr->{origin};
   $plugin_seen = time if defined $origin && $origin eq 'null' && $path =~ m{^/api/};
   # 쓰기(POST)는 이 서버에서 연 페이지 · Figma 플러그인(Origin null) · Origin 없는 호출(Claude · curl)만 받는다
@@ -1519,6 +1534,7 @@ sub handle {
           unless (-f "$s/meta.json") { push @skip, "$gid(원본 없음)"; next; }
           if (-e $d) { push @skip, "$gid(이미 있음)"; next; }
           File::Find::find({ no_chdir => 1, wanted => sub {
+            return if -l $File::Find::name;   # 공유된 문서 안의 링크는 옮기지 않는다
             my $rel = substr($File::Find::name, length $s); my $to = $d . $rel;
             if (-d $File::Find::name) { make_path($to); }
             elsif ($rel !~ m{/rev/[^/]*\.check-[^/]*\.json$}) { File::Copy::copy($File::Find::name, $to); }
@@ -1526,7 +1542,7 @@ sub handle {
           my $m = eval { read_json("$d/meta.json") } || {};
           for my $p (@{ ref $m->{files} eq 'ARRAY' ? $m->{files} : [] }) {
             next unless str($p) =~ m{^\.\./(.+)$} && $1 !~ /\.\./; my $rel = $1;
-            if (-f "$src/$rel" && !-e "$GUIDE_ROOT/$rel") { (my $dir = "$GUIDE_ROOT/$rel") =~ s{/[^/]+$}{}; make_path($dir); File::Copy::copy("$src/$rel", "$GUIDE_ROOT/$rel"); }
+            if (-f "$src/$rel" && !-l "$src/$rel" && !-e "$GUIDE_ROOT/$rel" && !-l "$GUIDE_ROOT/$rel") { (my $dir = "$GUIDE_ROOT/$rel") =~ s{/[^/]+$}{}; make_path($dir); File::Copy::copy("$src/$rel", "$GUIDE_ROOT/$rel"); }
           }
           $m->{importedFrom} = { team => $from, id => $gid, at => now_iso(), by => me_name() };
           write_json("$d/meta.json", $m); push @done, $gid;
@@ -1639,6 +1655,8 @@ sub handle {
   my $f = "$ROOT/$rel";
   # 화면 파일(html · appnav · common.js)은 pages/ 폴더에 모아 둔다(v0.18.0). 주소는 그대로(/Work.html)라 폴더 이름 없는 요청은 pages/를 먼저 본다
   $f = "$ROOT/pages/$rel" if $rel !~ m{/} && -f "$ROOT/pages/$rel";
+  # 링크를 따라 이 폴더 밖 파일을 읽지 않는다
+  if (-f $f) { require Cwd; my ($rr, $rf) = (Cwd::realpath($ROOT), Cwd::realpath($f)); return respond($sock, 404, 'text/plain', 'not found') unless defined $rf && index($rf, "$rr/") == 0 && substr($rf, length($rr) + 1) !~ m{^(?:\.git|\.history/(?:\.git|config|accounts|teams/[^/]+/config))(?:/|$)}i; }
   if (-f $f) { my ($ext) = $f =~ /\.([A-Za-z0-9]+)$/; return respond($sock, 200, $TYPES{ lc($ext || '') } || 'application/octet-stream', read_bytes($f)); }
   return respond($sock, 404, 'text/plain', 'not found');
 }
@@ -1659,6 +1677,8 @@ if (eval { require IO::Socket::IP; 1 }) {
   my $v6 = IO::Socket::IP->new(LocalHost => '::1', LocalPort => $PORT, Proto => 'tcp', Listen => 64, ReuseAddr => 1, V6Only => 1);
   # ::1은 덤이다. 못 열어도 끝내지 않는다(맥에서 이유 없이 실패해 「이미 쓰고 있음」으로 멈추던 문제)
   if ($v6) { push @listeners, $v6; }
+  # 다만 정말 다른 프로그램이 ::1에서 받고 있으면 localhost로 연 브라우저가 그쪽으로 붙으므로 끝낸다(2026-12-22 보안 점검 5번 F57)
+  elsif (my $t = IO::Socket::IP->new(PeerHost => '::1', PeerPort => $PORT, Proto => 'tcp', Timeout => 1)) { close $t; print $busy; exit 1; }
 }
 my %is_listener = map { ($_ => 1) } @listeners;
 print "\n  UX AI TEST Workbench 서버가 실행 중입니다.  (이 창을 닫으면 멈춥니다. 탭을 모두 닫으면 백그라운드 감시가 꺼져 있을 때만 멈춤)\n\n";

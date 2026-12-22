@@ -31,7 +31,9 @@ function add(items) {
   }
   if (!lines.length) return 0;
   fs.mkdirSync(DIR(), { recursive: true });
-  fs.appendFileSync(path.join(DIR(), `${day(new Date())}_${pc.replace(/[^A-Za-z0-9_-]/g, '') || 'pc'}.jsonl`), lines.join('\n') + '\n', 'utf8');
+  const f = path.join(DIR(), `${day(new Date())}_${pc.replace(/[^A-Za-z0-9_-]/g, '') || 'pc'}.jsonl`);
+  if (!core.plainIn(f)) return 0;   // 깃으로 온 링크를 따라 다른 파일에 덧붙이지 않게
+  fs.appendFileSync(f, lines.join('\n') + '\n', 'utf8');
   return lines.length;
 }
 
