@@ -89,3 +89,6 @@
 {"at":"2026-12-22T09:05:20.505Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T09:05:37.185Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T09:05:44.444Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T09:06:25.927Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"다시 요약 정리","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T09:06:27.369Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"취소","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T09:06:29.219Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
