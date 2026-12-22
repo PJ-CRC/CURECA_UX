@@ -1,0 +1,17 @@
+[2026-12-22T15:18:30+09:00] 충돌 → 나중에 저장한 이 PC 내용으로 맞춤(파일 1개)
+  - warning: in the working copy of 'uilog/2026-12-22_k100261120021.jsonl', LF will be replaced by CRLF the next time Git touches it → 이 PC 것(지움)
+[2026-12-22T15:18:54+09:00] 충돌 → 나중에 저장한 이 PC 내용으로 맞춤(파일 1개)
+  - warning: in the working copy of 'uilog/2026-12-22_k100261120021.jsonl', LF will be replaced by CRLF the next time Git touches it → 이 PC 것(지움)
+[2026-12-22T15:19:35+09:00] 충돌 → 나중에 저장한 이 PC 내용으로 맞춤(파일 1개)
+  - warning: in the working copy of 'agents/k100261120021.json', LF will be replaced by CRLF the next time Git touches it → 이 PC 것(지움)
+[2026-12-22T15:27:10+09:00] 충돌 → 나중에 저장한 이 PC 내용으로 맞춤(파일 1개)
+  - uilog/2026-12-22_brexui-macbookpro-2-local.jsonl → 이 PC 것(파일 통째로), 진 쪽: conflicts/kept/20261222-152655_k100261120021/uilog/2026-12-22_brexui-macbookpro-2-local.jsonl
+[2026-12-22T15:27:35+09:00] 충돌 → 나중에 저장한 이 PC 내용으로 맞춤(파일 1개)
+  - uilog/2026-12-22_brexui-macbookpro-2-local.jsonl → 이 PC 것(파일 통째로), 진 쪽: conflicts/kept/20261222-152728_k100261120021/uilog/2026-12-22_brexui-macbookpro-2-local.jsonl
+[2026-12-22T15:38:44+09:00] 충돌 → 나중에 저장한 다른 PC 내용으로 맞춤(파일 6개)
+  - agents/anjongbeom-ui-macbookair-2-local.json → 다른 PC 것(파일 통째로), 진 쪽: conflicts/kept/20261222-153835_k100261120021/agents/anjongbeom-ui-macbookair-2-local.json
+  - agents/brex-01.json → 다른 PC 것(파일 통째로), 진 쪽: conflicts/kept/20261222-153835_k100261120021/agents/brex-01.json
+  - agents/brex-06.json → 다른 PC 것(파일 통째로), 진 쪽: conflicts/kept/20261222-153835_k100261120021/agents/brex-06.json
+  - agents/brexui-macbookpro-2-local.json → 다른 PC 것(파일 통째로), 진 쪽: conflicts/kept/20261222-153835_k100261120021/agents/brexui-macbookpro-2-local.json
+  - agents/k100261119024.json → 다른 PC 것(파일 통째로), 진 쪽: conflicts/kept/20261222-153835_k100261120021/agents/k100261119024.json
+  - agents/mocaui-macbookpro-local.json → 다른 PC 것(파일 통째로), 진 쪽: conflicts/kept/20261222-153835_k100261120021/agents/mocaui-macbookpro-local.json
