@@ -1,0 +1,35 @@
+{
+    "id":  "brex-gram-2_R050",
+    "kind":  "request",
+    "team":  "cureca",
+    "status":  "대기",
+    "at":  "2026-12-22T13:38:17+09:00",
+    "createdAt":  "2026-12-22T13:38:17+09:00",
+    "by":  "하승현",
+    "doneBy":  "하승현",
+    "pc":  "BREX_GRAM_2",
+    "reqId":  "R050",
+    "fileKey":  "etCQFF3CTf1EA6C79d4BBf",
+    "fileName":  "UX AI 작업방",
+    "page":  "Protocol Setting_tobe(완료) - 대조완료",
+    "frame":  "",
+    "nodeId":  "",
+    "type":  "요청",
+    "layout":  "",
+    "text":  "언어셋 DB에 첨부한 엑셀 파일에서 H열(한국어 번역) 찾아서 반영해.\n혼자 판단하지말고 못 찾거나, 값이 안보이는 등의 에러가 생기면 보고해.",
+    "note":  "",
+    "shot":  "",
+    "shots":  [
+
+              ],
+    "images":  [
+                   "attach/brex-gram-2_R050_1.jpg"
+               ],
+    "frames":  [
+
+               ],
+    "ask":  null,
+    "replies":  [
+
+                ]
+}
