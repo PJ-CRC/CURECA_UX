@@ -312,3 +312,12 @@
 {"at":"2026-12-22T07:18:26.773Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"nav"}
 {"at":"2026-12-22T07:21:53.720Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
 {"at":"2026-12-22T07:22:00.092Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-22T07:36:46.847Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-22T07:36:46.899Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Work","tab":"schedule","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:36:49.681Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Work","tab":"schedule","label":"논의 대상#","key":"tab-decisions","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T07:36:49.686Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"tab","page":"Work","tab":"decisions","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-22T07:36:53.011Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Work","tab":"decisions","label":"#. 후속 확인 필요#","key":"","el":"summary","area":"main","to":""}
+{"at":"2026-12-22T07:36:54.278Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Work","tab":"decisions","label":"작업 기록#","key":"tab-worklogs","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T07:36:54.282Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"tab","page":"Work","tab":"worklogs","from":"Work","fromTab":"decisions","via":"tab"}
+{"at":"2026-12-22T07:36:59.633Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Work","tab":"worklogs","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-22T07:36:59.706Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"worklogs","via":"nav"}
