@@ -36,3 +36,4 @@
 {"at":"2026-12-22T05:45:52.661Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"view","page":"Account","tab":"","from":"Work","fromTab":"schedule","via":"link"}
 {"at":"2026-12-22T05:46:06.585Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"click","page":"Account","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-22T05:46:32.447Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"click","page":"Account","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-22T05:46:32.492Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxya4e69kz29","t":"view","page":"Work","tab":"schedule","from":"Account","fromTab":"","via":"nav"}
