@@ -59,3 +59,17 @@
 {"at":"2026-12-22T04:40:20.323Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"click","page":"Agents","tab":"","label":"K#안희수 · 윈도우","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T04:40:25.446Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"click","page":"Agents","tab":"","label":"K#안희수 · 윈도우","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T04:40:29.196Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"click","page":"Agents","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-22T04:40:29.283Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"view","page":"Figma_Workbench","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-22T04:40:38.054Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"click","page":"Figma_Workbench","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-22T04:40:38.114Z","pc":"brex-06","team":"stagora","sid":"mxy7t9o3b4m5","t":"view","page":"Usage_Stats","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T04:40:42.911Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"view","page":"Usage_Stats","tab":"","from":"Usage_Stats","fromTab":"","via":"reload"}
+{"at":"2026-12-22T04:40:46.632Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"view","page":"Usage_Stats","tab":"","from":"Usage_Stats","fromTab":"","via":"reload"}
+{"at":"2026-12-22T04:40:48.726Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"click","page":"Usage_Stats","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-22T04:40:48.804Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"view","page":"Figma_Workbench","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
+{"at":"2026-12-22T04:40:50.782Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"click","page":"Figma_Workbench","tab":"","label":"#STAgora&CURECA 세미나 자료Instrument Ⓛ / Ⓣ _re #","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T04:40:50.843Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-22T04:40:52.964Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"click","page":"Figma_Workbench","tab":"","label":"#UX AI 작업방Inventory_tobe(완료) - 대조완료","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T04:40:53.045Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-22T04:40:54.908Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-22T04:40:55.002Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T04:41:01.215Z","pc":"brex-06","team":"cureca","sid":"mxy7t9o3b4m5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
