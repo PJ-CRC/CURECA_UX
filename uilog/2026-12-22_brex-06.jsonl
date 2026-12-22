@@ -301,3 +301,7 @@
 {"at":"2026-12-22T07:15:09.577Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Work","tab":"schedule","from":"Home","fromTab":"","via":"nav"}
 {"at":"2026-12-22T07:15:11.634Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Work","tab":"schedule","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
 {"at":"2026-12-22T07:15:11.705Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"schedule","via":"nav"}
+{"at":"2026-12-22T07:15:23.641Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"BREX_GRAM_#하승현 · 윈도우","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:15:25.389Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"BREX_GRAM_#하승현 · 윈도우","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:15:25.801Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"BREX_GRAM_#하승현 · 윈도우","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:15:26.230Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"BREX_GRAM_#하승현 · 윈도우","key":"","el":"button","area":"main","to":""}
