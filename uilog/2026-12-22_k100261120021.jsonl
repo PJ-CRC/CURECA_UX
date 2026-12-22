@@ -110,3 +110,9 @@
 {"at":"2026-12-22T07:02:49.516Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Work","tab":"decisions","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
 {"at":"2026-12-22T07:02:49.521Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"decisions","via":"tab"}
 {"at":"2026-12-22T07:02:55.273Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Work","tab":"minutes","label":"＋ 새 회의록","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:04:15.635Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:04:19.363Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Work","tab":"minutes","label":"#-#-#(화) #:# · 통합운영툴 미팅작성자 - 안희수SG #명 · PT #명 · BREX #명","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:04:24.368Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Work","tab":"minutes","label":"#-#-#(화) #:# · LIS 전처리 격리 관리 정책 리뷰작성자 - 김주현SG #명 · 펜타 #명 · B","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:04:28.395Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Work","tab":"minutes","label":"Opus #.#중간","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:04:28.970Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Work","tab":"minutes","label":"Opus #.#중간","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:04:30.720Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
