@@ -1,0 +1,35 @@
+{
+    "id":  "brex-gram-2_R051",
+    "kind":  "request",
+    "team":  "cureca",
+    "status":  "대기",
+    "at":  "2026-12-22T14:03:41+09:00",
+    "createdAt":  "2026-12-22T14:03:41+09:00",
+    "by":  "하승현",
+    "doneBy":  "하승현",
+    "pc":  "BREX_GRAM_2",
+    "reqId":  "R051",
+    "fileKey":  "etCQFF3CTf1EA6C79d4BBf",
+    "fileName":  "UX AI 작업방",
+    "page":  "Protocol Setting_tobe(완료) - 대조완료",
+    "frame":  "",
+    "nodeId":  "",
+    "type":  "요청",
+    "layout":  "",
+    "text":  "엑셀로 직접 확인하려면 어느 경로에서 확인 및 다운로드 할 수 있어?",
+    "note":  "",
+    "shot":  "",
+    "shots":  [
+
+              ],
+    "images":  [
+
+               ],
+    "frames":  [
+
+               ],
+    "ask":  null,
+    "replies":  [
+
+                ]
+}
