@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-22T18:19:03+09:00",
+  "reportAt": "2026-12-22T18:20:04+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "마지막 처리: JOBS J991,J990 · 컨텍스트 18%",
-  "statusAt": "2026-12-22T18:18:56+09:00",
+  "statusAt": "2026-12-22T18:20:02+09:00",
   "claude": "",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -376,5 +376,5 @@
       "sec": 103
     }
   ],
-  "watcherAt": "2026-12-22T18:18:57+09:00"
+  "watcherAt": "2026-12-22T18:20:03+09:00"
 }
