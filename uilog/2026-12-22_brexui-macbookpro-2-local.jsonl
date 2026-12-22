@@ -31,3 +31,9 @@
 {"at":"2026-12-22T05:48:13.321Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Home","tab":"","label":"닫기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-22T05:50:21.363Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Home","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
 {"at":"2026-12-22T05:50:21.418Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"view","page":"Work","tab":"schedule","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:50:50.686Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Work","tab":"schedule","label":"세부 일정 펼치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T05:51:34.865Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Work","tab":"schedule","label":"주간 진행 현황","key":"tab-weekly","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T05:51:34.886Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"tab","page":"Work","tab":"weekly","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-22T05:51:41.134Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Work","tab":"weekly","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T05:51:41.136Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"weekly","via":"tab"}
+{"at":"2026-12-22T05:52:01.062Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxy98w9rzqd9","t":"click","page":"Work","tab":"minutes","label":"#-#-#(목) #:# · Local 데일리 스크럼작성자 - 유병규","key":"","el":"button","area":"main","to":""}
