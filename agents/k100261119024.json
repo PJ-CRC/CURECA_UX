@@ -1,18 +1,23 @@
 {
-  "reportAt": "2026-12-21T18:17:51+09:00",
+  "reportAt": "2026-12-22T10:02:17+09:00",
   "pc": "K100261119024",
   "slug": "k100261119024",
   "user": "안희수",
   "os": "windows",
-  "version": "0.47.3",
-  "alive": true,
-  "status": "login",
+  "version": "0.47.5",
+  "alive": false,
+  "status": "starting",
   "msg": "Claude Code CLI에 로그인되어 있지 않습니다. 시작 안내 5단계(CLI) 「Claude 로그인 · Figma 연결」 창에서 /login을 하세요.",
-  "statusAt": "2026-12-21T18:17:49+09:00",
+  "statusAt": "2026-12-21T18:18:19+09:00",
   "claude": "앱 내장",
   "claudeWay": "",
   "autoWatch": true,
   "events": [
+    {
+      "at": "2026-12-21T18:18:19+09:00",
+      "kind": "error",
+      "text": "준비 확인: CLI 로그인 안 됨"
+    },
     {
       "at": "2026-12-21T18:16:19+09:00",
       "kind": "error",
