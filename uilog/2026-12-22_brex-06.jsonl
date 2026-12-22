@@ -331,3 +331,4 @@
 {"at":"2026-12-22T07:46:13.046Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"worklogs","via":"reload"}
 {"at":"2026-12-22T07:48:49.419Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"worklogs","via":"reload"}
 {"at":"2026-12-22T07:51:07.134Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"worklogs","via":"reload"}
+{"at":"2026-12-22T07:52:36.180Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Agents","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
