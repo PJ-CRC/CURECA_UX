@@ -1,1 +1,4 @@
 {"at":"2026-12-22T00:06:57.104Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-22T00:08:08.549Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-22T00:08:08.600Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T00:08:10.078Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"click","page":"Figma_Workbench","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
