@@ -60,7 +60,8 @@ function G {
   $script:code = $LASTEXITCODE
   return (($out | Where-Object { $_ }) -join "`n").Trim()
 }
-function Last($s) { $l = @($s -split "`n" | Where-Object { $_.Trim() }); if ($l.Count) { return $l[-1].Trim() }; return '' }
+# 마지막 줄(git의 hint: 안내 줄은 빼고, 2026-12-22)
+function Last($s) { $a = @($s -split "`n" | Where-Object { $_.Trim() }); $l = @($a | Where-Object { $_.Trim() -notmatch '^hint:' }); if ($l.Count) { return $l[-1].Trim() }; if ($a.Count) { return $a[-1].Trim() }; return '' }
 
 # 충돌(두 PC가 같은 파일을 고침): 받기(rebase)를 멈추고 합치기(merge)로 다시 한다(2026-11-13 고침).
 #  - 예전(-X ours/theirs)은 부딪친 줄만 한쪽으로 골라 한 파일 안에 두 PC의 줄이 섞였다 → 충돌한 파일은 **파일 통째로** 나중에 저장한 쪽(커밋 시각이 늦은 쪽) 것을 쓴다
@@ -169,7 +170,11 @@ function Sync-Once {
     }
     $o = G -C $H push -q -u origin refs/heads/history:refs/heads/history
     if (-not $code) { break }
-    if ($try -lt 3 -and $o -match 'rejected|fetch first|non-fast-forward|failed to push some refs') { $remote = 0; Start-Sleep -Milliseconds (300 * $try); continue }
+    # 다른 PC가 먼저 올려 거절됨(2026-12-22): 1 ~ 3초 사이 다른 간격으로 최대 6번. 그래도 지면 연결 · 권한은 된 것이라 실패로 보지 않는다(이후 서버가 곧 다시 올림)
+    if ($o -match 'rejected|fetch first|non-fast-forward|failed to push some refs' -and $o -notmatch 'permission|denied|403|401|authentication|protected') {
+      if ($try -lt 6) { $remote = 0; Start-Sleep -Milliseconds (1000 + (Get-Random -Maximum 2000)); continue }
+      Done $true '깃허브에 연결했습니다. 다른 PC가 많이 올리는 중이라 이 PC 이력은 서버가 곧 다시 올립니다.'
+    }
     Done $false ('올리기(push) 실패: ' + (Last $o))
   }
   Done $true '깃과 맞췄습니다.'

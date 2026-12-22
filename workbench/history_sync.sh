@@ -44,7 +44,8 @@ done_() {
   [ $INTER = 1 ] && { [ "$1" = true ] && echo "  완료: $2" || echo "  실패: $2"; }
   exit 0
 }
-last() { printf '%s' "$1" | grep -v '^[[:space:]]*$' | tail -n 1; }
+# 마지막 줄(git의 hint: 안내 줄은 빼고, 2026-12-22)
+last() { l=$(printf '%s' "$1" | grep -v '^[[:space:]]*$' | grep -vi '^[[:space:]]*hint:' | tail -n 1); [ -n "$l" ] || l=$(printf '%s' "$1" | grep -v '^[[:space:]]*$' | tail -n 1); printf '%s' "$l"; }
 
 # 충돌(두 PC가 같은 파일을 고침): history_sync.ps1의 Resolve-Conflict와 같다(2026-11-13 고침).
 #  rebase를 멈추고 merge로 다시 → 충돌한 파일은 파일 통째로 나중에 저장한 쪽 것, 이름 바뀜 짐작 끔,
@@ -133,7 +134,11 @@ sync_once() {
       fi
     fi
     out=$(git -C "$H" push -q -u origin refs/heads/history:refs/heads/history 2>&1) && break
-    if [ $try -lt 3 ] && printf '%s' "$out" | grep -qiE 'rejected|fetch first|non-fast-forward|failed to push some refs'; then remote=0; sleep "0.$((3 * try))"; try=$((try + 1)); continue; fi
+    # 다른 PC가 먼저 올려 거절됨(2026-12-22): 1 ~ 3초 사이 다른 간격으로 최대 6번. 그래도 지면 연결 · 권한은 된 것이라 실패로 보지 않는다(이후 서버가 곧 다시 올림)
+    if printf '%s' "$out" | grep -qiE 'rejected|fetch first|non-fast-forward|failed to push some refs' && ! printf '%s' "$out" | grep -qiE 'permission|denied|403|401|authentication|protected'; then
+      if [ $try -lt 6 ]; then remote=0; sleep "$((1 + RANDOM % 3))"; try=$((try + 1)); continue; fi
+      done_ true "깃허브에 연결했습니다. 다른 PC가 많이 올리는 중이라 이 PC 이력은 서버가 곧 다시 올립니다."
+    fi
     done_ false "올리기(push) 실패: $(last "$out")"
   done
   done_ true "깃과 맞췄습니다."

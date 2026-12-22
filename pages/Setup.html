@@ -470,7 +470,7 @@ a{color:var(--accent)}
     /* 방법 고르기(4 · 5단계): 고른 적이 없으면 이미 된 쪽 → 기본(토큰 · 앱) */
     var way = {
       figma: S.state.figmaWay || (e.figmaToken ? 'token' : (e.pluginSeenSec != null && e.pluginSeenSec < 600) || c.plugin ? 'plugin' : 'token'),
-      claude: S.state.claudeWay || ((e.agent || {}).alive || (e.claudeCli && !e.claudeInstalled) ? 'cli' : 'app')
+      claude: S.state.claudeWay || e.claudeWayEff || ((e.agent || {}).alive || (e.claudeCli && !e.claudeInstalled) ? 'cli' : 'app')
     };
     document.querySelectorAll('.way').forEach(function(g){
       var k = g.closest('#s4') ? 'figma' : 'claude';

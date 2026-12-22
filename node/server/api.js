@@ -792,12 +792,20 @@ on('POST', '/api/agent/hold', async ({ req, res, body, sendJson }) => {
   core.writeText(path.join(C.root, 'workbench', b.action === 'go' ? '.usage_go' : '.usage_wait'), new Date().toISOString()); return { ok: true };
 });
 let envCache = null, envAt = 0;
+/* Claude 연결 방법(2026-12-22): 시작 안내 5단계에서 고른 것(setup.json claudeWay). 아직 안 골랐으면 - 따로 설치한 CLI가 있으면 cli, 없고 Claude 앱이 있으면 app.
+   예전에는 시작 안내는 「Claude 앱」으로 보이면서 서버는 안 고른 것을 cli로 보고 앱 안의 CLI로 백그라운드 감시를 띄워(앱과 로그인이 따로) 「CLI 로그인 안 됨」으로 멈췄다 */
+const appCli = (p) => /Claude-Data|claude-code[\\/]/i.test(String(p || '')) && /AppData|Application Support/i.test(String(p || '')) && !/npm|\.local[\\/]bin|nodejs/i.test(String(p || ''));
+function claudeWayOf() {
+  const w = String(core.readSetup().claudeWay || ''); if (w === 'app' || w === 'cli') return w;
+  const cc = findClaudeCode(); if (cc && !appCli(cc)) return 'cli';
+  return findClaude() ? 'app' : 'cli';
+}
 function setupEnv() {
   // 환경 정보는 15초 저장해 두고 쓰되, 요청 감시 상태(agent)는 늘 새로 본다(2026-11-16: 서버가 켜진 직후 「감시 꺼짐」이 15초 남아 [감시 시작]을 누르면 「이미 실행 중」이 나왔다)
-  if (envCache && Date.now() - envAt < 15000) return Object.assign({}, envCache, { agent: agentInfo() });
+  if (envCache && Date.now() - envAt < 15000) return Object.assign({}, envCache, { agent: agentInfo(), claudeWayEff: claudeWayOf() });
   const hs = core.readJson(C.syncStat), hb = core.readJson(path.join(C.root, 'workbench', '.watcher.json')), cc = findClaudeCode();
   envCache = { root: C.root, manifest: path.join(C.root, 'figma_plugin', 'manifest.json'), os: C.isMac ? 'mac' : 'windows', computer: C.pcName,
-    figmaInstalled: core.exists(C.isMac ? '/Applications/Figma.app' : path.join(LAD, 'Figma', 'Figma.exe')), claudeInstalled: !!findClaude(), claudeCli: !!cc,
+    figmaInstalled: core.exists(C.isMac ? '/Applications/Figma.app' : path.join(LAD, 'Figma', 'Figma.exe')), claudeInstalled: !!findClaude(), claudeCli: !!cc, claudeWayEff: claudeWayOf(),
     claudePath: String(cc || ''), claudeLook: String(process.env.PATH || ''), claudeSet: String(core.readSetup().claudePath || ''),
     pluginSeenSec: C.pluginSeen ? Math.round((Date.now() - C.pluginSeen) / 1000) : null, watcherSec: hb ? ago(hb.at) : null, watcherHost: hb ? String(hb.host || '') : '', agent: agentInfo(), gitInstalled: findGit(),
     winget: C.isMac ? false : !!onPath('winget'), historySync: hs, historySyncing: !!(hs && hs.busy) || !!(helpers.isLoginOpen && helpers.isLoginOpen()),
@@ -959,7 +967,7 @@ function dirBytes(d) {
 on('GET', '/api/agents', ({ res, sendJson }) => {
   const ag = require('./agents');
   if (!ag.isDev()) return sendJson(res, 404, { error: '이 PC에서는 볼 수 없습니다.' });
-  try { ag.report(agentInfo); } catch (e) {}   // 이 PC 것은 지금 값으로
+  try { ag.report(agentInfo, claudeWayOf); } catch (e) {}   // 이 PC 것은 지금 값으로
   return { now: core.now(), me: C.pcSlug, items: ag.list() };
 });
 on('POST', '/api/agents', async ({ res, body, sendJson }) => {
@@ -1723,7 +1731,7 @@ on('GET', '/api/sheet/data', async ({ q, T, res, send, sendJson }) => {
 });
 
 // 쓰기 API(2단계)
-const helpers = { azurePush, pushedByBrowser, projSum, teamSchedule, pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key) => require('./keys').showTab(key), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, docPathsOk, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, sheetCheck, isStageDoc, specDoc, specFiles, pendingPaths, readPendingTable, screenHead, readWorkLog, firstPath, setupEnv: () => { envCache = null; return setupEnv(); } };
+const helpers = { azurePush, pushedByBrowser, projSum, teamSchedule, pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key) => require('./keys').showTab(key), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, docPathsOk, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, claudeWay: claudeWayOf, sheetCheck, isStageDoc, specDoc, specFiles, pendingPaths, readPendingTable, screenHead, readWorkLog, firstPath, setupEnv: () => { envCache = null; return setupEnv(); } };
 require('./figma')(on, helpers);   // Figma 토큰(REST API) — 캡처. writes.js가 요청 완료 때 helpers.figmaAfterDone을 부른다
 require('./writes')(on, helpers);
 require('./assist')(on, helpers);   // Claude 채팅(2026-12-17)
