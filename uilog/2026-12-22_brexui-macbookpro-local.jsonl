@@ -66,3 +66,10 @@
 {"at":"2026-12-22T06:00:48.129Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Work","tab":"schedule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-22T06:00:48.283Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"schedule","via":"nav"}
 {"at":"2026-12-22T06:00:54.206Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-22T06:00:54.320Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T06:00:57.530Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Common_UX_Guide","tab":"rule","label":"적용","key":"apply-rule","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:00:58.971Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Common_UX_Guide","tab":"rule","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-22T06:01:00.585Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Common_UX_Guide","tab":"rule","label":"정책서","key":"tab-policy","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T06:01:00.587Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"tab","page":"Common_UX_Guide","tab":"policy","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-22T06:01:02.250Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Common_UX_Guide","tab":"policy","label":"적용","key":"apply-policy","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:01:03.502Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Common_UX_Guide","tab":"policy","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
