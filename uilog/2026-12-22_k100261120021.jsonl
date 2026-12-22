@@ -54,3 +54,6 @@
 {"at":"2026-12-22T06:47:35.479Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"# 변경 이력 공유 (깃허브 연결)","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T06:47:49.970Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"# Figma 연결","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T06:47:53.294Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"저장","key":"tokSave","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:53:24.406Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"✓# 변경 이력 공유 (깃허브 연결)","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:53:26.899Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"✓# Claude 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T06:53:27.285Z","pc":"k100261120021","team":"stagora","sid":"mxyb7z73tsax","t":"click","page":"Setup","tab":"","label":"✓# 변경 이력 공유 (깃허브 연결)","key":"","el":"button","area":"main","to":""}
