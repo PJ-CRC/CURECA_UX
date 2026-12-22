@@ -2,8 +2,8 @@
     "id":  "brex-gram-2_R051",
     "kind":  "request",
     "team":  "cureca",
-    "status":  "진행 중",
-    "at":  "2026-12-22T14:04:34+09:00",
+    "status":  "완료",
+    "at":  "2026-12-22T14:05:25+09:00",
     "createdAt":  "2026-12-22T14:03:41+09:00",
     "by":  "하승현",
     "doneBy":  "Claude",
@@ -17,7 +17,7 @@
     "type":  "요청",
     "layout":  "",
     "text":  "엑셀로 직접 확인하려면 어느 경로에서 확인 및 다운로드 할 수 있어?",
-    "note":  "언어셋 DB 엑셀 확인 · 다운로드 경로 찾는 중",
+    "note":  "작업규칙 CURECA 작업규칙대로 처리(질문 답 - 흐름을 타지 않음). 언어셋은 Workbench 화면에서 엑셀로 바로 받는 곳이 없고, Claude가 뽑아 둔 엑셀 파일이 아래 폴더에 있습니다. 다만 가장 최근 파일(12-16)에는 오늘 R050 반영분이 없습니다.\n\n**[엑셀 파일 경로]**\n- 폴더: Workbench 설치 폴더 안 `.history\\guides\\language-set\\export\\`\n  - 이 PC 예: `UX_AI_TEST_Workbench\\.history\\guides\\language-set\\export\\` (`.history`는 숨김 폴더일 수 있으니 탐색기 「보기 › 숨긴 항목」을 켜세요)\n  - `.history`는 PC끼리 자동 공유되므로 하승현 님 PC의 Workbench 폴더에도 같은 경로로 있습니다.\n- 들어 있는 파일\n  - `CURECA_Language_Set_v0.07_261216.xlsx` - 원본 전체(가장 최근, 2026-12-16 서보경 님 요청으로 뽑음)\n  - `CURECA_Language_Set_v0.07_한국어 추가 필요_261216.xlsx` - 한국어가 필요한 48개만 뽑은 것(R050 첨부의 바탕)\n  - `CURECA_Language_Set_v0.06_261215.xlsx` - 2026-12-15에 뽑은 것\n- 받은 원본 엑셀(고치지 않음)은 `.history\\guides\\language-set\\source\\`(v0.03 · v0.05 · v0.06)\n\n**[주의]**\n- 언어셋의 원본은 엑셀이 아니라 `.history\\guides\\language-set\\db\\` 폴더의 MD 파일(메뉴별 22개 + common · history)입니다. 엑셀은 요청할 때 이 원본에서 뽑습니다.\n- 그래서 v0.07(12-16) 엑셀에는 **오늘 R050에서 넣은 한국어 48개 ID(55줄)가 들어 있지 않습니다.** 반영된 내용을 엑셀로 보시려면 「언어셋 원본을 엑셀로 다시 뽑아 줘」라고 새 요청을 올려 주세요(같은 양식으로 `export\\`에 새 파일을 만듭니다).\n- UX 문서 › 기준데이터의 「언어셋.xlsx」 시트 묶음에도 [엑셀 다운로드] 버튼이 있지만, 그 시트는 예전(v0.03) 엑셀에서 옮긴 것이라 지금 원본과 다릅니다. 확인용으로 쓰지 마세요.\n\n[참고]\n- Figma · 문서는 고치지 않았습니다(질문 답만).\n\n작업 기준: basis 2026-12-15 13:55 · 작업규칙 CURECA 작업규칙 (rules) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 없음 · 화면 정의서 없음\n",
     "shot":  "",
     "shots":  [
 
