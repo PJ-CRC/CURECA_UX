@@ -114,3 +114,5 @@
 {"at":"2026-12-22T06:33:05.836Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Account","tab":"","label":"메시지","key":"","el":"a","area":"main","to":""}
 {"at":"2026-12-22T06:33:08.177Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Account","tab":"","label":"알림 내역","key":"","el":"a","area":"main","to":""}
 {"at":"2026-12-22T06:33:11.439Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Account","tab":"","label":"시작 안내","key":"","el":"a","area":"main","to":"Setup"}
+{"at":"2026-12-22T06:33:11.526Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
+{"at":"2026-12-22T06:33:14.285Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
