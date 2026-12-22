@@ -2,11 +2,11 @@
     "id":  "brex-gram-2_R052",
     "kind":  "request",
     "team":  "cureca",
-    "status":  "대기",
-    "at":  "2026-12-22T14:23:48+09:00",
+    "status":  "진행 중",
+    "at":  "2026-12-22T14:24:48+09:00",
     "createdAt":  "2026-12-22T14:23:48+09:00",
     "by":  "하승현",
-    "doneBy":  "하승현",
+    "doneBy":  "Claude",
     "pc":  "BREX_GRAM_2",
     "reqId":  "R052",
     "fileKey":  "etCQFF3CTf1EA6C79d4BBf",
@@ -17,7 +17,7 @@
     "type":  "요청",
     "layout":  "",
     "text":  "언어셋 원본을 엑셀로 다시 뽑아 줘",
-    "note":  "",
+    "note":  "언어셋 원본 · 엑셀 뽑는 법 확인 중",
     "shot":  "",
     "shots":  [
 
