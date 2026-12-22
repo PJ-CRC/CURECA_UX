@@ -1,0 +1,42 @@
+{
+  "id": "brexui-macbookpro-2-local_R015",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-23T13:27:01+09:00",
+  "createdAt": "2026-12-23T13:26:00+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "reqId": "R015",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Report History",
+  "pageId": "1:81939",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "오늘 변경된 내용 2번방 업데이트 해줘",
+  "note": "작업규칙 STAgora 작업규칙대로 처리 — 2번방(② 파일)으로 옮기는 일은 Workbench가 Common UX Sync 플러그인으로 하고 Claude는 하지 않아서, Figma는 고치지 않았습니다(R012~R014와 같은 요청).\n\n**[이제 하실 일]**\n1. 이 PC의 Figma 데스크톱에 ① 파일(이 파일)과 ② 파일(2번방)을 탭 두 개로 열고, 두 탭 모두 Common UX Sync 플러그인을 켭니다.\n2. Workbench ① 탭 → 「②와 비교」 → 옮길 화면 체크 → 「고른 화면 n개 ②로 복사해 옮기기」\n   - 오늘(12-23) 바뀐 화면(R009~R011): Patient Report LR-PRT · LR-PRT-01-P · LR-PRT-03 · LR-PRT-04 · LR-PRT-05 · Revision history / Report History LR-RTH · LR-RTH-01-P · Revision history\n3. 옮기는 10~20초 동안 Figma 창이 앞으로 오고 키가 눌립니다. 그동안 키보드 · 마우스를 쓰지 마세요.\n\n[참고]\n- 맥은 「시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용」에 Figma AI Run(또는 터미널) 허용이 있어야 키를 대신 누를 수 있습니다. 안 되면 ①에서 ⌘+C, ②에서 ⌘+V를 직접 눌러도 됩니다.\n- 진행 상황은 Workbench 요청 칸 위 「복사 옮기기 · …」 줄에 보입니다. 옮긴 뒤 2번방에서 고칠 것이 있으면 그 탭에서 새 요청을 남겨 주세요.\n\n작업 기준: basis 2026-12-23 13:30 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 glossary · 화면 정의서 없음",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-23T13:27:06+09:00",
+      "text": "R015는 Figma를 고치지 않고 「완료」로 닫았습니다. 2번방에 옮기는 방법을 답변으로 남겼습니다.\n\n- **요청**: 「오늘 변경된 내용 2번방 업데이트 해줘」입니다. 2번방은 STAgora 팀 프로젝트의 ② 파일입니다. R012~R014와 같은 요청입니다.\n- **고치지 않은 이유**: ① 파일에서 ② 파일로 옮기는 일은 Workbench가 Common UX Sync 플러그인으로 합니다. Claude는 화면을 옮기지 않습니다. 그래서 STAgora 작업규칙대로 Figma 파일 열림만 확인했습니다.\n- **답변 내용**: 두 파일을 Figma 탭으로 열고 플러그인을 켭니다. 그 뒤 Workbench 「②와 비교」에서 화면을 골라 「②로 복사해 옮기기」를 누르면 됩니다.\n- **오늘(12-23) 바뀐 화면** (R009~R011, 변경 이력 기준):\n  - Patient Report: LR-PRT · LR-PRT-01-P · LR-PRT-03 · LR-PRT-04 · LR-PRT-05 · Revision history\n  - Report History: LR-RTH · LR-RTH-01-P · Revision history\n\n고친 프레임이 없어서 캡처·변경 이력은 남지 않습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "N765-R015",
+  "case": "",
+  "takeover": null
+}

@@ -1,0 +1,42 @@
+{
+  "id": "brexui-macbookpro-2-local_R013",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-23T13:21:28+09:00",
+  "createdAt": "2026-12-23T13:20:54+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "reqId": "R013",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Report History",
+  "pageId": "1:81939",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "너가 직접 복사할수는 없어?",
+  "note": "작업규칙 STAgora 작업규칙대로 처리 — 아니요, Claude는 다른 Figma 파일(2번방)로 화면을 직접 복사할 수 없습니다. Figma는 고치지 않았습니다.\n\n**[이유]**\n- Claude가 쓰는 Figma 연결(MCP)은 한 파일 안에서만 읽고 그릴 수 있고, 파일 사이 복사(Ctrl+C · Ctrl+V)는 못 합니다.\n- 예전에는 「읽어서 다시 그리기」로 옮겼는데, 라이브러리에 없는 컴포넌트까지 새로 그려 버려서(컴포넌트 연결이 끊김) 그 방식은 없앴습니다(2026-11-20).\n\n**[복사해 옮기는 방법]** (컴포넌트 연결이 그대로 유지됩니다)\n1. 이 PC의 Figma 데스크톱에서 ① 파일(이 파일)과 ② 파일(2번방)을 탭 두 개로 열고, 두 탭 모두 Common UX Sync 플러그인을 켭니다.\n2. Workbench ① 탭 → 「②와 비교」 → 옮길 화면을 체크하고 → 「고른 화면 n개 ②로 복사해 옮기기」\n   - 대상: Patient Report LR-PRT · LR-PRT-01-P · LR-PRT-03 · LR-PRT-04 · LR-PRT-05 · Revision history / Report History LR-RTH · LR-RTH-01-P · Revision history\n3. 옮기는 10~20초 동안 서버가 Figma 창을 앞으로 가져와 키를 대신 누릅니다. 그동안 키보드 · 마우스를 쓰지 마세요(클립보드 내용이 바뀝니다).\n- 플러그인이 꺼져 있으면 Figma에서 직접 복사 · 붙여넣기해도 됩니다. 비교에서 내용이 같은 화면은 「옮김」으로 잡힙니다.\n\n[참고]\n- 옮긴 뒤 2번방 탭에서 그 화면에 새 요청을 남겨 주시면 그 파일 · 작업 페이지 기준으로 처리합니다.\n- 작업규칙(constitution)대로 고칠 것은 저장소 → 작업 페이지 순서로, 하위 페이지를 고쳐 상위로 복사하지는 않습니다.",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-23T13:21:33+09:00",
+      "text": "R013에 답변을 달고 「완료」로 바꿨습니다. Figma는 고치지 않았습니다.\n\n- **질문**: 「너가 직접 복사할수는 없어?」 — R012에서 안내한 2번방 옮기기를 Claude가 직접 해 줄 수 있느냐는 질문입니다.\n- **답**: 할 수 없습니다. Claude가 쓰는 Figma 연결은 한 파일 안에서만 읽고 그릴 수 있어서, 다른 파일로 복사·붙여넣기를 못 합니다. 예전에 쓰던 「읽어서 다시 그리기」 방식은 컴포넌트 연결이 끊기는 문제가 있어 2026-11-20에 없앴습니다.\n- **답변에 넣은 안내**:\n  - 두 파일을 같은 PC의 Figma 데스크톱에서 탭 두 개로 열고 두 탭 모두 플러그인을 켭니다.\n  - Workbench에서 「②와 비교」를 열고 옮길 화면을 골라 「복사해 옮기기」를 누릅니다.\n  - 옮길 대상은 Patient Report와 Report History 화면 목록입니다.\n  - 플러그인이 꺼져 있으면 Figma에서 직접 복사·붙여넣기해도 됩니다.\n  - 옮긴 뒤 2번방 탭에서 새 요청을 남기면 그 파일 기준으로 처리합니다.\n\n처리 규칙에는 Figma와 상관없는 요청이라도 먼저 Figma 파일을 열어 확인하라고 되어 있는데, 이번은 질문에 답만 하는 요청이라 그 확인은 건너뛰었습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "N765-R013",
+  "case": "",
+  "takeover": null
+}

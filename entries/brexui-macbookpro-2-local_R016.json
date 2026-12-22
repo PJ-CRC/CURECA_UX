@@ -1,0 +1,42 @@
+{
+  "id": "brexui-macbookpro-2-local_R016",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-23T13:30:04+09:00",
+  "createdAt": "2026-12-23T13:29:17+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "reqId": "R016",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Report History",
+  "pageId": "1:81939",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "Common UX Sync 플러그인을 켰어. 그 다음은?",
+  "note": "작업규칙 STAgora 작업규칙대로 처리 — 플러그인을 켠 뒤 할 일을 안내합니다(Figma는 고치지 않음).\n**1. 플러그인 연결 확인**\n- 플러그인 창의 원 색을 봅니다: 초록 RUN = 연결됨(끝) / 파랑 = 이 PC와 아직 연결 안 됨 → 원을 누르고 브라우저에 뜬 허용 화면에서 코드가 같은지 보고 「허용」 / 주황 Check = 지금 연 페이지가 작업 페이지가 아님 → **Report History** 페이지로 이동 / 빨강 Error = Workbench 서버 꺼짐 → Workbench 다시 실행\n- 원에 마우스를 올리면 파일 · 작업 페이지 · 마지막 한 일이 보입니다.\n**2. 켜 두기만 하면 되는 것(자동)**\n- Report History 페이지에서 프레임을 고치면 그 프레임 캡처가 Workbench로 자동으로 들어옵니다.\n- 프레임 목록도 자동으로 보냅니다(버튼 없음). 한 프레임만 다시 받으려면 Workbench의 「캡처」.\n**3. 다음 단계 — 요청하기**\n- 시작 안내 5단계 「Claude 연결」(앱 또는 CLI 백그라운드)이 되어 있으면, Workbench 화면에서 고칠 프레임을 고르고 요청 글을 써서 보내면 Claude가 작업규칙대로 Figma에 반영합니다. 이 요청에 답이 온 것으로 보아 Claude 연결은 이미 되어 있습니다.\n- 플러그인이 켜져 있으면 Claude가 패널 행 등 컴포넌트 채우기를 플러그인으로 빠르게 하니, 요청을 처리하는 동안 Figma 데스크톱에서 이 파일 · 플러그인을 켜 둡니다.\n[확인 필요]\nC1 이 PC에 Figma 토큰이 아직 없습니다. 시작 안내 「Figma 토큰」에 넣어 두면 서버가 완료 캡처 · 프레임 목록을 바로 받습니다(없으면 플러그인 · Claude가 대신 받아 조금 느림).\n작업 기준: basis 2026-12-23 13:35 · 작업규칙 STAgora 작업규칙 (작업규칙_STAgora-작업규칙) @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 glossary · 화면 정의서 없음",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-23T13:30:11+09:00",
+      "text": "R016(STAgora 팀)을 「완료」로 바꿨습니다. 질문에 답만 하는 요청이라 Figma는 고치지 않았고, 그래서 `frames`는 빈 목록으로 보냈습니다.\n\n- **확인한 것**: 요청 페이지 Report History가 지금 작업 페이지와 같고, Figma 파일이 열리는 것을 확인했습니다. STAgora 작업규칙에 단계 문서가 없어서 요청 처리 순서대로 바로 답했습니다.\n- **답변 내용** (Workbench 「Claude 답변」에 보임):\n  1. 플러그인 창의 원 색으로 상태를 확인하는 법입니다. 초록이면 연결됨, 파랑이면 PC 연결을 허용해야 함, 주황이면 Report History 페이지로 이동해야 함, 빨강이면 서버가 꺼져 있음입니다.\n  2. 플러그인을 켜 두면 고친 프레임의 캡처와 프레임 목록이 자동으로 들어갑니다.\n  3. 다음 단계는 Workbench에서 프레임을 고르고 요청을 보내는 것입니다. 요청을 처리하는 동안 플러그인은 켜 둬야 합니다.\n- **사람이 볼 것 (C1)**: 이 PC에 Figma 토큰이 없습니다. 시작 안내에서 토큰을 넣어 두면 서버가 완료 캡처와 프레임 목록을 바로 받습니다.\n\nUX가이드는 이 PC에 적용돼 있지 않습니다. 규칙상 UX가이드가 없으면 「보류」로 두게 되어 있지만, 이번 요청은 화면 작업 없이 질문에 답하는 것이라 완료로 처리했습니다. 이 해석이 맞지 않다면 다시 열어야 합니다.\n\n답변 원문은 `workbench/tmp/R016_note.md`에 있습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "N765-R016",
+  "case": "",
+  "takeover": null
+}

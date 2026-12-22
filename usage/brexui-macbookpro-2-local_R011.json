@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R011",
+  "kind": "request",
+  "reqId": "R011",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-23T11:25:09+09:00",
+  "from": "2026-12-23T11:22:02+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Report History",
+  "frame": "",
+  "nodeId": "",
+  "text": "이 페이지도 \n숫자\n$N,NNN$ : 세 자리마다 쉼표(,) 표시\n날짜 및 일시\nYYYY-MM-DD HH:mm:ss\n동일하게 처리해줘",
+  "models": {
+    "claude-opus-5-5": 31
+  },
+  "calls": 31,
+  "input": 64,
+  "cacheWrite": 128816,
+  "cacheRead": 2790694,
+  "output": 19946,
+  "total": 2939520,
+  "usd": 1.9878,
+  "status": "완료",
+  "workMin": 3.1,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 3
+}
