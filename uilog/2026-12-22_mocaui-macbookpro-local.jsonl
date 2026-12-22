@@ -56,3 +56,5 @@
 {"at":"2026-12-22T08:20:28.202Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxyfojym45ud","t":"view","page":"Work","tab":"minutes","from":"","fromTab":"","via":"reload"}
 {"at":"2026-12-22T08:20:30.060Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxyfojym45ud","t":"click","page":"Work","tab":"minutes","label":"#-#-#(화) #:# · 검사실 주간 미팅 & Local 데일리 스크럼작성자 - 유병규","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T08:20:38.109Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxyfojym45ud","t":"click","page":"Work","tab":"minutes","label":"＋ 내 내용 작성","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T08:21:16.947Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxyfojym45ud","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T08:21:21.363Z","pc":"mocaui-macbookpro-local","team":"stagora","sid":"mxyfojym45ud","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
