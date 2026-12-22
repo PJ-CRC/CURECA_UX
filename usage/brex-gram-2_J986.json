@@ -1,0 +1,30 @@
+{
+  "id": "brex-gram-2_J986",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-22T17:30:02+09:00",
+  "from": "2026-12-22T17:28:19+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "기준데이터: 언어셋.xlsx › A.고유명사_용어집 (J986)",
+  "models": {
+    "claude-opus-5-5": 36
+  },
+  "calls": 36,
+  "input": 71,
+  "cacheWrite": 127724,
+  "cacheRead": 2236040,
+  "output": 22149,
+  "total": 2385984,
+  "usd": 1.9123,
+  "status": "완료",
+  "workMin": 1.6
+}
