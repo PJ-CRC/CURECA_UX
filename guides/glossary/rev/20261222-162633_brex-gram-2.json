@@ -1,11 +1,12 @@
 {
-    "rev":  "20261222-162633_brex-gram-2",
-    "by":  "Claude",
-    "at":  "2026-12-22T16:26:33+09:00",
-    "note":  "언어셋.xlsx › A.고유명사_용어집: 첨부 엑셀(CURECA_Language_Set_v0.07_261216)과 같게 칸 서식(정렬 · 줄 바꿈 · 글자색) · 열 너비 · 행 높이 맞춤",
-    "base":  "20261119-141528_brex-06-3",
-    "pc":  "BREX_GRAM_2",
-    "req":  "언어셋.xlsx › A.고유명사_용어집: 첨부 엑셀 파일과 동일하게 스타일 맞춰.",
-    "jobId":  "J984",
-    "file":  "language-set/sheet03.styles.json"
+  "rev": "20261222-162633_brex-gram-2",
+  "by": "Claude",
+  "at": "2026-12-22T16:26:33+09:00",
+  "note": "언어셋.xlsx › A.고유명사_용어집: 첨부 엑셀(CURECA_Language_Set_v0.07_261216)과 같게 칸 서식(정렬 · 줄 바꿈 · 글자색) · 열 너비 · 행 높이 맞춤",
+  "base": "20261119-141528_brex-06-3",
+  "pc": "BREX_GRAM_2",
+  "req": "언어셋.xlsx › A.고유명사_용어집: 첨부 엑셀 파일과 동일하게 스타일 맞춰.",
+  "jobId": "J984",
+  "file": "language-set/sheet03.styles.json",
+  "orig": true
 }
