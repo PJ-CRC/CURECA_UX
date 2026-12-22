@@ -20,3 +20,6 @@
 {"at":"2026-12-22T00:19:56.297Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"click","page":"Agents","tab":"","label":"Mocaui-MacBookPro.local김목화 · 맥","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T00:19:57.677Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"click","page":"Agents","tab":"","label":"Mocaui-MacBookPro.local김목화 · 맥","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T00:19:59.837Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"click","page":"Agents","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-22T00:19:59.977Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-22T00:20:09.947Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"click","page":"Common_UX_Guide","tab":"rule","label":"정책서","key":"tab-policy","el":"tab","area":"main","to":""}
+{"at":"2026-12-22T00:20:09.948Z","pc":"brex-06","team":"cureca","sid":"mxxy24i88zu0","t":"tab","page":"Common_UX_Guide","tab":"policy","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
