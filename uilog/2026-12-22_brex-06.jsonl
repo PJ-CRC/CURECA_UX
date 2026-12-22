@@ -118,3 +118,4 @@
 {"at":"2026-12-22T05:36:48.491Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-22T05:36:51.176Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Figma_Workbench","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
 {"at":"2026-12-22T05:36:51.222Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"view","page":"Work","tab":"schedule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T05:51:05.918Z","pc":"brex-06","team":"cureca","sid":"mxy9jml0u8rq","t":"click","page":"Work","tab":"schedule","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
