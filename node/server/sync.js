@@ -71,7 +71,8 @@ function git(args, o) {
     p.on('close', (c) => { if (done) return; done = true; clearTimeout(t); res({ code: c == null ? -1 : c, out: out.trim() }); });
   });
 }
-const last = (s) => { const l = String(s || '').split('\n').map((x) => x.trim()).filter(Boolean); return l.length ? l[l.length - 1] : ''; };
+// 마지막 줄(git의 hint: 안내 줄은 빼고 - 2026-12-22, 「hint: See the 'Note about fast-forwards'…」만 보여 원인을 알 수 없었다)
+const last = (s) => { const a = String(s || '').split('\n').map((x) => x.trim()).filter(Boolean), l = a.filter((x) => !/^hint:/i.test(x)); return l.length ? l[l.length - 1] : a.length ? a[a.length - 1] : ''; };
 function hasGit() {
   if (C.isMac) { try { if (String(spawnSync('/usr/bin/xcode-select', ['-p'], { encoding: 'utf8' }).stdout || '').trim()) return true; } catch (e) {} try { return spawnSync('which', ['brew']).status === 0; } catch (e) { return false; } }
   const bin = gitBin(); if (!bin) return false;
@@ -83,9 +84,11 @@ function loadSt() {
   const o = core.readJson(F.stat()); if (o) for (const k of ['at', 'checkedAt', 'ok', 'message', 'retrying', 'fails']) if (o[k] != null) st[k] = o[k];
 }
 function saveSt() { const t = F.stat() + '.tmp'; try { fs.writeFileSync(t, JSON.stringify(st, null, 2), 'utf8'); fs.renameSync(t, F.stat()); } catch (e) { try { core.writeJson(F.stat(), st); } catch (x) {} } }
-function done(ok, msg, hard) {
+function done(ok, msg, hard, race) {
   st.busy = false; st.checkedAt = core.now();
-  if (ok) Object.assign(st, { ok: true, message: msg, at: st.checkedAt, retrying: false, fails: 0 });
+  // race(2026-12-22): 다른 PC가 먼저 올려 거절된 것은 고장이 아니다 - 실패로 세지 않고 곧 다시 받아 올린다(PC가 10대로 늘어 3번 연달아 지면 「실패」로 보였다)
+  if (race) Object.assign(st, { ok: true, retrying: true, message: msg });   // 올리기까지 닿았으니 연결 · 권한은 정상
+  else if (ok) Object.assign(st, { ok: true, message: msg, at: st.checkedAt, retrying: false, fails: 0 });
   else {
     st.fails = (parseInt(st.fails, 10) || 0) + 1;
     if (hard || st.fails >= MAX_FAILS || !st.ok) Object.assign(st, { ok: false, retrying: false, message: msg });
@@ -219,12 +222,17 @@ async function syncOnce() {
     hasHead = true;
   }
   if (!hasHead) done(true, '깃허브에 연결했습니다. 아직 공유된 이력이 없습니다.');
-  // 받고(pull) 올린다(push). 그 사이 다른 PC가 먼저 올려 거절되면 바로 다시(최대 3번)
+  // 받고(pull) 올린다(push). 그 사이 다른 PC가 먼저 올려 거절되면 다시 받아 올린다(최대 6번, 2026-12-22).
+  //  PC마다 1 ~ 3초 사이 다른 간격으로 기다려 같은 PC끼리 계속 부딪치지 않게 한다. 6번 다 지면 실패로 세지 않고 다음 차례(5초 뒤)에 다시
+  const RACE = /rejected|fetch first|non-fast-forward|failed to push some refs/i;
   for (let tr = 1; ; tr++) {
     if (remote === 0) await pullMerge(id);
     const ps = await git(['push', '-q', '-u', 'origin', 'refs/heads/history:refs/heads/history']);
     if (!ps.code) break;
-    if (tr < 3 && /rejected|fetch first|non-fast-forward|failed to push some refs/i.test(ps.out)) { remote = 0; await new Promise((r) => setTimeout(r, 300 * tr)); continue; }
+    if (RACE.test(ps.out) && !/permission|denied|403|401|authentication|protected/i.test(ps.out)) {
+      if (tr < 6) { remote = 0; await new Promise((r) => setTimeout(r, 1000 + Math.floor(Math.random() * 2000))); continue; }
+      done(false, '다른 PC가 먼저 올려 다시 받아 올리는 중입니다.', false, true);
+    }
     done(false, '올리기(push) 실패: ' + last(ps.out));
   }
   done(true, '깃과 맞췄습니다.');

@@ -52,20 +52,21 @@ function claudeKind(p) {
 
 let lastBody = '', lastAt = 0;
 // 1분마다(background.js): 이 PC 상태를 모아 바뀌었거나 10분 지났으면 쓴다
-function report(agentInfo) {
+function report(agentInfo, wayOf) {
   if (C.readonly || !core.exists(C.histDir)) return;
   const a = agentInfo(), raw = core.readJson(path.join(C.root, 'workbench', '.agent.json')) || {}, s = core.readSetup(), lg = readLog();
   // 앱(Code 탭) 대화로 감시하는 PC(2026-12-04): 그 대화의 watch_requests가 20초마다 .watcher.json을 쓴다. 백그라운드 감시가 없어도 90초 안이면 「앱으로 감시 중」(오류 · 알림 아님)
   //  자동 시작을 끈 PC(autoWatch false)도 사람이 끈 것이라 「꺼둠」(오류 · 알림 아님)
   const hb = core.readJson(path.join(C.root, 'workbench', '.watcher.json')), hbAt = hb && Date.parse(hb.at), wSec = hbAt ? Math.round((Date.now() - hbAt) / 1000) : null;
   const appWatch = !a.alive && wSec != null && wSec < 90;
+  const way = (() => { try { return wayOf ? wayOf() : String(s.claudeWay || ''); } catch (e) { return String(s.claudeWay || ''); } })();
   const body = {
     pc: C.pcName, slug: C.pcSlug, user: core.meName(), os: C.isMac ? 'mac' : 'windows',
     version: String(core.readText(path.join(C.root, 'VERSION')) || '').trim(),
     // 서버가 막 켜졌을 때(5분 안, 자동 시작 켬)는 감시가 아직 안 떴을 뿐이라 「dead」(오류)가 아니라 「starting」(2026-12-04)
-    alive: !!a.alive, status: a.alive ? a.status : appWatch ? 'app' : s.autoWatch === false ? 'off' : (a.status === 'stopped' ? 'stopped' : process.uptime() < 300 ? 'starting' : (a.status ? 'dead' : 'none')),
+    alive: !!a.alive, status: a.alive ? a.status : appWatch ? 'app' : way === 'app' ? 'appwait' : s.autoWatch === false ? 'off' : (a.status === 'stopped' ? 'stopped' : process.uptime() < 300 ? 'starting' : (a.status ? 'dead' : 'none')),
     msg: String(a.msg || '').slice(0, 200), statusAt: String(raw.at || ''),
-    claude: claudeKind(a.claude), claudeWay: String(s.claudeWay || ''), autoWatch: s.autoWatch !== false,
+    claude: claudeKind(a.claude), claudeWay: way, autoWatch: s.autoWatch !== false,
     events: lg.events, turns: lg.turns,
   };
   const key = JSON.stringify(body);   // watcherAt(20초마다 바뀜)은 비교에서 빼 이력 동기화를 늘리지 않는다

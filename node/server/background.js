@@ -80,7 +80,11 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
   }
   function autoWatch(first) {
     const s = core.readSetup(); if (s.autoWatch === false && !restartWanted()) return;
-    const a = h.agentInfo();
+    const a = h.agentInfo(), way = h.claudeWay ? h.claudeWay() : String(s.claudeWay || '');
+    // 앱으로 연결한 PC인데(안 고름 → 앱) 예전에 띄운 백그라운드 감시가 앱 안의 CLI 로그인에 막혀 있으면 끈다(2026-12-22). 사람이 cli를 고른 PC는 그대로
+    if (a.alive && way === 'app' && !s.claudeWay && a.status === 'login' && !core.exists(path.join(C.root, 'workbench', '.agent_stop'))) {
+      core.writeText(path.join(C.root, 'workbench', '.agent_stop'), 'app ' + new Date().toISOString()); log('Claude 앱으로 연결한 PC라 로그인에 막힌 백그라운드 감시를 끕니다(앱 Code 탭이 감시).'); return;
+    }
     if (a.alive) {
       // 중지 파일 내용 「update …」 = 서버가 업데이트로 끔(에이전트가 「중지 (업데이트)」로 기록). 사람이 [중지]를 누르면 「person …」
       if (agentStale(a)) { core.writeText(RESTART, new Date().toISOString()); core.writeText(path.join(C.root, 'workbench', '.agent_stop'), 'update ' + new Date().toISOString()); log('백그라운드 감시가 예전 코드 · 다른 Claude Code 경로라 새로 띄웁니다.'); }
@@ -89,7 +93,7 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
       return;
     }
     if (restartWanted()) { try { fs.rmSync(RESTART, { force: true }); } catch (e) {} try { h.startAgent(); log('백그라운드 감시를 새 코드로 다시 시작했습니다.'); } catch (e) { log('백그라운드 감시 다시 시작 못 함: ' + e.message); } return; }
-    if (s.claudeWay === 'app') return;   // 5단계에서 「Claude 앱」을 고른 PC는 백그라운드를 저절로 띄우지 않는다(앱 Code 탭이 감시, 2026-11-18)
+    if (way === 'app') return;   // 안 골랐어도 앱으로 보면 같게(2026-12-22) · 5단계에서 「Claude 앱」을 고른 PC는 백그라운드를 저절로 띄우지 않는다(앱 Code 탭이 감시, 2026-11-18)
     if (!first && (a.status === 'stopped' || a.stopping)) return;
     if (!first && core.exists(path.join(C.root, 'workbench', '.agent_stop'))) return;
     if (!h.findClaudeCode()) return;
@@ -217,7 +221,7 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
     }
     // 채팅 작업 사용량(2026-11-26): 10분마다 Claude 앱 대화 중 Figma AI Run에 영향을 준 차례만 사용량으로 남긴다(chatusage.js)
     if (Date.now() >= chatAt && !chatBusy) { chatAt = Date.now() + 10 * 60000; chatBusy = true; require('./chatusage').sweep().catch((e) => errLog('채팅 사용량', e)).then(() => { chatBusy = false; }); }
-    if (Date.now() >= agAt) { agAt = Date.now() + 60000; try { require('./agents').report(h.agentInfo); } catch (e) { errLog('감시 상태 남기기', e); }   // PC별 감시 상태 → .history/agents(2026-11-19)
+    if (Date.now() >= agAt) { agAt = Date.now() + 60000; try { require('./agents').report(h.agentInfo, h.claudeWay); } catch (e) { errLog('감시 상태 남기기', e); }   // PC별 감시 상태 → .history/agents(2026-11-19)
       try { require('./agents').noticeTick(); } catch (e) { errLog('감시 알림', e); }   // 개발 PC: 업데이트 필요 · 감시 멈춤 알림(2026-12-03)
       try { require('./weekly').tick(); } catch (e) { errLog('주간 요약 알림', e); } }   // 금요일 16시 뒤: 팀마다 주간 요약 알림 한 번(2026-12-03)
   }, 1000);
