@@ -208,7 +208,7 @@
 | LID-IVT-134 |  | 사용 | AI 번역 | T/L | txt | {n} rxns ({m} rack) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-135 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} sets) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-04-T / LI-IVT-02-T / LI-IVT-04-T |
 | LID-IVT-136 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} socket) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-02-T / TI-IVT-03-T / LI-IVT-02-T / LI-IVT-03-T |
-| LID-IVT-137 |  | 사용 | AI 번역 | T/L | title | Item Details |  | Artikeldetails | Detalhes do item | Detalles del artículo | Dettagli articolo | Détails de l'article |  | Popup 제목 / 버튼 | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T |
+| LID-IVT-137 |  | 사용 | AI 번역 | T/L | title | Item Details | 항목 상세 정보 | Artikeldetails | Detalhes do item | Detalles del artículo | Dettagli articolo | Détails de l'article |  | Popup 제목 / 버튼 | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T |
 | LID-IVT-138 |  | 사용 | AI 번역 | T/L | txt | {n} ea ({m} sockets) | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / LI-IVT-03-T |
 | LID-IVT-139 |  | 사용 | AI 번역 | T/L | txt | {n} DWPs | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / TI-IVT-04-T / LI-IVT-03-T / LI-IVT-04-T |
 | LID-IVT-140 |  | 사용 | AI 번역 | T/L | txt | {n} racks | - | - | - | - | - | - |  | 수량 · 단위 표기 (단위 미번역) | Inventory | TI-IVT-03-T / LI-IVT-03-T |
@@ -249,3 +249,4 @@
 | 2026-12-11 | LID-RUN-054 · 055 · 056 범례 마침표 뺌 (상태값이라 마침표 없음, 정다예 결정) | 사용자 요청 (정다예) |
 | 2026-12-14 | Tobe · UI 디자인 대조 확정 반영: ref LID-EVT-039 Close · LID-IVT-150 Module-Unit 삭제, LID-IVT-137 Item Details CID에서 TI-IVT-03-T-P · 04-T-P 뺌 (`db/history.md` 항목 이력) | 사용자 요청 (최고관리자) |
 | 2026-12-14 | 표기 규칙 2: LID-IVT-152 · 154 Alert 제목 문장 끝 마침표, LID-IVT-151 {n} items CID에서 TI-IVT-06-T 뺌 (작업 기록 20261214-최고관리자-inventory-usage-count 5단계) | 작업 기록 20261214-최고관리자-inventory-usage-count (최고관리자, R032) |
+| 2026-12-22 | 언어셋 첨부 한국어 반영: 빈 한국어 1칸 채움 (`db/history.md` 항목 이력 2026-12-22 줄) | 언어셋 첨부 이미지, 사용자 요청 R050 (하승현) |

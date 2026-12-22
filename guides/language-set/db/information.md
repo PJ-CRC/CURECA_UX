@@ -87,7 +87,7 @@
 | LID-INF-046 |  | 사용 | AI 번역 | T | txt | Instrument Events | 장비 이벤트 | Geräteereignisse | Eventos do Instrumento | Eventos del Instrumento | Eventi Strumento | Événements de l'instrument |  | 테이블 컬럼 | Information | TI-INF-03-02 |
 | LID-INF-047 |  | 사용 | AI 번역 | T | txt | 00 h | 00시간 | 00h | 00h | 00h | 00h | 00h |  | 누적 시간 표기 | Information | TI-INF-03-02 |
 | LID-INF-048 |  | 사용 | AI 번역 | T | txt | No error events occurred. | 오류 이벤트가 발생하지 않았습니다. | Es sind keine Fehlerereignisse aufgetreten. | Não ocorreram eventos de erro. | No se produjeron eventos de error. | Non si sono verificati eventi di errore. | Aucun événement d'erreur ne s'est produit. |  | Error 0건 빈 화면 문구 | Information | TI-INF-03-02/Case1 |
-| LID-INF-049 |  | 사용 | AI 번역 | T/L | title | Program Info |  | Programminfo | Informações do programa | Información del programa | Informazioni sul programma | Informations sur le programme |  | 화면 제목 | Information | TI-INF / LI-INF |
+| LID-INF-049 |  | 사용 | AI 번역 | T/L | title | Program Info | 프로그램 정보 | Programminfo | Informações do programa | Información del programa | Informazioni sul programma | Informations sur le programme |  | 화면 제목 | Information | TI-INF / LI-INF |
 | LID-STN-015 | ref | 사용 | 법인 검토 완료 | T | txt | No results found. | 검색 결과가 없습니다. | Keine Ergebnisse gefunden. | Nenhum resultado encontrado. | No se encontraron resultados. | Nessun risultato trovato. | Aucun résultat trouvé. |  | 검색 결과 없음 | Information | TI-INF-03-01 |
 | LID-STN-006 | ref | 사용 | 법인 검토 완료 | T | txt | Items | 항목 | Einträge | Itens | Elementos | Elementi | Éléments |  | 목록 총 개수 | Information | TI-INF-03-01 |
 | LID-IVT-151 | ref | 사용 | AI 번역 | T | txt | {n} items | {n}개 항목 | {n} Einträge | {n} itens | {n} elementos | {n} elementi | {n} éléments |  | 노출 개수 Dropdown | Information | TI-INF-03-01 |
@@ -125,7 +125,7 @@
 | LID-INF-056 |  | 사용 | AI 번역 | T | txt | GI-V, GI-B1, GI-B2, GI-P | - | - | - | - | - | - |  | 품목 이름 | Information | TI-INF-03-02 |
 | LID-INF-057 |  | 사용 | AI 번역 | T | txt | RP1, RP2, RP3, PB | - | - | - | - | - | - |  | 품목 이름 | Information | TI-INF-03-02 |
 | LID-INF-058 |  | 사용 | AI 번역 | T | txt | Pick Up Fail |  | Aufnahme fehlgeschlagen | Falha na coleta | Fallo de recogida | Prelievo non riuscito | Échec de la prise |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
-| LID-INF-059 |  | 사용 | AI 번역 | T | txt | Open the door |  | Öffnen Sie die Tür | Abra a porta | Abra la puerta | Aprire lo sportello | Ouvrez la porte |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
+| LID-INF-059 |  | 사용 | AI 번역 | T | txt | Open the door | Door를 여세요 | Öffnen Sie die Tür | Abra a porta | Abra la puerta | Aprire lo sportello | Ouvrez la porte |  | Event History 목록 Description 예시 | Information | TI-INF-03-02 |
 | LID-INF-060 |  | 사용 | AI 번역 | T | btn | Filters | 필터 | Filter | Filtros | Filtros | Filtri | Filtres |  | 1280 목록 필터 버튼 (검색 조건 열고 닫기, Dropdown/Filter) | Information | TI-INF-03-01 |
 
 ## 변경 이력
@@ -137,3 +137,4 @@
 | 2026-11-26 | 언어셋 첨부 반영: 한국어 34칸 채움(그중 공통 글자로 3칸) (`db/history.md` 항목 이력 2026-11-26 줄) | 언어셋 첨부 파일 (하승현, R002), 사용자 요청 R003 (하승현) |
 | 2026-12-11 | Run Report Tobe · UI 문구 대조 확정 반영: LID-STN-012 Details 삭제 → 사용 (TI-INF-03-01 목록 [View] 열 제목), LID-LOG-009 CID TI-INF-03-02 채움 (`db/history.md` 항목 이력 2026-12-11 줄) | Run Report Tobe · UI 문구 대조 확정 3 · 10번 (UI 기준), 사용자 요청 (서보경) |
 | 2026-12-11 | 추가 1 (LID-INF-060 Filters, UI 1280 목록 필터 버튼) (`db/history.md` 항목 이력 2026-12-11 줄) | Run Report Tobe · UI 문구 대조 마지막 점검, 사용자 요청 (서보경) |
+| 2026-12-22 | 언어셋 첨부 한국어 반영: 빈 한국어 2칸 채움 (`db/history.md` 항목 이력 2026-12-22 줄) | 언어셋 첨부 이미지, 사용자 요청 R050 (하승현) |
