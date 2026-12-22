@@ -1,15 +1,15 @@
 {
-  "reportAt": "2026-12-22T18:10:59+09:00",
+  "reportAt": "2026-12-22T18:19:03+09:00",
   "pc": "BREX_GRAM_2",
   "slug": "brex-gram-2",
   "user": "하승현",
   "os": "windows",
   "version": "0.47.9",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: JOBS J989 · 강도 medium",
-  "statusAt": "2026-12-22T18:10:56+09:00",
-  "claude": "따로 설치",
+  "status": "idle",
+  "msg": "마지막 처리: JOBS J991,J990 · 컨텍스트 18%",
+  "statusAt": "2026-12-22T18:18:56+09:00",
+  "claude": "",
   "claudeWay": "cli",
   "autoWatch": true,
   "events": [
@@ -256,12 +256,12 @@
   ],
   "turns": [
     {
-      "at": "2026-12-22T18:10:46+09:00",
-      "what": "JOBS J989",
+      "at": "2026-12-22T18:16:19+09:00",
+      "what": "JOBS J991,J990",
       "resume": false,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-22T18:16:37+09:00",
+      "ok": true,
+      "sec": 351
     },
     {
       "at": "2026-12-22T17:51:33+09:00",
@@ -374,23 +374,7 @@
       "end": "2026-12-22T13:40:04+09:00",
       "ok": true,
       "sec": 103
-    },
-    {
-      "at": "2026-12-15T18:13:56+09:00",
-      "what": "JOBS J893 · 강도 medium",
-      "resume": false,
-      "end": "2026-12-15T18:15:02+09:00",
-      "ok": true,
-      "sec": 59
-    },
-    {
-      "at": "2026-12-15T18:12:03+09:00",
-      "what": "JOBS J892 · 강도 medium",
-      "resume": false,
-      "end": "2026-12-15T18:13:01+09:00",
-      "ok": true,
-      "sec": 50
     }
   ],
-  "watcherAt": "2026-12-22T18:10:33+09:00"
+  "watcherAt": "2026-12-22T18:18:57+09:00"
 }
