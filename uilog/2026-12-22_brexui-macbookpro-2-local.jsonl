@@ -67,3 +67,4 @@
 {"at":"2026-12-22T08:20:30.827Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"#-#-#(화) #:# · 검사실 주간 미팅 & Local 데일리 스크럼작성자 - 유병규","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T08:20:33.692Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"view","page":"Work","tab":"minutes","from":"Common_UX_Guide","fromTab":"rule","via":"reload"}
 {"at":"2026-12-22T08:20:37.760Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T08:21:01.989Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxyf0botd949","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
