@@ -1,0 +1,14 @@
+{
+  "rev": "20261222-135834_brex-gram-2",
+  "by": "하승현",
+  "at": "2026-12-22T13:58:34+09:00",
+  "note": "직접 수정(자동 기록): 언어셋 첨부 이미지, 사용자 요청 R050 (하승현)",
+  "base": "20261216-132942_brex-01",
+  "pc": "BREX_GRAM_2",
+  "req": "",
+  "jobId": "",
+  "file": "../language-set/db/information.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}
