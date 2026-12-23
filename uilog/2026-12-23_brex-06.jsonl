@@ -173,3 +173,6 @@
 {"at":"2026-12-23T05:30:19.088Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"비교 닫기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T05:30:27.916Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
 {"at":"2026-12-23T05:30:33.541Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"비교 닫기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T05:33:56.453Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"제목 없음Page #×","key":"Bz1THtKFE2rp7l255WRtEl","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T05:33:56.548Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T05:34:02.913Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"STAgora&CURECA 세미나 자료✅ AI활용 CURECA 발표자료×","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
