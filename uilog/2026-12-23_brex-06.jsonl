@@ -42,3 +42,13 @@
 {"at":"2026-12-23T01:54:51.598Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Figma_Workbench","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
 {"at":"2026-12-23T01:54:51.922Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Work","tab":"schedule","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-23T01:54:54.343Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Work","tab":"schedule","label":"프로토타입","key":"","el":"a","area":"nav","to":"Prototypes"}
+{"at":"2026-12-23T01:54:54.421Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Prototypes","tab":"","from":"Work","fromTab":"schedule","via":"nav"}
+{"at":"2026-12-23T01:54:56.158Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Prototypes","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
+{"at":"2026-12-23T01:54:56.193Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Projects","tab":"","from":"Prototypes","fromTab":"","via":"nav"}
+{"at":"2026-12-23T01:55:05.406Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Projects","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-23T01:55:05.453Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Agents","tab":"","from":"Projects","fromTab":"","via":"nav"}
+{"at":"2026-12-23T01:55:07.858Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Agents","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T01:55:09.208Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Agents","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T01:55:10.809Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Accounts","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-23T01:55:13.078Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Accounts","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-23T01:55:13.850Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Home","tab":"","from":"Accounts","fromTab":"","via":"nav"}
