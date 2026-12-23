@@ -1,0 +1,14 @@
+{
+  "rev": "20261223-175518_brex-01-25",
+  "by": "서보경",
+  "at": "2026-12-23T17:55:18+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · LI-TSS-PSI-LCR Load Consumables and Reagents into Trolley",
+  "base": "20261203-144135_brex-06",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "asis/material-setup/LI-TSS-PSI-LCR.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}
