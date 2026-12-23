@@ -41,3 +41,6 @@
 {"at":"2026-12-23T06:06:38.973Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-23T06:06:41.657Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"#UX AI 작업방SH.L TEST","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T06:06:41.762Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:08:11.773Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지Common UX · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:08:15.534Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지를 작업 페이지로","key":"pgMk","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:08:17.407Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
