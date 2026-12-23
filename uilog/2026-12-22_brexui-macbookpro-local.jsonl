@@ -158,3 +158,10 @@
 {"at":"2026-12-22T07:21:36.914Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ SH.L TEST · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
 {"at":"2026-12-22T07:21:38.079Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Figma_Workbench","tab":"","label":"#STAgora&CURECA 세미나 자료","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
 {"at":"2026-12-22T07:21:38.179Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-22T07:22:53.532Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Figma_Workbench","tab":"","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-22T07:22:53.731Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Account","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:22:57.241Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Account","tab":"","label":"시작 안내","key":"","el":"a","area":"main","to":"Setup"}
+{"at":"2026-12-22T07:22:57.393Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
+{"at":"2026-12-22T07:22:59.455Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"✓# Figma 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:23:00.559Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"✓# 작업할 Figma 링크","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-22T07:23:02.476Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
