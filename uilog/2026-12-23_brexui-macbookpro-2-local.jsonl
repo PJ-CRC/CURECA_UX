@@ -608,3 +608,4 @@
 {"at":"2026-12-23T07:06:21.458Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 기획서 작성 정책","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T07:06:18.690Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"적용","key":"apply-rule","el":"button","area":"main","to":""}
 {"at":"2026-12-23T07:06:20.033Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T07:07:47.009Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
