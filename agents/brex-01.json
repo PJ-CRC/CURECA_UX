@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-23T12:11:02+09:00",
+  "reportAt": "2026-12-23T12:12:07+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
   "os": "windows",
   "version": "0.47.10",
-  "alive": false,
-  "status": "dead",
+  "alive": true,
+  "status": "idle",
   "msg": "요청을 기다리는 중",
-  "statusAt": "2026-12-23T11:36:29+09:00",
+  "statusAt": "2026-12-23T12:11:57+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -54,5 +54,5 @@
       "sec": 82
     }
   ],
-  "watcherAt": "2026-12-23T11:36:29+09:00"
+  "watcherAt": "2026-12-23T12:11:49+09:00"
 }
