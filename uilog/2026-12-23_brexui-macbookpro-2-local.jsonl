@@ -102,3 +102,5 @@
 {"at":"2026-12-23T04:48:39.730Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
 {"at":"2026-12-23T04:48:39.778Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Change_History","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-23T04:48:41.672Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Change_History","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-23T04:48:41.720Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Usage_Stats","tab":"","from":"Change_History","fromTab":"","via":"nav"}
+{"at":"2026-12-23T04:48:57.079Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Usage_Stats","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
