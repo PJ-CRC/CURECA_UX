@@ -226,3 +226,5 @@
 {"at":"2026-12-23T06:25:49.001Z","pc":"brex-06","team":"stagora","sid":"mxzr0potir4b","t":"view","page":"Figma_Workbench","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-23T06:26:12.696Z","pc":"brex-06","team":"stagora","sid":"mxzr0potir4b","t":"view","page":"Figma_Workbench","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-23T06:26:26.430Z","pc":"brex-06","team":"stagora","sid":"mxzr0potir4b","t":"view","page":"Figma_Workbench","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:26:50.402Z","pc":"brex-06","team":"stagora","sid":"mxzr0potir4b","t":"view","page":"Figma_Workbench","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:26:53.660Z","pc":"brex-06","team":"stagora","sid":"mxzr0potir4b","t":"click","page":"Figma_Workbench","tab":"","label":"레이아웃 선택 안 함","key":"lpick","el":"button","area":"main","to":""}
