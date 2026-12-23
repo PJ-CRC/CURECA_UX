@@ -1,0 +1,36 @@
+{
+  "id": "brexui-macbookpro-2-local_R018",
+  "kind": "request",
+  "reqId": "R018",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-23T13:46:20+09:00",
+  "from": "2026-12-23T13:45:20+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Report History",
+  "frame": "",
+  "nodeId": "",
+  "text": "Revision history · LR-RTH · LR-RTH-01-P를 복사해서 2번방 옮겨줘",
+  "models": {
+    "claude-opus-5-5": 17
+  },
+  "calls": 17,
+  "input": 32,
+  "cacheWrite": 76456,
+  "cacheRead": 947233,
+  "output": 5584,
+  "total": 1029305,
+  "usd": 0.9129,
+  "status": "보류",
+  "workMin": 1,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
