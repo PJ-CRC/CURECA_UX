@@ -4,7 +4,7 @@
   "reqId": "R018",
   "reqType": "요청",
   "team": "stagora",
-  "at": "2026-12-23T13:48:02+09:00",
+  "at": "2026-12-23T13:50:58+09:00",
   "from": "2026-12-23T13:45:20+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -16,19 +16,19 @@
   "nodeId": "",
   "text": "Revision history · LR-RTH · LR-RTH-01-P를 복사해서 2번방 옮겨줘",
   "models": {
-    "claude-opus-5-5": 25
+    "claude-opus-5-5": 31
   },
-  "calls": 25,
-  "input": 49,
-  "cacheWrite": 91875,
-  "cacheRead": 1714823,
-  "output": 10483,
-  "total": 1817230,
-  "usd": 1.2878,
+  "calls": 31,
+  "input": 61,
+  "cacheWrite": 123574,
+  "cacheRead": 1981743,
+  "output": 12916,
+  "total": 2118294,
+  "usd": 1.6435,
   "status": "보류",
-  "workMin": 1.7,
+  "workMin": 2,
   "stats": {
-    "sessions": 1,
+    "sessions": 2,
     "sizeCloses": 0,
     "limits": 0,
     "errors": 0
