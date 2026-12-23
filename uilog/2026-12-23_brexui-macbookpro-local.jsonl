@@ -52,3 +52,6 @@
 {"at":"2026-12-23T06:09:32.800Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"②와 비교","key":"cmpNext","el":"button","area":"main","to":""}
 {"at":"2026-12-23T06:09:36.319Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"고른 화면 #개 ②로 복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T06:09:37.687Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:10:48.862Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"reload"}
+{"at":"2026-12-23T06:10:56.857Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"멈추기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:10:58.485Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"멈추기","key":"","el":"button","area":"dialog","to":""}
