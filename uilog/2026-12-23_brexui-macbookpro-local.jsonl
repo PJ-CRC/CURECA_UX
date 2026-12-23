@@ -100,3 +100,6 @@
 {"at":"2026-12-23T06:20:06.128Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"#UX AI 작업방Cover","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T06:20:06.221Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-23T06:22:39.222Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":""}
+{"at":"2026-12-23T06:22:39.372Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:22:44.043Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"업데이트 v#.#.#","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-23T06:22:45.639Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"지금 업데이트","key":"","el":"button","area":"dialog","to":""}
