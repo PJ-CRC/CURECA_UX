@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "from": {
+        "key": "eCzV8BJIXt1MGdKr3S4fgI",
+        "node": "474:2",
+        "name": "00 표지",
+        "page": "✅ AI활용 CURECA 발표자료"
+      },
+      "to": {
+        "node": "14:2"
+      },
+      "hash": "eb2f987c",
+      "at": "2026-12-23T14:21:10+09:00",
+      "by": "최고관리자",
+      "job": "J1871"
+    }
+  ]
+}
