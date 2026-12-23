@@ -30,3 +30,8 @@
 {"at":"2026-12-23T01:32:21.606Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Account","tab":"","label":"시작 안내!","key":"","el":"a","area":"main","to":"Setup"}
 {"at":"2026-12-23T01:32:21.648Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
 {"at":"2026-12-23T01:32:25.221Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Setup","tab":"","label":"깃허브 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T01:37:55.315Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Setup","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-23T01:37:57.708Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Usage_Stats","tab":"","from":"Setup","fromTab":"","via":"nav"}
+{"at":"2026-12-23T01:37:59.140Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Usage_Stats","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-23T01:37:59.949Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Agents","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
+{"at":"2026-12-23T01:38:17.988Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Agents","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
