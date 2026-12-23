@@ -60,3 +60,10 @@
 {"at":"2026-12-23T05:09:50.537Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Work","tab":"minutes","label":"#-#-#(수) #:# · MS 소모품 트롤리 화면 리뷰작성자 - 하승현 외 #명정책 변경, MS 소모품 t","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T05:20:35.030Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Work","tab":"minutes","label":"업데이트 v#.#.#","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-23T05:20:35.885Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Work","tab":"minutes","label":"지금 업데이트","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T05:20:43.729Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Work","tab":"minutes","label":"새로고침","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T05:20:44.333Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"view","page":"Work","tab":"minutes","from":"Work","fromTab":"minutes","via":"reload"}
+{"at":"2026-12-23T05:20:48.395Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Work","tab":"minutes","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-23T05:20:48.734Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Work","fromTab":"minutes","via":"nav"}
+{"at":"2026-12-23T05:20:53.839Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Common_UX_Guide","tab":"rule","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-23T05:20:55.383Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Common_UX_Guide","tab":"rule","label":"모두 읽음","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T05:21:02.479Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
