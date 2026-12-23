@@ -483,3 +483,4 @@
 {"at":"2026-12-23T08:44:06.129Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
 {"at":"2026-12-23T08:44:13.921Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-23T08:44:13.966Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"Accounts","fromTab":"teams","via":"nav"}
+{"at":"2026-12-23T08:44:28.435Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"Home","fromTab":"","via":"reload"}
