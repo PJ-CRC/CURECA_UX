@@ -1,3 +1,8 @@
 {"at":"2026-12-23T06:03:03.635Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
 {"at":"2026-12-23T06:03:04.043Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Account","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-23T06:03:06.928Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Account","tab":"","label":"시작 안내","key":"","el":"a","area":"main","to":"Setup"}
+{"at":"2026-12-23T06:03:07.049Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
+{"at":"2026-12-23T06:03:08.216Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Setup","tab":"","label":"✓# Figma 로그인","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:03:09.652Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Setup","tab":"","label":"✓# 작업할 Figma 링크","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:03:12.784Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Setup","tab":"","label":"✓# Figma 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:03:19.396Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Setup","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
