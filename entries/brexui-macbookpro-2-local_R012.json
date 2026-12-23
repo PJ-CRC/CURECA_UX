@@ -2,8 +2,8 @@
   "id": "brexui-macbookpro-2-local_R012",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-23T13:19:33+09:00",
+  "status": "완료",
+  "at": "2026-12-23T13:19:39+09:00",
   "createdAt": "2026-12-23T13:13:10+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -18,7 +18,7 @@
   "type": "요청",
   "layout": "",
   "text": "오늘 업데이트 한 것들 \n2번방에 업데이트 해줘",
-  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중\n\n작업 기준: basis 2026-12-17 16:41 · 작업규칙 STAgora 작업규칙 (작업규칙_STAgora-작업규칙) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 glossary · 화면 정의서 없음",
+  "note": "작업규칙 STAgora 작업규칙대로 처리 — 답(Q1: 옮긴 뒤 2번방에서 새 요청)대로 이 요청을 닫습니다. Figma는 고치지 않았습니다.\n\n**[다음에 할 일]**\n- 오늘 바뀐 프레임을 Workbench 「②와 비교」 → 「복사해 옮기기」나 Figma 복사로 2번방 파일(2. STAgora - Seegene Viewer (premium 기획작업))에 옮깁니다.\n  - R009 · R010 Patient Report: LR-PRT · LR-PRT-01-P · LR-PRT-03 · LR-PRT-04 · LR-PRT-05 · Revision history\n  - R011 Report History: LR-RTH · LR-RTH-01-P · Revision history\n- 옮긴 뒤 2번방 탭에서 그 화면에 새 요청을 남겨 주시면 그 파일 · 작업 페이지 기준으로 처리합니다.\n작업 기준: basis 2026-12-17 16:41 · 작업규칙 STAgora 작업규칙 (작업규칙_STAgora-작업규칙) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 glossary · 화면 정의서 없음",
   "shot": "",
   "shots": [],
   "images": [],
@@ -37,6 +37,11 @@
     {
       "at": "2026-12-23T13:14:29+09:00",
       "text": "R012는 **보류**로 두었습니다. Figma는 고치지 않았습니다.\n\n- **이유:** 「2번방」은 다음 단계 Figma 파일 「2. STAgora - Seegene Viewer (premium 기획작업)」을 가리키는 것으로 판단했습니다. 회의록의 「2번방」 용어와 STAgora 프로젝트 목록을 근거로 삼았습니다. 다음 단계로 옮기는 일은 규칙상 Claude가 하지 않고, Workbench 플러그인과 서버가 합니다.\n- **옮길 대상:** 오늘 완료된 요청에서 바뀐 프레임을 note에 정리했습니다.\n  - R009 · R010 (Patient Report): LR-PRT, LR-PRT-01-P, LR-PRT-03, LR-PRT-04, LR-PRT-05, Revision history\n  - R011 (Report History): LR-RTH, LR-RTH-01-P, Revision history\n- **옮기는 방법:** Workbench 「②와 비교」 창에서 위 프레임을 골라 「복사해 옮기기」를 누르거나, Figma에서 직접 복사해 붙여 넣으면 됩니다. 옮긴 뒤 2번방에서 더 고칠 것이 있으면 2번방 탭에서 그 화면에 새 요청을 남기면 됩니다. note에도 같은 안내를 적었습니다.\n- **남긴 질문(Q1):** 「직접 옮기고 이 요청 닫기(추천)」와 「옮긴 뒤 2번방에서 새 요청」 중 하나를 고르게 했습니다. 직접 입력도 할 수 있습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-23T13:19:43+09:00",
+      "text": "R012를 **완료**로 닫았습니다. 고른 답(「옮긴 뒤 2번방 파일에서 고칠 것을 새 요청으로 남김」)대로 처리했고, Figma는 고치지 않았습니다.\n\n- **완료 note:** 오늘 바뀐 프레임 목록과 옮기는 방법을 적었습니다. 방법은 Workbench 「②와 비교」 → 「복사해 옮기기」를 쓰거나 Figma에서 직접 복사하는 것입니다.\n  - R009 · R010 (Patient Report): LR-PRT, LR-PRT-01-P, LR-PRT-03, LR-PRT-04, LR-PRT-05, Revision history\n  - R011 (Report History): LR-RTH, LR-RTH-01-P, Revision history\n- **다음 차례:** 옮긴 뒤 2번방 탭에서 그 화면에 새 요청을 남기면, 그 파일과 작업 페이지 기준으로 처리합니다.\n\n고친 프레임이 없어서 `frames`와 캡처는 보내지 않았습니다.",
       "cut": false
     }
   ],
