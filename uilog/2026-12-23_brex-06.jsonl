@@ -38,3 +38,4 @@
 {"at":"2026-12-23T01:38:18.034Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Home","tab":"","from":"Agents","fromTab":"","via":"nav"}
 {"at":"2026-12-23T01:52:08.558Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-23T01:52:10.403Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T01:52:12.396Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
