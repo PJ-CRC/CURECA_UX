@@ -411,3 +411,5 @@
 {"at":"2026-12-23T08:10:27.568Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Work","tab":"worklogs","from":"Work","fromTab":"schedule","via":"tab"}
 {"at":"2026-12-23T08:10:28.733Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Work","tab":"worklogs","label":"논의 대상#","key":"tab-decisions","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T08:10:28.736Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Work","tab":"decisions","from":"Work","fromTab":"worklogs","via":"tab"}
+{"at":"2026-12-23T08:18:49.437Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Work","tab":"decisions","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-23T08:18:49.492Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"Work","fromTab":"decisions","via":"nav"}
