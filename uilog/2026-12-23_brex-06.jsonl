@@ -390,3 +390,4 @@
 {"at":"2026-12-23T08:03:40.419Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T08:03:41.259Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"고치기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T08:03:42.721Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:03:49.851Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Home","fromTab":"","via":"reload"}
