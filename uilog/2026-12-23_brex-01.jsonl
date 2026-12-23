@@ -104,3 +104,8 @@
 {"at":"2026-12-23T08:32:03.678Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
 {"at":"2026-12-23T08:32:04.762Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"view","page":"Change_History","tab":"","from":"Work","fromTab":"backlog","via":"nav"}
 {"at":"2026-12-23T08:32:11.538Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Change_History","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-23T08:32:11.646Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"view","page":"Work","tab":"schedule","from":"Change_History","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:32:12.453Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"schedule","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:32:12.454Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-23T08:32:18.032Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"Sample Tracking(화면 #개)대기 #작업 중 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:32:23.125Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"R# 완료","key":"","el":"a","area":"main","to":"Figma_Workbench"}
