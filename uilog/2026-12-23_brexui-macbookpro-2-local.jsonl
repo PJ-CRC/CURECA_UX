@@ -859,3 +859,4 @@
 {"at":"2026-12-23T08:35:05.075Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"이 항목 보기","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T08:35:28.954Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"이 항목","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T08:35:29.413Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"문서 전체","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T08:36:02.458Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"문서 수정#","key":"editBtn","el":"button","area":"doc","to":""}
