@@ -21,9 +21,20 @@ module.exports = function register(on, h) {
   const liveTok = () => { const t = readTok(); return !!nn(t.token) && !t.deadAt; };
   const log = (t) => { try { console.log(new Date().toISOString() + ' [figma] ' + t); } catch (e) {} };
 
+  /* 토큰으로 거의 못 읽는 파일(2026-12-23): Figma는 파일이 있는 플랜 · 내 자리(보기 권한)에 따라 파일 읽기 · 캡처를 한 달 몇 번 ~ 20번으로 막는다(무료 플랜 파일 등, 429 · 다시 되기까지 며칠).
+     한 번 걸리면 풀릴 때까지 그 파일은 묻지 않고, 30일 동안 3분마다 하는 확인(verTick)도 하지 않는다(몇 번 안 되는 횟수를 다 써 버리지 않게). 다른 파일은 그대로 한다.
+     figma_low.json(PC별 설정 폴더): { 파일 키: { until, at, why } } */
+  const lowFile = () => path.join(C.setupDir, 'figma_low.json');
+  const lowOf = (key) => { const x = (core.readJson(lowFile()) || {})[key]; return x && x.until > Date.now() ? x : null; };
+  const lowSeen = (key) => { const x = (core.readJson(lowFile()) || {})[key]; return !!x && Date.now() - x.at < 30 * 86400000; };
+  const lowErr = (x) => { const e = new Error(`${x.why}이라 Figma가 토큰으로 읽는 횟수를 막았습니다(${Math.max(1, Math.ceil((x.until - Date.now()) / 86400000))}일쯤 뒤 다시)`); e.status = 429; e.low = true; return e; };
+  h.figmaLow = (key) => !!lowOf(key);
+
   async function figma(pathQ, token, post) {
     const tk = token || nn(readTok().token);
     if (!tk) throw new Error('Figma 토큰이 없습니다. 시작 안내에서 넣어 주세요.');
+    const lk = !post && !token ? (/^\/(?:files\/([^/?]+)(?:\?|\/nodes)|images\/([^/?]+))/.exec(pathQ) || []) : [], lkey = lk[1] || lk[2] || '';   // 파일 읽기 · 캡처만(댓글은 한도가 따로)
+    if (lkey && lowOf(lkey)) throw lowErr(lowOf(lkey));
     const o = { headers: { 'X-Figma-Token': tk }, signal: AbortSignal.timeout(60000) };
     if (post) { o.method = 'POST'; o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(post); }
     const r = await fetch(API + pathQ, o);
@@ -32,6 +43,11 @@ module.exports = function register(on, h) {
     else if (r.ok && !token) { try { const t = readTok(); if (nn(t.token) === tk && t.deadAt) { delete t.deadAt; core.writeJson(tokFile(), t); } } catch (e) {} }
     if (!r.ok) {
       const ra = r.headers.get('retry-after');
+      if (r.status === 429 && lkey && +ra > 600) {
+        const x = { until: Date.now() + +ra * 1000, at: Date.now(), why: r.headers.get('x-figma-plan-tier') === 'starter' ? '무료 플랜 파일' : '보기 권한인 파일' };
+        try { const all = core.readJson(lowFile()) || {}; all[lkey] = x; core.writeJson(lowFile(), all); } catch (e) {}
+        log(`한도 ${lkey.slice(0, 6)}: ${x.why}, ${Math.round(+ra / 3600)}시간 뒤 다시`); throw lowErr(x);
+      }
       const why = r.status === 401 ? '토큰이 만료됐거나 맞지 않습니다(시작 안내에서 새 토큰을 넣어 주세요)' : r.status === 403 ? '토큰이 맞지 않거나 이 파일을 볼 권한이 없습니다(댓글 쓰기는 토큰 권한 Comments: Read and write)' : r.status === 404 ? '파일 · 프레임을 찾지 못했습니다' : r.status === 429 ? 'Figma 사용 한도에 걸렸습니다' + (ra ? `(${ra}초 뒤 다시)` : '') : 'Figma 응답 오류';
       const e = new Error(`${why} (HTTP ${r.status}${j && (j.err || j.message) ? ' · ' + nn(j.err || j.message).slice(0, 120) : ''})`); e.status = r.status; e.retry = +ra || 0; throw e;
     }
@@ -168,7 +184,7 @@ module.exports = function register(on, h) {
         for (let k = 0; ; k++) {
           try { j = await figma(`/files/${encodeURIComponent(key)}/nodes?ids=${encodeURIComponent(part.join(','))}`); break; }
           catch (e) {
-            if (e.status === 429 && k < 3 && (e.retry || 30) <= 90) { if (step) step(0, `Figma 읽기 한도라 ${e.retry || 30}초 기다리는 중`); await new Promise((r) => setTimeout(r, (e.retry || 30) * 1000)); continue; }
+            if (e.status === 429 && !e.low && k < 3 && (e.retry || 30) <= 90) { if (step) step(0, `Figma 읽기 한도라 ${e.retry || 30}초 기다리는 중`); await new Promise((r) => setTimeout(r, (e.retry || 30) * 1000)); continue; }
             if (part.length > 1 && ![401, 403, 404, 429].includes(e.status)) { const m = part.length >> 1; q.push(part.slice(0, m), part.slice(m)); break; }   // 너무 커서 끊기면 나눠 읽는다
             throw e;
           }
@@ -206,8 +222,8 @@ module.exports = function register(on, h) {
       h.xferAct({ id, action: 'check', frames: [...new Set(ia)].map((n) => sa[n] ? { from: n, sig: sa[n] } : { from: n, gone: true }) });
     } catch (e) {
       log('토큰 비교 ' + id + ': ' + e.message);
-      // 토큰으로 볼 수 없는 파일이면 예전처럼 플러그인이 하게 넘긴다. 그 밖(한도 · 끊김)은 실패로 두고 이유를 보인다
-      cmpJob(id, (x) => { x.takenBy = ''; if ([401, 403].includes(e.status)) { x.status = '대기'; x.phase = 'check'; x.noTok = 1; x.note = `토큰으로 볼 수 없습니다(${e.message}) - ${x.from.name || '보내는 파일'}을(를) Figma에서 열고 플러그인을 켜면 확인합니다`; } else { x.status = '실패'; x.note = '비교하지 못했습니다: ' + nn(e.message).slice(0, 300); } });
+      // 토큰으로 볼 수 없거나(권한) 횟수가 막힌 파일이면 예전처럼 플러그인이 하게 넘긴다. 그 밖(잠깐 한도 · 끊김)은 실패로 두고 이유를 보인다
+      cmpJob(id, (x) => { x.takenBy = ''; if ([401, 403].includes(e.status) || e.low) Object.assign(x, h.xferPlug(x), { status: '대기', noTok: 1 }); else { x.status = '실패'; x.note = '비교하지 못했습니다: ' + nn(e.message).slice(0, 300); } });
     } finally { cmpBusy.delete(id); }
   }
   h.figmaCompare = (id) => { compareTok(id).catch(() => {}); };
@@ -233,7 +249,7 @@ module.exports = function register(on, h) {
       const plans = core.readJson(path.join(C.root, 'workbench', 'auto_capture.json')) || {};
       Object.keys(plans).forEach((k) => { try { h.autoFill && h.autoFill(k); } catch (e) {} });   // 자동 캡처 목록에서 대기열 채우기(플러그인이 물을 때와 같게)
       const take = jobsSet((items) => {
-        const wait = items.filter((x) => x.kind === 'capture' && x.status === '대기' && /^\d+:\d+$/.test(nn(x.nodeId)) && h.testKey(nn(x.fileKey))).reverse();   // 먼저 쌓인 것부터
+        const wait = items.filter((x) => x.kind === 'capture' && x.status === '대기' && /^\d+:\d+$/.test(nn(x.nodeId)) && h.testKey(nn(x.fileKey)) && !lowOf(nn(x.fileKey))).reverse();   // 먼저 쌓인 것부터
         if (!wait.length) return null;
         const key = wait.find((x) => !x.auto) ? wait.find((x) => !x.auto).fileKey : wait[0].fileKey;   // 사람이 누른 캡처를 먼저
         const pick = wait.filter((x) => x.fileKey === key).sort((a, b) => (a.auto ? 1 : 0) - (b.auto ? 1 : 0)).slice(0, 10);
@@ -242,7 +258,7 @@ module.exports = function register(on, h) {
       }, true);
       if (!take) return;
       let res = [], err = null;
-      try { res = await capture(take.key, take.nodes, 'Figma API(토큰)', false); } catch (e) { err = e; if (e.status === 429) restUntil = Date.now() + 60000; }
+      try { res = await capture(take.key, take.nodes, 'Figma API(토큰)', false); } catch (e) { err = e; if (e.status === 429 && !e.low) restUntil = Date.now() + 60000; }
       const back = err && (err.status === 429 || err.status === 401);   // 한도 · 거부된 토큰이면 실패로 두지 않고 「대기」(다른 방법이 가져가게)
       jobsSet((items) => {
         const at = core.now();
@@ -266,7 +282,7 @@ module.exports = function register(on, h) {
     const vers = core.readJson(verFile()) || {};
     let dirs = []; try { dirs = fs.readdirSync(C.projRoot, { withFileTypes: true }).filter((d) => d.isDirectory() && h.testKey(d.name)).map((d) => d.name); } catch (e) {}
     for (const key of dirs) {
-      const p = h.readProj(key); if (!p || !p.link) continue;
+      const p = h.readProj(key); if (!p || !p.link || lowSeen(key)) continue;
       try {
         // 바뀜 기준 = lastModified(고치면 바로 바뀜). version은 Figma가 버전 기록을 남길 때(수십 분 간격)만 바뀌어 붙여 넣은 화면을 못 알아챘다(2026-11-16)
         const j = await figma(`/files/${encodeURIComponent(key)}?depth=1`), v = nn(j && (j.lastModified || j.version));
@@ -292,7 +308,7 @@ module.exports = function register(on, h) {
           if (ids.length) { const cur = recap.find((x) => x.key === key); if (cur) { for (const id of ids) if (!cur.ids.includes(id)) cur.ids.push(id); } else recap.push({ key, ids }); log(`Figma 파일 바뀜 ${key.slice(0, 6)} → 작업 페이지 캡처 ${ids.length}개 다시 받기`); }
         }
         vers[key] = v;
-      } catch (e) { if (e.status === 429) { restUntil = Date.now() + 60000; break; } }
+      } catch (e) { if (e.low) continue; if (e.status === 429) { restUntil = Date.now() + 60000; break; } }
     }
     core.writeJson(verFile(), vers);
   }
@@ -301,10 +317,10 @@ module.exports = function register(on, h) {
   // 다시 받기: 5초마다 10개씩(사람이 누른 캡처 작업이 먼저)
   setInterval(async () => {
     if (busyCap || !recap.length || Date.now() < restUntil || !liveTok()) return;
-    const w = core.arr((core.readJson(C.jobFile) || {}).items).some((x) => x && x.kind === 'capture' && x.status === '대기'); if (w) return;
+    const w = core.arr((core.readJson(C.jobFile) || {}).items).some((x) => x && x.kind === 'capture' && x.status === '대기' && !lowOf(nn(x.fileKey))); if (w) return;
     const r = recap[0], ids = r.ids.splice(0, 10); if (!r.ids.length) recap.shift();
     busyCap = true;
-    try { await capture(r.key, ids, 'Figma API(토큰 · 파일 바뀜)', false, true); } catch (e) { if (e.status === 429) { restUntil = Date.now() + 60000; const cur = recap.find((x) => x.key === r.key); if (cur) { for (const id of ids) if (!cur.ids.includes(id)) cur.ids.unshift(id); } else recap.unshift({ key: r.key, ids }); } }
+    try { await capture(r.key, ids, 'Figma API(토큰 · 파일 바뀜)', false, true); } catch (e) { if (e.status === 429 && !e.low) { restUntil = Date.now() + 60000; const cur = recap.find((x) => x.key === r.key); if (cur) { for (const id of ids) if (!cur.ids.includes(id)) cur.ids.unshift(id); } else recap.unshift({ key: r.key, ids }); } }
     finally { busyCap = false; }
   }, 5000);
 
@@ -399,7 +415,7 @@ module.exports = function register(on, h) {
     // deadAt: Figma가 이 토큰을 거부한 시각(만료 · 지운 토큰) — 날짜와 상관없이 바로 「만료됨」
     // days · expires: 만들 때 고른 만료 기간(Figma API는 만료일을 알려 주지 않는다). 기간을 모르는 예전 토큰은 90일(Figma 기본 · 최대)로 본다
     const days = tokDays(t.days);
-    return { token: !!tk, last4: tk ? tk.slice(-4) : '', user: t.user || null, at: nn(t.at), deadAt: nn(t.deadAt), days, daysSet: !!t.days, expires: tk ? expOf(t.at, days) : '' };
+    return { token: !!tk, last4: tk ? tk.slice(-4) : '', user: t.user || null, at: nn(t.at), deadAt: nn(t.deadAt), days, daysSet: !!t.days, expires: tk ? expOf(t.at, days) : '', low: Object.keys(core.readJson(lowFile()) || {}).filter((k) => lowOf(k)) };   // low: 지금 토큰 읽기가 막힌 파일
   });
 
   // ── POST /api/figma {action: token | clear | check | capture} ──
