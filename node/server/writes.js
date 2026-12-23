@@ -369,6 +369,8 @@ module.exports = function register(on, h) {
   // (플러그인이 켜졌는지는 GET /api/jobs의 plugins[fileKey] — 창이 뒤에 있으면 1분에 한 번쯤 물으므로 Claude는 180초 안이면 켜진 것으로 본다)
   // fill(컴포넌트 채우기, 2026-11-24): Claude가 정한 행 데이터(컴포넌트 · 변형 · 글 · 글 꾸밈)를 플러그인이 인스턴스로 만들어 채운다. 모든 팀 공용 —
   //  어떤 컴포넌트를 어디에 채울지는 데이터로 오고(팀 작업규칙이 정함), 프로그램은 특정 팀의 패널 모양을 모른다. 감시(JOBS)에는 나오지 않는다(plugin 몫)
+  const TOKBY = 'Figma API(토큰)';
+  const tokCheck = (x) => ({ phase: 'scan', status: '진행 중', takenBy: TOKBY, fileKey: x.from.key, note: 'Figma 토큰으로 두 파일을 읽어 비교하는 중(Figma · 플러그인을 켜지 않아도 됩니다)' });
   const KINDS = ['capture', 'catalog', 'guide', 'guide-check', 'guide-edit', 'text', 'fill', 'prototype', 'prototype-edit', 'prototype-sync', 'minutes', 'plan', 'transfer', 'weekly'];
   /* fill 데이터 모양 미리 보기(2026-11-27): 모양이 틀린 작업은 플러그인이 받아 몇 분 뒤에야 「실패」였다(R009 J288 · rows가 배열이 아님 등).
      Figma 없이 알 수 있는 것만 바로 돌려준다 — 배열 자리 · 앞 그룹 참조(@n) · 글 값 모양. 이름 경로가 실제로 있는지는 플러그인이 본다 */
@@ -558,6 +560,8 @@ module.exports = function register(on, h) {
             to: { key: nn(t.key), name: nn(t.name).slice(0, 80) || tp.name || '', page: tp.editablePageName || '', pageId: tp.editablePageId, step: parseInt(t.step, 10) || 0 },
             // mode: check = 비교 창의 「바뀐 것 확인」(옮기지 않음), paste = 복사 · 붙여넣기 옮기기. 수정본(edit)은 2026-11-17, 다시 그리는 옮기기(copy)는 11-20에 없앰
             mode: nn(b.mode) === 'paste' ? 'paste' : 'check', priority: nn(b.priority), auto: nn(b.mode) === 'paste' && b.auto !== false };
+          // 옮긴 기록은 없지만 받는 쪽에 이름이 같은 화면(비교 창 「같은 이름 · 다름」)을 사람이 바꿔 끼우기로 고른 짝(2026-12-23). GET record가 붙여넣는 동안만 기록처럼 보여 준다
+          if (xfer.mode === 'paste') xfer.pair = core.arr(b.pair).filter((x) => x && /^\d+:\d+$/.test(nn(x.from)) && /^\d+:\d+$/.test(nn(x.to)) && ids.includes(nn(x.from))).slice(0, 200).map((x) => ({ from: nn(x.from), to: nn(x.to) }));
           key = xfer.from.key; nid = '';
         }
         if (kind === 'guide-check' || kind === 'guide-edit') { nid = ''; if (!GID_RE.test(nn(b.guide)) || !core.exists(path.join(T.guideRoot, nn(b.guide), 'meta.json'))) throw new Error('가이드를 찾지 못했습니다: ' + nn(b.guide)); }
@@ -628,7 +632,9 @@ module.exports = function register(on, h) {
           if (pickEffort(b.effort)) hit.effort = pickEffort(b.effort);
           // ②(받는 파일)에도 플러그인이 켜져 있으면 먼저 ② 작업 페이지를 읽어 Figma에서 직접 복사해 옮긴 화면도 찾는다(2026-11-17, phase scan → check)
           const toLive = xfer && xfer.mode === 'check' && C.pluginKeys && Date.now() - (C.pluginKeys[xfer.to.key] || 0) < 180000;   // 3분: Figma 창이 뒤에 있으면 플러그인이 1분에 한 번쯤만 묻는다
-          if (toLive) { Object.assign(hit, xfer, { phase: 'scan', fileKey: xfer.to.key, scanSkip: core.arr(xRecRead(xfer.to.key).items).filter((x) => x && x.to && x.to.node).map((x) => x.to.node), note: (xfer.to.name || '받는 파일') + '의 플러그인이 작업 페이지 화면을 읽은 뒤 ' + (xfer.from.name || '보내는 파일') + '에서 바뀐 것 확인(옮기지 않음)' }); if (!hit.name) hit.name = '비교 · ' + (xfer.to.name || '다음 단계'); }
+          // Figma 토큰이 있으면 서버가 두 파일을 직접 읽어 비교한다(2026-12-23, figma.js compareTok) - 플러그인을 켜지 않아도 된다
+          if (xfer && xfer.mode === 'check' && h.figmaHasToken && h.figmaHasToken()) { Object.assign(hit, xfer, tokCheck(xfer)); if (!hit.name) hit.name = '비교 · ' + (xfer.to.name || '다음 단계'); }
+          else if (toLive) { Object.assign(hit, xfer, { phase: 'scan', fileKey: xfer.to.key, scanSkip: core.arr(xRecRead(xfer.to.key).items).filter((x) => x && x.to && x.to.node).map((x) => x.to.node), note: (xfer.to.name || '받는 파일') + '의 플러그인이 작업 페이지 화면을 읽은 뒤 ' + (xfer.from.name || '보내는 파일') + '에서 바뀐 것 확인(옮기지 않음)' }); if (!hit.name) hit.name = '비교 · ' + (xfer.to.name || '다음 단계'); }
           else if (xfer && xfer.mode === 'paste') { Object.assign(hit, xfer, { phase: 'select', note: (xfer.from.name || '보내는 파일') + '을(를) Figma에서 열고 플러그인을 켜면 옮길 화면을 골라 둡니다' }); if (!hit.name) hit.name = '복사 · ' + xfer.from.nodeIds.length + '개 → ' + (xfer.to.name || '다음 단계'); }
           else if (xfer && xfer.mode === 'check') { Object.assign(hit, xfer, { phase: 'check', note: (xfer.from.name || '보내는 파일') + '을(를) Figma에서 열고 플러그인을 켜면 바뀐 것 확인 시작(옮기지 않음)' }); if (!hit.name) hit.name = '비교 · ' + (xfer.to.name || '다음 단계'); }
           else if (xfer) { Object.assign(hit, xfer, { phase: 'read', note: (xfer.from.name || '보내는 파일') + '을(를) Figma에서 열고 플러그인을 켜면 옮기기 시작' });
@@ -645,6 +651,8 @@ module.exports = function register(on, h) {
             if (kind === 'prototype' && b.page && /^\d+:\d+$/.test(nn(b.page.id))) hit.page = { id: nn(b.page.id), name: nn(b.page.name) };
           }
           items = [hit].concat(items);
+        } else if (kind === 'transfer' && hit.status === '대기' && !hit.noTok && h.figmaHasToken && h.figmaHasToken()) {
+          Object.assign(hit, tokCheck(xfer));   // 플러그인을 기다리던 비교: 이제 토큰이 있으니 서버가 이어받는다
         } else if (kind === 'prototype-sync') {
           // 같은 프로토타입의 「대기」 맞추기에 이번 화면을 더한다(2026-12-04 점검: 예전에는 앞 작업만 돌려주고 새 화면을 버렸다 — 문서는 「합친다」)
           const have = new Set(core.arr(hit.frames).map((f) => f && nn(f.nodeId)));
@@ -716,6 +724,7 @@ module.exports = function register(on, h) {
     if (hit && hit.kind === 'guide-check' && ['add', 'update', 'stop'].includes(nn(b.action))) saveCheckLog(hit);
     if (hit && hit.kind === 'plan' && ['add', 'update', 'stop'].includes(nn(b.action))) planMark(hit);   // 다른 PC에 보이는 DS 처리 표시(2026-12-04)
     if (jobUsageId && hit && CLAUDE_JOBS.includes(nn(hit.kind))) jobUsage(hit, T);
+    if (b.action === 'add' && hit && hit.kind === 'transfer' && hit.mode === 'check' && hit.takenBy === TOKBY && h.figmaCompare) h.figmaCompare(hit.id);   // 같은 작업이 돌고 있으면 그대로 둔다
     // 복사 옮기기를 맡기면 ① 탭을 앞으로(뒤에 있는 탭의 플러그인은 거의 멈춰 있다 — keys.js showTab)
     //  그 전에 지금 창 상태(맨 앞 창 · Figma 최소화)를 작업에 적어 두고, 끝나면 되돌린다(restoreWin)
     if (b.action === 'add' && hit && hit.kind === 'transfer' && hit.mode === 'paste' && hit.phase === 'select' && hit.auto && h.showTab) {
@@ -751,6 +760,7 @@ module.exports = function register(on, h) {
   //  1) 보내는 파일 플러그인: GET record(받는 쪽 기록) → 바뀐 · 새 프레임만 읽어 put(+ 이미지 img) → 작업이 build 단계 · 받는 파일 키로
   //  2) 받는 파일 플러그인: GET 데이터 · 이미지 → 만들기 → done(기록 · 프레임 목록 · 수정본이면 Claude 수정 요청)
   const xDir = path.join(C.root, 'workbench', 'transfer');
+  h.xferRec = (k) => xRecRead(k); h.xferAct = (b) => xAct(b);   // 토큰 비교(figma.js)가 같은 판정 · 기록을 쓴다
   // 받는 쪽 기록: .history(깃 공유)에 둔다 — 다른 PC에서 보내도 바꿔 끼우고 비교도 같게(2026-11-17, 예전 projects/{key}/transfer.json은 읽기만)
   const xRec = (k) => path.join(C.histDir, 'transfer', k + '.json');
   const xRecRead = (k) => core.readJson(xRec(k)) || core.readJson(path.join(h.projDir(k), 'transfer.json')) || { items: [] };
@@ -758,13 +768,22 @@ module.exports = function register(on, h) {
   const xJob = (id) => { const jj = core.readJson(C.jobFile) || { items: [] }; return { jj, j: core.arr(jj.items).find((x) => x && x.id === nn(id) && x.kind === 'transfer') }; };
   const xSave = (jj) => core.writeJson(C.jobFile, { version: (parseInt(jj.version, 10) || 0) + 1, items: core.arr(jj.items) });
   on('GET', '/api/transfer', ({ q }) => {
-    if (q.get('record')) { const k = q.get('record'); if (!h.testKey(k)) throw new Error('잘못된 파일 키입니다.'); return xRecRead(k); }
+    if (q.get('record')) { const k = q.get('record'); if (!h.testKey(k)) throw new Error('잘못된 파일 키입니다.');
+      const r = xRecRead(k), add = [];
+      for (const j of core.arr((core.readJson(C.jobFile) || {}).items)) if (j && j.kind === 'transfer' && j.mode === 'paste' && ['paste', 'pasting'].includes(j.phase) && j.status === '진행 중' && j.to && j.to.key === k) for (const p of core.arr(j.pair)) add.push({ from: { key: j.from.key, node: p.from }, to: { node: p.to } });
+      return add.length ? Object.assign({}, r, { items: core.arr(r.items).concat(add) }) : r; }
     const id = nn(q.get('id')); if (!/^J\d{3,}$/.test(id)) throw new Error('잘못된 작업 ID입니다.');
     if (q.get('img')) { const hs = nn(q.get('img')); if (!/^[0-9a-f]{40}$/.test(hs)) throw new Error('잘못된 이미지입니다.'); const f = path.join(xDir, id, hs + '.bin'); return core.exists(f) ? { b64: fs.readFileSync(f).toString('base64') } : { b64: '' }; }
     return core.readJson(path.join(xDir, id, 'data.json')) || { frames: [] };
   });
-  on('POST', '/api/transfer', async ({ body }) => {
-    const b = await body(); const id = nn(b.id); if (!/^J\d{3,}$/.test(id)) throw new Error('잘못된 작업 ID입니다.');
+  on('POST', '/api/transfer', async ({ body }) => xAct(await body()));
+  // 확인값(크기.크기.레이어 수.글자.컴포넌트[.모양])이 어디가 다른지. 모양(위치 · 색 · 선)은 토큰 비교에만 있다
+  function sigWhy(a, b) {
+    const x = nn(a).split('.'), y = nn(b).split('.'); if (x.length < 5 || x.length !== y.length) return '';
+    return [x[0] !== y[0] || x[1] !== y[1] ? '크기' : '', x[3] !== y[3] ? '글자' : '', x[2] !== y[2] ? '레이어 수' : '', x[4] !== y[4] ? '컴포넌트' : '', x[5] !== y[5] ? '모양' : ''].filter(Boolean).join(' · ');
+  }
+  function xAct(b) {
+    const id = nn(b.id); if (!/^J\d{3,}$/.test(id)) throw new Error('잘못된 작업 ID입니다.');
     const { jj, j } = xJob(id); if (!j) throw new Error('옮기기 작업을 찾지 못했습니다: ' + id);
     const now = core.now();
     switch (nn(b.action)) {
@@ -848,15 +867,15 @@ module.exports = function register(on, h) {
       case 'scan': {
         if (j.phase !== 'scan') throw new Error('② 화면 읽기 단계가 아닙니다: ' + id);
         // ② 작업 페이지 화면마다 내용 확인값(sig: 크기 · 레이어 수 · 글자 · 컴포넌트 이름 — 파일이 달라도 같게 나옴). rec = 이미 기록이 있는 ② 화면
-        const scan = core.arr(b.frames).filter((x) => x && /^\d+:\d+$/.test(nn(x.node))).slice(0, 300).map((x) => ({ node: nn(x.node), name: nn(x.name).trim(), sig: nn(x.sig), rec: x.rec ? 1 : 0 }));
+        const scan = core.arr(b.frames).filter((x) => x && /^\d+:\d+$/.test(nn(x.node))).slice(0, 1000).map((x) => ({ node: nn(x.node), name: nn(x.name).trim(), sig: nn(x.sig), rec: x.rec ? 1 : 0 }));
         const recFrom = new Set(core.arr(xRecRead(j.to.key).items).filter((x) => x && x.from && x.from.key === j.from.key).map((x) => x.from.node));
         const names = new Set(scan.filter((x) => !x.rec).map((x) => x.name).filter(Boolean)), cat = core.readJson(path.join(h.projDir(j.from.key), 'catalog.json')) || {};
         const pg = core.arr(cat.pages).find((p) => p && p.id === j.from.pageId) || core.arr(cat.pages).find((p) => p && p.editable) || {};
         // 짝 후보: 기록이 없는 ① 화면 중 ②에 같은 이름이 있는 것(이름은 후보를 줄이는 데만 쓰고, 짝은 내용 확인값이 같아야 짓는다)
-        const cands = core.arr(pg.frames).filter((f) => f && names.has(nn(f[1]).trim()) && !recFrom.has(f[0]) && !(f[7] && recFrom.has(f[7]))).map((f) => ({ node: f[0], name: nn(f[1]).trim() })).slice(0, 200);
+        const cands = core.arr(pg.frames).filter((f) => f && names.has(nn(f[1]).trim()) && !recFrom.has(f[0]) && !(f[7] && recFrom.has(f[7]))).map((f) => ({ node: f[0], name: nn(f[1]).trim() })).slice(0, 1000);
         j.scan = scan; j.cands = cands; j.scanned = 1;   // ②를 읽었음(화면이 0개여도 — 「못 읽음」과 구분, 2026-11-20)
         // 짝 후보도 ①에서 확인값을 내게 넣는다(2026-12-04 — 이 줄이 위 주석 끝에 붙어 실행되지 않아, 손으로 옮긴 화면이 짝으로 잡히지 않았다)
-        j.from.nodeIds = [...new Set(core.arr(j.from.nodeIds).concat(cands.map((x) => x.node)))].slice(0, 400);
+        j.from.nodeIds = [...new Set(core.arr(j.from.nodeIds).concat(cands.map((x) => x.node)))].slice(0, 1000);
         j.phase = 'check'; j.fileKey = j.from.key; j.status = '대기'; j.takenBy = ''; j.updatedAt = now;
         j.note = `② 화면 ${scan.length}개 읽음 — ${j.from.name || '보내는 파일'}에서 확인 대기(Figma에서 열고 플러그인 켜기)`;
         xSave(jj); return { ok: true, job: j };
@@ -887,13 +906,19 @@ module.exports = function register(on, h) {
             xRecWrite(j.to.key, { items: all }); found = pairs.length;
           }
         }
+        // 이름만 같은 화면(2026-12-23): 옮긴 것으로 보지는 않지만, 양쪽에 그 이름이 하나씩뿐이면 「받는 쪽에 같은 이름 · 다름」으로 알려 준다(사람이 바꿔 끼울지 고른다)
+        const named = [];
+        if (scan.length) {
+          const cnt = (a) => { const m = {}; for (const x of a) m[x.name] = (m[x.name] || 0) + 1; return m; }, cn = cnt(core.arr(j.cands)), sn = cnt(scan), taken = new Set(rec.map((x) => x.to && x.to.node));
+          for (const x of core.arr(j.cands)) if (!recOf[x.node] && cn[x.name] === 1 && sn[x.name] === 1) { const s2 = scan.find((y) => y.name === x.name); if (s2 && !s2.rec && !taken.has(s2.node)) named.push({ from: x.node, to: s2.node, why: sigWhy((items.find((y) => y.from === x.node) || {}).sig, s2.sig) }); }
+        }
         // 옮긴 화면마다 상태(st): same · changed · gone2(②에 없음) · gone(①에 없음)
         for (const x of items) {
           const r = recOf[x.from]; if (!r) continue;
           if (x.err) x.st = 'unk';   // 확인 못 한 화면은 「확인 전」 그대로(다음 확인 때 다시)
           else if (x.gone) x.st = 'gone';
-          else if (direct) { const s2 = sigOf[r.to && r.to.node]; x.st = s2 == null ? 'gone2' : s2 === x.sig ? 'same' : 'changed'; x.by2 = 1; }
-          else x.st = r.hash === x.hash ? 'same' : 'changed';
+          else if (direct) { const s2 = sigOf[r.to && r.to.node]; x.st = s2 == null ? 'gone2' : s2 === x.sig ? 'same' : 'changed'; x.by2 = 1; if (x.st === 'changed') x.why = sigWhy(x.sig, s2); }
+          else x.st = !r.hash ? 'unk' : r.hash === x.hash ? 'same' : 'changed';   // 토큰 비교로 지은 짝은 옮길 때 해시가 없다
         }
         // ②를 직접 읽어 ②에 없다고 확인된 화면(gone2)은 옮긴 기록을 지운다 → 비교 창에서 「안 옮김」(2026-11-20 — 「②에서 없어짐」으로 남겨 두지 않는다).
         //  다시 옮기면 새로 붙는다(바꿔 끼울 ② 화면이 없으므로)
@@ -904,10 +929,10 @@ module.exports = function register(on, h) {
           xRecWrite(j.to.key, { items: keep });
           for (const x of drop) delete recOf[x.from];
         }
-        delete j.scan; delete j.cands; delete j.scanned;
+        delete j.scan; delete j.cands; delete j.scanned; delete j.noTok;
         const mine = items.filter((x) => recOf[x.from]);
         const changed = mine.filter((x) => x.st === 'changed').length, gone = mine.filter((x) => x.st === 'gone').length, gone2 = drop.length;
-        j.compare = { at: now, items: mine, changed, gone, gone2, direct: direct ? 1 : 0 }; j.status = '완료'; j.phase = 'done'; j.updatedAt = now;
+        j.compare = { at: now, items: mine, named, changed, gone, gone2, direct: direct ? 1 : 0 }; j.status = '완료'; j.phase = 'done'; j.updatedAt = now;
         j.note = `바뀐 것 확인: 옮긴 화면 ${mine.length}개 중 ${direct ? '②가 ①과 다름' : '옮긴 뒤 바뀜'} ${changed}개` + (found ? ` (기록에 없던 옮긴 화면 ${found}개 찾음)` : '') + (mine.some((x) => x.err) ? ` · Figma 연결이 늦어 확인 못 함 ${mine.filter((x) => x.err).length}개(다음 확인 때 다시)` : '') + (gone2 ? ` · ②에 없어 「안 옮김」으로 돌림 ${gone2}개` : '') + (gone ? ` · ①에서 없어짐 ${gone}개` : '');
         xSave(jj); return { ok: true, job: j };
       }
@@ -915,7 +940,7 @@ module.exports = function register(on, h) {
       case 'fail': { if (!['대기', '진행 중'].includes(nn(j.status))) return { ok: true, job: j }; try { fs.rmSync(path.join(xDir, id), { recursive: true, force: true }); } catch (e) {} j.status = '실패'; j.note = nn(b.note).slice(0, 500) || '옮기지 못함'; j.updatedAt = now; xSave(jj); if (j.mode === 'paste' && j.restore && h.restoreWin) h.restoreWin(j.restore).catch(() => {}); return { ok: true, job: j }; }
       default: throw new Error('알 수 없는 action: ' + nn(b.action));
     }
-  });
+  }
 
   // ── 프로젝트(Ensure-Proj · Save-Proj · Set-EditablePage) ──
   function saveProj(p) { core.writeJson(path.join(h.projDir(p.key), 'project.json'), p); }

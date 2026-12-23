@@ -33,7 +33,7 @@ module.exports = function register(on, h) {
     if (!r.ok) {
       const ra = r.headers.get('retry-after');
       const why = r.status === 401 ? '토큰이 만료됐거나 맞지 않습니다(시작 안내에서 새 토큰을 넣어 주세요)' : r.status === 403 ? '토큰이 맞지 않거나 이 파일을 볼 권한이 없습니다(댓글 쓰기는 토큰 권한 Comments: Read and write)' : r.status === 404 ? '파일 · 프레임을 찾지 못했습니다' : r.status === 429 ? 'Figma 사용 한도에 걸렸습니다' + (ra ? `(${ra}초 뒤 다시)` : '') : 'Figma 응답 오류';
-      const e = new Error(`${why} (HTTP ${r.status}${j && (j.err || j.message) ? ' · ' + nn(j.err || j.message).slice(0, 120) : ''})`); e.status = r.status; throw e;
+      const e = new Error(`${why} (HTTP ${r.status}${j && (j.err || j.message) ? ' · ' + nn(j.err || j.message).slice(0, 120) : ''})`); e.status = r.status; e.retry = +ra || 0; throw e;
     }
     return j;
   }
@@ -143,6 +143,76 @@ module.exports = function register(on, h) {
     return { ok: true, pages: pages.length, frames: pages.reduce((a, x) => a + x.frames.length, 0) };
   }
   h.figmaCatalog = buildCatalog;
+
+  /* ── 토큰으로 두 파일 비교(2026-12-23, transfer mode check): 플러그인 없이 서버가 ① · ② 작업 페이지 화면을 읽어 화면마다 확인값을 내고,
+     판정 · 기록은 플러그인 비교와 같은 코드(writes.js xAct scan → check)가 한다. 읽기만 한다. Claude 사용량 0 ──
+     확인값: 크기.크기.레이어 수.글자.컴포넌트 이름.모양(레이어마다 종류 · 화면 안 위치 · 크기 · 색 · 선 · 모서리 · 글꼴). 복사한 화면은 두 파일에서 같게 나온다
+     (컴포넌트 · 스타일 id는 파일마다 달라 넣지 않는다. 숨긴 레이어는 뺀다) */
+  const fnv = (s) => { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193); } return (x >>> 0).toString(36); };
+  function nodeSig(d) {
+    const root = d.document, R = root.absoluteBoundingBox || {}, rd = (v) => Math.round((+v || 0) + 0.02);   // 0.5 근처 소수 오차로 반올림이 갈리지 않게
+    const paint = (a) => core.arr(a).filter((p) => p && p.visible !== false).map((p) => [p.type, p.color ? [p.color.r, p.color.g, p.color.b, p.color.a].map((v) => Math.round((v == null ? 1 : v) * 255)).join() : '', p.opacity == null ? '' : p.opacity.toFixed(2), nn(p.imageRef), core.arr(p.gradientStops).map((g) => [g.color.r, g.color.g, g.color.b, g.color.a].map((v) => Math.round(v * 255)).join() + '@' + (+g.position).toFixed(2)).join()].join('/')).join('+');
+    const one = (x) => { const q = x.absoluteBoundingBox || {}, s = x.style || {}; return [x.type, rd(q.x - R.x), rd(q.y - R.y), rd(q.width), rd(q.height), paint(x.fills), paint(x.strokes), core.arr(x.strokes).length ? x.strokeWeight : '', nn(x.cornerRadius), x.opacity == null ? '' : x.opacity.toFixed(2), s.fontFamily, s.fontWeight, s.fontSize, s.textDecoration, s.textAlignHorizontal].join('|'); };
+    const txt = [], comp = [], look = [['', paint(root.fills), paint(root.strokes)].join('|')]; let n = 0;
+    const walk = (x) => { if (!x || x.visible === false) return; n++; look.push(one(x)); if (x.type === 'TEXT') txt.push(nn(x.characters)); if (x.type === 'INSTANCE') comp.push(nn((d.components && d.components[x.componentId] || {}).name).split(' / ').pop().trim()); core.arr(x.children).forEach(walk); };
+    core.arr(root.children).forEach(walk);
+    return [rd(R.width), rd(R.height), n, fnv(txt.join('\u0001')), fnv(comp.join('\u0001')), fnv(look.join('\n'))].join('.');
+  }
+  const sigCache = {};   // 파일마다 { ver(lastModified), m: {노드: 확인값 | null(없음)} } - 파일이 그대로면 다시 읽지 않는다
+  async function sigsOf(key, ver, ids, step) {
+    const c = sigCache[key] && sigCache[key].ver === ver ? sigCache[key] : (sigCache[key] = { ver, m: {} });
+    const q = []; const need = [...new Set(ids)].filter((id) => !(id in c.m)); for (let i = 0; i < need.length; i += 40) q.push(need.slice(i, i + 40));   // 요청 하나에 화면 수와 상관없이 5초쯤 걸려(큰 파일) 크게 묶는다
+    const work = async () => {
+      while (q.length) {
+        const part = q.shift(); let j = null;
+        for (let k = 0; ; k++) {
+          try { j = await figma(`/files/${encodeURIComponent(key)}/nodes?ids=${encodeURIComponent(part.join(','))}`); break; }
+          catch (e) {
+            if (e.status === 429 && k < 3 && (e.retry || 30) <= 90) { if (step) step(0, `Figma 읽기 한도라 ${e.retry || 30}초 기다리는 중`); await new Promise((r) => setTimeout(r, (e.retry || 30) * 1000)); continue; }
+            if (part.length > 1 && ![401, 403, 404, 429].includes(e.status)) { const m = part.length >> 1; q.push(part.slice(0, m), part.slice(m)); break; }   // 너무 커서 끊기면 나눠 읽는다
+            throw e;
+          }
+        }
+        if (j) for (const id of part) { const d = j.nodes && j.nodes[id]; c.m[id] = d && d.document ? nodeSig(d) : null; }
+        if (j && step) step(part.length);
+      }
+    };
+    await Promise.all([work(), work()]);
+    return c.m;
+  }
+  // 프레임 목록이 파일보다 오래됐으면 새로 받는다 → { ver, 작업 페이지 화면들 }
+  async function pageOf(key, pageId, who) {
+    const j = await figma(`/files/${encodeURIComponent(key)}?depth=1`), ver = nn(j && (j.lastModified || j.version)), cf = path.join(h.projDir(key), 'catalog.json');
+    let cat = core.readJson(cf); if (!cat || !(Date.parse(nn(cat.savedAt)) >= Date.parse(ver))) { await buildCatalog(key); cat = core.readJson(cf); }
+    const pg = core.arr(cat && cat.pages).find((p) => p && p.id === pageId); if (!pg) throw new Error(`${who}의 작업 페이지를 Figma에서 찾지 못했습니다(지웠거나 바뀜). 그 탭에서 작업 페이지를 다시 고르세요.`);
+    return { ver, frames: core.arr(pg.frames).filter((f) => f && !/^옮긴 컴포넌트 \(예전 라이브러리\)/.test(nn(f[6]))) };
+  }
+  const cmpBusy = new Set();
+  const cmpJob = (id, fn) => jobsSet((items) => { const x = items.find((y) => y.id === id); if (!x || x.status !== '진행 중' || x.takenBy !== 'Figma API(토큰)') return null; fn(x); x.updatedAt = core.now(); return x; }, true);
+  async function compareTok(id) {
+    if (cmpBusy.has(id)) return; cmpBusy.add(id);
+    try {
+      const j = core.arr((core.readJson(C.jobFile) || {}).items).find((x) => x && x.id === id); if (!j) return;
+      const [a, b] = await Promise.all([pageOf(j.from.key, j.from.pageId, j.from.name || '보내는 파일'), pageOf(j.to.key, j.to.pageId, j.to.name || '받는 파일')]);
+      const mine = new Set(); a.frames.forEach((f) => { mine.add(f[0]); if (f[7]) mine.add(f[7]); });
+      const rec = core.arr(h.xferRec(j.to.key).items).filter((x) => x && x.from && x.from.key === j.from.key && x.to && x.to.node && mine.has(x.from.node)), recTo = new Set(core.arr(h.xferRec(j.to.key).items).map((x) => x && x.to && x.to.node));
+      if (!cmpJob(id, (x) => { x.note = `Figma 토큰으로 읽는 중 - 보내는 화면 ${a.frames.length}개 · 받는 화면 ${b.frames.length}개`; })) return;   // 사람이 멈춤
+      const ia = a.frames.map((f) => f[0]).concat(rec.map((x) => x.from.node)), nameB = {}; b.frames.forEach((f) => { nameB[f[0]] = nn(f[1]); });
+      const ib = [...new Set(rec.map((x) => x.to.node).concat(b.frames.map((f) => f[0])))];
+      let got = 0; const all = new Set(ia).size + ib.length, step = (n, why) => { got += n; cmpJob(id, (x) => { x.note = `Figma 토큰으로 읽는 중 ${got} / ${all}` + (why ? ` - ${why}` : ''); }); };   // 진행 표시 · 오래 걸려도 「멈춘 작업」으로 되돌리지 않게
+      const [sa, sb] = await Promise.all([sigsOf(j.from.key, a.ver, ia, step), sigsOf(j.to.key, b.ver, ib, step)]);
+      if (!cmpJob(id, () => {})) return;
+      h.xferAct({ id, action: 'scan', frames: ib.filter((n) => sb[n]).map((n) => ({ node: n, name: nameB[n] || '', sig: sb[n], rec: recTo.has(n) ? 1 : 0 })) });
+      h.xferAct({ id, action: 'check', frames: [...new Set(ia)].map((n) => sa[n] ? { from: n, sig: sa[n] } : { from: n, gone: true }) });
+    } catch (e) {
+      log('토큰 비교 ' + id + ': ' + e.message);
+      // 토큰으로 볼 수 없는 파일이면 예전처럼 플러그인이 하게 넘긴다. 그 밖(한도 · 끊김)은 실패로 두고 이유를 보인다
+      cmpJob(id, (x) => { x.takenBy = ''; if ([401, 403].includes(e.status)) { x.status = '대기'; x.phase = 'check'; x.noTok = 1; x.note = `토큰으로 볼 수 없습니다(${e.message}) - ${x.from.name || '보내는 파일'}을(를) Figma에서 열고 플러그인을 켜면 확인합니다`; } else { x.status = '실패'; x.note = '비교하지 못했습니다: ' + nn(e.message).slice(0, 300); } });
+    } finally { cmpBusy.delete(id); }
+  }
+  h.figmaCompare = (id) => { compareTok(id).catch(() => {}); };
+  // 비교하다 서버가 꺼졌으면 「진행 중」으로 남지 않게(다시 확인을 누르면 새로 한다)
+  if (!C.readonly) try { jobsSet((items) => { let n = 0; for (const x of items) if (x.kind === 'transfer' && x.mode === 'check' && x.status === '진행 중' && x.takenBy === 'Figma API(토큰)') { x.status = '실패'; x.takenBy = ''; x.note = '비교하다 서버가 다시 켜져 멈췄습니다. 「다시 확인」을 누르세요'; n++; } return n; }, true); } catch (e) {}
 
   // 캡처 작업 처리: 토큰이 있으면 「대기」 캡처 작업(캡처 버튼 · 자동 캡처)을 서버가 받는다 — 같은 파일끼리 10개씩 한 요청. 한도(429)에 걸리면 잠시 쉰다
   let busyCap = false, restUntil = 0;

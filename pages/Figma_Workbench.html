@@ -208,6 +208,12 @@ a.tbtn{color:var(--ink-2);text-decoration:none}
 .cmp-opts select.opt-type{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
 .cmp-opts select.opt-work{background:var(--surface);color:var(--ink-2);border-color:var(--line);max-width:260px}
 .cmp-opts select.opt-work[hidden],.cmp-opts .lpick[hidden]{display:none}
+/* 받는 프로젝트 고르기(2026-12-23): 팀 순서(① → ②)가 없는 프로젝트에서 */
+.dest-pick{flex:0 1 200px;min-width:96px;height:28px;max-width:240px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink-2);font-size:13px;text-overflow:ellipsis}
+.dest-pick[hidden]{display:none}
+.cmp-named{display:flex;align-items:flex-start;gap:8px;margin:8px 16px 0;font-size:13px;color:var(--ink-2)}
+.cmp-named small{display:block;font-size:12px;color:var(--ink-3)}
+.cmp-note.bad{color:var(--red)}
 /* 비교 창(다음 단계와): 가운데 띄운 목록. 상태 칩 색 = 안 옮김(주황) · 옮긴 뒤 바뀜(빨강) · 확인 전(회색) · 같음(초록) · 없어짐(회색 테두리) */
 .cmp-pop{position:fixed;inset:0;z-index:80;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:16px}
 .cv-box{width:min(720px,100%);max-height:min(80vh,760px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 50px var(--sh-3)}
@@ -684,7 +690,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       <div class="form composer" id="composer">
         <!-- 위 줄: 왼쪽 대상 프레임, 그 옆에 선택 옵션(유형 · 우선순위 · 레이아웃) -->
         <div class="cmp-top">
-          <div class="target">대상 <span id="tgtPage" class="badge"></span> <b id="tgt"></b> <code id="tgtId" class="badge"></code> <button type="button" class="gen-btn" id="genBtn" aria-pressed="false" title="프레임 선택을 풀고 이 페이지 전체에 요청합니다(새 프레임 만들기 · 여러 화면 수정 · 질문). 선택된 프레임을 한 번 더 눌러도 됩니다">페이지 전체로</button><button type="button" class="gen-btn send-next w-only" id="sendNext" hidden></button><button type="button" class="gen-btn send-next" id="cmpNext" hidden title="① 이 프로젝트 작업 페이지를 기준으로, 다음 단계에 옮겼는지(Figma에서 복사해 붙여 넣은 화면 포함) · 옮긴 뒤 바뀌었는지 봅니다">비교</button></div>
+          <div class="target">대상 <span id="tgtPage" class="badge"></span> <b id="tgt"></b> <code id="tgtId" class="badge"></code> <button type="button" class="gen-btn" id="genBtn" aria-pressed="false" title="프레임 선택을 풀고 이 페이지 전체에 요청합니다(새 프레임 만들기 · 여러 화면 수정 · 질문). 선택된 프레임을 한 번 더 눌러도 됩니다">페이지 전체로</button><select class="dest-pick" id="destPick" aria-label="비교하고 옮길 프로젝트" title="이 프로젝트의 화면을 비교하고 옮길 프로젝트를 고릅니다" hidden></select><button type="button" class="gen-btn send-next w-only" id="sendNext" hidden></button><button type="button" class="gen-btn send-next" id="cmpNext" hidden title="이 프로젝트 작업 페이지를 기준으로, 받는 프로젝트에 옮겼는지(Figma에서 복사해 붙여 넣은 화면 포함) · 옮긴 뒤 바뀌었는지 봅니다">비교</button></div>
         </div>
         <p class="ro" id="roNote" hidden></p>
         <p class="ro ol" id="olNote" hidden></p>
@@ -1003,14 +1009,15 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
         var f = j.from, t = j.to, nm = (f.names || []).filter(Boolean);
         if (!nm.length && j.made) nm = j.made.map(function(m){ return m.name; }).filter(Boolean);
         var what = nm.length ? nm.slice(0, 3).join(', ') + (nm.length > 3 ? ' 외 ' + (nm.length - 3) + '개' : '') : (f.nodeIds || []).length ? '화면 ' + f.nodeIds.length + '개' : (f.page || '') + ' 페이지 전체';
-        var dest = stepMark(t.step || 2) + ' ' + (t.name || '다음 단계') + (t.page ? '(' + t.page + ')' : '');
-        var src = stepMark(f.step || 1) + ' ' + (f.name || '');
+        var dest = stepMark(t.step || 'B') + ' ' + (t.name || '다음 단계') + (t.page ? '(' + t.page + ')' : '');
+        var src = stepMark(f.step || 'A') + ' ' + (f.name || '');
         var made = j.made || [], nNew = made.filter(function(m){ return !m.replaced; }).length, nRep = made.length - nNew;
+        if (!f.step) j.note = abText(j.note, 'A', 'B');
         var extra = String(j.note || '').split(' — ').slice(1).join(' — ');
         var st, cls = '';
         if (j.mode === 'check') {   // 비교 창의 「바뀐 것 확인」: 플러그인이 ①의 옮긴 화면을 읽어 옮긴 뒤 바뀌었는지 본다(옮기지는 않음)
           var cn = j.compare ? j.compare.changed : 0;
-          st = j.status === '완료' ? '✓ ' + dest + '와 비교 확인 끝 - ' + (j.compare && j.compare.direct ? '①과 다른 화면 ' : '옮긴 뒤 바뀐 화면 ') + cn + '개' : j.status === '실패' ? '✕ 비교 확인 못 함' : j.phase === 'scan' ? (j.status === '진행 중' ? dest + ' 화면 읽는 중…' : dest.split('(')[0] + ' 파일을 Figma에서 열고 플러그인을 켜면 확인 시작') : j.status === '진행 중' ? src + '에서 확인 중…' : src + ' 파일을 Figma에서 열고 플러그인을 켜면 확인 시작';
+          st = j.status === '완료' ? '✓ ' + dest + '와 비교 확인 끝 - ' + (j.compare && j.compare.direct ? abText('①과 다른 화면 ', stepMark(f.step || 'A'), '') : '옮긴 뒤 바뀐 화면 ') + cn + '개' : j.status === '실패' ? '✕ 비교 확인 못 함 - ' + String(j.note || '') : j.takenBy === 'Figma API(토큰)' ? dest + '와 비교하는 중(Figma 토큰으로 읽음)' : j.phase === 'scan' ? (j.status === '진행 중' ? dest + ' 화면 읽는 중…' : dest.split('(')[0] + ' 파일을 Figma에서 열고 플러그인을 켜면 확인 시작') : j.status === '진행 중' ? src + '에서 확인 중…' : src + ' 파일을 Figma에서 열고 플러그인을 켜면 확인 시작';
           cls = j.status === '완료' ? 'ok' : j.status === '실패' ? 'bad' : ''; what = '비교';
         }
         else if (j.mode === 'paste') {   // 복사 옮기기: 단계마다 서버 note가 안내(① 골라 두기 → ② 준비 → 붙여넣는 중)
@@ -1295,8 +1302,16 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
      라이브러리에 없는 컴포넌트까지 새로 그려 버려서. 옮기기는 사람이 Figma에서 복사 · 붙여넣기로 한다(컴포넌트 연결이 그대로 감) ── */
   var STEPN = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
   function stepMark(n){ return STEPN[n - 1] || String(n); }
+  /* 받는 프로젝트(2026-12-23): 팀 순서에 든 파일은 다음 단계, 아니면 이 PC에 추가한 프로젝트 중 사람이 고른 것(파일마다 기억). 표시는 ① · ② 대신 A · B */
+  function destList(){ return (typeof PROJ === 'undefined' ? [] : PROJ).filter(function(p){ return p.key !== FILE.key; }); }
+  function abText(s, a, b){ s = String(s == null ? '' : s); if (a === 'A') s = s.replace(/①과/g, 'A와').replace(/①을/g, 'A를').replace(/①은/g, 'A는').replace(/①이 /g, 'A가 '); return s.replace(/①/g, a).replace(/②/g, b); }
   function nextStep(){
-    var t = typeof teamOf === 'function' ? teamOf(FILE.key) : null; if (!t) return null;
+    if (typeof teamOf !== 'function') return null;
+    var t = teamOf(FILE.key);
+    if (!t) {
+      var k = store('wb.dest.' + FILE.key) || '', d = destList().filter(function(x){ return x.key === k; })[0];
+      return d ? { key: d.key, step: 'B', from: 'A', name: pname(d.key), page: d.editablePageName || '' } : null;
+    }
     var n = TEAMP.filter(function(p){ return p.step === t.step + 1; })[0]; if (!n) return null;
     var p = projOf(n.key);
     return { key: n.key, step: n.step, from: t.step, name: n.name || (p && p.name) || 'Figma 파일 ' + n.key.slice(0, 6), page: (p && p.editablePageName) || '' };
@@ -1304,17 +1319,23 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   function renderDest(){
     var nx = nextStep(), cb = $('cmpNext'), bt = $('sendNext'); if (!cb) return;
     cb.hidden = !nx; if (bt) bt.hidden = !nx;
+    var dp = $('destPick'), ds = typeof teamOf === 'function' && !teamOf(FILE.key) ? destList() : [];
+    if (dp) {
+      dp.hidden = !ds.length;
+      var opts = '<option value="">' + (nx ? '고르지 않음' : '옮길 프로젝트 고르기') + '</option>' + ds.map(function(p){ return '<option value="' + esc(p.key) + '"' + (nx && nx.key === p.key ? ' selected' : '') + '>' + esc((nx && nx.key === p.key ? 'B ' : '') + pname(p.key) + (p.editablePageName ? '' : ' (작업 페이지 없음)')) + '</option>'; }).join('');
+      if (dp.dataset.o !== opts) { dp.dataset.o = opts; dp.innerHTML = opts; }
+    }
     if (!nx) return;
     cb.textContent = stepMark(nx.step) + '와 비교';
     if (bt) {
-      bt.textContent = stepMark(nx.step) + ' ' + nx.name + '(으)로 옮기기';
+      bt.textContent = nx.step === 'B' ? 'B로 옮기기' : stepMark(nx.step) + ' ' + nx.name + '(으)로 옮기기';   // 고르기 칸에 이름이 있으면 짧게
       bt.title = (general ? '이 페이지(' + (cur ? cur.page : '') + ')의 화면 전체' : '이 프레임(' + (cur ? cur.name : '') + ')') + '을(를) ' + nx.name + '의 작업 페이지' + (nx.page ? '(' + nx.page + ')' : '') + '로 옮깁니다. Figma의 복사 · 붙여넣기로 옮겨 컴포넌트 연결이 그대로 가고, 이미 옮긴 화면은 같은 자리에서 바꿔 끼웁니다.';
     }
   }
   /* transfer 작업: mode check = 「바뀐 것 확인」(옮기지 않음), paste = 복사해 옮기기. ① · ② 파일을 연 플러그인이 처리한다 */
-  function transferJob(nx, mode, ids, names, page){
+  function transferJob(nx, mode, ids, names, page, pair){
     var pg = page || { name: cur.page, id: cur.pageId || '' };
-    return fetch('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'add', kind: 'transfer', mode: mode, priority: $('rpri').value, by: who(),
+    return fetch('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'add', kind: 'transfer', mode: mode, pair: pair || [], priority: $('rpri').value, by: who(),
       from: { key: FILE.key, name: pname(FILE.key), page: pg.name, pageId: pg.id, nodeIds: ids || (general ? [] : [cur.id]), names: names || (general ? [] : [cur.name]), step: nx.from },
       to: { key: nx.key, name: nx.name, step: nx.step } }) })
       .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); loadJobs(); return d.job; });
@@ -1346,7 +1367,8 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     var edp = (CAT.pages || []).filter(function(p){ return p.editable; })[0];
     if (!edp) return Promise.reject(new Error('이 프로젝트의 작업 페이지가 없습니다.'));
     var gj = function(u){ return fetch(u, { cache: 'no-store' }).then(function(r){ return r.json(); }); };
-    return Promise.all([gj('/api/transfer?record=' + encodeURIComponent(nx.key)), gj('/api/catalog?key=' + encodeURIComponent(nx.key)).catch(function(){ return {}; }), gj('/api/jobs?kind=transfer')]).then(function(r){
+    return Promise.all([gj('/api/transfer?record=' + encodeURIComponent(nx.key)), gj('/api/catalog?key=' + encodeURIComponent(nx.key)).catch(function(){ return {}; }), gj('/api/jobs?kind=transfer'), gj('/api/figma').catch(function(){ return {}; })]).then(function(r){
+      var tok = !!(r[3] && r[3].token && !r[3].deadAt);   // Figma 토큰이 있으면 서버가 비교한다(플러그인 필요 없음)
       var rec = (r[0].items || []).filter(function(x){ return x && x.from && x.from.key === FILE.key; }), recOf = {};
       rec.forEach(function(x){ recOf[x.from.node] = x; });
       var have = {}; (r[1].pages || []).forEach(function(p){ (p.frames || []).forEach(function(f){ have[f[0]] = 1; if (f[7]) have[f[7]] = 1; }); });
@@ -1354,23 +1376,28 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       var chk = (r[2].items || []).filter(function(j){ return j.mode === 'check' && j.status === '완료' && j.compare && j.from && j.to && j.from.key === FILE.key && j.to.key === nx.key; })
         .sort(function(a, b){ return String(b.updatedAt).localeCompare(String(a.updatedAt)); })[0];
       var hashOf = {}; if (chk) (chk.compare.items || []).forEach(function(x){ hashOf[x.from] = x; });
+      // 이름만 같은 화면(양쪽에 하나씩): 옮긴 기록은 없지만 받는 쪽에 같은 이름의 다른 화면이 있음
+      var namedOf = {}; if (chk) (chk.compare.named || []).forEach(function(x){ if (have[x.to]) namedOf[x.from] = x; });
+      // 마지막 확인이 실패로 끝났으면 이유를 보인다
+      var bad = (r[2].items || []).filter(function(j){ return j.mode === 'check' && j.status === '실패' && j.from && j.to && j.from.key === FILE.key && j.to.key === nx.key && (!chk || String(j.updatedAt) > String(chk.updatedAt)); })[0] || null;
       // 지금 돌고 있는 확인(대기 · 진행 중) - 있으면 자동 확인을 또 만들지 않고, 끝나면 창을 새로 그린다
       var pend = (r[2].items || []).filter(function(j){ return j.mode === 'check' && (j.status === '대기' || j.status === '진행 중') && j.from && j.to && j.from.key === FILE.key && j.to.key === nx.key; })[0] || null;
       var rows = pgFrames(edp.id).map(function(f){
         var rc = recOf[f.id] || (f.secId && recOf[f.secId]) || null, unit = rc ? rc.from.node : f.id, st;
-        if (!rc) st = 'new';
+        if (!rc) st = namedOf[f.id] ? 'named' : 'new';
         // ②에 없는지는 ②를 직접 읽은 확인 결과를 먼저 본다(②의 프레임 목록은 늦게 갱신될 수 있음)
         else if (rc.to && rc.to.node && !have[rc.to.node] && !(hashOf[unit] && hashOf[unit].by2 && String(chk.updatedAt) >= String(rc.at))) st = 'gone';
         else { var hc = hashOf[unit]; st = !hc || String(chk.updatedAt) < String(rc.at) ? 'unk' : hc.gone ? 'srcgone'
           // 확인 결과에 상태가 있으면 그대로(② 내용을 ①과 직접 비교한 결과, 2026-11-17). 없으면 예전 방식(①의 지금 해시 ↔ 옮길 때 해시)
           : hc.st ? ({ same: 'same', changed: 'changed', gone2: 'gone', gone: 'srcgone' })[hc.st] || 'unk' : hc.hash === rc.hash ? 'same' : 'changed'; }
-        return { f: f, rc: rc, unit: unit, st: st };
+        var w = st === 'named' ? namedOf[f.id] : st === 'changed' ? hashOf[unit] : null;
+        return { f: f, rc: rc, unit: unit, st: st, to: st === 'named' ? namedOf[f.id].to : '', why: (w && w.why) || '' };
       });
-      CMP = { nx: nx, page: { id: edp.id, name: edp.name }, rows: rows, chk: chk, pend: pend, units: Object.keys(recOf), sel: CMP && CMP.nx && CMP.nx.key === nx.key ? CMP.sel : null };
+      CMP = { nx: nx, page: { id: edp.id, name: edp.name }, rows: rows, chk: chk, pend: pend, bad: bad, tok: tok, swap: !!(CMP && CMP.nx && CMP.nx.key === nx.key && CMP.swap), units: Object.keys(recOf), sel: CMP && CMP.nx && CMP.nx.key === nx.key ? CMP.sel : null };
       return CMP;
     });
   }
-  var CST = { new: ['안 옮김', 'n'], changed: ['옮김 · ①과 다름', 'c'], unk: ['옮김 · 확인 전', 'u'], same: ['옮김 · 같음', 's'], gone: ['②에서 없어짐', 'g'], srcgone: ['①에서 바뀜 확인 못 함', 'g'] };
+  var CST = { new: ['안 옮김', 'n'], named: ['②에 같은 이름 · 다름', 'n'], changed: ['옮김 · ①과 다름', 'c'], unk: ['옮김 · 확인 전', 'u'], same: ['옮김 · 같음', 's'], gone: ['②에서 없어짐', 'g'], srcgone: ['①에서 바뀜 확인 못 함', 'g'] };
   function cmpRender(){
     var c = CMP; if (!c) return;
     var o = $('cmpPop'), fresh = !o, hadFocus = !!(o && o.contains(document.activeElement));
@@ -1382,20 +1409,22 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       document.body.appendChild(o);
     }
     var n = {}; c.rows.forEach(function(x){ n[x.st] = (n[x.st] || 0) + 1; });
-    var gone = CST.gone[0].replace('②', stepMark(c.nx.step));
+    var lab = function(k){ return k === 'new' && c.pend && c.tok && !c.chk ? '확인 중' : abText(CST[k][0], stepMark(c.nx.from), stepMark(c.nx.step)); }, ab = function(s){ return abText(s, stepMark(c.nx.from), stepMark(c.nx.step)); };
     if (!c.sel) c.sel = {};   // 고른 줄(번호). 처음엔 아무것도 고르지 않는다
     o.innerHTML = '<div class="cv-box"><div class="cmp-h"><h2 id="cmpTitle" tabindex="-1">' + esc(stepMark(c.nx.from) + ' ' + pname(FILE.key) + ' › ' + c.page.name) + ' 와 ' + esc(stepMark(c.nx.step) + ' ' + c.nx.name) + ' 비교</h2><button type="button" class="x" data-cmpx aria-label="비교 닫기">×</button></div>' +
-      '<p class="cmp-s">' + esc(stepMark(c.nx.from)) + ' 작업 페이지 화면 ' + c.rows.length + '개 기준 · ' + ['new', 'changed', 'unk', 'same', 'gone', 'srcgone'].filter(function(k){ return n[k]; }).map(function(k){ return '<span class="cst ' + CST[k][1] + '">' + esc(k === 'gone' ? gone : CST[k][0]) + ' ' + n[k] + '</span>'; }).join(' ') + '</p>' +
-      '<p class="cmp-note' + (c.pend ? ' busy' : '') + '">' + (c.pend ? '<b>바뀐 것을 확인하는 중입니다</b> - ' + esc(c.pend.note || '') + '. 끝나면 이 창이 저절로 바뀝니다(' + esc(stepMark(c.nx.from)) + ' · ' + esc(stepMark(c.nx.step)) + ' 파일이 Figma에서 열려 있고 플러그인이 켜져 있어야 함).'
-        : (c.chk ? '바뀐 것 확인: ' + esc(String(c.chk.updatedAt).replace('T', ' ').slice(0, 16)) + ' 기준. 옮긴 뒤 확인하지 않은 화면이 생기면 창을 열 때 알아서 다시 확인합니다.' : '옮긴 화면이 바뀌었는지는 창을 열 때 알아서 확인합니다.')) + '</p>' +
-      '<div class="cmp-tool w-only"><label><input type="checkbox" id="cmpAll" aria-label="전체 선택"> 전체 선택</label><button type="button" class="gen-btn" data-cmppick="new,changed">안 옮김 · 다른 화면만 고르기</button><span class="sp"></span><span id="cmpCnt"></span></div>' +
+      '<p class="cmp-s">' + esc(stepMark(c.nx.from)) + ' 작업 페이지 화면 ' + c.rows.length + '개 기준 · ' + ['new', 'named', 'changed', 'unk', 'same', 'gone', 'srcgone'].filter(function(k){ return n[k]; }).map(function(k){ return '<span class="cst ' + CST[k][1] + '">' + esc(lab(k)) + ' ' + n[k] + '</span>'; }).join(' ') + '</p>' +
+      '<p class="cmp-note' + (c.pend ? ' busy' : c.bad ? ' bad' : '') + '" role="status">' + (c.pend ? '<b>바뀐 것을 확인하는 중입니다</b> - ' + esc(ab(c.pend.note)) + '. 끝나면 이 창이 저절로 바뀝니다' + (c.pend.takenBy === 'Figma API(토큰)' ? '.' : '(' + esc(stepMark(c.nx.from)) + ' · ' + esc(stepMark(c.nx.step)) + ' 파일이 Figma에서 열려 있고 플러그인이 켜져 있어야 함).')
+        : c.bad ? esc(ab(c.bad.note || '비교하지 못했습니다'))
+        : (c.chk ? '바뀐 것 확인: ' + esc(String(c.chk.updatedAt).replace('T', ' ').slice(0, 16)) + ' 기준. ' + (c.tok ? '창을 열 때 알아서 다시 확인합니다(Figma 토큰으로 읽어 플러그인은 필요 없음).' : '옮긴 뒤 확인하지 않은 화면이 생기면 창을 열 때 알아서 다시 확인합니다.') : '옮긴 화면이 바뀌었는지는 창을 열 때 알아서 확인합니다.')) + '</p>' +
+      '<div class="cmp-tool w-only"><label><input type="checkbox" id="cmpAll" aria-label="전체 선택"> 전체 선택</label><button type="button" class="gen-btn" data-cmppick="new,named,changed">안 옮김 · 다른 화면만 고르기</button><span class="sp"></span><span id="cmpCnt"></span></div>' +
       '<ul class="cmp-list">' + cmpGroups(c).map(function(g, gi){
         // 섹션마다 묶음 머리(2026-11-18): 섹션 이름 · 화면 수 · 그 섹션 전체 고르기. 섹션 밖 화면은 「섹션 밖」 하나로
         //  섹션 이름을 누르면 그 섹션 화면을 접었다 편다(접은 섹션은 다시 그려도 · 비교를 다시 열어도 접힌 채, 이 페이지를 연 동안)
         var shut = !!CMP_SHUT[g.k];
         var head = '<li class="cmp-grp"><input type="checkbox" class="w-only" data-cmpgrp="' + gi + '" aria-label="' + esc(g.name) + ' 전체 고르기"><button type="button" class="gtg" data-cmptg="' + gi + '" aria-expanded="' + !shut + '" aria-label="' + esc(g.name) + ' 섹션 ' + (shut ? '펼치기' : '접기') + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg><span class="gnm">' + esc(g.name) + '</span></button><span class="gct">' + g.idx.length + '개</span></li>';
-        return head + g.idx.map(function(i){ var x = c.rows[i], s = CST[x.st]; return '<li data-cg="' + gi + '"' + (shut ? ' hidden' : '') + '><input type="checkbox" class="w-only" data-cmpsel="' + i + '"' + (c.sel[i] ? ' checked' : '') + ' aria-label="' + esc(x.f.name) + ' 고르기"><button type="button" data-cmpgo="' + esc(x.f.id) + '"><span class="nm">' + esc(x.f.name) + '</span></button><span class="cst ' + s[1] + '">' + esc(x.st === 'gone' ? gone : x.st === 'unk' && c.pend ? '옮김 · 확인 중' : s[0]) + '</span>' + (x.rc ? '<small class="at">' + esc(String(x.rc.at).replace('T', ' ').slice(5, 16)) + ' 옮김</small>' : '') + '</li>'; }).join('');
+        return head + g.idx.map(function(i){ var x = c.rows[i], s = CST[x.st]; return '<li data-cg="' + gi + '"' + (shut ? ' hidden' : '') + '><input type="checkbox" class="w-only" data-cmpsel="' + i + '"' + (c.sel[i] ? ' checked' : '') + ' aria-label="' + esc(x.f.name) + ' 고르기"><button type="button" data-cmpgo="' + esc(x.f.id) + '"><span class="nm">' + esc(x.f.name) + '</span>' + (x.why ? '<small>다른 곳: ' + esc(x.why) + '</small>' : '') + '</button><span class="cst ' + s[1] + '">' + esc(x.st === 'unk' && c.pend ? '옮김 · 확인 중' : lab(x.st)) + '</span>' + (x.rc ? '<small class="at">' + esc(String(x.rc.at).replace('T', ' ').slice(5, 16)) + ' 옮김</small>' : '') + '</li>'; }).join('');
       }).join('') + '</ul>' +
+      (n.named ? '<label class="cmp-named w-only"><input type="checkbox" id="cmpSwap"' + (c.swap ? ' checked' : '') + '><span>이름이 같은 화면은 ' + esc(stepMark(c.nx.step)) + '의 그 화면과 바꿔 끼우기<small>끄면 새 화면으로 아래에 붙습니다. 켜면 ' + esc(stepMark(c.nx.step)) + '에서 따로 고친 내용은 없어집니다.</small></span></label>' : '') +
       '<p class="cmp-why w-only" hidden></p><div class="cmp-act w-only"><button type="button" class="btn" data-cmpchk' + (c.pend ? ' disabled' : '') + '>' + (c.pend ? '확인 중…' : '다시 확인') + '</button><button type="button" class="btn primary" data-cmpsend></button></div></div>';
     cmpCount();
     if (fresh || hadFocus) { var t = $('cmpTitle'); if (t) t.focus(); }   // 처음 열 때 · 다시 그려 포커스를 잃었을 때 제목으로(화면 읽기 프로그램이 창 제목부터 읽음)
@@ -1428,6 +1457,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   }
   document.addEventListener('change', function(e){
     if (!CMP) return;
+    if (e.target.id === 'cmpSwap') { CMP.swap = e.target.checked; return; }
     if (e.target.id === 'cmpAll') { var on = e.target.checked; CMP.rows.forEach(function(x, i){ CMP.sel[i] = on; }); document.querySelectorAll('[data-cmpsel]').forEach(function(b){ b.checked = on; }); cmpCount(); return; }
     if (e.target.dataset && e.target.dataset.cmpgrp != null) { var g = (CMP.groups || [])[+e.target.dataset.cmpgrp], on2 = e.target.checked; if (g) g.idx.forEach(function(i){ CMP.sel[i] = on2; var b = document.querySelector('[data-cmpsel="' + i + '"]'); if (b) b.checked = on2; }); cmpCount(); return; }
     if (e.target.dataset && e.target.dataset.cmpsel != null) { CMP.sel[+e.target.dataset.cmpsel] = e.target.checked; cmpCount(); }
@@ -1461,15 +1491,15 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     var sd = e.target.closest('[data-cmpsend]');
     if (sd && CMP) {
       // 고른 줄 → 옮길 단위(섹션째 옮긴 화면은 그 섹션). 이미 옮긴 화면은 ②의 같은 자리에서 바꿔 끼운다
-      var units = [], names = [];
-      CMP.rows.forEach(function(x, i){ if (CMP.sel[i] && units.indexOf(x.unit) < 0) { units.push(x.unit); names.push(x.rc ? x.rc.from.name : x.f.name); } });
+      var units = [], names = [], pair = [], rep = 0;
+      CMP.rows.forEach(function(x, i){ if (CMP.sel[i] && units.indexOf(x.unit) < 0) { if (x.st === 'named' && CMP.swap) pair.push({ from: x.f.id, to: x.to }); if (x.rc && x.st !== 'gone') rep++; units.push(x.unit); names.push(x.rc ? x.rc.from.name : x.f.name); } });
       if (units.length > 200) { cmpSay('한 번에 200개까지 옮길 수 있습니다(고른 ' + units.length + '개).'); return; }
       if (!units.length) return;
       var nx0 = CMP.nx, pg0 = CMP.page;
-      plugOff(nx0).then(function(warn){ return window.WB.confirm('고른 화면 ' + units.length + '개를 ' + stepMark(nx0.step) + ' ' + nx0.name + '로 복사해 옮길까요?\nFigma의 복사 · 붙여넣기로 옮겨 컴포넌트 연결이 그대로 갑니다. 이미 옮긴 화면은 ' + stepMark(nx0.step) + '의 같은 자리에서 바꿔 끼웁니다.\n\n' + PASTE_HINT, { ok: '복사해 옮기기', warn: warn }); }).then(function(ok){
+      plugOff(nx0).then(function(warn){ return window.WB.confirm('고른 화면 ' + units.length + '개를 ' + stepMark(nx0.step) + ' ' + nx0.name + '로 복사해 옮길까요?\nFigma의 복사 · 붙여넣기로 옮겨 컴포넌트 연결이 그대로 갑니다.' + (rep + pair.length ? ' ' + (rep + pair.length) + '개는 ' + stepMark(nx0.step) + '의 같은 자리에서 바꿔 끼웁니다(' + stepMark(nx0.step) + '에서 따로 고친 내용은 없어집니다).' : '') + '\n\n' + PASTE_HINT, { ok: '복사해 옮기기', warn: warn }); }).then(function(ok){
         if (!ok) return;
         sd.disabled = true;
-        transferJob(nx0, 'paste', units, names, pg0).then(function(j){ say(j.id + ' 복사 옮기기를 맡겼습니다(' + units.length + '개). ' + PASTE_HINT); cmpClose(); })
+        transferJob(nx0, 'paste', units, names, pg0, pair).then(function(j){ say(j.id + ' 복사 옮기기를 맡겼습니다(' + units.length + '개). ' + PASTE_HINT); cmpClose(); })
           .catch(function(err){ sd.disabled = false; cmpSay('등록하지 못했습니다: ' + err.message); });
       });
       return;
@@ -1487,8 +1517,9 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
      창이 열려 있는 동안 5초마다 보다가 끝나면 결과로 다시 그린다. 같은 짝의 확인은 서버가 하나만 둔다(여러 번 맡겨도 겹치지 않음) */
   var cmpWatch = 0;
   function cmpAuto(){
-    var c = CMP; if (!c || c.pend || !c.units.length) return;
-    if (!c.rows.some(function(x){ return x.st === 'unk'; })) return;
+    var c = CMP; if (!c || c.pend) return;
+    // 토큰이 있으면 열 때마다(1분 안에 했으면 그대로) - 파일이 그대로면 서버가 읽어 둔 것으로 바로 끝난다
+    if (c.tok ? c.chk && Date.now() - Date.parse(c.chk.updatedAt) < 60000 && !c.rows.some(function(x){ return x.st === 'unk'; }) : !c.units.length || !c.rows.some(function(x){ return x.st === 'unk'; })) return;
     transferJob(c.nx, 'check', c.units, [], c.page).then(function(j){ if (CMP === c) { c.pend = j; cmpRender(); cmpKeepWatch(); } }).catch(function(){});
   }
   function cmpKeepWatch(){
@@ -1496,8 +1527,8 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     cmpWatch = setInterval(function(){
       var c = CMP; if (!c || !$('cmpPop')) { clearInterval(cmpWatch); cmpWatch = 0; return; }
       if (!c.pend) { clearInterval(cmpWatch); cmpWatch = 0; return; }
-      cmpLoad(c.nx).then(function(n){ if (!n.pend) { cmpRender(); clearInterval(cmpWatch); cmpWatch = 0; } else if (n.pend.status !== c.pend.status || n.pend.note !== c.pend.note) cmpRender(); }).catch(function(){});
-    }, 5000);
+      cmpLoad(c.nx).then(function(n){ if (!n.pend) { clearInterval(cmpWatch); cmpWatch = 0; var k = n.nx.key; Promise.resolve(loadCatalog(false)).then(function(){ return CMP && CMP.nx.key === k ? cmpLoad(CMP.nx) : null; }).then(function(m){ if (m && $('cmpPop')) cmpRender(); }); } else if (n.pend.status !== c.pend.status || n.pend.note !== c.pend.note) cmpRender(); }).catch(function(){});
+    }, 3000);
   }
   /* 대상 줄의 「② ○○(으)로 옮기기」(2026-11-20 다시 살림 - 복사 옮기기): 지금 프레임 하나, 「페이지 전체로」면 그 페이지 화면 전체(섹션 안 화면은 섹션째) */
   if ($('sendNext')) $('sendNext').onclick = async function(){
@@ -1517,6 +1548,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     transferJob(nx, 'paste', ids, names, { name: cur.page, id: cur.pageId || cur.d1 || '' }).then(function(j){ say(j.id + ' 옮기기를 맡겼습니다(' + ids.length + '개). ' + PASTE_HINT); })
       .catch(function(e){ say('등록하지 못했습니다: ' + e.message, true); }).then(function(){ btn.disabled = false; });
   };
+  if ($('destPick')) $('destPick').onchange = function(){ store('wb.dest.' + FILE.key, this.value); renderDest(); };
   if ($('cmpNext')) $('cmpNext').onclick = function(){
     var nx = nextStep(); if (!nx || !cur) return;
     var b = this; b.disabled = true;
