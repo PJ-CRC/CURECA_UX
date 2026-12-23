@@ -1,0 +1,14 @@
+{
+  "rev": "20261223-175905_brex-01-10",
+  "by": "서보경",
+  "at": "2026-12-23T17:59:05+09:00",
+  "note": "직접 수정(자동 기록): 규칙 4를 스캔 대상별(Universal Cartridge Kit 구성품 / PCR box / PCR box 안의 Tube)로 나눔: 만료는 PCR box에서, 폐기는 안의 Tube에서 확인하고, MS_Confirm_030은 완료 화면 02-03에도 적용. 규칙 9에 [Reset] 활성 조건을 더하고 정의 표 이름을 Group Universal Cartridge Kit · Group PCR Reagent Kit로 맞춤",
+  "base": "20261215-130645_brex-01-3",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "mat/POL-MAT-009.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}
