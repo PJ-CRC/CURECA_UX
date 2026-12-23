@@ -1,0 +1,37 @@
+{
+  "id": "k100261120021_R002",
+  "kind": "request",
+  "reqId": "R002",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-23T11:10:21+09:00",
+  "from": "2026-12-23T11:09:13+09:00",
+  "by": "김주현",
+  "doneBy": "Claude",
+  "pc": "K100261120021",
+  "fileKey": "lzmyUc1czNHErOVqAIwAQ8",
+  "fileName": "2026. STAgora - Admin",
+  "page": "💎Login",
+  "frame": "",
+  "nodeId": "",
+  "text": "C1. Flow도 [Login]으로 바꿔줘\nC2. Revision History는 남기지마 (개발에서의 변경사항은 없기 떄문에)\nC3. 아직 공유 노노",
+  "models": {
+    "claude-sonnet-5-6": 11
+  },
+  "calls": 11,
+  "input": 21,
+  "cacheWrite": 88313,
+  "cacheRead": 760025,
+  "output": 8046,
+  "total": 856405,
+  "usd": 1.0195,
+  "status": "완료",
+  "workMin": 1.1,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 2
+}

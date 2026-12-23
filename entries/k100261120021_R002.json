@@ -2,8 +2,8 @@
   "id": "k100261120021_R002",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-23T11:09:13+09:00",
+  "status": "완료",
+  "at": "2026-12-23T11:10:17+09:00",
   "createdAt": "2026-12-23T11:09:11+09:00",
   "by": "김주현",
   "doneBy": "Claude",
@@ -18,15 +18,41 @@
   "type": "요청",
   "layout": "",
   "text": "C1. Flow도 [Login]으로 바꿔줘\nC2. Revision History는 남기지마 (개발에서의 변경사항은 없기 떄문에)\nC3. 아직 공유 노노",
-  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중",
-  "shot": "",
-  "shots": [],
+  "note": "작업규칙 STAgora 작업규칙대로 처리 — Flow 화살표를 `[Login]`으로 바꾸고, 이번 메뉴 이름 변경의 Revision History 기록을 지웠습니다.\n\n- Flow: `[Sign In] 버튼 or [Enter] 선택` → `[Login] 버튼 or [Enter] 선택`\n- Revision history: R001에서 넣은 v2.6 행 8개 삭제, 표 높이를 되돌림 (맨 위는 다시 v2.5)\n\n[확인 필요]\nC1 Revision History만 지웠습니다. 화면의 v2.6 표시(헤더 Ver · Date, 취소선과 안내, 화면 옆 `Update history` 라벨)는 그대로입니다. 이것도 없애려면 요청해 주세요.\nC2 Flow 상자 제목 `로그인 (2단계 인증 포함)`은 버튼 · 메뉴 이름이 아닌 설명이라 그대로 뒀습니다.\n\n[참고]\n- 말씀대로 공유 · 디자이너 전달 · 컨펌 요청은 하지 않았습니다.\n- 작업규칙은 변경 이력을 남기게 되어 있지만 이번 요청대로 Revision History는 남기지 않았습니다.\n\n작업 기준: basis 2026-12-23 11:10 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 통합운영툴_Common UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 glossary · 화면 정의서 UX Kit(Component) 화면 정의서",
+  "shot": "shots/k100261120021_R002.jpg",
+  "shots": [
+    {
+      "file": "shots/k100261120021_R002.jpg",
+      "nodeId": "33015:5571",
+      "frame": "Flow"
+    },
+    {
+      "file": "shots/k100261120021_R002-2.jpg",
+      "nodeId": "33015:5902",
+      "frame": "Revision history"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "33015:5571",
+      "name": "Flow"
+    },
+    {
+      "nodeId": "33015:5902",
+      "name": "Revision history"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-23T11:10:22+09:00",
+      "text": "R002를 「완료」로 처리했습니다.\n\n- **Flow:** 화살표 문구 `[Sign In] 버튼 or [Enter] 선택`을 `[Login] 버튼 or [Enter] 선택`으로 바꿨습니다.\n- **Revision History:** R001에서 넣었던 v2.6 행 8개를 지우고 표 높이를 되돌렸습니다. 맨 위 행은 다시 v2.5입니다.\n- **공유:** 말씀대로 공유, 디자이너 전달, 컨펌 요청은 하지 않았습니다.\n\n**확인해 주세요**\n- Revision History만 지웠습니다. 화면의 v2.6 표시(헤더 Ver·Date, 취소선과 안내, 화면 옆 `Update history` 라벨)는 남아 있으니, 이것도 없애려면 요청해 주세요.\n- Flow 상자 제목 `로그인 (2단계 인증 포함)`은 버튼이나 메뉴 이름이 아닌 설명이라 그대로 뒀습니다.",
+      "cut": false
+    }
+  ],
   "work": "",
   "handoff": null,
   "prevNote": null,
