@@ -183,3 +183,4 @@
 {"at":"2026-12-23T05:34:58.287Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"#-#. CURECA_기획/디자인 작업방(Part.#) 지우기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T05:34:59.990Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"지우기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T05:35:01.865Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T05:35:13.032Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"비교 닫기","key":"","el":"button","area":"dialog","to":""}
