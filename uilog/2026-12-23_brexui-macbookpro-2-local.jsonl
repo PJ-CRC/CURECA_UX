@@ -12,3 +12,12 @@
 {"at":"2026-12-23T00:39:23.644Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"decisions","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T00:39:23.650Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"decisions","via":"tab"}
 {"at":"2026-12-23T00:39:32.885Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"#월#","key":"","el":"summary","area":"main","to":""}
+{"at":"2026-12-23T00:50:07.363Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"＋ 새 회의록","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T00:50:49.541Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"번호 매기기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T01:09:39.507Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T01:11:22.194Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T01:23:22.810Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T01:23:26.356Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T01:35:48.651Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T01:36:47.055Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T01:36:49.639Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
