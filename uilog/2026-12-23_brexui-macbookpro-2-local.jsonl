@@ -12,3 +12,4 @@
 {"at":"2026-12-23T00:39:23.644Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"decisions","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T00:39:23.650Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"decisions","via":"tab"}
 {"at":"2026-12-23T00:39:32.885Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"#월#","key":"","el":"summary","area":"main","to":""}
+{"at":"2026-12-23T00:50:07.363Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"＋ 새 회의록","key":"","el":"button","area":"main","to":""}
