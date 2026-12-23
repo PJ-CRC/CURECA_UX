@@ -40,3 +40,9 @@
 {"at":"2026-12-23T02:04:57.658Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T02:05:28.534Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T02:05:34.364Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T02:08:39.625Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"view","page":"Home","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
+{"at":"2026-12-23T02:08:45.456Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T02:08:45.520Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T02:08:45.671Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Figma_Workbench","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":""}
+{"at":"2026-12-23T02:08:45.705Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T02:08:47.408Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Seegene Viewer premiumReport History×","key":"nKsTNsnxRmtFcfhD6TiCI2","el":"tab","area":"main","to":""}
