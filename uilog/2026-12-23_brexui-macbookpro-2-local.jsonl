@@ -62,3 +62,6 @@
 {"at":"2026-12-23T02:27:12.210Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"view","page":"Work","tab":"schedule","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-23T02:27:15.210Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T02:27:15.217Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzei9eui08a","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-23T04:12:31.647Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Work","tab":"minutes","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T04:12:31.720Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
+{"at":"2026-12-23T04:12:32.836Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Seegene Viewer premiumReport History×","key":"nKsTNsnxRmtFcfhD6TiCI2","el":"tab","area":"main","to":""}
