@@ -863,3 +863,5 @@
 {"at":"2026-12-23T08:36:08.917Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 개요","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T08:36:10.555Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"문서 수정#","key":"editBtn","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T08:36:37.809Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 작업방 · #번방 · #번방 업데이트","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T08:36:58.546Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"UX가이드","key":"tab-guide","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:36:58.549Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Common_UX_Guide","tab":"guide","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
