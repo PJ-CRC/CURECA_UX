@@ -165,3 +165,4 @@
 {"at":"2026-12-22T07:22:59.455Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"✓# Figma 연결","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T07:23:00.559Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"✓# 작업할 Figma 링크","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-22T07:23:02.476Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Setup","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-22T07:23:02.633Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Figma_Workbench","tab":"","from":"Setup","fromTab":"","via":"nav"}
