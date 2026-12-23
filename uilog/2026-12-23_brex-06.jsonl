@@ -320,3 +320,7 @@
 {"at":"2026-12-23T07:42:50.791Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ ✅ AI활용 CURECA 발표자료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
 {"at":"2026-12-23T07:43:03.900Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 STAgora 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
 {"at":"2026-12-23T07:50:39.354Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T07:50:39.393Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T07:50:41.116Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:50:41.119Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
+{"at":"2026-12-23T07:50:42.624Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
