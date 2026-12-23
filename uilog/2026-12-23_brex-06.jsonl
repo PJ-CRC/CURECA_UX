@@ -54,3 +54,4 @@
 {"at":"2026-12-23T01:55:13.850Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Home","tab":"","from":"Accounts","fromTab":"","via":"nav"}
 {"at":"2026-12-23T02:14:44.958Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Home","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":""}
 {"at":"2026-12-23T02:14:45.610Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Home","tab":"","from":"Home","fromTab":"","via":"direct"}
+{"at":"2026-12-23T04:38:35.182Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Home","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
