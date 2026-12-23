@@ -296,3 +296,4 @@
 {"at":"2026-12-23T06:55:28.087Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"고른 화면 #개 B로 복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T06:55:29.243Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T06:56:42.783Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"STAgora&CURECA 세미나 자료CURECA 예시자료×","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:56:42.845Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
