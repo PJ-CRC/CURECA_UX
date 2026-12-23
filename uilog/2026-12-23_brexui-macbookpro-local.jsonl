@@ -126,3 +126,5 @@
 {"at":"2026-12-23T06:39:51.260Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Prototypes","tab":"","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
 {"at":"2026-12-23T06:39:51.346Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Usage_Stats","tab":"","from":"Prototypes","fromTab":"","via":"nav"}
 {"at":"2026-12-23T06:39:52.329Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Usage_Stats","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
+{"at":"2026-12-23T06:39:52.390Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Change_History","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
+{"at":"2026-12-23T06:39:54.148Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Change_History","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
