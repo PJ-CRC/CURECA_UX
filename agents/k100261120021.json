@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-23T13:45:48+09:00",
+  "reportAt": "2026-12-23T13:46:49+09:00",
   "pc": "K100261120021",
   "slug": "k100261120021",
   "user": "김주현",
   "os": "windows",
   "version": "0.47.10",
   "alive": true,
-  "status": "idle",
-  "msg": "마지막 처리: PENDING R006 · 컨텍스트 25%",
-  "statusAt": "2026-12-23T13:45:45+09:00",
+  "status": "working",
+  "msg": "처리 중: PENDING R007 · 강도 medium",
+  "statusAt": "2026-12-23T13:46:49+09:00",
   "claude": "앱 내장",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -101,6 +101,14 @@
   ],
   "turns": [
     {
+      "at": "2026-12-23T13:46:37+09:00",
+      "what": "PENDING R007 · 강도 medium",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
+    {
       "at": "2026-12-23T13:16:32+09:00",
       "what": "PENDING R006 · 강도 medium",
       "resume": true,
@@ -173,5 +181,5 @@
       "sec": 70
     }
   ],
-  "watcherAt": "2026-12-23T13:45:45+09:00"
+  "watcherAt": "2026-12-23T13:46:26+09:00"
 }
