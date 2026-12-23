@@ -2,8 +2,8 @@
   "id": "k100261120021_R004",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-23T11:24:17+09:00",
+  "status": "보류",
+  "at": "2026-12-23T11:36:43+09:00",
   "createdAt": "2026-12-23T11:24:09+09:00",
   "by": "김주현",
   "doneBy": "Claude",
@@ -18,15 +18,123 @@
   "type": "요청",
   "layout": "",
   "text": "Timezone 선택 필드 추가\n메뉴 : Labs > Lab Info\nLab 단위로 타임존 선택(IANA 타임존 리스트 선택)\n드롭다운 표기 : IANA 타임존 기준으로 IANA 이름 + 시차 (서머타임있는 경우 서머타임 시간도 포함)\n예시) Europe/London · UTC+00:00 (여름 +01:00)\n+ SB를 보고, Lab Info 탭 외에도 영향가는 메뉴들 전부 수정 후 수정 이력 표시",
-  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중",
+  "note": "작업규칙 STAgora 작업규칙대로 처리: Lab Info의 3개 화면(보기 · 수정 · 추가)에 Timezone 필드를 추가하고 v6.2 수정 이력을 표시했습니다.\n\n**고친 곳**\n- AD-LAB-01-T (Lab Info): Hospital 오른쪽에 Timezone 값 추가, 디스크립션 4.15\n- AD-LAB-01-01-T (Edit Lab): Timezone 드롭다운 추가, 디스크립션 6\n- AD-LAB-07 (Add Lab): Hospital 입력칸을 반으로 줄이고 Timezone 드롭다운 추가, 디스크립션 3.16\n- 수정 이력: 세 화면의 헤더 Ver 6.2 · Date 2026.12.23, 화면 옆 라벨, 빨간 안내 · 배경, Revision history 3행\n- 기존 번호는 바꾸지 않고 새 번호를 뒤에 붙였습니다\n- 표시 형식: `Europe/London · UTC+00:00 (Summer +01:00)` (설계 화면 언어가 영어, 국문 화면은 (여름 +01:00))\n\n[확인 필요]\nC1 타임존 관련 정책이 없습니다. 시간 표시는 서비스 전체에 영향이 있어 정책 신설이 필요합니다\nC2 컨펌 요청 필요 · 디자이너 전달 필요 (AD-LAB-01-T, AD-LAB-01-01-T, AD-LAB-07)\nC3 최장 언어 화면은 만들지 않았습니다 (이 페이지의 기존 화면설계서에 없음)\n\n[언어셋]\n기준데이터 언어셋 7. Admin 시트에 3개 문구를 추가했습니다 (v2.49, 파일 행 1308 ~ 1310, 노란색). 문서이력 · 표지 날짜 · 시트 이름을 갱신했고, 이전 노란색 5행(1249 ~ 1251, 1253, 1254)을 원복했습니다. 원본 구글 시트 · 엑셀 반영은 사람이 해야 합니다.\n\n| Language ID | ko-KR | en-US | de-DE | es-ES | it-IT | fr-FR | pt-PT |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Admin-txt-1303 | 타임존 | Timezone | Zeitzone | Zona horaria | Fuso orario | Fuseau horaire | Fuso horário |\n| Admin-txt-1304 | 타임존을 선택해주세요 | Please select timezone | Bitte wählen Sie eine Zeitzone | Seleccione una zona horaria | Seleziona il fuso orario | Veuillez sélectionner un fuseau horaire | Selecione o fuso horário |\n| Admin-txt-1305 | 여름 | Summer | Sommer | Verano | Estate | Été | Verão |\n\n규칙 점검: 화면 나눠 그리기 안 함 - 같은 필드를 화면마다 조금씩 더하는 작업. 플러그인 채우기가 끝나지 않아(J208 · J209) 새 행의 글꼴은 직접 맞췄습니다.\n작업 기준: basis 2026-12-23 · 작업규칙 STAgora 작업규칙 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 통합운영툴_Common UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 glossary · 화면 정의서 UX Kit(Component) 화면 정의서\n\n**[답해 주실 것]**\nQ1 Lab 상세의 다른 탭에 보이는 일시도 선택한 Lab의 타임존 기준으로 바꿀까요?\n  - 지금처럼 둔다 (Timezone 필드만 추가)\n      고르면: 화면은 더 고치지 않습니다.\n  - Lab 타임존 기준으로 표시한다\n      고르면: 일시가 있는 탭의 디스크립션에 표시 기준을 적고 수정 이력을 남깁니다.\n  Users · Invitation · Hospitals · IP Access Control 등에 일시가 있습니다. 2026-05-28 회의록은 검사실 · 임상의 화면에 Lab 타임존 기준 시간이 필요하다고 하지만, Admin 화면은 정해진 것이 없습니다.\n  근거: AD-LAB-02-T · 03-T · 04-T · 04-03-P · 04-04-P · 05-T · 06-T · 06-03-P · 08-T\nQ2 Country를 고르면 타임존을 자동으로 넣을까요?\n  - 타임존이 1개인 국가는 자동 선택, 여러 개면 직접 선택\n      고르면: Add Lab · Edit Lab 디스크립션에 자동 선택 규칙을 더합니다.\n  - 항상 직접 선택 (지금 화면)\n      고르면: 화면은 그대로 둡니다.\n  2026-05-28 회의록에 타임존이 여러 개인 국가는 자동으로 맞출 수 없다고 되어 있습니다. 1개인 국가를 자동 선택할지는 적혀 있지 않습니다.\n  근거: AD-LAB-07 3.16\nQ3 Timezone을 필수 입력으로 할까요?\n  - 필수 (별표 표시, 지금 화면)\n      고르면: (확인 필요) 표시를 지웁니다.\n  - 선택 입력 (별표 없음)\n      고르면: 별표와 필수 문구를 지웁니다.\n  요청에는 필수 여부가 없어 필수로 그리고 (확인 필요)를 붙였습니다.\n  근거: AD-LAB-07 3.16 · AD-LAB-01-01-T 6\nQ4 이미 등록된 Lab의 타임존은 어떻게 할까요?\n  - 비워 두고 '-'로 표시, Edit에서 직접 선택 (지금 화면)\n      고르면: 화면은 그대로 둡니다.\n  - 국가 기준으로 일괄 설정, 타임존이 여러 개인 국가만 직접 선택\n      고르면: 보기 · 수정 디스크립션에 기본값 규칙을 적습니다.\n  기존 Lab에는 타임존 값이 없습니다.\n  근거: AD-LAB-01-T 4.15",
   "shot": "",
   "shots": [],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "33019:55630",
+      "name": "AD-LAB-01-T"
+    },
+    {
+      "nodeId": "33019:57754",
+      "name": "AD-LAB-01-01-T"
+    },
+    {
+      "nodeId": "33019:57921",
+      "name": "AD-LAB-07"
+    },
+    {
+      "nodeId": "33019:60125",
+      "name": "Revision history"
+    }
+  ],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "items": [
+      {
+        "no": "Q1",
+        "q": "Lab 상세의 다른 탭에 보이는 일시도 선택한 Lab의 타임존 기준으로 바꿀까요?",
+        "options": [
+          {
+            "t": "지금처럼 둔다 (Timezone 필드만 추가)",
+            "rec": false,
+            "why": "",
+            "then": "화면은 더 고치지 않습니다."
+          },
+          {
+            "t": "Lab 타임존 기준으로 표시한다",
+            "rec": false,
+            "why": "",
+            "then": "일시가 있는 탭의 디스크립션에 표시 기준을 적고 수정 이력을 남깁니다."
+          }
+        ],
+        "note": "Users · Invitation · Hospitals · IP Access Control 등에 일시가 있습니다. 2026-05-28 회의록은 검사실 · 임상의 화면에 Lab 타임존 기준 시간이 필요하다고 하지만, Admin 화면은 정해진 것이 없습니다.",
+        "basis": "AD-LAB-02-T · 03-T · 04-T · 04-03-P · 04-04-P · 05-T · 06-T · 06-03-P · 08-T"
+      },
+      {
+        "no": "Q2",
+        "q": "Country를 고르면 타임존을 자동으로 넣을까요?",
+        "options": [
+          {
+            "t": "타임존이 1개인 국가는 자동 선택, 여러 개면 직접 선택",
+            "rec": false,
+            "why": "",
+            "then": "Add Lab · Edit Lab 디스크립션에 자동 선택 규칙을 더합니다."
+          },
+          {
+            "t": "항상 직접 선택 (지금 화면)",
+            "rec": false,
+            "why": "",
+            "then": "화면은 그대로 둡니다."
+          }
+        ],
+        "note": "2026-05-28 회의록에 타임존이 여러 개인 국가는 자동으로 맞출 수 없다고 되어 있습니다. 1개인 국가를 자동 선택할지는 적혀 있지 않습니다.",
+        "basis": "AD-LAB-07 3.16"
+      },
+      {
+        "no": "Q3",
+        "q": "Timezone을 필수 입력으로 할까요?",
+        "options": [
+          {
+            "t": "필수 (별표 표시, 지금 화면)",
+            "rec": false,
+            "why": "",
+            "then": "(확인 필요) 표시를 지웁니다."
+          },
+          {
+            "t": "선택 입력 (별표 없음)",
+            "rec": false,
+            "why": "",
+            "then": "별표와 필수 문구를 지웁니다."
+          }
+        ],
+        "note": "요청에는 필수 여부가 없어 필수로 그리고 (확인 필요)를 붙였습니다.",
+        "basis": "AD-LAB-07 3.16 · AD-LAB-01-01-T 6"
+      },
+      {
+        "no": "Q4",
+        "q": "이미 등록된 Lab의 타임존은 어떻게 할까요?",
+        "options": [
+          {
+            "t": "비워 두고 '-'로 표시, Edit에서 직접 선택 (지금 화면)",
+            "rec": false,
+            "why": "",
+            "then": "화면은 그대로 둡니다."
+          },
+          {
+            "t": "국가 기준으로 일괄 설정, 타임존이 여러 개인 국가만 직접 선택",
+            "rec": false,
+            "why": "",
+            "then": "보기 · 수정 디스크립션에 기본값 규칙을 적습니다."
+          }
+        ],
+        "note": "기존 Lab에는 타임존 값이 없습니다.",
+        "basis": "AD-LAB-01-T 4.15"
+      }
+    ],
+    "free": true,
+    "q": "Q1 ~ Q4에 답해 주세요"
+  },
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-23T11:36:51+09:00",
+      "text": "R004는 Timezone 필드를 화면 3개에 추가하고 질문 4개를 남겨 「보류」로 두었습니다.\n\n- **고친 화면:** Lab Info 보기(`AD-LAB-01-T`), 수정(`AD-LAB-01-01-T`), 추가(`AD-LAB-07`)\n- **수정 이력:** 세 화면에 v6.2 이력을 표시하고 Revision history에 3행을 더했습니다.\n- **언어셋:** 7. Admin 시트에 문구 3개를 7개 언어로 추가했습니다(v2.49). 원본 구글 시트·엑셀에는 사람이 반영해야 합니다.\n- **답이 필요한 것:**\n  1. 다른 탭의 일시도 Lab 타임존 기준으로 바꿀지\n  2. Country를 고르면 타임존을 자동으로 넣을지\n  3. Timezone을 필수 입력으로 할지\n  4. 이미 등록된 Lab의 타임존을 어떻게 할지\n- **별도 확인:** 타임존 관련 정책이 없어 정책 신설이 필요합니다. 컨펌 요청과 디자이너 전달도 필요합니다.\n- **만들지 않은 것:** 최장 언어 화면은 기존 화면설계서에 없어 만들지 않았습니다.",
+      "cut": false
+    }
+  ],
   "work": "",
   "handoff": null,
   "prevNote": null,
