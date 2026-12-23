@@ -25,7 +25,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-339412
 - L-IOS 전용. L-IOS Client Mode: Console Mode. 장비 배치도에서 Door 영역을 눌러 Door를 열고, Storage QR code를 스캔해 Storage를 열어 적재 가이드 화면으로 감
 - 관련 정책: POL-MAT-001, POL-LOD-002
 - 호출하는 화면: LI-INS-01-P (Door control), LI-TSS-DXI-01 ~ LI-TSS-DXI-09, MS_Toast_012, MS_Alert_001, MS_Alert_026, MS_Alert_031
-- 다른 프레임: 없음. 공통 정의 프레임 7152:338510는 LI-TSS-DXI-01에 옮김
+- 다른 프레임: 없음. 공통 정의 프레임 7152:338510은 LI-TSS-DXI-01에 옮김
 - 디스크립션이 가리키지 않는 섹션: `DXI 플로우 (Load Materials)` ([7152:327488](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-327488))
 
 ## 기존 화면
