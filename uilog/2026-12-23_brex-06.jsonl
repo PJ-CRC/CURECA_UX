@@ -274,3 +274,7 @@
 {"at":"2026-12-23T06:48:26.870Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T06:51:50.690Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-23T06:51:57.729Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T06:51:57.833Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T06:52:04.327Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"B로 옮기기","key":"sendNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:52:07.814Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"취소","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:52:10.199Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"STAgora&CURECA 세미나 자료CURECA 예시자료×","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
