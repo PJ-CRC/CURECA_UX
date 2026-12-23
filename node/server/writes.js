@@ -973,7 +973,25 @@ module.exports = function register(on, h) {
     const p = h.readProj(k); if (p) { p.editablePageId = String(pg.id); p.editablePageName = String(pg.name); saveProj(p); }
     return true;
   }
-  Object.assign(h, { saveProj, ensureProj, setEditablePage });
+  /* 작업 페이지가 Figma에서 지워졌을 때(2026-12-23): 예전에는 지워진 페이지의 번호 · 이름 · 링크를 계속 들고 있어, 새 페이지(팀 링크)로 넘어가지 못하고 플러그인이 Check로 남았다.
+     새로 받은 목록(페이지 전체)에 지금 작업 페이지가 없으면 → 플러그인이 찾은 페이지(want) · 팀 링크의 페이지로 바꾸고, 그것도 없으면 비워 사람이 고르게 한다 */
+  const nodeUrl = (u, id) => { const n = id.replace(':', '-'); u = nn(u); return /[?&]node-id=[^&#]*/.test(u) ? u.replace(/([?&]node-id=)[^&#]*/g, '$1' + n) : u.replace(/#.*$/, '') + (u.includes('?') ? '&' : '?') + 'node-id=' + n; };
+  function fixGonePage(k, want) {
+    const p = h.readProj(k), cat = core.readJson(path.join(h.projDir(k), 'catalog.json')), pages = core.arr(cat && cat.pages);
+    if (!p || !p.editablePageId || !pages.length || pages.some((x) => x && x.id === p.editablePageId)) return;
+    const base = /figma\.com\/(?:design|file|proto)\//.test(nn(p.link)) ? p.link : `https://www.figma.com/design/${k}/file`;
+    let team = ''; try { for (const t of core.teamIds()) { const x = core.readTeamProjects(t).find((y) => y.key === k); if (x && x.link) { team = x.link; break; } } } catch (e) {}
+    let neu = '';
+    if (/^\d+:\d+$/.test(nn(want)) && pages.some((x) => x && x.id === want)) neu = nodeUrl(base, want);
+    else if (team && setEditablePage(k, team)) neu = team;
+    const gone = p.editablePageName;
+    if (neu && setEditablePage(k, neu)) {
+      const p2 = h.readProj(k); p2.link = neu; if (team) p2.teamLink = team; saveProj(p2);
+      const s = core.readSetup(); if (h.keyOf(s.figmaUrl) === k) { s.figmaUrl = neu; s.updatedAt = core.now(); core.writeJson(C.setupFile, s); }
+      console.log(`  [${core.now()}] 지워진 작업 페이지 「${gone}」 → 「${p2.editablePageName}」`);
+    } else { p.editablePageId = ''; p.editablePageName = ''; saveProj(p); console.log(`  [${core.now()}] 작업 페이지 「${gone}」이 Figma에서 지워짐 - 다시 골라야 함`); }
+  }
+  Object.assign(h, { saveProj, ensureProj, setEditablePage, fixGonePage });
   on('POST', '/api/projects', async ({ req, body }) => {
     const origin = req.headers.origin; if (origin && origin !== `http://localhost:${C.port}`) throw new Error('허용되지 않은 요청입니다.');
     const b = await body();
@@ -1022,11 +1040,9 @@ module.exports = function register(on, h) {
     core.writeText(path.join(h.projDir(key), 'catalog.json'), '{"savedAt":"' + core.now() + '",' + txt.slice(1));
     if (b.fileName) { p.name = nn(b.fileName); core.syncTeamProjName(key, p.name); }
     saveProj(p);
-    if (!setEditablePage(key, p.link) && b.editablePageId) {
-      p.editablePageId = nn(b.editablePageId);
-      const ep = core.arr(b.pages).find((x) => x.id === b.editablePageId); if (ep) p.editablePageName = nn(ep.name);
-      saveProj(p);
-    }
+    const ep = core.arr(b.pages).find((x) => x && x.id === nn(b.editablePageId));
+    if (!setEditablePage(key, p.link) && ep && (!p.editablePageId || p.editablePageId === ep.id)) { p.editablePageId = ep.id; p.editablePageName = nn(ep.name); saveProj(p); }
+    fixGonePage(key, ep ? ep.id : '');
     return { ok: true, fileKey: key };
   });
 

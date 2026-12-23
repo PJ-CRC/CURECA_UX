@@ -95,7 +95,7 @@ function paint() {
   if (online === false) { st = 'err'; t = 'Error'; why = 'Workbench 서버 연결 안 됨 · Figma AI Run을 실행해 주세요'; }
   else if (online === null) { st = 'wait'; t = '…'; why = 'Workbench 서버 연결 중'; }
   else if (needPair) { st = 'link'; t = '연결'; why = pairCode ? '브라우저에 열린 Workbench 창에서 코드 ' + pairCode.slice(0, 4) + ' ' + pairCode.slice(4) + '를 확인하고 [허용]을 눌러 주세요' : '원을 눌러 이 PC의 Workbench와 연결해 주세요(PC마다 한 번)'; }
-  else if (page.fileName && !page.workName) { st = 'chk'; t = 'Check'; why = '이 파일의 작업 페이지가 없습니다 · 시작 안내나 Workbench에서 작업 링크를 정해 주세요'; }
+  else if (page.fileName && !page.workName) { st = 'chk'; t = 'Check'; why = page.why || '이 파일의 작업 페이지가 없습니다 · 시작 안내나 Workbench에서 작업 링크를 정해 주세요'; }
   else why = 'Workbench 연결됨 · 자동 캡처 중' + (page.workName && !page.onWork ? '(작업 페이지 「' + page.workName + '」를 볼 때)' : '');
   o.className = 'orb ' + st + (st === 'run' && Date.now() < busyUntil ? ' busy' : '');
   tx.textContent = t;
@@ -106,7 +106,7 @@ function paint() {
 function openTip(on) {
   if (document.body.classList.contains('open') === on) return;
   document.body.classList.toggle('open', on);
-  parent.postMessage({ pluginMessage: { type: 'fit', w: on ? 280 : 96, h: on ? 112 : 76 } }, '*');
+  parent.postMessage({ pluginMessage: { type: 'fit', w: on ? 320 : 96, h: on ? 168 : 76 } }, '*');
 }
 document.documentElement.addEventListener('mouseenter', () => openTip(true));
 document.documentElement.addEventListener('mouseleave', () => openTip(false));
@@ -443,7 +443,7 @@ function withEditable(c) { c.pages.forEach(p => { p.editable = !!c.editablePageI
 function merge(base, inc) {
   const old = {}; ((base && base.pages) || []).forEach(p => { old[p.id] = p; });
   return withEditable({ fileKey: inc.fileKey, fileName: inc.fileName, by: inc.by,
-    editablePageId: inc.editablePageId || (base && base.editablePageId) || '',
+    editablePageId: inc.editablePageId || (base && inc.pages.some(p => p.id === base.editablePageId) ? base.editablePageId : '') || '',
     pages: inc.pages.map(p => ({ id: p.id, name: p.name, frames: p.frames != null ? p.frames : (old[p.id] ? old[p.id].frames : null) })) });
 }
 async function postCat(c) {
@@ -459,11 +459,14 @@ async function readLink() {
     if (myKey) {
       const pj = await (await fetch(BASE + 'projects', { cache: 'no-store' })).json();
       const p = (pj.projects || []).find(x => x.key === myKey);
-      if (p && p.link) return parseFig(p.link);
+      // 팀 링크도 같이 준다(alt): 이 PC의 작업 페이지가 지워졌으면 플러그인이 팀 링크의 페이지를 쓴다(2026-12-23)
+      const t = ((pj.team && pj.team.items) || []).find(x => x.key === myKey), alt = (parseFig(t && t.link) || {}).node || '';
+      if (p && p.link) return Object.assign(parseFig(p.link) || { key: myKey, node: '' }, { alt });
     }
     const s = await (await fetch(BASE + 'setup', { cache: 'no-store' })).json(); return parseFig(s && s.state && s.state.figmaUrl);
   } catch (e) { return undefined; }
 }
+let movedSent = '';
 let linkEd = null;   // 링크 노드가 있는 페이지(이 파일 기준) = 수정 가능 페이지
 async function refreshLink() {
   const link = await readLink(); if (link === undefined) return linkEd;   // 서버가 꺼져 있으면 그대로
@@ -471,6 +474,8 @@ async function refreshLink() {
   page = res; showFile();
   // 플러그인을 켤 때 서버가 꺼져 있어 목록 보내기가 실패했으면 파일 키가 비어 캡처 · 글 수정 요청을 못 받는다 → 여기서 채운다
   if (!myKey && res.fileKey) { myKey = res.fileKey; sendCatalog(); }
+  // 지워진 페이지 대신 새 페이지를 찾았으면 목록을 보내 Workbench의 작업 페이지도 바꾼다(같은 링크로는 한 번만)
+  if (res.moved && myKey && movedSent !== JSON.stringify(link)) { movedSent = JSON.stringify(link); sendCatalog(); }
   return (linkEd = res.editablePageId || '');
 }
 async function sendCatalog() {
@@ -494,11 +499,13 @@ function onPageFrames(m) {
     // 서버 목록이 그사이 바뀌었을 수 있다(Claude가 만든 목록 · 다른 페이지 갱신) → 늘 서버 최신 목록 위에 합친다
     const fresh = await serverCat(m.fileKey);
     if (fresh) cat = fresh; else if (!cat || cat.fileKey !== m.fileKey) cat = { fileKey: m.fileKey, fileName: m.fileName, pages: [] };
-    const pages = cat.pages.slice(), i = pages.findIndex(p => p.id === m.page.id);
+    // 지워진 페이지는 빼고 새로 생긴 페이지는 넣는다(2026-12-23 - 예전에는 지워진 페이지가 목록에 남아 작업 페이지로 고를 수도 있었다)
+    const was = {}; cat.pages.forEach(p => { was[p.id] = p; });
+    const pages = m.all ? m.all.map(p => Object.assign({ frames: null }, was[p.id], p)) : cat.pages.slice(), i = pages.findIndex(p => p.id === m.page.id);
     if (i >= 0) pages[i] = Object.assign({}, pages[i], { name: m.page.name, frames: m.page.frames }); else pages.push(m.page);
     // 수정 가능 페이지는 지금 작업 링크 기준(서버도 작업 링크로 다시 정한다)
     const ed = await refreshLink();
-    await postCat(withEditable({ fileKey: m.fileKey, fileName: m.fileName, by: m.by, editablePageId: ed || cat.editablePageId || '', pages }));
+    await postCat(withEditable({ fileKey: m.fileKey, fileName: m.fileName, by: m.by, editablePageId: ed || (pages.some(p => p.id === cat.editablePageId) ? cat.editablePageId : '') || '', pages }));
   }).catch(e => { log('목록 보내기 실패: ' + (e.message || e)); });
 }
 
