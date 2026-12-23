@@ -150,3 +150,7 @@
 {"at":"2026-12-23T06:53:10.761Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Home","tab":"","label":"새로고침","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T06:53:11.235Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Home","tab":"","from":"Home","fromTab":"","via":"reload"}
 {"at":"2026-12-23T06:56:35.563Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T06:56:35.809Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T06:56:38.148Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"#STAgora&CURECA 세미나 자료✅ AI활용 CURECA 발표자료","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:56:38.233Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:56:39.612Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"#UX AI 작업방Cover","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
