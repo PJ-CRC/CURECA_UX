@@ -646,3 +646,4 @@
 {"at":"2026-12-23T07:27:13.591Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"②와 비교","key":"cmpNext","el":"button","area":"main","to":""}
 {"at":"2026-12-23T07:27:18.495Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"고른 화면 #개 ②로 복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T07:27:20.003Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T07:28:24.097Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
