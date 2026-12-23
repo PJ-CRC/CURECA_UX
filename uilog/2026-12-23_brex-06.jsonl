@@ -109,3 +109,5 @@
 {"at":"2026-12-23T05:09:13.552Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"UX AI 작업방Inventory_tobe(완료) - 대조완료×","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T05:09:14.635Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-23T05:11:09.459Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"+","key":"ptAdd","el":"button","area":"main","to":""}
+{"at":"2026-12-23T05:11:30.610Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"열기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T05:11:30.680Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
