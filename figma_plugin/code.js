@@ -711,7 +711,7 @@ async function xferScan(job) {
 // 플러그인은 파일끼리 복사할 수 없지만 Figma의 복사(Ctrl+C) · 붙여넣기(Ctrl+V)는 컴포넌트 연결까지 그대로 옮긴다.
 //  ① 플러그인: 옮길 화면을 골라 두고(선택 · 화면에 보이게) 화면마다 해시 · 확인값을 낸다(xferSelect)
 //  ② 플러그인: 작업 페이지를 열고 선택을 비운 뒤 지금 맨 위 노드 목록을 적어 둔다(xferPastePrep) → 서버가 키를 대신 누름(안 되면 사람이)
-//   → 새로 생긴 맨 위 노드를 찾고(xferPasteScan) → 제자리에 놓는다(xferPastePlace: 새 화면은 기존 내용 아래, 예전에 옮긴 화면은 그 자리에서 바꿔 끼움)
+//   → 새로 생긴 맨 위 노드를 찾고(xferPasteScan) → 제자리에 놓는다(xferPastePlace → xPut)
 async function xferSelect(job, quick) {   // quick: 다시 고르기만(해시 · 확인값은 처음 고를 때 냈음)
   xMains = {};
   const R = xReader(), from = job.from || {};
@@ -723,9 +723,9 @@ async function xferSelect(job, quick) {   // quick: 다시 고르기만(해시 �
   const here = nodes.filter(n => { let p = n; while (p && p.type !== 'PAGE') p = p.parent; return p && p.id === pg.id; });
   figma.currentPage.selection = here;
   try { figma.viewport.scrollAndZoomIntoView(here); } catch (e) {}
-  const frames = [];
+  const frames = [], units = xUnits(pg);
   if (quick) return { frames: here.map(n => ({ from: n.id, name: n.name })) };
-  for (const n of here) { const o = await R.ser(n); delete o.x; delete o.y; frames.push({ from: n.id, name: n.name, hash: xfnv(JSON.stringify(o)), sig: await xSig(n) }); }
+  for (const n of here) { const o = await R.ser(n); delete o.x; delete o.y; frames.push(Object.assign({ from: n.id, name: n.name, hash: xfnv(JSON.stringify(o)), sig: await xSig(n) }, xInfo(n, units))); }
   return { frames };
 }
 async function xferPastePrep(job) {
@@ -747,41 +747,81 @@ async function xferPasteScan(job, before) {
   const had = new Set(before);
   return { added: page.children.filter(c => !had.has(c.id)).map(c => ({ id: c.id, name: c.name })) };
 }
+/*XPUT:S 붙은 화면을 놓는 규칙(2026-12-23). 플러그인과 「플러그인 없이 옮기기」(서버 xfer_claude.js가 이 구간을 그대로 읽어 use_figma로 보냄)가 같이 쓴다 - 여기만 고친다
+  ① 예전에 옮긴 화면(기록) → 그 자리에서 바꾼다  ② 기록이 없어도 받는 페이지에 같은 이름 · 종류가 하나뿐이면 그 자리에서 바꾼다(고쳐서 다시 옮기는 것)
+  ③ 같은 이름이 여럿이면 원본과 위치가 같은 것만 바꾼다(없으면 지우지 않고 새 화면으로)
+  ④ 새 화면 → 원본과 같은 위치. 같이 바꾼 화면이 있으면 그 화면이 옮겨진 만큼 똑같이. 다른 화면과 겹치면 배치 그대로 통째로 기존 내용 아래 */
+const xN = s => String(s == null ? '' : s).normalize('NFC').trim().slice(0, 120);
+const xAbs = n => { const m = n.absoluteTransform; return m ? [m[0][2], m[1][2]] : [n.x, n.y]; };
+function xUnits(page) { const out = [], go = n => { out.push(n); if (n.type === 'SECTION') n.children.forEach(go); }; page.children.forEach(go); return out; }
+function xInfo(n, units) {
+  const p = xAbs(n), t = n.type === 'TEXT' ? [n] : 'findAllWithCriteria' in n ? n.findAllWithCriteria({ types: ['TEXT'] }).slice(0, 40) : [];
+  let h = 7; for (const c of [n.type, Math.round(n.width), Math.round(n.height)].concat(t.map(x => x.characters)).join('|')) h = (h * 31 + c.codePointAt(0)) >>> 0;
+  return { type: n.type, x: Math.round(p[0]), y: Math.round(p[1]), fp: h.toString(36), dup: units.filter(u => u.type === n.type && xN(u.name) === xN(n.name)).length };
+}
+async function xPut(page, pasted, frames, o) {
+  const left = pasted.slice(), pair = [], missing = [], take = n => left.splice(left.indexOf(n), 1)[0];
+  const fps = new Map(); for (const n of pasted) fps.set(n.id, xInfo(n, []).fp);
+  const rest = [];
+  for (const f of frames) { const n = f.fp && left.find(p => xN(p.name) === xN(f.name) && fps.get(p.id) === f.fp); if (n) pair.push({ f, n: take(n) }); else rest.push(f); }
+  for (const f of rest.slice()) {
+    const k = xN(f.name), ps = left.filter(p => xN(p.name) === k), fs = rest.filter(r => xN(r.name) === k);
+    if (ps.length && ps.length >= fs.length) { pair.push({ f, n: take(ps[0]) }); rest.splice(rest.indexOf(f), 1); }
+  }
+  if (rest.length === left.length && !frames.some(f => f.fp)) rest.splice(0).forEach(f => pair.push({ f, n: take(left[0]) }));
+  rest.forEach(f => missing.push(f.name));
+  const mine = new Set(pasted.map(p => p.id)), units = xUnits(page).filter(u => !mine.has(u.id) && u.name !== o.reg), used = new Set(), taken = new Set(o.taken || []), kept = [], amb = [];
+  const onPage = n => { for (; n; n = n.parent) if (n.type === 'PAGE') return n.id === page.id; return false; };
+  const mark = n => { try { return n.getPluginData('wbXfer'); } catch (e) { return ''; } };
+  for (const x of pair) {
+    const f = x.f; if (!f.old) continue;
+    const u = await figma.getNodeByIdAsync(f.old); if (!u || u.removed || !onPage(u) || mine.has(u.id) || used.has(u.id)) continue;
+    const m = mark(u);
+    if (m && o.key ? m === o.key + '|' + f.from : u.type === x.n.type && xN(u.name) === xN(f.name)) { x.old = u; used.add(u.id); } else kept.push(u);
+  }
+  for (const x of pair) if (!x.old) {
+    const f = x.f, all = units.filter(u => !used.has(u.id) && u.type === x.n.type && xN(u.name) === xN(f.name)); if (!all.length) continue;
+    const one = all.length === 1 && (f.dup || 1) < 2 && units.filter(u => u.type === x.n.type && xN(u.name) === xN(f.name)).length === 1;
+    const u = one ? all[0] : f.x == null ? null : all.find(c => { const p = xAbs(c); return !taken.has(c.id) && Math.abs(p[0] - f.x) < 2 && Math.abs(p[1] - f.y) < 2; });
+    if (u) { x.old = u; used.add(u.id); } else amb.push(f.name);
+  }
+  const fresh = pair.filter(x => !x.old), gone = new Set(pair.filter(x => x.old).map(x => x.old.id)), min = a => a.length ? Math.min(...a) : 0;
+  const stay = page.children.filter(c => !mine.has(c.id) && !gone.has(c.id)).map(c => [c.x, c.y, c.width, c.height]);
+  const shift = [];
+  for (const x of pair) if (x.old) { const p = xAbs(x.old); x.at = p; stay.push([p[0], p[1], x.n.width, x.n.height]); if (x.f.x != null) shift.push([p[0] - x.f.x, p[1] - x.f.y]); }
+  shift.push([0, 0]);
+  let place = '';
+  if (fresh.length) {
+    let pos = fresh.every(x => x.f.x != null) ? fresh.map(x => [x.f.x, x.f.y]) : fresh.map(x => xAbs(x.n));
+    const hit = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+    const box = (d) => pos.map((p, i) => [p[0] + d[0], p[1] + d[1], fresh[i].n.width, fresh[i].n.height]);
+    if (fresh.some(x => x.f.x == null) && box([0, 0]).some((a, i, l) => l.some((b, k) => k < i && hit(a, b)))) { let nx = 0; pos = fresh.map(x => { const p = [nx, 0]; nx += x.n.width + 100; return p; }); }
+    let d = fresh.every(x => x.f.x != null) ? shift.find(s => !box(s).some(a => stay.some(b => hit(a, b)))) : null;
+    if (d) place = d[0] || d[1] ? 'near' : 'same';
+    else { place = 'below'; d = stay.length ? [min(stay.map(s => s[0])) - min(pos.map(p => p[0])), Math.max(...stay.map(s => s[1] + s[3])) + 400 - min(pos.map(p => p[1]))] : [0, 0]; }
+    fresh.forEach((x, i) => { page.appendChild(x.n); x.n.x = pos[i][0] + d[0]; x.n.y = pos[i][1] + d[1]; });
+  }
+  const made = [];
+  for (const x of pair) {
+    if (x.old) { const h = x.old.parent, a = x.old.x, b = x.old.y; h.insertChild(h.children.indexOf(x.old), x.n); x.n.x = a; x.n.y = b; x.old.remove(); }
+    if (o.key) try { x.n.setPluginData('wbXfer', o.key + '|' + x.f.from); } catch (e) {}
+    made.push({ from: x.f.from, to: x.n.id, name: x.n.name, hash: x.f.hash || '', replaced: !!x.old });
+  }
+  return { made, missing, kept: kept.filter(u => !used.has(u.id)).map(u => u.name), amb, place, extra: left.length };
+}
+/*XPUT:E*/
 async function xferPastePlace(job, ids, record) {
   const page = await figma.getNodeByIdAsync((job.to || {}).pageId);
   if (!page || page.type !== 'PAGE') throw new Error('받는 작업 페이지를 찾지 못했습니다');
   await page.loadAsync();
   const pasted = [];
   for (const id of ids) { const n = await figma.getNodeByIdAsync(id); if (n && !n.removed && n.parent && n.parent.id === page.id) pasted.push(n); }
-  // 붙은 노드 ↔ 원본 화면: 이름이 같은 것끼리 순서대로, 남은 것은 순서대로
-  const frames = job.frames || [], used = new Set(), pair = [];
-  for (const f of frames) { const n = pasted.find(p => !used.has(p.id) && p.name === f.name); if (n) { used.add(n.id); pair.push({ f, n }); } }
-  const rest = pasted.filter(p => !used.has(p.id));
-  frames.filter(f => !pair.some(x => x.f === f)).forEach((f, i) => { if (rest[i]) { used.add(rest[i].id); pair.push({ f, n: rest[i] }); } });
-  // 예전에 옮긴 화면: 받는 쪽 기록의 노드가 이 작업 페이지에 아직 있으면 그 자리에서 바꿔 끼운다
-  const onPage = (n) => { for (let p = n; p; p = p.parent) if (p.type === 'PAGE') return p.id === page.id; return false; };
-  const recOf = {}; (record || []).forEach(r => { if (r && r.from && r.from.key === (job.from || {}).key && r.to && r.to.node) recOf[r.from.node] = r.to.node; });
-  const olds = {}, kept = [], mark = f => (job.from || {}).key + '|' + f.from;
-  /* 지울 노드가 정말 예전에 옮긴 그 화면인지 본다(2026-12-23 보안 점검 7번 F12): 기록은 깃으로 다른 PC에서도 와, 엉뚱한 화면 · 섹션 번호가 적혀 있으면 그것을 지웠다.
-     옮길 때 노드에 남긴 표시(wbXfer)가 같으면 맞고, 표시가 없는 예전 것은 종류 · 이름이 모두 같을 때만. 아니면 지우지 않고 새 화면으로 놓는다 */
-  const same = (o, x) => { let m = ''; try { m = o.getPluginData('wbXfer'); } catch (e) {} return m ? m === mark(x.f) : o.type !== 'SECTION' && o.type === x.n.type && (o.name === x.n.name || o.name === x.f.name); };
-  for (const x of pair) { const k = recOf[x.f.from]; if (!k) continue; const o = await figma.getNodeByIdAsync(k); if (o && !o.removed && onPage(o) && !used.has(o.id)) { if (same(o, x)) olds[x.f.from] = o; else kept.push(o.name); } }
-  // 새 화면: 붙은 모양(서로의 배치)을 그대로 두고 통째로 기존 내용 아래(400px 띄움)로
-  const pastedSet = new Set(pasted.map(p => p.id));
-  let minX = Infinity, maxY = -Infinity, has = false;
-  for (const c of page.children) { if (pastedSet.has(c.id) || c.name === XREG) continue; has = true; minX = Math.min(minX, c.x); maxY = Math.max(maxY, c.y + c.height); }
-  const fresh = pair.filter(x => !olds[x.f.from]);
-  let sx = Infinity, sy = Infinity; fresh.forEach(x => { sx = Math.min(sx, x.n.x); sy = Math.min(sy, x.n.y); });
-  const dx = has ? minX - sx : 0, dy = has ? maxY + 400 - sy : 0;
-  const made = [];
-  for (const x of pair) {
-    const old = olds[x.f.from];
-    if (old) { const host = old.parent, at = old.x, bt = old.y; host.insertChild(host.children.indexOf(old), x.n); x.n.x = at; x.n.y = bt; old.remove(); }
-    else { x.n.x += dx; x.n.y += dy; }
-    try { x.n.setPluginData('wbXfer', mark(x.f)); } catch (e) {}
-    made.push({ from: x.f.from, to: x.n.id, name: x.n.name, hash: x.f.hash, replaced: !!old });
-  }
-  figma.currentPage.selection = made.map(m => pasted.find(p => p.id === m.to)).filter(Boolean);
+  // 받는 쪽 기록(맡긴 사람이 고른 짝도 서버가 끝에 더해 준다): 이 화면을 예전에 어디로 옮겼는지. 기록은 다른 PC에서도 와 xPut이 종류 · 이름을 다시 본다
+  const key = (job.from || {}).key, recOf = {}, taken = [];
+  (record || []).forEach(r => { if (r && r.from && r.from.key === key && r.to && r.to.node) recOf[r.from.node] = r.to.node; });
+  const mine = new Set((job.frames || []).map(f => f.from)); Object.keys(recOf).forEach(k => { if (!mine.has(k)) taken.push(recOf[k]); });
+  const r = await xPut(page, pasted, (job.frames || []).map(f => Object.assign({}, f, { old: recOf[f.from] || '' })), { key, taken, reg: XREG });
+  figma.currentPage.selection = r.made.map(m => pasted.find(p => p.id === m.to)).filter(n => n && !n.removed);
   try { figma.viewport.scrollAndZoomIntoView(figma.currentPage.selection); } catch (e) {}
-  return { made, kept, extra: pasted.length - pair.length };
+  return r;
 }

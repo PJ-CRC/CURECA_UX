@@ -394,11 +394,8 @@ async function transferJobs() {
           const r = await call('xfer-paste-place', { job: j, ids: added.map(a => a.id), record: rec.items || [] });
           const notes = [];
           if (r.made.length < want) notes.push('골라 둔 ' + want + '개 중 ' + r.made.length + '개만 붙음');
-          const rep = r.made.filter(x => x.replaced), kept = r.kept || [];
-          if (rep.length) notes.push('예전 화면 바꿔 끼움 ' + rep.length + '개(' + rep.slice(0, 5).map(x => x.name).join(', ') + (rep.length > 5 ? ' …' : '') + ')');
-          if (kept.length) notes.push('예전에 옮긴 화면인지 확실하지 않아 그대로 둔 것 ' + kept.length + '개(' + kept.slice(0, 5).join(', ') + ') - 새 화면은 아래에 놓음');
           if (r.extra > 0) notes.push('짝 없는 노드 ' + r.extra + '개는 붙은 자리에 둠');
-          await xPost({ action: 'done', id: j.id, made: r.made, note: notes.join(' · ') });
+          await xPost({ action: 'done', id: j.id, made: r.made, kept: r.kept, amb: r.amb, place: r.place, note: notes.join(' · ') });
           log('복사 옮기기: ' + r.made.length + '개 옮김' + (notes.length ? ' (' + notes.join(' · ') + ')' : ''));
         } else if (scanning) {
           log('비교: ② 작업 페이지 화면을 읽는 중(직접 옮긴 화면 찾기)…');
