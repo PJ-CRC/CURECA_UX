@@ -159,3 +159,7 @@
 {"at":"2026-12-23T05:20:16.756Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-23T05:20:16.821Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
 {"at":"2026-12-23T05:20:18.511Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"STAgora&CURECA 세미나 자료✅ AI활용 CURECA 발표자료×","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T05:20:18.561Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T05:20:25.945Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T05:20:34.735Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"고른 화면 #개 B로 복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T05:20:36.339Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
