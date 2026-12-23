@@ -732,3 +732,5 @@
 {"at":"2026-12-23T07:52:37.743Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Accounts","fromTab":"","via":"nav"}
 {"at":"2026-12-23T07:52:38.988Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"UX가이드","key":"tab-guide","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T07:52:38.989Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Common_UX_Guide","tab":"guide","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-23T07:52:48.122Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"guide","label":"기준데이터","key":"tab-data","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:52:48.123Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Common_UX_Guide","tab":"data","from":"Common_UX_Guide","fromTab":"guide","via":"tab"}
