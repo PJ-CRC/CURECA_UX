@@ -358,7 +358,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
     var same = function(i, j){ return !!L[j] && (L[i].group || '') === (L[j].group || ''); };
     var h = '<datalist id="tpg-' + esc(tid) + '">' + gs.filter(Boolean).map(function(x){ return '<option value="' + esc(x) + '">'; }).join('') + '</datalist><ol class="tp-list">' + (L.length ? L.map(function(p, i){
       var nm = p.name || ('Figma 파일 ' + p.key.slice(0, 6)), ed = tpEdit && tpEdit.t === tid && tpEdit.k === p.key;
-      var body = ed ? '<input class="tp-in-name" value="' + esc(p.name || '') + '" maxlength="60" placeholder="이름" aria-label="프로젝트 이름"><input class="tp-in-group" value="' + esc(p.group || '') + '" maxlength="30" list="tpg-' + esc(tid) + '" placeholder="구분 (비우면 구분 없음)" aria-label="프로젝트 구분"><input class="tp-in-link" value="' + esc(p.link || '') + '" placeholder="Figma 파일 링크" aria-label="프로젝트 Figma 링크" spellcheck="false">' + tpExtra(tid, p)
+      var body = ed ? '<input class="tp-in-group" value="' + esc(p.group || '') + '" maxlength="30" list="tpg-' + esc(tid) + '" placeholder="구분 (비우면 구분 없음)" aria-label="프로젝트 구분"><input class="tp-in-name" value="' + esc(p.name || '') + '" maxlength="60" placeholder="이름" aria-label="프로젝트 이름"><input class="tp-in-link" value="' + esc(p.link || '') + '" placeholder="Figma 파일 링크" aria-label="프로젝트 Figma 링크" spellcheck="false">' + tpExtra(tid, p)
         : '<b>' + esc(nm) + '</b><a href="' + esc(/^https:\/\//i.test(p.link || '') ? p.link : '#') + '" target="_blank" rel="noopener" title="Figma에서 열기">' + esc(p.link) + '</a>' + tpMeta(p);
       var act = !s.can ? '' : ed
         ? '<button class="btn sm primary" type="button" data-tpa="save">저장</button><button class="btn sm" type="button" data-tpa="cancel">취소</button>'
