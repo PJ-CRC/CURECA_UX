@@ -93,3 +93,8 @@
 {"at":"2026-12-23T07:53:13.312Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"minutes","via":"tab"}
 {"at":"2026-12-23T07:53:20.570Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"Login(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T07:53:24.265Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"Quick Start(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:53:26.464Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"Inventory(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:53:27.071Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"Dashboard(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:53:27.438Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"Statistical Analysis(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:53:27.753Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"Event History(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:53:28.368Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"Dashboard (All)(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
