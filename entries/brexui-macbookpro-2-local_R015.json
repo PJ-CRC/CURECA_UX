@@ -26,7 +26,13 @@
   "marks": [],
   "ask": null,
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-23T13:27:06+09:00",
+      "text": "R015는 Figma를 고치지 않고 「완료」로 닫았습니다. 2번방에 옮기는 방법을 답변으로 남겼습니다.\n\n- **요청**: 「오늘 변경된 내용 2번방 업데이트 해줘」입니다. 2번방은 STAgora 팀 프로젝트의 ② 파일입니다. R012~R014와 같은 요청입니다.\n- **고치지 않은 이유**: ① 파일에서 ② 파일로 옮기는 일은 Workbench가 Common UX Sync 플러그인으로 합니다. Claude는 화면을 옮기지 않습니다. 그래서 STAgora 작업규칙대로 Figma 파일 열림만 확인했습니다.\n- **답변 내용**: 두 파일을 Figma 탭으로 열고 플러그인을 켭니다. 그 뒤 Workbench 「②와 비교」에서 화면을 골라 「②로 복사해 옮기기」를 누르면 됩니다.\n- **오늘(12-23) 바뀐 화면** (R009~R011, 변경 이력 기준):\n  - Patient Report: LR-PRT · LR-PRT-01-P · LR-PRT-03 · LR-PRT-04 · LR-PRT-05 · Revision history\n  - Report History: LR-RTH · LR-RTH-01-P · Revision history\n\n고친 프레임이 없어서 캡처·변경 이력은 남지 않습니다.",
+      "cut": false
+    }
+  ],
   "work": "",
   "handoff": null,
   "prevNote": null,
