@@ -102,3 +102,5 @@
 {"at":"2026-12-23T07:54:41.721Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"Material Setup(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T08:15:24.447Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"view","page":"Work","tab":"backlog","from":"Common_UX_Guide","fromTab":"rule","via":"reload"}
 {"at":"2026-12-23T08:32:03.678Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
+{"at":"2026-12-23T08:32:04.762Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"view","page":"Change_History","tab":"","from":"Work","fromTab":"backlog","via":"nav"}
+{"at":"2026-12-23T08:32:11.538Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Change_History","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
