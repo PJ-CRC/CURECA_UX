@@ -2,7 +2,7 @@
 
 > 이 문서는 `CLAUDE.md`에서 나눈 것이다. `CLAUDE.md`의 범위 · 공통 규칙(팀 · 중복 처리 금지 · 사용량 · UTF-8 전송 · 주의)을 함께 따른다. 다른 종류의 일이 이어지면 `CLAUDE.md` 「작업별 문서」 표의 그 문서를 읽는다.
 
-종류(`kind`)별 문서: `guide` · `guide-edit` · `guide-check` → `ux-docs.md` / `prototype` · `prototype-edit` · `prototype-sync` → `prototype.md` / `minutes` · `plan` · `weekly` → `plan.md` / `transfer` → `transfer.md` / 그 밖(catalog · capture · text · fill)은 이 문서.
+종류(`kind`)별 문서: `guide` · `guide-edit` · `guide-check` → `ux-docs.md` / `prototype` · `prototype-edit` · `prototype-sync` → `prototype.md` / `minutes` · `plan` · `weekly` → `plan.md` / `transfer` → `transfer-claude.md` / 그 밖(catalog · capture · text · fill)은 이 문서.
 
 Workbench의 「캡처 받기」 · 「Claude에게 목록 만들기 요청」, UX 문서 각 탭의 「새 {카테고리} 만들기」, 가이드 보기 화면의 「수정 요청」 · 「고칠 화면 찾기 요청」, 프로토타입의 「만들기 요청」 · 「수정 요청」 · 「지금 반영」이 쌓인다. `GET /api/jobs`로 읽고, 작업마다 처리한 뒤 `POST /api/jobs {action:'update', id, status:'완료'|'실패', note}`.
 

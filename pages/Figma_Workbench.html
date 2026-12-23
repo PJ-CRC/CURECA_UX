@@ -1467,13 +1467,17 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
   /* 복사해 옮기기(2026-11-20, transfer mode paste): ① 플러그인이 고른 화면을 골라 두고 → ② 플러그인이 붙여넣을 준비 → 이 PC가 Figma에서 Ctrl+C · Ctrl+V를 누른다
      (Figma의 복사 · 붙여넣기라 컴포넌트 연결이 그대로 감. 키를 못 누르면 사람이 누르면 된다) → ② 플러그인이 붙은 화면을 제자리에 놓고 기록 */
   var PASTE_HINT = 'Figma 데스크톱에서 두 파일을 열고(탭 두 개) 각각 Common UX Sync 플러그인을 켜 두세요. 이 PC가 Figma 창을 앞으로 가져와 복사 · 붙여넣기 키를 누릅니다. 키보드 · 마우스를 쓰고 있으면 손을 뗄 때까지 기다렸다 시작하고, 화면에 「옮기는 중」 안내가 뜨면 끝날 때까지 쓰지 마세요.';
-  function plugOff(nx){
+  /* 플러그인이 꺼져 있으면(2026-12-23): 10개까지는 백그라운드 Claude가 옮긴다(서버가 정함, xfer_claude.js) → {hint, warn, claude} */
+  function plugOff(nx, n){
     return fetch('/api/jobs?kind=-', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
-      var pl = d.plugins || {}, on = function(k){ return pl[k] != null && pl[k] < 180; }, off = [];
+      var pl = d.plugins || {}, on = function(k){ return pl[k] != null && pl[k] < 90; }, off = [];
       if (!on(FILE.key)) off.push(stepMark(nx.from) + ' ' + pname(FILE.key));
       if (!on(nx.key)) off.push(stepMark(nx.step) + ' ' + nx.name);
-      return off.length ? '플러그인이 꺼져 있습니다: ' + off.join(' · ') + '\n그 파일을 Figma 데스크톱에서 열고 플러그인을 켜면 이어서 옮깁니다.' : '';
-    }).catch(function(){ return ''; });
+      if (!off.length) return { hint: PASTE_HINT, warn: '' };
+      var w = '플러그인이 꺼져 있습니다: ' + off.join(' · ');
+      if (n > 10) return { hint: PASTE_HINT, warn: w + '\n그 파일을 Figma 데스크톱에서 열고 플러그인을 켜면 이어서 옮깁니다. 플러그인 없이는 한 번에 10개까지 옮길 수 있습니다.' };
+      return { claude: true, warn: w + '\n그래서 Claude가 옮깁니다. 화면을 하나씩 옮겨 더 오래 걸리고 Claude 사용량이 듭니다.', hint: '두 파일을 Figma 데스크톱에서 열어 두세요. 화면마다 20초쯤 Figma 창이 앞으로 나와 복사 · 붙여넣기 키를 누릅니다. 화면에 「옮기는 중」 안내가 뜨면 끝날 때까지 키보드 · 마우스를 쓰지 마세요.' };
+    }).catch(function(){ return { hint: PASTE_HINT, warn: '' }; });
   }
   document.addEventListener('click', function(e){
     if (e.target.id === 'cmpPop' || e.target.closest('[data-cmpx]')) { cmpClose(); return; }
@@ -1498,10 +1502,11 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       if (units.length > 200) { cmpSay('한 번에 200개까지 옮길 수 있습니다(고른 ' + units.length + '개).'); return; }
       if (!units.length) return;
       var nx0 = CMP.nx, pg0 = CMP.page;
-      plugOff(nx0).then(function(warn){ return window.WB.confirm('고른 화면 ' + units.length + '개를 ' + stepMark(nx0.step) + ' ' + nx0.name + '로 복사해 옮길까요?\nFigma의 복사 · 붙여넣기로 옮겨 컴포넌트 연결이 그대로 갑니다.' + (rep + pair.length ? ' ' + (rep + pair.length) + '개는 ' + stepMark(nx0.step) + '의 같은 자리에서 바꿔 끼웁니다(' + stepMark(nx0.step) + '에서 따로 고친 내용은 없어집니다).' : '') + '\n\n' + PASTE_HINT, { ok: '복사해 옮기기', warn: warn }); }).then(function(ok){
+      var po = { hint: PASTE_HINT };
+      plugOff(nx0, units.length).then(function(p){ po = p; return window.WB.confirm('고른 화면 ' + units.length + '개를 ' + stepMark(nx0.step) + ' ' + nx0.name + '로 복사해 옮길까요?\nFigma의 복사 · 붙여넣기로 옮겨 컴포넌트 연결이 그대로 갑니다.' + (rep + pair.length ? ' ' + (rep + pair.length) + '개는 ' + stepMark(nx0.step) + '의 같은 자리에서 바꿔 끼웁니다(' + stepMark(nx0.step) + '에서 따로 고친 내용은 없어집니다).' : '') + '\n\n' + po.hint, { ok: po.claude ? 'Claude로 옮기기' : '복사해 옮기기', warn: po.warn }); }).then(function(ok){
         if (!ok) return;
         sd.disabled = true;
-        transferJob(nx0, 'paste', units, names, pg0, pair).then(function(j){ say(j.id + ' 복사 옮기기를 맡겼습니다(' + units.length + '개). ' + PASTE_HINT); cmpClose(); })
+        transferJob(nx0, 'paste', units, names, pg0, pair).then(function(j){ say(j.id + ' 복사 옮기기를 맡겼습니다(' + units.length + '개). ' + po.hint); cmpClose(); })
           .catch(function(err){ sd.disabled = false; cmpSay('등록하지 못했습니다: ' + err.message); });
       });
       return;
@@ -1543,11 +1548,11 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     else { ids = [cur.id]; names = [cur.name]; }
     if (!ids.length) { say('옮길 화면이 없습니다.', true); return; }
     if (ids.length > 200) { say('한 번에 200개까지 옮길 수 있습니다(' + ids.length + '개). 「' + stepMark(nx.step) + '와 비교」에서 골라 옮기세요.', true); return; }
-    var warn = await plugOff(nx);
+    var po = await plugOff(nx, ids.length);
     var what = general ? cur.page + ' 페이지 화면 ' + ids.length + '개' : cur.name;
-    if (!(await window.WB.confirm(stepMark(nx.step) + ' ' + nx.name + '로 옮길까요?\n' + stepMark(nx.from) + ' ' + pname(FILE.key) + ' › ' + what + '\n→ ' + stepMark(nx.step) + ' ' + nx.name + ' › ' + nx.page + '\n\nFigma의 복사 · 붙여넣기로 옮겨 컴포넌트 연결이 그대로 갑니다. 이미 옮긴 화면은 같은 자리에서 바꿔 끼웁니다.\n\n' + PASTE_HINT, { ok: '옮기기', warn: warn }))) return;
+    if (!(await window.WB.confirm(stepMark(nx.step) + ' ' + nx.name + '로 옮길까요?\n' + stepMark(nx.from) + ' ' + pname(FILE.key) + ' › ' + what + '\n→ ' + stepMark(nx.step) + ' ' + nx.name + ' › ' + nx.page + '\n\nFigma의 복사 · 붙여넣기로 옮겨 컴포넌트 연결이 그대로 갑니다. 이미 옮긴 화면은 같은 자리에서 바꿔 끼웁니다.\n\n' + po.hint, { ok: po.claude ? 'Claude로 옮기기' : '옮기기', warn: po.warn }))) return;
     var btn = this; btn.disabled = true;
-    transferJob(nx, 'paste', ids, names, { name: cur.page, id: cur.pageId || cur.d1 || '' }).then(function(j){ say(j.id + ' 옮기기를 맡겼습니다(' + ids.length + '개). ' + PASTE_HINT); })
+    transferJob(nx, 'paste', ids, names, { name: cur.page, id: cur.pageId || cur.d1 || '' }).then(function(j){ say(j.id + ' 옮기기를 맡겼습니다(' + ids.length + '개). ' + po.hint); })
       .catch(function(e){ say('등록하지 못했습니다: ' + e.message, true); }).then(function(){ btn.disabled = false; });
   };
   if ($('destPick')) $('destPick').onchange = function(){ store('wb.dest.' + FILE.key, this.value); renderDest(); };
