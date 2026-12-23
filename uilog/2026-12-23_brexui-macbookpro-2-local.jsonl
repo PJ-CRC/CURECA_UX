@@ -547,3 +547,5 @@
 {"at":"2026-12-23T06:53:05.085Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 기획서 작성 정책","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T06:53:09.547Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 기획 수정 내역 엑셀 생성(검증 전달용)","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T06:53:15.135Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸시스템 확인#","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T06:53:40.343Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"문서 수정#","key":"editBtn","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T06:53:47.137Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"문서 전체","key":"","el":"button","area":"doc","to":""}
