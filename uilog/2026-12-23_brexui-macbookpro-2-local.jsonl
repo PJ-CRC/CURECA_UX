@@ -526,3 +526,4 @@
 {"at":"2026-12-23T06:45:12.502Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Common_UX_Guide","tab":"rule","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-23T06:45:15.216Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 작업의 흐름","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T06:45:32.374Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 서비스별 화면 언어 · 디스크립션 언어","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T06:45:50.685Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 작업 유형","key":"","el":"button","area":"doc","to":""}
