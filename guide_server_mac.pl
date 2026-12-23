@@ -120,11 +120,13 @@ sub load_shell_path {
   }
 }
 # Claude Code 실행 파일: PATH(로그인 셸 PATH 포함)의 claude → 흔한 설치 위치 → Claude 데스크톱 앱에 들어 있는 것(가장 최근 것)
+# 이 작업 폴더 안(올린 파일 · 공유로 받은 파일이 있는 곳)의 프로그램은 Claude Code로 쓰지 않는다(보안 점검 6번 F3). 경로는 바이트
+sub in_root { my ($p) = @_; require Cwd; (my $d = $p) =~ s{/[^/]*\z}{}; my ($rr, $rd) = (Cwd::realpath($ROOT), Cwd::realpath($d)); return 1 unless defined $rd && defined $rr; return index("$rd/", "$rr/") == 0 ? 1 : 0; }
 sub find_claude_code {
   my $home = $ENV{HOME} || '';
   # 시작 안내 7단계에서 직접 넣은 경로(터미널 `which claude` 결과)가 먼저
   my $set = encode(q{UTF-8}, str(eval { read_setup()->{claudePath} }));
-  if ($set ne '' && -x $set && !-d $set) { (my $d = $set) =~ s{/[^/]+$}{}; $ENV{PATH} .= ":$d" unless index(":$ENV{PATH}:", ":$d:") >= 0; return $set; }
+  if ($set ne '' && !in_root($set) && -x $set && !-d $set) { (my $d = $set) =~ s{/[^/]+$}{}; $ENV{PATH} .= ":$d" unless index(":$ENV{PATH}:", ":$d:") >= 0; return $set; }
   my @dirs = ('/usr/local/bin', '/opt/homebrew/bin', "$home/.local/bin", "$home/.claude/local", "$home/.claude/bin", "$home/.npm-global/bin",
     "$home/.volta/bin", "$home/.bun/bin", "$home/Library/pnpm", "$home/.yarn/bin");
   # 찾은 폴더는 PATH에도 붙인다(npm으로 깐 claude는 같은 폴더의 node로 돈다)
@@ -576,6 +578,8 @@ sub save_uploads {
   for my $a (@list) {
     (my $nm = str($a->{name})) =~ s/[\\\/:*?"<>|\x00-\x1f]/_/g; $nm = trim($nm); $nm = str($a->{tmp}) if $nm eq '';
     $nm = substr($nm, -100) if length($nm) > 100;
+    # 형식은 저장할 이름으로도 본다(보안 점검 6번 F3)
+    my ($ex) = $nm =~ /\.([A-Za-z0-9]+)\z/; if (!$UP_EXT{ lc(str($ex)) }) { my ($te) = str($a->{tmp}) =~ /(\.[a-z0-9]+)\z/; $nm .= str($te); }
     make_path($dir); $n++; $nm = "${n}_$nm" if -e "$dir/" . Encode::encode('UTF-8', $nm);
     my $fs = "$dir/" . Encode::encode('UTF-8', $nm);   # 폴더 경로는 이미 바이트, 이름만 UTF-8로
     rename("$UP_TMP/" . str($a->{tmp}), $fs) or next;
@@ -1192,7 +1196,7 @@ sub setup_post {
       $p =~ s{^~}{$ENV{HOME}};
       die "그 경로에서 Claude Code를 찾지 못했습니다: $p (터미널에서 which claude 결과를 그대로 붙여 넣으세요)\n" if $p ne '' && !(-x encode('UTF-8', $p) && !-d encode('UTF-8', $p));
       # 내 폴더 · 프로그램 폴더의 claude만(이 맥의 다른 계정이 놓은 프로그램을 내 권한으로 띄우지 않게)
-      die "Claude Code 경로로 쓸 수 없는 자리입니다: $p\n" if $p ne '' && ($p =~ m{(^|/)\.\.(/|$)|['"\x00-\x1f]} || $p !~ m{/claude\z} || !grep { index($p, "$_/") == 0 } (decode('UTF-8', $ENV{HOME} || '/nonexistent'), '/usr/local', '/opt/homebrew', '/opt/local', '/Applications'));
+      die "Claude Code 경로로 쓸 수 없는 자리입니다: $p\n" if $p ne '' && ($p =~ m{(^|/)\.\.(/|$)|['"\x00-\x1f]} || $p !~ m{/claude\z} || in_root(encode('UTF-8', $p)) || !grep { index($p, "$_/") == 0 } (decode('UTF-8', $ENV{HOME} || '/nonexistent'), '/usr/local', '/opt/homebrew', '/opt/local', '/Applications'));
       $s->{claudePath} = $p;
     }
     $s->{checks} = $b->{checks} if ref $b->{checks} eq 'HASH';
@@ -1287,7 +1291,9 @@ sub idle_check {
 sub respond {
   my ($sock, $code, $type, $body, $extra) = @_;
   my %txt = (200 => 'OK', 204 => 'No Content', 302 => 'Found', 400 => 'Bad Request', 403 => 'Forbidden', 404 => 'Not Found', 502 => 'Bad Gateway');
-  $body = '' unless defined $body;
+  $body = '' unless defined $body; $extra = '' unless defined $extra;
+  # 다른 사이트가 화면을 끼워 넣지 못하게(보안 점검 7번 F1 · F6)
+  if ($type =~ m{\A(?:text/html|image/svg)}) { $extra =~ s{(Content-Security-Policy: [^\r]*)}{$1; frame-ancestors 'self'} or $extra .= "Content-Security-Policy: frame-ancestors 'self'\r\n"; $extra .= "X-Frame-Options: SAMEORIGIN\r\n"; }
   my $h = "HTTP/1.1 $code " . ($txt{$code} || 'OK') . "\r\nContent-Type: $type\r\nContent-Length: " . length($body) . "\r\n" .
     # 다른 사이트가 응답을 읽지 못하게 Access-Control-Allow-Origin을 붙이지 않는다(2026-12-22 보안 점검 5번 F14)
     "X-Content-Type-Options: nosniff\r\nCache-Control: no-store\r\nConnection: close\r\n" . ($extra || '') . "\r\n";
@@ -1297,6 +1303,22 @@ sub respond {
 }
 sub respond_json { my ($sock, $code, $obj) = @_; respond($sock, $code, 'application/json; charset=utf-8', $JSON->encode($obj)); }
 
+# 이 맥의 다른 계정이 보낸 요청 막기(보안 점검 6번 F5, guide_server.ps1 F4와 같게): 연결한 프로그램이 이 계정의 것인지 lsof로 본다(-u: 내 것만 보인다)
+#  서버 쪽 소켓(8765 → 상대)도 같은 포트로 나오니, 상대 포트에서 시작하는 줄만 센다
+my $LSOF = '/usr/sbin/lsof'; my $PEER_ON;
+sub peer_mine {
+  my ($sock) = @_;
+  # 처음 한 번 자기 자신에게 연결해 시험한다: 이 맥에서 판정이 되지 않으면 끈다(화면 전체가 막히지 않게, node/server/peer.js와 같게)
+  if (!defined $PEER_ON) { $PEER_ON = 0; my $t = IO::Socket::INET->new(PeerAddr => '127.0.0.1', PeerPort => $PORT, Proto => 'tcp', Timeout => 2); if ($t) { $PEER_ON = peer_port($t->sockport) && !peer_port(1) ? 1 : 0; close $t; }
+    print "  다른 계정 요청 막기: " . ($PEER_ON ? '켜짐' : '이 맥에서 확인이 되지 않아 끔') . "\n"; }
+  return 1 unless $PEER_ON;
+  return peer_port(eval { $sock->peerport });
+}
+sub peer_port {
+  my ($p) = @_; return 0 unless $p; my $ok = 0;
+  if (open(my $h, '-|', $LSOF, '-nP', '-a', '-u', $<, "-iTCP:$p", '-Fn')) { while (my $l = <$h>) { $ok = 1 if $l =~ /\An\S*:$p->\S*:$PORT\s*\z/; } close $h; }
+  return $ok;
+}
 sub handle {
   my ($sock, $method, $target, $hdr, $raw) = @_;
   (my $path = $target) =~ s/\?.*$//; $path =~ s/%([0-9A-Fa-f]{2})/chr(hex($1))/eg;
@@ -1305,8 +1327,12 @@ sub handle {
   # 경로를 한 모양으로 맞춘 뒤 검사한다(//.history/… · 대소문자 · \ 로 아래 막기를 비켜 가지 못하게, F19 · F21)
   $path =~ s{\\}{/}g; $path =~ s{/{2,}}{/}g; 1 while $path =~ s{/\./}{/};
   return respond($sock, 404, 'text/plain', 'not found') if $path !~ m{^/api/} && $path =~ m{(^|/)\.\.(/|$)|\0};
-  return respond($sock, 404, 'text/plain', 'not found') if $path =~ m{^/(?:\.git|\.claude|\.update|\.release|node_modules)(?:/|$)}i;
+  return respond($sock, 404, 'text/plain', 'not found') if $path =~ m{^/(?:\.git|\.claude|\.update|\.release|node_modules|figma_plugin)(?:/|$)}i;
   return respond($sock, 404, 'text/plain', 'not found') if $path =~ m{^/\.history(?:/|$)}i && $path !~ m{^/\.history/(?:teams/[^/]+/)?(?:guides|minutes|prototypes|attach|shots)/};
+  # 화면 파일(pages · js · css)은 비밀이 아니라 빼고, 자료 · API만 본다(lsof가 요청마다 돌면 화면이 느려진다)
+  return respond($sock, 403, 'text/plain; charset=utf-8', encode('UTF-8', '이 맥의 다른 계정에서 온 요청은 받지 않습니다.')) if $path =~ m{\A/(?:api|\.history|projects|prototypes|workbench)(?:/|\z)}i && !peer_mine($sock);
+  # 다른 사이트의 링크 · 그림으로 API를 부르지 못하게(보안 점검 6번 F6)
+  return respond_json($sock, 403, { error => '허용되지 않은 요청입니다(다른 사이트).' }) if $path =~ m{\A/api/} && ($hdr->{'sec-fetch-site'} // '') =~ /\A(?:cross-site|same-site)\z/;
   return respond($sock, 204, 'text/plain', '') if $method eq 'OPTIONS';
   # Origin 'null'은 아무 웹 페이지의 샌드박스 iframe도 보낼 수 있다. 이 예비 서버에는 플러그인 연결 키가 없으니 받지 않는다(F18 - 플러그인은 Node 서버에서만)
   return respond_json($sock, 403, { error => '예비 서버에서는 Figma 플러그인을 쓸 수 없습니다.' }) if ($hdr->{origin} // '') eq 'null' && $path =~ m{^/api/};
@@ -1547,7 +1573,7 @@ sub handle {
   }
   if ($path eq '/api/guides/gitfile' && $method eq 'GET') {
     my $h = sheet_query($target, 'hash'); my $fp = sheet_query($target, 'path');
-    die "잘못된 요청입니다.\n" unless $h =~ /^[0-9a-f]{7,40}$/ && $fp ne '' && $fp !~ /\.\./ && $fp !~ m{^(accounts|config)/};
+    die "잘못된 요청입니다.\n" unless $h =~ /^[0-9a-f]{7,40}$/ && $fp ne '' && $fp !~ /\.\.|["\\\x00-\x1f]/ && $fp !~ m{^(accounts|config)/};
     my $ref = sheet_query($target, 'prev') ne '' ? "$h^" : $h;
     my $t = ''; if (open(my $p, '-|', 'git', '-C', $HIST_DIR, 'show', "$ref:" . team_rel($TEAM) . "guides/" . encode('UTF-8', $fp))) { local $/; binmode $p; $t = <$p> // ''; close $p; }
     return respond($sock, 200, 'text/plain; charset=utf-8', $t);
@@ -1607,6 +1633,7 @@ sub handle {
         if (str($gm->{format}) eq 'files') {
           ($file = str($g->{file})) =~ s{\\}{/}g; my @fl = ref $gm->{files} eq 'ARRAY' ? @{ $gm->{files} } : ();
           die "고칠 파일을 정해 주세요(file: " . join(', ', @fl) . ").\n" unless $file ne '' && grep { $_ eq $file } @fl;
+          die "문서 경로가 UX 문서 폴더 밖을 가리켜 저장하지 않았습니다.\n" if $file =~ m{\A/|[\x00-\x1f]};   # 보안 점검 6번 F7
           my $fp = "$GUIDE_ROOT/$gid/rev/$rev/" . ($file =~ s{\.\./}{_up/}gr); (my $fd = $fp) =~ s{/[^/]+$}{}; make_path($fd);   # 문서 폴더 밖 파일(../constitution.md)은 rev 안 _up/으로
           write_bytes($fp, encode('UTF-8', $md));
         } else { write_bytes("$GUIDE_ROOT/$gid/rev/$rev.md", encode('UTF-8', $md)); }
@@ -1695,7 +1722,9 @@ sub handle {
   $f = "$ROOT/pages/$rel" if $rel !~ m{/} && -f "$ROOT/pages/$rel";
   # 링크를 따라 이 폴더 밖 파일을 읽지 않는다
   if (-f $f) { require Cwd; my ($rr, $rf) = (Cwd::realpath($ROOT), Cwd::realpath($f)); return respond($sock, 404, 'text/plain', 'not found') unless defined $rf && index($rf, "$rr/") == 0 && substr($rf, length($rr) + 1) !~ m{^(?:\.git|\.history/(?:\.git|config|accounts|teams/[^/]+/config))(?:/|$)}i; }
-  if (-f $f) { my ($ext) = $f =~ /\.([A-Za-z0-9]+)$/; return respond($sock, 200, $TYPES{ lc($ext || '') } || 'application/octet-stream', read_bytes($f)); }
+  if (-f $f) { my ($ext) = $f =~ /\.([A-Za-z0-9]+)$/; return respond($sock, 200, $TYPES{ lc($ext || '') } || 'application/octet-stream', read_bytes($f),
+    # 공유 · 올린 HTML · SVG는 스크립트를 막고 연다(보안 점검 6번 F2, node/server/main.js와 같게)
+    ($ext || '') =~ /\A(?:x?html?|svg|xml)\z/i && $rel =~ m{\A(?:\.history|projects|prototypes|workbench)/}i ? "Content-Security-Policy: sandbox\r\n" : ''); }
   return respond($sock, 404, 'text/plain', 'not found');
 }
 

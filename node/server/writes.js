@@ -407,6 +407,8 @@ module.exports = function register(on, h) {
     for (const a of list) {
       let nm = nn(a.name).replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').trim(); if (!nm) nm = nn(a.tmp);
       if (nm.length > 100) nm = nm.slice(nm.length - 100);
+      // 형식은 올릴 때 이름만이 아니라 저장할 이름으로도 본다(보안 점검 6번 F3: 올린 글 파일을 claude.bat로 저장해 실행시킬 수 있었다)
+      if (!UP_EXT.includes(path.extname(nm).slice(1).toLowerCase())) nm += path.extname(nn(a.tmp));
       fs.mkdirSync(dir, { recursive: true });
       n++; if (core.exists(path.join(dir, nm))) nm = `${n}_${nm}`;
       fs.renameSync(path.join(upTmp, nn(a.tmp)), path.join(dir, nm));
@@ -1877,7 +1879,8 @@ module.exports = function register(on, h) {
   // ── POST /api/accounts — 계정 · 팀 관리(최고관리자) ──
   on('POST', '/api/accounts', async ({ req, body }) => {
     // 「팀 프로젝트 링크 관리」 권한으로 계정 관리에 들어온 사람은 계정 · 팀을 바꿀 수 없다(팀 프로젝트는 /api/teamprojects)
-    if (!core.isAdmin(req)) throw new Error('계정 · 팀 설정은 최고관리자만 바꿀 수 있습니다.');
+    //  화면이 아닌 호출(Claude · curl)도 이 PC에 최고관리자가 로그인해 있을 때만(2026-12-23 보안 점검 7번 F5: 머리글을 빼면 확인을 건너뛰어 관리자 비밀번호를 바꿀 수 있었다)
+    if (!core.isAdmin(req) || (core.authRequired() && !(core.currentUser() || {}).admin)) throw new Error('계정 · 팀 설정은 최고관리자만 바꿀 수 있습니다.');
     const b = await body(); const act = nn(b.action);
     if (act.startsWith('team-')) {
       const tid = nn(b.team && b.team.id).trim().toLowerCase(), tname = nn(b.team && b.team.name).trim();

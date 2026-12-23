@@ -71,5 +71,5 @@ bash "$ROOT/workbench/history_sync.sh" --interactive
 if grep -q '"ok": true' "$ROOT/workbench/.history_sync.json" 2>/dev/null; then
   echo; echo "  ✓ 끝났습니다. 이 창은 닫아도 됩니다."; echo
 else
-  fail "연결하지 못했습니다. 위 메시지를 확인하세요. (「권한」 문제면 저장소 관리자에게 깃허브 아이디를 알려 초대를 받으세요)"
+  fail "연결하지 못했습니다. 까닭은 바로 위 「실패」 줄에 있습니다."
 fi

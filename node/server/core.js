@@ -76,6 +76,8 @@ function okClaudePath(p) {
   p = String(p || ''); if (!path.isAbsolute(p) || /^[\\/]{2}/.test(p) || /[\0-\x1f"]/.test(p)) return false;
   if (!(C.isMac ? /^claude$/ : /^claude\.(exe|cmd|bat)$/i).test(path.basename(p))) return false;
   let rp; try { rp = fs.realpathSync(path.dirname(p)); } catch (e) { return false; }
+  // 이 작업 폴더 안(올린 파일 · 공유로 받은 파일이 있는 곳)은 안 된다(보안 점검 6번 F3)
+  try { const d = path.relative(fs.realpathSync(C.root), rp); if (!d.startsWith('..') && !path.isAbsolute(d)) return false; } catch (e) { return false; }
   const E = process.env, roots = C.isMac ? [os.homedir(), '/usr/local', '/opt/homebrew', '/opt/local', '/Applications']
     : [os.homedir(), E.LOCALAPPDATA, E.APPDATA, E.ProgramFiles, E['ProgramFiles(x86)'], E.ProgramW6432];
   return roots.filter(Boolean).some((r) => { let x = r; try { x = fs.realpathSync(r); } catch (e) {} const d = path.relative(x, rp); return !d.startsWith('..') && !path.isAbsolute(d); });

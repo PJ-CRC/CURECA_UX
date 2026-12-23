@@ -4,7 +4,8 @@
 #     로그인 정보가 없으면 Git Credential Manager가 브라우저 로그인 창을 띄운다(토큰 불필요). 로그인은 PC에 저장된다
 $Root = Split-Path $PSScriptRoot -Parent
 $Stat = Join-Path $PSScriptRoot '.history_sync.json'
-function Fail($m) { Write-Host ''; Write-Host "  [실패] $m" -ForegroundColor Red; Write-Host ''; Read-Host '  Enter를 누르면 창을 닫습니다' | Out-Null; exit 1 }
+# 실패 글: 우리말 까닭을 앞에, 원래 git 글(git: …)은 아래에 흐리게(2026-12-23)
+function Fail($m) { $g = ''; if ([string]$m -match '^(?s)(.*?) \(git: (.*)\)$') { $m = $Matches[1]; $g = $Matches[2] }; Write-Host ''; Write-Host "  [실패] $m" -ForegroundColor Red; if ($g) { Write-Host "         git: $g" -ForegroundColor DarkGray }; Write-Host ''; Read-Host '  Enter를 누르면 창을 닫습니다' | Out-Null; exit 1 }
 function Find-Git {
   if (Get-Command git -ErrorAction SilentlyContinue) { return $true }
   foreach ($d in "$env:ProgramFiles\Git\cmd", "$env:LOCALAPPDATA\Programs\Git\cmd") { if (Test-Path (Join-Path $d 'git.exe')) { $env:PATH = "$d;$env:PATH"; return $true } }
@@ -42,7 +43,9 @@ if ($ans.Trim() -eq '2') {
   Write-Host '        (브라우저에 다른 계정이 로그인돼 있으면 먼저 그 계정에서 로그아웃하거나 계정을 전환하세요.)'
 }
 Write-Host ''
-Write-Host '        작업 이력 저장소에 연결합니다. 깃허브 로그인 창이 뜨면 [Sign in with your browser]를 누르고 연결할 계정으로 로그인 · 승인하세요.'
+# 로그인 안내는 로그인이 필요할 때만(2026-12-23: 저장된 계정으로 연결할 때도 나와, 다른 실패가 로그인 문제로 읽혔다)
+if ($acc.Count -and $ans.Trim() -ne '2') { Write-Host '        작업 이력 저장소에 연결하는 중입니다…' }
+else { Write-Host '        작업 이력 저장소에 연결합니다. 깃허브 로그인 창이 뜨면 [Sign in with your browser]를 누르고 연결할 계정으로 로그인 · 승인하세요.' }
 Write-Host ''
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'history_sync.ps1') -Interactive
 $st = $null; try { $st = [IO.File]::ReadAllText($Stat, (New-Object Text.UTF8Encoding $false)) | ConvertFrom-Json } catch {}

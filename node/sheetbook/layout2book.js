@@ -3,7 +3,7 @@
 // node layout2book.js <풀린 xlsx> <glossary 폴더> <book key> [--dry]
 const fs = require('fs'), path = require('path');
 const [, , SRC, SRCCSV, GDIR, KEY, DRY] = process.argv;   // SRCCSV: 같은 xlsx를 xlsx2book.js로 푼 시트 CSV 폴더(원본 행 내용)
-const rd = (p) => { try { return fs.readFileSync(path.join(SRC, p), 'utf8'); } catch (e) { return ''; } };
+const safe = require('./safe'), rd = (p) => safe.readIn(SRC, p);   // 풀린 폴더 안의 보통 파일만(보안 점검 7번)
 const ent = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&');
 const attr = (tag, name) => { const m = new RegExp('\\s' + name + '="([^"]*)"').exec(tag); return m ? ent(m[1]) : null; };
 const colNum = (s) => { let n = 0; for (const ch of s) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
@@ -15,11 +15,11 @@ const parseCsv = (t) => { const rows = []; let r = [], c = '', q = false; for (l
 const sx = rd('xl/styles.xml');
 const sect = (name) => { const m = new RegExp('<' + name + '[^>]*>([\\s\\S]*?)</' + name + '>').exec(sx); return m ? m[1] : ''; };
 const font0 = (sect('fonts').match(/<font>[\s\S]*?<\/font>|<font\/>/) || [''])[0];
-const FONT = { name: attr((/<name [^>]*\/>/.exec(font0) || [''])[0], 'val') || '', size: parseFloat(attr((/<sz [^>]*\/>/.exec(font0) || [''])[0], 'val') || '11') };
+const FONT = { name: safe.fontName(attr((/<name [^>]*\/>/.exec(font0) || [''])[0], 'val')), size: parseFloat(attr((/<sz [^>]*\/>/.exec(font0) || [''])[0], 'val') || '11') };
 const fontSz = (sect('fonts').match(/<font>[\s\S]*?<\/font>|<font\/>/g) || []).map((f) => parseFloat(attr((/<sz [^>]*\/>/.exec(f) || [''])[0], 'val') || '0') || FONT.size);
 const xfs = (sect('cellXfs').match(/<xf [^>]*\/>|<xf [^>]*>[\s\S]*?<\/xf>/g) || []).map((x) => {
   const al = (/<alignment [^>]*\/?>/.exec(x) || [''])[0], sz = fontSz[+(attr(x, 'fontId') || 0)] || FONT.size;
-  return { w: attr(al, 'wrapText') === '1' || attr(al, 'wrapText') === 'true', va: attr(al, 'vertical') || '', sz: sz !== FONT.size ? sz : 0 };
+  return { w: attr(al, 'wrapText') === '1' || attr(al, 'wrapText') === 'true', va: safe.VA[attr(al, 'vertical')] || '', sz: sz !== FONT.size ? sz : 0 };
 });
 const ss = (rd('xl/sharedStrings.xml').match(/<si>[\s\S]*?<\/si>/g) || []).map((si) => ent((si.replace(/<rPh[\s\S]*?<\/rPh>/g, '').match(/<t[^>]*>[\s\S]*?<\/t>/g) || []).map((t) => t.replace(/<t[^>]*>|<\/t>/g, '')).join('')));
 const wb = rd('xl/workbook.xml'), rels = rd('xl/_rels/workbook.xml.rels'), relMap = {};
@@ -43,6 +43,8 @@ function readSheet(file) {
 
 const metaPath = path.join(GDIR, 'meta.json'), meta = JSON.parse(fs.readFileSync(metaPath, 'utf8')), book = meta.books[KEY];
 const keys = Object.keys(book.sheets);
+// 시트 · 서식 경로는 공유로 온 meta.json 값: 문서 폴더 밖이면 쓰기 전에 멈춘다(보안 점검 7번 F11)
+keys.forEach((k) => { const sp = (book.styles || {})[k]; if (!safe.outPath(GDIR, k, safe.CSV)) safe.stop('시트 경로가 문서 폴더 밖이거나 모양이 다릅니다: ' + k); if (sp != null && !safe.outPath(GDIR, sp, safe.STY)) safe.stop('서식 경로가 문서 폴더 밖이거나 모양이 다릅니다: ' + sp); });
 if (keys.length !== srcSheets.length) console.log(`! 시트 수가 다름: 묶음 ${keys.length} · 원본 ${srcSheets.length} (앞에서부터 짝지음)`);
 book.merges = {}; book.heights = {}; book.hrows = {}; book.font = FONT;
 const writes = [];
@@ -93,7 +95,7 @@ keys.forEach((k, i) => {
       sty.c[ref] = idx(base); nw++;
     }
   }
-  if (!sp) { book.styles = book.styles || {}; book.styles[k] = k.replace(/\.csv$/, '.styles.json'); if (!meta.files.includes(book.styles[k])) meta.files.push(book.styles[k]); }
+  if (!sp) { book.styles = book.styles || {}; book.styles[k] = k.replace(/\.csv$/i, '.styles.json'); if (!meta.files.includes(book.styles[k])) meta.files.push(book.styles[k]); }
   writes.push([path.join(GDIR, book.styles[k]), JSON.stringify(sty)]);
   console.log(`${k} ← ${src.name} | 대응 ${Object.keys(map).length}/${cur.length}줄(새 줄 ${Object.keys(inherit).length}) · ID ${useId ? '사용' : '안 씀'} | 병합 ${mg.length}${lost ? ` (못 옮김 ${lost})` : ''} · 줄바꿈 칸 ${nw} · 높이 ${Object.keys(hts).length} · 숨김 줄 ${hid.length}`);
 });

@@ -1335,9 +1335,17 @@ html.doc-ro [data-staleok]{display:none}
   /* 칸 수식 e({f: 그 수식이 맞는 줄 r0 기준 글, r0})를 r줄 자리에서 쓰는 글로 */
   function fAt(e, r){ return !e ? '' : (r === e.r0 || !CALC ? e.f : CALC.shift(e.f, r - e.r0, 0)); }
   var WBOOKS = [];
+  /* 서식 · 열 너비 · 글꼴은 엑셀이나 다른 PC의 문서에서 온 값이다: 정해진 모양만 쓴다(2026-12-23 보안 점검 7번 F4 · F10 · F13 - 그대로 넣으면 문서를 연 사람 권한으로 스크립트가 돌았다) */
+  var ST_AL = { left: 1, right: 1, center: 1, justify: 1 }, ST_VA = { top: 1, middle: 1, bottom: 1 };
+  function styClean(o){
+    var r = {}, hex = /^#[0-9a-f]{3,8}$/i; o = o && typeof o === 'object' ? o : {};
+    ['bg', 'fg'].forEach(function(k){ if (hex.test(o[k])) r[k] = o[k]; }); ['b', 'i', 'u', 's', 'w'].forEach(function(k){ if (o[k]) r[k] = 1; });
+    if (ST_AL[o.al] === 1) r.al = o.al; var va = o.va === 'center' ? 'middle' : o.va; if (ST_VA[va] === 1) r.va = va; if (+o.sz > 0 && +o.sz < 200) r.sz = +o.sz; return r;
+  }
   function wbook(d){
     var w = document.createElement('div'); w.className = 'wbook';
     if (!d || !d.sheets || !d.sheets.length) { w.textContent = '(시트 없음)'; return w; }
+    if (d.font) d.font = { name: /^[0-9A-Za-z\u00C0-\u024F\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7A3 ._-]{1,60}$/.test(String(d.font.name || '')) ? String(d.font.name) : '', size: +d.font.size || 0 };
     d.sheets.forEach(function(s){
       s.fm = s.rows.map(function(){ return []; });
       Object.keys(s.f || {}).forEach(function(a1){
@@ -1346,7 +1354,8 @@ html.doc-ro [data-staleok]{display:none}
         s.fm[r][c] = { f: String(s.f[a1]).replace(/^=/, ''), r0: r };
       });
       /* 칸 서식: s.sp = 서식 목록, s.st[줄][칸] = 서식 번호(줄과 함께 움직인다) */
-      s.sp = (s.sty && s.sty.p) || []; s.st = s.rows.map(function(){ return []; });
+      s.sp = (s.sty && Array.isArray(s.sty.p) ? s.sty.p : []).map(styClean);
+      s.widths = Array.isArray(s.widths) ? s.widths.map(function(x){ x = x == null ? null : +x; return x === null || !isFinite(x) || x < 0 ? undefined : Math.min(x, 4000); }) : null; s.st = s.rows.map(function(){ return []; });
       Object.keys((s.sty && s.sty.c) || {}).forEach(function(a1){ var m = /^([A-Z]+)(\d+)$/.exec(a1); if (!m || !CALC) return; var r = +m[2] - 1; if (r >= s.rows.length) return; s.st[r][CALC.colNum(m[1])] = s.sty.c[a1]; });
       /* 필터(엑셀 autoFilter): 머리 줄 · 열 범위. 고른 값은 s.fsel[열] = {값: true} */
       var fm0 = /^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(s.filter || '');
