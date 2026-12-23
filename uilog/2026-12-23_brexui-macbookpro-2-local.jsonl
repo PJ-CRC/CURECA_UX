@@ -534,3 +534,4 @@
 {"at":"2026-12-23T06:46:46.225Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 기획서 작성 정책","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T06:46:50.668Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"문서 수정#","key":"editBtn","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T06:48:54.781Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Claude에게 수정 요청","key":"askSend","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T06:52:13.120Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"고른 답 한 번에 보내기","key":"","el":"button","area":"doc","to":""}
