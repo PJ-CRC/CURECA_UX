@@ -5,3 +5,4 @@
 {"at":"2026-12-23T03:15:01.720Z","pc":"brex-gram-2","team":"cureca","sid":"mxzk3qi7cu3j","t":"click","page":"Work","tab":"schedule","label":"확인","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T03:15:04.146Z","pc":"brex-gram-2","team":"cureca","sid":"mxzk3qi7cu3j","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T03:15:04.149Z","pc":"brex-gram-2","team":"cureca","sid":"mxzk3qi7cu3j","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-23T03:15:08.010Z","pc":"brex-gram-2","team":"cureca","sid":"mxzk3qi7cu3j","t":"click","page":"Work","tab":"minutes","label":"＋ 새 회의록","key":"","el":"button","area":"main","to":""}
