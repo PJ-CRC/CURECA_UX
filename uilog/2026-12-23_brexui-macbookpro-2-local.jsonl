@@ -141,3 +141,4 @@
 {"at":"2026-12-23T04:59:22.262Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸시스템 확인#","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T04:59:44.411Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"기준데이터","key":"tab-data","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T04:59:44.412Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Common_UX_Guide","tab":"data","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-23T05:00:04.672Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"data","label":"프로젝트 링크 관리","key":"","el":"a","area":"nav","to":"Accounts"}
