@@ -368,3 +368,7 @@
 {"at":"2026-12-23T07:59:51.226Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"취소","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T07:59:53.920Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Home","fromTab":"","via":"reload"}
 {"at":"2026-12-23T07:59:55.839Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:00:33.440Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:00:34.930Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:00:36.182Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"지우기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:00:37.172Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"빼기","key":"","el":"button","area":"dialog","to":""}
