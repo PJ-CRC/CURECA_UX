@@ -826,8 +826,9 @@ module.exports = function register(on, h) {
       // ② 플러그인: 작업 페이지를 열고 선택을 비워 붙여넣을 준비가 됨 → 이 PC 서버가 키를 대신 누른다(① Ctrl+C → ② Ctrl+V). 안 되면 사람이 누른다
       case 'ready': {
         if (j.mode !== 'paste' || j.phase !== 'paste' || nn(j.status) !== '진행 중') throw new Error('붙여넣기 준비 단계가 아닙니다: ' + id);
+        const CV = C.isMac ? ['⌘C', '⌘V'] : ['Ctrl+C', 'Ctrl+V'];
         j.phase = 'pasting'; j.updatedAt = now;
-        j.note = j.auto && h.pasteKeys ? '붙여넣는 중 — 이 PC가 Figma에서 복사(①) · 붙여넣기(②) 키를 누릅니다. 키보드 · 마우스를 쓰고 있으면 손을 뗄 때 시작하고, 화면에 「옮기는 중」 안내가 있는 동안에는 쓰지 마세요' : `붙여넣기 기다림 — ${j.from.name || '①'}에서 Ctrl+C(골라 둔 화면), ${j.to.name || '②'}에서 Ctrl+V를 누르세요`;
+        j.note = j.auto && h.pasteKeys ? '붙여넣는 중 — 이 PC가 Figma에서 복사(①) · 붙여넣기(②) 키를 누릅니다. 키보드 · 마우스를 쓰고 있으면 손을 뗄 때 시작하고, 화면에 「옮기는 중」 안내가 있는 동안에는 쓰지 마세요' : `붙여넣기 기다림 — ${j.from.name || '①'}에서 ${CV[0]}(골라 둔 화면), ${j.to.name || '②'}에서 ${CV[1]}를 누르세요`;
         xSave(jj);
         // 플러그인과 주고받는 신호(keys.js): mark = 「지금 골라 · 지금 준비해」(copyReq · pasteReq), waitAck = 플러그인의 답(selAt · prepAt)을 기다림
         const io = {
@@ -837,8 +838,11 @@ module.exports = function register(on, h) {
         };
         if (j.auto && h.pasteKeys) h.pasteKeys(j, io).then((r) => {
           const x = xJob(id); if (!x.j || x.j.phase !== 'pasting') return;
-          x.j.note = r.ok ? '붙여넣음 — ② 플러그인이 붙은 화면을 제자리에 놓는 중' : `자동 키 누르기 실패(${r.msg}) — ${j.from.name || '①'}에서 Ctrl+C(골라 둔 화면), ${j.to.name || '②'}에서 Ctrl+V를 직접 누르세요`;
+          x.j.note = r.ok ? '붙여넣음 — ② 플러그인이 붙은 화면을 제자리에 놓는 중' : `자동 키 누르기 실패(${r.msg}) — 3분 안에 ${j.from.name || '①'}에서 옮길 화면을 골라 ${CV[0]}, ${j.to.name || '②'}에서 빈 곳을 클릭하고 ${CV[1]}를 직접 누르세요`;
           x.j.updatedAt = core.now(); xSave(x.jj);
+          // 키는 눌렀는데 25초가 지나도 놓기가 끝나지 않으면: 3분을 다 기다리지 않고 사람이 할 일을 알린다
+          const said = x.j.note;
+          if (r.ok) setTimeout(() => { try { const y = xJob(id); if (!y.j || y.j.phase !== 'pasting' || y.j.status !== '진행 중' || y.j.note !== said) return; y.j.note = `붙은 화면을 기다리는 중 — ${j.to.name || '②'}에 화면이 보이지 않으면 빈 곳을 클릭하고 ${CV[1]}를 한 번 누르세요(보이면 그대로 두세요)`; y.j.updatedAt = core.now(); xSave(y.jj); } catch (e) {} }, 25000).unref();
         }).catch(() => {});
         return { ok: true, job: j };
       }

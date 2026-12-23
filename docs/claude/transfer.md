@@ -42,7 +42,8 @@
   1. **`phase: 'select'`(fileKey = ①)**: ① 플러그인이 그 화면이 있는 페이지로 가서 화면들을 **선택해 두고** 화면에 보이게 한 뒤, 화면마다 해시 · 내용 확인값을 `POST /api/transfer {action:'selected', id, frames:[{from, name, hash, sig}]}` → `phase: 'paste'`, fileKey = ②.
   2. **`phase: 'paste'`(fileKey = ②)**: ② 플러그인이 작업 페이지를 열고 선택을 비우고(선택된 프레임이 있으면 그 안에 붙음) 맨 위 노드 목록을 적어 둔 뒤 `{action:'ready'}` → `phase: 'pasting'`.
   3. **키 누르기(`keys.js`, `ready`를 받은 서버 = 두 파일이 열린 PC)**: `figma://file/{① 키}`로 ① 탭을 앞으로 → **Figma 창이 맨 앞인지 확인**(아니면 키를 보내지 않음) → Ctrl+C → 클립보드에 ① 파일의 Figma 데이터(`(figma)` · `(figmeta)` fileKey)가 들어왔는지 확인 → `figma://file/{② 키}` → 맨 앞 확인 → Ctrl+V. 실패하면 note에 이유와 「①에서 Ctrl+C, ②에서 Ctrl+V를 직접 누르세요」.
-     - 윈도우: PowerShell(-STA, user32 SendInput). 맥: `osascript`(open location · keystroke) — 「손쉬운 사용」에 Figma AI Run(또는 터미널) 허용이 필요하고 클립보드 확인은 하지 않는다(시험 전).
+     - 윈도우: PowerShell(-STA, user32 SendInput). 맥(2026-12-23): `open` + `osascript` — 윈도우처럼 맨 앞 창 확인 → 캔버스 클릭(포커스) → ⌘C → 클립보드가 바뀌고 html이 있는지 확인(내용은 읽지 않음 - 허용 창이 떠서) → ⌘V. 복사가 안 되면 다른 자리를 클릭해 한 번 더 한다. 「손쉬운 사용」에 Figma AI Run(또는 터미널) 허용이 필요하고, 막히면 note에 어느 설정인지 적는다.
+     - 키를 누른 뒤 25초가 지나도 끝나지 않으면 note가 「화면이 보이지 않으면 직접 누르세요」로 바뀐다.
      - 작업에 `auto: false`를 주면 키를 누르지 않고 사람이 누르기를 기다린다.
   4. **붙은 화면 놓기**: ② 플러그인이 1초마다 새로 생긴 맨 위 노드를 본다(골라 둔 수만큼 생기고 1.5초 그대로, 또는 하나라도 생긴 뒤 5초 그대로면 끝, 3분까지 기다림). 원본 화면과는 이름 → 순서로 짝짓는다.
      - 예전에 옮긴 화면(받는 쪽 기록에 있고 그 노드가 ② 작업 페이지에 있음)은 **그 자리 · 같은 순서로 바꿔 끼우고** 예전 노드를 지운다.
