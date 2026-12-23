@@ -135,3 +135,4 @@
 {"at":"2026-12-23T06:41:24.794Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-23T06:41:27.252Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"#UX AI 작업방Cover","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T06:41:27.352Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:41:47.410Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
