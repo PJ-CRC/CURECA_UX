@@ -159,7 +159,10 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tp-team button[aria-pressed="true"]{color:var(--on-accent)}}
 .tp-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
 .tp-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px 8px 8px;border:1px solid var(--line);border-radius:8px}
-.tp-g{font-size:13px;font-weight:700;color:var(--ink-2);padding:2px 2px 0}
+.tp-g{display:flex;align-items:center;gap:8px;min-height:30px;font-size:13px;font-weight:700;color:var(--ink-2);padding:2px 11px 0 2px}
+.tp-g .tp-gv{flex:1;min-width:0;font-weight:400;font-size:12.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tp-g .tp-gv.set{color:var(--accent)}
+.tp-vw .mg-box{margin:0}
 .tp-g:not(:first-child){margin-top:10px}
 .tp-n{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 .tp-row .tp-t{min-width:0;display:flex;flex-direction:column}
@@ -365,10 +368,28 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
         : '<button class="btn sm ic" type="button" data-tpa="up"' + (same(i, i - 1) ? '' : ' disabled') + ' aria-label="' + esc(nm) + ' 앞으로" title="앞 순서로">↑</button>' +
           '<button class="btn sm ic" type="button" data-tpa="down"' + (same(i, i + 1) ? '' : ' disabled') + ' aria-label="' + esc(nm) + ' 뒤로" title="뒤 순서로">↓</button>' +
           '<button class="btn sm" type="button" data-tpa="edit">고치기</button><button class="btn sm danger" type="button" data-tpa="del">지우기</button>';
-      return (hasG && !same(i, i - 1) ? '<li class="tp-g">' + esc(p.group || '구분 없음') + '</li>' : '') + '<li class="tp-row' + (ed ? ' editing' : '') + '" data-k="' + esc(p.key) + '"><span class="tp-n" aria-label="' + (p.step || i + 1) + '번째">' + (p.step || i + 1) + '</span><span class="tp-t">' + body + '</span><span class="row">' + act + '</span></li>';
+      return (hasG && !same(i, i - 1) ? tpGHead(tid, p.group || '') : '') + '<li class="tp-row' + (ed ? ' editing' : '') + '" data-k="' + esc(p.key) + '"><span class="tp-n" aria-label="' + (p.step || i + 1) + '번째">' + (p.step || i + 1) + '</span><span class="tp-t">' + body + '</span><span class="row">' + act + '</span></li>';
     }).join('') : '<li class="tp-empty">아직 프로젝트가 없습니다.' + (s.can ? ' 아래에 이름과 Figma 파일 링크를 넣어 순서대로 추가하세요.' : '') + '</li>') + '</ol>';
     if (s.can) h += '<p class="tp-addh">프로젝트 추가</p><div class="tadd tp-add"><input class="tp-new-group" list="tpg-' + esc(tid) + '" placeholder="구분 (선택)" maxlength="30" aria-label="새 프로젝트 구분" title="같은 구분끼리 1번부터 순서를 매깁니다"><input class="tp-new-name" placeholder="이름 (예: 1차 설계)" maxlength="60" aria-label="새 프로젝트 이름"><input class="tp-new-link" placeholder="Figma 파일 링크" autocomplete="off" spellcheck="false" aria-label="새 프로젝트 Figma 링크" style="flex:3 1 220px"><button class="btn sm" type="button" data-tpa="add">＋ 추가</button></div>';
     h += '<div class="tpmsg ' + (s.ok ? 'ok' : 'bad') + '" role="status">' + esc(s.msg || '') + '</div>';
+    return h;
+  }
+  /* 구분별 담당자(2026-12-23): 구분 제목 옆 [담당자] - 고른 사람에게만 그 구분 프로젝트가 Workbench 탭에 보인다(비우면 팀 전체).
+     최고관리자 · 팀 프로젝트 링크 관리 · 팀 관리자는 늘 모두 본다 */
+  var VW = null;   // { t: 팀, g: 구분 } 담당자를 고르는 중
+  function tpGHead(tid, g){
+    var s = TPS[tid], v = (s.groups || {})[g] || [], nm = function(id){ var m = (s.members || []).filter(function(x){ return x.id === id; })[0]; return m ? m.name : id; };
+    var sum = !g ? '팀 전체' : v.length ? '담당자 ' + v.length + '명 · ' + v.map(nm).join(', ') : '팀 전체';
+    var op = VW && VW.t === tid && VW.g === g;
+    var h = '<li class="tp-g"><span>' + esc(g || '구분 없음') + '</span>' + (s.can ? '<span class="tp-gv' + (v.length ? ' set' : '') + '" title="' + esc(sum) + '">' + esc(sum) + '</span>' +
+      (g ? '<button class="btn sm" type="button" data-tpa="vw" data-g="' + esc(g) + '"' + (op ? ' aria-pressed="true"' : '') + '>담당자</button>' : '') : '') + '</li>';
+    if (op) {
+      var ms = s.members || [];
+      h += '<li class="tp-vw"><div class="mg-box"><p class="mg-h">「' + esc(g) + '」 담당자<span>체크한 담당자만 Workbench에서 이 구분 프로젝트를 봅니다. 아무도 체크하지 않으면 팀 전체</span></p>' +
+        (ms.length ? '<div class="mg-list">' + ms.map(function(m){ return '<label><input type="checkbox" class="vw-one" value="' + esc(m.id) + '"' + (v.indexOf(m.id) >= 0 ? ' checked' : '') + '>' + esc(m.name) + '</label>'; }).join('') + '</div>'
+          : '<p class="tp-meta">이 팀 계정이 없습니다. 계정 탭에서 소속 팀을 먼저 정하세요.</p>') +
+        '<div class="row"><button class="btn sm primary" type="button" data-tpa="vwsave" data-g="' + esc(g) + '"' + (ms.length ? '' : ' disabled') + '>저장</button><button class="btn sm" type="button" data-tpa="vwcancel">취소</button></div></div></li>';
+    }
     return h;
   }
   /* 진척도는 팀 일정 전체로 센다(2026-12-16) - 프로젝트마다 일정 범위를 두지 않는다 */
@@ -402,7 +423,7 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
   }
   function tpLoad(tid){
     return fetch('/api/teamprojects?team=' + encodeURIComponent(tid), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
-      if (d.error) throw new Error(d.error); var old = TPS[tid] || {}; TPS[tid] = { items: d.items || [], can: !!d.canEdit, msg: old.msg, ok: old.ok };
+      if (d.error) throw new Error(d.error); var old = TPS[tid] || {}; TPS[tid] = { items: d.items || [], can: !!d.canEdit, groups: d.groups || {}, members: d.members || [], msg: old.msg, ok: old.ok };
     }).catch(function(e){ TPS[tid] = { items: [], can: false, err: e.message }; }).then(renderTeams);
   }
   function tpPost(tid, b, done){
@@ -605,6 +626,12 @@ body.limited .split{grid-template-columns:minmax(0,760px)}
         tpPost(id, { action: 'add', link: link, name: nm, group: ng }, (ng ? '「' + ng + '」 ' : '') + (TPS[id].items.filter(function(x){ return (x.group || '') === ng; }).length + 1) + '번째 프로젝트로 추가했습니다.');
       } else if (a === 'up' || a === 'down') tpPost(id, { action: 'move', key: k, dir: a === 'up' ? -1 : 1 });
       else if (a === 'edit') { tpEdit = { t: id, k: k }; TPS[id].msg = ''; renderTeams(); }
+      else if (a === 'vw') { var vg = pb.dataset.g; VW = VW && VW.t === id && VW.g === vg ? null : { t: id, g: vg }; TPS[id].msg = ''; renderTeams(); }
+      else if (a === 'vwcancel') { VW = null; renderTeams(); }
+      else if (a === 'vwsave') {
+        var sg = pb.dataset.g, vv = [].map.call(pb.closest('.tp-vw').querySelectorAll('.vw-one:checked'), function(c){ return c.value; });
+        tpPost(id, { action: 'viewers', group: sg, viewers: vv }, '「' + sg + '」 ' + (vv.length ? '담당자를 ' + vv.length + '명으로 정했습니다.' : '구분은 팀 전체가 봅니다.')).then(function(ok){ if (ok) { VW = null; renderTeams(); } });
+      }
       else if (a === 'cancel') { tpEdit = null; renderTeams(); }
       else if (a === 'save') {
         var nm2 = row.querySelector('.tp-in-name').value.trim(), lk = row.querySelector('.tp-in-link').value.trim();
