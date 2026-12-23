@@ -15,3 +15,5 @@
   - agents/brexui-macbookpro-2-local.json → 다른 PC 것(파일 통째로), 진 쪽: conflicts/kept/20261222-153835_k100261120021/agents/brexui-macbookpro-2-local.json
   - agents/k100261119024.json → 다른 PC 것(파일 통째로), 진 쪽: conflicts/kept/20261222-153835_k100261120021/agents/k100261119024.json
   - agents/mocaui-macbookpro-local.json → 다른 PC 것(파일 통째로), 진 쪽: conflicts/kept/20261222-153835_k100261120021/agents/mocaui-macbookpro-local.json
+[2026-12-23T14:50:18+09:00] 충돌 → 나중에 저장한 이 PC 내용으로 맞춤(파일 1개)
+  - teams/stagora/config/projects.json → 이 PC 것(파일 통째로), 진 쪽: conflicts/kept/20261223-145016_k100261120021/teams/stagora/config/projects.json
