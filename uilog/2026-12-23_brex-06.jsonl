@@ -329,3 +329,11 @@
 {"at":"2026-12-23T07:53:12.496Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"화면 정의서","key":"tab-spec","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T07:53:12.496Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Common_UX_Guide","tab":"spec","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
 {"at":"2026-12-23T07:53:16.373Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"AS IS#","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-23T07:53:36.588Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"To Be#","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-23T07:53:38.455Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"AS IS#","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-23T07:53:41.987Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"To Be#","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-23T07:54:04.436Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"기준데이터","key":"tab-data","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:54:04.441Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Common_UX_Guide","tab":"data","from":"Common_UX_Guide","fromTab":"spec","via":"tab"}
+{"at":"2026-12-23T07:54:07.863Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"data","label":"화면 정의서","key":"tab-spec","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:54:07.864Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Common_UX_Guide","tab":"spec","from":"Common_UX_Guide","fromTab":"data","via":"tab"}
+{"at":"2026-12-23T07:54:11.636Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"AS IS#","key":"","el":"tab","area":"doc","to":""}
