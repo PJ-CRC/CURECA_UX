@@ -121,3 +121,7 @@
 {"at":"2026-12-23T08:33:00.215Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"LI-SPT-#-R#","key":"","el":"a","area":"main","to":"UX_Guide"}
 {"at":"2026-12-23T08:33:03.103Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"view","page":"Common_UX_Guide","tab":"spec","from":"Work","fromTab":"backlog","via":"link"}
 {"at":"2026-12-23T08:33:06.536Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Common_UX_Guide","tab":"spec","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-23T08:33:09.090Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"spec","via":"nav"}
+{"at":"2026-12-23T08:33:11.817Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"schedule","label":"작업 기록#","key":"tab-worklogs","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:33:11.821Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"tab","page":"Work","tab":"worklogs","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-23T08:33:19.019Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"worklogs","label":"멈추기","key":"","el":"button","area":"main","to":""}
