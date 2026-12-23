@@ -344,3 +344,4 @@
 {"at":"2026-12-23T07:54:32.104Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T07:54:32.106Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
 {"at":"2026-12-23T07:54:33.170Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:56:32.625Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Common_UX_Guide","fromTab":"guide","via":"reload"}
