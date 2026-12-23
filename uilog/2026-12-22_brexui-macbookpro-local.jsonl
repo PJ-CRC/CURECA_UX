@@ -132,3 +132,5 @@
 {"at":"2026-12-22T07:14:07.974Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Home","tab":"","label":"새로고침","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-22T07:14:08.482Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Home","tab":"","from":"Home","fromTab":"","via":"reload"}
 {"at":"2026-12-22T07:16:41.858Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-22T07:16:42.138Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-22T07:16:46.238Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxyaddxbooxf","t":"click","page":"Figma_Workbench","tab":"","label":"②와 비교","key":"cmpNext","el":"button","area":"main","to":""}
