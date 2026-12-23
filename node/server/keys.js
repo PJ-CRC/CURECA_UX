@@ -44,6 +44,10 @@ public class WbKeys {
     for (int i = 0; i < 4; i++) { a[i].type = 1; a[i].u.ki.wVk = vk[i]; a[i].u.ki.wScan = (ushort)MapVirtualKey(vk[i], 0); a[i].u.ki.dwFlags = fl[i]; }
     return SendInput(4, a, Marshal.SizeOf(typeof(INPUT)));
   }
+  // 사람이 키보드 · 마우스를 마지막으로 쓴 뒤 지난 시간(ms). 이 PC가 누른 키도 들어가지만 1.5초라 상관없다
+  [StructLayout(LayoutKind.Sequential)] public struct LASTINPUTINFO { public uint cbSize; public uint dwTime; }
+  [DllImport("user32.dll")] public static extern bool GetLastInputInfo(ref LASTINPUTINFO i);
+  public static uint Idle() { LASTINPUTINFO i = new LASTINPUTINFO(); i.cbSize = (uint)Marshal.SizeOf(typeof(LASTINPUTINFO)); if (!GetLastInputInfo(ref i)) return 999999; return unchecked((uint)Environment.TickCount - i.dwTime); }
   // 왼쪽 클릭(지금 커서 자리)
   public static uint Click() {
     INPUT[] a = new INPUT[2]; a[0].type = 0; a[0].u.mi.dwFlags = 2; a[1].type = 0; a[1].u.mi.dwFlags = 4;
@@ -99,6 +103,12 @@ if ($Do -eq 'restore') {
   if (-not $wasFig -and $fg -ne [IntPtr]::Zero) { [void][WbKeys]::SetForegroundWindow($fg) }   # 최소화한 뒤에도 쓰던 창을 앞으로(Windows가 아무 창이나 올리지 않게)
   'OK restored'; exit 0
 }
+# 손을 뗄 때까지(1.5초 동안 입력 없음) 기다린다. 멈추기를 볼 수 있게 8초씩 끊어 부른다(keys.js waitHands)
+if ($Do -eq 'idle') {
+  $end = (Get-Date).AddSeconds(8)
+  while ((Get-Date) -lt $end) { if ([WbKeys]::Idle() -ge 1500) { 'OK idle'; exit 0 }; Start-Sleep -Milliseconds 150 }
+  'ERR 사용 중'; exit 6
+}
 if (-not (FigWin)) { 'ERR Figma 데스크톱이 켜져 있지 않음'; exit 2 }
 if ($Do -eq 'tab') {
   Start-Process ('figma://file/' + $Key); Start-Sleep -Milliseconds 2500
@@ -119,6 +129,79 @@ if ($Do -eq 'copy') {
 if ($Do -eq 'paste') { [void][WbKeys]::Ctrl(0x56); 'OK pasted'; exit 0 }
 'ERR 알 수 없는 동작'; exit 9
 `;
+
+// 안내 창(2026-12-23): 옮기는 동안 화면 위 가운데에 뜬다. 포커스를 가져가지 않고 클릭도 그대로 지나가 복사 · 붙여넣기를 방해하지 않는다.
+//  글은 파일(NOTE_FILE)로 바꾸고, until이 지나거나 파일이 없어지면 스스로 닫힌다(서버가 꺼져도 화면에 남지 않게)
+const NOTE_PS = String.raw`
+param([string]$File)
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type -ReferencedAssemblies System.Windows.Forms, System.Drawing @"
+using System; using System.Drawing; using System.Runtime.InteropServices; using System.Windows.Forms;
+public class WbNote : Form {
+  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+  public Label A = new Label(), B = new Label();
+  protected override bool ShowWithoutActivation { get { return true; } }
+  protected override CreateParams CreateParams { get { CreateParams p = base.CreateParams; p.ExStyle |= 0x08000000 | 0x00080000 | 0x00000080 | 0x00000020 | 0x00000008; return p; } }
+  public WbNote() {
+    FormBorderStyle = FormBorderStyle.None; ShowInTaskbar = false; StartPosition = FormStartPosition.Manual; AutoScaleMode = AutoScaleMode.None; Opacity = 0.995;
+    A.TextAlign = B.TextAlign = ContentAlignment.MiddleCenter; A.ForeColor = B.ForeColor = Color.White; A.AutoSize = B.AutoSize = true;
+    A.Font = new Font("Malgun Gothic", 15f, FontStyle.Bold); B.Font = new Font("Malgun Gothic", 11f); Controls.Add(A); Controls.Add(B);
+  }
+  public void Put(string a, string b, Color c, Rectangle s) {
+    BackColor = c; A.Text = a; B.Text = b; B.Visible = b != "";
+    int k = A.Font.Height, w = Math.Max(A.PreferredWidth, b == "" ? 0 : B.PreferredWidth) + k * 2, h = k / 2 + A.PreferredHeight + (b == "" ? 0 : B.PreferredHeight + k / 6) + k / 2;
+    SetBounds(s.Left + (s.Width - w) / 2, s.Top + k * 3, w, h);
+    A.Location = new Point((w - A.PreferredWidth) / 2, k / 2); B.Location = new Point((w - B.PreferredWidth) / 2, k / 2 + A.PreferredHeight + k / 6);
+  }
+}
+"@
+[void][WbNote]::SetProcessDPIAware()
+$script:f = New-Object WbNote; $script:last = ''
+function Tick {
+  try { $o = [IO.File]::ReadAllText($File, [Text.Encoding]::UTF8) | ConvertFrom-Json } catch { if (-not (Test-Path $File)) { $script:f.Close() }; return }
+  if ([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -gt [int64]$o.until) { $script:f.Close(); return }
+  $k = $o.a + '|' + $o.b + '|' + $o.c; if ($k -eq $script:last) { return }; $script:last = $k
+  $g = Get-Process Figma -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+  $s = if ($g) { [System.Windows.Forms.Screen]::FromHandle($g.MainWindowHandle) } else { [System.Windows.Forms.Screen]::PrimaryScreen }
+  $script:f.Put([string]$o.a, [string]$o.b, [System.Drawing.ColorTranslator]::FromHtml([string]$o.c), $s.WorkingArea)
+}
+Tick; if ($script:last -eq '') { exit 0 }
+$t = New-Object System.Windows.Forms.Timer; $t.Interval = 200; $t.Add_Tick({ Tick }); $t.Start()
+[System.Windows.Forms.Application]::Run($script:f)
+`;
+const NOTE_FILE = path.join(os.tmpdir(), 'wb_paste_note_' + process.pid + '.json');
+let noteProc = null, showing = 0;   // showing: 탭을 앞으로 가져오려고 기다리는 수(앞 단계가 끝나며 뒤 단계의 안내를 내리지 않게)
+const NOTES = {
+  wait: ['키보드 · 마우스에서 손을 떼면 옮기기를 시작합니다', '쓰고 계신 동안에는 기다립니다', '#8a5a00'],
+  move: ['화면을 옮기는 중입니다', '끝날 때까지 키보드 · 마우스를 쓰지 마세요', '#b3261e'],
+  done: ['이제 키보드 · 마우스를 쓰셔도 됩니다', '결과는 Workbench에서 확인하세요', '#1f6f4a'],
+};
+function notice(kind, sec) {
+  const n = NOTES[kind]; if (!n) return;
+  if (kind === 'done' && !noteProc) return;
+  if (C.isMac) { noteProc = kind === 'done' ? null : {}; run('osascript', ['-e', `display notification "${n[1]}" with title "${n[0]}"`], 5000); return; }
+  try {
+    fs.writeFileSync(NOTE_FILE, JSON.stringify({ a: n[0], b: n[1], c: n[2], until: Date.now() + sec * 1000 }), 'utf8');
+    if (noteProc) return;
+    const f = path.join(os.tmpdir(), 'wb_paste_note.ps1'); fs.writeFileSync(f, '\ufeff' + NOTE_PS, 'utf8');
+    const p = spawn('powershell.exe', ['-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-File', f, NOTE_FILE], { windowsHide: true, stdio: 'ignore' });
+    noteProc = p; const end = () => { if (noteProc === p) { noteProc = null; try { fs.unlinkSync(NOTE_FILE); } catch (e) {} } }; p.on('close', end); p.on('error', end);
+  } catch (e) {}
+}
+// 사람이 키보드 · 마우스를 쓰는 중이면 손을 뗄 때까지 기다린다 → true(시작해도 됨) | false(ms 넘게 계속 쓰거나 작업이 멈춤). alive: 그 작업이 아직 살아 있는지
+async function waitHands(ms, alive, quiet) {
+  const t0 = Date.now(); if (!quiet) notice('wait', ms / 1000 + 10);
+  for (;;) {
+    let idle = true;
+    if (C.isMac) { const r = await run('ioreg', ['-c', 'IOHIDSystem', '-r', '-d', '1'], 5000), m = /"HIDIdleTime"\s*=\s*(\d+)/.exec(String(r.out || '')); idle = !m || +m[1] / 1e6 >= 1500; if (!idle) await new Promise((r2) => setTimeout(r2, 300)); }
+    else idle = (await ps('idle', 'x')) !== '사용 중';   // 확인을 못 하면(다른 오류) 기다리지 않고 그대로 한다
+    if (alive && !alive()) return false;
+    if (idle) return true;
+    if (Date.now() - t0 > ms) return false;
+    notice('wait', ms / 1000 + 10);   // quiet(옮기는 중간)에는 정말 쓰고 있을 때만 글을 바꾼다
+  }
+}
 
 function run(cmd, args, ms) {
   return new Promise((res) => {
@@ -152,6 +235,9 @@ async function pasteKeys(job, io) {
   busy = true;
   try {
     await new Promise((r) => setTimeout(r, 800));
+    const t0 = Date.now(), alive = io && io.alive, hands = async (quiet) => { const ok = await waitHands(Math.max(5000, 90000 - (Date.now() - t0)), alive, quiet); if (ok) notice('move', 60); return ok; };   // 받는 쪽 플러그인이 3분까지 기다리므로 다 합쳐 90초
+    const BUSY = { ok: false, msg: '키보드 · 마우스를 계속 쓰고 있어 시작하지 못함' };
+    if (!(await hands())) return BUSY;
     if (C.isMac) {
       const front = (k) => run('osascript', ['-e', `open location "figma://file/${k}"`, '-e', 'delay 2.5', '-e', 'tell application "Figma" to activate', '-e', 'delay 0.5'], 30000);
       const key = (c) => run('osascript', ['-e', `tell application "System Events" to keystroke "${c}" using command down`], 15000);
@@ -159,6 +245,7 @@ async function pasteKeys(job, io) {
       if (io && !(await io.waitAck('selAt', io.mark('copyReq'), 20000))) return { ok: false, msg: '① 플러그인이 화면을 다시 고르지 못함(① 탭에서 플러그인이 켜져 있는지)' };
       if ((await key('c')).code !== 0) return { ok: false, msg: '복사 키를 보내지 못함(맥: 시스템 설정 › 개인정보 보호 › 손쉬운 사용에서 허용)' };
       await new Promise((r) => setTimeout(r, 1500));
+      if (!(await hands(true))) return BUSY;
       await front(to);
       if (io && !(await io.waitAck('prepAt', io.mark('pasteReq'), 20000))) return { ok: false, msg: '② 플러그인이 붙여넣기 준비를 못 함' };
       if ((await key('v')).code !== 0) return { ok: false, msg: '붙여넣기 키를 보내지 못함' };
@@ -168,6 +255,7 @@ async function pasteKeys(job, io) {
     if (io && !(await io.waitAck('selAt', io.mark('copyReq'), 20000))) return { ok: false, msg: '① 플러그인이 화면을 다시 고르지 못함(① 탭에서 플러그인이 켜져 있는지)' };
     await new Promise((r) => setTimeout(r, 500));
     e = await ps('copy', from); if (e) return { ok: false, msg: e };
+    if (!(await hands(true))) return BUSY;
     e = await ps('tab', to); if (e) return { ok: false, msg: e };
     if (io && !(await io.waitAck('prepAt', io.mark('pasteReq'), 20000))) return { ok: false, msg: '② 플러그인이 붙여넣기 준비를 못 함(② 탭에서 플러그인이 켜져 있는지)' };
     await new Promise((r) => setTimeout(r, 500));
@@ -177,6 +265,8 @@ async function pasteKeys(job, io) {
     return { ok: false, msg: String(err && err.message || err).slice(0, 160) };
   } finally { busy = false; }
 }
+// 붙여넣지 못했으면 안내를 바로 내린다(붙였으면 화면을 제자리에 놓을 때까지 두고 restoreWin이 내린다)
+async function pasteKeysNote(job, io) { const r = await pasteKeys(job, io); if (!r.ok && r.msg !== '다른 붙여넣기가 진행 중') notice('done', 0.1); return r; }
 
 // 옮기기 전 창 상태 → {fg, min, fig} (윈도우만, 맥은 null)
 async function winState() {
@@ -190,20 +280,26 @@ async function winState() {
 }
 // 옮기기가 끝나면(완료 · 실패) 되돌리기: Figma가 최소화돼 있었으면 다시 최소화, 아니면 쓰던 창을 다시 앞으로(그때 Figma를 쓰고 있었으면 그대로)
 async function restoreWin(s) {
-  if (C.isMac || !s) return;
+  if (C.isMac || !s) { notice('done', 3); return; }
   // 붙은 화면 놓기가 빨라 「완료」가 키 누르기(pasteKeys)보다 먼저 올 수 있다 — 끝날 때까지 기다린다(20초까지)
   for (let i = 0; busy && i < 40; i++) await new Promise((r) => setTimeout(r, 500));
   await new Promise((r) => setTimeout(r, 500));
   try { await ps('restore', [String(s.fg || 0).replace(/[^\d-]/g, '') || '0', s.min ? '1' : '0', s.fig ? '1' : '0'].join(',')); } catch (e) {}
+  notice('done', 3);
 }
 // 탭만 앞으로(키는 누르지 않음): 탭이 뒤에 있으면 그 파일의 플러그인이 거의 멈춰 작업을 늦게 가져간다(시험 2026-11-20).
 //  복사 옮기기를 맡기면 ① 탭, ①이 골라 두면 ② 탭을 앞으로 가져와 플러그인을 깨운다. 붙여넣는 중(pasteKeys)에는 하지 않는다
-async function showTab(key) {
+//  alive: 기다리는 사이 단계가 넘어갔거나 멈췄으면 가져오지 않는다
+async function showTab(key, alive) {
   if (!okKey(key) || busy) return;
   try {
+    showing++; let ok = false; try { ok = await waitHands(120000, alive); } finally { showing--; }
+    if (busy) return;
+    if (!ok) { if (!showing) notice('done', 0.1); return; }
+    notice('move', 25);   // 이어지는 단계가 없으면(플러그인이 꺼져 있음) 25초 뒤 저절로 닫힌다
     if (C.isMac) await run('osascript', ['-e', `open location "figma://file/${key}"`], 15000);
     else await ps('tab', key);
   } catch (e) {}
 }
 
-module.exports = { pasteKeys, showTab, winState, restoreWin };
+module.exports = { pasteKeys: pasteKeysNote, notice, waitHands, showTab, winState, restoreWin };

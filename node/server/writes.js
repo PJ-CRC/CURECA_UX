@@ -370,6 +370,16 @@ module.exports = function register(on, h) {
   // fill(컴포넌트 채우기, 2026-11-24): Claude가 정한 행 데이터(컴포넌트 · 변형 · 글 · 글 꾸밈)를 플러그인이 인스턴스로 만들어 채운다. 모든 팀 공용 —
   //  어떤 컴포넌트를 어디에 채울지는 데이터로 오고(팀 작업규칙이 정함), 프로그램은 특정 팀의 패널 모양을 모른다. 감시(JOBS)에는 나오지 않는다(plugin 몫)
   const TOKBY = 'Figma API(토큰)';
+  const tokOk = (x) => !!(h.figmaHasToken && h.figmaHasToken() && !(h.figmaLow && (h.figmaLow(x.from.key) || h.figmaLow(x.to.key))));   // 두 파일 모두 토큰으로 읽을 수 있을 때만
+  // 플러그인 비교: ②(받는 파일)에도 플러그인이 켜져 있으면 먼저 ② 작업 페이지를 읽어 Figma에서 직접 복사해 옮긴 화면도 찾는다(2026-11-17, phase scan → check)
+  const plugCheck = (x) => {
+    const why = h.figmaLow && h.figmaHasToken && h.figmaHasToken() ? [x.from, x.to].filter((f) => h.figmaLow(f.key)).map((f) => f.name || f.key.slice(0, 6)) : [];
+    const head = why.length ? `「${why.join('」 · 「')}」은 Figma가 토큰으로 읽는 횟수를 막아(무료 플랜 · 보기 권한 파일) 플러그인으로 비교합니다. ` : '';
+    const live = C.pluginKeys && Date.now() - (C.pluginKeys[x.to.key] || 0) < 180000;   // 3분: Figma 창이 뒤에 있으면 플러그인이 1분에 한 번쯤만 묻는다
+    return live ? { phase: 'scan', fileKey: x.to.key, scanSkip: core.arr(xRecRead(x.to.key).items).filter((r) => r && r.to && r.to.node).map((r) => r.to.node), note: head + (x.to.name || '받는 파일') + '의 플러그인이 작업 페이지 화면을 읽은 뒤 ' + (x.from.name || '보내는 파일') + '에서 바뀐 것 확인(옮기지 않음)' }
+      : { phase: 'check', fileKey: x.from.key, note: head + (x.from.name || '보내는 파일') + '을(를) Figma에서 열고 플러그인을 켜면 바뀐 것 확인 시작(옮기지 않음)' };
+  };
+  h.xferPlug = (x) => plugCheck(x);
   const tokCheck = (x) => ({ phase: 'scan', status: '진행 중', takenBy: TOKBY, fileKey: x.from.key, note: 'Figma 토큰으로 두 파일을 읽어 비교하는 중(Figma · 플러그인을 켜지 않아도 됩니다)' });
   const KINDS = ['capture', 'catalog', 'guide', 'guide-check', 'guide-edit', 'text', 'fill', 'prototype', 'prototype-edit', 'prototype-sync', 'minutes', 'plan', 'transfer', 'weekly'];
   /* fill 데이터 모양 미리 보기(2026-11-27): 모양이 틀린 작업은 플러그인이 받아 몇 분 뒤에야 「실패」였다(R009 J288 · rows가 배열이 아님 등).
@@ -630,13 +640,9 @@ module.exports = function register(on, h) {
           if (kind === 'fill') hit.groups = core.arr(b.groups).filter((g) => g && typeof g === 'object');
           if (pickModel(b.model)) hit.model = pickModel(b.model);
           if (pickEffort(b.effort)) hit.effort = pickEffort(b.effort);
-          // ②(받는 파일)에도 플러그인이 켜져 있으면 먼저 ② 작업 페이지를 읽어 Figma에서 직접 복사해 옮긴 화면도 찾는다(2026-11-17, phase scan → check)
-          const toLive = xfer && xfer.mode === 'check' && C.pluginKeys && Date.now() - (C.pluginKeys[xfer.to.key] || 0) < 180000;   // 3분: Figma 창이 뒤에 있으면 플러그인이 1분에 한 번쯤만 묻는다
           // Figma 토큰이 있으면 서버가 두 파일을 직접 읽어 비교한다(2026-12-23, figma.js compareTok) - 플러그인을 켜지 않아도 된다
-          if (xfer && xfer.mode === 'check' && h.figmaHasToken && h.figmaHasToken()) { Object.assign(hit, xfer, tokCheck(xfer)); if (!hit.name) hit.name = '비교 · ' + (xfer.to.name || '다음 단계'); }
-          else if (toLive) { Object.assign(hit, xfer, { phase: 'scan', fileKey: xfer.to.key, scanSkip: core.arr(xRecRead(xfer.to.key).items).filter((x) => x && x.to && x.to.node).map((x) => x.to.node), note: (xfer.to.name || '받는 파일') + '의 플러그인이 작업 페이지 화면을 읽은 뒤 ' + (xfer.from.name || '보내는 파일') + '에서 바뀐 것 확인(옮기지 않음)' }); if (!hit.name) hit.name = '비교 · ' + (xfer.to.name || '다음 단계'); }
+          if (xfer && xfer.mode === 'check') { Object.assign(hit, xfer, tokOk(xfer) ? tokCheck(xfer) : plugCheck(xfer)); if (!hit.name) hit.name = '비교 · ' + (xfer.to.name || '다음 단계'); }
           else if (xfer && xfer.mode === 'paste') { Object.assign(hit, xfer, { phase: 'select', note: (xfer.from.name || '보내는 파일') + '을(를) Figma에서 열고 플러그인을 켜면 옮길 화면을 골라 둡니다' }); if (!hit.name) hit.name = '복사 · ' + xfer.from.nodeIds.length + '개 → ' + (xfer.to.name || '다음 단계'); }
-          else if (xfer && xfer.mode === 'check') { Object.assign(hit, xfer, { phase: 'check', note: (xfer.from.name || '보내는 파일') + '을(를) Figma에서 열고 플러그인을 켜면 바뀐 것 확인 시작(옮기지 않음)' }); if (!hit.name) hit.name = '비교 · ' + (xfer.to.name || '다음 단계'); }
           else if (xfer) { Object.assign(hit, xfer, { phase: 'read', note: (xfer.from.name || '보내는 파일') + '을(를) Figma에서 열고 플러그인을 켜면 옮기기 시작' });
             if (!hit.name) hit.name = (xfer.from.nodeIds.length ? xfer.from.nodeIds.length + '개 프레임' : xfer.from.page + ' 페이지') + ' → ' + (xfer.to.name || '다음 단계'); }
           if (kind === 'minutes') { hit.minute = nn(b.minute); if (mmode) hit.mode = mmode; }
@@ -651,7 +657,7 @@ module.exports = function register(on, h) {
             if (kind === 'prototype' && b.page && /^\d+:\d+$/.test(nn(b.page.id))) hit.page = { id: nn(b.page.id), name: nn(b.page.name) };
           }
           items = [hit].concat(items);
-        } else if (kind === 'transfer' && hit.status === '대기' && !hit.noTok && h.figmaHasToken && h.figmaHasToken()) {
+        } else if (kind === 'transfer' && hit.status === '대기' && !hit.noTok && tokOk(xfer)) {
           Object.assign(hit, tokCheck(xfer));   // 플러그인을 기다리던 비교: 이제 토큰이 있으니 서버가 이어받는다
         } else if (kind === 'prototype-sync') {
           // 같은 프로토타입의 「대기」 맞추기에 이번 화면을 더한다(2026-12-04 점검: 예전에는 앞 작업만 돌려주고 새 화면을 버렸다 — 문서는 「합친다」)
@@ -732,7 +738,7 @@ module.exports = function register(on, h) {
       (async () => {
         const s = h.winState ? await h.winState() : null;
         if (s) { const x = xJob(jid); if (x.j && !x.j.restore) { x.j.restore = s; xSave(x.jj); } }
-        await h.showTab(fromKey);
+        await h.showTab(fromKey, () => { const x = xJob(jid).j; return !!x && x.phase === 'select' && ['대기', '진행 중'].includes(x.status); });
       })().catch(() => {});
     }
     // 프로토타입을 만들거나 고치거나 맞추면: 그때의 페이지 프레임 목록을 기준으로 남긴다(뒤에 생긴 화면만 「화면 추가됨」)
@@ -814,17 +820,18 @@ module.exports = function register(on, h) {
         j.frames = fr; j.phase = 'paste'; j.fileKey = j.to.key; j.status = '대기'; j.takenBy = ''; j.updatedAt = now;
         j.note = `①에서 ${fr.length}개 골라 둠 — ${j.to.name || '받는 파일'}을(를) Figma에서 열고 플러그인을 켜면 붙여넣기 준비`;
         xSave(jj);
-        if (j.auto && h.showTab) h.showTab(j.to.key).catch(() => {});   // ② 탭을 앞으로(② 플러그인을 깨움)
+        if (j.auto && h.showTab) h.showTab(j.to.key, () => { const x = xJob(id).j; return !!x && x.phase === 'paste' && ['대기', '진행 중'].includes(x.status); }).catch(() => {});   // ② 탭을 앞으로(② 플러그인을 깨움)
         return { ok: true, job: j };
       }
       // ② 플러그인: 작업 페이지를 열고 선택을 비워 붙여넣을 준비가 됨 → 이 PC 서버가 키를 대신 누른다(① Ctrl+C → ② Ctrl+V). 안 되면 사람이 누른다
       case 'ready': {
         if (j.mode !== 'paste' || j.phase !== 'paste' || nn(j.status) !== '진행 중') throw new Error('붙여넣기 준비 단계가 아닙니다: ' + id);
         j.phase = 'pasting'; j.updatedAt = now;
-        j.note = j.auto && h.pasteKeys ? '붙여넣는 중 — 이 PC가 Figma에서 복사(①) · 붙여넣기(②) 키를 누릅니다. 그동안 키보드 · 마우스를 쓰지 마세요' : `붙여넣기 기다림 — ${j.from.name || '①'}에서 Ctrl+C(골라 둔 화면), ${j.to.name || '②'}에서 Ctrl+V를 누르세요`;
+        j.note = j.auto && h.pasteKeys ? '붙여넣는 중 — 이 PC가 Figma에서 복사(①) · 붙여넣기(②) 키를 누릅니다. 키보드 · 마우스를 쓰고 있으면 손을 뗄 때 시작하고, 화면에 「옮기는 중」 안내가 있는 동안에는 쓰지 마세요' : `붙여넣기 기다림 — ${j.from.name || '①'}에서 Ctrl+C(골라 둔 화면), ${j.to.name || '②'}에서 Ctrl+V를 누르세요`;
         xSave(jj);
         // 플러그인과 주고받는 신호(keys.js): mark = 「지금 골라 · 지금 준비해」(copyReq · pasteReq), waitAck = 플러그인의 답(selAt · prepAt)을 기다림
         const io = {
+          alive: () => { const x = xJob(id).j; return !!x && x.phase === 'pasting' && x.status === '진행 중'; },
           mark: (field) => { const x = xJob(id); const v = String(Date.now()); if (x.j) { x.j[field] = v; x.j.updatedAt = core.now(); xSave(x.jj); } return v; },
           waitAck: async (field, v, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { await new Promise((r) => setTimeout(r, 400)); const x = xJob(id); if (!x.j || x.j.phase !== 'pasting') return false; if (x.j[field] === v) return true; } return false; },
         };
