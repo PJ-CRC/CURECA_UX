@@ -1,0 +1,37 @@
+{
+  "id": "k100261120021_R004",
+  "kind": "request",
+  "reqId": "R004",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-23T11:36:45+09:00",
+  "from": "2026-12-23T11:24:17+09:00",
+  "by": "김주현",
+  "doneBy": "Claude",
+  "pc": "K100261120021",
+  "fileKey": "lzmyUc1czNHErOVqAIwAQ8",
+  "fileName": "2026. STAgora - Admin",
+  "page": "💎 Labs",
+  "frame": "",
+  "nodeId": "",
+  "text": "Timezone 선택 필드 추가\n메뉴 : Labs > Lab Info\nLab 단위로 타임존 선택(IANA 타임존 리스트 선택)\n드롭다운 표기 : IANA 타임존 기준으로 IANA 이름 + 시차 (서머타임있는 경우 서머타임 시간도 포함)\n예시) Europe/London · UTC+00:00 (여름 +01:00)\n+ SB를 보고, Lab Info 탭 외에도 영향가는 메뉴들 전부 수정 후 수정 이력 표시",
+  "models": {
+    "claude-sonnet-5-6": 36
+  },
+  "calls": 36,
+  "input": 68,
+  "cacheWrite": 254808,
+  "cacheRead": 6619136,
+  "output": 49202,
+  "total": 6923214,
+  "usd": 4.3466,
+  "status": "보류",
+  "workMin": 12.4,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 4
+}
