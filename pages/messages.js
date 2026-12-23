@@ -199,5 +199,6 @@
     show('list'); if (!S.items) $('mRows').innerHTML = '<p class="hint" style="margin:0">불러오는 중…</p>'; else draw(); load();
   } };
   // 탭으로 돌아오면 목록을 새로(다른 사람 답장이 이력 공유로 들어온 것)
+  document.addEventListener('wb:saved', function(e){ if (e.detail.path === '/api/notices' && $('mList').offsetParent) load(); });   // 알림 창에서 읽음 처리해도 바로(2026-12-22)
   document.addEventListener('visibilitychange', function(){ if (!document.hidden && !$('mList').hidden && !$('mList').closest('.set-sec').hidden) load(); });
 })();

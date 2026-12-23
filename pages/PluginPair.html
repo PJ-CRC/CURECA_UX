@@ -40,6 +40,7 @@ button:disabled{background:var(--dis-bg);color:var(--dis-ink);cursor:not-allowed
 </main>
 <script>
 (function(){
+  if (window.top !== window) { document.body.innerHTML = ''; return; }   // 끼워 넣은 화면에서는 허용할 수 없다(보안 점검 7번 F6)
   var $ = function(id){ return document.getElementById(id); };
   var code = String(new URLSearchParams(location.search).get('code') || '').toUpperCase();
   var msg = function(t, cls){ $('msg').textContent = t; $('msg').className = 'msg' + (cls ? ' ' + cls : ''); };

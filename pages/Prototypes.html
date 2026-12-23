@@ -414,7 +414,7 @@ a.pcard:hover{border-color:var(--accent)}
         postJ({ action: 'stop', id: j.id, by: who() }).then(function(){ toast(j.id + ' 멈췄습니다'); load(); }, function(err){ jb.disabled = false; toast('멈추지 못했습니다: ' + err.message); }); });
       jb.disabled = true;
       if (jb.dataset.jredo) return postJ({ action: 'add', kind: 'prototype', fileKey: j.fileKey, name: j.name, text: j.text || '', env: j.env, start: j.start, page: j.page, frames: j.frames || [], link: j.link || '', by: who() })
-        .then(function(d){ return postJ({ action: 'update', id: j.id, status: '확인', note: (j.note || '') + '\n\n(다시 요청: ' + d.job.id + ')' }).then(function(){ toast(d.job.id + ' 만들기를 다시 요청했습니다'); load(); }); }, function(err){ jb.disabled = false; toast('요청하지 못했습니다: ' + err.message); });
+        .then(function(d){ return postJ({ action: 'update', id: j.id, status: '확인', note: (j.note || '') + '\n\n(다시 요청: ' + d.job.id + ')' }).then(function(){ toast(d.job.id + ' 만들기를 다시 요청했습니다'); load(); }, function(err){ toast(d.job.id + ' 다시 요청했지만 앞 작업을 닫지 못했습니다: ' + err.message); load(); }); }, function(err){ jb.disabled = false; toast('요청하지 못했습니다: ' + err.message); });
       return postJ({ action: 'update', id: j.id, status: '확인', note: (j.note || '') + '\n\n(목록에서 뺌' + (who() ? ' · ' + who() : '') + ')' }).then(load, function(err){ jb.disabled = false; toast(err.message); });
     }
     var b = e.target.closest('button[data-del]'); if (!b) return;
@@ -424,7 +424,7 @@ a.pcard:hover{border-color:var(--accent)}
     if (!ok) return;
     b.disabled = true;
     fetch('/api/prototypes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delete', id: p.id }) })
-      .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); toast('「' + p.name + '」을 지웠습니다'); load(); })
+      .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); toast('「' + p.name + '」을 지웠습니다'); PROTOS = PROTOS.filter(function(x){ return x.id !== p.id; }); if (!$('mgPane').hidden) mgFill(); load(); })
       .catch(function(err){ b.disabled = false; toast('지우지 못했습니다: ' + err.message); });
     });
   });
@@ -448,6 +448,7 @@ a.pcard:hover{border-color:var(--accent)}
         if (d.error) throw new Error(d.error);
         toast(d.job.id + ' 만들기를 요청했습니다');
         picked = []; startId = ''; autoName = ''; $('pName').value = ''; $('pFlow').value = ''; msg.textContent = '';
+        pickPage();   // 고른 화면 목록 · 수도 처음으로(2026-12-22: 화면엔 고른 채로 보이는데 실제로는 비어 있었다)
         openNew(false); load();
       }).catch(function(e){ msg.textContent = '요청하지 못했습니다: ' + e.message; })
       .then(function(){ $('pSubmit').disabled = false; });

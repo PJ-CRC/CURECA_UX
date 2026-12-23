@@ -52,7 +52,7 @@ last() { l=$(printf '%s' "$1" | grep -v '^[[:space:]]*$' | grep -vi '^[[:space:]
 #  진 쪽 파일은 conflicts/kept/{시각}_{PC}/{경로}, 파일마다 conflicts/{PC}.log. id(깃 사용자)는 sync_once 것
 resolve_conflict() {
   git -C "$H" rebase --abort >/dev/null 2>&1
-  out=$(git -C "$H" fetch -q origin refs/heads/history 2>&1) || done_ false "받기(fetch) 실패: $(last "$out")"
+  out=$(git -C "$H" fetch -q origin refs/heads/history 2>&1) || done_ false "$(why '받지' "$out")"
   local lt rt mine win lose who stamp slug f how kept lines="" n=0 t tmp dst
   lt=$(git -C "$H" log -1 --format=%ct HEAD 2>/dev/null || echo 0)
   rt=$(git -C "$H" log -1 --format=%ct FETCH_HEAD 2>/dev/null || echo 0)
@@ -71,13 +71,45 @@ resolve_conflict() {
     else git -C "$H" rm -q -f -- "$f" >/dev/null; how='지움'; fi
     lines="$lines  - $f → $who 것($how)$kept"$'\n'
   done < <(git -c core.quotePath=false -C "$H" diff --name-only --diff-filter=U)
-  if [ $n = 0 ]; then git -C "$H" merge --abort >/dev/null 2>&1; done_ false "받기(합치기) 실패: $(last "$out")"; fi
-  out=$(git "${id[@]}" -C "$H" commit -q --no-edit 2>&1) || { git -C "$H" merge --abort >/dev/null 2>&1; done_ false "받기(pull) 실패 · 충돌: $(last "$out")"; }
+  if [ $n = 0 ]; then git -C "$H" merge --abort >/dev/null 2>&1; done_ false "$(why '받은 것을 합치지' "$out")"; fi
+  out=$(git "${id[@]}" -C "$H" commit -q --no-edit 2>&1) || { git -C "$H" merge --abort >/dev/null 2>&1; done_ false "$(why '받은 것을 합치지' "$out")"; }
   mkdir -p "$H/conflicts" && printf '[%s] 충돌 → 나중에 저장한 %s 내용으로 맞춤(파일 %s개)\n%s' "$(now_iso)" "$who" "$n" "$lines" >> "$H/conflicts/$slug.log"
   now_iso > "$NOWF" 2>/dev/null
   return 0
 }
 
+# 실패 까닭을 우리말로(2026-12-23, node/server/sync.js why와 같은 글): 로그인 안내는 로그인 문제일 때만, 원래 git 글은 뒤에 (git: …)
+why() {
+  local m='' l; l=$(last "$2"); has() { printf '%s' "$WHY_S" | grep -qiE "$1"; }; WHY_S=$2
+  if has 'Authentication failed|could not read Username|terminal prompts disabled|Invalid username|(^|[^0-9])401([^0-9]|$)'; then m='깃허브 로그인이 필요합니다. 시작 안내 6단계의 [깃허브 연결]을 누르세요.'
+  elif has 'repository not found|(^|[^0-9])403([^0-9]|$)|access denied|not have permission'; then m='저장소를 쓸 권한이 없습니다. 저장소 관리자에게 깃허브 아이디를 알려 초대를 받으세요.'
+  elif has 'could not resolve host|failed to connect|timed out|connection (was )?(reset|closed|refused)|unable to access|network|early EOF|hung up'; then m='인터넷이나 깃허브에 연결하지 못했습니다. 연결되면 저절로 다시 합니다.'
+  elif has 'no space left|disk full|not enough space'; then m='이 PC의 저장 공간이 부족합니다. 공간을 비우면 저절로 다시 합니다.'
+  elif has 'permission denied|unable to create|unable to unlink|being used by another'; then m='이 PC의 다른 프로그램이 파일을 쓰고 있습니다. 잠시 뒤 저절로 다시 합니다.'
+  elif has 'corrupt|bad object|invalid sha1|bad ?ref|unable to update|loose object|packfile|unable to read|missing (blob|tree|commit)'; then m='이 PC의 이력 공유 파일이 깨졌습니다(로그인 문제가 아닙니다). 계속되면 담당자에게 알려 주세요.'; fi
+  printf '%s 못했습니다.%s%s' "$1" "${m:+ $m}" "${l:+ (git: $l)}"
+}
+# 깨진 위치 파일 되살리기(2026-12-23, sync.js heal과 같게): PC가 갑자기 꺼지면 git이 막 쓴 파일이 0으로만 채워져 받기가 계속 실패했다
+#  원격 위치는 치우면 다시 받는다. 이 PC 위치는 기록의 마지막 정상 커밋으로(못 찾으면 멈춤 - 원격 것으로 덮으면 못 올린 변경이 사라진다)
+heal_repo() {
+  local g="$H/.git" f sha c; [ -d "$g" ] || return 0
+  ok_ref() { LC_ALL=C tr -d '\r\n' < "$1" | LC_ALL=C tr '\000' 'X' | LC_ALL=C grep -qE '^([0-9a-f]{40}|[0-9a-f]{64}|ref: [^ ]+)$'; }
+  aside() { mkdir -p "$g/broken"; mv -f "$1" "$g/broken/$(date +%Y%m%d-%H%M%S)_$(printf '%s' "${1#"$g"/}" | tr '/' '-')"; }
+  while IFS= read -r f; do [ -n "$f" ] || continue; ok_ref "$f" || aside "$f"; done <<EOL
+$(find "$g/refs/remotes" -type f ! -name '*.lock' 2>/dev/null)
+EOL
+  f="$g/refs/heads/history"
+  if [ -f "$f" ] && ! ok_ref "$f"; then
+    sha=''
+    for c in $(LC_ALL=C tr -d '\000' 2>/dev/null < <(cat "$g/logs/refs/heads/history" 2>/dev/null) | LC_ALL=C sed -nE 's/^[0-9a-f]{40,64} ([0-9a-f]{40,64}) .*/\1/p' | tail -n 50 | awk '{a[NR]=$0} END{for(i=NR;i>0;i--)print a[i]}'); do
+      printf '%s' "$c" | grep -qE '^0+$' && continue
+      git -C "$H" cat-file -e "$c^{tree}" 2>/dev/null && { sha=$c; break; }
+    done
+    [ -n "$sha" ] || done_ false "이 PC의 이력 공유 파일이 깨졌습니다(로그인 문제가 아닙니다). 아직 못 올린 변경을 지키려고 멈췄습니다. 담당자에게 알려 주세요." hard
+    aside "$f"; printf '%s\n' "$sha" > "$f"
+  fi
+  if [ -f "$g/index" ] && [ "$(LC_ALL=C head -c 4 "$g/index" | LC_ALL=C tr '\000' 'X')" != DIRC ]; then aside "$g/index"; fi
+}
 sync_once() {
   # 맥의 /usr/bin/git은 개발자 도구가 없으면 설치 창만 띄우고 실패한다
   if ! xcode-select -p >/dev/null 2>&1 && ! command -v brew >/dev/null 2>&1; then done_ false "git(개발자 도구)이 설치돼 있지 않아 이 PC에만 저장합니다." hard; fi
@@ -92,6 +124,7 @@ sync_once() {
     git -C "$H" init -q && git -C "$H" remote add origin "$url" && git -C "$H" symbolic-ref HEAD refs/heads/history
   elif [ "$(git -C "$H" remote get-url origin 2>/dev/null)" != "$url" ]; then git -C "$H" remote set-url origin "$url"; fi
 
+  heal_repo
   # 원격에 history 브랜치가 있는지 (0: 있음, 2: 없음, 그 밖: 연결 실패)
   out=$(git -C "$H" ls-remote --exit-code --heads origin history 2>&1); remote=$?
   if [ $remote -ne 0 ] && [ $remote -ne 2 ]; then
@@ -101,14 +134,14 @@ sync_once() {
     if printf '%s' "$out" | grep -qiE 'Authentication|could not read Username|terminal prompts disabled'; then
       done_ false "깃허브 로그인이 필요합니다. 시작 안내 6단계의 [깃허브 연결]을 누르세요." hard
     fi
-    done_ false "깃 서버에 연결하지 못했습니다. $(last "$out")"
+    done_ false "$(why '깃 서버에 연결하지' "$out")"
   fi
 
   has_head=0; git -C "$H" rev-parse -q --verify HEAD >/dev/null 2>&1 && has_head=1
   if [ $remote -eq 0 ]; then
-    out=$(git -C "$H" fetch -q origin refs/heads/history 2>&1) || done_ false "받기(fetch) 실패: $(last "$out")"
+    out=$(git -C "$H" fetch -q origin refs/heads/history 2>&1) || done_ false "$(why '받지' "$out")"
     # 처음 받는 PC: 원격 이력 위에서 시작한다(이 PC 파일은 그대로 남는다)
-    if [ $has_head -eq 0 ]; then out=$(git -C "$H" checkout -q -f -B history FETCH_HEAD 2>&1) || done_ false "받기 실패: $(last "$out")"; has_head=1; fi
+    if [ $has_head -eq 0 ]; then out=$(git -C "$H" checkout -q -f -B history FETCH_HEAD 2>&1) || done_ false "$(why '받지' "$out")"; has_head=1; fi
   fi
 
   # 커밋 · pull(rebase)에 쓸 깃 사용자 (설정이 없으면 Workbench 작업자 이름 · PC 이름으로)
@@ -120,7 +153,7 @@ sync_once() {
   git -C "$H" add -A .
   if ! git -C "$H" diff --cached --quiet; then
     # 그 사이 서버의 자동 공유가 먼저 커밋했으면(nothing to commit) 실패가 아니다 - 이어서 받고 올린다(2026-12-22)
-    out=$(git "${id[@]}" -C "$H" commit -q -m "history: $(hostname -s) $(date '+%Y-%m-%d %H:%M')" 2>&1) || git -C "$H" diff --cached --quiet || done_ false "커밋 실패: $(last "$out")"
+    out=$(git "${id[@]}" -C "$H" commit -q -m "history: $(hostname -s) $(date '+%Y-%m-%d %H:%M')" 2>&1) || git -C "$H" diff --cached --quiet || done_ false "$(why '이 PC의 변경을 묶지' "$out")"
     has_head=1
   fi
   [ $has_head -eq 1 ] || done_ true "깃허브에 연결했습니다. 아직 공유된 이력이 없습니다."
@@ -140,7 +173,7 @@ sync_once() {
       if [ $try -lt 6 ]; then remote=0; sleep "$((1 + RANDOM % 3))"; try=$((try + 1)); continue; fi
       done_ true "깃허브에 연결했습니다. 다른 PC가 많이 올리는 중이라 이 PC 이력은 서버가 곧 다시 올립니다."
     fi
-    done_ false "올리기(push) 실패: $(last "$out")"
+    done_ false "$(why '올리지' "$out")"
   done
   done_ true "깃과 맞췄습니다."
 }

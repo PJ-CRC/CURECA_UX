@@ -749,7 +749,7 @@ html.doc-ro [data-staleok]{display:none}
   function toast(t){ var e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = t; document.body.appendChild(e); setTimeout(function(){ e.remove(); }, 5000); }
   function user(){ try { return localStorage.getItem('cux.user') || ''; } catch(x){ return ''; } }
   function when(t){ return String(t || '').replace('T', ' ').slice(0, 16); }
-  function post(url, body){ return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); return d; }); }
+  function post(url, body){ return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); if (url !== '/api/files') guidesP = null; return d; }); }   // 저장하면 문서 목록 사본(4초)을 버린다 - 목차 · 수정 이력이 저장 전 것으로 다시 그려졌다(2026-12-22)
   if (location.protocol === 'file:') { fail('Figma AI Run 실행 후 http://localhost:8765/UX_Guide.html 에서 열어 주세요.'); return; }
   if (!id) { location.replace('Common_UX_Guide.html'); return; }   // 문서를 고르지 않고 열면 빈 카드 대신 UX 문서 목록으로(2026-12-15)
   if (!window.marked) { fail('화면을 그리는 라이브러리(marked)를 불러오지 못했습니다. 인터넷 연결을 확인하세요.'); return; }
@@ -1048,6 +1048,7 @@ html.doc-ro [data-staleok]{display:none}
   }
   var GINFO = null;   // 지금 문서의 /api/guides 정보(직접 수정이 지금 글 경로를 찾을 때)
   function load(keepSec){
+    if (POLX) { POLX.id = ''; POLX.d = null; }   // 정책 변경 내역도 새로 읽게(2026-12-22)
     return info().then(function(g){
       if (!g) throw 0;
       GINFO = g;
@@ -1254,10 +1255,15 @@ html.doc-ro [data-staleok]{display:none}
     if (m.frames) pills.push('<span class="pill">참고 프레임 <b>' + esc(m.frames) + '개</b></span>');
     $('meta').innerHTML = pills.join('');
     /* 「수정 이력」은 머리 오른쪽 버튼으로 연다 */
+    revDraw();
+  }
+  /* 수정 이력 버튼 · 목록: 찾기 요청 · 결과가 오면 fixes()도 부른다(2026-12-22 - 「찾기 대기」 표시가 다음 새로 읽기까지 안 나왔다) */
+  var revHtml = null;
+  function revDraw(){
     var revs = (G && G.revs) || [];
     $('revBtn').hidden = !revs.length; $('revBtn').textContent = '수정 이력' + (revs.length ? ' ' + revs.length : '');
     if (!revs.length) panel('revBox', false);
-    $('revList').innerHTML = revRows(revs);
+    var h = revRows(revs); if (h !== revHtml || !$('revList').firstChild) { revHtml = h; $('revList').innerHTML = h; }
     if ($('revBox').open && !$('revBox').hidden) revFit();
   }
 
@@ -1329,9 +1335,17 @@ html.doc-ro [data-staleok]{display:none}
   /* 칸 수식 e({f: 그 수식이 맞는 줄 r0 기준 글, r0})를 r줄 자리에서 쓰는 글로 */
   function fAt(e, r){ return !e ? '' : (r === e.r0 || !CALC ? e.f : CALC.shift(e.f, r - e.r0, 0)); }
   var WBOOKS = [];
+  /* 서식 · 열 너비 · 글꼴은 엑셀이나 다른 PC의 문서에서 온 값이다: 정해진 모양만 쓴다(2026-12-23 보안 점검 7번 F4 · F10 · F13 - 그대로 넣으면 문서를 연 사람 권한으로 스크립트가 돌았다) */
+  var ST_AL = { left: 1, right: 1, center: 1, justify: 1 }, ST_VA = { top: 1, middle: 1, bottom: 1 };
+  function styClean(o){
+    var r = {}, hex = /^#[0-9a-f]{3,8}$/i; o = o && typeof o === 'object' ? o : {};
+    ['bg', 'fg'].forEach(function(k){ if (hex.test(o[k])) r[k] = o[k]; }); ['b', 'i', 'u', 's', 'w'].forEach(function(k){ if (o[k]) r[k] = 1; });
+    if (ST_AL[o.al] === 1) r.al = o.al; var va = o.va === 'center' ? 'middle' : o.va; if (ST_VA[va] === 1) r.va = va; if (+o.sz > 0 && +o.sz < 200) r.sz = +o.sz; return r;
+  }
   function wbook(d){
     var w = document.createElement('div'); w.className = 'wbook';
     if (!d || !d.sheets || !d.sheets.length) { w.textContent = '(시트 없음)'; return w; }
+    if (d.font) d.font = { name: /^[0-9A-Za-z\u00C0-\u024F\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7A3 ._-]{1,60}$/.test(String(d.font.name || '')) ? String(d.font.name) : '', size: +d.font.size || 0 };
     d.sheets.forEach(function(s){
       s.fm = s.rows.map(function(){ return []; });
       Object.keys(s.f || {}).forEach(function(a1){
@@ -1340,7 +1354,8 @@ html.doc-ro [data-staleok]{display:none}
         s.fm[r][c] = { f: String(s.f[a1]).replace(/^=/, ''), r0: r };
       });
       /* 칸 서식: s.sp = 서식 목록, s.st[줄][칸] = 서식 번호(줄과 함께 움직인다) */
-      s.sp = (s.sty && s.sty.p) || []; s.st = s.rows.map(function(){ return []; });
+      s.sp = (s.sty && Array.isArray(s.sty.p) ? s.sty.p : []).map(styClean);
+      s.widths = Array.isArray(s.widths) ? s.widths.map(function(x){ x = x == null ? null : +x; return x === null || !isFinite(x) || x < 0 ? undefined : Math.min(x, 4000); }) : null; s.st = s.rows.map(function(){ return []; });
       Object.keys((s.sty && s.sty.c) || {}).forEach(function(a1){ var m = /^([A-Z]+)(\d+)$/.exec(a1); if (!m || !CALC) return; var r = +m[2] - 1; if (r >= s.rows.length) return; s.st[r][CALC.colNum(m[1])] = s.sty.c[a1]; });
       /* 필터(엑셀 autoFilter): 머리 줄 · 열 범위. 고른 값은 s.fsel[열] = {값: true} */
       var fm0 = /^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(s.filter || '');
@@ -3217,7 +3232,7 @@ html.doc-ro [data-staleok]{display:none}
     ]).then(function(d){
       var all = (d[0].items || []).filter(function(j){ return j.guide === id && myTeam(j); }), open = ['대기', '진행 중', '완료', '보류', '실패'];
       var g = (d[1].items || []).filter(function(x){ return x.id === id; })[0];
-      if (g && G && g.revs) G.revs = g.revs;   // 다른 PC 찾기 결과(수정본 옆 check 파일)도 10초마다 새로(2026-12-07)
+      if (g && G && g.revs) { G.revs = g.revs; revDraw(); }   // 다른 PC 찾기 결과(수정본 옆 check 파일)도 10초마다 새로(2026-12-07)
       madeShow(all); chgShow(all);
       rqAll = all;
       jobs = all.filter(function(j){ return j.kind === 'guide-check' && open.indexOf(j.status) >= 0; });
@@ -3227,7 +3242,9 @@ html.doc-ro [data-staleok]{display:none}
       /* 원본 파일을 직접 고치는 문서(작업규칙 등 새 흐름)는 수정본이 생기지 않으므로, 수정 요청(guide-edit)이 끝난 것도 다시 읽는 신호로 본다(2026-11-12) */
       var doneSig = all.filter(function(j){ return j.kind === 'guide-edit' && (j.status === '완료' || j.status === '확인'); }).map(function(j){ return j.id + '@' + (j.updatedAt || ''); }).sort().join(',');
       var editDoneNew = lastDone !== null && doneSig !== lastDone; lastDone = doneSig;
-      if (g) { applied = d[1].applied || applied; if (((lastRev !== null && g.rev !== lastRev) || editDoneNew) && !editing) { var tr = $('tree'), mn = $('main'), ts = tr.scrollTop, ms = mn.scrollTop, py = window.scrollY; load(Math.max(0, secs.indexOf(cur))).then(function(){ tr.scrollTop = ts; mn.scrollTop = ms; if (!outer()) window.scrollTo(0, py); }); } lastRev = g.rev; }
+      var ak0 = appliedKeys().join();
+      if (g) { applied = d[1].applied || applied; if (!editing && appliedKeys().join() !== ak0) head(meta);   // 「적용 프로젝트」 표시도 바로(2026-12-22)
+        if (((lastRev !== null && g.rev !== lastRev) || editDoneNew) && !editing) { var tr = $('tree'), mn = $('main'), ts = tr.scrollTop, ms = mn.scrollTop, py = window.scrollY; load(Math.max(0, secs.indexOf(cur))).then(function(){ tr.scrollTop = ts; mn.scrollTop = ms; if (!outer()) window.scrollTo(0, py); }); } lastRev = g.rev; }
       /* 다른 문서(가이드 · 정의서) 정보: 연관 항목 반영 때 그 문서의 수정 요청을 만든다 */
       docs = {}; (d[1].items || []).forEach(function(x){ docs[x.id] = x; });
       /* 찾기 안내는 사람의 [직접 수정]에만(2026-12-14). UX가이드는 내 작업 기준일 때만, 다른 카테고리는 늘 */
@@ -3352,6 +3369,7 @@ html.doc-ro [data-staleok]{display:none}
      revFrom · revTo는 받은 그대로(원본 파일 직접 수정은 빈 값 - 예전에는 「guide.md」를 넣어 Claude가 없는 수정본을 찾았다) */
   function checkKeys(){ var ks = appliedKeys(); return TEAMKEYS.length ? ks.filter(function(k){ return TEAMKEYS.indexOf(k) >= 0; }) : ks; }
   function canCheck(){ return isDocKind(meta.kind) || checkKeys().length > 0; }
+  window.WB_DOC_FIXES = function(){ guidesP = null; if (!editing) fixes(); };   // 바깥 화면(UX 문서)에서 [적용]을 누르면 부른다
   function reqCheck(o){
     var keys = isDocKind(meta.kind) ? [meta.fileKey || ''] : checkKeys();
     if (!keys.length) return Promise.reject(new Error('이 가이드를 작업 기준으로 쓰는 지금 팀 프로젝트가 없어 고칠 화면을 찾을 곳이 없습니다.'));

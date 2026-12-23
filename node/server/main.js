@@ -8,6 +8,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const core = require('./core');
+const peer = require('./peer');
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true) : def; };
@@ -43,8 +44,13 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg'
 //  화면은 같은 서버에서 열려 이 머리글이 필요 없고, Figma 플러그인(iframe, Origin 'null')에만 'null'을 돌려준다
 function send(res, code, type, body, extra) {
   if (res.headersSent) return;
-  const cors = res._acao ? { 'Access-Control-Allow-Origin': res._acao, 'Access-Control-Allow-Headers': 'Content-Type, X-WB-Key', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' } : {};
-  res.writeHead(code, Object.assign({ 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }, cors, extra || {}));
+  const cors = res._acao ? { 'Access-Control-Allow-Origin': res._acao, 'Access-Control-Allow-Headers': 'Content-Type, X-WB-Key, X-WB-Id, X-WB-Nonce, X-WB-Sig', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Expose-Headers': 'X-WB-Sig' } : {};
+  const h = Object.assign({ 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }, cors, extra || {});
+  // 다른 사이트가 Workbench 화면을 끼워 넣어 누르게 하지 못하게(2026-12-23 보안 점검 7번 F1 · F6). 플러그인 허용 화면은 어디에도 끼워 넣지 못한다
+  if (/^(text\/html|image\/svg)/.test(type)) { const fa = "frame-ancestors " + (res._noframe ? "'none'" : "'self'"); h['Content-Security-Policy'] = h['Content-Security-Policy'] ? h['Content-Security-Policy'] + '; ' + fa : fa; h['X-Frame-Options'] = res._noframe ? 'DENY' : 'SAMEORIGIN'; }
+  // 플러그인에게 「진짜 이 PC의 Workbench」임을 보인다(F7): 플러그인이 보낸 한 번 쓰는 값 + 상태 + 내용을 연결 키로 서명
+  if (res._sig) h['X-WB-Sig'] = hmac(res._sig.key, 'res|' + res._sig.nonce + '|' + code + '|' + crypto.createHash('sha256').update(body == null ? '' : body).digest('hex'));
+  res.writeHead(code, h);
   res.end(body);
 }
 const sendJson = (res, code, obj) => send(res, code, 'application/json; charset=utf-8', JSON.stringify(obj));
@@ -66,7 +72,7 @@ function serveStatic(res, rel) {
   if (!path.resolve(f).startsWith(C.root + path.sep)) return send(res, 404, 'text/plain', 'not found');
   // 한 번 더: 실제로 열 파일의 위치로 숨김 데이터인지 본다(대소문자 무시)
   const relN = path.relative(C.root, path.resolve(f)).replace(/\\/g, '/').toLowerCase();
-  if (/^(\.git|\.claude|node_modules)(\/|$)/.test(relN) || /^\.history\/(config|accounts|\.git)(\/|$)/.test(relN) || /^\.history\/teams\/[^/]+\/config(\/|$)/.test(relN)) return send(res, 404, 'text/plain', 'not found');
+  if (/^(\.git|\.claude|node_modules|figma_plugin)(\/|$)/.test(relN) || /^\.history\/(config|accounts|\.git)(\/|$)/.test(relN) || /^\.history\/teams\/[^/]+\/config(\/|$)/.test(relN)) return send(res, 404, 'text/plain', 'not found');
   // .history는 화면이 바로 읽는 폴더만 내보낸다(2026-12-22 보안 점검 5번 F16 · F50): 사용량 · 메시지 · 메모 · 변경 이력 등은 권한을 보는 API로만 준다.
   //  충돌 사본(conflicts/kept)에는 계정 · 시트 연결 파일의 사본도 들어갈 수 있다
   if (/^\.history(\/|$)/.test(relN) && !/^\.history\/(teams\/[^/]+\/)?(guides|minutes|prototypes|attach|shots)\//.test(relN)) return send(res, 404, 'text/plain', 'not found');
@@ -79,7 +85,7 @@ function serveStatic(res, rel) {
     //  불러오는 것을 브라우저가 막아 화면이 비었다. 프로토타입은 팀 PC의 Claude가 만든 것만 들어온다
     //  프로토타입도(2026-12-17 보안 점검 F5): 깃으로 다른 PC의 것이 들어온다. 화면에서는 Prototype.html · ProtoView.html이 내용을 읽어 샌드박스 iframe으로 열고
     //  화면 파일을 대신 읽어 준다(protoframe.js) → 파일 주소를 바로 열 때는 스크립트를 막는다
-    const ext = path.extname(f).toLowerCase(), shared = /^(\.history|projects|prototypes)\//.test(relN);
+    const ext = path.extname(f).toLowerCase(), shared = /^(\.history|projects|prototypes|workbench)\//.test(relN);   // workbench: 올린 참고 파일(보안 점검 6번 F1)
     const extra = shared && (ext === '.html' || ext === '.htm' || ext === '.svg') ? { 'Content-Security-Policy': 'sandbox' } : {};
     fs.readFile(f, (e2, buf) => e2 ? send(res, 500, 'text/plain', 'read error') : send(res, 200, TYPES[ext] || (ext === '.htm' ? TYPES['.html'] : 'application/octet-stream'), buf, extra));
   });
@@ -97,6 +103,20 @@ function pluginKeyOk(k) {
   const kb = Buffer.from(k);
   return core.arr((core.readJson(pairFile()) || {}).keys).some((x) => { const b = Buffer.from(String(x && x.key || '')); return b.length === kb.length && crypto.timingSafeEqual(b, kb); });
 }
+const hmac = (key, s) => crypto.createHmac('sha256', String(key)).update(s).digest('hex');
+/* 서명한 요청(2026-12-23 보안 점검 7번 F7): 예전 플러그인은 키를 그대로 보내, Workbench가 꺼진 사이 8765를 잡은 다른 프로그램이 키를 받고 서버인 척 작업을 시킬 수 있었다.
+   새 플러그인은 키 대신 X-WB-Id(키의 해시 앞 16자) · X-WB-Nonce(시각.무작위, 한 번만) · X-WB-Sig(서명)를 보내고, 서버의 답에 맞는 서명이 있을 때만 믿는다.
+   예전 플러그인(X-WB-Key)도 받는다 - Figma에서 플러그인을 다시 켜면 새것이 된다 */
+const NONCE = new Map();
+function pluginSigOk(req, res) {
+  const id = String(req.headers['x-wb-id'] || ''), nonce = String(req.headers['x-wb-nonce'] || ''), sig = String(req.headers['x-wb-sig'] || '');
+  if (!/^[0-9a-f]{16}$/.test(id) || !/^\d{13}\.[0-9a-f]{32}$/.test(nonce) || !/^[0-9a-f]{64}$/.test(sig)) return false;
+  const k = core.arr((core.readJson(pairFile()) || {}).keys).map((x) => String(x && x.key || '')).find((x) => x.length >= 32 && crypto.createHash('sha256').update(x).digest('hex').slice(0, 16) === id);
+  if (!k || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(hmac(k, 'req|' + nonce + '|' + req.method + '|' + req.url)))) return false;
+  const now = Date.now(); for (const [n, t] of NONCE) if (now - t > 300000) NONCE.delete(n);
+  if (Math.abs(now - parseInt(nonce, 10)) > 120000 || NONCE.has(nonce)) return false;
+  NONCE.set(nonce, now); res._sig = { key: k, nonce }; return true;
+}
 function pairGc() { for (const [c, v] of PAIR) if (Date.now() - v.at > 10 * 60000) PAIR.delete(c); }
 
 // 메뉴별 API(읽기 권한 확인) · 쓰기 API(쓰기 권한 확인) — 기존 서버의 $api · $wmap과 같게
@@ -106,6 +126,7 @@ const API_WRITE = { '/api/requests': ['workbench', 'history', 'guide', 'plan'], 
   '/api/shots': ['workbench'], '/api/figma': ['workbench'], '/api/upload': ['guide'], '/api/prototypes': ['proto'], '/api/sheet': ['plan'], '/api/minutes': ['plan'], '/api/worklogs': ['plan'], '/api/transfer': ['workbench'] };
 
 async function handle(req, res) {
+  if (!(await peer.mine(req.socket))) return send(res, 403, 'text/plain; charset=utf-8', '이 PC의 다른 계정에서 온 요청은 받지 않습니다.');
   let u; try { u = new URL(req.url, 'http://localhost'); } catch (e) { return send(res, 400, 'text/plain', 'bad url'); }
   let p; try { p = decodeURIComponent(u.pathname); } catch (e) { p = u.pathname; }
   // 경로 우회 막기(2026-11-13 점검 S1): `\` · 겹친 `/` · 대소문자(윈도우 파일은 대소문자를 가리지 않음)로 `/.History/accounts` · `//.history/config` · `%5C`가
@@ -123,16 +144,18 @@ async function handle(req, res) {
   // Origin 'null' = Figma 플러그인. 그런데 아무 웹 페이지의 샌드박스 iframe도 같은 값을 보낼 수 있어(2026-12-04 점검), 플러그인이 쓰는 API만 받는다.
   //  플러그인(figma_plugin/ui.html)이 부르는 것: projects · setup(읽기), jobs · jobs/wait · shots · transfer · catalog. 그 밖(계정 · 초기화 · 문서 등)은 막고, 정적 파일은 읽을 수 없게(ACAO 없음)
   if (String(req.headers.origin) === 'null') {
-    const PLUGIN_GET = ['/api/projects', '/api/setup', '/api/jobs', '/api/jobs/wait', '/api/transfer', '/api/catalog'], PLUGIN_POST = ['/api/jobs', '/api/shots', '/api/transfer', '/api/catalog'];
+    const PLUGIN_GET = ['/api/plugin/hello', '/api/projects', '/api/setup', '/api/jobs', '/api/jobs/wait', '/api/transfer', '/api/catalog'], PLUGIN_POST = ['/api/jobs', '/api/shots', '/api/transfer', '/api/catalog'];
     if (p.startsWith('/api/')) {
       const ok = p === '/api/plugin/pair' || (req.method === 'OPTIONS' ? PLUGIN_POST.includes(p) || PLUGIN_GET.includes(p) : req.method === 'POST' ? PLUGIN_POST.includes(p) : PLUGIN_GET.includes(p));
       if (!ok) return sendJson(res, 403, { error: '허용되지 않은 요청입니다.' });
       res._acao = 'null';
       // 연결 키가 맞아야 플러그인(F4). 사전 확인(OPTIONS)에는 키가 실리지 않는다
-      if (req.method !== 'OPTIONS' && p !== '/api/plugin/pair' && !pluginKeyOk(req.headers['x-wb-key'])) return sendJson(res, 401, { error: 'Figma 플러그인 연결이 필요합니다.', pair: true });
+      if (req.method !== 'OPTIONS' && p !== '/api/plugin/pair' && !(req.headers['x-wb-sig'] ? pluginSigOk(req, res) : pluginKeyOk(req.headers['x-wb-key']))) return sendJson(res, 401, { error: 'Figma 플러그인 연결이 필요합니다.', pair: true });
     }
   }
   const q = u.searchParams, M = req.method;
+  if (pl === '/pluginpair.html' || pl === '/pages/pluginpair.html') res._noframe = true;
+  if (p === '/api/plugin/hello' && M === 'GET' && res._sig) return sendJson(res, 200, { ok: true });   // 플러그인이 올리기 전에 서버를 확인
   if (M === 'OPTIONS') return send(res, 204, 'text/plain', '');
   // 플러그인 연결(F4): 코드 올리기 · 키 받기는 플러그인(Origin null)만, 허용은 이 서버에서 연 화면(로그인한 사람)만
   if (p === '/api/plugin/pair' && String(req.headers.origin) === 'null') {
@@ -268,6 +291,7 @@ server6.on('error', (e) => {
 server6.on('clientError', (err, sock) => { try { sock.destroy(); } catch (e) {} });
 server6.listen(C.port, '::1');
 server.listen(C.port, '127.0.0.1', () => {
+  peer.start(C.port, (s) => console.log(`  [${core.now().slice(0, 19).replace('T', ' ')}] ${s}`));   // 다른 계정 요청 막기(보안 점검 7번 F3)
   launched();
   console.log(`\n  UX AI TEST Workbench (Node ${process.version}) — http://localhost:${C.port}/`);
   console.log(`  데이터 폴더: ${C.root}${C.readonly ? '  (읽기 전용: 쓰기 · 깃 동기화 · 감시 꺼짐)' : ''}`);

@@ -2,7 +2,7 @@
 // node xlsx2book.js <풀린폴더> <출력폴더> <meta 기준 접두사(예: language-set/)> <books.json 출력>
 const fs = require('fs'), path = require('path');
 const [, , SRC, OUT, PFX, BOOKOUT] = process.argv;
-const rd = (p) => { try { return fs.readFileSync(path.join(SRC, p), 'utf8'); } catch (e) { return ''; } };
+const safe = require('./safe'), rd = (p) => safe.readIn(SRC, p);   // 풀린 폴더 안의 보통 파일만(보안 점검 7번)
 const ent = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, '&');
 const attr = (tag, name) => { const m = new RegExp('\\s' + name + '="([^"]*)"').exec(tag); return m ? ent(m[1]) : null; };
 const colNum = (s) => { let n = 0; for (const ch of s) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };

@@ -390,7 +390,7 @@ body.side-over .sdt#sideFold{color:var(--accent);border-color:var(--accent)}
     var dk = /^\[UX 문서 변경 확인\]/.test(j.text || '') ? '[UX 문서 변경 확인] ' : '';
     post('/api/jobs', { action: 'add', kind: j.kind === 'prototype-sync' ? 'prototype-sync' : 'prototype-edit', fileKey: P.fileKey, proto: P.id, name: j.name || P.name, text: dk + id + ' 이어서 - ' + one, frames: j.frames || [], by: who })
       .then(function(){ return post('/api/jobs', { action: 'update', id: id, status: '확인', note: (j.note || '') + '\n\n(답함 · ' + who + ': ' + one + ')' }); })
-      .then(function(){ delete pDrafts[id]; QP.clear(id); toast(id + ' 답을 보냈습니다. Claude가 이어서 고칩니다.'); load(); }, function(err){ btn.disabled = false; toast('보내지 못했습니다: ' + err.message); });
+      .then(function(){ delete pDrafts[id]; QP.clear(id); toast(id + ' 답을 보냈습니다. Claude가 이어서 고칩니다.'); load(); }, function(err){ btn.disabled = false; toast('보내지 못했습니다: ' + err.message); load(); });
   } });
   document.addEventListener('click', function(e){ QP.onClick(e); });
   document.addEventListener('input', function(e){ var t = e.target.closest && e.target.closest('[data-pdraft]'); if (t) { pDrafts[t.dataset.pdraft] = t.value; QP.fit(t); } QP.onInput(e); });
@@ -402,7 +402,7 @@ body.side-over .sdt#sideFold{color:var(--accent);border-color:var(--accent)}
     var who = store('cux.user') || '';
     (b.dataset.jclose ? post('/api/jobs', { action: 'update', id: id, status: '확인', note: (j.note || '') + '\n\n(답하지 않고 닫음' + (who ? ' · ' + who : '') + ')' })
       : post('/api/jobs', { action: 'add', kind: j.kind, fileKey: P.fileKey, proto: P.id, name: j.name || P.name, text: j.text || '', frames: j.frames || [], by: who }).then(function(){ return post('/api/jobs', { action: 'update', id: id, status: '확인', note: (j.note || '') + '\n\n(다시 요청함)' }); }))
-      .then(function(){ toast(b.dataset.jclose ? id + ' 닫았습니다' : id + ' 다시 요청했습니다'); load(); }, function(err){ b.disabled = false; toast(err.message); });
+      .then(function(){ toast(b.dataset.jclose ? id + ' 닫았습니다' : id + ' 다시 요청했습니다'); load(); }, function(err){ b.disabled = false; toast(err.message); load(); });
   });
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-jstop]'); if (!b) return;
@@ -484,7 +484,7 @@ body.side-over .sdt#sideFold{color:var(--accent);border-color:var(--accent)}
         frames: dsel.map(function(s){ return { nodeId: s.nodeId, name: s.name }; }),
         text: '[UX 문서 변경 확인] 아래 화면의 UX 문서가 바뀌었습니다. 바뀐 내용이 프로토타입 동작 · 글자에 영향이 있으면 고치고, 없으면 고치지 말고 note에 그렇게 적어 주세요.\n' +
           dsel.map(function(s){ return '- ' + s.name + ': ' + (s.docs || []).map(function(d){ return d.docTitle + ' ' + String(d.file || '').split('/').pop() + ' (' + d.rev + ') ' + (d.note || ''); }).join(' / '); }).join('\n') }));
-      Promise.all(reqs).then(function(ds){ toast(ds.map(function(d){ return d.job.id; }).join(' · ') + ' 요청했습니다'); $('chkDlg').close(); load(); }, function(err){ toast('요청하지 못했습니다: ' + err.message); });
+      Promise.all(reqs).then(function(ds){ toast(ds.map(function(d){ return d.job.id; }).join(' · ') + ' 요청했습니다'); $('chkDlg').close(); load(); }, function(err){ toast('요청하지 못했습니다: ' + err.message); load(); });
     } else if (e.target.closest('#ignoreBtn')) {
       var ig = picked(); if (!ig.length) { toast('무시할 항목을 골라 주세요'); return; }
       post('/api/prototypes', { action: 'ignore', id: P.id, items: ig.map(function(s){ return { nodeId: s.nodeId, at: s.at || '', add: !!s.add, gone: !!s.gone, doc: !!s.doc }; }) })

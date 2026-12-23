@@ -234,6 +234,8 @@ function Save-Uploads($jid, $list) {
   foreach ($a in @($list)) {
     $nm = ([string]$a.name -replace '[\\/:*?"<>|\x00-\x1f]', '_').Trim(); if (-not $nm) { $nm = [string]$a.tmp }
     if ($nm.Length -gt 100) { $nm = $nm.Substring($nm.Length - 100) }
+    # 형식은 올릴 때 이름만이 아니라 저장할 이름으로도 본다(보안 점검 6번 F3: 올린 글 파일을 claude.bat로 저장해 실행시킬 수 있었다)
+    if (([IO.Path]::GetExtension($nm).TrimStart('.').ToLower()) -notin $UpExt) { $nm += [IO.Path]::GetExtension([string]$a.tmp) }
     if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force $dir | Out-Null }
     $n++; if (Test-Path (P $dir $nm)) { $nm = '{0}_{1}' -f $n, $nm }
     Move-Item (P $UpTmp ([string]$a.tmp)) (P $dir $nm) -Force
@@ -640,7 +642,8 @@ function Sheet-Check([string]$txt) {
 function Git-Utf8([string[]]$a) {
   try {
     $psi = New-Object System.Diagnostics.ProcessStartInfo; $psi.FileName = 'git'
-    $psi.Arguments = (($a | ForEach-Object { '"' + ($_ -replace '"', '\"') + '"' }) -join ' ')
+    # 윈도우 인자 규칙: 따옴표 앞 · 맨 끝의 \는 두 배로(보안 점검 6번 F6: \"로 인자를 끊고 git 옵션을 끼워 넣을 수 있었다)
+    $psi.Arguments = (($a | ForEach-Object { '"' + (($_ -replace '(\\*)"', '$1$1\"') -replace '(\\+)$', '$1$1') + '"' }) -join ' ')
     $psi.UseShellExecute = $false; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true; $psi.CreateNoWindow = $true
     $psi.StandardOutputEncoding = $Utf8
     $pr = [System.Diagnostics.Process]::Start($psi); $o = $pr.StandardOutput.ReadToEnd(); [void]$pr.StandardError.ReadToEnd(); $pr.WaitForExit(15000) | Out-Null
@@ -726,10 +729,12 @@ function Find-Git {
 }
 # Claude Code 실행 파일: PATH의 claude, 없으면 Claude 데스크톱 앱에 들어 있는 것(앱의 Code 탭이 쓰는 그것)
 #  %LOCALAPPDATA%\Claude-Data\claude_*\claude-code\{버전}\{해시}\claude.exe 중 가장 최근 것
+# 이 작업 폴더 안(올린 파일 · 공유로 받은 파일이 있는 곳)의 프로그램은 Claude Code로 쓰지 않는다(보안 점검 6번 F3)
+function In-Root([string]$p) { try { return [IO.Path]::GetFullPath($p).StartsWith([IO.Path]::GetFullPath($Root).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) } catch { return $true } }
 function Find-ClaudeCode {
   # 시작 안내 7단계에서 직접 넣은 경로(where claude 결과)가 먼저
   $set = [string](Read-Setup).claudePath
-  if ($set -and (Test-Path -LiteralPath $set -PathType Leaf)) { return $set }
+  if ($set -and -not (In-Root $set) -and (Test-Path -LiteralPath $set -PathType Leaf)) { return $set }
   $g = Get-Command claude -ErrorAction SilentlyContinue | Select-Object -First 1
   if ($g) { return $g.Source }
   $d = Join-Path $env:LOCALAPPDATA 'Claude-Data'
@@ -826,18 +831,29 @@ function Get-SetupEnv {
   }
 }
 
-function Send($c, [int]$code, [string]$type, [byte[]]$bytes) {
+function Send($c, [int]$code, [string]$type, [byte[]]$bytes, [string]$csp = '') {
   $c.Response.StatusCode = $code
   $c.Response.ContentType = $type
   # 다른 사이트가 응답을 읽지 못하게 Access-Control-Allow-Origin을 붙이지 않는다(2026-12-22 보안 점검 5번 F13)
   $c.Response.Headers.Add('X-Content-Type-Options', 'nosniff')
   $c.Response.Headers.Add('Cache-Control', 'no-store')
+  # 다른 사이트가 화면을 끼워 넣지 못하게(보안 점검 7번 F1 · F6)
+  if ($type -match '^(text/html|image/svg)') { $csp = $(if ($csp) { "$csp; " } else { '' }) + "frame-ancestors 'self'"; $c.Response.Headers.Add('X-Frame-Options', 'SAMEORIGIN') }
+  if ($csp) { $c.Response.Headers.Add('Content-Security-Policy', $csp) }
   if ($bytes) { $c.Response.OutputStream.Write($bytes, 0, $bytes.Length) }
   $c.Response.Close()
 }
 function SendJson($c, [int]$code, $obj) { Send $c $code 'application/json; charset=utf-8' $Utf8.GetBytes(($obj | ConvertTo-Json -Depth 10)) }
 
 $types = @{ '.html'='text/html; charset=utf-8'; '.png'='image/png'; '.jpg'='image/jpeg'; '.jpeg'='image/jpeg'; '.gif'='image/gif'; '.webp'='image/webp';'.css'='text/css'; '.js'='application/javascript'; '.json'='application/json; charset=utf-8'; '.md'='text/plain; charset=utf-8'; '.csv'='text/plain; charset=utf-8'; '.gs'='text/plain; charset=utf-8' }
+# 이 PC의 다른 계정이 보낸 요청 막기(보안 점검 6번 F4): 127.0.0.1은 이 PC의 모든 계정이 닿는데, 로그인은 PC에 하나이고 머리글(Sec-Fetch-Site)은 보내는 쪽 마음이라
+#  다른 계정이 요청을 넣어 내 Claude에게 일을 시킬 수 있었다 → 연결한 프로그램(포트 → PID)이 이 서버와 같은 계정의 것인지 윈도우에 물어 아니면 받지 않는다
+if (-not $IsMac) {
+  try {
+    Add-Type -TypeDefinition ([IO.File]::ReadAllText((P $Root 'node' 'server' 'uxpeer.cs')))
+  } catch { Write-Host "  다른 계정 요청을 가리는 기능을 준비하지 못해 서버를 켜지 않습니다: $($_.Exception.Message)" -ForegroundColor Red; exit 1 }
+}
+function Peer-Mine($req) { if ($IsMac) { return $true }; $r = $req.RemoteEndPoint; return [UxPeer]::Mine($r.AddressFamily -eq 'InterNetworkV6', $r.Port, $Port) }
 $l = New-Object System.Net.HttpListener
 $l.Prefixes.Add("http://localhost:$Port/")
 # 백그라운드 감시 · wb.js는 127.0.0.1로 부른다: 등록하지 않으면 윈도우가 400(Invalid Hostname)으로 거절해 원래 답변이 저장되지 않았다(2026-12-22)
@@ -974,14 +990,17 @@ while ($l.IsListening) {
   if (-not $c) { continue }
   try {
     $req = $c.Request
+    if (-not (Peer-Mine $req)) { Send $c 403 'text/plain; charset=utf-8' $Utf8.GetBytes('이 PC의 다른 계정에서 온 요청은 받지 않습니다.'); continue }
     $path = [Uri]::UnescapeDataString($req.Url.AbsolutePath)
     # 경로를 한 모양으로 맞춘 뒤 검사한다(//.history/… · \ · 끝의 점 · 짧은 이름으로 아래 막기를 비켜 가지 못하게, 2026-12-22 보안 점검 5번 F34)
     $path = ($path -replace '\\', '/') -replace '/{2,}', '/'; while ($path -match '/\./') { $path = $path -replace '/\./', '/' }
     if ($path -notlike '/api/*' -and ($path -match '[~:\x00]' -or $path -match '[. ](/|$)')) { Send $c 404 'text/plain' $Utf8.GetBytes('not found'); continue }
-    if ($path -match '^/(\.git|\.claude|\.update|\.release|node_modules)(/|$)') { Send $c 404 'text/plain' $Utf8.GetBytes('not found'); continue }
+    if ($path -match '^/(\.git|\.claude|\.update|\.release|node_modules|figma_plugin)(/|$)') { Send $c 404 'text/plain' $Utf8.GetBytes('not found'); continue }
     if ($path -match '^/\.history(/|$)' -and $path -notmatch '^/\.history/(teams/[^/]+/)?(guides|minutes|prototypes|attach|shots)/') { Send $c 404 'text/plain' $Utf8.GetBytes('not found'); continue }
     # Origin 'null'은 아무 웹 페이지의 샌드박스 iframe도 보낼 수 있다. 이 예비 서버에는 플러그인 연결 키가 없으니 받지 않는다(F17 - 플러그인은 Node 서버에서만)
     if ([string]$req.Headers['Origin'] -eq 'null' -and $path -like '/api/*') { SendJson $c 403 @{ error = '예비 서버에서는 Figma 플러그인을 쓸 수 없습니다.' }; continue }
+    # 다른 사이트의 링크 · 그림으로 API를 부르지 못하게(GET은 Origin이 오지 않는다, 보안 점검 6번 F6)
+    if ($path -like '/api/*' -and [string]$req.Headers['Sec-Fetch-Site'] -in 'cross-site', 'same-site') { SendJson $c 403 @{ error = '허용되지 않은 요청입니다(다른 사이트).' }; continue }
     if ($req.HttpMethod -eq 'OPTIONS') { Send $c 204 'text/plain' $null; continue }
     # Figma 플러그인(iframe)은 Origin이 'null'로 온다 → 플러그인 연결 확인용
     if ($req.Headers['Origin'] -eq 'null' -and $path -like '/api/*') { $PluginSeen = Get-Date }
@@ -1182,7 +1201,7 @@ while ($l.IsListening) {
           if ($cp) {
             $full = [IO.Path]::GetFullPath($cp); $okp = $false
             foreach ($rt in $env:USERPROFILE, $env:LOCALAPPDATA, $env:APPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:HOME) { if ($rt -and $full.StartsWith($rt.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { $okp = $true } }
-            if (-not $okp -or [IO.Path]::GetFileName($full) -notmatch '^claude(\.(exe|cmd|bat))?$') { throw "Claude Code 경로로 쓸 수 없는 자리입니다: $cp" }
+            if (-not $okp -or (In-Root $full) -or [IO.Path]::GetFileName($full) -notmatch '^claude(\.(exe|cmd|bat))?$') { throw "Claude Code 경로로 쓸 수 없는 자리입니다: $cp" }
           }
           $s | Add-Member -NotePropertyName claudePath -NotePropertyValue $cp -Force
         }
@@ -1737,7 +1756,7 @@ while ($l.IsListening) {
     if ($path -eq '/api/guides/gitfile' -and $req.HttpMethod -eq 'GET') {
       $h = [string]$req.QueryString['hash']; $fp = ''
       foreach ($kv in ([string]$req.Url.Query).TrimStart('?').Split('&')) { $p2 = $kv.Split('=', 2); if ($p2.Count -eq 2 -and $p2[0] -eq 'path') { $fp = [Uri]::UnescapeDataString($p2[1].Replace('+', ' ')) } }
-      if ($h -notmatch '^[0-9a-f]{7,40}$' -or -not $fp -or $fp -match '\.\.' -or $fp -match '^(accounts|config)/') { throw '잘못된 요청입니다.' }
+      if ($h -notmatch '^[0-9a-f]{7,40}$' -or -not $fp -or $fp -match '\.\.|["\\\x00-\x1f]' -or $fp -match '^(accounts|config)/') { throw '잘못된 요청입니다.' }
       $ref = $(if ([string]$req.QueryString['prev']) { "$h^" } else { $h })
       $t = Git-Utf8 @('-C', $HistDir, 'show', "${ref}:$(Team-Rel $Team)guides/$fp")
       Send $c 200 'text/plain; charset=utf-8' $Utf8.GetBytes([string]$t); continue
@@ -1796,7 +1815,10 @@ while ($l.IsListening) {
           if ([string]$gm.format -eq 'files') {
             $file = ([string]$body.file).Replace('\', '/')
             if (-not $file -or @($gm.files) -notcontains $file) { throw "고칠 파일을 정해 주세요(file: $(@($gm.files) -join ', '))." }
-            $fp = P (P $rd $rev) (($file -replace '\.\./', '_up/').Replace('/', [IO.Path]::DirectorySeparatorChar)); New-Item -ItemType Directory -Force (Split-Path $fp -Parent) | Out-Null   # 문서 폴더 밖 파일(../constitution.md)은 rev 안 _up/으로
+            $rv = P $rd $rev; $fp = P $rv (($file -replace '\.\./', '_up/').Replace('/', [IO.Path]::DirectorySeparatorChar))
+            # 이름은 공유로 받은 meta.json에서 온다: 드라이브 · /로 시작하거나 밖으로 나가는 이름이면 그 자리에 덮어썼다(보안 점검 6번 F7)
+            if ($file -match '^/|[:\x00-\x1f]' -or -not [IO.Path]::GetFullPath($fp).StartsWith([IO.Path]::GetFullPath($rv) + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw '문서 경로가 UX 문서 폴더 밖을 가리켜 저장하지 않았습니다.' }
+            New-Item -ItemType Directory -Force (Split-Path $fp -Parent) | Out-Null   # 문서 폴더 밖 파일(../constitution.md)은 rev 안 _up/으로
             [IO.File]::WriteAllText($fp, $md.Replace("`r`n", "`n"), $Utf8)
           }
           else { [IO.File]::WriteAllText((P $rd ($rev + '.md')), $md.Replace("`r`n", "`n"), $Utf8) }
@@ -1960,7 +1982,9 @@ while ($l.IsListening) {
     if ((Test-Path $f -PathType Leaf) -and ([IO.Path]::GetFullPath($f).StartsWith([IO.Path]::GetFullPath($Root)))) {
       $ext = [IO.Path]::GetExtension($f).ToLower()
       $ct = 'application/octet-stream'; if ($types.ContainsKey($ext)) { $ct = $types[$ext] }
-      Send $c 200 $ct ([IO.File]::ReadAllBytes($f))
+      # 공유 · 올린 HTML은 스크립트를 막고 연다(보안 점검 6번 F1, node/server/main.js와 같게): 그대로 열면 그 안의 스크립트가 로그인한 사람 권한으로 API를 부른다
+      $csp = $(if ($ext -in '.html', '.htm', '.svg', '.xml', '.xhtml' -and $path -match '^/(\.history|projects|prototypes|workbench)/') { 'sandbox' } else { '' })
+      Send $c 200 $ct ([IO.File]::ReadAllBytes($f)) $csp
     } else { Send $c 404 'text/plain' $Utf8.GetBytes('not found') }
   } catch {
     try { SendJson $c 400 @{ error = $_.Exception.Message } } catch {}

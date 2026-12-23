@@ -404,7 +404,7 @@
     var nh = sec('알림', bellData.n.unread, bellData.n.items, 'n', '알림이 없습니다.');
     if (bellData.n.unread) {
       var all = document.createElement('button'); all.type = 'button'; all.textContent = '모두 읽음';
-      all.onclick = function(){ bellRead(bellData.n.items.filter(function(x){ return !x.read; }).map(function(x){ return x.id; })); pop.remove(); };
+      all.onclick = function(){ pop.remove(); bellRead(bellData.n.items.filter(function(x){ return !x.read; }).map(function(x){ return x.id; })); };
       nh.appendChild(all);
     }
     var ft = document.createElement('div'); ft.className = 'pf';   // 2026-12-21: 메시지 · 알림 내역으로
@@ -413,23 +413,30 @@
     document.body.appendChild(pop);
     var r = btn.getBoundingClientRect(); pop.style.top = (r.bottom + 6 + window.scrollY) + 'px'; pop.style.left = Math.max(8, Math.min(r.right - pop.offsetWidth, window.innerWidth - pop.offsetWidth - 8)) + 'px';
   }
-  document.addEventListener('click', function(ev){ var p = document.querySelector('.appnav-pop'); if (p && !p.contains(ev.target) && !(bells && bells.contains(ev.target))) p.remove(); });
+  document.addEventListener('click', function(ev){ var p = document.querySelector('.appnav-pop'); if (p && document.contains(ev.target) && !p.contains(ev.target) && !(bells && bells.contains(ev.target))) p.remove(); });
   document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') { var p = document.querySelector('.appnav-pop'); if (p) p.remove(); } });
   function bellRead(ids){
     if (!ids.length) return;
+    (bellData.n.items || []).forEach(function(x){ if (ids.indexOf(x.id) >= 0 && !x.read) { x.read = true; bellData.n.unread = Math.max(0, (bellData.n.unread || 0) - 1); } }); bellDraw();   // 누른 즉시
     fetch('/api/notices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'read', ids: ids }) }).then(function(){ bellCheck(true); }).catch(function(){});
   }
   function bellDraw(){
     if (!bells) return;
     var bt = bells.querySelector('button'), cnt = bells.querySelector('.cnt'), na = bellData.a.items.filter(function(x){ return !x.sent; }).length, nn = bellData.n.unread, n = na + nn;   // 답 보낸 것은 빼고(2026-12-04)
     cnt.hidden = !n; cnt.textContent = n > 99 ? '99+' : String(n);
+    /* 열어 둔 알림 창도 같이 다시 그린다(2026-12-22: 읽어도 창 안의 숫자 · 새 표시가 그대로였다) */
+    var sg = JSON.stringify([bellData.a.items.map(function(x){ return [x.entry, !!x.sent]; }), (bellData.n.items || []).map(function(x){ return [x.id, !!x.read]; })]), pop = document.querySelector('.appnav-pop');
+    if (pop && bellSig && sg !== bellSig) { var st = [].map.call(pop.querySelectorAll('.ls'), function(l){ return l.scrollTop; }); pop.remove(); bellPanel(bt); [].forEach.call(document.querySelectorAll('.appnav-pop .ls'), function(l, i){ l.scrollTop = st[i] || 0; }); }
+    bellSig = sg;
     bt.title = '알림 · 답할 것 ' + na + '건 · 읽지 않은 알림 ' + nn + '건'; bt.setAttribute('aria-label', n ? '알림 ' + n + '건' : '알림');
   }
+  var bellSig = '', bellAgain = false;
   function bellCheck(force){
+    if (bells && bellBusy && force === true) { bellAgain = true; return; }   // 읽는 중에 바뀐 것은 끝난 뒤 한 번 더(옛 값으로 덮이지 않게)
     if (!bells || bellBusy || (document.hidden && !force)) return; bellBusy = true;
     var j = function(u){ return fetch(u, { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); };
     Promise.all([j('/api/notices'), j('/api/asks')]).then(function(v){
-      if (v[0]) bellData.n = v[0]; if (v[1]) bellData.a = v[1]; bellDraw(); bellBusy = false;
+      if (v[0]) bellData.n = v[0]; if (v[1]) bellData.a = v[1]; bellBusy = false; if (bellAgain) { bellAgain = false; bellCheck(true); return; } bellDraw();
       /* 하루 처음: 읽지 않은 알림이 있으면 한 번 */
       var today = new Date().toISOString().slice(0, 10);
       var daily = bellData.n.unread && window.WB && WB.alert && WB.store && WB.store('wb.bell.day') !== today && !inFrame();
@@ -439,7 +446,7 @@
         var nw = bellData.n.items.filter(function(x){ return !x.read; }).slice(0, 5);
         WB.alert('읽지 않은 알림 ' + bellData.n.unread + '건\n' + nw.map(function(x){ return '- ' + x.title; }).join('\n') + '\n위쪽 메뉴의 종 아이콘(알림)에서 볼 수 있습니다.');
       }
-    }, function(){ bellBusy = false; });
+    }).catch(function(){ bellBusy = false; });
   }
   /* 새 메시지 토스트(2026-12-07): 알림 숫자만 늘어 메시지가 온 줄 몰랐다 → 화면 가운데 「○○님의 메시지가 왔습니다」 2초.
      같은 메시지는 한 번만(localStorage - 열린 탭 여럿 중 먼저 본 탭만), 30분 넘게 지난 것 · 읽은 것은 띄우지 않는다. 누르면 알림 창 */
@@ -473,6 +480,40 @@
     document.addEventListener('visibilitychange', function(){ if (!document.hidden) bellCheck(); });
   }
 
+  /* 열린 개발 요청 수(다른 PC Claude가 남긴 고칠 내용, 2026-11-30). 2026-12-22: 화면을 열 때 한 번만 읽어 처리해도 숫자가 남았다 → 저장 뒤 바로 · 1분마다 */
+  var devEl = null, devSeq = 0;
+  function devCount(){
+    if (!devEl) return; var q = ++devSeq;
+    fetch('/api/devreq', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if (!d || q !== devSeq) return;
+      var n = devEl.querySelector('.appnav-n');
+      if (!d.open) { if (n) { n.remove(); fitNav(); } return; }
+      if (!n) { n = document.createElement('span'); n.className = 'appnav-n'; devEl.appendChild(n); }
+      n.textContent = d.open; n.title = '처리 전 개발 요청 ' + d.open + '건'; fitNav();   // 화면 이름 「처리 전」과 같게(2026-12-04)
+    }).catch(function(){});
+  }
+  /* 팀 이름을 바꾸면 위쪽 팀 고르기의 이름도(계정 관리) */
+  function teamNames(){
+    var sel = nav.querySelector('.appnav-team select, select.appnav-team'); if (!sel) return;
+    fetch('/api/me', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(m){
+      ((m && m.teams) || []).forEach(function(t){ [].forEach.call(sel.options, function(o){ if (o.value === t.id && o.textContent !== t.name) { o.textContent = t.name; fitNav(); } }); });
+    }).catch(function(){});
+  }
+  /* ── 저장하면 메뉴 숫자를 바로(2026-12-22) ── 어느 화면에서든 저장(POST)이 성공하면 그것에 걸린 메뉴 표시(알림 종 · 개발 요청 수 · 시작 안내 「!」 · 팀 이름)를 다시 읽고,
+     화면이 따로 쓸 수 있게 'wb:saved' {path}를 알린다. 예전에는 저장한 화면이 메뉴를 부르지 않으면 다음 확인(1분)이나 새로고침까지 옛 숫자였다 */
+  var SAVED = [[/^\/api\/(notices|requests|history|answers|worklogs)$/, function(){ bellCheck(true); }], [/^\/api\/devreq$/, devCount], [/^\/api\/(setup|figma)(\/|$)/, function(){ setupWarn(); }], [/^\/api\/accounts$/, teamNames]];
+  var fetch0 = window.fetch;
+  window.fetch = function(u, o){
+    var p = fetch0.apply(window, arguments);
+    try {
+      if (String((o && o.method) || (u && u.method) || 'GET').toUpperCase() === 'POST') {
+        var l = new URL(typeof u === 'string' ? u : (u && u.url) || String(u), location.href), hit = l.origin === location.origin ? SAVED.filter(function(x){ return x[0].test(l.pathname); }) : [];
+        if (hit.length) p.then(function(r){ if (!r.ok) return; setTimeout(function(){ hit.forEach(function(x){ x[1](); }); document.dispatchEvent(new CustomEvent('wb:saved', { detail: { path: l.pathname } })); }, 0); }, function(){});
+      }
+    } catch (e) {}
+    return p;
+  };
+
   fetch('/api/me', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(m){
     storageWarn();   // 모든 작업자(2026-11-18)
     /* 감시 상태: 개발 PC(workbench/dev.flag)만 - 다른 PC에는 메뉴가 없고 서버도 막는다(2026-11-19) */
@@ -480,12 +521,7 @@
       var ag = document.createElement('a'); ag.href = 'Agents.html'; ag.textContent = '감시 상태';
       if (/Agents\.html$/.test(location.pathname)) ag.setAttribute('aria-current', 'page');
       nav.insertBefore(ag, nav.querySelector('.appnav-sp'));
-      /* 열린 개발 요청 수(다른 PC Claude가 남긴 고칠 내용, 2026-11-30) */
-      fetch('/api/devreq', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-        if (!d || !d.open) return;
-        var n = document.createElement('span'); n.className = 'appnav-n'; n.textContent = d.open; n.title = '처리 전 개발 요청 ' + d.open + '건';   // 화면 이름 「처리 전」과 같게(2026-12-04)
-        ag.appendChild(n); fitNav();
-      }).catch(function(){});
+      devEl = ag; devCount(); setInterval(function(){ if (!document.hidden) devCount(); }, 60000);
     }
     if (!m || !m.required) {
       var rt = nav.querySelector('.appnav-right');

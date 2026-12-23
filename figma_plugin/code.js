@@ -745,8 +745,11 @@ async function xferPastePlace(job, ids, record) {
   // 예전에 옮긴 화면: 받는 쪽 기록의 노드가 이 작업 페이지에 아직 있으면 그 자리에서 바꿔 끼운다
   const onPage = (n) => { for (let p = n; p; p = p.parent) if (p.type === 'PAGE') return p.id === page.id; return false; };
   const recOf = {}; (record || []).forEach(r => { if (r && r.from && r.from.key === (job.from || {}).key && r.to && r.to.node) recOf[r.from.node] = r.to.node; });
-  const olds = {};
-  for (const x of pair) { const k = recOf[x.f.from]; if (!k) continue; const o = await figma.getNodeByIdAsync(k); if (o && !o.removed && onPage(o) && !used.has(o.id)) olds[x.f.from] = o; }
+  const olds = {}, kept = [], mark = f => (job.from || {}).key + '|' + f.from;
+  /* 지울 노드가 정말 예전에 옮긴 그 화면인지 본다(2026-12-23 보안 점검 7번 F12): 기록은 깃으로 다른 PC에서도 와, 엉뚱한 화면 · 섹션 번호가 적혀 있으면 그것을 지웠다.
+     옮길 때 노드에 남긴 표시(wbXfer)가 같으면 맞고, 표시가 없는 예전 것은 종류 · 이름이 모두 같을 때만. 아니면 지우지 않고 새 화면으로 놓는다 */
+  const same = (o, x) => { let m = ''; try { m = o.getPluginData('wbXfer'); } catch (e) {} return m ? m === mark(x.f) : o.type !== 'SECTION' && o.type === x.n.type && (o.name === x.n.name || o.name === x.f.name); };
+  for (const x of pair) { const k = recOf[x.f.from]; if (!k) continue; const o = await figma.getNodeByIdAsync(k); if (o && !o.removed && onPage(o) && !used.has(o.id)) { if (same(o, x)) olds[x.f.from] = o; else kept.push(o.name); } }
   // 새 화면: 붙은 모양(서로의 배치)을 그대로 두고 통째로 기존 내용 아래(400px 띄움)로
   const pastedSet = new Set(pasted.map(p => p.id));
   let minX = Infinity, maxY = -Infinity, has = false;
@@ -759,9 +762,10 @@ async function xferPastePlace(job, ids, record) {
     const old = olds[x.f.from];
     if (old) { const host = old.parent, at = old.x, bt = old.y; host.insertChild(host.children.indexOf(old), x.n); x.n.x = at; x.n.y = bt; old.remove(); }
     else { x.n.x += dx; x.n.y += dy; }
+    try { x.n.setPluginData('wbXfer', mark(x.f)); } catch (e) {}
     made.push({ from: x.f.from, to: x.n.id, name: x.n.name, hash: x.f.hash, replaced: !!old });
   }
   figma.currentPage.selection = made.map(m => pasted.find(p => p.id === m.to)).filter(Boolean);
   try { figma.viewport.scrollAndZoomIntoView(figma.currentPage.selection); } catch (e) {}
-  return { made, extra: pasted.length - pair.length };
+  return { made, kept, extra: pasted.length - pair.length };
 }

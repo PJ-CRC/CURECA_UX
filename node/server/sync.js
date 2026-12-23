@@ -73,6 +73,41 @@ function git(args, o) {
 }
 // 마지막 줄(git의 hint: 안내 줄은 빼고 - 2026-12-22, 「hint: See the 'Note about fast-forwards'…」만 보여 원인을 알 수 없었다)
 const last = (s) => { const a = String(s || '').split('\n').map((x) => x.trim()).filter(Boolean), l = a.filter((x) => !/^hint:/i.test(x)); return l.length ? l[l.length - 1] : a.length ? a[a.length - 1] : ''; };
+/* 실패 까닭을 우리말로(2026-12-23): 영어 git 글만 보여 로그인 문제로 읽혔다. 로그인 안내는 로그인 문제일 때만. 원래 글은 뒤에 (git: …)로 남긴다
+   history_sync.ps1 Why · history_sync.sh why와 같은 글 */
+function why(stage, out) {
+  const s = String(out || ''), l = last(s);
+  const m = /Authentication failed|could not read Username|terminal prompts disabled|Invalid username|\b401\b/i.test(s) ? '깃허브 로그인이 필요합니다. 시작 안내 6단계의 [깃허브 연결]을 누르세요.'
+    : /repository not found|\b403\b|access denied|not have permission/i.test(s) ? '저장소를 쓸 권한이 없습니다. 저장소 관리자에게 깃허브 아이디를 알려 초대를 받으세요.'
+    : /could not resolve host|failed to connect|timed out|connection (was )?(reset|closed|refused)|unable to access|network|early EOF|hung up/i.test(s) ? '인터넷이나 깃허브에 연결하지 못했습니다. 연결되면 저절로 다시 합니다.'
+    : /no space left|disk full|not enough space/i.test(s) ? '이 PC의 저장 공간이 부족합니다. 공간을 비우면 저절로 다시 합니다.'
+    : /permission denied|unable to create|unable to unlink|being used by another/i.test(s) ? '이 PC의 다른 프로그램이 파일을 쓰고 있습니다. 잠시 뒤 저절로 다시 합니다.'
+    : /corrupt|bad object|invalid sha1|bad ?ref|unable to update|loose object|packfile|unable to read|missing (blob|tree|commit)/i.test(s) ? '이 PC의 이력 공유 파일이 깨졌습니다(로그인 문제가 아닙니다). 계속되면 담당자에게 알려 주세요.' : '';
+  return `${stage} 못했습니다. ${m}`.trim() + (l ? ` (git: ${l})` : '');
+}
+/* 깨진 위치 파일 되살리기(2026-12-23): PC가 갑자기 꺼지면(블루스크린 · 정전) git이 막 쓴 작은 파일이 0으로만 채워져 남는다. 그대로면 받기가 계속 실패했다.
+   - 원격 위치(refs/remotes): 옮겨 두면 다음 받기가 다시 만든다
+   - 이 PC 위치(refs/heads): 기록(logs)의 마지막 정상 커밋으로 되돌린다. 못 찾으면 멈춘다 - 「처음 받는 PC」로 보고 원격 것으로 덮으면 아직 못 올린 변경이 사라진다
+   - index: 옮겨 두면 git add가 다시 만든다
+   깨진 파일은 .git/broken/에 남긴다 */
+async function heal() {
+  const g = path.join(H(), '.git'), bin = (f) => { try { return fs.readFileSync(f, 'latin1'); } catch (e) { return null; } };
+  const okRef = (s) => /^(?:[0-9a-f]{40}|[0-9a-f]{64}|ref: \S+)$/.test(s.trim());
+  const aside = (f) => { const d = path.join(g, 'broken'); fs.mkdirSync(d, { recursive: true }); fs.renameSync(f, path.join(d, stamp() + '_' + path.relative(g, f).replace(/[\\/]/g, '-'))); };
+  const walk = (d) => { let o = []; try { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) o = o.concat(walk(f)); else if (e.isFile() && !/\.lock$/.test(e.name)) o.push(f); } } catch (e) {} return o; };
+  for (const f of walk(path.join(g, 'refs', 'remotes'))) { const s = bin(f); if (s != null && !okRef(s)) { aside(f); log('깃 동기화: 깨진 위치 파일을 치웠습니다(다시 받습니다): ' + path.relative(g, f)); } }
+  const hf = path.join(g, 'refs', 'heads', 'history'), hs = bin(hf);
+  if (hs != null && !okRef(hs)) {
+    let sha = '';
+    for (const l of (bin(path.join(g, 'logs', 'refs', 'heads', 'history')) || '').split('\n').reverse()) {
+      const m = /^[0-9a-f]{40,64} ([0-9a-f]{40,64}) /.exec(l); if (m && !/^0+$/.test(m[1]) && !(await git(['cat-file', '-e', m[1] + '^{tree}'])).code) { sha = m[1]; break; }
+    }
+    if (!sha) done(false, '이 PC의 이력 공유 파일이 깨졌습니다(로그인 문제가 아닙니다). 아직 못 올린 변경을 지키려고 멈췄습니다. 담당자에게 알려 주세요.', true);
+    aside(hf); fs.writeFileSync(hf, sha + '\n'); log('깃 동기화: 깨진 이력 위치를 마지막 정상 기록으로 되돌렸습니다: ' + sha.slice(0, 10));
+  }
+  const ix = path.join(g, 'index'); let b = null; try { const fd = fs.openSync(ix, 'r'); b = Buffer.alloc(4); fs.readSync(fd, b, 0, 4, 0); fs.closeSync(fd); } catch (e) { b = null; }
+  if (b && b.toString('latin1') !== 'DIRC') { aside(ix); log('깃 동기화: 깨진 index를 치웠습니다(다시 만듭니다).'); }
+}
 function hasGit() {
   if (C.isMac) { try { if (String(spawnSync('/usr/bin/xcode-select', ['-p'], { encoding: 'utf8' }).stdout || '').trim()) return true; } catch (e) {} try { return spawnSync('which', ['brew']).status === 0; } catch (e) { return false; } }
   const bin = gitBin(); if (!bin) return false;
@@ -126,14 +161,14 @@ function stamp() { return core.now().slice(0, 19).replace(/[-:]/g, '').replace('
 //  merge는 받은 쪽이 바꾼 파일만 건드리고, 이 PC에서 고치는 중인 파일과 겹치면 아무것도 바꾸지 않고 멈춘다 → 다음 차례에 그 파일을 먼저 커밋하고 다시 받는다.
 //  충돌(두 PC가 같은 파일의 줄을 고침)은 파일 통째로 나중에 저장한 쪽 것, 진 쪽 파일은 conflicts/kept에
 async function pullMerge(id) {
-  let r = await git(['fetch', '-q', 'origin', 'refs/heads/history']); if (r.code) done(false, '받기(fetch) 실패: ' + last(r.out));
+  let r = await git(['fetch', '-q', 'origin', 'refs/heads/history']); if (r.code) done(false, why('받지', r.out));
   const lt = parseInt((await git(['log', '-1', '--format=%ct', 'HEAD'])).out, 10) || 0, rt = parseInt((await git(['log', '-1', '--format=%ct', 'FETCH_HEAD'])).out, 10) || 0;
   const mine = lt >= rt, win = mine ? 2 : 3, lose = 5 - win, whoWin = mine ? '이 PC' : '다른 PC';   // merge에서 2 = 이 PC, 3 = 받은 쪽
   r = await git(id.concat(['-c', 'merge.renames=false', 'merge', '-q', '-X', 'no-renames', '-m', `history: 받아 합침 ${C.pcName} ${core.now().slice(0, 16).replace('T', ' ')}`, 'FETCH_HEAD']));
   if (!r.code) return;   // 앞으로 감기 · 줄이 부딪치지 않은 합침
   if (/would be overwritten|commit your changes or stash|untracked working tree files/i.test(r.out)) done(false, '이 PC에서 고치는 중인 파일과 겹쳐 다음 차례에 받습니다');   // 아무것도 바뀌지 않음
   const files = (await git(['-c', 'core.quotePath=false', 'diff', '--name-only', '--diff-filter=U'])).out.split('\n').map((x) => x.trim()).filter(Boolean);
-  if (!files.length) { await git(['merge', '--abort']); done(false, '받기(합치기) 실패: ' + last(r.out)); }
+  if (!files.length) { await git(['merge', '--abort']); done(false, why('받은 것을 합치지', r.out)); }
   const tag = stamp() + '_' + slug(), lines = [], human = [], views = [];
   for (const f of files) {
     let kept = '';
@@ -153,7 +188,7 @@ async function pullMerge(id) {
     const hm = HUMAN.exec(f); if (hm) human.push({ f, team: hm[1] || 'cureca', area: hm[2], rest: hm[3], how, kept: kept ? `conflicts/kept/${tag}/${f}` : '' });
   }
   r = await git(id.concat(['commit', '-q', '-m', `history: 충돌 맞춤 ${C.pcName} ${core.now().slice(0, 16).replace('T', ' ')}`]));
-  if (r.code) { await git(['merge', '--abort']); done(false, '받기(pull) 실패 · 충돌: ' + last(r.out)); }
+  if (r.code) { await git(['merge', '--abort']); done(false, why('받은 것을 합치지', r.out)); }
   if (lines.length) {
     try {
       const lf = path.join(H(), 'conflicts', slug() + '.log'); fs.mkdirSync(path.dirname(lf), { recursive: true });
@@ -196,6 +231,7 @@ async function syncOnce() {
   //  그대로 두면 아래 add -A · commit이 충돌 표시(<<<<<<<)가 든 파일을 올려 모든 PC의 teams.json · 계정 파일이 깨질 수 있었다
   // git 자체 잠금(index.lock)이 10분 넘게 남았으면 끊긴 git이 남긴 것 - 지운다(그대로면 add가 조용히 실패하고 계속 「실패」였다)
   try { const il = path.join(H(), '.git', 'index.lock'); if (Date.now() - fs.statSync(il).mtimeMs > 10 * 60000) { fs.rmSync(il, { force: true }); log('깃 동기화: 오래 남은 index.lock을 지웠습니다.'); } } catch (e) {}
+  await heal();
   if (core.exists(path.join(H(), '.git', 'MERGE_HEAD'))) {
     const a = await git(['merge', '--abort']); if (a.code) await git(['reset', '-q', '--merge']);
     log('깃 동기화: 끝나지 않은 합치기를 되돌렸습니다(다시 받아 합칩니다).');
@@ -206,18 +242,18 @@ async function syncOnce() {
   if (remote !== 0 && remote !== 2) {
     if (/not found|403|denied/i.test(ls.out)) done(false, '저장소에 접근할 수 없습니다. 저장소 관리자에게 깃허브 아이디를 알려 초대를 받고, 메일 · 깃허브 알림에서 수락한 뒤 [깃허브 연결]을 다시 누르세요.', true);
     if (/Authentication|could not read Username|terminal prompts disabled/i.test(ls.out)) done(false, '깃허브 로그인이 필요합니다. 시작 안내 6단계의 [깃허브 연결]을 누르세요.', true);
-    done(false, '깃 서버에 연결하지 못했습니다. ' + last(ls.out));
+    done(false, why('깃 서버에 연결하지', ls.out));
   }
   let hasHead = (await git(['rev-parse', '-q', '--verify', 'HEAD'])).code === 0;
   if (remote === 0) {
-    const f = await git(['fetch', '-q', 'origin', 'refs/heads/history']); if (f.code) done(false, '받기(fetch) 실패: ' + last(f.out));
-    if (!hasHead) { const c = await git(['checkout', '-q', '-f', '-B', 'history', 'FETCH_HEAD']); if (c.code) done(false, '받기 실패: ' + last(c.out)); hasHead = true; }
+    const f = await git(['fetch', '-q', 'origin', 'refs/heads/history']); if (f.code) done(false, why('받지', f.out));
+    if (!hasHead) { const c = await git(['checkout', '-q', '-f', '-B', 'history', 'FETCH_HEAD']); if (c.code) done(false, why('받지', c.out)); hasHead = true; }
   }
   const id = await who();
   // 이 PC의 새 이력 커밋
   await git(['add', '-A', '.']);
   if ((await git(['diff', '--cached', '--quiet'])).code) {
-    const c = await git(id.concat(['commit', '-q', '-m', `history: ${C.pcName} ${core.now().slice(0, 16).replace('T', ' ')}`])); if (c.code && (await git(['diff', '--cached', '--quiet'])).code) done(false, '커밋 실패: ' + last(c.out));   // 그 사이 [깃허브 연결]이 먼저 커밋했으면(nothing to commit) 실패가 아니다(2026-12-22)
+    const c = await git(id.concat(['commit', '-q', '-m', `history: ${C.pcName} ${core.now().slice(0, 16).replace('T', ' ')}`])); if (c.code && (await git(['diff', '--cached', '--quiet'])).code) done(false, why('이 PC의 변경을 묶지', c.out));   // 그 사이 [깃허브 연결]이 먼저 커밋했으면(nothing to commit) 실패가 아니다(2026-12-22)
     hasHead = true;
   }
   if (!hasHead) done(true, '깃허브에 연결했습니다. 아직 공유된 이력이 없습니다.');
@@ -232,7 +268,7 @@ async function syncOnce() {
       if (tr < 6) { remote = 0; await new Promise((r) => setTimeout(r, 1000 + Math.floor(Math.random() * 2000))); continue; }
       done(false, '다른 PC가 먼저 올려 다시 받아 올리는 중입니다.', false, true);
     }
-    done(false, '올리기(push) 실패: ' + last(ps.out));
+    done(false, why('올리지', ps.out));
   }
   done(true, '깃과 맞췄습니다.');
 }

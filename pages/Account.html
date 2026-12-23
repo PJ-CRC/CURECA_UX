@@ -331,6 +331,7 @@ label.chk input{height:auto;width:15px;margin:0;accent-color:var(--accent)}
   document.querySelector('.seg').addEventListener('click', function(e){ var b = e.target.closest('[data-nf]'); if (!b) return; ntF = b.dataset.nf; ntPage = 1; renderNt(); });
   $('ntAll').addEventListener('click', function(){ ntRead(NT.filter(function(x){ return !x.read; }).map(function(x){ return x.id; })); });
   $('ntReload').addEventListener('click', loadNt);
+  document.addEventListener('wb:saved', function(e){ if (e.detail.path === '/api/notices' && $('ntList').offsetParent) loadNt(); });   // 위쪽 알림 창에서 읽어도 이 목록에 바로(2026-12-22)
   $('pwForm').addEventListener('submit', function(e){
     e.preventDefault(); var msg = $('pwMsg'); msg.className = 'msg bad';
     if ($('nw').value !== $('nw2').value) { msg.textContent = '새 비밀번호가 서로 다릅니다.'; return; }

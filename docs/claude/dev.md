@@ -45,6 +45,13 @@
     - 변경 이력에서 되살린 요청(`restored`)은 다른 PC의 답만으로 시작하지 않고 「보류」로 둔다 - 이 PC에서 [다시 진행]을 눌러야 한다.
     - 작업 내역 초기화 신호는 앞날 시각이면 따르지 않고, 비우기 전에 요청 · 작업 목록 · 첨부 원본을 `workbench/.reset_backup/{시각}/`에 남긴다(최근 3번). `POST /api/reset`은 화면에서만.
     - 실행 스크립트는 서버에 이번 실행만의 값(`UXAI_LAUNCH`)을 넘기고, 서버가 포트를 잡은 뒤 PC별 폴더 `server_ready.txt`에 적은 값이 같을 때만 브라우저를 연다. 예비 서버(ps1 · pl)는 Figma 플러그인(Origin `null`)을 받지 않는다.
+    - **서버는 같은 계정의 프로그램이 보낸 요청만 받는다**(2026-12-23 보안 점검 6번 F4 · F5, 7번 F3): 연결한 쪽 포트로 프로그램을 찾아 이 서버와 같은 계정인지 본다(윈도우 `node/server/uxpeer.cs` - Node는 `peer.js`가 도우미 `peer.ps1`로, 맥은 lsof). Node · 맥은 켤 때 자기 연결로 시험해 판정이 되지 않으면 끄고 기록에 남긴다(`다른 계정 요청 막기: …`). 머리글(Sec-Fetch-Site)만으로 사람 · Claude를 믿지 않는다. 예비 서버는 다른 사이트에서 온 API GET도 거절한다. 계정 · 팀 바꾸기는 화면이 아닌 호출도 이 PC에 최고관리자가 로그인해 있어야 한다.
+    - **플러그인과 서버는 서로 서명으로 확인한다**(2026-12-23 보안 점검 7번 F7): 플러그인은 연결 키를 보내지 않고 `X-WB-Id` · `X-WB-Nonce` · `X-WB-Sig`(HMAC)를 보내고, 답의 `X-WB-Sig`가 맞을 때만 쓴다(`ui.html` `signed`, `main.js` `pluginSigOk` · `send`). 플러그인이 부르는 API를 더할 때 `fetch`만 쓰면 저절로 붙는다. 예전 플러그인(`X-WB-Key`)도 받으니, Figma에서 플러그인을 다시 켜야 새것이 된다.
+    - 엑셀 도구(`node/sheetbook`)는 받은 xlsx · meta.json의 경로를 `safe.js`로 확인하고 쓴다. 시트 서식 · 열 너비 · 글꼴은 UX_Guide `styClean`이 정해진 모양만 남긴다. 복사 옮기기에서 예전 화면을 지우는 것은 노드 표시(`wbXfer`)나 종류 · 이름이 맞을 때만.
+    - 올린 파일은 저장할 이름의 형식도 본다(`UP_EXT`), Claude Code 경로는 이 작업 폴더 안이면 안 된다. 공유 · 올린 HTML · SVG(`.history` · `projects` · `prototypes` · `workbench`)는 늘 `Content-Security-Policy: sandbox`로 내보낸다(세 서버 같게). HTML은 모두 `frame-ancestors 'self'`(다른 사이트가 끼워 넣지 못함, `PluginPair.html`은 `none`), `figma_plugin/`은 웹으로 내보내지 않는다.
+    - 윈도우 PowerShell에서 프로그램에 인자를 글로 넘길 때는 따옴표 앞 · 맨 끝의 `\`를 두 배로 한다(`Git-Utf8`). `meta.json`의 파일 이름은 공유로 온 값이라, 합친 경로가 그 폴더 안인지 보고 쓴다.
+    - **갑자기 꺼진 PC의 이력 공유(2026-12-23)**: 블루스크린 · 정전이면 git이 막 쓴 파일이 0으로만 채워져 남는다. 동기화 전에 `heal`(`sync.js`, 스크립트는 `Heal-Repo` · `heal_repo`)이 되살린다 - 원격 위치는 치우고 다시 받기, 이 PC 위치는 기록의 마지막 정상 커밋으로, index는 다시 만들기. 깨진 파일은 `.history/.git/broken/`. 이 PC 위치를 못 찾으면 멈춘다(「처음 받는 PC」로 보고 원격 것으로 덮으면 못 올린 변경이 사라진다).
+    - 실패 글은 `why`(스크립트는 `Why` · `why`, 세 곳이 같은 글)로 만든다: 우리말 까닭 + `(git: 원래 글)`. 로그인 안내는 로그인 문제일 때만 보인다.
     - 시험용 서버는 `WB_NO_SHORTCUT=1`로 띄운다(바탕 화면 바로가기를 시험용 폴더로 바꾸지 않게).
   - 권한 표(`API_WRITE`)에 없는 쓰기도 안에서 확인한다: 작업 기록 추가(`/api/history` add, history · workbench 쓰기), 작업 집기(`take`) · 감시 순서 고르기(`/api/agent/hold`) · 서버 끄기(`/api/shutdown`)는 쓰기 권한이 하나라도 있어야, 이미 정한 작업 링크 바꾸기(`/api/setup` figmaUrl)는 workbench 쓰기. 계정 저장은 연 때의 `updatedAt`(`base`)이 다르면 거절.
   - 팀 안전장치: `?team=` 없이 `jobId`를 담은 문서 저장(`/api/guides save`)은 그 작업의 팀 문서로, 이미 있는 회의록 id의 저장 · 지우기는 그 회의록이 있는 팀으로 서버가 맞춘다.

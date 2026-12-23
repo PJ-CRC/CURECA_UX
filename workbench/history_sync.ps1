@@ -71,7 +71,7 @@ function Last($s) { $a = @($s -split "`n" | Where-Object { $_.Trim() }); $l = @(
 function Resolve-Conflict {
   G -C $H rebase --abort | Out-Null
   $o = G -C $H fetch -q origin refs/heads/history
-  if ($code) { Done $false ('받기(fetch) 실패: ' + (Last $o)) }
+  if ($code) { Done $false (Why '받지' $o) }
   $lt = 0; $rt = 0
   try { $lt = [long](G -C $H log -1 --format=%ct HEAD); $rt = [long](G -C $H log -1 --format=%ct FETCH_HEAD) } catch { }
   $mine = ($lt -ge $rt)   # merge에서 ours(2) = 이 PC, theirs(3) = 받은 쪽
@@ -79,7 +79,7 @@ function Resolve-Conflict {
   $o = G @args3
   if (-not $code) { return }   # 줄이 부딪치지 않았으면(rebase만 실패) 그대로 합쳐짐
   $files = @((G -c core.quotePath=false -C $H diff --name-only --diff-filter=U) -split "`n" | Where-Object { $_.Trim() })
-  if (-not $files.Count) { G -C $H merge --abort | Out-Null; Done $false ('받기(합치기) 실패: ' + (Last $o)) }
+  if (-not $files.Count) { G -C $H merge --abort | Out-Null; Done $false (Why '받은 것을 합치지' $o) }
   $stamp = (Get-Date).ToString('yyyyMMdd-HHmmss'); $slug = ([Environment]::MachineName.ToLower() -replace '[^a-z0-9-]', '-')
   $win = if ($mine) { 2 } else { 3 }; $lose = 5 - $win
   $winWho = if ($mine) { '이 PC' } else { '다른 PC' }
@@ -101,12 +101,46 @@ function Resolve-Conflict {
   }
   $args4 = $id + @('-C', $H, 'commit', '-q', '--no-edit')
   $o = G @args4
-  if ($code) { G -C $H merge --abort | Out-Null; Done $false ('받기(pull) 실패 · 충돌: ' + (Last $o)) }
+  if ($code) { G -C $H merge --abort | Out-Null; Done $false (Why '받은 것을 합치지' $o) }
   try {
     $cd = Join-Path $H 'conflicts'; if (-not (Test-Path $cd)) { New-Item -ItemType Directory -Force $cd | Out-Null }
     [IO.File]::AppendAllText((Join-Path $cd ($slug + '.log')), ("[$(Now)] 충돌 → 나중에 저장한 $winWho 내용으로 맞춤(파일 " + $files.Count + "개)`r`n" + ($lines -join "`r`n") + "`r`n"), $Utf8)
     [IO.File]::WriteAllText($NowFile, (Now))   # 기록 · 진 쪽 파일을 바로 올리게
   } catch { }
+}
+
+# 실패 까닭을 우리말로(2026-12-23, node/server/sync.js why와 같은 글): 로그인 안내는 로그인 문제일 때만, 원래 git 글은 뒤에 (git: …)
+function Why([string]$stage, $out) {
+  $s = [string]$out; $l = Last $s
+  $m = $(if ($s -match 'Authentication failed|could not read Username|terminal prompts disabled|Invalid username|\b401\b') { '깃허브 로그인이 필요합니다. 시작 안내 6단계의 [깃허브 연결]을 누르세요.' }
+    elseif ($s -match 'repository not found|\b403\b|access denied|not have permission') { '저장소를 쓸 권한이 없습니다. 저장소 관리자에게 깃허브 아이디를 알려 초대를 받으세요.' }
+    elseif ($s -match 'could not resolve host|failed to connect|timed out|connection (was )?(reset|closed|refused)|unable to access|network|early EOF|hung up') { '인터넷이나 깃허브에 연결하지 못했습니다. 연결되면 저절로 다시 합니다.' }
+    elseif ($s -match 'no space left|disk full|not enough space') { '이 PC의 저장 공간이 부족합니다. 공간을 비우면 저절로 다시 합니다.' }
+    elseif ($s -match 'permission denied|unable to create|unable to unlink|being used by another') { '이 PC의 다른 프로그램이 파일을 쓰고 있습니다. 잠시 뒤 저절로 다시 합니다.' }
+    elseif ($s -match 'corrupt|bad object|invalid sha1|bad ?ref|unable to update|loose object|packfile|unable to read|missing (blob|tree|commit)') { '이 PC의 이력 공유 파일이 깨졌습니다(로그인 문제가 아닙니다). 계속되면 담당자에게 알려 주세요.' } else { '' })
+  return ("$stage 못했습니다. $m").Trim() + $(if ($l) { " (git: $l)" } else { '' })
+}
+# 깨진 위치 파일 되살리기(2026-12-23, sync.js heal과 같게): PC가 갑자기 꺼지면 git이 막 쓴 파일이 0으로만 채워져 받기가 계속 실패했다
+#  원격 위치는 치우면 다시 받는다. 이 PC 위치는 기록의 마지막 정상 커밋으로(못 찾으면 멈춤 - 원격 것으로 덮으면 못 올린 변경이 사라진다)
+function Heal-Repo {
+  $g = Join-Path $H '.git'; if (-not (Test-Path $g -PathType Container)) { return }
+  $txt = { param($f) try { [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($f)) } catch { $null } }
+  $ok = { param($s) $s.Trim() -cmatch '^([0-9a-f]{40}|[0-9a-f]{64}|ref: \S+)$' }
+  $aside = { param($f) $d = Join-Path $g 'broken'; New-Item -ItemType Directory -Force $d | Out-Null; Move-Item -LiteralPath $f (Join-Path $d ((Get-Date).ToString('yyyyMMdd-HHmmss') + '_' + ($f.Substring($g.Length + 1) -replace '[\\/]', '-'))) -Force }
+  $rr = Join-Path $g 'refs\remotes'
+  if (Test-Path $rr) { foreach ($f in Get-ChildItem $rr -Recurse -File -Force | Where-Object { $_.Extension -ne '.lock' }) { $s = & $txt $f.FullName; if ($null -ne $s -and -not (& $ok $s)) { & $aside $f.FullName } } }
+  $hf = Join-Path $g 'refs\heads\history'
+  if (Test-Path $hf) {
+    $s = & $txt $hf
+    if ($null -ne $s -and -not (& $ok $s)) {
+      $sha = ''; $lg = [string](& $txt (Join-Path $g 'logs\refs\heads\history')); $a = $lg.Split([char]10); [array]::Reverse($a)
+      foreach ($x in $a) { if ($x -cmatch '^[0-9a-f]{40,64} ([0-9a-f]{40,64}) ') { $c1 = $Matches[1]; if ($c1 -notmatch '^0+$') { G -C $H cat-file -e ($c1 + '^{tree}') | Out-Null; if (-not $code) { $sha = $c1; break } } } }
+      if (-not $sha) { Done $false '이 PC의 이력 공유 파일이 깨졌습니다(로그인 문제가 아닙니다). 아직 못 올린 변경을 지키려고 멈췄습니다. 담당자에게 알려 주세요.' -hard }
+      & $aside $hf; [IO.File]::WriteAllText($hf, $sha + [char]10, $Utf8)
+    }
+  }
+  $ix = Join-Path $g 'index'
+  if (Test-Path $ix) { $b = New-Object byte[] 4; try { $fs1 = [IO.File]::Open($ix, 'Open', 'Read', 'ReadWrite'); [void]$fs1.Read($b, 0, 4); $fs1.Close(); if ([Text.Encoding]::ASCII.GetString($b) -cne 'DIRC') { & $aside $ix } } catch {} }
 }
 
 function Sync-Once {
@@ -123,22 +157,23 @@ function Sync-Once {
     G -C $H symbolic-ref HEAD refs/heads/history | Out-Null
   } elseif ((G -C $H remote get-url origin) -ne $url) { G -C $H remote set-url origin $url | Out-Null }
 
+  Heal-Repo
   # 원격에 history 브랜치가 있는지 (0: 있음, 2: 없음, 그 밖: 연결 실패)
   $ls = G -C $H ls-remote --exit-code --heads origin history
   $remote = $code
   if ($remote -ne 0 -and $remote -ne 2) {
     if ($ls -match 'not found|403|denied') { Done $false '저장소에 접근할 수 없습니다. 저장소 관리자에게 깃허브 아이디를 알려 초대를 받고, 메일 · 깃허브 알림에서 수락한 뒤 [깃허브 연결]을 다시 누르세요.' -hard }
     if ($ls -match 'Authentication|could not read Username|terminal prompts disabled') { Done $false '깃허브 로그인이 필요합니다. 시작 안내 6단계의 [깃허브 연결]을 누르세요.' -hard }
-    Done $false ('깃 서버에 연결하지 못했습니다. ' + (Last $ls))
+    Done $false (Why '깃 서버에 연결하지' $ls)
   }
 
   G -C $H rev-parse -q --verify HEAD | Out-Null
   $hasHead = ($code -eq 0)
   if ($remote -eq 0) {
     $o = G -C $H fetch -q origin refs/heads/history
-    if ($code) { Done $false ('받기(fetch) 실패: ' + (Last $o)) }
+    if ($code) { Done $false (Why '받지' $o) }
     # 처음 받는 PC: 원격 이력 위에서 시작한다(이 PC 파일은 그대로 남는다)
-    if (-not $hasHead) { $o = G -C $H checkout -q -f -B history FETCH_HEAD; if ($code) { Done $false ('받기 실패: ' + (Last $o)) }; $hasHead = $true }
+    if (-not $hasHead) { $o = G -C $H checkout -q -f -B history FETCH_HEAD; if ($code) { Done $false (Why '받지' $o) }; $hasHead = $true }
   }
 
   # 커밋 · pull(rebase)에 쓸 깃 사용자 (설정이 없으면 Workbench 작업자 이름 · PC 이름으로)
@@ -156,7 +191,7 @@ function Sync-Once {
     $args2 = $id + @('-C', $H, 'commit', '-q', '-m', ('history: ' + [Environment]::MachineName + ' ' + (Get-Date).ToString('yyyy-MM-dd HH:mm')))
     $o = G @args2
     # 그 사이 서버의 자동 공유가 먼저 커밋했으면(nothing to commit) 실패가 아니다 - 이어서 받고 올린다(2026-12-22, 첫 연결 때 「커밋 실패: nothing to commit」)
-    if ($code) { G -C $H diff --cached --quiet | Out-Null; if ($code) { Done $false ('커밋 실패: ' + (Last $o)) } }
+    if ($code) { G -C $H diff --cached --quiet | Out-Null; if ($code) { Done $false (Why '이 PC의 변경을 묶지' $o) } }
     $hasHead = $true
   }
   if (-not $hasHead) { Done $true '깃허브에 연결했습니다. 아직 공유된 이력이 없습니다.' }
@@ -176,7 +211,7 @@ function Sync-Once {
       if ($try -lt 6) { $remote = 0; Start-Sleep -Milliseconds (1000 + (Get-Random -Maximum 2000)); continue }
       Done $true '깃허브에 연결했습니다. 다른 PC가 많이 올리는 중이라 이 PC 이력은 서버가 곧 다시 올립니다.'
     }
-    Done $false ('올리기(push) 실패: ' + (Last $o))
+    Done $false (Why '올리지' $o)
   }
   Done $true '깃과 맞췄습니다.'
 }
