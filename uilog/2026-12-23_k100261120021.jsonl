@@ -111,3 +111,6 @@
 {"at":"2026-12-23T08:26:58.380Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Admin💎 Legal Documents×","key":"lzmyUc1czNHErOVqAIwAQ8","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T08:27:07.336Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-23T08:30:25.575Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-23T08:30:25.889Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:30:37.071Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T08:30:38.108Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"view","page":"Figma_Workbench","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
