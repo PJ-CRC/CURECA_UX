@@ -73,3 +73,14 @@
 {"at":"2026-12-23T04:51:28.474Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"옮기기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T04:51:31.625Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"멈추기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T04:51:32.840Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"멈추기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T04:51:43.154Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-23T04:51:43.209Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"view","page":"Agents","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T04:51:43.520Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Agents","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T04:51:43.558Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"view","page":"Accounts","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-23T04:51:45.020Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T04:51:45.021Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
+{"at":"2026-12-23T04:51:46.566Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T04:51:51.477Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Accounts","tab":"teams","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-23T04:51:51.515Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"view","page":"Account","tab":"","from":"Accounts","fromTab":"teams","via":"nav"}
+{"at":"2026-12-23T04:51:55.191Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Account","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T04:51:55.224Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"view","page":"Accounts","tab":"","from":"Account","fromTab":"","via":"nav"}
