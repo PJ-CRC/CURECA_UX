@@ -2,8 +2,8 @@
   "id": "k100261120021_R004",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-23T11:42:26+09:00",
+  "status": "완료",
+  "at": "2026-12-23T11:43:14+09:00",
   "createdAt": "2026-12-23T11:24:09+09:00",
   "by": "김주현",
   "doneBy": "Claude",
@@ -18,11 +18,49 @@
   "type": "요청",
   "layout": "",
   "text": "Timezone 선택 필드 추가\n메뉴 : Labs > Lab Info\nLab 단위로 타임존 선택(IANA 타임존 리스트 선택)\n드롭다운 표기 : IANA 타임존 기준으로 IANA 이름 + 시차 (서머타임있는 경우 서머타임 시간도 포함)\n예시) Europe/London · UTC+00:00 (여름 +01:00)\n+ SB를 보고, Lab Info 탭 외에도 영향가는 메뉴들 전부 수정 후 수정 이력 표시",
-  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중\n\n작업 기준: basis 2026-12-23 · 작업규칙 STAgora 작업규칙 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 통합운영툴_Common UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 glossary · 화면 정의서 UX Kit(Component) 화면 정의서",
-  "shot": "",
-  "shots": [],
+  "note": "Q1 ~ Q4 답을 반영해 Timezone 디스크립션 3곳을 고치고 마쳤습니다.\n\n**고친 곳**\n- AD-LAB-07 (3.16): Country 선택 시 타임존이 1개인 국가는 자동 선택 · 여러 개면 직접 선택, Country 변경 시 다시 적용, 필수 확정\n- AD-LAB-01-01-T (6): 필수 확정, Country 변경 시 자동 선택 · 초기화 규칙, 기존 Lab 일괄 설정\n- AD-LAB-01-T (4.15): 기존 Lab은 Country 기준 일괄 설정, 타임존이 여러 개인 국가는 직접 선택\n- 다른 탭의 일시 표시는 그대로 두었습니다\n- 같은 버전 v6.2(12/23)라 라벨 · Revision history · 언어셋은 그대로입니다\n\n[확인 필요]\nC1 기존 Lab 타임존 일괄 설정은 데이터 반영 작업이 필요하니 개발에 전달해 주세요\nC2 타임존 관련 정책이 없어 정책 신설이 필요합니다\nC3 컨펌 요청 필요 · 디자이너 전달 필요 (AD-LAB-01-T, AD-LAB-01-01-T, AD-LAB-07)\nC4 드롭다운 정렬(IANA 타임존 이름 오름차순)은 정해진 근거가 없어 (확인 필요)로 남겼습니다\nC5 언어셋 3개 문구(Admin-txt-1303 ~ 1305, v2.49)는 원본 구글 시트 · 엑셀에 사람이 반영해야 합니다\nC6 최장 언어 화면은 만들지 않았습니다 (이 페이지의 기존 화면설계서에 없음)\n\n규칙 점검: 화면 나눠 그리기 안 함 - 디스크립션 3행만 수정\n작업 기준: basis 2026-12-23 · 작업규칙 STAgora 작업규칙 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 통합운영툴_Common UX (UX가이드_통합운영툴_Common-UX) · 기준데이터 glossary · 화면 정의서 UX Kit(Component) 화면 정의서",
+  "shot": "shots/k100261120021_R004.jpg",
+  "shots": [
+    {
+      "file": "shots/k100261120021_R004.jpg",
+      "nodeId": "33019:55630",
+      "frame": "AD-LAB-01-T"
+    },
+    {
+      "file": "shots/k100261120021_R004-2.jpg",
+      "nodeId": "33019:57754",
+      "frame": "AD-LAB-01-01-T"
+    },
+    {
+      "file": "shots/k100261120021_R004-3.jpg",
+      "nodeId": "33019:57921",
+      "frame": "AD-LAB-07"
+    },
+    {
+      "file": "shots/k100261120021_R004-4.jpg",
+      "nodeId": "33019:60125",
+      "frame": "Revision history"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "33019:55630",
+      "name": "AD-LAB-01-T"
+    },
+    {
+      "nodeId": "33019:57754",
+      "name": "AD-LAB-01-01-T"
+    },
+    {
+      "nodeId": "33019:57921",
+      "name": "AD-LAB-07"
+    },
+    {
+      "nodeId": "33019:60125",
+      "name": "Revision history"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
