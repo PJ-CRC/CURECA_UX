@@ -470,3 +470,12 @@
 {"at":"2026-12-23T08:37:57.616Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T08:37:57.617Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
 {"at":"2026-12-23T08:37:58.891Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:39:01.793Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Agents","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:39:07.113Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:39:14.817Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T08:39:14.862Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Accounts","fromTab":"teams","via":"nav"}
+{"at":"2026-12-23T08:39:18.432Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T08:39:19.880Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:39:21.440Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:39:21.441Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
+{"at":"2026-12-23T08:39:22.894Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
