@@ -395,7 +395,10 @@ async function transferJobs() {
           const notes = [];
           if (r.made.length < want) notes.push('골라 둔 ' + want + '개 중 ' + r.made.length + '개만 붙음');
           if (r.extra > 0) notes.push('짝 없는 노드 ' + r.extra + '개는 붙은 자리에 둠');
-          await xPost({ action: 'done', id: j.id, made: r.made, kept: r.kept, amb: r.amb, place: r.place, note: notes.join(' · ') });
+          // 링크를 받는 파일의 같은 페이지 · 화면으로(실패해도 옮긴 것은 그대로 끝낸다)
+          await jobPost({ action: 'update', id: j.id, note: '화면을 놓았습니다 — 링크를 받는 파일의 같은 페이지로 바꾸는 중' }).catch(() => {});
+          let links = null; try { links = (await call('xfer-paste-links', {})).links; } catch (e) { links = { err: String(e && e.message || e).slice(0, 160) }; }
+          await xPost({ action: 'done', id: j.id, made: r.made, kept: r.kept, amb: r.amb, place: r.place, links, note: notes.join(' · ') });
           log('복사 옮기기: ' + r.made.length + '개 옮김' + (notes.length ? ' (' + notes.join(' · ') + ')' : ''));
         } else if (scanning) {
           log('비교: ② 작업 페이지 화면을 읽는 중(직접 옮긴 화면 찾기)…');

@@ -1464,7 +1464,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
      (Figma의 복사 · 붙여넣기라 컴포넌트 연결이 그대로 감. 키를 못 누르면 사람이 누르면 된다) → ② 플러그인이 붙은 화면을 제자리에 놓고 기록 */
   var PASTE_HINT = 'Figma 데스크톱에서 두 파일을 열고(탭 두 개) 각각 Common UX Sync 플러그인을 켜 두세요. 이 PC가 Figma 창을 앞으로 가져와 복사 · 붙여넣기 키를 누릅니다. 키보드 · 마우스를 쓰고 있으면 손을 뗄 때까지 기다렸다 시작하고, 화면에 「옮기는 중」 안내가 뜨면 끝날 때까지 쓰지 마세요.';
   /* 플러그인이 꺼져 있으면(2026-12-23): 10개까지는 백그라운드 Claude가 옮긴다(서버가 정함, xfer_claude.js) → {hint, warn, claude} */
-  function putHint(nx){ var b = stepMark(nx.step); return '\n예전에 옮겼거나 이름이 같은 화면은 ' + b + '의 그 자리에서 바꿉니다(' + b + '에서 따로 고친 내용은 없어집니다).\n새 화면은 원본과 같은 위치에 놓고, 그 자리에 다른 화면이 있으면 기존 내용 아래에 놓습니다.'; }
+  function putHint(nx){ var b = stepMark(nx.step); return '\n예전에 옮겼거나 이름이 같은 화면은 ' + b + '의 그 자리에서 바꿉니다(' + b + '에서 따로 고친 내용은 없어집니다).\n새 화면은 원본과 같은 위치에 놓고, 그 자리에 다른 화면이 있으면 기존 내용 아래에 놓습니다.\n화면에 걸린 링크는 ' + b + '의 같은 페이지 · 같은 화면으로 바꿉니다.'; }
   function plugOff(nx, n){
     return fetch('/api/jobs?kind=-', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
       var pl = d.plugins || {}, on = function(k){ return pl[k] != null && pl[k] < 90; }, off = [];
