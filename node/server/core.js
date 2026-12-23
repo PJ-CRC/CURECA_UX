@@ -255,13 +255,19 @@ function teamCtx(tid) {
 function itemTeam(e) { return (e && e.team) ? String(e.team) : 'cureca'; }
 /* 팀 프로젝트(2026-11-16): 팀이 함께 쓰는 Figma 파일(프로젝트) 목록과 순서 — 작업물을 1 → 2 → 3 순서로 옮겨 가며 쓴다.
    CURECA = .history/config/projects.json, 다른 팀 = .history/teams/{id}/config/projects.json (깃 공유, 웹으로 내보내지 않음)
-   {items:[{key, name, link, addedAt, by}]} — 배열 순서가 곧 작업 순서. 작업 페이지는 PC마다(projects/{key}/project.json) 담당자가 고른다 */
+   {items:[{key, name, link, group, addedAt, by}]} — 배열 순서가 곧 (구분 안) 작업 순서. 작업 페이지는 PC마다(projects/{key}/project.json) 담당자가 고른다 */
 function teamProjFile(tid) { return path.join(teamCtx(tid).hist, 'config', 'projects.json'); }
-function readTeamProjects(tid) { const d = readJson(teamProjFile(tid)); return arr(d && d.items).filter((x) => x && x.key); }
+/* 구분(2026-12-23): 항목의 group(예: 제품 · 서비스 이름, 없으면 구분 없음). 같은 구분끼리 모아 돌려주고, 작업 순서 번호(step)는 구분마다 1부터 센다 - 다음 단계로 옮기기 · 비교도 같은 구분 안에서만 */
+function projGroup(x) { return String((x && x.group) || '').trim(); }
+function readTeamProjects(tid) {
+  const d = readJson(teamProjFile(tid)), items = arr(d && d.items).filter((x) => x && x.key), gs = [...new Set(items.map(projGroup))];
+  return gs.flatMap((g) => items.filter((x) => projGroup(x) === g));
+}
+function projSteps(items) { const n = {}; return arr(items).map((x) => { const g = projGroup(x); n['g:' + g] = (n['g:' + g] || 0) + 1; return n['g:' + g]; }); }
 /* 팀 관리자(2026-12-16, teams.json의 팀 managers): 관리자로 지정된 팀의 프로젝트 전체 [{team, item, step}] - 최고관리자도 지정된 팀만(「전체」 보기는 화면에서 따로) */
 function managedTeams(a) { if (!a) return []; const id = String(a.id || '').toLowerCase(); return readTeams().filter((t) => arr(t.managers).some((m) => String(m).toLowerCase() === id)).map((t) => String(t.id)); }
 function managedProjects(a) {
-  const out = []; for (const tid of managedTeams(a)) readTeamProjects(tid).forEach((x, i) => out.push({ team: tid, item: x, step: i + 1 }));
+  const out = []; for (const tid of managedTeams(a)) { const L = readTeamProjects(tid), st = projSteps(L); L.forEach((x, i) => out.push({ team: tid, item: x, step: st[i] })); }
   return out;
 }
 function saveTeamProjects(tid, items) { writeJson(teamProjFile(tid), { items }); syncWant(); }
@@ -391,4 +397,4 @@ function tocSig(m) {
 module.exports = { C, init, inHist, plainIn, okWebapp, okClaudePath, tocSig, readText, resetInfo, resetAt, preReset, resetFile, pcCode, pcCodes, reqUid, readJson, exists, listJson, now, arr, writeText, writeJson, rmGlob, syncWant, writeLogin, setPw, saveAccount, saveTeams, setMyTeam, meName, readSetup, readAccounts, readAccount, pwHash, testPw, hasAccounts, histReady,
   authRequired, needSync, currentUser, MENUS, MENU_KEYS, ALWAYS_KEYS, WRITE_KEYS, TEAM_MENUS, APPROVALS, APPROVE_KEYS, userWrites, userApproves, userMenus,
   isBrowser, canWrite, anyWrite, canApprove, roMsg, readTeams, fillTeamColors, teamIds, userTeams, myTeams, currentTeam, teamList, teamCtx, itemTeam, meInfo,
-  MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, saveTeamProjects, managedProjects, managedTeams, askCheck, askMd, askInNote, syncTeamProjName };
+  MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, projGroup, projSteps, saveTeamProjects, managedProjects, managedTeams, askCheck, askMd, askInNote, syncTeamProjName };

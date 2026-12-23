@@ -62,7 +62,7 @@ const catBusy = new Set();   // 토큰으로 목록을 받는 중인 파일(같�
 const catFail = {};          // 받지 못한 파일 → 다시 해 볼 시각(ms)
 on('GET', '/api/projects', ({ T }) => {
   // 지금 팀의 팀 프로젝트는 이 PC에 없으면 바로 등록한다(작업 페이지는 링크의 노드로 처음 정하고, 그 뒤는 담당자가 고른다)
-  const teamItems = core.readTeamProjects(T.team);
+  const teamItems = core.readTeamProjects(T.team), steps = core.projSteps(teamItems);
   for (const tp of teamItems) if (testKey(tp.key) && !readProj(tp.key) && helpers.ensureProj) { try { helpers.ensureProj(tp.key, tp.link); const pj = readProj(tp.key); if (pj && tp.name && !pj.name) { pj.name = tp.name; helpers.saveProj(pj); } } catch (e) {} }
   // 팀 링크 따라가기(2026-11-20): 계정 관리 › 팀 프로젝트의 링크(작업 페이지)가 이 PC에 아직 들어오지 않았으면(처음 · 팀 링크가 바뀜) 이 PC의 작업 페이지도 그 페이지로 바꾼다.
   //  들어온 링크는 project.json teamLink에 남겨, 그 뒤 담당자가 이 PC에서 고른 작업 페이지는 팀 링크가 다시 바뀔 때까지 그대로 둔다.
@@ -99,7 +99,7 @@ on('GET', '/api/projects', ({ T }) => {
       hasCatalog: core.exists(path.join(C.projRoot, d, 'catalog.json')), shots, isDefault: p.key === workKey() });
   }
   return { defaultKey: workKey(), workKey: workKey(), projects: list,
-    team: { id: T.team, items: teamItems.map((p, i) => ({ key: p.key, name: p.name || '', link: p.link || '', step: i + 1 })) } };
+    team: { id: T.team, items: teamItems.map((p, i) => ({ key: p.key, name: p.name || '', link: p.link || '', group: core.projGroup(p), step: steps[i] })) } };
 });
 
 // GET /api/catalog?key=: 프레임 목록 파일 그대로
@@ -839,7 +839,8 @@ on('GET', '/api/accounts', ({ req }) => {
 
 // ── 팀 프로젝트(2026-11-16): GET /api/teamprojects?team= — 그 팀의 프로젝트(Figma 링크) 목록 · 순서. 모두 읽을 수 있고, 고치기는 writes.js(관리 권한) ──
 on('GET', '/api/teamprojects', ({ req, T }) => {
-  const items = core.readTeamProjects(T.team).map((p, i) => ({ ...p, step: i + 1, registered: !!readProj(p.key) }));
+  const L = core.readTeamProjects(T.team), st = core.projSteps(L);
+  const items = L.map((p, i) => ({ ...p, group: core.projGroup(p), step: st[i], registered: !!readProj(p.key) }));
   const mineOk = !core.isBrowser(req) || !core.authRequired() || core.myTeams().includes(T.team);
   return { team: T.team, items, canEdit: core.canManage(req, 'teamProjects') && mineOk };
 });
@@ -893,7 +894,7 @@ function projSum(req, weekArg, fromArg, toArg) {
   const OUT = /범위\s*제외|제외|drop|cancel|취소/i;   // 업무 범위 제외 · 취소 줄은 진척도에서 뺀다
   const out = tids.map((team) => {
     const t = teams.find((x) => String(x.id) === team) || {};
-    const projs = core.readTeamProjects(team), pname = {}; projs.forEach((x) => { pname[x.key] = String(x.name || x.key); });
+    const projs = core.readTeamProjects(team), steps = core.projSteps(projs), pname = {}; projs.forEach((x) => { pname[x.key] = String(x.name || x.key); });
     /* Figma 파일이 없는 요청(UX 문서 · 기준데이터 반영 등)도 그 팀 일로 센다(2026-12-18): 예전에는 빠져 관리 화면 보류 2건 · 변경 이력 · Claude 찾기 3건으로 달랐다 */
     const es = entries.filter((e) => (!e.fileKey || pname[e.fileKey] != null) && core.itemTeam(e) === team);
     const inD = new Array(nb).fill(0), doneD = new Array(nb).fill(0); let req = 0, done = 0, prevDone = 0, work = 0, wait = 0, hold = 0, last = 0;
@@ -918,7 +919,7 @@ function projSum(req, weekArg, fromArg, toArg) {
       progress = { total: n, done: dn, pct: n ? Math.round(dn / n * 100) : 0, late, out: sc.items.length - n, at: sc.at };
     }
     return { team, teamName: String(t.name || team), color: parseInt(t.color, 10), managers: core.arr(t.managers).map(nameOf),
-      projects: projs.map((x, i) => ({ key: x.key, name: String(x.name || x.key), link: String(x.link || ''), step: i + 1 })),
+      projects: projs.map((x, i) => ({ key: x.key, name: String(x.name || x.key), link: String(x.link || ''), group: core.projGroup(x), step: steps[i] })),
       week: { in: inD, done: doneD, req, doneN: done, prevDone, work }, wait, hold, lastAt: last ? localIso(new Date(last)) : '', recent, progress };
   });
   return { week: localIso(new Date(w0)).slice(0, 10), from: localIso(new Date(w0)).slice(0, 10), to: localIso(new Date(w1 - DAY)).slice(0, 10), days: nd, custom, bins, today: localIso(new Date(now)).slice(0, 10), admin, items: out };

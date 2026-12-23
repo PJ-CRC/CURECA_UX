@@ -83,6 +83,7 @@ body{margin:0;color:var(--ink);font:14px/1.6 var(--font)}
 .pc-foot .sp{flex:1}
 .steps{list-style:none;margin:8px 0 14px;padding:0;display:flex;flex-direction:column;gap:4px}   /* 단계는 한 줄에 하나(줄바꿈 때 › 가 줄 앞에 남지 않게) */
 .steps li{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.steps .g{margin-top:4px;font-size:12px;font-weight:700;color:var(--ink-2)}.steps .g:first-child{margin-top:0}
 .steps .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--surface-2);font-size:11px;font-weight:700}
 .steps a{color:var(--ink);text-decoration:none}.steps a:hover{text-decoration:underline}
 .steps a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -203,7 +204,7 @@ body{margin:0;color:var(--ink);font:14px/1.6 var(--font)}
     if (!w.req && !w.doneN && !w.work) flags.push(['', PW + ' 작업 없음']);
     return '<section class="card pc">' +
       '<div><h3><span class="chip tm tc' + (p.color || 0) + '">' + esc(p.teamName) + '</span></h3><p class="who">' + (p.managers.length ? '관리자 ' + esc(p.managers.join(', ')) : '관리자 없음') + '</p>' +
-        (p.projects.length ? '<ol class="steps">' + p.projects.map(function(x){ return '<li><span class="n">' + x.step + '</span>' + (/^https:\/\//i.test(x.link) ? '<a href="' + esc(x.link) + '" target="_blank" rel="noopener" title="Figma에서 열기">' + esc(x.name) + '</a>' : esc(x.name)) + '</li>'; }).join('') + '</ol>' : '<p class="pnote">아직 Figma 파일이 없어요.</p>') +
+        (p.projects.length ? '<ol class="steps">' + p.projects.map(function(x, i, L){ return ((x.group || '') !== (i ? L[i - 1].group || '' : '') ? '<li class="g">' + esc(x.group || '구분 없음') + '</li>' : '') + '<li><span class="n">' + x.step + '</span>' + (/^https:\/\//i.test(x.link) ? '<a href="' + esc(x.link) + '" target="_blank" rel="noopener" title="Figma에서 열기">' + esc(x.name) + '</a>' : esc(x.name)) + '</li>'; }).join('') + '</ol>' : '<p class="pnote">아직 Figma 파일이 없어요.</p>') +
         '<p class="lab">진척도</p>' + prog + '</div>' +
       '<div><div class="labrow"><p class="lab">' + PW + ' 진행</p><span class="leg"><span><i></i>들어온 요청</span><span><i class="done"></i>완료</span></span></div><div class="mini" style="--n:' + bins.length + '">' + bars + '</div><div class="mlab" style="--n:' + bins.length + '">' + lab + '</div>' +
         '<div class="wsum"><span>요청<b>' + w.req + '</b></span><span>완료<b>' + w.doneN + '</b></span><span>' + PV + '<b>' + (df > 0 ? '+' : '') + df + '</b></span>' + (w.work ? '<span>채팅 작업<b>' + w.work + '</b></span>' : '') + '</div></div>' +
