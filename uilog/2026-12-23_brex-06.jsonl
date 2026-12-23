@@ -324,3 +324,8 @@
 {"at":"2026-12-23T07:50:41.116Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T07:50:41.119Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
 {"at":"2026-12-23T07:50:42.624Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:53:11.445Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-23T07:53:11.502Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Accounts","fromTab":"teams","via":"nav"}
+{"at":"2026-12-23T07:53:12.496Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"화면 정의서","key":"tab-spec","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:53:12.496Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Common_UX_Guide","tab":"spec","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-23T07:53:16.373Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"AS IS#","key":"","el":"tab","area":"doc","to":""}
