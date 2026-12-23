@@ -258,3 +258,10 @@
 {"at":"2026-12-23T05:15:48.928Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Common_UX_Guide","tab":"rule","from":"Common_UX_Guide","fromTab":"policy","via":"tab"}
 {"at":"2026-12-23T05:16:01.220Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 최상위 원칙","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T05:18:40.136Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-23T05:18:40.180Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-23T05:18:41.945Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Work","tab":"schedule","label":"주간 진행 현황","key":"tab-weekly","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T05:18:41.954Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Work","tab":"weekly","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-23T05:18:42.520Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Work","tab":"weekly","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T05:18:42.521Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"weekly","via":"tab"}
+{"at":"2026-12-23T05:18:43.638Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Work","tab":"minutes","label":"#-#-#(수) #:# · 씨젠 검사 방법 및 리포트 관련 설명작성자 - 유병규","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T05:18:46.658Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Work","tab":"minutes","label":"BREX HUB 추가","key":"","el":"button","area":"main","to":""}
