@@ -732,3 +732,11 @@
 {"at":"2026-12-23T07:52:37.743Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Accounts","fromTab":"","via":"nav"}
 {"at":"2026-12-23T07:52:38.988Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"UX가이드","key":"tab-guide","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T07:52:38.989Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Common_UX_Guide","tab":"guide","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-23T07:52:48.122Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"guide","label":"기준데이터","key":"tab-data","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:52:48.123Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Common_UX_Guide","tab":"data","from":"Common_UX_Guide","fromTab":"guide","via":"tab"}
+{"at":"2026-12-23T07:53:00.672Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"data","label":"화면 정의서","key":"tab-spec","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:53:00.674Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Common_UX_Guide","tab":"spec","from":"Common_UX_Guide","fromTab":"data","via":"tab"}
+{"at":"2026-12-23T07:53:07.555Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"spec","label":"UX가이드","key":"tab-guide","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:53:07.556Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Common_UX_Guide","tab":"guide","from":"Common_UX_Guide","fromTab":"spec","via":"tab"}
+{"at":"2026-12-23T07:53:03.214Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"spec","label":"▸#. 버튼 · 액션","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T07:53:04.439Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"spec","label":"#-a. Button","key":"","el":"button","area":"doc","to":""}
