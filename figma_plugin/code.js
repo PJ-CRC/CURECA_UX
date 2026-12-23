@@ -555,6 +555,7 @@ figma.ui.onmessage = async msg => {
     if (msg.type === 'xfer-paste-prep') { figma.ui.postMessage(Object.assign({ type: 'xfer-paste-prep-done', reqId: msg.reqId }, await xferPastePrep(msg.job))); return; }
     if (msg.type === 'xfer-paste-scan') { figma.ui.postMessage(Object.assign({ type: 'xfer-paste-scan-done', reqId: msg.reqId }, await xferPasteScan(msg.job, msg.before || []))); return; }
     if (msg.type === 'xfer-paste-place') { figma.ui.postMessage(Object.assign({ type: 'xfer-paste-place-done', reqId: msg.reqId }, await xferPastePlace(msg.job, msg.ids || [], msg.record || []))); return; }
+    if (msg.type === 'xfer-paste-links') { const o = xLinkOpt; xLinkOpt = null; figma.ui.postMessage({ type: 'xfer-paste-links-done', reqId: msg.reqId, links: o ? await xLink(o) : null }); return; }
     if (msg.type === 'xfer-check') { figma.ui.postMessage(Object.assign({ type: 'xfer-check-done', reqId: msg.reqId }, await xferCheck(msg.job))); return; }
     // 창 크기: 평소 원만(96×76), 원에 마우스를 올리면 자세히(280×112)
     if (msg.type === 'fit') { figma.ui.resize(Math.max(70, Math.min(400, Math.round(msg.w || 96))), Math.max(60, Math.min(400, Math.round(msg.h || 76)))); return; }
@@ -725,7 +726,7 @@ async function xferSelect(job, quick) {   // quick: 다시 고르기만(해시 �
   try { figma.viewport.scrollAndZoomIntoView(here); } catch (e) {}
   const frames = [], units = xUnits(pg);
   if (quick) return { frames: here.map(n => ({ from: n.id, name: n.name })) };
-  for (const n of here) { const o = await R.ser(n); delete o.x; delete o.y; frames.push(Object.assign({ from: n.id, name: n.name, hash: xfnv(JSON.stringify(o)), sig: await xSig(n) }, xInfo(n, units))); }
+  for (const n of here) { const o = await R.ser(n); delete o.x; delete o.y; frames.push(Object.assign({ from: n.id, name: n.name, hash: xfnv(JSON.stringify(o)), sig: await xSig(n), goals: await xGoals(n, from.key) }, xInfo(n, units))); }
   return { frames };
 }
 async function xferPastePrep(job) {
@@ -801,16 +802,114 @@ async function xPut(page, pasted, frames, o) {
     else { place = 'below'; d = stay.length ? [min(stay.map(s => s[0])) - min(pos.map(p => p[0])), Math.max(...stay.map(s => s[1] + s[3])) + 400 - min(pos.map(p => p[1]))] : [0, 0]; }
     fresh.forEach((x, i) => { page.appendChild(x.n); x.n.x = pos[i][0] + d[0]; x.n.y = pos[i][1] + d[1]; });
   }
-  const made = [];
+  const made = []; o.pair = pair;
   for (const x of pair) {
-    if (x.old) { const h = x.old.parent, a = x.old.x, b = x.old.y; h.insertChild(h.children.indexOf(x.old), x.n); x.n.x = a; x.n.y = b; x.old.remove(); }
+    if (x.old) { x.keep = xKeep(x.old, x.n); const h = x.old.parent, a = x.old.x, b = x.old.y; h.insertChild(h.children.indexOf(x.old), x.n); x.n.x = a; x.n.y = b; x.old.remove(); }
     if (o.key) try { x.n.setPluginData('wbXfer', o.key + '|' + x.f.from); } catch (e) {}
     made.push({ from: x.f.from, to: x.n.id, name: x.n.name, hash: x.f.hash || '', replaced: !!x.old });
   }
   return { made, missing, kept: kept.filter(u => !used.has(u.id)).map(u => u.name), amb, place, extra: left.length };
 }
+// ── 링크(2026-12-23, 요청자: A의 11번 페이지로 건 링크는 B에서도 B의 11번 페이지로): 파일을 넘어 붙이면 링크가 보내는 파일 주소를 그대로 가리킨다
+//  붙이기 전 ①에서 링크가 가리키는 곳(페이지 이름 · 화면)을 읽어 두고(xGoals), 놓은 뒤 받는 파일의 같은 페이지 · 같은 화면으로 바꾼다(xLink). 상대가 없으면 짐작하지 않고 결과에 적는다
+const xTexts = n => n.type === 'TEXT' ? [n] : 'findAllWithCriteria' in n ? n.findAllWithCriteria({ types: ['TEXT'] }) : [];
+const xSegs = t => { try { return t.hyperlink == null ? [] : t.getStyledTextSegments(['hyperlink', 'textDecoration']).filter(s => s.hyperlink); } catch (e) { return []; } };
+const xPageOf = n => { while (n && n.type !== 'PAGE') n = n.parent; return n; };
+// Figma 주소가 이 파일(key)이면 노드 id(파일만 가리키면 '*'), 아니면 ''
+function xUrlId(h, key) {
+  const m = h && h.type === 'URL' && key && /figma\.com\/(?:design|file|proto)\/([^\/?#]+)(?:\/branch\/([^\/?#]+))?[^?#]*(?:\?([^#]*))?/.exec(h.value || ''); if (!m || (m[2] || m[1]) !== key) return '';
+  const q = /(?:^|&)node-id=([^&]+)/.exec(m[3] || ''); if (!q) return '*';
+  let v = q[1]; try { v = decodeURIComponent(v); } catch (e) {} return v.replace(/-/g, ':');
+}
+async function xGoals(n, key) {
+  const out = {};
+  for (const t of xTexts(n)) for (const s of xSegs(t)) {
+    const id = s.hyperlink.type === 'NODE' ? s.hyperlink.value : xUrlId(s.hyperlink, key); if (!id || id === '*' || out[id]) continue;
+    let g = null; try { g = await figma.getNodeByIdAsync(id); } catch (e) {}
+    const p = xPageOf(g); if (!p) { out[id] = { gone: 1 }; continue; }
+    if (g === p || g.id === p.id) { out[id] = { pid: p.id, page: p.name }; continue; }
+    const sub = [], up = []; let u = g; while (u.parent.type !== 'PAGE' && u.parent.type !== 'SECTION') { sub.unshift([u.parent.children.findIndex(c => c.id === u.id), xN(u.name)]); u = u.parent; }
+    for (let q = u.parent; q && q.type === 'SECTION'; q = q.parent) up.push(q.id);
+    const a = xAbs(u); out[id] = { pid: p.id, page: p.name, unit: u.id, name: xN(u.name), type: u.type, x: Math.round(a[0]), y: Math.round(a[1]), up, sub };
+  }
+  return out;
+}
+// 바꿔 끼우기 직전: 받는 쪽 옛 화면에만 걸려 있던 링크 · 옛 화면(안쪽 포함)의 id → 새 화면
+function xKeep(old, n) {
+  const chars = new Map(), text = new Map(), gone = new Map(), put = (m, k, v) => { const w = JSON.stringify(v); if (!m.has(k)) m.set(k, w); else if (m.get(k) !== w) m.set(k, ''); };
+  for (const t of xTexts(old)) { const s = xSegs(t); if (s.length) put(text, t.characters, s.map(x => [x.start, x.end, x.hyperlink, x.textDecoration])); s.forEach(x => put(chars, xN(x.characters), x.hyperlink)); }
+  const nu = xUnits({ children: [n] });
+  for (const u of xUnits({ children: [old] })) {
+    const m = u === old ? [n] : nu.filter(c => c.type === u.type && xN(c.name) === xN(u.name)), to = (m.length === 1 ? m[0] : n).id;
+    gone.set(u.id, to); if (u.type !== 'SECTION' && 'findAll' in u) u.findAll().forEach(d => gone.set(d.id, to));
+  }
+  return { chars, text, gone };
+}
+// o: { pair(xPut이 채움), key · toKey 두 파일, fromPage · toPage 작업 페이지, recs { ① 화면: 예전에 옮긴 ② 화면 }, ms 다른 페이지를 보는 시간 }
+async function xLink(o) {
+  const r = { done: 0, kept: 0, back: 0, lost: [], rest: 0 }, t0 = Date.now(), pages = figma.root.children, fresh = new Map(o.pair.map(x => [x.f.from, x.n])), gone = new Map(), mine = new Set(), found = new Map();
+  for (const x of o.pair) if (x.keep) x.keep.gone.forEach((v, k) => gone.set(k, v));
+  const live = async id => { try { const n = await figma.getNodeByIdAsync(id); return n && !n.removed && xPageOf(n) ? n : null; } catch (e) { return null; } };
+  const set = async (t, s, e, h) => { for (const f of t.getRangeAllFontNames(0, t.characters.length)) await figma.loadFontAsync(f); t.setRangeHyperlink(s, e, h); };
+  const own = async h => {   // 받는 쪽에 있던 링크를 지금도 쓸 수 있는 모양으로
+    if (h.type === 'URL') { if (xUrlId(h, o.key)) return null; const id = xUrlId(h, o.toKey); return gone.has(id) ? { type: 'NODE', value: gone.get(id) } : h; }
+    const n = await live(gone.get(h.value) || h.value); return n && { type: 'NODE', value: n.id };
+  };
+  const pick = (units, g) => { let c = units.filter(u => u.type === g.type && xN(u.name) === g.name); if (!c.length) c = units.filter(u => xN(u.name) === g.name); return c.length === 1 ? c[0] : c.find(u => { const p = xAbs(u); return Math.abs(p[0] - g.x) < 2 && Math.abs(p[1] - g.y) < 2; }) || (c.length ? 'many' : null); };
+  const unitOf = async g => {
+    if (fresh.has(g.unit)) return fresh.get(g.unit);
+    for (const s of g.up) if (fresh.has(s)) { const u = pick(xUnits({ children: [fresh.get(s)] }), g); if (u && u !== 'many') return u; }
+    const rec = o.recs && o.recs[g.unit] && await live(gone.get(o.recs[g.unit]) || o.recs[g.unit]); if (rec) return rec;
+    const same = g.pid === o.fromPage ? pages.filter(p => p.id === o.toPage) : pages.filter(p => xN(p.name) === xN(g.page));
+    let many = null;
+    for (const p of same) { await p.loadAsync(); const u = pick(xUnits(p), g); if (u === 'many') many = u; else if (u) return u; }
+    if (same.length) return many;
+    const all = []; for (const p of pages) { await p.loadAsync(); all.push(...xUnits(p).filter(u => u.type === g.type && xN(u.name) === g.name)); }   // 같은 이름의 페이지가 없으면 파일 전체에서 하나뿐일 때만
+    return all.length === 1 ? all[0] : all.length ? 'many' : null;
+  };
+  const goal = async (id, g) => {
+    if (found.has(id)) return found.get(id);
+    let n = null;
+    if (g && !g.gone) {
+      if (!g.unit) { const c = g.pid === o.fromPage ? pages.filter(p => p.id === o.toPage) : pages.filter(p => xN(p.name) === xN(g.page)); n = c.length === 1 ? c[0] : c.length ? 'many' : null; }
+      else { n = await unitOf(g); if (n && n !== 'many') for (const s of g.sub) { const c = 'children' in n ? n.children : [], k = c[s[0]] && xN(c[s[0]].name) === s[1] ? c[s[0]] : c.filter(q => xN(q.name) === s[1])[0]; if (!k) break; n = k; } }
+    } else if (fresh.has(id)) n = fresh.get(id);
+    else if (!g && o.recs && o.recs[id]) n = await live(gone.get(o.recs[id]) || o.recs[id]);
+    found.set(id, n); return n;
+  };
+  for (const x of o.pair) {
+    const goals = x.f.goals || {};
+    for (const t of xTexts(x.n)) {
+      mine.add(t.id); const segs = xSegs(t);
+      if (!segs.length) { const k = x.keep && x.keep.text.get(t.characters); if (k) for (const s of JSON.parse(k)) { const h = await own(s[2]); if (h) try { await set(t, s[0], s[1], h); if (s[3] === 'UNDERLINE') t.setRangeTextDecoration(s[0], s[1], s[3]); r.kept++; } catch (e) {} } continue; }
+      for (const s of segs) {
+        const h = s.hyperlink, id = h.type === 'NODE' ? (goals[h.value] ? h.value : '') : xUrlId(h, o.key); if (!id) continue;
+        const g = goals[id], label = [x.n.name, s.characters.trim().slice(0, 40)];
+        try {
+          if (id === '*') { await set(t, s.start, s.end, { type: 'URL', value: 'https://www.figma.com/design/' + o.toKey }); r.done++; continue; }
+          const n = await goal(id, g); if (n && n !== 'many') { await set(t, s.start, s.end, { type: 'NODE', value: n.id }); r.done++; continue; }
+          const k = x.keep && x.keep.chars.get(xN(s.characters)), v = k ? await own(JSON.parse(k)) : null; if (v) { await set(t, s.start, s.end, v); r.kept++; continue; }
+          r.lost.push(label.concat(!g ? '원본 링크를 읽지 못함' : g.gone ? '원본에서도 대상이 지워짐' : (g.unit ? g.page + ' › ' + g.name : g.page + ' 페이지') + (n === 'many' ? ' 여럿' : ' 없음')));
+          if (h.type === 'NODE') await set(t, s.start, s.end, { type: 'URL', value: 'https://www.figma.com/design/' + o.key + '?node-id=' + id.replace(/:/g, '-') });   // 받는 파일의 엉뚱한 노드를 가리키지 않게
+        } catch (e) { r.lost.push(label.concat('고치지 못함(' + String(e && e.message || e).slice(0, 80) + ')')); }
+      }
+    }
+  }
+  // 다른 화면 · 다른 페이지에서 바꿔 끼운 화면(옛 것)이나 ①의 이 화면을 가리키던 링크 → 새 화면
+  for (const p of pages) {
+    if (Date.now() - t0 > (o.ms || 90000)) { r.rest++; continue; }
+    await p.loadAsync();
+    for (const t of xTexts(p)) if (!mine.has(t.id)) for (const s of xSegs(t)) {
+      const h = s.hyperlink, a = h.type === 'URL' ? xUrlId(h, o.key) : '', b = h.type === 'NODE' ? h.value : xUrlId(h, o.toKey), to = fresh.has(a) ? fresh.get(a).id : gone.get(b); if (!to) continue;
+      try { await set(t, s.start, s.end, { type: 'NODE', value: to }); r.back++; } catch (e) { r.lost.push([p.name, s.characters.trim().slice(0, 40), '고치지 못함(' + String(e && e.message || e).slice(0, 80) + ')']); }
+    }
+  }
+  r.lostN = r.lost.length; r.lost = r.lost.slice(0, 30); return r;
+}
 /*XPUT:E*/
+let xLinkOpt = null;
 async function xferPastePlace(job, ids, record) {
+  xLinkOpt = null;
   const page = await figma.getNodeByIdAsync((job.to || {}).pageId);
   if (!page || page.type !== 'PAGE') throw new Error('받는 작업 페이지를 찾지 못했습니다');
   await page.loadAsync();
@@ -820,7 +919,9 @@ async function xferPastePlace(job, ids, record) {
   const key = (job.from || {}).key, recOf = {}, taken = [];
   (record || []).forEach(r => { if (r && r.from && r.from.key === key && r.to && r.to.node) recOf[r.from.node] = r.to.node; });
   const mine = new Set((job.frames || []).map(f => f.from)); Object.keys(recOf).forEach(k => { if (!mine.has(k)) taken.push(recOf[k]); });
-  const r = await xPut(page, pasted, (job.frames || []).map(f => Object.assign({}, f, { old: recOf[f.from] || '' })), { key, taken, reg: XREG });
+  const o = { key, taken, reg: XREG, toKey: (job.to || {}).key, fromPage: (job.from || {}).pageId, toPage: page.id, recs: recOf };
+  const r = await xPut(page, pasted, (job.frames || []).map(f => Object.assign({}, f, { old: recOf[f.from] || '' })), o);
+  xLinkOpt = o;   // 이어서 xfer-paste-links가 쓴다
   figma.currentPage.selection = r.made.map(m => pasted.find(p => p.id === m.to)).filter(n => n && !n.removed);
   try { figma.viewport.scrollAndZoomIntoView(figma.currentPage.selection); } catch (e) {}
   return r;
