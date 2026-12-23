@@ -1,0 +1,13 @@
+{
+  "rev": "20261223-150513_brexui-macbookpro-2-local-2",
+  "by": "Claude",
+  "reqBy": "유병규",
+  "at": "2026-12-23T15:05:13+09:00",
+  "note": "3-1: 표에 「수정 요청」 줄 추가 — UX 문서 수정 요청도 임시 정책 등록 → 승인 뒤 반영",
+  "base": "20261116-131832_anjongbeom-ui-macbookair-2-local",
+  "pc": "BREXui-MacBookPro-2.local",
+  "req": "시스템 확인: J256 이어서 - Q1: 모두 임시 정책으로 등록 (A안, 승인 뒤 본문 수정)",
+  "jobId": "J571",
+  "file": "3. 작업의 흐름.md",
+  "orig": true
+}
