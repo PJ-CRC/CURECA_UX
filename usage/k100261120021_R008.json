@@ -1,0 +1,37 @@
+{
+  "id": "k100261120021_R008",
+  "kind": "request",
+  "reqId": "R008",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-23T13:58:47+09:00",
+  "from": "2026-12-23T13:47:20+09:00",
+  "by": "김주현",
+  "doneBy": "Claude",
+  "pc": "K100261120021",
+  "fileKey": "lzmyUc1czNHErOVqAIwAQ8",
+  "fileName": "2026. STAgora - Admin",
+  "page": "💎 Legal Documents",
+  "frame": "",
+  "nodeId": "",
+  "text": "요청 · 우선 현재 정해진 것으로만 피그마 작업 시작해줘 (Legal Documents 메뉴)\n확인 필요한 것들도 피그마안에 표시할 것",
+  "models": {
+    "claude-opus-5-6": 26
+  },
+  "calls": 26,
+  "input": 47,
+  "cacheWrite": 369052,
+  "cacheRead": 5952639,
+  "output": 68828,
+  "total": 6390566,
+  "usd": 5.5197,
+  "status": "완료",
+  "workMin": 11.1,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 12
+}
