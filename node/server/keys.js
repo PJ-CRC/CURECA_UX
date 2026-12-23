@@ -188,6 +188,7 @@ let noteProc = null, showing = 0;   // showing: 탭을 앞으로 가져오려고
 const NOTES = {
   wait: ['키보드 · 마우스에서 손을 떼면 옮기기를 시작합니다', '쓰고 계신 동안에는 기다립니다', '#8a5a00'],
   move: ['화면을 옮기는 중입니다', '끝날 때까지 키보드 · 마우스를 쓰지 마세요', '#b3261e'],
+  place: ['붙여넣기가 끝났습니다. 자리를 잡는 중입니다', '화면이 잠깐 겹쳐 보입니다 - 되돌리기(Ctrl+Z)를 누르지 마세요', '#1f6f4a'],
   done: ['이제 키보드 · 마우스를 쓰셔도 됩니다', '결과는 Workbench에서 확인하세요', '#1f6f4a'],
 };
 function notice(kind, sec) {
@@ -404,13 +405,14 @@ async function winState() {
   } catch (e) { return null; }
 }
 // 옮기기가 끝나면(완료 · 실패) 되돌리기: Figma가 최소화돼 있었으면 다시 최소화, 아니면 쓰던 창을 다시 앞으로(그때 Figma를 쓰고 있었으면 그대로)
-async function restoreWin(s) {
-  if (C.isMac || !s) { notice('done', 3); return; }
+async function restoreWin(s, after) {   // after 'place': 플러그인 없이 옮기기는 붙인 뒤 Claude가 자리를 잡을 때까지 「되돌리지 마세요」를 띄워 둔다
+  const end = () => (after ? notice(after, 180) : notice('done', 3));
+  if (C.isMac || !s) { end(); return; }
   // 붙은 화면 놓기가 빨라 「완료」가 키 누르기(pasteKeys)보다 먼저 올 수 있다 — 끝날 때까지 기다린다(20초까지)
   for (let i = 0; busy && i < 40; i++) await new Promise((r) => setTimeout(r, 500));
   await new Promise((r) => setTimeout(r, 500));
   try { await ps('restore', [String(s.fg || 0).replace(/[^\d-]/g, '') || '0', s.min ? '1' : '0', s.fig ? '1' : '0'].join(',')); } catch (e) {}
-  notice('done', 3);
+  end();
 }
 // 탭만 앞으로(키는 누르지 않음): 탭이 뒤에 있으면 그 파일의 플러그인이 거의 멈춰 작업을 늦게 가져간다(시험 2026-11-20).
 //  복사 옮기기를 맡기면 ① 탭, ①이 골라 두면 ② 탭을 앞으로 가져와 플러그인을 깨운다. 붙여넣는 중(pasteKeys)에는 하지 않는다

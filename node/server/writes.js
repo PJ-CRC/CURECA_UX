@@ -794,13 +794,16 @@ module.exports = function register(on, h) {
   on('GET', '/api/transfer/code', ({ q }) => {
     const { j } = xJob(q.get('id')); if (!j || !j.claude) throw new Error('Claude가 옮기는 작업이 아닙니다.');
     const names = core.arr(j.from.names), cat = core.readJson(path.join(h.projDir(j.from.key), 'catalog.json')) || {}, pg = core.arr(cat.pages).find((p) => p && p.id === j.from.pageId) || {};
-    const at = {}; for (const f of core.arr(pg.frames)) if (f && f[4] != null && f[5] != null) at[f[0]] = f;
+    const at = {}, cnt = {}, seen = {}; for (const f of core.arr(pg.frames)) if (f) { at[f[0]] = f; const u = f[7] || f[0], n = f[7] ? nn(f[6]).split(' › ').pop() : nn(f[1]); if (!seen[u]) { seen[u] = 1; cnt[n] = (cnt[n] || 0) + 1; } }
     const old = {}; for (const r of core.arr(xRecRead(j.to.key).items)) if (r && r.from && r.from.key === j.from.key && r.to) old[r.from.node] = r.to.node;
     for (const p of core.arr(j.pair)) old[p.from] = p.to;
-    const all = j.from.nodeIds.map((n, i) => ({ from: n, name: at[n] ? nn(at[n][1]) : nn(names[i]).split(' › ').pop(), old: old[n] || '', x: at[n] ? +at[n][4] : null, y: at[n] ? +at[n][5] : null }));
-    if (q.get('step') === 'before') return { fileKey: j.to.key, code: XC.beforeCode(j.to.pageId, all) };
+    const src = {}; for (const s of core.arr(j.info && j.info.src)) src[s.from] = s;
+    // 원본을 읽은 것(info.src)이 먼저. 못 읽었으면(보내는 파일 권한 없음) 프레임 목록에 있는 위치로
+    const all = j.from.nodeIds.map((n, i) => { const f = at[n], s = src[n], name = s ? s.name : f ? nn(f[1]) : nn(names[i]).split(' › ').pop(); return Object.assign({ from: n, name, old: old[n] || '', x: f && f[4] != null ? +f[4] : null, y: f && f[5] != null ? +f[5] : null, dup: cnt[name] || 1 }, s || {}); });
+    if (q.get('step') === 'before') return { list: [{ who: '①', fileKey: j.from.key, code: XC.srcCode(j.from.pageId, j.from.nodeIds) }, { who: '②', fileKey: j.to.key, code: XC.beforeCode(j.to.pageId, all.map((f) => f.name)) }] };
     if (j.phase !== 'place') throw new Error('아직 붙여넣지 않았습니다(keys 먼저): ' + j.id);
-    return { fileKey: j.to.key, code: XC.placeCode(j.to.pageId, all.filter((f) => core.arr(j.pasted).includes(f.from)), nn(q.get('before')).split(',').filter((x) => /^\d+:\d+$/.test(x))) };
+    const mine = new Set(j.from.nodeIds), taken = Object.keys(old).filter((k) => !mine.has(k)).map((k) => old[k]);
+    return { list: [{ who: '②', fileKey: j.to.key, code: XC.placeCode(j.to.pageId, all.filter((f) => core.arr(j.pasted).includes(f.from)), core.arr(j.info && j.info.before), { taken, reg: '옮긴 컴포넌트 (예전 라이브러리)' }) }] };
   });
   on('POST', '/api/transfer', async ({ body }) => xAct(await body()));
   // 확인값(크기.크기.레이어 수.글자.컴포넌트[.모양])이 어디가 다른지. 모양(위치 · 색 · 선)은 토큰 비교에만 있다
@@ -809,7 +812,9 @@ module.exports = function register(on, h) {
     return [x[0] !== y[0] || x[1] !== y[1] ? '크기' : '', x[3] !== y[3] ? '글자' : '', x[2] !== y[2] ? '레이어 수' : '', x[4] !== y[4] ? '컴포넌트' : '', x[5] !== y[5] ? '모양' : ''].filter(Boolean).join(' · ');
   }
   // Claude가 옮긴 작업이 끝나면 쓴 사용량을 남긴다(jobs update를 거치지 않고 끝나므로)
-  function closeXfer(j, now) { if (!j.claude || !j.startedAt) return; j.runs = core.arr(j.runs).filter(Boolean).concat([{ from: nn(j.startedAt), to: now }]); j.startedAt = ''; jobUsage(j, core.teamCtx(core.itemTeam(j))); }
+  function closeXfer(j, now) { if (j.claude && h.restoreWin) h.restoreWin(null).catch(() => {}); if (!j.claude || !j.startedAt) return; j.runs = core.arr(j.runs).filter(Boolean).concat([{ from: nn(j.startedAt), to: now }]); j.startedAt = ''; jobUsage(j, core.teamCtx(core.itemTeam(j))); }
+  // 원본 화면의 위치 · 종류 · 내용 확인값 · 같은 이름 수(놓는 규칙 XPUT이 쓴다)
+  const xWhere = (x) => (Number.isFinite(x.x) && Number.isFinite(x.y) ? { type: nn(x.type).slice(0, 20), x: x.x, y: x.y, fp: nn(x.fp).slice(0, 12), dup: Math.max(1, parseInt(x.dup, 10) || 1) } : {});
   function xAct(b) {
     const id = nn(b.id); if (!/^J\d{3,}$/.test(id)) throw new Error('잘못된 작업 ID입니다.');
     const { jj, j } = xJob(id); if (!j) throw new Error('옮기기 작업을 찾지 못했습니다: ' + id);
@@ -837,7 +842,7 @@ module.exports = function register(on, h) {
       // ① 플러그인: 옮길 화면을 골라 두고(선택 · 화면에 보이게) 화면마다 해시 · 확인값을 보낸다 → ② 차례(phase paste)
       case 'selected': {
         if (j.mode !== 'paste' || j.phase !== 'select') throw new Error('화면을 고를 단계가 아닙니다: ' + id);
-        const fr = core.arr(b.frames).filter((x) => x && /^\d+:\d+$/.test(nn(x.from))).map((x) => ({ from: nn(x.from), name: nn(x.name).slice(0, 120), hash: nn(x.hash), sig: nn(x.sig) }));
+        const fr = core.arr(b.frames).filter((x) => x && /^\d+:\d+$/.test(nn(x.from))).map((x) => Object.assign({ from: nn(x.from), name: nn(x.name).slice(0, 120), hash: nn(x.hash), sig: nn(x.sig) }, xWhere(x)));
         if (!fr.length) { j.status = '실패'; j.note = '옮길 화면을 ①에서 찾지 못했습니다(지웠거나 다른 페이지)'; j.updatedAt = now; xSave(jj); return { ok: true, job: j }; }
         j.frames = fr; j.phase = 'paste'; j.fileKey = j.to.key; j.status = '대기'; j.takenBy = ''; j.updatedAt = now;
         j.note = `①에서 ${fr.length}개 골라 둠 — ${j.to.name || '받는 파일'}을(를) Figma에서 열고 플러그인을 켜면 붙여넣기 준비`;
@@ -871,16 +876,19 @@ module.exports = function register(on, h) {
       // 플러그인 없이(Claude가 부름): 화면마다 복사 · 붙여넣기 키를 누르고 끝나면 phase place
       case 'keys': {
         if (!j.claude || j.phase !== 'claude' || nn(j.status) !== '진행 중') throw new Error(`붙여넣기를 시작할 단계가 아닙니다: ${id} (${nn(j.status)} · ${nn(j.phase)})`);
+        const okId = (v) => /^\d+:\d+$/.test(nn(v));
+        if (!Array.isArray(b.before)) throw new Error('받는 파일을 먼저 읽어야 합니다(before): ' + id);
+        j.info = { src: core.arr(b.src).filter((x) => x && okId(x.from) && j.from.nodeIds.includes(x.from)).map((x) => Object.assign({ from: x.from, name: nn(x.name).slice(0, 120) }, xWhere(x))), before: b.before.map(nn).filter(okId).slice(0, 2000) };
         const names = core.arr(j.from.names), total = j.from.nodeIds.length, say = (n) => `붙여넣는 중 ${n} / ${total} — 플러그인이 꺼져 있어 이 PC가 화면을 하나씩 복사합니다. 화면에 「옮기는 중」 안내가 있는 동안에는 키보드 · 마우스를 쓰지 마세요`;
         j.frames = j.from.nodeIds.map((n, i) => ({ from: n, name: nn(names[i]), hash: '' })); j.phase = 'keying'; j.note = say(0); j.updatedAt = now; xSave(jj);
         const alive = () => { const x = xJob(id).j; return !!x && x.phase === 'keying' && x.status === '진행 중'; };
         (async () => {
           const s = h.winState ? await h.winState() : null;
           const r = await h.pasteNoPlug(j, alive, (p) => { const x = xJob(id); if (x.j && x.j.phase === 'keying') { x.j.note = say(p.length); x.j.pasted = p.slice(); x.j.updatedAt = core.now(); xSave(x.jj); } });
-          if (h.restoreWin) h.restoreWin(s).catch(() => {});
+          if (h.restoreWin) h.restoreWin(s, r.pasted.length ? 'place' : '').catch(() => {});
           const x = xJob(id); if (!x.j || x.j.phase !== 'keying') return;
           x.j.pasted = r.pasted; x.j.keyMsg = r.ok ? '' : r.msg; x.j.updatedAt = core.now();
-          if (r.pasted.length) { x.j.phase = 'place'; x.j.note = `${r.pasted.length}개 붙여넣음 — Claude가 자리를 잡는 중` + (r.ok ? '' : `(나머지 ${total - r.pasted.length}개는 못 옮김: ${r.msg})`); }
+          if (r.pasted.length) { x.j.phase = 'place'; x.j.note = `${r.pasted.length}개 붙여넣음 — Claude가 자리를 잡는 중(잠깐 한곳에 겹쳐 보입니다. 되돌리지 마세요)` + (r.ok ? '' : `(나머지 ${total - r.pasted.length}개는 못 옮김: ${r.msg})`); }
           else { x.j.status = '실패'; x.j.phase = 'done'; x.j.note = `옮기지 못했습니다(${r.msg}) — 두 파일을 Figma 데스크톱에서 열어 두고 다시 옮기거나, 플러그인을 켜고 옮기세요`; }
           xSave(x.jj);
         })().catch((e) => { const x = xJob(id); if (x.j && x.j.phase === 'keying') { x.j.status = '실패'; x.j.phase = 'done'; x.j.note = '옮기지 못했습니다: ' + e.message; x.j.updatedAt = core.now(); xSave(x.jj); } });
@@ -897,9 +905,11 @@ module.exports = function register(on, h) {
       case 'done': {
         if (!((j.phase === 'build' || j.phase === 'pasting' || (j.claude && j.phase === 'place')) && nn(j.status) === '진행 중')) throw new Error(`만들기 중인 작업이 아닙니다: ${id} (${nn(j.status)})`);
         const made = core.arr(b.made).filter((m) => m && /^\d+:\d+$/.test(nn(m.to)));
+        const kept = core.arr(b.kept).map(nn), amb = core.arr(b.amb).map(nn);
+        b.note = [nn(b.note), made.some((m) => !m.replaced) ? ({ same: '새 화면은 원본과 같은 위치에 놓음', near: '새 화면은 바꿔 끼운 화면 옆 원래 배치대로 놓음', below: '원본 위치에 다른 화면이 있어 새 화면은 기존 내용 아래에 놓음' })[nn(b.place)] || '' : '', amb.length ? '같은 이름이 여럿이라 어느 것과 바꿀지 알 수 없어 새로 놓은 것 ' + amb.length + '개(' + amb.slice(0, 5).join(', ') + ')' : '', kept.length ? '예전에 옮긴 화면인지 확실하지 않아 그대로 둔 것 ' + kept.length + '개(' + kept.slice(0, 5).join(', ') + ')' : ''].filter(Boolean).join(' · ');
         if (j.claude) {
-          const miss = core.arr(b.missing).map(nn), kept = core.arr(b.kept).map(nn), n = j.from.nodeIds.length - core.arr(j.pasted).length;
-          b.note = [miss.length ? '붙은 화면을 찾지 못한 것 ' + miss.length + '개(' + miss.slice(0, 5).join(', ') + ')' : '', n > 0 ? '못 옮긴 것 ' + n + '개(' + nn(j.keyMsg) + ')' : '', kept.length ? '예전에 옮긴 화면인지 확실하지 않아 그대로 둔 것 ' + kept.length + '개 - 새 화면은 아래에 놓음' : ''].filter(Boolean).join(' · ');
+          const miss = core.arr(b.missing).map(nn), n = j.from.nodeIds.length - core.arr(j.pasted).length;
+          b.note = [b.note, miss.length ? '붙은 화면을 찾지 못한 것 ' + miss.length + '개(' + miss.slice(0, 5).join(', ') + ')' : '', n > 0 ? '못 옮긴 것 ' + n + '개(' + nn(j.keyMsg) + ')' : ''].filter(Boolean).join(' · ');
           if (!made.length) { j.status = '실패'; j.phase = 'done'; j.note = '붙여넣기 키는 눌렀지만 받는 작업 페이지에서 화면을 찾지 못했습니다 — 받는 파일을 확인한 뒤 다시 옮기세요'; j.updatedAt = now; closeXfer(j, now); xSave(jj); return { ok: true, job: j }; }
         }
         // 기록: 보내는 프레임 → 받는 프레임 · 해시(다음에 바뀐 것만 옮기기)
