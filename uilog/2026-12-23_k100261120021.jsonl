@@ -3,3 +3,5 @@
 {"at":"2026-12-23T01:56:01.897Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"click","page":"Home","tab":"","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-23T01:56:03.728Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"click","page":"Home","tab":"","label":"이번 주 변경 요약 (#-#-# ~ #-#-#) · STAgora끝난 요청 # · 작업 기록 # · 화면 변","key":"","el":"a","area":"dialog","to":"Work"}
 {"at":"2026-12-23T01:56:09.546Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"view","page":"Work","tab":"weekly","from":"Home","fromTab":"","via":"link"}
+{"at":"2026-12-23T01:57:07.453Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"click","page":"Work","tab":"weekly","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T01:57:08.278Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"weekly","via":"nav"}
