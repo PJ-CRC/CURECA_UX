@@ -15,18 +15,18 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-270740
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-340783
 ---
 # LI-TSS-WBM-P Confirm Empty
 
-> 기존 화면(작업방 `MS_Empty Waste Bin` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode. LI-TSS-WBM의 [Confirm Empty]로 여는 Popup. Module별 Waste Bin·Liquid Waste Bottle을 비웠음을 확인해 적재율을 리셋
 - 관련 정책: POL-LOD-005
 - 호출하는 화면: MS_Confirm_025, MS_Alert_032
-- 주 프레임: "표준형_로체시스템즈" 줄 365:270740 (Confirm Empty Popup)
-- 다른 프레임: `LI-TSS-WBM-P / 세부정의` [365:271645](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-271645) - [Confirm Empty] 버튼 선택 시 MS_Confirm_025 팝업 (아래 「세부 정의」)
-- 예전 작업방에서 이 CID 이름으로 있던 Door Control 팝업 프레임 2개는 이 페이지에서 `LI-INS-01-P` 이름(365:271034 · 365:271341)이라 `instrument/LI-INS-01-P.md`의 「Empty Waste Bin 진입」으로 옮김
+- 주 프레임: "표준형_로체시스템즈" 줄 7152:340783 (Confirm Empty Popup)
+- 다른 프레임: `LI-TSS-WBM-P / 세부정의` [7152:341688](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-341688) - [Confirm Empty] 버튼 선택 시 MS_Confirm_025 팝업 (아래 「세부 정의」)
+- 같은 자리의 Door Control 팝업 프레임 2개는 `LI-INS-01-P` 이름([7152:341077](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-341077) · [7152:341384](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-341384))이라 여기에 넣지 않음 (`instrument/LI-INS-01-P.md`의 「Empty Waste Bin 진입」)
 
 ## 기존 화면
 
@@ -80,7 +80,7 @@ Button/Tertiary_1Button_36 (10), Tool Tip/Default (8), Icon/Sample (6), Interfac
 
 ### 세부 정의 (원문)
 
-`LI-TSS-WBM-P / 세부정의` (365:271645)
+`LI-TSS-WBM-P / 세부정의` (7152:341688)
 
 - Confirm Empty 팝업 > [Confirm Empty] 버튼 선택 시, MS_Confirm_025 팝업 노출
   - (팝업) Confirm Waste Bin/Bottle emptied? / Confirm emptied. Fill level will reset to 0%. / Cancel | OK

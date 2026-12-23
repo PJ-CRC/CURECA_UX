@@ -15,17 +15,17 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-279841
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-329681
 ---
 # LI-TSS-PSI-SAM-01-03 Insert the sample tube
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load Samples into Trolley)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: MS Mode. Load Samples into Socket Step 3 (하이라이트된 Hole에 Sample 적재)
 - 관련 정책: POL-MAT-002, POL-MAT-003, POL-MAT-004, POL-MAT-005, POL-MAT-006
 - 호출하는 화면: LI-TSS-CMP-01 (Remove), LI-TSS-PSI-SAM-01-04, MS_Confirm_001, MS_Alert_001, MS_Alert_007, MS_Alert_008, MS_Alert_009, MS_Alert_011, MS_Alert_012, MS_Alert_013, MS_Alert_014, MS_Alert_032
 - 다른 프레임: 없음
-- 디스크립션이 가리키지 않는 섹션: `SAM-01 플로우 (Load Samples into Socket)` ([365:278547](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-278547))
+- 디스크립션이 가리키지 않는 섹션: `SAM-01 플로우 (Load Samples into Socket)` ([7152:325616](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-325616))
 
 ## 기존 화면
 

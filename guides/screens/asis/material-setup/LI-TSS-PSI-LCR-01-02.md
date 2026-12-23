@@ -15,17 +15,17 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-295432
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-333193
 ---
 # LI-TSS-PSI-LCR-01-02 Scan the tray
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load consumables and reagents into trolley)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Load Consumables and Reagents into Tray Step 2
 - 관련 정책: POL-MAT-003, POL-MAT-007
 - 호출하는 화면: LI-TSS-PSI-LCR-01-03, MS_Confirm_009, MS_Confirm_026, MS_Alert_001
 - 다른 프레임: 없음
-- 디스크립션이 가리키지 않는 섹션: `LCR-01 플로우 (Load Consumables and Reagents into Tray)` ([365:296419](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-296419))
+- 디스크립션이 가리키지 않는 섹션: `LCR-01 플로우 (Load Consumables and Reagents into Tray)` ([7152:327173](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-327173))
 
 ## 기존 화면
 

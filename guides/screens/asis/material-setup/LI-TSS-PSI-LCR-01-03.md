@@ -15,17 +15,17 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-295647
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-332597
 ---
 # LI-TSS-PSI-LCR-01-03 Load materials
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load consumables and reagents into trolley)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Load Consumables and Reagents into Tray Step 3 (Consumable/Reagent 스캔 → Tray slot 스캔)
 - 관련 정책: POL-MAT-002, POL-MAT-003, POL-MAT-004, POL-MAT-005, POL-MAT-007
 - 호출하는 화면: LI-TSS-CMP-01 (Remove), LI-TSS-PSI-LCR-01-03-01 (Step 1. Guide), LI-TSS-PSI-LCR-01-04, MS_Toast_003, MS_Toast_009, MS_Toast_018, MS_Confirm_010, MS_Confirm_011, MS_Confirm_027, MS_Alert_001, MS_Alert_003, MS_Alert_004, MS_Alert_016, MS_Alert_021, MS_Alert_032
-- 다른 프레임: 세부 정의 [365:296880](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-296880) (LI-TSS-PSI-01 [Skip] Case, MS_Toast_003, 화면 정보 패널 Ver 2.0)
-- 디스크립션이 가리키지 않는 섹션: `LCR-01 플로우 (Load Consumables and Reagents into Tray)` ([365:296419](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-296419))
+- 다른 프레임: 세부 정의 [7152:334066](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-334066) (LI-TSS-PSI-01 [Skip] Case, MS_Toast_003, 화면 정보 패널 Ver 2.0)
+- 디스크립션이 가리키지 않는 섹션: `LCR-01 플로우 (Load Consumables and Reagents into Tray)` ([7152:327173](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-327173))
 
 ## 기존 화면
 
@@ -126,7 +126,7 @@ Icon/Sample (6), Description Number (5), Arrow/Chevron_Down (4), Button/Secondar
 
 ### 세부 정의 (원문)
 
-365:296880 "LI-TSS-PSI-LCR-01-03/ 세부정의"
+7152:334066 "LI-TSS-PSI-LCR-01-03/ 세부정의"
 
 - [LI-TSS-PSI-01] > [Skip] 버튼 선택 시, 노출 CASE 정의
   - (화면) Required Quantity 대신 "Number of filled slots in the tray" (00/10) | Remove | Step 1. Guide | Done
@@ -178,7 +178,7 @@ Icon/Sample (6), Description Number (5), Arrow/Chevron_Down (4), Button/Secondar
 
 ### 케이스
 
-- [Skip] Case: 세부 정의 365:296880
+- [Skip] Case: 세부 정의 7152:334066
 
 ### 버전 메모
 

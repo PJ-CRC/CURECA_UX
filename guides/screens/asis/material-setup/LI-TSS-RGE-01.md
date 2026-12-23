@@ -15,11 +15,11 @@ rules_version:
 provisional: []
 flags: [IA 미등록]
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-266352
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-341771
 ---
 # LI-TSS-RGE-01 View Trolley Info (Scan the trolley)
 
-> 기존 화면(작업방 `MS_View Trolley Info` 페이지, Ver 2.1)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.1)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - **IA 미등록**: IA v1.15 이후 새로 추가된 화면 (`background/todo.md`). 다음 IA 버전에서 CID·이름·Type 확인
 - L-IOS 전용. L-IOS Client Mode: Console Mode (`policy/client-mode-matrix.csv` View Trolley Info). 프레임 LNB는 Material Setup 아래 Empty Waste Bin 다음에 View Trolley Info
@@ -34,7 +34,7 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-266352
 
 - (GNB) Network Status | Instrument | T-IOS | D.A PC | Running | Event | Error | 3 | Warning | 2 | 2026-04-10 11:30 | View Trolley Info (Prep Consumable Trolley Only)
 - (LNB) LIOS | Dashboard | Equipment | RUN | Sample | Material Setup | Group Lots | Prepare Carrier | Load Materials | Empty Waste Bin | View Trolley Info | Setting | Contact us | Terms & Conditions | Keira Knightley
-- Prep consumable trolley | Consumable and reagent reuse guide
+- Prep consumable trolley
 - Scan a consumable trolley or select one from the list.
 - Select Trolley
 - Select a consumable trolley below to view remaining quantities on the details page.

@@ -15,19 +15,18 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-352594
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-339412
 ---
 # LI-TSS-DXI Load Materials
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load PCR Reagents)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
-- 작업방에는 Load Materials 전용 페이지가 없고, Load Materials(DXI) 프레임 · 플로우가 `MS_Prepare Carrier(Load PCR Reagents)` 페이지에 함께 있음
 - 패널의 경로 칸은 「TSS > Load Materials」 (TSS는 Material Setup의 CID 약어라 path는 그대로 둠)
 - L-IOS 전용. L-IOS Client Mode: Console Mode. 장비 배치도에서 Door 영역을 눌러 Door를 열고, Storage QR code를 스캔해 Storage를 열어 적재 가이드 화면으로 감
 - 관련 정책: POL-MAT-001, POL-LOD-002
 - 호출하는 화면: LI-INS-01-P (Door control), LI-TSS-DXI-01 ~ LI-TSS-DXI-09, MS_Toast_012, MS_Alert_001, MS_Alert_026, MS_Alert_031
-- 다른 프레임: 없음. 공통 정의 프레임 365:351692는 LI-TSS-DXI-01에 옮김
-- 디스크립션이 가리키지 않는 섹션: `DXI 플로우 (Load Materials)` ([365:350026](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-350026))
+- 다른 프레임: 없음. 공통 정의 프레임 7152:338510는 LI-TSS-DXI-01에 옮김
+- 디스크립션이 가리키지 않는 섹션: `DXI 플로우 (Load Materials)` ([7152:327488](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-327488))
 
 ## 기존 화면
 
@@ -35,7 +34,7 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-352594
 
 - (GNB) Network Status | Instrument | T-IOS | D.A PC | Running | Event | Error | 3 | Warning | 2 | 2026-04-10 11:30 | Load Materials
 - (LNB) LIOS | Dashboard | Equipment | RUN | Sample | Material Setup | Group Lots | Prepare Carrier | Load Materials | Empty Waste Bin | Setting | Contact us | Terms & Conditions | Keira Knightley
-- Select a task to initiate Drawer Loading | Please scan the QR code in area.
+- Select a task to initiate Material Loading | Please scan the QR code in area.
 - View guide
 - (범례) Unlock | QR code - Touch the green area to open the module door. / Scan the blue area to open the storage unit.
 - (장비 배치도) Sample Storage | Consumable Storage | Sample Pre-treatment | High-throughput Extraction | Flexible Extraction | PCR Setup | Plate Sealing | Universal PCR

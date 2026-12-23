@@ -15,17 +15,17 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-326093
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-336265
 ---
 # LI-TSS-PSI-LPR-02 Scan the socket
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load PCR Reagents)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Load PCR Reagents Step 2
 - 관련 정책: POL-MAT-003, POL-MAT-008
 - 호출하는 화면: LI-TSS-PSI-LPR-03, MS_Confirm_015, MS_Confirm_026, MS_Alert_001
 - 다른 프레임: 없음
-- 디스크립션이 가리키지 않는 섹션: `LPR 플로우 (Load PCR Reagents)` ([365:325381](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-325381))
+- 디스크립션이 가리키지 않는 섹션: `LPR 플로우 (Load PCR Reagents)` ([7152:326583](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-326583))
 
 ## 기존 화면
 
@@ -38,7 +38,6 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-326093
 - Scan the QR code on the PCR reagent socket. / Once the scan is complete, you will be taken to the next screen.
 - PCR 시약 장착할 Socket 스캔 이미지 필요
 - Required Quantity: RP1 00/02 | RP3 00/02 | GI-V 00/03
-- (스크롤 영역) LB Tub (Prep) 00/05 | ASL Standard Tube 03/05 | LB DWP 00/05 | PBS Tub 00/05
 - Next
 - (패널 아래 (2-1)) Scan
 

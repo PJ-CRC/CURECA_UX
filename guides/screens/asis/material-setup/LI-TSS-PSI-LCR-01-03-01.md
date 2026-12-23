@@ -15,17 +15,17 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-295877
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-332401
 ---
 # LI-TSS-PSI-LCR-01-03-01 STEP 1. Guide
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load consumables and reagents into trolley)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode. LI-TSS-PSI-LCR-01-03의 [Step 1. Guide] 또는 데이터 없는 Socket/Frame 스캔 시 자동으로 여는 안내 Popup (Standard Tube Guide, Tub Guide 2장). 팝업이 열린 채 스캔을 받음
 - 관련 정책: POL-MAT-007
 - 호출하는 화면: MS_Toast_003, MS_Toast_010, MS_Toast_011, MS_Confirm_027, MS_Alert_003, MS_Alert_004
-- 다른 프레임: 세부 정의 [365:296734](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-296734) (Tub Guide)
-- 디스크립션이 가리키지 않는 섹션: `LCR-01 플로우 (Load Consumables and Reagents into Tray)` ([365:296419](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-296419))
+- 다른 프레임: 세부 정의 [7152:332542](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-332542) (Tub Guide)
+- 디스크립션이 가리키지 않는 섹션: `LCR-01 플로우 (Load Consumables and Reagents into Tray)` ([7152:327173](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-327173))
 
 ## 기존 화면
 
@@ -77,7 +77,7 @@ layout/spacing (7), Icon/Sample (6), Arrow/Chevron_Down (4), Popup/Data Popup (2
 
 ### 세부 정의 (원문)
 
-365:296734 "LI-TSS-PSI-LCR-01-03-01 / 세부정의"
+7152:332542 "LI-TSS-PSI-LCR-01-03-01 / 세부정의"
 
 - STEP 1. Guide 노출 케이스
 - Tub Guide 노출 케이스
@@ -90,7 +90,7 @@ layout/spacing (7), Icon/Sample (6), Arrow/Chevron_Down (4), Popup/Data Popup (2
 
 ### 케이스
 
-- Tub Guide: 세부 정의 365:296734
+- Tub Guide: 세부 정의 7152:332542
 
 ### 버전 메모
 

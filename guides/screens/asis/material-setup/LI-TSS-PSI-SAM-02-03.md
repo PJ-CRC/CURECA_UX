@@ -15,17 +15,17 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-280542
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-330382
 ---
 # LI-TSS-PSI-SAM-02-03 Confirm the tray
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load Samples into Trolley)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: MS Mode. Load Socket into Tray Step 3
 - 관련 정책: POL-MAT-003, POL-MAT-005, POL-MAT-006
 - 호출하는 화면: LI-TSS-PSI-SAM-02-02 (새 Tray 스캔), LI-TSS-PSI-SAM-02-01 (Add New), LI-TSS-PSI-SAM (Finish), MS_Toast_006, MS_Confirm_003, MS_Alert_001
-- 다른 프레임: 없음. 프레임 안에 `Pop up-tray_partly` 레이어([365:280679](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-280679), Select positions to remove · 「Do you want to remove the 4 selected slots?」)가 화면 위에 겹쳐 있음 - 디스크립션이 가리키지 않아 화면 글자 · 사용 컴포넌트에서 뺌
-- 디스크립션이 가리키지 않는 섹션: `SAM-02 플로우 (Load Socket into Tray)` ([365:278802](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-278802))
+- 다른 프레임: 없음
+- 디스크립션이 가리키지 않는 섹션: `SAM-02 플로우 (Load Socket into Tray)` ([7152:325871](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-325871))
 
 ## 기존 화면
 
@@ -35,7 +35,7 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-280542
 - (LNB) LIOS | Dashboard | Equipment | RUN | Sample | Material Setup | Group Lots | Prepare Carrier | Load Materials | Setting | Contact us | Terms & Conditions | Keira Knightley
 - Load Socket into Tray
 - STEP 1 | Scan the tray | STEP 2 | Scan loaded socket | STEP 3 | Confirm the tray
-- The tray setup is complete. / If you need to set up another tray, click the [Add New] button or scan the QR code on the new tray. / Click [Finish] to go to the Carrier manual screen.
+- The tray setup is complete. / If you need to set up another tray, click the [Add New] button or scan the QR code on the new tray. / Click [Finish] to go to the Carrier main screen.
 - New
 - Add new | Finish
 
