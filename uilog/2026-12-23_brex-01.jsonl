@@ -73,3 +73,4 @@
 {"at":"2026-12-23T05:30:04.934Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
 {"at":"2026-12-23T05:30:05.055Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
 {"at":"2026-12-23T05:30:09.517Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Work","tab":"schedule","label":"새로 보기","key":"reload","el":"button","area":"main","to":""}
+{"at":"2026-12-23T05:30:21.742Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Work","tab":"schedule","label":"새로 보기","key":"reload","el":"button","area":"main","to":""}
