@@ -1,0 +1,13 @@
+{
+  "rev": "20261223-150513_brexui-macbookpro-2-local-3",
+  "by": "Claude",
+  "reqBy": "유병규",
+  "at": "2026-12-23T15:05:13+09:00",
+  "note": "시스템 확인 1번 반영해 줄 지움, 다름 6 → 5",
+  "base": "20261218-162519_brexui-macbookpro-2-local-2",
+  "pc": "BREXui-MacBookPro-2.local",
+  "req": "시스템 확인: J256 이어서 - Q1: 모두 임시 정책으로 등록 (A안, 승인 뒤 본문 수정)",
+  "jobId": "J571",
+  "file": "시스템 확인.md",
+  "orig": true
+}
