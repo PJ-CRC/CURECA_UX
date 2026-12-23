@@ -813,3 +813,6 @@
 {"at":"2026-12-23T08:14:23.212Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - 검사실 (통합 SB&DE)","key":"RAyHpHoetFjEkrfq1VnCXC","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T08:14:23.263Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-23T08:14:24.095Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - 검사실 (기획작업)","key":"axYrTOEsr0BBs5CI8RVjHR","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:14:24.146Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T08:14:31.958Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"Figma 파일 MzMsEJ 탭 닫기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:14:35.091Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
