@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J520",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-23T13:22:16+09:00",
+  "from": "2026-12-23T13:21:48+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "회의록 요약: MS 소모품 트롤리 화면 리뷰 (J520)",
+  "models": {
+    "claude-opus-5-5": 6
+  },
+  "calls": 6,
+  "input": 12,
+  "cacheWrite": 33023,
+  "cacheRead": 237456,
+  "output": 3649,
+  "total": 274140,
+  "usd": 0.3847,
+  "status": "완료",
+  "workMin": 0.4
+}
