@@ -11,3 +11,22 @@
 {"at":"2026-12-23T00:15:30.979Z","pc":"brex-06","team":"cureca","sid":"mxzdlhcqadqf","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-23T00:17:22.532Z","pc":"brex-06","team":"cureca","sid":"mxzdlhcqadqf","t":"click","page":"Figma_Workbench","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-23T00:17:23.130Z","pc":"brex-06","team":"cureca","sid":"mxzdlhcqadqf","t":"view","page":"Home","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T00:45:51.826Z","pc":"brex-06","team":"cureca","sid":"mxzdlhcqadqf","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T01:31:52.059Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T01:32:02.556Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Home","tab":"","label":"설정!","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-23T01:32:02.601Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Account","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T01:32:04.010Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Account","tab":"","label":"시작 안내!","key":"","el":"a","area":"main","to":"Setup"}
+{"at":"2026-12-23T01:32:04.050Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
+{"at":"2026-12-23T01:32:08.068Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Setup","tab":"","label":"✓# Claude 연결","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T01:32:08.773Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Setup","tab":"","label":"# 변경 이력 공유 (깃허브 연결)","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T01:32:10.018Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Setup","tab":"","label":"알림 내역","key":"","el":"a","area":"main","to":"Account"}
+{"at":"2026-12-23T01:32:10.062Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Account","tab":"","from":"Setup","fromTab":"","via":"link"}
+{"at":"2026-12-23T01:32:10.828Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Account","tab":"","label":"시작 안내!","key":"","el":"a","area":"main","to":"Setup"}
+{"at":"2026-12-23T01:32:10.868Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
+{"at":"2026-12-23T01:32:13.018Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Setup","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-23T01:32:13.088Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Setup","fromTab":"","via":"nav"}
+{"at":"2026-12-23T01:32:20.278Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Common_UX_Guide","tab":"rule","label":"설정!","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-23T01:32:20.326Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Account","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-23T01:32:21.606Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Account","tab":"","label":"시작 안내!","key":"","el":"a","area":"main","to":"Setup"}
+{"at":"2026-12-23T01:32:21.648Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Setup","tab":"","from":"Account","fromTab":"","via":"link"}
+{"at":"2026-12-23T01:32:25.221Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Setup","tab":"","label":"깃허브 연결","key":"","el":"button","area":"main","to":""}
