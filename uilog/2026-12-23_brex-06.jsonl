@@ -54,3 +54,9 @@
 {"at":"2026-12-23T01:55:13.850Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Home","tab":"","from":"Accounts","fromTab":"","via":"nav"}
 {"at":"2026-12-23T02:14:44.958Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Home","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":""}
 {"at":"2026-12-23T02:14:45.610Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Home","tab":"","from":"Home","fromTab":"","via":"direct"}
+{"at":"2026-12-23T04:38:35.182Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Home","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-23T04:38:36.667Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Home","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-23T04:38:43.920Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T04:38:43.995Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T04:38:47.108Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ Inventory_tobe(완료) - 대조완료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T04:38:47.925Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"#STAgora&CURECA 세미나 자료Instrument Ⓛ / Ⓣ _re #","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
