@@ -1,0 +1,37 @@
+{
+  "id": "k100261120021_R003",
+  "kind": "request",
+  "reqId": "R003",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-23T11:20:18+09:00",
+  "from": "2026-12-23T11:18:10+09:00",
+  "by": "김주현",
+  "doneBy": "Claude",
+  "pc": "K100261120021",
+  "fileKey": "lzmyUc1czNHErOVqAIwAQ8",
+  "fileName": "2026. STAgora - Admin",
+  "page": "💎Login",
+  "frame": "",
+  "nodeId": "",
+  "text": "C1. 디스크립션의 버전 변경사항(v2.6)도 원래대로 돌려줘 (직전 버전으로), 그리고 취소선은 이번만 표시하지말아줘 (개발에는 변경사항이 없기 때문에 굳이 취소선 필요없음 이번만큼은)\nC2. ㅇㅋ",
+  "models": {
+    "claude-sonnet-5-6": 15
+  },
+  "calls": 15,
+  "input": 31,
+  "cacheWrite": 126740,
+  "cacheRead": 1467641,
+  "output": 14871,
+  "total": 1609283,
+  "usd": 1.605,
+  "status": "완료",
+  "workMin": 2,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 9
+}
