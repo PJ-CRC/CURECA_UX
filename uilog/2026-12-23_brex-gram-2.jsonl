@@ -1,0 +1,3 @@
+{"at":"2026-12-23T03:11:49.997Z","pc":"brex-gram-2","team":"cureca","sid":"mxzk3qi7cu3j","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Home","fromTab":"","via":"direct"}
+{"at":"2026-12-23T03:11:51.926Z","pc":"brex-gram-2","team":"cureca","sid":"mxzk3qi7cu3j","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-23T03:11:57.721Z","pc":"brex-gram-2","team":"cureca","sid":"mxzk3qi7cu3j","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
