@@ -78,3 +78,6 @@
 {"at":"2026-12-23T05:58:54.103Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
 {"at":"2026-12-23T07:38:42.026Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T07:39:44.254Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:39:47.253Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:39:50.380Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"minutes","label":"다시 요약 정리","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:39:52.697Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"minutes","label":"요청","key":"","el":"button","area":"dialog","to":""}
