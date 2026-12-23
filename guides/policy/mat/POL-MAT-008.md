@@ -36,11 +36,11 @@ replaced_by:
 8. PCR Socket 하나에는 PCR box를 최대 2개(A·B slot) 담고, 몇 개를 담을지는 사용자가 정함. Allplex™ HPV28 Detection은 구성 Tube가 많아 Socket 하나에 1개만 담으며, 담으면 가득 찬 것으로 봄. 다른 box가 있는 Socket에 HPV28을 스캔해도 MS_Alert_011임.
 9. MM Tube 용 Socket을 PCR box 단계에서 스캔하면 MS_Confirm_015, PCR box가 담긴 Socket을 MM Tube 단계에서 스캔하면 MS_Confirm_017을 보여 줌.
 10. MM Tube는 Barcode가 없고 모두 같은 Tube임. 하나씩 읽지 않고 PCR Socket을 MM Tube 용으로 정하며, Socket 하나에 14개를 꽉 채워 넣는 것이 정책임. 위치값이 필요 없어 [Remove]를 두지 않음.
-11. 고른 Sample Trolley가 있으면 Load PK/IC Tubes·Load PCR Reagents도 필요 수량을 보여 줌. 필요 목록에 없는 PK/IC Tube·PCR box는 MS_Confirm_027, 다른 Sample Trolley를 골라 구성한 Socket은 MS_Confirm_026을 보여 줌(POL-MAT-007 규칙 3과 같음). Skip이면 이 둘은 나오지 않고, 그 밖의 Confirm·Alert 판단은 같음.
+11. 고른 Sample Trolley가 있으면 Load PK/IC Tubes·Load PCR Reagents도 필요 수량을 보여 줌. 필요 목록에 없는 PK/IC Tube·PCR box는 MS_Confirm_027, 다른 Sample Trolley를 골라 구성한 Socket은 MS_Confirm_026을 보여 줌(POL-MAT-007 규칙 3과 같음). Skip이면 이 둘은 나오지 않고, 그 밖의 Confirm·Alert 판단은 같음. 카운터는 Trolley를 고르면 스캔한 수 / 필요 수량(디폴트 0/M), Skip이면 스캔한 수 / Socket에 넣을 수 있는 수(PK/IC Tube 0/48, PCR box 0/2)임.
 
 ## 예외
 
-- 한 G10 Socket에 PK와 IC가 함께 들어갈 때 칸 배정 규칙과 디폴트 카운터("0/M", "0/48")는 확인 필요 (MS3-a)
+- 한 G10 Socket에 PK와 IC가 함께 들어갈 때 칸 배정 규칙은 확인 필요 (MS3-a)
 - PK Tube·IC Tube의 Lot 구성 판단과 Group Lots(Universal Cartridge Kit: EB Tub + MB Tube + PK Tube)와의 관계는 POL-MAT-009
 
 ## 근거
@@ -56,3 +56,4 @@ replaced_by:
 | | 2026-11-03 | 최초 작성 (이전 ID: 팀원 POL-MAT-03·04) | |
 | | 2026-12-03 | MS 카탈로그 다시 정리에 맞춤: MS_Alert_025 뺌(같은 Expiration Date 조건 없앰, 규칙 5 · 7), MS_Confirm_026 · 027 넣음(규칙 11) | `alert/alert-catalog-ms.csv` |
 | | 2026-12-15 | 규칙 4 단서(IC가 없는 PCR box는 Lot 없이 적재)를 뺌: IC Tube 유무와 상관없이 모든 PCR box가 Lot을 구성함 | DS-0015 |
+| | 2026-12-23 | 규칙 11에 카운터 기준(Trolley를 고르면 0/M, Skip이면 0/48 · 0/2)을 더하고, 예외의 확인 필요에서 디폴트 카운터를 뺌(칸 배정은 그대로 남음) | 작업방 `Page 70`(2026-12-23 AS IS 화면 정의서) LI-TSS-PSI-PKI-03 · LPR-03 디스크립션 2와 세부 정의 |
