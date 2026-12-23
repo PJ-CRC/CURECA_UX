@@ -106,14 +106,30 @@ function topFrames(pg) {
 }
 // 링크 노드가 있는 페이지(수정 가능 페이지): 링크가 페이지면 바로, 아니면 노드를 한 번만 찾아 기억한다
 var linkPageId = null;   // var: 위쪽 workPageId()가 먼저 불러도 오류가 나지 않게
+//  못 찾았으면 기억하지 않고 부를 때마다(10초) 다시 찾는다(2026-12-23): 예전에는 켤 때 한 번 실패하면(Figma가 10초 안에 답하지 못함 등) 링크가 맞아도 계속 Check였다
+var linkMoved = false;   // 링크의 페이지가 지워져 팀 링크(link.alt)의 페이지를 쓰는 중
+var linkWhy = '';   // 못 찾은 이유(창의 Check에 보인다)
 async function resolveLinkPage() {
-  if (linkPageId !== null) return linkPageId;
+  if (linkPageId && figma.root.children.some(p => p.id === linkPageId)) return linkPageId;   // 켜 둔 사이 그 페이지가 지워졌으면 다시 찾는다
+  linkMoved = false;
   linkPageId = '';
-  if (!link || link.key !== figma.fileKey || !link.node) return linkPageId;
+  if (!figma.fileKey) { linkWhy = '이 파일의 키를 읽지 못했습니다 · Figma 데스크톱에서 플러그인을 지우고 figma_plugin/manifest.json으로 다시 등록해 주세요'; return ''; }
+  if (!link || link.key !== figma.fileKey) { linkWhy = '지금 연 파일의 작업 링크가 Workbench에 없습니다(파일 키 ' + figma.fileKey.slice(0, 6) + (link ? ', Workbench 링크는 ' + link.key.slice(0, 6) : '') + ') · Workbench에 이 파일의 링크를 추가하거나, 링크의 파일을 열어 주세요'; return ''; }
+  if (!link.node) { linkWhy = '작업 링크에 페이지가 없습니다 · Workbench에서 작업 페이지를 골라 주세요'; return ''; }
   const pg = figma.root.children.find(p => p.id === link.node);
   if (pg) return (linkPageId = pg.id);
-  let n = await figma.getNodeByIdAsync(link.node);
+  const want = link.node;
+  let n = null;
+  try { n = await figma.getNodeByIdAsync(want); } catch (e) { linkWhy = 'Figma가 아직 작업 페이지를 불러오지 못했습니다 · 10초마다 다시 찾습니다'; return ''; }
   while (n && n.type !== 'PAGE') n = n.parent;
+  if (!link || link.node !== want) return linkPageId || '';   // 찾는 사이 링크가 바뀌었으면 다음 차례에
+  if (!n && link.alt && link.alt !== want) {   // 지워졌으면 팀 링크(계정 관리 › 팀 프로젝트)의 페이지로
+    try { n = await figma.getNodeByIdAsync(link.alt); } catch (e) { linkWhy = 'Figma가 아직 새 작업 페이지를 불러오지 못했습니다 · 10초마다 다시 찾습니다'; return ''; }
+    while (n && n.type !== 'PAGE') n = n.parent;
+    if (!link || link.node !== want) return linkPageId || '';
+    linkMoved = !!n;
+  }
+  if (!n) linkWhy = '작업 링크의 화면이 이 파일에 없습니다(지웠거나 바뀜) · Workbench에서 작업 페이지를 다시 골라 주세요';
   return (linkPageId = n ? n.id : '');
 }
 function pageInfo(pg, withFrames) {
@@ -136,7 +152,7 @@ async function sendPageList() {
     if (DIVIDER.test(pg.name)) return;
     await pg.loadAsync();
     if (pg !== figma.currentPage) return;   // 불러오는 사이 다른 페이지로 갔으면 그 페이지 차례에 보낸다
-    figma.ui.postMessage(Object.assign({ type: 'page-frames', page: pageInfo(pg, true) }, fileMeta()));
+    figma.ui.postMessage(Object.assign({ type: 'page-frames', page: pageInfo(pg, true), all: figma.root.children.filter(p => !DIVIDER.test(p.name)).map(p => ({ id: p.id, name: p.name })) }, fileMeta()));
   } catch (err) { console.warn('페이지 목록 보내기: ' + (err && err.message || err)); }
 }
 // 지금 보고 있는 페이지에서 최상위 프레임 · 섹션을 추가 · 삭제 · 이름 변경 · 이동하면 그 페이지 목록을 다시 보낸다(2초 모아서)
@@ -168,7 +184,7 @@ watchList();
 // 창에 보일 상태: 파일 이름, 작업 페이지 이름, 지금 작업 페이지를 보고 있는지(자동 캡처는 그때만)
 function pageState() {
   const wid = workPageId(), wp = wid ? figma.root.children.find(p => p.id === wid) : null;
-  return { fileName: figma.root.name, workName: wp ? wp.name : '', onWork: !!wid && figma.currentPage.id === wid };
+  return { fileName: figma.root.name, workName: wp ? wp.name : '', why: wp ? '' : linkWhy, onWork: !!wid && figma.currentPage.id === wid };
 }
 figma.on('currentpagechange', () => {
   watchShl();
@@ -439,7 +455,7 @@ figma.ui.onmessage = async msg => {
       if (JSON.stringify(msg.link || null) !== JSON.stringify(link)) { link = msg.link || null; linkPageId = null; }
       await resolveLinkPage();
       watchShl();
-      figma.ui.postMessage(Object.assign({ type: 'set-link-done', reqId: msg.reqId, fileKey: figma.fileKey || '', editablePageId: linkPageId || '' }, pageState()));
+      figma.ui.postMessage(Object.assign({ type: 'set-link-done', reqId: msg.reqId, fileKey: figma.fileKey || '', editablePageId: linkPageId || '', moved: linkMoved }, pageState()));
       return;
     }
     // Workbench의 「캡처 받기」 요청: 지금 열린 페이지의 프레임만 받는다(다른 페이지는 불러오지 않고 Claude에게 맡긴다)
