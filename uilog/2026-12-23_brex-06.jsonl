@@ -111,3 +111,5 @@
 {"at":"2026-12-23T05:11:09.459Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"+","key":"ptAdd","el":"button","area":"main","to":""}
 {"at":"2026-12-23T05:11:30.610Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"열기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T05:11:30.680Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T05:11:48.567Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지Figma 파일 Bz#THt","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T05:11:50.179Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"Claude에게 목록 만들기 요청","key":"askCat","el":"button","area":"dialog","to":""}
