@@ -15,18 +15,18 @@ rules_version:
 provisional: []
 flags: [IA 미등록]
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-266594
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-342013
 ---
 # LI-TSS-RGE-02 View Trolley Info (Confirm the slot)
 
-> 기존 화면(작업방 `MS_View Trolley Info` 페이지, Ver 2.1)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.1)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - **IA 미등록**: IA v1.15 이후 새로 추가된 화면 (`background/todo.md`). 다음 IA 버전에서 CID·이름·Type 확인
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Consumable Trolley의 floor·Tray slot별 남은 Consumable·Reagent와 재사용(Reuse) 상태, 처리 안내를 보는 화면 (기획 프레임 2359px)
 - 관련 정책: (정책 작성 전)
 - 호출하는 화면: LI-TSS-RGE-01 (Finish)
-- 관련: LI-TSS-RGE-02-01의 Confirm_023 문구 질문은 `background/todo.md` 4절 "논의 대상으로 옮길 질문"에 있음(예전 `old-screen-fixes/LI-TSS-RGE-02-01.md` R01, 2026-11-17 옮김). LI-TSS-RGE-02-01 기획 프레임은 이 페이지에도 없어 이 파일로 옮기지 않음
-- 다른 프레임: `LI-TSS-RGE-02 / 세부정의` [365:267117](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-267117) - (3-1) handling guide 팝업의 노출 케이스 5개(아래 「케이스」). 디스크립션 번호 없음
+- 관련: LI-TSS-RGE-02-01의 Confirm_023 문구 질문은 `background/todo.md` 4절 "논의 대상으로 옮길 질문"에 있음(예전 `old-screen-fixes/LI-TSS-RGE-02-01.md` R01, 2026-11-17 옮김). LI-TSS-RGE-02-01 기획 프레임은 없어 이 파일로 옮기지 않음
+- 다른 프레임: `LI-TSS-RGE-02 / 세부정의` [7152:342536](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-342536) - (3-1) handling guide 팝업의 노출 케이스 5개(아래 「케이스」). 디스크립션 번호 없음
 
 ## 기존 화면
 
@@ -92,7 +92,7 @@ layout/spacing (8), Description Number (8), Icon/Sample (6), Arrow/Chevron_Down 
 
 ### 케이스
 
-`LI-TSS-RGE-02 / 세부정의` (365:267117) 「팝업 노출 케이스」 - (3-1) handling guide 팝업이 Tray slot 항목마다 바뀜
+`LI-TSS-RGE-02 / 세부정의` (7152:342536) 「팝업 노출 케이스」 - (3-1) handling guide 팝업이 Tray slot 항목마다 바뀜
 
 | 케이스 | 팝업 제목 | Slot Status | 안내 문구 |
 |---|---|---|---|

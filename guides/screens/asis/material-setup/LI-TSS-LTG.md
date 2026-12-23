@@ -15,17 +15,17 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-259778
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-328600
 ---
 # LI-TSS-LTG Group Lots
 
-> 기존 화면(작업방 `MS_Group Lots` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode
 - 관련 정책: POL-MAT-001, POL-MAT-009
 - 호출하는 화면: LI-TSS-LTG-01-01, LI-TSS-LTG-02-01
 - 다른 프레임: 없음
-- 디스크립션이 가리키지 않는 섹션: `LTG 플로우 (Group Lots)` ([365:259217](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-259217))
+- 디스크립션이 가리키지 않는 섹션: `LTG 플로우 (Group Lots)` ([7152:326086](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-326086))
 
 ## 기존 화면
 

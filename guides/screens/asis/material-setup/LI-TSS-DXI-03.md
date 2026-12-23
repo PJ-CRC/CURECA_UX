@@ -15,18 +15,17 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-351094
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-337912
 ---
 # LI-TSS-DXI-03 MB Tube Storage
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load PCR Reagents)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
-- 작업방에는 Load Materials 전용 페이지가 없고, Load Materials(DXI) 프레임 · 플로우가 `MS_Prepare Carrier(Load PCR Reagents)` 페이지에 함께 있음
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Flexible Extraction의 MB Tube Storage에 MB Tube 적재 (위치 스캔 없음)
 - 관련 정책: POL-MAT-002, POL-MAT-004, POL-LOD-002
 - 호출하는 화면: LI-TSS-DXI (Done), MS_Confirm_024, MS_Confirm_028 (Remove), MS_Toast_003, MS_Toast_015, MS_Alert_001, MS_Alert_003, MS_Alert_004, MS_Alert_027, MS_Alert_029, MS_Alert_030, MS_Alert_032
 - 다른 프레임: 없음. Required Quantity 버튼 세부 정의는 LI-TSS-DXI-02, 공통 정의는 LI-TSS-DXI-01
-- 디스크립션이 가리키지 않는 섹션: `DXI 플로우 (Load Materials)` ([365:350026](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-350026))
+- 디스크립션이 가리키지 않는 섹션: `DXI 플로우 (Load Materials)` ([7152:327488](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-327488))
 
 ## 기존 화면
 
@@ -36,9 +35,9 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-351094
 - (LNB) LIOS | Dashboard | Equipment | RUN | Sample | Material Setup | Group Lots | Prepare Carrier | Load Materials | Setting | Contact us | Terms & Conditions | Keira Knightley
 - Check required quantities for each module. | Required Quantity (Accordion)
 - Flexible Extraction (N) > MB Tube Storage
-- Scan the QR code of the MB Tube. / Insert MB Tube into storage slot. / Repeat the action until you have loaded the required quantity. / Close the door and check the lock. / Click [Done] to go to the Load Materials manual.
+- Scan the QR code of the MB Tube. / Insert MB Tube into storage slot. / Repeat the action until you have loaded the required quantity. / Close the door and check the lock. / Click [Done] to go to the Load Materials main screen.
 - Number of filled slots in the storage | Remove
-- 02/12 | N/M
+- N/M
 - Done
 
 ### 사용 컴포넌트

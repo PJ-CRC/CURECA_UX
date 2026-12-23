@@ -15,17 +15,17 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-280154
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-329994
 ---
 # LI-TSS-PSI-SAM-01-04 Confirm the socket
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load Samples into Trolley)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: MS Mode. Load Samples into Socket Step 4
 - 관련 정책: POL-MAT-003, POL-MAT-005, POL-MAT-006
 - 호출하는 화면: LI-TSS-PSI-SAM-01-02 (새 Sample 스캔), LI-TSS-PSI-SAM-01-01 (Add New), LI-TSS-PSI-SAM (Finish), MS_Toast_004, MS_Confirm_001, MS_Alert_001, MS_Alert_007, MS_Alert_008, MS_Alert_009
 - 다른 프레임: 없음
-- 디스크립션이 가리키지 않는 섹션: `SAM-01 플로우 (Load Samples into Socket)` ([365:278547](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-278547))
+- 디스크립션이 가리키지 않는 섹션: `SAM-01 플로우 (Load Samples into Socket)` ([7152:325616](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-325616))
 
 ## 기존 화면
 
@@ -35,7 +35,7 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-280154
 - (LNB) LIOS | Dashboard | Equipment | RUN | Sample | Material Setup | Group Lots | Prepare Carrier | Load Materials | Setting | Contact us | Terms & Conditions | Keira Knightley
 - Load Samples into Socket
 - STEP 1 | Scan the sample tube | STEP 2 | Scan the socket | STEP 3 | Insert the sample tube | STEP 4 | Confirm the socket
-- The socket setup is complete. / If you need to set up another socket, click the [Add New] button or scan the barcode on the new sample tube. / Click [Finish] to go to the Carrier manual screen.
+- The socket setup is complete. / If you need to set up another socket, click the [Add New] button or scan the barcode on the new sample tube. / Click [Finish] to go to the Carrier main screen.
 - New
 - Add new | Finish
 

@@ -3,7 +3,7 @@ cid: LI-TSS-LTG-02-02
 pair_cid:
 tl_relation: 단독
 title: Scan the reagents
-path: IC reagent Setup > Group PCR Reagent Kit
+path: Group PCR Reagent Kit > Scan the reagents
 type: Page
 version: 2.0
 date: 2026-06-15
@@ -15,14 +15,13 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-260035
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-342864
 ---
 # LI-TSS-LTG-02-02 Scan the reagents
 
-> 기존 화면(작업방 `MS_Group Lots` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Group PCR Reagent Kit Step 2 (PCR Box 구성품 스캔)
-- 화면 ID: Figma 프레임 이름은 `LI-TSS-LTG-02-02`, 패널의 CID는 `LI-TSS-LTG-02-01`(화면 이름 Scan the IC Tube, 경로 IC reagent Setup > Group PCR Reagent Kit)로 서로 다름. 디스크립션 흐름(PCR Box 스캔 → 구성품 스캔 → Lot 확인)대로 이 화면을 02-02로 정함(2026-12-03 결정). 제목은 Step 표시의 `Scan the reagents`
 - 관련 정책: POL-INV-007 (`cids`에 있음), POL-MAT-009
 - 호출하는 화면: LI-TSS-LTG-02-03 (Done), Confirm_029 (Reset), MS_Confirm_024, MS_Alert_001, MS_Alert_002, MS_Alert_004, MS_Alert_005, MS_Alert_032
 - 다른 프레임: 없음
@@ -35,7 +34,7 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-260035
 - (GNB) Network Status | Instrument | T-IOS | D.A PC | Running | Event | Error | 3 | Warning | 2 | 2026-04-10 11:30 | Group Lots
 - (LNB) LIOS | Dashboard | Equipment | RUN | Sample | Material Setup | Group Lots | Prepare Carrier | Load Materials | Setting | Contact us | Terms & Conditions | Keira Knightley
 - Group PCR Reagent Kit
-- STEP 1 | STEP 1 | Scan the PCR Box | Scan the Tub barcode | STEP 2 | Scan the MB barcode | STEP 2 | Scan the reagents | STEP 3 | Scan the PK barcode | STEP 3 | Confirm the Lot grouping | STEP 4 | Confirm the mapping
+- STEP 1 | Scan the PCR Box | STEP 2 | Scan the reagents | STEP 3 | Confirm the Lot grouping
 - Scan the reagent tubes barcode in the PCR Box. / When Lot grouping is complete, click the [Done] button below.
 - Reagent tubes
 - Group PCR Reagent Kit details | Reset
@@ -43,7 +42,6 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-260035
 - EM1 | SD2
 - RNase-free Water | SD3
 - PC | IC Tube
-- LB Tub (Prep) | ASL Standard Tube | LB DWP | PBS Tub | 00/05 | 03/05 | 00/05 | 00/05 (같은 줄이 한 번 더 겹쳐 있음)
 - Done
 
 ### 사용 컴포넌트
@@ -100,4 +98,4 @@ Icon/Sample (6), Arrow/Chevron_Down (4), Description Number (4), Button/Secondar
 
 ### 버전 메모
 
-- 없음
+- v2.1.2 update / PCR Box 플로우 수정 및 화면 추가 / 버튼명 수정 [Remove → Reset]

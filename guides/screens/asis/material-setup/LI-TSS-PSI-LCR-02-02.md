@@ -15,17 +15,17 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-297431
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-333043
 ---
 # LI-TSS-PSI-LCR-02-02 Scan loaded tray
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load consumables and reagents into trolley)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Load Tray into Trolley (Consumable) Step 2 (Tray 스캔 → Trolley floor 스캔). 패널의 화면 칸은 「Prepare Carrier(2/3)」(제목은 스텝 이름)
 - 관련 정책: POL-MAT-002, POL-MAT-003, POL-MAT-004, POL-MAT-005, POL-MAT-007, POL-LOD-001
 - 호출하는 화면: LI-TSS-CMP-01 (Remove), LI-TSS-PSI-LCR-02-03, MS_Toast_003, MS_Toast_007, MS_Toast_018, MS_Confirm_007, MS_Confirm_008, MS_Alert_001, MS_Alert_019, MS_Alert_022, MS_Alert_023, MS_Alert_032
 - 다른 프레임: 없음
-- 디스크립션이 가리키지 않는 섹션: `LCR-02 플로우 (Load Tray into Trolley)` ([365:297076](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-297076))
+- 디스크립션이 가리키지 않는 섹션: `LCR-02 플로우 (Load Tray into Trolley)` ([7152:326951](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-326951))
 
 ## 기존 화면
 

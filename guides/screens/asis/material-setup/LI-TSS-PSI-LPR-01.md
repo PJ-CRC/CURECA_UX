@@ -15,17 +15,17 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-325925
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-336097
 ---
 # LI-TSS-PSI-LPR-01 Check the PCR reagent
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load PCR Reagents)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Load PCR Reagents Step 1. LI-TSS-PSI-01에서 Trolley를 고르면 보이는 필요 수량 확인 화면 ([Skip]이면 이 화면 없이 LPR-02)
 - 관련 정책: POL-INV-007 (`cids`에 있음), POL-MAT-008
 - 호출하는 화면: LI-TSS-PSI-LPR-02 (Next), MS_Confirm_024
 - 다른 프레임: 없음
-- 디스크립션이 가리키지 않는 섹션: `LPR 플로우 (Load PCR Reagents)` ([365:325381](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-325381))
+- 디스크립션이 가리키지 않는 섹션: `LPR 플로우 (Load PCR Reagents)` ([7152:326583](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-326583))
 
 ## 기존 화면
 

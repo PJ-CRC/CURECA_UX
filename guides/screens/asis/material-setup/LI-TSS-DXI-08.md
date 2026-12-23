@@ -15,20 +15,19 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-353127
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-339945
 ---
 # LI-TSS-DXI-08 Buffer Cartridge cap refill
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load PCR Reagents)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
-- 작업방에는 Load Materials 전용 페이지가 없고, Load Materials(DXI) 프레임 · 플로우가 `MS_Prepare Carrier(Load PCR Reagents)` 페이지에 함께 있음
 - L-IOS 전용. L-IOS Client Mode: Console Mode. LI-TSS-DXI의 [Refill Cartridge Cap]으로 여는 Popup. Flexible Extraction Module마다 Spare Cap 5개 보충을 확인
 - 관련 정책: POL-LOD-004
 - 관련 논의: DS-0016 (2026-11-27 고객 결정) - 버튼 Confirm refill → Confirm, 안내 문구 [Confirm]. 언어셋 v0.06 LID-MAS-436 · 438
 - 호출하는 화면: MS_Confirm_021, MS_Alert_032
-- 다른 프레임: 세부 정의 [365:353078](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-353078) (Module N대 / 1대 Case)
+- 다른 프레임: 세부 정의 [7152:339896](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-339896) (Module N대 / 1대 Case)
 - 프레임 뒤 화면 LNB에 「Empty Waste Bin」 메뉴가 더 있음
-- 디스크립션이 가리키지 않는 섹션: `DXI 플로우 (Load Materials)` ([365:350026](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-350026))
+- 디스크립션이 가리키지 않는 섹션: `DXI 플로우 (Load Materials)` ([7152:327488](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-327488))
 
 ## 기존 화면
 
@@ -44,7 +43,7 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-353127
 
 ### 사용 컴포넌트
 
-Icon/Sample (6), Arrow/Chevron_Down (4), Popup/Data Popup (3), Square (3), layout/spacing (2), Description Number (2), Arrow/Chevron_Up (1), Interface/Lock_Off_Outlined (1), profile (1), Layout/Align_Right_05_Solid (1), Tool Tip/Default (1)
+Icon/Sample (6), Arrow/Chevron_Down (4), Popup/Data Popup (3), Square (3), layout/spacing (2), Description Number (2), Arrow/Chevron_Up (1), profile (1), Layout/Align_Right_05_Solid (1), Tool Tip/Default (1)
 
 ### 디스크립션 (원문)
 
@@ -64,14 +63,14 @@ Icon/Sample (6), Arrow/Chevron_Down (4), Popup/Data Popup (3), Square (3), layou
 
 ### 세부 정의 (원문)
 
-365:353078 "LI-TSS-DXI-08 / 세부정의"
+7152:339896 "LI-TSS-DXI-08 / 세부정의"
 
 - Flexible Extraction N대인 경우 노출 Case: Buffer Cartridge Cap Refill / Flexible Extraction (1)·(2)·(3) 각 Confirm / Open the module storage and refill the five Spare Caps. After refilling, click [Confirm]. / Spare Caps
 - Flexible Extraction 1대인 경우 노출 Case: Buffer Cartridge Cap Refill / Flexible Extraction | Confirm / 같은 안내 문구 / Spare Caps
 
 ### 케이스
 
-- Module N대 / 1대: 세부 정의 365:353078
+- Module N대 / 1대: 세부 정의 7152:339896
 
 ### 버전 메모
 

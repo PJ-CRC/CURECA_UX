@@ -15,17 +15,18 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-326563
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-336735
 ---
 # LI-TSS-PSI-LPR-03 Scan the PCR reagent
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load PCR Reagents)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Load PCR Reagents Step 3 (PCR Box를 스캔해 하이라이트된 자리에 적재, Socket당 PCR Box 2개 A·B)
 - 관련 정책: POL-MAT-002, POL-MAT-003, POL-MAT-004, POL-MAT-005, POL-MAT-008
 - 호출하는 화면: LI-TSS-CMP-01 (Remove), LI-TSS-PSI-LPR-04, MS_Confirm_016, MS_Confirm_027, MS_Alert_001, MS_Alert_003, MS_Alert_004, MS_Alert_011, MS_Alert_014, MS_Alert_024, MS_Alert_032
-- 다른 프레임: 세부 정의 [365:326271](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-326271) (노출 이미지 Case, [Skip] Case)
-- 디스크립션이 가리키지 않는 섹션: `LPR 플로우 (Load PCR Reagents)` ([365:325381](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-325381))
+- 다른 프레임: 세부 정의 [7152:336443](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-336443) (노출 이미지 Case, [Skip] Case)
+- 취소선(제거됨): 1 오류 1 Case 5 "IC Tube가 없는 PCR Box는 Lot 없이 적재" (→ IC Tube 유무와 상관없이 모든 PCR 박스는 Lot 구성 필요)
+- 디스크립션이 가리키지 않는 섹션: `LPR 플로우 (Load PCR Reagents)` ([7152:326583](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-326583))
 
 ## 기존 화면
 
@@ -39,7 +40,6 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-326563
 - (Socket 그림) 2 | 1
 - Required Quantity | Remove
 - RP1 00/02 | RP3 00/02 | GI-V 00/03
-- (스크롤 영역) LB Tub (Prep) 00/05 | ASL Standard Tube 03/05 | LB DWP 00/05 | PBS Tub 00/05
 - Done
 
 ### 사용 컴포넌트
@@ -74,7 +74,8 @@ Icon/Sample (6), Description Number (5), Arrow/Chevron_Down (4), Frame (1), Arro
     - ㄴ MS_Alert_014 팝업 노출
   - Case 5) Lot 구성하지 않은 PCR Box를 스캔한 경우
     - ㄴ MS_Alert_024 팝업 노출
-    - ㄴ IC Tube가 없는 PCR Box는 Lot 없이 적재
+    - ~~ㄴ IC Tube가 없는 PCR Box는 Lot 없이 적재~~
+    - ㄴ IC Tube 유무와 상관없이 모든 PCR 박스는 Lot 구성 필요
 
 #### 2. Required Quantity
 
@@ -107,7 +108,7 @@ Icon/Sample (6), Description Number (5), Arrow/Chevron_Down (4), Frame (1), Arro
 
 ### 세부 정의 (원문)
 
-365:326271 "LI-TSS-PSI-LPR-03 / 세부정의"
+7152:336443 "LI-TSS-PSI-LPR-03 / 세부정의"
 
 - Reagent box 스캔 시, 노출 이미지 CASE 정의
   - RP 적재 이미지 | GI 적재 이미지 | HPV 적재 이미지 | STI 적재 이미지
@@ -117,13 +118,13 @@ Icon/Sample (6), Description Number (5), Arrow/Chevron_Down (4), Frame (1), Arro
     - 짝수 번 째, 노출 이미지 (2 / 1)
   - [Allplex HPV 28] 스캔 시 → 순번 없이 이미지 only 노출
 - [LI-TSS-PSI-01] > [Skip] 버튼 선택 시, 노출 CASE 정의 (화면 정보 Ver 2.0, 2026.06.15, BREX, 경로 Load PCR Reagents > Scan the PCR reagent)
-  - (화면) Required Quantity 대신 (1-2) "Number of filled PCR Boxes in the socket" 00/02 (02/12 글자가 겹쳐 있음) | Remove | Done (왼쪽 아래 Remove 글자도 있음)
+  - (화면) Required Quantity 대신 (1-2) "Number of filled PCR Boxes in the socket" 00/02 | Remove | Done (왼쪽 아래 Remove 글자도 있음)
   - 1 PCR reagent box 스캔: 정의 및 스캔 정상 or 오류 Case 위와 동일
     - (1-1) PCR 시약 개수: 디폴트 : 00/02. 스캔한 PCR 박스 수 / Socket에 적재 가능한 PCR Box 개수
 
 ### 케이스
 
-- 노출 이미지 Case, [Skip] Case: 세부 정의 365:326271
+- 노출 이미지 Case, [Skip] Case: 세부 정의 7152:336443
 
 ### 버전 메모
 
