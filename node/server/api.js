@@ -62,7 +62,9 @@ const catBusy = new Set();   // 토큰으로 목록을 받는 중인 파일(같�
 const catFail = {};          // 받지 못한 파일 → 다시 해 볼 시각(ms)
 on('GET', '/api/projects', ({ T }) => {
   // 지금 팀의 팀 프로젝트는 이 PC에 없으면 바로 등록한다(작업 페이지는 링크의 노드로 처음 정하고, 그 뒤는 담당자가 고른다)
-  const teamItems = core.readTeamProjects(T.team), steps = core.projSteps(teamItems);
+  // 구분별 담당자(2026-12-23): 로그인 계정이 볼 수 없는 구분의 프로젝트는 탭 · 자동 등록 · 프로젝트 목록에서 뺀다
+  const vis = core.visibleTeamProjects(T.team), teamItems = vis.map((x) => x.item), steps = vis.map((x) => x.step);
+  const hidden = new Set(core.readTeamProjects(T.team).map((x) => x.key).filter((k) => !teamItems.some((y) => y.key === k)));
   for (const tp of teamItems) if (testKey(tp.key) && !readProj(tp.key) && helpers.ensureProj) { try { helpers.ensureProj(tp.key, tp.link); const pj = readProj(tp.key); if (pj && tp.name && !pj.name) { pj.name = tp.name; helpers.saveProj(pj); } } catch (e) {} }
   // 팀 링크 따라가기(2026-11-20): 계정 관리 › 팀 프로젝트의 링크(작업 페이지)가 이 PC에 아직 들어오지 않았으면(처음 · 팀 링크가 바뀜) 이 PC의 작업 페이지도 그 페이지로 바꾼다.
   //  들어온 링크는 project.json teamLink에 남겨, 그 뒤 담당자가 이 PC에서 고른 작업 페이지는 팀 링크가 다시 바뀔 때까지 그대로 둔다.
@@ -93,7 +95,7 @@ on('GET', '/api/projects', ({ T }) => {
   const list = [];
   let dirs = []; try { dirs = fs.readdirSync(C.projRoot, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name); } catch (e) {}
   for (const d of dirs) {
-    const p = readProj(d); if (!p) continue;
+    const p = readProj(d); if (!p || hidden.has(p.key)) continue;
     let shots = 0; try { shots = fs.readdirSync(path.join(C.projRoot, d, 'shots'), { withFileTypes: true }).filter((x) => x.isFile()).length; } catch (e) {}
     list.push({ key: p.key, name: p.name, link: p.link, editablePageId: p.editablePageId, editablePageName: p.editablePageName, uxGuideLink: p.uxGuideLink,
       hasCatalog: core.exists(path.join(C.projRoot, d, 'catalog.json')), shots, isDefault: p.key === workKey() });
@@ -842,8 +844,11 @@ on('GET', '/api/accounts', ({ req }) => {
 on('GET', '/api/teamprojects', ({ req, T }) => {
   const L = core.readTeamProjects(T.team), st = core.projSteps(L);
   const items = L.map((p, i) => ({ ...p, group: core.projGroup(p), step: st[i], registered: !!readProj(p.key) }));
-  const mineOk = !core.isBrowser(req) || !core.authRequired() || core.myTeams().includes(T.team);
-  return { team: T.team, items, canEdit: core.canManage(req, 'teamProjects') && mineOk };
+  const mineOk = !core.isBrowser(req) || !core.authRequired() || core.myTeams().includes(T.team), canEdit = core.canManage(req, 'teamProjects') && mineOk;
+  // 구분별 담당자(2026-12-23): 고치는 사람에게만 담당자 · 고를 수 있는 팀 계정을 준다
+  const gs = core.readTeamGroups(T.team), groups = {}; for (const g of Object.keys(gs)) groups[g] = core.groupViewers(gs, g);
+  const members = !canEdit ? [] : core.readAccounts().filter((a) => !a.admin && a.active !== false && core.userTeams(a).includes(T.team)).map((a) => ({ id: String(a.id).toLowerCase(), name: String(a.name || a.id) })).sort((x, y) => x.name.localeCompare(y.name, 'ko'));
+  return { team: T.team, items, canEdit, groups: canEdit ? groups : {}, members };
 });
 
 /* ── 프로젝트 요약(2026-12-16, Projects.html): GET /api/projsum?week=YYYY-MM-DD(그 주 아무 날) - 최고관리자는 모든 팀 프로젝트
@@ -1084,7 +1089,7 @@ on('GET', '/api/notices/refs', ({ q, T }) => {
   const reqs = core.arr((core.readJson(C.reqFile) || {}).items).filter((r) => !r.team || String(r.team).toLowerCase() === String(T.team).toLowerCase());
   for (const r of reqs.slice().sort((a, b) => String(b.id).localeCompare(String(a.id), 'en', { numeric: true }))) push('req', r.id + ' ' + (r.frame || String(r.text || '').split('\n')[0]).trim(), 'Change_History.html?entry=' + encodeURIComponent(r.uid || r.id));
   // 화면: 팀 프로젝트의 작업 페이지 프레임
-  for (const tp of core.readTeamProjects(T.team)) {
+  for (const { item: tp } of core.visibleTeamProjects(T.team)) {
     if (!testKey(tp.key)) continue;
     const cat = core.readJson(path.join(projDir(tp.key), 'catalog.json')); if (!cat) continue;
     const ep = (readProj(tp.key) || {}).editablePageId || cat.editablePageId;   // 작업 페이지(지금 고른 것)

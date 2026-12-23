@@ -1967,7 +1967,7 @@ module.exports = function register(on, h) {
     if (!core.canManage(req, 'teamProjects')) throw new Error('「팀 프로젝트 링크 관리」 권한이 없습니다. 최고관리자에게 요청하세요.');
     if (core.isBrowser(req) && core.authRequired() && !core.myTeams().includes(tid)) throw new Error('소속된 팀의 프로젝트만 고칠 수 있습니다.');
     const groupIn = (s) => nn(s).replace(/\s+/g, ' ').trim().slice(0, 30);
-    let items = core.readTeamProjects(tid); const cu = core.currentUser();
+    let items = core.readTeamProjects(tid), groups = core.readTeamGroups(tid); const cu = core.currentUser();
     const k = nn(b.key), i = items.findIndex((x) => x.key === k);
     if (act === 'add') {
       const link = nn(b.link).trim(), key = h.keyOf(link);
@@ -1988,7 +1988,11 @@ module.exports = function register(on, h) {
       // 일정 범위(2026-12-16): 일정의 메뉴 · 업무명에 이 말이 든 줄만 이 프로젝트 진척도로 센다. 비우면 팀 일정 전체
       if (b.schedule != null) items[i].schedule = nn(b.schedule).trim().slice(0, 60);
       // 구분을 바꾸면 그 구분의 맨 뒤로 간다. 처음 쓰는 구분이면 제자리(구분 순서가 밀리지 않게)
-      if (b.group != null && groupIn(b.group) !== core.projGroup(items[i])) { const g = groupIn(b.group), it = items.splice(i, 1)[0], last = items.map(core.projGroup).lastIndexOf(g); it.group = g; items.splice(last < 0 ? i : last + 1, 0, it); }
+      if (b.group != null && groupIn(b.group) !== core.projGroup(items[i])) {
+        const g = groupIn(b.group), og = core.projGroup(items[i]), it = items.splice(i, 1)[0], last = items.map(core.projGroup).lastIndexOf(g); it.group = g; items.splice(last < 0 ? i : last + 1, 0, it);
+        // 구분 이름 바꾸기: 옛 구분에 남은 프로젝트가 없고 새 구분에 담당자가 없으면 담당자도 따라간다(2026-12-23)
+        if (og && g && groups[og] && !items.some((x) => core.projGroup(x) === og) && !core.groupViewers(groups, g).length) { groups[g] = groups[og]; delete groups[og]; }
+      }
     } else if (act === 'move') {
       if (i < 0) throw new Error('팀 프로젝트를 찾지 못했습니다.');
       const j = i + (parseInt(b.dir, 10) < 0 ? -1 : 1); if (j < 0 || j >= items.length || core.projGroup(items[j]) !== core.projGroup(items[i])) return { ok: true, items };   // 순서는 구분 안에서만
@@ -1996,8 +2000,15 @@ module.exports = function register(on, h) {
     } else if (act === 'delete') {
       if (i < 0) throw new Error('팀 프로젝트를 찾지 못했습니다.');
       items.splice(i, 1);
+    } else if (act === 'viewers') {
+      // 구분별 담당자(2026-12-23): 그 팀 소속 계정만(최고관리자는 늘 보니 빼고). 비우면 팀 전체
+      const g = groupIn(b.group); if (!g) throw new Error('구분을 정한 프로젝트만 담당자를 고를 수 있습니다.');
+      if (!items.some((x) => core.projGroup(x) === g)) throw new Error('구분을 찾지 못했습니다: ' + g);
+      const ok = new Set(core.readAccounts().filter((a) => !a.admin && a.active !== false && core.userTeams(a).includes(tid)).map((a) => String(a.id).toLowerCase()));
+      const v = [...new Set(core.arr(b.viewers).map((x) => nn(x).toLowerCase()).filter((x) => ok.has(x)))];
+      if (v.length) groups[g] = { viewers: v }; else delete groups[g];
     } else throw new Error('알 수 없는 작업: ' + act);
-    core.saveTeamProjects(tid, items);
+    core.saveTeamProjects(tid, items, groups);
     return { ok: true, items };
   });
 

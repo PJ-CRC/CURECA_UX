@@ -271,7 +271,22 @@ function managedProjects(a) {
   const out = []; for (const tid of managedTeams(a)) { const L = readTeamProjects(tid), st = projSteps(L); L.forEach((x, i) => out.push({ team: tid, item: x, step: st[i] })); }
   return out;
 }
-function saveTeamProjects(tid, items) { writeJson(teamProjFile(tid), { items }); syncWant(); }
+/* 구분별 담당자(2026-12-23): projects.json groups {구분: {viewers:[계정 id]}}. 정한 구분은 그 사람에게만 Workbench 탭 · 자동 등록,
+   정하지 않은 구분(· 구분 없음)은 팀 전체. 최고관리자 · 「팀 프로젝트 링크 관리」(그 팀 소속) · 그 팀 관리자는 늘 모두 본다 */
+function readTeamGroups(tid) { const d = readJson(teamProjFile(tid)), g = d && d.groups; return g && typeof g === 'object' && !Array.isArray(g) ? g : {}; }
+function groupViewers(groups, g) { return arr(((groups || {})[g] || {}).viewers).map((x) => String(x).toLowerCase()); }
+function seesAllTeamProjects(a, tid) { return !!a && (!!a.admin || managedTeams(a).includes(tid) || (userManages(a).includes('teamProjects') && userTeams(a).includes(tid))); }
+/* 이 PC 로그인 계정이 볼 수 있는 팀 프로젝트: [{item, step}] (step은 구분 전체 기준 그대로) */
+function visibleTeamProjects(tid) {
+  const L = readTeamProjects(tid), st = projSteps(L), gs = readTeamGroups(tid), u = authRequired() ? currentUser() : null;
+  const all = !authRequired() || seesAllTeamProjects(u, tid), me = u ? String(u.id).toLowerCase() : '';
+  return L.map((item, i) => ({ item, step: st[i] })).filter((x) => { if (all) return true; const v = groupViewers(gs, projGroup(x.item)); return !v.length || (!!me && v.includes(me)); });
+}
+function saveTeamProjects(tid, items, groups) {
+  const used = new Set(arr(items).map(projGroup).filter(Boolean)), src = groups || readTeamGroups(tid), g = {};
+  for (const k of Object.keys(src)) if (used.has(k) && groupViewers(src, k).length) g[k] = { viewers: groupViewers(src, k) };   // 프로젝트가 없는 구분 · 빈 목록은 지운다
+  writeJson(teamProjFile(tid), Object.keys(g).length ? { items, groups: g } : { items }); syncWant();
+}
 /* 팀 프로젝트 이름을 Figma 파일 이름으로(2026-12-14): 등록 때 적은 이름이 남아 Figma에서 파일 이름을 바꿔도 탭에 옛 이름이 보였다 - 프레임 목록을 받을 때 맞춘다 */
 /* 질문 데이터(2026-12-14): Claude가 묻는 것은 모두 ask.items(질문마다 고를 값 2 ~ 6개)로 받는다. 예전에는 Claude가 note에 질문을 글로 적고
    화면이 글 모양을 짐작해 고르기 버튼을 만들어, 모양이 조금만 달라도(값 사이에 표 등) 글로만 보였다.
@@ -398,4 +413,4 @@ function tocSig(m) {
 module.exports = { C, init, inHist, plainIn, okWebapp, okClaudePath, tocSig, readText, resetInfo, resetAt, preReset, resetFile, pcCode, pcCodes, reqUid, readJson, exists, listJson, now, arr, writeText, writeJson, rmGlob, syncWant, writeLogin, setPw, saveAccount, saveTeams, setMyTeam, meName, readSetup, readAccounts, readAccount, pwHash, testPw, hasAccounts, histReady,
   authRequired, needSync, currentUser, MENUS, MENU_KEYS, ALWAYS_KEYS, WRITE_KEYS, TEAM_MENUS, APPROVALS, APPROVE_KEYS, userWrites, userApproves, userMenus,
   isBrowser, canWrite, anyWrite, canApprove, roMsg, readTeams, fillTeamColors, teamIds, userTeams, myTeams, currentTeam, teamList, teamCtx, itemTeam, meInfo,
-  MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, projGroup, projSteps, saveTeamProjects, managedProjects, managedTeams, askCheck, askMd, askInNote, syncTeamProjName };
+  MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, projGroup, projSteps, saveTeamProjects, readTeamGroups, groupViewers, seesAllTeamProjects, visibleTeamProjects, managedProjects, managedTeams, askCheck, askMd, askInNote, syncTeamProjName };
