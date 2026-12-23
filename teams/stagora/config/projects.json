@@ -88,5 +88,13 @@
       "addedAt": "2026-12-23T17:09:19+09:00",
       "by": "유병규"
     }
-  ]
+  ],
+  "groups": {
+    "Seegene Viewer premium": {
+      "viewers": [
+        "mhkim",
+        "bkyu"
+      ]
+    }
+  }
 }

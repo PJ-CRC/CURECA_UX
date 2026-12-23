@@ -433,3 +433,10 @@
 {"at":"2026-12-23T08:35:57.707Z","pc":"brex-06","team":"stagora","sid":"mxzvocyy385j","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T08:35:57.709Z","pc":"brex-06","team":"stagora","sid":"mxzvocyy385j","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
 {"at":"2026-12-23T08:36:01.823Z","pc":"brex-06","team":"stagora","sid":"mxzvocyy385j","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:19.816Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Figma_Workbench","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:36:22.408Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:25.535Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"관리자 지정","key":"mgopen","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:31.078Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora프로젝트 #개 · 관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:32.308Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora프로젝트 #개 · 관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:33.546Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"mgsave","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:38.083Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"담당자","key":"","el":"button","area":"main","to":""}
