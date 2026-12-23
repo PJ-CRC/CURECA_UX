@@ -337,3 +337,6 @@
 {"at":"2026-12-23T07:54:07.863Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"data","label":"화면 정의서","key":"tab-spec","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T07:54:07.864Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Common_UX_Guide","tab":"spec","from":"Common_UX_Guide","fromTab":"data","via":"tab"}
 {"at":"2026-12-23T07:54:11.636Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"AS IS#","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-23T07:54:13.233Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"UX가이드","key":"tab-guide","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:54:13.234Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Common_UX_Guide","tab":"guide","from":"Common_UX_Guide","fromTab":"spec","via":"tab"}
+{"at":"2026-12-23T07:54:28.496Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"guide","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
