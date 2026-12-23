@@ -204,3 +204,5 @@
 {"at":"2026-12-23T05:38:36.422Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-23T05:39:03.766Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-23T05:39:10.152Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T05:39:10.206Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T05:39:17.000Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
