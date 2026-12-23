@@ -32,11 +32,12 @@
 | Event History | `event-history/` | 6 |
 | Statistical Analysis | `statistical-analysis/` | 17 |
 | Setting | `setting/` | 40 |
-| Material Setup | `material-setup/` | 53 |
+| Material Setup | `material-setup/` | 54 |
+
+**Material Setup 54개**: `Material Setup_asis` 페이지가 없어 작업방 `Page 70` 페이지(머리말 `figma`의 `7152:…`)에서 옮겼습니다(2026-12-23 다시 맞춤). `Material Setup_asis` 페이지가 생기면 다시 추출합니다.
 
 **예전에 옮긴 그대로인 파일 (다시 쓰지 않음)**: 머리말 `figma`에 예전 파일 키(`kI8n…`)가 있습니다.
 
-- Material Setup 53개: `Material Setup_asis` 페이지가 아직 없어서입니다. 페이지가 생기면 다시 추출합니다.
 - Setting의 Assay Pack(STN-08) 5개(`LI-STN-08` · `LI-STN-08-P` · `TI-STN-08` · `TI-STN-08-01` · `TI-STN-08-P`): R001(assay-pack)이 근거로 써서 일부러 그대로 둡니다. R001이 끝나면 다시 추출합니다.
 
 **처음 옮길 때 기록 (2026-11-02 ~ 03, 이력)**: 아래는 기존 작업방(Part.2)에서 처음 옮길 때의 개수 · 원본 구분입니다. 지금 파일 수 · 예외는 위를 봅니다.
