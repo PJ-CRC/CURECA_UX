@@ -44,3 +44,6 @@
 {"at":"2026-12-23T04:12:45.105Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T04:12:52.009Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"click","page":"Figma_Workbench","tab":"","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-23T04:12:53.164Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"click","page":"Figma_Workbench","tab":"","label":"이번 주 변경 요약 (#-#-# ~ #-#-#) · STAgora끝난 요청 # · 작업 기록 # · 화면 변","key":"","el":"a","area":"dialog","to":"Work"}
+{"at":"2026-12-23T04:12:59.707Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"view","page":"Work","tab":"weekly","from":"Figma_Workbench","fromTab":"","via":"link"}
+{"at":"2026-12-23T04:13:12.468Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"weekly","via":"back"}
+{"at":"2026-12-23T04:14:01.118Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"click","page":"Figma_Workbench","tab":"","label":"가장 큰 변경 목록 구조 · #순위 · Legal Documents 구조 (새 화면 · #순위 · Legal","key":"","el":"summary","area":"main","to":""}
