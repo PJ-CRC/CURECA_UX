@@ -1,0 +1,19 @@
+{
+  "id": "brex-01_20261223-174110",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-23T17:41:10+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Page 70",
+  "frame": "",
+  "nodeId": "",
+  "type": "작업대기 정리",
+  "text": "화면설계서 작업대기 정리: Material Setup 이미 반영된 9건 제외 (Page 70 기준)",
+  "note": "Material Setup 남은 261건을 Figma 「Page 70」(최신)의 기획 프레임과 다시 대조해, 이미 반영된 9건을 「제외 (2026-12-23, 이미 반영됨)」으로 바꾸고 끝난 항목(pending/closed.md)으로 옮김. 남은 항목 252건. Figma와 정책서는 고치지 않음.\n\n앞서 옮긴 177건도 Page 70 기준으로 다시 확인했고 되돌릴 항목 없음.\n\n남겨 둔 것:\n- UI 화면에만 반영된 8건: UX 기획 프레임까지 반영되어야 완료로 봄 (LI-TSS-LTG-01-02-R03, LI-TSS-PSI-SAM-R02, LI-TSS-PSI-SAM-03-02-R06, LI-TSS-PSI-LPR-02-R02, LI-TSS-PSI-LPR-03-R01, LI-TSS-PSI-LPR-04-R02, LI-TSS-DXI-09-R06, LI-TSS-RGE-02-R08)\n- LI-TSS-PSI-LPR-03-R13: 디스크립션은 고쳐졌지만 MS_Alert_024 · LPR 플로우 · LTG 플로우에 예전 Lot 문구가 남아, 고칠 위치를 항목에 적음\n- LCR 새 구조(IA · UI)와 기획 프레임이 다른 항목\n\n옮긴 항목:\n- LI-TSS-LTG-01-01-R05: 예전 경로 STARMag Universal Cartridge Kit Setup이 없어짐 (Page 70, 앞의 Group Lots는 다른 화면처럼 생략)\n- LI-TSS-LTG-02-01-R12: 화면 이름과 경로가 Scan the PCR Box로 바뀜 (Page 70, 앞의 Group Lots는 다른 화면처럼 생략)\n- LI-TSS-LTG-02-02-R08: 예전 경로 IC reagent Setup이 없어짐 (Page 70, 앞의 Group Lots는 다른 화면처럼 생략)\n- LI-TSS-LTG-02-03-R01: 예전 경로 IC reagent Setup이 없어짐 (Page 70, 앞의 Group Lots는 다른 화면처럼 생략)\n- LI-TSS-LTG-02-03-R02: 화면 글자가 Add New · Lot main screen으로 바뀌고 언어셋에 등록됨 (Page 70)\n- LI-TSS-LTG-02-01-R03: 디스크립션은 새 ID이고 예전 ID는 버전 메모에만 있음 (Page 70)\n- LI-TSS-PSI-LCR-02-02-R06: 디스크립션은 새 ID이고 예전 ID는 버전 메모에만 있음 (Page 70)\n- LI-TSS-PSI-SAM-01-01-R02: 디스크립션은 새 ID이고 예전 ID는 버전 메모에만 있음 (Page 70)\n- LI-TSS-PSI-SAM-03-02-R03: 맞추려던 줄이 다른 화면에도 없어 대상이 없어짐 (Page 70)",
+  "shot": ""
+}
