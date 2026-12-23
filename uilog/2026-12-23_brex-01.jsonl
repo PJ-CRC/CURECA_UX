@@ -76,3 +76,4 @@
 {"at":"2026-12-23T05:30:21.742Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Work","tab":"schedule","label":"새로 보기","key":"reload","el":"button","area":"main","to":""}
 {"at":"2026-12-23T05:58:54.100Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T05:58:54.103Z","pc":"brex-01","team":"cureca","sid":"mxzobhvtcvdx","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-23T07:38:42.026Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
