@@ -90,3 +90,6 @@
 {"at":"2026-12-23T04:52:15.629Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
 {"at":"2026-12-23T04:52:17.474Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Accounts","tab":"teams","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-23T04:52:17.516Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"view","page":"Figma_Workbench","tab":"","from":"Accounts","fromTab":"teams","via":"nav"}
+{"at":"2026-12-23T04:52:49.207Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"②와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T04:52:54.068Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"비교 닫기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T04:52:55.487Z","pc":"brex-06","team":"cureca","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"②와 비교","key":"cmpNext","el":"button","area":"main","to":""}
