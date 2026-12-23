@@ -39,3 +39,6 @@
 {"at":"2026-12-23T01:52:08.558Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-23T01:52:10.403Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-23T01:52:12.396Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T01:54:51.598Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Figma_Workbench","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-23T01:54:51.922Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"view","page":"Work","tab":"schedule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T01:54:54.343Z","pc":"brex-06","team":"cureca","sid":"mxzgj6gs0myk","t":"click","page":"Work","tab":"schedule","label":"프로토타입","key":"","el":"a","area":"nav","to":"Prototypes"}
