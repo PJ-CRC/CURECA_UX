@@ -69,3 +69,4 @@
 {"at":"2026-12-23T04:39:22.210Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"tab","page":"Common_UX_Guide","tab":"log","from":"Common_UX_Guide","fromTab":"spec","via":"tab"}
 {"at":"2026-12-23T04:39:25.491Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"click","page":"Common_UX_Guide","tab":"log","label":"STAgora 작업규칙#-# #:# · #. 기획서 작성 정책: 디자이너 전달 · 컨펌 요청 · 통합 공유는","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T04:39:29.091Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"view","page":"Figma_Workbench","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"direct"}
+{"at":"2026-12-23T04:46:16.200Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ 💎 Legal Documents · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
