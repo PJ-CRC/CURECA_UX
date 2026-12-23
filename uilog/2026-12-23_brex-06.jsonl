@@ -397,3 +397,6 @@
 {"at":"2026-12-23T08:04:37.699Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
 {"at":"2026-12-23T08:08:24.229Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-23T08:08:24.292Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"Accounts","fromTab":"teams","via":"nav"}
+{"at":"2026-12-23T08:09:44.820Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T08:09:44.869Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:09:46.050Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
