@@ -129,3 +129,6 @@
 {"at":"2026-12-23T04:50:23.412Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-23T04:50:37.490Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"고른 답 한 번에 보내기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T04:50:44.831Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"Figma 파일 MzMsEJ×","key":"MzMsEJetQkxl54u2S1G1Qi","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T04:50:44.870Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T04:50:47.705Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"페이지 전체로","key":"genBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T04:50:50.082Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Seegene Viewer premium(기획작업)🎯 SB&DE×","key":"q1QkD0i2MPyGQOSFsH8Krf","el":"tab","area":"main","to":""}
