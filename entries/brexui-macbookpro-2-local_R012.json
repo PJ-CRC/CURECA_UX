@@ -2,8 +2,8 @@
   "id": "brexui-macbookpro-2-local_R012",
   "kind": "request",
   "team": "stagora",
-  "status": "보류",
-  "at": "2026-12-23T13:14:23+09:00",
+  "status": "진행 중",
+  "at": "2026-12-23T13:19:33+09:00",
   "createdAt": "2026-12-23T13:13:10+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -18,39 +18,21 @@
   "type": "요청",
   "layout": "",
   "text": "오늘 업데이트 한 것들 \n2번방에 업데이트 해줘",
-  "note": "작업규칙 STAgora 작업규칙대로 처리 — 「2번방」(다음 단계 Figma 파일)으로 옮기는 일은 Claude가 하지 않아 보류합니다.\n\n**[옮길 오늘 변경분]** (이 파일 · 오늘 완료된 요청)\n- R009 · R010 Patient Report: LR-PRT · LR-PRT-01-P · LR-PRT-03 · LR-PRT-04 · LR-PRT-05 · Revision history(72:21410)\n- R011 Report History: LR-RTH · LR-RTH-01-P · Revision history(72:24960)\n\n**[옮기는 방법]**\n- Workbench 「②와 비교」 창에서 위 프레임을 골라 「복사해 옮기기」를 누르거나, Figma에서 직접 복사해 2번방 파일(2. STAgora - Seegene Viewer (premium 기획작업))에 붙여 넣습니다.\n- 옮긴 뒤 2번방에서 더 고칠 것이 있으면 그 단계 탭에서 그 화면에 새 요청을 남겨 주세요.\n\n[참고] Figma는 고치지 않았습니다. 다음 단계로 옮기기는 플러그인과 서버가 하는 일이라 Claude는 하지 않습니다(transfer 규칙).\n작업 기준: basis 2026-12-17 16:41 · 작업규칙 STAgora 작업규칙 (작업규칙_STAgora-작업규칙) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 glossary · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 오늘 바뀐 화면을 2번방으로 어떻게 옮길까요?\n  - Workbench 「복사해 옮기기」나 Figma 복사로 직접 옮김 (이 요청은 닫음) (추천, 다음 단계로 옮기기는 Workbench 플러그인과 서버가 합니다)\n      고르면: Claude는 더 하지 않고 이 요청을 완료로 닫습니다.\n  - 옮긴 뒤 2번방 파일에서 고칠 것을 새 요청으로 남김\n      고르면: 이 요청은 닫고 2번방 탭의 새 요청을 그 파일 기준으로 처리합니다.\n  「2번방」은 다음 단계 Figma 파일(2. STAgora - Seegene Viewer (premium 기획작업))로 보았습니다. 다음 단계로 옮기는 일은 Claude가 하지 않습니다.\n  근거: R009 · R010 · R011 · transfer.md",
+  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중\n\n작업 기준: basis 2026-12-17 16:41 · 작업규칙 STAgora 작업규칙 (작업규칙_STAgora-작업규칙) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 glossary · 화면 정의서 없음",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": {
-    "items": [
-      {
-        "no": "Q1",
-        "q": "오늘 바뀐 화면을 2번방으로 어떻게 옮길까요?",
-        "options": [
-          {
-            "t": "Workbench 「복사해 옮기기」나 Figma 복사로 직접 옮김 (이 요청은 닫음)",
-            "rec": true,
-            "why": "다음 단계로 옮기기는 Workbench 플러그인과 서버가 합니다",
-            "then": "Claude는 더 하지 않고 이 요청을 완료로 닫습니다."
-          },
-          {
-            "t": "옮긴 뒤 2번방 파일에서 고칠 것을 새 요청으로 남김",
-            "rec": false,
-            "why": "",
-            "then": "이 요청은 닫고 2번방 탭의 새 요청을 그 파일 기준으로 처리합니다."
-          }
-        ],
-        "note": "「2번방」은 다음 단계 Figma 파일(2. STAgora - Seegene Viewer (premium 기획작업))로 보았습니다. 다음 단계로 옮기는 일은 Claude가 하지 않습니다.",
-        "basis": "R009 · R010 · R011 · transfer.md"
-      }
-    ],
-    "free": true,
-    "q": "Q1에 답해 주세요"
-  },
-  "replies": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-23T13:19:32+09:00",
+      "by": "유병규",
+      "q": "Q1에 답해 주세요",
+      "text": "Q1: 옮긴 뒤 2번방 파일에서 고칠 것을 새 요청으로 남김"
+    }
+  ],
   "raws": [
     {
       "at": "2026-12-23T13:14:29+09:00",
@@ -60,7 +42,10 @@
   ],
   "work": "",
   "handoff": null,
-  "prevNote": null,
+  "prevNote": {
+    "at": "2026-12-23T13:14:23+09:00",
+    "text": "작업규칙 STAgora 작업규칙대로 처리 — 「2번방」(다음 단계 Figma 파일)으로 옮기는 일은 Claude가 하지 않아 보류합니다.\n\n**[옮길 오늘 변경분]** (이 파일 · 오늘 완료된 요청)\n- R009 · R010 Patient Report: LR-PRT · LR-PRT-01-P · LR-PRT-03 · LR-PRT-04 · LR-PRT-05 · Revision history(72:21410)\n- R011 Report History: LR-RTH · LR-RTH-01-P · Revision history(72:24960)\n\n**[옮기는 방법]**\n- Workbench 「②와 비교」 창에서 위 프레임을 골라 「복사해 옮기기」를 누르거나, Figma에서 직접 복사해 2번방 파일(2. STAgora - Seegene Viewer (premium 기획작업))에 붙여 넣습니다.\n- 옮긴 뒤 2번방에서 더 고칠 것이 있으면 그 단계 탭에서 그 화면에 새 요청을 남겨 주세요.\n\n[참고] Figma는 고치지 않았습니다. 다음 단계로 옮기기는 플러그인과 서버가 하는 일이라 Claude는 하지 않습니다(transfer 규칙).\n작업 기준: basis 2026-12-17 16:41 · 작업규칙 STAgora 작업규칙 (작업규칙_STAgora-작업규칙) @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 glossary · 화면 정의서 없음\n\n**[답해 주실 것]**\nQ1 오늘 바뀐 화면을 2번방으로 어떻게 옮길까요?\n  - Workbench 「복사해 옮기기」나 Figma 복사로 직접 옮김 (이 요청은 닫음) (추천, 다음 단계로 옮기기는 Workbench 플러그인과 서버가 합니다)\n      고르면: Claude는 더 하지 않고 이 요청을 완료로 닫습니다.\n  - 옮긴 뒤 2번방 파일에서 고칠 것을 새 요청으로 남김\n      고르면: 이 요청은 닫고 2번방 탭의 새 요청을 그 파일 기준으로 처리합니다.\n  「2번방」은 다음 단계 Figma 파일(2. STAgora - Seegene Viewer (premium 기획작업))로 보았습니다. 다음 단계로 옮기는 일은 Claude가 하지 않습니다.\n  근거: R009 · R010 · R011 · transfer.md"
+  },
   "uid": "N765-R012",
   "case": "",
   "takeover": null
