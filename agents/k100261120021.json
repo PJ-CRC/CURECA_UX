@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-23T13:09:28+09:00",
+  "reportAt": "2026-12-23T13:10:29+09:00",
   "pc": "K100261120021",
   "slug": "k100261120021",
   "user": "김주현",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "working",
   "msg": "처리 중: PENDING R006 · 강도 medium",
-  "statusAt": "2026-12-23T13:09:28+09:00",
+  "statusAt": "2026-12-23T13:10:24+09:00",
   "claude": "앱 내장",
   "claudeWay": "cli",
   "autoWatch": true,
