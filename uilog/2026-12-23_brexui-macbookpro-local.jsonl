@@ -136,3 +136,11 @@
 {"at":"2026-12-23T06:41:27.252Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"#UX AI 작업방Cover","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T06:41:27.352Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-23T06:41:47.410Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-23T06:41:47.468Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Account","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T06:41:49.992Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Account","tab":"","label":"비밀번호 변경","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-23T06:41:50.994Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Account","tab":"","label":"계정 정보","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-23T06:41:53.105Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Account","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-23T06:41:53.175Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Home","tab":"","from":"Account","fromTab":"","via":"nav"}
+{"at":"2026-12-23T06:41:57.582Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Home","tab":"","label":"업데이트 v#.#.#","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-23T06:41:58.846Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Home","tab":"","label":"지금 업데이트","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:42:10.775Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Home","tab":"","label":"새로고침","key":"","el":"button","area":"dialog","to":""}
