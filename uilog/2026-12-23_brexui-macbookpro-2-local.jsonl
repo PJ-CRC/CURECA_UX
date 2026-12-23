@@ -721,3 +721,5 @@
 {"at":"2026-12-23T07:50:27.758Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - 검사실 (기획작업)","key":"axYrTOEsr0BBs5CI8RVjHR","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T07:50:27.809Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-23T07:50:29.239Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Seegene Viewer premium(통합 SB&DE)Patient Repor","key":"CghjkhMXdzOYDvWdRKs2dZ","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:50:29.272Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T07:50:35.359Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"프로젝트 링크 관리","key":"","el":"a","area":"nav","to":"Accounts"}
