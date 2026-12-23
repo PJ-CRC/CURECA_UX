@@ -5,3 +5,6 @@
 {"at":"2026-12-23T01:56:09.546Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"view","page":"Work","tab":"weekly","from":"Home","fromTab":"","via":"link"}
 {"at":"2026-12-23T01:57:07.453Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"click","page":"Work","tab":"weekly","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-23T01:57:08.278Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"weekly","via":"nav"}
+{"at":"2026-12-23T01:57:28.979Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ 💎Admin > Legal Documents - · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T01:57:36.407Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지를 작업 페이지로","key":"pgMk","el":"button","area":"main","to":""}
+{"at":"2026-12-23T01:57:37.684Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"click","page":"Figma_Workbench","tab":"","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
