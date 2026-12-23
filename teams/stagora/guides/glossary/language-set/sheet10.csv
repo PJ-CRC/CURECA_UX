@@ -1411,14 +1411,14 @@ v2.31 문구 추가","선택한 $n$개의 항목을 삭제하시겠습니까? �
 ,Admin-alt-txt-1227,Admin,alt-txt,1227,v2.33 문구 추가,새 버전의 이용약관을 추가하시겠습니까?,Are you sure you want to add new version of Terms and Conditions?,,,,,,Add Document,AD-LDT-02-01-01-P,
 ,Admin-alt-txt-1228,Admin,alt-txt,1228,v2.33 문구 추가,새 버전의 개인정보 수집·이용 동의를 추가하시겠습니까?,Are you sure you want to add new version of Personal Information Consent?,,,,,,Add Document,AD-LDT-02-01-01-P,
 ,Admin-txt-1229,Admin,txt,1229,v2.33 문구 추가,문서가 성공적으로 추가되었습니다.,Document has been successfully added.,,,,,,Add Document,AD-LDT-02-01-01-P,
-,Admin-alt-txt-1230,Admin,alt-txt,1230,v2.33 문구 추가,이 언어 버전을 삭제하시겠습니까?,Are you sure you want to delete this version of language?,,,,,,Version Details,AD-LDT-02-01-02,
-,Admin-title-1231,Admin,title,1231,v2.33 문구 추가,이용약관 언어 추가,Add Language of Terms and Conditions,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,
-,Admin-title-1232,Admin,title,1232,v2.33 문구 추가,개인정보 수집·이용 동의 언어 추가,Add Language of Personal Information Consent,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,
+,Admin-alt-txt-1230,Admin,alt-txt,1230,v2.50 화면 삭제로 미사용 처리,이 언어 버전을 삭제하시겠습니까?,Are you sure you want to delete this version of language?,,,,,,Version Details,AD-LDT-02-01-02,미사용
+,Admin-title-1231,Admin,title,1231,v2.50 화면 삭제로 미사용 처리,이용약관 언어 추가,Add Language of Terms and Conditions,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,미사용
+,Admin-title-1232,Admin,title,1232,v2.50 화면 삭제로 미사용 처리,개인정보 수집·이용 동의 언어 추가,Add Language of Personal Information Consent,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,미사용
 ,Admin-txt-1233,Admin,txt,1233,v2.33 문구 추가,언어 선택,Select language,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,
-,Admin-title-1234,Admin,title,1234,v2.33 문구 추가,이용약관 언어 추가?,Add Language of Terms and Conditions?,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,
-,Admin-title-1235,Admin,title,1235,v2.33 문구 추가,개인정보 수집·이용 동의 언어 추가?,Add Language of Personal Information Consent?,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,
-,Admin-alt-txt-1236,Admin,alt-txt,1236,v2.33 문구 추가,이용약관의 언어를 추가하시겠습니까?,Are you sure you want to add language of Terms and Conditions?,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,
-,Admin-alt-txt-1237,Admin,alt-txt,1237,v2.33 문구 추가,개인정보 수집·이용 동의의 언어를 추가하시겠습니까?,Are you sure you want to add language of Personal Information Consent?,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,
+,Admin-title-1234,Admin,title,1234,v2.50 화면 삭제로 미사용 처리,이용약관 언어 추가?,Add Language of Terms and Conditions?,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,미사용
+,Admin-title-1235,Admin,title,1235,v2.50 화면 삭제로 미사용 처리,개인정보 수집·이용 동의 언어 추가?,Add Language of Personal Information Consent?,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,미사용
+,Admin-alt-txt-1236,Admin,alt-txt,1236,v2.50 화면 삭제로 미사용 처리,이용약관의 언어를 추가하시겠습니까?,Are you sure you want to add language of Terms and Conditions?,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,미사용
+,Admin-alt-txt-1237,Admin,alt-txt,1237,v2.50 화면 삭제로 미사용 처리,개인정보 수집·이용 동의의 언어를 추가하시겠습니까?,Are you sure you want to add language of Personal Information Consent?,,,,,,Add Language of Documents,AD-LDT-02-01-02-01,미사용
 ,Admin-txt-1238,Admin,txt,1238,v2.33 문구 추가,병원번호,Medical no.,,,,,,Hospitals,AD-LAB-03-T,
 ,Admin-txt-1239,Admin,txt,1239,v2.33 문구 추가,개인정보 보호를 위해 병원번호는 표시되지 않습니다.,"For privacy, the medical no. is stored in a protected form and cannot be displayed.",,,,,,Hospitals,AD-LAB-03-T,
 ,Admin-txt-1240,Admin,txt,1240,v2.33 문구 추가,미등록,Not Registered,,,,,,Hospitals,AD-LAB-03-T,
@@ -1499,6 +1499,10 @@ v2.40 문구 추가",선택한 제품이 해당 제품 유형에 지정된 제�
 ,Admin-txt-1303,Admin,txt,1303,v2.49 문구 추가,타임존,Timezone,Zeitzone,Zona horaria,Fuso orario,Fuseau horaire,Fuso horário,Lab Info,AD-LAB-01-T,
 ,Admin-txt-1304,Admin,txt,1304,v2.49 문구 추가,타임존을 선택해주세요,Please select timezone,Bitte wählen Sie eine Zeitzone,Seleccione una zona horaria,Seleziona il fuso orario,Veuillez sélectionner un fuseau horaire,Selecione o fuso horário,Lab Info,AD-LAB-01-T,
 ,Admin-txt-1305,Admin,txt,1305,v2.49 문구 추가,여름,Summer,Sommer,Verano,Estate,Été,Verão,Lab Info,AD-LAB-01-T,
+,Admin-txt-1306,Admin,txt,1306,v2.50 문구 추가,변경 구분,Change type,Änderungsart,Tipo de cambio,Tipo di modifica,Type de modification,Tipo de alteração,Add Document,AD-LDT-02-01-01-P,
+,Admin-txt-1307,Admin,txt,1307,v2.50 문구 추가,중요,Major,Wesentlich,Importante,Rilevante,Majeure,Importante,Add Document,AD-LDT-02-01-01-P,
+,Admin-txt-1308,Admin,txt,1308,v2.50 문구 추가,경미,Minor,Geringfügig,Menor,Minore,Mineure,Menor,Add Document,AD-LDT-02-01-01-P,
+,Admin-txt-1309,Admin,txt,1309,v2.50 문구 추가,선택,Select,Auswählen,Seleccionar,Seleziona,Sélectionner,Selecionar,Add Document,AD-LDT-02-01-01-P,
 ,,,,,,,,,,,,,,,
 ,0. 공통,,,,,,,,,,,,,,
 ,Common-title-1,Common,title,1,,빠른 정보 탐색,Analyte Insight,Analyt-Einblick,Información del analito,Approfondimento sull’analita,Analyse de l’analyte,Visão do analito,메뉴,LNB,
