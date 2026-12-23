@@ -300,3 +300,4 @@
 {"at":"2026-12-23T07:09:22.496Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
 {"at":"2026-12-23T07:09:22.579Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-23T07:09:25.499Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 작업방 · #번방 · #번방 업데이트","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T07:10:12.014Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 기획서 작성 정책","key":"","el":"button","area":"doc","to":""}
