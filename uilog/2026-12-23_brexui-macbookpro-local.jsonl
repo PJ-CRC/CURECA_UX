@@ -113,3 +113,4 @@
 {"at":"2026-12-23T06:28:18.233Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"지금 업데이트","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T06:28:28.217Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"새로고침","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T06:28:28.381Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"reload"}
+{"at":"2026-12-23T06:39:31.666Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
