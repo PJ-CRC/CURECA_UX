@@ -147,3 +147,4 @@
 {"at":"2026-12-23T06:42:10.932Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Home","tab":"","from":"Home","fromTab":"","via":"reload"}
 {"at":"2026-12-23T06:52:59.196Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Home","tab":"","label":"업데이트 v#.#.#","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-23T06:53:00.707Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Home","tab":"","label":"지금 업데이트","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:53:10.761Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Home","tab":"","label":"새로고침","key":"","el":"button","area":"dialog","to":""}
