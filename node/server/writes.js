@@ -1958,14 +1958,15 @@ module.exports = function register(on, h) {
     return { ok: true };
   });
 
-  // ── POST /api/teamprojects {action: add|update|move|delete, team, key, link, name, dir} — 팀 프로젝트(Figma 링크) 목록 · 순서(2026-11-16) ──
-  //  관리 권한 teamProjects(최고관리자는 늘) + 자기 소속 팀만. 배열 순서 = 작업 순서(1 → 2 → 3). 지워도 PC의 projects/{key}(캡처 · 목록)는 그대로
+  // ── POST /api/teamprojects {action: add|update|move|delete, team, key, link, name, group, dir} — 팀 프로젝트(Figma 링크) 목록 · 순서(2026-11-16) ──
+  //  관리 권한 teamProjects(최고관리자는 늘) + 자기 소속 팀만. 배열 순서 = 작업 순서(1 → 2 → 3, 구분(group)마다 1부터 - 2026-12-23). 지워도 PC의 projects/{key}(캡처 · 목록)는 그대로
   on('POST', '/api/teamprojects', async ({ req, body, T }) => {
     const b = await body(), act = nn(b.action);
     const tid = nn(b.team) || T.team;
     if (!core.teamIds().includes(tid)) throw new Error('팀을 찾지 못했습니다: ' + tid);
     if (!core.canManage(req, 'teamProjects')) throw new Error('「팀 프로젝트 링크 관리」 권한이 없습니다. 최고관리자에게 요청하세요.');
     if (core.isBrowser(req) && core.authRequired() && !core.myTeams().includes(tid)) throw new Error('소속된 팀의 프로젝트만 고칠 수 있습니다.');
+    const groupIn = (s) => nn(s).replace(/\s+/g, ' ').trim().slice(0, 30);
     let items = core.readTeamProjects(tid); const cu = core.currentUser();
     const k = nn(b.key), i = items.findIndex((x) => x.key === k);
     if (act === 'add') {
@@ -1973,7 +1974,7 @@ module.exports = function register(on, h) {
       if (!h.testKey(key)) throw new Error('Figma 파일 링크가 아닙니다.');
       if (items.some((x) => x.key === key)) throw new Error('이미 이 팀 프로젝트에 있는 파일입니다.');
       if (items.length >= 20) throw new Error('팀 프로젝트는 20개까지 둘 수 있습니다.');
-      items.push({ key, name: nn(b.name).trim().slice(0, 60), link, addedAt: core.now(), by: cu ? cu.name || cu.id : '' });
+      items.push({ key, name: nn(b.name).trim().slice(0, 60), link, group: groupIn(b.group), addedAt: core.now(), by: cu ? cu.name || cu.id : '' });
     } else if (act === 'update') {
       if (i < 0) throw new Error('팀 프로젝트를 찾지 못했습니다.');
       if (b.name != null) items[i].name = nn(b.name).trim().slice(0, 60);
@@ -1986,9 +1987,11 @@ module.exports = function register(on, h) {
       }
       // 일정 범위(2026-12-16): 일정의 메뉴 · 업무명에 이 말이 든 줄만 이 프로젝트 진척도로 센다. 비우면 팀 일정 전체
       if (b.schedule != null) items[i].schedule = nn(b.schedule).trim().slice(0, 60);
+      // 구분을 바꾸면 그 구분의 맨 뒤로 간다. 처음 쓰는 구분이면 제자리(구분 순서가 밀리지 않게)
+      if (b.group != null && groupIn(b.group) !== core.projGroup(items[i])) { const g = groupIn(b.group), it = items.splice(i, 1)[0], last = items.map(core.projGroup).lastIndexOf(g); it.group = g; items.splice(last < 0 ? i : last + 1, 0, it); }
     } else if (act === 'move') {
       if (i < 0) throw new Error('팀 프로젝트를 찾지 못했습니다.');
-      const j = i + (parseInt(b.dir, 10) < 0 ? -1 : 1); if (j < 0 || j >= items.length) return { ok: true, items };
+      const j = i + (parseInt(b.dir, 10) < 0 ? -1 : 1); if (j < 0 || j >= items.length || core.projGroup(items[j]) !== core.projGroup(items[i])) return { ok: true, items };   // 순서는 구분 안에서만
       const t = items[i]; items[i] = items[j]; items[j] = t;
     } else if (act === 'delete') {
       if (i < 0) throw new Error('팀 프로젝트를 찾지 못했습니다.');

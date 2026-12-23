@@ -43,6 +43,7 @@ button{cursor:pointer}
 /* 팀 프로젝트 탭: 점 대신 작업 순서 번호(계정 관리 › 팀 프로젝트). 팀 탭과 따로 연 탭 사이는 세로 줄 */
 .ptab .step{width:18px;height:18px;border-radius:50%;background:var(--tc);color:var(--paper);font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .ptabs .tsep{width:1px;height:22px;background:var(--line);margin:0 6px 8px;flex:0 0 auto}
+.ptabs .tgn{height:38px;display:flex;align-items:center;padding:0 4px 0 6px;font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap;flex:0 0 auto}
 .ptab .x{width:24px;height:24px;border:0;border-radius:6px;background:none;color:var(--ink-3);font-size:15px;line-height:1;padding:0;flex:0 0 auto}
 .ptab .x:hover{background:var(--line);color:var(--ink)}
 .ptadd{height:32px;width:32px;margin:0 0 4px 2px;border:0;border-radius:8px;background:none;color:var(--ink-2);font-size:20px;line-height:1;flex:0 0 auto}
@@ -1312,7 +1313,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
       var k = store('wb.dest.' + FILE.key) || '', d = destList().filter(function(x){ return x.key === k; })[0];
       return d ? { key: d.key, step: 'B', from: 'A', name: pname(d.key), page: d.editablePageName || '' } : null;
     }
-    var n = TEAMP.filter(function(p){ return p.step === t.step + 1; })[0]; if (!n) return null;
+    var n = TEAMP.filter(function(p){ return (p.group || '') === (t.group || '') && p.step === t.step + 1; })[0]; if (!n) return null;   // 다음 단계는 같은 구분 안에서만(2026-12-23)
     var p = projOf(n.key);
     return { key: n.key, step: n.step, from: t.step, name: n.name || (p && p.name) || 'Figma 파일 ' + n.key.slice(0, 6), page: (p && p.editablePageName) || '' };
   }
@@ -2711,8 +2712,9 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-
     var order = tabOrder(), own = order.filter(function(k){ return !teamOf(k); }).length;
     $('ptabList').innerHTML = order.map(function(k, i){
       var p = projOf(k), t = teamOf(k), on = k === FILE.key, ed = p && p.editablePageName;
-      var sep = !t && i && teamOf(order[i - 1]) ? '<span class="tsep" aria-hidden="true"></span>' : '';
-      return sep + '<a class="ptab' + (on ? ' on' : '') + (t ? ' team' : '') + '" style="--tc:' + tcolor(k) + '" role="tab" aria-selected="' + on + '" href="' + purl(k) + '" data-k="' + esc(k) + '" title="' + esc((t ? '팀 프로젝트 ' + t.step + '번째 · ' : '') + pname(k) + (ed ? ' · 작업 페이지 ' + ed : '') + ' - Ctrl+클릭: 새 창') + '">' +
+      var pt = i ? teamOf(order[i - 1]) : null, g = (t && t.group) || '', newG = !!t && (!pt || (pt.group || '') !== g);   // 구분이 바뀌면 세로 줄 + 구분 이름(번호는 구분마다 1부터)
+      var sep = (pt && (!t || newG) ? '<span class="tsep" aria-hidden="true"></span>' : '') + (newG && g ? '<span class="tgn" title="' + esc('구분 ' + g) + '">' + esc(g) + '</span>' : '');
+      return sep + '<a class="ptab' + (on ? ' on' : '') + (t ? ' team' : '') + '" style="--tc:' + tcolor(k) + '" role="tab" aria-selected="' + on + '" href="' + purl(k) + '" data-k="' + esc(k) + '" title="' + esc((t ? '팀 프로젝트 ' + (g ? g + ' ' : '') + t.step + '번째 · ' : '') + pname(k) + (ed ? ' · 작업 페이지 ' + ed : '') + ' - Ctrl+클릭: 새 창') + '">' +
         (t ? '<i class="step" aria-label="' + t.step + '번째">' + t.step + '</i>' : '<i class="dot" aria-hidden="true"></i>') + '<span class="nm">' + esc(pname(k)) + '</span>' + (ed ? '<small>' + esc(ed) + '</small>' : '') +
         (!t && (own > 1 || TEAMP.length) ? '<button type="button" class="x" data-x="' + esc(k) + '" aria-label="' + esc(pname(k)) + ' 탭 닫기">×</button>' : '') + '</a>';
     }).join('');
