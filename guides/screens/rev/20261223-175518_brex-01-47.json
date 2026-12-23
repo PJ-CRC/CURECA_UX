@@ -1,0 +1,14 @@
+{
+  "rev": "20261223-175518_brex-01-47",
+  "by": "서보경",
+  "at": "2026-12-23T17:55:18+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): (머리) · LI-TSS-RGE-02 View Trolley Info (Confirm the slot) · 케이스",
+  "base": "20261204-103351_brex-06",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "asis/material-setup/LI-TSS-RGE-02.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}
