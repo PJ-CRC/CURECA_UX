@@ -1,0 +1,14 @@
+{
+  "rev": "20261223-175905_brex-01-3",
+  "by": "서보경",
+  "at": "2026-12-23T17:59:05+09:00",
+  "note": "직접 수정(자동 기록): 규칙 5에 [Confirm All Empty](모든 Waste Bin/Bottle 리셋 뒤 Popup 닫힘), 확인 · 저장 실패 번호를 더함",
+  "base": "20261203-171749_brex-06",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "lod/POL-LOD-005.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

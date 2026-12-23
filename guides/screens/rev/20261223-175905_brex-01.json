@@ -1,0 +1,14 @@
+{
+  "rev": "20261223-175905_brex-01",
+  "by": "서보경",
+  "at": "2026-12-23T17:59:05+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 기존 화면 MD (`asis/`)",
+  "base": "20261126-033918_desktop-shje23r",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "README.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}
