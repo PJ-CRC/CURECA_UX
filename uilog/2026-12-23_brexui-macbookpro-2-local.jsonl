@@ -522,3 +522,4 @@
 {"at":"2026-12-23T06:44:29.643Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Account","fromTab":"","via":"nav"}
 {"at":"2026-12-23T06:44:38.353Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"문서 수정#","key":"editBtn","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T06:44:49.520Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"확인함","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T06:45:02.038Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 화면설계 흐름","key":"","el":"button","area":"doc","to":""}
