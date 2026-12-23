@@ -514,3 +514,5 @@
 {"at":"2026-12-23T06:27:28.565Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Common_UX_Guide","tab":"rule","from":"UX_Guide","fromTab":"","via":"direct"}
 {"at":"2026-12-23T06:27:43.980Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"문서 수정#","key":"editBtn","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T06:27:45.621Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"파일 첨부","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T06:28:04.575Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"파일 첨부","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T06:28:08.317Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Claude에게 수정 요청","key":"askSend","el":"button","area":"doc","to":""}
