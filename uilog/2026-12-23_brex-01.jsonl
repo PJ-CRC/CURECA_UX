@@ -112,3 +112,5 @@
 {"at":"2026-12-23T08:32:23.277Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"backlog","via":"link"}
 {"at":"2026-12-23T08:32:34.046Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지 화면에 반영할 항목대기 #작업 중 #","key":"pdSum","el":"summary","area":"main","to":""}
 {"at":"2026-12-23T08:32:45.865Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Figma_Workbench","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
+{"at":"2026-12-23T08:32:45.916Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"view","page":"Change_History","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:32:52.309Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Change_History","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
