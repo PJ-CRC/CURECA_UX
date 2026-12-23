@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-23T11:35:26+09:00",
+  "reportAt": "2026-12-23T11:44:46+09:00",
   "pc": "K100261120021",
   "slug": "k100261120021",
   "user": "김주현",
   "os": "windows",
   "version": "0.47.10",
   "alive": true,
-  "status": "working",
-  "msg": "처리 중: PENDING R004 · 모델 sonnet · 강도 medium",
-  "statusAt": "2026-12-23T11:35:22+09:00",
+  "status": "idle",
+  "msg": "마지막 처리: PENDING R004 · 컨텍스트 29%",
+  "statusAt": "2026-12-23T11:44:45+09:00",
   "claude": "앱 내장",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -91,12 +91,20 @@
   ],
   "turns": [
     {
+      "at": "2026-12-23T11:42:26+09:00",
+      "what": "PENDING R004 · 모델 sonnet · 강도 medium",
+      "resume": true,
+      "end": "2026-12-23T11:43:23+09:00",
+      "ok": true,
+      "sec": 57
+    },
+    {
       "at": "2026-12-23T11:24:11+09:00",
       "what": "PENDING R004 · 모델 sonnet · 강도 medium",
       "resume": false,
-      "end": "",
-      "ok": null,
-      "sec": null
+      "end": "2026-12-23T11:36:51+09:00",
+      "ok": true,
+      "sec": 754
     },
     {
       "at": "2026-12-23T11:18:09+09:00",
@@ -131,5 +139,5 @@
       "sec": 70
     }
   ],
-  "watcherAt": "2026-12-23T11:24:01+09:00"
+  "watcherAt": "2026-12-23T11:44:29+09:00"
 }
