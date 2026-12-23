@@ -127,3 +127,13 @@
 {"at":"2026-12-23T08:36:36.946Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"click","page":"Figma_Workbench","tab":"","label":"최근 #건","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T08:36:37.436Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"click","page":"Figma_Workbench","tab":"","label":"최근 #건","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T08:36:37.638Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"click","page":"Figma_Workbench","tab":"","label":"최근 #건","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:39:35.466Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"view","page":"Figma_Workbench","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"reload"}
+{"at":"2026-12-23T08:39:48.206Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"click","page":"Figma_Workbench","tab":"","label":"업데이트 v#.#.#","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-23T08:39:49.623Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"click","page":"Figma_Workbench","tab":"","label":"지금 업데이트","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T08:40:05.234Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"click","page":"Figma_Workbench","tab":"","label":"새로고침","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T08:40:05.761Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:40:30.305Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T08:40:38.354Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-23T08:40:47.807Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:40:51.775Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T08:41:11.076Z","pc":"k100261120021","team":"stagora","sid":"mxzv3fm0e3pg","t":"view","page":"Figma_Workbench","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"direct"}
