@@ -1,1 +1,5 @@
 {"at":"2026-12-23T00:20:46.849Z","pc":"k100261120021","team":"stagora","sid":"mxzdzrepr6d9","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T01:56:00.787Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"click","page":"Home","tab":"","label":"확인","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T01:56:01.897Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"click","page":"Home","tab":"","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-23T01:56:03.728Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"click","page":"Home","tab":"","label":"이번 주 변경 요약 (#-#-# ~ #-#-#) · STAgora끝난 요청 # · 작업 기록 # · 화면 변","key":"","el":"a","area":"dialog","to":"Work"}
+{"at":"2026-12-23T01:56:09.546Z","pc":"k100261120021","team":"stagora","sid":"mxzhe8b7ezp4","t":"view","page":"Work","tab":"weekly","from":"Home","fromTab":"","via":"link"}
