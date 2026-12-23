@@ -306,3 +306,6 @@
 {"at":"2026-12-23T05:42:54.261Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"policy","label":"작업규칙","key":"tab-rule","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T05:42:54.262Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Common_UX_Guide","tab":"rule","from":"Common_UX_Guide","fromTab":"policy","via":"tab"}
 {"at":"2026-12-23T05:43:06.621Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"문서 수정#","key":"editBtn","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T05:43:14.851Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T05:43:14.900Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Figma_Workbench","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-23T05:43:16.693Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Seegene Viewer premiumReport History×","key":"nKsTNsnxRmtFcfhD6TiCI2","el":"tab","area":"main","to":""}
