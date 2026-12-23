@@ -1,0 +1,3 @@
+{"at":"2026-12-23T06:03:03.635Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Figma_Workbench","tab":"","label":"설정","key":"","el":"a","area":"nav","to":"Account"}
+{"at":"2026-12-23T06:03:04.043Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"view","page":"Account","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T06:03:06.928Z","pc":"brexui-macbookpro-local","team":"cureca","sid":"mxzq7xozctj4","t":"click","page":"Account","tab":"","label":"시작 안내","key":"","el":"a","area":"main","to":"Setup"}
