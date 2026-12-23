@@ -32,7 +32,7 @@ on('GET', '/api/jobs/wait', async ({ q, req }) => {
   const key = q.get('key') || '', kinds = String(q.get('kinds') || '').split(',').filter(Boolean), sec = Math.min(55, Math.max(1, parseInt(q.get('sec'), 10) || 25));
   if (!testKey(key) || !kinds.length) throw new Error('key · kinds가 필요합니다.');
   if (String(req.headers.origin) === 'null') { C.pluginSeen = Date.now(); C.pluginKeys = C.pluginKeys || {}; C.pluginKeys[key] = Date.now(); }
-  const has = () => core.arr((core.readJson(C.jobFile) || {}).items).some((x) => x && x.fileKey === key && x.status === '대기' && kinds.includes(x.kind));
+  const has = () => core.arr((core.readJson(C.jobFile) || {}).items).some((x) => x && x.fileKey === key && x.status === '대기' && !x.claude && kinds.includes(x.kind));
   const end = Date.now() + sec * 1000;
   let gone = false; req.on('close', () => { gone = true; });
   while (!gone && Date.now() < end) {
@@ -1732,7 +1732,7 @@ on('GET', '/api/sheet/data', async ({ q, T, res, send, sendJson }) => {
 });
 
 // 쓰기 API(2단계)
-const helpers = { azurePush, pushedByBrowser, projSum, teamSchedule, pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), showTab: (key, alive) => require('./keys').showTab(key, alive), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, docPathsOk, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, claudeWay: claudeWayOf, sheetCheck, isStageDoc, specDoc, specFiles, pendingPaths, readPendingTable, screenHead, readWorkLog, firstPath, setupEnv: () => { envCache = null; return setupEnv(); } };
+const helpers = { azurePush, pushedByBrowser, projSum, teamSchedule, pasteKeys: (j, io) => require('./keys').pasteKeys(j, io), pasteNoPlug: (j, alive, step) => require('./keys').pasteNoPlug(j, alive, step), showTab: (key, alive) => require('./keys').showTab(key, alive), winState: () => require('./keys').winState(), restoreWin: (s) => require('./keys').restoreWin(s), azureItems, protoSnapshot, testKey, projDir, readProj, keyOf, workKey, readMinute, readNotes, noteKey, readGuides, origPath, writeOrig, keepFirst, docPathsOk, mainName, applyKeys, appliedDocs, agentInfo, findClaudeCode, claudeWay: claudeWayOf, sheetCheck, isStageDoc, specDoc, specFiles, pendingPaths, readPendingTable, screenHead, readWorkLog, firstPath, setupEnv: () => { envCache = null; return setupEnv(); } };
 require('./figma')(on, helpers);   // Figma 토큰(REST API) — 캡처. writes.js가 요청 완료 때 helpers.figmaAfterDone을 부른다
 require('./writes')(on, helpers);
 require('./assist')(on, helpers);   // Claude 채팅(2026-12-17)

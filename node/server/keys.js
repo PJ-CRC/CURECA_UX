@@ -44,6 +44,11 @@ public class WbKeys {
     for (int i = 0; i < 4; i++) { a[i].type = 1; a[i].u.ki.wVk = vk[i]; a[i].u.ki.wScan = (ushort)MapVirtualKey(vk[i], 0); a[i].u.ki.dwFlags = fl[i]; }
     return SendInput(4, a, Marshal.SizeOf(typeof(INPUT)));
   }
+  public static uint Tap(ushort key) {
+    INPUT[] a = new INPUT[2]; uint[] fl = { 0, 2 };
+    for (int i = 0; i < 2; i++) { a[i].type = 1; a[i].u.ki.wVk = key; a[i].u.ki.wScan = (ushort)MapVirtualKey(key, 0); a[i].u.ki.dwFlags = fl[i]; }
+    return SendInput(2, a, Marshal.SizeOf(typeof(INPUT)));
+  }
   // 사람이 키보드 · 마우스를 마지막으로 쓴 뒤 지난 시간(ms). 이 PC가 누른 키도 들어가지만 1.5초라 상관없다
   [StructLayout(LayoutKind.Sequential)] public struct LASTINPUTINFO { public uint cbSize; public uint dwTime; }
   [DllImport("user32.dll")] public static extern bool GetLastInputInfo(ref LASTINPUTINFO i);
@@ -115,6 +120,14 @@ if ($Do -eq 'tab') {
   if (-not (Front)) { 'ERR Figma 창을 맨 앞으로 가져오지 못함'; exit 3 }
   FocusCanvas
   'OK front'; exit 0
+}
+# 플러그인 없이 고르기: Esc로 선택을 비우고(tab이 캔버스를 클릭해 무엇이 골라졌을 수 있음) node-id 링크로 그 화면을 고른다(페이지 번호면 그 페이지로 감)
+if ($Do -eq 'link') {
+  if (-not (Front)) { 'ERR Figma 창이 맨 앞이 아님'; exit 3 }
+  [void][WbKeys]::Tap(0x1B); Start-Sleep -Milliseconds 250; [void][WbKeys]::Tap(0x1B); Start-Sleep -Milliseconds 250
+  Start-Process ('figma://file/' + $Key); Start-Sleep -Milliseconds 2500
+  if (-not (Front)) { 'ERR Figma 창을 맨 앞으로 가져오지 못함'; exit 3 }
+  'OK link'; exit 0
 }
 if (-not (Front)) { 'ERR Figma 창이 맨 앞이 아님'; exit 3 }
 if ($Do -eq 'copy') {
@@ -271,6 +284,21 @@ async function macOut(...a) {
   return String(r.out || '').trim() || 'ERR 코드 ' + r.code;
 }
 async function mac(...a) { const o = await macOut(...a); return /^OK /m.test(o) ? '' : o.split('\n').pop().replace(/^ERR /, '').slice(0, 160); }
+const macUi = (() => {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const front = async (k) => {
+    await run('open', ['figma://file/' + k], 15000); await wait(2500);
+    for (let i = 0; i < 6; i++) { const e = await mac('front'); if (!e) return ''; if (i === 5) return e; await run('open', ['-a', 'Figma'], 10000); await wait(500); }
+  };
+  // 글쇠는 번호로(8 = C, 9 = V) 누른다: 한글 입력 상태에서도 같은 글쇠
+  const key = async (n, mod = ' using command down') => { const r = await run('osascript', ['-e', `tell application "System Events" to key code ${n}${mod}`], 15000); return r.code === 0 ? '' : macWhy(r.out); };
+  const click = async (pt) => {
+    const e = await mac('click', pt[0], pt[1]); if (!e) return '';
+    const m = /^POS (\d+) (\d+)/.exec(e); if (!m) return e;   // 마우스 이벤트를 못 만들면 System Events로 클릭
+    const r = await run('osascript', ['-e', `tell application "System Events" to click at {${m[1]}, ${m[2]}}`], 15000); return r.code === 0 ? '' : macWhy(r.out);
+  };
+  return { wait, front, key, click };
+})();
 // 키 · 클릭이 막힌 이유: 권한이면 어디서 켜는지, 아니면 맥이 준 글 그대로
 function macWhy(out) {
   const s = String(out || '').trim();
@@ -292,18 +320,7 @@ async function pasteKeys(job, io) {
     const BUSY = { ok: false, msg: '키보드 · 마우스를 계속 쓰고 있어 시작하지 못함' };
     if (!(await hands())) return BUSY;
     if (C.isMac) {
-      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-      const front = async (k) => {
-        await run('open', ['figma://file/' + k], 15000); await wait(2500);
-        for (let i = 0; i < 6; i++) { const e = await mac('front'); if (!e) return ''; if (i === 5) return e; await run('open', ['-a', 'Figma'], 10000); await wait(500); }
-      };
-      // 글쇠는 번호로(8 = C, 9 = V) 누른다: 한글 입력 상태에서도 같은 글쇠
-      const key = async (n) => { const r = await run('osascript', ['-e', `tell application "System Events" to key code ${n} using command down`], 15000); return r.code === 0 ? '' : macWhy(r.out); };
-      const click = async (pt) => {
-        const e = await mac('click', pt[0], pt[1]); if (!e) return '';
-        const m = /^POS (\d+) (\d+)/.exec(e); if (!m) return e;   // 마우스 이벤트를 못 만들면 System Events로 클릭
-        const r = await run('osascript', ['-e', `tell application "System Events" to click at {${m[1]}, ${m[2]}}`], 15000); return r.code === 0 ? '' : macWhy(r.out);
-      };
+      const { wait, front, key, click } = macUi;
       let e = '', pt = null;
       // 클릭한 자리에 플러그인 창 등이 있으면 복사가 안 되므로, 안 됐으면 다른 자리를 클릭해 한 번 더
       for (const p of [[0.5, 0.45], [0.35, 0.7]]) {
@@ -338,6 +355,40 @@ async function pasteKeys(job, io) {
   } catch (err) {
     return { ok: false, msg: String(err && err.message || err).slice(0, 160) };
   } finally { busy = false; }
+}
+/* 플러그인 없이 복사 · 붙여넣기(2026-12-23, xfer_claude.js): 화면마다 ① 탭 → Esc → 그 화면 링크(선택됨) → 복사 → 확인 → ② 탭 → Esc → 작업 페이지 링크 → 붙여넣기.
+   링크로는 하나씩만 고를 수 있어 화면 수만큼 되풀이한다. step(붙인 화면) = 하나 끝날 때마다. 돌려주는 값 {ok, msg, pasted:[from]} - 중간에 막히면 그때까지 붙인 것 */
+async function pasteNoPlug(job, alive, step) {
+  const from = job && job.from && job.from.key, to = job && job.to && job.to.key, page = job && job.to && job.to.pageId, pasted = [], bad = (msg) => ({ ok: false, msg, pasted });
+  const link = (k, n) => k + '?node-id=' + String(n).replace(':', '-'), okNode = (n) => /^\d+:\d+$/.test(String(n || ''));
+  if (!okKey(from) || !okKey(to) || !okNode(page)) return bad('파일 키가 잘못됨');
+  if (busy) return bad('다른 붙여넣기가 진행 중');
+  busy = true;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms)); let at = [0.5, 0.45];
+  const macLink = async (k, n) => { let e = await macUi.front(k) || await macUi.click(at) || await macUi.key(53, ''); if (e) return e; await wait(250); e = await macUi.key(53, ''); if (e) return e; await wait(250); await run('open', ['figma://file/' + link(k, n)], 15000); await wait(2500); return mac('front'); };
+  const go = async (k, n) => C.isMac ? macLink(k, n) : await ps('tab', k) || await ps('link', link(k, n));
+  const copy = async () => {
+    if (!C.isMac) return ps('copy', from);
+    const c0 = await macOut('count'), n0 = (/^COUNT (\d+)/.exec(c0) || [])[1]; if (n0 == null) return c0.replace(/^ERR /, '');
+    return await macUi.key(8) || mac('copied', n0);
+  };
+  try {
+    for (const f of job.frames) {
+      if (!okNode(f.from)) return bad('화면 번호가 잘못됨');
+      if (!(await waitHands(90000, alive, pasted.length > 0))) return bad(alive() ? '키보드 · 마우스를 계속 쓰고 있어 시작하지 못함' : '작업이 멈춤');
+      notice('move', 90);
+      let e = await go(from, f.from) || await copy();
+      if (e && alive()) { at = [0.35, 0.7]; await wait(2500); e = await go(from, f.from) || await copy(); }   // 큰 페이지는 여는 데 오래 걸려 아직 골라지지 않았을 수 있다. 맥은 가운데를 플러그인 창이 가렸을 수 있어 다른 자리를 클릭한다
+      if (e) return bad('「' + f.name + '」 ' + e);
+      if (!alive()) return bad('작업이 멈춤');
+      if (!(await waitHands(60000, alive, true))) return bad('키보드 · 마우스를 계속 쓰고 있어 붙여넣지 못함');
+      notice('move', 90);
+      e = await go(to, page) || (C.isMac ? await macUi.key(9) : await ps('paste', to)); if (e) return bad('「' + f.name + '」 ' + e);
+      pasted.push(f.from); if (step) step(pasted);
+      await wait(2000);
+    }
+    return { ok: true, msg: '', pasted };
+  } catch (err) { return bad(String(err && err.message || err).slice(0, 160)); } finally { busy = false; }
 }
 // 붙여넣지 못했으면 안내를 바로 내린다(붙였으면 화면을 제자리에 놓을 때까지 두고 restoreWin이 내린다)
 async function pasteKeysNote(job, io) { const r = await pasteKeys(job, io); if (!r.ok && r.msg !== '다른 붙여넣기가 진행 중') notice('done', 0.1); return r; }
@@ -376,4 +427,4 @@ async function showTab(key, alive) {
   } catch (e) {}
 }
 
-module.exports = { pasteKeys: pasteKeysNote, notice, waitHands, showTab, winState, restoreWin };
+module.exports = { pasteKeys: pasteKeysNote, pasteNoPlug, notice, waitHands, showTab, winState, restoreWin };

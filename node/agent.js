@@ -538,7 +538,7 @@ function makePrompt(out) {
   return `[Workbench 요청 감시 결과]
 ${out}
 ${details(out)}
-먼저 규칙 문서를 Read로 읽어라(읽지 않고 처리하지 마라): PENDING · RESUME(요청 R0xx)이면 docs/claude/requests.md, JOBS(작업 J0xx)이면 아래 작업 내용의 kind를 보고(GET /api/jobs를 다시 부르지 않는다) CLAUDE.md 「작업별 문서」 표의 문서(guide · guide-edit · guide-check = docs/claude/ux-docs.md, prototype* = docs/claude/prototype.md, minutes · plan · weekly = docs/claude/plan.md, 그 밖 = docs/claude/jobs.md). 그 문서와 CLAUDE.md 규칙대로 위 항목만 처리하라. 너는 창 없이 떠 있는 백그라운드 Claude이고 사용자는 이 대화를 보지 않는다(기록은 한국어).
+먼저 규칙 문서를 Read로 읽어라(읽지 않고 처리하지 마라): PENDING · RESUME(요청 R0xx)이면 docs/claude/requests.md, JOBS(작업 J0xx)이면 아래 작업 내용의 kind를 보고(GET /api/jobs를 다시 부르지 않는다) CLAUDE.md 「작업별 문서」 표의 문서(guide · guide-edit · guide-check = docs/claude/ux-docs.md, prototype* = docs/claude/prototype.md, minutes · plan · weekly = docs/claude/plan.md, transfer = docs/claude/transfer-claude.md, 그 밖 = docs/claude/jobs.md). 그 문서와 CLAUDE.md 규칙대로 위 항목만 처리하라. 너는 창 없이 떠 있는 백그라운드 Claude이고 사용자는 이 대화를 보지 않는다(기록은 한국어).
 - 그 팀 작업규칙(UX 문서)이 정한 읽을 문서 · 절차 · 순서 · 마침 점검 · 「하지 않는 것」을 그대로 따른다. 토큰을 아끼는 규칙은 작업규칙이 정하지 않은 곳에만 쓰고, 더 싸다고 작업규칙과 다른 방법(지름길)으로 바꾸지 마라.
 - 앞서 이 대화에서 처리한 요청과 섞지 마라. 요청 · 작업 내용은 위에 있으니 다시 조회하지 말고, 상태를 바꿀 때(「진행 중」 등) 서버 응답으로 지금 상태를 확인한다. 이 PC에는 python이 없을 수 있으니 JSON은 node로 다룬다. node는 PATH에 없을 수 있으니 이 경로로 부른다: "${process.execPath.replace(/\\/g, '/')}"(2026-11-30).
 - 감시는 하지 마라(백그라운드 에이전트가 처리 뒤 다시 감시한다).
@@ -590,7 +590,7 @@ function scan() {
   }
   const q = readJson(path.join(WB, 'jobs.json'));
   if (q) {
-    let todo = (q.items || []).filter((x) => x && x.status === '대기' && x.kind !== 'text' && x.kind !== 'fill' && x.kind !== 'transfer' && (x.kind !== 'capture' || (!x.auto && Date.now() - (T(x.createdAt) || Date.now()) >= 20000)));
+    let todo = (q.items || []).filter((x) => x && x.status === '대기' && x.kind !== 'text' && x.kind !== 'fill' && (x.kind !== 'transfer' || x.claude) && (x.kind !== 'capture' || (!x.auto && Date.now() - (T(x.createdAt) || Date.now()) >= 20000)));
     todo = order(todo);   // 오래된 작업부터(2026-12-14 - jobs.json은 새것이 앞이라 새 작업부터 처리했다)
     if (!pick && todo.length) pick = todo[0];
     if (pick) todo = todo.filter((x) => runOf(x) === runOf(pick));
