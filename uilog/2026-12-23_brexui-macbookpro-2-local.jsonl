@@ -152,3 +152,5 @@
 {"at":"2026-12-23T05:12:15.983Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"UX가이드","key":"tab-guide","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T05:12:15.983Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Common_UX_Guide","tab":"guide","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
 {"at":"2026-12-23T05:12:23.301Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"guide","label":"프레임 구성","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T05:12:27.118Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"guide","label":"CID 규칙","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T05:12:34.796Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"guide","label":"▸#. Overview","key":"","el":"button","area":"doc","to":""}
