@@ -256,3 +256,4 @@
 {"at":"2026-12-23T05:15:39.537Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"policy","label":"#-#. Basic / Premium 기능 구분","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-23T05:15:48.926Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"policy","label":"작업규칙","key":"tab-rule","el":"tab","area":"main","to":""}
 {"at":"2026-12-23T05:15:48.928Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"tab","page":"Common_UX_Guide","tab":"rule","from":"Common_UX_Guide","fromTab":"policy","via":"tab"}
+{"at":"2026-12-23T05:16:01.220Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 최상위 원칙","key":"","el":"button","area":"doc","to":""}
