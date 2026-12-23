@@ -6,7 +6,7 @@
 //   ① 탭 앞으로(figma://file/{키}) → 신호 copyReq → ① 플러그인이 다시 선택하고 selAt으로 답 → Ctrl+C → 클립보드에 ① 파일 Figma 데이터 확인
 //   → ② 탭 앞으로 → 신호 pasteReq → ② 플러그인이 선택을 비우고 붙을 자리를 준비해 prepAt으로 답 → Ctrl+V. 붙은 화면 놓기는 ② 플러그인이 한다.
 //  Figma 창이 맨 앞이 아니면 키를 보내지 않는다(다른 프로그램에 붙여넣지 않게). 실패하면 사람이 직접 누르면 된다(작업 note가 안내).
-//  윈도우: PowerShell(-STA, user32 SendInput — SendKeys는 Figma에 들어가지 않았다). 탭을 앞으로 가져오면 캔버스를 한 번 클릭해 키보드 포커스를 맞춘다. 맥: open + osascript(「손쉬운 사용」 권한 필요, 클립보드 확인은 하지 않음, 시험 전).
+//  윈도우: PowerShell(-STA, user32 SendInput — SendKeys는 Figma에 들어가지 않았다). 탭을 앞으로 가져오면 캔버스를 한 번 클릭해 키보드 포커스를 맞춘다. 맥: open + osascript(「손쉬운 사용」 권한 필요). 순서는 같고, 클립보드는 내용 대신 바뀐 번호 · 형식만 본다(2026-12-23).
 const fs = require('fs'), os = require('os'), path = require('path');
 const { spawn } = require('child_process');
 const { C } = require('./core');
@@ -226,6 +226,59 @@ async function ps(what, key) {
   return err ? err.slice(4) : ('코드 ' + r.code + (lines.length ? ' · ' + lines.slice(-1)[0].slice(0, 120) : ''));
 }
 
+// 맥 도우미(2026-12-23, JXA): 예전에는 키만 보내 ① 맨 앞 창 확인 ② 캔버스 클릭(포커스) ③ 복사됐는지 확인이 없어, 키가 플러그인 창 등으로 가도 「붙여넣음」으로 여겼다.
+//  front = Figma 창이 맨 앞인지, click x y = 그 창의 비율 자리를 클릭하고 커서를 되돌림, count · copied n = 클립보드 번호가 바뀌고 Figma가 넣는 html이 있는지
+//  클립보드 내용은 읽지 않는다(새 맥은 내용을 읽으면 허용 창이 뜬다 - 번호 · 형식은 뜨지 않음)
+const JXA = String.raw`
+ObjC.import('AppKit'); ObjC.import('CoreGraphics');
+function wins() {
+  var l = ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo(17, 0))) || [];
+  return l.filter(function (w) { var b = w.kCGWindowBounds || {}; return +w.kCGWindowLayer === 0 && +b.Width >= 200 && +b.Height >= 200; });
+}
+function isFig(w) { return /^Figma/.test(String(w.kCGWindowOwnerName || '')); }
+function run(a) {
+  try {
+    var what = a[0];
+    if (what === 'front' || what === 'click') {
+      var l = wins();
+      if (!l.some(isFig)) return 'ERR Figma 데스크톱 창이 없음';
+      if (!isFig(l[0])) return 'ERR Figma 창이 맨 앞이 아님(맨 앞: ' + l[0].kCGWindowOwnerName + ')';
+      if (what === 'front') return 'OK front';
+      var b = l[0].kCGWindowBounds, p = { x: Math.round(+b.X + b.Width * a[1]), y: Math.round(+b.Y + b.Height * a[2]) };
+      try {
+        var old = $.CGEventGetLocation($.CGEventCreate(null));
+        [5, 1, 2].forEach(function (t) { $.CGEventPost(0, $.CGEventCreateMouseEvent(null, t, p, 0)); delay(0.08); });
+        delay(0.3); $.CGWarpMouseCursorPosition(old);
+      } catch (e) { return 'ERR POS ' + p.x + ' ' + p.y; }
+      return 'OK click';
+    }
+    var pb = $.NSPasteboard.generalPasteboard;
+    if (what === 'count') return 'COUNT ' + pb.changeCount;
+    if (what === 'copied') {
+      for (var i = 0; i < 20; i++) { delay(0.3); if (+pb.changeCount !== +a[1]) break; }
+      if (+pb.changeCount === +a[1]) return 'ERR 복사가 되지 않음(⌘C가 Figma 화면에 들어가지 않음)';
+      delay(0.3); var ty = (ObjC.deepUnwrap(pb.types) || []).join(',');
+      return /html/i.test(ty) ? 'OK copied' : 'ERR 복사한 것이 Figma 화면이 아님(형식: ' + ty.slice(0, 80) + ')';
+    }
+    return 'ERR 알 수 없는 동작';
+  } catch (e) { return 'ERR ' + String(e && e.message || e).slice(0, 120); }
+}
+`;
+let jxaFile = '';
+async function macOut(...a) {
+  if (!jxaFile) { jxaFile = path.join(os.tmpdir(), 'wb_paste_keys.js'); fs.writeFileSync(jxaFile, JXA, 'utf8'); }
+  const r = await run('osascript', ['-l', 'JavaScript', jxaFile, ...a.map(String)], 20000);
+  return String(r.out || '').trim() || 'ERR 코드 ' + r.code;
+}
+async function mac(...a) { const o = await macOut(...a); return /^OK /m.test(o) ? '' : o.split('\n').pop().replace(/^ERR /, '').slice(0, 160); }
+// 키 · 클릭이 막힌 이유: 권한이면 어디서 켜는지, 아니면 맥이 준 글 그대로
+function macWhy(out) {
+  const s = String(out || '').trim();
+  if (/-1743|not authori[sz]ed|Apple ?Events?/i.test(s)) return '맥이 키 누르기를 막음 - 시스템 설정 › 개인정보 보호 및 보안 › 자동화에서 System Events를 허용';
+  if (/1002|-25211|-1719|not allowed|assistive|허용/i.test(s)) return '맥이 키 누르기를 막음 - 시스템 설정 › 개인정보 보호 및 보안 › 손쉬운 사용에서 Figma AI Run(또는 터미널 · node)을 허용';
+  return '키를 보내지 못함(' + s.split('\n').pop().slice(0, 120) + ')';
+}
+
 // job: transfer 작업(from.key · to.key). io: { mark(field) → 값, waitAck(field, 값, ms) → bool } — 플러그인과 주고받는 신호(writes.js가 작업 파일로)
 // 돌려주는 값: {ok, msg}
 async function pasteKeys(job, io) {
@@ -239,16 +292,37 @@ async function pasteKeys(job, io) {
     const BUSY = { ok: false, msg: '키보드 · 마우스를 계속 쓰고 있어 시작하지 못함' };
     if (!(await hands())) return BUSY;
     if (C.isMac) {
-      const front = (k) => run('osascript', ['-e', `open location "figma://file/${k}"`, '-e', 'delay 2.5', '-e', 'tell application "Figma" to activate', '-e', 'delay 0.5'], 30000);
-      const key = (c) => run('osascript', ['-e', `tell application "System Events" to keystroke "${c}" using command down`], 15000);
-      await front(from);
-      if (io && !(await io.waitAck('selAt', io.mark('copyReq'), 20000))) return { ok: false, msg: '① 플러그인이 화면을 다시 고르지 못함(① 탭에서 플러그인이 켜져 있는지)' };
-      if ((await key('c')).code !== 0) return { ok: false, msg: '복사 키를 보내지 못함(맥: 시스템 설정 › 개인정보 보호 › 손쉬운 사용에서 허용)' };
-      await new Promise((r) => setTimeout(r, 1500));
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const front = async (k) => {
+        await run('open', ['figma://file/' + k], 15000); await wait(2500);
+        for (let i = 0; i < 6; i++) { const e = await mac('front'); if (!e) return ''; if (i === 5) return e; await run('open', ['-a', 'Figma'], 10000); await wait(500); }
+      };
+      // 글쇠는 번호로(8 = C, 9 = V) 누른다: 한글 입력 상태에서도 같은 글쇠
+      const key = async (n) => { const r = await run('osascript', ['-e', `tell application "System Events" to key code ${n} using command down`], 15000); return r.code === 0 ? '' : macWhy(r.out); };
+      const click = async (pt) => {
+        const e = await mac('click', pt[0], pt[1]); if (!e) return '';
+        const m = /^POS (\d+) (\d+)/.exec(e); if (!m) return e;   // 마우스 이벤트를 못 만들면 System Events로 클릭
+        const r = await run('osascript', ['-e', `tell application "System Events" to click at {${m[1]}, ${m[2]}}`], 15000); return r.code === 0 ? '' : macWhy(r.out);
+      };
+      let e = '', pt = null;
+      // 클릭한 자리에 플러그인 창 등이 있으면 복사가 안 되므로, 안 됐으면 다른 자리를 클릭해 한 번 더
+      for (const p of [[0.5, 0.45], [0.35, 0.7]]) {
+        if (alive && !alive()) return { ok: false, msg: '작업이 멈춤' };
+        e = await front(from) || await click(p); if (e) return { ok: false, msg: e };
+        if (io && !(await io.waitAck('selAt', io.mark('copyReq'), 20000))) return { ok: false, msg: '① 플러그인이 화면을 다시 고르지 못함(① 탭에서 플러그인이 켜져 있는지)' };
+        await wait(500);
+        e = await mac('front'); if (e) return { ok: false, msg: e };
+        const c0 = await macOut('count'), n0 = (/^COUNT (\d+)/.exec(c0) || [])[1];
+        e = await key(8); if (e) return { ok: false, msg: e };
+        e = n0 == null ? c0.replace(/^ERR /, '') : await mac('copied', n0);
+        if (!e) { pt = p; break; }
+      }
+      if (!pt) return { ok: false, msg: e };
       if (!(await hands(true))) return BUSY;
-      await front(to);
-      if (io && !(await io.waitAck('prepAt', io.mark('pasteReq'), 20000))) return { ok: false, msg: '② 플러그인이 붙여넣기 준비를 못 함' };
-      if ((await key('v')).code !== 0) return { ok: false, msg: '붙여넣기 키를 보내지 못함' };
+      e = await front(to) || await click(pt); if (e) return { ok: false, msg: e };
+      if (io && !(await io.waitAck('prepAt', io.mark('pasteReq'), 20000))) return { ok: false, msg: '② 플러그인이 붙여넣기 준비를 못 함(② 탭에서 플러그인이 켜져 있는지)' };
+      await wait(500);
+      e = await mac('front') || await key(9); if (e) return { ok: false, msg: e };
       return { ok: true, msg: 'pasted' };
     }
     let e = await ps('tab', from); if (e) return { ok: false, msg: e };
