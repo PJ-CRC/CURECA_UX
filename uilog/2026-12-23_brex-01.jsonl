@@ -100,3 +100,4 @@
 {"at":"2026-12-23T07:53:28.368Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"Dashboard (All)(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T07:54:38.428Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"Inventory(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T07:54:41.721Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"click","page":"Work","tab":"backlog","label":"Material Setup(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:15:24.447Z","pc":"brex-01","team":"cureca","sid":"mxztmxgqkfci","t":"view","page":"Work","tab":"backlog","from":"Common_UX_Guide","fromTab":"rule","via":"reload"}
