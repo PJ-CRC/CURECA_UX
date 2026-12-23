@@ -30,3 +30,4 @@
 {"at":"2026-12-23T04:06:35.243Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"click","page":"Figma_Workbench","tab":"","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T04:07:29.529Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"click","page":"Figma_Workbench","tab":"","label":"멈추기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-23T04:07:31.139Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"click","page":"Figma_Workbench","tab":"","label":"멈추기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T04:07:46.618Z","pc":"k100261120021","team":"stagora","sid":"mxzm0vfr3lnt","t":"click","page":"Figma_Workbench","tab":"","label":"Claude 작업 요청문 복사","key":"copy","el":"button","area":"main","to":""}
