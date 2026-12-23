@@ -106,12 +106,14 @@
     "임상의": {
       "viewers": [
         "mhkim",
+        "jba",
         "bkyu"
       ]
     },
     "GMCS": {
       "viewers": [
         "mhkim",
+        "jba",
         "bkyu"
       ]
     },
@@ -119,6 +121,7 @@
       "viewers": [
         "mhkim",
         "okwngus456",
+        "ahnahn",
         "bkyu"
       ]
     }
