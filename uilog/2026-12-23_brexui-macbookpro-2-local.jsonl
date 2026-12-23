@@ -677,3 +677,6 @@
 {"at":"2026-12-23T07:32:24.251Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Work","tab":"schedule","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-23T07:32:24.289Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Home","tab":"","from":"Work","fromTab":"schedule","via":"nav"}
 {"at":"2026-12-23T07:32:32.128Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Home","tab":"","label":"알림","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-23T07:32:51.014Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T07:32:51.154Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T07:32:53.720Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"mxzm9sf31bw5","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Seegene Viewer premium(통합 SB&DE)Patient Repor","key":"CghjkhMXdzOYDvWdRKs2dZ","el":"tab","area":"main","to":""}
