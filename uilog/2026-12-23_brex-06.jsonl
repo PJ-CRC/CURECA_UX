@@ -306,3 +306,4 @@
 {"at":"2026-12-23T07:25:46.685Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-23T07:25:46.781Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
 {"at":"2026-12-23T07:25:50.660Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-23T07:25:57.242Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
