@@ -510,7 +510,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
       fetch('/api/guides', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'apply', kind: k, fileKey: workKey, guideId: id, by: userInput.value.trim() }) })
         .then(function(r){ return r.json(); })
-        .then(function(d){ if (d.error) throw new Error(d.error); load(); })
+        .then(function(d){ if (d.error) throw new Error(d.error); load(); docFixes(); })
         .catch(function(x){ WB.alert(x.message || '서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.'); b.disabled = false; });
     });
     /* 변경이력(UX가이드 보기처럼 왼쪽 목록 · 오른쪽 상세): 모든 카테고리 문서의 생성(createdAt) · 수정본(revs)을 카테고리별로 최신순.
@@ -730,6 +730,8 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
     /* 문서 종류 탭: 주소 ?doc=rule|policy|guide|data|spec|log 로 바로 열 수 있다. 만들기 버튼은 그 탭 카테고리로(변경이력에서는 숨김) */
     var DOCS = ORDER, imTeams = [], imCur = '';
     curDoc = new URLSearchParams(location.search).get('doc') || DOCS[0];   // imTeams: 문서를 가져올 수 있는 다른 소속 팀(/api/me)
+    /* [적용] 뒤 안에 띄운 문서의 「적용 프로젝트」 표시도 바로(2026-12-22) */
+    function docFixes(){ [].forEach.call(document.querySelectorAll('iframe'), function(f){ try { if (f.contentWindow.WB_DOC_FIXES) f.contentWindow.WB_DOC_FIXES(); } catch(x){} }); }
     function selectDoc(doc, focus){
       if (DOCS.indexOf(doc) < 0) doc = DOCS[0];
       curDoc = doc;
@@ -746,7 +748,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
       if (fr && fr.dataset.src && fr.getAttribute('src') !== fr.dataset.src) fr.setAttribute('src', fr.dataset.src);
       fitPage();
     }
-    document.querySelector('.dtabs').addEventListener('click', function(e){ var b = e.target.closest('[data-doc]'); if (b) selectDoc(b.dataset.doc); });
+    document.querySelector('.dtabs').addEventListener('click', function(e){ var b = e.target.closest('[data-doc]'); if (b) { selectDoc(b.dataset.doc); if (b.dataset.doc === 'log') load(); } });
     document.querySelector('.dtabs').addEventListener('keydown', function(e){
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       var i = DOCS.indexOf(e.target.dataset.doc); if (i < 0) return;
@@ -772,7 +774,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
       var who = (userInput && userInput.value.trim()) || '';
       fetch('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'update', id: id, status: '대기', ask: null,
         text: (j.text || '') + '\n\n(답 ' + new Date().toISOString().slice(0, 10) + (who ? ' · ' + who : '') + ')\n' + text, note: (j.note || '') + '\n\n(답함' + (who ? ' · ' + who : '') + ')' }) })
-        .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); delete mkDrafts[id]; MKP.clear(id); $g('mkHeld').dataset.sig = ''; load(); })
+        .then(function(r){ return r.json(); }).then(function(d){ if (d.error) throw new Error(d.error); delete mkDrafts[id]; MKP.clear(id); delete $g('mkHeld').dataset.sig; load(); })
         .catch(function(x){ btn.disabled = false; WB.alert(x.message || '서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.'); });
     } });
     document.addEventListener('click', function(e){ MKP.onClick(e); });
@@ -852,7 +854,7 @@ html.doc-ro .mk-held .af,html.doc-ro .mk-held .qpk-ux{display:none!important}
       fetch('/api/guides', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'apply', kind: 'guide', fileKey: workKey, guideId: id, by: userInput.value.trim() }) })
         .then(function(r){ return r.json(); })
-        .then(function(d){ if (d.error) throw new Error(d.error); curGuide = id; viewId = id; load(); })
+        .then(function(d){ if (d.error) throw new Error(d.error); curGuide = id; viewId = id; load(); docFixes(); })
         .catch(function(x){ WB.alert(x.message || '서버에 연결할 수 없습니다. Figma AI Run이 켜져 있는지 확인한 뒤 다시 해 주세요.'); b.disabled = false; });
     });
     $g('gdLink').addEventListener('input', function(){ this.classList.toggle('bad', !!this.value.trim() && !parseFig(this.value)); });

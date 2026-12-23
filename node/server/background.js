@@ -78,6 +78,18 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
     const v = agentVer(), cc = h.findClaudeCode() || '';
     return (a.ver !== v && !!v) || (!!cc && !!a.claude && path.resolve(a.claude).toLowerCase() !== path.resolve(cc).toLowerCase());
   }
+  // 예비 서버가 띄운 예전 감시(agent.ps1 · agent.pl)가 Node 서버로 돌아온 뒤에도 남아, 새 감시와 상태 파일을 번갈아 쓰던 것(2026-12-22, BREX_GRAM_2):
+  //  예전 감시는 상태에 ver가 없어 「예전 코드」로 보이고, 중지 신호는 새 감시가 먼저 가져가 2분마다 새 감시만 껐다 켜졌다 → 상태에 적힌 그 프로세스를 바로 끈다(처리 중이면 끝난 뒤)
+  let oldAt = 0;
+  function dropOldAgent() {
+    if (Date.now() < oldAt) return; oldAt = Date.now() + 3000;
+    if (!core.exists(path.join(C.root, 'node', 'agent.js'))) return;
+    const o = core.readJson(path.join(C.root, 'workbench', '.agent.json')); if (!o || o.ver || !(o.pid > 0) || o.status === 'working' || o.status === 'stopped') return;
+    if (!(Date.now() - Date.parse(o.at) < 90000)) return;   // 방금 쓴 것만(지난 번호를 다른 프로그램이 쓰고 있을 수 있다)
+    try { process.kill(o.pid); } catch (e) { return; }
+    log('예비 서버가 띄운 예전 감시(pid ' + o.pid + ')를 껐습니다.');
+    setTimeout(() => { try { if (!h.agentInfo().alive) { core.writeText(RESTART, new Date().toISOString()); watchAt = Date.now(); } } catch (e) {} }, 20000);   // 새 감시가 없을 때만 띄운다(있으면 그사이 상태를 쓴다)
+  }
   function autoWatch(first) {
     const s = core.readSetup(); if (s.autoWatch === false && !restartWanted()) return;
     const a = h.agentInfo(), way = h.claudeWay ? h.claudeWay() : String(s.claudeWay || '');
@@ -190,6 +202,7 @@ foreach ($dir in $places) { $lnk = Join-Path $dir 'Figma AI Run.lnk'; try { if (
     try { wakeCheck(); } catch (e) {}
     if (Date.now() >= staleAt) { staleAt = Date.now() + 60000; try { freeStale(); } catch (e) { errLog('멈춘 진행 중 확인', e); } }
     try { syncTick(); } catch (e) { errLog('이력 동기화', e); }
+    try { dropOldAgent(); } catch (e) { errLog('예전 감시 끄기', e); }
     if (Date.now() >= watchAt) { watchAt = Date.now() + 120000; const f = watchFirst; watchFirst = false; try { autoWatch(f); } catch (e) { errLog('감시 자동 시작', e); } }
     try { idleCheck(); } catch (e) { errLog('탭 확인', e); }
     if (Date.now() >= handAt) { handAt = Date.now() + 60000; try { h.resetLocal(); h.resetSweep(); } catch (e) { errLog('작업 내역 초기화', e); } try { if (h.handoffTick) h.handoffTick(); } catch (e) { errLog('이어 받기 확인', e); } }   // 다른 PC가 내 작업을 이어 받았는지(2026-11-18)

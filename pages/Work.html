@@ -624,12 +624,23 @@ dialog::backdrop{background:var(--scrim)}
   // 시트는 읽는 데 수십 초 걸린다: 서버가 마지막으로 받은 사본(cache=1)을 먼저 그리고, 뒤에서 새로 받아 바꾼다
   //  (sheetFresh: 이번 페이지에서 시트를 새로 받았는지 - 받는 중에는 「새로 받는 중」 표시)
   var sheetFresh = { wbs: false, mins: false };
-  function cacheFirst(q, set, key, after){
-    var got = false;
+  /* sheetSeq(2026-12-22): 읽는 동안 칸을 고치거나 다시 읽으면, 먼저 떠난 읽기의 옛 값으로 덮지 않는다 */
+  var sheetSeq = { wbs: 0, mins: 0 };
+  function cacheFirst(q, set0, key, after){
+    var got = false, my = ++sheetSeq[key], set = function(d){ if (my === sheetSeq[key]) set0(d); };
     var first = api('/api/sheet/data?cache=1&' + q).then(function(j){ if (j && j.cache && j.data && !got) { var d = j.data; d.cachedAt = j.cachedAt; set(d); after(); } }).catch(function(){});
     return first.then(function(){
       return loadSheet(q).then(function(d){ got = true; set(d); sheetFresh[key] = true; }).catch(function(e){ if (!(key === 'wbs' ? wbs : mins) || !(key === 'wbs' ? wbs : mins).values) set({ error: e.message, values: null }); });
     });
+  }
+  /* 칸을 저장한 뒤 원본을 조용히 다시 읽는다(2026-12-22): 그 칸을 쓰는 수식 칸이 옛 값으로 남던 것. 다른 칸을 고치는 중이면 끝난 뒤에 바꾼다 */
+  function wbsFresh(){
+    var my = ++sheetSeq.wbs, end = function(){ if (my === sheetSeq.wbs) loading.wbs = false; };
+    loadSheet('style=1&gid=' + encodeURIComponent(gidOf())).then(function put(d){
+      if (my !== sheetSeq.wbs) return;
+      if (document.querySelector('#sheetBox td textarea, #sheetBox td select')) return void setTimeout(function(){ put(d); }, 1000);
+      end(); if (d && d.values && !d.cached) { wbs = d; sheetFresh.wbs = true; } renderSchedule(); if (cur === 'weekly') renderWeekly();
+    }).catch(function(){ end(); renderSchedule(); });
   }
   function loadWbs(){
     if (!conf || !conf.configured || (isAzure() && !conf.azurePat && !conf.azureShared)) { wbs = null; return Promise.resolve(); }   // 토큰이 없어도 팀 공유 사본이 있으면 그것을 본다
@@ -992,6 +1003,7 @@ dialog::backdrop{background:var(--scrim)}
         var n = document.querySelector('#sheetBox td[data-r="' + r + '"][data-c="' + c + '"]'); if (n) { n.classList.add('just'); setTimeout(function(){ n.classList.remove('just'); }, 1500); }
         toast((r + 1) + '행 ' + (c + 1) + '열을 원본에 저장했습니다.');
         if (cur === 'weekly') renderWeekly();
+        wbsFresh();
       }).catch(function(err){ renderSchedule(); WB.alert('원본에 저장하지 못했습니다.\n' + err.message); });
     }
     ta.addEventListener('keydown', function(k){
@@ -1196,7 +1208,7 @@ dialog::backdrop{background:var(--scrim)}
           if (!/구글 로그인/.test(err.message)) { if (st) { st.className = 'cb-push bad'; st.textContent = '보내지 못함: ' + err.message; } return loadConf(); }
           return browserPush(true).then(function(r){ if (st) st.textContent = r && r.sent ? '이 브라우저로 ' + r.rows + '줄 보냄 · 시트에서 확인' : '보낼 일정이 없습니다'; },
             function(e){ if (st) { st.className = 'cb-push bad'; st.textContent = '브라우저로도 보내지 못함: ' + e.message; } }).then(loadConf);
-        }).then(function(){ b.disabled = false; });
+        }).then(function(){ b.disabled = false; if (cur !== 'schedule') renderSchedule(); });
       return;
     }
     if (b.dataset.wk != null) { var d = +b.dataset.wk; week = d ? addD(week, d * 7) : monday(new Date()); mtIdx = 0; renderWeekly(); var f = document.querySelector('[data-wk="' + (d || 1) + '"]'); if (f) f.focus(); return; }
@@ -1984,7 +1996,7 @@ dialog::backdrop{background:var(--scrim)}
     var dsMsg = dsw.length ? '\n\n이 작업이 끝나면 반영하기로 한 논의 대상 ' + dsw.length + '건(' + dsw.join(', ') + ')은 「4. 결정 · 작업 중」에 그대로 남습니다. 다시 하지 않는다면 논의 대상 탭에서 [작업 풀고 반영 정리안]으로 반영하세요.' : '';
     var go = function(body, done){
       b.disabled = true;
-      api('/api/worklogs', body).then(function(j){ wlText[name] = null; delete wlText[name]; return loadWl().then(function(){ wlStat = s ? '멈춤' : x ? '끝남' : 'open'; wlSel = name; renderWl(); toast(done(j) + (dsw.length && !r ? ' 논의 대상 ' + dsw.join(', ') + '은(는) 아직 「작업 중」에 남아 있습니다.' : '')); }); })
+      api('/api/worklogs', body).then(function(j){ wlText[name] = null; delete wlText[name]; wsum = {}; return Promise.all([loadWl(), loadBacklog(), loadFixReqs()]).then(function(){ wlStat = s ? '멈춤' : x ? '끝남' : 'open'; wlSel = name; renderWl(); toast(done(j) + (dsw.length && !r ? ' 논의 대상 ' + dsw.join(', ') + '은(는) 아직 「작업 중」에 남아 있습니다.' : '')); }); })
         .catch(function(err){ b.disabled = false; WB.alert(err.message); });
     };
     if (s) WB.prompt('이 작업을 멈출까요?\n「' + (w.title || name) + '」\n멈추면 반영 대기의 「작업 중」 항목은 「대기」로 돌아가고, 이 작업을 이어 하던 요청도 멈춥니다.' + dsMsg + '\n\n멈추는 이유를 적어 주세요.', '', { ok: '멈추기' }).then(function(v){
@@ -2711,8 +2723,8 @@ dialog::backdrop{background:var(--scrim)}
     api('/api/sheet', body).then(function(){ return api('/api/sheet', { action: 'test' }); }).then(function(j){
       var names = (j.sheets || []).map(function(s){ return s.name; });
       $('dlgMsg').textContent = '연결되었습니다 · 탭 ' + names.length + '개' + (names.indexOf($('fMin').value.trim()) < 0 ? ' · 회의록 탭 이름을 찾지 못했습니다(' + names.filter(function(n){ return /회의/.test(n); }).join(', ') + ')' : '');
-      return loadConf().then(reloadAll);
-    }).catch(function(e){ $('dlgMsg').textContent = '연결하지 못했습니다: ' + e.message; loadConf(); })
+      wbs = null; mins = null; return loadConf().then(reloadAll);
+    }).catch(function(e){ $('dlgMsg').textContent = '연결하지 못했습니다: ' + e.message; return loadConf().then(function(){ renderSchedule(); renderWeekly(); }); })
       .then(function(){ $('dlgSave').disabled = false; });
   });
 
@@ -2723,7 +2735,7 @@ dialog::backdrop{background:var(--scrim)}
     return Promise.all(fast.concat([loadWbs().then(function(){ renderSchedule(); if (cur === 'weekly') renderWeekly(); }), loadMins().then(function(){ renderMinutes(); })]))
       .then(function(){ renderWeekly(); });
   }
-  $('reload').addEventListener('click', function(){ wbs = null; mins = null; loadConf().then(reloadAll).then(function(){ toast('새로 읽었습니다.'); }); });
+  $('reload').addEventListener('click', function(){ wbs = null; mins = null; wsum = {}; loadConf().then(reloadAll).then(function(){ toast('새로 읽었습니다.'); }); });
   // 지난번에 받아 둔 자료로 먼저 그린다(메뉴를 옮겼다 돌아와도 바로 보임). 새 자료가 오면 바뀐다
   (function(){
     var b = snapLoad('bl'), d = snapLoad('ds'), m = snapLoad('min');
