@@ -703,7 +703,7 @@ async function xferScan(job) {
   const reg = pg.children.find(c => c.type === 'SECTION' && c.name === XREG);
   for (const f of topFrames(pg).filter(f => !reg || f[7] !== reg.id).slice(0, 300)) {   // 옮기기가 만든 대체 컴포넌트 섹션은 뺀다
     const n = await figma.getNodeByIdAsync(f[0]); if (!n || n.removed) continue;
-    frames.push({ node: f[0], name: f[1], sig: await xSig(n), rec: skip.has(f[0]) ? 1 : 0 });   // 기록이 있는 ② 화면도 읽는다(①과 내용 비교)
+    frames.push({ node: f[0], name: f[1], sig: await xSig(n), rec: skip.has(f[0]) ? 1 : 0, ps: f[7] ? f[6].split(' › ').pop() : '' });   // 기록이 있는 ② 화면도 읽는다(①과 내용 비교)
   }
   return { frames };
 }
@@ -749,16 +749,20 @@ async function xferPasteScan(job, before) {
   return { added: page.children.filter(c => !had.has(c.id)).map(c => ({ id: c.id, name: c.name })) };
 }
 /*XPUT:S 붙은 화면을 놓는 규칙(2026-12-23). 플러그인과 「플러그인 없이 옮기기」(서버 xfer_claude.js가 이 구간을 그대로 읽어 use_figma로 보냄)가 같이 쓴다 - 여기만 고친다
-  ① 예전에 옮긴 화면(기록) → 그 자리에서 바꾼다  ② 기록이 없어도 받는 페이지에 같은 이름 · 종류가 하나뿐이면 그 자리에서 바꾼다(고쳐서 다시 옮기는 것)
-  ③ 같은 이름이 여럿이면 원본과 위치가 같은 것만 바꾼다(없으면 지우지 않고 새 화면으로)
+  ① 예전에 옮긴 화면(기록) → 그 자리에서 바꾼다  ② 기록이 없으면 받는 페이지에서 후보(xKin: 이름 · 종류 · 부모가 원본과 같은 것)를 센다 - 하나면 그 자리에서 바꾸고, 없으면 새 화면
+  ③ 후보가 여럿이거나 원본 쪽에 같은 것이 여럿이면 위치가 같은 것만 바꾼다. 그래도 모르면 그 화면만 멈춘다(붙은 사본을 지우고 후보 ID를 stop으로 돌려줌, 2026-12-24 요청자 결정)
   ④ 새 화면 → 원본과 같은 위치. 같이 바꾼 화면이 있으면 그 화면이 옮겨진 만큼 똑같이. 다른 화면과 겹치면 배치 그대로 통째로 기존 내용 아래 */
 const xN = s => String(s == null ? '' : s).normalize('NFC').trim().slice(0, 120);
 const xAbs = n => { const m = n.absoluteTransform; return m ? [m[0][2], m[1][2]] : [n.x, n.y]; };
 function xUnits(page) { const out = [], go = n => { out.push(n); if (n.type === 'SECTION') n.children.forEach(go); }; page.children.forEach(go); return out; }
+// 같은 화면으로 볼 후보(2026-12-24): 이름 · 종류가 같고 부모도 맞는 것 - 원본이 페이지 바로 아래면 페이지 바로 아래 것만, 섹션 안이면 같은 이름 섹션 안 것만(기획서 = 페이지, 디자인 = 같은 이름의 섹션 안)
+//  pt = 부모 종류 · ps = 섹션 이름. pt가 없는 예전 자료는 부모를 보지 않는다. xInfo(원본 쪽 수) · xPut(받는 쪽 후보)이 같이 쓴다
+const xWho = n => { const p = n.parent, s = !!p && p.type === 'SECTION'; return { type: n.type, name: n.name, pt: s ? 'SECTION' : 'PAGE', ps: s ? xN(p.name) : '' }; };
+const xKin = (units, w) => units.filter(u => { if (u.type !== w.type || xN(u.name) !== xN(w.name)) return false; if (!w.pt) return true; const k = xWho(u); return k.pt === w.pt && k.ps === xN(w.ps); });
 function xInfo(n, units) {
-  const p = xAbs(n), t = n.type === 'TEXT' ? [n] : 'findAllWithCriteria' in n ? n.findAllWithCriteria({ types: ['TEXT'] }).slice(0, 40) : [];
+  const w = xWho(n), p = xAbs(n), t = n.type === 'TEXT' ? [n] : 'findAllWithCriteria' in n ? n.findAllWithCriteria({ types: ['TEXT'] }).slice(0, 40) : [];
   let h = 7; for (const c of [n.type, Math.round(n.width), Math.round(n.height)].concat(t.map(x => x.characters)).join('|')) h = (h * 31 + c.codePointAt(0)) >>> 0;
-  return { type: n.type, x: Math.round(p[0]), y: Math.round(p[1]), fp: h.toString(36), dup: units.filter(u => u.type === n.type && xN(u.name) === xN(n.name)).length };
+  return { type: n.type, x: Math.round(p[0]), y: Math.round(p[1]), fp: h.toString(36), pt: w.pt, ps: w.ps, dup: xKin(units, w).length };
 }
 async function xPut(page, pasted, frames, o) {
   const left = pasted.slice(), pair = [], missing = [], take = n => left.splice(left.indexOf(n), 1)[0];
@@ -771,21 +775,27 @@ async function xPut(page, pasted, frames, o) {
   }
   if (rest.length === left.length && !frames.some(f => f.fp)) rest.splice(0).forEach(f => pair.push({ f, n: take(left[0]) }));
   rest.forEach(f => missing.push(f.name));
-  const mine = new Set(pasted.map(p => p.id)), units = xUnits(page).filter(u => !mine.has(u.id) && u.name !== o.reg), used = new Set(), taken = new Set(o.taken || []), kept = [], amb = [];
+  const mine = new Set(pasted.map(p => p.id)), units = xUnits(page).filter(u => !mine.has(u.id) && u.name !== o.reg), used = new Set(), taken = new Set(o.taken || []), kept = [], stop = [];
   const onPage = n => { for (; n; n = n.parent) if (n.type === 'PAGE') return n.id === page.id; return false; };
   const mark = n => { try { return n.getPluginData('wbXfer'); } catch (e) { return ''; } };
+  const who = x => ({ type: x.n.type, name: x.f.name, pt: x.f.pt, ps: x.f.ps }), kin = x => xKin(units, who(x)).filter(u => !used.has(u.id));
   for (const x of pair) {
     const f = x.f; if (!f.old) continue;
     const u = await figma.getNodeByIdAsync(f.old); if (!u || u.removed || !onPage(u) || mine.has(u.id) || used.has(u.id)) continue;
     const m = mark(u);
-    if (m && o.key ? m === o.key + '|' + f.from : u.type === x.n.type && xN(u.name) === xN(f.name)) { x.old = u; used.add(u.id); } else kept.push(u);
+    if (m && o.key ? m === o.key + '|' + f.from : xKin([u], who(x)).length) { x.old = u; used.add(u.id); } else kept.push(u);
   }
+  // 위치가 같은 것을 먼저 다 정하고 나머지를 센다(화면 순서에 따라 결과가 달라지지 않게)
+  for (const x of pair) if (!x.old && x.f.x != null) {
+    const at = kin(x).filter(c => { const p = xAbs(c); return !taken.has(c.id) && Math.abs(p[0] - x.f.x) < 2 && Math.abs(p[1] - x.f.y) < 2; });
+    if (at.length === 1) { x.old = at[0]; used.add(at[0].id); }
+  }
+  const halt = [];
   for (const x of pair) if (!x.old) {
-    const f = x.f, all = units.filter(u => !used.has(u.id) && u.type === x.n.type && xN(u.name) === xN(f.name)); if (!all.length) continue;
-    const one = all.length === 1 && (f.dup || 1) < 2 && units.filter(u => u.type === x.n.type && xN(u.name) === xN(f.name)).length === 1;
-    const u = one ? all[0] : f.x == null ? null : all.find(c => { const p = xAbs(c); return !taken.has(c.id) && Math.abs(p[0] - f.x) < 2 && Math.abs(p[1] - f.y) < 2; });
-    if (u) { x.old = u; used.add(u.id); } else amb.push(f.name);
+    const all = kin(x); if (!all.length) continue;
+    if (all.length === 1 && (x.f.dup || 1) < 2) { x.old = all[0]; used.add(all[0].id); } else { halt.push(x); stop.push({ from: x.f.from, name: x.f.name, ids: all.map(u => u.id) }); }
   }
+  for (const x of halt) { pair.splice(pair.indexOf(x), 1); x.n.remove(); }   // 멈춘 화면: 방금 붙은 사본만 지운다(받는 쪽에 있던 것은 그대로)
   const fresh = pair.filter(x => !x.old), gone = new Set(pair.filter(x => x.old).map(x => x.old.id)), min = a => a.length ? Math.min(...a) : 0;
   const stay = page.children.filter(c => !mine.has(c.id) && !gone.has(c.id)).map(c => [c.x, c.y, c.width, c.height]);
   const shift = [];
@@ -808,7 +818,7 @@ async function xPut(page, pasted, frames, o) {
     if (o.key) try { x.n.setPluginData('wbXfer', o.key + '|' + x.f.from); } catch (e) {}
     made.push({ from: x.f.from, to: x.n.id, name: x.n.name, hash: x.f.hash || '', replaced: !!x.old });
   }
-  return { made, missing, kept: kept.filter(u => !used.has(u.id)).map(u => u.name), amb, place, extra: left.length };
+  return { made, missing, kept: kept.filter(u => !used.has(u.id)).map(u => u.name), stop, place, extra: left.length };
 }
 // ── 링크(2026-12-23, 요청자: A의 11번 페이지로 건 링크는 B에서도 B의 11번 페이지로): 파일을 넘어 붙이면 링크가 보내는 파일 주소를 그대로 가리킨다
 //  붙이기 전 ①에서 링크가 가리키는 곳(페이지 이름 · 화면)을 읽어 두고(xGoals), 놓은 뒤 받는 파일의 같은 페이지 · 같은 화면으로 바꾼다(xLink). 상대가 없으면 짐작하지 않고 결과에 적는다

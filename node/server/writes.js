@@ -794,12 +794,14 @@ module.exports = function register(on, h) {
   on('GET', '/api/transfer/code', ({ q }) => {
     const { j } = xJob(q.get('id')); if (!j || !j.claude) throw new Error('Claude가 옮기는 작업이 아닙니다.');
     const names = core.arr(j.from.names), cat = core.readJson(path.join(h.projDir(j.from.key), 'catalog.json')) || {}, pg = core.arr(cat.pages).find((p) => p && p.id === j.from.pageId) || {};
-    const at = {}, cnt = {}, seen = {}; for (const f of core.arr(pg.frames)) if (f) { at[f[0]] = f; const u = f[7] || f[0], n = f[7] ? nn(f[6]).split(' › ').pop() : nn(f[1]); if (!seen[u]) { seen[u] = 1; cnt[n] = (cnt[n] || 0) + 1; } }
+    const at = {}, sec = {}, cnt = {}, kin = (k, ps, n) => { const s = [k, ps, n].join('\u0001'); cnt[s] = (cnt[s] || 0) + 1; return s; }, keyOf = {};
+    // 프레임 목록으로 세는 같은 이름 수도 부모(페이지 · 섹션 이름)를 맞춘다(플러그인 xKin과 같은 기준, 2026-12-24)
+    for (const f of core.arr(pg.frames)) if (f) { const p = f[7] ? nn(f[6]).split(' › ') : []; at[f[0]] = f; keyOf[f[0]] = kin('f', p[p.length - 1] || '', nn(f[1])); if (f[7] && !sec[f[7]]) { sec[f[7]] = p; keyOf[f[7]] = kin('s', p[p.length - 2] || '', p[p.length - 1]); } }
     const old = {}; for (const r of core.arr(xRecRead(j.to.key).items)) if (r && r.from && r.from.key === j.from.key && r.to) old[r.from.node] = r.to.node;
     for (const p of core.arr(j.pair)) old[p.from] = p.to;
     const src = {}; for (const s of core.arr(j.info && j.info.src)) src[s.from] = s;
     // 원본을 읽은 것(info.src)이 먼저. 못 읽었으면(보내는 파일 권한 없음) 프레임 목록에 있는 위치로
-    const all = j.from.nodeIds.map((n, i) => { const f = at[n], s = src[n], name = s ? s.name : f ? nn(f[1]) : nn(names[i]).split(' › ').pop(); return Object.assign({ from: n, name, old: old[n] || '', x: f && f[4] != null ? +f[4] : null, y: f && f[5] != null ? +f[5] : null, dup: cnt[name] || 1 }, s || {}); });
+    const all = j.from.nodeIds.map((n, i) => { const f = at[n], s = src[n], p = f && f[7] ? nn(f[6]).split(' › ') : sec[n] ? sec[n].slice(0, -1) : [], name = s ? s.name : f ? nn(f[1]) : sec[n] ? sec[n][sec[n].length - 1] : nn(names[i]).split(' › ').pop(); return Object.assign({ from: n, name, old: old[n] || '', x: f && f[4] != null ? +f[4] : null, y: f && f[5] != null ? +f[5] : null, dup: cnt[keyOf[n]] || 1 }, f || sec[n] ? { pt: p.length ? 'SECTION' : 'PAGE', ps: p[p.length - 1] || '' } : {}, s || {}); });
     if (q.get('step') === 'before') return { list: [{ who: '①', fileKey: j.from.key, code: XC.srcCode(j.from.pageId, j.from.nodeIds, j.from.key) }, { who: '②', fileKey: j.to.key, code: XC.beforeCode(j.to.pageId, all.map((f) => f.name)) }] };
     if (j.phase !== 'place') throw new Error('아직 붙여넣지 않았습니다(keys 먼저): ' + j.id);
     const mine = new Set(j.from.nodeIds), taken = Object.keys(old).filter((k) => !mine.has(k)).map((k) => old[k]);
@@ -813,8 +815,8 @@ module.exports = function register(on, h) {
   }
   // Claude가 옮긴 작업이 끝나면 쓴 사용량을 남긴다(jobs update를 거치지 않고 끝나므로)
   function closeXfer(j, now) { if (j.claude && h.restoreWin) h.restoreWin(null).catch(() => {}); if (!j.claude || !j.startedAt) return; j.runs = core.arr(j.runs).filter(Boolean).concat([{ from: nn(j.startedAt), to: now }]); j.startedAt = ''; jobUsage(j, core.teamCtx(core.itemTeam(j))); }
-  // 원본 화면의 위치 · 종류 · 내용 확인값 · 같은 이름 수(놓는 규칙 XPUT이 쓴다)
-  const xWhere = (x) => (Number.isFinite(x.x) && Number.isFinite(x.y) ? { type: nn(x.type).slice(0, 20), x: x.x, y: x.y, fp: nn(x.fp).slice(0, 12), dup: Math.max(1, parseInt(x.dup, 10) || 1) } : {});
+  // 원본 화면의 위치 · 종류 · 내용 확인값 · 같은 이름 수 · 부모(pt 종류 · ps 섹션 이름)(놓는 규칙 XPUT이 쓴다)
+  const xWhere = (x) => Object.assign(Number.isFinite(x.x) && Number.isFinite(x.y) ? { type: nn(x.type).slice(0, 20), x: x.x, y: x.y, fp: nn(x.fp).slice(0, 12), dup: Math.max(1, parseInt(x.dup, 10) || 1) } : {}, ['PAGE', 'SECTION'].includes(x.pt) ? { pt: x.pt, ps: nn(x.ps).slice(0, 120) } : {});
   // 링크가 가리키는 곳(① 노드 id → 페이지 · 화면). 모양은 플러그인 xGoals
   function xGoalsIn(g) {
     const id = (v) => /^[\dI][\d:;]*$/.test(nn(v)) ? nn(v).slice(0, 200) : '', out = {}; if (!g || typeof g !== 'object') return {};
@@ -918,12 +920,22 @@ module.exports = function register(on, h) {
       case 'done': {
         if (!((j.phase === 'build' || j.phase === 'pasting' || (j.claude && j.phase === 'place')) && nn(j.status) === '진행 중')) throw new Error(`만들기 중인 작업이 아닙니다: ${id} (${nn(j.status)})`);
         const made = core.arr(b.made).filter((m) => m && /^\d+:\d+$/.test(nn(m.to)));
-        const kept = core.arr(b.kept).map(nn), amb = core.arr(b.amb).map(nn);
-        b.note = [nn(b.note), xLinkNote(b.links), made.some((m) => !m.replaced) ? ({ same: '새 화면은 원본과 같은 위치에 놓음', near: '새 화면은 바꿔 끼운 화면 옆 원래 배치대로 놓음', below: '원본 위치에 다른 화면이 있어 새 화면은 기존 내용 아래에 놓음' })[nn(b.place)] || '' : '', amb.length ? '같은 이름이 여럿이라 어느 것과 바꿀지 알 수 없어 새로 놓은 것 ' + amb.length + '개(' + amb.slice(0, 5).join(', ') + ')' : '', kept.length ? '예전에 옮긴 화면인지 확실하지 않아 그대로 둔 것 ' + kept.length + '개(' + kept.slice(0, 5).join(', ') + ')' : ''].filter(Boolean).join(' · ');
+        const kept = core.arr(b.kept).map(nn), amb = core.arr(b.amb).map(nn);   // amb: 다시 켜지 않은 예전 플러그인만 보낸다
+        // 멈춘 화면(2026-12-24): 바꿀 후보를 고르지 못해 옮기지 않음 - 후보 ID를 작업 · 메모에 남긴다
+        const stop = core.arr(b.stop).filter((x) => x && /^\d+:\d+$/.test(nn(x.from))).slice(0, 200).map((x) => ({ from: nn(x.from), name: nn(x.name).slice(0, 120), ids: core.arr(x.ids).map(nn).filter((v) => /^\d+:\d+$/.test(v)).slice(0, 20) }));
+        const stopNote = stop.length ? `어느 화면과 바꿀지 알 수 없어 옮기지 않은 것 ${stop.length}개(${stop.slice(0, 5).map((x) => `${x.name} - 받는 쪽 후보 ${x.ids.join(', ')}`).join(' / ')}${stop.length > 5 ? ' …' : ''})` : '';
+        if (stop.length) j.stop = stop;
+        b.note = [stopNote, nn(b.note), xLinkNote(b.links), made.some((m) => !m.replaced) ? ({ same: '새 화면은 원본과 같은 위치에 놓음', near: '새 화면은 바꿔 끼운 화면 옆 원래 배치대로 놓음', below: '원본 위치에 다른 화면이 있어 새 화면은 기존 내용 아래에 놓음' })[nn(b.place)] || '' : '', amb.length ? '같은 이름이 여럿이라 어느 것과 바꿀지 알 수 없어 새로 놓은 것 ' + amb.length + '개(' + amb.slice(0, 5).join(', ') + ')' : '', kept.length ? '예전에 옮긴 화면인지 확실하지 않아 그대로 둔 것 ' + kept.length + '개(' + kept.slice(0, 5).join(', ') + ')' : ''].filter(Boolean).join(' · ');
         if (j.claude) {
           const miss = core.arr(b.missing).map(nn), n = j.from.nodeIds.length - core.arr(j.pasted).length;
           b.note = [b.note, miss.length ? '붙은 화면을 찾지 못한 것 ' + miss.length + '개(' + miss.slice(0, 5).join(', ') + ')' : '', n > 0 ? '못 옮긴 것 ' + n + '개(' + nn(j.keyMsg) + ')' : ''].filter(Boolean).join(' · ');
-          if (!made.length) { j.status = '실패'; j.phase = 'done'; j.note = '붙여넣기 키는 눌렀지만 받는 작업 페이지에서 화면을 찾지 못했습니다 — 받는 파일을 확인한 뒤 다시 옮기세요'; j.updatedAt = now; closeXfer(j, now); xSave(jj); return { ok: true, job: j }; }
+          if (!made.length && !stop.length) { j.status = '실패'; j.phase = 'done'; j.note = '붙여넣기 키는 눌렀지만 받는 작업 페이지에서 화면을 찾지 못했습니다 — 받는 파일을 확인한 뒤 다시 옮기세요'; j.updatedAt = now; closeXfer(j, now); xSave(jj); return { ok: true, job: j }; }
+        }
+        if (!made.length && stop.length) {   // 모두 멈춤: 바뀐 것이 없다
+          j.status = '실패'; j.phase = 'done'; j.made = []; j.note = nn(b.note).slice(0, 900); j.updatedAt = now; closeXfer(j, now);
+          for (const f of core.arr(j.frames).concat(core.arr(j.info && j.info.src))) if (f) delete f.goals;
+          xSave(jj); if (j.mode === 'paste' && j.restore && h.restoreWin) h.restoreWin(j.restore).catch(() => {});
+          return { ok: true, job: j };
         }
         // 기록: 보내는 프레임 → 받는 프레임 · 해시(다음에 바뀐 것만 옮기기)
         const rec = xRecRead(j.to.key); const ri = core.arr(rec.items).filter(Boolean);
@@ -948,12 +960,12 @@ module.exports = function register(on, h) {
       case 'scan': {
         if (j.phase !== 'scan') throw new Error('② 화면 읽기 단계가 아닙니다: ' + id);
         // ② 작업 페이지 화면마다 내용 확인값(sig: 크기 · 레이어 수 · 글자 · 컴포넌트 이름 — 파일이 달라도 같게 나옴). rec = 이미 기록이 있는 ② 화면
-        const scan = core.arr(b.frames).filter((x) => x && /^\d+:\d+$/.test(nn(x.node))).slice(0, 1000).map((x) => ({ node: nn(x.node), name: nn(x.name).trim(), sig: nn(x.sig), rec: x.rec ? 1 : 0 }));
+        const scan = core.arr(b.frames).filter((x) => x && /^\d+:\d+$/.test(nn(x.node))).slice(0, 1000).map((x) => ({ node: nn(x.node), name: nn(x.name).trim(), sig: nn(x.sig), rec: x.rec ? 1 : 0, ps: x.ps == null ? null : nn(x.ps).trim() }));   // ps: 들어 있는 섹션 이름(페이지 바로 아래면 빈 글. null = 다시 켜지 않은 예전 플러그인)
         const recFrom = new Set(core.arr(xRecRead(j.to.key).items).filter((x) => x && x.from && x.from.key === j.from.key).map((x) => x.from.node));
         const names = new Set(scan.filter((x) => !x.rec).map((x) => x.name).filter(Boolean)), cat = core.readJson(path.join(h.projDir(j.from.key), 'catalog.json')) || {};
         const pg = core.arr(cat.pages).find((p) => p && p.id === j.from.pageId) || core.arr(cat.pages).find((p) => p && p.editable) || {};
         // 짝 후보: 기록이 없는 ① 화면 중 ②에 같은 이름이 있는 것(이름은 후보를 줄이는 데만 쓰고, 짝은 내용 확인값이 같아야 짓는다)
-        const cands = core.arr(pg.frames).filter((f) => f && names.has(nn(f[1]).trim()) && !recFrom.has(f[0]) && !(f[7] && recFrom.has(f[7]))).map((f) => ({ node: f[0], name: nn(f[1]).trim() })).slice(0, 1000);
+        const cands = core.arr(pg.frames).filter((f) => f && names.has(nn(f[1]).trim()) && !recFrom.has(f[0]) && !(f[7] && recFrom.has(f[7]))).map((f) => ({ node: f[0], name: nn(f[1]).trim(), ps: f[7] ? nn(f[6]).split(' › ').pop().trim() : '' })).slice(0, 1000);
         j.scan = scan; j.cands = cands; j.scanned = 1;   // ②를 읽었음(화면이 0개여도 — 「못 읽음」과 구분, 2026-11-20)
         // 짝 후보도 ①에서 확인값을 내게 넣는다(2026-12-04 — 이 줄이 위 주석 끝에 붙어 실행되지 않아, 손으로 옮긴 화면이 짝으로 잡히지 않았다)
         j.from.nodeIds = [...new Set(core.arr(j.from.nodeIds).concat(cands.map((x) => x.node)))].slice(0, 1000);
@@ -988,10 +1000,11 @@ module.exports = function register(on, h) {
           }
         }
         // 이름만 같은 화면(2026-12-23): 옮긴 것으로 보지는 않지만, 양쪽에 그 이름이 하나씩뿐이면 「받는 쪽에 같은 이름 · 다름」으로 알려 준다(사람이 바꿔 끼울지 고른다)
+        //  부모(페이지 바로 아래 · 같은 이름 섹션 안)도 맞춘다(2026-12-24, 놓는 규칙 xKin과 같게) - 이름이 같은 기획서 · 디자인을 서로 짝짓지 않게
         const named = [];
         if (scan.length) {
-          const cnt = (a) => { const m = {}; for (const x of a) m[x.name] = (m[x.name] || 0) + 1; return m; }, cn = cnt(core.arr(j.cands)), sn = cnt(scan), taken = new Set(rec.map((x) => x.to && x.to.node));
-          for (const x of core.arr(j.cands)) if (!recOf[x.node] && cn[x.name] === 1 && sn[x.name] === 1) { const s2 = scan.find((y) => y.name === x.name); if (s2 && !s2.rec && !taken.has(s2.node)) named.push({ from: x.node, to: s2.node, why: sigWhy((items.find((y) => y.from === x.node) || {}).sig, s2.sig) }); }
+          const par = scan.every((x) => x.ps != null), nk = (x) => par ? nn(x.ps) + '\u0001' + x.name : x.name, cnt = (a) => { const m = {}; for (const x of a) m[nk(x)] = (m[nk(x)] || 0) + 1; return m; }, cn = cnt(core.arr(j.cands)), sn = cnt(scan), taken = new Set(rec.map((x) => x.to && x.to.node));
+          for (const x of core.arr(j.cands)) if (!recOf[x.node] && cn[nk(x)] === 1 && sn[nk(x)] === 1) { const s2 = scan.find((y) => nk(y) === nk(x)); if (s2 && !s2.rec && !taken.has(s2.node)) named.push({ from: x.node, to: s2.node, why: sigWhy((items.find((y) => y.from === x.node) || {}).sig, s2.sig) }); }
         }
         // 옮긴 화면마다 상태(st): same · changed · gone2(②에 없음) · gone(①에 없음)
         for (const x of items) {
