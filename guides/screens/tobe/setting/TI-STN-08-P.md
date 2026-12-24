@@ -6,8 +6,8 @@ title: Assay Pack File Details
 path: Setting > Assay Pack Setting > Assay Pack File Details
 type: Popup
 version: 0.4.0
-date: 2026.10.22
-author: 이상헌
+date: 2026.12.24
+author: 최고관리자
 client_mode: []
 user_type: [Service]
 policies: [POL-TST-008, POL-TST-010, DS-0069]
