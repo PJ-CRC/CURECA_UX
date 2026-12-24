@@ -156,6 +156,7 @@ ul.list li{margin:2px 0}
 tr.blrow{cursor:pointer}
 tr.blrow:hover td,tr.blrow.on td{background:var(--surface-2)}
 .bldt{border:0;background:none;color:var(--ink-3);font:inherit;width:20px;padding:0;margin-right:2px;cursor:pointer;border-radius:4px}
+.bid .btt{display:block;margin:2px 0 0 22px;max-width:200px;font-size:12px;font-weight:400;line-height:1.45;color:var(--ink-3);white-space:normal;overflow-wrap:anywhere}   /* 작업대기 표: ID 아래 화면명(2026-12-24) */
 .bldt:hover{color:var(--ink)}
 .bldt:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 tr.bldet>td{background:var(--surface-2);padding:4px 12px 14px}
@@ -1577,7 +1578,7 @@ dialog::backdrop{background:var(--scrim)}
         // 대기 항목을 골라 화면설계 작업(케이스 1 부분 수정)으로 요청(이미 요청한 항목은 요청 번호 · 상태를 보여 주고 고를 수 없다). 여러 화면을 함께 골라도 요청 하나
         (W && gw ? '<div class="blreq"><span class="muted" id="blPickN">고른 항목 0</span>' + (anyFig ? '' : '<span class="pill warn">이 메뉴 화면에 Figma 링크(figma:)가 없어 요청을 만들 수 없습니다</span>') +
           '<span data-wbm="bare"></span><button class="btn sm primary" type="button" data-blreq' + (anyFig ? '' : ' disabled') + ' title="Case 1(부분 수정) 새 작업으로 Workbench에 요청합니다. 1단계에서 이 항목들을 「이번에 반영」으로 고릅니다">고른 항목으로 화면설계 작업(Case 1) 요청</button></div>' : '') +
-        '<div class="tbl-wrap"><table class="t"><thead><tr>' + (W ? '<th style="width:34px"><input type="checkbox" id="blPickAll" aria-label="요청 안 한 대기 항목 모두 고르기"></th>' : '') + '<th class="bid">ID</th><th>타입</th><th>변경 전</th><th>변경 후</th><th>근거</th><th>상태</th></tr></thead><tbody>' +
+        '<div class="tbl-wrap"><table class="t"><thead><tr>' + (W ? '<th style="width:34px"><input type="checkbox" id="blPickAll" aria-label="요청 안 한 대기 항목 모두 고르기"></th>' : '') + '<th class="bid">ID · 화면명</th><th>타입</th><th>변경 전</th><th>변경 후</th><th>근거</th><th>상태</th></tr></thead><tbody>' +
         (rows.length ? rows.map(function(x){
           // 사람이 멈춘 요청(stopped) · 끝난 요청은 다시 고를 수 있다(2026-12-04 - 예전에는 멈춘 요청이 「보류」라 다시 고를 수 없었다). 보류(질문 대기)는 Workbench에서 답하거나 종료 처리
           var s = x.s, r = x.r, rq = fixReq[fixKey(s, r)], rqOpen = rq && (/^(대기|진행 중)$/.test(rq.status) || (rq.status === '보류' && !rq.stopped)), can = W && /^대기/.test(r.st) && !rqOpen && !!figOf(s.figma);
@@ -1585,7 +1586,7 @@ dialog::backdrop{background:var(--scrim)}
           var opn = !!blOpen[r.n];
           return '<tr class="blrow' + (opn ? ' on' : '') + '" data-blrow="' + esc(r.n) + '" data-blcid="' + esc(s.cid) + '"' + '' + ' title="' + esc(s.cid + ' ' + (s.title || '')) + '">' + (W ? '<td>' + (can ? '<input type="checkbox" class="blpick" value="' + esc(s.cid + '|' + r.n) + '" aria-label="' + esc(r.n) + ' 고르기">' : '') + '</td>' : '') +
             // ID → 그 화면의 화면 정의서(메뉴 표라 화면마다 머리 버튼이 없어서)
-            '<td class="bid"><button type="button" class="bldt" data-bldt="' + esc(r.n) + '" aria-expanded="' + opn + '" title="' + (opn ? '접기' : '어디서 생겼고 어떻게 할지 자세히 보기') + '">' + (opn ? '▾' : '▸') + '</button><a class="idl" href="UX_Guide.html?g=' + encodeURIComponent(BLDOC || 'screens') + '#' + encodeURIComponent(s.cid) + '" title="' + esc(s.cid) + ' 화면 정의서에서 보기">' + esc(r.n) + '</a></td><td class="nw">' + esc(r.kind) + '</td><td>' + esc(r.now) + '</td><td>' + esc(r.to) + '</td><td>' + esc(r.why) + '</td><td class="nw">' + stPill(r.st) +
+            '<td class="bid"><button type="button" class="bldt" data-bldt="' + esc(r.n) + '" aria-expanded="' + opn + '" title="' + (opn ? '접기' : '어디서 생겼고 어떻게 할지 자세히 보기') + '">' + (opn ? '▾' : '▸') + '</button><a class="idl" href="UX_Guide.html?g=' + encodeURIComponent(BLDOC || 'screens') + '#' + encodeURIComponent(s.cid) + '" title="' + esc(s.cid) + ' 화면 정의서에서 보기">' + esc(r.n) + '</a>' + (s.title ? '<span class="btt">' + esc(s.title) + '</span>' : '') + '</td><td class="nw">' + esc(r.kind) + '</td><td>' + esc(r.now) + '</td><td>' + esc(r.to) + '</td><td>' + esc(r.why) + '</td><td class="nw">' + stPill(r.st) +
             (rq ? '<br><a class="pill ' + (rq.status === '완료' ? 'done' : rq.status === '보류' ? 'warn' : 'prog') + '" href="' + esc(wbLink(rq.fileKey, rq.nodeId)) + '" title="' + (rq.stopped ? '사람이 멈춘 요청입니다. 이 항목을 다시 골라 새로 요청할 수 있습니다' : rq.status === '보류' ? 'Claude가 보류한 요청입니다. Workbench에서 답하거나 종료 처리하면 다시 고를 수 있습니다' : 'Workbench에서 이 요청 보기(그 화면이 있는 페이지)') + '">' + esc(rq.id) + ' ' + esc(rq.stopped ? '멈춤' : rq.status) + '</a>' +
               (rq.status === '보류' && !rq.stopped && W && /^대기/.test(r.st) ? '<br><small class="muted">보류 중이라 고를 수 없음 · <a href="Change_History.html">변경 이력에서 종료 처리</a></small>' : '') : '') +
             (mkO ? '<br><span class="pill warn" title="' + esc((mkO.pc || '') + ' · ' + String(mkO.at || '').slice(0, 16).replace('T', ' ')) + '">다른 PC 요청 ' + esc(mkO.uid || mkO.req || '') + ' (' + esc(mkO.by || mkO.pc) + ')</span>' : '') +
