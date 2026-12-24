@@ -38,11 +38,11 @@ replaced_by:
 4. 화면 제목은 `Module > Storage`, 같은 Module이 여러 대면 `Module (Index) > Storage`임.
 5. Dx Storage는 Trolley·Tray와 달리 신규 작업 Confirm(A·B·C)을 쓰지 않음. 다른 Storage·Tray·Trolley에 연결된 항목(다른 Module Storage 포함)이나 이 Storage에 이미 적재된 항목을 스캔하면 MS_Alert_029를 보여 줌. 옮기려면 원래 위치에서 [Remove] 뒤 [Done]하고 다시 적재함.
 6. 이미 항목이 있는 slot을 스캔하면 MS_Alert_028, Storage가 가득 찬 상태에서 새 항목을 스캔하면 MS_Alert_030을 보여 줌.
-7. 만료된 Reagent는 MS_Alert_003, 폐기된 항목은 MS_Alert_004를 보여 줌. Consumable(Tip, PCR Plate)과 Sample Socket에는 Expiration Date 확인이 없음.
+7. 만료된 Reagent는 MS_Alert_003, 폐기된 항목은 MS_Alert_004를 보여 줌. Consumable(Tip, PCR Plate)과 Sample Socket에는 Expiration Date 확인이 없음. MM Tube 용 Socket은 만료 · 폐기를 모두 확인하지 않음.
 8. STAT Storage에는 Sample Socket만 적재함. Sample이 없는 Socket은 MS_Alert_015, Reagent Socket은 MS_Alert_001을 보여 줌 (POL-LOD-003).
 9. High-throughput Extraction의 Spare Storage를 스캔하면 MS_Alert_031을 보여 줌 (POL-EQP-006).
 10. Dx용 Reagent·Consumable은 Assay Pack의 Segment 고유 코드(LB, WB, MB, EB 등)로 구분되어, 같은 종류라도 Prepare Carrier용과 섞이지 않음.
-11. 스캔 순서와 Toast는 POL-MAT-005 규칙 1·2와 같음. 위치를 먼저 스캔하면 "Scan the {socket·consumable·reagent} before scanning the storage slot."을 보여 줌.
+11. 스캔 순서와 Toast는 POL-MAT-005 규칙 1·2와 같음. 위치를 먼저 스캔하면 Socket을 넣는 Storage(DXI-01 · 06)는 MS_Toast_013 "Scan the socket before scanning the storage slot.", DWP·Spin Tip · Buffer Cartridge Storage(DXI-02 · 04)는 MS_Toast_014 "Scan the consumable or reagent before scanning the storage slot."을 보여 줌.
 12. 위치 스캔 Storage의 [Remove]는 Remove Popup(LI-TSS-CMP-01)에서 위치를 골라 뺌. MB Tube Storage는 안의 BCR 장치가 위치를 읽어 관리하고, Tip/PCR Plate Storage는 순서가 없는 같은 재료라 [Remove]가 위치를 고르지 않고 MS_Confirm_028로 적재된 모든 항목을 제거함(카운팅 모두 차감, [Done] 때 반영) (POL-MAT-004 규칙 9).
 13. [Done]을 누르거나 Storage를 물리적으로 닫으면 저장하고 Load Materials 화면으로 돌아감 (MS_Toast_015 "DX storage loading is complete."). 변경 사항이 없거나 [Done]이 비활성인 채 닫으면 저장하지 않고 돌아가며 MS_Toast_015를 보이지 않음. 저장에 실패하면 MS_Alert_032.
 14. Required Quantity 버튼은 Instrument 스케줄에 따라 이 Storage(Index)에 필요한 수량을 보여 주며, 적재를 막지 않음.
@@ -71,3 +71,4 @@ replaced_by:
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
 | | 2026-12-04 | 규칙 12: MB Tube Storage · Tip/PCR Plate Storage에도 [Remove]를 두되 위치를 고르지 않고 MS_Confirm_028로 모든 항목 제거(카운팅 모두 차감, [Done] 때 반영). alerts에 MS_Confirm_028 | DS-0043 |
 | | 2026-12-04 | 규칙 13 · summary: 변경 사항이 없거나 [Done]이 비활성인 채 닫으면 저장하지 않고 돌아가며 MS_Toast_015를 보이지 않음 | DS-0044 |
+| | 2026-12-23 | 규칙 7: MM Tube 용 Socket은 만료 · 폐기를 확인하지 않음을 더함. 규칙 11: 순서 안내 Toast를 화면별 번호(MS_Toast_013 · 014)와 카탈로그 문구로 고침 | 작업방 `Page 70`(2026-12-23 AS IS 화면 정의서) LI-TSS-DXI-06 1 Case 2 · 3, `alert/toast-catalog-ms.csv` |

@@ -209,3 +209,278 @@
 {"at":"2026-12-23T05:39:35.263Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"고른 화면 #개 B로 복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T05:39:36.838Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"click","page":"Figma_Workbench","tab":"","label":"복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-23T05:41:07.630Z","pc":"brex-06","team":"stagora","sid":"mxzn7aumgr0n","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-23T06:13:42.142Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ Inventory_tobe(완료) - 대조완료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:15:03.189Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ Inventory_tobe(완료) - 대조완료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:19:45.762Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ Inventory_tobe(완료) - 대조완료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:21:01.154Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:21:43.732Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"비교 닫기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:21:46.826Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-23T06:21:54.262Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"STAgora&CURECA 세미나 자료✅ AI활용 CURECA 발표자료×","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:21:54.349Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:21:55.492Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"UX AI 작업방Inventory_tobe(완료) - 대조완료×","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:21:55.548Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:22:01.120Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:22:06.825Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"고른 화면 #개 B로 복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:22:08.191Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:25:26.285Z","pc":"brex-06","team":"stagora","sid":"mxzr0potir4b","t":"view","page":"Figma_Workbench","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:25:49.001Z","pc":"brex-06","team":"stagora","sid":"mxzr0potir4b","t":"view","page":"Figma_Workbench","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:26:12.696Z","pc":"brex-06","team":"stagora","sid":"mxzr0potir4b","t":"view","page":"Figma_Workbench","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:26:26.430Z","pc":"brex-06","team":"stagora","sid":"mxzr0potir4b","t":"view","page":"Figma_Workbench","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:26:50.402Z","pc":"brex-06","team":"stagora","sid":"mxzr0potir4b","t":"view","page":"Figma_Workbench","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:26:53.660Z","pc":"brex-06","team":"stagora","sid":"mxzr0potir4b","t":"click","page":"Figma_Workbench","tab":"","label":"레이아웃 선택 안 함","key":"lpick","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:33:18.565Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"STAgora&CURECA 세미나 자료✅ AI활용 CURECA 발표자료×","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:33:18.765Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:33:22.937Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Seegene Viewer premium(통합 SB&DE)","key":"CghjkhMXdzOYDvWdRKs2dZ","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:33:22.990Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:33:25.121Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Seegene Viewer premium(기획작업)","key":"q1QkD0i2MPyGQOSFsH8Krf","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:33:26.077Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:33:27.738Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Seegene Viewer premium","key":"nKsTNsnxRmtFcfhD6TiCI2","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:33:27.809Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:33:29.928Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"STAgora&CURECA 세미나 자료✅ AI활용 CURECA 발표자료×","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:33:29.976Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:37:47.845Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"reload"}
+{"at":"2026-12-23T06:38:06.999Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"reload"}
+{"at":"2026-12-23T06:38:08.861Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"UX AI 작업방Inventory_tobe(완료) - 대조완료×","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:38:08.908Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:38:14.586Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:38:19.182Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"비교 닫기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:38:30.821Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"STAgora&CURECA 세미나 자료✅ AI활용 CURECA 발표자료×","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:38:30.895Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:38:32.209Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ ✅ AI활용 CURECA 발표자료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:38:36.124Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지를 작업 페이지로","key":"pgMk","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:38:37.392Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:39:09.291Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"UX AI 작업방Inventory_tobe(완료) - 대조완료×","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:39:09.373Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:39:12.400Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:39:15.517Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"고른 화면 #개 B로 복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:39:19.379Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:40:22.302Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:40:23.958Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T06:40:26.077Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T06:40:28.375Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"멈추기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:40:29.584Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"멈추기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:40:30.657Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:40:32.073Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"시스템 구분","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:40:34.429Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:40:37.384Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"고른 화면 #개 B로 복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:40:39.461Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"Claude로 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:44:35.931Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ Inventory_tobe(완료) - 대조완료 › 시스템 구분#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:44:39.148Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ Inventory_tobe(완료) - 대조완료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:44:55.545Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ Inventory_tobe(완료) - 대조완료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:45:15.081Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-23T06:45:27.406Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ Inventory_tobe(완료) - 대조완료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:48:06.147Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ Inventory_tobe(완료) - 대조완료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:48:25.678Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지를 작업 페이지로","key":"pgMk","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:48:26.870Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:51:50.690Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:51:57.729Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T06:51:57.833Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T06:52:04.327Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"B로 옮기기","key":"sendNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:52:07.814Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"취소","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:52:10.199Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"STAgora&CURECA 세미나 자료CURECA 예시자료×","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:52:10.276Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:52:11.812Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ CURECA 예시자료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:52:12.524Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ CURECA 예시자료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:52:13.132Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"UX AI 작업방TEST×","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:52:13.183Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T06:52:14.971Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:52:20.190Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"고른 화면 #개 B로 복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:52:22.620Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"취소","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:52:24.989Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"비교 닫기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:52:43.517Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:52:45.730Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"고른 화면 #개 B로 복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:52:46.682Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:53:44.126Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:55:06.449Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"비교 닫기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:55:25.260Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"B와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-23T06:55:28.087Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"고른 화면 #개 B로 복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:55:29.243Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T06:56:42.783Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"STAgora&CURECA 세미나 자료CURECA 예시자료×","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T06:56:42.845Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T07:09:22.496Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-23T07:09:22.579Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T07:09:25.499Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 작업방 · #번방 · #번방 업데이트","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T07:10:12.014Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 기획서 작성 정책","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T07:21:22.143Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 기획서 작성 정책","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-23T07:25:36.793Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"reload"}
+{"at":"2026-12-23T07:25:46.685Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T07:25:46.781Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-23T07:25:50.660Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-23T07:25:57.242Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T07:41:09.652Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Common_UX_Guide","fromTab":"rule","via":"reload"}
+{"at":"2026-12-23T07:41:18.798Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T07:41:18.861Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-23T07:41:22.721Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"#STAgora&CURECA 세미나 자료CURECA 예시자료","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:41:23.137Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T07:41:26.846Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ CURECA 예시자료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:41:32.883Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지를 작업 페이지로","key":"pgMk","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:41:34.901Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"바꾸기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T07:41:48.905Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ ✅ AI활용 CURECA 발표자료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:42:14.121Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지Cover · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:42:50.791Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ ✅ AI활용 CURECA 발표자료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:43:03.900Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 STAgora 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:50:39.354Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T07:50:39.393Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T07:50:41.116Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:50:41.119Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
+{"at":"2026-12-23T07:50:42.624Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:53:11.445Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-23T07:53:11.502Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Accounts","fromTab":"teams","via":"nav"}
+{"at":"2026-12-23T07:53:12.496Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"rule","label":"화면 정의서","key":"tab-spec","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:53:12.496Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Common_UX_Guide","tab":"spec","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-23T07:53:16.373Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"AS IS#","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-23T07:53:36.588Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"To Be#","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-23T07:53:38.455Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"AS IS#","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-23T07:53:41.987Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"To Be#","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-23T07:54:04.436Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"기준데이터","key":"tab-data","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:54:04.441Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Common_UX_Guide","tab":"data","from":"Common_UX_Guide","fromTab":"spec","via":"tab"}
+{"at":"2026-12-23T07:54:07.863Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"data","label":"화면 정의서","key":"tab-spec","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:54:07.864Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Common_UX_Guide","tab":"spec","from":"Common_UX_Guide","fromTab":"data","via":"tab"}
+{"at":"2026-12-23T07:54:11.636Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"AS IS#","key":"","el":"tab","area":"doc","to":""}
+{"at":"2026-12-23T07:54:13.233Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"spec","label":"UX가이드","key":"tab-guide","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:54:13.234Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Common_UX_Guide","tab":"guide","from":"Common_UX_Guide","fromTab":"spec","via":"tab"}
+{"at":"2026-12-23T07:54:28.496Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Common_UX_Guide","tab":"guide","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T07:54:28.548Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"","from":"Common_UX_Guide","fromTab":"guide","via":"nav"}
+{"at":"2026-12-23T07:54:32.104Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:54:32.106Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
+{"at":"2026-12-23T07:54:33.170Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:56:32.625Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Common_UX_Guide","fromTab":"guide","via":"reload"}
+{"at":"2026-12-23T07:56:35.680Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Common_UX_Guide","fromTab":"guide","via":"reload"}
+{"at":"2026-12-23T07:56:37.666Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:57:12.319Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"＋ 추가","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:57:28.518Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"＋ 추가","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:57:57.147Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"지우기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:58:00.657Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"빼기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T07:58:09.078Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Common_UX_Guide","fromTab":"guide","via":"reload"}
+{"at":"2026-12-23T07:58:11.240Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:58:31.139Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"＋ 추가","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:58:40.574Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T07:58:42.096Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Home","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T07:58:43.930Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T07:58:45.127Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T07:58:45.130Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
+{"at":"2026-12-23T07:58:46.664Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:59:08.873Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"고치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:59:13.995Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"취소","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:59:26.731Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"고치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:59:29.370Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:59:49.313Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"고치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:59:51.226Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"취소","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T07:59:53.920Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-23T07:59:55.839Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:00:33.440Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:00:34.930Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:00:36.182Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"지우기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:00:37.172Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"빼기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T08:01:00.454Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"＋ 추가","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:01:07.040Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"지우기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:01:08.809Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"빼기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-23T08:01:12.627Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"고치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:01:15.882Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"취소","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:01:18.072Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"고치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:01:20.075Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"취소","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:01:37.093Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"고치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:03:21.663Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:03:23.086Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:03:24.472Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:03:26.356Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:03:29.244Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"고치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:03:37.786Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:03:38.866Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"고치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:03:40.419Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:03:41.259Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"고치기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:03:42.721Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:03:49.851Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:03:52.975Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:03:54.977Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:04:36.085Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:04:37.699Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:08:24.229Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-23T08:08:24.292Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"Accounts","fromTab":"teams","via":"nav"}
+{"at":"2026-12-23T08:09:44.820Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T08:09:44.869Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:09:46.050Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-23T08:09:46.726Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:10:09.901Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T08:10:09.945Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:10:14.791Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"#STAgora&CURECA 세미나 자료✅ AI활용 CURECA 발표자료","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:10:14.838Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T08:10:23.379Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-23T08:10:23.437Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Work","tab":"schedule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:10:27.564Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Work","tab":"schedule","label":"작업 기록#","key":"tab-worklogs","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:10:27.568Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Work","tab":"worklogs","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-23T08:10:28.733Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Work","tab":"worklogs","label":"논의 대상#","key":"tab-decisions","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:10:28.736Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"tab","page":"Work","tab":"decisions","from":"Work","fromTab":"worklogs","via":"tab"}
+{"at":"2026-12-23T08:18:49.437Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"click","page":"Work","tab":"decisions","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-23T08:18:49.492Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"Work","fromTab":"decisions","via":"nav"}
+{"at":"2026-12-23T08:23:39.933Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"Home","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:23:42.804Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T08:23:42.847Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:23:44.402Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - 임상의 (통합 SB&DE)","key":"wioiNBl3y1VK5hzMeDqBIb","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:23:44.449Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T08:23:45.774Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - GMCS (기획작업)","key":"09PoeUZpcg8S6KZJ8hEbjU","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:23:45.831Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T08:23:48.556Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - GMCS (통합 SB&DE)","key":"D6lyHGadNO8T9itWOD81WR","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:23:48.621Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T08:23:50.206Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Admin (기획작업)","key":"fj6BRFZ7QvrV4ndvX3qROQ","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:23:50.269Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-23T08:29:49.138Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T08:29:49.271Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:29:50.841Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:29:50.844Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
+{"at":"2026-12-23T08:29:51.980Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:35:48.010Z","pc":"brex-06","team":"stagora","sid":"mxzvocyy385j","t":"view","page":"Accounts","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-23T08:35:57.707Z","pc":"brex-06","team":"stagora","sid":"mxzvocyy385j","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:35:57.709Z","pc":"brex-06","team":"stagora","sid":"mxzvocyy385j","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
+{"at":"2026-12-23T08:36:01.823Z","pc":"brex-06","team":"stagora","sid":"mxzvocyy385j","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:19.816Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Figma_Workbench","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:36:22.408Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:25.535Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"관리자 지정","key":"mgopen","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:31.078Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora프로젝트 #개 · 관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:32.308Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora프로젝트 #개 · 관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:33.546Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"mgsave","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:38.083Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"담당자","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:44.444Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:36:51.359Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"계정#","key":"tab-accounts","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:36:51.360Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"accounts","from":"Accounts","fromTab":"teams","via":"tab"}
+{"at":"2026-12-23T08:36:54.959Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"accounts","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-23T08:36:54.997Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Agents","tab":"","from":"Accounts","fromTab":"accounts","via":"nav"}
+{"at":"2026-12-23T08:36:56.212Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Agents","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T08:36:56.246Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:36:57.982Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:36:57.983Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
+{"at":"2026-12-23T08:36:59.167Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:37:03.367Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"담당자","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:37:06.749Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:37:11.257Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"담당자","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:37:14.925Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:37:18.075Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"담당자","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:37:20.355Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:37:21.360Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"담당자","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:37:24.563Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:37:35.561Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Agents","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:37:37.403Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:37:40.658Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T08:37:40.706Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Accounts","fromTab":"teams","via":"nav"}
+{"at":"2026-12-23T08:37:49.051Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
+{"at":"2026-12-23T08:37:53.395Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-23T08:37:54.004Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Agents","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:37:56.656Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Agents","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T08:37:56.702Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:37:57.616Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:37:57.617Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
+{"at":"2026-12-23T08:37:58.891Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:39:01.793Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Agents","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:39:07.113Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:39:14.817Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-23T08:39:14.862Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Figma_Workbench","tab":"","from":"Accounts","fromTab":"teams","via":"nav"}
+{"at":"2026-12-23T08:39:18.432Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Figma_Workbench","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-23T08:39:19.880Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-23T08:39:21.440Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"","label":"팀 · 프로젝트#","key":"tab-teams","el":"tab","area":"main","to":""}
+{"at":"2026-12-23T08:39:21.441Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"tab","page":"Accounts","tab":"teams","from":"Accounts","fromTab":"","via":"tab"}
+{"at":"2026-12-23T08:39:22.894Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:44:03.666Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Accounts","tab":"teams","from":"Figma_Workbench","fromTab":"","via":"reload"}
+{"at":"2026-12-23T08:44:06.129Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"STAgorastagora관리자 김목화 · 계정 #개","key":"ttog","el":"button","area":"main","to":""}
+{"at":"2026-12-23T08:44:13.921Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"click","page":"Accounts","tab":"teams","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-23T08:44:13.966Z","pc":"brex-06","team":"stagora","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"Accounts","fromTab":"teams","via":"nav"}
+{"at":"2026-12-23T08:44:28.435Z","pc":"brex-06","team":"cureca","sid":"mxzqlmdaszg3","t":"view","page":"Home","tab":"","from":"Home","fromTab":"","via":"reload"}

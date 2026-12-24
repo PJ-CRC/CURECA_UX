@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_J1884",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-23T15:43:13+09:00",
+  "from": "2026-12-23T15:40:48+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "옮기기: 복사 · 2개 → STAgora&CURECA 세미나 자료 (J1884)",
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 27,
+  "cacheWrite": 28307,
+  "cacheRead": 535736,
+  "output": 5101,
+  "total": 569171,
+  "usd": 0.4357,
+  "status": "실패",
+  "workMin": 2.3
+}

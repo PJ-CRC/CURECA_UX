@@ -81,7 +81,7 @@ replaced_by:
 - 폐기 때 다시 가져감 (규칙 3): 안전을 위해 Tube에 Cap을 닫은 뒤 폐기함. Socket은 재활용하므로 빈 Socket만 돌려보냄.
 - 화면이 막지 않음 (규칙 6): Cold Storage는 로봇이 막는 구조가 아니라 Socket을 칸에 얹고 서랍을 닫는 구조라, 사용자가 쓰는 중인 Socket을 빼도 막을 수 없음. 그래서 Instrument가 가지러 가서 없을 때만 알 수 있음.
 - Buffer Cartridge (규칙 13 ~ 19): 예전에는 쓰고 남아도 검사가 끝나면 폐기했으나 재사용하도록 바뀜. Tub는 Cap을 닫아야 옮기고 버릴 수 있는데, Cap은 센서로 확인할 수 없어 사람이 보충하고 확인 버튼으로 알려 줌.
-- Prep Tub (규칙 21 ~ 23): Buffer Cartridge와 달리 Prep 시스템이 쓰기 전에 Cap을 확인하므로 쓰는 중에 멈추지 않음. 그래서 Inventory에서 Cap을 따로 세지 않음.
+- Prep Tub (규칙 21 ~ 23): Buffer Cartridge와 달리 Prep 시스템이 쓰기 전에 Cap을 확인하므로 쓰는 중에 멈추지 않음. 여분의 Cap은 Inventory Reagents Tab에서 「{Tub 이름} Spare Cap」 항목으로 보여 줌 (규칙 23).
 
 ## 예외
 
@@ -123,3 +123,4 @@ replaced_by:
 | | 2026-12-04 | Sealer Film 규칙 8 · 9 · 11을 새 LI-TSS-DXI-07대로 고침: Apply 뒤 Toast 번호 MS_Toast_016 (규칙 8), MS_Confirm_018은 입력값이 있을 때만 (규칙 9), Storage를 닫을 때 3가지 - 변경 없음 / Apply한 Index 있음 MS_Toast_015 / Apply 안 함 MS_Alert_034 (규칙 11) | LI-TSS-DXI-07, J1128 |
 | | 2026-12-15 | 규칙 17 · 18 · 25 버튼 이름 [Confirm refill] → [Confirm], [Confirm all refills] → [Confirm all]의 근거로 고객 결정을 남김(문장은 2026-12-04에 고침) | DS-0016 |
 | | 2026-12-17 | 규칙 23 바꿈: Prep Tub의 Cap을 Inventory 관리 항목으로 두지 않던 것을, Trolley 재사용 Tub 4종의 여분의 Cap을 Inventory Reagents Tab에서 그 Tub 바로 아래 「{Tub 이름} Spare Cap」 항목으로 보여 주도록 바꿈. cids에 TI-IVT-04-T · LI-IVT-04-T 더함 | DS-0014 |
+| | 2026-12-23 | 이유의 Prep Tub 줄에 남아 있던 「Inventory에서 Cap을 따로 세지 않음」을 규칙 23과 맞춤 (규칙은 그대로) | DS-0014 |

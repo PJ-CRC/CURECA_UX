@@ -15,17 +15,17 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-315992
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-334735
 ---
 # LI-TSS-PSI-PKI-02 Scan the socket
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load PK/IC Tubes)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Load PK/IC Tubes Step 2
 - 관련 정책: POL-MAT-003, POL-MAT-008
 - 호출하는 화면: LI-TSS-PSI-PKI-03, MS_Confirm_024, MS_Confirm_013, MS_Confirm_026, MS_Alert_001
 - 다른 프레임: 없음
-- 디스크립션이 가리키지 않는 섹션: `PKI 플로우 (Load PK/IC Tubes)` ([365:315272](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-315272))
+- 디스크립션이 가리키지 않는 섹션: `PKI 플로우 (Load PK/IC Tubes)` ([7152:326337](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-326337))
 
 ## 기존 화면
 
@@ -39,7 +39,6 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-315992
 - PK/IC Socket 구성 이미지 필요
 - Required Quantity: PK Tube | IC Tube
 - PK Tube 00/48 | RP-V IC 00/48 | PB IC 00/48 | GI-BP IC 00/48
-- (스크롤 영역) LB Tub (Prep) 00/05 | ASL Standard Tube 03/05 | LB DWP 00/05 | PBS Tub 00/05
 - Next
 
 ### 사용 컴포넌트

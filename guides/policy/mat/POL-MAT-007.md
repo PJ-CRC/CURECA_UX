@@ -34,7 +34,7 @@ replaced_by:
 2. Sample Trolley를 고르면 그 Sample 기준으로 필요한 Consumable·Reagent 개수를 계산해 보여 주고, 사용자는 그 개수를 보고 Tray를 구성함. 고르기는 안내용이며 Consumable Tray와 Sample Trolley 사이에 데이터 연결은 생기지 않음. [Skip]하면 필요 수량 없이 모든 Consumable·Reagent를 스캔할 수 있음.
 3. Trolley를 고른 경우에만: 필요 목록에 없는 Consumable·Reagent를 스캔하면 스캔할 때마다 MS_Confirm_027을 보여 주고, OK면 적재하며 수량을 `NN/-`로 표기함([Done] 때 반영). 필요 수량을 이미 다 채운 항목도 더 적재할 수 있음. 다른 Sample Trolley를 골라 적재한 Consumable Tray를 스캔하면 MS_Confirm_026을 보여 주고, OK면 [Done] 때 앞 Trolley 몫에서 빼고 고른 Trolley 몫으로 바꿈(Skip Tray, 검사가 끝난 Trolley 몫 Tray는 묻지 않음).
 4. 필요 수량은 [Done] 기준으로 고른 Sample Trolley 몫에 저장하고, 같은 Trolley를 다시 고르면 이어서 셈. 같은 작업에서 여러 Tray에 적재한 수량은 합침. [Remove]하거나 다른 위치로 옮기면(MS_Confirm_010) [Done] 때 원래 몫에서 뺌. Socket·Frame에 담는 Reagent는 Socket·Frame 1개를 1개로 셈. [Skip]으로 적재한 수량은 어느 Trolley 몫으로도 세지 않음.
-5. 필요 수량은 개수로 세고, 스캔 완료 Toast는 Reagent의 반응 수를 `N rxns`로 보여 줌 (남은 수량이 있는 Reagent도 스캔할 수 있기 때문).
+5. 필요 수량은 개수로 세고, 스캔 완료 Toast(MS_Toast_003)는 Reagent의 반응 수를 스캔한 수 / 필요한 수(예: `24 rxns / 192 rxns`)로 보여 줌 (남은 수량이 있는 Reagent도 스캔할 수 있기 때문). Consumable 단위는 ea임. 필요 목록에 없는 항목은 `N/-`로, [Skip]이면 필요한 수 없이 스캔한 수만 보여 줌.
 6. 데이터가 없는 Socket이나 Frame을 스캔하면 Step 1 guide Popup(LCR-01-03-01)으로 Reagent를 담고 Cap을 보충하고 Rack에 결합하는 과정을 안내함. 빈 Socket은 Standard Tube를 담으려는 것으로 봄 (PK/IC는 Load PK/IC Tubes에서 먼저 구성).
 7. Step 1 guide Popup이 떠 있는 동안에도 스캔을 받음. 만료(MS_Alert_003), 폐기(MS_Alert_004) Alert과 필요 목록 외 항목(MS_Confirm_027) Confirm이 그대로 적용됨. Confirm_027에서 Cancel하면 Confirm만 닫히고 Popup은 남음. 정상 스캔 뒤에도 Popup은 닫히지 않으며, Popup이 열린 채 Tray slot을 스캔하면 닫히고 적재로 진행함. Step 1을 마치기 전에 닫으면 그 항목은 데이터가 없는 채로 남음.
 8. 데이터가 있는 Tub Frame을 적재하면 MS_Alert_021 "Refill Tub spare caps and scan the tray slot."을 보여 주고 Tray slot 스캔으로 진행함.
@@ -63,3 +63,4 @@ replaced_by:
 | | 2026-11-03 | 최초 작성 | |
 | | 2026-12-03 | MS 카탈로그 다시 정리에 맞춤: MS_Alert_020 뺌, MS_Confirm_026 · 027 넣음(규칙 3 · 7, 예외), MS_Alert_021 문구 | `alert/alert-catalog-ms.csv` |
 | | 2026-12-04 | 규칙 1: Select Trolley 목록 조건을 「Run Start 전」에서 「마지막 Socket을 회수 Trolley로 반환하기 전」으로 바꿈 (Run Start 뒤 검사 중인 Trolley도 나옴) | DS-0041 |
+| | 2026-12-23 | 규칙 5: 스캔 완료 Toast 수량 표기를 스캔한 수 / 필요한 수로 고치고, Consumable 단위 · 필요 목록 외 · [Skip]일 때 표기를 더함 | MS_Toast_003, 작업방 `Page 70`(2026-12-23 AS IS 화면 정의서) LI-TSS-PSI-LCR-01-03 세부 정의 |

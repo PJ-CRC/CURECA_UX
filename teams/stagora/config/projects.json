@@ -5,21 +5,174 @@
       "name": "2026. STAgora - Seegene Viewer  premium",
       "link": "https://www.figma.com/design/nKsTNsnxRmtFcfhD6TiCI2/2026.-STAgora---Seegene-Viewer--premium?node-id=1-4426&t=6AtZWkYTtR9cg3sP-1",
       "addedAt": "2026-12-23T14:48:40+09:00",
-      "by": "유병규"
+      "by": "유병규",
+      "group": "Seegene Viewer premium"
     },
     {
       "key": "q1QkD0i2MPyGQOSFsH8Krf",
       "name": "2. STAgora - Seegene Viewer  premium(기획작업)",
       "link": "https://www.figma.com/design/q1QkD0i2MPyGQOSFsH8Krf/2.-STAgora---Seegene-Viewer--premium-%E1%84%80%E1%85%B5%E1%84%92%E1%85%AC%E1%86%A8%EC%9E%91%EC%97%85-?node-id=1-74&t=nvSXC7uibAVBfUv5-1",
       "addedAt": "2026-12-23T14:48:50+09:00",
-      "by": "유병규"
+      "by": "유병규",
+      "group": "Seegene Viewer premium"
     },
     {
       "key": "CghjkhMXdzOYDvWdRKs2dZ",
       "name": "1. STAgora - Seegene Viewer  premium(통합 SB&DE)",
       "link": "https://www.figma.com/design/CghjkhMXdzOYDvWdRKs2dZ/1.-STAgora---Seegene-Viewer--premium-%ED%86%B5%E1%84%92%E1%85%A1%E1%86%B8-SB-DE-?node-id=1-12533&t=mXBS4yETEjBi7vH2-1",
       "addedAt": "2026-12-23T14:49:00+09:00",
+      "by": "유병규",
+      "group": "Seegene Viewer premium"
+    },
+    {
+      "key": "koqLZ8c4VjKkhXOHm0wI3L",
+      "name": "2026. STAgora - 검사실",
+      "link": "https://www.figma.com/design/koqLZ8c4VjKkhXOHm0wI3L/2026.-STAgora---%EA%B2%80%EC%82%AC%EC%8B%A4?node-id=0-1&t=5RsdczM6itDd9wDt-1",
+      "group": "검사실",
+      "addedAt": "2026-12-23T17:54:23+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "axYrTOEsr0BBs5CI8RVjHR",
+      "name": "2. STAgora - 검사실 (기획작업)",
+      "link": "https://www.figma.com/design/axYrTOEsr0BBs5CI8RVjHR/2.-STAgora---%EA%B2%80%EC%82%AC%EC%8B%A4--%EA%B8%B0%ED%9A%8D%EC%9E%91%EC%97%85-?m=auto&node-id=0-1&t=dCWghzdoioISc1YP-1",
+      "group": "검사실",
+      "addedAt": "2026-12-23T17:06:14+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "RAyHpHoetFjEkrfq1VnCXC",
+      "name": "1. STAgora - 검사실 (통합 SB&DE)",
+      "link": "https://www.figma.com/design/RAyHpHoetFjEkrfq1VnCXC/1.-STAgora---%EA%B2%80%EC%82%AC%EC%8B%A4--%ED%86%B5%ED%95%A9-SB-DE-?node-id=0-1&t=Z9CzwD46OforEqTI-1",
+      "group": "검사실",
+      "addedAt": "2026-12-23T17:06:29+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "VjIJkE3kVnHILa7mxUbmpY",
+      "name": "2. STAgora - 임상의 (기획작업)",
+      "link": "https://www.figma.com/design/VjIJkE3kVnHILa7mxUbmpY/2.-STAgora---%EC%9E%84%EC%83%81%EC%9D%98--%EA%B8%B0%ED%9A%8D%EC%9E%91%EC%97%85-?node-id=0-1&t=PRZOVQPZcenhNee1-1",
+      "group": "임상의",
+      "addedAt": "2026-12-23T17:07:03+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "wioiNBl3y1VK5hzMeDqBIb",
+      "name": "1. STAgora - 임상의 (통합 SB&DE)",
+      "link": "https://www.figma.com/design/wioiNBl3y1VK5hzMeDqBIb/1.-STAgora---%EC%9E%84%EC%83%81%EC%9D%98--%ED%86%B5%ED%95%A9-SB-DE-?node-id=0-1&t=qP7qq0RQXX1sTT8Z-1",
+      "group": "임상의",
+      "addedAt": "2026-12-23T17:07:23+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "09PoeUZpcg8S6KZJ8hEbjU",
+      "name": "2. STAgora - GMCS (기획작업)",
+      "link": "https://www.figma.com/design/09PoeUZpcg8S6KZJ8hEbjU/2.-STAgora---GMCS--%EA%B8%B0%ED%9A%8D%EC%9E%91%EC%97%85-?node-id=0-1&t=2kUi57UdtdpTadc7-1",
+      "group": "GMCS",
+      "addedAt": "2026-12-23T17:07:56+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "D6lyHGadNO8T9itWOD81WR",
+      "name": "1. STAgora - GMCS (통합 SB&DE)",
+      "link": "https://www.figma.com/design/D6lyHGadNO8T9itWOD81WR/1.-STAgora---GMCS--%ED%86%B5%ED%95%A9-SB-DE-?node-id=0-1&t=D3u81Oh8mvr6QK72-1",
+      "group": "GMCS",
+      "addedAt": "2026-12-23T17:08:11+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "lzmyUc1czNHErOVqAIwAQ8",
+      "name": "2026. STAgora - Admin",
+      "link": "https://www.figma.com/design/lzmyUc1czNHErOVqAIwAQ8/2026.-STAgora---Admin?node-id=0-1&t=yDNtXshR9nr4mjiR-1",
+      "group": "Admin",
+      "addedAt": "2026-12-23T17:41:39+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "fj6BRFZ7QvrV4ndvX3qROQ",
+      "name": "2. STAgora - Admin (기획작업)",
+      "link": "https://www.figma.com/design/fj6BRFZ7QvrV4ndvX3qROQ/2.-STAgora---Admin--%EA%B8%B0%ED%9A%8D%EC%9E%91%EC%97%85-?node-id=0-1&t=ECRbmoH2thSEVr7I-1",
+      "group": "Admin",
+      "addedAt": "2026-12-23T17:08:50+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "qo6WTjnuINGPaOROX350VL",
+      "name": "1. STAgora - Admin(통합 SB)",
+      "link": "https://www.figma.com/design/qo6WTjnuINGPaOROX350VL/1.-STAgora---Admin-%ED%86%B5%ED%95%A9-SB-?node-id=0-1&t=ZsdGymSxsoDUpRXw-1",
+      "group": "Admin",
+      "addedAt": "2026-12-23T17:09:19+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "ZuLJipIRTVunB9W4wOdcIw",
+      "name": "2026. STAgora - 초대시스템 · Uploader · Migration Tool",
+      "link": "https://www.figma.com/design/ZuLJipIRTVunB9W4wOdcIw/2026.-STAgora---%EC%B4%88%EB%8C%80%EC%8B%9C%EC%8A%A4%ED%85%9C-%C2%B7-Uploader-%C2%B7-Migration-Tool?node-id=0-1&t=Wn6lRIWMcxwMzEUL-1",
+      "group": "초대시스템 · Uploader",
+      "addedAt": "2026-12-23T17:46:14+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "YEjkOcJeQrwUglqum89Xte",
+      "name": "2. STAgora - 초대시스템 · Uploader (기획작업)",
+      "link": "https://www.figma.com/design/YEjkOcJeQrwUglqum89Xte/2.-STAgora---%EC%B4%88%EB%8C%80%EC%8B%9C%EC%8A%A4%ED%85%9C-%C2%B7-Uploader--%EA%B8%B0%ED%9A%8D%EC%9E%91%EC%97%85-?node-id=0-1&t=iYvdQBsXybv08fxM-1",
+      "group": "초대시스템 · Uploader",
+      "addedAt": "2026-12-23T17:47:04+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "cnXCOrs7kCUkpJDgSQtEQ4",
+      "name": "1. STAgora - 초대시스템·Uploader (통합 SB&DE)",
+      "link": "https://www.figma.com/design/cnXCOrs7kCUkpJDgSQtEQ4/1.-STAgora---%EC%B4%88%EB%8C%80%EC%8B%9C%EC%8A%A4%ED%85%9C%C2%B7Uploader--%ED%86%B5%ED%95%A9-SB-DE-?node-id=0-1&t=EBaIjaRubMitS94t-1",
+      "group": "초대시스템 · Uploader",
+      "addedAt": "2026-12-23T17:47:23+09:00",
       "by": "유병규"
     }
-  ]
+  ],
+  "groups": {
+    "Seegene Viewer premium": {
+      "viewers": [
+        "mhkim",
+        "jba",
+        "bkyu"
+      ]
+    },
+    "검사실": {
+      "viewers": [
+        "mhkim",
+        "okwngus456",
+        "ahnahn"
+      ]
+    },
+    "임상의": {
+      "viewers": [
+        "mhkim",
+        "jba",
+        "bkyu"
+      ]
+    },
+    "GMCS": {
+      "viewers": [
+        "mhkim",
+        "jba",
+        "bkyu"
+      ]
+    },
+    "Admin": {
+      "viewers": [
+        "mhkim",
+        "okwngus456",
+        "ahnahn",
+        "bkyu"
+      ]
+    },
+    "초대시스템 · Uploader": {
+      "viewers": [
+        "mhkim",
+        "okwngus456",
+        "ahnahn",
+        "bkyu"
+      ]
+    }
+  }
 }

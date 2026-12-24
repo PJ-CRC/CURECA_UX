@@ -15,23 +15,23 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-315639
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-334382
 ---
 # LI-TSS-PSI-01 Select Trolley
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load PK/IC Tubes)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Sample 구성을 마친 Trolley를 골라 그 Trolley에 필요한 수량(Required Quantity)을 다음 적재 화면에 보여 줌
 - 관련 정책: POL-MAT-007, POL-SMP-011
 - 호출하는 화면: (흐름별) LI-TSS-PSI-PKI-01 / LI-TSS-PSI-PKI-02, LI-TSS-PSI-LPR-01 / LI-TSS-PSI-LPR-02, LI-TSS-PSI-LCR-01-01 / LI-TSS-PSI-LCR-01-02. (3-1) Loading Popup "Please wait"
-- 주 프레임: Load PK/IC Tubes 흐름 365:315639 (작업방 `MS_Prepare Carrier(Load PK/IC Tubes)` 페이지, 2026-12-03)
+- 주 프레임: Load PK/IC Tubes 흐름 7152:334382
 - 다른 프레임 (흐름별 이동 대상이 다름):
 
 | 흐름 | 프레임 | [Skip] 이동 | [Select] 이동 | 그 밖의 차이 |
 | --- | --- | --- | --- | --- |
-| Load PK/IC Tubes | 주 프레임 365:315639 | PKI-02 | PKI-01 | |
-| Load PCR Reagents | [365:325748](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-325748) (작업방 `MS_Prepare Carrier(Load PCR Reagents)` 페이지, 2026-12-03) | LPR-02 | LPR-01 | 이동 대상 외에 주 프레임과 같음 |
-| Load Consumables and Reagents | [365:295031](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-295031) (작업방 `MS_Prepare Carrier(Load consumables and reagents into trolley)` 페이지, 2026-12-03) | LCR-01-02 | LCR-01-01 | 이동 대상 외에 주 프레임과 같음 |
+| Load PK/IC Tubes | 주 프레임 7152:334382 | PKI-02 | PKI-01 | |
+| Load PCR Reagents | [7152:335920](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-335920) | LPR-02 | LPR-01 | 이동 대상 외에 주 프레임과 같음 |
+| Load Consumables and Reagents | [7152:331869](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-331869) | LCR-01-02 | LCR-01-01 | 이동 대상 외에 주 프레임과 같음 |
 
 ## 기존 화면
 

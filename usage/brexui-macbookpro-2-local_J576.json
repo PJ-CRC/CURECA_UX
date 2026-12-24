@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-2-local_J576",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "stagora",
+  "at": "2026-12-23T16:26:14+09:00",
+  "from": "2026-12-23T16:25:06+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업규칙: 9. 작업방 · 2번방 · 1번방 업데이트 (J576)",
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 25,
+  "cacheWrite": 62064,
+  "cacheRead": 687785,
+  "output": 8269,
+  "total": 758143,
+  "usd": 0.7995,
+  "status": "완료",
+  "workMin": 1.1
+}

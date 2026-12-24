@@ -15,18 +15,18 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-270298
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-340341
 ---
 # LI-TSS-WBM Empty Waste Bin
 
-> 기존 화면(작업방 `MS_Empty Waste Bin` 페이지, Ver 2.1)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.1)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
 - 패널의 경로 칸은 「TSS > Empty Waste Bin」 (TSS는 Material Setup의 CID 약어라 path는 그대로 둠)
 - L-IOS 전용. L-IOS Client Mode: Console Mode. 장비 배치도에서 Door·Storage를 열고 [Confirm Empty]로 LI-TSS-WBM-P를 엶
 - 관련 정책: POL-MAT-001, POL-LOD-005
 - 호출하는 화면: LI-INS-01-P (Door control), LI-TSS-WBM-P, MS_Toast_017, MS_Alert_001, MS_Alert_026, MS_Alert_027
-- 주 프레임: "표준형_로체시스템즈" 줄 365:270298
-- 다른 프레임: [365:270515](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-270515) "맞춤형_단디메카(재단용)" 줄 (디스크립션 같음, 배치도의 Unlock·QR 개수만 다름 - Unlock 2개 | QR 5개)
+- 주 프레임: "표준형_로체시스템즈" 줄 7152:340341
+- 다른 프레임: [7152:340558](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-340558) "맞춤형_단디메카(재단용)" 줄 (디스크립션 같음, 배치도의 Unlock·QR 개수만 다름 - Unlock 2개 | QR 5개)
 - 진행상태: "SB-Update : 2026.09.28(컨펌 완료)"
 
 ## 기존 화면
@@ -74,7 +74,7 @@ Tool Tip/Default (8), Icon/Sample (6), Arrow/Chevron_Down (4), Description Numbe
 
 ### 케이스
 
-- 맞춤형_단디메카(재단용): 365:270515
+- 맞춤형_단디메카(재단용): 7152:340558
 
 ### 버전 메모
 

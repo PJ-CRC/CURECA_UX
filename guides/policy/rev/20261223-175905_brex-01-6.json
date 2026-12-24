@@ -1,0 +1,14 @@
+{
+  "rev": "20261223-175905_brex-01-6",
+  "by": "서보경",
+  "at": "2026-12-23T17:59:05+09:00",
+  "note": "직접 수정(자동 기록): 정의 표에서 Group Lots를 빼고 규칙 8(Remove를 두지 않는 적재)에 더함: Group Lots는 Remove Popup을 부르지 않고 [Reset]을 씀. 규칙 2 [Select All]을 화면 글자 「All」 체크박스로 고침. summary · cids · 근거 맞춤",
+  "base": "20261204-102601_brex-06",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "mat/POL-MAT-004.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}

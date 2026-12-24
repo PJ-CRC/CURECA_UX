@@ -1,0 +1,36 @@
+{
+  "id": "brexui-macbookpro-2-local_R019",
+  "kind": "request",
+  "reqId": "R019",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-23T16:01:07+09:00",
+  "from": "2026-12-23T15:59:14+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Report History",
+  "frame": "",
+  "nodeId": "",
+  "text": "LR-RTH를 내 작업규칙 v2를 이용하여 2번방에 업데이트해줘",
+  "models": {
+    "claude-opus-5-5": 16
+  },
+  "calls": 16,
+  "input": 34,
+  "cacheWrite": 82408,
+  "cacheRead": 1005467,
+  "output": 10313,
+  "total": 1098222,
+  "usd": 1.0668,
+  "status": "완료",
+  "workMin": 1.4,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

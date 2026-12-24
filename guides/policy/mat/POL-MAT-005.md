@@ -24,7 +24,7 @@ replaced_by:
 ## 규칙
 
 1. 위치 스캔 적재에서 항목을 스캔한 뒤 위치를 스캔하기 전에 다른 항목을 스캔하면, Alert 없이 마지막 항목으로 바꾸고 교체 Toast MS_Toast_018 "The {item} has been replaced."를 보여 줌 (스캔 완료 Toast MS_Toast_003이 아님). Confirm 판단은 새 항목 기준으로 함.
-2. 위치 스캔 적재에서 항목보다 위치를 먼저 스캔하면 Toast로 순서를 안내함: Consumable Tray "Scan the consumable/reagent before scanning the tray slot.", Sample Tray "Scan the socket before scanning the tray slot.", Sample·Consumable Trolley "Scan the tray before scanning the trolley floor."
+2. 위치 스캔 적재에서 항목보다 위치를 먼저 스캔하면 Toast로 순서를 안내함: Consumable Tray MS_Toast_009 "Scan the consumable or reagent before scanning the tray slot.", Sample Tray MS_Toast_005 "Scan the socket before scanning the tray slot.", Sample·Consumable Trolley MS_Toast_007 "Scan the tray before scanning the trolley floor."
 3. 작업 중인 Tray가 아닌 다른 Tray의 slot을 스캔하면 MS_Alert_016, 작업 중인 Trolley가 아닌 다른 Trolley의 floor를 스캔하면 MS_Alert_019를 보여 줌.
 4. 하이라이팅 적재에서 slot은 순서대로 채움. [Remove]로 앞 slot을 비웠으면 마지막 slot까지 채운 뒤 비운 slot을 하이라이팅함 (세부 규칙은 개발 정의).
 5. 하이라이팅 적재에서 상위(Socket)의 모든 slot이 차 있는데 새 항목을 스캔하면 MS_Alert_011 "All slots in this socket are full."을 보여 줌. 가득 참은 변경 예정 상태 기준이며, [Remove]나 용도 전환 Confirm(A)으로 비운 slot은 빈 slot으로 봄.
@@ -51,3 +51,4 @@ replaced_by:
 | | 2026-11-03 | 최초 작성 | |
 | | 2026-12-03 | 규칙 7: Consumable Tray 필요 목록 외 항목을 MS_Alert_001 예에서 빼고 MS_Confirm_027로 적음 (POL-MAT-007 규칙 3과 맞춤). 첫 스캔 화면 부분은 DS-0040에서 정함 | DS-0040, POL-MAT-007 |
 | | 2026-12-04 | 규칙 1: 위치 스캔 전 항목 교체 Toast를 스캔 완료 Toast에서 MS_Toast_018로 고침. 규칙 7: Load Samples into Trolley 흐름은 첫 스캔 · 완료 화면을 포함한 모든 화면에 MS_Alert_001 (Figma 디스크립션대로) | DS-0040 |
+| | 2026-12-23 | 규칙 2: 순서 안내 Toast에 번호(MS_Toast_005 · 007 · 009)를 넣고 Consumable Tray 문구를 카탈로그대로 고침 | `alert/toast-catalog-ms.csv`, 작업방 `Page 70` |

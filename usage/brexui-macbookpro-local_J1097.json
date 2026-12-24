@@ -1,0 +1,30 @@
+{
+  "id": "brexui-macbookpro-local_J1097",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-23T15:59:00+09:00",
+  "from": "2026-12-23T15:58:52+09:00",
+  "by": "이상헌",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro.local",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "옮기기: 복사 · 2개 → STAgora&CURECA 세미나 자료 (J1097)",
+  "models": {
+    "claude-opus-5-6": 4
+  },
+  "calls": 4,
+  "input": 8,
+  "cacheWrite": 16930,
+  "cacheRead": 112220,
+  "output": 1395,
+  "total": 130553,
+  "usd": 0.1858,
+  "status": "실패",
+  "workMin": 0.1
+}

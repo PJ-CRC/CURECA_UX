@@ -15,19 +15,18 @@ rules_version:
 provisional: []
 flags: []
 source: asis
-figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-352852
+figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-339670
 ---
 # LI-TSS-DXI-07 Sealer Film Storage
 
-> 기존 화면(작업방 `MS_Prepare Carrier(Load PCR Reagents)` 페이지, Ver 2.0)을 2026-12-03에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 기존 화면(작업방 `Page 70` 페이지, Ver 2.0)을 2026-12-23에 옮긴 것입니다. 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
 
-- 작업방에는 Load Materials 전용 페이지가 없고, Load Materials(DXI) 프레임 · 플로우가 `MS_Prepare Carrier(Load PCR Reagents)` 페이지에 함께 있음
 - L-IOS 전용. L-IOS Client Mode: Console Mode. Plate Sealing의 Sealer 1·2에 넣은 Sealing Film 수를 입력 (스캔 없음). LI-TSS-DXI의 [Load Sealing Film]으로 들어옴
 - 관련 정책: POL-MAT-002, POL-LOD-004
 - 호출하는 화면: LI-TSS-DXI (Done), MS_Confirm_018, MS_Confirm_019, MS_Confirm_020, MS_Confirm_024, MS_Toast_015, MS_Toast_016, MS_Alert_032, MS_Alert_034
 - 다른 프레임: 없음. Required Quantity 버튼 세부 정의는 LI-TSS-DXI-02 (Sealing Film 100 ea)
 - 패널 디스크립션에 「#」 행이 없고, 1번 칸 맨 위에 「데이터 저장 X & 메뉴 이탈 / MS_Confirm_024 팝업 노출」이 있고 그 아래에 Plate Sealing 인덱스 영역 정의가 이어짐
-- 디스크립션이 가리키지 않는 섹션: `DXI 플로우 (Load Materials)` ([365:350026](https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-350026))
+- 디스크립션이 가리키지 않는 섹션: `DXI 플로우 (Load Materials)` ([7152:327488](https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/?node-id=7152-327488))
 
 ## 기존 화면
 
@@ -36,19 +35,19 @@ figma: https://www.figma.com/design/eCzV8BJIXt1MGdKr3S4fgI/?node-id=365-352852
 - (GNB) Network Status | Instrument | T-IOS | D.A PC | Running | Event | Error | 3 | Warning | 2 | 2026-04-10 11:30 | Load Materials
 - (LNB) LIOS | Dashboard | Equipment | RUN | Sample | Material Setup | Group Lots | Prepare Carrier | Load Materials | Setting | Contact us | Terms & Conditions | Keira Knightley
 - Check required quantities for each module. | Required Quantity (Accordion)
-- Plate Sealing (N) > Sealer Film Storage | (드롭다운) Label | Plate Sealing (1) / (2) / (3)
-- Unload the film tray. / Remove the film packaging while the yellow sticker is facing downwards then fill the film into the film tray. / Make sure the film is properly loaded and insert the film tray. / Enter the number of Sealing Films loaded in the field below. / Close the Sealer door and check the lock. / Click [Done] to go to the Load Materials manual.
+- Plate Sealing (N) > Sealer Film Storage | (드롭다운) Plate Sealing (1) / (2) / (3)
+- Unload the film tray. / Remove the film packaging while the yellow sticker is facing downwards then fill the film into the film tray. / Make sure the film is properly loaded and insert the film tray. / Enter the number of Sealing Films loaded in the field below. / Close the Sealer door and check the lock. / Click [Done] to go to the Load Materials main screen.
 - STEP 1. | STEP 2. | STEP 3. | STEP 4.
 - Number of films loaded | Apply
 - Sealer 1 | 100 | Remaining: 20 / Total films: 120 | Reset
 - Sealer 2 | Input quantity | Remaining: N / Total films: N | Reset
 - (Toast) Applied film count for Plate Sealing (1) / Select [Done] to complete saving.
 - Done
-- (주석) ① 인덱스 개수 = N인 경우, 해당 모듈 인덱스명 출력 (1-1 드롭다운) | ① 인덱스 개수 = 1인 경우, 해당 모듈 인덱스명 출력 (1-2 "Label | Plate Sealing")
+- (주석) ① 인덱스 개수 = N인 경우, 해당 모듈 인덱스명 출력 (1-1 드롭다운) | ① 인덱스 개수 = 1인 경우, 해당 모듈 인덱스명 출력 (1-2 "Plate Sealing")
 
 ### 사용 컴포넌트
 
-Description Number (10), Icon/Sample (6), Button/Secondary_1Button_44 (5), Arrow/Chevron_Down (4), Overflow/Item_Dropdown List (4), Button/Tertiary_1Button_28 (3), layout/spacing (2), Text Field_Login/Default (2), Dropdown/Item_Icon (2), Frame (1), Arrow/Chevron_Up (1), Interface/Lock_Off_Outlined (1), profile (1), Layout/Align_Right_05_Solid (1), Tool Tip/Default (1), Divider (1), Accordion (1), Toast (1)
+Description Number (10), Icon/Sample (6), Button/Secondary_1Button_44 (5), Arrow/Chevron_Down (4), Overflow/Item_Dropdown List (4), Button/Tertiary_1Button_28 (3), layout/spacing (2), Text Field_Login/Default (2), Dropdown/Item_Icon (2), Frame (1), Arrow/Chevron_Up (1), profile (1), Layout/Align_Right_05_Solid (1), Tool Tip/Default (1), Divider (1), Accordion (1), Toast (1)
 
 ### 디스크립션 (원문)
 
