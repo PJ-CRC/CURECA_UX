@@ -92,3 +92,10 @@
 {"at":"2026-12-24T02:16:56.974Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Agents","tab":"","label":"반영함으로 표시","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-24T02:16:59.269Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Agents","tab":"","label":"반영함","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T04:59:53.520Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"view","page":"Setup","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-24T05:01:19.298Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Agents","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-24T05:01:20.314Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-24T05:01:22.268Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-24T05:01:24.001Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-24T05:01:25.483Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T05:01:25.484Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-24T05:01:27.759Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"minutes","label":"#-#-#(금) #:# · Inventory 및 MS 소모품 트롤리 리뉴얼 화면 리뷰작성자 - 정다예Inve","key":"","el":"button","area":"main","to":""}
