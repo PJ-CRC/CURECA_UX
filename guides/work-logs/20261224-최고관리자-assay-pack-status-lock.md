@@ -29,7 +29,7 @@ started: 2026-12-24
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · 화면 MD 모두 씀(TI-STN-08 · TI-STN-08-P, 변경 확인 C1 ~ C3), Figma 그리기부터. Q9 답대로 Workbench 작업 페이지 「Assay Pack  Setting_asis(완료)」의 TI-STN-08(3763:95316) · TI-STN-08-P(3763:95612 · 3763:96123) 먼저 복제본 만들고 고침, 끝나면 「Assay Pack」 페이지(3851:73200 · 3851:73470)로 작업 페이지 변경 요청 (다시 읽을 곳: `flow/3-design-case1.md` 4-1 흐름 · 4-3 · `flow/3-design.md` 4-4 · 4-5 / 작업 기록 "요건 목록" · "설계" 화면별 작업 · "변경 확인" · "요청자 확인" Q1 · Q9)
+이어서 작업할 곳: 3단계 · 「Assay Pack  Setting_asis(완료)」 페이지는 요청자 답 Q10대로 [Save]만 막게 고침(TI-STN-08-P 3763:95612 · 3763:96123, TI-STN-08 3763:95316은 원래대로). 남은 것: 「Assay Pack」 페이지(TI-STN-08-P 3851:73470)에 같은 두 줄 넣기 (작업 페이지 변경 뒤, Q1), C3 File Name · File Type 글자를 Figma에 넣기 (화면 MD만 고쳐 둠) (다시 읽을 곳: `flow/3-design-case1.md` 4-3 / 작업 기록 "변경 확인" · "요청자 확인" Q1 · Q9 · Q10)
 
 ## 요청
 
@@ -51,7 +51,7 @@ started: 2026-12-24
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
-| Assay Pack Setting (TI-STN-08) | 1 | O | |
+| Assay Pack Setting (TI-STN-08) | 1 | X | 제외 ([Save]가 없는 화면, 요청자 답 Q10, 2026-12-24) |
 | Assay Pack File Details (TI-STN-08-P) | 1 | O | 찾음 · 대상 (#4 [Save]로 Active · Inactive 저장, #4 [Delete]) |
 | Import file (TI-STN-08-01) | 1 | X | [TI-STN-08] [Import]가 막히면 열리지 않음. Popup 안은 바뀌지 않음 |
 | Assay Pack Setting (LI-STN-08) | 1 | X | 짝 화면 · 고치지 않음 (L-IOS는 조회만, 저장 · 등록 · 삭제 없음) |
@@ -69,8 +69,8 @@ started: 2026-12-24
 
 | 대상 화면 | 케이스 | 작업 대상 | 근거 |
 | --- | --- | --- | --- |
-| Assay Pack Setting (TI-STN-08) | 1 | O | 목록 [Import] · [Delete] Disabled (요청자 답 Q4, 2026-12-24) |
-| Assay Pack File Details (TI-STN-08-P) | 1 | O | 패널 [Active] · [Inactive] · [Save] · [Delete] Disabled (요청자 답 Q4, 2026-12-24) |
+| Assay Pack Setting (TI-STN-08) | 1 | X | 제외 ([Import] · [Delete]는 상태와 관계없이 사용, 요청자 답 Q10으로 Q4를 바꿈, 2026-12-24) |
+| Assay Pack File Details (TI-STN-08-P) | 1 | O | 패널 [Save]만 Disabled (요청자 답 Q10으로 Q4를 바꿈, 2026-12-24) |
 | Assay Pack Setting (LI-STN-08) · Assay Pack File Details (LI-STN-08-P) | 1 | X | 짝 화면 · 고치지 않음 (L-IOS는 조회만) |
 | Policy Setting (TI-STN-01) · Protocol Setting 화면 (TI-STN-03-01 · TI-STN-03-02 · TI-STN-03-01-02-01-V · TI-STN-03-02-02-V) | 1 | X | 제거 (이미 반영됨, 요건 1 표와 같음) |
 | Interface Configuration (TI-STN-04-01-T) · Code Mapping (TI-STN-04-02-T) | 1 | X | 이번엔 Assay Pack만, 영향 화면으로 (요청자 답 Q2, 2026-12-24) |
@@ -143,7 +143,7 @@ started: 2026-12-24
 
 | # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 더함 | POL-TST-008 규칙 8 | (없음) | 8. 등록([Import]) · 삭제([Delete]) · Active · Inactive 변경과 [Save]는 장비 통합 상태가 Not Initialized 또는 Ready일 때만 할 수 있음. 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 이 버튼들을 비활성화함 (DS-0069) | DS-0069 (결정 2026-12-24) |
+| 1 | 더함 | POL-TST-008 규칙 8 | (없음) | 8. Active · Inactive 변경의 저장([Save])은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 할 수 있음. 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Save]를 비활성화함. 등록([Import]) · 삭제([Delete]) · [Active] · [Inactive] 선택은 장비 통합 상태와 관계없음 (DS-0069, 요청자 답 Q10) | DS-0069 (결정 2026-12-24) |
 
 **용어 목록**
 
@@ -156,8 +156,8 @@ started: 2026-12-24
 ### 화면별 작업
 | T · L 한 쌍 | 따른 케이스 | 요건 번호 | 섹션 | 기획 프레임 | 상태 · 케이스 프레임 |
 | --- | --- | --- | --- | --- | --- |
-| Assay Pack Setting (TI-STN-08) / L 짝 화면 고치지 않음 | 1 | 1 · 2 | | | 화면 MD 고침 (2026-12-24), Figma 그릴 차례 |
-| Assay Pack File Details (TI-STN-08-P) / L 짝 화면 고치지 않음 | 1 | 1 · 2 | | | 화면 MD 고침 (2026-12-24), Figma 그릴 차례 |
+| Assay Pack Setting (TI-STN-08) / L 짝 화면 고치지 않음 | 1 | 1 · 2 | | | Q10으로 제외, 화면 MD · Figma 상태 조건 뺌 (2026-12-24) |
+| Assay Pack File Details (TI-STN-08-P) / L 짝 화면 고치지 않음 | 1 | 1 · 2 | | | 화면 MD · Figma(_asis(완료) 페이지) [Save]만 고침 (2026-12-24) |
 
 ### 컴포넌트 없이 그린 요소
 | 요소 이름 (종류) | 하는 일 | 쓴 곳 (CID · 디스크립션 번호) | 어디서 (후보 ID 또는 작업 기록 · CID / 신규로 만듦 / 기존 화면에서 따옴) | 원본 요약 (기존 화면에서 따옴만: 크기 · 모서리 · 줄 × 칸 · 도형 · 글자 · 인스턴스) | Figma 링크 |
@@ -181,8 +181,8 @@ started: 2026-12-24
 
 | 번호 (C) | 기존 화면 | 바꿔 그린 것 | 화면 표기 글자 (기존 → 새) | 관련된 곳 (CID · 디스크립션 번호) | 근거 | T · L 같음 | 업데이트 메모 (O / -) | 확인한 날 · 답 (맞음 / 되돌림) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | [Import]는 늘 활성, [Delete]는 1개 이상 선택 시 활성 | [Import] · [Delete]를 장비 통합 상태가 Not Initialized 또는 Ready일 때만 활성, 그 밖(Initializing, Running, Partial Running, Stopping, Paused, Error)에는 비활성화 | | Assay Pack Setting (TI-STN-08) #0 · #3 | DS-0069 결정 · 요청자 답 Q4 | T만 (L은 조회만) | O | |
-| C2 | [Active] · [Inactive] · [Delete] 늘 활성, [Save]는 Active · Inactive를 바꾸면 활성 | 패널 [Active] · [Inactive] · [Save] · [Delete]와 목록 버튼 영역 [Delete] · [Import]를 장비 통합 상태가 Not Initialized 또는 Ready일 때만 활성, 그 밖에는 비활성화 | | Assay Pack File Details (TI-STN-08-P) #1 · #3 · #4 | DS-0069 결정 · 요청자 답 Q4 | T만 (L은 보기만) | O | |
+| C1 | [Import]는 늘 활성, [Delete]는 1개 이상 선택 시 활성 | [Import] · [Delete]를 장비 통합 상태가 Not Initialized 또는 Ready일 때만 활성, 그 밖(Initializing, Running, Partial Running, Stopping, Paused, Error)에는 비활성화 | | Assay Pack Setting (TI-STN-08) #0 · #3 | DS-0069 결정 · 요청자 답 Q4 | T만 (L은 조회만) | O | 되돌림 (2026-12-24, Q10) |
+| C2 | [Save]는 Active · Inactive를 바꾸면 활성 | 패널 [Save]를 장비 통합 상태가 Not Initialized 또는 Ready일 때만 저장 가능하게 하고, 그 밖의 상태에서는 비활성화(Disabled). 다른 버튼에 더했던 조건은 되돌림 | | Assay Pack File Details (TI-STN-08-P) #4 | 요청자 답 Q10 · DS-0069 | T만 (L은 보기만) | O | 맞음 (2026-12-24, Q10) |
 | C3 | File name · File type | 공통 글자 규칙(대소문자 · 마침표) 적용 (반영 대기 TI-STN-08-R03) | File name → File Name · File type → File Type | Assay Pack Setting (TI-STN-08) #1-1 · #4 | Common UX 4장 공통 글자 규칙 | T만 | - | 맞음 (Common UX, 2026-12-24) |
 
 ## 검토 질의
@@ -202,6 +202,7 @@ started: 2026-12-24
 | Q7 | 2026-12-24 | 1단계 · 6 | 반영 대기 TI-STN-08-R03 (File Name · File Type 대소문자) | TI-STN-08 #1-1 · #1-2 · #4 | | 안대로 넣음 (2026-12-24) |
 | Q9 | 2026-12-24 | 3단계 · 예외 | Workbench 작업 페이지를 「Assay Pack」으로 바꿔 To-Be 기획 프레임을 먼저 고치고, 이어서 _asis(완료) 페이지로 바꿔 같은 내용을 반영해도 되는지 | TI-STN-08 · TI-STN-08-P | 화면 MD만 고치고 Figma는 그리지 않음 | _asis(완료) 페이지 그대로 - 먼저 이 페이지부터 (2026-12-24) |
 | Q8 | 2026-12-24 | 1단계 · 7 | 요건 목록과 흐름대로 진행할지 (2단계로 넘어갈지 함께) | - | | 이대로 진행 (2단계로) (2026-12-24) |
+| Q10 | 2026-12-24 | 3단계 · 요청자가 바꿈 (채팅) | 장비 통합 상태로 막을 버튼 범위 (Q4 답을 바꿈) | TI-STN-08 #3 · TI-STN-08-P #1 · #3 · #4 | | [Save]만 막기. [Import] · [Delete] · [Active] · [Inactive]는 상태와 관계없이 사용 (2026-12-24) |
 
 ## 이 작업의 논의 대상
 

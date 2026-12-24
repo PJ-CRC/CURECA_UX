@@ -40,7 +40,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 
 **1  목록 버튼 영역**
 - 정의
-  - [Delete] · [Import] : [TI-STN-08] 목록의 버튼과 같은 동작<span style="color:red"> · 활성화 조건 (장비 통합 상태가 Not Initialized 또는 Ready가 아닐 때 비활성화)</span>
+  - [Delete] · [Import] : [TI-STN-08] 목록의 버튼과 같은 동작
 - 동작
   - 패널이 열리면 패널 왼쪽으로 이동, 바로 사용 가능
   - 열린 파일 삭제는 패널의 [Delete](4) 사용 가능
@@ -67,7 +67,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - Active(Active · Inactive 태그)
   - Master : 최신 버전 강제 활성(Active 고정), [Active] · [Inactive] 버튼 미노출(변경 불가)
   - Pretreatment · Extraction · PCR : 최신 버전 등록 시 최신 버전 자동 활성, [Active] · [Inactive]로 변경 가능
-    - <span style="color:red">[Active] · [Inactive]는 장비 통합 상태가 Not Initialized 또는 Ready일 때 활성화, 장비 통합 상태가 Not Initialized 또는 Ready가 아닐 때(Initializing, Running, Partial Running, Stopping, Paused, Error) 비활성화</span>
   - 같은 Reagent(File Type · Product Name 동일)은 1개만 활성, 다른 버전을 Active로 바꾸면 기존 활성 버전은 Inactive로 전환
   - 변경 후 하단 [Save] 선택 시 반영
 - 파일 종류별 노출 항목
@@ -95,9 +94,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 
 **4  [Delete] 버튼, [Save] 버튼**
 - [Delete] 버튼
-  - <span style="color:red">활성화 조건</span>
-    - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready일 때 활성화</span>
-    - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready가 아닐 때(Initializing, Running, Partial Running, Stopping, Paused, Error) 비활성화</span>
   - 동작
     - 적용 중(Active) 파일 선택 시 Alert 노출 : Alert_042 (패널 유지)
     - 그 외 파일 선택 시 Confirm 노출 : Confirm_026
@@ -108,7 +104,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
   - 활성화 조건
     - Default 비활성화
     - Active · Inactive를 바꾸면 활성화
-    - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready가 아닐 때(Initializing, Running, Partial Running, Stopping, Paused, Error) 비활성화</span>
+    - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready일 때만 저장 가능</span>
+    - <span style="color:red">그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Save] 버튼 비활성화 (Disabled)</span>
   - 동작
     - Active로 바꾼 뒤 선택 시 Confirm 노출 : Confirm_029
     - Inactive로 바꾼 뒤 선택 시 Confirm 노출 : Confirm_030

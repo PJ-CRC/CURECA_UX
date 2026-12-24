@@ -10,7 +10,7 @@ date: 2026.10.22
 author: 이상헌
 client_mode: []
 user_type: [Service]
-policies: [POL-TST-008, DS-0069]
+policies: [POL-TST-008]
 basis: 2026-11-26 17:09 · history 402e669e
 basis_versions: rules @2026-11-26 14:30 · policy @2026-11-25 21:21 · glossary @2026-11-26 15:17 · screens @2026-11-26 16:15 · common_ux @2026-11-25 16:08
 source: tobe
@@ -32,7 +32,6 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
   - 파일 단위로 리스트 노출
 - 동작
   - Row의 [Details] 선택 시 목록 위에 File Details 패널 노출 : TI-STN-08-P
-  - <span style="color:red">파일 등록 · 삭제는 장비 통합 상태가 Not Initialized 또는 Ready일 때만 가능 (그 밖의 상태에서는 [Import] · [Delete] 비활성화, 조회 · 검색은 상태와 관계없이 가능)</span>
 - User Type : Service
 - 정책 참고 : POL-TST-008
 
@@ -92,15 +91,11 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
   - 활성화 조건
     - Default 비활성화
     - 1개 이상 선택 시 활성화 (선택 건수 표기 없음)
-    - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready가 아닐 때(Initializing, Running, Partial Running, Stopping, Paused, Error) 비활성화</span>
   - 동작
     - 선택 시 Confirm 노출 : Confirm_026
     - Confirm_026의 [Delete] 선택 시 선택한 파일 삭제 및 Toast 노출 : Toast_001
     - 활성(Active) 파일 포함 시 Alert 노출 : Alert_042 (삭제하지 않음)
 - [Import] 버튼
-  - <span style="color:red">활성화 조건</span>
-    - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready일 때 활성화</span>
-    - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready가 아닐 때(Initializing, Running, Partial Running, Stopping, Paused, Error) 비활성화</span>
   - 동작
     - 선택 시 Popup 노출 : TI-STN-08-01
     - Popup의 [Import] 선택 시 파일별 양식 확인
