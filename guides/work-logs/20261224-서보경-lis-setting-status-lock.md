@@ -1,5 +1,5 @@
 ---
-status: 진행 중
+status: 끝남
 requester: 서보경
 menu: LIS Setting (Setting)
 cids: [TI-STN-04-01-T, TI-STN-04-02-T]
