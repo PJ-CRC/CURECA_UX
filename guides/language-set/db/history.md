@@ -5349,3 +5349,6 @@
 | 2026-12-24 |  | ref: LID-SPT-009 | Material Setup | LI-TSS-PSI-LCR-01-04 | 재사용 추가 |  | Trolley Name | 요청 R057 (LCR 화면 01-01 ~ 02-03을 01-01 ~ 01-05로 합침, 소모품 트롤리 개선안_UX) | Claude (하승현 요청) |
 | 2026-12-24 |  | ref: LID-EVT-003 | Material Setup | LI-TSS-PSI-LCR-01-01 | 재사용 추가 |  | All | 요청 R057 (LCR 화면 01-01 ~ 02-03을 01-01 ~ 01-05로 합침, 소모품 트롤리 개선안_UX) | Claude (하승현 요청) |
 | 2026-12-24 |  | ref: LID-RUN-011 | Material Setup | LI-TSS-PSI-LCR-01-04-01 | 재사용 추가 |  | OK | 요청 R057 (LCR 화면 01-01 ~ 02-03을 01-01 ~ 01-05로 합침, 소모품 트롤리 개선안_UX), Q3 답 | Claude (하승현 요청) |
+| 2026-12-24 |  | LID-MAS-107 | Material Setup | LI-TSS-PSI-LCR-01-04 | 추가 |  | Standard Tube/Tub | 요청 R058 (R057 C2 · C3 답) - 삭제 줄을 다시 씀, 툴팁 유지 (옛 CID LI-TSS-PSI-LCR-01-03 → LI-TSS-PSI-LCR-01-04) | Claude (하승현 요청) |
+| 2026-12-24 |  | LID-MAS-505 | Material Setup | LI-TSS-PSI-LCR-01-04 / LI-TSS-PSI-LCR-01-04-01 | 번역 수정 (Korean) | 장착 가이드 | 장착 안내 | 요청 R058 (R057 C2 · C3 답) - 기존 DB 표현(Guide → 안내: LID-MAS-106 · 420 · 457, LID-STN-025) | Claude (하승현 요청) |
+| 2026-12-24 |  | LID-MAS-506 | Material Setup | LI-TSS-PSI-LCR-01-04-01 | 번역 수정 (Korean) | 기본 가이드 | 기본 안내 | 요청 R058 (R057 C2 · C3 답) - 기존 DB 표현(Guide → 안내) | Claude (하승현 요청) |
