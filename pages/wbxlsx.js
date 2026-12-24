@@ -50,12 +50,19 @@
 
   /* 그림 받기: 시트마다 s._img = [{o(그림 정보), ext, data}] */
   var IMG_CT = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', bmp: 'image/bmp', webp: 'image/webp' };
+  // 문서 폴더 기준 그림 경로만(node/sheetbook/safe.js PIC와 같은 규칙): 「..」 · % · ? · # · \ · 제어 문자가 있으면 다른 주소를 가리킬 수 있다
+  function picOk(p){ return typeof p === 'string' && p.length < 300 && !/[\\:%?#\u0000-\u001f]/.test(p) && !p.split('/').some(function(s){ return !s || s.charAt(0) === '.'; }) && /(^|\/)images\/[^\/]+_\d+\.(png|jpe?g|gif|webp)$/i.test(p); }
+  // 받은 내용이 정말 그 그림인지 앞부분으로 확인(다른 응답이 그림으로 담기지 않게)
+  function isPic(b, ext){
+    var s = String.fromCharCode.apply(null, b.subarray(0, 12));
+    return ext === 'png' ? s.slice(0, 4) === '\x89PNG' : ext === 'gif' ? s.slice(0, 3) === 'GIF' : ext === 'webp' ? s.slice(0, 4) === 'RIFF' && s.slice(8, 12) === 'WEBP' : s.slice(0, 2) === '\xff\xd8';
+  }
   function loadImgs(sheets){
     return Promise.all(sheets.map(function(s){
-      var L = (s.imgs || []).filter(function(o){ return o && o.url && /^[A-Z]+\d+$/.test(o.at || '') && +o.w && +o.h; });
+      var L = (s.imgs || []).filter(function(o){ return o && o.url && picOk(o.src) && /^[A-Z]+\d+$/.test(o.at || '') && +o.w && +o.h; });
       return Promise.all(L.map(function(o){
         var ext = (/\.([a-z0-9]+)(?:[?#].*)?$/i.exec(o.src || o.url) || [])[1]; ext = ext ? ext.toLowerCase() : 'png'; if (!IMG_CT[ext]) return null;
-        return fetch(o.url, { cache: 'no-store' }).then(function(r){ return r.ok ? r.arrayBuffer() : null; }).then(function(b){ return b ? { o: o, ext: ext === 'jpeg' ? 'jpg' : ext, data: new Uint8Array(b) } : null; }, function(){ return null; });
+        return fetch(o.url, { cache: 'no-store' }).then(function(r){ return r.ok ? r.arrayBuffer() : null; }).then(function(b){ b = b && new Uint8Array(b); return b && isPic(b, ext) ? { o: o, ext: ext === 'jpeg' ? 'jpg' : ext, data: b } : null; }, function(){ return null; });
       })).then(function(a){ s._img = a.filter(Boolean); });
     }));
   }
@@ -162,5 +169,5 @@
     return zip([{ name: '[Content_Types].xml', data: enc.encode(ct) }, { name: '_rels/.rels', data: enc.encode(root) }, { name: 'xl/workbook.xml', data: enc.encode(wb) },
       { name: 'xl/_rels/workbook.xml.rels', data: enc.encode(rels) }, { name: 'xl/styles.xml', data: enc.encode(styles) }].concat(files));
   }
-  window.WBXLSX = { build: build };
+  window.WBXLSX = { build: build, picOk: picOk };
 })();

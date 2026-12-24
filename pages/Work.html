@@ -11,7 +11,7 @@
 <script src="common.js"></script>
 <script src="wbsched.js"></script>
 <script src="mdview.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" integrity="sha512-xeUh+KxNyTufZOje++oQHstlMQ8/rpyzPuM+gjMFYK3z5ILJGE7l2NvYL+XfliKURMpBIKKp1XoPN/qswlSMFA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>window.WB && WB.guardMarked && WB.guardMarked();</script>
 <style>
 /* 색은 appnav.css 공통(A 잉크, 2026-11-18). 이 화면 이름만 공통 토큰에 잇는다(검토 --rev = 그래프 보라 --s2) */
@@ -620,7 +620,7 @@ dialog::backdrop{background:var(--scrim)}
   function loadConf(){
     return api('/api/sheet').then(function(j){ conf = j; }).catch(function(e){ conf = { configured: false, error: e.message }; });
   }
-  function loadSheet(q){ return api('/api/sheet/data?' + q).then(function(j){ if (j.cached) { var d = j.data || {}; d.cached = true; d.error = j.error; return d; } return j; }); }
+  function loadSheet(q){ return api('/api/sheet/data?' + q).then(function(j){ if (j.cached) { var d = j.data || {}; d.cached = true; d.error = j.error; return WB.sheetSafe(d); } return WB.sheetSafe(j); }); }
   // 시트는 읽는 데 수십 초 걸린다: 서버가 마지막으로 받은 사본(cache=1)을 먼저 그리고, 뒤에서 새로 받아 바꾼다
   //  (sheetFresh: 이번 페이지에서 시트를 새로 받았는지 - 받는 중에는 「새로 받는 중」 표시)
   var sheetFresh = { wbs: false, mins: false };
@@ -628,7 +628,7 @@ dialog::backdrop{background:var(--scrim)}
   var sheetSeq = { wbs: 0, mins: 0 };
   function cacheFirst(q, set0, key, after){
     var got = false, my = ++sheetSeq[key], set = function(d){ if (my === sheetSeq[key]) set0(d); };
-    var first = api('/api/sheet/data?cache=1&' + q).then(function(j){ if (j && j.cache && j.data && !got) { var d = j.data; d.cachedAt = j.cachedAt; set(d); after(); } }).catch(function(){});
+    var first = api('/api/sheet/data?cache=1&' + q).then(function(j){ if (j && j.cache && j.data && !got) { var d = WB.sheetSafe(j.data); d.cachedAt = j.cachedAt; set(d); after(); } }).catch(function(){});
     return first.then(function(){
       return loadSheet(q).then(function(d){ got = true; set(d); sheetFresh[key] = true; }).catch(function(e){ if (!(key === 'wbs' ? wbs : mins) || !(key === 'wbs' ? wbs : mins).values) set({ error: e.message, values: null }); });
     });
@@ -742,7 +742,7 @@ dialog::backdrop{background:var(--scrim)}
       pickSel('sv', '버전', pv, fver) + pickSel('sp', 'Part', pp, fpart) +
       '<select id="sc" aria-label="상태 필터"><option value="">상태 전체</option><option value="prog">진행 중</option><option value="review">리뷰 중(예정)</option><option value="done">완료</option><option value="etc">그 밖(시작 전 등)</option></select>' +
       ((wbs.hr || []).length || (wbs.hc || []).length ? '<label class="hint" style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" id="sg"' + (showG ? ' checked' : '') + '>숨긴 행 · 열 보기</label>' : '') +
-      '<span class="sp"></span><span class="hint">' + esc(wbs.name || '') + ' · ' + (edit ? '칸을 누르면 고칠 수 있습니다(드롭다운 칸은 목록에서 고름 · 글 칸은 Enter 저장 · Esc 취소, 수식 칸 제외)' : wbs.azure ? '작업 항목 ' + (wbs.count || 0) + '개 · 읽기 전용(고치기는 [원본 열기]에서 DevOps로)' : '읽기 전용') +
+      '<span class="sp"></span><span class="hint">' + esc(wbs.name || '') + ' · ' + (edit ? '칸을 누르면 고칠 수 있습니다(드롭다운 칸은 목록에서 고름 · 글 칸은 Enter 저장 · Esc 취소, 수식 칸 제외)' : wbs.azure ? '작업 항목 ' + (+wbs.count || 0) + '개 · 읽기 전용(고치기는 [원본 열기]에서 DevOps로)' : '읽기 전용') +
         (wbs.shared ? ' · <b>팀 공유 사본</b>(' + esc(wbs.shared.by || wbs.shared.pc || '') + ' · ' + esc(new Date(wbs.shared.at).toLocaleString()) + ' 기준, 토큰이 있는 팀원 PC가 30분마다 새로 받습니다)' : wbs.at ? ' · ' + esc(new Date(wbs.at).toLocaleTimeString()) + ' 기준' : '') + (loading.wbs && !sheetFresh.wbs ? ' · <b class="refreshing">' + (isAzure() ? 'DevOps' : '시트') + '에서 새로 받는 중…</b>' : '') + '</span></div>';
     // 열: 시트에서 숨긴 열은 빼고(「숨긴 행 · 열 보기」면 보임), 머리말 아래로 값도 색도 없는 열은 뺀다
     var cols = [];
