@@ -296,3 +296,5 @@
 {"at":"2026-12-24T08:15:46.645Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"spec","label":"MB Tube Storage L-IOSLI-TSS-DXI-#반영 대기 #기준 기록 전","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-24T08:15:52.928Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"backlog","from":"Common_UX_Guide","fromTab":"spec","via":"back"}
 {"at":"2026-12-24T08:15:58.819Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"Setting(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T08:16:04.736Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"Material Setup(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T08:16:06.694Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"Setting(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
