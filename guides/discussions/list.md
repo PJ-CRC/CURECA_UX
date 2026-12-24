@@ -8,7 +8,7 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DS-0071](DS-0071.md) | T-IOS 설정 저장(적용)은 L-IOS에 가능 여부를 먼저 조회하고, L-IOS는 불가 사유를 3가지로 나눠 응답함 | 내부 | POL-TST-001, POL-TST-006 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 결정 |
+| [DS-0069](DS-0069.md) | T-IOS Protocol · Policy · LIS · Tube · Assay Setting은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 바꿀 수 있고, 그 밖에는 UI 입력 컨트롤을 비활성화함 | 내부 | POL-TST-001, POL-TST-006, POL-TST-009, POL-SYS-001 | TI-STN-01, TI-STN-03-01, TI-STN-03-02, TI-SVS-01, TI-STN-04-01-T | 2026-12-24 | 결정 |
 | [DS-0072](DS-0072.md) | 소모품 Trolley 목록(LCR-01-01)에 [Reset]을 둠 — Ready · Preparing만 Reset, Completed · In use는 Undocking 뒤, 상태 없으면 버튼 없음 | 내부 | POL-MAT-007 | LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 결정 |
 | [DS-0073](DS-0073.md) | 소모품 Trolley를 도킹하면 Ready → In use가 되고 Completed 전까지 In use를 유지하며, In use에서는 Undocking할 수 없음 | 고객 | POL-LOD-001, POL-MAT-007 | LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 결정 |
 | [DS-0074](DS-0074.md) | In use 소모품 Trolley에 필요 수량이 추가되면(부족 예상 · 부족 Event 알림이 뜬 때) Warning · Error 아이콘을 보여 줌 | 고객 | POL-MAT-007, POL-INV-003 | LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 결정 |
@@ -31,9 +31,7 @@
 
 ## 4. 결정 · 작업 중
 
-| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
-| --- | --- | --- | --- | --- | --- | --- |
-| [DS-0069](DS-0069.md) | T-IOS Protocol · Policy · LIS · Tube · Assay Setting은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 바꿀 수 있고, 그 밖에는 UI 입력 컨트롤을 비활성화함 | 내부 | POL-TST-001, POL-TST-006, POL-TST-009, POL-SYS-001 | TI-STN-01, TI-STN-03-01, TI-STN-03-02, TI-SVS-01, TI-STN-04-01-T | 2026-12-24 | 결정 |
+없음
 
 ## 5. 보류
 
@@ -56,6 +54,7 @@
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0077](DS-0077.md) | Run 준비의 Protocol 선택 단계(Check Test Protocol)와 Policy Setting의 Allow Protocol Changes Before Test 항목을 없앰 | 고객 | POL-TST-001, POL-SMP-007 | TI-STN-01, LI-RUN-02-01 | 2026-12-24 | 종료 |
+| [DS-0071](DS-0071.md) | T-IOS 설정 저장(적용)은 L-IOS에 가능 여부를 먼저 조회하고, L-IOS는 불가 사유를 3가지로 나눠 응답함 | 내부 | POL-TST-001, POL-TST-006 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 종료 |
 | [DS-0066](DS-0066.md) | Extraction Protocol Setting (View) Plate 7 이름이 EB인지 — Plate 7도 N/A로 결정 (M9600 Plate 배치) | 내부 | POL-TST-007 | TI-STN-03-02-02-V | 2026-12-14 | 종료 |
 | [DS-0065](DS-0065.md) | M9600 쓰지 않는 Plate 5 · 7 이름을 Not Used에서 N/A로 표시함 | 내부 | POL-TST-007 | TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-02-02, TI-SPT-01-03, LI-SPT-01-03 | 2026-12-14 | 종료 |
 | [DS-0064](DS-0064.md) | POL-SMP-002 cids에 Test TAT 화면(TI-STA-03-01 · TI-STA-03-02)을 더함 | 내부 | POL-SMP-002, POL-STA-004 | TI-STA-03-01, TI-STA-03-02 | 2026-12-11 | 종료 |
