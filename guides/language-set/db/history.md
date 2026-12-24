@@ -5359,3 +5359,4 @@
 | 2026-12-24 |  | LID-MAS-105 | Material Setup | LI-TSS-PSI-LCR-01-04-01 | 변경 | Repeat steps 1–3 until your required quantity is loaded, then click [Done]. | Repeat steps 1–3 until your required quantity is loaded, then click [Next]. | LCR-01-04 Done 버튼을 Next로 바꿈 (Figma SH Room Section 4) | Claude (서보경 요청) |
 | 2026-12-24 |  | ref: LID-EVT-025 | Material Setup | LI-TSS-PSI-PKI-03 / LI-TSS-PSI-LCR-01-05 | 변경 (CID 뺌) | LI-TSS-PSI-LCR-01-04 |  | LCR-01-04 Done 버튼을 Next로 바꿈 (Figma SH Room Section 4) | Claude (서보경 요청) |
 | 2026-12-24 |  | ref: LID-RUN-025 | Material Setup | LI-TSS-PSI-LCR-01-04 | 재사용 추가 |  | Next | LCR-01-04 Done 버튼을 Next로 바꿈 (Figma SH Room Section 4) | Claude (서보경 요청) |
+| 2026-12-24 |  | ref: LID-STN-022 | Material Setup | LI-TSS-PSI-LCR-01-04 | 재사용 추가 |  | Save | LCR-01-04 Save 버튼 추가 (Figma SH Room Section 4) | Claude (서보경 요청) |
