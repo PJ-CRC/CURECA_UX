@@ -23,7 +23,7 @@
 
 ## 3. 요약 (2026-10-30)
 
-- **모든 User Type:** Event History (Status Control, Note Writing 포함), Quick Start, Test Management, Sample Tracking, Instrument Door Control, Inventory, Information > Program, Information > Run Report (T-IOS만, 2026-11-02 SM7; 2026-12-09 메뉴 이름 DS-0049)
+- **모든 User Type:** Event History (Status Control, Note Writing 포함), Quick Start, Test Management, Sample Tracking, Instrument Door Control, Inventory, Information > Program, Information > Run Report (T-IOS만, 2026-11-02 SM7; 2026-12-09 메뉴 이름 DS-0049; 2026-12-24 Run의 Check Test Protocol 단계 없앰 DS-0077)
 - **Service와 Admin (User 제외):** Setting > Policy Setting, Protocol Setting, System Setting, Account Setting, SMTP Setting
 - **Service만:** Setting > Tube Setting, Assay Pack Setting, Policy Setting의 NC/PC Dispensing Order·Sample Dispensing Options 영역, Instrument의 Error Rate 표시, [Exit]
 - **System Setting:** Session Timeout 등 하위 설정을 따로 나누지 않고 System Setting 전체(All)로 봅니다.
