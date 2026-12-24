@@ -296,3 +296,4 @@
 {"at":"2026-12-24T10:05:55.262Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my1btz0wm80z","t":"click","page":"Usage_Stats","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-24T10:05:55.311Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my1btz0wm80z","t":"view","page":"Figma_Workbench","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
 {"at":"2026-12-24T10:05:57.642Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my1btz0wm80z","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - 임상의 (기획작업)⭐️ 통합 SB&DE-Ver#.","key":"393XDP8GBCINDUZfpEGRcW","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T10:05:57.686Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my1btz0wm80z","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
