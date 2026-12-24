@@ -1,7 +1,7 @@
 ---
 id: POL-SMP-008
 title: STAT 검사
-summary: STAT Sample은 LIS에서 STAT 값이 체크되어 온 Sample이며, 검사 중인 Trolley가 있을 때 STAT Storage에 Sample을 넣으면 진행 중인 Rack까지만 처리하고 STAT Storage의 Rack을 먼저 처리함
+summary: STAT Sample은 LIS에서 STAT 값이 체크되어 온 Sample이며, 검사 중인 Trolley가 있을 때 STAT Storage에 Sample을 넣고 Run하면 지금 투입된 Consumable Trolley에 배정된 DWP까지 마치고 STAT Storage의 Sample을 처리한 뒤 남은 Consumable Trolley를 이어서 처리함
 domain: SMP
 menus: [Material Setup, Test Management, Run, Information]
 cids: [LI-TSS-DXI-01, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, LI-RUN-01, TI-INF-03-02]
@@ -25,7 +25,10 @@ replaced_by:
 
 1. 검사가 진행 중인 Trolley가 있을 때 STAT Storage에 Sample을 넣으면:
    - STAT Storage에 넣은 Sample이 없으면: 진행 중인 Trolley의 Sample을 모두 처리한 뒤 이어서 진행함
-   - STAT Storage에 넣은 Sample이 1개라도 있으면: Sample Pre-treatment가 Inbound Trolley에서 가져와 처리하던 Socket까지만 처리하고, 그다음 STAT Storage에 넣은 Sample을 처리함. Sample Pre-treatment는 Socket을 하나씩 가져와 다 처리하면 다음 Socket을 가져옴 (MT-20260828-01, 2026-11-06 사용자 설명).
+   - STAT Storage에 넣은 Sample이 1개라도 있으면: 지금 투입된 Consumable Trolley에 배정된 DWP까지 마치고, 그다음 STAT Storage에 넣은 Sample(STAT용 Consumable Trolley, POL-LOD-003 규칙 2)을 처리한 뒤 남은 Consumable Trolley를 이어서 처리함 (DS-0068). 처리 순서:
+     - Sample Trolley와 STAT Storage Sample을 함께 넣고 [Run Start]: STAT → 1 → 2 …
+     - Run 중간에 STAT Storage에 넣고 [Run]: 지금 돌고 있는 Consumable Trolley까지 마친 뒤 STAT, 그다음 남은 순번. 예) Sample Trolley A의 Consumable Trolley 4대 중 2번 작업 중 → 1 → 2 → STAT → 3 → 4
+     - A 검사 중 STAT Storage에 넣고 이어서 새 Sample Trolley B도 [Run Start]: A의 지금 Consumable Trolley → STAT → A의 남은 순번 → B
 2. 이때 STAT Storage에 넣은 Sample은 별도 Batch로 잡힘 (POL-SMP-004 규칙 3).
 3. Test Order와 Run 준비 화면은 Total Sample과 함께 STAT Sample 수를 따로 보여 줌.
 4. Inbound Trolley에서 온 Sample과 STAT Storage에서 온 Sample은 같은 96-DWP에 분주하지 않음. Inbound Trolley Sample의 96-DWP가 다 차지 않았어도 STAT Storage에 넣은 Sample은 다른 96-DWP에 분주해 나눠 검사함 (MT-20260828-01, 2026-11-06 사용자 설명).
@@ -44,6 +47,7 @@ replaced_by:
 - 정책서_2026.08.28 "STAT을 통한 검사"
 - STAT = 응급 Sample: 팀원 쪽 사용자 확인 2026-10-15 (`policy/policy-backlog.md` 추가할 것 15)
 - STAT Sample = LIS에서 STAT 값으로 받은 Sample, STAT Storage에는 일반 Sample도 넣음: DS-0047 결정 (2026-12-08, 서보경)
+- STAT은 지금 투입된 Consumable Trolley까지 마친 다음 순번, 처리 순서 3가지: DS-0068 결정 (2026-12-24, 서보경. 12-23 「맨 마지막 순번」을 바꿈)
 - STAT Storage의 투입·도킹 규칙은 LOD 정책에서 다룸 (Material Setup 2차 포함 때)
 
 ## 변경 이력
