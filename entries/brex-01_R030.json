@@ -2,8 +2,8 @@
   "id": "brex-01_R030",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-24T17:57:06+09:00",
+  "status": "보류",
+  "at": "2026-12-24T17:58:06+09:00",
   "createdAt": "2026-12-24T17:28:19+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,13 +18,78 @@
   "type": "화면설계 작업 · 1단계 시작",
   "layout": "",
   "text": "화면설계서 작업대기 · Setting · TI-STN-04-01-T 외 1화면의 반영 대기 2항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n\nTI-STN-04-01-T Interface Configuration\n- TI-STN-04-01-T-R05 [논의 결정] 변경 전: 2 Transport Protocol · 3 Order Reception Mode · 4 T-IOS Network · 6 LIS Network 입력 컨트롤과 5 [Save] (장비 통합 상태 조건 없음) → 변경 후: 디스크립션에 넣음: 2 · 3 · 4 · 6 입력 컨트롤과 5 [Save] 활성화 조건에 두 줄씩 「장비 통합 상태가 Not Initialized 또는 Ready일 때만 설정 변경 · 저장 가능」 · 「그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 그 입력 컨트롤 · [Save] 버튼 비활성화 (Disabled)」 (4 Port의 Push Mode 조건 · 5의 수정 내역 조건은 그대로 두고 더함) (근거: DS-0069, POL-SYS-001, 기준 TI-STN-08-P 6)\n\nTI-STN-04-02-T Code Mapping\n- TI-STN-04-02-T-R04 [논의 결정] 변경 전: 4 [Edit] · 5 [Save] (장비 통합 상태 조건 없음) → 변경 후: 디스크립션에 넣음: 4 [Edit] · 5 [Save] 활성화 조건에 두 줄씩 「장비 통합 상태가 Not Initialized 또는 Ready일 때만 수정 · 저장 가능」 · 「그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Edit] · [Save] 버튼 비활성화 (Disabled)」 (5의 수정 내역 조건은 그대로 두고 더함) (근거: DS-0069, POL-SYS-002, 기준 TI-STN-08-P 6)",
-  "note": "3단계 끝냄(두 화면 디스크립션에 장비 통합 상태 조건 넣음), 4단계 절차 1 진행 중\n\n작업 기준: basis 2026-12-24 17:30 · 작업규칙 CURECA 작업규칙 (rules) · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "note": "케이스 1 · 1 ~ 4단계 · 작업 기록 20261224-서보경-lis-setting-status-lock — 두 화면 디스크립션에 장비 통합 상태 조건을 넣었고(빨간 글씨), UX 확정 여부를 기다립니다.\n\n**한 일**\n- 2단계: 정책서에 이미 결정이 들어 있음(Interface Configuration은 POL-SYS-001 규칙 9, Code Mapping은 POL-SYS-002 규칙 7). 정책 수정 · 영향 화면 · 물을 것 없음\n- Interface Configuration (TI-STN-04-01-T): #2 Transport Protocol · #3 Order Reception Mode · #4 T-IOS Network · #6 LIS Network에 활성화 조건 두 줄 「장비 통합 상태가 Not Initialized 또는 Ready일 때만 설정 변경 · 저장 가능」 · 「그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 입력 컨트롤 비활성화 (Disabled)」, #5 [Save]에 같은 두 줄(「… [Save] 버튼 비활성화 (Disabled)」)과 정책 참고 POL-SYS-001\n- Code Mapping (TI-STN-04-02-T): #4 [Edit] · #5 [Save]에 「장비 통합 상태가 Not Initialized 또는 Ready일 때만 수정 · 저장 가능」 · 「그 밖의 상태(…)에서는 [Edit] / [Save] 버튼 비활성화 (Disabled)」\n- 기존 조건(Port의 Push Mode 조건, [Save]의 수정 내역 조건)은 그대로 두었음. 패널 Date 2026.12.24, Ver은 그대로\n- 되돌릴 수 있게 `TI-STN-04-01-T-복제본` · `TI-STN-04-02-T-복제본`을 각 섹션 맨 아래에 둠(4단계 끝나면 지움). 기획 진행 표시는 「검토 중 (2026.12.24)」\n\n[반영한 항목] (3단계에서 확인됨, 고를 것 없음)\n| 번호 | 화면 | 기존 | 바꿔 그린 것 |\n| --- | --- | --- | --- |\n| C1 | Interface Configuration #2 ~ #6 | 장비 통합 상태 조건 없음 | 입력 컨트롤 · [Save]에 Not Initialized · Ready일 때만 변경 · 저장 조건 |\n| C2 | Code Mapping #4 · #5 | 장비 통합 상태 조건 없음 | [Edit] · [Save]에 같은 조건 |\n| C3 | Interface Configuration 화면 MD 표기 글자 표 | 출처에 없는 Case 1-3 | Case 1-1 · 1-2 (문서만) |\n\n규칙 점검: 1 · 2 · 3단계 마침 점검 지킴, 4단계 절차 1 지킴(미해결 없음, 3단계 뒤 고친 화면 없어 기계 검사 다시 안 함). 화면 나눠 그리기 해당 없음(2화면). 다르게 한 것 — 3단계 시작 때 기획 진행 표시를 「작업 중」으로 바꾸지 않고 4단계에서 바로 「검토 중」으로 바꿈\n작업 기준: basis 2026-12-24 17:30 · 작업규칙 CURECA 작업규칙 (rules) · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens\n\n**[답해 주실 것]**\nQ2 사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 할까요?\n  - UX 확정 (고객 검토 없이, 내부 검토 반영)\n      고르면: Ver을 넣고 업데이트 메모를 만든 뒤 언어셋 정리(바뀐 화면 글자 없음)까지 이어 갑니다.\n  - 아직 (고객 검토 기다림)\n      고르면: 지금 상태로 두고 검토 질의나 확정 알림을 기다립니다.\n  질문 대기 · 변경 확인에 남은 항목이 없습니다. 바뀐 것은 두 화면 디스크립션의 활성화 조건뿐입니다.\n  근거: TI-STN-04-01-T · TI-STN-04-02-T · C1 ~ C3\nQ3 이 변경을 UI팀에 넘길 필요가 있나요? (UX 확정이면 답해 주세요)\n  - 넘기지 않음 (디스크립션만 바뀜) (추천, 화면 배치 · 요소 · 화면에 보이는 글자는 그대로이고 활성화 조건 설명만 더함)\n      고르면: UI팀에 넘길 목록을 만들지 않고 UI 확정은 해당 없음으로 둡니다.\n  - 넘김 (Disabled 모양을 UI팀이 그림)\n      고르면: 바뀐 조건을 UI팀에 넘길 양식으로 정리합니다.\n  디자인 화면은 읽지 않아, 디자인에서 비활성 상태를 따로 그렸는지는 보지 못했습니다.\n  근거: 요건 1 · TI-STN-04-01-T #2 ~ #6 · TI-STN-04-02-T #4 · #5\nQ4 이번 작업의 Ver을 알려 주세요 (두 화면에 같은 Ver, UX 확정이면 답해 주세요)\n  - 지금 Ver 그대로 (Interface Configuration 2.1.01 · Code Mapping 2.1.12)\n      고르면: Ver을 바꾸지 않고 업데이트 메모 제목도 각 화면의 지금 Ver로 씁니다.\n  - 새 Ver 직접 적음 (예: 2.1.19)\n      고르면: 적어 주신 Ver을 두 화면 화면 정보와 업데이트 메모 제목에 씁니다.\n  작업규칙상 Ver은 요청자가 정하고 UX 확정 때 넣습니다.\n  근거: reference-rules/description.md 7절 「화면 정보에 적는 값」",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "free": true,
+    "items": [
+      {
+        "no": "Q2",
+        "q": "사용자 확인 목록과 질의가 모두 풀렸습니다. 최종으로 UX 확정을 할까요?",
+        "options": [
+          {
+            "t": "UX 확정 (고객 검토 없이, 내부 검토 반영)",
+            "rec": false,
+            "why": "",
+            "then": "Ver을 넣고 업데이트 메모를 만든 뒤 언어셋 정리(바뀐 화면 글자 없음)까지 이어 갑니다."
+          },
+          {
+            "t": "아직 (고객 검토 기다림)",
+            "rec": false,
+            "why": "",
+            "then": "지금 상태로 두고 검토 질의나 확정 알림을 기다립니다."
+          }
+        ],
+        "note": "질문 대기 · 변경 확인에 남은 항목이 없습니다. 바뀐 것은 두 화면 디스크립션의 활성화 조건뿐입니다.",
+        "basis": "TI-STN-04-01-T · TI-STN-04-02-T · C1 ~ C3"
+      },
+      {
+        "no": "Q3",
+        "q": "이 변경을 UI팀에 넘길 필요가 있나요? (UX 확정이면 답해 주세요)",
+        "options": [
+          {
+            "t": "넘기지 않음 (디스크립션만 바뀜)",
+            "rec": true,
+            "why": "화면 배치 · 요소 · 화면에 보이는 글자는 그대로이고 활성화 조건 설명만 더함",
+            "then": "UI팀에 넘길 목록을 만들지 않고 UI 확정은 해당 없음으로 둡니다."
+          },
+          {
+            "t": "넘김 (Disabled 모양을 UI팀이 그림)",
+            "rec": false,
+            "why": "",
+            "then": "바뀐 조건을 UI팀에 넘길 양식으로 정리합니다."
+          }
+        ],
+        "note": "디자인 화면은 읽지 않아, 디자인에서 비활성 상태를 따로 그렸는지는 보지 못했습니다.",
+        "basis": "요건 1 · TI-STN-04-01-T #2 ~ #6 · TI-STN-04-02-T #4 · #5"
+      },
+      {
+        "no": "Q4",
+        "q": "이번 작업의 Ver을 알려 주세요 (두 화면에 같은 Ver, UX 확정이면 답해 주세요)",
+        "options": [
+          {
+            "t": "지금 Ver 그대로 (Interface Configuration 2.1.01 · Code Mapping 2.1.12)",
+            "rec": false,
+            "why": "",
+            "then": "Ver을 바꾸지 않고 업데이트 메모 제목도 각 화면의 지금 Ver로 씁니다."
+          },
+          {
+            "t": "새 Ver 직접 적음 (예: 2.1.19)",
+            "rec": false,
+            "why": "",
+            "then": "적어 주신 Ver을 두 화면 화면 정보와 업데이트 메모 제목에 씁니다."
+          }
+        ],
+        "note": "작업규칙상 Ver은 요청자가 정하고 UX 확정 때 넣습니다.",
+        "basis": "reference-rules/description.md 7절 「화면 정보에 적는 값」"
+      }
+    ],
+    "q": "Q2 ~ Q4에 답해 주세요"
+  },
   "replies": [
     {
       "at": "2026-12-24T17:52:39+09:00",
