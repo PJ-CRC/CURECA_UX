@@ -140,3 +140,5 @@
 {"at":"2026-12-24T05:57:49.427Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Figma_Workbench","tab":"","label":"자세히Claude 원래 답변","key":"","el":"summary","area":"main","to":""}
 {"at":"2026-12-24T06:02:56.367Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Figma_Workbench","tab":"","label":"고른 답 한 번에 보내기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:03:27.815Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Figma_Workbench","tab":"","label":"지금 시작","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-24T06:07:56.779Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Figma_Workbench","tab":"","label":"멈추기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:07:57.904Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Figma_Workbench","tab":"","label":"멈추기","key":"","el":"button","area":"dialog","to":""}
