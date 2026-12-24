@@ -3,7 +3,7 @@ status: 진행 중            # 진행 중 | 끝남 | 멈춤
 requester: 최고관리자
 menu: Assay Pack Setting (Setting)
 cids: [TI-STN-08, TI-STN-08-P]
-policies: []
+policies: [POL-TST-008]
 cid_system:
 figma: UX AI 작업방 「Assay Pack」 페이지(To-Be 기획 프레임)와 「Assay Pack  Setting_asis(완료)」 페이지 둘 다 (요청자 답 Q1, 2026-12-24)
 test: false
@@ -24,12 +24,12 @@ started: 2026-12-24
 | 단계 | 끝낸 날 | 마침 점검 | 남긴 것 |
 | --- | --- | --- | --- |
 | 1. 시작 · 요건 정의 | 2026-12-24 | 요청자 확인 (2026-12-24) | 겹치는 다른 작업: 없음 |
-| 2. 근거 · 분석 | | | |
+| 2. 근거 · 분석 | 2026-12-24 | 물을 것 없음 (2026-12-24) | 정책 수정 범위 1은 이미 결정된 DS-0069를 반영하는 것이라 질문 1을 묻지 않음 |
 | 3. 화면 설계 | | | |
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 2단계 · 근거 · 분석 시작 (`flow/2-evidence.md` 처음부터)
+이어서 작업할 곳: 3단계 · 화면 설계 시작 (`flow/3-design.md` · `flow/3-design-case1.md` 처음부터)
 
 ## 요청
 
@@ -102,7 +102,7 @@ started: 2026-12-24
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 요청 글의 정책(설정 기능 다섯 곳 저장 제한)이 정책서 어디에 있는지 찾음. Policy · Protocol은 POL-TST-001 · POL-TST-006 규칙 3에 있고, Assay Pack(POL-TST-008) · LIS · Tube에는 있는지 확인 | TI-STN-08 #3 · TI-STN-08-P #4 | 2단계 | |
+| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 요청 글의 정책(설정 기능 다섯 곳 저장 제한)이 정책서 어디에 있는지 찾음. Policy · Protocol은 POL-TST-001 · POL-TST-006 규칙 3에 있고, Assay Pack(POL-TST-008) · LIS · Tube에는 있는지 확인 | TI-STN-08 #3 · TI-STN-08-P #4 | 2단계 | 근거로 풀림 (DS-0069 결정, POL-TST-008엔 없어 정책 수정 범위 1) |
 | 2 | 5. 대상 화면에서 찾은 고칠 점: 화면 MD 머리말 `figma`가 지금 없는 노드를 가리킴 (TI-STN-08 `3667-11461` → 작업방 「Assay Pack」 페이지 `3851-73200`, TI-STN-08-01 `3667-11463` → `3851-73857`, LI-STN-08 `3667-11468` → `3851-73964`) | TI-STN-08 · TI-STN-08-01 · LI-STN-08 머리말 | 3단계 | |
 
 ## 대상 화면의 반영 대기 항목
@@ -113,6 +113,43 @@ started: 2026-12-24
 | 1 Common UX 공통 글자 · 개수 표기 (Common UX 4장 · COMM-5-g) | Assay Pack Setting (TI-STN-08) | TI-STN-08-R03 | 검색 레이블 · 컬럼명 「File name」 · 「File type」, 기간 Placeholder 「Select Date Range」 | 「File Name」 · 「File Type」 · 「Select date range」 (Language ID 그대로). 화면 MD 「화면 표기 글자」 표와 디스크립션 글자도 같이 | 반영 |
 
 ## 근거
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 · 2 | 논의 대상 | DS-0069 (결정 2026-12-24, 회의록 m20261224-019de6) | 제목 · 결정이 이 요청과 같음 (Assay Setting 포함) | O | Assay Pack Setting (TI-STN-08) #0 · #3, Assay Pack File Details (TI-STN-08-P) #4 | 결정: 「Protocol Setting, Policy Setting, LIS Setting, Tube Setting, Assay Setting은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 설정 변경을 허용하고, 그 밖의 상태에서는 UI 입력 컨트롤(토글 · 버튼 등)을 비활성화해 변경을 막는다. 그 밖의 Setting 메뉴는 장비 통합 상태와 관계없이 설정 변경을 허용한다.」 |
+| 1 · 2 | 정책 | POL-TST-008 Assay Pack 관리 | ① 정책 cids · ② 화면 머리말 (TI-STN-08 · TI-STN-08-P) | O | TI-STN-08 #3 [Import] · [Delete], TI-STN-08-P #3 Active · #4 [Delete] · [Save] | 규칙 2 등록([Import]) · 규칙 6 Active · Inactive를 [Save]로 저장 · 규칙 7 삭제. 장비 통합 상태 조건은 없음 → 정책 수정 범위 1 |
+| 1 · 2 | 정책 | POL-TST-010 검사 항목과 조합 검사 | ① 정책 cids (TI-STN-08-P) | - | | (검사 항목 값 규칙이라 이 요건에 쓰이지 않음) |
+| 1 · 2 | 정책 | POL-TST-001 · POL-TST-006 규칙 3 | DS-0069가 가리킴 (같은 조건의 다른 설정 메뉴) | O | TI-STN-08 · TI-STN-08-P 디스크립션 문장 모양 | POL-TST-006 규칙 3: 「장비 통합 상태가 Not Initialized 또는 Ready일 때만 … 할 수 있음. Running, Partial Running, Stopping, Paused, Error, Initializing일 때는 바꿀 수 없음」 (Protocol 화면 디스크립션 「Not Initialized 또는 Ready일 때 활성화 / Running, Partial Running, Stopping, Paused, Error, Initializing일 때 비활성화」와 같은 모양으로 씀) |
+| 1 · 2 | 기준데이터 | `policy/equipment-states.md` 1 · 7절, POL-EQP-001 · 002 | 장비 통합 상태값 | O | 활성화 조건 문장 | 장비 통합 상태: Not Initialized / Initializing / Ready / Running / Partial Running / Stopping / Paused / Error |
+| 1 · 2 | 권한 | `policy/permission-matrix.csv` · `client-mode-matrix.csv` Assay Pack Setting | 강도 4 | - | | (Service만 · Main Mode 조회, 이번 요건과 상관없음. 바뀌는 것 없음) |
+| 1 · 2 | Alert 카탈로그 | Alert_039 ~ 042 · Confirm_026 · 028 · 029 · 030 · 035 | 강도 4 | - | | (비활성화로 막으므로 새 Alert 없음. DS-0069가 Alert을 정하지 않음) |
+| 1 · 2 | 공통 정책 | POL-COM-001 ~ 007 | 강도 4 (공통 정책 전부) | - | | (장비 구성 · 해상도 · 언어 · 파일 형식 등, 이 요건에 걸리는 규칙 없음) |
+| 1 · 2 | 논의 대상 | DS-0070 (논의 중) · DS-0071 (결정) | 같은 회의의 설정 저장 이슈 | - | | (대상 cids가 Policy · Protocol Setting뿐이라 Assay Pack에 쓰지 않음) |
+
+**관련 자료 없는 영역 · 요소**
+
+없음
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 요건 1 · 2 · TI-STN-08 #3 [Import] · [Delete] | 정책에 없음 (결정은 있음) | DS-0069 결정, POL-TST-008에 상태 조건 없음 | 정책 수정 범위 1 (DS-0069). 3단계: 활성화 조건에 상태 조건 더함, 정책 참고 POL-TST-008 |
+| 요건 1 · 2 · TI-STN-08-P #3 [Active] · [Inactive], #4 [Save] · [Delete] | 정책에 없음 (결정은 있음) | DS-0069 결정 | 정책 수정 범위 1 (DS-0069). 3단계: 활성화 조건에 상태 조건 더함 |
+
+**정책 수정 범위**
+
+| # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 더함 | POL-TST-008 규칙 8 | (없음) | 8. 등록([Import]) · 삭제([Delete]) · Active · Inactive 변경과 [Save]는 장비 통합 상태가 Not Initialized 또는 Ready일 때만 할 수 있음. 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 이 버튼들을 비활성화함 (DS-0069) | DS-0069 (결정 2026-12-24) |
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| 없음 (요청 글의 「장비 통합 상태」 · 상태값 이름은 POL-EQP-001 · `equipment-states.md`와 같음) | | 요청 글 | | 2단계 |
 
 ## 설계
 
@@ -147,6 +184,7 @@ started: 2026-12-24
 
 | 논의 대상 | 상태 (논의 중 / 결정) | 내용 한 줄 | 5단계 반영 |
 | --- | --- | --- | --- |
+| DS-0069 | 결정 | 설정 메뉴 다섯 곳은 장비 통합 상태가 Not Initialized · Ready일 때만 변경, 그 밖에는 컨트롤 비활성화 (이 작업은 Assay Pack Setting · POL-TST-008 규칙 8, LIS · Tube는 영향 화면) | |
 
 ## 이 작업이 남긴 것
 
