@@ -26,7 +26,7 @@ replaced_by:
 
 1. Protocol 추가(복사)·변경·수정·삭제는 T-IOS에서만 함. L-IOS는 조회만 함.
 2. SG protocol과 그 하위 항목은 수정·삭제할 수 없음.
-3. 장비 통합 상태가 Not Initialized 또는 Ready일 때만 Protocol을 추가·변경·수정·삭제할 수 있음. Running, Partial Running, Stopping, Paused, Error, Initializing일 때는 바꿀 수 없음 (POL-TST-001과 같은 조건).
+3. 장비 통합 상태가 Not Initialized 또는 Ready일 때만 Protocol을 추가·변경·수정·삭제할 수 있음. Running, Partial Running, Stopping, Paused, Error, Initializing일 때는 바꿀 수 없음 (POL-TST-001과 같은 조건). 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Edit] · [Copy] · [Modify] 버튼을 비활성화함 (DS-0069).
 4. 새 Protocol은 기존 Protocol을 [Copy]해서 만들며, 복사본은 원본 바로 아래에 생김.
 5. Protocol Name은 공백 포함 최대 50자이며 \ / : * ? " < > | 를 쓸 수 없음.
 6. 종류마다 [Apply]한 Protocol 하나가 사용 중(Applied)이 됨. 다른 Protocol을 Apply하면 기존 Applied는 해제됨.
@@ -60,3 +60,4 @@ replaced_by:
 | | 2026-12-08 | 걸린 화면(cids)에 TI-SPT-01-02 · TI-SPT-01-03 · LI-SPT-01-02 · LI-SPT-01-03를 더함 (Samples Details · Protocol Info 화면이 이 정책을 보여 줌). 규칙 문장은 그대로. 작업 기록 20261207-정다예-samples 5단계 | DS-0045 (정다예) |
 | | 2026-12-24 | 저장(적용) · 추가 전 L-IOS 가능 여부 조회와 불가 사유 3가지 (규칙 11 추가) | DS-0071 (회의록 m20261224-019de6) |
 | | 2026-12-24 | Preparing · Ready · In use 소모품 Trolley가 있으면 저장 · 추가 · 삭제 불가, 신규 얼럿 (규칙 12 추가), 규칙 11 조회 대상에 삭제([Delete]) 더함 | DS-0070 (회의록 m20261224-019de6, 서보경) |
+| | 2026-12-24 | 규칙 3: 그 밖의 상태에서 [Edit] · [Copy] · [Modify] 버튼을 비활성화함을 덧붙임 | DS-0069 (회의록 m20261224-019de6, 서보경 J541) |
