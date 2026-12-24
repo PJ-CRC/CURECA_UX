@@ -162,3 +162,9 @@
 {"at":"2026-12-24T07:44:01.916Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"Login(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:45:14.331Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"Sample Tracking(화면 #개)대기 #작업 중 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:45:23.697Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"R# 완료","key":"","el":"a","area":"main","to":"Figma_Workbench"}
+{"at":"2026-12-24T07:45:27.630Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"backlog","via":"link"}
+{"at":"2026-12-24T07:45:34.486Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Figma_Workbench","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-24T07:45:34.903Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"view","page":"Work","tab":"schedule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-24T07:45:35.878Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"schedule","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T07:45:35.881Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-24T07:45:40.236Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"Sample Tracking(화면 #개)대기 #작업 중 #","key":"","el":"button","area":"main","to":""}
