@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R042",
+  "kind": "request",
+  "reqId": "R042",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T18:57:54+09:00",
+  "from": "2026-12-24T18:52:58+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "393XDP8GBCINDUZfpEGRcW",
+  "fileName": "2026. STAgora - 임상의 (기획작업)",
+  "page": "⭐️ 통합 SB&DE-Ver2.",
+  "frame": "",
+  "nodeId": "",
+  "text": "CL-QSE/Case9~10 이걸 확인 해보니\n숫자 형식 간략 표시 추가가 들어갔는데\n굳이 없어도 될거 같아\n위에 [*]참고의 common 들어가면 확인 할 수 있는 정보이지 않을까?",
+  "models": {
+    "claude-opus-5-5": 30
+  },
+  "calls": 30,
+  "input": 56,
+  "cacheWrite": 108177,
+  "cacheRead": 2483409,
+  "output": 17992,
+  "total": 2609634,
+  "usd": 1.7222,
+  "status": "완료",
+  "workMin": 4.9,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 2
+}
