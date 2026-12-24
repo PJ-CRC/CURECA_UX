@@ -546,7 +546,7 @@ a{color:var(--accent)}
       '<dl class="kv"><dt>파일 키</dt><dd>' + f.key + '</dd><dt>노드</dt><dd>' + (f.node || '(페이지 지정 없음)') + '</dd></dl>' +
       ('<p class="msg ok">✓ Workbench가 이 파일로 열립니다. (프로젝트 단위로 메뉴 · 수정 요청이 이 파일 기준으로 바뀝니다)</p>' +
           (S.cat && S.cat.pages
-            ? '<p class="msg ok">✓ 프레임 목록 받음: ' + esc(S.cat.fileName || '') + ' · ' + S.cat.pages.length + '페이지 · ' + S.cat.pages.reduce(function(a, p){ return a + (p.frames || []).length; }, 0) + '프레임' +
+            ? '<p class="msg ok">✓ 프레임 목록 받음: ' + esc(S.cat.fileName || '') + ' · ' + (+S.cat.pages.length || 0) + '페이지 · ' + S.cat.pages.reduce(function(a, p){ return a + (Array.isArray(p && p.frames) ? p.frames.length : 0); }, 0) + '프레임' +
               (S.cat.pages.filter(function(p){ return p.editable; })[0] ? ' · 작업 페이지 ' + esc(S.cat.pages.filter(function(p){ return p.editable; })[0].name) : ' · 작업 페이지 없음(링크한 노드의 페이지에서 플러그인을 다시 실행하세요)') + '</p>'
             : '<p class="msg wait">아직 프레임 목록이 없습니다. Workbench에서 <b>Claude에게 목록 만들기 요청</b>(권장 · 내 Figma에 부담 없음)을 누르거나, 4단계 플러그인을 이 파일의 작업 페이지에서 실행하세요. 링크가 가리키는 페이지가 작업 페이지(수정 가능)가 되고, 나머지 페이지는 읽기만 합니다.</p>')) +
       '<div class="row"><button class="btn" data-launch="figma">Figma 앱에서 열기</button><a class="btn" href="' + u.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">브라우저에서 열기 ↗</a></div>';

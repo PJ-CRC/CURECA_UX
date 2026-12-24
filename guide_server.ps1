@@ -1547,7 +1547,7 @@ while ($l.IsListening) {
         $body = $raw | ConvertFrom-Json
         $key = [string]$body.fileKey
         if (-not (Test-Key $key)) { throw '잘못된 파일 키입니다.' }
-        if (-not $raw.StartsWith('{') -or -not $body.pages) { throw '프레임 목록 형식이 아닙니다.' }
+        if (-not $raw.StartsWith('{') -or -not ($body.pages -is [array]) -or @($body.pages | Where-Object { $null -eq $_ -or ($null -ne $_.frames -and -not ($_.frames -is [array])) }).Count) { throw '프레임 목록 형식이 아닙니다.' }
         $p = Ensure-Proj $key ''
         # 배열 모양이 바뀌지 않게 받은 JSON을 그대로 두고 저장 시각만 앞에 붙인다
         $out = '{"savedAt":"' + (Now) + '",' + $raw.Substring(1)

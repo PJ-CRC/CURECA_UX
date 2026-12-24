@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="appnav.css">
 <script src="common.js"></script>
 <script src="mdview.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" integrity="sha512-xeUh+KxNyTufZOje++oQHstlMQ8/rpyzPuM+gjMFYK3z5ILJGE7l2NvYL+XfliKURMpBIKKp1XoPN/qswlSMFA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>window.WB && WB.guardMarked && WB.guardMarked();</script>
 <script src="wbcalc.js"></script>
 <script src="wbxlsx.js"></script>
@@ -944,6 +944,12 @@ html.doc-ro [data-staleok]{display:none}
     while (rows.length && !rows[rows.length - 1].some(function(x){ return String(x).trim(); })) rows.pop();
     return rows;
   }
+  /* 시트 그림(2026-12-24, 보안 점검 8번 F5): meta.json · 문서 글이 정한 주소를 그대로 받으면 「../」로 이 PC의 API 응답을 엑셀에 담을 수 있었다.
+     이 문서 폴더의 images/ 아래 그림 파일만 두고, 주소는 늘 여기서 만든다 */
+  function picsOf(L){
+    return (Array.isArray(L) ? L : []).filter(function(o){ return o && window.WBXLSX && WBXLSX.picOk(o.src); })
+      .map(function(o){ return { at: String(o.at), dx: +o.dx || 0, dy: +o.dy || 0, w: +o.w || 0, h: +o.h || 0, src: o.src, url: fullp(id + '/' + o.src) }; });
+  }
   function bookChunk(m, k, byPath, lv, name){
     var b = m.books[k], H = new Array(lv + 1).join('#'), ov = '';
     if (b.overview && byPath[b.overview] != null) ov = demote(front(String(byPath[b.overview]).replace(/^﻿/, '').replace(/\r\n/g, '\n')).body.replace(/^\s*#\s[^\n]*\n?/, ''), lv).trim();
@@ -956,7 +962,7 @@ html.doc-ro [data-staleok]{display:none}
         fpath: fp, f: fo, spath: sp, sty: so, freeze: +((b.freeze || {})[p] || 0), widths: (b.widths || {})[p] || null,
         filter: (b.filters || {})[p] || '', lists: (b.lists || {})[p] || null,
         merges: (b.merges || {})[p] || null, heights: (b.heights || {})[p] || null, hrows: (b.hrows || {})[p] || null,
-        imgs: ((b.images || {})[p] || []).map(function(o){ return { at: o.at, dx: o.dx || 0, dy: o.dy || 0, w: o.w, h: o.h, src: o.src, url: fullp(id + '/' + o.src) }; }) };
+        imgs: picsOf((b.images || {})[p]) };
     });
     return H + ' ' + (name || b.title || k) + '\n\n' + (ov ? ov + '\n\n' : '') + '```wbook\n' + JSON.stringify({ title: b.title || k, font: b.font || null, sheets: sheets }) + '\n```';
   }
@@ -1368,7 +1374,8 @@ html.doc-ro [data-staleok]{display:none}
       s.ht = {}; Object.keys(s.heights || {}).forEach(function(r){ s.ht[+r - 1] = +s.heights[r]; });
       s.hr = {}; (s.hrows || []).forEach(function(r){ s.hr[+r - 1] = 1; });
       /* 그림(2026-12-07, meta.books.images): 왼쪽 위가 걸린 칸(엑셀 줄 · 열) + 칸 안 위치 · 크기(px). 그린 뒤 wbImgs가 표 위에 얹는다 */
-      s.im = (s.imgs || []).map(function(o){ var a = /^([A-Z]+)(\d+)$/.exec(o.at || ''); return a && CALC && o.url ? { o: +a[2] - 1, c: CALC.colNum(a[1]), dx: +o.dx || 0, dy: +o.dy || 0, w: +o.w || 0, h: +o.h || 0, url: o.url } : null; }).filter(function(x){ return x && x.w && x.h; });
+      s.imgs = picsOf(s.imgs);
+      s.im = s.imgs.map(function(o){ var a = /^([A-Z]+)(\d+)$/.exec(o.at || ''); return a && CALC && o.url ? { o: +a[2] - 1, c: CALC.colNum(a[1]), dx: +o.dx || 0, dy: +o.dy || 0, w: +o.w || 0, h: +o.h || 0, url: o.url } : null; }).filter(function(x){ return x && x.w && x.h; });
     });
     d.cur = 0; d.sel = -1;
     w.dataset.wbid = WBOOKS.push(d) - 1; w.innerHTML = wbHtml(d);

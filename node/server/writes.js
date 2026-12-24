@@ -1122,7 +1122,8 @@ module.exports = function register(on, h) {
     const txt = (await raw()).toString('utf8').replace(/^﻿/, '').trim();
     let b; try { b = JSON.parse(txt); } catch (e) { throw new Error('잘못된 요청 형식입니다.'); }
     const key = nn(b.fileKey); if (!h.testKey(key)) throw new Error('잘못된 파일 키입니다.');
-    if (!txt.startsWith('{') || !b.pages) throw new Error('프레임 목록 형식이 아닙니다.');
+    // 화면들이 pages · frames를 배열로 보고 개수를 그대로 그린다 - 배열이 아닌 것은 받지 않는다(2026-12-24, 보안 점검 8번 F13)
+    if (!txt.startsWith('{') || !Array.isArray(b.pages) || !b.pages.every((x) => x && typeof x === 'object' && (x.frames == null || (Array.isArray(x.frames) && x.frames.every(Array.isArray))))) throw new Error('프레임 목록 형식이 아닙니다.');
     const p = ensureProj(key, '');
     core.writeText(path.join(h.projDir(key), 'catalog.json'), '{"savedAt":"' + core.now() + '",' + txt.slice(1));
     if (b.fileName) { p.name = nn(b.fileName); core.syncTeamProjName(key, p.name); }

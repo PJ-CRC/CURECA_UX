@@ -1676,7 +1676,7 @@ sub handle {
       (my $txt = $raw) =~ s/^\s+|\s+$//g;
       my $b = $JSON->decode($txt); my $key = str($b->{fileKey});
       die "잘못된 파일 키입니다.\n" unless key_ok($key);
-      die "프레임 목록 형식이 아닙니다.\n" unless substr($txt, 0, 1) eq '{' && ref $b->{pages} eq 'ARRAY';
+      die "프레임 목록 형식이 아닙니다.\n" unless substr($txt, 0, 1) eq '{' && ref $b->{pages} eq 'ARRAY' && !grep { ref $_ ne 'HASH' || (defined $_->{frames} && ref $_->{frames} ne 'ARRAY') } @{ $b->{pages} };
       my $p = ensure_proj($key, '');
       # 배열 모양이 바뀌지 않게 받은 JSON을 그대로 두고 저장 시각만 앞에 붙인다 (윈도우 서버와 같은 형식)
       write_bytes(proj_dir($key) . '/catalog.json', '{"savedAt":"' . now_iso() . '",' . substr($txt, 1));

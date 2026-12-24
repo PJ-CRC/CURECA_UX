@@ -306,7 +306,7 @@ a.pcard:hover{border-color:var(--accent)}
     catKey = key; CAT = null; picked = []; startId = ''; $('pList').innerHTML = '<li class="grp">불러오는 중…</li>'; $('pPage').innerHTML = '';
     Promise.all([getJ('/api/catalog?key=' + encodeURIComponent(key)), getJ('projects/' + key + '/shots_meta.json').catch(function(){ return {}; })]).then(function(r){
       CAT = r[0]; SHOTS[key] = r[1] || {};
-      var pages = (CAT.pages || []).filter(function(p){ return p.frames && p.frames.length; });
+      var pages = (CAT.pages || []).filter(function(p){ return Array.isArray(p.frames) && p.frames.length; });
       var ed = pages.filter(function(p){ return p.editable; })[0] || pages[0];
       $('pPage').innerHTML = pages.map(function(p){ return '<option value="' + esc(p.id) + '"' + (ed && p.id === ed.id ? ' selected' : '') + '>' + esc(p.name) + (p.editable ? ' ★ 작업 페이지' : '') + ' (' + p.frames.length + ')</option>'; }).join('');
       pickPage();

@@ -7,23 +7,55 @@
   /* HTML에 넣을 글: & < > " 를 바꾼다 */
   WB.esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
 
-  /* 마크다운 · 남이 쓴 HTML을 화면에 넣기 전에 거른다(2026-11-13 점검 S5): 스크립트 · iframe 등 태그, on… 속성,
-     javascript: · vbscript: · data:(그림 아님) 주소를 뺀다. 문서 · 회의록 · Claude 답은 여러 사람 · Claude가 쓰니 그대로 넣으면 그 글 안의 스크립트가 보는 사람 PC에서 돈다 */
-  var BAD_TAG = /^(script|iframe|frame|frameset|object|embed|applet|base|meta|link|form|noscript|template)$/i;
-  function okUrl(v, img){ var s = String(v || '').replace(/[\u0000- \u007f]+/g, '').toLowerCase(); if (/^(javascript|vbscript|livescript):/.test(s)) return false; if (/^data:/.test(s)) return !!img && /^data:image\/(png|jpe?g|gif|webp);/.test(s); return true; }
+  /* 마크다운 · 남이 쓴 HTML을 화면에 넣기 전에 거른다(2026-11-13 점검 S5): 문서 · 회의록 · Claude 답은 여러 사람 · Claude가 쓰니 그대로 넣으면 그 글 안의 스크립트가 보는 사람 PC에서 돈다.
+     2026-12-24(보안 점검 8번 F1 · F11): 나쁜 것을 빼던 방식 → 마크다운이 만드는 태그 · 속성만 남기는 방식. math · svg · style이 남으면 걸러 낸 글을 다시 읽을 때 태그로 되살아났다
+     - 모르는 태그는 글만 남기고 벗긴다. 그림 글자처럼 안의 글을 따로 읽는 태그(DROP)와 svg · math는 통째로 뺀다 */
+  var OK_TAG = /^(a|b|i|u|s|p|br|hr|em|strong|del|ins|sub|sup|kbd|mark|small|code|pre|blockquote|h[1-6]|ul|ol|li|dl|dt|dd|table|thead|tbody|tfoot|tr|th|td|caption|img|input|span|div|details|summary)$/;
+  var DROP = /^(script|style|iframe|frame|frameset|object|embed|applet|template|textarea|title|xmp|noembed|noframes|noscript|plaintext|select|svg|math)$/;
+  var OK_ATTR = /^(title|alt|width|height|align|colspan|rowspan|start|lang|open|checked|disabled)$/;
+  function okUrl(v, img){
+    var s = String(v || '').replace(/[\u0000- \u007f]+/g, '').toLowerCase(), m = /^([a-z][a-z0-9+.-]*):/.exec(s); if (!m) return true;
+    if (m[1] === 'data') return !!img && /^data:image\/(png|jpe?g|gif|webp);/.test(s);
+    return img ? /^https?$/.test(m[1]) : /^(https?|mailto|tel|figma)$/.test(m[1]);
+  }
   WB.safeHtml = function(html){
     var t = document.createElement('template'); t.innerHTML = String(html == null ? '' : html);
-    var all = t.content.querySelectorAll('*');
+    var w = document.createTreeWalker(t.content, NodeFilter.SHOW_COMMENT), cm = [], all = t.content.querySelectorAll('*');
+    while (w.nextNode()) cm.push(w.currentNode); cm.forEach(function(x){ x.remove(); });
     for (var i = 0; i < all.length; i++) {
-      var el = all[i];
-      if (BAD_TAG.test(el.tagName) || el.namespaceURI === 'http://www.w3.org/2000/svg' && /^(script|foreignobject)$/i.test(el.tagName)) { el.remove(); continue; }
+      var el = all[i], tag = el.localName;
+      if (el.namespaceURI !== 'http://www.w3.org/1999/xhtml' || DROP.test(tag)) { el.remove(); continue; }
+      if (!OK_TAG.test(tag) || tag === 'input' && String(el.getAttribute('type')).toLowerCase() !== 'checkbox') { while (el.firstChild) el.parentNode.insertBefore(el.firstChild, el); el.remove(); continue; }
       for (var j = el.attributes.length - 1; j >= 0; j--) {
-        var a = el.attributes[j], n = a.name.toLowerCase();
-        if (/^on/.test(n) || n === 'srcdoc' || n === 'formaction') { el.removeAttribute(a.name); continue; }
-        if (/^(href|src|xlink:href|action|poster|background)$/.test(n) && !okUrl(a.value, n === 'src' && el.tagName === 'IMG')) el.removeAttribute(a.name);
+        var a = el.attributes[j], n = a.name;
+        if (OK_ATTR.test(n) || tag === 'input' && n === 'type' || tag === 'code' && n === 'class' && /^language-[^\s]*$/.test(a.value)) continue;
+        if (tag === 'a' && n === 'href' && okUrl(a.value) || tag === 'img' && n === 'src' && okUrl(a.value, true)) continue;
+        el.removeAttribute(n);
       }
     }
     return t.innerHTML;
+  };
+  /* 일정 시트 자료(GET /api/sheet/data)의 모양을 맞춘다(2026-12-24, 보안 점검 8번 F2 · F3): 팀 공유 사본 · 시트 웹 앱이 준 값이라 색 · 개수 자리에 태그가 들어올 수 있었다.
+     색은 #hex만, 개수 · 줄 번호는 숫자만, 목록 자리는 배열만 남긴다. 칸의 글(values)은 그릴 때 esc한다 */
+  WB.sheetSafe = function(d){
+    if (!d || typeof d !== 'object') return d;
+    var A = Array.isArray, list = function(v){ return A(v) ? v : []; }, hex = function(v){ return /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v) ? v : ''; };
+    var nums = function(v){ return list(v).map(Number).filter(isFinite); };
+    if (d.values != null) d.values = list(d.values).map(list);
+    ['bg', 'fc'].forEach(function(k){ if (d[k] != null) d[k] = list(d[k]).map(function(r){ return list(r).map(hex); }); });
+    if (d.fw != null) d.fw = list(d.fw).map(list);
+    ['hr', 'hc'].forEach(function(k){ if (d[k] != null) d[k] = nums(d[k]); });
+    ['fx', 'dv', 'mg'].forEach(function(k){ if (d[k] != null) d[k] = list(d[k]).map(function(x){ return A(x) ? x.map(Number) : String(x); }); });
+    if (d.ln != null) d.ln = list(d.ln).filter(A);
+    if (d.dvl != null) d.dvl = list(d.dvl).map(list);
+    if (d.kids != null) d.kids = list(d.kids).filter(function(k){ return k && typeof k === 'object'; }).map(function(k){ return { row: +k.row, key: String(k.key), rows: nums(k.rows) }; });
+    ['count', 'total', 'fzr', 'fzc'].forEach(function(k){ if (d[k] != null) d[k] = +d[k] || 0; });
+    if (d.src && !/^https:\/\//i.test(d.src.url || '')) d.src.url = '';
+    if (d.pick && typeof d.pick === 'object') {
+      var sc = d.pick.stateColors, o = {}; if (sc && typeof sc === 'object') Object.keys(sc).forEach(function(k){ if (hex(sc[k])) o[k] = sc[k]; }); d.pick.stateColors = o;
+      ['ver', 'part'].forEach(function(k){ var p = d.pick[k]; if (p) { p.col = +p.col || 0; p.list = list(p.list); } });
+    }
+    return d;
   };
   /* marked를 읽은 뒤 한 번: 모든 parse · parseInline 결과를 safeHtml로 거른다 */
   WB.guardMarked = function(){ if (!window.marked || window.marked.__wbSafe) return; window.marked.use({ hooks: { postprocess: function(h){ return WB.safeHtml(h); } } }); window.marked.__wbSafe = true; };
