@@ -128,3 +128,4 @@
 {"at":"2026-12-24T05:18:01.922Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"CSV 다운로드","key":"csvBtn","el":"button","area":"main","to":""}
 {"at":"2026-12-24T05:18:14.508Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"view","page":"Common_UX_Guide","tab":"data","from":"UX_Guide","fromTab":"","via":"direct"}
 {"at":"2026-12-24T05:20:21.104Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"minutes","from":"Common_UX_Guide","fromTab":"rule","via":"reload"}
+{"at":"2026-12-24T05:22:46.472Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"minutes","label":"#-#-#(목) #:# · MS 소모품 트롤리 및 설정 변경 프로세스 논의작성자 - 하승현김의식 차장, 문희","key":"","el":"button","area":"main","to":""}
