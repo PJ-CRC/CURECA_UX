@@ -26,7 +26,13 @@
   "marks": [],
   "ask": null,
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-24T11:34:39+09:00",
+      "text": "R058을 「완료」로 바꿨습니다. R057에서 남긴 확인 C1~C3에 답하고, 언어셋 원본에서 3줄을 고쳤습니다. Figma는 고치지 않아서 캡처와 `frames`는 없습니다.\n\n**C1 · `Add new`로 두면 규칙에 맞지 않습니다**\n- 작업규칙의 공통 글자 규칙에서 버튼은 단어마다 첫 글자를 대문자로 써야 해서 `Add New`가 맞습니다.\n- 언어셋에도 `Add New`(LID-MAS-018)가 이미 있고, 다른 화면들과 안내 문구 `[Add New]`가 같은 표기를 씁니다.\n- UI 디자인 프레임 2곳에도 아직 `Add new`가 남아 있다고 note에 적었습니다.\n\n**C2 · R057에서 확인해 달라고 한 것은 UX와 UI 디자인이 다른 곳입니다**\n- 상태 배지는 UI가 `Returned` · `Loading`, UX가 `Completed` · `Preparing`입니다.\n- 표 머리는 UI가 `Consumable And Reagent`, UX가 `Consumable and reagent`입니다.\n- 언어셋은 UX 기준이라 이 두 곳은 UI 디자이너가 맞추면 됩니다.\n- Standard Tube/Tub 툴팁은 요청대로 유지했습니다. R057에서 삭제했던 LID-MAS-107을 다시 「사용」으로 바꾸고, 쓰는 화면을 Tray 적재 화면(LI-TSS-PSI-LCR-01-04)으로 바꿨습니다.\n\n**C3 · 한국어 번역**\n- 새 줄 14개의 한국어는 R057 때 이미 채워져 있었고, 이번에 기존 DB 표현과 하나씩 대조했습니다.\n- 기존 DB는 Guide를 모두 「안내」로 번역해서 2줄을 고쳤습니다.\n  - Loading Guide: 장착 가이드 → 장착 안내\n  - Basic Guide: 기본 가이드 → 기본 안내\n- 나머지 12줄은 기존 표현과 같아 그대로 두었습니다(Load → 장착, Qty → 수량 등).\n\n**고친 파일**\n- `material-setup.md`: 위 3줄을 고쳤고, 행 수는 사용 397 · 삭제 53입니다. 실제 개수와 맞는지 확인했습니다.\n- `language-set/README.md`: 메뉴 표 행 수를 같게 맞췄습니다.\n- `db/history.md`: 항목 이력 3줄을 더했습니다.\n\n새 줄 번역은 아직 법인 검토 전 상태(`AI 번역`)입니다. 언어셋 규칙에는 한국어를 언어셋 담당자 · 법인이 채우게 되어 있는데, 이번에는 요청대로 Claude가 번역했다고 note의 「확인 필요」에 적었습니다.",
+      "cut": false
+    }
+  ],
   "work": "",
   "handoff": null,
   "prevNote": null,
