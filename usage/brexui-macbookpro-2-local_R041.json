@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R041",
+  "kind": "request",
+  "reqId": "R041",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T18:52:41+09:00",
+  "from": "2026-12-24T18:48:43+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "393XDP8GBCINDUZfpEGRcW",
+  "fileName": "2026. STAgora - 임상의 (기획작업)",
+  "page": "⭐️ 통합 SB&DE-Ver2.",
+  "frame": "",
+  "nodeId": "",
+  "text": "이런식으로 예 : 12.3% or 1,234 넣었는데 예시도 같이 빼줘",
+  "models": {
+    "claude-opus-5-5": 29
+  },
+  "calls": 29,
+  "input": 57,
+  "cacheWrite": 111408,
+  "cacheRead": 2509997,
+  "output": 14965,
+  "total": 2636427,
+  "usd": 1.6928,
+  "status": "완료",
+  "workMin": 3.9,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 3
+}
