@@ -197,3 +197,13 @@
 {"at":"2026-12-24T08:23:42.097Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
 {"at":"2026-12-24T08:23:42.098Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"backlog","via":"tab"}
 {"at":"2026-12-24T08:23:46.438Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"minutes","label":"#-#-#(수) #:# · MS 소모품 트롤리 화면 리뷰작성자 - 하승현 외 #명정책 변경, MS 소모품 t","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T08:23:53.818Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"minutes","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-24T08:23:53.967Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Work","fromTab":"minutes","via":"nav"}
+{"at":"2026-12-24T08:23:55.686Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-24T08:24:01.648Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-24T08:24:03.480Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"schedule","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:24:03.482Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-24T08:24:05.653Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"일정","key":"tab-schedule","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:24:05.655Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"schedule","from":"Work","fromTab":"backlog","via":"tab"}
+{"at":"2026-12-24T08:24:09.764Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"schedule","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:24:09.769Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"schedule","via":"tab"}
