@@ -148,3 +148,6 @@
 {"at":"2026-12-24T06:32:33.604Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-24T06:32:34.783Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"rule","label":"화면 정의서","key":"tab-spec","el":"tab","area":"main","to":""}
 {"at":"2026-12-24T06:32:34.784Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Common_UX_Guide","tab":"spec","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-24T06:48:08.550Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"spec","label":"작업규칙","key":"tab-rule","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T06:48:08.551Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Common_UX_Guide","tab":"rule","from":"Common_UX_Guide","fromTab":"spec","via":"tab"}
+{"at":"2026-12-24T06:48:09.111Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
