@@ -42,3 +42,5 @@
 {"at":"2026-12-24T00:05:43.910Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
 {"at":"2026-12-24T00:05:46.230Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Work","tab":"schedule","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
 {"at":"2026-12-24T00:05:46.234Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-24T00:05:55.770Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Work","tab":"backlog","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T00:05:55.771Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"backlog","via":"tab"}
