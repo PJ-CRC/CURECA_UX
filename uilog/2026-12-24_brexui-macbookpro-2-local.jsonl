@@ -44,3 +44,5 @@
 {"at":"2026-12-24T01:20:16.932Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-24T01:25:19.626Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Figma_Workbench","tab":"","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-24T01:25:20.691Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Figma_Workbench","tab":"","label":"알림 #건","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-24T01:25:27.017Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Figma_Workbench","tab":"","label":"보내기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T01:25:27.869Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Figma_Workbench","tab":"","label":"고른 답 한 번에 보내기","key":"","el":"button","area":"main","to":""}
