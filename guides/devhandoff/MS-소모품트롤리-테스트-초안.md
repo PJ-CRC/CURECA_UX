@@ -12,7 +12,7 @@
 4. 구성이 있는 검체 Trolley · STAT Storage에서 검체를 **넣거나 · 옮기거나 · 빼면**, Run Start 전(Batch ID 없음)이면 구성된 소모품 Trolley를 **상태와 관계없이 리셋**함. Batch ID가 있으면 검체 수정 불가 (5장).
 5. Tube · Socket · Tray 단위 모두 옮기거나 더할 수 있고, 구성 있는 쪽 소모품 Trolley를 리셋함 (5-2).
 6. 리셋 · 옮기기는 모두 **[Done] 때 반영**함. LCR-01-04 [Add new]는 Tray를 저장하고 필요 수량을 차감함.
-7. 소모품 Trolley 상태는 (없음) · Preparing · Ready · In use · Completed. **In use는 Completed 전까지 유지되고 undocking 불가**. 해당 차례가 아니거나 Preparing이면 도킹되지 않고 Event로 알림 (4-2).
+7. 소모품 Trolley 상태는 (없음) · Preparing · Ready · In use · Completed. **장비 통합 상태가 Running이면 In use Trolley는 undocking 불가**. 해당 차례가 아니거나 Preparing이면 도킹되지 않고 Event로 알림 (4-2).
 8. 검체 Trolley가 Run 중이어도 소모품 Trolley는 고칠 수 있음(추가 · 제거 · 옮기기). In use Trolley 자체는 다른 차례나 검체용으로 쓸 수 없음. Completed 품목은 Run 중에도 다른 차례에 씀. 부족하면 장비가 Error.
 
 ---
@@ -85,7 +85,7 @@
 | (없음) | 아직 적재하지 않음, 또는 리셋됨 |
 | Preparing | 필요 수량을 다 채우지 못하고 중간 저장함: LCR-01-04 [Add new]로 저장한 뒤 나감 · LCR-01-05에서 [Done] 없이 나감 · Ready 차례의 Tray나 소모품/시약을 다른 차례로 옮겨 필요 수량이 모자람 |
 | Ready | 필요 수량을 모두 채우고 LCR-01-05 [Done]. 투입 대기 |
-| In use | 장비에 도킹됨 (Ready → In use). **Completed 전까지 유지, undocking 불가** |
+| In use | 장비에 도킹됨 (Ready → In use). **장비 통합 상태가 Running이면 undocking 불가** |
 | Completed | 배정된 DWP가 끝나고 반환됨. 품목이 남아도 Completed |
 
 **도킹**
@@ -251,9 +251,11 @@
 
 | 상태 | [Reset] | 리셋 뒤 |
 |---|---|---|
-| (없음) · Completed | 미노출 | - |
-| Preparing · Ready | 항상 활성화 | Trolley Name · Status 미노출, 해당 차례의 필요 수량 업데이트 |
-| In use | 장비 통합 상태가 Not Initialized 또는 Ready일 때만 활성화 | In use 유지, 적재 데이터만 리셋, 해당 차례의 필요 수량 업데이트 |
+| (없음) · Completed · In use | 리셋 불가 | - |
+| Preparing · Ready | 리셋 가능 | Trolley Name · Status 미노출, 해당 차례의 필요 수량 업데이트 |
+
+- 장비 통합 상태와 관계없이 Trolley 상태로만 정함
+- In use Trolley를 리셋하려면 먼저 undocking해야 함. 장비 통합 상태가 Running이면 undocking할 수 없어 리셋 불가
 
 ## 6. STAT Storage
 
@@ -364,6 +366,9 @@
 | 누구 | 내용 |
 |---|---|
 | 장비사 (현업이 협의) | PCR 리셋 · IC ↔ PCR Lot 찾기 (5-4, 「정할 것」 포함) |
+| 사내 | In use Trolley를 undocking한 뒤의 상태값 (4-2) |
+| 사내 | Run Start 뒤 장비 통합 상태가 Paused · Error 등일 때 undocking 가능 여부 (4-2) |
+| 사내 | In use Trolley가 있을 때 검체 항목을 변경하면 지금처럼 리셋할지 (5-1 · 5-3) |
 | 고객 | 새 검체 Trolley로 이어서 Run할 때, 고객은 지금 도킹된 소모품 Trolley의 소모품으로 이어 간다고 생각함 (3-3) |
 
 ## 10. 정책서 변경 항목
@@ -386,7 +391,7 @@
 
 | No | 정책서 | 지금 정책서 | 바꿀 내용 |
 |---|---|---|---|
-| 8 | POL-LOD-001 요약 · 규칙 4, `modules/consumable-storage.md` 규칙 2 | 소모품 Trolley는 Run 중 언제든 빼고 새로 도킹 | Completed 전까지 undocking 불가 |
+| 8 | POL-LOD-001 요약 · 규칙 4, `modules/consumable-storage.md` 규칙 2 | 소모품 Trolley는 Run 중 언제든 빼고 새로 도킹 | 장비 통합 상태가 Running이면 undocking 불가 |
 | 9 | POL-MAT-007 규칙 10 | 품목이 모자라 Run 중 Trolley를 바꿀 때를 대비해 1F에 빈 Tray | 모자라면 In use Trolley에 추가 적재. 1F 빈 Tray는 그대로 두고 이유만 반환 자리로 정리 |
 | 10 | POL-LOD-001 규칙 11 | [Unlock]하면 장비가 도킹을 풂 | Unlock과 Undocking은 다름. Unlock해도 도킹 유지 |
 | 11 | POL-LOD-001 정의, `glossary/status-values.csv` 저장 장치 도킹 상태 | Docked = 닫힘, Undocked = 열림 | 소모품 Trolley는 Door를 열어도 도킹 유지로 나눔 |
@@ -415,7 +420,7 @@
 
 | No | 정책서 | 지금 정책서 | 바꿀 내용 |
 |---|---|---|---|
-| 24 | POL-MAT-010 요약 · 규칙 5 | 품목이 모두 소진된 때만 리셋 | Run Start 전 검체 항목이 바뀌면 리셋(MS_Confirm_031), 다른 차례의 Completed Trolley는 MS_Confirm_032 [Reset]으로 위치값 삭제, LCR-01-01 [Reset] 선택 시 개별 리셋(MS_Confirm_034) 추가 |
+| 24 | POL-MAT-010 요약 · 규칙 5 | 품목이 모두 소진된 때만 리셋 | Run Start 전 검체 항목이 바뀌면 리셋(MS_Confirm_031), 다른 차례의 Completed Trolley는 MS_Confirm_032 [Reset]으로 위치값 삭제, LCR-01-01 [Reset] 선택 시 개별 리셋(MS_Confirm_034, Preparing · Ready만) 추가 |
 | 25 | POL-MAT-010 규칙 4 | 품목이 남으면 「사용 중인 Trolley」 | 「품목이 남은 Trolley」로 바꿈 (In use와 구분) |
 | 26 | POL-MAT-009 규칙 4 | Lot을 구성한 PCR Box는 MS_Confirm_030으로 재구성 | 구성품이 모두 미사용일 때만. 1개라도 썼으면 MS_Alert_039로 막음 |
 | 27 | POL-MAT-009 규칙 1, POL-INV-007 규칙 1 | 다른 박스와 섞어 쓰지 않음 | 사용자가 지킬 원칙이고 시스템이 걸러내지 못함을 명시 |
