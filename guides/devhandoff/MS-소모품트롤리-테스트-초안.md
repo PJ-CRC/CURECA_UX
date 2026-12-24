@@ -333,6 +333,7 @@
 | LCR-01-04 · 01-04-01 | 필요 항목 외 소모품/시약 스캔 | MS_Alert_040. 이어서 쓰는 Trolley의 잔여 항목이 필요 항목 외면 「적재 수량 / -」 표기 |
 | LCR-01-04 | [Add new] | Tray & 하위 데이터 저장, 필요 수량 차감, LCR-01-03으로 이동 |
 | LCR-01-04 | [Done] | 필요 수량을 모두 채우면 활성화. 저장 & 차감 뒤 LCR-01-05로 이동 |
+| LCR-01-05 | Tray 스캔 | LCR-01-03에서 스캔한 Tray만 적재 가능 (이전에 [Add new]로 저장한 해당 차례의 Tray 포함). 소모품/시약이 적재된 그 외 Tray는 MS_Alert_001. 빈 Tray는 1F에 적재 가능 |
 | LCR-01-05 | 적재한 Tray 개수 | 이미 floor에 적재된 Tray가 있는 Trolley는 적재된 개수부터 노출 (예: 4/6) |
 | LCR-01-05 | [Done] | floor에 적재한 Tray 기준으로 필요 수량을 충족하고 1F에 빈 Tray를 적재하면 활성화. 저장 뒤 도킹된 Trolley면 In use, 그 외 Ready. LCR-01-01로 이동 |
 | PKI-02 · 04, LPR-02 · 04 | 다른 검체 Trolley 몫 socket 스캔 | MS_Confirm_026. 리셋으로 연결이 끊긴 socket은 026 없이 새 몫으로 카운팅하고, 적재된 Tube · Box는 다시 스캔하지 않음 |
@@ -422,7 +423,7 @@
 | 21 | POL-MAT-003 Confirm 표 | LCR-01-02 새 Confirm 없음 | MS_Confirm_032 · 033 추가. 소모품 Trolley 구성이 있는 검체 항목이면 기존 Confirm 대신 MS_Confirm_031만 노출 |
 | 22 | POL-LOD-002 | 해당 규칙 없음 | MS_Alert_037(STAT Storage 스캔) · 038(이미 쓴 항목 스캔) 추가 |
 | 23 | POL-MAT-002 ~ 005 · 007, POL-LOD-001의 화면 ID | 옛 LCR-01-0x · 02-0x | LCR-01-01 ~ 01-05, 01-04-01 |
-| 30 | POL-MAT-007 규칙 10 · 11 | 1F에 반드시 빈 Tray를 넣음 ([Done] 조건 없음) | LCR-01-05 [Done]은 floor에 적재한 Tray 기준으로 필요 수량을 충족하고 1F에 빈 Tray를 적재해야 활성화 |
+| 30 | POL-MAT-007 규칙 10 · 11 | 1F에 반드시 빈 Tray를 넣음 ([Done] 조건 없음) | LCR-01-05 [Done]은 floor에 적재한 Tray 기준으로 필요 수량을 충족하고 1F에 빈 Tray를 적재해야 활성화. LCR-01-05에는 LCR-01-03에서 스캔한 Tray와 빈 Tray만 적재 가능 |
 
 ### 10-4. 리셋 · Lot · Protocol
 
