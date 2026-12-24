@@ -53,6 +53,7 @@
 |---|---|
 | 검체 Trolley와 함께 넣고 Run Start | **STAT** → 1 → 2 … |
 | Run 중간에 STAT을 넣음 | 1 → 2 → 3 … → **STAT** |
+| A 검사 중에 STAT을 넣고, 이어서 새 검체 Trolley B도 Run Start | A의 남은 순번 → **STAT** → B |
 
 - 중간에 넣은 STAT은 **마지막 순번**에 진행함. 기존 검체 Trolley 순번이 다 끝난 뒤 STAT 검체와 STAT 소모품 Trolley를 씀.
   - 이유: 장비가 중간 순번 투입을 지원하지 않음.
@@ -61,6 +62,7 @@
 
 - 첫 검체 Trolley(A)의 검체가 전처리 장비로 모두 넘어가면 새 검체 Trolley(B)를 넣고 Run Start할 수 있음(POL-LOD-001 규칙 6).
 - B에 짝지어진 소모품 Trolley는 **A의 마지막 소모품 Trolley가 다 끝난 뒤** 필요함. A의 마지막 Trolley는 PK/IC를 돌려받아야 하므로 A의 전처리가 모두 끝나야 교체됨(1장). 그때까지 B는 실제 처리는 시작하지 못하고 Run Start된 상태로만 남음.
+- A 검사 중에 넣은 STAT이 있으면 STAT을 먼저 진행하고 그다음 B를 진행함 (3-2).
 - 교체 알림에는 어느 검체 Trolley의 몇 번째인지 보여야 함 (예: 「Sample Trolley B의 1st Trolley」).
 - 고객 기대와 다를 수 있음 (고객과 맞출 것): 고객은 지금 도킹된 소모품 Trolley의 소모품으로 연속 Run을 이어 간다고 생각함.
 
@@ -542,14 +544,13 @@
 | No | 누구 | 질문 | 기획 안 |
 |---|---|---|---|
 | O-8 | 장비사 (현업이 협의) | PCR 리셋 · IC ↔ PCR Lot 찾기 (5-4, 「정할 것」 포함) | 협의 결과를 받고 정함 |
-| O-9 | 서보경 | 검체 Trolley A 검사 중에 STAT을 넣고, 이어서 검체 Trolley B도 Run Start하면 STAT과 B 중 무엇이 먼저인지 | 정해진 것 없음 |
 
 ### 9-3. 변경 기록
 
 | 날짜 | 바뀐 것 |
 |---|---|
 | 2026-12-23 | Run 중 넣은 STAT은 마지막 순번 · In use는 Completed 전까지 undocking 불가 · Loading → Preparing · 필요 수량 노출과 차감 시점([Add new] · [Done]) · 순번이 틀리거나 Preparing이면 도킹 불가(Event) · Ready에서 옮겨 모자라면 Preparing · In use Trolley 스캔 막음(MS_Alert_041) · Unlock해도 도킹 유지 · Run 정책은 그대로 |
-| 2026-12-24 | STAT은 검체 · 소모품 Trolley 모두 마지막 순번으로 확정(장비가 중간 투입을 지원하지 않음) · [Add new]는 저장 기능 포함 · MS_Alert_041 부제 변경. 지금과 다른 옛 내용을 이 문서에서 지움 |
+| 2026-12-24 | STAT은 검체 · 소모품 Trolley 모두 마지막 순번으로 확정(장비가 중간 투입을 지원하지 않음) · STAT 뒤에 이어서 Run Start한 검체 Trolley B보다 STAT이 먼저 · [Add new]는 저장 기능 포함 · MS_Alert_041 부제 변경. 지금과 다른 옛 내용을 이 문서에서 지움 |
 
 ## 10. 정책서 변경 항목
 
@@ -559,7 +560,7 @@
 
 | No | 정책서 | 지금 정책서 | 바꿀 내용 |
 |---|---|---|---|
-| 1 | POL-SMP-008 요약 · 규칙 1 · 5 | Run 중 넣은 STAT을 처리 중이던 Socket 다음에 먼저 검사 | 기존 검체 Trolley 순번이 다 끝난 뒤 마지막 순번에 진행. 함께 Run Start하면 STAT 먼저 |
+| 1 | POL-SMP-008 요약 · 규칙 1 · 5 | Run 중 넣은 STAT을 처리 중이던 Socket 다음에 먼저 검사 | 기존 검체 Trolley 순번이 다 끝난 뒤 마지막 순번에 진행. 이어서 Run Start한 새 검체 Trolley보다는 STAT이 먼저. 함께 Run Start하면 STAT 먼저 |
 | 2 | POL-LOD-003 요약 · 규칙 2 | Run 중 넣은 STAT을 Trolley 검체보다 먼저 검사 | 1번과 같음 |
 | 3 | `modules/sample-pretreatment.md` 규칙 2 · 3 | STAT 먼저 처리, 넣은 칸은 돌아올 때까지 비워 둠 | 1번 · 4번과 같음 |
 | 4 | POL-LOD-003 규칙 4 · 질문 2 · 3 | Rack을 넣은 칸은 돌아올 때까지 다른 Rack을 넣을 수 없음 | 삭제 (논리적 점유). DXI-01에서 MS_Alert_028도 뺌 |
