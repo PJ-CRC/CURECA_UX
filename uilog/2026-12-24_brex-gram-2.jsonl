@@ -1,3 +1,4 @@
 {"at":"2026-12-24T00:35:47.991Z","pc":"brex-gram-2","team":"cureca","sid":"my0tyxegteug","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-24T00:39:31.783Z","pc":"brex-gram-2","team":"cureca","sid":"my0tyxegteug","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-24T00:39:31.843Z","pc":"brex-gram-2","team":"cureca","sid":"my0tyxegteug","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-24T02:11:27.948Z","pc":"brex-gram-2","team":"cureca","sid":"my0xdydophjg","t":"click","page":"Figma_Workbench","tab":"","label":"요청 등록","key":"add","el":"button","area":"main","to":""}
