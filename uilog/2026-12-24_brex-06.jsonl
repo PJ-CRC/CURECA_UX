@@ -267,3 +267,7 @@
 {"at":"2026-12-24T08:10:00.231Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"backlog","from":"Projects","fromTab":"","via":"back"}
 {"at":"2026-12-24T08:10:16.549Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"LI-TSS-CMP-#-R#","key":"","el":"a","area":"main","to":"UX_Guide"}
 {"at":"2026-12-24T08:10:17.452Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Common_UX_Guide","tab":"spec","from":"Work","fromTab":"backlog","via":"link"}
+{"at":"2026-12-24T08:10:41.810Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"spec","label":"작업규칙","key":"tab-rule","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:10:41.811Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Common_UX_Guide","tab":"rule","from":"Common_UX_Guide","fromTab":"spec","via":"tab"}
+{"at":"2026-12-24T08:10:42.732Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"rule","label":"기준데이터","key":"tab-data","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:10:42.733Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Common_UX_Guide","tab":"data","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
