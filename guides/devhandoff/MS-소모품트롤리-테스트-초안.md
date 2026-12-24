@@ -83,7 +83,7 @@
 | 상태 | 정해지는 때 |
 |---|---|
 | (없음) | 아직 적재하지 않음, 또는 리셋됨 |
-| Preparing | 필요 수량을 다 채우지 못하고 중간 저장함: LCR-01-04 [Add new]로 저장한 뒤 나감 · LCR-01-05에서 [Done] 없이 나감 · Ready 차례의 Tray나 소모품/시약을 다른 차례로 옮겨 필요 수량이 모자람 |
+| Preparing | 필요 수량을 채우지 못한 상태: LCR-01-04 [Add new]로 저장한 뒤 나감 · LCR-01-05에서 [Done] 없이 나감 · Ready 차례의 Tray나 소모품/시약이 빠져 필요 수량이 모자람 (다른 차례나 검체용으로 옮긴 경우 등) |
 | Ready | 필요 수량을 모두 채우고 LCR-01-05 [Done]. 투입 대기 |
 | In use | 장비에 도킹됨 (Ready → In use). **Run Start 뒤에는 Completed 전까지 undocking 불가.** Run Start 전에 undocking하면 필요 수량을 모두 채운 경우 Ready, 모자라면 Preparing |
 | Completed | 배정된 DWP가 끝나고 반환됨. 품목이 남아도 Completed |
@@ -307,7 +307,7 @@
 | SAM-03-02 | 구성 있는 검체 Trolley에 새 Tray 스캔 | MS_Confirm_031 |
 | SAM-03-02 | Batch ID가 있는 검체 Trolley의 Tray 스캔 | MS_Alert_036 |
 | SAM-01-03 · 02-02 · 03-02 | [Remove] | 구성 있음: MS_Confirm_031 → [OK] 시 LI-TSS-CMP-01 / 구성 없음: LI-TSS-CMP-01 |
-| SAM-01-03 · 02-02 · 03-02 | [Done] | 데이터 저장 & 동의한 소모품 Trolley 리셋 반영 |
+| SAM-01-03 · 02-02 · 03-02 | [Done] | 적재 1개 이상이면 활성화 (0개면 비활성화, DXI-01과 다름). 데이터 저장 & 동의한 소모품 Trolley 리셋 반영 |
 
 ### 8-2. Select 팝업 · 소모품 구성
 
@@ -396,7 +396,7 @@
 | 10 | POL-LOD-001 규칙 11 | [Unlock]하면 장비가 도킹을 풂 | Unlock과 Undocking은 다름. Unlock해도 도킹 유지 |
 | 11 | POL-LOD-001 정의, `glossary/status-values.csv` 저장 장치 도킹 상태 | Docked = 닫힘, Undocked = 열림 | 소모품 Trolley는 Door를 열어도 도킹 유지로 나눔 |
 | 12 | POL-LOD-001 규칙 1 · 10 | 도킹하면 자동 인식 | 해당 차례가 아니거나 Preparing이면 도킹 불가 & Event 알림 추가 |
-| 13 | POL-LOD-001 규칙 12 · 질문 1 | 도킹된 Trolley 스캔은 모두 Alert | 자기 차례는 스캔 가능. 다른 차례의 In use와 검체 적재 화면에서는 MS_Alert_041, Run Start한 검체 Trolley는 MS_Alert_036 |
+| 13 | POL-LOD-001 규칙 12 · 질문 1, POL-MAT-006 (해당 규칙 없음) | 도킹된 Trolley 스캔은 모두 Alert | 자기 차례는 스캔 가능. 다른 차례의 In use와 검체 적재 화면에서는 MS_Alert_041, Run Start한 검체 Trolley는 MS_Alert_036 |
 
 - 소모품 Trolley 상태: (없음) · Preparing · Ready · In use · Completed를 정책서에 새로 정의
 - POL-SMP-007(Run 조건)은 바꾸지 않음
@@ -412,7 +412,7 @@
 | 18 | POL-MAT-007 규칙 4 · 5 | [Done] 기준으로 저장 · 셈 | [Add new]와 [Done]에서 차감, 화면 · 상태별 노출 (4-2) |
 | 19 | POL-MAT-007 규칙 1 ~ 5 · 7, POL-MAT-008 정의 · 규칙 11 | [Skip], MS_Confirm_027 | [Skip] 삭제, MS_Confirm_027 → MS_Alert_040 |
 | 20 | POL-MAT-006 · 007 · 008 | 스캔 화면 [Next] | 삭제 (PKI-01 · LPR-01 안내 화면 [Next]는 유지) |
-| 21 | POL-MAT-003 Confirm 표 | LCR-01-02 새 Confirm 없음 | MS_Confirm_032 · 033 추가 |
+| 21 | POL-MAT-003 Confirm 표 | LCR-01-02 새 Confirm 없음 | MS_Confirm_032 · 033 추가. 소모품 Trolley 구성이 있는 검체 항목이면 기존 Confirm 대신 MS_Confirm_031만 노출 |
 | 22 | POL-LOD-002 | 해당 규칙 없음 | MS_Alert_037(STAT Storage 스캔) · 038(이미 쓴 항목 스캔) 추가 |
 | 23 | POL-MAT-002 ~ 005 · 007, POL-LOD-001의 화면 ID | 옛 LCR-01-0x · 02-0x | LCR-01-01 ~ 01-05, 01-04-01 |
 
