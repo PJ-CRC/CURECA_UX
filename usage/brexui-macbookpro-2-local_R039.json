@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R039",
+  "kind": "request",
+  "reqId": "R039",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T18:27:52+09:00",
+  "from": "2026-12-24T18:22:41+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "393XDP8GBCINDUZfpEGRcW",
+  "fileName": "2026. STAgora - 임상의 (기획작업)",
+  "page": "⭐️ 통합 SB&DE-Ver2.",
+  "frame": "",
+  "nodeId": "",
+  "text": "업데이트 라벨이 없는대?",
+  "models": {
+    "claude-opus-5-5": 25
+  },
+  "calls": 25,
+  "input": 48,
+  "cacheWrite": 122665,
+  "cacheRead": 2282724,
+  "output": 21145,
+  "total": 2426582,
+  "usd": 1.861,
+  "status": "완료",
+  "workMin": 5.2,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 7
+}
