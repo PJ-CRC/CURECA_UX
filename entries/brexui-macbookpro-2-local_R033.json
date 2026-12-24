@@ -2,8 +2,8 @@
   "id": "brexui-macbookpro-2-local_R033",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-24T15:51:15+09:00",
+  "status": "완료",
+  "at": "2026-12-24T15:56:14+09:00",
   "createdAt": "2026-12-24T14:50:15+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -18,11 +18,121 @@
   "type": "요청",
   "layout": "",
   "text": "이제 임상의에도 Seegene Viewer premium 와 동일 하게  날짜 및 숫자 기본 정책이 들어올꺼야\n  날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>\n  이걸 넣고 기존 디스크립션에 중복 내용 삭제 해야 할곳들 리스트 업 해줘",
-  "note": "작업규칙 STAgora 작업규칙대로 처리 중 - 화면 19개 디스크립션(취소선 · 안내 · 「*」 참고 · 헤더 Ver/Date) 반영 끝, 화면 옆 라벨 · Revision History 기록 중\n\n작업 기준: basis 2026-12-24 15:50 · 작업규칙 STAgora 작업규칙 @지금 본문 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 CURECA UX 가이드 (UX가이드_CURECA-UX-가이드) · 기준데이터 glossary · 화면 정의서 UX-Kit(Component) 화면 정의서",
-  "shot": "",
-  "shots": [],
+  "note": "작업규칙 STAgora 작업규칙대로 처리 - 화면 19개에서 COMM-4-a와 겹치는 날짜 · 숫자 표기를 회색 취소선으로 지우고, 「*」 행에 `날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>`를 넣었습니다(모두 다음 버전, 12/24).\n\n**고친 곳 (번호 = 지운 줄이 있는 항목)**\n- CL-REP v1.1 → 1.2 (1): 소수점 첫째 자리 · 둘째 자리 버림처리 · 천 단위 쉼표 줄 삭제\n- CL-REP v1.0 → 1.1 (2): 위와 같음\n- 우리 병원 리포트 - 공통 정의 (2/2) 1.2 → 1.3 (3): 「→ YYYY-MM-DD ~ YYYY-MM-DD」 삭제\n- CL-QSE 3.0 → 3.2 (1) (3.1): 기간 표기 · 「(천 단위 쉼표 처리)」 삭제\n- CL-QSE/Case7 0.7 → 3.2 (1): 「(천 단위 쉼표 처리)」 삭제\n- CL-QSE/Case9~10 2.4 → 3.2 · Case11 2.5 → 3.2 (#): 「$N,NNN$ 천 단위 쉼표」 · 「소수점 1자리까지 노출」 · 「$YYYY-MM-DD$ 날짜 표기」 삭제, 반올림 남김\n- CM-LOG ×2 4.9 · 1.8 → 5.0 (3) (5.3): 「YYYY-MM-DD HH:MM:SS (시/분/초)」 · 소수점 첫째 자리 · 「(0%도 0.0%로 표기)」 · 쉼표 줄 삭제, 「24시간제」 · 반올림 남김\n- CM-LOG/Case1 1.5.1 → 5.0 (6.3.3) (6.3.6): 소수점 첫째 자리 · 쉼표 줄 삭제\n- CL-GSR ×2 0.3 → 0.4 (1-1) · CL-GSR-EAP 0.2 → 0.3 (1-1): 「표기 : YYYY-MM-DD」 삭제\n- CL-GSR-01 · CL-LSR 0.1 → 0.2 (3.2)(3.5) · (1)(5): 검체 접수일 형식 · 검출률 소수점 줄 삭제\n- CL-UI-01-LP v0.1 → v0.3 (4.1)(4.2) · CL-UI-01-LP-02 v0.1 → v0.3 (1)(3.1)(3.2): 「$YYYY-MM-DD$」 표기 줄 삭제\n- Negative&Positive / Print 3 0.1 → 0.2 (2)(3)(4-1)(5.1.2)(6)(6.1)(6.2) · Positive / Print 6 0.5 → 0.6 (2)(3-1): 날짜 · 기간 · 퍼센트 소수점 · <0.1% 줄 삭제\n\n**표시 (10-13-1)**\n- 고친 행: 제목 아래 빨간 안내 `[v버전_12/24 : 날짜 · 숫자 표기 중복 내용 삭제 (COMM-4-a 참고)]` + 배경 #FF0000 10%\n- 「*」 행: 헤더 아래 새로 만듦(15개 화면) · 이미 있는 「*」 행 끝에 「참고」 블록 추가(CM-LOG ×2 · CL-GSR-01 · CL-LSR), 안내 `[v버전_12/24 : 날짜 및 숫자 기본 정책 참고 추가]`, 참조 줄 굵게 · `<Common UX (COMM-4-a)>`에 밑줄과 같은 파일 Common UX 페이지 COMM-4-a 링크\n- 헤더 Ver · Date: 위 버전 · 2026.12.24 (CL-UI 두 화면은 기존 표기대로 v0.3 · 2026-12-24)\n- 화면 옆 라벨 19개: 마지막 라벨 아래에 `v버전 update : 12/24` / `[*] 날짜 및 숫자 기본 정책 참고 추가` / `[번호] 날짜 · 숫자 표기 중복 내용 삭제`, 앞 라벨과 다른 색\n- Revision History 8행: CL-QSE 묶음 v3.2(CL-QSE · Case7 · Case9~10 · Case11) · CM-LOG 묶음 v5.0(CM-LOG · CM-LOG Case1) · CL-UI 묶음 v0.3(LP · LP-02), 요청인 유병규, 컨펌 요청 · 통합 공유 `-`\n- 프레임 높이: CM-LOG ×2 1644 → 1804\n\n**[확인 필요]**\n- C1 CL-REP · 공통 정의 · CL-GSR · CL-GSR-EAP · CL-GSR-01 · CL-LSR · Print 줄은 Revision History 표가 없어 행을 남기지 못했습니다(라벨 · 안내 · 헤더만). 표가 필요하면 알려 주세요\n- C2 컨펌 요청 필요 - Revision History 컨펌 요청 · 통합 공유 칸은 `-`로 두었습니다\n- C3 Case 화면(Case7 · Case9~10 · Case11 · CM-LOG/Case1)의 헤더 Ver를 묶음 버전(3.2 · 5.0)으로 맞췄습니다(예전 Ver는 화면마다 달랐음)\n- C4 캡처는 Figma 토큰이 없어 대표 화면 12개만 Claude가 올렸습니다(frames 최대 12개). CL-QSE/Case7 · Case11 · CM-LOG(예전 줄) · CL-GSR(-2930) · CL-LSR · Print 3 · Print 6은 Workbench에서 「캡처 받기」를 눌러 주세요\n\n[참고]\n- 고치지 않은 것: 초 없는 일시 줄(Q3 그대로 둠), 정렬 줄(Q4), 화면 문구 틀(CM-LOG (2) 「지난 $1주$ (…)」 등), Ct value · 주차 · 반올림 기준\n- CL-TRE: 지울 줄은 프레임 밖에 가려진 예전 패널에만 있어 고치지 않음\n- 언어셋: 디스크립션만 바뀌어 UI 문구 변경 없음 → 반영할 것 없음 / 디자이너 전달 필요 없음\n- 라벨 컴포넌트(`ver`)는 변형마다 안쪽 글 이름이 달라 채우기 작업(fill)으로 넣을 수 없어 기존 라벨을 복제해 고쳤고, 새 「*」 행도 링크가 필요해 같은 패널의 Description 행을 복제해 use_figma로 만들었습니다\n\n규칙 점검: 1-3(고른 줄만 반영) · 8장 Common UX 참조(대상 : <Common UX (COMM-x-x)>, 같은 파일 링크 · 밑줄) · 10장 7 · 11장(Common UX에 있는 규칙은 참조만, 반올림 · 초 미노출 등 화면 예외는 남김) · 10-13-1 안내 · 배경 · 취소선 · 라벨 · Revision History · 헤더 / 화면 나눠 그리기 안 함 - 같은 스크립트로 화면마다 바꿀 것이 적고 Revision History(공용 틀)를 함께 고침\n작업 기준: basis 2026-12-24 16:30 · 작업규칙 STAgora 작업규칙 @지금 본문 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 CURECA UX 가이드 (UX가이드_CURECA-UX-가이드) · 기준데이터 glossary · 화면 정의서 UX-Kit(Component) 화면 정의서",
+  "shot": "shots/brexui-macbookpro-2-local_R033.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033.jpg",
+      "nodeId": "40004918:68508",
+      "frame": "CL-REP"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-2.jpg",
+      "nodeId": "40004918:70967",
+      "frame": "CL-REP"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-3.jpg",
+      "nodeId": "40004918:134474",
+      "frame": "우리 병원 리포트 - 공통 정의 (2/2)"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-4.jpg",
+      "nodeId": "40013115:121938",
+      "frame": "CL-QSE"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-5.jpg",
+      "nodeId": "40014577:136543",
+      "frame": "CL-QSE/Case9~10"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-6.jpg",
+      "nodeId": "40019501:179243",
+      "frame": "CM-LOG"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-7.jpg",
+      "nodeId": "40017334:165783",
+      "frame": "CM-LOG/Case1"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-8.jpg",
+      "nodeId": "40013410:141489",
+      "frame": "CL-GSR"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-9.jpg",
+      "nodeId": "40013410:140630",
+      "frame": "CL-GSR-01"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-10.jpg",
+      "nodeId": "40013416:133148",
+      "frame": "CL-GSR-EAP"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-11.jpg",
+      "nodeId": "40016212:200073",
+      "frame": "CL-UI-01-LP"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-12.jpg",
+      "nodeId": "40016682:168591",
+      "frame": "CL-UI-01-LP-02"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "40004918:68508",
+      "name": "CL-REP"
+    },
+    {
+      "nodeId": "40004918:70967",
+      "name": "CL-REP"
+    },
+    {
+      "nodeId": "40004918:134474",
+      "name": "우리 병원 리포트 - 공통 정의 (2/2)"
+    },
+    {
+      "nodeId": "40013115:121938",
+      "name": "CL-QSE"
+    },
+    {
+      "nodeId": "40014577:136543",
+      "name": "CL-QSE/Case9~10"
+    },
+    {
+      "nodeId": "40019501:179243",
+      "name": "CM-LOG"
+    },
+    {
+      "nodeId": "40017334:165783",
+      "name": "CM-LOG/Case1"
+    },
+    {
+      "nodeId": "40013410:141489",
+      "name": "CL-GSR"
+    },
+    {
+      "nodeId": "40013410:140630",
+      "name": "CL-GSR-01"
+    },
+    {
+      "nodeId": "40013416:133148",
+      "name": "CL-GSR-EAP"
+    },
+    {
+      "nodeId": "40016212:200073",
+      "name": "CL-UI-01-LP"
+    },
+    {
+      "nodeId": "40016682:168591",
+      "name": "CL-UI-01-LP-02"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
