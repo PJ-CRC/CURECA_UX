@@ -256,3 +256,11 @@
 {"at":"2026-12-24T08:07:34.851Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Prototypes","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
 {"at":"2026-12-24T08:07:34.887Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Projects","tab":"","from":"Prototypes","fromTab":"","via":"nav"}
 {"at":"2026-12-24T08:08:52.592Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Projects","tab":"","from":"Prototypes","fromTab":"","via":"reload"}
+{"at":"2026-12-24T08:09:47.797Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Projects","tab":"","from":"Prototypes","fromTab":"","via":"reload"}
+{"at":"2026-12-24T08:09:49.938Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Projects","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-24T08:09:49.977Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"schedule","from":"Projects","fromTab":"","via":"nav"}
+{"at":"2026-12-24T08:09:51.602Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"schedule","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:09:51.605Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-24T08:09:56.117Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"LI-TSS-CMP-#-R#","key":"","el":"a","area":"main","to":"UX_Guide"}
+{"at":"2026-12-24T08:09:57.006Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Common_UX_Guide","tab":"spec","from":"Work","fromTab":"backlog","via":"link"}
+{"at":"2026-12-24T08:09:58.764Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Projects","tab":"","from":"Prototypes","fromTab":"","via":"back"}
