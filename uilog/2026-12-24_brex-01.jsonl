@@ -185,3 +185,12 @@
 {"at":"2026-12-24T08:08:57.289Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"기준 자료 변경 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T08:09:18.578Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"view","page":"Work","tab":"backlog","from":"Work","fromTab":"backlog","via":"reload"}
 {"at":"2026-12-24T08:09:25.491Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"Setting(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T08:23:12.419Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"업데이트 v#.#.#","key":"","el":"button","area":"nav","to":""}
+{"at":"2026-12-24T08:23:13.579Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"지금 업데이트","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-24T08:23:21.605Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"새로고침","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-24T08:23:29.833Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"view","page":"Work","tab":"backlog","from":"Work","fromTab":"backlog","via":"reload"}
+{"at":"2026-12-24T08:23:35.991Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"작업 기록","key":"tab-worklogs","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:23:35.992Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"worklogs","from":"Work","fromTab":"backlog","via":"tab"}
+{"at":"2026-12-24T08:23:36.501Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"worklogs","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:23:36.504Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"worklogs","via":"tab"}
+{"at":"2026-12-24T08:23:38.897Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
