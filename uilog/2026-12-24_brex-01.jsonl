@@ -150,3 +150,7 @@
 {"at":"2026-12-24T07:40:58.790Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"확인 · 반영","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:41:04.797Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"소모품 Trolley 상태값 Loading을 Preparing으로 바꿈DS-# · 고객 · #-#-#결정","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:41:08.120Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"답변하기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T07:41:16.477Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"STAT 운영 정책 논의 (DWP 배치 계획 기준 소모품 Trolley 구성 · 교체, STAT Storag","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T07:41:18.269Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"이동","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-24T07:41:27.576Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"확인 · 반영","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T07:41:34.663Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"적재 단계 화면을 Sample 적재처럼 적재 현황 중심으로 개편 (가이드는 팝업, 메인은 현황) — 다음 버","key":"","el":"button","area":"main","to":""}
