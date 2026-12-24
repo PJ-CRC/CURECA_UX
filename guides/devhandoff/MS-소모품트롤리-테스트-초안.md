@@ -155,7 +155,7 @@
 - 리셋 범위: 소모품 Trolley에 적재된 것 모두(소모품 · PK/IC · PCR의 검체 Trolley 몫), 모든 차례, 차례와 Trolley Name 연결(In use는 연결 유지)
   - 유지: PK/IC Tube ↔ Socket, PCR Box ↔ Socket, Standard Tube · Tub 관계. 다시 구성할 때 Socket을 스캔하면 새 몫으로 카운팅 (Tube · Box는 다시 스캔하지 않음)
   - Completed 잔여를 실어 구성한 소모품 Trolley도 똑같이 리셋
-- 「구성 있음」 = 그 검체 Trolley · STAT Storage에 연결된 소모품 Trolley가 있음 (Preparing 포함)
+- 「구성 있음」 = 그 검체 Trolley · STAT Storage에 연결된 소모품 Trolley가 있음 (Preparing 포함). 리셋으로 비워진 In use는 다시 적재하기 전까지 「구성 없음」
 - 동시 작업 없음: MS는 한 PC에서만 작업
 
 **리셋 Confirm**
@@ -243,7 +243,7 @@
 ### 5-5. Protocol Setting · Policy Setting 수정 조건
 
 - 장비 통합 상태가 Not Initialized 또는 Ready이고 **소모품 구성이 없을 때만** 수정 가능
-- Completed는 소모품 구성으로 보지 않음
+- Completed와 리셋으로 비워진 In use는 소모품 구성으로 보지 않음
 
 ### 5-6. 소모품 Trolley 개별 리셋 (LCR-01-01 [Reset])
 
@@ -422,7 +422,7 @@
 | 26 | POL-MAT-009 규칙 4 | Lot을 구성한 PCR Box는 MS_Confirm_030으로 재구성 | 구성품이 모두 미사용일 때만. 1개라도 썼으면 MS_Alert_039로 막음 |
 | 27 | POL-MAT-009 규칙 1, POL-INV-007 규칙 1 | 다른 박스와 섞어 쓰지 않음 | 사용자가 지킬 원칙이고 시스템이 걸러내지 못함을 명시 |
 | 28 | POL-TST-001 규칙 8, POL-SMP-007 정의 · 규칙 1 · 5 · 8 | Allow Protocol Changes Before Test가 On이면 Run 준비의 Check Test Protocol에서 Protocol을 바꿀 수 있음 | Run 준비 중 Protocol 변경 기능 제거. Protocol Setting에서 Apply한 Protocol로만 Run |
-| 29 | POL-TST-001 규칙 3, POL-TST-006 규칙 3 | 장비 통합 상태가 Not Initialized 또는 Ready일 때만 수정 가능 | 소모품 구성이 없어야 한다는 조건 추가 (Completed는 구성으로 보지 않음) |
+| 29 | POL-TST-001 규칙 3, POL-TST-006 규칙 3 | 장비 통합 상태가 Not Initialized 또는 Ready일 때만 수정 가능 | 소모품 구성이 없어야 한다는 조건 추가 (Completed와 리셋으로 비워진 In use는 구성으로 보지 않음) |
 
 ### 10-5. 정책서와 함께 바꿀 것
 
