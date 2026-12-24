@@ -98,12 +98,12 @@
         "page": "Patient Report"
       },
       "to": {
-        "node": "4424:61926"
+        "node": "4450:68031"
       },
-      "hash": "d7038076",
-      "at": "2026-12-24T11:25:50+09:00",
-      "by": "유병규",
-      "job": "J711"
+      "hash": "2ff5c252",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
     },
     {
       "from": {
@@ -128,12 +128,12 @@
         "page": "Patient Report"
       },
       "to": {
-        "node": "4:189466"
+        "node": "4450:73751"
       },
-      "hash": "dfed9c43",
-      "at": "2026-12-24T10:27:19+09:00",
-      "by": "유병규",
-      "job": "J707"
+      "hash": "b22aed3e",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
     },
     {
       "from": {
@@ -218,12 +218,12 @@
         "page": "Patient Report"
       },
       "to": {
-        "node": "2190:31315"
+        "node": "4450:71707"
       },
-      "hash": "9995b8f8",
-      "at": "2026-12-24T10:27:19+09:00",
-      "by": "유병규",
-      "job": "J707"
+      "hash": "9a67f1a1",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
     },
     {
       "from": {
@@ -704,6 +704,66 @@
       "at": "2026-12-24T10:27:19+09:00",
       "by": "유병규",
       "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:3610",
+        "name": "LR-PRT",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4450:67613"
+      },
+      "hash": "6859ec66",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:14902",
+        "name": "LR-PRT-03",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4450:72091"
+      },
+      "hash": "1c084c6f",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:13208",
+        "name": "LR-PRT-04",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4450:71853"
+      },
+      "hash": "4b75947f",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:15919",
+        "name": "LR-PRT-05",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4450:72771"
+      },
+      "hash": "92aa54a1",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
     }
   ]
 }
