@@ -11,7 +11,7 @@
 3. STAT은 STAT용 소모품 Trolley를 따로 구성함. 함께 Run Start하면 STAT 먼저, **Run 중간에 넣으면 마지막 순번**에 진행함 (3-2). STAT Run Start 뒤에는 회수 전까지 STAT Storage를 열 수 없음.
 4. 구성이 있는 검체 Trolley · STAT Storage에서 검체를 **넣거나 · 옮기거나 · 빼면**, Run Start 전(Batch ID 없음)이면 구성된 소모품 Trolley를 **상태와 관계없이 리셋**함. Batch ID가 있으면 검체 수정 불가 (5장).
 5. Tube · Socket · Tray 단위 모두 옮기거나 더할 수 있고, 구성 있는 쪽 소모품 Trolley를 리셋함 (5-2).
-6. 리셋 · 옮기기는 모두 **[Done] 때 반영**함. LCR-01-02 ~ 01-04에서 한 변경은 LCR-01-04 **[Save]와 [Next] 때 반영**하고, 필요 수량 차감과 MS_Confirm_032 · 033으로 바꾼 차례 연결도 함께 반영함. [Add new]는 저장하지 않고 LCR-01-03으로 이동만 함.
+6. 리셋 · 옮기기는 모두 **[Done] 때 반영**함. LCR-01-02 ~ 01-04에서 한 변경은 LCR-01-04 **[Save] 때 반영**하고, 필요 수량 차감과 MS_Confirm_032 · 033으로 바꾼 차례 연결도 함께 반영함. [Add new](LCR-01-03으로)와 [Next](LCR-01-05로)는 이동만 함.
 7. 소모품 Trolley 상태는 (없음) · Preparing · Ready · In use · Completed. **Run Start 뒤 In use는 Completed 전까지 유지되고 undocking 불가**. 해당 차례가 아니거나 Preparing이면 도킹되지 않고 Event로 알림 (4-2).
 8. 검체 Trolley가 Run 중이어도 소모품 Trolley는 고칠 수 있음(추가 · 제거 · 옮기기). In use Trolley 자체는 다른 차례나 검체용으로 쓸 수 없음. Completed 품목은 Run 중에도 다른 차례에 씀. 부족하면 장비가 Error.
 
@@ -118,7 +118,7 @@
 | LCR-01-04 · (없음) · Preparing · Ready | 적재 수량 / 필요 수량 |
 | LCR-01-04 · In use | 영역 · 타이틀만. 필요 수량이 추가되면 추가된 항목만 (예: 0 ea / 192 ea (2 racks)) |
 
-- 차감 시점: LCR-01-04의 **[Save]와 [Next] 둘 다** (둘 다 저장함)
+- 차감 시점: LCR-01-04의 **[Save]**
 
 **다른 차례의 소모품 Trolley를 스캔할 때 (LCR-01-02)**
 
@@ -132,7 +132,7 @@
 | 다른 차례의 Completed | 이어서 쓸지, 위치값을 지울지 물음 (MS_Confirm_032 [Continue] / [Reset] / [X]). 어느 쪽이든 이전 차례 연결은 풀리고 잔여 수량은 유지 |
 | 다른 차례의 In use | 막음 (MS_Alert_041) |
 
-- 032 · 033으로 바꾼 연결은 LCR-01-04 [Save]와 [Next] 때 반영
+- 032 · 033으로 바꾼 연결은 LCR-01-04 [Save] 때 반영
 - 다른 차례로 연결한 뒤 이전 차례: Completed는 Completed 유지, Preparing · Ready는 (없음)으로 변경
 - In use 소모품 Trolley는 검체 적재 화면(SAM-03-01 · 03-03)에서 스캔해도 MS_Alert_041로 막음
 
@@ -140,7 +140,7 @@
 
 - 추가 · 제거 · 옮기기 모두 가능. 필요 수량을 못 채우면 LCR-01-04 [Next], LCR-01-05 [Done] 불가
 - [Save], [Next], [Done]을 눌러도 배지는 **In use** 유지
-- 작업 중 Lock해 Running으로 돌아가도 막지 않고 [Save], [Next], [Done]을 반영함. 실물과 데이터가 어긋나면 장비가 Error → Error 상태에서 다시 들어가 고침
+- 작업 중 Lock해 Running으로 돌아가도 막지 않고 [Save], [Done]을 반영함. 실물과 데이터가 어긋나면 장비가 Error → Error 상태에서 다시 들어가 고침
 
 ## 5. 검체가 바뀔 때 · 소모품 Trolley 리셋
 
@@ -166,7 +166,7 @@
 
 **리셋 Confirm**
 
-- **처음 한 번만** 묻고, 마지막 화면 [Done] 때 반영 (LCR은 LCR-01-04 [Save], [Next] 때). 그전에 메뉴를 벗어나면 아무것도 반영 안 됨
+- **처음 한 번만** 묻고, 마지막 화면 [Done] 때 반영 (LCR은 LCR-01-04 [Save] 때). 그전에 메뉴를 벗어나면 아무것도 반영 안 됨
   - 예: 검체 Trolley A의 Socket에 Tube 5개 추가 → 첫 Tube 때만 물음
   - 다른 쪽(B)의 소모품 Trolley가 새로 걸리면 다시 물음
 - 기존 Confirm과 같이 걸리면 MS_Confirm_031만 노출. 구성 없으면 기존 Confirm 노출
@@ -334,7 +334,7 @@
 | LCR-01-04 · 01-04-01 | 필요 항목 외 소모품/시약 스캔 | MS_Alert_040. 이어서 쓰는 Trolley의 잔여 항목이 필요 항목 외면 「적재 수량 / -」 표기 |
 | LCR-01-04 | [Add new] | LCR-01-03으로 이동만 함 (저장 안 함). [Save]를 누르기 전이거나 (저장 후 변경한 경우 포함) 5번째 Tray를 구성하고 [Save]를 누른 뒤에는 비활성화. Trolley당 Tray는 최대 5개 |
 | LCR-01-04 | [Save] | 저장하지 않은 변경 사항이 있으면 활성화. Tray & 하위 데이터 저장, 필요 수량 차감, 현재 화면 유지 & MS_Toast_006 |
-| LCR-01-04 | [Next] | 필요 수량을 모두 채우면 활성화. 저장 & 차감 뒤 LCR-01-05로 이동 |
+| LCR-01-04 | [Next] | 필요 수량을 모두 채우면 활성화. LCR-01-05로 이동만 함 (저장 안 함) |
 | LCR-01-05 | Tray 스캔 | LCR-01-03에서 스캔한 Tray만 적재 가능 (이전에 [Save]로 저장한 해당 차례의 Tray 포함). 소모품/시약이 적재된 그 외 Tray는 MS_Alert_001. 빈 Tray는 1F에 적재 가능 |
 | LCR-01-05 | 적재한 Tray 개수 | 이미 floor에 적재된 Tray가 있는 Trolley는 적재된 개수부터 노출 (예: 4/6) |
 | LCR-01-05 | [Done] | floor에 적재한 Tray 기준으로 필요 수량을 충족하고 1F에 빈 Tray를 적재하면 활성화. 저장 뒤 도킹된 Trolley면 In use, 그 외 Ready. LCR-01-01로 이동 |
@@ -416,9 +416,9 @@
 
 | No | 정책서 | 지금 정책서 | 바꿀 내용 |
 |---|---|---|---|
-| 14 | POL-MAT-002 규칙 1 | [Done]을 누를 때 한꺼번에 저장 | LCR-01-04 [Save] · [Next]도 저장 ([Save] 뒤 나가면 Preparing). LCR-01-04 버튼은 [Add new](이동만) · [Save] · [Next]이고 Trolley당 Tray는 최대 5개 (초과 스캔은 MS_Alert_043) |
+| 14 | POL-MAT-002 규칙 1 | [Done]을 누를 때 한꺼번에 저장 | LCR-01-04 [Save]도 저장 (저장 뒤 나가면 Preparing). LCR-01-04 버튼은 [Add new](이동만) · [Save] · [Next](이동만)이고 Trolley당 Tray는 최대 5개 (초과 스캔은 MS_Alert_043) |
 | 17 | POL-MAT-007 규칙 3 | 필요 항목 외 스캔은 MS_Confirm_027 뒤 적재 | MS_Alert_040으로 막음. 리셋된 Tray는 026 없이 카운팅. 026으로 옮겨 이전 차례가 모자라면 Preparing. 같은 검체 Trolley의 다른 차례 Tray도 026 |
-| 18 | POL-MAT-007 규칙 4 · 5 | [Done] 기준으로 저장 · 셈 | LCR-01-04 [Save]와 [Next]에서 차감, 화면 · 상태별 노출 (4-2) |
+| 18 | POL-MAT-007 규칙 4 · 5 | [Done] 기준으로 저장 · 셈 | LCR-01-04 [Save]에서 차감, 화면 · 상태별 노출 (4-2) |
 | 19 | POL-MAT-007 규칙 1 ~ 5 · 7, POL-MAT-008 정의 · 규칙 11 | [Skip], MS_Confirm_027 | [Skip] 삭제, MS_Confirm_027 → MS_Alert_040 |
 | 20 | POL-MAT-006 · 007 · 008 | 스캔 화면 [Next] | 삭제 (PKI-01 · LPR-01 안내 화면 [Next]는 유지, LCR-01-04는 [Done]을 [Next]로 변경) |
 | 21 | POL-MAT-003 Confirm 표 | LCR-01-02 새 Confirm 없음 | MS_Confirm_032 · 033 추가. 소모품 Trolley 구성이 있는 검체 항목이면 기존 Confirm 대신 MS_Confirm_031만 노출 |
