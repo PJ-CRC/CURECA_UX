@@ -15,8 +15,8 @@
     "figma_plugin/code.js",
     "docs/claude/transfer.md"
   ],
-  "status": "열림",
-  "reply": "",
-  "doneAt": "",
-  "doneBy": ""
+  "status": "반영함",
+  "reply": "시스템쪽 반영했습니다. (v0.48.11)",
+  "doneAt": "2026-12-24T11:17:19+09:00",
+  "doneBy": "최고관리자"
 }
