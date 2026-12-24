@@ -156,3 +156,5 @@
 {"at":"2026-12-24T07:41:34.663Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"적재 단계 화면을 Sample 적재처럼 적재 현황 중심으로 개편 (가이드는 팝업, 메인은 현황) — 다음 버","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:43:30.175Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"STAT 운영 정책 논의 (DWP 배치 계획 기준 소모품 Trolley 구성 · 교체, STAT Storag","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:43:42.671Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"MS_Alert_#을 첫 스캔 · 완료 화면에도 둘지, 위치 스캔 전 항목 교체 때 ToastDS-# · 내","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T07:43:54.987Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T07:43:54.990Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"decisions","via":"tab"}
