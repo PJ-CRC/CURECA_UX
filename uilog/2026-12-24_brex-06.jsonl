@@ -102,3 +102,7 @@
 {"at":"2026-12-24T05:02:09.256Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"view","page":"Setup","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-24T05:02:39.710Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"view","page":"Setup","tab":"","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-24T05:02:43.045Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"minutes","label":"#-#-#(화) #:# · MS 소모품 트롤리 리뉴얼 화면 리뷰작성자 - 정다예 외 #명화면 피드백, 기타","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:02:44.883Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"minutes","label":"#-#-#(월) #:# · MS 소모품 트롤리 리뉴얼 화면 리뷰 및 현재 큐레카 현황 공유작성자 - 서보경전","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:02:45.670Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"minutes","label":"#-#-#(화) #:# · 잔여 업무 공유 및 MS 소모품 트롤리 관련 논의작성자 - 하승현 외 #명잔여 업","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:02:48.100Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"minutes","label":"#-#-#(수) #:# · PCR 시약 Lot 구성 화면 및 MS 리뉴얼 방향성 논의작성자 - 정다예 외 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:02:51.017Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"minutes","label":"#-#-#(금) #:# · Inventory 및 MS 소모품 트롤리 리뉴얼 화면 리뷰작성자 - 정다예Inve","key":"","el":"button","area":"main","to":""}
