@@ -43,7 +43,6 @@
 | [DS-0040](DS-0040.md) | MS_Alert_001을 첫 스캔 · 완료 화면에도 둘지, 위치 스캔 전 항목 교체 때 Toast | 내부 | POL-MAT-005 | LI-TSS-PSI-SAM-01-01, LI-TSS-PSI-SAM-01-04, LI-TSS-PSI-SAM-02-01, LI-TSS-PSI-SAM-02-02, LI-TSS-PSI-SAM-02-03, LI-TSS-PSI-SAM-03-01, LI-TSS-PSI-SAM-03-02, LI-TSS-PSI-SAM-03-03 | 2026-12-03 | 종료 |
 | [DS-0052](DS-0052.md) | 계정 만들기에서 고를 수 있는 User Type — Service · Admin 모두 Admin · User (Service 계정은 1개, 새로 만들지 않음. 2026-12-13 다시 결정) | 내부 | POL-ACC-002 | TI-STN-05-01-P | 2026-12-13 | 종료 |
 | [DS-0054](DS-0054.md) | Service 계정의 User Type은 바꿀 수 없음 (2026-12-13 「마지막」 뺌) | 내부 | POL-ACC-002 | TI-STN-05-03-P | 2026-12-13 | 종료 |
-| [DS-0068](DS-0068.md) | STAT 운영 정책 논의 (DWP 배치 계획 기준 소모품 Trolley 구성 · 교체, STAT Storage용 소모품 Trolley 우선 투입) | 고객 | POL-MAT-007, POL-LOD-001, POL-LOD-003, POL-SMP-008 | LI-TSS-PSI-01, LI-TSS-DXI-01 | 2026-12-16 | 종료 |
 
 ## 종료 (따로 요청할 때만 보여 줌)
 
@@ -53,6 +52,7 @@
 | [DS-0071](DS-0071.md) | T-IOS 설정 저장(적용)은 L-IOS에 가능 여부를 먼저 조회하고, L-IOS는 불가 사유를 3가지로 나눠 응답함 | 내부 | POL-TST-001, POL-TST-006 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 종료 |
 | [DS-0070](DS-0070.md) | 소모품 Trolley 장착 정보가 있으면 T-IOS Protocol · Policy Setting 저장(적용)을 막고 새 얼럿을 보여 줌 — 적용 조건이 두 가지로 적혀 있음 | 내부 | POL-TST-001, POL-TST-006, POL-MAT-007 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 종료 |
 | [DS-0069](DS-0069.md) | T-IOS Protocol · Policy · LIS · Tube · Assay Setting은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 바꿀 수 있고, 그 밖에는 UI 입력 컨트롤을 비활성화함 | 내부 | POL-TST-001, POL-TST-006, POL-TST-009, POL-SYS-001 | TI-STN-01, TI-STN-03-01, TI-STN-03-02, TI-SVS-01, TI-STN-04-01-T | 2026-12-24 | 종료 |
+| [DS-0068](DS-0068.md) | STAT 운영 정책 논의 (DWP 배치 계획 기준 소모품 Trolley 구성 · 교체, STAT Storage용 소모품 Trolley 우선 투입) | 고객 | POL-MAT-007, POL-LOD-001, POL-LOD-003, POL-SMP-008 | LI-TSS-PSI-01, LI-TSS-DXI-01 | 2026-12-16 | 종료 |
 | [DS-0067](DS-0067.md) | DX 소모품/시약 입고 정책 논의건 (사용 이력 있는 소모품 · 시약의 Dx 적재 제한) | 고객 | POL-LOD-002, POL-INV-007, POL-INV-004 | LI-TSS-DXI, LI-TSS-DXI-01, LI-TSS-DXI-02, LI-TSS-DXI-03, LI-TSS-DXI-04, LI-TSS-DXI-05, LI-TSS-DXI-06 | 2026-12-16 | 종료 |
 | [DS-0066](DS-0066.md) | Extraction Protocol Setting (View) Plate 7 이름이 EB인지 — Plate 7도 N/A로 결정 (M9600 Plate 배치) | 내부 | POL-TST-007 | TI-STN-03-02-02-V | 2026-12-14 | 종료 |
 | [DS-0065](DS-0065.md) | M9600 쓰지 않는 Plate 5 · 7 이름을 Not Used에서 N/A로 표시함 | 내부 | POL-TST-007 | TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-02-02, TI-SPT-01-03, LI-SPT-01-03 | 2026-12-14 | 종료 |
