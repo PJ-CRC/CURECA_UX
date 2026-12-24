@@ -326,6 +326,7 @@
 | LCR-01-01 | [Reset] | MS_Confirm_034 (5-6) |
 | LCR-01-01 | [Set up] | 선택한 차례의 LCR-01-02로 이동 (4-2) |
 | LCR-01-02 | 검체 적재 trolley 스캔 | 구성 없음: MS_Confirm_012 / 구성 있음: MS_Confirm_031 |
+| LCR-01-02 | PSI-01에서 선택한 검체 Trolley 스캔 | MS_Alert_001로 막음 (MS_Confirm_012 · 031 미노출) |
 | LCR-01-02 | 다른 차례의 소모품 Trolley 스캔 | 4-2 표 |
 | LCR-01-03 | 검체 적재 tray 스캔 | 구성 없음: MS_Confirm_009 / 구성 있음: MS_Confirm_031 |
 | LCR-01-03 | 다른 차례(같은 검체 Trolley의 다른 차례 포함) 몫 소모품 Tray 스캔 | MS_Confirm_026. 이전 차례가 Ready이고 필요 수량이 모자라면 Preparing으로 변경. 리셋으로 연결이 끊긴 Tray, Completed된 소모품 Trolley의 Tray, MS_Confirm_032 · 033으로 연결한 Trolley의 Tray는 026 미노출 |
@@ -429,6 +430,7 @@
 | 23 | POL-MAT-002 ~ 005 · 007, POL-LOD-001의 화면 ID | 옛 LCR-01-0x · 02-0x | LCR-01-01 ~ 01-05, 01-04-01 |
 | 30 | POL-MAT-007 규칙 10 · 11 | 1F에 반드시 빈 Tray를 넣음 ([Done] 조건 없음) | LCR-01-05 [Done]은 Tray를 1개 이상 적재하면 활성화. 필요 수량을 floor에 모두 적재하고 1F에 빈 Tray를 적재해야 Ready, 하나라도 모자라면 Preparing (도킹된 Trolley는 In use 유지). LCR-01-05에는 LCR-01-03에서 스캔한 Tray와 빈 Tray만 적재 가능. 이어서 쓰는 Trolley는 2F~6F Tray를 최대 5개에 포함하고, 1F의 반환된 Tray는 빈 Tray로 교체해야 Ready |
 | 32 | POL-MAT-007 규칙 6 · 7 | Step 1 guide Popup | Loading Guide로 이름 변경 (Basic Guide · Standard Tube · Tub 탭) |
+| 33 | POL-MAT-007 규칙 12 | 검체 Tray가 적재된 Trolley를 스캔하면 MS_Confirm_012 | PSI-01에서 선택한 검체 Trolley는 MS_Alert_001로 막음 |
 
 ### 10-4. 리셋 · Lot · Protocol
 
