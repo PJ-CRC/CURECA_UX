@@ -1,13 +1,13 @@
 ---
 author: 서보경
 authorId: bkseo
-updatedAt: 2026-12-24T14:50:34+09:00
+updatedAt: 2026-12-24T14:50:51+09:00
 ---
 운영 정책(팀즈)
+**T-IOS 설정 변경 정책**
 
 **1\. 장비 통합 상태에 따른 설정 변경 정책**
-
-  1) 다음의 설정 기능은 장비 통합 상태가 Not Initialized 또는 Ready인 경우에만 설정 변경을 허용하며, 이외의 설정 기능은 장비 통합 상태와 관계없이 설정 변경을 허용한다.
+1) 다음의 설정 기능은 장비 통합 상태가 Not Initialized 또는 Ready인 경우에만 설정 변경을 허용하며, 이외의 설정 기능은 장비 통합 상태와 관계없이 설정 변경을 허용한다.
     - Protocol Setting, Policy Setting, LIS Setting, Tube Setting, Assay Setting
 2) 상기 설정 기능은 설정 변경이 허용되지 않는 상태에서 UI 입력 컨트롤을 비활성화하여 설정 변경을 차단한다.
 
