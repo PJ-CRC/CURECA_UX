@@ -193,8 +193,7 @@ table.sh .mf,table.sh .mfh{width:6px !important;min-width:6px !important;max-wid
 table.sh .mf:hover,table.sh .mfh:hover{background:var(--accent) !important}
 table.sh thead tr.hbrow th{height:12px;padding:0;min-width:0;line-height:0;font-size:0}   /* 막대 자리: 머리말 맨 아래 빈 줄(본문 첫 줄을 가리지 않게) */
 .hbar[hidden]{display:none}
-table.sh{border-collapse:separate;border-spacing:0;font-size:12.5px;width:max-content;min-width:100%}
-.sheetw.stg table.sh{min-width:0}   /* STAgora: 칸 너비 고정 - 남는 자리로 글 칸을 늘리지 않음 */
+table.sh{border-collapse:separate;border-spacing:0;font-size:12.5px;width:max-content}   /* 칸 폭은 늘 글 길이대로 - 시트에서 날짜 열을 접어도 남는 자리로 칸을 늘리지 않음(2026-12-24) */
 table.sh th,table.sh td{padding:4px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);max-width:300px;vertical-align:middle;white-space:pre-wrap;word-break:break-word;line-height:1.45}
 table.sh td{min-width:56px}
 /* 세부 일정 접기 · 펼치기(주간보고 일정표) */
