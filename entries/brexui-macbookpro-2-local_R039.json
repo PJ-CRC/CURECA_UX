@@ -2,8 +2,8 @@
   "id": "brexui-macbookpro-2-local_R039",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-24T18:23:08+09:00",
+  "status": "완료",
+  "at": "2026-12-24T18:27:50+09:00",
   "createdAt": "2026-12-24T18:22:40+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -18,11 +18,76 @@
   "type": "요청",
   "layout": "",
   "text": "업데이트 라벨이 없는대?",
-  "note": "작업규칙 STAgora 작업규칙대로 처리 - Figma 파일 열고 업데이트 라벨이 빠진 화면 확인 중",
-  "shot": "",
-  "shots": [],
+  "note": "작업규칙 STAgora 작업규칙대로 처리 - R038에서 붙였다고 적은 화면 옆 업데이트 라벨 4개가 Figma에 없어서 새로 붙였습니다. R036에서 빠진 CM-LOG 라벨 줄 3개도 더했습니다.\n\n**[새로 붙인 라벨 (12/24, 마지막 라벨 바로 아래, `ver` v1.0 변형 - 앞 라벨과 다른 색)]**\n- CL-TRE: `v2.0 update : 12/24` / `[*] 날짜 및 숫자 기본 정책 참고 추가` (앞 라벨 v1.9는 노란색 v0.1 변형)\n- CL-FAQ-02-T: `v1.0 update : 12/24` / `[*] 날짜 및 숫자 기본 정책 참고 추가`\n- CL-FAQ-02-01: 위와 같음\n- CL-FAQ-02-01/Case1: 위와 같음\n\n**[줄을 더한 라벨 (R036 「숫자 형식 간략 표시 추가」가 Revision History에는 있지만 라벨에는 없었음)]**\n- CM-LOG (x 24392) · CM-LOG (x 95497) v5.0 라벨: `[5.3] 숫자 형식 간략 표시 추가` 줄 더함\n- CM-LOG/Case1 v5.0 라벨: `[6.3.3][6.3.6] 숫자 형식 간략 표시 추가` 줄 더함\n- 13-1 「같은 버전 안에서 다시 고친 내용」대로 같은 v5.0 라벨을 최종 내용으로 고쳐 써서 Revision History 문구와 맞췄습니다\n\n**[확인한 것]**\n- 오늘(12/24) 헤더 날짜가 바뀐 화면 23개의 옆을 모두 봤습니다. R033 라벨 19개는 다 있었고, 빠진 것은 위 4개(R038 화면)뿐이었습니다\n- 새 라벨과 늘어난 라벨은 다른 노드와 겹치지 않습니다(스크린샷으로 글자 확인)\n\n**[확인 필요]**\n- C1 R038 note에는 「화면 옆 라벨 4개」를 붙였다고 적혀 있지만 실제로는 들어가지 않았습니다. 그때 고친 디스크립션 · 헤더 · Revision History는 그대로 있습니다(헤더 Date 2026.12.24 확인)\n- C2 CM-LOG (x 24392) v5.0 라벨 자리에 숨은 글 레이어 `12/24`(40021028:188397, 페이지 바로 아래)가 있습니다. 보이지 않아 그대로 두었습니다. 필요 없으면 지워 주세요\n\n[참고]\n- 라벨은 프레임 바깥에 있어 화면 프레임 안은 바뀌지 않았습니다. Figma 토큰이 없지만 프레임 캡처는 앞 요청(R036 · R038) 때와 같아 다시 찍지 않았습니다\n- 라벨 컴포넌트(`ver`, 라이브러리)는 변형마다 안쪽 글 이름이 달라 채우기 작업(fill)으로 넣지 않고, 기존 라벨을 복제해 변형만 바꿔 넣었습니다(R033과 같은 방법)\n- 언어셋 · 디자이너 전달: 해당 없음\n\n규칙 점검: 6-1 · 10-13-1 화면 옆 라벨(프레임 오른쪽 위 바깥 · 이전 버전과 다른 변형 · 새 라벨은 기존 라벨 바로 아래 · 라벨과 Revision History 같은 문구) · 주의 「같은 버전 안에서 다시 고친 내용」 / 화면 나눠 그리기 안 함 - 라벨 7개를 한 번의 호출로 고침",
+  "shot": "shots/brexui-macbookpro-2-local_R039.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R039.jpg",
+      "nodeId": "40007070:157567",
+      "frame": "CL-TRE"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R039-2.jpg",
+      "nodeId": "40006904:165723",
+      "frame": "CL-FAQ-02-T"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R039-3.jpg",
+      "nodeId": "40006904:164840",
+      "frame": "CL-FAQ-02-01"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R039-4.jpg",
+      "nodeId": "40006904:164919",
+      "frame": "CL-FAQ-02-01/Case1"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R039-5.jpg",
+      "nodeId": "40019501:179243",
+      "frame": "CM-LOG"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R039-6.jpg",
+      "nodeId": "40009094:132785",
+      "frame": "CM-LOG"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R039-7.jpg",
+      "nodeId": "40017334:165783",
+      "frame": "CM-LOG/Case1"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "40007070:157567",
+      "name": "CL-TRE"
+    },
+    {
+      "nodeId": "40006904:165723",
+      "name": "CL-FAQ-02-T"
+    },
+    {
+      "nodeId": "40006904:164840",
+      "name": "CL-FAQ-02-01"
+    },
+    {
+      "nodeId": "40006904:164919",
+      "name": "CL-FAQ-02-01/Case1"
+    },
+    {
+      "nodeId": "40019501:179243",
+      "name": "CM-LOG"
+    },
+    {
+      "nodeId": "40009094:132785",
+      "name": "CM-LOG"
+    },
+    {
+      "nodeId": "40017334:165783",
+      "name": "CM-LOG/Case1"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [],
