@@ -1,0 +1,14 @@
+{
+  "rev": "20261224-164145_brex-01",
+  "by": "서보경",
+  "at": "2026-12-24T16:41:45+09:00",
+  "note": "직접 수정(자동 기록): 규칙 17 추가: MB Tube · Buffer Cartridge · PCR Reagent만 꺼낸 뒤 일부 사용된 잔여 품목 재적재 허용, 그 밖의 Consumable · Reagent는 사용 이력이 있으면 Alert를 보여 주고 적재하지 않음(Alert 번호는 화면 반영 때 정함)",
+  "base": "20261223-175905_brex-01",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "lod/POL-LOD-002.md",
+  "orig": true,
+  "auto": true,
+  "work": "J548"
+}
