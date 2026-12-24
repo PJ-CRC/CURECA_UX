@@ -68,3 +68,4 @@
 {"at":"2026-12-24T01:39:29.285Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"view","page":"Home","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-24T01:59:06.844Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"view","page":"Home","tab":"","from":"Figma_Workbench","fromTab":"","via":"reload"}
 {"at":"2026-12-24T01:59:10.580Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Home","tab":"","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-24T01:59:10.622Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"view","page":"Agents","tab":"","from":"Home","fromTab":"","via":"nav"}
