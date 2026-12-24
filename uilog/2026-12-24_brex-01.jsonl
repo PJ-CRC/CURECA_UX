@@ -215,3 +215,4 @@
 {"at":"2026-12-24T08:28:17.815Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"고른 항목으로 화면설계 작업(Case #) 요청","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T08:28:19.195Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"바꾸고 요청","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-24T08:28:21.640Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"Workbench에서 보기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-24T08:28:21.874Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"backlog","via":"direct"}
