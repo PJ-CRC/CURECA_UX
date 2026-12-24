@@ -2,8 +2,8 @@
   "id": "brex-01_R030",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-24T17:28:20+09:00",
+  "status": "보류",
+  "at": "2026-12-24T17:30:57+09:00",
   "createdAt": "2026-12-24T17:28:19+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,16 +18,41 @@
   "type": "화면설계 작업 · 1단계 시작",
   "layout": "",
   "text": "화면설계서 작업대기 · Setting · TI-STN-04-01-T 외 1화면의 반영 대기 2항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n\nTI-STN-04-01-T Interface Configuration\n- TI-STN-04-01-T-R05 [논의 결정] 변경 전: 2 Transport Protocol · 3 Order Reception Mode · 4 T-IOS Network · 6 LIS Network 입력 컨트롤과 5 [Save] (장비 통합 상태 조건 없음) → 변경 후: 디스크립션에 넣음: 2 · 3 · 4 · 6 입력 컨트롤과 5 [Save] 활성화 조건에 두 줄씩 「장비 통합 상태가 Not Initialized 또는 Ready일 때만 설정 변경 · 저장 가능」 · 「그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 그 입력 컨트롤 · [Save] 버튼 비활성화 (Disabled)」 (4 Port의 Push Mode 조건 · 5의 수정 내역 조건은 그대로 두고 더함) (근거: DS-0069, POL-SYS-001, 기준 TI-STN-08-P 6)\n\nTI-STN-04-02-T Code Mapping\n- TI-STN-04-02-T-R04 [논의 결정] 변경 전: 4 [Edit] · 5 [Save] (장비 통합 상태 조건 없음) → 변경 후: 디스크립션에 넣음: 4 [Edit] · 5 [Save] 활성화 조건에 두 줄씩 「장비 통합 상태가 Not Initialized 또는 Ready일 때만 수정 · 저장 가능」 · 「그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Edit] · [Save] 버튼 비활성화 (Disabled)」 (5의 수정 내역 조건은 그대로 두고 더함) (근거: DS-0069, POL-SYS-002, 기준 TI-STN-08-P 6)",
-  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중",
+  "note": "케이스 1 · 1단계 · 작업 기록 20261224-서보경-lis-setting-status-lock — 요건 목록을 정리했고 진행 여부 확인을 기다립니다.\n\n**요건 목록**\n- 요건 1. 장비 통합 상태가 Not Initialized 또는 Ready일 때만 설정 변경 · 저장, 그 밖의 상태에서는 입력 컨트롤 · 버튼 비활성화(Disabled)를 디스크립션에 적음\n  - 대상: Interface Configuration (TI-STN-04-01-T) · Code Mapping (TI-STN-04-02-T), 둘 다 케이스 1(작업방에 그려진 화면 부분 수정)\n  - 흐름: 장비 상태값에 닿는 변경으로 보고 정책 전부 · 장비 상태를 읽음, 1 → 2 → 3 → 4 → 5단계\n  - UI 작업: 대상 아님(디스크립션만 더함)\n- 다른 화면: 없음 (두 탭끼리만 서로 부름, L-IOS 짝 화면 없음. 같은 결정을 따르는 다른 설정 화면은 각자 반영 대기 항목이 있음)\n- 영향 화면(다른 메뉴): 없음, 2단계에서 정책으로 다시 찾음\n\n**이번에 반영할 반영 대기 항목** (작업대기에서 고른 2항목, 상태를 「작업 중」으로 바꿈)\n- Interface Configuration #2 · #3 · #4 · #6 입력 컨트롤과 #5 [Save]: 「장비 통합 상태가 Not Initialized 또는 Ready일 때만 설정 변경 · 저장 가능」 · 「그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 그 입력 컨트롤 · [Save] 버튼 비활성화 (Disabled)」 (TI-STN-04-01-T-R05)\n- Code Mapping #4 [Edit] · #5 [Save]: 「… Not Initialized 또는 Ready일 때만 수정 · 저장 가능」 · 「그 밖의 상태 … [Edit] · [Save] 버튼 비활성화 (Disabled)」 (TI-STN-04-02-T-R04)\n- 두 화면에 다른 반영 대기 항목은 없음\n\n규칙 점검: 1단계 절차 1 ~ 4 지킴, 절차 5 확인 기다림\n작업 기준: basis 2026-12-24 17:30 · 작업규칙 CURECA 작업규칙 (rules) · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens\n\n**[답해 주실 것]**\nQ1 위 요건 목록과 흐름대로 진행할까요?\n  - 이대로 진행 (2단계로)\n      고르면: 정책서 POL-SYS-001 · POL-SYS-002와 장비 상태를 읽고, 두 화면 디스크립션에 조건을 넣는 데까지 이어 갑니다.\n  - 고칠 곳 있음 (직접 적음)\n      고르면: 적어 주신 대로 요건 목록을 고친 뒤 다시 확인받습니다.\n  화면설계서 작업대기에서 고른 두 항목 그대로 요건 하나로 정리했습니다. 작업규칙 1단계는 진행 전에 요건 목록을 꼭 확인받습니다.\n  근거: TI-STN-04-01-T-R05 · TI-STN-04-02-T-R04 · DS-0069",
   "shot": "",
   "shots": [],
   "images": [],
   "frames": [],
   "marks": [],
-  "ask": null,
+  "ask": {
+    "free": true,
+    "items": [
+      {
+        "no": "Q1",
+        "q": "위 요건 목록과 흐름대로 진행할까요?",
+        "options": [
+          {
+            "t": "이대로 진행 (2단계로)",
+            "rec": false,
+            "why": "",
+            "then": "정책서 POL-SYS-001 · POL-SYS-002와 장비 상태를 읽고, 두 화면 디스크립션에 조건을 넣는 데까지 이어 갑니다."
+          },
+          {
+            "t": "고칠 곳 있음 (직접 적음)",
+            "rec": false,
+            "why": "",
+            "then": "적어 주신 대로 요건 목록을 고친 뒤 다시 확인받습니다."
+          }
+        ],
+        "note": "화면설계서 작업대기에서 고른 두 항목 그대로 요건 하나로 정리했습니다. 작업규칙 1단계는 진행 전에 요건 목록을 꼭 확인받습니다.",
+        "basis": "TI-STN-04-01-T-R05 · TI-STN-04-02-T-R04 · DS-0069"
+      }
+    ],
+    "q": "Q1에 답해 주세요"
+  },
   "replies": [],
   "raws": [],
-  "work": "",
+  "work": "20261224-서보경-lis-setting-status-lock",
   "handoff": null,
   "prevNote": null,
   "uid": "JKSB-R030",
