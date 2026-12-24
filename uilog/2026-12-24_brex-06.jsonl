@@ -290,3 +290,4 @@
 {"at":"2026-12-24T08:14:19.718Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"spec","label":"Load Materials L-IOSLI-TSS-DXI반영 대기 #기준 기록 전정책 변경 #","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-24T08:14:23.378Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"spec","label":"Select positions to remove L-IOSLI-TSS-CMP-#반영 대기 #기준 기록 전","key":"","el":"button","area":"doc","to":""}
 {"at":"2026-12-24T08:14:25.408Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"backlog","from":"Common_UX_Guide","fromTab":"spec","via":"back"}
+{"at":"2026-12-24T08:15:34.742Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"LI-TSS-CMP-#-R#","key":"","el":"a","area":"main","to":"UX_Guide"}
