@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J534",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-24T15:25:56+09:00",
+  "from": "2026-12-24T15:24:13+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "논의 대상: DS-0077 (J534)",
+  "models": {
+    "claude-opus-5-5": 18
+  },
+  "calls": 18,
+  "input": 34,
+  "cacheWrite": 60473,
+  "cacheRead": 1085828,
+  "output": 10723,
+  "total": 1157058,
+  "usd": 0.9155,
+  "status": "확인 대기",
+  "workMin": 1.6
+}
