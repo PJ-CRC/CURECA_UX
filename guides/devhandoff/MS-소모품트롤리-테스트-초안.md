@@ -107,7 +107,7 @@
 
 | 모듈 상태 | [Set up] |
 |---|---|
-| Running · Pausing · Initializing · Stopping | 비활성화 (움직이는 중, 목록 회색) |
+| Running · Pausing · Initializing · Stopping | 비활성화 (움직이는 중) |
 | Not Initialized · Ready · Paused · Error | 활성화. 고장 Error, 연결 끊김 · 시스템 오류도 Error로 봄 |
 
 **필요 수량 (Required Quantity)**
