@@ -70,3 +70,6 @@
 {"at":"2026-12-24T02:19:03.644Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Common_UX_Guide","tab":"rule","label":"업데이트 v#.#.#","key":"","el":"button","area":"nav","to":""}
 {"at":"2026-12-24T02:19:04.700Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Common_UX_Guide","tab":"rule","label":"지금 업데이트","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-24T02:19:25.526Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Common_UX_Guide","tab":"rule","label":"새로고침","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-24T02:19:25.609Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Common_UX_Guide","fromTab":"rule","via":"reload"}
+{"at":"2026-12-24T02:19:28.414Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Common_UX_Guide","tab":"rule","label":"문서 수정#","key":"editBtn","el":"button","area":"doc","to":""}
+{"at":"2026-12-24T02:19:30.956Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Common_UX_Guide","tab":"rule","label":"#. 기획서 작성 정책보류","key":"","el":"menuitem","area":"doc","to":""}
