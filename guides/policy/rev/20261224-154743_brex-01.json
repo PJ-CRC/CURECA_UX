@@ -1,0 +1,14 @@
+{
+  "rev": "20261224-154743_brex-01",
+  "by": "서보경",
+  "at": "2026-12-24T15:47:43+09:00",
+  "note": "직접 수정(자동 기록): 정의 · 규칙 1 · 5 · 8 Check Test Protocol 단계 없앰 (Run 준비 단계에서 빼고, 규칙 1은 Protocol Setting의 Applied Protocol로 Run함으로 바꿈, 규칙 5 없앰, 규칙 8의 Allow Protocol Changes Before Test 문장 뺌). cids에서 LI-RUN-02-01 뺌",
+  "base": "20261208-184309_brex-01-2",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "smp/POL-SMP-007.md",
+  "orig": true,
+  "auto": true,
+  "work": "J536"
+}
