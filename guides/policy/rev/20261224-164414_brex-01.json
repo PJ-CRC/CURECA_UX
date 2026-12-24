@@ -1,0 +1,14 @@
+{
+  "rev": "20261224-164414_brex-01",
+  "by": "서보경",
+  "at": "2026-12-24T16:44:14+09:00",
+  "note": "직접 수정(자동 기록): 규칙 4: 새 Sample Trolley를 이어서 Run Start하면 그 Consumable Trolley는 앞 Sample Trolley의 마지막 Consumable Trolley(PK/IC 반환)와 그 사이 STAT까지 마친 뒤 투입함(그때까지 Run Start 상태로 기다림)을 더함",
+  "base": "20261224-152047_brex-01",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "lod/POL-LOD-001.md",
+  "orig": true,
+  "auto": true,
+  "work": "J549"
+}
