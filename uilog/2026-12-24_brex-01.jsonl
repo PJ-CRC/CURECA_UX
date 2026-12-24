@@ -3,3 +3,7 @@
 {"at":"2026-12-24T05:09:42.230Z","pc":"brex-01","team":"cureca","sid":"my13lo30u3vf","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"backlog","via":"tab"}
 {"at":"2026-12-24T05:12:44.193Z","pc":"brex-01","team":"cureca","sid":"my13lo30u3vf","t":"click","page":"Work","tab":"minutes","label":"#-#-#(수) #:# · MS 소모품 트롤리 화면 리뷰작성자 - 하승현 외 #명정책 변경, MS 소모품 t","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T05:18:07.260Z","pc":"brex-01","team":"cureca","sid":"my13lo30u3vf","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:18:19.207Z","pc":"brex-01","team":"cureca","sid":"my13lo30u3vf","t":"click","page":"Work","tab":"minutes","label":"취소선","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:18:31.169Z","pc":"brex-01","team":"cureca","sid":"my13lo30u3vf","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:18:33.883Z","pc":"brex-01","team":"cureca","sid":"my13lo30u3vf","t":"click","page":"Work","tab":"minutes","label":"다시 요약 정리","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:18:34.837Z","pc":"brex-01","team":"cureca","sid":"my13lo30u3vf","t":"click","page":"Work","tab":"minutes","label":"요청","key":"","el":"button","area":"dialog","to":""}
