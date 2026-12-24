@@ -306,3 +306,7 @@
 {"at":"2026-12-24T10:16:25.926Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my1btz0wm80z","t":"click","page":"Work","tab":"minutes","label":"BREX HUB 추가","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T10:16:44.306Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my1btz0wm80z","t":"click","page":"Work","tab":"minutes","label":"새로 보기","key":"reload","el":"button","area":"main","to":""}
 {"at":"2026-12-24T10:16:47.514Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my1btz0wm80z","t":"click","page":"Work","tab":"minutes","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-24T10:16:47.569Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my1btz0wm80z","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
+{"at":"2026-12-24T10:16:53.251Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my1btz0wm80z","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - GMCS","key":"CIUJ5BY4udeWtY3C2gxG4J","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T10:16:53.293Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my1btz0wm80z","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-24T10:16:56.468Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my1btz0wm80z","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - 임상의 (기획작업)⭐️ 통합 SB&DE-Ver#.","key":"393XDP8GBCINDUZfpEGRcW","el":"tab","area":"main","to":""}
