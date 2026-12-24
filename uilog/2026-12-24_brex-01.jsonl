@@ -99,3 +99,5 @@
 {"at":"2026-12-24T06:50:41.324Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"확인 · 반영","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:50:44.096Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"소모품 Trolley 목록(LCR-#-#)에 [Reset]을 둠 — Ready · Preparing만 Res","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:51:07.444Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"T-IOS Protocol · Policy · LIS · Tube · Assay Setting은 장비 통합","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:59:06.988Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"답변하기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:59:11.593Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"Claude에게 보내기","key":"","el":"button","area":"main","to":""}
