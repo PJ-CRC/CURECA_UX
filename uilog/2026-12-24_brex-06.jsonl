@@ -51,3 +51,11 @@
 {"at":"2026-12-24T00:48:14.559Z","pc":"brex-06","team":"cureca","sid":"my0uexgfjege","t":"click","page":"Work","tab":"worklogs","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-24T00:48:14.631Z","pc":"brex-06","team":"cureca","sid":"my0uexgfjege","t":"view","page":"Home","tab":"","from":"Work","fromTab":"worklogs","via":"nav"}
 {"at":"2026-12-24T01:38:35.453Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-24T01:38:35.539Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-24T01:38:42.413Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Figma_Workbench","tab":"","label":"#STAgora&CURECA 세미나 자료✅ AI활용 CURECA 발표자료","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T01:38:42.461Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-24T01:38:49.627Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ ✅ AI활용 CURECA 발표자료 · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-24T01:38:52.786Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Figma_Workbench","tab":"","label":"#UX AI 작업방TEST","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T01:38:52.836Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-24T01:38:54.437Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지★ TEST · 페이지 전체#개 프레임","key":"pgBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-24T01:38:56.034Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Figma_Workbench","tab":"","label":"#STAgora&CURECA 세미나 자료✅ AI활용 CURECA 발표자료","key":"eCzV8BJIXt1MGdKr3S4fgI","el":"tab","area":"main","to":""}
