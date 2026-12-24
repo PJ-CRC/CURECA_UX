@@ -231,3 +231,7 @@
 {"at":"2026-12-24T07:38:00.749Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"worklogs","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
 {"at":"2026-12-24T07:38:00.751Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"worklogs","via":"tab"}
 {"at":"2026-12-24T07:38:04.297Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"Setting(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T08:02:41.539Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-24T08:02:41.611Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Usage_Stats","tab":"","from":"Work","fromTab":"backlog","via":"nav"}
+{"at":"2026-12-24T08:02:49.932Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Usage_Stats","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-24T08:02:49.983Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Home","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
