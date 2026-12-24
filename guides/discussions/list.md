@@ -1,12 +1,16 @@
 # 논의 리스트
 
-> 항목 머리말에서 다시 만드는 보기입니다. 손으로 고치지 않습니다(`node/ds-list.js`). 마지막으로 만든 날: 2026-12-17
+> 항목 머리말에서 다시 만드는 보기입니다. 손으로 고치지 않습니다(`node/ds-list.js`). 마지막으로 만든 날: 2026-12-24
 
 각 줄: ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태
 
 ## 1. 결정 · 반영할 것
 
-없음
+| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [DS-0069](DS-0069.md) | T-IOS Protocol · Policy · LIS · Tube · Assay Setting은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 바꿀 수 있고, 그 밖에는 UI 입력 컨트롤을 비활성화함 | 내부 | POL-TST-001, POL-TST-006, POL-TST-009, POL-SYS-001 | TI-STN-01, TI-STN-03-01, TI-STN-03-02, TI-SVS-01, TI-STN-04-01-T | 2026-12-24 | 결정 |
+| [DS-0071](DS-0071.md) | T-IOS 설정 저장(적용)은 L-IOS에 가능 여부를 먼저 조회하고, L-IOS는 불가 사유를 3가지로 나눠 응답함 | 내부 | POL-TST-001, POL-TST-006 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 결정 |
+| [DS-0072](DS-0072.md) | 소모품 Trolley 목록(LCR-01-01)에 [Reset]을 둠 — Ready · Preparing만 Reset, Completed · In use는 Undocking 뒤, 상태 없으면 버튼 없음 | 내부 | POL-MAT-007 | LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 결정 |
 
 ## 2. 논의 중 · 고객
 
@@ -17,7 +21,9 @@
 
 ## 3. 논의 중 · 내부
 
-없음
+| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [DS-0070](DS-0070.md) | 소모품 Trolley 장착 정보가 있으면 T-IOS Protocol · Policy Setting 저장(적용)을 막고 새 얼럿을 보여 줌 — 적용 조건이 두 가지로 적혀 있음 | 내부 | POL-TST-001, POL-TST-006, POL-MAT-007 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 논의 중 |
 
 ## 4. 결정 · 작업 중
 
