@@ -1,0 +1,19 @@
+{
+  "id": "brex-06_20261224-151721",
+  "kind": "work",
+  "team": "cureca",
+  "at": "2026-12-24T15:17:21+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "reqId": "",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Assay Pack",
+  "frame": "TI-STN-08-P",
+  "nodeId": "3851:73471",
+  "type": "요청",
+  "text": "Assay Pack File Details(TOBE): [Save] 저장 조건 디스크립션 추가 (R037 TOBE)",
+  "note": "- TI-STN-08-P #4 [Save]: 장비 통합 상태가 Not Initialized 또는 Ready일 때만 저장 가능, 그 밖의 상태에서는 비활성화(Disabled)\n- 지난 버전 빨간 글은 검정으로, Date · 작성자 바꿈\n- 「Assay Pack  Setting_asis(완료)」 페이지의 복제본 3개 삭제",
+  "shot": "shots/brex-06_20261224-151721.jpg"
+}
