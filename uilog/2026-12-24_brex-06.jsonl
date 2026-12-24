@@ -63,3 +63,5 @@
 {"at":"2026-12-24T01:38:56.822Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지","key":"pgBtn","el":"button","area":"main","to":""}
 {"at":"2026-12-24T01:39:09.025Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Figma_Workbench","tab":"","label":"작업 페이지✅ AI활용 STAgora 발표자료 · 페이지 전체#개 프레임 · 작업 페이지 아님","key":"pgBtn","el":"button","area":"main","to":""}
 {"at":"2026-12-24T01:39:13.555Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Figma_Workbench","tab":"","label":"#UX AI 작업방TEST","key":"etCQFF3CTf1EA6C79d4BBf","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T01:39:13.606Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
+{"at":"2026-12-24T01:39:28.600Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Figma_Workbench","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
