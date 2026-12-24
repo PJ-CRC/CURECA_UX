@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-24T18:32:30+09:00",
+  "reportAt": "2026-12-24T18:33:30+09:00",
   "pc": "BREXui-MacBookPro-2.local",
   "slug": "brexui-macbookpro-2-local",
   "user": "유병규",
   "os": "mac",
   "version": "0.48.11",
   "alive": true,
-  "status": "idle",
-  "msg": "마지막 처리: PENDING R039 · 컨텍스트 14%",
-  "statusAt": "2026-12-24T18:32:21+09:00",
+  "status": "working",
+  "msg": "처리 중: PENDING R040 · 강도 high",
+  "statusAt": "2026-12-24T18:33:26+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -60,6 +60,14 @@
     }
   ],
   "turns": [
+    {
+      "at": "2026-12-24T18:32:54+09:00",
+      "what": "PENDING R040 · 강도 high",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
     {
       "at": "2026-12-24T18:22:41+09:00",
       "what": "PENDING R039 · 강도 high",
@@ -621,5 +629,5 @@
       "sec": 252
     }
   ],
-  "watcherAt": "2026-12-24T18:32:25+09:00"
+  "watcherAt": "2026-12-24T18:32:46+09:00"
 }
