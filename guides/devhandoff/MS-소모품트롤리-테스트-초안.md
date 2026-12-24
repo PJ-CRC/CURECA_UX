@@ -328,7 +328,7 @@
 | LCR-01-02 | 검체 적재 trolley 스캔 | 구성 없음: MS_Confirm_012 / 구성 있음: MS_Confirm_031 |
 | LCR-01-02 | 다른 차례의 소모품 Trolley 스캔 | 4-2 표 |
 | LCR-01-03 | 검체 적재 tray 스캔 | 구성 없음: MS_Confirm_009 / 구성 있음: MS_Confirm_031 |
-| LCR-01-03 | 다른 차례(같은 검체 Trolley의 다른 차례 포함) 몫 소모품 Tray 스캔 | MS_Confirm_026. 이전 차례가 Ready이고 필요 수량이 모자라면 Preparing으로 변경. 리셋으로 연결이 끊긴 Tray, MS_Confirm_032 · 033으로 연결한 Trolley의 Tray는 026 미노출 |
+| LCR-01-03 | 다른 차례(같은 검체 Trolley의 다른 차례 포함) 몫 소모품 Tray 스캔 | MS_Confirm_026. 이전 차례가 Ready이고 필요 수량이 모자라면 Preparing으로 변경. 리셋으로 연결이 끊긴 Tray, Completed된 소모품 Trolley의 Tray, MS_Confirm_032 · 033으로 연결한 Trolley의 Tray는 026 미노출 |
 | LCR-01-03 | 잔여 항목이 적재된 Tray 스캔 | 적재된 만큼 slot 점유 & 선택한 Trolley 몫으로 카운팅 |
 | LCR-01-03 | 저장한 Tray가 5개인 차례에서 다른 Tray 스캔 | MS_Alert_043. 다른 팝업과 함께 해당되면 MS_Alert_043만 노출 |
 | LCR-01-04 · 01-04-01 | 필요 항목 외 소모품/시약 스캔 | MS_Alert_040. 이어서 쓰는 Trolley의 잔여 항목이 필요 항목 외면 「적재 수량 / -」 표기 |
