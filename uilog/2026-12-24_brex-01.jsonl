@@ -1,1 +1,3 @@
 {"at":"2026-12-24T05:05:25.548Z","pc":"brex-01","team":"cureca","sid":"my13lo30u3vf","t":"view","page":"Work","tab":"backlog","from":"Common_UX_Guide","fromTab":"spec","via":"reload"}
+{"at":"2026-12-24T05:09:42.228Z","pc":"brex-01","team":"cureca","sid":"my13lo30u3vf","t":"click","page":"Work","tab":"backlog","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T05:09:42.230Z","pc":"brex-01","team":"cureca","sid":"my13lo30u3vf","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"backlog","via":"tab"}
