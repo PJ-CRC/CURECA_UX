@@ -65,3 +65,4 @@ replaced_by:
 | | 2026-12-03 | MS 카탈로그 다시 정리에 맞춤: MS_Alert_020 뺌, MS_Confirm_026 · 027 넣음(규칙 3 · 7, 예외), MS_Alert_021 문구 | `alert/alert-catalog-ms.csv` |
 | | 2026-12-04 | 규칙 1: Select Trolley 목록 조건을 「Run Start 전」에서 「마지막 Socket을 회수 Trolley로 반환하기 전」으로 바꿈 (Run Start 뒤 검사 중인 Trolley도 나옴) | DS-0041 |
 | | 2026-12-23 | 규칙 5: 스캔 완료 Toast 수량 표기를 스캔한 수 / 필요한 수로 고치고, Consumable 단위 · 필요 목록 외 · [Skip]일 때 표기를 더함 | MS_Toast_003, 작업방 `Page 70`(2026-12-23 AS IS 화면 정의서) LI-TSS-PSI-LCR-01-03 세부 정의 |
+| | 2026-12-24 | 정의 필요 수량 · 규칙 1 · 2 · 4 · 요약: 필요 수량을 L-IOS가 Sample 기준으로 계산 → 장비 제어 시스템 DWP 배치 계획의 차례(Consumable Trolley)별 수량으로. 고르는 순간 계획을 계산 · 저장, Consumable Trolley 대수 · 투입 순서 안내, 「고르기는 안내용, 데이터 연결 없음」을 지우고 배정 DWP와 연결, STAT 탭에서 STAT Storage도 고름(STAT용 Consumable Trolley 따로) | DS-0068 |

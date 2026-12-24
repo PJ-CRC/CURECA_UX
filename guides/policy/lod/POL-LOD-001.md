@@ -1,7 +1,7 @@
 ---
 id: POL-LOD-001
 title: Trolley 도킹과 교체
-summary: Trolley는 도킹하면 Barcode 스캔 없이 자동으로 인식되며, Consumable Trolley는 Run 중에도 언제든 바꿀 수 있고, Sample Trolley는 Run 하나에 한 대이며 Inbound Trolley의 Sample이 모두 처리 단계로 넘어가면 Outbound Trolley와 함께 바꿀 수 있음
+summary: Trolley는 도킹하면 Barcode 스캔 없이 자동으로 인식되며, Consumable Trolley는 DWP 배치 계획의 투입 순서대로 넣고 배정된 DWP가 끝나면 교체 알림에 따라 바꾸며, Sample Trolley는 Run 하나에 한 대이며 Inbound Trolley의 Sample이 모두 처리 단계로 넘어가면 Outbound Trolley와 함께 바꿀 수 있음
 domain: LOD
 menus: [Run, Instrument, Inventory, Material Setup]
 cids: [LI-RUN-P, LI-RUN-01, LI-INS-01-P, TI-IVT-02-T, LI-IVT-02-T, LI-TSS-PSI-SAM-03-02, LI-TSS-PSI-LCR-02-02]
@@ -25,8 +25,8 @@ replaced_by:
 
 1. Trolley를 Instrument에 도킹하면 Barcode를 따로 스캔하지 않아도 Instrument가 Trolley를 자동으로 인식함.
 2. Trolley를 넣을 때는 Instrument의 Door Control로 Door 잠금을 풀고 Door를 열어 넣음 (POL-EQP-008).
-3. Sample Trolley 한 대에 Consumable Trolley 여러 대를 구성할 수 있음.
-4. Consumable Trolley는 Run 중에도 언제든 빼고 새 Trolley를 바로 도킹할 수 있음. 바꿀 때 Prep 시스템에서 쓰던 품목은 새 Trolley의 1F 빈 Tray로 돌아옴 (POL-MAT-007 규칙 10).
+3. Sample Trolley 한 대에 Consumable Trolley 여러 대를 구성할 수 있음. 대수 · 투입 순서는 장비 제어 시스템의 DWP 배치 계획으로 정해짐 (POL-MAT-007 규칙 2, DS-0068).
+4. Consumable Trolley가 투입되면 L-IOS가 그 Trolley에 배정된 DWP 수량과 장착된 Consumable·Reagent 종류 · 수량을 장비 제어 시스템으로 보냄. Run 중 그 Trolley에 배정된 DWP 배치가 모두 끝나면 PK/IC를 뺀 품목을 그 Trolley 1F 빈 Tray로 반환하고(POL-MAT-007 규칙 10), 장비가 반환 완료 알림을 L-IOS로 보냄. 다음 Consumable Trolley가 필요하면 L-IOS가 교체 알림을 보여 줌. PK/IC는 Run이 끝나야 그 Sample Trolley의 마지막 Consumable Trolley로 반환됨 (DS-0068).
 5. Run 하나에는 Sample Trolley 한 대만 씀. 새 Sample Trolley를 넣을 때마다 Run 준비에서 [Run Start]를 눌러야 그 Trolley의 검사가 시작됨.
 6. [Run Start] 뒤에는 Inbound Trolley에 Sample이 남아 있는 동안 도킹을 해제할 수 없음. 마지막 Sample이 Sample Pre-treatment로 넘어가 Inbound Trolley가 비면, Run 중이라도 도킹을 해제하고 Inbound Trolley와 Outbound Trolley를 함께 바꿀 수 있음. 이때 아직 처리 중이던 Rack은 새 Outbound Trolley의 1F 빈 Tray로 돌아옴 (MT-20261026-01, 2026-11-06 사용자 확인).
 7. Sample이 남은 Inbound Trolley를 빼야 하면 Run을 멈춘 뒤 뺌. 이때 Prep 시스템으로 들어가지 못한 Sample은 Ordered로 돌아감 (POL-SMP-001 규칙 6).
