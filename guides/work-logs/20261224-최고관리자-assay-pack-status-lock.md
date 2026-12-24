@@ -1,5 +1,5 @@
----undefined 둘 다 반영 (「Assay Pack」 · 「Assay Pack  Setting_asis(완료)」) (2026-12-24) 이번엔 Assay Pack만 (LIS는 반영 대기) (2026-12-24) 이번엔 Assay Pack만 (Tube는 반영 대기) (2026-12-24) 목록 [Import] · [Delete] + 패널 [Active] · [Inactive] · [Save] · [Delete] 모두 Disabled (2026-12-24) 관련 없는 참고만 빼고, 맞는 정책 참고는 둠 (2026-12-24) 바꾸지 않음 (2026-12-24) 안대로 넣음 (2026-12-24) 이대로 진행 (2단계로) (2026-12-24) ||||||||
-status: 진행 중            # 진행 중 | 끝남 | 멈춤
+---
+status: 멈춤
 requester: 최고관리자
 menu: Assay Pack Setting (Setting)
 cids: [TI-STN-08, TI-STN-08-P]
