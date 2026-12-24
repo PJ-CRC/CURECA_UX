@@ -5356,3 +5356,6 @@
 | 2026-12-24 |  | LID-MAS-494 | Material Setup | LI-TSS-PSI-LCR-01-01 / LI-TSS-PSI-LCR-01-02 / LI-TSS-PSI-LCR-01-03 / LI-TSS-PSI-LCR-01-04 / LI-TSS-PSI-LCR-01-05 | 삭제 | Load materials |  | 요청 R059 (MS는 대소문자 무시, 기존으로) - 기존 Load Materials(ref LID-MAS-147)로 대신함 | Claude (하승현 요청) |
 | 2026-12-24 |  | ref: LID-EVT-022 | Material Setup | LI-TSS-PSI-LCR-01-01 | 재사용 추가 |  | Reset | 요청 R060 - LCR-01-01 Reset 버튼 추가 (화면 설계서 · 디자인 미반영) | Claude (하승현 요청) |
 | 2026-12-24 |  | LID-MAS-507 | Material Setup | LI-TSS-PSI-LCR-01-01 | 추가 |  | Set up | 요청 R060 - LCR-01-01 Set up 버튼 추가 (화면 설계서 · 디자인 미반영) | Claude (하승현 요청) |
+| 2026-12-24 |  | LID-MAS-105 | Material Setup | LI-TSS-PSI-LCR-01-04-01 | 변경 | Repeat steps 1–3 until your required quantity is loaded, then click [Done]. | Repeat steps 1–3 until your required quantity is loaded, then click [Next]. | LCR-01-04 Done 버튼을 Next로 바꿈 (Figma SH Room Section 4) | Claude (서보경 요청) |
+| 2026-12-24 |  | ref: LID-EVT-025 | Material Setup | LI-TSS-PSI-PKI-03 / LI-TSS-PSI-LCR-01-05 | 변경 (CID 뺌) | LI-TSS-PSI-LCR-01-04 |  | LCR-01-04 Done 버튼을 Next로 바꿈 (Figma SH Room Section 4) | Claude (서보경 요청) |
+| 2026-12-24 |  | ref: LID-RUN-025 | Material Setup | LI-TSS-PSI-LCR-01-04 | 재사용 추가 |  | Next | LCR-01-04 Done 버튼을 Next로 바꿈 (Figma SH Room Section 4) | Claude (서보경 요청) |
