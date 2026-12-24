@@ -264,3 +264,6 @@
 {"at":"2026-12-24T08:09:56.117Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"LI-TSS-CMP-#-R#","key":"","el":"a","area":"main","to":"UX_Guide"}
 {"at":"2026-12-24T08:09:57.006Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Common_UX_Guide","tab":"spec","from":"Work","fromTab":"backlog","via":"link"}
 {"at":"2026-12-24T08:09:58.764Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Projects","tab":"","from":"Prototypes","fromTab":"","via":"back"}
+{"at":"2026-12-24T08:10:00.231Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"backlog","from":"Projects","fromTab":"","via":"back"}
+{"at":"2026-12-24T08:10:16.549Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"LI-TSS-CMP-#-R#","key":"","el":"a","area":"main","to":"UX_Guide"}
+{"at":"2026-12-24T08:10:17.452Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Common_UX_Guide","tab":"spec","from":"Work","fromTab":"backlog","via":"link"}
