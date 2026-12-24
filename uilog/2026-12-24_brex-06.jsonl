@@ -151,3 +151,8 @@
 {"at":"2026-12-24T06:48:08.550Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"spec","label":"작업규칙","key":"tab-rule","el":"tab","area":"main","to":""}
 {"at":"2026-12-24T06:48:08.551Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Common_UX_Guide","tab":"rule","from":"Common_UX_Guide","fromTab":"spec","via":"tab"}
 {"at":"2026-12-24T06:48:09.111Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"rule","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-24T06:48:09.186Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-24T06:48:10.266Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"schedule","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T06:48:10.269Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-24T06:48:12.390Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"Instruments(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:48:15.285Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"Setting(화면 #개)대기 #작업 중 #","key":"","el":"button","area":"main","to":""}
