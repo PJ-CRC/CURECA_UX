@@ -5354,3 +5354,5 @@
 | 2026-12-24 |  | LID-MAS-506 | Material Setup | LI-TSS-PSI-LCR-01-04-01 | 번역 수정 (Korean) | 기본 가이드 | 기본 안내 | 요청 R058 (R057 C2 · C3 답) - 기존 DB 표현(Guide → 안내) | Claude (하승현 요청) |
 | 2026-12-24 |  | ref: LID-MAS-147 | Material Setup | LI-TSS-PSI-LCR-01-01 / LI-TSS-PSI-LCR-01-02 / LI-TSS-PSI-LCR-01-03 / LI-TSS-PSI-LCR-01-04 / LI-TSS-PSI-LCR-01-05 | 추가 |  | Load Materials | 요청 R059 (MS는 대소문자 무시, 기존으로) - R057에서 삭제한 Step 3 명칭 재사용 줄을 다시 씀 | Claude (하승현 요청) |
 | 2026-12-24 |  | LID-MAS-494 | Material Setup | LI-TSS-PSI-LCR-01-01 / LI-TSS-PSI-LCR-01-02 / LI-TSS-PSI-LCR-01-03 / LI-TSS-PSI-LCR-01-04 / LI-TSS-PSI-LCR-01-05 | 삭제 | Load materials |  | 요청 R059 (MS는 대소문자 무시, 기존으로) - 기존 Load Materials(ref LID-MAS-147)로 대신함 | Claude (하승현 요청) |
+| 2026-12-24 |  | ref: LID-EVT-022 | Material Setup | LI-TSS-PSI-LCR-01-01 | 재사용 추가 |  | Reset | 요청 R060 - LCR-01-01 Reset 버튼 추가 (화면 설계서 · 디자인 미반영) | Claude (하승현 요청) |
+| 2026-12-24 |  | LID-MAS-507 | Material Setup | LI-TSS-PSI-LCR-01-01 | 추가 |  | Set up | 요청 R060 - LCR-01-01 Set up 버튼 추가 (화면 설계서 · 디자인 미반영) | Claude (하승현 요청) |
