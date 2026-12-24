@@ -4,7 +4,7 @@
   "reqId": "R040",
   "reqType": "요청",
   "team": "stagora",
-  "at": "2026-12-24T18:35:55+09:00",
+  "at": "2026-12-24T18:46:15+09:00",
   "from": "2026-12-24T18:32:54+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -16,21 +16,22 @@
   "nodeId": "",
   "text": "검사 시행일: YYYY-MM-DD\n통계 기간: YYYY-MM-DD ~ YYYY-MM-DD\n이런식으로는 표시 해야 할거 같아 \nYYYY-MM-DD, YYYY-MM-DD ~ YYYY-MM-DD 다시 살려줘\n그리고\n검출률(%) 표기: 소수점 첫째 자리까지 노출\n증감률(%) 표기: 소수점 첫째 자리까지 노출|\n이런건\n검출률(%) 표기: N.N%\n이렇게 나와야 할거 같아\n너의 의견은?",
   "models": {
-    "claude-opus-5-5": 15
+    "claude-opus-5-5": 43
   },
-  "calls": 15,
-  "input": 30,
-  "cacheWrite": 94635,
-  "cacheRead": 913386,
-  "output": 15402,
-  "total": 1023453,
-  "usd": 1.2479,
-  "status": "보류",
-  "workMin": 3,
+  "calls": 43,
+  "input": 86,
+  "cacheWrite": 197996,
+  "cacheRead": 5382033,
+  "output": 59222,
+  "total": 5639337,
+  "usd": 3.8452,
+  "status": "완료",
+  "workMin": 12.2,
   "stats": {
     "sessions": 1,
     "sizeCloses": 0,
     "limits": 0,
     "errors": 0
-  }
+  },
+  "screens": 12
 }
