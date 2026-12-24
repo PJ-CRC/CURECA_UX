@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R043",
+  "kind": "request",
+  "reqId": "R043",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T19:01:59+09:00",
+  "from": "2026-12-24T18:58:15+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "393XDP8GBCINDUZfpEGRcW",
+  "fileName": "2026. STAgora - 임상의 (기획작업)",
+  "page": "⭐️ 통합 SB&DE-Ver2.",
+  "frame": "",
+  "nodeId": "",
+  "text": "그리고 CL-QSE/Case9~10\n[1] 기준 연도 : 드롭다운 보면\n목록 : 최신연도-4 : 최대 4개(내림차순)\n이렇게 취소선이 있는데 회색으로 안된곳들 회색으로 변경해줘\n옛날 버전이라 회색으로 변경이 안되어 있는데\n일괄 적용이 필요해",
+  "models": {
+    "claude-opus-5-5": 24
+  },
+  "calls": 24,
+  "input": 47,
+  "cacheWrite": 90996,
+  "cacheRead": 1732998,
+  "output": 11042,
+  "total": 1835083,
+  "usd": 1.2956,
+  "status": "완료",
+  "workMin": 3.7,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 1
+}
