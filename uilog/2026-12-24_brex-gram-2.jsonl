@@ -18,3 +18,4 @@
 {"at":"2026-12-24T04:36:09.343Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"minutes","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-24T04:36:09.427Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
 {"at":"2026-12-24T04:37:37.617Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지 화면에 반영할 항목대기 #","key":"pdSum","el":"summary","area":"main","to":""}
+{"at":"2026-12-24T04:37:47.800Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지 화면에 반영할 항목대기 #","key":"pdSum","el":"summary","area":"main","to":""}
