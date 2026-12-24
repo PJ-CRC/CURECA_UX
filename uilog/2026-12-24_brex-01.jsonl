@@ -169,3 +169,4 @@
 {"at":"2026-12-24T07:45:35.881Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"schedule","via":"tab"}
 {"at":"2026-12-24T07:45:40.236Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"Sample Tracking(화면 #개)대기 #작업 중 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:45:53.307Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"#-서보경-samples-export-popup","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-24T07:45:53.380Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"view","page":"Work","tab":"worklogs","from":"Work","fromTab":"backlog","via":"direct"}
