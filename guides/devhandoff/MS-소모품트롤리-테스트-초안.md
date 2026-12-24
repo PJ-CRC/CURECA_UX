@@ -11,7 +11,7 @@
 3. STAT은 STAT용 소모품 Trolley를 따로 구성함. 함께 Run Start하면 STAT 먼저, **Run 중간에 넣으면 마지막 순번**에 진행함 (3-2). STAT Run Start 뒤에는 회수 전까지 STAT Storage를 열 수 없음.
 4. 구성이 있는 검체 Trolley · STAT Storage에서 검체를 **넣거나 · 옮기거나 · 빼면**, Run Start 전(Batch ID 없음)이면 구성된 소모품 Trolley를 **상태와 관계없이 리셋**함. Batch ID가 있으면 검체 수정 불가 (5장).
 5. Tube · Socket · Tray 단위 모두 옮기거나 더할 수 있고, 구성 있는 쪽 소모품 Trolley를 리셋함 (5-2).
-6. 리셋 · 옮기기는 모두 **[Done] 때 반영**함. LCR-01-04 [Add new]는 Tray를 저장하고 필요 수량을 차감함.
+6. 리셋 · 옮기기는 모두 **[Done] 때 반영**함. LCR-01-04 [Add new]는 Tray를 저장하고 필요 수량을 차감하며, MS_Confirm_032 · 033으로 바꾼 차례 연결도 함께 반영함.
 7. 소모품 Trolley 상태는 (없음) · Preparing · Ready · In use · Completed. **Run Start 뒤 In use는 Completed 전까지 유지되고 undocking 불가**. 해당 차례가 아니거나 Preparing이면 도킹되지 않고 Event로 알림 (4-2).
 8. 검체 Trolley가 Run 중이어도 소모품 Trolley는 고칠 수 있음(추가 · 제거 · 옮기기). In use Trolley 자체는 다른 차례나 검체용으로 쓸 수 없음. Completed 품목은 Run 중에도 다른 차례에 씀. 부족하면 장비가 Error.
 
@@ -131,6 +131,8 @@
 | 다른 차례의 Completed | 이어서 쓸지, 위치값을 지울지 물음 (MS_Confirm_032 [Continue] / [Reset] / [X]). 어느 쪽이든 이전 차례 연결은 풀리고 잔여 수량은 유지 |
 | 다른 차례의 In use | 막음 (MS_Alert_041) |
 
+- 032 · 033으로 바꾼 연결은 LCR-01-04 [Add new]와 [Done] 때 반영
+- 다른 차례로 연결한 뒤 이전 차례: Completed는 Completed 유지, Preparing · Ready는 (없음)으로 변경
 - In use 소모품 Trolley는 검체 적재 화면(SAM-03-01 · 03-03)에서 스캔해도 MS_Alert_041로 막음
 
 **도킹된 차례에서 할 수 있는 것**
@@ -330,6 +332,7 @@
 | LCR-01-04 · 01-04-01 | 필요 항목 외 소모품/시약 스캔 | MS_Alert_040. 이어서 쓰는 Trolley의 잔여 항목이 필요 항목 외면 「적재 수량 / -」 표기 |
 | LCR-01-04 | [Add new] | Tray & 하위 데이터 저장, 필요 수량 차감, LCR-01-03으로 이동 |
 | LCR-01-04 | [Done] | 필요 수량을 모두 채우면 활성화. 저장 & 차감 뒤 LCR-01-05로 이동 |
+| LCR-01-05 | 적재한 Tray 개수 | 이미 floor에 적재된 Tray가 있는 Trolley는 적재된 개수부터 노출 (예: 4/6) |
 | LCR-01-05 | [Done] | 저장 뒤 도킹된 Trolley면 In use, 그 외 Ready. LCR-01-01로 이동 |
 | PKI-02 · 04, LPR-02 · 04 | 다른 검체 Trolley 몫 socket 스캔 | MS_Confirm_026. 리셋으로 연결이 끊긴 socket은 026 없이 새 몫으로 카운팅하고, 적재된 Tube · Box는 다시 스캔하지 않음 |
 | PKI-03, LPR-03 | 필요 항목 외 PK/IC Tube · PCR Box 스캔 | MS_Alert_040. 026으로 옮겨 온 socket의 잔여 항목이 필요 항목 외면 「NN/-」 표기 |
