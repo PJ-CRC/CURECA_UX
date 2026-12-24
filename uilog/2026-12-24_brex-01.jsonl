@@ -63,3 +63,5 @@
 {"at":"2026-12-24T06:04:57.414Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"후속 확인 답하기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:05:18.368Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"Claude에게 보내기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:05:22.152Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"MS_Alert_#을 첫 스캔 · 완료 화면에도 둘지, 위치 스캔 전 항목 교체 때 ToastDS-# · 내","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:05:26.044Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"Today’s Orders의 Orders는 검체 수로 셈DS-# · 내부 · #-#-#종료후속 확인","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:05:27.214Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"마지막 Service 계정의 User Type은 바꿀 수 없음DS-# · 내부 · #-#-#종료후속 확인","key":"","el":"button","area":"main","to":""}
