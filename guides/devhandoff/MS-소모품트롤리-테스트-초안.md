@@ -84,7 +84,7 @@
 |---|---|
 | (없음) | 아직 적재하지 않음, 또는 리셋됨 |
 | Preparing | 필요 수량을 채우지 못한 상태: LCR-01-04 [Add new]로 저장한 뒤 나감 · LCR-01-05에서 [Done] 없이 나감 · Ready 차례의 Tray나 소모품/시약이 빠져 필요 수량이 모자람 (다른 차례나 검체용으로 옮긴 경우 등) |
-| Ready | 필요 수량을 모두 채우고 LCR-01-05 [Done]. 투입 대기 |
+| Ready | 필요 수량을 모두 floor에 적재하고 1F에 빈 Tray를 적재한 뒤 LCR-01-05 [Done]. 투입 대기 |
 | In use | 장비에 도킹됨 (Ready → In use). **Run Start 뒤에는 Completed 전까지 undocking 불가.** Run Start 전에 undocking하면 필요 수량을 모두 채운 경우 Ready, 모자라면 Preparing |
 | Completed | 배정된 DWP가 끝나고 반환됨. 품목이 남아도 Completed |
 
@@ -127,6 +127,7 @@
 | 스캔한 Trolley | 동작 |
 |---|---|
 | 선택한 차례에 구성 중이거나 연결 없음 | Confirm 없이 진행 (도킹된 자기 차례 Trolley 포함) |
+| 선택한 차례에 이미 구성된 소모품 Trolley(Preparing · Ready · In use)가 있는데 다른 Trolley | 막음 (MS_Alert_042). 다른 팝업과 함께 해당되면 MS_Alert_042만 노출. Preparing · Ready는 [Reset]한 뒤 다른 Trolley로 구성 |
 | 다른 차례의 Preparing · Ready | 어느 검체 Trolley의 몇 번째 차례인지 알리고 옮길지 물음 (MS_Confirm_033) |
 | 다른 차례의 Completed | 이어서 쓸지, 위치값을 지울지 물음 (MS_Confirm_032 [Continue] / [Reset] / [X]). 어느 쪽이든 이전 차례 연결은 풀리고 잔여 수량은 유지 |
 | 다른 차례의 In use | 막음 (MS_Alert_041) |
@@ -333,7 +334,7 @@
 | LCR-01-04 | [Add new] | Tray & 하위 데이터 저장, 필요 수량 차감, LCR-01-03으로 이동 |
 | LCR-01-04 | [Done] | 필요 수량을 모두 채우면 활성화. 저장 & 차감 뒤 LCR-01-05로 이동 |
 | LCR-01-05 | 적재한 Tray 개수 | 이미 floor에 적재된 Tray가 있는 Trolley는 적재된 개수부터 노출 (예: 4/6) |
-| LCR-01-05 | [Done] | 저장 뒤 도킹된 Trolley면 In use, 그 외 Ready. LCR-01-01로 이동 |
+| LCR-01-05 | [Done] | floor에 적재한 Tray 기준으로 필요 수량을 충족하고 1F에 빈 Tray를 적재하면 활성화. 저장 뒤 도킹된 Trolley면 In use, 그 외 Ready. LCR-01-01로 이동 |
 | PKI-02 · 04, LPR-02 · 04 | 다른 검체 Trolley 몫 socket 스캔 | MS_Confirm_026. 리셋으로 연결이 끊긴 socket은 026 없이 새 몫으로 카운팅하고, 적재된 Tube · Box는 다시 스캔하지 않음 |
 | PKI-03, LPR-03 | 필요 항목 외 PK/IC Tube · PCR Box 스캔 | MS_Alert_040. 026으로 옮겨 온 socket의 잔여 항목이 필요 항목 외면 「NN/-」 표기 |
 | LTG-02-01 · 02-03 | Lot grouping 완료한 PCR Box 재스캔 | 구성품이 모두 미사용: MS_Confirm_030 / 1개 이상 사용(Used Counts 1 이상): MS_Alert_039 |
@@ -366,6 +367,7 @@
 | MS_Alert_039 | 이미 쓴 구성품이 있는 PCR Box의 Lot 재구성 | LTG-02-01 · 02-03 |
 | MS_Alert_040 | 필요 항목 외 소모품/시약 스캔 | LCR-01-04 · 01-04-01, PKI-03, LPR-03 |
 | MS_Alert_041 | In use 소모품 Trolley를 다른 차례 또는 검체 적재 화면에서 스캔 | LCR-01-02, SAM-03-01 · 03-03 |
+| MS_Alert_042 | 이미 소모품 Trolley가 구성된 차례에서 다른 Trolley 스캔 | LCR-01-02 |
 
 - 도킹 불가 · 부족 · 교체 알림은 장비가 만드는 Event (UX에서 문구를 정하지 않음)
 
@@ -420,6 +422,7 @@
 | 21 | POL-MAT-003 Confirm 표 | LCR-01-02 새 Confirm 없음 | MS_Confirm_032 · 033 추가. 소모품 Trolley 구성이 있는 검체 항목이면 기존 Confirm 대신 MS_Confirm_031만 노출 |
 | 22 | POL-LOD-002 | 해당 규칙 없음 | MS_Alert_037(STAT Storage 스캔) · 038(이미 쓴 항목 스캔) 추가 |
 | 23 | POL-MAT-002 ~ 005 · 007, POL-LOD-001의 화면 ID | 옛 LCR-01-0x · 02-0x | LCR-01-01 ~ 01-05, 01-04-01 |
+| 30 | POL-MAT-007 규칙 10 · 11 | 1F에 반드시 빈 Tray를 넣음 ([Done] 조건 없음) | LCR-01-05 [Done]은 floor에 적재한 Tray 기준으로 필요 수량을 충족하고 1F에 빈 Tray를 적재해야 활성화 |
 
 ### 10-4. 리셋 · Lot · Protocol
 
@@ -431,10 +434,11 @@
 | 27 | POL-MAT-009 규칙 1, POL-INV-007 규칙 1 | 다른 박스와 섞어 쓰지 않음 | 사용자가 지킬 원칙이고 시스템이 걸러내지 못함을 명시 |
 | 28 | POL-TST-001 규칙 8, POL-SMP-007 정의 · 규칙 1 · 5 · 8 | Allow Protocol Changes Before Test가 On이면 Run 준비의 Check Test Protocol에서 Protocol을 바꿀 수 있음 | Run 준비 중 Protocol 변경 기능 제거. Protocol Setting에서 Apply한 Protocol로만 Run |
 | 29 | POL-TST-001 규칙 3, POL-TST-006 규칙 3 | 장비 통합 상태가 Not Initialized 또는 Ready일 때만 수정 가능 | 소모품 구성이 없어야 한다는 조건 추가 (Completed와 리셋으로 비워진 In use는 구성으로 보지 않음) |
+| 31 | POL-MAT-010 규칙 6 | 먼저 지우게 하지 않고 Confirm으로 묻고 바로 바꿈 | 예외 추가: 이미 소모품 Trolley가 구성된 차례에서 다른 Trolley를 스캔하면 MS_Alert_042로 막음 ([Reset]한 뒤 구성) |
 
 ### 10-5. 정책서와 함께 바꿀 것
 
-- 팝업 목록: MS_Confirm_031 ~ 034, MS_Alert_036 ~ 041 추가, MS_Confirm_027 사용 안 함
+- 팝업 목록: MS_Confirm_031 ~ 034, MS_Alert_036 ~ 042 추가, MS_Confirm_027 사용 안 함
 - Common UX 가이드 Confirm: 버튼 3개인 경우 추가 (MS_Confirm_032는 [Continue] · [Reset] · [X])
 
 ### 10-6. 아직 정하지 않은 것
