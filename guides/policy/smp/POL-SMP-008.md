@@ -58,3 +58,4 @@ replaced_by:
 | | 2026-11-06 | STAT은 처리 중이던 Socket까지 마친 뒤 처리(규칙 1), 96-DWP를 나눔(규칙 4), 앞 Batch TAT는 계속 늘어남(규칙 5) | MT-20260828-01, 사용자 설명 |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
 | | 2026-12-09 | STAT Sample 정의를 「LIS에서 STAT 값이 체크되어 온 Sample」로 바꾸고 STAT Storage 정의를 더함(일반 Sample도 넣음). 먼저 처리 · 별도 Batch · 96-DWP 나눔(규칙 1 · 2 · 4 · 5)은 STAT Storage에 넣은 Sample 기준으로 고침. cids에 TI-INF-03-02 | DS-0047 (작업 기록 20261208-서보경-run-report) |
+| | 2026-12-24 | 요약 · 규칙 1: 「Inbound Trolley에서 가져와 처리하던 Socket까지만 처리하고 STAT」 → 「지금 투입된 Consumable Trolley에 배정된 DWP까지 마치고 STAT, 그다음 남은 Consumable Trolley」, 처리 순서 3가지를 더함. 규칙 2 · 4 · 5는 그대로 | DS-0068 |
