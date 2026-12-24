@@ -51,7 +51,7 @@ replaced_by:
 - 팀원 POL-DCK-04, POL-SMP-008
 - 2026-11-03 사용자 답변 (MS14): STAT은 이제 Sample만 넣도록 정책이 바뀜. 8월 정책서의 Consumable·Reagent·PK Tube·IC 입고와 STAT 품목 우선 소모는 이전 내역
 - Teams 글 2026-11-06 T13 "STAT Storage 정책 변경" (Sample만, 제조사별 칸 수, 돌아올 칸 비워 둠)
-- DS-0068 (2026-12-24 결정, 서보경): Run 중 STAT은 지금 돌고 있는 Consumable Trolley까지 마친 다음 순번, STAT용 Consumable Trolley 따로 구성 (규칙 2)
+- DS-0068 (2026-12-24 결정, 서보경): Run 중 STAT은 Sample Trolley의 Sample 검사를 모두 마친 뒤(새 Sample Trolley보다는 먼저, 2026-12-24 팀즈로 「지금 돌고 있는 Consumable Trolley까지 마친 다음 순번」을 바꿈), STAT용 Consumable Trolley 따로 구성 (규칙 2)
 
 ## 변경 이력
 
@@ -63,3 +63,4 @@ replaced_by:
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
 | | 2026-12-09 | STAT Sample 정의를 「LIS에서 STAT 값이 체크되어 온 Sample」로 바꾸고, STAT Storage에는 일반 Sample도 넣을 수 있음을 더함. 요약의 먼저 검사하는 대상을 STAT Storage에 넣은 Sample로 고침 | DS-0047 (작업 기록 20261208-서보경-run-report) |
 | | 2026-12-24 | 규칙 2 · 요약: 「Run 중 넣으면 Trolley의 Sample보다 먼저 검사」 → 「지금 돌고 있는 Consumable Trolley까지 마친 뒤, 남은 Consumable Trolley보다 먼저 검사」(순서는 POL-SMP-008), STAT용 Consumable Trolley(STAT용 PK/IC 포함) 따로 구성을 더함 | DS-0068 |
+| | 2026-12-24 | 규칙 2 · 요약 · 근거: 「지금 돌고 있는 Consumable Trolley까지 마친 뒤, 남은 Consumable Trolley보다 먼저 검사」 → 「Sample Trolley의 Sample 검사를 모두 마친 뒤 검사(새 Sample Trolley보다는 먼저, 순서는 POL-SMP-008)」. STAT용 Consumable Trolley 따로 구성은 그대로 | DS-0068 (후속 확인 바뀜) |
