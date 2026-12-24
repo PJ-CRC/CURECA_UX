@@ -10,7 +10,7 @@ date: 2026.12.24
 author: 최고관리자
 client_mode: []
 user_type: [Service]
-policies: [POL-TST-008, POL-TST-010, DS-0069]
+policies: [POL-TST-008, POL-TST-010]
 basis: 2026-12-11 13:18 · history c749a218a4
 basis_versions: rules @2026-12-11 10:43 · policy @2026-12-11 13:11 · glossary @2026-12-11 13:10 · screens @2026-12-11 13:14 · common_ux @2026-12-09 14:23
 source: tobe
