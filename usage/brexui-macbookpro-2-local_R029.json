@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R029",
+  "kind": "request",
+  "reqId": "R029",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T14:00:47+09:00",
+  "from": "2026-12-24T13:56:30+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "frame": "LR-PRT-02-P",
+  "nodeId": "72:7705",
+  "text": "[*] 표시\n숫자 및 설명 삭제, \n날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)> 추가\n업데이트는 어제 날짜로",
+  "models": {
+    "claude-opus-5-5": 39
+  },
+  "calls": 39,
+  "input": 81,
+  "cacheWrite": 151880,
+  "cacheRead": 4036674,
+  "output": 26535,
+  "total": 4215170,
+  "usd": 2.5534,
+  "status": "완료",
+  "workMin": 4.3,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 2
+}
