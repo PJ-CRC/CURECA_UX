@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-24T15:46:29+09:00",
+  "reportAt": "2026-12-24T15:47:30+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
@@ -7,8 +7,8 @@
   "version": "0.47.11",
   "alive": true,
   "status": "working",
-  "msg": "처리 중: JOBS J535 · 강도 medium",
-  "statusAt": "2026-12-24T15:46:27+09:00",
+  "msg": "처리 중: JOBS J536 · 강도 medium",
+  "statusAt": "2026-12-24T15:47:28+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -36,12 +36,20 @@
   ],
   "turns": [
     {
-      "at": "2026-12-24T15:45:32+09:00",
-      "what": "JOBS J535 · 강도 medium",
+      "at": "2026-12-24T15:46:42+09:00",
+      "what": "JOBS J536 · 강도 medium",
       "resume": false,
       "end": "",
       "ok": null,
       "sec": null
+    },
+    {
+      "at": "2026-12-24T15:45:32+09:00",
+      "what": "JOBS J535 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T15:46:41+09:00",
+      "ok": true,
+      "sec": 69
     },
     {
       "at": "2026-12-24T15:24:04+09:00",
@@ -156,5 +164,5 @@
       "sec": 37
     }
   ],
-  "watcherAt": "2026-12-24T15:45:18+09:00"
+  "watcherAt": "2026-12-24T15:46:42+09:00"
 }

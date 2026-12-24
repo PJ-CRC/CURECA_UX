@@ -1,13 +1,13 @@
 ---
 id: POL-SMP-007
 title: Run 준비와 시작 조건
-summary: Run 준비는 Sample, (Test Protocol), Consumable, Reagent, Waste Bin/Bottle 확인 순서로 하며, 도킹된 Sample 없음·Sample 정보 로드 실패·Consumable Trolley 미감지·Tray 없음·네트워크 오프라인·Module Door 열림이 있으면 Run을 시작할 수 없음. Run 준비에 들어가면 재고·Waste 상태, 만료 Reagent와 관계없이 Run Start를 할 수 있음
+summary: Run 준비는 Sample, Consumable, Reagent, Waste Bin/Bottle 확인 순서로 하며, 도킹된 Sample 없음·Sample 정보 로드 실패·Consumable Trolley 미감지·Tray 없음·네트워크 오프라인·Module Door 열림이 있으면 Run을 시작할 수 없음. Run 준비에 들어가면 재고·Waste 상태, 만료 Reagent와 관계없이 Run Start를 할 수 있음
 domain: SMP
 menus: [Run, Quick Start]
-cids: [LI-RUN-P, LI-RUN-01, LI-RUN-02, LI-RUN-02-01, LI-RUN-03, LI-RUN-04, LI-QUK, TI-SPT-01-02, TI-SPT-01-03, LI-SPT-01-02, LI-SPT-01-03]
+cids: [LI-RUN-P, LI-RUN-01, LI-RUN-02, LI-RUN-03, LI-RUN-04, LI-QUK, TI-SPT-01-02, TI-SPT-01-03, LI-SPT-01-02, LI-SPT-01-03]
 status: 확정
 version:
-date: 2026-12-02
+date: 2026-12-24
 sources: [정책서_2026.08.28 > 검체/검사 정의 > 만료 시약 검사 불가, LI-RUN-P·LI-RUN-01~04·LI-QUK 디스크립션, 2026-11-02 사용자 결정 (SM2, SM2-a, SM3, SM4)]
 provisional: []
 alerts: [Alert_001, Confirm_001, Confirm_002]
@@ -18,7 +18,7 @@ replaced_by:
 
 ## 정의
 
-- Run 준비 단계: Check Run Samples → Check Test Protocol → Check Consumables → Check Reagents → Check waste bin/bottle → [Run Start]
+- Run 준비 단계: Check Run Samples → Check Consumables → Check Reagents → Check waste bin/bottle → [Run Start]
 - Run 대상 Sample: 검사 접수된 Sample 중 Trolley 또는 STAT Storage로 도킹된 Sample
 
 ## 규칙
