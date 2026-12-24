@@ -6,7 +6,7 @@ title: Code Mapping
 path: Setting > LIS Setting > Code Mapping tab
 type: Tab
 version: 2.1.12
-date: 2026.10.16
+date: 2026.12.24
 author: 서보경
 client_mode: []
 user_type: [Service, Admin]
@@ -104,6 +104,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 케이스 참고 : TI-STN-04-02-T/Case > Case 1
 
 **4  수정 기능 - [Edit] 버튼**
+- <span style="color:red">활성화 조건</span>
+  - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready일 때만 수정 · 저장 가능</span>
+  - <span style="color:red">그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Edit] 버튼 비활성화 (Disabled)</span>
 - 동작
   - [Edit] 클릭 시, 그 항목이 (4-1) Text Input으로 바뀌며 Edit 모드 진입
   - Done 클릭, Enter 입력, 다른 영역 클릭 시 입력값 확정 후 Edit 모드 종료
@@ -120,6 +123,8 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 - 활성화 조건
   - 최소 1건이라도 수정된 내역이 있으면 활성화
   - 수정된 내역이 없으면 비활성화
+  - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready일 때만 수정 · 저장 가능</span>
+  - <span style="color:red">그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Save] 버튼 비활성화 (Disabled)</span>
 - 동작
   - 클릭 시, Confirm 노출 : Confirm_010
   - 저장 완료 시 수정 내역이 반영되고 버튼은 비활성화로 전환
