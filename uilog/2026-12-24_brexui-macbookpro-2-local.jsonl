@@ -79,3 +79,5 @@
 {"at":"2026-12-24T02:21:00.072Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Seegene Viewer premiumPatient Report","key":"nKsTNsnxRmtFcfhD6TiCI2","el":"tab","area":"main","to":""}
 {"at":"2026-12-24T02:21:00.100Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
 {"at":"2026-12-24T02:21:03.104Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Figma_Workbench","tab":"","label":"②와 비교","key":"cmpNext","el":"button","area":"main","to":""}
+{"at":"2026-12-24T02:25:25.254Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Figma_Workbench","tab":"","label":"고른 화면 #개 ②로 복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-24T02:25:26.559Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Figma_Workbench","tab":"","label":"복사해 옮기기","key":"","el":"button","area":"dialog","to":""}
