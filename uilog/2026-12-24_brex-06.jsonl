@@ -91,3 +91,4 @@
 {"at":"2026-12-24T02:16:55.346Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Agents","tab":"","label":"반영함","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T02:16:56.974Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Agents","tab":"","label":"반영함으로 표시","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-24T02:16:59.269Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Agents","tab":"","label":"반영함","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T04:59:53.520Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"view","page":"Setup","tab":"","from":"","fromTab":"","via":"direct"}
