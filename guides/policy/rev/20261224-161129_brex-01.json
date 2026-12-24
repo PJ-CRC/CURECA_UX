@@ -1,0 +1,14 @@
+{
+  "rev": "20261224-161129_brex-01",
+  "by": "서보경",
+  "at": "2026-12-24T16:11:29+09:00",
+  "note": "직접 수정(자동 기록): 규칙 9 추가: 장비 통합 상태가 Not Initialized 또는 Ready일 때만 바꿈, 그 밖의 상태에서는 입력 컨트롤과 [Save] 비활성화",
+  "base": "",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "sys/POL-SYS-001.md",
+  "orig": true,
+  "auto": true,
+  "work": "J543"
+}
