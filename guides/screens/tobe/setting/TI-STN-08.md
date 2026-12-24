@@ -10,7 +10,7 @@ date: 2026.10.22
 author: 이상헌
 client_mode: []
 user_type: [Service]
-policies: [POL-TST-008]
+policies: [POL-TST-008, DS-0069]
 basis: 2026-11-26 17:09 · history 402e669e
 basis_versions: rules @2026-11-26 14:30 · policy @2026-11-25 21:21 · glossary @2026-11-26 15:17 · screens @2026-11-26 16:15 · common_ux @2026-11-25 16:08
 source: tobe
@@ -32,6 +32,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
   - 파일 단위로 리스트 노출
 - 동작
   - Row의 [Details] 선택 시 목록 위에 File Details 패널 노출 : TI-STN-08-P
+  - <span style="color:red">파일 등록 · 삭제는 장비 통합 상태가 Not Initialized 또는 Ready일 때만 가능 (그 밖의 상태에서는 [Import] · [Delete] 비활성화, 조회 · 검색은 상태와 관계없이 가능)</span>
 - User Type : Service
 - 정책 참고 : POL-TST-008
 
@@ -42,10 +43,10 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
 - 공통 UX 참고 : COMM-5-p
 
 **1-1  입력 검색**
-- File name(Text Input)
+- <span style="color:red">File Name</span>(Text Input)
   - 기능 : 파일 이름을 입력하여 데이터 조회
   - 부분 일치(Like) 검색
-- File type(Dropdown)
+- <span style="color:red">File Type</span>(Dropdown)
   - 기능 : 파일 종류를 단일 선택하여 데이터 조회
   - Default : All
   - 드롭다운 리스트 항목
@@ -59,7 +60,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
   - 드롭다운 리스트 항목
     - Registered Date, Created Date
 - 기간 필드
-  - 「<span style="color:red">Select date range</span>」 선택 시 Period Filters Popup 노출, [Apply] 후 「YYYY-MM-DD ~ YYYY-MM-DD」 노출
+  - 「Select date range」 선택 시 Period Filters Popup 노출, [Apply] 후 「YYYY-MM-DD ~ YYYY-MM-DD」 노출
   - 최소 7일 ~ 최대 1년
 - 공통 UX 참고 : COMM-5-d
 
@@ -91,11 +92,15 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
   - 활성화 조건
     - Default 비활성화
     - 1개 이상 선택 시 활성화 (선택 건수 표기 없음)
+    - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready가 아닐 때(Initializing, Running, Partial Running, Stopping, Paused, Error) 비활성화</span>
   - 동작
     - 선택 시 Confirm 노출 : Confirm_026
     - Confirm_026의 [Delete] 선택 시 선택한 파일 삭제 및 Toast 노출 : Toast_001
     - 활성(Active) 파일 포함 시 Alert 노출 : Alert_042 (삭제하지 않음)
 - [Import] 버튼
+  - <span style="color:red">활성화 조건</span>
+    - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready일 때 활성화</span>
+    - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready가 아닐 때(Initializing, Running, Partial Running, Stopping, Paused, Error) 비활성화</span>
   - 동작
     - 선택 시 Popup 노출 : TI-STN-08-01
     - Popup의 [Import] 선택 시 파일별 양식 확인
@@ -109,12 +114,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
 - 정의 : 등록된 Assay Pack 파일 리스트
 - 정렬
   - Default : 등록 일시(Registered Date/Time) 기준 최신순(내림차순)
-  - <span style="color:red">정렬 가능한 컬럼 항목 : Active</span>
+  - 정렬 가능한 컬럼 항목 : Active
 - 컬럼 항목
   - Product Name : 파일의 제품 이름 (Master는 「Master Info」)
   - Version : 파일 버전
-  - File type : Master, Pretreatment, Extraction, PCR
-  - File name : 확장자 제외
+  - <span style="color:red">File Type</span> : Master, Pretreatment, Extraction, PCR
+  - <span style="color:red">File Name</span> : 확장자 제외
   - Registered Date/Time : 등록 일시 / 표기 : YYYY-MM-DD hh:mm:ss
   - Created Date/Time : 파일 생성 일시 / 표기 : YYYY-MM-DD hh:mm:ss
   - User ID : 등록한 사용자 ID
@@ -144,7 +149,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
   - 선택 시 File Details 패널이 목록 위에 겹쳐 노출 : TI-STN-08-P
 
 **5  Pagination**
-- <span style="color:red">Pagination 유형 : Type 1 Number</span> (10개 단위)
+- Pagination 유형 : Type 1 Number (10개 단위)
 - 공통 UX 참고 : COMM-5-l
 
 ## 케이스
@@ -180,7 +185,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
 | 디스크립션 번호 | 요소 | 예시 값 | 기준 |
 | --- | --- | --- | --- |
 | - | 화면 제목 | Assay Pack Setting | 기존 원본 (As Is TI-STN-08 3288:235198) |
-| 1-1 | File name · File type | Enter file name / All | 기존 원본 |
+| 1-1 | File Name · File Type | Enter file name / All | 기존 원본 (레이블 대소문자는 반영 대기 TI-STN-08-R03) |
 | 1-2 | Period | Registered Date / Select date range | 기존 원본 |
 | 2 | Items · 노출 개수 | 24 / 10 items | 기존 원본 |
 | 4 | 리스트 | 기존 원본 10행 그대로 | 기존 원본 (As Is TI-STN-08 table/row-base) |
@@ -194,9 +199,9 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=36
 | 화면 표기 글자 (영어) | 출처 | Language ID |
 | --- | --- | --- |
 | Assay Pack Setting | 화면 제목 | LID-STN-360 |
-| File name | 화면 1-1 · 화면 4 | LID-STN-361 |
+| File Name | 화면 1-1 · 화면 4 | LID-STN-361 |
 | Enter file name | 화면 1-1 | LID-STN-362 |
-| File type | 화면 1-1 · 화면 4 | LID-STN-363 |
+| File Type | 화면 1-1 · 화면 4 | LID-STN-363 |
 | All | 화면 1-1 · 디스크립션 1-1 | LID-EVT-003 |
 | Master | 디스크립션 1-1 · 화면 4 | LID-STN-364 |
 | Pretreatment | 디스크립션 1-1 · 화면 4 | LID-STN-365 |
