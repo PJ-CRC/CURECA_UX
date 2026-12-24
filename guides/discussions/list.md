@@ -22,7 +22,6 @@
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0067](DS-0067.md) | DX 소모품/시약 입고 정책 논의건 (사용 이력 있는 소모품 · 시약의 Dx 적재 제한) | 고객 | POL-LOD-002, POL-INV-007, POL-INV-004 | LI-TSS-DXI, LI-TSS-DXI-01, LI-TSS-DXI-02, LI-TSS-DXI-03, LI-TSS-DXI-04, LI-TSS-DXI-05, LI-TSS-DXI-06 | 2026-12-16 | 논의 중 |
-| [DS-0068](DS-0068.md) | STAT 운영 정책 논의 (DWP 배치 계획 기준 소모품 Trolley 구성 · 교체, STAT Storage용 소모품 Trolley 우선 투입) | 고객 | POL-MAT-007, POL-LOD-001, POL-LOD-003, POL-SMP-008 | LI-TSS-PSI-01, LI-TSS-DXI-01 | 2026-12-16 | 논의 중 |
 
 ## 3. 논의 중 · 내부
 
@@ -51,6 +50,7 @@
 | [DS-0040](DS-0040.md) | MS_Alert_001을 첫 스캔 · 완료 화면에도 둘지, 위치 스캔 전 항목 교체 때 Toast | 내부 | POL-MAT-005 | LI-TSS-PSI-SAM-01-01, LI-TSS-PSI-SAM-01-04, LI-TSS-PSI-SAM-02-01, LI-TSS-PSI-SAM-02-02, LI-TSS-PSI-SAM-02-03, LI-TSS-PSI-SAM-03-01, LI-TSS-PSI-SAM-03-02, LI-TSS-PSI-SAM-03-03 | 2026-12-03 | 종료 |
 | [DS-0052](DS-0052.md) | 계정 만들기에서 고를 수 있는 User Type — Service · Admin 모두 Admin · User (Service 계정은 1개, 새로 만들지 않음. 2026-12-13 다시 결정) | 내부 | POL-ACC-002 | TI-STN-05-01-P | 2026-12-13 | 종료 |
 | [DS-0054](DS-0054.md) | Service 계정의 User Type은 바꿀 수 없음 (2026-12-13 「마지막」 뺌) | 내부 | POL-ACC-002 | TI-STN-05-03-P | 2026-12-13 | 종료 |
+| [DS-0068](DS-0068.md) | STAT 운영 정책 논의 (DWP 배치 계획 기준 소모품 Trolley 구성 · 교체, STAT Storage용 소모품 Trolley 우선 투입) | 고객 | POL-MAT-007, POL-LOD-001, POL-LOD-003, POL-SMP-008 | LI-TSS-PSI-01, LI-TSS-DXI-01 | 2026-12-16 | 종료 |
 
 ## 종료 (따로 요청할 때만 보여 줌)
 

@@ -29,7 +29,7 @@ started: 2026-12-24
 | 4. 수정 · 확인 | | | |
 | 5. 완료 | | | |
 
-이어서 작업할 곳: 3단계 · [Save]만 막는 조건을 「Assay Pack  Setting_asis(완료)」(3763:95612 · 3763:96123)와 「Assay Pack」(3851:73471) 두 페이지 · 화면 MD에 넣음. 「Assay Pack」은 요청자가 채팅으로 링크를 주고 시켜 작업 페이지를 바꾸지 않고 고침. 복제본 3개는 요청자 말대로 지움 (2026-12-24). 남은 것: C3 File Name · File Type 글자를 Figma에 넣기 (화면 MD만 고쳐 둠), POL-TST-008 규칙 8 (다시 읽을 곳: 작업 기록 "변경 확인" · "정책 수정 범위")
+이어서 작업할 곳: 3단계 · [Save]만 막는 조건을 「Assay Pack  Setting_asis(완료)」(3763:95612 · 3763:96123)와 「Assay Pack」(3851:73471) 두 페이지 · 화면 MD에 넣음. 「Assay Pack」은 요청자가 채팅으로 링크를 주고 시켜 작업 페이지를 바꾸지 않고 고침. 복제본 3개는 요청자 말대로 지움 (2026-12-24). 남은 것: C3 File Name · File Type 글자를 Figma에 넣기 (화면 MD만 고쳐 둠) (다시 읽을 곳: 작업 기록 "변경 확인"). POL-TST-008 규칙 8은 요청자가 먼저 넣으라고 해 정책서에 넣음 (2026-12-24)
 
 ## 요청
 
@@ -143,7 +143,7 @@ started: 2026-12-24
 
 | # | 바꿈 / 더함 | 정책 ID · 규칙 (또는 기준 자료) | 변경 전 | 변경 후 (안) | 논의 대상 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 더함 | POL-TST-008 규칙 8 | (없음) | 8. Active · Inactive 변경의 저장([Save])은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 할 수 있음. 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Save]를 비활성화함. 등록([Import]) · 삭제([Delete]) · [Active] · [Inactive] 선택은 장비 통합 상태와 관계없음 (DS-0069, 요청자 답 Q10) | DS-0069 (결정 2026-12-24) |
+| 1 | 더함 | POL-TST-008 규칙 8 | (없음) | 8. Active · Inactive 변경의 저장([Save])은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 할 수 있음. 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Save]를 비활성화함. 등록([Import]) · 삭제([Delete]) · [Active] · [Inactive] 선택은 장비 통합 상태와 관계없음 (DS-0069, 요청자 답 Q10) | DS-0069 (결정 2026-12-24) · 정책서에 넣음 (2026-12-24) |
 
 **용어 목록**
 
