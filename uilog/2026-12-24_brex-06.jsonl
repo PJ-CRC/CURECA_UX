@@ -2,3 +2,11 @@
 {"at":"2026-12-24T00:04:05.792Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-24T00:04:06.963Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
 {"at":"2026-12-24T00:04:08.432Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-24T00:04:09.707Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-24T00:04:18.319Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Common_UX_Guide","tab":"rule","label":"사용량 통계","key":"","el":"a","area":"nav","to":"Usage_Stats"}
+{"at":"2026-12-24T00:04:18.443Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Usage_Stats","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-24T00:04:20.089Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Usage_Stats","tab":"","label":"프로토타입","key":"","el":"a","area":"nav","to":"Prototypes"}
+{"at":"2026-12-24T00:04:20.141Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Prototypes","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
+{"at":"2026-12-24T00:04:21.523Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Prototypes","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
+{"at":"2026-12-24T00:04:21.584Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Projects","tab":"","from":"Prototypes","fromTab":"","via":"nav"}
+{"at":"2026-12-24T00:04:23.718Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Projects","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
