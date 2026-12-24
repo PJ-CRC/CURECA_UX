@@ -139,3 +139,5 @@
 {"at":"2026-12-24T07:10:20.987Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"Claude에게 보내기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:10:22.218Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"확인","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-24T07:10:25.344Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"Claude에게 보내기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T07:11:48.124Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"STAT 운영 정책 논의 (DWP 배치 계획 기준 소모품 Trolley 구성 · 교체, STAT Storag","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T07:11:51.470Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"후속 확인 답하기","key":"","el":"button","area":"main","to":""}
