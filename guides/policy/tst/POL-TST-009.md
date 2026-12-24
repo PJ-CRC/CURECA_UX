@@ -7,7 +7,7 @@ menus: [Setting]
 cids: [TI-SVS-01, TI-SVS-01-P, LI-SVS-01, LI-SVS-01-P]
 status: 확정
 version:
-date: 2026-12-09
+date: 2026-12-24
 sources: [TI-SVS-01·TI-SVS-01-P 디스크립션 (Ver 2.1.01), MT-20260917-01, MT-20260922-01, MT-20261006-01, 2026-11-06 사용자 확인, DS-0050]
 provisional: []
 alerts: [Confirm_010, Confirm_012, Confirm_036, Alert_058]

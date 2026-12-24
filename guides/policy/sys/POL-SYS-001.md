@@ -7,7 +7,7 @@ menus: [Setting]
 cids: [TI-STN-04-01-T]
 status: 확정
 version:
-date: 2026-11-02
+date: 2026-12-24
 sources: [정책서_2026.08.28 > Event, System, 사용자 및 권한 > LIS, TI-STN-04-01-T 디스크립션 (Ver 2.1.01)]
 provisional: []
 alerts: [Confirm_010, Confirm_016]
