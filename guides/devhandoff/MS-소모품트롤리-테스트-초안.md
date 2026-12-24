@@ -122,10 +122,12 @@
 
 **다른 차례의 소모품 Trolley를 스캔할 때 (LCR-01-02)**
 
+- 다른 차례 = 다른 검체 Trolley의 차례 + 같은 검체 Trolley의 다른 차례 (예: 1st를 구성하면서 2nd에 구성된 Trolley 스캔)
+
 | 스캔한 Trolley | 동작 |
 |---|---|
 | 선택한 차례에 구성 중이거나 연결 없음 | Confirm 없이 진행 (도킹된 자기 차례 Trolley 포함) |
-| 다른 차례의 Preparing · Ready | 옮길지 물음 (MS_Confirm_033) |
+| 다른 차례의 Preparing · Ready | 어느 검체 Trolley의 몇 번째 차례인지 알리고 옮길지 물음 (MS_Confirm_033) |
 | 다른 차례의 Completed | 위치값을 지울지, 이어서 쓸지 물음 (MS_Confirm_032 [Reset] / [Continue]). 어느 쪽이든 이전 차례 연결은 풀리고 잔여 수량은 유지 |
 | 다른 차례의 In use | 막음 (MS_Alert_041) |
 

@@ -727,3 +727,4 @@
 | 2026-12-24 |  | LID-MSC-034-S | Alert / Confirm / Toast | MS_Confirm_034 | 추가 |  | The consumables and reagents loaded on {Trolley Name} will be reset. | LCR-01-01 소모품 Trolley 개별 [Reset] 버튼 추가 (Figma SH Room Section 4) | Claude (서보경 요청) |
 | 2026-12-24 |  | LID-MSC-034-BP | Alert / Confirm / Toast | MS_Confirm_034 | 추가 |  | Reset | LCR-01-01 소모품 Trolley 개별 [Reset] 버튼 추가 (Figma SH Room Section 4) | Claude (서보경 요청) |
 | 2026-12-24 |  | LID-MSC-034-BS | Alert / Confirm / Toast | MS_Confirm_034 | 추가 |  | Cancel | LCR-01-01 소모품 Trolley 개별 [Reset] 버튼 추가 (Figma SH Room Section 4) | Claude (서보경 요청) |
+| 2026-12-24 |  | LID-MSC-033-S | Alert / Confirm / Toast | MS_Confirm_033 | 변경 | This trolley is configured for {Sample Trolley Name}. | This trolley is configured as the {n}th Trolley for {Sample Trolley Name}. | 같은 검체 Trolley의 다른 차례를 스캔한 경우도 구분되게 차례를 넣음 (Figma SH Room Section 4) | Claude (서보경 요청) |
