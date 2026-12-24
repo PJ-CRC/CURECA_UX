@@ -127,3 +127,4 @@
 {"at":"2026-12-24T05:18:00.420Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"▸consumables.csv","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T05:18:01.922Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"CSV 다운로드","key":"csvBtn","el":"button","area":"main","to":""}
 {"at":"2026-12-24T05:18:14.508Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"view","page":"Common_UX_Guide","tab":"data","from":"UX_Guide","fromTab":"","via":"direct"}
+{"at":"2026-12-24T05:20:21.104Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"minutes","from":"Common_UX_Guide","fromTab":"rule","via":"reload"}
