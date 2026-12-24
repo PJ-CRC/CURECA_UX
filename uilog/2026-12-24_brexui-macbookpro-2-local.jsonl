@@ -41,3 +41,4 @@
 {"at":"2026-12-24T01:20:14.923Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Usage_Stats","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-24T01:20:14.974Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"view","page":"Figma_Workbench","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
 {"at":"2026-12-24T01:20:16.777Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Figma_Workbench","tab":"","label":"#. STAgora - Seegene Viewer premiumPatient Report","key":"nKsTNsnxRmtFcfhD6TiCI2","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T01:20:16.932Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"view","page":"Figma_Workbench","tab":"","from":"Figma_Workbench","fromTab":"","via":"direct"}
