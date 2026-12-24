@@ -271,3 +271,13 @@
 {"at":"2026-12-24T08:10:41.811Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Common_UX_Guide","tab":"rule","from":"Common_UX_Guide","fromTab":"spec","via":"tab"}
 {"at":"2026-12-24T08:10:42.732Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"rule","label":"기준데이터","key":"tab-data","el":"tab","area":"main","to":""}
 {"at":"2026-12-24T08:10:42.733Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Common_UX_Guide","tab":"data","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-24T08:10:46.774Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"data","label":"▸ia-screens.csv","key":"","el":"button","area":"doc","to":""}
+{"at":"2026-12-24T08:11:06.719Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"data","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-24T08:11:06.788Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"schedule","from":"Common_UX_Guide","fromTab":"data","via":"nav"}
+{"at":"2026-12-24T08:11:07.604Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"schedule","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:11:07.605Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-24T08:11:17.151Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-24T08:11:17.246Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Work","fromTab":"backlog","via":"nav"}
+{"at":"2026-12-24T08:11:19.139Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"rule","label":"화면 정의서","key":"tab-spec","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:11:19.140Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Common_UX_Guide","tab":"spec","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-24T08:11:34.335Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"spec","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
