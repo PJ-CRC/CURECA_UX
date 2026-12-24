@@ -213,3 +213,11 @@
 {"at":"2026-12-24T07:22:04.300Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Usage_Stats","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-24T07:22:04.824Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Home","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
 {"at":"2026-12-24T07:37:34.302Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Home","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-24T07:37:34.374Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-24T07:37:37.269Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"rule","label":"정책서","key":"tab-policy","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T07:37:37.270Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Common_UX_Guide","tab":"policy","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-24T07:37:40.033Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"policy","label":"UX가이드","key":"tab-guide","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T07:37:40.034Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Common_UX_Guide","tab":"guide","from":"Common_UX_Guide","fromTab":"policy","via":"tab"}
+{"at":"2026-12-24T07:37:43.296Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"guide","label":"기준데이터","key":"tab-data","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T07:37:43.297Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Common_UX_Guide","tab":"data","from":"Common_UX_Guide","fromTab":"guide","via":"tab"}
+{"at":"2026-12-24T07:37:52.183Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Common_UX_Guide","tab":"data","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
